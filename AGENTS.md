@@ -3,9 +3,9 @@
 ## Scope saat ini
 
 - Hanya matematika dalam lima direktori kanonik: `books/basic-math/`, `books/precalculus/`, `books/calculus-1/`, `books/linear-algebra/`, dan `books/calculus-2/`.
-- Basic Math mewajibkan fondasi aritmetika, elementary algebra, dan geometri sekolah berdasarkan R1 Lang, R2 Ellis–Burzynski, dan R8 Lang–Murrow.
+- Basic Math mewajibkan fondasi aritmetika, elementary algebra, dan High School Geometry pada subfolder `books/basic-math/geometry/` berdasarkan R1 Lang, R2 Ellis–Burzynski, serta R8 Lang–Murrow (PDF edisi kedua sudah tersedia). Pertahankan subnavigasi geometri di dalam Basic Math, bukan sebagai domain keenam.
 - Komputasi, C/C++, compiler, LLVM, graphics, Vulkan dan capstone ditunda sampai pemilik meminta fase tersebut. Rencana sebelumnya diarsipkan di `roadmap/COMPUTING-DEFERRED.md`.
-- Urutan berikutnya: 0.2, 0.3, 1.3, lalu sisa Basic Math (termasuk geometri) sebelum Precalculus. Jangan memperlakukan placeholder sebagai materi selesai.
+- Urutan umum berikutnya: 0.2, 0.3, 1.3, lalu sisa Basic Math sebelum Precalculus. Bab geometri 5.1 telah tersedia; lanjutan geometri mengikuti subindeks 5.2–10.2. Jangan memperlakukan placeholder sebagai materi selesai.
 
 ## Naskah dan situs
 

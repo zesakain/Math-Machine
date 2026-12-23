@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="660" height="320" viewBox="0 0 660 320" role="img" aria-labelledby="title desc">
+<title id="title">Garis, ruas, dan sinar garis</title><desc id="desc">Tiga baris dua titik A dan B. Garis memiliki panah di kedua arah, ruas berhenti di A dan B, sinar berawal di A dan berlanjut melewati B.</desc>
+<rect width="660" height="320" rx="16" fill="#f5faf9"/>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="5" refY="3" orient="auto-start-reverse" markerUnits="strokeWidth"><path d="M0 0L6 3L0 6Z" fill="#126b65"/></marker></defs>
+<g font-family="Arial,sans-serif" font-size="16" fill="#173c39">
+<text x="24" y="35" font-weight="bold">1. Garis AB: berlanjut dua arah</text>
+<text x="24" y="135" font-weight="bold">2. Ruas AB: memiliki dua ujung</text>
+<text x="24" y="235" font-weight="bold">3. Sinar AB: berawal di A</text>
+</g>
+<g fill="none" stroke="#126b65" stroke-width="3"><path d="M76 66H584" marker-start="url(#arrow)" marker-end="url(#arrow)"/><path d="M220 166H442"/><path d="M220 266H584" marker-end="url(#arrow)"/></g>
+<g fill="#173c39" font-family="Arial,sans-serif" font-size="16" text-anchor="middle"><text x="220" y="91">A</text><text x="442" y="91">B</text><text x="220" y="191">A</text><text x="442" y="191">B</text><text x="220" y="291">A</text><text x="442" y="291">B</text></g>
+<g fill="#173c39"><circle cx="220" cy="66" r="5"/><circle cx="442" cy="66" r="5"/><circle cx="220" cy="166" r="5"/><circle cx="442" cy="166" r="5"/><circle cx="220" cy="266" r="5"/><circle cx="442" cy="266" r="5"/></g></svg>

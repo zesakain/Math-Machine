@@ -42,6 +42,11 @@ def chapters(slug: str) -> dict[str, str]:
     return {p.name: f"books/{slug}/{p.name}" for p in sorted(folder.glob("ch*.md"))}
 
 
+def geometry_chapters() -> dict[str, str]:
+    folder = ROOT / "books" / "basic-math" / "geometry"
+    return {p.name: f"books/basic-math/geometry/{p.name}" for p in sorted(folder.glob("ch*.md"))}
+
+
 def rewrite_links(text: str, source: str, targets: dict[str, str] | None = None) -> str:
     """Rebase relative links from a source file to monolith or generated site."""
     def replace(match: re.Match[str]) -> str:
@@ -60,7 +65,7 @@ def rewrite_links(text: str, source: str, targets: dict[str, str] | None = None)
     return LINK.sub(replace, text)
 
 
-def normalize_headings(text: str, slug: str, name: str) -> str:
+def normalize_headings(text: str, slug: str, name: str, depth: int = 2) -> str:
     """Domain H2, chapter H3, lower headings retain their relative hierarchy."""
     result = []
     in_fence = False
@@ -72,7 +77,7 @@ def normalize_headings(text: str, slug: str, name: str) -> str:
             if heading:
                 # Chapter 1.1 from the original Page used H1 for its subsections.
                 extra = 1 if slug == "basic-math" and name == "ch01-01-language.md" and i != 0 else 0
-                line = "#" * min(6, len(heading[1]) + 2 + extra) + heading[2]
+                line = "#" * min(6, len(heading[1]) + depth + extra) + heading[2]
         result.append(line)
     return "\n".join(result)
 
@@ -100,6 +105,11 @@ def make_book() -> str:
                 continue
             path = entries[name]
             parts.append(normalize_headings(rewrite_links(read(path), path), slug, name).strip())
+        if slug == "basic-math":
+            parts += ["### High School Geometry",
+                      "[Peta geometri sekolah](books/basic-math/geometry/README.md)"]
+            for name, path in geometry_chapters().items():
+                parts.append(normalize_headings(rewrite_links(read(path), path), slug, name, depth=3).strip())
     parts += ["## Referensi", "Kredit per bagian terdapat dalam naskah. "
               "Lihat [register referensi lengkap](REFERENCES.md)."]
     return "\n\n".join(parts) + "\n"
@@ -132,11 +142,28 @@ def prepare_site(book: str) -> None:
             target = f"{slug}/{Path(path).name}"
             targets[path] = target
             items.append({title(read(path)): target})
+        if slug == "basic-math":
+            geo = "books/basic-math/geometry"
+            geo_index = f"{geo}/README.md"
+            targets[geo_index] = "basic-math/geometry/index.md"
+            geo_items = [{"Peta geometri": targets[geo_index]}]
+            for path in geometry_chapters().values():
+                target = f"basic-math/geometry/{Path(path).name}"
+                targets[path] = target
+                geo_items.append({title(read(path)): target})
+            for asset in sorted((ROOT / geo / "assets").glob("*.svg")):
+                targets[f"{geo}/assets/{asset.name}"] = f"basic-math/geometry/assets/{asset.name}"
+            items.append({"High School Geometry": geo_items})
         nav.append({label: items})
     nav.extend([{"Kurikulum": "curriculum.md"}, {"Referensi": "references.md"},
                 {"Naskah utuh": "book.md"}])
     for source, target in targets.items():
         if source == "README.md":
+            continue
+        if source.endswith(".svg"):
+            destination = DOCS / target
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(ROOT / source, destination)
             continue
         content = book if source == "BOOK.md" else read(source)
         content = rewrite_links(content, source, targets)

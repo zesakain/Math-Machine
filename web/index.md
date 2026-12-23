@@ -10,7 +10,7 @@ Buku ajar terbuka dalam pengembangan, dengan penjelasan bahasa Indonesia yang be
 
 -   **01 — [Basic Math](basic-math/index.md)**
 
-    Bilangan, operasi, pecahan, aljabar elementer dan geometri sekolah. Rujukan utama: Lang, Ellis–Burzynski, Lang–Murrow.
+    Bilangan, operasi, pecahan, aljabar elementer dan [High School Geometry](basic-math/geometry/index.md). Rujukan utama: Lang, Ellis–Burzynski, Lang–Murrow.
 
 -   **02 — [Precalculus](precalculus/index.md)**
 

@@ -4,7 +4,7 @@ Seri buku matematika monolitik orisinal berbahasa Indonesia. Saat ini fokus pada
 
 **[Baca situs Math-Machine](https://zesakain.github.io/Math-Machine/)**
 
-- [Basic Math](https://zesakain.github.io/Math-Machine/basic-math/) — aritmetika, elementary algebra, geometri Lang–Murrow.
+- [Basic Math](https://zesakain.github.io/Math-Machine/basic-math/) — aritmetika, elementary algebra, dan [High School Geometry](https://zesakain.github.io/Math-Machine/basic-math/geometry/) (Lang–Murrow).
 - [Precalculus](https://zesakain.github.io/Math-Machine/precalculus/)
 - [Calculus I](https://zesakain.github.io/Math-Machine/calculus-1/)
 - [Linear Algebra](https://zesakain.github.io/Math-Machine/linear-algebra/)
@@ -14,7 +14,7 @@ Seri buku matematika monolitik orisinal berbahasa Indonesia. Saat ini fokus pada
 
 ## Penulisan
 
-Materi lengkap saat ini berada di Basic Math: Bab 0.1 dan 1.1–1.2. Bagian berikutnya Bab 0.2, 0.3, lalu 1.3. Domain lain mempunyai rancangan pembelajaran, belum buku lengkap. Setiap pembahasan disertai definisi, etimologi, epistemologi, bukti, contoh, latihan, evaluasi, dan sumber.
+Materi tersedia di Basic Math: Bab 0.1, 1.1–1.2, serta geometri 5.1. Bagian berikutnya Bab 0.2, 0.3, lalu 1.3. Domain lain mempunyai rancangan pembelajaran, belum buku lengkap. Setiap pembahasan disertai definisi, etimologi, epistemologi, bukti, contoh, latihan, evaluasi, dan sumber.
 
 ## Membangun situs
 

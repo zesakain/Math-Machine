@@ -21,15 +21,15 @@
 
 ### C. Geometri sekolah
 
-Bagian ini tetap termasuk Basic Math, bukan Linear Algebra tingkat universitas.
+Bagian ini tetap termasuk Basic Math, bukan Linear Algebra tingkat universitas. **[Masuk ke High School Geometry](geometry/README.md).**
 
-- 5. Titik, garis, jarak, sudut dan pembuktian Euclidean.
+- [5.1 Titik, garis, ruas, jarak, dan bidang](geometry/ch05-01-points-lines-distance.md) — tersedia; 5.2 sudut serta pembuktian menyusul.
 - 6. Koordinat, panjang, luas, Pythagoras, persamaan lingkaran.
 - 7. Segitiga siku-siku, garis tegak lurus, sifat segitiga dan lingkaran.
 - 8. Poligon, kongruensi, dilatasi, dan kesebangunan.
 - 9. Luas permukaan, volume, vektor geometris dan produk titik intuitif.
 - 10. Transformasi, refleksi, rotasi, translasi, isometri dan sintesis pembuktian.
 
-Dasar akademik: [R1 Serge Lang, Basic Mathematics](../../REFERENCES.md#r1), [R2 Ellis–Burzynski, Elementary Algebra](../../REFERENCES.md#r2), serta [R8 Serge Lang & Gene Murrow, Geometry: A High School Course](../../REFERENCES.md#r8). Geometri: daftar isi penerbit telah diperiksa untuk rancangan topik; bagian penuh dan halaman sumber akan diverifikasi sebelum penulisan.
+Dasar akademik: [R1 Serge Lang, Basic Mathematics](../../REFERENCES.md#r1), [R2 Ellis–Burzynski, Elementary Algebra](../../REFERENCES.md#r2), serta [R8 Serge Lang & Gene Murrow, Geometry: A High School Course](../../REFERENCES.md#r8). Geometri: PDF edisi kedua sudah ditemukan; Bab 5.1 memakai bagian pendahuluan dan R8 Bab 1 §1–2 yang benar-benar telah dibaca.
 
 **Gerbang penguasaan:** selesaikan soal aritmetika dan aljabar yang belum pernah dilihat, buktikan identitas sederhana, jelaskan konvensi bilangan, dan susun bukti geometri tanpa mengandalkan gambar saja.

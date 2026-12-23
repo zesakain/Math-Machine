@@ -19,7 +19,19 @@ for slug in domains:
             assert 'class="arithmatex"' in html, f"Math markup missing in {page}"
             assert "language-math" not in html, f"Unconverted math fence in {page}"
         chapter_pages.append(page)
-assert len(chapter_pages) >= 3, "Expected existing manuscript chapters"
+geo = root / "books/basic-math/geometry"
+assert (site / "basic-math/geometry/index.html").is_file(), "Missing geometry subdomain"
+for chapter in sorted(geo.glob("ch*.md")):
+    page = site / "basic-math/geometry" / chapter.stem / "index.html"
+    assert page.is_file(), f"Missing {page}"
+    html = page.read_text(encoding="utf-8")
+    if chr(96)*3 + "math" in chapter.read_text(encoding="utf-8"):
+        assert 'class="arithmatex"' in html, f"Math markup missing in {page}"
+        assert "language-math" not in html, f"Unconverted math fence in {page}"
+    chapter_pages.append(page)
+for asset in (geo / "assets").glob("*.svg"):
+    assert (site / "basic-math/geometry/assets" / asset.name).is_file(), f"Missing diagram {asset.name}"
+assert len(chapter_pages) >= 4, "Expected existing arithmetic/algebra and geometry chapters"
 assert (site / "references" / "index.html").is_file(), "Missing references"
 assert (site / "book" / "index.html").is_file(), "Missing monolithic reading page"
 assert (site / "assets" / "mathjax.js").is_file(), "Missing MathJax configuration"

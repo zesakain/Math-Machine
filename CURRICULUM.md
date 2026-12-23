@@ -26,12 +26,12 @@ Menguasai lima domain matematika secara berurutan sebelum kembali ke komputasi. 
 
 ## Prasyarat dan rute
 
-Basic Math mencakup aritmetika, aljabar elementer, dan geometri sekolah sesuai Lang, Ellis–Burzynski, dan Lang–Murrow. Setelah prasyarat ini, Precalculus mengorganisasi fungsi dan trigonometri yang dibutuhkan Kalkulus. Calculus I membangun limit, turunan dan integral dasar. Linear Algebra memperluas geometri menjadi sistem linear dan ruang vektor. Calculus II meneruskan integrasi dan deret.
+Basic Math mencakup aritmetika, aljabar elementer, dan [High School Geometry](books/basic-math/geometry/README.md) sesuai Lang, Ellis–Burzynski, dan Lang–Murrow. Setelah prasyarat ini, Precalculus mengorganisasi fungsi dan trigonometri yang dibutuhkan Kalkulus. Calculus I membangun limit, turunan dan integral dasar. Linear Algebra memperluas geometri menjadi sistem linear dan ruang vektor. Calculus II meneruskan integrasi dan deret.
 
 Kelulusan per domain: mampu menjelaskan definisi sendiri, melakukan derivasi, menyelesaikan soal baru, memberikan kontra-contoh, dan membaca syarat teorema. Target 80% dengan remediasi konsep kritis. Tidak ada jadwal wajib lulus.
 
 ## Penulisan
 
-Baca [rencana Basic Math](books/basic-math/README.md), lalu halaman domain berikutnya dari tabel. Naskah 0.1, 1.1 dan 1.2 sudah tersedia; urutan penulisan selanjutnya 0.2, 0.3, 1.3 kemudian bab Basic Math yang belum ada, sebelum Precalculus. Buku berkembang secara bertahap.
+Baca [rencana Basic Math](books/basic-math/README.md), lalu halaman domain berikutnya dari tabel. Naskah 0.1, 1.1, 1.2 serta [geometri 5.1](books/basic-math/geometry/ch05-01-points-lines-distance.md) sudah tersedia; urutan penulisan selanjutnya 0.2, 0.3, 1.3 kemudian bab Basic Math yang belum ada, sebelum Precalculus. Buku berkembang secara bertahap.
 
 [Rencana komputasi sebelumnya disimpan untuk fase berikutnya](roadmap/COMPUTING-DEFERRED.md). Arsip itu bukan urutan aktif.

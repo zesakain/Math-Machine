@@ -44,9 +44,9 @@ Bacaan lanjutan di atas belum menjadi sumber kutipan pada Bab 0.1–1.2. Setiap 
 
 Serge Lang dan Gene Murrow. *Geometry: A High School Course*, edisi kedua, Springer New York, 1988. [Halaman resmi penerbit dan daftar isi](https://link.springer.com/book/10.1007/978-1-4757-2022-8). Edisi pertama tahun 1983 berbeda penomoran halaman.
 
-- **Status:** judul, dua pengarang, edisi, tahun, dan daftar isi penerbit telah diverifikasi. Teks penuh edisi unggahan belum tersedia untuk pemeriksaan pada saat penataan kurikulum; tidak ada klaim halaman bab telah dibaca.
+- **Diperiksa:** PDF edisi kedua, halaman judul/hak cipta, daftar isi hlm. v–vii, Introduction hlm. ix–xii, Bab 1 §1–2 hlm. 1–12 (PDF halaman 4–24 sesuai bagian). Sisa bab belum dibaca penuh.
 - **Peran:** referensi utama tambahan untuk geometri pada Basic Math, terutama dasar jarak dan sudut, koordinat dan luas, Pythagoras, segitiga, poligon, kongruensi dan kesebangunan, volume, vektor geometris serta transformasi/isometri.
-- Tambahkan kredit pada bab spesifik bersama halaman yang benar setelah sumber teks lengkap diperiksa. Tidak ada salinan PDF atau gambar dari buku dimuat di repo.
+- **Digunakan:** [Bab 5.1](books/basic-math/geometry/ch05-01-points-lines-distance.md); definisi dan metode pedagogis dirujuk di subbagian. Tidak ada salinan PDF atau gambar buku dimuat di repo.
 
 ## Sumber sejarah serta etimologi yang digunakan
 
@@ -73,6 +73,12 @@ Serge Lang dan Gene Murrow. *Geometry: A High School Course*, edisi kedua, Sprin
 **Merriam-Webster**
 
 Entri [variable](https://www.merriam-webster.com/dictionary/variable), [constant](https://www.merriam-webster.com/dictionary/constant), [expression](https://www.merriam-webster.com/dictionary/expression), dan [equation](https://www.merriam-webster.com/dictionary/equation). Kredit: asal leksikal dan pemakaian istilah. Rujukan yang belum memuat sejarah teknis lengkap ditandai bila dibutuhkan, bukan diisi dugaan.
+
+### H5
+
+**MacTutor: sejarah kata dan simbol dalam geometri**
+
+[Mathematical Words (G)](https://mathshistory.st-andrews.ac.uk/Miller/mathword/g/) dan [Earliest Uses of Symbols from Geometry](https://mathshistory.st-andrews.ac.uk/Miller/mathsym/geometry/). Kredit: etimologi geometri dan sejarah notasi titik, ruas, dan garis. Dipakai dalam Bab 5.1.
 
 ## Aturan atribusi
 

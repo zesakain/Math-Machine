@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="660" height="300" viewBox="0 0 660 300" role="img" aria-labelledby="title desc"><title id="title">Lingkaran dan cakram</title><desc id="desc">Di kiri hanya batas lingkaran yang diwarnai. Di kanan daerah interior beserta batas cakram diwarnai. Garis dari O menentukan radius r.</desc><rect width="660" height="300" rx="16" fill="#f5faf9"/>
+<g font-family="Arial,sans-serif" font-size="17" fill="#173c39" text-anchor="middle"><text x="165" y="32" font-weight="bold">Lingkaran: jarak = r</text><text x="495" y="32" font-weight="bold">Cakram: jarak ≤ r</text></g>
+<circle cx="165" cy="150" r="84" fill="none" stroke="#126b65" stroke-width="4"/><circle cx="495" cy="150" r="84" fill="#a9ddd4" stroke="#126b65" stroke-width="4"/>
+<g stroke="#173c39" stroke-width="2" stroke-dasharray="5 4"><path d="M165 150H249"/><path d="M495 150H579"/></g><g fill="#173c39"><circle cx="165" cy="150" r="4"/><circle cx="495" cy="150" r="4"/></g>
+<g font-family="Arial,sans-serif" font-size="16" fill="#173c39" text-anchor="middle"><text x="165" y="173">O</text><text x="495" y="173">O</text><text x="208" y="140">r</text><text x="537" y="140">r</text><text x="165" y="263">Hanya batas</text><text x="495" y="263">Interior dan batas</text></g>
+</svg>
