@@ -1,0 +1,248 @@
+# Audit cakupan 1:1 Basic Math
+
+**Hasil audit struktur: 242/242 unit terpetakan (100%).** Ini audit terhadap semua entri isi bernomor pada ketiga daftar isi sumber (ditambah Bab 4 R1 yang berdiri tanpa seksi). Ini **bukan** angka penyelesaian naskah atau klaim seluruh halaman sumber telah dibaca.
+
+| Referensi | Unit yang wajib diajarkan | Terpetakan | Celah pada daftar isi |
+|---|---:|---:|---:|
+| R1 — Basic Mathematics | 68 | 68 | 0 |
+| R2 — Elementary Algebra | 119 | 119 | 0 |
+| R8 — High School Geometry | 55 | 55 | 0 |
+| Total | 242 | 242 | 0 |
+
+R2 juga memerlukan 11 paket pembahasan sumber (dipetakan di bawah), glosarium, kata pengantar dan indeks sebagai rujukan. Pendahuluan R1 dan R8 juga wajib diperhatikan. Bagian editorial bukan bab ajar, sehingga tidak ditambahkan ke 242. Latihan, bukti dan ilustrasi Math-Machine dibuat sendiri; "1:1" berarti kesetaraan konsep, metode, hasil, tingkat kedalaman dan tipe keterampilan, **bukan salin isi atau soal sumber**.
+
+## Cara membaca audit
+
+- ID memakai nomor bab/seksi sumber; I berarti interlude R1. Angka halaman merujuk awal tercetak dari daftar isi, tidak berarti seluruh rentang telah diperiksa.
+- Unit merujuk [peta Basic Math](README.md). Huruf di unit geometri merujuk [peta geometri](geometry/README.md). E1–E11 adalah checkpoint gabungan untuk memastikan tujuan, evaluasi, ringkasan, latihan dan pembahasan R2 terpenuhi walaupun materi beberapa bab sumber disebar ke beberapa bab Math-Machine.
+- Satu seksi sumber dapat dipecah menjadi beberapa installment; konsep yang sama boleh terintegrasi tetapi harus tetap dapat dilacak ke setiap sumber.
+- Semua baris di bawah adalah kontrak cakupan. Bukti status selesai hanya sah bila tercatat halaman sumber aktual yang dibaca, target bagian naskah yang benar-benar tersedia, dan hasil pemeriksaan konsep/bukti/latihan. Tidak boleh menandai baris selesai hanya karena topiknya disebut. Bab 0.1, 1.1, 1.2, 5.1 sudah memiliki naskah, tetapi kelengkapan setiap unit sumber terhadap seluruh teks belum diaudit. Catat bukti per unit di [ledger bukti](coverage-evidence.json).
+- Sebelum tiap installment: baca seksi sumber lengkap (termasuk subjudul, definisi, proposisi, kasus batas, metode, jenis contoh dan soal). Untuk seksi panjang, buat checklist subkonsep, lanjutkan melalui beberapa installment, lalu verifikasi satu per satu. Sumber yang belum dibaca tetap terbuka. Sebelum beralih ke Precalculus, semua unit dan komponen evaluasi harus lolos pemeriksaan isi.
+
+## R1 — Serge Lang, Basic Mathematics
+
+Edisi 1971, daftar isi hlm. xiii–xv dari [R1](../../REFERENCES.md#r1). Termasuk 17 bab, interlude (empat seksi), dan satu bab tanpa seksi eksplisit. Catatan pengantar juga diperiksa; rujukan indeks digunakan saat audit istilah.
+
+| ID sumber | Hlm. | Unit | Target orisinal |
+|---|---:|---|---|
+| R1 1.1 | 5 | 0.1 | Bilangan bulat dan konvensi tanda |
+| R1 1.2 | 8 | 0.1 / 1.2 | Hukum penjumlahan, invers aditif |
+| R1 1.3 | 14 | 0.2 / 1.2 | Hukum perkalian dan distribusi |
+| R1 1.4 | 22 | 0.2 | Paritas dan keterbagian |
+| R1 1.5 | 26 | 0.3 | Bilangan rasional dan operasi |
+| R1 1.6 | 42 | 0.3 | Invers perkalian dan syarat bukan nol |
+| R1 2.1 | 53 | 4.5 | Sistem dua peubah |
+| R1 2.2 | 57 | 4.5 | Eliminasi tiga peubah |
+| R1 3.1 | 61 | 1.2 / 2.1 | Sifat operasi pada real |
+| R1 3.2 | 64 | 2.1 | Tanda, relasi positif dan urutan |
+| R1 3.3 | 70 | 2.3 / 3.3 | Pangkat dan akar |
+| R1 3.4 | 75 | 2.2 | Pertidaksamaan dan syarat transformasi |
+| R1 4 | 83 | 4.3 | Persamaan derajat dua dan derivasi solusi |
+| R1 I.1 | 93 | 1.4 | Cara membaca pernyataan dan mengikuti argumen |
+| R1 I.2 | 94 | 1.4 | Logika, implikasi, negasi |
+| R1 I.3 | 99 | 1.4 | Set dan anggota |
+| R1 I.4 | 100 | 1.4 | Konvensi notasi |
+| R1 5.1 | 107 | 5.1 | Jarak sebagai ukuran |
+| R1 5.2 | 110 | 5.2a | Definisi dan hitung sudut |
+| R1 5.3 | 120 | 6.2b | Teorema Pythagoras dan bukti |
+| R1 6.1 | 133 | 10.1 | Contoh pemetaan bidang |
+| R1 6.2 | 143 | 10.2a | Pelestarian jarak |
+| R1 6.3 | 150 | 10.2c | Komposisi pemetaan |
+| R1 6.4 | 155 | 10.2g | Invers isometri |
+| R1 6.5 | 163 | 10.2g | Kriteria dan karakterisasi isometri |
+| R1 6.6 | 166 | 10.2d–e | Kongruensi sebagai hubungan bangun |
+| R1 7.1 | 173 | 8.3f | Luas cakram dan jari-jari |
+| R1 7.2 | 180 | 8.3d / 8.3f | Keliling sebagai ukuran panjang batas |
+| R1 8.1 | 191 | 6.1a | Representasi posisi dengan koordinat |
+| R1 8.2 | 197 | 6.3a–b | Jarak antara titik |
+| R1 8.3 | 203 | 6.3c | Lokus dan persamaan lingkaran |
+| R1 8.4 | 206 | 6.3d | Konstruksi titik dengan koordinat rasional |
+| R1 9.1 | 213 | 8.3a / 10.1d–e | Skala dan refleksi koordinat |
+| R1 9.2 | 218 | 9.2a | Penjumlahan/pengurangan posisi, identitas jajargenjang |
+| R1 10.1 | 229 | 5.1 / 6.1a | Ruas dan representasi parametrik sederhana |
+| R1 10.2 | 231 | 5.1 / 6.1a | Sinar dan parameter satu arah |
+| R1 10.3 | 236 | 6.1c / 9.2e | Garis dan representasi vektor/koordinat |
+| R1 10.4 | 246 | 4.4 / 9.2e | Bentuk persamaan garis |
+| R1 11.1 | 249 | 11.1 | Ukuran radian |
+| R1 11.2 | 252 | 11.1 | Sinus dan kosinus |
+| R1 11.3 | 264 | 11.1 | Grafik periodik |
+| R1 11.4 | 266 | 11.1 | Tangen dan domain |
+| R1 11.5 | 272 | 11.1 | Identitas sudut jumlah |
+| R1 11.6 | 277 | 11.1 | Rotasi dengan sinus/kosinus |
+| R1 12.1 | 281 | 11.2 | Garis dalam geometri analitik |
+| R1 12.2 | 291 | 11.2 | Parabola dan lokus |
+| R1 12.3 | 297 | 11.2 | Elips dan parameter |
+| R1 12.4 | 300 | 11.2 | Hiperbola dan asimtot |
+| R1 12.5 | 305 | 11.2 | Rotasi hiperbola dan perubahan koordinat |
+| R1 13.1 | 313 | 12.1 | Fungsi, domain, kodomain |
+| R1 13.2 | 318 | 12.1 | Polinomial sebagai fungsi |
+| R1 13.3 | 330 | 12.1 | Representasi grafik fungsi |
+| R1 13.4 | 333 | 12.1 | Fungsi eksponensial |
+| R1 13.5 | 338 | 12.1 | Logaritma dan domain |
+| R1 14.1 | 345 | 12.2 | Pemetaan dan definisi |
+| R1 14.2 | 351 | 12.2 | Notasi, komposisi, invers, citra/prapeta |
+| R1 14.3 | 359 | 12.2 | Permutasi dan bijeksi |
+| R1 15.1 | 375 | 13.1 | Bilangan kompleks dan bidang |
+| R1 15.2 | 380 | 13.1 | Bentuk polar, argumen dan modulus |
+| R1 16.1 | 383 | 14.1 | Prinsip induksi |
+| R1 16.2 | 388 | 14.1 | Sigma dan jumlah berhingga |
+| R1 16.3 | 396 | 14.1 | Deret geometri berhingga |
+| R1 17.1 | 401 | 14.2 | Matriks dasar |
+| R1 17.2 | 406 | 14.2 | Determinan orde dua |
+| R1 17.3 | 409 | 14.2 | Sifat determinan 2×2 |
+| R1 17.4 | 414 | 14.2 | Determinan orde tiga |
+| R1 17.5 | 418 | 14.2 | Sifat determinan 3×3 |
+| R1 17.6 | 424 | 14.2 | Aturan Cramer dengan syarat determinan |
+
+## R2 — Wade Ellis dan Denny Burzynski, Elementary Algebra
+
+[R2](../../REFERENCES.md#r2), koleksi revisi 2009/PDF 2010. Semua 119 seksi nomor 1.1–12.4 diperiksa silang dengan daftar isi yang dikirim. Seksi sasaran pembelajaran, ringkasan, latihan dan ujian dihitung sebagai seksi bila sumber memberinya nomor.
+
+| ID sumber | Hlm. | Unit | Target orisinal |
+|---|---:|---|---|
+| R2 1.1 | 7 | E1 | Tujuan terukur untuk 0.1–0.3 |
+| R2 1.2 | 7 | 0.2 | Mengurai hasil kali, faktor dan eksponen |
+| R2 1.3 | 11 | 0.2 | Dekomposisi bilangan menjadi prima |
+| R2 1.4 | 14 | 0.2 | Mencari kelipatan positif bersama terkecil |
+| R2 1.5 | 18 | 0.3 | Kesetaraan representasi pecahan |
+| R2 1.6 | 22 | 0.3 | Empat operasi pada pecahan |
+| R2 1.7 | 28 | 0.3 | Desimal dan nilai tempat |
+| R2 1.8 | 36 | 0.3 | Persentase dan basis dari persentase |
+| R2 2.1 | 47 | E2 | Tujuan terukur untuk 0.1 / 1.1–1.2 / 2.1 / 2.3 |
+| R2 2.2 | 48 | 1.1 / 1.4 | Arti simbol, notasi dan konvensi |
+| R2 2.3 | 55 | 0.1 / 2.1 | Representasi bilangan real pada garis |
+| R2 2.4 | 63 | 1.2 / 2.1 | Sifat operasi real dan konsekuensinya |
+| R2 2.5 | 71 | 0.2 / 2.3 | Notasi eksponen dengan definisi |
+| R2 2.6 | 79 | 2.3 | Hukum perkalian dan pembagian pangkat |
+| R2 2.7 | 88 | 2.3 | Pangkat dari pangkat, hasil kali, pecahan |
+| R2 2.8 | 96 | E2 | Ringkasan terstruktur dan hubungan konsep 0.1 / 1.1–1.2 / 2.1 / 2.3 |
+| R2 2.9 | 97 | E2 | Latihan tambahan baru pada 0.1 / 1.1–1.2 / 2.1 / 2.3 |
+| R2 2.10 | 104 | E2 | Ujian kompetensi lintas topik 0.1 / 1.1–1.2 / 2.1 / 2.3 |
+| R2 3.1 | 121 | E3 | Tujuan terukur untuk 0.1–0.2 / 2.1 / 2.3 |
+| R2 3.2 | 122 | 0.1 / 2.1 | Bilangan bertanda dan arah |
+| R2 3.3 | 127 | 0.1 / 2.1 | Jarak dari nol dan sifat nilai mutlak |
+| R2 3.4 | 132 | 0.1 / 2.1 | Penjumlahan bilangan bertanda |
+| R2 3.5 | 139 | 0.1 / 2.1 | Pengurangan lewat invers aditif |
+| R2 3.6 | 144 | 0.2 / 2.1 | Perkalian/pembagian bilangan bertanda |
+| R2 3.7 | 153 | 2.3 | Eksponen negatif sebagai invers |
+| R2 3.8 | 163 | 2.3 | Penulisan skala besar/kecil dalam notasi ilmiah |
+| R2 3.9 | 170 | E3 | Ringkasan terstruktur dan hubungan konsep 0.1–0.2 / 2.1 / 2.3 |
+| R2 3.10 | 172 | E3 | Latihan tambahan baru pada 0.1–0.2 / 2.1 / 2.3 |
+| R2 3.11 | 176 | E3 | Ujian kompetensi lintas topik 0.1–0.2 / 2.1 / 2.3 |
+| R2 4.1 | 197 | E4 | Tujuan terukur untuk 1.1–1.3 / 3.1 |
+| R2 4.2 | 198 | 1.1 | Ekspresi, suku, faktor, koefisien |
+| R2 4.3 | 206 | 1.1 / 1.3 | Kesetaraan, nilai yang memenuhi persamaan |
+| R2 4.4 | 214 | 1.1 / 3.1 | Klasifikasi ekspresi dan persamaan |
+| R2 4.5 | 221 | 1.2 / 3.1 | Gabungkan polinomial melalui suku sejenis |
+| R2 4.6 | 227 | 3.1 | Perkalian polinomial dengan distribusi; FOIL sebagai penerapan khusus |
+| R2 4.7 | 239 | 3.1 | Identitas hasil kali binomial khusus |
+| R2 4.8 | 246 | 1.1 / 1.3 | Terminologi persamaan termasuk peubah bebas/terikat dan domain |
+| R2 4.9 | 249 | E4 | Ringkasan terstruktur dan hubungan konsep 1.1–1.3 / 3.1 |
+| R2 4.10 | 250 | E4 | Latihan tambahan baru pada 1.1–1.3 / 3.1 |
+| R2 4.11 | 257 | E4 | Ujian kompetensi lintas topik 1.1–1.3 / 3.1 |
+| R2 5.1 | 277 | E5 | Tujuan terukur untuk 1.3 / 2.2 / 4.4 |
+| R2 5.2 | 278 | 1.3 | Langkah ekuivalen ketika mengisolasi peubah |
+| R2 5.3 | 284 | 1.3 | Persamaan perkalian/pembagian dan kasus nol |
+| R2 5.4 | 290 | 1.3 | Persamaan multioperasi, distribusi, pecahan; identitas, kontradiksi, persamaan bersyarat |
+| R2 5.5 | 298 | 1.3 | Menerjemahkan bahasa sehari-hari menjadi ekspresi |
+| R2 5.6 | 304 | 1.3 | Pilih model, selesaikan dan tafsirkan jawaban |
+| R2 5.7 | 313 | 2.2 | Pertidaksamaan tunggal dan majemuk, himpunan solusi dan grafik |
+| R2 5.8 | 322 | 4.4 | Pasangan solusi persamaan dua peubah |
+| R2 5.9 | 328 | E5 | Ringkasan terstruktur dan hubungan konsep 1.3 / 2.2 / 4.4 |
+| R2 5.10 | 330 | E5 | Latihan tambahan baru pada 1.3 / 2.2 / 4.4 |
+| R2 5.11 | 335 | E5 | Ujian kompetensi lintas topik 1.3 / 2.2 / 4.4 |
+| R2 6.1 | 353 | E6 | Tujuan terukur untuk 3.2 |
+| R2 6.2 | 354 | 3.2 | Uraikan faktor monomial |
+| R2 6.3 | 357 | 3.2 | Tarik monomial bersama dari polinomial |
+| R2 6.4 | 362 | 3.2 | Faktor sekutu terbesar pada suku polinomial |
+| R2 6.5 | 367 | 3.2 | Faktorisasi dengan pengelompokan |
+| R2 6.6 | 370 | 3.2 | Kenali bentuk khusus sebagai invers ekspansi |
+| R2 6.7 | 378 | 3.2 | Faktorkan trinomial dengan koefisien utama satu |
+| R2 6.8 | 383 | 3.2 | Trinomial koefisien utama selain satu: uji pasangan faktor dan metode ac (collect/discard), cek dengan ekspansi |
+| R2 6.9 | 393 | E6 | Ringkasan terstruktur dan hubungan konsep 3.2 |
+| R2 6.10 | 394 | E6 | Latihan tambahan baru pada 3.2 |
+| R2 6.11 | 398 | E6 | Ujian kompetensi lintas topik 3.2 |
+| R2 7.1 | 411 | E7 | Tujuan terukur untuk 2.2 / 4.4 |
+| R2 7.2 | 412 | 2.2 / 4.4 | Grafik solusi satu peubah, titik terbuka/tertutup |
+| R2 7.3 | 419 | 4.4 | Plot pasangan angka pada bidang |
+| R2 7.4 | 428 | 4.4 | Gambar garis dua peubah dengan tabel titik dan intersep; kasus vertikal/horizontal |
+| R2 7.5 | 448 | 4.4 | Makna gradien dan intersep |
+| R2 7.6 | 464 | 4.4 | Grafik dari gradien dan intersep; bandingkan representasi dengan metode tabel |
+| R2 7.7 | 476 | 4.4 | Bentuk titik-gradien dan pencarian persamaan garis dari data |
+| R2 7.8 | 485 | 4.4 | Setengah bidang, garis batas, uji titik |
+| R2 7.9 | 497 | E7 | Ringkasan terstruktur dan hubungan konsep 2.2 / 4.4 |
+| R2 7.10 | 498 | E7 | Latihan tambahan baru pada 2.2 / 4.4 |
+| R2 7.11 | 508 | E7 | Ujian kompetensi lintas topik 2.2 / 4.4 |
+| R2 8.1 | 545 | E8 | Tujuan terukur untuk 4.1–4.2 |
+| R2 8.2 | 546 | 4.1 | Ekspresi rasional dan larangan penyebut nol |
+| R2 8.3 | 553 | 4.1 | Reduksi faktor dengan domain asal |
+| R2 8.4 | 561 | 4.1 | Operasi kali/bagi bentuk rasional |
+| R2 8.5 | 568 | 4.1 | Bentuk ekuivalen dan penyebut bersama minimum |
+| R2 8.6 | 581 | 4.1 | Tambah/kurang dengan penyebut bersama |
+| R2 8.7 | 591 | 4.2 | Persamaan rasional dan solusi tak valid |
+| R2 8.8 | 600 | 4.2 | Model bilangan, kerja/laju, dan geometri dengan domain dan cek |
+| R2 8.9 | 610 | 4.1 | Pecahan aljabar berlapis: gabungkan lalu bagi, atau kalikan pembilang/penyebut dengan penyebut bersama |
+| R2 8.10 | 618 | 4.1 | Pembagian polinomial, hasil bagi dan sisa |
+| R2 8.11 | 628 | E8 | Ringkasan terstruktur dan hubungan konsep 4.1–4.2 |
+| R2 8.12 | 629 | E8 | Latihan tambahan baru pada 4.1–4.2 |
+| R2 8.13 | 636 | E8 | Ujian kompetensi lintas topik 4.1–4.2 |
+| R2 9.1 | 659 | E9 | Tujuan terukur untuk 3.3–3.4 |
+| R2 9.2 | 660 | 3.3 | Akar utama tak negatif, akar negatif sebagai lawannya, radikan dan domain |
+| R2 9.3 | 669 | 3.3 | Penyederhanaan radikal dengan syarat |
+| R2 9.4 | 677 | 3.3 | Hukum produk akar kuadrat |
+| R2 9.5 | 684 | 3.3 | Hukum hasil bagi akar serta rasionalisasi penyebut dengan faktor atau konjugat |
+| R2 9.6 | 691 | 3.3 | Gabungkan bentuk akar sejenis |
+| R2 9.7 | 699 | 3.4 | Persamaan radikal; kasus model produksi, penjualan, resonansi atau energi; penyaringan solusi semu |
+| R2 9.8 | 704 | E9 | Ringkasan terstruktur dan hubungan konsep 3.3–3.4 |
+| R2 9.9 | 706 | E9 | Latihan tambahan baru pada 3.3–3.4 |
+| R2 9.10 | 710 | E9 | Ujian kompetensi lintas topik 3.3–3.4 |
+| R2 10.1 | 729 | E10 | Tujuan terukur untuk 4.3 |
+| R2 10.2 | 730 | 4.3 | Bentuk kuadrat dan jenis solusi |
+| R2 10.3 | 735 | 4.3 | Faktorisasi dan hukum hasil kali nol |
+| R2 10.4 | 742 | 4.3 | Ekstraksi akar dengan kedua tanda |
+| R2 10.5 | 749 | 4.3 | Melengkapi kuadrat melalui identitas |
+| R2 10.6 | 755 | 4.3 | Turunkan rumus umum dan diskriminan |
+| R2 10.7 | 763 | 4.3 | Model kuadrat dari geometri, volume, bilangan dan fisika; interpretasi dan cek |
+| R2 10.8 | 774 | 4.3 | Grafik persamaan kuadrat dari parabola standar, sumbu, titik balik dan hubungan akar |
+| R2 10.9 | 787 | E10 | Ringkasan terstruktur dan hubungan konsep 4.3 |
+| R2 10.10 | 788 | E10 | Latihan tambahan baru pada 4.3 |
+| R2 10.11 | 793 | E10 | Ujian kompetensi lintas topik 4.3 |
+| R2 11.1 | 817 | E11 | Tujuan terukur untuk 4.5 |
+| R2 11.2 | 817 | 4.5 | Titik potong garis dan jumlah solusi |
+| R2 11.3 | 828 | 4.5 | Eliminasi lewat substitusi |
+| R2 11.4 | 836 | 4.5 | Eliminasi lewat kombinasi penjumlahan |
+| R2 11.5 | 845 | 4.5 | Model nilai dan laju, koin dan campuran; makna solusi, cek kendala |
+| R2 11.6 | 851 | E11 | Ringkasan terstruktur dan hubungan konsep 4.5 |
+| R2 11.7 | 852 | E11 | Latihan tambahan baru pada 4.5 |
+| R2 11.8 | 855 | E11 | Ujian kompetensi lintas topik 4.5 |
+| R2 12.1 | 867 | 4.6 | Tabel simbol beserta makna dan syarat |
+| R2 12.2 | 868 | 4.6 | Register sifat bilangan real |
+| R2 12.3 | 869 | 4.6 | Katalog aturan dan rumus dengan batas penggunaan |
+| R2 12.4 | 869 | 4.6 | Metode lima tahap: tetapkan variabel, modelkan, selesaikan, uji terhadap masalah asli, simpulkan |
+
+### Komponen tambahan R2
+
+Setiap paket E memuat sasaran dan ulasan topik terkait, contoh dari mudah ke kompleks, soal paralel baru, latihan kumulatif, pemeriksaan penguasaan terpisah, dan pembahasan orisinal. Khusus E1, sumber tidak mempunyai seksi ringkasan dan ujian bernomor; Math-Machine tetap menambahkannya. Kredit pedagogis: R2 Preface hlm. 1–4 (teks dibaca), yang menjelaskan latihan paralel, soal bertahap, review kumulatif, pembahasan dan metode yang dipakai di masing-masing bab.
+
+| ID sumber | Hlm. | Unit | Target orisinal |
+|---|---:|---|---|
+| R2 S1 | 41 | E1 | Pembahasan terpisah bagi latihan dan evaluasi terkait |
+| R2 S2 | 106 | E2 | Pembahasan terpisah bagi latihan dan evaluasi terkait |
+| R2 S3 | 179 | E3 | Pembahasan terpisah bagi latihan dan evaluasi terkait |
+| R2 S4 | 259 | E4 | Pembahasan terpisah bagi latihan dan evaluasi terkait |
+| R2 S5 | 338 | E5 | Pembahasan terpisah bagi latihan dan evaluasi terkait |
+| R2 S6 | 400 | E6 | Pembahasan terpisah bagi latihan dan evaluasi terkait |
+| R2 S7 | 513 | E7 | Pembahasan terpisah bagi latihan dan evaluasi terkait |
+| R2 S8 | 638 | E8 | Pembahasan terpisah bagi latihan dan evaluasi terkait |
+| R2 S9 | 713 | E9 | Pembahasan terpisah bagi latihan dan evaluasi terkait |
+| R2 S10 | 797 | E10 | Pembahasan terpisah bagi latihan dan evaluasi terkait |
+| R2 S11 | 857 | E11 | Pembahasan terpisah bagi latihan dan evaluasi terkait |
+| R2 G | 870 | 4.6 | Glosarium, termasuk algoritma perkalian rasional dan pecahan; referensi indeks istilah (hlm. 871 dst.) |
+
+## R8 — Serge Lang dan Gene Murrow, Geometry: A High School Course
+
+Edisi kedua 1988, daftar isi hlm. v–vii. [Peta 55 seksi R8 dengan locator dan target masing-masing](geometry/README.md) adalah bagian tak terpisahkan dari audit ini. Seluruh 55 pasangan nomor seksi dan halaman awal sudah dicocokkan kembali dengan PDF yang dikirim. Termasuk geometri klasik, refleksi, koordinat multidimensi, proyeksi vektor, persamaan bidang, isometri dan pembuktian dari komposisi refleksi.
+
+## Gerbang kelengkapan
+
+Setiap bukti isi mencatat ID sumber (misalnya R2 8.9), halaman lengkap yang dibaca, naskah terkait dan bagian/heading, serta ringkasan pengecekan konsep, metode, bukti dan latihan. Untuk R2 solusi dan glosarium, bukti menunjuk paket pembahasan dan kamus orisinal. Isi hanya dinyatakan setara setelah semua cek tersebut dilakukan; cakupan internal rincian di luar daftar isi diverifikasi saat membaca seksi sumber. Jalankan pemeriksaan otomatis yang menjaga semua nomor dan locator tetap lengkap. Perintah ketat `python tools/check_coverage.py --require-complete` tidak boleh lulus sebelum bukti seluruh entri tersedia.

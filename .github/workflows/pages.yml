@@ -25,6 +25,8 @@ jobs:
           cache-dependency-path: requirements-docs.txt
       - name: Install MkDocs
         run: python -m pip install -r requirements-docs.txt
+      - name: Check source coverage map
+        run: python tools/check_coverage.py
       - name: Assemble and check manuscript
         run: python tools/prepare_site.py --check-book
       - name: Build documentation

@@ -8,6 +8,8 @@ Tiga sumber utama adalah [R1 Serge Lang, Basic Mathematics](../../REFERENCES.md#
 
 Kredit peta: daftar isi R1 hlm. xiii–xv, daftar isi R2 (bab dan nomor seksi teridentifikasi dari dokumen daftar isi lengkap), serta daftar isi R8 hlm. v–vii. Locator pada peta adalah rencana pembacaan, bukan klaim seluruh isi sumber telah diperiksa; lihat register untuk status pembacaan aktual.
 
+**[Audit 1:1 berdasarkan nomor seksi dan halaman awal](COVERAGE.md).** Semua 242 entri (68 R1, 119 R2, 55 R8) dan komponen tambahan pembahasan/glosarium R2 dipetakan. Audit isi penuh (halaman teks, subkonsep, metode dan kedalaman) dilakukan per bagian sebelum dinyatakan selesai.
+
 ## A. Aritmetika dan bahasa aljabar
 
 | Unit | Fokus dan target | Sumber yang dipetakan |

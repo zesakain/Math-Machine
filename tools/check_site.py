@@ -19,6 +19,9 @@ for slug in domains:
             assert 'class="arithmatex"' in html, f"Math markup missing in {page}"
             assert "language-math" not in html, f"Unconverted math fence in {page}"
         chapter_pages.append(page)
+coverage = site / "basic-math/coverage/index.html"
+assert coverage.is_file(), "Missing source coverage audit"
+assert "242/242" in coverage.read_text(encoding="utf-8"), "Missing coverage result"
 geo = root / "books/basic-math/geometry"
 assert (site / "basic-math/geometry/index.html").is_file(), "Missing geometry subdomain"
 for chapter in sorted(geo.glob("ch*.md")):

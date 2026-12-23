@@ -143,6 +143,9 @@ def prepare_site(book: str) -> None:
             targets[path] = target
             items.append({title(read(path)): target})
         if slug == "basic-math":
+            coverage = "books/basic-math/COVERAGE.md"
+            targets[coverage] = "basic-math/coverage.md"
+            items.insert(1, {"Audit cakupan 1:1": targets[coverage]})
             geo = "books/basic-math/geometry"
             geo_index = f"{geo}/README.md"
             targets[geo_index] = "basic-math/geometry/index.md"
