@@ -3,14 +3,14 @@
 ## Scope saat ini
 
 - Hanya matematika dalam lima direktori kanonik: `books/basic-math/`, `books/precalculus/`, `books/calculus-1/`, `books/linear-algebra/`, dan `books/calculus-2/`.
-- Basic Math mewajibkan fondasi aritmetika, elementary algebra, dan High School Geometry pada subfolder `books/basic-math/geometry/` berdasarkan R1 Lang, R2 Ellis–Burzynski, serta R8 Lang–Murrow (PDF edisi kedua sudah tersedia). Pertahankan subnavigasi geometri di dalam Basic Math, bukan sebagai domain keenam.
+- Basic Math mewajibkan seluruh cakupan tiga buku: R1 Lang (17 bab dan interlude), R2 Ellis–Burzynski (11 bab ajar, lampiran dan glosarium), R8 Lang–Murrow (12 bab, 55 seksi, dan pendahuluan). Ikuti audit cakupan pada `books/basic-math/README.md` dan peta seksi per seksi pada `books/basic-math/geometry/README.md`. Materi geometri, vektor konkret, isometri, serta fondasi jembatan R1 bab 11–17 tetap di Basic Math; pendalaman domain lain menyusul. Pertahankan subnavigasi geometri di dalam Basic Math, bukan sebagai domain keenam.
 - Komputasi, C/C++, compiler, LLVM, graphics, Vulkan dan capstone ditunda sampai pemilik meminta fase tersebut. Rencana sebelumnya diarsipkan di `roadmap/COMPUTING-DEFERRED.md`.
-- Urutan umum berikutnya: 0.2, 0.3, 1.3, lalu sisa Basic Math sebelum Precalculus. Bab geometri 5.1 telah tersedia; lanjutan geometri mengikuti subindeks 5.2–10.2. Jangan memperlakukan placeholder sebagai materi selesai.
+- Urutan umum berikutnya: 0.2, 0.3, 1.3, lalu 1.4 dan unit B, semua subunit geometri (lanjut dari 5.2) lalu unit D (11–14) sebelum Precalculus. Bab geometri 5.1 telah tersedia. Setiap seksi pada peta wajib mendapat pembahasan, latihan, bukti atau dasar pengetahuan dan evaluasi; pecah menjadi installment jika perlu. Jangan memperlakukan placeholder sebagai materi selesai.
 
 ## Naskah dan situs
 
 - Satu buku monolitik `BOOK.md` dibuat dari bagian sumber canonical di `books/`. Jangan edit BOOK secara terpisah; gunakan `python tools/prepare_site.py --write-book` atau susun keluaran yang identik, lalu verifikasi `--check-book`. Jika menambah bagian, gunakan judul H1 dan nomor file yang terurut, update indeks domain dan register sumber.
-- Jalankan `python tools/prepare_site.py --check-book` dan `python -m mkdocs build --strict -f mkdocs.generated.yml`. Jangan commit hasil build, cache atau docs generated. GitHub Pages dibangun oleh Actions. Pertahankan lima bagian navigasi.
+- Jalankan `python tools/prepare_site.py --check-book` dan `python -m mkdocs build --strict -f mkdocs.generated.yml`. Jangan commit hasil build, cache atau docs generated. GitHub Pages dibangun oleh Actions. Pertahankan lima bagian navigasi. Ketika menulis unit D bernomor 11–14, generator wajib menempatkan unit tersebut setelah subbagian geometri pada BOOK dan navigasi Basic Math, bukan mendahului Bab 5.
 - Perbarui naskah, monolit, indeks, dan atribusi secara atomik; verifikasi isi hasil commit dan status deployment. Direktori `books/01-precalculus/` berisi tautan kompatibilitas lama saja.
 
 ## Pedagogi, sumber dan kualitas

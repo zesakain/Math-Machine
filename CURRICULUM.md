@@ -6,7 +6,7 @@ Menguasai lima domain matematika secara berurutan sebelum kembali ke komputasi. 
 
 | Urutan | Domain | Batas materi |
 |---|---|---|
-| 1 | [Basic Math](books/basic-math/README.md) | Bilangan, aritmetika, aljabar elementer, pembuktian awal, dan geometri sekolah. |
+| 1 | [Basic Math](books/basic-math/README.md) | Bilangan, aritmetika, aljabar elementer, pembuktian, seluruh geometri sekolah, dan fondasi jembatan Lang. |
 | 2 | [Precalculus](books/precalculus/README.md) | Fungsi, grafik, polinomial, eksponensial, logaritma, trigonometri, dan jembatan limit. |
 | 3 | [Calculus I](books/calculus-1/README.md) | Limit formal, kontinuitas, diferensial, turunan, dan integral dasar. |
 | 4 | [Linear Algebra](books/linear-algebra/README.md) | Vektor, sistem persamaan, matriks, ruang vektor, transformasi, eigen, dan ortogonalitas. |
@@ -26,12 +26,12 @@ Menguasai lima domain matematika secara berurutan sebelum kembali ke komputasi. 
 
 ## Prasyarat dan rute
 
-Basic Math mencakup aritmetika, aljabar elementer, dan [High School Geometry](books/basic-math/geometry/README.md) sesuai Lang, Ellis–Burzynski, dan Lang–Murrow. Setelah prasyarat ini, Precalculus mengorganisasi fungsi dan trigonometri yang dibutuhkan Kalkulus. Calculus I membangun limit, turunan dan integral dasar. Linear Algebra memperluas geometri menjadi sistem linear dan ruang vektor. Calculus II meneruskan integrasi dan deret.
+Basic Math mengintegrasikan seluruh cakupan 17 bab dan interlude R1 Lang, 11 bab ajar serta lampiran R2 Ellis–Burzynski, dan 12 bab/55 seksi [High School Geometry](books/basic-math/geometry/README.md) R8 Lang–Murrow. [Audit cakupan dan urutan belajar](books/basic-math/README.md) memetakan ketiganya, termasuk fondasi jembatan R1 (trigonometri, geometri analitik, fungsi, pemetaan, kompleks, induksi, penjumlahan, dan determinan dasar). Pendalaman di domain berikutnya tidak menggugurkan materi fondasi. Setelah prasyarat ini, Precalculus mengorganisasi fungsi dan trigonometri yang dibutuhkan Kalkulus. Calculus I membangun limit, turunan dan integral dasar. Linear Algebra memperluas geometri menjadi sistem linear dan ruang vektor. Calculus II meneruskan integrasi dan deret.
 
 Kelulusan per domain: mampu menjelaskan definisi sendiri, melakukan derivasi, menyelesaikan soal baru, memberikan kontra-contoh, dan membaca syarat teorema. Target 80% dengan remediasi konsep kritis. Tidak ada jadwal wajib lulus.
 
 ## Penulisan
 
-Baca [rencana Basic Math](books/basic-math/README.md), lalu halaman domain berikutnya dari tabel. Naskah 0.1, 1.1, 1.2 serta [geometri 5.1](books/basic-math/geometry/ch05-01-points-lines-distance.md) sudah tersedia; urutan penulisan selanjutnya 0.2, 0.3, 1.3 kemudian bab Basic Math yang belum ada, sebelum Precalculus. Buku berkembang secara bertahap.
+Baca [rencana Basic Math](books/basic-math/README.md), lalu halaman domain berikutnya dari tabel. Naskah 0.1, 1.1, 1.2 serta [geometri 5.1](books/basic-math/geometry/ch05-01-points-lines-distance.md) sudah tersedia; urutan penulisan selanjutnya 0.2, 0.3, 1.3 kemudian 1.4, aljabar lengkap, seluruh geometri (mulai lanjutan 5.2), dan fondasi jembatan, sebelum Precalculus. Buku berkembang secara bertahap.
 
 [Rencana komputasi sebelumnya disimpan untuk fase berikutnya](roadmap/COMPUTING-DEFERRED.md). Arsip itu bukan urutan aktif.

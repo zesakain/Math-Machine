@@ -10,7 +10,7 @@ Buku ini merupakan satu karya ajar orisinal dengan sumber akademik yang dinyatak
 
 Serge Lang. *Basic Mathematics*. Addison-Wesley Publishing Company, 1971.
 
-- **Diperiksa:** Foreword hlm. ix–xii; daftar isi hlm. xiii–xv; Bab 1 §1–§3 hlm. 5–18.
+- **Diperiksa:** Foreword hlm. ix–xii; daftar isi lengkap hlm. xiii–xv (diperiksa ulang pada salinan PDF tambahan dengan penomoran cetak yang sama; 17 bab dan interlude); Bab 1 §1–§3 hlm. 5–18.
 - **Peran:** fondasi bilangan asli/bulat, interpretasi geometris, hukum operasi, penalaran dari aturan dasar ke hasil turunan, integrasi aljabar dan geometri. Pada bab fondasi, konvensi Lang mengenai nol sebagai bilangan asli dibandingkan secara eksplisit dengan R2.
 - **Digunakan di:** Bab 0.1, 1.1, 1.2. Bagian 1 §4–§6, bab 2–17 akan dibaca sesuai kebutuhan, tidak dinyatakan sudah diperiksa.
 - Hak cipta berada pada pemegang haknya. Tidak ada reproduksi PDF atau isi bab.
@@ -21,7 +21,7 @@ Serge Lang. *Basic Mathematics*. Addison-Wesley Publishing Company, 1971.
 
 Wade Ellis dan Denny Burzynski. *Elementary Algebra*. Connexions, Rice University, Houston. Collection revision 8 Mei 2009; PDF 16 Agustus 2010. Edisi koleksi mencantumkan [Creative Commons Attribution 2.0](https://creativecommons.org/licenses/by/2.0/) dan informasi lisensi/atribusi modul pada hlm. 875.
 
-- **Diperiksa:** halaman judul/lisensi, daftar isi, §1.1–1.3 hlm. 7–12; §2.3.2–2.3.3 hlm. 55–57; §2.4 hlm. 63–68; §4.2, hlm. 198–202 dan §4.3 hlm. 206–210.
+- **Diperiksa:** halaman judul/lisensi, daftar isi lengkap (diperiksa ulang melalui daftar isi yang disediakan: bab 1–11, lampiran 12 dan glosarium), §1.1–1.3 hlm. 7–12; §2.3.2–2.3.3 hlm. 55–57; §2.4 hlm. 63–68; §4.2, hlm. 198–202 dan §4.3 hlm. 206–210.
 - **Peran:** arithmetic review, terminologi faktor/produk/pangkat/pecahan, sifat real, perbedaan suku dan faktor, koefisien, persamaan, praktik dan proficiency exam. Naskah Math-Machine menggunakan contoh dan penjelasan orisinal.
 - **Digunakan di:** Bab 0.1, 1.1, 1.2. Kredit halaman dan bagian lebih lanjut ditambahkan setelah diperiksa.
 - Atribusi koleksi secara khusus wajib dipertahankan bila mengambil atau mengadaptasi materi berlisensi; jangan mengasumsikan lisensi terpisah semua modul tanpa pemeriksaan. Tidak ada PDF sumber yang disertakan dalam repositori.
@@ -44,9 +44,13 @@ Bacaan lanjutan di atas belum menjadi sumber kutipan pada Bab 0.1–1.2. Setiap 
 
 Serge Lang dan Gene Murrow. *Geometry: A High School Course*, edisi kedua, Springer New York, 1988. [Halaman resmi penerbit dan daftar isi](https://link.springer.com/book/10.1007/978-1-4757-2022-8). Edisi pertama tahun 1983 berbeda penomoran halaman.
 
-- **Diperiksa:** PDF edisi kedua, halaman judul/hak cipta, daftar isi hlm. v–vii, Introduction hlm. ix–xii, Bab 1 §1–2 hlm. 1–12 (PDF halaman 4–24 sesuai bagian). Sisa bab belum dibaca penuh.
+- **Diperiksa:** PDF edisi kedua, halaman judul/hak cipta, daftar isi hlm. v–vii, Introduction hlm. ix–xii, Bab 1 §1–2 hlm. 1–12 (PDF halaman 4–24 sesuai bagian). Seluruh 55 seksi dalam 12 bab telah dipetakan ulang dengan nomor halaman awal; sisa bab belum dibaca penuh.
 - **Peran:** referensi utama tambahan untuk geometri pada Basic Math, terutama dasar jarak dan sudut, koordinat dan luas, Pythagoras, segitiga, poligon, kongruensi dan kesebangunan, volume, vektor geometris serta transformasi/isometri.
 - **Digunakan:** [Bab 5.1](books/basic-math/geometry/ch05-01-points-lines-distance.md); definisi dan metode pedagogis dirujuk di subbagian. Tidak ada salinan PDF atau gambar buku dimuat di repo.
+
+## Pemetaan cakupan berdasarkan daftar isi
+
+[Peta Basic Math](books/basic-math/README.md) memetakan semua bab dan bagian R1 serta seluruh bab ajar, lampiran, dan glosarium R2 ke urutan orisinal Math-Machine. [Peta geometri](books/basic-math/geometry/README.md) memetakan 55 seksi R8. Ini adalah kredit cakupan dari daftar isi, bukan pernyataan bahwa materi seluruh buku telah dibaca ataupun seluruh naskah sudah ditulis. Pada masing-masing installment, baca bagian sumber yang relevan dan catat halaman spesifik beserta kontribusinya.
 
 ## Sumber sejarah serta etimologi yang digunakan
 

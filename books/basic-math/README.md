@@ -1,35 +1,82 @@
 # Basic Math
 
-**Tujuan:** menguasai aritmetika, aljabar dasar, dan geometri sekolah secara mendalam sebelum fungsi dan kalkulus. Langit-langit materi bukan kecepatan menghitung, tetapi kemampuan menjelaskan alasan setiap operasi, batas makna, dan bukti.
+**Tujuan:** menguasai bilangan, operasi, elementary algebra, geometri sekolah dan fondasi matematika lanjutan sebelum masuk Precalculus. Mulai dari aljabar dasar, tanpa asumsi penguasaan istilah atau teknik. Langit-langitnya bukan kecepatan menghitung, melainkan kemampuan mendefinisikan, menalar, membuktikan dan menerapkan.
 
-## Urutan bab
+## Kontrak cakupan
 
-### A. Aritmetika dan bilangan
+Tiga sumber utama adalah [R1 Serge Lang, Basic Mathematics](../../REFERENCES.md#r1), [R2 Ellis–Burzynski, Elementary Algebra](../../REFERENCES.md#r2) dan [R8 Lang–Murrow, Geometry: A High School Course](../../REFERENCES.md#r8). Peta berikut mengintegrasikan **seluruh 17 bab R1 beserta interlude, 11 bab ajar R2 beserta lampiran, dan 12 bab R8 beserta pengantar**, dengan urutan yang cocok untuk pemula. Satu konsep yang muncul di dua buku dijelaskan utuh bersama kredit keduanya; bukan diulang atau dihapus.
 
-- [0.1 Dari menghitung hingga bilangan bulat](ch00-01-numbers.md) — tersedia.
-- 0.2 Perkalian, hasil kali, pangkat dasar, pembagian, faktor prima, FPB dan KPK — **berikutnya**.
-- 0.3 Pecahan, desimal, rasio, persen, bilangan rasional dan pengantar real — direncanakan.
+Kredit peta: daftar isi R1 hlm. xiii–xv, daftar isi R2 (bab dan nomor seksi teridentifikasi dari dokumen daftar isi lengkap), serta daftar isi R8 hlm. v–vii. Locator pada peta adalah rencana pembacaan, bukan klaim seluruh isi sumber telah diperiksa; lihat register untuk status pembacaan aktual.
 
-### B. Elementary Algebra
+## A. Aritmetika dan bahasa aljabar
 
-- [1.1 Bahasa dan struktur aljabar](ch01-01-language.md) — draf tersedia; pelajari setelah Bab 0.
-- [1.2 Hukum operasi, kesetaraan, dan pembuktian aljabar](ch01-02-operation-laws.md) — draf tersedia.
-- 1.3 Persamaan linear, model dan evaluasi Bab 1.
-- 2. Sistem bilangan, nilai mutlak, urutan dan pertidaksamaan.
-- 3. Pangkat dan akar; notasi ilmiah, polinomial, operasi dan faktorisasi.
-- 4. Pecahan aljabar, persamaan rasional, persamaan kuadrat, dan sistem persamaan elementer.
+| Unit | Fokus dan target | Sumber yang dipetakan |
+|---|---|---|
+| [0.1](ch00-01-numbers.md) | Bilangan dan cara merepresentasikan kuantitas; hitung, nol, bilangan bulat, garis bilangan, penjumlahan/pengurangan. **Tersedia.** | R1 1 §1–2; R2 2.2–2.3, 3.2–3.5 |
+| 0.2 | Perkalian, hasil kali, pangkat bulat positif, pembagian, genap/ganjil, faktor prima, FPB dan KPK, tanda positif/negatif. **Berikutnya.** | R1 1 §3–4; R2 1.2–1.4, 3.6 |
+| 0.3 | Pecahan senilai, rasio, invers perkalian, operasi pecahan, desimal, persen, bilangan rasional, batas pembagian oleh nol. | R1 1 §5–6; R2 1.5–1.8 |
+| [1.1](ch01-01-language.md) | Simbol, variabel, konstanta, suku, faktor, koefisien, ekspresi, persamaan, arti notasi. **Tersedia.** | R1 Interlude; R2 2.2, 4.2–4.4, 4.8 |
+| [1.2](ch01-02-operation-laws.md) | Hukum operasi dan kesetaraan, identitas, logika bukti aljabar, kontra-contoh. **Tersedia.** | R1 1 §2–3, 3 §1; R2 2.4, 4.5 |
+| 1.3 | Persamaan satu variabel: operasi ekuivalen, kasus konstanta nol, bentuk perkalian/pembagian, beberapa operasi, model verbal dan pemeriksaan jawaban. | R2 5.2–5.6 |
+| 1.4 | Membaca teks matematika, pernyataan dan kuantor, himpunan/anggota, hipotesis/kesimpulan, implikasi dan ekuivalensi, bukti dan penyangkal; konsolidasi logika awal. | R1 Interlude §1–4; R2 2.2 |
 
-### C. Geometri sekolah
+## B. Elementary Algebra
 
-Bagian ini tetap termasuk Basic Math, bukan Linear Algebra tingkat universitas. **[Masuk ke High School Geometry](geometry/README.md).**
+| Unit | Fokus dan target | Sumber yang dipetakan |
+|---|---|---|
+| 2.1 | Sistem dan sifat real, rasional/irasional, urutan, kepositifan, nilai mutlak, operasi bertanda; bukti berbasis sifat real. | R1 3 §1–2; R2 2.3–2.4, 3.2–3.6 |
+| 2.2 | Pertidaksamaan linear satu variabel, pembalikan relasi saat perkalian negatif, interval, grafik garis bilangan. | R1 3 §4; R2 5.7, 7.2 |
+| 2.3 | Definisi pangkat, aturan produk/pembagian/pangkat dari pangkat, eksponen nol/negatif, notasi ilmiah dan syarat basis. | R1 3 §3; R2 2.5–2.7, 3.7–3.8 |
+| 3.1 | Klasifikasi polinomial dan persamaan, derajat dan koefisien utama; penjumlahan, pengurangan, perkalian; kuadrat binomial dan selisih kuadrat. | R2 4.4–4.8 |
+| 3.2 | Faktor monomial, keluarkan faktor bersama, faktor terbesar, pengelompokan, bentuk khusus, trinomial dengan koefisien utama satu dan selain satu; verifikasi dengan ekspansi. | R2 6.2–6.8 |
+| 3.3 | Akar utama dan radikal; bentuk ekuivalen, simplifikasi, operasi perkalian/pembagian/penjumlahan/pengurangan, rasionalisasi; hubungan kuadrat dengan nilai mutlak. | R1 3 §3; R2 9.2–9.6 |
+| 3.4 | Persamaan akar dan penerapan; pembatasan domain, solusi semu akibat pengkuadratan, pemeriksaan solusi asli. | R2 9.7 |
+| 4.1 | Ekspresi rasional dan domain, penyederhanaan, kali/bagi, penyebut bersama, tambah/kurang, ekspresi rasional bertingkat, pembagian polinomial dan sisa. | R2 8.2–8.6, 8.9–8.10 |
+| 4.2 | Persamaan rasional dan pemodelan; hilangkan penyebut dengan batas domain, periksa solusi. | R2 8.7–8.8 |
+| 4.3 | Persamaan kuadrat: faktorisasi, mengambil akar, melengkapkan kuadrat, menurunkan rumus umum, diskriminan, grafik dan aplikasi. | R1 Bab 4; R2 10.2–10.8 |
+| 4.4 | Persamaan dua variabel, pasangan solusi, koordinat dan grafik; kemiringan/intersep, bentuk vertikal dan horizontal, temukan persamaan dari titik, daerah pertidaksamaan dua variabel. | R1 2 §1, 8 §1, 10 §4; R2 5.8, 7.3–7.8 |
+| 4.5 | Sistem linear dua/tiga variabel: grafik, substitusi, eliminasi penjumlahan, konsistensi, nol/satu/tak hingga solusi, model dan cek hasil. | R1 2 §1–2; R2 11.2–11.5 |
+| 4.6 | Konsolidasi: tabel simbol, hukum real, rumus dengan domain valid, cara menerjemahkan dan memeriksa masalah terapan, kamus istilah. | R2 12.1–12.4 dan glosarium |
 
-- [5.1 Titik, garis, ruas, jarak, dan bidang](geometry/ch05-01-points-lines-distance.md) — tersedia; 5.2 sudut serta pembuktian menyusul.
-- 6. Koordinat, panjang, luas, Pythagoras, persamaan lingkaran.
-- 7. Segitiga siku-siku, garis tegak lurus, sifat segitiga dan lingkaran.
-- 8. Poligon, kongruensi, dilatasi, dan kesebangunan.
-- 9. Luas permukaan, volume, vektor geometris dan produk titik intuitif.
-- 10. Transformasi, refleksi, rotasi, translasi, isometri dan sintesis pembuktian.
+Tujuan, ringkasan konsep, latihan tambahan, ujian penguasaan dan pembahasan ada untuk setiap bab ajar. R2 memakai struktur tersebut pada bab-babnya; Math-Machine membuat latihan dan evaluasi baru, bukan menyalin kumpulan soal. Semua unit tanpa tautan merupakan rencana dan belum selesai.
 
-Dasar akademik: [R1 Serge Lang, Basic Mathematics](../../REFERENCES.md#r1), [R2 Ellis–Burzynski, Elementary Algebra](../../REFERENCES.md#r2), serta [R8 Serge Lang & Gene Murrow, Geometry: A High School Course](../../REFERENCES.md#r8). Geometri: PDF edisi kedua sudah ditemukan; Bab 5.1 memakai bagian pendahuluan dan R8 Bab 1 §1–2 yang benar-benar telah dibaca.
+## C. High School Geometry (wajib penuh)
 
-**Gerbang penguasaan:** selesaikan soal aritmetika dan aljabar yang belum pernah dilihat, buktikan identitas sederhana, jelaskan konvensi bilangan, dan susun bukti geometri tanpa mengandalkan gambar saja.
+[Masuk ke peta 55 bagian High School Geometry](geometry/README.md). Seluruh 12 bab R8 dipetakan seksi per seksi, termasuk halaman awal sumber dan tujuan pembelajaran.
+
+| Unit | Cakupan | Sumber |
+|---|---|---|
+| [5.1](geometry/ch05-01-points-lines-distance.md), 5.2–5.3 | Titik, garis, ruas, sinar, jarak, sudut, bukti, tegak lurus, segitiga dan refleksi. | R8 Bab 1; R1 5 §1–2, 10 §1–3 |
+| 6.1–6.3 | Koordinat, persamaan garis, luas, Pythagoras, jarak dan lingkaran berdimensi dua/lebih tinggi; titik rasional pada lingkaran sebagai perluasan. | R8 Bab 2–4; R1 5 §3, 8 §1–4, 10 §4 |
+| 7.1 | Garis sumbu/tegak lurus, segitiga sama kaki atau sama sisi dan lingkaran. | R8 Bab 5 |
+| 8.1–8.3 | Poligon, konveksitas, kongruensi, dilatasi, kesebangunan, skala dan keliling/luas lingkaran serta cakram. | R8 Bab 6–8; R1 Bab 7, 9 §1 |
+| 9.1–9.2 | Volume dan luas permukaan ruang, vektor, produk skalar, proyeksi, persamaan garis dan bidang di 3D. | R8 Bab 9–10; R1 9 §2 |
+| 10.1–10.2 | Transformasi, simetri, refleksi, rotasi, translasi, komposisi/invers, karakterisasi isometri, kongruensi dan bukti kriteria Euclid. | R8 Bab 11–12; R1 Bab 6, 9 §1 |
+
+Geometri 5.1 tersedia. Semua unit lain belum ditulis. Vektor konkret dan isometri **wajib Basic Math**; domain Linear Algebra nanti menggeneralisasi dan bukan menggantikan bagian ini.
+
+## D. Jembatan matematika dasar lanjutan (tetap Basic Math)
+
+Setelah geometri, selesaikan materi R1 yang belum tercakup. Bagian ini memberi pengenalan lengkap taraf dasar sebelum pendalaman domain berikutnya. Tidak memerlukan kalkulus atau pemrograman; bila pembuktian formal bergantung pada materi lebih lanjut, bedakan bukti yang telah tersedia dari hasil yang ditunda.
+
+| Unit | Target | Sumber |
+|---|---|---|
+| 11.1 | Radian dari panjang busur, sinus dan kosinus lingkaran satuan, grafik periodik, tangen serta kasus tidak terdefinisi; rumus penjumlahan dan rotasi koordinat. | R1 11 §1–6 |
+| 11.2 | Geometri analitik garis, parabola, elips, hiperbola sebagai lokus; bentuk persamaan dan rotasi hiperbola; hubungan parameter dan bentuk. | R1 12 §1–5 |
+| 12.1 | Fungsi sebagai aturan dengan domain/kodomain, polinomial sebagai fungsi, grafik, eksponensial dan logaritma sebagai invers pada domain tepat. | R1 13 §1–5 |
+| 12.2 | Pemetaan, notasi citra/prapeta, komposisi dan invers ketika ada, bijeksi dan permutasi; kaitan dengan transformasi geometri. | R1 14 §1–3 |
+| 13.1 | Mengapa bilangan kompleks diperlukan, pasangan koordinat, aritmetika, bidang dan bentuk polar; kaitan dengan rotasi. | R1 15 §1–2 |
+| 14.1 | Induksi matematis (basis/langkah), sigma dan jumlah berhingga, deret geometri berhingga serta syarat rasio; bukti rumus penjumlahan. | R1 16 §1–3 |
+| 14.2 | Matriks dan operasi dasar, determinan 2×2 dan 3×3 beserta sifat, interpretasi geometris, Cramer untuk sistem yang memenuhi syarat; bukan teori ruang vektor abstrak. | R1 17 §1–6 |
+
+**Status:** semuanya direncanakan. Trigonometri, fungsi, irisan kerucut, kompleks, barisan dan matriks dilanjutkan pada domain Precalculus/Linear Algebra/Calculus sesuai tingkatnya, tetapi pengenalan R1 tetap bagian Basic Math.
+
+## Audit cakupan sumber sebelum lulus
+
+- **R1:** bab 1–4 → A/B; interlude → A; bab 5–10 → C (persamaan garis juga B); bab 11–17 → D. Semua bagian bernomor terpetakan.
+- **R2:** bab 1 → A; bab 2–3 → A/B; bab 4 → A/B; bab 5 → A/B; bab 6–11 → B; lampiran bab 12 → B. Setiap bab memiliki tujuan, ringkasan, latihan orisinal, pembahasan dan pengujian penguasaan.
+- **R8:** Bab 1–12 → C, semua 55 seksi, termasuk ruang berdimensi lebih tinggi, bola, proyeksi, bidang, dan dekomposisi isometri. Lihat [peta rinci](geometry/README.md).
+
+Satu unit dapat dipecah menjadi banyak installment yang substantif. Jangan menandai unit selesai hanya karena pernah disebut atau dibuatkan kerangka. Urutan next umum: 0.2 → 0.3 → 1.3 → 1.4 → B → C (lanjut dari 5.2) → D; kemajuan 1.1–1.2 dan 5.1 yang sudah tersedia dipertahankan. Tidak beralih ke domain Precalculus sampai gerbang ini dipenuhi.
+
+**Gerbang penguasaan akhir Basic Math:** dapat menjelaskan definisi dan asal istilah, mengerjakan soal baru, membuktikan identitas, membedakan pembuktian dari pengukuran, menggunakan garis/lingkaran dan koordinat, menguasai aljabar kuadrat serta sistem sederhana, menyusun bukti geometri/transformasi, menjelaskan induksi dan pemetaan dasar. Lakukan evaluasi orisinal terpadu dan remediasi apabila ada konsep kritis yang belum dikuasai.
