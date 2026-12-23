@@ -1,29 +1,28 @@
 # Math-Machine
 
-**From Mathematics to Machine & Graphics** adalah satu seri buku teks monolitik yang berkembang dari bilangan dasar menuju engineering compiler dan graphics. Naskah disusun berurutan, tidak melompati prasyarat. Tujuan pembelajaran adalah mengetahui apa, mengapa, bagaimana diketahui, dan bagaimana diterapkan.
+Seri buku matematika monolitik orisinal berbahasa Indonesia. Saat ini fokus pada lima domain matematika. Komputasi ditunda.
 
-## Buku
+**[Baca situs Math-Machine](https://zesakain.github.io/Math-Machine/)**
 
-**[Baca naskah monolitik lengkap yang tersedia saat ini](BOOK.md)** — disusun sesuai urutan dari fondasi, bukan kumpulan tutorial.
+- [Basic Math](https://zesakain.github.io/Math-Machine/basic-math/) — aritmetika, elementary algebra, geometri Lang–Murrow.
+- [Precalculus](https://zesakain.github.io/Math-Machine/precalculus/)
+- [Calculus I](https://zesakain.github.io/Math-Machine/calculus-1/)
+- [Linear Algebra](https://zesakain.github.io/Math-Machine/linear-algebra/)
+- [Calculus II](https://zesakain.github.io/Math-Machine/calculus-2/)
 
-- [Kurikulum induk: 15 jilid, 166 bab inti dan Bab 0 Fondasi](CURRICULUM.md)
-- [Register referensi dan kredit akademik](REFERENCES.md)
-- [Daftar isi sumber Jilid I](books/01-precalculus/README.md)
+[Naskah monolitik](BOOK.md) · [Kurikulum](CURRICULUM.md) · [Kredit akademik](REFERENCES.md)
 
-## Progres penulisan
+## Penulisan
 
-- Bab 0.1 — Dari menghitung hingga bilangan bulat: tersedia.
-- Bab 0.2 — Perkalian, pembagian, faktor, pangkat dan bilangan prima: berikutnya.
-- Bab 0.3 — Pecahan, desimal, persen, dan bilangan real: direncanakan sebelum Bab 1.
-- Bab 1.1–1.2 — Bahasa aljabar dan hukum operasi: naskah lanjutan sudah ada.
-- Bab 1.3 — Persamaan linear dan evaluasi: belum ditulis.
+Materi lengkap saat ini berada di Basic Math: Bab 0.1 dan 1.1–1.2. Bagian berikutnya Bab 0.2, 0.3, lalu 1.3. Domain lain mempunyai rancangan pembelajaran, belum buku lengkap. Setiap pembahasan disertai definisi, etimologi, epistemologi, bukti, contoh, latihan, evaluasi, dan sumber.
 
-**Urutan baca:** selesaikan Bab 0.1–0.3, lalu masuk Bab 1. Buku masih dikembangkan. Bagian yang belum selesai ditandai jelas pada monolit.
+## Membangun situs
 
-## Standar editorial
+```sh
+python -m pip install -r requirements-docs.txt
+python tools/prepare_site.py --write-book
+python -m mkdocs build --strict -f mkdocs.generated.yml
+python -m mkdocs serve -f mkdocs.generated.yml
+```
 
-- Fondasi mengikuti pembahasan Serge Lang, *Basic Mathematics*, dan Wade Ellis–Denny Burzynski, *Elementary Algebra*; referensi lanjutan digunakan sesuai topik.
-- Kredit sumber diberikan di subbagian yang menggunakannya dan dihimpun dalam register referensi. Definisi, intuisi, etimologi, epistemologi, derivasi, dan pengujian dijelaskan perlahan.
-- Penjelasan, model, contoh dan latihan merupakan karya orisinal. PDF dan bagian berhak cipta dari buku referensi tidak disertakan.
-- File di `books/` adalah bagian editorial untuk memudahkan revisi; `BOOK.md` menyatukan seluruh bagian yang sudah ditulis secara monolitik. Setiap iterasi memperbarui keduanya. Untuk ukuran buku akhir, versi cetak/PDF disusun setelah naskah selesai dan diperiksa.
-
+`books/` berisi bagian sumber kanonik; alat tersebut menyusun `BOOK.md` sebagai naskah monolitik, membangun navigasi MkDocs, dan mengonversi blok math agar formula dirender di HTML. GitHub Actions memeriksa dan mempublikasikan hasil build dari main. [Rencana komputasi arsip](roadmap/COMPUTING-DEFERRED.md) tidak dipublikasi dalam navigasi matematika aktif.

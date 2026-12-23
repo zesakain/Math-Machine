@@ -38,6 +38,16 @@ Wade Ellis dan Denny Burzynski. *Elementary Algebra*. Connexions, Rice Universit
 
 Bacaan lanjutan di atas belum menjadi sumber kutipan pada Bab 0.1–1.2. Setiap rujukan materi spesifik akan mendapat ID, bagian, halaman yang benar, dan jenis kontribusinya setelah bagian sumber selesai diperiksa. Rujukan teknis C/C++, LLVM, Vulkan, PBRT, dan penelitian lain akan ditambahkan sesuai bab.
 
+### R8
+
+**Serge Lang dan Gene Murrow, Geometry: A High School Course**
+
+Serge Lang dan Gene Murrow. *Geometry: A High School Course*, edisi kedua, Springer New York, 1988. [Halaman resmi penerbit dan daftar isi](https://link.springer.com/book/10.1007/978-1-4757-2022-8). Edisi pertama tahun 1983 berbeda penomoran halaman.
+
+- **Status:** judul, dua pengarang, edisi, tahun, dan daftar isi penerbit telah diverifikasi. Teks penuh edisi unggahan belum tersedia untuk pemeriksaan pada saat penataan kurikulum; tidak ada klaim halaman bab telah dibaca.
+- **Peran:** referensi utama tambahan untuk geometri pada Basic Math, terutama dasar jarak dan sudut, koordinat dan luas, Pythagoras, segitiga, poligon, kongruensi dan kesebangunan, volume, vektor geometris serta transformasi/isometri.
+- Tambahkan kredit pada bab spesifik bersama halaman yang benar setelah sumber teks lengkap diperiksa. Tidak ada salinan PDF atau gambar dari buku dimuat di repo.
+
 ## Sumber sejarah serta etimologi yang digunakan
 
 ### H1

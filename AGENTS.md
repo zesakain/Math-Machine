@@ -1,16 +1,21 @@
 # Panduan kerja Math-Machine
 
-## Naskah
+## Scope saat ini
 
-- Pengguna membaca satu naskah terintegrasi melalui `BOOK.md`; buku ditulis menurut `CURRICULUM.md`. Bagian sumber bernomor pada folder `books/` membantu menyunting dan menyusun naskah secara bertahap.
-- Perbarui bagian sumber, monolit, indeks, dan referensi secara atomik. Jangan membuat tulisan yang lepas dari urutan prasyarat atau meninggalkan monolit usang. Jangan menyatakan bagian selesai sebelum isi, nomor, perhitungan, dan latihan diverifikasi.
-- Pada posisi saat ini, urutan berikut adalah Bab 0.2, 0.3, 1.3, lalu Bab 2 dan seterusnya. Bab 1.1–1.2 telah ada namun ditempatkan setelah fondasi agar alur pembacaan berkesinambungan.
-- Format judul dan penomoran konsisten; saat menyusun monolit, ubah tautan relatif bab ke lokasi yang tepat di root, serta pertahankan semua blok persamaan dan referensi.
+- Hanya matematika dalam lima direktori kanonik: `books/basic-math/`, `books/precalculus/`, `books/calculus-1/`, `books/linear-algebra/`, dan `books/calculus-2/`.
+- Basic Math mewajibkan fondasi aritmetika, elementary algebra, dan geometri sekolah berdasarkan R1 Lang, R2 Ellis–Burzynski, dan R8 Lang–Murrow.
+- Komputasi, C/C++, compiler, LLVM, graphics, Vulkan dan capstone ditunda sampai pemilik meminta fase tersebut. Rencana sebelumnya diarsipkan di `roadmap/COMPUTING-DEFERRED.md`.
+- Urutan berikutnya: 0.2, 0.3, 1.3, lalu sisa Basic Math (termasuk geometri) sebelum Precalculus. Jangan memperlakukan placeholder sebagai materi selesai.
 
-## Rujukan dan pedagogi
+## Naskah dan situs
 
-- Setiap kali memakai suatu sumber, catat ID, judul, pengarang, edisi/tahun, bagian dan halaman yang telah dibaca atau tautan sumber primer. Beri kredit sedekat mungkin pada subbagian materi. Tambahkan ke `REFERENCES.md` dalam commit yang sama. Bedakan sumber yang diperiksa dengan bacaan direncanakan. Gunakan Lang dan Ellis–Burzynski secara mendalam pada fondasi aljabar/aritmetika; gunakan buku lain menurut peta kurikulum dan bukti yang diperiksa.
-- Tiap istilah baru diberi etimologi yang dapat diverifikasi (atau tandai riwayat belum terverifikasi), definisi intuitif dan formal, contoh/noncontoh, batas penggunaan, serta kredit. Tiap klaim diberi status epistemologis: definisi, aturan dasar, teorema, asumsi, model, uji, atau estimasi.
-- Tulis uraian dan soal orisinal, jangan menyalin atau menerjemahkan bab buku referensi, jangan memasukkan PDF atau informasi privat.
-- Periksa matematis seluruh contoh, solusi dan kunci latihan secara independen. Evaluasi penguasaan dibuat tanpa kunci dalam bagian yang sama. Jangan membuat klaim sudah diuji tanpa hasil aktual.
-- Commit bertipe `docs:` yang jelas; hindari force-push, penghapusan konten pengguna, atau perubahan repository yang tidak berkaitan dengan penulisan.
+- Satu buku monolitik `BOOK.md` dibuat dari bagian sumber canonical di `books/`. Jangan edit BOOK secara terpisah; gunakan `python tools/prepare_site.py --write-book` atau susun keluaran yang identik, lalu verifikasi `--check-book`. Jika menambah bagian, gunakan judul H1 dan nomor file yang terurut, update indeks domain dan register sumber.
+- Jalankan `python tools/prepare_site.py --check-book` dan `python -m mkdocs build --strict -f mkdocs.generated.yml`. Jangan commit hasil build, cache atau docs generated. GitHub Pages dibangun oleh Actions. Pertahankan lima bagian navigasi.
+- Perbarui naskah, monolit, indeks, dan atribusi secara atomik; verifikasi isi hasil commit dan status deployment. Direktori `books/01-precalculus/` berisi tautan kompatibilitas lama saja.
+
+## Pedagogi, sumber dan kualitas
+
+- Setiap istilah teknis baru dijelaskan eksplisit: padanan, etimologi terverifikasi, definisi intuitif/formal, contoh/noncontoh dan syarat. Setiap klaim diberi dasar epistemologis yang tepat; pisahkan contoh/bukti/definisi/asumsi/model/pengukuran.
+- Kredit sumber nyata di subbagian yang menggunakannya dengan edisi dan halaman yang telah diperiksa, kemudian perbarui `REFERENCES.md`. Jangan mengklaim membaca full text jika hanya daftar isi. Jangan memalsukan halaman atau etimologi.
+- Seluruh bahan ajar, latihan dan ilustrasi ditulis orisinal dengan penalaran langkah demi langkah. Jangan menyalin PDF, isi buku berhak cipta, data privat atau kredensial. Periksa kekonsistenan definisi dan hitung semua kunci latihan secara independen.
+- Commit scoped `docs:`, no force-push, jangan menghapus perubahan pengguna. Hasil verifikasi harus jujur.

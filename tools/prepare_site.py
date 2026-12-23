@@ -1,0 +1,167 @@
+"""Assemble the monolithic book and prepare the five-domain MkDocs site."""
+from __future__ import annotations
+
+import argparse
+import json
+import posixpath
+import re
+import shutil
+from pathlib import Path
+from urllib.parse import urlsplit
+
+ROOT = Path(__file__).resolve().parents[1]
+DOCS = ROOT / ".site-docs"
+REPO = "https://github.com/zesakain/Math-Machine/blob/main/"
+DOMAINS = (
+    ("basic-math", "Basic Math"),
+    ("precalculus", "Precalculus"),
+    ("calculus-1", "Calculus I"),
+    ("linear-algebra", "Linear Algebra"),
+    ("calculus-2", "Calculus II"),
+)
+SLOTS = {
+    "ch00-02-arithmetic.md": "Bab 0.2 — Perkalian, pembagian, faktor dan bilangan prima",
+    "ch00-03-rational.md": "Bab 0.3 — Pecahan, desimal, persen dan bilangan real",
+    "ch01-03-equations.md": "Bab 1.3 — Persamaan linear, model dan evaluasi akhir",
+}
+LINK = re.compile(r"(\]\()([^)\s]+)(\))")
+MATH = re.compile(r"^" + chr(96)*3 + r"math[ \t]*\n(.*?)^" + chr(96)*3 + r"[ \t]*$", re.M | re.S)
+
+
+def read(path: str) -> str:
+    return (ROOT / path).read_text(encoding="utf-8")
+
+
+def write(path: Path, content: str) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(content, encoding="utf-8", newline="\n")
+
+
+def chapters(slug: str) -> dict[str, str]:
+    folder = ROOT / "books" / slug
+    return {p.name: f"books/{slug}/{p.name}" for p in sorted(folder.glob("ch*.md"))}
+
+
+def rewrite_links(text: str, source: str, targets: dict[str, str] | None = None) -> str:
+    """Rebase relative links from a source file to monolith or generated site."""
+    def replace(match: re.Match[str]) -> str:
+        raw = match[2]
+        if raw.startswith(("#", "//", "mailto:")) or urlsplit(raw).scheme:
+            return match[0]
+        name, marker, fragment = raw.partition("#")
+        resolved = posixpath.normpath(posixpath.join(posixpath.dirname(source), name))
+        if targets is None:
+            destination = resolved
+        else:
+            mapped = targets.get(resolved)
+            destination = (posixpath.relpath(mapped, posixpath.dirname(targets[source]) or ".")
+                           if mapped is not None else REPO + resolved)
+        return match[1] + destination + (marker + fragment if marker else "") + match[3]
+    return LINK.sub(replace, text)
+
+
+def normalize_headings(text: str, slug: str, name: str) -> str:
+    """Domain H2, chapter H3, lower headings retain their relative hierarchy."""
+    result = []
+    in_fence = False
+    for i, line in enumerate(text.split("\n")):
+        if line.startswith(chr(96)*3):
+            in_fence = not in_fence
+        elif not in_fence:
+            heading = re.match(r"^(#{1,6})( .*)$", line)
+            if heading:
+                # Chapter 1.1 from the original Page used H1 for its subsections.
+                extra = 1 if slug == "basic-math" and name == "ch01-01-language.md" and i != 0 else 0
+                line = "#" * min(6, len(heading[1]) + 2 + extra) + heading[2]
+        result.append(line)
+    return "\n".join(result)
+
+
+def make_book() -> str:
+    parts = [
+        "# Math-Machine — Naskah matematika monolitik",
+        "*Naskah dalam pengembangan. Lima domain matematika; komputasi ditunda.*",
+        "[Kurikulum](CURRICULUM.md) · [Register referensi](REFERENCES.md)",
+        "Urutan: Basic Math → Precalculus → Calculus I → Linear Algebra → Calculus II. "
+        "Bagian yang belum ditulis diberi status yang eksplisit."
+    ]
+    for slug, label in DOMAINS:
+        parts += [f"## {label}", f"[Peta domain](books/{slug}/README.md)"]
+        entries = chapters(slug)
+        if slug == "basic-math":
+            names = sorted(set(entries) | set(SLOTS))
+        else:
+            names = sorted(entries)
+        if not names:
+            parts.append("*Bab lengkap belum tersedia; lihat peta domain.*")
+        for name in names:
+            if name not in entries:
+                parts.append(f"### {SLOTS[name]}\n\n*Belum ditulis.*")
+                continue
+            path = entries[name]
+            parts.append(normalize_headings(rewrite_links(read(path), path), slug, name).strip())
+    parts += ["## Referensi", "Kredit per bagian terdapat dalam naskah. "
+              "Lihat [register referensi lengkap](REFERENCES.md)."]
+    return "\n\n".join(parts) + "\n"
+
+
+def title(text: str) -> str:
+    first = text.splitlines()[0]
+    if not first.startswith("# "):
+        raise ValueError("Each chapter must begin with an H1")
+    return first[2:]
+
+
+def prepare_site(book: str) -> None:
+    if DOCS.exists():
+        shutil.rmtree(DOCS)  # Fixed, generated path only.
+    DOCS.mkdir()
+    targets = {
+        "web/index.md": "index.md",
+        "CURRICULUM.md": "curriculum.md",
+        "REFERENCES.md": "references.md",
+        "BOOK.md": "book.md",
+        "README.md": "index.md",
+    }
+    nav = [{"Beranda": "index.md"}]
+    for slug, label in DOMAINS:
+        index = f"books/{slug}/README.md"
+        targets[index] = f"{slug}/index.md"
+        items = [{"Peta pembelajaran": targets[index]}]
+        for path in chapters(slug).values():
+            target = f"{slug}/{Path(path).name}"
+            targets[path] = target
+            items.append({title(read(path)): target})
+        nav.append({label: items})
+    nav.extend([{"Kurikulum": "curriculum.md"}, {"Referensi": "references.md"},
+                {"Naskah utuh": "book.md"}])
+    for source, target in targets.items():
+        if source == "README.md":
+            continue
+        content = book if source == "BOOK.md" else read(source)
+        content = rewrite_links(content, source, targets)
+        # GitHub-native math fences become MathJax display equations via Arithmatex.
+        content = MATH.sub(lambda m: "$$\n" + m[1].strip() + "\n$$", content)
+        write(DOCS / target, content)
+    shutil.copytree(ROOT / "web" / "assets", DOCS / "assets")
+    write(ROOT / "mkdocs.generated.yml",
+          json.dumps({"INHERIT": "mkdocs.yml", "nav": nav}, ensure_ascii=False, indent=2) + "\n")
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser()
+    mode = parser.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--write-book", action="store_true")
+    mode.add_argument("--check-book", action="store_true")
+    args = parser.parse_args()
+    book = make_book()
+    if args.write_book:
+        write(ROOT / "BOOK.md", book)
+    elif read("BOOK.md") != book:
+        raise SystemExit("BOOK.md is out of sync; run python tools/prepare_site.py --write-book")
+    prepare_site(book)
+    print(f"Prepared {len(DOMAINS)} math domains and monolithic book.")
+
+
+if __name__ == "__main__":
+    main()

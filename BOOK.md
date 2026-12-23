@@ -1,30 +1,20 @@
-# Math-Machine — From Mathematics to Machine & Graphics
+# Math-Machine — Naskah matematika monolitik
 
-*Naskah monolitik edisi pengembangan. Satu perjalanan utuh dari bilangan dasar, matematika, pemrograman sistem, compiler dan LLVM, sampai graphics dan Vulkan.*
+*Naskah dalam pengembangan. Lima domain matematika; komputasi ditunda.*
 
-## Pengantar pembaca
+[Kurikulum](CURRICULUM.md) · [Register referensi](REFERENCES.md)
 
-Kita mulai dengan bilangan dan aritmetika sebagaimana ditekankan oleh Serge Lang serta Ellis–Burzynski. Tujuannya memahami konsep dari dasar, disertai etimologi, epistemologi, definisi, derivasi, latihan, dan aplikasi. Materi orisinal, sementara setiap sumber yang menjadi landasan dikreditkan secara spesifik.
+Urutan: Basic Math → Precalculus → Calculus I → Linear Algebra → Calculus II. Bagian yang belum ditulis diberi status yang eksplisit.
 
-[Kurikulum induk](CURRICULUM.md) · [Register referensi](REFERENCES.md)
+## Basic Math
 
-### Urutan Jilid I
+[Peta domain](books/basic-math/README.md)
 
-1. Bab 0 — Fondasi bilangan dan aritmetika.
-2. Bab 1 — Bahasa aljabar.
-3. Bab 2 dan seterusnya — mengikuti kurikulum induk.
-
-Naskah berkembang secara bertahap. Bagian yang belum ditulis disisipkan pada posisi yang semestinya, bukan ditambahkan di belakang tanpa memperhatikan urutan.
-
----
-
-# Jilid I — Basic Mathematics & Elementary Algebra
-
-## Bab 0.1 — Dari menghitung hingga bilangan bulat
+### Bab 0.1 — Dari menghitung hingga bilangan bulat
 
 *Jilid I: Basic Mathematics & Elementary Algebra. Landasan sebelum aljabar simbolis.*
 
-### Mengapa buku ini dimulai dari bilangan?
+#### Mengapa buku ini dimulai dari bilangan?
 
 Kita akan mempelajari matematika sebelum berbicara tentang compiler, grafis, atau bahasa pemrograman. Karena tujuan akhirnya adalah engineering, mungkin kamu bertanya: mengapa harus kembali membahas angka 0, 1, 2, dan −1? Bukankah semua orang sudah mengenalnya?
 
@@ -34,7 +24,7 @@ Serge Lang memulai *Basic Mathematics* dengan bilangan bulat dan interpretasinya
 
 Bab ini ditulis untuk pembaca yang mungkin sudah dapat menghitung tetapi ingin memahami aritmetika dari awal. Tidak ada kalkulus, tidak ada kode yang perlu dipahami, dan belum ada rumus aljabar yang harus dihafal.
 
-#### Tujuan bagian ini
+##### Tujuan bagian ini
 
 Setelah menyelesaikannya, kamu mampu:
 
@@ -48,9 +38,9 @@ Setelah menyelesaikannya, kamu mampu:
 
 Belajar dengan kertas. Ketika angka muncul, gambarkan maknanya, terutama tanda minus. Bila contoh tampak terlalu mudah, coba jelaskan dengan kata-katamu sendiri mengapa jawabannya benar. Ini standar berbeda dari menghitung cepat.
 
-### 1. Bilangan bukan benda yang sedang dihitung
+#### 1. Bilangan bukan benda yang sedang dihitung
 
-#### 1.1 Pertanyaan dari dunia nyata
+##### 1.1 Pertanyaan dari dunia nyata
 
 Letakkan di atas meja tiga pensil dan ambil tiga batu. Benda-benda itu berbeda dalam bentuk, ukuran, bahan dan kegunaan. Akan tetapi, bila pertanyaannya hanya “berapa banyak?”, kita memberi jawaban yang sama.
 
@@ -58,7 +48,7 @@ Tidak setiap sifat pensil dan batu perlu dibawa ke dalam perhitungan. Kita dapat
 
 Inilah yang kita maksud dengan **abstraksi**.
 
-#### Kartu istilah pertama
+##### Kartu istilah pertama
 
 | Istilah | Pembentukan atau akar kata | Makna yang dipakai dalam bab |
 |---|---|---|
@@ -74,7 +64,7 @@ Misalnya bilangan 3 dapat ditulis “3”, “tiga”, atau “III”. Bentuk tu
 
 Jika ada dua wadah kosong, keduanya mempunyai nol objek di dalamnya. Kesamaan jumlah tidak membuat wadah itu benda yang sama. Kita hanya menyatakan satu kesamaan dalam aspek tertentu.
 
-#### 1.2 Menghitung berarti menyocokkan
+##### 1.2 Menghitung berarti menyocokkan
 
 Bayangkan satu baris berisi lima kartu. Hitunglah satu per satu:
 
@@ -90,7 +80,7 @@ Jika kamu tanpa sengaja menghitung satu kartu dua kali, hasil hitung tidak lagi 
 
 **Korespondensi (correspondence)** adalah hubungan pencocokan; kata ini terbentuk dari gagasan *correspond*, saling bersesuaian. Kelak kita akan memformalkan satu-ke-satu dalam teori fungsi. Di sini intuisi yang dibutuhkan sederhana: jangan menghitung dua kartu dengan satu label, dan jangan memakai dua label untuk kartu yang sama.
 
-#### 1.3 Bilangan urutan dan bilangan jumlah
+##### 1.3 Bilangan urutan dan bilangan jumlah
 
 “Ini kartu kelima” menjawab pertanyaan tentang posisi dalam urutan. “Ada lima kartu” menjawab pertanyaan tentang banyaknya.
 
@@ -105,9 +95,9 @@ Perbedaan ini penting untuk programmer: elemen pada indeks 0 mungkin merupakan e
 
 *Landasan konsep:* [R1, Bab 1 §1, hlm. 5–6](REFERENCES.md#r1). Analogi kartu dan konteks indeks adalah pengembangan baru untuk buku ini.
 
-### 2. Nol dan penamaan kumpulan bilangan
+#### 2. Nol dan penamaan kumpulan bilangan
 
-#### 2.1 Mengapa kita memerlukan nol?
+##### 2.1 Mengapa kita memerlukan nol?
 
 Jika kita hanya mengenal 1, 2, 3, dan seterusnya, kita tidak bisa memberikan nilai hitung pada sebuah kotak dengan isi kosong. Kita membutuhkan bilangan nol.
 
@@ -125,7 +115,7 @@ Kalimat pertama menyatakan banyaknya objek. Kalimat kedua menetapkan titik refer
 
 Jadi jangan langsung menyamakan semua konteks nol dengan “tidak terjadi apa-apa”.
 
-#### 2.2 Bilangan cacah dan bilangan asli
+##### 2.2 Bilangan cacah dan bilangan asli
 
 Untuk menghitung benda utuh, kita gunakan kumpulan:
 
@@ -163,7 +153,7 @@ Ini latihan epistemologi pertama. Jika dua buku menggunakan simbol berbeda, jang
 
 *Kredit sumber langsung:* [R1, Bab 1 §1, hlm. 5](REFERENCES.md#r1); [R2, §2.3.3, hlm. 56](REFERENCES.md#r2). Notasi N₀/N₊ adalah pilihan editorial untuk menghindari ambiguitas.
 
-#### 2.3 Tidak ada bilangan cacah terbesar
+##### 2.3 Tidak ada bilangan cacah terbesar
 
 Bayangkan seseorang mengklaim bilangan cacah terbesar adalah 1.000.000. Tambahkan satu: 1.000.001 masih merupakan bilangan cacah dan lebih besar. Maka klaimnya salah.
 
@@ -173,9 +163,9 @@ Ini bukan argumen bahwa sebuah komputer memiliki memori tanpa batas. Kita sedang
 
 Istilah **tak berhingga (infinite)** berkaitan dengan Latin infinitus, tanpa batas yang selesai. Di sini kita hanya memerlukan gagasan tidak ada elemen terakhir. Kita belum membahas definisi formal tak hingga, kardinalitas, atau limit.
 
-### 3. Garis bilangan: ruang untuk angka
+#### 3. Garis bilangan: ruang untuk angka
 
-#### 3.1 Membangun garis perlahan
+##### 3.1 Membangun garis perlahan
 
 Kita tidak membutuhkan grafik komputer. Ambillah penggaris atau kertas.
 
@@ -192,7 +182,7 @@ Kita tidak membutuhkan grafik komputer. Ambillah penggaris atau kertas.
 
 Arah ke kanan dipilih sebagai arah positif. Ini konvensi. Dalam suatu sistem vertikal, kita mungkin memilih atas sebagai positif. Yang penting adalah menyatakannya dan menjaga konsistensinya.
 
-#### 3.2 Kartu istilah geometri
+##### 3.2 Kartu istilah geometri
 
 **Garis bilangan (number line).** Gabungan kata number dan line. Ia merupakan representasi koordinat bilangan pada sebuah garis. Gambar garis di layar hanyalah ilustrasi untuk objek matematis yang ideal.
 
@@ -208,7 +198,7 @@ Jika origin atau unit berubah, angka koordinat suatu titik fisik dapat ikut beru
 
 *Kredit sumber langsung:* [R1, Bab 1 §1, hlm. 5–7](REFERENCES.md#r1); [R2, §2.3.2, hlm. 55–56](REFERENCES.md#r2).
 
-#### 3.3 Mengapa angka negatif muncul?
+##### 3.3 Mengapa angka negatif muncul?
 
 Bayangkan karakter berdiri di titik nol dan hanya boleh bergerak pada satu jalan lurus. Kita ingin membedakan dua posisi berjarak tiga unit dari origin: satu di kanan, satu di kiri.
 
@@ -234,7 +224,7 @@ Dengan perluasan ini, pengurangan 2−5 tidak lagi memaksa kita keluar dari kump
 
 **Catatan sejarah dan etimologi.** Label *negative* berhubungan dengan negare, menyangkal atau meniadakan. Dalam matematika, negatif mempunyai definisi urutan yang tepat: bilangan negatif lebih kecil dari nol. Tanda minus di depan suatu ekspresi tidak selalu berarti hasilnya negatif; kita akan melihat hal ini segera.
 
-#### 3.4 Apa yang berarti lebih besar?
+##### 3.4 Apa yang berarti lebih besar?
 
 Dalam representasi garis bilangan dengan arah kanan positif, suatu bilangan yang terletak lebih ke kanan lebih besar daripada bilangan yang terletak lebih ke kiri.
 
@@ -250,7 +240,7 @@ Ketika kita tidak memedulikan arah dan hanya ingin mengetahui jarak bilangan dar
 
 Nol berada di antara semua bilangan bulat positif dan negatif. Nol sendiri bukan positif atau negatif.
 
-#### 3.5 Posisi, perpindahan, dan jarak bukan konsep yang sama
+##### 3.5 Posisi, perpindahan, dan jarak bukan konsep yang sama
 
 Misalkan karakter bergerak dari posisi −4 ke posisi +2 pada garis.
 
@@ -267,9 +257,9 @@ Perhatikan tanda positif dan negatif menyatakan arah perpindahan pada model satu
 
 Kesalahan menggabungkan posisi dan perpindahan adalah salah satu sumber masalah pemodelan gerak. Jika origin berada di lokasi berbeda dari yang kamu perkirakan, koordinat berubah meskipun posisi relatif antarobjek tetap.
 
-### 4. Penjumlahan: bergerak pada garis bilangan
+#### 4. Penjumlahan: bergerak pada garis bilangan
 
-#### 4.1 Istilah dan arti pertama
+##### 4.1 Istilah dan arti pertama
 
 **Penjumlahan (addition)** berasal dari keluarga Latin addere, menambahkan. Dalam konteks hitung, penjumlahan dapat menggabungkan banyaknya dua kelompok benda tanpa tumpang tindih. Pada garis bilangan, penjumlahan bilangan bulat dapat diinterpretasikan sebagai perpindahan yang digabungkan.
 
@@ -287,7 +277,7 @@ Jika kita melakukan 4+0, tidak ada perpindahan. Posisi akhir tetap 4.
 
 Maka nol berfungsi sebagai unsur yang tidak mengubah nilai dalam penjumlahan. Nama formal unsur identitas akan dijelaskan di Bab 1.2.
 
-#### 4.2 Menambahkan bilangan negatif
+##### 4.2 Menambahkan bilangan negatif
 
 Sekarang hitung 4+(−6).
 
@@ -308,7 +298,7 @@ Contoh ketiga: −4+(−7). Mulai di −4, bergerak tujuh unit lagi ke kiri, sam
 
 *Kredit konsep:* [R1, Bab 1 §1, hlm. 6–8](REFERENCES.md#r1); [R2, Bab 3 §3.4, tercantum sebagai pembahasan addition of signed numbers dalam daftar isi](REFERENCES.md#r2). Penjelasan kasus di atas merupakan contoh baru, bukan latihan yang disalin dari sumber.
 
-#### 4.3 Lawan atau invers aditif
+##### 4.3 Lawan atau invers aditif
 
 Dari titik 0, +5 adalah lima unit ke kanan; −5 lima unit ke kiri. Gerakan +5 dilanjutkan −5 mengembalikan kita ke posisi semula. Ekspresinya:
 
@@ -336,7 +326,7 @@ Argumen lebih umum tentang keunikan invers dan lawan dari lawan akan dibuktikan 
 
 *Kredit langsung:* [R1, Bab 1 §1, hlm. 7–8](REFERENCES.md#r1). Lang secara khusus membedakan “minus a” dari asumsi bahwa −a selalu merupakan bilangan negatif.
 
-#### 4.4 Menyusun langkah lebih dari dua
+##### 4.4 Menyusun langkah lebih dari dua
 
 Misalkan posisi awal −2, perpindahan +5, kemudian −3.
 
@@ -354,9 +344,9 @@ Kita melihat sesuatu yang kelak dinamai asosiativitas penjumlahan. Belum diperlu
 
 Dua perubahan posisi yang menghasilkan perpindahan bersih 2 unit tidak harus memiliki jarak tempuh total 2 unit, karena sebagian gerakan mungkin saling meniadakan. Jangan kehilangan informasi yang sebenarnya ingin diukur.
 
-### 5. Pengurangan: perubahan dan lawan
+#### 5. Pengurangan: perubahan dan lawan
 
-#### 5.1 Definisi kerja
+##### 5.1 Definisi kerja
 
 **Pengurangan (subtraction)** berkaitan dengan Latin subtrahere, menarik atau mengambil. Sebagai konsep hitung awal, mengurangi tiga benda dari tujuh benda menyisakan empat. Pada bilangan bulat, kita memperluas pengurangan dengan mengartikan a−b sebagai a+(−b).
 
@@ -374,7 +364,7 @@ Manfaat definisi ini terlihat ketika b negatif. Apa arti 7−(−3)? Kita menamb
 
 Jangan menghafal “dua minus jadi plus” tanpa mengerti struktur. Minus yang pertama dalam 7−(−3) merupakan operasi pengurangan. Minus yang kedua ada pada bilangan yang dikurangkan. Yang kita lakukan adalah menambahkan invers aditif dari bilangan −3.
 
-#### 5.2 Dua tanda minus yang berbeda peran
+##### 5.2 Dua tanda minus yang berbeda peran
 
 Bandingkan:
 
@@ -383,7 +373,7 @@ Bandingkan:
 
 Kedua bentuk memiliki simbol minus lebih dari satu. Namun “ada dua atau tiga minus” bukan alasan untuk menggabungkannya menjadi tanda tertentu. Lihat struktur ekspresi: bilangan awal mana, operasi pengurangan mana, dan bilangan yang dikurangi apa.
 
-#### 5.3 Selisih sebagai perubahan posisi
+##### 5.3 Selisih sebagai perubahan posisi
 
 Jika karakter mulai dari posisi −6 dan berakhir di −1, perubahan posisi adalah akhir dikurangi awal:
 
@@ -403,7 +393,7 @@ Hasil negatif, berarti perpindahan bersih lima unit ke arah kiri.
 
 Perhatikan kedua arah memberikan besar perpindahan yang sama, tetapi tandanya berlawanan. Karena itu pengurangan umumnya tidak dapat dibalik urutannya tanpa mengubah hasil.
 
-#### 5.4 Diagram berarah dengan satuan
+##### 5.4 Diagram berarah dengan satuan
 
 Bayangkan kamera bergerak pada satu rel yang menggunakan sentimeter. Posisi awal 30 cm relatif origin. Posisi akhir −10 cm.
 
@@ -421,7 +411,7 @@ Jika ingin menyatakan delta posisi dalam meter, 40 cm = 0,4 m. Jadi perpindahan 
 
 Penggunaan simbol delta ini merupakan jembatan yang akan muncul lagi dalam kalkulus.
 
-### 6. Mengenali pola tanpa mengklaim terlalu banyak
+#### 6. Mengenali pola tanpa mengklaim terlalu banyak
 
 Kita telah melihat:
 
@@ -443,7 +433,7 @@ hasilnya berbeda: 5 dan −5. Kita menemukan contoh yang membantah dugaan bahwa 
 
 Ini tidak berarti setiap contoh dapat membuktikan hukum untuk seluruh bilangan. Lang menggunakan aturan operasi dasar secara eksplisit lalu menurunkan konsekuensinya; kita akan mengikuti struktur epistemologis itu. [R1, Bab 1 §2, hlm. 8–11](REFERENCES.md#r1).
 
-### 7. Penerapan kecil: hitung state secara konsisten
+#### 7. Penerapan kecil: hitung state secara konsisten
 
 Ada sebuah sistem sederhana: jumlah item tersedia awalnya 6. Ketika aksi pemain dilakukan, sistem menambah 4 item, kemudian mengonsumsi 7.
 
@@ -466,9 +456,9 @@ Dengan demikian:
 
 Satu representasi bilangan dapat memiliki makna yang berbeda. Engineer harus mendefinisikan aturan penggunaan data, bukan sekadar tipe datanya.
 
-### 8. Latihan
+#### 8. Latihan
 
-#### A. Bilangan, representasi, konvensi
+##### A. Bilangan, representasi, konvensi
 
 1. Sebutkan tiga representasi berbeda dari bilangan 5.
 2. Apakah sebuah kotak kosong membuktikan bahwa nol tidak ada sebagai bilangan? Jelaskan.
@@ -477,7 +467,7 @@ Satu representasi bilangan dapat memiliki makna yang berbeda. Engineer harus men
 5. Mengapa tidak ada bilangan cacah terbesar?
 6. Apakah Lang dan Ellis berbeda tentang nilai nol, atau tentang penamaan kumpulan bilangan asli? Jelaskan.
 
-#### B. Garis bilangan dan tanda
+##### B. Garis bilangan dan tanda
 
 7. Gambar garis bilangan −5 hingga 5; lingkari −3, 0, 2.
 8. Pilih tanda <, =, atau > untuk −7 dan −2.
@@ -486,7 +476,7 @@ Satu representasi bilangan dapat memiliki makna yang berbeda. Engineer harus men
 11. Tentukan lawan aditif 11, −8, dan 0.
 12. Apa perbedaan perpindahan dan jarak tempuh ketika karakter pergi lalu kembali ke origin?
 
-#### C. Penjumlahan dan pengurangan
+##### C. Penjumlahan dan pengurangan
 
 13. Hitung 8+(−5) dengan interpretasi langkah.
 14. Hitung −7+10.
@@ -499,7 +489,7 @@ Satu representasi bilangan dapat memiliki makna yang berbeda. Engineer harus men
 21. Mulai dari −4, lakukan perpindahan +7, −5, +2: berapa posisi akhir?
 22. Apakah a−b=b−a untuk semua bilangan bulat? Gunakan contoh penyangkal baru.
 
-#### D. Aplikasi nyata
+##### D. Aplikasi nyata
 
 23. Posisi awal kamera −12 cm, posisi akhir +8 cm. Tentukan perpindahannya.
 24. Kamera bergerak dari origin ke +6 m dan kembali ke origin. Tentukan perpindahan dan jarak tempuh.
@@ -508,7 +498,7 @@ Satu representasi bilangan dapat memiliki makna yang berbeda. Engineer harus men
 27. Tentukan perubahan posisi pada garis dari +9 unit ke −7 unit. Beri interpretasi tanda.
 28. Jelaskan dengan kata-katamu sendiri mengapa angka −1 dapat sah sebagai posisi tetapi tidak sebagai jumlah item yang tersedia.
 
-### 9. Pembahasan latihan
+#### 9. Pembahasan latihan
 
 1. 5, lima, V (Romawi).
 2. Tidak. Nol adalah bilangan yang menyatakan banyak benda pada kumpulan kosong.
@@ -539,7 +529,7 @@ Satu representasi bilangan dapat memiliki makna yang berbeda. Engineer harus men
 27. −7−9=−16 unit. Berpindah 16 unit ke arah negatif.
 28. Posisi memakai tanda untuk membedakan arah terhadap origin, jumlah item utuh yang tersedia tidak dapat kurang dari nol dengan definisi model tersebut.
 
-### 10. Evaluasi penguasaan
+#### 10. Evaluasi penguasaan
 
 Kerjakan tanpa melihat pembahasan sebelumnya. Jelaskan alasan.
 
@@ -554,7 +544,7 @@ Kerjakan tanpa melihat pembahasan sebelumnya. Jelaskan alasan.
 
 Target penguasaan: sedikitnya enam jawaban sah, termasuk soal 3, 6 dan 7. Bila keliru pada tanda atau pembedaan jarak/perpindahan, gambar kembali garis bilangannya dan ulang dengan angka baru.
 
-### 11. Rujukan bagian ini
+#### 11. Rujukan bagian ini
 
 - **R1 — Serge Lang**, *Basic Mathematics*, Addison-Wesley, 1971, Bab 1 “Numbers”, §1, hlm. 5–8 dan awal §2 hlm. 8–11. Kredit: struktur pembahasan bilangan bulat, nol, origin, garis bilangan, penjumlahan bertanda, lawan aditif, dan peralihan dari aturan ke pembuktian.
 - **R2 — Wade Ellis dan Denny Burzynski**, *Elementary Algebra*, Connexions, Rice University, koleksi 2010, §1.1–1.2 hlm. 7–8 dan §2.3.2–2.3.3 hlm. 55–57; juga daftar isi §3.3–3.6 untuk perencanaan materi. Kredit: penekanan pada arithmetic review, terminologi garis bilangan, konvensi klasifikasi natural/whole/integer, dan urutan latihan.
@@ -563,29 +553,25 @@ Target penguasaan: sedikitnya enam jawaban sah, termasuk soal 3, 6 dan 7. Bila k
 
 [Lihat register referensi](REFERENCES.md).
 
-### 12. Ke mana kita melangkah?
+#### 12. Ke mana kita melangkah?
 
 Bagian 0.2 membahas perkalian, faktor dan hasil kali, pangkat sebagai perkalian berulang, pembagian bilangan bulat, kelipatan, faktor prima, FPB dan KPK. Bagian 0.3 akan membangun pecahan, desimal, persen, bilangan rasional, dan pengantar bilangan real. Setelah itu kita masuk ke Bab 1, bahasa dan struktur aljabar, dengan semua bahan yang diperlukan telah diperkenalkan secara eksplisit.
 
----
+### Bab 0.2 — Perkalian, pembagian, faktor dan bilangan prima
 
-## Bab 0.2 — Perkalian, pembagian dan faktor
+*Belum ditulis.*
 
-*Bagian ini berada dalam urutan penulisan berikutnya. Belum tersedia.*
+### Bab 0.3 — Pecahan, desimal, persen dan bilangan real
 
-## Bab 0.3 — Pecahan, desimal, persen, dan sistem bilangan real
+*Belum ditulis.*
 
-*Bagian ini akan ditulis setelah Bab 0.2, sebelum membaca Bab 1.*
-
----
-
-## Bab 1.1 — Bahasa dan struktur aljabar
+### Bab 1.1 — Bahasa dan struktur aljabar
 
 *From Mathematics to Machine & Graphics — Jilid I, Bab 1, Bagian 1 dari 3*
 
 **Edisi mendalam.** Naskah orisinal Math-Machine. Bagian ini membahas bahasa dan objek aljabar. Bagian 2 akan membahas hukum operasi dan pembuktian ekuivalensi; Bagian 3 akan membahas penyelesaian persamaan linear, model, dan evaluasi bab utuh.
 
-### Pendahuluan: Mengapa kita membutuhkan aljabar?
+#### Pendahuluan: Mengapa kita membutuhkan aljabar?
 
 Misalkan setiap kali kamu menambahkan satu objek dekoratif ke dunia game, jumlah geometri yang harus disimpan bertambah. Kamu tahu bahwa satu objek menyumbang 120 segitiga. Bila ada 3 objek, jumlahnya 360 segitiga. Bila ada 8 objek, jumlahnya 960. Apa yang akan kamu lakukan jika jumlah objek dapat berubah setiap frame?
 
@@ -606,7 +592,7 @@ Sekarang satu hubungan mewakili semua nilai n yang kita izinkan. Kita tidak lagi
 
 Mari simpan dulu pertanyaan itu. Dalam bab ini kamu akan belajar perangkat intelektual untuk menjawabnya. Bukan secara spesifik untuk segitiga, melainkan untuk keluarga persoalan yang memiliki hubungan sejenis.
 
-#### 1.1 Tujuan pembelajaran dan prasyarat
+##### 1.1 Tujuan pembelajaran dan prasyarat
 
 Pada akhir bagian ini, kamu harus dapat:
 
@@ -618,15 +604,15 @@ Pada akhir bagian ini, kamu harus dapat:
 6. membedakan ekspresi, persamaan, dan identitas;
 7. menyatakan mengapa kesamaan hasil pada satu contoh tidak cukup untuk menyatakan dua ekspresi ekuivalen.
 
-Prasyarat: [Bab 0.1 — bilangan bulat](books/01-precalculus/ch00-01-numbers.md), diikuti bagian fondasi 0.2–0.3 untuk perkalian, pembagian, pecahan dan desimal. Kamu perlu mengenali operasi tambah, kurang, kali, bagi, pecahan sederhana, dan bilangan negatif. Bila belum lancar, tidak masalah: kotak remedial dan contoh dalam bab ini akan menunjukkan kembali bagian yang dipakai. Belum diperlukan koordinat dua dimensi, kalkulus, bahasa C, atau pengetahuan compiler.
+Prasyarat: [Bab 0.1 — bilangan bulat](books/basic-math/ch00-01-numbers.md), diikuti bagian fondasi 0.2–0.3 untuk perkalian, pembagian, pecahan dan desimal. Kamu perlu mengenali operasi tambah, kurang, kali, bagi, pecahan sederhana, dan bilangan negatif. Bila belum lancar, tidak masalah: kotak remedial dan contoh dalam bab ini akan menunjukkan kembali bagian yang dipakai. Belum diperlukan koordinat dua dimensi, kalkulus, bahasa C, atau pengetahuan compiler.
 
 **Tes prasyarat singkat.** Kerjakan tanpa kalkulator. (a) 7 + (−4); (b) 3 × 8; (c) 20 ÷ 5; (d) 1/2 + 1/4. Hasilnya masing-masing 3, 24, 4, dan 3/4. Jika ada satu yang belum dipahami, tanyakan alasannya dan gunakan latihan remedial di bagian operasi berikutnya. Ini pemeriksaan awal, bukan ujian kelulusan.
 
-### 1.2 Objek dan representasi
+#### 1.2 Objek dan representasi
 
 *Kredit akademik bagian ini:* [R1, Foreword hlm. ix–xii](REFERENCES.md#r1), tentang penalaran dari dasar dan hubungan aplikasi; contoh representasi adalah pengembangan orisinal.
 
-#### Kartu istilah — bilangan, numeralia, simbol, representasi, abstraksi
+##### Kartu istilah — bilangan, numeralia, simbol, representasi, abstraksi
 
 - **Bilangan (number):** objek matematika yang dapat menyatakan jumlah, ukuran, atau posisi; kata *number* sampai ke bahasa Inggris melalui bahasa Prancis dan Latin *numerus*. Bilangan tiga bukan bantalan fisik di meja dan bukan tinta berbentuk “3”. Kita bisa menyatakan jumlah tiga benda berbeda dengan bilangan yang sama.
 - **Numeralia atau lambang bilangan (numeral):** tulisan yang menyatakan bilangan. Berasal dari keluarga kata Latin *numerus*; “3”, “III”, dan “tiga” adalah representasi berbeda dari bilangan yang sama dalam konteks ini.
@@ -642,7 +628,7 @@ Inilah mengapa matematika dapat digunakan pada banyak bidang. Operasi 3 + 2 tida
 
 Konsep ini penting bagi engineer. Tiga meter ditambah dua meter menjadi lima meter. Tiga meter ditambah dua detik tidak menghasilkan “lima meter”. Walaupun tulisannya menggunakan angka, objek dengan satuan berbeda tidak otomatis dapat dijumlahkan.
 
-#### Perbedaan antara nama dan objek
+##### Perbedaan antara nama dan objek
 
 Tulislah empat bentuk berikut:
 
@@ -656,7 +642,7 @@ Namun bentuknya tetap penting. Misalnya kita ingin mengetahui apakah suatu tulis
 
 Ini akan muncul kembali ketika kita membuat compiler: ada perbedaan antara struktur teks program dan makna programnya. Untuk sekarang, jangan menghafal tahap-tahap compiler. Ingat satu ide ini: **dua representasi yang berbeda dapat memiliki makna yang sama**.
 
-#### Bagaimana kita mengetahui dua bentuk itu sama?
+##### Bagaimana kita mengetahui dua bentuk itu sama?
 
 Kita dapat menggunakan arti penjumlahan dan pembagian yang sudah ditetapkan di dalam sistem bilangan. Dari definisi operasi, 2 + 2 menghasilkan 4 dan pembagian 8 dengan 2 juga menghasilkan 4. Kita tidak memerlukan observasi tentang dunia fisik untuk membuktikan kesamaan itu.
 
@@ -670,15 +656,15 @@ Pisahkan sejak sekarang:
 
 Jika model matematis menghasilkan angka yang salah karena asumsi tentang objek salah, bukan berarti hukum penjumlahannya salah.
 
-##### Latihan pikir 1
+###### Latihan pikir 1
 
 Apakah tanda “1”, “I” (angka Romawi), dan “satu” merupakan tiga bilangan berbeda? Tidak. Pada penafsiran normal yang disebutkan, ketiganya menyatakan bilangan yang sama. Tetapi tiga tulisan itu merupakan tiga representasi berbeda. Mengubah tulisan belum tentu mengubah objek yang ditulis.
 
-### 1.3 Dari satu nilai ke keluarga nilai
+#### 1.3 Dari satu nilai ke keluarga nilai
 
 *Kredit akademik:* [R2, §4.2–4.3, hlm. 198–210](REFERENCES.md#r2), dari hubungan simbol, nilai, dan evaluasi. Pembahasan parameter/domain dan konteks engineering dikembangkan di naskah ini.
 
-#### Kartu istilah — variabel, konstanta, unknown, parameter, nilai, domain
+##### Kartu istilah — variabel, konstanta, unknown, parameter, nilai, domain
 
 **Variabel (variable).** Berasal dari Latin *variābilis*, sesuatu yang dapat berubah, berhubungan dengan *variāre*. [Merriam-Webster](https://www.merriam-webster.com/dictionary/variable). Pada aljabar, simbol seperti x dapat mewakili salah satu nilai dari kumpulan yang diizinkan. “Dapat berubah” bukan berarti ia harus bergerak terhadap waktu. Ia bisa mewakili satu bilangan yang belum diketahui.
 
@@ -692,7 +678,7 @@ Apakah tanda “1”, “I” (angka Romawi), dan “satu” merupakan tiga bila
 
 **Domain.** Kata domain berhubungan dengan gagasan wilayah kekuasaan, melalui Prancis/Latin *dominium*. Domain suatu ekspresi adalah kumpulan nilai yang diizinkan untuk masuk sehingga semua operasi yang dinyatakan mempunyai makna; definisi fungsi yang lebih formal dipelajari dalam Bab 5. Domain bukan nama folder atau alamat internet dalam konteks matematika.
 
-#### Variabel bukan kotak ajaib yang berubah sesuka hati
+##### Variabel bukan kotak ajaib yang berubah sesuka hati
 
 Perhatikan pernyataan berikut.
 
@@ -714,7 +700,7 @@ Jika kemunculan pertama x = 3 dan kemunculan kedua x = 5, hasilnya memang 8. Tet
 
 Kita belum mencari metode paling cepat menyelesaikan persamaan. Kita sedang menyepakati bagaimana kalimat matematika dibaca.
 
-#### Variabel mempunyai beberapa peran
+##### Variabel mempunyai beberapa peran
 
 | Situasi | Penulisan | Peran simbol |
 |---|---|---|
@@ -726,7 +712,7 @@ Kita belum mencari metode paling cepat menyelesaikan persamaan. Kita sedang meny
 
 Huruf tidak menentukan peran. Kita bisa memilih t sebagai unknown, x sebagai konstanta, atau n sebagai parameter. Konvensi nama membantu komunikasi, tetapi definisi menentukan arti.
 
-#### Apa yang diizinkan sebagai nilai?
+##### Apa yang diizinkan sebagai nilai?
 
 Kembali ke contoh jumlah objek n. Apakah n = 2,5 diizinkan? Biasanya tidak jika kita menghitung objek utuh. Apakah n = −4 diizinkan? Tidak sebagai banyaknya objek fisik. Maka domain yang wajar adalah bilangan cacah: 0, 1, 2, 3, dan seterusnya.
 
@@ -744,7 +730,7 @@ Jika x = 0, kita harus membagi 12 dengan nol. Pembagian menanyakan bilangan q ya
 
 Satu peringatan: kalkulator atau komputer mungkin mengembalikan error, infinity, atau bentuk lain untuk pembagian tertentu tergantung aturan implementasi. Itu tidak mengubah definisi pembagian pada bilangan real yang sedang kita gunakan.
 
-##### Contoh lengkap 1 — anggaran segitiga
+###### Contoh lengkap 1 — anggaran segitiga
 
 Jumlah dekorasi n, anggaran 1700 segitiga, dan biaya geometri 120 segitiga per objek. Untuk n = 12:
 
@@ -768,11 +754,11 @@ Empat belas objek muat dalam anggaran; lima belas tidak. Karena setiap penambaha
 
 Ini contoh pertama mengapa domain merupakan bagian dari persoalan, bukan detail tambahan yang dapat diabaikan.
 
-### 1.4 Ekspresi dan struktur operasinya
+#### 1.4 Ekspresi dan struktur operasinya
 
 *Kredit akademik:* [R2, §4.2.2, hlm. 198](REFERENCES.md#r2), definisi ekspresi. Uraian struktur terluar dan pohon operasi adalah tambahan orisinal.
 
-#### Kartu istilah — ekspresi, operasi, operand, evaluasi, notasi
+##### Kartu istilah — ekspresi, operasi, operand, evaluasi, notasi
 
 **Ekspresi (expression).** Berasal dari keluarga kata *express*, menyatakan atau mengeluarkan makna dalam bentuk tertentu. Dalam aljabar awal, ekspresi adalah bilangan, simbol variabel, atau gabungan bermakna dengan operasi yang dapat dievaluasi pada masukan yang sah. Misalnya 5, x, x + 5, dan 2(x + 5). Suatu ekspresi tidak wajib mempunyai tanda sama dengan.
 
@@ -784,7 +770,7 @@ Ini contoh pertama mengapa domain merupakan bagian dari persoalan, bukan detail 
 
 **Notasi (notation).** Berhubungan dengan Latin *nota*, tanda. Notasi adalah sistem penulisan yang memungkinkan ide dinyatakan secara ringkas. Tanda kurung dan tanda operasi adalah bagian dari notasi; tidak semua tanda memiliki arti universal.
 
-#### Ekspresi tidak sama dengan instruksi yang harus langsung diselesaikan
+##### Ekspresi tidak sama dengan instruksi yang harus langsung diselesaikan
 
 Bentuk 2x + 3 belum mempunyai satu hasil numerik jika x belum ditetapkan. Tetapi ekspresi ini tetap bermakna: pilih x yang sah, kalikan dengan 2, lalu tambahkan 3.
 
@@ -810,7 +796,7 @@ Dengan x = 4:
 
 Kesimpulan: huruf dan angka yang sama tidak menjamin ekspresi menyatakan operasi yang sama. Kita harus membaca hubungan antarbagiannya.
 
-#### Membaca dari struktur terluar
+##### Membaca dari struktur terluar
 
 Coba baca 4(2x − 1) + 3. Operasi terluar adalah penjumlahan. Di sebelah kiri penjumlahan ada perkalian 4 dengan (2x − 1); di sebelah kanan ada bilangan 3. Di dalam kurung ada pengurangan; di sebelah kiri pengurangan ada perkalian 2 dengan x.
 
@@ -842,7 +828,7 @@ Evaluasi untuk x = 5:
 
 Tidak ada langkah yang melompati struktur operasi.
 
-#### Tanda kurung dan urutan operasi
+##### Tanda kurung dan urutan operasi
 
 Tanda kurung memberi tahu bahwa isi kurung harus dianggap satu bagian ekspresi. Tanpa tanda kurung, gunakan konvensi prioritas berikut untuk operasi yang kita kenal:
 
@@ -861,11 +847,11 @@ Prioritas adalah kesepakatan penulisan untuk membuat struktur jelas. Tanda kurun
 
 Kesalahan membaca konvensi bukan karena angka “berbohong”. Kita salah menguraikan struktur yang diwakili tulisan.
 
-### 1.5 Suku, faktor, koefisien, dan eksponen
+#### 1.5 Suku, faktor, koefisien, dan eksponen
 
 *Kredit akademik:* [R2, §4.2.3–4.2.14, hlm. 198–202](REFERENCES.md#r2), khususnya pembedaan suku dan faktor, koefisien, serta pangkat.
 
-#### Kartu istilah — suku, faktor, produk, koefisien, eksponen
+##### Kartu istilah — suku, faktor, produk, koefisien, eksponen
 
 - **Suku (term):** dari hubungan kata historis *terminus*, batas. Dalam bentuk penjumlahan aljabar, suku adalah bagian yang dijumlahkan; tanda negatif termasuk dalam nilainya bila pengurangan dipandang sebagai penambahan lawan. Suku ditentukan oleh struktur dan tingkat pengelompokannya.
 - **Faktor (factor):** dari keluarga Latin *facere*, membuat; secara teknis, bagian-bagian yang dikalikan untuk membentuk hasil perkalian.
@@ -891,7 +877,7 @@ Misalnya x = 2: 3x = 6, sedangkan x³ = 8.
 
 Tetapi pada x = 0 keduanya bernilai 0. Mengapa contoh nol tidak membuktikan keduanya identik? Karena klaim bahwa dua ekspresi sama untuk semua x mensyaratkan kesamaan untuk setiap x yang sah. Kita sudah menemukan satu x yang membedakannya: x = 2. Satu contoh penyangkal sudah cukup untuk menolak klaim universal.
 
-#### Menentukan suku
+##### Menentukan suku
 
 Lihat ekspresi:
 
@@ -933,7 +919,7 @@ Pada tingkat terluar terdapat dua suku: 2(x + 6) dan −y. Di dalam faktor (x + 
 
 Setelah kita mengembangkan 2(x + 6) menjadi 2x + 12, bentuk teratas memuat tiga suku; nilai ekspresinya tidak berubah. **Jumlah suku adalah sifat bentuk, bukan nilai semata-mata.**
 
-#### Koefisien relatif terhadap fokus
+##### Koefisien relatif terhadap fokus
 
 Ekspresi 7ax dapat dibaca sebagai 7 × a × x. Jika kita memilih ax sebagai bagian yang dipelajari, koefisien numeriknya 7. Jika kita mempelajari perubahan terhadap x sambil menganggap a tetap, koefisien x adalah 7a. Jika kita mempelajari a dengan x tetap, koefisien a adalah 7x.
 
@@ -941,7 +927,7 @@ Dalam bentuk 7x² + 4x − 1, bila x adalah variabel utama, koefisien x² adalah
 
 Mengapa kita peduli? Karena informasi koefisien suatu bentuk akan memberi kita cara membaca hubungan. Nanti dalam y = mx + b, angka m akan berkaitan dengan perubahan y per satu perubahan x. Tapi untuk saat ini cukup pahami bahwa pengali menentukan berapa banyak kontribusi dari bagian lain.
 
-#### Kesalahan khas: pembatalan suku seperti pembatalan faktor
+##### Kesalahan khas: pembatalan suku seperti pembatalan faktor
 
 Misalnya seseorang menulis:
 
@@ -959,17 +945,17 @@ Pada ekspresi berbeda, (6x)/x, x memang merupakan faktor dari pembilang. Untuk x
 >
 > Jangan membatalkan sesuatu karena bentuknya tampak mirip. Tanyakan dulu apakah objek itu faktor utuh dalam perkalian, apakah inversnya ada, dan apa yang terjadi pada domainnya.
 
-### 1.6 Substitusi: memberikan nilai pada simbol
+#### 1.6 Substitusi: memberikan nilai pada simbol
 
 *Kredit akademik:* [R2, §4.3.3–4.3.5, hlm. 207–209](REFERENCES.md#r2), penilaian numerik melalui substitusi; semua soal di sini ditulis ulang secara mandiri.
 
-#### Kartu istilah — substitusi dan tanda negatif
+##### Kartu istilah — substitusi dan tanda negatif
 
 **Substitusi (substitution).** Berhubungan dengan Latin *substituere*, menempatkan sesuatu sebagai pengganti. Dalam evaluasi, substitusi berarti menggantikan setiap kemunculan simbol dengan nilai yang telah ditetapkan sesuai penafsirannya. Penggantian tidak boleh berubah-ubah di tengah ekspresi.
 
 Tanda minus mempunyai dua pemakaian yang perlu dibedakan. Dalam 7 − 3, tanda minus menyatakan operasi pengurangan. Dalam −3, tanda minus menyatakan lawan penjumlahan dari 3. Istilah *minus* berasal dari Latin yang berkaitan dengan “kurang” atau “lebih sedikit”. Kurung membantu menentukan apakah tanda negatif melekat pada suatu nilai atau apakah operasi pengurangan dilakukan di tingkat lain.
 
-##### Contoh 5 — substitusi dengan nilai negatif
+###### Contoh 5 — substitusi dengan nilai negatif
 
 Evaluasi 2x² − 3y + 5 ketika x = −3 dan y = 4.
 
@@ -999,7 +985,7 @@ Langkah 4: hitung operasi tambah/kurang dari kiri ke kanan. 18 − 12 = 6, lalu 
 
 Mengapa kita menulis (−3)²? Supaya tanda negatif menjadi bagian dari nilai yang dipangkatkan. Bentuk −3², tanpa kurung, lazimnya berarti −(3²) = −9; bentuk (−3)² memiliki arti berbeda.
 
-##### Contoh 6 — dua simbol, nilai yang sama
+###### Contoh 6 — dua simbol, nilai yang sama
 
 Evaluasi xy + x ketika x = 2 dan y = 2.
 
@@ -1009,7 +995,7 @@ Evaluasi xy + x ketika x = 2 dan y = 2.
 
 Tidak ada larangan bahwa dua variabel berbeda kebetulan memperoleh nilai sama. Simbol berbeda hanya berarti kita tidak memaksakan nilainya sama dalam semua kasus.
 
-##### Contoh 7 — mengevaluasi dengan pecahan
+###### Contoh 7 — mengevaluasi dengan pecahan
 
 Evaluasi (3/2)a − 1/4 ketika a = 1/2.
 
@@ -1021,17 +1007,17 @@ Evaluasi (3/2)a − 1/4 ketika a = 1/2.
 
 Alasannya: perkalian pecahan dapat dihitung dengan mengalikan pembilang dan penyebut, lalu pengurangan pecahan dengan penyebut sama dilakukan pada pembilang. Jika aturan pecahan belum lancar, ulangi operasi ini dengan gambar satu persegi yang dibagi menjadi empat bagian. Tiga bagian dikurangi satu bagian menyisakan dua dari empat, yaitu setengah.
 
-##### Contoh 8 — kapan substitusi tidak menghasilkan nilai
+###### Contoh 8 — kapan substitusi tidak menghasilkan nilai
 
 Evaluasi 5/(x − 2) dengan x = 2.
 
 Setelah substitusi, penyebutnya 2 − 2 = 0. Kita tidak dapat membagi 5 dengan 0 dalam bilangan real. Maka jawaban yang benar bukan 0 atau 5, melainkan **tidak terdefinisi untuk x = 2**.
 
-### 1.7 Tanda sama dengan sebagai hubungan
+#### 1.7 Tanda sama dengan sebagai hubungan
 
 *Kredit akademik:* [R2, §4.3.2, hlm. 207](REFERENCES.md#r2), definisi persamaan. [H2, MacTutor](REFERENCES.md#h2) memberi sumber riwayat simbol kesamaan.
 
-#### Kartu istilah — kesamaan, persamaan, identitas, ekuivalensi, proposisi
+##### Kartu istilah — kesamaan, persamaan, identitas, ekuivalensi, proposisi
 
 **Kesamaan (equality).** Berkaitan dengan Latin *aequalis*, sama. Dalam matematika, tanda = menyatakan bahwa kedua sisi menunjukkan nilai atau objek yang sama dalam konteks yang ditetapkan. Robert Recorde memperkenalkan notasi itu dalam bukunya tahun 1557; dua garis sejajar dengan panjang sama menggambarkan gagasan kesamaan. [Sejarah simbol](https://mathshistory.st-andrews.ac.uk/Miller/mathsym/relation/).
 
@@ -1056,7 +1042,7 @@ Sekarang bandingkan:
 
 Tanda > adalah hubungan urutan, bukan operasi yang mengeluarkan bilangan sebagaimana +. Bab 2 akan menguraikan syarat urutan dan pertidaksamaan secara formal.
 
-#### Relasi kesamaan yang dapat diandalkan
+##### Relasi kesamaan yang dapat diandalkan
 
 Untuk bilangan real, kesamaan memiliki tiga sifat mendasar. Kita namai dan artikan satu per satu.
 
@@ -1070,7 +1056,7 @@ Dari sifat transitif kita boleh menulis rantai 2 + 3 = 5 = 10/2. Semuanya menyat
 
 Tulisan 4 + 2 = 6 × 3 = 18 justru salah. Sisi tengah 6 × 3 bernilai 18, sedangkan awal 4 + 2 bernilai 6. Tanda = dalam rantai harus benar bagi setiap pasangan yang disambungkan. Jika maksudnya menambahkan operasi lanjutan, tulis dua kalimat: 4 + 2 = 6, kemudian hasil 6 dikalikan 3 menjadi 18. Jangan jadikan tanda = sebagai tanda “lanjut ke langkah berikut”.
 
-#### Identitas versus persamaan kondisi
+##### Identitas versus persamaan kondisi
 
 Pertimbangkan dua klaim:
 
@@ -1083,13 +1069,13 @@ Klaim pertama tidak berlaku untuk semua x; ia memiliki kondisi tertentu. Klaim k
 
 Kita belum membuktikan semua hukum aritmetika dari aksioma bilangan real. Di tingkat ini, kita menyatakan dengan jelas aturan aritmetika yang dipakai, memeriksa makna dan konsekuensinya, kemudian baru membangun pembuktian yang menggabungkannya.
 
-#### Bentuk berbeda, nilai sama, domain sama?
+##### Bentuk berbeda, nilai sama, domain sama?
 
 Bandingkan E = x/x dan F = 1. Untuk x = 3, E dan F sama-sama 1. Untuk x = −8, keduanya juga 1. Untuk x = 0, E tidak mempunyai nilai sedangkan F mempunyai nilai 1.
 
 Kesimpulannya harus spesifik: keduanya setara pada domain bilangan real selain nol. Kita tidak berhak menyatakan bahwa keduanya identik sebagai ekspresi pada semua bilangan real tanpa menyebut batas domain. Ini bentuk pertama ketelitian yang kelak diperlukan ketika compiler menyederhanakan operasi.
 
-### 1.8 Catatan epistemologi: mengapa contoh dan bukti berbeda?
+#### 1.8 Catatan epistemologi: mengapa contoh dan bukti berbeda?
 
 *Kredit inspirasi pedagogis:* [R1, Foreword hlm. xi](REFERENCES.md#r1) membedakan penguasaan komputasi dari pemahaman bukti. Argumen dan contoh di sini dikembangkan orisinal.
 
@@ -1107,7 +1093,7 @@ Klaim lainnya berbunyi “x/x = 1 untuk setiap x real selain nol”. Mengambil x
 
 Sikap ini akan kita bawa sepanjang seri ini: jangan bertanya hanya apakah sebuah jawaban terlihat benar. Tanyakan jenis klaimnya, kondisi yang diasumsikan, bukti yang diperlukan, dan kasus yang bisa menyangkalnya.
 
-### 1.9 Laboratorium tanpa kode: membaca model sebuah scene
+#### 1.9 Laboratorium tanpa kode: membaca model sebuah scene
 
 Kita belum memerlukan bahasa C. Pakai kertas atau spreadsheet sebagai tabel biasa.
 
@@ -1141,11 +1127,11 @@ Inilah awal intuisi bahwa informasi keluaran dapat kehilangan informasi tentang 
 
 Model ini tidak menyatakan biaya render secara akurat pada perangkat nyata. Jumlah segitiga bukan satu-satunya faktor yang menentukan waktu frame. Kita sedang belajar hubungan hitungan yang ideal, bukan mengklaim benchmark GPU. Itu adalah contoh batas pemodelan yang wajib dinyatakan.
 
-### 1.10 Latihan bertingkat
+#### 1.10 Latihan bertingkat
 
 Kerjakan dengan menulis alasan, bukan hanya angka. Semua soal merupakan latihan orisinal untuk naskah ini. Pertanyaan penilaian terpisah di akhir.
 
-#### A — Membaca objek, simbol, dan perannya
+##### A — Membaca objek, simbol, dan perannya
 
 1. Apakah tulisan 6, 2 × 3, dan 12/2 harus dianggap bilangan berbeda? Jelaskan.
 2. Dalam model P = 40 + 12n, dengan n jumlah objek, identifikasi variabel, konstanta, koefisien, dan domain n yang wajar.
@@ -1153,7 +1139,7 @@ Kerjakan dengan menulis alasan, bukan hanya angka. Semua soal merupakan latihan 
 4. Jelaskan mengapa x+x tidak boleh dievaluasi dengan x pertama 2 dan x kedua 5 dalam satu konteks biasa.
 5. Mana yang benar untuk jumlah objek utuh: n boleh bernilai −3, 0, 2,5, dan 4? Jelaskan pilihanmu.
 
-#### B — Struktur ekspresi
+##### B — Struktur ekspresi
 
 6. Hitung 24 ÷ 6 × 3. Tuliskan pengelompokan yang membuat hasil itu benar.
 7. Bandingkan 9 − 5 − 2 dengan 9 − (5 − 2).
@@ -1163,7 +1149,7 @@ Kerjakan dengan menulis alasan, bukan hanya angka. Semua soal merupakan latihan 
 11. Untuk 9ab, tentukan koefisien ab dan koefisien b bila a diperlakukan tetap.
 12. Dengan x = 3, bandingkan 4x dan x⁴. Apakah keduanya identitas?
 
-#### C — Evaluasi
+##### C — Evaluasi
 
 13. Hitung 7u − 2 jika u = −3.
 14. Hitung −2(x + 5) + 3 jika x = 1.
@@ -1172,7 +1158,7 @@ Kerjakan dengan menulis alasan, bukan hanya angka. Semua soal merupakan latihan 
 17. Evaluasi 9/(t − 3) ketika t = 5 dan ketika t = 3.
 18. Hitung 2(3z + 1) − 5 ketika z = 4. Beri tanda kurung pada struktur operasi.
 
-#### D — Alasan dan penerapan
+##### D — Alasan dan penerapan
 
 19. Tentukan apakah x² = 3x berlaku untuk semua x real. Jika tidak, berikan contoh penyangkal.
 20. Apakah x/x = 1 identitas pada seluruh bilangan real? Nyatakan domain yang tepat.
@@ -1181,7 +1167,7 @@ Kerjakan dengan menulis alasan, bukan hanya angka. Semua soal merupakan latihan 
 23. Jika anggaran T adalah 760 segitiga pada model soal 22, tentukan n maksimum dengan memeriksa dua nilai berurutan pada batas.
 24. Jelaskan dengan contoh mengapa mengetahui jumlah segitiga tidak selalu cukup untuk menyimpulkan jumlah objek bila objek memiliki koefisien geometri berbeda.
 
-### 1.11 Pembahasan latihan
+#### 1.11 Pembahasan latihan
 
 Pisahkan bagian ini dari upaya pertamamu. Jangan gunakan pembahasan untuk menghindari proses berpikir.
 
@@ -1210,7 +1196,7 @@ Pisahkan bagian ini dari upaya pertamamu. Jangan gunakan pembahasan untuk menghi
 23. n = 7: 200 + 525 = 725 ≤ 760. n = 8: 200 + 600 = 800 > 760. Karena koefisiennya 75 positif, semua n lebih besar juga melampaui batas. Maksimum 7.
 24. Contoh: 2 objek dengan 60 segitiga masing-masing dan 3 objek dengan 40 segitiga masing-masing sama-sama menghasilkan 120 segitiga. Jumlah segitiganya sama tetapi jumlah objeknya berbeda.
 
-### 1.12 Evaluasi penguasaan bagian pertama
+#### 1.12 Evaluasi penguasaan bagian pertama
 
 Evaluasi berikut tidak mempunyai kunci pada bagian ini; jawaban dapat diperiksa dengan tutor. Tulis langkah dan alasan.
 
@@ -1225,7 +1211,7 @@ Evaluasi berikut tidak mempunyai kunci pada bagian ini; jawaban dapat diperiksa 
 
 Syarat penguasaan bagian ini: minimal 6 dari 8 jawaban tepat, termasuk soal 4 dan 5; tidak ada miskonsepsi mendasar tentang kesamaan, variabel dan domain. Bila belum, ulangi contoh dengan nilai berbeda. Jangan menghafalkan jawaban.
 
-### Ringkasan dan jembatan
+#### Ringkasan dan jembatan
 
 - Satu objek matematis dapat memiliki banyak representasi.
 - Variabel mewakili nilai yang diizinkan, bukan huruf yang bebas diganti secara tidak konsisten.
@@ -1238,7 +1224,7 @@ Syarat penguasaan bagian ini: minimal 6 dari 8 jawaban tepat, termasuk soal 4 da
 
 Bagian 2 akan menjawab pertanyaan yang sekarang muncul: kapan dua ekspresi benar-benar boleh diubah tanpa mengubah nilai? Kita akan membangun komutativitas, asosiativitas, distributivitas, identitas dan invers, penyederhanaan serta faktorisasi dari alasan yang eksplisit. Bagian 3 membawa kita ke persamaan ekuivalen dan penyelesaian linear lengkap.
 
-### Rujukan dan catatan metode
+#### Rujukan dan catatan metode
 
 Bacaan utama yang diperiksa dari buku referensi:
 
@@ -1249,18 +1235,15 @@ Bacaan utama yang diperiksa dari buku referensi:
 
 Catatan editorial: Lang dan Ellis/Burzynski dipakai untuk menilai kelengkapan materi dan urutan pedagogis; skenario rendering, contoh hitung, pemaparan epistemologi, latihan, dan evaluasi dikembangkan baru untuk kurikulum Math-Machine.
 
-[Lanjut ke Bab 1.2](books/01-precalculus/ch01-02-operation-laws.md) · [Kurikulum induk](CURRICULUM.md)
+[Lanjut ke Bab 1.2](books/basic-math/ch01-02-operation-laws.md) · [Kurikulum induk](CURRICULUM.md)
 
-
----
-
-## Bab 1.2 — Hukum operasi, kesetaraan, dan pembuktian aljabar
+### Bab 1.2 — Hukum operasi, kesetaraan, dan pembuktian aljabar
 
 *Jilid I: Aljabar Dasar & Precalculus. Bab 1, bagian 2 dari 3.*
 
-[Baca bagian sebelumnya](books/01-precalculus/ch01-01-language.md) · [Kembali ke kurikulum](CURRICULUM.md)
+[Baca bagian sebelumnya](books/basic-math/ch01-01-language.md) · [Kembali ke kurikulum](CURRICULUM.md)
 
-### Pendahuluan
+#### Pendahuluan
 
 Pada bagian pertama, kita belajar bahwa 2(x + 3) dan 2x + 3 memiliki struktur berbeda. Kita juga belajar bahwa ekspresi yang memiliki tulisan berbeda dapat memiliki nilai sama untuk seluruh domain yang diizinkan.
 
@@ -1282,7 +1265,7 @@ Kita akan mempelajari hukum dasar dari sudut pandang yang berbeda: aljabar sebag
 
 Akhirnya kamu bukan hanya akan mampu membuka kurung dan menggabungkan suku sejenis. Kamu akan mampu menjelaskan alasan sah di balik setiap langkah, menemukan kesalahan dalam derivasi orang lain, serta mengidentifikasi kondisi yang diperlukan agar transformasi tidak mengubah domain.
 
-### 1. Tujuan penguasaan dan pemeriksaan awal
+#### 1. Tujuan penguasaan dan pemeriksaan awal
 
 Setelah bagian ini, kamu dapat:
 
@@ -1303,11 +1286,11 @@ Cek singkat dari bagian sebelumnya. Tanpa kalkulator, bedakan:
 
 Jika kamu tidak bisa menjelaskan perbedaan salah satu pasangan, baca kembali bagian 1.1 tentang struktur ekspresi, persamaan, dan domain. Jangan menghafal langkah ekspansi sebelum memahami struktur ungkapan yang akan diubah.
 
-### 2. Dari aturan permainan ke teorema
+#### 2. Dari aturan permainan ke teorema
 
 *Kredit akademik:* [R1, Bab 1 §2, hlm. 8–11](REFERENCES.md#r1) dan [R2, §2.4.1–2.4.2, hlm. 63](REFERENCES.md#r2), tentang dasar penalaran operasi dan ketertutupan.
 
-#### 2.1 Kamus istilah sebelum abstraksi
+##### 2.1 Kamus istilah sebelum abstraksi
 
 **Aksioma (axiom).** Dari Yunani axiōma, sesuatu yang dianggap patut atau diterima. Dalam pembahasan matematika, aksioma adalah pernyataan dasar yang diterima dalam sistem yang sedang digunakan. Aksioma bukan dugaan yang boleh diabaikan sesuka hati; ia menentukan struktur yang ingin kita pelajari.
 
@@ -1325,7 +1308,7 @@ Jika kamu tidak bisa menjelaskan perbedaan salah satu pasangan, baca kembali bag
 
 Bila kita menggunakan kata “sistem bilangan real” dalam bagian ini, kita membicarakan kumpulan bilangan yang mencakup bilangan bulat, pecahan, dan bilangan seperti akar 2. Konstruksi rinci bilangan real, sifat urutannya, dan notasi himpunan akan dikembangkan dalam Bab 2. Untuk saat ini, kita menerima aturan penjumlahan dan perkalian real sebagai landasan kerja.
 
-#### 2.2 Mengapa matematika memerlukan titik awal?
+##### 2.2 Mengapa matematika memerlukan titik awal?
 
 Jika seorang siswa diminta membuktikan setiap klaim, ia dapat terus bertanya: apa alasan dari alasan itu? Dan apa alasan dari alasan sebelumnya?
 
@@ -1341,7 +1324,7 @@ Bila kamu melihat gambar dua kotak berisi benda-benda yang berbeda, kamu sedang 
 
 Yang akan menjadi bukti adalah rangkaian alasan sesuai sistem yang kita tetapkan. Dalam kalkulus nanti, perbedaan ini akan menjadi jauh lebih penting: grafik yang terlihat mulus tidak membuktikan kekontinuan atau adanya turunan di setiap titik.
 
-#### 2.3 Ketertutupan: apakah hasil masih berasal dari sistem yang sama?
+##### 2.3 Ketertutupan: apakah hasil masih berasal dari sistem yang sama?
 
 Ambil bilangan bulat 4 dan −7. Hasil penjumlahannya −3, dan hasil perkaliannya −28. Keduanya juga bilangan bulat.
 
@@ -1359,11 +1342,11 @@ Jadi ketertutupan selalu ditanyakan relatif terhadap suatu kumpulan dan suatu op
 
 **Jembatan komputasional.** Jika sebuah bahasa pemrograman memakai bilangan bulat dengan lebar bit tertentu, ia tidak otomatis mempunyai seluruh sifat bilangan bulat tak terbatas yang kita pelajari. Ada batas representasi dan aturan overflow tertentu. Notasi x + y di buku matematika tidak sama dengan semua implementasi operator + di komputer. Jangan mengambil teorema dari satu sistem lalu menggunakannya di sistem lain tanpa menyatakan kesesuaiannya.
 
-### 3. Komutativitas: urutan operand
+#### 3. Komutativitas: urutan operand
 
 *Kredit akademik:* [R1, Bab 1 §2–3, hlm. 8–9, 14](REFERENCES.md#r1); [R2, §2.4.3–2.4.5, hlm. 63–64](REFERENCES.md#r2); [H3](REFERENCES.md#h3) untuk terminologi historis.
 
-#### 3.1 Istilah dan definisi
+##### 3.1 Istilah dan definisi
 
 **Komutatif (commutative).** Berkaitan dengan Latin commutare, mengubah atau menukar. Dalam matematika, suatu operasi biner komutatif bila menukar urutan kedua operand tidak mengubah hasil operasi itu.
 
@@ -1385,7 +1368,7 @@ ab=ba.
 
 Huruf a dan b menyatakan sembarang bilangan real. Rumus tidak hanya untuk a = 2 dan b = 3.
 
-#### 3.2 Intuisi
+##### 3.2 Intuisi
 
 Kamu punya dua kelompok objek. Kelompok pertama berisi 6 dan kelompok kedua berisi 11. Jika setiap kelompok dihitung sekali, menjumlahkan kelompok pertama lalu kedua memberi 17. Menjumlahkan kelompok kedua lalu pertama juga memberi 17.
 
@@ -1393,7 +1376,7 @@ Pada perkalian bilangan cacah, bayangkan persegi panjang dengan 3 baris dan 5 be
 
 Intuisi ini memudahkan kita menerima komutativitas aritmetika. Tetapi pernyataan umum pada real kita gunakan sebagai sifat dasar sistem itu, bukan hanya sebagai kesimpulan dari gambar dengan jumlah benda utuh.
 
-#### 3.3 Apa yang boleh ditukar?
+##### 3.3 Apa yang boleh ditukar?
 
 Pertimbangkan bentuk
 
@@ -1417,7 +1400,7 @@ Pertimbangkan perkalian
 
 Karena tiap bagian merupakan faktor perkalian bilangan real, kita boleh menukarnya menjadi (2y)(5x). Untuk memperoleh 10xy, kita juga perlu mengelompokkan ulang faktor. Itulah tugas hukum asosiatif yang akan kita pelajari sebentar lagi.
 
-#### 3.4 Operasi yang tidak komutatif
+##### 3.4 Operasi yang tidak komutatif
 
 Pengurangan bukan operasi komutatif pada real.
 
@@ -1437,7 +1420,7 @@ Pembagian juga bukan operasi komutatif pada real nonnol.
 
 Akan ada pula operasi dalam linear algebra yang tidak komutatif. Contoh intuitif: mengubah posisi sebuah objek dengan menggesernya kemudian memutarnya biasanya berbeda dari memutar kemudian menggesernya. Nanti kita akan menyatakannya secara formal melalui komposisi dan matriks transformasi. Untuk sementara cukup pahami bahwa komutativitas merupakan sifat operasi tertentu, bukan hak umum untuk menukar semua hal.
 
-#### 3.5 Kesalahan yang sering muncul
+##### 3.5 Kesalahan yang sering muncul
 
 “Karena a + b sama dengan b + a, maka a + b − c sama dengan c + b − a.”
 
@@ -1451,11 +1434,11 @@ a+b-c=b+a-c=-c+a+b.
 
 Kita akan membenarkan secara lengkap bentuk terakhir setelah mendefinisikan pengurangan sebagai penambahan invers.
 
-### 4. Asosiativitas: pengelompokan tanpa menukar urutan
+#### 4. Asosiativitas: pengelompokan tanpa menukar urutan
 
 *Kredit akademik:* [R1, Bab 1 §2–3, hlm. 8–10, 14–15](REFERENCES.md#r1); [R2, §2.4.6–2.4.10, hlm. 65–66](REFERENCES.md#r2).
 
-#### 4.1 Etimologi dan definisi
+##### 4.1 Etimologi dan definisi
 
 **Asosiatif (associative).** Dari keluarga kata associate, berkaitan dengan Latin associare, menggabungkan atau menghubungkan. Operasi biner disebut asosiatif ketika pengelompokan tiga operand dapat diubah tanpa mengubah hasil maupun urutan operand.
 
@@ -1473,7 +1456,7 @@ Perkalian bilangan real memenuhi:
 
 Perbedaannya dengan komutativitas penting. Komutativitas menukar urutan. Asosiativitas mengubah kurung atau pengelompokan. Keduanya adalah sifat berbeda; suatu operasi dapat asosiatif tanpa komutatif.
 
-#### 4.2 Melihat perbedaannya
+##### 4.2 Melihat perbedaannya
 
 Ambil angka 2, 3, dan 8.
 
@@ -1497,7 +1480,7 @@ Pembagian pun tidak asosiatif. (24/6)/2 = 2, sedangkan 24/(6/2) = 8.
 
 Ketika kamu menghilangkan tanda kurung, kamu tidak boleh hanya beranggapan seluruh operasi sama sifatnya. Tentukan operasi yang terjadi di tingkat tersebut.
 
-#### 4.3 Derivasi: mengumpulkan faktor sejenis
+##### 4.3 Derivasi: mengumpulkan faktor sejenis
 
 Sederhanakan (5a)(4b). Semua a dan b bilangan real.
 
@@ -1535,7 +1518,7 @@ Kesimpulan: (5a)(4b) = 20ab.
 
 Mungkin kamu sudah mengetahui cara cepat mengalikannya. Tujuan derivasi panjang ini adalah memastikan kamu tahu **mengapa** itu boleh dilakukan. Dalam latihan selanjutnya kamu dapat menulis secara lebih ringkas, tetapi tetap harus mampu mengembalikan setiap langkah ke hukum yang sah.
 
-#### 4.4 Waspada pada komputasi pendekatan
+##### 4.4 Waspada pada komputasi pendekatan
 
 Asosiativitas penjumlahan pada bilangan real matematis tidak melibatkan pembulatan. Pada representasi floating point komputer, hasil penjumlahan umumnya dibulatkan ke representasi yang tersedia setiap kali suatu operasi dilakukan.
 
@@ -1548,11 +1531,11 @@ Ini contoh model pendidikan tentang pembulatan pada setiap tahap, bukan klaim te
 
 Kesimpulan epistemologis: asosiativitas adalah teorema/sifat dalam model real eksak. Klaim bahwa pengelompokan dapat diubah pada program yang memakai format terbatas memerlukan kontrak semantik dan analisis pembulatan lain. Jangan mencampur dua sistem.
 
-### 5. Identitas dan invers: operasi yang tidak mengubah, atau membatalkan
+#### 5. Identitas dan invers: operasi yang tidak mengubah, atau membatalkan
 
 *Kredit akademik:* [R1, Bab 1 §1–2, hlm. 7–10](REFERENCES.md#r1); [R2, §2.4.14–2.4.15, hlm. 68](REFERENCES.md#r2).
 
-#### 5.1 Definisi
+##### 5.1 Definisi
 
 **Elemen identitas (identity element).** Kata identity terkait Latin idem, yang sama. Untuk suatu operasi, elemen identitas mempertahankan nilai operand lain ketika digunakan dalam operasi tersebut.
 
@@ -1593,7 +1576,7 @@ Istilah **resiprokal (reciprocal)** juga digunakan untuk invers perkalian; akar 
 | 1/3 | −1/3 | 3 |
 | 0 | 0 | Tidak ada |
 
-#### 5.2 Mengapa tanda −a tidak selalu negatif?
+##### 5.2 Mengapa tanda −a tidak selalu negatif?
 
 Tanda minus di depan a berarti lawan aditif dari a. Ia bukan perintah “buat a menjadi bilangan negatif” tanpa mempertimbangkan nilai awal.
 
@@ -1605,7 +1588,7 @@ Jika a = 0, maka −a = 0.
 
 Pada garis bilangan, pikirkan lawan aditif sebagai posisi berjarak sama dari nol ke arah berlawanan. Nol adalah titik yang menjadi lawannya sendiri.
 
-#### 5.3 Bukti pembatalan penjumlahan
+##### 5.3 Bukti pembatalan penjumlahan
 
 **Hukum pembatalan (cancellation law).** Kata cancel berhubungan dengan praktik lama menandai atau mencoret tulisan. Dalam aljabar, pembatalan bukan sekadar mencoret simbol; ia merupakan kesimpulan yang diperoleh dengan menerapkan invers secara sah.
 
@@ -1640,13 +1623,13 @@ b=c.
 
 Bukti selesai. Kita tidak menebak bahwa a dapat dicoret. Kita menunjukkan operasi yang menghasilkan pembatalan tersebut.
 
-#### 5.4 Bukti keunikan invers aditif
+##### 5.4 Bukti keunikan invers aditif
 
 Andaikan b dan c sama-sama invers aditif a. Maka a + b = 0 dan a + c = 0. Dengan transitivitas kesamaan, a + b = a + c. Hukum pembatalan di atas memberi b = c.
 
 Artinya, invers aditif dari satu bilangan hanya satu. Ini diperlukan agar notasi −a mempunyai makna tunggal.
 
-#### 5.5 Menurunkan lawan dari lawan suatu bilangan
+##### 5.5 Menurunkan lawan dari lawan suatu bilangan
 
 Kita tahu bahwa a + (−a) = 0. Komutativitas memberi (−a) + a = 0.
 
@@ -1662,11 +1645,11 @@ Ini teorema yang kita turunkan dari definisi invers, komutativitas, dan keunikan
 
 Contoh: jika a = −6, sisi kiri menjadi −(−(−6)), yang sama dengan −6; sisi kanan juga −6. Banyaknya tanda minus bukan alasan bukti; definisi dan keunikanlah yang membenarkannya.
 
-### 6. Distributivitas: jembatan penjumlahan dan perkalian
+#### 6. Distributivitas: jembatan penjumlahan dan perkalian
 
 *Kredit akademik:* [R1, Bab 1 §3, hlm. 15–17](REFERENCES.md#r1); [R2, §2.4.11–2.4.13, hlm. 66–67](REFERENCES.md#r2). Pembuktian konsekuensi hukum ditulis ulang dengan langkah tersendiri.
 
-#### 6.1 Istilah dan intuisi
+##### 6.1 Istilah dan intuisi
 
 **Distributif (distributive).** Dari keluarga Latin distribuere, membagi atau mengalokasikan ke beberapa bagian. Dalam aljabar, sifat distributif menyatakan bagaimana perkalian menyebar ke setiap suku penjumlahan.
 
@@ -1694,7 +1677,7 @@ Karena perkalian real komutatif, kita juga bisa membuktikan bentuk dengan faktor
 
 Perhatikan langkah pertama dan terakhir memakai komutativitas. Langkah tengah memakai distributivitas. Dengan demikian tidak setiap bentuk harus diterima sebagai aturan terpisah.
 
-#### 6.2 Hukum distribusi pada perkalian sebagai penjumlahan berulang
+##### 6.2 Hukum distribusi pada perkalian sebagai penjumlahan berulang
 
 Untuk tiga kelompok, bila b dan c adalah bilangan apa pun yang bisa kita jumlahkan:
 
@@ -1710,7 +1693,7 @@ b+b+b+c+c+c=3b+3c.
 
 Ini menunjukkan secara konkret mengapa distribusi masuk akal ketika pengali 3 dimengerti sebagai penjumlahan berulang. Namun argumen ini tidak sendiri membangun perkalian untuk pengali irasional, misalnya akar 2. Dalam pembahasan real, hukum distribusi umum adalah sifat dasar yang kita nyatakan secara eksplisit.
 
-#### 6.3 Teorema: mengapa nol kali bilangan adalah nol?
+##### 6.3 Teorema: mengapa nol kali bilangan adalah nol?
 
 Sangat mudah menghafal a × 0 = 0. Mari membuktikannya dari hukum operasi.
 
@@ -1744,7 +1727,7 @@ Dengan komutativitas, 0 × a = 0 juga.
 
 Bukti ini mengapa kita tidak perlu mengatakan “nol kali bilangan hasilnya nol karena sudah aturan dari dulu”. Kita dapat menurunkannya dari sifat operasi yang lebih mendasar.
 
-#### 6.4 Teorema: mengapa (−1)a = −a?
+##### 6.4 Teorema: mengapa (−1)a = −a?
 
 Karena 1 + (−1) = 0, distribusikan a:
 
@@ -1766,7 +1749,7 @@ Menurut definisi invers aditif, −a adalah satu-satunya bilangan yang ketika di
 
 Ini membenarkan cara memperlakukan tanda negatif di depan suatu kelompok sebagai perkalian dengan −1.
 
-#### 6.5 Teorema: minus dikali minus
+##### 6.5 Teorema: minus dikali minus
 
 Tujuan kita membuktikan (−a)(−b) = ab untuk a,b real. Telah diketahui 0 kali bilangan adalah nol.
 
@@ -1799,7 +1782,7 @@ Jika a dan b positif, ab positif berdasarkan aturan urutan real (dibahas lanjut 
 
 Catatan penting: dalam identitas (−a)(−b)=ab, simbol a dan b tidak wajib positif. Apabila keduanya mewakili bilangan negatif, −a dan −b justru positif; identitas umum tetap berlaku.
 
-#### 6.6 Menurunkan pengurangan
+##### 6.6 Menurunkan pengurangan
 
 Kita mendefinisikan pengurangan a − b = a + (−b). Maka
 
@@ -1835,7 +1818,7 @@ Contoh:
 
 Tanda +8 muncul karena mengurangi produk yang bernilai −8 sama dengan menambahkan 8.
 
-#### 6.7 Lawan dari jumlah dan lawan dari selisih
+##### 6.7 Lawan dari jumlah dan lawan dari selisih
 
 Untuk menemukan −(a+b), kita gunakan hasil (−1)c=−c:
 
@@ -1853,11 +1836,11 @@ Contoh: −(4−9)=−4+9=5. Pemeriksaan langsung: 4−9=−5, lawannya 5. Kedua
 
 Kesalahan yang biasa terjadi adalah mengubah tanda suku pertama saja: −(a−b) = −a−b. Bila a=4 dan b=9, versi salah menghasilkan −13 bukan 5. Kita dapat menolaknya dengan contoh penyangkal, tetapi penyebabnya adalah distribusi yang tidak diterapkan dengan benar.
 
-### 7. Mengembangkan dan memfaktorkan ekspresi
+#### 7. Mengembangkan dan memfaktorkan ekspresi
 
 *Kredit akademik:* [R2, §2.4.16 dan daftar isi Bab 4 §4.5–4.7, Bab 6](REFERENCES.md#r2) sebagai peta lingkup; definisi ekspansi terdapat pada hlm. 68. Contoh turunan dan latihan di bawah orisinal.
 
-#### 7.1 Kosakata
+##### 7.1 Kosakata
 
 **Ekspansi (expansion).** Dari keluarga Latin expandere, membuka atau membentangkan. Dalam aljabar, ekspansi menuliskan suatu produk atau bentuk berkelompok menjadi bentuk yang lebih terbuka, misalnya 3(x+2)=3x+6.
 
@@ -1867,7 +1850,7 @@ Kesalahan yang biasa terjadi adalah mengubah tanda suku pertama saja: −(a−b)
 
 **Polinomial (polynomial).** Berasal dari gabungan unsur poly- yang berarti banyak dan keluarga -nomial terkait nama/suku. Istilah historisnya akan diperinci di Bab 3. Untuk konteks sekarang, polinomial dalam x merupakan bentuk jumlah berhingga suku dengan pangkat bulat tidak negatif dari x, misalnya 2x²−x+4.
 
-#### 7.2 Dua arah hukum yang sama
+##### 7.2 Dua arah hukum yang sama
 
 Hukum distribusi adalah sebuah kesamaan. Kita dapat membaca dari kiri ke kanan atau kanan ke kiri karena kesamaan bersifat simetris.
 
@@ -1887,7 +1870,7 @@ Arah pertama sering disebut ekspansi; arah kedua faktorisasi.
 
 Tidak ada pertentangan antara kedua metode. Kita memilih bentuk yang lebih berguna bagi persoalan tertentu. Jika ingin mengevaluasi x+7 terlebih dahulu, bentuk faktor mungkin lebih praktis. Jika ingin menggabungkan 5x dengan suku lain, ekspansi bisa membantu.
 
-#### 7.3 Menggabungkan suku sejenis
+##### 7.3 Menggabungkan suku sejenis
 
 ```math
 7x+4x=(7+4)x=11x.
@@ -1909,7 +1892,7 @@ x dan x² bukan bagian variabel yang sama. Tidak sah menulis 11x atau 11x². Nam
 
 Perhatikan perbedaan menggabungkan suku sejenis dengan mengambil faktor persekutuan. Keduanya memakai distribusi terbalik. Yang pertama menghasilkan satu suku dengan bagian variabel sama; yang kedua dapat menghasilkan ekspresi dalam kurung yang masih berbentuk jumlah.
 
-#### 7.4 Contoh bertahap: ekspansi bersarang
+##### 7.4 Contoh bertahap: ekspansi bersarang
 
 Sederhanakan:
 
@@ -1949,7 +1932,7 @@ Langkah 5. Gabungkan faktor x menggunakan distribusi terbalik.
 
 Pemeriksaan independen untuk x=3: bentuk awal 4(6−3)−2(3+5)+7 = 12−16+7 = 3. Bentuk akhir 6(3)−15 = 3. Pemeriksaan satu nilai membantu mendeteksi kesalahan hitung, tetapi seluruh identitas telah dibenarkan oleh hukum langkah 1–5.
 
-#### 7.5 Mengalikan dua kelompok
+##### 7.5 Mengalikan dua kelompok
 
 Perhatikan (x+4)(x+2). Kita dapat memandang (x+4) sebagai satu faktor utuh dan mendistribusikannya pada x+2:
 
@@ -1977,7 +1960,7 @@ Cara visual untuk a,b,c,d tidak negatif: persegi panjang dengan lebar a+b dan ti
 
 juga sah ketika sebagian nilai real negatif, walaupun analogi area berukuran negatif tidak lagi merupakan gambaran fisik literal.
 
-#### 7.6 Kuadrat jumlah bukan jumlah kuadrat
+##### 7.6 Kuadrat jumlah bukan jumlah kuadrat
 
 Karena (x+3)² didefinisikan sebagai (x+3)(x+3), hasil ekspansinya adalah
 
@@ -2007,7 +1990,7 @@ Masing-masing diperoleh menggunakan distribusi, lalu penggabungan suku. Rumus te
 
 Jangan belajar ini sebagai tiga rumus terpisah yang wajib dihafal tanpa makna. Jika lupa, bangun kembali dari operasi yang telah kita pahami.
 
-#### 7.7 Memfaktorkan dengan menentukan faktor persekutuan
+##### 7.7 Memfaktorkan dengan menentukan faktor persekutuan
 
 Misalnya
 
@@ -2037,11 +2020,11 @@ Ini faktorisasi, bukan pembagian kedua sisi persamaan. Ia sah juga ketika x=0. K
 
 Perbedaan ini akan menjadi krusial ketika memecahkan persamaan. Jika kamu menulis 4x(3x−2)=0 lalu membagi kedua sisi dengan x tanpa syarat, kamu dapat membuang solusi x=0. Kita akan membahas analisis pilihan kasus sesaat lagi.
 
-### 8. Pembagian, nonnol, dan kesetaraan bersyarat
+#### 8. Pembagian, nonnol, dan kesetaraan bersyarat
 
 *Kredit akademik:* [R1, Bab 1 §6, tercantum hlm. 42 dalam daftar isi](REFERENCES.md#r1); [R2, §2.3.3, hlm. 57, §2.4.15, hlm. 68](REFERENCES.md#r2), khususnya syarat pembagian dan invers. Bukti domain/hasil kali nol ditulis orisinal.
 
-#### 8.1 Pembagian sebagai invers perkalian
+##### 8.1 Pembagian sebagai invers perkalian
 
 Untuk bilangan real a dan b dengan b ≠ 0, definisikan:
 
@@ -2061,7 +2044,7 @@ Langkah pertama memakai asosiativitas. Langkah kedua memakai sifat invers multip
 
 **Pembilang (numerator)** dan **penyebut (denominator)** berkaitan dengan akar Latin yang merujuk pada hitungan dan penamaan. Dalam pecahan a/b, a ialah pembilang dan b penyebut. Penyebut harus bukan nol pada definisi pembagian real.
 
-#### 8.2 Mengapa nol tidak memiliki invers perkalian?
+##### 8.2 Mengapa nol tidak memiliki invers perkalian?
 
 Jika 0 mempunyai invers perkalian r, maka 0r = 1 menurut definisi invers.
 
@@ -2073,7 +2056,7 @@ Bagaimana dengan 0/0? Jika kita menganggap pembagian 0/0 sebagai mencari q yang 
 
 “Tidak terdefinisi” bukan sinonim dari “tak hingga”. Bab limit nanti membahas perilaku ketika penyebut mendekati nol; itu persoalan berbeda dari membagi dengan nol pada satu titik.
 
-#### 8.3 Pembatalan perkalian dan syaratnya
+##### 8.3 Pembatalan perkalian dan syaratnya
 
 Andaikan ab=ac. Apakah b=c? Jika a≠0, ya. Kita bisa mengalikan kedua sisi dengan 1/a:
 
@@ -2093,7 +2076,7 @@ Jika a=0, kedua sisi 0b=0c selalu benar untuk semua b dan c. Kita tidak dapat me
 
 Inilah alasan hukum pembatalan perkalian mensyaratkan faktor yang dibatalkan bukan nol.
 
-#### 8.4 Sifat hasil kali nol
+##### 8.4 Sifat hasil kali nol
 
 Klaim: jika ab=0 untuk a,b real, maka setidaknya salah satu dari a atau b adalah nol.
 
@@ -2108,7 +2091,7 @@ Kebalikannya juga benar. Jika a=0 atau b=0, hasil kali ab adalah nol sesuai teor
 
 Inilah dasar algebra untuk mencari akar persamaan yang telah difaktorkan, yang kelak kita gunakan pada polinomial. Ia bergantung pada sistem bilangan real dan sifat invers bagi elemen tak nol. Jangan menganggap sifat itu otomatis berlaku untuk setiap struktur matematika.
 
-#### 8.5 Membatalkan faktor tanpa memperluas domain diam-diam
+##### 8.5 Membatalkan faktor tanpa memperluas domain diam-diam
 
 Sederhanakan:
 
@@ -2139,9 +2122,9 @@ Sekarang bandingkan (x+2)/x. Di sini kita tidak dapat membatalkan x dengan selur
 
 Identitas ini mengikuti sifat distributivitas perkalian terhadap penjumlahan. Pembagian tidak “mencoret huruf”, melainkan menggunakan invers pembagi.
 
-### 9. Bagaimana sebuah transformasi menjadi pembuktian?
+#### 9. Bagaimana sebuah transformasi menjadi pembuktian?
 
-#### 9.1 Menyusun alasan yang dapat diperiksa
+##### 9.1 Menyusun alasan yang dapat diperiksa
 
 Bila kita menulis E₁=E₂=E₃, setiap kesamaan di dalam rantai harus dapat dijelaskan. Ada tiga pertanyaan:
 
@@ -2169,7 +2152,7 @@ Semua operasi terdefinisi untuk x real dan tidak melibatkan pembagian. Maka iden
 
 Jika sebuah langkah melibatkan invers suatu variabel, catat kondisi nonnol saat itu juga. Jangan berharap kondisi akan muncul sendiri di akhir.
 
-#### 9.2 Batas penggunaan contoh
+##### 9.2 Batas penggunaan contoh
 
 Untuk menguji teori yang baru, kamu dapat memilih beberapa nilai mudah: nol, satu, nilai negatif, dan pecahan jika domain memungkinkan. Uji numerik bagus untuk menemukan kesalahan, tetapi tidak membuktikan identitas pada semua x.
 
@@ -2183,7 +2166,7 @@ x=0 dan x=1 cocok. Tetapi x=2 memberi 2, bukan 0. Jadi klaim umum salah, walaupu
 
 Perluasan ini akan berguna ketika mengembangkan tes software. Satu tes yang lulus menunjukkan contoh yang diperiksa berhasil dalam kondisi itu. Tidak berarti semua input, keadaan, atau hardware telah diverifikasi.
 
-#### 9.3 Jembatan ke compiler secara konseptual
+##### 9.3 Jembatan ke compiler secara konseptual
 
 Bayangkan sebuah compiler ingin menyederhanakan program yang secara matematis menghitung 5n+0. Pada bilangan real eksak, identitas penjumlahan memberi 5n+0=5n.
 
@@ -2193,7 +2176,7 @@ Bahasa C/C++, LLVM IR, dan shader memiliki aturan berbeda. Kita tidak akan mengk
 
 Ini penting: kekuatan matematika bukan memberikan izin untuk menyederhanakan apa pun, melainkan memberikan **cara menentukan kapan penyederhanaan sah**.
 
-### 10. Laboratorium tanpa kode: anggaran memori
+#### 10. Laboratorium tanpa kode: anggaran memori
 
 Kamu merancang sistem yang perlu menyimpan data objek. Kita buat model ideal:
 
@@ -2251,11 +2234,11 @@ Di sini kita mempertahankan satuan byte. Koefisien 24 dan 16 memiliki penafsiran
 
 Model ini mengasumsikan setiap objek berukuran sama, tidak ada fragmentasi memori, tidak ada padding tambahan, dan header hanya dihitung sekali. Jika kita benar-benar mengimplementasikan struct atau allocator, hipotesis model harus diuji terhadap layout dan pengukuran yang tepat. Jika hasil program berbeda, pertanyaan pertama adalah apakah modelnya sesuai implementasi, bukan apakah distributivitas gagal.
 
-### 11. Latihan bertingkat
+#### 11. Latihan bertingkat
 
 Jangan baca kunci sebelum mencoba. Pada soal bertanda **alasan**, sebutkan hukum yang digunakan.
 
-#### A. Hukum dasar
+##### A. Hukum dasar
 
 1. Beri nama hukum yang membenarkan 19+z=z+19.
 2. Beri nama hukum untuk 2(3a)=(2·3)a.
@@ -2266,7 +2249,7 @@ Jangan baca kunci sebelum mencoba. Pada soal bertanda **alasan**, sebutkan hukum
 7. Mengapa bilangan bulat tidak tertutup terhadap pembagian? Beri contoh.
 8. Jika −a=−5, tentukan a dengan menggunakan lawan dari lawan bilangan.
 
-#### B. Ekspansi dan penyederhanaan
+##### B. Ekspansi dan penyederhanaan
 
 9. Sederhanakan (6x)(−3y).
 10. Sederhanakan 9x−4x+11−16.
@@ -2281,7 +2264,7 @@ Jangan baca kunci sebelum mencoba. Pada soal bertanda **alasan**, sebutkan hukum
 19. Faktorkan 8x²−18 dengan mengambil faktor numerik 2, kemudian gunakan selisih dua kuadrat bila bisa.
 20. Jelaskan mengapa 4x+4x² tidak sama dengan 8x² secara umum.
 
-#### C. Alasan, sign rules, dan pembatalan
+##### C. Alasan, sign rules, dan pembatalan
 
 21. Jelaskan tanpa menghafal aturan tanda mengapa −(−a)=a.
 22. Buktikan hukum pembatalan penjumlahan dari b+k=c+k.
@@ -2292,14 +2275,14 @@ Jangan baca kunci sebelum mencoba. Pada soal bertanda **alasan**, sebutkan hukum
 27. Tunjukkan hasil yang benar dari (3x+6)/x untuk x≠0.
 28. Apakah 0/0=1 karena a/a=1? Gunakan definisi invers untuk menjawab.
 
-#### D. Aplikasi
+##### D. Aplikasi
 
 29. Sebuah model memiliki biaya tetap 500 unit, dan dua jenis data yang masing-masing membutuhkan 20n dan 35n unit. Sederhanakan model dan hitung untuk 8 objek.
 30. Dalam model 128+40n, pengaruh fitur baru adalah menambah 12n dan mengurangi 7n. Tuliskan model baru dan selisih untuk n=64.
 31. Suatu eksperimen menemukan dua output program berbeda setelah pengelompokan floating point diubah. Apakah ini menyangkal sifat asosiatif penjumlahan bilangan real? Jelaskan.
 32. Seorang teman menyatakan (a+b)^2=a²+b². Temukan sebuah contoh penyangkal dan turunkan bentuk yang benar tanpa menghafal rumus.
 
-### 12. Pembahasan latihan
+#### 12. Pembahasan latihan
 
 1. Komutativitas penjumlahan: pertukaran kedua operand.
 2. Asosiativitas perkalian: urutan 2,3,a sama; kelompok berubah.
@@ -2334,7 +2317,7 @@ Jangan baca kunci sebelum mencoba. Pada soal bertanda **alasan**, sebutkan hukum
 31. Tidak. Sifat real menyangkut operasi eksak. Pembulatan atau kontrak representasi komputer merupakan bagian sistem lain; kita perlu meneliti kondisi dan semantiknya secara terpisah.
 32. Contoh a=b=1: sisi kiri 4 dan sisi kanan 2. Dengan distribusi, (a+b)(a+b)=a²+ab+ba+b²=a²+2ab+b² karena perkalian real komutatif.
 
-### 13. Evaluasi penguasaan
+#### 13. Evaluasi penguasaan
 
 Pertanyaan berikut sengaja tidak disertai jawaban dalam bagian ini. Kerjakan tanpa menyalin pembahasan sebelumnya; tulis alasan setiap langkah.
 
@@ -2351,7 +2334,7 @@ Pertanyaan berikut sengaja tidak disertai jawaban dalam bagian ini. Kerjakan tan
 
 Target: minimal 8 dari 10 soal benar, termasuk soal 2, 6 dan 7. Jika salah pada syarat pembatalan, ulangi contoh 0a=0, invers perkalian, dan domain sebelum masuk persamaan linear. Jika perhitungan benar tetapi alasan kabur, berarti pemahaman konseptual belum benar-benar dikuasai; ulangi dengan contoh baru.
 
-### 14. Ringkasan hukum
+#### 14. Ringkasan hukum
 
 Untuk a,b,c real:
 
@@ -2369,13 +2352,13 @@ Untuk a,b,c real:
 
 Perhatikan hierarki pengetahuan: beberapa hukum adalah dasar yang kita nyatakan, sedangkan pembatalan, hasil kali nol, dan tanda hasil kali telah kita turunkan. Ini cara kita menjaga penalaran tetap transparan.
 
-### 15. Catatan akhir dan jembatan ke Bab 1.3
+#### 15. Catatan akhir dan jembatan ke Bab 1.3
 
 Aljabar bukan permainan memindahkan simbol. Kita memperlakukan ekspresi sebagai representasi, menyatakan hukum yang menjaga nilai, dan membuktikan transformasi berdasarkan hukum tersebut. Distributivitas membuat ekspansi dan faktorisasi mungkin. Identitas dan invers memberi dasar pembatalan. Domain menentukan kapan invers perkalian ada.
 
 Di bagian berikutnya kita memakai semua perangkat ini untuk menyelesaikan persamaan linear. Fokusnya bukan menghafal “pindah ruas ganti tanda”, melainkan membangun algoritma yang mempertahankan himpunan solusi langkah demi langkah. Kita akan menangani kasus koefisien nol, persamaan dengan pecahan, persamaan yang tidak memiliki solusi, identitas, model cerita dan verifikasi hasil.
 
-### Referensi dan catatan editorial
+#### Referensi dan catatan editorial
 
 - Serge Lang, *Basic Mathematics*, Addison-Wesley, 1971, Bab 1 §2–§3, hlm. 8–18 (halaman PDF 24–34 pada edisi pindaian yang diperiksa). Panduan ruang lingkup: aturan operasi, konsekuensi dari invers dan distributivitas, serta bukti tanda negatif. Lang juga membedakan asumsi dasar dan identitas yang diturunkan darinya.
 - Wade Ellis dan Denny Burzynski, *Elementary Algebra*, Connexions, 2010, §2.4 hlm. 63–68 (halaman PDF 71–76), tentang closure, hukum operasi, identitas, dan invers. Bagian §4.5–4.7 relevan sebagai bacaan lanjutan ketika mengembangkan polinomial; naskah ini memakai contoh dan latihan sendiri.
@@ -2384,16 +2367,34 @@ Di bagian berikutnya kita memakai semua perangkat ini untuk menyelesaikan persam
 
 Naskah Math-Machine merupakan buku ajar orisinal; contoh, pembuktian yang dipaparkan dengan urutan pedagogis ini, latihan dan penerapan engineering ditulis untuk pembelajaran, bukan salinan dari buku referensi.
 
+### Bab 1.3 — Persamaan linear, model dan evaluasi akhir
 
+*Belum ditulis.*
 
----
+## Precalculus
 
-## Bab 1.3 — Persamaan linear, model dan evaluasi akhir
+[Peta domain](books/precalculus/README.md)
 
-*Belum tersedia. Ditulis setelah fondasi Bab 0 diselesaikan.*
+*Bab lengkap belum tersedia; lihat peta domain.*
 
----
+## Calculus I
 
-# Kredit dan referensi
+[Peta domain](books/calculus-1/README.md)
 
-Lihat [register referensi lengkap](REFERENCES.md) untuk edisi sumber, halaman yang diperiksa, status bacaan, dan aturan atribusi. Kredit per subbagian dipertahankan dalam naskah ini. Seluruh rangkaian bab berikutnya akan diteruskan pada posisi sesuai kurikulum.
+*Bab lengkap belum tersedia; lihat peta domain.*
+
+## Linear Algebra
+
+[Peta domain](books/linear-algebra/README.md)
+
+*Bab lengkap belum tersedia; lihat peta domain.*
+
+## Calculus II
+
+[Peta domain](books/calculus-2/README.md)
+
+*Bab lengkap belum tersedia; lihat peta domain.*
+
+## Referensi
+
+Kredit per bagian terdapat dalam naskah. Lihat [register referensi lengkap](REFERENCES.md).

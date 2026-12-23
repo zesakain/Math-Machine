@@ -1,0 +1,5 @@
+.site-docs/
+mkdocs.generated.yml
+site/
+__pycache__/
+.venv/

@@ -1,0 +1,52 @@
+site_name: Math-Machine
+site_description: Buku matematika orisinal dari bilangan dasar hingga kalkulus.
+site_url: https://zesakain.github.io/Math-Machine/
+repo_url: https://github.com/zesakain/Math-Machine
+repo_name: zesakain/Math-Machine
+edit_uri: ""
+docs_dir: .site-docs
+site_dir: site
+strict: true
+use_directory_urls: true
+theme:
+  name: material
+  language: id
+  font: false
+  palette:
+    - scheme: default
+      primary: teal
+      accent: teal
+      toggle:
+        icon: material/brightness-7
+        name: Mode gelap
+    - scheme: slate
+      primary: teal
+      accent: teal
+      toggle:
+        icon: material/brightness-4
+        name: Mode terang
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.top
+    - navigation.footer
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+plugins:
+  - search
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.superfences
+  - pymdownx.arithmatex:
+      generic: true
+extra_javascript:
+  - assets/mathjax.js
+  - https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js
+extra_css:
+  - assets/reading.css
