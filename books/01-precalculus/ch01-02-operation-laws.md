@@ -49,6 +49,8 @@ Jika kamu tidak bisa menjelaskan perbedaan salah satu pasangan, baca kembali bag
 
 ## 2. Dari aturan permainan ke teorema
 
+*Kredit akademik:* [R1, Bab 1 §2, hlm. 8–11](../../REFERENCES.md#r1) dan [R2, §2.4.1–2.4.2, hlm. 63](../../REFERENCES.md#r2), tentang dasar penalaran operasi dan ketertutupan.
+
 ### 2.1 Kamus istilah sebelum abstraksi
 
 **Aksioma (axiom).** Dari Yunani axiōma, sesuatu yang dianggap patut atau diterima. Dalam pembahasan matematika, aksioma adalah pernyataan dasar yang diterima dalam sistem yang sedang digunakan. Aksioma bukan dugaan yang boleh diabaikan sesuka hati; ia menentukan struktur yang ingin kita pelajari.
@@ -102,6 +104,8 @@ Jadi ketertutupan selalu ditanyakan relatif terhadap suatu kumpulan dan suatu op
 **Jembatan komputasional.** Jika sebuah bahasa pemrograman memakai bilangan bulat dengan lebar bit tertentu, ia tidak otomatis mempunyai seluruh sifat bilangan bulat tak terbatas yang kita pelajari. Ada batas representasi dan aturan overflow tertentu. Notasi x + y di buku matematika tidak sama dengan semua implementasi operator + di komputer. Jangan mengambil teorema dari satu sistem lalu menggunakannya di sistem lain tanpa menyatakan kesesuaiannya.
 
 ## 3. Komutativitas: urutan operand
+
+*Kredit akademik:* [R1, Bab 1 §2–3, hlm. 8–9, 14](../../REFERENCES.md#r1); [R2, §2.4.3–2.4.5, hlm. 63–64](../../REFERENCES.md#r2); [H3](../../REFERENCES.md#h3) untuk terminologi historis.
 
 ### 3.1 Istilah dan definisi
 
@@ -192,6 +196,8 @@ a+b-c=b+a-c=-c+a+b.
 Kita akan membenarkan secara lengkap bentuk terakhir setelah mendefinisikan pengurangan sebagai penambahan invers.
 
 ## 4. Asosiativitas: pengelompokan tanpa menukar urutan
+
+*Kredit akademik:* [R1, Bab 1 §2–3, hlm. 8–10, 14–15](../../REFERENCES.md#r1); [R2, §2.4.6–2.4.10, hlm. 65–66](../../REFERENCES.md#r2).
 
 ### 4.1 Etimologi dan definisi
 
@@ -287,6 +293,8 @@ Ini contoh model pendidikan tentang pembulatan pada setiap tahap, bukan klaim te
 Kesimpulan epistemologis: asosiativitas adalah teorema/sifat dalam model real eksak. Klaim bahwa pengelompokan dapat diubah pada program yang memakai format terbatas memerlukan kontrak semantik dan analisis pembulatan lain. Jangan mencampur dua sistem.
 
 ## 5. Identitas dan invers: operasi yang tidak mengubah, atau membatalkan
+
+*Kredit akademik:* [R1, Bab 1 §1–2, hlm. 7–10](../../REFERENCES.md#r1); [R2, §2.4.14–2.4.15, hlm. 68](../../REFERENCES.md#r2).
 
 ### 5.1 Definisi
 
@@ -399,6 +407,8 @@ Ini teorema yang kita turunkan dari definisi invers, komutativitas, dan keunikan
 Contoh: jika a = −6, sisi kiri menjadi −(−(−6)), yang sama dengan −6; sisi kanan juga −6. Banyaknya tanda minus bukan alasan bukti; definisi dan keunikanlah yang membenarkannya.
 
 ## 6. Distributivitas: jembatan penjumlahan dan perkalian
+
+*Kredit akademik:* [R1, Bab 1 §3, hlm. 15–17](../../REFERENCES.md#r1); [R2, §2.4.11–2.4.13, hlm. 66–67](../../REFERENCES.md#r2). Pembuktian konsekuensi hukum ditulis ulang dengan langkah tersendiri.
 
 ### 6.1 Istilah dan intuisi
 
@@ -589,6 +599,8 @@ Kesalahan yang biasa terjadi adalah mengubah tanda suku pertama saja: −(a−b)
 
 ## 7. Mengembangkan dan memfaktorkan ekspresi
 
+*Kredit akademik:* [R2, §2.4.16 dan daftar isi Bab 4 §4.5–4.7, Bab 6](../../REFERENCES.md#r2) sebagai peta lingkup; definisi ekspansi terdapat pada hlm. 68. Contoh turunan dan latihan di bawah orisinal.
+
 ### 7.1 Kosakata
 
 **Ekspansi (expansion).** Dari keluarga Latin expandere, membuka atau membentangkan. Dalam aljabar, ekspansi menuliskan suatu produk atau bentuk berkelompok menjadi bentuk yang lebih terbuka, misalnya 3(x+2)=3x+6.
@@ -770,6 +782,8 @@ Ini faktorisasi, bukan pembagian kedua sisi persamaan. Ia sah juga ketika x=0. K
 Perbedaan ini akan menjadi krusial ketika memecahkan persamaan. Jika kamu menulis 4x(3x−2)=0 lalu membagi kedua sisi dengan x tanpa syarat, kamu dapat membuang solusi x=0. Kita akan membahas analisis pilihan kasus sesaat lagi.
 
 ## 8. Pembagian, nonnol, dan kesetaraan bersyarat
+
+*Kredit akademik:* [R1, Bab 1 §6, tercantum hlm. 42 dalam daftar isi](../../REFERENCES.md#r1); [R2, §2.3.3, hlm. 57, §2.4.15, hlm. 68](../../REFERENCES.md#r2), khususnya syarat pembagian dan invers. Bukti domain/hasil kali nol ditulis orisinal.
 
 ### 8.1 Pembagian sebagai invers perkalian
 

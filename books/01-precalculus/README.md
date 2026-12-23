@@ -1,11 +1,14 @@
-# Jilid I — Aljabar Dasar & Precalculus
+# Jilid I — Basic Mathematics & Elementary Algebra menuju Precalculus
 
-[Kurikulum induk](../../CURRICULUM.md)
+[Monolit buku](../../BOOK.md) · [Kurikulum induk](../../CURRICULUM.md) · [Kredit referensi](../../REFERENCES.md)
 
-Bab 1 — Bahasa aljabar:
+- Bab 0: fondasi bilangan dan aritmetika
+  - [0.1 Dari menghitung hingga bilangan bulat](ch00-01-numbers.md) — tersedia.
+  - 0.2 Perkalian, pembagian, faktor, pangkat dan bilangan prima — berikutnya.
+  - 0.3 Pecahan, desimal, persen, dan sistem bilangan real — direncanakan.
+- Bab 1: bahasa aljabar
+  - [1.1 Bahasa dan struktur aljabar](ch01-01-language.md) — draf substantif tersedia, dibaca setelah Bab 0 selesai.
+  - [1.2 Hukum operasi, kesetaraan, dan pembuktian aljabar](ch01-02-operation-laws.md) — draf substantif tersedia.
+  - 1.3 Persamaan linear, model dan evaluasi — direncanakan.
 
-- [1.1 Bahasa dan struktur aljabar](ch01-01-language.md) — selesai ditulis.
-- [1.2 Hukum operasi, kesetaraan, dan pembuktian aljabar](ch01-02-operation-laws.md) — selesai ditulis.
-- 1.3 Persamaan linear, model, dan evaluasi bab — berikutnya.
-
-Jilid ini berkembang menurut daftar isi dan prasyarat pada kurikulum induk. Bagian berikutnya ditambahkan secara berurutan tanpa mengulang bagian sebelumnya.
+Landasan utama Jilid I adalah R1 (Lang) dan R2 (Ellis–Burzynski); kredit subbagian dan register diperbarui setiap ada referensi yang dipakai.

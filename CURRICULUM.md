@@ -1,16 +1,16 @@
 # Kurikulum Induk
 
-*Kurikulum induk — Edisi 1.0*
+*Kurikulum induk — Edisi 1.1*
 
 # Visi
 
 Kamu ingin menjadi pengembang yang memahami apa yang terjadi dari matematika dasar, bahasa pemrograman, mesin compiler, sampai GPU menggambar satu frame. Tujuan kita bukan menghafal API atau menjadi “bisa membuatnya” karena menyalin tutorial. Tujuannya ialah mengetahui **apa yang terjadi, mengapa itu benar, bagaimana kita mengetahuinya, kapan ia gagal, dan bagaimana membuatnya sendiri**.
 
-Titik masuk: aljabar dasar. Tidak diasumsikan bahwa kamu sudah menguasai kalkulus, pembuktian, C/C++, arsitektur komputer, compiler, atau graphics. Istilah teknis tetap ditulis dalam bahasa Inggris setelah diberikan padanan dan penjelasan Indonesia, supaya kamu dapat membaca dokumentasi dan source code asli.
+Titik masuk: fondasi aritmetika dan bilangan, dari dasar sesuai Lang serta Ellis–Burzynski, lalu aljabar dasar. Tidak diasumsikan bahwa kamu sudah menguasai kalkulus, pembuktian, C/C++, arsitektur komputer, compiler, atau graphics. Istilah teknis tetap ditulis dalam bahasa Inggris setelah diberikan padanan dan penjelasan Indonesia, supaya kamu dapat membaca dokumentasi dan source code asli.
 
-Kurikulum ini terdiri dari **15 jilid, 166 bab inti**, dua spesialisasi, dan dua proyek kelulusan. Jilid I–V memberikan matematika, VI–VIII fondasi pemrograman, IX–XI compiler dan bahasa, XII–XIV graphics/Vulkan, XV sintesis engineering. Ini adalah silabus lengkap dan standar penulisan; bukan klaim bahwa semua 166 bab buku ajarnya telah selesai ditulis.
+Kurikulum ini terdiri dari **15 jilid, 166 bab inti ditambah Bab 0 Fondasi (3 bagian)**, dua spesialisasi, dan dua proyek kelulusan. Jilid I–V memberikan matematika, VI–VIII fondasi pemrograman, IX–XI compiler dan bahasa, XII–XIV graphics/Vulkan, XV sintesis engineering. Ini adalah silabus lengkap dan standar penulisan; bukan klaim bahwa semua 166 bab buku ajarnya telah selesai ditulis.
 
-[Jilid I, Bab 1.1](books/01-precalculus/ch01-01-language.md).
+Baca [naskah monolitik](BOOK.md) mulai dari [Bab 0.1](books/01-precalculus/ch00-01-numbers.md). Bagian 0.2–0.3 menyusul sebelum Bab 1.
 
 # I. Kontrak pedagogi
 
@@ -136,7 +136,9 @@ Syarat kelulusan tiap jilid: target minimal 80/100 dan tidak ada miskonsepsi kri
 
 ## Jilid I — Basic Mathematics & Precalculus
 
-**Perkiraan:** 60–90 jam. **Prasyarat:** Aritmetika dasar; Bab 1 sudah tersedia.
+**Perkiraan:** 60–90 jam. **Prasyarat:** Bab 0 Fondasi wajib (0.1 tersedia; 0.2–0.3 akan ditulis). Bab 1.1–1.2 sudah tersedia sebagai draf lanjutan.
+
+**Bab 0 — Fondasi sebelum simbol aljabar (wajib; prasyarat Bab 1):** 0.1 menghitung, nol, bilangan cacah/bulat, garis bilangan, penjumlahan/pengurangan; 0.2 perkalian, pembagian, hasil kali, faktor, pangkat, kelipatan/faktor prima, FPB dan KPK; 0.3 pecahan, desimal, persen, rasional dan pengantar real. Dasar utama: Lang Bab 1 dan Ellis–Burzynski Bab 1–3. Lihat [register kredit](REFERENCES.md).
 
 **Pertanyaan fondasi:** Bagaimana simbol mewakili suatu hubungan, dan kapan suatu manipulasi menjaga makna?
 
@@ -613,4 +615,4 @@ Standar utama: tidak ada klaim “paham” sebelum bisa menjelaskan prinsip, men
 
 # Langkah pertama
 
-Mulai dengan Bab 1 Bahasa Aljabar yang sudah tersedia. Tidak perlu membaca seluruh buku referensi atau mulai Vulkan sekarang. Kerjakan latihan, jelaskan langkah pengerjaan, cek hasil dan prasyarat. Bila ada kesalahan, kita perbaiki konsepnya sebelum meningkatkan kesulitan.
+Mulai dengan Bab 0.1, Dari menghitung hingga bilangan bulat; lanjutkan fondasi 0.2–0.3 ketika tersedia, lalu Bab 1 Bahasa Aljabar. Tidak perlu membaca seluruh buku referensi atau mulai Vulkan sekarang. Kerjakan latihan, jelaskan langkah pengerjaan, cek hasil dan prasyarat. Bila ada kesalahan, kita perbaiki konsepnya sebelum meningkatkan kesulitan.

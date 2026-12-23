@@ -37,11 +37,13 @@ Pada akhir bagian ini, kamu harus dapat:
 6. membedakan ekspresi, persamaan, dan identitas;
 7. menyatakan mengapa kesamaan hasil pada satu contoh tidak cukup untuk menyatakan dua ekspresi ekuivalen.
 
-Kamu hanya perlu mengenali operasi tambah, kurang, kali, bagi, pecahan sederhana, dan bilangan negatif. Bila belum lancar, tidak masalah: kotak remedial dan contoh dalam bab ini akan menunjukkan kembali bagian yang dipakai. Belum diperlukan koordinat dua dimensi, kalkulus, bahasa C, atau pengetahuan compiler.
+Prasyarat: [Bab 0.1 — bilangan bulat](ch00-01-numbers.md), diikuti bagian fondasi 0.2–0.3 untuk perkalian, pembagian, pecahan dan desimal. Kamu perlu mengenali operasi tambah, kurang, kali, bagi, pecahan sederhana, dan bilangan negatif. Bila belum lancar, tidak masalah: kotak remedial dan contoh dalam bab ini akan menunjukkan kembali bagian yang dipakai. Belum diperlukan koordinat dua dimensi, kalkulus, bahasa C, atau pengetahuan compiler.
 
 **Tes prasyarat singkat.** Kerjakan tanpa kalkulator. (a) 7 + (−4); (b) 3 × 8; (c) 20 ÷ 5; (d) 1/2 + 1/4. Hasilnya masing-masing 3, 24, 4, dan 3/4. Jika ada satu yang belum dipahami, tanyakan alasannya dan gunakan latihan remedial di bagian operasi berikutnya. Ini pemeriksaan awal, bukan ujian kelulusan.
 
 # 1.2 Objek dan representasi
+
+*Kredit akademik bagian ini:* [R1, Foreword hlm. ix–xii](../../REFERENCES.md#r1), tentang penalaran dari dasar dan hubungan aplikasi; contoh representasi adalah pengembangan orisinal.
 
 ## Kartu istilah — bilangan, numeralia, simbol, representasi, abstraksi
 
@@ -92,6 +94,8 @@ Jika model matematis menghasilkan angka yang salah karena asumsi tentang objek s
 Apakah tanda “1”, “I” (angka Romawi), dan “satu” merupakan tiga bilangan berbeda? Tidak. Pada penafsiran normal yang disebutkan, ketiganya menyatakan bilangan yang sama. Tetapi tiga tulisan itu merupakan tiga representasi berbeda. Mengubah tulisan belum tentu mengubah objek yang ditulis.
 
 # 1.3 Dari satu nilai ke keluarga nilai
+
+*Kredit akademik:* [R2, §4.2–4.3, hlm. 198–210](../../REFERENCES.md#r2), dari hubungan simbol, nilai, dan evaluasi. Pembahasan parameter/domain dan konteks engineering dikembangkan di naskah ini.
 
 ## Kartu istilah — variabel, konstanta, unknown, parameter, nilai, domain
 
@@ -185,6 +189,8 @@ Ini contoh pertama mengapa domain merupakan bagian dari persoalan, bukan detail 
 
 # 1.4 Ekspresi dan struktur operasinya
 
+*Kredit akademik:* [R2, §4.2.2, hlm. 198](../../REFERENCES.md#r2), definisi ekspresi. Uraian struktur terluar dan pohon operasi adalah tambahan orisinal.
+
 ## Kartu istilah — ekspresi, operasi, operand, evaluasi, notasi
 
 **Ekspresi (expression).** Berasal dari keluarga kata *express*, menyatakan atau mengeluarkan makna dalam bentuk tertentu. Dalam aljabar awal, ekspresi adalah bilangan, simbol variabel, atau gabungan bermakna dengan operasi yang dapat dievaluasi pada masukan yang sah. Misalnya 5, x, x + 5, dan 2(x + 5). Suatu ekspresi tidak wajib mempunyai tanda sama dengan.
@@ -275,6 +281,8 @@ Prioritas adalah kesepakatan penulisan untuk membuat struktur jelas. Tanda kurun
 Kesalahan membaca konvensi bukan karena angka “berbohong”. Kita salah menguraikan struktur yang diwakili tulisan.
 
 # 1.5 Suku, faktor, koefisien, dan eksponen
+
+*Kredit akademik:* [R2, §4.2.3–4.2.14, hlm. 198–202](../../REFERENCES.md#r2), khususnya pembedaan suku dan faktor, koefisien, serta pangkat.
 
 ## Kartu istilah — suku, faktor, produk, koefisien, eksponen
 
@@ -372,6 +380,8 @@ Pada ekspresi berbeda, (6x)/x, x memang merupakan faktor dari pembilang. Untuk x
 
 # 1.6 Substitusi: memberikan nilai pada simbol
 
+*Kredit akademik:* [R2, §4.3.3–4.3.5, hlm. 207–209](../../REFERENCES.md#r2), penilaian numerik melalui substitusi; semua soal di sini ditulis ulang secara mandiri.
+
 ## Kartu istilah — substitusi dan tanda negatif
 
 **Substitusi (substitution).** Berhubungan dengan Latin *substituere*, menempatkan sesuatu sebagai pengganti. Dalam evaluasi, substitusi berarti menggantikan setiap kemunculan simbol dengan nilai yang telah ditetapkan sesuai penafsirannya. Penggantian tidak boleh berubah-ubah di tengah ekspresi.
@@ -438,6 +448,8 @@ Setelah substitusi, penyebutnya 2 − 2 = 0. Kita tidak dapat membagi 5 dengan 0
 
 # 1.7 Tanda sama dengan sebagai hubungan
 
+*Kredit akademik:* [R2, §4.3.2, hlm. 207](../../REFERENCES.md#r2), definisi persamaan. [H2, MacTutor](../../REFERENCES.md#h2) memberi sumber riwayat simbol kesamaan.
+
 ## Kartu istilah — kesamaan, persamaan, identitas, ekuivalensi, proposisi
 
 **Kesamaan (equality).** Berkaitan dengan Latin *aequalis*, sama. Dalam matematika, tanda = menyatakan bahwa kedua sisi menunjukkan nilai atau objek yang sama dalam konteks yang ditetapkan. Robert Recorde memperkenalkan notasi itu dalam bukunya tahun 1557; dua garis sejajar dengan panjang sama menggambarkan gagasan kesamaan. [Sejarah simbol](https://mathshistory.st-andrews.ac.uk/Miller/mathsym/relation/).
@@ -497,6 +509,8 @@ Bandingkan E = x/x dan F = 1. Untuk x = 3, E dan F sama-sama 1. Untuk x = −8, 
 Kesimpulannya harus spesifik: keduanya setara pada domain bilangan real selain nol. Kita tidak berhak menyatakan bahwa keduanya identik sebagai ekspresi pada semua bilangan real tanpa menyebut batas domain. Ini bentuk pertama ketelitian yang kelak diperlukan ketika compiler menyederhanakan operasi.
 
 # 1.8 Catatan epistemologi: mengapa contoh dan bukti berbeda?
+
+*Kredit inspirasi pedagogis:* [R1, Foreword hlm. xi](../../REFERENCES.md#r1) membedakan penguasaan komputasi dari pemahaman bukti. Argumen dan contoh di sini dikembangkan orisinal.
 
 Ada dua cara memperoleh keyakinan yang sering tercampur saat belajar matematika.
 
