@@ -1515,5 +1515,368 @@
     ],
     "audit": "R4 Ch10–11/18, R3 VII–XV source actual, integral evaluations on optimization, rates/kinematic, model, errors and Newton, ODE plus scaled acceleration bound via MVT; new problems.",
     "assessment": "24+4 questions with 28 solutions, 77/96 and 17/24 per group."
+  },
+  "CI09.01": {
+    "source_pages": "R4 Ch13 hlm. 253–260; R3 Bab XVII–XIX hlm. 191–226; R7 VIII intro dan §1 hlm. 398–413",
+    "manuscript": [
+      {
+        "path": "books/calculus-1/ch09-01a-darboux-integrability.md",
+        "heading": "1. Akumulasi berhingga dan luas bertanda"
+      }
+    ],
+    "audit": "R4 Ch13, R3 XVII–XIX and R7 VIII1 actual; signed accumulation, finite rectangles and area, positive/negative cancellation and units.",
+    "assessment": "50 original latihan +10 evaluasi, solusi terpisah; 657 expressions, 62 display; audit proof dan formulas."
+  },
+  "CI09.02": {
+    "source_pages": "R4 Ch13 hlm. 253–265; R7 VIII §1 hlm. 399–413",
+    "manuscript": [
+      {
+        "path": "books/calculus-1/ch09-01a-darboux-integrability.md",
+        "heading": "2. Partisi, mesh, infimum dan supremum; jumlah Darboux"
+      }
+    ],
+    "audit": "R4 Ch13 and R7 VIII1 actual; partition and mesh, inf/sup not extrema, intervals, lower-upper sums and examples.",
+    "assessment": "50 original latihan +10 evaluasi, solusi terpisah; 657 expressions, 62 display; audit proof dan formulas."
+  },
+  "CI09.03": {
+    "source_pages": "R4 Ch13 hlm. 253–265",
+    "manuscript": [
+      {
+        "path": "books/calculus-1/ch09-01a-darboux-integrability.md",
+        "heading": "3. Penghalusan partisi dan perbandingan silang"
+      }
+    ],
+    "audit": "R4 Ch13 actual; refinement monotonic U/L, common refinement comparison, existence upper/lower integrals.",
+    "assessment": "50 original latihan +10 evaluasi, solusi terpisah; 657 expressions, 62 display; audit proof dan formulas."
+  },
+  "CI09.04": {
+    "source_pages": "R4 Ch13 hlm. 253–265",
+    "manuscript": [
+      {
+        "path": "books/calculus-1/ch09-01a-darboux-integrability.md",
+        "heading": "4. Definisi integrabilitas Darboux dan kriteria epsilon"
+      }
+    ],
+    "audit": "R4 Ch13 actual; both integrals equal iff gap criterion, quantifiers and value, proof both directions.",
+    "assessment": "50 original latihan +10 evaluasi, solusi terpisah; 657 expressions, 62 display; audit proof dan formulas."
+  },
+  "CI09.05": {
+    "source_pages": "R4 Ch13 hlm. 253–281",
+    "manuscript": [
+      {
+        "path": "books/calculus-1/ch09-01a-darboux-integrability.md",
+        "heading": "5. Fungsi langkah, titik tunggal, dan kegagalan integrabilitas"
+      }
+    ],
+    "audit": "R4 Ch13 actual; step, endpoint/point changes finite proof, rational irrational and Thomae, integrable vs not.",
+    "assessment": "50 original latihan +10 evaluasi, solusi terpisah; 657 expressions, 62 display; audit proof dan formulas."
+  },
+  "CI09.06": {
+    "source_pages": "R4 Ch13 hlm. 265–281",
+    "manuscript": [
+      {
+        "path": "books/calculus-1/ch09-01a-darboux-integrability.md",
+        "heading": "6. Mengapa fungsi kontinu pada interval tertutup terintegral"
+      }
+    ],
+    "audit": "R4 Ch13 actual; uniform continuity gap bound, finite subintervals and Lipschitz example.",
+    "assessment": "50 original latihan +10 evaluasi, solusi terpisah; 657 expressions, 62 display; audit proof dan formulas."
+  },
+  "CI09.07": {
+    "source_pages": "R4 Ch13 problems hlm. 273–281",
+    "manuscript": [
+      {
+        "path": "books/calculus-1/ch09-01a-darboux-integrability.md",
+        "heading": "7. Monotoni, diskontinuitas berhingga, dan apitan fungsi langkah"
+      }
+    ],
+    "audit": "R4 Ch13 problems actual; monotone integration including infinite jumps, finite discontinuity, sandwich iff and continuous sandwich, nested continuity, constancy of lower sums.",
+    "assessment": "50 original latihan +10 evaluasi, solusi terpisah; 657 expressions, 62 display; audit proof dan formulas."
+  },
+  "CI09.08": {
+    "source_pages": "R4 Ch13 hlm. 265–281; R7 VIII §1 hlm. 399–413",
+    "manuscript": [
+      {
+        "path": "books/calculus-1/ch09-01a-darboux-integrability.md",
+        "heading": "8. Linearitas, skalar, pemisahan dan orientasi"
+      }
+    ],
+    "audit": "R4 Ch13/R7 VIII1 actual; sum, scalar negative exchange U/L, additivity interval both directions, orientation, translation scale parameter integral.",
+    "assessment": "50 original latihan +10 evaluasi, solusi terpisah; 657 expressions, 62 display; audit proof dan formulas."
+  },
+  "CI09.09": {
+    "source_pages": "R4 Ch13 hlm. 265–281",
+    "manuscript": [
+      {
+        "path": "books/calculus-1/ch09-01b-integral-properties-sums.md",
+        "heading": "9.1 B.1 — Urutan, batas dan operasi fungsi"
+      }
+    ],
+    "audit": "R4 Ch13 actual; order, bound, triangle abs, min/max, product/quotient and continuous composition integrability with domain.",
+    "assessment": "35 original exercises/solutions; 482 formulas/38 display, 13 exact symbolic checks."
+  },
+  "CI09.10": {
+    "source_pages": "R4 Ch13 Appendix hlm. 282–284; R7 VIII §1 hlm. 399–413",
+    "manuscript": [
+      {
+        "path": "books/calculus-1/ch09-01b-integral-properties-sums.md",
+        "heading": "9.1 B.2 — Jumlah Riemann dan ukuran jaring"
+      }
+    ],
+    "audit": "R4 Ch13 Appendix282–284, R7 VIII1 actual; equivalence tagged sums vs Darboux, arbitrary partitions, bad cell counting, all tags and epsilon mesh.",
+    "assessment": "35 original exercises/solutions; 482 formulas/38 display, 13 exact symbolic checks."
+  },
+  "CI09.11": {
+    "source_pages": "R4 Ch13 hlm. 253–281; R7 VIII §1 hlm. 399–413",
+    "manuscript": [
+      {
+        "path": "books/calculus-1/ch09-01b-integral-properties-sums.md",
+        "heading": "9.1 B.3 — Menghitung integral tanpa antiturunan"
+      }
+    ],
+    "audit": "R4 Ch13 and R7 VIII1 actual; direct power sums, Cavalieri, geometric rational powers incl negative and -1, trig telescope, Riemann limits.",
+    "assessment": "35 original exercises/solutions; 482 formulas/38 display, 13 exact symbolic checks."
+  },
+  "CI09.12": {
+    "source_pages": "R4 Ch13 problems hlm. 273–281; R3 Bab XIX hlm. 210–226",
+    "manuscript": [
+      {
+        "path": "books/calculus-1/ch09-01c-integral-bounds-area.md",
+        "heading": "9.1 C.1 — Nilai rata-rata dan teorema nilai rata-rata integral"
+      }
+    ],
+    "audit": "R4 Ch13 problems and R3 XIX actual; weighted MVT, continuity/weight nonnegative and nonzero; sign-changing failure, bounds and examples.",
+    "assessment": "31 original latihan+30 integratif dengan solusi; 546 formulas/38 display; 42 exact symbolic checks."
+  },
+  "CI09.13": {
+    "source_pages": "R4 Ch13 problems hlm. 273–281",
+    "manuscript": [
+      {
+        "path": "books/calculus-1/ch09-01c-integral-bounds-area.md",
+        "heading": "9.1 C.2 — Ketaksamaan integral Cauchy–Schwarz dan RMS"
+      }
+    ],
+    "audit": "R4 Ch13 problems actual incl P39; three Cauchy–Schwarz proof routes, abs, equality distinction for continuous vs integrable, RMS.",
+    "assessment": "31 original latihan+30 integratif dengan solusi; 546 formulas/38 display; 42 exact symbolic checks."
+  },
+  "CI09.14": {
+    "source_pages": "R3 Bab XIX hlm. 210–226; R4 Ch13 hlm. 253–281; R7 VIII §1 hlm. 399–413",
+    "manuscript": [
+      {
+        "path": "books/calculus-1/ch09-01c-integral-bounds-area.md",
+        "heading": "9.1 C.3 — Luas bertanda, luas geometris dan daerah terbatas kurva"
+      }
+    ],
+    "audit": "R3 XIX, R4 Ch13 and R7 VIII1 actual; signed/geometric area, sign splits, inverse-area Young preview, scaling ellipse and domain",
+    "assessment": "31 original latihan+30 integratif dengan solusi; 546 formulas/38 display; 42 exact symbolic checks."
+  },
+  "CI09.15": {
+    "source_pages": "R4 Ch13 Appendix hlm. 282–284; R3 Bab XIX hlm. 210–226; R7 VIII Supplement §2 hlm. 464–465",
+    "manuscript": [
+      {
+        "path": "books/calculus-1/ch09-01c-integral-bounds-area.md",
+        "heading": "9.1 C.4 — Estimasi berhingga, ukuran jaring dan galat"
+      }
+    ],
+    "audit": "R4 Ch13 Appendix, R3 XIX, R7 VIII Supplement §2 pp464–465 actual corrected; finite approximation, mesh bound, error/model and estimates.",
+    "assessment": "31 original latihan+30 integratif dengan solusi; 546 formulas/38 display; 42 exact symbolic checks."
+  },
+  "CI09.16": {
+    "source_pages": "R4 Ch13 & Appendix hlm. 253–284; R3 XVII–XIX hlm. 191–226",
+    "manuscript": [
+      {
+        "path": "books/calculus-1/ch09-01c-integral-bounds-area.md",
+        "heading": "9.1 C.5 — Evaluasi integratif Bab 9"
+      },
+      {
+        "path": "books/calculus-1/ch09-01c-integral-bounds-area.md",
+        "heading": "Pembahasan evaluasi integratif"
+      }
+    ],
+    "audit": "R4 Ch13 and appendix, R3 XVII–XIX actual; assessment of all concepts, rigorous proof, examples and counterexamples with solutions.",
+    "assessment": "31 original latihan+30 integratif dengan solusi; 546 formulas/38 display; 42 exact symbolic checks."
+  },
+  "CI10.01": {
+    "source_pages": "R4 Ch14 hlm. 285–290",
+    "manuscript": [
+      {
+        "path": "books/calculus-1/ch10-01a-fundamental-theorem.md",
+        "heading": "10.1 A.2 Fungsi akumulasi dan batas Lipschitz"
+      }
+    ],
+    "audit": "R4 Ch14 actual; accumulator integral, Lipschitz bound of bounded integrable, orientation and estimates.",
+    "assessment": "32 latihan +8 evaluasi with solutions, 25 displays, proof and domain checks."
+  },
+  "CI10.02": {
+    "source_pages": "R4 Ch14 hlm. 285–290; R7 VIII §5 hlm. 436–442",
+    "manuscript": [
+      {
+        "path": "books/calculus-1/ch10-01a-fundamental-theorem.md",
+        "heading": "10.1 A.3 FTC I: turunan fungsi akumulasi pada titik kontinuitas"
+      },
+      {
+        "path": "books/calculus-1/ch10-01a-fundamental-theorem.md",
+        "heading": "10.1 A.4 Kontinuitas cukup, tetapi tidak perlu"
+      },
+      {
+        "path": "books/calculus-1/ch10-01a-fundamental-theorem.md",
+        "heading": "10.1 A.5 Pembuktian alternatif integrabilitas fungsi kontinu"
+      }
+    ],
+    "audit": "R4 Ch14 and R7 VIII5 actual; FTC1 average/squeeze at continuity and endpoint, step/spike/Thomae/oscillatory counterexamples, alternative upper lower integral continuity proof.",
+    "assessment": "32 latihan +8 evaluasi with solutions, 25 displays, proof and domain checks."
+  },
+  "CI10.03": {
+    "source_pages": "R4 Ch14 hlm. 285–295; R7 VIII §5 hlm. 436–442",
+    "manuscript": [
+      {
+        "path": "books/calculus-1/ch10-01a-fundamental-theorem.md",
+        "heading": "10.1 A.6 FTC II: evaluasi integral dengan antiturunan"
+      },
+      {
+        "path": "books/calculus-1/ch10-01a-fundamental-theorem.md",
+        "heading": "10.1 A.7 Batas pemakaian kedua teorema"
+      }
+    ],
+    "audit": "R4 Ch14, R7 VIII5 actual; strong FTC2 for integrable derivative, MVT telescoping with partition, endpoint conditions, limits and demands.",
+    "assessment": "32 latihan +8 evaluasi with solutions, 25 displays, proof and domain checks."
+  },
+  "CI10.04": {
+    "source_pages": "R3 Bab XVII–XVIII hlm. 191–209; R4 Ch14 hlm. 285–295; R7 VIII §5 hlm. 436–442",
+    "manuscript": [
+      {
+        "path": "books/calculus-1/ch10-01b-primitives-substitution.md",
+        "heading": "10.1 B.1 Apa yang dimaksud keluarga antiturunan?"
+      }
+    ],
+    "audit": "R3 XVII–XVIII, R4 Ch14 and R7 VIII5 actual; families constants per connected component, initial values, primitive and definite integral distinction.",
+    "assessment": "38 latihan +8 eval and solutions, 45 displays; proof and domain/case checks."
+  },
+  "CI10.05": {
+    "source_pages": "R3 Bab XVIII hlm. 198–209; R4 Ch14 hlm. 285–302; R7 VIII §5 hlm. 436–442",
+    "manuscript": [
+      {
+        "path": "books/calculus-1/ch10-01b-primitives-substitution.md",
+        "heading": "10.1 B.2 Antiturunan pangkat, polinom, dan resiprokal"
+      },
+      {
+        "path": "books/calculus-1/ch10-01b-primitives-substitution.md",
+        "heading": "10.1 B.3 Antiturunan trigonometri, eksponensial, dan invers"
+      }
+    ],
+    "audit": "R3 XVIII, R4 Ch14 and R7 VIII5 actual; polynomial/root/reciprocal, trig exp and arctan, domains and verify derivatives.",
+    "assessment": "38 latihan +8 eval and solutions, 45 displays; proof and domain/case checks."
+  },
+  "CI10.06": {
+    "source_pages": "R4 Ch14 hlm. 285–302; R3 Bab XVIII hlm. 198–209",
+    "manuscript": [
+      {
+        "path": "books/calculus-1/ch10-01b-primitives-substitution.md",
+        "heading": "10.1 B.4 Substitusi sebagai aturan rantai yang dibalik"
+      },
+      {
+        "path": "books/calculus-1/ch10-01b-primitives-substitution.md",
+        "heading": "10.1 B.5 Substitusi integral tentu dan batas baru"
+      }
+    ],
+    "audit": "R4 Ch14 and R3 XVIII actual; substitution proof chain/FTC, nonmonotone signed orientation, domains and bounds.",
+    "assessment": "38 latihan +8 eval and solutions, 45 displays; proof and domain/case checks."
+  },
+  "CI10.07": {
+    "source_pages": "R4 Ch14 problems hlm. 295–302",
+    "manuscript": [
+      {
+        "path": "books/calculus-1/ch10-01b-primitives-substitution.md",
+        "heading": "10.1 B.6 Turunan integral dengan satu atau dua batas berubah"
+      },
+      {
+        "path": "books/calculus-1/ch10-01b-primitives-substitution.md",
+        "heading": "10.1 B.7 Rata-rata lokal dan konstruksi antiturunan"
+      }
+    ],
+    "audit": "R4 Ch14 problems actual; variable and nested limits, FTC chain, local averages and parameter factor, iterated kernels and periodic drift.",
+    "assessment": "38 latihan +8 eval and solutions, 45 displays; proof and domain/case checks."
+  },
+  "CI10.08": {
+    "source_pages": "R3 Bab XIX hlm. 210–226; R4 Ch14 problems hlm. 295–302; R7 VIII §5 hlm. 436–442",
+    "manuscript": [
+      {
+        "path": "books/calculus-1/ch10-01c-area-log-trig-inverse.md",
+        "heading": "10.1 C.1 — Luas antara kurva"
+      }
+    ],
+    "audit": "R3 XIX, R4 Ch14 problems, R7 VIII5 actual; vertical and horizontal area, crossing sign and absolute integral, bisection area between curves with original parameters.",
+    "assessment": "40 latihan +10 evaluasi and 50 full solutions; audit original computations, proofs and integral/area bounds."
+  },
+  "CI10.09": {
+    "source_pages": "R4 Ch18 hlm. 339–351; R7 VIII §6 hlm. 443–453",
+    "manuscript": [
+      {
+        "path": "books/calculus-1/ch10-01c-area-log-trig-inverse.md",
+        "heading": "10.1 C.2 — Logaritma melalui integral"
+      }
+    ],
+    "audit": "R4 Ch18 pp339–351 and P35–36 p359, R7 VIII6 pp443–453 actual; FTC log integral definition, product law noncircular, unbounded dyadic image, inverse exp, equality with PC prior ln, integral Jensen with necessary proper integrable log caveat.",
+    "assessment": "40 latihan +10 evaluasi and 50 full solutions; audit original computations, proofs and integral/area bounds."
+  },
+  "CI10.10": {
+    "source_pages": "R4 Ch15 hlm. 303–315",
+    "manuscript": [
+      {
+        "path": "books/calculus-1/ch10-01c-area-log-trig-inverse.md",
+        "heading": "10.1 C.3 — Trigonometri melalui luas sektor"
+      }
+    ],
+    "audit": "R4 Ch15 actual pp303–315; define π by area, sector formula with signed triangle, derivative FTC, inverse cos, derive sin, extension and endpoint MVT, addition identity via uniqueness, arctan π/4; polar arc-length derivation deferred.",
+    "assessment": "40 latihan +10 evaluasi and 50 full solutions; audit original computations, proofs and integral/area bounds."
+  },
+  "CI10.11": {
+    "source_pages": "R4 Ch13 problems hlm. 273–281; Ch12 problems hlm. 239–243",
+    "manuscript": [
+      {
+        "path": "books/calculus-1/ch10-01c-area-log-trig-inverse.md",
+        "heading": "10.1 C.4 — Antiturunan invers dan identitas luas"
+      }
+    ],
+    "audit": "R4 Ch13 P21–22 pp276–277, Ch12 P21 p242 and Ch14 P14 actual; partition telescope arbitrary continuous monotone, inverse primitive, Young equality, domain and non-differentiable inverse.",
+    "assessment": "40 latihan +10 evaluasi and 50 full solutions; audit original computations, proofs and integral/area bounds."
+  },
+  "CI10.12": {
+    "source_pages": "R4 Ch14 problems hlm. 295–302; R3 Bab XVIII–XIX hlm. 198–226; R7 VIII §7 hlm. 453–461",
+    "manuscript": [
+      {
+        "path": "books/calculus-1/ch10-01d-integral-equations-mastery.md",
+        "heading": "10.1 D.1 — Dari persamaan diferensial ke persamaan integral"
+      },
+      {
+        "path": "books/calculus-1/ch10-01d-integral-equations-mastery.md",
+        "heading": "10.1 D.2 — Hubungan separabel dengan antiturunan"
+      },
+      {
+        "path": "books/calculus-1/ch10-01d-integral-equations-mastery.md",
+        "heading": "10.1 D.3 — Akumulasi berulang tanpa mengasumsikan pertukaran integral"
+      }
+    ],
+    "audit": "R4 Ch14 P23–24 pp300–301 and other problems, R3 XVIII–XIX, R7 VIII §7 actual pp453–461; integral↔ODE equivalence proper assumptions, branch/domain and initial values, no zero division, weighted double accumulation without Fubini, converse Schwarzian zero and verification.",
+    "assessment": "20 latihan +28 integrative, all 48 solutions; proof and algebraic checks, 90/112 & 29/40 A/B 23/32 C."
+  },
+  "CI10.13": {
+    "source_pages": "R4 Ch14,15,18 hlm. 285–302,303–315,339–351; R3 XVII–XIX hlm. 191–226",
+    "manuscript": [
+      {
+        "path": "books/calculus-1/ch10-01d-integral-equations-mastery.md",
+        "heading": "Evaluasi integratif Bab 10"
+      },
+      {
+        "path": "books/calculus-1/ch10-01d-integral-equations-mastery.md",
+        "heading": "Pembahasan evaluasi"
+      },
+      {
+        "path": "books/calculus-1/ch10-01d-integral-equations-mastery.md",
+        "heading": "Gerbang penguasaan"
+      }
+    ],
+    "audit": "R4 Ch14/15/18, R3 XVII–XIX actual; FTC definitions and proof, integrability/primitive/substitution/bounds, area log/trig constructions, inverse and ODE, improper integral boundaries, new solutions.",
+    "assessment": "20 latihan +28 integrative, all 48 solutions; proof and algebraic checks, 90/112 & 29/40 A/B 23/32 C."
   }
 }

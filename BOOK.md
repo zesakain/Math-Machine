@@ -117667,6 +117667,4236 @@ Kredit sumber aktual: R4 Michael Spivak, *Calculus*, Ch7 pp122–132; Ch9–11 p
 
 [Kembali ke peta Calculus I](books/calculus-1/README.md).
 
+### Bab 9.1 A — Integral Darboux: membangun akumulasi dari batas
+
+Sebelumnya kita mempelajari turunan sebagai perubahan lokal. Kini kita membalik pertanyaan: jika laju perubahan diberikan, berapa perubahan total yang terjadi? Kita belum akan menggunakan antiturunan. Justru kita ingin mendefinisikan integral tanpa mengasumsikan teorema yang menghubungkan integral dengan turunan.
+
+Prasyarat: supremum dan infimum, kelengkapan bilangan real, jumlah berhingga, nilai mutlak, kekontinuan seragam pada interval tertutup, serta teorema nilai ekstrem.
+
+#### 1. Akumulasi berhingga dan luas bertanda
+
+Bayangkan wadah yang dihubungkan dengan pompa. Selama dua menit, air masuk dengan laju 3 liter per menit. Selama satu menit berikutnya, air keluar dengan laju 5 liter per menit. Selama tiga menit terakhir, air masuk dengan laju 2 liter per menit.
+
+Perubahan volume total adalah
+
+```math
+3\cdot2+(-5)\cdot1+2\cdot3=7\ \mathrm{liter}.
+```
+
+Jumlah volume yang berpindah tanpa memperhatikan arahnya adalah 17 liter. Dua bilangan tersebut menjawab dua pertanyaan berbeda.
+
+Integral berasal dari bahasa Latin *integer*, yang berarti utuh. Tanda $\int$ yang digunakan Leibniz berasal dari bentuk panjang huruf S, singkatan dari jumlah. Integral menggabungkan kontribusi-kontribusi kecil menjadi suatu hasil keseluruhan.
+
+##### Dari laju konstan ke laju berubah
+
+Misalkan laju $f$ tidak konstan. Bagi waktu pengamatan menjadi bagian-bagian pendek. Pada bagian ke-$i$, gunakan tinggi perkiraan $h_i$ dan lebar $\Delta t_i$. Perubahan total diperkirakan dengan
+
+```math
+\sum_{i=1}^{n} h_i\Delta t_i.
+```
+
+Huruf sigma kapital $\sum$ adalah singkatan operator penjumlahan. Indeks $i$ berjalan dari 1 sampai $n$.
+
+Kita membutuhkan dua hal yang berbeda:
+
+- definisi yang menentukan nilai integral secara unik;
+- alasan yang menjamin nilai itu ada untuk fungsi yang sedang dipelajari.
+
+Gambar persegi panjang membantu membuat dugaan. Namun gambar tidak membuktikan bahwa semua pendekatan menghasilkan bilangan yang sama.
+
+##### Luas dan tanda
+
+Jika $f(x)\ge0$ pada $[a,b]$, integral akan memberikan luas daerah di antara grafik dan sumbu horizontal, dibatasi pada interval tersebut. Jika $f(x)\le0$, integral memberikan negatif luas daerah itu.
+
+Untuk fungsi positif pada sebagian interval dan negatif pada bagian lain, integral memberi selisih luas positif dan luas negatif. Luas geometris biasa tidak pernah negatif.
+
+Misalnya grafik laju $v(t)$ dalam meter per detik dikalikan dengan lebar waktu dalam detik menghasilkan perpindahan dalam meter. Jika perpindahan bersih nol, belum tentu benda tidak bergerak.
+
+Kelak, jika $f$ dan $|f|$ terintegral, total luas geometris dapat dinyatakan dengan integral $|f|$. Kita belum memakai teorema integrabilitas nilai mutlak sebelum membuktikannya pada bagian selanjutnya.
+
+#### 2. Partisi, mesh, infimum dan supremum; jumlah Darboux
+
+Misalkan $a\lt b$ dan $f:[a,b]\to\mathbb R$ terbatas. Terbatas berarti tersedia bilangan real $B\ge0$ sehingga $|f(x)|\le B$ bagi semua $x$ pada domain.
+
+Partisi $P$ dari $[a,b]$ adalah himpunan berhingga titik yang setelah diurutkan memenuhi
+
+```math
+a=t_0\lt t_1\lt \cdots\lt t_n=b.
+```
+
+Kita memiliki $n+1$ titik dan $n$ subinterval tertutup $I_i=[t_{i-1},t_i]$. Panjang subinterval dan ukuran mesh adalah
+
+```math
+\Delta_i=t_i-t_{i-1}\gt 0,\qquad
+\|P\|=\max_{1\le i\le n}\Delta_i.
+```
+
+Kata *partisi* berasal dari Latin *partitio*, pembagian. *Mesh* adalah istilah Inggris untuk ukuran lubang jaring; di sini besarnya sel terlebar. Ini bukan jumlah titik ataupun rata-rata lebar.
+
+Sebagai contoh $P=\{1,1.5,3,4\}$ memiliki tiga lebar $0.5,1.5,1$, sehingga $\|P\|=1.5$.
+
+##### Tinggi yang dijamin berada di bawah dan di atas
+
+Untuk setiap subinterval, definisikan
+
+```math
+m_i=\inf_{x\in I_i}f(x),\qquad
+M_i=\sup_{x\in I_i}f(x).
+```
+
+Infimum ialah batas bawah terbesar; supremum ialah batas atas terkecil. Kata tersebut berasal dari Latin *infimus* (terendah) dan *supremus* (tertinggi). Keduanya ada sebagai bilangan real karena himpunan nilai $f(I_i)$ tidak kosong dan terbatas.
+
+Batas-batas itu tidak harus dicapai. Misalnya $f(x)=x$ jika $0\le x\lt 1$ dan $f(1)=0$. Pada $[0,1]$, supremumnya 1 tetapi tidak ada $x$ yang memberikan nilai 1. Maksimum tidak ada.
+
+Jumlah bawah dan atas Darboux, dinamai dari matematikawan Gaston Darboux, didefinisikan sebagai
+
+```math
+L(f,P)=\sum_{i=1}^{n}m_i\Delta_i,
+\qquad
+U(f,P)=\sum_{i=1}^{n}M_i\Delta_i.
+```
+
+Selalu $m_i\le M_i$ dan $\Delta_i\gt 0$. Karena itu
+
+```math
+L(f,P)\le U(f,P).
+```
+
+Selisihnya disebut gap atau celah pendekatan:
+
+```math
+G(f,P)=U(f,P)-L(f,P)
+=\sum_{i=1}^{n}(M_i-m_i)\Delta_i.
+```
+
+Selisih lokal $M_i-m_i$ dinamai osilasi pada subinterval itu. Istilah osilasi berasal dari Latin *oscillare*, berayun. Dalam definisi ini, fungsi tidak harus benar-benar berayun secara berkala; kita hanya mengukur rentang nilainya.
+
+##### Contoh utuh: fungsi yang tidak monoton
+
+Ambil $f(x)=x^2-1$ pada $[-2,2]$ dan $P=\{-2,-1,1,2\}$.
+
+| Subinterval | Lebar | Infimum | Supremum | Kontribusi bawah | Kontribusi atas |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| $[-2,-1]$ | 1 | 0 | 3 | 0 | 3 |
+| $[-1,1]$ | 2 | -1 | 0 | -2 | 0 |
+| $[1,2]$ | 1 | 0 | 3 | 0 | 3 |
+
+Dengan menjumlahkan kolom terakhir,
+
+```math
+L=-2,\qquad U=6,\qquad G=8.
+```
+
+Jangan memilih tinggi ekstrem hanya dari dua ujung. Pada subinterval tengah, nilai terkecil dicapai di 0. Menggunakan dua ujung sebagai minimum dan maksimum akan menghasilkan jumlah bawah yang keliru.
+
+#### 3. Penghalusan partisi dan perbandingan silang
+
+Partisi $Q$ disebut penghalusan (*refinement*) dari $P$ jika $P\subseteq Q$. Semua titik sebelumnya dipertahankan; mungkin ada titik tambahan.
+
+Misalkan hanya satu subinterval $[u,v]$ dari $P$ yang dibagi oleh titik $w$ di antaranya. Tulis $m,M$ untuk infimum dan supremum lama, dan $m_1,M_1,m_2,M_2$ untuk kedua bagian baru.
+
+Karena kedua himpunan nilai baru merupakan bagian dari himpunan nilai awal,
+
+```math
+m\le m_1,\quad m\le m_2,\qquad
+M_1\le M,\quad M_2\le M.
+```
+
+Kalikan kedua ketaksamaan batas bawah dengan lebar yang positif, lalu jumlahkan:
+
+```math
+m(v-u)=m(w-u)+m(v-w)
+\le m_1(w-u)+m_2(v-w).
+```
+
+Demikian pula,
+
+```math
+M_1(w-u)+M_2(v-w)\le M(v-u).
+```
+
+Subinterval lain tidak berubah. Menyisipkan sejumlah berhingga titik satu demi satu membuktikan
+
+```math
+L(f,P)\le L(f,Q)\le U(f,Q)\le U(f,P).
+```
+
+Dengan demikian $G(f,Q)\le G(f,P)$.
+
+Tidak berarti kedua ketaksamaan selalu ketat. Pada fungsi konstan, penghalusan tidak mengubah jumlah mana pun.
+
+##### Penghalusan bersama
+
+Dua partisi berbeda tidak selalu dapat dibandingkan melalui inklusi. Ambil $P=\{0,1,3\}$ dan $Q=\{0,2,3\}$. Titik 1 hanya ada pada $P$; titik 2 hanya ada pada $Q$.
+
+Definisikan $R=P\cup Q$ dan urutkan titik-titiknya. Ini merupakan penghalusan bersama (*common refinement*). Maka
+
+```math
+L(f,P)\le L(f,R)\le U(f,R)\le U(f,Q).
+```
+
+Inilah teorema penting: untuk setiap dua partisi $P,Q$,
+
+```math
+L(f,P)\le U(f,Q).
+```
+
+Kita tidak memakai konsep luas untuk membuktikannya. Sebaliknya, hasil ini yang memungkinkan konsep luas dibangun tanpa berputar-putar secara logis.
+
+##### Menguji secara numerik
+
+Untuk $f(x)=x$ pada $[0,3]$, partisi $P=\{0,1,3\}$ memberi
+
+```math
+L(f,P)=0\cdot1+1\cdot2=2,
+\qquad U(f,P)=1\cdot1+3\cdot2=7.
+```
+
+Partisi $Q=\{0,2,3\}$ memberi
+
+```math
+L(f,Q)=2,\qquad U(f,Q)=7.
+```
+
+Penghalusan bersama $R=\{0,1,2,3\}$ memberi $L=3$ dan $U=6$. Kedua batas membaik walaupun kedua partisi lama tidak saling mengandung.
+
+#### 4. Definisi integrabilitas Darboux dan kriteria epsilon
+
+Himpunan semua jumlah bawah terbatas di atas oleh $U(f,Q)$ untuk partisi sembarang $Q$. Himpunan semua jumlah atas terbatas di bawah oleh $L(f,P)$ untuk partisi sembarang $P$.
+
+Kelengkapan $\mathbb R$ memungkinkan kita mendefinisikan dua bilangan:
+
+```math
+\underline{I}(f)=\sup_P L(f,P),\qquad
+\overline{I}(f)=\inf_P U(f,P).
+```
+
+Keduanya berhingga. Untuk semua $P$, hasil bagian sebelumnya memberi
+
+```math
+L(f,P)\le\underline{I}(f)\le
+\overline{I}(f)\le U(f,P).
+```
+
+Jika keduanya sama, fungsi disebut terintegral Darboux pada $[a,b]$ dan kita mendefinisikan
+
+```math
+\int_a^b f(x)\,dx=\underline{I}(f)=\overline{I}(f).
+```
+
+Huruf $x$ merupakan variabel terikat. Mengganti namanya dengan $t$ tidak mengubah nilai integral, asalkan tidak terjadi penangkapan variabel yang telah digunakan untuk parameter lain. Tanda $dx$ menentukan variabel integrasi, bukan suatu bilangan positif terkecil.
+
+Jika kedua batas tidak sama, tidak ada satu nilai integral Darboux. Kita tidak boleh memilih titik tengah kedua batas sebagai definisi pengganti.
+
+##### Kriteria epsilon
+
+**Teorema.** Fungsi terbatas $f$ pada $[a,b]$ terintegral jika dan hanya jika
+
+```math
+\forall\varepsilon\gt 0\ \exists P:
+\quad U(f,P)-L(f,P)\lt \varepsilon.
+```
+
+Huruf Yunani epsilon $\varepsilon$ menandakan toleransi positif yang dapat dipilih sekecil apa pun.
+
+**Arah pertama.** Andaikan kriteria tersebut terpenuhi. Untuk sembarang epsilon positif, pilih $P$ yang memenuhi kriteria. Karena
+
+```math
+0\le\overline{I}(f)-\underline{I}(f)
+\le U(f,P)-L(f,P)\lt \varepsilon,
+```
+
+selisih kedua batas adalah nol. Jika selisih merupakan bilangan positif $d$, memilih $\varepsilon=d/2$ akan menyangkal ketaksamaan.
+
+**Arah kedua.** Andaikan kedua batas sama dengan $I$. Sifat supremum dan infimum menyediakan partisi $P_1,P_2$ dengan
+
+```math
+L(f,P_1)\gt I-\varepsilon/2,\qquad
+U(f,P_2)\lt I+\varepsilon/2.
+```
+
+Ambil penghalusan bersama $R=P_1\cup P_2$. Maka
+
+```math
+U(f,R)-L(f,R)
+\le U(f,P_2)-L(f,P_1)\lt \varepsilon.
+```
+
+Teorema terbukti.
+
+##### Menentukan nilai tanpa antiturunan
+
+Untuk $f(x)=x$ pada $[0,b]$, dengan $b\gt 0$, ambil partisi seragam $t_i=ib/n$. Karena fungsi naik,
+
+```math
+L=\frac{b^2}{n^2}\sum_{i=1}^{n}(i-1)
+=\frac{b^2(n-1)}{2n},
+```
+
+```math
+U=\frac{b^2}{n^2}\sum_{i=1}^{n}i
+=\frac{b^2(n+1)}{2n}.
+```
+
+Gap adalah $b^2/n$. Untuk suatu epsilon positif, pilih bilangan bulat $n\gt b^2/\varepsilon$. Fungsi terintegral dan nilai tunggal yang diapit untuk semua $n$ adalah
+
+```math
+\int_0^b x\,dx=\frac{b^2}{2}.
+```
+
+Ini hasil dari definisi, bukan hasil mengingat suatu rumus antiturunan. Perhitungan pangkat lebih tinggi secara sistematis dan partisi geometri akan dipelajari dalam unit CI09.11.
+
+##### Hati-hati dengan klaim umum
+
+Jika $L(f,P)=U(f,Q)$ untuk dua partisi yang mungkin berbeda, penghalusan bersama memaksa gap nol pada $R=P\cup Q$. Setiap osilasi di subinterval $R$ nol, karena semua lebar positif.
+
+Artinya $f$ konstan pada setiap subinterval tertutup. Subinterval bersebelahan memiliki titik ujung bersama, sehingga semua konstanta sama. Jadi hanya fungsi konstan yang mempunyai satu jumlah bawah sama dengan satu jumlah atas pada interval positif panjang.
+
+#### 5. Fungsi langkah, titik tunggal, dan kegagalan integrabilitas
+
+Fungsi langkah (*step function*) adalah fungsi yang konstan pada setiap subinterval terbuka dari suatu partisi berhingga. Nilainya di titik-titik pemisah boleh berbeda dari konstanta di kedua sisinya.
+
+Untuk pembuktian formal, misalkan $f=c_i$ pada $(t_{i-1},t_i)$ dan $|f|\le B$. Kita akan melihat bahwa
+
+```math
+\int_a^b f(x)\,dx=
+\sum_{i=1}^{n}c_i(t_i-t_{i-1}).
+```
+
+Tutup titik-titik pemisah dan kedua ujung interval dengan selang kecil yang total lebar kurang dari $\varepsilon/(2B+1)$. Jadikan seluruh ujung selang bagian dari partisi, beserta titik pemisah.
+
+Subinterval yang tidak terkena titik pemisah memiliki osilasi nol. Subinterval kecil yang menampung titik pemisah memiliki osilasi paling banyak $2B$. Karena itu gap lebih kecil dari epsilon.
+
+Nilai integral sama dengan jumlah lebar dikali tinggi $c_i$: di luar selang kecil, semua kontribusi cocok dengan nilai tersebut; di dalam selang kecil selisih total paling banyak $2B$ kali lebar total. Dengan membuat lebar total mendekati nol, kedua bilangan harus sama.
+
+##### Contoh dengan nilai ujung aneh
+
+Definisikan pada $[0,5]$ fungsi yang bernilai 4 pada $(0,2)$, bernilai -1 pada $(2,5)$, serta memiliki nilai $f(0)=-10$, $f(2)=80$, dan $f(5)=12$.
+
+Nilai terintegralnya
+
+```math
+4\cdot2+(-1)\cdot3=5.
+```
+
+Tiga nilai di titik pemisah memengaruhi beberapa jumlah Darboux, tetapi tidak nilai integral. Masing-masing dapat ditampung dalam selang yang panjangnya sebarang kecil.
+
+##### Mengubah nilai pada finit banyak titik
+
+Jika $f$ terintegral dan $g=f$ kecuali di finit banyak titik, $g$ terbatas karena hanya finit banyak nilai real baru ditambahkan.
+
+Pilih sebuah partisi yang membuat gap $f$ lebih kecil dari $\varepsilon/2$. Haluskan dengan batas selang kecil di sekitar semua titik perubahan. Di luar selang kecil, osilasi $g$ sama dengan osilasi $f$; di dalam selang, osilasinya dibatasi oleh $2C$, dengan $C$ batas bersama $|f|$ dan $|g|$.
+
+Buat total lebar bagian kecil kurang dari $\varepsilon/[2(2C+1)]$. Dengan demikian gap $g$ kurang dari epsilon. Keduanya terintegral, dan pada partisi yang sama selisih masing-masing jumlah bawah hanya mungkin muncul pada selang kecil. Selisih ini dapat dibuat kurang dari sembarang toleransi. Nilai integral keduanya sama.
+
+Perhatikan: bila titik perubahan tepat di titik partisi, kedua subinterval yang berbatasan dapat terpengaruh. Karena itu kita menempatkan titik interior dalam lingkungan kecil yang mencakup sisi kiri dan kanan, bukan menganggap satu titik pemisah langsung menghilangkan masalah.
+
+##### Contoh tidak terintegral: dua himpunan rapat
+
+Sebuah himpunan disebut rapat dalam suatu interval jika setiap subinterval terbuka tak kosong memuat anggotanya.
+
+Bilangan rasional dan irasional masing-masing rapat di $\mathbb R$. Definisikan fungsi $d$ pada $[2,5]$:
+
+```math
+d(x)=
+\begin{cases}
+4,&x\in\mathbb Q,\\
+-2,&x\notin\mathbb Q.
+\end{cases}
+```
+
+Setiap subinterval positif panjang memiliki infimum -2 dan supremum 4. Jadi untuk setiap partisi,
+
+```math
+L(d,P)=-6,\qquad U(d,P)=12,\qquad G=18.
+```
+
+Celakanya bukan kurang banyaknya titik partisi. Tidak ada partisi yang dapat mengurangi gap.
+
+Fungsi tak terbatas seperti $1/x$ untuk $0\lt x\le1$ dengan nilai berhingga di 0 juga tidak terintegral Darboux pada $[0,1]$. Namun alasannya berbeda: syarat awal keterbatasan gagal. Integral tak wajar pada domain terbuka merupakan definisi lain yang akan dipelajari pada Calculus II.
+
+##### Tak berhingga diskontinuitas tidak otomatis gagal
+
+Definisikan fungsi $T$ pada $[0,1]$:
+
+```math
+T(x)=
+\begin{cases}
+1/q,&x=p/q\text{ dalam bentuk tereduksi},\ q\gt 0,\\
+0,&x\notin\mathbb Q.
+\end{cases}
+```
+
+Ini fungsi Thomae, yang digunakan sebelumnya untuk menyelidiki kekontinuan. Setiap subinterval memuat bilangan irasional, sehingga setiap jumlah bawah nol.
+
+Untuk $\varepsilon\gt 0$, pilih bilangan bulat $N\gt 2/\varepsilon$. Hanya finit banyak pecahan di $[0,1]$ dengan penyebut $q\le N$. Tutup semua titik tersebut dengan selang kecil yang total lebar kurang dari $\varepsilon/2$. Pada bagian lain, $T(x)\lt 1/N$ untuk titik rasional dan $T(x)=0$ untuk titik irasional.
+
+Bentuk partisi dari ujung selang tersebut. Karena $T\le1$,
+
+```math
+U(T,P)\le \frac{\varepsilon}{2}
++\frac{1}{N}\cdot1\lt \varepsilon.
+```
+
+Maka $T$ terintegral dan integralnya nol, meskipun $T$ positif di setiap bilangan rasional.
+
+Integrabilitas tidak dipertahankan tanpa syarat di bawah komposisi. Definisikan $g(y)=1$ jika $y\gt 0$ dan $g(y)=0$ jika $y=0$ pada $[0,1]$. Fungsi $g$ adalah fungsi langkah terintegral, tetapi $g\circ T$ adalah indikator rasional, tidak terintegral.
+
+#### 6. Mengapa fungsi kontinu pada interval tertutup terintegral
+
+**Teorema.** Setiap fungsi kontinu $f:[a,b]\to\mathbb R$ dengan $a\lt b$ terintegral.
+
+Pertama, teorema nilai ekstrem menjamin $f$ terbatas. Kedua, teorema kekontinuan seragam pada interval tertutup dan terbatas menjamin bahwa satu ukuran delta dapat digunakan bagi semua pasangan titik dalam domain.
+
+Tetapkan $\varepsilon\gt 0$. Pilih $\delta\gt 0$ sehingga
+
+```math
+|x-y|\lt \delta
+\implies |f(x)-f(y)|\lt 
+\frac{\varepsilon}{2(b-a)}
+```
+
+untuk semua $x,y\in[a,b]$.
+
+Ambil partisi dengan $\|P\|\lt \delta$. Pada setiap $I_i$, semua pasangan titik berjarak kurang dari delta. Karena fungsi kontinu pada $I_i$, terdapat titik yang mencapai maksimum dan titik yang mencapai minimum.
+
+Akibatnya,
+
+```math
+M_i-m_i\lt \frac{\varepsilon}{2(b-a)}.
+```
+
+Jika tidak memakai pencapaian ekstrem, batas tak ketat juga cukup karena faktor 2 masih menyediakan ruang. Kalikan dengan lebar dan jumlahkan:
+
+```math
+G(f,P)\le
+\frac{\varepsilon}{2(b-a)}
+\sum_{i=1}^{n}\Delta_i
+=\frac{\varepsilon}{2}\lt \varepsilon.
+```
+
+Maka $f$ terintegral.
+
+##### Ukuran error yang dapat dihitung
+
+Jika $f$ memenuhi ketaksamaan Lipschitz dengan konstanta $K\ge0$,
+
+```math
+|f(x)-f(y)|\le K|x-y|,
+```
+
+maka pada setiap subinterval $M_i-m_i\le K\Delta_i$. Karena $\Delta_i\le\|P\|$,
+
+```math
+G(f,P)\le K\sum_{i=1}^{n}\Delta_i^2
+\le K(b-a)\|P\|.
+```
+
+Ini batas yang cukup: gap aktual dapat lebih kecil.
+
+Contohnya $f(x)=x^2$ pada $[-1,3]$ memenuhi Lipschitz dengan $K=6$, sebab
+
+```math
+|x^2-y^2|=|x-y||x+y|\le6|x-y|.
+```
+
+Partisi seragam dengan $n$ bagian memiliki mesh $4/n$, sehingga gap paling banyak $96/n$. Untuk menjamin gap kurang dari $0.1$, pilih $n=961$ atau lebih.
+
+##### Mengapa interval tertutup penting
+
+Fungsi $1/x$ kontinu pada $(0,1]$ tetapi tidak terbatas. Kekontinuan saja tanpa domain yang memenuhi hipotesis tidak membuktikan teorema ini.
+
+Sebaliknya, fungsi terbatas yang tidak kontinu di sebuah titik dapat terintegral. Teorema ini merupakan kondisi cukup, bukan kondisi perlu.
+
+#### 7. Monotoni, diskontinuitas berhingga, dan apitan fungsi langkah
+
+##### Bukti untuk fungsi monoton
+
+Misalkan $f$ tidak menurun pada $[a,b]$. Nilai terkecil dan terbesar pada setiap $I_i$ adalah $f(t_{i-1})$ dan $f(t_i)$. Oleh karena itu
+
+```math
+G(f,P)=\sum_{i=1}^{n}
+[f(t_i)-f(t_{i-1})]\Delta_i.
+```
+
+Semua selisih tinggi tidak negatif. Dengan memakai mesh,
+
+```math
+G(f,P)\le \|P\|
+\sum_{i=1}^{n}[f(t_i)-f(t_{i-1})]
+=\|P\|[f(b)-f(a)].
+```
+
+Jumlah dalam kurung saling menghapus secara berteleskop. Dengan memperkecil mesh, gap dapat dibuat sekecil apa pun. Jika $f$ tidak naik, gunakan selisih $f(t_{i-1})-f(t_i)$; hasilnya $G\le\|P\||f(b)-f(a)|$.
+
+Untuk partisi seragam, batas tersebut adalah kesamaan. Kita tidak membutuhkan turunan atau kekontinuan.
+
+Sebagai contoh nondecreasing dengan tak berhingga titik loncat, definisikan
+
+```math
+h(x)=\sum_{\substack{k\ge1\\ 1/k\le x}}2^{-k},
+\quad x\in[0,1].
+```
+
+Himpunan indeks bertambah ketika $x$ bertambah; semua suku tidak negatif dan jumlah total paling banyak 1. Fungsi ini memiliki loncatan sebesar $2^{-k}$ di setiap $1/k$. Teorema monoton menunjukkan bahwa ia terintegral walaupun memiliki tak berhingga diskontinuitas.
+
+##### Fungsi terbatas dengan finit banyak diskontinuitas
+
+Misalkan $f$ terbatas, $|f|\le B$, dan kontinu pada $[a,b]$ kecuali di finit banyak titik $d_1,\ldots,d_k$.
+
+Untuk $\varepsilon\gt 0$:
+
+1. Tutup semua titik diskontinuitas dengan lingkungan relatif yang jumlah lebarnya kurang dari $\varepsilon/(4B+1)$.
+2. Gabungkan selang yang bertumpang tindih menjadi finit banyak selang. Pilih batas sehingga setiap diskontinuitas interior ada di bagian dalam selang, bukan di ujungnya.
+3. Komplemen bagian dalam selang adalah gabungan finit banyak interval tertutup yang bebas diskontinuitas, kecuali ujung domain yang sudah berada dalam selang buruk bila merupakan diskontinuitas.
+4. Pada setiap interval baik, $f$ kontinu seragam. Karena jumlah interval berhingga, pilih satu ukuran mesh yang cukup kecil untuk semua interval baik sehingga osilasinya paling banyak $\varepsilon/[2(b-a)]$.
+5. Bentuk partisi dengan semua batas lingkungan dan subdivisi interval baik.
+
+Kontribusi selang buruk terhadap gap kurang dari $2B\varepsilon/(4B+1)\lt \varepsilon/2$. Kontribusi selang baik paling banyak $\varepsilon/2$. Maka gap kurang dari epsilon.
+
+Ini membuktikan integrabilitas. Syarat terbatas tidak dapat diabaikan: singularitas tak terbatas di satu titik tetap melanggar definisi Darboux.
+
+##### Karakterisasi dengan apitan fungsi langkah
+
+**Teorema.** Fungsi terbatas $f$ terintegral jika dan hanya jika untuk setiap $\varepsilon\gt 0$ terdapat fungsi langkah $s,t$ dengan
+
+```math
+s(x)\le f(x)\le t(x)\quad(x\in[a,b]),
+\qquad
+\int_a^b t-\int_a^b s\lt \varepsilon.
+```
+
+Bukti arah pertama: ambil partisi $P$ dengan gap kurang dari epsilon. Pada bagian dalam setiap $I_i$, tetapkan $s=m_i$, $t=M_i$. Di titik-titik partisi, tetapkan $s=t=f$ agar ketaksamaan titik demi titik tetap berlaku. Karena nilai finit banyak titik tidak mengubah integral fungsi langkah,
+
+```math
+\int_a^b s=L(f,P),\qquad
+\int_a^b t=U(f,P).
+```
+
+Bukti arah sebaliknya: jika $s\le f\le t$, maka untuk setiap partisi $P$,
+
+```math
+L(s,P)\le L(f,P),\qquad U(f,P)\le U(t,P).
+```
+
+Akibatnya $\underline I(s)\le\underline I(f)$ dan $\overline I(f)\le\overline I(t)$. Gunakan integrabilitas kedua fungsi langkah:
+
+```math
+0\le\overline I(f)-\underline I(f)
+\le\int_a^b t-\int_a^b s\lt \varepsilon.
+```
+
+Karena epsilon sebarang positif, $f$ terintegral.
+
+Kita menggunakan ketaksamaan langsung pada jumlah bawah dan atas; belum mengandaikan integral $f$ ada.
+
+##### Apitan kontinu sebagai penguatan
+
+Apabila $f$ terintegral dan $|f|\le B$, sebenarnya $f$ dapat diapit oleh fungsi kontinu $g\le f\le h$ dengan selisih integral sekecil apa pun.
+
+Mulai dari fungsi langkah bawah dan atas seperti di atas. Di sekitar tiap titik partisi, gunakan lingkungan kecil. Pertahankan tinggi konstanta lama di luar lingkungan. Untuk fungsi bawah, ganti nilai dekat setiap titik pemisah dengan transisi linear dari tinggi konstanta kiri menuju $-B$ tepat di titik pemisah, kemudian menuju konstanta kanan. Pada setiap sisi, transisi tidak melampaui konstanta bawah lama. Untuk fungsi atas, lakukan hal serupa menuju $B$.
+
+Kedua fungsi baru kontinu dan tetap mengapit $f$, termasuk pada titik pemisah. Perubahan pada jumlah luas masing-masing paling banyak $2B$ kali lebar total lingkungan; kesimpulan ini juga dapat diperoleh langsung dengan jumlah Darboux, sebab selisih terbatas dan nol di luar lingkungan. Pilih gap langkah kurang dari $\varepsilon/2$, lalu lebar lingkungan cukup kecil sehingga total perubahan kurang dari $\varepsilon/2$.
+
+Hasil ini menjelaskan perbedaan antara aproksimasi integral dan aproksimasi seragam terhadap $f$. Fungsi kontinu yang mengapit dapat berjauhan secara vertikal pada lingkungan kecil, tetapi kontribusi luas selisihnya tetap kecil.
+
+##### Tambahan: titik kekontinuan harus ada dalam setiap subinterval terbuka
+
+Klaim ini tidak berarti semua fungsi terintegral kontinu.
+
+Untuk subinterval positif panjang $J\subseteq[a,b]$, pilih partisi induk yang memiliki ujung $J$ sebagai titiknya dan gap kurang dari $\eta$ kali panjang $J$. Jika semua subinterval di dalam $J$ memiliki osilasi sekurangnya $\eta$, kontribusi total dari $J$ saja sekurangnya $\eta|J|$. Kontradiksi.
+
+Jadi ada subinterval tertutup positif panjang di dalam $J$ dengan osilasi kurang dari $\eta$. Di dalam interior subinterval tersebut, pilih interval tertutup yang lebih pendek. Ulangi dengan $\eta=1/n$ dan panjang paling besar $1/n$, selalu memilih interval berikutnya di dalam interior interval sebelumnya.
+
+Teorema interval bersarang memberi titik bersama $x_*$. Untuk setiap toleransi positif, pilih $n$ besar sehingga osilasi interval ke-$n$ lebih kecil dari toleransi; $x_*$ berada dalam interior interval tersebut, karena interval berikutnya berada di sana. Jadi semua titik cukup dekat dengan $x_*$ memiliki nilai fungsi dekat dengan $f(x_*)$.
+
+Ini membuktikan kekontinuan di $x_*$. Menerapkan argumen pada setiap interval terbuka membuktikan himpunan titik kontinu rapat. Di sini kita tidak membuktikan karakterisasi lengkap menggunakan ukuran himpunan diskontinuitas.
+
+##### Kapan semua jumlah bawah sama?
+
+Misalkan $f$ terintegral dan $m=\inf_{[a,b]}f$. Semua jumlah bawah sama tepat ketika himpunan nilai mendekati $m$ rapat dalam arti setiap subinterval positif panjang memiliki infimum $m$.
+
+Jika syarat tersebut berlaku, semua jumlah bawah sama dengan $m(b-a)$. Sebaliknya, partisi kasar $\{a,b\}$ memiliki jumlah bawah $m(b-a)$. Bila suatu interval positif panjang memiliki infimum lebih besar dari $m$, masukkan ujungnya ke partisi. Kontribusi interval itu melampaui $m$ kali lebarnya, kontribusi lain minimal $m$ kali lebar. Jumlah bawah meningkat, kontradiksi.
+
+Untuk fungsi kontinu, keadaan ini memaksa $f\equiv m$. Jika $f(x)\gt m$ pada satu titik, kekontinuan akan memberikan interval dengan infimum lebih besar dari $m$. Fungsi Thomae menunjukkan mengapa hipotesis kontinu penting.
+
+#### 8. Linearitas, skalar, pemisahan dan orientasi
+
+Kata *linearitas* berkaitan dengan struktur yang mempertahankan penjumlahan dan perkalian skalar. Di sini bukan pernyataan bahwa semua grafik berupa garis lurus.
+
+##### Penjumlahan
+
+Misalkan $f,g$ terintegral pada interval yang sama. Pada suatu subinterval,
+
+```math
+\inf f+\inf g\le\inf(f+g),\qquad
+\sup(f+g)\le\sup f+\sup g.
+```
+
+Contoh $f(x)=x$, $g(x)=-x$ pada $[0,1]$ menunjukkan ketaksamaan pertama dapat ketat: jumlah infimum -1, tetapi infimum jumlah 0.
+
+Dengan mengalikan lebar dan menjumlahkan, diperoleh
+
+```math
+L(f,P)+L(g,P)\le L(f+g,P)
+\le U(f+g,P)\le U(f,P)+U(g,P).
+```
+
+Untuk setiap epsilon positif pilih masing-masing partisi dengan gap kurang dari $\varepsilon/2$, lalu gunakan penghalusan bersama. Keseluruhan rantai mempunyai lebar kurang dari epsilon, jadi $f+g$ terintegral.
+
+Dua bilangan berikut berada dalam rantai luar tersebut:
+
+```math
+\int_a^b(f+g),\qquad
+\int_a^b f+\int_a^b g.
+```
+
+Karena celah rantai luar dapat dibuat sebarang kecil, keduanya sama.
+
+##### Perkalian skalar
+
+Untuk $c\gt 0$, perkalian mempertahankan urutan; maka $L(cf,P)=cL(f,P)$ dan $U(cf,P)=cU(f,P)$.
+
+Untuk $c\lt 0$, urutan terbalik:
+
+```math
+L(cf,P)=cU(f,P),\qquad
+U(cf,P)=cL(f,P).
+```
+
+Untuk kedua kasus, $G(cf,P)=|c|G(f,P)$. Jika $c=0$, fungsi konstan nol terintegral langsung.
+
+Karena itu untuk setiap $c\in\mathbb R$,
+
+```math
+\int_a^b cf(x)\,dx=c\int_a^b f(x)\,dx.
+```
+
+Dengan penjumlahan dan skalar, diperoleh linearitas penuh untuk kombinasi linear berhingga.
+
+##### Pemisahan interval dan kebalikannya
+
+Jika $a\lt c\lt b$ dan $f$ terintegral pada $[a,b]$, pilih partisi dengan gap kurang dari epsilon. Haluskan dengan memasukkan titik $c$. Pecah menjadi partisi $P_1$ dan $P_2$ untuk kedua interval.
+
+Jumlah bawah, jumlah atas, dan gap pada partisi gabungan merupakan jumlah dari kedua bagian. Karena masing-masing gap tidak negatif, masing-masing harus kurang dari epsilon. Jadi $f$ terintegral pada kedua bagian.
+
+Sebaliknya, jika $f$ terintegral pada $[a,c]$ dan $[c,b]$, pilih pada masing-masing partisi dengan gap kurang dari $\varepsilon/2$. Gabungkan partisi. Gap total kurang dari epsilon, sehingga fungsi terintegral pada keseluruhan.
+
+Jumlah kedua integral bagian dan integral keseluruhan terletak di antara jumlah bawah dan atas gabungan. Maka
+
+```math
+\int_a^b f=\int_a^c f+\int_c^b f.
+```
+
+Pembatasan pada subinterval tertutup juga terintegral, dengan memisahkan dua kali.
+
+##### Konvensi orientasi
+
+Definisi awal memakai $a\lt b$. Kita perlu memperluas notasi untuk interval berorientasi. Definisikan
+
+```math
+\int_a^a f=0,\qquad
+\int_b^a f=-\int_a^b f\quad(a\lt b).
+```
+
+Jika semua titik berada dalam interval tempat $f$ terintegral, aturan pemisahan tetap berlaku untuk segala urutan $a,b,c$.
+
+Misalnya jika $a\lt b\lt c$, dari aturan awal
+
+```math
+\int_a^c f=\int_a^b f+\int_b^c f.
+```
+
+Pindahkan suku terakhir ke ruas kiri dan gunakan konvensi orientasi:
+
+```math
+\int_a^c f+\int_c^b f=\int_a^b f.
+```
+
+Kasus urutan lain diperoleh dengan mengurutkan tiga titik dan membalik orientasi pada integral yang diperlukan.
+
+Jika $f(x)=3$, integral dari 6 ke 2 adalah $3(2-6)=-12$. Tanda minus muncul karena arah batas, bukan karena tinggi grafik menjadi negatif.
+
+##### Perubahan variabel translasi dan skala: akibat langsung partisi
+
+Untuk $h(x)=f(x-c)$ pada $[a+c,b+c]$, translasi setiap titik partisi dengan $c$. Lebar tidak berubah dan himpunan nilai fungsi pada subinterval yang bersesuaian sama. Jadi jumlah Darboux sama, integrabilitas ekuivalen, dan
+
+```math
+\int_{a+c}^{b+c}f(x-c)\,dx
+=\int_a^b f(t)\,dt.
+```
+
+Untuk $k\gt 0$, pemetaan titik $t_i\mapsto kt_i$ mengalikan semua lebar dengan $k$. Jika $f$ terintegral pada $[ka,kb]$, fungsi $x\mapsto f(kx)$ terintegral pada $[a,b]$ dan
+
+```math
+\int_{ka}^{kb}f(t)\,dt
+=k\int_a^b f(kx)\,dx.
+```
+
+Kebalikannya juga sah dari korespondensi satu-satu partisi. Untuk $k\lt 0$, urutan titik dibalik, lebar geometris dikali $|k|$, lalu konvensi integral berorientasi memberi faktor $k$ pada persamaan yang sama. Ini belum aturan substitusi umum dengan komposisi nonlinear.
+
+Sebagai aplikasi notasi, anggap $g$ terintegral pada $[c,d]$, $f$ pada $[a,b]$. Parameter $x$ konstan dalam integral terhadap $y$. Oleh karena itu
+
+```math
+\int_a^b\left(\int_c^d f(x)g(y)\,dy\right)dx
+=\left(\int_a^b f(x)\,dx\right)
+\left(\int_c^d g(y)\,dy\right).
+```
+
+Ini dua integral biasa satu variabel. Belum ada penggunaan teorema pertukaran urutan integral multivariabel.
+
+#### Ringkasan dan kesalahan yang perlu dihindari
+
+- Integral Darboux membutuhkan fungsi terbatas pada interval tertutup berhingga.
+- Gap kecil diperoleh melalui pembuktian, bukan asumsi bahwa banyak titik pasti cukup.
+- Infimum dan supremum tidak selalu dicapai.
+- Keterbatasan, kekontinuan, dan integrabilitas adalah konsep berbeda.
+- Fungsi monoton dan fungsi terbatas dengan finit banyak diskontinuitas terintegral; diskontinuitas tak berhingga tidak otomatis menghalangi.
+- Mengubah finit banyak nilai tidak mengubah integral. Mengubah nilai pada himpunan rapat tak berhingga dapat mengubah integrabilitas.
+- Skalar negatif menukar jumlah bawah dan jumlah atas; orientasi terbalik menukar tanda integral.
+- Rumus nilai integral bukan antiturunan yang belum kita buktikan.
+
+#### Latihan bertahap
+
+Jangan membaca pembahasan sebelum mencoba. Untuk pembuktian, tuliskan hipotesis dan alasan di setiap langkah.
+
+##### A. Partisi dan jumlah
+
+1. Suatu pompa bekerja dengan laju 6 liter per menit selama 4 menit dan -3 liter per menit selama 5 menit. Hitung perubahan bersih serta volume yang berpindah tanpa tanda.
+2. Tentukan subinterval, lebar, dan mesh dari $P=\{-2,-1.5,0,3\}$.
+3. Pada $[0,1]$, $f(x)=1-x$ untuk $x\gt 0$, dan $f(0)=0$. Temukan infimum, supremum, minimum, dan maksimum atau jelaskan ketiadaannya.
+4. Untuk $f(x)=2x+1$ pada $[0,4]$ dan $P=\{0,1,4\}$, hitung $L,U,G$.
+5. Untuk $f(x)=4-x$ pada $[1,3]$ dan $P=\{1,2,3\}$, hitung $L,U,G$.
+6. Untuk $f(x)=|x-1|$ pada $[-1,3]$ dan $P=\{-1,0,2,3\}$, hitung $L,U,G$.
+7. Untuk $f(x)=x^2$ pada $[-2,1]$ dan $P=\{-2,-1,1\}$, hitung $L,U,G$.
+8. Fungsi memenuhi $-3\le f\le5$ pada interval panjang 4. Berikan batas bawah semua $L$, batas atas semua $U$, dan batas atas setiap gap.
+9. Tunjukkan bahwa membagi sebuah interval dengan lebar 5 menjadi lebar 2 dan 3, dengan minimum lama 1 dan minimum baru 2 serta 1, menambah jumlah bawah sebesar 2.
+10. Beri contoh penghalusan yang menurunkan mesh tanpa mengubah kedua jumlah.
+
+##### B. Penghalusan, definisi, dan kriteria epsilon
+
+11. Untuk $P=\{0,1,4\}$ dan $Q=\{0,2,3,4\}$, tulis penghalusan bersama. Apakah $P$ atau $Q$ menghaluskan yang lain?
+12. Untuk $f(x)=x$ pada $[0,4]$, hitung $L,U$ bagi kedua partisi pada latihan 11 serta penghalusan bersamanya.
+13. Buktikan penghalusan tidak dapat menambah mesh.
+14. Suatu fungsi terbatas memiliki partisi dengan $L=2.1,U=2.2$. Partisi lain mempunyai $L=2.15,U=2.4$. Apakah integral sudah pasti ada? Jika ada, dalam interval apa letaknya?
+15. Jika setiap $n\ge1$ memiliki $P_n$ dengan $G(f,P_n)\le5/n$, buktikan integrabilitas.
+16. Jika $G(f,P)\ge1/100$ untuk setiap partisi, buktikan fungsi tidak terintegral.
+17. Fungsi $f(x)=-4$ pada $[-1,2]$. Hitung integral dari definisi.
+18. Untuk $f(x)=x$ pada $[0,6]$, gunakan partisi seragam untuk menentukan gap dan integralnya.
+19. Untuk $f(x)=3x+2$ pada $[0,2]$, turunkan rumus $L,U$ untuk partisi seragam langsung dari sigma, kemudian tentukan integral.
+20. Tunjukkan bahwa apabila satu partisi mempunyai gap nol, fungsi konstan.
+
+##### C. Fungsi langkah dan contoh batas
+
+21. Pada $[0,7]$, $s=2$ pada $(0,3)$ dan $s=-4$ pada $(3,7)$; nilai di titik pemisah adalah 100. Hitung integral.
+22. Pada $[-1,1]$, fungsi nol kecuali bernilai -9 di $x=0$. Untuk partisi $\{-1,-\eta,\eta,1\}$ dengan $0\lt \eta\lt 1$, hitung $L,U,G$ dan integral.
+23. Fungsi konstan 5 pada $[0,2]$, kecuali $g(0)=-20$ dan $g(1)=40$. Tentukan integral dengan teorema perubahan berhingga.
+24. Pada $[-2,2]$, $g(x)=3$ ketika rasional dan $g(x)=7$ ketika irasional. Hitung semua jumlah bawah dan atas. Apakah terintegral?
+25. Jika $f(x)=x$ pada bilangan rasional dalam $[0,2]$ dan nol pada bilangan irasional, tentukan semua $L$ dan integral atas. Apakah $f$ terintegral?
+26. Jelaskan mengapa $f(x)=1/x$ untuk $0\lt x\le1$ dan $f(0)=7$ tidak memenuhi definisi Darboux.
+27. Untuk fungsi Thomae, sebutkan mengapa hanya finit banyak pecahan tereduksi dengan penyebut paling banyak 5 dalam $[0,1]$.
+28. Jelaskan kenapa indikator himpunan rasional dapat diperoleh dari komposisi dua fungsi terintegral.
+29. Beri contoh fungsi yang tak konstan, terintegral, dan semua jumlah bawahnya nol.
+30. Buktikan jika fungsi kontinu memiliki semua jumlah bawah sama, maka ia konstan.
+
+##### D. Bukti integrabilitas dan apitan
+
+31. Buktikan $f(x)=x^2+2$ terintegral pada $[-2,4]$. Beri batas Lipschitz dan batas gap berbasis mesh.
+32. Untuk fungsi pada latihan 31, berapa $n$ minimal menurut batas tersebut untuk menjamin gap kurang dari 0.02 dengan partisi seragam?
+33. Untuk $f(x)=\sqrt{x}$ pada $[0,9]$, gunakan ketaksamaan $|\sqrt{x}-\sqrt{y}|\le\sqrt{|x-y|}$ untuk menentukan syarat mesh yang menjamin gap kurang dari epsilon.
+34. Misalkan $f$ tidak naik dari nilai 12 ke -3 sepanjang interval panjang 5. Buktikan gap partisi seragam ialah $75/n$.
+35. Fungsi $q(x)=\lfloor x\rfloor$ pada $[0,4]$. Buktikan integrabilitas dengan dua metode dan hitung integral.
+36. Fungsi $f$ kontinu pada $[0,6]$ kecuali di $1,2,5$ dan $|f|\le8$. Untuk membatasi kontribusi gap di lingkungan buruk kurang dari 0.03, beri syarat total lebar lingkungan.
+37. Apakah fungsi monoton pada $(0,1]$ otomatis terintegral pada $[0,1]$ setelah nilai mana pun ditambahkan di 0? Jelaskan dengan contoh.
+38. Untuk $f(x)=x$ pada $[0,2]$, gunakan partisi seragam dengan empat subinterval untuk membangun fungsi langkah bawah dan atas. Tetapkan nilai pada titik partisi secara eksplisit. Hitung integral masing-masing.
+39. Misalkan setiap epsilon positif ada fungsi langkah $s\le f\le t$ dengan selisih integral kurang dari epsilon. Tunjukkan $f$ terintegral, tanpa menggunakan integral $f$ sebagai objek yang sudah ada.
+40. Jelaskan mengapa fungsi Thomae memenuhi teorema titik kontinu rapat, tetapi indikator rasional tidak mungkin memenuhi hipotesis teorema tersebut.
+
+##### E. Operasi dan orientasi
+
+41. Jika $L(f,P)=-3,U(f,P)=8$, hitung $L(-2f,P),U(-2f,P)$ dan gap baru.
+42. Misalkan $f,g$ terintegral pada $[0,5]$ dengan integral 7 dan -2. Hitung integral $-3f+4g$.
+43. Pada $[0,1]$, ambil $f(x)=x$, $g(x)=1-x$. Hitung infimum kedua fungsi dan infimum jumlah. Apakah penjumlahan infimum selalu tepat?
+44. Buktikan jika $f$ terintegral pada $[-3,7]$, maka terintegral pada $[-1,4]$.
+45. Jika $f$ terintegral pada $[1,4]$ dengan integral -6 dan pada $[4,9]$ dengan integral 8, hitung integral pada $[1,9]$ dan integral dari 9 ke 1.
+46. Jika $\int_0^5 f=10$ serta $\int_2^5 f=7$, tentukan $\int_2^0 f$.
+47. Tunjukkan bahwa $\int_1^1 f=0$ tidak mengatakan $f(1)=0$.
+48. Jika $\int_0^2 f(t)\,dt=9$, hitung $\int_5^7 f(x-5)\,dx$.
+49. Jika $\int_2^8 f(t)\,dt=18$, hitung $\int_1^4 f(2x)\,dx$.
+50. Jika $\int_1^3 f=4$ dan $\int_0^2 g=-5$, hitung $\int_1^3(\int_0^2 f(x)g(y)\,dy)\,dx$.
+
+#### Pembahasan latihan
+
+##### A. Partisi dan jumlah
+
+1. Perubahan bersih $6\cdot4-3\cdot5=9$ liter. Volume tanpa tanda $24+15=39$ liter.
+
+2. Subinterval $[-2,-1.5],[-1.5,0],[0,3]$. Lebar $0.5,1.5,3$ dan mesh 3.
+
+3. Infimum 0, dicapai di 0 maupun 1. Supremum 1, didekati saat $x\to0^+$ tetapi tidak dicapai; maksimum tidak ada.
+
+4. Fungsi naik. Pada $[0,1]$ tinggi ekstrem 1 dan 3; pada $[1,4]$ 3 dan 9. Jadi $L=1+9=10$, $U=3+27=30$, $G=20$.
+
+5. Fungsi turun. Tinggi ekstrem pada dua subinterval masing-masing 2 sampai 3 dan 1 sampai 2. Jadi $L=3,U=5,G=2$.
+
+6. Subinterval pertama memberi rentang 1 sampai 2; kedua 0 sampai 1; ketiga 1 sampai 2. Lebar berturut-turut 1,2,1. Maka $L=2,U=6,G=4$.
+
+7. Rentang pertama 1 sampai 4; kedua 0 sampai 1. Maka $L=1,U=6,G=5$.
+
+8. Karena semua lebar berjumlah 4, $L\ge-12$ dan $U\le20$. Selisih rentang paling banyak 8 sehingga $G\le32$.
+
+9. Kontribusi lama $1\cdot5=5$. Baru $2\cdot2+1\cdot3=7$. Bertambah 2.
+
+10. Fungsi konstan 4 pada $[0,2]$ dengan $P=\{0,2\}$ dan $Q=\{0,1,2\}$. Mesh berkurang dari 2 ke 1, tetapi kedua jumlah selalu 8.
+
+##### B. Penghalusan, definisi, dan kriteria epsilon
+
+11. $R=\{0,1,2,3,4\}$. Tidak satu pun partisi lama mengandung semua titik partisi lain.
+
+12. Untuk $P$, $L=3,U=13$; untuk $Q$, $L=5,U=11$; untuk $R$, $L=6,U=10$. Masing-masing tinggi ekstrem adalah nilai ujung karena fungsi naik.
+
+13. Setiap subinterval baru merupakan bagian suatu subinterval lama karena semua titik lama dipertahankan. Lebar baru tidak melampaui lebar lama, sehingga maksimum lebar baru tidak melampaui maksimum lama.
+
+14. Belum pasti ada. Jika ada, integral harus berada di irisan $[2.1,2.2]\cap[2.15,2.4]=[2.15,2.2]$.
+
+15. Untuk $\varepsilon\gt 0$ pilih $n\gt 5/\varepsilon$. Gap kurang dari epsilon, sehingga kriteria integrabilitas terpenuhi.
+
+16. Pilih $\varepsilon=1/200$. Tidak ada partisi dengan gap sekecil itu, bertentangan dengan kriteria.
+
+17. Semua jumlah bawah dan atas sama dengan $-4(2-(-1))=-12$. Maka integral -12.
+
+18. Lebar $6/n$, sehingga gap $36/n$. Jumlah bawah $18(n-1)/n$ dan atas $18(n+1)/n$. Keduanya menuju 18, yang menjadi integral berdasarkan kriteria epsilon.
+
+19. Tinggi bawah $2+6(i-1)/n$; tinggi atas $2+6i/n$. Keduanya dikali lebar $2/n$.
+
+```math
+L=4+6\frac{n-1}{n}=10-\frac6n,\qquad
+U=4+6\frac{n+1}{n}=10+\frac6n.
+```
+
+Gap $12/n$; integral 10.
+
+20. Gap merupakan jumlah suku tidak negatif $(M_i-m_i)\Delta_i$. Jika nol, seluruh osilasi nol. Fungsi konstan pada setiap subinterval tertutup dan semua konstanta sama karena ujung bersama.
+
+##### C. Fungsi langkah dan contoh batas
+
+21. $2\cdot3-4\cdot4=-10$. Nilai titik pemisah tidak berkontribusi terhadap integral.
+
+22. Pada subinterval tengah infimum -9 dan supremum 0. Kedua interval lain nilainya nol. Maka $L=-18\eta,U=0,G=18\eta$. Dengan $\eta$ sebarang kecil integral nol.
+
+23. Integral konstan semula $5\cdot2=10$. Dua perubahan nilai tidak mengubah hasil.
+
+24. Tiap interval mengandung rasional dan irasional. Maka $L=3\cdot4=12$, $U=7\cdot4=28$, gap 16 untuk setiap partisi. Tidak terintegral.
+
+25. Semua $L=0$. Supremum pada setiap subinterval $[u,v]$ adalah $v$, karena nilai rasional mendekati $v$ dari kiri dan $f(x)\le v$ di sana. Jadi semua jumlah atas identik dengan jumlah atas fungsi $x$ pada $[0,2]$. Infimumnya 2. Integral bawah 0 dan atas 2 tidak sama.
+
+26. Untuk setiap $B\gt 0$, ada $x$ positif kurang dari $\min(1,1/(B+1))$, sehingga $1/x\gt B$. Fungsi tak terbatas walau nilai di 0 sudah tersedia.
+
+27. Untuk penyebut $q\le5$ dan $0\le p/q\le1$, hanya mungkin $p\in\{0,\ldots,q\}$. Gabungan lima himpunan bilangan bulat berhingga adalah berhingga. Syarat tereduksi hanya mengurangi jumlahnya.
+
+28. Gunakan $T$ dari bagian 5 dan fungsi langkah $g(0)=0$, $g(y)=1$ untuk $0\lt y\le1$. Nilai $T$ positif tepat pada bilangan rasional. Maka komposisinya indikator rasional, tidak terintegral.
+
+29. Fungsi nol kecuali bernilai 7 di titik $1/3$ pada $[0,1]$. Setiap subinterval memiliki infimum nol, dan titik khusus ditutupi dengan selang sebarang kecil.
+
+30. Misalkan infimum seluruh interval $m$. Semua jumlah bawah sama dengan $m(b-a)$. Jika fungsi tidak konstan, terdapat $x$ dengan $f(x)\gt m$. Kekontinuan memberi subinterval positif panjang tempat $f$ dibatasi di bawah oleh bilangan lebih besar dari $m$. Partisi yang memuat ujung subinterval itu mempunyai jumlah bawah lebih besar, kontradiksi.
+
+##### D. Bukti integrabilitas dan apitan
+
+31. Polinomial kontinu pada interval tertutup, sehingga terintegral. Karena $|x+y|\le8$, berlaku $|f(x)-f(y)|\le8|x-y|$. Gap paling banyak $8\cdot6\|P\|=48\|P\|$.
+
+32. Mesh $6/n$ memberi gap paling banyak $288/n$. Untuk kurang dari 0.02 perlu $n\gt 14400$. Bilangan bulat terkecil menurut batas ini adalah 14401, bukan klaim jumlah partisi optimal aktual.
+
+33. Untuk $x\ge y\ge0$, $(\sqrt{x}-\sqrt y)^2=x+y-2\sqrt{xy}\le x-y$, sebab $\sqrt{xy}\ge y$. Maka osilasi setiap subinterval paling banyak $\sqrt{\|P\|}$. Gap paling banyak $9\sqrt{\|P\|}$. Pilih $\|P\|\lt (\varepsilon/9)^2$.
+
+34. Lebar $5/n$. Karena tidak naik, jumlah osilasi seluruh subinterval berteleskop menjadi $12-(-3)=15$. Maka gap $75/n$.
+
+35. Fungsi lantai tidak menurun; ini sudah cukup. Alternatifnya, fungsi terbatas dan hanya diskontinu di finit banyak bilangan bulat pada domain. Nilai pada bagian terbuka $(0,1),(1,2),(2,3),(3,4)$ adalah 0,1,2,3. Integral $0+1+2+3=6$.
+
+36. Osilasi maksimum 16. Jika lebar total lingkungan kurang dari $0.03/16=0.001875$, kontribusi gap pasti kurang dari 0.03.
+
+37. Tidak. Fungsi $1/x$ menurun pada $(0,1]$ dan tak terbatas. Nilai yang ditambahkan pada 0 tidak mengubah kegagalan keterbatasan.
+
+38. Partisi $0,0.5,1,1.5,2$. Pada setiap bagian terbuka, pilih tinggi ujung kiri untuk $s$ dan ujung kanan untuk $t$. Di semua titik partisi tetapkan keduanya sama dengan $f(x)=x$. Integral $s=0.5(0+0.5+1+1.5)=1.5$, integral $t=0.5(0.5+1+1.5+2)=2.5$.
+
+39. Ketaksamaan titik demi titik mengakibatkan $L(s,P)\le L(f,P)$ dan $U(f,P)\le U(t,P)$. Ambil supremum dan infimum untuk memperoleh $0\le\overline I(f)-\underline I(f)\le\int t-\int s\lt \varepsilon$. Maka batas sama.
+
+40. Thomae kontinu di setiap bilangan irasional: untuk setiap toleransi, nilai yang melampaui toleransi hanya terjadi pada finit banyak pecahan, sehingga suatu lingkungan titik irasional dapat menghindarinya. Bilangan irasional rapat. Indikator rasional diskontinu di setiap titik karena ada kedua jenis bilangan pada setiap lingkungan. Karena itu ia tidak terintegral, sesuai gap tetap.
+
+##### E. Operasi dan orientasi
+
+41. Skalar negatif membalik. $L(-2f,P)=-2(8)=-16$, $U(-2f,P)=-2(-3)=6$, gap 22.
+
+42. Linearitas memberi $-3(7)+4(-2)=-29$.
+
+43. Kedua infimum nol. Jumlah fungsi konstan 1, sehingga infimum jumlah 1. Ketaksamaan infimum jumlah dapat ketat.
+
+44. Pisahkan $[-3,7]$ di -1. Fungsi terintegral pada $[-1,7]$. Pisah lagi di 4 untuk mendapatkan integrabilitas pada $[-1,4]$.
+
+45. Integral maju $-6+8=2$. Integral dari 9 ke 1 adalah -2.
+
+46. $\int_0^2 f=10-7=3$. Pembalikan orientasi memberi -3.
+
+47. Integral dengan batas sama didefinisikan nol karena panjang interval nol. Misalnya $f(1)=100$ tetap memungkinkan $\int_1^1f=0$.
+
+48. Translasi $x=t+5$ mempertahankan semua lebar dan tinggi Darboux. Hasil 9.
+
+49. Rumus skala positif dengan $k=2$ memberi $18=2\int_1^4 f(2x)\,dx$, sehingga hasil 9.
+
+50. Integral dalam sama dengan $-5f(x)$, karena $x$ adalah parameter. Integrasi terhadap $x$ memberi $-5\cdot4=-20$.
+
+#### Evaluasi mandiri
+
+Nilai maksimum 40; setiap soal bernilai 4. Untuk soal pembuktian, alokasikan satu poin untuk hipotesis yang tepat, dua poin untuk argumentasi, dan satu poin untuk kesimpulan. Target penguasaan 32/40.
+
+1. Hitung $L,U,G$ bagi $f(x)=|x|$ pada $[-2,3]$ menggunakan $P=\{-2,-1,2,3\}$.
+2. Jika $P=\{0,2,5\}$ dan $Q=\{0,1,3,5\}$, buktikan secara simbolik $L(f,P)\le U(f,Q)$ untuk sembarang fungsi terbatas, dengan menggunakan partisi yang tepat.
+3. Suatu fungsi terbatas memiliki partisi $P_n$ dengan $L(f,P_n)=7-1/n$ dan $U(f,P_n)=7+2/n$. Buktikan integrabilitas dan tentukan integral.
+4. Fungsi langkah bernilai -2 pada $(0,4)$ dan 3 pada $(4,6)$, dengan nilai 90 di setiap titik pemisah. Hitung integral pada $[0,6]$ dan dari 6 ke 0.
+5. Pada $[0,3]$, definisikan $f(x)=2x$ jika $x$ rasional dan $f(x)=0$ jika irasional. Temukan integral bawah dan atas.
+6. Fungsi memenuhi $|f(x)-f(y)|\le 5|x-y|$ pada $[-2,2]$. Berikan syarat mesh yang menjamin gap kurang dari 0.025.
+7. Fungsi tidak menurun pada $[1,4]$ dari nilai -3 ke 9. Turunkan gap partisi seragam dan jumlah bagian yang menjamin gap kurang dari 0.01.
+8. Buktikan fungsi yang terbatas, kontinu kecuali di dua titik interior, terintegral. Gunakan toleransi eksplisit untuk lebar lingkungan buruk dan osilasi bagian baik.
+9. Buktikan linearitas untuk $-2f+3g$ dari kriteria gap dan batas ekstrem pada subinterval, dengan memperhatikan skalar negatif.
+10. Jika $f$ terintegral pada $[0,8]$ dan $\int_0^2 f=5$, $\int_2^8 f=-9$, hitung $\int_4^0 f(2x)\,dx$ serta beri alasan integrabilitas fungsi yang diubah skala.
+
+#### Pembahasan evaluasi
+
+1. Pada tiga subinterval, rentang tinggi masing-masing $[1,2]$, $[0,2]$, $[2,3]$. Lebar 1,3,1. Jadi $L=1+0+2=3$, $U=2+6+3=11$, gap 8.
+
+2. Ambil $R=P\cup Q=\{0,1,2,3,5\}$. Penghalusan menaikkan jumlah bawah dan menurunkan jumlah atas. Maka
+
+```math
+L(f,P)\le L(f,R)\le U(f,R)\le U(f,Q).
+```
+
+3. Gap $3/n$. Untuk epsilon positif pilih $n\gt 3/\varepsilon$. Maka integral ada dan berada dalam setiap interval $[7-1/n,7+2/n]$. Satu-satunya bilangan dalam semuanya ialah 7.
+
+4. Integral maju $-2\cdot4+3\cdot2=-2$. Integral terbalik 2. Nilai finit banyak titik pemisah tidak mengubah hasil.
+
+5. Setiap infimum nol. Supremum pada $[u,v]$ adalah $2v$, karena bilangan rasional rapat dan fungsi tak pernah melampaui $2v$. Maka integral atas sama dengan integral $2x$ pada $[0,3]$, yaitu 9, dari perhitungan jumlah seragam untuk fungsi linear dan perkalian skalar. Integral bawah 0. Tidak terintegral.
+
+6. Gap paling banyak $5\cdot4\|P\|=20\|P\|$. Pilih $\|P\|\lt 0.025/20=0.00125$.
+
+7. Jumlah selisih tinggi berteleskop menjadi 12 dan lebar seragam $3/n$. Gap $36/n$. Agar kurang dari 0.01, pilih $n\gt 3600$, misalnya 3601.
+
+8. Tulis $|f|\le B$. Pilih dua lingkungan dengan total lebar kurang dari $\varepsilon/(4B+1)$, setiap titik diskontinu berada di interior selang buruk, lalu ambil semua ujung sebagai bagian partisi. Sisa domain merupakan gabungan finit banyak interval tertutup tempat $f$ kontinu seragam. Pilih mesh pada interval baik sehingga osilasi paling banyak $\varepsilon/[2(b-a)]$. Kontribusi buruk kurang dari epsilon per dua, dan kontribusi baik paling banyak epsilon per dua. Gap kurang dari epsilon, jadi terintegral.
+
+9. Karena $f,g$ terintegral, pilih penghalusan bersama sehingga $G(f,P)\lt \varepsilon/4$ dan $G(g,P)\lt \varepsilon/6$. Untuk $h=-2f+3g$, ketaksamaan ekstrem penjumlahan dan pembalikan skalar memberi
+
+```math
+G(h,P)\le 2G(f,P)+3G(g,P)\lt \varepsilon.
+```
+
+Jadi $h$ terintegral. Pada partisi yang sama, baik integral $h$ maupun $-2\int f+3\int g$ terletak dalam interval
+
+```math
+[-2U(f,P)+3L(g,P),\ -2L(f,P)+3U(g,P)].
+```
+
+Lebar interval tersebut kurang dari epsilon. Karena epsilon sebarang, keduanya sama.
+
+10. Pemisahan memberi $\int_0^8 f=5-9=-4$. Skala $k=2$ memberi $\int_0^4 f(2x)\,dx=-2$. Korespondensi partisi melalui pengalian 2 mengalikan gap dengan faktor yang tetap, sehingga fungsi hasil skala terintegral. Balik orientasi untuk memperoleh $\int_4^0 f(2x)\,dx=2$.
+
+##### Remediasi
+
+- Soal 1–3 salah: ulangi definisi infimum dan supremum, mesh, penghalusan bersama, dan kriteria epsilon.
+- Soal 4–5 salah: bedakan nilai titik tunggal dengan variasi pada himpunan rapat.
+- Soal 6–8 salah: latihan mengubah estimasi lokal menjadi batas global melalui penjumlahan lebar.
+- Soal 9–10 salah: tinjau pembalikan skalar negatif, operasi integral dan perubahan orientasi.
+
+#### Kredit sumber dan batas cakupan
+
+- R4 Michael Spivak, *Calculus*, edisi keempat, Bab 13, hlm. cetak 253–271 (definisi Darboux, penghalusan, batas atas/bawah, gap, integrabilitas kontinu, sifat penjumlahan dan interval), hlm. 273–281 (rumpun soal fungsi langkah, monoton, perubahan nilai titik, contoh diskontinuitas, apitan langkah/kontinu, titik kontinu rapat, translasi dan skala). Seluruh Bab 13 dan lampiran hlm. 282–284 ditinjau; bukti ekuivalensi jumlah Riemann bertanda tempat, perhitungan pangkat umum, ketaksamaan integral, luas polar dan panjang lengkung tidak diklaim selesai di naskah ini.
+- R7 Richard Courant dan Herbert Robbins, *What Is Mathematics?*, edisi kedua (1996), Bab VIII §1, hlm. cetak 399–413: motivasi luas, pendekatan persegi panjang, tanda dan orientasi, konvensi notasi, jumlah dan contoh fungsi sederhana. Pembuktian Darboux di sini dibangun tanpa mengasumsikan luas sebagai fakta awal.
+- R3 Silvanus P. Thompson dan Martin Gardner, *Calculus Made Easy*, edisi diperluas 1998, Bab XVII–XIX, hlm. cetak 191–226: motivasi penjumlahan perubahan kecil dan interpretasi luas/akumulasi. Konvensi infinitesimal historis tidak digunakan sebagai definisi formal. Hubungan dengan antiturunan, kasus luas lebih lanjut, dan nilai rata-rata dibahas di unit berikutnya.
+
+Naskah, contoh numerik, pembuktian pedagogis, latihan, dan evaluasi disusun ulang secara orisinal. Cakupan unit ini adalah CI09.01–CI09.08. CI09.09–CI09.16 tetap menjadi materi lanjutan, termasuk order integral, nilai mutlak, produk, ekuivalensi Darboux dan Riemann, pangkat umum, nilai rata-rata, Cauchy–Schwarz, luas bersilang, estimasi, serta evaluasi menyeluruh. Hubungan formal integral dengan turunan baru masuk CI10.
+
+### Bab 9.1 B — Sifat integral tertentu dan jumlah Riemann
+
+Bagian sebelumnya mendefinisikan integral tertentu melalui jumlah bawah dan jumlah atas Darboux. Sekarang kita akan membuktikan aturan yang membuat definisi itu berguna, menghubungkannya dengan jumlah Riemann, dan menghitung beberapa integral langsung **tanpa** memakai antiturunan atau Teorema Fundamental Kalkulus.
+
+Kita selalu bekerja pada selang tertutup terbatas $[a,b]$ dengan $a\lt b$ kecuali disebut lain. Notasi $\int_a^b f$ berarti integral tertentu, bukan keluarga antiturunan.
+
+#### 9.1 B.1 — Urutan, batas dan operasi fungsi
+
+##### Mengingat kriteria Darboux
+
+Untuk partisi $P=\{a=t_0\lt t_1\lt \cdots\lt t_n=b\}$, tulis $I_i=[t_{i-1},t_i]$, $\Delta_i=t_i-t_{i-1}$, $m_i=\inf_{I_i} f$ dan $M_i=\sup_{I_i} f$.
+
+Fungsi terbatas $f$ integrabel Darboux jika dan hanya jika untuk setiap $\varepsilon\gt 0$ ada sebuah partisi $P$ sehingga
+
+```math
+U(f,P)-L(f,P)=\sum_{i=1}^n(M_i-m_i)\Delta_i\lt \varepsilon.
+```
+
+Selisih $M_i-m_i$ disebut osilasi fungsi pada $I_i$. Istilah osilasi berasal dari Latin *oscillare*, berayun. Di sini osilasi adalah ukuran variasi nilai maksimum yang mungkin, bukan pernyataan bahwa fungsi berayun sebagai gelombang.
+
+Jika sebuah partisi disempurnakan dengan titik tambahan, jumlah bawah tidak menurun dan jumlah atas tidak meningkat. Dua partisi dapat disempurnakan bersama dengan mengambil gabungan titik keduanya, sehingga beberapa kriteria dapat dipenuhi sekaligus.
+
+Kita memakai linearitas integral tertentu, aditivitas pada interval bersebelahan, dan kriteria integrabilitas yang telah dibuktikan di bagian sebelumnya.
+
+##### Urutan integral
+
+Jika $f,g$ integrabel dan $f(x)\le g(x)$ pada semua $x\in[a,b]$, maka
+
+```math
+\int_a^b f(x)\,dx\le\int_a^b g(x)\,dx.
+```
+
+Untuk setiap subinterval, $\inf f\le\inf g$ karena ketaksamaan nilai fungsi berlaku di semua titik. Maka $L(f,P)\le L(g,P)$ untuk setiap $P$. Supremum jumlah bawah fungsi pertama tidak lebih besar daripada supremum jumlah bawah fungsi kedua. Selesai.
+
+Secara khusus jika $f(x)\ge0$ di seluruh selang, maka $\int_a^b f\ge0$.
+
+Namun tanda ketat pada satu titik belum cukup untuk integral positif. Fungsi $f$ yang bernilai 8 pada $x=1/2$ dan nol di titik lain pada $[0,1]$ integrabel dengan integral nol. Partisi dapat mengisolasi titik khusus dalam dua subinterval yang jumlah lebarnya sangat kecil; jumlah atas menjadi sekecil yang diinginkan, jumlah bawah selalu nol.
+
+Jika $f$ integrabel, tidak negatif, dan kontinu pada suatu titik dengan $f(c)\gt 0$, integral pasti positif. Kontinuitas memberi suatu selang berpanjang positif yang berada di domain dan memiliki $f(x)\ge f(c)/2\gt 0$. Integral pada selang kecil itu paling sedikit setengah nilai $f(c)$ kali panjang selang; integral pada sisa domain tidak negatif.
+
+Fungsi yang positif pada **setiap** titik dan integrabel juga harus memiliki integral positif. Salah satu alasan adalah bahwa fungsi integrabel memiliki setidaknya satu titik kontinuitas di interior; fakta tersebut dipelajari melalui osilasi dan selang bersarang di bagian sebelumnya. Jika diperlukan, gunakan konstruksi selang dengan osilasi menuju nol: pada setiap selang interior pembatas, pilih partisi dengan jumlah celah Darboux kurang dari panjang selang dikali toleransi. Setidaknya satu subinterval memiliki osilasi kurang dari toleransi. Pilih selang tertutup positif panjang di dalam subinterval itu, berjarak dari ujung-ujung selang sebelumnya, dan teruskan dengan toleransi menuju nol. Titik bersama dari teorema selang bersarang berada di interior setiap selang; seluruh nilai fungsi di selang kecil itu berbeda sangat sedikit, membuktikan kontinuitas di titik bersama. Terapkan argumen sebelumnya.
+
+Jadi jika dua fungsi integrabel memenuhi $f(x)\lt g(x)$ di semua titik, maka integralkan selisih $g-f\gt 0$ untuk memperoleh pertidaksamaan ketat pada integral. Ini berbeda dari limit fungsi, di mana pertidaksamaan ketat bisa menjadi kesamaan.
+
+##### Batas integral menggunakan nilai terkecil dan terbesar
+
+Jika $m\le f(x)\le M$, urutan integral dan integral konstanta memberi
+
+```math
+m(b-a)\le\int_a^b f(x)\,dx\le M(b-a).
+```
+
+Karena fungsi hanya diasumsikan terbatas dan integrabel, $m,M$ boleh merupakan infimum/supremum yang tidak tercapai. Kita juga boleh memilih batas yang lebih longgar dan tetap memperoleh pertidaksamaan yang sah.
+
+Contoh: pada $[1,3]$, $1/(1+x)$ berada di antara $1/4$ dan $1/2$. Maka integralnya antara $1/2$ dan 1. Kita memperoleh batas sebelum mengetahui formula untuk nilai integral itu.
+
+##### Nilai mutlak integrabel
+
+Jika $f$ integrabel, maka $|f|$ juga integrabel. Untuk membuktikannya tanpa mengasumsikan teorema komposisi, gunakan ketaksamaan segitiga terbalik:
+
+```math
+\bigl||f(x)|-|f(y)|\bigr|\le|f(x)-f(y)|.
+```
+
+Pada setiap subinterval, osilasi $|f|$ tidak melebihi osilasi $f$. Memang untuk sembarang $x,y$ di interval tersebut, selisih nilai mutlak dibatasi oleh $M_i-m_i$. Ambil supremum selisih nilai pada ruas kiri untuk memperoleh batas osilasi, meskipun tidak ada titik yang mencapai supremum.
+
+Dengan demikian
+
+```math
+U(|f|,P)-L(|f|,P)\le U(f,P)-L(f,P).
+```
+
+Kriteria Darboux menjamin integrabilitas $|f|$. Karena $-|f|\le f\le|f|$, urutan integral memberi
+
+```math
+-\int_a^b|f|\le\int_a^b f\le\int_a^b|f|,
+\qquad
+\left|\int_a^b f\right|\le\int_a^b|f|.
+```
+
+Pertidaksamaan ini penting: integral mengizinkan pembatalan antara bagian positif dan negatif, sedangkan integral nilai mutlak tidak.
+
+Nilai mutlak yang integrabel tidak memastikan fungsi asal integrabel. Misalnya $f(x)=1$ untuk rasional dan $-1$ untuk irasional pada $[0,1]$ tidak integrabel karena semua subinterval nontrivial memiliki osilasi 2. Tetapi $|f|=1$ integrabel.
+
+##### Maksimum, minimum dan bagian positif/negatif
+
+Identitas titik demi titik:
+
+```math
+\max(f,g)=\frac{f+g+|f-g|}{2},\qquad
+\min(f,g)=\frac{f+g-|f-g|}{2}.
+```
+
+Dari linearitas integrabilitas dan hasil nilai mutlak, kedua fungsi ini integrabel jika $f,g$ integrabel.
+
+Definisikan bagian positif $f_+=\max(f,0)$ dan bagian negatif **tak negatif** $f_-=\max(-f,0)$. Konvensi ini memberi
+
+```math
+f=f_+-f_-,\qquad |f|=f_++f_-.
+```
+
+Sebagian buku, termasuk soal 36 Spivak, memakai bagian negatif bertanda $\min(f,0)=-f_-$. Jika memakai konvensi negatif bertanda, dekomposisi $f$ adalah jumlah bagian positif dan bagian negatif; jangan mencampur kedua rumus.
+
+Fungsi $f$ integrabel tepat ketika kedua bagian positif dan negatifnya integrabel: arah maju hasil maksimum, arah balik hasil selisih.
+
+##### Integrabilitas hasil kali
+
+Misalkan $f$ dan $g$ integrabel pada selang yang sama. Karena keduanya terbatas, ambil konstanta $A,B\ge0$ dengan $|f|\le A$, $|g|\le B$. Untuk $x,y$ pada satu subinterval,
+
+```math
+\begin{aligned}
+|f(x)g(x)-f(y)g(y)|
+&\le |f(x)|\,|g(x)-g(y)|\\
+&\quad+|g(y)|\,|f(x)-f(y)|\\
+&\le A\,\omega_i(g)+B\,\omega_i(f),
+\end{aligned}
+```
+
+dengan $\omega_i(f)$ dan $\omega_i(g)$ osilasi pada subinterval ke-$i$. Jadi osilasi hasil kali tidak melebihi ruas kanan. Kalikan panjang subinterval lalu jumlahkan:
+
+```math
+U(fg,P)-L(fg,P)
+\le A[U(g,P)-L(g,P)]+B[U(f,P)-L(f,P)].
+```
+
+Untuk epsilon positif, pilih partisi yang membuat celah $g$ kurang dari $\varepsilon/[2(A+1)]$, dan partisi lain agar celah $f$ kurang dari $\varepsilon/[2(B+1)]$. Gunakan penyempurnaan bersama. Ruas kanan kurang dari epsilon, maka $fg$ integrabel.
+
+Tidak perlu $f,g$ nonnegatif. Bukti osilasi juga menunjukkan bagaimana menentukan toleransi yang memadai. Tetapi integrabilitas hasil kali **bukan** pernyataan bahwa integral hasil kali sama dengan hasil kali integral. Contoh pada $[0,1]$, $\int x\cdot x=1/3$ sedangkan $(\int x)^2=1/4$ (nilai pangkat dasar dibuktikan pada bagian C.3).
+
+Untuk tambahan, jika $g$ integrabel dan $|g|\ge m\gt 0$ pada selang, osilasi $1/g$ paling besar $\omega_i(g)/m^2$, karena selisih kebalikannya dibatasi $|g(x)-g(y)|/m^2$. Maka $1/g$ integrabel dan $f/g$ integrabel jika $f$ juga integrabel. Jangan memakai argumen ini ketika penyebut mendekati nol tanpa batas bawah positif.
+
+##### Komposisi: syarat cukup dan kegagalan
+
+Jika $f$ integrabel dan $\varphi$ kontinu pada suatu selang tertutup yang memuat semua nilai $f$, maka $\varphi\circ f$ integrabel.
+
+Bukti: fungsi luar $\varphi$ kontinu seragam dan terbatas pada selang nilai; pilih $B$ dengan $|\varphi|\le B$. Untuk target $\varepsilon\gt 0$ dan panjang selang $d=b-a$, kontinuitas seragam memberi $\eta\gt 0$ sehingga jarak masukan kurang dari $\eta$ menjamin galat keluaran kurang dari $\varepsilon/(2d)$.
+
+Pilih partisi $P$ dengan celah Darboux $f$ kurang dari $\varepsilon\eta/[4(B+1)]$. Pisahkan subinterval dengan osilasi $f$ kurang dari $\eta$ (baik) dan yang osilasinya sedikitnya $\eta$ (buruk). Jumlah panjang subinterval buruk paling besar celah Darboux $f$ dibagi $\eta$; pada subinterval buruk osilasi komposisi paling besar $2B$. Pada subinterval baik osilasi komposisi paling besar $\varepsilon/(2d)$ (supremum boleh sama dengan batas). Maka celah Darboux komposisi kurang dari epsilon. Ini membuktikan integrabilitas.
+
+Namun dua fungsi integrabel saja belum cukup. Definisikan fungsi Thomae $t(x)=1/q$ jika $x=p/q$ dalam bentuk paling sederhana dengan $q\gt 0$, dan nol jika $x$ irasional, pada $[0,1]$. Fungsi ini integrabel dengan integral nol karena hanya sejumlah hingga bilangan rasional pada $[0,1]$ dengan penyebut $\le Q$; mereka dapat diisolasi pada selang dengan jumlah panjang sekecil yang diinginkan, sementara semua nilai lain $\le1/Q$. Jumlah bawah selalu nol karena irasional rapat.
+
+Ambil $g(u)=0$ untuk $u=0$ dan $g(u)=1$ untuk $u\gt 0$ pada $[0,1]$. Fungsi $g$ integrabel (hanya diskontinu di ujung). Komposisi $g(t(x))$ adalah 1 pada rasional dan nol pada irasional, sehingga tidak integrabel Darboux. Syarat kontinuitas fungsi luar tidak boleh diganti sekadar integrabilitas.
+
+**Rujukan:** R4, Bab 13 hlm. 265–271, soal 13 hlm. 274, soal 30–38 hlm. 279–281. Contoh komposisi dan bukti osilasi merupakan pengembangan orisinal dari kriteria Darboux.
+
+#### 9.1 B.2 — Jumlah Riemann dan ukuran jaring
+
+##### Partisi bertanda
+
+Nama *Riemann* merujuk kepada Bernhard Riemann. Sebuah partisi bertanda (*tagged partition*) terdiri dari partisi $P$ bersama satu titik $\xi_i\in[t_{i-1},t_i]$ untuk setiap subinterval. Titik ini disebut tanda atau titik sampel; tidak wajib menjadi titik tengah.
+
+Jumlah Riemann adalah
+
+```math
+R(f,P,\xi)=\sum_{i=1}^n f(\xi_i)\Delta_i.
+```
+
+Secara langsung $m_i\le f(\xi_i)\le M_i$, sehingga
+
+```math
+L(f,P)\le R(f,P,\xi)\le U(f,P).
+```
+
+Ukuran jaring (*mesh*, jalinan) adalah $\|P\|=\max_i\Delta_i$. Yang dikendalikan adalah lebar subinterval terbesar, bukan hanya jumlah subinterval. Menambahkan 1.000 titik dekat ujung kiri tidak otomatis membuat bagian kanan menjadi sempit.
+
+Jika $f$ integrabel Darboux dengan nilai $I$, kita akan membuktikan:
+
+```math
+\forall\varepsilon\gt 0\ \exists\delta\gt 0:
+\quad \|P\|\lt \delta
+\Longrightarrow
+|R(f,P,\xi)-I|\lt \varepsilon
+```
+
+untuk **setiap** partisi bertanda tersebut. Delta tidak boleh tergantung pada pilihan titik sampel. Inilah arti rigor dari limit jumlah Riemann ketika jaring menuju nol.
+
+##### Dari Darboux ke Riemann
+
+Ambil $|f(x)|\le B$ dengan $B\gt 0$; bila fungsi nol identik, bukti langsung. Pilih partisi tetap $P_*$ dengan $K$ subinterval dan celah Darboux kurang dari $\varepsilon/2$.
+
+Sekarang pertimbangkan partisi sembarang $P$ dengan $\|P\|\lt \delta$. Subintervalnya terbagi menjadi:
+
+- Subinterval baik: seluruhnya berada di dalam satu subinterval $P_*$.
+- Subinterval buruk: memuat secara ketat di interior setidaknya satu titik batas internal dari $P_*$.
+
+Subinterval baik menyumbang celah Darboux paling besar $U(f,P_*)-L(f,P_*)$. Alasannya, osilasi pada subinterval kecil tidak melebihi osilasi pada subinterval induk, dan penjumlahan panjang subinterval baik di dalam satu induk tidak melebihi panjang induk.
+
+Subinterval buruk paling banyak $K-1$. Untuk setiap subinterval buruk, pilih salah satu titik batas internal yang berada ketat di dalamnya. Dua subinterval berbeda tidak dapat menerima titik batas internal yang sama karena interior mereka lepas. Pada setiap subinterval buruk, osilasi fungsi paling besar $2B$ dan panjang kurang dari delta.
+
+Dengan demikian
+
+```math
+U(f,P)-L(f,P)
+\lt \frac{\varepsilon}{2}+2B(K-1)\delta.
+```
+
+Pilih $\delta=\varepsilon/(4BK)$. Celah tersebut kurang dari epsilon. Integral $I$ dan jumlah Riemann sama-sama berada di antara jumlah bawah dan atas; selisih keduanya kurang dari epsilon. Selesai.
+
+Partisi $P$ tidak harus menyempurnakan partisi $P_*$. Di sinilah estimasi subinterval buruk penting; tanpa itu, bukti tidak menangani partisi arbitrer.
+
+##### Arah balik: dari Riemann ke Darboux
+
+Misalkan $f$ terbatas pada $[a,b]$ dan untuk suatu bilangan real $I$ setiap jumlah Riemann memenuhi sifat batas epsilon–delta di atas.
+
+Pilih epsilon positif. Dari sifat itu, ambil delta agar setiap jumlah pada jaring kurang dari delta menyimpang dari $I$ kurang dari $\varepsilon/4$. Pilih satu partisi $P$ dengan jaring tersebut (misalnya partisi seragam yang cukup halus).
+
+Supremum $M_i$ dan infimum $m_i$ belum tentu tercapai. Namun untuk $\eta=\varepsilon/[4(b-a)]\gt 0$, definisi supremum/infimum menjamin titik sampel $\xi_i^+$ dan $\xi_i^-$ pada subinterval sehingga
+
+```math
+M_i-\eta\lt f(\xi_i^+)\le M_i,\qquad
+m_i\le f(\xi_i^-)\lt m_i+\eta.
+```
+
+Maka $U(f,P)-R(f,P,\xi^+)\lt \eta(b-a)=\varepsilon/4$ dan $R(f,P,\xi^-)-L(f,P)\lt \varepsilon/4$.
+
+Karena kedua jumlah Riemann menyimpang dari $I$ kurang dari $\varepsilon/4$, selisih mereka kurang dari $\varepsilon/2$. Jumlahkan tiga batas:
+
+```math
+U(f,P)-L(f,P)\lt \varepsilon.
+```
+
+Kriteria Darboux memberi integrabilitas. Nilai integral Darboux sama dengan $I$: untuk partisi yang cukup halus, teorema arah pertama memastikan jumlah Riemann mendekati nilai Darboux, sedangkan asumsi memastikan mendekati $I$; ketunggalan limit memaksa keduanya sama.
+
+Dengan demikian kedua definisi ekuivalen untuk fungsi terbatas. Asumsi keterbatasan adalah bagian dari pembahasan integral Riemann biasa; integral tak wajar tidak dibuktikan di sini.
+
+##### Mengapa satu pilihan tanda tidak cukup?
+
+Untuk fungsi $d(x)=1$ jika rasional dan nol jika irasional pada $[0,1]$, setiap subinterval memuat titik rasional dan irasional. Pilih semua tanda rasional: setiap jumlah Riemann bernilai 1. Jika pilih semua irasional: setiap jumlah bernilai nol. Ini berlaku meskipun jaring sekecil apa pun.
+
+Karena dua keluarga jumlah menuju nilai berbeda, fungsi tidak integrabel. Satu urutan pilihan tanda yang tampak konvergen tidak membuktikan integrabilitas.
+
+##### Perkiraan dengan beberapa tanda berbeda
+
+Jika $f,g$ kontinu pada $[a,b]$, dan $\xi_i,\eta_i$ dua pilihan tanda pada subinterval yang sama, maka
+
+```math
+\sum_i f(\xi_i)g(\eta_i)\Delta_i
+```
+
+mendekati $\int_a^b fg$ ketika jaring menuju nol, meskipun itu bukan jumlah Riemann biasa dari $fg$. Buktinya: bandingkan dengan $\sum_i f(\xi_i)g(\xi_i)\Delta_i$. Jika $|f|\le A$, selisih mutlak paling besar $A\sum_i|g(\eta_i)-g(\xi_i)|\Delta_i$. Kontinuitas seragam $g$ menjadikan tiap galat sekecil yang diinginkan apabila jaring kecil. Total panjang $b-a$ tetap. Jumlah Riemann $fg$ menuju integral karena produk kontinu (atau integrabel melalui teorema produk). Maka jumlah bertanda berbeda mempunyai limit sama.
+
+Jika $f,g$ nonnegatif kontinu, jumlah $\sum_i\sqrt{f(\xi_i)+g(\eta_i)}\Delta_i$ juga menuju $\int_a^b\sqrt{f+g}$: bandingkan dengan tanda bersama dan gunakan ketaksamaan $\left|\sqrt u-\sqrt v\right|\le\sqrt{|u-v|}$ untuk $u,v\ge0$. Kontinuitas seragam $g$ kembali mengendalikan selisih.
+
+Keluarga argumen ini kelak digunakan untuk panjang kurva parametrik. Panjang kurva dan luas polar lengkap merupakan materi Kalkulus II; kita belum mengklaim rumus tersebut di sini.
+
+**Rujukan:** R4, Bab 13 Lampiran hlm. 282–284 (teorema jaring, soal 1–2 dan 5); R7, VIII §1 hlm. 399–413 (aproksimasi akumulasi dan partisi sebagai fondasi integral).
+
+#### 9.1 B.3 — Menghitung integral tanpa antiturunan
+
+##### Integral konstanta dan fungsi linear
+
+Untuk $f(x)=c$ konstan, setiap jumlah bawah dan atas sama dengan $c(b-a)$. Jadi integralnya $c(b-a)$.
+
+Untuk $f(x)=x$ pada $[0,b]$, $b\gt 0$, bagi interval menjadi $n$ bagian sama panjang $\Delta=b/n$. Fungsi meningkat, sehingga tinggi bawah adalah $(i-1)b/n$ dan tinggi atas $ib/n$. Maka
+
+```math
+\begin{aligned}
+L_n&=\frac{b^2}{n^2}\sum_{i=0}^{n-1}i
+=\frac{b^2(n-1)}{2n},\\
+U_n&=\frac{b^2}{n^2}\sum_{i=1}^{n}i
+=\frac{b^2(n+1)}{2n}.
+\end{aligned}
+```
+
+Keduanya menuju $b^2/2$, sehingga teorema apit untuk jumlah Darboux memberi $\int_0^b x\,dx=b^2/2$. Karena fungsi kontinu, kita sudah tahu integral ada; atau limit celah kedua jumlah sendiri membuktikan integrabilitas.
+
+Contoh pada $[0,4]$, $\int_0^4(3x+2)\,dx=3\cdot8+2\cdot4=32$ dari linearitas dan hasil integral konstanta. Ini belum menggunakan Teorema Fundamental Kalkulus.
+
+##### Pangkat dua, tiga, empat
+
+Untuk $x^2$ pada $[0,b]$, gunakan formula jumlah kuadrat dari Precalculus:
+
+```math
+\sum_{i=1}^n i^2=\frac{n(n+1)(2n+1)}6.
+```
+
+Jumlah atas:
+
+```math
+U_n=\frac{b^3}{n^3}\frac{n(n+1)(2n+1)}6
+\longrightarrow\frac{b^3}{3}.
+```
+
+Pada fungsi meningkat, selisih jumlah atas/bawah untuk partisi seragam selalu $(b/n)(f(b)-f(0))$. Di sini nilainya $b^3/n$ yang menuju nol. Jadi jumlah bawah memiliki limit sama dan integral $b^3/3$.
+
+Untuk $x^3$, jumlah pangkat tiga ialah $[n(n+1)/2]^2$. Maka jumlah atas $b^4/n^4$ dikali formula tersebut, menuju $b^4/4$. Selisih Darboux $b^4/n$.
+
+Untuk $x^4$, jumlah pangkat empat ialah $n(n+1)(2n+1)(3n^2+3n-1)/30$. Kalikan $b^5/n^5$; suku utama $6n^5/30$ memberikan limit $b^5/5$. Selisih Darboux $b^5/n$.
+
+Kita dapat membuktikan formula pangkat umum tanpa harus menghafal semua rumus jumlah. Untuk bilangan bulat $p\ge1$, gunakan pengembangan binomial dan teleskop:
+
+```math
+(i+1)^{p+1}-i^{p+1}
+=(p+1)i^p+\sum_{k=0}^{p-1}\binom{p+1}{k}i^k.
+```
+
+Jumlahkan untuk $i=0,\ldots,n-1$, lalu bagi dengan $n^{p+1}$. Ruas kiri 1. Suku orde rendah masing-masing $\sum_{i=0}^{n-1}i^k/n^{p+1}\le n^{k+1}/n^{p+1}\to0$. Untuk $k=0$ jumlahnya $n$, sesuai batas.
+
+Jadi
+
+```math
+\lim_{n\to\infty}\frac1{n^{p+1}}\sum_{i=0}^{n-1}i^p
+=\frac1{p+1}.
+```
+
+Jumlah dengan indeks $1,\ldots,n$ berbeda hanya $n^p$, yang setelah dibagi $n^{p+1}$ memberi $1/n\to0$. Maka jumlah bawah dan atas untuk pangkat bulat positif menuju nilai yang sama, menghasilkan
+
+```math
+\int_0^b x^p\,dx=\frac{b^{p+1}}{p+1}\qquad(p\ge0\text{ bulat}).
+```
+
+Kasus $p=0$ adalah konstanta 1, dikerjakan tersendiri sehingga tidak perlu mengartikan $0^0$.
+
+##### Geser, skala, dan refleksi partisi
+
+Untuk fungsi integrabel $f$ pada $[a,b]$ dan konstanta $c$, geser partisi ke titik $t_i+c$. Lebar subinterval tidak berubah dan himpunan nilai $f(u-c)$ pada subinterval yang digeser sama dengan himpunan nilai fungsi awal. Maka
+
+```math
+\int_{a+c}^{b+c} f(u-c)\,du=\int_a^b f(x)\,dx.
+```
+
+Untuk $\lambda\gt 0$, skala partisi menjadi $\lambda t_i$. Lebar berubah faktor $\lambda$ dan supremum/infimum $f$ pada interval skala sama dengan fungsi $f(\lambda x)$ pada interval semula. Maka
+
+```math
+\int_{\lambda a}^{\lambda b} f(u)\,du
+=\lambda\int_a^b f(\lambda x)\,dx
+```
+
+apabila $f$ integrabel pada interval skala (integrabilitas fungsi yang diubah mengikuti transformasi partisi dan kriteria Darboux, dan arah balik sama).
+
+Untuk refleksi, balik urutan titik $t_i$ setelah menggantinya dengan $-t_i$. Lebar tetap. Maka $\int_{-b}^{-a} f(-x)\,dx=\int_a^b f(u)\,du$. Ini memungkinkan rumus pangkat bulat pada interval negatif atau interval yang melintasi nol melalui refleksi dan aditivitas: untuk pangkat bulat $p$, $(-x)^p=(-1)^px^p$, dan integral berorientasi memenuhi rumus
+
+```math
+\int_a^b x^p\,dx=\frac{b^{p+1}-a^{p+1}}{p+1}
+```
+
+untuk setiap $a\lt b$ real dan $p\ge0$ bulat.
+
+Transformasi ini adalah bentuk khusus substitusi yang dibuktikan melalui partisi, bukan penerapan rumus substitusi dari Teorema Fundamental yang belum kita buktikan.
+
+##### Partisi geometri untuk pangkat rasional
+
+Sekarang ambil $0\lt a\lt b$, $p$ rasional, dan $c=b/a\gt 1$. Pilih partisi geometri dengan rasio tetap $r=c^{1/n}\gt 1$:
+
+```math
+t_i=a r^i,\quad i=0,\ldots,n,\qquad
+\Delta_i=a r^{i-1}(r-1).
+```
+
+Karena $r^n=c$, titik awal dan akhirnya benar. Jaring partisi paling besar $b(1-1/r)$ dan menuju nol karena $r\to1$. Jadi kedua pilihan ujung akan mendekati integral untuk fungsi kontinu $x^p$ di selang positif.
+
+Jumlah ujung kiri:
+
+```math
+R_L=a^{p+1}(r-1)\sum_{i=0}^{n-1}r^{(p+1)i}.
+```
+
+Untuk $p\ne -1$, jumlah geometri memberi
+
+```math
+\begin{aligned}
+R_L
+&=a^{p+1}(r-1)\frac{r^{n(p+1)}-1}{r^{p+1}-1}\\
+&=(b^{p+1}-a^{p+1})\frac{r-1}{r^{p+1}-1}.
+\end{aligned}
+```
+
+Ketika $r\downarrow1$, hasil bagi $(r^{p+1}-1)/(r-1)$ menuju $p+1$ (aturan turunan pangkat di 1 yang telah kita buktikan sebelumnya, tanpa integral). Karena $p+1\ne0$, maka
+
+```math
+R_L\longrightarrow\frac{b^{p+1}-a^{p+1}}{p+1}.
+```
+
+Jumlah ujung kanan adalah $R_R=r^p R_L$ dan mempunyai limit yang sama. Untuk $p\gt 0$, fungsi meningkat sehingga kiri bawah, kanan atas; untuk $p\lt 0$, urutannya dibalik; untuk $p=0$ keduanya sama. Dengan demikian rumus integral pangkat berlaku pada selang positif untuk setiap pangkat rasional selain −1.
+
+Rumus dasar akar pada $[0,b]$: jika $p\gt 0$, $x^p$ kontinu sampai nol. Dari aditivitas integral, selisih integral $[0,b]$ dan $[a,b]$ adalah integral kecil $[0,a]$ yang dibatasi $a^{p+1}\to0$. Maka $\int_0^b x^p\,dx=b^{p+1}/(p+1)$. Untuk $p\lt 0$, fungsi tidak terbatas di nol; kita tidak boleh menggunakan integral Riemann biasa pada $[0,b]$. Integral tak wajar menyusul Kalkulus II, walaupun rumus numerik memiliki limit hingga untuk beberapa nilai $p$.
+
+##### Cara aljabar lain menangani rasio pangkat
+
+Untuk $p+1=m/k$ dengan $m\ne0$ bilangan bulat dan $k\gt 0$ bulat, ambil $u=r^{1/k}$ sehingga $u\to1$. Maka
+
+```math
+\frac{r^{p+1}-1}{r-1}
+=\frac{(u^m-1)/(u-1)}{(u^k-1)/(u-1)}.
+```
+
+Untuk pangkat bulat positif, hasil bagi selisih di atas adalah jumlah geometri hingga menuju pangkatnya. Untuk $m\lt 0$, tulis $(u^m-1)/(u-1)=-(u^{-m}-1)/[(u-1)u^{-m}]$, yang menuju $m$. Maka limit rasio adalah $m/k=p+1$. Jadi perhitungan partisi geometri juga bisa dilakukan tanpa aturan turunan pangkat, mengikuti strategi aljabar Courant–Robbins.
+
+##### Alternatif simetri untuk pangkat bulat
+
+Tuliskan $c_n=\int_0^1 x^n\,dx$ untuk $n\ge0$ bulat. Skala partisi memastikan $\int_0^q x^n\,dx=c_nq^{n+1}$ bila $q\gt 0$.
+
+Untuk $q\gt 0$, geser integral $\int_0^{2q}x^n\,dx$ menjadi $\int_{-q}^q(x+q)^n\,dx$. Ekspansi binomial, linearitas, dan simetri memastikan integral setiap pangkat ganjil pada selang simetris nol, sedangkan integral pangkat genap $k$ adalah $2c_kq^{k+1}$. Maka
+
+```math
+2^n c_n=\sum_{\substack{0\le k\le n\\k\ \mathrm{genap}}}\binom nk c_k.
+```
+
+Untuk $n\ge1$, jika $n$ genap, pindahkan suku $c_n$ di ruas kanan; koefisien kiri sekarang $2^n-1\ne0$. Jika $n$ ganjil, semua $k\lt n$ sehingga $c_n$ juga ditentukan oleh nilai sebelumnya. Karena $c_0=1$, rumus ini menentukan seluruh urutan secara unik.
+
+Nilai $c_k=1/(k+1)$ memenuhi relasi: $\binom nk/(k+1)=\binom{n+1}{k+1}/(n+1)$, dan jumlah koefisien binomial dengan indeks ganjil pada baris $n+1$ adalah $2^n$ (dari ekspansi $(1+1)^{n+1}$ dan $(1-1)^{n+1}$). Jadi ruas kanan adalah $2^n/(n+1)$. Ketunggalan rekursi memberi $c_n=1/(n+1)$. Rute ini merupakan variasi historis Cavalieri yang disarankan pada soal 18 Spivak.
+
+##### Sinus dan kosinus melalui jumlah teleskop
+
+Kita dapat secara langsung memperoleh dua integral trig dasar tanpa FTC. Misalkan $\Delta=b/n$ untuk $b\gt 0$, dan gunakan ujung kanan $j\Delta$. Identitas selisih sudut dari Precalculus memberi
+
+```math
+2\sin(j\Delta)\sin(\Delta/2)
+=\cos((j-\tfrac12)\Delta)-\cos((j+\tfrac12)\Delta).
+```
+
+Jumlahkan untuk $j=1,\ldots,n$. Semua suku tengah saling membatalkan. Untuk $n$ cukup besar, $\sin(\Delta/2)\ne0$. Maka
+
+```math
+\Delta\sum_{j=1}^n\sin(j\Delta)=
+\frac{\Delta}{2\sin(\Delta/2)}
+\left[\cos(\Delta/2)-\cos(b+\Delta/2)\right].
+```
+
+Faktor depan menuju 1 karena $\sin z/z\to1$ (radian), sedangkan dalam kurung menuju $1-\cos b$. Karena jaring menuju nol dan sinus kontinu, integralnya $\int_0^b\sin x\,dx=1-\cos b$.
+
+Untuk kosinus, gunakan $2\cos(j\Delta)\sin(\Delta/2)=\sin((j+\tfrac12)\Delta)-\sin((j-\tfrac12)\Delta)$. Penjumlahan teleskop menghasilkan $\Delta/[2\sin(\Delta/2)]$ dikali $\sin(b+\Delta/2)-\sin(\Delta/2)$, limitnya $\sin b$. Maka $\int_0^b\cos x\,dx=\sin b$.
+
+Contoh dari jumlah khusus: di Precalculus kita mempelajari limit barisan. Dengan integral yang baru dibuktikan, kita dapat menghitung
+
+```math
+\lim_{n\to\infty}\frac1{n^3}\sum_{k=1}^n k^2
+=\lim_{n\to\infty}\frac1n\sum_{k=1}^n (k/n)^2
+=\int_0^1 x^2\,dx=\frac13.
+```
+
+Serupa, $\sum_{k=1}^n 1/(2n+k)$ merupakan jumlah Riemann dari $1/(2+x)$ pada $[0,1]$, sehingga limitnya $\ln(3/2)$. Bentuk ini memakai hasil partisi geometri dan transformasi geser, bukan antiturunan umum.
+
+##### Kasus khusus pangkat −1 dan relasi logaritma
+
+Untuk $p=-1$, rumus jumlah geometri di atas akan membagi nol. Hitung langsung:
+
+```math
+R_L=n(r-1),\qquad
+R_R=n(1-r^{-1}).
+```
+
+Tuliskan $r=\exp(\ln(c)/n)$. Karena $\lim_{z\to0}(\exp z-1)/z=1$ dari turunan eksponensial yang sudah diperoleh pada Bab 6, $n(r-1)\to\ln c$. Jumlah kanan memiliki limit sama karena $R_R=R_L/r$ dan $r\to1$. Jadi
+
+```math
+\int_a^b\frac1x\,dx=\ln(b/a),\qquad 0\lt a\lt b.
+```
+
+Pembuktian melalui partisi skala juga memberi sifat aditif untuk fungsi integral $J(z)=\int_1^z(1/x)\,dx$ pada positif: jika $a,b\gt 1$, selisih $J(ab)-J(b)=\int_b^{ab}(1/x)\,dx=\int_1^a(1/u)\,du=J(a)$. Ini menjelaskan struktur logaritmik. Jangan memakai hasil integral sebagai premis apabila sebelumnya logaritma didefinisikan lewat integral yang sama dan turunan eksponensial dibuktikan dari FTC; pada jalur buku ini kita menggunakan turunan eksponen/log dari definisi Bab 6.
+
+##### Contoh perhitungan dasar
+
+Hitung integral $\int_1^4(2\sqrt{x}-3/x^2+5)\,dx$. Dari hasil partisi geometri dan linearitas,
+
+```math
+\begin{aligned}
+\int_1^4 2\sqrt{x}\,dx&=\frac43(4^{3/2}-1)=\frac{28}3,\\
+\int_1^4 -3x^{-2}\,dx&=3(1/4-1)=-\frac94,\\
+\int_1^4 5\,dx&=15.
+\end{aligned}
+```
+
+Jumlahnya $28/3-9/4+15=265/12$.
+
+Kita tidak menuliskan simbol antiturunan $+C$ karena setiap nilai di atas adalah bilangan dari integral tertentu berdasarkan definisi partisi. Hubungan dengan antiturunan akan dibuktikan dalam Bab 10 dan memberikan metode jauh lebih luas.
+
+**Rujukan:** R4, Bab 13 hlm. 261–265, soal 1–4 hlm. 272, soal 14–18 hlm. 274–275; R7, VIII §1 hlm. 399–413 (jumlah pangkat, akumulasi dan perhitungan integral khusus). Kasus pangkat rasional dan −1 diturunkan dengan partisi geometri, menggunakan turunan yang telah dipelajari.
+
+
+#### Latihan bertingkat
+
+
+##### A — Urutan dan operasi fungsi
+
+1. Jika $f,g$ integrabel dan $f\le g$ di seluruh $[a,b]$, buktikan urutan integral dari jumlah bawah.
+2. Dalam $[2,7]$, fungsi $h$ integrabel dengan $-3\le h\le4$. Beri batas integral.
+3. Beri kontra-contoh pernyataan fungsi integrabel yang nonnegatif dan positif pada satu titik pasti integral positif.
+4. Jika $f$ integrabel nonnegatif dan kontinu di $c$ dengan $f(c)=6$, mengapa integral positif?
+5. Buktikan jika $f$ integrabel, $|f|$ integrabel.
+6. Jika $-2\le f\le4$ dan $\int_0^2 |f|=6$, berapa batas simetris untuk integral $f$?
+7. Ekspresikan $\max(f,g)$ melalui nilai mutlak dan deduksi integrabilitas.
+8. Dengan konvensi bagian negatif tak negatif, tulis $f$ dan $|f|$ melalui $f_+,f_-$.
+9. Jika $|f|\le3$, $|g|\le7$, dan celah Darboux keduanya pada satu partisi berturut-turut 0.02 dan 0.04, beri batas celah hasil kali.
+10. Buktikan jika $|g|\ge2$ dan $g$ integrabel, fungsi $1/g$ integrabel.
+11. Beri contoh $f,g$ integrabel tetapi $g\circ f$ tidak integrabel.
+
+##### B — Jumlah Riemann dan jaring
+
+12. Untuk partisi $\{0,0.1,0.6,1\}$, hitung mesh.
+13. Beri contoh partisi 5 subinterval pada $[0,1]$ yang mesh-nya lebih dari 0.9.
+14. Hitung jumlah Riemann $f(x)=2x$ pada $P=\{0,1,3\}$ dengan sampel 0.5 dan 2.
+15. Hitung $L,U$ pada partisi soal sebelumnya dan batas galat jumlah Riemann.
+16. Dalam bukti jaring, bila $P_*$ mempunyai 8 subinterval, berapa subinterval buruk paling banyak?
+17. Jika $B=5$, $K=10$, dan celah $P_*$ kurang dari 0.02, pilih mesh agar celah total kurang dari 0.04.
+18. Mengapa bukti balik Riemann ke Darboux memakai tanda yang mendekati supremum/infimum, bukan menganggap mencapai nilai itu?
+19. Mengapa dua pilihan tanda untuk indikator rasional membuktikan ketidakberadaan integral?
+
+##### C — Integral langsung dan partisi geometri
+
+20. Hitung integral konstanta −5 dari 2 ke 6 melalui jumlah Riemann.
+21. Cari jumlah atas dan bawah $x$ pada $[0,6]$ dengan $n=3$ bagian seragam.
+22. Hitung $\int_0^3 x^2\,dx$ dan celah partisi seragam $n$.
+23. Hitung $\int_{-2}^3x^3\,dx$ dengan refleksi dan aditivitas.
+24. Hitung $\int_{-1}^2(4x^2-3x+2)\,dx$ memakai linearitas dan integral pangkat.
+25. Gunakan skala partisi untuk menghubungkan $\int_0^6 f(u)\,du$ dengan selang $[0,2]$.
+26. Cari titik partisi geometri empat subinterval pada $[1,16]$.
+27. Hitung $\int_1^9 x^{-1/2}\,dx$ dari rumus pangkat positif domain.
+28. Hitung $\int_2^5 x^{-2}\,dx$.
+29. Hitung $\int_1^3 dx/x$ dan jelaskan kenapa rumus pangkat tidak langsung.
+30. Hitung $\lim_{n\to\infty}\frac1{n^5}\sum_{j=1}^nj^4$ dan identifikasi fungsi Riemann.
+31. Hitung $\lim_{n\to\infty}\sum_{j=1}^n \frac{1}{n+j}$.
+32. Hitung $\int_0^{\pi/2}\sin x\,dx$ dari rumus teleskop trig.
+33. Hitung $\int_0^{\pi}\cos x\,dx$ dan interpretasi tanda.
+34. Jika $c_n=\int_0^1x^n\,dx$, gunakan relasi Cavalieri untuk $n=3$ dan $c_0=1,c_2=1/3$.
+35. Buktikan jika $f,g$ kontinu, jumlah $\sum f(\xi_i)g(\eta_i)\Delta_i$ mendekati integral produk ketika mesh kecil.
+
+#### Kunci dan pembahasan
+
+1. Untuk setiap partisi dan subinterval, $\inf f\le\inf g$, sehingga $L(f,P)\le L(g,P)$. Ambil supremum semua partisi.
+
+2. Panjang 5, sehingga $-15\le\int_2^7 h\le20$.
+
+3. Fungsi 1 pada satu titik dan nol di semua titik lain. Jumlah bawah nol; jumlah atas dapat dibuat kecil dengan mengisolasi titik tersebut. Integral nol.
+
+4. Kontinuitas menjamin selang berpanjang positif (relatif domain) dengan $f\ge3$; integral pada selang itu positif dan sisa nonnegatif.
+
+5. Ketaksamaan segitiga terbalik memastikan osilasi $|f|$ pada setiap subinterval tidak melebihi osilasi $f$. Celah Darboux pertama dibatasi celah kedua, yang dapat dibuat kecil.
+
+6. $-6\le\int_0^2 f\le6$ dari nilai mutlak integral. Batas tambahan dari urutan fungsi sebenarnya memberi $-4\le\int f\le6$ ketika keduanya digabungkan.
+
+7. $\max(f,g)=(f+g+|f-g|)/2$. Linearitas dan integrabilitas nilai mutlak cukup.
+
+8. $f=f_+-f_-$, $|f|=f_++f_-$. Jika menggunakan min bertanda, tanda berubah; jangan campur konvensi.
+
+9. $3(0.04)+7(0.02)=0.26$.
+
+10. Osilasi kebalikan paling besar osilasi $g$ dibagi 4, karena selisih mutlak kebalikan $=|g(x)-g(y)|/|g(x)g(y)|$. Terapkan kriteria Darboux.
+
+11. $f$ fungsi Thomae pada $[0,1]$ dan $g(u)=1$ jika $u\gt 0$, $g(0)=0$. Komposisi indikator rasional, semua selang memiliki osilasi 1.
+
+12. Lebar 0.1, 0.5, 0.4; mesh 0.5.
+
+13. Gunakan titik $0,0.01,0.02,0.03,0.04,1$. Lebar terakhir 0.96 meskipun lima bagian.
+
+14. Nilai sampel 1 dan 4; lebar 1 dan 2. Jumlah $1\cdot1+4\cdot2=9$.
+
+15. Fungsi meningkat; $L=0\cdot1+2\cdot2=4$, $U=2\cdot1+6\cdot2=14$. Galat maksimum dari jaminan umum 10. Integral tepat 9, kebetulan sama dengan jumlah tadi.
+
+16. 7, karena masing-masing memuat secara ketat sebuah titik batas internal berbeda dari $P_*$.
+
+17. Suku buruk $\le2B(K-1)\delta=90\delta$. Ambil $\delta=0.02/90=1/4500$ dengan mesh ketat lebih kecil.
+
+18. Fungsi terbatas belum tentu mencapai ekstrem pada setiap subinterval; definisi supremum dan infimum hanya menjamin nilai fungsi dapat didekati sedekat yang diinginkan.
+
+19. Untuk tanda rasional jumlah selalu panjang selang, untuk irasional selalu nol. Keduanya dapat dibuat dengan mesh menuju nol, sehingga nilai limit bersama tidak mungkin.
+
+20. Setiap jumlah sama dengan $-5(6-2)=-20$.
+
+21. Lebar 2: $L=2(0+2+4)=12$, $U=2(2+4+6)=24$. Integral tepat 18.
+
+22. Integral 9; celah monoton $3^3/n=27/n$.
+
+23. Integral kiri $-2^4/4=-4$, kanan $3^4/4=81/4$. Hasil $65/4$.
+
+24. $4(8-(-1))/3-3(4-1)/2+2(3)=12-9/2+6=27/2$.
+
+25. Dengan $\lambda=3$, hasil $3\int_0^2 f(3x)\,dx$.
+
+26. Rasio $16^{1/4}=2$, titik $1,2,4,8,16$.
+
+27. $[9^{1/2}-1^{1/2}]/(1/2)=2(3-1)=4$.
+
+28. $[5^{-1}-2^{-1}]/(-1)=1/2-1/5=3/10$.
+
+29. $\ln 3$, dari partisi geometri kasus eksponen −1; rumus pangkat akan membagi oleh $p+1=0$.
+
+30. Jumlah $\frac1n\sum(j/n)^4$, integral $x^4$ pada $[0,1]$; limit $1/5$.
+
+31. Tuliskan $(1/n)\sum_{j=1}^n1/(1+j/n)$, jumlah Riemann dari $1/(1+x)$ pada $[0,1]$. Integral $\ln2$.
+
+32. $1-\cos(\pi/2)=1$.
+
+33. $\sin\pi=0$. Area positif pada $[0,\pi/2]$ dan negatif pada $[\pi/2,\pi]$ saling membatalkan.
+
+34. $8c_3=c_0+3c_2=1+1=2$, maka $c_3=1/4$.
+
+35. Bandingkan dengan jumlah Riemann produk memakai $\xi_i$ bersama. Galat dibatasi oleh batas mutlak $f$ dikali osilasi lokal $g$ dan panjang total. Kontinuitas seragam membuat galat menuju nol; jumlah produk bersama sendiri menuju integral.
+
+
+#### Catatan sumber
+
+- R4, Michael Spivak, *Calculus*, edisi keempat, Bab 13 hlm. 253–284, khususnya sifat urutan dan operasi hlm. 265–281, perhitungan langsung hlm. 261–265 dan soal 1–4, 14–18 hlm. 272, 274–275; Lampiran hlm. 282–284 untuk jumlah Riemann dan mesh. Semua nomor adalah halaman cetak.
+- R7, Richard Courant dan Herbert Robbins, revisi Ian Stewart, *What Is Mathematics?*, edisi kedua, VIII §1 hlm. 399–413, terutama definisi jumlah umum hlm. 401–406, pangkat via partisi geometri hlm. 409–411, serta aturan pergeseran/linearitas hlm. 411–413.
+- Contoh dan latihan ditulis baru. Perhitungan di bagian C tidak memakai FTC. Aplikasi rata-rata, ketaksamaan Cauchy–Schwarz, area dan evaluasi integratif menyusul bagian D.
+
+### Bab 9.1 C — Nilai rata-rata integral, luas, ketaksamaan dan estimasi
+
+Integral tertentu bukan hanya alat menghitung luas grafik. Ia juga memungkinkan kita merangkum nilai suatu fungsi pada selang, mengendalikan galat, dan membandingkan dua fungsi. Dalam bagian ini kita masih memakai hasil jumlah Darboux–Riemann serta integral dasar yang telah dibuktikan langsung.
+
+#### 9.1 C.1 — Nilai rata-rata dan teorema nilai rata-rata integral
+
+##### Rata-rata biasa
+
+Untuk fungsi integrabel $f$ pada $[a,b]$, $a\lt b$, nilai rata-ratanya (*mean value*) adalah
+
+```math
+\bar f=\frac1{b-a}\int_a^b f(x)\,dx.
+```
+
+Ini dapat dipahami sebagai tinggi konstan sebuah persegi panjang yang memiliki luas bertanda sama dengan grafik fungsi pada selang yang sama. Jika fungsi mengambil nilai negatif, rata-ratanya juga boleh negatif.
+
+Jika $m\le f(x)\le M$ pada selang dan $m,M$ batas hingga, urutan integral memberi
+
+```math
+m\le\bar f\le M.
+```
+
+Bukti ini tidak mengharuskan batas tersebut dicapai. Tetapi jika $f$ kontinu pada selang tertutup, teorema nilai ekstrem menjamin minimum $m$ dan maksimum $M$ dicapai. Teorema nilai antara menjamin bahwa setiap nilai antara ekstrem dicapai, sehingga terdapat $c\in[a,b]$ dengan
+
+```math
+\int_a^b f(x)\,dx=f(c)(b-a).
+```
+
+Inilah teorema nilai rata-rata integral tak berbobot. Meskipun namanya mirip dengan MVT diferensial, bukti ini tidak memakai turunan atau Teorema Fundamental Kalkulus, hanya urutan integral dan kontinuitas.
+
+Contoh: pada $[0,3]$, $f(x)=x^2$. Integral $9$, rata-ratanya 3, dan terjadi pada $c=\sqrt3$. Jika $f$ konstan, semua titik merupakan saksi; tidak ada ketunggalan umum.
+
+Jika fungsi hanya integrabel dan tidak kontinu, rata-rata tetap berada antara batas, tetapi mungkin tidak pernah dicapai. Contoh fungsi yang bernilai 2 pada $0\le x\lt 1/3$ dan bernilai 5 pada $1/3\le x\le1$. Integral rata-ratanya $(2/3)+(10/3)=4$, sedangkan tidak pernah bernilai 4.
+
+##### Rata-rata berbobot
+
+Bobot adalah faktor yang memberi penekanan berbeda pada posisi dalam selang. Misalkan $f$ kontinu pada $[a,b]$ dan $w$ integrabel serta $w(x)\ge0$ di seluruh selang.
+
+Jika $m=\min f$, $M=\max f$, maka setiap titik memenuhi $mw(x)\le f(x)w(x)\le Mw(x)$. Dari urutan dan integrabilitas produk:
+
+```math
+m\int_a^b w
+\le\int_a^b fw
+\le M\int_a^b w.
+```
+
+Jika $W=\int_a^b w\gt 0$, kita dapat membagi:
+
+```math
+m\le\frac1W\int_a^b f(x)w(x)\,dx\le M.
+```
+
+Kontinuitas $f$ dan IVT memberi suatu $c$ pada selang dengan $f(c)=\int fw/W$. Maka
+
+```math
+\int_a^b f(x)w(x)\,dx=f(c)\int_a^b w(x)\,dx.
+```
+
+Jika $W=0$, kedua batas memberikan $\int fw=0$. Kesamaan teorema masih benar untuk setiap $c$, tetapi rata-rata berbobot sebagai rasio $0/0$ tidak terdefinisi. Jangan membagi oleh nol.
+
+Jika $w\le0$ di semua titik, gunakan $-w\ge0$, terapkan teorema, lalu kalikan kedua ruas dengan −1. Bila $\int w\ne0$, rata-rata rasio tetap berada antara $m$ dan $M$.
+
+Contoh: $f(x)=x^2$, $w(x)=x$ pada $[0,2]$. Integral bobot $W=2$ dan integral berbobot $\int_0^2 x^3\,dx=4$. Jadi rata-rata berbobot adalah 2 dan dapat dicapai pada $c=\sqrt2$. Rata-rata tak berbobot $4/3$, berbeda karena titik-titik besar mendapat bobot lebih besar.
+
+##### Mengapa tanda bobot penting?
+
+Jika $w$ berubah tanda, klaim umum tidak benar. Pada selang $[-1,1]$, ambil $f(x)=x$ dan $w(x)=x$. Integral $w$ nol (fungsi ganjil pada interval simetris) tetapi integral $fw=\int_{-1}^1x^2\,dx=2/3$. Tidak ada $c$ dengan $2/3=f(c)\cdot0$.
+
+Bahkan pembagi tak nol tidak cukup. Pada $[0,1]$, ambil $f(x)=x$, $w(x)=4x-3/2$. Integral bobot $1/2$. Integral berbobot $4/3-3/4=7/12$, sehingga rata-rata berat adalah $7/6$. Ini berada di luar jangkauan $f([0,1])=[0,1]$.
+
+Tanda bobot yang tetap adalah syarat cukup yang menjaga pertidaksamaan. Beberapa bobot berubah tanda mungkin kebetulan memenuhi hasil untuk fungsi tertentu, tetapi tidak ada teorema umum seperti di atas.
+
+##### Rata-rata jangka panjang
+
+Jika $f$ integrabel pada setiap $[0,x]$ dengan $x\gt 0$ dan $f(x)\to L$ ketika $x\to+\infty$, maka
+
+```math
+\lim_{x\to+\infty}\frac1x\int_0^xf(t)\,dt=L.
+```
+
+Bukti: untuk setiap toleransi $\varepsilon\gt 0$, pilih $N\gt 0$ sehingga $|f(t)-L|\lt \varepsilon/2$ untuk $t\ge N$. Ambil $x\gt N$. Pisah:
+
+```math
+\left|\frac1x\int_0^x f-L\right|
+\le\frac1x\left|\int_0^N(f-L)\right|
++\frac1x\int_N^x|f-L|.
+```
+
+Suku pertama menuju nol karena integral pada selang tetap merupakan bilangan hingga. Suku kedua paling besar $(x-N)\varepsilon/(2x)\le\varepsilon/2$. Untuk $x$ cukup besar, jumlahnya kurang dari epsilon.
+
+Sebaliknya tidak otomatis. Misalnya $f(t)=\sin t$ tidak punya limit di tak hingga, tetapi rata-rata $(1-\cos x)/x\to0$.
+
+**Rujukan:** R4, Bab 13 soal 23 hlm. 277 dan soal 40 hlm. 281; R3 Bab XIX hlm. 220–221 (ordinat rata-rata). Bukti tidak mengandalkan FTC.
+
+#### 9.1 C.2 — Ketaksamaan integral Cauchy–Schwarz dan RMS
+
+##### Pernyataan Cauchy–Schwarz
+
+Ketaksamaan ini dinamai dari Augustin-Louis Cauchy dan Hermann Amandus Schwarz. Ia menggeneralisasi ketaksamaan hasil kali dalam ruang vektor hingga yang telah dipelajari di Precalculus.
+
+Untuk fungsi real integrabel $f,g$ pada $[a,b]$, kuadrat dan produk mereka integrabel menurut bagian C sebelumnya. Pernyataan Cauchy–Schwarz integral adalah
+
+```math
+\left|\int_a^b f(x)g(x)\,dx\right|^2
+\le\left(\int_a^b f(x)^2\,dx\right)
+\left(\int_a^b g(x)^2\,dx\right).
+```
+
+Tulis $A=\int f^2\ge0$, $B=\int fg$, $C=\int g^2\ge0$.
+
+##### Bukti pertama: kuadrat tak negatif
+
+Untuk setiap $\lambda\in\mathbb R$,
+
+```math
+0\le\int_a^b(f-\lambda g)^2
+=A-2\lambda B+\lambda^2C.
+```
+
+Jika $C\gt 0$, pilih $\lambda=B/C$ untuk meminimumkan ekspresi kuadrat. Diperoleh $0\le A-B^2/C$, sehingga $B^2\le AC$.
+
+Jika $C=0$, ekspresi menjadi $A-2\lambda B$. Ini tidak negatif untuk setiap $\lambda$. Bila $B\ne0$, pilih $\lambda$ bertanda sama dengan $B$ dengan besaran cukup besar untuk membuat ekspresi negatif. Kontradiksi. Maka $B=0$ dan ketaksamaan juga berlaku.
+
+Tidak ada pembagian oleh $C$ bila $C=0$. Inilah perbedaan kasus degenerat yang penting.
+
+##### Bukti kedua: kuadrat dari dua variabel
+
+Untuk setiap $x,y$ di selang, $(f(x)g(y)-f(y)g(x))^2\ge0$. Perluas kuadratnya, lalu integralkan terhadap $y$ terlebih dahulu dan terhadap $x$ berikutnya.
+
+Seluruh fungsi yang dipakai untuk integral satu variabel adalah integrabel karena berupa konstanta dikali produk/kuadrat fungsi yang integrabel. Tidak diperlukan teorema penukaran integral dua variabel umum; struktur hasil kali yang terpisah memungkinkan perhitungan berurutan.
+
+```math
+\begin{aligned}
+&\int_a^b\left[\int_a^b
+(f(x)g(y)-f(y)g(x))^2\,dy\right]dx\\
+&=\int_a^b\bigl(f(x)^2C-2f(x)g(x)B+g(x)^2A\bigr)\,dx\\
+&=AC-2B^2+CA=2(AC-B^2).
+\end{aligned}
+```
+
+Ruas kiri tak negatif, karena integral dalam dan luar dari fungsi nonnegatif tak negatif. Karena itu $B^2\le AC$.
+
+##### Bukti ketiga: jumlah Riemann dan vektor hingga
+
+Pilih partisi bertanda $P,\xi$. Bentuk vektor berdimensi hingga dengan komponen $u_i=f(\xi_i)\sqrt{\Delta_i}$ dan $v_i=g(\xi_i)\sqrt{\Delta_i}$.
+
+Ketaksamaan Cauchy–Schwarz hingga pada vektor real memberi
+
+```math
+\left(\sum_i f(\xi_i)g(\xi_i)\Delta_i\right)^2
+\le\left(\sum_i f(\xi_i)^2\Delta_i\right)
+\left(\sum_i g(\xi_i)^2\Delta_i\right).
+```
+
+Ambil urutan partisi dengan mesh menuju nol (misalnya seragam). Setiap jumlah Riemann pada kedua ruas menuju integral fungsinya (produk dan kuadrat integrabel). Hukum limit mempertahankan ketaksamaan lemah. Hasilnya adalah Cauchy–Schwarz integral.
+
+Ini menghubungkan konsep akumulasi kontinu dengan ketaksamaan yang sebelumnya dibuktikan untuk vektor berdimensi hingga.
+
+##### Kapan kesamaan terjadi?
+
+Jika $C=\int g^2\gt 0$, bukti pertama menunjukkan kesamaan tepat jika
+
+```math
+\int_a^b (f-\lambda g)^2=0,\qquad \lambda=B/C.
+```
+
+Untuk fungsi kontinu $f,g$, fungsi kuadrat ini kontinu nonnegatif. Integral nol berarti kuadrat tersebut nol di seluruh selang: bila positif di satu titik, kontinuitas dan urutan integral akan memberi integral positif. Maka $f=\lambda g$ di seluruh selang.
+
+Untuk fungsi yang hanya integrabel, kesimpulan titik demi titik tidak sah. Misalkan $g=1$ di $[0,1]$ dan $f=1$ kecuali $f(1/2)=4$. Karena perubahan nilai tunggal tidak memengaruhi integral, $A=B=C=1$, ketaksamaan adalah kesamaan; tetapi $f$ bukan kelipatan konstan dari $g$ di semua titik. Kesamaan dalam arti integral kuadrat nol adalah klaim yang lebih tepat untuk kelas fungsi ini.
+
+Jika $C=0$, selalu $B=0$ sehingga kesamaan terjadi apa pun $A$. Bila $g$ kontinu, $C=0$ mengharuskan $g$ identik nol, tetapi $f$ dapat bukan nol. Jadi pernyataan "kesamaan jika $f=\lambda g$" hanya tepat di kasus $C\gt 0$ yang cukup reguler; pernyataan simetris untuk dua fungsi kontinu ialah keduanya bergantung linear (salah satu nol atau proporsional).
+
+##### Contoh perhitungan
+
+Pada $[0,1]$, $f(x)=x$, $g(x)=1+x$. Ketiga integral:
+
+```math
+A=\frac13,\qquad
+B=\frac12+\frac13=\frac56,\qquad
+C=1+1+\frac13=\frac73.
+```
+
+Maka $B^2=25/36$, $AC=7/9=28/36$. Ketaksamaan ketat; memang fungsi-fungsi kontinu ini tidak saling proporsional.
+
+Sebagai aplikasi ketaksamaan, gunakan $g=1$:
+
+```math
+\left(\int_a^b f(x)\,dx\right)^2
+\le (b-a)\int_a^b f(x)^2\,dx.
+```
+
+Pada $[0,1]$ faktor panjang adalah 1. Tidak boleh menghapusnya untuk interval sebarang. Misalnya $f=1$ di $[0,2]$ menghasilkan ruas kiri 4, integral kuadrat 2, dan faktor panjang 2 membuat kesamaan.
+
+##### Root-mean-square dan variasi
+
+Rata-rata kuadrat atau *root-mean-square* (RMS) didefinisikan bagi fungsi integrabel $f$ (kuadratnya integrabel) pada selang positif panjang sebagai
+
+```math
+\operatorname{RMS}(f)
+=\sqrt{\frac1{b-a}\int_a^b f(x)^2\,dx}.
+```
+
+Ia tidak memiliki tanda negatif dan memiliki unit yang sama dengan $f$, karena kita mengambil akar kuadrat. Cauchy–Schwarz dengan $g=1$ memberikan
+
+```math
+|\bar f|\le\operatorname{RMS}(f).
+```
+
+Bahkan rata-rata nilai mutlak tidak melebihi RMS dengan mengganti $f$ menjadi $|f|$. Untuk fungsi kontinu, kesamaan $|\bar f|=\operatorname{RMS}(f)$ tepat ketika $f$ konstan pada selang.
+
+Selisih kuadrat keduanya menyatakan rata-rata kuadrat penyimpangan dari mean:
+
+```math
+\frac1{b-a}\int_a^b(f-\bar f)^2
+=\operatorname{RMS}(f)^2-\bar f^2.
+```
+
+Rumus ini diperoleh dari pengembangan kuadrat, linearitas integral, dan definisi $\bar f$.
+
+Contoh $f(x)=x^2$ pada $[0,2]$: mean $4/3$, RMS $\sqrt{(1/2)(32/5)}=4/\sqrt5$, dan rata-rata kuadrat penyimpangannya $16/5-16/9=64/45$. Secara numerik RMS memberi ukuran besaran ketika tanda atau variasi fungsi penting.
+
+Untuk gelombang $u(t)=A\sin t$ pada $[0,\pi]$, $A\gt 0$, mean $2A/\pi$ dari integral sinus. Dari identitas $\sin^2 t=(1-\cos(2t))/2$ dan integral kosinus (serta skala partisi), $\int_0^\pi\sin^2t\,dt=\pi/2$, sehingga RMS $A/\sqrt2$. Rasio RMS terhadap mean, disebut *form factor* pada konteks pengukuran gelombang ini, adalah $\pi/(2\sqrt2)\approx1.111$. Untuk interval satu periode penuh, mean sinus bertanda nol; jangan membagi dengan nol. Penggunaan *form factor* saat gelombang bertanda berganti lazim menggunakan mean nilai mutlak.
+
+Hasil ini ialah fakta matematis tentang model gelombang sinus yang diberikan, bukan pernyataan bahwa setiap pengukuran fisik nyata mempunyai gelombang sinus.
+
+**Rujukan:** R4, Bab 13 soal 37–39 hlm. 280–281 dan Lampiran soal 5 hlm. 284; R3 Bab XIX hlm. 224–226 tentang quadratic mean/RMS; R7 VIII §1 memberikan konteks akumulasi dari jumlah.
+
+#### 9.1 C.3 — Luas bertanda, luas geometris dan daerah terbatas kurva
+
+##### Luas negatif bukan luas benda yang negatif
+
+Untuk fungsi kontinu $f$ pada $[a,b]$, integral tertentu memuat kontribusi bertanda. Daerah di atas sumbu horizontal memberi kontribusi nonnegatif, daerah di bawah memberi kontribusi nonpositif. Luas geometris antara grafik dan sumbu horizontal adalah
+
+```math
+A=\int_a^b|f(x)|\,dx.
+```
+
+Bila fungsi tidak berubah tanda, ini sama dengan nilai mutlak integralnya. Bila fungsi berubah tanda, integral bertanda dapat membatalkan sebagian atau seluruh luas sebenarnya.
+
+Contoh $f(x)=x-1$ pada $[0,3]$. Nolnya di 1. Integral bertanda dari linearitas adalah $\int_0^3 x-\int_0^3 1=9/2-3=3/2$.
+
+Untuk luas geometris, pecah di 1:
+
+```math
+\begin{aligned}
+A&=\int_0^1(1-x)\,dx+\int_1^3(x-1)\,dx\\
+&=(1-\tfrac12)+(4-2)=\frac52.
+\end{aligned}
+```
+
+Luas bertanda $3/2$ bukan $5/2$; bagian kiri telah mengurangi hasil sebesar $1/2$.
+
+##### Luas antara dua grafik
+
+Untuk fungsi kontinu $f,g$ dengan domain bersama memuat $[a,b]$, pada setiap $x$ jarak vertikal antara grafik adalah $|f(x)-g(x)|$. Luas daerah yang terletak di antara kedua grafik pada selang adalah
+
+```math
+A=\int_a^b|f(x)-g(x)|\,dx.
+```
+
+Jika $f\ge g$ pada seluruh selang, cukup $\int(f-g)$. Pembuktian melalui jumlah luas strip: trapesium/rectangular bounds pada tiap selang memberi batas bawah dan atas untuk tinggi $f-g$, dan karena tinggi kontinu, limit keduanya adalah integral. Jika kedua fungsi dapat negatif, tinggi selisih tetap positif, sehingga posisi relatif terhadap sumbu tidak relevan.
+
+Untuk mencari daerah tertutup hanya oleh dua kurva, selesaikan dahulu $f(x)=g(x)$, identifikasi kurva atas pada setiap sela akar, pecah integral di perpotongan bila diperlukan. Persilangan harus ditemukan dalam domain bersama. Solusi yang muncul setelah menguadratkan atau membatalkan faktor perlu dicek pada persamaan semula.
+
+##### Contoh daerah dua parabola
+
+Ambil $f(x)=4-x^2$ dan $g(x)=x^2$. Perpotongannya $(\pm\sqrt2,2)$, karena $4-x^2=x^2$. Pada $[-\sqrt2,\sqrt2]$, $f\ge g$.
+
+```math
+\begin{aligned}
+A&=\int_{-\sqrt2}^{\sqrt2}(4-2x^2)\,dx\\
+&=2\left(4\sqrt2-\frac{2(\sqrt2)^3}{3}\right)\\
+&=\frac{16\sqrt2}{3}.
+\end{aligned}
+```
+
+Kita memakai integral simetris fungsi genap, linearitas dan rumus pangkat yang terbukti melalui jumlah. Tidak perlu antiturunan.
+
+Contoh beberapa tanda: $f(x)=x^2$, $g(x)=2x$ pada $[0,3]$. Titik temu 0 dan 2. Di $(0,2)$ garis di atas parabola; di $(2,3)$ parabola di atas garis. Maka
+
+```math
+A=\int_0^2(2x-x^2)\,dx+\int_2^3(x^2-2x)\,dx
+=\frac43+\frac43=\frac83.
+```
+
+Jika hanya mengintegralkan $2x-x^2$ pada seluruh $[0,3]$, hasil nol karena pembatalan, padahal daerah yang dibatasi kedua grafik memiliki luas positif.
+
+##### Kurva dan tali busur
+
+Untuk parabola $f(x)=kx^2$ dengan $k\gt 0$, ambil dua absis $a\lt b$. Persamaan tali busur melalui kedua titik grafik adalah $L(x)=k(a+b)x-kab$. Selisihnya
+
+```math
+L(x)-f(x)=k(x-a)(b-x)\ge0
+```
+
+pada $[a,b]$. Geser $x=a+t$, $0\le t\le d=b-a$. Integral luas segmen parabolik:
+
+```math
+\begin{aligned}
+A&=k\int_0^d t(d-t)\,dt\\
+&=k\left(d\cdot\frac{d^2}{2}-\frac{d^3}{3}\right)
+=\frac{k(b-a)^3}{6}.
+\end{aligned}
+```
+
+R7 membahas perhitungan luas segmen parabola melalui latihan ini sebagai pengembangan integral langsung.
+
+##### Luas elips melalui skala
+
+Elips $x^2/A^2+y^2/B^2=1$ dengan $A,B\gt 0$ memiliki tinggi vertikal $2B\sqrt{1-(x/A)^2}$ untuk $|x|\le A$. Karena transformasi skala partisi,
+
+```math
+\int_{-A}^{A}2B\sqrt{1-(x/A)^2}\,dx
+=AB\int_{-1}^{1}2\sqrt{1-u^2}\,du.
+```
+
+Integral terakhir adalah luas lingkaran satuan, yaitu $\pi$ dari definisi geometris/hasil geometri yang telah dipelajari. Jadi luas elips $\pi AB$. Kita tidak perlu antiturunan akar lingkaran untuk membuktikan hubungan elips–lingkaran ini.
+
+##### Daerah invers dan ketaksamaan Young
+
+Anggap $f$ kontinu meningkat ketat dari $[u,v]$ ke $[a,b]$ dengan $a=f(u)$, $b=f(v)$, dan $g=f^{-1}$. Invers kontinu serta meningkat ketat. Kedua fungsi integrabel.
+
+Rumus area invers:
+
+```math
+\int_u^v f(x)\,dx+\int_a^b g(y)\,dy=vb-ua.
+```
+
+Bukti Darboux: pilih partisi $x_i$ dari $[u,v]$ dan buat partisi $y_i=f(x_i)$ dari $[a,b]$. Karena kedua fungsi meningkat,
+
+```math
+\begin{aligned}
+U(f,P_x)+L(g,P_y)
+&=\sum_i y_i(x_i-x_{i-1})+x_{i-1}(y_i-y_{i-1})\\
+&=\sum_i(x_i y_i-x_{i-1}y_{i-1})\\
+&=vb-ua.
+\end{aligned}
+```
+
+Demikian pula $L(f,P_x)+U(g,P_y)=vb-ua$. Ambil partisi $P_x$ yang meshnya menuju nol; kontinuitas seragam $f$ memastikan mesh $P_y$ juga menuju nol. Teorema Riemann (atau kriteria Darboux) membuat kedua jumlah bawah/atas menuju integral masing-masing. Rumus terbukti.
+
+Untuk $f(x)=x^2$ pada $[0,3]$, rumus dengan $g(y)=\sqrt{y}$ di $[0,9]$ memberi $\int_0^9\sqrt y\,dy=3\cdot9-\int_0^3 x^2\,dx=27-9=18$. Nilai ini dapat diverifikasi melalui rumus pangkat rasional pada bagian C. Ini adalah bukti lain, tidak mengasumsikan antiturunan.
+
+Ketaksamaan Young (nama William Henry Young) berikut muncul sebagai konsekuensi area invers. Misalkan $f:[0,\infty)\to[0,\infty)$ kontinu, meningkat ketat, onto dan $f(0)=0$. Maka untuk $p,q\gt 0$,
+
+```math
+pq\le \int_0^p f(x)\,dx+\int_0^q f^{-1}(y)\,dy,
+```
+
+dengan kesamaan tepat ketika $q=f(p)$.
+
+Tetapkan $r=f^{-1}(q)$ sehingga dari area invers, $\int_0^q f^{-1}=rq-\int_0^r f$. Selisih ruas kanan dari $pq$ adalah
+
+```math
+q(r-p)+\int_r^p f(x)\,dx.
+```
+
+Jika $p\ge r$, selisih ini sama dengan $\int_r^p[f(x)-q]\,dx\ge0$ karena $f(x)\ge f(r)=q$. Jika $p\lt r$, selisihnya $\int_p^r[q-f(x)]\,dx\ge0$. Monotonisitas ketat membuat integran positif di interior selang nontrivial, sehingga kesamaan tepat jika $p=r$.
+
+Contoh $f(x)=x$ memberi $pq\le(p^2+q^2)/2$, kesamaan $p=q$. Ini bentuk sederhana ketaksamaan yang sudah dikenal dari $(p-q)^2\ge0$.
+
+Jika $f$ tidak injektif, invers biasa tidak tersedia. Jangan memakai area invers atau Young dalam bentuk ini tanpa syarat yang menjamin invers.
+
+##### Model, unit, dan batas aplikasi
+
+Jika $v(t)$ menunjukkan kecepatan **bertanda** satu dimensi dengan satuan m/s, $\int v(t)\,dt$ menghasilkan perpindahan dengan satuan meter, sedangkan $\int|v(t)|\,dt$ memberi total jarak dalam model gerak tersebut. Bila $v$ adalah laju aliran masuk dikurangi keluar, satuannya misalnya liter/menit; integral memberi volume bersih, bukan jumlah seluruh liter yang pernah melewati dua saluran.
+
+Kita masih harus menjamin domain model. Misalnya integrasi $1/x$ melintasi nol tidak sah sebagai integral Riemann biasa, meskipun ada upaya mengimbangi area kiri dan kanan. Ketidakberhinggaan fungsi di dekat titik singular tidak hilang oleh pembatalan simbolis atau simetri. Integral tak wajar merupakan prosedur limit terpisah di Kalkulus II.
+
+Luas polar dan volume dari penampang memerlukan definisi elemen geometri yang berbeda. R3 Bab XIX memperluas ide akumulasi menjadi sektor tipis dan volume irisan; R4 soal 24–25 serta Lampiran juga mengembangkan area polar dan panjang kurva. Bagian ini hanya menyelesaikan luas bertanda vertikal dan area antara grafik; aplikasi polar, volume dan panjang kurva disimpan untuk Kalkulus II agar kita tidak menyatakan rumus tanpa bukti yang sesuai.
+
+**Rujukan:** R3 Bab XIX hlm. 210–226 (terutama hlm. 210–221 strip, batas, area dan rata-rata); R4 Bab 13 soal 8 hlm. 273–274, soal 17 hlm. 275, soal 21–22 hlm. 276; R7 VIII §1 hlm. 399–413, terutama area bertanda hlm. 404–405 dan segmen parabola hlm. 411. Contoh-contoh asli menggunakan integral hasil partisi sebelumnya.
+
+
+#### 9.1 C.4 — Estimasi berhingga, ukuran jaring dan galat
+
+##### Batas yang dapat diperiksa
+
+Dalam integral, galat diskretisasi berarti perbedaan antara nilai integral ideal dan pendekatan menggunakan pembagian berhingga. Istilah *diskret* berasal dari Latin *discretus*, terpisah. Galat ini berbeda dari galat karena data atau model salah.
+
+Jika $f$ integrabel, partisi $P$ memberi sertifikat
+
+```math
+L(f,P)\le I=\int_a^b f\le U(f,P).
+```
+
+Setiap jumlah Riemann $R$ pada partisi yang sama terletak dalam selang tersebut. Jadi $|R-I|\le U-L$. Bahkan bila $R$ tidak persis mudah dihitung, titik tengah $Q=(L+U)/2$ memiliki jaminan yang lebih baik:
+
+```math
+|Q-I|\le\frac{U-L}{2}.
+```
+
+Perlu dibedakan $Q$ sebagai titik tengah selang **nilai batas** dari aturan titik tengah jumlah Riemann, yang memakai nilai fungsi pada titik tengah setiap subinterval. Keduanya tidak identik pada fungsi umum.
+
+##### Fungsi monoton dan jaring
+
+Jika $f$ monoton tidak menurun, maka supremum/infimum pada $[t_{i-1},t_i]$ adalah nilai ujung kanan/kiri (termasuk jika ada loncatan), sehingga
+
+```math
+U-L=\sum_i(f(t_i)-f(t_{i-1}))\Delta_i.
+```
+
+Karena semua selisih nilai nonnegatif dan $\Delta_i\le\|P\|$,
+
+```math
+U-L\le\|P\|\sum_i(f(t_i)-f(t_{i-1}))
+=\|P\|(f(b)-f(a)).
+```
+
+Untuk fungsi tidak meningkat, ganti selisih dengan arah terbalik, sehingga batas menjadi $\|P\|(f(a)-f(b))$. Secara ringkas batas $\|P\||f(b)-f(a)|$. Pada partisi seragam, ketaksamaan ini menjadi kesamaan.
+
+Contoh: estimasi $\int_0^2 x^2\,dx$ menggunakan lima subinterval sama panjang. $\Delta=2/5$. Jumlah bawah/atas:
+
+```math
+L=(2/5)^3(0^2+1^2+2^2+3^2+4^2)=\frac{48}{25},
+\qquad
+U=(2/5)^3(1^2+2^2+3^2+4^2+5^2)=\frac{88}{25}.
+```
+
+Integral tepat $8/3$ berada di antara keduanya. Celah $8/5$ sama dengan $\Delta(f(2)-f(0))=(2/5)\cdot4$. Titik tengah batas $Q=68/25=2.72$, galat sebenarnya $|68/25-8/3|=4/75$, jauh lebih kecil dari batas atas galat $4/5$.
+
+Untuk jaminan umum $U-L\le0.01$, cukup pilih partisi seragam dengan $n\ge 800$ sebab $\Delta\cdot4=(2/n)4=8/n$. Untuk syarat ketat $U-L\lt 0.01$, pilih $n\gt 800$. Batas ini memastikan, bukan menebak, ketelitian yang diminta.
+
+##### Fungsi Lipschitz dan kontinu seragam
+
+Jika $f$ Lipschitz dengan konstanta $K\ge0$ pada $[a,b]$, maka osilasi pada subinterval ke-$i$ tidak lebih dari $K\Delta_i$. Karena itu
+
+```math
+\begin{aligned}
+U-L&\le K\sum_i\Delta_i^2\\
+&\le K\|P\|\sum_i\Delta_i=K\|P\|(b-a).
+\end{aligned}
+```
+
+Jika turunan $f'$ ada dan terbatas mutlak oleh $K$ pada interior yang relevan serta $f$ kontinu di ujung, MVT memberi syarat Lipschitz tersebut.
+
+Contoh $f(x)=3x^2+1$ pada $[0,2]$: $|f'|=|6x|\le12$. Jika memakai partisi seragam dengan $n$ bagian, celah paling besar $12(2/n)2=48/n$. Untuk jaminan galat kurang dari 0.1 pada jumlah Riemann sembarang, cukup $n\gt 480$.
+
+Batas fungsi monoton pada kasus sama lebih tajam karena $f(2)-f(0)=12$ memberi $24/n$; cukup $n\gt 240$. Ini menunjukkan pilihan sertifikat berdasarkan struktur fungsi dapat mengurangi jumlah sampel.
+
+Jika fungsi hanya kontinu, bukan Lipschitz, kontinuitas seragam tetap memberi kendali osilasi. Untuk toleransi integral $\varepsilon\gt 0$, pilih delta agar jarak masukan kurang dari delta menyebabkan galat fungsi kurang dari $\varepsilon/[2(b-a)]$. Bila mesh kurang dari delta, osilasi pada setiap subinterval paling besar $\varepsilon/[2(b-a)]$. Maka celah Darboux paling besar $\varepsilon/2$. Batas ini menjamin keterpaduan jumlah seluruh subinterval, meskipun turunan tidak ada.
+
+Secara umum kita bisa menulis modulus kontinuitas $\omega(h)=\sup\{|f(x)-f(y)|:x,y\in[a,b], |x-y|\le h\}$. Untuk fungsi kontinu pada selang kompak, $\omega(h)\to0$ saat $h\downarrow0$. Maka $U-L\le(b-a)\omega(\|P\|)$. Ini menggambarkan laju penyempitan pita batas.
+
+##### Sensitivitas terhadap pemilihan partisi dan tanda
+
+Fungsi $f(x)=x$ pada $[0,2]$. Ambil partisi tak seragam $P=\{0,0.2,2\}$. Nilai bawah $L=0(0.2)+0.2(1.8)=0.36$; nilai atas $U=0.2(0.2)+2(1.8)=3.64$. Integral tepat 2. Celah 3.28 masih besar.
+
+Jika kita menyisipkan banyak titik hanya di $[0,0.2]$, subinterval lebar 1.8 tetap ada dan menyumbang celah $1.8\cdot1.8=3.24$. Menambah jumlah subinterval saja tidak menjamin ketelitian. Ukuran jaring harus mengecil atau, untuk tujuan komputasi khusus, osilasi kali panjang tiap subinterval harus dikendalikan.
+
+Pada fungsi kontinu yang bervariasi lebih tajam di daerah tertentu, partisi adaptif bisa lebih efisien: perhalus subinterval yang menyumbang celah terbesar. Tetapi harus ada sertifikat keseluruhan melalui jumlah celah, bukan hanya melihat dua perkiraan berturut-turut yang kebetulan dekat.
+
+##### Ketidakpastian data berbeda dari diskretisasi
+
+Jika sampel pengukuran $\tilde f_i$ pada titik $\xi_i$ mempunyai galat diketahui $|\tilde f_i-f(\xi_i)|\le\eta$, maka
+
+```math
+\left|\sum_i\tilde f_i\Delta_i-\sum_i f(\xi_i)\Delta_i\right|
+\le\eta\sum_i\Delta_i=\eta(b-a).
+```
+
+Dengan batas diskretisasi $D=U(f,P)-L(f,P)$, kita memperoleh
+
+```math
+\left|\sum_i\tilde f_i\Delta_i-\int_a^b f\right|
+\le \eta(b-a)+D.
+```
+
+Contoh laju aliran pada selang waktu 10 detik: sampel memiliki galat maksimal 0.02 liter/detik, dan batas diskretisasi 0.15 liter. Total galat akumulasi paling banyak $0.02\cdot10+0.15=0.35$ liter. Menambah frekuensi sampel dapat memperkecil diskretisasi, tetapi tidak otomatis mengurangi batas galat sensornya.
+
+Jika fungsi model sendiri berbeda dari fungsi nyata sebesar paling banyak $\zeta$ pada seluruh selang, urutan dan nilai mutlak integral memberi batas galat model $\zeta(b-a)$. Jika tidak ada batas yang sah atas perbedaan model, ketelitian komputasi saja tidak membuktikan akurasi pengukuran di dunia nyata.
+
+##### Catatan epistemologis: dari bukti ke angka
+
+Courant–Robbins menekankan bahwa konsep integral didirikan dari limit jumlah; tidak cukup menganggap terlebih dahulu bahwa luas di bawah setiap kurva pasti ada, lalu memakai intuisi itu untuk membuktikan limit.
+
+Karenanya, kita membedakan tiga pernyataan:
+
+- Integral ada karena definisi dan teorema integrabilitas.
+- Perkiraan angka tertentu mendapat batas galat dari jaring/osilasi yang diketahui.
+- Model pengukuran tertentu benar-benar sesuai kenyataan merupakan soal asumsi, data dan pengujian, bukan hanya teorema kalkulus.
+
+Batas galat berikutnya untuk metode trapezoid atau Simpson memerlukan regularitas tambahan dan analisis tersendiri. Di sini kita hanya mengklaim batas Darboux–Riemann yang telah dibuktikan.
+
+**Rujukan:** R4, Bab 13 Lampiran hlm. 282–284 (kontrol jaring dan jumlah Riemann), soal 20 hlm. 275 (celah fungsi monoton); R3 Bab XIX hlm. 210–217 (pendekatan strip dan grid); R7, VIII Supplement **§2**, hlm. 464–465 (definisi integral berfondasi limit, kebutuhan komputasi numerik). Batas galat sensor dan model merupakan penerapan matematika yang disusun khusus untuk buku ini.
+
+
+#### Latihan rata-rata, ketaksamaan, luas dan estimasi
+
+
+##### A — Nilai rata-rata integral
+
+1. Tentukan nilai rata-rata $f(x)=3x^2$ pada $[0,2]$, serta satu titik saksi.
+2. Tentukan rata-rata $f(x)=2x-1$ pada $[-1,3]$.
+3. Fungsi bernilai 1 untuk $0\le x\lt 1/4$ dan 5 untuk $1/4\le x\le1$. Temukan rata-rata dan tanyakan apakah dicapai.
+4. Hitung nilai rata-rata berbobot $f(x)=x$ dengan $w(x)=x^2$ pada $[0,3]$.
+5. Tentukan saksi weighted MVT bila $f(x)=x^2$, $w(x)=2$ pada $[1,3]$.
+6. Jika $w\ge0$ integrabel dan $\int w=0$, apa yang dapat disimpulkan untuk setiap $f$ kontinu?
+7. Dengan $f(x)=x$ dan $w(x)=5-12x$ pada $[0,1]$, apakah rata-rata berbobot terletak dalam jangkauan $f$?
+8. Jika $f(t)=5+1/(1+t)$ pada $[0,\infty)$, tentukan limit rata-rata saat panjang selang menuju tak hingga tanpa antiturunan.
+
+##### B — Cauchy–Schwarz dan RMS
+
+9. Buktikan Cauchy–Schwarz dengan kasus $C=\int g^2=0$ tidak dapat memakai pembagian oleh $C$.
+10. Hitung kedua ruas Cauchy–Schwarz untuk $f(x)=x$, $g(x)=x^2$ di $[0,1]$.
+11. Hitung kedua ruas bila $f=2g$, $g(x)=x$ di $[0,3]$.
+12. Beri contoh kesamaan Cauchy–Schwarz jika $C\gt 0$ tetapi tidak ada skalar yang membuat $f=\lambda g$ di setiap titik.
+13. Apakah faktor panjang interval bisa dihapus pada batas $(\int_a^b f)^2\le(b-a)\int_a^b f^2$?
+14. Hitung RMS $f(x)=2x$ pada $[0,3]$ serta nilai rata-ratanya.
+15. Hitung RMS fungsi konstan −4 pada $[2,7]$ dan bandingkan dengan mean.
+16. Untuk $f(x)=x$ pada $[0,6]$, hitung rata-rata kuadrat penyimpangan dari mean.
+
+##### C — Area bertanda dan kurva
+
+17. Tentukan integral bertanda dan luas geometris $f(x)=x-2$ pada $[0,5]$.
+18. Tentukan luas daerah antara $f(x)=9-x^2$ dan $g(x)=0$.
+19. Tentukan luas antara $f=x^2$, $g=3x$ pada $[0,4]$.
+20. Cari luas segmen parabola $y=2x^2$ yang dibatasi tali busur antara absis 1 dan 4.
+21. Tentukan luas elips $x^2/25+y^2/9=1$ melalui skala.
+22. Dengan area invers untuk $f(x)=x^3$ pada $[0,2]$, hitung $\int_0^8\sqrt[3]{y}\,dy$.
+23. Gunakan Young untuk $f(x)=x^2$ pada $[0,\infty)$, $p=1,q=4$.
+
+##### D — Galat dan jaring
+
+24. Untuk $f=x^2$ pada $[0,3]$ dengan partisi seragam $n=6$, beri celah Darboux.
+25. Untuk fungsi meningkat $f$ dengan $f(4)-f(0)=20$, berapa mesh cukup agar celah kurang dari 0.05?
+26. Jika fungsi Lipschitz konstanta 7 pada $[1,6]$, tentukan mesh yang cukup agar galat jumlah Riemann sembarang kurang dari 0.01.
+27. Jika jumlah bawah 4.72 dan atas 4.80, pilih estimasi tengah dan jaminan galat.
+28. Untuk partisi yang mesh-nya tetap 0.8, apakah mengubah jumlah subinterval dari 5 ke 100 menjamin galat integral cepat menuju nol?
+29. Sampel kecepatan selama 20 s memiliki galat maksimal 0.03 m/s; galat diskretisasi integral 0.2 m. Beri batas galat perpindahan.
+30. Model debit berjarak paling besar 0.015 liter/s dari debit nyata selama 80 s, serta pendekatan integral model memiliki galat 0.4 liter. Beri batas total.
+31. Jelaskan mengapa menghitung $\int_{-1}^1 dx/x$ sebagai nol karena fungsi ganjil tidak sah dalam integral Riemann biasa.
+
+#### Kunci latihan
+
+1. Integral 8, rata-rata 4. Saksi $c=2/\sqrt3$ di selang.
+
+2. Integral $\int_{-1}^3 2x-1=8-4=4$, panjang 4, rata-rata 1; saksi $c=1$.
+
+3. Rata-rata $1/4+15/4=4$. Tidak pernah dicapai, kontinuitas gagal karena ada lompatan.
+
+4. $W=\int_0^3 x^2=9$, pembilang $\int_0^3 x^3=81/4$, hasil $9/4$.
+
+5. $W=4$, pembilang $2(27-1)/3=52/3$, rata-rata $13/3$, sehingga $c=\sqrt{13/3}\in[1,3]$.
+
+6. Karena $f$ terbatas antara $m$ dan $M$, integral $fw$ diapit 0 dan 0. Maka $\int fw=0$, tetapi rata-rata berupa rasio tak terdefinisi.
+
+7. Integral bobot $5-6=-1$, pembilang $5/2-4=-3/2$. Rasio $3/2$ di luar $[0,1]$; bobot berubah tanda.
+
+8. Karena $f(t)\to5$, teorema rata-rata jangka panjang memastikan limit rata-rata 5.
+
+9. Kuadrat $\int(f-\lambda g)^2=A-2\lambda B\ge0$ untuk setiap real lambda. Jika $B\ne0$, pilihan lambda besar bertanda sama memberi kontradiksi. Jadi $B=0$; ketaksamaan berlaku tanpa pembagian.
+
+10. $A=1/3$, $C=1/5$, $B=1/4$. Maka $B^2=1/16$ dan $AC=1/15$.
+
+11. $C=9$, $A=36$, $B=18$. Keduanya 324; kesamaan sesuai proporsionalitas.
+
+12. Ambil $g=1$ di $[0,2]$ dan $f=1$ kecuali di 1, di mana $f=5$. $A=B=C=2$, kesamaan berlaku, tetapi tidak proporsional titik demi titik.
+
+13. Tidak, fungsi konstan 1 pada $[0,3]$ menghasilkan 9 di kiri, 3 pada integral kuadrat; faktor panjang 3 diperlukan.
+
+14. RMS $\sqrt{(1/3)\int_0^3 4x^2}=\sqrt{12}=2\sqrt3$. Mean $(1/3)\int_0^3 2x=3$.
+
+15. RMS 4, mean −4. $|\bar f|=\operatorname{RMS}(f)$, sesuai kesamaan untuk fungsi konstan.
+
+16. Mean 3, RMS kuadrat $(1/6)(216/3)=12$. Variasi kuadrat $12-9=3$.
+
+17. Integral $(25/2)-10=5/2$. Luas $\int_0^2(2-x)+\int_2^5(x-2)=2+9/2=13/2$.
+
+18. Perpotongan $\pm3$, fungsi nonnegatif di antaranya. Luas $2(27-27/3)=36$.
+
+19. Perpotongan 0,3. Luas $\int_0^3(3x-x^2)+\int_3^4(x^2-3x)=9/2+11/6=19/3$.
+
+20. Rumus segmen $k(b-a)^3/6=2\cdot27/6=9$.
+
+21. Setengah sumbu 5 dan 3; luas $15\pi$.
+
+22. $2\cdot8-\int_0^2 x^3=16-4=12$.
+
+23. $pq=4$. Ruas kanan $\int_0^1 x^2+\int_0^4\sqrt y=1/3+16/3=17/3\gt 4$, ketat karena $q=4\ne f(p)=1$.
+
+24. Lebar $1/2$, beda nilai ujung 9; celah $9/2$.
+
+25. $U-L\le20\|P\|$, sehingga cukup $\|P\|\lt 0.0025$.
+
+26. $U-L\le35\|P\|$. Cukup mesh kurang dari $1/3500$.
+
+27. Estimasi 4.76 dengan galat mutlak paling besar 0.04.
+
+28. Tidak, mesh yang tetap dapat menyisakan selang lebar berosilasi. Gunakan kendali mesh atau celah Darboux total.
+
+29. $20\cdot0.03+0.2=0.8$ m.
+
+30. Galat model $0.015\cdot80=1.2$ liter. Tambahkan galat integral 0.4, total paling besar 1.6 liter.
+
+31. Fungsi tidak terdefinisi di nol dan tidak terbatas dekat nol; hipotesis integrabilitas Riemann biasa gagal. Simetri nilai formal bukan bukti adanya integral.
+
+#### 9.1 C.5 — Evaluasi integratif Bab 9
+
+Kerjakan tanpa melihat kunci. Jangan memakai FTC atau antiturunan umum sebagai jalan pintas: gunakan hasil integral dasar yang telah dibuktikan dari partisi dan aturan Bab 9.
+
+1. Tentukan $U,L$ untuk $f(x)=x^2$ pada partisi $P=\{0,1,2,4\}$ dan interval jaminan integral.
+2. Beri contoh penyempurnaan partisi soal 1 dan cek bahwa celah menyusut.
+3. Jika f konstan 7 pada $[-1,3]$, cari nilai integral tanpa batas limit.
+4. Fungsi bernilai 1 pada rasional dan 2 pada irasional di $[0,3]$. Hitung integral bawah dan atas, tentukan integrabilitas.
+5. Buktikan fungsi monoton tidak menurun pada selang tertutup terbatas integrabel.
+6. Fungsi bernilai 4 pada satu titik dan nol di luar titik itu. Pada $[0,1]$, buktikan integral nol tanpa mengasumsikan kontinu.
+7. Diketahui $f,g$ integrabel dengan $|f|\le2$, $|g|\le6$. Jika celah masing-masing 0.01 dan 0.03 pada partisi sama, beri batas celah produk.
+8. Jika suatu fungsi kontinu di seluruh $[a,b]$, alasan teoretis apa menjamin Darboux integrabel?
+9. Tulis definisi batas jumlah Riemann yang mengendalikan setiap pilihan tanda.
+10. Mengapa fakta semua jumlah Riemann dari satu urutan partisi berujung kanan menuju 5 tidak membuktikan integral fungsi bernilai 5?
+11. Hitung $\int_0^4 x^3\,dx$ melalui hasil power sums dan nilai batas galat selang Darboux pada jaring seragam $n$.
+12. Hitung $\int_{-3}^2x^2\,dx$.
+13. Hitung $\int_1^8 x^{1/3}\,dx$ melalui partisi geometri.
+14. Hitung $\int_1^4 1/x\,dx$ dan beri alasan tidak boleh memakai $x^{p+1}/(p+1)$ secara formal.
+15. Hitung $\lim_{n\to\infty}\sum_{j=1}^n 1/(3n+j)$.
+16. Hitung rata-rata $f(x)=x^3$ pada $[0,4]$ dan satu titik saksi.
+17. Hitung rata-rata berbobot $f(x)=x^2,w(x)=x$ pada $[1,2]$.
+18. Buktikan weighted MVT jika $w\le0$, dan tangani $\int w=0$.
+19. Buktikan Cauchy–Schwarz dengan jumlah Riemann berbobot $\sqrt{\Delta_i}$.
+20. Untuk $f(x)=3x$ pada $[0,2]$, hitung RMS serta mean.
+21. Hitung luas geometris dan integral bertanda $f(x)=x-3$ pada $[0,4]$.
+22. Hitung luas daerah yang dibatasi parabola $y=x^2$ dan garis $y=4$.
+23. Jika $f(x)=x^2$ pada $[0,5]$, gunakan rumus area invers untuk menghitung $\int_0^{25}\sqrt y\,dy$.
+24. Beri estimasi titik tengah batas jika $L=15.4$ dan $U=15.7$, serta jaminan galat.
+25. Jika $f$ monoton dengan perubahan nilai 12 pada selang panjang 3, tentukan banyak bagian seragam yang cukup agar celah Darboux kurang dari 0.03.
+26. Jika $f$ Lipschitz konstanta 2 pada selang panjang 10, beri mesh yang cukup untuk galat Riemann kurang dari 0.001.
+27. Kecepatan bertanda suatu benda −2 m/s selama 3 s, lalu 5 m/s selama 2 s. Hitung perpindahan dan jarak.
+28. Sampel laju aliran selama 60 s berketelitian absolut 0.01 liter/s, celah Darboux model 0.05 liter, dan model diketahui meleset maksimal 0.002 liter/s dari debit sebenarnya sepanjang waktu. Beri batas total (gunakan ketiga batas secara konservatif).
+29. Bisakah fungsi tak terbatas dekat titik interior dianggap integrabel Riemann biasa hanya karena jumlah bertanda tertentu terlihat konvergen?
+30. Buktikan jika $f,g$ integrabel, $f\le g$, dan $g-f$ kontinu pada suatu titik interior dengan nilai positif, maka $\int f\lt \int g$.
+
+#### Pembahasan evaluasi integratif
+
+1. Panjang 1,1,2. $L=0+1+4\cdot2=9$, $U=1+4+16\cdot2=37$. Integral berada di $[9,37]$.
+
+2. Tambah titik 3. $L=0+1+4+9=14$, $U=1+4+9+16=30$; celah 16 dari sebelumnya 28.
+
+3. Setiap jumlah bawah dan atas sama $7\cdot4=28$.
+
+4. Semua selang nontrivial memuat keduanya, sehingga jumlah bawah 3 dan atas 6 untuk semua partisi. Integral bawah dan atas berbeda; tidak integrabel.
+
+5. Ia terbatas oleh nilai ujung. Partisi seragam mesh $(b-a)/n$ memiliki celah $(b-a)[f(b)-f(a)]/n\to0$, sehingga kriteria Darboux berlaku.
+
+6. Jumlah bawah nol. Dengan mengurung titik khusus dalam subinterval (atau dua subinterval) berjumlah panjang kurang dari $\varepsilon/4$, jumlah atas kurang dari epsilon. Maka integral nol.
+
+7. $2(0.03)+6(0.01)=0.12$.
+
+8. Kontinuitas seragam pada selang kompak: untuk setiap epsilon, pilih mesh kecil sehingga osilasi setiap subinterval tidak lebih dari $\varepsilon/[2(b-a)]$, maka celah Darboux kurang dari epsilon.
+
+9. Ada bilangan $I$ sehingga $\forall\varepsilon\gt 0\exists\delta\gt 0$ dan untuk setiap partisi bertanda dengan mesh kurang dari delta berlaku $|\sum_i f(\xi_i)\Delta_i-I|\lt \varepsilon$.
+
+10. Definisi mensyaratkan semua partisi/tanda yang cukup halus. Fungsi indikator rasional pada interval berujung rasional dapat memberi jumlah ujung kanan 1 pada seluruh partisi seragam, sementara tanda irasional memberi nol.
+
+11. Nilai $4^4/4=64$; celah $4^4/n=256/n$.
+
+12. Dari paritas dan aditivitas, $(27+8)/3=35/3$.
+
+13. Rumus pangkat rasional: $[8^{4/3}-1]/(4/3)=(16-1)(3/4)=45/4$.
+
+14. Nilainya $\ln4$ dari partisi geometri untuk $p=-1$; pembagi $p+1=0$ sehingga formula pangkat tak berlaku.
+
+15. Jumlah Riemann dari $1/(3+x)$ pada $[0,1]$, limit $\ln(4/3)$.
+
+16. Integral $64$, panjang 4, rata-rata 16, terjadi di $c=\sqrt[3]{16}$.
+
+17. $W=(4-1)/2=3/2$; pembilang $(16-1)/4=15/4$; hasil $5/2$, saksi $c=\sqrt{5/2}$.
+
+18. Terapkan kasus nonnegatif pada $-w$, kemudian ubah tanda kedua ruas kesamaan. Jika bobot total nol, urutan integral memberi pembilang nol dan setiap $c$ memenuhi kesamaan; rasio tidak terdefinisi.
+
+19. Pilih $u_i=f(\xi_i)\sqrt{\Delta_i},v_i=g(\xi_i)\sqrt{\Delta_i}$. Cauchy–Schwarz hingga memberi batas untuk jumlah produk. Ketiga jumlah Riemann konvergen ketika mesh menuju nol karena produk/kuadrat integrabel; ambil limit.
+
+20. RMS $\sqrt{(1/2)\int_0^2 9x^2}=\sqrt{12}=2\sqrt3$; mean $(1/2)\int_0^2 3x=3$.
+
+21. Integral $8-12=-4$; luas $\int_0^3(3-x)+\int_3^4(x-3)=9/2+1/2=5$.
+
+22. Perpotongan $x=\pm2$, tinggi $4-x^2$. Luas $2(8-8/3)=32/3$.
+
+23. $5\cdot25-\int_0^5x^2=125-125/3=250/3$.
+
+24. Estimasi 15.55, galat paling besar 0.15.
+
+25. Celah $36/n$, sehingga $n\gt 1200$; ambil 1201.
+
+26. Batas celah $20\|P\|$, ambil $\|P\|\lt 1/20000$.
+
+27. Perpindahan $-2\cdot3+5\cdot2=4$ m; jarak $2\cdot3+5\cdot2=16$ m.
+
+28. Galat sampel $0.01\cdot60=0.6$, diskretisasi 0.05, model $0.002\cdot60=0.12$. Jumlah batas 0.77 liter.
+
+29. Tidak. Keterbatasan fungsi pada selang adalah syarat definisi Darboux/Riemann biasa yang dipakai. Integral tak wajar perlu limit terpisah dan tidak boleh disamakan dengan pilihan sampel tertentu.
+
+30. Selisih nonnegatif integrabel melalui linearitas. Kontinuitas di titik positif memberi subinterval panjang positif dengan batas bawah positif, sehingga integral selisih positif. Linearitas memberi ketaksamaan ketat.
+
+
+#### Cek penguasaan
+
+Anda siap maju ketika dapat membangun dua jumlah Darboux untuk sebuah partisi, membuktikan integrabilitas dengan celah, membedakan ukuran jaring dari jumlah subinterval, menjelaskan ekuivalensi tagged Riemann–Darboux, menghitung integral dasar dari limit, memakai urutan/linearitas/aditivitas dengan syarat, membuktikan tanda dan nilai rata-rata, menghitung luas nyata (bukan hanya area bertanda), serta menentukan jaminan galat yang sesuai. Model fisik memerlukan unit dan asumsi yang diperiksa secara terpisah dari komputasi integral.
+
+#### Catatan sumber
+
+- R4, Michael Spivak, *Calculus*, edisi keempat, Bab 13 & Lampiran hlm. 253–284, khususnya soal 8, 13, 17, 20–23, 31–40 hlm. 273–281 dan Lampiran hlm. 282–284. Contoh area invers, Young, rata-rata, Cauchy–Schwarz dan batas mesh dibuktikan ulang secara orisinal.
+- R3, Silvanus P. Thompson, *Calculus Made Easy*, revisi Martin Gardner, Bab XVII–XIX hlm. 191–226: konsep penjumlahan elemen, area, ordinat rata-rata dan RMS; hubungan antiturunan/FTC terpisah pada Bab 10, area polar dan volume pada Kalkulus II.
+- R7, Richard Courant dan Herbert Robbins, revisi Ian Stewart, *What Is Mathematics?*, edisi kedua, VIII §1 hlm. 399–413 dan VIII Supplement §2 hlm. 464–465: fondasi analitis integral, area bertanda dan estimasi sebagai limit. Nomor halaman adalah halaman cetak.
+
+### Bab 10.1 A — Akumulasi dan dua teorema fundamental kalkulus
+
+#### 10.1 A.1 Integral yang sudah didefinisikan dan pertanyaan baru
+
+Di CI09 kita mendefinisikan integral Riemann melalui jumlah bawah dan atas Darboux. Untuk fungsi terbatas f pada interval tertutup [a,b], partisi
+
+```math
+P=\{a=t_0\lt t_1\lt \cdots\lt t_n=b\}
+```
+
+memiliki selang-selang dengan panjang $\Delta t_i=t_i-t_{i-1}$. Misal $m_i$ infimum dan $M_i$ supremum nilai f pada selang ke-i. Jumlah bawah dan atas adalah
+
+```math
+L(f,P)=\sum_i m_i\Delta t_i,\qquad
+U(f,P)=\sum_i M_i\Delta t_i.
+```
+
+Integral ada ketika supremum seluruh jumlah bawah sama dengan infimum seluruh jumlah atas. Nilai bersama itu disebut integral tentu. Kata *integral* berakar pada Latin *integer* (utuh). Dalam matematika modern istilah tersebut mempunyai definisi tepat yang sudah dibangun.
+
+Sekarang ada dua arah pertanyaan:
+
+- Jika kita membentuk fungsi baru dari integral dengan batas atas bergerak, dapatkah kita menghitung turunannya?
+- Jika kita sudah mengetahui fungsi yang turunannya sama dengan integran, dapatkah kita menghitung integral tanpa mengulang partisi?
+
+Kedua jawabannya adalah inti teorema fundamental kalkulus, sering disebut FTC (*Fundamental Theorem of Calculus*). Mereka tidak merupakan definisi integral. Mereka membuktikan hubungan integral yang sudah didefinisikan dengan turunan.
+
+#### 10.1 A.2 Fungsi akumulasi dan batas Lipschitz
+
+Misalkan f terintegralkan Riemann pada [a,b]. Karena fungsi Riemann terintegralkan juga terintegralkan pada setiap subinterval tertutupnya, kita dapat mendefinisikan fungsi akumulasi
+
+```math
+F(x)=\int_a^x f(t)\,dt,\qquad a\le x\le b.
+```
+
+Huruf t adalah variabel integrasi (variabel dummy). Ia tidak muncul sebagai argumen F. Huruf x merupakan batas atas dan argumen F. Kita dapat mengganti t dengan u tanpa mengubah nilai integral, selama setiap kemunculannya dalam integran juga diganti.
+
+Istilah *akumulasi* berasal dari Latin *accumulare*, menumpuk bersama. Ia menyatakan jumlah bertanda dari kontribusi f. Jika f negatif pada sebagian selang, akumulasi dapat berkurang. Tidak selalu sama dengan luas geometris tak bertanda.
+
+Sifat aditivitas dan orientasi integral memberi, untuk semua x,y di [a,b],
+
+```math
+F(y)-F(x)=\int_x^y f(t)\,dt.
+```
+
+Jika $|f(t)|\le M$ di seluruh interval, dengan M≥0 konstan, ketaksamaan integral yang telah dibuktikan memberikan
+
+```math
+|F(y)-F(x)|
+\le M|y-x|.
+```
+
+Untuk $x\le y$, ini langsung dari $-M\le f\le M$ dan perbandingan integral. Jika $y\lt x$, tukar ujung lalu ambil nilai mutlak, sehingga ketaksamaan tetap sama.
+
+Ini adalah ketaksamaan Lipschitz (dinamai Rudolf Lipschitz). Artinya perubahan keluaran dibatasi oleh konstanta dikalikan perubahan masukan. Akibatnya F kontinu, bahkan kontinu seragam: jika M&gt;0, pilih radius $\delta=\varepsilon/(M+1)$, lalu $M|y-x|\lt \varepsilon$ bila $|y-x|\lt \delta$; kasus M=0 langsung.
+
+Perhatikan pentingnya hasil ini: f sendiri tidak harus kontinu. Integral menghaluskan sebagian perilaku lokal, tetapi tidak menjamin F memiliki turunan di semua titik.
+
+Contoh: $f(t)=2$ jika $t\lt 1$, dan $f(t)=-1$ jika $t\ge1$, pada [0,3]. Fungsi f terintegralkan (hanya satu diskontinuitas). Menggunakan integral konstan pada tiap ruas,
+
+```math
+F(x)=
+\begin{cases}
+2x,&0\le x\le1,\\
+3-x,&1\le x\le3.
+\end{cases}
+```
+
+Walaupun f melompat di 1, F tetap kontinu di sana; nilai kedua ruas sama dengan 2. Tetapi gradien F dari kiri adalah 2 dan kanan −1. Jadi pernyataan “F selalu dapat diturunkan” salah.
+
+##### Mengganti titik awal dan orientasi
+
+Jika c berada pada suatu interval tempat f terintegralkan pada setiap subinterval tertutup, definisikan $F_c(x)=\int_c^x f$. Untuk $x\lt c$, konvensinya $-\int_x^c f$. Dari aditivitas berorientasi,
+
+```math
+F_c(x)=F_a(x)-F_a(c).
+```
+
+Mengubah titik awal hanya menambah konstanta pada fungsi akumulasi. Misalnya jika f=3, $F_c(x)=3(x-c)$, termasuk bila $x\lt c$. Mengganti batas atas lebih kecil dari batas bawah bukan alasan membuang tanda negatif.
+
+#### 10.1 A.3 FTC I: turunan fungsi akumulasi pada titik kontinuitas
+
+**Teorema fundamental kalkulus pertama.** Andaikan f terintegralkan Riemann pada [a,b]. Definisikan $F(x)=\int_a^x f(t)\,dt$. Jika f kontinu di titik c dalam interval, maka turunan F di c ada (dua sisi bila c interior; sisi yang tersedia pada endpoint), dan
+
+```math
+F'(c)=f(c).
+```
+
+Hanya kontinuitas integran di titik c yang diperlukan untuk hasil lokal, tetapi integrabilitas pada interval tempat F didefinisikan tetap diperlukan.
+
+##### Bukti dengan apit, kedua arah
+
+Untuk h≠0 dengan c+h masih dalam [a,b], kuosien perubahan F adalah
+
+```math
+\frac{F(c+h)-F(c)}h=\frac1h\int_c^{c+h} f(t)\,dt.
+```
+
+Ketika h&gt;0, misalkan $m_h,M_h$ infimum dan supremum f pada [c,c+h]. Maka integrasi perbandingan memberi $m_hh\le\int_c^{c+h}f\le M_hh$. Bagi dengan h positif:
+
+```math
+m_h\le\frac{F(c+h)-F(c)}h\le M_h.
+```
+
+Ketika $h\lt 0$, ambil infimum dan supremum pada [c+h,c] yang panjangnya −h&gt;0. Kita punya
+
+```math
+m_h(-h)\le\int_{c+h}^c f(t)\,dt\le M_h(-h).
+```
+
+Karena $\int_c^{c+h}f=-\int_{c+h}^c f$, kuosien dengan penyebut h sama dengan integral di atas dibagi −h positif. Akibatnya ketaksamaan apit yang sama berlaku, tanpa keliru membalik tanda.
+
+Kini gunakan kontinuitas f di c. Untuk setiap $\varepsilon\gt 0$, terdapat $\delta\gt 0$ sehingga $|t-c|\lt \delta$ pada domain mengakibatkan $|f(t)-f(c)|\lt \varepsilon/2$. Jika $|h|\lt \delta$, semua t antara c dan c+h memenuhi syarat. Infimum serta supremum nilainya berada di antara $f(c)-\varepsilon/2$ dan $f(c)+\varepsilon/2$ (ketaksamaan lemah cukup karena infimum/supremum mungkin tidak tercapai). Jadi
+
+```math
+\left|\frac{F(c+h)-F(c)}h-f(c)\right|\le\frac{\varepsilon}{2}\lt \varepsilon.
+```
+
+Ini tepat definisi turunan F di c. Pada endpoint c=a gunakan hanya h&gt;0, dan $c=b$ hanya $h\lt 0$; bukti yang sama memberi turunan satu sisi dengan asumsi kontinuitas relatif domain.
+
+Interpretasi: kuosien perubahan akumulasi adalah rata-rata integran pada interval kecil yang memuat c sebagai salah satu ujung. Jika integran kontinu di c, rata-rata nilai pada interval yang mengecil harus mendekati nilai di c. Gagasan geometris ini bukan pengganti bukti; ketaksamaan apit menjadikannya sah.
+
+##### Batas bawah yang bergerak
+
+Untuk $G(x)=\int_x^b f(t)\,dt$, tulis
+
+```math
+G(x)=\int_a^b f-\int_a^x f.
+```
+
+Jika f kontinu di c, turunan $G'(c)=-f(c)$. Tanda minus berasal dari berkurangnya interval integrasi ketika batas bawah meningkat, bukan dari rumus yang berbeda untuk f.
+
+Contoh: $G(x)=\int_x^5(3+t^2)\,dt$ pada [0,5]. Karena integran kontinu, $G'(x)=-(3+x^2)$ pada interior, dan turunan endpoint yang sesuai.
+
+#### 10.1 A.4 Kontinuitas cukup, tetapi tidak perlu
+
+FTC I adalah implikasi satu arah. Jika f kontinu di c maka $F'(c)=f(c)$; kebalikannya tidak dapat disimpulkan.
+
+**Lonjakan tangga:** contoh pada A.2 menunjukkan F tidak terdiferensialkan di titik loncatan, apa pun nilai f tepat di loncatan. Untuk f yang memiliki limit kiri $L_-$ dan limit kanan $L_+$, masing-masing turunan satu sisi F di c adalah nilai limit tersebut. Untuk membuktikannya, gunakan fakta bahwa mengubah nilai integran pada satu titik tidak mengubah integral, kemudian apit nilai pada ruas berlubang. Bila $L_-\ne L_+$, turunan dua sisi gagal.
+
+**Perubahan satu titik:** misalnya $f(t)=0$ kecuali $f(2)=6$ pada [0,4]. Integral setiap subinterval nol, karena partisi dapat membatasi panjang ruas yang memuat titik tunggal sesuka hati. Maka F identik nol, $F'(2)=0$ walaupun f(2)=6. Ini memperlihatkan integral tidak selalu menyimpan nilai integran pada titik tunggal.
+
+**Fungsi Thomae:** $T(t)=1/q$ ketika t=p/q dalam bentuk sederhana, dan nol pada irasional. Pada setiap interval tertutup terbatas ia Riemann terintegralkan dengan integral nol: untuk toleransi tertentu, hanya berhingga rasional penyebut rendah yang harus ditempatkan dalam total panjang ruas kecil; seluruh nilai lain berada di bawah toleransi, dan irasional menjamin jumlah bawah nol. Jadi fungsi akumulasi konstan nol. Turunannya sama dengan T di semua irasional tetapi berbeda pada rasional.
+
+**Diskontinu tetapi FTC tetap cocok:** pada interval [-1,1], definisikan $f(t)=1$ jika $t=1/n$ untuk n≥1, dan nol di tempat lain. Fungsi f terintegralkan dengan integral nol: titik-titik dengan indeks besar berada dalam interval kecil di sekitar 0; titik sisanya berhingga dan dapat ditutup oleh ruas-ruas pendek. Jadi $F(x)=\int_0^x f=0$ pada semua x, dan $F'(0)=0=f(0)$ meskipun f diskontinu di 0 (sepanjang 1/n nilainya 1). Di tiap titik 1/n, $F'=0\ne f$.
+
+**Osilasi dekat nol:** definisikan $g(t)=\cos(1/t)$ untuk t≠0 dan $g(0)=0$. Karena terbatas dan kontinu di luar 0, g Riemann terintegralkan pada interval tertutup yang memuat 0. Kita nanti mendapatkan contoh akumulasi yang terdiferensialkan di 0 walaupun g tidak memiliki limit di 0. Bukti akan menggunakan FTC II yang segera dibangun.
+
+##### Hati-hati dengan derajat regularitas
+
+Jika f terdiferensialkan di c, ia kontinu di c, maka FTC I memberi $F'(c)=f(c)$. Tidak berarti F' otomatis merupakan fungsi terdefinisi pada lingkungan penuh di sekitar c. Misal $f(t)=t^2 s(t)$ dengan s(t) fungsi tangga bernilai 0 atau 1 secara berselang-seling pada interval $(1/(n+1),1/n)$, dan f(t)=0 untuk t≤0. Tetapkan nilai pada titik loncatan dengan salah satu sisi. Fungsi ini terintegralkan pada [-1,1] (kontinu kecuali loncatan yang dapat mengakumulasi nol; pecah ekor kecil dan bagian dengan berhingga loncatan). Di 0, $|f(t)/t|\le |t|$, sehingga f'(0)=0. Namun di setiap loncatan 1/n, n≥2, limit kiri dan kanan f berbeda; akumulasinya tidak terdiferensialkan di sana. Tidak boleh menebak F' terdefinisi di semua titik dekat 0.
+
+Jika F' memang ada di seluruh sekitar c, dan f kontinu di c, maka F' kontinu di c. Buktinya: pilih toleransi, ambil lingkungan tempat semua nilai f dekat f(c). Untuk setiap titik y pada lingkungan lebih kecil dengan F'(y) ada, kuosien akumulasi lokal di y diapit oleh nilai f dalam lingkungan besar itu. Limit F'(y) juga terapit dalam toleransi, sehingga F'(y)→f(c)=F'(c). Jika f kontinu pada seluruh interval, tentu $F'=f$ sekaligus F' kontinu.
+
+#### 10.1 A.5 Pembuktian alternatif integrabilitas fungsi kontinu
+
+Kita sudah membuktikan dari kontinuitas seragam bahwa fungsi kontinu pada interval kompak terintegralkan Riemann. Spivak menampilkan pembuktian alternatif yang mengungkap hubungan mendalam FTC dengan jumlah atas/bawah, tanpa mengasumsikan hasil integrabilitas kontinu pada awalnya.
+
+Ambil sembarang fungsi terbatas f pada [a,b]. Definisikan untuk subinterval [u,v] dengan u≤v:
+
+```math
+\underline I_u^v=\sup_P L(f,P),\qquad
+\overline I_u^v=\inf_P U(f,P).
+```
+
+Karena f terbatas, jumlah bawah dan atas terbatas, himpunan partisi tidak kosong, dan semua jumlah bawah ≤ semua jumlah atas (gunakan refinement bersama), sehingga dua bilangan ini ada dan $\underline I\le\overline I$. Kita belum menamainya satu integral tentu. Integrabilitas setara dengan kesamaan keduanya.
+
+**Aditivitas satu per satu.** Jika $u\lt w\lt v$, setiap partisi dapat diperhalus dengan memasukkan w tanpa menurunkan jumlah bawah dan tanpa menaikkan jumlah atas. Maka supremum jumlah bawah sama dengan supremum pada partisi yang memuat w, yang dapat dipecah menjadi dua partisi bebas. Supremum jumlah dari dua himpunan terbatas real ialah jumlah kedua supremumnya: pilih pendekatan terhadap masing-masing supremum hingga setengah toleransi. Jadi $\underline I_u^v=\underline I_u^w+\underline I_w^v$. Dengan infimum dan pembuktian serupa, berlaku untuk $\overline I$.
+
+Jika m≤f(t)≤M pada [u,v], dari setiap jumlah partisi kita memperoleh
+
+```math
+m(v-u)\le\underline I_u^v\le\overline I_u^v\le M(v-u).
+```
+
+Definisikan $L(x)=\underline I_a^x$ dan $U(x)=\overline I_a^x$ pada [a,b]. Aditivitas dan batas magnitudo f membuktikan kedua fungsi Lipschitz dengan konstanta M bila $|f|\le M$. Jadi keduanya kontinu pada [a,b], tanpa mengasumsikan integrabilitas.
+
+Jika f kontinu di x interior, pakai bukti apit seperti FTC I secara terpisah bagi masing-masing L dan U. Untuk h&gt;0, kuosien $[L(x+h)-L(x)]/h=\underline I_x^{x+h}/h$, yang diapit $m_h,M_h$. U sama. Untuk $h\lt 0$, aditivitas memberi selisih negatif dari integral bawah/atas pada ruas yang dibalik; membagi dengan h mengembalikan kuosien atas panjang positif. Apit tetap berlaku. Maka
+
+```math
+L'(x)=f(x)=U'(x).
+```
+
+Sekarang jika f kontinu **pada seluruh [a,b]**, teorema turunan nol memberi $U-L$ konstan di interior. Kontinuitas kedua fungsi di endpoint memperluas konstanta itu ke seluruh interval. Karena $U(a)=L(a)=0$, konstanta nol. Maka $U(b)=L(b)$ dan f memang terintegralkan Riemann. Lebih jauh, kesamaan berlaku pada semua x.
+
+Yang menarik: bukti ini meniru mekanisme FTC pada integral bawah/atas sebelum menyamakannya. Tidak ada penalaran melingkar, karena aditivitas masing-masing dibuktikan dari partisi, bukan dari integrabilitas yang akan dibuktikan.
+
+#### 10.1 A.6 FTC II: evaluasi integral dengan antiturunan
+
+**Antiturunan** (*antiderivative*, juga *primitive*) suatu fungsi f pada suatu interval adalah fungsi G yang terdiferensialkan di interior dengan $G'=f$ di sana. Istilah *anti-* berarti berlawanan atau pembalik, dan *primitive* berakar pada Latin *primus*, pertama. Ini adalah pembalikan diferensiasi dalam arti mencari fungsi yang menghasilkan turunan tertentu, bukan fungsi invers terhadap nilai. Kondisi endpoint akan dinyatakan ketika diperlukan.
+
+Jika f kontinu pada [a,b], FTC I memberikan antiturunan $F(x)=\int_a^x f$. Misalkan G antiturunan lain yang kontinu pada [a,b]. Maka $(G-F)'=f-f=0$ pada (a,b). Teorema turunan nol memberi $G-F$ konstan; kontinuitas memungkinkan evaluasi pada a. Karena F(a)=0, $F(x)=G(x)-G(a)$. Ambil x=b:
+
+```math
+\int_a^b f(t)\,dt=G(b)-G(a).
+```
+
+Bukti ini berguna, tetapi Spivak menamai FTC II untuk hasil yang lebih kuat: f tidak harus kontinu, selama ia terintegralkan Riemann dan memang merupakan turunan G pada interior.
+
+##### Teorema kuat dan pembuktian melalui MVT
+
+**FTC II.** Misalkan f Riemann terintegralkan pada [a,b], G kontinu pada [a,b], terdiferensialkan pada (a,b), dan $G'(x)=f(x)$ untuk setiap x interior. Maka
+
+```math
+\boxed{\int_a^b f(t)\,dt=G(b)-G(a).}
+```
+
+Nilai f pada endpoint boleh arbitrer asalkan fungsi tetap Riemann terintegralkan; teorema tidak membutuhkan G' dua sisi di sana.
+
+Bukti: pilih partisi sembarang P={t_0,…,t_n} seperti A.1. Pada tiap subinterval, hipotesis teorema nilai rata-rata terpenuhi untuk G. Maka ada $\xi_i\in(t_{i-1},t_i)$ sehingga
+
+```math
+G(t_i)-G(t_{i-1})=G'(\xi_i)(t_i-t_{i-1})
+=f(\xi_i)\Delta t_i.
+```
+
+Karena $m_i\le f(\xi_i)\le M_i$ dan $\Delta t_i\gt 0$,
+
+```math
+m_i\Delta t_i\le G(t_i)-G(t_{i-1})\le M_i\Delta t_i.
+```
+
+Jumlahkan. Di ruas tengah, nilai di semua titik interior partisi saling hapus; ini penjumlahan *telescoping* (teleskopis).
+
+```math
+L(f,P)\le G(b)-G(a)\le U(f,P).
+```
+
+Karena berlaku pada **setiap** partisi, ambil supremum ruas bawah dan infimum ruas atas. Integrabilitas f membuat keduanya sama. Maka nilai di tengah tepat integral f.
+
+Bukti ini tidak memperlakukan diskontinuitas seperti kontinuitas; MVT diterapkan pada G, yang terdiferensialkan, bukan pada f. Hipotesis f Riemann terintegralkan tetap penting. Fungsi turunan G bisa tidak terbatas sehingga tidak memiliki integral Riemann biasa pada interval kompak. Jangan menyimpulkan FTC II selalu dapat dipakai dari adanya sebuah antiturunan saja.
+
+##### Contoh turunan yang diskontinu tetapi terintegralkan
+
+Definisikan $H(x)=x^2\sin(1/x)$ untuk x≠0 dan H(0)=0. Kita telah membuktikan $H'(0)=0$, sedangkan pada x≠0 aturan hasil kali/rantai memberi $H'(x)=2x\sin(1/x)-\cos(1/x)$. Turunannya diskontinu di 0 tetapi terbatas pada [-1,1] dan kontinu di luar 0, maka Riemann terintegralkan. FTC II sah:
+
+```math
+\int_0^x H'(t)\,dt=H(x)-H(0)=H(x).
+```
+
+Ini juga menyelesaikan pertanyaan osilasi pada A.4. Untuk g(t)=cos(1/t) pada t≠0 dan g(0)=0, kita punya $g=2t\sin(1/t)-H'$ (beri nilai nol pada suku pertama saat t=0). Integrasikan:
+
+```math
+\int_0^h g(t)\,dt
+=\int_0^h 2t\sin(1/t)\,dt-h^2\sin(1/h).
+```
+
+Magnitudo integral pertama ≤$h^2$ (integrasi $2|t|$ pada selang antara 0 dan h dengan orientasi), dan suku kedua ≤$h^2$. Membagi dengan $|h|$ memperoleh batas $2|h|\to0$. Jadi fungsi akumulasi cos(1/t) mempunyai turunan nol di 0, yang sama dengan nilai g(0)=0 meskipun g diskontinu.
+
+Jika g(0) kita ubah menjadi 1, akumulasi dan turunannya tidak berubah. Pada contoh yang diubah, turunan akumulasi masih ada tetapi tidak sama dengan integran pada titik itu.
+
+#### 10.1 A.7 Batas pemakaian kedua teorema
+
+FTC I membuktikan bahwa setiap fungsi **kontinu** pada interval mempunyai antiturunan (fungsi akumulasi). Tetapi fungsi terintegralkan Riemann belum tentu mempunyai antiturunan yang memenuhi persamaan di setiap titik interior.
+
+Contoh fungsi tangga 0 di $x\lt 0$ dan 1 di $x\ge0$ pada [-1,1] terintegralkan. Andaikan G' sama dengan fungsi itu di seluruh (-1,1). Teorema Darboux untuk turunan mengharuskan G' mengambil setiap nilai antara 0 dan 1 di antara titik-titik tersebut. Integran hanya mengambil 0 atau 1; kontradiksi. Demikian pula loncatan satu titik yang hanya bernilai 1 di satu titik dan 0 lainnya tidak dapat menjadi fungsi turunan di seluruh interval.
+
+Lebih umum, jika G terdiferensialkan, G' boleh diskontinu tetapi tidak boleh memiliki loncatan yang melanggar sifat nilai antara Darboux. Fungsi akumulasi dari integran diskontinu dapat gagal terdiferensialkan, atau memiliki turunan yang berbeda dari integran di titik diskontinuitas.
+
+**Jangan menyamakan integral dengan aturan substitusi simbolik ke antiturunan.** Integral Riemann didefinisikan melalui partisi, FTC II adalah teorema evaluasi ketika memenuhi hipotesis. Misalnya
+
+```math
+\int_{-1}^1 \frac1{x^2}\,dx
+```
+
+bukan integral Riemann biasa karena integran tak terbatas dekat 0; antiturunan $-1/x$ pada dua komponen domain tidak membenarkan hasil $-1-1=-2$. Bahkan integran positif, sehingga tanda negatif seharusnya menjadi alarm. Integral tak wajar pada singularitas atau interval tak terbatas menjadi domain pembahasan berikutnya; jangan mengklaim ada integral tentu biasa pada contoh ini.
+
+##### Konsekuensi untuk kontinuitas dan periodisitas
+
+Jika f Riemann terintegralkan pada setiap interval kompak dan periodik dengan periode p&gt;0, maka integral satu periode tidak bergantung pada titik awal. Untuk $0\le s\lt p$,
+
+```math
+\int_s^{s+p}f
+=\int_s^pf+\int_p^{s+p}f
+=\int_s^pf+\int_0^sf
+=\int_0^pf.
+```
+
+Kesamaan kedua mengikuti translasi partisi dengan p, yang mempertahankan panjang selang dan nilai supremum/infimum karena periodisitas. Titik awal real lain ditulis kp+s dengan k bulat dan kembali ditranslasi.
+
+Jika F akumulasi f dari 0, maka $F(x+p)-F(x)=C=\int_0^p f$. Maka F periodik dengan periode p tepat ketika C=0. Jika C≠0, F(x+np)=F(x)+nC tidak terbatas sepanjang n, sehingga F tidak dapat periodik kontinu dengan periode lain pun (fungsi periodik kontinu terbatas pada satu periode kompak).
+
+Contoh: f(t)=2+cos t memiliki periode $2\pi$. Antiturunan akumulasinya $F(x)=2x+\sin x$, yang tidak periodik karena ada drift linear; f=cos t memiliki integral satu periode nol dan akumulasinya sin x periodik.
+
+Jika G terdiferensialkan dan G' periodik dengan periode p tanpa mengasumsikan G' terintegralkan, argumen turunan juga memberi $D(x)=G(x+p)-G(x)$ dengan $D'=0$, jadi D konstan. Bila G(p)=G(0), konstanta itu nol sehingga G sendiri periodik dengan periode p. Sebaliknya bila G periodik kontinu dengan periode lain, keterbatasan nilai memaksa konstanta drift nol dengan argumen n tadi.
+
+#### 10.1 A.8 Latihan bertingkat
+
+Tentukan hipotesis sebelum menggunakan teorema. Pada soal yang meminta turunan F, tidak perlu menemukan antiturunan eksplisit bila FTC I berlaku.
+1. Jika f(t)=4 pada [0,5], tentukan F(x)=∫₀ˣf(t)dt.
+2. Jika F(x)=∫₀ˣf dan |f|≤7 pada [0,4], berikan batas |F(3)−F(1,5)|.
+3. Dengan data sebelumnya, pilih δ yang menjamin $|F(y)-F(x)|\lt 0{,}1$.
+4. Jika F(x)=∫₂ˣ3dt, cari F(0) dan F(3).
+5. Misalkan $F(x)=\int_1^x f$ dan $G(x)=\int_4^x f$. Hubungan keduanya?
+6. Jika f(t)=t²−4 kontinu, cari F'(2) bagi $F(x)=\int_0^x f$.
+7. Cari turunan $G(x)=\int_x^3 (1+t^2)^{-1}dt$.
+8. Jika $F(x)=\int_0^x\sqrt t\,dt$ pada [0,5], cari turunan kanan di 0.
+9. Jika $F(x)=\int_0^x\cos t\,dt$ pada [0,π], cari turunan kiri di π.
+10. Jelaskan mengapa $h\lt 0$ pada kuosien F tidak menghasilkan kebalikan dari f(c).
+11. $f(t)=1$ untuk $t\lt 2$ dan 4 ketika $t\ge2$ pada [0,3]. Cari F(x)=∫₀ˣf, lalu F'(2).
+12. f(t)=0 kecuali f(1)=9 di [0,3]. Cari F'(1) untuk akumulasi dari 0, dan bandingkan dengan f(1).
+13. F akumulasi fungsi Thomae pada [0,1]. Di titik interior apa F'=T?
+14. f(t)=1 saat t=1/(n+1), n≥1, dan nol selainnya pada [0,1]. Apakah f kontinu di 0? Apakah turunan kanan F(0) sama f(0)?
+15. Buktikan setiap penetapan nilai baru f(a) pada satu titik tidak mengubah integral jika f Riemann terintegralkan.
+16. Jelaskan mengapa $f=1$ untuk $x\ge0$ dan 0 jika $x\lt 0$ pada [-1,1] tidak memiliki antiturunan pada (−1,1).
+17. Jika f terdiferensialkan di c, F=akumulasi f Riemann terintegralkan, apakah F'(c) ada?
+18. Jika f kontinu di c, apakah harus F' terbentuk di seluruh interval sekitar c?
+19. Jika f kontinu pada [a,b], apa hasil yang menghubungkan fungsi integral bawah L dan atas U?
+20. Untuk f dibatasi 2≤f≤5 pada [1,4], beri batas integral bawah dan atas walaupun integrabilitas belum diketahui.
+21. Evaluasi $\int_0^2 4x^3dx$.
+22. Evaluasi $\int_{-1}^2 (3x^2+2)dx$.
+23. Buktikan FTC II melalui satu partisi, lalu jelaskan mengapa perlu semua partisi.
+24. Jika G kontinu pada [a,b], G'=f di interior, dan f Riemann terintegralkan tetapi tidak kontinu di c, apakah evaluasi FTC II sah?
+25. Untuk $H(x)=x^2\sin(1/x)$ di x≠0, H(0)=0, hitung ∫₀¹H'(t)dt tanpa formula elementer tambahan.
+26. Apakah $\int_{-2}^2 x^{-2}dx$ Riemann biasa?
+27. Jika f periodik periode 3, dan ∫₀³ f=5, berapa ∫₄⁷ f?
+28. Jika F adalah akumulasi f periodik dengan integral satu periode C=2, apakah F periodik?
+29. Jika G' periodik p=2, G(0)=G(2)=7, buktikan G periodik.
+30. Jika f=3 dan F(x)=∫ₐˣf, berapa kemiringan dan pengaruh perubahan a?
+31. Jika f kontinu dan nonnegatif pada [0,2], apa yang dapat dikatakan tentang F(x)=∫₀ˣf?
+32. Untuk g(t)=cos(1/t) di t≠0 dan g(0)=0, jelaskan mengapa akumulasi dari 0 memiliki turunan nol di 0.
+
+#### 10.1 A.9 Solusi latihan
+
+1. F(x)=4x. Integral konstan adalah panjang selang dikali konstanta.
+2. $7|3-1{,}5|=10{,}5$ dari ketaksamaan Lipschitz.
+3. $\delta=0{,}1/8$ cukup karena $7\delta\lt 0{,}1$.
+4. F(0)=−6, F(3)=3 melalui orientasi.
+5. $G(x)=F(x)-F(4)$; beda konstanta.
+6. f(2)=0, tanpa menghitung F eksplisit.
+7. $-1/(1+x^2)$ pada domain interior.
+8. 0, karena integran kontinu relatif domain dan bernilai 0 di 0.
+9. cos π=−1.
+10. Integral c ke c+h negatif orientasi dan h negatif; kuosien sama dengan integral c+h ke c dibagi panjang −h&gt;0. Apit yang sama berlaku.
+11. F=x untuk x≤2, F=2+4(x−2)=4x−6 untuk x≥2. Turunan kiri 1 dan kanan 4; tidak ada di 2.
+12. Integral tiap selang nol karena satu titik; F'=0 termasuk di 1, berbeda dari f(1)=9.
+13. Hanya titik irasional, karena F identik nol dan hanya T pada irasional bernilai nol.
+14. Tidak kontinu di 0; sepanjang titik daftar nilainya 1. Integral nol, F'=0 relatif kanan sama f(0)=0.
+15. Selisih fungsi nol selain satu titik, terbatas, dan dapat ditempatkan pada interval dengan total panjang arbitrer kecil; integral selisih nol, linearitas memberi kesamaan.
+16. Andaikan G'=f di interior, sifat Darboux turunan mewajibkan nilai 1/2 antara titik sisi kiri/kanan; f tidak pernah mengambil 1/2.
+17. Ya: keterdiferensialan f menjamin kontinu di c, FTC I memberi F'(c)=f(c).
+18. Tidak. Bisa ada loncatan f menumpuk di c walau f kontinu di c, misalnya fungsi t² kali tangga berganti 0/1.
+19. Keduanya Lipschitz, di interior L'=U'=f melalui apit; U−L konstan, di a sama nol, maka U=L. Ini pembuktian alternatif integrabilitas.
+20. $6\le\underline I_1^4\le\overline I_1^4\le15$.
+21. Antiturunan x⁴; [x⁴]₀²=16.
+22. G=x³+2x; G(2)−G(−1)=12−(−3)=15.
+23. MVT memberi G(t_i)−G(t_{i−1})=f(ξ_i)Δt_i; diapit jumlah bawah/atas. Setelah teleskopik, L≤G(b)−G(a)≤U untuk tiap partisi; sup L=inf U mengunci nilai tepat.
+24. Ya. MVT pada G, bukan kontinuitas f, menjadi dasar. Diskontinuitas f tidak menghalangi jika integrabilitas dan syarat G terpenuhi.
+25. H' terbatas dan hanya diskontinu di 0, Riemann terintegralkan. FTC II memberi H(1)−H(0)=sin1.
+26. Tidak karena tidak terbatas dekat 0. Antiturunan −1/x tidak membenarkan evaluasi lintas 0.
+27. 5 (integral sepanjang periode sama oleh translasi dan pemisahan interval).
+28. Tidak, F(x+np)=F(x)+2n tidak terbatas, sedangkan fungsi periodik kontinu terbatas.
+29. D(x)=G(x+2)−G(x) terdiferensialkan dengan D'=0, konstan. D(0)=0, jadi G(x+2)=G(x).
+30. F=3(x−a), kemiringan 3; perubahan a menambah konstanta, tidak mengubah turunan.
+31. F tidak menurun dari perbandingan integral; turunan F'=f≥0. Bisa konstan pada selang f=0.
+32. Ambil H=t²sin(1/t), H(0)=0. FTC II memberi ∫₀ʰg=∫₀ʰ2t sin(1/t)−H(h). Batas magnitudo ≤2h²; kuosien menuju nol.
+
+#### 10.1 A.10 Evaluasi penguasaan
+
+1. Buktikan fungsi akumulasi f terbatas, Riemann terintegralkan, mempunyai sifat Lipschitz dan kontinu seragam.
+2. Buktikan FTC I di titik interior dengan kedua tanda h.
+3. Pada [0,4], $f(t)=-2$ bila $t\lt 1$, 3 bila $t\ge1$. Temukan akumulasi dan keterdiferensialannya di 1.
+4. F(x)=∫₀ˣf(t)dt dengan f(1)=8 dan f(t)=0 selain t=1. Apakah F'(1)=f(1)?
+5. Jelaskan mengapa fungsi kontinu pada kompak dapat dibuktikan terintegralkan lewat integral bawah dan atas tanpa circular reasoning.
+6. Buktikan FTC II versi f Riemann terintegralkan, G'=f interior, G kontinu sampai endpoint.
+7. Hitung $\int_{-2}^1 (2x+3)dx$.
+8. Jika f integrabel periodik dengan periode p, C=∫₀ᵖf=0, buktikan akumulasinya periodik.
+
+#### 10.1 A.11 Kunci evaluasi
+
+1. F(y)−F(x)=∫ₓʸf. Jika |f|≤M, perbandingan integral memberi magnitudo ≤M|y−x|, orientasi tidak mengubah magnitudo. Pilih δ=ε/(M+1) untuk semua x,y.
+2. Utamakan ruas antara c dan c+h, panjang |h|. Kuosien akumulasi sama dengan integral berorientasi dibagi h, yakni rata-rata pada ruas. Infimum m_h dan supremum M_h mengapitnya. Kontinuitas di c memastikan keduanya dalam ε/2 dari f(c) bagi h kecil; hasil limit f(c).
+3. F=−2x untuk x≤1; F=−2+3(x−1)=3x−5 untuk x≥1. Kontinu di 1 tetapi turunan kiri −2, kanan 3, gagal.
+4. Tidak. F identik nol karena perubahan satu titik tidak mengubah integral. F'(1)=0, f(1)=8.
+5. Aditivitas L/U berasal dari supremum/infimum dan refinement, tanpa asumsi integrabilitas. F bawah/atas Lipschitz; apit memberi keduanya berturunan f pada interior. Selisih konstan dan nol di a, kesamaan di b membuktikan integrabilitas.
+6. MVT tiap subinterval partisi memberi selisih G=f(ξ_i)Δ_i, apit m_i,M_i. Jumlah teleskopik memberi L≤G(b)−G(a)≤U untuk semua partisi; sup bawah=inf atas, hasil integral.
+7. G=x²+3x. G(1)=4, G(−2)=−2, integral 6.
+8. Integrasi sepanjang periode bebas titik awal melalui translasi dan pemisahan selang; F(x+p)−F(x)=C=0.
+
+Target pribadi minimal 7 dari 8, termasuk pembuktian teorema dan syarat domain. Evaluasi lintas CI10 disusun setelah semua unit ditutup.
+
+#### 10.1 A.12 Kredit dan batas sumber
+
+- R4 Michael Spivak, *Calculus* edisi keempat (2008), Ch14 pp.285–302, dibaca langsung, khususnya pp.285–290 (FTC I, endpoint, FTC II kuat melalui MVT), pp.295–296 (bukti alternatif integrabilitas kontinu dari integral bawah/atas), pp.297–300 (contoh integran tak kontinu, Thomae, fungsi periodik, implikasi diferensialitas dan osilasi). Latihan integral tak wajar pp.301–302 dan aplikasi integral lain tidak diklaim selesai di sini.
+- R3 Silvanus P. Thompson, revisi Martin Gardner, *Calculus Made Easy* (1998), Ch XVII–XIX pp.191–226, dibaca langsung; pemisahan akumulasi, antiturunan, dan evaluasi batas. Penjumlahan perubahan kecil ditafsirkan melalui partisi dan limit yang sah, bukan bilangan infinitesimal real.
+- R7 Richard Courant dan Herbert Robbins, revisi Ian Stewart, *What Is Mathematics?* edisi kedua (1996), VIII §5 pp.436–442, audit OCR halaman aktual oleh tim penulis: antiturunan dan FTC, pembatas persegi panjang di lingkungan lokal, integral tentu vs antiturunan. Narasi, bukti, contoh dan latihan disusun ulang secara orisinal.
+
+### Bab 10.1 B — Antiturunan, substitusi, dan batas integral berubah
+
+#### 10.1 B.1 Apa yang dimaksud keluarga antiturunan?
+
+Turunan menghilangkan konstanta penjumlahan: jika $G'(x)=f(x)$, maka untuk setiap konstanta C, $(G+C)'=f$. Sebaliknya, bila G dan H sama-sama antiturunan f pada **interval bersambung**, $(G-H)'=0$, sehingga teorema turunan nol memberi G−H konstanta.
+
+Bila satu antiturunan dikenal pada interval J, seluruh antiturunannya di J adalah satu keluarga
+
+```math
+G(x)+C,\qquad C\in\mathbb R.
+```
+
+Notasi yang lazim adalah
+
+```math
+\int f(x)\,dx=G(x)+C.
+```
+
+Ini disebut integral tak tentu. Tidak ada dua batas angka yang menentukan interval integrasi tertentu; notasi tersebut melambangkan keluarga fungsi yang turunannya sama dengan f pada domain yang ditetapkan. Tanda integral berasal dari huruf S panjang yang dipakai Leibniz untuk melambangkan penjumlahan. Notasi memiliki sejarah, tetapi definisi keluarga antiturunan berbeda dari definisi jumlah Darboux integral tentu.
+
+Misalnya $\int 6x\,dx=3x^2+C$ pada seluruh real. Ini tidak berarti $\int_1^3 6x\,dx$ dapat memilih sembarang C. FTC II memberi
+
+```math
+[3x^2]_1^3=3(9)-3(1)=24.
+```
+
+Tanda kurung siku berarti evaluasi bagian atas dikurangi bagian bawah. Jika kita memakai $3x^2+C$ sebagai antiturunan, kedua C saling hapus. Integral tentu adalah satu bilangan, tidak ditambah “+C”.
+
+##### Domain dengan beberapa komponen
+
+Untuk f(x)=1/x pada domain $\mathbb R\setminus\{0\}$, antiturunan $\ln|x|$ sudah dibuktikan di CI06. Namun seluruh antiturunan pada domain terpisah tersebut sebenarnya berbentuk
+
+```math
+F(x)=
+\begin{cases}
+\ln x+C_+,&x\gt 0,\\
+\ln(-x)+C_-,&x\lt 0.
+\end{cases}
+```
+
+Kedua konstanta bebas dan tidak harus sama. Jika kita menulis $\ln|x|+C$, secara diam-diam memilih konstanta yang sama pada kedua komponen, sehingga tidak mewakili semua kemungkinan. Pada satu interval yang tidak melintasi nol, satu C cukup.
+
+Kondisi awal hanya menentukan konstanta pada komponen tempat kondisi itu diberikan. Misal F'=1/x, F(1)=4, maka pada x&gt;0, F=ln x+4; pada $x\lt 0$ konstanta belum ditentukan. Kita tidak menghubungkan kedua komponen dengan integral yang melintasi titik singular.
+
+##### Rekonstruksi dari laju dan kondisi awal
+
+Misal u'(t)=3t²−2 dengan u(1)=7. Antiturunan u=t³−2t+C. Substitusi t=1 memberi $7=-1+C$ sehingga C=8. Verifikasi turunan serta kondisi awal. Ini menyelesaikan persamaan diferensial dasar dengan laju yang diketahui, tanpa mengasumsikan u(0)=0.
+
+Dalam konteks kurva, memilih C berbeda menggeser grafik ke atas atau bawah tanpa mengubah kemiringan. Thompson memotivasi antiturunan dengan menyusun potongan kemiringan yang kecil. Kini kita dapat menegaskan bahwa fungsi akumulasi adalah konstruksi yang tepat untuk integran kontinu, bukan hanya gambar perkiraan.
+
+#### 10.1 B.2 Antiturunan pangkat, polinom, dan resiprokal
+
+Untuk $x\gt 0$ dan eksponen real r≠−1, aturan pangkat yang telah dibuktikan memberi
+
+```math
+\frac{d}{dx}\left(\frac{x^{r+1}}{r+1}\right)=x^r.
+```
+
+Jadi
+
+```math
+\int x^r\,dx=\frac{x^{r+1}}{r+1}+C.
+```
+
+Jika r bilangan bulat nonnegatif, formula berlaku pada seluruh real. Jika r bilangan bulat negatif selain −1, berlaku pada tiap komponen x≠0. Untuk pangkat rasional dengan basis negatif yang mempunyai definisi real (penyebut ganjil dalam bentuk sederhana), formula dapat digunakan pada interval negatif di mana aturan pangkat sebelumnya terbukti; jangan menerapkan logaritma basis negatif untuk membenarkannya.
+
+Pangkat akar pada x=0 memerlukan pemeriksaan endpoint. Contoh f(x)=√x kontinu pada [0,4], G=2x^(3/2)/3 kontinu pada ujung dan G'=√x di interior. Dengan FTC II,
+
+```math
+\int_0^4\sqrt x\,dx=\left[\frac23 x^{3/2}\right]_0^4=\frac{16}{3}.
+```
+
+Sebaliknya $1/\sqrt x$ tidak terbatas dekat nol, sehingga integral Riemann biasa pada [0,4] tidak terdefinisi, meskipun $2\sqrt x$ memiliki turunan tersebut untuk x&gt;0. Integral tak wajar baru akan didefinisikan nanti.
+
+##### Linearitas keluarga antiturunan
+
+Jika G'=f dan H'=g pada interval yang sama, $(\alpha G+\beta H)'=\alpha f+\beta g$. Maka integrasi tak tentu boleh dilakukan per suku dengan konstanta tetap.
+
+```math
+\int(\alpha f(x)+\beta g(x))\,dx=\alpha G(x)+\beta H(x)+C.
+```
+
+Kita hanya perlu satu konstanta sebarang pada komponen interval yang sama, sebab jumlah konstanta apa pun tetap konstanta bebas.
+
+Contoh:
+
+```math
+\int(4x^3-6x+8)\,dx=x^4-3x^2+8x+C.
+```
+
+Bukti jawaban: turunkan kembali $x^4-3x^2+8x+C$ menjadi $4x^3-6x+8$. Cara memeriksa antiturunan yang paling langsung adalah diferensiasi.
+
+Bila ekspresi hasil kali polinom, perluas terlebih dahulu. Contoh:
+
+```math
+\int(x+4)(x-1)\,dx
+=\int(x^2+3x-4)\,dx
+=\frac{x^3}{3}+\frac{3x^2}{2}-4x+C.
+```
+
+Tidak ada aturan $\int fg=(\int f)(\int g)$. Misalnya untuk f=g=x, integral produk adalah $x^3/3+C$, sedangkan hasil kali dua pilihan antiturunan $x^2/2$ adalah $x^4/4$, yang turunannya $x^3$, bukan $x^2$.
+
+##### Pengecualian penting r=−1
+
+Formula pangkat gagal ketika r=−1 karena pembagi r+1=0. Fungsi $x^0$ konstan, sehingga turunannya nol, bukan $x^{-1}$. Kita sudah mempunyai antiturunan khusus:
+
+```math
+\int\frac1x\,dx=\ln|x|+C\quad(x\ne0,\ \text{per komponen}).
+```
+
+Rumus lain mengikuti translasi/skala yang sah. Misalnya
+
+```math
+\int\frac{3}{2x-5}\,dx=\frac32\ln|2x-5|+C
+\quad(x\ne5/2,\ \text{per komponen}).
+```
+
+Jika interval integrasi [a,b] memotong x=5/2, formula evaluasi FTC II tidak bisa dipakai untuk integral Riemann biasa karena integran tidak terbatas. Jika interval seluruhnya berada di satu sisi, evaluasi log berlaku.
+
+Hubungan dengan konstruksi log integral akan disusun pada bagian C; saat ini antiturunan 1/x dibuktikan melalui turunan log yang berasal dari limit majemuk.
+
+#### 10.1 B.3 Antiturunan trigonometri, eksponensial, dan invers
+
+Turunan yang dibuktikan sebelumnya dapat dibalik pada domain yang tepat. Tabel ini menyajikan pilihan satu antiturunan, bukan seluruh keluarga (tambahkan C pada setiap komponen interval).
+
+| Integran f(x) | Salah satu antiturunan G(x) | Domain |
+| --- | --- | --- |
+| $e^x$ | $e^x$ | semua real |
+| $e^{kx}$, k≠0 | $e^{kx}/k$ | semua real |
+| $a^x$, a&gt;0, a≠1 | $a^x/\ln a$ | semua real |
+| $\sin x$ | $-\cos x$ | semua real |
+| $\cos x$ | $\sin x$ | semua real |
+| $\sec^2 x$ | $\tan x$ | $\cos x\ne0$ |
+| $\csc^2 x$ | $-\cot x$ | $\sin x\ne0$ |
+| $\sec x\tan x$ | $\sec x$ | $\cos x\ne0$ |
+| $\csc x\cot x$ | $-\csc x$ | $\sin x\ne0$ |
+| $1/(1+x^2)$ | $\arctan x$ | semua real |
+| $1/\sqrt{1-x^2}$ | $\arcsin x$ | $-1\lt x\lt 1$ |
+| $1/\sqrt{1+x^2}$ | $\operatorname{arsinh}x$ | semua real |
+| $1/\sqrt{x^2-1}$ | $\operatorname{arcosh}x$ | $x\gt 1$ |
+| $1/(1-x^2)$ | $\operatorname{artanh}x$ | $-1\lt x\lt 1$ |
+
+Untuk k=0, $e^{kx}=1$ dan antiturunan adalah x+C, bukan pembagian oleh k=0. Untuk a=1, $a^x=1$ juga memiliki antiturunan x+C.
+
+Pada domain $x\lt -1$, $1/\sqrt{x^2-1}$ memiliki antiturunan $-\operatorname{arcosh}(-x)$; rantai memberi dua tanda negatif yang saling membatalkan. Pada komponen $x\gt 1$ maupun $x\lt -1$, fungsi $1/(1-x^2)$ memiliki antiturunan $\frac12\ln|(1+x)/(1-x)|$. Formula log ini berlaku juga pada (−1,1), dan turunannya dapat diperiksa dari aturan log nilai mutlak. Kita tidak mengisi celah singular untuk memakai FTC II lintas komponen.
+
+Contoh nilai integral tentu:
+
+```math
+\int_0^1\frac{dx}{1+x^2}=[\arctan x]_0^1=\frac\pi4.
+```
+
+Integrannya kontinu pada [0,1], sehingga FTC II berlaku. Hasil $\pi/4$ memakai radian, sebab turunan inverse trig sebelumnya diturunkan dengan konvensi radian.
+
+##### Menggunakan skala dan translasi
+
+Jika k≠0, $\int\cos(kx+b)\,dx=\sin(kx+b)/k+C$, dan $\int\sin(kx+b)\,dx=-\cos(kx+b)/k+C$. Verifikasi dengan aturan rantai.
+
+Jika k=0, integran masing-masing konstan cos b atau sin b; antiturunannya $(\cos b)x+C$ atau $(\sin b)x+C$.
+
+Contoh:
+
+```math
+\int_0^{\pi/4}\cos(2x)\,dx
+=\left[\tfrac12\sin(2x)\right]_0^{\pi/4}=\frac12.
+```
+
+Fungsi trig dengan eksponen kuadrat dapat diubah dengan identitas sebelum mengintegrasikan. Karena $\cos^2x=(1+\cos2x)/2$ dan $\sin^2x=(1-\cos2x)/2$,
+
+```math
+\int\cos^2x\,dx=\frac x2+\frac{\sin2x}{4}+C,
+\qquad
+\int\sin^2x\,dx=\frac x2-\frac{\sin2x}{4}+C.
+```
+
+Untuk integran $\sin x\cos x$, identitas $\sin(2x)=2\sin x\cos x$ memberi $-\cos(2x)/4+C$, atau pilih $\sin^2x/2+C$ dengan aturan rantai. Kedua bentuk berbeda hanya dengan konstanta $1/4$.
+
+##### Satuan, arah, dan verifikasi
+
+Jika f(t) laju aliran liter/menit, integrasi terhadap t dalam menit menghasilkan liter. Kondisi awal menentukan jumlah awal. Untuk laju $f(t)=4+2t$ liter/menit, total masuk dari t=1 ke t=3 adalah
+
+```math
+\int_1^3(4+2t)\,dt=[4t+t^2]_1^3=(12+9)-(4+1)=16.
+```
+
+Laju bertanda negatif berarti keluar (dalam konvensi ini). Integral tentu berorientasi memberikan perubahan neto; volume yang benar-benar berpindah tanpa tanda memerlukan perhatian terhadap tanda laju. Metode pengukuran area dan volume lebih umum menyusul.
+
+#### 10.1 B.4 Substitusi sebagai aturan rantai yang dibalik
+
+Kata *substitution* berasal dari Latin *substituere*, menempatkan sebagai pengganti. Dalam integral, substitusi bukan perubahan huruf arbitrer. Ia memakai hubungan fungsi luar dan dalam yang tepat.
+
+Jika H'=f pada suatu interval J dan g terdiferensialkan pada interval I dengan citranya di J, aturan rantai telah membuktikan
+
+```math
+(H\circ g)'(x)=f(g(x))g'(x).
+```
+
+Maka pada tiap interval tersambung yang sah:
+
+```math
+\int f(g(x))g'(x)\,dx=H(g(x))+C.
+```
+
+Notasi praktis $u=g(x)$, $du=g'(x)\,dx$ boleh digunakan untuk melacak faktor, tetapi bukan pembuktian yang menganggap du dan dx faktor real bebas untuk dicoret. Identitas antiturunan di atas adalah pembuktiannya.
+
+##### Contoh pangkat dan log
+
+```math
+\int 6x(3x^2+2)^4\,dx.
+```
+
+Pilih u=3x²+2, sehingga g'=6x. Antiturunan u⁴ adalah u⁵/5. Maka $(3x^2+2)^5/5+C$. Turunkan kembali: faktor 5 membatalkan /5, dan aturan rantai memunculkan 6x. Hasil benar pada seluruh real.
+
+Jika kita gembira melihat bagian dalam dan lupa faktor turunannya, misalnya menulis $\int(3x^2+2)^4dx=(3x^2+2)^5/5+C$, pemeriksaan diferensiasi menghasilkan integran asli dikalikan 6x. Itu bukan jawaban.
+
+Contoh dengan log:
+
+```math
+\int\frac{4x}{x^2-9}\,dx
+=2\ln|x^2-9|+C.
+```
+
+g=x²−9, g'=2x; faktor tambahan 2. Domain asli x≠±3, konstanta bebas pada setiap komponen interval. Ekspresi log tidak mendefinisikan antiturunan di titik yang dikeluarkan.
+
+Contoh dengan akar:
+
+```math
+\int \frac{x}{\sqrt{4+x^2}}\,dx=\sqrt{4+x^2}+C.
+```
+
+Pilih u=4+x², du=2x dx. Antiturunan $u^{-1/2}$ pada u&gt;0 adalah $2\sqrt u$, faktor 1/2 memberi hasil di atas.
+
+##### Memilih substitusi yang efisien
+
+Mulailah dari bagian dalam fungsi yang muncul (pangkat, akar, eksp, log, trig), lalu cek apakah faktor turunannya ada hingga kelipatan konstanta. Kadang substitusi diikuti penyederhanaan aljabar.
+
+Contoh:
+
+```math
+\int\frac{x^3}{1+x^2}\,dx.
+```
+
+Pilih u=1+x², lalu $x^3dx=x^2(xdx)=(u-1)du/2$. Maka
+
+```math
+\int\frac{x^3}{1+x^2}\,dx
+=\frac12(u-\ln u)+C
+=\frac12(x^2-\ln(1+x^2))+C.
+```
+
+Konstanta tambahan 1/2 dari u diserap dalam C. Cek dengan diferensiasi memberi $x-x/(1+x^2)=x^3/(1+x^2)$.
+
+Contoh trigonometri:
+
+```math
+\int e^{\sin x}\cos x\,dx=e^{\sin x}+C.
+```
+
+Pilih u=sin x. Walau sin berosilasi dan tidak injektif secara global, aturan antiturunan rantai sah pada seluruh real; tidak dibutuhkan invers sin.
+
+##### Substitusi tidak menyelesaikan semua integran
+
+Integran $e^{-x^2}$ kontinu, sehingga FTC I menjamin mempunyai antiturunan berupa $F(x)=\int_0^x e^{-t^2}dt$. Namun aturan substitusi sederhana u=−x² tidak menghasilkan bentuk $e^u du$ karena faktor −2x tidak ada. Kita tidak boleh menambah faktor x tanpa mengubah masalah. Keberadaan antiturunan tidak berarti pasti terdapat ekspresi elementer yang kita kenal.
+
+Pada contoh seperti $e^{-x^2}$, jangan mengklaim bukti ketidak-elementeran jika belum mengembangkan teori yang relevan. Kita cukup menyatakan metode dasar ini tidak langsung menyelesaikannya.
+
+#### 10.1 B.5 Substitusi integral tentu dan batas baru
+
+**Teorema substitusi.** Misalkan f kontinu pada suatu interval J, dan g kontinu pada [a,b], terdiferensialkan pada (a,b), dengan citra g dalam J. Untuk memastikan integran $f(g(x))g'(x)$ Riemann terintegralkan, cukup mengasumsikan g' kontinu pada [a,b] (atau lebih umum g' terbatas dan Riemann terintegralkan; f∘g kontinu sehingga produknya terintegralkan). Maka
+
+```math
+\int_a^b f(g(x))g'(x)\,dx
+=\int_{g(a)}^{g(b)} f(u)\,du.
+```
+
+**Bukti:** karena f kontinu, FTC I memberi antiturunan H pada interval J. Aturan rantai memberi turunan H(g(x)) sama dengan integran kiri. FTC II pada [a,b] memberi $H(g(b))-H(g(a))$. FTC II pada interval antara g(a),g(b), menggunakan orientasi bila urutan terbalik, memberi nilai yang sama di ruas kanan.
+
+Tidak ada keharusan g meningkat atau injektif untuk formula ini. Jika g menurun, batas baru terbalik sehingga tanda negatif otomatis ditangani. Jika g berbalik arah di interior, kontribusi neto dalam variabel u dapat saling membatalkan; integral berorientasi, bukan panjang perjalanan u.
+
+Contoh:
+
+```math
+\int_0^2 2x(1+x^2)^3\,dx
+=\int_1^5 u^3\,du
+=\left[\frac{u^4}{4}\right]_1^5=156.
+```
+
+Batas x=0,2 diubah menjadi u=1,5. Jangan mengevaluasi antiturunan dalam u pada batas x lama.
+
+Contoh g menurun:
+
+```math
+\int_0^1 -2x\,e^{4-x^2}\,dx
+=\int_4^3 e^u\,du=e^3-e^4\lt 0.
+```
+
+Jika kita membalik batas menjadi 3 ke 4 tanpa tanda minus, hasilnya salah. Kita dapat mengecek tanda integran asal negatif untuk x&gt;0.
+
+Contoh g tidak monoton:
+
+```math
+\int_{-2}^2 2x\,e^{x^2}\,dx
+=\int_4^4 e^u\,du=0.
+```
+
+g=x² kembali ke nilai awal, sehingga kontribusi negatif dari bagian kiri dan positif dari bagian kanan saling hapus. Karena integran ganjil, hasil juga bisa dibuktikan dari simetri. Jika tujuan kita memperoleh integral tak bertanda dengan faktor $|g'(x)|$, diperlukan pemisahan bagian monoton dan perhitungan sesuai definisi; teorema di atas tidak membolehkan menghapus tanda secara bebas.
+
+##### Dua praktik yang sama sah
+
+Setelah menemukan antiturunan $H(g(x))$ dari integral tak tentu, kita boleh kembali ke x dan memakai batas a,b, **atau** tetap pada u dan memakai batas g(a),g(b). Jangan campurkan kedua cara.
+
+Untuk integral
+
+```math
+\int_0^{\pi/4}\frac{2\cos2x}{1+\sin^2(2x)}\,dx,
+```
+
+substitusi u=sin2x memberi batas 0 ke 1, hasil arctan(1)−arctan(0)=π/4. Cara kedua: antiturunan x ialah arctan(sin2x); evaluasi di x=π/4 dan 0 memberikan nilai yang sama.
+
+##### Domain dan singularitas
+
+Pertimbangkan
+
+```math
+\int_{-1}^1\frac{2x}{x^2}\,dx.
+```
+
+Substitusi u=x² terlihat menghasilkan batas sama 1 ke 1. Tetapi f(u)=1/u tidak kontinu pada rentang u=[0,1] dan integran asal 2/x tak terbatas di nol. Teorema substitusi integral Riemann biasa tidak berlaku. Kita tidak menyimpulkan hasil nol karena batas sama. Bahkan limit simetris yang mungkin dibentuk nantinya berbeda dari definisi integral tak wajar yang harus memeriksa kedua sisi secara terpisah.
+
+Model substitusi hendaknya menghormati domain asal dan domain fungsi luar. Periksa apakah seluruh jalur g(x) melewati titik singular, bukan hanya kedua ujungnya.
+
+#### 10.1 B.6 Turunan integral dengan satu atau dua batas berubah
+
+Misal f kontinu pada interval J, dan u(x),v(x) terdiferensialkan dengan citra di J. Definisikan
+
+```math
+K(x)=\int_{u(x)}^{v(x)} f(t)\,dt.
+```
+
+Pilih titik tetap c dalam J dan fungsi akumulasi $F(y)=\int_c^y f(t)\,dt$. Dari aditivitas berorientasi,
+
+```math
+K(x)=F(v(x))-F(u(x)).
+```
+
+FTC I memberi $F'=f$, dan aturan rantai berlaku pada kedua komposisi. Maka
+
+```math
+\boxed{
+K'(x)=f(v(x))v'(x)-f(u(x))u'(x).
+}
+```
+
+Kedua batas dapat saling melewati, orientasi integral menangani tandanya. Jika u atau v konstan, turunan batas tersebut nol. Teorema juga berlaku secara lokal jika f Riemann terintegralkan pada semua ruas yang dibutuhkan dan kontinu di u(x_0),v(x_0), meskipun mungkin diskontinu di bagian tengah. Untuk penerapan sederhana, pastikan kedua batas pada titik interior J atau gunakan versi satu sisi yang sesuai.
+
+Contoh:
+
+```math
+K(x)=\int_{x^2}^{3x}\frac{dt}{1+t^2}.
+```
+
+Turunannya adalah
+
+```math
+K'(x)=\frac3{1+9x^2}-\frac{2x}{1+x^4}.
+```
+
+Tidak perlu mengevaluasi integral untuk memperoleh turunan. Jika x=0, kedua batas sama sehingga K(0)=0, tetapi K'(0)=3. Kesamaan nilai integral nol di satu titik tidak menjamin turunannya nol.
+
+##### Komposisi integral dan fungsi luar
+
+Untuk $H(x)=\left(\int_0^x e^{-t^2}\,dt\right)^3$, FTC I dan aturan rantai memberi
+
+```math
+H'(x)=3\left(\int_0^x e^{-t^2}\,dt\right)^2 e^{-x^2}.
+```
+
+Perhatikan perbedaan $\int_0^{x^3}f(t)\,dt$ (batas atas kubik) dan $(\int_0^x f(t)\,dt)^3$ (nilai akumulasi kubik). Turunan pertama $3x^2 f(x^3)$; turunan kedua $3(\int_0^x f)^2 f(x)$.
+
+Jika fungsi akumulasi $F(x)=\int_0^x (1+t^2)^{-1}dt$, maka F' positif pada real, sehingga F meningkat ketat. Fungsi invers $F^{-1}$ pada citranya memiliki turunan
+
+```math
+(F^{-1})'(y)=\frac1{F'(F^{-1}(y))}
+=1+(F^{-1}(y))^2.
+```
+
+Kita tidak perlu menemukan invers eksplisit untuk menulis rumus tersebut. Teorema invers memastikan citra dan domain diperiksa.
+
+Jika f kontinu, nested integral seperti
+
+```math
+J(x)=\int_0^{\sin x}\left(\int_1^{u^2} f(t)\,dt\right)du
+```
+
+mempunyai fungsi integran luar kontinu karena fungsi akumulasi dari f kontinu. FTC I pada integral luar dan aturan rantai bagi batas $\sin x$ memberi
+
+```math
+J'(x)=\cos x\int_1^{\sin^2x} f(t)\,dt.
+```
+
+Kita tidak mendiferensialkan integral di dalam secara otomatis saat hanya diperlukan nilainya di batas luar. Jika lalu mencari J'', baru gunakan hasil kali dan rantai lagi:
+
+```math
+J''(x)=-\sin x\int_1^{\sin^2x} f(t)\,dt+
+2\sin x\cos^2x f(\sin^2x).
+```
+
+Contoh komposisi tiga tingkat: untuk akumulasi F kontinu terdiferensialkan dengan F'=f, fungsi $F(F(x^2))$ memiliki turunan $f(F(x^2))f(x^2)2x$ pada domain tempat kedua masukan sah. Tetap periksa bahwa nilai F(x²) berada pada interval definisinya.
+
+##### Batas datar dan kontinuitas integran
+
+Jika f diskontinu di suatu batas, formula FTC I tidak otomatis dapat digunakan. Namun karena F akumulasi dari f terbatas memiliki sifat Lipschitz, mungkin komposisinya terdiferensialkan ketika batas itu sendiri mempunyai turunan nol.
+
+Misal $f(t)=0$ jika $t\lt 0$ dan 1 jika $t\ge0$ pada [-1,1], dan $F(y)=\int_0^y f(t)dt=\max(y,0)$. F tidak terdiferensialkan di 0. Tetapi $F(x^2)=x^2$ pada lingkungan x=0 sehingga komposisi terdiferensialkan dengan turunan 0. Hasil tidak boleh dijelaskan melalui aturan rantai biasa F'(0) yang tidak ada.
+
+Secara umum jika $g(x_0)=c$, $g'(x_0)=0$ dan F Lipschitz dengan konstanta M, maka
+
+```math
+\left|\frac{F(g(x_0+h))-F(g(x_0))}{h}\right|
+\le M\left|\frac{g(x_0+h)-g(x_0)}h\right|\longrightarrow0.
+```
+
+Ini bukti langsung tanpa syarat terdiferensialkan pada fungsi luar di c. Perlu domain g(x_0+h) tetap di interval tempat F Lipschitz.
+
+##### Ketika x juga muncul di integran
+
+Untuk $J(x)=\int_a^x x f(t)\,dt$, x adalah parameter tetap terhadap integrasi t. Linearitas memberi $J(x)=x\int_a^x f(t)dt$. Turunannya dengan hasil kali:
+
+```math
+J'(x)=\int_a^x f(t)\,dt+x f(x).
+```
+
+Mengambil hanya nilai integran di t=x akan kehilangan suku pertama. Rumus umum diferensiasi di bawah tanda integral memerlukan teorema dan hipotesis tambahan; contoh ini hanya memakai pemisahan faktor dan FTC I.
+
+Contoh integral berbobot yang dapat dianalisis melalui pemisahan:
+
+```math
+G(x)=\int_0^x (x-t)f(t)\,dt
+=x\int_0^x f(t)\,dt-\int_0^x tf(t)\,dt.
+```
+
+Jika f kontinu, FTC I dan hasil kali memberi $G'(x)=\int_0^x f(t)dt$ (suku $xf(x)$ saling membatalkan), sehingga $G''(x)=f(x)$. Karena G(0)=0 dan G'(0)=0, G sama dengan integral iteratif $\int_0^x(\int_0^u f(t)dt)du$ melalui teorema turunan nol atas selisihnya.
+
+Untuk $H(x)=\int_0^x(x-t)^2f(t)dt$, kembangkan polinom x²−2xt+t² dan turunkan tiap bagian yang terpisah. H'=2G karena suku batas $x^2f(x)-2x^2f(x)+x^2f(x)=0$. Maka H''=2G' dan H'''=2f. Ini menunjukkan bagaimana akumulasi berulang menghasilkan antiturunan berorde lebih tinggi tanpa memakai teori pertukaran urutan integral ganda.
+
+#### 10.1 B.7 Rata-rata lokal dan konstruksi antiturunan
+
+FTC I segera memberi satu identitas limit berguna: jika f kontinu di c dan terintegralkan pada ruas sekitar,
+
+```math
+\lim_{h\to0}\frac1h\int_c^{c+h} f(t)dt=f(c).
+```
+
+Misal f kontinu pada [0,1]. Untuk $x\gt 0$,
+
+```math
+x\int_0^{1/x} f(t)dt
+=\frac1{1/x}\int_0^{1/x} f(t)dt
+\longrightarrow f(0)
+\quad(x\to+\infty).
+```
+
+Pada x≥1, setiap integral adalah integral Riemann biasa pada ruas dalam [0,1]; limit terhadap x tidak mengubahnya menjadi integral tak wajar.
+
+Secara serupa, jika f kontinu di a, maka $\frac1h\int_a^{a+2h}f(t)dt\to2f(a)$ dari kedua sisi yang sah. Pembuktian dengan mengganti perubahan panjang $k=2h$ identik dengan FTC I. Untuk batas $a+h^2$ sebagai gantinya, kuosien $\frac1h\int_a^{a+h^2}f\to0$ oleh pembatas magnitudo $M|h|$, konsisten dengan turunan rantai saat batas dalam mempunyai turunan nol.
+
+Jika diminta menemukan suatu fungsi y dengan $y^{(3)}=f$ dan f kontinu, salah satu konstruksi adalah integrasikan f tiga kali dengan titik awal tetap, menggunakan FTC I pada setiap tahap. Menemukan formula elementer tidak selalu diperlukan. Konstanta bebas dari setiap tahap dapat berupa polinom derajat paling tinggi 2 pada hasil akhir; kondisi awal tambahan akan menentukan koefisien tersebut. Persamaan integral dasar dan syarat awal yang lebih kompleks akan dibahas di CI10 lanjut.
+
+#### 10.1 B.8 Latihan bertingkat
+
+Pada setiap integral tak tentu, tambahkan konstanta pada komponen domain yang relevan. Pada integral tentu, periksa integrabilitas sebelum mengevaluasi. Jangan memakai integral tak wajar atau teorema diferensiasi di bawah tanda integral yang belum dibangun.
+1. Temukan semua antiturunan $9x^2-5$.
+2. Jika y'=8x−1 dan y(2)=10, cari y.
+3. Pada domain R\{0}, jelaskan keluarga antiturunan 1/x.
+4. Integralkan $5x^{3/2}$ pada x&gt;0.
+5. Integralkan $3x^{-4}$ pada komponen x≠0.
+6. Hitung $\int_0^9\sqrt x\,dx$.
+7. Hitung $\int_{-2}^{-1}1/x\,dx$.
+8. Mengapa integral Riemann biasa ∫₀¹ x^(−1/2) tidak ada?
+9. Integralkan $(x-2)^2(x+1)$ dengan ekspansi.
+10. Integralkan $e^{−5x}$.
+11. Integralkan $3^x$.
+12. Integralkan $\sin(4x+1)$.
+13. Integralkan $\cos^2(3x)$.
+14. Hitung $\int_0^{\pi/2}\sin^2xdx$.
+15. Hitung $\int_0^{\sqrt3}\frac{dx}{1+x^2}$.
+16. Hitung $\int_0^{1/2}(1-x^2)^{-1/2}dx$.
+17. Integralkan $6/(3x+2)$ pada komponen domain x≠−2/3.
+18. Integralkan $8x(x^2+1)^3$.
+19. Integralkan $x e^{2x^2}$.
+20. Integralkan $3x^2/\sqrt{2+x^3}$ pada domain tepat.
+21. Integralkan $\sin(2x)\cos(2x)$.
+22. Hitung $\int_1^2 3x^2(1+x^3)^2dx$ dengan batas baru.
+23. Hitung $\int_0^1 -3e^{2-3x}dx$.
+24. Hitung $\int_{-1}^1 2x\cos(x^2)dx$.
+25. Buktikan teorema substitusi untuk f kontinu dan g C¹.
+26. Hitung $\int_0^{\pi/6}\frac{3\cos3x}{1+\sin^2(3x)}dx$.
+27. Mengapa substitusi u=x² tidak membuktikan ∫₋₁¹2/x dx=0 sebagai integral Riemann?
+28. Cari turunan $\int_0^{x^3}\cos(t^2)dt$.
+29. Cari turunan $\int_{2x}^{x+1}e^{t^2}dt$.
+30. Cari turunan $\left(\int_0^x\sin(t^2)dt\right)^2$.
+31. Cari turunan $\int_1^{x^2}(\int_0^{u^3} e^{-t^2}dt)du$.
+32. Jika F(x)=∫₀ˣ e^(t²) dt, cari F''(0) tanpa menghitung F.
+33. Jika F(x)=∫₀ˣ f(t)dt dan f kontinu, cari turunan $xF(x)$.
+34. Jika G(x)=∫₀ˣ (x−t)f(t)dt dan f kontinu, cari G''.
+35. Jika F akumulasi integran terbatas, dan g terdiferensialkan dengan g'(a)=0, apakah F∘g dapat diturunkan di a?
+36. Hitung limit $\lim_{h\to0} h^{-1}\int_0^{4h}\cos t\,dt$.
+37. Jika $F(x)=\int_0^x (2+t^2)dt$, cari $(F^{-1})'(y)$ pada citranya.
+38. Bila f kontinu, berikan fungsi dengan turunan kedua = f dan nilai awal y(0)=y'(0)=0.
+
+#### 10.1 B.9 Solusi latihan
+
+1. $3x^3-5x+C$ pada real.
+2. y=4x²−x+C; di x=2 memberi 14+C=10, C=−4.
+3. F(x)=ln x+C₊ untuk x&gt;0, ln(−x)+C₋ untuk $x\lt 0$; konstanta independen.
+4. $2x^{5/2}+C$.
+5. $-x^{-3}+C$ (konstanta per komponen).
+6. $[2x^{3/2}/3]_0^9=18$.
+7. $[\ln|x|]_{-2}^{-1}=0-\ln2=-\ln2$, interval seluruhnya negatif.
+8. Integran tidak terbatas di dekat 0, meskipun memiliki antiturunan 2√x pada x&gt;0. Perlu definisi tak wajar.
+9. Ekspansi x³−3x²+4. Antiturunan $x^4/4-x^3+4x+C$.
+10. $-e^{-5x}/5+C$.
+11. $3^x/\ln3+C$.
+12. $-\cos(4x+1)/4+C$.
+13. $x/2+\sin(6x)/12+C$ dari identitas setengah sudut.
+14. $[x/2-\sin2x/4]_0^{\pi/2}=\pi/4$.
+15. $[\arctan x]_0^{\sqrt3}=\pi/3$.
+16. $[\arcsin x]_0^{1/2}=\pi/6$.
+17. $2\ln|3x+2|+C$.
+18. u=x²+1, du=2x dx; hasil $(x^2+1)^4+C$.
+19. u=2x², du=4x dx; hasil $e^{2x^2}/4+C$.
+20. u=2+x³, du=3x²dx; hasil $2\sqrt{2+x^3}+C$ saat x&gt;−∛2.
+21. u=sin2x, du=2cos2x dx; hasil $\sin^2(2x)/4+C$.
+22. u=1+x³; batas 2 ke 9. $[u^3/3]_2^9=(729-8)/3=721/3$.
+23. u=2−3x, batas 2 ke −1; $e^{-1}-e^2$.
+24. u=x², batas 1 ke 1, hasil nol. Integran asal kontinu ganjil; g tidak perlu injektif.
+25. H antiturunan f dari FTC I. Aturan rantai memberi (H∘g)'=f(g)g', integral kiri dari FTC II sama H(g(b))−H(g(a)), yang melalui FTC II berorientasi sama integral kanan.
+26. u=sin3x, 0 ke1, hasil arctan1−arctan0=π/4.
+27. f(u)=1/u singular pada rentang u [0,1], integran asal tak terbatas di 0. Hipotesis gagal.
+28. $3x^2\cos(x^6)$.
+29. $e^{(x+1)^2}-2e^{4x^2}$.
+30. $2(\int_0^x\sin(t^2)dt)\sin(x^2)$.
+31. $2x\int_0^{x^6}e^{-t^2}dt$.
+32. F'=e^(x²), F''=2x e^(x²), nilai 0.
+33. $F(x)+xf(x)$, bukan hanya xf(x).
+34. Pisahkan $x\int_0^x f-\int_0^x tf$; turunan pertama ∫₀ˣf, turunan kedua f(x).
+35. Ya jika g(x) tetap pada domain F sekitar a, oleh Lipschitz: magnitudo kuosien ≤M|kuosien g|→0.
+36. 4, karena rata-rata lokal integran pada 0 menuju cos0=1.
+37. F'&gt;0, sehingga invers ada; teorema invers memberi $1/(2+(F^{-1}(y))^2)$.
+38. $y(x)=\int_0^x (\int_0^u f(t)dt)du$; kedua diferensiasi FTC I memberi f dan kondisi awal langsung.
+
+#### 10.1 B.10 Evaluasi penguasaan
+
+1. Jika y'=3x²+4 dan y(1)=1, tentukan y pada R.
+2. Integralkan 1/(x−2) dan jelaskan konstanta pada domain terpisah.
+3. Hitung $\int_0^{\pi/2}\cos^2xdx$.
+4. Hitung $\int_0^1\frac{2x}{1+x^2}dx$ dengan batas baru dan cek.
+5. Buktikan mengapa substitusi integral tentu tidak mensyaratkan g monoton.
+6. Cari turunan $\int_{\cos x}^{x^2}e^{-t^2}dt$.
+7. Cari turunan kedua $J(x)=\int_0^{x^2}(\int_0^u f(t)dt)du$, f kontinu.
+8. Apakah FTC II membenarkan $\int_{-1}^2 1/x^2dx=[-1/x]_{-1}^2$?
+
+#### 10.1 B.11 Kunci evaluasi
+
+1. y=x³+4x+C, kondisi awal 1=5+C memberi C=−4.
+2. ln|x−2|+C pada masing-masing (−∞,2),(2,∞); kedua konstanta independen.
+3. $[x/2+\sin2x/4]_0^{\pi/2}=\pi/4$.
+4. u=1+x², batas 1 ke2; [ln u]₁²=ln2. Turunan ln(1+x²) memberi integran.
+5. Hasil dari aturan rantai dan FTC II adalah H(g(b))−H(g(a)); bentuk itu berlaku terlepas arah g dan sama integral berorientasi antara g(a),g(b). Perlu integrabilitas dan domain, bukan injektivitas.
+6. $2x e^{-x^4}+\sin x\,e^{-\cos^2 x}$ (tanda minus dari batas bawah lalu cos'−sin).
+7. J'=$2x\int_0^{x^2}f(t)dt$. J''=$2\int_0^{x^2}f(t)dt+4x^2f(x^2)$.
+8. Tidak, integran tidak terbatas di 0 dan G tidak kontinu/terdefinisi pada seluruh interval. Integral Riemann tidak ada; pembahasan tak wajar memerlukan definisi lain.
+
+Target pribadi minimal 7 dari 8, termasuk pembuktian teorema dan syarat domain. Evaluasi lintas CI10 disusun setelah semua unit ditutup.
+
+#### 10.1 B.12 Kredit dan batas sumber
+
+- R4 Michael Spivak, *Calculus* edisi keempat (2008), Ch14 pp.285–302, dibaca langsung: antiturunan dan FTC pp.285–290, komposisi dan batas integral berubah pp.292–294, latihan pp.296–300 (batas bertingkat, invers akumulasi, faktor parameter x, integral berulang, kondisi integran dan limit rata-rata lokal); substitusi dasar dibuktikan melalui rantai dan FTC. Persamaan integral lanjut, area geometri/invers, dan integral tak wajar dari latihan bab tersebut diletakkan di unit CI10 selanjutnya atau Calculus II.
+- R3 Silvanus P. Thompson, revisi Martin Gardner, *Calculus Made Easy* (1998), Ch XVII–XIX pp.191–226, dibaca langsung; khususnya Ch XVIII pp.198–209 (konstanta integrasi, antiturunan pangkat, linearitas, log, eksponensial, trig, identitas), Ch XIX pp.210–215 (orientasi/batas tentu dan pembatalan konstanta). Area, volume, polar dan RMS mengikuti lingkup tersendiri, bukan dianggap selesai oleh bab teknik ini.
+- R7 Courant–Robbins, revisi Stewart, *What Is Mathematics?* edisi kedua (1996), VIII §5 pp.436–442, audit OCR halaman aktual tim penulis: antiturunan pangkat/radikal, sinus/kosinus, arctan dan nilai π/4, transformasi variabel melalui rantai, perbedaan primitive dan integral tentu. Pembuktian serta contoh dan soal di sini orisinal; log integral dan derivasi alternatif trig dikerjakan pada unit berikutnya.
+
+### Bab 10.1 C — Luas antara kurva, log sebagai integral, trig dan invers
+
+Teorema fundamental kalkulus menghubungkan dua pekerjaan yang semula terlihat berbeda: menghitung akumulasi dari jumlah kecil dan mencari fungsi yang turunannya diketahui. Kita sekarang menggunakan hubungan itu untuk membuktikan rumus geometri serta membangun kembali logaritma dan trigonometri melalui integral.
+
+Bagian ini sengaja menunjukkan beberapa jalan menuju hasil yang sama. Alasan matematika tidak boleh bergantung pada hasil yang diam-diam diasumsikan sebelum dibuktikan.
+
+#### 10.1 C.1 — Luas antara kurva
+
+Misalkan fungsi $f,g$ kontinu pada $[a,b]$ dan $f(x)\ge g(x)$ untuk setiap masukan dalam interval tersebut. Tinggi irisan vertikal daerah antara grafik adalah $f(x)-g(x)$, sehingga
+
+```math
+A=\int_a^b[f(x)-g(x)]\,dx.
+```
+
+Ruas kanan merupakan bilangan tidak negatif. Ini mengikuti definisi integral melalui tinggi irisan; pada setiap subinterval, batas luas dari bawah dan atas berjarak sekecil yang kita inginkan ketika partisi diperhalus.
+
+Jika kurva berganti posisi atas dan bawah, tinggi harus berupa nilai mutlak. Maka
+
+```math
+A=\int_a^b|f(x)-g(x)|\,dx.
+```
+
+Dengan perpotongan berhingga yang memisahkan interval tanda, kita dapat menghitung integral nilai mutlak sebagai jumlah beberapa integral bertanda.
+
+##### Contoh dua kurva dengan satu perpotongan di tengah
+
+Cari luas antara $y=x^2$ dan $y=2x+3$ pada $[-2,4]$.
+
+Titik perpotongan memenuhi
+
+```math
+x^2=2x+3
+\quad\Longleftrightarrow\quad
+(x-3)(x+1)=0.
+```
+
+Jadi titik potong di $x=-1$ dan $x=3$, keduanya dalam domain. Selisih $x^2-(2x+3)$ positif di luar interval $[-1,3]$ dan negatif di interiornya.
+
+Luas adalah
+
+```math
+\begin{aligned}
+A={}&\int_{-2}^{-1}(x^2-2x-3)\,dx\\
+&+\int_{-1}^{3}(-x^2+2x+3)\,dx\\
+&+\int_{3}^{4}(x^2-2x-3)\,dx.
+\end{aligned}
+```
+
+Antiturunan dari selisih pertama $F(x)=x^3/3-x^2-3x$. Nilai $F(-2)=-2/3$, $F(-1)=5/3$, $F(3)=-9$, $F(4)=-20/3$. Maka tiga luas berturut-turut
+
+```math
+\frac73,\quad \frac{32}3,\quad \frac73.
+```
+
+Jumlah $46/3$ satuan persegi. Bila langsung menghitung selisih bertanda sekali pada seluruh interval, bagian positif dan negatif saling meniadakan; itu bukan luas.
+
+##### Irisan horizontal
+
+Irisan tidak harus vertikal. Jika batas kiri $x=u(y)$ dan batas kanan $x=v(y)$, luas pada $y\in[c,d]$ adalah
+
+```math
+A=\int_c^d[v(y)-u(y)]\,dy.
+```
+
+Contoh: cari luas antara $x=y^2$ dan $x=2y$ untuk $0\le y\le2$. Di interval ini $2y\ge y^2$, sehingga
+
+```math
+A=\int_0^2(2y-y^2)\,dy
+=\left[y^2-\frac{y^3}3\right]_0^2
+=\frac43.
+```
+
+Pemilihan arah irisan bergantung pada bentuk persamaan; kadang memecahkan $y$ sebagai fungsi $x$ menghasilkan dua cabang dan membutuhkan pemisahan.
+
+##### Membagi area lewat kurva
+
+Berikut contoh yang menggabungkan irisan vertikal dan horizontal. Pada kuadran pertama, ambil tiga kurva $y=x^2$, $y=3x^2$, dan $y=kx^2$ dengan $k\gt 3$.
+
+Untuk setiap titik $(X,3X^2)$ di kurva tengah, definisikan daerah pertama di antara kurva bawah dan tengah dari $x=0$ sampai $X$. Daerah kedua di antara kurva tengah dan kurva teratas dari $y=0$ sampai $3X^2$, dibatasi secara horizontal.
+
+Luas pertama:
+
+```math
+A_1=\int_0^X(3x^2-x^2)\,dx=\frac23X^3.
+```
+
+Untuk tinggi $y$, posisi horizontal kurva tengah $x=\sqrt{y/3}$ dan kurva teratas $x=\sqrt{y/k}$. Karena $k\gt 3$, kurva teratas berada lebih ke kiri pada tinggi sama. Luas kedua:
+
+```math
+\begin{aligned}
+A_2&=\int_0^{3X^2}
+\left(\sqrt{y/3}-\sqrt{y/k}\right)dy\\
+&=\frac23(3X^2)^{3/2}
+\left(\frac1{\sqrt3}-\frac1{\sqrt k}\right)\\
+&=2X^3\left(1-\sqrt{3/k}\right).
+\end{aligned}
+```
+
+Agar $A_1=A_2$ bagi setiap $X\gt 0$, sederhanakan $2/3=2(1-\sqrt{3/k})$. Maka $\sqrt{3/k}=2/3$ dan $k=27/4$. Nilai ini memenuhi $k\gt 3$. Satu konstanta memenuhi kesetaraan untuk semua titik, bukan hanya satu contoh numerik.
+
+#### 10.1 C.2 — Logaritma melalui integral
+
+Pada Precalculus, kita membangun eksponensial real dan logaritma sebagai inversnya. Pada CI06, turunan logaritma dan eksponensial diperoleh dari limit majemuk. Sekarang kita dapat memilih fondasi alternatif yang langsung memakai integral.
+
+Untuk $x\gt 0$, definisikan
+
+```math
+L(x)=\int_1^x\frac{dt}{t}.
+```
+
+Integran kontinu pada setiap interval tertutup positif antara $1$ dan $x$. Bila $x\lt 1$, integral berorientasi negatif. Jadi definisi sah untuk seluruh real positif tanpa membutuhkan integral tak wajar.
+
+Teorema Fundamental I memberi
+
+```math
+L'(x)=\frac1x,\qquad L(1)=0.
+```
+
+Karena $1/x\gt 0$, MVT menunjukkan $L$ naik ketat. Ia juga kontinu oleh teorema fundamental.
+
+##### Sifat perkalian menjadi penjumlahan
+
+Untuk $a\gt 0$ tetap, definisikan
+
+```math
+G(x)=L(ax)-L(x)-L(a)
+```
+
+pada $x\gt 0$. Dengan aturan rantai,
+
+```math
+G'(x)=\frac{a}{ax}-\frac1x=0.
+```
+
+MVT memberi $G$ konstan pada interval positif. Karena $G(1)=0$, kita memperoleh
+
+```math
+\boxed{L(ax)=L(a)+L(x)}.
+```
+
+Ini membuktikan hukum log dari integral, bukan mengasumsikan hukum log untuk membuktikan bahwa $L$ adalah logaritma.
+
+Akibatnya $L(1/x)=-L(x)$, dan melalui induksi, $L(x^n)=nL(x)$ untuk bilangan bulat $n$.
+
+##### Citra seluruh real dan konstanta e
+
+Karena $L(2)\gt 0$, hukum produk memberi $L(2^n)=nL(2)\to+\infty$. Sebaliknya $L(2^{-n})=-nL(2)\to-\infty$.
+
+Kontinuitas dan IVT menunjukkan $L$ memetakan $(0,\infty)$ ke seluruh real. Karena juga naik ketat, ada tepat satu bilangan $e_*\gt 0$ dengan $L(e_*)=1$.
+
+Definisikan invers $E=L^{-1}$ pada real. Teorema turunan invers berlaku karena $L'(x)=1/x$ tidak nol. Maka
+
+```math
+E'(u)=\frac1{L'(E(u))}=E(u).
+```
+
+Juga $E(0)=1$ dan $E(1)=e_*$. Hukum penjumlahan log memberi hukum produk eksponensial:
+
+```math
+E(u+v)=E(u)E(v).
+```
+
+Bukti: $L(E(u)E(v))=u+v=L(E(u+v))$, dan $L$ injektif.
+
+##### Mengapa sama dengan log dan exp yang sudah kita miliki?
+
+Tuliskan $\ln$ untuk logaritma yang berasal dari Precalculus/CI06. Kita sudah memperoleh $(\ln x)'=1/x$ dan $\ln1=0$ melalui jalur limit majemuk, sebelum memakai integral.
+
+Dengan demikian fungsi $H(x)=L(x)-\ln x$ memiliki turunan nol pada interval positif serta $H(1)=0$. MVT menunjukkan $H=0$. Jadi $L=\ln$ pada domainnya, $e_*=e$, dan $E(u)=e^u$.
+
+Pembuktian ini menunjukkan kesetaraan dua konstruksi, bukan definisi sirkular. Kita boleh menggunakan jalur integral sebagai definisi mandiri, lalu memperoleh eksponensial melalui invers, atau membangun eksponensial terlebih dahulu dan memperoleh logaritma melalui limit.
+
+##### Nilai dan batas log dari luas
+
+Integral juga memberi ketaksamaan. Untuk $x\gt 1$ dan $t\in[1,x]$, berlaku $1/x\le1/t\le1$. Maka
+
+```math
+\frac{x-1}x\le\ln x\le x-1.
+```
+
+Jika $x\ne1$ dan $x\gt 1$, ketaksamaan ketat karena integran kontinu dan tidak konstan. Versi $\ln x\le x-1$ untuk $0\lt x\lt 1$ mengikuti integral dengan orientasi terbalik: karena $1/t\gt 1$ pada $(x,1)$, $\ln x=-\int_x^1 1/t\,dt\lt -(1-x)=x-1$.
+
+Ketaksamaan ini memberi pengapitan $\ln(1+h)/h\to1$ ketika $h\to0$ (dengan $1+h\gt 0$). Ini jalan alternatif untuk limit yang sudah dipakai dalam CI06.
+
+##### Jensen integral: batas tambahan untuk fungsi positif
+
+Kekonkavan $\ln$ dari CI07 memberi ketaksamaan tangen
+
+```math
+\ln x\le\ln m+\frac{x-m}{m}
+\qquad(x,m\gt 0).
+```
+
+Ini juga diperoleh langsung dari $\ln z\le z-1$ dengan $z=x/m$.
+
+Misalkan $f$ kontinu dan **positif** pada interval tertutup $[a,b]$, $a\lt b$. Maka menurut EVT, ia punya minimum positif; $\ln f$ kontinu dan terintegral. Tetapkan rata-rata
+
+```math
+m=\frac1{b-a}\int_a^b f(x)\,dx\gt 0.
+```
+
+Terapkan tangen ke setiap $f(x)$, lalu integralkan:
+
+```math
+\begin{aligned}
+\frac1{b-a}\int_a^b\ln f(x)\,dx
+&\le \ln m+\frac1{(b-a)m}\int_a^b(f(x)-m)\,dx\\
+&=\ln m.
+\end{aligned}
+```
+
+Karena integral sisa terakhir nol, diperoleh ketaksamaan antara logaritma rata-rata dan rata-rata log. Ini bentuk Jensen untuk log dengan hipotesis yang jelas. Jika $f$ kontinu, kesamaan tepat saat $f$ konstan: pada titik yang menyimpang dari $m$, gap tangen positif dan kontinu memberi integral positif pada suatu lingkungan.
+
+**Peringatan:** fungsi Riemann-integrabel positif tidak selalu membuat $\ln f$ Riemann-integrabel biasa. Contoh $f(x)=x$ pada $(0,1]$, $f(0)=1$. Fungsi $f$ positif dan Riemann-integrabel pada $[0,1]$, tetapi $\ln f$ tidak terbatas di dekat nol. Kita tidak boleh memakai integral Darboux biasa untuk $\ln f$ pada interval tersebut. Hipotesis tambahan seperti batas bawah positif menjaga integrabilitas komposisi; integral tak wajar ditangani pada Calculus II.
+
+#### 10.1 C.3 — Trigonometri melalui luas sektor
+
+Kita telah mempelajari fungsi sinus dan kosinus melalui geometri unit circle dan limit geometris. Kita sekarang membangun ulang fungsi tersebut menggunakan integral, tanpa memakai turunan trig sebagai premis.
+
+Definisikan bilangan $\pi_*$ sebagai luas lingkaran unit:
+
+```math
+\pi_*=2\int_{-1}^1\sqrt{1-t^2}\,dt.
+```
+
+Faktor dua menggandakan luas setengah lingkaran atas. Dengan definisi luas melalui integral, ini adalah luas lingkaran berjari-jari satu. Kita telah mengenal dari geometri bahwa luas lingkaran satuan adalah $\pi$, sehingga $\pi_*=\pi$; tanda bintang dipakai sejenak untuk menegaskan cara konstruksi.
+
+Untuk $u\in[-1,1]$, titik pada setengah lingkaran atas adalah $(u,\sqrt{1-u^2})$. Tentukan luas sektor dari sumbu horizontal positif hingga arah titik tersebut:
+
+```math
+A(u)=\frac12u\sqrt{1-u^2}+\int_u^1\sqrt{1-t^2}\,dt.
+```
+
+Jika $u$ positif, suku pertama adalah luas segitiga dari asal dan garis vertikal di $u$, suku kedua luas di bawah lengkung dari $u$ sampai 1. Jika $u$ negatif, suku pertama negatif: segitiga harus dikurangkan dari daerah di bawah lengkung. Formula yang sama berlaku di kedua sisi nol. Semua integran terbatas dan kontinu pada interval ini.
+
+##### Menurunkan luas sektor
+
+Untuk $-1\lt u\lt 1$, aturan hasil kali, rantai, dan FTC memberi
+
+```math
+\begin{aligned}
+A'(u)
+&=\frac12\left(\sqrt{1-u^2}
+-\frac{u^2}{\sqrt{1-u^2}}\right)-\sqrt{1-u^2}\\
+&=-\frac1{2\sqrt{1-u^2}}.
+\end{aligned}
+```
+
+Turunan negatif pada interior, sehingga $A$ turun ketat. Ia kontinu sampai ujung, dengan $A(1)=0$, $A(-1)=\pi/2$.
+
+Definisikan $B(u)=2A(u)$. Maka $B$ memetakan $[-1,1]$ turun ketat ke $[0,\pi]$, dan mempunyai invers kontinu $C$ dari $[0,\pi]$ ke $[-1,1]$.
+
+Tetapkan
+
+```math
+C(\theta)=B^{-1}(\theta),\qquad
+S(\theta)=\sqrt{1-C(\theta)^2}
+\quad(0\le\theta\le\pi).
+```
+
+Parameter $\theta$ adalah dua kali luas sektor unit. Dalam geometri lingkaran, luas sektor dengan ukuran sudut $\theta$ radian adalah $\theta/2$. Hubungan proporsi ini dapat diperoleh dari partisi sudut-sudut yang sama oleh rotasi: sektor dengan sudut pecahan rasional dari putaran memiliki pecahan luas yang sama; kontinuitas ukuran ketika batas sektor bergerak memperluasnya ke sudut real. Jadi parameter tersebut cocok dengan ukuran radian yang kita gunakan pada Precalculus, tanpa memerlukan rumus turunan trig.
+
+Dengan demikian $C=\cos$, $S=\sin$ pada setengah putaran atas.
+
+##### Turunan sinus dan kosinus dari invers
+
+Karena $B'(u)=-1/\sqrt{1-u^2}$ taknol pada interior, teorema invers memberi
+
+```math
+C'(\theta)=\frac1{B'(C(\theta))}
+=-\sqrt{1-C(\theta)^2}
+=-S(\theta).
+```
+
+Untuk $0\lt \theta\lt \pi$, $S(\theta)\gt 0$, sehingga aturan rantai memberi
+
+```math
+S'(\theta)=\frac{-C(\theta)C'(\theta)}{\sqrt{1-C(\theta)^2}}
+=C(\theta).
+```
+
+Tidak ada pembagian oleh nol pada dalil interior. Nilai di ujung: $C(0)=1,S(0)=0,C(\pi)=-1,S(\pi)=0$. Karena $A(0)=\pi/4$, $B(0)=\pi/2$, sehingga $C(\pi/2)=0,S(\pi/2)=1$.
+
+##### Memperluas fungsi ke seluruh real
+
+Pada $[\pi,2\pi]$ definisikan
+
+```math
+C(\theta)=C(2\pi-\theta),\qquad
+S(\theta)=-S(2\pi-\theta)
+```
+
+dengan ruas kanan menggunakan fungsi setengah putaran atas yang sudah didefinisikan. Kemudian perpanjang periodik dengan periode $2\pi$.
+
+Pada interior interval, aturan rantai memeriksa $C'=-S$, $S'=C$ tetap berlaku. Di titik sambungan, kontinuitas kedua fungsi sudah ada dan limit turunan dari kedua sisi sama (misalnya $C'\to0,S'\to1$ dekat 0). Teorema perluasan turunan dari CI07 membuktikan turunan juga ada pada titik sambungan, dengan nilai tersebut.
+
+Maka seluruh real memenuhi
+
+```math
+(\cos\theta)'=-\sin\theta,\qquad
+(\sin\theta)'=\cos\theta.
+```
+
+Jadi hasil yang dulu dibuktikan lewat limit geometris dapat pula diperoleh dari integral luas.
+
+##### Identitas penjumlahan sebagai hasil diferensial
+
+Ada jalan pemeriksaan tambahan. Tetapkan $\beta$ dan definisikan
+
+```math
+U(x)=C(x+\beta),\qquad
+V(x)=C(x)C(\beta)-S(x)S(\beta).
+```
+
+Dari hukum turunan yang baru diperoleh, keduanya memenuhi $y''+y=0$ dan memiliki nilai awal serta turunan awal yang sama: $C(\beta)$ dan $-S(\beta)$. Keunikan solusi harmonik (CI06/08), dibuktikan melalui energi selisih, memberi $U=V$.
+
+Identitas untuk sinus diperoleh dengan cara sama atau dengan menurunkan identitas kosinus. Jadi konstruksi integral tidak menghasilkan fungsi yang berbeda dari trig biasa.
+
+##### Arctan sebagai integral dan identitas pi
+
+Karena turunan arctan $1/(1+t^2)$ dan $\arctan0=0$, FTC II memberi
+
+```math
+\int_0^x\frac{dt}{1+t^2}=\arctan x.
+```
+
+Pada $x=1$, cabang utama arctan memberi $\pi/4$. Maka
+
+```math
+\pi=4\int_0^1\frac{dt}{1+t^2}.
+```
+
+Rumus ini memberikan representasi $\pi$ yang berbeda dari luas lingkaran. Cara menghitung pendekatan $\pi$ melalui deret Leibniz dan batas galat khusus akan dilakukan dalam Calculus II. Kita tidak perlu mengasumsikan deret itu untuk membuktikan identitas integral.
+
+#### 10.1 C.4 — Antiturunan invers dan identitas luas
+
+Misalkan $f$ kontinu dan naik ketat pada interval $[a,b]$. Fungsi $g=f^{-1}$ kontinu dan naik ketat pada $[f(a),f(b)]$. Ada identitas luas yang menghubungkan integral dari keduanya:
+
+```math
+\boxed{\int_a^b f(x)\,dx+
+\int_{f(a)}^{f(b)}g(y)\,dy
+=bf(b)-af(a).}
+```
+
+##### Bukti dengan partisi, tidak memerlukan turunan invers
+
+Ambil partisi $a=x_0\lt \cdots\lt x_n=b$ dan $y_i=f(x_i)$. Karena $f$ naik ketat, daftar $y_i$ membentuk partisi citra.
+
+Jumlah bawah untuk $f$ pada partisi $x$ memakai nilai $y_{i-1}$; jumlah atas untuk $g$ pada partisi $y$ memakai nilai $x_i$.
+
+Suku ke-$i$ dari kedua jumlah tersebut jika digabung ialah
+
+```math
+\begin{aligned}
+y_{i-1}(x_i-x_{i-1})+x_i(y_i-y_{i-1})
+&=x_iy_i-x_{i-1}y_{i-1}.
+\end{aligned}
+```
+
+Penjumlahan semua suku berteleskop, jadi jumlah bawah dan atas gabungan tepat
+
+```math
+x_ny_n-x_0y_0=bf(b)-af(a).
+```
+
+Ketika mesh partisi $x$ menuju nol, mesh partisi $y$ juga menuju nol karena $f$ kontinu seragam pada interval tertutup. Kontinuitas $f,g$ memastikan jumlah Darboux masing-masing menuju integral. Ambil limit; identitas terbukti.
+
+Bukti ini penting karena tidak mengasumsikan $f'$ atau $g'$ ada. Misalnya invers akar kubik dapat mempunyai arah vertikal di nol dan identitas luas masih berlaku.
+
+##### Contoh
+
+Untuk $f(x)=x^3$ pada $[0,2]$, invers $g(y)=\sqrt[3]y$ pada $[0,8]$. Identitas memberi
+
+```math
+\int_0^8\sqrt[3]y\,dy
+=2\cdot8-\int_0^2x^3\,dx
+=16-4=12.
+```
+
+Hasil tersebut cocok dengan antiturunan $3y^{4/3}/4$.
+
+##### Bentuk antiturunan invers
+
+Jika $F'=f$ pada interval, dan $g=f^{-1}$ diferensiabel pada domain citranya, definisikan
+
+```math
+G(y)=yg(y)-F(g(y)).
+```
+
+Aturan produk dan rantai memberi
+
+```math
+\begin{aligned}
+G'(y)&=g(y)+yg'(y)-f(g(y))g'(y)\\
+&=g(y)+yg'(y)-yg'(y)=g(y).
+\end{aligned}
+```
+
+Jadi $G$ adalah antiturunan dari $g$. Rumus ini benar pada interval tempat syarat diferensiabilitas dan invers berlaku. Identitas luas sebelumnya mengizinkan hasil integral sekalipun invers tidak diferensiabel di beberapa titik.
+
+Contoh: $f(x)=e^x$, $F(x)=e^x$, invers $g(y)=\ln y$, $y\gt 0$. Maka
+
+```math
+\int\ln y\,dy=y\ln y-y+C.
+```
+
+Periksa sendiri melalui turunan hasil. Metode integrasi parsial akan dibahas sistematis di Calculus II; contoh ini berasal dari identitas invers dan aturan produk.
+
+##### Ketaksamaan Young
+
+William Henry Young adalah matematikawan yang namanya dipakai untuk ketaksamaan berikut. Untuk $f$ kontinu, naik ketat pada interval nonnegatif dari nol dan $f(0)=0$, misalkan $a\ge0$ berada dalam domain dan $b\ge0$ berada dalam citra. Jika $g=f^{-1}$, maka 
+
+```math
+\boxed{ab\le\int_0^a f(x)\,dx+\int_0^b g(y)\,dy}.
+```
+
+Kesamaan tepat ketika $b=f(a)$.
+
+Bukti: letakkan $c=g(b)$, sehingga $f(c)=b$. Identitas luas pada $[0,c]$ memberi
+
+```math
+\int_0^c f+\int_0^b g=cb.
+```
+
+Maka selisih ruas kanan dan $ab$ ialah
+
+```math
+\int_c^a(f(x)-b)\,dx.
+```
+
+Jika $a\gt c$, integran positif pada $(c,a]$ dan integral positif. Jika $a\lt c$, integran negatif pada $[a,c)$ tetapi orientasi berbalik, sehingga integral juga positif. Jika $a=c$, integral nol. Kesamaan tepat ketika $a=c$, yaitu $b=f(a)$.
+
+Untuk $f(x)=x^{p-1}$ pada $x\ge0$ dengan $p\gt 1$, invers $g(y)=y^{1/(p-1)}$. Tetapkan $q=p/(p-1)$, sehingga $1/p+1/q=1$. Perhitungan integral memberi
+
+```math
+ab\le\frac{a^p}{p}+\frac{b^q}{q}.
+```
+
+Ini adalah bentuk pangkat ketaksamaan Young; kesamaan saat $b=a^{p-1}$. Penggunaan lanjut pada norma dan Hölder integral akan ditempatkan sesuai prasyarat.
+
+#### Latihan bertingkat
+
+1. Hitung luas antara $x^2$ dan $4$ pada $[-2,2]$.
+2. Hitung luas antara $x^2-1$ dan $x$ pada $[-1,2]$; pisahkan tanda melalui akar perpotongan.
+3. Hitung luas antara $x^3$ dan $x$ pada $[-1,1]$.
+4. Dengan irisan horizontal, hitung luas antara $x=y^2$ dan $x=3y$ untuk $0\le y\le3$.
+5. Hitung luas daerah yang dibatasi $y=x^2$ dan $y=4-x^2$.
+6. Dua kurva $y=x^2$ dan $y=2x^2$ pada kuadran pertama; cari $k\gt 2$ sehingga kurva $y=kx^2$ membagi dua area vertikal/horizontal melalui kurva tengah seperti bagian C.1.
+7. Dari definisi $L(x)=\int_1^x dt/t$, hitung $L'(4)$.
+8. Buktikan $L(1/x)=-L(x)$ dari hukum produk.
+9. Buktikan $L(x^n)=nL(x)$ untuk bilangan bulat negatif, tanpa memakai eksponensial.
+10. Buktikan fungsi $L$ surjektif ke real menggunakan $L(3)\gt 0$.
+11. Jika $L(a)=1,L(b)=2$, hitung $L(ab)$ dan $L(a/b)$.
+12. Buktikan $L(1/4)=-2L(2)$.
+13. Gunakan batas integral $1/2\le1/t\le1$ pada $[1,2]$ untuk membatasi $\ln2$.
+14. Buktikan $\ln x\le x-1$ untuk $0\lt x\lt 1$ menggunakan orientasi integral.
+15. Buktikan bila $G'(x)=1/x$ pada $(0,\infty)$ dan $G(1)=0$, maka $G=L$.
+16. Untuk $f(x)=2+x$ pada $[0,2]$, temukan nilai rata-rata $m$ dan batas rata-rata $\ln f$ dari Jensen integral.
+17. Beri contoh fungsi positif Riemann-integrabel yang logaritmanya tidak terbatas.
+18. Hitung nilai $A(0),A(1),A(-1)$ untuk luas sektor unit.
+19. Turunkan $A'(u)$ memakai FTC dan aturan hasil kali, untuk $|u|\lt 1$.
+20. Gunakan $B=2A$ dan identitas $B(C(\theta))=\theta$ untuk mengungkap turunan $C$ melalui teorema invers.
+21. Dari $S=\sqrt{1-C^2}$, turunkan $S'$ pada interior.
+22. Buktikan bahwa definisi periodik sektor memberi turunan yang sama pada $\theta=\pi$ dari kedua sisi.
+23. Hitung $\int_0^{\sqrt3}dt/(1+t^2)$.
+24. Hitung $\int_0^1\sqrt[3]x\,dx$ menggunakan identitas integral invers.
+25. Hitung $\int_1^4\sqrt y\,dy$ melalui invers $x^2$ pada $[1,2]$.
+26. Untuk $f(x)=2x+3$ pada $[0,2]$, verifikasi identitas integral invers.
+27. Hitung antiturunan $\arctan y$ memakai invers $f(x)=\tan x$ pada $(-\pi/2,\pi/2)$ dan antiturunan $F(x)=-\ln\cos x$.
+28. Buktikan identitas Young untuk $f(x)=x^2$ pada $x\ge0$, menghitung kedua integral secara eksplisit.
+29. Pada soal 28, apakah $a=2,b=4$ mencapai kesamaan?
+30. Gunakan Young dengan $p=2$ untuk memperoleh $2ab\le a^2+b^2$. Beri contoh kesamaan.
+31. Buktikan Young dengan $p=3,q=3/2$ dan tentukan kondisi kesamaannya.
+32. Misalkan $f$ kontinu naik ketat tetapi tidak diferensiabel di satu titik. Apakah identitas integral invers tetap berlaku? Jelaskan.
+33. Hitung $\int_{1}^{e}\ln x\,dx$ memakai antiturunan invers.
+34. Buktikan antiturunan invers dengan diferensiasi langsung dari $G(y)=yg(y)-F(g(y))$.
+35. Jelaskan mengapa rumus antiturunan invers berbentuk diferensial tidak langsung dapat diturunkan di titik $g'$ tidak ada, walaupun identitas luas mungkin berlaku.
+36. Buktikan luas antara dua kurva kontinu tidak negatif dan nol tepat jika kedua fungsi sama di seluruh interval (anggap $a\lt b$).
+37. Jika $f(x)\ge 2$ kontinu pada $[1,3]$, buktikan rata-rata $\ln f\le\ln$ rata-rata $f$ dan jelaskan syarat kesamaan.
+38. Beri contoh fungsi tak konstan yang integralnya nol pada interval, tetapi luas geometris positif; hitung keduanya.
+39. Dengan definisi integral log, buktikan $\int_a^{ab}dt/t=\ln b$ untuk $a,b\gt 0$ dan jelaskan orientasi ketika $b\lt 1$.
+40. Buktikan dari FTC bahwa $\int_0^1(1+t^2)^{-1}\,dt=\pi/4$. Mengapa ini bukan deret Leibniz?
+
+#### Pembahasan latihan
+
+**1.** Kurva atas 4 dan bawah $x^2$. Integral $[4x-x^3/3]_{-2}^2=32/3$.
+
+**2.** Selisih $x^2-x-1$ berakar $r_-=(1-\sqrt5)/2$, $r_+=(1+\sqrt5)/2$, keduanya dalam interval. Antiturunan $F=x^3/3-x^2/2-x$. Luas $F(r_-)-F(-1)+F(r_-)-F(r_+)+F(2)-F(r_+)$. Dengan $r^2=r+1,r^3=2r+1$, $F(r)=-5r/6-1/6$. Maka $2[F(r_-)-F(r_+)]+F(2)-F(-1)=5\sqrt5/3-3/2$, nilai positif.
+
+**3.** Pada $(0,1)$, $x\gt x^3$; pada $(-1,0)$, $x^3\gt x$. Simetri memberi luas $2\int_0^1(x-x^3)\,dx=1/2$.
+
+**4.** $[3y^2/2-y^3/3]_0^3=27/2-9=9/2$.
+
+**5.** Perpotongan $x^2=4-x^2$ memberi $x=\pm\sqrt2$. Luas $\int_{-\sqrt2}^{\sqrt2}(4-2x^2)\,dx=16\sqrt2/3$.
+
+**6.** Luas vertikal $X^3/3$. Luas horizontal dari 0 hingga $2X^2$ ialah $(4/3)X^3(1-\sqrt{2/k})$. Samakan: $1=4(1-\sqrt{2/k})$, sehingga $\sqrt{2/k}=3/4$ dan $k=32/9$.
+
+**7.** FTC I memberi $L'(4)=1/4$.
+
+**8.** $0=L(1)=L(x\cdot1/x)=L(x)+L(1/x)$.
+
+**9.** Untuk $n=-m$ dengan $m\gt 0$, $L(x^{-m})=L(1/x^m)=-L(x^m)=-mL(x)=nL(x)$.
+
+**10.** Karena $L(3)=\int_1^3dt/t\gt 0$, $L(3^n)=nL(3)\to+\infty$ dan $L(3^{-n})\to-\infty$. Kontinuitas dan IVT memberi setiap nilai real.
+
+**11.** $L(ab)=3$ dan $L(a/b)=1-2=-1$.
+
+**12.** $L(1/4)=-L(4)=-L(2^2)=-2L(2)$.
+
+**13.** Integralkan kedua batas selama interval panjang satu: $1/2\le\ln2\le1$ (sebenarnya ketat).
+
+**14.** Pada $(x,1)$, $1/t\gt 1$. Maka $\ln x=-\int_x^1dt/t\lt -(1-x)=x-1$.
+
+**15.** Turunan $G-L$ nol pada interval positif; MVT memberi konstanta, dan nilai di 1 nol.
+
+**16.** $m=(1/2)\int_0^2(2+x)\,dx=(1/2)(4+2)=3$. Rata-rata $\ln f\le\ln3$ (ketat karena $f$ tidak konstan).
+
+**17.** $f(x)=x$ bila $0\lt x\le1$, $f(0)=1$. Ia positif dan perubahan satu titik tidak merusak Riemann integrability, tetapi $\ln f(x)\to-\infty$ dekat nol.
+
+**18.** $A(0)=\int_0^1\sqrt{1-t^2}\,dt=\pi/4$; $A(1)=0$; $A(-1)=\int_{-1}^1\sqrt{1-t^2}\,dt=\pi/2$.
+
+**19.** Dari aturan hasil kali, turunan suku segitiga $\tfrac12(\sqrt{1-u^2}-u^2/\sqrt{1-u^2})$. FTC memberi turunan integral $-\sqrt{1-u^2}$. Gabungan adalah $-1/(2\sqrt{1-u^2})$.
+
+**20.** $B'(u)=-1/\sqrt{1-u^2}$ pada interior. Jika $0\lt \theta\lt \pi$, $C'(\theta)=1/B'(C(\theta))=-\sqrt{1-C(\theta)^2}=-S(\theta)$.
+
+**21.** $S'=-CC'/\sqrt{1-C^2}$, dan $C'=-S$, sehingga $S'=C$ karena $S\gt 0$.
+
+**22.** Di kiri $\pi$, $C'=-S\to0,S'=C\to-1$. Definisi pantulan kanan membuat limit yang sama: $C'(\theta)=-C'(2\pi-\theta)=-S(\theta)$, $S'(\theta)=S'(2\pi-\theta)=C(\theta)$. Fungsi kontinu pada sambungan, dan teorema perluasan turunan memberi $C'(\pi)=0,S'(\pi)=-1$.
+
+**23.** $\arctan\sqrt3-\arctan0=\pi/3$.
+
+**24.** Identitas dengan $f(x)=x^3$ pada $[0,1]$ memberi $\int_0^1\sqrt[3]x\,dx=1-\int_0^1 x^3\,dx=3/4$.
+
+**25.** Identitas memberi $\int_1^4\sqrt y\,dy=2\cdot4-1\cdot1-\int_1^2 x^2\,dx=7-7/3=14/3$.
+
+**26.** $\int_0^2(2x+3)\,dx=10$. Invers $g(y)=(y-3)/2$ pada $[3,7]$; integral $\int_3^7(y-3)/2\,dy=4$. Jumlah 14 sama dengan $2\cdot7-0\cdot3$.
+
+**27.** $G(y)=y\arctan y+\ln\cos(\arctan y)$. Pada cabang utama, $\cos(\arctan y)=1/\sqrt{1+y^2}\gt 0$. Maka
+
+```math
+\int\arctan y\,dy=y\arctan y-\frac12\ln(1+y^2)+C.
+```
+
+**28.** Invers $\sqrt y$, jadi identitas Young berbentuk $ab\le a^3/3+2b^{3/2}/3$, untuk $a,b\ge0$. Kesamaan $b=a^2$.
+
+**29.** Ya, $b=4=a^2$. Ruas kanan $8/3+2(8)/3=8$, sama dengan $ab$.
+
+**30.** $p=q=2$, jadi $ab\le(a^2+b^2)/2$. Kalikan 2. Kesamaan ketika $a=b$ untuk $a,b\ge0$; versi real sembarang juga benar dari $(a-b)^2\ge0$.
+
+**31.** Dengan $p=3$, $q=3/2$, hasilnya sama seperti soal 28: $ab\le a^3/3+(2/3)b^{3/2}$, kesamaan saat $b=a^2$.
+
+**32.** Ya, karena bukti partisi hanya memerlukan kontinuitas dan naik ketat agar invers kontinu dan mesh citra menuju nol. Tidak ada turunan yang digunakan.
+
+**33.** $[x\ln x-x]_1^e=(e-e)-(0-1)=1$.
+
+**34.** $G'=g+yg'-F'(g)g'=g+yg'-f(g)g'=g$, sebab $f(g(y))=y$.
+
+**35.** Pembuktian turunan menggunakan $g'$ melalui aturan rantai dan produk. Jika $g'$ tidak ada, pembuktian tidak terpenuhi. Namun identitas partisi tidak memakai turunan, sehingga masih berlaku untuk invers kontinu monoton.
+
+**36.** Integral $|f-g|$ tidak negatif. Jika $f-g$ tidak nol di suatu titik, kontinuitas menjamin nilai mutlak sedikitnya konstanta positif pada suatu interval kecil yang memiliki panjang positif. Maka integral positif. Jika identik nol, integral nol.
+
+**37.** Karena $f\ge2$ kontinu, $\ln f$ kontinu. Pilih $m=\int_1^3 f/2\gt 0$. Ketaksamaan tangen $\ln f\le\ln m+(f-m)/m$ dan integrasi memberi hasil. Kesamaan iff $f$ konstan pada interval karena gap tangen hanya nol saat $f=m$.
+
+**38.** $f(x)=x$ pada $[-1,1]$. Integral bertanda nol karena fungsi ganjil; luas $\int_{-1}^1|x|\,dx=1$.
+
+**39.** FTC/hukum log memberi $\ln(ab)-\ln a=\ln b$. Bila $b\lt 1$, $ab\lt a$ sehingga integral berorientasi negatif, sesuai $\ln b\lt 0$.
+
+**40.** Antiturunan arctan, sehingga $\arctan1-\arctan0=\pi/4$. Ini evaluasi integral tertutup; deret Leibniz memerlukan representasi deret atau identitas geometri dengan kontrol sisa, yang belum digunakan.
+
+#### Evaluasi bagian C
+
+1. Hitung luas antara $y=x^2$ dan $y=1-x^2$.
+2. Buktikan fungsi $L$ dari integral memiliki hukum produk melalui MVT.
+3. Buktikan $L$ sama dengan logaritma prior CI06.
+4. Gunakan definisi integral sektor untuk menghitung $B'(u)$.
+5. Buktikan turunan kosinus dari teorema invers sektor.
+6. Hitung $\int_0^1x^{1/4}\,dx$ melalui identitas invers dengan $f(x)=x^4$.
+7. Cari antiturunan $\ln x$ melalui rumus invers.
+8. Untuk $f(x)=x^3$, gunakan Young untuk mendapatkan ketaksamaan $ab\le a^4/4+3b^{4/3}/4$.
+9. Beri penyangkal bila seseorang mencoba memakai rata-rata log untuk fungsi positif integrabel tanpa memeriksa integrabilitas log.
+10. Jelaskan secara singkat bagaimana konstruksi trig integral tidak menjadi lingkaran pembuktian.
+
+#### Kunci evaluasi
+
+**1.** Perpotongan $\pm1/\sqrt2$, selisih $1-2x^2$ nonnegatif di antaranya. Integral $2[x-2x^3/3]_0^{1/\sqrt2}=2\sqrt2/3$.
+
+**2.** $H(x)=L(ax)-L(x)-L(a)$ memiliki turunan $a/(ax)-1/x=0$ dan $H(1)=0$. Maka $H=0$ di interval positif.
+
+**3.** Keduanya memiliki turunan $1/x$ dan nilai nol di 1. MVT menunjukkan selisihnya konstan nol, sehingga sama.
+
+**4.** $A'(u)=-1/(2\sqrt{1-u^2})$ berdasarkan FTC, hasil kali, dan rantai. Karena $B=2A$, turunannya $-1/\sqrt{1-u^2}$ pada interior.
+
+**5.** Kosinus adalah invers $B$ pada $[0,\pi]$. Di interior rumus invers memberi $C'=-\sqrt{1-C^2}=-S$. Tidak memakai turunan trig sebagai premis.
+
+**6.** $\int_0^1 x^{1/4}\,dx=1-\int_0^1x^4\,dx=1-1/5=4/5$.
+
+**7.** $f=e^x,F=e^x,g=\ln y$. Maka $yg(y)-F(g(y))=y\ln y-y$ pada $y\gt 0$.
+
+**8.** Invers $y^{1/3}$, kedua integral $a^4/4$ dan $3b^{4/3}/4$. Ketaksamaan Young memberi hasil untuk $a,b\ge0$; sama ketika $b=a^3$.
+
+**9.** Fungsi $f(x)=x$ untuk $0\lt x\le1$, $f(0)=1$ positif dan Riemann-integrabel, tetapi $\ln f$ tidak terbatas. Jadi integral biasa dari log belum tersedia.
+
+**10.** Definisikan luas sektor melalui integral dari akar kuadrat saja, hitung turunannya dengan FTC, definisikan kosinus sebagai invers dan sinus sebagai koordinat atas. Teorema inverse derivative serta aturan rantai memberi turunan trig. Kesetaraan dengan konstruksi geometris mengikuti proporsi luas sektor dan arah; tidak memakai rumus turunan trig.
+
+**Gerbang:** minimal 32/40, dan pahami hipotesis integral biasa serta bukti invers. Jangan memakai hasil Taylor, integrasi tak wajar, atau teknik lanjut sebelum domain berikutnya.
+
+#### Catatan sumber
+
+- R4 Michael Spivak, *Calculus*, Ch13 problems pp273–281 khususnya P21–22 pp276–277 (inverse area dan Young), Ch14 problems pp295–302 khususnya P14–18 pp298–299 (antiturunan invers, area biseksi, FTC), Ch12 P21 p242; Ch15 pp303–315 (konstruksi luas sektor), Ch18 pp339–351 dan P35–36 pp359 (log integral dan Jensen). Bagian aktual dibaca, bukti dan latihan ditulis baru.
+- R3 Thompson–Gardner, *Calculus Made Easy*, XIX pp210–226 (area melalui integral) aktual dibaca. R7 Courant–Robbins, VIII §§5–6 pp436–452 (primitive/FTC, arctan dan log integral), OCR aktual tim. Deret log/Leibniz, integral tak wajar, panjang lengkung, polar area serta volume lanjut tidak diklaim menyeluruh dalam bab ini.
+
+[Kembali ke peta Calculus I](books/calculus-1/README.md).
+
+### Bab 10.1 D — Persamaan integral, kondisi awal dan verifikasi
+
+Integral tidak hanya berguna untuk luas. Ia memungkinkan kita menyatakan nilai fungsi sebagai nilai awal ditambah akumulasi perubahan. Dalam banyak model, laju perubahan sendiri bergantung pada nilai yang belum diketahui. Persamaan integral dan diferensial memberi dua cara untuk menyatakan ketergantungan tersebut.
+
+#### 10.1 D.1 — Dari persamaan diferensial ke persamaan integral
+
+Jika $y$ diferensiabel pada interval yang memuat $a$, dengan $y'$ kontinu dan
+
+```math
+y'(x)=g(x),\qquad y(a)=y_0,
+```
+
+maka FTC II memberi
+
+```math
+y(x)=y_0+\int_a^x g(t)\,dt.
+```
+
+Sebaliknya, apabila $g$ kontinu, ruas kanan diferensiabel menurut FTC I, turunannya $g(x)$, dan di $x=a$ integral nol. Jadi persamaan integral ini setara dengan persamaan diferensial dan nilai awal.
+
+Bila laju bergantung pada $y$, misalnya
+
+```math
+y'(x)=F(x,y(x)),\qquad y(a)=y_0,
+```
+
+dan fungsi komposit $F(x,y(x))$ kontinu, kita dapat menulis
+
+```math
+y(x)=y_0+\int_a^x F(t,y(t))\,dt.
+```
+
+Ini disebut persamaan integral, sebab fungsi yang dicari muncul di dalam integral. Rumus tersebut tidak otomatis memberi bentuk eksplisit solusi.
+
+Sebaliknya, jika $y$ kontinu dan ruas kanan terintegral dengan integran kontinu, FTC menunjukkan bahwa setiap solusi persamaan integral adalah solusi diferensial dari masalah nilai awal.
+
+**Batas:** kita membuktikan ekuivalensi dengan asumsi kontinuitas yang sesuai. Teorema keberadaan dan keunikan umum untuk semua fungsi $F$ memerlukan materi ODE yang lebih lanjut.
+
+##### Contoh sederhana
+
+Cari fungsi kontinu yang memenuhi
+
+```math
+y(x)=3+\int_0^x 2t\,dt.
+```
+
+FTC langsung mengevaluasi integral $x^2$, sehingga $y=3+x^2$. Ia memenuhi $y'=2x$ dan $y(0)=3$.
+
+Sekarang misalkan fungsi memenuhi
+
+```math
+y(x)=2+\int_0^x 3y(t)\,dt.
+```
+
+Karena $y$ kontinu, FTC memberi $y'=3y$, nilai awal 2. Dari CI06/08, solusi unik $y=2e^{3x}$. Verifikasi dengan integral:
+
+```math
+2+\int_0^x6e^{3t}\,dt
+=2+2(e^{3x}-1)=2e^{3x}.
+```
+
+Kedua arah jelas.
+
+##### Contoh dengan batas berubah
+
+Definisikan $H(x)=\int_{x}^{2x}(1+t^2)\,dt$ pada seluruh real. Aturan batas berubah (FTC dan rantai) memberi
+
+```math
+H'(x)=2(1+4x^2)-(1+x^2)=1+7x^2.
+```
+
+Karena $H(0)=0$, antiturunan dengan nilai awal memberi $H=x+7x^3/3$. Periksa melalui evaluasi langsung $[t+t^3/3]_x^{2x}$. Ini contoh mencari fungsi integral melalui turunannya dan satu nilai.
+
+#### 10.1 D.2 — Hubungan separabel dengan antiturunan
+
+Istilah *separabel* berasal dari Latin *separare*, memisahkan. Dalam persamaan diferensial tertentu, faktor yang berkaitan dengan fungsi $y$ dapat dikumpulkan pada satu sisi.
+
+Misalkan fungsi diferensiabel $y(x)$ memenuhi
+
+```math
+q(y(x))\,y'(x)=p(x)
+```
+
+pada suatu interval, dengan $P'=p$ dan $Q'=q$. Aturan rantai langsung memberi
+
+```math
+\frac d{dx}Q(y(x))=\frac d{dx}P(x).
+```
+
+Maka turunan $Q(y(x))-P(x)$ nol. MVT menunjukkan
+
+```math
+\boxed{Q(y(x))=P(x)+C}
+```
+
+untuk suatu konstanta pada interval. Sebaliknya, jika fungsi diferensiabel $y$ memenuhi identitas tersebut, aturan rantai menghasilkan persamaan awal.
+
+Kita tidak memperlakukan simbol $dy$ dan $dx$ sebagai pecahan kecil taknol yang dapat selalu dicoret. Argumen sebenarnya adalah rantai, antiturunan, dan fungsi dengan turunan nol.
+
+##### Contoh dengan cabang solusi
+
+Cari solusi yang memenuhi
+
+```math
+(y+2)y'=x+1,\qquad y(0)=0.
+```
+
+Ambil $Q(y)=y^2/2+2y$ dan $P(x)=x^2/2+x$. Nilai awal memberi $C=0$.
+
+```math
+\frac12y^2+2y=\frac12x^2+x.
+```
+
+Kalikan 2 dan lengkapi kuadrat:
+
+```math
+(y+2)^2=(x+1)^2+3.
+```
+
+Ruas kanan selalu positif. Jadi dua fungsi kandidat
+
+```math
+y=-2\pm\sqrt{(x+1)^2+3}.
+```
+
+Nilai awal nol hanya cocok cabang positif. Selain itu, solusi kontinu tidak dapat berganti tanda $y+2$ karena ruas kanan positif. Cabang yang diminta:
+
+```math
+y(x)=-2+\sqrt{(x+1)^2+3}.
+```
+
+Periksa $y'=(x+1)/\sqrt{(x+1)^2+3}$, sehingga $(y+2)y'=x+1$. Solusi terdefinisi dan diferensiabel untuk semua real. Perhitungan cabang dan verifikasi sama pentingnya dengan integrasi.
+
+##### Contoh domain yang berhenti
+
+Cari solusi $yy'=-x$ dan $y(0)=2$. Antiturunan memberi
+
+```math
+\frac12 y^2=-\frac12 x^2+C,\qquad C=2.
+```
+
+Maka $x^2+y^2=4$. Nilai awal positif memilih $y=\sqrt{4-x^2}$ pada $(-2,2)$. Turunan $y'=-x/\sqrt{4-x^2}$ sah pada interior itu dan memenuhi persamaan.
+
+Di $x=\pm2$, nilai $y=0$. Andaikan turunan hingga ada dan persamaan masih berlaku, ruas kiri $yy'=0$ tetapi ruas kanan $\mp2$ tidak nol. Kontradiksi. Tidak ada perluasan solusi diferensiabel pada interval melewati batas tersebut. Rumus antiturunan memberi relasi; domain real dan diferensiabilitas harus dipilih kembali.
+
+##### Kehilangan solusi bila membagi nol
+
+Untuk $y'=y$, memisahkan dengan membagi $y$ menghasilkan $y'/y=1$. Ini sah hanya bila $y\ne0$ pada interval. Solusi nol identik juga memenuhi persamaan awal tetapi akan hilang jika pembagian dilakukan tanpa memeriksa kasus.
+
+Pembuktian $y'=y$ menggunakan $e^{-x}y(x)$ dengan turunan nol (CI06) tidak membagi dengan $y$, sehingga mencakup semua kondisi awal. Ini contoh bahwa metode yang berbeda dapat mempunyai batas domain yang berbeda.
+
+#### 10.1 D.3 — Akumulasi berulang tanpa mengasumsikan pertukaran integral
+
+Misal $g$ kontinu pada interval dari $0$ ke $x$ (dan diperluas secara kontinu pada lingkungan yang diperlukan). Definisikan
+
+```math
+F(x)=\int_0^x\left(\int_0^t g(u)\,du\right)dt.
+```
+
+Dengan FTC, $F''(x)=g(x)$ dan $F(0)=F'(0)=0$.
+
+Kita dapat menulisnya sebagai satu integral berbobot:
+
+```math
+F(x)=\int_0^x(x-u)g(u)\,du.
+```
+
+Untuk membuktikan tanpa menukar urutan integral, uraikan ruas kanan menjadi
+
+```math
+H(x)=x\int_0^xg(u)\,du-\int_0^xu g(u)\,du.
+```
+
+Aturan produk dan FTC memberi
+
+```math
+H'(x)=\int_0^xg(u)\,du+xg(x)-xg(x)
+=\int_0^xg(u)\,du.
+```
+
+Jadi $H'=F'$ dan $H(0)=F(0)$, sehingga MVT menunjukkan $H=F$. Ini identitas akumulasi berulang yang akan berguna untuk posisi dari percepatan. Ia tidak membutuhkan teorema umum pertukaran integral dua variabel.
+
+Sebagai contoh, jika $g(u)=u$, maka integral berbobot
+
+```math
+F(x)=\int_0^x(x-u)u\,du
+=x\frac{x^2}{2}-\frac{x^3}{3}=\frac{x^3}{6}.
+```
+
+Turunan keduanya $x$, cocok dengan $g(x)$.
+
+##### Pengayaan: karakterisasi Schwarzian nol
+
+Pada CI05, kita mempelajari operator Schwarzian dan bahwa transformasi pecahan linear mempunyai Schwarzian nol. Dapatkah arah kebalikannya dibuktikan?
+
+Andaikan $f$ tiga kali diferensiabel pada interval, $f'(x)\ne0$ untuk semua $x$, dan
+
+```math
+Sf=\frac{f'''}{f'}-\frac32\left(\frac{f''}{f'}\right)^2=0.
+```
+
+Karena $f'$ kontinu dan tidak nol, tandanya konstan $\sigma\in\{-1,1\}$. Definisikan
+
+```math
+w=|f'|^{-1/2}\gt 0.
+```
+
+Aturan rantai dan logaritmik memberi $w'/w=-f''/(2f')$. Diferensiasikan $w'=-(f''/(2f'))w$; setelah menggunakan aturan hasil bagi,
+
+```math
+\begin{aligned}
+w''&=-\frac12\left(\frac{f'''}{f'}-
+\left(\frac{f''}{f'}\right)^2\right)w
++\frac14\left(\frac{f''}{f'}\right)^2w\\
+&=-\frac12 Sf\cdot w=0.
+\end{aligned}
+```
+
+Dua kali menggunakan hasil turunan nol memberi $w=Ax+B$ pada interval, dengan $Ax+B\gt 0$. Maka
+
+```math
+f'=\frac{\sigma}{(Ax+B)^2}.
+```
+
+Jika $A=0$, $f'$ konstan taknol, jadi $f$ afin. Jika $A\ne0$, integrasikan:
+
+```math
+f(x)=C-\frac{\sigma}{A(Ax+B)}
+=\frac{CAx+CB-\sigma/A}{Ax+B}.
+```
+
+Jadi pada setiap interval nondegenerat, f adalah transformasi pecahan linear. Determinan koefisiennya $\sigma\ne0$. Titik yang membuat penyebut nol tidak termasuk interval. Pembuktian ini menjawab arah balik tanpa mengasumsikan solusi persamaan diferensial yang lebih umum.
+
+#### Latihan bertingkat
+
+1. Cari fungsi $y$ yang memenuhi $y(x)=7+\int_0^x3t^2\,dt$.
+2. Cari $y'$ dan $y(1)$ jika $y(x)=4+\int_1^x\sqrt{1+t^2}\,dt$.
+3. Tulis persamaan integral setara dengan $y'=5x^4$, $y(2)=9$; cari solusi.
+4. Jika $y(x)=\int_0^x y(t)\,dt$, dengan $y$ kontinu, buktikan $y=0$ pada interval yang memuat nol.
+5. Verifikasi $y=3e^{-2x}$ memenuhi $y(x)=3-2\int_0^x y(t)\,dt$.
+6. Misalkan $H(x)=\int_x^{3x}(2+t)\,dt$. Hitung $H'$ dan $H$ menggunakan $H(0)=0$.
+7. Buktikan bila $q(y)y'=p(x)$ dan $P'=p,Q'=q$, maka $Q(y)=P(x)+C$.
+8. Selesaikan $(y+1)y'=2x$ dengan $y(0)=1$; nyatakan cabang dan domain.
+9. Selesaikan $yy'=x$ dengan $y(0)=-3$; verifikasi.
+10. Selesaikan $yy'=-x$ dengan $y(0)=-3$; nyatakan domain interior dan alasan tidak dapat diperluas.
+11. Beri contoh persamaan yang kehilangan solusi bila kita membagi dengan $y$ tanpa memeriksa kasus nol.
+12. Cari relasi implisit solusi $(y^2+1)y'=2x$ dengan $y(0)=0$; buktikan ada satu cabang pada seluruh real.
+13. Untuk $F(x)=\int_0^x\int_0^t u^2\,du\,dt$, hitung bentuk polinomial dan verifikasi $F''$.
+14. Buktikan identitas akumulasi berbobot untuk $g$ kontinu seperti bagian D.3.
+15. Misalkan posisi awal $s(0)=1$, kecepatan awal $v(0)=2$, dan percepatan $g(t)=3t$. Tulis solusi dalam bentuk integral berbobot dan evaluasi.
+16. Buktikan $f(x)=\alpha x+\beta$ dengan $\alpha\ne0$ memiliki Schwarzian nol.
+17. Pada $x\gt 0$, hitung Schwarzian dari $f(x)=1/x$.
+18. Jelaskan mengapa asumsi $f'$ tidak nol diperlukan dalam karakterisasi Schwarzian.
+19. Jika $w=|f'|^{-1/2}=2x+1$ pada $x\gt 0$ dan $f'\gt 0$, cari $f$ dengan $f(1)=0$.
+20. Buktikan transformasi pecahan linear nondegenerat di interval tanpa pole sesuai bentuk hasil integrasi pada pengayaan.
+
+#### Solusi latihan
+
+**1.** $y=7+x^3$.
+
+**2.** FTC I memberi $y'=\sqrt{1+x^2}$, nilai $y(1)=4$.
+
+**3.** $y(x)=9+\int_2^x5t^4dt=9+x^5-32=x^5-23$.
+
+**4.** Karena $y$ kontinu, persamaan integral memberi $y'=y$ dan $y(0)=0$. Diferensiasi $e^{-x}y$ memberi nol, sehingga fungsi itu konstan nol, maka $y=0$.
+
+**5.** Ruas kanan $3-2\int_0^x3e^{-2t}dt=3+3(e^{-2x}-1)=3e^{-2x}$.
+
+**6.** $H'=3(2+3x)-(2+x)=4+8x$. Karena $H(0)=0$ dan domain real terhubung, $H=4x+4x^2$.
+
+**7.** Rantai memberi $(Q(y))'=q(y)y'=p=P'$. Selisih memiliki turunan nol, jadi konstanta pada interval.
+
+**8.** $\frac12y^2+y=x^2+C$. Nilai awal 1 memberi $C=3/2$. Lengkapi kuadrat $(y+1)^2=2x^2+4$. Nilai awal memilih $y=-1+\sqrt{2x^2+4}$ pada seluruh real; $y'=2x/\sqrt{2x^2+4}$ memeriksa persamaan.
+
+**9.** $y^2=x^2+9$. Karena $y(0)=-3$, cabang $y=-\sqrt{x^2+9}$ pada seluruh real, dengan $yy'=x$ langsung.
+
+**10.** $y^2=9-x^2$, nilai awal memilih $y=-\sqrt{9-x^2}$. Fungsi diferensiabel untuk $-3\lt x\lt 3$; di batas $y=0$ tetapi ruas kanan $-x\ne0$, sehingga tidak ada turunan hingga yang memenuhi relasi tersebut.
+
+**11.** $y'=y$ mempunyai solusi $y=0$ yang hilang jika langsung membagi dengan $y$ tanpa syarat.
+
+**12.** $y^3/3+y=x^2$ dari kondisi awal. Fungsi $H(t)=t^3/3+t$ kontinu naik ketat, citra seluruh real dan turunan $t^2+1\gt 0$. Jadi invers ada dan diferensiabel; $y=H^{-1}(x^2)$ adalah satu solusi global. Diferensiasi identitas memverifikasi ODE.
+
+**13.** Integral dalam $t^3/3$. Integral luar $F=x^4/12$. Turunan $F'=x^3/3$, $F''=x^2$.
+
+**14.** Kembangkan $\int_0^x(x-u)g(u)\,du=x\int_0^xg-\int_0^xu g$. Turunannya $\int_0^xg$ setelah dua suku batas saling membatalkan. Sama dengan turunan integral berulang, dan nilai awal keduanya nol; MVT memberi kesetaraan.
+
+**15.** $s(t)=1+2t+\int_0^t(t-u)3u\,du=1+2t+t^3/2$. Periksa $s'=2+3t^2/2$, $s''=3t$ dan nilai awal.
+
+**16.** $f'=\alpha\ne0$, $f''=f'''=0$, sehingga $Sf=0$.
+
+**17.** $f'=-1/x^2,f''=2/x^3,f'''=-6/x^4$. Rasio $f'''/f'=6/x^2$ dan $(f''/f')^2=4/x^2$. Selisih $6/x^2-1{,}5(4/x^2)=0$.
+
+**18.** Definisi operator membagi dengan $f'$; jika nol, rasio belum tentu bermakna. Bukti juga memakai $|f'|^{-1/2}$ yang membutuhkan nilai positif hingga. Karena itu pernyataan berlaku pada interval tanpa titik tersebut.
+
+**19.** $f'=(2x+1)^{-2}$. Antiturunan $f=C-1/[2(2x+1)]$. Dari $f(1)=0$, $C=1/6$. Jadi $f=1/6-1/(4x+2)$.
+
+**20.** Untuk $f(x)=(ax+b)/(cx+d)$ dengan $ad-bc\ne0$, turunan $f'=(ad-bc)/(cx+d)^2$. Pada interval tanpa pole, tanda $\sigma$ konstan, dan $w=|cx+d|/\sqrt{|ad-bc|}$ adalah fungsi afin positif. Maka $w''=0$, sehingga melalui identitas $w''=-Sf\,w/2$ didapat $Sf=0$. Kasus $c=0$ termasuk fungsi afin.
+
+#### Evaluasi integratif Bab 10
+
+##### A — FTC dan antiturunan
+
+1. Misalkan $f$ Riemann-integrabel pada $[0,1]$ dan $|f|\le4$. Buktikan fungsi akumulasi $F(x)=\int_0^xf$ Lipschitz.
+2. Buktikan FTC I di titik kontinuitas $c$ dengan hasil bagi rata-rata integral.
+3. Berikan fungsi Riemann-integrabel diskontinu di satu titik, tetapi fungsi akumulasinya diferensiabel di titik tersebut.
+4. Buktikan FTC II bila terdapat antiturunan diferensiabel dan turunannya Riemann-integrabel, menggunakan MVT pada subinterval partisi.
+5. Tentukan semua antiturunan $1/x$ pada $\mathbb R\setminus\{0\}$.
+6. Evaluasi $\int_0^2(3x^2+2x-1)\,dx$.
+7. Cari antiturunan $(x^2+1)^{3/2}x$ dengan substitusi.
+8. Hitung $\int_1^2 3x^2/(1+x^3)\,dx$ dan sebut batas baru.
+9. Hitung turunan $F(x)=\int_{x^2}^{\sin x} (1+t^2)\,dt$.
+10. Jika $F(x)=\int_0^x\int_0^t\cos u\,du\,dt$, cari $F'$ dan $F''$.
+
+##### B — Luas, log dan trig melalui integral
+
+11. Cari luas antara $y=x^2$ dan $y=2-x^2$.
+12. Hitung luas antara $x=y^2$ dan $x=4y$ pada $0\le y\le4$.
+13. Buktikan $L(xy)=L(x)+L(y)$ bila $L(x)=\int_1^xdt/t$.
+14. Tunjukkan $L$ surjektif dan naik ketat.
+15. Jelaskan dengan MVT mengapa $L=\ln$ dari CI06.
+16. Untuk $A(u)=\tfrac12u\sqrt{1-u^2}+\int_u^1\sqrt{1-t^2}dt$, hitung $A'$ pada $|u|\lt 1$.
+17. Definisikan $B=2A$ dan kosinus sebagai invers $B$; buktikan turunannya.
+18. Gunakan definisi sinus sebagai $\sqrt{1-\cos^2\theta}$ pada $(0,\pi)$ untuk memperoleh turunannya.
+19. Buktikan $\int_0^1dt/(1+t^2)=\pi/4$.
+20. Buktikan identitas integral invers bagi fungsi kontinu naik ketat tanpa mengasumsikan turunan.
+
+##### C — Invers, persamaan integral dan batas
+
+21. Gunakan identitas invers untuk menghitung $\int_0^4\sqrt y\,dy$.
+22. Dapatkan antiturunan $\ln x$ melalui antiturunan inverse.
+23. Buktikan bentuk Young dengan $p=q=2$ untuk $a,b\ge0$ dan kondisi kesamaan.
+24. Cari fungsi kontinu yang memenuhi $y(x)=4+\int_0^x2y(t)\,dt$.
+25. Cari solusi $(y+3)y'=x$ dengan $y(0)=0$ dan pilih cabang.
+26. Cari solusi $yy'=-x$ dengan $y(0)=1$, tulis domain.
+27. Jelaskan mengapa $\int_0^1dx/x$ bukan integral Riemann-tentu biasa dan mengapa rumus antiturunan tidak sah langsung di nol.
+28. Untuk $f$ positif, kontinu pada interval tertutup, jelaskan alasan rata-rata $\ln f$ tidak lebih besar dari $\ln$ rata-rata $f$, termasuk kondisi kesamaan.
+
+#### Pembahasan evaluasi
+
+**1.** Untuk $x,y$ dalam interval, $F(x)-F(y)=\int_y^xf$. Dengan order/absolute integral, $|F(x)-F(y)|\le4|x-y|$. Jadi Lipschitz.
+
+**2.** Untuk $h\ne0$ cukup kecil, $[F(c+h)-F(c)]/h=(1/h)\int_c^{c+h}f(t)dt$. Kontinuitas di $c$ memberi $|f(t)-f(c)|\lt \varepsilon$ pada seluruh interval kecil antara $c,c+h$. Ketaksamaan integral memberi nilai mutlak selisih hasil bagi dari $f(c)$ paling banyak $\varepsilon$ (orientasi terbalik untuk $h\lt 0$). Limit $F'(c)=f(c)$.
+
+**3.** $f(t)=0$ kecuali $f(1/2)=1$ pada $[0,1]$. Perubahan satu titik tidak memengaruhi integral, sehingga $F(x)=0$ dan $F'(1/2)=0$, meskipun $f(1/2)=1$ dan diskontinu.
+
+**4.** Jika $f=G'$ integrabel pada $[a,b]$, dengan $G$ kontinu sampai ujung dan diferensiabel di interior, untuk setiap subinterval MVT memberi $G(x_i)-G(x_{i-1})=f(c_i)\Delta x_i$. Jumlah teleskopik $G(b)-G(a)$ tepat, dan terletak di antara jumlah bawah/atas $f$. Ambil partisi dengan gap Darboux sekecil apa pun, sehingga nilai itu sama dengan integral.
+
+**5.** $\ln|x|+C_-$ pada $x\lt 0$ dan $\ln x+C_+$ pada $x\gt 0$, dengan dua konstanta bebas. Domain tidak terhubung.
+
+**6.** $[x^3+x^2-x]_0^2=8+4-2=10$.
+
+**7.** $u=x^2+1$, $du=2x\,dx$. Antiturunan $(1/2)(2/5)u^{5/2}=(x^2+1)^{5/2}/5+C$, verifikasi melalui rantai.
+
+**8.** $u=1+x^3$. Batas baru 2 dan 9; integral $\int_2^9 du/u=\ln(9/2)$.
+
+**9.** FTC/rantai memberi $F'=(1+\sin^2x)\cos x-2x(1+x^4)$.
+
+**10.** $F'=\int_0^x\cos u\,du=\sin x$ dan $F''=\cos x$.
+
+**11.** Perpotongan $\pm1$, selisih $2-2x^2$ positif di antara. Integral $[2x-2x^3/3]_{-1}^1=8/3$.
+
+**12.** $\int_0^4(4y-y^2)dy=[2y^2-y^3/3]_0^4=32-64/3=32/3$.
+
+**13.** Untuk $y\gt 0$ tetap, $H(x)=L(xy)-L(x)-L(y)$ mempunyai turunan y/(xy)-1/x=0 dan $H(1)=0$. MVT memberi identitas.
+
+**14.** $L'=1/x\gt 0$ memberi naik ketat. Karena $L(2^n)=nL2$, $L(2^{-n})=-nL2$, nilai tak terbatas ke dua arah. Kontinuitas/IVT memberi seluruh real.
+
+**15.** Selisih $L-\ln$ memiliki turunan nol pada interval positif, dan nilai awal 0 di 1, jadi identik nol.
+
+**16.** Turunan suku segitiga $(1-2u^2)/(2\sqrt{1-u^2})$, turunan integral $-\sqrt{1-u^2}$. Gabungan $-1/(2\sqrt{1-u^2})$.
+
+**17.** $B'=-1/\sqrt{1-u^2}$. Karena invers $C(\theta)$, pada $(0,\pi)$, $C'=1/B'(C)=-\sqrt{1-C^2}=-\sin\theta$.
+
+**18.** Turunan $S'=-CC'/\sqrt{1-C^2}$. Karena $C'=-S$ dan $S\gt 0$, $S'=C$.
+
+**19.** Antiturunan arctan pada real, FTC II memberi $\arctan1-\arctan0=\pi/4$.
+
+**20.** Dengan partisi $x_i$ dan $y_i=f(x_i)$, tambahkan suku jumlah bawah $f$ dan jumlah atas $g=f^{-1}$. Suku gabungan $y_{i-1}(x_i-x_{i-1})+x_i(y_i-y_{i-1})=x_iy_i-x_{i-1}y_{i-1}$. Jumlah teleskopik. Mesh citra menuju nol oleh kontinuitas seragam $f$, sehingga limit kedua jumlah adalah integral. Identitas diperoleh.
+
+**21.** Untuk $f(x)=x^2$ pada $[0,2]$, integral invers $=2\cdot4-\int_0^2x^2dx=8-8/3=16/3$.
+
+**22.** Dengan $f=e^x$ dan $F=e^x$, invers $g=\ln y$. Antiturunan $yg(y)-F(g(y))=y\ln y-y+C$.
+
+**23.** Ambil $f(x)=x$ pada nonnegatif, invers juga identitas. Young memberi $ab\le a^2/2+b^2/2$. Kesamaan ketika $b=f(a)=a$.
+
+**24.** Diferensiasi persamaan integral memberi $y'=2y$, nilai awal 4. Solusi unik $4e^{2x}$, diverifikasi $4+\int_0^x8e^{2t}dt=4e^{2x}$.
+
+**25.** Integrasi $\frac12 y^2+3y=\frac12 x^2$ dari kondisi awal, sehingga $(y+3)^2=x^2+9$. Cabang positif memberi $y=-3+\sqrt{x^2+9}$, domain real. Verifikasi $(y+3)y'=x$.
+
+**26.** $y^2=1-x^2$, cabang awal positif $y=\sqrt{1-x^2}$ pada $(-1,1)$. Di ujung $y=0$ dan ruas kanan $\mp1$ tidak nol, sehingga tidak ada turunan hingga yang memenuhi persamaan.
+
+**27.** Integran $1/x$ tidak terbatas ketika $x\to0^+$ dan tidak didefinisikan di nol. Integral Riemann-tentu yang sudah dibangun menuntut fungsi terbatas pada interval tertutup. FTC dengan antiturunan $\ln x$ sah hanya pada interval yang tidak melewati nol. Konsep integral tak wajar memakai limit terpisah dan dibahas nanti; pada kasus ini $\int_\varepsilon^1dx/x=-\ln\varepsilon$ divergen ketika $\varepsilon\to0^+$.
+
+**28.** Minimum positif dari EVT menjaga $\ln f$ kontinu. Tetapkan $m$ rata-rata positif. Ketaksamaan tangen $\ln f\le\ln m+(f-m)/m$ diintegralkan; suku linear rata-rata nol. Kesamaan iff $f=m$ pada semua titik, karena gap tangen positif di titik setiap penyimpangan dan kontinu.
+
+#### Gerbang penguasaan
+
+Ada 28 soal, masing-masing 4 poin, sehingga total 112. Ambang 90/112, ditambah minimal 29/40 pada kelompok A dan B, serta 23/32 pada kelompok C. Jika masih salah pada FTC, ulangi CI10.1 A. Jika salah pada domain maupun batas substitusi, ulangi B. Jika dua konstruksi log/trig terasa membingungkan, ulangi C dan perhatikan urutan definisi. Persamaan integral/cabang ulangi D.
+
+#### Sumber
+
+R4 Michael Spivak, *Calculus*, Ch14 pp285–302, terutama P23–24 pp300–301 mengenai separable equations dan converse Schwarzian, serta P14–22 pp299–300 mengenai antiturunan invers, periode, integral dan batas berubah; Ch13 problem21–22 pp276–277; Ch15 pp303–315; Ch18 pp339–351, P35–36 p359. R3 Thompson–Gardner XVII–XIX pp191–226; R7 Courant–Robbins VIII §§5–7 pp436–461 actual OCR, khususnya §7 pp453–461 untuk persamaan diferensial dan model. Seluruh contoh serta evaluasi disusun baru, dengan batas integral tak wajar dan teori ODE lanjut dinyatakan eksplisit.
+
+[Kembali ke peta Calculus I](books/calculus-1/README.md).
+
 ## Linear Algebra
 
 [Peta domain](books/linear-algebra/README.md)

@@ -1,8 +1,8 @@
 # Audit cakupan Calculus I
 
-**Kurikulum versi CI-v1: 147 unit pedagogis dalam 11 bab, termasuk 11 evaluasi integratif. 107/147 unit memiliki naskah dan bukti yang tercatat.**
+**Kurikulum versi CI-v1: 147 unit pedagogis dalam 11 bab, termasuk 11 evaluasi integratif. 136/147 unit memiliki naskah dan bukti yang tercatat.**
 
-Penyebut CI-v1 dibekukan dari pemetaan aktual materi Calculus I di R4 Spivak (Bab 5–15,18 dan lampiran terkait), R3 Thompson–Gardner (Pendahuluan 3, Bab I–XI, XIII–XV, XVII–XIX) serta R7 Courant–Robbins (Bab VI aktual; Bab VIII intro/§1–6/Supplement aktual, §6 hlm.443–452 aktual). Peta ini menghitung kelompok konsep, metode, pembuktian dan keluarga latihan yang diperlukan untuk domain ini, bukan nomor seksi semua buku, jumlah halaman atau bukti penguasaan pembaca. Basic Math dan Precalculus tidak dihitung ulang. Setiap unit terbit membutuhkan halaman sumber aktual, judul tepat dalam naskah, ringkasan bukti konsep/metode/pembuktian dan penilaian. Map sumber tidak mengklaim naskah selesai.
+Penyebut CI-v1 dibekukan dari pemetaan aktual materi Calculus I di R4 Spivak (Bab 5–15,18 dan lampiran terkait), R3 Thompson–Gardner (Pendahuluan 3, Bab I–XI, XIII–XV, XVII–XIX) serta R7 Courant–Robbins (Bab VI aktual; Bab VIII intro/§1–7/Supplement aktual, §6 hlm.443–453 dan §7 hlm.453–461 aktual). Peta ini menghitung kelompok konsep, metode, pembuktian dan keluarga latihan yang diperlukan untuk domain ini, bukan nomor seksi semua buku, jumlah halaman atau bukti penguasaan pembaca. Basic Math dan Precalculus tidak dihitung ulang. Setiap unit terbit membutuhkan halaman sumber aktual, judul tepat dalam naskah, ringkasan bukti konsep/metode/pembuktian dan penilaian. Map sumber tidak mengklaim naskah selesai.
 
 R4 Bab 16 (irasionalitas pi melalui kalkulus), 17 (gerak planet), teori penuh kurva parametrik/polar, Bab 19 integrasi lanjut, Bab 20–26 deret dan aproksimasi, serta Bab 27–29 konstruksi real lanjutan, dialokasikan ke Calculus II atau pengayaan sesuai prasyarat. R3 Bab XII dan XXII kelengkungan, XVI turunan parsial, XX–XXI teknik integral dan persamaan diferensial lanjut, XXIII panjang busur dan aplikasi lanjutan tetap terbuka untuk Calculus II. R7 Bab VIII intro dan §1 hlm.398–413, §5 hlm.436–442, §2–4 hlm.414–436, §6 hlm.443–452, Supplement hlm.462–468 telah diaudit OCR aktual; partisi geometri untuk pangkat rasional, primitive/FTC, dasar π/4 melalui integral arctan dan kerja menjadi bagian unit relevan. Deret Leibniz dengan bound, arc length, orde Taylor, persamaan diferensial dan contoh lanjut kembali dikaji pada Calc II; halaman VIII lain memerlukan audit aktual sebelum dipakai. Titik batas ini tidak menghapus cakupan buku sumber; ia menempatkannya dalam urutan yang dapat dipelajari.
 
@@ -18,10 +18,10 @@ R4 Bab 16 (irasionalitas pi melalui kalkulus), 17 (gerak planet), teori penuh ku
 | CI06 — Turunan trig, invers, log dan eksponensial | 16 | 16 | 0 |
 | CI07 — Signifikansi turunan, MVT dan bentuk grafik | 15 | 15 | 0 |
 | CI08 — Model, optimisasi, laju terkait dan aproksimasi | 12 | 12 | 0 |
-| CI09 — Integral tentu: partisi, jumlah Darboux dan Riemann | 16 | 0 | 16 |
-| CI10 — Teorema fundamental kalkulus dan antiturunan dasar | 13 | 0 | 13 |
+| CI09 — Integral tentu: partisi, jumlah Darboux dan Riemann | 16 | 16 | 0 |
+| CI10 — Teorema fundamental kalkulus dan antiturunan dasar | 13 | 13 | 0 |
 | CI11 — Akumulasi, kinematika dan gerbang akhir Calculus I | 11 | 0 | 11 |
-| **Total** | **147** | **107** | **40** |
+| **Total** | **147** | **136** | **11** |
 
 Kolom tingkat: **fondasi** membangun alasan penggunaan kalkulus tanpa mengulangi bab prasyarat, **pendalaman** menambah definisi formal, pembuktian, metode serta aplikasi, **asesmen** menyatukan seluruh keterampilan bab dengan latihan baru.
 
@@ -178,40 +178,40 @@ Kolom tingkat: **fondasi** membangun alasan penggunaan kalkulus tanpa mengulangi
 
 | ID | Sasaran | Tingkat | Sumber cetak | Status |
 |---|---|---|---|---|
-| CI09.01 | Akumulasi dari jumlah berhingga, luas biasa vs luas bertanda | pendalaman | R4 Ch13 hlm. 253–260; R3 Bab XVII–XIX hlm. 191–226; R7 VIII intro dan §1 hlm. 398–413 | Terbuka |
-| CI09.02 | Partisi, mesh, infimum/supremum; jumlah bawah/atas Darboux | pendalaman | R4 Ch13 hlm. 253–265; R7 VIII §1 hlm. 399–413 | Terbuka |
-| CI09.03 | Penghalusan partisi, common refinement dan perbandingan jumlah | pendalaman | R4 Ch13 hlm. 253–265 | Terbuka |
-| CI09.04 | Definisi integrabilitas Darboux, ekuivalensi epsilon gap dan nilai integral | pendalaman | R4 Ch13 hlm. 253–265 | Terbuka |
-| CI09.05 | Contoh fungsi langkah, titik tunggal dan perubahan berhingga; fungsi tidak integrabel | pendalaman | R4 Ch13 hlm. 253–281 | Terbuka |
-| CI09.06 | Bukti fungsi kontinu terintegral melalui kontinuitas seragam | pendalaman | R4 Ch13 hlm. 265–281 | Terbuka |
-| CI09.07 | Bukti integrabilitas monoton dan diskontinuitas berhingga, sandwich step functions | pendalaman | R4 Ch13 problems hlm. 273–281 | Terbuka |
-| CI09.08 | Linearitas, skalar termasuk negatif, pemisahan interval dan orientasi | pendalaman | R4 Ch13 hlm. 265–281; R7 VIII §1 hlm. 399–413 | Terbuka |
-| CI09.09 | Order integral, bound, integral abs, min/max dan product integrability | pendalaman | R4 Ch13 hlm. 265–281 | Terbuka |
-| CI09.10 | Riemann tagged sums dan bukti ekuivalensi terhadap Darboux via mesh | pendalaman | R4 Ch13 Appendix hlm. 282–284; R7 VIII §1 hlm. 399–413 | Terbuka |
-| CI09.11 | Hitung integral dasar melalui power sums serta partisi geometri pangkat rasional | pendalaman | R4 Ch13 hlm. 253–281; R7 VIII §1 hlm. 399–413 | Terbuka |
-| CI09.12 | Teorema nilai rata-rata integral berbobot serta batas rata-rata, bukti dan syarat | pendalaman | R4 Ch13 problems hlm. 273–281; R3 Bab XIX hlm. 210–226 | Terbuka |
-| CI09.13 | Ketaksamaan integral Cauchy–Schwarz dan nilai mutlak, contoh dan kesamaan | pendalaman | R4 Ch13 problems hlm. 273–281 | Terbuka |
-| CI09.14 | Area bertanda, interval perpotongan, potongan dan pemeriksaan domain | pendalaman | R3 Bab XIX hlm. 210–226; R4 Ch13 hlm. 253–281; R7 VIII §1 hlm. 399–413 | Terbuka |
-| CI09.15 | Perkiraan Riemann berhingga dengan batas, sensitivitas partisi, kesalahan model | pendalaman | R4 Ch13 Appendix hlm. 282–284; R3 Bab XIX hlm. 210–226; R7 VIII Supplement §1 hlm. 464–465 | Terbuka |
-| CI09.16 | Evaluasi integrabilitas, Darboux/Riemann, bukti dan estimasi | asesmen | R4 Ch13 & Appendix hlm. 253–284; R3 XVII–XIX hlm. 191–226 | Terbuka |
+| CI09.01 | Akumulasi dari jumlah berhingga, luas biasa vs luas bertanda | pendalaman | R4 Ch13 hlm. 253–260; R3 Bab XVII–XIX hlm. 191–226; R7 VIII intro dan §1 hlm. 398–413 | Terbit: [CI09 A](ch09-01a-darboux-integrability.md) |
+| CI09.02 | Partisi, mesh, infimum/supremum; jumlah bawah/atas Darboux | pendalaman | R4 Ch13 hlm. 253–265; R7 VIII §1 hlm. 399–413 | Terbit: [CI09 A](ch09-01a-darboux-integrability.md) |
+| CI09.03 | Penghalusan partisi, common refinement dan perbandingan jumlah | pendalaman | R4 Ch13 hlm. 253–265 | Terbit: [CI09 A](ch09-01a-darboux-integrability.md) |
+| CI09.04 | Definisi integrabilitas Darboux, ekuivalensi epsilon gap dan nilai integral | pendalaman | R4 Ch13 hlm. 253–265 | Terbit: [CI09 A](ch09-01a-darboux-integrability.md) |
+| CI09.05 | Contoh fungsi langkah, titik tunggal dan perubahan berhingga; fungsi tidak integrabel | pendalaman | R4 Ch13 hlm. 253–281 | Terbit: [CI09 A](ch09-01a-darboux-integrability.md) |
+| CI09.06 | Bukti fungsi kontinu terintegral melalui kontinuitas seragam | pendalaman | R4 Ch13 hlm. 265–281 | Terbit: [CI09 A](ch09-01a-darboux-integrability.md) |
+| CI09.07 | Bukti integrabilitas monoton dan diskontinuitas berhingga, sandwich step functions | pendalaman | R4 Ch13 problems hlm. 273–281 | Terbit: [CI09 A](ch09-01a-darboux-integrability.md) |
+| CI09.08 | Linearitas, skalar termasuk negatif, pemisahan interval dan orientasi | pendalaman | R4 Ch13 hlm. 265–281; R7 VIII §1 hlm. 399–413 | Terbit: [CI09 A](ch09-01a-darboux-integrability.md) |
+| CI09.09 | Order integral, bound, integral abs, min/max dan product integrability | pendalaman | R4 Ch13 hlm. 265–281 | Terbit: [CI09 B](ch09-01b-integral-properties-sums.md) |
+| CI09.10 | Riemann tagged sums dan bukti ekuivalensi terhadap Darboux via mesh | pendalaman | R4 Ch13 Appendix hlm. 282–284; R7 VIII §1 hlm. 399–413 | Terbit: [CI09 B](ch09-01b-integral-properties-sums.md) |
+| CI09.11 | Hitung integral dasar melalui power sums serta partisi geometri pangkat rasional | pendalaman | R4 Ch13 hlm. 253–281; R7 VIII §1 hlm. 399–413 | Terbit: [CI09 B](ch09-01b-integral-properties-sums.md) |
+| CI09.12 | Teorema nilai rata-rata integral berbobot serta batas rata-rata, bukti dan syarat | pendalaman | R4 Ch13 problems hlm. 273–281; R3 Bab XIX hlm. 210–226 | Terbit: [CI09 C](ch09-01c-integral-bounds-area.md) |
+| CI09.13 | Ketaksamaan integral Cauchy–Schwarz dan nilai mutlak, contoh dan kesamaan | pendalaman | R4 Ch13 problems hlm. 273–281 | Terbit: [CI09 C](ch09-01c-integral-bounds-area.md) |
+| CI09.14 | Area bertanda, interval perpotongan, potongan dan pemeriksaan domain | pendalaman | R3 Bab XIX hlm. 210–226; R4 Ch13 hlm. 253–281; R7 VIII §1 hlm. 399–413 | Terbit: [CI09 C](ch09-01c-integral-bounds-area.md) |
+| CI09.15 | Perkiraan Riemann berhingga dengan batas, sensitivitas partisi, kesalahan model | pendalaman | R4 Ch13 Appendix hlm. 282–284; R3 Bab XIX hlm. 210–226; R7 VIII Supplement §2 hlm. 464–465 | Terbit: [CI09 C](ch09-01c-integral-bounds-area.md) |
+| CI09.16 | Evaluasi integrabilitas, Darboux/Riemann, bukti dan estimasi | asesmen | R4 Ch13 & Appendix hlm. 253–284; R3 XVII–XIX hlm. 191–226 | Terbit: [CI09 C](ch09-01c-integral-bounds-area.md) |
 
 ### CI10 — Teorema fundamental kalkulus dan antiturunan dasar
 
 | ID | Sasaran | Tingkat | Sumber cetak | Status |
 |---|---|---|---|---|
-| CI10.01 | Fungsi akumulasi integral dan bound Lipschitz untuk integran terbatas | pendalaman | R4 Ch14 hlm. 285–290 | Terbuka |
-| CI10.02 | FTC I: diferensiasi integral pada titik kontinuitas, proof of squeeze dan endpoint | pendalaman | R4 Ch14 hlm. 285–290; R7 VIII §5 hlm. 436–442 | Terbuka |
-| CI10.03 | FTC II: evaluasi melalui antiturunan, bukti MVT telescoping dan syarat | pendalaman | R4 Ch14 hlm. 285–295; R7 VIII §5 hlm. 436–442 | Terbuka |
-| CI10.04 | Antiturunan dan konstanta integrasi pada komponen domain; kondisi awal | pendalaman | R3 Bab XVII–XVIII hlm. 191–209; R4 Ch14 hlm. 285–295; R7 VIII §5 hlm. 436–442 | Terbuka |
-| CI10.05 | Antiturunan dasar polinomial, akar, resiprokal, trig, exp dan arctan | pendalaman | R3 Bab XVIII hlm. 198–209; R4 Ch14 hlm. 285–302; R7 VIII §5 hlm. 436–442 | Terbuka |
-| CI10.06 | Substitusi dasar: bukti rantai/FTC, domain, tanda dan batas baru | pendalaman | R4 Ch14 hlm. 285–302; R3 Bab XVIII hlm. 198–209 | Terbuka |
-| CI10.07 | Turunan integral batas berubah dan komposisi/nested bounds | pendalaman | R4 Ch14 problems hlm. 295–302 | Terbuka |
-| CI10.08 | Area antara kurva: perpotongan, pemisahan tanda dan antiturunan | pendalaman | R3 Bab XIX hlm. 210–226; R4 Ch14 problems hlm. 295–302; R7 VIII §5 hlm. 436–442 | Terbuka |
-| CI10.09 | Log sebagai integral 1/t: derivasi alternatif, kesetaraan dengan ln PC dan exp | pendalaman | R4 Ch18 hlm. 339–351; R7 VIII §6 pembukaan hlm. 443 | Terbuka |
-| CI10.10 | Derivasi alternatif trig melalui luas sektor integral/FTC dan invers | pendalaman | R4 Ch15 hlm. 303–315 | Terbuka |
-| CI10.11 | Integral grafik invers/Young, antiturunan invers dan batas domain | pendalaman | R4 Ch13 problems hlm. 273–281; Ch12 problems hlm. 239–243 | Terbuka |
-| CI10.12 | Persamaan integral dasar, nilai awal dan verifikasi dengan diferensiasi | pendalaman | R4 Ch14 problems hlm. 295–302; R3 Bab XVIII–XIX hlm. 198–226 | Terbuka |
-| CI10.13 | Evaluasi FTC, primitive, substitusi dan dua jalur konstruksi fungsi | asesmen | R4 Ch14,15,18 hlm. 285–302,303–315,339–351; R3 XVII–XIX hlm. 191–226 | Terbuka |
+| CI10.01 | Fungsi akumulasi integral dan bound Lipschitz untuk integran terbatas | pendalaman | R4 Ch14 hlm. 285–290 | Terbit: [CI10 A](ch10-01a-fundamental-theorem.md) |
+| CI10.02 | FTC I: diferensiasi integral pada titik kontinuitas, proof of squeeze dan endpoint | pendalaman | R4 Ch14 hlm. 285–290; R7 VIII §5 hlm. 436–442 | Terbit: [CI10 A](ch10-01a-fundamental-theorem.md) |
+| CI10.03 | FTC II: evaluasi melalui antiturunan, bukti MVT telescoping dan syarat | pendalaman | R4 Ch14 hlm. 285–295; R7 VIII §5 hlm. 436–442 | Terbit: [CI10 A](ch10-01a-fundamental-theorem.md) |
+| CI10.04 | Antiturunan dan konstanta integrasi pada komponen domain; kondisi awal | pendalaman | R3 Bab XVII–XVIII hlm. 191–209; R4 Ch14 hlm. 285–295; R7 VIII §5 hlm. 436–442 | Terbit: [CI10 B](ch10-01b-primitives-substitution.md) |
+| CI10.05 | Antiturunan dasar polinomial, akar, resiprokal, trig, exp dan arctan | pendalaman | R3 Bab XVIII hlm. 198–209; R4 Ch14 hlm. 285–302; R7 VIII §5 hlm. 436–442 | Terbit: [CI10 B](ch10-01b-primitives-substitution.md) |
+| CI10.06 | Substitusi dasar: bukti rantai/FTC, domain, tanda dan batas baru | pendalaman | R4 Ch14 hlm. 285–302; R3 Bab XVIII hlm. 198–209 | Terbit: [CI10 B](ch10-01b-primitives-substitution.md) |
+| CI10.07 | Turunan integral batas berubah dan komposisi/nested bounds | pendalaman | R4 Ch14 problems hlm. 295–302 | Terbit: [CI10 B](ch10-01b-primitives-substitution.md) |
+| CI10.08 | Area antara kurva: perpotongan, pemisahan tanda dan antiturunan | pendalaman | R3 Bab XIX hlm. 210–226; R4 Ch14 problems hlm. 295–302; R7 VIII §5 hlm. 436–442 | Terbit: [CI10 C](ch10-01c-area-log-trig-inverse.md) |
+| CI10.09 | Log sebagai integral 1/t: derivasi alternatif, kesetaraan dengan ln PC dan exp | pendalaman | R4 Ch18 hlm. 339–351; R7 VIII §6 hlm. 443–453 | Terbit: [CI10 C](ch10-01c-area-log-trig-inverse.md) |
+| CI10.10 | Derivasi alternatif trig melalui luas sektor integral/FTC dan invers | pendalaman | R4 Ch15 hlm. 303–315 | Terbit: [CI10 C](ch10-01c-area-log-trig-inverse.md) |
+| CI10.11 | Integral grafik invers/Young, antiturunan invers dan batas domain | pendalaman | R4 Ch13 problems hlm. 273–281; Ch12 problems hlm. 239–243 | Terbit: [CI10 C](ch10-01c-area-log-trig-inverse.md) |
+| CI10.12 | Persamaan integral dasar, nilai awal dan verifikasi dengan diferensiasi | pendalaman | R4 Ch14 problems hlm. 295–302; R3 Bab XVIII–XIX hlm. 198–226; R7 VIII §7 hlm. 453–461 | Terbit: [CI10 D](ch10-01d-integral-equations-mastery.md) |
+| CI10.13 | Evaluasi FTC, primitive, substitusi dan dua jalur konstruksi fungsi | asesmen | R4 Ch14,15,18 hlm. 285–302,303–315,339–351; R3 XVII–XIX hlm. 191–226 | Terbit: [CI10 D](ch10-01d-integral-equations-mastery.md) |
 
 ### CI11 — Akumulasi, kinematika dan gerbang akhir Calculus I
 

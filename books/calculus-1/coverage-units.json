@@ -898,7 +898,7 @@
     "CI09.15": {
       "chapter": "CI09",
       "title": "Perkiraan Riemann berhingga dengan batas, sensitivitas partisi, kesalahan model",
-      "source_pages": "R4 Ch13 Appendix hlm. 282–284; R3 Bab XIX hlm. 210–226; R7 VIII Supplement §1 hlm. 464–465",
+      "source_pages": "R4 Ch13 Appendix hlm. 282–284; R3 Bab XIX hlm. 210–226; R7 VIII Supplement §2 hlm. 464–465",
       "depth": "pendalaman",
       "source_status": "rujukan dipetakan dari sumber yang dibaca atau prasyarat; audit subkonsep sebelum penutupan"
     },
@@ -968,7 +968,7 @@
     "CI10.09": {
       "chapter": "CI10",
       "title": "Log sebagai integral 1/t: derivasi alternatif, kesetaraan dengan ln PC dan exp",
-      "source_pages": "R4 Ch18 hlm. 339–351; R7 VIII §6 pembukaan hlm. 443",
+      "source_pages": "R4 Ch18 hlm. 339–351; R7 VIII §6 hlm. 443–453",
       "depth": "pendalaman",
       "source_status": "rujukan dipetakan dari sumber yang dibaca atau prasyarat; audit subkonsep sebelum penutupan"
     },
@@ -989,7 +989,7 @@
     "CI10.12": {
       "chapter": "CI10",
       "title": "Persamaan integral dasar, nilai awal dan verifikasi dengan diferensiasi",
-      "source_pages": "R4 Ch14 problems hlm. 295–302; R3 Bab XVIII–XIX hlm. 198–226",
+      "source_pages": "R4 Ch14 problems hlm. 295–302; R3 Bab XVIII–XIX hlm. 198–226; R7 VIII §7 hlm. 453–461",
       "depth": "pendalaman",
       "source_status": "rujukan dipetakan dari sumber yang dibaca atau prasyarat; audit subkonsep sebelum penutupan"
     },
