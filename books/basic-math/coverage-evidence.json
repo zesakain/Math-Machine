@@ -7138,5 +7138,105 @@
       }
     ],
     "audit": "R8 §§1.4–1.5 hlm. 29–46 (PDF 41–58 hingga heading §1.6), dibaca utuh; visual 33–36,41–42 untuk konfigurasi seluruh latihan. Bukti sebagai rangkaian aksioma/definisi/konsekuensi, pilihan postulat dan teorema, keterbatasan alat & sampel, penulisan alasan, vertikal sama, tambah/kurang bagian sudut sama, bisektor tumpang tindih dan lawannya, tiga garis/sektor, potong garis dengan suplementer, segitiga beralas bersama, jarak titik berurutan/cakram, sudut luar dan bisektor, seluruh keluarga §1.4. Definisi perpendicular garis/ruas/sinar, PERP1/2, Teorema 1-2 dan bukti kontradiksi, PAR3 dari PAR1/2, jarak titik-garis dan PD, quadrilateral/parallelogram/rectangle/square, sisi berhadapan paralel/sama panjang dan definisi alternatif persegi panjang, konfigurasi empat sudut dan dua siku-siku dengan bagian sama/perpanjangan, konstruksi tegak lurus dari titik pada garis dan segitiga kanan, eksperimen dua kaki tetap/salinan/rectangular join, jumlah sudut lewat potongan kertas dan keterkaitan bisektor lurus, seluruh keluarga §1.5. RT, teorema jumlah sudut dan SSS ditunda menurut urutan sumber. 71 latihan,25 evaluasi,96 pembahasan;86 cek eksak/aritmetika sudut, konsep dan pembuktian diperiksa, dua SVG orisinal divalidasi XML."
+  },
+  "R8 1.6": {
+    "source_pages": "R8 hlm. 46–62 (PDF 58–74)",
+    "manuscript": [
+      {
+        "path": "books/basic-math/geometry/ch05-03-triangle-angles-reflection.md",
+        "heading": "1. Mulai dari pertanyaan"
+      },
+      {
+        "path": "books/basic-math/geometry/ch05-03-triangle-angles-reflection.md",
+        "heading": "2. Postulat RT dan dua sudut lancip"
+      },
+      {
+        "path": "books/basic-math/geometry/ch05-03-triangle-angles-reflection.md",
+        "heading": "3. Dua garis dan transversal"
+      },
+      {
+        "path": "books/basic-math/geometry/ch05-03-triangle-angles-reflection.md",
+        "heading": "4. Seluruh segitiga"
+      },
+      {
+        "path": "books/basic-math/geometry/ch05-03-triangle-angles-reflection.md",
+        "heading": "5. Sudut datang dan pantul"
+      },
+      {
+        "path": "books/basic-math/geometry/ch05-03-triangle-angles-reflection.md",
+        "heading": "6. Kesalahan yang perlu dihentikan"
+      },
+      {
+        "path": "books/basic-math/geometry/ch05-03-triangle-angles-reflection.md",
+        "heading": "7. Latihan"
+      },
+      {
+        "path": "books/basic-math/geometry/ch05-03-triangle-angles-reflection.md",
+        "heading": "8. Evaluasi mandiri"
+      },
+      {
+        "path": "books/basic-math/geometry/ch05-03-triangle-angles-reflection.md",
+        "heading": "9. Pembahasan latihan"
+      },
+      {
+        "path": "books/basic-math/geometry/ch05-03-triangle-angles-reflection.md",
+        "heading": "10. Pembahasan evaluasi"
+      },
+      {
+        "path": "books/basic-math/geometry/ch05-03-triangle-angles-reflection.md",
+        "heading": "11. Gerbang penguasaan dan kredit"
+      }
+    ],
+    "audit": "R8 §§1.6–1.7 hlm. 46–64 (PDF 58–76), termasuk seluruh latihan tambahan hlm. 60–62, dibaca utuh; visual hlm. 55–64. RT, kaki/hipotenusa, persegi panjang dan diagonal, bukti sudut kanan komplementer, transversal sehadap/alternat/sepihak, bukti langsung dan converse dengan orientasi dan prasyarat unik paralel, konstruksi salin sudut, teorema 180 untuk segitiga Euclidean, sudut luar, segiempat sederhana cembung/cekung 360, jajargenjang, bisektor dua vertex, tinggi kanan dan pasangan sudut, zigzag garis bantu, normal dua ray serta konfigurasi siku, seluruh keluarga latihan dan tambahan Bab 1 (termasuk ukur sudut dan tiga bisektor, ketaksamaan segitiga/SEG, sangkalan cakram dan common perpendicular tidak sah). Hukum pantulan ideal vs deduksi, bola biliar tanpa spin, dua cermin bidang dan antiparalel, koreksi klaim umum dua pantulan 3D hlm. 63–64 melalui komponen tegak lurus dan case tiga cermin; syarat lintasan/vertex. 94 latihan,25 evaluasi,119 pembahasan,141 cek eksak aritmetika dan sudut, konsep dan bukti diperiksa, dua SVG orisinal valid XML."
+  },
+  "R8 1.7": {
+    "source_pages": "R8 hlm. 62–64 (PDF 74–76)",
+    "manuscript": [
+      {
+        "path": "books/basic-math/geometry/ch05-03-triangle-angles-reflection.md",
+        "heading": "1. Mulai dari pertanyaan"
+      },
+      {
+        "path": "books/basic-math/geometry/ch05-03-triangle-angles-reflection.md",
+        "heading": "2. Postulat RT dan dua sudut lancip"
+      },
+      {
+        "path": "books/basic-math/geometry/ch05-03-triangle-angles-reflection.md",
+        "heading": "3. Dua garis dan transversal"
+      },
+      {
+        "path": "books/basic-math/geometry/ch05-03-triangle-angles-reflection.md",
+        "heading": "4. Seluruh segitiga"
+      },
+      {
+        "path": "books/basic-math/geometry/ch05-03-triangle-angles-reflection.md",
+        "heading": "5. Sudut datang dan pantul"
+      },
+      {
+        "path": "books/basic-math/geometry/ch05-03-triangle-angles-reflection.md",
+        "heading": "6. Kesalahan yang perlu dihentikan"
+      },
+      {
+        "path": "books/basic-math/geometry/ch05-03-triangle-angles-reflection.md",
+        "heading": "7. Latihan"
+      },
+      {
+        "path": "books/basic-math/geometry/ch05-03-triangle-angles-reflection.md",
+        "heading": "8. Evaluasi mandiri"
+      },
+      {
+        "path": "books/basic-math/geometry/ch05-03-triangle-angles-reflection.md",
+        "heading": "9. Pembahasan latihan"
+      },
+      {
+        "path": "books/basic-math/geometry/ch05-03-triangle-angles-reflection.md",
+        "heading": "10. Pembahasan evaluasi"
+      },
+      {
+        "path": "books/basic-math/geometry/ch05-03-triangle-angles-reflection.md",
+        "heading": "11. Gerbang penguasaan dan kredit"
+      }
+    ],
+    "audit": "R8 §§1.6–1.7 hlm. 46–64 (PDF 58–76), termasuk seluruh latihan tambahan hlm. 60–62, dibaca utuh; visual hlm. 55–64. RT, kaki/hipotenusa, persegi panjang dan diagonal, bukti sudut kanan komplementer, transversal sehadap/alternat/sepihak, bukti langsung dan converse dengan orientasi dan prasyarat unik paralel, konstruksi salin sudut, teorema 180 untuk segitiga Euclidean, sudut luar, segiempat sederhana cembung/cekung 360, jajargenjang, bisektor dua vertex, tinggi kanan dan pasangan sudut, zigzag garis bantu, normal dua ray serta konfigurasi siku, seluruh keluarga latihan dan tambahan Bab 1 (termasuk ukur sudut dan tiga bisektor, ketaksamaan segitiga/SEG, sangkalan cakram dan common perpendicular tidak sah). Hukum pantulan ideal vs deduksi, bola biliar tanpa spin, dua cermin bidang dan antiparalel, koreksi klaim umum dua pantulan 3D hlm. 63–64 melalui komponen tegak lurus dan case tiga cermin; syarat lintasan/vertex. 94 latihan,25 evaluasi,119 pembahasan,141 cek eksak aritmetika dan sudut, konsep dan bukti diperiksa, dua SVG orisinal valid XML."
   }
 }

@@ -90,7 +90,7 @@ Tujuan, ringkasan konsep, latihan tambahan, ujian penguasaan dan pembahasan ada 
 
 | Unit | Cakupan | Sumber |
 |---|---|---|
-| [5.1](geometry/ch05-01-points-lines-distance.md), [5.1 B](geometry/ch05-01b-distance-constructions.md), [5.2 A](geometry/ch05-02a-angles.md), [5.2 B–C](geometry/ch05-02b-proofs-perpendicular.md), 5.3 | Titik, garis, ruas, sinar, jarak, sudut, bukti, tegak lurus, segitiga dan refleksi. | R8 Bab 1; R1 5 §1–2, 10 §1–3 |
+| [5.1](geometry/ch05-01-points-lines-distance.md), [5.1 B](geometry/ch05-01b-distance-constructions.md), [5.2 A](geometry/ch05-02a-angles.md), [5.2 B–C](geometry/ch05-02b-proofs-perpendicular.md), [5.3](geometry/ch05-03-triangle-angles-reflection.md) | Titik, garis, ruas, sinar, jarak, sudut, bukti, tegak lurus, segitiga dan refleksi. | R8 Bab 1; R1 5 §1–2, 10 §1–3 |
 | 6.1–6.3 | Koordinat, persamaan garis, luas, Pythagoras, jarak dan lingkaran berdimensi dua/lebih tinggi; titik rasional pada lingkaran sebagai perluasan. | R8 Bab 2–4; R1 5 §3, 8 §1–4, 10 §4 |
 | 7.1 | Garis sumbu/tegak lurus, segitiga sama kaki atau sama sisi dan lingkaran. | R8 Bab 5 |
 | 8.1–8.3 | Poligon, konveksitas, kongruensi, dilatasi, kesebangunan, skala dan keliling/luas lingkaran serta cakram. | R8 Bab 6–8; R1 Bab 7, 9 §1 |
