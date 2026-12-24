@@ -1486,5 +1486,55 @@
       }
     ],
     "audit": "Seluruh jenis: konteks besaran sama/berbeda, penggabungan suku sejenis lewat distribusi, koefisien positif/negatif/implisit, multipeubah dengan derajat sama tetapi bagian berbeda, huruf kapital, pangkat nol/domain, urutan pangkat, polinomial tanpa suku sejenis, pembatalan nol, distribusi satu/faktor di kanan/negatif/monomial dan bentuk majemuk bersarang, kelompok identik, tanda plus/minus dan bukti. Review hasil bagi pangkat, evaluasi angka bertanda, negatif tanpa penyebut, koefisien relatif terhadap kelompok, penggabungan dan klasifikasi. Teorema derajat jumlah, tabel koefisien dan batas uji substitusi orisinal. 127 latihan dan 20 evaluasi bersama §4.4, 138 cek simbolik independen dan pemeriksaan manual."
+  },
+  "R2 4.6": {
+    "source_pages": "R2 Ellis–Burzynski revisi 2009/PDF 2010, §4.6 hlm. 227–239 (PDF 235–247 hingga heading §4.7; hlm. 228–229, 231–232, 237–239 diperiksa visual)",
+    "manuscript": [
+      {
+        "path": "books/basic-math/ch03-01b-polynomial-products.md",
+        "heading": "1. Mengapa perkalian berbeda dari penjumlahan?"
+      },
+      {
+        "path": "books/basic-math/ch03-01b-polynomial-products.md",
+        "heading": "2. Perkalian dua monomial, tanda dan pangkat"
+      },
+      {
+        "path": "books/basic-math/ch03-01b-polynomial-products.md",
+        "heading": "3. Monomial dikalikan polinomial: semua suku terkena faktor"
+      },
+      {
+        "path": "books/basic-math/ch03-01b-polynomial-products.md",
+        "heading": "4. Perkalian dua binomial: FOIL sebagai akibat distribusi"
+      },
+      {
+        "path": "books/basic-math/ch03-01b-polynomial-products.md",
+        "heading": "5. Dua polinomial dengan berapa pun suku: kisi perkalian"
+      },
+      {
+        "path": "books/basic-math/ch03-01b-polynomial-products.md",
+        "heading": "6. Lebih dari dua faktor; kuadrat dan pangkat tiga"
+      },
+      {
+        "path": "books/basic-math/ch03-01b-polynomial-products.md",
+        "heading": "7. Teorema derajat, koefisien utama dan kasus nol"
+      },
+      {
+        "path": "books/basic-math/ch03-01b-polynomial-products.md",
+        "heading": "8. Membaca perintah operasi campuran dan memeriksa pekerjaan"
+      },
+      {
+        "path": "books/basic-math/ch03-01b-polynomial-products.md",
+        "heading": "9. Latihan bertingkat"
+      },
+      {
+        "path": "books/basic-math/ch03-01b-polynomial-products.md",
+        "heading": "10. Pembahasan latihan"
+      },
+      {
+        "path": "books/basic-math/ch03-01b-polynomial-products.md",
+        "heading": "11. Evaluasi penguasaan tanpa kunci"
+      }
+    ],
+    "audit": "Seluruh definisi, konsep dan tipe latihan: distribusi monomial positif/negatif, koefisien desimal/pecahan, kiri/kanan, peubah majemuk, pangkat tinggi dan nol/domain, plus/minus kelompok implisit/eksplisit; distribusi ganda dan FOIL dengan tanda, kuadrat/kubik, faktor binomial × binomial/trinomial/lebih panjang, beberapa peubah, distribusi faktor majemuk, negatif di luar kuadrat; penjumlahan dan pengurangan termasuk hasil kali beberapa kelompok serta seluruh tipe perintah verbal dengan faktor bertanda dan urutan pengurangan. Lima review hasil bagi dipangkatkan, notasi ilmiah, koefisien relatif, derajat/koefisien dan penyederhanaan. Perluasan orisinal: kisi, formula koefisien, bukti teorema derajat satu/multi peubah, produk nol dan batas uji substitusi. 151 latihan dengan pembahasan, 20 evaluasi, 139 verifikasi simbolik dan 417 substitusi independen serta review manual."
   }
 }
