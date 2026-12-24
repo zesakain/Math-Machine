@@ -1,6 +1,6 @@
 # Audit cakupan Precalculus
 
-**Kurikulum versi PC-v1: 148 unit unik dalam 11 bab, termasuk 11 evaluasi integratif. 35/148 unit memiliki naskah dan bukti yang tercatat.**
+**Kurikulum versi PC-v1: 148 unit unik dalam 11 bab, termasuk 11 evaluasi integratif. 44/148 unit memiliki naskah dan bukti yang tercatat.**
 
 Angka ini adalah penyebut **unit pedagogis yang dirancang khusus untuk Precalculus**, bukan jumlah seksi dari seluruh buku sumber, jumlah halaman, atau bukti penguasaan pembaca. Satu unit merupakan satu kelompok konsep, metode, pembuktian atau keluarga latihan yang dinilai sebagai satu sasaran. Tidak menghitung ulang 255 entri Basic Math ataupun materi Calculus I/II.
 
@@ -11,7 +11,7 @@ Unit terbit memiliki rujukan halaman, judul bagian naskah dan audit nyata dalam 
 | Bab | Unit | Terbit | Tersisa |
 |---|---:|---:|---:|
 | PC01 — Fungsi sebagai objek matematika | 31 | 31 | 0 |
-| PC02 — Grafik, transformasi, simetri dan fungsi bagian | 13 | 4 | 9 |
+| PC02 — Grafik, transformasi, simetri dan fungsi bagian | 13 | 13 | 0 |
 | PC03 — Garis, fungsi afin dan laju perubahan | 10 | 0 | 10 |
 | PC04 — Polinomial, kuadrat dan interpolasi | 10 | 0 | 10 |
 | PC05 — Fungsi rasional dan perilaku dekat batas | 10 | 0 | 10 |
@@ -21,7 +21,7 @@ Unit terbit memiliki rujukan halaman, judul bagian naskah dan audit nyata dalam 
 | PC09 — Konik, polar, parametrik dan geometri fungsi | 16 | 0 | 16 |
 | PC10 — Kompleks, barisan dan jumlah parsial | 17 | 0 | 17 |
 | PC11 — Gerbang menuju analisis dan kesiapan Calculus I | 14 | 0 | 14 |
-| **Total** | **148** | **35** | **113** |
+| **Total** | **148** | **44** | **104** |
 
 Kolom tingkat: **sintesis** menghubungkan keterampilan Basic Math, **pendalaman** menambah metode dan pembuktian, **asesmen** mengintegrasikan sasaran bab dengan soal baru dan pembahasan. Asesmen integratif tidak dihitung telah selesai hanya karena latihan bagian A/B tersedia.
 
@@ -71,15 +71,15 @@ Kolom tingkat: **sintesis** menghubungkan keterampilan Basic Math, **pendalaman*
 | PC02.02 | Grafik sebagai himpunan titik, uji vertikal/horizontal dan batas gambar | sintesis | R4 Ch4 hlm. 56–60; R3 hlm. 10–17; R7 VI §1 hlm. 273–289 | Terbit: [PC2.1 A](ch02-01a-graphs-transformations.md) |
 | PC02.03 | Translasi grafik vertikal/horizontal dan refleksi | pendalaman | R4 Ch4 problem 9–12 hlm. 70–71; R2 §10.8 hlm. 774–787 | Terbit: [PC2.1 A](ch02-01a-graphs-transformations.md) |
 | PC02.04 | Skala, peregangan, kompresi, urutan transformasi dan domain | pendalaman | R4 Ch4 problem 9–12 hlm. 70–71 | Terbit: [PC2.1 A](ch02-01a-graphs-transformations.md) |
-| PC02.05 | Paritas pada domain simetris dan operasi jumlah/produk/komposisi | pendalaman | R4 Ch3 problem 12 hlm. 51; R1 §13.1 hlm. 317–318 | Terbuka |
-| PC02.06 | Dekomposisi genap–ganjil, keunikan dan fungsi melalui nilai mutlak | pendalaman | R4 Ch3 problem 12–13 hlm. 51 | Terbuka |
-| PC02.07 | Maksimum/minimum fungsi lewat nilai mutlak, bagian positif/negatif | pendalaman | R4 Ch3 problem 14–15 hlm. 51 | Terbuka |
-| PC02.08 | Fungsi per bagian, tanda, domain irisan dan perekatan titik | pendalaman | R4 Ch4 hlm. 60–65; R7 VI §1 hlm. 273–289 | Terbuka |
-| PC02.09 | Fungsi lantai, bagian pecahan, jarak ke integer dan gigi gergaji | pendalaman | R4 Ch4 problem 15–18 hlm. 71–73; R3 hlm. 15–16 | Terbuka |
-| PC02.10 | Diskontinuitas intuitif: lubang, lompatan, osilasi, tak hingga | pendalaman | R7 VI §1 hlm. 273–289; R4 Ch4 hlm. 60–65 | Terbuka |
-| PC02.11 | Grafik indikator rasional, Thomae dan konvensi ekspansi desimal | pendalaman | R4 Ch4 problem 17–20 hlm. 72–74 | Terbuka |
-| PC02.12 | Periodisitas, monoton dan interpretasi grafik tanpa turunan | pendalaman | R4 Ch4 hlm. 60–74; R7 VI §1 hlm. 273–289 | Terbuka |
-| PC02.13 | Evaluasi transformasi, simetri, grafik sulit dan penyangkal | asesmen | R4 Ch4 problem 1–23 hlm. 68–74 | Terbuka |
+| PC02.05 | Paritas pada domain simetris dan operasi jumlah/produk/komposisi | pendalaman | R4 Ch3 problem 12 hlm. 51; R1 §13.1 hlm. 317–318 | Terbit: [PC2.1 B](ch02-01b-symmetry-parts.md) |
+| PC02.06 | Dekomposisi genap–ganjil, keunikan dan fungsi melalui nilai mutlak | pendalaman | R4 Ch3 problem 12–13 hlm. 51 | Terbit: [PC2.1 B](ch02-01b-symmetry-parts.md) |
+| PC02.07 | Maksimum/minimum fungsi lewat nilai mutlak, bagian positif/negatif | pendalaman | R4 Ch3 problem 14–15 hlm. 51 | Terbit: [PC2.1 B](ch02-01b-symmetry-parts.md) |
+| PC02.08 | Fungsi per bagian, tanda, domain irisan dan perekatan titik | pendalaman | R4 Ch4 hlm. 60–65; R7 VI §1 hlm. 273–289 | Terbit: [PC2.1 C](ch02-01c-piecewise-oscillation.md) |
+| PC02.09 | Fungsi lantai, bagian pecahan, jarak ke integer dan gigi gergaji | pendalaman | R4 Ch4 problem 15–18 hlm. 71–73; R3 hlm. 15–16 | Terbit: [PC2.1 C](ch02-01c-piecewise-oscillation.md) |
+| PC02.10 | Diskontinuitas intuitif: lubang, lompatan, osilasi, tak hingga | pendalaman | R7 VI §1 hlm. 273–289; R4 Ch4 hlm. 60–65 | Terbit: [PC2.1 C](ch02-01c-piecewise-oscillation.md) |
+| PC02.11 | Grafik indikator rasional, Thomae dan konvensi ekspansi desimal | pendalaman | R4 Ch4 problem 17–20 hlm. 72–74 | Terbit: [PC2.1 C](ch02-01c-piecewise-oscillation.md) |
+| PC02.12 | Periodisitas, monoton dan interpretasi grafik tanpa turunan | pendalaman | R4 Ch4 hlm. 60–74; R7 VI §1 hlm. 273–289 | Terbit: [PC2.1 D](ch02-01d-variation-period.md) |
+| PC02.13 | Evaluasi transformasi, simetri, grafik sulit dan penyangkal | asesmen | R4 Ch4 problem 1–23 hlm. 68–74 | Terbit: [PC2.1 E](ch02-01e-mastery.md) |
 
 ### PC03 — Garis, fungsi afin dan laju perubahan
 

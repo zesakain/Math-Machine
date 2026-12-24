@@ -67576,6 +67576,2741 @@ Bagian berikutnya memperdalam paritas, bentuk fungsi yang ditentukan oleh nilai 
 
 [Kembali ke peta Precalculus](books/precalculus/README.md).
 
+### Bab PC 2.1 B — Simetri fungsi: genap, ganjil, nilai mutlak dan bagian fungsi
+
+> **Pertanyaan utama:** bagaimana cara menggunakan simetri untuk memahami grafik, dan bagaimana satu fungsi dapat dipecah menjadi bagian-bagian yang lebih sederhana?
+
+Dalam Basic Math kita telah mengenal simetri koordinat dan fungsi sinus, kosinus serta nilai mutlak. Dalam PC 1.1 kita juga sudah mempelajari domain, operasi fungsi, dan komposisi. Sekarang kita akan memakai semua dasar tersebut untuk memperoleh beberapa hasil yang berlaku bagi kelas fungsi yang luas.
+
+Perhatikan baik-baik dua jenis kegiatan yang akan kita lakukan. Pertama, memeriksa apakah suatu fungsi mempunyai simetri tertentu. Kedua, membuat fungsi baru yang mempunyai simetri atau tanda tertentu, meskipun fungsi awal tidak memiliki sifat itu.
+
+Kedua kegiatan tersebut akan berguna, misalnya ketika kelak kita menghitung integral pada interval simetris.
+
+#### 1. Simetri domain dan definisi fungsi genap atau ganjil
+
+Bayangkan grafik sebuah fungsi yang memiliki nilai tertentu pada x=2. Untuk memeriksa simetri terhadap sumbu y, kita harus mengetahui apakah grafiknya mempunyai titik pada x=-2 dan berapa ordinat titik itu.
+
+Jika x=-2 tidak termasuk domain, kita bahkan tidak dapat membuat perbandingan tersebut.
+
+##### 1.1 Domain simetris
+
+Suatu himpunan $D\subseteq\mathbb R$ disebut **simetris terhadap nol** jika untuk setiap x di D, bilangan -x juga berada di D.
+
+```math
+x\in D\ \Longrightarrow\ -x\in D.
+```
+
+Contoh $[-3,3]$, $(-5,5)$, $\mathbb R$ dan $\mathbb R\setminus\{0\}$ adalah domain simetris. Himpunan $[-1,4]$ bukan domain simetris: angka 3 termasuk domain, tetapi -3 tidak termasuk.
+
+Domain $(-2,2]$ juga bukan domain simetris. Walaupun kedua batasnya berjarak sama dari nol, titik 2 diikutsertakan dan -2 tidak. Jadi periksa tanda kurung intervalnya, bukan hanya letak kedua ujung.
+
+Himpunan simetris tidak harus berupa satu interval. Misalnya, gabungan $[-4,-2]\cup[2,4]$ simetris dan tidak memuat nol. Himpunan kosong juga memenuhi definisi secara vakum karena tidak ada unsur yang melanggarnya.
+
+##### 1.2 Fungsi genap
+
+Misalkan $f:D\to\mathbb R$ dan D simetris terhadap nol.
+
+**Definisi.** f adalah fungsi genap jika
+
+```math
+f(-x)=f(x)\qquad \text{untuk semua }x\in D.
+```
+
+Contoh: $f(x)=3x^2+2$ untuk semua real.
+
+```math
+f(-x)=3(-x)^2+2=3x^2+2=f(x).
+```
+
+Karena kesetaraan itu berlaku untuk setiap x dalam domain, fungsi tersebut genap.
+
+Secara geometris, jika $(x,f(x))$ berada pada grafik, titik $(-x,f(x))$ juga berada di grafik. Ini merupakan refleksi terhadap sumbu y.
+
+Untuk fungsi genap dengan domain simetris, kita cukup memahami bagian grafik pada $x\ge0$ yang termasuk domain. Bagian pada x negatif dapat diperoleh dengan pencerminan.
+
+Sebaliknya, jika grafik lengkap f simetris terhadap sumbu y, maka domainnya simetris dan $f(-x)=f(x)$. Jadi pencerminan tersebut merupakan konsekuensi sekaligus kriteria geometris dari definisi.
+
+##### 1.3 Fungsi ganjil
+
+**Definisi.** f adalah fungsi ganjil jika domain D simetris terhadap nol dan
+
+```math
+f(-x)=-f(x)\qquad \text{untuk semua }x\in D.
+```
+
+Contoh: $g(x)=2x^3-5x$ untuk semua real.
+
+```math
+\begin{aligned}
+g(-x)&=2(-x)^3-5(-x)\\
+&=-2x^3+5x\\
+&=-(2x^3-5x)=-g(x).
+\end{aligned}
+```
+
+Grafik fungsi ganjil simetris terhadap titik asal. Titik $(x,y)$ mempunyai pasangan $(-x,-y)$, yaitu hasil rotasi 180 derajat terhadap $(0,0)$.
+
+Jangan menukarkan simetri ini dengan pencerminan terhadap sumbu x. Titik $(x,y)$ yang dicerminkan terhadap sumbu x menjadi $(x,-y)$; absisnya tetap. Jika kedua titik berbeda itu merupakan anggota grafik fungsi, grafik akan gagal memenuhi uji garis vertikal.
+
+Jika fungsi ganjil terdefinisi pada nol, maka
+
+```math
+f(0)=f(-0)=-f(0).
+```
+
+Jadi $2f(0)=0$ dan $f(0)=0$. Akan tetapi, fungsi ganjil tidak harus terdefinisi pada nol. Contohnya $f(x)=1/x$ pada $\mathbb R\setminus\{0\}$ adalah ganjil, karena $f(-x)=-1/x=-f(x)$.
+
+Jika nilai fungsi pada 0 ditambahkan, kita harus menetapkan nilai 0 untuk mempertahankan sifat ganjil. Menetapkan nilai lain, misalnya $f(0)=1$, akan merusak sifat itu.
+
+##### 1.4 Bagaimana membuktikan paritas?
+
+Istilah *paritas* (*parity*) berasal dari kata Latin *par*, yang menyatakan kesetaraan atau kesepadanan. Pada bilangan bulat, paritas biasanya membedakan genap dan ganjil. Dalam fungsi, kita memeriksa tanda keluaran ketika tanda masukan dibalik.
+
+Kata *simetri* berasal dari Yunani *symmetria*, berkaitan dengan kesepadanan ukuran; *syn-* berarti bersama dan *metron* ukuran.
+
+Kita menggunakan langkah yang dapat diulang untuk membuktikan paritas:
+
+1. Tentukan domain dan periksa apakah simetris terhadap nol.
+2. Hitung $f(-x)$ dengan mengganti setiap x dalam rumus dengan -x.
+3. Bandingkan dengan $f(x)$ dan $-f(x)$.
+4. Untuk membuktikan sifat genap atau ganjil, kesetaraan harus berlaku untuk semua x di domain. Satu nilai yang melanggarnya sudah cukup untuk membantah sifat itu.
+
+Contoh $h(x)=2x^2+3x+4$ dengan domain real:
+
+```math
+h(-x)=2x^2-3x+4.
+```
+
+Fungsi ini bukan genap karena $h(1)=9$ dan $h(-1)=3$. Fungsi ini juga bukan ganjil karena $h(0)=4\ne0$.
+
+Kedua sifat itu tidak saling meniadakan. Fungsi nol pada domain simetris memenuhi $f(-x)=f(x)=-f(x)=0$, sehingga sekaligus genap dan ganjil.
+
+Sebaliknya, jika fungsi real pada domain simetris sekaligus genap dan ganjil, maka $f(x)=-f(x)$ untuk semua x. Jadi fungsi tersebut harus identik nol pada domain. Pernyataan ini juga konsisten pada domain kosong.
+
+Pada domain yang bukan simetris, bab ini tidak menyebut fungsi genap atau ganjil. Contoh $f:[0,\infty)\to\mathbb R$ dengan $f(x)=x^2$ bukan fungsi genap menurut konvensi ini, walaupun rumus yang sama pada seluruh real mendefinisikan fungsi genap. Kita dapat mengatakan fungsi tersebut adalah restriksi dari fungsi genap, tetapi bukan menyamakan kedua fungsi.
+
+**Dasar pengetahuan.** Grafik beberapa titik atau kemiripan visual dengan bentuk yang sudah dikenal bukan bukti universal. Paritas adalah pernyataan terhadap semua masukan domain. Bukti berasal dari identitas nilai atau dari kesamaan himpunan titik grafik yang diturunkan secara tepat.
+
+Sumber bahasa: [Etymonline: parity](https://www.etymonline.com/word/parity), [symmetry](https://www.etymonline.com/word/symmetry). Acuan matematika: R1 §13.1 latihan 8–12, hlm. 317–318; R4 Bab 3 latihan 12 dan Bab 4 latihan 11, hlm. 51 dan 71.
+
+#### 2. Paritas hasil operasi fungsi
+
+Kita sudah mengetahui bahwa fungsi genap atau ganjil mempunyai aturan tanda yang sederhana. Sekarang kita akan memeriksa bagaimana aturan ini berpindah ke fungsi hasil.
+
+Untuk bagian 2.1 dan 2.2, misalkan f memiliki domain simetris $D_f$ dan g memiliki domain simetris $D_g$. Jumlah dan hasil kali keduanya terdefinisi pada domain irisan
+
+```math
+D=D_f\cap D_g.
+```
+
+Irisan dua himpunan simetris juga simetris: jika x berada dalam keduanya, -x juga berada dalam keduanya. Jadi definisi paritas dapat diterapkan pada hasil operasi.
+
+Untuk meringkas bukti, tulis $\varepsilon_f=1$ bila f genap, dan $\varepsilon_f=-1$ bila f ganjil. Definisi yang terkait ialah
+
+```math
+f(-x)=\varepsilon_f f(x).
+```
+
+Demikian pula untuk g. Notasi tanda ini hanyalah singkatan pembuktian, bukan jenis fungsi baru. Jika fungsi nol, salah satu tanda dapat dipilih karena kedua kesamaan benar.
+
+##### 2.1 Penjumlahan dan pengurangan
+
+Jika f dan g sama-sama genap, maka
+
+```math
+(f+g)(-x)=f(-x)+g(-x)=f(x)+g(x)=(f+g)(x).
+```
+
+Jika keduanya ganjil, maka
+
+```math
+(f+g)(-x)=-f(x)-g(x)=-(f+g)(x).
+```
+
+Bagaimana jika satu fungsi genap dan lainnya ganjil? Secara umum, hasilnya tidak harus berupa fungsi genap maupun fungsi ganjil. Ambil $f(x)=x^2+2$ (genap) dan $g(x)=x$ (ganjil).
+
+```math
+(f+g)(x)=x^2+x+2,\qquad (f+g)(-x)=x^2-x+2.
+```
+
+Keduanya tidak sama untuk semua x, dan yang kedua juga bukan lawan yang pertama untuk semua x. Karena itu hasilnya bukan genap maupun ganjil.
+
+Namun kesimpulan tersebut tidak berarti bahwa jumlah satu fungsi genap dan satu fungsi ganjil **selalu** bukan keduanya. Jika salah satu dari komponen adalah fungsi nol pada domain irisan, hasilnya dapat mempunyai paritas komponen lain.
+
+Lebih tepatnya, apabila E genap dan O ganjil pada D simetris, serta E+O genap, maka
+
+```math
+E(x)+O(x)=E(-x)+O(-x)=E(x)-O(x).
+```
+
+Jadi $2O(x)=0$ untuk semua x; O identik nol pada D. Dengan cara serupa, E+O ganjil hanya jika E identik nol pada D.
+
+Tabel berikut merangkum jaminan yang berlaku umum.
+
+| f | g genap | g ganjil |
+|---|---|---|
+| Genap | Genap | Tidak terjamin |
+| Ganjil | Tidak terjamin | Ganjil |
+
+Kata “tidak terjamin” berarti informasi paritas f dan g saja belum cukup untuk menjamin satu jenis tertentu. Karena fungsi nol sekaligus genap dan ganjil, sel tabel dapat berlaku dengan lebih dari satu label bagi fungsi tertentu.
+
+Pengurangan mengikuti tabel yang sama: mengalikan g dengan -1 mempertahankan sifat genap atau ganjil, dan $f-g=f+(-g)$.
+
+##### 2.2 Hasil kali
+
+Untuk h=fg, pada setiap x di domain irisan:
+
+```math
+\begin{aligned}
+h(-x)&=f(-x)g(-x)\\
+&=\varepsilon_f\varepsilon_g f(x)g(x)\\
+&=\varepsilon_f\varepsilon_g h(x).
+\end{aligned}
+```
+
+Apabila kedua tanda sama, hasil kali tanda adalah +1 dan h genap. Jika kedua tanda berbeda, hasil kali tanda adalah -1 dan h ganjil.
+
+| f | g genap | g ganjil |
+|---|---|---|
+| Genap | Genap | Ganjil |
+| Ganjil | Ganjil | Genap |
+
+Contoh:
+
+- $(x^2+1)(x^4-3)$ genap, karena kedua faktor genap.
+- $(x^2+1)(x^3-2x)$ ganjil, karena satu faktor genap dan lainnya ganjil.
+- $(x-4x^3)(2x)$ genap, karena kedua faktor ganjil.
+
+Pola ini mengikuti perkalian tanda, bukan banyaknya suku atau bentuk yang tampak pada sketsa grafik.
+
+Jika kita membentuk hasil bagi $f/g$, domainnya harus membuang semua x dengan $g(x)=0$. Karena g memiliki salah satu paritas, $g(-x)=\pm g(x)$; x merupakan titik nol tepat ketika -x juga titik nol. Oleh sebab itu domain hasil bagi tetap simetris.
+
+Pada domain yang sah,
+
+```math
+\frac{f(-x)}{g(-x)}
+=\frac{\varepsilon_f}{\varepsilon_g}\frac{f(x)}{g(x)}
+=\varepsilon_f\varepsilon_g\frac{f(x)}{g(x)}.
+```
+
+Jadi tabel jaminannya sama dengan tabel hasil kali. Ini pengembangan langsung dari teorema tersebut.
+
+##### 2.3 Komposisi: urutan fungsi menentukan hasil
+
+Komposisi tidak sama dengan hasil kali. Notasi $(f\circ g)(x)=f(g(x))$ berarti bahwa g dilakukan lebih dahulu, kemudian f menerima hasil g.
+
+Domain alaminya adalah
+
+```math
+D=\{x\in D_g:g(x)\in D_f\}.
+```
+
+Misalkan $D_f$ dan $D_g$ simetris, dan masing-masing fungsi mempunyai paritas. Apakah D juga simetris?
+
+Ambil $x\in D$. Jika g genap, $g(-x)=g(x)\in D_f$ sehingga -x termasuk D. Jika g ganjil, $g(-x)=-g(x)$; karena $D_f$ simetris dan $g(x)\in D_f$, maka $-g(x)\in D_f$. Jadi -x termasuk D juga.
+
+Dengan demikian domain alami komposisinya simetris. Jika kita membatasi komposisi ke subdomain tambahan, batas tersebut harus simetris untuk mempertahankan pembahasan ini.
+
+Sekarang periksa sifat nilai fungsi hasil.
+
+**Kasus 1: g genap.** Masukan ke f pada x dan -x sama.
+
+```math
+(f\circ g)(-x)=f(g(-x))=f(g(x))=(f\circ g)(x).
+```
+
+Komposisi tersebut genap, tanpa harus mengetahui sifat f, selama semua nilai yang diperlukan terdefinisi. Misalnya $f(t)=t^3+7$ tidak genap maupun ganjil, tetapi $f(x^2)=x^6+7$ genap.
+
+**Kasus 2: g ganjil dan f genap.** Masukan ke f berubah tanda, tetapi f memberikan keluaran yang sama.
+
+```math
+(f\circ g)(-x)=f(-g(x))=f(g(x)).
+```
+
+Maka komposisi genap.
+
+**Kasus 3: g ganjil dan f ganjil.** Masukan ke f berubah tanda dan f juga membalik tanda keluaran.
+
+```math
+(f\circ g)(-x)=f(-g(x))=-f(g(x)).
+```
+
+Maka komposisi ganjil.
+
+Tabel berikut memakai **f sebagai fungsi luar**, g sebagai fungsi dalam.
+
+| f (luar) | g genap (dalam) | g ganjil (dalam) |
+|---|---|---|
+| Genap | Genap | Genap |
+| Ganjil | Genap | Ganjil |
+
+Berbeda dari tabel perkalian, dua fungsi ganjil yang dikomposisikan menghasilkan fungsi ganjil, bukan genap.
+
+Periksa dengan contoh $f(x)=x^3$ (ganjil), $g(x)=2x$ (ganjil). Hasil kali keduanya $2x^4$ genap. Sementara komposisinya $f(g(x))=8x^3$ ganjil.
+
+Contoh dengan pembatasan domain: $f(t)=\sqrt{4-t^2}$ pada $[-2,2]$ genap; $g(x)=3x$ pada seluruh real ganjil. Komposisi $f(g(x))=\sqrt{4-9x^2}$ memiliki domain $[-2/3,2/3]$, simetris, dan genap. Kita tidak boleh mengatakan fungsi hasil terdefinisi untuk seluruh real.
+
+Contoh jebakan: $f(t)=\sqrt t$ memiliki domain $[0,\infty)$, tidak simetris. Jika $g(x)=x$ ganjil, komposisinya adalah $\sqrt x$ dengan domain $[0,\infty)$; tabel di atas tidak dapat dipakai untuk menyatakan paritas. Namun jika $g(x)=x^2$ genap, komposisi $\sqrt{x^2}=|x|$ terdefinisi untuk semua real dan genap. Bukti Kasus 1 membutuhkan g genap dan domain komposisi yang sah, bukan paritas f.
+
+Acuan matematika: R4 Bab 3 latihan 12(a)–(c), hlm. 51; R1 §13.1 latihan 11–12, hlm. 318. Syarat domain umum dan tabel hasil bagi dijelaskan sebagai perincian berdasarkan definisi.
+
+#### 3. Menguraikan fungsi menjadi bagian genap dan ganjil
+
+Pada fungsi $f(x)=2x^2+3x+4$, suku $2x^2+4$ membentuk fungsi genap dan $3x$ membentuk fungsi ganjil. Kita dapat menulis f sebagai jumlah keduanya.
+
+Tetapi bagaimana jika fungsi tidak diberikan sebagai polinomial, melainkan tabel, fungsi trigonometri, atau rumus yang rumit? Apakah kita selalu dapat memisahkan komponen genap dan ganjil?
+
+Kata *dekomposisi* berarti menguraikan suatu objek menjadi komponen. Akar kata *compose* berkaitan dengan Latin *componere*, menyusun bersama; awalan *de-* dapat menunjukkan tindakan pembalikan atau pemisahan. Dalam matematika, dekomposisi menuntut hubungan yang tepat antara objek awal dan komponennya.
+
+##### 3.1 Menemukan rumus, bukan sekadar menghafalnya
+
+Misalkan $f:D\to\mathbb R$ dengan D simetris. Andaikan kita menemukan fungsi E genap dan O ganjil, keduanya dengan domain D, sehingga
+
+```math
+f(x)=E(x)+O(x).
+```
+
+Karena E genap dan O ganjil, mengganti x menjadi -x memberi
+
+```math
+f(-x)=E(-x)+O(-x)=E(x)-O(x).
+```
+
+Sekarang kita memiliki dua persamaan dengan dua nilai yang belum diketahui, E(x) dan O(x).
+
+Jumlahkan kedua persamaan:
+
+```math
+f(x)+f(-x)=2E(x).
+```
+
+Kurangkan persamaan kedua dari yang pertama:
+
+```math
+f(x)-f(-x)=2O(x).
+```
+
+Karena bilangan real 2 tidak nol, rumus yang diinginkan harus berbentuk
+
+```math
+\boxed{E(x)=\frac{f(x)+f(-x)}2,\qquad
+O(x)=\frac{f(x)-f(-x)}2}.
+```
+
+Di sini kita belum membuktikan bahwa E serta O benar-benar mempunyai sifat yang diinginkan. Kita baru menemukan calon yang **harus** dipenuhi jika dekomposisi demikian ada.
+
+##### 3.2 Bukti keberadaan
+
+Definisikan E dan O menggunakan rumus di atas. Karena D simetris, $f(-x)$ tersedia bagi setiap x dalam D. Jadi keduanya merupakan fungsi real pada D.
+
+Periksa sifat E:
+
+```math
+E(-x)=\frac{f(-x)+f(x)}2
+=\frac{f(x)+f(-x)}2=E(x).
+```
+
+Maka E genap.
+
+Periksa sifat O:
+
+```math
+O(-x)=\frac{f(-x)-f(x)}2
+=-\frac{f(x)-f(-x)}2=-O(x).
+```
+
+Maka O ganjil.
+
+Periksa bahwa keduanya memang menyusun kembali f:
+
+```math
+E(x)+O(x)
+=\frac{f(x)+f(-x)+f(x)-f(-x)}2=f(x).
+```
+
+Jadi dekomposisi tersebut selalu ada untuk fungsi bernilai real dengan domain simetris.
+
+##### 3.3 Bukti keunikan
+
+Jika $f=E_1+O_1$ serta $f=E_2+O_2$ dengan kedua E genap dan kedua O ganjil pada D, maka masing-masing dekomposisi harus memenuhi sistem dua persamaan pada §3.1.
+
+Rumus yang diperoleh untuk komponen genap selalu $(f(x)+f(-x))/2$. Maka $E_1(x)=E_2(x)$ untuk setiap x. Demikian pula rumus komponen ganjil selalu $(f(x)-f(-x))/2$, sehingga $O_1(x)=O_2(x)$.
+
+Karena domainnya sama dan nilai-nilainya sama, fungsi-fungsinya sama. Jadi dekomposisi genap–ganjil unik pada domain simetris yang dipilih.
+
+Keunikan ini berbeda dari dekomposisi bilangan menjadi dua suku sembarang, yang umumnya memiliki tak berhingga pilihan. Sifat genap dan ganjil merupakan kendala tambahan yang menentukan komponen.
+
+##### 3.4 Contoh polinomial, rasional, dan fungsi dengan nilai mutlak
+
+**Polinomial.** Untuk $f(x)=5x^3-4x^2+2x-7$, hitung
+
+```math
+f(-x)=-5x^3-4x^2-2x-7.
+```
+
+Komponen genap diperoleh dengan menjumlahkan kedua rumus dan membagi 2. Komponen ganjil diperoleh dengan mengurangkan dan membagi 2.
+
+```math
+E(x)=-4x^2-7,\qquad O(x)=5x^3+2x.
+```
+
+Jumlah keduanya adalah f. Kita juga dapat mengecek paritas masing-masing langsung. Untuk polinomial, suku berpangkat genap termasuk suku konstanta masuk ke E; suku berpangkat ganjil masuk ke O.
+
+**Fungsi rasional.** Ambil $f(x)=1/(1-x)$ pada $\mathbb R\setminus\{1\}$. Domain tersebut tidak simetris karena -1 masih ada sedangkan 1 tidak.
+
+Untuk membicarakan dekomposisi, ambil domain simetris terbesar yang terkandung dalam domain awal, yaitu $D=\mathbb R\setminus\{-1,1\}$. Restriksikan f ke D. Maka
+
+```math
+f(-x)=\frac1{1+x}.
+```
+
+```math
+\begin{aligned}
+E(x)&=\frac12\left(\frac1{1-x}+\frac1{1+x}\right)=\frac1{1-x^2},\\
+O(x)&=\frac12\left(\frac1{1-x}-\frac1{1+x}\right)=\frac{x}{1-x^2}.
+\end{aligned}
+```
+
+Domain kedua komponen tetap D. Jangan menyatakan hasil dekomposisi pada domain awal, karena rumus untuk f(-x) tidak tersedia pada semua masukan di domain awal.
+
+Secara umum, bagi domain tak simetris A, himpunan
+
+```math
+D=\{x\in A:-x\in A\}
+```
+
+adalah domain simetris terbesar yang terkandung dalam A. Untuk setiap domain simetris di dalam A, setiap x dan -x pasti ada di A; karena itu domain tersebut merupakan bagian dari D.
+
+**Nilai mutlak.** Ambil $f(x)=|x-2|$ untuk semua real. Nilai cerminnya $f(-x)=|-x-2|=|x+2|$. Maka
+
+```math
+E(x)=\frac{|x-2|+|x+2|}{2},\qquad
+O(x)=\frac{|x-2|-|x+2|}{2}.
+```
+
+Untuk x=3, didapat $f(3)=1$ dan $f(-3)=5$, sehingga E(3)=3, O(3)=-2. Pada x=-3, E(-3)=3 dan O(-3)=2. Penjumlahan kedua komponen mengembalikan 1 pada x=3 dan 5 pada x=-3, seperti fungsi awal.
+
+Jika x=0 ada di domain, rumus E memberi $E(0)=f(0)$, sedangkan O(0)=0. Hal ini konsisten dengan sifat fungsi ganjil.
+
+**Dasar pengetahuan.** Rumus diperoleh dengan menyelesaikan persamaan yang wajib dipenuhi oleh calon komponen, kemudian dibuktikan keberadaannya dan keunikannya. Menemukan sebuah calon belum sama dengan membuktikan teorema.
+
+Sumber bahasa: [Etymonline: decomposition](https://www.etymonline.com/word/decomposition). Acuan matematika: R4 Bab 3 latihan 13 hlm. 51; R1 §13.1 latihan 9 hlm. 317.
+
+#### 4. Setiap fungsi genap dapat dibentuk melalui nilai mutlak
+
+Kita telah melihat bahwa fungsi genap mempunyai nilai sama untuk kedua tanda suatu masukan. Maka hasilnya hanya membutuhkan besar masukan, bukan tandanya.
+
+Misalkan f genap pada domain simetris D. Definisikan himpunan
+
+```math
+D_+=D\cap[0,\infty).
+```
+
+Karena D simetris, $D_+=\{|x|:x\in D\}$.
+
+Definisikan $g_0:D_+\to\mathbb R$ dengan $g_0(t)=f(t)$ untuk setiap t di D+. Untuk setiap x di D:
+
+- Jika $x\ge0$, maka $|x|=x$ dan $g_0(|x|)=f(x)$.
+- Jika $x<0$, maka $|x|=-x$ dan $g_0(|x|)=f(-x)=f(x)$.
+
+Oleh karena itu
+
+```math
+f(x)=g_0(|x|)\qquad(x\in D).
+```
+
+Sebaliknya, jika f dapat ditulis $f(x)=g(|x|)$ pada domain D simetris dan rumus itu terdefinisi di sana, maka
+
+```math
+f(-x)=g(|-x|)=g(|x|)=f(x),
+```
+
+sehingga f genap.
+
+Inilah sifat serat dari PC 1.1 C dalam bentuk khusus: pemetaan $x\mapsto|x|$ menggabungkan x dan -x, dan fungsi genap tepat tidak membedakan anggota serat tersebut.
+
+##### 4.1 Unik pada bagian yang dipakai, bebas di luar
+
+Jika kita meminta g terdefinisi **hanya pada D+**, fungsi g unik. Untuk setiap $t\in D_+$, kita dapat memasukkan x=t sehingga $g(|t|)=g(t)=f(t)$.
+
+Tetapi jika kita meminta g terdefinisi pada seluruh real, nilainya hanya terikat pada D+. Nilai g pada bilangan negatif tidak pernah digunakan oleh komposisi dengan nilai mutlak. Untuk domain D yang tidak mencakup seluruh real, nilai g pada unsur taknegatif di luar D+ juga bebas.
+
+Contoh: f(x)=x^2+1 untuk seluruh real. Fungsi $g_0(t)=t^2+1$ pada $t\ge0$ adalah satu-satunya pilihan di bagian yang dipakai.
+
+Dua perluasan ke seluruh real ialah
+
+```math
+g_1(t)=t^2+1,
+```
+
+```math
+g_2(t)=
+\begin{cases}
+t^2+1,&t\ge0,\\
+5,&t<0.
+\end{cases}
+```
+
+Keduanya memenuhi $f(x)=g_i(|x|)$ untuk setiap real x, tetapi nilainya berbeda pada banyak t negatif. Dengan mengganti 5 menjadi sebarang konstanta real c, kita memperoleh tak berhingga banyak perluasan yang berbeda.
+
+Karena itu pernyataan bahwa setiap fungsi genap dapat ditulis $g(|x|)$ dengan tak berhingga fungsi g tidak bertentangan dengan keunikan $g_0$ pada domain $D_+$. Yang bebas ialah nilai g di luar himpunan masukan yang sungguh digunakan.
+
+##### 4.2 Grafik melalui nilai mutlak pada masukan
+
+Ambil suatu fungsi f yang belum tentu genap, dengan domain A. Definisikan
+
+```math
+h(x)=f(|x|).
+```
+
+Domain h adalah $\{x:|x|\in A\}$. Untuk menggambar h:
+
+1. Pertahankan bagian grafik asli f dari x taknegatif yang terdefinisi.
+2. Cerminkan bagian tersebut ke sisi x negatif.
+3. Buang bagian asli f pada x negatif; bagian itu tidak menentukan h.
+
+Contoh: $f(x)=x-2$ pada seluruh real. Maka
+
+```math
+h(x)=f(|x|)=|x|-2.
+```
+
+Pada x=3 dan x=-3, hasilnya sama, yaitu 1. Pada x=0, hasilnya -2. Titik puncak bawah grafik berbentuk V adalah $(0,-2)$, dan titik potong sumbu x adalah $(-2,0)$ dan $(2,0)$.
+
+Jika f hanya tersedia pada $[1,3]$, maka domain $f(|x|)$ adalah $[-3,-1]\cup[1,3]$. Grafiknya tidak mempunyai titik pada x=0. Sekali lagi, simetri tidak mensyaratkan bahwa domain harus memuat nol.
+
+Jika f hanya terdefinisi pada interval negatif, misalnya $[-4,-1]$, fungsi $f(|x|)$ memiliki domain kosong karena nilai mutlak tidak pernah negatif.
+
+Acuan matematika: R4 Bab 3 latihan 12(d), hlm. 51; Bab 4 latihan 14(vi), hlm. 72. Penjelasan domain dan keunikan pada citra memperjelas kondisi dari PC 1.1 C.
+
+#### 5. Nilai mutlak pada keluaran dan bentuk grafik
+
+Berlawanan dengan §4, sekarang kita mempertahankan masukan x dan mengubah keluaran f(x):
+
+```math
+k(x)=|f(x)|.
+```
+
+Domain k tetap sama dengan domain f. Jika f(x) taknegatif, k(x)=f(x); jika f(x) negatif, k(x)=-f(x).
+
+Untuk menggambar grafik k, pertahankan titik-titik grafik f yang berada di atas atau tepat pada sumbu x. Cerminkan bagian di bawah sumbu x ke atas mengenai sumbu x. Tidak ada titik dari grafik asal yang dibuang karena masukan negatif; yang dilihat di sini ialah tanda **keluaran**.
+
+Gunakan lagi $f(x)=x-2$, dengan domain real.
+
+```math
+h(x)=f(|x|)=|x|-2,\qquad k(x)=|f(x)|=|x-2|.
+```
+
+| x | $f(x)$ | $f(\lvert x\rvert)$ | $\lvert f(x)\rvert$ |
+|---:|---:|---:|---:|
+| -3 | -5 | 1 | 5 |
+| 0 | -2 | -2 | 2 |
+| 2 | 0 | 0 | 0 |
+| 3 | 1 | 1 | 1 |
+
+Grafik h simetris terhadap sumbu y tetapi tidak selalu berada di atas sumbu x. Grafik k selalu taknegatif, tetapi tidak simetris terhadap sumbu y: misalnya ordinat pada x=-3 dan x=3 berbeda.
+
+Jangan menyamakan $f(|x|)$ dengan $|f(x)|$. Keduanya memang sama bagi fungsi tertentu, misalnya $f(x)=x$, tetapi argumen tersebut tidak berlaku umum.
+
+Jika f genap, maka $|f(x)|$ genap:
+
+```math
+|f(-x)|=|f(x)|.
+```
+
+Jika f ganjil, kesamaan yang sama berlaku karena $|-f(x)|=|f(x)|$. Jadi nilai mutlak keluaran dari fungsi dengan salah satu paritas selalu merupakan fungsi genap pada domain simetris yang sama. Untuk fungsi sembarang, belum tentu.
+
+Sebaliknya, $f(|x|)$ genap karena nilai masukannya sama pada x dan -x, walaupun f semula tidak mempunyai paritas — selama domain komposisi tidak diubah dengan batas tambahan yang tidak simetris.
+
+##### 5.1 Membandingkan grafik nilai mutlak dengan kuadrat
+
+Ambil $p(x)=|x|$ dan $q(x)=x^2$ pada domain real. Keduanya genap dan taknegatif. Kedua grafik melalui (0,0), (1,1) serta (-1,1). Namun bentuknya berbeda.
+
+Tetapkan $t=|x|\ge0$. Maka $q(x)=t^2$ dan $p(x)=t$. Bandingkan melalui
+
+```math
+q(x)-p(x)=t^2-t=t(t-1).
+```
+
+- Jika $0<t<1$, hasil kali negatif; berarti $x^2<|x|$.
+- Jika $t>1$, hasil kali positif; berarti $x^2>|x|$.
+- Jika t=0 atau t=1, kedua fungsi sama.
+
+Maka kedua grafik berpotongan tepat pada x=-1, 0, 1. Sketsa nilai mutlak berupa dua sinar garis lurus yang bertemu di titik asal, sedangkan grafik kuadrat merupakan parabola.
+
+Tabel kecil berikut menunjukkan bentuk di sekitar nol:
+
+| x | $\lvert x\rvert$ | $x^2$ |
+|---:|---:|---:|
+| -1/2 | 1/2 | 1/4 |
+| -1/10 | 1/10 | 1/100 |
+| 0 | 0 | 0 |
+| 1/10 | 1/10 | 1/100 |
+| 1/2 | 1/2 | 1/4 |
+
+Ketika x sangat kecil tetapi tidak nol, perbandingan $x^2/|x|=|x|$ juga kecil. Ini menjelaskan mengapa bagian parabola dekat titik asal terlihat lebih mendatar daripada grafik nilai mutlak.
+
+Kita belum menggunakan turunan atau mendefinisikan garis singgung. Pernyataan yang telah dibuktikan di sini adalah urutan kedua keluaran pada interval tertentu dan hubungan perbandingannya, bukan teorema tentang keberadaan turunan.
+
+##### 5.2 Membandingkan nilai mutlak sinus dengan kuadrat sinus
+
+Sekarang bandingkan $u(x)=|\sin x|$ dengan $v(x)=\sin^2x$. Keduanya genap, taknegatif, dan mempunyai nilai dari 0 sampai 1.
+
+Karena $\sin(x+\pi)=-\sin x$, berlaku
+
+```math
+u(x+\pi)=u(x),\qquad v(x+\pi)=v(x).
+```
+
+Jadi $\pi$ adalah periode bagi kedua fungsi. Perhatikan bahwa keduanya mempunyai periode ini walaupun sinus dasar mempunyai periode $2\pi$. Bahkan $\pi$ merupakan periode positif terkecil: jika T adalah periode, $u(T)=u(0)=0$ atau $v(T)=v(0)=0$ memaksa $\sin T=0$, sehingga T kelipatan $\pi$.
+
+Tetapkan $t=|\sin x|$, yang berada di interval [0,1]. Maka $t^2\le t$:
+
+```math
+0\le\sin^2x\le|\sin x|\le1.
+```
+
+Kesamaan terjadi tepat ketika t=0 atau t=1. Artinya, kedua grafik bertemu ketika $\sin x=0$ atau $\sin x=\pm1$, yaitu pada x kelipatan $\pi/2$.
+
+| x | $\lvert\sin x\rvert$ | $\sin^2x$ |
+|---|---|---|
+| 0 | 0 | 0 |
+| $\pi/6$ | $1/2$ | $1/4$ |
+| $\pi/4$ | $\sqrt2/2$ | $1/2$ |
+| $\pi/2$ | 1 | 1 |
+| $\pi$ | 0 | 0 |
+| $7\pi/6$ | $1/2$ | $1/4$ |
+
+Untuk menyusun sketsa pada $[0,\pi]$, gunakan grafik sinus dasar. Nilai mutlak sinus membalik bagian negatif dari grafik sinus ke atas. Kuadrat sinus menyimpan tanda nonnegatif, tetapi menekan setiap nilai antara 0 dan 1 ke bawah.
+
+Di dekat nol sinus, bila $\sin x\ne0$, perbandingan
+
+```math
+\frac{\sin^2x}{|\sin x|}=|\sin x|
+```
+
+memberitahu bahwa kuadrat sinus sangat kecil bila besar sinus kecil. Ini analog dengan perbandingan $x^2/|x|$. Pada sketsa, lembah kedua grafik berbeda bentuknya; kita akan dapat membahas perbedaan ketajaman dan kemulusan secara rigor dengan turunan kelak. Jangan memakai sketsa tersebut sebagai pembuktian bahwa salah satunya memiliki turunan di titik tertentu.
+
+Acuan matematika: R4 Bab 4 latihan 13 dan 14(vii), hlm. 71–72. Perbandingan urutan nilai dan pembuktian periode terkecil dikembangkan langsung dari identitas prasyarat trigonometri R1 serta Basic Math.
+
+#### 6. Fungsi maksimum dan minimum dari dua fungsi
+
+Untuk dua bilangan real a dan b, $\max(a,b)$ adalah bilangan yang lebih besar atau sama dengan keduanya, sedangkan $\min(a,b)$ yang lebih kecil atau sama. Jika a=b, keduanya menghasilkan nilai a.
+
+Kata *maksimum* berkaitan dengan Latin *maximus*, terbesar; *minimum* dengan *minimus*, terkecil. Dalam bab ini kita membentuk maksimum atau minimum **titik demi titik**, bukan mencari nilai terbesar f di seluruh domain.
+
+Ambil fungsi f dan g bernilai real pada domain masing-masing. Definisikan
+
+```math
+M(x)=\max(f(x),g(x)),\qquad
+m(x)=\min(f(x),g(x)),
+```
+
+pada $D=D_f\cap D_g$. Pada setiap masukan dalam D, kita membandingkan dua ordinat yang tersedia.
+
+Contoh: $f(x)=x+1$ serta $g(x)=3-x$ untuk semua real.
+
+- Pada x=0, f=1 dan g=3. Maka M(0)=3, m(0)=1.
+- Pada x=1, keduanya 2. Maka M(1)=m(1)=2.
+- Pada x=2, f=3 dan g=1. Maka M(2)=3, m(2)=1.
+
+Untuk sketsa grafik M, pilih ordinat paling atas dari kedua kurva pada setiap x. Untuk grafik m, pilih ordinat paling bawah. Titik peralihan dapat ditemukan dengan menyelesaikan $f(x)=g(x)$, lalu memeriksa tanda selisih f-g pada bagian domain yang tersisa.
+
+Dalam contoh tadi, $f(x)\ge g(x)$ tepat ketika $x\ge1$. Maka
+
+```math
+M(x)=
+\begin{cases}
+3-x,&x<1,\\
+x+1,&x\ge1,
+\end{cases}
+\qquad
+m(x)=
+\begin{cases}
+x+1,&x<1,\\
+3-x,&x\ge1.
+\end{cases}
+```
+
+Pada x=1, kita dapat memasukkan titik batas ke cabang mana pun karena kedua nilai sama. Apabila ada batas domain, pastikan satu titik memang terdefinisi dahulu, kemudian tentukan cabang yang dipilih.
+
+##### 6.1 Rumus maksimum dan minimum memakai nilai mutlak
+
+Mari cari cara menuliskan maksimum dan minimum tanpa membuat daftar kasus pada setiap contoh.
+
+Untuk dua bilangan a,b, bila $a\ge b$, nilai $|a-b|$ adalah a-b dan
+
+```math
+\frac{a+b+|a-b|}{2}
+=\frac{a+b+a-b}{2}=a.
+```
+
+Jika $a<b$, maka $|a-b|=b-a$; rumus yang sama menghasilkan b. Jadi pada kedua kasus, rumus itu menghasilkan bilangan terbesar.
+
+Dengan tanda minus sebagai ganti plus, rumus menghasilkan bilangan terkecil. Secara umum:
+
+```math
+\max(a,b)=\frac{a+b+|a-b|}{2},\qquad
+\min(a,b)=\frac{a+b-|a-b|}{2}.
+```
+
+Identitas ini hanya menyatakan hubungan untuk setiap pasangan bilangan real. Kita dapat menerapkannya pada bilangan f(x) dan g(x).
+
+```math
+\boxed{\max(f,g)=\frac{f+g+|f-g|}{2}}
+```
+
+```math
+\boxed{\min(f,g)=\frac{f+g-|f-g|}{2}}
+```
+
+Kedua ruas pada tiap identitas merupakan fungsi pada domain irisan D. Kesamaan nilai pada setiap titik domain membuktikan kesamaan fungsi.
+
+Untuk $f(x)=x+1$ dan $g(x)=3-x$, jumlah f+g selalu 4, selisih f-g adalah $2x-2$. Maka
+
+```math
+M(x)=2+|x-1|,\qquad m(x)=2-|x-1|.
+```
+
+Perhatikan: M tidak memiliki nilai maksimum global pada seluruh real, walaupun ia disebut fungsi maksimum dari dua fungsi. Istilah “maksimum” di sini membandingkan dua nilai pada x yang sama, bukan mencari titik tertinggi seluruh grafik.
+
+##### 6.2 Memotong grafik dengan garis horizontal
+
+Sebagai kasus penting, pilih g(x)=c dengan c konstanta. Grafik $\max(f,c)$ mengangkat semua bagian f yang berada di bawah tinggi c ke garis $y=c$, sedangkan bagian yang sudah di atasnya dibiarkan. Grafik $\min(f,c)$ menurunkan bagian di atas c ke garis tersebut dan mempertahankan bagian yang sudah di bawahnya.
+
+Jika $c=1$ dan $f(x)=x^2$, fungsi $\max(x^2,1)$ mempunyai bagian datar bernilai 1 pada $[-1,1]$, lalu mengikuti parabola di luar interval tersebut. Domain tetap seluruh real.
+
+Jika domain f tidak seluruh real, garis horizontal pengganti hanya berlaku pada titik yang memang berada dalam domain f; maksimum dengan fungsi konstan tidak mengisi lubang domain f.
+
+Acuan matematika: R4 Bab 3 latihan 14, hlm. 51; Bab 4 latihan 14(viii)–(x), hlm. 72.
+
+#### 7. Bagian positif, bagian negatif, dan dua fungsi taknegatif
+
+Maksimum dan minimum dengan nol muncul begitu sering sehingga kita perlu nama dan notasi khusus.
+
+Misalnya, $f(x)$ dapat menyatakan saldo perubahan bersih dalam suatu model. Pada nilai positif, terjadi kenaikan; pada nilai negatif, terjadi penurunan. Kita ingin membedakan kenaikan dan besar penurunan tanpa membuang informasi asli.
+
+##### 7.1 Dua konvensi bagian negatif
+
+Definisikan bagian positif f sebagai
+
+```math
+f_+(x)=\max(f(x),0).
+```
+
+Bagian ini selalu taknegatif. Untuk bagian negatif, ada dua notasi yang berbeda.
+
+**Konvensi bertanda.** Spivak menyebut $\min(f,0)$ sebagai bagian negatif. Kita tulis $N(x)=\min(f(x),0)$, sehingga N tidak pernah positif. Dalam konvensi ini,
+
+```math
+f=f_++N.
+```
+
+**Konvensi besar bagian negatif.** Buku-buku tertentu mendefinisikan bagian negatif sebagai besarnya penurunan (taknegatif):
+
+```math
+f_-(x)=\max(-f(x),0)=-\min(f(x),0).
+```
+
+Dengan konvensi ini,
+
+```math
+\boxed{f=f_+-f_-},\qquad
+\boxed{|f|=f_++f_-}.
+```
+
+Kita memakai konvensi kedua untuk simbol $f_-$ dalam bab ini, tetapi tidak menyebut konvensi pertama salah. Perbedaan konvensi hanya terletak pada apakah tanda negatif disimpan di dalam fungsi atau di luar fungsi sebagai pengurangan.
+
+Periksa pada suatu titik x:
+
+- Jika $f(x)>0$, bagian positif adalah f(x), bagian negatif bertanda adalah nol, dan besar bagian negatif juga nol.
+- Jika $f(x)<0$, bagian positif nol, bagian negatif bertanda adalah f(x), dan besar bagian negatif adalah -f(x).
+- Jika $f(x)=0$, semua bagian bernilai nol.
+
+Contoh: untuk nilai fungsi -5, bagian positif 0. Bagian negatif bertanda adalah -5, sedangkan besar bagian negatif adalah 5. Keduanya dapat dipakai untuk merekonstruksi nilai -5, melalui $0+(-5)$ atau $0-5$.
+
+##### 7.2 Rumus bagian positif dan negatif
+
+Terapkan identitas maksimum dan minimum dari §6 pada pasangan f(x) dan 0.
+
+```math
+f_+=\frac{f+|f|}{2},\qquad
+N=\frac{f-|f|}{2}.
+```
+
+Karena $f_-=-N$, kita juga mempunyai
+
+```math
+f_-=\frac{|f|-f}{2}.
+```
+
+Kedua fungsi $f_+$ dan $f_-$ tidak negatif, dan hasil kali titik demi titiknya selalu nol:
+
+```math
+f_+(x)f_-(x)=0\qquad(x\in D).
+```
+
+Mengapa? Karena pada setiap x, jika f(x) positif maka $f_-(x)=0$; jika f(x) negatif, $f_+(x)=0$; jika f(x)=0, keduanya nol. Jadi kedua bagian tidak pernah sama-sama positif pada titik yang sama.
+
+Contoh: ambil $f(x)=x-3$.
+
+```math
+f_+(x)=
+\begin{cases}
+0,&x<3,\\
+x-3,&x\ge3,
+\end{cases}
+\qquad
+f_-(x)=
+\begin{cases}
+3-x,&x<3,\\
+0,&x\ge3.
+\end{cases}
+```
+
+Pada x=1, f(1)=-2, dengan bagian positif 0 dan bagian negatif taknegatif 2. Pada x=5, f(5)=2, dengan bagian positif 2 dan bagian negatif taknegatif 0. Pada x=3, semua nilai nol.
+
+Untuk menggambar bagian positif, ikuti grafik f yang berada di atas sumbu x dan gantikan bagian negatif dengan ordinat 0. Bagian negatif bertanda N mempertahankan cabang bawah dan mengganti bagian positif dengan nol. Besar bagian negatif $f_-$ kemudian mencerminkan grafik N ke atas mengenai sumbu x.
+
+##### 7.3 Tak berhingga dekomposisi sebagai selisih dua fungsi taknegatif
+
+Kita telah membuktikan $f=f_+-f_-$. Jadi setiap fungsi real dapat ditulis sebagai selisih dua fungsi taknegatif pada domain yang sama.
+
+Apakah cara menulisnya unik?
+
+Ambil fungsi taknegatif t pada domain f. Definisikan
+
+```math
+g=f_++t,\qquad h=f_-+t.
+```
+
+Karena masing-masing suku penjumlahan taknegatif, g dan h taknegatif. Selisihnya tetap f:
+
+```math
+g-h=f_++t-(f_-+t)=f_+-f_-=f.
+```
+
+Bila domain tak kosong, kita dapat mengambil t sebagai fungsi konstan 0,1,2,3, dan seterusnya; semua pasangan yang dihasilkan berbeda. Jadi representasi tersebut tidak unik dan terdapat tak berhingga banyak pilihan. Untuk domain kosong hanya ada satu fungsi kosong bertipe tertentu; pernyataan “tak berhingga banyak” tidak berlaku pada kasus itu.
+
+Contoh: untuk $f(x)=x-3$, ambil t(x)=4. Maka $g(x)=\max(x-3,0)+4$ dan $h(x)=\max(3-x,0)+4$. Keduanya selalu minimal 4, tetapi selisihnya masih x-3.
+
+Kita bahkan dapat mengenali **semua** kemungkinan pasangan. Misalkan $f=g-h$ dengan g,h taknegatif pada domain yang sama. Definisikan
+
+```math
+t(x)=\min(g(x),h(x)).
+```
+
+Untuk x dengan $f(x)\ge0$, berlaku $g(x)\ge h(x)$, jadi t=h(x); akibatnya $g(x)=f(x)+t(x)=f_+(x)+t(x)$ dan $h(x)=f_-(x)+t(x)$ karena bagian negatif nol.
+
+Pada x dengan $f(x)<0$, $g(x)<h(x)$, sehingga t=g(x). Di sini $f_+(x)=0$ dan $h(x)=-f(x)+t(x)=f_-(x)+t(x)$. Maka kedua rumus berjalan juga dalam kasus ini.
+
+Jadi setiap pasangan nonnegatif yang memenuhi $f=g-h$ mempunyai bentuk
+
+```math
+g=f_++t,\qquad h=f_-+t,\qquad t\ge0.
+```
+
+Pasangan alami $(f_+,f_-)$ unik jika kita menambahkan syarat $g(x)h(x)=0$ untuk setiap x. Sebab pada kondisi ini, $\min(g(x),h(x))=0$, sehingga t identik nol.
+
+Bandingkan dengan dekomposisi genap–ganjil: keduanya menghasilkan dua fungsi yang menyusun f, tetapi syarat dekomposisinya berbeda. Dekomposisi genap–ganjil unik pada domain simetris. Selisih dua fungsi taknegatif umumnya tidak unik, kecuali kita melarang kedua bagian positif bersamaan pada titik yang sama.
+
+##### 7.4 Hubungan bagian fungsi dengan paritas
+
+Jika f genap, maka $|f|$ juga genap. Rumus $f_+=(f+|f|)/2$ dan $f_-=(|f|-f)/2$ memperlihatkan bahwa kedua bagian taknegatif tersebut genap.
+
+Jika f ganjil, bagian positif dan besar bagian negatif saling dipertukarkan oleh pencerminan masukan:
+
+```math
+\begin{aligned}
+f_+(-x)&=\max(f(-x),0)\\
+&=\max(-f(x),0)=f_-(x).
+\end{aligned}
+```
+
+Serupa, $f_-(-x)=f_+(x)$. Keduanya tidak harus genap atau ganjil secara terpisah. Contohnya f(x)=x: bagian positif adalah $\max(x,0)$, sedangkan besar bagian negatif $\max(-x,0)$. Keduanya saling tercermin terhadap sumbu y.
+
+**Dasar pengetahuan.** Perumusan bagian positif dan negatif tidak memerlukan gambar, asumsi tentang kontinuitas, atau turunan. Semua identitas telah diperoleh dari definisi maksimum, minimum, dan nilai mutlak pada bilangan real, lalu dipindahkan ke fungsi melalui operasi titik demi titik.
+
+Acuan matematika: R4 Bab 3 latihan 14–15, hlm. 51, dan Bab 4 latihan 14(viii)–(x), hlm. 72. Karakterisasi semua pasangan nonnegatif dan catatan domain kosong merupakan pengembangan asli untuk memperjelas batas teorema.
+
+#### 8. Ringkasan teknik dan syarat
+
+- Periksa dahulu apakah domain simetris terhadap nol. Baru gunakan pengujian $f(-x)=f(x)$ atau $f(-x)=-f(x)$.
+- Untuk operasi titik demi titik, periksa domain irisan. Jumlah fungsi sejenis mempertahankan paritas; hasil kali mengikuti aturan perkalian tanda.
+- Untuk komposisi, tentukan fungsi dalam dan luar serta domain alami. Komposisi fungsi dalam genap selalu genap jika terdefinisi; jika fungsi dalam ganjil, paritas fungsi luar menentukan hasil.
+- Dekomposisi $f=E+O$ diperoleh dari f(x) dan f(-x) melalui rumus rata-rata serta setengah selisih. Kedua komponennya unik pada domain simetris.
+- $f(|x|)$ membangun simetri dengan membalik **masukan** negatif; $|f(x)|$ membalik **keluaran** negatif.
+- Maksimum/minimum fungsi membandingkan nilai pada titik yang sama, bukan mencari maksimum global.
+- Dengan konvensi taknegatif untuk kedua bagian, $f=f_+-f_-$ dan $|f|=f_++f_-$. Jika tidak menambahkan syarat kedua bagian tidak boleh positif bersamaan, selisih dua fungsi taknegatif dapat mempunyai tak berhingga representasi pada domain tak kosong.
+
+
+#### 9. Latihan bertahap
+
+Jangan membuka pembahasan sebelum mencoba. Pada soal klasifikasi, selalu mulai dari domain. Untuk klaim yang tidak benar, carilah penyangkal yang jelas.
+
+##### Kelompok A — Definisi, domain dan simetri
+
+1. Tentukan mana domain berikut yang simetris terhadap nol: $[-4,4]$, $[-4,4)$, $[-5,-2]\cup[2,5]$, $[1,5]$, dan $\{0\}$.
+
+2. Klasifikasikan $f(x)=4x^4-3x^2+6$ pada seluruh real. Buktikan dengan definisi.
+
+3. Klasifikasikan $g(x)=x^5+7x^3-2x$ pada seluruh real. Tentukan g(-2) dari g(2), tanpa menghitung pangkat lagi.
+
+4. Apakah $h(x)=x^2-2x+3$ pada seluruh real genap, ganjil, sekaligus keduanya, atau bukan keduanya? Beri contoh penyangkal bila perlu.
+
+5. Klasifikasikan fungsi $f(x)=x^2$ jika domainnya $[0,\infty)$, dengan konvensi domain simetris dalam bab ini.
+
+6. Misalkan $f(x)=3/x$ untuk x tak nol, dan $f(0)=c$. Cari nilai c agar fungsi ganjil pada seluruh real. Adakah nilai c yang membuat fungsi genap?
+
+7. Jika f sekaligus genap dan ganjil pada D simetris, buktikan bahwa f identik nol pada D.
+
+8. Cari paritas dari $\sin x$, $\cos x$, $\tan x$, dan $\tan^2x$ pada domain alamiah masing-masing. Periksa domain yang tidak memuat beberapa titik.
+
+##### Kelompok B — Operasi dan komposisi
+
+9. Diberi $f(x)=x^2+5$ serta $g(x)=2x^4-3x^2$. Tanpa menguraikan semua suku, klasifikasikan f+g dan fg.
+
+10. Diberi f(x)=x^3-2x serta g(x)=4x. Klasifikasikan f-g dan fg.
+
+11. Berikan contoh jumlah fungsi genap tak nol dan fungsi ganjil tak nol yang bukan genap maupun ganjil pada seluruh real.
+
+12. Buktikan bahwa bila E genap dan O ganjil pada D simetris, E+O ganjil hanya jika E identik nol pada D.
+
+13. $f(x)=\sqrt{16-x^2}$ dan $g(x)=x^3$ mempunyai domain alamiah. Cari domain fg dan paritasnya.
+
+14. $f(x)=x^2+1$ serta $g(x)=x^3$ pada seluruh real. Klasifikasikan $f/g$ pada domain alamiahnya.
+
+15. f(t)=t^3-2t ganjil dan g(x)=x^2+1 genap. Klasifikasikan $f\circ g$ dan $g\circ f$, beserta alasannya.
+
+16. $f(t)=\sqrt{9-t^2}$ dan $g(x)=2x$. Cari domain $f(g(x))$ dan klasifikasikan paritasnya. Jelaskan apakah $f(g(x))$ tetap genap jika domainnya dibatasi lagi menjadi $[0,1]$.
+
+##### Kelompok C — Dekomposisi genap dan ganjil
+
+17. Uraikan $f(x)=3x^4-5x^3+2x-8$ menjadi bagian genap E dan ganjil O.
+
+18. Uraikan $f(x)=\cos x+2\sin x+3$ menjadi E dan O tanpa menghitung nilai sudut istimewa.
+
+19. Ambil f(x)=|x+1| untuk semua real. Hitung E(2), O(2), E(-2) dan O(-2) dari rumus dekomposisi.
+
+20. Restriksikan $f(x)=1/(2-x)$ ke domain simetris terbesar yang termasuk domain alami. Hitung E(x) dan O(x).
+
+21. Misalkan f diberikan oleh tabel berikut pada domain $\{-2,-1,0,1,2\}$: f(-2)=4, f(-1)=8, f(0)=5, f(1)=2, f(2)=10. Lengkapi tabel E dan O pada kelima titik.
+
+22. Buktikan bahwa bila $D$ simetris, setiap f bernilai real pada D mempunyai dekomposisi $f=E+O$ yang unik.
+
+23. Untuk f(x)=4x^2-1 pada domain real, tuliskan fungsi $g_0:[0,\infty)\to\mathbb R$ yang memenuhi $f(x)=g_0(|x|)$. Berikan dua perluasan g ke seluruh real yang berbeda.
+
+24. Jika $f:\mathbb R\to\mathbb R$ dapat ditulis sebagai $f(x)=g(|x|)$, buktikan f genap meskipun g tidak genap. Mengapa nilai g pada masukan negatif tidak ditentukan oleh f?
+
+##### Kelompok D — Transformasi nilai mutlak dan grafik
+
+25. Untuk $f(x)=x+3$ pada seluruh real, tuliskan $f(|x|)$ dan $|f(x)|$; cari nilai keduanya pada x=-5 dan x=0.
+
+26. Fungsi f hanya terdefinisi pada interval $[2,6]$. Tentukan domain $f(|x|)$ dan $|f(x)|$. Jelaskan perbedaan aturan grafiknya.
+
+27. Misalkan f hanya terdefinisi pada $(-5,-1]$. Apa domain $f(|x|)$? Apa domain $|f(x)|$?
+
+28. Carilah semua x real yang memenuhi $x^2=|x|$. Pada interval mana $x^2<|x|$?
+
+29. Untuk $p(x)=|x|$ dan $q(x)=x^2$, hitung p serta q pada x=1/4 dan x=2. Jelaskan perbandingan besar nilai di sekitar titik asal dan jauh darinya dengan menggunakan $q(x)/p(x)$.
+
+30. Tentukan kapan $\sin^2x=|\sin x|$. Mana yang lebih besar pada x=$\pi/3$? Nyatakan periode positif terkecil dari kedua fungsi.
+
+31. Jika f adalah fungsi ganjil pada domain simetris, buktikan bahwa $|f(x)|$ genap. Berikan contoh fungsi asal yang tidak genap maupun ganjil dan yang nilai mutlak keluarannya juga tidak genap.
+
+##### Kelompok E — Maksimum, minimum dan bagian positif/negatif
+
+32. Ambil f(x)=2x+3 dan g(x)=7-x. Cari absis perpotongan keduanya, lalu tulis $\max(f,g)$ dan $\min(f,g)$ sebagai fungsi per bagian.
+
+33. Gunakan rumus nilai mutlak untuk mendapatkan maksimum dan minimum f(x)=3x-1 dan g(x)=x+5 pada domain real.
+
+34. Tentukan rumus per bagian $h(x)=\max(x^2,4)$ dan $k(x)=\min(x^2,4)$. Tentukan bagian grafik yang datar.
+
+35. $f(x)=5/x$ dengan domain $x\ne0$. Tentukan domain $\max(f,1)$ dan tulis rumus per bagian. Bedakan kasus x positif dan negatif.
+
+36. Untuk $f(x)=2x-6$, cari $f_+(x)$, bagian negatif bertanda N(x), serta besar bagian negatif $f_-(x)$ menurut konvensi buku ini. Evaluasi ketiganya pada x=1 dan x=5.
+
+37. Buktikan dari kasus f(x) positif, negatif, dan nol bahwa $f=f_+-f_-$, $|f|=f_++f_-$, dan $f_+f_-=0$.
+
+38. Tulis fungsi f(x)=x^2-4 sebagai selisih dua fungsi taknegatif dengan dua cara berbeda. Tunjukkan bahwa syarat hasil kali kedua fungsi nol memilih satu pasangan tertentu.
+
+39. Misalkan f=g-h dengan g,h taknegatif pada D. Definisikan $t=\min(g,h)$. Buktikan $g=f_++t$ dan $h=f_-+t$. Jelaskan kapan representasi tersebut unik dan kapan terdapat tak berhingga banyak representasi.
+
+40. Ambil $f(x)=x^3-x$ pada seluruh real. Buktikan $f_+(-x)=f_-(x)$. Identifikasi hubungan grafik kedua bagian terhadap sumbu y.
+
+#### 10. Evaluasi penguasaan
+
+Kerjakan tanpa membuka solusi. Target 8/10 disertai alasan, dengan perhatian khusus pada syarat domain.
+
+1. Fungsi $f(x)=x^4$ diberi domain $[-2,3]$. Apakah genap menurut definisi bab ini? Tuliskan domain simetris terbesar di dalam domain awal dan klasifikasikan restriksinya.
+
+2. $u(x)=5x^2+1$ genap dan $v(x)=x^3+2x$ ganjil. Klasifikasikan u+v, uv, $u\circ v$, dan $v\circ u$. Jelaskan perbedaan hasil kali dan komposisi dengan contoh.
+
+3. Tentukan bagian genap dan ganjil dari $f(x)=7x^5-3x^2+2x+4$ pada real. Buktikan bahwa pasangan yang kamu peroleh memang memenuhi definisi.
+
+4. Buktikan keunikan dekomposisi genap–ganjil dari kondisi $f=E+O$, tanpa menggunakan klaim intuitif bahwa suku genap dan ganjil “terlihat berbeda”.
+
+5. Ambil f(x)=|x|+2. Berikan dua fungsi g dari real ke real yang berbeda, tetapi keduanya memenuhi $f(x)=g(|x|)$. Jelaskan mengapa nilai g pada bagian yang dipakai tetap unik.
+
+6. $f(x)=x-4$. Bandingkan grafik $f(|x|)$ dan $|f(x)|$. Tentukan titik terendah dan titik potong sumbu x untuk masing-masing.
+
+7. Buktikan bahwa $\sin^2x\le|\sin x|$ untuk semua real x dan nyatakan nilai x yang menghasilkan kesamaan. Gunakan fakta tentang nilai sinus, bukan turunan.
+
+8. Untuk $f(x)=4-x$ dan $g(x)=x+2$, cari maksimum dan minimum sebagai rumus nilai mutlak. Tentukan titik peralihannya.
+
+9. $f(x)=3-2x$. Tuliskan $f_+$, bagian negatif bertanda N dan besar bagian negatif $f_-$; hitung ketiganya pada x=3.
+
+10. Tunjukkan bahwa $f(x)=x^2-9$ memiliki tak berhingga cara sebagai selisih dua fungsi taknegatif. Nyatakan syarat tambahan yang menjadikan pasangan unik, dan buktikan mengapa.
+
+#### 11. Pembahasan latihan
+
+##### Kelompok A
+
+**1.** Simetris: $[-4,4]$, $[-5,-2]\cup[2,5]$, serta $\{0\}$. Pada tiap himpunan tersebut, jika x termasuk, -x juga termasuk. Himpunan $[-4,4)$ tidak simetris karena memuat -4 tetapi tidak 4. Himpunan $[1,5]$ tidak simetris karena memuat 1 tetapi tidak -1.
+
+**2.** Domain real simetris. Karena pangkat 4 dan 2 genap,
+
+```math
+f(-x)=4(-x)^4-3(-x)^2+6=4x^4-3x^2+6=f(x).
+```
+
+Jadi f genap.
+
+**3.** $g(-x)=-x^5-7x^3+2x=-g(x)$, sehingga g ganjil. Pada x=2, $g(2)=32+56-4=84$. Karena ganjil, $g(-2)=-84$.
+
+**4.** Domain real simetris, tetapi h(1)=2 dan h(-1)=6, berbeda; jadi bukan genap. h(0)=3, bukan nol, sehingga bukan ganjil. Kesimpulannya bukan keduanya.
+
+**5.** Domain $[0,\infty)$ tidak simetris karena memiliki 1 tetapi tidak -1. Jadi dengan konvensi bab ini fungsi tidak disebut genap maupun ganjil. Ia merupakan restriksi fungsi genap $x^2$ yang terdefinisi pada seluruh real.
+
+**6.** Untuk x tak nol, $f(-x)=-f(x)$ berlaku. Agar juga benar pada x=0, harus c=-c, sehingga c=0. Fungsi tidak genap untuk nilai c apa pun karena pada x=1, f(1)=3 dan f(-1)=-3.
+
+**7.** Untuk setiap x dalam D, kedua sifat memberi $f(x)=f(-x)=-f(x)$. Maka $2f(x)=0$ dan $f(x)=0$. Jadi f identik nol pada domain.
+
+**8.** Sinus ganjil dan kosinus genap pada seluruh real. Tangen didefinisikan pada real kecuali $\pi/2+k\pi$ untuk k bulat. Domain itu simetris karena lawan setiap titik yang dikeluarkan juga merupakan titik yang dikeluarkan. Dari $\tan(-x)=-\tan x$, tangen ganjil dan kuadrat tangen genap pada domain tersebut.
+
+##### Kelompok B
+
+**9.** Kedua fungsi genap, sehingga f+g genap dan fg genap. Hasil kali tanda paritas +1·+1 adalah +1.
+
+**10.** Kedua fungsi ganjil. Karena -g juga ganjil, f-g ganjil. Hasil kali dua fungsi ganjil genap.
+
+**11.** Contoh $E(x)=x^2$, $O(x)=2x$. Jumlah $s(x)=x^2+2x$. Pada 1, s(1)=3; pada -1, s(-1)=-1. Kedua nilai bukan sama dan bukan saling berlawanan: -1 bukan 3 dan bukan -3. Maka s bukan genap maupun ganjil.
+
+**12.** Jika E+O ganjil, maka
+
+```math
+E(-x)+O(-x)=-(E(x)+O(x)).
+```
+
+Dengan sifat kedua komponen, ruas kiri $E(x)-O(x)$ dan ruas kanan $-E(x)-O(x)$. Tambahkan O(x) pada kedua ruas: $E(x)=-E(x)$. Jadi E(x)=0 pada seluruh D.
+
+**13.** Domain f adalah [-4,4] dan f genap; domain g real dan g ganjil. Domain produk adalah [-4,4], simetris. Produk adalah ganjil.
+
+**14.** Domain hasil bagi adalah $\mathbb R\setminus\{0\}$, sebab $x^3=0$ tepat ketika x=0. Fungsi pembilang genap, penyebut ganjil. Pada domain hasil bagi,
+
+```math
+\frac{f(-x)}{g(-x)}=\frac{f(x)}{-g(x)}=-\frac{f(x)}{g(x)}.
+```
+
+Jadi ganjil.
+
+**15.** Dalam $f\circ g$, fungsi dalam g genap; hasilnya genap. Dalam $g\circ f$, fungsi luar g genap dan dalam f ganjil, sehingga juga genap. Periksa: $f(g(-x))=f(g(x))$ dan $g(f(-x))=g(-f(x))=g(f(x))$.
+
+**16.** Komposisi $\sqrt{9-4x^2}$ membutuhkan $9-4x^2\ge0$, ekuivalen dengan $|x|\le3/2$. Domainnya $[-3/2,3/2]$. Fungsi luar genap, dalam ganjil, sehingga komposisi genap pada domain tersebut. Jika direstriksikan lagi ke [0,1], domain tidak simetris; restriksi itu tidak disebut genap menurut konvensi bab ini.
+
+##### Kelompok C
+
+**17.** Hitung $f(-x)=3x^4+5x^3-2x-8$. Jumlah dan selisih yang dibagi 2 memberi
+
+```math
+E(x)=3x^4-8,\qquad O(x)=-5x^3+2x.
+```
+
+Jumlahnya kembali sama dengan f; E hanya memiliki pangkat genap/konstanta dan O hanya pangkat ganjil.
+
+**18.** Kosinus dan konstanta genap, sinus ganjil. Maka
+
+```math
+E(x)=\cos x+3,\qquad O(x)=2\sin x.
+```
+
+Kedua fungsi merupakan komponen unik berdasarkan teorema dekomposisi.
+
+**19.** f(2)=3 dan f(-2)=1, sehingga
+
+```math
+E(2)=\frac{3+1}2=2,\qquad O(2)=\frac{3-1}2=1.
+```
+
+Karena E genap, E(-2)=2. Karena O ganjil, O(-2)=-1.
+
+**20.** Domain awal $\mathbb R\setminus\{2\}$. Domain simetris terbesar adalah $D=\mathbb R\setminus\{-2,2\}$. Pada D, $f(-x)=1/(2+x)$. Maka
+
+```math
+E(x)=\frac2{4-x^2},\qquad O(x)=\frac{x}{4-x^2}.
+```
+
+Periksa dengan menambahkan dua pecahan, hasil $(2+x)/(4-x^2)=1/(2-x)$ pada D. Rumus komponen mempertahankan domain yang telah ditetapkan.
+
+**21.** Gunakan E sebagai setengah jumlah nilai yang saling berhadapan dan O sebagai setengah selisihnya.
+
+| x | f(x) | E(x) | O(x) |
+|---:|---:|---:|---:|
+| -2 | 4 | 7 | -3 |
+| -1 | 8 | 5 | 3 |
+| 0 | 5 | 5 | 0 |
+| 1 | 2 | 5 | -3 |
+| 2 | 10 | 7 | 3 |
+
+Setiap baris memenuhi E(x)+O(x)=f(x). Baris yang berlawanan x menunjukkan E genap dan O ganjil.
+
+**22.** Definisikan $E(x)=(f(x)+f(-x))/2$ dan $O(x)=(f(x)-f(-x))/2$. Domain D simetris, sehingga kedua fungsi terdefinisi. Mengganti x dengan -x menunjukkan $E(-x)=E(x)$ dan $O(-x)=-O(x)$. Jumlahnya f. Bila ada pasangan lain $\widetilde E,\widetilde O$, dari $f(x)=\widetilde E(x)+\widetilde O(x)$ dan $f(-x)=\widetilde E(x)-\widetilde O(x)$, penjumlahan dan pengurangan menghasilkan rumus yang persis sama. Maka pasangan unik.
+
+**23.** Pada $t\ge0$, harus $g_0(t)=4t^2-1$. Dua perluasan misalnya
+
+```math
+g_1(t)=4t^2-1,\qquad
+g_2(t)=
+\begin{cases}
+4t^2-1,&t\ge0,\\
+0,&t<0.
+\end{cases}
+```
+
+Keduanya memenuhi $g_i(|x|)=4|x|^2-1=4x^2-1$ untuk setiap real x, tetapi berbeda pada t=-1.
+
+**24.** Karena $|-x|=|x|$, berlaku $f(-x)=g(|-x|)=g(|x|)=f(x)$. Jadi f genap. Pada setiap x, masukan g selalu taknegatif. Nilai g pada bilangan negatif tidak ikut menentukan f; kita dapat mengubahnya tanpa mengubah komposisi.
+
+##### Kelompok D
+
+**25.** Bentuk pertama $h(x)=|x|+3$; bentuk kedua $k(x)=|x+3|$. Pada x=-5, h=8 dan k=2. Pada x=0, h=k=3. Jadi kedua transformasi berbeda walaupun kebetulan bertemu pada beberapa masukan.
+
+**26.** Domain $f(|x|)$ adalah $\{x:2\le|x|\le6\}=[-6,-2]\cup[2,6]$. Grafiknya dibuat dari bagian asli [2,6] dan pencerminannya ke sisi kiri. Domain $|f(x)|$ tetap [2,6]; ordinat negatif pada interval itu dicerminkan ke atas tanpa menambah titik pada x negatif.
+
+**27.** Karena $|x|\ge0$ untuk setiap real x, tidak satu pun hasil nilai mutlak berada dalam interval $(-5,-1]$. Maka domain $f(|x|)$ kosong. Domain $|f(x)|$ adalah $(-5,-1]$, sama dengan f.
+
+**28.** Tetapkan $t=|x|\ge0$. Persamaan menjadi $t^2=t$, atau $t(t-1)=0$. Jadi t=0 atau t=1; x=0,1,-1. Ketaksamaan $t^2<t$ berlaku untuk $0<t<1$, sehingga intervalnya $(-1,0)\cup(0,1)$.
+
+**29.** Pada x=1/4, p=1/4 dan q=1/16. Pada x=2, p=2 dan q=4. Untuk x bukan nol, $q(x)/p(x)=|x|$. Rasio kurang dari 1 saat $0<|x|<1$, sama dengan 1 saat |x|=1, dan lebih besar dari 1 saat |x|>1.
+
+**30.** Karena $t=|\sin x|\in[0,1]$, persamaan $\sin^2x=|\sin x|$ menjadi $t^2=t$, sehingga t=0 atau t=1. Ini terjadi tepat ketika x kelipatan $\pi/2$. Pada $x=\pi/3$, nilai mutlak sinus $\sqrt3/2$ dan kuadrat sinus 3/4; $\sqrt3/2>3/4$. Kedua fungsi mempunyai periode $\pi$ karena $\sin(x+\pi)=-\sin x$. Periode positif yang lebih kecil dari $\pi$ tidak mungkin karena dengan periode T, nilai pada T harus sama dengan 0, sehingga $\sin T=0$ dan T kelipatan $\pi$. Jadi periode positif terkecil $\pi$.
+
+**31.** Jika f ganjil, $|f(-x)|=|-f(x)|=|f(x)|$. Jadi nilai mutlak keluarannya genap. Contoh fungsi tanpa paritas adalah $f(x)=x+2$ pada real. $|f(1)|=3$ dan $|f(-1)|=1$; nilai mutlak keluarannya bukan genap. Fungsi asal juga bukan ganjil karena f(0)=2.
+
+##### Kelompok E
+
+**32.** Samakan $2x+3=7-x$, sehingga $3x=4$ atau $x=4/3$. Selisih f-g adalah $3x-4$; f lebih tinggi jika $x\ge4/3$. Maka
+
+```math
+\max(f,g)=
+\begin{cases}
+7-x,&x<4/3,\\
+2x+3,&x\ge4/3,
+\end{cases}
+\qquad
+\min(f,g)=
+\begin{cases}
+2x+3,&x<4/3,\\
+7-x,&x\ge4/3.
+\end{cases}
+```
+
+Pada x=4/3, kedua nilai sama dengan 17/3.
+
+**33.** Jumlah f+g adalah $4x+4$ dan selisih f-g adalah $2x-6=2(x-3)$. Maka
+
+```math
+\max(f,g)=2x+2+|x-3|,\qquad
+\min(f,g)=2x+2-|x-3|.
+```
+
+Untuk x di bawah 3, g lebih tinggi, dan untuk x di atas 3, f lebih tinggi.
+
+**34.** $x^2\le4$ tepat ketika $-2\le x\le2$. Jadi
+
+```math
+h(x)=
+\begin{cases}
+4,&|x|\le2,\\
+x^2,&|x|>2,
+\end{cases}
+\qquad
+k(x)=
+\begin{cases}
+x^2,&|x|\le2,\\
+4,&|x|>2.
+\end{cases}
+```
+
+Grafik h datar pada [-2,2]. Grafik k datar pada $(-\infty,-2]$ dan $[2,\infty)$ (nilai batas tepat 4 pada kedua rumus).
+
+**35.** Domain tetap $\mathbb R\setminus\{0\}$. Pada x negatif, $5/x<0<1$ sehingga maksimum 1. Pada x positif, $5/x\ge1$ tepat ketika $x\le5$. Maka
+
+```math
+\max(f(x),1)=
+\begin{cases}
+1,&x<0,\\
+5/x,&0<x\le5,\\
+1,&x>5.
+\end{cases}
+```
+
+Nilai x=0 tetap tidak terdefinisi.
+
+**36.** $f(x)=2x-6$ tidak negatif tepat jika $x\ge3$. Dengan notasi maksimum dan minimum,
+
+```math
+f_+=\max(2x-6,0),\quad N=\min(2x-6,0),\quad
+f_-=\max(6-2x,0).
+```
+
+Untuk x=1, f=-4, jadi $f_+=0$, N=-4, $f_-=4$. Untuk x=5, f=4, jadi $f_+=4$, N=0, $f_-=0$.
+
+**37.** Jika f(x)>0, maka $(f_+,f_-)=(f(x),0)$. Selisihnya f(x), jumlahnya |f(x)|, dan hasil kalinya 0. Jika f(x)<0, pasangan menjadi $(0,-f(x))$; selisihnya f(x) dan jumlahnya -f(x)=|f(x)|, hasil kalinya tetap 0. Jika f(x)=0, kedua bagian nol. Dengan demikian ketiga identitas berlaku pada setiap titik domain.
+
+**38.** Pasangan alami adalah
+
+```math
+g_0=\max(x^2-4,0),\qquad h_0=\max(4-x^2,0).
+```
+
+Keduanya taknegatif dan selisihnya $x^2-4$. Pasangan kedua dapat dipilih $g_1=g_0+2,\ h_1=h_0+2$. Selisihnya sama, walaupun kedua anggota pasangan kedua positif pada setiap x. Pada pasangan alami, salah satu bagian selalu nol. Jika diperlukan gh=0 untuk seluruh x, maka pada setiap titik dengan f(x)>0 harus g=f(x), h=0; ketika f(x)<0 harus g=0, h=-f(x); ketika f(x)=0 keduanya nol. Jadi pasangan alami satu-satunya.
+
+**39.** Bila f(x)=g(x)-h(x) taknegatif, g(x)≥h(x), sehingga t=h(x), $f_+(x)=g(x)-h(x)$, dan $f_-(x)=0$. Jadi $g(x)=f_+(x)+t(x)$ dan $h(x)=f_-(x)+t(x)$.
+
+Bila f(x)<0, g(x)<h(x), sehingga t=g(x), $f_+(x)=0$ dan $f_-(x)=h(x)-g(x)$. Kedua rumus tetap berlaku. Sebaliknya, setiap t taknegatif memberi pasangan taknegatif dengan selisih f. Untuk D tak kosong, pilihan t=0,1,2,... memberi tak berhingga pasangan. Tambahkan syarat gh identik nol, maka t identik nol dan pasangan unik. Pada domain kosong, hanya satu pasangan fungsi kosong yang mungkin untuk kodomain real.
+
+**40.** Fungsi f ganjil karena $f(-x)=-x^3+x=-f(x)$. Maka
+
+```math
+f_+(-x)=\max(f(-x),0)=\max(-f(x),0)=f_-(x).
+```
+
+Jadi grafik $f_-$ merupakan pencerminan grafik $f_+$ mengenai sumbu y.
+
+#### 12. Pembahasan evaluasi
+
+**1.** Domain [-2,3] tidak simetris karena memuat 3 tetapi bukan -3. Fungsi tersebut tidak disebut genap menurut definisi bab ini. Domain simetris terbesar ialah [-2,2]. Restriksi pada domain ini genap karena $(-x)^4=x^4$ untuk semua masukan yang sah.
+
+**2.** Pada real, u+v bukan genap maupun ganjil, sebab komponen u genap tak nol dan v ganjil tak nol. Hasil kali uv ganjil. Komposisi $u\circ v$ genap karena u genap dan v ganjil. Komposisi $v\circ u$ genap karena fungsi dalam u genap. Sebagai contoh, untuk dua fungsi ganjil $x^3$ dan $2x$, hasil kali $2x^4$ genap, tetapi komposisi $8x^3$ ganjil. Maka aturan hasil kali berbeda dari komposisi.
+
+**3.** Hitung $f(-x)=-7x^5-3x^2-2x+4$. Maka
+
+```math
+E(x)=\frac{f(x)+f(-x)}2=-3x^2+4,\qquad
+O(x)=\frac{f(x)-f(-x)}2=7x^5+2x.
+```
+
+E genap karena mengganti x dengan -x mempertahankan nilainya, O ganjil karena tanda hasil terbalik. Jumlahnya adalah f.
+
+**4.** Misalkan f=E+O dengan E genap dan O ganjil. Mengganti x dengan -x menghasilkan $f(-x)=E(x)-O(x)$. Dua persamaan menentukan $E(x)=(f(x)+f(-x))/2$ dan $O(x)=(f(x)-f(-x))/2$. Setiap pasangan yang memenuhi syarat harus mempunyai nilai yang sama pada setiap x dalam domain bersama, sehingga pasangan fungsi unik.
+
+**5.** Misalnya
+
+```math
+g_1(t)=|t|+2,\qquad
+g_2(t)=
+\begin{cases}
+t+2,&t\ge0,\\
+-5,&t<0.
+\end{cases}
+```
+
+Pada masukan $|x|\ge0$, kedua fungsi memberi $|x|+2=f(x)$. Jika t≥0, substitusi x=t memberi g(t)=f(t)=t+2. Karena itu nilai kedua fungsi di bagian taknegatif terpaksa sama. Nilai pada bagian negatif bebas.
+
+**6.** $h(x)=f(|x|)=|x|-4$ mempunyai titik terendah $(0,-4)$ dan titik potong sumbu x $(-4,0),(4,0)$. $k(x)=|f(x)|=|x-4|$ mempunyai titik terendah $(4,0)$, sekaligus satu titik potong sumbu x. Yang pertama mencerminkan sisi grafik masukan taknegatif terhadap sumbu y, sedangkan yang kedua mencerminkan ordinat negatif terhadap sumbu x.
+
+**7.** Tetapkan $t=|\sin x|$. Karena sinus berada antara -1 dan 1, t berada antara 0 dan 1. Maka $t^2\le t$; persamaan terjadi hanya ketika t=0 atau t=1. Jadi $\sin^2x\le|\sin x|$, dengan kesamaan tepat pada x kelipatan $\pi/2$.
+
+**8.** Jumlah f+g adalah 6, selisih f-g adalah $2-2x=2(1-x)$. Maka
+
+```math
+\max(f,g)=3+|1-x|,\qquad
+\min(f,g)=3-|1-x|.
+```
+
+Titik peralihan terjadi saat $|1-x|=0$, yaitu x=1. Kedua nilai pada peralihan adalah 3.
+
+**9.** $f_+=\max(3-2x,0)$, $N=\min(3-2x,0)$, dan $f_-=\max(2x-3,0)$. Pada x=3, f=-3 sehingga bagian positif 0, bagian negatif bertanda -3, dan besarnya 3.
+
+**10.** Pasangan dasar ialah $g_0=\max(x^2-9,0)$ dan $h_0=\max(9-x^2,0)$. Untuk setiap c≥0, pasangan $g=g_0+c$ serta $h=h_0+c$ taknegatif dengan selisih f. Pasangan berbeda ketika c berbeda, sehingga tak berhingga pilihan. Bila disyaratkan gh identik nol, pada titik f positif pasangan terpaksa (f,0), pada f negatif pasangan terpaksa (0,-f), dan pada f nol keduanya nol. Maka pasangan dasar unik.
+
+#### 13. Titik berhenti dan kredit akademik
+
+Setelah membaca bagian ini, kamu seharusnya dapat membuktikan dan membantah paritas fungsi dengan definisi, menyusun tabel hukum operasi dengan syarat domain yang tepat, memperoleh dekomposisi genap–ganjil secara unik, dan membentuk bagian fungsi memakai nilai mutlak.
+
+Membaca dan mengerjakan beberapa contoh belum menunjukkan penguasaan otomatis. Jika latihan tentang domain, urutan komposisi, atau dua konvensi bagian negatif masih keliru, ulangi bagian tersebut sebelum melanjutkan.
+
+##### Atribusi sumber dan batas cakupan
+
+- **R1:** Serge Lang, _Basic Mathematics_, Addison-Wesley, 1971, §13.1 latihan 8–12 hlm. 317–318 (PDF 333–334). Sumber tersebut membahas definisi fungsi genap/ganjil, dekomposisi, beberapa fungsi trigonometri dan sifat penjumlahan serta perkalian. Definisi pada domain simetris selain seluruh real dan koreksi syarat domain dijelaskan eksplisit di sini.
+- **R4:** Michael Spivak, _Calculus_, edisi keempat, Publish or Perish, 2008, Bab 3 latihan 12–15 hlm. 51 (PDF 70; halaman berikutnya diperiksa untuk memastikan batas keluarga latihan); Bab 4 latihan 11 dan 13 hlm. 71 (PDF 90), latihan 14(vi)–(x) hlm. 72 (PDF 91). Penjelasan mencakup keunikan dekomposisi, representasi melalui nilai mutlak, perbedaan konvensi bagian negatif, dan tak berhingga representasi selisih nonnegatif. Bagian periodik, translasi, dan skala yang lebih umum dicatat kembali sesuai unit lain kurikulum; di sini pembahasan periode dibatasi pada dua contoh grafik trigonometri.
+- Etimologi simetri, paritas dan dekomposisi dikreditkan dekat definisinya. Asal istilah maksimum/minimum merujuk [maximum](https://www.etymonline.com/word/maximum) dan [minimum](https://www.etymonline.com/word/minimum), Online Etymology Dictionary.
+- Seluruh narasi, contoh, 40 latihan, 10 evaluasi, dan pembahasan di atas disusun secara mandiri. Pembacaan sumber dipakai untuk menelusuri konsep dan tujuan, bukan menyalin urutan soal asli.
+
+Tidak ada teorema turunan yang digunakan pada perbandingan grafik nilai mutlak dan kuadrat. Penjelasan itu mempersiapkan pertanyaan tentang kemulusan grafik yang akan dijawab rigor di Kalkulus I.
+
+### Bab PC 2.1 C — Grafik yang tidak dapat digambar dengan satu garis
+
+Pada bagian sebelumnya, kita mempelajari transformasi grafik. Kini kita akan membuat fungsi dengan memilih aturan yang berbeda pada wilayah masukan yang berbeda. Kita juga akan melihat grafik yang memiliki terlalu banyak titik atau terlalu banyak perubahan untuk diwakili dengan gambar yang sempurna.
+
+**Prasyarat:** interval, bilangan bulat dan real, pecahan dalam bentuk paling sederhana, nilai mutlak, grafik fungsi, dan komposisi. Pengetahuan tentang sinus cukup sebatas lingkaran satuan; pembahasan trigonometri sistematis menyusul.
+
+#### 1. Memilih aturan berdasarkan masukan
+
+Bayangkan biaya yang berbeda untuk penggunaan di bawah dan di atas ambang tertentu. Jika biaya untuk 3 jam ialah 6 satuan, dan setiap jam sesudahnya dihitung dengan tarif lain, satu rumus saja mungkin tidak nyaman.
+
+Kita dapat menggunakan *fungsi per bagian* (piecewise function): satu fungsi yang merumuskan keluarannya dengan beberapa aturan, masing-masing berlaku pada himpunan masukan tertentu. Kata *piece* dalam bahasa Inggris berarti bagian; *-wise* menunjukkan cara. Pemilihan kasus adalah bagian dari definisi, bukan prosedur menebak dari gambar.
+
+Contoh:
+
+```math
+F(x)=
+\begin{cases}
+2x,&0\le x<3,\\
+6+(x-3),&3\le x.
+\end{cases}
+```
+
+Untuk masukan $x=2$, gunakan aturan pertama dan dapatkan $F(2)=4$. Untuk $x=3$, gunakan aturan kedua dan dapatkan $F(3)=6$. Kedua rumus menghasilkan 6 di batas, meskipun aturan pertama tidak berlaku tepat di sana.
+
+Untuk $x=5$, aturan kedua memberikan $F(5)=8$. Masukan negatif tidak termasuk domain.
+
+##### Partisi, celah, dan tumpang tindih
+
+Himpunan kasus yang tidak beririsan dan gabungannya sama dengan domain dinamakan *partisi*. Istilah *partition* berkaitan dengan membagi menjadi bagian. Misalnya interval $(-\infty,0)$ dan $[0,\infty)$ mempartisi $\mathbb R$.
+
+- Jika suatu titik domain tidak masuk kasus mana pun, fungsi belum terdefinisi di titik itu.
+- Jika suatu titik masuk dua kasus dengan keluaran berbeda, definisi gagal menjadi fungsi.
+- Jika dua kasus beririsan tetapi memberi hasil sama pada seluruh irisan, aturan tetap menentukan fungsi; partisinya dapat diperbaiki supaya lebih jelas.
+
+Contoh bermasalah: jika $G(x)=x-1$ untuk $x\le 2$ dan $G(x)=x+1$ untuk $x\ge 2$, maka $G(2)$ sekaligus menjadi 1 dan 3. Menggambar dua titik tidak menyelesaikan masalah definisi.
+
+Jika kedua syarat diganti menjadi $x<2$ dan $x>2$, tidak ada aturan pada $x=2$. Ini boleh sebagai fungsi dengan domain $\mathbb R\setminus\{2\}$, tetapi tidak boleh jika domain yang dijanjikan adalah $\mathbb R$.
+
+##### Menggabungkan aturan dengan domain yang sah
+
+Anggap kita menginginkan
+
+```math
+H(x)=
+\begin{cases}
+\sqrt{x+1},&x\le 2,\\
+\frac{1}{x-4},&x>2.
+\end{cases}
+```
+
+Aturan pertama memerlukan $x+1\ge0$, sehingga domain bagian pertama adalah $[-1,2]$.
+
+Aturan kedua memerlukan $x\ne4$; domainnya menjadi $(2,4)\cup(4,\infty)$.
+
+Gabungan dua domain tersebut adalah
+
+```math
+[-1,4)\cup(4,\infty).
+```
+
+Syarat kasus tidak menghapus syarat operasi seperti akar real dan larangan membagi nol. Jika dikehendaki nilai $H(4)$, tambahkan kasus yang terpisah dengan suatu keluaran yang dipilih secara eksplisit.
+
+##### Fungsi tanda dan penjepitan nilai
+
+Fungsi tanda (*sign function*) memberi informasi apakah masukan negatif, nol, atau positif:
+
+```math
+\operatorname{sgn}(x)=
+\begin{cases}
+-1,&x<0,\\
+0,&x=0,\\
+1,&x>0.
+\end{cases}
+```
+
+Kita dapat menyatakan nilai mutlak melalui tanda: $|x|=x\operatorname{sgn}(x)$ untuk seluruh $x\in\mathbb R$. Pembuktiannya cukup memeriksa ketiga kasus, bukan mengandaikan $x$ selalu positif.
+
+Fungsi $M(x)=\max(x-3,0)$ meniadakan nilai negatif. Bila $x<3$, keluaran 0; bila $x\ge3$, keluaran $x-3$. Pada batas, kedua nilai sama.
+
+Fungsi $C(x)=\min(\max(x,0),2)$ membatasi keluaran di antara 0 dan 2. Kita mendapatkan 0 untuk $x<0$, $x$ untuk $0\le x\le2$, dan 2 untuk $x>2$. Ini kerap dinamakan penjepitan (*clamping*). Makna matematisnya adalah memilih minimum dan maksimum sesuai urutan.
+
+**Kredit:** R4, Spivak, *Calculus*, edisi 4 (2008), Bab 4, hlm. 60–65; R7, Courant–Robbins, revisi Stewart, *What Is Mathematics?*, edisi 2 (1996), Bab VI §1, hlm. 273–289.
+
+#### 2. Menempelkan grafik pada batas
+
+Misalkan kita hendak menggambar
+
+```math
+P(x)=
+\begin{cases}
+x+2,&x<1,\\
+5-x,&x\ge1.
+\end{cases}
+```
+
+Garis pertama mendekati titik $(1,3)$, tetapi titik itu tidak menjadi anggota grafik. Tandai dengan lingkaran kosong. Garis kedua memuat titik $(1,4)$, sehingga tandai dengan titik penuh. Kedua tanda ini adalah konvensi gambar mengenai keanggotaan, bukan bentuk geometris baru.
+
+Bila kita mengubah tanda ketaksamaan dari $x<1$ menjadi $x\le1$ dan dari $x\ge1$ menjadi $x>1$, nilai pada $x=1$ berubah dari 4 menjadi 3. Grafik yang lain tetap sama. Dengan resolusi gambar yang terbatas, perbedaan satu titik mudah terlewat.
+
+Untuk menyambungkan dua bagian supaya keluaran di ambang sama, kita dapat menyelesaikan persamaan. Misalkan
+
+```math
+K(x)=
+\begin{cases}
+2x-1,&x<4,\\
+ax+3,&x\ge4.
+\end{cases}
+```
+
+Kelanjutan aturan pertama pada $x=4$ memberi $7$. Agar aturan kedua cocok di batas, selesaikan $4a+3=7$, sehingga $a=1$. Kesamaan keluaran batas membantu kedua garis bertemu; kesamaan arah atau kemiringan adalah persoalan terpisah.
+
+##### Interpolasi garis per interval
+
+Kita dapat membangun grafik melalui titik yang nilainya ditentukan, tanpa satu polinomial global. Untuk titik $(u,A)$ dan $(v,B)$ dengan $u<v$, garis melalui keduanya mempunyai aturan
+
+```math
+L(x)=A+\frac{B-A}{v-u}(x-u).
+```
+
+Apabila $x=u$, hasilnya $A$. Apabila $x=v$, hasilnya $B$. Jadi rumus ini terverifikasi pada kedua ujung.
+
+Sebagai contoh baru, ambil titik $t_n=2^{-n}$ untuk bilangan bulat $n\ge0$, dengan tinggi $w_n=(-1)^n$. Hubungkan titik berurutan menggunakan $L$ pada $[t_{n+1},t_n]$:
+
+```math
+Q(x)=w_{n+1}+\frac{w_n-w_{n+1}}{t_n-t_{n+1}}(x-t_{n+1}).
+```
+
+Aturan tetangga sepakat pada ujung bersama karena sama-sama menggunakan tinggi $w_n$. Setiap $x$ di $(0,1]$ termasuk setidaknya satu interval, dan tiap interval memberikan keluaran unik. Nilai $x=0$ belum ditentukan. Untuk menggambar bagian negatif, kita boleh mendefinisikan $Q(-x)=Q(x)$; di luar $[-1,1]$ kita boleh memilih tinggi 1.
+
+Grafik ini berganti antara tinggi 1 dan -1 berulang kali pada interval yang semakin kecil. Ia tidak bisa digambar sempurna dekat nol. Gambar ruas hanya menunjukkan pola yang didefinisikan secara eksak oleh rumus.
+
+Dalam versi sumber R4, titik-titik disusun menurut kebalikan bilangan bulat, bukan pangkat dua seperti contoh di atas. Metode menentukan garis pada setiap interval sama.
+
+**Kredit:** R4, Bab 4, hlm. 61–65, khususnya konstruksi ruas garis dan perbedaan satu titik batas. Rumus serta titik latihan di sini merupakan konstruksi baru.
+
+#### 3. Fungsi lantai
+
+Fungsi lantai (*floor function*) mengambil bilangan bulat terbesar yang tidak melampaui masukan. Istilah lantai dipakai sebagai metafora: kita turun ke tingkat bilangan bulat yang menahan kita dari bawah. Menurut MacTutor, Kenneth E. Iverson menggunakan istilah floor dan ceiling serta notasi khususnya pada 1962. Notasi lama dalam R4 menggunakan kurung siku.
+
+```math
+\lfloor x\rfloor=n
+\quad\Longleftrightarrow\quad
+n\in\mathbb Z,\ n\le x<n+1.
+```
+
+Kita tidak membulatkan ke bilangan bulat terdekat. Contoh:
+
+- $\lfloor 4.8\rfloor=4$, sebab $4\le4.8<5$.
+- $\lfloor -4.8\rfloor=-5$, sebab $-5\le-4.8<-4$.
+- $\lfloor -2\rfloor=-2$.
+
+Keberadaan sebuah bilangan bulat pembatas mengikuti sifat Archimedes bilangan real; keunikan mengikuti jarak antara bilangan bulat berurutan. Jadi notasi ini benar-benar menentukan fungsi di seluruh $\mathbb R$.
+
+Untuk setiap $n\in\mathbb Z$, grafik memiliki segmen horizontal $y=n$ pada $[n,n+1)$. Titik kiri penuh, titik kanan kosong. Pada $x=n+1$ muncul segmen berikutnya. Titik berbatas ini harus diperhatikan juga di sisi negatif.
+
+Berikut sifat yang berguna. Jika $m\in\mathbb Z$ dan $n=\lfloor x\rfloor$, maka
+
+```math
+n+m\le x+m<n+m+1.
+```
+
+Definisi lantai langsung memberi
+
+```math
+\lfloor x+m\rfloor=\lfloor x\rfloor+m.
+```
+
+Syarat $m$ bulat penting. Untuk $x=0.6$ dan $m=0.6$, lantai jumlahnya 1, sedangkan jumlah masing-masing lantai adalah 0.
+
+##### Bagian pecahan
+
+Definisikan bagian pecahan (fractional part) dengan simbol $\operatorname{frac}(x)$:
+
+```math
+\operatorname{frac}(x)=x-\lfloor x\rfloor.
+```
+
+Karena $\lfloor x\rfloor\le x<\lfloor x\rfloor+1$, kita memperoleh
+
+```math
+0\le\operatorname{frac}(x)<1.
+```
+
+Contoh negatif: $\operatorname{frac}(-3.2)=-3.2-(-4)=0.8$. Bagian pecahan bukan angka yang disalin dari belakang tanda desimal pada bilangan negatif.
+
+Pada interval $[n,n+1)$, grafik bagian pecahan adalah $y=x-n$. Di kiri tingginya 0; di kanan ia mendekati 1 tanpa mencapai nilai tersebut. Setelah melewati bilangan bulat berikutnya, grafik kembali ke 0. Pola ini disebut gigi gergaji (*sawtooth*).
+
+Identitas lantai tambah bilangan bulat menunjukkan $\operatorname{frac}(x+m)=\operatorname{frac}(x)$ untuk $m\in\mathbb Z$. Secara khusus panjang satu ulangan pola adalah 1.
+
+##### Akar dari bagian pecahan, dan lantai dari akar
+
+Dua fungsi di bawah menggunakan akar tetapi urutan operasinya berbeda:
+
+```math
+A(x)=\sqrt{\operatorname{frac}(x)},\qquad
+B(x)=\lfloor\sqrt{x}\rfloor.
+```
+
+Fungsi $A$ terdefinisi pada semua real karena bagian pecahan tidak negatif. Pada $[n,n+1)$, rumusnya $\sqrt{x-n}$. Nilainya 0 di kiri dan mendekati 1 di kanan.
+
+Fungsi $B$ hanya terdefinisi pada $x\ge0$. Untuk $k$ bilangan bulat nonnegatif,
+
+```math
+B(x)=k
+\quad\Longleftrightarrow\quad
+k^2\le x<(k+1)^2.
+```
+
+Jadi segmen tangga memiliki panjang $2k+1$, semakin panjang ketika $k$ naik. Bandingkan dengan $A$, yang selalu berulang setiap satu satuan.
+
+Kita juga boleh menambahkan kembali bagian bulat:
+
+```math
+T(x)=\lfloor x\rfloor+\sqrt{\operatorname{frac}(x)}.
+```
+
+Pada $[n,n+1)$, rumusnya $n+\sqrt{x-n}$. Tingginya mulai dari $n$ dan mendekati $n+1$. Bagian berikutnya mulai tepat pada tinggi $n+1$. Ini berbeda dari $A$, yang melompat kembali ke nol.
+
+**Kredit:** R4, Bab 4, problem 17, hlm. 72; R3, Thompson dan Gardner, *Calculus Made Easy*, edisi perluasan 1998, hlm. 15–16, fungsi bilangan bulat terbesar.
+
+#### 4. Tangga dari fungsi rasional dan jarak ke bilangan bulat
+
+Sebelum mengambil lantai, periksa apakah rumus di dalamnya terdefinisi. Misalkan $U(x)=\lfloor 2/x\rfloor$. Domainnya $\mathbb R\setminus\{0\}$. Untuk tinggi bulat $k$:
+
+```math
+U(x)=k\quad\Longleftrightarrow\quad
+k\le\frac2x<k+1.
+```
+
+Jika $x>0$, dan $k\ge1$, kalikan dengan $x$, lalu bagi dengan bilangan positif. Hasilnya
+
+```math
+\frac{2}{k+1}<x\le\frac2k.
+```
+
+Untuk $k=0$, syarat positif memberi $x>2$. Di sisi negatif, $U(x)\le-1$. Jangan mengalikan tanpa memperhatikan tanda $x$; itu akan membalik arah ketaksamaan.
+
+Contoh tinggi -2: $-2\le 2/x<-1$ dengan $x<0$. Kedua ketaksamaan setara dengan $x\le-1$ dan $x>-2$, sehingga bagian grafiknya berada pada $(-2,-1]$. Untuk $k=-1$, kita memperoleh $x\le-2$.
+
+Jika pengambilan kebalikan dilakukan sesudah lantai, perilaku berbeda. Ambil $V(x)=1/\lfloor x\rfloor$. Fungsi ini tidak terdefinisi di $[0,1)$, bukan hanya di nol. Pada $[n,n+1)$ dengan $n\ne0$, nilainya tetap $1/n$.
+
+Konstruksi lantai terhadap hasil bagi lain memakai langkah yang sama. Misalnya $W(x)=\lfloor x/(x-1)\rfloor$ tidak mempunyai nilai di 1. Untuk menemukan setiap tingkat, selesaikan $k\le x/(x-1)<k+1$ dengan memisahkan $x<1$ dan $x>1$.
+
+##### Jarak ke bilangan bulat terdekat
+
+Untuk menghindari benturan notasi dengan bagian pecahan, definisikan
+
+```math
+d(x)=\min_{m\in\mathbb Z}|x-m|.
+```
+
+Ambil $n=\lfloor x\rfloor$. Bilangan bulat terdekat hanya mungkin $n$ atau $n+1$. Bilangan bulat yang lebih kecil dari $n$ lebih jauh ke kiri, yang lebih besar dari $n+1$ lebih jauh ke kanan.
+
+Maka
+
+```math
+d(x)=\min(\operatorname{frac}(x),1-\operatorname{frac}(x)).
+```
+
+Jika $x=n$, jaraknya nol. Jika $x=n+1/2$, ada dua bilangan bulat terdekat, tetapi jarak minimumnya tetap unik, yaitu $1/2$.
+
+Di setiap $[n,n+1]$ grafik membentuk segitiga. Tingginya naik dari 0 ke $1/2$ pada setengah pertama, lalu turun lagi ke 0 pada setengah kedua. Tidak ada lompatan nilai di ujung.
+
+Sifat simetri: karena $m$ bulat jika dan hanya jika $-m$ bulat, $d(-x)=d(x)$. Sifat pengulangan: karena $x+m$ menggeser semua jarak dengan cara yang sama, $d(x+m)=d(x)$ untuk $m\in\mathbb Z$.
+
+##### Menumpuk pola kecil
+
+Fungsi $d(2x)$ mempunyai dua segitiga pada $[0,1]$, dan $d(4x)$ mempunyai empat. Jika kita menumpuk $d(x)$, $d(2x)/2$, serta $d(4x)/4$, titik-titik perubahan arah berada pada kelipatan $1/8$. Batas atas jumlah itu adalah $7/8$, meskipun puncak tiap lapis tidak semuanya dapat terjadi bersamaan. Misalnya pada $x=1/2$, lapis pertama mencapai $1/2$ tetapi dua lapis berikutnya bernilai nol.
+
+Fungsi $d(3x)$ mempunyai segitiga sebanyak tiga kali dalam satu interval panjang 1. Untuk memperoleh tinggi yang lebih kecil, kalikan dengan $1/3$.
+
+Definisikan gabungan tiga lapis:
+
+```math
+S(x)=d(x)+\frac13d(3x)+\frac19d(9x).
+```
+
+Untuk menggambar, tandai dahulu titik ketika setiap argumen $x,3x,9x$ menjadi bilangan bulat atau setengah bulat. Di antara titik-titik tersebut, semua suku adalah linear. Hitung $S$ pada batas, lalu hubungkan.
+
+Karena $0\le d(x)\le1/2$, kita mendapat batas
+
+```math
+0\le S(x)\le\frac12\left(1+\frac13+\frac19\right)=\frac{13}{18}.
+```
+
+Batas atas ini belum tentu dicapai untuk sembarang pilihan lapisan. Dalam contoh ini, $x=1/2$ membuat semua argumen menjadi setengah bulat sehingga benar-benar mencapai $13/18$.
+
+Setiap jumlah berhingga yang dibangun seperti ini mempunyai grafik per bagian linear. Pola bertingkat tidak dengan sendirinya membuktikan suatu sifat fraktal. Untuk jumlah tak berhingga, kita perlu teori barisan dan deret yang belum diajarkan.
+
+Untuk bentuk $x\mapsto\lfloor1/x\rfloor$ dan $x\mapsto\lfloor1/\lfloor x\rfloor\rfloor$, gunakan prosedur serupa. Pada bentuk kedua, domain mengecualikan $[0,1)$; jika $\lfloor x\rfloor=n$ dengan $n>1$, keluarannya 0, jika $n=1$ keluarannya 1, dan jika $n<0$ keluarannya -1. Bentuk ini berbeda dari $1/\lfloor x\rfloor$ karena ada langkah lantai tambahan.
+
+**Kredit:** R4, Bab 4, problems 17–18, hlm. 72. Rumus lapis tiga di sini memakai faktor tiga, berbeda dari lapisan faktor dua dalam sumber.
+
+#### 5. Lubang, lompatan, dan perubahan yang terus berulang
+
+Kita memakai kata *diskontinuitas* untuk membicarakan kegagalan kontinuitas. Secara intuitif, grafik kontinu pada suatu wilayah tanpa gangguan dapat ditelusuri dengan gerakan mulus atau setidaknya tanpa perlu mengangkat pensil. Namun gambaran pensil tidak merupakan definisi yang berlaku untuk setiap domain.
+
+Kita membedakan empat gejala secara informal:
+
+- Lubang: nilai pada satu titik hilang atau tidak cocok dengan perilaku bagian grafik di sekitarnya.
+- Lompatan: tinggi yang didatangi dari kiri berbeda dengan tinggi yang didatangi dari kanan.
+- Osilasi: grafik berubah bergantian terus-menerus; osilasi bisa mereda atau tidak.
+- Pertumbuhan tanpa batas: tinggi atau magnitudo grafik dapat melebihi setiap batas yang diberikan dekat titik tertentu.
+
+Contoh lubang:
+
+```math
+R(x)=\frac{(x-2)(x+3)}{x-2},\qquad x\ne2.
+```
+
+Penyederhanaan memberi $R(x)=x+3$ hanya untuk $x\ne2$. Titik $(2,5)$ tidak termasuk grafik. Memasukkan $R(2)=5$ melalui aturan baru akan menutup lubang. Kita menyebutnya perluasan fungsi, bukan akibat melakukan pencoretan pada nol.
+
+Contoh lompatan adalah $\lfloor x\rfloor$ di setiap bilangan bulat. Nilai sebelah kiri $n$ berada dekat tinggi $n-1$, sedangkan tepat di $n$ dan cukup dekat di kanannya berada pada tinggi $n$.
+
+Contoh perilaku tak berbatas: $1/(x-2)^2$. Untuk bilangan positif $M$, pilih $0<|x-2|<1/\sqrt M$. Maka $1/(x-2)^2>M$. Ini adalah argumen aljabar eksplisit tentang tinggi, bukan sekadar pengamatan gambar.
+
+Contoh lain lompatan ialah $\arctan(1/x)$ untuk $x\ne0$. Pada cabang sudut antara $-\pi/2$ dan $\pi/2$, tangen adalah rasio koordinat vertikal terhadap horizontal. Maka fungsi invers tangen pada argumen positif yang sangat besar memberi sudut dekat $\pi/2$; argumen negatif yang sangat besar magnitudonya memberi sudut dekat $-\pi/2$. Kedua sisi nol memberi tinggi berbeda. Ini intuisi geometris, bukan bukti limit formal.
+
+Kita belum mengatakan bahwa fungsi yang tidak didefinisikan di suatu titik “tidak kontinu di titik itu” secara formal. Pembahasan kontinuitas pada domainnya, limit, dan definisi satu sisi akan dibahas pada bagian kalkulus. Saat ini kita mendeskripsikan perilaku grafik sekitar titik.
+
+**Kredit:** R4, Bab 4, hlm. 60–65; R3, hlm. 15–16, analogi pensil dan keterbatasannya; R7, Bab VI §1, hlm. 273–289.
+
+#### 6. Osilasi sinus dan selubung
+
+Dengan radian, suatu putaran penuh mempunyai besar $2\pi$. Definisi sinus dari lingkaran satuan memberi $-1\le\sin t\le1$ untuk semua sudut real $t$.
+
+Pertimbangkan fungsi
+
+```math
+f(x)=\sin(1/x),\qquad x\ne0.
+```
+
+Semakin kecil magnitudo $x$, semakin besar magnitudo sudut $1/x$. Grafik tidak hanya semakin miring, melainkan berulang kali mencapai tinggi yang sama.
+
+Untuk $n\ge1$, ambil masukan berikut:
+
+```math
+a_n=\frac1{2n\pi+\pi/2},\qquad
+b_n=\frac1{2n\pi+3\pi/2},\qquad
+c_n=\frac1{n\pi}.
+```
+
+Kita mendapatkan $f(a_n)=1$, $f(b_n)=-1$, serta $f(c_n)=0$. Semua masukan tersebut positif dan dapat dibuat sekecil yang kita kehendaki dengan memilih $n$ besar.
+
+Artinya, untuk setiap lebar lingkungan positif di sebelah kanan nol, kita dapat menemukan keluaran 1, -1, dan 0 di dalamnya. Memilih satu nilai $f(0)$ tidak membuat seluruh perubahan ini mereda.
+
+##### Menurunkan amplitudo perubahan
+
+Amplitudo adalah tinggi maksimum simpangan dari suatu nilai pusat dalam pola osilasi sederhana. Untuk contoh yang tingginya mengecil, lebih bermanfaat membicarakan *selubung* (envelope), yaitu batas atas dan bawah yang mengapit grafik.
+
+```math
+g(x)=x\sin(1/x),\qquad
+h(x)=x^2\sin(1/x),\qquad x\ne0.
+```
+
+Karena $|\sin(1/x)|\le1$, kita dapat mengalikan dengan bilangan nonnegatif $|x|$ dan $x^2$:
+
+```math
+-|x|\le g(x)\le|x|,
+\qquad
+-x^2\le h(x)\le x^2.
+```
+
+Untuk $0<|x|<1$, batas kedua tidak lebih besar daripada batas pertama. Grafik $h$ terjepit lebih rapat.
+
+Sebagai contoh, jika $|x|<0.01$, seluruh nilai $g(x)$ berada antara -0.01 dan 0.01; seluruh nilai $h(x)$ berada antara -0.0001 dan 0.0001. Tidak perlu menghitung sinus dari sudut yang sangat besar.
+
+Kedua grafik masih memiliki tak terhingga banyak pergantian tanda. Pengurangan amplitudo tidak menghilangkan osilasi. Akan tetapi dengan memilih $g(0)=h(0)=0$, kita dapat menyambung nilai pusat tanpa lonjakan tinggi.
+
+Argumen batas yang barusan digunakan menyiapkan intuisi teorema apit. Definisi limit yang tepat, pembuktiannya, perilaku saat $|x|$ besar, serta persoalan kemiringan dekat nol disimpan untuk kalkulus dan trigonometri. Kita tidak melakukan pembuktian turunan di sini.
+
+**Kredit:** R4, Bab 4, hlm. 61–65, konstruksi osilasi, sinus resiprokal dan selubung.
+
+#### 7. Konvensi desimal dan fungsi dari digit
+
+Bilangan desimal dapat mempunyai dua representasi ketika ekspansi berakhir. Contoh: $0.25000\ldots=0.24999\ldots$. Kesamaan akan mendapat pembuktian lebih rinci melalui deret; sebagai pengetahuan dasar, perhatikan bahwa potongan $0.249$, $0.2499$, $0.24999$ mendekati $0.25$ dari bawah.
+
+R4 memilih representasi yang berakhir dengan deretan 9. Di bagian buku ini kita mengikuti konvensi itu **khusus untuk fungsi digit pada domain $(0,1]$**. Dengan demikian $1=0.999\ldots$, dan setiap $x$ ditulis $0.d_1d_2d_3\ldots$. Untuk $0$ dapat ditambahkan kasus semua digit nol; ia tidak termasuk domain saat ini.
+
+Jangan mencampurkan konvensi ini dengan representasi desimal yang biasa berakhir dengan nol. Tanpa aturan baku, fungsi digit dapat memberikan dua nilai pada satu bilangan.
+
+##### Digit pertama dan kedua
+
+Definisikan $D_1(x)=d_1$ dan $D_2(x)=d_2$. Pada domain kita, $D_1(x)=j$ untuk
+
+```math
+\frac j{10}<x\le\frac{j+1}{10},\quad j=0,\ldots,9.
+```
+
+Perhatikan ujung kanan tertutup, berbeda dari fungsi lantai. Sebagai contoh, $D_1(0.3)=2$ karena $0.3=0.2999\ldots$.
+
+Untuk dua digit awal membentuk bilangan $k$ antara 0 dan 99, intervalnya adalah
+
+```math
+\frac k{100}<x\le\frac{k+1}{100}.
+```
+
+Digit kedua sama dengan sisa pembagian $k$ oleh 10. Contoh $x=0.47$ ditulis $0.46999\ldots$ sehingga $D_1(x)=4$ dan $D_2(x)=6$.
+
+Kita bisa mendapatkan indeks awalan $k$ dari fungsi langit-langit (*ceiling*, bilangan bulat terkecil yang tidak kurang dari masukan): $k=\lceil100x\rceil-1$.
+
+##### Banyak kemunculan, kemunculan pertama, dan pemotongan
+
+Untuk digit yang dipilih, misalnya 4, definisikan $C_4(x)$ sebagai jumlah kemunculan digit tersebut jika jumlahnya berhingga, dan 0 jika tak berhingga. Ada dua alasan keluaran 0: digit 4 tidak muncul sama sekali, atau digit 4 muncul tak berhingga kali. Fungsi $C_4$ saja tidak membedakan kedua keadaan tersebut.
+
+Definisikan juga $I_4(x)=1$ jika digit 4 muncul tak berhingga kali dan 0 jika tidak. Contoh $x=0.\overline{41}$ memiliki $C_4(x)=0$ dan $I_4(x)=1$. Contoh $x=0.414=0.41399\ldots$ memiliki $C_4(x)=1$ dan $I_4(x)=0$.
+
+Fungsi $N_4(x)$ menghasilkan posisi positif tempat pertama digit 4 muncul, atau 0 bila digit itu tidak pernah muncul. Misalnya $0.26348$ memiliki $N_4=4$. Karena di antara posisi yang mengandung 4 ada posisi terkecil, fungsi ini unik ketika digit 4 muncul.
+
+Definisikan $P_4(x)$ dengan mempertahankan digit sampai digit 4 yang pertama, mengganti seluruh digit setelahnya dengan 0. Jika tidak ada digit 4, tetapkan $P_4(x)=x$. Contoh $P_4(0.26348)=0.2634$. Keluaran 0.2634 adalah sebuah bilangan real; ketika kelak dibaca lagi sebagai masukan fungsi digit, representasi kanonik harus dipakai lagi.
+
+Untuk grafis fungsi posisi pertama, kita bisa mencirikan secara eksak setiap bagian grafik dengan awalan digit yang belum mengandung 4 dan diakhiri 4. Namun untuk jumlah semua kemunculan digit dalam ekspansi tak berhingga, pemeriksaan sejumlah digit awal saja tidak menentukan hasil. Data yang tidak terlihat bisa berisi lebih banyak kemunculan.
+
+**Kredit:** R4, Bab 4, problem 19, hlm. 73, konvensi ekor 9 dan jenis fungsi digit. Digit 4, nilai contoh, dan domain kerja dipilih di sini; bukan reproduksi soal sumber.
+
+#### 8. Grafik indikator rasional dan fungsi Thomae
+
+Fungsi indikator suatu himpunan $A$ bernilai 1 pada anggota $A$, dan 0 pada bukan anggota. Kata indikator berasal dari *indicate*, menunjukkan; ia menunjukkan keanggotaan, bukan mengukur jarak ke himpunan.
+
+Untuk bilangan rasional, definisikan
+
+```math
+D(x)=
+\begin{cases}
+1,&x\in\mathbb Q,\\
+0,&x\notin\mathbb Q.
+\end{cases}
+```
+
+Syarat kasus membentuk partisi real. Setiap masukan mempunyai tepat satu nilai keluaran; seluruh grafik terkandung pada dua garis horizontal, tetapi tidak satu pun garis itu seluruhnya termasuk grafik.
+
+##### Mengapa kedua jenis bilangan muncul di antara titik yang berbeda?
+
+Ambil sembarang dua bilangan real $a<b$. Pilih bilangan bulat positif $n$ cukup besar agar $n(b-a)>1$. Tetapkan $m=\lfloor na\rfloor+1$.
+
+Dari definisi lantai,
+
+```math
+na<m\le na+1<nb.
+```
+
+Bagi dengan $n$ untuk memperoleh $a<m/n<b$. Maka setiap interval terbuka yang tidak kosong memuat suatu bilangan rasional.
+
+Untuk bilangan irasional, ambil rasional $r$ dalam interval $(a-\sqrt2,b-\sqrt2)$. Bilangan $r+\sqrt2$ berada dalam $(a,b)$. Ia irasional karena, andaikan ia rasional, selisihnya dengan $r$ akan membuat $\sqrt2$ rasional, bertentangan dengan hasil Basic Math.
+
+Sifat ini disebut *kepadatan* dalam garis real. Artinya bukan bahwa dua himpunan memiliki jumlah anggota yang sama. Kita belum memakai teori ukuran himpunan.
+
+Jadi pada setiap interval terbuka, indikator $D$ mengambil kedua nilai 0 dan 1. Tidak ada cara menggambar dua garis utuh sebagai grafiknya secara eksak.
+
+##### Thomae: ketinggian yang bergantung pada penyebut
+
+Definisikan fungsi Thomae pada $\mathbb R$:
+
+```math
+T(x)=
+\begin{cases}
+1/q,&x=p/q,\ p\in\mathbb Z,\ q\in\mathbb Z_{>0},\
+\gcd(|p|,q)=1,\\
+0,&x\notin\mathbb Q.
+\end{cases}
+```
+
+Syarat $\gcd(|p|,q)=1$ berarti pembilang dan penyebut tidak mempunyai faktor bersama positif selain 1. Penyebut positif dan bentuk paling sederhana membuat $q$ unik; tanpa syarat tersebut, $1/2=2/4$ dapat menghasilkan dua tinggi berbeda.
+
+Contoh: $T(3/8)=1/8$, $T(-16/12)=1/3$, $T(0)=1$ karena $0=0/1$, dan $T(\sqrt3)=0$.
+
+Untuk membangun grafik pada $[0,1]$, pilih penyebut menurut urutan:
+
+- $q=1$: tandai titik pada $x=0,1$, tinggi 1.
+- $q=2$: $x=1/2$, tinggi $1/2$.
+- $q=3$: $x=1/3,2/3$, tinggi $1/3$.
+- $q=4$: $x=1/4,3/4$, tinggi $1/4$. Jangan ulangi $2/4$ dengan tinggi berbeda.
+- $q=5$: $x=1/5,2/5,3/5,4/5$, tinggi $1/5$.
+- Pada seluruh absis irasional, tinggi 0.
+
+Gambar dengan batas penyebut hanyalah hasil parsial. Ia bukan grafik lengkap, dan titik yang belum digambar belum tentu memiliki tinggi nol.
+
+##### Kenapa puncak tinggi semakin jarang?
+
+Untuk setiap ambang $h>0$, tinggi $T(x)\ge h$ pada suatu titik rasional mengharuskan $q\le1/h$. Pada interval terbatas $[A,B]$, hanya ada berhingga banyak pilihan $q$ demikian. Untuk tiap $q$, pembilang memenuhi $qA\le p\le qB$, dan pilihan bulatnya pun berhingga.
+
+Jadi di interval terbatas hanya ada berhingga banyak titik dengan tinggi setidaknya $h$. Sementara itu, rasional dan irasional keduanya padat.
+
+Ini memberi penjelasan yang tidak dapat diperoleh dari sekadar menaburkan titik di gambar.
+
+Dekat suatu irasional, kita dapat menghindari semua puncak tinggi dalam interval lokal karena jumlahnya berhingga dan tidak ada tepat di irasional tersebut. Dekat suatu rasional dengan tinggi positif, ada banyak titik irasional dengan tinggi 0. Bukti kontinuitas formal Thomae, termasuk definisi limit, dikerjakan kelak; yang telah kita buktikan adalah kepadatan dan pembatasan jumlah puncak.
+
+**Kredit:** R4, Bab 4, hlm. 65 dan problem 20 hlm. 73. Bukti kepadatan menggunakan lantai, sifat Archimedes, dan irasionalitas akar dua dari Basic Math. Grafik Thomae dibuat dengan enumerasi penyebut.
+
+#### 9. Catatan istilah dan batas pengetahuan
+
+- **Partisi** berasal dari akar Latin *partire*, membagi menjadi bagian.
+- **Osilasi** berkaitan dengan Latin *oscillare*, bergerak berayun. Perubahan tinggi yang naik-turun adalah makna yang kita gunakan.
+- **Amplitudo** berkaitan dengan Latin *amplus*, besar atau luas. Di sini ukurannya ialah simpangan.
+- **Kontinuitas** berkaitan dengan Latin *continuus*, yang tidak terputus. Prefiks dis- menunjukkan pembedaan atau pemisahan. Intuisi gambar belum sama dengan definisi formal.
+- **Desimal** berkaitan dengan Latin *decimus*, kesepuluh; sistem nilai tempatnya memakai pangkat sepuluh.
+- **Kanonik** berkaitan dengan kata *canon*, aturan atau ukuran baku. Pemilihan ekor 9 adalah konvensi representasi, bukan pernyataan bahwa representasi ekor 0 salah.
+- **Thomae** adalah nama eponim fungsi. Penyebut yang paling sederhana menentukan tinggi, bukan nama historisnya.
+
+Rujukan leksikal: [partition](https://www.etymonline.com/word/partition), [oscillate](https://www.merriam-webster.com/dictionary/oscillate), [amplitude](https://www.merriam-webster.com/dictionary/amplitude), [continuity](https://www.merriam-webster.com/dictionary/continuity), [decimal](https://www.merriam-webster.com/dictionary/decimal), [canon](https://www.etymonline.com/word/canon). Riwayat fungsi lantai dan langit-langit: [MacTutor](https://mathshistory.st-andrews.ac.uk/Miller/mathword/c/). Rujukan ini menjelaskan kosakata dan sejarah, bukan bukti matematis.
+
+Perbedaan cara mengetahui hasil:
+
+- Definisi menentukan apakah suatu $x$ mempunyai nilai, dan nilai itu unik.
+- Perhitungan dan ketaksamaan membuktikan sifat, misalnya batas bagian pecahan atau jangkauan penyebut.
+- Gambar membantu menemukan pola, tetapi tidak memastikan absennya sebuah celah yang kecil atau tak terhingga.
+- Konvensi desimal menyelesaikan ambiguitas representasi; definisi fungsi baru harus menyatakan konvensi tersebut.
+- Formulasi ketat limit dan kontinuitas, sifat turunan, serta analisis deret tak berhingga adalah pekerjaan lanjutan, bukan hasil yang telah diselesaikan.
+
+#### 10. Latihan bertingkat
+
+**Tingkat A — menyusun dan membaca fungsi per bagian (1–12).**
+
+1. Untuk aturan $f(x)=3-x$ jika $x<2$ dan $2x$ jika $x\ge2$, hitung $f(1),f(2),f(3)$.
+
+2. Tentukan apakah aturan $f(x)=x+1$ untuk $x\le0$ dan $f(x)=1-x$ untuk $x\ge0$ menentukan fungsi.
+
+3. Ubah aturan latihan 2 agar menjadi partisi tanpa mengubah grafik.
+
+4. Jika kasus $x<5$ dan $x>5$ menentukan dua garis, apakah domain otomatis seluruh real?
+
+5. Tentukan domain fungsi yang memakai $\sqrt{4-x}$ ketika $x\ge1$, dan $1/(x+2)$ ketika $x<1$.
+
+6. Tuliskan $\max(2-x,0)$ dalam dua kasus.
+
+7. Tuliskan $\min(3,x+1)$ dalam dua kasus.
+
+8. Tentukan nilai $a$ agar aturan $x+5$ untuk $x<3$ bertemu dengan aturan $ax-1$ untuk $x\ge3$.
+
+9. Untuk fungsi $x-4$ pada $x<0$ dan $x^2$ pada $x\ge0$, sebutkan titik terbuka dan tertutup di batas.
+
+10. Cari rumus ruas garis melalui $(1,-2)$ dan $(5,6)$; kemudian nilai pada $x=2$.
+
+11. Temukan garis yang menghubungkan tinggi $-1$ pada $x=1/8$ ke tinggi 1 pada $x=1/4$.
+
+12. Beri satu contoh tumpang tindih yang menyebabkan aturan bukan fungsi.
+
+**Tingkat B — lantai, akar dan pecahan.**
+
+13. Hitung lantai $3.99,-3.99,-3,0.001,-0.001$.
+
+14. Selesaikan $\lfloor 2x\rfloor=-3$.
+
+15. Selesaikan $\lfloor x-0.2\rfloor=4$.
+
+16. Hitung bagian pecahan $-5.25$ dan $7.25$.
+
+17. Selesaikan $\operatorname{frac}(x)=1/4$ untuk semua real.
+
+18. Apakah $\operatorname{frac}(x+y)=\operatorname{frac}(x)+\operatorname{frac}(y)$ selalu benar?
+
+19. Tentukan tiga segmen tangga awal grafik $\lfloor\sqrt{x+2}\rfloor$.
+
+20. Selesaikan $\sqrt{\operatorname{frac}(x)}=1/3$.
+
+21. Hitung $\lfloor x\rfloor+\sqrt{\operatorname{frac}(x)}$ untuk $x=-2.75$.
+
+22. Tentukan domain $1/\lfloor x+2\rfloor$.
+
+23. Selesaikan $\lfloor 3/x\rfloor=4$.
+
+24. Selesaikan $\lfloor 3/x\rfloor=-3$.
+
+25. Selesaikan $\lfloor 3/x\rfloor=0$.
+
+26. Selesaikan $\lfloor x/(x-2)\rfloor=2$.
+
+**Tingkat C — pola jarak dan penalaran grafik.**
+
+27. Hitung $d(-2.8),d(1.5),d(4)$.
+
+28. Selesaikan $d(x)=1/5$ pada $[-1,2]$.
+
+29. Sebutkan titik perubahan arah grafik $d(2x)$ pada $[0,1]$.
+
+30. Untuk $L(x)=d(x)+d(2x)/2$, hitung nilai pada $0,1/4,1/2,3/4,1$.
+
+31. Berikan batas atas $d(x)+d(5x)/5$. Apakah tercapai?
+
+32. Buktikan $d(x+1)=d(x)$ tanpa melihat gambar.
+
+33. Cari titik yang hilang pada grafik $(x^2-16)/(x-4)$.
+
+34. Tentukan nilai tambahan di titik 4 yang mengisi lubang latihan 33.
+
+35. Berikan jarak cukup kecil ke 3 agar $1/(x-3)^2>100$.
+
+36. Berikan masukan positif yang membuat $\sin(2/x)=1$ dan dapat dibuat sekecil mungkin.
+
+37. Berikan masukan positif yang membuat $\sin(2/x)=-1$.
+
+38. Beri batas pada $|x\sin(2/x)|$ dan $|x^2\sin(2/x)|$ jika $0<|x|<1/20$.
+
+39. Bandingkan osilasi $\sin(2/x)$ dengan $x^2\sin(2/x)$ dekat nol.
+
+**Tingkat D — digit, kepadatan dan penyebut.**
+
+40. Dengan ekor 9 kanonik, hitung dua digit awal $0.52$ dan $0.08$.
+
+41. Tentukan interval pada domain $(0,1]$ dengan tiga digit awal 305.
+
+42. Tentukan $C_4,I_4,N_4$ pada $0.\overline{14}$.
+
+43. Tentukan $C_4,I_4,N_4,P_4$ pada $0.7246$.
+
+44. Tentukan $C_4,I_4,N_4,P_4$ pada $0.23$.
+
+45. Beri rasional dan irasional dalam $(2,2.1)$.
+
+46. Hitung Thomae pada $-10/15,4/6,12/3,\sqrt5$.
+
+47. Daftar semua absis pada $(0,1)$ dengan tinggi Thomae setidaknya $1/4$.
+
+48. Buktikan $T(x+2)=T(x)$ bagi fungsi Thomae.
+
+#### 11. Pembahasan latihan
+
+1. $f(1)=2$, $f(2)=4$, $f(3)=6$. Angka 2 masuk aturan kedua.
+
+2. Ya. Hanya ada irisan $\{0\}$; kedua aturan memberi 1 di sana. Domainnya seluruh real.
+
+3. Misalnya gunakan $x<0$ pada aturan pertama, dan $x\ge0$ pada aturan kedua. Nilai pada nol tetap 1.
+
+4. Tidak. 5 tidak masuk kasus mana pun; jika kedua garis terdefinisi pada kasusnya, domainnya adalah $\mathbb R\setminus\{5\}$.
+
+5. Bagian akar memerlukan $1\le x\le4$. Bagian pembagian memerlukan $x<1,x\ne-2$. Gabungannya $(-\infty,-2)\cup(-2,4]$.
+
+6. Untuk $x\le2$, hasilnya $2-x$; untuk $x>2$, hasilnya 0. Di batas keduanya nol.
+
+7. Untuk $x\le2$, hasilnya $x+1$; untuk $x>2$, hasilnya 3.
+
+8. Tinggi batas pertama adalah 8. Selesaikan $3a-1=8$, sehingga $a=3$.
+
+9. Lingkaran kosong $(0,-4)$ dan titik penuh $(0,0)$.
+
+10. Kemiringan $(6-(-2))/(5-1)=2$. Rumusnya $L(x)=-2+2(x-1)=2x-4$. Jadi $L(2)=0$.
+
+11. Kemiringan $2/(1/4-1/8)=16$. Rumusnya $-1+16(x-1/8)=16x-3$.
+
+12. Misalnya $f(x)=2x$ untuk $x\le1$ dan $f(x)=3x$ untuk $x\ge1$. Pada 1 ada dua keluaran, 2 dan 3.
+
+13. Berturut-turut $3,-4,-3,0,-1$, mengikuti interval kiri tertutup dan kanan terbuka.
+
+14. Dari $-3\le2x<-2$, diperoleh $-3/2\le x<-1$.
+
+15. Dari $4\le x-0.2<5$, diperoleh $4.2\le x<5.2$.
+
+16. $-5.25-(-6)=0.75$; $7.25-7=0.25$.
+
+17. Ambil $n=\lfloor x\rfloor$. Maka $x=n+1/4$ untuk setiap $n\in\mathbb Z$. Semua solusi tersebut sah.
+
+18. Tidak. Untuk $x=y=0.7$, sisi kiri 0.4, sisi kanan 1.4. Jumlah pecahan dapat melampaui 1.
+
+19. Domain $x\ge-2$. Untuk tingkat 0: $[-2,-1)$, tingkat 1: $[-1,2)$, tingkat 2: $[2,7)$.
+
+20. Kedua sisi nonnegatif. Kuadratkan sehingga $\operatorname{frac}(x)=1/9$. Jadi $x=n+1/9$ untuk $n\in\mathbb Z$.
+
+21. Lantai -3; bagian pecahan $1/4$; total $-3+1/2=-5/2$.
+
+22. Penyebut nol jika $0\le x+2<1$, yaitu $[-2,-1)$. Domainnya komplemen interval ini di $\mathbb R$.
+
+23. Karena tinggi positif, $x>0$. Dari $4\le3/x<5$, diperoleh $3/5<x\le3/4$.
+
+24. Masukan harus negatif. Syarat $-3\le3/x<-2$ menjadi $x\le-1$ dan $x>-3/2$. Solusi $(-3/2,-1]$.
+
+25. Masukan positif dengan $0<3/x<1$, yaitu $x>3$. Nol sendiri tidak termasuk domain.
+
+26. Untuk $x<2$, $x/(x-2)=1+2/(x-2)<1$. Untuk $x>2$, $2\le1+2/(x-2)<3$, sehingga $3<x\le4$.
+
+27. Jaraknya berturut-turut $0.2,0.5,0$. Di tengah 1.5 ada dua bilangan bulat terdekat.
+
+28. Dalam setiap interval $[n,n+1]$, posisi $n+1/5$ atau $n+4/5$. Solusi $-4/5,-1/5,1/5,4/5,6/5,9/5$.
+
+29. Argumen bulat atau setengah bulat. Titik absis $0,1/4,1/2,3/4,1$. Tinggi berturut-turut $0,1/2,0,1/2,0$.
+
+30. Tinggi berturut-turut $0,1/2,1/2,1/2,0$. Pada tiga titik tengah, hitung kedua suku sebelum menjumlahkan.
+
+31. Batas $(1+1/5)/2=3/5$. Pada $x=1/2$, kedua argumen setengah bulat, jadi tercapai.
+
+32. Pergantian $m\mapsto m-1$ memetakan bilangan bulat pada bilangan bulat secara bijektif. Jadi himpunan jarak dari $x+1$ sama dengan himpunan jarak dari $x$.
+
+33. Untuk $x\ne4$, fungsi sama dengan $x+4$. Titik $(4,8)$ hilang.
+
+34. Tetapkan $f(4)=8$. Ini perluasan yang membuat rumus keseluruhan sama dengan $x+4$.
+
+35. Syarat $0<|x-3|<1/10$ cukup karena $(x-3)^2<1/100$.
+
+36. Ambil $x_n=2/(2n\pi+\pi/2)$, $n\ge1$. Sudutnya memberi sinus 1, dan penyebut tumbuh.
+
+37. Ambil $y_n=2/(2n\pi+3\pi/2)$, $n\ge1$.
+
+38. Yang pertama kurang dari $1/20$ dan yang kedua kurang dari $1/400$, sebab nilai mutlak sinus tidak melebihi 1.
+
+39. Keduanya berubah berulang kali. Yang pertama mencapai 1 dan -1 dekat nol; yang kedua terjepit antara $-x^2$ dan $x^2$, sehingga tinggi mengecil.
+
+40. $0.52=0.51999\ldots$ memberi 5,1. $0.08=0.07999\ldots$ memberi 0,7.
+
+41. $0.305<x\le0.306$. Ujung bawah memakai awalan 304, ujung atas 305.
+
+42. Digit 4 tak berhingga kali, sehingga $C_4=0$, $I_4=1$, $N_4=2$.
+
+43. Ekspansi $0.7245999\ldots$: ada satu 4, posisi 3, tidak tak berhingga, potongan $0.724$. Jadi $C_4=1,I_4=0,N_4=3,P_4=0.724$.
+
+44. Ekspansi $0.22999\ldots$ tidak memuat 4: $C_4=I_4=N_4=0$ dan $P_4=0.23$.
+
+45. Rasional $41/20=2.05$. Irasional $2+\sqrt2/100$ berada di interval karena $1<\sqrt2<2$.
+
+46. Sederhanakan dua pecahan pertama menjadi $-2/3,2/3$; tinggi masing-masing $1/3$. Bilangan bulat 4 memiliki tinggi 1; akar lima irasional memiliki tinggi 0.
+
+47. Penyebut $q\le4$. Daftar tanpa duplikasi ialah $1/2,1/3,2/3,1/4,3/4$.
+
+48. Jika $x=p/q$ paling sederhana, $x+2=(p+2q)/q$ juga paling sederhana karena $\gcd(p+2q,q)=\gcd(p,q)=1$. Jika $x$ irasional, tambah 2 tetap irasional. Kedua kasus memberi tinggi yang sama.
+
+#### 12. Evaluasi mandiri
+
+Kerjakan tanpa membaca bagian selanjutnya; tunjukkan alasan setiap ketaksamaan dan semua syarat domain.
+
+1. Buat fungsi dengan aturan $x^2$ untuk $x<2$ dan $ax+b$ untuk $x\ge2$, yang memenuhi $f(2)=4$ dan $f(3)=7$. Tentukan $a,b$, serta apakah ada celah di 2.
+
+2. Tentukan domain fungsi yang memakai $1/(x-1)$ untuk $x\le2$ dan $\sqrt{x-4}$ untuk $x>2$.
+
+3. Buktikan $\lfloor x\rfloor+\lfloor -x\rfloor=0$ untuk $x$ bulat, dan -1 untuk bukan bulat.
+
+4. Selesaikan $\lfloor 4/x\rfloor=-4$ dan periksa kedua ujungnya.
+
+5. Selesaikan $\lfloor\sqrt{2x-1}\rfloor=3$.
+
+6. Untuk $L(x)=d(x)+d(3x)/3$, jelaskan mengapa grafiknya linear pada tiap interval terbuka di antara absis $k/6$, $k=0,\ldots,6$, dalam $[0,1]$. Hitung $L(1/6)$ dan $L(1/2)$.
+
+7. Jelaskan lubang pada $x=0$ dalam $f(x)=(x^2+2x)/x$, lompatan pada $\lfloor x\rfloor$, pertumbuhan tak berbatas pada $1/x^2$, dan osilasi $\sin(3/x)$, semuanya dekat nol.
+
+8. Tentukan seberapa kecil $|x|$ agar $|x^2\sin(3/x)|<1/2500$, dengan $x\ne0$.
+
+9. Pada konvensi ekor 9, carilah semua $x\in(0,1]$ dengan dua digit awal 19. Hitung $N_4$ dan $C_4$ pada $0.44$.
+
+10. Daftar seluruh titik dengan tinggi Thomae setidaknya $1/3$ pada $[-1,1]$, dan jelaskan mengapa tidak ada yang terlewat.
+
+#### 13. Pembahasan evaluasi dan audit sumber
+
+1. $2a+b=4$ dan $3a+b=7$. Kurangkan, $a=3$, lalu $b=-2$. Aturan pertama mendekati tinggi 4; aturan kedua memiliki tinggi 4 tepat di 2, jadi tidak ada celah tinggi di batas.
+
+2. Bagian pertama $(-\infty,1)\cup(1,2]$, bagian kedua $[4,\infty)$. Gabungannya tiga interval tersebut.
+
+3. Jika $x=n$, kedua lantai $n,-n$. Jika $n<x<n+1$, maka $-n-1<-x<-n$, sehingga lantai $-x=-n-1$; jumlahnya -1.
+
+4. Masukan negatif. Ketaksamaan memberi $-4/3<x\le-1$. Pada $-4/3$, hasil bagi -3 (tidak cocok); pada -1, hasil bagi -4 (cocok).
+
+5. Akar harus nyata. Kuadratkan batas $3\le\sqrt{2x-1}<4$ sehingga $9\le2x-1<16$, yaitu $5\le x<17/2$.
+
+6. Titik perubahan masing-masing suku berada pada $k/2$ atau $k/6$, seluruhnya termuat dalam grid itu. Maka setiap suku dan jumlahnya linear di antara batas. Pada $1/6$: $1/6+(1/2)/3=1/3$. Pada $1/2$: $1/2+(1/2)/3=2/3$.
+
+7. Fungsi pertama sama dengan $x+2$ selain nol, sehingga titik $(0,2)$ hilang. Lantai berada pada tinggi -1 di kiri dekat nol, 0 di kanan. $1/x^2$ dapat melampaui setiap $M>0$ bila $0<|x|<1/\sqrt M$. Untuk sinus, ambil $x=3/(2n\pi+\pi/2)$ dan $3/(2n\pi+3\pi/2)$; tinggi 1 dan -1 terdapat sedekat apa pun ke nol.
+
+8. Karena nilai mutlak sinus paling besar 1, cukup $x^2<1/2500$, yaitu $0<|x|<1/50$. Ini kondisi cukup, bukan klaim kondisi perlu.
+
+9. Interval $(0.19,0.20]$. Pada $0.44=0.43999\ldots$, 4 muncul sekali pada posisi pertama, jadi $N_4=C_4=1$.
+
+10. Penyebut hanya 1,2,3. Untuk 1: $-1,0,1$; untuk 2: $-1/2,1/2$; untuk 3: $-2/3,-1/3,1/3,2/3$. Tinggi sesuai penyebut. Semua pembilang yang termuat dalam interval telah diambil dan yang tidak relatif prima dibuang; penyebut lebih dari 3 memberi tinggi di bawah $1/3$. Irasional memberi nol.
+
+##### Audit cakupan dan sumber
+
+- **PC02.08:** Bagian 1–2 mengembangkan penyusunan kasus, irisan domain, perekatan batas, penandaan titik terbuka/tertutup, fungsi tanda, penjepitan, dan konstruksi ruas dengan ujung yang semakin rapat.
+- **PC02.09:** Bagian 3–4 mencakup lantai negatif, bagian pecahan, urutan operasi akar/lantai, bentuk berpembagi, jarak ke bilangan bulat, pengulangan, dan lapisan segitiga.
+- **PC02.10:** Bagian 5–6 memisahkan lubang, lompatan, perilaku tak berbatas, dan osilasi; contoh sinus resiprokal serta dua selubung dilandasi pertidaksamaan.
+- **PC02.11:** Bagian 7–8 mendefinisikan enam keluarga fungsi digit, indikator rasional, kepadatan kedua jenis bilangan, tinggi Thomae dan konstruksi berdasarkan penyebut.
+- **Bukti sumber:** R4 hlm. 60–65 dan 71–74 (PDF Library 79–84 dan 90–93) serta R3 hlm. 15–16 (PDF Library 22–23) diperiksa ulang. R7 VI §1 hlm. 273–289 digunakan berdasarkan audit pembacaan penuh oleh tim pada fase pemetaan. Pada R4 hlm. 72, dua ekspresi lantai berpembagi dalam hasil OCR tidak terbaca dengan pasti; naskah tidak mengklaim salinan persis formula tersebut. Keluarga rasional, kebalikan, komposisi lantai dan syarat domain diuraikan dengan contoh orisinal yang eksplisit.
+- Bab ini memuat 48 latihan bertingkat dan 10 evaluasi, seluruhnya dengan pembahasan terpisah. Cakupan bukan klaim telah mengajarkan formalitas kalkulus: definisi limit, kontinuitas yang ketat, dan pembuktian teorema yang membutuhkannya tetap berada pada tahap yang ditetapkan.
+
+### Bab PC 2.1 D — Arah perubahan, periode, dan membaca bentuk grafik
+
+Ketika membaca grafik, kita sering berkata bahwa kurva naik, turun, semakin datar, atau berulang. Ucapan itu membantu kita memahami gambar, tetapi belum menetapkan kondisi matematis yang harus dipenuhi.
+
+Di bab ini kita menerjemahkan beberapa pengamatan visual menjadi pernyataan yang dapat diuji dan dibuktikan menggunakan aljabar. Kita belum memakai turunan. Di bagian akhir, kita akan membedakan sifat yang sudah bisa dibuktikan dari sifat visual yang masih memerlukan definisi tambahan.
+
+#### 1. Monotonisitas: membandingkan dua masukan
+
+**Kredit sumber:** R4, Michael Spivak, *Calculus*, edisi keempat, 2008, Bab 4 hlm. 60–65 dan 71 (PDF 79–84 dan 90). R7, Richard Courant dan Herbert Robbins, revisi Ian Stewart, *What Is Mathematics?*, edisi kedua, 1996, Bab VI §1 hlm. 273–289 (PDF 298–314).
+
+Misalkan $f:D\to\mathbb R$ dengan $D\subseteq\mathbb R$. Kita akan membandingkan hasil $f(u)$ dan $f(v)$ setiap kali $u<v$ dengan kedua masukan berada di $D$.
+
+Empat definisi berikut membedakan apakah kita mengizinkan hasil yang sama.
+
+| Nama | Syarat bagi setiap pasangan $u<v$ di $D$ |
+| --- | --- |
+| Naik tegas (*strictly increasing*) | $f(u)<f(v)$ |
+| Tidak menurun (*nondecreasing*) | $f(u)\le f(v)$ |
+| Turun tegas (*strictly decreasing*) | $f(u)>f(v)$ |
+| Tidak menaik (*nonincreasing*) | $f(u)\ge f(v)$ |
+
+Fungsi disebut **monoton** jika tidak menurun atau tidak menaik pada domain yang sedang dipelajari. Kata *monoton* berkaitan dengan Yunani *monos*, tunggal, dan *tonos*, nada atau tegangan. Dalam matematika, yang konsisten satu arah adalah urutan hasil fungsi, bukan nada sesungguhnya.
+
+Sebagian buku memakai kata “naik” untuk versi tidak tegas dan sebagian untuk versi tegas. Dalam bab ini tanda ketaksamaan menyatakan maksud secara eksplisit.
+
+##### 1.1 Arah pada gambar dan arah yang dijamin
+
+Pada sumbu mendatar yang berorientasi ke kanan, hubungan $u<v$ berarti titik dengan absis $u$ lebih ke kiri. Jika grafik fungsi selalu lebih tinggi ketika bergerak ke kanan, fungsi itu naik tegas.
+
+Namun sebuah gambar hanya menunjukkan bagian terbatas dengan resolusi tertentu. Kita tidak dapat memeriksa semua pasangan masukan hanya dengan melihat piksel. Definisi monotonisitas di atas menyebut **setiap** pasangan, dan karena itu bukti umum berbeda dari pengamatan visual.
+
+Contoh yang dapat dibuktikan langsung: ambil $f(x)=3x-5$ dan $u<v$. Hitung selisih:
+
+```math
+f(v)-f(u)=3(v-u).
+```
+
+Karena $v-u>0$, hasilnya positif. Oleh sebab itu $f(u)<f(v)$, dan $f$ naik tegas pada seluruh $\mathbb R$.
+
+Sebaliknya, $g(x)=-2x+7$ turun tegas karena $g(v)-g(u)=-2(v-u)<0$ untuk semua $u<v$.
+
+Fungsi konstan $h(x)=8$ sekaligus tidak menurun dan tidak menaik, karena kedua hasil selalu sama. Pada domain yang mengandung sedikitnya dua titik, fungsi konstan tidak naik tegas dan tidak turun tegas. Jika domain hanya satu titik, pernyataan universal tentang pasangan $u<v$ tidak mempunyai pasangan untuk diuji; kondisi tegas maupun tidak tegas benar secara kosong. Kita biasanya menyelidiki interval dengan lebih dari satu titik.
+
+##### 1.2 Naik tidak sama dengan bernilai positif
+
+Fungsi $f(x)=x-10$ naik tegas pada seluruh real, tetapi bernilai negatif bagi $x<10$.
+
+Fungsi $g(x)=20-x$ turun tegas, tetapi bernilai positif bagi $x<20$.
+
+Jadi tanda nilai fungsi dan arah perubahan merupakan dua pertanyaan terpisah. Saat membaca grafik, tanyakan:
+
+- Apakah setiap ordinat berada di atas, pada, atau di bawah sumbu mendatar?
+- Ketika absis diperbesar, apakah ordinat bertambah, berkurang, atau bisa tetap sama?
+
+##### 1.3 Grafik naik yang memiliki bagian datar
+
+Pertimbangkan fungsi berikut:
+
+```math
+p(x)=
+\begin{cases}
+x+1,& x<-1,\\
+0,& -1\le x\le2,\\
+x-2,& x>2.
+\end{cases}
+```
+
+Untuk $x<-1$, bentuk linear pertama naik dan bernilai negatif. Pada interval tengah hasilnya nol. Untuk $x>2$, bentuk linear terakhir naik dan bernilai positif.
+
+Jika dua masukan berada pada bagian yang sama, urutan hasil diketahui dari bentuk tiap bagian. Jika masukan berada pada dua bagian berbeda, hasil bagian kiri tidak lebih besar daripada hasil bagian kanan, berdasarkan tanda-tandanya. Jadi $p$ tidak menurun secara global.
+
+Tetapi $p(0)=p(1)=0$ walaupun $0<1$. Ini menyangkal bahwa $p$ naik tegas.
+
+Grafik banyak fungsi berisi bagian datar. Perbedaan tanda $<$ dan $\le$ menentukan apakah bagian demikian diperbolehkan dalam definisi.
+
+#### 2. Interval perubahan dan pembuktian tanpa turunan
+
+Suatu fungsi mungkin bukan monoton pada seluruh domainnya, tetapi monoton ketika kita membatasi perhatian ke interval tertentu.
+
+Kita sudah mengenal kuadrat di Basic Math. Sekarang kita membuktikan arah perubahan fungsi $f(x)=x^2$.
+
+##### 2.1 Kuadrat
+
+Ambil $u<v$. Selisih hasilnya dapat difaktorkan:
+
+```math
+f(v)-f(u)=v^2-u^2=(v-u)(v+u).
+```
+
+Faktor $v-u$ positif. Oleh karena itu tanda selisih sepenuhnya ditentukan oleh $v+u$.
+
+**Pada interval $[0,\infty)$:** jika $0\le u<v$, maka $v+u>0$. Kedua faktor positif, sehingga selisih positif. Fungsi kuadrat naik tegas.
+
+**Pada interval $(-\infty,0]$:** jika $u<v\le0$, maka $v+u<0$. Faktor pertama positif dan faktor kedua negatif, sehingga selisih negatif. Fungsi kuadrat turun tegas.
+
+**Pada seluruh real:** kita sudah menemukan pasangan di satu sisi yang menunjukkan kenaikan, dan pasangan di sisi lain yang menunjukkan penurunan. Jadi fungsi kuadrat tidak monoton pada seluruh domain.
+
+Titik $(0,0)$ adalah titik terendah karena $x^2\ge0$ untuk setiap real, dan kesamaan terjadi hanya saat $x=0$.
+
+##### 2.2 Pergeseran titik balik
+
+Ambil $q(x)=2(x-3)^2-5$. Bentuk ini mirip kuadrat, tetapi pusatnya bergeser ke absis tiga.
+
+```math
+q(v)-q(u)=2(v-u)(v+u-6).
+```
+
+Jika $u<v\le3$, maka $v+u-6<0$. Jadi $q$ turun tegas pada $(-\infty,3]$.
+
+Jika $3\le u<v$, maka $v+u-6>0$. Jadi $q$ naik tegas pada $[3,\infty)$.
+
+Titik terendahnya adalah $(3,-5)$. Perhatikan bahwa grafik naik tegas pada bagian kanan walaupun hasilnya masih negatif di dekat titik tersebut.
+
+Apabila koefisien kuadrat negatif, setiap ketaksamaan hasil berbalik. Contoh $r(x)=-4(x+2)^2+7$ naik tegas pada $(-\infty,-2]$ dan turun tegas pada $[-2,\infty)$.
+
+##### 2.3 Kebalikan perkalian dan domain terpisah
+
+Fungsi $f(x)=1/x$ mempunyai domain $\mathbb R\setminus\{0\}$.
+
+Untuk $u<v$ yang keduanya bukan nol:
+
+```math
+\begin{aligned}
+f(v)-f(u)&=\frac1v-\frac1u\\
+ &=\frac{u-v}{uv}.
+\end{aligned}
+```
+
+Pembilang $u-v$ negatif.
+
+Jika $u,v$ keduanya positif, penyebut $uv$ positif. Maka selisih negatif dan fungsi turun tegas pada $(0,\infty)$.
+
+Jika keduanya negatif, penyebut juga positif. Fungsi turun tegas pada $(-\infty,0)$.
+
+Namun pada domain gabungan, pilih $u=-1$, $v=1$. Maka $u<v$ tetapi $f(u)=-1<f(v)=1$. Fungsi tidak turun tegas maupun tidak menaik secara global. Ia juga tidak naik secara global karena pada interval positif fungsi turun tegas.
+
+Kesimpulan terpenting bukan “grafik mempunyai dua cabang”, melainkan bahwa pasangan dua masukan dari cabang berbeda tetap termasuk dalam definisi monotonisitas pada domain gabungan.
+
+##### 2.4 Bukti global dan pasangan terpilih
+
+Untuk membuktikan naik tegas, pilih sembarang $u<v$ dan buktikan $f(u)<f(v)$.
+
+Untuk menyangkal naik tegas, cukup satu pasangan yang sah dengan $u<v$ tetapi $f(u)\ge f(v)$.
+
+Ini juga berlaku bagi definisi lainnya, dengan penyangkalan disesuaikan terhadap tanda ketaksamaannya.
+
+Sebagai contoh, jika seseorang mengklaim bahwa $h(x)=x^3-x$ naik tegas pada seluruh real, ambil $u=0$ dan $v=1/2$:
+
+```math
+h(0)=0,\qquad h(1/2)=-3/8.
+```
+
+Karena hasil justru berkurang, klaim tersebut salah. Kita belum menemukan semua interval perubahan $h$; menyangkal satu klaim global tidak berarti seluruh perilaku fungsi sudah diklasifikasikan.
+
+#### 3. Simetri, tanda, dan bentuk grafik akar
+
+**Kredit sumber:** R4, Bab 4 hlm. 60–61 dan soal 11–13 hlm. 71; R7 VI §1 hlm. 273–289, khususnya hubungan grafik fungsi dan invers. Pembuktian dan contoh di bawah ditulis secara mandiri.
+
+##### 3.1 Fungsi genap dan ganjil sebagai simetri
+
+Fungsi genap memenuhi $f(-x)=f(x)$, sedangkan fungsi ganjil memenuhi $f(-x)=-f(x)$. Kedua definisi memerlukan domain simetris terhadap nol: jika $x$ berada dalam domain, maka $-x$ juga harus berada di dalamnya.
+
+Pada fungsi genap, titik $(x,f(x))$ mempunyai pasangan $(-x,f(x))$. Grafik simetris terhadap sumbu vertikal.
+
+Pada fungsi ganjil, pasangan titiknya adalah $(-x,-f(x))$. Grafik simetris terhadap titik asal, setara dengan rotasi setengah putaran.
+
+Simetri ini memungkinkan kita melakukan pembuktian atau sketsa pada satu sisi, kemudian memantulkannya untuk memperoleh sisi lain. Namun simetri saja tidak menjamin arah perubahan. Fungsi $f(x)=x^2$ genap dan $g(x)=\lvert x\rvert$ genap, sementara keduanya tidak monoton pada seluruh real. Fungsi $x^3-x$ ganjil tetapi telah terbukti tidak naik tegas pada seluruh real.
+
+##### 3.2 Grafik nonnegatif
+
+Fungsi disebut **nonnegatif** jika $f(x)\ge0$ bagi setiap masukan yang sah. Secara geometris, seluruh grafiknya terletak pada atau di atas sumbu mendatar.
+
+Definisi tidak mengatakan bahwa setiap titik pada sumbu mendatar ikut dalam grafik. Misalnya $f(x)=x^2+1$ tidak mempunyai titik yang berada pada sumbu mendatar. Ia tetap nonnegatif.
+
+Istilah *nonnegatif* terdiri dari awalan negasi *non-* dan kata negatif. Ia berbeda dari positif tegas, yang menuntut $f(x)>0$ di setiap titik.
+
+##### 3.3 Membandingkan fungsi pangkat
+
+Untuk bilangan bulat positif $m$, fungsi $P_m(x)=x^m$ disebut fungsi pangkat (*power function*). Dalam bab ini kita hanya memakai eksponen bulat positif.
+
+Jika $m$ genap, $(-x)^m=x^m$ dan nilai tidak negatif. Jika $m$ ganjil, $(-x)^m=-x^m$ dan tanda hasil sama dengan tanda masukan yang bukan nol.
+
+Mari buktikan klaim monotonisitas. Untuk $0\le u<v$, identitas selisih pangkat memberi:
+
+```math
+v^m-u^m=(v-u)\sum_{j=0}^{m-1}v^{m-1-j}u^j.
+```
+
+Untuk $m=1$, jumlah di kanan berarti satu. Untuk $m>1$, semua suku jumlah tidak negatif, dan suku $v^{m-1}$ positif karena $v>0$. Maka $v^m-u^m>0$.
+
+Jadi setiap $P_m$ naik tegas pada $[0,\infty)$.
+
+Pada masukan negatif, tuliskan $x=-t$ dengan $t>0$ dan gunakan paritas pangkat. Ketika $x$ meningkat ke nol, $t$ berkurang.
+
+- Untuk $m$ genap, $P_m(-t)=t^m$ berkurang ketika $x$ meningkat, sehingga cabang negatif turun tegas.
+- Untuk $m$ ganjil, $P_m(-t)=-t^m$ bertambah ketika $x$ meningkat, sehingga cabang negatif naik tegas.
+
+Jika $m$ ganjil dan $u<0<v$, hasil pertama negatif dan kedua positif. Ini melengkapi pembuktian naik tegas pada seluruh real, bukan hanya dua cabang.
+
+##### 3.4 Berbagai pangkat pada satu bidang
+
+Tabel berikut memberi beberapa titik yang berguna untuk sketsa.
+
+| Masukan $x$ | $P_1(x)$ | $P_2(x)$ | $P_3(x)$ | $P_4(x)$ |
+| --- | --- | --- | --- | --- |
+| $-2$ | $-2$ | $4$ | $-8$ | $16$ |
+| $-1$ | $-1$ | $1$ | $-1$ | $1$ |
+| $-1/2$ | $-1/2$ | $1/4$ | $-1/8$ | $1/16$ |
+| $0$ | $0$ | $0$ | $0$ | $0$ |
+| $1/2$ | $1/2$ | $1/4$ | $1/8$ | $1/16$ |
+| $1$ | $1$ | $1$ | $1$ | $1$ |
+| $2$ | $2$ | $4$ | $8$ | $16$ |
+
+Untuk $0<x<1$, mengalikan bilangan positif dengan $x$ memperkecilnya. Jadi:
+
+```math
+x^4<x^3<x^2<x.
+```
+
+Untuk $x>1$, mengalikan bilangan positif dengan $x$ memperbesarnya. Urutannya berbalik:
+
+```math
+x<x^2<x^3<x^4.
+```
+
+Dengan demikian pangkat yang lebih tinggi lebih dekat ke sumbu mendatar pada $0<x<1$, tetapi lebih tinggi untuk $x>1$. Di sisi negatif, gunakan paritas masing-masing.
+
+Kita mengetahui urutan ini dari perkalian, bukan dari bentuk kurva yang dihafalkan.
+
+##### 3.5 Akar genap dan akar ganjil
+
+Akar tingkat $m$ ditulis $\sqrt[m]{x}$. Pada Bab 1 kita telah mempelajari fungsi invers. Sekarang terapkan hubungan invers itu pada bentuk grafik pangkat.
+
+- Jika $m$ ganjil, $t^m=x$ mempunyai tepat satu solusi real untuk setiap $x$ real. Fungsi akar mengambil seluruh real sebagai domain dan himpunan hasil.
+- Jika $m$ genap, $t^m=x$ tidak mempunyai solusi real untuk $x<0$. Untuk $x>0$ terdapat dua solusi berlawanan tanda. Simbol akar utama $\sqrt[m]{x}$ memilih solusi positif, dan pada $x=0$ hasilnya nol. Domain dan himpunan hasilnya $[0,\infty)$.
+
+Keberadaan akar ini adalah sifat bilangan real yang telah dipelajari di Basic Math; bukti keunikan pada cabang yang dipilih mengikuti monotonisitas tegas.
+
+Sebagai contoh, $t^4=81$ memiliki dua solusi, $3$ dan $-3$. Tetapi $\sqrt[4]{81}=3$ saja. Simbol akar bukan instruksi untuk menuliskan semua solusi persamaan.
+
+Karena fungsi pangkat pada cabang terkait naik tegas, fungsi inversnya juga naik tegas. Jika $u<v$ pada domain akar tetapi $\sqrt[m]{u}\ge\sqrt[m]{v}$, pangkatkan kedua akar pada cabang naik. Hasilnya $u\ge v$, bertentangan dengan asumsi.
+
+##### 3.6 Sketsa akar melalui pertukaran koordinat
+
+Untuk fungsi invers, titik $(a,b)$ dipertukarkan menjadi $(b,a)$. Secara geometris, ini pencerminan terhadap garis $y=x$. Kita tidak perlu menemukan semua titik akar dengan kalkulator; kita dapat menggunakan titik pangkat yang telah diketahui.
+
+| Fungsi | Titik contoh yang tepat |
+| --- | --- |
+| $x$ | $(-2,-2),(0,0),(2,2)$ |
+| $\sqrt x$ | $(0,0),(1,1),(9,3),(16,4)$ |
+| $\sqrt[3]x$ | $(-27,-3),(-1,-1),(0,0),(8,2)$ |
+| $\sqrt[4]x$ | $(0,0),(1,1),(16,2),(81,3)$ |
+
+Sketsa sendiri keempatnya dengan sumbu yang berskala sama. Mulai dengan menandai domain, kemudian titik yang diketahui, dan gunakan urutan berikut untuk memeriksa bentuk di sisi positif.
+
+Untuk $0<x<1$, pangkat lebih tinggi memberi nilai lebih kecil pada masukan yang sama. Jadi, agar hasil pangkat yang lebih tinggi kembali mencapai $x$, kita harus memilih masukan yang lebih besar:
+
+```math
+x<\sqrt{x}<\sqrt[3]{x}<\sqrt[4]{x}.
+```
+
+Untuk $x>1$, berlaku kebalikannya:
+
+```math
+x>\sqrt{x}>\sqrt[3]{x}>\sqrt[4]{x}.
+```
+
+Semua fungsi tersebut melewati titik $(1,1)$. Hanya akar ganjil yang memiliki cabang negatif dalam real. Agar sketsa kuadrat dan akar utama benar, jangan mencerminkan seluruh parabola $y=x^2$ terhadap $y=x$ lalu menganggap kedua cabangnya satu fungsi akar. Cabang negatif kuadrat harus dikeluarkan terlebih dahulu.
+
+#### 4. Periodisitas: pola yang benar-benar berulang
+
+**Kredit sumber:** R4, Bab 4, soal 11(iv) hlm. 71; contoh grafik sinus pada hlm. 63–65. Konsep minimum periode dan analisis domain di bawah memperdalam syarat grafik berulang.
+
+##### 4.1 Definisi periode
+
+Kata *periode* berasal dari Yunani *periodos*, yang menyampaikan gagasan perjalanan melingkar atau siklus. Dalam grafik fungsi, perjalanan itu berarti translasi mendatar yang membawa grafik kembali pada dirinya sendiri.
+
+Untuk fungsi $f:D\to\mathbb R$, bilangan $T>0$ disebut **periode positif** jika:
+
+1. $D+T=D$, yakni setiap masukan dalam domain dapat digeser sejauh $T$ ke kanan maupun ke kiri tanpa keluar dari domain.
+2. $f(x+T)=f(x)$ untuk setiap $x\in D$.
+
+Syarat pertama penting pada domain yang bukan seluruh real. Misalnya, kesamaan pada semua pasangan yang kebetulan masih sah di interval terbatas dapat benar tanpa mewakili pola berulang sungguhan.
+
+Sebagian konvensi mengizinkan periode negatif. Dalam bab ini kita menamai periode dengan bilangan positif; jika $T$ adalah periode, translasi $-T$ juga mempertahankan grafik karena domain dan nilai tetap setelah pergeseran balik.
+
+Bilangan nol tidak disebut periode positif, karena setiap fungsi memenuhi $f(x+0)=f(x)$.
+
+##### 4.2 Membaca dan membuktikan pengulangan
+
+Misalkan sebuah fungsi bernilai $1$ pada bagian pertama dari setiap ruas panjang tiga, lalu bernilai $4$ pada dua satuan panjang sisanya. Tuliskan dengan bilangan bulat $n$:
+
+```math
+f(x)=
+\begin{cases}
+1,&3n\le x<3n+1,\\
+4,&3n+1\le x<3n+3.
+\end{cases}
+```
+
+Setiap bilangan real berada di tepat satu interval $[3n,3n+3)$, sehingga rumus mendefinisikan satu nilai.
+
+Jika $x$ berada pada bagian pertama suatu ruas, $x+3$ berada pada bagian pertama ruas berikutnya; demikian pula bagian kedua. Maka $f(x+3)=f(x)$ untuk semua $x$. Domain seluruh real, sehingga $3$ adalah periode.
+
+Jika $T$ periode, maka untuk setiap bilangan asli positif $k$, $kT$ juga periode. Buktinya dengan menerapkan hubungan pengulangan $k$ kali. Dua translasi yang masing-masing mempertahankan grafik juga mempertahankan grafik ketika digabungkan; jika $S>T$ keduanya periode, selisih $S-T$ adalah periode.
+
+Ini tidak berarti setiap pecahan dari suatu periode juga periode. Kita harus menguji pergeseran yang lebih pendek.
+
+##### 4.3 Periode positif terkecil
+
+**Periode dasar** adalah periode positif terkecil, jika ada. Satu bukti yang efektif adalah menemukan satu periode dan kemudian menyingkirkan semua pergeseran positif yang lebih kecil.
+
+Untuk fungsi contoh di bagian sebelumnya, himpunan masukan yang menghasilkan nilai satu ialah kumpulan interval $[3n,3n+1)$. Tepat di titik $x=3n$, nilai berubah dari empat di sebelah kiri menjadi satu di titik itu.
+
+Jika $T$ periode, titik perubahan dari empat ke satu harus dipetakan ke titik perubahan dengan jenis yang sama. Buktinya, pada titik $0$ nilai satu dan pada semua $x$ dalam $(-1,0)$ nilai empat. Setelah translasi $T$, pola tersebut harus sama di $T$ dan tepat di sebelah kirinya. Hanya kelipatan tiga memiliki pola demikian.
+
+Jadi $T$ harus berupa kelipatan positif tiga. Periode dasarnya adalah tiga.
+
+##### 4.4 Periode ada tetapi tidak ada yang terkecil
+
+Fungsi konstan $f(x)=7$ pada seluruh real mempunyai semua $T>0$ sebagai periode. Untuk setiap kandidat $T$, bilangan $T/2$ lebih kecil dan juga periode. Maka tidak ada periode positif terkecil.
+
+Contoh yang tidak konstan adalah indikator rasional:
+
+```math
+I(x)=
+\begin{cases}
+1,& x\in\mathbb Q,\\
+0,& x\notin\mathbb Q.
+\end{cases}
+```
+
+Jika $T$ rasional, penjumlahan dengan $T$ mempertahankan apakah $x$ rasional atau irasional. Jika $x$ irasional dan $x+T$ rasional, pengurangan $T$ akan membuat $x$ rasional, kontradiksi.
+
+Jadi semua bilangan rasional positif adalah periode. Jika $T$ irasional, $I(0)=1$ sedangkan $I(T)=0$, sehingga $T$ bukan periode.
+
+Karena bagi setiap rasional positif $T$ terdapat rasional positif lebih kecil $T/2$, fungsi indikator ini periodik tetapi tidak mempunyai periode dasar. Grafik tidak harus mulus atau bahkan mudah digambar agar memenuhi definisi periodik.
+
+##### 4.5 Domain berlubang dan domain terbatas
+
+Pada domain $\mathbb Z$, pertimbangkan $g(n)=(-1)^n$. Supaya domain tetap sama setelah translasi, $T$ harus bilangan bulat. Translasi bilangan bulat genap mempertahankan nilai, sedangkan translasi ganjil membalik tanda. Jadi periode dasar adalah dua satuan masukan.
+
+Fungsi konstan pada domain $\mathbb Z$ memiliki periode dasar satu, berbeda dari fungsi konstan pada seluruh $\mathbb R$.
+
+Pada domain $[0,12]$, tidak ada $T>0$ yang memenuhi $[0,12]+T=[0,12]$: ujung kanan akan bergeser ke luar. Walaupun grafik pada interval itu tampak seperti dua potongan pola berulang, fungsi tersebut belum periodik pada domainnya menurut definisi bab ini. Kita dapat memperluas rumus secara periodik ke seluruh real, tetapi fungsi baru memiliki domain berbeda.
+
+##### 4.6 Periode dan fase tidak sama
+
+Jika $f$ mempunyai periode $T$ pada seluruh real, fungsi baru $g(x)=f(x-a)$ juga memenuhi:
+
+```math
+g(x+T)=f((x-a)+T)=f(x-a)=g(x).
+```
+
+Pergeseran mendatar sebesar $a$ mengubah posisi awal pola, bukan lamanya pola. Posisi dalam sebuah siklus sering disebut **fase**; asal katanya berkaitan dengan Yunani *phasis*, kemunculan. Kita akan mengembangkan makna sudut fase ketika mempelajari trigonometri.
+
+Jika $f$ memiliki periode dasar $T_0$, maka $g$ mempunyai periode dasar yang sama: setiap periode bagi $g$ juga merupakan periode bagi $f$, karena $x-a$ menyapu seluruh real.
+
+Jika $h(x)=f(bx)$ dengan $b\ne0$, semua periode positif berubah skala sebesar $1/\lvert b\rvert$. Untuk membuktikan, ambil sembarang periode $T$ dari $f$ dan pilih $S=T/\lvert b\rvert$. Maka $bS=T$ jika $b>0$, atau $bS=-T$ jika $b<0$. Kedua translasi mempertahankan nilai $f$, sehingga $h(x+S)=f(bx+bS)=f(bx)=h(x)$.
+
+Sebaliknya, jika $S>0$ periode $h$, kesamaan $f(bx+bS)=f(bx)$ berlaku untuk seluruh real. Karena $bx$ menyapu seluruh real, dan pergeseran balik juga menjaga nilai fungsi, $\lvert b\rvert S$ adalah periode $f$. Dengan hubungan dua arah ini, bila periode dasar $f$ ada, periode dasar $h$ tepat $T_0/\lvert b\rvert$.
+
+Contoh konkret: lampu berkedip mengikuti pola yang mengulang diri setiap enam detik. Menggeser waktu awal pengamatan dua detik tidak mengubah periode enam detik. Mempercepat pola tiga kali mengubah periode menjadi dua detik.
+
+Periode memiliki satuan yang sama dengan masukan. Jika masukan adalah waktu dalam detik, periode juga dalam detik. Tinggi grafik dapat memiliki satuan lain, misalnya volt atau meter. Tinggi bukan lamanya satu siklus.
+
+##### 4.7 Fungsi periodik dan monoton pada seluruh real
+
+Bisakah sebuah fungsi nonkonstan tidak menurun pada seluruh real sekaligus periodik?
+
+Andaikan $f$ tidak menurun dan mempunyai periode $T>0$. Pilih sembarang $x<y$. Ada bilangan asli $n$ dengan $x+nT>y$. Dari monotonisitas dan periodisitas:
+
+```math
+f(x)\le f(y)\le f(x+nT)=f(x).
+```
+
+Jadi $f(y)=f(x)$ untuk setiap pasangan. Fungsi harus konstan.
+
+Untuk fungsi tidak menaik, arah tanda ketaksamaan berbalik tetapi kesimpulan tetap sama. Maka fungsi periodik nonkonstan tidak mungkin monoton secara global pada seluruh real. Akan tetapi, fungsi tersebut dapat naik atau turun pada bagian dari setiap periode.
+
+##### 4.8 Mengapa beberapa grafik berbeda walau simetris dan berulang sama
+
+Fungsi sinus akan dipelajari menyeluruh pada bab trigonometri. Dari lingkaran satuan kita sudah mengenal beberapa nilainya: $\sin0=0$, $\sin(\pi/2)=1$, $\sin\pi=0$, dan $\sin(3\pi/2)=-1$.
+
+Dua contoh yang berguna untuk membandingkan bentuk adalah $\lvert\sin x\rvert$ dan $(\sin x)^2$.
+
+Keduanya nonnegatif, genap, dan mempunyai periode $\pi$, karena $\sin(x+\pi)=-\sin x$.
+
+Periode dasar keduanya memang $\pi$. Jika ada $T$ dengan $0<T<\pi$ yang merupakan periode, nilai pada $T$ harus sama dengan nilai di nol, yaitu nol. Tetapi sinus tidak nol pada interval $(0,\pi)$, sehingga mustahil.
+
+Namun kedua grafik bukan identik. Karena $0\le\lvert\sin x\rvert\le1$, berlaku:
+
+```math
+(\sin x)^2\le\lvert\sin x\rvert.
+```
+
+Kesamaan terjadi ketika besar sinus nol atau satu. Di titik lain, kuadrat lebih rendah.
+
+Bandingkan dengan $y=\lvert x\rvert$ dan $y=x^2$ di sekitar nol: keduanya nonnegatif dan genap, tetapi bentuknya berbeda. Fungsi nilai mutlak terdiri dari segmen garis dengan perubahan arah mendadak; kuadrat mempunyai bentuk melengkung. Demikian pula grafik nilai mutlak sinus membentuk ujung tajam di titik nol sinus, sementara grafik sinus kuadrat memiliki dasar yang tampak lebih datar. Klaim visual ini memotivasi definisi kehalusan yang akan dipelajari melalui kalkulus; kita tidak menganggap gambar sebagai bukti keberadaan atau ketiadaan turunan.
+
+#### 5. Mengenali batas kesimpulan dari suatu gambar
+
+**Kredit sumber:** R4, Bab 4 hlm. 60–65 dan soal 13 hlm. 71; R7 VI §1 hlm. 273–289. Kedua sumber membedakan representasi grafik dari definisi yang membutuhkan ketelitian tambahan.
+
+Grafik parabola yang digambar oleh komputer biasanya terlihat sebagai garis tak terputus. Namun garis itu mempunyai ketebalan piksel. Sebuah lubang tunggal dapat saja tidak terlihat di antara piksel tersebut.
+
+Pertimbangkan fungsi $f(x)=x^2$ dan:
+
+```math
+g(x)=
+\begin{cases}
+x^2,& x\ne2,\\
+10,& x=2.
+\end{cases}
+```
+
+Pada banyak titik, grafik keduanya identik. Jika sketsa tidak memuat titik tepat $2$, perubahan tersebut bisa terlewat.
+
+Walau demikian kita dapat membuktikan $g$ tidak naik tegas pada $[0,\infty)$. Pilih $u=2$ dan $v=3$: $g(2)=10>9=g(3)$. Jadi sifat monoton tidak diwarisi hanya karena dua grafik tampak sama pada hampir semua titik yang sempat digambar.
+
+##### 5.1 Mengukur kemiringan garis penghubung
+
+Untuk dua masukan berbeda, kemiringan garis penghubung antara dua titik grafik adalah:
+
+```math
+\frac{f(v)-f(u)}{v-u}.
+```
+
+Garis penghubung ini disebut **sekan** (*secant*), dari Latin *secare*, memotong. Jika masukan $u<v$, penyebut positif sehingga tanda kemiringan sama dengan tanda perubahan nilai.
+
+Sebagai contoh, pilih $u=0$, $v=h>0$. Untuk nilai mutlak, kemiringannya satu. Untuk kuadrat, kemiringannya $h$.
+
+Dari sisi kiri, pilih $u=-h$, $v=0$. Kemiringan nilai mutlak adalah $-1$, sedangkan kemiringan kuadrat adalah $-h$.
+
+| $h$ | Sekan nilai mutlak kiri | Sekan nilai mutlak kanan | Sekan kuadrat kiri | Sekan kuadrat kanan |
+| --- | --- | --- | --- | --- |
+| $1/2$ | $-1$ | $1$ | $-1/2$ | $1/2$ |
+| $1/10$ | $-1$ | $1$ | $-1/10$ | $1/10$ |
+| $1/100$ | $-1$ | $1$ | $-1/100$ | $1/100$ |
+
+Pada nilai mutlak, kemiringan kedua sisi tetap berlainan. Pada kuadrat, kedua kemiringan mendekati nol ketika $h$ diperkecil.
+
+Ini adalah hasil aritmetika dan perbandingan yang dapat kita lihat sekarang. Definisi formal tentang apa arti “mendekati”, garis singgung, dan turunan akan dikembangkan pada bagian limit dan Calculus I. Jangan menyimpulkan seluruh sifat kehalusan fungsi dari tiga sampel sekan semata.
+
+#### 6. Latihan bertahap
+
+Semua domain adalah seluruh real kecuali dinyatakan atau dipaksa oleh rumus. Nyatakan jika kesimpulan tentang perubahan hanya berlaku pada interval tertentu.
+
+##### A — arah perubahan dan tanda
+
+1. Buktikan $f(x)=5x-9$ naik tegas.
+2. Buktikan $f(x)=4-3x$ turun tegas.
+3. Apakah fungsi konstan $f(x)=-6$ tidak menurun? Apakah juga turun tegas?
+4. Berikan contoh fungsi naik tegas yang mempunyai hasil negatif pada beberapa masukan.
+5. Tentukan arah perubahan $f(x)=x^2$ pada $[-8,-2]$ dan $[1,5]$.
+6. Buktikan arah perubahan $f(x)=3(x+4)^2+2$ di kiri dan kanan absis titik terendah.
+7. Buktikan arah perubahan $g(x)=5-(x-2)^2$ di kedua sisi absis dua.
+8. Temukan pasangan yang membantah klaim bahwa $f(x)=1/x$ turun tegas pada seluruh domain.
+9. Fungsi $f(x)=\max\{0,x-2\}$ tidak menurun atau naik tegas? Buktikan.
+10. Berikan satu pasangan yang menyangkal $f(x)=x^3-4x$ naik tegas pada seluruh real.
+
+##### B — simetri, pangkat, dan akar
+
+11. Tentukan paritas $f(x)=x^6+2x^2$ dan apakah grafiknya nonnegatif.
+12. Tentukan paritas $f(x)=x^5-3x$. Apakah ganjil menjamin naik tegas?
+13. Tentukan orientasi kurva $x^6$ pada dua setengah garis, dengan alasan.
+14. Buktikan $x^5$ naik tegas pada seluruh real.
+15. Urutkan dari terkecil: $(2/3)^2$, $(2/3)^4$, $2/3$, $(2/3)^3$.
+16. Hitung $\sqrt[4]{256}$, $\sqrt[3]{-64}$, dan seluruh solusi real $t^4=256$.
+17. Sebutkan tiga titik eksak pada grafik $y=\sqrt[3]{x}$ yang asalnya dari grafik pangkat tiga.
+18. Urutkan $4,\sqrt4,\sqrt[3]4,\sqrt[4]4$ dari terkecil.
+19. Tentukan apakah $\sqrt x$ dan $\sqrt[3]x$ genap, ganjil, atau bukan keduanya. Jelaskan menggunakan domain.
+
+##### C — periodisitas
+
+20. Buktikan bahwa jika $T$ periode, maka $5T$ juga periode.
+21. Fungsi $f(x)=9$ pada $\mathbb R$ periodik? Apakah memiliki periode dasar?
+22. Fungsi $f(x)=9$ pada domain $\mathbb Z$ periodik? Berapa periode dasarnya?
+23. Apakah bilangan $2/7$ dan $\sqrt2$ merupakan periode bagi indikator rasional? Buktikan masing-masing.
+24. Pada domain $\mathbb Z$, fungsi bernilai dua jika masukan kelipatan empat, dan satu selainnya. Tentukan periode dasar.
+25. Jika fungsi real mempunyai periode dasar delapan, tentukan periode dasar $g(x)=f(x-5)$ dan $h(x)=f(-2x)$.
+26. Fungsi pada interval $[0,10]$ bernilai konstan. Apakah periodik menurut definisi bab ini?
+27. Buktikan bahwa fungsi naik tegas pada seluruh real tidak mempunyai periode positif.
+28. Buktikan bahwa fungsi tidak menaik dan periodik pada seluruh real adalah konstan.
+
+##### D — interpretasi grafik
+
+29. Bandingkan nilai $\lvert x\rvert$ dan $x^2$ untuk $0<\lvert x\rvert<1$ serta $\lvert x\rvert>1$.
+30. Bandingkan nilai $\lvert\sin x\rvert$ dan $(\sin x)^2$ pada $x=\pi/6$. Apakah kedua grafik identik?
+31. Untuk $h=1/20$, hitung kemiringan sekan dari $0$ ke $h$ dan dari $-h$ ke $0$ bagi $f(x)=x^2$ dan $g(x)=\lvert x\rvert$.
+32. Fungsi $q(x)=x$ di semua titik kecuali $q(4)=100$. Apakah satu sketsa yang menggambar hanya masukan $0,1,2,3,5,6$ membuktikan naik tegas? Tunjukkan pasangan penyangkal.
+
+#### 7. Pembahasan latihan
+
+##### A
+
+1. Untuk $u<v$, $f(v)-f(u)=5(v-u)>0$. Maka naik tegas.
+2. Selisih $-3(v-u)<0$, sehingga turun tegas.
+3. Tidak menurun, karena setiap pasangan mempunyai hasil sama. Tidak turun tegas, karena ada pasangan masukan berbeda dengan hasil sama.
+4. Contohnya $f(x)=x-7$. Selisih hasil $v-u>0$, tetapi $f(0)=-7$.
+5. Selisih kuadrat adalah $(v-u)(v+u)$. Pada interval pertama faktor kedua negatif, sehingga turun tegas. Pada interval kedua faktor kedua positif, sehingga naik tegas.
+6. Selisihnya $3(v-u)(v+u+8)$. Untuk $u<v\le-4$, faktor kedua negatif; untuk $-4\le u<v$, positif. Jadi turun tegas di kiri dan naik tegas di kanan. Titik terendah $(-4,2)$.
+7. $g(v)-g(u)=-(v-u)(v+u-4)$. Jika $u<v\le2$, tanda keseluruhan positif. Jika $2\le u<v$, negatif. Jadi naik tegas di kiri dan turun tegas di kanan.
+8. Pilih $u=-2,v=2$. Hasilnya $-1/2<1/2$, walaupun $u<v$. Turun tegas seharusnya menuntut urutan sebaliknya.
+9. Jika kedua masukan $\le2$, hasil keduanya nol. Jika kedua masukan $>2$, fungsi linear naik. Jika $u\le2<v$, hasil di $u$ nol dan di $v$ positif. Maka tidak menurun. Karena $f(0)=f(1)=0$, bukan naik tegas.
+10. Ambil $u=0,v=1$. Hasil $0$ dan $-3$ bertentangan dengan klaim naik tegas.
+
+##### B
+
+11. Kedua pangkat genap, maka $f(-x)=f(x)$. Keduanya tidak negatif, sehingga jumlah juga tidak negatif.
+12. Pangkat lima dan satu sama-sama ganjil, maka $f(-x)=-f(x)$. Tetapi $f(0)=0>f(1)=-2$. Jadi ganjil tidak menjamin naik tegas.
+13. Pada $[0,\infty)$, selisih pangkat $v^6-u^6$ positif jika $u<v$. Pada $(-\infty,0]$, paritas genap membuat hasil berkurang ketika besar mutlak masukan berkurang. Jadi naik tegas di kanan dan turun tegas di kiri.
+14. Pada masukan nonnegatif, gunakan faktorisasi selisih pangkat dengan semua suku tidak negatif dan satu positif. Pada masukan nonpositif, gunakan tanda ganjil untuk membalik hubungan besar mutlak. Untuk masukan yang berada di sisi berlainan nol, tanda hasil mengikuti tanda masukan. Ini meliputi setiap pasangan.
+15. Untuk bilangan positif kurang dari satu, pangkat yang lebih tinggi lebih kecil. Urutan: $(2/3)^4<(2/3)^3<(2/3)^2<2/3$.
+16. Akar utama keempat adalah empat. Akar kubik negatif adalah $-4$. Persamaan pangkat empat memiliki dua solusi real, $-4$ dan $4$.
+17. Misalnya $(-8,-2),(0,0),(27,3)$. Tukar koordinatnya untuk memeriksa bahwa $(-2,-8),(0,0),(3,27)$ terletak pada grafik pangkat tiga.
+18. Karena $4>1$, berlaku $\sqrt[4]4<\sqrt[3]4<\sqrt4<4$.
+19. Domain $\sqrt x$ tidak simetris terhadap nol, jadi fungsi itu bukan genap dan bukan ganjil menurut definisi. Akar kubik berdomain seluruh real dan memenuhi $\sqrt[3]{-x}=-\sqrt[3]x$, sehingga ganjil.
+
+##### C
+
+20. Terapkan $f(x+T)=f(x)$ lima kali; setiap masukan baru sah oleh invariansi domain. Diperoleh $f(x+5T)=f(x)$, dan domain tetap sama.
+21. Ya, semua $T>0$ periode. Karena $T/2$ selalu lebih kecil dan juga periode, tidak ada periode dasar.
+22. Domain bulat harus kembali pada dirinya sendiri setelah translasi, sehingga pergeseran positif yang mungkin adalah bilangan bulat positif. Semua pergeseran itu mempertahankan nilai. Periode dasar satu.
+23. Pergeseran $2/7$ mempertahankan status rasional atau irasional karena rasional tertutup terhadap penjumlahan dan pengurangan. Pergeseran $\sqrt2$ tidak: nilai di nol satu, nilai di $\sqrt2$ nol.
+24. Translasi empat mempertahankan kelas kelipatan empat dan domain bulat. Periode positif yang lebih kecil hanya satu, dua, tiga; semuanya mengubah nilai di nol dari dua menjadi satu. Periode dasar empat.
+25. Pergeseran fase tidak mengubah periode dasar, jadi delapan. Skala masukan $-2$ memampatkan periode dengan faktor dua, jadi empat.
+26. Tidak. Untuk setiap $T>0$, titik $10$ bergeser keluar domain. Syarat domain gagal.
+27. Jika $T>0$, selalu $x<x+T$. Naik tegas memberi $f(x)<f(x+T)$, bertentangan dengan kesamaan periodik.
+28. Pilih $x<y$ lalu bilangan asli $n$ sehingga $y<x+nT$. Tidak menaik memberi $f(x)\ge f(y)\ge f(x+nT)=f(x)$. Maka dua hasil sama, sehingga fungsi konstan.
+
+##### D
+
+29. Jika $0<|x|<1$, mengalikan $|x|$ dengan dirinya memperkecil hasil, sehingga $x^2<|x|$. Jika $|x|>1$, perkalian memperbesar hasil, sehingga $x^2>|x|$.
+30. $\sin(\pi/6)=1/2$. Nilai mutlak sinus $1/2$, sementara kuadratnya $1/4$. Kedua grafik berbeda.
+31. Untuk kuadrat, kemiringan kanan $h=1/20$ dan kiri $-h=-1/20$. Untuk nilai mutlak, kanan satu dan kiri negatif satu, terlepas dari ukuran langkah.
+32. Tidak. Sketsa tidak menyertakan titik yang diubah. Pasangan $4<5$ memberi $q(4)=100>5=q(5)$, sehingga fungsi tidak naik tegas.
+
+#### 8. Evaluasi mandiri PC 2.1 D
+
+Gunakan definisi dan bukti aljabar. Jangan menganggap bentuk grafik yang biasa terlihat sebagai fakta yang telah terbukti.
+
+1. Buktikan $p(x)=-2(x+1)^2+8$ naik tegas pada $(-\infty,-1]$ dan turun tegas pada $[-1,\infty)$.
+2. Buktikan $f(x)=2/x$ turun tegas pada masing-masing cabang, lalu tunjukkan bahwa ia bukan monoton pada domain gabungan.
+3. Klasifikasikan paritas, tanda, dan interval perubahan $f(x)=x^8$.
+4. Tentukan domain, himpunan hasil dan arah perubahan akar kelima. Jelaskan mengapa bukan dua cabang invers.
+5. Fungsi $f:D\to\mathbb R$ diberikan oleh $f(x)=x$ untuk $x\le0$ dan $f(x)=0$ untuk $x>0$, dengan $D=\mathbb R$. Apakah tidak menurun atau naik tegas?
+6. Pada domain $\mathbb Z$, fungsi $P(n)$ bernilai satu untuk $n$ kelipatan lima dan nol untuk masukan lainnya. Tentukan seluruh periode positif dan periode dasar.
+7. Jika $F$ berperiode dasar 12 menit, tentukan periode dasar $F(3x-2)$ ketika satuan $x$ tetap menit. Jelaskan efek faktor dan pergeseran.
+8. Fungsi $G$ periodik pada seluruh real dan tidak menurun. Jelaskan mengapa hasilnya sama pada sembarang $a<b$ tanpa memilih $b-a$ yang merupakan kelipatan periode.
+9. Buktikan bahwa $\lvert\sin x\rvert$ dan $(\sin x)^2$ mempunyai periode dasar yang sama, tetapi berbeda pada $x=\pi/4$.
+10. Dua fungsi mempunyai hasil yang sama pada seribu titik yang digambar. Apakah ini membuktikan keduanya mempunyai arah perubahan global yang sama? Berikan contoh yang menyanggah.
+
+#### 9. Kunci evaluasi dan gerbang penguasaan
+
+1. $p(v)-p(u)=-2(v-u)(v+u+2)$. Untuk $u<v\le-1$, faktor kedua negatif, sehingga hasil positif. Untuk $-1\le u<v$, faktor kedua positif, sehingga hasil negatif.
+2. Selisih $2(u-v)/(uv)$ negatif pada pasangan dengan tanda sama. Pada pasangan $-1<1$, hasil $-2<2$, sehingga gagal tidak menaik pada domain gabungan. Di cabang positif ia turun tegas, sehingga juga gagal tidak menurun secara global.
+3. Pangkat delapan genap, maka refleksi pada sumbu vertikal mempertahankan grafik. Hasil tidak negatif dan nol hanya di nol. Dari faktorisasi selisih pangkat, naik tegas pada $[0,\infty)$, dan dari simetri turun tegas pada $(-\infty,0]$. Bukan monoton secara global.
+4. Domain dan himpunan hasil keduanya seluruh real. Pangkat lima naik tegas di seluruh real; tiap hasil mempunyai tepat satu akar real. Maka inversnya juga naik tegas, tanpa pembatasan menjadi dua cabang.
+5. Jika $u<v\le0$, hasil meningkat; jika $0<u<v$, keduanya nol; jika $u\le0<v$, hasil pertama tidak melebihi nol dan hasil kedua nol. Jadi tidak menurun. Bukan naik tegas karena $f(1)=f(2)=0$.
+6. Domain bulat memaksa periode berupa bilangan bulat. Karena $P(0)=1$, periode harus memindahkan nol ke kelipatan lima. Semua kelipatan lima positif juga cukup, sebab penambahan kelipatan lima menjaga kelas kelipatan lima. Periode dasar lima.
+7. Skala masukan faktor tiga mengubah periode dasar menjadi $12/3=4$ menit. Pergeseran dalam masukan tidak mengubah periode dasar; ia hanya memindahkan posisi pola.
+8. Pilih bilangan asli $n$ begitu besar sehingga $a+nT>b$. Tidak menurun memberi $G(a)\le G(b)\le G(a+nT)=G(a)$. Jadi sama tanpa harus mengasumsikan jarak kelipatan periode.
+9. Identitas $\sin(x+\pi)=-\sin x$ memberi periode $\pi$ pada kedua fungsi. Periode yang lebih kecil harus membawa nilai nol di nol ke nilai nol di $(0,\pi)$, padahal sinus tidak nol di sana. Pada $\pi/4$, hasilnya $\sqrt2/2$ dan $1/2$, berbeda.
+10. Tidak. Misalnya pilih fungsi identitas dan fungsi yang identik dengannya kecuali pada titik $c$ yang tidak termasuk dalam sampel, ketika nilainya dinaikkan menjadi $c+10$. Keduanya sama pada seribu titik sampel, tetapi fungsi kedua gagal naik tegas pada pasangan $c<c+1$.
+
+Kriteria penguasaan:
+
+- Dapat menyatakan empat definisi monoton dan menjelaskan kuantornya.
+- Dapat membuktikan arah perubahan melalui tanda selisih, dengan domain yang benar.
+- Dapat membaca simetri, tanda, pangkat, dan akar tanpa merekonstruksi invers yang belum mempunyai cabang tepat.
+- Dapat membedakan periode, periode dasar, fase, dan satuan; serta memberi contoh periodik tanpa periode dasar.
+- Dapat memisahkan pengamatan gambar dari bukti dan menjelaskan alasan limit diperlukan untuk menilai bentuk lokal.
+
+#### 10. Atribusi dan batas cakupan
+
+- **R4:** Michael Spivak, *Calculus*, edisi keempat, Publish or Perish, 2008. Bab 4 hlm. cetak 60–74 (PDF 79–93) diperiksa. Bab ini berfokus pada hlm. 60–65 dan soal 11–13 pada hlm. 71 (paritas, tanda, periodisitas, akar, pangkat dan perbandingan bentuk lokal). Materi grafik lainnya pada bab sumber ditempatkan di bagian PC 2 yang terkait, bukan dinyatakan selesai oleh satu bab ini.
+- **R7:** Richard Courant dan Herbert Robbins, direvisi Ian Stewart, *What Is Mathematics?*, edisi kedua, Oxford University Press, 1996. Bab VI §1 hlm. cetak 273–289 (PDF 298–314) telah dibaca melalui OCR dan pemeriksaan visual pada audit Precalculus. Digunakan untuk hubungan fungsi, arah perubahan, invers dan pembacaan grafik. Kontinuitas formal tetap ditempatkan pada bab limit.
+- **R1:** Serge Lang, *Basic Mathematics*, 1971. Dasar aljabar untuk faktorisasi selisih pangkat, urutan bilangan, akar, fungsi dan simetri telah dicakup pada Basic Math. Tidak ada locator R1 baru yang diklaim pada bab ini.
+- Kredit leksikal berkaitan dengan register H4/H6/H8/H10/H11. Penjelasan, pembuktian, contoh, tabel titik dan soal disusun orisinal. Tidak ada klaim bahwa definisi historis semua istilah berasal dari satu buku.
+
+Pembuktian formal tentang kontinuitas, titik tajam dan garis singgung akan dilakukan pada bagian limit dan turunan. Identitas serta sifat dasar sinus yang digunakan sebagai ilustrasi akan diturunkan secara lebih lengkap dalam bab trigonometri; bab ini bukan pengganti pendalaman tersebut.
+
+### Bab PC 2.1 E — Evaluasi integratif grafik dan variasi fungsi
+
+Evaluasi ini dikerjakan setelah menyelesaikan PC 2.1 A–D. Tujuannya adalah menghubungkan representasi himpunan, grafik, transformasi, simetri, fungsi per bagian, periodisitas dan perilaku dekat titik yang sulit.
+
+#### 1. Cara menilai pekerjaan
+
+Setiap soal utama bernilai paling banyak empat poin. Berikan satu poin untuk mengenali definisi dan objek yang tepat; satu untuk menyatakan syarat domain, titik ujung atau hipotesis; satu untuk proses penalaran; satu untuk simpulan yang benar.
+
+Ada 24 soal utama (96 poin) serta empat tantangan tambahan. Target dasar 77 poin, dengan perbaikan semua kesalahan definisi penting. Tantangan tambahan tidak menentukan kelulusan dasar.
+
+Jika soal meminta grafik, tayangkan informasi yang diperlukan: domain horizontal, titik atau ruas yang termasuk, titik atau ruas yang dikecualikan, simetri dan perilaku yang dapat disimpulkan. Gambar tangan cukup; gambar harus didukung penalaran.
+
+#### 2. Soal 1–6 — Selang, daerah dan transformasi
+
+1. Tentukan himpunan solusi $|x^2-17|\le8$. Tuliskan sebagai gabungan selang, sebutkan titik ujungnya.
+2. Untuk parameter real $c$, tentukan solusi $2/(x^2+8)<c$. Periksa semua kasus, termasuk nilai batas.
+3. Gambarkan daerah $x^2<y<3x^2-8$. Tentukan semua masukan $x$ yang mempunyai setidaknya satu pasangan $y$.
+4. Tentukan lokus $\lvert x-5\rvert=\lvert y+2\rvert$. Apakah lokus tersebut grafik fungsi $y=f(x)$ pada seluruh proyeksi horizontalnya?
+5. Jika $f$ berdomain $[-6,2)$ dan bercitra $(-1,5]$, tentukan domain serta citra fungsi $g(x)=2-f(-2(x-3))$.
+6. Untuk $f(x)=\sqrt{x}$ yang dibatasi pada $[0,16]$, tentukan domain serta citra $g(x)=3f((x+1)/2)-4$. Tentukan koordinat baru dari titik lama $(4,2)$.
+
+#### 3. Soal 7–12 — Simetri, dekomposisi dan operasi grafik
+
+7. Buktikan bahwa $f(x)=x^4-5x^2+9$ genap pada real. Apakah fungsi yang sama tetap memenuhi definisi genap bila domain dibatasi menjadi $[0,2]$? Jelaskan dengan menyebut syarat domain.
+8. Tentukan apakah $g(x)=x^3+x+2$ genap, ganjil atau bukan keduanya pada real.
+9. Pisahkan $g$ pada soal 8 menjadi bagian genap $E$ dan ganjil $O$. Buktikan dekomposisi tersebut unik.
+10. Jika $u$ dan $v$ fungsi ganjil pada real, buktikan bahwa $u+v$ ganjil, $uv$ genap dan $u\circ v$ ganjil. Sebutkan alasan domain tidak bermasalah dalam kasus ini.
+11. Jika $f(x)=x^2-x$ pada real, tentukan bentuk $f(|x|)$ dengan dua rumus untuk $x\ge0$ dan $x<0$. Apakah fungsi hasil genap?
+12. Untuk nilai bilangan $a=f(x)$ dan $b=g(x)$, buktikan bahwa maksimum dan minimum dapat dinyatakan dengan $(a+b\pm|a-b|)/2$. Gunakan identitas itu untuk menentukan kedua fungsi ketika $f(x)=x$, $g(x)=4-x$.
+
+#### 4. Soal 13–18 — Bagian positif, fungsi berbeda bagian dan perilaku sulit
+
+13. Untuk $h(x)=x-5$, tentukan bagian positif $h_+(x)=\max(h(x),0)$ dan bagian negatif taknegatif $h_-(x)=\max(-h(x),0)$. Nyatakan $h$ sebagai selisihnya dan jelaskan bagaimana membuat tak terhingga representasi lain dengan dua fungsi taknegatif.
+14. Diberikan aturan $q(x)=x+2$ jika $x\le2$, dan $q(x)=x^2$ jika $x\ge2$. Apakah aturan ini menentukan fungsi pada real? Jika iya, jelaskan kasus batas; jika tidak, berikan perbaikan. Bandingkan dengan aturan yang sama tetapi rumus pertama $x+3$.
+15. Hitung fungsi lantai dan bagian pecahan untuk masukan $-3.2$, $-1$, $0.4$ dan $2.9$. Sebutkan rentang bagian pecahan dan gambar intuisi batas pada bilangan bulat.
+16. Tentukan semua $x\in\mathbb R$ dengan $\lfloor 3x-1\rfloor=5$. Kemudian tentukan seluruh $x$ dengan $\lfloor1/x\rfloor=2$, termasuk domain.
+17. Definisikan $p(x)=|x-4|/(x-4)$ bila $x\ne4$, dan $p(4)=0$. Jelaskan bentuk grafik dan perilaku dari kiri dan kanan dekat 4. Apakah perubahan nilai hanya di 4 dapat membuat kedua sisi mendekati satu nilai sama?
+18. Definisikan $h(x)=x^2\sin(1/x)$ untuk $x\ne0$ serta $h(0)=0$. Buktikan $|h(x)|\le x^2$. Jelaskan mengapa osilasi sinus tidak membuat besar $h(x)$ tetap jauh dari nol bila $x$ sangat dekat nol.
+
+#### 5. Soal 19–24 — Representasi, periodisitas dan variasi
+
+19. Untuk menguji perbedaan konvensi pada bagian C, kali ini gunakan konvensi desimal alternatif yang tidak berakhir dengan rentetan 9. Untuk $x\in[0,1)$, definisikan $d(x)$ sebagai digit pertama setelah koma. Tentukan $d(0.0999)$, $d(0.1)$, $d(0.9999)$ dan deskripsikan himpunan $d^{-1}(\{4\})$.
+20. Definisikan $T(x)=1/q$ jika $x=p/q$ adalah rasional dalam bentuk paling sederhana dengan $q>0$, dan $T(x)=0$ untuk irasional. Hitung $T(6/8)$, $T(-8/12)$, $T(3)$ serta $T(\sqrt2)$. Jelaskan mengapa representasi rasional harus disederhanakan.
+21. Buktikan bahwa $f(x)=1/x$ turun tegas pada $(0,\infty)$. Apakah ia juga turun tegas pada domain $\mathbb R\setminus\{0\}$ secara keseluruhan? Beri penyangkal atau bukti.
+22. Buktikan bahwa $x\mapsto x^2$ meningkat tegas pada $[0,\infty)$ dan turun tegas pada $(-\infty,0]$. Gunakan pemfaktoran selisih kuadrat.
+23. Untuk $r(x)=x-\lfloor x\rfloor$, buktikan bahwa 1 merupakan periode. Selanjutnya buktikan 1 adalah periode positif terkecil.
+24. Beri contoh fungsi periodik yang tidak memiliki periode positif terkecil. Jelaskan mengapa contoh memenuhi definisi dan mengapa tidak ada periode positif minimum.
+
+#### 6. Empat tantangan tambahan
+
+25. Sebuah fungsi mempunyai domain $(1,6]$ dan citra $[-2,3)$. Fungsi baru adalah $g(x)=-4f(2(7-x))+1$. Tentukan domain/citra tepat dan buktikan dua arah.
+26. Tunjukkan bahwa setiap fungsi genap $f:\mathbb R\to\mathbb R$ dapat dinyatakan $f(x)=H(|x|)$ untuk fungsi $H$ yang terdefinisi pada seluruh real. Jelaskan titik tempat pilihan $H$ tidak unik.
+27. Definisikan $d(x)$ sebagai jarak dari $x$ ke integer terdekat. Buktikan $d(x)\in[0,1/2]$ dan $d(x+1)=d(x)$. Hitung $d(-2.6)$ dan $d(5.5)$.
+28. Berikan satu fungsi yang tidak konstan tetapi setiap bilangan rasional taknol adalah periode. Jelaskan mengapa fungsi tersebut tidak kontinu secara intuitif dan mengapa tidak ada periode positif terkecil. Jangan memakai turunan.
+
+#### 7. Pembahasan soal 1–6
+
+1. $-8\le x^2-17\le8$ setara dengan $9\le x^2\le25$. Jadi $3\le|x|\le5$. Solusi $[-5,-3]\cup[3,5]$, semua ujung disertakan.
+2. Ruas kiri memiliki citra $(0,1/4]$. Bila $c\le0$, tidak ada solusi. Bila $c>1/4$, seluruh real memenuhi. Bila $0<c\le1/4$, karena penyebut dan $c$ positif, syarat menjadi $2/c<x^2+8$, atau $x^2>2/c-8$. Pada $c=1/4$, syaratnya $x\ne0$; untuk $0<c<1/4$, definisikan $r=\sqrt{2/c-8}>0$, solusi $(-\infty,-r)\cup(r,\infty)$.
+3. Perlu $x^2<3x^2-8$, yaitu $2x^2>8$, atau $|x|>2$. Daerah berada di antara kedua parabola tanpa batas, hanya di luar selang $[-2,2]$ pada sumbu horizontal.
+4. Kuadrat kedua sisi setara karena nilai mutlak taknegatif. Maka $y+2=x-5$ atau $y+2=-(x-5)$. Garis $y=x-7$ dan $y=-x+3$ berpotongan pada $x=5$, $y=-2$. Pada $x=0$, ada $y=-7$ dan $y=3$; karena dua hasil berbeda, lokus bukan grafik fungsi tunggal.
+5. Pemetaan titik $(u,v)$ memenuhi $-2(x-3)=u$, sehingga $x=3-u/2$ dan hasil $2-v$. Domain $u\in[-6,2)$ menjadi $(2,6]$. Citra $v\in(-1,5]$ menjadi $[-3,3)$, karena koefisien $-1$ menukar urutan.
+6. Syarat $0\le(x+1)/2\le16$ memberi $-1\le x\le31$. Citra asli $[0,4]$ dipetakan menjadi $[-4,8]$. Pemetaan titik adalah $(u,v)\mapsto(2u-1,3v-4)$; $(4,2)$ menjadi $(7,2)$.
+
+#### 8. Pembahasan soal 7–12
+
+7. Untuk setiap real $x$, $f(-x)=(-x)^4-5(-x)^2+9=f(x)$. Domain memenuhi $x\in D$ jika dan hanya jika $-x\in D$. Setelah dibatasi ke $[0,2]$, syarat domain simetris gagal, sehingga definisi genap yang dipakai tidak terpenuhi meski rumus polynomial tetap simetris bila diperluas.
+8. $g(1)=4$, sedangkan $g(-1)=0$. Hasil berbeda sehingga bukan genap; hasil $0$ juga bukan $-4$, sehingga bukan ganjil.
+9. Dari $E(x)=[g(x)+g(-x)]/2$, diperoleh $E(x)=2$. Dari $O(x)=[g(x)-g(-x)]/2$, diperoleh $O(x)=x^3+x$. Jika $g=E_1+O_1$ dengan $E_1$ genap, $O_1$ ganjil, maka $g(-x)=E_1(x)-O_1(x)$. Jumlah dan selisih kedua persamaan memaksa rumus yang sama. Itu membuktikan keunikan.
+10. $(u+v)(-x)=-u(x)-v(x)=-(u+v)(x)$; $(uv)(-x)=(-u(x))(-v(x))=(uv)(x)$; $(u\circ v)(-x)=u(-v(x))=-u(v(x))$. Seluruh fungsi menerima real dan menghasilkan real, sehingga komposisi terdefinisi di seluruh real.
+11. Bila $x\ge0$, $|x|=x$, hasil $x^2-x$. Bila $x<0$, $|x|=-x$, hasil $x^2+x$. Karena $|-x|=|x|$, nilai fungsi genap pada real.
+12. Jika $a\ge b$, $|a-b|=a-b$, sehingga $(a+b+|a-b|)/2=a$ dan bentuk minus $=b$. Jika $a<b$, kedua hasil bertukar. Di sini $a+b=4$ dan $a-b=2x-4$. Maka maksimum $2+|x-2|$, minimum $2-|x-2|$. Keduanya menerima seluruh real.
+
+#### 9. Pembahasan soal 13–18
+
+13. Bagian positif adalah $0$ untuk $x<5$ dan $x-5$ untuk $x\ge5$. Bagian negatif taknegatif adalah $5-x$ untuk $x<5$ dan $0$ untuk $x\ge5$. Untuk semua masukan, $h=h_+-h_-$. Ambil konstanta $c\ge0$; pasangan $(h_++c,h_-+c)$ tetap taknegatif dan selisihnya tetap $h$. Karena pilihan $c$ tak berhingga, representasi tidak unik.
+14. Pada $x<2$ hanya bagian pertama tersedia, pada $x>2$ hanya bagian kedua tersedia. Pada $x=2$, kedua rumus bernilai 4, jadi aturan memenuhi keunikan dan totalitas. Bila bagian pertama diganti $x+3$, hasil pada 2 menjadi 5 dan 4, sehingga gagal keunikan. Ubah salah satu ketaksamaan menjadi ketat, misalnya bagian pertama $x<2$, agar titik 2 hanya memakai rumus kedua.
+15. Lantai masing-masing $-4,-1,0,2$. Bagian pecahan merupakan selisih dari lantai, yaitu $0.8,0,0.4,0.9$. Selalu $0\le x-\lfloor x\rfloor<1$. Di integer, bagian pecahan kembali ke nol; dari kiri nilainya mendekati 1 tanpa mencapai 1.
+16. $\lfloor3x-1\rfloor=5$ berarti $5\le3x-1<6$. Maka $2\le x<7/3$. Untuk persamaan kedua, $x\ne0$ dan $2\le1/x<3$ memaksa $x>0$. Kebalikan positif membalik ketaksamaan, sehingga $1/3<x\le1/2$.
+17. Untuk $x<4$, pembilang $4-x$ dan penyebut negatif, sehingga hasil $-1$. Untuk $x>4$, hasil $1$. Pada 4 hasil 0. Grafik memiliki dua garis mendatar, masing-masing mendekati nilai berbeda di perbatasan. Tidak ada pemilihan satu nilai di 4 yang menyamakan perilaku dari kiri dan kanan; perubahan satu titik bukan perbaikan lompatan.
+18. Karena $|\sin(1/x)|\le1$ untuk $x\ne0$, maka $|x^2\sin(1/x)|=x^2|\sin(1/x)|\le x^2$. Pada nol batas juga benar. Besar hasil dibatasi oleh kuadrat jarak dari nol, yang dapat dibuat sekecil apa pun dengan memilih masukan cukup dekat nol. Untuk memahami grafik, sinus masih terus berosilasi tetapi selubungnya menyempit. Bukti sifat limit formal akan dibahas di Calculus I.
+
+#### 10. Pembahasan soal 19–24
+
+19. Digit pertama setelah koma berturut-turut adalah 0,1,9. Untuk digit 4, domain adalah $[0.4,0.5)$ dengan konvensi tidak memakai ekspansi yang berakhir dengan rentetan 9.
+20. $6/8=3/4$ sehingga $T=1/4$. $-8/12=-2/3$ sehingga $T=1/3$. $3=3/1$ sehingga $T=1$. $\sqrt2$ irasional sehingga $T=0$. Tanpa bentuk paling sederhana, satu bilangan seperti $3/4$ dapat juga ditulis $6/8$ dan nilai $1/q$ menjadi tidak unik.
+21. Jika $0<a<b$, kedua bilangan positif. Membagi atau mengalikan dengan $ab>0$ menunjukkan $1/a>1/b$. Jadi turun tegas pada $(0,\infty)$. Tetapi pada domain penuh taknol, ambil $a=-1$, $b=1$: $a<b$ dan $1/a=-1<1=1/b$, bertentangan dengan syarat turun tegas.
+22. Untuk $0\le a<b$, selisih $b^2-a^2=(b-a)(b+a)>0$; maka meningkat tegas. Untuk $a<b\le0$, faktor $b-a>0$, sedangkan $b+a<0$; selisih negatif, maka turun tegas.
+23. Dengan sifat lantai $\lfloor x+1\rfloor=\lfloor x\rfloor+1$, diperoleh $r(x+1)=x+1-\lfloor x+1\rfloor=r(x)$. Jika ada periode $0<T<1$, maka $r(0)=r(T)$; tetapi $r(0)=0$ dan $r(T)=T>0$, mustahil. Jadi 1 adalah periode positif terkecil.
+24. Fungsi konstan pada seluruh real mempunyai setiap bilangan real positif sebagai periode, sebab nilainya tetap setelah pergeseran apa pun. Untuk setiap periode $T>0$, $T/2$ juga periode positif yang lebih kecil. Jadi tidak memiliki minimum positif. Tantangan 28 memberi contoh nonkonstan.
+
+#### 11. Pembahasan tantangan
+
+25. Untuk titik lama $(u,v)$, $2(7-x)=u$ memberi $x=7-u/2$, dan nilai baru $1-4v$. Domain $1<u\le6$ berubah menjadi $4\le x<13/2$. Citra $-2\le v<3$ berubah menjadi $-11<1-4v\le9$, sehingga $(-11,9]$. Setiap titik hasil berasal dari titik lama melalui persamaan, dan setiap titik lama memberikan titik hasil; karena itu kedua himpunan hasil tepat, tidak sekadar batas longgar.
+26. Definisikan $H(t)=f(t)$ untuk $t\ge0$. Bila $x\ge0$, $H(|x|)=f(x)$. Bila $x<0$, $H(|x|)=f(-x)=f(x)$ karena genap. Untuk membuat $H$ pada seluruh real, nilai untuk $t<0$ bebas karena $|x|$ tidak pernah negatif. Di setengah garis taknegatif $H$ wajib sama dengan $f$; di setengah garis negatif ia tidak unik.
+27. Tulis $x=n+s$ dengan $n=\lfloor x\rfloor$ dan $0\le s<1$. Integer terdekat dapat dipilih di antara $n,n+1$, sehingga $d(x)=\min(s,1-s)\in[0,1/2]$. Bila $x$ digeser 1, $n$ meningkat 1 tetapi $s$ tetap; maka jarak tetap. Untuk $-2.6$, lantai $-3$ dan $s=0.4$, jadi $d=0.4$. Untuk $5.5$, $s=0.5$ dan keduanya berjarak sama, jadi $d=0.5$.
+28. Pakai indikator rasional: $p(x)=1$ bila $x$ rasional, 0 bila irasional. Pergeseran dengan rasional $t$ mempertahankan keanggotaan rasional, sehingga $p(x+t)=p(x)$. Fungsi bukan konstan karena ada real rasional dan irasional. Dalam setiap interval terdapat keduanya, sehingga nilainya terus berpindah 0/1 dan grafik tidak memiliki perilaku mendekati satu nilai di sembarang titik dalam arti intuitif. Setiap periode positif rasional $t$ memiliki periode positif lebih kecil $t/2$. Bahkan bila calon periode positif irasional dipertimbangkan, nilai di nol dan di titik tersebut berbeda sehingga ia bukan periode. Tidak ada periode positif minimum.
+
+#### 12. Remediasi
+
+Ulangi soal 1–6 jika domain atau titik batas hilang dalam penyelesaian. Ulangi 7–13 jika Anda masih menganggap gambar simetris sebagai bukti tanpa memeriksa domain. Ulangi 14–20 untuk memeriksa pembagian kasus dan konvensi nilai ketika fungsi berubah mendadak atau grafik sulit digambar.
+
+Jika hasil soal 21–24 masih hanya berdasarkan dugaan bentuk grafik, periksa definisi naik/turun dengan pasangan masukan sembarang dan definisi periode dengan persamaan yang berlaku pada seluruh domain.
+
+Kredit: R4 Michael Spivak, *Calculus* (4th ed., 2008), Bab 3 problem 12–15 hlm. 51 dan Bab 4 hlm. 56–74; R3 Thompson–Gardner (1998), Pendahuluan 1 hlm. 10–17; R7 Courant–Robbins/Stewart (1996), VI §1 hlm. 273–289; serta fondasi R1 §§12.1–12.5,13.1 hlm. 281–310,313–318 dan R2 §10.8 hlm. 774–787.
+
+Semua soal dan pembahasannya dibuat baru. Evaluasi ini mengintegrasikan sasaran PC02.01–12; bukti limit/kontinuitas formal, grafik rasional lanjut dan konik penuh tetap dialokasikan untuk bagian lain.
+
+[Kembali ke peta Precalculus](books/precalculus/README.md).
+
 ## Calculus I
 
 [Peta domain](books/calculus-1/README.md)

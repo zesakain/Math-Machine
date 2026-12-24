@@ -723,5 +723,196 @@
     ],
     "audit": "Bukti skala vertikal/horizontal, nol dan negatif, transformasi gabungan, tidak komutatif, prapeta reciprocal dan domain terbatas.",
     "assessment": "PC2.1 A latihan 26–36/evaluasi 6–9."
+  },
+  "PC02.05": {
+    "source_pages": "R4 Ch3 problem 12 hlm. 51; R1 §13.1 hlm. 317–318",
+    "manuscript": [
+      {
+        "path": "books/precalculus/ch02-01b-symmetry-parts.md",
+        "heading": "1. Simetri domain dan definisi fungsi genap atau ganjil"
+      },
+      {
+        "path": "books/precalculus/ch02-01b-symmetry-parts.md",
+        "heading": "2. Paritas hasil operasi fungsi"
+      }
+    ],
+    "audit": "Domain simetris dan pembuktian, tabel jumlah/hasil kali/komposisi pada domain yang sesuai; contoh perbatasan dan kontra-contoh.",
+    "assessment": "B latihan 1–16, evaluasi 1–2; E soal 7–10."
+  },
+  "PC02.06": {
+    "source_pages": "R4 Ch3 problem 12–13 hlm. 51",
+    "manuscript": [
+      {
+        "path": "books/precalculus/ch02-01b-symmetry-parts.md",
+        "heading": "3. Menguraikan fungsi menjadi bagian genap dan ganjil"
+      },
+      {
+        "path": "books/precalculus/ch02-01b-symmetry-parts.md",
+        "heading": "4. Setiap fungsi genap dapat dibentuk melalui nilai mutlak"
+      }
+    ],
+    "audit": "Bukti konstruksi dan keunikan penguraian E+O, representasi melalui nilai mutlak, perbedaan keunikan pada |D| dan perluasan ke seluruh real.",
+    "assessment": "B latihan 17–24/evaluasi 3–5; E soal 9,11,26."
+  },
+  "PC02.07": {
+    "source_pages": "R4 Ch3 problem 14–15 hlm. 51",
+    "manuscript": [
+      {
+        "path": "books/precalculus/ch02-01b-symmetry-parts.md",
+        "heading": "5. Nilai mutlak pada keluaran dan bentuk grafik"
+      },
+      {
+        "path": "books/precalculus/ch02-01b-symmetry-parts.md",
+        "heading": "6. Fungsi maksimum dan minimum dari dua fungsi"
+      },
+      {
+        "path": "books/precalculus/ch02-01b-symmetry-parts.md",
+        "heading": "7. Bagian positif, bagian negatif, dan dua fungsi taknegatif"
+      }
+    ],
+    "audit": "Pemetaan nilai mutlak input/output, identitas min/max dengan bukti, bagian negatif bertanda/taknegatif, representasi tak hingga, kasus domain kosong dan perbandingan grafik tanpa turunan.",
+    "assessment": "B latihan 25–40/evaluasi 6–10; E soal 11–13."
+  },
+  "PC02.08": {
+    "source_pages": "R4 Ch4 hlm. 60–65; R7 VI §1 hlm. 273–289",
+    "manuscript": [
+      {
+        "path": "books/precalculus/ch02-01c-piecewise-oscillation.md",
+        "heading": "1. Memilih aturan berdasarkan masukan"
+      },
+      {
+        "path": "books/precalculus/ch02-01c-piecewise-oscillation.md",
+        "heading": "2. Menempelkan grafik pada batas"
+      }
+    ],
+    "audit": "Syarat total/unik pada batas, titik terbuka/tertutup, partisi, celah, tumpang tindih yang bernilai sama atau berbeda, contoh pembentukan grafik.",
+    "assessment": "C latihan dan evaluasi; E soal 14."
+  },
+  "PC02.09": {
+    "source_pages": "R4 Ch4 problem 15–18 hlm. 71–73; R3 hlm. 15–16",
+    "manuscript": [
+      {
+        "path": "books/precalculus/ch02-01c-piecewise-oscillation.md",
+        "heading": "3. Fungsi lantai"
+      },
+      {
+        "path": "books/precalculus/ch02-01c-piecewise-oscillation.md",
+        "heading": "4. Tangga dari fungsi rasional dan jarak ke bilangan bulat"
+      }
+    ],
+    "audit": "Lantai negatif, bagian pecahan, akar/fraksi, lantai dari kebalikan dengan domain, jarak integer dan gigi gergaji berlapis. Dua OCR formula R4 p72 ambigu; keluarga soal rasional diliputi contoh baru, bukan formula sumber yang diklaim pasti.",
+    "assessment": "C latihan dan evaluasi; E soal 15–16,23,27."
+  },
+  "PC02.10": {
+    "source_pages": "R7 VI §1 hlm. 273–289; R4 Ch4 hlm. 60–65",
+    "manuscript": [
+      {
+        "path": "books/precalculus/ch02-01c-piecewise-oscillation.md",
+        "heading": "5. Lubang, lompatan, dan perubahan yang terus berulang"
+      },
+      {
+        "path": "books/precalculus/ch02-01c-piecewise-oscillation.md",
+        "heading": "6. Osilasi sinus dan selubung"
+      }
+    ],
+    "audit": "Empat perilaku diskontinuitas intuitif, domain, lompatan arctan, sin(1/x) dan selubung x/x² dengan batas, tanpa klaim proof limit epsilon–delta.",
+    "assessment": "C latihan dan evaluasi; E soal 17–18."
+  },
+  "PC02.11": {
+    "source_pages": "R4 Ch4 problem 17–20 hlm. 72–74",
+    "manuscript": [
+      {
+        "path": "books/precalculus/ch02-01c-piecewise-oscillation.md",
+        "heading": "7. Konvensi desimal dan fungsi dari digit"
+      },
+      {
+        "path": "books/precalculus/ch02-01c-piecewise-oscillation.md",
+        "heading": "8. Grafik indikator rasional dan fungsi Thomae"
+      }
+    ],
+    "audit": "Konvensi ekor 9, enam keluarga fungsi digit, bukti kepadatan rasional/irasional dengan lantai, grafik Thomae bentuk paling sederhana dan puncak terbatas; batas gambar dan formal kontinuitas.",
+    "assessment": "C latihan/evaluasi; E soal 19–20,28."
+  },
+  "PC02.12": {
+    "source_pages": "R4 Ch4 hlm. 60–74; R7 VI §1 hlm. 273–289",
+    "manuscript": [
+      {
+        "path": "books/precalculus/ch02-01d-variation-period.md",
+        "heading": "1. Monotonisitas: membandingkan dua masukan"
+      },
+      {
+        "path": "books/precalculus/ch02-01d-variation-period.md",
+        "heading": "2. Interval perubahan dan pembuktian tanpa turunan"
+      },
+      {
+        "path": "books/precalculus/ch02-01d-variation-period.md",
+        "heading": "3. Simetri, tanda, dan bentuk grafik akar"
+      },
+      {
+        "path": "books/precalculus/ch02-01d-variation-period.md",
+        "heading": "4. Periodisitas: pola yang benar-benar berulang"
+      },
+      {
+        "path": "books/precalculus/ch02-01d-variation-period.md",
+        "heading": "5. Mengenali batas kesimpulan dari suatu gambar"
+      }
+    ],
+    "audit": "Bukti naik/turun tegas dan tidak tegas, domain terputus, akar pangkat 1–4, periodisitas, konstanta dan indikator rasional tanpa periode positif terkecil, fase/skalanya dan batas kesimpulan grafis.",
+    "assessment": "D 32 latihan dan 10 evaluasi; E soal 21–24,28."
+  },
+  "PC02.13": {
+    "source_pages": "R4 Ch4 problem 1–23 hlm. 68–74",
+    "manuscript": [
+      {
+        "path": "books/precalculus/ch02-01e-mastery.md",
+        "heading": "1. Cara menilai pekerjaan"
+      },
+      {
+        "path": "books/precalculus/ch02-01e-mastery.md",
+        "heading": "2. Soal 1–6 — Selang, daerah dan transformasi"
+      },
+      {
+        "path": "books/precalculus/ch02-01e-mastery.md",
+        "heading": "3. Soal 7–12 — Simetri, dekomposisi dan operasi grafik"
+      },
+      {
+        "path": "books/precalculus/ch02-01e-mastery.md",
+        "heading": "4. Soal 13–18 — Bagian positif, fungsi berbeda bagian dan perilaku sulit"
+      },
+      {
+        "path": "books/precalculus/ch02-01e-mastery.md",
+        "heading": "5. Soal 19–24 — Representasi, periodisitas dan variasi"
+      },
+      {
+        "path": "books/precalculus/ch02-01e-mastery.md",
+        "heading": "6. Empat tantangan tambahan"
+      },
+      {
+        "path": "books/precalculus/ch02-01e-mastery.md",
+        "heading": "7. Pembahasan soal 1–6"
+      },
+      {
+        "path": "books/precalculus/ch02-01e-mastery.md",
+        "heading": "8. Pembahasan soal 7–12"
+      },
+      {
+        "path": "books/precalculus/ch02-01e-mastery.md",
+        "heading": "9. Pembahasan soal 13–18"
+      },
+      {
+        "path": "books/precalculus/ch02-01e-mastery.md",
+        "heading": "10. Pembahasan soal 19–24"
+      },
+      {
+        "path": "books/precalculus/ch02-01e-mastery.md",
+        "heading": "11. Pembahasan tantangan"
+      },
+      {
+        "path": "books/precalculus/ch02-01e-mastery.md",
+        "heading": "12. Remediasi"
+      }
+    ],
+    "audit": "24 soal utama +4 tantangan dan 28 pembahasan; definisi, domain, transformasi, paritas, min/max, bagian, floor, perilaku, konvensi digit dan Thomae, monoton, periode dan remediasi. Verifikasi independen 2419 komparasi numerik/properti dan audit argumentasi.",
+    "assessment": "E asesmen integratif, 77/96 target, tantangan terpisah."
   }
 }
