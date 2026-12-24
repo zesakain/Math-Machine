@@ -2596,5 +2596,438 @@
     ],
     "audit": "24+4 solved scalar ODE/exactness/forcing/second order/wave. Actual source-page and exercise-family reread, original derivations and answer checks.",
     "assessment": "28 original solved exercises and evaluation, separate answers."
+  },
+  "CII22.01": {
+    "source_pages": "R5b §6.1 hlm.192–201",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch22-01a-homogeneous-modes.md",
+        "heading": "1. Sistem linear koefisien konstan dan mode eigen real"
+      }
+    ],
+    "audit": "Real homogeneous linear system, superposition, distinct/repeated eigenmodes. Actual source-page and exercise-family reread, original exposition and checked derivations.",
+    "assessment": "74 original solved questions with separate solutions."
+  },
+  "CII22.02": {
+    "source_pages": "R5b §6.1 hlm.192–201",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch22-01a-homogeneous-modes.md",
+        "heading": "1. Sistem linear koefisien konstan dan mode eigen real"
+      },
+      {
+        "path": "books/calculus-2/ch22-01a-homogeneous-modes.md",
+        "heading": "2. Nilai eigen cacat dan rantai Jordan"
+      }
+    ],
+    "audit": "Semisimple/defective Jordan chains, preimages, independence. Actual source-page and exercise-family reread, original exposition and checked derivations.",
+    "assessment": "74 original solved questions with separate solutions."
+  },
+  "CII22.03": {
+    "source_pages": "R5b §6.2 hlm.201–206",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch22-01a-homogeneous-modes.md",
+        "heading": "3. Pasangan eigen kompleks dan solusi real"
+      }
+    ],
+    "audit": "Complex conjugate realification, trace/det. Actual source-page and exercise-family reread, original exposition and checked derivations.",
+    "assessment": "74 original solved questions with separate solutions."
+  },
+  "CII22.04": {
+    "source_pages": "R5b §6.2 hlm.201–206",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch22-01a-homogeneous-modes.md",
+        "heading": "4. Kestabilan, rotasi dan periodisitas"
+      }
+    ],
+    "audit": "Bounded ±∞ criterion, semisimple, skew3D/incommensurate rotation. Actual source-page and exercise-family reread, original exposition and checked derivations.",
+    "assessment": "74 original solved questions with separate solutions."
+  },
+  "CII22.05": {
+    "source_pages": "R5b §6.3 hlm.207–213; R4 Ch24 hlm.499–525",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch22-01b-matrix-exponential.md",
+        "heading": "CII22.05 — Definisi eksponensial matriks dan pembuktian konvergensi"
+      }
+    ],
+    "audit": "Matrix exponential absolute/compact-uniform series, Frobenius I correction, derivative. Actual source-page and exercise-family reread, original exposition and checked derivations.",
+    "assessment": "60 original solved questions with separate solutions."
+  },
+  "CII22.06": {
+    "source_pages": "R5b §6.3 hlm.207–213",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch22-01b-matrix-exponential.md",
+        "heading": "CII22.06 — Hukum eksponensial, sistem awal, dan komutasi"
+      }
+    ],
+    "audit": "Commuting Cauchy product, semigroup, inverse and noncommuting example. Actual source-page and exercise-family reread, original exposition and checked derivations.",
+    "assessment": "60 original solved questions with separate solutions."
+  },
+  "CII22.07": {
+    "source_pages": "R5b §6.3 hlm.207–213",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch22-01b-matrix-exponential.md",
+        "heading": "CII22.07 — Keserupaan, spektrum, determinan, simetri, dan sinus matriks"
+      }
+    ],
+    "audit": "Det-trace triangular/Jordan, SPD/skew, transpose and sine. Actual source-page and exercise-family reread, original exposition and checked derivations.",
+    "assessment": "60 original solved questions with separate solutions."
+  },
+  "CII22.08": {
+    "source_pages": "R5b §6.4 hlm.214–228; LA12 prasyarat",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch22-01b-matrix-exponential.md",
+        "heading": "CII22.08 — Rantai Jordan, realifikasi, dan dua konsep peluruhan"
+      }
+    ],
+    "audit": "General Jordan chains, rank3/4 and realification, asymptotic continuous/discrete. Actual source-page and exercise-family reread, original exposition and checked derivations.",
+    "assessment": "60 original solved questions with separate solutions."
+  },
+  "CII22.09": {
+    "source_pages": "R5b §§6.3–6.4 hlm.207–228",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch22-01a-homogeneous-modes.md",
+        "heading": "9. Eksistensi dan ketunggalan global IVP melalui matriks solusi"
+      },
+      {
+        "path": "books/calculus-2/ch22-01b-matrix-exponential.md",
+        "heading": "CII22.06 — Hukum eksponensial, sistem awal, dan komutasi"
+      }
+    ],
+    "audit": "Global IVP invertible solution matrix, uniqueness inverse derivative and exp equivalence with section B. Actual source-page and exercise-family reread, original exposition and checked derivations.",
+    "assessment": "74 original solved questions with separate solutions."
+  },
+  "CII22.10": {
+    "source_pages": "R5b §6.4 hlm.223–228",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch22-01a-homogeneous-modes.md",
+        "heading": "10. Matriks fundamental, propagator dan pratinjau koefisien berubah"
+      }
+    ],
+    "audit": "Fundamental normalized/arbitrary, propagator and variable-coeff preview/skew pairing. Actual source-page and exercise-family reread, original exposition and checked derivations.",
+    "assessment": "74 original solved questions with separate solutions."
+  },
+  "CII22.11": {
+    "source_pages": "R5b §§6.1–6.4 hlm.192–228",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch22-01c-mastery.md",
+        "heading": "2. Soal utama"
+      },
+      {
+        "path": "books/calculus-2/ch22-01c-mastery.md",
+        "heading": "3. Tantangan opsional"
+      },
+      {
+        "path": "books/calculus-2/ch22-01c-mastery.md",
+        "heading": "9. Gerbang penguasaan dan sumber"
+      }
+    ],
+    "audit": "24+4 solved mode, Jordan, exp and stability. Actual source-page and exercise-family reread, original exposition and checked derivations.",
+    "assessment": "28 original solved questions with separate solutions."
+  },
+  "CII23.01": {
+    "source_pages": "R5b §6.5 hlm.228–233; pengayaan rigorous",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch23-01a-nonhomogeneous-adjoint.md",
+        "heading": "Sistem linear nonhomogen dan keberadaan global (CII23.01)"
+      }
+    ],
+    "audit": "Continuous A/f global Picard factorial majorant, patch and uniqueness. Actual source-page and exercise-family reread, original exposition and checked derivations.",
+    "assessment": "65 original solved questions with separate solutions."
+  },
+  "CII23.02": {
+    "source_pages": "R5b §6.5 hlm.228–233,240–242",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch23-01a-nonhomogeneous-adjoint.md",
+        "heading": "Koefisien tak tentu dan resonansi (CII23.02)"
+      }
+    ],
+    "audit": "Affine solution, undetermined coeff polynomial/exp/sinus and resonance Jordan. Actual source-page and exercise-family reread, original exposition and checked derivations.",
+    "assessment": "65 original solved questions with separate solutions."
+  },
+  "CII23.03": {
+    "source_pages": "R5b §6.5 hlm.228–233",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch23-01a-nonhomogeneous-adjoint.md",
+        "heading": "Variasi parameter, matriks transisi dan Duhamel (CII23.03)"
+      }
+    ],
+    "audit": "Variation Duhamel, propagation, commuting and noncommuting. Actual source-page and exercise-family reread, original exposition and checked derivations.",
+    "assessment": "65 original solved questions with separate solutions."
+  },
+  "CII23.04": {
+    "source_pages": "R5b §6.5 hlm.241–242",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch23-01a-nonhomogeneous-adjoint.md",
+        "heading": "Wronskian dan identitas Liouville (CII23.04)"
+      }
+    ],
+    "audit": "Wronskian trace/det Liouville multilinearity without invertibility. Actual source-page and exercise-family reread, original exposition and checked derivations.",
+    "assessment": "65 original solved questions with separate solutions."
+  },
+  "CII23.05": {
+    "source_pages": "R5b §6.5 hlm.242–243",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch23-01a-nonhomogeneous-adjoint.md",
+        "heading": "Sistem adjoint dan pasangan yang terpelihara (CII23.05)"
+      }
+    ],
+    "audit": "Adjoint inverse transpose and conserved/forced pairing. Actual source-page and exercise-family reread, original exposition and checked derivations.",
+    "assessment": "65 original solved questions with separate solutions."
+  },
+  "CII23.06": {
+    "source_pages": "R5b §6.5 hlm.233–236",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch23-01b-periodic-floquet.md",
+        "heading": "CII23.06 — Persamaan periodik sebagai peta setelah satu putaran"
+      }
+    ],
+    "audit": "Monodromy phase/basis conjugacy, affine fixed point. Actual source-page and exercise-family reread, original exposition and checked derivations.",
+    "assessment": "60 original solved questions with separate solutions."
+  },
+  "CII23.07": {
+    "source_pages": "R5b §6.5 hlm.233–236",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch23-01b-periodic-floquet.md",
+        "heading": "CII23.07 — Sistem adjoint, kompatibilitas Fredholm, dan teorema Massera"
+      }
+    ],
+    "audit": "Fredholm adjoint integral both directions, singular and restricted Massera proof. Actual source-page and exercise-family reread, original exposition and checked derivations.",
+    "assessment": "60 original solved questions with separate solutions."
+  },
+  "CII23.08": {
+    "source_pages": "R5b §6.5 hlm.233–236; LA12 recurrence prasyarat",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch23-01b-periodic-floquet.md",
+        "heading": "CII23.08 — Multiplier Floquet, stabilitas, dan faktorisasi kompleks"
+      }
+    ],
+    "audit": "Floquet semisimple stability and compact interpolation, complex nilpotent log and real obstruction. Actual source-page and exercise-family reread, original exposition and checked derivations.",
+    "assessment": "60 original solved questions with separate solutions."
+  },
+  "CII23.09": {
+    "source_pages": "R5b §6.5 hlm.237–240",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch23-01c-hamiltonian.md",
+        "heading": "CII23.09 — Dari energi mekanik ke persamaan Hamilton"
+      }
+    ],
+    "audit": "Canonical coupled particles, momentum and U potential, H_t and autonomous/indefinite caveat. Actual source-page and exercise-family reread, original exposition and checked derivations.",
+    "assessment": "60 original solved questions with separate solutions."
+  },
+  "CII23.10": {
+    "source_pages": "R5b §6.5 hlm.237–240,243",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch23-01c-hamiltonian.md",
+        "heading": "CII23.10 — Sistem linear Hamilton dan invariansi simplektik"
+      }
+    ],
+    "audit": "A=JS iff Hamiltonian, J inverse/det, symmetric block transpose, mixed pairing and invariant determinant-one flow. Actual source-page and exercise-family reread, original exposition and checked derivations.",
+    "assessment": "60 original solved questions with separate solutions."
+  },
+  "CII23.11": {
+    "source_pages": "R5b §6.5 hlm.237–240,243",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch23-01c-hamiltonian.md",
+        "heading": "CII23.11 — Simetri spektrum, mode, dan kestabilan"
+      }
+    ],
+    "audit": "Generator +/- spectrum, reciprocal/conjugate multiplicity, palindromic Lyapunov–Poincare and Floquet mode, decay implies opposing growth. Actual source-page and exercise-family reread, original exposition and checked derivations.",
+    "assessment": "60 original solved questions with separate solutions."
+  },
+  "CII23.12": {
+    "source_pages": "R5b §6.5 hlm.228–243",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch23-01d-mastery.md",
+        "heading": "2. Soal utama"
+      },
+      {
+        "path": "books/calculus-2/ch23-01d-mastery.md",
+        "heading": "3. Tantangan opsional"
+      },
+      {
+        "path": "books/calculus-2/ch23-01d-mastery.md",
+        "heading": "9. Gerbang penguasaan dan sumber"
+      }
+    ],
+    "audit": "24+4 solved forcing, Liouville, Fredholm Floquet and Hamiltonian. Actual source-page and exercise-family reread, original exposition and checked derivations.",
+    "assessment": "28 original solved questions with separate solutions."
+  },
+  "CII24.01": {
+    "source_pages": "R6 Ch1–10 hlm.11–240; R4 Ch19 hlm.363–408; R3 XX–XXIII hlm.227–275",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch24-01a-synthesis.md",
+        "heading": "CII24.01 — Pemilihan teknik integral dan aplikasi"
+      },
+      {
+        "path": "books/calculus-2/ch24-01a-synthesis.md",
+        "heading": "Latihan integratif"
+      }
+    ],
+    "audit": "Choice of integral and proof/domain, improper vs principal value, shell/washer/triple and Taylor remainder. Actual source-page and exercise-family reread, original exposition and checked derivations.",
+    "assessment": "16 original solved questions with separate solutions."
+  },
+  "CII24.02": {
+    "source_pages": "R6 Ch11–17 hlm.243–352; R4 Ch20–30 hlm.411–606; R5b Ch6–7 hlm.192–296; R7 VIII Supplement hlm.462–486",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch24-01a-synthesis.md",
+        "heading": "CII24.02 — Sintesis deret, fungsi analitik, kalkulus multivariabel dan sistem"
+      },
+      {
+        "path": "books/calculus-2/ch24-01a-synthesis.md",
+        "heading": "Latihan integratif"
+      }
+    ],
+    "audit": "Series formal vs actual, matrix exp/forcing, Rayleigh Hessian and Gaussian SPD. Actual source-page and exercise-family reread, original exposition and checked derivations.",
+    "assessment": "16 original solved questions with separate solutions."
+  },
+  "CII24.03": {
+    "source_pages": "R3 Appendix hlm.296–304; R5b §7.4 hlm.276–284",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch24-01b-recreational-limits.md",
+        "heading": "CII24.03 — Lintasan gerak, waktu, dan batas model"
+      }
+    ],
+    "audit": "R3 linear Zeno and curved/polygon spiral, minimal-time domain, zigzag, reversal/loxodrome. Actual source-page and exercise-family reread, original exposition and checked derivations.",
+    "assessment": "34 original solved questions with separate solutions."
+  },
+  "CII24.04": {
+    "source_pages": "R3 Appendix hlm.304–308; R4 Ch24 hlm.499–525",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch24-01b-recreational-limits.md",
+        "heading": "CII24.04 — Paradoks deret, konvergensi kurva dan fraktal"
+      }
+    ],
+    "audit": "Divergent series, stair/semicircle length vs uniform limit, Koch, corrected historical tetrahedron and stacked cubes. Actual source-page and exercise-family reread, original exposition and checked derivations.",
+    "assessment": "34 original solved questions with separate solutions."
+  },
+  "CII24.05": {
+    "source_pages": "R3 Appendix hlm.308–317; R3 XI,XVI hlm.116–131,184–190",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch24-01c-recreational-extrema.md",
+        "heading": "CII24.05 — Persoalan ekstrem dan metode geometris"
+      },
+      {
+        "path": "books/calculus-2/ch24-01c-recreational-extrema.md",
+        "heading": "CII24.06 — Silinder, prinsip Cavalieri dan kurva menggelinding"
+      },
+      {
+        "path": "books/calculus-2/ch24-01b-recreational-limits.md",
+        "heading": "CII24.03 — Lintasan gerak, waktu, dan batas model"
+      }
+    ],
+    "audit": "AM-GM/Heron, constraints, mirror fences/hinges, triangle separator proof scope, box and polygon offset, Prince Rupert existence, tank extrema and centroid. Actual source-page and exercise-family reread, original exposition and checked derivations.",
+    "assessment": "34 original solved questions with separate solutions."
+  },
+  "CII24.06": {
+    "source_pages": "R3 Appendix hlm.315–325; R4 Ch19 Appendix hlm.402–408",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch24-01c-recreational-extrema.md",
+        "heading": "CII24.06 — Silinder, prinsip Cavalieri dan kurva menggelinding"
+      }
+    ],
+    "audit": "Cylinder/Cavalieri, cork nonconvex correction and hull, cycloid/hypocycloid, tangent hypothesis, historical results. Actual source-page and exercise-family reread, original exposition and checked derivations.",
+    "assessment": "34 original solved questions with separate solutions."
+  },
+  "CII24.07": {
+    "source_pages": "R6 Ch1–17 hlm.11–352; R4 Ch16–17,19–30 hlm.324–338,363–606; R3/R5b/R7 analisis lanjut",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch24-01d-validity-audit.md",
+        "heading": "CII24.07 — Peta keputusan dan validitas lintas bab"
+      },
+      {
+        "path": "books/calculus-2/ch24-01d-validity-audit.md",
+        "heading": "Uji audit"
+      },
+      {
+        "path": "books/calculus-2/ch24-01d-validity-audit.md",
+        "heading": "Pembahasan audit"
+      },
+      {
+        "path": "books/calculus-2/ch24-01d-validity-audit.md",
+        "heading": "Gerbang akhir dan sumber"
+      }
+    ],
+    "audit": "Audit all 24 hypotheses and source corrections, 12 solved remediations. Actual source-page and exercise-family reread, original exposition and checked derivations.",
+    "assessment": "12 original solved questions with separate solutions."
+  },
+  "CII24.08": {
+    "source_pages": "R6 Ch1–17 hlm.11–352; R4 Ch16–17,19–30 hlm.324–338,363–606; R3/R5b/R7 scopes actual",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch24-01e-final-mastery.md",
+        "heading": "2. Soal akhir A — CII01 sampai CII06"
+      },
+      {
+        "path": "books/calculus-2/ch24-01e-final-mastery.md",
+        "heading": "3. Soal akhir B — CII07 sampai CII12"
+      },
+      {
+        "path": "books/calculus-2/ch24-01e-final-mastery.md",
+        "heading": "4. Soal akhir C — CII13 sampai CII18"
+      },
+      {
+        "path": "books/calculus-2/ch24-01e-final-mastery.md",
+        "heading": "5. Soal akhir D — CII19 sampai CII24"
+      },
+      {
+        "path": "books/calculus-2/ch24-01e-final-mastery.md",
+        "heading": "6. Tantangan pembuktian akhir"
+      },
+      {
+        "path": "books/calculus-2/ch24-01e-final-mastery.md",
+        "heading": "7. Pembahasan akhir A"
+      },
+      {
+        "path": "books/calculus-2/ch24-01e-final-mastery.md",
+        "heading": "8. Pembahasan akhir B"
+      },
+      {
+        "path": "books/calculus-2/ch24-01e-final-mastery.md",
+        "heading": "9. Pembahasan akhir C"
+      },
+      {
+        "path": "books/calculus-2/ch24-01e-final-mastery.md",
+        "heading": "10. Pembahasan akhir D"
+      },
+      {
+        "path": "books/calculus-2/ch24-01e-final-mastery.md",
+        "heading": "11. Pembahasan tantangan akhir"
+      },
+      {
+        "path": "books/calculus-2/ch24-01e-final-mastery.md",
+        "heading": "12. Penilaian, remedi, dan rujukan"
+      }
+    ],
+    "audit": "96 final original questions in four groups covering 24 chapters, four proof challenges, full solutions, group mastery/remediation. Actual source-page and exercise-family reread, original exposition and checked derivations.",
+    "assessment": "100 original solved questions with separate solutions."
   }
 }

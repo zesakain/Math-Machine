@@ -10,7 +10,7 @@ Menguasai lima domain matematika secara berurutan sebelum kembali ke komputasi. 
 | 2 | [Precalculus](books/precalculus/README.md) | Fungsi, grafik, polinomial, eksponensial, logaritma, trigonometri, dan jembatan limit. |
 | 3 | [Calculus I](books/calculus-1/README.md) | Limit formal, kontinuitas, diferensial, turunan, dan integral dasar. |
 | 4 | [Linear Algebra](books/linear-algebra/README.md) | Vektor, sistem persamaan, matriks, ruang vektor, transformasi, eigen, dan ortogonalitas. |
-| 5 | [Calculus II](books/calculus-2/README.md) | Teknik integral lanjutan, deret, Taylor, kurva parametrik/polar, dan pengantar kalkulus lanjut. |
+| 5 | [Calculus II](books/calculus-2/README.md) | Teknik integral lanjutan, deret, Taylor, analisis real/kompleks, kalkulus multivariabel, permukaan dan sistem diferensial. |
 
 [Referensi dan kredit](REFERENCES.md) · [Naskah monolitik](BOOK.md)
 
@@ -30,10 +30,20 @@ Basic Math mengintegrasikan seluruh cakupan 17 bab dan interlude R1 Lang, 11 bab
 
 Kelulusan per domain: mampu menjelaskan definisi sendiri, melakukan derivasi, menyelesaikan soal baru, memberikan kontra-contoh, dan membaca syarat teorema. Target 80% dengan remediasi konsep kritis. Tidak ada jadwal wajib lulus.
 
-## Penulisan
+## Penulisan — lima domain matematika
 
-**Status fase Basic Math:** seluruh 255 entri sumber memiliki bukti dan naskah, termasuk bab penutup [14.2 — Matriks, determinan dan Cramer](books/basic-math/ch14-02-matrices-determinants.md). Daftar lengkap naskah dan tautan semua bab berada pada [peta Basic Math](books/basic-math/README.md) dan [peta geometri](books/basic-math/geometry/README.md), buku utuh di [BOOK.md](BOOK.md).
+Seluruh naskah yang direncanakan telah memiliki bukti menurut lima peta cakupan versi tetap. Total gabungan **942/942 entri atau unit pedagogis** (masing-masing domain mempunyai satuan cakupan yang didefinisikan dalam petanya).
 
-Gerbang naskah Basic Math telah melewati pemeriksaan dan fase Precalculus dimulai. Baca [peta sumber Precalculus](books/precalculus/README.md) dan [PC 1.1 A](books/precalculus/ch01-01a-functions.md). R3, R4 dan R7 kini sudah diperiksa pada bagian yang relevan; catatan bacaan dan alokasi ke domain lain dibedakan dari naskah yang selesai. Lanjutkan menurut checkpoint peta, tanpa mengulang fondasi sebagai pengisi halaman.
+| Domain | Cakupan | Peta bukti |
+|---|---:|---|
+| Basic Math | 255/255 | [Cakupan dan sumber](books/basic-math/COVERAGE.md) |
+| Precalculus PC-v1 | 148/148 | [Cakupan dan sumber](books/precalculus/COVERAGE.md) |
+| Calculus I CI-v1 | 147/147 | [Cakupan dan sumber](books/calculus-1/COVERAGE.md) |
+| Linear Algebra LA-v1 | 147/147 | [Cakupan dan sumber](books/linear-algebra/COVERAGE.md) |
+| Calculus II CII-v1 | 245/245 | [Cakupan dan sumber](books/calculus-2/COVERAGE.md) |
+
+Basic Math mencakup seluruh High School Geometry Lang–Murrow (55 seksi). Calculus II mencakup pendalaman analisis dan seluruh jembatan kalkulus Korman yang dipetakan, termasuk kalkulus multivariabel, geometri permukaan, fungsi kompleks dan sistem ODE. [Gerbang akhir Calculus II: 96 soal dan empat tantangan dengan solusi](books/calculus-2/ch24-01e-final-mastery.md) melengkapi evaluasi domain sebelumnya. [Buku utuh](BOOK.md) tetap disusun dari bagian canonical.
+
+Kelengkapan naskah tidak berarti pembaca sudah lulus, dan pemeriksaan otomatis tidak menjamin setiap interpretasi matematis sempurna. Remediasi dimulai dari hasil evaluasi tiap domain. Komputasi tetap ditunda sampai pemilik memutuskan fase berikutnya.
 
 [Rencana komputasi sebelumnya disimpan untuk fase berikutnya](roadmap/COMPUTING-DEFERRED.md). Arsip itu bukan urutan aktif.

@@ -151,3 +151,10 @@ cii_evidence = json.loads((root / 'books/calculus-2/coverage-evidence.json').rea
 cii_html = cii_coverage.read_text(encoding='utf-8')
 assert f'{len(cii_evidence)}/{len(cii_units)}' in cii_html
 assert 'CII24.08' in cii_html
+
+# The final homepage must reflect all frozen coverage counts.
+for marker in ('942/942','255/255','148/148','147/147','245/245'):
+    assert marker in home, f'Missing final homepage coverage marker: {marker}'
+for href in ('basic-math/coverage/','precalculus/coverage/','calculus-1/coverage/','linear-algebra/coverage/','calculus-2/coverage/','calculus-2/ch24-01e-final-mastery/'):
+    assert f'href="{href}"' in home, f'Missing final home link: {href}'
+assert (site / 'calculus-2/ch24-01e-final-mastery/index.html').is_file(), 'Missing final mastery chapter'

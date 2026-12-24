@@ -187368,6 +187368,5639 @@ Lulus bila pembaca dapat memilih metode berdasarkan klasifikasi, memeriksa ekuil
 
 Rujukan akademik: Mark Zegarelli, *Calculus II For Dummies*, Ch15 hlm.327–340; Silvanus P. Thompson dan Martin Gardner, *Calculus Made Easy*, XVI, XXI hlm.184–190 dan 235–248. Semua soal disusun orisinal, dengan pembahasan untuk keluarga yang benar-benar dibaca dari sumber. Pembahasan bentuk eksak pada domain berlubang memperjelas syarat topologis yang penting.
 
+### Sistem linear homogen: mode, kestabilan dan matriks solusi
+
+Persamaan diferensial skalar mengatur perubahan satu fungsi. Untuk beberapa besaran yang saling bergantung, kita menulis sistem persamaan dalam bentuk matriks.
+
+Kita mulai dengan koefisien konstan. Tujuan utama ialah memahami hubungan antara nilai eigen matriks, bentuk solusi, dan perilaku solusi ketika waktu meningkat.
+
+#### 1. Sistem linear koefisien konstan dan mode eigen real
+
+##### Dari persamaan komponen ke matriks
+
+Pertimbangkan sistem
+
+```math
+\begin{aligned}
+x_1'&=3x_1+x_2,\\
+x_2'&=x_1+3x_2.
+\end{aligned}
+```
+
+Dengan $\mathbf x(t)=(x_1(t),x_2(t))^T$ dan $A=\begin{pmatrix}3&1\\1&3\end{pmatrix}$, sistem menjadi $\mathbf x'=A\mathbf x$.
+
+Secara umum, untuk matriks konstan real $A$ berukuran $n\times n$, sistem homogen adalah
+
+```math
+\mathbf x'(t)=A\mathbf x(t).
+```
+
+Homogen berarti tidak ada paksaan tambahan pada ruas kanan yang independen dari $\mathbf x$.
+
+Masalah nilai awal menambahkan $\mathbf x(t_0)=\mathbf w$, dengan $\mathbf w$ vektor yang diketahui. Tujuan kita mencari seluruh lintasan waktu yang memenuhi kedua syarat.
+
+##### Superposisi solusi
+
+Jika $\mathbf x_1,\mathbf x_2$ solusi, dan $c_1,c_2$ konstanta skalar, maka
+
+```math
+(c_1\mathbf x_1+c_2\mathbf x_2)'
+=A(c_1\mathbf x_1+c_2\mathbf x_2).
+```
+
+Jadi kombinasi linear solusi juga solusi. Inilah prinsip superposisi.
+
+Prinsip ini tidak berlaku begitu saja untuk persamaan nonlinear atau untuk jumlah dua solusi tak homogen yang memiliki paksaan tetap sama.
+
+##### Vektor eigen menghasilkan mode solusi
+
+Jika $A\mathbf v=\lambda\mathbf v$, $\mathbf v\ne0$, coba
+
+```math
+\mathbf x(t)=e^{\lambda t}\mathbf v.
+```
+
+Diferensiasi memberi $\mathbf x'=\lambda e^{\lambda t}\mathbf v=A\mathbf x$. Ini sebuah mode eigen: arah vektor tetap, hanya faktor skalarnya berubah terhadap waktu.
+
+Istilah *mode* di sini berarti pola solusi dasar. Nilai eigen mengatur laju eksponensial, vektor eigen mengatur perbandingan komponen.
+
+Pada contoh $A=\begin{pmatrix}3&1\\1&3\end{pmatrix}$, dua nilai eigen adalah 4 dan 2, dengan vektor eigen $\mathbf v_1=(1,1)^T$ dan $\mathbf v_2=(1,-1)^T$.
+
+Karena kedua vektor bebas linear, solusi umum adalah
+
+```math
+\mathbf x(t)=c_1e^{4t}\begin{pmatrix}1\\1\end{pmatrix}
++c_2e^{2t}\begin{pmatrix}1\\-1\end{pmatrix}.
+```
+
+Untuk $\mathbf x(0)=(3,1)^T$, pecahkan sistem $c_1+c_2=3,\ c_1-c_2=1$. Hasil $c_1=2,c_2=1$.
+
+##### Basis eigen lengkap
+
+Jika $A$ memiliki basis vektor eigen $\mathbf v_1,\ldots,\mathbf v_n$ dengan nilai eigen real $\lambda_1,\ldots,\lambda_n$, bentuk matriks $S=[\mathbf v_1\ \cdots\ \mathbf v_n]$ dan $\Lambda=\operatorname{diag}(\lambda_1,\ldots,\lambda_n)$.
+
+Maka $AS=S\Lambda$ dan $S$ invertibel. Ubah koordinat dengan $\mathbf x=S\mathbf y$. Karena $S$ konstan,
+
+```math
+S\mathbf y'=AS\mathbf y=S\Lambda\mathbf y,
+\qquad\mathbf y'=\Lambda\mathbf y.
+```
+
+Sistem baru terpisah menjadi $y_j'=\lambda_jy_j$. Setiap komponen memiliki solusi lengkap $y_j=c_je^{\lambda_jt}$, termasuk nol.
+
+Dengan demikian
+
+```math
+\mathbf x(t)=\sum_{j=1}^n c_je^{\lambda_jt}\mathbf v_j.
+```
+
+Ini bukan hanya keluarga beberapa solusi: perubahan basis yang dapat dibalik membuktikan seluruh solusi ditangkap. Nilai awal menentukan $\mathbf c$ dari sistem linear yang invertibel.
+
+Untuk titik awal $t_0$ yang tidak nol, penggunaan $e^{\lambda_j(t-t_0)}$ menyederhanakan pencocokan nilai awal: koefisien $\mathbf c=S^{-1}\mathbf w$.
+
+##### Nilai eigen berulang yang tetap dapat didiagonalkan
+
+Nilai eigen berulang tidak langsung berarti matriks memiliki kekurangan vektor eigen.
+
+Contoh $A=\operatorname{diag}(2,2,-1)$. Nilai eigen 2 berulang dua kali tetapi ruang eigennya berdimensi dua. Terdapat basis eigen lengkap, sehingga solusi tetap berupa tiga mode eksponensial tanpa faktor $t$:
+
+```math
+\mathbf x(t)=(c_1e^{2t},c_2e^{2t},c_3e^{-t})^T.
+```
+
+Masalah muncul ketika multiplikitas geometris lebih kecil daripada multiplikitas aljabar. Untuk itulah kita membutuhkan vektor eigen umum.
+
+#### 2. Nilai eigen cacat dan rantai Jordan
+
+##### Mengapa mode biasa tidak cukup?
+
+Anggap $A=\begin{pmatrix}2&1\\0&2\end{pmatrix}$. Nilai eigen 2 memiliki multiplikitas aljabar dua, tetapi eigenspace-nya hanya bentang $\mathbf e_1$.
+
+Satu mode $e^{2t}\mathbf e_1$ tidak dapat memenuhi nilai awal seperti $(0,1)^T$. Kita perlu mode kedua yang bukan perkalian eksponensial dengan vektor eigen tetap.
+
+##### Rantai panjang dua
+
+Misalkan $\mathbf v_1\ne0$ dan $\mathbf v_2$ memenuhi
+
+```math
+(A-\lambda I)\mathbf v_1=0,\qquad
+(A-\lambda I)\mathbf v_2=\mathbf v_1.
+```
+
+Ini rantai Jordan panjang dua; nama Jordan merujuk pada Camille Jordan.
+
+Bentuk dua fungsi
+
+```math
+\mathbf x_1(t)=e^{\lambda t}\mathbf v_1,\qquad
+\mathbf x_2(t)=e^{\lambda t}(\mathbf v_2+t\mathbf v_1).
+```
+
+Periksa mode kedua. Turunannya
+
+```math
+\mathbf x_2'=e^{\lambda t}\bigl(\lambda\mathbf v_2+
+\lambda t\mathbf v_1+\mathbf v_1\bigr).
+```
+
+Sementara hasil kali $A\mathbf x_2$ memberi ekspresi sama karena $A\mathbf v_2=\lambda\mathbf v_2+\mathbf v_1$.
+
+Jadi faktor $t$ tidak muncul secara spekulatif. Ia dibutuhkan untuk mengimbangi hubungan antara vektor eigen dan vektor eigen umum.
+
+Untuk contoh matriks tadi, ambil $\mathbf v_1=\mathbf e_1,\mathbf v_2=\mathbf e_2$. Solusi nilai awal $(0,1)^T$ adalah $e^{2t}(t,1)^T$.
+
+##### Rantai panjang m
+
+Rantai umum untuk nilai eigen $\lambda$ adalah vektor $\mathbf v_1,\ldots,\mathbf v_m$ yang memenuhi
+
+```math
+(A-\lambda I)\mathbf v_1=0,\qquad
+(A-\lambda I)\mathbf v_j=\mathbf v_{j-1}\quad (2\le j\le m),
+```
+
+dengan $\mathbf v_1\ne0$.
+
+Untuk setiap $j$, definisikan
+
+```math
+\mathbf x_j(t)=e^{\lambda t}\sum_{k=0}^{j-1}\frac{t^k}{k!}\mathbf v_{j-k}.
+```
+
+Diferensiasi jumlah berhingga memberi suku $\lambda$ dari eksponensial dan suku dengan pangkat satu lebih rendah dari polinomial. Hasil kali $A\mathbf x_j$ memberi suku yang sama karena $A\mathbf v_\ell=\lambda\mathbf v_\ell+\mathbf v_{\ell-1}$ untuk $\ell\ge2$, dan $A\mathbf v_1=\lambda\mathbf v_1$.
+
+Dengan demikian setiap $\mathbf x_j$ adalah solusi. Nilai pada waktu nol adalah $\mathbf x_j(0)=\mathbf v_j$.
+
+Rantai bebas linear. Jika $\sum_{j=1}^m c_j\mathbf v_j=0$ dan $r$ adalah indeks terbesar dengan $c_r\ne0$, terapkan $(A-\lambda I)^{r-1}$. Semua suku dengan indeks lebih kecil hilang, sedangkan suku terakhir menjadi $c_r\mathbf v_1=0$, kontradiksi.
+
+Rantai dapat dibangun dari vektor tingkat tertinggi $\mathbf v_m$ yang memenuhi $(A-\lambda I)^m\mathbf v_m=0$ tetapi $(A-\lambda I)^{m-1}\mathbf v_m\ne0$. Ambil
+
+```math
+\mathbf v_j=(A-\lambda I)^{m-j}\mathbf v_m.
+```
+
+Tidak setiap vektor eigen dapat diperpanjang menjadi rantai panjang dua. Kita perlu agar ia terletak di citra $A-\lambda I$.
+
+Contoh $A=\operatorname{diag}(J_2(1),1)$ dengan $J_2(1)=\begin{pmatrix}1&1\\0&1\end{pmatrix}$. Nilai eigen 1 mempunyai eigenspace berbentang $\mathbf e_1,\mathbf e_3$; tetapi hanya $\mathbf e_1$ berada dalam citra $A-I$. Maka $\mathbf e_1$ dapat menjadi kepala rantai panjang dua, sementara $\mathbf e_3$ merupakan rantai panjang satu.
+
+Dalam kasus umum, teorema bentuk Jordan dari aljabar linear menjamin basis yang tersusun dari rantai yang dipilih secara konsisten. Kita tidak dapat mengasumsikan sembarang daftar vektor eigen bebas sudah cocok sebagai semua kepala rantai.
+
+##### Contoh rantai panjang tiga
+
+Untuk
+
+```math
+A=\begin{pmatrix}
+-1&1&0\\
+0&-1&1\\
+0&0&-1
+\end{pmatrix},
+```
+
+vektor basis standar merupakan rantai panjang tiga dengan $\lambda=-1$. Tiga mode:
+
+```math
+\begin{aligned}
+\mathbf x_1&=e^{-t}(1,0,0)^T,\\
+\mathbf x_2&=e^{-t}(t,1,0)^T,\\
+\mathbf x_3&=e^{-t}(t^2/2,t,1)^T.
+\end{aligned}
+```
+
+Bagi nilai awal $(2,3,4)^T$, koefisien masing-masing 2, 3, 4. Solusinya
+
+```math
+\mathbf x(t)=e^{-t}(2+3t+2t^2,\ 3+4t,\ 4)^T.
+```
+
+Faktor polinomial mengikuti hierarki rantai, bukan orde persamaan skalar yang terpisah.
+
+Untuk rantai panjang empat, suku tertinggi $t^3/3!$. Jika terdapat beberapa rantai dengan panjang berbeda pada nilai eigen yang sama, masing-masing memberi mode sebanyak panjang rantainya.
+
+#### 3. Pasangan eigen kompleks dan solusi real
+
+##### Mengambil bagian real serta imajiner
+
+Untuk matriks real $A$, nilai eigen kompleks nonreal muncul berpasangan. Jika $\lambda=p+iq$ dengan $q\ne0$ dan vektor eigen $\mathbf v=\xi+i\eta$, konjugasi persamaan $A\mathbf v=\lambda\mathbf v$ menunjukkan pasangan $p-iq$ dan $\xi-i\eta$.
+
+Fungsi kompleks waktu real $\mathbf z(t)=e^{(p+iq)t}\mathbf v$ memenuhi sistem kompleks. Karena matriks $A$ real, bagian real dan bagian imajinernya masing-masing memenuhi sistem real.
+
+Dari rumus Euler,
+
+```math
+\begin{aligned}
+\mathbf u(t)&=e^{pt}(\xi\cos qt-\eta\sin qt),\\
+\mathbf v_{\mathrm{real}}(t)&=e^{pt}(\xi\sin qt+\eta\cos qt).
+\end{aligned}
+```
+
+Tanda sinus penting: ia diperoleh dari perkalian $(\cos qt+i\sin qt)(\xi+i\eta)$.
+
+Kedua vektor $\xi,\eta$ bebas linear atas bilangan real. Jika bergantung linear, vektor eigen kompleks adalah kelipatan kompleks dari satu vektor real bukan nol. Maka vektor real itu menjadi eigenvektor dengan nilai eigen nonreal, padahal $A$ real menghasilkan vektor real: kontradiksi.
+
+Pada setiap $t$, kedua mode merupakan kombinasi vektor basis $\xi,\eta$ melalui matriks rotasi yang berskala $e^{pt}$ dan invertibel. Jadi kedua mode bebas linear.
+
+##### Bentuk blok real
+
+Dengan $S=[\xi\ \eta]$ dapat diturunkan
+
+```math
+A\xi=p\xi-q\eta,\qquad
+A\eta=q\xi+p\eta.
+```
+
+Matriks representasi terhadap basis $(\xi,\eta)$ adalah
+
+```math
+\begin{pmatrix}p&q\\-q&p\end{pmatrix}.
+```
+
+Jika basis atau pilihan eigen konjugat dibalik, tanda rotasi juga berbalik. Jangan menghafal tanda tanpa mencocokkan persamaan eigen.
+
+Untuk bentuk langsung
+
+```math
+A=\begin{pmatrix}p&-q\\q&p\end{pmatrix},
+```
+
+solusi dengan nilai awal $(a,b)^T$ adalah
+
+```math
+\mathbf x(t)=e^{pt}
+\begin{pmatrix}
+\cos qt&-\sin qt\\
+\sin qt&\cos qt
+\end{pmatrix}
+\begin{pmatrix}a\\b\end{pmatrix}.
+```
+
+Ini rotasi melawan arah jarum jam untuk $q\gt 0$ dan waktu positif, disertai skala $e^{pt}$.
+
+Dalam koordinat awal yang bukan ortonormal, kurva hasil transformasi blok rotasi dapat berbentuk elips, bukan lingkaran. Nilai eigen menentukan karakter waktu, sedangkan perubahan basis menentukan bentuk fisiknya.
+
+##### Contoh campuran real dan kompleks
+
+Pertimbangkan
+
+```math
+A=\begin{pmatrix}
+-2&-3&0\\
+3&-2&0\\
+0&0&1
+\end{pmatrix},\qquad
+\mathbf x(0)=(1,2,4)^T.
+```
+
+Dua komponen awal memberi rotasi terskala $e^{-2t}$ dengan frekuensi sudut 3. Komponen ketiga tumbuh menurut $e^t$.
+
+```math
+\mathbf x(t)=
+\begin{pmatrix}
+e^{-2t}(\cos3t-2\sin3t)\\
+e^{-2t}(\sin3t+2\cos3t)\\
+4e^t
+\end{pmatrix}.
+```
+
+Kita tidak dapat menyatakan seluruh sistem meluruh hanya karena sebagian nilai eigennya memiliki bagian real negatif.
+
+##### Rantai untuk nilai eigen kompleks berulang
+
+Jika nilai eigen kompleks mempunyai rantai panjang lebih dari satu, gunakan rumus rantai berhingga yang sama di ruang kompleks, kemudian ambil bagian real dan imajiner dari mode rantai dan pasangan konjugatnya.
+
+Setiap mode real mempunyai kombinasi suku $t^k e^{pt}\cos qt$ dan $t^k e^{pt}\sin qt$. Dengan basis Jordan kompleks yang lengkap serta pasangan konjugat, bagian real-imajiner menghasilkan basis solusi real.
+
+Pembuktiannya mengikuti kebebasan linear rantai dan fakta konjugasi mengubah rantai nilai eigen $\lambda$ menjadi rantai nilai eigen $\bar\lambda$. Satu rantai kompleks berpanjang $m$ beserta pasangan konjugat menghasilkan $2m$ arah real.
+
+#### 4. Kestabilan, rotasi dan periodisitas
+
+##### Kestabilan terhadap waktu maju
+
+Untuk sistem homogen otonom, keadaan nol adalah kesetimbangan. Kita membahas dua sifat:
+
+- stabil: perturbasi awal yang cukup kecil tetap kecil sepanjang waktu maju;
+- stabil asimtotik: selain stabil, solusi yang dimulai cukup dekat nol menuju nol.
+
+Berdasarkan semua mode Jordan, bila seluruh nilai eigen mempunyai bagian real negatif, setiap suku solusi memiliki bentuk eksponensial meluruh dikali polinomial waktu; faktor tersebut menuju nol ketika $t\to+\infty$.
+
+Karena matriks solusi kontinu pada interval waktu berhingga dan setiap mode meluruh pada ekor, terdapat batas operator seragam untuk $t\ge0$. Jadi perturbasi awal kecil tetap kecil, dan semua solusi menuju nol.
+
+Sebaliknya, bila ada nilai eigen dengan bagian real positif, mode real yang sesuai (atau mode real dari pasangan kompleks) membesar eksponensial. Maka keadaan nol tidak stabil.
+
+Jika ada nilai eigen pada sumbu imajiner, kestabilan masih mungkin jika semua blok Jordan terkait berpanjang satu dan tidak ada nilai eigen dengan bagian real positif. Mode tersebut konstan atau osilatori terbatas. Sistem stabil tetapi bukan stabil asimtotik karena ada solusi bukan nol yang tidak menuju nol.
+
+Jika ada blok Jordan panjang lebih dari satu pada sumbu imajiner, faktor $t^k$ dapat membuat mode bertumbuh, sehingga sistem tidak stabil.
+
+Penilaian ini mengikuti bentuk mode, bukan sekadar menyebut semua nilai eigen berada di kiri atau tepat pada sumbu imajiner tanpa memeriksa struktur Jordan.
+
+##### Uji jejak dan determinan untuk sistem dua dimensi
+
+Untuk matriks real $2\times2$ dengan jejak $\tau$ dan determinan $\Delta$, polinomial karakteristik adalah
+
+```math
+\lambda^2-\tau\lambda+\Delta=0.
+```
+
+Jika $\tau\lt 0$ dan $\Delta\gt 0$, nilai eigen real (jika real) memiliki tanda sama dan jumlah negatif, sehingga keduanya negatif. Jika kompleks konjugat, bagian real keduanya $\tau/2\lt 0$.
+
+Maka kedua syarat itu menjamin stabil asimtotik. Sebaliknya, jika kedua nilai eigen memiliki bagian real negatif, jumlah realnya negatif dan produk positif (untuk pasangan kompleks, sama dengan modulus kuadrat), sehingga kedua syarat terpenuhi.
+
+Jika $\Delta\lt 0$, nilai eigen real dengan tanda berlawanan. Keadaan nol tidak stabil. Tidak ada solusi periodik **nonkonstan** karena setiap komponen eigen berhubungan dengan eksponensial real bukan nol. Solusi nol tetap merupakan solusi konstan, dan secara definisi ia memenuhi persamaan periodisitas untuk sebarang periode positif.
+
+##### Matriks skew-simetris
+
+Matriks real $A$ disebut skew-simetris jika $A^T=-A$. Istilah skew menunjukkan simetri dengan perubahan tanda ketika ditranspos.
+
+Untuk dua solusi $\mathbf x,\mathbf y$ dari sistem sama,
+
+```math
+\frac{d}{dt}(\mathbf x\cdot\mathbf y)
+=(A\mathbf x)\cdot\mathbf y+\mathbf x\cdot(A\mathbf y)
+=\mathbf x^T(A^T+A)\mathbf y=0.
+```
+
+Jadi hasil kali titik terjaga. Khususnya, $\|\mathbf x(t)\|=\|\mathbf x(0)\|$.
+
+Pada matriks skew-simetris tiga dimensi,
+
+```math
+A=\begin{pmatrix}0&-c&b\\c&0&-a\\-b&a&0\end{pmatrix},
+```
+
+dengan $\omega=\sqrt{a^2+b^2+c^2}$, polinomial karakteristiknya $\lambda(\lambda^2+\omega^2)$. Jika matriks bukan nol, $\omega\gt 0$ dan ketiga nilai eigen $0,\pm i\omega$ berbeda.
+
+Arah eigen untuk nol adalah $(a,b,c)^T$. Pada bidang pelengkap ortogonal, solusi berotasi dengan frekuensi sudut $\omega$. Komponen sepanjang sumbu tetap. Maka setiap solusi nonkonstan memiliki periode $2\pi/\omega$; solusi yang hanya memiliki komponen sumbu adalah konstan.
+
+Kita juga dapat memperoleh periodisitas dari identitas $\mathbf x'=A\mathbf x$ dan mode kompleks: hanya satu frekuensi osilasi bukan nol, dan ada mode konstan.
+
+##### Bounded pada waktu maju dan mundur
+
+Jika seluruh solusi sistem real berukuran $3\times3$ terbatas baik saat $t\to+\infty$ maupun $t\to-\infty$, tidak boleh ada nilai eigen dengan bagian real bukan nol, karena salah satu arah waktu akan membuat eksponensial tumbuh. Tidak boleh ada blok Jordan panjang lebih dari satu pada sumbu imajiner, karena faktor polinomial tumbuh.
+
+Matriks real berukuran ganjil memiliki setidaknya satu nilai eigen real. Dalam kondisi ini nilai eigen real harus nol. Kemungkinannya semua nilai eigen nol semisimpel (maka $A=0$ dan semua solusi konstan), atau nol beserta pasangan $\pm i\omega$ dengan $\omega\gt 0$.
+
+Dalam kasus kedua seluruh solusi nonkonstan periodik dengan periode bersama $2\pi/\omega$.
+
+##### Beberapa frekuensi tidak otomatis periodik
+
+Dalam dimensi empat atau lebih, mungkin ada pasangan eigen $\pm i\omega_1,\pm i\omega_2$ dengan frekuensi berbeda.
+
+Jika suatu solusi benar-benar mengandung kedua mode tak nol, periode bersama $T\gt 0$ mengharuskan
+
+```math
+\omega_1T=2\pi m,\qquad
+\omega_2T=2\pi n
+```
+
+untuk bilangan bulat $m,n$.
+
+Jika rasio $\omega_1/\omega_2$ rasional, kita dapat memilih periode bersama. Jika rasio irasional, tidak ada periode positif bersama; solusi tetap terbatas tetapi bukan periodik.
+
+Contoh dua blok rotasi dengan frekuensi 1 dan $\sqrt2$, serta nilai awal bukan nol pada keduanya. Solusi berosilasi terus tanpa periode global karena rasio kedua frekuensi irasional.
+
+Jadi kestabilan, keterbatasan dan periodisitas adalah sifat yang berbeda.
+
+Bagian berikut dari bab ini mengembangkan eksponensial matriks melalui definisi dan operasi deret pangkat. Di bawah ini kita terlebih dahulu membahas matriks solusi melalui mode yang sudah diperoleh, sehingga pembuktian masalah nilai awal tidak bergantung pada manipulasi deret tak hingga.
+
+#### 9. Eksistensi dan ketunggalan global IVP melalui matriks solusi
+
+##### Matriks solusi dari basis mode
+
+Gunakan basis eigen atau rantai Jordan yang lengkap (untuk nilai eigen kompleks, gunakan mode real yang berpasangan). Konstruksi sebelumnya menghasilkan $n$ solusi $\mathbf x_1(t),\ldots,\mathbf x_n(t)$.
+
+Susun sebagai kolom:
+
+```math
+X(t)=[\mathbf x_1(t)\ \cdots\ \mathbf x_n(t)].
+```
+
+Karena setiap kolom solusi, $X'(t)=AX(t)$.
+
+Kita juga memerlukan $X(t)$ invertibel untuk setiap $t$, bukan hanya pada waktu nol.
+
+Dalam koordinat rantai Jordan, matriks kolom mode untuk blok real panjang $m$ berbentuk segitiga atas dengan diagonal $e^{\lambda t}$:
+
+```math
+e^{\lambda t}
+\begin{pmatrix}
+1&t&t^2/2!&\cdots\\
+0&1&t&\cdots\\
+0&0&1&\cdots\\
+\vdots&\vdots&\vdots&\ddots
+\end{pmatrix}.
+```
+
+Determinannya bukan nol. Untuk blok kompleks, matriks serupa memiliki blok rotasi berskala $e^{pt}$ yang invertibel pada diagonal. Dengan basis real yang dibangun dari pasangan rantai, matriks keseluruhan invertibel karena tiap blok invertibel dan perubahan basis invertibel.
+
+Sebagai alternatif, kita dapat bekerja dengan basis Jordan kompleks yang invertibel, kemudian mengambil kombinasi linear konstan untuk memperoleh basis real. Invertibilitas tetap terjaga.
+
+##### Eksistensi global
+
+Untuk sembarang $\mathbf w\in\mathbb R^n$ dan waktu awal $t_0$, definisikan
+
+```math
+\mathbf x(t)=X(t)X(t_0)^{-1}\mathbf w.
+```
+
+Semua mode didefinisikan untuk setiap $t\in\mathbb R$, sehingga fungsi ini juga terdefinisi global.
+
+Diferensiasi terhadap $t$ memberi $A X(t)X(t_0)^{-1}\mathbf w=A\mathbf x(t)$, dan nilai awalnya $\mathbf w$. Eksistensi terbukti.
+
+##### Ketunggalan melalui invers matriks yang berubah
+
+Misalkan $\mathbf y(t)$ sebarang solusi pada suatu interval yang memuat $t_0$. Karena $X(t)$ invertibel, kita dapat mengubah ke koordinat bergerak
+
+```math
+\mathbf c(t)=X(t)^{-1}\mathbf y(t).
+```
+
+Dari diferensiasi $X^{-1}X=I$,
+
+```math
+(X^{-1})'=-X^{-1}X'X^{-1}.
+```
+
+Karena $X'=AX$ dan $\mathbf y'=A\mathbf y$,
+
+```math
+\begin{aligned}
+\mathbf c'
+&=-X^{-1}AXX^{-1}\mathbf y+X^{-1}A\mathbf y\\
+&=-X^{-1}A\mathbf y+X^{-1}A\mathbf y=0.
+\end{aligned}
+```
+
+Jadi $\mathbf c(t)$ konstan. Nilai awal menentukan $\mathbf c=X(t_0)^{-1}\mathbf w$ secara tunggal.
+
+Maka setiap solusi pada interval mana pun yang memuat $t_0$ adalah pembatasan dari solusi global yang telah dibangun. Kita tidak hanya menemukan kumpulan solusi, tetapi membuktikan eksistensi dan ketunggalan global.
+
+#### 10. Matriks fundamental, propagator dan pratinjau koefisien berubah
+
+##### Matriks fundamental ternormalisasi
+
+Dengan matriks solusi invertibel $X(t)$, definisikan
+
+```math
+\Phi(t)=X(t)X(0)^{-1}.
+```
+
+Matriks $\Phi$ memenuhi
+
+```math
+\Phi'=A\Phi,\qquad \Phi(0)=I.
+```
+
+Kolom ke-$j$ adalah solusi dengan nilai awal vektor basis $\mathbf e_j$. Matriks ini disebut matriks fundamental ternormalisasi. Ia tidak bergantung pada basis mode tertentu karena ketunggalan solusi.
+
+Solusi dengan nilai awal $\mathbf x(0)=\mathbf w$ adalah $\Phi(t)\mathbf w$.
+
+Untuk matriks koefisien konstan, simbol $\Phi(t)$ nantinya akan diperlihatkan sama dengan eksponensial matriks $e^{tA}$. Pada bagian ini kita tidak menggunakan definisi deret untuk membuktikan sifat-sifat dasar $\Phi$.
+
+##### Propagator dua waktu
+
+Definisikan propagator dari waktu $s$ ke $t$ sebagai
+
+```math
+U(t,s)=X(t)X(s)^{-1}.
+```
+
+Kata *propagator* berhubungan dengan Latin *propagare*, meneruskan atau menyebarkan. Di sini ia meneruskan keadaan awal dari satu waktu ke waktu lain.
+
+Sifat-sifatnya langsung dari perkalian matriks:
+
+```math
+U(s,s)=I,\qquad U(t,s)U(s,r)=U(t,r),\qquad U(t,s)^{-1}=U(s,t).
+```
+
+Karena sistem konstan terhadap waktu, fungsi $\Phi(t-s)$ memenuhi persamaan terhadap $t$ dengan nilai identitas pada $t=s$. Dengan ketunggalan,
+
+```math
+U(t,s)=\Phi(t-s).
+```
+
+Akibatnya $\Phi(t+s)=\Phi(t)\Phi(s)$ dan $\Phi(-t)=\Phi(t)^{-1}$. Sifat ini diturunkan dari IVP dan ketunggalan, bukan dari perkalian deret.
+
+##### Contoh propagator rotasi
+
+Untuk $A=\begin{pmatrix}0&-2\\2&0\end{pmatrix}$, matriks fundamental dari mode rotasi adalah
+
+```math
+\Phi(t)=
+\begin{pmatrix}
+\cos2t&-\sin2t\\
+\sin2t&\cos2t
+\end{pmatrix}.
+```
+
+Jika $\mathbf x(s)=\mathbf w$, maka $\mathbf x(t)=\Phi(t-s)\mathbf w$.
+
+Propagator melindungi struktur geometris dari sistem. Pada contoh skew-simetris, ia ortogonal karena kolom-kolomnya memiliki hasil kali titik awal sama dengan kolom identitas.
+
+##### Koefisien yang bergantung pada waktu
+
+Pertimbangkan kemudian
+
+```math
+\mathbf x'=A(t)\mathbf x,
+```
+
+dengan $A(t)$ matriks kontinu pada interval terbuka $I$.
+
+Teorema eksistensi-ketunggalan untuk sistem linear koefisien kontinu menjamin solusi pada seluruh $I$ bagi nilai awal di $I$. Untuk memahami ketunggalannya tanpa harus menggunakan eksponensial matriks konstan, misalkan $\mathbf x_1,\mathbf x_2$ dua solusi dengan nilai awal sama. Selisihnya $\mathbf w$ memenuhi $\mathbf w'=A(t)\mathbf w$ dan $\mathbf w(t_0)=0$.
+
+Pada interval kompak kecil di sekitar $t_0$, ada batas norma operator $\|A(t)\|\le K$. Dari integrasi,
+
+```math
+\|\mathbf w(t)\|\le K|t-t_0|\max_{s} \|\mathbf w(s)\|.
+```
+
+Pilih panjang interval dari $t_0$ ke ujung kurang dari $1/K$ jika $K\gt 0$. Dengan mengambil maksimum, diperoleh maksimum nol. Jika $K=0$, kesimpulan langsung.
+
+Dengan mengulang di sekitar titik pertemuan (atau memakai fakta bahwa himpunan waktu pertemuan terbuka dan tertutup dalam interval), solusi sama di seluruh interval. Ini membuktikan ketunggalan untuk solusi yang tersedia; konstruksi eksistensi umum melalui integral berulang memerlukan pembahasan lanjutan.
+
+Jika $X(t)$ adalah matriks solusi fundamental yang telah diperoleh untuk sistem koefisien berubah, maka $U(t,s)=X(t)X(s)^{-1}$ tetap propagator yang sah. Identitas komposisi tetap. Namun pada umumnya tidak ada hubungan $U(t,s)=\Phi(t-s)$, karena sistem tidak invarian terhadap translasi waktu.
+
+##### Contoh yang tidak memakai eksponensial matriks umum
+
+Untuk ODE skalar $x'=t x$, yang juga dapat dilihat sebagai sistem berukuran satu,
+
+```math
+U(t,s)=e^{(t^2-s^2)/2}.
+```
+
+Ia tidak hanya bergantung pada selisih $t-s$. Misalnya $U(2,1)=e^{3/2}$, sedangkan $U(1,0)=e^{1/2}$, padahal selisih waktu keduanya sama.
+
+Untuk matriks berubah-waktu, rumus sederhana $\exp(\int_s^t A(u)\,du)$ tidak otomatis sah, karena matriks pada waktu berbeda dapat tidak berkomutasi.
+
+Bila $A(t)$ skew-simetris untuk setiap $t$, hasil kali titik dua solusi masih konstan. Pembuktian hanya menggunakan $A(t)^T+A(t)=0$ pada setiap waktu, sehingga tidak memerlukan koefisien konstan. Maka matriks fundamental ternormalisasi, jika telah dibangun, ortogonal sepanjang interval.
+
+Secara epistemologis, yaitu kajian tentang dasar pengetahuan dan pembuktian, kita telah memisahkan konstruksi mode, kelengkapan basis, keberadaan solusi, ketunggalan, dan representasi matriks propagator. Masing-masing memiliki alasan sendiri. Menulis simbol eksponensial matriks saja tidak menggantikan pembuktian tersebut.
+
+#### Latihan bertahap
+
+Tunjukkan hubungan eigen atau rantai yang digunakan. Untuk solusi periodik dan kestabilan, periksa mode yang aktif dan bedakan solusi konstan dari nonkonstan.
+
+
+1. Tuliskan $x_1'=2x_1-x_2$, $x_2'=3x_1+4x_2$ sebagai sistem matriks.
+2. Buktikan kombinasi linear dua solusi $\mathbf x'=A\mathbf x$ adalah solusi.
+3. Periksa bahwa jika $A\mathbf v=-3\mathbf v$, maka $e^{-3t}\mathbf v$ solusi.
+4. Selesaikan sistem $A=\operatorname{diag}(3,-2)$ dengan $\mathbf x(0)=(2,5)^T$.
+5. Selesaikan sistem $A=\begin{pmatrix}2&1\\1&2\end{pmatrix}$ dengan $\mathbf x(0)=(4,2)^T$.
+6. Selesaikan sistem soal 5 dengan nilai awal pada $t=2$ sebesar $(1,-1)^T$.
+7. Selesaikan sistem $A=\operatorname{diag}(4,4,-1)$ dengan nilai awal $(1,2,3)^T$.
+8. Mengapa nilai eigen 4 yang berulang pada soal 7 tidak menimbulkan faktor $t$?
+9. Jika $A=S\Lambda S^{-1}$ dengan $S$ konstan, turunkan sistem untuk $\mathbf y=S^{-1}\mathbf x$.
+10. Untuk $A=\begin{pmatrix}1&1\\0&2\end{pmatrix}$, tentukan dua nilai eigen dan vektor eigen.
+11. Selesaikan sistem soal 10 dengan nilai awal $(1,1)^T$.
+12. Buktikan $e^{\lambda(t-t_0)}\mathbf v$ merupakan solusi bernilai awal $\mathbf v$ di waktu $t_0$ bila $\mathbf v$ eigenvektor.
+13. Tentukan eigenspace matriks $\begin{pmatrix}3&1\\0&3\end{pmatrix}$.
+14. Temukan rantai panjang dua pada soal 13 berbasis koordinat standar.
+15. Selesaikan sistem soal 13 dengan nilai awal $(0,1)^T$.
+16. Selesaikan sistem $A=\begin{pmatrix}-2&1\\0&-2\end{pmatrix}$ dengan nilai awal $(1,3)^T$.
+17. Verifikasi dengan diferensiasi solusi pada soal 16.
+18. Untuk $A=\begin{pmatrix}0&1&0\\0&0&1\\0&0&0\end{pmatrix}$, tuliskan tiga mode rantai.
+19. Selesaikan sistem soal 18 dengan nilai awal $(1,2,4)^T$.
+20. Untuk $A=\lambda I+N$ dengan $N\mathbf e_4=\mathbf e_3$, $N\mathbf e_3=\mathbf e_2$, $N\mathbf e_2=\mathbf e_1$, $N\mathbf e_1=0$, tulis mode dengan nilai awal $\mathbf e_4$.
+21. Tentukan panjang rantai terbesar untuk $A=\operatorname{diag}(J_2(1),1)$.
+22. Jelaskan mengapa $\mathbf e_3$ pada soal 21 tidak dapat menjadi kepala rantai panjang dua.
+23. Buktikan bahwa kumpulan vektor dalam satu rantai Jordan bebas linear.
+24. Bila suatu matriks memiliki rantai panjang tiga untuk $\lambda=0$ dan rantai panjang dua untuk $\lambda=-2$ serta satu rantai panjang satu untuk $\lambda=-2$, tentukan ukuran matriks dan bentuk umum faktor waktu setiap rantai.
+25. Hitung nilai eigen $A=\begin{pmatrix}0&-3\\3&0\end{pmatrix}$.
+26. Selesaikan sistem soal 25 dengan nilai awal $(1,0)^T$.
+27. Tentukan periode minimum solusi soal 26.
+28. Selesaikan sistem $A=\begin{pmatrix}-2&-1\\1&-2\end{pmatrix}$ dengan nilai awal $(2,-1)^T$.
+29. Apakah solusi soal 28 periodik? Jelaskan.
+30. Dari $\lambda=p+iq$ dan eigenvektor $\xi+i\eta$, tuliskan kedua mode real.
+31. Untuk blok rotasi berskala $A=\begin{pmatrix}1&-2\\2&1\end{pmatrix}$, hitung solusi bernilai awal $(0,1)^T$.
+32. Tentukan apakah norma solusi soal 31 meningkat atau menurun ketika $t\gt 0$.
+33. Selesaikan sistem blok diagonal dengan blok rotasi $B=\begin{pmatrix}0&-1\\1&0\end{pmatrix}$ dan komponen scalar $-3$, nilai awal $(1,2,4)^T$.
+34. Jika nilai eigen kompleks memiliki rantai Jordan panjang dua, sebutkan bentuk faktor waktu real yang muncul.
+35. Buktikan bagian real dan bagian imajiner dari solusi kompleks masing-masing solusi real ketika $A$ real.
+36. Klasifikasikan kestabilan untuk $A=\operatorname{diag}(-1,-4)$.
+37. Klasifikasikan kestabilan untuk $A=\operatorname{diag}(-1,0)$.
+38. Klasifikasikan kestabilan untuk $A=\begin{pmatrix}0&1\\0&0\end{pmatrix}$.
+39. Klasifikasikan kestabilan untuk $A=\begin{pmatrix}-1&1\\0&-1\end{pmatrix}$.
+40. Klasifikasikan kestabilan untuk $A=\begin{pmatrix}0&-2\\2&0\end{pmatrix}$.
+41. Gunakan jejak dan determinan untuk menentukan kestabilan $A=\begin{pmatrix}-2&-1\\3&-2\end{pmatrix}$.
+42. Gunakan jejak dan determinan untuk menentukan perilaku $A=\begin{pmatrix}1&2\\2&1\end{pmatrix}$.
+43. Buktikan bila $\det A\lt 0$ untuk matriks real $2\times2$, sistem tidak memiliki solusi periodik nonkonstan.
+44. Untuk matriks skew-simetris $A$, buktikan $\|\mathbf x(t)\|$ konstan.
+45. Untuk matriks skew-simetris tiga dimensi dengan $(a,b,c)=(1,2,2)$ pada bentuk bagian 4, hitung nilai eigen dan periode solusi nonkonstan.
+46. Tuliskan satu solusi konstan pada soal 45.
+47. Jika semua solusi sistem tiga dimensi terbatas pada kedua arah waktu, jelaskan mengapa nilai eigen real harus nol.
+48. Dua blok rotasi memiliki frekuensi sudut 2 dan 3. Tentukan periode bersama bagi solusi yang aktif di keduanya.
+49. Dua blok rotasi memiliki frekuensi sudut 1 dan $\sqrt3$. Apakah solusi dengan kedua mode aktif periodik?
+50. Dua blok rotasi seperti soal 49, tetapi nilai awal nol pada blok kedua. Apakah solusi nonkonstan periodik?
+51. Untuk $A=\operatorname{diag}(1,-2)$, tulis matriks fundamental ternormalisasi $\Phi(t)$.
+52. Untuk $A=\begin{pmatrix}0&1\\0&0\end{pmatrix}$, tulis $\Phi(t)$ dari rantai.
+53. Hitung $\det\Phi(t)$ pada soal 52 dan jelaskan mengapa selalu invertibel.
+54. Untuk matriks solusi invertibel $X(t)$ dengan $X'=AX$, hitung turunan $X^{-1}$.
+55. Jika $\mathbf y$ solusi, buktikan $X^{-1}\mathbf y$ konstan.
+56. Untuk $A=\operatorname{diag}(-1,3)$, hitung propagator $U(4,2)$ dan gunakan pada nilai awal $(2,1)^T$ di waktu 2.
+57. Buktikan identitas $U(t,s)U(s,r)=U(t,r)$ dari definisi propagator.
+58. Buktikan $U(t,s)^{-1}=U(s,t)$.
+59. Mengapa untuk sistem konstan $U(t,s)=\Phi(t-s)$?
+60. Untuk $x'=2t x$, hitung propagator $U(t,s)$ dan verifikasi terhadap persamaan.
+61. Bandingkan $U(3,2)$ dan $U(1,0)$ pada soal 60. Apakah hanya selisih waktu menentukan propagator?
+62. Untuk matriks berubah-waktu yang selalu skew-simetris, buktikan hasil kali titik dua solusi tetap.
+63. Jelaskan mengapa teorema ketunggalan tetap diperlukan meskipun kita sudah menemukan $n$ solusi bebas linear.
+64. Untuk sistem konstan, jelaskan mengapa mode Jordan yang derajat polinomialnya tinggi tetap meluruh bila bagian real nilai eigennya negatif.
+
+#### Pembahasan latihan
+
+1. $\mathbf x'=A\mathbf x$ dengan $A=\begin{pmatrix}2&-1\\3&4\end{pmatrix}$.
+2. Untuk konstanta $c,d$, $(c\mathbf x+d\mathbf y)'=cA\mathbf x+dA\mathbf y=A(c\mathbf x+d\mathbf y)$.
+3. Turunan $-3e^{-3t}\mathbf v=e^{-3t}A\mathbf v$.
+4. $\mathbf x(t)=(2e^{3t},5e^{-2t})^T$.
+5. Nilai eigen 3 dan 1 dengan arah $(1,1)$ dan $(1,-1)$. Nilai awal $3(1,1)+(1,-1)$, sehingga $\mathbf x=3e^{3t}(1,1)^T+e^t(1,-1)^T$.
+6. Nilai awal merupakan eigenvektor nilai 1. Solusi $e^{t-2}(1,-1)^T$.
+7. $(e^{4t},2e^{4t},3e^{-t})^T$.
+8. Nilai eigen empat mempunyai dua vektor eigen bebas linear, sehingga basis eigen lengkap dan sistem terdiagonalkan.
+9. $\mathbf x=S\mathbf y$, maka $S\mathbf y'=AS\mathbf y=S\Lambda\mathbf y$, sehingga $\mathbf y'=\Lambda\mathbf y$.
+10. $\lambda=1$ dengan vektor $(1,0)^T$, $\lambda=2$ dengan vektor $(1,1)^T$.
+11. Nilai awal adalah eigenvektor nilai 2, sehingga $\mathbf x=e^{2t}(1,1)^T$.
+12. Diferensiasi memberi $\lambda e^{\lambda(t-t_0)}\mathbf v=Ae^{\lambda(t-t_0)}\mathbf v$. Pada $t=t_0$, faktor eksponensial satu.
+13. Nilai eigen 3, dan $(A-3I)\mathbf x=(x_2,0)^T=0$ memaksa $x_2=0$. Eigenspace bentang $\mathbf e_1$.
+14. $(A-3I)\mathbf e_2=\mathbf e_1$, $(A-3I)\mathbf e_1=0$. Rantai $(\mathbf e_1,\mathbf e_2)$.
+15. $\mathbf x=e^{3t}(t,1)^T$.
+16. $\mathbf x=e^{-2t}(1+3t,3)^T$.
+17. Turunan $e^{-2t}(1-6t,-6)^T$. Perkalian $A\mathbf x=e^{-2t}(-2(1+3t)+3,-6)^T$ sama.
+18. Nilai eigen nol. Mode $\mathbf e_1$, $\mathbf e_2+t\mathbf e_1$, $\mathbf e_3+t\mathbf e_2+t^2\mathbf e_1/2$.
+19. $\mathbf x=(1+2t+2t^2,2+4t,4)^T$.
+20. Mode $e^{\lambda t}(\mathbf e_4+t\mathbf e_3+t^2\mathbf e_2/2+t^3\mathbf e_1/6)$.
+21. Rantai terbesar panjang dua, karena blok $J_2(1)$.
+22. Citra $A-I$ hanya bentang $\mathbf e_1$. Vektor $\mathbf e_3$ tidak berada dalam citra, sehingga tidak ada $\mathbf v$ dengan $(A-I)\mathbf v=\mathbf e_3$.
+23. Jika kombinasi linear nol, pilih indeks terbesar $r$ dengan koefisien tak nol. Terapkan $(A-\lambda I)^{r-1}$, sehingga tersisa kelipatan bukan nol dari $\mathbf v_1$, kontradiksi.
+24. Ukuran $3+2+1=6$. Rantai nilai nol memberi faktor hingga $1,t,t^2/2$, rantai $-2$ panjang dua memberi $e^{-2t}$ dikali faktor 1 atau $t$, dan rantai panjang satu memberi $e^{-2t}$ tanpa faktor polinomial tambahan.
+25. $\lambda=\pm3i$.
+26. $(\cos3t,\sin3t)^T$.
+27. $2\pi/3$, karena frekuensi sudut 3.
+28. $\mathbf x(t)=e^{-2t}(2\cos t+\sin t,2\sin t-\cos t)^T$.
+29. Tidak. Norma $\sqrt5e^{-2t}$ berubah terhadap waktu dan meluruh menuju nol; lintasan bukan konstan.
+30. $e^{pt}(\xi\cos qt-\eta\sin qt)$ dan $e^{pt}(\xi\sin qt+\eta\cos qt)$.
+31. $e^t(-\sin2t,\cos2t)^T$.
+32. Normanya $e^t$, meningkat.
+33. $(\cos t-2\sin t,\sin t+2\cos t,4e^{-3t})^T$.
+34. Kombinasi dari $e^{pt}\cos qt$, $e^{pt}\sin qt$, $t e^{pt}\cos qt$, dan $t e^{pt}\sin qt$ dikali vektor real koefisien.
+35. Tulis $\mathbf z=\mathbf u+i\mathbf v$. Karena $A$ real, $\mathbf u'+i\mathbf v'=A\mathbf u+iA\mathbf v$. Kesamaan bagian real dan imajiner memberi dua sistem yang sama.
+36. Stabil asimtotik; kedua nilai eigen negatif.
+37. Stabil tetapi bukan stabil asimtotik; mode nol konstan untuk nilai awal pada arah kedua.
+38. Tidak stabil, karena blok Jordan nilai nol panjang dua memberi solusi pertumbuhan linear $t$.
+39. Stabil asimtotik. Walau ada faktor $t$, $te^{-t}$ menuju nol dan terbatas.
+40. Stabil bukan asimtotik. Semua solusi berotasi dengan norma tetap; solusi bukan nol tidak menuju nol.
+41. Jejak $-4\lt 0$, determinan $4+3=7\gt 0$. Stabil asimtotik.
+42. Determinan $1-4=-3\lt 0$. Nilai eigen berbeda tanda dan real, sehingga sistem tidak stabil (sadel).
+43. Nilai eigen real dengan tanda berlawanan dan bukan nol. Dalam basis eigen, solusi memiliki komponen $c_je^{\lambda_jt}$. Jika periodik dengan periode positif, setiap komponen memerlukan $c_j=0$ karena $e^{\lambda_jT}\ne1$. Maka hanya solusi nol yang periodik dalam arti konstan.
+44. Diferensiasi $\|\mathbf x\|^2=\mathbf x^T\mathbf x$ memberi $\mathbf x^T(A^T+A)\mathbf x=0$, sehingga norma kuadrat konstan dan norma juga konstan.
+45. $\omega=\sqrt{1+4+4}=3$. Nilai eigen $0,\pm3i$, periode semua solusi nonkonstan $2\pi/3$.
+46. Fungsi konstan $\mathbf x=(1,2,2)^T$ karena $A(a,b,c)^T=0$.
+47. Matriks real berukuran tiga memiliki polinomial karakteristik real berderajat ganjil, sehingga setidaknya satu akar real. Jika nilainya bukan nol, mode eksponensial tumbuh pada waktu maju atau mundur, bertentangan dengan keterbatasan.
+48. $2T=2\pi m$ dan $3T=2\pi n$. Pilih $T=2\pi$, sehingga $m=2,n=3$. Ini juga periode positif bersama terkecil.
+49. Tidak. Jika periode bersama ada, rasio frekuensi harus rasional, padahal $1/\sqrt3$ irasional.
+50. Ya. Hanya mode frekuensi 1 yang aktif, sehingga periode $2\pi$ bagi solusi bukan nol pada blok pertama.
+51. $\Phi(t)=\operatorname{diag}(e^t,e^{-2t})$.
+52. $\Phi(t)=\begin{pmatrix}1&t\\0&1\end{pmatrix}$.
+53. Determinan selalu satu. Karena bukan nol, matriks invertibel untuk semua waktu.
+54. Dari $(X^{-1}X)'=0$, diperoleh $(X^{-1})'X+X^{-1}X'=0$, sehingga $(X^{-1})'=-X^{-1}X'X^{-1}=-X^{-1}A$.
+55. Turunan $(X^{-1}\mathbf y)'=-X^{-1}A\mathbf y+X^{-1}A\mathbf y=0$. Jadi vektor konstan.
+56. Selisih waktu dua, propagator $\operatorname{diag}(e^{-2},e^6)$. Hasil $(2e^{-2},e^6)^T$.
+57. $U(t,s)U(s,r)=X(t)X(s)^{-1}X(s)X(r)^{-1}=X(t)X(r)^{-1}=U(t,r)$.
+58. $U(t,s)U(s,t)=U(t,t)=I$, dan urutan sebaliknya juga identitas.
+59. $\Phi(t-s)$ memenuhi $d\Phi(t-s)/dt=A\Phi(t-s)$ dan nilainya $I$ saat $t=s$. Ketunggalan IVP matriks kolom demi kolom memberi kesamaan dengan $U(t,s)$.
+60. $U(t,s)=\exp(\int_s^t2u\,du)=e^{t^2-s^2}$. Turunan terhadap waktu $t$ adalah $2tU$, dan $U(s,s)=1$.
+61. $U(3,2)=e^5$, sedangkan $U(1,0)=e$. Selisih waktu sama tetapi propagator berbeda karena koefisien bergantung pada waktu.
+62. $(\mathbf x\cdot\mathbf y)'=\mathbf x^T(A(t)^T+A(t))\mathbf y=0$.
+63. Kebebasan linear dan matriks awal invertibel menjamin bahwa untuk setiap nilai awal ada solusi dalam keluarga tersebut. Ketunggalan diperlukan untuk menyimpulkan bahwa tidak ada solusi lain yang memenuhi nilai awal sama di luar keluarga.
+64. Untuk $p\lt 0$ dan pangkat tetap $k$, limit $t^ke^{pt}=t^k/e^{|p|t}=0$, misalnya melalui dominasi eksponensial atas polinomial. Faktor sinus dan kosinus terbatas tidak mengubah limit itu.
+
+#### Evaluasi mandiri
+
+Setiap soal bernilai empat poin. Dalam persamaan mode, tunjukkan bagaimana nilai eigen atau kondisi rantai menentukan bentuk solusi. Untuk propagator, jangan bergantung pada definisi eksponensial matriks yang belum dibuktikan pada bagian ini.
+
+1. Selesaikan sistem $A=\begin{pmatrix}4&1\\1&4\end{pmatrix}$ dengan nilai awal $(3,5)^T$ menggunakan basis eigen.
+2. Selesaikan sistem $A=\begin{pmatrix}-2&1&0\\0&-2&1\\0&0&-2\end{pmatrix}$ dengan nilai awal $(1,2,3)^T$, lalu nyatakan kestabilannya.
+3. Buktikan rumus mode rantai Jordan umum $\mathbf x_j(t)=e^{\lambda t}\sum_{k=0}^{j-1}t^k\mathbf v_{j-k}/k!$.
+4. Selesaikan sistem $A=\begin{pmatrix}-1&-3\\3&-1\end{pmatrix}$ dengan nilai awal $(2,1)^T$, dan jelaskan perilaku norma.
+5. Buktikan bahwa dua mode real dari satu pasangan eigen kompleks adalah bebas linear jika bagian imajiner nilai eigen bukan nol.
+6. Untuk sistem real dua dimensi, buktikan $\tau\lt 0,\Delta\gt 0$ mengakibatkan stabil asimtotik, termasuk eigen berulang. Apakah $\tau=0,\Delta\gt 0$ menjamin stabil asimtotik?
+7. Pada matriks skew-simetris tiga dimensi dengan $a=2,b=1,c=2$, tentukan periode nonkonstan dan buktikan norma tetap.
+8. Buktikan solusi nonkonstan dalam dua blok rotasi frekuensi 1 dan $\sqrt2$ tidak periodik jika kedua blok aktif, tetapi norma tetap terbatas.
+9. Andaikan matriks solusi $X(t)$ invertibel dan memenuhi $X'=AX$. Buktikan ketunggalan solusi dari identitas turunan invers, lalu rumuskan solusi IVP.
+10. Buktikan sifat komposisi, invers dan translasi waktu propagator sistem konstan. Berikan satu contoh yang menunjukkan translasi waktu tidak berlaku umum bagi koefisien berubah.
+
+#### Pembahasan evaluasi
+
+**1.** Nilai eigen 5 dan 3, dengan vektor eigen $(1,1)^T$ dan $(1,-1)^T$. Nilai awal $(3,5)$ memenuhi $c_1+c_2=3$, $c_1-c_2=5$, sehingga $c_1=4,c_2=-1$. Solusi
+
+```math
+\mathbf x(t)=4e^{5t}(1,1)^T-e^{3t}(1,-1)^T.
+```
+
+**2.** Rantai Jordan panjang tiga untuk nilai eigen -2 adalah basis koordinat standar. Mode berkoefisien awal 1, 2, 3 menghasilkan
+
+```math
+\mathbf x(t)=e^{-2t}(1+2t+3t^2/2,\ 2+3t,\ 3)^T.
+```
+
+Semua nilai eigen -2; faktor polinomial tumbuh lebih lambat daripada peluruhan eksponensial. Seluruh mode tetap terbatas dan menuju nol untuk waktu maju, jadi stabil asimtotik.
+
+**3.** Dari rantai, $(A-\lambda I)\mathbf v_\ell=\mathbf v_{\ell-1}$ untuk $\ell\ge2$, dan nol pada $\ell=1$. Diferensiasi mode memberi
+
+```math
+\mathbf x_j'=\lambda\mathbf x_j+
+e^{\lambda t}\sum_{k=1}^{j-1}\frac{t^{k-1}}{(k-1)!}\mathbf v_{j-k}.
+```
+
+Di sisi lain, $A\mathbf x_j$ sama dengan $\lambda\mathbf x_j$ ditambah
+
+```math
+e^{\lambda t}\sum_{k=0}^{j-2}\frac{t^k}{k!}\mathbf v_{j-k-1}.
+```
+
+Kedua jumlah sama setelah pergeseran indeks, sehingga $\mathbf x_j'=A\mathbf x_j$. Pada waktu nol, mode bernilai $\mathbf v_j$.
+
+**4.** Matriks memiliki bentuk blok rotasi dengan $p=-1,q=3$. Solusi
+
+```math
+\mathbf x(t)=e^{-t}
+\begin{pmatrix}
+2\cos3t-\sin3t\\
+2\sin3t+\cos3t
+\end{pmatrix}.
+```
+
+Norma rotasi dari $(2,1)^T$ tetap $\sqrt5$, kemudian dikali $e^{-t}$. Jadi norma $\sqrt5e^{-t}$ meluruh menuju nol.
+
+**5.** Misalkan $\lambda=p+iq$, $q\ne0$, dan eigenvektor $\xi+i\eta$. Jika $\xi,\eta$ bergantung linear atas real, eigenvektor kompleks tersebut merupakan kelipatan kompleks dari satu vektor real bukan nol. Maka vektor real itu memiliki nilai eigen nonreal, mustahil karena $A$ real. Karena keduanya bebas linear, pasangan mode pada setiap waktu didapat dari mereka melalui matriks rotasi berskala $e^{pt}\ne0$, yang invertibel. Jadi kedua mode real bebas linear.
+
+**6.** Polinomial karakteristik $\lambda^2-\tau\lambda+\Delta$. Jika akar real, produk positif berarti tanda sama, jumlah negatif berarti keduanya negatif. Jika konjugat kompleks, bagian real masing-masing $\tau/2\lt 0$. Dengan demikian semua mode, termasuk yang memiliki faktor Jordan $t^k$, meluruh. Kestabilan asimtotik mengikuti dari keterbatasan operator waktu maju dan peluruhan semua mode. Untuk $\tau=0,\Delta\gt 0$, nilai eigen $\pm i\sqrt\Delta$ berbeda dan bagian real nol. Mode osilatori terbatas tetapi tidak menuju nol, sehingga stabil tetapi bukan stabil asimtotik.
+
+**7.** $\omega=\sqrt{2^2+1^2+2^2}=3$. Nilai eigen $0,\pm3i$ sehingga periode solusi nonkonstan $2\pi/3$. Karena $A^T=-A$, diferensiasi norma kuadrat memberi $\mathbf x^T(A^T+A)\mathbf x=0$, maka norma tetap.
+
+**8.** Jika kedua blok aktif, suatu periode $T\gt 0$ harus memenuhi $T=2\pi m$ dan $\sqrt2T=2\pi n$ bagi bilangan bulat $m,n$ positif. Pembagian memberi $\sqrt2=n/m$, bertentangan dengan irasionalitas. Kedua blok adalah rotasi, sehingga normanya tetap dan solusi keseluruhan terbatas walaupun tidak periodik.
+
+**9.** Jika $\mathbf y$ adalah solusi, definisikan $\mathbf c=X^{-1}\mathbf y$. Identitas $(X^{-1})'=-X^{-1}X'X^{-1}=-X^{-1}A$ memberi $\mathbf c'=-X^{-1}A\mathbf y+X^{-1}A\mathbf y=0$. Jadi $\mathbf c$ konstan. Nilai awal $\mathbf y(t_0)=\mathbf w$ menentukan $\mathbf c=X(t_0)^{-1}\mathbf w$. Dengan demikian solusi unik
+
+```math
+\mathbf y(t)=X(t)X(t_0)^{-1}\mathbf w.
+```
+
+Ekspresi ini juga langsung memenuhi sistem dan nilai awal, sehingga membuktikan eksistensi pada seluruh interval tempat matriks solusi invertibel tersedia.
+
+**10.** Definisikan $U(t,s)=X(t)X(s)^{-1}$. Perkalian langsung memberikan $U(t,s)U(s,r)=U(t,r)$, $U(s,s)=I$ dan $U(t,s)^{-1}=U(s,t)$. Untuk $A$ konstan, $\Phi(t-s)$ memenuhi $d\Phi(t-s)/dt=A\Phi(t-s)$ dengan nilai identitas saat $t=s$. Ketunggalan memberi $U(t,s)=\Phi(t-s)$.
+
+Sebagai contoh koefisien berubah, ambil $x'=t x$. Propagatornya $U(t,s)=e^{(t^2-s^2)/2}$, sehingga $U(2,1)=e^{3/2}$ berbeda dari $U(1,0)=e^{1/2}$ meski selisih waktu sama.
+
+##### Kriteria penguasaan
+
+Target minimal $32/40$. Kembali ke rantai Jordan bila soal 2–3 masih keliru. Ulangi bagian pasangan eigen kompleks dan kestabilan jika soal 4–8 belum dikuasai. Pada soal 9–10, bedakan eksistensi konstruksi matriks solusi dari pembuktian ketunggalan dan sifat propagator.
+
+#### Referensi dan audit cakupan
+
+R5b Philip Korman, *Lectures on Linear Algebra and its Applications*, revisi 20 Agustus 2023, §§6.1–6.4 hlm. 192–228: solusi mode eigen real, nilai eigen berulang, pasangan eigen kompleks, kestabilan, sistem periodik tiga dimensi, rantai Jordan dan matriks fundamental. Sumber resmi: https://homepages.uc.edu/~kormanp/Text1.pdf.
+
+Pembuktian mode rantai melalui diferensiasi jumlah berhingga, ketunggalan melalui turunan invers, dan perbedaan keterbatasan dengan periodisitas memperjelas dasar argumen. Syarat penting bahwa tidak semua eigenvektor dapat diperpanjang menjadi kepala rantai (meskipun multiplisitas berulang) dibuat eksplisit. Contoh frekuensi tak sebanding dan propagator dua waktu merupakan pengembangan pedagogis. Semua contoh serta latihan baru. Definisi eksponensial matriks melalui deret dan operasi matriks terkait, estimasi norma, serta pembahasan nonhomogen akan dikembangkan di bagian tersendiri.
+
+### Bab 22.1 B — Eksponensial matriks dan sistem dengan akar berulang
+
+**Cakupan:** CII22.05–08. Prasyarat: Aljabar Linear (norma, keserupaan, determinan, bentuk Jordan), deret pangkat, bilangan kompleks, serta sistem linear homogen sebelumnya.
+
+**Sumber:** R5b, Philip Korman, *Lectures on Linear Algebra and its Applications*, revisi resmi 20 Agustus 2023, [naskah penulis](https://homepages.uc.edu/~kormanp/Text1.pdf), §6.3 hlm. 207–213 dan §6.4 hlm. 214–228. R4 Spivak, *Calculus*, edisi 4, Bab 24 dan 27 sebagai landasan analisis deret pangkat real dan kompleks yang telah dibahas. Hasil aljabar Jordan (termasuk keberadaan rantai yang kompatibel) dibuktikan di domain Aljabar Linear; di sini kita menggunakannya untuk memecahkan sistem diferensial. Seluruh contoh dan soal berikut dikembangkan secara mandiri.
+
+#### CII22.05 — Definisi eksponensial matriks dan pembuktian konvergensi
+
+##### Mengapa bukan eksponensial setiap elemen?
+
+Pada persamaan skalar $x'=ax$ dengan $x(0)=x_0$, solusi adalah $e^{at}x_0$.
+
+Untuk sistem $x'=Ax$, vektor $x(t)$ memiliki $d$ komponen dan $A$ matriks persegi $d\times d$. Kita ingin formula yang sejenis, tetapi perkalian $A$ dengan $x$ menggabungkan banyak komponen sekaligus.
+
+Definisi yang tepat menggunakan deret pangkat:
+
+```math
+e^{At}=\exp(tA)=\sum_{k=0}^\infty\frac{t^kA^k}{k!}.
+```
+
+Di sini $A^0=I_d$, identitas, dan $A^k$ adalah perkalian matriks berulang, bukan pemangkatan setiap entri.
+
+Untuk matriks nol $O$, semua pangkat positif nol, sehingga $e^O=I_d$. Jika kita mengambil eksponensial setiap entri nol, hasilnya matriks penuh angka satu, berbeda dari identitas. Ini menunjukkan bahwa dua operasi tersebut berbeda secara mendasar.
+
+**Istilah.** *Eksponensial* berkaitan dengan eksponen, dari Latin *exponere* (menempatkan atau mengungkapkan). *Deret matriks* merupakan deret dalam ruang vektor matriks. Kita tetap harus membuktikan bahwa limit ada, seperti saat mendefinisikan eksponensial skalar.
+
+##### Norma Frobenius
+
+Untuk matriks real atau kompleks $A=(a_{ij})$,
+
+```math
+\|A\|_F=\left(\sum_{i,j}|a_{ij}|^2\right)^{1/2}.
+```
+
+Norma ini adalah panjang Euclidean ketika seluruh entri matriks dibaca sebagai satu vektor. Nama Frobenius menghormati Ferdinand Georg Frobenius (1849–1917).
+
+Sifat segitiga mengikuti ketaksamaan Cauchy–Schwarz pada vektor entri. Untuk setiap $x$, Cauchy–Schwarz per baris memberi
+
+```math
+\|Ax\|_2^2
+=\sum_i\left|\sum_j a_{ij}x_j\right|^2
+\le\sum_i\sum_j|a_{ij}|^2\,\|x\|_2^2
+=\|A\|_F^2\|x\|_2^2.
+```
+
+Untuk matriks $B$ dengan kolom $b_j$, maka
+
+```math
+\|AB\|_F^2=\sum_j\|Ab_j\|_2^2
+\le\|A\|_F^2\sum_j\|b_j\|_2^2
+=\|A\|_F^2\|B\|_F^2.
+```
+
+Jadi $\|AB\|_F\le\|A\|_F\|B\|_F$; sifat ini disebut submultiplikatif.
+
+Namun $\|I_d\|_F=\sqrt d$, bukan satu kecuali $d=1$. Ini penting untuk suku konstan deret.
+
+Norma operator Euclidean didefinisikan sebagai
+
+```math
+\|A\|_2=\sup_{\|x\|_2=1}\|Ax\|_2.
+```
+
+Definisi memberi $\|Ax\|_2\le\|A\|_2\|x\|_2$; penerapan dua kali memberi submultiplikativitas. Untuk identitas, $\|I_d\|_2=1$.
+
+Dua norma ini tidak identik. Dari pembuktian tadi, $\|A\|_2\le\|A\|_F$.
+
+##### Konvergensi, termasuk satu koreksi sumber
+
+Untuk $k\ge1$, submultiplikativitas Frobenius memberi $\|A^k\|_F\le\|A\|_F^k$. Maka
+
+```math
+\sum_{k=0}^\infty\left\|\frac{t^kA^k}{k!}\right\|_F
+\le\sqrt d+\sum_{k=1}^\infty\frac{(|t|\|A\|_F)^k}{k!}
+=\sqrt d+e^{|t|\|A\|_F}-1.
+```
+
+Jumlah kanan hingga bagi setiap $t$ real atau kompleks.
+
+Setiap entri mempunyai modulus dibatasi norma Frobenius. Dengan pembandingan, setiap deret entri konvergen mutlak. Karena hanya ada $d^2$ entri, limit entri juga memberi limit dalam norma Frobenius.
+
+**Koreksi R5b hlm. 211 dan 213, khususnya latihan 11:** ketaksamaan $\|e^A\|_F\le e^{\|A\|_F}$ tidak benar untuk semua matriks, sebab untuk $A=O$ dan $d\gt 1$, ruas kiri $\sqrt d$ dan ruas kanan satu. Ketaksamaan yang benar adalah bentuk $\sqrt d+e^{\|A\|_F}-1$ di atas. Bila menggunakan norma operator, kita boleh menulis
+
+```math
+\|e^{At}\|_2\le e^{|t|\|A\|_2},
+```
+
+karena suku identitas sekarang memiliki norma satu.
+
+##### Konvergensi seragam pada interval kompak
+
+Pada $|t|\le T$, batas norma suku untuk $k\ge1$ adalah $(T\|A\|_F)^k/k!$. Deret batas konvergen dan tidak bergantung pada $t$. Maka ekor deret matriks mengecil seragam pada interval ini (uji M Weierstrass per entri atau estimasi langsung).
+
+Deret calon turunan memiliki suku
+
+```math
+\frac{t^{k-1}A^k}{(k-1)!},\qquad k\ge1,
+```
+
+dan normanya paling besar $\|A\|_F(T\|A\|_F)^{k-1}/(k-1)!$ pada interval tersebut. Deret turunan juga seragam konvergen.
+
+Bukti termwise: jumlah parsial $S_n(t)$ polinom matriks memenuhi $S_n(t)=I+\int_0^t S_n'(s)\,ds$. Karena $S_n'$ menuju fungsi kontinu $H$ seragam pada interval kompak, integralnya menuju integral $H$, dengan galat dibatasi panjang interval kali galat seragam. Ambil limit dan gunakan teorema dasar kalkulus. Jadi $E(t)=e^{At}$ terdiferensialkan dan
+
+```math
+E'(t)=\sum_{k=1}^\infty\frac{t^{k-1}A^k}{(k-1)!}=Ae^{At}=e^{At}A.
+```
+
+Kesamaan terakhir karena setiap pangkat $A$ komutatif dengan $A$ sendiri. Dengan mengulangi, $E^{(j)}(t)=A^je^{At}$.
+
+**Makna pengetahuan.** Tanpa konvergensi seragam atau estimasi turunan yang sesuai, memindah turunan ke dalam deret tak hingga bukan aturan otomatis. Di sini kita telah menunjukkan batas yang membenarkan perpindahan.
+
+#### CII22.06 — Hukum eksponensial, sistem awal, dan komutasi
+
+##### Matriks yang saling komutatif
+
+Dua matriks berukuran sama komutatif bila $AB=BA$. Istilah *komutatif* dari Latin *commutare*, menukar.
+
+Jika $A$ dan $B$ komutatif, identitas binomial $(A+B)^n=\sum_{k=0}^n\binom nkA^kB^{n-k}$ berlaku melalui induksi, karena faktor boleh ditukar.
+
+Perkalian dua deret eksponensial menghasilkan jumlah ganda yang mutlak konvergen dalam norma (gunakan submultiplikativitas dan hasil konvergensi). Kelompokkan menurut jumlah indeks:
+
+```math
+e^Ae^B=\sum_{n=0}^\infty\sum_{k=0}^n\frac{A^kB^{n-k}}{k!(n-k)!}
+=\sum_{n=0}^\infty\frac{(A+B)^n}{n!}=e^{A+B}.
+```
+
+Ini membuktikan $e^{A+B}=e^Ae^B=e^Be^A$ jika $AB=BA$. Tidak berarti syarat komutasi diperlukan untuk setiap kesamaan kebetulan pada satu nilai parameter, tetapi tanpa syarat itu identitas tidak terjamin.
+
+**Contoh nonkomutatif.** Ambil
+
+```math
+A=\begin{pmatrix}0&2\\0&0\end{pmatrix},
+\qquad B=\begin{pmatrix}0&0\\1&0\end{pmatrix}.
+```
+
+Karena $A^2=B^2=O$,
+
+```math
+e^A=I+A,\qquad e^B=I+B,\qquad
+e^Ae^B=\begin{pmatrix}3&2\\1&1\end{pmatrix}.
+```
+
+Tetapi $C=A+B$ memenuhi $C^2=2I$. Pemisahan suku genap dan ganjil memberi
+
+```math
+e^C=\cosh(\sqrt2)I+\frac{\sinh(\sqrt2)}{\sqrt2}C.
+```
+
+Kedua entri diagonal $e^C$ sama; entri diagonal $e^Ae^B$ adalah tiga dan satu. Jadi kedua hasil berbeda.
+
+##### Identitas, kebalikan, kelompok satu parameter
+
+Karena $A$ dan $-A$ komutatif, $e^Ae^{-A}=I$. Dengan demikian $e^A$ invertibel untuk setiap matriks persegi $A$, walaupun $A$ sendiri singular.
+
+Secara khusus,
+
+```math
+(e^{At})^{-1}=e^{-At},\qquad
+e^{At}e^{As}=e^{A(t+s)}.
+```
+
+Fungsi waktu $E(t)=e^{At}$ mempunyai sifat kelompok satu parameter: $E(0)=I$, $E(s+t)=E(s)E(t)$, dan $E(-t)=E(t)^{-1}$. Untuk $t\ge0$ saja, kita menyebut keluarga ini semikelompok.
+
+Untuk bilangan bulat $m$, $(e^A)^m=e^{mA}$ termasuk $m=0$ dan bilangan negatif, dari identitas tersebut.
+
+##### Solusi sistem dan keunikan
+
+Untuk matriks konstan $A$ dan data awal $x(t_0)=x_0$,
+
+```math
+x(t)=e^{A(t-t_0)}x_0
+```
+
+memenuhi $x'=Ax$ dan data awal karena $E'=AE$ serta $E(0)=I$.
+
+Buktikan tidak ada solusi lain. Untuk solusi apa pun $x(t)$ pada interval yang memuat $t_0$, definisikan $v(t)=e^{-A(t-t_0)}x(t)$.
+
+```math
+v'=-Ae^{-A(t-t_0)}x+e^{-A(t-t_0)}Ax=0.
+```
+
+Maka $v(t)$ konstan sama dengan $x_0$. Kalikan kembali dengan $e^{A(t-t_0)}$ untuk memperoleh formula tadi.
+
+Ini pembuktian eksistensi dan keunikan khusus sistem linear homogen berkoefisien konstan. Untuk $A=A(t)$ yang berubah, pada umumnya $\exp(\int A(t)\,dt)$ tidak langsung memberikan solusi; matriks pada waktu berbeda mungkin tidak komutatif.
+
+**Matriks fundamental.** Kolom dari $E(t)$ adalah solusi dengan data awal masing-masing vektor standar. Matriksnya invertibel, sehingga kolom independen pada setiap waktu. Kita menyebut $E(t)$ matriks fundamental ternormalisasi pada nol. Sebuah matriks fundamental lain dapat ditulis $E(t)C$ dengan $C$ konstan invertibel; ia tidak harus sama dengan identitas pada nol.
+
+##### Contoh terhitung: diagonal, rotasi, dan proyektor
+
+Jika $D=\operatorname{diag}(2,-3,0)$,
+
+```math
+e^{Dt}=\operatorname{diag}(e^{2t},e^{-3t},1).
+```
+
+Jika $J=\begin{pmatrix}0&-1\\1&0\end{pmatrix}$, maka $J^2=-I$. Pisahkan suku genap dan ganjil:
+
+```math
+e^{\theta J}=\cos\theta\,I+\sin\theta\,J
+=\begin{pmatrix}\cos\theta&-\sin\theta\\\sin\theta&\cos\theta\end{pmatrix}.
+```
+
+Jadi eksponensial matriks dapat merupakan rotasi, bukan pertumbuhan.
+
+Jika $P^2=P$ (proyektor idempoten), pangkat positif semua $P$, sehingga
+
+```math
+e^{tP}=I+(e^t-1)P.
+```
+
+Pada citra $P$, faktor skala $e^t$; pada kernel $P$, faktor satu. Perhatikan bahwa $\exp(tP)$ sendiri bukan proyektor pada umumnya.
+
+#### CII22.07 — Keserupaan, spektrum, determinan, simetri, dan sinus matriks
+
+##### Keserupaan dan vektor eigen
+
+Jika $A=SBS^{-1}$ dengan $S$ invertibel, induksi memberi $A^k=SB^kS^{-1}$, termasuk $k=0$. Karena perkalian matriks tetap kontinu dalam norma, mengambil limit memberi
+
+```math
+e^{At}=Se^{Bt}S^{-1}.
+```
+
+Khususnya untuk diagonalizable $A=SDS^{-1}$, kita menghitung eksponensial diagonal $D$ lalu mengubah basis kembali.
+
+Jika $Av=\lambda v$, $v\ne0$, maka $A^kv=\lambda^kv$, sehingga $e^{At}v=e^{t\lambda}v$. Setiap vektor eigen $A$ juga vektor eigen $e^{At}$.
+
+Arah kebalikannya tidak otomatis. Sebagai contoh, rotasi $J$ dengan $J^2=-I$ memenuhi $e^{2\pi J}=I$. Setiap vektor nonnol merupakan vektor eigen eksponensial tersebut, tetapi tidak setiap vektor merupakan vektor eigen $J$ (bahkan tidak ada vektor eigen real nonnol).
+
+Untuk menyatakan seluruh spektrum, termasuk multiplicity, gunakan bentuk segitiga atas atas $\mathbb C$ (atau bentuk Jordan dari Aljabar Linear). Jika entri diagonal $B$ adalah $\lambda_j$, maka semua $B^k$ segitiga atas dengan diagonal $\lambda_j^k$. Jadi $e^B$ segitiga atas dengan entri diagonal $e^{\lambda_j}$. Spektrum eksponensial persis keluarga tersebut, dihitung dengan multiplicity, meskipun beberapa nilai dapat berimpit.
+
+##### Determinan dan trace
+
+*Trace* atau jejak matriks ialah jumlah entri diagonal. Trace invarian terhadap keserupaan.
+
+Dengan bentuk segitiga atas tadi,
+
+```math
+\det(e^{At})=\prod_{j=1}^d e^{t\lambda_j}
+=e^{t\sum_j\lambda_j}
+=e^{t\operatorname{tr}A}.
+```
+
+Pembuktian ini tidak memerlukan $A$ diagonalizable. Untuk real $A$ dan $t$ real, determinan selalu positif.
+
+Contoh $A=\begin{pmatrix}2&1\\0&-5\end{pmatrix}$ memiliki trace $-3$. Maka $\det(e^{At})=e^{-3t}$, walaupun kita belum menghitung entri luar diagonal. Ini dapat menjadi pemeriksaan independen.
+
+##### Transpose, simetris dan skew-simetris
+
+Karena $(A^k)^T=(A^T)^k$, transposisi per suku memberi
+
+```math
+(e^A)^T=e^{A^T}.
+```
+
+Untuk matriks real simetris $A^T=A$, eksponensial juga simetris. Ia positif definit untuk semua $t$ real:
+
+```math
+x^Te^{At}x
+=x^T(e^{At/2})^Te^{At/2}x
+=\|e^{At/2}x\|_2^2\gt 0\qquad(x\ne0).
+```
+
+Ketaksamaan ketat mengikuti invertibilitas eksponensial.
+
+Untuk real skew-simetris, $A^T=-A$, maka
+
+```math
+(e^{At})^Te^{At}=e^{-At}e^{At}=I.
+```
+
+Jadi eksponensial ortogonal. Selain itu trace $A=0$ karena diagonal skew-simetris nol, maka determinan eksponensial satu. Untuk solusi $x'=Ax$ dengan $A$ demikian, panjang dan produk titik dua solusi dipertahankan.
+
+Bahkan jika $A=A(t)$ skew-simetris setiap waktu dan kontinu, kita dapat membuktikan konservasi produk titik tanpa formula eksponensial:
+
+```math
+\frac{d}{dt}(x^Ty)=x^T(A(t)^T+A(t))y=0.
+```
+
+Matriks fundamental yang identitas pada awal memiliki kolom ortonormal sepanjang waktu. Matriks fundamental sembarang dengan kolom awal tidak ortonormal tidak wajib ortogonal; normalisasi adalah hipotesis penting.
+
+##### Fungsi trigonometrik matriks
+
+Definisikan
+
+```math
+\sin A=\sum_{k=0}^\infty\frac{(-1)^kA^{2k+1}}{(2k+1)!},\qquad
+\cos A=\sum_{k=0}^\infty\frac{(-1)^kA^{2k}}{(2k)!}.
+```
+
+Kedua deret mutlak konvergen melalui batas norma eksponensial, dengan suku identitas terpisah untuk norma Frobenius.
+
+Semua pangkat matriks yang sama komutatif, sehingga Euler matriks berlaku:
+
+```math
+e^{iA}=\cos A+i\sin A.
+```
+
+Kita juga memperoleh $\sin^2A+\cos^2A=I$ dengan formula eksponensial dan $e^{iA}e^{-iA}=I$.
+
+Diferensiasi terhadap skalar $t$ memberi
+
+```math
+\frac{d}{dt}\sin(tA)=A\cos(tA),\qquad
+\frac{d}{dt}\cos(tA)=-A\sin(tA).
+```
+
+Pembuktian batas seragam sama dengan deret eksponensial.
+
+**Contoh nilpoten.** Jika $K^4=O$, maka $\sin(tK)=tK-t^3K^3/6$ dan $\cos(tK)=I-t^2K^2/2$. Untuk matriks nilpoten tidak perlu menghitung ekor tak hingga karena semua pangkat berikutnya nol.
+
+Jangan menggunakan batas skalar real $|\sin t|\le1$ sebagai batas universal norma sinus matriks. Untuk $J$ rotasi di atas, $\sin(tJ)=\sinh(t)J$, yang normanya tumbuh ketika $t$ membesar.
+
+#### CII22.08 — Rantai Jordan, realifikasi, dan dua konsep peluruhan
+
+##### Rantai vektor eigen diperumum
+
+Jika akar $\lambda$ berulang, eigenspace dapat memiliki dimensi kurang dari multiplicity aljabar. Di sini hasil Aljabar Linear tentang basis rantai Jordan diperlukan.
+
+Tetapkan $N=A-\lambda I$. Sebuah vektor $w_m$ berperingkat generalisasi $m$ berarti
+
+```math
+N^m w_m=0,\qquad N^{m-1}w_m\ne0.
+```
+
+Tetapkan $w_{m-1}=Nw_m,\ldots,w_1=N^{m-1}w_m$. Dengan demikian $Nw_1=0$ dan $Nw_j=w_{j-1}$ untuk $j\ge2$.
+
+Rantai independen: bila $\sum_{j=1}^m c_jw_j=0$, aplikasikan $N^{m-1}$ untuk memperoleh $c_mw_1=0$ sehingga $c_m=0$. Setelah menghapus suku itu, aplikasikan $N^{m-2}$ untuk mendapat $c_{m-1}=0$. Ulangi. Semua koefisien nol.
+
+Dalam basis rantai yang urut dari eigenvector ke vektor generalisasi tertinggi, pembatasan $A$ mempunyai blok Jordan $J_\lambda=\lambda I+K_m$, dengan $K_m$ bernilai satu pada superdiagonal dan nol di tempat lain. Karena $K_m^m=O$,
+
+```math
+e^{J_\lambda t}
+=e^{\lambda t}\sum_{k=0}^{m-1}\frac{t^kK_m^k}{k!}.
+```
+
+Untuk vektor rantai ke-$j$:
+
+```math
+e^{At}w_j=e^{\lambda t}
+\sum_{k=0}^{j-1}\frac{t^k}{k!}w_{j-k}.
+```
+
+Buktinya: $\lambda I$ komutatif dengan $N$, jadi faktorkan eksponensial. Pada $w_j$, pangkat $N^k$ menghasilkan $w_{j-k}$ sampai $k=j-1$ dan nol setelahnya.
+
+Dari setiap rantai independen didapat keluarga solusi independen, sebab mengevaluasi pada $t=0$ mengembalikan vektor awal. Untuk semua rantai dari basis Jordan yang kompatibel, keluarga ini memberi seluruh ruang solusi.
+
+**Peringatan sumber.** R5b §6.4 menggunakan konstruksi rantai. Tidak boleh memilih basis eigenspace sembarang kemudian menganggap semua vektornya dapat diperpanjang menjadi rantai dengan panjang yang diinginkan. Basis harus kompatibel dengan filtrasi kernel pangkat $N$; bukti keberadaan telah diberikan di Aljabar Linear. Rumus eksponensial ini tidak bergantung pada pilihan rantai tertentu yang tidak sah.
+
+##### Rantai panjang tiga dan empat
+
+Contoh pertama:
+
+```math
+A=\begin{pmatrix}-1&2&0\\0&-1&2\\0&0&-1\end{pmatrix}.
+```
+
+Tuliskan $A=-I+N$, dengan superdiagonal dua. $N^3=0$. Maka
+
+```math
+e^{At}=e^{-t}\begin{pmatrix}1&2t&2t^2\\0&1&2t\\0&0&1\end{pmatrix}.
+```
+
+Untuk data awal $x(0)=(0,1,2)^T$, hasilnya $e^{-t}(2t+4t^2,1+4t,2)^T$. Cek waktu nol dan turunan langsung.
+
+Contoh rantai panjang empat yang tidak mengikuti urutan standar: definisikan $N$ dengan $Ne_1=e_4$, $Ne_4=e_2$, $Ne_2=e_3$, $Ne_3=0$. Maka $w_4=e_1,w_3=e_4,w_2=e_2,w_1=e_3$. Untuk $A=-2I+N$,
+
+```math
+e^{At}e_1=e^{-2t}\left(e_1+te_4+\frac{t^2}{2}e_2+\frac{t^3}{6}e_3\right).
+```
+
+Vektor basis lain mengikuti panjang rantainya masing-masing. Ini menunjukkan bahwa rantai adalah hubungan aksi operator, bukan urutan nomor koordinat.
+
+##### Akar kompleks dan realifikasi
+
+Untuk matriks real, setiap rantai bagi $\lambda=\alpha+i\beta$ memiliki rantai konjugat bagi $\overline\lambda$, dengan $\beta\ne0$.
+
+Jika $w_j=p_j+iq_j$ dengan $p_j,q_j$ real, solusi kompleks $z_j(t)=e^{At}w_j$ menghasilkan dua solusi real $\operatorname{Re}z_j(t)$ dan $\operatorname{Im}z_j(t)$, karena $A$ real.
+
+Tulis
+
+```math
+P_j(t)=\sum_{k=0}^{j-1}\frac{t^k}{k!}p_{j-k},\qquad
+Q_j(t)=\sum_{k=0}^{j-1}\frac{t^k}{k!}q_{j-k}.
+```
+
+Dengan Euler, kedua solusi real adalah
+
+```math
+e^{\alpha t}\left(\cos\beta t\,P_j(t)-\sin\beta t\,Q_j(t)\right),
+```
+
+```math
+e^{\alpha t}\left(\sin\beta t\,P_j(t)+\cos\beta t\,Q_j(t)\right).
+```
+
+Independensi: rantai untuk $\lambda$ dan $\overline\lambda$ berada di eigenspace diperumum yang berbeda dan independen. Jika kombinasi real dari $p_j,q_j$ nol, tuliskan $p_j=(w_j+\overline w_j)/2$ dan $q_j=(w_j-\overline w_j)/(2i)$. Independensi gabungan rantai kompleks memaksa semua koefisien nol. Jadi sepasang rantai panjang $m$ menghasilkan $2m$ solusi real independen.
+
+Contoh blok real ukuran empat: dengan $R=\begin{pmatrix}-2&-3\\3&-2\end{pmatrix}$, ambil
+
+```math
+A=\begin{pmatrix}R&I_2\\O&R\end{pmatrix}.
+```
+
+Pisahkan diagonal blok $\operatorname{diag}(R,R)$ dan blok nilpoten dengan $I_2$ pada kanan atas. Keduanya komutatif, sehingga
+
+```math
+e^{At}=\begin{pmatrix}e^{Rt}&te^{Rt}\\O&e^{Rt}\end{pmatrix},
+\qquad e^{Rt}=e^{-2t}\begin{pmatrix}\cos3t&-\sin3t\\\sin3t&\cos3t\end{pmatrix}.
+```
+
+Ini versi real dari pasangan rantai kompleks panjang dua.
+
+##### Peluruhan waktu kontinu
+
+Setiap blok Jordan menghasilkan istilah $t^ke^{\lambda t}$. Jika $\operatorname{Re}\lambda\lt 0$, semua istilah ini menuju nol saat $t\to+\infty$: eksponensial peluruhan mengalahkan pangkat tetap (Bab deret dan eksponensial).
+
+Karena jumlah blok berhingga dan keserupaan kontinu, $e^{At}\to O$ jika semua bagian real eigenvalue negatif.
+
+Sebaliknya, jika $e^{At}\to O$, ambil eigenvector kompleks $v$. $e^{At}v=e^{t\lambda}v\to0$ mengharuskan $e^{t\operatorname{Re}\lambda}\to0$, sehingga bagian real semua eigenvalue negatif. Jadi syarat ini perlu dan cukup.
+
+Bila bagian real sebuah eigenvalue nol, eigenvector sendiri tidak meluruh, dan rantai panjang lebih dari satu dapat memberi pertumbuhan polinomial. Bila ada bagian real positif, terdapat mode yang tumbuh. Jika semua bagian real tidak positif dan semua blok untuk bagian real nol berukuran satu, seluruh $e^{At}$ terbatas untuk $t\ge0$. Jika blok pada bagian real nol berukuran lebih dari satu, ambil vektor tertinggi rantai; suku pangkat tertinggi tidak dapat dibatalkan dalam koordinat basis, sehingga eksponensial tidak terbatas.
+
+Semua bagian real negatif menjamin peluruhan asimtotik, bukan norma solusi mesti monoton. Contoh $A=\begin{pmatrix}-1&100\\0&-1\end{pmatrix}$ memberi $e^{At}=e^{-t}\begin{pmatrix}1&100t\\0&1\end{pmatrix}$. Untuk data $(0,1)^T$ dan $t=1$, norma solusi $\sqrt{10001}/e\gt 1$ meskipun akhirnya turun menuju nol.
+
+##### Peluruhan iterasi diskret
+
+Untuk sistem diskret $x_{n+1}=Ax_n$, solusi $A^nx_0$. Syarat peluruhan adalah $|\lambda|\lt 1$, bukan bagian real negatif.
+
+Untuk blok $J_\lambda=\lambda I+K_m$, binomial memberi
+
+```math
+J_\lambda^n=\sum_{k=0}^{\min(n,m-1)}
+\binom nk\lambda^{n-k}K_m^k.
+```
+
+Batas atas indeks menghindari pangkat negatif ketika $n$ kecil. Jika $\lambda=0$, blok nilpoten dan $J_0^n=O$ untuk $n\ge m$; gunakan $0^0=1$ hanya pada suku binomial dengan eksponen nol.
+
+Untuk $0\lt |\lambda|\lt 1$, setiap istilah dibatasi konstanta kali $n^k|\lambda|^{n-k}$, yang menuju nol dan bahkan dijumlahkan mutlak terhadap $n$, melalui uji rasio untuk $n^k|\lambda|^n$. Maka bila setiap eigenvalue bermodulus kurang dari satu, $A^n\to O$ dan $\sum A^n$ konvergen.
+
+Identitas berhingga
+
+```math
+(I-A)\sum_{n=0}^NA^n=I-A^{N+1}
+```
+
+setelah limit memberi $(I-A)\sum_{n=0}^\infty A^n=I$. Matriks $I-A$ invertibel karena satu bukan eigenvalue $A$. Jadi
+
+```math
+\sum_{n=0}^\infty A^n=(I-A)^{-1}.
+```
+
+Sebaliknya, $A^n\to0$ mengharuskan setiap $|\lambda|\lt 1$ dari aksi pada eigenvector. Jika deret matriks konvergen, sukunya harus menuju nol, sehingga syarat yang sama perlu.
+
+Untuk diagonalizable $A=SDS^{-1}$, bahkan $\|A^n\|_F\le\|S\|_F\|S^{-1}\|_F\sqrt d\,\rho(A)^n$ bagi $n\ge1$, dengan $\rho(A)=\max|\lambda_i|$; ini langsung dari diagonal. Pada blok tak diagonalizable, faktor polinomial perlu dipertimbangkan.
+
+**Hubungan kedua model.** Jika mengambil sampel solusi kontinu setiap $\Delta\gt 0$, evolusinya menjadi $x_{n+1}=Bx_n$ dengan $B=e^{\Delta A}$. Eigenvalue $B$ adalah $e^{\Delta\lambda}$. Modulusnya kurang dari satu tepat ketika $\operatorname{Re}\lambda\lt 0$. Ini bukan alasan memakai $|\lambda(A)|\lt 1$ langsung pada model kontinu.
+
+**Pemeriksaan sumber tambahan.** R5b §6.4 hlm. 223 merujuk rantai eigenvalue pertama contoh sembilan dimensi sebagai $2$ padahal pada matriks blok dan rumus solusi sebelumnya ia $-2$. Pada hlm. 226 latihan 1(d), sistem pertukaran koordinat pertama dan ketiga dengan data $(1,2,3)^T$ harus memiliki komponen tengah $2e^t$; komponen ketiga $2e^t+e^{-t}$. Urutan dua komponen terakhir pada jawaban cetak perlu diperbaiki. Latihan 7 hlm. 228 memberi binomial Jordan diskret; batas indeks yang eksplisit di sini menangani $n$ kecil dan $\lambda=0$.
+
+#### Latihan bertahap
+
+##### A — Norma dan definisi (1–12)
+
+1. Hitung $\|\operatorname{diag}(3,-4)\|_F$.
+2. Hitung $\|I_5\|_F$ dan $\|I_5\|_2$.
+3. Hitung norma Frobenius matriks $\begin{pmatrix}1&i\\2&-i\end{pmatrix}$.
+4. Buktikan setiap entri matriks memiliki modulus tidak lebih dari norma Frobenius.
+5. Hitung $e^{tO}$ untuk matriks nol ukuran tiga.
+6. Hitung $e^{t\operatorname{diag}(1,0,-2)}$.
+7. Jika $A^2=O$, tentukan eksponensial dan turunannya.
+8. Jika $A^3=O$, tentukan eksponensial hingga bentuk berhingga.
+9. Untuk matriks ukuran empat dengan $\|A\|_F=2$, berikan batas Frobenius $\|e^A\|_F$ yang sah.
+10. Untuk matriks ukuran empat dengan $\|A\|_2=2$, berikan batas operator $\|e^{3A}\|_2$.
+11. Buktikan deret $\sum t^kA^k/k!$ konvergen seragam pada $|t|\le5$.
+12. Buktikan $d^3e^{At}/dt^3=A^3e^{At}$.
+
+##### B — Komutasi, invers, dan solusi (13–25)
+
+13. Jika $A$ adalah matriks persegi, buktikan $e^{A+4I}=e^4e^A$.
+14. Hitung $(e^{2A})^{-3}$.
+15. Buktikan $e^{A^2}e^{3A}=e^{A^2+3A}$.
+16. Untuk $A=\begin{pmatrix}0&3\\0&0\end{pmatrix}$, $B=\begin{pmatrix}0&0\\2&0\end{pmatrix}$, hitung $e^Ae^B$ dan $e^Be^A$.
+17. Dengan $A,B$ soal 16, jelaskan apakah $e^{A+B}=e^Ae^B$.
+18. Selesaikan $x'=\operatorname{diag}(-2,3)x$ dengan $x(0)=(4,5)^T$.
+19. Selesaikan $x'=\begin{pmatrix}0&2\\0&0\end{pmatrix}x$, $x(1)=(1,3)^T$.
+20. Hitung $e^{tA}$ bila $A=\begin{pmatrix}0&-2\\2&0\end{pmatrix}$.
+21. Gunakan soal 20 untuk menentukan posisi pada waktu $\pi/4$ jika posisi awal $(1,2)^T$.
+22. Jika $P^2=P$, buktikan $e^{tP}x=x$ bagi $x\in\ker P$.
+23. Jika $P^2=P$ dan $x\in\operatorname{im}P$, tentukan $e^{tP}x$.
+24. Buktikan $(e^{At})^{-1}=e^{-At}$, termasuk ketika $A$ singular.
+25. Jika $X(t)=e^{At}C$ dengan $C$ invertibel, buktikan $X$ matriks fundamental dan tentukan $X(0)$.
+
+##### C — Spektrum, simetri, dan sinus (26–37)
+
+26. Jika $Av=-2v$, tentukan $e^{3A}v$.
+27. Jika $A$ real segitiga atas dengan diagonal $1,-2,4$, hitung $\det(e^{At})$.
+28. Untuk $A=\begin{pmatrix}-3&1\\0&-3\end{pmatrix}$, tentukan spektrum $e^A$ dengan multiplicity.
+29. Jika $A^T=A$, buktikan $e^A$ simetris.
+30. Jika $A$ simetris real, buktikan $x^Te^{tA}x\gt 0$ untuk $x\ne0$.
+31. Jika $A^T=-A$ real, hitung determinan $e^{At}$.
+32. Jika $A(t)^T=-A(t)$ kontinu real, buktikan panjang suatu solusi $x'=A(t)x$ tetap.
+33. Hitung $\sin(tA)$ bila $A^2=O$.
+34. Hitung $\cos(tA)$ bila $A^3=O$.
+35. Jika $A^4=O$, tentukan $\sin^2(tA)+\cos^2(tA)$ dengan perkalian polinom.
+36. Jika $A^2=-4I$, tentukan $\sin(tA)$ dan $\cos(tA)$.
+37. Untuk $A^2=-I$, jelaskan mengapa norma $\sin(tA)$ tidak dibatasi satu pada semua $t$ real.
+
+##### D — Jordan dan peluruhan (38–50)
+
+38. Tentukan $e^{At}$ untuk $A=\begin{pmatrix}5&3\\0&5\end{pmatrix}$.
+39. Tentukan $e^{At}$ untuk $A=\begin{pmatrix}-2&1&0\\0&-2&1\\0&0&-2\end{pmatrix}$.
+40. Untuk soal 39, selesaikan $x'=Ax$, $x(0)=(2,1,4)^T$.
+41. Definisikan $Ne_2=e_1$, $Ne_3=e_2$, $Ne_4=e_3$, $Ne_1=0$. Untuk $A=3I+N$, hitung $e^{At}e_4$.
+42. Jika $w_3$ memenuhi $(A+2I)^3w_3=0$ dan $(A+2I)^2w_3\ne0$, tulis solusi dengan data awal $w_3$ memakai dua vektor rantai berikutnya.
+43. Bila sebuah matriks kompleks mempunyai rantai panjang $3$ dan $2$ pada $\lambda=1+i$ serta rantai konjugat yang sama, berapa dimensi ruang solusi real terkait untuk matriks real?
+44. Jika $R=\begin{pmatrix}-1&-4\\4&-1\end{pmatrix}$, tentukan $e^{Rt}$.
+45. Tentukan apakah $e^{At}\to O$ untuk matriks dengan eigenvalue $-2, -3+4i,-3-4i$.
+46. Tentukan apakah $A^n\to O$ untuk matriks dengan eigenvalue pada soal 45.
+47. Jika $A=J_3(1/2)$ (blok Jordan panjang tiga, superdiagonal satu), hitung $A^2$ dan jelaskan mengapa $A^n\to O$.
+48. Jika $A=J_4(0)$, tentukan kapan $A^n$ pasti nol.
+49. Hitung $\sum_{n=0}^\infty A^n$ bila $A=\begin{pmatrix}1/2&1\\0&1/2\end{pmatrix}$.
+50. Beri contoh matriks dengan semua eigenvalue bagian real negatif tetapi beberapa solusi $\|x(t)\|_2$ mula-mula bertambah.
+
+#### Pembahasan latihan
+
+##### A
+
+1. $\sqrt{9+16}=5$.
+2. $\|I_5\|_F=\sqrt5$, $\|I_5\|_2=1$.
+3. Jumlah kuadrat modulus $1+1+4+1=7$, norma $\sqrt7$.
+4. $\sum_{i,j}|a_{ij}|^2\ge |a_{pq}|^2$ bagi setiap $p,q$. Ambil akar.
+5. $I_3$ karena semua suku pangkat positif nol.
+6. $\operatorname{diag}(e^t,1,e^{-2t})$.
+7. $E(t)=I+tA$ dan $E'=A=AE(t)$ karena $A^2=O$.
+8. $I+tA+t^2A^2/2$.
+9. $\|e^A\|_F\le\sqrt4+e^2-1=1+e^2$.
+10. $\|e^{3A}\|_2\le e^{3\|A\|_2}=e^6$.
+11. Untuk $k\ge1$, norma suku $\le(5\|A\|_F)^k/k!$; jumlah batas konvergen. Suku nol konstan. Jadi ekor seragam kecil.
+12. $E'=AE$, kemudian $E''=AE'=A^2E$, dan $E'''=A^2E'=A^3E$.
+
+##### B
+
+13. $4I$ komutatif dengan $A$, sehingga $e^{A+4I}=e^Ae^{4I}=e^4e^A$.
+14. Invers $e^{-2A}$, pangkat tiga $e^{-6A}$.
+15. $A^2(3A)=3A^3=(3A)A^2$; hukum komutatif berlaku.
+16. $A^2=B^2=0$. Maka $e^Ae^B=(I+A)(I+B)=\begin{pmatrix}7&3\\2&1\end{pmatrix}$ dan $e^Be^A=\begin{pmatrix}1&3\\2&7\end{pmatrix}$.
+17. $C=A+B$ memenuhi $C^2=6I$, sehingga $e^C=\cosh\sqrt6\,I+(\sinh\sqrt6/\sqrt6)C$. Diagonal pertama dan kedua sama, berbeda dari hasil soal 16.
+18. $x(t)=(4e^{-2t},5e^{3t})^T$.
+19. $A^2=O$. $e^{A(t-1)}x(1)=(I+(t-1)A)(1,3)^T=(1+6(t-1),3)^T$.
+20. $A=2J$, dengan $J^2=-I$. Maka $e^{At}=\begin{pmatrix}\cos2t&-\sin2t\\\sin2t&\cos2t\end{pmatrix}$.
+21. Rotasi sebesar $2(\pi/4)=\pi/2$, menghasilkan $(-2,1)^T$.
+22. $P x=0$, maka semua pangkat positif menghasilkan nol. Suku identitas tetap $x$.
+23. Terdapat $y$ dengan $x=Py$; maka $Px=P^2y=Py=x$. Semua pangkat positif memberi $x$; hasil $e^tx$.
+24. $At$ komutatif dengan $-At$. Hasil kali eksponensialnya $e^O=I$ pada kedua urutan. Tidak memerlukan $A^{-1}$.
+25. $X'=Ae^{At}C=AX$, dan determinan $X$ tidak nol karena kedua faktor invertibel. $X(0)=C$.
+
+##### C
+
+26. Dari aksi eksponensial pada eigenvector, $e^{3A}v=e^{-6}v$.
+27. Trace $1-2+4=3$, jadi $e^{3t}$.
+28. Eksponensial segitiga atas dengan diagonal $e^{-3},e^{-3}$, sehingga eigenvalue $e^{-3}$ multiplicity aljabar dua.
+29. Transpose setiap pangkat memberi $(A^k)^T=(A^T)^k=A^k$. Ambil limit.
+30. Karena $A^T=A$, $e^{tA/2}$ simetris, maka $x^Te^{tA}x=\|e^{tA/2}x\|_2^2\gt 0$ oleh invertibilitas.
+31. Diagonal skew-simetris real nol, trace nol. Determinan eksponensial $e^0=1$.
+32. $(x^Tx)'=x^T(A^T+A)x=0$, sehingga norma kuadrat tetap. Tidak perlu matriks $A(t)$ saling komutatif antarwaktu.
+33. $tA$ karena semua pangkat tiga dan seterusnya nol.
+34. $I-t^2A^2/2$ karena semua pangkat empat dan seterusnya nol.
+35. $\sin(tA)=tA-t^3A^3/6$; kuadratnya $t^2A^2$ sebab pangkat empat dan enam nol. $\cos^2(tA)=(I-t^2A^2/2)^2=I-t^2A^2$. Jumlah $I$.
+36. $A^{2k}=(-4)^kI$ dan $A^{2k+1}=(-4)^kA$. Jadi $\cos(tA)=\cosh(2t)I$, $\sin(tA)=(\sinh(2t)/2)A$.
+37. Deret memberi $\sin(tA)=\sinh t\,A$. Karena $A^2=-I$, $A\ne O$ dan normanya positif. Faktor $|\sinh t|$ tidak terbatas.
+
+##### D
+
+38. $A=5I+N$, $N^2=O$. $e^{At}=e^{5t}\begin{pmatrix}1&3t\\0&1\end{pmatrix}$.
+39. $A=-2I+K_3$, sehingga
+```math
+e^{At}=e^{-2t}\begin{pmatrix}1&t&t^2/2\\0&1&t\\0&0&1\end{pmatrix}.
+```
+40. Perkalian dengan data awal memberi $x=e^{-2t}(2+t+2t^2,1+4t,4)^T$.
+41. $e^{At}e_4=e^{3t}(e_4+te_3+t^2e_2/2+t^3e_1/6)$.
+42. Definisikan $w_2=(A+2I)w_3$ dan $w_1=(A+2I)w_2$. Solusi $e^{-2t}(w_3+tw_2+t^2w_1/2)$.
+43. Sepasang rantai konjugat panjang tiga memberi enam solusi real, pasangan panjang dua memberi empat. Total sepuluh dimensi.
+44. $R=-I+4J$ dengan $J^2=-I$. Maka $e^{Rt}=e^{-t}\begin{pmatrix}\cos4t&-\sin4t\\\sin4t&\cos4t\end{pmatrix}$.
+45. Ya. Semua bagian real negatif, termasuk bila ada blok Jordan tak diagonalizable.
+46. Tidak. Modulus eigenvalue adalah dua dan lima, lebih dari satu.
+47. $A^2=\begin{pmatrix}1/4&1&1\\0&1/4&1\\0&0&1/4\end{pmatrix}$. Semua suku binomial pangkat umum berupa pangkat paling tinggi kuadrat dalam $n$ dikalikan $(1/2)^{n-k}$ dengan $k\le2$, menuju nol.
+48. $A^4=O$ dan semua $A^n=O$ untuk $n\ge4$. Untuk $n=0,1,2,3$, matriks belum nol.
+49. Radius spektral $1/2\lt 1$. $I-A=\begin{pmatrix}1/2&-1\\0&1/2\end{pmatrix}$, jadi jumlah $(I-A)^{-1}=\begin{pmatrix}2&4\\0&2\end{pmatrix}$.
+50. Ambil $A=\begin{pmatrix}-1&5\\0&-1\end{pmatrix}$ dan $x_0=(1,1)^T$. Turunan norma kuadrat pada nol adalah $2x_0^TAx_0=2(4-1)=6\gt 0$. Jadi norma mula-mula meningkat. Namun kedua eigenvalue $-1$, maka semua solusi akhirnya meluruh.
+
+#### Evaluasi penguasaan
+
+Total 40 poin, masing-masing 4 poin. Sasaran 32 poin.
+
+1. Buktikan sifat submultiplikatif norma Frobenius menggunakan aksi pada vektor dan kolom. Jelaskan mengapa batas eksponensial dalam norma Frobenius harus menangani suku identitas terpisah.
+2. Buktikan diferensiasi per suku untuk $e^{At}$ dengan batas pada interval $[-T,T]$. Sertakan alasan integral dari jumlah parsial.
+3. Buktikan hukum $e^{A+B}=e^Ae^B$ bila $AB=BA$; berikan contoh nonkomutatif yang menggagalkan hukum tersebut.
+4. Buktikan keunikan solusi sistem $x'=Ax$, $x(t_0)=w$, tanpa mengasumsikan $A$ diagonalizable.
+5. Buktikan $\det(e^A)=e^{\operatorname{tr}A}$, termasuk matriks dengan rantai Jordan panjang lebih dari satu.
+6. Untuk $A^T=-A$ real dan $B^T=B$ real, tunjukkan $e^{At}$ ortogonal dengan determinan satu, sedangkan $e^{Bt}$ positif definit.
+7. Untuk $A=-3I+N$ dengan $Ne_1=0$, $Ne_2=2e_1$, $Ne_3=3e_2$, $Ne_4=4e_3$, hitung $e^{At}e_4$ dan buktikan data awal.
+8. Tunjukkan cara membentuk dua solusi real dari setiap solusi rantai kompleks. Buktikan independensinya untuk satu pasang rantai yang lengkap.
+9. Berikan syarat perlu dan cukup agar $e^{At}\to O$ pada $t\to+\infty$ dan buktikan kedua arah. Beri contoh yang memenuhi syarat ini tetapi gagal pada $A^n\to O$.
+10. Buktikan bila semua eigenvalue $A$ memenuhi $|\lambda|\lt 1$, maka $\sum A^n=(I-A)^{-1}$, menangani juga blok Jordan pada $\lambda=0$.
+
+##### Kunci evaluasi
+
+1. Cauchy–Schwarz per baris memberi $\|Ax\|_2\le\|A\|_F\|x\|_2$. Dengan $b_j$ kolom $B$,
+```math
+\|AB\|_F^2=\sum_j\|Ab_j\|_2^2
+\le\|A\|_F^2\sum_j\|b_j\|_2^2=\|A\|_F^2\|B\|_F^2.
+```
+   Ambil akar. Untuk pangkat positif $\|A^k\|_F\le\|A\|_F^k$; pada $k=0$, norma identitas $\sqrt d$, bukan satu. Jadi jumlah norma dibatasi $\sqrt d+e^{|t|\|A\|_F}-1$.
+2. Norma suku turunan ke-$k$ dibatasi $\|A\|_F(T\|A\|_F)^{k-1}/(k-1)!$, deret konvergen. Deret asli juga seragam konvergen dengan batas eksponensial. Jumlah parsial $S_n$ memenuhi $S_n(t)=I+\int_0^tS_n'(s)\,ds$. Konvergensi seragam membolehkan limit di dalam integral; teorema dasar kalkulus memberi turunan limit sama dengan limit turunan, yaitu $Ae^{At}$.
+3. Dengan $AB=BA$, binomial berlaku. Jumlah ganda modulus produk dibatasi produk jumlah norma eksponensial, sehingga pengelompokan sah dan menghasilkan $\sum(A+B)^n/n!$. Kontra-contoh $A=\begin{pmatrix}0&1\\0&0\end{pmatrix}$, $B=A^T$. $e^Ae^B=\begin{pmatrix}2&1\\1&1\end{pmatrix}$, tetapi $(A+B)^2=I$, sehingga diagonal $e^{A+B}$ keduanya $\cosh1$.
+4. Eksponensial memberi solusi melalui turunan dan data awal. Jika $x$ solusi apa pun, $v=e^{-A(t-t_0)}x$ memiliki turunan nol karena $A$ komutatif dengan eksponensialnya. $v=w$ sepanjang interval, dan perkalian dengan kebalikan eksponensial memberi $x=e^{A(t-t_0)}w$. Tidak diperlukan basis eigen.
+5. Pilih bentuk segitiga atas $T=S^{-1}AS$ atas $\mathbb C$. Diagonal $T^k$ terdiri dari pangkat $\lambda_j^k$, maka diagonal $e^T$ adalah $e^{\lambda_j}$. Determinan eksponensial adalah produk diagonal $e^{\sum\lambda_j}$ dan $\sum\lambda_j=\operatorname{tr}A$. Keserupaan mempertahankan determinan. Blok Jordan termasuk kasus segitiga atas.
+6. Untuk skew-simetris, $(e^{At})^T=e^{-At}=(e^{At})^{-1}$, sehingga ortogonal. Trace nol memberi determinan satu. Untuk simetris, $(e^{Bt/2})^T=e^{Bt/2}$ dan $e^{Bt}$ simetris. Bagi $x\ne0$, $x^Te^{Bt}x=\|e^{Bt/2}x\|_2^2\gt 0$.
+7. $Ne_4=4e_3$, $N^2e_4=12e_2$, $N^3e_4=24e_1$, $N^4e_4=0$. Jadi
+```math
+e^{At}e_4=e^{-3t}(e_4+4te_3+6t^2e_2+4t^3e_1).
+```
+   Pada $t=0$ hasil $e_4$. Diferensiasi polynomial dalam kurung menghasilkan $4e_3+12te_2+12t^2e_1$, tepat sama dengan $N$ kali polinom tersebut. Gabungan turunan eksponensial memberi $Ax$.
+8. Bila $w_j=p_j+iq_j$ adalah rantai dengan eigenvalue nonreal, $e^{At}w_j$ solusi kompleks. Karena $A$ real, pemisahan koordinat real dan imajiner memberi dua solusi real. Pada awal, kedua solusi bernilai $p_j,q_j$. Jika kombinasi real semua vektor ini nol, ekspresikan $p_j=(w_j+\overline w_j)/2$ dan $q_j=(w_j-\overline w_j)/(2i)$. Independensi rantai kompleks untuk pasangan eigenvalue berbeda memaksa semua koefisien real nol. Jadi independen sebagai solusi.
+9. Syarat tepat $\operatorname{Re}\lambda_j\lt 0$ untuk semua $j$. Arah cukup: setiap blok Jordan menghasilkan kombinasi berhingga $t^ke^{t\lambda_j}$, semua menuju nol. Arah perlu: bagi eigenvector $v\ne0$, $e^{At}v=e^{t\lambda}v$; limit nol memaksa bagian real negatif. Contoh $A=[-2]$, $e^{-2t}\to0$ tetapi $(-2)^n$ tidak menuju nol.
+10. Uraikan ke bentuk Jordan. Untuk blok dengan $0\lt |\lambda|\lt 1$, pangkatnya jumlah berhingga $\binom nk\lambda^{n-k}K^k$, $k\le\min(n,m-1)$. Untuk setiap $k$ tetap, norma didominasi konstanta kali $n^k|\lambda|^n$, yang terjumlahkan berdasarkan uji rasio. Untuk $\lambda=0$, blok nilpoten dan deret berhingga. Karena blok berhingga serta keserupaan kontinu, deret matriks konvergen dan $A^n\to O$. Kalikan jumlah parsial dengan $I-A$, hasil $I-A^{N+1}$. Ambil limit, lalu kalikan dengan $(I-A)^{-1}$ (invertibel karena satu bukan eigenvalue).
+
+#### Daftar periksa
+
+- Saya dapat membedakan eksponensial matriks dari eksponensial per entri.
+- Saya dapat membuktikan konvergensi, termasuk membedakan norma Frobenius dan norma operator.
+- Saya dapat menjelaskan kapan hukum penjumlahan eksponensial berlaku dan mengapa invers selalu ada.
+- Saya dapat menyelesaikan sistem homogen konstan dan membuktikan keunikan melalui eksponensial.
+- Saya dapat menghitung determinan eksponensial tanpa mengasumsikan diagonalizable.
+- Saya memahami simetri, rotasi, dan deret trigonometrik matriks.
+- Saya dapat menggunakan rantai Jordan dan pasangan kompleks untuk menulis solusi, termasuk panjang rantai lebih dari dua.
+- Saya tidak mencampur syarat peluruhan kontinu dengan syarat peluruhan diskret.
+
+### CII 22.1 C — Evaluasi sistem diferensial linear homogen
+
+Sistem linear homogen dengan matriks konstan mengubah persoalan turunan menjadi operasi pada ruang vektor. Namun hubungan ini baru sah setelah eksponensial matriks didefinisikan melalui deret yang konvergen, dibuktikan dapat diturunkan, dan dipakai membangun solusi untuk data awal.
+
+#### 1. Petunjuk
+
+Untuk setiap contoh, nyatakan matriks, basis mode apabila diperlukan, domain waktu, dan makna stabilitas yang dibahas. Bedakan solusi terbatas untuk semua waktu dari solusi terbatas ke arah waktu positif, serta konvergensi ke nol dari stabilitas Lyapunov.
+
+#### 2. Soal utama
+
+##### A — Mode eigen dan solusi real
+
+**A1.** Selesaikan $x'=Ax$ dengan $A=\operatorname{diag}(2,-3)$ dan $x(0)=(1,4)^T$.
+
+**A2.** Selesaikan $x'=Ax$, $A=\begin{pmatrix}2&1\\0&2\end{pmatrix}$ dan $x(0)=(0,1)^T$ menggunakan rantai Jordan.
+
+**A3.** Untuk $A=\begin{pmatrix}0&-2\\2&0\end{pmatrix}$, tentukan solusi dengan $x(0)=(1,0)^T$. Jelaskan lintasannya.
+
+**A4.** Untuk $A=\begin{pmatrix}1&-3\\3&1\end{pmatrix}$, tentukan mode real dan solusi data awal $(0,2)^T$.
+
+**A5.** Klasifikasikan kestabilan kesetimbangan nol untuk sistem $A=\operatorname{diag}(-1,0)$.
+
+**A6.** Buktikan bagi nilai eigen kompleks $\lambda=a+ib$ dari matriks real, vektor eigen $v=p+iq$ memberikan dua solusi real melalui bagian real dan imajiner $e^{\lambda t}v$.
+
+##### B — Eksponensial matriks
+
+**B1.** Hitung $e^{tA}$ untuk $A=\begin{pmatrix}0&1\\0&0\end{pmatrix}$.
+
+**B2.** Hitung eksponensial matriks $A=\begin{pmatrix}0&1\\1&0\end{pmatrix}$ menggunakan $A^2=I$.
+
+**B3.** Buktikan $e^{tA}$ invertibel untuk semua $t$ dan inversnya $e^{-tA}$.
+
+**B4.** Ambil $A=\begin{pmatrix}0&1\\0&0\end{pmatrix}$ dan $B=\begin{pmatrix}0&0\\1&0\end{pmatrix}$. Hitung $e^A e^B$ dan bandingkan dengan $e^{A+B}$.
+
+**B5.** Untuk matriks simetris real $A$, buktikan $e^{tA}$ simetris positif definit untuk setiap $t\in\mathbb R$.
+
+**B6.** Jika matriks real $S$ memenuhi $S^T=-S$, buktikan $e^{tS}$ ortogonal untuk setiap $t$.
+
+##### C — Jordan, determinan, stabilitas
+
+**C1.** Untuk blok $J=\lambda I+N$ berukuran tiga, dengan $N$ mempunyai angka satu di superdiagonal, hitung $e^{tJ}$.
+
+**C2.** Berikan contoh matriks dengan semua nilai eigen nol tetapi solusi tertentu tidak terbatas ke arah waktu positif.
+
+**C3.** Jika nilai eigen matriks real $A$ adalah $-2,1+3i,1-3i$, hitung $\det e^{tA}$ dan tentukan apakah seluruh solusi menuju nol.
+
+**C4.** Untuk blok Jordan dengan $\operatorname{Re}\lambda\lt0$, buktikan bahwa faktor polinomial dalam $t$ tidak mencegah solusi meluruh menuju nol pada $t\to+\infty$.
+
+**C5.** Misalkan $A=\operatorname{diag}(J_2,\sqrt2 J_2)$ dengan $J_2=\begin{pmatrix}0&-1\\1&0\end{pmatrix}$. Apakah setiap solusi periodik? Apakah semuanya terbatas?
+
+**C6.** Nyatakan syarat spektral untuk setiap solusi sistem homogen ini terbatas pada seluruh garis waktu, dan jelaskan peran blok Jordan.
+
+##### D — Data awal dan matriks fundamental
+
+**D1.** Untuk $x'=Ax$, buktikan solusi data awal $x(t_0)=x_0$ adalah $e^{A(t-t_0)}x_0$.
+
+**D2.** Buktikan keunikan solusi D1 dengan mendiferensialkan $e^{-tA}x(t)$.
+
+**D3.** Jika $X(t)=e^{tA}C$ dengan $C$ matriks konstan invertibel, tunjukkan bahwa propagator $X(t)X(s)^{-1}$ tidak bergantung pada $C$.
+
+**D4.** Jika $A=\operatorname{diag}(1,-1)$, hitung propagator dari $s=2$ ke $t=5$.
+
+**D5.** Jika $A(t)$ kontinu dan skew-symmetric untuk setiap $t$, buktikan norma Euclidean solusi $x'=A(t)x$ konstan. Apakah rumus $e^{tA(t)}$ otomatis memberi solusi?
+
+**D6.** Jelaskan mengapa matriks fundamental tidak harus ortogonal walaupun $A$ diagonalizable, dan berikan contoh.
+
+#### 3. Tantangan opsional
+
+**T1.** Buktikan deret eksponensial matriks konvergen mutlak dan seragam pada interval waktu kompak bagi matriks tetap $A$. Turunkan termwise dengan batas mayoran yang sesuai.
+
+**T2.** Buktikan $\det e^{tA}=e^{t\operatorname{tr}A}$ menggunakan bentuk Jordan kompleks, tanpa mengasumsikan matriks dapat didiagonalkan.
+
+**T3.** Buktikan bahwa semua solusi $x'=Ax$ terbatas pada $[0,\infty)$ tepat ketika setiap nilai eigen memiliki bagian real nonpositif dan blok dengan bagian real nol semuanya berukuran satu.
+
+**T4.** Pada sistem tiga dimensi $x'=\omega\times x$ dengan vektor tetap $\omega\ne0$, uraikan gerak sejajar dan tegak lurus $\omega$. Buktikan solusi periodik atau konstan dengan periode yang dapat dipilih bersama.
+
+#### 4. Pembahasan A
+
+**A1.** Komponen tidak saling bergantung. Maka $x_1'=2x_1$ dan $x_2'=-3x_2$. Hasilnya
+
+```math
+x(t)=\begin{pmatrix}e^{2t}\\4e^{-3t}\end{pmatrix}.
+```
+
+**A2.** Tulis $A=2I+N$ dengan $N^2=0$. Maka $e^{tA}=e^{2t}(I+tN)$, sehingga
+
+```math
+x(t)=e^{2t}\begin{pmatrix}t\\1\end{pmatrix}.
+```
+
+Faktor $t$ muncul dari mode eigen umum, bukan dari pemaksaan luar.
+
+**A3.** Matriks menghasilkan rotasi dengan laju sudut dua. Solusi
+
+```math
+x(t)=\begin{pmatrix}\cos2t\\\sin2t\end{pmatrix}
+```
+
+bergerak pada lingkaran satuan, dengan periode $\pi$.
+
+**A4.** Pisahkan $A=I+3J_2$. Eksponensial $e^t$ mengalikan matriks rotasi sudut $3t$. Maka solusi data awal ialah
+
+```math
+x(t)=e^t\begin{pmatrix}-2\sin3t\\2\cos3t\end{pmatrix}.
+```
+
+Lintasan membentuk spiral menjauhi origin saat waktu positif.
+
+**A5.** Solusi berbentuk $(a e^{-t},b)$. Untuk $t\ge0$, normanya tidak melebihi norma awal. Origin stabil dalam arti Lyapunov, tetapi bukan stabil asimtotik karena komponen $b$ tidak menuju nol jika $b\ne0$. Pada waktu negatif, mode pertama dapat tidak terbatas.
+
+**A6.** Karena matriks real, operasi bagian real dan imajiner komutatif dengan perkalian matriks dan turunan waktu. Jika $Av=\lambda v$, maka $e^{\lambda t}v$ adalah solusi kompleks. Bagian real dan imajiner karenanya memenuhi sistem real:
+
+```math
+e^{at}(p\cos bt-q\sin bt),\qquad
+e^{at}(p\sin bt+q\cos bt).
+```
+
+Jika $b\ne0$ dan $v\ne0$, kedua vektor real ini memberikan pasangan mode independen. Sebab jika $p,q$ bergantung real, $v$ akan kelipatan kompleks dari vektor real bukan nol yang merupakan eigenvector untuk eigenvalue tak real; itu mustahil untuk matriks real.
+
+#### 5. Pembahasan B
+
+**B1.** Karena $A^2=0$, semua suku mulai orde dua hilang. Jadi
+
+```math
+e^{tA}=I+tA=\begin{pmatrix}1&t\\0&1\end{pmatrix}.
+```
+
+**B2.** Pangkat genap $A^{2n}=I$ dan pangkat ganjil $A^{2n+1}=A$. Kelompokkan deret absolut.
+
+```math
+e^{tA}=\cosh(t)I+\sinh(t)A
+=\begin{pmatrix}\cosh t&\sinh t\\\sinh t&\cosh t\end{pmatrix}.
+```
+
+**B3.** Matriks $tA$ dan $-tA$ komutatif. Cauchy product deret eksponensial memberi $e^{tA}e^{-tA}=e^0=I$. Urutan terbalik memberi identitas juga.
+
+**B4.** Nilpotensi memberi $e^A=I+A,e^B=I+B$. Maka
+
+```math
+e^Ae^B=\begin{pmatrix}2&1\\1&1\end{pmatrix}.
+```
+
+Sementara $A+B$ ialah matriks dari B2, sehingga
+
+```math
+e^{A+B}=\begin{pmatrix}\cosh1&\sinh1\\\sinh1&\cosh1\end{pmatrix}.
+```
+
+Diagonal pertama dan kedua pada matriks kedua sama, tetapi pada matriks pertama berbeda. Jadi keduanya tidak sama; syarat komutatif tidak boleh dibuang dari hukum eksponensial.
+
+**B5.** Teorema spektral memberi $A=QDQ^T$, dengan $Q$ ortogonal dan $D$ diagonal real. Dari deret,
+
+```math
+e^{tA}=Q\operatorname{diag}(e^{t\lambda_j})Q^T.
+```
+
+Matriks ini simetris dan untuk setiap $v\ne0$, bentuk kuadrat menjadi $\sum_j e^{t\lambda_j}(Q^Tv)_j^2\gt0$. Jadi positif definit, terlepas dari tanda nilai eigen $A$.
+
+**B6.** Transpose komutatif dengan deret, sehingga $(e^{tS})^T=e^{tS^T}=e^{-tS}$. Hasil kali $(e^{tS})^Te^{tS}=I$ menunjukkan ortogonalitas.
+
+#### 6. Pembahasan C
+
+**C1.** Karena $N^3=0$,
+
+```math
+e^{tJ}=e^{\lambda t}\left(I+tN+\frac{t^2}{2}N^2\right)
+=e^{\lambda t}\begin{pmatrix}1&t&t^2/2\\0&1&t\\0&0&1\end{pmatrix}.
+```
+
+**C2.** Matriks B1 memiliki nilai eigen nol semua. Solusi data awal $(0,1)$ adalah $(t,1)$, yang tak terbatas. Penyebabnya blok Jordan berukuran dua di nilai eigen nol.
+
+**C3.** Trace adalah jumlah nilai eigen, yakni nol. Maka $\det e^{tA}=1$. Akan tetapi pasangan $1\pm3i$ memiliki bagian real positif dan menghasilkan mode tumbuh. Determinan satu bukan jaminan bahwa seluruh solusi meluruh: volume dipertahankan sementara panjang arah tertentu dapat bertambah.
+
+**C4.** Setiap komponen Jordan merupakan jumlah berhingga suku $t^k e^{\lambda t}$. Modulus tidak melebihi $t^k e^{-at}$ untuk $a=-\operatorname{Re}\lambda\gt0$. Karena eksponensial tumbuh lebih cepat daripada polinomial, limitnya nol. Misalnya dari deret $e^{at}\ge(at)^{k+1}/(k+1)!$ untuk $t\gt 0$.
+
+**C5.** Setiap blok adalah rotasi ortogonal, sehingga semua solusi terbatas. Jika kedua komponen blok awal bukan nol, suatu periode $T\gt 0$ harus memenuhi $T=2\pi m$ dan $\sqrt2T=2\pi n$ bagi bilangan bulat positif $m,n$. Ini memaksa $\sqrt2=n/m$, mustahil. Jadi solusi dengan dua frekuensi aktif tidak periodik, meskipun terbatas. Solusi yang hanya memakai satu blok periodik.
+
+**C6.** Untuk seluruh garis waktu, setiap nilai eigen harus punya bagian real nol; nilai eigen dengan bagian real positif tumbuh ke masa depan, yang negatif tumbuh ke masa lalu. Blok Jordan juga harus berukuran satu, karena faktor $t^k$ dengan $k\ge1$ tidak terbatas walau modulus eksponensial satu. Jika syarat dipenuhi, masing-masing mode mempunyai modulus konstan; kombinasi berhingga tetap terbatas.
+
+#### 7. Pembahasan D
+
+**D1.** Deret eksponensial matriks memberi
+
+```math
+\frac{d}{dt}e^{A(t-t_0)}=Ae^{A(t-t_0)}.
+```
+
+Maka $e^{A(t-t_0)}x_0$ memenuhi sistem, dan pada $t=t_0$ bernilai $Ix_0=x_0$.
+
+**D2.** Misalkan $x(t)$ solusi. Gunakan aturan hasil kali dan komutasi $A$ dengan eksponensialnya.
+
+```math
+\frac{d}{dt}\big(e^{-tA}x(t)\big)
+=-Ae^{-tA}x(t)+e^{-tA}Ax(t)=0.
+```
+
+Jadi $e^{-tA}x(t)=e^{-t_0A}x_0$ tetap. Kalikan $e^{tA}$ dan gunakan hukum semigroup untuk memperoleh D1. Ini membuktikan keunikan.
+
+**D3.** Invers $X(s)^{-1}=C^{-1}e^{-sA}$. Maka
+
+```math
+X(t)X(s)^{-1}=e^{tA}CC^{-1}e^{-sA}=e^{(t-s)A}.
+```
+
+Pemilihan basis solusi melalui $C$ tidak mengubah peta fisik data awal ke waktu berikutnya.
+
+**D4.** Selisih waktu $3$, sehingga propagatornya $\operatorname{diag}(e^3,e^{-3})$.
+
+**D5.** Gunakan norma kuadrat.
+
+```math
+\frac{d}{dt}(x^Tx)=x^T(A(t)^T+A(t))x=0.
+```
+
+Namun $e^{tA(t)}$ bukan rumus solusi umum. Bahkan untuk matriks skalar $a(t)$, turunan $e^{ta(t)}$ mengandung faktor $a(t)+ta'(t)$, padahal persamaan meminta faktor $a(t)$. Sistem koefisien berubah membutuhkan matriks fundamental yang benar.
+
+**D6.** Ambil $A=\operatorname{diag}(1,2)$. Ia diagonal dan simetris, tetapi $X(t)=\operatorname{diag}(e^t,e^{2t})$ tidak ortogonal kecuali $t=0$. Diagonalizability memberi deskripsi mode; ortogonalitas eksponensial pada waktu real memerlukan struktur lain seperti $A$ skew-symmetric.
+
+#### 8. Pembahasan tantangan
+
+**T1.** Gunakan norma matriks operator yang submultiplikatif. Pada $|t|\le T$, setiap suku deret memenuhi
+
+```math
+\left\|\frac{t^n A^n}{n!}\right\|\le\frac{T^n\|A\|^n}{n!}.
+```
+
+Deret mayoran eksponensial konvergen. M-test memberi konvergensi mutlak dan seragam pada interval. Deret turunan termwise mempunyai mayoran
+
+```math
+\left\|\frac{t^{n-1}A^n}{(n-1)!}\right\|
+\le \|A\|\frac{(T\|A\|)^{n-1}}{(n-1)!}.
+```
+
+Majoran juga konvergen, sehingga pertukaran turunan sah. Indeks dapat digeser untuk mendapatkan $d(e^{tA})/dt=Ae^{tA}$.
+
+**T2.** Setiap matriks kompleks memiliki bentuk Jordan $A=PJP^{-1}$. Eksponensial serupa dengan $e^{tJ}$, yang segitiga atas dengan diagonal $e^{t\lambda_j}$, termasuk multiplicity aljabar. Maka
+
+```math
+\det e^{tA}=\det e^{tJ}=\prod_j e^{t\lambda_j}
+=e^{t\sum_j\lambda_j}=e^{t\operatorname{tr}A}.
+```
+
+Untuk matriks real, identitas sama berlaku karena perhitungan kompleks konsisten dengan det dan trace real.
+
+**T3.** Jika bagian real setiap eigenvalue negatif atau nol, dan blok dengan bagian real nol berukuran satu, hasil C4 dan C6 menunjukkan setiap mode terbatas pada waktu positif. Perubahan basis tetap tidak mengubah keterbatasan.
+
+Sebaliknya, bila terdapat nilai eigen dengan bagian real positif, pilih eigenvector kompleks dan ambil bagian real/imajiner solusi bila matriks real. Setidaknya satu solusi real tidak terbatas. Jika terdapat blok dengan bagian real nol berukuran lebih dari satu, pilih vektor pada ujung rantai Jordan; komponen terdepan mengandung $t^k e^{\lambda t}$ dengan $k\ge1$. Dalam basis kompleks, modulusnya tak terbatas, dan untuk matriks real minimal salah satu dari bagian real/imajiner juga tak terbatas. Kedua pelanggaran meniadakan sifat seluruh solusi terbatas.
+
+**T4.** Ambil vektor unit $n=\omega/\|\omega\|$. Uraikan $x=x_\parallel+x_\perp$, dengan $x_\parallel=(x\cdot n)n$. Dot product $x'\cdot n=(\omega\times x)\cdot n=0$ membuat bagian sejajar konstan.
+
+Pada bidang tegak lurus $n$, pilih basis ortonormal berorientasi $(u,v)$ dengan $v=n\times u$. Jika $x_\perp=a u+b v$, sistem menjadi $a'=-\|\omega\|b$ dan $b'=\|\omega\|a$. Ini rotasi dengan frekuensi sudut $\|\omega\|$. Periode $2\pi/\|\omega\|$ berlaku bagi semua solusi; bila bagian tegak lurus nol, solusi konstan dan setiap waktu positif dapat dianggap periode.
+
+#### 9. Gerbang penguasaan dan sumber
+
+Lulus bila pembaca dapat membuktikan eksponensial matriks dari deret, mengenali mode Jordan dan mode real, membedakan pole/decay dari stabilitas yang tepat, membuktikan determinant dan norma, serta menghubungkan matriks fundamental dengan propagator. Jangan menggunakan eigenvalue saja bila blok Jordan mengubah perilaku.
+
+Rujukan: Philip Korman, *Lectures on Linear Algebra and its Applications*, manuskrip resmi penulis edisi revisi 20 Agustus, §§6.1–6.4 hlm.192–228. Bagian LA12 menjadi prasyarat aljabar, sedangkan analisis deret dan solusi waktu kontinu dikembangkan pada CII22. Seluruh soal dan jawaban disusun orisinal.
+
+### Bab 23.1 A — Sistem nonhomogen, transisi keadaan dan sistem adjoint
+
+**Unit:** CII23.01–05. **Prasyarat:** sistem linear homogen dengan koefisien konstan, eksponensial matriks dan Jordan, integral vektor, norma operator, limit seragam, determinan, serta transpos matriks.
+
+Sistem homogen $x'=Ax$ menggambarkan evolusi yang ditentukan oleh keadaan awal dan dinamika internal. Namun banyak masalah memiliki masukan yang berubah terhadap waktu dan koefisien yang juga berubah.
+
+Bab ini membangun solusi sistem linear
+
+```math
+x'(t)=A(t)x(t)+f(t)
+```
+
+tanpa mensyaratkan bahwa matriks pada waktu berbeda saling komutatif. Kita akan membuktikan keberadaan solusi terlebih dahulu, baru menentukan metode perhitungan dan identitas yang menghubungkannya dengan sistem adjoint.
+
+#### Sistem linear nonhomogen dan keberadaan global (CII23.01)
+
+##### Bentuk sistem dan peran kondisi awal
+
+Misalkan $I\subseteq\mathbb R$ suatu interval, $t_0\in I$, $A:I\to\mathbb R^{n\times n}$ kontinu, dan $f:I\to\mathbb R^n$ kontinu. Untuk $x_0\in\mathbb R^n$, pertimbangkan masalah nilai awal
+
+```math
+x'=A(t)x+f(t),\qquad x(t_0)=x_0.
+```
+
+Istilah *homogen* berasal dari gagasan unsur yang serupa jenisnya. Dalam konteks sistem linear diferensial, homogen berarti $f=0$; nonhomogen berarti ada suku sumber yang tidak dikalikan keadaan $x$.
+
+Model ini masih linear terhadap $x$, bukan berarti $A(t)$ harus fungsi linear dari $t$. Meskipun $f(t)$ sembarang fungsi kontinu, operator $Lx=x'-A(t)x$ tetap linear pada ruang fungsi yang terdiferensiasi.
+
+**Teorema.** Dengan hipotesis kontinuitas di atas, masalah nilai awal mempunyai tepat satu solusi kelas $C^1$ pada seluruh interval $I$ (dengan turunan satu sisi jika ujung interval termasuk domain).
+
+Kata "seluruh" penting. Sistem nonlinear dapat mengalami ledakan hingga dalam waktu terbatas, misalnya $x'=x^2,x(0)=1$. Sistem linear dengan koefisien kontinu pada interval $I$ tidak memiliki ledakan pada bagian interior $I$; bila $A$ atau $f$ tidak meluas kontinu ke batas interval, teorema tidak mengklaim kelanjutan melewati batas itu.
+
+##### Mengubah ODE menjadi persamaan integral
+
+Menurut teorema dasar kalkulus, solusi memenuhi
+
+```math
+x(t)=x_0+\int_{t_0}^{t}[A(s)x(s)+f(s)]\,ds.
+```
+
+Sebaliknya, solusi kontinu dari persamaan integral mempunyai ruas kanan yang terdiferensiasi karena integran kontinu, sehingga memenuhi ODE dan kondisi awal. Integral dengan $t\lt t_0$ diartikan bertanda.
+
+Ini sebuah masalah titik tetap bagi fungsi $x$, bukan bagi satu vektor. Iterasi Picard, dinamai dari Émile Picard, membangun urutan fungsi melalui substitusi berulang.
+
+##### Bukti Picard dengan batas faktorial
+
+Ambil interval kompak $J=[a,b]\subseteq I$ yang memuat $t_0$. Definisikan
+
+```math
+x^{(0)}(t)=x_0,\qquad
+x^{(k+1)}(t)=x_0+\int_{t_0}^{t}[A(s)x^{(k)}(s)+f(s)]\,ds.
+```
+
+Superskrip dalam tanda kurung adalah **nomor iterasi**, bukan turunan.
+
+Pilih norma vektor Euclidean dan norma operator terkait. Karena fungsi kontinu pada $J$, ada $M=\sup_J\|A(s)\|\lt \infty$, dan $B=\sup_J\|A(s)x_0+f(s)\|\lt \infty$.
+
+Beda iterasi pertama dibatasi $B|t-t_0|$. Untuk $k\geq1$, beda berikutnya memenuhi
+
+```math
+x^{(k+1)}(t)-x^{(k)}(t)
+=\int_{t_0}^{t} A(s)[x^{(k)}(s)-x^{(k-1)}(s)]\,ds.
+```
+
+Induksi memberi, untuk $k\geq1$,
+
+```math
+\|x^{(k)}(t)-x^{(k-1)}(t)\|
+\leq B M^{k-1}\frac{|t-t_0|^k}{k!}.
+```
+
+Buktinya: jika estimasi tingkat $k$ berlaku, norma integral tingkat $k+1$ dibatasi oleh integral $BM^k|s-t_0|^k/k!$ di antara $t_0,t$ dalam arah tak bertanda. Hasilnya $BM^k|t-t_0|^{k+1}/(k+1)!$.
+
+Jika $L=\max(|a-t_0|,|b-t_0|)$, jumlah semua batas $\sum_{k\geq1}BM^{k-1}L^k/k!$ konvergen (bahkan jika $ML\gt 1$) karena faktor faktorial. Kasus $M=0$ langsung berarti semua beda sesudah beda pertama nol. Uji-M menunjukkan urutan Picard konvergen seragam ke fungsi kontinu $x$ pada $J$. Norma integran selisih $A(x^{(k)}-x)$ dibatasi oleh $M\|x^{(k)}-x\|_\infty$, sehingga integral konvergen seragam ke integral limit. Maka $x$ memenuhi persamaan integral; teorema dasar kalkulus memberi solusi kelas $C^1$.
+
+Keunggulan batas faktorial: kita tidak perlu memotong interval menjadi bagian kecil hanya agar iterasi menjadi kontraksi langsung dalam norma supremum.
+
+##### Keunikan melalui estimasi yang sama
+
+Jika $x,y$ adalah dua solusi dengan kondisi awal sama, $w=x-y$ memenuhi
+
+```math
+w(t)=\int_{t_0}^{t}A(s)w(s)\,ds.
+```
+
+Tetapkan $K=\sup_{J}\|w\|$. Iterasi ketaksamaan integral sebanyak $k$ kali menghasilkan
+
+```math
+\|w(t)\|\leq K\frac{(M|t-t_0|)^k}{k!}.
+```
+
+Karena ruas kanan menuju nol saat $k\to\infty$, $w=0$. Jadi solusi tunggal pada $J$.
+
+Untuk setiap titik $t\in I$, ruas tertutup antara $t$ dan $t_0$ adalah kompak dan berada di $I$. Konstruksi tadi berlaku. Bila dua interval kompak beririsan pada ruas yang memuat $t_0$, keunikan membuat solusi bertepatan di sana. Maka semua solusi lokal tersebut menyatu menjadi satu solusi di seluruh $I$.
+
+##### Ketergantungan pada kondisi awal dan sumber
+
+Dengan argumen integral yang serupa, untuk dua solusi dengan matriks sama, beda nilai awal $\delta_0$ dan beda sumber $\delta_f(t)$, pada $t\geq t_0$ kita peroleh estimasi
+
+```math
+\|x(t)-y(t)\|\leq
+e^{M(t-t_0)}\|\delta_0\|
++\int_{t_0}^t e^{M(t-s)}\|\delta_f(s)\|\,ds
+```
+
+dengan $M$ batas $\|A\|$ pada interval yang sedang ditinjau. Salah satu bukti adalah mengulang ketaksamaan integral, memisahkan beda awal dan sumber, lalu menjumlahkan kernel berantai yang menghasilkan deret eksponensial; sisa iterasi tertahan faktorial seperti pada bukti keunikan. Untuk waktu mundur gunakan integral tak bertanda di ruas yang dilalui dan $e^{M|t-s|}$.
+
+Estimasi tersebut memastikan perubahan kecil data memberi perubahan kecil solusi pada interval kompak, walaupun peningkatan faktor eksponensial bisa besar. Ia bukan jaminan bahwa setiap sistem stabil ketika $t\to\infty$.
+
+##### Solusi homogen dan ruang affine
+
+Untuk persamaan homogen $x'=A(t)x$, pemetaan nilai awal $x_0\mapsto x(t)$ linear oleh keunikan (jumlah dan kelipatan solusi memenuhi masalah awal yang sesuai).
+
+Ambil solusi dari kondisi awal vektor basis standar $e_1,\ldots,e_n$ sebagai kolom matriks $X(t)$:
+
+```math
+X(t_0)=I,\qquad X'=A(t)X.
+```
+
+Untuk setiap $t$, matriks $X(t)$ invertibel. Jika $X(t)c=0$, solusi homogen $X(s)c$ pada waktu $t$ bernilai nol; keunikan masalah awal di waktu $t$ memaksa solusi itu nol di seluruh interval. Evaluasi di $t_0$ memberi $c=0$. Jadi kernel trivial dan matriks persegi invertibel.
+
+Inilah matriks fundamental yang dinormalisasi di $t_0$. Matriks solusi homogen lain dengan kolom bebas linear adalah $X(t)C$ untuk matriks konstan invertibel $C$.
+
+Untuk sistem nonhomogen, jika $Y$ adalah satu solusi partikular, maka
+
+```math
+x(t)=Y(t)+X(t)c,\qquad c\in\mathbb R^n,
+```
+
+menyatakan seluruh solusi. Buktinya $x-Y$ memenuhi homogen, dan setiap penjumlahan partikular dengan homogen memenuhi persamaan asal.
+
+Himpunan solusi nonhomogen adalah ruang affine, yaitu translasi ruang vektor solusi homogen. Jumlah dua solusi partikular biasanya bukan solusi untuk sumber semula; ia menyelesaikan persamaan dengan sumber $2f$.
+
+#### Koefisien tak tentu dan resonansi (CII23.02)
+
+##### Kapan cara menebak bentuk solusi sah?
+
+Metode koefisien tak tentu (*undetermined coefficients*) cocok untuk matriks konstan $A$ dan sumber yang dibentuk dari polinomial, eksponensial, sinus/kosinus, serta jumlah atau produk terbatas dari keluarga tersebut. Kita memilih bentuk yang ditutup oleh operasi turunan, lalu menentukan koefisien melalui sistem aljabar linear.
+
+Untuk $A(t)$ variabel umum, perkalian dengan $A(t)$ dapat menghasilkan jenis fungsi baru. Tebakan polinomial atau eksponensial belum tentu mencakup solusi partikular; metode variasi parameter nanti lebih umum.
+
+##### Sumber eksponensial nonresonan
+
+Misalkan $x'=Ax+e^{\lambda t}b$ untuk $A$ konstan, $\lambda$ real, $b$ vektor konstan. Coba $Y=e^{\lambda t}v$ sehingga
+
+```math
+(\lambda I-A)v=b.
+```
+
+Jika $\lambda$ bukan nilai eigen $A$, matriks itu invertibel, maka ada tepat satu $v$ dengan bentuk tebakan tersebut.
+
+**Contoh.** Ambil
+
+```math
+A=\begin{pmatrix}1&1\\0&-2\end{pmatrix},\qquad f(t)=e^{2t}\begin{pmatrix}3\\4\end{pmatrix}.
+```
+
+Maka $(2I-A)=\begin{pmatrix}1&-1\\0&4\end{pmatrix}$, sehingga $v_2=1,v_1=4$. Solusi partikular $e^{2t}(4,1)^T$.
+
+Untuk solusinya secara lengkap, nilai eigen $1,-2$ memiliki vektor eigen $(1,0)^T$ dan $(1,-3)^T$. Maka
+
+```math
+x=e^{2t}\begin{pmatrix}4\\1\end{pmatrix}
++c_1e^t\begin{pmatrix}1\\0\end{pmatrix}
++c_2e^{-2t}\begin{pmatrix}1\\-3\end{pmatrix}.
+```
+
+##### Sumber polinomial tanpa resonansi nol
+
+Misalkan $f(t)=\sum_{j=0}^m b_jt^j$ dan $A$ invertibel. Cari $Y(t)=\sum_{j=0}^m v_jt^j$, lalu cocokkan koefisien:
+
+```math
+(j+1)v_{j+1}=Av_j+b_j,\quad j=0,\ldots,m,\qquad v_{m+1}=0.
+```
+
+Mulai dari orde tertinggi $Av_m=-b_m$, lalu hitung turun hingga $v_0$. Ini menentukan solusi partikular polinomial unik dari derajat paling besar $m$ bila $A$ invertibel.
+
+Jika $A$ singular, nol adalah nilai eigen dan tebakan derajat yang sama mungkin gagal. Misalnya $x'=0\cdot x+1$ tidak mempunyai solusi partikular konstan, tetapi $Y=t$ bekerja.
+
+##### Sumber polinomial kali eksponensial dan resonansi
+
+Untuk $f(t)=e^{\lambda t}p(t)$, coba $Y=e^{\lambda t}q(t)$ dengan $p,q$ polinomial vektor. Substitusi menghasilkan
+
+```math
+q'=(A-\lambda I)q+p(t).
+```
+
+Jika $A-\lambda I$ invertibel, metode polinomial di atas berlaku.
+
+Resonansi pada koefisien konstan terjadi bila $\lambda$ adalah nilai eigen $A$. Kata *resonansi* dalam konteks ini menandakan sumber berbagi laju eksponensial/frekuensi dengan mode homogen sehingga tebakan standar dapat gagal. Tidak berarti setiap sumber yang mempunyai frekuensi tersebut pasti menumbuhkan semua komponen; arah vektor sumber juga menentukan.
+
+Pada blok Jordan $J=\lambda I+N$ dengan $N^r=0$, substitusi mengubah masalah menjadi $q'=Nq+p(t)$. Karena $e^{Nt}=\sum_{k=0}^{r-1}N^kt^k/k!$, solusi dengan $q(0)=0$ adalah
+
+```math
+q(t)=\int_0^t e^{N(t-s)}p(s)\,ds.
+```
+
+Formula ini dapat diperiksa langsung dengan diferensiasi. Jika $p$ derajat paling besar $m$, setiap suku integrasi menghasilkan polinomial derajat paling besar $m+r$. Dengan demikian memperbesar derajat tebakan sampai $m+r$ cukup pada blok resonan, meskipun mungkin terjadi pembatalan dan derajat aktual lebih kecil.
+
+Pada blok Jordan dengan nilai eigen berbeda dari $\lambda$, gunakan sistem koefisien nonresonan. Jadi klaim "kalikan $t$ sekali" tidak berlaku untuk semua blok atau semua suku; struktur Jordan menentukan pangkat yang mungkin diperlukan.
+
+**Contoh resonansi eksponensial sederhana.** Ambil
+
+```math
+A=\begin{pmatrix}2&0\\0&-1\end{pmatrix},\qquad f=e^{2t}\begin{pmatrix}3\\5\end{pmatrix}.
+```
+
+Komponen pertama resonan, kedua tidak. Partikular $Y=(3te^{2t},(5/3)e^{2t})^T$. Verifikasi langsung: turunan komponen pertama $(3+6t)e^{2t}$, sama dengan $2(3te^{2t})+3e^{2t}$.
+
+**Contoh blok nilpoten.** Ambil $A=\begin{pmatrix}0&1\\0&0\end{pmatrix}$ dan $f=(0,1)^T$. Persamaan kedua $x_2'=1$, sehingga $Y_2=t$. Persamaan pertama $x_1'=t$, sehingga $Y_1=t^2/2$. Partikular membutuhkan pangkat dua walaupun sumber konstan dan cukup satu blok resonan berukuran dua.
+
+##### Sumber sinus dan kosinus
+
+Untuk sumber $f(t)=b\cos\omega t+d\sin\omega t$ dengan vektor real, gunakan
+
+```math
+f(t)=\operatorname{Re}\big(e^{i\omega t}(b-id)\big).
+```
+
+Jika $i\omega I-A$ invertibel dalam matriks kompleks, tetapkan $v=(i\omega I-A)^{-1}(b-id)$ dan ambil $Y(t)=\operatorname{Re}(e^{i\omega t}v)$. Karena $A$ real, mengambil bagian real dari persamaan kompleks menghasilkan persamaan real dengan sumber yang diinginkan.
+
+Secara langsung kita juga bisa menulis $Y=p\cos\omega t+q\sin\omega t$ dan mencocokkan koefisien:
+
+```math
+\omega q=Ap+b,\qquad -\omega p=Aq+d.
+```
+
+**Contoh.** Untuk matriks rotasi $A=\begin{pmatrix}0&-1\\1&0\end{pmatrix}$ dan sumber $(0,8\cos3t)^T$, coba $Y=(a\cos3t,b\sin3t)^T$. Persamaan pertama memberi $-3a=-b$ sehingga $b=3a$. Persamaan kedua memberi $3b=a+8$ sehingga $a=1,b=3$. Maka partikular $(\cos3t,3\sin3t)^T$.
+
+Pada frekuensi $\omega=1$, matriks rotasi mempunyai nilai eigen $\pm i$ sehingga muncul resonansi. Untuk sumber $(\cos t,\sin t)^T=e^{At}(1,0)^T$, partikular $te^{At}(1,0)^T$. Diferensiasi membuktikannya langsung. Tetapi untuk sumber sinus umum, perlu dekomposisi arah resonan dan nonresonan; tidak setiap suku sinus diperlakukan sama.
+
+##### Superposisi sumber
+
+Jika $Y_1$ memenuhi $LY_1=f_1$ dan $Y_2$ memenuhi $LY_2=f_2$, maka $Y_1+Y_2$ memenuhi $L(Y_1+Y_2)=f_1+f_2$. Pecah sumber rumit menjadi keluarga sederhana, cari partikular masing-masing, kemudian tambah satu (bukan dua salinan independen) solusi homogen umum.
+
+Jangan lupa kondisi awal: solusi partikular yang ditemukan dengan mencocokkan koefisien biasanya belum memenuhi kondisi awal. Koreksi dengan solusi homogen sesuai nilai $x_0-Y(t_0)$.
+
+#### Variasi parameter, matriks transisi dan Duhamel (CII23.03)
+
+##### Dari konstanta ke fungsi
+
+Metode variasi parameter mengganti koefisien konstan dari solusi homogen menjadi fungsi waktu. Misalkan $X(t)$ matriks fundamental invertibel dari $x'=A(t)x$. Cari $Y(t)=X(t)c(t)$.
+
+Dengan aturan hasil kali,
+
+```math
+Y'=X'c+Xc'=AXc+Xc'.
+```
+
+Untuk $Y'=AY+f$, perlu dan cukup $Xc'=f$. Jadi
+
+```math
+c'(t)=X(t)^{-1}f(t),\qquad
+c(t)=X(t_0)^{-1}x_0+\int_{t_0}^tX(s)^{-1}f(s)\,ds.
+```
+
+Ini formula eksplisit masalah awal:
+
+```math
+x(t)=X(t)X(t_0)^{-1}x_0+
+X(t)\int_{t_0}^tX(s)^{-1}f(s)\,ds.
+```
+
+Matriks $X$ dan sumber $f$ dievaluasi pada variabel integrasi yang benar. Secara khusus, $X(t)$ di luar integral bukan pengganti $X(s)$ di dalam.
+
+Jika $X$ dinormalisasi di $t_0$, $X(t_0)=I$ dan konstanta pertama langsung $x_0$.
+
+##### Matriks transisi dua waktu
+
+Definisikan
+
+```math
+\Phi(t,s)=X(t)X(s)^{-1}.
+```
+
+Terlepas dari pilihan basis solusi homogen: mengganti $X$ dengan $XC$ untuk $C$ konstan invertibel menyebabkan faktor $C$ dan $C^{-1}$ saling habis.
+
+Matriks transisi memberi evolusi homogen dari keadaan pada waktu $s$ menuju waktu $t$. Sifat:
+
+```math
+\Phi(s,s)=I,\qquad \Phi(t,r)\Phi(r,s)=\Phi(t,s),\qquad
+\Phi(t,s)^{-1}=\Phi(s,t).
+```
+
+Turunan terhadap waktu pertama:
+
+```math
+\partial_t\Phi(t,s)=A(t)\Phi(t,s).
+```
+
+Turunan terhadap waktu kedua menggunakan rumus diferensiasi invers, yang juga akan dibuktikan di .05:
+
+```math
+\partial_s\Phi(t,s)=-\Phi(t,s)A(s).
+```
+
+Urutan perkalian pada turunan terhadap $s$ tidak boleh dibalik. Matriks umum tidak komutatif.
+
+Rumus solusi menjadi
+
+```math
+x(t)=\Phi(t,t_0)x_0+\int_{t_0}^t\Phi(t,s)f(s)\,ds.
+```
+
+Term kedua disebut integral Duhamel, dinamai dari Jean-Marie Duhamel. Secara konseptual, setiap kontribusi sumber pada waktu $s$ dipropagasikan dari $s$ ke $t$ menggunakan dinamika homogen, lalu semua kontribusi dijumlahkan integral.
+
+Bukti verifikasi langsung memakai aturan Leibniz untuk turunan integral berbatas bergerak:
+
+```math
+\frac d{dt}\int_{t_0}^t\Phi(t,s)f(s)\,ds
+=f(t)+A(t)\int_{t_0}^t\Phi(t,s)f(s)\,ds,
+```
+
+karena $\Phi(t,t)=I$. Pada waktu awal integral nol. Dengan keunikan, formula tepat solusi masalah awal.
+
+##### Kasus matriks konstan
+
+Jika $A(t)=A$, $X(t)=e^{At}$ adalah matriks fundamental, dan
+
+```math
+\Phi(t,s)=e^{A(t-s)},\qquad
+x(t)=e^{A(t-t_0)}x_0+\int_{t_0}^t e^{A(t-s)}f(s)\,ds.
+```
+
+Identitas eksponensial ini sah karena $At$ dan $-As$ komutatif (keduanya kelipatan matriks sama).
+
+Jika $f=b$ konstan dan $A$ invertibel, integral dapat dihitung menjadi
+
+```math
+x(t)=e^{A(t-t_0)}x_0+A^{-1}(e^{A(t-t_0)}-I)b.
+```
+
+Cara lain adalah menemukan titik setimbang $Y=-A^{-1}b$. Formula ini tidak dapat dipakai dengan $A^{-1}$ ketika $A$ singular; integral asal tetap sah, atau gunakan deret eksponensial untuk menghitung $\sum A^k(t-t_0)^{k+1}b/(k+1)!$.
+
+##### Kasus matriks variabel: jangan langsung memakai eksponensial integral
+
+Bila $A(t)$ saling komutatif untuk setiap pasangan waktu, formula
+
+```math
+\Phi(t,s)=\exp\left(\int_s^t A(r)\,dr\right)
+```
+
+sah. Karena $B(t)=\int_s^tA(r)\,dr$ dan $B'=A(t)$ saling komutatif, turunan setiap $B^k$ menjadi $kB^{k-1}B'$, sehingga diferensiasi deret eksponensial memberi $A(t)e^{B(t)}$.
+
+Untuk matriks yang tidak komutatif, diferensiasi eksponensial integral tidak mempunyai bentuk sederhana tersebut. Contoh kontinu:
+
+```math
+A(t)=\begin{pmatrix}0&1\\t&0\end{pmatrix},\qquad t\geq0.
+```
+
+$A(t)A(s)=\operatorname{diag}(s,t)$ dan $A(s)A(t)=\operatorname{diag}(t,s)$, berbeda jika $t\ne s$.
+
+Bentuk $B(t)=\int_0^tA(s)\,ds=\begin{pmatrix}0&t\\t^2/2&0\end{pmatrix}$. Dalam deret $e^{B(t)}$, entri diagonal sama karena $B(t)^2=(t^3/2)I$. Tetapi solusi fundamental sebenarnya memiliki entri diagonal yang berbeda pada orde tiga.
+
+Buktinya iterasi Picard homogen dimulai dari $I$. Suku integral berantai orde dua:
+
+```math
+\int_0^t A(s)\int_0^s A(r)\,dr\,ds
+=\begin{pmatrix}t^3/6&0\\0&t^3/3\end{pmatrix}.
+```
+
+Suku orde satu berentri diagonal nol. Suku berantai ganjil semuanya luar diagonal dan suku berantai genap berikutnya berorde paling sedikit enam pada diagonal (setiap pasangan faktor menyumbang dua integral dan satu pangkat waktu). Maka selisih diagonal berorde $-t^3/6+O(t^6)$, bukan nol untuk $t\gt 0$ kecil. Ini membuktikan formula eksponensial integral umum salah.
+
+Untuk $A(t)$ kontinu umum, deret Peano–Baker dari Picard adalah
+
+```math
+\Phi(t,s)=I+\int_s^t A(t_1)\,dt_1+
+\int_s^t A(t_1)\int_s^{t_1}A(t_2)\,dt_2dt_1+\cdots
+```
+
+untuk $t\geq s$ (dan analog integral bertanda untuk waktu mundur). Urutan matriks mengikuti urutan waktu: faktor waktu lebih akhir di kiri. Norma suku orde $k$ dibatasi $M^k|t-s|^k/k!$ pada interval kompak, sehingga konvergensi seragam dan solusi fundamental terjamin melalui bukti Picard.
+
+##### Contoh koefisien variabel dan sumber
+
+Misalkan
+
+```math
+A(t)=\begin{pmatrix}t&0\\0&-t\end{pmatrix},\quad
+f(t)=\begin{pmatrix}te^{t^2/2}\\1\end{pmatrix},\quad
+x(0)=\begin{pmatrix}1\\2\end{pmatrix}.
+```
+
+Karena diagonal, $X(t)=\operatorname{diag}(e^{t^2/2},e^{-t^2/2})$. Variasi parameter memberi
+
+```math
+x_1(t)=e^{t^2/2}\left(1+\frac{t^2}{2}\right),\qquad
+x_2(t)=e^{-t^2/2}\left(2+\int_0^t e^{s^2/2}\,ds\right).
+```
+
+Tidak semua integral harus memiliki antiturunan elementer. Rumus integral tentu yang sah dan dapat diperiksa dari ODE merupakan jawaban eksak.
+
+##### Contoh basis tidak ternormalisasi
+
+Untuk $A=\begin{pmatrix}0&1\\1&0\end{pmatrix}$, dua vektor eigen $(1,1)^T,(1,-1)^T$ memberi
+
+```math
+X(t)=\begin{pmatrix}e^t&e^{-t}\\e^t&-e^{-t}\end{pmatrix}.
+```
+
+$X(0)\ne I$. Untuk sumber $f(t)=(e^t,0)^T$, sistem $Xc'=f$ memberi $c_1'=1/2,c_2'=e^{2t}/2$. Maka partikular dengan integral dari nol adalah
+
+```math
+Y(t)=X(t)\begin{pmatrix}t/2\\(e^{2t}-1)/4\end{pmatrix}.
+```
+
+Jika $x(0)=(2,0)^T$, koefisien homogen harus $c=(1,1)^T$ karena $X(0)c=x(0)$, bukan langsung $(2,0)^T$. Normalisasi basis selalu perlu diperhatikan.
+
+#### Wronskian dan identitas Liouville (CII23.04)
+
+##### Determinan matriks yang berubah terhadap waktu
+
+Untuk matriks solusi $Y(t)$ dari homogen, $Y'=A(t)Y$, definisikan Wronskian
+
+```math
+W(t)=\det Y(t).
+```
+
+Istilah ini dinamai dari Józef Hoene-Wroński. Dalam sistem pertama orde, kolom matriks adalah solusi vektor. Wronskian mengukur apakah kolom-kolom tersebut bebas linear pada waktu tertentu, serta faktor volume berarah dari peta linear yang dibentuknya.
+
+Jangan terus memandang Wronskian dengan asumsi bahwa matriks sudah invertibel. Kita ingin identitas yang tetap benar bahkan untuk matriks solusi yang singular.
+
+##### Turunan determinan via multilinearitas
+
+Tuliskan baris-baris $Y$ sebagai $R_1(t),\ldots,R_n(t)$. Karena determinan multilinear dalam baris, aturan hasil kali dari ekspansi determinan memberi
+
+```math
+\frac d{dt}\det(R_1,\ldots,R_n)
+=\sum_{j=1}^n\det(R_1,\ldots,R_j',\ldots,R_n).
+```
+
+Buktinya bisa dilihat dengan memperluas setiap baris $R_j(t+h)=R_j(t)+hR_j'(t)+o(h)$; suku orde pertama adalah tepat satu baris yang berubah, sedangkan perubahan pada dua atau lebih baris memberi orde lebih tinggi. Atau gunakan definisi determinan sebagai jumlah hasil kali entri dan aturan turunan hasil kali berhingga.
+
+Dari $Y'=AY$, baris turunan adalah
+
+```math
+R_j'=\sum_{k=1}^n a_{jk}(t)R_k.
+```
+
+Masukkan ke determinan. Setiap suku $k\ne j$ memiliki dua baris sama, sehingga nol oleh sifat alternasi. Suku $k=j$ adalah $a_{jj}\det Y$. Maka
+
+```math
+W'(t)=\sum_{j=1}^n a_{jj}(t)W(t)
+=\operatorname{tr}A(t)\,W(t).
+```
+
+Ini berlaku bahkan saat $\det Y(t)=0$. Tidak ada pembagian dengan Wronskian, tidak menggunakan $Y^{-1}$ dalam bukti.
+
+##### Formula Liouville
+
+Selesaikan ODE skalar $W'=\tau(t)W$, $\tau(t)=\operatorname{tr}A(t)$, dengan faktor integrasi: turunkan $e^{-\int_{t_0}^t\tau(s)ds}W(t)$, hasil nol. Maka
+
+```math
+W(t)=W(t_0)\exp\left(\int_{t_0}^t\operatorname{tr}A(s)\,ds\right).
+```
+
+Ini dikenal sebagai formula Abel–Liouville (dalam konteks ini identitas Liouville), bukan teorema Liouville tentang fungsi holomorf berbatas yang telah muncul dalam kompleks.
+
+Konsekuensi:
+
+- Jika Wronskian nol pada satu waktu, ia nol pada seluruh interval. Jika nonnol pada satu waktu, ia nonnol di seluruh interval.
+- Untuk matriks transisi real $\Phi(t,s)$ yang bernilai identitas saat $t=s$, determinannya positif:
+
+```math
+\det\Phi(t,s)=\exp\left(\int_s^t\operatorname{tr}A(r)\,dr\right).
+```
+
+- Jika trace identik nol, determinant transisi selalu satu. Itu melestarikan volume linear berarah, tetapi bukan jaminan bahwa semua vektor keadaan tetap terbatas.
+- Jika trace tidak nol, integral trace menentukan faktor perubahan volume, bukan langsung laju pertumbuhan setiap arah atau setiap lintasan.
+
+Pada matriks konstan, formula memberi $\det e^{At}=e^{t\operatorname{tr}A}$, sejalan dengan pembuktian Jordan yang dapat dilakukan pada unit sebelumnya.
+
+##### Hubungan bebas linear dan Wronskian
+
+Untuk $n$ solusi vektor dari sistem homogen yang sama, jika kolom-kolomnya bebas linear pada suatu waktu maka Wronskian nonnol di waktu itu dan seluruh interval. Jika Wronskian nol di satu waktu, ada kombinasi linier dengan koefisien konstan yang tidak semuanya nol dan menghasilkan vektor nol di waktu tersebut. Keunikan menyatakan solusi kombinasi itu harus nol di seluruh interval, sehingga kolom-kolomnya bergantung linear sebagai fungsi.
+
+Syarat semua fungsi merupakan solusi dari sistem linear sama adalah penting. Perhatikan fungsi vektor arbitrer $v_1(t)=(t,0)^T$, $v_2(t)=(0,t)^T$: Wronskian $t^2$ nol di nol tetapi nonnol pada waktu lain. Keduanya tidak bisa merupakan solusi homogen sistem dengan koefisien kontinu pada interval yang memuat nol; kondisi awal nol akan memaksa mereka identik nol.
+
+##### Contoh
+
+Ambil
+
+```math
+A(t)=\begin{pmatrix}2t&\cos t\\1&-t\end{pmatrix}.
+```
+
+Trace $t$. Tanpa mencari setiap entri solusi fundamental, dari normalisasi $X(0)=I$ kita tahu
+
+```math
+\det X(t)=e^{t^2/2}.
+```
+
+Jadi matriks fundamental invertibel pada setiap $t$. Kita tidak perlu menyelesaikan ODE matriks eksplisit untuk mengetahui determinantnya.
+
+Sebaliknya, untuk $A=\operatorname{diag}(2,-2)$, trace nol. $\Phi(t,0)=\operatorname{diag}(e^{2t},e^{-2t})$ memiliki determinant satu tetapi meregangkan satu arah dan menyusutkan arah lain. Volume tetap tidak berarti norma setiap solusi tetap.
+
+##### Rumus Jacobi sebagai versi dengan invers
+
+Jika $Y(t)$ invertibel, aturan determinan juga memberi $\frac d{dt}\det Y=(\det Y)\operatorname{tr}(Y^{-1}Y')$. Dengan $Y'=AY$, siklisitas trace menghasilkan $\operatorname{tr}(Y^{-1}AY)=\operatorname{tr} A$.
+
+Ini konsisten dengan Liouville, tetapi bukti melalui baris di atas lebih kuat karena tidak membutuhkan invertibilitas. Jangan memakai versi dengan invers untuk membuktikan keberadaan invers pada langkah yang sama; itu akan melingkar.
+
+#### Sistem adjoint dan pasangan yang terpelihara (CII23.05)
+
+##### Turunan invers matriks
+
+Jika $Y(t)$ kelas $C^1$ dan invertibel di seluruh interval, inversnya kelas $C^1$ karena rumus adjugate/determinan memberikan komponen berupa hasil bagi fungsi $C^1$ dengan penyebut tak nol.
+
+Turunkan identitas $Y(t)Y(t)^{-1}=I$:
+
+```math
+Y'Y^{-1}+Y(Y^{-1})'=0.
+```
+
+Kalikan dari kiri dengan $Y^{-1}$:
+
+```math
+(Y^{-1})'=-Y^{-1}Y'Y^{-1}.
+```
+
+Untuk $Y=X$ yang memenuhi $X'=AX$, ini menjadi $(X^{-1})'=-X^{-1}A$, dengan urutan faktor tetap. Dalam notasi transisi, perhitungan tersebut memberi $\partial_s\Phi(t,s)=-\Phi(t,s)A(s)$ sebagaimana digunakan di atas.
+
+##### Definisi adjoint
+
+Untuk sistem real homogen $x'=A(t)x$, sistem adjoint homogen adalah
+
+```math
+z'=-A(t)^Tz.
+```
+
+Istilah *adjoint* berkaitan dengan peta dual yang sesuai produk dalam. Bukan sama dengan adjugate matriks yang dipakai saat menghitung invers.
+
+Mengapa terdapat tanda negatif? Ambil solusi $x$ dari sistem asal dan $z$ dari sistem adjoint. Dengan produk dalam real,
+
+```math
+\frac d{dt}(z^Tx)
+=(z')^Tx+z^Tx'
+=-z^TAx+z^TAx=0.
+```
+
+Maka $z(t)^Tx(t)$ konstan. Ini adalah pasangan terpelihara (*conserved pairing*).
+
+Jika sistem kompleks digunakan dengan produk dalam Hermitian, adjoint yang sesuai adalah $z'=-A(t)^*z$, dan pasangan $z^*x$ konstan. Jika tetap memakai pairing bilinear transpos, rumus transpose berlaku tetapi pairing bukan produk dalam Hermitian. Bab ini menggunakan real, kecuali catatan tersebut.
+
+##### Matriks fundamental adjoint
+
+Jika $X(t)$ fundamental sistem asal dengan $X(t_0)=I$, tetapkan
+
+```math
+Z(t)=X(t)^{-T}=(X(t)^T)^{-1}.
+```
+
+Transpos $X'=AX$ memberi $(X^T)'=X^TA^T$. Rumus invers memberi
+
+```math
+Z'=-X^{-T}(X^TA^T)X^{-T}=-A^TZ,\qquad Z(t_0)=I.
+```
+
+Jadi $Z$ adalah matriks fundamental adjoint. Identitas
+
+```math
+Z(t)^TX(t)=I
+```
+
+menyatakan bahwa pairing dari basis solusi adjoint yang sesuai dan basis asal tetap seperti pada waktu awal. Matriks transisi adjoint dari $s$ ke $t$ adalah $\Phi(t,s)^{-T}=\Phi(s,t)^T$.
+
+Sebagai pemeriksaan konsistensi Liouville, trace adjoint $-\operatorname{tr}A$, sehingga determinant fundamental adjoint adalah kebalikan determinant fundamental asal.
+
+##### Sistem nonhomogen: identitas sumber
+
+Jika $x'=A(t)x+f(t)$ dan $z'=-A(t)^Tz$, aturan hasil kali sekarang memberi
+
+```math
+\frac d{dt}(z^Tx)=z^Tf.
+```
+
+Integrasikan antara $t_0$ dan $T$:
+
+```math
+z(T)^Tx(T)-z(t_0)^Tx(t_0)=\int_{t_0}^Tz(s)^Tf(s)\,ds.
+```
+
+Ini mengukur bagaimana sumber mengubah pasangan antara solusi asal dan adjoint. Jika sumber ortogonal terhadap $z(s)$ pada setiap waktu, pasangan itu terpelihara bahkan pada sistem nonhomogen.
+
+Sebagai konsekuensi, jika kita ingin mengetahui suatu komponen linear dari keadaan terminal $d^Tx(T)$, pilih adjoint dengan kondisi terminal $z(T)=d$. Keunikan global memberi solusi mundur $z(s)=\Phi(T,s)^Td$. Maka
+
+```math
+d^Tx(T)=z(t_0)^Tx_0+\int_{t_0}^T z(s)^Tf(s)\,ds.
+```
+
+Formula ini menghitung satu proyeksi terminal tanpa perlu secara terpisah menuliskan semua komponen solusi asal dalam bentuk tertutup. Ia juga menunjukkan bagaimana kondisi awal dan sumber berkontribusi terhadap proyeksi tersebut.
+
+##### Contoh pasangan terpelihara
+
+Untuk $A=\begin{pmatrix}1&2\\0&-1\end{pmatrix}$, solusi asal
+
+```math
+x(t)=\begin{pmatrix}e^t-e^{-t}\\e^{-t}\end{pmatrix}
+```
+
+dan solusi adjoint $z(t)=(e^{-t},e^{-t})^T$ masing-masing memenuhi sistemnya: $z'=-A^Tz=(-e^{-t},-e^{-t})^T$. Pairing adalah
+
+```math
+z^Tx=e^{-t}(e^t-e^{-t})+e^{-2t}=1.
+```
+
+Norma $x$ dapat membesar sedangkan norma $z$ menyusut. Yang konstan adalah pairing, bukan otomatis norma masing-masing.
+
+##### Contoh proyeksi terminal dengan sumber
+
+Misalkan $A=\operatorname{diag}(1,-2)$, $x(0)=(3,1)^T$, $f(t)=(e^{-t},t)^T$. Ingin mencari komponen kedua pada $T=1$. Pilih $d=e_2$ dan adjoint terminal $z(1)=e_2$. Persamaan kedua adjoint $z_2'=2z_2$ memberi $z_2(t)=e^{2(t-1)}$, komponen pertama nol.
+
+Maka
+
+```math
+x_2(1)=e^{-2}+\int_0^1e^{2(s-1)}s\,ds
+=e^{-2}+\frac14(1+e^{-2})
+=\frac14+\frac54e^{-2}.
+```
+
+Kita hanya menggunakan mode adjoint yang diperlukan, tidak mencari komponen pertama.
+
+##### Batas bahan berikut
+
+Pembuktian pairing tidak memerlukan koefisien periodik. Pada bab berikut, identitas ini akan dipakai bersama kondisi periodik untuk mendapatkan kriteria keterpecahan melalui solusi adjoint. Teori Floquet, Massera, kestabilan periodik, dan sistem Hamiltonian belum disimpulkan pada bagian ini.
+
+#### Latihan bertingkat
+
+##### Keberadaan dan ruang solusi
+
+1. Tuliskan persamaan integral ekuivalen untuk $x'=tx+1,\ x(2)=3$.
+2. Jelaskan interval keberadaan yang dijamin untuk $x'=(1/t)x+\sin t,\ x(1)=0$.
+3. Hitung iterasi Picard $x^{(1)},x^{(2)},x^{(3)}$ untuk $x'=x+2,x(0)=0$.
+4. Hitung iterasi Picard pertama dan kedua untuk $x'=tx,\ x(0)=1$.
+5. Untuk $M=2,B=3,L=1$, hitung batas norma beda iterasi kelima pada bukti Picard.
+6. Jelaskan mengapa batas faktorial Picard cukup meskipun $ML=10$.
+7. Buktikan bahwa beda dua solusi dengan data awal sama memenuhi persamaan integral homogen.
+8. Jika $A(t)=O$, gunakan Picard untuk menemukan solusi eksak.
+9. Jika $Y_1,Y_2$ sama-sama solusi sistem nonhomogen dengan sumber $f$, buktikan selisihnya solusi homogen.
+10. Buktikan $2Y_1-Y_2$ tetap solusi nonhomogen dengan sumber $f$.
+11. Untuk matriks fundamental $X$ dengan $X(2)=I$, jika $X(3)c=0$, jelaskan mengapa $c=0$.
+12. Beri contoh sistem linear dengan koefisien kontinu pada $(0,\infty)$ yang solusinya tak dapat diperluas ke $t=0$.
+
+##### Koefisien tak tentu
+
+13. Selesaikan $x'=2x+3e^{4t}$.
+14. Selesaikan $x'=-x+2t+1$.
+15. Selesaikan $x'=3x+6e^{3t}$.
+16. Cari partikular untuk $x'=0\cdot x+3t^2$.
+17. Untuk $A=\operatorname{diag}(2,-1)$, $f=e^{3t}(1,4)^T$, temukan solusi umum.
+18. Untuk $A=\operatorname{diag}(1,-2)$, $f=(2t,3)^T$, cari partikular polinomial.
+19. Untuk $A=\begin{pmatrix}0&1\\0&0\end{pmatrix}$, $f=(0,t)^T$, cari partikular bernilai nol di $t=0$.
+20. Untuk $A=\begin{pmatrix}2&1\\0&2\end{pmatrix}$, $f=e^{2t}(0,1)^T$, cari partikular bernilai nol di $t=0$.
+21. Untuk $A=\begin{pmatrix}0&-1\\1&0\end{pmatrix}$, $f=(0,6\cos 2t)^T$, cari partikular dengan koefisien sinus-kosinus. Gunakan persamaan koefisien, bukan menebak nilai akhirnya.
+22. Selesaikan $x'=-x+\sin t$ dengan metode koefisien tak tentu.
+23. Cari partikular sistem rotasi $A=\begin{pmatrix}0&-1\\1&0\end{pmatrix}$ dengan $f=(\sin t,-\cos t)^T$ (resonan).
+24. Selesaikan $x'=2x+(t+1)e^t$.
+25. Selesaikan $x'=x+(t+2)e^t$ dengan kondisi $x(0)=0$.
+26. Cari solusi umum $x'=3x+2e^t+6$ menggunakan superposisi sumber.
+27. Untuk $A=\begin{pmatrix}1&0\\0&2\end{pmatrix}$, sumber $e^t(0,1)^T$, apakah matriks $\lambda I-A$ singular? Apakah partikular eksponensial tanpa $t$ tetap mungkin?
+28. Untuk $A$ invertibel dan sumber konstan $b$, buktikan partikular konstan unik.
+
+##### Variasi parameter dan transisi
+
+29. Untuk skalar $A(t)=t$, tulis $\Phi(t,s)$.
+30. Hitung solusi $x'=tx+te^{t^2/2},x(0)=2$.
+31. Selesaikan $x'=2x+1,\ x(1)=3$ dengan Duhamel.
+32. Selesaikan $x'=0\cdot x+e^t,\ x(0)=5$ tanpa menggunakan $A^{-1}$.
+33. Untuk $A=\operatorname{diag}(1,2)$, $f=(e^t,e^{3t})^T$, $x(0)=0$, hitung solusi dengan Duhamel.
+34. Jika $X(t)=\operatorname{diag}(2e^t,3e^{-t})$ matriks solusi homogen, temukan $\Phi(t,s)$.
+35. Buktikan $\Phi(t,r)\Phi(r,s)=\Phi(t,s)$ dari definisi.
+36. Buktikan $\partial_s\Phi(t,s)=-\Phi(t,s)A(s)$.
+37. Untuk $A(t)=\operatorname{diag}(t,t^2)$, temukan matriks transisi eksplisit.
+38. Periksa apakah $A(t)=\begin{pmatrix}1&t\\0&1\end{pmatrix}$ saling komutatif pada waktu berbeda; jika ya, hitung fundamental di nol.
+39. Untuk $A(t)=\begin{pmatrix}0&1\\t&0\end{pmatrix}$, hitung komutator $A(t)A(s)-A(s)A(t)$.
+40. Pada Peano–Baker, mengapa urutan faktor $A(t_1)A(t_2)$ tidak boleh dibalik sembarangan?
+41. Selesaikan sistem $x_1'=x_2,\ x_2'=t$ dengan kondisi $x(0)=(1,2)^T$; bandingkan hasil Duhamel.
+42. Buktikan mengganti $X$ dengan $XC$ ($C$ konstan invertibel) tidak mengubah formula solusi transisi.
+
+##### Wronskian
+
+43. Hitung Wronskian dari $X(t)=\begin{pmatrix}e^t&te^t\\0&e^t\end{pmatrix}$ dan cocokkan dengan trace matriks generator.
+44. Jika $\operatorname{tr}A(t)=3t^2$ dan $W(1)=2$, temukan $W(t)$.
+45. Jika $\operatorname{tr}A(t)=\sin t$ dan $X(0)=I$, hitung determinant $X(\pi)$.
+46. Jika $W(2)=0$, apakah $W(3)$ boleh nonnol pada sistem dengan koefisien kontinu di $[2,3]$?
+47. Turunkan $W'=(a_{11}+a_{22})W$ untuk matriks solusi $2\times2$ melalui perhitungan baris.
+48. Jelaskan dengan satu contoh mengapa trace nol belum menjamin solusi terbatas.
+49. Jika $Y(t)$ merupakan matriks solusi dengan $Y(0)=C$ singular, apakah identitas Liouville masih berlaku? Jelaskan.
+
+##### Adjoint
+
+50. Untuk $A=\begin{pmatrix}2&1\\0&3\end{pmatrix}$, tulis matriks adjoint real.
+51. Jika $X(t)=\operatorname{diag}(e^{2t},e^{-t})$, hitung fundamental adjoint.
+52. Buktikan rumus turunan invers matriks dari $YY^{-1}=I$.
+53. Untuk $x'=2x+t$, ambil $z'= -2z$ dengan $z(0)=1$. Hitung turunan $zx$ dan integralkan dari nol ke satu.
+54. Jika $X(t_0)=I$ dan $Z$ fundamental adjoint dinormalisasi sama, buktikan $Z(t)^TX(t)=I$.
+55. Untuk sistem $x'=\operatorname{diag}(1,-1)x+(0,2)^T$ dengan $x(0)=(4,3)^T$, hitung proyeksi $x_2(2)$ dengan adjoint terminal.
+
+#### Penyelesaian latihan
+
+1. $x(t)=3+\int_2^t[sx(s)+1]\,ds$.
+2. Koefisien kontinu pada $(0,\infty)$ yang memuat satu, sehingga solusi unik pada seluruh interval itu. Teorema tidak menyatakan kelanjutan lewat nol.
+3. $x^{(0)}=0$, $x^{(1)}=2t$, $x^{(2)}=2t+t^2$, $x^{(3)}=2t+t^2+t^3/3$. Limit $2(e^t-1)$.
+4. $x^{(1)}=1+\int_0^t s\,ds=1+t^2/2$. $x^{(2)}=1+t^2/2+t^4/8$.
+5. $BM^{4}L^5/5!=3\cdot16/120=2/5$.
+6. Untuk batas beda ke-$k$, rasio batas berturut-turut $ML/(k+1)$ menuju nol, sehingga jumlahnya konvergen. Bahkan ketika $ML$ besar, faktorial akhirnya mengalahkan pangkat.
+7. Kurangkan persamaan integral kedua solusi; nilai awal dan sumber sama sehingga $w(t)=\int_{t_0}^t A(s)w(s)\,ds$, bukan persamaan integral dengan sumber lama.
+8. Iterasi pertama $x_0+\int_{t_0}^t f(s)\,ds$ sudah solusi dan seluruh iterasi berikut tetap sama karena $A=O$.
+9. $L(Y_1-Y_2)=f-f=0$.
+10. $L(2Y_1-Y_2)=2f-f=f$.
+11. $X(t)c$ solusi homogen bernilai nol di tiga. Keunikan dari waktu tiga membuatnya identik nol. Pada dua, $X(2)c=c=0$.
+12. $x'=-(1/t)x$ dengan $x(1)=1$ memiliki solusi $1/t$ pada $(0,\infty)$, tidak memiliki limit hingga di nol; koefisien tidak kontinu di nol.
+
+##### Koefisien tak tentu
+
+13. Coba $ve^{4t}$: $(4-2)v=3$, $v=3/2$. Umum $x=Ce^{2t}+\tfrac32e^{4t}$.
+14. Coba $at+b$: $a=-(at+b)+2t+1$, jadi $a=2,b=-1$. Umum $2t-1+Ce^{-t}$.
+15. Resonansi; partikular $6te^{3t}$. Umum $(C+6t)e^{3t}$.
+16. Integrasi langsung memberi $Y=t^3$; konstanta dapat dimasukkan homogen.
+17. $(3I-A)v=(1,4)^T$ memberi $v=(1,1)^T$. Umum $(e^{3t}+c_1e^{2t},e^{3t}+c_2e^{-t})^T$.
+18. Pada komponen satu, $Y_1=at+b$ memberi $a=a t+b+2t$, maka $a=-2,b=-2$. Komponen dua solusi konstan $Y_2=3/2$. Jadi $Y=(-2t-2,3/2)^T$.
+19. $Y_2'=t$ memberi $Y_2=t^2/2$, lalu $Y_1'=Y_2$ memberi $Y_1=t^3/6$, keduanya nol di nol.
+20. $Y=e^{2t}q$, maka $q_2'=1$, $q_1'=q_2$. Dari kondisi nol, $q=(t^2/2,t)^T$, jadi partikular $e^{2t}(t^2/2,t)^T$.
+21. Coba $Y=(a\cos 2t,b\sin2t)^T$. Persamaan pertama $-2a=-b$, persamaan kedua $2b=a+6$. Jadi $a=2,b=4$; $Y=(2\cos2t,4\sin2t)^T$.
+22. Coba $Y=a\cos t+b\sin t$. Koefisien kosinus $b=-a$ dan sinus $-a=-b+1$. Jadi $a=-1/2,b=1/2$. Umum $Ce^{-t}+(\sin t-\cos t)/2$.
+23. $f(t)=e^{At}(0,-1)^T$. Maka $Y=te^{At}(0,-1)^T=(t\sin t,-t\cos t)^T$.
+24. $Y=e^t(at+b)$. Persamaan menjadi $q'=q+t+1$, dengan $q=at+b$. Maka $a=-1$, $b=-2$, partikular $-(t+2)e^t$. Umum $Ce^{2t}-(t+2)e^t$.
+25. $x=e^tq$ memberi $q'=t+2,q(0)=0$, jadi $x=e^t(t^2/2+2t)$.
+26. Untuk $2e^t$ pilih $-e^t$ karena $(1-3)v=2$. Untuk sumber enam pilih $Y=-2$. Umum $Ce^{3t}-e^t-2$.
+27. Untuk $\lambda=1$, matriks $\operatorname{diag}(0,-1)$ singular. Tetapi $b=(0,1)^T$ berada di range; pilih $v=(0,-1)^T$ dan $Y=(0,-e^t)^T$ bekerja. Resonansi kandidat tidak otomatis memaksa faktor $t$ bila sumber tidak mengeksitasi arah yang bermasalah.
+28. Partikular konstan $Y=v$ memenuhi $Av+b=0$, sehingga $v=-A^{-1}b$. Karena $A$ invertibel, solusi aljabar unik.
+
+##### Variasi parameter dan transisi
+
+29. $\Phi(t,s)=\exp(\int_s^t r\,dr)=e^{(t^2-s^2)/2}$.
+30. $X(t)=e^{t^2/2}$; variasi parameter $x=e^{t^2/2}[2+\int_0^t s\,ds]=e^{t^2/2}(2+t^2/2)$.
+31. $x(t)=3e^{2(t-1)}+\int_1^t e^{2(t-s)}\,ds=3e^{2(t-1)}+\tfrac12(e^{2(t-1)}-1)$.
+32. $\Phi(t,s)=1$, sehingga $x=5+\int_0^t e^sds=4+e^t$.
+33. $x_1=\int_0^t e^{t-s}e^sds=te^t$, $x_2=\int_0^t e^{2(t-s)}e^{3s}ds=e^{2t}(e^t-1)$.
+34. $X(t)X(s)^{-1}=\operatorname{diag}(e^{t-s},e^{-(t-s)})$; faktor dua dan tiga hilang.
+35. $X(t)X(r)^{-1}X(r)X(s)^{-1}=X(t)X(s)^{-1}$.
+36. Dari $\Phi(t,s)=X(t)X(s)^{-1}$ dan $(X^{-1})'=-X^{-1}A$, diperoleh $\partial_s\Phi=-X(t)X(s)^{-1}A(s)=-\Phi A(s)$.
+37. Matriks diagonal komutatif, $\Phi(t,s)=\operatorname{diag}(e^{(t^2-s^2)/2},e^{(t^3-s^3)/3})$.
+38. $A(t)=I+tN$ dengan $N=\begin{pmatrix}0&1\\0&0\end{pmatrix}$, $N^2=0$. Semua komutatif. $\int_0^tA(r)dr=tI+(t^2/2)N$. Eksponensial memberi $X(t)=e^t(I+(t^2/2)N)$.
+39. $A(t)A(s)=\operatorname{diag}(s,t)$, $A(s)A(t)=\operatorname{diag}(t,s)$, komutator $\operatorname{diag}(s-t,t-s)$.
+40. Iterasi persamaan integral $X'=AX$ meletakkan matriks waktu luar di kiri. Jika faktor ditukar tanpa komutativitas, hasil peta berbeda; contoh nomor 39 menunjukkan faktor tidak identik saat waktu berbeda.
+41. Integrasi langsung $x_2=2+t^2/2$, $x_1=1+2t+t^3/6$. Untuk Duhamel $A=N$ nilpoten orde dua, $\Phi(t,s)=I+(t-s)N$; pengaruh sumber $(0,s)^T$ berubah menjadi $((t-s)s,s)^T$, integralnya $(t^3/6,t^2/2)^T$. Bagian homogen $(1+2t,2)^T$, hasil sama.
+42. $(X(t)C)(X(s)C)^{-1}=X(t)CC^{-1}X(s)^{-1}=\Phi(t,s)$. Karena Duhamel hanya bergantung pada $\Phi$, solusi sama.
+
+##### Wronskian
+
+43. Determinan $e^{2t}$. Generator $A=\begin{pmatrix}1&1\\0&1\end{pmatrix}$ ber-trace dua; formula dengan $X(0)=I$ memberi $e^{2t}$.
+44. $W(t)=2\exp(\int_1^t3s^2ds)=2e^{t^3-1}$.
+45. Integral trace $\int_0^\pi\sin s\,ds=2$, determinant $e^2$.
+46. Tidak. $W(3)=W(2)\exp(\int_2^3\operatorname{tr}A)=0$.
+47. Tuliskan baris $R_1,R_2$. $W'=\det(R_1',R_2)+\det(R_1,R_2')$. Karena $R_1'=a_{11}R_1+a_{12}R_2$, suku pertama $a_{11}W$ (suku dua baris sama nol). Karena $R_2'=a_{21}R_1+a_{22}R_2$, suku kedua $a_{22}W$. Jumlah sesuai.
+48. $A=\operatorname{diag}(1,-1)$ ber-trace nol, determinant transisi satu, tetapi solusi $(e^t,0)^T$ tak terbatas saat $t\to\infty$.
+49. Ya. Pembuktian Liouville memakai multilinearitas determinan tanpa invers; jika $W(0)=0$, formula memberi $W(t)=0$ untuk semua $t$. Matriks solusi tidak menjadi fundamental.
+
+##### Adjoint
+
+50. $-A^T=\begin{pmatrix}-2&0\\-1&-3\end{pmatrix}$.
+51. $Z=X^{-T}=\operatorname{diag}(e^{-2t},e^t)$.
+52. Turunkan $YY^{-1}=I$ menjadi $Y'Y^{-1}+Y(Y^{-1})'=0$, kalikan dari kiri $Y^{-1}$, hasil $-Y^{-1}Y'Y^{-1}$.
+53. $z=e^{-2t}$, $(zx)'=z t=te^{-2t}$. Maka $e^{-2}x(1)-x(0)=\int_0^1te^{-2t}dt=(1-3e^{-2})/4$. Nilai $x(1)$ dapat dinyatakan dalam nilai awal apa pun.
+54. Turunkan $Z^TX$: $(Z')^TX+Z^TX'=-Z^TAX+Z^TAX=O$. Jadi konstan, evaluasi di $t_0$ memberi $I$.
+55. Pilih $z(2)=e_2$, adjoint $z_2'=z_2$, jadi $z(t)=(0,e^{t-2})^T$. Pairing terminal memberi $x_2(2)=3e^{-2}+\int_0^2 2e^{s-2}ds=3e^{-2}+2(1-e^{-2})=2+e^{-2}$.
+
+#### Evaluasi mandiri
+
+1. Buktikan keberadaan dan keunikan global pada interval untuk $x'=A(t)x+f(t)$ dengan $A,f$ kontinu, memakai iterasi Picard dan batas faktorial.
+2. Untuk $A=\begin{pmatrix}0&1\\0&0\end{pmatrix}$ dan $f=(e^t,t)^T$, cari solusi umum dengan superposisi partikular serta kondisi awal $x(0)=(1,2)^T$.
+3. Untuk $A=\begin{pmatrix}1&1\\0&1\end{pmatrix}$ dan $f=e^t(1,1)^T$, hitung solusi awal nol dan jelaskan mengapa derajat dua muncul.
+4. Untuk $x_1'=-2x_2+3\cos3t,\ x_2'=2x_1$, cari partikular sinus-kosinus dan solusi umum real.
+5. Turunkan rumus variasi parameter dari $x=Xc(t)$, dan buktikan bentuk transisi dua waktu tidak bergantung pada basis homogen.
+6. Berikan syarat cukup agar $\Phi(t,s)=e^{\int_s^t A(r)dr}$ sah. Beri contoh matriks kontinu yang melanggar komutativitas.
+7. Buktikan Liouville untuk matriks solusi persegi yang mungkin singular tanpa menggunakan $Y^{-1}$.
+8. Untuk $A(t)=\begin{pmatrix}t&1\\0&-2t\end{pmatrix}$, $X(0)=I$, tentukan determinant $X(t)$ dan keadaan apakah matriks bisa singular.
+9. Buktikan pasangan asal-adjoint terpelihara dan identitas sumber, lalu deduksi $\Phi$ adjoint.
+10. Untuk $A=\begin{pmatrix}1&0\\0&-2\end{pmatrix}$, $f=(0,e^t)^T$, $x(0)=(2,1)^T$, cari $x_2(T)$ memakai adjoint terminal $z(T)=e_2$, dan uji dengan solusi langsung.
+
+#### Penyelesaian evaluasi
+
+1. Pada $J$ kompak yang memuat $t_0$, ambil iterasi $x^{(0)}=x_0$, $x^{(k+1)}=x_0+\int_{t_0}^t(Ax^{(k)}+f)$. Dengan $M=\sup\|A\|$, $B=\sup\|Ax_0+f\|$, beda pertama dibatasi $B|t-t_0|$. Induksi integrasi memberi beda ke-$k$ $\leq BM^{k-1}|t-t_0|^k/k!$. Jumlah batas konvergen seragam oleh uji rasio; bila $M=0$ hanya beda pertama yang perlu. Limit kontinu, dan integral limit sah karena $A$ terbatas; persamaan integral memberi solusi $C^1$. Jika dua solusi dengan data sama, selisih $w$ memenuhi $w=\int Aw$; iterasi memberi $\|w(t)\|\leq K(M|t-t_0|)^k/k!$ untuk semua $k$ dengan $K=\sup_J\|w\|$, sehingga nol. Untuk seluruh interval, gunakan setiap ruas kompak yang menghubungkan $t_0$ dengan waktu yang dituju; keunikan membuat limit pada ruas berbeda konsisten.
+2. Sumber pertama $(e^t,0)^T$ mempunyai partikular $(e^t,0)^T$; sumber kedua $(0,t)^T$ mempunyai partikular $(t^3/6,t^2/2)^T$. Homogen $e^{At}c=(c_1+tc_2,c_2)^T$. Umum $x=(e^t+t^3/6+c_1+tc_2,t^2/2+c_2)^T$. Pada nol, $1+c_1=1,c_2=2$; jadi $c_1=0,c_2=2$.
+3. Tulis $x=e^tq$. Maka $q'=Nq+(1,1)^T$ dengan $N=\begin{pmatrix}0&1\\0&0\end{pmatrix}$ dan $q(0)=0$. Jadi $q_2=t$, $q_1=t+t^2/2$, hasil $x=e^t(t+t^2/2,t)^T$. Sumber konstan sesudah penghilangan eksponensial menggairahkan ujung rantai Jordan nilpoten; integrasi berulang dari $q_2$ ke $q_1$ menghasilkan derajat dua.
+4. Coba $Y=(a\sin3t,b\cos3t)^T$. Persamaan pertama $3a=-2b+3$, kedua $-3b=2a$. Maka $b=-2a/3$, $3a=4a/3+3$ sehingga $a=9/5,b=-6/5$. Homogen matriks rotasi dengan kecepatan dua memberi $c_1(\cos2t,\sin2t)^T+c_2(-\sin2t,\cos2t)^T$. Jumlahkan dengan partikular.
+5. Substitusi $x=Xc(t)$ menghasilkan $x'=AXc+Xc'$. Karena $x'=AXc+f$, maka $c'=X^{-1}f$. Integralkan dan pasang kondisi awal, didapat $x=X(t)X(t_0)^{-1}x_0+\int_{t_0}^t X(t)X(s)^{-1}f(s)\,ds$. Dengan $\Phi(t,s)=X(t)X(s)^{-1}$, mengganti $X$ dengan $XC$ membuat $C$ dan $C^{-1}$ saling hapus, sehingga formula tidak berubah.
+6. Jika $A(t)A(s)=A(s)A(t)$ untuk semua waktu, maka $B(t)=\int_s^tA(r)\,dr$ komutatif dengan $B'(t)=A(t)$. Diferensiasi $e^{B}$ suku demi suku memberi $A(t)e^{B}$ dan nilai identitas di $t=s$, sehingga formula sah dari keunikan. Contoh pelanggaran komutativitas $A(t)=\begin{pmatrix}0&1\\t&0\end{pmatrix}$: komutatornya $\operatorname{diag}(s-t,t-s)$.
+7. Tuliskan $Y$ dengan baris $R_j$. Multilinearitas memberi turunan determinant sebagai jumlah determinant yang pada satu baris $j$ diganti $R_j'$. Karena $Y'=AY$, $R_j'=\sum_k a_{jk}R_k$. Semua suku $k\ne j$ nol karena ada dua baris identik, suku $k=j$ ialah $a_{jj}\det Y$. Maka $W'=(\operatorname{tr}A)W$. Faktor integrasi $e^{-\int_{t_0}^t\operatorname{tr}A}$ menghasilkan $W(t)=W(t_0)e^{\int_{t_0}^t\operatorname{tr}A}$. Bukti tidak memerlukan invers ataupun pembagian oleh $W$.
+8. Trace $t-2t=-t$. Dari Liouville dan $X(0)=I$, determinant $e^{-t^2/2}\gt 0$ pada seluruh waktu hingga; matriks tidak singular. Tidak berarti inversnya tetap terbatas saat $t\to\infty$.
+9. Jika $x'=Ax$, $z'=-A^Tz$, maka $(z^Tx)'=-z^TAx+z^TAx=0$. Untuk $x'=Ax+f$ ditambah suku $z^Tf$, sehingga selisih pairing ujung sama dengan integral sumber. Matriks adjoint fundamental di waktu $s$ adalah $\Phi(t,s)^{-T}$ karena diferensiasi invers memberi $Z'=-A^TZ$, dan nilai pada $s$ identitas. Ini juga dapat diperoleh dari konservasi $Z^T\Phi=I$.
+10. Adjoint terminal memenuhi $z_2'=2z_2$, $z_2(T)=1$, jadi $z=(0,e^{2(t-T)})^T$. Maka
+
+```math
+x_2(T)=e^{-2T}+\int_0^T e^{2(t-T)}e^t\,dt
+=e^{-2T}+\frac{e^T-e^{-2T}}3
+=\frac{e^T+2e^{-2T}}3.
+```
+
+Solusi langsung $x_2'+2x_2=e^t$ mempunyai partikular $e^t/3$, homogen $Ce^{-2t}$; nilai awal satu memberi $C=2/3$. Hasil identik.
+
+#### Rujukan dan ruang lingkup
+
+- [R5b] Philip Korman, *Lectures on Linear Algebra and its Applications*, naskah revisi 20 Agustus 2023, §6.5 hlm. 228–232 dan latihan hlm. 240–243. Hlm. 228–230: struktur solusi nonhomogen, koefisien tak tentu eksponensial/polinomial; hlm. 230–232: variasi parameter, matriks solusi tak singular, integral Duhamel; hlm. 240–241: latihan sumber polinomial, eksponensial, sinus/kosinus, superposisi dan resonansi; hlm. 241–242: diferensiasi determinan dan formula Liouville; hlm. 242–243: diferensiasi invers dan fundamental adjoint. Pembuktian multilinear diberlakukan juga pada matriks solusi singular sehingga tidak melingkar.
+- Hlm. 233–240 dan latihan periodik/Hamiltonian hlm. 243 dibaca sebagai batas materi. Periodisitas, monodromi, Fredholm alternatif untuk kompatibilitas kondisi periodik, Floquet, Massera, sistem Hamiltonian dan sifat simpektik ditangani pada unit lanjutan, bukan diklaim selesai di sini.
+- Pembuktian Picard pada interval kompak sebarang dan perakitan global, Peano–Baker, peringatan ketidakkomutatifan matriks bergantung waktu, resonansi blok Jordan serta pairing adjoint untuk sumber merupakan pengembangan rigor yang memakai dasar matematika dari bab sebelumnya. Seluruh contoh, latihan dan penyelesaian dibuat baru.
+
+### Bab 23.1 B — Sistem periodik, monodromi, dan teori Floquet
+
+**Cakupan:** CII23.06–08. Prasyarat: sistem linear berkoefisien kontinu, matriks fundamental, variasi konstanta, determinan, alternatif Fredholm dimensi hingga, bentuk Jordan, dan eksponensial matriks.
+
+**Sumber:** R5b, Philip Korman, *Lectures on Linear Algebra and its Applications*, revisi resmi 20 Agustus 2023, [naskah penulis](https://homepages.uc.edu/~kormanp/Text1.pdf), §6.5 hlm. 233–236, Teorema 6.5.1–2 dan Proposisi 6.5.1, serta latihan 5(a–d) hlm. 242–243. Pembuktian interpolasi waktu kontinu, keserupaan monodromi pada fase berbeda, kriteria blok Jordan marginal, dan faktorisasi Floquet kompleks dikembangkan sebagai perluasan dari hasil aljabar dan analisis sebelumnya. Sistem Hamiltonian dan struktur simplektik (hlm. 237–240) dibahas sesudah bagian ini. Semua contoh dan latihan berikut disusun baru.
+
+#### CII23.06 — Persamaan periodik sebagai peta setelah satu putaran
+
+##### Dari waktu kontinu ke satu periode
+
+Pertimbangkan persamaan sistem linear
+
+```math
+x'(t)=A(t)x(t)+f(t),
+\qquad x(t)\in\mathbb R^d.
+```
+
+Asumsikan entri $A(t)$ dan $f(t)$ kontinu untuk semua waktu real, dengan suatu periode bersama $T\gt 0$:
+
+```math
+A(t+T)=A(t),\qquad f(t+T)=f(t).
+```
+
+*Periodik* berasal dari Yunani *periodos*, perjalanan melingkar atau putaran. Periode bersama tidak harus merupakan periode positif terkecil untuk masing-masing fungsi.
+
+Sistem homogen yang berkaitan ialah $x'=A(t)x$. Ambil matriks fundamental ternormalisasi $X(0)=I$. Artinya $X'=A(t)X$ dan $X(t)$ invertibel untuk setiap $t$, sebagaimana dibuktikan oleh eksistensi dan keunikan sistem linear.
+
+Rumus variasi konstanta untuk persamaan paksa adalah
+
+```math
+x(t;x_0)=X(t)x_0+X(t)\int_0^tX(s)^{-1}f(s)\,ds.
+```
+
+Definisikan dua objek:
+
+```math
+M=X(T),\qquad b=X(T)\int_0^T X(s)^{-1}f(s)\,ds.
+```
+
+Maka setelah satu periode,
+
+```math
+x(T;x_0)=Mx_0+b.
+```
+
+Matriks $M$ disebut matriks monodromi. Istilah *monodromi* berasal dari Yunani *monos* (satu) dan *dromos* (lintasan). Ia merekam perubahan solusi setelah satu lintasan lengkap melalui satu periode koefisien.
+
+Peta $P(x)=Mx+b$ disebut peta periode, atau peta Poincaré pada fase tetap. Ia affine karena gabungan peta linear dan translasi.
+
+**Makna pengetahuan.** Kita mengubah sebuah pertanyaan tak hingga waktu menjadi masalah aljabar linear dimensi hingga. Tetapi informasi di antara dua waktu sampel tetap perlu digunakan saat menarik kesimpulan kontinuitas dan batas solusi.
+
+##### Identitas pergeseran matriks fundamental
+
+Matriks $Y(t)=X(t+T)$ memenuhi persamaan
+
+```math
+Y'(t)=A(t+T)X(t+T)=A(t)Y(t).
+```
+
+Pada $t=0$, $Y(0)=M$. Matriks $X(t)M$ juga memenuhi sistem tersebut dengan data sama, sehingga keunikan memberi
+
+```math
+X(t+T)=X(t)M.
+```
+
+Urutan perkalian penting: hasilnya $X(t)M$, bukan selalu $MX(t)$. Karena matriks dapat tidak komutatif, jangan menukar urutan sembarangan.
+
+Secara induktif, untuk bilangan bulat $n$,
+
+```math
+X(t+nT)=X(t)M^n.
+```
+
+Untuk $n\lt 0$, gunakan $X(t)=X(t-T)M$ dan kebalikan $M$.
+
+Pada fase awal $s$, matriks transisi dari $s$ menuju $t$ adalah $\Phi(t,s)=X(t)X(s)^{-1}$. Monodromi pada fase $s$ ialah
+
+```math
+M_s=\Phi(s+T,s)=X(s)MX(s)^{-1}.
+```
+
+Jadi semua monodromi fase berbeda saling serupa. Eigenvalue dan ukuran blok Jordan mereka sama.
+
+Bila menggunakan matriks fundamental tak ternormalisasi $Y(t)=X(t)C$ dengan $C$ invertibel, evolusi dalam koordinat awal $C$ direpresentasikan oleh $C^{-1}MC=Y(0)^{-1}Y(T)$. Evolusi fisik dari waktu nol ke $T$ ialah $Y(T)Y(0)^{-1}=M$. Dua pernyataan ini berbeda basis, tetapi spektrumnya sama.
+
+##### Periodisitas tepat sebagai titik tetap
+
+Solusi $x(t)$ periodik dengan periode $T$ tepat ketika $x(T)=x(0)$.
+
+Satu arah langsung dari definisi. Sebaliknya, $y(t)=x(t+T)$ memenuhi persamaan yang sama karena koefisien dan forcing periodik. Jika $x(T)=x(0)$, kedua solusi mempunyai data awal sama pada nol. Keunikan memberi $y(t)=x(t)$ untuk semua $t$. Tanpa periode koefisien dan keunikan, mengulang satu titik saja tidak cukup.
+
+Maka persamaan solusi periodik adalah
+
+```math
+(I-M)x_0=b.
+```
+
+Dalam kasus homogen ($b=0$), solusi nol selalu periodik, sehingga pertanyaan mengenai eigenvalue satu harus dinyatakan untuk solusi periodik **nontrivial**. Solusi homogen nontrivial periodik dengan periode $T$ ada tepat ketika $1$ eigenvalue $M$. Jumlah dimensi ruang data periodik adalah $\dim\ker(I-M)$.
+
+**Contoh skalar berkoefisien berubah.** Untuk $x'=(1+\cos t)x$ dengan $T=2\pi$,
+
+```math
+X(t)=e^{t+\sin t},\qquad M=e^{2\pi}.
+```
+
+Karena $M\ne1$, hanya solusi nol yang periodik. Meskipun koefisien periodik, semua solusi nonnol bertumbuh pada waktu sampel.
+
+Untuk $x'=\cos t\,x$, $X(t)=e^{\sin t}$ dan $M=1$. Semua solusi $Ce^{\sin t}$ periodik. Kedua contoh menunjukkan bahwa periodisitas koefisien bukan jaminan periodisitas semua solusi.
+
+##### Bentuk affine pada fase berbeda
+
+Jika $P_s$ memetakan data pada waktu $s$ menuju $s+T$, evolusi penuh dari nol ke $s$ adalah peta affine $Q_s(x)=X(s)x+c(s)$ dengan $c(s)=X(s)\int_0^sX(r)^{-1}f(r)\,dr$.
+
+Karena $X(s)$ invertibel, $Q_s$ invertibel sebagai peta affine. Dari periodisitas dan keunikan, menjalani satu periode lalu berjalan dari $T$ ke $T+s$ sama dengan menjalani fase $s$ lalu periode berikutnya. Maka
+
+```math
+P_s Q_s=Q_s P,\qquad P_s=Q_s P Q_s^{-1}.
+```
+
+Akibatnya keberadaan titik tetap tidak bergantung pada pilihan fase. Titik tetap fase nol dipindahkan oleh $Q_s$ menjadi titik tetap fase $s$.
+
+##### Tiga kasus aljabar
+
+1. Jika $I-M$ invertibel, terdapat tepat satu data awal periodik $(I-M)^{-1}b$, sehingga tepat satu solusi periodik.
+2. Jika $I-M$ singular tetapi $b\in\operatorname{im}(I-M)$, terdapat tak hingga data periodik. Himpunannya $x_*+\ker(I-M)$ untuk salah satu solusi khusus $x_*$.
+3. Jika $I-M$ singular dan $b\notin\operatorname{im}(I-M)$, tidak ada solusi periodik.
+
+Contoh: misalkan $M=\operatorname{diag}(1,2)$ dan $b=(0,3)^T$. Syarat titik tetap memberi $0x_1=0$ dan $-x_2=3$, sehingga semua $(c,-3)^T$ merupakan data periodik. Jika $b$ diganti $(1,3)^T$, persamaan pertama menjadi $0=1$; tidak ada data periodik.
+
+Kedua matriks $M$ tersebut invertibel, seperti halnya monodromi setiap sistem fundamental.
+
+##### Contoh forcing yang mencapai resonansi
+
+Ambil sistem skalar $x'=1+\sin t$, periode $T=2\pi$. $X(t)=1$, $M=1$, dan
+
+```math
+b=\int_0^{2\pi}(1+\sin s)\,ds=2\pi.
+```
+
+Syarat titik tetap adalah $0\cdot x_0=2\pi$, tidak mungkin. Solusi $x(t)=x_0+t+1-\cos t$ mengandung pertumbuhan sekuler $t$. Kata *sekuler* di sini menunjuk pada komponen pertumbuhan jangka panjang, bukan istilah agama.
+
+Jika forcing diganti $\sin t$, $b=0$. Setiap solusi $x_0+1-\cos t$ periodik.
+
+Contoh dua dimensi dengan osilasi: ambil $J=\begin{pmatrix}0&-1\\1&0\end{pmatrix}$, $A=J$, $T=2\pi$, sehingga $M=I$. Forcing $f(t)=e^{Jt}v$ dengan $v=(1,0)^T$ periodik. Maka $X(s)^{-1}f(s)=v$, sehingga $b=2\pi v\ne0$. Solusi
+
+```math
+x(t)=e^{Jt}(x_0+tv).
+```
+
+Rotasi ortogonal mempertahankan norma, sementara faktor $x_0+tv$ bertumbuh. Tidak ada solusi periodik, meskipun forcing dan seluruh solusi homogen periodik.
+
+#### CII23.07 — Sistem adjoint, kompatibilitas Fredholm, dan teorema Massera
+
+##### Adjoint sebagai sistem penguji
+
+Untuk sistem homogen $x'=A(t)x$, definisikan sistem adjoint real
+
+```math
+z'=-A(t)^Tz.
+```
+
+Istilah *adjoint* berasal dari Latin *adjungere*, menghubungkan atau memasangkan. Adjoint di sini dipasangkan dengan sistem asli melalui produk titik.
+
+Jika $x'=Ax$ dan $z'=-A^Tz$,
+
+```math
+(z^Tx)'=(-A^Tz)^Tx+z^TAx=-z^TAx+z^TAx=0.
+```
+
+Jadi kuantitas $z^Tx$ konstan.
+
+Bila $x'=Ax+f$, maka
+
+```math
+(z^Tx)'=z^Tf.
+```
+
+Ini adalah identitas dasar untuk kondisi kompatibilitas.
+
+##### Matriks fundamental adjoint
+
+Diferensiasi identitas $Y^{-1}Y=I$ memberi
+
+```math
+(Y^{-1})'=-Y^{-1}Y'Y^{-1}.
+```
+
+Gunakan $Z(t)=X(t)^{-T}$, dengan notasi $X^{-T}=(X^{-1})^T$. Karena $(X^T)'=X^TA^T$,
+
+```math
+Z'=-(X^T)^{-1}(X^T)'(X^T)^{-1}
+=-A^TZ.
+```
+
+Pada nol, $Z(0)=I$, sehingga $Z$ adalah matriks fundamental ternormalisasi adjoint. Monodromi adjoint $Z(T)=M^{-T}$.
+
+Sebuah data $v$ memberikan solusi adjoint periodik jika $M^{-T}v=v$, ekuivalen dengan $M^Tv=v$. Jadi ruang data awal adjoint periodik adalah $\ker(I-M^T)$.
+
+Untuk matriks persegi $I-M$, dimensi kernel sama dengan dimensi kernel transposenya, karena rank matriks dan transpose sama. Akibatnya ada solusi homogen nontrivial periodik jika dan hanya jika ada solusi adjoint nontrivial periodik. Ruang kedua kelompok dapat berbeda, namun dimensinya sama.
+
+##### Alternatif Fredholm dalam dimensi hingga
+
+Untuk matriks real $B$, berlaku
+
+```math
+\operatorname{im}B=(\ker B^T)^\perp.
+```
+
+Bukti: jika $y=Bx$ dan $B^Tv=0$, maka $v^Ty=v^TBx=0$. Jadi citra terkandung di komplemen ortogonal kernel transpose. Kedua ruang berdimensi $\operatorname{rank}B$ (teorema rank-nullity dan kesamaan rank transpose), sehingga sama.
+
+Nama Fredholm menghormati Erik Ivar Fredholm (1866–1927). Kita hanya menggunakan alternatif Fredholm dalam aljabar linear dimensi hingga, bukan versi operator integral tak hingga dimensi.
+
+Dengan $B=I-M$, persamaan periodik solvable tepat ketika
+
+```math
+v^Tb=0\quad\text{untuk semua }v\in\ker(I-M^T).
+```
+
+Tulis $b=M\int_0^T X^{-1}(s)f(s)\,ds$. Untuk $v$ dalam kernel tadi, $v^TM=v^T$. Maka
+
+```math
+v^Tb=\int_0^T v^TX(s)^{-1}f(s)\,ds
+=\int_0^T z(s)^Tf(s)\,ds,
+```
+
+dengan $z(s)=X(s)^{-T}v$, yaitu solusi adjoint periodik.
+
+Jadi kondisi kompatibilitas yang tepat adalah
+
+```math
+\int_0^T z(s)^Tf(s)\,ds=0
+\quad\text{untuk setiap solusi adjoint periodik }z.
+```
+
+Necessity juga langsung dari identitas $(z^Tx)'=z^Tf$: jika keduanya periodik, nilai produk titik pada awal dan akhir sama, sehingga integral nol. Sufficiency memerlukan alternatif Fredholm di atas.
+
+Jika tidak ada solusi adjoint nontrivial periodik, syarat integral otomatis dipenuhi dan $I-M$ invertibel. Jika ada beberapa solusi adjoint independen, cukup memeriksa sebuah basis ruang data adjoint karena integral linear.
+
+**Contoh.** Untuk $A=\operatorname{diag}(0,-2)$ dan $T=2\pi$,
+
+```math
+M=\operatorname{diag}(1,e^{-4\pi}),\qquad
+M^{-T}=\operatorname{diag}(1,e^{4\pi}).
+```
+
+Solusi adjoint periodik hanya $z(t)=(c,0)^T$. Untuk forcing $f(t)=(\sin t+q,\cos t)^T$, syarat kompatibilitas
+
+```math
+\int_0^{2\pi}(\sin s+q)\,ds=2\pi q=0.
+```
+
+Jadi solusi periodik ada tepat ketika $q=0$. Ketika demikian, komponen pertama $x_1=C+1-\cos t$ bebas konstanta; komponen kedua mempunyai satu solusi periodik.
+
+Untuk memperoleh komponen kedua, coba $x_2=a\cos t+b\sin t$. Dari $x_2'=-2x_2+\cos t$, koefisien memberi $b=-2a+1$ dan $-a=-2b$, sehingga $a=2/5$, $b=1/5$. Semua solusi periodik:
+
+```math
+x(t)=\begin{pmatrix}C+1-\cos t\\(2\cos t+\sin t)/5\end{pmatrix}.
+```
+
+##### Jika tidak ada solusi periodik, semua solusi tak terbatas
+
+Karena koefisien periodik, setiap langkah periode mengikuti peta affine yang sama. Untuk $x_n=x(nT)$,
+
+```math
+x_{n+1}=Mx_n+b,\qquad
+x_n=M^nx_0+\sum_{k=0}^{n-1}M^kb.
+```
+
+Jika tidak ada titik tetap, $b\notin\operatorname{im}(I-M)$. Alternatif Fredholm memberi $v\in\ker(I-M^T)$ dengan $v^Tb\ne0$. Maka
+
+```math
+v^Tx_{n+1}=v^TMx_n+v^Tb=v^Tx_n+v^Tb,
+```
+
+sehingga
+
+```math
+v^Tx_n=v^Tx_0+n\,v^Tb.
+```
+
+Nilai absolut ruas kanan menuju tak hingga, baik $v^Tb$ positif maupun negatif. Dari Cauchy–Schwarz,
+
+```math
+\|x_n\|_2\ge\frac{|v^Tx_n|}{\|v\|_2}\to\infty.
+```
+
+Jadi setiap solusi tak terbatas, bahkan normanya pada waktu sampel $nT$ menuju tak hingga.
+
+Kita dapat memperkuat ke waktu kontinu. Untuk $0\le s\le T$, tulis
+
+```math
+x(nT+s)=X(s)x_n+c(s).
+```
+
+Pada interval kompak itu, $\|X(s)^{-1}\|_2$ terbatas oleh suatu $C\gt 0$ dan $\|c(s)\|_2\le D$. Maka
+
+```math
+\|x(nT+s)\|_2\ge \frac{\|x_n\|_2}{C}-D.
+```
+
+Ruas kanan menuju tak hingga seragam terhadap $s$. Jadi dalam kasus ketidakcocokan titik tetap ini, norma seluruh lintasan menuju tak hingga.
+
+##### Teorema Massera (versi linear dimensi hingga)
+
+**Pernyataan.** Untuk sistem linear $x'=A(t)x+f(t)$ dengan $A,f$ kontinu dan periodik berperiode bersama $T\gt 0$, jika ada satu solusi terbatas ketika $t\to+\infty$, maka ada solusi periodik berperiode $T$.
+
+Bukti kontraposisi: bila tidak ada solusi periodik, tidak ada titik tetap peta affine; argumen Fredholm tadi memberi pertumbuhan linear proyeksi setiap solusi dan ketakterbatasan. Kontradiksi dengan adanya solusi terbatas.
+
+Arah sebaliknya juga benar pada sistem ini: jika ada solusi periodik kontinu, ia terbatas karena interval satu periode kompak. Maka eksistensi solusi terbatas dan eksistensi solusi periodik ekuivalen dalam asumsi tersebut.
+
+Ini dinamai dari José Luis Massera. Jangan memperluas bukti ini ke sistem nonlinear sembarang: argumen menggunakan peta periode affine dan ruang range/kernel matriks.
+
+Contoh mengapa satu solusi terbatas tidak berarti semua solusi terbatas: $x'=x+1$. Koefisien dan forcing konstan, sehingga periodik dengan setiap $T\gt 0$. Solusi khusus $x=-1$ konstan. Solusi lain $x=-1+Ce^t$ tak terbatas bagi $C\ne0$.
+
+##### Resonansi dengan dan tanpa kompatibilitas
+
+Jika $1$ adalah eigenvalue monodromi dan forcing memenuhi kompatibilitas, terdapat banyak solusi periodik. Namun solusi nonperiodik dapat tak terbatas.
+
+Penyebabnya adalah dinamika homogen. Setelah memilih solusi periodik $x_*(t)$, seluruh solusi paksa adalah
+
+```math
+x(t)=x_*(t)+X(t)(x_0-x_*(0)).
+```
+
+Jadi selisih dua solusi mengikuti sistem homogen. Bila terdapat multiplier bermodulus lebih dari satu, ada solusi homogen bertumbuh. Jika eigenvector kompleks, tulis sebagai $p+iq$; jika kedua solusi real dari $p,q$ terbatas, solusi kompleksnya juga terbatas, bertentangan dengan pertumbuhan modulus. Maka sedikitnya satu solusi real tak terbatas.
+
+Blok Jordan tidak semisederhana pada modulus satu juga dapat menghasilkan ketakterbatasan. Jadi mengetahui ada eigenvalue satu saja tidak menjawab semua pertanyaan stabilitas.
+
+**Koreksi pembacaan R5b.** Hlm. 234–236 harus dipahami menggunakan solusi periodik homogen *nontrivial*, sebab solusi nol selalu periodik. Pernyataan pada hlm. 235 bahwa proyeksi $v^Tx_n\to+\infty$ memerlukan pemilihan tanda $v$; tanpa memilih tanda, proyeksi bisa menuju $-\infty$, tetapi modulus tetap tak terbatas. Apabila eigenvalue tak stabil kompleks, argumen pertumbuhan real di atas diperlukan.
+
+#### CII23.08 — Multiplier Floquet, stabilitas, dan faktorisasi kompleks
+
+##### Multiplier dan eksponen
+
+Eigenvalue $M$ disebut *Floquet multipliers*, dinamai dari Gaston Floquet (1847–1920).
+
+Karena $M=X(T)$ invertibel, multiplier tidak pernah nol. Nilai satu berarti terdapat solusi homogen nontrivial yang kembali ke data sama setelah satu periode.
+
+Jika $Mv=\rho v$ dengan vektor eigen kompleks, maka
+
+```math
+X(t+nT)v=X(t)M^nv=\rho^nX(t)v.
+```
+
+Multiplier adalah faktor pertumbuhan per satu periode, bukan eigenvalue instan $A(t)$ pada satu waktu.
+
+Misalnya sistem skalar $x'=a(t)x$ memiliki multiplier
+
+```math
+\rho=\exp\left(\int_0^Ta(s)\,ds\right).
+```
+
+Ia bergantung pada integral koefisien, bukan nilai $a(0)$ saja.
+
+##### Interpolasi kompak: dari sampel ke semua waktu
+
+Untuk $t=nT+s$, $n\ge0$, $0\le s\lt T$, identitas pergeseran memberi $X(t)=X(s)M^n$.
+
+Karena $X$ dan $X^{-1}$ kontinu pada $[0,T]$, ambil konstanta positif $C_1,C_2$ dengan $\|X(s)\|_2\le C_1$ dan $\|X(s)^{-1}\|_2\le C_2$. Maka bagi setiap $v$,
+
+```math
+\frac{\|M^nv\|_2}{C_2}\le\|X(nT+s)v\|_2\le C_1\|M^nv\|_2.
+```
+
+Ini menjembatani perilaku sampel dan seluruh waktu, dengan faktor terbatas dari lintasan satu periode.
+
+Kesimpulan berikut berasal dari bentuk Jordan $M$:
+
+- Semua solusi homogen menuju nol tepat ketika semua multiplier $|\rho|\lt 1$.
+- Semua solusi homogen terbatas untuk $t\ge0$ tepat ketika semua $|\rho|\le1$, dan setiap blok Jordan bagi multiplier bermodulus satu berukuran satu (semisederhana).
+- Jika ada $|\rho|\gt 1$ atau blok Jordan ukuran lebih dari satu pada $|\rho|=1$, terdapat solusi tak terbatas.
+
+**Istilah.** *Semisederhana* (semisimple) untuk eigenvalue berarti multiplicity geometri sama dengan multiplicity aljabarnya, atau seluruh blok Jordan untuk nilai itu berukuran satu. Bukan berarti seluruh matriks harus diagonalizable.
+
+Bukti: pangkat blok Jordan $J=\rho I+N$ adalah $\sum_{k=0}^{\min(n,m-1)}\binom nk\rho^{n-k}N^k$. Untuk modulus kurang dari satu, faktor eksponensial mendominasi pangkat $n$. Untuk modulus satu, blok ukuran satu tetap terbatas; bila ukuran lebih dari satu, sebuah vektor rantai tertinggi memiliki koefisien yang bertumbuh seperti binomial $n$ (atau pangkat lebih tinggi), sehingga tidak terbatas dalam koordinat basis. Untuk modulus lebih dari satu, aksi pada eigenvector bertumbuh. Keserupaan tetap tidak mengubah sifat terbatas atau menuju nol, lalu gunakan interpolasi kompak.
+
+##### Asimtotik, eksponensial, dan stabilitas
+
+Untuk sistem linear homogen, stabilitas Lyapunov nol (bagi waktu awal tetap nol) berarti: setiap toleransi $\varepsilon\gt 0$ memiliki $\delta\gt 0$ sehingga $\|x_0\|_2\lt \delta$ mengakibatkan $\|x(t)\|_2\lt \varepsilon$ untuk semua $t\ge0$.
+
+Jika $\sup_t\|X(t)\|_2\lt \infty$, cukup pilih $\delta$ sebagai toleransi dibagi batas ini. Sebaliknya, stabilitas dengan $\varepsilon=1$ memberi suatu $\delta\gt 0$; untuk setiap vektor unit $v$, data $\delta v/2$ menghasilkan $\|X(t)v\|_2\lt 2/\delta$, sehingga norma operator dibatasi. Jadi stabilitas ekuivalen dengan syarat semua multiplier pada atau di dalam lingkaran unit, dengan semisederhana di batas.
+
+Stabilitas asimtotik berarti stabil dan semua solusi dari lingkungan awal menuju nol. Linearitas memperluas konvergensi lokal menjadi semua data; ekuivalen dengan semua multiplier di interior lingkaran unit.
+
+Bahkan ada peluruhan eksponensial. Pilih $q$ antara $\max|\rho|$ dan satu. Untuk setiap blok dengan $|\rho|\lt q$, faktor $n^k|\rho|^n$ dibatasi oleh suatu konstanta kali $q^n$; ini mengikuti karena $n^k(|\rho|/q)^n$ terbatas. Ada batas $\|M^n\|_2\le Cq^n$, dan interpolasi memberi
+
+```math
+\|X(t)\|_2\le C'e^{-\gamma t},
+\qquad \gamma=-\frac{\ln q}{T}\gt 0.
+```
+
+Karena $t=nT+s$, $q^n=e^{-\gamma t}e^{\gamma s}\le e^{\gamma T}e^{-\gamma t}$. Faktor ini terserap dalam konstanta $C'$.
+
+**Contoh marginal.** Sistem $x'=Jx$ dengan $J$ rotasi dan $T=2\pi$ mempunyai $M=I$, sehingga stabil tetapi tidak menuju nol untuk data nonnol. Sistem $x'=Nx$ dengan $N=\begin{pmatrix}0&1\\0&0\end{pmatrix}$ mempunyai $M=I+TN$, semua eigenvalue satu, namun blok Jordan ukuran dua. Solusi dengan data $(0,1)^T$ adalah $(t,1)^T$, tak terbatas.
+
+**Contoh forcing dengan solusi periodik unik tetapi tidak stabil.** Persamaan $x'=2x+\cos t$ mempunyai $T=2\pi$ dan multiplier $e^{4\pi}\gt 1\ne1$. Maka terdapat satu solusi periodik. Dengan menebak $x=a\cos t+b\sin t$, didapat $b=2a+1$, $-a=2b$, sehingga $a=-2/5$, $b=1/5$. Solusi lain adalah $(-2\cos t+\sin t)/5+Ce^{2t}$, tak terbatas jika $C\ne0$.
+
+##### Faktorisasi Floquet melalui logaritma matriks kompleks
+
+Kita tambahkan bentuk yang lebih kuat: $X(t)$ dapat dinyatakan sebagai hasil kali faktor periodik dan eksponensial matriks konstan di atas $\mathbb C$.
+
+Buktikan dahulu setiap matriks invertibel kompleks $M$ memiliki logaritma matriks kompleks $L$ dengan $e^L=M$.
+
+Ambil bentuk Jordan $M=SJS^{-1}$. Untuk sebuah blok $J_\rho=\rho I+N$ ukuran $m$, dengan $\rho\ne0$ dan $N^m=0$, tulis $J_\rho=\rho(I+U)$ dengan $U=N/\rho$. Pilih satu logaritma kompleks skalar $\ell$ dari $\rho$ (sehingga $e^\ell=\rho$).
+
+Definisikan
+
+```math
+L_\rho=\ell I+\sum_{k=1}^{m-1}\frac{(-1)^{k+1}}{k}U^k.
+```
+
+Bagian jumlah berhingga adalah polinom logaritma $I+U$. Identitas $\exp(\log(1+z))=1+z$ berlaku bagi deret skalar lokal di nol. Identitas koefisien hingga pangkat $m-1$ dapat dievaluasi pada $U$ karena $U^m=0$; suku yang lebih tinggi lenyap. Dengan demikian eksponensial polinom nilpoten ini persis $I+U$. Karena $\ell I$ komutatif dengan polinom itu, $e^{L_\rho}=\rho(I+U)=J_\rho$.
+
+Gabungkan blok-blok $L_\rho$ dan ubah basis dengan $S$. Ini menghasilkan $L$ dengan $e^L=M$. Pilihan logaritma skalar berbeda dapat menghasilkan $L$ berbeda.
+
+Ambil $B=L/T$, sehingga $e^{TB}=M$. Definisikan
+
+```math
+Q(t)=X(t)e^{-tB}.
+```
+
+Maka
+
+```math
+Q(t+T)=X(t)M e^{-(t+T)B}
+=X(t)e^{-tB}=Q(t),
+```
+
+karena $M=e^{TB}$ komutatif dengan setiap eksponensial dari $B$. $Q(t)$ invertibel. Jadi
+
+```math
+X(t)=Q(t)e^{tB},\qquad Q(t+T)=Q(t).
+```
+
+Inilah faktorisasi Floquet kompleks. Eigenvalue $B$ dapat disebut eksponen Floquet; nilai $\lambda$ yang terkait dengan multiplier $\rho$ memenuhi $e^{T\lambda}=\rho$. Bagian real $\operatorname{Re}\lambda=\ln|\rho|/T$ tidak bergantung pada pilihan argumen, sedangkan bagian imajiner boleh berubah sebanyak kelipatan $2\pi/T$.
+
+Untuk data real, walaupun faktor kompleks dipakai, produk $X(t)$ yang semula dibangun adalah real. Tidak boleh mengklaim selalu ada pilihan $B$ real dengan periode $T$. Sebagai contoh, $M=\operatorname{diag}(-2,-3)$ mempunyai determinan positif, tetapi tidak memiliki logaritma real. Jika $B$ real dan $e^B=M$, maka $B$ komutatif dengan $M$ (karena $B$ komutatif dengan deret eksponensialnya). Komutasi dengan diagonal yang entri berbeda memaksa $B$ diagonal. Eksponensial matriks diagonal real memiliki diagonal positif, kontradiksi. Jadi determinan positif saja tidak cukup.
+
+Monodromi demikian dapat terjadi bagi sistem real periodik: buat lintasan invertibel dari $I$ ke $M$ sebagai produk rotasi dari sudut nol ke $\pi$ dan penskalaan positif $(2,3)$, dengan perubahan halus yang datar di ujung. Definisikan $A=X'X^{-1}$ sepanjang satu periode dan ulangi $A$ periodik. Karena $A=0$ di sekitar ujung, perpanjangan kontinu. Matriks fundamental memiliki monodromi $M$. Ini menjelaskan bahwa caveat logaritma real bukan sekadar contoh matriks yang mustahil menjadi monodromi.
+
+Faktorisasi khusus ini membantu memahami skala eksponensial dan faktor periodik, tetapi kriteria stabilitas sudah dibuktikan tanpa mengambil logaritma matriks. Tidak perlu memaksakan bentuk logaritma real pada sistem yang tidak mendukungnya.
+
+#### Latihan bertahap
+
+##### A — Peta periode dan titik tetap (1–18)
+
+1. Tentukan monodromi skalar $x'=(2+\cos t)x$ untuk $T=2\pi$.
+2. Tentukan monodromi skalar $x'=3\sin t\,x$ untuk $T=2\pi$.
+3. Selesaikan data awal periodik jika $M=\operatorname{diag}(2,1/2)$, $b=(4,3)^T$.
+4. Tentukan semua titik tetap bila $M=\operatorname{diag}(1,3)$, $b=(0,8)^T$.
+5. Apakah ada titik tetap jika $M=\operatorname{diag}(1,3)$, $b=(2,8)^T$?
+6. Untuk $M=\begin{pmatrix}1&2\\0&1\end{pmatrix}$ dan $b=(6,0)^T$, tentukan titik tetap.
+7. Untuk matriks soal 6, bagaimana bila $b=(0,1)^T$?
+8. Jika $x'=2x$ dan periode yang dipilih $T=1$, tentukan $M$, lalu periode $T=2$.
+9. Jika $M=X(T)$, buktikan $X(3T)=M^3$.
+10. Buktikan $X(-T)=M^{-1}$.
+11. Jika $M_s=S M S^{-1}$ dengan $S=\operatorname{diag}(2,1)$ dan $M=\begin{pmatrix}1&1\\0&1\end{pmatrix}$, hitung $M_s$.
+12. Jika matriks fundamental tak ternormalisasi $Y(t)=X(t)C$, hitung $Y(0)^{-1}Y(T)$.
+13. Untuk $x'=\cos t$, tentukan seluruh solusi $2\pi$-periodik.
+14. Untuk $x'=2+\cos t$, buktikan tidak ada solusi $2\pi$-periodik.
+15. Untuk $x'=-x+2$, $T=1$, tentukan $M,b$, dan titik tetap.
+16. Untuk rotasi $J=\begin{pmatrix}0&-1\\1&0\end{pmatrix}$ dengan periode yang dipilih $T=\pi$, tentukan monodromi dan solusi homogen $\pi$-periodik.
+17. Untuk sistem soal 16, apakah ada solusi homogen nontrivial $2\pi$-periodik?
+18. Jika $P(x)=Mx+b$ memiliki titik tetap $w$ dan $Q(x)=Sx+c$ invertibel affine, tunjukkan $Q(w)$ adalah titik tetap $QPQ^{-1}$.
+
+##### B — Adjoint dan kompatibilitas (19–34)
+
+19. Jika $A(t)=\operatorname{diag}(\sin t,-1)$, tulis sistem adjoint.
+20. Untuk $M=\operatorname{diag}(1,4)$, tentukan $M^{-T}$.
+21. Tentukan ruang data adjoint periodik pada soal 20.
+22. Jika $f(t)=(3\cos t+1,\sin t)^T$ dan $A=\operatorname{diag}(0,-1)$ dengan $T=2\pi$, periksa kompatibilitas.
+23. Ulangi soal 22 dengan $f(t)=(3\cos t,\sin t)^T$.
+24. Untuk soal 23, temukan solusi periodik komponen kedua.
+25. Jika $M=\begin{pmatrix}1&1\\0&1\end{pmatrix}$, tentukan $\ker(I-M^T)$.
+26. Untuk monodromi soal 25, periksa kompatibilitas $b=(2,0)^T$ dan $b=(0,2)^T$.
+27. Buktikan jika $Y(t)$ invertibel, $(Y^{-1})'=-Y^{-1}Y'Y^{-1}$.
+28. Jika $x'=Ax+f$ dan $z'=-A^Tz$, buktikan $(z^Tx)'=z^Tf$.
+29. Buktikan kebutuhan kondisi integral adjoint jika $x,z$ periodik.
+30. Untuk $x'=\cos t\,x+f(t)$, temukan semua solusi adjoint $2\pi$-periodik dan syarat integral kompatibilitas.
+31. Pada soal 30, apakah $f(t)=\cos t\,e^{\sin t}$ memenuhi kondisi?
+32. Pada soal 30, apakah $f(t)=e^{\sin t}$ memenuhi kondisi?
+33. Untuk peta $P(x)=\operatorname{diag}(1,1/2)x+(2,0)^T$, hitung $x_n$ jika $x_0=(1,4)^T$, dan jelaskan ketakterbatasan.
+34. Buktikan jika $b$ tidak berada dalam range $I-M$, ada vektor $v$ dengan $M^Tv=v$ dan $v^Tb\ne0$.
+
+##### C — Stabilitas dan Floquet (35–50)
+
+35. Klasifikasikan stabilitas homogen jika semua multiplier adalah $1/2$, $-1/3$ dan $i/2$.
+36. Klasifikasikan stabilitas jika $M=\operatorname{diag}(1,1/2)$.
+37. Klasifikasikan stabilitas jika $M=\begin{pmatrix}1&1\\0&1\end{pmatrix}$.
+38. Klasifikasikan stabilitas jika $M=\begin{pmatrix}-1&1\\0&-1\end{pmatrix}$.
+39. Klasifikasikan stabilitas jika $M$ memiliki multiplier $2$ dan $1/4$.
+40. Buktikan jika $M$ diagonalizable dan semua $|\rho|\le1$, maka $M^n$ terbatas.
+41. Jika $x'=(\cos t-1)x$, hitung multiplier dan klasifikasi.
+42. Jika $x'=(\sin t+1)x$, hitung multiplier dan klasifikasi.
+43. Jika solusi periodik $x_*(t)$ ada, buktikan selisih solusi paksa dari $x_*$ memenuhi sistem homogen.
+44. Bila semua multiplier bermodulus kurang dari satu, jelaskan mengapa solusi paksa periodik unik dan menarik semua solusi.
+45. Bila $M=I$ dan $b=0$, apakah semua solusi paksa periodik?
+46. Jika $M=I$ dan $b\ne0$, tunjukkan pertumbuhan waktu sampel.
+47. Untuk $\rho=4i$ dan $T=2$, temukan seluruh kemungkinan eksponen skalar Floquet.
+48. Untuk $M=\begin{pmatrix}2&1\\0&2\end{pmatrix}$, temukan logaritma real menggunakan bagian nilpoten.
+49. Untuk $M=\operatorname{diag}(-4,-5)$, berikan logaritma kompleks dan buktikan tidak ada logaritma real.
+50. Jika $M=e^{TB}$ dan $Q(t)=X(t)e^{-tB}$, buktikan periodisitas $Q$.
+
+#### Pembahasan latihan
+
+##### A
+
+1. $X(t)=e^{2t+\sin t}$. Maka $M=e^{4\pi}$.
+2. $X(t)=e^{3(1-\cos t)}$, jadi $M=1$.
+3. $I-M=\operatorname{diag}(-1,1/2)$, sehingga $x_1=-4,x_2=6$.
+4. Syarat $0x_1=0$ dan $-2x_2=8$. Titik tetap $(c,-4)^T$.
+5. Tidak. Syarat pertama $0x_1=2$ mustahil.
+6. $(I-M)x=(-2x_2,0)^T=(6,0)^T$. Titik tetap $(c,-3)^T$.
+7. Tidak. Komponen kedua citra selalu nol, sedangkan $b_2=1$.
+8. $X(t)=e^{2t}$. Monodromi untuk $T=1$ adalah $e^2$; untuk $T=2$ adalah $e^4$.
+9. $X(t+T)=X(t)M$. Berturut-turut $X(2T)=M^2$ dan $X(3T)=M^3$.
+10. $I=X(0)=X(-T+T)=X(-T)M$. Kalikan dengan $M^{-1}$.
+11. Perkalian memberi $\begin{pmatrix}1&2\\0&1\end{pmatrix}$.
+12. $Y(0)=C$, $Y(T)=MC$, sehingga hasil $C^{-1}MC$.
+13. Integrasi memberi $x=x_0+\sin t$ untuk $x_0$ real sembarang, semuanya periodik.
+14. $x=x_0+2t+\sin t$, maka $x(2\pi)-x(0)=4\pi\ne0$.
+15. $X(t)=e^{-t}$, $M=e^{-1}$, dan $b=X(1)\int_0^1 e^s2\,ds=2(1-e^{-1})$. Titik tetap dua.
+16. $X(t)$ rotasi sudut $t$, sehingga $M=-I$ untuk $T=\pi$. Syarat $2x_0=0$ memberi hanya solusi nol.
+17. Ya. Monodromi untuk $2\pi$ adalah $I$, jadi setiap solusi homogen $2\pi$-periodik.
+18. $(QPQ^{-1})(Q(w))=Q(P(w))=Q(w)$.
+
+##### B
+
+19. $z_1'=-(\sin t)z_1$, $z_2'=z_2$.
+20. $M^{-T}=\operatorname{diag}(1,1/4)$.
+21. Data periodik memenuhi $M^Tv=v$, sehingga $v_2=0$; ruang $(c,0)^T$.
+22. Solusi adjoint periodik $z=(c,0)^T$. Integral kompatibilitas $c\int_0^{2\pi}(3\cos t+1)\,dt=2\pi c$, tidak selalu nol. Tidak ada solusi periodik.
+23. Integral $3c\int_0^{2\pi}\cos t\,dt=0$, jadi ada solusi periodik.
+24. $x_2'=-x_2+\sin t$. Misalkan $x_2=a\cos t+b\sin t$. Maka $b=-a$ dan $-a=-b+1$, sehingga $a=-1/2$, $b=1/2$. Solusi $(\sin t-\cos t)/2$.
+25. $I-M^T=\begin{pmatrix}0&0\\-1&0\end{pmatrix}$. Kernel $(0,c)^T$.
+26. Syarat $v^Tb=0$ bagi semua $v=(0,c)^T$ berarti komponen kedua $b$ nol. Jadi $(2,0)^T$ kompatibel, $(0,2)^T$ tidak.
+27. $(Y^{-1})'Y+Y^{-1}Y'=0$. Kalikan di kanan dengan $Y^{-1}$.
+28. Aturan produk memberi $(-A^Tz)^Tx+z^T(Ax+f)=z^Tf$.
+29. Integrasikan identitas pada soal 28 dari nol ke $T$. Produk pada kedua ujung sama oleh periodisitas, jadi integral forcing dengan adjoint nol.
+30. $z'=-\cos t\,z$, sehingga $z(t)=c e^{-\sin t}$, semua periodik. Syarat $\int_0^{2\pi}e^{-\sin t}f(t)\,dt=0$.
+31. Integran menjadi $\cos t$, integral nol; kompatibel.
+32. Integran menjadi satu dan integral $2\pi$, tidak kompatibel.
+33. Komponen pertama bertambah dua setiap langkah dan komponen kedua dibagi dua. $x_n=(1+2n,4/2^n)^T$, normanya tidak terbatas.
+34. $\operatorname{im}(I-M)=(\ker(I-M^T))^\perp$. Bila $b$ tidak di range, ia tidak ortogonal terhadap seluruh kernel transpose. Maka terdapat $v$ dalam kernel tersebut dengan $v^Tb\ne0$, dan $M^Tv=v$.
+
+##### C
+
+35. Semua modulus kurang dari satu, jadi stabil asimtotik dengan peluruhan eksponensial. Jika diasumsikan matriks real dengan eigenvalue kompleks, pasangan konjugat $-i/2$ juga harus ada.
+36. Modulus satu semisederhana, semua lainnya kurang dari satu. Stabil tetapi tidak asimtotik.
+37. Eigenvalue satu dengan blok panjang dua, pangkat $I+nN$ tidak terbatas. Tidak stabil.
+38. Tulis $M=-I+N$ dengan $N^2=0$. $M^n=(-1)^n(I-nN)$; tak terbatas. Tidak stabil.
+39. Multiplier dua lebih dari satu; ada solusi bertumbuh, sistem tidak stabil.
+40. $M=SDS^{-1}$, $D^n$ diagonal dengan modulus entri paling besar satu. Maka $\|M^n\|_2\le\|S\|_2\|S^{-1}\|_2$.
+41. $X(t)=e^{\sin t-t}$, multiplier $e^{-2\pi}\lt 1$, stabil asimtotik.
+42. $X(t)=e^{1-\cos t+t}$, multiplier $e^{2\pi}\gt 1$, tidak stabil.
+43. $(x-x_*)'=A(x-x_*)$ karena forcing yang sama saling menghapus.
+44. Tidak ada multiplier satu, maka $I-M$ invertibel dan titik tetap unik. Selisih dari solusi periodik memenuhi sistem homogen, yang meluruh eksponensial. Jadi semua solusi mendekati lintasan periodik tersebut.
+45. Ya. $P(x)=x$, semua data awal kembali tepat setelah satu periode; keunikan memberi periodisitas.
+46. $x_{n+1}=x_n+b$ sehingga $x_n=x_0+nb$. Bila $b\ne0$, $\|x_n\|_2\ge n\|b\|_2-\|x_0\|_2\to\infty$.
+47. $e^{2\lambda}=4i$. Maka $2\lambda=\ln4+i(\pi/2+2\pi k)$; semua eksponen $\lambda=\ln2+i(\pi/4+\pi k)$.
+48. $M=2(I+U)$ dengan $U=\begin{pmatrix}0&1/2\\0&0\end{pmatrix}$ dan $U^2=0$. Logaritma $(\ln2)I+U$; eksponensialnya $2(I+U)$.
+49. $L=\operatorname{diag}(\ln4+i\pi,\ln5+i\pi)$. Jika $L$ real dan $e^L=M$, maka $L$ komutatif dengan $M$ sehingga diagonal karena diagonal $M$ berbeda. Eksponensial diagonal real selalu positif, kontradiksi.
+50. $Q(t+T)=X(t)M e^{-(t+T)B}=X(t)e^{TB}e^{-TB}e^{-tB}=Q(t)$.
+
+#### Evaluasi penguasaan
+
+Total 40 poin; masing-masing 4 poin. Sasaran 32.
+
+1. Dari keunikan sistem, buktikan $X(t+T)=X(t)M$, dan turunkan monodromi fase $s$.
+2. Buktikan bahwa solusi paksa periodik tepat ketika $(I-M)x_0=b$, dan klasifikasikan semua kemungkinan banyaknya solusi.
+3. Untuk $M=\begin{pmatrix}1&3\\0&1\end{pmatrix}$, $b=(9,0)^T$, tentukan data periodik. Apakah semua solusi paksa terbatas? Jelaskan.
+4. Buktikan matriks fundamental adjoint adalah $X^{-T}(t)$, kemudian buktikan kondisi integral kompatibilitas perlu dan cukup.
+5. Untuk $x'=\operatorname{diag}(0,-3)x+(\cos t,2\sin t)^T$, $T=2\pi$, tentukan seluruh solusi periodik dan apakah mereka menarik semua solusi.
+6. Buktikan teorema Massera untuk sistem linear periodik dimensi hingga. Sebutkan kondisi yang membuat bukti ini tidak bisa diterapkan langsung ke sistem nonlinear.
+7. Buktikan bahwa semua solusi homogen terbatas waktu kontinu tepat ketika semua multiplier bermodulus paling besar satu dan setiap blok Jordan pada lingkaran unit berukuran satu.
+8. Buktikan peluruhan eksponensial seluruh sistem bila semua multiplier interior lingkaran unit, memakai pembagian waktu $nT+s$.
+9. Untuk blok matriks $\begin{pmatrix}-2&1\\0&-2\end{pmatrix}$, konstruksikan logaritma kompleks dengan polinom nilpoten dan verifikasi eksponensialnya.
+10. Tunjukkan bahwa setiap matriks monodromi invertibel kompleks memiliki faktorisasi Floquet; mengapa logaritma real tidak dijamin hanya dari monodromi real dengan determinan positif?
+
+##### Kunci evaluasi
+
+1. $Y(t)=X(t+T)$ dan $X(t)M$ memenuhi $Y'=A(t)Y$ dengan data awal $M$. Keunikan menghasilkan kesamaan. Transisi fase $s$ adalah $\Phi(s+T,s)=X(s+T)X(s)^{-1}=X(s)MX(s)^{-1}$, sehingga monodromi semua fase serupa.
+2. Variasi konstanta memberi $x(T)=Mx_0+b$. Syarat $x(T)=x(0)=x_0$ setara dengan $(I-M)x_0=b$. Periodisitas koefisien dan keunikan membuat kesamaan awal–akhir cukup untuk seluruh lintasan periodik. Jika $I-M$ invertibel, solusi satu; jika singular dan $b$ di citra, himpunan data affine $x_*+\ker(I-M)$ tak hingga; jika tidak di citra, tidak ada.
+3. Persamaan pertama $-3x_2=9$, kedua nol. Data periodik $(c,-3)^T$. Himpunan titik tetap ada, tetapi selisih solusi paksa dengan solusi periodik evolusinya $M^nv$ pada waktu sampel. Karena $M^n=\begin{pmatrix}1&3n\\0&1\end{pmatrix}$, $v=(0,1)^T$ menghasilkan pertumbuhan linear. Tidak semua solusi terbatas.
+4. $(X^T)'=X^TA^T$ dan rumus turunan invers memberi $(X^{-T})'=-A^TX^{-T}$ serta nilai identitas pada nol. Data adjoint periodik memenuhi $M^Tv=v$. Untuk $z=X^{-T}v$, integral $z^Tf$ sama dengan $v^T\int_0^T X^{-1}f=v^Tb$, karena $v^TM=v^T$. Alternatif Fredholm mengatakan $b\in\operatorname{im}(I-M)$ tepat ketika seluruh produk tersebut nol. Ini membuktikan kedua arah.
+5. $x_1'= \cos t$, jadi $x_1=C+\sin t$ periodik. Untuk $x_2'=-3x_2+2\sin t$, ambil $x_2=a\cos t+b\sin t$; $b=-3a$, $-a=-3b+2$, sehingga $a=-1/5$, $b=3/5$. Solusi periodik seluruhnya $(C+\sin t,(-\cos t+3\sin t)/5)^T$. Setiap solusi mendekati suatu anggota keluarga ini berdasarkan nilai $x_1(0)$; tidak semua data mendekati satu anggota yang telah dipilih, karena selisih komponen pertama tetap.
+6. Jika tidak ada solusi periodik, maka $b\notin\operatorname{im}(I-M)$. Ada $v$ dengan $M^Tv=v$ dan $v^Tb\ne0$. Dari rekursi periode $x_{n+1}=Mx_n+b$, $v^Tx_n=v^Tx_0+n v^Tb$. Modulusnya menuju tak hingga. Maka tidak ada solusi terbatas, membuktikan kontraposisi. Argumen memakai peta periode affine dan alternatif Fredholm; untuk sistem nonlinear peta ini tidak harus affine, sehingga bukti tidak berlaku langsung.
+7. Tulis $X(nT+s)=X(s)M^n$. Norma $X(s)$ dan inversnya terbatas pada satu periode, sehingga seluruh lintasan terbatas tepat bila orbit sampel terbatas. Bentuk Jordan: $|\rho|\lt 1$ memberi peluruhan walaupun ada faktor polinomial; $|\rho|=1$ blok panjang satu terbatas; blok panjang lebih dari satu memiliki suku binomial tak terbatas; $|\rho|\gt 1$ memberi pertumbuhan pada eigenvector. Ini membuktikan syarat perlu dan cukup, termasuk mengambil bagian real atau imajiner bila eigenvector kompleks.
+8. Pilih $q$ dengan $\max|\rho|\lt q\lt 1$. Setiap blok Jordan memberi batas konstanta kali $q^n$ karena faktor $n^k(|\rho|/q)^n$ terbatas (bila $\rho=0$, pangkat blok akhirnya nol). Setelah keserupaan, $\|M^n\|_2\le Cq^n$. Untuk $0\le s\lt T$, $\|X(s)\|_2$ terikat oleh $D$. Maka $\|X(t)\|_2\le DCq^n\le DCe^{\gamma T}e^{-\gamma t}$, dengan $\gamma=-\ln q/T$.
+9. Tulis $M=-2(I+U)$ dengan $U=\begin{pmatrix}0&-1/2\\0&0\end{pmatrix}$. Karena $U^2=0$, ambil $L=(\ln2+i\pi)I+U$. Eksponensial $e^L=e^{\ln2+i\pi}(I+U)=-2(I+U)=M$. Ini adalah konstruksi kompleks; pertanyaan keberadaan logaritma real tidak boleh dijawab dari formula ini saja.
+10. Untuk setiap blok Jordan $J_\rho=\rho(I+U)$ dengan $U$ nilpoten, ambil $\ell$ dengan $e^\ell=\rho$ dan $L_\rho=\ell I+\sum_{k=1}^{m-1}(-1)^{k+1}U^k/k$. Identitas koefisien formal logaritma–eksponensial sampai pangkat $m-1$ memberikan $e^{L_\rho}=J_\rho$. Gabungkan melalui keserupaan menjadi $L$ dengan $e^L=M$. Pilih $B=L/T$ dan $Q(t)=X(t)e^{-tB}$; dari identitas pergeseran dan $M=e^{TB}$, $Q(t+T)=Q(t)$. Jadi $X(t)=Q(t)e^{tB}$. Untuk real, $M=\operatorname{diag}(-2,-3)$ memiliki determinan enam positif tetapi tidak memiliki logaritma real: logaritma real harus komutatif dengan $M$ sehingga diagonal; eksponensial diagonal real positif. Kontradiksi.
+
+#### Daftar periksa
+
+- Saya dapat membedakan periode koefisien dari periode suatu solusi.
+- Saya memahami bagaimana monodromi berubah ketika fase dan basis awal berubah.
+- Saya dapat mengubah pertanyaan solusi periodik menjadi titik tetap affine, termasuk kasus singular.
+- Saya dapat menurunkan sistem adjoint dan membuktikan kompatibilitas forcing.
+- Saya dapat membuktikan versi linear teorema Massera dan menyebutkan batas penerapannya.
+- Saya dapat menilai stabilitas berdasarkan modulus multiplier dan ukuran blok Jordan marginal, dengan penghubung waktu kontinu yang sah.
+- Saya memahami bagaimana faktorisasi kompleks Floquet dibuat dan mengapa faktor real berperiode sama tidak selalu tersedia.
+
+### CII 23.1 C — Sistem Hamiltonian dan struktur simplektik
+
+Sistem diferensial dapat memiliki struktur yang lebih kuat daripada sekadar linearitas. Dalam sistem Hamiltonian, gradien sebuah fungsi energi digabung dengan matriks skew-symmetric tertentu. Pada kasus otonom, energi dipertahankan. Untuk sistem linear, struktur lain dapat dibuktikan secara langsung: aliran mempertahankan bentuk bilinear simplektik.
+
+#### CII23.09 — Dari energi mekanik ke persamaan Hamilton
+
+##### 1. Koordinat posisi dan momentum
+
+Pada satu derajat kebebasan, gunakan posisi $q$ dan momentum $p=mq'$. Jika massa $m\gt 0$ konstan dan gaya berasal dari potensial $V(q)$, hukum Newton menjadi $mq''=-V'(q)$. Dengan demikian
+
+```math
+q'=p/m,\qquad p'=-V'(q).
+```
+
+Definisikan Hamiltonian
+
+```math
+H(q,p)=\frac{p^2}{2m}+V(q).
+```
+
+Turunan parsial terhadap momentum dan posisi memberikan
+
+```math
+q'=\frac{\partial H}{\partial p},\qquad
+p'=-\frac{\partial H}{\partial q}.
+```
+
+Persamaan ini dinamai William Rowan Hamilton. Dalam model mekanik sederhana, fungsi $H$ adalah jumlah energi kinetik dan potensial. Untuk sistem Hamilton yang lebih umum, $H$ adalah fungsi penghasil dinamika pada koordinat kanonis; ia tidak selalu identik dengan energi mekanik sederhana.
+
+##### 2. Banyak derajat kebebasan dan konvensi tanda
+
+Untuk $n$ posisi, ambil vektor $x=(q_1,\ldots,q_n,p_1,\ldots,p_n)^T$. Definisikan
+
+```math
+J=\begin{pmatrix}0&I_n\\-I_n&0\end{pmatrix}.
+```
+
+Matriks ini memenuhi $J^T=-J$, $J^2=-I_{2n}$ dan $J^{-1}=-J$. Permutasi koordinat ke urutan pasangan $(q_1,p_1,\ldots,q_n,p_n)$ mengubah $J$ menjadi $n$ blok $\begin{pmatrix}0&1\\-1&0\end{pmatrix}$ diagonal. Setiap blok berdeterminan satu; perubahan urutan merupakan keserupaan, sehingga $\det J=1$. Persamaan Hamilton dapat ditulis
+
+```math
+x'=J\nabla H(x).
+```
+
+Untuk $n$ partikel atau koordinat dengan massa masing-masing $m_i\gt 0$ dan potensial yang dapat saling bergantung, tulis
+
+```math
+H(t,q,p)=\sum_{i=1}^n\frac{p_i^2}{2m_i}+U(t,q_1,\ldots,q_n).
+```
+
+Persamaan kanonis memberi $q_i'=p_i/m_i$ dan $p_i'=-\partial U/\partial q_i$. Karena $U$ dapat memuat semua koordinat, gaya dapat saling terkopel; tidak semua sistem dapat dipisah menjadi osilator independen.
+
+Gradien memiliki komponen turunan terhadap semua koordinat. Konvensi urutan posisi kemudian momentum penting: jika urutan atau tanda $J$ diubah, rumus yang bersesuaian harus diubah konsisten.
+
+Jika $H$ terdiferensialkan kontinu secara eksplisit terhadap waktu dan keadaan, sementara $x(t)$ menyelesaikan sistem, aturan rantai memberi
+
+```math
+\frac{d}{dt}H(t,x(t))
+=H_t+(\nabla H)^T J\nabla H.
+```
+
+Untuk sembarang vektor real $v$, skalar $v^TJv$ sama dengan transposenya $v^TJ^Tv=-v^TJv$, sehingga nol. Akibatnya
+
+```math
+\frac{dH}{dt}=H_t.
+```
+
+Jika Hamiltonian tidak tergantung waktu, $H_t=0$ dan energi dipertahankan sepanjang lintasan. Kata **otonom** berasal dari Yunani *autos* (sendiri) dan *nomos* (aturan); sistem otonom tidak secara eksplisit bergantung pada waktu. Jika Hamiltonian bergantung waktu, energi belum tentu konstan, bahkan bila persamaan tetap kanonis.
+
+##### 3. Contoh osilator dan energi
+
+Ambil $H(q,p)=p^2/(2m)+kq^2/2$, dengan $m,k\gt 0$. Persamaan Hamilton
+
+```math
+q'=p/m,\qquad p'=-kq
+```
+
+memberi $q''+(k/m)q=0$. Definisikan $\omega=\sqrt{k/m}$. Untuk data awal $q(0)=q_0,p(0)=p_0$,
+
+```math
+q(t)=q_0\cos\omega t+\frac{p_0}{m\omega}\sin\omega t,
+```
+
+```math
+p(t)=-m\omega q_0\sin\omega t+p_0\cos\omega t.
+```
+
+Lintasan dalam bidang $(q,p)$ memenuhi elips energi $p^2/(2m)+kq^2/2=E$. Untuk energi positif, elips tersebut kompak; posisi dan momentum tetap terbatas. Ini merupakan kesimpulan dari positif definitnya energi, bukan dari istilah Hamiltonian saja.
+
+Jika potensial $V(q)=-kq^2/2$, persamaan menjadi $q''-(k/m)q=0$ dengan solusi eksponensial tumbuh dan meluruh. Energi masih konstan, tetapi level energi tidak memberi bound Euclidean. Jadi konservasi energi tidak otomatis berarti semua lintasan stabil.
+
+##### 4. Sistem dipengaruhi waktu
+
+Ambil $H(t,q,p)=p^2/2+\frac12(1+t^2)q^2$. Persamaan
+
+```math
+q'=p,\qquad p'=-(1+t^2)q
+```
+
+masih dalam bentuk Hamilton. Namun
+
+```math
+\frac{dH}{dt}=tq^2,
+```
+
+sehingga untuk $t\gt 0$ dan solusi dengan $q\ne0$, Hamiltonian meningkat. Tidak ada kontradiksi dengan teorema konservasi energi otonom, karena hipotesisnya berbeda.
+
+#### CII23.10 — Sistem linear Hamilton dan invariansi simplektik
+
+##### 5. Hessian simetris dan matriks Hamiltonian
+
+Ambil Hamiltonian kuadratik
+
+```math
+H(t,x)=\frac12 x^T S(t)x,
+```
+
+dengan $S(t)=S(t)^T$ kontinu. Karena gradien terhadap $x$ adalah $S(t)x$, sistemnya linear:
+
+```math
+x'=A(t)x,\qquad A(t)=J S(t).
+```
+
+Matriks tersebut memenuhi
+
+```math
+A(t)^T J+JA(t)=0.
+```
+
+Buktinya:
+
+```math
+(JS)^TJ+J(JS)=S^TJ^TJ+J^2S=S-S=0.
+```
+
+Sebaliknya, jika $A$ memenuhi relasi itu, definisikan $S=-JA$. Transposenya $S^T=A^TJ$; dari relasi, $A^TJ=-JA=S$. Dengan demikian $S$ simetris dan $JS=A$. Kesetaraan ini membuat definisi matriks Hamiltonian dapat diberikan baik melalui $JS$ maupun relasi $A^TJ+JA=0$.
+
+Perhatikan perbedaan dari matriks skew-symmetric: $A^T+A=0$ menjaga dot product Euclidean; $A^TJ+JA=0$ menjaga bentuk alternating tertentu. Keduanya tidak sama secara umum.
+
+##### 6. Bentuk simplektik
+
+Istilah **simplektik** berasal dari Yunani *symplektikos*, yang bermakna berjalin. Dalam aljabar linear, bentuk bilinear
+
+```math
+\omega(u,v)=u^TJv
+```
+
+bersifat alternating dan tak degenerat. Alternating berarti $\omega(u,u)=0$. Tak degenerat berarti jika $\omega(u,v)=0$ untuk setiap $v$, maka $u=0$, karena $J$ invertibel.
+
+Matriks real $P$ disebut simplektik jika
+
+```math
+P^TJP=J.
+```
+
+Definisi tersebut menyatakan $\omega(Pu,Pv)=\omega(u,v)$. Dari determinan, $P$ invertibel, sebab $\det J\ne0$ dan $(\det P)^2=1$.
+
+Pada dua dimensi, setiap matriks $\begin{pmatrix}a&b\\c&d\end{pmatrix}$ memenuhi
+
+```math
+P^TJP=(ad-bc)J.
+```
+
+Jadi simplektik ekuivalen determinan satu dalam dimensi dua. Tetapi pada dimensi lebih dari dua, determinan satu tidak cukup: banyak matriks dengan volume tetap tidak mempertahankan pairing $\omega$.
+
+##### 7. Aliran fundamental
+
+Ambil $X(t)$ matriks fundamental sistem Hamilton linear $X'=A(t)X$, ternormalisasi $X(t_0)=I$. Turunan
+
+```math
+\frac{d}{dt}(X^TJX)=X^T(A^TJ+JA)X=0.
+```
+
+Karena nilai awal $J$, maka
+
+```math
+X(t)^TJX(t)=J.
+```
+
+Jadi aliran dari waktu awal simplektik, bahkan untuk matriks $S(t)$ bergantung waktu. Tidak ada penggunaan rumus eksponensial matriks konstan dalam bukti ini; yang dipakai adalah eksistensi matriks fundamental pada interval koefisien kontinu.
+
+Dari determinan diperoleh $(\det X(t))^2=1$. Karena $X(t_0)=I$ dan determinant kontinu, $\det X(t)=1$ di seluruh interval terhubung. Dengan demikian aliran linear mempertahankan volume fase. Bentuk Liouville juga memberi hasil ini, karena
+
+```math
+\operatorname{tr}(JS)=\operatorname{tr}((JS)^T)
+=\operatorname{tr}(-SJ)=-\operatorname{tr}(JS)=0.
+```
+
+Untuk menunjukkan trace melalui blok, simetri $S$ berarti $S=\begin{pmatrix}S_{11}&S_{12}\\S_{12}^T&S_{22}\end{pmatrix}$, bukan menulis $S_{12}$ pada kedua blok apabila blok tersebut tidak simetris. Maka $\operatorname{tr}(JS)=\operatorname{tr}(S_{12}^T)-\operatorname{tr}(S_{12})=0$. Ini memperbaiki penulisan transpos pada latihan hlm.243 sumber.
+
+Pairing simplektik untuk dua solusi $u,v$ juga konstan. Lebih umum, jika $U(t)$ dan $V(t)$ adalah dua matriks dengan kolom-kolom yang masing-masing menyelesaikan sistem Hamilton (tidak harus fundamental atau persegi), matriks $U(t)^TJV(t)$ konstan entrywise, karena setiap entri merupakan pairing dua kolom solusi. Hal ini merupakan analog geometris identitas adjoint yang telah dipelajari, tetapi kedua solusi di sini berasal dari sistem Hamilton yang sama.
+
+##### 8. Contoh dan perbedaan dengan ortogonalitas
+
+Matriks satu derajat kebebasan
+
+```math
+A=\begin{pmatrix}0&1\\1&0\end{pmatrix}
+```
+
+dapat ditulis $JS$ untuk $S=\operatorname{diag}(-1,1)$. Eksponensialnya
+
+```math
+X(t)=\begin{pmatrix}\cosh t&\sinh t\\\sinh t&\cosh t\end{pmatrix}.
+```
+
+Determinannya satu, dan karena dimensi dua, alirannya simplektik. Namun $X(t)^TX(t)$ bukan identitas untuk $t\ne0$. Vektor $(1,1)^T$ berkembang seperti $e^t$, sedangkan $(1,-1)^T$ menyusut seperti $e^{-t}$. Volume dipertahankan dengan satu arah membesar dan arah lain mengecil; norma dan stabilitas tidak otomatis terjaga.
+
+Dalam koordinat $(q_1,q_2,p_1,p_2)$, pilih matriks diagonal $P=\operatorname{diag}(2,1,1,1/2)$. Determinan satu. Tetapi $\omega(e_1,e_3)=1$ berubah menjadi $\omega(Pe_1,Pe_3)=2$, sehingga matriks ini bukan simplektik.
+
+#### CII23.11 — Simetri spektrum, mode, dan kestabilan
+
+##### 9. Spektrum resiprok matriks simplektik
+
+Dari $P^TJP=J$, kalikan dengan invers:
+
+```math
+P^{-1}=J^{-1}P^TJ.
+```
+
+Jadi $P^{-1}$ serupa dengan $P^T$. Matriks dan transposenya memiliki polinomial karakteristik sama, karena determinant tidak berubah oleh transpose. Keserupaan pun menjaga polinomial karakteristik.
+
+Eigenvalue $P^{-1}$ merupakan resiprok dari eigenvalue $P$ dengan multiplicity aljabar yang sama. Maka jika $\lambda$ ada dalam spektrum $P$, demikian pula $1/\lambda$. Bila $P$ real, polinomial karakteristik berkoefisien real, sehingga $\bar\lambda$ juga ada.
+
+Untuk eigenvalue nonreal yang tidak terletak pada lingkaran satuan, umumnya terbentuk kelompok
+
+```math
+\lambda,\quad \bar\lambda,\quad \lambda^{-1},\quad
+\bar\lambda^{-1}.
+```
+
+Pada eigenvalue real atau lingkaran satuan, beberapa anggota kelompok dapat berimpit. Pernyataan resiprok tetap sah dengan multiplicity, bukan empat eigenvalue berbeda dalam semua kasus.
+
+Untuk aliran simplektik ternormalisasi berdeterminan satu, polinomial karakteristik monik $f(\rho)=\det(\rho I-P)$ berderajat $2n$ memiliki suku konstanta satu. Karena akar dengan multiplicity tertutup terhadap invers, $\rho^{2n}f(1/\rho)$ juga monik, dengan akar yang sama. Maka identitas polinomial
+
+```math
+f(\rho)=\rho^{2n}f(1/\rho)
+```
+
+berlaku (pada nol dibaca melalui ekspansi menjadi polinomial). Koefisien dari pangkat $k$ sama dengan koefisien pangkat $2n-k$. Ini simetri palindromik yang disebut dalam pembahasan Lyapunov–Poincaré sumber. Karena $P$ invertibel, eigenvalue nol tidak mungkin.
+
+##### 10. Spektrum matriks Hamiltonian
+
+Relasi $A^TJ+JA=0$ memberi
+
+```math
+-A=J^{-1}A^TJ.
+```
+
+Jadi $A$ serupa dengan $-A^T$. Spektrum invariant terhadap perubahan tanda dan, untuk matriks real, terhadap konjugasi. Secara umum muncul $\lambda,-\lambda,\bar\lambda,-\bar\lambda$, dengan kemungkinan berimpit.
+
+Untuk koefisien konstan, $P=e^{tA}$ simplektik dan eigenvalue-nya $e^{t\lambda}$. Perubahan tanda $\lambda\leftrightarrow-\lambda$ pada generator bersesuaian dengan kebalikan $e^{t\lambda}\leftrightarrow e^{-t\lambda}$ pada aliran.
+
+Jika ada eigenvalue dengan bagian real positif, ada mode bertumbuh dengan waktu positif; anggota pasangan bagian real negatif memiliki mode meluruh. Jika semua eigenvalue berada pada sumbu imajiner tetapi terdapat blok Jordan berukuran lebih dari satu, dapat muncul pertumbuhan polinomial. Jadi untuk seluruh solusi sistem linear konstan terbatas pada garis waktu, dibutuhkan eigenvalue imajiner murni (nol termasuk) dan semisimple.
+
+##### 11. Kaitan periodik dan Floquet
+
+Untuk $A(t)$ periodik sekaligus Hamiltonian di setiap waktu, matriks monodromy $M=X(T)$ simplektik. Multiplier Floquet berpasangan resiprok/konjugat. Jika ada multiplier di luar lingkaran satuan, iterasi $M^n$ memiliki mode tak terbatas. Pasangan resiproknya ada di dalam lingkaran satuan.
+
+Bila semua multiplier berada pada lingkaran satuan, kestabilan setiap mode masih menuntut semisimplicity. Pada waktu antara kelipatan periode, faktor fundamental di interval kompak dibatasi karena kontinu dan invertibel. Maka kondisi spektrum pada monodromy mengontrol pertumbuhan waktu penuh. Bentuk simplektik sendiri tidak memaksa semua multiplier berada pada lingkaran satuan. Jika **suatu solusi nonnol** menuju nol sepanjang waktu positif, komponen awalnya pada bentuk Jordan monodromy hanya dapat memiliki kontribusi dari multiplier dengan modulus kurang dari satu (pada modulus satu, komponen nonnol tidak meluruh). Maka minimal satu multiplier ber-modulus kurang dari satu ada. Pasangan resiprok di luar lingkaran satuan menghasilkan solusi tak terbatas lain. Untuk multiplier nonreal, ambil bagian real dan imajiner dari mode kompleks; minimal salah satunya tak terbatas. Solusi nol sendiri tidak memberikan kesimpulan spektral.
+
+##### 12. Contoh kestabilan dan batas energi
+
+Untuk Hamiltonian otonom kuadratik dengan $S$ positif definit, energi $x^TSx/2$ positif di $x\ne0$. Dari teorema spektral, terdapat $m\gt 0$ dan $M$ dengan $m\|x\|^2\le x^TSx\le M\|x\|^2$. Konservasi energi memberi
+
+```math
+\|x(t)\|^2\le (M/m)\|x(t_0)\|^2.
+```
+
+Jadi semua solusi terbatas dan origin stabil dalam arti Lyapunov. Tetapi bagi $x_0\ne0$, energi awal positif tetap, sehingga solusi tidak dapat menuju nol. Stabil asimtotik global seluruh mode tidak mungkin untuk sistem Hamiltonian linear invertibel berkonservasi energi positif tanpa mekanisme dissipatif.
+
+Jika $S$ indefinite, tidak ada bound positif tersebut. Contoh hiperbolik dari bagian 8 memperlihatkan pertumbuhan walaupun energi konstan. Jika Hamiltonian berubah waktu, bahkan positif definit setiap $S(t)$ pada setiap saat tidak otomatis menghasilkan bound energi tetap, karena $H_t$ mungkin bukan nol.
+
+#### Latihan bertahap
+
+**1.** Untuk $H=p^2/4+3q^2$, tulis persamaan Hamilton.
+
+**2.** Hubungkan soal 1 dengan persamaan orde dua untuk $q$.
+
+**3.** Tentukan konstanta energi untuk soal 1 dengan data $(q,p)=(1,2)$.
+
+**4.** Untuk $H(t,q,p)=p^2/2+tq$, hitung $dH/dt$ sepanjang solusi.
+
+**5.** Untuk $H=p^2/2-q^2/2$, temukan matriks $A$ dan eigenvalue-nya.
+
+**6.** Apakah energi soal 5 membatasi posisi? Jelaskan.
+
+**7.** Hitung $J^2$ untuk $n=1$.
+
+**8.** Buktikan $v^TJv=0$ untuk semua vektor real $v$.
+
+**9.** Untuk $S=\begin{pmatrix}2&1\\1&3\end{pmatrix}$, hitung $JS$.
+
+**10.** Verifikasi relasi Hamiltonian untuk matriks pada soal 9.
+
+**11.** Jika $A=\begin{pmatrix}1&2\\3&-1\end{pmatrix}$, hitung $S=-JA$ dan periksa simetri.
+
+**12.** Apakah $A=I_2$ matriks Hamiltonian? Jelaskan.
+
+**13.** Periksa apakah $P=\operatorname{diag}(3,1/3)$ simplektik.
+
+**14.** Apakah matriks rotasi bidang simplektik?
+
+**15.** Periksa apakah $P=\begin{pmatrix}1&2\\0&1\end{pmatrix}$ simplektik.
+
+**16.** Untuk P soal 15, apakah matriks ortogonal?
+
+**17.** Pada urutan $(q_1,q_2,p_1,p_2)$, periksa simplektik $P=\operatorname{diag}(2,3,1/2,1/3)$.
+
+**18.** Buat contoh diagonal determinant satu dimensi empat yang bukan simplektik.
+
+**19.** Jika $X(t_0)=I$ dan $X'=A(t)X$ dengan $A(t)$ Hamiltonian, apa nilai $X(t)^TJX(t)$?
+
+**20.** Dalam soal 19, buktikan determinant $X(t)$ positif.
+
+**21.** Buktikan trace setiap $JS$ dengan $S$ simetris sama dengan nol.
+
+**22.** Jika $S(t)$ berubah waktu, apakah invariansi simplektik aliran tetap sah?
+
+**23.** Apakah normalisasi matriks fundamental diperlukan agar $X(t)$ sendiri simplektik? Jelaskan.
+
+**24.** Buktikan bahwa hasil kali dua matriks simplektik adalah simplektik.
+
+**25.** Buktikan invers matriks simplektik simplektik.
+
+**26.** Jika $P$ simplektik dan mempunyai eigenvalue 5, sebutkan pasangan resiproknya.
+
+**27.** Jika $P$ real simplektik memiliki eigenvalue $2i$, sebutkan seluruh anggota kelompok resiprok-konjugat.
+
+**28.** Jika $\lambda=e^{i\theta}$, apa hubungan konjugat dan resiproknya?
+
+**29.** Apakah eigenvalue nol mungkin bagi matriks simplektik?
+
+**30.** Jika $A$ Hamiltonian real memiliki eigenvalue $2+3i$, sebutkan pasangan tanda dan konjugat.
+
+**31.** Jika $A$ Hamiltonian memiliki nilai eigen 4, apa eigenvalue pasangan eksponensial $e^{tA}$?
+
+**32.** Jelaskan mengapa trace nol saja tidak memastikan matriks berukuran empat Hamiltonian.
+
+**33.** Untuk $A=\begin{pmatrix}0&0\\1&0\end{pmatrix}$, hitung $e^{tA}$ dan tentukan stabilitas all-solutions pada waktu positif.
+
+**34.** Periksa apakah $A$ soal 33 merupakan Hamiltonian.
+
+**35.** Untuk $H=(q^2+p^2)/2$, hitung solusi data $(1,0)$.
+
+**36.** Jika $H=q^2+4p^2$, berikan bound norma solusi dari nilai energi awal.
+
+**37.** Jika Hamiltonian otonom kuadratik $S$ positif definit, mengapa solusi dengan data bukan nol tidak menuju nol?
+
+**38.** Jika $S$ indefinite, apakah energi konstan memastikan norma bounded?
+
+**39.** Jika monodromy simplektik memuat multiplier $3$, jelaskan kestabilan sistem.
+
+**40.** Jika monodromy memiliki multiplier semua modulus satu tetapi ada blok Jordan berukuran dua, apakah semua solusi bounded?
+
+**41.** Jelaskan hubungan determinant $1$ dengan pelestarian volume dan perbedaan dari pelestarian panjang.
+
+**42.** Untuk $\omega(u,v)=u^TJv$, tunjukkan $\omega(v,u)=-\omega(u,v)$.
+
+**43.** Buktikan nondegeneracy bentuk $\omega$.
+
+**44.** Jika $x'=A(t)x$ dan $y'=A(t)y$ dengan $A(t)$ Hamiltonian, tunjukkan $x^TJy$ tetap.
+
+**45.** Untuk $H(t,q,p)=p^2/2+(2+\cos t)q^2/2$, hitung perubahan energi.
+
+**46.** Jika $S$ diagonal dengan entri positif $s_1,s_2$ pada satu derajat kebebasan, hitung frekuensi osilator.
+
+**47.** Untuk $A=\begin{pmatrix}0&2\\-8&0\end{pmatrix}$, temukan $S$ dan eigenvalue.
+
+**48.** Jika $P$ simplektik real memiliki eigenvalue $-3$, sebutkan eigenvalue pasangan dan apakah pasangan itu kompleks.
+
+**49.** Jika $A$ Hamiltonian dan $t=0$, apakah $e^{tA}$ selalu simplektik dan apakah informasi spektrum $A$ hilang dari matriks pada waktu nol?
+
+**50.** Jelaskan dengan kalimat lengkap perbedaan Hamiltonian otonom, aliran simplektik, dan kestabilan.
+
+#### Pembahasan latihan
+
+**1.** $q'=p/2,p'=-6q$.
+
+**2.** $q''=p'/2=-3q$.
+
+**3.** $H=4/4+3=4$.
+
+**4.** $H_t=q$, sehingga $dH/dt=q$.
+
+**5.** $q'=p,p'=q$. Matriks $\begin{pmatrix}0&1\\1&0\end{pmatrix}$ dengan eigenvalue $\pm1$.
+
+**6.** Tidak. Level $p^2-q^2=2E$ tidak membatasi kedua koordinat; mode $p=q=e^t$ memiliki energi nol tetapi tumbuh.
+
+**7.** $J^2=-I_2$ dari perkalian langsung.
+
+**8.** Skalar sama dengan transpose; $v^TJv=v^TJ^Tv=-v^TJv$, sehingga nol.
+
+**9.** $JS=\begin{pmatrix}1&3\\-2&-1\end{pmatrix}$.
+
+**10.** Karena $S$ simetris, formula umum memberi $A^TJ+JA=0$. Dapat juga dicek dengan mengalikan.
+
+**11.** $S=\begin{pmatrix}-3&1\\1&2\end{pmatrix}$, simetris.
+
+**12.** Tidak, sebab $I^TJ+JI=2J\ne0$.
+
+**13.** Determinan satu, maka simplektik pada dimensi dua.
+
+**14.** Ya, rotasi bidang memiliki determinant satu.
+
+**15.** Ya, determinannya satu.
+
+**16.** Tidak. Kolom kedua memiliki panjang $\sqrt5$.
+
+**17.** Ya. Faktor setiap pasangan kanonis $q_i,p_i$ saling invers, sehingga setiap pairing utama tetap.
+
+**18.** $P=\operatorname{diag}(2,1,1,1/2)$ merupakan contoh; pairing pasangan pertama menjadi dua kali.
+
+**19.** Tepat $J$, karena turunan matriks pairing nol dan nilai awal $J$.
+
+**20.** Determinan kuadrat satu, dan nilainya kontinu dari $+1$ saat $t_0$. Maka tetap satu.
+
+**21.** $\operatorname{tr}(JS)=\operatorname{tr}(-SJ)=-\operatorname{tr}(JS)$, sehingga nol.
+
+**22.** Ya, karena proof pairing hanya memerlukan $A(t)^TJ+JA(t)=0$ pada semua waktu.
+
+**23.** Jika matriks fundamental tidak ternormalisasi, $X(t)^TJX(t)=X(t_0)^TJX(t_0)$. Ia simplektik untuk semua waktu tepat jika matriks awal simplektik. Propagator ternormalisasi tetap simplektik.
+
+**24.** $(PQ)^TJ(PQ)=Q^T(P^TJP)Q=Q^TJQ=J$.
+
+**25.** Dari $P^TJP=J$, kalikan $P^{-T}$ dari kiri dan $P^{-1}$ dari kanan untuk memperoleh $(P^{-1})^TJ(P^{-1})=J$.
+
+**26.** $1/5$.
+
+**27.** $2i,-2i,i/2,-i/2$.
+
+**28.** $\bar\lambda=e^{-i\theta}=1/\lambda$.
+
+**29.** Tidak, karena matriks simplektik invertibel.
+
+**30.** $2+3i,2-3i,-2-3i,-2+3i$.
+
+**31.** $e^{4t}$ dan $e^{-4t}$.
+
+**32.** Trace nol hanya satu kendala skalar, sedangkan $A^TJ+JA=0$ adalah relasi matriks. Contoh dalam urutan $(q_1,q_2,p_1,p_2)$, $A=\operatorname{diag}(1,-1,0,0)$ trace nol tetapi $a_{q_1}+a_{p_1}=1\ne0$, jadi bukan Hamiltonian.
+
+**33.** $A^2=0$, sehingga $e^{tA}=I+tA$. Data $(1,0)$ menjadi $(1,t)$, sehingga tidak semua solusi terbatas.
+
+**34.** Ya. $S=-JA=\operatorname{diag}(-1,0)$ simetris.
+
+**35.** $q'=p,p'=-q$. Data memberi $q=\cos t,p=-\sin t$.
+
+**36.** $H\ge q^2+p^2=\|x\|^2$. Jadi $\|x(t)\|\le\sqrt{H(x_0)}$.
+
+**37.** Jika solusi menuju nol, energi kontinu menuju nol. Konservasi memberi nilai awal tetap positif, kontradiksi.
+
+**38.** Tidak, karena bentuk kuadrat indefinite dapat bernilai tetap sepanjang lintasan tak terbatas.
+
+**39.** Pada kelipatan periode, mode eigen terkait multiplier 3 tumbuh seperti $3^n$; sistem tidak stabil dalam semua-solusi bounded.
+
+**40.** Tidak, faktor Jordan $n$ dapat menimbulkan pertumbuhan polinomial.
+
+**41.** Determinant satu mempertahankan volume orientasi positif. Panjang bergantung norma setiap vektor; peregangan di satu arah dapat ditukar penyusutan di arah lain.
+
+**42.** $\omega(v,u)=v^TJu=(u^TJ^Tv)=-u^TJv$.
+
+**43.** Jika $\omega(u,v)=0$ untuk semua $v$, maka $u^TJ=0$. Karena $J$ invertibel, $u=0$.
+
+**44.** $(x^TJy)'=x^T(A^TJ+JA)y=0$.
+
+**45.** $H_t=-\sin t\,q^2/2$.
+
+**46.** Persamaan $q'=s_2p,p'=-s_1q$ memberi $q''=-s_1s_2q$. Frekuensi $\sqrt{s_1s_2}$.
+
+**47.** $S=\operatorname{diag}(8,2)$. Eigenvalue $\pm4i$.
+
+**48.** $-1/3$, real juga.
+
+**49.** Ya, $e^0=I$ simplektik. Spektrum aliran pada saat nol semuanya satu, sehingga tidak dapat menentukan generator $A$ hanya dari nilai tersebut.
+
+**50.** Hamiltonian otonom memberi energi konstan; simplektik menjaga bentuk alternating dan volume fase; kestabilan adalah sifat keterbatasan solusi yang memerlukan syarat spektral atau energi positif definit. Ketiganya saling terkait tetapi tidak ekuivalen.
+
+#### Evaluasi mandiri
+
+**E1.** Untuk $H=q^2+2p^2$, tulis persamaan dan frekuensi.
+
+**E2.** Jika $H$ otonom dan halus, buktikan konservasi dengan identitas skew-symmetric.
+
+**E3.** Untuk $H(t,q,p)=t^2p^2/2+q^2/2$, hitung $dH/dt$.
+
+**E4.** Jika $P=\operatorname{diag}(4,1/4)$, periksa apakah simplektik dan ortogonal.
+
+**E5.** Pada dimensi empat, apakah determinant satu memastikan simplektik? Beri noncontoh.
+
+**E6.** Buktikan matriks fundamental ternormalisasi sistem Hamiltonian kontinu mempertahankan bentuk $J$.
+
+**E7.** Jika $P$ simplektik real memiliki eigenvalue $3+4i$, tulis kelompok spektrumnya secara eksplisit.
+
+**E8.** Jika $A$ Hamiltonian real memiliki eigenvalue $-2+5i$, tulis pasangan spektrumnya.
+
+**E9.** Untuk $H=(p^2-q^2)/2$, jelaskan mengapa solusi tidak stabil walaupun energi konstan.
+
+**E10.** Bila monodromy mempunyai dua multiplier 1 dan blok Jordan berukuran dua, tentukan apakah semua solusi waktu positif terbatas.
+
+#### Pembahasan evaluasi
+
+**E1.** $q'=4p,p'=-2q$. Maka $q''=-8q$, frekuensi $2\sqrt2$.
+
+**E2.** $H'= \nabla H^TJ\nabla H=0$ karena $J^T=-J$.
+
+**E3.** $\partial H/\partial t=t p^2$, maka $dH/dt=tp^2$.
+
+**E4.** Simplektik karena determinant satu. Tidak ortogonal karena kolom pertama panjang empat.
+
+**E5.** Tidak. $\operatorname{diag}(2,1,1,1/2)$ tidak menjaga pairing pasangan pertama.
+
+**E6.** Turunan $X^TJX$ adalah $X^T(A^TJ+JA)X=0$. Nilai awal $J$, sehingga konstan $J$.
+
+**E7.** $3+4i$, $3-4i$, $(3-4i)/25$, $(3+4i)/25$.
+
+**E8.** $-2+5i,-2-5i,2-5i,2+5i$.
+
+**E9.** Matriks generator memiliki eigenvalue $\pm1$, sehingga mode $(1,1)e^t$ tumbuh tanpa batas. Energinya nol; konservasi bentuk indefinite tidak mengontrol norma.
+
+**E10.** Tidak, sebab pangkat blok Jordan menghasilkan suku linear dalam banyak periode.
+
+#### Referensi dan batas cakupan
+
+Korman, *Lectures on Linear Algebra and its Applications*, manuskrip resmi penulis §6.5 hlm.237–240 dan 243 sesuai pembacaan aktual sumber. Konsep Hessian dan spektrum dibangun dari Linear Algebra terdahulu serta CII16 dan CII22. Bukti pairing, determinant, dan spektrum resiprok dikembangkan eksplisit. Hamiltonian kuadratik, contoh otonom/nonotonom, dan seluruh 50 latihan serta 10 evaluasi ditulis orisinal. Tidak diklaim bahwa bagian ini menuntaskan seluruh geometri simplektik nonlinier.
+
+### CII 23.1 D — Evaluasi sistem linear tak homogen, periodik dan Hamiltonian
+
+Ketika koefisien berubah atau ada gaya paksa, metode eksponensial matriks konstan tidak lagi dapat dipindahkan tanpa syarat. Kita mengandalkan matriks fundamental, propagator, dan hubungan antara solusi homogen dan tak homogen. Sistem periodik memerlukan pemeriksaan peta satu periode; sistem Hamiltonian memberi struktur lain berupa invariansi simplektik.
+
+#### 1. Petunjuk
+
+Pisahkan masalah keberadaan dan keunikan dari pencarian rumus solusi. Saat membahas periodisitas, nyatakan periode dan fase awal. Untuk sistem Hamiltonian, tentukan konvensi matriks simplektik sebelum menggunakan identitas determinan atau spektrum.
+
+#### 2. Soal utama
+
+##### A — Sistem tak homogen dan propagator
+
+**A1.** Selesaikan $x'=Ax+f(t)$ dengan $A=\operatorname{diag}(-1,2)$, $f(t)=(1,0)^T$, $x(0)=(0,3)^T$.
+
+**A2.** Untuk $x'=Ax+e^{2t}b$, dengan $A=\operatorname{diag}(2,-1)$ dan $b=(1,3)^T$, cari solusi khusus. Tunjukkan resonansi komponen pertama.
+
+**A3.** Selesaikan sistem $x'=N x+(0,1)^T$ dengan $N=\begin{pmatrix}0&1\\0&0\end{pmatrix}$ dan $x(0)=0$.
+
+**A4.** Buktikan bahwa selisih dua solusi dari sistem tak homogen yang sama memenuhi sistem homogen.
+
+**A5.** Pada interval kompak, andaikan $A(t)$ dan $f(t)$ kontinu. Jelaskan peran bound faktorial dalam konvergensi Picard untuk sistem linear, dan mengapa teorema dapat diperluas ke seluruh interval koefisien kontinu.
+
+**A6.** Turunkan rumus variasi parameter memakai matriks fundamental invertibel $X(t)$.
+
+##### B — Wronskian dan adjoint
+
+**B1.** Jika $X'=A(t)X$ dan $\operatorname{tr}A(t)=2t$, dengan $X(0)=I$, hitung $\det X(t)$.
+
+**B2.** Bila $A(t)$ kontinu dan $X(t_0)$ invertibel, buktikan $X(t)$ tetap invertibel pada seluruh interval.
+
+**B3.** Untuk $A=\operatorname{diag}(2,-1)$, tulis sistem adjoint dan solusi dengan $z(0)=(3,4)^T$.
+
+**B4.** Jika $x'=Ax$ dan $z'=-A^Tz$, buktikan $z^Tx$ konstan.
+
+**B5.** Jika sistem asli tak homogen $x'=Ax+f$, hitung turunan pairing $z^Tx$ dengan $z$ solusi adjoint homogen.
+
+**B6.** Buktikan bahwa $X(t)^{-T}$ adalah matriks fundamental untuk sistem adjoint jika $X(t)$ adalah matriks fundamental sistem asli.
+
+##### C — Periodisitas dan Floquet
+
+**C1.** Untuk $y'=ay+1$ dengan $a\ne0$ real konstan, tentukan satu-satunya solusi periodik untuk periode $T\gt 0$.
+
+**C2.** Untuk $y'=\sin t$, tentukan keluarga solusi berperiode $2\pi$.
+
+**C3.** Untuk $y'=1+\sin t$, buktikan tidak ada solusi berperiode $2\pi$. Hubungkan dengan kondisi kompatibilitas forcing.
+
+**C4.** Jika sistem homogen periodik memiliki monodromy $M=\operatorname{diag}(1/2,2)$, klasifikasikan perilaku dua mode pada waktu $nT$.
+
+**C5.** Jika monodromy $M=\begin{pmatrix}1&1\\0&1\end{pmatrix}$, tunjukkan multiplier satu tidak cukup menjamin semua solusi terbatas.
+
+**C6.** Untuk sistem periodik tak homogen dengan peta satu periode $x\mapsto Mx+b$, turunkan kondisi keberadaan solusi periodik. Apa syarat yang menjamin solusi periodik unik?
+
+##### D — Struktur Hamiltonian
+
+Gunakan bentuk $J=\begin{pmatrix}0&I\\-I&0\end{pmatrix}$ dan $x=(q,p)^T$.
+
+**D1.** Untuk $H(q,p)=\tfrac12p^2+\tfrac12\omega^2q^2$, turunkan persamaan Hamilton dan hubungkan dengan osilator harmonik.
+
+**D2.** Buktikan energi $H$ dipertahankan dalam sistem Hamilton otonom $x'=J\nabla H$.
+
+**D3.** Jika $H=H(t,x)$ bergantung waktu, hitung laju perubahan energi sepanjang solusi. Berikan contoh yang tidak konstan.
+
+**D4.** Untuk Hessian simetris $S$, tunjukkan $A=JS$ memenuhi $A^T J+JA=0$.
+
+**D5.** Jika $A=JS$ dengan $S=S^T$, buktikan $X(t)=e^{tA}$ simplektik dan $\det X(t)=1$.
+
+**D6.** Untuk $H(q,p)=\tfrac12(p^2-q^2)$, tentukan nilai eigen matriks linear Hamilton dan jelaskan mengapa struktur simplektik tidak menjamin kestabilan.
+
+#### 3. Tantangan opsional
+
+**T1.** Buktikan rumus Wronskian–Liouville secara langsung memakai multilinearitas determinan dan $X'=AX$, tanpa lebih dulu mengasumsikan $X$ invertibel.
+
+**T2.** Untuk sistem periode $T$ dengan matriks fundamental $X(0)=I$ dan forcing $f(t)$ kontinu periodik, buktikan kondisi keberadaan solusi periodik setara dengan
+
+```math
+\int_0^T z(t)^T f(t)\,dt=0
+```
+
+untuk semua solusi periodik sistem adjoint homogen. Jelaskan kasus singular.
+
+**T3.** Jika $X(t)$ matriks fundamental ternormalisasi untuk sistem periodik dan $M=X(T)$, misalkan matriks kompleks $B$ memenuhi $e^{TB}=M$. Buktikan $P(t)=X(t)e^{-tB}$ periodik. Mengapa keberadaan $B$ real tidak boleh diasumsikan?
+
+**T4.** Buktikan bahwa matriks simplektik real invertibel $P$ memiliki spektrum resiprok dan konjugat, dengan multiplicity aljabar. Jelaskan implikasi adanya nilai eigen di luar lingkaran satuan.
+
+#### 4. Pembahasan A
+
+**A1.** Komponen pertama memenuhi $x_1'=-x_1+1$, data nol, sehingga $x_1=1-e^{-t}$. Komponen kedua memenuhi $x_2'=2x_2$, data tiga, sehingga $x_2=3e^{2t}$.
+
+**A2.** Komponen pertama memenuhi $x_1'-2x_1=e^{2t}$. Faktor integrasi $e^{-2t}$ memberi $(e^{-2t}x_1)'=1$, sehingga fungsi khusus $te^{2t}$. Komponen kedua $x_2'+x_2=3e^{2t}$ memiliki fungsi khusus $e^{2t}$. Maka pasangan khusus ialah $(te^{2t},e^{2t})^T$.
+
+**A3.** Persamaan komponen kedua $x_2'=1$ memberi $x_2=t$. Komponen pertama $x_1'=x_2=t$ memberi $x_1=t^2/2$. Kedua konstanta awal nol. Ini dapat juga ditemukan dari integral Duhamel karena $e^{sN}=I+sN$.
+
+**A4.** Kurangkan dua persamaan. Jika $x_1'=Ax_1+f$ dan $x_2'=Ax_2+f$, maka $(x_1-x_2)'=A(x_1-x_2)$. Sebaliknya menambahkan sembarang solusi homogen ke satu solusi khusus memberi solusi tak homogen baru.
+
+**A5.** Pada interval kompak panjang $L$, norma matriks dibatasi $M$. Dalam iterasi integral berulang, setiap selisih iterasi diintegrasikan satu kali lagi; ukuran wilayah urutan waktu menghasilkan faktor $L^n/n!$. Maka galat berturut-turut dikontrol oleh deret eksponensial konvergen. Limit seragam memenuhi persamaan integral, lalu diferensiasi memberi solusi.
+
+Untuk interval terbuka yang lebih besar, pilih interval kompak yang memuat titik awal dan titik mana pun yang dituju. Koefisien kontinu terbatas pada setiap interval tersebut; keunikan memastikan solusi pada interval-interval tumpang tindih sama. Ini menghasilkan solusi sepanjang interval koefisien kontinu, tanpa menuntut koefisien terbatas global.
+
+**A6.** Tulis $x(t)=X(t)c(t)$. Karena $X'=AX$,
+
+```math
+x'=AXc+Xc'=Ax+f.
+```
+
+Maka $c'=X^{-1}f$. Integrasikan dari $t_0$ ke $t$ dan cocokkan data $x_0$.
+
+```math
+x(t)=X(t)X(t_0)^{-1}x_0+
+\int_{t_0}^t X(t)X(s)^{-1} f(s)\,ds.
+```
+
+Ini rumus variasi parameter atau Duhamel.
+
+#### 5. Pembahasan B
+
+**B1.** Liouville memberi
+
+```math
+\det X(t)=\det X(0)\exp\left(\int_0^t2s\,ds\right)=e^{t^2}.
+```
+
+**B2.** Rumus Liouville sah juga sebelum keberadaan invers diasumsikan (lihat T1). Faktor eksponensial tidak nol pada interval, sehingga determinan tidak dapat berubah menjadi nol jika awalnya bukan nol.
+
+**B3.** Sistem adjoint $z'=\operatorname{diag}(-2,1)z$. Data awal memberi $z=(3e^{-2t},4e^t)^T$.
+
+**B4.** Diferensiasi:
+
+```math
+\frac{d}{dt}(z^Tx)=(-A^Tz)^Tx+z^TAx=0.
+```
+
+Pairing terjaga walaupun norma masing-masing solusi dapat berubah.
+
+**B5.** Dengan tambahan forcing,
+
+```math
+\frac{d}{dt}(z^Tx)=z^Tf.
+```
+
+Ini identitas yang menghubungkan pemaksaan sistem asli dengan kondisi periodik adjoint.
+
+**B6.** Dari $XX^{-1}=I$ dan $X'=AX$, diferensiasi memberi $(X^{-1})'=-X^{-1}A$. Transpose persamaan tersebut:
+
+```math
+(X^{-T})'=-A^TX^{-T}.
+```
+
+Matriks ini invertibel untuk semua waktu, sehingga fundamental bagi adjoint.
+
+#### 6. Pembahasan C
+
+**C1.** Solusi umum $y=-1/a+Ce^{at}$. Agar $y(T)=y(0)$, perlu $C(e^{aT}-1)=0$. Karena $a$ real bukan nol dan $T\gt 0$, faktor eksponensial tidak satu. Jadi $C=0$, dan satu-satunya solusi periodik ialah konstanta $-1/a$.
+
+**C2.** Integrasi memberi $y=-\cos t+C$. Semua anggota berperiode $2\pi$.
+
+**C3.** Untuk solusi periodik, integral $y'$ selama satu periode harus nol. Tetapi
+
+```math
+\int_0^{2\pi}(1+\sin t)\,dt=2\pi.
+```
+
+Kontradiksi. Pada peta satu periode, bagian affine memiliki $M=1$ dan $b=2\pi$, sehingga persamaan fixed point $(1-M)y=b$ tidak dapat dipenuhi.
+
+**C4.** Setelah $n$ periode, mode pertama dikalikan $(1/2)^n$ dan meluruh. Mode kedua dikalikan $2^n$ dan tumbuh. Kestabilan seluruh sistem gagal karena mode kedua.
+
+**C5.** Pangkat matriks adalah
+
+```math
+M^n=\begin{pmatrix}1&n\\0&1\end{pmatrix}.
+```
+
+Untuk data awal $(0,1)$, nilai saat $nT$ ialah $(n,1)$. Kedua multiplier sama satu, tetapi blok Jordan tidak semisimple. Pertumbuhan polinomial tetap terjadi.
+
+**C6.** Solusi periodik jika dan hanya jika $x(0)$ merupakan titik tetap peta satu periode, sebab keunikan dan periodisitas koefisien mengulang solusi. Kondisinya
+
+```math
+(I-M)x(0)=b.
+```
+
+Solusi ada jika $b$ berada dalam image $I-M$. Jika $I-M$ invertibel, solusi periodik unik. Jika singular dan konsisten, biasanya terdapat keluarga affine dengan arah $\ker(I-M)$ yang tidak nol.
+
+#### 7. Pembahasan D
+
+**D1.** Hamilton memberi $q'=H_p=p$, $p'=-H_q=-\omega^2q$. Maka $q''=-\omega^2q$, osilator harmonik. Variabel $p$ adalah momentum dengan massa dinormalisasi satu.
+
+**D2.** Karena $J^T=-J$,
+
+```math
+\frac{dH}{dt}=(\nabla H)^T J\nabla H=0.
+```
+
+Bentuk kuadrat dari matriks skew-symmetric selalu nol.
+
+**D3.** Aturan rantai memberi $dH/dt=\partial H/\partial t+(\nabla_x H)^TJ\nabla_x H=\partial H/\partial t$. Ambil $H(t,q,p)=p^2/2+t$. Persamaan gerak $q'=p,p'=0$, sehingga sepanjang solusi $H=p_0^2/2+t$, tidak konstan.
+
+**D4.** Karena $J^2=-I$ dan $S^T=S$,
+
+```math
+A^T J+JA=(JS)^TJ+J(JS)=-SJ^2+J^2S=S-S=0.
+```
+
+**D5.** Diferensiasi $X^T J X$:
+
+```math
+\frac{d}{dt}(X^TJX)=X^T(A^TJ+JA)X=0.
+```
+
+Pada $t=0$, $X=I$, sehingga $X^TJX=J$. Determinan kedua ruas menunjukkan $(\det X)^2=1$. Karena determinan kontinu dan bernilai satu pada nol, ia tetap satu untuk semua waktu.
+
+**D6.** Hamilton memberi $q'=p,p'=q$. Matriks $A=\begin{pmatrix}0&1\\1&0\end{pmatrix}$ memiliki eigenvalue $1,-1$. Mode eigenvalue positif tumbuh. Aliran tetap simplektik, tetapi kesetimbangan origin tidak stabil. Struktur simplektik mengikat volume dan spektrum, bukan melarang ekspansi suatu arah.
+
+#### 8. Pembahasan tantangan
+
+**T1.** Tulis baris-baris $X$ sebagai $r_1,\ldots,r_n$. Persamaan $X'=AX$ memberi $r_i'=\sum_j a_{ij}r_j$. Turunan determinan adalah jumlah determinan dengan satu baris diganti turunannya. Di setiap suku, jika $j\ne i$, muncul dua baris yang sama, sehingga determinan nol. Hanya $j=i$ bertahan.
+
+```math
+(\det X)'=\sum_i a_{ii}\det X=(\operatorname{tr}A)\det X.
+```
+
+Ini persamaan linear skalar yang diselesaikan dengan faktor integrasi:
+
+```math
+\det X(t)=\det X(t_0)\exp\left(\int_{t_0}^t\operatorname{tr}A(s)\,ds\right).
+```
+
+Tidak ada asumsi invertibilitas dalam langkah multilinearitas.
+
+**T2.** Dengan $X(0)=I$, variasi parameter memberi $x(T)=Mx(0)+b$, dengan $b=M\int_0^T X(s)^{-1}f(s)\,ds$. Periodisitas berarti $(I-M)x(0)=b$. Oleh identitas ortogonal image dan kernel, persamaan ini konsisten tepat ketika $v^Tb=0$ untuk semua $v$ yang memenuhi $(I-M)^Tv=0$, yaitu $M^Tv=v$.
+
+Solusi adjoint dengan $z(0)=v$ ialah $z(s)=X(s)^{-T}v$. Ia periodik jika $M^{-T}v=v$, ekuivalen $M^Tv=v$. Untuk vektor tersebut,
+
+```math
+v^Tb=v^TM\int_0^T X(s)^{-1}f(s)\,ds
+=\int_0^T z(s)^Tf(s)\,ds.
+```
+
+Maka kondisi integral adalah tepat, baik pada kasus reguler maupun singular. Jika singular dan tidak konsisten, tidak ada solusi periodik; bila konsisten, kernel memberi derajat kebebasan.
+
+**T3.** Keunikan sistem dengan koefisien periodik memberi $X(t+T)=X(t)M$. Karena $M=e^{TB}$, ia komutatif dengan $e^{-tB}$. Maka
+
+```math
+P(t+T)=X(t)M e^{-(t+T)B}
+=X(t)e^{-tB}=P(t).
+```
+
+Matriks kompleks invertibel memiliki logaritma kompleks melalui bentuk Jordan dan pilihan log bagi eigenvalue bukan nol. Logaritma real memerlukan kondisi tambahan pada blok yang berhubungan dengan eigenvalue real negatif, sehingga tidak dapat diasumsikan begitu saja. Bentuk kompleks di atas sah sesuai asumsi adanya $B$.
+
+**T4.** Dari $P^TJP=J$,
+
+```math
+P^{-1}=J^{-1}P^TJ.
+```
+
+Jadi $P^{-1}$ serupa dengan $P^T$, dan transpose mempunyai polinomial karakteristik sama dengan $P$. Eigenvalue $P^{-1}$ diperoleh dari eigenvalue bukan nol $P$ dengan membaliknya, beserta multiplicity. Karena $P$ real, polinomial karakteristik berkoefisien real, sehingga akar nonreal hadir bersama konjugatnya. Maka spektrum invariant terhadap pembalikan dan konjugasi.
+
+Jika ada eigenvalue $|\lambda|\gt 1$, mode terkait tumbuh dalam iterasi $P^n$. Mode resiprok ber-modulus kurang dari satu menyusut. Untuk matriks monodromy sistem Hamilton periodik, ini menghasilkan ketidakstabilan dari mode tumbuh walaupun struktur simplektik dipertahankan.
+
+#### 9. Gerbang penguasaan dan sumber
+
+Lulus bila pembaca dapat membuktikan variasi parameter, Liouville tanpa sirkularitas, pairing adjoint, konsistensi periodik/Fredholm, hubungan multiplier dan blok Jordan, serta invariansi simplektik dan batas konservasi energi. Jangan menyamakan keberadaan solusi periodik dengan stabilitas atau seluruh solusi periodik.
+
+Rujukan akademik: Philip Korman, *Lectures on Linear Algebra and its Applications*, manuskrip resmi penulis, §6.5 hlm.228–243. Bukti Picard dan faktorisasi Floquet kompleks dinyatakan sebagai pengayaan yang membuat hipotesis eksplisit. Seluruh soal dan pembahasan disusun orisinal.
+
+### CII 24.1 A — Sintesis Calculus II: memilih metode dan membuktikan keberlakuan
+
+Setelah melalui seluruh domain matematika, kita dapat membaca sebuah masalah dari lebih dari satu sudut. Satu integral dapat diselesaikan dengan substitusi atau simetri. Satu fungsi dapat dipelajari lewat turunan, deret pangkat, atau persamaan diferensial. Persoalannya bukan memilih metode yang paling terlihat canggih, melainkan metode yang sah dan menjawab pertanyaan dengan jelas.
+
+#### CII24.01 — Pemilihan teknik integral dan aplikasi
+
+##### 1. Urutan keputusan sebelum menghitung
+
+Mulailah dengan tiga pertanyaan.
+
+- Apakah integran kontinu pada interval tertutup, atau ada ujung tak hingga/singularitas?
+- Apakah pertanyaan meminta antiturunan, integral bertanda, luas geometris, volume, atau batas galat?
+- Apakah ada struktur substitusi, produk, fungsi rasional, simetri, atau deret yang benar-benar dapat digunakan?
+
+Integral tak wajar memerlukan limit terpisah di setiap singularitas. Luas membutuhkan nilai absolut bila integran berganti tanda. Untuk perubahan variabel, syarat transformasi dan interval harus ditetapkan sebelum menghitung.
+
+##### 2. Contoh pertama: tiga cara yang tampak berbeda
+
+Hitung
+
+```math
+I=\int_{-1}^1 \frac{x^2}{1+x^2}\,dx.
+```
+
+Integran kontinu, genap, dan rasional. Karena derajat pembilang sama dengan penyebut, pembagian polinomial adalah pilihan yang langsung:
+
+```math
+\frac{x^2}{1+x^2}=1-\frac1{1+x^2}.
+```
+
+Maka $I=2-\pi/2$. Alternatif dengan simetri: kalikan integral pada $[0,1]$ dengan dua, yang memberi jawaban sama.
+
+Substitusi $x=\tan\theta$ juga sah, dengan $\theta\in[-\pi/4,\pi/4]$. Integrannya berubah menjadi $\tan^2\theta$, sehingga integral menjadi $\int(\sec^2\theta-1)d\theta$. Hasil yang sama tidak berarti semua strategi sama efisien. Pembagian polinomial lebih sederhana di sini.
+
+Jika pembaca mencoba deret geometri $1/(1+x^2)=\sum(-1)^n x^{2n}$, ada masalah di $x=\pm1$: suku tidak menuju nol. Integrasi termwise pada $[-r,r]$ untuk $r\lt 1$ sah oleh konvergensi seragam. Untuk mencapai ujung, diperlukan argumentasi tambahan, misalnya identitas sisa geometri yang diintegralkan. Jangan hanya mengutip konvergensi di interior sebagai jaminan pada interval tertutup yang lebih besar.
+
+##### 3. Contoh kedua: integral tak wajar dan simetri semu
+
+Pertimbangkan
+
+```math
+\int_{-1}^1\frac{dx}{x}.
+```
+
+Integran ganjil, tetapi tidak kontinu atau terdefinisi di nol. Bagian negatif $\int_{-1}^{-\varepsilon}dx/x=\log\varepsilon\to-\infty$, sedangkan bagian positif $\int_{\delta}^1dx/x=-\log\delta\to+\infty$. Integral tak wajar biasa tidak ada.
+
+Jika kedua cutoff dipilih sama, $\varepsilon=\delta$, jumlah terbatasnya nol. Ini disebut nilai utama Cauchy dalam konteks cutoff simetris, bukan integral tak wajar biasa. Di sini epistemologi berarti mengidentifikasi **definisi yang berbeda** sebelum memperlakukan nilai nol sebagai hasil.
+
+##### 4. Contoh ketiga: volume dan perubahan koordinat
+
+Daerah bidang $0\le x\le1$, $0\le y\le x$ diputar terhadap sumbu vertikal. Jalur shell memakai radius $x$ dan tinggi $x$:
+
+```math
+V=2\pi\int_0^1x^2\,dx=\frac{2\pi}{3}.
+```
+
+Jalur washer: pada tinggi $0\le y\le1$, bagian radial dari $y$ hingga 1. Maka
+
+```math
+V=\pi\int_0^1(1-y^2)\,dy=\frac{2\pi}{3}.
+```
+
+Jalur integral tiga variabel dalam koordinat silindris:
+
+```math
+V=\int_0^{2\pi}\int_0^1\int_0^r r\,dz\,dr\,d\theta
+=\frac{2\pi}{3}.
+```
+
+Tiga deskripsi mewakili himpunan ruang yang sama. Kesetaraan hasil didasarkan pada perubahan urutan dan koordinat yang memenuhi hipotesis, bukan kebetulan numerik. Jacobian radial $r$ sangat penting; menghilangkannya mengubah ukuran volume.
+
+##### 5. Contoh keempat: aproksimasi dengan batas galat
+
+Untuk menduga $\log(1+x)$ pada $0\le x\le1/2$, gunakan polinomial
+
+```math
+P_3(x)=x-\frac{x^2}{2}+\frac{x^3}{3}.
+```
+
+Dari identitas geometri berhingga, integrasi memberi
+
+```math
+\log(1+x)-P_3(x)=-\int_0^x \frac{t^3}{1+t}\,dt.
+```
+
+Maka galat antara $-x^4/4$ dan nol. Untuk $x=1/2$, batas absolut paling besar $1/64$. Ini hasil matematis yang terjamin, bukan perbandingan dengan angka kalkulator.
+
+Bila menggunakan aturan trapezoid untuk integral $1/(1+x)$ pada $[0,1/2]$, galat standar bergantung pada batas turunan kedua dan jumlah subinterval. Kedua metode memiliki hipotesis berbeda. Pilih sesuai struktur yang tersedia: sisa Taylor dapat sangat sederhana bila integran memiliki identitas geometri; aturan quadrature dapat berlaku lebih umum jika hanya tersedia bound turunan.
+
+#### CII24.02 — Sintesis deret, fungsi analitik, kalkulus multivariabel dan sistem
+
+##### 1. Dari deret formal ke fungsi
+
+Deret formal mengatur koefisien menurut pangkat tanpa memerlukan nilai variabel tertentu. Deret konvergen memberikan fungsi pada himpunan yang memiliki radius konvergensi. Ia analitik di interior; pada titik batas, konvergensi dan diferensiasi harus diperiksa terpisah.
+
+Contoh:
+
+```math
+G(z)=\sum_{n=0}^\infty z^n=\frac1{1-z},\qquad |z|\lt 1.
+```
+
+Secara formal, perkalian $(1-z)G=1$ sah karena tiap koefisien ditentukan oleh sejumlah suku berhingga. Sebagai identitas fungsi, deret kiri tidak terdefinisi melalui jumlah biasa untuk $|z|\ge1$, walaupun fungsi rasional kanan terdefinisi di banyak titik tersebut.
+
+Diferensiasi pada interior memberi
+
+```math
+G'(z)=\sum_{n=1}^\infty nz^{n-1}=\frac1{(1-z)^2}.
+```
+
+Kita menggunakan konvergensi seragam lokal deret turunan, bukan dugaan bahwa setiap limit dapat diturunkan.
+
+##### 2. Fungsi halus belum tentu analitik
+
+Definisikan $f(x)=e^{-1/x^2}$ jika $x\ne0$ dan $f(0)=0$. Pembahasan CII11 membuktikan bahwa setiap turunan di origin nol walau fungsi positif di luar origin. Deret Taylor di origin identik nol.
+
+Hal ini menunjukkan bahwa "semua turunan ada" tidak menjamin fungsi sama dengan deret Taylor. Pada analisis kompleks, fungsi yang diberikan oleh deret pangkat pada disk pasti analitik. Teorema yang lebih luas tentang semua fungsi holomorfik memerlukan pengembangan teori kompleks lebih lanjut yang bukan bagian pembuktian domain ini. Kita tidak menerapkan teorema yang belum dibuktikan secara sembunyi-sembunyi.
+
+##### 3. Deret menyelesaikan sistem diferensial
+
+Ambil matriks
+
+```math
+A=\begin{pmatrix}0&-1\\1&0\end{pmatrix}.
+```
+
+Karena $A^2=-I$, deret eksponensial dapat dipisah menurut pangkat genap dan ganjil:
+
+```math
+e^{tA}=I\cos t+A\sin t.
+```
+
+Solusi $x'=Ax$ dengan data $x(0)=x_0$ adalah $e^{tA}x_0$; verifikasi dengan turunan dan data awal. Matriks $A$ skew-symmetric, maka $e^{tA}$ ortogonal dan norma solusi konstan. Ini hubungan antara deret pangkat, Linear Algebra, dan persamaan diferensial.
+
+Bila tambahkan forcing konstan $b$, solusi tidak diperoleh dengan mengganti $x_0$ secara sewenang-wenang. Variasi parameter memberi
+
+```math
+x(t)=e^{tA}x_0+\int_0^t e^{(t-s)A}b\,ds.
+```
+
+Jika $b=(1,0)^T$ dan $x_0=0$, integral langsung menghasilkan $x(t)=(\sin t,1-\cos t)^T$. Norma tidak lagi harus konstan. Identitas pairing/energi bergantung struktur persamaan, bukan sekadar terdapat matriks rotasi dalam bagian homogen.
+
+##### 4. Dari Hessian ke optimasi dengan kendala
+
+Pertimbangkan bentuk kuadrat
+
+```math
+f(x,y)=x^2+2xy+3y^2.
+```
+
+Hessian adalah $H=2\begin{pmatrix}1&1\\1&3\end{pmatrix}$, positif definit. Tanpa kendala, minimum global nol hanya di origin.
+
+Tambahkan kendala lingkaran $x^2+y^2=1$. Kini origin tidak layak. Minimum dan maksimum di lingkaran adalah nilai eigen terkecil dan terbesar dari matriks bentuk kuadrat $B=H/2$. Polinomial karakteristik $B$ ialah $\lambda^2-4\lambda+2$; solusi $2\pm\sqrt2$. Karena $B$ simetris, eigenvector unit yang bersesuaian tercapai di lingkaran.
+
+Bukti bisa memakai Lagrange: $\nabla f=2Bx$ dan $\nabla g=2x$ berbeda arah hanya jika $Bx=\lambda x$. Karena lingkaran kompak, ekstrem ada, dan gradien kendala bukan nol. Perspektif lain ialah Rayleigh quotient dari Linear Algebra. Keduanya memakai hipotesis yang sama secara berbeda.
+
+##### 5. Gaussian, Gamma dan transformasi bidang
+
+Integral Gaussian tidak mempunyai antiturunan elementer sederhana, tetapi integral pada seluruh garis dapat dihitung dengan menguadratkan integral berhingga dan membandingkan disk dengan persegi:
+
+```math
+\int_{-\infty}^{\infty}e^{-ax^2}\,dx=\sqrt{\frac{\pi}{a}},\quad a\gt 0.
+```
+
+Setelah transformasi $u=\sqrt a\,x$, persoalan menjadi kasus $a=1$. Pada bidang, jika $B$ simetris positif definit, ortogonalisasi menghasilkan nilai eigen positif $\lambda_1,\lambda_2$. Transformasi linear bergabung dengan hasil Gaussian untuk memberi
+
+```math
+\iint_{\mathbb R^2}e^{-x^TBx}\,dx=\frac{\pi}{\sqrt{\det B}}.
+```
+
+Kita menggunakan integran positif dan exhaustion yang tepat, bukan pertukaran integral tak wajar secara sembarang. Jika $B$ punya eigenvalue nol, integral tak terbatas sepanjang arah tersebut. Jika eigenvalue negatif, integran tumbuh sepanjang arah itu. Positif definit adalah syarat yang bermakna, bukan formalitas.
+
+#### Latihan integratif
+
+**1.** Hitung $\int_{-2}^2 x^4/(1+x^2)\,dx$ dengan pembagian polinomial dan simetri.
+
+**2.** Hitung $\int_0^1 x^3e^{x^4}\,dx$; jelaskan mengapa integrasi parsial bukan pilihan paling sederhana.
+
+**3.** Tentukan konvergensi $\int_{-1}^1 1/x^2\,dx$. Apakah cutoff simetris menolong?
+
+**4.** Daerah $0\le y\le x^2$ untuk $0\le x\le1$ diputar terhadap sumbu vertikal. Hitung volume dengan shell.
+
+**5.** Ulangi soal 4 memakai washer.
+
+**6.** Gunakan sisa geometri untuk membatasi galat aproksimasi $\arctan(1/2)\approx1/2-(1/2)^3/3$.
+
+**7.** Tentukan domain deret biasa $\sum_{n=0}^\infty (2z)^n$. Bandingkan domain fungsi rasional $1/(1-2z)$.
+
+**8.** Buktikan pertukaran turunan untuk deret soal 7 pada disk $|z|\le1/4$ melalui majoran.
+
+**9.** Jika $A^2=-4I$, nyatakan $e^{tA}$ dalam fungsi sinus dan kosinus.
+
+**10.** Untuk $A=\begin{pmatrix}0&-2\\2&0\end{pmatrix}$ dan $x(0)=(3,0)^T$, hitung solusi dan norma.
+
+**11.** Tentukan minimum dan maksimum $x^2+2y^2$ dengan kendala $x^2+y^2=1$.
+
+**12.** Hitung integral Gaussian bidang untuk $B=\operatorname{diag}(2,8)$.
+
+**13.** Jelaskan mengapa $\iint_{\mathbb R^2} e^{-x^2+y^2}\,dx\,dy$ tidak berhingga sebagai integral positif.
+
+**14.** Simpan definisi $f$ halus tetapi flat di origin dari bagian 2. Apa kesalahan klaim bahwa deret Taylor menentukan setiap fungsi halus?
+
+**15.** Jika $A(t)$ tidak konstan, apakah $e^{tA(t)}$ selalu fundamental? Beri contoh skalar.
+
+**16.** Nyatakan hipotesis yang mengizinkan pertukaran limit dan integral pada interval tertutup.
+
+#### Pembahasan latihan
+
+**1.** Pembagian memberi $x^2-1+1/(1+x^2)$. Integral pada $[-2,2]$ ialah $16/3-4+2\arctan2=4/3+2\arctan2$.
+
+**2.** Substitusi $u=x^4$ memberi $du=4x^3dx$, sehingga integral $(e-1)/4$. Integrasi parsial tidak memanfaatkan struktur rantai sesederhana ini.
+
+**3.** Divergen, sebab pada $[\varepsilon,1]$, integral $1/\varepsilon-1\to\infty$. Cutoff simetris menggandakan divergensi positif; tidak menghasilkan nilai berhingga.
+
+**4.** $V=2\pi\int_0^1x\cdot x^2dx=\pi/2$.
+
+**5.** Untuk $y\in[0,1]$, radius dalam $\sqrt y$ dan radius luar 1. Maka $V=\pi\int_0^1(1-y)dy=\pi/2$.
+
+**6.** Integrasi identitas $1/(1+t^2)=1-t^2+t^4/(1+t^2)$ memberi galat nonnegatif dan paling besar $\int_0^{1/2}t^4dt=1/160$.
+
+**7.** Deret konvergen untuk $|z|\lt 1/2$, sedangkan fungsi rasional terdefinisi di semua $\mathbb C$ kecuali $z=1/2$.
+
+**8.** Deret turunan memiliki suku $n2^nz^{n-1}$. Pada disk $|z|\le1/4$, modulus paling besar $4n(1/2)^n$. Deret mayoran konvergen, sehingga turunan termwise sah.
+
+**9.** Pisahkan genap dan ganjil: $e^{tA}=I\cos2t+(A/2)\sin2t$.
+
+**10.** $x(t)=(3\cos2t,3\sin2t)^T$; norma 3.
+
+**11.** Matriks diagonal mempunyai nilai eigen 1 dan 2. Minimum 1 di $(\pm1,0)$, maksimum 2 di $(0,\pm1)$.
+
+**12.** Determinan $16$, jadi hasil $\pi/4$.
+
+**13.** Pada strip $|x|\le1$, integran $\ge e^{-1} e^{y^2}\ge e^{-1}$. Integrasi atas strip tak terbatas memberi divergensi positif.
+
+**14.** Taylor hanya mencatat turunan di satu titik; tanpa analitik atau kontrol sisa, fungsi dapat berbeda dari deret Taylor walaupun semua koefisien ada.
+
+**15.** Tidak. Untuk $a(t)=t$, solusi ternormalisasi $x(0)=1$ ialah $e^{t^2/2}$, bukan $e^{t^2}$.
+
+**16.** Salah satu syarat cukup: fungsi-fungsi Riemann-integrable pada interval tertutup konvergen seragam menuju fungsi $f$. Integrabilitas limit dan ketaksamaan bound sup mengizinkan pertukaran.
+
+#### Rujukan dan penggunaan
+
+Seluruh bab mengintegrasikan materi yang telah dibaca dan ditulis di CII01–23, berdasarkan Zegarelli Ch1–17 hlm.11–352, Spivak Ch19–30 hlm.363–606 dan Ch16–17 hlm.324–338, Thompson–Gardner XX–XXIII hlm.227–275, Korman §§6.1–7.6 hlm.192–296, dan Courant–Robbins VIII Supplement hlm.462–486. Contoh dan soal dibuat orisinal. Sumber memberi dasar konsep; metode tidak dipaksakan bila alternatif yang lebih sederhana tersedia.
+
+### CII 24.1 B — Rekreasi matematika: lintasan, paradoks limit, dan fraktal
+
+Dalam soal rekreasi, intuisi sering menghasilkan tebakan yang cepat. Nilai pendidikan terbesar muncul ketika kita mengubah tebakan itu menjadi model matematis yang jelas, lalu membuktikan hasilnya atau menunjukkan mengapa model tersebut tidak mempunyai solusi unik.
+
+#### CII24.03 — Lintasan gerak, waktu, dan batas model
+
+##### 1. Dari gerak linear ke masalah dua dimensi
+
+Bayangkan dua titik mewakili dua pelari dalam permainan matematika. Pelari pertama bergerak pada garis lurus dengan kelajuan $u$, sedangkan pelari kedua selalu bergerak menuju posisi pelari pertama dengan kelajuan $v$. Kita ingin mengetahui jarak antarkeduanya sebagai fungsi waktu, bukan mencari teknik fisik tertentu di luar model ideal.
+
+Pada satu garis, jika mereka berangkat searah dengan jarak awal $d\gt 0$ dan $v\gt u$, laju penutupan jarak adalah $v-u$. Jadi waktu pertemuan adalah
+
+```math
+T=\frac{d}{v-u}.
+```
+
+Cara lain ialah membagi perjalanan menjadi tahap-tahap: jarak yang masih tersisa menyusut secara geometri dengan rasio $u/v$. Ketika rasio kurang dari satu, deret waktu tahap memiliki jumlah berhingga. Ini menjelaskan mengapa paradoks Achilles dan kura-kura tidak meniadakan pertemuan. Ada tak berhingga banyak tahap yang dipilih dalam deskripsi matematis, tetapi waktu total tahap dapat berhingga.
+
+Istilah **paradoks** berasal dari Yunani *paradoxos*, yaitu bertentangan dengan dugaan umum. Paradoks di sini adalah pertanyaan tentang penalaran, bukan pertentangan dalam bilangan real. Kita sudah mempunyai definisi konvergensi deret yang menangani kasus tersebut.
+
+##### 2. Lintasan lengkung sebagai model ideal
+
+Misalkan pelari P bergerak ke arah sumbu horizontal positif dan posisi awal pelari Q adalah tepat di bawahnya. Dalam model titik ideal, tulis posisi P sebagai $(ut,d)$ dan Q sebagai $q(t)$, dengan $q(0)=(0,0)$. Untuk membedakan contoh ini dari gerak satu dimensi, gunakan vektor pemisah
+
+```math
+r(t)=(ut,d)-q(t).
+```
+
+Laju perubahan vektor pemisah adalah
+
+```math
+r'(t)=(u,0)-v\frac{r(t)}{\|r(t)\|}.
+```
+
+Persamaan ini hanya berlaku selama kedua posisi berbeda. Komponen kedua adalah negatif jika kedua titik masih terpisah secara vertikal. Asumsi kelajuan konstan dan perubahan arah seketika adalah bagian dari idealisasi; model tidak menyertakan keterbatasan akselerasi.
+
+Untuk fokus pada sifat matematis, gunakan koordinat polar vektor pemisah $r=\rho(\cos\theta,\sin\theta)$, dengan $\rho\gt 0$ dan $\theta(0)=\pi/2$. Dot product terhadap arah radial dan tangent memberi
+
+```math
+\rho'=u\cos\theta-v,\qquad
+\rho\theta'=-u\sin\theta.
+```
+
+Jika $u\gt 0$, selama $0\lt \theta\le\pi/2$ kedua persamaan menunjukkan bahwa sudut berkurang dan radius menyusut bila $v\gt u$. Hilangkan waktu:
+
+```math
+\frac{d\log\rho}{d\theta}
+=\frac{v/u-\cos\theta}{\sin\theta}.
+```
+
+Tuliskan $k=v/u$. Integrasi menggunakan $\int\csc\theta\,d\theta=\log\tan(\theta/2)$ dan $\int \cot\theta\,d\theta=\log\sin\theta$ memberi
+
+```math
+\rho=d\frac{\tan^k(\theta/2)}{\sin\theta}.
+```
+
+Pada awal $\theta=\pi/2$, formula memang memberi $\rho=d$. Ketika $\theta\downarrow0$, modulusnya berperilaku seperti konstanta kali $\theta^{k-1}$. Maka radius menuju nol untuk $k\gt 1$; kasus $k=1$ tidak memberi pertemuan berhingga, dan untuk $k\lt 1$ radius akhirnya membesar.
+
+Untuk menghitung waktu, substitusi $s=\tan(\theta/2)$, dengan $\sin\theta=2s/(1+s^2)$ dan $d\theta=2ds/(1+s^2)$. Dari persamaan sudut,
+
+```math
+dt=-\frac{\rho}{u\sin\theta}\,d\theta
+=-\frac{d}{2u}s^{k-2}(1+s^2)\,ds.
+```
+
+Bila $k\gt 1$, integral dari $s=1$ menuju nol konvergen:
+
+```math
+T=\frac{d}{2u}\left(\frac1{k-1}+\frac1{k+1}\right)
+=\frac{dk}{u(k^2-1)}.
+```
+
+Panjang lintasan masing-masing pelari ialah kelajuan dikalikan waktu, yaitu $uT$ dan $vT$. Hasil ini merupakan konsekuensi matematis dari model geometris, bukan jaminan bagi gerak benda nyata dengan batasan fisik berbeda.
+
+##### 3. Spiral poligon beraturan
+
+Di setiap sudut poligon beraturan bersisi $n\ge3$, letakkan sebuah titik. Setiap titik secara bersamaan bergerak dengan kelajuan sama $v\gt 0$ menuju tetangga searah jarum jam dalam permainan geometris ideal. Invariansi rotasi membuat semua titik tetap membentuk poligon beraturan yang menyusut dan berputar.
+
+Jika radius poligon adalah $R$, arah sisi dari sebuah sudut ke tetangga membuat komponen radial ke dalam bernilai $v\sin(\pi/n)$. Komponen tangensial bernilai $v\cos(\pi/n)$, dengan tanda bergantung arah rotasi. Maka
+
+```math
+R'(t)=-v\sin(\pi/n),\qquad
+R(t)\phi'(t)=v\cos(\pi/n).
+```
+
+Radius berkurang secara linear, sehingga waktu mencapai pusat ialah $R_0/(v\sin(\pi/n))$. Jika sisi awal $a=2R_0\sin(\pi/n)$, panjang setiap lintasan menjadi
+
+```math
+L=\frac{a}{2\sin^2(\pi/n)}.
+```
+
+Untuk persegi hasilnya $a$; untuk segitiga sama sisi $2a/3$; untuk segi enam $2a$.
+
+Bagi sudut, hilangkan waktu dan integrasikan:
+
+```math
+\phi-\phi_0=-\cot(\pi/n)\log(R/R_0).
+```
+
+Inilah bentuk **spiral logaritmik**, yaitu kurva dengan hubungan linear antara sudut dan logaritma radius. Sudut dapat berputar tanpa batas hingga pusat, tetapi panjang lintasan tetap berhingga. Kita tidak menetapkan aturan arah di titik pertemuan, karena vektor menuju tetangga tidak lagi terdefinisi di sana.
+
+##### 4. Waktu minimum dan syarat domain
+
+Sebuah titik di air berjarak tegak lurus $h\gt 0$ dari garis pantai. Tujuan berada sejauh $D\gt 0$ sepanjang pantai. Kelajuan berenang $u\gt 0$, dan kelajuan berjalan $v\gt 0$. Posisi tiba di pantai diukur dengan $x\in[0,D]$ dari proyeksi tegak lurus titik awal.
+
+Waktu total:
+
+```math
+T(x)=\frac{\sqrt{x^2+h^2}}u+\frac{D-x}{v}.
+```
+
+Turunannya:
+
+```math
+T'(x)=\frac{x}{u\sqrt{x^2+h^2}}-\frac1v,\qquad
+T''(x)=\frac{h^2}{u(x^2+h^2)^{3/2}}\gt 0.
+```
+
+Karena turunan kedua positif, fungsi konveks ketat. Jika $v\gt u$, titik stasioner yang mungkin adalah
+
+```math
+x_*=\frac{uh}{\sqrt{v^2-u^2}}.
+```
+
+Jika $x_*\le D$, itulah minimum. Jika $x_*\gt D$, minimum terjadi pada ujung $x=D$. Untuk $v\le u$, $T'(x)\lt 0$ pada seluruh interval, sehingga minimum juga terjadi pada $D$. Hanya menyelesaikan $T'=0$ tanpa membatasi domain dapat memberi jawaban yang tidak layak.
+
+Masalah orang yang bergerak melintasi daerah dengan kelajuan berbeda memiliki struktur sama: panjang segmen dibagi kelajuan, baru minimalkan jumlah waktunya. Tidak perlu menganggap semua lintasan lurus global paling cepat saat kelajuan pada bagian-bagian medan berbeda.
+
+##### 5. Gerak bolak-balik dan pembalikan waktu
+
+Dua penanda pada garis sepanjang jarak $D$ bergerak saling mendekat dengan kelajuan $a,b\gt 0$. Sebuah titik lain bergerak bolak-balik di antara penanda dengan kelajuan $c\gt \max(a,b)$ dan membalik arah seketika. Jika titik terus bergerak sampai keduanya bertemu, waktu yang tersedia $D/(a+b)$. Maka panjang total lintasan adalah
+
+```math
+L=\frac{cD}{a+b}.
+```
+
+Kita tidak perlu menjumlahkan setiap zigzag satu per satu. Namun syarat kelajuan dan posisi awal penting. Jika titik tidak cukup cepat untuk mencapai salah satu penanda sebelum tertabrak penanda lain atau sebelum penanda bertemu, uraian bolak-balik tersebut tidak berlaku.
+
+Masalah kebalikan dapat dimulai saat kedua penanda berimpit dan menjauh pada kelajuan berbeda. Bila titik ideal selalu membalik arah saat mencapai salah satu penanda, pada waktu nol selang yang tersedia memiliki panjang nol. Aturan "perjalanan berikutnya menuju penanda lain" tidak menentukan peristiwa pertama secara biasa.
+
+Salah satu metode penalaran ialah memilih keadaan akhir yang sah, lalu membalik waktu. Sekumpulan sejarah yang berbeda dapat mendekati posisi awal yang sama; posisi awal tersebut tidak cukup menentukan fase zigzag. Ini tidak membuktikan bahwa sistem fisik nyata memiliki ketidakpastian serupa. Model ideal mengandung perubahan arah seketika dan akumulasi peristiwa di waktu awal.
+
+Analogi lain adalah **loxodrome** (dari Yunani yang berarti lintasan miring), yakni kurva di bola yang memotong meridian dengan sudut konstan. Jika sudut terhadap arah utara ialah $\alpha\in(0,\pi/2)$ dan bola berjari-jari $R$, untuk kelajuan $v$ berlaku
+
+```math
+R\dot\phi=v\cos\alpha,\qquad
+R\cos\phi\,\dot\lambda=v\sin\alpha.
+```
+
+Di sini $\phi$ adalah lintang geografis dan $\lambda$ bujur. Lintang mencapai kutub dalam waktu berhingga; tetapi
+
+```math
+\frac{d\lambda}{d\phi}=\frac{\tan\alpha}{\cos\phi}
+```
+
+terintegrasi menuju bujur tak terbatas ketika $\phi$ mendekati $\pi/2$. Kutub bukan chart bujur reguler. Membalik lintasan dari kutub saja tidak menentukan bujur saat kembali ke ekuator; fase angular hilang dari keadaan limit.
+
+##### Latihan bertahap 1
+
+**1.** Dua titik searah pada garis terpisah 12 satuan, dengan kelajuan 2 dan 5. Hitung waktu pertemuan.
+
+**2.** Bagi tahap gerak pada soal 1 menjadi deret geometri dengan rasio $2/5$. Hitung waktu total dari deret.
+
+**3.** Pada model dua dimensi di atas, ambil $d=6,u=1,v=3$. Hitung waktu dan kedua panjang lintasan.
+
+**4.** Jelaskan mengapa integral waktu di bagian 2 divergen ketika $k=1$.
+
+**5.** Pusat poligon segi delapan berjarak $R_0=4$ dari sudut. Nyatakan panjang lintasan setiap titik dengan sudut simbolik.
+
+**6.** Untuk segitiga sama sisi panjang sisi 9, hitung panjang lintasan masing-masing titik.
+
+**7.** Pada pantai, ambil $h=3,D=10,u=1,v=2$. Tentukan $x_*$ dan periksa batas.
+
+**8.** Ulangi soal 7 dengan $D=1$. Mengapa hasil perlu berubah?
+
+**9.** Dua penanda berjarak 30, bergerak saling mendekat dengan kelajuan 2 dan 3. Titik bergerak bolak-balik dengan kelajuan 7. Hitung panjang total lintasan.
+
+**10.** Untuk loxodrome dari ekuator, $R=2,v=1,\alpha=\pi/3$. Hitung waktu menuju kutub.
+
+**11.** Berikan satu alasan keadaan kutub tidak memiliki bujur yang terdefinisi unik.
+
+**12.** Jelaskan perbedaan jumlah tak berhingga peristiwa dalam interval berhingga dan panjang lintasan tak berhingga.
+
+##### Pembahasan latihan 1
+
+**1.** $T=12/(5-2)=4$.
+
+**2.** Tahap pertama sepanjang waktu $12/5$, lalu sisa jarak diperkecil dengan rasio $2/5$. Jumlah $T=(12/5)/(1-2/5)=4$.
+
+**3.** $k=3$, sehingga $T=18/8=9/4$. Panjangnya $9/4$ dan $27/4$.
+
+**4.** Integran mempunyai suku $s^{-1}$ pada $k=1$, dan integral dari nol ke satu divergen.
+
+**5.** $L=R_0/\sin(\pi/8)=4/\sin(\pi/8)$.
+
+**6.** $L=2a/3=6$.
+
+**7.** $x_*=3/\sqrt3=\sqrt3$, yang termasuk $[0,10]$, sehingga itulah minimumnya.
+
+**8.** Titik stasioner berada di luar interval; minimum pada $x=1$.
+
+**9.** Waktu adalah $30/(2+3)=6$; panjang total $7\cdot6=42$.
+
+**10.** Laju lintang $\dot\phi=v\cos\alpha/R=1/4$. Waktu mencapai $\pi/2$ ialah $2\pi$.
+
+**11.** Seluruh nilai bujur menggambarkan posisi kutub yang sama. Koordinat bujur kehilangan keunikan di sana.
+
+**12.** Banyaknya tahap bukan ukuran panjang. Jika panjang tahap membentuk deret konvergen, jumlahnya berhingga walau tahap tak berhingga; jika tidak, panjang dapat divergen.
+
+#### CII24.04 — Paradoks deret, konvergensi kurva dan fraktal
+
+##### 1. Mengapa manipulasi deret divergen menyesatkan
+
+Ambil deret $1+2+4+8+\cdots$. Andaikan jumlahnya bilangan real $S$, maka mengalikan dengan dua dan menggeser indeks seolah memberi $2S=S-1$, sehingga $S=-1$. Namun premisnya salah.
+
+Jumlah parsial sebenarnya adalah $S_N=2^{N+1}-1$, yang menuju positif tak hingga. Karena tidak ada limit berhingga, simbol $S$ bukan bilangan real yang boleh dimanipulasi tersebut.
+
+Contoh lain memisahkan deret harmonik menjadi suku berindeks ganjil dan genap. Jumlah keduanya divergen. Jika kedua simbol tak hingga diperlakukan sebagai angka yang bisa dikurangkan, kita dapat menyimpulkan kontradiksi.
+
+Sebaliknya, selisih berpasangan
+
+```math
+\sum_{k=1}^\infty\left(\frac1{2k-1}-\frac1{2k}\right)=\log2
+```
+
+konvergen karena merupakan deret harmonik alternatif. Nilai itu bukan hasil pengurangan dua limit real yang masing-masing ada. Dua deret divergen tidak boleh disubstitusi menjadi bilangan hanya karena selisih parsial tertentu mempunyai limit.
+
+Deret $1-1+1-1+\cdots$ mempunyai jumlah parsial berganti antara satu dan nol. Mengelompokkannya menjadi pasangan dapat menghasilkan nol atau satu, tetapi deret asal tidak konvergen secara biasa. Nilai Cesàro $1/2$ adalah definisi penjumlahan melalui rata-rata, bukan limit jumlah parsial deret asal.
+
+##### 2. Tangga yang mendekati diagonal
+
+Ambil persegi satuan, dan buat lintasan horizontal-vertikal dari $(0,0)$ ke $(1,1)$ yang masing-masing langkahnya sepanjang $1/n$. Panjang setiap lintasan adalah $2$. Secara visual, ketika $n$ bertambah, tangga makin mendekati diagonal.
+
+Buat parameter pada setiap subinterval $[k/n,(k+1)/n]$: selama setengah subinterval bergerak horizontal, lalu selama sisanya bergerak vertikal. Kurva tangga $\gamma_n(t)$ berjarak paling banyak $\sqrt2/n$ dari $\gamma(t)=(t,t)$ secara seragam. Jadi $\gamma_n\to\gamma$ dalam norma supremum.
+
+Namun panjang limit ialah $\sqrt2$, bukan $2$. Pernyataan yang benar dari CII12 adalah semicontinuity bawah:
+
+```math
+L(\gamma)\le\liminf_{n\to\infty} L(\gamma_n).
+```
+
+Panjang tidak kontinu terhadap konvergensi seragam saja. Contoh setengah lingkaran kecil yang disusun sepanjang diameter memiliki gejala serupa: jika keliling-keliling setengah lingkaran ditambahkan, panjang tetap $\pi D/2$, sedang garis diameter panjangnya $D$. Perubahan bentuk yang kecil tidak memaksa turunan atau panjang ikut mendekati.
+
+##### 3. Keping salju Koch
+
+Istilah **fraktal** diperkenalkan dari Latin *fractus*, yang berarti pecah atau terfragmentasi. Ini berkaitan dengan pola detail pada berbagai skala, bukan syarat bahwa setiap kurva yang memiliki detail kecil harus memenuhi definisi tunggal tertentu.
+
+Mulai dari segitiga sama sisi panjang sisi $a$. Ganti setiap segmen dengan empat segmen panjang sepertiga segmen asal, dengan membangun tonjolan segitiga pada sepertiga tengah. Setelah tahap $n$, banyak segmen adalah $3\cdot4^n$ dan panjang tiap segmen $a/3^n$.
+
+```math
+P_n=3a(4/3)^n\to\infty.
+```
+
+Luas segitiga awal $A_0=\sqrt3 a^2/4$. Pada tahap $n\ge1$, jumlah segitiga baru adalah $3\cdot4^{n-1}$ dan luas masing-masing $A_0/9^n$. Maka
+
+```math
+\Delta A_n=\frac{A_0}{3}(4/9)^{n-1}.
+```
+
+Jumlah seluruh penambahan luas adalah $(A_0/3)/(1-4/9)=3A_0/5$. Dengan demikian luas daerah limit $A_\infty=8A_0/5$.
+
+Perimeter batas limit memang tak berhingga. Titik sudut dari poligon tahap $n$ tetap berada pada kurva limit dan terurut sepanjang parameter kurva, sehingga dapat dipakai sebagai partisi dalam definisi panjang. Jumlah panjang chord pada partisi itu $P_n$, yang tak terbatas.
+
+Pada skala dekat sebuah titik, belokan dengan sudut tetap muncul berulang. Ini menunjukkan mengapa konsep tangent dan diferensiasi klasik membutuhkan pemeriksaan jauh lebih halus daripada sekadar gambar yang terlihat mulus. Dari pembahasan panjang saja kita sudah dapat membuktikan sifat tak-terektifikasi, yakni panjang parametrik tak berhingga. Tidak perlu mengklaim seluruh teorema regularitas fraktal umum.
+
+##### 4. Batas analogi geometris dan contoh ruang tiga dimensi
+
+Sumber rekreasi menyebut sebuah dugaan bahwa penambahan tetrahedron kecil pada wajah tetrahedron besar menghasilkan analog keping salju dengan luas permukaan tak berhingga. Catatan historis pada sumber sendiri mengoreksi dugaan itu: untuk konstruksi khusus yang dilukiskan, bentuk limit ternyata permukaan kubus. Ini adalah laporan dan koreksi sumber, bukan bukti yang dibuat di sini bahwa setiap konstruksi tetrahedral serupa menghasilkan kubus.
+
+Pelajaran pentingnya ialah menghitung area setiap tahap belum menentukan area limit. Kita harus memahami bagian yang tetap menjadi permukaan luar, tumpang tindih, dan topologi himpunan limit.
+
+Untuk contoh yang dapat dibuktikan tanpa dugaan tumpang tindih, susun kubus-kubus berukuran sisi $a_n=n^{-1/2}$ sepanjang satu sumbu, masing-masing menempel melalui wajah horizontal yang ukurannya lebih kecil daripada wajah horizontal sebelumnya. Interior kedua kubus tidak tumpang tindih. Volumenya
+
+```math
+V=\sum_{n=1}^{\infty}a_n^3
+=\sum_{n=1}^{\infty}\frac1{n^{3/2}},
+```
+
+berhingga. Panjang susunan $\sum_n a_n=\sum_n n^{-1/2}$ divergen. Setiap sisi vertikal satu kubus tetap terbuka, sehingga paling sedikit ada area luar
+
+```math
+A\ge\sum_{n=1}^{\infty}a_n^2=\sum_{n=1}^{\infty}\frac1n=\infty.
+```
+
+Dengan analisis deret $p$, benda ini mempunyai volume berhingga tetapi area permukaan tak berhingga. Kita menyebut apa yang dihitung: sisi vertikal yang tidak tertutup, bukan sembarang penjumlahan enam wajah yang mungkin menumpuk.
+
+##### Latihan bertahap 2
+
+**13.** Hitung jumlah parsial $S_n=1+3+\cdots+3^n$ dan tentukan apakah nilai biasa deret ada.
+
+**14.** Jelaskan mengapa hasil $S=-1/2$ dari $3S=S-1$ tidak benar sebagai jumlah biasa pada soal 13.
+
+**15.** Hitung rata-rata Cesàro dari jumlah parsial $1-1+1-\cdots$.
+
+**16.** Untuk persegi sisi $a$, hitung panjang tangga dan diagonal. Apakah konvergensi seragam panjang kurva berlaku?
+
+**17.** Jelaskan mengapa menyebut sekumpulan setengah lingkaran kecil "sama dengan garis" di limit tidak membuktikan panjangnya sama.
+
+**18.** Untuk keping salju Koch sisi awal 2, hitung $P_3$.
+
+**19.** Hitung luas limit keping salju dari soal 18.
+
+**20.** Jika sisi kubus $a_n=n^{-2/5}$, tentukan konvergensi deret volume dan deret area sisi luar.
+
+**21.** Untuk $a_n=n^{-p}$ dengan $p\gt 0$, tentukan semua $p$ dengan volume total berhingga tetapi jumlah area satu sisi tiap kubus divergen.
+
+**22.** Mengapa contoh tetrahedron dari sumber tidak cukup membuktikan teorema tentang seluruh konstruksi fraktal ruang?
+
+**23.** Jika $\gamma_n\to\gamma$ seragam dan $L(\gamma_n)\le3$ untuk semua $n$, berapa batas atas $L(\gamma)$? Beri alasannya.
+
+**24.** Dapatkah deret harmonik alternatif dijumlahkan dengan mengurangi dua limit deret ganjil dan genap masing-masing? Jelaskan.
+
+##### Pembahasan latihan 2
+
+**13.** $S_n=(3^{n+1}-1)/2$. Divergen menuju tak hingga.
+
+**14.** Persamaan mengandaikan jumlah biasa berhingga yang tidak ada. Pergeseran tanda di sini tidak mengubah kenyataan bahwa jumlah parsial divergen.
+
+**15.** Rata-rata jumlah parsial yang bergantian $1,0$ menuju $1/2$.
+
+**16.** Tangga panjang $2a$; diagonal panjang $a\sqrt2$. Kurva dapat konvergen seragam tetapi panjang tidak ikut konvergen ke panjang diagonal.
+
+**17.** Konvergensi posisi tidak mengontrol panjang kecuali hipotesis tambahan mengenai turunannya atau variasi. Jumlah panjang chord dan panjang lintasan lengkung merupakan kuantitas berbeda.
+
+**18.** $P_3=6(4/3)^3=128/9$.
+
+**19.** Luas awal $A_0=\sqrt3$, luas limit $8\sqrt3/5$.
+
+**20.** Deret volume ber-eksponen $6/5\gt 1$, sehingga konvergen. Deret area ber-eksponen $4/5\lt 1$, sehingga divergen.
+
+**21.** Volume konvergen jika $3p\gt 1$, sedangkan area divergen jika $2p\le1$. Jadi $1/3\lt p\le1/2$.
+
+**22.** Koreksi sumber berlaku untuk konstruksi tertentu; bentuk lain dapat mempunyai aturan penempelan, pengulangan, dan limit geometris yang berbeda.
+
+**23.** $L(\gamma)\le3$ dari semicontinuity bawah panjang. Pada setiap partisi berhingga, jumlah chord limit adalah limit jumlah chord, yang paling besar tiga; supremumnya juga paling besar tiga.
+
+**24.** Tidak. Kedua limit divergen. Penjumlahan harmonik alternatif memakai urutan parsial tertentu yang memang konvergen.
+
+#### Evaluasi mandiri
+
+**E1.** Dalam gerak linear, kecepatan belakang sama dengan kecepatan depan dan jarak awal positif. Apakah pertemuan terjadi?
+
+**E2.** Dalam model lengkung, $d=4,u=2,v=4$. Gunakan formula waktu dan hitung panjang lintasan kedua titik.
+
+**E3.** Poligon segi enam sisi awal tiga memiliki titik-titik bergerak seragam seperti model. Hitung panjang lintasan masing-masing.
+
+**E4.** Pada masalah pantai, $u=2,v=1,h=2,D=4$. Tentukan posisi tiba optimal.
+
+**E5.** Penanda saling mendekat dari jarak 50 dengan kelajuan 2 dan 3. Jika titik bolak-balik berkelajuan 6, hitung panjang total.
+
+**E6.** Mengapa keadaan awal berimpit dalam model pembalikan waktu tidak memberi ketetapan fase?
+
+**E7.** Apakah $\sum_{n=0}^\infty(-2)^n$ konvergen sebagai deret biasa? Buktikan.
+
+**E8.** Untuk keping salju sisi 3, hitung luas limit.
+
+**E9.** Susun kubus dengan $a_n=n^{-1/3}$. Apakah volume total berhingga?
+
+**E10.** Jelaskan secara tepat apa yang dapat dibuktikan tentang panjang limit jika semua pendekatan memiliki panjang sepuluh dan konvergen seragam.
+
+#### Pembahasan evaluasi
+
+**E1.** Tidak, jarak tetap positif karena kelajuan relatif nol.
+
+**E2.** $k=2$, sehingga $T=dk/(u(k^2-1))=8/6=4/3$. Panjang tiap lintasan $8/3$ dan $16/3$.
+
+**E3.** $L=2a=6$.
+
+**E4.** Karena $v\le u$, fungsi waktu menurun pada interval. Minimum pada $x=D=4$.
+
+**E5.** Waktu $50/5=10$, panjang $60$.
+
+**E6.** Keadaan awal tidak menunjukkan penanda mana yang dituju atau fase rangkaian reversal yang terakumulasi. Aturan ideal tidak memiliki langkah waktu pertama biasa.
+
+**E7.** Suku $(-2)^n$ tidak menuju nol. Syarat perlu konvergensi gagal.
+
+**E8.** $A_0=9\sqrt3/4$ dan $A_\infty=8A_0/5=18\sqrt3/5$.
+
+**E9.** Volume $\sum 1/n$ divergen.
+
+**E10.** Yang dijamin adalah $L(\gamma)\le10$, bukan kesamaan. Contoh tangga menunjukkan bahwa panjang limit dapat lebih kecil.
+
+#### Referensi dan batas cakupan
+
+Rujukan: Silvanus P. Thompson dan Martin Gardner, *Calculus Made Easy*, Appendix hlm.296–308, dibaca lengkap. Bagian lintasan mengikuti keluarga soal gerak linear dan lengkung, poligon, lintasan waktu minimum, zigzag dan pembalikan waktu; semua nilai, derivasi, serta soal di sini disusun orisinal. Loxodrome terkait metrik permukaan yang telah diajarkan dari Korman, §7.4 hlm.276–284. Bagian limit memakai teori konvergensi dan panjang dari Spivak, Ch24 hlm.499–525. Catatan historis mengenai tetrahedron dikreditkan sesuai koreksi sumber, bukan diklaim sebagai hasil sendiri; tidak ada implementasi atau komputasi yang dimasukkan.
+
+### CII 24.1 C — Rekreasi matematika: ekstrem, penampang, dan kurva menggelinding
+
+Sebuah persoalan ekstrem yang sama dapat memiliki pembuktian melalui turunan, geometri, atau ketaksamaan. Kita akan membandingkan metode-metode tersebut. Kemudian kita gunakan integral dan prinsip penampang untuk menguji kesimpulan geometris, termasuk koreksi atas satu klaim konveksitas pada sumber.
+
+#### CII24.05 — Persoalan ekstrem dan metode geometris
+
+##### 1. Produk maksimum dan syarat positif
+
+Jika $x$ dan $y$ nonnegatif dengan $x+y=s\gt 0$, maka
+
+```math
+xy=x(s-x)=\frac{s^2}{4}-(x-s/2)^2.
+```
+
+Karena kuadrat nonnegatif, maksimum ialah $s^2/4$, tercapai tepat saat $x=y$. Dengan kalkulus, turunan $s-2x$ nol di titik yang sama dan turunan kedua $-2$ membuktikan maksimum lokal; perbandingan ujung interval membuktikan maksimum global. Bukti kuadrat lengkap lebih langsung.
+
+Untuk $n$ bilangan positif dengan jumlah tetap $s$, ketaksamaan AM–GM memberi
+
+```math
+x_1\cdots x_n\le\left(\frac{s}{n}\right)^n.
+```
+
+Kesamaan terjadi bila semuanya sama. Jika ada nilai nol, produk nol, sedangkan titik semua sama memberi produk positif. Bukti pertukaran pasangan: bila dua nilai berbeda $a,b\gt 0$, mengganti keduanya dengan $(a+b)/2$ mempertahankan jumlah dan memperbesar produk. Karena maksimum ada pada simplex tertutup dan produk maksimum positif, pada maksimum semua pasangan harus sama.
+
+Istilah **ekstrem** berasal dari Latin *extremus*, paling ujung, tetapi titik ekstrem fungsi tidak selalu terletak di ujung interval. Pada titik interior yang terdiferensialkan, turunan nol merupakan syarat perlu untuk ekstrem, bukan syarat cukup.
+
+Jika variabel harus bilangan bulat, kondisi semua sama bisa tidak tersedia. Untuk membagi $s=17$ benda identik ke dua kelompok ukuran bulat, produk maksimum diperoleh pada 8 dan 9. Untuk kuantitas kontinu, keduanya 8,5. Domain membedakan kedua hasil.
+
+##### 2. Persegi panjang dan segitiga
+
+Dengan keliling persegi panjang $P$, jumlah dua sisi berdekatan ialah $P/2$. AM–GM menunjukkan luas maksimum pada setiap sisi $P/4$.
+
+Untuk segitiga sisi $a,b,c$ dan semiperimeter $s=(a+b+c)/2$, rumus Heron memberi
+
+```math
+A^2=s(s-a)(s-b)(s-c).
+```
+
+Syarat segitiga tak degenerat memberi $s-a,s-b,s-c\gt 0$ dan jumlah ketiganya $s$. Maka
+
+```math
+A^2\le s\left(\frac{s}{3}\right)^3=\frac{s^4}{27}.
+```
+
+Kesamaan tepat bila ketiga sisi sama. Bila keliling tetap, segitiga sama sisi memaksimalkan luas.
+
+Jika semiperimeter dan panjang alas $c$ tetap, maka jumlah sisi lain $a+b=2s-c$ tetap. Rumus Heron sudah menunjukkan $A^2=s(s-c)(s-a)(s-b)$ maksimal ketika $a=b$. Secara geometris, titik puncak dengan jumlah jarak konstan terhadap ujung alas bergerak pada elips. Altitude tertinggi terletak pada pembagi tegak lurus alas.
+
+Jika justru kedua sisi yang mengapit sudut tetap panjang $a,b$ dan bukan keliling yang tetap, luas $A(\theta)=ab\sin\theta/2$ maksimum saat $\theta=\pi/2$. Ini menentang tebakan segitiga sama sisi: kendalanya berbeda.
+
+##### 3. Refleksi untuk pagar
+
+Misalkan pagar panjang $P$ membentuk tiga sisi persegi panjang dengan tembok lurus sebagai sisi keempat. Jika dua sisi tegak lurus tembok panjangnya $x$ dan sisi sejajar tembok $y$, maka $2x+y=P$. Luas maksimum dapat diperoleh dengan refleksi bidang terhadap tembok. Gabungan bidang dan bayangannya adalah persegi panjang ukuran $2x$ dan $y$, dengan keliling $2P$.
+
+Karena persegi memiliki luas maksimum untuk keliling tetap dalam kelas persegi panjang, $2x=y$, sehingga
+
+```math
+x=P/4,\quad y=P/2,\quad A=P^2/8.
+```
+
+Bila pagar terdiri dari $n$ segmen dan tidak ada kendala sudut lain, refleksi menghasilkan poligon dengan $2n$ sisi. Menggunakan teorema maksimum luas poligon untuk keliling tetap, maksimum dicapai bila gabungannya merupakan poligon beraturan, dengan tembok sebagai sumbu simetri yang melewati titik sudut yang berlawanan. Pernyataan ini menggunakan teorema tersebut sebagai hasil yang diketahui, bukan menyimpulkan dari turunan satu variabel.
+
+Untuk pagar lengkung dengan panjang $P$, refleksi memberi kurva tertutup panjang $2P$. **Teorema isoperimetrik** menyatakan $4\pi A\le L^2$ bagi kurva Jordan rektifiabel panjang $L$ yang membatasi luas $A$, dengan kesamaan pada lingkaran. Istilah isoperimetrik berasal dari unsur Yunani *isos* (sama), *peri* (sekitar), dan *metron* (ukuran).
+
+Gabungan dua bagian memiliki luas $2A$ dan keliling $2P$. Maka $2A\le P^2/\pi$; maksimum dicapai oleh setengah lingkaran berjari-jari $P/\pi$.
+
+Metode serupa dapat dipakai pada layar dua bagian sama panjang bertemu pada sudut ruangan 90°. Refleksi pada kedua dinding membentuk delapan sisi. Dengan teorema luas maksimum poligon beraturan, pilih seperempat oktagon reguler; sudut dalam di sambungan layar adalah $135^\circ$. Asumsi dinding lurus panjang cukup dan tanpa kendala lain penting.
+
+##### 4. Membagi luas segitiga dengan garis terpendek
+
+Sumber menampilkan pertanyaan kurva terpendek yang membagi segitiga sama sisi menjadi dua luas sama. Refleksi enam salinan segitiga mengisi segi enam beraturan. Pilih busur lingkaran berpusat di titik pertemuan enam segitiga, dengan sudut pusat $\pi/3$ pada masing-masing segitiga. Bila sisi segitiga $a$, luas tiap segitiga $\sqrt3 a^2/4$. Untuk membagi dua:
+
+```math
+\frac12 r^2\frac{\pi}{3}=\frac{\sqrt3 a^2}{8}
+\quad\Longrightarrow\quad
+r^2=\frac{3\sqrt3 a^2}{4\pi}.
+```
+
+Panjang busur
+
+```math
+\ell=\frac{\pi r}{3}=a\sqrt{\frac{\pi\sqrt3}{12}}.
+```
+
+Nilai ini lebih kecil daripada garis sejajar alas yang memotong segitiga serupa dengan luas setengah, yaitu $a/\sqrt2$.
+
+Pembuktian minimum untuk kandidat busur ini menggunakan teorema isoperimetrik sesudah refleksi yang membentuk kurva tertutup. Refleksi langsung sah untuk pemisah sederhana yang menghubungkan dua sisi yang bertemu pada titik pusat dan batas daerah kecilnya berimpit dengan bagian kedua sisi itu. Dalam kelas tersebut, luas hasil enam refleksi tetap, sehingga lingkaran optimal. Untuk pemisah umum dengan banyak komponen, perlu argumentasi tambahan tentang kelas daerah yang diizinkan; tidak cukup menunjuk gambar. Kita mengkreditkan hasil klasik sumber dan memberikan pembuktian dengan batas hipotesis eksplisit.
+
+##### 5. Kotak terbuka
+
+Lembaran persegi sisi $a\gt 0$ dipotong pada empat sudutnya dengan ukuran $x$, lalu sisi dilipat menjadi kotak terbuka. Volume $V=x(a-2x)^2$, dengan $0\le x\le a/2$.
+
+Turunan
+
+```math
+V'(x)=(a-2x)(a-6x).
+```
+
+Di bagian interior, satu-satunya titik kritis ialah $x=a/6$. Volume nol pada ujung, meningkat sebelum titik ini dan menurun sesudahnya. Maka maksimum global
+
+```math
+V_{\max}=\frac{a}{6}\left(\frac{2a}{3}\right)^2=\frac{2a^3}{27}.
+```
+
+Pada titik maksimum, luas alas $(2a/3)^2=4a^2/9$ sama dengan luas gabungan empat sisi tegak $4x(a-2x)=4a^2/9$. Luas sudut yang dibuang $4x^2=a^2/9$, jadi rasio area sisi tegak terhadap area terbuang $4:1$. Sumber mengutip perluasan kesamaan untuk kotak poligonal konveks dan rasio untuk segitiga/poligon beraturan. Berikut pembuktian dengan syarat geometris yang jelas.
+
+Misalkan poligon konveks memiliki luas awal $A_0$, keliling $P$, dan sudut interior $\theta_i$. Geser setiap sisi ke dalam sejauh $h$, selama kombinatorika sisi tidak berubah. Pada setiap ujung sisi, bagian panjang yang hilang adalah $h\cot(\theta_i/2)$. Jika $S=\sum_i\cot(\theta_i/2)$, keliling poligon dalam ialah $P(h)=P-2Sh$.
+
+Ketika offset bertambah sedikit, luas berkurang pada orde pertama sebesar keliling saat itu dikalikan pertambahan offset. Maka $A'(h)=-P(h)$ dan integrasi memberi
+
+```math
+A(h)=A_0-Ph+Sh^2.
+```
+
+Volume kotak dalam model lipatan ini adalah $V(h)=hA(h)$. Luas gabungan dinding persegi panjang ialah $hP(h)=-hA'(h)$. Akibatnya $V'(h)=A(h)-hP(h)$, sehingga pada optimum interior yang memenuhi syarat offset, luas alas sama dengan luas dinding.
+
+Jika poligon memiliki incircle berjari-jari $r$ menyentuh semua sisi (termasuk segitiga dan poligon beraturan), offset tetap serupa dan $A(h)=S(r-h)^2$. Maka $V'=S(r-h)(r-3h)$; optimum $h=r/3$. Luas sudut terbuang $Sh^2$, sedangkan dinding $2Sh(r-h)$. Pada $h=r/3$, luas dinding empat kali luas terbuang. Ini tidak mengklaim optimum universal saat sisi offset hilang atau konfigurasi lipatan berubah.
+
+##### 6. Persegi miring dalam kubus
+
+Dalam kubus satuan, tempatkan sebuah persegi dengan pusat $(1/2,1/2,1/2)$ dan dua vektor sisi
+
+```math
+u=(3/4,3/4,0),\qquad v=(1/4,-1/4,1).
+```
+
+Dot product $u\cdot v=0$ dan kedua norma sama $3\sqrt2/4\gt 1$. Keempat titik sudut adalah pusat ditambah $(\pm u\pm v)/2$. Untuk setiap koordinat, total deviasi absolut paling besar $1/2$, maka semua titik sudut berada dalam kubus dan seluruh persegi juga di dalamnya karena kubus konveks.
+
+Ini memberi konstruksi eksak persegi lebih besar daripada sisi muka kubus, dengan luas $9/8$. Sumber membahasnya sebagai persoalan geometris historis Prince Rupert dan menyatakan optimalitas persegi tersebut, tetapi tidak memberikan pembuktian maksimum global. Kita tidak menyimpulkan optimalitas universal dari konstruksi satu contoh. Demikian juga status persoalan dimensi lebih tinggi dinyatakan sumber secara historis; tidak ada klaim tentang status riset terkini.
+
+Sebuah persegi panjang lain dapat dibentuk oleh diagonal dua wajah kubus yang berlawanan. Panjang sisinya $1$ dan $\sqrt2$, luas $\sqrt2$. Ini konstruksi yang berbeda dari persegi, sehingga tidak menentang hasil sebelumnya.
+
+##### Latihan bertahap 1
+
+**1.** Bagilah 19 menjadi dua bilangan real nonnegatif dengan produk maksimum.
+
+**2.** Ulangi soal 1 bagi bilangan bulat nonnegatif.
+
+**3.** Bagilah 10 menjadi empat bilangan nonnegatif dengan produk maksimum.
+
+**4.** Persegi panjang keliling 36: cari luas maksimum.
+
+**5.** Segitiga keliling 18: gunakan Heron dan AM–GM untuk menghitung luas maksimum.
+
+**6.** Segitiga mempunyai alas 6 dan keliling 16. Tentukan sisi lain untuk luas maksimum.
+
+**7.** Dua sisi segitiga tetap 3 dan 7. Hitung luas maksimum saat sudut di antaranya berubah.
+
+**8.** Pagar tiga sisi panjang 24 pada tembok: tentukan dimensi.
+
+**9.** Pagar lengkung panjang $5\pi$ pada tembok: tentukan jari-jari dan luas maksimum dengan teorema isoperimetrik.
+
+**10.** Untuk segitiga sama sisi panjang 2, hitung panjang busur pemisah luas setengah dari contoh bagian 4.
+
+**11.** Lembaran persegi sisi 18: tentukan tinggi dan volume kotak terbuka maksimal.
+
+**12.** Tunjukkan untuk persegi pada contoh di kubus bahwa dot product nol dan luasnya $9/8$.
+
+##### Pembahasan latihan 1
+
+**1.** Pasangan $19/2,19/2$, produk $361/4$.
+
+**2.** Pasangan 9,10, produk 90.
+
+**3.** Keempatnya $5/2$, produk $625/16$.
+
+**4.** Setiap sisi 9; luas 81.
+
+**5.** Segitiga sama sisi sisi 6. Luas $9\sqrt3$.
+
+**6.** Jumlah kedua sisi lain sepuluh, maksimum pada 5 dan 5. Altitude $\sqrt{25-9}=4$ dan luas 12.
+
+**7.** Sudut $90^\circ$, luas $3\cdot7/2=21/2$.
+
+**8.** Dua sisi pendek masing-masing 6, sisi panjang 12, luas 72.
+
+**9.** Jari-jari $P/\pi=5$, luas setengah lingkaran $25\pi/2$.
+
+**10.** $\ell=2\sqrt{\pi\sqrt3/12}=\sqrt{\pi\sqrt3/3}$.
+
+**11.** Tinggi $18/6=3$, sisi alas 12, volume 432.
+
+**12.** $u\cdot v=3/16-3/16=0$. Kedua kuadrat norma ialah $18/16=9/8$. Karena sisi tegak lurus dengan panjang sama, luasnya $9/8$.
+
+#### CII24.06 — Silinder, prinsip Cavalieri dan kurva menggelinding
+
+##### 1. Ekstrem di dalam silinder
+
+Tabung berjari-jari $R\gt 0$ tingginya setidaknya $2R$. Sebuah bola berjari-jari $r\in[0,R]$ terletak di dasar. Air ditambahkan hingga mencapai puncak bola, yaitu tinggi $2r$. Volume air ialah
+
+```math
+V(r)=2\pi R^2r-\frac{4\pi r^3}{3}.
+```
+
+Turunannya $V'(r)=2\pi R^2-4\pi r^2$, nol di $r=R/\sqrt2$. Turunan kedua $-8\pi r$ negatif untuk $r\gt 0$. Titik itu adalah maksimum di seluruh interval.
+
+Jika tinggi tabung kurang dari $2R$, domain harus diganti menjadi $r\le H/2$ dan maksimum dapat berada pada ujung domain. Ini memperlihatkan bahwa benda yang paling besar tidak selalu membutuhkan volume air terbesar.
+
+Untuk silinder volume tetap $V=\pi R^2H$, diferensiasi memberi
+
+```math
+2RH\,dR+R^2\,dH=0,\qquad
+\frac{dH}{dR}=-\frac{2H}{R}.
+```
+
+Rasio $-2H/R$ adalah perubahan lokal; tidak ada nilai tetap universal untuk semua ukuran. Jika tinggi relatif terhadap jari-jari besar, penurunan kecil radius dapat diimbangi peningkatan tinggi yang relatif mencolok. Perubahan berhingga harus mengikuti persamaan volume tetap, bukan hanya perkiraan diferensial.
+
+##### 2. Pusat massa wadah dan isinya
+
+Sebuah wadah silinder kosong bermassa $m_0\gt 0$ dengan pusat massa pada tinggi $h_0$. Cairan di dalamnya berdensitas konstan, dengan massa per satuan tinggi $k\gt 0$, mencapai tinggi $h$. Jika massa udara diabaikan, pusat massa cairan ada di $h/2$.
+
+Pusat massa gabungan:
+
+```math
+Z(h)=\frac{m_0h_0+k h^2/2}{m_0+kh}.
+```
+
+Turunannya dapat ditulis secara ringkas:
+
+```math
+Z'(h)=\frac{k}{m_0+kh}\big(h-Z(h)\big).
+```
+
+Maka titik stasioner memenuhi $Z(h)=h$. Secara fisik, menambah lapisan cairan yang posisinya lebih rendah daripada pusat massa lama menurunkan pusat massa, sedangkan menambah di atasnya meningkatkan pusat massa.
+
+Persamaan $Z(h)=h$ setara dengan $kh^2/2+m_0h-m_0h_0=0$. Akar positifnya
+
+```math
+h_*=\frac{-m_0+\sqrt{m_0^2+2km_0h_0}}{k}.
+```
+
+Untuk $h_0\gt 0$, titik ini lebih kecil dari $h_0$. Bila daya tampung wadah $H\ge h_*$, ini minimum; bila $H\lt h_*$, minimum terjadi di kapasitas penuh. Hasil "pusat massa sama tinggi permukaan cairan" bergantung pada model penambahan lapisan dan tidak otomatis berlaku pada wadah bentuk lain atau cairan berdensitas berubah. Bila massa udara hendak diperhitungkan, gunakan massa dasar wadah dengan seluruh volume berisi udara dan pusat massanya sebagai $m_0,h_0$. Pengisian mengganti udara dengan cairan, jadi $k$ ialah luas penampang dikalikan selisih densitas kedua zat. Formula yang sama berlaku bila selisih densitas positif.
+
+##### 3. Prinsip penampang dan dua silinder silang
+
+Prinsip **Cavalieri**, dinamai matematikawan Bonaventura Cavalieri, menyatakan bahwa dua benda dengan tinggi sama dan luas penampang bersesuaian sama pada setiap tinggi memiliki volume sama, apabila volume dapat didefinisikan melalui integral penampang. Jika setiap luas berbanding konstan $c$, volumenya juga berbanding $c$ karena linearitas integral.
+
+Dua silinder berjari-jari $R$ mempunyai sumbu berpotongan tegak lurus, misalnya kendala $x^2+z^2\le R^2$ dan $y^2+z^2\le R^2$. Pada tinggi $z$, penampang perpotongan adalah persegi dengan sisi $2\sqrt{R^2-z^2}$.
+
+Bola berjari-jari $R$ pada tinggi yang sama mempunyai penampang lingkaran berjari-jari $\sqrt{R^2-z^2}$. Rasio luas persegi terhadap lingkaran adalah $4/\pi$ pada setiap tinggi interior. Maka volume perpotongan
+
+```math
+V=\frac4\pi\cdot\frac{4\pi R^3}{3}=\frac{16R^3}{3}.
+```
+
+Bukti integral langsung:
+
+```math
+V=\int_{-R}^{R}4(R^2-z^2)\,dz=\frac{16R^3}{3}.
+```
+
+Cara pertama merupakan alternatif geometris yang sah karena penampang dibandingkan untuk semua tinggi, bukan sekadar satu irisan.
+
+Tiga silinder memiliki kendala tambahan $x^2+y^2\le R^2$. Pada tinggi $z$, penampang adalah irisan persegi dengan disk berjari-jari $R$; bentuknya berubah saat $|z|=R/\sqrt2$. Rumus volumennya $8(2-\sqrt2)R^3$, yang telah diturunkan lengkap melalui pemisahan daerah di CII17. Tidak cukup menggunakan rasio lingkaran terhadap persegi konstan, karena penampang ketiga tidak mempunyai rasio tetap. Prinsip Cavalieri sendiri tetap sah untuk membandingkan semua penampang yang benar; yang tidak tersedia di sini adalah perbandingan sederhana berupa rasio tetap seperti pada dua silinder.
+
+Prinsip Cavalieri juga berlaku di bidang: dua daerah di antara garis horizontal sama mempunyai luas sama jika panjang setiap irisan horizontal bersesuaian sama. Ini merupakan pengintegralan panjang penampang.
+
+##### 4. Sumbat tiga proyeksi dan koreksi konveksitas
+
+Contoh geometris lain ialah mencari benda dengan proyeksi pada tiga bidang koordinat berupa disk satuan, persegi sisi dua, dan segitiga sama kaki alas dua tinggi dua. Ambil koordinat $x,y,z$ dengan dasar disk $x^2+y^2\le1$ pada $z=0$, dan rusuk atas dari $x=-1$ ke $x=1$ pada $y=0,z=2$.
+
+Konstruksi yang dipakai dalam sumber memilih setiap penampang vertikal $x=c$ sebagai segitiga dengan alas $2\sqrt{1-c^2}$ dan tinggi 2. Benda
+
+```math
+K=\{(x,y,z):|x|\le1,\ 0\le z\le2,\ 
+|y|\le(1-z/2)\sqrt{1-x^2}\}
+```
+
+memiliki ketiga proyeksi disebutkan. Penampang adalah setengah penampang persegi panjang tabung dasar disk yang sama, sehingga volumenya $\pi$ melalui Cavalieri:
+
+```math
+V_K=\int_{-1}^1 2\sqrt{1-x^2}\,dx=\pi.
+```
+
+Sumber menyebutnya sebagai volume minimum di antara benda konveks. Untuk konstruksi irisan segitiga persis ini, klaim konveksitas memerlukan koreksi. Titik $(0,1,0)$ dan $(1,0,2)$ termasuk $K$. Titik tengahnya $(1/2,1/2,1)$ tidak termasuk karena syarat batas $|y|\le\sqrt3/4$.
+
+Jika benar-benar mensyaratkan konveksitas serta benda memuat disk dasar dan rusuk atas itu, convex hull adalah pilihan minimal berdasarkan inklusi. Pada tinggi $z=2t$, hull memiliki penampang jumlah Minkowski disk radius $1-t$ dengan segmen horizontal panjang $2t$. Luas penampang adalah luas disk ditambah persegi panjang yang dibentuk oleh translasi disk:
+
+```math
+A(t)=\pi(1-t)^2+4t(1-t).
+```
+
+Maka dengan $dz=2dt$,
+
+```math
+V_{\mathrm{hull}}=2\int_0^1 A(t)\,dt
+=\frac{2\pi}{3}+\frac43.
+```
+
+Pernyataan ini memakai syarat eksplisit memuat disk dasar dan rusuk atas. Kita tidak mengklaim minimalitas untuk kelas lain yang hanya menentukan tiga bayangan tanpa syarat tambahan.
+
+Benda maksimal yang memenuhi tiga proyeksi tersebut dapat dibuat dengan irisan tiga silinder/proyeksi, yaitu disk pada bidang $xy$, persegi pada $xz$, serta segitiga pada $yz$. Deskripsi yang mudah:
+
+```math
+K_{\max}=\{x^2+y^2\le1,\quad 0\le z\le2(1-|y|)\}.
+```
+
+Volumenya
+
+```math
+V_{\max}=\iint_{x^2+y^2\le1} 2(1-|y|)\,dx\,dy
+=2\pi-\frac83.
+```
+
+Untuk suku terakhir, $\int_{\text{disk}}|y|\,dA=4\int_0^1 y\sqrt{1-y^2}\,dy=4/3$. Ketiga proyeksi membatasi setiap benda dalam kelas ini ke himpunan irisan tersebut, sehingga inklusi memberi maksimalitas. Kritik terhadap konstruksi konveks sumber tidak mengubah hasil Cavalieri untuk bentuk $K$ sendiri.
+
+##### 5. Sikloid
+
+Sebuah lingkaran radius $r$ menggelinding tanpa slip pada garis lurus. Pusat bergerak sejauh $rt$ setelah berputar melalui sudut $t$. Titik yang bermula di titik kontak menghasilkan **sikloid**, dari kata Yunani *kyklos* (lingkaran) dan akhiran bentuk.
+
+```math
+x(t)=r(t-\sin t),\qquad y(t)=r(1-\cos t),\qquad 0\le t\le2\pi.
+```
+
+Selisih koordinat berasal dari perpindahan pusat dan rotasi titik terhadap pusat. Kecepatan parametris mempunyai modulus
+
+```math
+\sqrt{(x')^2+(y')^2}
+=r\sqrt{(1-\cos t)^2+\sin^2t}
+=2r\sin(t/2)
+```
+
+pada interval ini. Panjang satu lengkungan
+
+```math
+L=\int_0^{2\pi}2r\sin(t/2)\,dt=8r.
+```
+
+Luas di bawah lengkungan menggunakan $dx=r(1-\cos t)dt$:
+
+```math
+A=\int_0^{2\pi}r^2(1-\cos t)^2\,dt=3\pi r^2.
+```
+
+Panjang adalah empat kali diameter, sedangkan luas tiga kali luas lingkaran pembangkit.
+
+##### 6. Hiposikloid, deltoid dan astroid
+
+Hiposikloid dihasilkan titik pada lingkaran kecil radius $r$ yang menggelinding di **dalam** lingkaran besar radius $R$. Awalan *hypo-* berarti di bawah/dalam. Dengan tanpa slip dan parameter sudut pusat lingkaran kecil, salah satu representasi kompleksnya
+
+```math
+z(t)=(R-r)e^{it}+r e^{-i(R-r)t/r}.
+```
+
+Komponen real dan imajiner memberi parametrik di bidang. Bila $R/r=n$ bilangan bulat, kurva kembali pada posisi asal setelah $t=2\pi$, dan memiliki $n$ cusp (titik runcing tempat kecepatan parametrik nol). Untuk $n=2$, $r=R/2$, sehingga
+
+```math
+z(t)=r(e^{it}+e^{-it})=R\cos t.
+```
+
+Kurva merosot menjadi segmen diameter yang dilalui bolak-balik, dengan area tertutup nol.
+
+Untuk $n\ge3$, lintasan sederhana yang relevan membatasi satu daerah. Luas dapat dihitung dari rumus integral parametrik $A=\tfrac12\int(xy'-yx')\,dt$ (orientasi positif). Karena $xy'-yx'=\operatorname{Im}(\bar z z')$, tetapkan $a=R-r$ dan $k=a/r$. Perkalian memberi suku konstanta $a^2-kr^2$ serta suku osilasi berfrekuensi $k+1=n$ dengan integral nol. Maka
+
+```math
+A=\pi(a^2-kr^2)=\pi(R-r)(R-2r).
+```
+
+Untuk deltoid $r=R/3$, luas $2\pi R^2/9=2\pi r^2$. Untuk astroid $r=R/4$, luas $3\pi R^2/8=6\pi r^2$.
+
+Pada astroid, identitas tiga sudut menyederhanakan parametrik:
+
+```math
+x=R\cos^3 t,\qquad y=R\sin^3 t.
+```
+
+Kesetaraan lintasan saat memakai lingkaran kecil radius $R-r$ dapat dilihat dengan menukar peran kedua suku eksponensial dan melakukan reparameterisasi, sehingga luas geometris sama meskipun formula integral periode harus disesuaikan. Sumber juga mengaitkan kurva ini dengan persoalan jarum Kakeya: daerah konveks minimum berbeda dari luas yang dapat dibuat sekecil dikehendaki pada kelas nonkonveks. Kita menyatakan ini sebagai hasil klasik yang dikreditkan, bukan memberikan pembuktian teori Kakeya umum.
+
+##### Latihan bertahap 2
+
+**13.** Tabung jari-jari 3 cukup tinggi. Tentukan radius bola yang memerlukan air terbanyak untuk menutupinya.
+
+**14.** Silinder tinggi 10 dan radius 2 dengan volume tetap. Hitung $dH/dR$.
+
+**15.** Wadah memiliki $m_0=1,h_0=2,k=1,H=4$. Tentukan tinggi cairan saat pusat massa minimum.
+
+**16.** Dua silinder berpotongan tegak lurus dengan radius 2. Hitung volume perpotongan.
+
+**17.** Tiga silinder dengan radius 1: bandingkan volume perpotongan dengan dua silinder.
+
+**18.** Jika dua benda memiliki luas setiap penampang dengan rasio $5:2$, apa rasio volumenya?
+
+**19.** Hitung volume sumbat irisan segitiga $K$ dan hull konveks yang ditentukan di bagian 4. Mana lebih besar?
+
+**20.** Tunjukkan kedua titik dan titik tengah pada bagian 4 membantah konveksitas $K$.
+
+**21.** Sikloid dengan $r=3$: hitung panjang satu arch dan luas di bawahnya.
+
+**22.** Hiposikloid dengan $R=6,r=2$: tentukan nama dan luas.
+
+**23.** Hiposikloid dengan $R=8,r=2$: tentukan nama dan luas.
+
+**24.** Jelaskan mengapa hiposikloid dengan $R=2r$ mempunyai luas nol.
+
+##### Pembahasan latihan 2
+
+**13.** $r=3/\sqrt2$.
+
+**14.** $-2H/R=-10$.
+
+**15.** $h_*=-1+\sqrt5$. Nilai ini berada di $[0,4]$, dan pusat massa minimum sama tinggi tersebut.
+
+**16.** $16(2^3)/3=128/3$.
+
+**17.** Volume tiga silinder $8(2-\sqrt2)\lt16/3$, karena kendala tambahan memperkecil daerah. Ketaksamaan juga dapat dicek dari $\sqrt2\gt 4/3$.
+
+**18.** Rasio volume $5:2$ dengan asumsi penampang bersesuaian pada tinggi sama.
+
+**19.** $V_K=\pi$ dan $V_{\mathrm{hull}}=2\pi/3+4/3$. Hull lebih besar karena $4-\pi\gt 0$.
+
+**20.** Pada titik tengah $(1/2,1/2,1)$, batas $|y|\le(1-1/2)\sqrt{1-1/4}=\sqrt3/4$, sedangkan $1/2\gt \sqrt3/4$.
+
+**21.** $L=8r=24$, $A=3\pi r^2=27\pi$.
+
+**22.** Rasio $3$, deltoid. Luas $2\pi r^2=8\pi$.
+
+**23.** Rasio $4$, astroid. Luas $6\pi r^2=24\pi$.
+
+**24.** Representasi kompleks menyederhana menjadi $R\cos t$ yang real; lintasan segmen diameter tidak membatasi daerah dua dimensi.
+
+#### Evaluasi mandiri
+
+**E1.** Untuk jumlah 21, tentukan produk maksimal tiga bilangan real nonnegatif.
+
+**E2.** Segitiga dua sisi tetap 4,5: luas maksimalnya?
+
+**E3.** Lembaran persegi sisi 30, cari volume kotak optimal.
+
+**E4.** Pagar tiga sisi panjang 18, cari luas maksimum.
+
+**E5.** Jelaskan mengapa konstruksi persegi miring dalam kubus bukan pembuktian maksimum global.
+
+**E6.** Tabung radius 4 dan tinggi 3. Tentukan radius bola optimal yang dapat sepenuhnya ditutup air.
+
+**E7.** Pada wadah kosong dan cairan model bagian 2, kapan laju pusat massa terhadap tinggi cairan nol?
+
+**E8.** Jika dua silinder radius 5 berpotongan tegak lurus, hitung volume irisan.
+
+**E9.** Sikloid radius $1/2$: hitung panjang satu arch dan luasnya.
+
+**E10.** Astroid radius luar 4: hitung luas dan jelaskan syarat periode yang digunakan pada derivasi.
+
+#### Pembahasan evaluasi
+
+**E1.** Ketiganya 7; produk 343.
+
+**E2.** Sudut siku-siku dan luas 10.
+
+**E3.** Tinggi 5, alas sisi 20, volume 2000.
+
+**E4.** $P^2/8=324/8=40{,}5$.
+
+**E5.** Konstruksi menunjukkan ukuran tersebut tercapai. Untuk membuktikan maksimum, perlu batas atas bagi seluruh kemungkinan orientasi dan posisi persegi; satu contoh memberi batas bawah maksimum saja.
+
+**E6.** Radius tidak boleh melebihi $H/2=1{,}5$. Titik kritis $4/\sqrt2\gt 1{,}5$, sehingga maksimum pada radius $1{,}5$.
+
+**E7.** Saat $h=Z(h)$, dengan model massa konstan per tinggi dan pusat massa wadah tetap.
+
+**E8.** $16\cdot125/3=2000/3$.
+
+**E9.** Panjang 4, luas $3\pi/4$.
+
+**E10.** $r=1$, luas $6\pi$. Derivasi menggunakan satu putaran parameter $[0,2\pi]$ untuk rasio bulat, lintasan sederhana satu daerah, dan orientasi positif.
+
+##### 7. Titik paling rendah suatu kurva dan batas aturan turunan
+
+Sumber menutup Appendix dengan anekdot menggambar kurva memakai penggaris lengkung. Inti matematisnya sederhana: pada titik dalam grafik yang mencapai minimum lokal dan terdiferensialkan, garis singgung horizontal. Ini adalah teorema Fermat tentang turunan nol.
+
+Namun pada grafik $y=|x|$, origin adalah minimum dengan sudut tajam, sehingga tidak memiliki garis singgung klasik yang unik. Kurva yang berhenti pada suatu titik ujung juga dapat mencapai minimum dengan turunan tidak nol. Pada kurva parametrik regular dengan minimum tinggi di titik parameter interior, komponen vertikal kecepatan nol; regularitas memastikan komponen horizontal tidak nol. Itulah syarat yang membuat garis singgung horizontal.
+
+Kembali ke semangat sumber: pembuktian geometris, ketaksamaan, atau simetri sama sahnya dengan kalkulus jika asumsi dan kesimpulannya jelas.
+
+#### Referensi dan batas cakupan
+
+Thompson–Gardner, *Calculus Made Easy*, Appendix hlm.308–325 dibaca lengkap, serta XI hlm.116–131 dan XVI hlm.184–190 sebagai landasan. R4 Spivak, Ch19 Appendix hlm.402–408, terkait perbandingan penampang. Seluruh contoh, nilai dan solusi ditulis baru. Teorema isoperimetrik dan poligon reguler, hasil klasik Kakeya, serta optimalitas Prince Rupert dipisahkan dari bukti yang benar-benar diberikan; status riset historis tidak diubah menjadi klaim saat ini. Konstruksi sumbat dari sumber diuji terhadap konveksitas dengan titik tengah dan dihitung ulang untuk hull dengan syarat eksplisit. Tidak ada komputasi perangkat lunak.
+
+### CII 24.1 D — Audit validitas: hipotesis, bukti, batas dan remedi
+
+Sebuah pernyataan matematika tidak menjadi benar hanya karena terlihat mirip dengan rumus pada buku, atau karena cocok pada satu contoh. Kita menutup Calculus II dengan memeriksa kembali kondisi yang membuat setiap langkah sah. Audit ini adalah latihan intelektual bagi pembaca sekaligus daftar batas kejujuran akademik bagi penulis.
+
+#### CII24.07 — Peta keputusan dan validitas lintas bab
+
+##### 1. Bedakan lima jenis pernyataan
+
+**Definisi** menetapkan makna. Misalnya, konvergensi barisan didefinisikan dengan kuantor epsilon–N. **Teorema** adalah klaim yang telah dibuktikan dari definisi dan hasil terdahulu. **Contoh** mengilustrasikan hasil, sedangkan **noncontoh** atau counterexample menyangkal generalisasi yang salah. **Model** memilih asumsi tentang objek atau fenomena. **Heuristik** memberi alasan plausibel, tetapi tidak cukup menjadi pembuktian.
+
+Kata epistemologi berasal dari unsur Yunani *epistēmē* (pengetahuan) dan *logos* (kajian/penalaran). Pada konteks buku ini, pertanyaannya sederhana tetapi mendasar: "Atas dasar apa kita tahu langkah ini sah?"
+
+##### 2. Gerbang hipotesis per bab
+
+| Bab | Pertanyaan sebelum menerapkan metode |
+|---|---|
+| CII01 | Adakah bound turunan untuk rumus galat quadrature? |
+| CII02 | Apakah substitusi memetakan interval dengan benar, dan adakah cabang atau singularitas? |
+| CII03 | Apakah integrasi parsial dilakukan pada interval yang memenuhi hipotesis? |
+| CII04 | Apakah fungsi trigonometri/radikal berada pada cabang yang dipilih? |
+| CII05 | Sudahkah pembagian polinomial dilakukan, dan faktor real yang digunakan memang irreducible? |
+| CII06 | Apakah setiap ujung tak wajar ditangani sebagai limit independen? |
+| CII07 | Apakah luas bertanda, volume, dan permukaan dibedakan? Adakah overlap? |
+| CII08 | Apakah parameter regular saat rumus kelengkungan berlaku? |
+| CII09 | Apakah kesimpulan memakai kelengkapan real, atau hanya dugaan dari beberapa suku? |
+| CII10 | Apakah uji perbandingan berlaku untuk suku positif, dan apakah deret absolut/bersyarat dibedakan? |
+| CII11 | Adakah hipotesis turunan dan sisa Taylor yang sungguh dapat dikontrol? |
+| CII12 | Apakah konvergensi titik demi titik diganti seragam tanpa bukti? |
+| CII13 | Apakah operasi deret dilakukan di interior disk/interval dan titik ujung diperiksa terpisah? |
+| CII14 | Apakah pembuktian irasional/transendensi menjaga integer, divisibilitas, dan galat? |
+| CII15 | Apakah konstruksi real hanya menggunakan objek yang sudah tersedia, tanpa sirkularitas? |
+| CII16 | Apakah turunan total ada, rank lokal terpenuhi, Hessian dan kendala memang pada titik layak? |
+| CII17 | Apakah Fubini atau perubahan koordinat sah pada daerah dan integran tersebut? |
+| CII18 | Apakah chart regular dan orientasi normal konsisten; adakah multiplicity? |
+| CII19 | Apakah limit/turunan diperiksa dari semua arah; apakah cabang kontinu benar-benar ada? |
+| CII20 | Apakah deret formal, konvergen atau asimtotik dinyatakan dengan tepat? |
+| CII21 | Apakah pembagian menghilangkan ekuilibrium; adakah interval singular atau solusi tak unik? |
+| CII22 | Apakah matriks konstan; apakah blok Jordan diperhitungkan dalam stabilitas? |
+| CII23 | Apakah kondisi periodik/adjoint/symplectic yang dipakai benar-benar terpenuhi? |
+| CII24 | Apakah solusi alternatif membuktikan klaim sama dengan domain yang sama? |
+
+##### 3. Kasus-kasus yang sengaja diperiksa silang
+
+**Integral parsial pecahan dan irreducibility.** Polinomial kuadratik real dengan diskriminan negatif irreducible, tetapi bentuk tingkat empat yang tidak memiliki akar real dapat terurai menjadi dua faktor kuadratik real. Contoh
+
+```math
+x^4+4=(x^2+2x+2)(x^2-2x+2).
+```
+
+Karena itu pemfaktoran dalam bilangan real bukan hanya pencarian akar real.
+
+**Konvergensi seragam dan turunan.** Fungsi $f_n(x)=\sin(nx)/n$ menuju nol seragam pada garis real. Turunannya $\cos(nx)$ tidak menuju nol di origin (selalu satu). Jadi konvergensi seragam fungsi saja belum menjamin konvergensi turunan, sekalipun semua fungsi halus.
+
+**Titik kritis dan minimum.** Untuk $f(x,y)=x^4-y^4$, Hessian origin adalah matriks nol, tetapi origin saddle. Ketiadaan nilai eigen negatif pada Hessian tidak cukup menyebut minimum bila Hessian hanya semidefinit.
+
+**Spektrum dan stabilitas.** Matriks $A=\begin{pmatrix}0&1\\0&0\end{pmatrix}$ memiliki nilai eigen nol. Namun $e^{tA}=I+tA$, sehingga tidak semua solusi terbatas. Blok Jordan adalah bagian esensial syarat stabilitas kontinu.
+
+**Cauchy–Riemann dan total differentiability.** Pada CII19 telah dibuktikan fungsi dengan Cauchy–Riemann di satu titik tetapi tanpa turunan kompleks. Kondisi parsial tidak boleh ditafsirkan sebagai teorema kecukupan tanpa hipotesis turunan total real.
+
+**Sistem Hamilton dan energi.** Untuk Hamiltonian bergantung waktu, $dH/dt=\partial H/\partial t$ sepanjang solusi. Invariansi simplektik dari sistem kanonis bukan pernyataan bahwa energi selalu konstan.
+
+##### 4. Koreksi dan batas sumber
+
+Pembacaan buku sumber memerlukan pemeriksaan ulang, bukan penyalinan. Contoh spesifik yang telah dikoreksi dalam naskah ini adalah:
+
+- R6 Ch13 hlm.301: keterwakilan fungsi halus oleh Taylor membutuhkan kontrol sisa; fungsi flat merupakan noncontoh.
+- R6 Ch14 hlm.325: contoh integral ganda dengan faktor 61 dan integral $(27-1)/9$ menghasilkan $1586/9$, bukan $488/9$.
+- R4 Ch29 hlm.597 dan 600: kesamaan himpunan dalam distributivitas memerlukan kedua inklusi, dan operasi supremum untuk bilangan bertanda negatif harus memperhatikan pembalikan urutan.
+- R5b hlm.260: titik kritis tunggal tidak otomatis minimum global pada domain umum; cek batas, arah, dan konveksitas.
+- R5b hlm.277–282: rumus metrik diperiksa ulang lewat Gram matrix; koreksi suku trigonometri dan suku silang.
+- R5b hlm.288: operator $I^{-1}II$ self-adjoint dalam metrik $I$, belum tentu simetris Euclidean pada basis koordinat.
+- R5b hlm.294–295: graph kuadratik lokal adalah aproksimasi orde dua dengan remainder, bukan identitas geometri tepat.
+- R7 hlm.482–486: argumentasi distribusi prima bersifat motivasional/heuristik; mendiferensialkan ekuivalensi asimtotik tanpa hipotesis tambahan tidak sah.
+- R3 Appendix hlm.307: contoh tetrahedron historis dikoreksi oleh sumber menjadi limit kubus untuk konstruksi khusus, bukan bukti umum permukaan fraktal.
+- R3 Appendix hlm.321: sumbat dengan penampang segitiga dan volume $\pi$ tidak konveks jika konstruksinya persis seperti model koordinat; titik tengah membantahnya. Hull konveks untuk syarat memuat dasar disk dan rusuk atas telah dihitung terpisah.
+
+Pernyataan yang belum dibuktikan di dalam cakupan buku ditandai sebagaimana adanya: misalnya teorema distribusi prima, identitas produk sinus yang sumber tangguhkan pembuktiannya, teorema isoperimetrik umum, optimalitas geometri Prince Rupert, dan hasil klasik Kakeya. Kita tidak mengubah pelaporan historis menjadi klaim keadaan riset hari ini.
+
+##### 5. Remedi per keluarga
+
+Jika salah memilih metode integral, ulangi CII02–06 dan gunakan dua penyelesaian untuk satu objek sederhana. Jika salah membedakan luas dan tanda, ulangi CII07 dan CII17 dengan gambar domain. Jika gagal membuktikan konvergensi, kembali ke kelengkapan Basic Math/Calculus I, CII09–13, dan tuliskan kuantor secara lengkap. Jika tidak percaya pada konstruksi real, baca kembali CII15 dan larang penggunaan bilangan real sebelum dibangun.
+
+Jika kalkulus multivariabel terasa seperti manipulasi matriks, kembali ke Linear Algebra, CII16–18 dan tafsirkan turunan sebagai peta linear. Jika analisis kompleks membingungkan, mulai dari dua koordinat real dan uji semua arah. Jika kesetimbangan sistem tidak dipahami, ulangi konsep eigen, Jordan, eksponensial matriks, dan bedakan stabilitas lokal dengan limit waktu.
+
+#### Uji audit
+
+**1.** Klaim: karena $f$ ganjil, $\int_{-a}^a f=0$ selalu. Perbaiki.
+
+**2.** Klaim: jika rasio pada uji deret menuju satu, deret divergen. Berikan dua noncontoh yang berbeda perilaku.
+
+**3.** Klaim: fungsi dengan semua turunan ada pasti sama dengan Taylor di origin. Berikan noncontoh.
+
+**4.** Klaim: Hessian positif semidefinit di suatu titik kritis memastikan minimum lokal. Berikan noncontoh.
+
+**5.** Klaim: setiap parametrisasi permukaan yang kehilangan rank membuktikan permukaan itu singular. Perbaiki.
+
+**6.** Klaim: invers lokal yang dijamin IFT otomatis invers global. Berikan noncontoh.
+
+**7.** Klaim: dua bilangan akar kubik boleh dipilih secara terpisah dalam Cardano. Sebutkan syarat pasangan.
+
+**8.** Klaim: jika eigenvalue matriks semuanya memiliki bagian real nol, setiap solusi waktu kontinu terbatas. Berikan koreksi.
+
+**9.** Klaim: rumus $e^{\int A(t)dt}$ selalu menyelesaikan sistem koefisien berubah. Sebutkan kesulitan.
+
+**10.** Klaim: Hamiltonian bergantung waktu selalu mempertahankan energi. Perbaiki.
+
+**11.** Klaim: jika dua deret divergen mempunyai selisih suku yang konvergen, maka selisih kedua jumlah biasa terdefinisi. Perbaiki.
+
+**12.** Klaim: jika suatu bentuk besar tercapai di dalam kubus, maka bentuk itu maksimum. Apa bukti tambahan diperlukan?
+
+#### Pembahasan audit
+
+**1.** Kesimpulan sah bila integral biasa ada pada interval simetris. Untuk improper, kedua bagian harus konvergen sendiri, atau sebut secara terpisah nilai utama. $f=1/x$ menyangkal klaim umum.
+
+**2.** $\sum 1/n$ dan $\sum1/n^2$ sama-sama punya limit rasio satu, tetapi yang pertama divergen dan yang kedua konvergen. Uji rasio tidak konklusif pada batas satu.
+
+**3.** Fungsi $e^{-1/x^2}$ untuk $x\ne0$ dengan nilai nol di origin mempunyai deret Taylor nol, bukan fungsi nol pada lingkungan origin.
+
+**4.** $f(x,y)=x^4-y^4$ mempunyai Hessian nol di origin, tetapi berubah tanda.
+
+**5.** Kegagalan rank bisa berasal dari chart yang buruk, misalnya koordinat bola di kutub atau parametrik bidang $(u^2,v,0)$ pada $u=0$. Cari chart reguler lain sebelum menyimpulkan permukaan singular.
+
+**6.** Fungsi $(x,y)\mapsto(e^x\cos y,e^x\sin y)$ mempunyai determinant Jacobian positif, tetapi periodik dalam $y$ sehingga tidak injektif global.
+
+**7.** Pada kubik $t^3+pt+q=0$, pilihan akar kubik $u,v$ harus memenuhi $uv=-p/3$ dan $u^3+v^3=-q$. Untuk kasus degenerat, tangani akar nol terpisah.
+
+**8.** Semua blok Jordan pada garis imajiner harus berukuran satu agar semua solusi terbatas. Blok dengan nilai eigen nol berukuran dua menghasilkan faktor $t$.
+
+**9.** Untuk matriks berubah waktu, $A(t)$ dapat tidak komutatif dengan integral koefisien atau dengan $A(s)$. Turunan eksponensial tidak mengikuti aturan skalar sederhana. Jika semua koefisien komutatif berpasangan dalam kondisi yang sesuai, formula dapat dibuktikan; jika tidak, gunakan matriks fundamental.
+
+**10.** $dH/dt=\partial H/\partial t$. Untuk sistem otonom, bagian ini nol. Hamiltonian time-dependent dapat tidak mempertahankan energi.
+
+**11.** Limit selisih parsial tertentu bisa ada meskipun masing-masing limit tidak berhingga. Ia harus dihitung sebagai limit tersendiri, bukan pengurangan dua jumlah biasa yang tidak ada.
+
+**12.** Diperlukan ketaksamaan batas atas bagi setiap bentuk yang layak, dan contoh yang mencapai batas tersebut. Konstruksi sendiri hanya memberi batas bawah nilai optimum.
+
+#### Gerbang akhir dan sumber
+
+Audit ini mengikuti CII01–24 dan domain prasyarat. Setiap klaim sumber diperiksa ke definisi, metode, bukti, keluarga latihan dan batas penggunaan. Buku yang telah mempunyai naskah lengkap secara ledger berarti unit-unit yang direncanakan mempunyai bukti manuskrip; itu bukan jaminan bahwa pembaca telah menguasai semuanya atau setiap typo matematis mustahil tersisa. Evaluasi akhir berikutnya memeriksa kemampuan pembaca secara mandiri.
+
+Rujukan: Zegarelli Ch1–17 hlm.11–352; Spivak Ch16–17 dan Ch19–30 hlm.324–338 serta 363–606; Thompson–Gardner bagian integral, ODE dan Appendix; Korman §§6.1–7.6 hlm.192–296; Courant–Robbins VIII Supplement hlm.462–486. Kredit rinci per unit disediakan dalam ledger dan register sumber.
+
+### CII 24.1 E — Evaluasi akhir seluruh Calculus II
+
+Evaluasi ini terdiri dari empat bagian, masing-masing 24 soal, dan empat tantangan pembuktian opsional. Setiap bagian meliputi enam bab. Kerjakan secara bertahap, jangan membuka solusi sebelum mencoba. Nilai akhir bukan sekadar jumlah jawaban numerik benar: pemeriksaan hipotesis, pemilihan metode, dan bukti menjadi bagian dari penguasaan.
+
+#### 1. Petunjuk
+
+Gunakan satuan yang tepat bila masalah memiliki besaran geometris. Tunjukkan domain, arah limit, dan alasan pertukaran operasi bila relevan. Pada setiap soal bukti, tulis apa yang diketahui dan apa yang akan dibuktikan. Bila salah satu dari empat bagian belum dikuasai, gunakan peta remedi di CII24.1 D lalu ulangi latihan tanpa menyalin jawaban.
+
+#### 2. Soal akhir A — CII01 sampai CII06
+
+##### Kuadratur dan galat
+
+**A1.** Aproksimasi $\int_0^2 x^2\,dx$ dengan aturan trapezoid satu panel dan hitung galat bertanda dibanding nilai eksak.
+
+**A2.** Hitung aturan titik tengah satu panel untuk soal A1 dan galatnya.
+
+**A3.** Gunakan Simpson satu panel pada $\int_0^2 x^3\,dx$ dan bandingkan dengan integral eksak.
+
+**A4.** Untuk $f(x)=\sin x$ pada $[0,\pi]$, cari bound galat trapezoid komposit dengan $n$ subinterval menggunakan $\max|f''|\le1$.
+
+##### Antiturunan dan substitusi
+
+**A5.** Hitung $\int 6x(1+3x^2)^4\,dx$.
+
+**A6.** Hitung $\int_0^1 2x\sqrt{1+x^2}\,dx$.
+
+**A7.** Hitung $\int \frac{\cos x}{2+\sin x}\,dx$ dan jelaskan mengapa tanda log aman pada semua $x$ real.
+
+**A8.** Jelaskan mengapa $\int_{-2}^2 |x|\,dx$ tidak dapat dihitung dengan hanya memakai antiturunan $x^2/2$ di seluruh interval. Hitung nilai benar.
+
+##### Integrasi parsial
+
+**A9.** Hitung $\int x e^{2x}\,dx$.
+
+**A10.** Hitung $\int_0^1 x\log(1+x)\,dx$.
+
+**A11.** Hitung $\int e^x\sin x\,dx$ menggunakan integrasi parsial siklik.
+
+**A12.** Turunkan relasi reduksi $\int_0^{\pi/2}\sin^n x\,dx$ untuk bilangan bulat $n\ge2$.
+
+##### Trigonometri dan hiperbolik
+
+**A13.** Hitung $\int\sin^3x\cos^2x\,dx$.
+
+**A14.** Hitung $\int \frac{dx}{\sqrt{9-x^2}}$ pada $|x|\lt 3$.
+
+**A15.** Hitung $\int \frac{dx}{x^2+4}$.
+
+**A16.** Hitung $\int_0^1\sinh(2x)\,dx$.
+
+##### Pecahan parsial
+
+**A17.** Uraikan $1/[x(x+2)]$ menjadi pecahan parsial dan integrasikan.
+
+**A18.** Hitung $\int (3x+1)/(x^2+1)\,dx$.
+
+**A19.** Hitung $\int (x^2+1)/(x-1)\,dx$ dengan pembagian polinomial.
+
+**A20.** Mengapa fungsi $(x^2+1)^{-2}$ tidak dapat diuraikan menjadi dua pecahan dengan penyebut linear real? Hitung $\int dx/(x^2+1)^2$.
+
+##### Integral tak wajar
+
+**A21.** Tentukan konvergensi dan jumlah $\int_1^\infty x^{-3}\,dx$.
+
+**A22.** Tentukan $\int_0^1 x^{-1/2}\,dx$ dan bandingkan dengan $\int_0^1 x^{-1}\,dx$.
+
+**A23.** Buktikan $\int_1^\infty \sin x/x\,dx$ konvergen dengan integrasi parsial; apakah mutlak?
+
+**A24.** Hitung $\Gamma(4)$ dari definisi dan rekurensi Gamma.
+
+#### 3. Soal akhir B — CII07 sampai CII12
+
+##### Luas, volume dan permukaan
+
+**B1.** Hitung luas antara $y=x$ dan $y=x^2$ pada $0\le x\le1$.
+
+**B2.** Putarkan daerah B1 terhadap sumbu horizontal; hitung volume dengan metode washer.
+
+**B3.** Hitung luas permukaan samping hasil rotasi $y=2x$ untuk $0\le x\le1$ terhadap sumbu horizontal.
+
+**B4.** Rod panjang 2 mempunyai densitas linear $\rho(x)=1+x$ pada $[0,2]$. Hitung massa dan pusat massanya.
+
+##### Kurva dan orbit
+
+**B5.** Hitung panjang kurva $\gamma(t)=(3t,4t)$ untuk $0\le t\le2$.
+
+**B6.** Hitung kelengkungan lingkaran radius 5 memakai parametrik.
+
+**B7.** Hitung kelengkungan kurva $y=x^2$ pada origin.
+
+**B8.** Jika gaya sentral membuat $r''(t)$ sejajar $r(t)$, buktikan momentum sudut bidang $r_1r_2'-r_2r_1'$ konstan.
+
+##### Barisan
+
+**B9.** Hitung limit $\frac{3n^2+1}{2n^2-n}$.
+
+**B10.** Tentukan limsup dan liminf $(-1)^n+1/n$.
+
+**B11.** Buktikan barisan $a_1=1$, $a_{n+1}=(a_n+3)/2$ meningkat dan konvergen; tentukan limit.
+
+**B12.** Apakah barisan rasional yang Cauchy selalu konvergen di $\mathbb Q$? Berikan alasan.
+
+##### Deret
+
+**B13.** Hitung $\sum_{n=0}^\infty 3(1/4)^n$.
+
+**B14.** Tentukan konvergensi $\sum n/(n^3+1)$.
+
+**B15.** Tentukan apakah $\sum(-1)^{n+1}/\sqrt n$ konvergen mutlak atau bersyarat.
+
+**B16.** Uji konvergensi $\sum n!/5^n$ dengan rasio atau syarat suku.
+
+##### Taylor
+
+**B17.** Tuliskan polinomial Taylor orde empat $\cos x$ di origin.
+
+**B18.** Beri bound galat $\sin(1/2)$ dengan aproksimasi $1/2-(1/2)^3/6$ memakai remainder Taylor orde empat.
+
+**B19.** Tentukan koefisien $x^4$ pada polinomial Taylor $e^x(1+x^2)$.
+
+**B20.** Apakah fungsi flat di origin yang tidak identik nol sama dengan Taylor di sekitar origin? Jelaskan.
+
+##### Konvergensi fungsi
+
+**B21.** Tentukan limit titik demi titik $x^n$ pada $[0,1]$; apakah konvergensi seragam?
+
+**B22.** Buktikan $\sum \sin(nx)/n^2$ konvergen seragam pada $\mathbb R$.
+
+**B23.** Beri contoh limit seragam fungsi-fungsi terdiferensialkan yang turunannya tidak konvergen ke turunan limit.
+
+**B24.** Sebutkan hipotesis Dini dan jelaskan mengapa kekompakan domain penting.
+
+#### 4. Soal akhir C — CII13 sampai CII18
+
+##### Deret pangkat
+
+**C1.** Tentukan radius dan kedua titik ujung deret $\sum_{n=1}^\infty (x-1)^n/n$.
+
+**C2.** Dengan mengintegralkan deret geometri, turunkan deret $\arctan x$ di $|x|\lt 1$.
+
+**C3.** Tentukan tiga koefisien awal deret binomial $(1+x)^{1/2}$.
+
+**C4.** Jelaskan mengapa penjumlahan deret pangkat operasional di dalam radius tidak langsung membenarkan hasil di batas.
+
+##### Irasionalitas dan transendensi
+
+**C5.** Jelaskan peran faktor $n!$ pada pembuktian irasionalitas $e$ dari deret eksponensial.
+
+**C6.** Sebutkan perbedaan bilangan aljabar dan transendental; berikan contoh yang aljabar irasional.
+
+**C7.** Buktikan himpunan bilangan akar polinomial berkoefisien bulat adalah himpunan terhitung.
+
+**C8.** Jika $f(n)\sim g(n)$, apakah turunannya pasti ekuivalen ketika fungsi diperluas ke variabel real? Berikan noncontoh halus.
+
+##### Konstruksi real
+
+**C9.** Apakah $\mathbb Z/4\mathbb Z$ medan? Berikan alasan.
+
+**C10.** Buat potongan Dedekind yang merepresentasikan $\sqrt3$ dengan bilangan rasional saja.
+
+**C11.** Buktikan dua barisan Cauchy rasional ekuivalen bila selisihnya menuju nol, dan operasi penjumlahan menjaga ekuivalensi.
+
+**C12.** Mengapa medan terurut lengkap bersifat Archimedean? Gunakan supremum bilangan asli.
+
+##### Kalkulus multivariabel
+
+**C13.** Hitung gradien $f(x,y)=x^2y+3y^2$ pada $(1,2)$.
+
+**C14.** Tentukan apakah $\frac{xy}{x^2+y^2}$ memiliki limit di origin.
+
+**C15.** Cari Hessian $f=x^2+4xy+5y^2$. Klasifikasikan origin.
+
+**C16.** Tentukan maksimum dan minimum $xy$ pada $x^2+y^2=2$.
+
+##### Integral berganda
+
+**C17.** Hitung $\int_0^1\int_0^x xy\,dy\,dx$.
+
+**C18.** Ubah urutan integral C17 dan hitung lagi.
+
+**C19.** Hitung $\iint_{x^2+y^2\le4}(x^2+y^2)\,dA$ menggunakan polar.
+
+**C20.** Hitung $\int_{\mathbb R^2} e^{-3x^2-12y^2}\,dA$.
+
+##### Permukaan
+
+**C21.** Untuk $\sigma(u,v)=(u,v,u v)$, hitung vektor tangent dan elemen area.
+
+**C22.** Hitung luas permukaan samping cylinder radius 2 dan tinggi 3 dengan parametrik.
+
+**C23.** Untuk grafik $z=x^2-y^2$ di origin, normal ke atas, tentukan kelengkungan utama dan Gaussian.
+
+**C24.** Jika $G$ matriks metrik positif definit dan $B$ matriks bentuk fundamental kedua simetris, mengapa eigenproblem $Bv=\lambda Gv$ memiliki nilai eigen real?
+
+#### 5. Soal akhir D — CII19 sampai CII24
+
+##### Fungsi kompleks
+
+**D1.** Hitung $(1+2i)^2$ dan invers $1/(1+2i)$.
+
+**D2.** Tentukan akar pangkat empat dari $-16$ dalam bentuk polar.
+
+**D3.** Periksa turunan kompleks $f(z)=\bar z$ dengan dua arah pendekatan.
+
+**D4.** Jelaskan langkah utama bukti teorema dasar aljabar melalui minimum modulus.
+
+##### Deret kompleks dan asimtotik
+
+**D5.** Tentukan semua solusi $e^z=2i$.
+
+**D6.** Hitung radius deret $\sum_{n=0}^\infty z^n/2^{n+1}$ dan jumlahnya.
+
+**D7.** Tentukan $B_1$ dari ekspansi $z/(e^z-1)$.
+
+**D8.** Dari Stirling, tentukan $\lim_{n\to\infty} \frac{(2n)!}{4^n(n!)^2}\sqrt n$.
+
+##### Persamaan diferensial skalar
+
+**D9.** Selesaikan $y'=2y$ dengan $y(0)=3$.
+
+**D10.** Selesaikan $y'+3y=6$ dengan $y(0)=0$.
+
+**D11.** Selesaikan $y''-4y=0$ dengan $y(0)=1,y'(0)=0$.
+
+**D12.** Selesaikan gelombang $u_{tt}=u_{xx}$ dengan $u(x,0)=\cos x,u_t(x,0)=0$.
+
+##### Sistem homogen
+
+**D13.** Hitung eksponensial $A=\begin{pmatrix}0&2\\0&0\end{pmatrix}$.
+
+**D14.** Untuk $A=\operatorname{diag}(-1,-2)$ dan $x(0)=(2,5)^T$, tentukan solusi dan limit waktu positif.
+
+**D15.** Beri contoh matriks nilai eigen nol dengan solusi bertumbuh tanpa batas.
+
+**D16.** Jika $A$ memiliki trace 3, hitung $\det e^{tA}$ dan jelaskan apakah itu menentukan stabilitas seluruh mode.
+
+##### Sistem tak homogen, periodik, Hamiltonian
+
+**D17.** Selesaikan $x'=Ix+b$ dengan $x(0)=0$, $b$ vektor konstan.
+
+**D18.** Jika peta satu periode ialah $x\mapsto Mx+b$, nyatakan kondisi keberadaan solusi periodik.
+
+**D19.** Buktikan pairing $z^Tx$ konstan bagi sistem homogen dan adjoint.
+
+**D20.** Untuk Hamiltonian $H(q,p)=\frac12p^2+\frac12q^2$, tulis persamaan dan buktikan energi konstan.
+
+##### Sintesis dan rekreasi
+
+**D21.** Pagar tiga sisi total 40 memakai tembok sebagai sisi keempat. Tentukan dimensi yang memaksimalkan luas.
+
+**D22.** Untuk keping salju Koch dengan sisi awal 1, tentukan luas limit dan perilaku perimeter.
+
+**D23.** Hitung panjang satu arch sikloid radius 4.
+
+**D24.** Jelaskan mengapa tidak boleh menyatakan kurva tangga mempunyai panjang limit yang sama dengan panjang diagonal hanya berdasarkan konvergensi seragam.
+
+#### 6. Tantangan pembuktian akhir
+
+**T1.** Buktikan bound remainder alternatif untuk $\arctan(1)$ menggunakan identitas geometri berhingga yang diintegralkan pada $[0,1]$, tanpa mengandaikan konvergensi seragam deret geometri pada seluruh interval.
+
+**T2.** Buktikan integral Gaussian $\int_{\mathbb R}e^{-x^2}dx=\sqrt\pi$ dengan membandingkan integral pada disk dan persegi, bukan menguadratkan simbol integral tak wajar tanpa penjelasan.
+
+**T3.** Buktikan eksponensial matriks $e^{tA}$ menyelesaikan sistem linear konstan secara unik, termasuk kontrol konvergensi untuk diferensiasi per suku.
+
+**T4.** Buktikan syarat positif definit bagi minimum lokal ketat ketika gradien nol dan Hessian kontinu, lalu berikan noncontoh yang menunjukkan semidefinit saja tidak cukup.
+
+#### 7. Pembahasan akhir A
+
+**A1.** Trapezoid $T=(2/2)(0+4)=4$. Integral eksak $8/3$. Galat aproksimasi dikurangi nilai eksak $4/3$.
+
+**A2.** Titik tengah adalah 1; $M=2f(1)=2$. Galat $2-8/3=-2/3$.
+
+**A3.** Simpson $S=(2/6)(0+4\cdot1+8)=4$. Integral $\int_0^2 x^3 dx=4$. Simpson tepat untuk polinomial kubik.
+
+**A4.** Bound $|E_T|\le (b-a)^3\max|f''|/(12n^2)=\pi^3/(12n^2)$.
+
+**A5.** $u=1+3x^2$, $du=6x dx$. Hasil $(1+3x^2)^5/5+C$.
+
+**A6.** $u=1+x^2$ dari 1 ke 2. Integral $\frac23(2^{3/2}-1)$.
+
+**A7.** Hasil $\log(2+\sin x)+C$. Argumen selalu $\ge1$.
+
+**A8.** Untuk $x\lt 0$, $|x|=-x$, sedangkan untuk $x\gt 0$, $|x|=x$. Integral $2\int_0^2 xdx=4$.
+
+**A9.** Ambil $u=x,dv=e^{2x}dx$. Hasil $xe^{2x}/2-e^{2x}/4+C$.
+
+**A10.** Parsial $u=\log(1+x),dv=x dx$ memberi $\frac12\log2-\frac12\int_0^1 x^2/(1+x)dx$. Pembagian $x^2/(1+x)=x-1+1/(1+x)$, sehingga integral awal $1/4$.
+
+**A11.** Bila $I=\int e^x\sin xdx$, satu parsial memberi $I=e^x\sin x-\int e^x\cos xdx$. Parsial kedua memberi integral kosinus $e^x\cos x+I$. Maka $2I=e^x(\sin x-\cos x)$ sampai konstanta.
+
+**A12.** Ambil satu $\sin x$ sebagai $dv$ dan $\sin^{n-1}x$ sebagai $u$. Suku batas nol. Sisa $(n-1)\int\sin^{n-2}x\cos^2x\,dx=(n-1)(I_{n-2}-I_n)$. Jadi $I_n=(n-1)I_{n-2}/n$.
+
+**A13.** Pisahkan $\sin x dx$ dan ganti $\sin^2x=1-\cos^2x$. Substitusi $u=\cos x$ memberi $-\int(u^2-u^4)du=-\cos^3x/3+\cos^5x/5+C$.
+
+**A14.** $\arcsin(x/3)+C$, pada interval $|x|\lt 3$.
+
+**A15.** $\tfrac12\arctan(x/2)+C$.
+
+**A16.** $(\cosh2-1)/2$.
+
+**A17.** $\frac12(1/x-1/(x+2))$. Hasil $\frac12\log|x/(x+2)|+C$ pada setiap interval yang mengecualikan $0,-2$.
+
+**A18.** $\frac32\log(x^2+1)+\arctan x+C$.
+
+**A19.** Pembagian $x+1+2/(x-1)$. Hasil $x^2/2+x+2\log|x-1|+C$.
+
+**A20.** Faktor $x^2+1$ irreducible real. Dengan $x=\tan\theta$, integral menjadi $\int\cos^2\theta d\theta$, sehingga $x/[2(x^2+1)]+\arctan x/2+C$.
+
+**A21.** $\lim_{b\to\infty}[-1/(2x^2)]_1^b=1/2$.
+
+**A22.** $\int_\varepsilon^1 x^{-1/2}dx=2-2\sqrt\varepsilon\to2$. Integral $x^{-1}$ memberi $-\log\varepsilon\to\infty$.
+
+**A23.** Parsial memberi $\int_1^b \sin x/x\,dx=[-\cos x/x]_1^b-\int_1^b\cos x/x^2\,dx$. Batas pertama ada dan integral kedua konvergen absolut. Integral pertama tidak mutlak; pada subinterval setiap periode di mana $|\sin x|\ge1/2$, kontribusi minoran sebanding harmonik.
+
+**A24.** $\Gamma(4)=3\Gamma(3)=3\cdot2\cdot1\Gamma(1)=6$, dengan $\Gamma(1)=\int_0^\infty e^{-t}dt=1$.
+
+#### 8. Pembahasan akhir B
+
+**B1.** $\int_0^1(x-x^2)dx=1/6$.
+
+**B2.** Radius luar $x$, dalam $x^2$. Volume $\pi\int_0^1(x^2-x^4)dx=2\pi/15$.
+
+**B3.** Elemen permukaan $2\pi y\sqrt{1+(y')^2}dx=4\pi\sqrt5\,x\,dx$. Integral $2\pi\sqrt5$.
+
+**B4.** Massa $\int_0^2(1+x)dx=4$. Momen $\int_0^2 x(1+x)dx=2+8/3=14/3$. Pusat massa $7/6$.
+
+**B5.** Kelajuan $\sqrt{9+16}=5$; panjang $10$.
+
+**B6.** $\gamma(t)=(5\cos t,5\sin t)$. Norma kecepatan 5, determinan turunan pertama dan kedua 25, sehingga $\kappa=25/125=1/5$.
+
+**B7.** Formula grafik $\kappa=|y''|/(1+(y')^2)^{3/2}$. Di origin nilainya 2.
+
+**B8.** Turunan $r_1r_2'-r_2r_1'$ adalah $r_1r_2''-r_2r_1''$. Jika percepatan sejajar posisi, hasil nol.
+
+**B9.** Bagi pembilang dan penyebut dengan $n^2$ untuk memperoleh $3/2$.
+
+**B10.** Subsekuens genap menuju 1, ganjil menuju $-1$. Limsup 1 dan liminf $-1$.
+
+**B11.** Dari rekurensi $3-a_{n+1}=(3-a_n)/2$. Maka $a_n=3-2(1/2)^{n-1}$, meningkat ke 3. Alternatif monotone bounded theorem memberi keberadaan limit dahulu.
+
+**B12.** Tidak. Aproksimasi rasional desimal bagi $\sqrt2$ adalah Cauchy dalam $\mathbb Q$, tetapi tidak ada limit rasional karena $\sqrt2$ irasional.
+
+**B13.** $3/(1-1/4)=4$.
+
+**B14.** Untuk $n\ge1$, $0\le n/(n^3+1)\le1/n^2$, konvergen melalui perbandingan.
+
+**B15.** Konvergen bersyarat: suku modulus menurun ke nol sehingga alternating test, tetapi $\sum n^{-1/2}$ divergen.
+
+**B16.** Rasio suku $(n+1)/5\to\infty$. Suku tidak menuju nol, sehingga deret divergen.
+
+**B17.** $1-x^2/2+x^4/24$.
+
+**B18.** Taylor orde empat memiliki koefisien orde empat nol; remainder absolut $\le(1/2)^5/5!=1/3840$.
+
+**B19.** Koefisien $1/24+1/2=13/24$.
+
+**B20.** Tidak. Taylor origin identik nol walaupun fungsi positif pada $x\ne0$ tertentu. Analitik memerlukan representasi aktual, bukan hanya turunan semua orde.
+
+**B21.** Limit nol pada $[0,1)$, satu pada 1. Karena fungsi kontinu mendekati limit tidak kontinu pada interval tertutup, konvergensi tidak seragam.
+
+**B22.** Modulus tiap suku $\le1/n^2$ untuk semua real $x$. M-test.
+
+**B23.** $f_n(x)=\sin(nx)/n$ menuju nol seragam, tetapi $f_n'(0)=1$ untuk semua $n$, bukan nol.
+
+**B24.** Fungsi kontinu pada ruang kompak, konvergen monoton titik demi titik ke fungsi kontinu. Kekompakan memungkinkan ekstraksi subcover berhingga yang mengubah bound tiap titik menjadi satu indeks seragam.
+
+#### 9. Pembahasan akhir C
+
+**C1.** Radius 1 oleh root test. Interval interior $(0,2)$. Pada $x=0$, deret alternatif $\sum(-1)^n/n$ konvergen bersyarat. Pada $x=2$, harmonik divergen.
+
+**C2.** $1/(1+x^2)=\sum(-1)^n x^{2n}$ untuk $|x|\lt 1$. Integrasi termwise dari nol ke $x$ pada interval kompak interior memberi $\arctan x=\sum (-1)^n x^{2n+1}/(2n+1)$.
+
+**C3.** $1+\frac12x-\frac18x^2+\cdots$.
+
+**C4.** Konvergensi seragam interior didasarkan pada margin jarak yang positif dari batas; margin hilang pada titik ujung. Deret dan turunannya dapat divergen di batas walaupun salah satunya konvergen di interior.
+
+**C5.** Asumsikan $e=a/b$ rasional. Pilih $n\ge b$; $n!e$ integer dan $n!\sum_{k=0}^n1/k!$ juga integer. Sisa positif kurang dari satu untuk $n\ge2$, kontradiksi karena selisih dua integer tidak berada ketat antara nol dan satu.
+
+**C6.** Aljabar berarti akar polinomial bukan nol dengan koefisien rasional (ekuivalen integer). Transendental bukan akar demikian. $\sqrt2$ aljabar irasional, karena akar $x^2-2$ dan tidak rasional.
+
+**C7.** Untuk tiap derajat, tuple koefisien integer berhingga dapat dihitung. Gabungan terhitung menurut derajat tetap terhitung. Setiap polinomial bukan nol memiliki finit banyak akar. Gabungan tersebut terhitung.
+
+**C8.** Ambil $f(x)=x+\sin(x^2)/x$ dan $g(x)=x$ untuk $x\gt 1$. Rasio menuju satu, tetapi $f'=1+2\cos(x^2)-\sin(x^2)/x^2$ tidak menuju $g'=1$. Diferensiasi ekuivalensi asimtotik tidak otomatis sah.
+
+**C9.** Tidak, karena kelas $2$ bukan nol tetapi $2\cdot2=0$. Unsur ini tidak mempunyai invers multiplikatif.
+
+**C10.** $A=\{q\in\mathbb Q:q\lt 0\ \text{atau}\ (q\ge0\text{ dan }q^2\lt 3)\}$. Ia proper, bawah tertutup, tanpa elemen terbesar (rasional dapat dinaikkan sedikit sambil mempertahankan kuadrat kurang dari tiga). Tidak perlu menyebut bilangan irasional sebagai elemen rasional cut.
+
+**C11.** Relasi refleksif, simetris dan transitif dari limit selisih dan ketaksamaan segitiga. Jika $a_n-b_n\to0$ dan $c_n-d_n\to0$, maka $(a_n+c_n)-(b_n+d_n)=(a_n-b_n)+(c_n-d_n)\to0$. Barisan jumlah tetap Cauchy.
+
+**C12.** Jika bilangan asli terbatas di atas, supremumnya $s$ ada. Karena $s-1$ bukan batas atas, ada bilangan asli $n\gt s-1$. Maka $n+1\gt s$, kontradiksi. Jadi untuk setiap elemen medan ada bilangan asli lebih besar.
+
+**C13.** Gradien $(2xy,x^2+6y)$. Pada $(1,2)$ diperoleh $(4,13)$.
+
+**C14.** Pada $y=0$ nilainya nol; pada $y=x$ nilai $1/2$. Jadi limit tidak ada.
+
+**C15.** Hessian $\begin{pmatrix}2&4\\4&10\end{pmatrix}$, minor utama 2 dan determinan 4 positif. Positif definit, origin minimum global ketat (bentuk kuadrat positif).
+
+**C16.** $2|xy|\le x^2+y^2=2$, sehingga $-1\le xy\le1$. Kesamaan maksimum pada $(1,1),(-1,-1)$ dan minimum pada $(1,-1),(-1,1)$.
+
+**C17.** Integral dalam $x(x^2/2)=x^3/2$. Integral luar $1/8$.
+
+**C18.** Daerah $0\le y\le1,\ y\le x\le1$. Integral $\int_0^1 y(1-y^2)/2\,dy=1/8$.
+
+**C19.** Polar: $\int_0^{2\pi}\int_0^2 r^3dr\,d\theta=8\pi$.
+
+**C20.** Pisahkan via Gaussian positif dan exhaustion, hasil $\sqrt{\pi/3}\sqrt{\pi/12}=\pi/6$.
+
+**C21.** $\sigma_u=(1,0,v)$ dan $\sigma_v=(0,1,u)$. Cross product $(-v,-u,1)$, norma $\sqrt{1+u^2+v^2}$, tak pernah nol.
+
+**C22.** Parametrisasi $(2\cos t,2\sin t,z)$; norma cross product 2, domain $0\le t\le2\pi,0\le z\le3$. Luas $12\pi$.
+
+**C23.** Pada origin, $G=I$. Hessian grafik diagonal $(2,-2)$ menurut normal ke atas. Kelengkungan utama $2,-2$, Gaussian $-4$, saddle.
+
+**C24.** Ubah $w=G^{1/2}v$. Persamaan menjadi $G^{-1/2}BG^{-1/2}w=\lambda w$, matriks simetris real. Teorema spektral memberi semua eigenvalue real.
+
+#### 10. Pembahasan akhir D
+
+**D1.** $(1+2i)^2=-3+4i$, invers $(1-2i)/5$.
+
+**D2.** Modulus akar adalah 2. Sudut $(\pi+2k\pi)/4$ bagi $k=0,1,2,3$.
+
+**D3.** Hasil bagi $\bar h/h$ adalah 1 untuk $h$ real dan $-1$ untuk imajiner murni. Turunan tidak ada di mana pun.
+
+**D4.** Polinomial nonkonstan mempunyai modulus menuju tak hingga, sehingga minimum global dicapai pada suatu disk tertutup. Bila minimum positif, ekspansi di titik minimum mempunyai suku nonkonstan pertama $ch^k$; pilih arah membuat $ch^k/p(a)$ real negatif. Suku galat orde lebih tinggi dapat dibatasi; untuk $h$ kecil modulus berkurang, kontradiksi. Maka minimum nol.
+
+**D5.** $z=\log2+i(\pi/2+2k\pi)$, $k\in\mathbb Z$.
+
+**D6.** Deret geometri $(1/2)\sum(z/2)^n$, radius 2, jumlah $1/(2-z)$ dalam disk.
+
+**D7.** Dari $(e^z-1)/z=1+z/2+\cdots$, koefisien linear invers ialah $-1/2$, jadi $B_1=-1/2$.
+
+**D8.** Stirling memberi $\binom{2n}{n}\sim4^n/\sqrt{\pi n}$. Limit yang diminta $1/\sqrt\pi$.
+
+**D9.** $y=3e^{2t}$.
+
+**D10.** $y=2-2e^{-3t}$.
+
+**D11.** Akar karakteristik $\pm2$. Data awal memberi $y=(e^{2t}+e^{-2t})/2=\cosh2t$.
+
+**D12.** D'Alembert memberi $u=(\cos(x-t)+\cos(x+t))/2=\cos x\cos t$.
+
+**D13.** $A^2=0$. Eksponensial $e^{tA}=\begin{pmatrix}1&2t\\0&1\end{pmatrix}$.
+
+**D14.** $x(t)=(2e^{-t},5e^{-2t})^T\to0$.
+
+**D15.** Ambil matriks D13, data $(0,1)$ menghasilkan $(2t,1)$.
+
+**D16.** Determinan $e^{3t}$. Trace menjumlahkan nilai eigen tetapi tidak menentukan tanda setiap bagian real; ada kemungkinan sebagian mode menyusut sementara yang lain tumbuh.
+
+**D17.** Variasi parameter $x(t)=\int_0^t e^{t-s}b\,ds=(e^t-1)b$. Verifikasi $x'=e^tb=x+b$.
+
+**D18.** Persamaan fixed point $(I-M)x_0=b$ harus konsisten. Jika $I-M$ invertibel, solusi periodik unik.
+
+**D19.** Jika $x'=Ax,z'=-A^Tz$, maka $(z^Tx)'=(-A^Tz)^Tx+z^TAx=0$.
+
+**D20.** $q'=p,p'=-q$. Maka $dH/dt=p(-q)+q p=0$.
+
+**D21.** Dua sisi pendek masing-masing $10$, sisi sepanjang tembok $20$, luas $200$.
+
+**D22.** Luas awal $\sqrt3/4$, luas limit $2\sqrt3/5$. Perimeter $3(4/3)^n\to\infty$.
+
+**D23.** Panjang $8r=32$.
+
+**D24.** Konvergensi seragam mengendalikan posisi, bukan variasi total atau panjang. Kurva tangga dapat semuanya panjang 2 sementara limit diagonal panjang $\sqrt2$.
+
+#### 11. Pembahasan tantangan akhir
+
+**T1.** Untuk $0\le x\le1$, identitas geometri berhingga
+
+```math
+\frac1{1+x^2}
+=\sum_{k=0}^{N}(-1)^k x^{2k}
++\frac{(-1)^{N+1}x^{2N+2}}{1+x^2}.
+```
+
+Integrasikan pada $[0,1]$. Suku sisa bertanda $(-1)^{N+1}$ dan modulusnya paling besar $\int_0^1 x^{2N+2}dx=1/(2N+3)$. Maka deret alternatif konvergen ke $\arctan1=\pi/4$ dan galat terikat oleh suku pertama yang dihilangkan. Pembuktian tidak membutuhkan konvergensi seragam geometri pada ujung satu.
+
+**T2.** Definisikan $I_R=\int_{-R}^R e^{-x^2}dx$ untuk $R\gt 0$. Fubini kontinu memberi $I_R^2$ sama dengan integral $e^{-x^2-y^2}$ pada persegi $[-R,R]^2$. Disk radius $R$ berada di dalam persegi dan persegi berada di disk radius $\sqrt2R$. Karena integran positif,
+
+```math
+\pi(1-e^{-R^2})\le I_R^2\le\pi(1-e^{-2R^2}).
+```
+
+Kedua bound menuju $\pi$. Maka $I_R^2\to\pi$ dan $I_R\to\sqrt\pi$ karena positif. Limit integral biasa ada sebagai limit terpisah kedua ujung, oleh simetri dan monotonisitas integral positif.
+
+**T3.** Untuk setiap $T\gt 0$, gunakan norma matriks operator dan mayoran $\|A\|^n T^n/n!$ bagi deret eksponensial pada $[-T,T]$. Deret mayoran konvergen, sehingga deret seragam pada interval itu. Deret turunan mayorannya $\|A\|^n T^{n-1}/(n-1)!$ untuk $n\ge1$, juga konvergen. Maka turunan $Ae^{tA}$ sah. Solusi $x(t)=e^{(t-t_0)A}x_0$ memenuhi sistem dan data. Jika $y$ solusi lain, $(e^{-tA}(y-x))'=0$ dengan nilai nol pada $t_0$, sehingga solusi sama.
+
+**T4.** Misalkan $\nabla f(a)=0$, Hessian $H(a)$ positif definit dan $f$ mempunyai turunan kedua kontinu dekat $a$. Nilai minimum bentuk kuadrat $v^TH(a)v$ pada bola satuan adalah $m\gt 0$ karena kekompakan dan positif definit. Taylor multivariabel memberi
+
+```math
+f(a+h)-f(a)=\tfrac12h^TH(a)h+o(\|h\|^2).
+```
+
+Untuk $h$ cukup kecil, modulus remainder paling besar $m\|h\|^2/4$. Maka selisih paling sedikit $m\|h\|^2/4\gt 0$ untuk $h\ne0$. Jadi minimum lokal ketat. Tetapi jika Hessian hanya semidefinit, $f(x,y)=x^4-y^4$ memiliki Hessian nol di origin dan tidak minimum, karena $f(0,y)\lt 0$ untuk setiap $y\ne0$.
+
+#### 12. Penilaian, remedi, dan rujukan
+
+Empat bagian masing-masing 24 soal. Untuk setiap soal, beri satu poin bila hasil dan alasan benar, setengah poin bila strategi benar tetapi terjadi kesalahan perhitungan kecil, dan nol bila domain, hipotesis atau metode tidak sah. Target minimum mandiri adalah 80% pada **masing-masing** bagian, bukan hanya rata-rata total, serta minimal dua dari empat tantangan dapat dibuktikan tanpa bantuan. Jika bab tertentu terus gagal, ulangi bab itu dan uji kembali. Target ini adalah rancangan pedagogis untuk pembaca, bukan bukti bahwa suatu orang sudah lulus.
+
+Buku ini menutup tahap lima domain matematika sesuai rencana. Komputasi perangkat lunak tetap di luar domain aktif. Rujukan seluruh sumber: Basic Math (Lang, Ellis–Burzynski, Lang–Murrow), Precalculus, Calculus I (Spivak, Thompson–Gardner, Courant–Robbins), Linear Algebra (Korman, naskah pengguna dan manuskrip resmi penulis untuk bagian yang hilang), Calculus II (Zegarelli Ch1–17, Spivak Ch16–17/19–30, Thompson–Gardner XX–XXIII/Appendix, Courant–Robbins VIII Supplement, Korman Ch6–7). Kredit halaman spesifik disimpan pada tiap unit dan register. Seluruh 96 soal dan empat tantangan di sini disusun orisinal.
+
 ## Referensi
 
 Kredit per bagian terdapat dalam naskah. Lihat [register referensi lengkap](REFERENCES.md).

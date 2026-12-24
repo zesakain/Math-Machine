@@ -1,8 +1,8 @@
 # Peta cakupan Calculus II
 
-**CII-v1 — 245 unit pedagogis dalam 24 bab; 214/245 unit telah memiliki bukti naskah.**
+**CII-v1 — 245 unit pedagogis dalam 24 bab; 245/245 unit telah memiliki bukti naskah.**
 
-Penyebut dibekukan dari lingkup yang dipetakan melalui pembacaan halaman sumber aktual, bukan dari jumlah halaman, jumlah soal, atau target persentase. Satu unit adalah kelompok konsep, metode, pembuktian, keluarga latihan dan kasus batas yang berbeda. Setiap unit terbit membutuhkan pembacaan lengkap halaman yang relevan, uraian orisinal, contoh/noncontoh, latihan dan solusi, lalu pemeriksaan bukti. Peta ini tidak menyatakan bahwa seluruh teks yang dipetakan telah selesai ditulis atau diaudit semantik. Beberapa bab R4 yang dicross-check melalui bagian aktual (20,22–24) memerlukan pembacaan penuh latihan saat unit ditutup.
+Penyebut dibekukan dari lingkup yang dipetakan melalui pembacaan halaman sumber aktual, bukan dari jumlah halaman, jumlah soal, atau target persentase. Satu unit adalah kelompok konsep, metode, pembuktian, keluarga latihan dan kasus batas yang berbeda. Setiap unit terbit membutuhkan pembacaan lengkap halaman yang relevan, uraian orisinal, contoh/noncontoh, latihan dan solusi, lalu pemeriksaan bukti. Seluruh unit yang dipetakan kini memiliki naskah dan catatan audit berdasarkan pembacaan halaman dan keluarga latihan yang relevan. Pemeriksaan struktural otomatis tidak membuktikan setiap interpretasi matematika sempurna atau pembaca telah menguasainya.
 
 ## Sumber dan batas cakupan
 
@@ -52,10 +52,10 @@ Ini merupakan satu domain akhir matematika dari lima domain yang diminta. Lingku
 | CII19 — Bilangan kompleks lanjutan dan fungsi kompleks | 9 | 9 | 0 |
 | CII20 — Deret kompleks, fungsi elementer dan asimtotik | 11 | 11 | 0 |
 | CII21 — Persamaan diferensial skalar dan pengantar PDE | 11 | 11 | 0 |
-| CII22 — Sistem diferensial linear homogen dan matrix exponential | 11 | 0 | 11 |
-| CII23 — Sistem berubah koefisien, periodik dan Hamiltonian | 12 | 0 | 12 |
-| CII24 — Sintesis Calculus II dan gerbang akhir | 8 | 0 | 8 |
-| **Total** | **245** | **214** | **31** |
+| CII22 — Sistem diferensial linear homogen dan matrix exponential | 11 | 11 | 0 |
+| CII23 — Sistem berubah koefisien, periodik dan Hamiltonian | 12 | 12 | 0 |
+| CII24 — Sintesis Calculus II dan gerbang akhir | 8 | 8 | 0 |
+| **Total** | **245** | **245** | **0** |
 
 ## Rincian unit
 
@@ -384,45 +384,49 @@ Tingkat **pendalaman** berarti konsep/metode/pembuktian baru atau aplikasi subst
 
 | ID | Sasaran | Tingkat | Sumber cetak | Status |
 |---|---|---|---|---|
-| CII22.01 | x′=Ax over real vectors, superposition, solution basis, initial value and independence constant | pendalaman | R5b §6.1 hlm.192–201 | Terbuka |
-| CII22.02 | Real distinct/repeated semisimple eigenmodes, symmetric and defective rank2, preimage family | pendalaman | R5b §6.1 hlm.192–201 | Terbuka |
-| CII22.03 | Complex realification Re/Im entire conjugate pair, sinusoidal/spiral/trace-det 2D stability | pendalaman | R5b §6.2 hlm.201–206 | Terbuka |
-| CII22.04 | Bounded ±∞ iff Re spectrum zero semisimple, skew 3D periodic, incommensurate frequencies and zero matrix | pendalaman | R5b §6.2 hlm.201–206 | Terbuka |
-| CII22.05 | Matrix exponential power series convergence absolute/compact-uniform and Frobenius I-term correction, termwise derivative | pendalaman | R5b §6.3 hlm.207–213; R4 Ch24 hlm.499–525 | Terbuka |
-| CII22.06 | Matrix exponential semigroup/inverse/commuting via Cauchy product; noncommuting counterexample | pendalaman | R5b §6.3 hlm.207–213 | Terbuka |
-| CII22.07 | Spectrum/determinant trace via Jordan, symmetric SPD, skew orthogonal, matrix sin and transpose | pendalaman | R5b §6.3 hlm.207–213 | Terbuka |
-| CII22.08 | Jordan exponential general chains, realification, asymptotic decays vs discrete criterion, rank3/4 cases | pendalaman | R5b §6.4 hlm.214–228; LA12 prasyarat | Terbuka |
-| CII22.09 | Global IVP x=e^{A(t−t0)}x0 and uniqueness via inverse derivative product | pendalaman | R5b §§6.3–6.4 hlm.207–228 | Terbuka |
-| CII22.10 | Fundamental matrix normalized/arbitrary, propagator X(t)X(s)^−1, continuous-coefficient bridge and skew pairing | pendalaman | R5b §6.4 hlm.223–228 | Terbuka |
-| CII22.11 | Asesmen linear systems, series exp, Jordan and continuous stability | asesmen | R5b §§6.1–6.4 hlm.192–228 | Terbuka |
+| CII22.01 | x′=Ax over real vectors, superposition, solution basis, initial value and independence constant | pendalaman | R5b §6.1 hlm.192–201 | Terbit: [CII22 A](ch22-01a-homogeneous-modes.md) |
+| CII22.02 | Real distinct/repeated semisimple eigenmodes, symmetric and defective rank2, preimage family | pendalaman | R5b §6.1 hlm.192–201 | Terbit: [CII22 A](ch22-01a-homogeneous-modes.md) |
+| CII22.03 | Complex realification Re/Im entire conjugate pair, sinusoidal/spiral/trace-det 2D stability | pendalaman | R5b §6.2 hlm.201–206 | Terbit: [CII22 A](ch22-01a-homogeneous-modes.md) |
+| CII22.04 | Bounded ±∞ iff Re spectrum zero semisimple, skew 3D periodic, incommensurate frequencies and zero matrix | pendalaman | R5b §6.2 hlm.201–206 | Terbit: [CII22 A](ch22-01a-homogeneous-modes.md) |
+| CII22.05 | Matrix exponential power series convergence absolute/compact-uniform and Frobenius I-term correction, termwise derivative | pendalaman | R5b §6.3 hlm.207–213; R4 Ch24 hlm.499–525 | Terbit: [CII22 B](ch22-01b-matrix-exponential.md) |
+| CII22.06 | Matrix exponential semigroup/inverse/commuting via Cauchy product; noncommuting counterexample | pendalaman | R5b §6.3 hlm.207–213 | Terbit: [CII22 B](ch22-01b-matrix-exponential.md) |
+| CII22.07 | Spectrum/determinant trace via Jordan, symmetric SPD, skew orthogonal, matrix sin and transpose | pendalaman | R5b §6.3 hlm.207–213 | Terbit: [CII22 B](ch22-01b-matrix-exponential.md) |
+| CII22.08 | Jordan exponential general chains, realification, asymptotic decays vs discrete criterion, rank3/4 cases | pendalaman | R5b §6.4 hlm.214–228; LA12 prasyarat | Terbit: [CII22 B](ch22-01b-matrix-exponential.md) |
+| CII22.09 | Global IVP x=e^{A(t−t0)}x0 and uniqueness via inverse derivative product | pendalaman | R5b §§6.3–6.4 hlm.207–228 | Terbit: [CII22 A](ch22-01a-homogeneous-modes.md) |
+| CII22.10 | Fundamental matrix normalized/arbitrary, propagator X(t)X(s)^−1, continuous-coefficient bridge and skew pairing | pendalaman | R5b §6.4 hlm.223–228 | Terbit: [CII22 A](ch22-01a-homogeneous-modes.md) |
+| CII22.11 | Asesmen linear systems, series exp, Jordan and continuous stability | asesmen | R5b §§6.1–6.4 hlm.192–228 | Terbit: [CII22 C](ch22-01c-mastery.md) |
 
 ### CII23 — Sistem berubah koefisien, periodik dan Hamiltonian
 
 | ID | Sasaran | Tingkat | Sumber cetak | Status |
 |---|---|---|---|---|
-| CII23.01 | Linear continuous A(t),f(t) on intervals, existence/uniqueness via Picard/integral factorial majorant | pendalaman | R5b §6.5 hlm.228–233; pengayaan rigorous | Terbuka |
-| CII23.02 | Nonhomogeneous solution difference plus kernel, undetermined coefficients polynomial/exp/sine and resonance | pendalaman | R5b §6.5 hlm.228–233,240–242 | Terbuka |
-| CII23.03 | Variation of parameters/Duhamel derivation, propagator and verification initial values | pendalaman | R5b §6.5 hlm.228–233 | Terbuka |
-| CII23.04 | Wronskian Liouville via multilinearity without circular invertibility, trace/determinant | pendalaman | R5b §6.5 hlm.241–242 | Terbuka |
-| CII23.05 | Adjoint z′=−Aᵀz, inverse transpose fundamental, conserved pairing | pendalaman | R5b §6.5 hlm.242–243 | Terbuka |
-| CII23.06 | Periodic coeff/forcing, monodromy, phase similarity and affine fixed point | pendalaman | R5b §6.5 hlm.233–236 | Terbuka |
-| CII23.07 | Periodic Fredholm condition via adjoint integrals, singular cases and Massera restricted | pendalaman | R5b §6.5 hlm.233–236 | Terbuka |
-| CII23.08 | Floquet multiplier stability, semisimple unit circle and compact interpolation; factorization via complex matrix log as enrichment | pendalaman | R5b §6.5 hlm.233–236; LA12 recurrence prasyarat | Terbuka |
-| CII23.09 | Hamiltonian Newton potential, canonical q,p, energy ∂tH, autonomous only | pendalaman | R5b §6.5 hlm.237–240 | Terbuka |
-| CII23.10 | Linear Hamiltonian JS, symplectic invariant XᵀJX=J, trace zero and determinant one | pendalaman | R5b §6.5 hlm.237–240,243 | Terbuka |
-| CII23.11 | Symplectic reciprocal/conjugate spectrum and multiplicity, bounded/unstable modes, energy caveat | pendalaman | R5b §6.5 hlm.237–240,243 | Terbuka |
-| CII23.12 | Asesmen nonhomogeneous, periodic/Fredholm/Floquet and Hamiltonian | asesmen | R5b §6.5 hlm.228–243 | Terbuka |
+| CII23.01 | Linear continuous A(t),f(t) on intervals, existence/uniqueness via Picard/integral factorial majorant | pendalaman | R5b §6.5 hlm.228–233; pengayaan rigorous | Terbit: [CII23 A](ch23-01a-nonhomogeneous-adjoint.md) |
+| CII23.02 | Nonhomogeneous solution difference plus kernel, undetermined coefficients polynomial/exp/sine and resonance | pendalaman | R5b §6.5 hlm.228–233,240–242 | Terbit: [CII23 A](ch23-01a-nonhomogeneous-adjoint.md) |
+| CII23.03 | Variation of parameters/Duhamel derivation, propagator and verification initial values | pendalaman | R5b §6.5 hlm.228–233 | Terbit: [CII23 A](ch23-01a-nonhomogeneous-adjoint.md) |
+| CII23.04 | Wronskian Liouville via multilinearity without circular invertibility, trace/determinant | pendalaman | R5b §6.5 hlm.241–242 | Terbit: [CII23 A](ch23-01a-nonhomogeneous-adjoint.md) |
+| CII23.05 | Adjoint z′=−Aᵀz, inverse transpose fundamental, conserved pairing | pendalaman | R5b §6.5 hlm.242–243 | Terbit: [CII23 A](ch23-01a-nonhomogeneous-adjoint.md) |
+| CII23.06 | Periodic coeff/forcing, monodromy, phase similarity and affine fixed point | pendalaman | R5b §6.5 hlm.233–236 | Terbit: [CII23 B](ch23-01b-periodic-floquet.md) |
+| CII23.07 | Periodic Fredholm condition via adjoint integrals, singular cases and Massera restricted | pendalaman | R5b §6.5 hlm.233–236 | Terbit: [CII23 B](ch23-01b-periodic-floquet.md) |
+| CII23.08 | Floquet multiplier stability, semisimple unit circle and compact interpolation; factorization via complex matrix log as enrichment | pendalaman | R5b §6.5 hlm.233–236; LA12 recurrence prasyarat | Terbit: [CII23 B](ch23-01b-periodic-floquet.md) |
+| CII23.09 | Hamiltonian Newton potential, canonical q,p, energy ∂tH, autonomous only | pendalaman | R5b §6.5 hlm.237–240 | Terbit: [CII23 C](ch23-01c-hamiltonian.md) |
+| CII23.10 | Linear Hamiltonian JS, symplectic invariant XᵀJX=J, trace zero and determinant one | pendalaman | R5b §6.5 hlm.237–240,243 | Terbit: [CII23 C](ch23-01c-hamiltonian.md) |
+| CII23.11 | Symplectic reciprocal/conjugate spectrum and multiplicity, bounded/unstable modes, energy caveat | pendalaman | R5b §6.5 hlm.237–240,243 | Terbit: [CII23 C](ch23-01c-hamiltonian.md) |
+| CII23.12 | Asesmen nonhomogeneous, periodic/Fredholm/Floquet and Hamiltonian | asesmen | R5b §6.5 hlm.228–243 | Terbit: [CII23 D](ch23-01d-mastery.md) |
 
 ### CII24 — Sintesis Calculus II dan gerbang akhir
 
 | ID | Sasaran | Tingkat | Sumber cetak | Status |
 |---|---|---|---|---|
-| CII24.01 | Sintesis pemilihan teknik integral, aplikasi geometri, improper dan galat with explicit hypotheses | pendalaman | R6 Ch1–10 hlm.11–240; R4 Ch19 hlm.363–408; R3 XX–XXIII hlm.227–275 | Terbuka |
-| CII24.02 | Sintesis sequence/series/Taylor, analytic vs formal, multivariable/complex/ODE cross-links and proof boundaries | pendalaman | R6 Ch11–17 hlm.243–352; R4 Ch20–30 hlm.411–606; R5b Ch6–7 hlm.192–296; R7 VIII Supplement hlm.462–486 | Terbuka |
-| CII24.03 | Masalah rekreasional pursuit/regular polygon spiral, laju dan minimal path, Zeno dan time-reversal ambiguity (matematika tanpa komputasi) | pendalaman | R3 Appendix hlm.296–304; R5b §7.4 hlm.276–284 | Terbuka |
-| CII24.04 | Recreational limit/series paradox, stair-step arc vs uniform limit, fractal area/perimeter, attached cubes dan correction tetrahedron | pendalaman | R3 Appendix hlm.304–308; R4 Ch24 hlm.499–525 | Terbuka |
-| CII24.05 | Recreational extremum casebook, reflection/AM–GM/Heron/minimal route, constrained domain, isoperimetric as stated theorem and historic questions | pendalaman | R3 Appendix hlm.308–317; R3 XI,XVI hlm.116–131,184–190 | Terbuka |
-| CII24.06 | Recreational cylinder intersection/Cavalieri/cork, centroid, rolling cycloid/hypocycloid, area and geometric alternatives | pendalaman | R3 Appendix hlm.315–325; R4 Ch19 Appendix hlm.402–408 | Terbuka |
-| CII24.07 | Audit hipotesis, koreksi sumber dan remedi lintas bab; readiness vs mastery, review earlier domains | pendalaman | R6 Ch1–17 hlm.11–352; R4 Ch16–17,19–30 hlm.324–338,363–606; R3/R5b/R7 analisis lanjut | Terbuka |
-| CII24.08 | Evaluasi akhir seluruh Calculus II dengan derivation, applications, counterexamples and solutions | asesmen | R6 Ch1–17 hlm.11–352; R4 Ch16–17,19–30 hlm.324–338,363–606; R3/R5b/R7 scopes actual | Terbuka |
+| CII24.01 | Sintesis pemilihan teknik integral, aplikasi geometri, improper dan galat with explicit hypotheses | pendalaman | R6 Ch1–10 hlm.11–240; R4 Ch19 hlm.363–408; R3 XX–XXIII hlm.227–275 | Terbit: [CII24 A](ch24-01a-synthesis.md) |
+| CII24.02 | Sintesis sequence/series/Taylor, analytic vs formal, multivariable/complex/ODE cross-links and proof boundaries | pendalaman | R6 Ch11–17 hlm.243–352; R4 Ch20–30 hlm.411–606; R5b Ch6–7 hlm.192–296; R7 VIII Supplement hlm.462–486 | Terbit: [CII24 A](ch24-01a-synthesis.md) |
+| CII24.03 | Masalah rekreasional pursuit/regular polygon spiral, laju dan minimal path, Zeno dan time-reversal ambiguity (matematika tanpa komputasi) | pendalaman | R3 Appendix hlm.296–304; R5b §7.4 hlm.276–284 | Terbit: [CII24 B](ch24-01b-recreational-limits.md) |
+| CII24.04 | Recreational limit/series paradox, stair-step arc vs uniform limit, fractal area/perimeter, attached cubes dan correction tetrahedron | pendalaman | R3 Appendix hlm.304–308; R4 Ch24 hlm.499–525 | Terbit: [CII24 B](ch24-01b-recreational-limits.md) |
+| CII24.05 | Recreational extremum casebook, reflection/AM–GM/Heron/minimal route, constrained domain, isoperimetric as stated theorem and historic questions | pendalaman | R3 Appendix hlm.308–317; R3 XI,XVI hlm.116–131,184–190 | Terbit: [CII24 C](ch24-01c-recreational-extrema.md) |
+| CII24.06 | Recreational cylinder intersection/Cavalieri/cork, centroid, rolling cycloid/hypocycloid, area and geometric alternatives | pendalaman | R3 Appendix hlm.315–325; R4 Ch19 Appendix hlm.402–408 | Terbit: [CII24 C](ch24-01c-recreational-extrema.md) |
+| CII24.07 | Audit hipotesis, koreksi sumber dan remedi lintas bab; readiness vs mastery, review earlier domains | pendalaman | R6 Ch1–17 hlm.11–352; R4 Ch16–17,19–30 hlm.324–338,363–606; R3/R5b/R7 analisis lanjut | Terbit: [CII24 D](ch24-01d-validity-audit.md) |
+| CII24.08 | Evaluasi akhir seluruh Calculus II dengan derivation, applications, counterexamples and solutions | asesmen | R6 Ch1–17 hlm.11–352; R4 Ch16–17,19–30 hlm.324–338,363–606; R3/R5b/R7 scopes actual | Terbit: [CII24 E](ch24-01e-final-mastery.md) |
 
+
+## Gerbang akhir
+
+Seluruh 245 unit memiliki bukti dengan heading kanonik. `python tools/check_calculus_2.py --require-complete` diwajibkan pada CI bersama keempat domain lain. [Audit hipotesis dan remedi](ch24-01d-validity-audit.md) serta [evaluasi akhir 96+4](ch24-01e-final-mastery.md) melengkapi pemeriksaan. Seluruh lima domain: 942/942 entri/unit sesuai penyebut masing-masing. Komputasi tetap ditunda. Bukti build dan deployment melekat pada workflow commit final.

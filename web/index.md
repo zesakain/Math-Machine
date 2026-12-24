@@ -2,7 +2,7 @@
 
 ## Satu perjalanan matematika, lima domain
 
-Buku ajar terbuka dalam pengembangan, dengan penjelasan bahasa Indonesia yang berangkat dari prinsip pertama. Mulai dari bilangan, logika dan geometri dasar, lalu bangun pemahaman matematis menuju kalkulus dan linear algebra.
+Buku ajar terbuka, dengan penjelasan bahasa Indonesia yang berangkat dari prinsip pertama. Mulai dari bilangan, logika dan geometri dasar, lalu bangun pemahaman matematis menuju kalkulus dan linear algebra.
 
 **Mulai dari [Basic Math](basic-math/index.md)** apabila belum menyelesaikan aritmetika, aljabar elementer dan geometri.
 
@@ -26,7 +26,7 @@ Buku ajar terbuka dalam pengembangan, dengan penjelasan bahasa Indonesia yang be
 
 -   **05 — [Calculus II](calculus-2/index.md)**
 
-    Integrasi lanjut, deret, Taylor, parametrik dan polar.
+    Integrasi lanjut, deret, analisis real dan kompleks, kalkulus multivariabel serta sistem diferensial.
 
 </div>
 
@@ -36,4 +36,4 @@ Setiap bab mengajarkan istilah dan asal-usulnya, intuisi, epistemologi, batas de
 
 [Kurikulum lengkap fase matematika](curriculum.md) · [Kredit akademik dan referensi](references.md) · [Baca naskah monolitik yang tersedia](book.md)
 
-Naskah **Basic Math** telah meliputi 255/255 entri bukti sumber; [lihat audit cakupan](basic-math/coverage.md). Kelengkapan naskah tidak otomatis berarti penguasaan pembaca. Precalculus telah dimulai; buka [peta pembelajaran dan bab pertama](precalculus/index.md). Tiga domain setelahnya masih berupa peta belajar. Materi komputasi ditunda; tidak ditampilkan di navigasi.
+**Kelima domain telah mempunyai naskah lengkap menurut peta cakupan masing-masing: 942/942 entri atau unit.** [Basic Math 255/255](basic-math/coverage.md) · [Precalculus 148/148](precalculus/coverage.md) · [Calculus I 147/147](calculus-1/coverage.md) · [Linear Algebra 147/147](linear-algebra/coverage.md) · [Calculus II 245/245](calculus-2/coverage.md). [Evaluasi akhir Calculus II dengan 96 soal dan empat tantangan](calculus-2/ch24-01e-final-mastery.md) siap dipakai. Kelengkapan naskah tidak otomatis berarti penguasaan pembaca. Materi komputasi ditunda dan tidak ditampilkan di navigasi.

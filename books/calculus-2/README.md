@@ -2,7 +2,7 @@
 
 **Prasyarat:** [Basic Math](../basic-math/README.md), [Precalculus](../precalculus/README.md), [Calculus I](../calculus-1/README.md) dan [Linear Algebra](../linear-algebra/README.md). Semua telah mencapai bukti naskah lengkap dan strict gate. Calculus II menuntaskan matematika lanjutan sesuai sumber pengguna, termasuk jembatan wajib Korman, tanpa memasukkan komputasi perangkat lunak.
 
-**CII-v1: 245 unit pedagogis dalam 24 bab, 214/245 unit telah memiliki bukti.** [Peta detail sumber, koreksi dan ledger](COVERAGE.md).
+**CII-v1: 245 unit pedagogis dalam 24 bab, 245/245 unit telah memiliki bukti, seluruh 24 bab selesai.** [Peta detail sumber, koreksi dan ledger](COVERAGE.md).
 
 ## Naskah terbit
 
@@ -71,7 +71,19 @@
 - [CII 21.1 A — ODE skalar orde pertama](ch21-01a-scalar-first-order.md)
 - [CII 21.1 B — Eksak, orde kedua dan gelombang](ch21-01b-exact-second-order-wave.md)
 - [CII 21.1 C — Evaluasi integratif ODE skalar](ch21-01c-mastery.md)
-- **Berikutnya:** CII 22.1 — Sistem diferensial linear homogen dan eksponensial matriks.
+- [CII 22.1 A — Mode homogen, kestabilan dan fundamental](ch22-01a-homogeneous-modes.md)
+- [CII 22.1 B — Eksponensial matriks dan Jordan](ch22-01b-matrix-exponential.md)
+- [CII 22.1 C — Evaluasi sistem homogen](ch22-01c-mastery.md)
+- [CII 23.1 A — Sistem tak homogen, Liouville dan adjoint](ch23-01a-nonhomogeneous-adjoint.md)
+- [CII 23.1 B — Monodromi, Fredholm, Massera dan Floquet](ch23-01b-periodic-floquet.md)
+- [CII 23.1 C — Hamiltonian dan struktur simplektik](ch23-01c-hamiltonian.md)
+- [CII 23.1 D — Evaluasi integratif sistem linear](ch23-01d-mastery.md)
+- [CII 24.1 A — Sintesis integral, deret dan jembatan](ch24-01a-synthesis.md)
+- [CII 24.1 B — Rekreasi lintasan, limit dan fraktal](ch24-01b-recreational-limits.md)
+- [CII 24.1 C — Rekreasi ekstrem, penampang dan kurva](ch24-01c-recreational-extrema.md)
+- [CII 24.1 D — Audit hipotesis dan remedi](ch24-01d-validity-audit.md)
+- [CII 24.1 E — Evaluasi akhir 96+4 soal dengan solusi](ch24-01e-final-mastery.md)
+- **Penutup:** Tidak ada unit CII-v1 terbuka; [evaluasi akhir dan remedi](ch24-01e-final-mastery.md).
 
 ## Urutan bab
 
