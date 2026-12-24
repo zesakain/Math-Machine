@@ -1,6 +1,6 @@
 # Audit cakupan Linear Algebra
 
-**LA-v1 — 147 unit pedagogis dalam 13 bab, 106/147 unit telah memiliki bukti naskah.**
+**LA-v1 — 147 unit pedagogis dalam 13 bab, 121/147 unit telah memiliki bukti naskah.**
 
 Peta ini dibekukan dari pembacaan aktual sumber Korman, bukan sekadar daftar isi. Unit merupakan kelompok konsep, pembuktian, metode, kasus batas, serta keluarga latihan. Basic Math/Precalculus/Calculus I tidak dihitung ulang. Bagian yang menggunakan teori dasar adalah jembatan dan menambah struktur aljabar yang baru. Status terbit hanya berubah setelah naskah, sumber halaman, bukti dan latihan diperiksa.
 
@@ -59,11 +59,11 @@ Sumber R5 mengandung beberapa pernyataan yang perlu hipotesis atau koreksi. Cata
 | LA07 — Eigenvalue, eigenspace dan diagonalization | 13 | 13 | 0 |
 | LA08 — Produk dalam, ortogonalitas dan proyeksi | 10 | 10 | 0 |
 | LA09 — Gram–Schmidt, QR, ortogonal matrices dan least squares | 11 | 11 | 0 |
-| LA10 — Simetri, spectral theorem, SVD dan bentuk kuadratik | 15 | 0 | 15 |
+| LA10 — Simetri, spectral theorem, SVD dan bentuk kuadratik | 15 | 15 | 0 |
 | LA11 — Ruang vektor abstrak dan ruang fungsi | 8 | 0 | 8 |
 | LA12 — Jordan, matriks diskret dan jembatan dinamika | 14 | 0 | 14 |
 | LA13 — Sintesis geometris, batas sumber dan gerbang akhir | 4 | 0 | 4 |
-| **Total** | **147** | **106** | **41** |
+| **Total** | **147** | **121** | **26** |
 
 ## Rincian unit
 
@@ -222,21 +222,21 @@ Sumber R5 mengandung beberapa pernyataan yang perlu hipotesis atau koreksi. Cata
 
 | ID | Unit pedagogis | Tingkat | Sumber aktual | Status |
 |---|---|---|---|---|
-| LA10.01 | Self-adjoint/symmetric in orthonormal basis, Gram matrix general change AᵀG=GA | pendalaman | R5a §5.5 hlm. 162–172 (koreksi p164); §5.4 hlm. 155–161 | Terbuka |
-| LA10.02 | Real eigenvalues symmetric over R, distinct eigenspaces orthogonal, complex proof caveat | pendalaman | R5a §5.5 hlm. 162–172 | Terbuka |
-| LA10.03 | Spectral theorem proof by invariant orthogonal complement induction, normalization | pendalaman | R5a §5.5 hlm. 162–172 | Terbuka |
-| LA10.04 | Orthogonal diagonalization, spectral projectors, powers and repeated spaces | pendalaman | R5a §5.5 hlm. 162–172 | Terbuka |
-| LA10.05 | AᵀA PSD and AAᵀ spectra relation for λ>0; singular value construction | pendalaman | R5a §5.5 hlm. 168–172 (koreksi zero eigenvector) | Terbuka |
-| LA10.06 | SVD full/reduced and rectangular/rank-deficient, orthonormal completion, reconstruction | pendalaman | R5a §5.5 hlm. 168–172 | Terbuka |
-| LA10.07 | SVD geometry/action, rank/pseudoinverse/least squares relation (pseudoinverse enrichment) | pendalaman | R5a §5.5 hlm. 168–172; §5.2 hlm. 134–143 | Terbuka |
-| LA10.08 | Quadratic form symmetric representation, cross coefficient split, geometry of diagonal form | pendalaman | R5a §5.6 hlm. 173–184 | Terbuka |
-| LA10.09 | Congruence vs similarity, canonical signs, Sylvester law inertia proof by dimension | pendalaman | R5a §5.6 hlm. 173–184 | Terbuka |
-| LA10.10 | Positive/negative definite and semi-definite, spectrum test, Hilbert matrix as integral Gram | pendalaman | R5a §5.6 hlm. 173–184 | Terbuka |
-| LA10.11 | Sylvester criterion via LDLᵀ, leading vs arbitrary principal minors, SPD submatrices | pendalaman | R5b §7.1 hlm. 254–263 | Terbuka |
-| LA10.12 | Rayleigh quotient x≠0, min/max and equality eigenspaces; symmetric spectral | pendalaman | R5a §5.6 hlm. 180–184 | Terbuka |
-| LA10.13 | Simultaneous congruence diagonalization symmetric pair with SPD one, whitening proof | pendalaman | R5a §5.6 hlm. 173–184 | Terbuka |
-| LA10.14 | Generalized symmetric eigenproblem Ax=λBx with SPD B, B-unit basis and generalized Rayleigh | pendalaman | R5b §7.5 hlm. 288–291 (koreksi nonsymmetric B⁻¹A) | Terbuka |
-| LA10.15 | Evaluasi spectral theorem/SVD/inertia/Sylvester/generalized eigen and proof | asesmen | R5a §§5.5–5.6 hlm. 162–184; R5b §7.1 hlm. 254–263, §7.5 hlm. 288–291 | Terbuka |
+| LA10.01 | Self-adjoint/symmetric in orthonormal basis, Gram matrix general change AᵀG=GA | pendalaman | R5a §5.5 hlm. 162–172 (koreksi p164); §5.4 hlm. 155–161 | Terbit: [LA10 A](ch10-01a-spectral-svd.md) |
+| LA10.02 | Real eigenvalues symmetric over R, distinct eigenspaces orthogonal, complex proof caveat | pendalaman | R5a §5.5 hlm. 162–172 | Terbit: [LA10 A](ch10-01a-spectral-svd.md) |
+| LA10.03 | Spectral theorem proof by invariant orthogonal complement induction, normalization | pendalaman | R5a §5.5 hlm. 162–172 | Terbit: [LA10 A](ch10-01a-spectral-svd.md) |
+| LA10.04 | Orthogonal diagonalization, spectral projectors, powers and repeated spaces | pendalaman | R5a §5.5 hlm. 162–172 | Terbit: [LA10 A](ch10-01a-spectral-svd.md) |
+| LA10.05 | AᵀA PSD and AAᵀ spectra relation for λ>0; singular value construction | pendalaman | R5a §5.5 hlm. 168–172 (koreksi zero eigenvector) | Terbit: [LA10 A](ch10-01a-spectral-svd.md) |
+| LA10.06 | SVD full/reduced and rectangular/rank-deficient, orthonormal completion, reconstruction | pendalaman | R5a §5.5 hlm. 168–172 | Terbit: [LA10 A](ch10-01a-spectral-svd.md) |
+| LA10.07 | SVD geometry/action, rank/pseudoinverse/least squares relation (pseudoinverse enrichment) | pendalaman | R5a §5.5 hlm. 168–172; §5.2 hlm. 134–143 | Terbit: [LA10 A](ch10-01a-spectral-svd.md) |
+| LA10.08 | Quadratic form symmetric representation, cross coefficient split, geometry of diagonal form | pendalaman | R5a §5.6 hlm. 173–184 | Terbit: [LA10 B](ch10-01b-quadratic-inertia.md) |
+| LA10.09 | Congruence vs similarity, canonical signs, Sylvester law inertia proof by dimension | pendalaman | R5a §5.6 hlm. 173–184 | Terbit: [LA10 B](ch10-01b-quadratic-inertia.md) |
+| LA10.10 | Positive/negative definite and semi-definite, spectrum test, Hilbert matrix as integral Gram | pendalaman | R5a §5.6 hlm. 173–184 | Terbit: [LA10 B](ch10-01b-quadratic-inertia.md) |
+| LA10.11 | Sylvester criterion via LDLᵀ, leading vs arbitrary principal minors, SPD submatrices | pendalaman | R5b §7.1 hlm. 254–263 | Terbit: [LA10 B](ch10-01b-quadratic-inertia.md) |
+| LA10.12 | Rayleigh quotient x≠0, min/max and equality eigenspaces; symmetric spectral | pendalaman | R5a §5.6 hlm. 180–184 | Terbit: [LA10 C](ch10-01c-generalized-eigen.md) |
+| LA10.13 | Simultaneous congruence diagonalization symmetric pair with SPD one, whitening proof | pendalaman | R5a §5.6 hlm. 173–184 | Terbit: [LA10 C](ch10-01c-generalized-eigen.md) |
+| LA10.14 | Generalized symmetric eigenproblem Ax=λBx with SPD B, B-unit basis and generalized Rayleigh | pendalaman | R5b §7.5 hlm. 288–291 (koreksi nonsymmetric B⁻¹A) | Terbit: [LA10 C](ch10-01c-generalized-eigen.md) |
+| LA10.15 | Evaluasi spectral theorem/SVD/inertia/Sylvester/generalized eigen and proof | asesmen | R5a §§5.5–5.6 hlm. 162–184; R5b §7.1 hlm. 254–263, §7.5 hlm. 288–291 | Terbit: [LA10 D](ch10-01d-mastery.md) |
 
 ### LA11 — Ruang vektor abstrak dan ruang fungsi
 

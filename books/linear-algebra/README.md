@@ -4,7 +4,7 @@
 
 ## Status naskah
 
-**LA-v1 — 147 unit pedagogis dalam 13 bab; 106 unit telah memiliki bukti.** [Peta lengkap dan ledger](COVERAGE.md). Penyebut dibekukan dari sumber yang telah dibaca aktual. Struktur berangkat dari sistem linear dan kombinasi vektor, menuju matriks, representasi ruang, determinan, spectral theory, ortogonalitas, SVD, quadratic forms, Jordan dan recurrence, dengan bukti dan aplikasi matematis tanpa perangkat lunak.
+**LA-v1 — 147 unit pedagogis dalam 13 bab; 121 unit telah memiliki bukti.** [Peta lengkap dan ledger](COVERAGE.md). Penyebut dibekukan dari sumber yang telah dibaca aktual. Struktur berangkat dari sistem linear dan kombinasi vektor, menuju matriks, representasi ruang, determinan, spectral theory, ortogonalitas, SVD, quadratic forms, Jordan dan recurrence, dengan bukti dan aplikasi matematis tanpa perangkat lunak.
 
 - [LA 1.1 A — Sistem linear dan eliminasi Gaussian](ch01-01a-gaussian-elimination.md)
 - [LA 1.1 B — Vektor dan struktur sistem linear](ch01-01b-vector-system-structure.md)
@@ -33,7 +33,11 @@
 - [LA 9.1 A — Gram–Schmidt, QR dan matriks ortogonal](ch09-01a-gram-schmidt-qr.md)
 - [LA 9.1 B — Kuadrat terkecil, proyeksi dan pemodelan](ch09-01b-least-squares.md)
 - [LA 9.1 C — Evaluasi integratif ortogonalitas dan least squares](ch09-01c-mastery.md)
-- **Berikutnya:** LA 10.1 — Teorema spektral, SVD dan bentuk kuadratik.
+- [LA 10.1 A — Teorema spektral, SVD dan pseudoinvers](ch10-01a-spectral-svd.md)
+- [LA 10.1 B — Bentuk kuadratik, inersia dan Sylvester](ch10-01b-quadratic-inertia.md)
+- [LA 10.1 C — Hasil bagi Rayleigh, kongruensi dan generalized eigen](ch10-01c-generalized-eigen.md)
+- [LA 10.1 D — Evaluasi integratif spektral dan bentuk kuadratik](ch10-01d-mastery.md)
+- **Berikutnya:** LA 11.1 — Ruang vektor abstrak, integral dan polinomial Legendre.
 
 ## Urutan bab
 

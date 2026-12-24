@@ -1236,5 +1236,178 @@
     ],
     "audit": "Actual R5a §§5.2–5.3.2 pp134–154. Cumulative projection, GS/QR, orthogonal matrix and Hadamard theorem, least squares full/rank-deficient, independently checked exact numerical and proof problems.",
     "assessment": "24+4 original practice/evaluation questions with separate full solutions; exact checks."
+  },
+  "LA10.01": {
+    "source_pages": "R5a §5.5 hlm. 162–172 (koreksi p164); §5.4 hlm. 155–161",
+    "manuscript": [
+      {
+        "path": "books/linear-algebra/ch10-01a-spectral-svd.md",
+        "heading": "LA10.01 — Self-adjoint dan matriks simetris"
+      }
+    ],
+    "audit": "Actual R5a §§5.4–5.5 pp155–172 including source exercises; self-adjoint matrix Gram condition AᵀG=GA, real eigen proof, complex Hermitian and skew boundary, invariant complement spectral induction, grouped projectors, PSD/PD roots, AᵀA/AAᵀ positive eigenspace isomorphism, full/thin/compact SVD rectangular rank deficient, geometry and min norm pseudoinverse. Correction source pp164/168–170.",
+    "assessment": "52+10 original practice/evaluation questions with separate full solutions; exact checks."
+  },
+  "LA10.02": {
+    "source_pages": "R5a §5.5 hlm. 162–172",
+    "manuscript": [
+      {
+        "path": "books/linear-algebra/ch10-01a-spectral-svd.md",
+        "heading": "LA10.02 — Nilai eigen real dan arah eigen ortogonal"
+      }
+    ],
+    "audit": "Actual R5a §§5.4–5.5 pp155–172 including source exercises; self-adjoint matrix Gram condition AᵀG=GA, real eigen proof, complex Hermitian and skew boundary, invariant complement spectral induction, grouped projectors, PSD/PD roots, AᵀA/AAᵀ positive eigenspace isomorphism, full/thin/compact SVD rectangular rank deficient, geometry and min norm pseudoinverse. Correction source pp164/168–170.",
+    "assessment": "52+10 original practice/evaluation questions with separate full solutions; exact checks."
+  },
+  "LA10.03": {
+    "source_pages": "R5a §5.5 hlm. 162–172",
+    "manuscript": [
+      {
+        "path": "books/linear-algebra/ch10-01a-spectral-svd.md",
+        "heading": "LA10.03 — Teorema spektral real"
+      }
+    ],
+    "audit": "Actual R5a §§5.4–5.5 pp155–172 including source exercises; self-adjoint matrix Gram condition AᵀG=GA, real eigen proof, complex Hermitian and skew boundary, invariant complement spectral induction, grouped projectors, PSD/PD roots, AᵀA/AAᵀ positive eigenspace isomorphism, full/thin/compact SVD rectangular rank deficient, geometry and min norm pseudoinverse. Correction source pp164/168–170.",
+    "assessment": "52+10 original practice/evaluation questions with separate full solutions; exact checks."
+  },
+  "LA10.04": {
+    "source_pages": "R5a §5.5 hlm. 162–172",
+    "manuscript": [
+      {
+        "path": "books/linear-algebra/ch10-01a-spectral-svd.md",
+        "heading": "LA10.04 — Diagonalisasi ortogonal, bentuk kuadrat, dan spektrum"
+      }
+    ],
+    "audit": "Actual R5a §§5.4–5.5 pp155–172 including source exercises; self-adjoint matrix Gram condition AᵀG=GA, real eigen proof, complex Hermitian and skew boundary, invariant complement spectral induction, grouped projectors, PSD/PD roots, AᵀA/AAᵀ positive eigenspace isomorphism, full/thin/compact SVD rectangular rank deficient, geometry and min norm pseudoinverse. Correction source pp164/168–170.",
+    "assessment": "52+10 original practice/evaluation questions with separate full solutions; exact checks."
+  },
+  "LA10.05": {
+    "source_pages": "R5a §5.5 hlm. 168–172 (koreksi zero eigenvector)",
+    "manuscript": [
+      {
+        "path": "books/linear-algebra/ch10-01a-spectral-svd.md",
+        "heading": "LA10.05 — Matriks Gram produk dan nilai singular"
+      }
+    ],
+    "audit": "Actual R5a §§5.4–5.5 pp155–172 including source exercises; self-adjoint matrix Gram condition AᵀG=GA, real eigen proof, complex Hermitian and skew boundary, invariant complement spectral induction, grouped projectors, PSD/PD roots, AᵀA/AAᵀ positive eigenspace isomorphism, full/thin/compact SVD rectangular rank deficient, geometry and min norm pseudoinverse. Correction source pp164/168–170.",
+    "assessment": "52+10 original practice/evaluation questions with separate full solutions; exact checks."
+  },
+  "LA10.06": {
+    "source_pages": "R5a §5.5 hlm. 168–172",
+    "manuscript": [
+      {
+        "path": "books/linear-algebra/ch10-01a-spectral-svd.md",
+        "heading": "LA10.06 — SVD penuh dan ringkas"
+      }
+    ],
+    "audit": "Actual R5a §§5.4–5.5 pp155–172 including source exercises; self-adjoint matrix Gram condition AᵀG=GA, real eigen proof, complex Hermitian and skew boundary, invariant complement spectral induction, grouped projectors, PSD/PD roots, AᵀA/AAᵀ positive eigenspace isomorphism, full/thin/compact SVD rectangular rank deficient, geometry and min norm pseudoinverse. Correction source pp164/168–170.",
+    "assessment": "52+10 original practice/evaluation questions with separate full solutions; exact checks."
+  },
+  "LA10.07": {
+    "source_pages": "R5a §5.5 hlm. 168–172; §5.2 hlm. 134–143",
+    "manuscript": [
+      {
+        "path": "books/linear-algebra/ch10-01a-spectral-svd.md",
+        "heading": "LA10.07 — Geometri SVD, rank, dan pseudoinvers"
+      }
+    ],
+    "audit": "Actual R5a §§5.4–5.5 pp155–172 including source exercises; self-adjoint matrix Gram condition AᵀG=GA, real eigen proof, complex Hermitian and skew boundary, invariant complement spectral induction, grouped projectors, PSD/PD roots, AᵀA/AAᵀ positive eigenspace isomorphism, full/thin/compact SVD rectangular rank deficient, geometry and min norm pseudoinverse. Correction source pp164/168–170.",
+    "assessment": "52+10 original practice/evaluation questions with separate full solutions; exact checks."
+  },
+  "LA10.08": {
+    "source_pages": "R5a §5.6 hlm. 173–184",
+    "manuscript": [
+      {
+        "path": "books/linear-algebra/ch10-01b-quadratic-inertia.md",
+        "heading": "LA10.08 — Bentuk kuadrat dan representasi simetris"
+      }
+    ],
+    "audit": "Actual R5a §5.6 pp173–184 and official R5b §7.1 pp254–257,260–261 algebra/exercises; forms symmetric representation and polarization, congruence and inertia by dimension max positive subspace, classification degenerate conics and Hilbert Gram positivity, LDL proof via Schur, Sylvester positive/negative definite and all principal PSD via epsilon expansion, corrections p177/p179/p256. Rayleigh and generalized next.",
+    "assessment": "54+10 original practice/evaluation questions with separate full solutions; exact checks."
+  },
+  "LA10.09": {
+    "source_pages": "R5a §5.6 hlm. 173–184",
+    "manuscript": [
+      {
+        "path": "books/linear-algebra/ch10-01b-quadratic-inertia.md",
+        "heading": "LA10.09 — Perubahan koordinat, kongruensi, dan hukum inersia"
+      }
+    ],
+    "audit": "Actual R5a §5.6 pp173–184 and official R5b §7.1 pp254–257,260–261 algebra/exercises; forms symmetric representation and polarization, congruence and inertia by dimension max positive subspace, classification degenerate conics and Hilbert Gram positivity, LDL proof via Schur, Sylvester positive/negative definite and all principal PSD via epsilon expansion, corrections p177/p179/p256. Rayleigh and generalized next.",
+    "assessment": "54+10 original practice/evaluation questions with separate full solutions; exact checks."
+  },
+  "LA10.10": {
+    "source_pages": "R5a §5.6 hlm. 173–184",
+    "manuscript": [
+      {
+        "path": "books/linear-algebra/ch10-01b-quadratic-inertia.md",
+        "heading": "LA10.10 — Klasifikasi bentuk, geometri, dan bentuk Gram"
+      }
+    ],
+    "audit": "Actual R5a §5.6 pp173–184 and official R5b §7.1 pp254–257,260–261 algebra/exercises; forms symmetric representation and polarization, congruence and inertia by dimension max positive subspace, classification degenerate conics and Hilbert Gram positivity, LDL proof via Schur, Sylvester positive/negative definite and all principal PSD via epsilon expansion, corrections p177/p179/p256. Rayleigh and generalized next.",
+    "assessment": "54+10 original practice/evaluation questions with separate full solutions; exact checks."
+  },
+  "LA10.11": {
+    "source_pages": "R5b §7.1 hlm. 254–263",
+    "manuscript": [
+      {
+        "path": "books/linear-algebra/ch10-01b-quadratic-inertia.md",
+        "heading": "LA10.11 — LDL, kriteria Sylvester, dan minor utama"
+      }
+    ],
+    "audit": "Actual R5a §5.6 pp173–184 and official R5b §7.1 pp254–257,260–261 algebra/exercises; forms symmetric representation and polarization, congruence and inertia by dimension max positive subspace, classification degenerate conics and Hilbert Gram positivity, LDL proof via Schur, Sylvester positive/negative definite and all principal PSD via epsilon expansion, corrections p177/p179/p256. Rayleigh and generalized next.",
+    "assessment": "54+10 original practice/evaluation questions with separate full solutions; exact checks."
+  },
+  "LA10.12": {
+    "source_pages": "R5a §5.6 hlm. 180–184",
+    "manuscript": [
+      {
+        "path": "books/linear-algebra/ch10-01c-generalized-eigen.md",
+        "heading": "1. Hasil bagi Rayleigh dan nilai ekstrem (LA10.12)"
+      }
+    ],
+    "audit": "Actual R5a §5.6 pp173–184 and R5b §7.5 pp288–291; Rayleigh extremum equality entire eigenspaces, whitening congruence symmetric pair, B-orthonormal basis for SPD B, generalized eigen and quotient, non-symmetric B⁻¹A similar to symmetric, reciprocal eigenproblem invertible cases and singular/indefinite counterexamples. Corrections pp179/181/288–291, no differential geometry claim.",
+    "assessment": "46+10 original practice/evaluation questions with separate full solutions; exact checks."
+  },
+  "LA10.13": {
+    "source_pages": "R5a §5.6 hlm. 173–184",
+    "manuscript": [
+      {
+        "path": "books/linear-algebra/ch10-01c-generalized-eigen.md",
+        "heading": "2. Diagonalisasi serentak melalui kongruensi (LA10.13)"
+      }
+    ],
+    "audit": "Actual R5a §5.6 pp173–184 and R5b §7.5 pp288–291; Rayleigh extremum equality entire eigenspaces, whitening congruence symmetric pair, B-orthonormal basis for SPD B, generalized eigen and quotient, non-symmetric B⁻¹A similar to symmetric, reciprocal eigenproblem invertible cases and singular/indefinite counterexamples. Corrections pp179/181/288–291, no differential geometry claim.",
+    "assessment": "46+10 original practice/evaluation questions with separate full solutions; exact checks."
+  },
+  "LA10.14": {
+    "source_pages": "R5b §7.5 hlm. 288–291 (koreksi nonsymmetric B⁻¹A)",
+    "manuscript": [
+      {
+        "path": "books/linear-algebra/ch10-01c-generalized-eigen.md",
+        "heading": "3. Masalah nilai eigen tergeneralisasi simetris (LA10.14)"
+      }
+    ],
+    "audit": "Actual R5a §5.6 pp173–184 and R5b §7.5 pp288–291; Rayleigh extremum equality entire eigenspaces, whitening congruence symmetric pair, B-orthonormal basis for SPD B, generalized eigen and quotient, non-symmetric B⁻¹A similar to symmetric, reciprocal eigenproblem invertible cases and singular/indefinite counterexamples. Corrections pp179/181/288–291, no differential geometry claim.",
+    "assessment": "46+10 original practice/evaluation questions with separate full solutions; exact checks."
+  },
+  "LA10.15": {
+    "source_pages": "R5a §§5.5–5.6 hlm. 162–184; R5b §7.1 hlm. 254–263, §7.5 hlm. 288–291",
+    "manuscript": [
+      {
+        "path": "books/linear-algebra/ch10-01d-mastery.md",
+        "heading": "2. Soal utama"
+      },
+      {
+        "path": "books/linear-algebra/ch10-01d-mastery.md",
+        "heading": "3. Tantangan opsional"
+      },
+      {
+        "path": "books/linear-algebra/ch10-01d-mastery.md",
+        "heading": "9. Gerbang penguasaan dan sumber"
+      }
+    ],
+    "audit": "Actual R5a §§5.5–5.6 pp162–184, R5b §§7.1,7.5 pp254–263,288–291. Cumulative spectral induction, SVD geometry/minimum-norm solution, inertia/Sylvester/Hilbert and generalized Rayleigh, independent exact numeric and proof checks.",
+    "assessment": "24+4 original practice/evaluation questions with separate full solutions; exact checks."
   }
 }

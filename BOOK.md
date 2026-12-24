@@ -143286,6 +143286,2923 @@ Kredit sumber aktual R5a Philip Korman, manuscript 15 Agustus 2023, §§5.2–5.
 
 [Kembali ke peta Linear Algebra](books/linear-algebra/README.md).
 
+### Bab 10.1 A — Teorema spektral dan dekomposisi nilai singular
+
+Matriks umum tidak selalu dapat didiagonalisasi. Namun matriks real simetris memiliki perilaku yang jauh lebih teratur: terdapat basis eigen ortonormal. Kemudian kita akan memanfaatkan keteraturan ini untuk memfaktorkan matriks persegi panjang, bahkan jika matriks tersebut singular.
+
+**Rujukan utama:** R5a, Philip Korman, *Lectures on Linear Algebra and its Applications*, revisi 15 Agustus 2023, §5.5 halaman cetak 162–172 (PDF 168–178), serta konteks representasi transformasi dalam §5.4 halaman 155–162 (PDF 161–168). Seluruh halaman dan latihan diperiksa. Penjelasan, pembuktian tambahan, contoh, dan latihan di bawah disusun mandiri. Bagian pseudoinvers merupakan pengayaan yang diturunkan dari SVD dan least squares sebelumnya.
+
+#### LA10.01 — Self-adjoint dan matriks simetris
+
+##### Bentuk koordinat dan struktur intrinsik
+
+Matriks real persegi $A$ disebut **simetris** apabila $A^T=A$, yakni $a_{ij}=a_{ji}$ pada semua posisi. Kata simetri berasal dari Yunani *symmetria*, ukuran yang bersesuaian.
+
+Untuk hasil kali titik biasa, kita sudah mengetahui
+
+```math
+(Ax)\cdot y=x\cdot(A^Ty).
+```
+
+Jika $A$ simetris, persamaan ini menjadi
+
+```math
+(Ax)\cdot y=x\cdot(Ay).
+```
+
+Jadi menerapkan $A$ pada argumen pertama hasil kali titik sama dengan menerapkannya pada argumen kedua.
+
+Kita dapat mengungkapkan sifat tersebut tanpa terlebih dahulu memilih koordinat. Misalkan $W$ ruang bagian Euclidean dan $T:W\to W$ transformasi linear. Transformasi disebut **self-adjoint** jika untuk semua $x,y\in W$,
+
+```math
+\langle Tx,y\rangle=\langle x,Ty\rangle.
+```
+
+Istilah *adjoint* berkaitan dengan Latin *adiungere*, menghubungkan. *Self-adjoint* berarti operator yang merupakan adjoint dirinya sendiri. Sifat ini bergantung pada hasil kali dalam yang digunakan, tetapi tidak pada pilihan daftar basis untuk mewakili operator.
+
+##### Kapan matriks representasi simetris?
+
+Pilih basis ortonormal $u_1,\ldots,u_p$ bagi $W$. Jika $x,y$ memiliki koordinat $c,d$, maka hasil kali dalam sama dengan $c^Td$, karena $u_i\cdot u_j$ bernilai satu untuk $i=j$ dan nol untuk $i\ne j$.
+
+Namakan $M$ matriks representasi $T$ dalam basis tersebut. Koordinat $Tx$ adalah $Mc$. Maka
+
+```math
+\langle Tx,y\rangle=c^TM^Td,\qquad
+\langle x,Ty\rangle=c^TMd.
+```
+
+Jika $T$ self-adjoint, kedua hasil sama untuk semua $c,d$. Pilih $c=e_i,d=e_j$, sehingga setiap entri $M^T-M$ harus nol. Jadi $M^T=M$.
+
+Arah sebaliknya juga langsung: jika $M$ simetris, kedua ekspresi sama untuk semua koordinat. Maka
+
+```math
+T\text{ self-adjoint}
+\quad\Longleftrightarrow\quad
+[T]_{\mathcal B}\text{ simetris jika }\mathcal B\text{ ortonormal}.
+```
+
+Basis ortonormal adalah syarat penting dalam rumusan ini.
+
+##### Basis tidak ortonormal dan matriks Gram
+
+Jika basis $u_1,\ldots,u_p$ tidak ortonormal, definisikan matriks Gram $G$ dengan $G_{ij}=\langle u_i,u_j\rangle$.
+
+Untuk $x=\sum_i c_iu_i$ dan $y=\sum_j d_ju_j$, bilinearitas memberi
+
+```math
+\langle x,y\rangle=\sum_{i,j}c_id_jG_{ij}=c^TGd.
+```
+
+Jadi jika $M$ matriks representasi $T$ dalam basis tersebut, kondisi self-adjoint menjadi
+
+```math
+(Mc)^TGd=c^TG(Md)\quad\text{untuk semua }c,d.
+```
+
+Hal ini ekuivalen dengan
+
+```math
+M^TG=GM.
+```
+
+Matriks Gram simetris dan positif definit karena basis independen: untuk $c\ne0$, vektor $x=\sum_i c_iu_i$ bukan nol, sehingga $c^TGc=\|x\|^2\gt 0$.
+
+Jika $G=I$, kita memperoleh kembali syarat $M^T=M$. Untuk basis yang tidak ortonormal, mengganti $G$ dengan $I$ akan mengubah makna hasil kali dalam.
+
+##### Contoh tandingan
+
+Ambil operator $T(x,y)=(x,2y)$ di $\mathbb R^2$. Matriks standar $D=\operatorname{diag}(1,2)$ simetris, sehingga $T$ self-adjoint terhadap hasil kali titik biasa.
+
+Pilih basis baru $u_1=(1,0)^T$, $u_2=(1,1)^T$.
+
+```math
+P=\begin{bmatrix}1&1\\0&1\end{bmatrix},\qquad
+M=P^{-1}DP=\begin{bmatrix}1&-1\\0&2\end{bmatrix}.
+```
+
+Matriks $M$ tidak simetris. Tetapi operator $T$ tetap self-adjoint.
+
+Matriks Gram basis baru adalah
+
+```math
+G=P^TP=\begin{bmatrix}1&1\\1&2\end{bmatrix}.
+```
+
+Hitung
+
+```math
+GM=\begin{bmatrix}1&1\\1&3\end{bmatrix}=M^TG.
+```
+
+Kondisi yang tepat dipenuhi. Jadi pernyataan dalam R5a p164 bahwa representasi self-adjoint simetris dalam basis apa pun perlu dibatasi pada basis ortonormal, atau diganti dengan kondisi Gram untuk basis umum.
+
+**Dasar pengetahuan:** matriks mengkodekan operator setelah basis dipilih. Sifat operator tidak dapat disimpulkan dari pola entri tanpa memahami cara koordinat merepresentasikan geometri.
+
+#### LA10.02 — Nilai eigen real dan arah eigen ortogonal
+
+##### Mengapa nilai eigen harus real?
+
+Untuk matriks real simetris $A$, kita ingin memastikan bahwa tidak ada nilai eigen nonreal, meskipun polinomial karakteristik awalnya diperiksa di $\mathbb C$.
+
+Perluas perkalian matriks ke vektor kompleks. Definisikan transpose konjugat $z^*=\overline z^T$. Untuk vektor kompleks, norma Hermitian memenuhi
+
+```math
+z^*z=\sum_i|z_i|^2\gt 0\quad(z\ne0).
+```
+
+Istilah **Hermitian** dinamai menurut Charles Hermite. Penggunaan konjugasi penting: $z^Tz$ dapat nol walaupun $z\ne0$, misalnya $z=(1,i)^T$.
+
+Karena $A$ real simetris, $A^*=A$. Jika $Az=\lambda z$, $z\ne0$, maka
+
+```math
+z^*Az=\lambda z^*z.
+```
+
+Bilangan $z^*Az$ real, karena
+
+```math
+\overline{z^*Az}=(z^*Az)^*=z^*A^*z=z^*Az.
+```
+
+Pecahan $\lambda=(z^*Az)/(z^*z)$ karenanya real. Ini membuktikan seluruh nilai eigen real dengan hasil kali dalam kompleks yang benar.
+
+Jika $\lambda$ real dan $z=u+iv$ adalah vektor eigen kompleks, karena $A$ real kita mempunyai $Au=\lambda u$ dan $Av=\lambda v$. Paling tidak satu dari $u,v$ bukan nol. Maka terdapat vektor eigen real yang sesuai.
+
+##### Ortogonalitas nilai eigen berbeda
+
+Ambil dua vektor eigen real $u,v$ dengan $\lambda,\mu$ berbeda. Karena $A$ self-adjoint,
+
+```math
+\lambda(u\cdot v)=(Au)\cdot v
+=u\cdot(Av)=\mu(u\cdot v).
+```
+
+Jadi $(\lambda-\mu)(u\cdot v)=0$. Karena $\lambda-\mu\ne0$, maka $u\cdot v=0$.
+
+Ini berlaku untuk setiap pasangan anggota ruang eigen berbeda. Di dalam satu ruang eigen berulang, vektor-vektor eigen tidak otomatis ortogonal. Kita dapat memakai Gram–Schmidt pada basis ruang tersebut karena kombinasi linear anggotanya tetap di ruang eigen.
+
+Contoh
+
+```math
+A=\begin{bmatrix}4&2\\2&1\end{bmatrix}
+```
+
+mempunyai nilai eigen $5,0$, dengan arah $(2,1)^T$ dan $(1,-2)^T$. Hasil kali titiknya $2-2=0$.
+
+##### Matriks antisimetri: pola kebalikan
+
+Sumber juga membahas matriks real antisimetri (*skew-symmetric*) $K^T=-K$. Karena $K^*=-K$, untuk vektor eigen kompleks $z$ kita mendapatkan
+
+```math
+z^*Kz=\lambda z^*z,\qquad
+\overline{z^*Kz}=z^*K^*z=-z^*Kz.
+```
+
+Maka $\overline\lambda=-\lambda$. Bagian real $\lambda$ nol: nilai eigen bisa nol atau murni imajiner.
+
+Jika ukuran ganjil, paling sedikit satu nilai eigen nol, sebagaimana telah dibuktikan melalui determinan pada LA05.07.
+
+Matriks $I+K$ dan $I-K$ selalu invertibel: jika salah satunya singular, $K$ akan memiliki nilai eigen $-1$ atau $1$, yang bukan murni imajiner dan bukan nol.
+
+##### Transformasi Cayley
+
+Definisikan
+
+```math
+Q=(I-K)(I+K)^{-1}.
+```
+
+Ini disebut transformasi Cayley dari matriks antisimetri. Karena $I-K$ dan $I+K$ keduanya polinomial dalam $K$, keduanya komutatif; inversnya juga komutatif dengan faktor tersebut.
+
+Transpose produk memberi
+
+```math
+Q^T=(I-K)^{-1}(I+K).
+```
+
+Maka
+
+```math
+Q^TQ=(I-K)^{-1}(I+K)(I-K)(I+K)^{-1}=I.
+```
+
+Karena $Q$ persegi, ia ortogonal. Transformasi ini memberi contoh bagaimana matriks antisimetri menghasilkan transformasi yang mempertahankan panjang dan sudut.
+
+#### LA10.03 — Teorema spektral real
+
+##### Pernyataan
+
+**Teorema spektral:** setiap matriks real simetris ukuran $n$ mempunyai basis ortonormal dari vektor eigen real.
+
+Istilah **spektrum** berasal dari Latin *spectrum*, tampakan; dalam konteks ini spektrum adalah himpunan nilai eigen suatu transformasi. Teorema spektral jauh lebih kuat daripada sekadar pernyataan semua nilai eigen real. Ia menjamin bahwa seluruh ruang dapat diuraikan menjadi arah eigen yang saling ortogonal.
+
+Kita akan membuktikannya secara induktif, bukan hanya dengan menghitung jumlah nilai eigen berbeda.
+
+##### Langkah pertama: adanya satu vektor eigen
+
+Untuk $n\ge1$, polinomial karakteristik berderajat $n$ mempunyai akar kompleks menurut teorema dasar aljabar.
+
+LA10.02 membuktikan bahwa akar tersebut real dan memiliki vektor eigen real tak nol. Normalisasikan vektor itu untuk memperoleh $u$ dengan $\|u\|=1$.
+
+##### Komplemen ortogonal yang invarian
+
+Misalkan $Au=\lambda u$. Definisikan
+
+```math
+W=\{x\in\mathbb R^n:x\cdot u=0\}=u^\perp.
+```
+
+Ruang bagian ini berdimensi $n-1$. Untuk setiap $x\in W$, kita mempunyai
+
+```math
+(Ax)\cdot u=x\cdot Au=\lambda(x\cdot u)=0.
+```
+
+Maka $Ax\in W$. Artinya, $W$ invarian terhadap $A$.
+
+Restriksi operator $T(x)=Ax$ ke $W$ tetap self-adjoint, karena untuk setiap $x,y\in W$, identitas hasil kali dalam masih berlaku.
+
+##### Induksi dimensi
+
+Kasus $n=1$ jelas: vektor satuan membentuk basis eigen.
+
+Andaikan teorema benar untuk ruang bagian dengan dimensi $n-1$. Pilih basis ortonormal dalam $W$, misalnya melalui Gram–Schmidt. Dalam basis ini, matriks representasi restriksi $T|_W$ adalah matriks real simetris ukuran $(n-1)\times(n-1)$, menurut LA10.01.
+
+Hipotesis induksi memberi basis ortonormal $u_2,\ldots,u_n$ dari vektor eigen restriksi tersebut. Karena $W$ invarian, mereka juga vektor eigen dari operator awal $A$. Mereka semua tegak lurus terhadap $u$.
+
+Gabungan $u,u_2,\ldots,u_n$ merupakan basis ortonormal $\mathbb R^n$, dan semua anggotanya vektor eigen $A$.
+
+Induksi selesai.
+
+Untuk dimensi nol, basis kosong menjadi kasus formal yang konsisten. Argumen mencari akar karakteristik hanya diterapkan pada dimensi positif.
+
+##### Representasi restriksi yang tepat
+
+Penting bahwa matriks restriksi tidak sekadar diperoleh dengan menghapus satu baris dan kolom dari matriks standar. Ruang $W$ mungkin tidak sejajar dengan sumbu koordinat standar.
+
+Jika $Q_W$ memiliki kolom basis ortonormal $W$, representasi restriksi adalah
+
+```math
+A_W=Q_W^TAQ_W.
+```
+
+Matriks tersebut berukuran $(n-1)\times(n-1)$, dan $(A_W)^T=Q_W^TA^TQ_W=A_W$. Invariansi memastikan $AQ_W=Q_W A_W$, sehingga matriks itu benar-benar merepresentasikan restriksi, bukan sekadar proyeksi dari operator yang keluar ruang.
+
+Dengan demikian proses induksi adalah proses pada operator yang dibatasi ke ruang lebih kecil, bukan penghapusan entri secara sembarang.
+
+#### LA10.04 — Diagonalisasi ortogonal, bentuk kuadrat, dan spektrum
+
+##### Diagonalisasi ortogonal
+
+Jika $u_1,\ldots,u_n$ adalah basis eigen ortonormal dan $Q=[u_1\ \cdots\ u_n]$, maka
+
+```math
+Q^TQ=I,\qquad Q^{-1}=Q^T.
+```
+
+Dengan $D=\operatorname{diag}(\lambda_1,\ldots,\lambda_n)$, persamaan $AQ=QD$ memberi
+
+```math
+Q^TAQ=D,\qquad A=QDQ^T.
+```
+
+Ini disebut diagonalisasi ortogonal. Kebalikannya juga benar: jika $A=QDQ^T$ dengan $Q$ ortogonal dan $D$ diagonal real, maka $A^T=Q D^TQ^T=A$, sehingga $A$ simetris.
+
+Jadi matriks real ortogonal-diagonalizable tepat merupakan matriks real simetris.
+
+##### Contoh numerik
+
+Ambil
+
+```math
+A=\begin{bmatrix}5&2\\2&2\end{bmatrix}.
+```
+
+Polinomial karakteristik $t^2-7t+6=(t-1)(t-6)$. Vektor eigen untuk satu adalah $(1,-2)^T$, dan untuk enam adalah $(2,1)^T$.
+
+Norma kedua vektor $\sqrt5$, hasil kali titik nol. Maka
+
+```math
+Q=\frac1{\sqrt5}\begin{bmatrix}1&2\\-2&1\end{bmatrix},\qquad D=\operatorname{diag}(1,6).
+```
+
+Verifikasi dengan ekspansi:
+
+```math
+A=\frac15\begin{bmatrix}1&-2\\-2&4\end{bmatrix}
++\frac65\begin{bmatrix}4&2\\2&1\end{bmatrix}
+=\begin{bmatrix}5&2\\2&2\end{bmatrix}.
+```
+
+##### Positif definit dan semidefinit
+
+Matriks real simetris disebut **positif definit** (*positive definite*, PD) jika semua nilai eigen positif. Disebut **positif semidefinit** (*positive semidefinite*, PSD) jika semua nilai eigen tidak negatif.
+
+Kata *definit* berasal dari Latin *definire*, membatasi atau menetapkan. Awalan *semi-* memberi makna bahwa nol diperbolehkan pada semidefinit.
+
+Untuk $A=QDQ^T$, misalkan $y=Q^Tx$. Maka $x^TAx=y^TDy$, sehingga
+
+```math
+x^TAx=\lambda_1y_1^2+\cdots+\lambda_ny_n^2.
+```
+
+Jika semua $\lambda_i\gt 0$ dan $x\ne0$, maka $y\ne0$ dan paling tidak satu suku positif; hasilnya positif. Jika semua $\lambda_i\ge0$, hasilnya tidak negatif untuk semua $x$.
+
+Sebaliknya, jika $x^TAx\gt 0$ bagi semua $x\ne0$, pilih $x$ sebagai vektor eigen mana pun. Maka
+
+```math
+0\lt x^TAx=\lambda\|x\|^2,
+```
+
+yang memaksa $\lambda\gt 0$. Untuk pertidaksamaan lemah, bukti yang sama memberi $\lambda\ge0$.
+
+Jadi untuk matriks simetris,
+
+```math
+\begin{aligned}
+A\text{ PD}&\Longleftrightarrow x^TAx\gt 0\text{ untuk semua }x\ne0,\\
+A\text{ PSD}&\Longleftrightarrow x^TAx\ge0\text{ untuk semua }x.
+\end{aligned}
+```
+
+Syarat simetris penting. Bentuk kuadrat dari matriks tak simetris hanya melihat bagian simetrisnya karena $x^TKx=0$ jika $K$ antisimetri. Dalam bab ini istilah PD dan PSD diterapkan pada matriks simetris.
+
+##### Pemeriksaan cepat dan beberapa sifat
+
+Jika $A$ PD, setiap entri diagonal positif karena $e_i^TAe_i=a_{ii}\gt 0$. Namun diagonal positif saja tidak cukup; $\begin{bmatrix}1&2\\2&1\end{bmatrix}$ mempunyai diagonal positif tetapi nilai eigen $3,-1$.
+
+Trace dan determinan PD positif karena jumlah serta produk nilai eigen positif.
+
+Jika $A$ simetris invertibel, maka $A^{-1}$ juga simetris:
+
+```math
+(A^{-1})^T=(A^T)^{-1}=A^{-1}.
+```
+
+Untuk sembarang $A$ persegi, $A+A^T$ simetris. Untuk $B$ simetris, $A^TBA$ simetris (ukuran sesuai), karena transpose membalik urutan faktor.
+
+Jika $A,B$ simetris ukuran sama,
+
+```math
+(AB)^T=BA.
+```
+
+Jadi $AB$ simetris tepat jika $AB=BA$. Syarat komutatif tidak otomatis dipenuhi karena kedua faktor simetris.
+
+##### Dekomposisi spektral sebagai proyeksi
+
+Karena $A=QDQ^T$,
+
+```math
+A=\sum_{i=1}^n\lambda_i u_iu_i^T.
+```
+
+Setiap $P_i=u_iu_i^T$ adalah matriks proyeksi ortogonal pada garis $\operatorname{Span}\{u_i\}$. Matriks tersebut simetris dan idempoten. Karena basis ortonormal, $P_iP_j=O$ untuk $i\ne j$ dan $\sum_iP_i=I$.
+
+Maka
+
+```math
+Ax=\sum_{i=1}^n\lambda_iP_ix.
+```
+
+Geometrinya: uraikan $x$ menjadi komponen ortogonal, lalu kalikan setiap komponen dengan nilai eigen yang sesuai.
+
+Jika nilai $\lambda$ berulang, pilihan basis ortonormal dalam ruang eigen tidak unik. Namun proyektor ke **seluruh** ruang eigen nilai tersebut,
+
+```math
+P_\lambda=\sum_{i:\lambda_i=\lambda}u_iu_i^T,
+```
+
+unik karena proyeksi ortogonal terhadap ruang bagian itu unik. Jadi dekomposisi yang dikelompokkan menurut nilai eigen berbeda tidak bergantung pilihan basis individual.
+
+Untuk bilangan bulat positif $k$ dan polinomial $f$,
+
+```math
+A^k=\sum_i\lambda_i^kP_i,\qquad
+f(A)=\sum_i f(\lambda_i)P_i.
+```
+
+Ini mengikuti $P_iP_j=0$ untuk indeks berbeda dan $P_i^2=P_i$. Pada pangkat nol, gunakan jumlah proyektor $I$.
+
+##### Akar kuadrat PSD
+
+Untuk $A$ PSD, setiap $\lambda_i\ge0$ sehingga kita dapat membentuk
+
+```math
+A^{1/2}=Q\operatorname{diag}(\sqrt{\lambda_i})Q^T.
+```
+
+Matriks tersebut simetris PSD dan kuadratnya $A$. Jika $A$ PD, akar ini juga PD.
+
+Akar PSD ini unik. Misalkan $C$ simetris PSD dengan $C^2=A$. Karena $CA=AC$, $C$ mempertahankan setiap ruang eigen $A$. Restriksinya pada ruang eigen $\lambda$ masih self-adjoint dan PSD; teorema spektral memberinya basis dengan nilai eigen $\mu\ge0$. Persamaan $C^2=\lambda I$ pada ruang itu memaksa $\mu=\sqrt\lambda$. Maka restriksi $C$ adalah $\sqrt\lambda I$ pada seluruh ruang eigen tersebut, dan $C$ persis jumlah $\sum_\lambda\sqrt\lambda P_\lambda$.
+
+Pilihan tanda negatif mungkin juga menghasilkan akar kuadrat lain, tetapi bukan akar PSD jika nilai terkait positif.
+
+#### LA10.05 — Matriks Gram produk dan nilai singular
+
+##### Dua matriks persegi dari matriks persegi panjang
+
+Misalkan $A\in\mathbb R^{m\times n}$, sehingga $A$ memetakan $\mathbb R^n$ ke $\mathbb R^m$.
+
+Dua produk berikut sama-sama persegi tetapi ukuran berbeda:
+
+```math
+A^TA\in\mathbb R^{n\times n},\qquad
+AA^T\in\mathbb R^{m\times m}.
+```
+
+Keduanya simetris. Untuk setiap $x\in\mathbb R^n$,
+
+```math
+x^TA^TAx=(Ax)^T(Ax)=\|Ax\|^2\ge0.
+```
+
+Jadi $A^TA$ PSD. Argumen yang sama untuk $A^T$ menunjukkan $AA^T$ PSD.
+
+Jika $A$ mempunyai kolom independen, setiap $x\ne0$ memberi $Ax\ne0$, sehingga $A^TA$ PD. Kebalikannya juga benar: jika $A^TA$ PD, $\|Ax\|^2\gt 0$ untuk $x\ne0$, sehingga kernel $A$ hanya nol.
+
+Begitu pula $AA^T$ PD tepat ketika baris $A$ independen. Untuk $A$ persegi invertibel, keduanya PD.
+
+Matriks $A^TA+I_n$ selalu PD, karena
+
+```math
+x^T(A^TA+I_n)x=\|Ax\|^2+\|x\|^2\gt 0\quad(x\ne0).
+```
+
+##### Korespondensi nilai eigen positif
+
+Misalkan $A^TAv=\lambda v$ dengan $v\ne0$. Karena $A^TA$ PSD, $\lambda\ge0$.
+
+Kalikan kiri dengan $A$,
+
+```math
+AA^T(Av)=\lambda(Av).
+```
+
+Jika $\lambda\gt 0$, maka $\|Av\|^2=\lambda\|v\|^2\gt 0$, sehingga $Av\ne0$. Jadi $Av$ merupakan vektor eigen $AA^T$ dengan nilai $\lambda$.
+
+Jika $\lambda=0$, justru $Av=0$, sehingga hasil **bukan** vektor eigen. Inilah batas penting dalam lema sumber p168.
+
+Sebaliknya jika $AA^Tu=\lambda u$ dengan $u\ne0$ dan $\lambda\gt 0$, maka $A^Tu\ne0$ dan $A^TA(A^Tu)=\lambda A^Tu$.
+
+Lebih jauh, pemetaan $v\mapsto Av$ dari ruang eigen positif $A^TA$ ke ruang eigen positif $AA^T$ memiliki invers pada ruang tersebut, yaitu $u\mapsto A^Tu/\lambda$. Kedua komposisi sama dengan identitas karena persamaan eigen masing-masing. Jadi dimensi ruang eigen positif yang bersesuaian sama.
+
+Kedua matriks simetris, sehingga multiplicity geometri sama dengan aljabar. Maka seluruh nilai eigen positif beserta multiplicity sama. Jumlah nilai nol dapat berbeda karena ukuran matriksnya berbeda.
+
+##### Definisi nilai singular
+
+**Nilai singular** berasal dari istilah *singular value*, yang berhubungan dengan peregangan dan kehilangan arah oleh transformasi, bukan berarti setiap matriks yang memiliki nilai singular pasti singular. Bahkan matriks invertibel memiliki nilai singular.
+
+Jika $\lambda_i$ adalah nilai eigen $A^TA$, definisikan
+
+```math
+\sigma_i=\sqrt{\lambda_i}\ge0.
+```
+
+Apabila $v_i$ vektor eigen satuan dari $A^TA$, maka
+
+```math
+\|Av_i\|^2=v_i^TA^TAv_i=\lambda_i,\qquad
+\|Av_i\|=\sigma_i.
+```
+
+Jika vektor eigen belum satuan, rumus yang tepat adalah $\|Av_i\|=\sigma_i\|v_i\|$.
+
+Secara konvensi SVD biasanya menuliskan $\min(m,n)$ nilai singular termasuk nol yang dibutuhkan. Daftar $n$ akar kuadrat eigen $A^TA$ berisi nilai positif yang sama ditambah nol ekstra jika $n\gt m$.
+
+Untuk dua vektor eigen ortogonal $v_i,v_j$ dari $A^TA$,
+
+```math
+(Av_i)\cdot(Av_j)=v_i^TA^TAv_j=\lambda_j(v_i\cdot v_j)=0.
+```
+
+Jadi hasil keduanya ortogonal, meskipun suatu hasil bisa nol. Jika masing-masing nilai singular positif, normalisasikan menjadi $u_i=Av_i/\sigma_i$. Keluarga $u_i$ ortonormal.
+
+#### LA10.06 — SVD penuh dan ringkas
+
+##### Pernyataan faktorisasi
+
+**Singular value decomposition** atau SVD, dalam bahasa Indonesia dekomposisi nilai singular, menyatakan bahwa setiap matriks real $A$ berukuran $m\times n$ dapat difaktorkan
+
+```math
+A=U\Sigma V^T.
+```
+
+Di sini $U$ matriks ortogonal $m\times m$, $V$ matriks ortogonal $n\times n$, dan $\Sigma$ matriks diagonal persegi panjang $m\times n$. Istilah diagonal persegi panjang berarti entri selain posisi $(i,i)$ nol.
+
+Entri diagonal $\Sigma$ adalah nilai singular yang disusun menurun, lalu nol jika diperlukan.
+
+SVD tidak membutuhkan bahwa $A$ persegi, simetris, invertibel, atau dapat didiagonalisasi. Ia menggunakan basis input dan output yang berbeda.
+
+##### Konstruksi umum
+
+Karena $A^TA$ simetris PSD, teorema spektral memberikan basis ortonormal $v_1,\ldots,v_n$. Urutkan nilai eigen sehingga $\lambda_1\ge\cdots\ge\lambda_r\gt 0$ dan sisanya nol.
+
+Untuk $1\le i\le r$, definisikan $\sigma_i=\sqrt{\lambda_i}$ dan $u_i=Av_i/\sigma_i$.
+
+Keluarga $u_1,\ldots,u_r$ ortonormal, sehingga $r\le m$. Jika belum memenuhi seluruh basis output, perluas dengan vektor ortonormal $u_{r+1},\ldots,u_m$. Ini dapat dilakukan melalui Gram–Schmidt pada perluasan basis, atau dengan mengambil basis ortonormal komplemen ruang kolom.
+
+Untuk $i\gt r$, berlaku $\|Av_i\|^2=\lambda_i=0$, maka $Av_i=0$. Kita **tidak** mendefinisikan $u_i=Av_i/\sigma_i$ pada indeks nilai nol. Pembagian itu tidak sah; arah output sisanya dipilih melalui perluasan ortonormal.
+
+Susun $U=[u_1\ \cdots\ u_m]$, $V=[v_1\ \cdots\ v_n]$, dan $\Sigma$ dengan diagonal $\sigma_1,\ldots,\sigma_r,0,\ldots$.
+
+Kolom ke-$i$ dari $AV$ adalah $Av_i$. Untuk $i\le r$, kolom ini sama dengan $\sigma_i u_i$; untuk $i\gt r$, sama dengan nol. Hal ini persis kolom ke-$i$ dari $U\Sigma$.
+
+```math
+AV=U\Sigma,\qquad U^TAV=\Sigma,\qquad A=U\Sigma V^T.
+```
+
+Bukti lengkap, termasuk kasus $r=0$ ketika $A=O$ dan $U,V$ dapat berupa identitas.
+
+##### Bentuk ringkas
+
+Untuk $r\gt 0$, kumpulkan hanya kolom yang bersesuaian dengan nilai singular positif:
+
+```math
+U_r=[u_1\ \cdots\ u_r],\quad
+V_r=[v_1\ \cdots\ v_r],\quad
+\Sigma_r=\operatorname{diag}(\sigma_1,\ldots,\sigma_r).
+```
+
+Maka **SVD ringkas rank** (*compact SVD*) adalah
+
+```math
+A=U_r\Sigma_rV_r^T.
+```
+
+Ukuran ketiganya $m\times r$, $r\times r$, dan $r\times n$ pada faktor terakhir. Kolom $U_r,V_r$ ortonormal, sehingga $U_r^TU_r=I_r$ dan $V_r^TV_r=I_r$. Tetapi $U_rU_r^T$ tidak selalu $I_m$; ia adalah proyektor ruang kolom.
+
+Sebagian literatur menggunakan istilah *thin/economy SVD* untuk mempertahankan $\min(m,n)$ kolom, termasuk nilai nol. Di sini kita membedakan bentuk penuh, bentuk tipis, dan bentuk ringkas rank; bentuk ringkas hanya menyimpan arah dengan peregangan positif.
+
+##### Contoh SVD matriks tinggi
+
+Ambil
+
+```math
+A=\begin{bmatrix}2&2\\1&-1\\0&0\end{bmatrix}.
+```
+
+Hitung
+
+```math
+A^TA=\begin{bmatrix}5&3\\3&5\end{bmatrix}.
+```
+
+Nilai eigen $8,2$ dengan vektor eigen satuan $v_1=(1,1)^T/\sqrt2$ dan $v_2=(1,-1)^T/\sqrt2$.
+
+Nilai singular $\sigma_1=2\sqrt2$ dan $\sigma_2=\sqrt2$.
+
+```math
+Av_1=(2\sqrt2,0,0)^T,\qquad Av_2=(0,\sqrt2,0)^T.
+```
+
+Maka $u_1=e_1,u_2=e_2$ di $\mathbb R^3$. Tambahkan $u_3=e_3$. Kita memperoleh
+
+```math
+U=I_3,\quad
+\Sigma=\begin{bmatrix}2\sqrt2&0\\0&\sqrt2\\0&0\end{bmatrix},\quad
+V=\frac1{\sqrt2}\begin{bmatrix}1&1\\1&-1\end{bmatrix}.
+```
+
+Periksa $\Sigma V^T$ menghasilkan matriks awal $A$.
+
+##### Contoh rank kurang dari ukuran
+
+Ambil
+
+```math
+B=\begin{bmatrix}1&2&2\\2&4&4\end{bmatrix}.
+```
+
+Matriks ini dapat ditulis sebagai hasil kali luar $ab^T$ dengan $a=(1,2)^T$, $b=(1,2,2)^T$.
+
+Karena $\|a\|=\sqrt5$ dan $\|b\|=3$, kita pilih
+
+```math
+u_1=\frac{a}{\sqrt5},\qquad
+v_1=\frac{b}{3},\qquad
+\sigma_1=3\sqrt5.
+```
+
+Lalu $B=\sigma_1u_1v_1^T$. Jadi SVD ringkas hanya memerlukan satu arah.
+
+Untuk bentuk penuh, ambil $u_2=(-2,1)^T/\sqrt5$ serta lengkapi $v_1$ dengan basis ortonormal komplemen $v_1^\perp$. Misalnya $v_2=(2,-1,0)^T/\sqrt5$ dan $v_3=(2,4,-5)^T/(3\sqrt5)$.
+
+Periksa kedua vektor tambahan memiliki hasil kali titik nol dengan $v_1$ dan satu sama lain, serta norma satu. Karena $b^Tv_2=b^Tv_3=0$, maka $Bv_2=Bv_3=0$.
+
+Matriks $\Sigma$ berukuran $2\times3$ dengan entri pertama $3\sqrt5$, semua lainnya nol. Ini menggambarkan mengapa arah output nol tidak boleh diperoleh dengan membagi vektor nol.
+
+#### LA10.07 — Geometri SVD, rank, dan pseudoinvers
+
+##### Geometri transformasi
+
+Dalam $Ax=U\Sigma V^Tx$, langkah pertama $V^T$ menyatakan masukan dalam basis ortonormal $v_i$. Langkah kedua $\Sigma$ mengalikan koordinat dengan nilai singular; arah dengan nilai singular nol menghilang. Langkah terakhir $U$ mengubah hasil ke koordinat output biasa.
+
+Matriks ortogonal $U,V$ mempertahankan panjang dan hasil kali titik, sehingga perubahan besar panjang berasal dari $\Sigma$.
+
+Untuk matriks persegi dua dimensi rank penuh, gambar lingkaran satuan melalui $A$ menjadi elips dengan panjang semisumbu $\sigma_1,\sigma_2$. Jika rank satu, gambar tersebut menjadi ruas garis, bukan elips penuh.
+
+Untuk matriks tinggi atau lebar, citra bola satuan berada dalam ruang kolom dan berbentuk elipsoid pada subruang berdimensi rank. Arah kernel tidak berkontribusi terhadap keluaran.
+
+Dari bentuk ringkas,
+
+```math
+A=\sum_{i=1}^r\sigma_i u_iv_i^T.
+```
+
+Setiap suku merupakan matriks rank satu. Penguraian ini berguna untuk merepresentasikan serta menganalisis data berbentuk matriks. Jika yang dikirim adalah $r$ nilai singular serta $r$ pasang vektor, biaya penyimpanan nominal $r(m+n+1)$ bilangan, dibandingkan $mn$ entri asal. Ini menguntungkan hanya jika rank cukup kecil. Bentuk ringkas eksak membutuhkan semua nilai positif; membuang sebagian suku menghasilkan aproksimasi, bukan identitas yang sama.
+
+##### Rank, kernel, dan citra
+
+Dari $Av_i=\sigma_i u_i$ untuk $i\le r$ dan $Av_i=0$ untuk sisanya, kita memperoleh
+
+```math
+\operatorname{rank}A=r,\qquad
+N(A)=\operatorname{Span}\{v_{r+1},\ldots,v_n\},
+```
+
+```math
+C(A)=\operatorname{Span}\{u_1,\ldots,u_r\}.
+```
+
+Bukti rank: setiap keluaran merupakan kombinasi dari $u_1,\ldots,u_r$, sehingga rank paling besar $r$. Masing-masing $u_i$ dapat dicapai sebagai $A(v_i/\sigma_i)$, dan mereka independen, jadi rank paling kecil $r$.
+
+Untuk kernel, tulis $x=\sum_i c_iv_i$. Jika $Ax=0$, maka $\sum_{i=1}^r c_i\sigma_i u_i=0$. Independensi dan $\sigma_i\ne0$ memaksa $c_i=0$ untuk $i\le r$. Sisanya bebas.
+
+Dengan demikian SVD memperlihatkan rank-nullity secara geometris. Ia juga memberi ruang nol kiri $\operatorname{Span}\{u_{r+1},\ldots,u_m\}$, komplemen ortogonal ruang kolom.
+
+##### Pseudoinvers
+
+Untuk matriks persegi panjang atau singular, invers biasa mungkin tidak ada. Kita dapat mendefinisikan matriks lain yang membalik hanya arah yang tidak hilang.
+
+Kata **pseudo** berasal dari Yunani *pseudēs*, tidak asli atau menyerupai. **Pseudoinvers** Moore–Penrose bukan invers dua sisi umum, melainkan operator yang memberi solusi kuadrat terkecil dengan norma minimal.
+
+Dari SVD ringkas definisikan
+
+```math
+A^+=V_r\Sigma_r^{-1}U_r^T
+=\sum_{i=1}^r\frac1{\sigma_i}v_iu_i^T.
+```
+
+Ukuran $A^+$ adalah $n\times m$. Jika $r=0$, definisikan $A^+=O_{n\times m}$.
+
+Hanya nilai positif yang dibalik; nilai nol dibiarkan nol. Untuk matriks persegi invertibel, $r=n=m$ dan $A^+$ sama dengan invers biasa.
+
+Perkalian memberi
+
+```math
+AA^+=U_rU_r^T,\qquad A^+A=V_rV_r^T.
+```
+
+Masing-masing merupakan proyektor ortogonal pada ruang kolom dan ruang baris. Dari sini diperoleh identitas Moore–Penrose
+
+```math
+AA^+A=A,\quad
+A^+AA^+=A^+,\quad
+(AA^+)^T=AA^+,\quad
+(A^+A)^T=A^+A.
+```
+
+Identitas tersebut mengikuti ortonormalitas kolom; tidak ada pembagian dengan nilai nol.
+
+##### Solusi least squares dengan norma terkecil
+
+Misalkan kita ingin meminimalkan $\|Ax-b\|$, dengan $b\in\mathbb R^m$.
+
+Tuliskan $b=\sum_{i=1}^m\beta_i u_i$ dengan $\beta_i=u_i^Tb$ dan $x=\sum_{j=1}^n c_jv_j$.
+
+Karena $Av_j=\sigma_j u_j$ untuk $j\le r$, sementara sisanya nol,
+
+```math
+Ax-b=\sum_{i=1}^r(\sigma_i c_i-\beta_i)u_i
+-\sum_{i=r+1}^m\beta_i u_i.
+```
+
+Ortonormalitas membuat kuadrat norma menjadi
+
+```math
+\|Ax-b\|^2=
+\sum_{i=1}^r(\sigma_i c_i-\beta_i)^2+\sum_{i=r+1}^m\beta_i^2.
+```
+
+Suku kedua tidak dapat diubah oleh pilihan $x$. Suku pertama minimum nol, dengan $c_i=\beta_i/\sigma_i$ untuk $i\le r$.
+
+Koefisien $c_j$ pada $j\gt r$ bebas. Mereka merupakan arah kernel yang tidak mengubah keluaran, sehingga ada banyak solusi least squares jika kernel tak nol.
+
+Norma masukan memenuhi $\|x\|^2=\sum_j c_j^2$. Agar paling kecil, pilih semua koefisien bebas nol. Pilihan unik ini memberi
+
+```math
+x_*=V_r\Sigma_r^{-1}U_r^Tb=A^+b.
+```
+
+Jika sistem konsisten, residual minimum nol. Jika tidak konsisten, $Ax_*=U_rU_r^Tb$ adalah proyeksi $b$ ke ruang kolom. Maka bukti tersebut sekaligus menjelaskan mengapa pseudoinvers berguna untuk sistem yang memiliki banyak solusi atau tidak memiliki solusi eksak.
+
+##### Contoh minimum norm
+
+Ambil
+
+```math
+A=\begin{bmatrix}1&1\\0&0\end{bmatrix},\qquad b=(4,3)^T.
+```
+
+SVD ringkas memiliki $\sigma_1=\sqrt2$, $u_1=e_1$, dan $v_1=(1,1)^T/\sqrt2$.
+
+Pseudoinversnya
+
+```math
+A^+=\frac12\begin{bmatrix}1&0\\1&0\end{bmatrix}.
+```
+
+Maka $x_*=A^+b=(2,2)^T$. Keluaran $(4,0)^T$, residual $(0,-3)^T$ dengan norma tiga.
+
+Setiap $(2+t,2-t)^T$ juga meminimalkan residual, karena jumlah komponennya empat. Tetapi norma kuadrat $8+2t^2$ minimum ketika $t=0$. Ini membuktikan kembali dari persamaan langsung bahwa $x_*$ adalah peminimum-norma unik.
+
+##### Catatan tentang batas sumber
+
+R5a p164 menyatakan bahwa self-adjoint ekuivalen dengan matriks simetris di basis apa pun; kondisi tepatnya di basis ortonormal atau $M^TG=GM$ di basis umum. Pada p168 tertulis $A^TA$ dua kali untuk ukuran berbeda; produk kedua seharusnya $AA^T$. Lema korespondensi vektor eigen di halaman tersebut hanya berlaku untuk nilai positif jika ingin menganggap $Av$ vektor eigen. Pada p169 kesamaan $\sigma_i=\|Av_i\|$ memerlukan vektor eigen satuan. P170 memiliki kekeliruan label pada vektor tambahan dan penulisan norma; konstruksi umum di sini memakai $\sigma_i\gt 0$ dan memperluas basis secara ortonormal tanpa pembagian nol.
+
+Pseudoinvers serta pembuktian solusi minimum norm adalah pengembangan original dari struktur SVD, bukan klaim bahwa seluruh rincian ini ditulis di sumber.
+
+#### Latihan bertingkat
+
+##### A — Self-adjoint dan antisimetri
+
+1. Apakah $\begin{bmatrix}2&-3\\-3&1\end{bmatrix}$ simetris?
+2. Apakah $T(x,y)=(x+2y,3x+y)$ self-adjoint terhadap hasil kali titik biasa?
+3. Buktikan $A+A^T$ simetris untuk matriks persegi apa pun.
+4. Jika $B$ simetris, buktikan $A^TBA$ simetris untuk ukuran sesuai.
+5. Jika $A,B$ simetris, buktikan $AB$ simetris tepat ketika $AB=BA$.
+6. Untuk $D=\operatorname{diag}(2,5)$ dan basis $u_1=(1,0)^T,u_2=(2,1)^T$, hitung $M=P^{-1}DP$ dan $G=P^TP$, lalu uji $M^TG=GM$.
+7. Untuk $K=\begin{bmatrix}0&-3\\3&0\end{bmatrix}$, cari nilai eigen kompleksnya.
+8. Buktikan $I+K$ invertibel untuk setiap matriks real antisimetri $K$.
+9. Buktikan $(I-K)(I+K)^{-1}$ ortogonal.
+10. Buktikan matriks real antisimetri ukuran lima singular.
+
+##### B — Spektral dan PD/PSD
+
+11. Untuk $A=\begin{bmatrix}0&2\\2&0\end{bmatrix}$, temukan basis eigen ortonormal dan diagonal; apakah PD?
+12. Lakukan hal sama untuk $\begin{bmatrix}3&1\\1&3\end{bmatrix}$.
+13. Lakukan hal sama untuk $\begin{bmatrix}0&3&0\\3&0&0\\0&0&4\end{bmatrix}$.
+14. Untuk $A=2I_3+J$ dengan $J$ matriks semua satu, temukan basis eigen ortonormal dan diagonal.
+15. Buktikan dua vektor eigen dari matriks real simetris dengan nilai berbeda ortogonal.
+16. Jelaskan mengapa dua vektor eigen dengan nilai sama tidak otomatis ortogonal.
+17. Buktikan bila $Au=\lambda u$, $u$ vektor satuan, dan $A$ simetris, maka komplemen ortogonal $u$ invarian.
+18. Buktikan jika matriks real simetris $A$ PD, maka trace dan determinannya positif.
+19. Berikan matriks simetris dengan semua entri diagonal positif namun tidak PSD.
+20. Uji PD untuk $\begin{bmatrix}-2&1\\1&5\end{bmatrix}$ tanpa mencari nilai eigen.
+21. Uji PSD untuk $\begin{bmatrix}1&-2\\-2&4\end{bmatrix}$ melalui bentuk kuadrat.
+22. Buktikan $A^{-1}$ simetris jika $A$ simetris invertibel.
+23. Untuk $u=(1,1)^T/\sqrt2$ dan $v=(1,-1)^T/\sqrt2$, bentuk $A=5uu^T-2vv^T$; hitung matriksnya dan nilai eigen.
+24. Gunakan dekomposisi pada soal 23 untuk menentukan $A^2$.
+25. Temukan akar kuadrat PSD dari $\operatorname{diag}(9,0,16)$.
+26. Jika $A$ PSD dan $C$ akar PSD dari $A$, jelaskan mengapa setiap ruang eigen $A$ dipertahankan oleh $C$.
+
+##### C — Produk Gram dan nilai singular
+
+27. Jika $A$ berukuran $4\times2$, tentukan ukuran $A^TA$ dan $AA^T$.
+28. Untuk $A=\begin{bmatrix}1&2\\2&4\\0&0\end{bmatrix}$, hitung $A^TA$, cari nilai eigen dan nilai singular.
+29. Apakah $A^TA$ pada soal 28 PD? Jelaskan.
+30. Buktikan $A^TA+I_n$ PD untuk setiap $A$ berukuran $m\times n$.
+31. Jika $A^TAv=9v$ dengan $\|v\|=1$, berapa norma $Av$?
+32. Jika $A^TAv=0$ dengan $v\ne0$, apakah $Av$ menjadi vektor eigen $AA^T$?
+33. Jika $AA^Tu=4u$ dengan $u$ satuan, tentukan vektor eigen satuan dari $A^TA$ yang bersesuaian.
+34. Buktikan jika $v,w$ vektor eigen ortogonal dari $A^TA$, maka $Av,Aw$ ortogonal.
+
+##### D — SVD
+
+35. Tentukan SVD penuh dari $\begin{bmatrix}3&0\\0&2\\0&0\end{bmatrix}$.
+36. Tentukan SVD penuh dari $\begin{bmatrix}0&4\\2&0\end{bmatrix}$ dengan singular values menurun.
+37. Tentukan SVD ringkas matriks $\begin{bmatrix}2&-2\\1&-1\end{bmatrix}$.
+38. Tentukan SVD ringkas matriks $\begin{bmatrix}3&4&0\end{bmatrix}$.
+39. Untuk matriks $5\times3$ dengan rank dua, berapa ukuran faktor SVD penuh dan ringkas?
+40. Jika matriks $2\times4$ berank dua, berapa nilai eigen positif dan nol dari $A^TA$? Berapa dari $AA^T$?
+41. Jika ketiga nilai singular matriks $3\times3$ adalah $4,2,0$, berapa rank dan nullity?
+42. Jelaskan prosedur mendapatkan vektor output tambahan ketika nilai singular nol.
+43. Buktikan formula hasil kali luar $A=\sum_i\sigma_i u_iv_i^T$.
+44. Jika $m=n=1000$ dan rank tiga, berapa banyak bilangan dalam SVD ringkas dibandingkan menyimpan seluruh matriks?
+
+##### E — Pseudoinvers dan least squares
+
+45. Cari pseudoinvers $\operatorname{diag}(4,0,2)$.
+46. Cari pseudoinvers $A=\begin{bmatrix}1&0\\0&2\\0&0\end{bmatrix}$.
+47. Untuk matriks pada soal 46, tentukan solusi least squares minimum norm untuk $b=(3,4,5)^T$ dan norma residual.
+48. Untuk $A=\begin{bmatrix}2&2\\0&0\end{bmatrix}$, tentukan $A^+$.
+49. Pada soal 48, cari solusi minimum norm bagi $b=(8,1)^T$ dan semua peminimum residual.
+50. Buktikan $AA^+$ merupakan proyektor ortogonal ke ruang kolom.
+51. Jika $A$ persegi invertibel, mengapa $A^+=A^{-1}$?
+52. Apakah pseudoinvers matriks nol didefinisikan? Berapa solusi minimum norm untuk least squares dengan matriks nol?
+
+#### Evaluasi mandiri
+
+E1. Buktikan self-adjoint dalam basis umum ekuivalen dengan $M^TG=GM$, serta sebutkan mengapa kondisi simetris biasa membutuhkan basis ortonormal.
+
+E2. Buktikan nilai eigen matriks real simetris harus real menggunakan transpose konjugat.
+
+E3. Buktikan teorema spektral real dengan induksi pada dimensi, termasuk invariansi komplemen ortogonal.
+
+E4. Diagonalisasikan $\begin{bmatrix}4&3\\3&4\end{bmatrix}$ dengan matriks ortogonal; tentukan apakah PD dan tulis dekomposisi spektral.
+
+E5. Buktikan ekuivalensi PSD dengan $x^TAx\ge0$ untuk semua $x$, untuk matriks real simetris.
+
+E6. Buktikan korespondensi ruang eigen positif dari $A^TA$ dan $AA^T$, serta jelaskan kegagalan rumusan tersebut pada nilai nol.
+
+E7. Hitung SVD matriks $A=\begin{bmatrix}1&1\\2&-2\\0&0\end{bmatrix}$ dengan nilai singular menurun.
+
+E8. Untuk matriks $m\times n$ rank $r$, buktikan konstruksi $AV=U\Sigma$ dan jelaskan mengapa $r\le\min(m,n)$.
+
+E9. Tentukan pseudoinvers $A=\begin{bmatrix}3&3\\0&0\end{bmatrix}$, solusi minimum norm untuk $b=(6,2)^T$, serta semua peminimum residual.
+
+E10. Gunakan SVD untuk membuktikan $A^+b$ adalah solusi least squares dengan norma minimum yang unik.
+
+#### Pembahasan latihan
+
+##### A
+
+1. Ya, entri simetris di kedua sisi diagonal.
+2. Tidak. Matriks standar $\begin{bmatrix}1&2\\3&1\end{bmatrix}$ tidak simetris.
+3. $(A+A^T)^T=A^T+A=A+A^T$.
+4. $(A^TBA)^T=A^TB^TA=A^TBA$.
+5. $(AB)^T=B^TA^T=BA$. Maka simetris jika dan hanya jika $AB=BA$.
+6. $P=\begin{bmatrix}1&2\\0&1\end{bmatrix}$, $M=\begin{bmatrix}2&-6\\0&5\end{bmatrix}$, $G=\begin{bmatrix}1&2\\2&5\end{bmatrix}$. Hitung $GM=\begin{bmatrix}2&4\\4&13\end{bmatrix}=M^TG$. Jadi operator tetap self-adjoint walaupun $M$ nonsimetris.
+7. Polinomial $t^2+9$, nilai $3i,-3i$.
+8. Jika $I+K$ singular, ada $Kv=-v$ dengan $v\ne0$. Nilai eigen minus satu bukan murni imajiner, kontradiksi.
+9. Karena $K^T=-K$, transpose $Q$ menjadi $(I-K)^{-1}(I+K)$. Kedua faktor $I\pm K$ komutatif dan invertibel, sehingga $Q^TQ=I$.
+10. $\det K=\det K^T=\det(-K)=(-1)^5\det K=-\det K$, sehingga $\det K=0$.
+
+##### B
+
+11. Nilai $2,-2$ dengan vektor satuan $(1,1)^T/\sqrt2$ dan $(1,-1)^T/\sqrt2$. Matriks diagonal $\operatorname{diag}(2,-2)$; tidak PD.
+12. Nilai empat dan dua, basis $(1,1)^T/\sqrt2,(1,-1)^T/\sqrt2$. Kedua nilai positif, jadi PD.
+13. Nilai tiga, minus tiga, empat, dengan basis $(1,1,0)^T/\sqrt2,(1,-1,0)^T/\sqrt2,e_3$. Tidak PD.
+14. Untuk ruang eigen dua, ambil $(1,-1,0)^T/\sqrt2$ dan $(1,1,-2)^T/\sqrt6$. Untuk nilai lima, ambil $(1,1,1)^T/\sqrt3$. Ketiga vektor ortonormal; diagonal $(2,2,5)$.
+15. $(\lambda-\mu)u\cdot v=Au\cdot v-u\cdot Av=0$. Karena $\lambda\ne\mu$, hasil kali titik nol.
+16. Misalnya identitas memiliki seluruh vektor tak nol sebagai vektor eigen nilai satu, termasuk pasangan yang tidak ortogonal. Gram–Schmidt dapat dipakai di dalam ruang tersebut.
+17. Jika $x\cdot u=0$, maka $(Ax)\cdot u=x\cdot Au=\lambda(x\cdot u)=0$, jadi $Ax\in u^\perp$.
+18. Jumlah dan produk nilai-nilai positif juga positif.
+19. $\begin{bmatrix}1&3\\3&1\end{bmatrix}$ memiliki nilai empat dan minus dua. Vektor $(1,-1)^T$ memberi bentuk kuadrat negatif.
+20. $e_1^TAe_1=-2\lt 0$, jadi bukan PD.
+21. $x^TAx=x_1^2-4x_1x_2+4x_2^2=(x_1-2x_2)^2\ge0$. Matriks PSD tetapi bukan PD karena $(2,1)^T$ bukan nol dan memberi nol.
+22. $(A^{-1})^T=(A^T)^{-1}=A^{-1}$.
+23. $A=(5/2)\begin{bmatrix}1&1\\1&1\end{bmatrix}-\begin{bmatrix}1&-1\\-1&1\end{bmatrix}=\begin{bmatrix}3/2&7/2\\7/2&3/2\end{bmatrix}$. Nilai lima pada $u$, minus dua pada $v$.
+24. $A^2=25uu^T+4vv^T=\begin{bmatrix}29/2&21/2\\21/2&29/2\end{bmatrix}$.
+25. $\operatorname{diag}(3,0,4)$.
+26. Karena $A=C^2$, $AC=CA=C^3$. Jika $Av=\lambda v$, maka $A(Cv)=C(Av)=\lambda Cv$; jadi ruang eigen invarian.
+
+##### C
+
+27. $A^TA$ berukuran $2\times2$; $AA^T$ berukuran $4\times4$.
+28. $A^TA=\begin{bmatrix}5&10\\10&20\end{bmatrix}$. Trace 25 dan determinan nol, nilai 25 dan nol. Nilai singular lima dan nol.
+29. Bukan PD karena mempunyai nilai eigen nol, atau karena kolom kedua dua kali pertama.
+30. Untuk $x\ne0$, $x^T(A^TA+I)x=\|Ax\|^2+\|x\|^2\gt 0$. Matriks simetris, jadi PD.
+31. Norma tiga, sebab $\|Av\|^2=v^TA^TAv=9$.
+32. Tidak. $\|Av\|^2=0$, sehingga $Av=0$; vektor eigen harus tak nol.
+33. $v=A^Tu/2$, karena $\|A^Tu\|^2=u^TAA^Tu=4$. Perkalian $A^TAv=A^TAA^Tu/2=4v$.
+34. Jika $A^TAw=\lambda w$, $(Av)\cdot(Aw)=v^TA^TAw=\lambda v\cdot w=0$.
+
+##### D
+
+35. $U=I_3$, $V=I_2$, $\Sigma=A$ dengan singular values tiga dan dua.
+36. $A^TA=\operatorname{diag}(4,16)$. Urutan menurun memakai $v_1=e_2,v_2=e_1$. Lalu $Av_1=4e_1,Av_2=2e_2$. $U=I_2$, $\Sigma=\operatorname{diag}(4,2)$, $V=\begin{bmatrix}0&1\\1&0\end{bmatrix}$.
+37. $A=(2,1)^T(1,-1)$. Normanya $\sqrt5$ dan $\sqrt2$. $u_1=(2,1)^T/\sqrt5$, $v_1=(1,-1)^T/\sqrt2$, $\sigma_1=\sqrt{10}$. Hasil $\sigma_1u_1v_1^T=A$.
+38. $u_1=[1]$, $v_1=(3,4,0)^T/5$, $\sigma_1=5$. Maka $A=5u_1v_1^T$.
+39. Penuh: $U$ ukuran $5\times5$, $\Sigma$ ukuran $5\times3$, $V$ ukuran $3\times3$. Ringkas: $U_r$ ukuran $5\times2$, $\Sigma_r$ ukuran $2\times2$, $V_r$ ukuran $3\times2$.
+40. $A^TA$ berukuran empat, dua nilai positif dan dua nol. $AA^T$ berukuran dua, kedua nilai positif.
+41. Rank dua, nullity satu.
+42. Untuk nilai positif, gunakan $u_i=Av_i/\sigma_i$. Untuk nilai nol, $Av_i=0$; kita tidak membagi dengan nol. Pilih tambahan basis ortonormal pada komplemen ruang yang telah dibentuk.
+43. Pada $U\Sigma V^T$, diagonal tak nol mengalikan kolom $u_i$ dengan $\sigma_i$ dan baris $v_i^T$ pada $V^T$. Penjumlahan produk kolom-baris menghasilkan formula.
+44. SVD ringkas nominal $3(1000+1000+1)=6003$ bilangan, dibanding $1{,}000{,}000$ bilangan asal. Ini penghitungan penyimpanan eksak tanpa overhead atau kuantisasi.
+
+##### E
+
+45. $\operatorname{diag}(1/4,0,1/2)$.
+46. $A^+=\begin{bmatrix}1&0&0\\0&1/2&0\end{bmatrix}$.
+47. $x_*=(3,2)^T$. Keluaran $(3,4,0)^T$, residual $(0,0,-5)^T$, norma lima.
+48. $u_1=e_1$, $v_1=(1,1)^T/\sqrt2$, $\sigma_1=2\sqrt2$. Maka $A^+=\frac14\begin{bmatrix}1&0\\1&0\end{bmatrix}$.
+49. $x_*=A^+b=(2,2)^T$, residual $(0,-1)^T$. Semua peminimum berbentuk $(2+t,2-t)^T$ karena harus $2x_1+2x_2=8$. Norma terkecil pada $t=0$.
+50. SVD ringkas memberi $AA^+=U_rU_r^T$. Untuk setiap $b$, hasilnya $\sum_i u_i(u_i^Tb)$, proyeksi ortogonal ke span $u_i=C(A)$; residual tegak lurus semua $u_i$.
+51. Jika penuh-rank persegi, $\Sigma$ invertibel dan $A^+=V\Sigma^{-1}U^T$ adalah invers produk $U\Sigma V^T$.
+52. Ya, pseudoinversnya matriks nol berukuran terbalik. Residual $-b$ tidak bergantung pada $x$, jadi semua $x$ meminimalkan residual tetapi $x=0$ satu-satunya dengan norma minimum nol.
+
+#### Pembahasan evaluasi
+
+E1. Dalam basis umum, $x,y$ dengan koordinat $c,d$ memiliki hasil kali dalam $c^TGd$. Self-adjoint berarti $(Mc)^TGd=c^TG(Md)$ untuk semua $c,d$, atau $c^T(M^TG-GM)d=0$. Pilih koordinat satuan untuk memaksa setiap entri matriks selisih nol. Jika basis ortonormal, $G=I$ sehingga $M^T=M$. Dalam basis tidak ortonormal, menggunakan identitas akan mengabaikan geometri yang dikodekan Gram.
+
+E2. Jika $Az=\lambda z$, $z\ne0$ kompleks, maka $z^*Az=\lambda z^*z$. Karena $A^*=A$, skalar $z^*Az$ sama dengan konjugatnya dan real. Penyebut $z^*z\gt 0$ real, maka $\lambda$ real.
+
+E3. Untuk dimensi positif, polinomial karakteristik mempunyai akar kompleks, yang dari E2 harus real, dan terdapat vektor eigen real tak nol. Normalisasi menjadi $u$. Komplemen $u^\perp$ invarian karena $(Ax)\cdot u=x\cdot Au=\lambda x\cdot u=0$. Restriksi tetap self-adjoint, dengan matriks simetris dalam basis ortonormal komplemen. Induksi dimensi memberi basis eigen ortonormal komplemen; tambahkan $u$. Dimensi satu langsung benar dan induksi selesai.
+
+E4. Nilai tujuh dan satu, basis $u=(1,1)^T/\sqrt2$, $v=(1,-1)^T/\sqrt2$. Maka $Q=[u\ v]$, $D=\operatorname{diag}(7,1)$, $A=QDQ^T=7uu^T+vv^T$. Kedua nilai positif, matriks PD.
+
+E5. Jika $A$ PSD, tulis $A=QDQ^T$ dengan diagonal $\lambda_i\ge0$. Untuk $y=Q^Tx$, bentuk kuadrat $\sum_i\lambda_i y_i^2\ge0$. Sebaliknya bila bentuk kuadrat selalu tak negatif, terapkan pada vektor eigen tak nol untuk mendapat $\lambda_i\|u_i\|^2\ge0$ sehingga setiap $\lambda_i\ge0$.
+
+E6. Jika $A^TAv=\lambda v$ dengan $\lambda\gt 0$, maka $\|Av\|^2=\lambda\|v\|^2\gt 0$ dan $AA^T(Av)=\lambda Av$. Pemetaan ini memiliki invers $u\mapsto A^Tu/\lambda$ pada ruang eigen positif karena persamaan kedua produk. Pada $\lambda=0$, $\|Av\|^2=0$ sehingga $Av$ nol, bukan vektor eigen.
+
+E7. $A^TA=\begin{bmatrix}5&-3\\-3&5\end{bmatrix}$, nilai delapan dan dua. Ambil $v_1=(1,-1)^T/\sqrt2$, $v_2=(1,1)^T/\sqrt2$. Hasil $Av_1=(0,2\sqrt2,0)^T$, $Av_2=(\sqrt2,0,0)^T$. Maka $u_1=e_2,u_2=e_1,u_3=e_3$, singular values $2\sqrt2,\sqrt2$. Matriks $U=[e_2\ e_1\ e_3]$, $V=[v_1\ v_2]$, dan $\Sigma=\begin{bmatrix}2\sqrt2&0\\0&\sqrt2\\0&0\end{bmatrix}$. Periksa $U\Sigma V^T$ memberi baris $(1,1),(2,-2),(0,0)$.
+
+E8. Ambil basis eigen ortonormal $v_i$ dari $A^TA$, urutkan nilai positif. Untuk $i\le r$, definisikan $u_i=Av_i/\sigma_i$. Keluarga $u_i$ ortonormal, sehingga $r\le m$, dan jelas $r\le n$. Perluas menjadi basis output. Untuk $i\gt r$, $Av_i=0$. Bandingkan setiap kolom $AV$ dengan $U\Sigma$; keduanya $\sigma_i u_i$ untuk indeks positif dan nol untuk lainnya. Jadi $AV=U\Sigma$ dan $A=U\Sigma V^T$.
+
+E9. $u_1=e_1$, $v_1=(1,1)^T/\sqrt2$, $\sigma_1=3\sqrt2$. Maka $A^+=\frac16\begin{bmatrix}1&0\\1&0\end{bmatrix}$, dan $x_*=(1,1)^T$. Semua peminimum residual memenuhi $3x_1+3x_2=6$, sehingga berbentuk $(1+t,1-t)^T$. Residual minimum $(0,-2)^T$ dan norma masukan kuadrat $2+2t^2$ minimum unik pada $t=0$.
+
+E10. Tulis $b=\sum_i\beta_i u_i$, $x=\sum_jc_jv_j$. Norma residual kuadrat sama dengan $\sum_{i=1}^r(\sigma_i c_i-\beta_i)^2+\sum_{i=r+1}^m\beta_i^2$. Minimum mengharuskan $c_i=\beta_i/\sigma_i$ pada indeks positif, dan membebaskan indeks sisanya. Karena norma masukan kuadrat $\sum_jc_j^2$, pilihan minimum unik mengatur semua koefisien bebas nol, menghasilkan $x_*=\sum_i(\beta_i/\sigma_i)v_i=A^+b$.
+
+#### Cek penguasaan
+
+Sebelum melanjutkan, pastikan Anda dapat menerangkan perbedaan diagonalisasi ortogonal dan SVD: yang pertama menggunakan satu basis ortonormal untuk operator simetris persegi, yang kedua memakai dua basis ortonormal yang mungkin berbeda ukuran.
+
+Jika pernah membagi $Av_i$ dengan nilai singular nol atau menganggap $U_rU_r^T$ selalu identitas, ulangi LA10.05–07 dan E6–E10. Perhatikan pula bahwa bentuk kuadrat positif tidak boleh diperiksa hanya dari entri diagonal tanpa syarat tambahan.
+
+### Bab 10.1 B — Bentuk kuadrat, kongruensi, dan hukum inersia
+
+Pada bagian sebelumnya kita memahami bagaimana matriks simetris dapat didiagonalisasi secara ortogonal. Sekarang kita menggunakan hasil itu untuk membaca fungsi kuadrat multivariabel, menentukan bentuk geometrinya, dan menguji positif definit tanpa selalu menghitung semua nilai eigen.
+
+**Rujukan utama:** R5a, Philip Korman, *Lectures on Linear Algebra and its Applications*, revisi 15 Agustus 2023, §5.6 halaman cetak 173–184 (PDF 179–190), termasuk semua latihan. R5b, revisi lengkap 20 Agustus 2023 [naskah penulis](https://homepages.uc.edu/~kormanp/Text1.pdf), §7.1 halaman 254–257 dan latihan matriks halaman 260–261, menjadi sumber tambahan untuk LDL dan kriteria Sylvester. Diagonalisasi simultan bentuk kuadrat dan hasil bagi Rayleigh dari pp177–181 dilanjutkan pada LA10.12–14; aplikasi Hessian dan kalkulus multivariabel dikembangkan tersendiri. Contoh, pembuktian pengganti, dan latihan berikut disusun mandiri.
+
+#### LA10.08 — Bentuk kuadrat dan representasi simetris
+
+##### Definisi yang lebih sempit daripada polinomial derajat dua
+
+Bentuk kuadrat (*quadratic form*) ialah polinomial homogen berderajat dua dalam variabel real $x_1,\ldots,x_n$. Kata **kuadrat** berasal dari Latin *quadratus*, berkaitan dengan persegi; **bentuk** di sini menyatakan pola aljabar homogen tertentu.
+
+Contohnya $2x^2-6xy+5y^2$ adalah bentuk kuadrat. Semua sukunya memiliki jumlah pangkat dua.
+
+Sebaliknya, $2x^2-6xy+5y^2+3x-1$ bukan bentuk kuadrat murni, karena memiliki suku linear dan konstanta. Ia adalah fungsi kuadratik yang bagian derajat duanya merupakan bentuk kuadrat. Perbedaan ini akan penting saat membahas translasi titik pusat atau Hessian.
+
+Bentuk umum dapat ditulis
+
+```math
+q(x)=\sum_{i=1}^n d_i x_i^2+\sum_{i\lt j}k_{ij}x_ix_j.
+```
+
+Sifat homogen berarti $q(tx)=t^2q(x)$ untuk setiap skalar real $t$.
+
+##### Dari matriks ke bentuk kuadrat
+
+Jika $A\in\mathbb R^{n\times n}$, maka
+
+```math
+x^TAx=\sum_{i=1}^n\sum_{j=1}^n a_{ij}x_ix_j.
+```
+
+Jika $A$ simetris, dua entri luar diagonal $a_{ij}=a_{ji}$ menyumbang pada monomial yang sama. Jadi
+
+```math
+x^TAx=\sum_i a_{ii}x_i^2+2\sum_{i\lt j}a_{ij}x_ix_j.
+```
+
+Untuk memperoleh matriks simetris suatu bentuk kuadrat:
+
+1. Koefisien $x_i^2$ menjadi entri diagonal ke-$i$.
+2. Separuh koefisien $x_ix_j$ untuk $i\ne j$ menjadi kedua entri $a_{ij},a_{ji}$.
+3. Suku yang tidak ada mendapat koefisien nol.
+
+Contoh:
+
+```math
+q(x,y,z)=3x^2-4xy+2yz+7z^2.
+```
+
+Matriks simetrisnya adalah
+
+```math
+A=\begin{bmatrix}3&-2&0\\-2&0&1\\0&1&7\end{bmatrix}.
+```
+
+Pemeriksaan: suku silang $xy$ adalah $(-2)xy+(-2)yx=-4xy$, sedangkan $yz$ muncul dua kali dengan koefisien satu.
+
+Matriks diagonal mewakili kombinasi linear kuadrat variabel tanpa suku silang. Koefisien diagonal dapat negatif, nol, atau positif. Karena itu ungkapan jumlah kuadrat perlu dibedakan dari jumlah kuadrat berbobot positif biasa.
+
+##### Jika matriks awal tidak simetris
+
+Setiap matriks real persegi dapat diuraikan secara unik menjadi bagian simetris dan antisimetri,
+
+```math
+A=H+K,\qquad H=\frac{A+A^T}{2},\qquad K=\frac{A-A^T}{2}.
+```
+
+Untuk vektor real $x$, skalar $x^TKx$ sama dengan transpose dirinya sendiri. Karena $K^T=-K$,
+
+```math
+x^TKx=(x^TKx)^T=x^TK^Tx=-x^TKx.
+```
+
+Jadi $x^TKx=0$. Maka $x^TAx=x^THx$.
+
+Contoh $A=\begin{bmatrix}2&5\\-1&3\end{bmatrix}$ menghasilkan $2x^2+4xy+3y^2$. Matriks simetris representatifnya adalah $\begin{bmatrix}2&2\\2&3\end{bmatrix}$. Matriks awal dan representasi simetrisnya menghasilkan bentuk kuadrat yang sama meskipun tidak sama sebagai transformasi linear.
+
+**Keunikan representasi simetris.** Andaikan $A,B$ simetris dan $x^T(A-B)x=0$ untuk semua $x$. Tuliskan $C=A-B$. Memilih $x=e_i$ memberi $c_{ii}=0$. Memilih $x=e_i+e_j$ memberi $c_{ii}+c_{jj}+2c_{ij}=0$, jadi $c_{ij}=0$. Maka $C=O$, atau $A=B$.
+
+Dengan demikian sebuah bentuk kuadrat memiliki tepat satu matriks simetris representatif, walaupun ada banyak representasi nonsimetris.
+
+##### Polarization identity
+
+Bentuk kuadrat menentukan hasil kali bilinear simetris yang melandasinya. Untuk $q(x)=x^TAx$ dengan $A$ simetris,
+
+```math
+q(x+y)-q(x-y)=4x^TAy.
+```
+
+Buktinya dengan mengembangkan kedua kuadrat: suku $q(x)$ dan $q(y)$ saling menghapus, sedangkan suku silang memberi empat kali bentuk bilinear $x^TAy$.
+
+Ini disebut identitas polarisasi, dari gagasan pemisahan kontribusi arah melalui kombinasi tambah dan kurang. Identitas menunjukkan bahwa matriks simetris dapat dipulihkan dari fungsi $q$ saja, bukan sekadar dari contoh numerik.
+
+##### Jumlah monomial
+
+Karena $x_ix_j=x_jx_i$ untuk bilangan real, terdapat $n$ monomial kuadrat murni dan $n(n-1)/2$ monomial campuran berbeda. Maksimum jumlah monomial adalah $n(n+1)/2$.
+
+Sebagai contoh, jika $a_{ij}=2i+2j$ bahkan untuk ukuran besar, matriks simetris karena pertukaran $i,j$ tidak mengubah entri. Koefisien monomial $x_2x_5$ adalah $2a_{25}=2(4+10)=28$.
+
+#### LA10.09 — Perubahan koordinat, kongruensi, dan hukum inersia
+
+##### Mengganti variabel
+
+Misalkan $x=Sy$ dengan $S$ matriks real invertibel. Setiap $x$ bersesuaian tepat dengan satu $y=S^{-1}x$. Bentuk kuadrat berubah menjadi
+
+```math
+q(x)=x^TAx=(Sy)^TA(Sy)=y^T(S^TAS)y.
+```
+
+Matriks $B=S^TAS$ dikatakan **kongruen** dengan $A$. Istilah kongruen berasal dari Latin *congruere*, berkorespondensi atau bersesuaian.
+
+Jika $A$ simetris, $B$ juga simetris karena $B^T=S^TA^TS=B$.
+
+Jangan menyamakan kongruensi dengan keserupaan matriks. Keserupaan operator adalah $S^{-1}AS$, sedangkan kongruensi bentuk kuadrat adalah $S^TAS$. Keduanya sama dalam kasus khusus $S$ ortogonal, karena $S^{-1}=S^T$.
+
+Contoh $A=I_2$ dan $S=\operatorname{diag}(2,3)$ memberi $S^TAS=\operatorname{diag}(4,9)$. Kedua matriks kongruen, tetapi nilai eigen berbeda. Jadi kongruensi umum tidak mempertahankan daftar nilai eigen.
+
+##### Diagonalisasi ortogonal bentuk kuadrat
+
+Dari teorema spektral, matriks simetris $A=QDQ^T$ dengan $Q$ ortogonal dan $D=\operatorname{diag}(\lambda_i)$.
+
+Pilih $x=Qy$, sehingga
+
+```math
+q(x)=\lambda_1y_1^2+\cdots+\lambda_ny_n^2.
+```
+
+Tidak ada suku silang dalam koordinat baru. Karena $Q$ ortogonal, panjang dan sudut tetap.
+
+Sebagai contoh, untuk
+
+```math
+q(x_1,x_2)=5x_1^2+4x_1x_2+5x_2^2,
+```
+
+matriksnya $\begin{bmatrix}5&2\\2&5\end{bmatrix}$ dengan nilai eigen $7,3$. Pilih
+
+```math
+Q=\frac1{\sqrt2}\begin{bmatrix}1&1\\1&-1\end{bmatrix}.
+```
+
+Kolom pertama berpasangan dengan nilai tujuh, kolom kedua dengan nilai tiga. Substitusi $x_1=(y_1+y_2)/\sqrt2$, $x_2=(y_1-y_2)/\sqrt2$ menghasilkan $q=7y_1^2+3y_2^2$.
+
+##### Normalisasi tanda
+
+Dengan kongruensi yang lebih umum, kita dapat menormalisasi besarnya koefisien eigen tak nol.
+
+Jika $D=\operatorname{diag}(\lambda_1,\ldots,\lambda_n)$, pilih $R$ diagonal dengan entri $1/\sqrt{|\lambda_i|}$ bila $\lambda_i\ne0$, dan entri satu bila $\lambda_i=0$. Matriks $R$ invertibel.
+
+Maka
+
+```math
+R^TDR=\operatorname{diag}(\operatorname{sgn}\lambda_i).
+```
+
+Setelah mengatur ulang koordinat, setiap bentuk kuadrat real dapat dibawa ke bentuk kanonik
+
+```math
+z_1^2+\cdots+z_p^2-z_{p+1}^2-\cdots-z_{p+q}^2,
+```
+
+dengan $r=n-p-q$ variabel lainnya tidak muncul.
+
+Tripel $(p,q,r)$ disebut **inersia**, yaitu banyak nilai eigen positif, negatif, dan nol dengan multiplicity. Kata inersia berasal dari Latin *inertia*, keadaan tidak berubah atau lamban. Di sini yang tidak berubah adalah jumlah tanda ketika kita melakukan kongruensi invertibel.
+
+##### Bukti hukum inersia Sylvester
+
+Kita akan membuktikan secara langsung, tanpa mengasumsikan kontinuitas akar polinomial atau menelusuri suatu lintasan matriks.
+
+Misalkan bentuk kuadrat memiliki $p$ nilai eigen positif. Dalam koordinat ortogonal di mana bentuk diagonal, subruang yang dibangkitkan $p$ arah eigen positif memiliki sifat $q(x)\gt 0$ untuk setiap anggotanya yang bukan nol.
+
+Kita klaim bahwa $p$ adalah **dimensi maksimum** ruang bagian yang memiliki sifat tersebut.
+
+Ambil ruang bagian $W$ dengan $\dim W\gt p$. Definisikan $Z$ sebagai jumlah ruang eigen negatif dan nol, yang berdimensi $n-p$. Maka
+
+```math
+\dim W+\dim Z\gt p+(n-p)=n.
+```
+
+Dari rumus dimensi penjumlahan subruang,
+
+```math
+\dim(W\cap Z)=\dim W+\dim Z-\dim(W+Z)\gt 0.
+```
+
+Jadi terdapat vektor tak nol di $W\cap Z$. Pada $Z$, bentuk kuadrat tidak positif secara ketat: $q(x)\le0$. Ini bertentangan dengan sifat bahwa setiap vektor tak nol di $W$ mempunyai nilai positif.
+
+Maka tidak ada ruang positif dengan dimensi lebih besar dari $p$, dan dimensi $p$ memang tercapai.
+
+Argumen yang sama untuk $-A$ menunjukkan bahwa $q$, banyak nilai eigen negatif, adalah dimensi maksimum ruang bagian tempat bentuk bernilai negatif ketat.
+
+Sekarang jika $B=S^TAS$ dan $S$ invertibel, setiap ruang bagian $W$ pada variabel $y$ dipetakan bijektif secara linear ke $SW$ pada variabel $x$, dan
+
+```math
+y^TBy=(Sy)^TA(Sy).
+```
+
+Invertibilitas mempertahankan dimensi, vektor tak nol, serta tanda nilai bentuk. Jadi maksimal dimensi positif dan negatif masing-masing tetap, sehingga $p_B=p_A$, $q_B=q_A$. Karena ukuran matriks sama, $r_B=n-p_B-q_B=r_A$.
+
+Hukum inersia terbukti untuk matriks simetris real, termasuk singular.
+
+Bukti ini melengkapi pendekatan R5a p179 yang memakai kontinuitas nilai eigen dan QR dengan diagonal tertentu; pembuktian di atas tidak perlu asumsi diagonal QR positif atau argumen perturbasi nilai nol.
+
+##### Rank, determinan, dan klasifikasi
+
+Karena $S$ invertibel,
+
+```math
+\operatorname{rank}(S^TAS)=\operatorname{rank}A,\qquad
+\det(S^TAS)=(\det S)^2\det A.
+```
+
+Jadi tanda determinan (atau nolnya) tetap, tetapi nilainya tidak harus sama. Banyak akar nol juga tetap berdasarkan hukum inersia atau kesamaan rank pada matriks simetris.
+
+Hukum inersia memberi klasifikasi lengkap kongruensi matriks real simetris: dua matriks simetris ukuran sama kongruen jika dan hanya jika memiliki tripel inersia sama.
+
+Arah keharusan telah dibuktikan. Untuk kecukupan, setiap matriks dapat dibawa ke diagonal tanda $\operatorname{diag}(I_p,-I_q,0_r)$ melalui matriks invertibel. Jika $S_A^TAS_A=J=S_B^TBS_B$, maka
+
+```math
+B=(S_A S_B^{-1})^T A(S_A S_B^{-1}).
+```
+
+Jadi dua matriks benar-benar kongruen, walaupun nilai eigen awalnya dapat berbeda.
+
+#### LA10.10 — Klasifikasi bentuk, geometri, dan bentuk Gram
+
+##### Klasifikasi tanda
+
+Untuk matriks simetris $A$ dengan inersia $(p,q,r)$, bentuk kuadratnya termasuk salah satu kategori berikut.
+
+- **Positif definit:** $p=n$; nilai bentuk selalu positif untuk $x\ne0$.
+- **Negatif definit:** $q=n$; nilai bentuk selalu negatif untuk $x\ne0$.
+- **Positif semidefinit:** $q=0$; bentuk tidak negatif. Jika $r\gt 0$, bukan positif definit.
+- **Negatif semidefinit:** $p=0$; bentuk tidak positif. Jika $r\gt 0$, bukan negatif definit.
+- **Indefinit:** $p,q\gt 0$; ada arah dengan nilai positif dan ada arah dengan nilai negatif.
+
+Bentuk nol, dengan $p=q=0,r=n$, sekaligus positif dan negatif semidefinit. Istilah semidefinit di sini mencakup definit sebagai kasus khusus jika semua tanda memenuhi pertidaksamaan lemah.
+
+Jika matriks PSD mempunyai determinan tak nol, tidak ada nilai eigen nol; maka seluruh nilai eigen positif dan matriks PD.
+
+Untuk bentuk indefinit atau semidefinit singular, adanya vektor tak nol dengan nilai bentuk nol tidak selalu berarti $Ax=0$. Pada PSD, $x^TAx=0$ memang ekuivalen $Ax=0$, karena dalam basis eigen hanya koordinat pada nilai eigen nol yang dapat bertahan. Pada indefinit, kontribusi positif dan negatif dapat saling membatalkan.
+
+Contoh $A=\operatorname{diag}(1,-1)$ dan $x=(1,1)^T$ memberi $x^TAx=0$ tetapi $Ax=(1,-1)^T\ne0$.
+
+##### Kurva tingkat dua variabel
+
+Setelah diagonalisasi ortogonal, persamaan $q(x)=c$ menjadi $\lambda_1y_1^2+\lambda_2y_2^2=c$.
+
+Untuk $\lambda_1,\lambda_2\gt 0$:
+
+- Jika $c\gt 0$, hasilnya elips dengan panjang semisumbu $\sqrt{c/\lambda_1}$ dan $\sqrt{c/\lambda_2}$.
+- Jika $c=0$, hanya titik asal.
+- Jika $c\lt 0$, himpunan kosong.
+
+Jika kedua nilai eigen negatif, kalikan persamaan dengan minus satu dan gunakan klasifikasi sama dengan tanda $c$ dibalik.
+
+Jika $\lambda_1\gt 0,\lambda_2\lt 0$ dan $c\gt 0$, hiperbola terbuka pada arah $y_1$. Jika $c\lt 0$, ia terbuka pada arah $y_2$. Jika $c=0$, persamaan menjadi pasangan garis melalui asal,
+
+```math
+y_2=\pm\sqrt{\lambda_1/|\lambda_2|}\,y_1.
+```
+
+Jika $\lambda_1\gt 0,\lambda_2=0$, maka untuk $c\gt 0$ kita memperoleh dua garis paralel $y_1=\pm\sqrt{c/\lambda_1}$; $c=0$ memberi satu garis; $c\lt 0$ kosong. Kasus negatif semidefinit serupa dengan pembalikan tanda.
+
+Jika kedua nilai nol, seluruh bidang memenuhi saat $c=0$, dan tidak ada titik memenuhi saat $c\ne0$.
+
+Karena bentuk kuadrat homogen tidak memiliki suku linear, parabola tidak muncul sebagai kurva tingkat nondegenerat dari bentuk murni ini. Parabola dapat muncul setelah menambahkan suku linear dalam arah nilai eigen nol.
+
+##### Contoh elips dan hiperbola yang diputar
+
+Gunakan bentuk $q(x)=5x_1^2+4x_1x_2+5x_2^2$ dari LA10.09, yang menjadi $7y_1^2+3y_2^2$.
+
+Untuk $q(x)=1$, kurva merupakan elips. Arah sumbu eigen $u_1=(1,1)^T/\sqrt2$ dan $u_2=(1,-1)^T/\sqrt2$, dengan semisumbu $1/\sqrt7$ dan $1/\sqrt3$. Dalam koordinat awal garis sumbunya $x_2=x_1$ dan $x_2=-x_1$.
+
+Sekarang kurangi empat kali norma kuadrat. Bentuk baru
+
+```math
+q_H(x)=x_1^2+4x_1x_2+x_2^2
+=q(x)-4\|x\|^2
+```
+
+memiliki matriks awal dikurangi $4I$. Basis eigen sama, nilai eigen bergeser menjadi $3,-1$.
+
+Maka $q_H(x)=1$ berubah menjadi $3y_1^2-y_2^2=1$. Hiperbola terbuka sepanjang $y_1$, yaitu arah garis $x_2=x_1$. Dari persamaan, jika $y_2=0$, titik puncaknya $y_1=\pm1/\sqrt3$; ketika $y_1=0$, tidak ada solusi real.
+
+Sumber R5a p177 menuliskan contoh hiperbola dengan satu koefisien positif pada arah $y_1$ dan satu negatif pada arah $y_2$, tetapi menyebut hiperbola terbuka pada arah $y_2$. Arah yang benar untuk ruas kanan positif adalah arah koefisien positif $y_1$. Pemeriksaan dengan menetapkan salah satu koordinat nol mencegah kesalahan ini.
+
+##### Matriks Hilbert sebagai Gram integral
+
+Hilbert matrix dinamai menurut David Hilbert. Untuk ukuran $n$, entrinya
+
+```math
+H_{ij}=\frac1{i+j-1}.
+```
+
+Kita ingin membuktikan bahwa $H$ PD tanpa menghitung semua nilai eigen.
+
+Di kalkulus kita telah mengetahui bahwa
+
+```math
+\int_0^1t^{i+j-2}\,dt=\frac1{i+j-1}.
+```
+
+Jadi entri Hilbert adalah hasil kali dalam fungsi $t^{i-1}$ dan $t^{j-1}$ pada interval $[0,1]$.
+
+Untuk $x=(x_1,\ldots,x_n)^T$, bentuk polinomial $p_x(t)=x_1+x_2t+\cdots+x_nt^{n-1}$. Karena jumlah berhingga, kita dapat menukar penjumlahan dan integral.
+
+```math
+\begin{aligned}
+x^THx
+&=\sum_{i,j}x_ix_j\int_0^1t^{i+j-2}\,dt\\
+&=\int_0^1\left(\sum_i x_it^{i-1}\right)^2dt\\
+&=\int_0^1p_x(t)^2\,dt.
+\end{aligned}
+```
+
+Integrannya tidak negatif. Jika $x\ne0$, polinomial $p_x$ bukan polinomial nol. Ia tidak mungkin nol di setiap titik $[0,1]$ karena polinomial nonnol dengan derajat hingga hanya mempunyai berhingga banyak akar.
+
+Maka terdapat titik $t_0\in(0,1)$ dengan $p_x(t_0)\ne0$. Karena kontinu, ada interval kecil sekitar titik itu di mana $p_x(t)^2$ dibatasi di bawah oleh suatu bilangan positif. Oleh karena itu integral benar-benar positif, bukan sekadar tidak negatif.
+
+Maka $H$ positif definit.
+
+Ini contoh khusus matriks Gram integral: bila fungsi kontinu $f_i$ independen pada interval, matriks dengan entri $\int f_if_j$ PD. Jika tidak independen, matriks tetap PSD, tetapi kombinasi fungsi yang identik nol memberikan arah koefisien nontrivial bernilai nol.
+
+Perhatikan bahwa positif definit secara eksak tidak menjamin perhitungan numerik mudah. Matriks Hilbert berukuran besar terkenal dapat sangat buruk kondisinya karena beberapa arah kombinasi polinomial menghasilkan integral sangat kecil. Kita tidak menyimpulkan ukuran kondisi hanya dari tanda definiteness.
+
+##### Produk dua matriks positif definit
+
+Untuk melengkapi hubungan dengan latihan spektral di R5a p173, jika $A,U$ simetris PD, maka
+
+```math
+\sum_{i,j}a_{ij}u_{ij}=\operatorname{tr}(AU)\gt 0.
+```
+
+Kesamaan pertama mengikuti simetri $U$: $\operatorname{tr}(AU)=\sum_{i,j}a_{ij}u_{ji}$.
+
+Pilih diagonalisasi ortogonal $A=QDQ^T$ dan tulis $V=Q^TUQ$. Matriks $V$ PD karena kongruensi invertibel. Maka seluruh $v_{ii}\gt 0$, dan sifat siklik trace memberi
+
+```math
+\operatorname{tr}(AU)=\operatorname{tr}(DV)=\sum_i\lambda_iv_{ii}\gt 0.
+```
+
+Tidak boleh mengganti kongruensi ortogonal ini dengan sembarang keserupaan tak ortogonal lalu menyimpulkan matriks hasil tetap simetris PD. Yang menjaga sifat bentuk kuadrat adalah kongruensi.
+
+#### LA10.11 — LDL, kriteria Sylvester, dan minor utama
+
+##### Mengapa tidak selalu menghitung nilai eigen?
+
+Definisi PD melalui nilai eigen benar, tetapi menentukan seluruh nilai eigen dapat mahal atau tidak praktis. Kita menginginkan uji aritmetika yang dapat dilakukan melalui eliminasi dan determinan submatriks.
+
+Nama **kriteria Sylvester** merujuk pada James Joseph Sylvester. Kriteria ini menyatakan syarat perlu dan cukup untuk definiteness melalui minor-minor tertentu.
+
+##### Submatriks utama dan minor utama awal
+
+Untuk himpunan indeks $I\subseteq\{1,\ldots,n\}$, submatriks utama (*principal submatrix*) diperoleh dengan mempertahankan baris dan kolom dengan indeks sama dalam himpunan $I$. Determinannya disebut minor utama.
+
+Yang disebut **minor utama awal** (*leading principal minor*) memakai indeks $1,\ldots,k$ untuk suatu $k$.
+
+Tulis $A_k=A_{\{1,\ldots,k\},\{1,\ldots,k\}}$ dan $\Delta_k=\det A_k$, serta konvensi $\Delta_0=1$.
+
+Contoh pada matriks ukuran tiga: submatriks utama pada indeks $\{1,3\}$ adalah $\begin{bmatrix}a_{11}&a_{13}\\a_{31}&a_{33}\end{bmatrix}$, tetapi ia bukan submatriks utama awal ukuran dua.
+
+R5b pp255–256 menggunakan istilah *principal minors* untuk daftar blok kiri atas $A_1,\ldots,A_n$. Kita membedakan istilah awal tersebut dari seluruh minor utama agar uji semidefinit tidak disalahgunakan.
+
+##### LDL dengan pivot skalar
+
+Misalkan $A$ simetris dan semua minor utama awal $\Delta_k\ne0$. Maka eliminasi dapat dilakukan tanpa pertukaran baris dan memperoleh faktorisasi
+
+```math
+A=LDL^T,
+```
+
+dengan $L$ segitiga bawah berdiagonal satu, dan $D=\operatorname{diag}(d_1,\ldots,d_n)$ berisi pivot skalar tak nol.
+
+Kita buktikan langsung dengan satu langkah blok, bukan hanya mengasumsikan bahwa simetri akan membuat $U=L^T$.
+
+Tulis $A$ sebagai
+
+```math
+A=\begin{bmatrix}a&b^T\\b&C\end{bmatrix},\qquad a=\Delta_1\ne0.
+```
+
+Definisikan $S=C-bb^T/a$, yaitu komplemen Schur yang simetris. Perkalian blok memberi
+
+```math
+A=
+\begin{bmatrix}1&0\\b/a&I\end{bmatrix}
+\begin{bmatrix}a&0\\0&S\end{bmatrix}
+\begin{bmatrix}1&b^T/a\\0&I\end{bmatrix}.
+```
+
+Untuk setiap minor utama awal ukuran $k\ge2$ dari $A$, operasi eliminasi serupa pada blok berukuran $k$ menunjukkan bahwa determinannya sama dengan $a$ kali minor utama awal ukuran $k-1$ dari $S$. Karena $\Delta_k\ne0$, semua minor utama awal dari $S$ juga tak nol.
+
+Induksi pada ukuran memberi faktorisasi $S=L_SD_SL_S^T$, dan memasukkan faktorisasi tersebut menghasilkan $A=LDL^T$ dengan struktur yang diinginkan.
+
+Pivot pertama adalah $d_1=a$. Untuk setiap $k$, blok utama awal dari $A=LDL^T$ adalah $A_k=L_kD_kL_k^T$ karena $L$ segitiga bawah. Maka
+
+```math
+\Delta_k=d_1d_2\cdots d_k,\qquad
+d_k=\frac{\Delta_k}{\Delta_{k-1}}.
+```
+
+Ini menunjukkan hubungan yang tepat antara minor utama awal, pivot, dan faktorisasi. Faktorisasi tanpa pivot skalar nol tidak dijamin oleh $\det A\ne0$ saja. Misalnya $A=\begin{bmatrix}0&1\\1&0\end{bmatrix}$ invertibel tetapi pivot pertama nol; LDL dengan pivot skalar tak nol tanpa permutasi tidak mungkin. Metode pivot blok atau pertukaran simetris diperlukan dalam keadaan seperti itu.
+
+##### Contoh LDL numerik
+
+Ambil
+
+```math
+A=\begin{bmatrix}4&2&0\\2&5&2\\0&2&3\end{bmatrix}.
+```
+
+Pivot pertama empat dan pengali $l_{21}=1/2$, $l_{31}=0$. Komplemen Schur menjadi $\begin{bmatrix}4&2\\2&3\end{bmatrix}$.
+
+Pivot kedua empat, pengali $l_{32}=1/2$, dan pivot ketiga $3-2^2/4=2$.
+
+Maka
+
+```math
+L=\begin{bmatrix}1&0&0\\1/2&1&0\\0&1/2&1\end{bmatrix},
+\qquad D=\operatorname{diag}(4,4,2).
+```
+
+Perkalian $LDL^T$ memberikan $A$. Bentuk kuadratnya sekarang dapat ditulis sebagai
+
+```math
+x^TAx=4(x_1+x_2/2)^2+4(x_2+x_3/2)^2+2x_3^2.
+```
+
+Karena setiap pivot positif dan $L^T$ invertibel, bentuk positif untuk setiap vektor tak nol.
+
+Minor utama awal $\Delta_1=4,\Delta_2=16,\Delta_3=32$ dan rasionya sesuai pivot $4,4,2$.
+
+##### Kriteria Sylvester untuk positif definit
+
+Teorema: matriks real simetris $A$ positif definit jika dan hanya jika semua $\Delta_k\gt 0$ untuk $k=1,\ldots,n$.
+
+**Arah perlu.** Jika $A$ PD, setiap submatriks utama $A_I$ juga PD. Ambil vektor tak nol $y$ di koordinat indeks $I$, sisipkan nol di koordinat lain untuk memperoleh $x\ne0$. Maka $y^TA_Iy=x^TAx\gt 0$.
+
+Karena submatriks utama simetris PD, semua nilai eigennya positif; determinannya positif. Secara khusus setiap minor utama awal positif.
+
+**Arah cukup.** Jika semua $\Delta_k\gt 0$, LDL tanpa pertukaran tersedia menurut bukti tadi. Pivot $d_k=\Delta_k/\Delta_{k-1}\gt 0$. Untuk sembarang $x\ne0$, ambil $y=L^Tx$. Vektor $y\ne0$ karena $L^T$ invertibel.
+
+```math
+x^TAx=y^TDy=\sum_{i=1}^n d_i y_i^2\gt 0.
+```
+
+Maka $A$ PD.
+
+Untuk negatif definit, terapkan kriteria pada $-A$. Blok utamanya $(-A)_k=-A_k$ sehingga
+
+```math
+A\text{ negatif definit}
+\quad\Longleftrightarrow\quad
+(-1)^k\Delta_k\gt 0\quad\text{untuk setiap }k.
+```
+
+Dengan kata lain tanda minor utama awal harus berselang negatif, positif, negatif, dan seterusnya.
+
+##### PSD memerlukan perhatian tambahan
+
+Kriteria PD tidak dapat diubah begitu saja dari $\gt 0$ menjadi $\ge0$ untuk minor utama awal.
+
+Contoh $A=\operatorname{diag}(0,-1)$ mempunyai $\Delta_1=0$ dan $\Delta_2=0$, keduanya tidak negatif, tetapi $e_2^TAe_2=-1\lt 0$, sehingga tidak PSD.
+
+Kriteria tepat untuk PSD adalah: **seluruh minor utama**, bukan hanya minor utama awal, tidak negatif.
+
+Bukti arah perlu sama seperti sebelumnya, dengan pertidaksamaan lemah: setiap submatriks utama dari PSD tetap PSD. Produk nilai eigen tidak negatif; semua minor utama tidak negatif.
+
+Untuk arah cukup, andaikan semua minor utama $A$ tidak negatif. Ambil $\varepsilon\gt 0$. Untuk setiap blok utama awal $A_k$, kita gunakan identitas
+
+```math
+\det(A_k+\varepsilon I_k)
+=\sum_{I\subseteq\{1,\ldots,k\}}
+\varepsilon^{k-|I|}\det(A_k[I,I]).
+```
+
+Identitas ini mengikuti multilinearitas determinan terhadap kolom. Pilih pada tiap kolom antara kolom asli dan $\varepsilon e_j$. Jika memilih kolom identitas pada indeks di luar $I$, ekspansi kofaktor pada indeks yang sama menghapus baris dan kolom yang sesuai, meninggalkan determinan submatriks utama $A_k[I,I]$ dengan tanda positif. Suku $I=\varnothing$ memakai determinan kosong satu.
+
+Semua suku tidak negatif menurut hipotesis, dan suku $\varepsilon^k$ positif. Maka semua minor utama awal dari $A+\varepsilon I$ positif. Kriteria Sylvester ketat menunjukkan matriks itu PD.
+
+Untuk setiap $x\ne0$,
+
+```math
+x^TAx+\varepsilon\|x\|^2\gt 0\qquad(\varepsilon\gt 0).
+```
+
+Jika $x^TAx\lt 0$, kita dapat memilih $\varepsilon$ cukup kecil sehingga ruas kiri negatif, kontradiksi. Maka $x^TAx\ge0$ untuk semua $x$. Jadi $A$ PSD.
+
+Hal serupa berlaku bagi negatif semidefinit dengan menerapkan kriteria PSD pada $-A$, yakni setiap minor utama berukuran $k$ memenuhi $(-1)^k\det A_I\ge0$.
+
+Kriteria seluruh minor utama ini tidak selalu merupakan metode komputasi efisien karena ada banyak himpunan indeks. Secara numerik, metode yang tepat menyesuaikan struktur dan toleransi kesalahan. Kebenaran aljabar eksak tidak menghapus persoalan pembulatan.
+
+##### Beberapa uji cepat
+
+Untuk simetris ukuran dua $A=\begin{bmatrix}a&b\\b&c\end{bmatrix}$, dapat diringkas:
+
+- PD jika $a\gt 0$ dan $ac-b^2\gt 0$.
+- Negatif definit jika $a\lt 0$ dan $ac-b^2\gt 0$.
+- Indefinit jika determinan $ac-b^2\lt 0$ (produk dua nilai eigen negatif).
+- PSD jika $a\ge0,c\ge0,ac-b^2\ge0$.
+- Negatif semidefinit jika $a\le0,c\le0,ac-b^2\ge0$.
+
+Jika determinan nol, jangan langsung menyatakan indefinit; mungkin PSD, negatif semidefinit, atau nol. Pada ukuran lebih besar, determinan negatif saja hanya menunjukkan jumlah nilai negatif ganjil bila semua nilai tidak nol, bukan keseluruhan kategori.
+
+Uji cukup lain untuk PD adalah dominasi diagonal ketat dengan diagonal positif:
+
+```math
+a_{ii}\gt \sum_{j\ne i}|a_{ij}|\quad\text{untuk semua }i.
+```
+
+Bukti langsung: dari $2|x_ix_j|\le x_i^2+x_j^2$, kita mendapat
+
+```math
+x^TAx\ge\sum_i\left(a_{ii}-\sum_{j\ne i}|a_{ij}|\right)x_i^2\gt 0\quad(x\ne0).
+```
+
+Ini sejalan dengan batas Gershgorin. Jika $\lambda$ nilai eigen dengan vektor eigen $v$ tak nol, pilih indeks $i$ dengan $|v_i|$ maksimum. Dari $(\lambda-a_{ii})v_i=\sum_{j\ne i}a_{ij}v_j$, diperoleh $|\lambda-a_{ii}|\le\sum_{j\ne i}|a_{ij}|$. Jika setiap interval Gershgorin dari matriks simetris terletak di sebelah kanan nol, semua nilai eigen positif.
+
+Uji dominasi diagonal hanyalah syarat cukup, bukan syarat perlu; misalnya matriks $H$ Hilbert dapat PD walaupun tidak dominan diagonal ketat.
+
+**Batas sumber:** R5b §7.1 menggunakan LDL dan minor utama awal untuk kriteria PD; kondisi yang tepat dibedakan dari semua minor utama untuk uji PSD. Aplikasi Hessian akan memerlukan teori turunan multivariabel dan galat Taylor; kita belum mengklaim bahwa seluruh §7.1 selesai hanya dengan membuktikan definiteness.
+
+#### Latihan bertingkat
+
+##### A — Representasi bentuk kuadrat
+
+1. Dari $A=\begin{bmatrix}4&-2\\-2&3\end{bmatrix}$, tulis bentuk kuadrat.
+2. Dari $A=\begin{bmatrix}0&3\\3&-1\end{bmatrix}$, tulis bentuk kuadrat.
+3. Tulis bentuk kuadrat untuk $A=\begin{bmatrix}2&1&-3\\1&0&2\\-3&2&5\end{bmatrix}$.
+4. Tulis matriks simetris bentuk $3x^2+6xy-2y^2$.
+5. Tulis matriks simetris bentuk $-4xy+7yz+2z^2$.
+6. Tulis matriks simetris bentuk $x_1^2-3x_1x_3+2x_2x_4+8x_4^2$.
+7. Untuk $A=\begin{bmatrix}3&5\\1&-2\end{bmatrix}$, cari representasi simetris dari $x^TAx$.
+8. Buktikan bagian antisimetri suatu matriks tidak memengaruhi bentuk kuadrat real.
+9. Buktikan keunikan matriks simetris representatif.
+10. Jika $a_{ij}=3i+j$ untuk ukuran sepuluh, apakah matriks simetris? Berapa koefisien monomial $x_2x_5$ dari $x^TAx$?
+11. Berapa maksimum monomial berbeda untuk bentuk kuadrat dengan 12 variabel?
+12. Untuk $q(x,y)=x^2+2xy+4y^2$, verifikasi identitas polarisasi dengan vektor $u=(1,0)$, $v=(0,1)$.
+
+##### B — Kongruensi dan inersia
+
+13. Hitung $S^TAS$ untuk $A=\operatorname{diag}(2,-3)$ dan $S=\operatorname{diag}(3,2)$.
+14. Untuk soal 13, bandingkan nilai eigen dan inersia sebelum dan sesudah.
+15. Jika $A=\operatorname{diag}(4,-9,0)$, cari kongruensi diagonal yang mengubahnya menjadi $\operatorname{diag}(1,-1,0)$.
+16. Jika $A$ PD dan $S$ invertibel, buktikan $S^TAS$ PD.
+17. Buktikan bahwa jika $A$ simetris, $S^TAS$ simetris untuk setiap $S$ sesuai ukuran.
+18. Berikan contoh kongruensi yang mengubah nilai eigen.
+19. Buktikan inersia matriks simetris tidak berubah oleh kongruensi invertibel melalui dimensi maksimum ruang positif dan negatif.
+20. Jika $A$ memiliki inersia $(3,2,1)$, apa rank dan nullity-nya?
+21. Dapatkah $\operatorname{diag}(2,-1,0)$ dan $\operatorname{diag}(7,0,-4)$ kongruen? Jelaskan.
+22. Dapatkah $\operatorname{diag}(2,1,0)$ dan $\operatorname{diag}(7,0,-4)$ kongruen?
+23. Jika $S$ singular, apakah hukum inersia masih berlaku? Berikan contoh tandingan.
+24. Jika $\det A=-5$ dan $\det S=3$, hitung $\det(S^TAS)$.
+
+##### C — Diagonalisasi dan geometri
+
+25. Diagonalisasikan $4x^2+2xy+4y^2$ menggunakan basis ortonormal.
+26. Diagonalisasikan $2x^2-4xy-y^2$ dengan melengkapi kuadrat (kongruensi tidak harus ortogonal).
+27. Diagonalisasikan $3x^2+2y^2+4yz+2z^2$ secara ortogonal.
+28. Diagonalisasikan $-2x^2-2y^2-2z^2+2xy+2xz+2yz$ secara ortogonal. Jelaskan nilai eigen berulang.
+29. Klasifikasikan kurva $5x^2+4xy+5y^2=1$ dan sebutkan kedua arah sumbunya.
+30. Untuk kurva $x^2+4xy+y^2=1$, arah mana hiperbola terbuka?
+31. Klasifikasikan $x^2-4y^2=0$.
+32. Klasifikasikan $3x^2=6$ dan $3x^2=-6$.
+33. Jelaskan mengapa bentuk kuadrat homogen murni tidak memberi parabola nondegenerat sebagai kurva tingkat.
+34. Berikan contoh bentuk indefinit yang mempunyai vektor $x\ne0$ dengan $q(x)=0$ namun $Ax\ne0$.
+
+##### D — Definiteness dan Gram
+
+35. Klasifikasikan $\operatorname{diag}(1,4,0)$.
+36. Klasifikasikan $\operatorname{diag}(-1,0,-3)$.
+37. Klasifikasikan $\operatorname{diag}(2,-1,0)$.
+38. Apakah matriks PSD dengan determinan $3$ PD? Jelaskan.
+39. Buktikan Hilbert ukuran dua $\begin{bmatrix}1&1/2\\1/2&1/3\end{bmatrix}$ PD menggunakan bentuk kuadrat atau melengkapi kuadrat.
+40. Hitung matriks Gram integral untuk $f_1(t)=1$ dan $f_2(t)=2t$ pada $[0,1]$. Buktikan PD.
+41. Jika $f_2=3f_1$ dengan $f_1$ kontinu tak nol, apakah matriks Gram keduanya PD?
+42. Buktikan jika $A,U$ simetris PD, maka $\operatorname{tr}(AU)\gt 0$.
+
+##### E — LDL dan Sylvester
+
+43. Tentukan minor utama awal matriks $\begin{bmatrix}3&1\\1&2\end{bmatrix}$, lalu putuskan PD.
+44. Tentukan status negatif definit matriks $\begin{bmatrix}-3&1\\1&-2\end{bmatrix}$.
+45. Tentukan status definiteness $\begin{bmatrix}2&3\\3&1\end{bmatrix}$.
+46. Gunakan minor utama untuk menentukan apakah $\operatorname{diag}(0,-2)$ PSD.
+47. Untuk $A=\begin{bmatrix}2&1&0\\1&3&1\\0&1&2\end{bmatrix}$, hitung $\Delta_1,\Delta_2,\Delta_3$.
+48. Gunakan hasil soal 47 untuk menentukan pivot LDL dan definiteness.
+49. Untuk $A=\begin{bmatrix}4&2\\2&5\end{bmatrix}$, temukan $L,D$ dalam $A=LDL^T$.
+50. Berikan contoh matriks simetris invertibel yang gagal LDL tanpa pertukaran dengan pivot skalar pertama nol.
+51. Jika $A$ PD, buktikan setiap submatriks utama juga PD.
+52. Buktikan bahwa minor utama awal tidak negatif saja tidak cukup bagi PSD.
+53. Gunakan dominasi diagonal untuk membuktikan $\begin{bmatrix}5&1&-1\\1&4&1\\-1&1&5\end{bmatrix}$ PD.
+54. Buktikan bahwa jika semua minor utama matriks simetris tidak negatif, maka matriks PSD dengan menggunakan perturbasi $A+\varepsilon I$.
+
+#### Evaluasi mandiri
+
+E1. Tulis matriks simetris dari $3x^2-4xy+2xz+6y^2-8yz$ lalu verifikasi dengan ekspansi.
+
+E2. Untuk $A=\begin{bmatrix}1&4\\-2&3\end{bmatrix}$, cari bagian simetris dan antisimetri. Buktikan bentuk kuadrat hanya melihat bagian simetris.
+
+E3. Diagonalisasikan $6x^2+4xy+6y^2$ secara ortogonal dan tentukan geometri kurva tingkat satu.
+
+E4. Buktikan hukum inersia Sylvester, termasuk multiplicity nol, melalui karakterisasi dimensi maksimum subruang positif dan negatif.
+
+E5. Untuk $A=\operatorname{diag}(2,-3,0)$ dan $S=\operatorname{diag}(2,3,1)$, hitung $B=S^TAS$ dan bandingkan inersia, determinan, serta nilai eigen.
+
+E6. Buktikan matriks Hilbert ukuran $n$ PD melalui representasi Gram integral, termasuk alasan integral positif untuk polinomial nonnol.
+
+E7. Hitung faktorisasi LDL untuk $A=\begin{bmatrix}4&2&0\\2&5&2\\0&2&4\end{bmatrix}$ dan nilai pivotnya.
+
+E8. Buktikan kriteria Sylvester PD melalui LDL dan hubungan $d_k=\Delta_k/\Delta_{k-1}$.
+
+E9. Jelaskan perbedaan syarat minor utama awal untuk PD dan seluruh minor utama untuk PSD. Berikan contoh kegagalan syarat longgar minor awal.
+
+E10. Buktikan kriteria Sylvester negatif definit dan gunakan pada $\begin{bmatrix}-2&1&0\\1&-3&1\\0&1&-2\end{bmatrix}$.
+
+#### Pembahasan latihan
+
+##### A
+
+1. $4x^2-4xy+3y^2$.
+2. $6xy-y^2$.
+3. $2x^2+2xy-6xz+4yz+5z^2$.
+4. $\begin{bmatrix}3&3\\3&-2\end{bmatrix}$.
+5. $\begin{bmatrix}0&-2&0\\-2&0&7/2\\0&7/2&2\end{bmatrix}$.
+6. $\begin{bmatrix}1&0&-3/2&0\\0&0&0&1\\-3/2&0&0&0\\0&1&0&8\end{bmatrix}$.
+7. $(A+A^T)/2=\begin{bmatrix}3&3\\3&-2\end{bmatrix}$.
+8. Jika $K^T=-K$, skalar $x^TKx$ sama dengan transposenya $x^TK^Tx=-x^TKx$. Jadi nol.
+9. Jika dua matriks simetris memiliki bentuk sama, selisih $C$ memenuhi $x^TCx=0$ untuk semua $x$. Gunakan $x=e_i$ untuk diagonal dan $x=e_i+e_j$ untuk luar diagonal, sehingga semua entri nol.
+10. Tidak, secara umum $3i+j\ne3j+i$. Koefisien $x_2x_5$ adalah $a_{25}+a_{52}=11+17=28$.
+11. $12\cdot13/2=78$.
+12. $q(u+v)=q(1,1)=7$, $q(u-v)=q(1,-1)=3$, selisih empat. Matriks $A=\begin{bmatrix}1&1\\1&4\end{bmatrix}$ memberi $4u^TAv=4$.
+
+##### B
+
+13. $\operatorname{diag}(18,-12)$.
+14. Nilai eigen awal $2,-3$, hasil $18,-12$, berbeda. Inersia keduanya $(1,1,0)$.
+15. Pilih $S=\operatorname{diag}(1/2,1/3,1)$. Maka $S^TAS=\operatorname{diag}(1,-1,0)$.
+16. Untuk $y\ne0$, $Sy\ne0$ karena $S$ invertibel. Maka $y^TS^TASy=(Sy)^TA(Sy)\gt 0$. Matriks hasil simetris sehingga PD.
+17. $(S^TAS)^T=S^TA^TS=S^TAS$.
+18. $I_2$ dan $\operatorname{diag}(4,1)$ kongruen melalui $\operatorname{diag}(2,1)$, nilai eigen berbeda.
+19. Pada koordinat diagonal, ruang arah positif berdimensi $p$. Ruang lain dengan dimensi lebih dari $p$ harus berpotongan nontrivial dengan ruang arah negatif dan nol, sehingga tak mungkin positif ketat. Jadi $p$ dimensi maksimum. Argumen untuk $-A$ memberi $q$. Kongruensi invertibel memetakan ruang bagian bijektif dengan tanda sama, maka $p,q$ tetap.
+20. Rank $3+2=5$, nullity satu.
+21. Ya, keduanya inersia $(1,1,1)$. Misalnya tukar posisi kedua dan ketiga, lalu skalakan arah positif serta negatif untuk mencocokkan koefisien.
+22. Tidak. Inersia pertama $(2,0,1)$ dan kedua $(1,1,1)$.
+23. Tidak. Dengan $A=I_2$, $S=\operatorname{diag}(1,0)$, hasil kongruensi $\operatorname{diag}(1,0)$ mempunyai satu nilai eigen nol baru.
+24. $(\det S)^2\det A=9(-5)=-45$.
+
+##### C
+
+25. Matriks $\begin{bmatrix}4&1\\1&4\end{bmatrix}$ memiliki nilai lima dan tiga. Gunakan $x=(y_1+y_2)/\sqrt2$, $y=(y_1-y_2)/\sqrt2$. Bentuk menjadi $5y_1^2+3y_2^2$.
+26. $2(x-y)^2-3y^2$. Ambil $u=x-y,v=y$ (invers $x=u+v,y=v$), bentuk $2u^2-3v^2$.
+27. Blok $y,z$ mempunyai matriks $\begin{bmatrix}2&2\\2&2\end{bmatrix}$, nilai empat dan nol. Gunakan $y=(u+v)/\sqrt2$, $z=(u-v)/\sqrt2$, maka bentuk $3x^2+4u^2$.
+28. Matriks adalah $J-3I_3$. Nilai nol pada $(1,1,1)^T$, nilai minus tiga berulang dua pada bidang komponen berjumlah nol. Basis ortonormal: $(1,-1,0)^T/\sqrt2$, $(1,1,-2)^T/\sqrt6$, $(1,1,1)^T/\sqrt3$. Bentuk diagonal $-3u^2-3v^2$.
+29. Elips, sumbu sepanjang garis $x_2=x_1$ dan $x_2=-x_1$, panjang semisumbu $1/\sqrt7$ dan $1/\sqrt3$.
+30. Dengan basis sama seperti soal 29, matriks memiliki nilai $3,-1$. Hiperbola $3u^2-v^2=1$ terbuka pada arah $u$, yakni $x_2=x_1$.
+31. $x=\pm2y$, pasangan garis melalui asal.
+32. Pertama $x=\pm\sqrt2$, dua garis sejajar; kedua tidak memiliki solusi real.
+33. Setelah perubahan ortogonal, bentuk menjadi hanya kuadrat kedua koordinat. Jika satu nilai nol, variabel itu bebas sepenuhnya, menghasilkan garis paralel, satu garis, atau kosong; tidak terdapat suku linear pada arah bebas seperti yang diperlukan parabola.
+34. $A=\operatorname{diag}(1,-1)$, $x=(1,1)^T$. Bentuk nol, tetapi $Ax=(1,-1)^T$.
+
+##### D
+
+35. PSD bukan PD, inersia $(2,0,1)$.
+36. Negatif semidefinit bukan negatif definit, inersia $(0,2,1)$.
+37. Indefinit, inersia $(1,1,1)$.
+38. Ya. PSD berarti nilai eigen tidak negatif; determinan tak nol meniadakan nilai nol, sehingga seluruh nilai positif.
+39. $x^2+xy+y^2/3=(x+y/2)^2+y^2/12$. Untuk $(x,y)\ne0$, setidaknya satu suku positif, maka PD.
+40. $G=\begin{bmatrix}1&1\\1&4/3\end{bmatrix}$, dari integral $1$, $2t$, dan $4t^2$. Bentuknya $(x+y)^2+y^2/3\gt 0$ untuk vektor nonnol, jadi PD.
+41. Tidak PD. Kombinasi $3f_1-f_2=0$ identik memberi arah koefisien nonnol dengan bentuk Gram nol. Matriks tetap PSD.
+42. Diagonalisasikan $A=QDQ^T$ ortogonal. Matriks $V=Q^TUQ$ PD, sehingga $v_{ii}\gt 0$. Trace siklik memberi $\operatorname{tr}(AU)=\operatorname{tr}(DV)=\sum_i\lambda_iv_{ii}\gt 0$.
+
+##### E
+
+43. $\Delta_1=3,\Delta_2=6-1=5\gt 0$. Keduanya positif, PD.
+44. $\Delta_1=-3,\Delta_2=6-1=5$. Tanda negatif lalu positif, negatif definit.
+45. Determinan $2-9=-7\lt 0$, nilai eigen berlainan tanda, indefinit.
+46. Minor utama pada indeks kedua adalah $-2\lt 0$, sehingga bukan PSD. Matriks ini negatif semidefinit.
+47. $\Delta_1=2,\Delta_2=6-1=5,\Delta_3=2(6-1)-2=8$.
+48. Pivot $d_1=2,d_2=5/2,d_3=8/5$. Semuanya positif, PD.
+49. $L=\begin{bmatrix}1&0\\1/2&1\end{bmatrix}$, $D=\operatorname{diag}(4,4)$ karena pivot kedua $5-2^2/4=4$.
+50. $\begin{bmatrix}0&1\\1&0\end{bmatrix}$ mempunyai determinan minus satu, tetapi minor awal pertama nol; tidak bisa memulai eliminasi pivot skalar tanpa pertukaran.
+51. Sisipkan nol pada koordinat di luar indeks submatriks. Vektor nonnol pada submatriks tetap nonnol setelah disisipkan. Bentuk kuadrat submatriks sama dengan bentuk kuadrat asal, yang positif ketat.
+52. $\operatorname{diag}(0,-1)$ memiliki kedua minor awal nol tetapi bentuk kuadrat negatif pada $e_2$.
+53. Baris pertama: $5\gt 2$, kedua: $4\gt 2$, ketiga: $5\gt 2$. Semua dominan diagonal ketat dengan diagonal positif. Batas kuadrat atau Gershgorin memberi PD.
+54. Untuk $\varepsilon\gt 0$, setiap minor awal $A+\varepsilon I$ merupakan jumlah dari minor-minor utama yang sesuai, dikalikan pangkat $\varepsilon$, dan suku $\varepsilon^k$ positif. Jadi matriks PD dari Sylvester. Untuk setiap $x\ne0$, $x^TAx+\varepsilon\|x\|^2\gt 0$ untuk semua $\varepsilon\gt 0$; mengambil $\varepsilon\to0^+$ memberi $x^TAx\ge0$.
+
+#### Pembahasan evaluasi
+
+E1. Matriks $\begin{bmatrix}3&-2&1\\-2&6&-4\\1&-4&0\end{bmatrix}$. Diagonal menyumbang $3x^2+6y^2$; entri luar diagonal menyumbang $2(-2)xy+2(1)xz+2(-4)yz$. Tepat bentuk yang diminta.
+
+E2. $H=(A+A^T)/2=\begin{bmatrix}1&1\\1&3\end{bmatrix}$, $K=(A-A^T)/2=\begin{bmatrix}0&3\\-3&0\end{bmatrix}$. Karena $K^T=-K$, skalar $x^TKx=-x^TKx$ sehingga nol. Maka $x^TAx=x^THx$.
+
+E3. Matriks $\begin{bmatrix}6&2\\2&6\end{bmatrix}$ memiliki nilai delapan dan empat, dengan basis satuan $(1,1)^T/\sqrt2$ serta $(1,-1)^T/\sqrt2$. Substitusi $x=(u+v)/\sqrt2$, $y=(u-v)/\sqrt2$ memberi $8u^2+4v^2$. Kurva tingkat satu elips dengan semisumbu $1/\sqrt8$ dan $1/2$ pada dua arah eigen.
+
+E4. Diagonal spektral menunjukkan adanya ruang positif berdimensi $p$ dan ruang nonpositif berdimensi $n-p$. Jika ada ruang positif berdimensi lebih dari $p$, ia berpotongan nontrivial dengan ruang nonpositif, kontradiksi. Maka $p$ adalah dimensi maksimum ruang positif; demikian juga $q$ melalui bentuk negatif. Di bawah kongruensi $B=S^TAS$, pemetaan invertibel $y\mapsto Sy$ mempertahankan ukuran ruang serta tanda bentuk. Jadi $p,q$ tetap. Karena $r=n-p-q$, multiplicity nol juga tetap.
+
+E5. $B=\operatorname{diag}(8,-27,0)$. Kedua matriks memiliki inersia $(1,1,1)$ dan determinan nol. Nilai eigen tak nol berubah dari $2,-3$ menjadi $8,-27$; kongruensi tidak mempertahankan nilai eigen eksak.
+
+E6. $H_{ij}=\int_0^1t^{i+j-2}\,dt$. Maka $x^THx=\int_0^1p_x(t)^2dt$, dengan $p_x=\sum_i x_it^{i-1}$. Untuk $x\ne0$, polinomial tidak identik nol. Ia memiliki titik interior interval dengan nilai tak nol; kontinuitas memberi subinterval tempat kuadrat dibatasi positif. Integral positif, sehingga $H$ PD.
+
+E7. Pivot pertama empat, pengali $l_{21}=1/2,l_{31}=0$. Komplemen Schur $\begin{bmatrix}4&2\\2&4\end{bmatrix}$, pivot kedua empat, pengali $l_{32}=1/2$, pivot ketiga tiga. Jadi
+
+```math
+L=\begin{bmatrix}1&0&0\\1/2&1&0\\0&1/2&1\end{bmatrix},\qquad D=\operatorname{diag}(4,4,3).
+```
+
+Perkalian menghasilkan $A$, dengan entri diagonal terakhir $4(1/2)^2+3=4$.
+
+E8. Jika $A$ PD, setiap submatriks utama awal PD, sehingga determinannya positif. Sebaliknya, jika semua $\Delta_k\gt 0$, faktorisasi LDL tanpa pivot nol tersedia. Karena $d_k=\Delta_k/\Delta_{k-1}\gt 0$, bentuk $x^TAx=(L^Tx)^TD(L^Tx)\gt 0$ untuk $x\ne0$. Jadi PD.
+
+E9. Untuk PD, cukup dan perlu bahwa seluruh minor utama awal positif. Untuk PSD, syarat yang tepat ialah semua minor utama tidak negatif, termasuk himpunan indeks bukan awal. Contoh $\operatorname{diag}(0,-1)$ mempunyai minor utama awal nol seluruhnya tetapi bukan PSD karena minor utama kedua (indeks $\{2\}$) negatif.
+
+E10. $A$ negatif definit tepat ketika $-A$ PD. Minor utama awal $-A$ adalah $(-1)^k\Delta_k$, sehingga kriterianya tanda berselang. Matriks yang diberikan punya $\Delta_1=-2$, $\Delta_2=5$, dan $\Delta_3=-8$. Karena $(-1)^1(-2)=2\gt 0$, $(-1)^2(5)=5\gt 0$, $(-1)^3(-8)=8\gt 0$, maka negatif definit.
+
+#### Cek penguasaan
+
+Anda harus dapat membaca koefisien suku silang sebagai dua kali entri simetris, membedakan perubahan basis operator dari kongruensi bentuk, dan membuktikan inersia tanpa menganggap nilai eigen eksak dipertahankan.
+
+Jika masih keliru dalam memakai minor utama untuk semidefinit, ulangi soal 46, 52, 54 dan E9. Jika belum nyaman membaca arah hiperbola setelah perubahan koordinat, ulangi soal 29–30 dengan memeriksa titik potong sumbu.
+
+### Bab 10.1 C — Rayleigh, diagonalisasi serentak, dan masalah nilai eigen tergeneralisasi
+
+#### Dari bentuk kuadrat menuju perbandingan dua ukuran
+
+Kita telah melihat bahwa sebuah matriks simetris real dapat didiagonalkan memakai basis ortonormal. Ini menyederhanakan bentuk kuadrat $x^TAx$ menjadi jumlah kuadrat yang berbobot.
+
+Sekarang kita menggunakan penyederhanaan tersebut untuk menjawab tiga pertanyaan:
+
+1. Berapa nilai terkecil dan terbesar dari bentuk kuadrat ketika panjang vektor ditetapkan?
+2. Apakah dua bentuk kuadrat dapat disederhanakan sekaligus dengan satu perubahan variabel?
+3. Bagaimana jika ukuran panjang bukan lagi $x^Tx$, melainkan bentuk positif $x^TBx$?
+
+Jawabannya akan membawa kita pada hasil bagi Rayleigh, diagonalisasi serentak melalui kongruensi, serta masalah nilai eigen tergeneralisasi. Kita menggunakan matriks real; apabila tidak dikatakan sebaliknya, matriks dalam bagian ini persegi dengan ukuran sama.
+
+#### 1. Hasil bagi Rayleigh dan nilai ekstrem (LA10.12)
+
+Misalkan $A=A^T\in\mathbb R^{n\times n}$ dan $n\ge1$. Untuk setiap vektor $x\ne0$, definisikan
+
+```math
+\mathcal R_A(x)=\frac{x^TAx}{x^Tx}.
+```
+
+Ini disebut **hasil bagi Rayleigh** (*Rayleigh quotient*), dinamai menurut John William Strutt, Lord Rayleigh. Kata hasil bagi menunjukkan bahwa kita tidak hanya memeriksa nilai bentuk kuadrat; kita membaginya dengan kuadrat panjang masukan.
+
+Mengapa pembagian ini diperlukan? Jika $x$ dikalikan dengan skalar $c$, nilai $x^TAx$ berubah dengan faktor $c^2$. Kuadrat panjang juga berubah dengan faktor yang sama. Jadi untuk $c\ne0$,
+
+```math
+\mathcal R_A(cx)=
+\frac{c^2x^TAx}{c^2x^Tx}
+=\mathcal R_A(x).
+```
+
+Artinya, hasil bagi ini hanya bergantung pada arah garis yang ditentukan oleh $x$, bukan panjangnya atau pilihan arah tanda. Ia tidak terdefinisi pada $x=0$, karena penyebut nol.
+
+##### Mengurangi pencarian pada vektor satuan
+
+Ambil $u=x/\|x\|$ untuk $x\ne0$. Maka $\|u\|=1$, dan
+
+```math
+\mathcal R_A(x)=u^TAu.
+```
+
+Oleh karena itu, mencari minimum atau maksimum hasil bagi pada semua vektor bukan nol sama dengan mencari ekstrem bentuk kuadrat pada **permukaan bola satuan** (*unit sphere*) $\{u:\|u\|=1\}$.
+
+Jangan mencampur permukaan satuan dengan bola tertutup $\{u:\|u\|\le1\}$. Pada bola tertutup, titik nol tersedia dan dapat mengubah nilai minimum atau maksimum. Misalnya, jika $A$ positif definit, nilai minimum bentuk kuadrat pada bola tertutup adalah nol di pusat; pada permukaan satuan minimum justru positif.
+
+##### Teorema ekstrem Rayleigh
+
+Karena $A$ simetris real, teorema spektral menyediakan basis ortonormal $q_1,\ldots,q_n$ dari vektor-vektor eigen. Urutkan nilai eigennya dengan memperhitungkan pengulangan:
+
+```math
+\lambda_1\le\lambda_2\le\cdots\le\lambda_n.
+```
+
+Setiap $x\in\mathbb R^n$ dapat ditulis sebagai kombinasi basis eigen,
+
+```math
+x=\sum_{i=1}^{n}c_iq_i.
+```
+
+Ortonormalitas memberi
+
+```math
+x^Tx=\sum_{i=1}^{n}c_i^2.
+```
+
+Karena $Aq_i=\lambda_iq_i$,
+
+```math
+\begin{aligned}
+x^TAx
+&=\left(\sum_i c_iq_i\right)^T
+\left(\sum_j c_j\lambda_jq_j\right)\\
+&=\sum_{i=1}^{n}\lambda_i c_i^2.
+\end{aligned}
+```
+
+Semua suku silang lenyap karena ortogonalitas. Oleh sebab itu, untuk $x\ne0$,
+
+```math
+\mathcal R_A(x)=
+\frac{\sum_{i=1}^{n}\lambda_i c_i^2}
+{\sum_{i=1}^{n}c_i^2}.
+```
+
+Tuliskan $\omega_i=c_i^2/\sum_jc_j^2$. Setiap $\omega_i\ge0$ dan $\sum_i\omega_i=1$. Maka
+
+```math
+\mathcal R_A(x)=\sum_i\omega_i\lambda_i.
+```
+
+Hasil bagi Rayleigh merupakan **rata-rata berbobot** nilai eigen. Sebuah rata-rata dengan bobot tidak negatif dan berjumlah satu tidak dapat lebih kecil dari nilai terkecil ataupun lebih besar dari nilai terbesar. Secara eksplisit,
+
+```math
+\lambda_1\le\mathcal R_A(x)\le\lambda_n
+\quad\text{untuk setiap }x\ne0.
+```
+
+Batas bawah dapat dicapai dengan mengambil $x=q_1$, dan batas atas dengan $x=q_n$. Oleh karena itu,
+
+```math
+\boxed{\min_{x\ne0}\mathcal R_A(x)=\lambda_1,\qquad
+\max_{x\ne0}\mathcal R_A(x)=\lambda_n.}
+```
+
+Kita tidak hanya menemukan batas teoretis; kita menunjukkan dua vektor yang benar-benar mencapai batas tersebut. Maka minimum dan maksimum ada.
+
+##### Syarat kesamaan yang lengkap
+
+Andaikan $\mathcal R_A(x)=\lambda_1$. Dari rumus spektral,
+
+```math
+0=\sum_{i=1}^{n}(\lambda_i-\lambda_1)c_i^2.
+```
+
+Masing-masing suku tidak negatif. Agar jumlah nol, setiap suku harus nol. Untuk indeks dengan $\lambda_i\gt \lambda_1$, ini memaksa $c_i=0$. Jadi $x$ hanya dapat memiliki komponen pada ruang eigen $\lambda_1$.
+
+Sebaliknya, jika $x\ne0$ berada pada ruang eigen $\lambda_1$, maka $Ax=\lambda_1x$, sehingga $\mathcal R_A(x)=\lambda_1$. Jadi
+
+```math
+\mathcal R_A(x)=\lambda_1
+\Longleftrightarrow
+x\in E_{\lambda_1}\setminus\{0\}.
+```
+
+Argumen yang sama dengan jumlah $\sum_i(\lambda_n-\lambda_i)c_i^2$ menunjukkan bahwa maksimum tercapai tepat pada vektor bukan nol di ruang eigen $\lambda_n$.
+
+Jika nilai eigen ekstrem sederhana, ruang eigennya satu dimensi, dan seluruh pencapai ekstrem adalah kelipatan tak nol dari satu vektor eigen. Jika nilai eigen ekstrem berulang, ruang pencapainya dapat mempunyai dimensi lebih besar. Tidak tepat mengatakan bahwa satu vektor eigen yang telah dipilih adalah satu-satunya pencapai.
+
+Pada kasus $A=cI$, semua nilai eigen sama dengan $c$. Semua vektor bukan nol mencapai sekaligus minimum dan maksimum yang sama.
+
+##### Contoh dengan sumbu yang berotasi
+
+Ambil
+
+```math
+A=\begin{pmatrix}4&1\\1&4\end{pmatrix}.
+```
+
+Vektor $q_1=(1,-1)^T/\sqrt2$ mempunyai nilai eigen 3 dan $q_2=(1,1)^T/\sqrt2$ mempunyai nilai eigen 5.
+
+Maka hasil bagi Rayleigh ialah
+
+```math
+\mathcal R_A(x_1,x_2)
+=\frac{4x_1^2+2x_1x_2+4x_2^2}
+{x_1^2+x_2^2}.
+```
+
+Nilai terkecil 3 dicapai tepat ketika $x_2=-x_1$ dengan $x_1\ne0$. Nilai terbesar 5 dicapai tepat ketika $x_2=x_1$ dengan $x_1\ne0$.
+
+Untuk $x=(2,1)^T$, pembilang $4(4)+2(2)(1)+4(1)=24$, penyebut 5. Hasil bagi $24/5=4.8$, berada di antara 3 dan 5. Nilai 4.8 tidak harus merupakan nilai eigen.
+
+##### Contoh nilai eigen berulang
+
+Ambil $A=\operatorname{diag}(-2,-2,5)$. Maka
+
+```math
+\mathcal R_A(x)=
+\frac{-2x_1^2-2x_2^2+5x_3^2}
+{x_1^2+x_2^2+x_3^2}.
+```
+
+Minimum $-2$ dicapai pada semua vektor bukan nol dengan $x_3=0$. Himpunan ini merupakan bidang tanpa titik asal. Maksimum 5 dicapai pada semua vektor bukan nol dengan $x_1=x_2=0$, yaitu garis sumbu ketiga tanpa titik asal.
+
+Jadi dimensi pencapai minimum bergantung pada multiplisitas nilai eigen, bukan hanya pada jumlah variabel.
+
+##### Batas bentuk kuadrat yang langsung berguna
+
+Kalikan batas Rayleigh dengan $x^Tx=\|x\|^2\gt 0$. Kita memperoleh
+
+```math
+\lambda_1\|x\|^2\le x^TAx\le\lambda_n\|x\|^2.
+```
+
+Pernyataan ini juga benar untuk $x=0$ karena ketiga nilai nol. Jika $A$ positif definit, maka $\lambda_1\gt 0$, dan batas bawah memberi pengendalian kuadratik yang seragam pada semua arah.
+
+Sebagai contoh, untuk $A$ di contoh pertama,
+
+```math
+3\|x\|^2\le x^TAx\le5\|x\|^2.
+```
+
+Jika $\lambda_1\lt 0\lt \lambda_n$, terdapat arah yang menghasilkan nilai bentuk kuadrat negatif dan arah lain yang menghasilkan nilai positif. Kita dapat menemukannya langsung dengan vektor eigen ekstrem.
+
+Lebih jauh, setiap nilai di antara $\lambda_1$ dan $\lambda_n$ benar-benar tercapai sebagai hasil bagi. Jika kedua nilai berbeda, ambil $u=\sqrt{1-t}\,q_1+\sqrt t\,q_n$ untuk $0\le t\le1$. Vektor ini bernorma satu, dan Rayleigh-nya $(1-t)\lambda_1+t\lambda_n$. Dengan mengubah $t$, kita menelusuri seluruh interval.
+
+##### Mengapa simetri penting?
+
+Untuk matriks tidak simetris, bentuk kuadrat $x^TAx$ hanya bergantung pada bagian simetris $S=(A+A^T)/2$. Karena bagian antisimetris $K=(A-A^T)/2$ memenuhi $K^T=-K$, skalar $x^TKx$ sama dengan negatifnya sendiri sehingga nol.
+
+Contoh $A=\begin{pmatrix}0&-1\\1&0\end{pmatrix}$ mempunyai $x^TAx=0$ untuk setiap $x$, sehingga hasil bagi selalu nol. Namun nilai eigen $A$ adalah $i,-i$, bukan nol. Kesimpulan ekstrem Rayleigh tentang nilai eigen **matriks $A$** memerlukan struktur simetris real (atau kelak struktur Hermitian dalam ruang kompleks).
+
+**Dasar pengetahuan.** Teorema ekstrem dibuktikan dengan teorema spektral dan rata-rata berbobot. Kesamaan menyatakan ruang eigen ekstrem yang lengkap, bukan sekadar contoh satu vektor. Kita tidak mengandalkan pencarian numerik untuk memastikan nilai minimum atau maksimum.
+
+#### 2. Diagonalisasi serentak melalui kongruensi (LA10.13)
+
+Kita ingin menganalisis dua bentuk kuadrat
+
+```math
+q_A(x)=x^TAx,\qquad q_B(x)=x^TBx,
+```
+
+dengan $A=A^T$ dan $B=B^T$. Masing-masing dapat didiagonalkan secara ortogonal. Permasalahan baru: dapatkah kita menggunakan **satu perubahan variabel yang sama** untuk membuat keduanya diagonal?
+
+Ingat perbedaan antara keserupaan dan kongruensi:
+
+```math
+S^{-1}AS\quad\text{(keserupaan)},
+\qquad
+S^TAS\quad\text{(kongruensi)}.
+```
+
+**Kongruensi** (*congruence*, dari Latin *congruere*, bersesuaian) di sini merujuk pada perubahan koordinat bentuk kuadrat. Jika $x=Sy$ dengan $S$ invertibel,
+
+```math
+x^TAx=y^T(S^TAS)y.
+```
+
+Kongruensi tidak menjamin nilai eigen biasa suatu matriks tetap sama. Keserupaan melestarikan nilai eigen. Kedua konsep bersesuaian ketika $S$ ortogonal karena $S^{-1}=S^T$, tetapi pada perubahan koordinat umum kita harus membedakannya.
+
+##### Asumsi penting: salah satu bentuk positif definit
+
+Tanpa kehilangan keumuman, ambil $B$ simetris positif definit (SPD, *symmetric positive definite*). Jadi $x^TBx\gt 0$ untuk setiap $x\ne0$.
+
+Teorema spektral memberi
+
+```math
+B=U D U^T,
+\quad U^TU=I,\quad D=\operatorname{diag}(d_1,\ldots,d_n),
+\quad d_i\gt 0.
+```
+
+Definisikan akar kuadrat positif definit dan inversnya:
+
+```math
+B^{1/2}=U\operatorname{diag}(\sqrt{d_1},\ldots,\sqrt{d_n})U^T,
+\quad
+B^{-1/2}=U\operatorname{diag}(1/\sqrt{d_1},\ldots,1/\sqrt{d_n})U^T.
+```
+
+Keduanya simetris dan invertibel. Periksa melalui perkalian bahwa $(B^{1/2})^2=B$ dan $B^{-1/2}$ memang invers $B^{1/2}$.
+
+##### Langkah pertama: normalkan bentuk $B$
+
+Ambil perubahan koordinat
+
+```math
+x=B^{-1/2}z.
+```
+
+Maka
+
+```math
+x^TBx=z^TB^{-1/2}BB^{-1/2}z=z^Tz.
+```
+
+Dengan kata lain, kita telah mengubah bentuk kuadrat positif menjadi norma Euclidean kuadrat.
+
+Operasi ini sering disebut **whitening** atau pemutihan, dalam arti menormalkan bentuk positif sehingga matriksnya menjadi identitas. Kita tidak perlu memakai interpretasi statistik istilah itu; di sini ia hanya operasi perubahan variabel aljabar yang jelas.
+
+Di koordinat yang sama, bentuk $A$ menjadi
+
+```math
+x^TAx=z^TCz,
+\qquad C=B^{-1/2}AB^{-1/2}.
+```
+
+Penting: $C$ simetris. Buktinya
+
+```math
+C^T=(B^{-1/2}AB^{-1/2})^T
+=B^{-1/2}A^TB^{-1/2}=C.
+```
+
+##### Langkah kedua: diagonalikan $C$ secara ortogonal
+
+Gunakan teorema spektral pada $C$. Ada matriks ortogonal $V$ dan diagonal $\Lambda$ sehingga
+
+```math
+V^TCV=\Lambda.
+```
+
+Ambil $z=Vy$. Karena $V^TV=I$,
+
+```math
+z^Tz=y^Ty,\qquad z^TCz=y^T\Lambda y.
+```
+
+Gabungkan kedua perubahan variabel:
+
+```math
+x=Sy,\qquad S=B^{-1/2}V.
+```
+
+Matriks $S$ invertibel. Kita memperoleh teorema diagonalisasi serentak melalui kongruensi:
+
+```math
+\boxed{S^TBS=I,\qquad S^TAS=\Lambda.}
+```
+
+Keduanya disederhanakan dengan satu matriks $S$. Matriks $S$ umumnya **bukan** ortogonal dalam produk dalam Euclidean. Ia menormalkan ukuran yang ditentukan oleh $B$, yang mungkin berbeda dari ukuran Euclidean.
+
+Syarat $B$ positif definit memastikan akar dan invers akar dapat dibentuk secara real dan nonsingular. Jika $A$ yang positif definit, tukarkan peran kedua bentuk untuk menerapkan teorema yang sama. Tidak perlu menyaratkan keduanya positif definit.
+
+##### Contoh: dua bentuk yang tidak berkomutasi
+
+Ambil
+
+```math
+B=\begin{pmatrix}4&0\\0&1\end{pmatrix},\qquad
+A=\begin{pmatrix}8&2\\2&2\end{pmatrix}.
+```
+
+B positif definit karena kedua diagonalnya positif. Ambil
+
+```math
+B^{-1/2}=\begin{pmatrix}1/2&0\\0&1\end{pmatrix}.
+```
+
+Hitung matriks $C$:
+
+```math
+C=B^{-1/2}AB^{-1/2}
+=\begin{pmatrix}2&1\\1&2\end{pmatrix}.
+```
+
+Matriks $C$ memiliki nilai eigen 1 dan 3 dengan vektor-vektor eigen satuan $(1,-1)^T/\sqrt2$ dan $(1,1)^T/\sqrt2$. Ambil
+
+```math
+V=\frac1{\sqrt2}\begin{pmatrix}1&1\\-1&1\end{pmatrix},
+\quad
+\Lambda=\operatorname{diag}(1,3).
+```
+
+Maka
+
+```math
+S=B^{-1/2}V
+=\frac1{\sqrt2}\begin{pmatrix}1/2&1/2\\-1&1\end{pmatrix}.
+```
+
+Matriks ini memenuhi $S^TBS=I_2$ dan $S^TAS=\operatorname{diag}(1,3)$. Ini dapat dicek langsung atau dengan langkah konstruksi yang menghasilkan $S$.
+
+Perhatikan $AB\ne BA$. Misalnya,
+
+```math
+AB=\begin{pmatrix}32&2\\8&2\end{pmatrix},
+\qquad BA=\begin{pmatrix}32&8\\2&2\end{pmatrix}.
+```
+
+Meski kedua matriks tidak berkomutasi, diagonal serentak **kongruen** tetap berhasil, karena perubahan $S$ tidak diwajibkan ortogonal.
+
+##### Kapan diagonalisasi serentak bisa ortogonal?
+
+Untuk dua matriks simetris real $A,B$, terdapat matriks ortogonal yang sekaligus mendiagonalkan keduanya tepat ketika $AB=BA$.
+
+Bukti arah pertama: andaikan $Q$ ortogonal dan $Q^TAQ=D_A$, $Q^TBQ=D_B$ diagonal. Maka $A=QD_AQ^T$ dan $B=QD_BQ^T$.
+
+```math
+AB=QD_AD_BQ^T=QD_BD_AQ^T=BA.
+```
+
+Bukti sebaliknya: andaikan $AB=BA$. Jika $x$ ruang eigen $A$ dengan $Ax=\lambda x$, maka $A(Bx)=B(Ax)=\lambda Bx$. Jadi setiap ruang eigen $A$ merupakan subruang invarian bagi $B$.
+
+Ruang-ruang eigennya saling ortogonal dan membentang seluruh ruang karena $A$ simetris. Pembatasan $B$ ke masing-masing ruang eigen tersebut masih simetris terhadap produk dalam yang diwarisinya. Pilih basis ortonormal dari vektor eigen pembatasan $B$ dalam setiap ruang eigen. Gabungkan basis-basis itu. Hasilnya basis ortonormal yang sekaligus terdiri dari vektor eigen $A$ dan $B$. Matriks yang memiliki basis tersebut sebagai kolom mendiagonalkan keduanya.
+
+Ini menjelaskan perbedaan asumsi:
+
+- Kongruensi serentak dijamin jika salah satu bentuk SPD, tanpa komutativitas.
+- Diagonalisasi ortogonal serentak dijamin untuk pasangan simetris yang berkomutasi, tanpa asumsi definit positif.
+
+##### Apa yang gagal tanpa SPD?
+
+Tidak benar bahwa sembarang pasangan matriks simetris dapat didiagonalkan secara kongruen oleh satu perubahan variabel real. Salah satu noncontoh ialah
+
+```math
+A=\begin{pmatrix}0&1\\1&0\end{pmatrix},
+\qquad B=\begin{pmatrix}1&0\\0&-1\end{pmatrix}.
+```
+
+Kedua matriks simetris, tetapi $B$ tidak positif definit. Jika ada $S$ invertibel real yang membuat kedua $S^TAS$ dan $S^TBS$ diagonal, maka karena $B$ invertibel, matriks $B^{-1}A$ akan serupa dengan matriks diagonal real:
+
+```math
+(S^TBS)^{-1}(S^TAS)=S^{-1}B^{-1}AS.
+```
+
+Namun $B^{-1}A=\begin{pmatrix}0&1\\-1&0\end{pmatrix}$ memiliki nilai eigen $i,-i$, tidak serupa dengan matriks diagonal real. Maka tidak ada $S$ seperti itu.
+
+Teorema SPD adalah kondisi cukup kuat yang memastikan keberhasilan. Ia bukan syarat perlu setiap kasus: ada pasangan tidak SPD yang sudah diagonal, sehingga diagonal serentak jelas mungkin.
+
+Jika $B$ hanya semidefinit positif, beberapa $d_i=0$ dan $B^{-1/2}$ tidak didefinisikan sebagai invers. Kita tidak boleh menerapkan prosedur di atas tanpa membatasi ruang atau memakai teori tambahan.
+
+**Dasar pengetahuan.** Diagonalisasi serentak adalah hasil konstruksi dua perubahan koordinat. Normalisasi bentuk SPD menjadi identitas menjadi kunci, karena setelah itu perubahan ortogonal kedua tidak mengganggu bentuk yang pertama. Perbedaan kongruensi dan keserupaan mengatur asumsi dan menjaga kita dari klaim yang lebih luas daripada teorema.
+
+#### 3. Masalah nilai eigen tergeneralisasi simetris (LA10.14)
+
+Masalah nilai eigen biasa mencari bilangan $\lambda$ dan vektor $x\ne0$ yang memenuhi
+
+```math
+Ax=\lambda x.
+```
+
+Pada masalah nilai eigen **tergeneralisasi** (*generalized eigenvalue problem*), kita mencari pasangan $\lambda,x\ne0$ sehingga
+
+```math
+\boxed{Ax=\lambda Bx}.
+```
+
+Kata tergeneralisasi berarti bentuk masalah biasa diperluas dengan mengganti identitas pada ruas kanan menjadi matriks $B$. Jika $B=I$, kita kembali pada masalah nilai eigen biasa.
+
+Penting untuk membedakan istilah ini dari *generalized eigenvector* pada rantai Jordan, yaitu vektor yang memenuhi kondisi seperti $(A-\lambda I)^kx=0$ untuk pangkat tertentu. Di sini $x$ adalah vektor eigen dari **pasangan matriks** $(A,B)$, bukan rantai Jordan suatu matriks.
+
+Kita akan memusatkan teorema pada kasus $A$ simetris real dan $B$ SPD. Itu adalah pasangan simetris definit yang memiliki struktur paling baik dan mendukung penggunaan hasil bagi sebagai perbandingan dua bentuk kuadrat.
+
+##### Persamaan karakteristik pasangan
+
+Persamaan nilai eigen tergeneralisasi ekuivalen dengan
+
+```math
+(A-\lambda B)x=0,\qquad x\ne0.
+```
+
+Untuk matriks persegi, sistem homogen mempunyai solusi bukan nol tepat ketika matriks koefisien singular. Maka kandidat nilai eigen dapat dicari dari
+
+```math
+\det(A-\lambda B)=0.
+```
+
+Jika $B$ invertibel, kita juga punya
+
+```math
+B^{-1}Ax=\lambda x.
+```
+
+Namun ada jebakan: meskipun $A$ dan $B$ simetris, matriks $B^{-1}A$ **tidak harus simetris**. Memang
+
+```math
+(B^{-1}A)^T=AB^{-1},
+```
+
+yang sama dengan $B^{-1}A$ hanya ketika $A$ dan $B^{-1}$ berkomutasi. Pada contoh bagian 2,
+
+```math
+B^{-1}A=\begin{pmatrix}2&1/2\\2&2\end{pmatrix},
+```
+
+jelas tidak simetris karena dua entri di luar diagonal berbeda.
+
+Apakah kita kehilangan kepastian nilai eigen real? Tidak, karena ada argumen yang lebih tepat.
+
+##### Reduksi ke matriks simetris
+
+Misalkan $B$ SPD. Bentuk $C=B^{-1/2}AB^{-1/2}$, yang terbukti simetris pada bagian sebelumnya. Lakukan perubahan $z=B^{1/2}x$ atau $x=B^{-1/2}z$.
+
+Dari $Ax=\lambda Bx$, substitusikan $x=B^{-1/2}z$:
+
+```math
+AB^{-1/2}z=\lambda B^{1/2}z.
+```
+
+Kalikan dari kiri dengan $B^{-1/2}$:
+
+```math
+Cz=\lambda z.
+```
+
+Karena $B^{1/2}$ invertibel, $x\ne0$ ekuivalen dengan $z\ne0$. Jadi setiap pasangan eigen tergeneralisasi berkaitan satu-satu dengan pasangan eigen biasa dari matriks simetris $C$.
+
+Dengan teorema spektral, seluruh nilai eigen $C$ real dan terdapat basis lengkap vektor eigen ortonormal. Hal ini juga menjelaskan keserupaan
+
+```math
+B^{-1}A=B^{-1/2}CB^{1/2}.
+```
+
+Jadi $B^{-1}A$ serupa dengan matriks simetris $C$, **bukan** otomatis simetris. Keserupaan cukup untuk memindahkan fakta tentang nilai eigen dan diagonalizabilitas.
+
+Karena $B$ invertibel, polinomial $\det(A-\lambda B)$ memiliki derajat $n$ dan akar-akar yang sama dengan polinomial karakteristik matriks $C$ hingga faktor tak nol. Dalam kasus ini, seluruh $n$ nilai eigen, dihitung menurut multiplisitas aljabarnya, real.
+
+##### Produk dalam berbobot $B$
+
+Definisikan
+
+```math
+\langle x,y\rangle_B=x^TBy.
+```
+
+Karena $B$ simetris, produk ini simetris. Bilinearitas mengikuti dari operasi matriks. Definit positif berasal dari asumsi $B$ SPD. Jadi ia merupakan produk dalam pada $\mathbb R^n$.
+
+Norma yang bersesuaian adalah
+
+```math
+\|x\|_B=\sqrt{x^TBx}.
+```
+
+Kita mengatakan bahwa $x,y$ **$B$-ortogonal** jika $x^TBy=0$. Vektor $x$ disebut satuan-$B$ apabila $x^TBx=1$. Untuk $x\ne0$, normalisasi berbobot
+
+```math
+\widehat x=\frac{x}{\sqrt{x^TBx}}
+```
+
+memiliki norma-$B$ satu.
+
+Keluarga vektor bukan nol yang saling $B$-ortogonal pasti bebas linear. Buktinya sama seperti pada produk dalam Euclidean: jika $\sum_i c_i x_i=0$, ambil produk dalam berbobot dengan $x_j$, sehingga $c_j x_j^TBx_j=0$. Karena penyebut positif, $c_j=0$.
+
+Syarat bukan nol wajib. Vektor nol ortogonal dalam produk dalam apa pun, tetapi daftar yang memuat nol tidak bebas linear.
+
+##### Ortogonalitas vektor eigen pasangan
+
+Andaikan $Ax=\lambda Bx$ dan $Ay=\mu By$, dengan $\lambda\ne\mu$. Karena $A,B$ simetris,
+
+```math
+\begin{aligned}
+y^TAx&=\lambda y^TBx=\lambda x^TBy,\\
+x^TAy&=\mu x^TBy.
+\end{aligned}
+```
+
+Ruas kiri kedua baris sama karena $A=A^T$. Setelah mengurangkan,
+
+```math
+(\lambda-\mu)x^TBy=0.
+```
+
+Karena kedua nilai eigen berbeda, $x^TBy=0$. Itulah bentuk ortogonalitas yang tepat. Kita tidak boleh mengasumsikan $x^Ty=0$ jika produk dalam berbobot $B$ yang menentukan struktur pasangan.
+
+Lebih jauh, kita dapat membangun basis lengkap $B$-ortonormal. Ambil basis eigen ortonormal $v_i$ dari $C$, lalu definisikan
+
+```math
+x_i=B^{-1/2}v_i.
+```
+
+Setiap $x_i$ memenuhi $Ax_i=\lambda_i Bx_i$ dari reduksi tadi. Karena $B^{-1/2}$ invertibel, daftar $x_i$ adalah basis. Selain itu,
+
+```math
+x_i^TBx_j
+=v_i^TB^{-1/2}BB^{-1/2}v_j
+=v_i^Tv_j
+=\delta_{ij}.
+```
+
+Simbol $\delta_{ij}$ bernilai satu bila $i=j$ dan nol bila berbeda. Inilah basis $B$-ortonormal, termasuk saat beberapa nilai eigen berulang.
+
+Jika matriks $X$ memiliki kolom $x_i$, maka
+
+```math
+AX=BX\Lambda,\qquad X^TBX=I,\qquad X^TAX=\Lambda.
+```
+
+Persamaan terakhir mengikuti dengan mengalikan persamaan eigen dari kiri dengan $X^T$. Hasil itu menunjukkan bahwa basis eigen tergeneralisasi justru menghasilkan diagonalisasi serentak melalui kongruensi yang telah dibangun.
+
+##### Contoh menyelesaikan nilai eigen tanpa akar matriks
+
+Ambil $A,B$ pada bagian 2:
+
+```math
+A=\begin{pmatrix}8&2\\2&2\end{pmatrix},\quad
+B=\begin{pmatrix}4&0\\0&1\end{pmatrix}.
+```
+
+Persamaan karakteristiknya
+
+```math
+\begin{aligned}
+\det(A-\lambda B)
+&=(8-4\lambda)(2-\lambda)-4\\
+&=4(\lambda-1)(\lambda-3).
+\end{aligned}
+```
+
+Jadi $\lambda_1=1$, $\lambda_2=3$. Untuk $\lambda_1=1$,
+
+```math
+(A-B)x=\begin{pmatrix}4&2\\2&1\end{pmatrix}x=0.
+```
+
+Maka $x_2=-2x_1$, pilih $x_1=1$ sehingga salah satu vektor eigen adalah $u_1=(1,-2)^T$.
+
+Untuk $\lambda_2=3$,
+
+```math
+(A-3B)x=\begin{pmatrix}-4&2\\2&-1\end{pmatrix}x=0.
+```
+
+Maka $x_2=2x_1$, pilih $u_2=(1,2)^T$.
+
+Produk dalam berbobotnya:
+
+```math
+u_1^TB u_2=(1,-2)\begin{pmatrix}4\\2\end{pmatrix}=0.
+```
+
+Namun produk titik biasa $u_1^Tu_2=1-4=-3$, tidak nol. Jadi contoh ini benar-benar memperlihatkan kebutuhan membedakan dua ortogonalitas.
+
+Kedua norma-$B$ adalah $\sqrt{4+4}=2\sqrt2$. Dengan menormalkan kedua vektor itu, kita mendapatkan basis $B$-ortonormal
+
+```math
+x_1=\frac{(1,-2)^T}{2\sqrt2},\qquad
+x_2=\frac{(1,2)^T}{2\sqrt2}.
+```
+
+Hasil ini sama dengan kolom matriks $S$ pada contoh diagonalisasi serentak sebelumnya.
+
+##### Hasil bagi Rayleigh tergeneralisasi
+
+Untuk $A$ simetris dan $B$ SPD, definisikan
+
+```math
+\mathcal R_{A,B}(x)=\frac{x^TAx}{x^TBx},
+\qquad x\ne0.
+```
+
+Penyebut selalu positif, sehingga hasil bagi terdefinisi untuk semua vektor bukan nol. Ia tidak berubah jika $x$ dikalikan skalar bukan nol.
+
+Dengan basis eigen pasangan $B$-ortonormal $x_1,\ldots,x_n$, tulis $x=\sum_i c_i x_i$. Kita mempunyai
+
+```math
+x^TBx=\sum_i c_i^2,\qquad
+x^TAx=\sum_i\lambda_i c_i^2.
+```
+
+Maka
+
+```math
+\mathcal R_{A,B}(x)=
+\frac{\sum_i\lambda_i c_i^2}{\sum_i c_i^2}.
+```
+
+Ini struktur rata-rata berbobot yang sama seperti Rayleigh biasa. Jadi, jika $\lambda_1\le\cdots\le\lambda_n$ adalah nilai eigen pasangan,
+
+```math
+\boxed{\min_{x\ne0}\mathcal R_{A,B}(x)=\lambda_1,\qquad
+\max_{x\ne0}\mathcal R_{A,B}(x)=\lambda_n.}
+```
+
+Seluruh pencapai minimum adalah vektor bukan nol yang berada pada ruang eigen pasangan $\lambda_1$, dan seluruh pencapai maksimum adalah vektor bukan nol di ruang eigen pasangan $\lambda_n$. Bukti kesamaan identik dengan kasus sebelumnya: semua suku berbobot selisih nilai eigen mempunyai tanda yang sama.
+
+Secara ekuivalen, dengan perubahan variabel $z=B^{1/2}x$,
+
+```math
+\mathcal R_{A,B}(x)
+=\frac{z^TCz}{z^Tz}
+=\mathcal R_C(z).
+```
+
+Karena $B^{1/2}$ bijektif, pencarian ekstrem pada $x\ne0$ setara dengan pencarian pada $z\ne0$.
+
+Pada contoh pasangan $A,B$ di atas,
+
+```math
+\mathcal R_{A,B}(s,t)=
+\frac{8s^2+4st+2t^2}{4s^2+t^2}.
+```
+
+Nilai minimum 1 dicapai pada $t=-2s$ dengan $s\ne0$; maksimum 3 dicapai ketika $t=2s$ dengan $s\ne0$. Jika $x=(1,1)^T$, hasil bagi $14/5=2.8$, berada di interval $[1,3]$.
+
+##### Contoh berdimensi tiga dan nilai berulang
+
+Ambil
+
+```math
+A=\operatorname{diag}(-2,-8,9),\qquad
+B=\operatorname{diag}(1,4,3).
+```
+
+Karena kedua matriks diagonal dan diagonal $B$ positif, nilai eigen pasangan pada arah koordinat diperoleh dengan membagi diagonal:
+
+```math
+\lambda_1=-2,\qquad \lambda_2=-2,\qquad \lambda_3=3.
+```
+
+Basis $B$-ortonormalnya
+
+```math
+x_1=e_1,\qquad x_2=e_2/2,\qquad x_3=e_3/\sqrt3.
+```
+
+Minimum Rayleigh pasangan $-2$ dicapai pada semua vektor bukan nol dalam bidang $x_3=0$. Maksimum 3 dicapai pada garis sumbu ketiga tanpa nol.
+
+Jadi generalisasi dimensi $n$ bukan hanya menyalin argumen dua dimensi: ia didasarkan pada keberadaan basis lengkap $B$-ortonormal dari reduksi ke matriks simetris, sehingga berlaku juga untuk nilai eigen berulang.
+
+##### Hubungan dengan invers: mana yang menjadi resiprokal?
+
+**Resiprokal** (*reciprocal*, dari Latin *reciprocus*, kembali berlawanan arah) di sini berarti nilai kebalikan $1/\lambda$ untuk $\lambda\ne0$.
+
+Jika $Ax=\lambda Bx$ dengan $\lambda\ne0$, tukar peran matriks untuk memperoleh $Bx=(1/\lambda)Ax$. Jadi menukar pasangan $(A,B)$ menjadi $(B,A)$ membalik nilai eigen bukan nol. Jika $A$ singular, nilai nol pada pasangan awal tidak bisa dibalik menjadi bilangan real berhingga; struktur pasangan baru memerlukan analisis lebih lanjut.
+
+Jika kedua matriks invertibel, persamaan $Ax=\lambda Bx$ ekuivalen dengan nilai eigen $\lambda$ dari $B^{-1}A$. Invers matriks itu adalah $A^{-1}B$, dengan nilai eigen $1/\lambda$. Matriks $BA^{-1}$ serupa dengan $A^{-1}B$, sebab
+
+```math
+B(A^{-1}B)B^{-1}=BA^{-1}.
+```
+
+Oleh karena itu, nilai eigen $BA^{-1}$ merupakan resiprokal nilai eigen pasangan awal.
+
+Sekarang perhatikan pasangan invers dengan urutan yang tidak sama: persamaan $B^{-1}y=\mu A^{-1}y$ memberikan
+
+```math
+AB^{-1}y=\mu y.
+```
+
+Karena $AB^{-1}=(BA^{-1})^{-1}$, nilai eigen $\mu$ ialah resiprokal nilai eigen $BA^{-1}$. Tetapi $BA^{-1}$ sendiri telah mempunyai nilai eigen resiprokal terhadap pasangan awal. Jadi pasangan $(B^{-1},A^{-1})$ justru mempunyai spektrum yang sama dengan $(A,B)$ ketika keduanya invertibel.
+
+Sebaliknya pasangan $(A^{-1},B^{-1})$ memberikan $BA^{-1}$ sebagai matriks eigen biasa, sehingga nilai eigennya resiprokal terhadap pasangan awal. Inilah mengapa urutan invers dan urutan pasangan harus disebutkan secara eksplisit.
+
+Contoh $A=\operatorname{diag}(6,2)$ dan $B=\operatorname{diag}(2,4)$. Pasangan $(A,B)$ memiliki nilai eigen 3 dan $1/2$.
+
+- Pasangan $(B,A)$ memiliki nilai eigen $1/3$ dan 2.
+- Pasangan $(A^{-1},B^{-1})$ memiliki nilai eigen $1/3$ dan 2.
+- Pasangan $(B^{-1},A^{-1})$ memiliki nilai eigen 3 dan $1/2$.
+
+Ketiga hasil tidak dapat disamakan tanpa memeriksa urutan.
+
+##### Batas teorema jika $B$ tidak positif definit
+
+Jika $B$ simetris tetapi indefinit (memiliki arah positif dan negatif), penyebut $x^TBx$ dapat negatif atau nol untuk $x\ne0$. Karena itu hasil bagi tidak lagi terdefinisi pada seluruh ruang bukan nol.
+
+Contoh pasangan pada akhir bagian 2,
+
+```math
+A=\begin{pmatrix}0&1\\1&0\end{pmatrix},\quad
+B=\operatorname{diag}(1,-1)
+```
+
+memiliki persamaan karakteristik $-\lambda^2-1=0$. Tidak terdapat nilai eigen real. Jadi asumsi simetri pada kedua matriks saja tidak menjamin kesimpulan teorema SPD.
+
+Jika $B$ singular, masalah nilai eigen pasangan bahkan dapat mempunyai derajat karakteristik kurang dari $n$, atau determinan pasangan dapat identik nol. Contoh $A=I_2$, $B=\operatorname{diag}(1,0)$ memberi $\det(A-\lambda B)=1-\lambda$, bukan polinomial derajat dua. Kita tidak memakai $\det(A-\lambda B)=0$ untuk mengklaim jumlah nilai eigen berhingga sebanyak $n$ tanpa asumsi yang tepat.
+
+##### Makna sebagai perbandingan dua ukuran
+
+Hasil bagi tergeneralisasi membandingkan dua bentuk kuadrat pada arah yang sama. Jika kita menetapkan $x^TBx=1$, bentuk $A$ mempunyai ekstrem $\lambda_1,\lambda_n$. Secara geometris batas tersebut berada pada elipsoid satuan yang diberikan oleh $B$, bukan harus bola satuan Euclidean.
+
+Bentuk ini muncul antara lain ketika membandingkan ukuran dua energi kuadratik atau dalam pembahasan kelengkungan permukaan. Korman menggunakannya dalam geometri diferensial untuk menghubungkan bentuk fundamental pertama dan kedua. Pembuktian sifat geometri tersebut memerlukan kalkulus multivariabel dan regularitas permukaan, sehingga diteruskan pada jembatan kalkulus yang sesuai. Hasil aljabar yang kita buktikan di sini sudah dapat dipakai tanpa mengasumsikan teori geometri tersebut.
+
+**Dasar pengetahuan.** Kesimpulan nilai eigen real dan basis lengkap berasal dari reduksi simetris dengan $B^{1/2}$. Ortogonalitas dan nilai ekstrem dibuktikan melalui produk dalam berbobot serta teorema spektral. Syarat SPD tidak dihapus hanya karena rumus determinan tetap dapat ditulis untuk pasangan matriks lain.
+
+#### 4. Latihan bertingkat
+
+##### Rayleigh biasa
+
+1. Hitung $\mathcal R_A(x)$ untuk $A=\operatorname{diag}(2,5)$ dan $x=(1,2)^T$.
+2. Dengan $A$ nomor 1, hitung hasil bagi pada $x=(3,6)^T$ dan bandingkan.
+3. Untuk $A=\operatorname{diag}(-3,4)$, tentukan ekstrem Rayleigh dan semua arah pencapainya.
+4. Untuk $A=\operatorname{diag}(2,2,7)$, tentukan himpunan vektor bukan nol yang mencapai minimum.
+5. Jika $A=-4I_3$, berapa hasil bagi Rayleigh setiap vektor bukan nol?
+6. Mengapa $x=0$ harus dikecualikan dari domain hasil bagi?
+7. Untuk $A=\begin{pmatrix}5&2\\2&5\end{pmatrix}$, cari nilai eigen, minimum, maksimum dan garis pencapai ekstrem.
+8. Dengan $A$ nomor 7, hitung hasil bagi pada $x=(2,-1)^T$.
+9. Jika nilai eigen terkecil 1 dan terbesar 6 pada matriks simetris, berikan batas bagi $x^TAx$ untuk $\|x\|=4$.
+10. Jika $Ax=\lambda x$, $x\ne0$, buktikan $\mathcal R_A(x)=\lambda$.
+11. Apakah $\mathcal R_A(x)=\lambda$ menjamin $x$ merupakan vektor eigen untuk setiap $\lambda$? Berikan noncontoh dengan nilai eigen yang bukan ekstrem.
+12. Buktikan bahwa jika $\mathcal R_A(x)=\lambda_{\max}$, semua komponen $x$ di ruang eigen dengan nilai lebih kecil harus nol.
+13. Untuk $A=\operatorname{diag}(0,3)$, bandingkan minimum dan maksimum Rayleigh pada vektor bukan nol dengan ekstrem bentuk kuadrat pada bola tertutup satuan.
+14. Untuk $A=2I_2$, bandingkan minimum bentuk kuadrat pada bola tertutup satuan dan pada permukaan satuan.
+15. Hitung hasil bagi untuk matriks antisimetris $A=\begin{pmatrix}0&2\\-2&0\end{pmatrix}$ dan jelaskan mengapa teorema ekstrem nilai eigen tidak berlaku.
+
+##### Diagonalisasi serentak
+
+16. Untuk $B=\operatorname{diag}(9,4)$, tentukan $B^{1/2}$ dan $B^{-1/2}$.
+17. Dengan $B$ nomor 16 dan $A=\operatorname{diag}(18,12)$, hitung $C=B^{-1/2}AB^{-1/2}$. Berikan $S$ yang membuat $S^TBS=I$ dan $S^TAS$ diagonal.
+18. Untuk $B=\operatorname{diag}(1,4)$, $A=\begin{pmatrix}3&2\\2&12\end{pmatrix}$, hitung $C$ dan diagonalikan secara ortogonal.
+19. Dengan pasangan nomor 18, bentuk $S=B^{-1/2}V$ dan sebutkan kedua diagonal hasil kongruensi.
+20. Jelaskan mengapa $B^{-1/2}AB^{-1/2}$ simetris ketika $A$ simetris dan $B$ SPD.
+21. Apakah matriks $S$ pada diagonalisasi serentak kongruen selalu ortogonal? Gunakan $A=I_2$, $B=\operatorname{diag}(4,1)$ sebagai noncontoh.
+22. Buktikan bahwa jika dua matriks simetris dapat didiagonalkan oleh matriks ortogonal yang sama, maka keduanya berkomutasi.
+23. Untuk $A=\operatorname{diag}(1,2)$ dan $B=\begin{pmatrix}2&1\\1&2\end{pmatrix}$, periksa apakah $AB=BA$. Apakah pasangan ini memiliki diagonal serentak ortogonal?
+24. Pada pasangan nomor 23, apakah teorema diagonalisasi serentak kongruen dapat diterapkan? Jelaskan.
+25. Berikan contoh dua matriks tidak SPD yang tetap diagonal secara serentak.
+26. Mengapa $B=\operatorname{diag}(1,0)$ tidak dapat diputihkan dengan transformasi invertibel menjadi identitas?
+27. Untuk $A=\begin{pmatrix}0&2\\2&0\end{pmatrix}$ dan $B=\operatorname{diag}(1,-1)$, jelaskan mengapa keduanya tidak dapat didiagonalkan secara kongruen serentak oleh matriks invertibel real.
+28. Jika $AB=BA$ dan $Ax=\lambda x$, buktikan $Bx$ berada pada ruang eigen $\lambda$ (mengizinkan vektor nol).
+29. Untuk $B=2I_3$, bagaimana cara menyederhanakan sebarang matriks simetris $A$ secara serentak dengan $B$?
+
+##### Pasangan eigen tergeneralisasi
+
+30. Temukan nilai eigen pasangan $A=\operatorname{diag}(4,-3)$, $B=\operatorname{diag}(2,6)$.
+31. Dengan pasangan nomor 30, berikan vektor eigen yang mempunyai norma-$B$ satu.
+32. Untuk $A=\begin{pmatrix}3&2\\2&3\end{pmatrix}$ dan $B=\begin{pmatrix}2&1\\1&2\end{pmatrix}$, temukan nilai eigen pasangan dengan memakai vektor $(1,1)^T$ dan $(1,-1)^T$.
+33. Berikan basis $B$-ortonormal untuk pasangan nomor 32.
+34. Untuk $B=\operatorname{diag}(9,1)$, normalkan $x=(1,2)^T$ terhadap produk dalam berbobot $B$.
+35. Buktikan bahwa daftar vektor bukan nol yang saling $B$-ortogonal bebas linear.
+36. Untuk $A=\begin{pmatrix}5&1\\1&2\end{pmatrix}$, $B=\operatorname{diag}(2,1)$, periksa apakah $B^{-1}A$ simetris. Apakah nilai eigennya tetap real?
+37. Untuk pasangan pada nomor 36, hitung $\det(A-\lambda B)$, lalu tentukan nilai eigen pasangan.
+38. Jika vektor eigen pasangan $x,y$ mempunyai nilai eigen $\lambda,\mu$ berbeda, buktikan $x^TBy=0$.
+39. Untuk $A=\operatorname{diag}(8,3)$, $B=\operatorname{diag}(2,3)$, tentukan ekstrem Rayleigh tergeneralisasi beserta semua pencapainya.
+40. Dengan pasangan nomor 39, hitung hasil bagi pada $x=(1,2)^T$.
+41. Untuk $A=\operatorname{diag}(3,6,1)$ dan $B=\operatorname{diag}(1,2,1)$, tentukan ekstrem Rayleigh tergeneralisasi serta dimensi ruang pencapai maksimumnya.
+42. Untuk $A=\operatorname{diag}(10,4)$ dan $B=\operatorname{diag}(2,8)$, tentukan spektrum pasangan awal, pasangan tertukar $(B,A)$, pasangan invers $(A^{-1},B^{-1})$, dan pasangan invers-tertukar $(B^{-1},A^{-1})$.
+43. Apakah rumus resiprokal berlaku untuk nilai eigen nol? Gunakan $A=\operatorname{diag}(0,3)$, $B=I_2$ untuk menjelaskan.
+44. Untuk $A=I_2$, $B=\operatorname{diag}(1,0)$, hitung derajat $\det(A-\lambda B)$ dan jelaskan batas teori SPD.
+45. Buktikan bahwa jika $B$ SPD dan $C=B^{-1/2}AB^{-1/2}$, setiap vektor eigen $z$ dari $C$ menghasilkan vektor eigen tergeneralisasi $x=B^{-1/2}z$.
+46. Jelaskan mengapa hasil bagi $\mathcal R_{A,B}$ tidak dijamin memiliki ekstrem real berhingga bila $B$ indefinit; berikan contoh penyebut nol pada vektor bukan nol.
+
+#### 5. Pembahasan latihan
+
+1. Pembilang $2(1)^2+5(2)^2=22$, penyebut $1+4=5$. Hasil bagi $22/5$.
+2. Pembilang dan penyebut sama-sama berpangkat dua dari skala 3, berubah dengan faktor 9. Hasilnya tetap $22/5$.
+3. Minimum $-3$ pada semua vektor $(c,0)^T$ dengan $c\ne0$; maksimum 4 pada semua $(0,c)^T$ dengan $c\ne0$.
+4. Nilai eigen minimum 2 berulang pada ruang eigen yang dibentang $e_1,e_2$. Jadi pencapai minimum adalah seluruh vektor bukan nol $(x_1,x_2,0)^T$.
+5. $\mathcal R_A(x)=-4x^Tx/(x^Tx)=-4$. Minimum dan maksimum sama, semua arah mencapainya.
+6. Penyebut $x^Tx$ nol tepat ketika $x=0$, sehingga pecahan tidak didefinisikan.
+7. Vektor $(1,-1)^T$ memiliki nilai eigen 3, sedangkan $(1,1)^T$ memiliki nilai eigen 7. Minimum 3 pada garis $x_2=-x_1$ tanpa nol; maksimum 7 pada garis $x_2=x_1$ tanpa nol.
+8. Pembilang $5(4)+4(2)(-1)+5(1)=17$, penyebut 5. Hasil bagi $17/5$.
+9. Dari batas Rayleigh, $1\|x\|^2\le x^TAx\le6\|x\|^2$. Dengan norma 4, batasnya $16\le x^TAx\le96$.
+10. $x^TAx=x^T(\lambda x)=\lambda x^Tx$. Bagi penyebut yang positif.
+11. Tidak. Ambil $A=\operatorname{diag}(1,2,3)$ dan $x=(1,0,1)^T$. Hasil bagi $(1+3)/2=2$, nilai eigen tengah, tetapi $Ax=(1,0,3)^T$ bukan kelipatan dari $x$.
+12. Dekomposisi basis eigen ortonormal memberi $0=\sum_i(\lambda_{\max}-\lambda_i)c_i^2$. Semua suku tidak negatif. Jika $\lambda_i\lt \lambda_{\max}$, maka $c_i=0$.
+13. Rayleigh minimum 0 dan maksimum 3. Pada bola tertutup, nilai bentuk kuadrat $3x_2^2$ berkisar dari 0 sampai 3 juga, tetapi pencapai minimum termasuk nol; hasil bagi tidak terdefinisi di nol.
+14. Bentuknya $2\|x\|^2$. Pada bola tertutup, minimum nol di asal; pada permukaan satuan, minimum 2 di semua titik.
+15. $x^TAx=2x_1x_2-2x_2x_1=0$. Hasil bagi selalu nol. Matriks tidak simetris dan nilai eigen biasa $\pm2i$ tidak sama dengan ekstrem real tersebut.
+16. $B^{1/2}=\operatorname{diag}(3,2)$, $B^{-1/2}=\operatorname{diag}(1/3,1/2)$.
+17. $C=\operatorname{diag}(18/9,12/4)=\operatorname{diag}(2,3)$. Sudah diagonal, pilih $V=I$ dan $S=B^{-1/2}$. Maka $S^TBS=I$, $S^TAS=C$.
+18. $B^{-1/2}=\operatorname{diag}(1,1/2)$. Maka $C=\begin{pmatrix}3&1\\1&3\end{pmatrix}$. Vektor eigen satuan $(1,-1)^T/\sqrt2$ dan $(1,1)^T/\sqrt2$ memiliki nilai eigen 2 dan 4. Ambil $V$ menggunakan kedua kolom tersebut.
+19. $S=\frac1{\sqrt2}\begin{pmatrix}1&1\\-1/2&1/2\end{pmatrix}$. Konstruksinya memberi $S^TBS=I_2$ dan $S^TAS=\operatorname{diag}(2,4)$.
+20. Karena $B^{-1/2}$ simetris dan $A^T=A$, transpos dari produk tersebut sama dengan $B^{-1/2}A^TB^{-1/2}=B^{-1/2}AB^{-1/2}$.
+21. Tidak. Pilih $S=\operatorname{diag}(1/2,1)$ sehingga $S^TBS=I$ dan $S^TAS=\operatorname{diag}(1/4,1)$. Tetapi $S^TS\ne I$, jadi bukan ortogonal. Bahkan $B$ tidak dapat berubah menjadi identitas melalui kongruensi ortogonal karena nilai eigennya 4 dan 1.
+22. Jika $A=QD_AQ^T$ dan $B=QD_BQ^T$, maka $AB=QD_AD_BQ^T=QD_BD_AQ^T=BA$ karena kedua diagonal berkomutasi.
+23. $AB=\begin{pmatrix}2&1\\2&4\end{pmatrix}$, $BA=\begin{pmatrix}2&2\\1&4\end{pmatrix}$. Berbeda, sehingga tidak dapat didiagonalkan oleh matriks ortogonal yang sama.
+24. Ya. $A$ SPD dengan nilai eigen 1 dan 2. $B$ juga SPD dengan nilai eigen 1 dan 3. Salah satunya saja sudah cukup untuk teorema kongruensi.
+25. Misalnya $A=\operatorname{diag}(1,-1)$ dan $B=\operatorname{diag}(-2,0)$; keduanya sudah diagonal, tidak satu pun SPD.
+26. Kongruensi memakai $S$ invertibel mempertahankan rank, sehingga rank $S^TBS$ tetap 1. Sedangkan rank $I_2=2$. Jadi mustahil.
+27. $B^{-1}A=\begin{pmatrix}0&2\\-2&0\end{pmatrix}$ mempunyai nilai eigen $\pm2i$. Jika kedua bentuk dapat didiagonalkan dengan satu $S$ invertibel, maka $(S^TBS)^{-1}(S^TAS)$ adalah matriks diagonal real yang serupa dengan $B^{-1}A$. Kontradiksi.
+28. $A(Bx)=B(Ax)=\lambda Bx$. Ini adalah kondisi keanggotaan ruang eigen, yang mencakup nol.
+29. Karena $B=2I$, pilih $S=(1/\sqrt2)V$ dengan $V$ ortogonal yang mendiagonalkan $A$. Maka $S^TBS=I$ dan $S^TAS=\frac12V^TAV$ diagonal. Alternatifnya, gunakan $V$ saja untuk membuat kedua bentuk diagonal.
+30. Rasio diagonal masing-masing $4/2=2$ dan $-3/6=-1/2$. Vektor eigen berkaitan dengan $e_1$ dan $e_2$.
+31. Untuk $e_1$, norma-$B=\sqrt2$; untuk $e_2$, norma-$B=\sqrt6$. Hasil $e_1/\sqrt2$ dan $e_2/\sqrt6$.
+32. Jika $u=(1,1)^T$, maka $Au=5u$, $Bu=3u$, sehingga $\lambda=5/3$. Untuk $v=(1,-1)^T$, $Av=v$, $Bv=v$, sehingga $\lambda=1$.
+33. $u^TBu=3u^Tu=6$ dan $v^TBv=2$. Basis $B$-ortonormal $u/\sqrt6,v/\sqrt2$.
+34. $x^TBx=9(1)^2+(2)^2=13$. Hasilnya $(1,2)^T/\sqrt{13}$.
+35. Jika $\sum_i c_ix_i=0$, ambil produk dalam-$B$ dengan $x_j$. Semua suku silang hilang, memberi $c_jx_j^TBx_j=0$. Karena $x_j\ne0$ dan $B$ SPD, $c_j=0$.
+36. $B^{-1}A=\begin{pmatrix}5/2&1/2\\1&2\end{pmatrix}$, tidak simetris. Nilai eigennya tetap real karena serupa dengan $B^{-1/2}AB^{-1/2}$ yang simetris.
+37. $\det(A-\lambda B)=(5-2\lambda)(2-\lambda)-1=2\lambda^2-9\lambda+9$. Akar $\lambda=(9\pm\sqrt9)/4$, yaitu $3/2$ dan 3.
+38. Simetri $A,B$ memberi $y^TAx=x^TAy$, sedangkan persamaan eigen menyatakan kedua ruas masing-masing $\lambda x^TBy$ dan $\mu x^TBy$. Jadi $(\lambda-\mu)x^TBy=0$. Karena nilainya berbeda, ortogonalitas berbobot mengikuti.
+39. Rasio diagonal 4 dan 1. Minimum 1 di arah $e_2$, maksimum 4 di arah $e_1$; semua kelipatan bukan nol mencapai ekstrem terkait.
+40. Pembilang $8+3(4)=20$, penyebut $2+3(4)=14$, hasil $10/7$.
+41. Rasio diagonal 3, 3, 1. Minimum 1 pada garis $e_3$ tanpa nol; maksimum 3 pada bidang $x_3=0$ tanpa nol, berdimensi dua.
+42. Pasangan awal mempunyai spektrum $\{5,1/2\}$. Pasangan tertukar mempunyai $\{1/5,2\}$. Pasangan $(A^{-1},B^{-1})$ juga $\{1/5,2\}$, sedangkan $(B^{-1},A^{-1})$ mempunyai $\{5,1/2\}$.
+43. Tidak. Pada pasangan awal, 0 adalah nilai eigen dan $1/0$ tidak terdefinisi. Setelah pertukaran, $Ix=\mu Ax$ memberi $x_1=0$ dan untuk solusi bukan nol $\mu=1/3$. Tidak ada kebalikan nol sebagai nilai berhingga.
+44. $\det(A-\lambda B)=1-\lambda$, berderajat satu, bukan dua. Karena $B$ singular, ia bukan SPD; tidak ada $B^{-1/2}$ sebagai invers real nonsingular dan pembuktian lengkap spektrum $n$ nilai real dari teorema definit tidak dapat diterapkan.
+45. Jika $Cz=\lambda z$, kalikan dengan $B^{1/2}$ dari kiri: $AB^{-1/2}z=\lambda B^{1/2}z=\lambda B(B^{-1/2}z)$. Definisikan $x=B^{-1/2}z\ne0$; ini tepat persamaan pasangan.
+46. Misalnya $B=\operatorname{diag}(1,-1)$ dan $x=(1,1)^T\ne0$. Penyebut $x^TBx=0$. Jika $A=I_2$, pembilang 2, sehingga hasil bagi tak terdefinisi pada $x$. Pada arah yang mendekati garis tersebut dari sisi dengan penyebut positif atau negatif, hasil bagi dapat menuju tak hingga positif atau negatif. Jadi teorema ekstrem berhingga tidak berlaku umum.
+
+#### 6. Evaluasi mandiri
+
+E1. Untuk $A=\begin{pmatrix}6&-2\\-2&6\end{pmatrix}$, cari ekstrem Rayleigh serta semua pencapainya. Hitung pula $\mathcal R_A(3,-1)$.
+
+E2. Misalkan $A=A^T$ mempunyai nilai eigen $-1,-1,4,4$. Buktikan batas $-\|x\|^2\le x^TAx\le4\|x\|^2$ dan tentukan dimensi ruang pencapai minimum dan maksimum Rayleigh.
+
+E3. Buktikan bahwa ekstrem Rayleigh pada vektor bukan nol setara dengan ekstrem bentuk kuadrat pada permukaan satuan. Jelaskan perbedaan dengan bola tertutup untuk $A$ negatif definit.
+
+E4. Untuk $B=\operatorname{diag}(4,9)$, $A=\begin{pmatrix}8&6\\6&18\end{pmatrix}$, hitung $C$, diagonalikan secara ortogonal, dan tentukan $S$ yang memberi $S^TBS=I$, $S^TAS$ diagonal.
+
+E5. Buktikan teorema diagonalisasi serentak melalui kongruensi untuk pasangan simetris jika salah satu SPD. Mengapa matriks perubahan koordinat tidak harus ortogonal?
+
+E6. Untuk $A=\begin{pmatrix}12&4\\4&3\end{pmatrix}$, $B=\operatorname{diag}(4,1)$, hitung persamaan karakteristik pasangan, nilai eigen, dan basis $B$-ortonormal.
+
+E7. Gunakan pasangan E6 untuk menentukan ekstrem Rayleigh tergeneralisasi dan semua pencapainya; hitung hasil bagi pada $x=(1,1)^T$.
+
+E8. Buktikan bahwa $B^{-1}A$ serupa dengan $B^{-1/2}AB^{-1/2}$ ketika $A$ simetris dan $B$ SPD. Jelaskan mengapa ini cukup untuk menjamin nilai eigen real dan diagonalizabilitas, walaupun $B^{-1}A$ tidak harus simetris.
+
+E9. Untuk $A=\operatorname{diag}(1,6,-3)$ dan $B=\operatorname{diag}(2,2,3)$, tulis spektrum pasangan awal, pasangan invers yang tidak ditukar, dan pasangan invers yang ditukar.
+
+E10. Jelaskan lengkap syarat kesamaan ekstrem Rayleigh tergeneralisasi ketika nilai eigen minimum berulang. Mengapa memilih satu vektor eigen untuk nilai eigen minimum tidak mencakup seluruh pencapai?
+
+#### 7. Pembahasan evaluasi
+
+E1. $A(1,1)^T=4(1,1)^T$ dan $A(1,-1)^T=8(1,-1)^T$. Minimum 4 pada garis $x_2=x_1$ tanpa nol, maksimum 8 pada garis $x_2=-x_1$ tanpa nol. Untuk $(3,-1)^T$, pembilang $6(9)-4(3)(-1)+6=72$, penyebut 10, sehingga hasil bagi $36/5$.
+
+E2. Dekomposisi $x$ dalam basis eigen ortonormal menghasilkan $x^TAx=\sum_i\lambda_i c_i^2$ dan $\|x\|^2=\sum_i c_i^2$. Karena semua $\lambda_i$ berada di $[-1,4]$, batas mengikuti dengan mengalikan setiap $\lambda_i$ oleh bobot nonnegatif $c_i^2$. Ruang pencapai minimum adalah ruang eigen $-1$ berdimensi 2; maksimum ruang eigen 4 juga berdimensi 2. Tolak vektor nol dari himpunan pencapai hasil bagi.
+
+E3. Untuk $x\ne0$, ambil $u=x/\|x\|$. Hasil bagi $\mathcal R_A(x)=u^TAu$, dan setiap vektor satuan memang muncul dalam normalisasi ini. Jika $A$ negatif definit, maksimum pada permukaan satuan adalah nilai eigen terbesar yang masih negatif. Pada bola tertutup satuan, nilai nol di asal menjadi maksimum.
+
+E4. $B^{-1/2}=\operatorname{diag}(1/2,1/3)$, sehingga
+
+```math
+C=\begin{pmatrix}2&1\\1&2\end{pmatrix}.
+```
+
+Nilai eigen $1,3$, dengan kolom vektor eigen satuan $(1,-1)^T/\sqrt2$, $(1,1)^T/\sqrt2$. Ambil
+
+```math
+S=\frac1{\sqrt2}\begin{pmatrix}1/2&1/2\\-1/3&1/3\end{pmatrix}.
+```
+
+Dari konstruksi, $S^TBS=I_2$ dan $S^TAS=\operatorname{diag}(1,3)$.
+
+E5. Anggap $B$ SPD. Teorema spektral membentuk $B^{-1/2}$ real simetris invertibel, dengan $B^{-1/2}BB^{-1/2}=I$. Bentuk $C=B^{-1/2}AB^{-1/2}$ simetris. Ada $V$ ortogonal sehingga $V^TCV$ diagonal. Tetapkan $S=B^{-1/2}V$; maka $S^TBS=I$ dan $S^TAS=V^TCV$ diagonal. Jika $A$ yang SPD, tukarkan perannya. Matriks $B^{-1/2}$ umumnya tidak ortogonal karena ia mengubah skala sepanjang arah eigen $B$, sehingga $S$ juga tidak harus ortogonal.
+
+E6. Persamaan karakteristik
+
+```math
+(12-4\lambda)(3-\lambda)-16
+=4(\lambda-1)(\lambda-5)=0.
+```
+
+Nilai eigen 1 dan 5. Untuk $\lambda=1$, persamaan $(A-B)x=0$ memberi $8x_1+4x_2=0$, jadi $x_2=-2x_1$. Untuk $\lambda=5$, persamaan $(A-5B)x=0$ memberi $-8x_1+4x_2=0$, jadi $x_2=2x_1$. Pilih $u_1=(1,-2)^T$, $u_2=(1,2)^T$. Masing-masing mempunyai norma-$B$ $2\sqrt2$, sehingga basis $B$-ortonormal $u_1/(2\sqrt2),u_2/(2\sqrt2)$. Produk dalam berbobotnya nol.
+
+E7. Minimum 1 pada semua vektor bukan nol $(s,-2s)^T$, maksimum 5 pada semua $(s,2s)^T$. Untuk $(1,1)^T$, pembilang $12+8+3=23$, penyebut $4+1=5$. Hasil bagi $23/5$, terletak di interval $[1,5]$.
+
+E8. Tulis $C=B^{-1/2}AB^{-1/2}$. Kalikan $B^{-1/2}$ dari kiri dan $B^{1/2}$ dari kanan. Hasilnya $B^{-1/2}CB^{1/2}=B^{-1}A$. Ini keserupaan melalui transformasi invertibel. Karena $C=C^T$ simetris real, teorema spektral memberi semua nilai eigen real dan basis lengkap. Keserupaan memelihara nilai eigen dan membawa basis eigen melalui transformasi invertibel; maka $B^{-1}A$ juga diagonalizable atas real meskipun tidak selalu simetris.
+
+E9. Pasangan awal memiliki rasio diagonal $\{1/2,3,-1\}$. Semua matriks invertibel. Pasangan invers $(A^{-1},B^{-1})$ memiliki spektrum resiprokal $\{2,1/3,-1\}$. Pasangan invers-tertukar $(B^{-1},A^{-1})$ memiliki spektrum sama seperti awal $\{1/2,3,-1\}$.
+
+E10. Tulis $x=\sum_i c_i x_i$ dalam basis eigen pasangan $B$-ortonormal. Jika hasil bagi sama dengan nilai minimum $\lambda_{\min}$, maka $\sum_i(\lambda_i-\lambda_{\min})c_i^2=0$. Semua suku tidak negatif, sehingga koefisien dengan nilai eigen lebih besar harus nol. Koefisien pada nilai eigen minimum boleh sembarang asalkan tidak semuanya nol. Karena ruang eigen minimum dapat berdimensi lebih dari satu, pencapainya adalah semua vektor bukan nol dalam ruang eigen itu, tidak hanya kelipatan satu vektor yang dipilih.
+
+#### 8. Gerbang penguasaan dan kredit
+
+Sebelum melanjutkan, Anda harus dapat:
+
+- Membuktikan batas Rayleigh beserta kondisi kesamaan lengkap, termasuk nilai eigen ekstrem berulang serta larangan vektor nol.
+- Menyatakan perbedaan kongruensi, keserupaan, dan diagonalisasi ortogonal serentak.
+- Menjelaskan mengapa satu bentuk SPD dapat dinormalisasi menjadi identitas dengan $B^{-1/2}$, lalu kedua bentuk dapat didiagonalkan serentak.
+- Membedakan $B^{-1}A$ yang belum tentu simetris dari $B^{-1/2}AB^{-1/2}$ yang simetris.
+- Membuktikan ortogonalitas berbobot dan keberadaan basis lengkap $B$-ortonormal, serta ekstrem Rayleigh pasangan.
+- Membedakan penukaran pasangan dan pembalikan matriks ketika membahas resiprokal, serta menyebutkan kapan syarat invertibilitas dan SPD dibutuhkan.
+
+**Kredit sumber.** Philip Korman, *Lectures on Linear Algebra and Its Applications*, manuskrip pengguna 15 Agustus 2023 (R5a), §5.6 hlm. cetak 173–184 diperiksa lengkap. Dasar kongruensi hlm. 175–177 dan diagonalisasi serentak hlm. 177–178 mendukung bagian 2; hasil bagi Rayleigh hlm. 179–181 mendukung bagian 1. Pembahasan representasi bentuk kuadrat, inersia, serta Hilbert dan keluarga latihan bentuk kuadrat dasar telah diletakkan pada bagian sebelumnya. Di sini sumber hlm. 179 menyebut permukaan satuan sebagai bola satuan; kita membuat syarat $\|x\|=1$ eksplisit. Hlm. 181 juga ditulis dengan $x\ne0$ dan kondisi kesamaan diperluas menjadi seluruh ruang eigen ekstrem.
+
+Philip Korman, manuskrip lengkap 20 Agustus 2023 (R5b), §7.5 hlm. cetak 288–291, [naskah resmi penulis](https://homepages.uc.edu/~kormanp/Text1.pdf), diperiksa bersama bagian dan latihan yang relevan. Sumber pada hlm. 288 menyatakan $B^{-1}A$ simetris, padahal tidak selalu; bukti di sini memakai matriks simetris yang serupa $B^{-1/2}AB^{-1/2}$. Hlm. 289–290 membahas Rayleigh tergeneralisasi dalam dimensi dua dengan nilai eigen berbeda; perluasan pada semua dimensi hingga dan nilai berulang dibuktikan secara eksplisit dengan basis lengkap $B$-ortonormal. Hlm. 291 latihan 3 perlu menyebut vektor tak nol pada keluarga $B$-ortogonal, dan latihan 4 mengenai persamaan $B^{-1}x=\lambda A^{-1}x$ dikaitkan dengan resiprokal spektrum $BA^{-1}$ dengan kedua matriks invertibel, bukan disamakan dengan resiprokal spektrum pasangan $(A,B)$. Materi permukaan dan kelengkungan pada hlm. 284–291 tidak dianggap selesai; aplikasi itu memerlukan prasyarat diferensial multivariabel yang ditempatkan pada jembatan kalkulus. Semua contoh dan latihan dirancang baru, dengan bukti aljabar dan pemeriksaan eksak.
+
+### LA 10.1 D — Evaluasi spektral, SVD dan bentuk kuadratik
+
+Cobalah dahulu tanpa melihat pembahasan. Tuliskan ruang vektor yang digunakan dan hipotesis dari setiap teorema. Di sini, sebuah jawaban yang benar secara numerik tetapi memakai teorema yang tidak berlaku belum dianggap benar.
+
+#### 1. Petunjuk
+
+Empat kelompok utama masing-masing memuat enam soal. Kelompok A menguji simetri dan dekomposisi spektral; B menguji SVD dan makna solusi minimum; C menguji bentuk kuadratik dan definiteness; D menguji hasil bagi Rayleigh dan pasangan simetris. Beri empat poin per soal utama: hipotesis, metode, perhitungan/bukti dan pemeriksaan hasil. Tantangan opsional memperdalam alasan di balik teorema.
+
+#### 2. Soal utama
+
+##### Kelompok A — Simetri dan spektrum
+
+**A1.** Tentukan apakah matriks $A=\begin{pmatrix}2&3\\3&2\end{pmatrix}$ self-adjoint pada produk dalam standar. Temukan dua nilai eigen beserta basis ortonormal dan rumus $A^n$ untuk $n\ge 0$.
+
+**A2.** Pada basis tidak ortonormal dengan matriks Gram $G=\operatorname{diag}(1,4)$, periksa apakah $M=\begin{pmatrix}2&4\\1&2\end{pmatrix}$ mewakili pemetaan self-adjoint. Apakah $M$ simetris biasa?
+
+**A3.** Buktikan bahwa nilai eigen sebuah matriks simetris real selalu real, termasuk jika mula-mula nilai eigen dan vektor eigen dianggap kompleks.
+
+**A4.** Jika $A$ simetris real dan $Au=\lambda u$, $Av=\mu v$ dengan $\lambda\ne\mu$, buktikan $u^Tv=0$. Mengapa hal ini belum cukup untuk membuktikan semua matriks simetris memiliki basis eigen?
+
+**A5.** Untuk $A=\begin{pmatrix}4&0&0\\0&1&3\\0&3&1\end{pmatrix}$, tentukan basis ortonormal eigen, dimensi tiap eigenspace, dan proyektor spektral untuk nilai eigen negatif.
+
+**A6.** Jika subruang $E$ dihasilkan oleh satu vektor eigen satuan matriks simetris $A$, buktikan $E^\perp$ invariant di bawah $A$. Berikan langkah induksi menuju teorema spektral.
+
+##### Kelompok B — Singular value decomposition
+
+**B1.** Tentukan nilai singular dari matriks $C=\begin{pmatrix}3&0\\0&4\\0&0\end{pmatrix}$. Tulis SVD ukuran penuh dengan nilai singular menurun.
+
+**B2.** Hitung SVD tereduksi rank-satu dari $C=\begin{pmatrix}1&2\\2&4\\0&0\end{pmatrix}$. Periksa rekonstruksi.
+
+**B3.** Buktikan bahwa jika $C^TCv=\sigma^2v$ dengan $\sigma\gt 0$, $\|v\|=1$, maka $u=Cv/\sigma$ satuan dan $CC^Tu=\sigma^2u$. Apa yang salah apabila $\sigma=0$?
+
+**B4.** Cari seluruh peminimum $\|Cx-b\|$ untuk $C=\begin{pmatrix}1&1\\2&2\\0&0\end{pmatrix}$ dan $b=(2,2,1)^T$. Pilih solusi dengan norma terkecil.
+
+**B5.** Untuk $D=\begin{pmatrix}2&0\\0&0\end{pmatrix}$, gambar secara konseptual citra lingkaran satuan dan bola satuan. Hitung norma operator Euclidean dengan supremum pada vektor satuan. Apakah nilai singular nol selalu berarti vektor input nol?
+
+**B6.** Jelaskan mengapa nilai singular bukan selalu nilai eigen. Gunakan matriks $\begin{pmatrix}0&-2\\2&0\end{pmatrix}$ sebagai contoh dan hitung keduanya.
+
+##### Kelompok C — Bentuk kuadratik
+
+**C1.** Bentuk matriks simetris dari $q(x,y,z)=4x^2+6xy+5y^2-2yz+z^2$. Apakah bentuk ini definit positif? Gunakan minor utama terdepan.
+
+**C2.** Klasifikasikan $q(x,y)=2x^2+8xy+8y^2$. Temukan semua vektor yang memberi $q=0$.
+
+**C3.** Berikan bentuk diagonal dari $q(x,y)=x^2+6xy+y^2$ dalam koordinat ortonormal. Tentukan inersia dan tunjukkan dengan dua vektor bahwa bentuknya indefinite.
+
+**C4.** Hitung faktorisasi $LDL^T$ dari
+
+```math
+A=\begin{pmatrix}4&2\\2&3\end{pmatrix}.
+```
+
+Tunjukkan hubungan pivot $D$ dengan minor utama terdepan dan klasifikasi.
+
+**C5.** Matriks $H\in\mathbb R^{n\times n}$ didefinisikan oleh $H_{ij}=1/(i+j-1)$ untuk $1\le i,j\le n$. Buktikan $H$ definit positif menggunakan integral, bukan hanya menguji $n$ kecil.
+
+**C6.** Mengapa syarat semua minor utama terdepan taknegatif tidak cukup untuk menyimpulkan semidefinit positif? Berikan matriks $2\times2$ dan pemeriksaannya.
+
+##### Kelompok D — Hasil bagi dan pasangan simetris
+
+**D1.** Tentukan nilai maksimum dan minimum hasil bagi Rayleigh $x^TAx/(x^Tx)$ jika $A=\operatorname{diag}(7,7,-2)$. Berikan semua vektor nonnol pencapai masing-masing.
+
+**D2.** Hitung eigenpair tergeneralisasi dari $A=\begin{pmatrix}6&0\\0&8\end{pmatrix}$, $B=\begin{pmatrix}2&0\\0&4\end{pmatrix}$ dan pilih basis vektor eigen yang $B$-ortonormal.
+
+**D3.** Untuk $A=\begin{pmatrix}2&3\\3&5\end{pmatrix}$, $B=\operatorname{diag}(1,4)$, tunjukkan $B^{-1}A$ tidak simetris tetapi serupa dengan matriks simetris. Tentukan nilai eigen tergeneralisasi.
+
+**D4.** Buktikan bagi $B$ simetris definit positif dan $A$ simetris, terdapat matriks invertibel $P$ dengan $P^TBP=I$ dan $P^TAP$ diagonal. Sebutkan perbedaan keserupaan dan kongruensi.
+
+**D5.** Apakah $B$ invertibel saja menjamin semua nilai eigen dari $Ax=\lambda Bx$ real? Gunakan $B=\operatorname{diag}(1,-1)$ dan $A=\begin{pmatrix}0&1\\1&0\end{pmatrix}$.
+
+**D6.** Misalkan $\lambda_1\le\cdots\le\lambda_n$ nilai eigen tergeneralisasi dari pasangan simetris dengan $B$ definit positif. Buktikan batas $ \lambda_1\le x^TAx/(x^TBx)\le\lambda_n$ untuk semua $x\ne0$. Jelaskan kapan kesamaan tercapai.
+
+#### 3. Tantangan opsional
+
+**T1.** Buktikan hukum inersia Sylvester dengan karakterisasi jumlah koefisien positif sebagai dimensi subruang maksimum tempat bentuk kuadratik definit positif. Perlakukan ruang nol.
+
+**T2.** Jika $C=U\Sigma V^T$ dan $C^+=V\Sigma^+U^T$, buktikan $CC^+$ serta $C^+C$ adalah proyektor ortogonal dan $C^+b$ merupakan peminimum least squares dengan norma terkecil.
+
+**T3.** Misalkan $A$ simetris. Buktikan bahwa $A$ mempunyai akar kuadrat simetris real definit positif jika dan hanya jika $A$ definit positif, dan bahwa akar seperti itu unik.
+
+**T4.** Sebuah matriks Gram $G$ berasal dari basis nonortonormal. Jika $M^TG=GM$, buktikan bahwa $M$ memiliki basis eigen $G$-ortonormal. Jelaskan perbedaannya dari vektor eigen ortonormal standar.
+
+#### 4. Pembahasan A
+
+**A1.** Karena $A^T=A$, pemetaan self-adjoint pada produk dalam standar. Vektor $(1,1)^T$ dan $(1,-1)^T$ adalah eigenvector, dengan nilai eigen $5$ dan $-1$. Setelah normalisasi, definisikan
+
+```math
+Q=\frac1{\sqrt2}\begin{pmatrix}1&1\\1&-1\end{pmatrix},
+\qquad D=\operatorname{diag}(5,-1).
+```
+
+Kita memperoleh $A=QDQ^T$ dan $A^n=QD^nQ^T$. Secara eksplisit,
+
+```math
+A^n=\frac12
+\begin{pmatrix}
+5^n+(-1)^n&5^n-(-1)^n\\
+5^n-(-1)^n&5^n+(-1)^n
+\end{pmatrix}.
+```
+
+Pada $n=0$ hasilnya identitas, sesuai definisi pangkat nol.
+
+**A2.** Uji self-adjoint dalam koordinat menggunakan matriks Gram, bukan sekadar transpose.
+
+```math
+GM=\begin{pmatrix}2&4\\4&8\end{pmatrix}
+=M^TG.
+```
+
+Jadi pemetaannya self-adjoint. Matriks $M$ sendiri tidak simetris standar karena $m_{12}=4\ne1=m_{21}$. Koordinat basis yang miring atau berbeda skala mengubah ekspresi produk dalam.
+
+**A3.** Ambil $Av=\lambda v$, $v\in\mathbb C^n$ nonnol. Oleh karena $A$ real simetris, $A^*=A$, dengan bintang berarti transpose konjugat. Maka
+
+```math
+\lambda(v^*v)=v^*Av
+=\overline{v^*Av}.
+```
+
+Besaran di kanan real, sedangkan $v^*v\gt 0$ real. Pembagian memberi $\lambda\in\mathbb R$. Karena koefisien $A-\lambda I$ real, bagian real dan imajiner dari $v$ masing-masing memenuhi sistem real, dan sedikitnya salah satunya nonnol.
+
+**A4.** Gunakan sifat self-adjoint.
+
+```math
+\lambda u^Tv=(Au)^Tv=u^TAv=\mu u^Tv.
+```
+
+Karena $\lambda-\mu\ne0$, maka $u^Tv=0$. Ini membuktikan ortogonalitas ruang eigen yang berlainan, bukan keberadaan cukup banyak vektor eigen. Nilai eigen berulang memerlukan pembuktian ruang eigen yang cukup besar; langkah invariant orthogonal complement akan menangani hal itu.
+
+**A5.** Vektor $e_1=(1,0,0)^T$ bernilai eigen $4$. Blok kanan bawah memberi eigenvector $e_+=(0,1,1)^T/\sqrt2$ dengan nilai $4$ dan $e_-=(0,1,-1)^T/\sqrt2$ dengan nilai $-2$. Ketiganya ortonormal. Dimensi ruang eigen $4$ adalah dua; ruang eigen $-2$ berdimensi satu. Proyektor pada ruang negatif:
+
+```math
+P_-=e_-e_-^T=
+\frac12\begin{pmatrix}0&0&0\\0&1&-1\\0&-1&1\end{pmatrix}.
+```
+
+Periksa $P_-^2=P_-$ dan $AP_-=-2P_-$.
+
+**A6.** Jika $E=\operatorname{span}\{u\}$, $Au=\lambda u$, ambil $v\in E^\perp$. Maka
+
+```math
+u^TAv=(Au)^Tv=\lambda u^Tv=0.
+```
+
+Jadi $Av$ tetap dalam $E^\perp$. Restriksi pemetaan ke $E^\perp$ masih self-adjoint, dalam produk dalam warisan. Eksistensi eigenvalue dari polinomial karakteristik kompleks dan hasil A3 memberi satu eigenvector real. Pada dimensi satu hasil langsung. Untuk dimensi lebih besar, normalisasi satu eigenvector, terapkan hipotesis induksi pada restriksi berdimensi satu lebih kecil, lalu gabungkan kedua keluarga ortonormal. Ini menghasilkan basis penuh tanpa asumsi semua eigenvalue berlainan.
+
+#### 5. Pembahasan B
+
+**B1.** Matriks $C^TC=\operatorname{diag}(9,16)$. Nilai singular positif berurutan $4,3$. Pilih
+
+```math
+V=\begin{pmatrix}0&1\\1&0\end{pmatrix},\qquad
+U=\begin{pmatrix}0&1&0\\1&0&0\\0&0&1\end{pmatrix},\qquad
+\Sigma=\begin{pmatrix}4&0\\0&3\\0&0\end{pmatrix}.
+```
+
+Keduanya $U,V$ ortogonal dan $U\Sigma V^T=C$. Matriks persegi panjang $\Sigma$ memiliki ukuran yang sama dengan $C$.
+
+**B2.** Tulis $C=ab^T$ dengan $a=(1,2,0)^T$, $b=(1,2)^T$. Norma masing-masing $\sqrt5$. Maka
+
+```math
+u=\frac1{\sqrt5}(1,2,0)^T,\quad
+v=\frac1{\sqrt5}(1,2)^T,\quad \sigma=5.
+```
+
+Rekonstruksi $\sigma uv^T=ab^T=C$, jadi ini SVD rank-satu. Pada dekomposisi penuh, tambahkan basis ortonormal komplemen; arah tambahan memiliki nilai singular nol.
+
+**B3.** Hitung
+
+```math
+\|u\|^2
+=\frac{v^TC^TCv}{\sigma^2}
+=v^Tv=1.
+```
+
+Selanjutnya $CC^Tu=C(C^TCv)/\sigma=\sigma^2u$. Untuk $\sigma=0$, normanya menunjukkan $Cv=0$. Pembagian dengan nol tidak sah; vektor singular kiri nol tidak berarti sebuah vektor satuan. Lengkapi basis ortonormal kiri secara terpisah.
+
+**B4.** Tulis $t=x_1+x_2$. Maka
+
+```math
+\|Cx-b\|^2=(t-2)^2+(2t-2)^2+1.
+```
+
+Lengkapkan kuadrat atau gunakan proyeksi kolom $(1,2,0)^T$.
+
+```math
+t=\frac{(1,2,0)\cdot(2,2,1)}{5}=\frac65.
+```
+
+Semua peminimum memenuhi $x_1+x_2=6/5$. Normanya minimum ketika $x_1=x_2=3/5$, sebab perubahan dari vektor $(3/5,3/5)^T$ berada pada kernel $\operatorname{span}\{(1,-1)^T\}$ yang tegak lurus padanya. Residual $b-Cx=(4/5,-2/5,1)^T$ ortogonal terhadap kedua kolom.
+
+**B5.** Vektor satuan $(\cos t,\sin t)$ dipetakan ke $(2\cos t,0)$. Citra lingkaran dan bola satuan keduanya berupa ruas dari $(-2,0)$ ke $(2,0)$; pemetaan tidak injective. Norma operator Euclidean adalah $2$, dicapai pada $(1,0)$ atau $(-1,0)$. Nilai singular nol berhubungan dengan arah kernel, misalnya input $(0,1)$ yang nonnol dipetakan ke nol.
+
+**B6.** Untuk $C=\begin{pmatrix}0&-2\\2&0\end{pmatrix}$, $C^TC=4I$, jadi kedua nilai singular adalah $2$. Polinomial karakteristiknya $\lambda^2+4$, sehingga nilai eigen adalah $2i$ dan $-2i$. Nilai singular mengukur perubahan panjang; nilai eigen mengukur perubahan skalar pada arah eigen (yang dapat kompleks). Keduanya tidak identik.
+
+#### 6. Pembahasan C
+
+**C1.** Koefisien silang dibagi dua pada posisi simetris.
+
+```math
+A=\begin{pmatrix}4&3&0\\3&5&-1\\0&-1&1\end{pmatrix}.
+```
+
+Minor utama terdepan ialah $\Delta_1=4$, $\Delta_2=20-9=11$, dan $\Delta_3=4(5-1)-9=7$. Semua positif. Berdasarkan kriteria Sylvester untuk matriks simetris, $A$ definit positif.
+
+**C2.** Faktorkan
+
+```math
+q(x,y)=2(x+2y)^2.
+```
+
+Bentuk ini taknegatif, tetapi nol pada setiap $(x,y)=(-2t,t)$. Jadi semidefinit positif, bukan definit positif.
+
+**C3.** Matriks bentuknya $A=\begin{pmatrix}1&3\\3&1\end{pmatrix}$. Gunakan koordinat $s=(x+y)/\sqrt2$, $t=(x-y)/\sqrt2$.
+
+```math
+q=4s^2-2t^2.
+```
+
+Inersia (positif, negatif, nol) adalah $(1,1,0)$. Vektor $(1,1)$ memberi $q=8$; $(1,-1)$ memberi $q=-4$. Maka bentuk indefinite.
+
+**C4.** Eliminasi simetris memberi multiplier $2/4=1/2$.
+
+```math
+L=\begin{pmatrix}1&0\\1/2&1\end{pmatrix},\qquad
+D=\operatorname{diag}(4,2),\qquad
+A=LDL^T.
+```
+
+Minor terdepan $\Delta_1=4,\Delta_2=8$, sehingga $d_1=\Delta_1=4$ dan $d_2=\Delta_2/\Delta_1=2$. Karena $L^T$ invertibel, $x^TAx=(L^Tx)^TD(L^Tx)$ positif untuk setiap $x\ne0$.
+
+**C5.** Untuk $c=(c_1,\ldots,c_n)^T$,
+
+```math
+c^THc
+=\int_0^1\left(\sum_{i=1}^n c_i t^{i-1}\right)^2dt.
+```
+
+Ini mengikuti ekspansi kuadrat dan $\int_0^1t^{i+j-2}dt=1/(i+j-1)$. Jika $c\ne0$, polinomial tidak identik nol. Ada titik di $[0,1]$ tempat nilainya nonnol; kekontinuan memberi interval dengan kuadrat positif. Integral positif. Jadi seluruh $n$ memberikan definit positif, tanpa mengandalkan pola numerik.
+
+**C6.** Pilih $A=\operatorname{diag}(0,-1)$. Minor utama terdepan pertama dan kedua nol, sehingga keduanya taknegatif. Namun $e_2^TAe_2=-1$. Untuk semidefinit positif, semua minor utama (bukan hanya yang terdepan) harus taknegatif. Untuk definit positif, kriteria minor terdepan positif tetap benar dengan simetri.
+
+#### 7. Pembahasan D
+
+**D1.** Hasil bagi Rayleigh adalah
+
+```math
+R_A(x)=\frac{7x_1^2+7x_2^2-2x_3^2}{x_1^2+x_2^2+x_3^2}.
+```
+
+Ini rata-rata berbobot dari $7$ dan $-2$, dengan bobot nonnegatif berjumlah satu. Maksimum $7$ pada semua $(x_1,x_2,0)\ne0$; minimum $-2$ pada semua $(0,0,x_3)\ne0$. Eigenvalue berulang memperluas keluarga pencapai ekstremum.
+
+**D2.** Persamaan $(A-\lambda B)x=0$ memberi $6-2\lambda=0$ atau $8-4\lambda=0$. Nilai eigen $\lambda_1=3,\lambda_2=2$. Normalisasikan terhadap produk dalam $B$:
+
+```math
+p_1=(1/\sqrt2,0)^T,\qquad p_2=(0,1/2)^T.
+```
+
+Keduanya memenuhi $p_i^TBp_j=\delta_{ij}$ dan $Ap_i=\lambda_iBp_i$. Untuk bentuk $P=[p_1\ p_2]$, $P^TAP=\operatorname{diag}(3,2)$.
+
+**D3.** Hitung
+
+```math
+B^{-1}A=\begin{pmatrix}2&3\\3/4&5/4\end{pmatrix},
+\quad
+C=B^{-1/2}AB^{-1/2}
+=\begin{pmatrix}2&3/2\\3/2&5/4\end{pmatrix}.
+```
+
+$C=B^{1/2}(B^{-1}A)B^{-1/2}$, jadi serupa dan memiliki nilai eigen sama. Dari determinan $A-\lambda B$,
+
+```math
+(2-\lambda)(5-4\lambda)-9
+=4\lambda^2-13\lambda+1.
+```
+
+Maka $\lambda=(13\pm\sqrt{153})/8=(13\pm3\sqrt{17})/8$, keduanya real.
+
+**D4.** Karena $B$ simetris definit positif, teorema spektral membentuk akar kuadrat $B^{1/2}$ invertibel dan simetris, serta inversnya. Matriks $C=B^{-1/2}AB^{-1/2}$ simetris, sehingga ada $Q$ ortogonal dengan $Q^TCQ=D$ diagonal.
+
+Pilih $P=B^{-1/2}Q$. Maka
+
+```math
+P^TBP=Q^TIQ=I,\qquad P^TAP=Q^TCQ=D.
+```
+
+Keserupaan $S^{-1}AS$ menyatakan pemetaan yang sama dalam basis berbeda. Kongruensi $P^TAP$ menyatakan perubahan koordinat suatu bentuk bilinear atau kuadratik. Untuk $P$ ortogonal kedua rumus berimpit secara aljabar, tetapi secara umum tidak.
+
+**D5.** $B$ invertibel tetapi indefinite. Karena $B^{-1}=B$,
+
+```math
+B^{-1}A=\begin{pmatrix}0&1\\-1&0\end{pmatrix}.
+```
+
+Polinomial karakteristiknya $\lambda^2+1$, jadi $\lambda=\pm i$. Ini adalah counterexample; definit positif merupakan hipotesis penting untuk teorema real generalized symmetric eigenproblem.
+
+**D6.** Gunakan matriks $P$ dari D4, dengan kolom $B$-ortonormal, dan tulis $x=Py$ sehingga $y\ne0$. Kita memperoleh
+
+```math
+\frac{x^TAx}{x^TBx}
+=\frac{\sum_{i=1}^n\lambda_i y_i^2}{\sum_{i=1}^n y_i^2}.
+```
+
+Bobot $y_i^2/\sum_j y_j^2$ nonnegatif dan berjumlah satu. Karena itu nilai berada di antara eigenvalue terkecil dan terbesar. Kesamaan di ujung bawah jika semua koordinat dengan $\lambda_i\gt \lambda_1$ nol; analog untuk ujung atas. Hubungan ini menunjukkan pencapai ekstremum tepat ruang eigen tergeneralisasi yang sesuai, tanpa vektor nol.
+
+#### 8. Pembahasan tantangan
+
+**T1.** Teorema spektral pada matriks simetris menghasilkan koordinat ortonormal yang memisahkan positif, negatif dan nol. Perubahan skala koordinat nonnol mengubah bentuk menjadi penjumlahan $p$ kuadrat dikurangi $q$ kuadrat, dengan $r$ koordinat nol. Ruang dari $p$ arah positif memberikan subruang definit positif berdimensi $p$.
+
+Jika suatu subruang $W$ berdimensi lebih dari $p$, proyeksikan $W$ ke $p$ koordinat positif. Rank-nullity memberi vektor nonnol $w\in W$ yang semua koordinat positifnya nol. Bentuk pada $w$ kemudian takpositif, bertentangan dengan definit positif pada $W$. Jadi $p$ adalah dimensi maksimum tersebut. Dengan tanda terbalik, $q$ menjadi dimensi maksimum subruang definit negatif. Perubahan koordinat invertibel mempertahankan dimensi dan tanda pada subruang, sehingga $p,q$ invariant terhadap kongruensi; $r=n-p-q$ juga invariant. Ini membuktikan hukum inersia.
+
+**T2.** Ambil SVD penuh $C=U\Sigma V^T$, dengan $r$ nilai singular positif. Karena $\Sigma\Sigma^+$ dan $\Sigma^+\Sigma$ diagonal persegi pada ukuran yang tepat, masing-masing mempunyai $r$ entri satu dan sisanya nol.
+
+```math
+CC^+=U(\Sigma\Sigma^+)U^T,\qquad
+C^+C=V(\Sigma^+\Sigma)V^T.
+```
+
+Keduanya simetris dan idempotent; pertama proyeksi ortogonal pada citra $C$, kedua pada $N(C)^\perp$. Maka $C(C^+b)$ adalah proyeksi $b$ ke citra. Semua peminimum menghasilkan citra ini, sehingga berbeda dari $C^+b$ melalui sebuah vektor kernel. Vektor $C^+b$ terletak di $N(C)^\perp$. Dengan Pythagoras, ia mempunyai norma terkecil dan unik di antara peminimum, sekalipun $C$ tidak rank penuh.
+
+**T3.** Jika $A=S^2$ dengan $S$ simetris definit positif, maka $x^TAx=\|Sx\|^2\gt 0$ untuk $x\ne0$, sebab $S$ invertibel. Sebaliknya, $A=Q\Lambda Q^T$ dengan seluruh $\lambda_i\gt 0$. Definisikan $S=Q\Lambda^{1/2}Q^T$, sehingga $S^2=A$ dan $S$ definit positif.
+
+Untuk keunikan, misalkan $T$ akar lain yang juga simetris definit positif. Karena $T$ commute dengan $A=T^2$, setiap ruang eigen $E_\lambda(A)$ invariant di bawah $T$. Pada ruang tersebut, $T^2=\lambda I$. Restriksi $T$ simetris definit positif, sehingga nilai eigen positifnya hanya $\sqrt\lambda$. Teorema spektral kemudian menyatakan $T=\sqrt\lambda I$ pada seluruh ruang itu. Semua ruang eigen $A$ membentuk jumlah langsung ortogonal, sehingga $T=S$ pada seluruh ruang. Akar yang tidak definit positif tidak harus unik.
+
+**T4.** Karena $G$ Gram basis, ia definit positif. Bentuk
+
+```math
+C=G^{1/2}MG^{-1/2}.
+```
+
+Dari $M^TG=GM$, kita mendapat
+
+```math
+C^T=G^{-1/2}M^TG^{1/2}
+=G^{1/2}MG^{-1/2}=C.
+```
+
+Teorema spektral memberi $C=QDQ^T$. Dengan $P=G^{-1/2}Q$ maka $MP=PD$ dan $P^TGP=I$. Kolom $P$ basis eigen $G$-ortonormal; tidak harus ortonormal pada produk titik standar. Kesalahan umum adalah menguji $P^TP=I$, padahal koordinat ini menggunakan $G$.
+
+#### 9. Gerbang penguasaan dan sumber
+
+Target evaluasi: minimal 77 dari 96 poin serta minimal 17 dari 24 pada masing-masing kelompok. Gunakan tantangan untuk memperbaiki satu pembuktian yang belum mandiri. Jika hanya hafal rumus, kembali ke definisi self-adjoint atau proyeksi.
+
+- Anda harus dapat menjelaskan mengapa matriks yang tidak simetris biasa dapat tetap mewakili pemetaan self-adjoint.
+- Anda harus dapat membedakan nilai eigen, nilai singular, dan nilai eigen tergeneralisasi.
+- Anda harus dapat menyatakan syarat simetri dan definit positif sebelum menggunakan kriteria atau hasil ekstremum.
+- Anda harus dapat menunjukkan invariant yang dipertahankan oleh keserupaan, kongruensi dan transformasi ortogonal.
+
+Kredit sumber: R5a Philip Korman, *Lectures on Linear Algebra and its Applications* (15 Agustus 2023), §§5.5–5.6 hlm. 162–184; R5b manuskrip lengkap 20 Agustus 2023, §7.1 hlm. 254–263, §7.5 hlm. 288–291. Sumber tersebut menyediakan teori spektral, bentuk kuadratik, faktorisasi simetrik dan masalah eigen tergeneralisasi. Semua soal serta rangkaian pembuktian dalam evaluasi ini orisinal, dengan koreksi hipotesis terhadap sumber. Pseudoinvers dan bukti keunikan akar definit positif merupakan pengayaan yang diturunkan dari teori spektral dan SVD yang sudah dibangun.
+
 ## Calculus II
 
 [Peta domain](books/calculus-2/README.md)
