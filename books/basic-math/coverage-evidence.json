@@ -3636,5 +3636,55 @@
       }
     ],
     "audit": "R2 §8.4 hlm. 561–568 (PDF 569–576 hingga heading §8.5) dibaca utuh, jawaban hlm. 640–642, visual hlm. 563,567–568,642 (termasuk crop 8.185,8.200–201,8.205,8.207 dan kunci). Semua keluarga produk/quotient angka/monomial dengan koefisien dan pangkat, tanda, kelompok linear, kuadrat/berpangkat, polinomial kali/bagi quotient, trinomial monik/nonmonik dan yang tidak faktorisabel integer, multipeubah dengan faktor global dan kelompok, tiga pecahan, faktor beda tanda, seluruh lima review. Pembuktian identitas produk, invers pembagi, perbedaan denominator kedua operand dan numerator pembagi, denominator irasional seperti 8.205 dan preservasi domain bahkan pembatalan lintas operand merupakan pendalaman. Contoh 8.46 ekspansi −4(x+1) harus −4x−4, kunci 8.185 dan 8.207 tidak cocok dengan soal (diperbaiki via faktorisasi), posisi quotient 8.200–201 dicek visual. 124 latihan,25 evaluasi,149 pembahasan;155 cek identitas eksak,465 substitusi mengacu pada operand asli dengan domain,105 cek himpunan larangan real dari denominator dan pembagi nonnol; soal konsep/domain multipeubah ditinjau."
+  },
+  "R2 8.5": {
+    "source_pages": "R2 Ellis–Burzynski 2009/PDF 2010 §8.5 hlm. 568–581 (PDF 576–589), jawaban hlm. 642–645; visual 571,577,580",
+    "manuscript": [
+      {
+        "path": "books/basic-math/ch04-01c-rational-lcd.md",
+        "heading": "1. Mengapa perlu memperbesar pecahan yang sudah sederhana?"
+      },
+      {
+        "path": "books/basic-math/ch04-01c-rational-lcd.md",
+        "heading": "2. Menentukan pembilang baru dari denominator target"
+      },
+      {
+        "path": "books/basic-math/ch04-01c-rational-lcd.md",
+        "heading": "3. Denominator baru dari numerator target dan kasus yang tidak dapat diperluas"
+      },
+      {
+        "path": "books/basic-math/ch04-01c-rational-lcd.md",
+        "heading": "4. Penyebut bersama dan LCD: “terkecil” menurut apa?"
+      },
+      {
+        "path": "books/basic-math/ch04-01c-rational-lcd.md",
+        "heading": "5. Mengubah dua atau tiga pecahan menjadi denominator sama"
+      },
+      {
+        "path": "books/basic-math/ch04-01c-rational-lcd.md",
+        "heading": "6. Lima review sumber, termasuk jembatan garis"
+      },
+      {
+        "path": "books/basic-math/ch04-01c-rational-lcd.md",
+        "heading": "7. Latihan bertingkat (143 soal)"
+      },
+      {
+        "path": "books/basic-math/ch04-01c-rational-lcd.md",
+        "heading": "8. Pembahasan latihan"
+      },
+      {
+        "path": "books/basic-math/ch04-01c-rational-lcd.md",
+        "heading": "9. Evaluasi penguasaan (25 soal)"
+      },
+      {
+        "path": "books/basic-math/ch04-01c-rational-lcd.md",
+        "heading": "10. Pembahasan evaluasi (buka sesudah selesai)"
+      },
+      {
+        "path": "books/basic-math/ch04-01c-rational-lcd.md",
+        "heading": "11. Ringkasan dan remediasi"
+      }
+    ],
+    "audit": "R2 §8.5 hlm. 568–581 (PDF 576–589 hingga heading §8.6) dibaca utuh, jawaban hlm. 642–645; visual hlm. 571,577,580. Seluruh keluarga perluasan numerator/denominator konstan/monomial/kelompok berpangkat/trinomial monik-nonmonik/selisih kuadrat/polinomial target tinggi/tanda terbalik, denominator target dari numerator dan polinomial asal, domain baru faktor pengali dan numerator nol, denominator target bukan kelipatan (8.249), alasan LCD, LCD koefisien integer/monomial/faktor kelompok/pangkat/kuadrat/kubik/dua atau tiga denominator, menyamakan denominator faktor berbeda/sama/tanda terbalik, lima review (FPB, trinomial, garis, reduksi, quotient). Contoh 8.63 mencetak numerator dan N akhir keliru; faktor x−4 dan denominator (x+3)(x−4) diverifikasi visual, titik numerator nol x=0 tetap sah. Kasus 8.249 tidak memiliki numerator polinomial untuk target, dijelaskan dengan bukti identitas dan alternatif rasional pada domain bersama. Bukti keterbagian dan konvensi LCD derajat minimum/koefisien serta preservasi domain merupakan pendalaman. 143 latihan,25 evaluasi,168 pembahasan;154 identitas,462 substitusi mentah sah,76 himpunan eksklusi,38 cek LCD; konsep/domain multipeubah/review ditinjau."
   }
 }
