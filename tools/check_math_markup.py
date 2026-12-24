@@ -19,6 +19,8 @@ def compact(value):
 
 
 def source_math(source):
+    if re.search(r"(?m)^[ \t]+\x60{3}math[ \t]*$", source):
+        raise ValueError("Indented math fence is noncanonical; put math fence at column zero")
     values = []
 
     def fence(m):

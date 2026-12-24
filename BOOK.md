@@ -157349,67 +157349,67 @@ Jangan lihat pembahasan sebelum mengerjakan. Setiap soal bernilai empat poin: sa
 
 #### Pembahasan evaluasi
 
-1. Interval $-4/3\lt x\lt 4/3$. Pilih $x=(4/3)\sin\theta$. Integral baru ialah $(16/3)\int\cos^2\theta\,d\theta$. Kembalikan variabel:
+**1.** Interval $-4/3\lt x\lt 4/3$. Pilih $x=(4/3)\sin\theta$. Integral baru ialah $(16/3)\int\cos^2\theta\,d\theta$. Kembalikan variabel:
 
-   ```math
-   \frac x2\sqrt{16-9x^2}+\frac83\arcsin(3x/4)+C.
-   ```
+```math
+\frac x2\sqrt{16-9x^2}+\frac83\arcsin(3x/4)+C.
+```
 
-   Diferensiasi kedua suku memberi akar semula.
+Diferensiasi kedua suku memberi akar semula.
 
-2. Ambil $x=3\tan\theta$. Integral menjadi $\frac1{72}\int\cos\theta\,d\theta$, lalu hasilnya
+**2.** Ambil $x=3\tan\theta$. Integral menjadi $\frac1{72}\int\cos\theta\,d\theta$, lalu hasilnya
 
-   ```math
-   \frac{x}{36\sqrt{36+4x^2}}+C.
-   ```
+```math
+\frac{x}{36\sqrt{36+4x^2}}+C.
+```
 
-   Domain seluruh real. Turunan hasil memberi penyebut berpangkat tiga.
+Domain seluruh real. Turunan hasil memberi penyebut berpangkat tiga.
 
-3. Pada $\lvert x\rvert\gt 5$, hasilnya
+**3.** Pada $\lvert x\rvert\gt 5$, hasilnya
 
-   ```math
-   \frac15\arccos\frac5{\lvert x\rvert}+C.
-   ```
+```math
+\frac15\arccos\frac5{\lvert x\rvert}+C.
+```
 
-   Untuk $x\lt  -5$, tuliskan $5/\lvert x\rvert=-5/x$. Turunannya $5/x^2$. Turunan arccos memberi $-1/(x^2\sqrt{1-25/x^2})=1/(x\sqrt{x^2-25})$. Tanda negatif dipertahankan.
+Untuk $x\lt  -5$, tuliskan $5/\lvert x\rvert=-5/x$. Turunannya $5/x^2$. Turunan arccos memberi $-1/(x^2\sqrt{1-25/x^2})=1/(x\sqrt{x^2-25})$. Tanda negatif dipertahankan.
 
-4. Gunakan $u=3x$, lalu primitif akar selisih terbalik:
+**4.** Gunakan $u=3x$, lalu primitif akar selisih terbalik:
 
-   ```math
-   \frac x2\sqrt{9x^2-4}-\frac23\ln\lvert3x+\sqrt{9x^2-4}\rvert+C.
-   ```
+```math
+\frac x2\sqrt{9x^2-4}-\frac23\ln\lvert3x+\sqrt{9x^2-4}\rvert+C.
+```
 
-   Domain $x\lt -2/3$ atau $x\gt 2/3$. Konstanta boleh berbeda pada kedua cabang. Diferensiasi menggunakan turunan log $3/\sqrt{9x^2-4}$.
+Domain $x\lt -2/3$ atau $x\gt 2/3$. Konstanta boleh berbeda pada kedua cabang. Diferensiasi menggunakan turunan log $3/\sqrt{9x^2-4}$.
 
-5. Ambil $x=2\sin\theta$ dan batas $-\pi/2$ sampai $\pi/2$.
+**5.** Ambil $x=2\sin\theta$ dan batas $-\pi/2$ sampai $\pi/2$.
 
-   ```math
-   4\int_{-\pi/2}^{\pi/2}\cos^2\theta\,d\theta=2\pi.
-   ```
+```math
+4\int_{-\pi/2}^{\pi/2}\cos^2\theta\,d\theta=2\pi.
+```
 
-   Integran kontinu di ujung; hasil merupakan luas setengah lingkaran.
+Integran kontinu di ujung; hasil merupakan luas setengah lingkaran.
 
-6. $7+6x-x^2=16-(x-3)^2$. Pilih $x-3=4\sin\theta$, pada $-1\lt x\lt 7$. Hasil $\arcsin((x-3)/4)+C$.
+**6.** $7+6x-x^2=16-(x-3)^2$. Pilih $x-3=4\sin\theta$, pada $-1\lt x\lt 7$. Hasil $\arcsin((x-3)/4)+C$.
 
-7. Integral baru $2\int dt/(5+3t^2)$. Primitifnya $\frac2{\sqrt{15}}\arctan(t\sqrt{3/5})$. Dari $0$ ke $\pi$, $t$ menuju $+\infty$; dari $\pi$ ke $2\pi$, $t$ bermula dari $-\infty$ menuju nol.
+**7.** Integral baru $2\int dt/(5+3t^2)$. Primitifnya $\frac2{\sqrt{15}}\arctan(t\sqrt{3/5})$. Dari $0$ ke $\pi$, $t$ menuju $+\infty$; dari $\pi$ ke $2\pi$, $t$ bermula dari $-\infty$ menuju nol.
 
-   ```math
-   I=\frac\pi{\sqrt{15}}+\frac\pi{\sqrt{15}}=\frac{2\pi}{\sqrt{15}}.
-   ```
+```math
+I=\frac\pi{\sqrt{15}}+\frac\pi{\sqrt{15}}=\frac{2\pi}{\sqrt{15}}.
+```
 
-   Kedua potongan positif; hasil nol dari pengurangan cabang yang salah harus ditolak.
+Kedua potongan positif; hasil nol dari pengurangan cabang yang salah harus ditolak.
 
-8. $2z=e^t-e^{-t}$. Letakkan $w=e^t\gt 0$, sehingga $w^2-2zw-1=0$. Akar $z-\sqrt{z^2+1}$ negatif, dan akar positif $z+\sqrt{z^2+1}$. Maka $\operatorname{arsinh}z=\ln(z+\sqrt{z^2+1})$. Domain seluruh real.
+**8.** $2z=e^t-e^{-t}$. Letakkan $w=e^t\gt 0$, sehingga $w^2-2zw-1=0$. Akar $z-\sqrt{z^2+1}$ negatif, dan akar positif $z+\sqrt{z^2+1}$. Maka $\operatorname{arsinh}z=\ln(z+\sqrt{z^2+1})$. Domain seluruh real.
 
-9. $x=3\sinh t$. Integral menjadi $9\int\cosh^2t\,dt$. Gunakan identitas sudut ganda, lalu
+**9.** $x=3\sinh t$. Integral menjadi $9\int\cosh^2t\,dt$. Gunakan identitas sudut ganda, lalu
 
-   ```math
-   \frac x2\sqrt{9+x^2}+\frac92\operatorname{arsinh}(x/3)+C.
-   ```
+```math
+\frac x2\sqrt{9+x^2}+\frac92\operatorname{arsinh}(x/3)+C.
+```
 
-   Keduanya real pada seluruh garis real. Verifikasi dengan mendiferensiasikan hasil dan menyederhanakannya hingga kembali ke integran.
+Keduanya real pada seluruh garis real. Verifikasi dengan mendiferensiasikan hasil dan menyederhanakannya hingga kembali ke integran.
 
-10. Pilih $u=13+4x^2$, sehingga $du=8x\,dx$. Hasil $\sqrt{13+4x^2}/4+C$. Alternatif $x=(\sqrt{13}/2)\tan\theta$ membutuhkan faktor $\sec^2\theta$ dan manipulasi trig tambahan, tetapi hasil sama. Penggantian langsung lebih sederhana karena turunan bentuk di dalam akar tersedia.
+**10.** Pilih $u=13+4x^2$, sehingga $du=8x\,dx$. Hasil $\sqrt{13+4x^2}/4+C$. Alternatif $x=(\sqrt{13}/2)\tan\theta$ membutuhkan faktor $\sec^2\theta$ dan manipulasi trig tambahan, tetapi hasil sama. Penggantian langsung lebih sederhana karena turunan bentuk di dalam akar tersedia.
 
 ##### Kriteria penguasaan
 
