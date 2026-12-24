@@ -862,5 +862,115 @@
       }
     ],
     "audit": "Closure/ketunggalan dan noncontoh, semua sifat +/kali, komutatif untuk satu simbol/negatif/desimal/kelompok utuh dan piktogram simbol bilangan, isian asosiatif, penataan faktor numerik dan huruf, tanpa ekspansi; distribusi dari pengulangan dan aksioma umum, kiri/kanan, beberapa kelompok, koefisien desimal dan piktogram; identitas/invers unik dan review prioritas, nilai kebenaran, urutan garis/domain, latihan 1–42, 51–55."
+  },
+  "R2 3.4": {
+    "source_pages": "R2 revisi 2009/PDF 2010, hlm. 132–139 (hingga sebelum §3.5)",
+    "manuscript": [
+      {
+        "path": "books/basic-math/ch02-01c-signed.md",
+        "heading": "2. Penjumlahan: mulai di satu titik, bergerak sesuai tanda"
+      },
+      {
+        "path": "books/basic-math/ch02-01c-signed.md",
+        "heading": "3. Lebih dari dua bilangan: pengelompokan cerdas"
+      },
+      {
+        "path": "books/basic-math/ch02-01c-signed.md",
+        "heading": "8. Aplikasi: bedakan hasil bertanda dan besaran yang ditanya"
+      },
+      {
+        "path": "books/basic-math/ch02-01c-signed.md",
+        "heading": "9. Review eksponen dan prioritas yang relevan"
+      },
+      {
+        "path": "books/basic-math/ch02-01c-signed.md",
+        "heading": "10. Latihan bertingkat"
+      },
+      {
+        "path": "books/basic-math/ch02-01c-signed.md",
+        "heading": "11. Pembahasan latihan"
+      },
+      {
+        "path": "books/basic-math/ch02-01c-signed.md",
+        "heading": "12. Evaluasi penguasaan tanpa kunci"
+      }
+    ],
+    "audit": "Penjumlahan tanda sama/berbeda, nol dan magnitudo sama, gerak garis dan dasar aljabar, integer kecil/besar, pecahan/desimal, kelompok bertingkat, kalkulator tombol ubah tanda, naik suhu, impas/kekurangan, setoran tidak tercatat dan pinjaman/pembayaran; review pangkat operasi/pembagian dan nilai mutlak. Latihan 1–17, 63–67, 70–72, 75–77."
+  },
+  "R2 3.5": {
+    "source_pages": "R2 revisi 2009/PDF 2010, hlm. 139–144 (hingga sebelum §3.6)",
+    "manuscript": [
+      {
+        "path": "books/basic-math/ch02-01c-signed.md",
+        "heading": "4. Pengurangan bukan aturan tabel penjumlahan baru"
+      },
+      {
+        "path": "books/basic-math/ch02-01c-signed.md",
+        "heading": "6. Membaca ekspresi campuran: struktur lebih dahulu"
+      },
+      {
+        "path": "books/basic-math/ch02-01c-signed.md",
+        "heading": "8. Aplikasi: bedakan hasil bertanda dan besaran yang ditanya"
+      },
+      {
+        "path": "books/basic-math/ch02-01c-signed.md",
+        "heading": "9. Review eksponen dan prioritas yang relevan"
+      },
+      {
+        "path": "books/basic-math/ch02-01c-signed.md",
+        "heading": "10. Latihan bertingkat"
+      },
+      {
+        "path": "books/basic-math/ch02-01c-signed.md",
+        "heading": "11. Pembahasan latihan"
+      },
+      {
+        "path": "books/basic-math/ch02-01c-signed.md",
+        "heading": "12. Evaluasi penguasaan tanpa kunci"
+      }
+    ],
+    "audit": "Definisi sebagai jumlah lawan dan bukti, semua kombinasi tanda/nol, negasi bertingkat, bilangan besar/desimal/pecahan, urutan kiri-ke-kanan, pengurangan kelompok bersarang, selisih suhu dan pembacaan alat turun, review distribusi/pangkat nol dan produk/pembagian/nilai mutlak/penjumlahan. Latihan 18–34, 63–64, 68, 70, 74–75, 77."
+  },
+  "R2 3.6": {
+    "source_pages": "R2 revisi 2009/PDF 2010, hlm. 144–152 (hingga akhir §3.6; §3.7 mulai hlm. 153)",
+    "manuscript": [
+      {
+        "path": "books/basic-math/ch02-01c-signed.md",
+        "heading": "5. Perkalian dan pembagian bertanda"
+      },
+      {
+        "path": "books/basic-math/ch02-01c-signed.md",
+        "heading": "6. Membaca ekspresi campuran: struktur lebih dahulu"
+      },
+      {
+        "path": "books/basic-math/ch02-01c-signed.md",
+        "heading": "7. Substitusi: angka negatif tidak boleh terlepas dari tempatnya"
+      },
+      {
+        "path": "books/basic-math/ch02-01c-signed.md",
+        "heading": "8. Aplikasi: bedakan hasil bertanda dan besaran yang ditanya"
+      },
+      {
+        "path": "books/basic-math/ch02-01c-signed.md",
+        "heading": "9. Review eksponen dan prioritas yang relevan"
+      },
+      {
+        "path": "books/basic-math/ch02-01c-signed.md",
+        "heading": "10. Latihan bertingkat"
+      },
+      {
+        "path": "books/basic-math/ch02-01c-signed.md",
+        "heading": "11. Pembahasan latihan"
+      },
+      {
+        "path": "books/basic-math/ch02-01c-signed.md",
+        "heading": "12. Evaluasi penguasaan tanpa kunci"
+      },
+      {
+        "path": "books/basic-math/ch02-01b-laws.md",
+        "heading": "5. Menurunkan aturan tanda dan urutan tanpa menghafal"
+      }
+    ],
+    "audit": "Perkalian pola dan aturan tanda dari bukti, magnitudo dan semua tanda/nol, pembagian inverse dan cek hasil, operasi bersarang termasuk lawan, kurung/garis pecahan/pembilang-penyebut, formula P=R−C, (x−u)/s, linear per skala dengan input negatif, selisih dua input berindeks dikali pangkat empat, produk beberapa faktor berurutan dan hasil bagi dengan parameter nonnol, review domain asli positif, pembatalan pangkat basis berkelompok, pangkat dari pangkat dan tanda. Latihan 35–62, 69–77; pendalaman eksponen lanjutan tidak diklaim selesai."
   }
 }
