@@ -3590,5 +3590,51 @@
       }
     ],
     "audit": "R2 §§8.2–8.3 hlm. 546–561 dibaca utuh sampai heading §8.4 (PDF 554–569), jawaban terkait hlm. 638–640; visual hlm. 546,552,556–557,639–640. Audit definisi quotient dua polinomial dan polinomial nol versus akar denominator, domain real dan model, sifat faktor nol dan faktor linear/kuadrat/bersusun/monomial/pangkat/cubic, akar irasional 8.26 melalui melengkapkan kuadrat, denominator selalu nonnol, multipeubah, kesamaan pecahan dua arah dan tanda di pembilang/penyebut/luar (termasuk tanda terbalik), pembuktian pencoretan faktor nonnol, semua pola reduksi konstan/monomial/multipeubah/kelompok/pangkat/faktor terbalik/homogen/trinomial monik-nonmonik/GCF/polinomial tinggi, rendah atau tak dapat direduksi dan pembilang nol, seluruh sepuluh review. Contoh 8.32 teks menyebut pembilang salah setelah reduksi; contoh 8.35 denominator akhir x−1 vs x+1 dan x=0 harus tetap terlarang; keduanya dikoreksi dari penalaran. Kunci reduksi yang menyembunyikan domain diperjelas. Definisi kelas, domain asli vs ekspresi baru, bukti faktor nol dan kesamaan, akar noninteger, batas definisi rasional dan bentuk rendah merupakan pendalaman orisinal. 160 latihan,25 evaluasi,185 pembahasan;134 cek simbolik eksak,402 substitusi identitas,122 himpunan larangan real eksak, konsep dan domain multipeubah ditinjau."
+  },
+  "R2 8.4": {
+    "source_pages": "R2 Ellis–Burzynski 2009/PDF 2010 §8.4 hlm. 561–568 (PDF 569–576), jawaban hlm. 640–642; visual 563,567–568,642",
+    "manuscript": [
+      {
+        "path": "books/basic-math/ch04-01b-rational-products.md",
+        "heading": "1. Produk pecahan: mengapa numerator dengan numerator?"
+      },
+      {
+        "path": "books/basic-math/ch04-01b-rational-products.md",
+        "heading": "2. Produk berbagai bentuk: kelompok, trinomial, tanda, tiga faktor"
+      },
+      {
+        "path": "books/basic-math/ch04-01b-rational-products.md",
+        "heading": "3. Pembagian: invert **pembagi**, lalu kalikan"
+      },
+      {
+        "path": "books/basic-math/ch04-01b-rational-products.md",
+        "heading": "4. Bentuk bertingkat dan tanda"
+      },
+      {
+        "path": "books/basic-math/ch04-01b-rational-products.md",
+        "heading": "5. Review lima keterampilan sumber dan audit editorial"
+      },
+      {
+        "path": "books/basic-math/ch04-01b-rational-products.md",
+        "heading": "6. Latihan bertingkat (124 soal)"
+      },
+      {
+        "path": "books/basic-math/ch04-01b-rational-products.md",
+        "heading": "7. Pembahasan latihan"
+      },
+      {
+        "path": "books/basic-math/ch04-01b-rational-products.md",
+        "heading": "8. Evaluasi penguasaan (25 soal)"
+      },
+      {
+        "path": "books/basic-math/ch04-01b-rational-products.md",
+        "heading": "9. Pembahasan evaluasi (buka sesudah selesai)"
+      },
+      {
+        "path": "books/basic-math/ch04-01b-rational-products.md",
+        "heading": "10. Remediasi dan arah berikutnya"
+      }
+    ],
+    "audit": "R2 §8.4 hlm. 561–568 (PDF 569–576 hingga heading §8.5) dibaca utuh, jawaban hlm. 640–642, visual hlm. 563,567–568,642 (termasuk crop 8.185,8.200–201,8.205,8.207 dan kunci). Semua keluarga produk/quotient angka/monomial dengan koefisien dan pangkat, tanda, kelompok linear, kuadrat/berpangkat, polinomial kali/bagi quotient, trinomial monik/nonmonik dan yang tidak faktorisabel integer, multipeubah dengan faktor global dan kelompok, tiga pecahan, faktor beda tanda, seluruh lima review. Pembuktian identitas produk, invers pembagi, perbedaan denominator kedua operand dan numerator pembagi, denominator irasional seperti 8.205 dan preservasi domain bahkan pembatalan lintas operand merupakan pendalaman. Contoh 8.46 ekspansi −4(x+1) harus −4x−4, kunci 8.185 dan 8.207 tidak cocok dengan soal (diperbaiki via faktorisasi), posisi quotient 8.200–201 dicek visual. 124 latihan,25 evaluasi,149 pembahasan;155 cek identitas eksak,465 substitusi mengacu pada operand asli dengan domain,105 cek himpunan larangan real dari denominator dan pembagi nonnol; soal konsep/domain multipeubah ditinjau."
   }
 }

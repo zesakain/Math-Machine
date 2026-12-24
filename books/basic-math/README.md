@@ -56,7 +56,8 @@ Kredit peta: daftar isi R1 hlm. xiii–xv, daftar isi R2 (bab dan nomor seksi te
 | [3.4 A](ch03-04a-radical-equations.md) | Persamaan akar, domain, calon semu, dua akar/offset, tujuh keluarga model, review; R1 3 §2 ditutup. **Tersedia.** | R2 9.7; R1 3 §2 |
 | [3.4 B/E9](ch03-04b-e9-mastery.md) | Tujuan, ringkasan, latihan tambahan, ujian, solusi dan remediasi Bab 9. **Tersedia; semua unit Bab 9 diaudit.** | R2 9.1, 9.8–9.10, S9 |
 | [4.1 A](ch04-01a-rational-expressions.md) | Ekspresi rasional, domain, faktor nol, kesamaan dan tanda quotient, reduksi faktor dengan domain asal. **Tersedia.** | R2 8.2–8.3 |
-| 4.1 B dst. | **Berikutnya:** kali/bagi, penyebut bersama, tambah/kurang, ekspresi rasional bertingkat, pembagian polinomial dan sisa. | R2 8.4–8.6, 8.9–8.10 |
+| [4.1 B](ch04-01b-rational-products.md) | Perkalian/pembagian ekspresi rasional, bukti dan invers pembagi, domain kedua operand, faktor silang dan tanda. **Tersedia.** | R2 8.4 |
+| 4.1 C dst. | **Berikutnya:** penyebut bersama, tambah/kurang, ekspresi rasional bertingkat, pembagian polinomial dan sisa. | R2 8.5–8.6, 8.9–8.10 |
 | 4.2 | Persamaan rasional dan pemodelan; hilangkan penyebut dengan batas domain, periksa solusi. | R2 8.7–8.8 |
 | 4.3 | Persamaan kuadrat: faktorisasi, mengambil akar, melengkapkan kuadrat, menurunkan rumus umum, diskriminan, grafik dan aplikasi. | R1 Bab 4; R2 10.2–10.8 |
 | 4.4 | Persamaan dua variabel, pasangan solusi, koordinat dan grafik; kemiringan/intersep, bentuk vertikal dan horizontal, temukan persamaan dari titik, daerah pertidaksamaan dua variabel. | R1 2 §1, 8 §1, 10 §4; R2 5.8, 7.3–7.8 |
