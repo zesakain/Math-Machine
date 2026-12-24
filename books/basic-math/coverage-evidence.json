@@ -782,5 +782,85 @@
       }
     ],
     "audit": "Definisi geometris dan piecewise, kasus nol, pagar dalam/luar, tanda unary berlapis, ekspresi berpangkat, pecahan, perkalian, jumlah dan selisih, pengukuran waktu/saldo/kalibrasi, review simbol, minimum asli, sifat komutatif, pembagian eksponen dan lawan; latihan 29–44, 50–52."
+  },
+  "R1 3.1": {
+    "source_pages": "R1 edisi 1971, hlm. 61–63 (seluruh §1 dan latihan sistem dua objek)",
+    "manuscript": [
+      {
+        "path": "books/basic-math/ch02-01b-laws.md",
+        "heading": "1. Hukum operasi adalah pernyataan tentang suatu sistem"
+      },
+      {
+        "path": "books/basic-math/ch02-01b-laws.md",
+        "heading": "4. Identitas, invers, keunikan dan pembagian"
+      },
+      {
+        "path": "books/basic-math/ch02-01b-laws.md",
+        "heading": "6. Transfer identitas dan operasi pecahan ke bilangan real"
+      },
+      {
+        "path": "books/basic-math/ch02-01b-laws.md",
+        "heading": "7. Laboratorium dua objek: paritas sebagai sistem aljabar"
+      },
+      {
+        "path": "books/basic-math/ch02-01b-laws.md",
+        "heading": "8. Latihan bertingkat"
+      },
+      {
+        "path": "books/basic-math/ch02-01b-laws.md",
+        "heading": "9. Pembahasan latihan"
+      },
+      {
+        "path": "books/basic-math/ch02-01b-laws.md",
+        "heading": "10. Evaluasi penguasaan tanpa kunci"
+      },
+      {
+        "path": "books/basic-math/ch02-01-real.md",
+        "heading": "1. Dari hitungan diskret menuju garis kontinu"
+      },
+      {
+        "path": "books/basic-math/ch01-02-operation-laws.md",
+        "heading": "8. Pembagian, nonnol, dan kesetaraan bersyarat"
+      }
+    ],
+    "audit": "Real/decimal dan garis, sifat operasi (ketertutupan, komutatif/asosiatif, identitas, invers aditif/kalikan secara unik, distribusi, 0 menyerap), transfer identitas (kuadrat jumlah/selisih, selisih kuadrat) dan aturan pecahan/silang/pencoretan dengan domain; sistem dua objek lengkap termasuk well-defined, semua tabel dan triple asosiatif, komutatif, identitas/invers, distribusi dan sifat 0; latihan dan evaluasi orisinal."
+  },
+  "R2 2.4": {
+    "source_pages": "R2 revisi 2009/PDF 2010, hlm. 63–71 (hingga sebelum §2.5; contoh dan soal berupa gambar hlm. 67,69,71 diperiksa visual)",
+    "manuscript": [
+      {
+        "path": "books/basic-math/ch02-01b-laws.md",
+        "heading": "1. Hukum operasi adalah pernyataan tentang suatu sistem"
+      },
+      {
+        "path": "books/basic-math/ch02-01b-laws.md",
+        "heading": "2. Ketertutupan dan contoh yang benar-benar gagal"
+      },
+      {
+        "path": "books/basic-math/ch02-01b-laws.md",
+        "heading": "3. Menata ulang faktor dan suku dengan alasan yang tepat"
+      },
+      {
+        "path": "books/basic-math/ch02-01b-laws.md",
+        "heading": "4. Identitas, invers, keunikan dan pembagian"
+      },
+      {
+        "path": "books/basic-math/ch02-01b-laws.md",
+        "heading": "8. Latihan bertingkat"
+      },
+      {
+        "path": "books/basic-math/ch02-01b-laws.md",
+        "heading": "9. Pembahasan latihan"
+      },
+      {
+        "path": "books/basic-math/ch02-01b-laws.md",
+        "heading": "10. Evaluasi penguasaan tanpa kunci"
+      },
+      {
+        "path": "books/basic-math/ch01-02-operation-laws.md",
+        "heading": "7. Mengembangkan dan memfaktorkan ekspresi"
+      }
+    ],
+    "audit": "Closure/ketunggalan dan noncontoh, semua sifat +/kali, komutatif untuk satu simbol/negatif/desimal/kelompok utuh dan piktogram simbol bilangan, isian asosiatif, penataan faktor numerik dan huruf, tanpa ekspansi; distribusi dari pengulangan dan aksioma umum, kiri/kanan, beberapa kelompok, koefisien desimal dan piktogram; identitas/invers unik dan review prioritas, nilai kebenaran, urutan garis/domain, latihan 1–42, 51–55."
   }
 }
