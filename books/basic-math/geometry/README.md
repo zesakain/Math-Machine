@@ -12,15 +12,15 @@ Nomor R8 di bawah merujuk bab dan seksi sumber, dengan halaman awal cetak; halam
 
 | R8 | Hlm. | Unit Math-Machine | Target pemahaman |
 |---|---:|---|---|
-| 1 §1 | 1 | [5.1](ch05-01-points-lines-distance.md) | Membedakan titik, garis, ruas, sinar dan bidang; hubungan insidensi dan kesejajaran. |
-| 1 §2 | 8 | [5.1](ch05-01-points-lines-distance.md) | Jarak, panjang, posisi antara; pertidaksamaan segitiga dan kapan kesamaan tercapai. |
+| 1 §1 | 1 | [5.1](ch05-01-points-lines-distance.md), [5.1 B](ch05-01b-distance-constructions.md) | Membedakan titik, garis, ruas, sinar dan bidang; hubungan insidensi dan kesejajaran. |
+| 1 §2 | 8 | [5.1](ch05-01-points-lines-distance.md), [5.1 B](ch05-01b-distance-constructions.md) | Jarak, panjang, posisi antara; pertidaksamaan segitiga dan kapan kesamaan tercapai. |
 | 1 §3 | 13 | 5.2a | Sudut sebagai bangun dan ukuran; vertex, derajat, sudut bersebelahan, pembagian dan penjumlahan sudut. |
 | 1 §4 | 29 | 5.2b | Hipotesis, kesimpulan, implikasi, ekuivalensi, contoh penyangkal, dan cara menyusun bukti. |
 | 1 §5 | 36 | 5.2c | Membedakan sudut siku-siku dan relasi tegak lurus; gunakan sifat sudut untuk membuktikan relasi. |
 | 1 §6 | 46 | 5.3a | Jumlah sudut dalam segitiga, sudut luar; peran sifat garis sejajar dalam argumen Euclidean. |
 | 1 §7 | 62 | 5.3b | Model berkas cahaya, garis normal, sudut datang/pantul; pisahkan hukum fisika yang diasumsikan dari deduksi geometri. |
 
-**Status:** 5.1 tersedia; 5.2–5.3 direncanakan. Gerbang: bukti sudut tanpa menebak dari gambar.
+**Status:** 5.1 dan 5.1 B tersedia; §§1.1–1.2 telah diaudit semantik. 5.2–5.3 direncanakan. Gerbang: bukti sudut tanpa menebak dari gambar.
 
 ### 6. Koordinat, pengukuran dan Pythagoras
 

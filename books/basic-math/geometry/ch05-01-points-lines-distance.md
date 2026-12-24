@@ -576,7 +576,7 @@ Untuk kasus pertama, konstruksi aktual memberi intuisi tentang keberadaan vertex
 
 ## 13. Evaluasi penguasaan
 
-Kerjakan tanpa melihat pembahasan. Kunci tidak dicantumkan dalam bagian penilaian ini.
+Kerjakan tanpa melihat pembahasan. Kunci terpisah tersedia pada [Bab 5.1 B §8](ch05-01b-distance-constructions.md#8-kunci-evaluasi-bab-51-buka-sesudah-kerjakan).
 
 1. Buat diagram baru yang membedakan garis PQ, ruas PQ, sinar PQ, dan sinar QP. Beri alasan mengapa dua sinar terakhir berbeda.
 2. Nyatakan aksioma garis melalui dua titik, uraikan keberadaan dan keunikan, lalu jelaskan kasus satu titik.
@@ -595,7 +595,7 @@ Target minimal 8 dari 10 jawaban tepat, termasuk soal 2, 5, 7, dan 10. Jika gaga
 
 Geometri tidak dimulai dengan hafalan luas bangun. Kita terlebih dahulu memerlukan objek, hubungan, ukuran, syarat, dan dasar pembuktian yang jelas. Setelah mengetahui bagaimana titik membentuk garis dan ruas, serta bagaimana jarak bekerja, kita siap membahas sudut.
 
-**Bagian berikutnya: Bab 5.2 — Sudut, ukuran sudut, garis tegak lurus, dan penalaran pembuktian.** Baru setelah itu kita menyusun teorema tentang sudut dalam segitiga dan refleksi, serta membawa koordinat dan Pythagoras ke dalam model yang sama.
+**Lengkapi [Bab 5.1 B](ch05-01b-distance-constructions.md)** terlebih dahulu. **Bagian berikutnya: Bab 5.2 — Sudut, ukuran sudut, garis tegak lurus, dan penalaran pembuktian.** Baru setelah itu kita menyusun teorema tentang sudut dalam segitiga dan refleksi, serta membawa koordinat dan Pythagoras ke dalam model yang sama.
 
 ## Referensi
 
