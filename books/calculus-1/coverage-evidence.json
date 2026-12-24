@@ -329,5 +329,247 @@
     ],
     "audit": "R4 Ch5 pp90–114 aktual reread dan R7 VI§3 pp303–310 OCR aktual. Mutlak/minimum/maksimum dengan identitas, hasil kali dengan faktor terbatas dan yang menuju nol, batas/penyangkal.",
     "assessment": "55 latihan bertingkat,10 evaluasi,65 pembahasan terpisah;2.256 cek sampel radius independen, audit bukti lengkap."
+  },
+  "CI02.10": {
+    "source_pages": "R4 Ch5 problem 14–15 hlm. 109–110; Ch15 problem 27 hlm. 315–323",
+    "manuscript": [
+      {
+        "path": "books/calculus-1/ch02-01b-limits-sides-infinity.md",
+        "heading": "2.1 B.2 Sudut dalam radian dan limit trigonometri"
+      }
+    ],
+    "audit": "R4 Ch5 problem14–15, Ch15 problem27 aktual; limit sin/h via geometri/radian dan apit, skala, rasio dan 1−cos, domain dan contoh/penyangkal.",
+    "assessment": "51 latihan,10 evaluasi,61 pembahasan terpisah; kunci, kuantifier, tanda dan domain diverifikasi."
+  },
+  "CI02.11": {
+    "source_pages": "R4 Ch5 problem 4–5,17,19–20,24 hlm. 108,110–111",
+    "manuscript": [
+      {
+        "path": "books/calculus-1/ch02-01b-limits-sides-infinity.md",
+        "heading": "2.1 B.3 Osilasi dan dua cara untuk gagal"
+      },
+      {
+        "path": "books/calculus-1/ch02-01b-limits-sides-infinity.md",
+        "heading": "2.1 B.4 Fungsi tangga dan digit: limit membutuhkan konvensi"
+      }
+    ],
+    "audit": "R4 Ch5 aktual; osilasi, rational/irrational, Thomae/level finite, floor/digit canonical convention, negasi dan contoh gagal.",
+    "assessment": "51 latihan,10 evaluasi,61 pembahasan terpisah; kunci, kuantifier, tanda dan domain diverifikasi."
+  },
+  "CI02.12": {
+    "source_pages": "R4 Ch5 hlm. 105–107, problem 27–31 hlm. 112",
+    "manuscript": [
+      {
+        "path": "books/calculus-1/ch02-01b-limits-sides-infinity.md",
+        "heading": "2.1 B.5 Limit satu sisi dan aturan transformasi"
+      }
+    ],
+    "audit": "R4 Ch5 pp105–107/problem27–31 actual; dua sisi iff limit sisi ada dan sama, penggantian abs/pangkat, pemisahan urutan sisi dan converse failure.",
+    "assessment": "51 latihan,10 evaluasi,61 pembahasan terpisah; kunci, kuantifier, tanda dan domain diverifikasi."
+  },
+  "CI02.13": {
+    "source_pages": "R4 Ch5 hlm. 106–107, problem 32–36 hlm. 112–113",
+    "manuscript": [
+      {
+        "path": "books/calculus-1/ch02-01b-limits-sides-infinity.md",
+        "heading": "2.1 B.6 Masukan menuju tak hingga"
+      }
+    ],
+    "audit": "R4 Ch5 actual; ±∞ definition, reciprocal substitution and conditions, rational degree signs, radicals and domain.",
+    "assessment": "51 latihan,10 evaluasi,61 pembahasan terpisah; kunci, kuantifier, tanda dan domain diverifikasi."
+  },
+  "CI02.14": {
+    "source_pages": "R4 Ch5 problem 37–41 hlm. 113–114",
+    "manuscript": [
+      {
+        "path": "books/calculus-1/ch02-01b-limits-sides-infinity.md",
+        "heading": "2.1 B.7 Keluaran membesar tanpa batas"
+      }
+    ],
+    "audit": "R4 Ch5 actual pp112–114; extended limits (+/−∞), threshold proof and one-sided signs, reciprocal and boundedness, no division by zero.",
+    "assessment": "51 latihan,10 evaluasi,61 pembahasan terpisah; kunci, kuantifier, tanda dan domain diverifikasi."
+  },
+  "CI02.15": {
+    "source_pages": "R4 Ch5 problem 22–23 hlm. 111",
+    "manuscript": [
+      {
+        "path": "books/calculus-1/ch02-01b-limits-sides-infinity.md",
+        "heading": "2.1 B.8 Kapan dua fungsi yang gagal berlimit dapat saling membatalkan?"
+      }
+    ],
+    "audit": "R4 Ch5 problem22–23 pp111 actual; iff sum cancellation; product requires finite nonzero limit or magnitude→∞; necessity via reciprocal bounded-away and small-value sequence distinction, full proof with local domain.",
+    "assessment": "51 latihan,10 evaluasi,61 pembahasan terpisah; kunci, kuantifier, tanda dan domain diverifikasi."
+  },
+  "CI02.16": {
+    "source_pages": "R4 Ch5 hlm. 90–114; R7 VI §3 hlm. 303–310",
+    "manuscript": [
+      {
+        "path": "books/calculus-1/ch02-01c-mastery.md",
+        "heading": "2. Soal utama (24 soal)"
+      },
+      {
+        "path": "books/calculus-1/ch02-01c-mastery.md",
+        "heading": "3. Tantangan opsional"
+      },
+      {
+        "path": "books/calculus-1/ch02-01c-mastery.md",
+        "heading": "4. Pembahasan Bagian A"
+      },
+      {
+        "path": "books/calculus-1/ch02-01c-mastery.md",
+        "heading": "8. Pembahasan tantangan"
+      },
+      {
+        "path": "books/calculus-1/ch02-01c-mastery.md",
+        "heading": "9. Gerbang penguasaan dan batas sumber"
+      }
+    ],
+    "audit": "R4 Ch5 pp90–114 and R7 VI§3 audit actual; integrated epsilon-delta, laws, apit, one-sided/infinite, pathological, trig, cancellation proof and domain with 77/96 and 17/24 thresholds.",
+    "assessment": "24 soal utama+4 tantangan,28 pembahasan,261 cek independen identitas numerik dan audit bukti."
+  },
+  "CI03.01": {
+    "source_pages": "R4 Ch6 hlm. 115–118,120–121; R7 VI §§4–6 hlm. 310–321",
+    "manuscript": [
+      {
+        "path": "books/calculus-1/ch03-01a-continuity-laws.md",
+        "heading": "1. Definisi lokal dan bukti kontinuitas yang dapat diperiksa"
+      },
+      {
+        "path": "books/calculus-1/ch03-01a-continuity-laws.md",
+        "heading": "6. Kontinuitas pada interval dan batas penerapannya"
+      }
+    ],
+    "audit": "R4 Ch6 pp115–121 actual, R7 VI§4 pp310–312 OCR actual; point/relative domain/isolated endpoints, explicit epsilon proof, definitions value vs limit.",
+    "assessment": "40 latihan,10 evaluasi,50 pembahasan terpisah;849 ekspresi math, cek sample delta independen dan bukti."
+  },
+  "CI03.02": {
+    "source_pages": "R4 Ch6 hlm. 116–119",
+    "manuscript": [
+      {
+        "path": "books/calculus-1/ch03-01a-continuity-laws.md",
+        "heading": "2. Hukum aljabar dan komposisi kontinu"
+      }
+    ],
+    "audit": "R4 Ch6 actual; proof sum/product/reciprocal/domain and composition at correct target, local bounds/epsilon, edge cases.",
+    "assessment": "40 latihan,10 evaluasi,50 pembahasan terpisah;849 ekspresi math, cek sample delta independen dan bukti."
+  },
+  "CI03.03": {
+    "source_pages": "R4 Ch6 hlm. 119–121; Ch8 hlm. 138–139",
+    "manuscript": [
+      {
+        "path": "books/calculus-1/ch03-01a-continuity-laws.md",
+        "heading": "3. Tanda, nilai mutlak, dan dekomposisi"
+      }
+    ],
+    "audit": "R4 Ch6,Ch8 prerequisites; sign persistence, local boundedness, abs min/max, parity/nonnegative decomposition, source problem families.",
+    "assessment": "40 latihan,10 evaluasi,50 pembahasan terpisah;849 ekspresi math, cek sample delta independen dan bukti."
+  },
+  "CI03.04": {
+    "source_pages": "R4 Ch6 problem 1–16 hlm. 119–121",
+    "manuscript": [
+      {
+        "path": "books/calculus-1/ch03-01a-continuity-laws.md",
+        "heading": "4. Memperluas domain dan menyambungkan bagian fungsi"
+      },
+      {
+        "path": "books/calculus-1/ch03-01a-continuity-laws.md",
+        "heading": "5. Diskontinuitas yang tidak terlihat dari grafik biasa"
+      }
+    ],
+    "audit": "R4 Ch6 actual; extension at removable holes, glue intervals and endpoint conditions, continuity/discontinuity sets with Thomae and counterexamples.",
+    "assessment": "40 latihan,10 evaluasi,50 pembahasan terpisah;849 ekspresi math, cek sample delta independen dan bukti."
+  },
+  "CI03.05": {
+    "source_pages": "R4 Ch6 problem 7,9,12,15–16 hlm. 120–121",
+    "manuscript": [
+      {
+        "path": "books/calculus-1/ch03-01a-continuity-laws.md",
+        "heading": "4. Memperluas domain dan menyambungkan bagian fungsi"
+      },
+      {
+        "path": "books/calculus-1/ch03-01a-continuity-laws.md",
+        "heading": "5. Diskontinuitas yang tidak terlihat dari grafik biasa"
+      }
+    ],
+    "audit": "R4 Ch6 problems 7,9,12,15–16 actual; additive continuity equation, near-point oscillation two-input, squeeze/limit replacement, examples and counterexamples including regularizing discontinuous function.",
+    "assessment": "40 latihan,10 evaluasi,50 pembahasan terpisah;849 ekspresi math, cek sample delta independen dan bukti."
+  },
+  "CI03.06": {
+    "source_pages": "R4 Ch7 hlm. 122–127; Ch8 hlm. 136–138; R7 VI §§4–6 hlm. 310–321",
+    "manuscript": [
+      {
+        "path": "books/calculus-1/ch03-01b-global-theorems.md",
+        "heading": "1. Teorema nilai antara: dari kelengkapan menuju akar"
+      }
+    ],
+    "audit": "R4 Ch7 and Ch8 actual, R7 VI §§4–6 actual; proof IVT via LUB and bisection, controlled bands/first-last root, hypotheses and counterexamples.",
+    "assessment": "50 latihan,10 evaluasi,60 pembahasan;1.001+ formula audit dan cek numerik biseksi, proof actual."
+  },
+  "CI03.07": {
+    "source_pages": "R4 Ch7 hlm. 122–126; Ch8 hlm. 138–139",
+    "manuscript": [
+      {
+        "path": "books/calculus-1/ch03-01b-global-theorems.md",
+        "heading": "2. Teorema keterbatasan pada interval tertutup"
+      }
+    ],
+    "audit": "R4 Ch7/8 actual; boundedness on closed interval via supremum of endpoints, local boundedness and endpoint completion, open domain failures.",
+    "assessment": "50 latihan,10 evaluasi,60 pembahasan;1.001+ formula audit dan cek numerik biseksi, proof actual."
+  },
+  "CI03.08": {
+    "source_pages": "R4 Ch7 hlm. 122–126; Ch8 hlm. 139–140",
+    "manuscript": [
+      {
+        "path": "books/calculus-1/ch03-01b-global-theorems.md",
+        "heading": "3. Teorema nilai ekstrem: supremum harus dicapai"
+      }
+    ],
+    "audit": "R4 Ch7/8 actual; supremum+reciprocal contradiction to attain max, min via negative, norm/dist and hypotheses.",
+    "assessment": "50 latihan,10 evaluasi,60 pembahasan;1.001+ formula audit dan cek numerik biseksi, proof actual."
+  },
+  "CI03.09": {
+    "source_pages": "R4 Ch7 hlm. 127–130",
+    "manuscript": [
+      {
+        "path": "books/calculus-1/ch03-01b-global-theorems.md",
+        "heading": "4. Keberadaan solusi aljabar dan ekstrem global"
+      }
+    ],
+    "audit": "R4 Ch7 actual; positive nth root and odd polynomial, even polynomial min and reversed conditions, source exercise families and noncompact extrema, no blanket uniqueness.",
+    "assessment": "50 latihan,10 evaluasi,60 pembahasan;1.001+ formula audit dan cek numerik biseksi, proof actual."
+  },
+  "CI03.10": {
+    "source_pages": "R4 Ch7 problem 5–13 hlm. 130–132",
+    "manuscript": [
+      {
+        "path": "books/calculus-1/ch03-01b-global-theorems.md",
+        "heading": "5. Metode bagi dua dan jaminan galat"
+      },
+      {
+        "path": "books/calculus-1/ch03-01b-global-theorems.md",
+        "heading": "6. Titik tetap, tanda, dan akibat struktural IVT"
+      }
+    ],
+    "audit": "R4 Ch7 problem families and R7 VI actual; bisection error/termination and sign trap, fixed point/crossing existence, uniqueness caveat and counterexamples.",
+    "assessment": "50 latihan,10 evaluasi,60 pembahasan;1.001+ formula audit dan cek numerik biseksi, proof actual."
+  },
+  "CI03.11": {
+    "source_pages": "R4 Ch7 problem 14–21 hlm. 131–132",
+    "manuscript": [
+      {
+        "path": "books/calculus-1/ch03-01b-global-theorems.md",
+        "heading": "3. Teorema nilai ekstrem: supremum harus dicapai"
+      },
+      {
+        "path": "books/calculus-1/ch03-01b-global-theorems.md",
+        "heading": "6. Titik tetap, tanda, dan akibat struktural IVT"
+      },
+      {
+        "path": "books/calculus-1/ch03-01b-global-theorems.md",
+        "heading": "7. Aplikasi kualitatif: pembagian luas dan mekanika"
+      }
+    ],
+    "audit": "R4 Ch7 problems14–21 actual, R7 VI §§4–6 actual; norm maximum, rational-valued constant, square branches, exact odd preimage count and even impossibility under conditions, reciprocal shift, periodic extension and nonattainment, qualitative applications.",
+    "assessment": "50 latihan,10 evaluasi,60 pembahasan;1.001+ formula audit dan cek numerik biseksi, proof actual."
   }
 }

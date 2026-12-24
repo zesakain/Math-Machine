@@ -1,18 +1,18 @@
 # Audit cakupan Calculus I
 
-**Kurikulum versi CI-v1: 147 unit pedagogis dalam 11 bab, termasuk 11 evaluasi integratif. 17/147 unit memiliki naskah dan bukti yang tercatat.**
+**Kurikulum versi CI-v1: 147 unit pedagogis dalam 11 bab, termasuk 11 evaluasi integratif. 35/147 unit memiliki naskah dan bukti yang tercatat.**
 
 Penyebut CI-v1 dibekukan dari pemetaan aktual materi Calculus I di R4 Spivak (Bab 5–15,18 dan lampiran terkait), R3 Thompson–Gardner (Pendahuluan 3, Bab I–XI, XIII–XV, XVII–XIX) serta R7 Courant–Robbins (Bab VI aktual; Bab VIII intro/§1/§5/Supplement aktual, §6 pembukaan aktual). Peta ini menghitung kelompok konsep, metode, pembuktian dan keluarga latihan yang diperlukan untuk domain ini, bukan nomor seksi semua buku, jumlah halaman atau bukti penguasaan pembaca. Basic Math dan Precalculus tidak dihitung ulang. Setiap unit terbit membutuhkan halaman sumber aktual, judul tepat dalam naskah, ringkasan bukti konsep/metode/pembuktian dan penilaian. Map sumber tidak mengklaim naskah selesai.
 
-R4 Bab 16 (irasionalitas pi melalui kalkulus), 17 (gerak planet), teori penuh kurva parametrik/polar, Bab 19 integrasi lanjut, Bab 20–26 deret dan aproksimasi, serta Bab 27–29 konstruksi real lanjutan, dialokasikan ke Calculus II atau pengayaan sesuai prasyarat. R3 Bab XII dan XXII kelengkungan, XVI turunan parsial, XX–XXI teknik integral dan persamaan diferensial lanjut, XXIII panjang busur dan aplikasi lanjutan tetap terbuka untuk Calculus II. R7 Bab VIII intro dan §1 hlm.398–413, §5 hlm.436–442, §6 pembukaan hlm.443, Supplement hlm.464–468 telah diaudit OCR aktual; partisi geometri untuk pangkat rasional, primitive/FTC, dasar π/4 melalui integral arctan dan kerja menjadi bagian unit relevan. Deret Leibniz dengan bound, arc length, orde Taylor, persamaan diferensial dan contoh lanjut kembali dikaji pada Calc II; halaman VIII lain memerlukan audit aktual sebelum dipakai. Titik batas ini tidak menghapus cakupan buku sumber; ia menempatkannya dalam urutan yang dapat dipelajari.
+R4 Bab 16 (irasionalitas pi melalui kalkulus), 17 (gerak planet), teori penuh kurva parametrik/polar, Bab 19 integrasi lanjut, Bab 20–26 deret dan aproksimasi, serta Bab 27–29 konstruksi real lanjutan, dialokasikan ke Calculus II atau pengayaan sesuai prasyarat. R3 Bab XII dan XXII kelengkungan, XVI turunan parsial, XX–XXI teknik integral dan persamaan diferensial lanjut, XXIII panjang busur dan aplikasi lanjutan tetap terbuka untuk Calculus II. R7 Bab VIII intro dan §1 hlm.398–413, §5 hlm.436–442, §2–4 hlm.414–436, §6 pembukaan hlm.443, Supplement hlm.462–468 telah diaudit OCR aktual; partisi geometri untuk pangkat rasional, primitive/FTC, dasar π/4 melalui integral arctan dan kerja menjadi bagian unit relevan. Deret Leibniz dengan bound, arc length, orde Taylor, persamaan diferensial dan contoh lanjut kembali dikaji pada Calc II; halaman VIII lain memerlukan audit aktual sebelum dipakai. Titik batas ini tidak menghapus cakupan buku sumber; ia menempatkannya dalam urutan yang dapat dipelajari.
 
 ## Ringkasan
 
 | Bab | Unit | Terbit | Tersisa |
 |---|---:|---:|---:|
 | CI01 — Perubahan sesaat: dari laju rata-rata ke tangen | 8 | 8 | 0 |
-| CI02 — Limit fungsi dan aljabar pendekatan | 16 | 9 | 7 |
-| CI03 — Kontinuitas dan kelengkapan dalam analisis | 15 | 0 | 15 |
+| CI02 — Limit fungsi dan aljabar pendekatan | 16 | 16 | 0 |
+| CI03 — Kontinuitas dan kelengkapan dalam analisis | 15 | 11 | 4 |
 | CI04 — Turunan dari definisi | 12 | 0 | 12 |
 | CI05 — Aturan diferensiasi dan rantai | 13 | 0 | 13 |
 | CI06 — Turunan trig, invers, log dan eksponensial | 16 | 0 | 16 |
@@ -21,7 +21,7 @@ R4 Bab 16 (irasionalitas pi melalui kalkulus), 17 (gerak planet), teori penuh ku
 | CI09 — Integral tentu: partisi, jumlah Darboux dan Riemann | 16 | 0 | 16 |
 | CI10 — Teorema fundamental kalkulus dan antiturunan dasar | 13 | 0 | 13 |
 | CI11 — Akumulasi, kinematika dan gerbang akhir Calculus I | 11 | 0 | 11 |
-| **Total** | **147** | **17** | **130** |
+| **Total** | **147** | **35** | **112** |
 
 Kolom tingkat: **fondasi** membangun alasan penggunaan kalkulus tanpa mengulangi bab prasyarat, **pendalaman** menambah definisi formal, pembuktian, metode serta aplikasi, **asesmen** menyatukan seluruh keterampilan bab dengan latihan baru.
 
@@ -53,29 +53,29 @@ Kolom tingkat: **fondasi** membangun alasan penggunaan kalkulus tanpa mengulangi
 | CI02.07 | Bukti hukum produk, resiprokal dan hasil bagi: penyebut menuju nilai taknol | pendalaman | R4 Ch5 hlm. 98–104, problem 6,8 hlm. 108–109 | Terbit: [CI2.1 A](ch02-01a-limit-definition-laws.md) |
 | CI02.08 | Ketaksamaan limit, teorema apit dan ketaksamaan ketat yang dapat menjadi kesamaan | pendalaman | R4 Ch5 problem 12–13 hlm. 109; R7 VI §3 hlm. 303–310 | Terbit: [CI2.1 A](ch02-01a-limit-definition-laws.md) |
 | CI02.09 | Limit mutlak, minimum/maksimum, dan faktor terbatas kali faktor menuju nol | pendalaman | R4 Ch5 problem 16,18,21 hlm. 110 | Terbit: [CI2.1 A](ch02-01a-limit-definition-laws.md) |
-| CI02.10 | Limit trig berskala sin/h dan 1−cos, keluarga hasil bagi dan bukti geometric squeeze | pendalaman | R4 Ch5 problem 14–15 hlm. 109–110; Ch15 problem 27 hlm. 315–323 | Terbuka |
-| CI02.11 | Limit yang gagal: bagian rasional/irasional, digit/lantai, himpunan tingkat hingga dan osilasi | pendalaman | R4 Ch5 problem 4–5,17,19–20,24 hlm. 108,110–111 | Terbuka |
-| CI02.12 | Limit sisi kiri/kanan, ekuivalensi dua sisi dan transformasi abs/pangkat | pendalaman | R4 Ch5 hlm. 105–107, problem 27–31 hlm. 112 | Terbuka |
-| CI02.13 | Limit pada ±tak hingga, rasional, operasi penggantian 1/x dan arah pendekatan | pendalaman | R4 Ch5 hlm. 106–107, problem 32–36 hlm. 112–113 | Terbuka |
-| CI02.14 | Limit tak terbatas ±∞, definisi ambang, tanda dan resiprokal/asimtot | pendalaman | R4 Ch5 problem 37–41 hlm. 113–114 | Terbuka |
-| CI02.15 | Karakterisasi pembatalan divergensi oleh jumlah/produk dengan penyangkal terstruktur | pendalaman | R4 Ch5 problem 22–23 hlm. 111 | Terbuka |
-| CI02.16 | Evaluasi limit formal, hukum, estimasi, satu sisi dan ketakhinggaan | asesmen | R4 Ch5 hlm. 90–114; R7 VI §3 hlm. 303–310 | Terbuka |
+| CI02.10 | Limit trig berskala sin/h dan 1−cos, keluarga hasil bagi dan bukti geometric squeeze | pendalaman | R4 Ch5 problem 14–15 hlm. 109–110; Ch15 problem 27 hlm. 315–323 | Terbit: [CI02 B](ch02-01b-limits-sides-infinity.md) |
+| CI02.11 | Limit yang gagal: bagian rasional/irasional, digit/lantai, himpunan tingkat hingga dan osilasi | pendalaman | R4 Ch5 problem 4–5,17,19–20,24 hlm. 108,110–111 | Terbit: [CI02 B](ch02-01b-limits-sides-infinity.md) |
+| CI02.12 | Limit sisi kiri/kanan, ekuivalensi dua sisi dan transformasi abs/pangkat | pendalaman | R4 Ch5 hlm. 105–107, problem 27–31 hlm. 112 | Terbit: [CI02 B](ch02-01b-limits-sides-infinity.md) |
+| CI02.13 | Limit pada ±tak hingga, rasional, operasi penggantian 1/x dan arah pendekatan | pendalaman | R4 Ch5 hlm. 106–107, problem 32–36 hlm. 112–113 | Terbit: [CI02 B](ch02-01b-limits-sides-infinity.md) |
+| CI02.14 | Limit tak terbatas ±∞, definisi ambang, tanda dan resiprokal/asimtot | pendalaman | R4 Ch5 problem 37–41 hlm. 113–114 | Terbit: [CI02 B](ch02-01b-limits-sides-infinity.md) |
+| CI02.15 | Karakterisasi pembatalan divergensi oleh jumlah/produk dengan penyangkal terstruktur | pendalaman | R4 Ch5 problem 22–23 hlm. 111 | Terbit: [CI02 B](ch02-01b-limits-sides-infinity.md) |
+| CI02.16 | Evaluasi limit formal, hukum, estimasi, satu sisi dan ketakhinggaan | asesmen | R4 Ch5 hlm. 90–114; R7 VI §3 hlm. 303–310 | Terbit: [CI02 C](ch02-01c-mastery.md) |
 
 ### CI03 — Kontinuitas dan kelengkapan dalam analisis
 
 | ID | Sasaran | Tingkat | Sumber cetak | Status |
 |---|---|---|---|---|
-| CI03.01 | Kontinuitas pada titik, domain relatif, titik terisolasi dan perluasan lubang | pendalaman | R4 Ch6 hlm. 115–118,120–121; R7 VI §§4–6 hlm. 310–321 | Terbuka |
-| CI03.02 | Bukti hukum kontinuitas jumlah/produk/resiprokal dan komposisi pada titik yang tepat | pendalaman | R4 Ch6 hlm. 116–119 | Terbuka |
-| CI03.03 | Sifat tanda, batas lokal, continuity of absolute/min/max dan dekomposisi genap/ganjil | pendalaman | R4 Ch6 hlm. 119–121; Ch8 hlm. 138–139 | Terbuka |
-| CI03.04 | Penyambungan fungsi, perluasan interval, fungsi dengan himpunan diskontinuitas tertentu | pendalaman | R4 Ch6 problem 1–16 hlm. 119–121 | Terbuka |
-| CI03.05 | Kontinuitas persamaan fungsi, limit regulerisasi dan penyangkal kontinuitas | pendalaman | R4 Ch6 problem 7,9,12,15–16 hlm. 120–121 | Terbuka |
-| CI03.06 | Bukti teorema nilai antara dari supremum dan versi interval/akar | pendalaman | R4 Ch7 hlm. 122–127; Ch8 hlm. 136–138; R7 VI §§4–6 hlm. 310–321 | Terbuka |
-| CI03.07 | Bukti keterbatasan kontinu interval tertutup melalui himpunan ujung | pendalaman | R4 Ch7 hlm. 122–126; Ch8 hlm. 138–139 | Terbuka |
-| CI03.08 | Bukti pencapaian maksimum/minimum melalui supremum; hipotesis dan penyangkal | pendalaman | R4 Ch7 hlm. 122–126; Ch8 hlm. 139–140 | Terbuka |
-| CI03.09 | Aplikasi IVT/EVT: akar pangkat positif, polinomial ganjil/ekstrem genap, keberadaan persamaan | pendalaman | R4 Ch7 hlm. 127–130 | Terbuka |
-| CI03.10 | Akar, titik tetap, perpotongan kurva, nilai rasional, kesinambungan tanda | pendalaman | R4 Ch7 problem 5–13 hlm. 130–132 | Terbuka |
-| CI03.11 | Norma maksimum, ekstensi periodik, perhitungan jumlah prapeta dan kasus open interval | pendalaman | R4 Ch7 problem 14–21 hlm. 131–132 | Terbuka |
+| CI03.01 | Kontinuitas pada titik, domain relatif, titik terisolasi dan perluasan lubang | pendalaman | R4 Ch6 hlm. 115–118,120–121; R7 VI §§4–6 hlm. 310–321 | Terbit: [CI03 A](ch03-01a-continuity-laws.md) |
+| CI03.02 | Bukti hukum kontinuitas jumlah/produk/resiprokal dan komposisi pada titik yang tepat | pendalaman | R4 Ch6 hlm. 116–119 | Terbit: [CI03 A](ch03-01a-continuity-laws.md) |
+| CI03.03 | Sifat tanda, batas lokal, continuity of absolute/min/max dan dekomposisi genap/ganjil | pendalaman | R4 Ch6 hlm. 119–121; Ch8 hlm. 138–139 | Terbit: [CI03 A](ch03-01a-continuity-laws.md) |
+| CI03.04 | Penyambungan fungsi, perluasan interval, fungsi dengan himpunan diskontinuitas tertentu | pendalaman | R4 Ch6 problem 1–16 hlm. 119–121 | Terbit: [CI03 A](ch03-01a-continuity-laws.md) |
+| CI03.05 | Kontinuitas persamaan fungsi, limit regulerisasi dan penyangkal kontinuitas | pendalaman | R4 Ch6 problem 7,9,12,15–16 hlm. 120–121 | Terbit: [CI03 A](ch03-01a-continuity-laws.md) |
+| CI03.06 | Bukti teorema nilai antara dari supremum dan versi interval/akar | pendalaman | R4 Ch7 hlm. 122–127; Ch8 hlm. 136–138; R7 VI §§4–6 hlm. 310–321 | Terbit: [CI03 B](ch03-01b-global-theorems.md) |
+| CI03.07 | Bukti keterbatasan kontinu interval tertutup melalui himpunan ujung | pendalaman | R4 Ch7 hlm. 122–126; Ch8 hlm. 138–139 | Terbit: [CI03 B](ch03-01b-global-theorems.md) |
+| CI03.08 | Bukti pencapaian maksimum/minimum melalui supremum; hipotesis dan penyangkal | pendalaman | R4 Ch7 hlm. 122–126; Ch8 hlm. 139–140 | Terbit: [CI03 B](ch03-01b-global-theorems.md) |
+| CI03.09 | Aplikasi IVT/EVT: akar pangkat positif, polinomial ganjil/ekstrem genap, keberadaan persamaan | pendalaman | R4 Ch7 hlm. 127–130 | Terbit: [CI03 B](ch03-01b-global-theorems.md) |
+| CI03.10 | Akar, titik tetap, perpotongan kurva, nilai rasional, kesinambungan tanda | pendalaman | R4 Ch7 problem 5–13 hlm. 130–132 | Terbit: [CI03 B](ch03-01b-global-theorems.md) |
+| CI03.11 | Norma maksimum, ekstensi periodik, perhitungan jumlah prapeta dan kasus open interval | pendalaman | R4 Ch7 problem 14–21 hlm. 131–132 | Terbit: [CI03 B](ch03-01b-global-theorems.md) |
 | CI03.12 | Kontinuitas seragam vs titik, contoh eksplisit dan kegagalan | pendalaman | R4 Ch8 Appendix hlm. 144–146 | Terbuka |
 | CI03.13 | Bukti teorema kontinuitas seragam pada interval tertutup, aturan dan batas kompak | pendalaman | R4 Ch8 Appendix hlm. 144–146; R7 VI §§4–6 hlm. 310–321 | Terbuka |
 | CI03.14 | Kelengkapan sebagai dasar teorema analisis, Rising Sun Lemma dan aplikasi interval | pendalaman | R4 Ch8 hlm. 133–143, problem 20 hlm. 143; R7 VI §§4–6 hlm. 310–321 | Terbuka |
@@ -85,31 +85,31 @@ Kolom tingkat: **fondasi** membangun alasan penggunaan kalkulus tanpa mengulangi
 
 | ID | Sasaran | Tingkat | Sumber cetak | Status |
 |---|---|---|---|---|
-| CI04.01 | Definisi turunan sebagai limit hasil bagi beda, titik vs fungsi dan satu sisi | pendalaman | R4 Ch9 hlm. 149–155; R3 Bab III–IV hlm. 45–58 | Terbuka |
-| CI04.02 | Derivasi konstanta, fungsi afin, kuadrat/kubik dari definisi | pendalaman | R4 Ch9 hlm. 149–155; R3 Bab III–IV hlm. 45–58 | Terbuka |
-| CI04.03 | Turunan pangkat bulat positif melalui binomial, sisa dan domain | pendalaman | R4 Ch9 hlm. 149–155; R3 Bab IV hlm. 51–58 | Terbuka |
-| CI04.04 | Turunan akar dan resiprokal dengan rasionalisasi/hasil bagi dari definisi | pendalaman | R4 Ch9 hlm. 151–157; R3 Bab IV hlm. 51–58 | Terbuka |
-| CI04.05 | Makna geometris: garis tangen lokal, normal, jarak relatif dan residu linier | pendalaman | R4 Ch9 hlm. 149–155; R3 Bab X hlm. 103–115 | Terbuka |
-| CI04.06 | Diferensiabilitas menyiratkan kontinuitas: bukti dan penyangkal converse | pendalaman | R4 Ch9 hlm. 156–162 | Terbuka |
-| CI04.07 | Kegagalan turunan di sudut, cusp, tangen vertikal, osilasi dan domain ujung | pendalaman | R4 Ch9 hlm. 156–167; R3 Bab X hlm. 103–115 | Terbuka |
-| CI04.08 | Turunan simetris/asimetris: syarat, perbedaan, kontra-contoh dan squeeze | pendalaman | R4 Ch9 problems hlm. 157–167 | Terbuka |
+| CI04.01 | Definisi turunan sebagai limit hasil bagi beda, titik vs fungsi dan satu sisi | pendalaman | R4 Ch9 hlm. 149–155; R3 Bab III–IV hlm. 45–58; R7 VIII §2 hlm. 414–427; §4 hlm. 433–436 | Terbuka |
+| CI04.02 | Derivasi konstanta, fungsi afin, kuadrat/kubik dari definisi | pendalaman | R4 Ch9 hlm. 149–155; R3 Bab III–IV hlm. 45–58; R7 VIII §2 hlm. 414–427 | Terbuka |
+| CI04.03 | Turunan pangkat bulat positif melalui binomial, sisa dan domain | pendalaman | R4 Ch9 hlm. 149–155; R3 Bab IV hlm. 51–58; R7 VIII §2 hlm. 414–427 | Terbuka |
+| CI04.04 | Turunan akar dan resiprokal dengan rasionalisasi/hasil bagi dari definisi | pendalaman | R4 Ch9 hlm. 151–157; R3 Bab IV hlm. 51–58; R7 VIII §2 hlm. 414–427 | Terbuka |
+| CI04.05 | Makna geometris: garis tangen lokal, normal, jarak relatif dan residu linier | pendalaman | R4 Ch9 hlm. 149–155; R3 Bab X hlm. 103–115; R7 VIII §2 hlm. 414–427; §4 hlm. 433–436 | Terbuka |
+| CI04.06 | Diferensiabilitas menyiratkan kontinuitas: bukti dan penyangkal converse | pendalaman | R4 Ch9 hlm. 156–162; R7 VIII §2 hlm. 414–427 | Terbuka |
+| CI04.07 | Kegagalan turunan di sudut, cusp, tangen vertikal, osilasi dan domain ujung | pendalaman | R4 Ch9 hlm. 156–167; R3 Bab X hlm. 103–115; R7 VIII §2 hlm. 414–427 | Terbuka |
+| CI04.08 | Turunan simetris/asimetris: syarat, perbedaan, kontra-contoh dan squeeze | pendalaman | R4 Ch9 problems hlm. 157–167; R7 VIII §2 hlm. 414–427 | Terbuka |
 | CI04.09 | Turunan fungsi bagian rasional/irasional dan kelakuan lokal yang halus/tidak | pendalaman | R4 Ch9 problems hlm. 157–167 | Terbuka |
-| CI04.10 | Turunan sebagai fungsi, paritas/geseran/skala/periodisitas dan domain | pendalaman | R4 Ch9 problems hlm. 157–167 | Terbuka |
-| CI04.11 | Turunan tingkat tinggi, notasi, regularitas terpotong dan interpretasi posisi/kecepatan | pendalaman | R4 Ch9 hlm. 156–167; R3 Bab VII–VIII hlm. 79–93 | Terbuka |
+| CI04.10 | Turunan sebagai fungsi, paritas/geseran/skala/periodisitas dan domain | pendalaman | R4 Ch9 problems hlm. 157–167; R7 VIII §2 hlm. 414–427 | Terbuka |
+| CI04.11 | Turunan tingkat tinggi, notasi, regularitas terpotong dan interpretasi posisi/kecepatan | pendalaman | R4 Ch9 hlm. 156–167; R3 Bab VII–VIII hlm. 79–93; R7 VIII §2 hlm. 414–427 | Terbuka |
 | CI04.12 | Evaluasi turunan dari definisi, normal, regularitas dan makna fisik | asesmen | R4 Ch9 hlm. 149–167; R3 Bab III–IV hlm. 45–58 | Terbuka |
 
 ### CI05 — Aturan diferensiasi dan rantai
 
 | ID | Sasaran | Tingkat | Sumber cetak | Status |
 |---|---|---|---|---|
-| CI05.01 | Bukti turunan jumlah, selisih, kelipatan konstan dan domain | pendalaman | R4 Ch10 hlm. 168–173; R3 Bab V–VI hlm. 59–78 | Terbuka |
-| CI05.02 | Bukti hasil kali, n faktor dan peran kontinuitas | pendalaman | R4 Ch10 hlm. 168–173; R3 Bab VI hlm. 66–78 | Terbuka |
-| CI05.03 | Bukti resiprokal/hasil bagi dengan syarat penyebut dan domain asli | pendalaman | R4 Ch10 hlm. 168–173; R3 Bab VI hlm. 66–78 | Terbuka |
-| CI05.04 | Pangkat bulat negatif/nol, polinomial dan fungsi rasional dengan metode berbeda | pendalaman | R4 Ch10 hlm. 168–173,181–187; R3 Bab V–VI hlm. 59–78 | Terbuka |
-| CI05.05 | Bukti aturan rantai: komposisi berjenis dan increment inner nol | pendalaman | R4 Ch10 hlm. 174–181; R3 Bab IX hlm. 94–102 | Terbuka |
-| CI05.06 | Komposisi bersarang, penggantian parameter, evaluasi rantai dan domain | pendalaman | R4 Ch10 hlm. 174–187; R3 Bab IX hlm. 94–102 | Terbuka |
-| CI05.07 | Pembedaan notasi f′(g(x)), turunan komposisi dan diferensial historis | pendalaman | R4 Ch10 hlm. 174–187; R3 Bab IX hlm. 94–102 | Terbuka |
-| CI05.08 | Turunan kedua/tingkat tinggi dan rumus Leibniz umum dengan induksi | pendalaman | R4 Ch10 problem hlm. 181–187; R3 Bab VII hlm. 79–82 | Terbuka |
+| CI05.01 | Bukti turunan jumlah, selisih, kelipatan konstan dan domain | pendalaman | R4 Ch10 hlm. 168–173; R3 Bab V–VI hlm. 59–78; R7 VIII §3 hlm. 427–433 | Terbuka |
+| CI05.02 | Bukti hasil kali, n faktor dan peran kontinuitas | pendalaman | R4 Ch10 hlm. 168–173; R3 Bab VI hlm. 66–78; R7 VIII §3 hlm. 427–433 | Terbuka |
+| CI05.03 | Bukti resiprokal/hasil bagi dengan syarat penyebut dan domain asli | pendalaman | R4 Ch10 hlm. 168–173; R3 Bab VI hlm. 66–78; R7 VIII §3 hlm. 427–433 | Terbuka |
+| CI05.04 | Pangkat bulat negatif/nol, polinomial dan fungsi rasional dengan metode berbeda | pendalaman | R4 Ch10 hlm. 168–173,181–187; R3 Bab V–VI hlm. 59–78; R7 VIII §3 hlm. 427–433 | Terbuka |
+| CI05.05 | Bukti aturan rantai: komposisi berjenis dan increment inner nol | pendalaman | R4 Ch10 hlm. 174–181; R3 Bab IX hlm. 94–102; R7 VIII §3 hlm. 427–433 | Terbuka |
+| CI05.06 | Komposisi bersarang, penggantian parameter, evaluasi rantai dan domain | pendalaman | R4 Ch10 hlm. 174–187; R3 Bab IX hlm. 94–102; R7 VIII §3 hlm. 427–433 | Terbuka |
+| CI05.07 | Pembedaan notasi f′(g(x)), turunan komposisi dan diferensial historis | pendalaman | R4 Ch10 hlm. 174–187; R3 Bab IX hlm. 94–102; R7 VIII §3 hlm. 427–433 | Terbuka |
+| CI05.08 | Turunan kedua/tingkat tinggi dan rumus Leibniz umum dengan induksi | pendalaman | R4 Ch10 problem hlm. 181–187; R3 Bab VII hlm. 79–82; R7 VIII §3 hlm. 427–433 | Terbuka |
 | CI05.09 | Diferensiasi fungsi bagian/abs/nested radical: batas domain dan pembatalan yang menyesatkan | pendalaman | R4 Ch10 problem hlm. 181–187; R3 Bab V–IX hlm. 59–102 | Terbuka |
 | CI05.10 | Polinomial berakar berulang dan turunan, residu tangen, syarat Hermite | pendalaman | R4 Ch10 problem hlm. 181–187; Ch9 problem hlm. 157–167 | Terbuka |
 | CI05.11 | Komposisi tidak memaksa diferensiabilitas faktor, contoh osilasi dan orde regularitas | pendalaman | R4 Ch10 problem hlm. 181–187 | Terbuka |
@@ -123,10 +123,10 @@ Kolom tingkat: **fondasi** membangun alasan penggunaan kalkulus tanpa mengulangi
 | CI06.01 | Pembuktian turunan sinus dan kosinus dari limit trig, radian vs derajat | pendalaman | R4 Ch15 hlm. 303–315, problem 27 hlm. 315–323; R3 Bab XV hlm. 175–183 | Terbuka |
 | CI06.02 | Turunan tangen/kotangen/sekan/kosekan, domain dan rantai trig | pendalaman | R4 Ch15 hlm. 303–315; R3 Bab XV hlm. 175–183 | Terbuka |
 | CI06.03 | Turunan trig tingkat tinggi, gelombang fase/frekuensi dan identitas diferensial harmonik | pendalaman | R4 Ch15 hlm. 303–323; R3 Bab XV hlm. 175–183 | Terbuka |
-| CI06.04 | Invers kontinu dan injektif pada interval: monoton, citra, bracketing kontinuitas | pendalaman | R4 Ch12 hlm. 230–239 | Terbuka |
-| CI06.05 | Teorema turunan invers, bukti non-sirkular, titik f′ nol dan endpoint | pendalaman | R4 Ch12 hlm. 230–239; R3 Bab XIII hlm. 147–149 | Terbuka |
-| CI06.06 | Turunan pangkat rasional/akar, syarat eksponen dan basis negatif | pendalaman | R4 Ch12 hlm. 230–243; R3 Bab IV hlm. 51–58 | Terbuka |
-| CI06.07 | Turunan invers trig dan syarat cabang; endpoint serta komposisi campuran | pendalaman | R4 Ch15 hlm. 303–323; R3 Bab XV hlm. 175–183 | Terbuka |
+| CI06.04 | Invers kontinu dan injektif pada interval: monoton, citra, bracketing kontinuitas | pendalaman | R4 Ch12 hlm. 230–239; R7 VIII §3 hlm. 427–433 | Terbuka |
+| CI06.05 | Teorema turunan invers, bukti non-sirkular, titik f′ nol dan endpoint | pendalaman | R4 Ch12 hlm. 230–239; R3 Bab XIII hlm. 147–149; R7 VIII §3 hlm. 427–433 | Terbuka |
+| CI06.06 | Turunan pangkat rasional/akar, syarat eksponen dan basis negatif | pendalaman | R4 Ch12 hlm. 230–243; R3 Bab IV hlm. 51–58; R7 VIII §3 hlm. 427–433 | Terbuka |
+| CI06.07 | Turunan invers trig dan syarat cabang; endpoint serta komposisi campuran | pendalaman | R4 Ch15 hlm. 303–323; R3 Bab XV hlm. 175–183; R7 VIII §3 hlm. 427–433 | Terbuka |
 | CI06.08 | Diferensiasi implisit pada cabang reguler: relasi dan fungsi, singularitas | pendalaman | R4 Ch12 problems hlm. 239–243; R3 Bab X hlm. 103–115 | Terbuka |
 | CI06.09 | Turunan kedua implisit dan invers, evaluasi pada titik serta kondisi | pendalaman | R4 Ch12 problems hlm. 239–243 | Terbuka |
 | CI06.10 | Turunan exp dari limit majemuk dan pengapitan; e dari definisi PC10 | pendalaman | R4 Ch18 hlm. 339–351, problem hlm. 351–362; R3 Bab XIV hlm. 150–174 | Terbuka |
@@ -162,9 +162,9 @@ Kolom tingkat: **fondasi** membangun alasan penggunaan kalkulus tanpa mengulangi
 | ID | Sasaran | Tingkat | Sumber cetak | Status |
 |---|---|---|---|---|
 | CI08.01 | Prosedur optimisasi: tujuan/kendala/domain, kandidat dan bukti global | pendalaman | R4 Ch11 hlm. 188–218; R3 Bab XI hlm. 116–131 | Terbuka |
-| CI08.02 | Optimisasi geometri panjang, luas, volume, jarak dan bentuk ideal tanpa asumsi tersembunyi | pendalaman | R4 Ch11 problem hlm. 206–218; R3 Bab XI hlm. 116–131 | Terbuka |
+| CI08.02 | Optimisasi geometri panjang, luas, volume, jarak dan bentuk ideal tanpa asumsi tersembunyi | pendalaman | R4 Ch11 problem hlm. 206–218; R3 Bab XI hlm. 116–131; R7 VIII §3 hlm. 427–433 | Terbuka |
 | CI08.03 | Optimisasi pada interval terbuka/tidak terbatas, nonattainment dan konveksitas | pendalaman | R4 Ch7 hlm. 122–132; Ch11 hlm. 188–218 | Terbuka |
-| CI08.04 | Laju terkait: persamaan antarvariabel, satuan, geometri area/volume | pendalaman | R3 Pendahuluan3 hlm. 30–34; Bab IX–XI hlm. 94–131; R4 Ch10 problems hlm. 181–187 | Terbuka |
+| CI08.04 | Laju terkait: persamaan antarvariabel, satuan, geometri area/volume | pendalaman | R3 Pendahuluan3 hlm. 30–34; Bab IX–XI hlm. 94–131; R4 Ch10 problems hlm. 181–187; R7 VIII §3 hlm. 427–433 | Terbuka |
 | CI08.05 | Posisi, kecepatan, percepatan, jerk, arah balik, laju sudut dan waktu | pendalaman | R3 Bab VII–VIII hlm. 79–93; R4 Ch9–11 hlm. 149–218 | Terbuka |
 | CI08.06 | Model eksponensial: parameter, waktu paruh/konstanta, cooling/equilibrium dan fit | pendalaman | R4 Ch18 problem hlm. 351–362; R3 Bab XIV hlm. 150–174 | Terbuka |
 | CI08.07 | Linearisasi/tangen, diferensial dan batas galat melalui MVT | pendalaman | R4 Ch9 hlm. 149–167; Ch11 hlm. 192–218; R3 Bab II–III/X hlm. 41–50,103–115 | Terbuka |

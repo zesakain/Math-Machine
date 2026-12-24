@@ -96937,7 +96937,7 @@ Bobotnya positif. Maka konvergen baru berada di antara dua konvergen sebelumnya.
 
 Untuk n≥2, $q_n\ge q_{n-1}+q_{n-2}$ dengan $q_0=1$ dan $q_1\ge1$, sehingga q_n menuju tak hingga. Lebar interval $1/(q_nq_{n-1})$ menuju nol.
 
-Kelengkapan real memastikan ada satu nilai yang berada pada semua interval bersarang; lebarnya yang menuju nol menjamin hanya satu. Ini membuktikan konvergensi continued fraction sederhana takhingga dengan koefisien positif setelah $a_0$.
+Kelengkapan real memastikan ada satu nilai yang berada pada semua interval bersarang; lebarnya yang menuju nol menjamin hanya satu. Ini membuktikan konvergensi pecahan berlanjut sederhana takhingga dengan koefisien positif setelah $a_0$.
 
 ##### 5.4 Dua contoh terkenal
 
@@ -97125,7 +97125,7 @@ Di PC 11, kita akan mengembangkan pengertian kontinuitas dan mengapa batas titik
 9. Irasional hanya berarti bukan pecahan rasional. Bilangan √2 irasional tetapi akar polinomial $x^2-2$ berkoefisien bulat, jadi tidak transendental. Sifat lebih kuat memerlukan bukti tambahan.
 10. Jika n=2m, maka $(1+2/n)^n=((1+1/m)^m)^2=B_m^2$. Karena $B_m\to e$, limit $e^2$ (perkalian bilangan mendekati e sah karena faktor terbatas).
 11. $(1-1/n)^{-n}=(1+1/(n-1))^n=B_{n-1}^{n/(n-1)}$ mendekati e. Basis awal positif; bentuk awal kebalikan dari bentuk tersebut, sehingga mendekati 1/e.
-12. Untuk n besar relatif terhadap |r|, $1+r/n>0$. Pembuktian memakai eksponen real dan monotonitas pangkat pada basis positif. Jika basis nol atau negatif, hukum pangkat real tersebut tidak selalu berlaku; kasus awal yang finit tidak menentukan limit.
+12. Untuk n besar relatif terhadap |r|, $1+r/n>0$. Pembuktian memakai eksponen real dan monotonitas pangkat pada basis positif. Jika basis nol atau negatif, hukum pangkat real tersebut tidak selalu berlaku; kasus awal yang berhingga tidak menentukan limit.
 
 ##### B. Aproksimasi pi
 
@@ -97167,8 +97167,8 @@ Di PC 11, kita akan mengembangkan pengertian kontinuitas dan mengapa batas titik
 6. $43=2(19)+5$, $19=3(5)+4$, $5=1(4)+1$, $4=4(1)$. Bentuk $[2;3,1,4]$. Dari dalam: $1+1/4=5/4$, $3+4/5=19/5$, $2+5/19=43/19$.
 7. Konvergen 0,1/2,2/5,5/12. Ekor memenuhi $u=1/(2+u)$ dengan akar positif $\sqrt2-1$. Fungsi kontraksi pada [0,1] dengan konstanta 1/4, sehingga pemotongan yang mulai dari 0 mendekati akar itu.
 8. Karena semua a_n≥1 untuk n≥1, $q_n\ge q_{n-1}+q_{n-2}$. $q_0=1$ dan $q_1\ge1$; selanjutnya setiap dua langkah paling sedikit menggandakan penyebut awal pasangan karena barisan tidak menurun. Maka penyebut membesar tanpa batas.
-9. F meningkat pada [0,3] dan memetakan interval itu ke dalamnya, karena $\sqrt{3+3}=\sqrt6<3$. x₁≥x₀, sehingga urutan naik dan bounded. Limit L≥0 memenuhi $L^2=3+L$, jadi $L=(1+\sqrt{13})/2$.
-10. Dari 0, nilai bergantian 0 dan 1, tidak konvergen. Dari 1/2, nilai tetap 1/2 untuk semua n. Persamaan titik tetap sama tidak membedakan basin awal. Karena itu titik tetap perlu dipisahkan dari bukti konvergensi iterasi.
+9. F meningkat pada [0,3] dan memetakan interval itu ke dalamnya, karena $\sqrt{3+3}=\sqrt6<3$. x₁≥x₀, sehingga urutan naik dan terbatas. Limit L≥0 memenuhi $L^2=3+L$, jadi $L=(1+\sqrt{13})/2$.
+10. Dari 0, nilai bergantian 0 dan 1, tidak konvergen. Dari 1/2, nilai tetap 1/2 untuk semua n. Persamaan titik tetap sama tidak membedakan perilaku dari nilai awal. Karena itu titik tetap perlu dipisahkan dari bukti konvergensi iterasi.
 
 #### 11. Kredit dan titik berhenti
 
@@ -102961,6 +102961,2621 @@ Anda siap maju bila dapat membedakan limit dan nilai fungsi, menjelaskan syarat 
 - R4, Michael Spivak, *Calculus*, edisi keempat, Bab 5 hlm. 90–114; bagian ini menggunakan definisi, Teorema 1–2, lemma estimasi, contoh langsung, sifat lokal, substitusi, urutan dan soal 1–16, 18, 21, 25–26 yang relevan. Limit satu sisi/tak hingga, contoh patologis lanjutan serta keluarga soal trig disusul pada bagian B. Tidak dinyatakan bahwa seluruh Bab 5 telah selesai.
 - R7, Richard Courant dan Herbert Robbins (revisi Ian Stewart), *What Is Mathematics?*, edisi kedua, VI §3 hlm. 303–310; bagian ini mencakup artikel 1–2 terutama hlm. 303–307, sementara artikel 3–4 tetap untuk bagian B.
 - Definisi relatif terhadap domain ditambahkan sebagai penjelasan konvensi; contoh, latihan dan pembuktian disusun dalam bahasa Indonesia dengan ekspresi baru.
+
+### Bab CI 2.1 B — Limit trigonometri, satu sisi, dan tak hingga
+
+#### 2.1 B.1 Mulai dari pertanyaan yang berbeda
+
+Pada bagian sebelumnya, kita telah menetapkan makna limit berhingga dengan lingkungan berlubang dan $\varepsilon$–$\delta$. Sekarang kita memperluas metode itu. Kita akan menemukan limit yang bergantung pada geometri, fungsi yang sangat tidak teratur, dan perilaku ketika masukan atau keluaran membesar tanpa batas.
+
+Seluruh argumen berikut mengasumsikan domain yang memuat titik-titik pendekatan yang relevan. Misalnya, untuk membahas limit kiri dan kanan bersama, titik yang sedang didekati merupakan titik akumulasi domain pada kedua sisi. Kita tidak menetapkan limit secara kosong ketika tidak ada titik domain yang mendekat.
+
+#### 2.1 B.2 Sudut dalam radian dan limit trigonometri
+
+Kata *radian* berkaitan dengan Latin *radius*, jari-jari. Sudut $u$ dalam radian adalah perbandingan panjang busur terhadap jari-jari. Pada lingkaran satuan, panjang busur yang bersesuaian dengan sudut positif $u$ adalah $u$.
+
+Ambil $0<u<\pi/2$. Dalam lingkaran satuan, misalkan $O$ pusat, $A=(1,0)$ dan $B=(\cos u,\sin u)$. Garis singgung vertikal di $A$ bertemu perpanjangan $OB$ di $C=(1,\tan u)$.
+
+Segitiga $OAB$ termuat dalam juring $OAB$, yang pada gilirannya termuat di segitiga $OAC$. Bandingkan luas ketiganya.
+
+```math
+\frac12\sin u\le\frac12 u\le\frac12\tan u.
+```
+
+Di sini kita memakai rumus luas juring $u/2$ lingkaran satuan, yang sudah didasarkan pada pengukuran radian dalam geometri. Karena $\sin u>0$ dan $\cos u>0$, kita dapat membagi tanpa membalik tanda.
+
+```math
+\cos u\le\frac{\sin u}{u}\le1.
+```
+
+Kita perlu mengetahui $\cos u\to1$, bukan sekadar mengasumsikannya. Dari ketaksamaan di atas, $0\le\sin u\le u$. Dengan sifat ganjil sinus, $\lvert\sin u\rvert\le\lvert u\rvert$ untuk semua $u$ dekat nol. Maka dari identitas setengah sudut:
+
+```math
+0\le1-\cos u=2\sin^2(u/2)\le u^2/2.
+```
+
+Teorema apit memberikan $\cos u\to1$. Karena sinus ganjil, rasio $\sin u/u$ adalah fungsi genap pada $u\ne0$. Ketaksamaan yang sama berlaku dari kiri.
+
+```math
+\lim_{u\to0}\frac{\sin u}{u}=1.
+```
+
+Bukti ini tidak menggunakan turunan atau aturan L'Hôpital. Keduanya belum dibangun. Pemakaian radian menentukan angka 1. Apabila $v$ menyatakan derajat, maka
+
+```math
+\lim_{v\to0}\frac{\sin(\pi v/180)}{v}=\frac{\pi}{180}.
+```
+
+Satuan sudut adalah bagian dari asumsi model.
+
+##### Perubahan skala dan kuosien lain
+
+Jika $c\ne0$ dan $F(u)/u\to L$, substitusi $u=cx$ mempertahankan pendekatan dua sisi ke nol.
+
+```math
+\frac{F(cx)}{x}=c\frac{F(cx)}{cx}\longrightarrow cL.
+```
+
+Untuk $c=0$, ruas kiri menjadi $F(0)/x$ jika $F(0)$ terdefinisi. Limitnya nol hanya jika $F(0)=0$; bila $F(0)$ tidak terdefinisi, ekspresi sendiri tidak sah. Bila $F(0)\ne0$, kedua arah berlainan tak hingga. Kita tidak boleh menerapkan rumus dengan pembagi $cx=0$.
+
+Contoh menggunakan radian:
+
+```math
+\lim_{x\to0}\frac{\sin(5x)}{\sin(3x)}
+=\frac53
+```
+
+Alasannya, pembilang dan penyebut dibagi dengan $x$, lalu gunakan limit skala dan aturan kuosien; limit penyebut setelah pembagian adalah 3, bukan nol.
+
+Untuk ekspresi kosinus, kalikan sekawan atau gunakan identitas setengah sudut:
+
+```math
+\frac{1-\cos x}{x^2}
+=\frac12\left(\frac{\sin(x/2)}{x/2}\right)^2
+\longrightarrow\frac12.
+```
+
+Maka $(1-\cos x)/x\to0$. Demikian juga $\tan x/x=(\sin x/x)/\cos x\to1$.
+
+Contoh bertingkat: jika $x\to2$,
+
+```math
+\frac{\sin(x^2-4)}{x-2}
+=\frac{\sin(x^2-4)}{x^2-4}(x+2)
+\longrightarrow4.
+```
+
+Pada lingkungan cukup kecil dan berlubang, $x\ne-2$ serta $x\ne2$, sehingga pembagian sah.
+
+Dengan identitas penjumlahan sudut:
+
+```math
+\frac{\sin(a+h)-\sin a}{h}
+=\sin a\frac{\cos h-1}{h}+\cos a\frac{\sin h}{h}.
+```
+
+Limitnya $\cos a$. Ini baru perhitungan limit yang kelak digunakan untuk membuktikan turunan sinus, bukan alasan untuk menggunakan aturan turunan sekarang. Contoh lain: $x\sin x/(1-\cos x)\to2$ dengan membagi pembilang dan penyebut oleh $x^2$.
+
+##### Lingkaran dan poligon
+
+Poligon beraturan $n$ sisi terinskripsi pada lingkaran berjari-jari $r$ mempunyai sisi $2r\sin(\pi/n)$. Kelilingnya
+
+```math
+P_n=2nr\sin(\pi/n)=2\pi r\frac{\sin(\pi/n)}{\pi/n}.
+```
+
+Saat $n$ membesar, $P_n\to2\pi r$. Ini konsisten dengan ukuran lingkaran. Argumen geometri awal memakai ukuran busur dan luas juring yang telah diterima; jangan menganggap contoh poligon tadi merupakan pembuktian independen seluruh teori ukuran busur.
+
+#### 2.1 B.3 Osilasi dan dua cara untuk gagal
+
+*Osilasi* berasal dari Latin *oscillare*, berayun. Fungsi yang berosilasi dapat mempunyai limit bila amplitudonya mengecil, atau tidak mempunyai limit bila perbedaan nilai bertahan.
+
+Contoh pertama adalah $F(x)=\sin(2/x)$, untuk $x\ne0$. Untuk setiap bilangan bulat positif $n$, tentukan
+
+```math
+x_n=\frac2{\pi/2+2n\pi},
+\qquad y_n=\frac2{3\pi/2+2n\pi}.
+```
+
+Kedua deret masukan menuju nol dari kanan, tetapi $F(x_n)=1$ dan $F(y_n)=-1$. Jika limit berhingga ada, kedua nilai harus menuju limit yang sama. Misalnya pilih $\varepsilon=1/2$; tidak ada satu interval keluaran sepanjang 1 yang memuat sekaligus 1 dan $-1$. Karena kedua jenis masukan dapat dibuat sedekat mungkin ke nol, negasi definisi limit terpenuhi.
+
+Sebaliknya,
+
+```math
+-\lvert x\rvert^2\le x^2\sin(2/x)\le\lvert x\rvert^2.
+```
+
+Kedua pembatas menuju nol, sehingga fungsi yang diapit menuju nol. Secara umum, jika $g(x)\to0$ dan $\lvert h(x)\rvert\le M$ di sekitar berlubang, maka $\lvert g(x)h(x)\rvert\le M\lvert g(x)\rvert\to0$. Untuk $M>0$ ambil toleransi $\varepsilon/M$ bagi $g$; jika $M=0$ hasil langsung.
+
+##### Fungsi Dirichlet dan fungsi berbobot rasional
+
+Kepadatan bilangan rasional dan irasional telah dibuktikan dalam Precalculus. Artinya setiap interval terbuka tidak kosong mengandung keduanya.
+
+Fungsi Dirichlet (dinamai menurut matematikawan Peter Gustav Lejeune Dirichlet) mengambil dua nilai, misalnya 1 pada rasional dan 0 pada irasional. Di sekitar setiap titik, baik dari kiri maupun kanan, kedua nilai muncul. Dengan toleransi $1/3$, tidak ada bilangan $L$ yang dapat memenuhi $\lvert L-1\rvert<1/3$ dan $\lvert L\rvert<1/3$ sekaligus. Jadi tidak ada limit berhingga di setiap titik.
+
+Tetapi fungsi $G(x)=x^2$ pada rasional dan $-x^2$ pada irasional mempunyai limit nol di nol, karena $\lvert G(x)\rvert=x^2$. Di titik $a\ne0$, nilai sepanjang masukan rasional mendekati $a^2$ dan sepanjang irasional mendekati $-a^2$; keduanya berbeda.
+
+##### Fungsi Thomae dan prinsip himpunan berhingga
+
+Fungsi Thomae, dinamai menurut Carl Johannes Thomae, memberikan nilai nol pada irasional, dan pada rasional $p/q$ dalam bentuk paling sederhana dengan $q>0$ memberikan nilai $1/q$.
+
+Pada interval terbatas, hanya ada sejumlah berhingga pecahan dengan penyebut tidak melebihi batas tetap. Alasannya: pilihan $q$ berhingga; untuk tiap $q$, pilihan bilangan bulat $p$ agar $p/q$ berada dalam interval juga berhingga.
+
+Bukti $\lim_{x\to a}T(x)=0$ pada domain real:
+
+1. Pilih lingkungan terbatas $[a-1,a+1]$ dan $\varepsilon>0$.
+2. Ambil bilangan asli $N$ sehingga $1/N<\varepsilon$.
+3. Daftar semua rasional di lingkungan itu dengan penyebut $q\le N$, selain $a$. Daftarnya berhingga.
+4. Jika daftar tidak kosong, pilih $\delta$ sebagai minimum 1 dan jarak terkecil dari $a$ ke anggota daftar. Jika kosong, pilih $\delta=1$.
+5. Untuk $0<\lvert x-a\rvert<\delta$, masukan tidak ada dalam daftar. Jika irasional, keluarannya nol. Jika rasional, penyebutnya $q>N$ sehingga $T(x)<1/N<\varepsilon$.
+
+Nilai $T(a)$ sendiri dapat positif; limit berlubang tidak mengharuskannya sama dengan nol. Tidak diperlukan formula eksplisit untuk jarak minimum itu; argumen keberadaan sudah cukup.
+
+Prinsip tersebut lebih umum. Misal $A_n$ adalah himpunan berhingga yang saling lepas dalam interval terbatas dan $H(x)=1/n$ pada $A_n$, nol di luar seluruhnya. Untuk $\varepsilon>0$, hanya gabungan berhingga $A_1,\ldots,A_N$ yang mungkin menimbulkan nilai di atas toleransi. Jauhi titik-titik itu selain $a$ dengan lingkungan berlubang yang cukup kecil. Maka $H(x)\to0$ untuk setiap titik akumulasi domain. Pernyataan tetap sah bagi bobot $w_n\to0$ yang dapat bertanda, menggunakan $\lvert w_n\rvert$.
+
+#### 2.1 B.4 Fungsi tangga dan digit: limit membutuhkan konvensi
+
+Fungsi lantai (*floor*) $\lfloor x\rfloor$ adalah bilangan bulat terbesar yang tidak melebihi $x$. Dalam interval terbuka $(n,n+1)$, fungsi itu konstan $n$. Pada $n$ bulat, limit kiri $n-1$ dan limit kanan $n$. Maka limit dua sisi tidak ada.
+
+Bagian pecahan $R(x)=x-\lfloor x\rfloor$ menuju 1 dari kiri dan 0 dari kanan di setiap bilangan bulat. Fungsi $\sqrt{R(x)}$ memiliki perilaku yang sama. Fungsi $\lfloor x\rfloor+\sqrt{R(x)}$ justru mempunyai limit dua sisi $n$ di bilangan bulat $n$: dari kiri, $n-1+\sqrt{1}=n$; dari kanan, $n+\sqrt{0}=n$.
+
+Untuk fungsi $\lfloor 1/x\rfloor$, $x\ne0$, titik loncatan nonnol terjadi saat $1/x$ adalah bilangan bulat. Fungsi $1/x$ menurun pada masing-masing sisi nol. Karena itu arah loncatan fungsi lantai terbalik dibanding lantai langsung. Pada nol, belum ada limit berhingga.
+
+Fungsi jarak menuju bilangan bulat terdekat $d(x)=\min_{n\in\mathbb Z}\lvert x-n\rvert$ memenuhi
+
+```math
+\lvert d(x)-d(y)\rvert\le\lvert x-y\rvert.
+```
+
+Buktinya: ambil bilangan bulat terdekat dengan $y$, sebut $k$. Maka $d(x)\le\lvert x-k\rvert\le\lvert x-y\rvert+d(y)$. Tukar $x,y$ untuk arah sebaliknya. Akibatnya $d$ mempunyai limit $d(a)$ di setiap titik $a$. Penjumlahan berhingga fungsi seperti $d(x)+\tfrac12d(2x)+\tfrac14d(4x)$ juga memenuhi aturan limit biasa, walau grafiknya berkali-kali membentuk sudut.
+
+##### Digit desimal
+
+Pada $0<x<1$, desimal yang berakhir dengan nol atau sembilan berulang dapat menyatakan bilangan sama. Kita harus menetapkan satu representasi kanonik. Di sini gunakan representasi yang berakhir nol jika ada pilihan; konvensi Spivak memakai sembilan berulang. Fungsi digit bergantung pada konvensi tepat di titik batas desimal, tetapi limit berlubang fungsi berhingga-digit tidak bergantung pada nilai fungsi pada batas itu sendiri.
+
+Digit tempat ke-$k$ setelah koma dapat diperoleh dari
+
+```math
+D_k(x)=\lfloor10^kx\rfloor-10\lfloor10^{k-1}x\rfloor.
+```
+
+Di setiap interval terbuka antara $j/10^k$ dan $(j+1)/10^k$, $D_k$ konstan. Pada batas interior $j/10^k$, digit kanan adalah sisa $j$ modulo 10; digit kiri adalah sisa $j-1$ modulo 10. Keduanya berbeda. Jadi limit kiri dan kanan ada tetapi tidak sama. Mengganti konvensi sembilan berulang mengubah nilai pada batas, bukan dua limit ini.
+
+Penghitungan kemunculan digit mempunyai perilaku lain. Ambil digit target 6. Setiap interval terbuka memuat desimal dengan ekor tanpa 6 dan desimal dengan ekor berisi tak hingga 6. Mengapa? Ada interval prefiks desimal yang termuat dalam interval itu; setelah prefiks tetap, pilih ekor 444... atau 666.... Keduanya bukan desimal berakhir nol/sembilan.
+
+Akibatnya indikator “digit 6 muncul tak hingga kali” tidak memiliki limit di setiap titik interior, bahkan satu sisi. Fungsi yang menghitung berapa kali 6 muncul jika jumlahnya berhingga, tetapi bernilai nol jika tak hingga, juga tidak memiliki limit. Kita dapat memilih nilai nol melalui ekor tak hingga, atau menambah jumlah kemunculan 6 sebanyak yang diinginkan sebelum ekor 444....
+
+Fungsi indeks kemunculan pertama memiliki analisis lokal. Tetapkan $I(x)=n$ jika digit 6 pertama kali muncul pada posisi $n$, dan $I(x)=0$ jika tidak pernah muncul.
+
+- Bila titik bukan batas desimal dan digit 6 sudah muncul dalam prefiks berhingga, ada lingkungan yang mempertahankan prefiks tersebut. Fungsi $I$ konstan di sana.
+- Bila tidak pernah muncul, kita dapat membuat kemunculan pertama semakin jauh melalui prefiks makin panjang, dan juga memilih ekor tanpa 6. Tidak ada limit berhingga.
+- Pada batas desimal, periksa prefiks dari sisi kiri (desimal sembilan berulang) dan kanan (nol berulang) secara terpisah. Bila masing-masing mengandung 6, limit sisi ialah indeks pertama pada prefiksnya; bila sisi tidak mengandung 6, titik-titik pendekatan dari sisi itu dapat memiliki indeks arbitrer besar dan juga nilai nol, sehingga limit sisi tak berhingga maupun berhingga gagal.
+
+Contoh $x=0{,}36$. Dari kiri, prefiks menuju $0{,}35999\ldots$ tanpa 6, sedangkan dari kanan menuju $0{,}36000\ldots$. Jadi limit kanan $I=2$, sedangkan dari kiri tidak ada limit.
+
+Sekarang definisikan pemotongan desimal $C(x)$ yang mengganti seluruh digit setelah 6 pertama dengan nol. Bila 6 tidak muncul, biarkan $C(x)=x$. Jika 6 telah muncul pada posisi $n$, nilai $C$ tetap di lingkungan yang mempertahankan prefiks sampai $n$. Bila tidak pernah muncul, kita dapat mempertahankan prefiks sepanjang $m$ pada titik nonbatas. Pemotongan yang terjadi setelah posisi $m$ hanya mengubah nilai kurang dari $10^{-m}$. Jadi limitnya $x$.
+
+Di batas desimal, periksa dua prefiks kanonik tadi; bila salah satu mengandung 6 pada posisi pertama $n$, limit sisi adalah potongan prefiks itu, sedangkan bila tidak, limit sisi adalah titik batas sendiri. Dua limit dapat berbeda: pada $0{,}67$, dari kiri prefiks $0{,}66999\ldots$ dan dari kanan $0{,}67000\ldots$ keduanya memiliki 6 pertama pada tempat pertama sehingga kedua potongan bernilai $0{,}6$. Tetapi di $0{,}7$, dari kiri prefiks $0{,}69999\ldots$ terpotong menjadi $0{,}6$, dari kanan prefiks $0{,}70000\ldots$ tidak memuat 6 sehingga limitnya $0{,}7$.
+
+Ini bukan upaya menggambar seluruh grafik digit secara mekanis. Kita mencari struktur lingkungan, membuktikan kestabilan prefiks atau menunjukkan pilihan ekor yang berbeda.
+
+#### 2.1 B.5 Limit satu sisi dan aturan transformasi
+
+Limit kanan $L_+$ didefinisikan menggunakan $0<x-a<\delta$; limit kiri $L_-$ menggunakan $0<a-x<\delta$. Untuk masing-masing, syaratnya $\lvert f(x)-L_{\pm}\rvert<\varepsilon$ bagi setiap masukan domain yang memenuhi kondisi.
+
+Jika limit dua sisi $L$ ada, definisi segera memberi kedua limit sisi bernilai $L$. Sebaliknya jika kedua limit sisi ada dan sama $L$, pilih $\delta=\min(\delta_+,\delta_-)$. Setiap $x$ dengan $0<\lvert x-a\rvert<\delta$ terletak pada salah satu sisi, sehingga memenuhi toleransi. Jadi limit dua sisi ada tepat bila kedua limit satu sisi ada dan sama (dengan syarat akumulasi kedua sisi tadi).
+
+Bila $f$ didefinisikan hanya pada $[0,\infty)$, kita dapat membahas limit relatif domain di 0, sama dengan limit kanan. Kita tidak menyimpulkan adanya limit kiri dari definisi kosong.
+
+**Transformasi.** Substitusi $x=-t$ memberikan korespondensi tepat $0<x<\delta$ dengan $-\delta<t<0$. Jadi $\lim_{x\to0^+}f(x)=L$ jika dan hanya jika $\lim_{t\to0^-}f(-t)=L$.
+
+Demikian pula, syarat $0<\lvert x\rvert<\delta$ berubah menjadi $0<u<\delta$ ketika $u=\lvert x\rvert$. Semua $u$ positif kecil tercapai. Oleh sebab itu $\lim_{x\to0}f(\lvert x\rvert)=L$ setara dengan $\lim_{u\to0^+}f(u)=L$.
+
+Untuk $u=x^2$, gunakan $\delta_x=\sqrt{\delta_u}$ pada arah pertama; pada arah balik pilih $x=\sqrt u$. Maka limit dua sisi $f(x^2)$ di nol setara dengan limit kanan $f(u)$ di nol, bukan limit dua sisi $f$.
+
+Untuk $u=x^3$, kedua arah tercakup dan fungsi pemetaan memiliki invers akar kubik. Limit $f(x^3)$ di nol setara dengan limit dua sisi $f$. Translasi $u=x-a$ juga bijektif terhadap lingkungan berlubang yang bersesuaian.
+
+**Nilai mutlak dan keterurutan.** Ketaksamaan terbalik segitiga $\big|\lvert f(x)\rvert-\lvert L\rvert\big|\le\lvert f(x)-L\rvert$ membuktikan limit nilai mutlak. Identitas $\max(f,g)=(f+g+\lvert f-g\rvert)/2$ dan $\min(f,g)=(f+g-\lvert f-g\rvert)/2$ memberi aturan limit maksimum dan minimum saat limit kedua fungsi ada.
+
+Bila $f(x)\le g(x)$ di lingkungan berlubang dan kedua limit berhingga ada, limitnya juga terurut. Ketaksamaan ketat tidak harus bertahan: $0<x^2$ bagi $x\ne0$, tetapi limit keduanya nol.
+
+Bila $L_-<L_+$, pilih toleransi $\eta=(L_+-L_-)/3$. Pada kedua sisi cukup dekat, $f(x)<L_-+\eta<L_+-\eta<f(y)$ untuk $x<a<y$. Ini adalah pemisahan nilai antarsisi. Konversnya salah: $f(x)=x$ di sekitar nol memiliki $f(x)<f(y)$ setiap $x<0<y$, tetapi kedua limit sama. Bahkan pemisahan urutan saja tidak menjamin tiap limit ada; misalnya nilai sisi kiri $-3+\sin(1/x)$ dan sisi kanan $3+\sin(1/x)$.
+
+#### 2.1 B.6 Masukan menuju tak hingga
+
+Kata *infinity* berasal dari Latin *infinitus*, tidak terbatas. $\infty$ bukan bilangan real yang dapat disubstitusikan ke dalam polinom. Ungkapan $x\to+\infty$ berarti masukan positif semakin besar, bukan bahwa fungsi dievaluasi di sebuah titik bernama tak hingga.
+
+Definisi $\lim_{x\to+\infty}f(x)=L$: untuk setiap $\varepsilon>0$ terdapat $M$ sehingga bagi semua $x>M$ dalam domain berlaku $\lvert f(x)-L\rvert<\varepsilon$. Domain harus tak terbatas ke kanan. Untuk $x\to-\infty$, pilih $M>0$ dengan syarat $x<-M$.
+
+Contoh: untuk $k$ bulat positif, $\lim_{x\to+\infty}x^{-k}=0$ karena cukup pilih $M>\varepsilon^{-1/k}$. Untuk $\lvert x\rvert>M$ bukti yang sama memberi limit nol di arah negatif.
+
+Aturan jumlah, produk, kuosien dan apit berlaku bagi limit berhingga di tak hingga, dengan memakai ambang terbesar dari masing-masing syarat, bukan radius terkecil. Batas hingga tidak otomatis terbukti hanya dari sebuah tabel angka yang besar.
+
+##### Fungsi rasional
+
+Misalkan $P,Q$ polinom bukan nol berderajat $n,m$ dengan koefisien utama $a_n,b_m$ bukan nol. Untuk $x$ cukup jauh dari nol, pembagi $Q$ tidak nol (lihat bukti melalui normalisasi). Bagi polinom oleh pangkat terbesarnya.
+
+```math
+\frac{P(x)}{Q(x)}
+=x^{n-m}\frac{a_n+a_{n-1}/x+\cdots+a_0/x^n}
+{b_m+b_{m-1}/x+\cdots+b_0/x^m}.
+```
+
+Kuosien dinormalisasi menuju $a_n/b_m$ yang bukan nol; penyebut mendekati $b_m\ne0$ sehingga akhirnya tidak nol.
+
+- Jika $n<m$, faktor $x^{n-m}\to0$; limit nol pada kedua arah.
+- Jika $n=m$, limit $a_n/b_m$ di kedua arah.
+- Jika $n>m$, tidak ada limit real berhingga. Tanda tak hingga untuk $+\infty$ ditentukan tanda $a_n/b_m$; untuk $-\infty$ juga bergantung pada paritas $n-m$.
+
+Misalnya $(2x^3+1)/(x-4)$ membesar positif di kedua arah karena selisih derajat 2; $-(x^3+2)/(2x^2-5)$ membesar negatif ketika $x\to+\infty$ tetapi positif ketika $x\to-\infty$.
+
+##### Transformasi resiprokal
+
+Pemetaan $u=1/x$ mengubah $0<x<\delta$ menjadi $u>1/\delta$. Karena korespondensi itu bijektif, limit $f(1/x)$ saat $x\to0^+$ setara dengan limit $f(u)$ saat $u\to+\infty$. Dari sisi negatif, $-\delta<x<0$ setara dengan $u<-1/\delta$. Refleksi $u=-x$ mengubah $+\infty$ menjadi $-\infty$.
+
+Contoh:
+
+```math
+\lim_{x\to+\infty}x\sin(4/x)
+=4\lim_{u\to0^+}\frac{\sin u}{u}=4,
+\quad u=4/x.
+```
+
+Fungsi $\sin x/x$ menuju nol di kedua arah tak hingga karena diapit magnitudo $1/\lvert x\rvert$.
+
+Fungsi lantai juga dapat diapit. Karena $0\le x-\lfloor x\rfloor<1$, untuk $x\ne0$ berlaku $\lvert\lfloor x\rfloor/x-1\rvert<1/\lvert x\rvert$. Jadi $\lfloor x\rfloor/x\to1$ pada kedua arah tak hingga. Dengan cara serupa, $0<\sqrt{x}/x=1/\sqrt{x}\to0$ pada sisi positif.
+
+Perhatikan akar. $\sqrt{x^2}=|x|$, bukan selalu $x$. Untuk $x>0$,
+
+```math
+\sqrt{x^2+6x}-x
+=\frac{6x}{\sqrt{x^2+6x}+x}
+=\frac6{\sqrt{1+6/x}+1}\longrightarrow3.
+```
+
+Untuk $x<0$ besar magnitudonya, $\sqrt{x^2+6x}+x=\frac{6x}{\sqrt{x^2+6x}-x}\to-3$. Ekspresi pertama, $\sqrt{x^2+6x}-x$, justru menuju $+\infty$ saat $x\to-\infty$.
+
+##### Akar ke-n dari konstanta
+
+Untuk $c>1$ tetap, misalkan $c^{1/n}\ge1+\varepsilon$ bagi suatu $\varepsilon>0$. Dengan ketaksamaan Bernoulli/binomial untuk $n$ asli, $c\ge(1+\varepsilon)^n\ge1+n\varepsilon$. Ini mustahil untuk $n$ cukup besar. Karena $c^{1/n}\ge1$, disimpulkan $c^{1/n}\to1$. Untuk $0<c<1$, gunakan kebalikan dari $(1/c)^{1/n}$; $c=1$ langsung. Ini limit barisan, bukan substitusi $n=\infty$.
+
+#### 2.1 B.7 Keluaran membesar tanpa batas
+
+Definisi $\lim_{x\to a}f(x)=+\infty$: untuk setiap $B>0$ terdapat $\delta>0$ sehingga $0<\lvert x-a\rvert<\delta$ mengakibatkan $f(x)>B$ bagi $x$ pada domain. Untuk $-\infty$, ganti kesimpulan menjadi $f(x)<-B$.
+
+Untuk pendekatan satu sisi, ganti syarat lingkungan berlubang dengan $0<x-a<\delta$ atau $0<a-x<\delta$. Untuk masukan tak hingga, ganti syarat tersebut dengan $x>M$ atau $x<-M$. Dengan demikian kita dapat mendeskripsikan 10 kombinasi (lima jenis pendekatan, dua arah keluaran). Perlu syarat akumulasi atau domain tak terbatas yang relevan.
+
+Limit tak hingga merupakan pernyataan ketakterbatasan dengan arah yang pasti, **bukan** limit real berhingga. Fungsi tak terbatas dalam suatu lingkungan belum tentu menuju tak hingga. Misalnya $x^{-1}$ dekat nol memiliki arah berbeda pada kedua sisi: untuk kanan menuju $+\infty$ dan untuk kiri $-\infty$. Magnitudonya, $1/\lvert x\rvert$, menuju $+\infty$ dari kedua sisi.
+
+Bukti $\lim_{x\to4}(x-4)^{-2}=+\infty$: pilih $\delta=1/\sqrt B$. Dengan $0<\lvert x-4\rvert<\delta$, kita mendapat $1/(x-4)^2>B$.
+
+Jika $\lvert f(x)\rvert\to+\infty$, maka $1/f(x)\to0$ sebab untuk $\varepsilon>0$ pilih ambang $B=1/\varepsilon$. Fungsi akhirnya tak nol. Sebaliknya jika $g(x)\to0$ dan $g(x)\ne0$ pada lingkungan berlubang, maka $1/\lvert g(x)\rvert\to+\infty$. Tanda $1/g(x)$ hanya dapat ditentukan bila tanda $g(x)$ diketahui akhirnya.
+
+Lebih umum: bila $f(x)\ge c>0$ dan $g(x)\to0$, untuk titik tempat $g(x)\ne0$,
+
+```math
+\frac{f(x)}{\lvert g(x)\rvert}\ge\frac c{\lvert g(x)\rvert}\longrightarrow+\infty.
+```
+
+Bila $g$ memiliki nol-nol di dekat titik, domain kuosien harus diperiksa; tidak boleh mendefinisikan pembagian nol sebagai tak hingga.
+
+**Bentuk tak tentu.** Notasi seperti $\infty-\infty$, $0\cdot\infty$ dan $\infty/\infty$ bukan operasi bilangan real dengan hasil tetap. Bandingkan pada $x\to+\infty$:
+
+- $x-x=0$, sedangkan $(2x)-x=x\to+\infty$.
+- $(1/x)x=1$, sedangkan $(1/x^2)x\to0$ dan $(1/\sqrt x)x\to+\infty$.
+- $x/x=1$, $x/x^2\to0$, dan $x^2/x\to+\infty$.
+
+Kita menghitung ekspresi asli, bukan menebak dari bentuk simboliknya. Sebagai contoh, $x(1+\sin x)\ge0$ bagi $x>0$, tetapi memiliki nilai nol sepanjang $x=3\pi/2+2n\pi$ dan nilai membesar sepanjang $x=\pi/2+2n\pi$. Jadi tidak menuju limit berhingga maupun $+\infty$. Sebaliknya $x(2+\sin x)\ge x\to+\infty$.
+
+#### 2.1 B.8 Kapan dua fungsi yang gagal berlimit dapat saling membatalkan?
+
+Bahasan berikut memperdalam logika kuantor, bukan teknik hitung cepat. Semua limit pada bagian ini adalah limit real berhingga di nol, dengan fungsi real terdefinisi pada lingkungan berlubang penuh (atau domain bersama yang cukup di kedua sisi). Kata "gagal" mencakup osilasi maupun pertumbuhan tak hingga.
+
+##### Jumlah: karakterisasi tepat
+
+Sebuah fungsi $f$ memiliki sifat: **untuk setiap fungsi $g$ yang gagal mempunyai limit berhingga, jumlah $f+g$ juga gagal mempunyai limit berhingga**, jika dan hanya jika $f$ memiliki limit berhingga.
+
+Bukti arah maju: jika $f$ mempunyai limit berhingga tetapi $f+g$ juga demikian, aturan selisih memberi $g=(f+g)-f$ mempunyai limit berhingga. Ini bertentangan dengan asumsi $g$.
+
+Arah sebaliknya: jika $f$ sendiri gagal berlimit, ambil $g=-f$. Maka $g$ gagal berlimit (jika berlimit, $-g=f$ juga berlimit). Tetapi $f+g=0$ berlimit nol. Jadi sifat tersebut gagal.
+
+Dua fungsi gagal bukan berarti jumlahnya selalu gagal; mereka dapat saling hapus.
+
+##### Produk: dua syarat yang tepat
+
+Untuk sifat analog produk, yakni setiap $g$ yang gagal berlimit menghasilkan $fg$ yang gagal berlimit, terdapat dua kemungkinan bagi $f$:
+
+1. $f$ memiliki limit berhingga **bukan nol**; atau
+2. $\lvert f(x)\rvert\to+\infty$.
+
+Kita buktikan arah cukup dahulu.
+
+Kasus 1: seandainya $fg$ berlimit berhingga, karena $f$ akhirnya tak nol, $g=(fg)/f$ berlimit berhingga. Kontradiksi.
+
+Kasus 2: seandainya $fg$ berlimit berhingga, maka $fg$ terbatas dekat nol, sedangkan $1/f\to0$. Produk $(fg)(1/f)=g$ berlimit nol, juga kontradiksi. Perhatikan bahwa tanda $f$ boleh berganti sesering apa pun asal magnitudonya menuju tak hingga.
+
+##### Produk: mengapa kedua syarat perlu?
+
+Andaikan $f$ tidak memenuhi kedua syarat itu. Ada dua kasus yang mencakup semua kemungkinan.
+
+**Kasus A:** ada $c>0$ sehingga $\lvert f(x)\rvert\ge c$ bagi semua $x$ cukup dekat nol, selain nol. Ambil $g=1/f$ pada lingkungan itu. Maka $fg=1$, jadi produk berlimit 1.
+
+Mengapa $g$ gagal? Jika $g$ berlimit berhingga $K\ne0$, aturan resiprokal memberi $f\to1/K$, bertentangan dengan syarat 1 yang dianggap salah. Jika $K=0$, fakta resiprokal memberi $\lvert f\rvert\to+\infty$, bertentangan dengan syarat 2. Jadi $g$ tidak berlimit berhingga.
+
+**Kasus B:** tidak ada batas bawah positif bagi $\lvert f\rvert$ pada seluruh lingkungan berlubang cukup kecil. Secara logis, untuk setiap $c>0$ dan setiap $\delta>0$ ada $x$ dengan $0<\lvert x\rvert<\delta$ dan $\lvert f(x)\rvert<c$.
+
+Pilih titik $x_n$ secara berturut-turut sehingga
+
+```math
+0<\lvert x_n\rvert<1/n,\qquad
+\lvert f(x_n)\rvert<1/n,\qquad
+\lvert x_{n+1}\rvert<\lvert x_n\rvert/2.
+```
+
+Untuk memilih titik berikutnya, gunakan radius minimum dari $1/(n+1)$ dan $\lvert x_n\rvert/2$. Maka titik-titik berbeda dan menuju nol. Definisikan $g(x)=1$ jika $x$ salah satu titik $x_n$, dan nol di tempat lain.
+
+Sepanjang $x_n$, nilai $g$ selalu 1. Di antara dua magnitudo berturut-turut, ambil titik dengan magnitudo tengah; titik itu bukan anggota daftar dan menuju nol, sehingga $g=0$ sepanjang pilihan ini. Jadi $g$ tidak memiliki limit berhingga.
+
+Tetapi $fg$ berlimit nol. Untuk $\varepsilon>0$, pilih $N$ dengan $1/N<\varepsilon$. Ambil $\delta$ lebih kecil dari jarak semua anggota berhingga $x_1,\ldots,x_N$ ke nol. Pada titik di luar daftar, $fg=0$. Pada titik dalam daftar dengan indeks $n>N$, berlaku $\lvert fg\rvert=\lvert f(x_n)\rvert<1/n<\varepsilon$.
+
+Kedua kasus membangun fungsi $g$ yang gagal berlimit tetapi $fg$ berlimit. Ini membuktikan bahwa dua syarat tadi juga perlu. Untuk domain yang tidak memuat lingkungan penuh, pembuktian membutuhkan penyesuaian agar komplemen barisan pilihan tetap mengakumulasi nol; di sini asumsi lingkungan penuh menjamin itu.
+
+**Contoh penguji:**
+
+- $f=x$, $g=\sin(1/x)$: $fg\to0$ walaupun $g$ gagal berlimit.
+- $f=2+\sin(1/x)$: $f$ tidak memiliki limit berhingga, magnitudo tidak menuju tak hingga, dan $f\ge1$. Ambil $g=1/f$; produk 1.
+- $f=1/x$: magnitudo menuju tak hingga, walaupun limit bertanda berbeda. Jika $g$ gagal berlimit berhingga, $fg$ tidak mungkin berlimit berhingga.
+- $f=5+x^2$: limit berhingga bukan nol, sehingga produk tidak dapat menyembunyikan kegagalan limit $g$.
+
+Epistemologi: karakterisasi ini berbicara tentang **semua** fungsi $g$. Satu contoh saja tidak membuktikan sifat universal. Sebaliknya, untuk membantah sifat universal, tepat satu contoh lawan yang sah sudah cukup.
+
+#### 2.1 B.9 Latihan bertingkat
+
+Semua sudut memakai radian kecuali disebutkan lain. Jika limit tidak ada di bilangan real, tentukan pula apakah limit tak hingga dapat dinyatakan. Pada soal bukti, tuliskan syarat domain.
+
+##### A — trigonometri
+
+1. $\lim_{x\to0}\sin(7x)/x$.
+2. $\lim_{x\to0}\sin(4x)/\sin(9x)$.
+3. $\lim_{x\to0}\sin^2(3x)/x$.
+4. $\lim_{x\to0}\sin^2(3x)/x^2$.
+5. $\lim_{x\to0}(1-\cos(4x))/x^2$.
+6. $\lim_{x\to0}(\tan^2(2x)+5x)/(x+x^2)$.
+7. $\lim_{x\to0}x\sin(3x)/(1-\cos(2x))$.
+8. $\lim_{x\to3}\sin(x^2-9)/(x-3)$.
+9. $\lim_{h\to0}[\sin(2+h)-\sin2]/h$.
+10. $\lim_{x\to0} x^2(4+\sin x)/(2x+\sin x)^2$.
+11. $\lim_{v\to0}\sin(2\pi v/180)/v$, dengan $v$ derajat.
+12. Jika $F(u)/u\to8$ tetapi $F(0)=2$, hitung $\lim_{x\to0}F(-3x)/x$ dan jelaskan kasus $c=0$.
+
+##### B — patologi, lantai, dan digit
+
+13. $\lim_{x\to0} x^3\cos(5/x)$.
+14. Buktikan $\cos(3/x)$ gagal berlimit kanan di nol.
+15. $f(x)=2x$ pada rasional dan 0 selainnya. Tentukan titik limit berhingga.
+16. Untuk fungsi Thomae pada $a=1/2$, berapa nilai dan limit?
+17. Pada $[0,1]$, ambil $A_n=\{1/(n+1)\}$ dan bobot $1/n^2$. Definisikan nol di luar gabungan. Buktikan limit di setiap titik akumulasi.
+18. $\lim_{x\to0^-}\lfloor x\rfloor$ dan $\lim_{x\to0^+}\lfloor x\rfloor$.
+19. Di $a=3$, tentukan dua limit bagian pecahan $x-\lfloor x\rfloor$.
+20. Tentukan limit $\lfloor x\rfloor+\sqrt{x-\lfloor x\rfloor}$ di $a=-2$.
+21. Tentukan limit kiri/kanan $\lfloor 1/x\rfloor$ di $x=1/3$.
+22. Bila digit kedua didefinisikan dengan konvensi berakhir nol, apa dua limit di $0{,}42$?
+23. Mengapa indikator tak hingga kemunculan digit 8 tidak berlimit di $0{,}291$?
+24. Untuk fungsi indeks pertama digit 6, tentukan limit di desimal nonterminasi $0{,}126444\ldots$.
+25. Untuk pemotongan sesudah 6 pertama, dua limit di $0{,}3$?
+
+##### C — sisi dan transformasi
+
+26. Jika $\lim_{x\to0^+}f(x)=5$, tentukan $\lim_{x\to0^-}f(-x)$.
+27. Jika $f$ merupakan tanda $x$ untuk $x\ne0$, tentukan $\lim_{x\to0}f(x^2)$ dan $\lim_{x\to0}f(x^3)$.
+28. Jika $f(x)\to-4$ dan $g(x)\to2$, tentukan limit $\min(f,g)$ dan $\lvert f-g\rvert$.
+29. Jika limit kiri $-2$ dan kanan 7, berikan toleransi yang memisahkan keluaran kiri dan kanan.
+30. Berikan fungsi dengan nilai kiri selalu di bawah kanan dekat nol tetapi limit kedua sisi sama.
+31. Jika $R(x)\to7$ di $x=5$, tentukan $\lim_{h\to0}R(5+h)$ dengan definisi singkat.
+32. Buktikan $f(x)\to L$ mengakibatkan $f$ terbatas lokal.
+
+##### D — masukan tanpa batas
+
+33. $\lim_{x\to+\infty}(7x^2-x)/(3x^2+1)$.
+34. $\lim_{x\to-\infty}(x+4)/(x^3-2)$.
+35. Tentukan dua limit tak hingga dari $(2x^5+1)/(-3x^2+4)$.
+36. $\lim_{x\to+\infty} (x^3+\sin x)/(4x^3+2)$.
+37. $\lim_{x\to-\infty}\sin x/x$.
+38. $\lim_{x\to+\infty}(\sqrt{x^2+8x}-x)$.
+39. $\lim_{x\to+\infty} x(\sqrt{x^2+5}-x)$.
+40. $\lim_{x\to+\infty} x\sin(6/x)$.
+41. $\lim_{x\to+\infty}(1+\sin x)x^2/(x+\sin x)^2$.
+42. $\lim_{n\to\infty}16^{1/n}$, buktikan dengan Bernoulli.
+43. Jika $\lim_{u\to-\infty}f(u)=3$, tentukan $\lim_{x\to0^-}f(1/x)$.
+
+##### E — keluaran tanpa batas dan pembatalan
+
+44. Buktikan $4/(x+1)^2\to+\infty$ di $-1$ dengan definisi.
+45. Tentukan limit kiri dan kanan $-2/(x-2)^3$ di $2$.
+46. $\lim_{x\to+\infty} x(\sqrt{x+3}-\sqrt x)$.
+47. Jika $g(x)\to0$ tetapi berganti tanda sepanjang pendekatan kanan, apakah $1/g(x)\to+\infty$? Anggap g tidak nol.
+48. Tentukan apakah $f=\sin(1/x)$ memiliki sifat universal jumlah pada B.8 dan beri contoh lawan.
+49. Tentukan apakah $f=1/(x^2)$ memiliki sifat universal produk pada B.8.
+50. Untuk $f=3+\cos(1/x)$, konstruksi $g$ gagal berlimit tetapi $fg$ berlimit.
+51. Berikan contoh dua fungsi gagal berlimit berhingga, tetapi produknya berlimit nol.
+
+#### 2.1 B.10 Solusi latihan
+
+1. 7, dari substitusi $u=7x$.
+2. $4/9$; bagi kedua bagian oleh $x$.
+3. $9x[\sin(3x)/(3x)]^2\to0$.
+4. 9.
+5. $16/2=8$, gunakan identitas setengah sudut.
+6. Bagi dengan $x$; $\tan^2(2x)/x\to0$, jadi 5.
+7. Bagi dengan $x^2$; pembilang menuju 3, penyebut 2, hasil $3/2$.
+8. Faktorkan $x^2-9$; hasil $6$.
+9. Dengan penjumlahan sudut, $\sin2(\cos h-1)/h+\cos2\sin h/h\to\cos2$.
+10. Bagi penyebut dengan $x^2$; hasil $4/9$.
+11. $\pi/90$; faktor konversi tidak boleh dihilangkan.
+12. Limit pertama $-24$. Untuk $F(0)/x=2/x$, tidak ada limit dua sisi berhingga atau tak hingga bertanda seragam.
+13. Nol sebab magnitudo paling besar $|x|^3$.
+14. Pilih $x_n=3/(2\pi n)$ dan $y_n=3/((2n+1)\pi)$; nilainya 1 dan $-1$.
+15. Hanya nol, karena $|f(x)|\le2|x|$. Di $a\ne0$, kandidat dari dua golongan ialah $2a$ dan 0.
+16. Nilai $T(1/2)=1/2$; limit berlubang nol.
+17. Untuk $\varepsilon$ pilih $N$ sehingga $1/N^2<\varepsilon$. Singkirkan anggota $A_1$–$A_N$ selain titik melalui jarak minimum; semua bobot tersisa $<\varepsilon$.
+18. $-1$ dan 0.
+19. Kiri 1, kanan 0.
+20. Kiri $-3+1=-2$; kanan $-2+0=-2$.
+21. Kiri: $1/x>3$ dekat 3 jadi lantai 3; kanan: $1/x<3$ dekat 3 jadi lantai 2.
+22. Kiri 1, kanan 2. Konvensi berakhir sembilan mengubah nilai titik menjadi 1, bukan kedua limit.
+23. Dalam setiap lingkungan berlubang prefiks dapat diperpanjang dengan ekor 444... (nilai 0) atau 888... (nilai 1).
+24. Limit 3; prefiks 126 stabil pada lingkungan cukup kecil.
+25. Prefiks kiri 0,2999... dan kanan 0,3000... tidak memuat 6; keduanya menuju 0,3 karena digit pertama 6 jika ada semakin jauh.
+26. 5, refleksi menukar sisi.
+27. Yang pertama 1; yang kedua tidak ada karena kubik mempertahankan tanda.
+28. $-4$ dan 6.
+29. Ambil $(7-(-2))/3=3$. Keluaran kiri kurang dari 1, kanan lebih dari 4.
+30. $f(x)=x$; kedua limit nol.
+31. 7 karena $|5+h-5|=|h|$; radius sama cocok.
+32. Gunakan $\varepsilon=1$; $|f(x)|\le|L|+|f(x)-L|<|L|+1$.
+33. $7/3$, bagi dengan $x^2$.
+34. 0, selisih derajat $-2$.
+35. Selisih derajat 3, koefisien utama negatif; arah positif $-\infty$, arah negatif $+\infty$.
+36. $1/4$, karena $\sin x/x^3\to0$.
+37. 0 melalui magnitudo $\le1/|x|$.
+38. Rasionalkan: $8/(\sqrt{1+8/x}+1)\to4$.
+39. $5x/(\sqrt{x^2+5}+x)\to5/2$.
+40. 6 dari substitusi $u=6/x$.
+41. Tidak ada: penyebut dinormalisasi menuju 1, pembilang dinormalisasi mengambil 2 dan 0 pada dua barisan menuju tak hingga.
+42. Untuk $\varepsilon>0$, $1+n\varepsilon>16$ akhirnya, sehingga $1\le16^{1/n}<1+\varepsilon$.
+43. 3, karena $1/x<-1/\delta$ ketika $-\delta<x<0$.
+44. Untuk $B>0$, pilih $\delta=2/\sqrt B$.
+45. Kiri $+\infty$, kanan $-\infty$.
+46. Rasionalkan menjadi $3x/(\sqrt{x+3}+\sqrt x)=3\sqrt x/(\sqrt{1+3/x}+1)\to+\infty$.
+47. Tidak. Magnitudo menuju tak hingga; tanda berbeda berulang mencegah limit bertanda seragam.
+48. Tidak; $g=-f$ juga gagal tetapi $f+g=0$.
+49. Ya, magnitudo menuju $+\infty$, sehingga produk berlimit berhingga akan memaksa $g=(fg)x^2\to0$.
+50. $g=1/f$ mengambil $1/4$ dan $1/2$ berulang, sehingga gagal; $fg=1$.
+51. $f=\sin(1/x)$ dan $g$ bernilai 1 pada $x=1/(n\pi)$, nol di luar itu. Keduanya gagal; $fg=0$.
+
+#### 2.1 B.11 Evaluasi penguasaan
+
+1. $\lim_{x\to0}\sin(2x)(1-\cos(6x))/x^3$.
+2. Buktikan limit $x\cos(9/x)$ di nol dengan toleransi eksplisit.
+3. Buktikan fungsi bernilai 5 untuk rasional dan 2 untuk irasional tidak memiliki limit kiri di titik mana pun.
+4. Di interval $[0,2]$, fungsi bernilai $1/q^2$ pada $p/q$ sederhana, nol pada irasional. Buktikan limitnya nol pada $a=1$.
+5. Tentukan kedua limit $\lfloor2x\rfloor$ di $x=3/2$ dan limit dua sisi.
+6. $\lim_{x\to-\infty}(3x^4-1)/(2x^3+7)$.
+7. $\lim_{x\to+\infty} (\sqrt{x^2+10x}-x)$ serta ekspresi sama saat $x\to-\infty$.
+8. Jelaskan mengapa $\lim_{x\to0} f(x^2)$ dapat ada walaupun $f(x)$ gagal berlimit di nol.
+9. Buktikan jika $f\to3$ dan $fg\to6$ maka $g$ berlimit. Mengapa kesimpulan dapat gagal jika $f\to0$?
+10. Untuk $f$ yang tidak berlimit dan memiliki $|f(x)|\ge2$ dekat nol, serta $|f|$ tidak menuju tak hingga, buat $g$ yang gagal namun produknya berlimit dan buktikan.
+
+#### 2.1 B.12 Kunci evaluasi
+
+1. Tulis sebagai $[\sin(2x)/x][(1-\cos(6x))/x^2]$; hasil $2\cdot18=36$.
+2. $|x\cos(9/x)|\le|x|$; ambil $\delta=\varepsilon$.
+3. Setiap lingkungan kiri memuat kedua jenis; $\varepsilon=1$ tidak mengizinkan satu $L$ dekat 5 dan 2 sekaligus.
+4. Ambil $N$ dengan $1/N^2<\varepsilon$. Hanya berhingga rasional penyebut $\le N$; singkirkan semua selain 1 dengan radius minimum. Nilai lain nol atau $<\varepsilon$.
+5. Kiri 2, kanan 3, sehingga limit dua sisi tidak ada.
+6. Normalisasi memberi $x(3-1/x^4)/(2+7/x^3)$; kuosien dalam faktor kedua menuju $3/2>0$, sehingga hasil menuju $-\infty$.
+7. Positif: rasionalkan, hasil 5. Negatif: $\sqrt{x^2+10x}-x\ge -x\to+\infty$.
+8. Kuadrat hanya mengambil masukan positif. Ambil $f(u)=1$ bila $u>0$, $0$ bila $u<0$; limit komposisi 1, tetapi limit f dua sisi tidak ada.
+9. Karena f akhirnya tidak nol, $g=(fg)/f\to2$. Jika f=x, g=sin(1/x), produk menuju nol namun g gagal.
+10. Ambil $g=1/f$. Produk 1. Jika $g\to K\ne0$, f menuju $1/K$, kontradiksi; jika $g\to0$, $|f|\to+\infty$, juga kontradiksi.
+
+Jika belum bisa menjelaskan mengapa $0\cdot\infty$ tidak menentukan nilai, membedakan definisi satu sisi, dan membuktikan satu kegagalan limit melalui pilihan masukan, ulangi bagian tersebut sebelum melanjutkan.
+
+#### 2.1 B.13 Kredit dan cakupan sumber
+
+- R4: Michael Spivak, *Calculus*, edisi keempat (2008), Chapter 5, pp. 90–114, khususnya pp. 95–100 (osilasi, rasional/irasional, Thomae), pp. 106–107 (limit satu sisi dan tak hingga), pp. 108–114 (latihan skala/rasio trigonometri, nilai mutlak dan keterurutan, pembatalan jumlah/produk, himpunan berhingga, transformasi limit, pertumbuhan rasional, limit tak hingga, poligon, akar ke-n). Chapter 4, pp. 72–73, problem 17–20 diperiksa kembali untuk fungsi lantai, jarak ke bilangan bulat, dan digit. Bagian ini memperdalam jenis masalah tersebut, bukan mengulang soal sumber. Konvensi digit secara eksplisit berbeda dari Spivak; kedua konvensi pada batas dibahas.
+- R7: Richard Courant dan Herbert Robbins, direvisi Ian Stewart, *What Is Mathematics?*, edisi kedua (1996), VI §3, pp. 303–310, berdasarkan audit halaman PDF lengkap oleh tim penulis. Landasan limit pada bagian ini memakai pelajaran tersebut sebagai jembatan, sedangkan bukti, contoh, latihan dan kunci di sini disusun secara orisinal.
+
+Bagian A telah membahas definisi dan aturan limit berhingga; bagian B ini melengkapi aplikasi lanjut. Tidak ada klaim bahwa pembaca telah menguasai materi hanya karena naskah selesai. Evaluasi lintas bab menyusul.
+
+### Bab CI 2.1 C — Evaluasi penguasaan limit fungsi
+
+Pada bagian A dan B, kita membangun teori limit fungsi satu variabel melalui definisi epsilon–delta, lalu menurunkan hukum limit, teorema apit, dan beberapa bentuk pendekatan. Sekarang kita menguji apakah Anda dapat memilih pembuktian yang sesuai tanpa selalu diberi metode.
+
+Bedakan perhitungan, pembuktian keberadaan, dan pembuktian kegagalan limit. Fungsi dapat mempunyai limit di titik yang tidak berada dalam domain, dan dua fungsi yang sama di sekitar titik dapat memiliki nilai berbeda tepat di pusatnya.
+
+#### 1. Petunjuk
+
+Terdapat 24 soal utama dengan empat poin per soal, total 96. Empat tantangan opsional menambah latihan pembuktian.
+
+Untuk soal epsilon–delta, nyatakan secara eksplisit urutan kuantifier: untuk setiap toleransi epsilon positif, pilih delta positif bergantung pada epsilon (serta konstanta dan titik yang tetap), bukan pada titik x yang sedang diuji. Untuk membuktikan kegagalan suatu limit, pilih toleransi yang memang mematahkan calon nilai untuk setiap delta.
+
+Pada soal hukum limit, jangan mengutip aturan hasil bagi bila penyebut mendekati nol. Tunjukkan domain, penyederhanaan yang sah pada sekitar titik, atau gunakan estimasi.
+
+#### 2. Soal utama (24 soal)
+
+##### Bagian A — definisi, delta dan prinsip lokal
+
+1. Diberikan $D=\{2\}\cup[5,8]$ dan fungsi f pada D. Apakah pernyataan $\lim_{x\to2}f(x)=L$ untuk setiap L dapat muncul jika kita memakai definisi tanpa syarat akumulasi? Jelaskan mengapa definisi bermakna mensyaratkan titik akumulasi.
+2. Buktikan $\lim_{x\to-1}(4x-5)=-9$ dengan delta eksplisit.
+3. Buktikan $\lim_{x\to3}(2x^2-x)=15$ dengan delta eksplisit dan kontrol faktor tambahan.
+4. Buktikan $\lim_{x\to2}5/(x+2)=5/4$ tanpa mengutip hukum hasil bagi. Nyatakan syarat penyebut aman.
+5. Hitung $\lim_{x\to4}(\sqrt{x}-2)/(x-4)$ dengan pasangan sekawan. Buktikan nilai limit melalui hukum yang sah.
+6. Jika f dan g pada domain berbeda tetapi berimpit pada lingkungan tertusuk yang sama di sekitar a dan keduanya memiliki titik akumulasi a dari domain yang sama di lingkungan itu, buktikan keberadaan limit f ekuivalen dengan keberadaan limit g dan nilainya sama.
+
+##### Bagian B — aljabar limit, ketaksamaan dan penyangkal
+
+7. Diketahui $\lim f=3$ dan $\lim g=-2$ pada x menuju a. Berikan syarat galat konkret yang menjamin $|fg+6|<\varepsilon$ bagi semua masukan cukup dekat.
+8. Diketahui $g(x)\to-4$. Buktikan $1/g(x)\to-1/4$ dengan kontrol tanda, nilai mutlak dan penyebut.
+9. Untuk $F(x)=|x|\cos(3/x)$ pada x taknol, buktikan limit 0 dengan apit dalam bentuk epsilon–delta.
+10. Buktikan jika $f(x)\to L$ dan $g(x)\to M$ pada domain bersama, maka $\max(f,g)\to\max(L,M)$.
+11. Berikan contoh fungsi f dan g yang masing-masing tidak mempunyai limit dekat 0, tetapi f+g dan fg keduanya memiliki limit. Apakah ini bertentangan dengan hukum limit?
+12. Andaikan f→0 dan g tidak mempunyai limit. Berikan contoh fg→0 dan contoh fg tidak mempunyai limit real hingga. Jelaskan mengapa syarat keterbatasan lokal g mengubah kesimpulan.
+
+##### Bagian C — sudut, pendekatan sisi, tak hingga dan singularitas
+
+13. Gunakan ketaksamaan geometri $\cos h\le\sin h/h\le1$ untuk h taknol dekat 0, serta estimasi cos, untuk membuktikan limit $\sin h/h=1$. Jelaskan syarat radian.
+14. Hitung
+
+```math
+\lim_{x\to0}\frac{\sin(5x)}{\sin(3x)}.
+```
+
+Tulis ulang hasil bagi dan pastikan penyebut tidak nol pada lingkungan tertusuk yang dipilih.
+
+15. Hitung
+
+```math
+\lim_{x\to0}\frac{1-\cos(4x)}{x^2}
+```
+
+dari identitas sudut setengah dan limit sinus.
+
+16. Definisikan $F(x)=\lfloor 2x\rfloor$ untuk x real. Tentukan limit kiri, limit kanan dan nilai F pada x=3/2. Apakah limit dua sisi ada?
+17. Untuk $R(x)=(3x^2-2)/(5x^2+x+1)$, tentukan limit saat x→+∞ dan x→−∞ dengan metode pembagian pangkat dominan.
+18. Untuk $H(x)=(x+1)/(x-2)^2$, tentukan arah limit saat x→2 dari kiri dan kanan. Buktikan dengan ambang M>0, bukan mengganti penyebut dengan nol.
+
+##### Bagian D — definisi lanjutan, variabel pengganti dan generalisasi
+
+19. Berikan penyangkal untuk klaim jika galat |f(x)−L|<ε berlaku untuk $0<|x-a|<\delta$, maka galat <ε/2 pasti berlaku pada $\delta/2$.
+20. Misalkan $F(x)=1$ bila x rasional dan -1 bila irasional. Dengan kerapatan kedua himpunan, buktikan tak ada limit real pada titik a mana pun.
+21. Untuk $F(x)=x$ jika x rasional dan $F(x)=-x$ jika x irasional, buktikan bahwa limit ada pada 0 tetapi tidak pada a≠0.
+22. Buktikan jika $\lim_{x\to0^+}f(x)=L$, maka $\lim_{h\to0}f(h^2)=L$ asalkan domain memuat lingkungan kanan tertusuk. Jelaskan mengapa ini tidak selalu memberi limit dua sisi f.
+23. Andaikan f merupakan fungsi real pada sekitar titik a dengan limit L≠0. Buktikan jika fg memiliki limit hingga, maka g memiliki limit hingga. Apa yang terjadi jika L=0?
+24. Buktikan untuk $f(x)=\sin(1/x)$ dan $g(x)=x$ pada x≠0 bahwa g→0 tetapi f tidak mempunyai limit; produk fg tetap menuju 0. Jelaskan perbedaan peran keterbatasan f dan keberadaan limit f.
+
+#### 3. Tantangan opsional
+
+**T1.** Buktikan jika f merupakan fungsi pada sekitar 0 dan |f(x)|→+∞, maka untuk setiap g yang tidak memiliki limit real hingga, produk fg juga tidak memiliki limit real hingga. Jelaskan penggunaan resiprokal f.
+
+**T2.** Andaikan f tidak memiliki limit real hingga dan juga tidak memenuhi |f|→∞, tetapi ada c>0 dan radius δ sehingga |f(x)|>c pada lingkungan tertusuk tersebut. Buktikan ada fungsi g yang tidak memiliki limit hingga, namun fg memiliki limit. Petunjuk: analisis g=1/f dan konsekuensi jika g mempunyai limit real.
+
+**T3.** Untuk fungsi f real pada sekitar 0, andaikan terdapat titik-titik berbeda $x_n\ne0$ menuju 0 dengan $|f(x_n)|<1/n$. Bangun g yang tidak memiliki limit tetapi fg menuju nol. Jelaskan mengapa harus memilih titik-titik berbeda dan tidak mengisi seluruh lingkungan dengan nilai satu.
+
+**T4.** Buktikan jika dua limit sisi berhingga ada dan memenuhi $\lim_{x\to a^-}f(x)<\lim_{x\to a^+}f(x)$, maka ada radius δ>0 sehingga f(x)<f(y) bagi semua x<a<y dalam radius δ (domain kedua sisi). Apakah converse benar? Berikan contoh.
+
+#### 4. Pembahasan Bagian A
+
+**1.** Ya, tanpa syarat akumulasi, pilih δ kurang dari 3. Tidak ada x di D dengan $0<|x-2|<\delta$. Implikasi definisi menjadi benar secara kosong (premis tidak pernah terpenuhi) untuk semua L. Agar ketunggalan limit bermakna, a harus merupakan titik akumulasi domain: setiap radius positif mengandung paling sedikit satu titik domain lain dari a.
+
+**2.** Untuk ε>0,
+
+```math
+|(4x-5)-(-9)|=4|x+1|.
+```
+
+Pilih δ=ε/4. Maka $0<|x+1|<\delta$ memberi galat <ε.
+
+**3.** Faktorkan
+
+```math
+|2x^2-x-15|=|(x-3)(2x+5)|.
+```
+
+Jika $|x-3|<1$, maka |x|<4, sehingga $|2x+5|<13$. Pilih $\delta=\min(1,\varepsilon/13)$. Galat <13δ≤ε.
+
+**4.** Jika |x−2|<1, maka x>1, sehingga $|x+2|>3$. Dengan demikian,
+
+```math
+\left|\frac5{x+2}-\frac54\right|
+=\frac{5|x-2|}{4|x+2|}
+<\frac5{12}|x-2|.
+```
+
+Pilih $\delta=\min(1,12\varepsilon/5)$. Penyebut tidak nol pada lingkungan tersebut, dan galat <ε.
+
+**5.** Untuk x≥0, x≠4,
+
+```math
+\frac{\sqrt x-2}{x-4}
+=\frac1{\sqrt x+2}.
+```
+
+Karena limit $\sqrt x\to2$ pada x→4 dan penyebut $\sqrt x+2\to4\ne0$, hukum hasil bagi memberi 1/4. Sifat lokal membuat hasil ini berlaku untuk fungsi awal yang tetap tidak terdefinisi di 4.
+
+**6.** Andaikan radius r>0 menjamin domain dan nilai kedua fungsi sama ketika 0<|x−a|<r. Jika f→L, untuk setiap ε ada δ_f yang menjamin galat pada domain f. Pilih δ=min(r,δ_f). Pada domain g dalam radius itu, nilai g sama dengan f sehingga galat sama. Jadi g→L. Arah sebaliknya mengikuti pertukaran peran f dan g. Titik akumulasi bersama memastikan limit unik dan tidak kosong.
+
+#### 5. Pembahasan Bagian B
+
+**7.** Minta $|f-3|<\min(1,\varepsilon/4)$, sehingga |f|<4. Minta pula $|g+2|<\varepsilon/8$. Dengan radius minimum,
+
+```math
+|fg+6|
+=|f(g+2)-2(f-3)|
+\le|f||g+2|+2|f-3|
+<\varepsilon/2+\varepsilon/2=\varepsilon.
+```
+
+Di sinilah batas lokal diperlukan; tanpa batas terhadap f, galat g yang kecil belum langsung mengendalikan produk.
+
+**8.** Minta $|g+4|<\min(2,8\varepsilon)$, sehingga g berada pada (-6,-2) dan |g|>2. Maka
+
+```math
+\left|\frac1g+\frac14\right|
+=\frac{|g+4|}{4|g|}
+<\frac{|g+4|}8<\varepsilon.
+```
+
+Penyebut sah dan tandanya negatif pada lingkungan yang dipilih.
+
+**9.** Pada x≠0, $- |x|\le |x|\cos(3/x)\le|x|$. Untuk ε>0 pilih δ=ε. Jika $0<|x|<\delta$, nilai berada di antara -ε dan ε, sehingga limit 0. Argumen cos terus berubah, tetapi faktor |x| mengikat keluarannya.
+
+**10.** Identitas
+
+```math
+\max(f,g)=\frac{f+g+|f-g|}{2}.
+```
+
+Hukum jumlah/selisih dan kesinambungan nilai mutlak terhadap limit (dari $||u|-|v||\le|u-v|$) memberi limit $(L+M+|L-M|)/2=\max(L,M)$.
+
+**11.** Pada x≠0, gunakan fungsi tanda $f(x)=1$ untuk x>0 dan -1 untuk x<0. Tetapkan $g=-f$. Keduanya tidak memiliki limit dua sisi, tetapi f+g=0 dan fg=−1. Hukum jumlah/produk membutuhkan limit setiap faktor sebagai hipotesis bagi kesimpulan; ia tidak mengatakan bahwa keberadaan limit hasil memaksa setiap faktor mempunyai limit.
+
+**12.** Ambil f=x dan g=sin(1/x). Maka fg dibatasi magnitudonya oleh |x| sehingga menuju nol, sementara g berosilasi. Sebaliknya, ambil f=x dan $g=1/x^2$. Produknya 1/x, tidak memiliki limit real hingga dua sisi. Jika g terbatas lokal, misalnya |g|≤M, maka $|fg|\le M|f|\to0$. Itulah syarat tambahan yang membuat klaim sah.
+
+#### 6. Pembahasan Bagian C
+
+**13.** Untuk $0<|h|<\pi/2$, ketaksamaan sektor–segitiga memberi $\cos h\le\sin h/h\le1$. Identitas setengah sudut memberi $0\le1-\cos h\le h^2/2$. Maka
+
+```math
+0\le 1-\frac{\sin h}{h}\le\frac{h^2}{2}.
+```
+
+Pilih $\delta=\min(\pi/2,\sqrt{2\varepsilon})$. Jika $0<|h|<\delta$, galat hasil bagi dari 1 kurang dari ε. Karena pembuktian membandingkan panjang busur dengan radian, ukuran derajat harus dikonversikan.
+
+**14.** Untuk x dekat nol dan taknol, kita dapat memilih $|3x|<\pi/2$ sehingga $\sin3x$ tidak nol. Tulis
+
+```math
+\frac{\sin5x}{\sin3x}
+=\frac53\frac{\sin5x/(5x)}{\sin3x/(3x)}.
+```
+
+Kedua hasil bagi di kanan mendekati 1, dan limit penyebut tidak nol. Hukum hasil bagi memberi 5/3.
+
+**15.** Karena $1-\cos4x=2\sin^2(2x)$,
+
+```math
+\frac{1-\cos4x}{x^2}
+=8\left(\frac{\sin2x}{2x}\right)^2.
+```
+
+Limit hasil bagi terakhir 1, sehingga hasil 8. Rumus awal tetap tidak terdefinisi di 0.
+
+**16.** Untuk x dekat 3/2 dari kiri, $2\le2x<3$ sehingga F=2. Maka limit kiri 2. Dari kanan yang cukup dekat, $3<2x<4$ sehingga F=3, limit kanan 3. Nilai F(3/2)=3. Karena kedua limit sisi tidak sama, limit dua sisi tidak ada.
+
+**17.** Tulis untuk x taknol,
+
+```math
+R(x)=\frac{3-2/x^2}{5+1/x+1/x^2}.
+```
+
+Pada kedua arah tak hingga, 1/x dan 1/x² mendekati nol. Penyebut limit 5 taknol sehingga kedua limit sama dengan 3/5.
+
+**18.** Ambil M>0. Jika $|x-2|<1$, x>1, sehingga x+1>2. Pilih
+
+```math
+\delta=\min(1,\sqrt{2/M}).
+```
+
+Untuk $0<|x-2|<\delta$, penyebut positif dan kurang dari 2/M. Maka $H(x)>M$. Berlaku pada kedua sisi, sehingga limit diperluas $x\to2$ adalah +∞. Ini bukan limit bernilai real hingga.
+
+#### 7. Pembahasan Bagian D
+
+**19.** Pilih a=0, L=0, ε=1, δ=1. Definisikan f(x)=0,75 untuk seluruh real. Galat 0,75<1 pada interval tertusuk, tetapi bahkan pada radius δ/2 galat masih 0,75>0,5. Mengurangi toleransi separuh tidak selalu berarti radius separuh cukup; relasi delta bergantung fungsi.
+
+**20.** Ambil calon L real. Dua nilai 1 dan -1 terpisah jarak 2, sehingga setidaknya salah satu dari $|1-L|,|-1-L|$ tidak kurang dari 1. Untuk sembarang δ>0, kepadatan rasional dan irasional menjamin masukan sesuai dengan nilai tersebut dalam interval tertusuk (bukan a). Jadi untuk ε₀=1, tidak pernah ada radius yang memenuhi definisi. Tidak ada limit real.
+
+**21.** Pada setiap x, |F(x)|=|x|. Pilih δ=ε untuk membuktikan limit 0 pada a=0.
+
+Jika a≠0, pilih δ awal yang cukup kecil agar $|x-a|<|a|/4$ mengisyaratkan x dekat a. Pada masukan rasional nilai f=x dekat a; pada masukan irasional nilai f=-x dekat -a. Kedua calon pusat terpisah $2|a|$. Andaikan L adalah limit, pilih ε=$|a|/4$, lalu gunakan rasional dan irasional yang cukup dekat dengan a. Nilainya harus masing-masing berada kurang dari ε dari L, tetapi jarak keduanya melebihi $2|a|-2(|a|/4)=3|a|/2$, bertentangan dengan batas 2ε. Maka limit pada a≠0 tidak ada.
+
+**22.** Untuk setiap ε>0, limit sisi kanan memberi δ>0 sehingga $0<x<\delta$ menjamin $|f(x)-L|<\varepsilon$. Ambil $0<|h|<\sqrt\delta$. Maka $0<h^2<\delta$, dan hasil berikut sah. Jadi f(h²)→L. Karena h² selalu positif, informasi tentang sisi kiri f hilang. Contoh f tanda pada x≠0: f(h²)=1 selalu, tetapi f(x) tidak memiliki limit dua sisi.
+
+**23.** Andaikan fg→K. Karena f→L≠0, f taknol dalam lingkungan yang cukup dekat. Maka $g=(fg)/f$ di sana, sehingga hukum hasil bagi memberi $g\to K/L$. Jika L=0, pembagian limit tersebut tidak sah. Contoh f=x, g=1/x memberi produk 1 walaupun g gagal memiliki limit real hingga.
+
+**24.** Limit g=x menuju 0 langsung dari definisi. Pada $x_n=1/(\pi/2+2n\pi)$, keluaran f=1; pada $y_n=1/(3\pi/2+2n\pi)$, keluaran f=-1. Kedua barisan menuju nol, sehingga f tidak memiliki limit. Tetapi $|fg|\le|x|$ karena |f|≤1. Ini membuktikan fg→0. Keterbatasan lokal f cukup untuk produk dengan faktor menuju nol, tanpa mengharuskan f sendiri konvergen.
+
+#### 8. Pembahasan tantangan
+
+**T1.** Karena |f|→+∞, f taknol pada lingkungan yang cukup dekat dan $1/f\to0$. Andaikan fg memiliki limit K real hingga. Pada lingkungan itu $g=(fg)(1/f)$. Hukum produk memberi g→K·0=0, bertentangan dengan hipotesis. Maka fg tidak memiliki limit real hingga.
+
+**T2.** Definisikan g=1/f pada lingkungan yang menjaga |f|>c; definisikan sembarang di luar jika perlu, karena limit bersifat lokal. Produk fg=1 pada lingkungan tertusuk. Andaikan g mempunyai limit hingga L. Jika L≠0, maka f=1/g→1/L, kontradiksi. Jika L=0, maka $|f|=1/|g|\to+\infty$, juga bertentangan dengan asumsi. Jadi g tidak memiliki limit hingga, tetapi produk memiliki limit 1.
+
+**T3.** Definisikan g(x)=1 ketika x sama dengan salah satu x_n dan 0 pada masukan lain di lingkungan tertusuk. Karena setiap x_n berbeda, kita dapat memilih radius kecil yang mengecualikan semua x_1,…,x_{N-1}. Untuk x cukup dekat nol, jika g=1 maka x=x_n dengan n≥N dan $|fg|=|f(x_n)|<1/n\le1/N$; jika g=0, produk nol. Pilih N>1/ε, lalu radius minimum dari jarak titik awal. Ini memberi fg→0.
+
+Pada setiap x_n, g=1. Untuk setiap radius $\delta>0$, pada subinterval $(\delta/4,\delta/2)$ hanya ada berhingga banyak $x_n$, karena $x_n\to0$. Pilih titik real lain di subinterval itu; di sana g=0. Jadi nilai 1 dan 0 muncul arbitrer dekat nol. Jadi g tidak memiliki limit real. Jika titik-titik tidak berbeda, argumen radius yang menyingkirkan bagian awal tidak terjamin. Mengisi seluruh lingkungan dengan g=1 akan memberi fg=f dan tidak memanfaatkan pola titik kecil yang ditemukan.
+
+**T4.** Misalkan limit kiri L dan kanan M, dengan L<M. Pilih ε=(M−L)/3. Syarat limit kiri memberi radius δ₁ agar f(x)<L+ε bagi x di kiri cukup dekat. Limit kanan memberi δ₂ agar f(y)>M−ε bagi y di kanan cukup dekat. Pada δ=min(δ₁,δ₂), kita memperoleh
+
+```math
+f(x)<L+\varepsilon<M-\varepsilon<f(y).
+```
+
+Converse tidak benar jika kedua limit sisi sama. Ambil f(x)=x pada a=0: setiap x<0<y memenuhi f(x)<f(y), tetapi kedua limit sisi bernilai 0. Ketaksamaan ketat titik-titik yang mendekat belum tentu bertahan menjadi ketaksamaan ketat limit.
+
+#### 9. Gerbang penguasaan dan batas sumber
+
+Ambang 77 dari 96 dan minimal 17 dari 24 pada setiap kelompok. Soal tantangan tidak dihitung dalam nilai utama. Jika pembuktian delta belum dikuasai, ulangi definisi dan estimasi di CI2.1 A. Jika domain atau pendekatan sisi keliru, ulangi CI2.1 B. Jika fungsi patologis dan negasi belum dikuasai, tulis kuantifier penyangkalan terlebih dahulu.
+
+R4 Michael Spivak, *Calculus*, edisi keempat, Ch5 hlm.90–114 (PDF109–133), diperiksa penuh pada pemetaan CI2; keluarga masalah definisi, lemma dan hukum limit, transformasi, apit, trigonometri, patologis, karakterisasi jumlah/produk divergen, dan satu sisi/tak hingga dijadikan fondasi latihan baru. R7 Courant–Robbins, *What Is Mathematics?*, VI §3 hlm.303–310 (PDF328–335), diaudit OCR aktual sebagai sumber pendekatan kontinu, definisi, contoh dan kasus khusus.
+
+Seluruh soal dan pembahasan di evaluasi ini disusun baru. Teorema global kontinuitas akan dibuktikan pada CI3; turunan formal akan dibangun pada CI4.
+
+[Kembali ke peta Calculus I](books/calculus-1/README.md).
+
+### Bab CI 3.1 A — Kontinuitas sebagai hukum lokal
+
+Pada Precalculus kita telah mengenal limit fungsi dan kontinuitas. Sekarang kita memakai keduanya sebagai alat pembuktian. Tujuan bab ini bukan mengulang cara membaca grafik. Tujuan kita ialah mengetahui **mengapa** suatu fungsi tetap kontinu setelah dibangun dari fungsi lain, bagaimana menemukan lingkungan yang aman, dan kapan lubang pada domain dapat diisi.
+
+Kita akan menggunakan hasil bab limit sebelumnya: hukum jumlah dan produk, estimasi resiprokal ketika penyebut tidak mendekati nol, limit satu sisi, dan definisi limit relatif terhadap domain.
+
+#### 1. Definisi lokal dan bukti kontinuitas yang dapat diperiksa
+
+##### 1.1 Tiga pertanyaan yang berbeda
+
+Misalkan $f:D\to\mathbb R$ dan $a$ adalah titik yang sedang diperiksa.
+
+1. Apakah $a\in D$? Jika tidak, fungsi tidak mempunyai nilai $f(a)$.
+2. Bila $a$ adalah titik akumulasi dari $D$, apakah nilai $f(x)$ mendekati suatu bilangan ketika $x$ mendekati $a$ di dalam $D$, tetapi tidak sama dengan $a$?
+3. Apakah bilangan tersebut sama dengan $f(a)$?
+
+Ketiga pertanyaan harus dibedakan. Sebagai contoh, fungsi yang hanya diberikan oleh
+
+```math
+f(x)=\frac{x^2-9}{x-3},\qquad x\ne3
+```
+
+mempunyai limit $6$ di $3$. Namun ia tidak mempunyai nilai di $3$. Fungsi itu kontinu pada domain aslinya $\mathbb R\setminus\{3\}$; ia tidak disebut kontinu **di** $3$ karena $3$ bukan anggota domain.
+
+Untuk menghindari kesulitan dengan titik terisolasi, kita memakai definisi berikut.
+
+**Definisi.** Fungsi $f:D\to\mathbb R$ disebut kontinu di $a\in D$ relatif terhadap $D$ jika
+
+```math
+\forall\varepsilon>0\quad\exists\delta>0\quad
+\forall x\in D:\quad
+|x-a|<\delta\Longrightarrow |f(x)-f(a)|<\varepsilon.
+```
+
+Kita tidak mengharuskan $0<|x-a|$. Jika $x=a$, selisih keluaran adalah nol dan syarat otomatis dipenuhi.
+
+- **Kontinuitas** berakar pada Latin *continuus*, bersambung atau tidak terputus.
+- **Lokal** berasal dari Latin *locus*, tempat. Sifat lokal adalah sifat yang ditentukan oleh keadaan dalam lingkungan suatu titik.
+- **Relatif terhadap domain** berarti hanya masukan yang memang diizinkan oleh definisi fungsi yang diperiksa.
+
+Secara epistemologis, ukuran toleransi keluaran diberikan terlebih dahulu. Setelah itu baru kita mencari toleransi masukan. Satu nilai $\delta$ tidak wajib bekerja untuk seluruh $\varepsilon$ sekaligus.
+
+Jika $a$ merupakan titik akumulasi dari $D$, definisi itu setara dengan
+
+```math
+\lim_{\substack{x\to a\\x\in D}}f(x)=f(a).
+```
+
+**Mengapa?** Definisi limit mengharuskan pertidaksamaan bagi $x\ne a$. Kontinuitas juga memasukkan $x=a$, tetapi pada titik tersebut pertidaksamaan tambahan selalu benar. Sebaliknya, jika pertidaksamaan kontinuitas berlaku, ia tentu tetap berlaku saat $x\ne a$.
+
+##### 1.2 Titik ujung dan titik terisolasi
+
+Pada $D=[2,7]$, kontinuitas di $2$ hanya memeriksa masukan dari kanan. Di $7$ hanya dari kiri.
+
+Pada $D=\{-2\}\cup[0,1]$, titik $-2$ terisolasi. Ambil sembarang nilai $f(-2)$ yang berhingga. Jika kita memilih $\delta=1$, hanya $x=-2$ yang dapat memenuhi syarat $x\in D$ dan $|x+2|<1$.
+
+Akibatnya:
+
+```math
+|f(x)-f(-2)|=0<\varepsilon.
+```
+
+Fungsi itu kontinu di $-2$, apa pun perilakunya di $[0,1]$.
+
+Tidak sah menetapkan suatu limit berlubang yang unik di $-2$ hanya berdasarkan definisi limit dengan syarat $0<|x+2|<\delta$. Tidak ada masukan yang diperiksa dalam lingkungan cukup kecil. Inilah alasan kita menambahkan syarat titik akumulasi ketika membicarakan keunikan limit.
+
+##### 1.3 Cara membaca bukti dengan toleransi
+
+Buktikan bahwa $f(x)=3x-7$ kontinu di $a=4$.
+
+Mula-mula cari besar selisih keluarannya:
+
+```math
+|f(x)-f(4)|=|3x-12|=3|x-4|.
+```
+
+Untuk menjadikan ruas kanan lebih kecil dari $\varepsilon$, cukup meminta
+
+```math
+|x-4|<\frac{\varepsilon}{3}.
+```
+
+Pilih $\delta=\varepsilon/3$. Untuk setiap $x$ dalam lingkungan tersebut,
+
+```math
+|f(x)-f(4)|<3\frac{\varepsilon}{3}=\varepsilon.
+```
+
+Bukti selesai. Perhatikan bahwa argumen berlaku untuk sembarang $\varepsilon>0$, bukan hanya contoh $\varepsilon=0{,}01$.
+
+Untuk $f(x)=x^2$ di $a=-2$, selisihnya adalah
+
+```math
+|x^2-4|=|x+2||x-2|.
+```
+
+Kita mengendalikan faktor kedua terlebih dahulu. Jika $|x+2|<1$, maka $|x-2|<5$. Sekarang cukup memilih
+
+```math
+\delta=\min\left\{1,\frac{\varepsilon}{5}\right\}.
+```
+
+Bila $|x+2|<\delta$, hasil kali tadi kurang dari $5\delta\le\varepsilon$.
+
+Tidak setiap fungsi membutuhkan dua pembatas seperti ini. Faktor tambahan muncul karena koefisien perubahan keluaran tidak konstan. Metode tersebut adalah cara menemukan lingkungan tempat koefisien itu terkendali.
+
+##### 1.4 Uji dengan barisan
+
+Untuk fungsi real pada suatu domain $D$, terdapat kriteria yang setara:
+
+```math
+f\text{ kontinu di }a
+\iff
+\left[
+x_n\in D,\ x_n\to a
+\ \Longrightarrow\
+f(x_n)\to f(a)
+\right].
+```
+
+**Arah pertama.** Untuk suatu $\varepsilon>0$, gunakan kontinuitas guna memperoleh $\delta>0$. Karena $x_n\to a$, semua $x_n$ yang indeksnya cukup besar berada dalam lingkungan tersebut. Maka $|f(x_n)-f(a)|<\varepsilon$.
+
+**Arah balik.** Andaikan $f$ tidak kontinu di $a$. Penyangkalan definisinya adalah
+
+```math
+\exists\varepsilon_0>0\quad\forall\delta>0
+\quad\exists x\in D:
+|x-a|<\delta,\quad |f(x)-f(a)|\ge\varepsilon_0.
+```
+
+Untuk setiap bilangan asli $n$, pilih $x_n$ yang memenuhi penyangkalan dengan $\delta=1/n$. Kita mendapatkan $x_n\to a$, tetapi $f(x_n)$ tidak menuju $f(a)$. Ini bertentangan dengan kriteria barisan.
+
+Jadi keduanya setara. Kriteria barisan sangat berguna untuk menunjukkan kegagalan; satu barisan saksi yang benar sudah cukup. Sebaliknya, memeriksa beberapa barisan yang berhasil tidak membuktikan kontinuitas.
+
+Penyangkalan kontinuitas juga memberi informasi tentang arah penyimpangan. Dari $|f(x_n)-f(a)|\ge\varepsilon_0$, setiap indeks memenuhi salah satu dari dua kondisi: $f(x_n)\le f(a)-\varepsilon_0$ atau $f(x_n)\ge f(a)+\varepsilon_0$. Paling sedikit satu keadaan terjadi pada tak berhingga banyak indeks, sehingga kita bisa mengambil subbarisan yang seluruh penyimpangannya menuju sisi yang sama. Ini tidak berarti kedua arah harus terjadi. Lompatan satu sisi sudah dapat menggagalkan kontinuitas.
+
+#### 2. Hukum aljabar dan komposisi kontinu
+
+##### 2.1 Fungsi lokal terbatas sebelum membentuk produk
+
+Misalkan $f$ kontinu di $a$. Ambil $\varepsilon=1$. Ada suatu $\delta_0>0$ sehingga
+
+```math
+|f(x)-f(a)|<1
+\qquad (x\in D,\ |x-a|<\delta_0).
+```
+
+Pertidaksamaan segitiga memberikan
+
+```math
+|f(x)|\le|f(x)-f(a)|+|f(a)|<1+|f(a)|.
+```
+
+Dengan demikian $f$ terbatas dalam lingkungan cukup kecil. Ia tidak wajib terbatas pada seluruh domain. Sebagai contoh, $x^2$ kontinu pada $\mathbb R$ tetapi tidak terbatas di sana.
+
+Bila suatu fungsi $f$ kontinu di $a$, untuk setiap $\varepsilon>0$ terdapat juga lingkungan tempat **dua** nilai fungsi mana pun saling berdekatan:
+
+```math
+|x-a|<\delta,\quad |y-a|<\delta
+\ \Longrightarrow\
+|f(x)-f(y)|<\varepsilon.
+```
+
+Pilih lingkungan bagi toleransi $\varepsilon/2$, lalu gunakan
+
+```math
+|f(x)-f(y)|
+\le |f(x)-f(a)|+|f(y)-f(a)|<\varepsilon.
+```
+
+Ini bukan kontinuitas seragam pada domain. Lingkungan masih berpusat di satu titik $a$.
+
+##### 2.2 Jumlah, selisih, dan kelipatan
+
+Jika $f$ dan $g$ kontinu di $a$ pada suatu domain bersama $D$, maka $f+g$, $f-g$, dan $cf$ untuk konstanta real $c$ kontinu di $a$.
+
+Sebagai bukti jumlah, pilih $\delta_f$ dan $\delta_g$ masing-masing bagi toleransi $\varepsilon/2$. Ambil $\delta$ terkecil di antara keduanya. Untuk $|x-a|<\delta$,
+
+```math
+\begin{aligned}
+|(f+g)(x)-(f+g)(a)|
+&=|f(x)-f(a)+g(x)-g(a)|\\
+&\le |f(x)-f(a)|+|g(x)-g(a)|\\
+&<\varepsilon.
+\end{aligned}
+```
+
+Untuk selisih, gunakan bentuk yang sama. Untuk kelipatan $c\ne0$, pilih toleransi $\varepsilon/|c|$ bagi $f$. Jika $c=0$, fungsinya konstan nol.
+
+##### 2.3 Produk
+
+Kita tidak boleh menganggap $f(x)$ dan $g(x)$ sebagai konstanta. Gunakan identitas aljabar berikut:
+
+```math
+f(x)g(x)-f(a)g(a)
+=f(x)[g(x)-g(a)]+g(a)[f(x)-f(a)].
+```
+
+Dari kontinuitas $f$, ada $\delta_0$ sehingga $|f(x)|<M=1+|f(a)|$ pada lingkungan tersebut.
+
+Untuk sembarang $\varepsilon>0$, pilih $\delta_g$ bagi toleransi $\varepsilon/(2M)$, dan $\delta_f$ bagi toleransi
+
+```math
+\frac{\varepsilon}{2(1+|g(a)|)}.
+```
+
+Ambil $\delta=\min\{\delta_0,\delta_f,\delta_g\}$. Lalu
+
+```math
+\begin{aligned}
+|f(x)g(x)-f(a)g(a)|
+&\le M|g(x)-g(a)|+|g(a)||f(x)-f(a)|\\
+&<\frac{\varepsilon}{2}
+ +\frac{|g(a)|\varepsilon}{2(1+|g(a)|)}
+\le\varepsilon.
+\end{aligned}
+```
+
+Jadi produk kontinu. Hasil ini juga dapat diperoleh langsung dari hukum limit, jika titik yang diperiksa adalah titik akumulasi.
+
+Dengan pengulangan perkalian dan penjumlahan, setiap polinomial real kontinu pada seluruh $\mathbb R$.
+
+##### 2.4 Penyebut tidak boleh mendekati nol
+
+Jika $g$ kontinu di $a$ dan $g(a)\ne0$, gunakan toleransi $|g(a)|/2$. Dalam lingkungan yang dihasilkan,
+
+```math
+|g(x)|\ge |g(a)|-|g(x)-g(a)|>\frac{|g(a)|}{2}.
+```
+
+Maka $g(x)$ bukan nol dan
+
+```math
+\left|\frac1{g(x)}-\frac1{g(a)}\right|
+=\frac{|g(x)-g(a)|}{|g(x)||g(a)|}
+<\frac{2|g(x)-g(a)|}{|g(a)|^2}.
+```
+
+Dengan memilih lebih lanjut toleransi
+
+```math
+\frac{\varepsilon|g(a)|^2}{2}
+```
+
+bagi $g$, kita dapat memastikan bahwa selisih resiprokal kurang dari $\varepsilon$.
+
+Kesimpulan: $1/g$ kontinu di $a$, dan $f/g$ kontinu di $a$ jika $f$ juga kontinu di sana.
+
+Istilah **resiprokal**, dari Latin *reciprocus*, di sini merujuk pada pemetaan $u\mapsto1/u$. Sifat lokal penyebut jauh dari nol merupakan alasan pembagian aman. Hasil ini tidak mengizinkan membagi dengan fungsi yang bernilai nol di titik tersebut.
+
+Sebagai contoh,
+
+```math
+r(x)=\frac{x^2+\sin x}{x^2-4}
+```
+
+kontinu pada $\mathbb R\setminus\{-2,2\}$. Dua titik yang dikeluarkan tidak boleh diselundupkan melalui hukum hasil bagi.
+
+##### 2.5 Komposisi dan pemilihan toleransi dari luar ke dalam
+
+Jika $g:D\to E$ kontinu di $a\in D$ dan $f:E\to\mathbb R$ kontinu di $g(a)$, maka $f\circ g$ kontinu di $a$.
+
+Bukti:
+
+1. Kita ingin membuat $|f(g(x))-f(g(a))|<\varepsilon$.
+2. Kontinuitas fungsi luar $f$ di $g(a)$ memberi $\eta>0$ sehingga untuk setiap $y\in E$, $|y-g(a)|<\eta$ mengakibatkan $|f(y)-f(g(a))|<\varepsilon$.
+3. Gunakan $\eta$ sebagai toleransi keluaran fungsi dalam $g$. Kontinuitas $g$ di $a$ memberi $\delta>0$ sehingga $|x-a|<\delta$ mengakibatkan $|g(x)-g(a)|<\eta$.
+4. Rangkaian kedua implikasi itu menyelesaikan bukti.
+
+Kita bisa menggambar rantainya sebagai
+
+```math
+|x-a|<\delta
+\Longrightarrow
+|g(x)-g(a)|<\eta
+\Longrightarrow
+|f(g(x))-f(g(a))|<\varepsilon.
+```
+
+**Komposisi** berasal dari Latin *componere*, menyusun bersama. Prinsip pentingnya bukan sekadar mengganti huruf. Kita menyambungkan domain keluaran fungsi dalam ke domain masukan fungsi luar.
+
+Contoh: $F(x)=\sqrt{2+\sin(x^2)}$ kontinu pada seluruh $\mathbb R$. Polinomial kontinu, sinus kontinu, dan $2+\sin(x^2)\ge1$, sehingga fungsi akar menerima seluruh keluaran tersebut.
+
+Contoh lain:
+
+```math
+G(x)=\sqrt{x^2-9}.
+```
+
+Domain realnya $(-\infty,-3]\cup[3,\infty)$. Fungsi ini kontinu relatif terhadap domain itu. Titik ujung $-3$ dan $3$ diterima justru karena akar kontinu dari kanan di nol.
+
+**Jangan menukar titik acuan.** Kontinuitas $f$ di $a$ tidak cukup jika $g(a)\ne a$. Misalkan $g(x)=x+4$ dan fungsi $f(y)$ mempunyai lompatan di $4$, tetapi kontinu di $0$. Meskipun $f$ kontinu di $0$, komposisi $f(g(x))$ dapat terputus di $x=0$.
+
+##### 2.6 Limit fungsi dalam, tidak harus kontinu pada titik
+
+Bila $\lim_{x\to a}g(x)=\ell$ dan $f$ kontinu di $\ell$ relatif terhadap domain yang mencakup semua keluaran relevan $g(x)$, maka
+
+```math
+\lim_{x\to a}f(g(x))=f(\ell).
+```
+
+Urutan toleransinya sama dengan bukti komposisi. Tidak diperlukan nilai $g(a)$.
+
+Jika $f$ tidak kontinu di $\ell$, kesimpulan dapat gagal. Ambil $g(x)=x^2$ dan
+
+```math
+f(y)=
+\begin{cases}
+8,&y=0,\\
+0,&y\ne0.
+\end{cases}
+```
+
+Untuk $x\ne0$, $f(g(x))=0$, maka limitnya nol. Tetapi $f(\lim_{x\to0}g(x))=f(0)=8$.
+
+Perbedaan antara nilai khusus dan limit tidak dapat dihilangkan dengan notasi komposisi.
+
+#### 3. Tanda, nilai mutlak, dan dekomposisi
+
+##### 3.1 Teorema pelestarian tanda lokal
+
+Jika $f$ kontinu di $a$ dan $f(a)>0$, maka $f$ positif pada lingkungan cukup kecil dari $a$ di dalam domain.
+
+Buktinya: tetapkan $\varepsilon=f(a)/2$. Kontinuitas memberikan
+
+```math
+|f(x)-f(a)|<\frac{f(a)}2.
+```
+
+Dari sini,
+
+```math
+f(x)>f(a)-\frac{f(a)}2=\frac{f(a)}2>0.
+```
+
+Bila $f(a)<0$, terapkan hasil tersebut pada $-f$.
+
+Syarat $f(a)\ne0$ penting. Fungsi $f(x)=x$ kontinu di nol, tetapi berubah tanda dalam setiap lingkungan dua sisi nol.
+
+Sebagai penerapan, jika $h$ kontinu dan $h(a)>0$, akar $\sqrt{h(x)}$ benar-benar mempunyai domain yang mencakup lingkungan relatif cukup kecil. Jika $h(a)\ne0$, penyebut $h(x)$ juga aman di lingkungan tersebut.
+
+Tetapi jika $h(a)=0$, kita tidak boleh menyimpulkan tanda di sekitar $a$. Contoh $h(x)=x^2$ dan $h(x)=-x^2$ memiliki nilai sama di nol, tetapi tanda di titik selain nol berlawanan.
+
+##### 3.2 Kontinuitas nilai mutlak
+
+Pertidaksamaan segitiga terbalik menyatakan
+
+```math
+\bigl||u|-|v|\bigr|\le|u-v|.
+```
+
+Jika $f$ kontinu di $a$, maka
+
+```math
+\bigl||f(x)|-|f(a)|\bigr|\le|f(x)-f(a)|.
+```
+
+Satu pilihan $\delta$ bagi $f$ langsung bekerja bagi $|f|$.
+
+Namun implikasi balik salah. Ambil $f(x)=1$ pada bilangan rasional dan $f(x)=-1$ pada bilangan irasional. Fungsi $|f|=1$ kontinu di mana-mana. Fungsi $f$ tidak kontinu di mana pun.
+
+Nilai mutlak membuang informasi tanda. Oleh karena itu transformasi kontinu tidak harus mempertahankan semua diskontinuitas masukannya.
+
+##### 3.3 Bagian positif, negatif, maksimum, dan minimum
+
+Untuk bilangan real $u,v$, identitas berikut dapat dibuktikan dengan membedakan kasus $u\ge v$ dan $u<v$:
+
+```math
+\max(u,v)=\frac{u+v+|u-v|}{2},
+\qquad
+\min(u,v)=\frac{u+v-|u-v|}{2}.
+```
+
+Jika $f$ dan $g$ kontinu, kedua fungsi maksimum dan minimum titik demi titik juga kontinu.
+
+Kita dapat memecah fungsi real menjadi dua fungsi nonnegatif:
+
+```math
+f^+(x)=\max(f(x),0),\qquad
+f^-(x)=\max(-f(x),0).
+```
+
+Dengan demikian,
+
+```math
+f=f^+-f^-,
+\qquad
+|f|=f^++f^-.
+```
+
+Keduanya kontinu jika $f$ kontinu. Kita menggunakan konvensi $f^-\ge0$; sebagian buku memakai istilah bagian negatif bagi $\min(f,0)$ yang bernilai nonpositif.
+
+Contoh: $f(x)=x-2$. Maka $f^+(x)=0$ bila $x\le2$, dan $f^+(x)=x-2$ bila $x>2$. Nilai patahan di $2$ adalah nol dari kedua bagian.
+
+Operasi pembatasan nilai, atau *clamp*, adalah penerapan maksimum dan minimum:
+
+```math
+C(x)=\min(5,\max(-1,x)).
+```
+
+Fungsi ini kontinu. Ia membatasi semua masukan agar keluarannya berada di antara $-1$ dan $5$. Kontinuitas tidak menentukan apakah grafiknya mempunyai sudut tajam; konsep turunan nanti membedakan hal tersebut.
+
+##### 3.4 Bagian genap dan ganjil
+
+Misalkan $D$ simetris terhadap nol, artinya $x\in D$ mengakibatkan $-x\in D$. Jika $f:D\to\mathbb R$ kontinu, definisikan
+
+```math
+E(x)=\frac{f(x)+f(-x)}2,\qquad
+O(x)=\frac{f(x)-f(-x)}2.
+```
+
+Jelas $E+O=f$. Dengan mengganti $x$ oleh $-x$, kita mendapatkan
+
+```math
+E(-x)=E(x),\qquad O(-x)=-O(x).
+```
+
+Jadi $E$ genap dan $O$ ganjil. Karena $x\mapsto -x$ kontinu, komposisi $f(-x)$ kontinu; hukum jumlah dan kelipatan memastikan $E,O$ kontinu.
+
+Dekomposisi ini unik: bila $f=U+V$ dengan $U$ genap dan $V$ ganjil, maka $f(-x)=U(x)-V(x)$. Menjumlahkan dan mengurangkan kedua persamaan memaksa $U=E$ dan $V=O$.
+
+##### 3.5 Kontinuitas aditif di satu titik
+
+Misalkan $A:\mathbb R\to\mathbb R$ memenuhi $A(x+y)=A(x)+A(y)$. Jika $A$ kontinu di nol, maka ia kontinu di setiap $a$ karena
+
+```math
+A(x)-A(a)=A(x-a).
+```
+
+Dari sifat aditif, $A(0)=0$. Ketika $x\to a$, $x-a\to0$, sehingga $A(x-a)\to0$.
+
+Ini contoh keadaan khusus saat sifat lokal benar-benar berpindah ke seluruh domain. Bukan kontinuitas saja yang melakukannya, melainkan identitas aditif tambahan.
+
+#### 4. Memperluas domain dan menyambungkan bagian fungsi
+
+##### 4.1 Diskontinuitas terhapus
+
+Jika $a$ adalah titik akumulasi dari domain dan limit berlubang $L$ berhingga ada, kita dapat menetapkan nilai baru $F(a)=L$, serta $F(x)=f(x)$ di titik lain.
+
+Maka $F$ kontinu di $a$ karena limit berlubang tetap $L$, dan nilai yang baru juga $L$. Jika $f(a)$ sebelumnya ada tetapi berbeda dari $L$, keadaan tersebut disebut **diskontinuitas terhapus** (*removable discontinuity*).
+
+Contoh:
+
+```math
+f(x)=
+\begin{cases}
+\dfrac{x^2-16}{x-4},&x\ne4,\\
+10,&x=4.
+\end{cases}
+```
+
+Untuk $x\ne4$, fungsi sama dengan $x+4$. Limitnya $8$ di $4$, tetapi $f(4)=10$. Ganti nilai khusus menjadi $8$. Fungsi hasilnya persis $x+4$ pada seluruh $\mathbb R$.
+
+Perhatikan bahwa kita membangun fungsi baru. Fungsi asli tetap mempunyai nilai $10$ di $4$.
+
+##### 4.2 Osilasi dapat mereda atau tidak
+
+Pertimbangkan dua fungsi yang semula hanya didefinisikan untuk $x\ne0$:
+
+```math
+u(x)=\cos(1/x),\qquad
+v(x)=x^2\cos(1/x).
+```
+
+Untuk $u$, pilih dua barisan:
+
+```math
+x_n=\frac1{2n\pi},\qquad
+y_n=\frac1{(2n+1)\pi}.
+```
+
+Keduanya menuju nol. Tetapi $u(x_n)=1$ dan $u(y_n)=-1$, sehingga limit tidak ada. Tidak ada nilai khusus yang bisa membuatnya kontinu di nol.
+
+Untuk $v$,
+
+```math
+|v(x)|\le x^2.
+```
+
+Limitnya nol melalui teorema apit. Jika kita definisikan $v(0)=0$, fungsi hasilnya kontinu di nol.
+
+Istilah **osilasi** dari Latin *oscillare* berkaitan dengan gerak berayun. Osilasi cepat sendiri tidak memastikan kegagalan limit: amplitudonya menentukan apakah nilai fungsi masih berada dalam pita toleransi yang semakin kecil.
+
+##### 4.3 Lemma penyambungan dua fungsi
+
+Misalkan $g$ kontinu di $[a,b]$, $h$ kontinu di $[b,c]$, dengan $a<b<c$ dan $g(b)=h(b)$. Definisikan
+
+```math
+F(x)=
+\begin{cases}
+g(x),&a\le x\le b,\\
+h(x),&b\le x\le c.
+\end{cases}
+```
+
+Definisi konsisten di $b$ karena kedua nilai sama. Jauh dari $b$, kontinuitas berasal dari salah satu bagian. Di $b$, pilih $\delta_g$ untuk kontinuitas dari kiri dan $\delta_h$ untuk kontinuitas dari kanan. Dengan $\delta=\min\{\delta_g,\delta_h\}$, kedua bagian memenuhi toleransi keluaran yang sama.
+
+Jadi $F$ kontinu pada $[a,c]$.
+
+Contoh desain: suatu fungsi kenaikan bernilai $x^2+1$ pada $[0,2]$, lalu berubah menjadi $mx+3$ pada $[2,5]$. Cari nilai $m$ agar kedua bagian tersambung kontinu.
+
+Nilai bagian pertama di $2$ adalah $5$. Bagian kedua di $2$ adalah $2m+3$. Karena harus sama,
+
+```math
+2m+3=5\quad\Longrightarrow\quad m=1.
+```
+
+Kita tidak menyamakan turunan. Yang diperlukan saat ini hanyalah kecocokan nilai batas.
+
+##### 4.4 Interval tertutup dapat diperluas secara konstan
+
+Bila $f$ kontinu pada $[a,b]$, kita dapat memperluasnya ke seluruh $\mathbb R$:
+
+```math
+F(x)=
+\begin{cases}
+f(a),&x<a,\\
+f(x),&a\le x\le b,\\
+f(b),&x>b.
+\end{cases}
+```
+
+Kedua sambungan cocok, maka $F$ kontinu.
+
+Pernyataan serupa tidak otomatis berlaku untuk interval terbuka. Fungsi $f(x)=1/x$ kontinu di $(0,1)$, tetapi tidak ada fungsi kontinu real pada seluruh $\mathbb R$ yang menyamai $f$ pada interval tersebut. Alasannya: keluaran tidak mempunyai limit berhingga di nol.
+
+Ada pula fungsi yang terbatas pada interval terbuka namun tidak dapat diperluas secara kontinu ke penutupnya, misalnya $\sin(1/x)$ pada $(0,1)$. Jadi keterbatasan saja tidak cukup.
+
+Jika $a,b$ tidak berada pada domain, perlu dibuktikan limit satu sisi berhingga di kedua ujung sebelum memilih nilainya.
+
+#### 5. Diskontinuitas yang tidak terlihat dari grafik biasa
+
+##### 5.1 Diskontinuitas padat dan kontinuitas pada satu titik
+
+Rasional dan irasional keduanya rapat di $\mathbb R$. Artinya, setiap interval terbuka yang tidak kosong memuat anggota kedua himpunan.
+
+Definisikan fungsi berikut untuk suatu $c\in\mathbb R$:
+
+```math
+F_c(x)=
+\begin{cases}
+|x-c|,&x\in\mathbb Q,\\
+0,&x\notin\mathbb Q.
+\end{cases}
+```
+
+Di $c$, nilai fungsi selalu nol, dan $|F_c(x)|\le |x-c|$, sehingga kontinu di $c$.
+
+Di $a\ne c$, barisan rasional menuju $a$ memiliki keluaran yang menuju $|a-c|>0$, sementara barisan irasional menuju $a$ memiliki keluaran nol. Limit tidak ada.
+
+Fungsi ini kontinu tepat pada satu titik yang kita pilih.
+
+Inilah masalah jika memakai panduan gambar saja. Tidak ada garis kurva biasa yang bisa menggambarkan dua perilaku rapat secara akurat dalam resolusi berhingga.
+
+##### 5.2 Fungsi Thomae
+
+Definisikan
+
+```math
+T(x)=
+\begin{cases}
+1/q,&x=p/q\text{ dalam bentuk paling sederhana},\ q>0,\\
+0,&x\notin\mathbb Q.
+\end{cases}
+```
+
+Pada setiap interval terbatas, hanya ada berhingga banyak bilangan rasional dengan penyebut paling besar $N$. Alasannya, untuk setiap $q\le N$ hanya berhingga banyak pembilang bulat yang membuat $p/q$ berada dalam interval itu.
+
+Periksa limit di sembarang $a$. Pilih $N$ sehingga $1/N<\varepsilon$. Dalam interval $[a-1,a+1]$, singkirkan daftar berhingga rasional yang berpenyebut paling besar $N$, kecuali $a$ jika ia termasuk daftar. Ada suatu lingkungan berlubang cukup kecil dari $a$ yang tidak memuat satu pun anggota tersisa itu.
+
+Maka untuk setiap $x\ne a$ dalam lingkungan tersebut, $T(x)=0$ jika irasional, atau $T(x)<1/N<\varepsilon$ jika rasional.
+
+Jadi
+
+```math
+\lim_{x\to a}T(x)=0
+\qquad\text{untuk setiap }a\in\mathbb R.
+```
+
+Jika $a$ irasional, $T(a)=0$ dan fungsi kontinu. Jika $a=p/q$ rasional, $T(a)=1/q>0$, sehingga diskontinuitasnya terhapus pada titik itu.
+
+Berbeda dari fungsi indikator rasional, tinggi tonjolan Thomae tidak seragam. Hanya tonjolan yang cukup tinggi perlu disingkirkan untuk suatu toleransi tertentu.
+
+##### 5.3 Diskontinuitas pada barisan titik yang terakumulasi
+
+Misalkan $S=\{1/3^n:n\in\mathbb N,\ n\ge1\}$. Definisikan
+
+```math
+g(x)=
+\begin{cases}
+x,&x\in S,\\
+0,&x\notin S.
+\end{cases}
+```
+
+Setiap titik anggota $S$ memiliki lingkungan yang tidak mengandung anggota $S$ lain. Di titik itu, nilai khususnya positif tetapi limitnya nol. Diskontinuitas terhapus.
+
+Di nol, $|g(x)|\le|x|$, maka kontinu.
+
+Di setiap titik lain, ada lingkungan bebas anggota $S$, sehingga fungsi identik nol di sana. Jadi himpunan diskontinuitas tepat $S$.
+
+Sekarang ubah tinggi tonjolan menjadi satu:
+
+```math
+h(x)=
+\begin{cases}
+1,&x\in S,\\
+0,&x\notin S.
+\end{cases}
+```
+
+Di nol, barisan anggota $S$ memberi keluaran satu, sementara barisan negatif menuju nol memberi keluaran nol. Jadi $h$ terputus pula di nol. Himpunan diskontinuitasnya $S\cup\{0\}$.
+
+##### 5.4 Membersihkan seluruh diskontinuitas terhapus sekaligus
+
+Jika fungsi $f:\mathbb R\to\mathbb R$ memiliki limit berlubang berhingga di setiap $x$, definisikan
+
+```math
+G(x)=\lim_{y\to x}f(y).
+```
+
+Kita akan menunjukkan bahwa $G$ kontinu, meskipun $f$ dapat memiliki tak berhingga banyak diskontinuitas.
+
+Ambil $a\in\mathbb R$ dan $\varepsilon>0$. Dari definisi $G(a)$, ada $r>0$ sehingga
+
+```math
+0<|t-a|<r
+\Longrightarrow |f(t)-G(a)|<\frac{\varepsilon}{2}.
+```
+
+Jika $|x-a|<r/2$ dan $x\ne a$, kita dapat memilih $t$ cukup dekat dengan $x$ sehingga $t\ne a$ dan $|t-a|<r$. Ketika $t\to x$, limit dari $f(t)$ adalah $G(x)$. Hukum pertidaksamaan limit memberikan
+
+```math
+|G(x)-G(a)|\le\frac{\varepsilon}{2}<\varepsilon.
+```
+
+Untuk $x=a$, selisih langsung nol. Dengan demikian $G$ kontinu di $a$. Karena $a$ sembarang, $G$ kontinu di seluruh $\mathbb R$.
+
+Contoh Thomae menghasilkan $G(x)=0$ di seluruh garis real.
+
+Bahkan fungsi yang memiliki limit berlubang berhingga di setiap titik tidak dapat terputus **di setiap** titik. Berikut argumen tambahan menggunakan kelengkapan bilangan real yang telah dipelajari pada bab sebelumnya.
+
+Pilih interval tertutup $I_0$ yang panjangnya positif. Pada bagian dalamnya, pilih satu titik $a$. Karena limit berlubang $f$ di $a$ ada, terdapat interval terbuka kecil yang berada dekat $a$, tidak memuat $a$, dan semua keluarannya berbeda kurang dari $1$ satu sama lain. Pilih interval tertutup $I_1$ berpanjang positif di dalam interval terbuka itu.
+
+Ulangi di bagian dalam $I_1$, kali ini dengan batas selisih $1/2$; pilih $I_2$ yang terletak ketat di dalamnya dan panjang paling besar $1/2$. Teruskan menggunakan $1/n$.
+
+Teorema interval tersarang menjamin titik $z$ bersama. Karena setiap interval berikutnya berada ketat di dalam interval sebelumnya, $z$ adalah titik dalam setiap $I_n$. Untuk sembarang $\varepsilon>0$, pilih $n$ sehingga $1/n<\varepsilon$. Seluruh nilai fungsi pada $I_n$ berbeda kurang dari $\varepsilon$ satu sama lain, dan suatu lingkungan $z$ berada dalam $I_n$.
+
+Maka $f$ kontinu di $z$. Bukti juga menunjukkan bahwa setiap interval terbuka mempunyai suatu titik kontinuitas. Kita tidak membuktikan hasil klasifikasi lengkap himpunan diskontinuitas di sini.
+
+#### 6. Kontinuitas pada interval dan batas penerapannya
+
+Suatu fungsi disebut kontinu pada domain $D$ jika ia kontinu relatif terhadap $D$ di semua titik domain.
+
+Jika $D=[a,b]$, kondisi itu terdiri atas:
+
+- kontinuitas dua sisi pada setiap titik dalam $(a,b)$;
+- kontinuitas dari kanan di $a$;
+- kontinuitas dari kiri di $b$.
+
+Jika domain terbuka atau terpecah, perilaku di luar domain bukan bagian dari pernyataan tersebut. Sebagai contoh, $1/x$ kontinu pada domainnya meskipun tidak dapat disambungkan secara kontinu melalui nol.
+
+Teorema interval tertutup yang akan kita pelajari berikutnya mempunyai hipotesis tambahan: **seluruh** interval tertutup harus menjadi domain kontinuitas yang relevan. Kita tidak boleh mengisi celah dalam domain secara diam-diam.
+
+Bandingkan tiga contoh:
+
+- $f(x)=x$ kontinu di $(0,1)$ tetapi tidak mencapai nilai minimum ataupun maksimum di domain itu.
+- $g(x)=1/x$ kontinu pada $(0,1]$, tetapi tidak terbatas di atas.
+- $h(x)=1/x$ kontinu pada $[-1,1]\setminus\{0\}$, tetapi tidak mempunyai akar walaupun mengambil tanda positif serta negatif.
+
+Contoh tersebut tidak membuktikan teorema global. Ia memperingatkan mengapa asumsi interval dan kontinuitas pada seluruh domain penting.
+
+Sebagai alat kerja sebelum memulai pembuktian teorema global, kita memiliki alur berikut:
+
+1. Tentukan titik dan domain.
+2. Jika fungsi merupakan hasil operasi, periksa domain setiap bagian.
+3. Gunakan hukum kontinuitas hanya ketika asumsi terpenuhi.
+4. Di titik sambungan, periksa nilai dari setiap sisi yang relevan.
+5. Jika hendak menunjukkan kegagalan, cari toleransi yang tak dapat dipenuhi atau barisan saksi.
+6. Bedakan pernyataan lokal, pernyataan pada interval, dan pernyataan tentang seluruh domain.
+
+#### 7. Latihan bertahap
+
+Kerjakan tanpa melihat kunci. Untuk soal bukti, tuliskan definisi yang digunakan serta alasan pemilihan toleransi.
+
+##### A. Definisi, toleransi, dan domain
+
+1. Buktikan kontinuitas $f(x)=7-5x$ di $a=3$ dengan memberikan $\delta(\varepsilon)$.
+2. Buktikan kontinuitas $f(x)=x^2$ di $a=5$ tanpa hanya mengutip hukum polinomial.
+3. Buktikan kontinuitas $f(x)=1/(x+2)$ di $a=1$ dengan estimasi penyebut.
+4. Buktikan kontinuitas $\sqrt{2x}$ di $0$ relatif terhadap domain realnya.
+5. Suatu fungsi $f$ didefinisikan pada $D=\{-3\}\cup[1,4]$ dengan $f(-3)=1000$ dan $f(x)=x^2$ pada $[1,4]$. Buktikan kontinuitas di $-3$ dan jelaskan perbedaan dari limit berlubang.
+6. Berikan $\varepsilon_0$ yang menyaksikan kegagalan kontinuitas $f(x)=2$ jika $x<0$, $f(x)=-1$ jika $x\ge0$, di nol.
+7. Jika $f$ kontinu di $a$ dan $f(a)=9$, buktikan bahwa ada lingkungan dengan $|f(x)|<10$.
+8. Buktikan bahwa jika $f$ kontinu di $a$, untuk setiap $\eta>0$ terdapat lingkungan tempat $|f(x)-f(y)|<\eta$ untuk setiap dua masukan $x,y$.
+9. Apakah memeriksa $f(a+1/n)\to f(a)$ cukup untuk membuktikan kontinuitas? Berikan contoh penyangkal.
+
+##### B. Aljabar dan komposisi
+
+10. Tentukan domain kontinuitas $r(x)=(x^2+4)/(x^2+x-6)$.
+11. Tentukan domain dan kontinuitas $F(x)=\sqrt{7-2x}$.
+12. Tentukan domain dan kontinuitas $G(x)=1/\sqrt{x^2-16}$.
+13. Buktikan bahwa $\cos(\sin(x^2)+3x)$ kontinu pada seluruh domain real.
+14. Misalkan $f,g$ kontinu di $a$, tetapi $g(a)=0$. Berikan contoh ketika $f/g$ dapat diperluas kontinu di $a$, dan contoh ketika tidak dapat.
+15. Buktikan kontinuitas $H(x)=\sqrt{1+x^2}$ dengan merasionalisasi selisih terhadap $H(a)$; temukan pilihan $\delta$.
+16. Berikan fungsi kontinu luar $f$, fungsi dalam $g$ yang tidak didefinisikan di nol, dan limit $\lim_{x\to0}f(g(x))$ yang dapat dihitung tanpa mengisi $g(0)$.
+17. Buat contoh ketika $g$ dan $f$ sama-sama kontinu di nol, tetapi $f\circ g$ tidak kontinu di nol karena $g(0)\ne0$.
+18. Buktikan dari definisi bahwa $f(x)=x^3$ kontinu di setiap $a$ dengan pilihan $\delta$ eksplisit.
+
+##### C. Tanda, dekomposisi, dan penyambungan
+
+19. Jika $f$ kontinu di $a$ dan $f(a)=-12$, buktikan adanya lingkungan dengan $f(x)<-6$.
+20. Berikan contoh yang menunjukkan bahwa tanda fungsi tidak harus tetap di sekitar titik nolnya.
+21. Jelaskan mengapa $1/(3+f(x))$ kontinu di $a$ apabila $f(a)\ne-3$ dan $f$ kontinu di sana.
+22. Buktikan identitas $\bigl||u|-|v|\bigr|\le|u-v|$.
+23. Untuk $f(x)=x^2-4$, tulis $f^+$ dan $f^-$ secara potongan dan buktikan kontinuitasnya.
+24. Untuk $f(x)=x^3-2x^2+x+5$, temukan bagian genap dan ganjil, serta periksa hasil penjumlahannya.
+25. Buktikan bahwa jika fungsi aditif $A$ kontinu di suatu titik $b$, ia kontinu di nol dan kemudian pada seluruh $\mathbb R$.
+26. Tentukan parameter $k$ agar fungsi $f(x)=x^2-1$ untuk $x\le2$ dan $f(x)=kx+1$ untuk $x>2$ kontinu di $2$.
+27. Tentukan $m,b$ agar fungsi yang sama dengan $m x+b$ pada $[1,4]$, dengan $x^2$ pada $(-\infty,1]$, dan dengan $2x+1$ pada $[4,\infty)$ kontinu di kedua sambungan.
+28. Perluas secara konstan fungsi $f(x)=2x-x^2$ dari $[1,3]$ ke seluruh $\mathbb R$.
+29. Berikan contoh fungsi kontinu dan terbatas pada $(0,1)$ yang tidak mempunyai perluasan kontinu ke $[0,1]$.
+
+##### D. Lubang, osilasi, dan bukti konseptual
+
+30. Tentukan nilai khusus $c$ agar $f(x)=(x^2-25)/(x-5)$ jika $x\ne5$ dan $f(5)=c$ kontinu.
+31. Apakah $f(x)=|x-3|/(x-3)$ dapat diperluas secara kontinu di $3$?
+32. Untuk $f(x)=(x-2)^3\sin(1/(x-2))$ jika $x\ne2$, cari nilai di $2$ agar kontinu dan buktikan.
+33. Buat dua barisan yang membuktikan bahwa $\cos(2/x)$ tidak mempunyai limit di nol.
+34. Buat fungsi yang hanya kontinu di $a=7$ dengan memakai kepadatan rasional dan irasional.
+35. Untuk fungsi Thomae $T$, tentukan kontinuitas di $2/7$ dan di $\sqrt5$. Apa nilai limitnya pada kedua titik?
+36. Definisikan $S=\{2^{-n}:n=1,2,\ldots\}$. Buat fungsi yang terputus tepat pada $S$, tetapi kontinu di nol.
+37. Ubah contoh sebelumnya agar ia juga terputus di nol. Buktikan tidak ada titik diskontinuitas lain.
+38. Misalkan $|f(x)|\le|g(x)|$ untuk semua $x\in D$, $g$ kontinu di $a\in D$, dan $g(a)=0$. Buktikan kontinuitas $f$ di $a$.
+39. Jika semua limit berlubang $\lim_{t\to x}f(t)$ ada dan berhingga, jelaskan mengapa fungsi hasil pengisian ulang semua nilai bersifat kontinu.
+40. Berikan contoh fungsi kontinu pada domainnya yang mengambil nilai negatif dan positif, tetapi tidak mempunyai akar. Jelaskan asumsi yang tidak terpenuhi jika hendak menerapkan teorema nilai antara pada interval.
+
+#### 8. Pembahasan latihan
+
+1. Selisihnya $5|x-3|$. Pilih $\delta=\varepsilon/5$.
+
+2. Jika $|x-5|<1$, maka $|x+5|<11$. Jadi $|x^2-25|<11|x-5|$. Pilih $\delta=\min\{1,\varepsilon/11\}$.
+
+3. Jika $|x-1|<1$, maka $|x+2|>2$. Karena
+
+```math
+\left|\frac1{x+2}-\frac13\right|
+=\frac{|x-1|}{3|x+2|}<\frac{|x-1|}{6},
+```
+
+cukup pilih $\delta=\min\{1,6\varepsilon\}$.
+
+4. Domain $[0,\infty)$. Untuk $0\le x<\varepsilon^2/2$, $\sqrt{2x}<\varepsilon$. Pilih $\delta=\varepsilon^2/2$.
+
+5. Untuk $\delta=1$, hanya masukan $-3$ memenuhi syarat lingkungan. Selisih fungsi nol. Limit berlubang tidak dicari sebagai limit unik karena $-3$ bukan titik akumulasi.
+
+6. Pilih $\varepsilon_0=1$. Untuk setiap $\delta>0$, pilih $x=-\delta/2$. Selisih keluaran $|2-(-1)|=3\ge1$. Jadi definisi gagal.
+
+7. Kontinuitas memberikan lingkungan dengan $|f(x)-9|<1$. Maka $|f(x)|\le9+|f(x)-9|<10$.
+
+8. Pilih lingkungan bagi toleransi $\eta/2$. Pertidaksamaan segitiga menerapkan toleransi pada $f(x)-f(a)$ dan $f(y)-f(a)$ secara terpisah, sehingga jumlahnya kurang dari $\eta$.
+
+9. Tidak cukup. Gunakan $a=0$ dan $f(x)=1$ jika $x<0$, $f(x)=0$ jika $x\ge0$. Semua $f(1/n)=f(0)=0$, tetapi $f(-1/n)=1\not\to0$.
+
+10. Penyebut $(x+3)(x-2)$. Domain $\mathbb R\setminus\{-3,2\}$. Kontinu di seluruh domain oleh hukum hasil bagi polinomial.
+
+11. Syarat $7-2x\ge0$, sehingga $x\le7/2$. Kontinu pada $(-\infty,7/2]$, termasuk ujung $7/2$, karena masukan bagi fungsi akar mendekati nol dari sisi nonnegatif.
+
+12. Karena akar berada pada penyebut, $x^2-16>0$, bukan sekadar $\ge0$. Domain $(-\infty,-4)\cup(4,\infty)$. Kontinu pada domain.
+
+13. Polinomial, fungsi sinus, jumlah, dan kosinus semuanya kontinu di domain yang relevan. Semua keluaran dapat menjadi masukan kosinus. Terapkan hukum komposisi.
+
+14. Di $a=0$, $f(x)=x^2$, $g(x)=x$ memberi hasil bagi $x$ untuk $x\ne0$ dan dapat diisi dengan nol. Sebaliknya $f(x)=1$, $g(x)=x$ menghasilkan $1/x$ yang tidak memiliki limit real berhingga pada nol.
+
+15. Rasionalisasi:
+
+```math
+|H(x)-H(a)|=
+\frac{|x-a||x+a|}{\sqrt{1+x^2}+\sqrt{1+a^2}}.
+```
+
+Penyebut paling kecil $2$. Bila $|x-a|<1$, berlaku $|x+a|<1+2|a|$. Pilih
+
+```math
+\delta=\min\left\{1,\frac{2\varepsilon}{1+2|a|}\right\}.
+```
+
+16. Ambil $g(x)=(x^2-4x)/x=x-4$ untuk $x\ne0$, dengan $f(y)=y^2$. Limit fungsi dalam adalah $-4$, sehingga limit komposisi $16$ tanpa menentukan $g(0)$.
+
+17. Ambil $g(x)=x+1$. Definisikan $f(y)=0$ bila $y<1$ dan $f(y)=2$ bila $y\ge1$. Fungsi $f$ kontinu di nol, dan $g$ kontinu di nol. Komposisi memiliki lompatan di nol karena $g(0)=1$.
+
+18. Selisih $x^3-a^3=(x-a)(x^2+ax+a^2)$. Bila $|x-a|<1$, berlaku $|x|<|a|+1$. Pilih konstanta positif
+
+```math
+M=(|a|+1)^2+|a|(|a|+1)+a^2.
+```
+
+Maka $|x^3-a^3|\le M|x-a|$. Pilih $\delta=\min\{1,\varepsilon/M\}$.
+
+19. Pilih toleransi $6$, sehingga $|f(x)+12|<6$. Ini mengakibatkan $f(x)<-6$.
+
+20. $f(x)=x$ di nol. Setiap lingkungan dua sisi memuat nilai positif dan negatif.
+
+21. Fungsi $g(x)=3+f(x)$ kontinu dan $g(a)\ne0$. Teorema resiprokal memastikan $1/g$ kontinu di $a$ relatif terhadap domain bersama tempat $g$ tidak nol.
+
+22. Pertidaksamaan segitiga memberi $|u|\le|u-v|+|v|$ sehingga $|u|-|v|\le|u-v|$. Tukar $u,v$ untuk memperoleh $|v|-|u|\le|u-v|$. Gabungkan keduanya.
+
+23. Bentuk potongan:
+
+```math
+f^+(x)=
+\begin{cases}
+x^2-4,&|x|\ge2,\\
+0,&|x|<2,
+\end{cases}
+\qquad
+f^-(x)=
+\begin{cases}
+0,&|x|\ge2,\\
+4-x^2,&|x|<2.
+\end{cases}
+```
+
+Pada $x=\pm2$ semua nilai sambungan nol. Kontinuitas juga langsung berasal dari $\max(f,0)$ dan $\max(-f,0)$.
+
+24. Bagian genap $E(x)=-2x^2+5$; bagian ganjil $O(x)=x^3+x$. Jumlahnya persis fungsi semula.
+
+25. Dari aditivitas, $A(b+t)-A(b)=A(t)$ dan $A(0)=0$. Kontinuitas di $b$ memberi $A(t)\to0$ ketika $t\to0$. Jadi kontinu di nol; dengan $A(x)-A(a)=A(x-a)$, kontinu di setiap $a$.
+
+26. Nilai kiri di $2$ adalah $3$. Limit kanan $2k+1$. Samakan: $2k+1=3$, jadi $k=1$.
+
+27. Di $1$, $m+b=1$. Di $4$, $4m+b=9$. Selisih memberi $3m=8$, sehingga $m=8/3$ dan $b=-5/3$. Kedua sambungan cocok.
+
+28. Nilainya $f(1)=1$, $f(3)=-3$. Tetapkan fungsi sama dengan $1$ bagi $x<1$, sama dengan $2x-x^2$ pada $[1,3]$, dan sama dengan $-3$ bagi $x>3$. Lemma penyambungan berlaku.
+
+29. $\cos(1/x)$ pada $(0,1)$ terbatas dan kontinu. Dua barisan menuju nol memberi keluaran $1$ dan $-1$, sehingga tidak memiliki perluasan kontinu di nol.
+
+30. Di luar $5$, fungsi sama dengan $x+5$, sehingga nilai yang diperlukan $c=10$.
+
+31. Tidak. Untuk $x<3$, hasil bagi $-1$; untuk $x>3$, hasil bagi $1$. Dua limit sisi tidak sama.
+
+32. Pilih $f(2)=0$. Karena $|f(x)|\le |x-2|^3$, untuk $|x-2|<\varepsilon^{1/3}$ selisih keluaran kurang dari $\varepsilon$.
+
+33. Ambil $x_n=2/(2n\pi)$ dan $y_n=2/((2n+1)\pi)$. Keduanya menuju nol, tetapi keluaran masing-masing $1$ dan $-1$.
+
+34. Pilih $f(x)=|x-7|$ pada rasional dan nol pada irasional. Di $7$, gunakan batas $|f(x)|\le|x-7|$. Di titik $a\ne7$, dua barisan dari himpunan rapat memberi limit berbeda $|a-7|$ dan nol.
+
+35. Limit di kedua titik adalah nol. Pada $2/7$ nilai fungsi $1/7$, jadi terputus. Pada $\sqrt5$ nilai nol, jadi kontinu.
+
+36. Tetapkan $g(x)=x$ jika $x\in S$, dan nol di luar $S$. Pada setiap anggota $S$, nilai positif tetapi limit nol. Di nol berlaku $|g(x)|\le|x|$. Di titik lain terdapat lingkungan bebas $S$, sehingga kontinu.
+
+37. Tetapkan $h(x)=1$ jika $x\in S$, dan nol di luar $S$. Di nol, barisan $2^{-n}$ memberi keluaran satu sedangkan $-2^{-n}$ memberi nol. Di setiap titik bukan anggota $S$ dan bukan nol, lingkungan yang bebas $S$ masih ada. Maka tidak ada diskontinuitas tambahan.
+
+38. Syarat pada $a$ memberi $|f(a)|\le0$, jadi $f(a)=0$. Kontinuitas $g$ memberi $|g(x)|=|g(x)-g(a)|<\varepsilon$ dalam suatu lingkungan. Maka $|f(x)-f(a)|\le|g(x)|<\varepsilon$.
+
+39. Definisikan $G(a)=\lim_{t\to a}f(t)$. Ambil lingkungan berlubang dari $a$ yang semua $f(t)$-nya berjarak kurang dari $\varepsilon/2$ terhadap $G(a)$. Jika $x$ berada di lingkungan setengah lebar tersebut dan $x\ne a$, masukan yang cukup dekat $x$ tetap berada pada lingkungan berlubang semula. Setelah diambil limit ke $x$, $|G(x)-G(a)|\le\varepsilon/2<\varepsilon$. Jika $x=a$, selisih nol. Ini berlaku di semua $a$.
+
+40. $f(x)=1/x$ pada $\mathbb R\setminus\{0\}$. Ia mengambil $-1$ di $-1$ dan $1$ di $1$, tanpa akar. Interval $[-1,1]$ tidak seluruhnya termuat dalam domain kontinu fungsi, sehingga hipotesis teorema nilai antara tidak terpenuhi.
+
+#### 9. Evaluasi mandiri Bab 3.1 A
+
+Kerjakan sepuluh soal berikut. Untuk setiap soal, alokasikan empat poin: satu untuk definisi/domain yang benar, dua untuk argumen atau perhitungan, satu untuk kesimpulan dan batasnya.
+
+1. Buktikan kontinuitas $f(x)=4x^2-1$ di $a=-3$ menggunakan $\delta(\varepsilon)$ eksplisit.
+2. Buktikan bahwa $f(x)=1/(2x-5)$ kontinu di $x=4$. Estimasikan penyebut.
+3. Jelaskan kontinuitas $f(x)=\sqrt{3-x}$ pada domainnya, termasuk $x=3$. Berikan bukti langsung di ujung tersebut.
+4. Diberikan fungsi $u$ yang kontinu di $a$ dengan $u(a)=-4$. Buktikan bahwa ada lingkungan tempat $|u(x)|>2$. Jelaskan konsekuensi pada $1/u$.
+5. Tentukan $c,d$ agar fungsi $F$ yang sama dengan $x^2+2$ untuk $x\le1$, $cx+d$ untuk $1<x<3$, dan $2x-1$ untuk $x\ge3$ kontinu pada seluruh $\mathbb R$.
+6. Temukan bagian genap dan ganjil $f(x)=3x^5-2x^4+x^2-8$, lalu buktikan kontinuitas keduanya.
+7. Tentukan perluasan kontinu di nol bagi $g(x)=x\sin(3/x)$, atau buktikan jika mustahil. Buktikan juga bahwa $\sin(3/x)$ tidak dapat diperluas kontinu di nol.
+8. Buat fungsi yang terputus tepat pada bilangan rasional, tetapi memiliki limit berlubang pada setiap titik. Jelaskan mengapa nilai limit berbeda dari nilai fungsi di titik yang terputus.
+9. Misalkan $\lim_{x\to a}g(x)=L$, $g(x)$ mungkin tidak mempunyai nilai di $a$, dan $f$ kontinu di $L$. Buktikan hukum limit komposisi dan tunjukkan dengan contoh bahwa kontinuitas fungsi luar tidak bisa begitu saja dihapus.
+10. Jika $f:\mathbb R\to\mathbb R$ kontinu pada seluruh $\mathbb R\setminus\{0\}$, nilai $f(0)=2$, dan $\lim_{x\to0}f(x)=5$, rancang fungsi kontinu pada seluruh $\mathbb R$ yang menyamai $f$ di luar nol. Jelaskan keunikan nilai baru dan mengapa fungsi asli tidak kontinu.
+
+#### 10. Kunci evaluasi
+
+1. Bila $|x+3|<1$, $|x-3|<7$. Selisih
+
+```math
+|4x^2-1-(4\cdot9-1)|=4|x+3||x-3|<28|x+3|.
+```
+
+Pilih $\delta=\min\{1,\varepsilon/28\}$.
+
+2. Jika $|x-4|<1/2$, maka $|2x-5|>2$. Selisih dengan $f(4)=1/3$ adalah
+
+```math
+\frac{2|x-4|}{3|2x-5|}<\frac{|x-4|}{3}.
+```
+
+Pilih $\delta=\min\{1/2,3\varepsilon\}$.
+
+3. Domain $(-\infty,3]$. Pada titik $x<3$, gunakan kontinuitas akar dan fungsi linear. Di $3$ relatif terhadap domain,
+
+```math
+|f(x)-f(3)|=\sqrt{3-x}=\sqrt{|x-3|}.
+```
+
+Ambil $\delta=\varepsilon^2$.
+
+4. Kontinuitas memberi lingkungan dengan $|u(x)+4|<2$. Karena $-6<u(x)<-2$, maka $|u(x)|>2$ dan penyebut tidak nol. Pembentukan resiprokal $1/u$ sah dalam lingkungan itu dan kontinu di $a$.
+
+5. Sambungan $x=1$ menghasilkan $c+d=3$. Sambungan $x=3$ menghasilkan $3c+d=5$. Maka $2c=2$, sehingga $c=1,d=2$. Kedua persamaan terpenuhi dan polinomial tiap bagian kontinu.
+
+6. Bagian genap $E(x)=-2x^4+x^2-8$; bagian ganjil $O(x)=3x^5$. Keduanya polinomial, maka kontinu di seluruh $\mathbb R$. Penjumlahan mengembalikan fungsi.
+
+7. Untuk $g(0)=0$, batas $|g(x)|\le|x|$ membuktikan kontinu. Untuk fungsi tanpa faktor $x$, pilih
+
+```math
+p_n=\frac3{\pi/2+2n\pi},\qquad
+q_n=\frac3{3\pi/2+2n\pi}.
+```
+
+Keluaran $1$ dan $-1$ sementara kedua barisan menuju nol. Limit tidak ada, sehingga nilai khusus apa pun tidak akan menyambungkan fungsi.
+
+8. Gunakan Thomae: $T(p/q)=1/q$ dalam bentuk sederhana dan $T(x)=0$ bagi irasional. Untuk toleransi tertentu, hanya berhingga banyak rasional penyebut kecil dalam lingkungan terbatas. Singkirkan semua kecuali titik acuan. Limit berlubang nol di setiap titik. Nilai pada rasional $1/q>0$, sehingga terputus tepat di rasional; pada irasional nilainya nol.
+
+9. Ambil $\varepsilon>0$. Kontinuitas $f$ di $L$ memberi $\eta>0$ sehingga setiap keluaran relevan $y$ dengan $|y-L|<\eta$ memenuhi $|f(y)-f(L)|<\varepsilon$. Limit $g$ memberi $\delta>0$ sehingga $0<|x-a|<\delta$ mengakibatkan $|g(x)-L|<\eta$. Gabungkan. Contoh kegagalan: $g(x)=x$, $a=0$, $f(y)=7$ di nol dan nol di tempat lain. Limit komposisi nol, tetapi $f(L)=7$.
+
+10. Definisikan $F(x)=f(x)$ bagi $x\ne0$, dan $F(0)=5$. Karena limit berlubang berhingga tetap $5$, $F$ kontinu di nol; di titik lain fungsi tidak diubah pada lingkungan yang menghindari nol. Nilai $5$ unik karena limit unik. Fungsi asli tidak kontinu sebab $f(0)=2\ne5$.
+
+**Gerbang penguasaan:** capai setidaknya 32 dari 40 poin. Jika soal 1–3 salah, ulangi pembatasan toleransi. Jika soal 4–6 salah, ulangi tanda, hukum aljabar, dan penyambungan. Jika soal 7–10 salah, kembali ke perbedaan antara nilai, limit, domain, dan keberadaan perluasan.
+
+#### 11. Atribusi dan batas pembahasan
+
+- **R4:** Michael Spivak, *Calculus*, edisi keempat, Publish or Perish, 2008, Bab 6, hlm. cetak 115–121 (PDF 134–140), dibaca penuh. Landasan: definisi kontinu, fungsi dengan osilasi dan perluasan, Thomae, hukum aljabar, bukti komposisi, pelestarian tanda lokal, dan keluarga soal tentang dominasi, dekomposisi, kontinuitas aditif, penyangkalan, penyambungan, dan pengisian ulang diskontinuitas terhapus. Definisi relatif dan contoh titik terisolasi dibuat eksplisit sebagai perluasan konseptual. Bukti interval tersarang pada bagian terakhir memakai kelengkapan real dari materi sebelumnya.
+- **R7:** Richard Courant dan Herbert Robbins, revisi Ian Stewart, *What Is Mathematics?*, edisi kedua, Oxford University Press, 1996, Bab VI §4, hlm. cetak 310–312 (PDF 335–337), diperiksa melalui OCR PDF scan. Konsep toleransi, pita grafik, dan status epistemologis definisi kontinuitas merupakan landasan. Teorema global di §5–6 belum dianggap dibahas penuh pada bab ini.
+- Soal, contoh, derivasi, dan susunan penjelasan dibuat orisinal. Soal tidak menyalin rangkaian soal buku sumber. Teorema nilai antara, ekstrem, dan kekompakan dengan pembuktian global akan dibahas pada bab berikutnya.
+
+### Bab CI 3.1 B — Teorema global kontinuitas dan keberadaan solusi
+
+Pada bab sebelumnya kita membuktikan bahwa fungsi kontinu menjaga toleransi keluaran di sekitar satu titik. Tetapi banyak pertanyaan tidak bisa dijawab hanya dengan memeriksa satu lingkungan.
+
+Misalnya, apakah suatu persamaan mempunyai solusi real? Apakah suatu nilai terbesar benar-benar dicapai? Dapatkah kita memperkirakan posisi akar dengan jaminan galat?
+
+Kita akan membuktikan tiga teorema fundamental kontinuitas. Ketiganya bergantung pada kelengkapan bilangan real, bukan sekadar gambar grafik.
+
+#### 1. Teorema nilai antara: dari kelengkapan menuju akar
+
+##### 1.1 Pernyataan dan hipotesis
+
+**Teorema nilai antara** (*Intermediate Value Theorem*, IVT). Jika $a<b$, $f:[a,b]\to\mathbb R$ kontinu pada $[a,b]$, dan $c$ terletak di antara $f(a)$ dan $f(b)$, maka ada $r\in[a,b]$ dengan $f(r)=c$.
+
+Bila $f(a)<c<f(b)$ atau $f(b)<c<f(a)$, titik $r$ berada di $(a,b)$. Jika $c=f(a)$ atau $c=f(b)$, endpoint yang bersangkutan sudah merupakan solusi.
+
+Dalam kasus khusus $c=0$ dengan $f(a)<0<f(b)$, hasil ini disebut teorema Bolzano. Nama itu menghormati Bernard Bolzano yang memformalkan keberadaan akar menggunakan sifat bilangan real.
+
+- **Intermediate** berasal dari Latin *intermedius*, berada di tengah.
+- **Teorema keberadaan** memberitahukan bahwa objek yang memenuhi syarat pasti ada. Ia tidak otomatis memberikan rumus objek atau membuktikan keunikannya.
+
+Akan kita buktikan terlebih dahulu kasus tanda berlawanan.
+
+##### 1.2 Bukti menggunakan supremum: akar pertama
+
+Kita gunakan aksioma batas atas terkecil: setiap himpunan bilangan real tidak kosong yang terbatas di atas mempunyai supremum real.
+
+Definisikan
+
+```math
+A=\{t\in[a,b]:f(x)<0\text{ untuk setiap }x\in[a,t]\}.
+```
+
+Perhatikan baik-baik arti himpunan ini. Kita tidak sekadar memilih semua titik yang menghasilkan nilai negatif. Kita memilih panjang bagian awal interval yang **seluruhnya** bernilai negatif.
+
+Karena $f(a)<0$, maka $a\in A$. Karena kontinuitas dari kanan dan pelestarian tanda, ada lingkungan awal dengan $f<0$, sehingga $A$ memuat suatu titik lebih besar dari $a$.
+
+Karena $f(b)>0$, kontinuitas dari kiri menjamin lingkungan akhir dengan $f>0$. Tidak ada anggota $A$ dalam lingkungan akhir tersebut.
+
+Himpunan $A$ tidak kosong dan terbatas di atas. Definisikan
+
+```math
+r=\sup A.
+```
+
+Dari kedua lingkungan tadi, $a<r<b$.
+
+Kita perlu membuktikan dua hal: pertama, $f$ negatif pada setiap $x<r$ di interval; kedua, $f(r)=0$.
+
+Untuk $x\in[a,r)$, karena $x<\sup A$, ada $t\in A$ dengan $x<t$. Definisi $A$ mengatakan $f(x)<0$. Maka seluruh $[a,r)$ negatif.
+
+Sekarang ada tiga kemungkinan:
+
+- Jika $f(r)>0$, pelestarian tanda lokal memberikan $f(x)>0$ untuk beberapa titik $x<r$ yang cukup dekat dengan $r$. Ini bertentangan dengan negatifnya seluruh $[a,r)$.
+- Jika $f(r)<0$, pelestarian tanda lokal memberikan lingkungan $r$ dengan $f<0$. Karena seluruh $[a,r)$ juga negatif, kita bisa memperoleh $t>r$ dengan $f<0$ pada $[a,t]$. Ini berarti $t\in A$, bertentangan dengan $r$ sebagai batas atas.
+- Karena kedua tanda bukan nol mustahil, harus berlaku $f(r)=0$.
+
+Bukti selesai. Karena tidak ada akar sebelumnya pada $[a,r)$, bukti sekaligus menunjukkan bahwa $r$ merupakan akar terkecil dalam $[a,b]$.
+
+Kelengkapan dipakai pada langkah menemukan supremum. Jika kita hanya tahu $A$ mempunyai batas atas, belum selesai: tidak setiap himpunan dalam sistem bilangan yang tidak lengkap mempunyai batas atas terkecil dalam sistem tersebut.
+
+Untuk mengubah hasil ini menjadi IVT bagi nilai $c$, gunakan
+
+```math
+g(x)=f(x)-c.
+```
+
+Fungsi $g$ kontinu. Jika $f(a)<c<f(b)$, kedua tanda $g$ berlawanan. Jika urutan terbalik, gunakan $c-f(x)$.
+
+##### 1.3 Versi lain: akar paling kanan yang mengakhiri daerah negatif
+
+Definisikan himpunan berbeda
+
+```math
+B=\{x\in[a,b]: f(x)<0\}.
+```
+
+Himpunan ini memuat semua titik negatif, bukan hanya bagian awal. Ambil $s=\sup B$. Kontinuitas dan dua tanda pada endpoint menjamin $a<s<b$.
+
+Jika $f(s)<0$, titik yang sedikit lebih besar dari $s$ juga negatif, kontradiksi dengan batas atas.
+
+Jika $f(s)>0$, ada lingkungan positif di sekitar $s$. Namun sifat supremum menjamin anggota $B$ di lingkungan tersebut dari kiri, kontradiksi.
+
+Maka $f(s)=0$.
+
+Kedua konstruksi dapat memberikan akar berbeda. Ambil polinomial
+
+```math
+f(x)=(x-1)(x-2)(x-4)
+```
+
+pada $[0,5]$. Akar pertama adalah $1$. Fungsi negatif kembali pada $(2,4)$, sehingga $\sup B=4$.
+
+Jangan menyatakan $\sup B$ selalu akar terbesar. Akar tangensial yang terjadi setelah daerah negatif terakhir bisa lebih besar. Untuk memperoleh akar terbesar secara umum, gunakan himpunan semua akar dan argumen limit berikut: himpunan itu tidak kosong, terbatas, dan titik supremumnya merupakan limit anggota himpunan akar. Kontinuitas memaksa nilai fungsi di supremum tetap nol.
+
+Akar terkecil dan terbesar tidak menjamin adanya akar urutan kedua yang terkecil. Kita akan mengkaji contoh itu pada latihan.
+
+Sebagai penerapan, misalkan $f(a)=f(b)=0$ dan $f(x_0)>0$ untuk suatu $a<x_0<b$. Himpunan akar pada $[a,x_0]$ mempunyai anggota terbesar $u$, dan himpunan akar pada $[x_0,b]$ mempunyai anggota terkecil $v$. Keberadaan ekstrem akar mengikuti argumen supremum di atas dan argumen infimum yang sepadan. Karena $f(x_0)>0$, kita mempunyai $u<x_0<v$. Tidak ada titik nol dalam $(u,v)$, sehingga IVT dan nilai positif di $x_0$ memastikan seluruh $f$ positif pada $(u,v)$.
+
+Demikian pula, jika $f(a)<f(b)$, ambil $v$ sebagai titik pertama tempat $f(v)=f(b)$, lalu $u$ sebagai titik terakhir dalam $[a,v]$ tempat $f(u)=f(a)$. Pada $(u,v)$, fungsi tidak dapat mengambil salah satu nilai batas. Jika suatu nilai lebih kecil dari $f(a)$, IVT pada segmen menuju $v$ memaksa nilai $f(a)$ setelah $u$. Jika suatu nilai lebih besar dari $f(b)$, IVT pada segmen dari $u$ memaksa nilai $f(b)$ sebelum $v$. Kedua hal mustahil. Maka $f(a)<f(x)<f(b)$ pada $(u,v)$.
+
+Kedua konstruksi menunjukkan bahwa "akar pertama" dan "akar terakhir" dapat digunakan untuk menemukan wilayah yang seluruh tandanya atau seluruh rentang nilainya terkontrol.
+
+##### 1.4 Bukti dengan interval tersarang
+
+Ada bukti kedua yang juga memberi algoritme.
+
+Mulai dengan $I_0=[a,b]$ dengan $f(a)<0<f(b)$. Ambil titik tengah
+
+```math
+m_0=\frac{a+b}{2}.
+```
+
+Jika $f(m_0)=0$, selesai. Jika $f(m_0)<0$, simpan $I_1=[m_0,b]$. Jika $f(m_0)>0$, simpan $I_1=[a,m_0]$.
+
+Setiap interval yang disimpan memiliki dua endpoint dengan tanda berlawanan. Ulangi prosedur.
+
+Jika tidak pernah menemukan akar tepat pada titik tengah, kita memperoleh
+
+```math
+I_0\supset I_1\supset I_2\supset\cdots,\qquad
+|I_n|=\frac{b-a}{2^n}.
+```
+
+Menurut teorema interval tersarang yang telah dipelajari, ada satu titik bersama $r$ di seluruh interval tersebut.
+
+Andaikan $f(r)>0$. Kontinuitas memberikan lingkungan $r$ di mana $f>0$. Karena panjang $I_n\to0$ dan semua $I_n$ memuat $r$, untuk $n$ cukup besar seluruh $I_n$ berada dalam lingkungan positif. Ini mustahil karena endpoint kiri harus negatif.
+
+Jika $f(r)<0$, gunakan argumen sama pada endpoint kanan yang positif.
+
+Dengan demikian $f(r)=0$.
+
+Bukti supremum mengungkapkan sifat kelengkapan; bukti interval tersarang memperlihatkan cara memperkecil wilayah pencarian. Kedua bukti menjelaskan keberadaan melalui sifat real, bukan karena kita melihat gambar memotong sumbu.
+
+##### 1.5 IVT pada interval yang bukan tertutup seluruhnya
+
+Suatu fungsi kontinu pada interval $J$ mengambil semua nilai antara dua nilai yang telah diambil di $J$, bahkan jika $J$ terbuka atau tak terbatas.
+
+Mengapa? Pilih dua titik $u,v\in J$. Karena $J$ interval, segmen tertutup antara keduanya tetap berada di dalam $J$. Terapkan IVT pada segmen itu.
+
+Contoh: $1/x$ pada $(0,\infty)$ mempunyai IVT antara setiap dua nilai yang diambil. Namun $1/x$ pada domain $\mathbb R\setminus\{0\}$ mengambil tanda positif dan negatif tanpa mengambil nol. Domain kedua bukan satu interval.
+
+Kontinuitas adalah syarat cukup untuk sifat nilai antara. Syarat itu tidak perlu: terdapat fungsi terputus yang masih memiliki sifat nilai antara. Kita akan melihat kasus tersebut pada bagian 6.
+
+#### 2. Teorema keterbatasan pada interval tertutup
+
+##### 2.1 Dari lokal ke global
+
+**Teorema keterbatasan.** Jika $f$ kontinu pada $[a,b]$, maka ada $M\ge0$ sehingga
+
+```math
+|f(x)|\le M
+\qquad\text{untuk setiap }x\in[a,b].
+```
+
+Dari bab sebelumnya, kita tahu $f$ terbatas secara lokal di setiap titik. Tetapi setiap titik dapat membutuhkan radius yang berbeda. Tidak sah langsung mengatakan bahwa satu lingkungan tertentu sudah menutupi seluruh interval.
+
+Kita akan menghubungkan batas-batas lokal tersebut memakai supremum.
+
+Definisikan
+
+```math
+A=\{t\in[a,b]: f\text{ terbatas pada }[a,t]\}.
+```
+
+Himpunan $A$ tidak kosong: $a\in A$ karena satu nilai real selalu terbatas. Bahkan lokalitas di $a$ menunjukkan ada anggota $A$ yang lebih besar dari $a$ bila $a<b$.
+
+Juga $b$ merupakan batas atas $A$. Definisikan $s=\sup A$.
+
+Andaikan $s<b$. Kontinuitas di $s$ memberikan $\delta>0$ dan batas $M_1$ sehingga
+
+```math
+|f(x)|\le M_1
+\quad\text{jika }x\in[a,b],\ |x-s|<\delta.
+```
+
+Pilih $t\in A$ dengan $s-\delta<t\le s$. Jika perlu, kurangi $\delta$. Karena $t\in A$, ada $M_2$ dengan $|f(x)|\le M_2$ pada $[a,t]$.
+
+Sekarang pilih $u$ dengan
+
+```math
+s<u<b,\qquad u-s<\delta.
+```
+
+Pada $[t,u]$, semua titik termasuk lingkungan lokal $s$, maka $|f(x)|\le M_1$. Pada $[a,t]$, batasnya $M_2$. Karena itu pada seluruh $[a,u]$ berlaku
+
+```math
+|f(x)|\le\max(M_1,M_2).
+```
+
+Jadi $u\in A$, bertentangan dengan $u>s=\sup A$.
+
+Maka $s=b$. Tetapi hati-hati: $\sup A=b$ tidak dengan sendirinya berarti $b\in A$.
+
+Gunakan kontinuitas dari kiri di $b$ untuk memperoleh batas pada $[b-\eta,b]$ setelah memilih $\eta>0$ yang cukup kecil. Sifat supremum memberi anggota $A$ di dalam lingkungan itu, katakan $t>b-\eta$. Batas pada $[a,t]$ dan $[t,b]$ dapat digabung, sehingga $f$ terbatas pada seluruh $[a,b]$.
+
+Teorema terbukti. Jika $a=b$, ia langsung benar karena domain hanya satu titik.
+
+##### 2.2 Apa yang gagal jika hipotesis dibuang?
+
+- Pada $(0,1]$, fungsi $f(x)=1/x$ kontinu tetapi tidak terbatas di atas. Titik ujung nol tidak termuat.
+- Pada $[0,1]$, definisikan $f(0)=0$ dan $f(x)=1/x$ bagi $x>0$. Domain tertutup, tetapi fungsi tidak kontinu di nol dan tidak terbatas.
+- Pada $\mathbb R$, fungsi $f(x)=x$ kontinu namun tidak terbatas. Domain tertutup saja tidak cukup jika panjangnya tak terbatas.
+
+Sifat yang penting dalam teorema ini adalah bahwa domain merupakan interval tertutup dan terbatas. Kita akan mempelajari istilah **kompak** secara lebih luas pada bab berikutnya.
+
+#### 3. Teorema nilai ekstrem: supremum harus dicapai
+
+##### 3.1 Bukti melalui fungsi resiprokal
+
+**Teorema nilai ekstrem** (*Extreme Value Theorem*, EVT). Jika $f:[a,b]\to\mathbb R$ kontinu, maka terdapat $x_{\min},x_{\max}\in[a,b]$ dengan
+
+```math
+f(x_{\min})\le f(x)\le f(x_{\max})
+\qquad (x\in[a,b]).
+```
+
+Keterbatasan menunjukkan himpunan nilai $V=\{f(x): x\in[a,b]\}$ tidak kosong dan terbatas. Oleh kelengkapan, $M=\sup V$ ada.
+
+Kita perlu membuktikan bahwa $M$ benar-benar anggota $V$.
+
+Andaikan tidak. Maka $M-f(x)>0$ bagi setiap $x$ pada interval. Definisikan
+
+```math
+g(x)=\frac1{M-f(x)}.
+```
+
+Karena penyebut kontinu dan tidak nol di setiap titik, $g$ kontinu pada $[a,b]$.
+
+Tetapi dari sifat supremum, untuk setiap $\varepsilon>0$ terdapat $x$ dengan
+
+```math
+M-\varepsilon<f(x)<M.
+```
+
+Akibatnya,
+
+```math
+0<M-f(x)<\varepsilon
+\quad\Longrightarrow\quad
+g(x)>\frac1\varepsilon.
+```
+
+Maka $g$ tidak terbatas. Ini bertentangan dengan teorema keterbatasan pada interval tertutup.
+
+Jadi $M=f(x_{\max})$ bagi suatu $x_{\max}\in[a,b]$. Untuk minimum, terapkan hasil yang sama pada fungsi $-f$. Maksimum $-f$ berkorespondensi dengan minimum $f$.
+
+**Ekstrem** dari Latin *extremus*, yang paling luar atau akhir. Dalam teorema ini yang ekstrem adalah **nilai keluaran**, bukan posisi endpoint interval. Titik yang mengejar nilai maksimum atau minimum dapat berada di endpoint ataupun di bagian dalam.
+
+Secara epistemologis, bukti tidak menunjukkan cara menghitung titik ekstrem. Ia menjamin bahwa pencarian nilai terbaik pada interval tersebut tidak sia-sia.
+
+##### 3.2 Batas atas tidak sama dengan maksimum
+
+Untuk $f(x)=x$ pada $(0,2)$, supremum $2$, tetapi tidak ada masukan yang menghasilkan $2$. Infimum $0$, juga tidak tercapai.
+
+Untuk fungsi tak kontinu
+
+```math
+g(x)=
+\begin{cases}
+x,&0\le x<2,\\
+-1,&x=2,
+\end{cases}
+```
+
+pada $[0,2]$, supremum $2$ tidak tercapai, tetapi minimum $-1$ tercapai.
+
+Contoh lain: fungsi $x^2$ pada $\mathbb R$ mencapai minimum nol, meskipun domainnya tidak sesuai hipotesis EVT.
+
+Jadi tidak memenuhi hipotesis berarti kita kehilangan jaminan, bukan bahwa kesimpulan pasti salah.
+
+##### 3.3 Norma maksimum, jarak, dan kesamaan fungsi
+
+Jika $f$ kontinu pada interval tertutup $I$, maka $|f|$ kontinu. Oleh EVT, maksimum nilai mutlak tercapai. Kita definisikan
+
+```math
+\|f\|_{\infty}=\max_{x\in I}|f(x)|.
+```
+
+Istilah **norma** dari Latin *norma*, alat ukur atau aturan. Norma ini mengukur besar maksimum sebuah fungsi. Untuk dua fungsi kontinu pada interval sama,
+
+```math
+\|f+g\|_{\infty}\le\|f\|_{\infty}+\|g\|_{\infty}.
+```
+
+Buktinya: untuk setiap $x$,
+
+```math
+|f(x)+g(x)|\le |f(x)|+|g(x)|
+\le \|f\|_{\infty}+\|g\|_{\infty}.
+```
+
+Ambil maksimum ruas kiri. Demikian pula $\|cf\|_\infty=|c|\|f\|_\infty$ dan $\|f\|_\infty=0$ jika dan hanya jika $f(x)=0$ pada seluruh interval.
+
+Jarak maksimum antara dua fungsi adalah $\|f-g\|_\infty$. Ketaksamaan segitiga memberi
+
+```math
+\|f-h\|_\infty\le\|f-g\|_\infty+\|g-h\|_\infty.
+```
+
+Kita akan memakai ukuran ini ketika membandingkan pendekatan fungsi.
+
+##### 3.4 Titik terdekat pada grafik
+
+Misalkan $f$ kontinu pada $[a,b]$ dan $P=(p,q)$ adalah titik sembarang pada bidang.
+
+Kuadrat jarak dari $P$ ke grafik di masukan $x$ ialah
+
+```math
+d^2(x)=(x-p)^2+(f(x)-q)^2.
+```
+
+Fungsi ini kontinu. Oleh EVT, ia mempunyai minimum di $[a,b]$. Karena akar kuadrat meningkat pada bilangan nonnegatif, minimizer kuadrat jarak juga minimizer jarak.
+
+Jika grafik didefinisikan pada seluruh $\mathbb R$, hasil ini masih berlaku. Alasannya, $d^2(x)\ge(x-p)^2$, yang tumbuh tanpa batas ketika $|x|\to\infty$. Pilih interval tertutup cukup besar sehingga titik di luar interval lebih jauh daripada satu titik acuan dalam interval. EVT di dalam interval menyelesaikan pencarian global.
+
+Namun untuk grafik $f(x)=0$ di $(0,1)$, tidak ada titik grafik paling dekat dengan $P=(0,0)$. Jaraknya mendekati nol tetapi nol tidak pernah dicapai.
+
+Bila $d(P)$ menyatakan jarak minimum dari $P$ ke grafik yang demikian, maka
+
+```math
+|d(P)-d(Q)|\le |P-Q|.
+```
+
+Pilih titik grafik $R_Q$ yang paling dekat dengan $Q$. Karena $d(P)$ minimum,
+
+```math
+d(P)\le|P-R_Q|\le|P-Q|+|Q-R_Q|
+=|P-Q|+d(Q).
+```
+
+Tukar $P,Q$ dan gabungkan. Jadi jarak ke grafik bersifat kontinu. Untuk $P$ yang bergerak di segmen tertutup, jarak minimum terhadap grafik juga mencapai nilai terbaik berdasarkan EVT.
+
+#### 4. Keberadaan solusi aljabar dan ekstrem global
+
+##### 4.1 Akar pangkat positif
+
+Untuk $A>0$ dan $n\in\mathbb N$ dengan $n\ge1$, fungsi $f(x)=x^n$ kontinu pada $[0,B]$.
+
+Pilih $B=1+A$, sehingga $B>1$ dan $B>A$. Maka
+
+```math
+f(0)=0<A<B^n=f(B).
+```
+
+IVT memberikan $r>0$ dengan $r^n=A$.
+
+Keunikannya pada $(0,\infty)$ berasal dari identitas
+
+```math
+v^n-u^n
+=(v-u)(v^{n-1}+v^{n-2}u+\cdots+u^{n-1})>0
+```
+
+untuk $0<u<v$. Jadi $x^n$ naik ketat pada bilangan positif.
+
+Jika $n$ ganjil, setiap bilangan negatif $-A$ memiliki akar $-r$; fungsi pangkat ganjil juga naik ketat pada seluruh $\mathbb R$. Untuk pangkat genap, tidak ada akar real bagi bilangan negatif, dan jika $A>0$ ada dua akar real $\pm r$.
+
+Di sistem bilangan rasional, pembuktian keberadaan ini gagal sebab supremum belum tentu rasional. Contoh $r^2=2$ menunjukkan bahwa aljabar rasional saja tidak cukup.
+
+##### 4.2 Polinomial berderajat ganjil
+
+Misalkan
+
+```math
+p(x)=a_nx^n+a_{n-1}x^{n-1}+\cdots+a_0,\qquad a_n\ne0.
+```
+
+Untuk $|x|\ge1$, tulis
+
+```math
+p(x)=a_nx^n+
+\sum_{k=0}^{n-1}a_kx^k.
+```
+
+Definisikan $C=\sum_{k=0}^{n-1}|a_k|$. Maka
+
+```math
+\left|\sum_{k=0}^{n-1}a_kx^k\right|
+\le C|x|^{n-1}.
+```
+
+Jika $|x|>2C/|a_n|$ dan $|x|\ge1$, nilai mutlak bagian yang lebih rendah kurang dari setengah nilai mutlak suku utama.
+
+Jadi tanda $p(x)$ untuk $|x|$ cukup besar sama dengan tanda $a_nx^n$.
+
+Jika $n$ ganjil, tanda suku utama di dua ujung berlawanan. Polinomial kontinu, maka IVT menjamin paling sedikit satu akar real.
+
+Misalnya $p(x)=x^5-8x^2+9$. Tidak perlu mencari rumus akar. Pilih $R>34$, karena $C=17$. Pada $-R$ nilai negatif, pada $R$ positif. Akar ada di $(-R,R)$.
+
+Pembuktian ini tidak mengatakan batas tersebut paling sempit. Ia hanya memberi pilihan yang aman.
+
+##### 4.3 Polinomial berderajat genap
+
+Untuk $n\ge2$ genap dan koefisien utama $a_n>0$, estimasi sebelumnya menjamin
+
+```math
+p(x)\ge\frac{a_n}{2}|x|^n
+```
+
+bagi $|x|$ cukup besar. Dengan kata lain, $p(x)\to+\infty$ ketika $|x|\to\infty$.
+
+Pilih $R>0$ yang cukup besar sehingga $p(x)>p(0)$ jika $|x|\ge R$. Karena $p$ kontinu pada $[-R,R]$, EVT memberi $y\in[-R,R]$ dengan $p(y)\le p(x)$ bagi seluruh $x$ dalam interval.
+
+Juga $p(y)\le p(0)$, maka setiap $x$ di luar interval memenuhi $p(x)>p(0)\ge p(y)$. Jadi $y$ merupakan minimizer global.
+
+Tuliskan $m=p(y)$. Untuk persamaan
+
+```math
+p(x)=c,
+```
+
+berlaku:
+
+- Jika $c<m$, tidak ada solusi.
+- Jika $c=m$, sedikitnya ada satu solusi.
+- Jika $c>m$, ada sedikitnya dua solusi berbeda: pilih titik jauh di kiri dan di kanan $y$ dengan nilai lebih besar dari $c$, kemudian terapkan IVT pada kedua sisi.
+
+Jika $a_n<0$, gunakan $-p$ untuk mendapatkan maksimum global; jangkauan nilai berbentuk $(-\infty,M]$.
+
+Tidak semua polinomial genap memiliki akar. Contoh $x^4+2$ minimum globalnya $2$, sehingga persamaan $x^4+2=0$ tidak mempunyai solusi real.
+
+##### 4.4 Banyak akar dan multiplisitas
+
+**Multiplisitas** adalah banyaknya faktor $(x-r)$ dalam pemfaktoran polinomial di akar $r$. Misalnya $(x-2)^3(x+1)^2$ memiliki dua akar berbeda, tetapi jumlah multiplisitas realnya lima.
+
+Misalkan polinomial real berderajat $n$ memiliki akar real dengan jumlah multiplisitas $k$. Setelah semua faktor real diambil, masih tersisa polinomial $q$ berderajat $n-k$ tanpa akar real.
+
+Jika $n-k$ ganjil, teorema sebelumnya menjamin $q$ memiliki akar real, kontradiksi. Karena itu $n-k$ genap.
+
+Kita tidak menyimpulkan bahwa jumlah akar **berbeda** selalu memiliki paritas yang sama dengan derajat. Polinomial $(x-1)^2$ berderajat dua tetapi mempunyai satu akar berbeda.
+
+Untuk membuat polinomial berderajat $n$ dengan persis $k$ akar real sederhana berbeda ketika $n-k$ genap, gunakan
+
+```math
+p(x)=\prod_{j=1}^{k}(x-j)\,(x^2+1)^{(n-k)/2}.
+```
+
+Untuk $k=0$, hasil kali kosong ditetapkan satu.
+
+##### 4.5 Lebih umum daripada polinomial
+
+Misalkan $\phi$ kontinu pada $\mathbb R$ dan $\phi(x)/x^n\to0$ ketika $x\to\pm\infty$. Maka $x^n+\phi(x)$ memiliki tanda dan pertumbuhan akhir seperti $x^n$. Untuk $n$ ganjil ada akar; untuk $n$ genap positif ada minimum global dengan cara memilih interval cukup besar.
+
+Contoh lain: jika fungsi kontinu pada interval terbuka $(a,b)$ dan menuju $+\infty$ pada kedua endpoint (bisa juga endpoint tak berhingga), pilih titik acuan $c$. Di luar subinterval tertutup yang memuat $c$, nilai fungsi bisa dipastikan lebih besar dari $f(c)$. Terapkan EVT pada subinterval itu. Fungsi mempunyai minimum global meskipun domain asli tidak tertutup.
+
+Jika $f>0$ pada $\mathbb R$ dan $f(x)\to0$ ketika $x\to\pm\infty$, ia mempunyai maksimum global: di luar interval besar, $f(x)<f(0)/2$, sehingga maksimum dalam interval juga maksimum seluruh domain.
+
+Jika $p$ polinomial tak konstan, $|p(x)|\to\infty$ ketika $|x|\to\infty$. Maka $|p|$ mempunyai minimum global. Polinomial konstan jelas juga demikian.
+
+Prinsip bersama di sini adalah menjebak wilayah pencarian pada interval yang cukup besar berdasarkan bukti perilaku di luar wilayah tersebut.
+
+#### 5. Metode bagi dua dan jaminan galat
+
+##### 5.1 Dari keberadaan ke algoritme
+
+Bisection atau **metode bagi dua** adalah penerapan bukti interval tersarang. Istilah ini berasal dari Latin *bis* (dua kali) dan *secare* (memotong).
+
+Misalkan $f$ kontinu pada $[a,b]$ dan $f(a)f(b)<0$. Setiap langkah:
+
+1. Hitung titik tengah.
+2. Jika nilainya nol, kembalikan titik itu.
+3. Jika tidak, pilih separuh interval yang endpoint-nya berbeda tanda.
+4. Lanjutkan sampai lebar interval memenuhi target.
+
+Jika interval setelah $n$ pembagian adalah $[a_n,b_n]$, lebarnya
+
+```math
+b_n-a_n=\frac{b-a}{2^n}.
+```
+
+Ada akar $r$ di interval itu. Estimasi titik tengah $m_n=(a_n+b_n)/2$ memenuhi
+
+```math
+|m_n-r|\le\frac{b-a}{2^{n+1}}.
+```
+
+Ini adalah jaminan galat terhadap suatu akar dalam interval, tanpa memerlukan turunan. Untuk target galat posisi $\tau>0$, cukup pilih $n$ sehingga
+
+```math
+\frac{b-a}{2^{n+1}}\le\tau.
+```
+
+Karena pangkat dua tidak terbatas, $n$ seperti itu pasti dapat ditemukan. Jika panjang interval awal sudah memenuhi kriteria, tidak perlu melakukan pembagian terlebih dahulu.
+
+##### 5.2 Contoh dengan aritmetika
+
+Cari akar $f(x)=x^3-3$ pada $[1,2]$. Nilai endpoint $-2$ dan $5$.
+
+| Langkah | Titik tengah | Nilai fungsi | Interval tersisa |
+|---:|---:|---:|---|
+| 1 | 1,5 | 0,375 | [1; 1,5] |
+| 2 | 1,25 | −1,046875 | [1,25; 1,5] |
+| 3 | 1,375 | −0,400390625 | [1,375; 1,5] |
+| 4 | 1,4375 | −0,029541015625 | [1,4375; 1,5] |
+
+Setelah empat pembagian panjangnya $1/16$. Estimasi titik tengah $1{,}46875$ mempunyai galat paling besar $1/32$ terhadap akar yang terkurung.
+
+Untuk galat posisi paling besar $0{,}001$, perlu $2^{n+1}\ge1000$. Karena $2^{10}=1024$, sembilan pembagian cukup.
+
+Perhatikan perbedaan antara residual $|f(m_n)|$ dan galat posisi $|m_n-r|$. Residual kecil sendiri belum menjamin posisi dekat akar. Misalnya $f(x)=10^{-9}(x-1000)$ menghasilkan residual $10^{-6}$ di $x=0$, padahal jarak ke akar adalah $1000$.
+
+##### 5.3 Keunikan dan kondisi yang mesti dipertahankan
+
+Jika $f$ juga naik ketat atau turun ketat pada interval, ada paling banyak satu akar. Digabungkan dengan IVT, akar menjadi unik.
+
+Jika tidak ada monotoni ketat, bisection mungkin mengurung salah satu dari beberapa akar. Ia tidak selalu menemukan akar paling kiri.
+
+Tanda endpoint sama bukan bukti bahwa tidak ada akar. Fungsi $f(x)=(x-2)^2$ pada $[1,3]$ memiliki tanda endpoint sama-sama positif, tetapi memiliki akar $2$.
+
+Tanda berlawanan juga tidak cukup jika fungsi terputus. Fungsi tangga yang berubah dari $-1$ ke $1$ tanpa mengambil nol dapat dikecilkan dengan prosedur tanda menuju titik lompatan, bukan akar.
+
+Jika menghitung dengan bilangan floating-point, pembulatan dan evaluasi fungsi yang tidak akurat dapat merusak jaminan tanda. Pernyataan teori berlaku pada evaluasi matematis yang benar; implementasi numerik perlu memastikan invariant tanda dan memastikan titik tengah berbeda dari endpoint sebelum melanjutkan.
+
+#### 6. Titik tetap, tanda, dan akibat struktural IVT
+
+##### 6.1 Memotong grafik lain dan titik tetap
+
+Jika $f$ dan $g$ kontinu pada $[a,b]$ dan
+
+```math
+f(a)<g(a),\qquad f(b)>g(b),
+```
+
+maka $f-g$ kontinu dengan dua tanda berlawanan. IVT memberikan $x$ dengan $f(x)=g(x)$.
+
+Jika $F:[a,b]\to[a,b]$ kontinu, definisikan $H(x)=F(x)-x$. Karena keluaran selalu dalam interval,
+
+```math
+H(a)=F(a)-a\ge0,\qquad
+H(b)=F(b)-b\le0.
+```
+
+Jika ada kesamaan nol, endpoint adalah titik tetap. Jika keduanya ketat, IVT menjamin suatu titik tetap $r$ dengan $F(r)=r$.
+
+Istilah **titik tetap** (*fixed point*) berarti masukan yang tidak berubah oleh fungsi. Teorema keberadaan ini tidak menjamin bahwa iterasi $x_{n+1}=F(x_n)$ akan menuju titik tetap. Misalnya $F(x)=1-x$ pada $[0,1]$ memiliki titik tetap $1/2$, tetapi iterasi dari $0$ berayun antara $0$ dan $1$.
+
+Pada interval yang sama, setiap grafik $F$ juga memotong diagonal turun $G(x)=a+b-x$, sebab $F(a)\le G(a)=b$ dan $F(b)\ge G(b)=a$. Hasil lebih umum berlaku bila grafik kedua kontinu dengan nilai endpoint $a,b$ dalam urutan salah satu arah.
+
+##### 6.2 Fungsi rasional-valued yang kontinu harus konstan
+
+Misalkan $f$ kontinu pada sebuah interval dan $f(x)\in\mathbb Q$ di seluruh interval. Andaikan fungsi tidak konstan. Maka ada dua titik dengan keluaran berbeda. Di antara dua bilangan rasional berbeda, terdapat bilangan irasional. IVT memaksa fungsi mengambil bilangan irasional itu, kontradiksi.
+
+Jadi $f$ konstan.
+
+Sifat interval penting. Fungsi kontinu yang mengambil satu nilai rasional pada $(-\infty,0)$ dan nilai rasional berbeda pada $(0,\infty)$ dapat kontinu relatif terhadap domain terpecah tersebut.
+
+##### 6.3 Tanda pada bagian yang bebas akar
+
+Jika $f$ kontinu pada suatu interval dan tidak mempunyai nol di sana, maka tandanya konstan pada interval. Jika ia positif di satu titik dan negatif di titik lain, IVT memaksa adanya nol di antara keduanya.
+
+Sebagai contoh, untuk $x,y$ real,
+
+```math
+x^3+x^2y+xy^2+y^3=(x+y)(x^2+y^2).
+```
+
+Jika $(x,y)\ne(0,0)$, faktor kedua positif. Jadi tanda seluruh ekspresi sama dengan tanda $x+y$. Kita tidak memerlukan plot permukaan.
+
+Jika fungsi kontinu memiliki tepat satu akar $r$, maka masing-masing bagian $(-\infty,r)$ dan $(r,\infty)$ memiliki tanda konstan. Tanda kedua bagian boleh sama atau berbeda. Contoh $x^2$ dan $x$ di nol.
+
+##### 6.4 Pilihan cabang akar dan kesamaan kuadrat
+
+Jika $f$ kontinu pada $[-2,2]$ dan
+
+```math
+x^2+f(x)^2=4,
+```
+
+maka $f(x)^2=4-x^2>0$ pada $(-2,2)$. Tanda $f$ konstan di bagian dalam. Dengan demikian, fungsi adalah $+\sqrt{4-x^2}$ di seluruh interval atau $-\sqrt{4-x^2}$ di seluruh interval. Nilai kedua endpoint sama dengan nol.
+
+Berbeda halnya dengan $f(x)^2=x^2$ pada $\mathbb R$. Di masing-masing sisi nol, fungsi $f$ dapat memilih $|x|$ atau $-|x|$. Kedua pilihan di kiri dan kanan bebas, sebab keduanya mengarah ke nol dan $f(0)=0$.
+
+Jadi terdapat tepat empat fungsi kontinu:
+
+```math
+f(x)=x,\quad f(x)=-x,\quad f(x)=|x|,\quad f(x)=-|x|.
+```
+
+Bila $f,g$ kontinu pada suatu interval dan $f^2=g^2$, dengan $f$ tidak pernah nol, maka $g/f$ kontinu dan mengambil nilai hanya dari $\{-1,1\}$. IVT memaksa hasil bagi konstan. Jadi $g=f$ di seluruh interval atau $g=-f$ di seluruh interval.
+
+Tanpa syarat tidak pernah nol, tanda bisa beralih di titik nol. Ambil $f(x)=x$ dan $g(x)=|x|$.
+
+##### 6.5 Sifat nilai antara tanpa kontinuitas
+
+Fungsi yang mengambil seluruh nilai antara dua keluarannya pada setiap subinterval disebut mempunyai sifat Darboux. Nama itu merujuk pada Gaston Darboux. Fungsi kontinu memiliki sifat tersebut, tetapi kebalikannya salah.
+
+Contoh:
+
+```math
+h(x)=
+\begin{cases}
+\sin(2/x),&x\ne0,\\
+0,&x=0.
+\end{cases}
+```
+
+Fungsi ini tidak kontinu di nol. Namun setiap interval yang mengandung nol dan memiliki panjang positif di salah satu sisi memuat masukan-masukan yang membuat sinus mengambil semua nilai antara $-1$ dan $1$. Pada subinterval yang menghindari nol, fungsi kontinu. Jadi sifat nilai antara tetap berlaku.
+
+**Pernyataan tambahan.** Jika suatu fungsi pada interval memiliki sifat nilai antara dan setiap nilai mempunyai paling banyak berhingga banyak prapeta, maka ia kontinu.
+
+Bukti: andaikan tidak kontinu di $a$. Ada $\varepsilon_0>0$ dan barisan $x_n\to a$ dengan $|f(x_n)-f(a)|\ge\varepsilon_0$. Ambil subbarisan dengan semua penyimpangan searah, misalnya $f(x_n)\ge f(a)+\varepsilon_0$.
+
+Pilih $c=f(a)+\varepsilon_0/2$. Sifat nilai antara pada segmen dengan endpoint $a,x_n$ memberi $y_n$ di bagian dalam segmen dengan $f(y_n)=c$.
+
+Karena $|y_n-a|<|x_n-a|$, berlaku $y_n\to a$. Namun $c\ne f(a)$, sehingga semua $y_n\ne a$. Barisan itu harus memiliki tak berhingga banyak anggota berbeda (himpunan berhingga yang tidak memuat $a$ tidak bisa mempunyai anggota yang semakin mendekati $a$).
+
+Berarti $c$ memiliki tak berhingga banyak prapeta, kontradiksi. Jadi fungsi kontinu. Fungsi injektif adalah kasus khusus.
+
+##### 6.6 Banyak prapeta dan membangun contoh
+
+**Prapeta** (*preimage*) suatu nilai $c$ adalah himpunan semua $x$ yang memenuhi $f(x)=c$. Ini menghitung masukan berbeda, bukan multiplisitas akar polinomial.
+
+Dapatkah suatu fungsi kontinu $\mathbb R\to\mathbb R$ mengambil **setiap** nilai real tepat tiga kali? Bisa. Untuk bilangan bulat $j$, buat fungsi linear secara potongan pada $[j,j+1]$ yang melalui titik berikut:
+
+```math
+(j,j),\qquad
+(j+\tfrac13,j+1),\qquad
+(j+\tfrac23,j),\qquad
+(j+1,j+1).
+```
+
+Sambungan antarinterval cocok. Untuk keluaran noninteger dalam $(j,j+1)$, terdapat tepat satu prapeta di setiap dari tiga ruas tersebut, sehingga tepat tiga.
+
+Keluaran integer $j$ muncul dua kali di interval sebelumnya dan dua kali pada interval sekarang, dengan satu titik sambungan dihitung dua kali. Jumlah masukan berbeda tetap $2+2-1=3$.
+
+Untuk setiap bilangan ganjil $n=2m+1$, gunakan $n$ ruas pada setiap interval $[j,j+1]$ yang bergantian naik dan turun antara $j$ dan $j+1$, mulai di $j$ dan berakhir di $j+1$. Argumen yang sama memberi tepat $n$ prapeta bagi setiap keluaran.
+
+Untuk bilangan genap $n=2m$, hal tersebut tidak mungkin.
+
+Andaikan fungsi kontinu mengambil setiap nilai tepat $n$ kali. Pilih suatu nilai $c$ dan urutkan prapetanya $x_1<\cdots<x_n$. Di antara dua prapeta bertetangga, $f-c$ tidak bernilai nol, sehingga tandanya tetap.
+
+Terdapat $n-1=2m-1$ interval antara prapeta. Sedikitnya $m$ interval mempunyai tanda yang sama. Misalkan tandanya positif.
+
+Dalam setiap dari $m$ interval tersebut, pilih satu titik dengan nilai lebih besar dari $c$. Untuk $\eta>0$ cukup kecil, semua titik pilihan mempunyai nilai lebih besar dari $c+\eta$. Karena endpoint interval bernilai $c$, IVT memberi dua prapeta bagi $c+\eta$ dalam tiap interval. Totalnya sedikitnya $2m=n$.
+
+Karena fungsi surjektif ke $\mathbb R$, ia harus mengambil nilai arbitrer besar. Nilai pada $[x_1,x_n]$ terbatas oleh EVT, jadi suatu nilai yang lebih besar dari $c+\eta$ dan batas dalam interval mesti diambil di salah satu ekor. Pada endpoint ekor nilai $c$. IVT menghasilkan satu prapeta tambahan bagi $c+\eta$ di luar interval tadi.
+
+Jumlahnya setidaknya $n+1$, kontradiksi. Bila tanda mayoritas negatif, gunakan nilai arbitrer kecil dan $c-\eta$.
+
+Untuk kasus tepat dua prapeta setiap kali suatu nilai diambil, bahkan tanpa surjektivitas tidak mungkin. Jika $f(a)=f(b)=c$ dengan $a<b$, bagian dalam $(a,b)$ bertanda tetap relatif terhadap $c$. Misalkan nilainya lebih besar dari $c$. Nilai $c+\eta$ yang cukup dekat sudah mempunyai dua prapeta dalam interval. Karena itu semua titik di kedua ekor harus bernilai lebih kecil dari $c$; jika ada nilai lebih besar, akan muncul prapeta tambahan untuk suatu $\eta$ kecil.
+
+Maka maksimum global $M>c$ dicapai dalam $[a,b]$. Jika ia memiliki tepat dua prapeta, di antara keduanya terdapat titik dengan nilai lebih kecil. Pada kedua ekor juga terdapat titik lebih kecil dari $M$. IVT untuk nilai sedikit di bawah $M$ kini memberi sekurangnya empat prapeta: dua di antara kedua maksimum dan masing-masing satu di kiri serta kanan. Kontradiksi. Kasus bagian dalam di bawah $c$ simetris.
+
+##### 6.7 Kesamaan nilai pada jarak tertentu
+
+Misalkan $f$ kontinu pada $[0,1]$ dan $f(0)=f(1)$. Untuk $n\in\mathbb N$, ada $x\in[0,1-1/n]$ dengan
+
+```math
+f(x+1/n)=f(x).
+```
+
+Bukti: definisikan $H(x)=f(x+1/n)-f(x)$. Jika tidak pernah nol, tandanya tetap. Tetapi
+
+```math
+\sum_{k=0}^{n-1}H(k/n)=f(1)-f(0)=0.
+```
+
+Semua suku bertanda sama ketat tidak dapat menjumlah nol. Kontradiksi.
+
+Untuk jarak sembarang $h\in(0,1)$ yang bukan $1/n$, jaminan ini gagal. Ambil
+
+```math
+F(x)=\sin^2(\pi x/h)-x\sin^2(\pi/h).
+```
+
+Diperoleh $F(0)=F(1)=0$, tetapi untuk $0\le x\le1-h$,
+
+```math
+F(x+h)-F(x)=-h\sin^2(\pi/h)\ne0.
+```
+
+Klaim tentang jarak $1/n$ sebenarnya bergantung pada pembagian interval menjadi langkah sama yang tepat mencapai endpoint.
+
+Jika fungsi kontinu periodik pada seluruh $\mathbb R$ dengan periode $T>0$, ia memiliki maksimum dan minimum global karena cukup memeriksa satu periode tertutup $[0,T]$ lalu menggunakan translasi kelipatan $T$ untuk semua masukan.
+
+#### 7. Aplikasi kualitatif: pembagian luas dan mekanika
+
+##### 7.1 Garis yang membagi luas sama besar
+
+Ambil daerah bidang terbatas dengan luas berhingga positif. Untuk arah horizontal tertentu, garis vertikal $x=t$ membagi daerah menjadi bagian kiri dan kanan. Definisikan $A(t)$ sebagai luas bagian kiri.
+
+Karena daerah terbatas, ada $L<U$ dengan seluruh daerah terletak di antara garis $x=L$ dan $x=U$. Maka
+
+```math
+A(L)=0,\qquad A(U)=A_{\mathrm{total}}.
+```
+
+Dalam kerangka luas bidang biasa, perubahan $A(t)$ ketika $t$ berubah kecil dibatasi oleh luas strip tipis. Jika tinggi seluruh daerah paling besar $H$,
+
+```math
+|A(t)-A(s)|\le H|t-s|.
+```
+
+Jadi $A$ kontinu, dan IVT menjamin suatu $t$ dengan $A(t)=A_{\mathrm{total}}/2$.
+
+Hasil bergantung pada sifat ukuran luas yang aditif dan pada batas strip. Teori integral berikutnya memberikan alat formal untuk menghitung luas tersebut.
+
+##### 7.2 Dua daerah dan empat bagian
+
+Ada prinsip yang lebih kuat: satu garis dapat membagi luas dua daerah bidang menjadi dua sama besar secara bersamaan. Untuk satu daerah, dua garis tegak lurus dapat membaginya menjadi empat bagian sama luas.
+
+Kita jelaskan argumen dengan hipotesis yang cukup: untuk daerah pertama, setiap arah memiliki garis pembagi dua yang unik. Kondisi ini berlaku, misalnya, pada daerah cembung kompak yang mempunyai interior tak kosong.
+
+Putar arah normal garis dari $\theta=0$ sampai $\pi$. Untuk setiap arah, pilih garis pembagi dua daerah pertama. Letakkan tanda pada salah satu sisi menurut arah normal. Definisikan $H(\theta)$ sebagai selisih luas kedua bagian daerah kedua.
+
+Perubahan arah dan posisi yang kecil hanya mengubah bagian luas dalam daerah tipis sekitar garis. Dalam daerah terbatas, batas luas tersebut menuju nol. Karena garis pembagi pertama unik, posisinya berubah kontinu dengan arah: setiap barisan arah mendekati $\theta$ memiliki barisan posisi pembagi yang terbatas; setiap limit subsekuens posisi membagi daerah pertama pada arah $\theta$, sehingga oleh keunikan limit itu merupakan posisi yang sama. Maka $H$ kontinu.
+
+Setelah putaran $\pi$, garis geometris pembagi sama, tetapi sisi bertanda bertukar, sehingga $H(\pi)=-H(0)$. IVT memberikan arah dengan $H=0$.
+
+Untuk empat bagian sama luas, ambil dua garis pembagi masing-masing dengan normal $\theta$ dan $\theta+\pi/2$. Beri nama luas kuadran berurutan $A_1,A_2,A_3,A_4$. Karena tiap garis membagi dua,
+
+```math
+A_1+A_2=A_3+A_4,\qquad
+A_2+A_3=A_4+A_1.
+```
+
+Kedua persamaan menghasilkan $A_1=A_3$ dan $A_2=A_4$. Saat orientasi diputar $\pi/2$, kedudukan dua pasang kuadran bertukar. Selisih $A_1-A_2$ berubah tanda secara kontinu, maka ada orientasi yang menyamakan keempatnya.
+
+Jika daerah terputus, garis pembagi pada suatu arah mungkin tidak unik. Kita tidak boleh sekadar menganggap pilihan sembarangnya kontinu. Untuk daerah terbatas yang dapat diukur secara luas, argumen dapat diperluas dengan menambahkan massa luas kecil yang seragam pada cakram besar yang memuat daerah tersebut. Pembagi menjadi unik (setiap strip nonkosong di bagian dalam cakram memiliki massa tambahan positif). Terapkan konstruksi di atas, kemudian ambil subsekuens arah dan posisi saat massa tambahan menuju nol. Kekompakan himpunan parameter yang terbatas dan tertutup, bersama kontinuitas luas terhadap garis, mempertahankan persamaan pembagian pada limit.
+
+Dengan demikian hipotesis keunikan dipakai untuk bukti perantara, bukan untuk mengabaikan kasus pembagi tidak unik. Pembuktian penuh sifat kekompakan dan ukuran luas ditopang oleh hasil yang diperdalam kemudian. Generalisasi ke pembagian volume dan dimensi lebih tinggi memerlukan perangkat tambahan.
+
+##### 7.3 Penerapan pada sistem mekanika ideal
+
+Misalkan sebuah batang ideal dapat berputar pada engsel lantai kendaraan dari sudut $0$ sampai $\pi$. Setelah jatuh menyentuh lantai, batang tetap menempel dan tidak memantul. Jadwal gerak kendaraan ditentukan.
+
+Andaikan sudut akhir $G(\alpha)$ pada waktu akhir perjalanan merupakan fungsi kontinu dari sudut awal $\alpha$. Juga $G(0)=0$ dan $G(\pi)=\pi$ karena kedua posisi tersebut merupakan keadaan sudah menyentuh lantai.
+
+IVT menjamin suatu sudut awal $\alpha_*$ yang membuat $G(\alpha_*)=\pi/2$. Karena keadaan jatuh tidak dapat pulih, batang dengan sudut akhir tegak tersebut tidak jatuh sampai waktu akhir.
+
+Ini hasil bersyarat. Kita tidak membuktikan di sini bahwa setiap model mekanika nyata memiliki ketergantungan kontinu dan keadaan menyentuh lantai yang menyerap. Efek gesekan, pantulan, gangguan, atau aturan mekanika yang berbeda dapat menggugurkan asumsi.
+
+Untuk perjalanan tanpa batas waktu, dengan asumsi evolusi kontinu terhadap keadaan awal untuk setiap waktu, definisikan $K_n$ sebagai himpunan sudut awal yang belum jatuh hingga waktu $n$. Menggunakan keadaan sudut dalam interval terbuka, himpunan itu belum tentu tertutup. Sebagai gantinya, ambil penutupnya $\overline K_n$ di $[0,\pi]$. Himpunan tersebut tidak kosong dan tersarang; kekompakan memberi suatu sudut awal pada semua penutupnya. Jika suatu keadaan telah jatuh, sudutnya sesudah jatuh tepat endpoint; langkah ini sendiri belum menyingkirkan kemungkinan bahwa keadaan itu merupakan limit yang belum jatuh pada waktu tertentu.
+
+Agar kesimpulan bertahan untuk perjalanan tak berhingga, diperlukan kondisi tambahan bahwa keadaan yang benar-benar jatuh pada waktu berhingga mempunyai lingkungan sudut awal yang juga telah jatuh pada suatu waktu berhingga yang sedikit lebih kemudian. Kondisi stabilitas jatuh tersebut menjamin titik pada semua penutup tidak jatuh. Tanpa membuktikan kondisi tambahan dalam model tertentu, kita tidak mengklaim kesimpulan tak berhingga.
+
+Aplikasi ini memperlihatkan bagaimana asumsi kontinu dapat menghasilkan pernyataan keberadaan yang berguna tanpa menghitung lintasan satu per satu.
+
+#### 8. Latihan bertahap
+
+##### A. Hipotesis dan bukti
+
+1. Buktikan bahwa persamaan $x^3+x=5$ memiliki solusi di $(1,2)$.
+2. Buktikan bahwa $\cos x=x/2$ mempunyai solusi di $(0,2)$.
+3. Jika $f$ kontinu pada $[-2,4]$ dengan $f(-2)=7$ dan $f(4)=-3$, buktikan keberadaan titik dengan $f(x)=2$.
+4. Berikan fungsi pada $[-1,1]$ yang tidak kontinu hanya pada nol, memiliki tanda endpoint berbeda, tetapi tidak mempunyai akar.
+5. Jelaskan mengapa fungsi $1/x$ pada $\mathbb R\setminus\{0\}$ tidak menyangkal IVT.
+6. Untuk $p(x)=(x-1)(x-3)(x-5)$ pada $[0,6]$, tentukan supremum himpunan bagian awal negatif $A$ dan supremum himpunan semua titik negatif $B$.
+7. Berikan contoh fungsi kontinu dengan $f(a)<0<f(b)$, akar terkecil ada, tetapi tidak ada akar terkecil kedua.
+8. Buktikan bahwa setiap himpunan akar nonkosong dari fungsi kontinu pada $[a,b]$ memiliki akar terbesar.
+9. Dalam bukti interval tersarang untuk IVT, jelaskan mengapa titik bersama interval tidak bisa mempunyai nilai positif atau negatif.
+10. Buat contoh fungsi tak terbatas yang kontinu pada interval terbuka dan contoh fungsi tak terbatas pada interval tertutup tetapi tidak kontinu.
+
+##### B. Keterbatasan dan ekstrem
+
+11. Jelaskan mengapa setelah membuktikan $\sup A=b$ dalam teorema keterbatasan, kita masih perlu memeriksa lingkungan kiri di $b$.
+12. Jika $f$ kontinu pada $[0,2]$, $M=\sup\{f(x):0\le x\le2\}$, dan $f(x)<M$ untuk semua $x$, jelaskan kontradiksi memakai fungsi resiprokal.
+13. Tentukan infimum, supremum, minimum dan maksimum (jika ada) dari $x^2$ pada $(-2,3)$.
+14. Tentukan keempat besaran tersebut untuk fungsi $f(x)=2x+1$ pada $[1,3)$ dan $f(3)=0$.
+15. Tentukan minimum dan maksimum dari $\max(x,1-x)$ pada $[0,1]$.
+16. Pada $[0,1]$, pertimbangkan fungsi $f(x)=x$ bila $x$ rasional dan nol bila irasional. Tentukan infimum, supremum, dan ketercapaian.
+17. Fungsi $g(x)=-1/q$ untuk rasional $p/q$ dalam bentuk sederhana dan $g(x)=2$ untuk irasional pada $[0,1]$. Tentukan ekstremnya.
+18. Tentukan $\|f\|_\infty$ untuk $f(x)=x-3$ pada $[1,4]$. Tentukan $\|g\|_\infty$ untuk $g(x)=4-x$ dan $\|f+g\|_\infty$.
+19. Buktikan bahwa $\|f+g\|_\infty$ tidak selalu sama dengan $\|f\|_\infty+\|g\|_\infty$.
+20. Carilah titik grafik $y=2x$ pada $x\in[0,3]$ yang paling dekat ke $P=(3,0)$ tanpa turunan (gunakan kuadrat sempurna).
+21. Buktikan bahwa fungsi kontinu $f:\mathbb R\to\mathbb R$ selalu memiliki titik grafik terdekat terhadap suatu titik bidang tertentu.
+22. Berikan contoh untuk domain terbuka ketika jarak terdekat tidak dicapai.
+
+##### C. Polinomial dan bisection
+
+23. Buktikan keberadaan akar pangkat ketujuh positif dari bilangan $19$, kemudian buktikan keunikannya.
+24. Gunakan koefisien untuk menemukan $R$ aman sehingga $p(x)=-2x^5+3x^3-7$ berbeda tanda di $-R$ dan $R$.
+25. Buktikan bahwa $p(x)=x^6-10x+1$ mempunyai minimum global, tanpa menghitung lokasi minimumnya.
+26. Untuk $p(x)=(x^2-3)^2+4$, tentukan semua nilai $c$ sehingga $p(x)=c$ mempunyai solusi real.
+27. Buat polinomial derajat enam dengan tepat dua akar real berbeda yang sederhana dan tanpa akar real lain.
+28. Buktikan bahwa polinomial real berderajat lima tidak mungkin memiliki jumlah multiplisitas akar real empat.
+29. Buktikan bahwa $f(x)=x^4+5\sin x$ memiliki minimum global.
+30. Buktikan bahwa $f(x)=x+1/x$ pada $(0,\infty)$ mempunyai minimum global melalui perilaku endpoint.
+31. Buktikan bahwa $f(x)=1/(1+x^2)$ mempunyai maksimum global menggunakan teorema ekor.
+32. Lakukan tiga pembagian bisection untuk $f(x)=x^2-7$ pada $[2,3]$. Tentukan interval akhir dan batas galat titik tengah.
+33. Dari interval awal panjang $5$, berapa banyak pembagian yang cukup untuk menjamin galat titik tengah paling besar $0{,}01$?
+34. Berikan fungsi kontinu dengan akar pada interval, tetapi pemeriksaan tanda endpoint tidak dapat menjaminnya.
+35. Berikan fungsi terputus yang dapat menyebabkan bisection mengecil menuju titik yang bukan akar.
+
+##### D. Akibat struktural dan penerapan
+
+36. Buktikan setiap fungsi kontinu $F:[-2,4]\to[-2,4]$ memiliki titik tetap.
+37. Jika $F$ seperti soal sebelumnya, buktikan grafiknya memotong $G(x)=2-x$ pada interval tersebut.
+38. Buktikan bahwa fungsi kontinu bernilai integer pada interval harus konstan.
+39. Tentukan semua fungsi kontinu $f$ pada $[-3,3]$ yang memenuhi $x^2+f(x)^2=9$.
+40. Tentukan semua fungsi kontinu $f$ pada $\mathbb R$ yang memenuhi $f(x)^2=(x-2)^2$.
+41. Jika $f,g$ kontinu pada interval, $f$ tak pernah nol dan $f^2=g^2$, buktikan bahwa $f/g$ juga konstan; jelaskan mengapa syarat nonnol penting.
+42. Buktikan bahwa $f(x)=\cos(3/x)$ bagi $x\ne0$, dan $f(0)=0$, memiliki sifat nilai antara meskipun tidak kontinu di nol.
+43. Jelaskan mengapa fungsi dengan sifat nilai antara yang hanya mengambil setiap nilai paling banyak lima kali mesti kontinu.
+44. Buat fungsi kontinu $\mathbb R\to\mathbb R$ yang mengambil setiap nilai tepat lima kali. Jelaskan hitungan untuk nilai integer.
+45. Buktikan bahwa fungsi kontinu surjektif $\mathbb R\to\mathbb R$ tidak bisa mengambil setiap nilai tepat empat kali.
+46. Jika $f$ kontinu pada $[0,2]$ dan $f(0)=f(2)$, buktikan ada dua masukan berjarak $2/7$ dengan nilai sama.
+47. Buat fungsi kontinu pada $[0,1]$ dengan endpoint sama, tetapi tanpa dua masukan berjarak $2/3$ yang nilainya sama.
+48. Jika $f$ kontinu periodik dengan periode $T>0$, buktikan maksimum normanya pada seluruh garis real adalah maksimum pada $[0,T]$.
+49. Suatu daerah bidang terbatas berada dalam strip tinggi $8$ satuan. Tunjukkan bahwa fungsi luas bagian kiri garis vertikal kontinu. Jelaskan jaminan keberadaan garis pembagi dua.
+50. Pada aplikasi mekanika ideal, jelaskan asumsi yang membuat keberadaan sudut awal dengan sudut akhir tegak dapat dibuktikan. Mengapa sifat kontinu saja tidak membuktikan ketahanan terhadap gangguan besar?
+
+#### 9. Pembahasan latihan
+
+1. $p(x)=x^3+x-5$ kontinu; $p(1)=-3$, $p(2)=5$. IVT memberi akar di $(1,2)$.
+2. $p(x)=\cos x-x/2$ kontinu; $p(0)=1$, $p(2)=\cos2-1<0$ karena $2$ bukan kelipatan $2\pi$. IVT.
+3. $f(x)-2$ kontinu, bernilai $5$ di kiri dan $-5$ di kanan. IVT memberi akar fungsi selisih.
+4. Tetapkan $f(x)=-2$ untuk $x<0$ dan $f(x)=3$ untuk $x\ge0$. Tidak pernah nol; putus hanya di nol.
+5. $[-1,1]$ tidak seluruhnya berada dalam domain fungsi. Segmen yang menghubungkan dua tanda melewati nol, sehingga hipotesis IVT tidak terpenuhi.
+6. Polinomial negatif pada $[0,1)$ dan $(3,5)$. Himpunan $A=[0,1)$, sehingga $\sup A=1$. Himpunan $B=[0,1)\cup(3,5)$, sehingga $\sup B=5$.
+7. Pada $[0,3]$, gunakan $f(x)=x-1$ bagi $x<1$, $f(x)=0$ bagi $1\le x\le2$, dan $f(x)=x-2$ bagi $x>2$. Kontinu, akar terkecil $1$, tetapi setiap akar lebih besar dari $1$ dapat didahului akar lain yang lebih besar dari $1$.
+8. Himpunan akar $Z$ tak kosong dan terbatas. Ambil $s=\sup Z$. Pilih $z_n\in Z$ dengan $s-1/n<z_n\le s$. Maka $z_n\to s$ dan $s\in[a,b]$. Kontinuitas memberi $f(s)=\lim f(z_n)=0$. Jadi $s$ akar terbesar.
+9. Jika nilai titik bersama positif, oleh kontinuitas ada lingkungan dengan semua nilai positif. Interval cukup akhir seluruhnya berada di sana, tetapi endpoint kiri negatif. Kontradiksi. Kasus negatif serupa memakai endpoint kanan.
+10. $1/x$ pada $(0,1)$ kontinu dan tak terbatas. Pada $[0,1]$, tetapkan $f(0)=0$ dan $f(x)=1/x$ bagi $x>0$, tak terbatas dan terputus di endpoint.
+11. Supremum tidak harus anggota himpunan. Contoh $[0,1)$ dengan supremum $1$. Pembatas lokal di $b$ dan batas dari anggota $A$ yang cukup dekat memungkinkan dua bagian disambung sehingga $b\in A$.
+12. $g(x)=1/(M-f(x))$ kontinu pada seluruh interval karena penyebut positif. Karena $M$ supremum, untuk setiap $\varepsilon>0$ ada $x$ dengan $0<M-f(x)<\varepsilon$. Maka $g(x)>1/\varepsilon$, bertentangan dengan keterbatasan.
+13. Infimum nol, minimum nol tercapai di $x=0$. Supremum $9$ tidak tercapai karena $3$ bukan bagian domain dan $|x|<3$. Tidak ada maksimum.
+14. Untuk $x<3$ nilai berada di $[3,7)$; tambahan nilai nol di $3$. Infimum dan minimum nol. Supremum $7$, tidak tercapai.
+15. $\max(x,1-x)=1-x$ bagi $x\le1/2$, dan $x$ bagi $x\ge1/2$. Minimum $1/2$ di $1/2$. Maksimum $1$ pada endpoint.
+16. Karena $0\le f(x)\le1$, nilai nol di $0$ dan semua irasional, nilai satu di $1$. Min/inf nol; max/sup satu, keduanya tercapai.
+17. Nilai rasional paling rendah $-1$ (misalnya $0$ atau $1$). Nilai irasional $2$ adalah yang paling tinggi. Inf/min $-1$, sup/max $2$.
+18. Pada $[1,4]$, $|x-3|$ maksimum $2$ di $1$. $4-x$ maksimum $3$ di $1$. Jumlah $f+g=1$, sehingga normanya $1$.
+19. Ambil $f=1,g=-1$ pada interval apa pun. Jumlah bernorma nol, masing-masing norma satu.
+20. Kuadrat jarak
+
+```math
+(x-3)^2+4x^2
+=5x^2-6x+9
+=5(x-3/5)^2+36/5.
+```
+
+Minimum di $x=3/5$, yang berada di interval. Titik grafik $(3/5,6/5)$.
+
+21. Kuadrat jarak $D(x)=(x-p)^2+(f(x)-q)^2$ kontinu, dan $D(x)\ge(x-p)^2\to\infty$ pada kedua ekor. Pilih interval tertutup yang memuat titik acuan sehingga $D$ di luar lebih besar dari nilai acuan. EVT menjamin minimum di interval; perbandingan menjadikannya global.
+22. Grafik $y=0$ untuk $0<x<2$ dan $P=(0,0)$. Infimum jarak nol tetapi tidak tercapai.
+23. Pada $[0,20]$, $0^7<19<20^7$, maka IVT memberi akar positif. Untuk dua bilangan positif $u<v$, identitas beda pangkat menunjukkan $v^7-u^7>0$. Keunikan.
+24. $C=3+7=10$, $|a_5|=2$. Syarat $R>\max(1,2C/|a_5|)=10$ cukup; pilih $R=11$. Suku utama positif di $-11$, negatif di $11$, dan dominan.
+25. $x^6-10x+1\to+\infty$ di kedua ekor. Pilih $R$ cukup besar sehingga $p(x)>p(0)=1$ di luar $[-R,R]$. Terapkan EVT di dalam interval, sehingga minimum juga global.
+26. Minimum $4$ tercapai saat $x=\pm\sqrt3$. Untuk setiap $c>4$, ambil $x$ dengan $x^2=3+\sqrt{c-4}>0$. Jadi solusi ada tepat untuk $c\ge4$.
+27. Contoh $(x-2)(x+3)(x^2+1)^2$ berderajat enam; faktor kuadrat selalu positif, dan kedua akar real sederhana.
+28. Setelah empat faktor linear real dihitung dengan multiplisitas, tersisa polinomial berderajat satu tanpa akar real. Ini mustahil karena derajat ganjil menjamin akar real.
+29. $x^4+5\sin x\ge x^4-5\to\infty$ pada kedua ekor. Gunakan interval tertutup yang memuat nol sehingga nilai di luar melebihi $f(0)$; EVT.
+30. Kontinu pada $(0,\infty)$. Ketika $x\to0^+$, $1/x\to\infty$; ketika $x\to\infty$, $x\to\infty$. Pilih $0<a<1<b$ sehingga di luar $[a,b]$ nilai lebih besar daripada $f(1)=2$. EVT memberi minimum global.
+31. Fungsi positif, kontinu, dan limitnya nol pada kedua ekor. Pilih interval tertutup dengan nilai luar kurang dari $f(0)/2=1/2$. Maksimum dalam interval juga maksimum global (tentu dapat langsung dikenali bahwa nilainya satu).
+32. $f(2)<0<f(3)$; titik tengah $2{,}5$ memberi $-0{,}75$, simpan $[2{,}5,3]$. Titik tengah $2{,}75$ memberi $0{,}5625$, simpan $[2{,}5,2{,}75]$. Titik tengah $2{,}625$ memberi $-0{,}109375$, simpan $[2{,}625,2{,}75]$. Estimasi akhir $2{,}6875$, galat paling besar $0{,}0625$.
+33. Perlu $5/2^{n+1}\le0{,}01$, atau $2^{n+1}\ge500$. $2^9=512$, maka $n=8$ cukup.
+34. $(x-1)^2$ pada $[0,2]$. Endpoint sama-sama positif, tetapi akar $1$.
+35. Fungsi tangga $f(x)=-1$ untuk $x<1/3$ dan $f(x)=1$ untuk $x\ge1/3$ pada $[0,1]$. Prosedur tanda mengecil menuju $1/3$ meskipun nilai fungsi di sana satu dan tidak ada akar.
+36. $H(x)=F(x)-x$ kontinu dengan $H(-2)\ge0$ dan $H(4)\le0$. Jika endpoint bukan nol, IVT.
+37. $F(-2)-G(-2)=F(-2)-4\le0$ dan $F(4)-G(4)=F(4)+2\ge0$. Selisih kontinu, sehingga ada nol.
+38. Jika dua keluaran berbeda, misalnya $m<n$, ada bilangan noninteger $m+1/2$ di antaranya. IVT memaksa fungsi mengambilnya, kontradiksi.
+39. Pada $(-3,3)$, $f(x)^2=9-x^2>0$, maka tanda konstan. Solusinya $\sqrt{9-x^2}$ atau $-\sqrt{9-x^2}$ pada seluruh interval, dengan endpoint nol.
+40. Empat fungsi: $x-2$, $2-x$, $|x-2|$, $-|x-2|$. Pada setiap sisi titik $2$, tanda tetap, dan pilihan kedua sisi bebas; di $2$ nilai nol menjamin sambungan.
+41. Karena $g^2=f^2$ dan $f\ne0$, maka $g\ne0$. Hasil bagi $f/g$ kontinu dan hanya bernilai $\pm1$. IVT memaksa konstan. Jika $f(x)=x$ dan $g(x)=|x|$, tanda dapat berubah melalui nol.
+42. Pada interval yang tidak memuat nol, fungsi kontinu. Setiap interval nontrivial yang memuat nol memuat satu sisi kecil dekat nol. Pada sisi ini, fase $3/x$ membentang tanpa batas positif atau negatif, sehingga kosinus mengambil seluruh $[-1,1]$. Dua barisan dengan fase $2n\pi$ dan $(2n+1)\pi$ membuktikan limit di nol gagal. Sifat nilai antara tetap berlaku.
+43. Terapkan bukti prapeta berhingga: jika terputus di $a$, pilih barisan penyimpangan seragam searah. Nilai antara $c\ne f(a)$ mempunyai prapeta dalam setiap segmen yang mengecil menuju $a$, memberi tak berhingga banyak masukan berbeda. Kontradiksi dengan batas lima.
+44. Pada tiap $[j,j+1]$, interpolasi linear melalui enam titik berjarak $1/5$ pada sumbu masukan dengan nilai bergantian $j,j+1,j,j+1,j,j+1$. Noninteger dalam $(j,j+1)$ muncul tepat lima kali. Integer $j$ muncul tiga kali dalam interval sebelumnya dan tiga kali dalam interval berikutnya, dikurangi endpoint bersama: lima.
+45. Pilih nilai $c$, dan urutkan empat prapetanya. Ada tiga interval antara prapeta, sedikitnya dua mempunyai tanda sama relatif terhadap $c$. Pilih nilai dekat $c$ pada sisi tersebut; ia memiliki setidaknya empat prapeta dalam dua interval. Surjektivitas serta keterbatasan pada interval tengah memberikan satu prapeta tambahan dari ekor, melalui IVT. Kontradiksi.
+46. Definisikan $H(x)=f(x+2/7)-f(x)$ pada $[0,12/7]$. Jika tidak nol, tandanya konstan. Namun jumlah $H(2k/7)$ untuk $k=0,\ldots,6$ sama dengan $f(2)-f(0)=0$, mustahil jika semua suku bertanda ketat sama.
+47. Ambil $F(x)=\sin^2(3\pi x/2)-x$. Karena $\sin^2(3\pi/2)=1$, endpoint keduanya nol. Selisih $F(x+2/3)-F(x)=-2/3$ untuk $x\in[0,1/3]$, tidak pernah nol.
+48. Karena $T>0$, setiap $x$ dapat dipindahkan oleh kelipatan integer $T$ ke $[0,T)$. Periodisitas mempertahankan $|f(x)|$. EVT memberi maksimum pada $[0,T]$, sehingga maksimum tersebut sama dengan maksimum global.
+49. Jika garis digeser dari $s$ ke $t$, perbedaan luas tidak melebihi luas strip tinggi $8$ dan lebar $|t-s|$. Jadi $|A(t)-A(s)|\le8|t-s|$, sehingga kontinu. Posisi garis jauh di kiri memberi nol, jauh di kanan memberi luas total, maka IVT memberi posisi dengan setengah total.
+50. Memerlukan perjalanan yang ditetapkan, sudut akhir sebagai fungsi kontinu sudut awal, kedua endpoint tetap, dan kondisi menyentuh lantai tidak dapat pulih. IVT menjamin keluaran $\pi/2$, sehingga keadaan awal itu belum jatuh. Tidak menjamin lingkungan besar dari sudut awal akan berhasil, apalagi bila dinamika atau gangguan berubah.
+
+#### 10. Evaluasi mandiri Bab 3.1 B
+
+Setiap soal bernilai empat poin, dengan penilaian pada hipotesis, metode, ketelitian pembuktian dan kesimpulan.
+
+1. Nyatakan dan buktikan IVT menggunakan konstruksi bagian awal interval yang bertanda negatif serta supremum. Jelaskan mengapa supremum benar-benar berada di bagian dalam.
+2. Buktikan keterbatasan fungsi kontinu pada interval tertutup menggunakan himpunan endpoint yang segmen awalnya terbatas; jelaskan langkah terakhir setelah supremum mencapai endpoint kanan.
+3. Buktikan EVT melalui kontradiksi menggunakan resiprokal dari selisih supremum dan fungsi.
+4. Berikan fungsi kontinu pada interval terbuka dengan supremum berhingga tidak tercapai, fungsi kontinu pada interval tak terbatas yang memiliki minimum global, dan fungsi diskontinu pada interval tertutup yang tidak terbatas.
+5. Buktikan bahwa setiap polinomial real berderajat ganjil memiliki akar dan setiap polinomial berderajat genap positif dengan koefisien utama positif mempunyai minimum global. Gunakan estimasi eksplisit suku utama.
+6. Untuk $f(x)=x^3-10$ pada $[2,3]$, lakukan dua pembagian bisection dan tentukan estimasi titik tengah akhir serta batas galat. Berapa pembagian total cukup bagi galat $\le0{,}005$?
+7. Buktikan keberadaan titik tetap fungsi kontinu $F:[0,5]\to[0,5]$. Berikan contoh yang menunjukkan iterasi sederhana dapat gagal mencapai titik tetap.
+8. Misalkan $f$ kontinu pada $[-1,1]$ dan $f(x)^2=1-x^2$. Tentukan semua kemungkinan. Jelaskan bagaimana kondisi akar di bagian dalam memaksa pilihan tanda.
+9. Buat fungsi kontinu surjektif yang mengambil setiap nilai tepat tujuh kali. Buktikan hitungannya pada keluaran integer dan noninteger.
+10. Misalkan $f$ kontinu pada $[a,b]$ dengan $a<b$, $f(a)=f(b)$ dan $n$ bilangan bulat positif. Buktikan bahwa ada dua masukan yang berjarak $(b-a)/n$ dengan keluaran sama. Jelaskan apa yang terjadi untuk $n=1$.
+
+#### 11. Kunci evaluasi
+
+1. Kurangi nilai target $c$ dari fungsi agar tanda endpoint berlawanan. Jika perlu, ubah tanda fungsi. Definisikan $A=\{t\in[a,b]: f(x)<0\ \forall x\in[a,t]\}$. Kontinuitas endpoint menjamin $A$ memuat titik di kanan $a$ dan tidak memuat titik yang cukup dekat dengan $b$. Jadi $r=\sup A$ ada dan $a<r<b$. Semua $x<r$ di interval negatif karena ada anggota $A$ yang lebih besar dari $x$. Jika $f(r)>0$, kontinuitas membuat sebagian titik sebelum $r$ positif, kontradiksi. Jika $f(r)<0$, lingkungan negatif memperpanjang bagian awal melewati $r$, kontradiksi. Maka $f(r)=0$; sebelum pergeseran nilai target, keluaran sama dengan $c$.
+
+2. Ambil $A=\{t\in[a,b]: f\text{ terbatas pada }[a,t]\}$, tidak kosong dan terbatas di atas. Misalkan $s=\sup A<b$. Batas lokal di $s$ dapat digabung dengan batas pada $[a,t]$ untuk $t\in A$ yang cukup dekat dengan $s$, sehingga fungsi terbatas hingga titik sedikit di kanan $s$. Ini bertentangan dengan supremum. Jadi $s=b$. Kontinuitas dari kiri di $b$ memberi batas pada lingkungan kiri yang mengandung suatu anggota $A$ dekat $b$. Gabungkan dua batas, sehingga $f$ terbatas hingga $b$.
+
+3. Teorema keterbatasan dan kelengkapan menjamin $M=\sup\{f(x):x\in[a,b]\}$ berhingga. Jika tidak tercapai, $1/(M-f(x))$ kontinu karena penyebut positif. Tetapi untuk setiap $\varepsilon>0$ ada $x$ dengan $0<M-f(x)<\varepsilon$, sehingga resiprokalnya lebih besar dari $1/\varepsilon$. Ini bertentangan dengan keterbatasan. Jadi maksimum tercapai. Minimum dengan menerapkan hasil pada $-f$.
+
+4. $f(x)=x$ pada $(0,1)$ mempunyai supremum $1$ tidak tercapai. $g(x)=x^2$ pada $\mathbb R$ memiliki minimum nol. $h(0)=0$ dan $h(x)=1/x$ bagi $x>0$ pada $[0,1]$ adalah contoh diskontinu yang tidak terbatas.
+
+5. Untuk $p(x)=a_nx^n+\sum_{k<n}a_kx^k$, $C=\sum_{k<n}|a_k|$, bagi $|x|\ge1$, sisa nilai mutlak paling besar $C|x|^{n-1}$. Jika $|x|>2C/|a_n|$, sisa kurang dari setengah suku utama (jika $C=0$, sisa nol dan klaim langsung benar). Untuk $n$ ganjil, pilih endpoint jauh kiri dan kanan yang tandanya berbeda; IVT. Untuk $n$ genap dan $a_n>0$, $p(x)\ge (a_n/2)|x|^n$ di ekor, sehingga pilih interval tertutup di luar mana semua nilai melebihi $p(0)$. EVT pada interval itu memberi minimum global.
+
+6. $f(2)=-2$, $f(3)=17$. Titik tengah $2{,}5$ memberi $5{,}625>0$, simpan $[2,2{,}5]$. Titik tengah $2{,}25$ memberi $1{,}390625>0$, simpan $[2,2{,}25]$. Estimasi akhir $2{,}125$ dengan galat paling besar $0{,}125$. Agar galat $\le0{,}005$, perlu $2^{n+1}\ge200$; $2^8=256$, sehingga tujuh pembagian total cukup.
+
+7. $H(x)=F(x)-x$ kontinu, $H(0)\ge0$, $H(5)\le0$. Jika endpoint bukan nol, IVT memberi akar. Contoh $F(x)=5-x$: titik tetap $2{,}5$, iterasi dari nol berayun antara nol dan lima.
+
+8. $f(x)\ne0$ pada bagian dalam $(-1,1)$ sebab $1-x^2>0$. IVT memastikan tanda tetap pada bagian dalam. Maka $f(x)=+\sqrt{1-x^2}$ untuk seluruh interval atau $f(x)=-\sqrt{1-x^2}$ untuk seluruh interval. Endpoint kedua pilihan nol.
+
+9. Untuk setiap integer $j$, buat tujuh ruas linear pada $[j,j+1]$ dengan delapan titik yang jarak horizontalnya $1/7$, dengan nilai bergantian $j$ dan $j+1$. Mulai dari $j$, berakhir $j+1$, sehingga sambungan cocok. Noninteger antara $j$ dan $j+1$ memiliki satu prapeta di tiap ruas (tujuh). Integer $j$ memiliki empat prapeta dari masing-masing interval berdekatan, satu endpoint bersama; total $4+4-1=7$.
+
+10. Ambil $h=(b-a)/n$, dan $H(x)=f(x+h)-f(x)$ pada $[a,b-h]$. Jika tidak ada nol, tanda $H$ konstan. Tetapi
+
+```math
+\sum_{k=0}^{n-1} H(a+kh)=f(b)-f(a)=0,
+```
+
+mustahil jika semua suku bertanda ketat sama. Jadi ada $x$ dengan $f(x+h)=f(x)$. Untuk $n=1$, domain $H$ hanya satu titik $a$, dan $H(a)=f(b)-f(a)=0$ langsung benar.
+
+**Gerbang penguasaan:** paling sedikit 32 dari 40 poin. Jika bukti 1–3 belum lengkap, ulangi alasan penggunaan supremum, batas lokal, dan kontradiksi. Jika soal 5–6 gagal, ulangi estimasi suku utama dan invariant bisection. Jika soal 7–10 gagal, ulangi penerapan IVT pada fungsi selisih dan pemisahan antara keberadaan, keunikan, serta jumlah prapeta.
+
+#### 12. Atribusi dan batas pembahasan
+
+- **R4:** Michael Spivak, *Calculus*, edisi keempat, Publish or Perish, 2008, Bab 7 hlm. cetak 122–132 (PDF 141–151) dan Bab 8 hlm. cetak 133–140 (PDF 152–159) telah dibaca langsung. Sumber utama bukti IVT, keterbatasan dan EVT menggunakan supremum, akibat akar/polinomial, sifat nilai antara dan prapeta, tanda, fungsi periodik, norma maksimum, jarak ke grafik, dan keluarga soal global. Kelengkapan, Archimedes, densitas dan sifat interval tersarang dari bab sebelumnya digunakan sebagai fondasi; pembuktian sistematik kelengkapan lanjut dan kontinuitas seragam akan dibahas terpisah.
+- **R7:** Richard Courant dan Herbert Robbins, revisi Ian Stewart, *What Is Mathematics?*, edisi kedua, Oxford University Press, 1996, Bab VI §§4–6 hlm. cetak 310–321 (PDF 335–346), dibaca dari scan dengan OCR. Bukti Bolzano melalui interval tersarang, Weierstrass dan aplikasi pembagian bidang serta model mekanika memberi landasan. Syarat keunikan garis pembagi, limit massa tambahan untuk daerah yang tidak terhubung, dan syarat tambahan pada model perjalanan tak berhingga diterangkan agar asumsi tidak tersembunyi.
+- Semua contoh numerik, latihan, argumen sintesis dan evaluasi ditulis secara orisinal. Bukti tidak mengklaim mencakup topologi berdimensi lebih tinggi ataupun pembuktian fisik lengkap dinamika.
 
 ## Linear Algebra
 

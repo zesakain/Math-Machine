@@ -414,7 +414,7 @@ Bobotnya positif. Maka konvergen baru berada di antara dua konvergen sebelumnya.
 
 Untuk n≥2, $q_n\ge q_{n-1}+q_{n-2}$ dengan $q_0=1$ dan $q_1\ge1$, sehingga q_n menuju tak hingga. Lebar interval $1/(q_nq_{n-1})$ menuju nol.
 
-Kelengkapan real memastikan ada satu nilai yang berada pada semua interval bersarang; lebarnya yang menuju nol menjamin hanya satu. Ini membuktikan konvergensi continued fraction sederhana takhingga dengan koefisien positif setelah $a_0$.
+Kelengkapan real memastikan ada satu nilai yang berada pada semua interval bersarang; lebarnya yang menuju nol menjamin hanya satu. Ini membuktikan konvergensi pecahan berlanjut sederhana takhingga dengan koefisien positif setelah $a_0$.
 
 ### 5.4 Dua contoh terkenal
 
@@ -602,7 +602,7 @@ Di PC 11, kita akan mengembangkan pengertian kontinuitas dan mengapa batas titik
 9. Irasional hanya berarti bukan pecahan rasional. Bilangan √2 irasional tetapi akar polinomial $x^2-2$ berkoefisien bulat, jadi tidak transendental. Sifat lebih kuat memerlukan bukti tambahan.
 10. Jika n=2m, maka $(1+2/n)^n=((1+1/m)^m)^2=B_m^2$. Karena $B_m\to e$, limit $e^2$ (perkalian bilangan mendekati e sah karena faktor terbatas).
 11. $(1-1/n)^{-n}=(1+1/(n-1))^n=B_{n-1}^{n/(n-1)}$ mendekati e. Basis awal positif; bentuk awal kebalikan dari bentuk tersebut, sehingga mendekati 1/e.
-12. Untuk n besar relatif terhadap |r|, $1+r/n>0$. Pembuktian memakai eksponen real dan monotonitas pangkat pada basis positif. Jika basis nol atau negatif, hukum pangkat real tersebut tidak selalu berlaku; kasus awal yang finit tidak menentukan limit.
+12. Untuk n besar relatif terhadap |r|, $1+r/n>0$. Pembuktian memakai eksponen real dan monotonitas pangkat pada basis positif. Jika basis nol atau negatif, hukum pangkat real tersebut tidak selalu berlaku; kasus awal yang berhingga tidak menentukan limit.
 
 ### B. Aproksimasi pi
 
@@ -644,8 +644,8 @@ Di PC 11, kita akan mengembangkan pengertian kontinuitas dan mengapa batas titik
 6. $43=2(19)+5$, $19=3(5)+4$, $5=1(4)+1$, $4=4(1)$. Bentuk $[2;3,1,4]$. Dari dalam: $1+1/4=5/4$, $3+4/5=19/5$, $2+5/19=43/19$.
 7. Konvergen 0,1/2,2/5,5/12. Ekor memenuhi $u=1/(2+u)$ dengan akar positif $\sqrt2-1$. Fungsi kontraksi pada [0,1] dengan konstanta 1/4, sehingga pemotongan yang mulai dari 0 mendekati akar itu.
 8. Karena semua a_n≥1 untuk n≥1, $q_n\ge q_{n-1}+q_{n-2}$. $q_0=1$ dan $q_1\ge1$; selanjutnya setiap dua langkah paling sedikit menggandakan penyebut awal pasangan karena barisan tidak menurun. Maka penyebut membesar tanpa batas.
-9. F meningkat pada [0,3] dan memetakan interval itu ke dalamnya, karena $\sqrt{3+3}=\sqrt6<3$. x₁≥x₀, sehingga urutan naik dan bounded. Limit L≥0 memenuhi $L^2=3+L$, jadi $L=(1+\sqrt{13})/2$.
-10. Dari 0, nilai bergantian 0 dan 1, tidak konvergen. Dari 1/2, nilai tetap 1/2 untuk semua n. Persamaan titik tetap sama tidak membedakan basin awal. Karena itu titik tetap perlu dipisahkan dari bukti konvergensi iterasi.
+9. F meningkat pada [0,3] dan memetakan interval itu ke dalamnya, karena $\sqrt{3+3}=\sqrt6<3$. x₁≥x₀, sehingga urutan naik dan terbatas. Limit L≥0 memenuhi $L^2=3+L$, jadi $L=(1+\sqrt{13})/2$.
+10. Dari 0, nilai bergantian 0 dan 1, tidak konvergen. Dari 1/2, nilai tetap 1/2 untuk semua n. Persamaan titik tetap sama tidak membedakan perilaku dari nilai awal. Karena itu titik tetap perlu dipisahkan dari bukti konvergensi iterasi.
 
 ## 11. Kredit dan titik berhenti
 
