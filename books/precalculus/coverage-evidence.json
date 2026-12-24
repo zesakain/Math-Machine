@@ -2277,5 +2277,260 @@
     ],
     "audit": "R4 Ch4 Appendices actual, R7 IV §8/VII §1 prior full audit; penilaian seluruh 16 PC09 units, konik/degenerate classification, Dandelin, signed polar and loci, param/level/projective/inversion, extrema evidence, 90/112 gate with group remediation.",
     "assessment": "28 soal utama+4 tantangan, pembahasan lengkap terpisah;43 cek numerik bersama bagian geometri dan audit bukti."
+  },
+  "PC10.01": {
+    "source_pages": "R1 §§15.1–15.2 hlm. 375–382; R7 II §5 hlm. 88–103",
+    "manuscript": [
+      {
+        "path": "books/precalculus/ch10-01a-complex.md",
+        "heading": "1. Membangun bilangan kompleks dari pasangan real"
+      },
+      {
+        "path": "books/precalculus/ch10-01a-complex.md",
+        "heading": "2. Konjugat, modulus, dan invers perkalian"
+      },
+      {
+        "path": "books/precalculus/ch10-01a-complex.md",
+        "heading": "3. Bentuk polar dan argumen"
+      }
+    ],
+    "audit": "R1 §§15.1–15.2 aktual, R7 II §5 prior actual. Konstruksi pasangan real sebagai medan, verifikasi operasi, konjugat/modulus dan ketaksamaan, invers taknol, polar/arg nonzero dan modulus.",
+    "assessment": "54 latihan,10 evaluasi,64 pembahasan;42.965 cek BigInt kompleks/modular dan 495 cek numerik."
+  },
+  "PC10.02": {
+    "source_pages": "R7 II §5 hlm. 88–103; R1 §15.2 hlm. 380–382",
+    "manuscript": [
+      {
+        "path": "books/precalculus/ch10-01a-complex.md",
+        "heading": "4. Perkalian polar berarti rotasi dan perubahan skala"
+      },
+      {
+        "path": "books/precalculus/ch10-01a-complex.md",
+        "heading": "5. Rumus De Moivre untuk pangkat bulat"
+      }
+    ],
+    "audit": "R7 II §5 dan R1 §15.2; perkalian polar dan transformasi rotasi/skala, invers, De Moivre untuk bulat negatif/nol/positif, kasus basis nol, notasi cis/e^iθ didefinisikan tanpa klaim teori kompleks eksponensial umum.",
+    "assessment": "54 latihan,10 evaluasi,64 pembahasan;42.965 cek BigInt kompleks/modular dan 495 cek numerik."
+  },
+  "PC10.03": {
+    "source_pages": "R7 II §5 hlm. 88–103; R1 §15.2 hlm. 380–382",
+    "manuscript": [
+      {
+        "path": "books/precalculus/ch10-01a-complex.md",
+        "heading": "6. Akar pangkat n: mencari seluruh solusi"
+      },
+      {
+        "path": "books/precalculus/ch10-01a-complex.md",
+        "heading": "7. Akar kesatuan dan pentagon beraturan"
+      }
+    ],
+    "audit": "R7 II §5 dan R1 §15.2; seluruh akar n dan kasus nol, distinctness modulo, akar kesatuan/primitive, jumlah geometri dan derivasi nilai eksak pentagon.",
+    "assessment": "54 latihan,10 evaluasi,64 pembahasan;42.965 cek BigInt kompleks/modular dan 495 cek numerik."
+  },
+  "PC10.04": {
+    "source_pages": "R7 II §5 hlm. 88–103",
+    "manuscript": [
+      {
+        "path": "books/precalculus/ch10-01a-complex.md",
+        "heading": "8. Argumen selisih dan hasil bagi sebagai ukuran sudut"
+      },
+      {
+        "path": "books/precalculus/ch10-01a-complex.md",
+        "heading": "9. Rasio silang kompleks dan kondisi segaris atau selingkaran"
+      }
+    ],
+    "audit": "R7 II §5 actual audit; arg selisih/hasiI bagi, distinctness dan denominators, cross ratio real iff oriented angle modulo π, aljabar lokus segaris/selingkaran dengan syarat.",
+    "assessment": "54 latihan,10 evaluasi,64 pembahasan;42.965 cek BigInt kompleks/modular dan 495 cek numerik."
+  },
+  "PC10.05": {
+    "source_pages": "R7 II §5 hlm. 88–103; R4 Ch3 problem 7 hlm. 49–50",
+    "manuscript": [
+      {
+        "path": "books/precalculus/ch10-01a-complex.md",
+        "heading": "10. Polinomial kompleks dan batas jumlah akar"
+      }
+    ],
+    "audit": "R7 II §5, R4 Ch3 problem7 actual; FTA stated not proven, factor theorem/degree and multiplicity, conjugate roots with multiplicity for real coefficients, zero polynomial distinct.",
+    "assessment": "54 latihan,10 evaluasi,64 pembahasan;42.965 cek BigInt kompleks/modular dan 495 cek numerik."
+  },
+  "PC10.06": {
+    "source_pages": "R4 Ch2 hlm. 21–35; R7 VI §2 hlm. 289–303",
+    "manuscript": [
+      {
+        "path": "books/precalculus/ch10-01b-sequences.md",
+        "heading": "1. Barisan sebagai fungsi dari indeks bulat"
+      }
+    ],
+    "audit": "R4 Ch2 dan R7 VI §2 actual; fungsi integer domain, awal indeks dan rekursi/eksplisit, induksi, contoh ketakunikkan aturan berhingga.",
+    "assessment": "60 latihan,10 evaluasi,70 pembahasan;925 cek sample numerik/simbolik independen."
+  },
+  "PC10.07": {
+    "source_pages": "R1 §§16.1–16.3 hlm. 383–399; R3 Pendahuluan 2 hlm. 18–29",
+    "manuscript": [
+      {
+        "path": "books/precalculus/ch10-01b-sequences.md",
+        "heading": "2. Jumlah berhingga dan barisan aritmetika/geometri"
+      },
+      {
+        "path": "books/precalculus/ch10-01b-sequences.md",
+        "heading": "7. Jembatan ke luas dan volume melalui jumlah berhingga"
+      }
+    ],
+    "audit": "R1 §§16.1–16.3 actual, R3 intro2; aritmetika/geometri incl r=1, pembuktian jumlah melalui rearrangement dan induksi, jumlah pangkat/finite bounds dan jembatan luas/volume bukan integral umum.",
+    "assessment": "60 latihan,10 evaluasi,70 pembahasan;925 cek sample numerik/simbolik independen."
+  },
+  "PC10.08": {
+    "source_pages": "R7 Appendix hlm. 525–526; R4 Ch2 hlm. 21–35",
+    "manuscript": [
+      {
+        "path": "books/precalculus/ch10-01b-sequences.md",
+        "heading": "3. Teleskopik, beda hingga, dan rekurensi kompleks/trigonometri"
+      }
+    ],
+    "audit": "R7 Appendix525–526, R4 Ch2 aktual; telescoping, finite differences and polynomial sums, Fibonacci/recurrences, complex geometric/trig sums with domain ratio, derivations.",
+    "assessment": "60 latihan,10 evaluasi,70 pembahasan;925 cek sample numerik/simbolik independen."
+  },
+  "PC10.09": {
+    "source_pages": "R7 VI §2 hlm. 289–303; R3 Pendahuluan 2 hlm. 18–29",
+    "manuscript": [
+      {
+        "path": "books/precalculus/ch10-01b-sequences.md",
+        "heading": "4. Konvergensi: definisi epsilon–N"
+      }
+    ],
+    "audit": "R7 VI §2, R3 intro2; definisi epsilon–N dan urutan kuantifier, uniqueness/negation, contoh dan oscillation, infinity not real, decimal-prefix counterexample.",
+    "assessment": "60 latihan,10 evaluasi,70 pembahasan;925 cek sample numerik/simbolik independen."
+  },
+  "PC10.10": {
+    "source_pages": "R7 VI §2 hlm. 289–303; R4 Ch8 hlm. 133–143 (peta Calc I)",
+    "manuscript": [
+      {
+        "path": "books/precalculus/ch10-01b-sequences.md",
+        "heading": "5. Barisan monoton terbatas dan kelengkapan"
+      }
+    ],
+    "audit": "R7 VI §2 and R4 Ch8 actual; proof via supremum and completeness of real, bounded vs monotone vs convergent, nested decimals, not assuming all rational sequences converge in Q.",
+    "assessment": "60 latihan,10 evaluasi,70 pembahasan;925 cek sample numerik/simbolik independen."
+  },
+  "PC10.11": {
+    "source_pages": "R7 Supplement VI hlm. 322–328",
+    "manuscript": [
+      {
+        "path": "books/precalculus/ch10-01b-sequences.md",
+        "heading": "6. Perilaku geometri, Bernoulli dan akar ke-n"
+      }
+    ],
+    "audit": "R7 Supplement VI actual prior; ratio signs, Bernoulli proof and nth root c^(1/n), n^(1/n), root bounds and asymptotic conditions, finite/infinite model distinctions.",
+    "assessment": "60 latihan,10 evaluasi,70 pembahasan;925 cek sample numerik/simbolik independen."
+  },
+  "PC10.12": {
+    "source_pages": "R3 Pendahuluan 2 hlm. 18–29; R7 II §2 hlm. 58–72 (relevan hlm. 61–68), VI §2 hlm. 289–303",
+    "manuscript": [
+      {
+        "path": "books/precalculus/ch10-01c-geometric-series.md",
+        "heading": "1. Deret geometri tak hingga dari jumlah parsial"
+      },
+      {
+        "path": "books/precalculus/ch10-01c-geometric-series.md",
+        "heading": "2. Desimal berulang sebagai deret geometri"
+      },
+      {
+        "path": "books/precalculus/ch10-01c-geometric-series.md",
+        "heading": "3. Zeno, perjalanan berhingga, dan benda memantul"
+      }
+    ],
+    "audit": "R3 intro2 actual, R7 II §2 FULL actual pp58–72 (relevant61–68) and VI §2 actual. Finite/limit geometric, proof eps, decimal rational⇄eventual periodic and arbitrary base, 0.999..., motion/pause/lamp/ball ideal assumptions. Remaining real foundations/dedekind/cantor PC11.",
+    "assessment": "42 latihan,10 evaluasi,52 pembahasan;63 cek numerik independen."
+  },
+  "PC10.13": {
+    "source_pages": "R3 Pendahuluan 2 hlm. 18–29",
+    "manuscript": [
+      {
+        "path": "books/precalculus/ch10-01c-geometric-series.md",
+        "heading": "4. Harmonik, syarat suku menuju nol, dan tanda berselang-seling"
+      }
+    ],
+    "audit": "R3 intro2 actual; harmonic grouping and odd/type divergence, term zero necessary not sufficient, alternating harmonic via monotone paired subsequences and distinction conditional/absolute.",
+    "assessment": "42 latihan,10 evaluasi,52 pembahasan;63 independent numeric checks, audit source visual and proof."
+  },
+  "PC10.14": {
+    "source_pages": "R3 Pendahuluan 2 hlm. 18–29",
+    "manuscript": [
+      {
+        "path": "books/precalculus/ch10-01c-geometric-series.md",
+        "heading": "5. Deret harmonik dengan digit yang dihilangkan"
+      },
+      {
+        "path": "books/precalculus/ch10-01c-geometric-series.md",
+        "heading": "6. Jumlah geometri berbobot tanpa turunan"
+      }
+    ],
+    "audit": "R3 intro2 actual, R7 II §2 actual; deleted digit counts by base and length, explicit bounds, weighted finite formula and tail via n|q|^n proof; normalized power sums.",
+    "assessment": "42 latihan,10 evaluasi,52 pembahasan;63 independent numeric checks, audit source visual and proof."
+  },
+  "PC10.15": {
+    "source_pages": "R7 VI §2 hlm. 289–303",
+    "manuscript": [
+      {
+        "path": "books/precalculus/ch10-01d-constants-iteration.md",
+        "heading": "1. Bilangan e dan taksiran faktorial"
+      },
+      {
+        "path": "books/precalculus/ch10-01d-constants-iteration.md",
+        "heading": "2. Membuktikan irasionalitas e"
+      },
+      {
+        "path": "books/precalculus/ch10-01d-constants-iteration.md",
+        "heading": "3. Pertumbuhan majemuk untuk laju sembarang"
+      }
+    ],
+    "audit": "R7 VI §2 pp297–299 actual OCR and R3 XIV actual; supremum/e and factorial tail, precision vs digit claims, irrationality via integer fractional tail contradiction, compound general fixed real r by sandwich with explicit sign cases; transcendence/series general proofs deferred.",
+    "assessment": "36 latihan,10 evaluasi,46 pembahasan;8.057 cek numerik/ketaksamaan gabungan D/E dan audit pembuktian."
+  },
+  "PC10.16": {
+    "source_pages": "R7 VI §2 hlm. 289–303; Supplement VI hlm. 322–328; Appendix hlm. 537–538",
+    "manuscript": [
+      {
+        "path": "books/precalculus/ch10-01d-constants-iteration.md",
+        "heading": "4. Pi melalui poligon beraturan"
+      },
+      {
+        "path": "books/precalculus/ch10-01d-constants-iteration.md",
+        "heading": "5. Pecahan berlanjut"
+      },
+      {
+        "path": "books/precalculus/ch10-01d-constants-iteration.md",
+        "heading": "6. Iterasi akar dan syarat titik tetap"
+      }
+    ],
+    "audit": "R7 VI §2 pp299–303 and Supplement322–328, Appendix537–538 actual team OCR; polygon inner/outer and doubling recurrence with error <64/n², Archimedean approximation, rational continued fraction Euclid, recurrence determinant and nested interval convergence, sqrt2/golden ratio, nested roots and cubic fixed point with contraction bound, counterexamples; Leibniz/Wallis/general periodic CF proofs deferred.",
+    "assessment": "36 latihan,10 evaluasi,46 pembahasan;8.057 cek numerik/ketaksamaan gabungan D/E dan audit pembuktian."
+  },
+  "PC10.17": {
+    "source_pages": "R7 II §5 hlm. 88–103, VI §2 hlm. 289–303; R3 Pendahuluan 2 hlm. 18–29",
+    "manuscript": [
+      {
+        "path": "books/precalculus/ch10-01e-mastery.md",
+        "heading": "2. Soal utama (28 soal)"
+      },
+      {
+        "path": "books/precalculus/ch10-01e-mastery.md",
+        "heading": "3. Tantangan opsional"
+      },
+      {
+        "path": "books/precalculus/ch10-01e-mastery.md",
+        "heading": "4. Pembahasan Bagian A"
+      },
+      {
+        "path": "books/precalculus/ch10-01e-mastery.md",
+        "heading": "8. Pembahasan tantangan"
+      },
+      {
+        "path": "books/precalculus/ch10-01e-mastery.md",
+        "heading": "9. Penilaian dan pemulihan"
+      }
+    ],
+    "audit": "R7 II §5, VI §2, R3 intro2 plus R1/R4 actual; integrated complex/roots/cross ratio/factors, sequences/induction/partial sums, convergence and geometric/decimal/harmonic/digit/weighted, e/pi/continued fractions/fixed points. 90/112 mastery plus group-specific targets.",
+    "assessment": "28 soal utama+4 tantangan, 32 pembahasan;8.057 cek numerik gabungan D/E dan audit argumen."
   }
 }

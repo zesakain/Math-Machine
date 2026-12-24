@@ -1,6 +1,6 @@
 # Audit cakupan Precalculus
 
-**Kurikulum versi PC-v1: 148 unit unik dalam 11 bab, termasuk 11 evaluasi integratif. 117/148 unit memiliki naskah dan bukti yang tercatat.**
+**Kurikulum versi PC-v1: 148 unit unik dalam 11 bab, termasuk 11 evaluasi integratif. 134/148 unit memiliki naskah dan bukti yang tercatat.**
 
 Angka ini adalah penyebut **unit pedagogis yang dirancang khusus untuk Precalculus**, bukan jumlah seksi dari seluruh buku sumber, jumlah halaman, atau bukti penguasaan pembaca. Satu unit merupakan satu kelompok konsep, metode, pembuktian atau keluarga latihan yang dinilai sebagai satu sasaran. Tidak menghitung ulang 255 entri Basic Math ataupun materi Calculus I/II.
 
@@ -19,9 +19,9 @@ Unit terbit memiliki rujukan halaman, judul bagian naskah dan audit nyata dalam 
 | PC07 — Trigonometri sebagai fungsi berkala | 9 | 9 | 0 |
 | PC08 — Identitas trig, cabang invers dan persamaan | 9 | 9 | 0 |
 | PC09 — Konik, polar, parametrik dan geometri fungsi | 16 | 16 | 0 |
-| PC10 — Kompleks, barisan dan jumlah parsial | 17 | 0 | 17 |
+| PC10 — Kompleks, barisan dan jumlah parsial | 17 | 17 | 0 |
 | PC11 — Gerbang menuju analisis dan kesiapan Calculus I | 14 | 0 | 14 |
-| **Total** | **148** | **117** | **31** |
+| **Total** | **148** | **134** | **14** |
 
 Kolom tingkat: **sintesis** menghubungkan keterampilan Basic Math, **pendalaman** menambah metode dan pembuktian, **asesmen** mengintegrasikan sasaran bab dengan soal baru dan pembahasan. Asesmen integratif tidak dihitung telah selesai hanya karena latihan bagian A/B tersedia.
 
@@ -193,23 +193,23 @@ Kolom tingkat: **sintesis** menghubungkan keterampilan Basic Math, **pendalaman*
 
 | ID | Sasaran | Tingkat | Sumber cetak | Status |
 |---|---|---|---|---|
-| PC10.01 | Representasi kompleks, konjugat/modulus, argumen dan syarat invers | sintesis | R1 §§15.1–15.2 hlm. 375–382; R7 II §5 hlm. 88–103 | Terbuka |
-| PC10.02 | Perkalian polar, rotasi/skala, De Moivre dengan pangkat negatif | pendalaman | R7 II §5 hlm. 88–103; R1 §15.2 hlm. 380–382 | Terbuka |
-| PC10.03 | Akar kompleks dan akar kesatuan, pembagian sudut, pentagon | pendalaman | R7 II §5 hlm. 88–103; R1 §15.2 hlm. 380–382 | Terbuka |
-| PC10.04 | Argumen selisih/hasil bagi, cross-ratio dan syarat sudut modulo pi | pendalaman | R7 II §5 hlm. 88–103 | Terbuka |
-| PC10.05 | FTA sebagai pernyataan, faktor kompleks, multiplikitas dan batas pembuktian | pendalaman | R7 II §5 hlm. 88–103; R4 Ch3 problem 7 hlm. 49–50 | Terbuka |
-| PC10.06 | Barisan sebagai fungsi integer, rekursi vs eksplisit, indeks | pendalaman | R4 Ch2 hlm. 21–35; R7 VI §2 hlm. 289–303 | Terbuka |
-| PC10.07 | Barisan aritmetika/geometri dan jumlah parsial; induksi | pendalaman | R1 §§16.1–16.3 hlm. 383–399; R3 Pendahuluan 2 hlm. 18–29 | Terbuka |
-| PC10.08 | Jumlah teleskopik, beda hingga, rekurensi kompleks/trig series | pendalaman | R7 Appendix hlm. 525–526; R4 Ch2 hlm. 21–35 | Terbuka |
-| PC10.09 | Konvergensi barisan, epsilon–N, tetap/bolak-balik dan penyangkal | pendalaman | R7 VI §2 hlm. 289–303; R3 Pendahuluan 2 hlm. 18–29 | Terbuka |
-| PC10.10 | Konvergensi monoton terbatas dan peran kelengkapan (dinyatakan) | pendalaman | R7 VI §2 hlm. 289–303; R4 Ch8 hlm. 133–143 (peta Calc I) | Terbuka |
-| PC10.11 | Sifat barisan geometri, Bernoulli, akar ke-n dan asymptotics dasar | pendalaman | R7 Supplement VI hlm. 322–328 | Terbuka |
-| PC10.12 | Jumlah geometri tak hingga, desimal berulang dan Zeno | pendalaman | R3 Pendahuluan 2 hlm. 18–29; R7 II §2 hlm. 58–71 (calon), VI §2 hlm. 289–303 | Terbuka; sumber calon |
-| PC10.13 | Harmonik dan harmonik ganjil divergen, syarat suku menuju nol | pendalaman | R3 Pendahuluan 2 hlm. 18–29 | Terbuka |
-| PC10.14 | Deret digit terhapus, jumlah berbobot geometri dan estimasi ekor | pendalaman | R3 Pendahuluan 2 hlm. 18–29 | Terbuka |
-| PC10.15 | Bilangan e: taksiran jumlah faktorial dan irasionalitas | pendalaman | R7 VI §2 hlm. 289–303 | Terbuka |
-| PC10.16 | Pi via poligon dalam/luar, pecahan berlanjut dan iterasi akar | pendalaman | R7 VI §2 hlm. 289–303; Supplement VI hlm. 322–328; Appendix hlm. 537–538 | Terbuka |
-| PC10.17 | Evaluasi kompleks, barisan, konvergensi awal dan jumlah geometri | asesmen | R7 II §5 hlm. 88–103, VI §2 hlm. 289–303; R3 Pendahuluan 2 hlm. 18–29 | Terbuka |
+| PC10.01 | Representasi kompleks, konjugat/modulus, argumen dan syarat invers | sintesis | R1 §§15.1–15.2 hlm. 375–382; R7 II §5 hlm. 88–103 | Terbit: [PC10.1 A](ch10-01a-complex.md) |
+| PC10.02 | Perkalian polar, rotasi/skala, De Moivre dengan pangkat negatif | pendalaman | R7 II §5 hlm. 88–103; R1 §15.2 hlm. 380–382 | Terbit: [PC10.1 A](ch10-01a-complex.md) |
+| PC10.03 | Akar kompleks dan akar kesatuan, pembagian sudut, pentagon | pendalaman | R7 II §5 hlm. 88–103; R1 §15.2 hlm. 380–382 | Terbit: [PC10.1 A](ch10-01a-complex.md) |
+| PC10.04 | Argumen selisih/hasil bagi, cross-ratio dan syarat sudut modulo pi | pendalaman | R7 II §5 hlm. 88–103 | Terbit: [PC10.1 A](ch10-01a-complex.md) |
+| PC10.05 | FTA sebagai pernyataan, faktor kompleks, multiplikitas dan batas pembuktian | pendalaman | R7 II §5 hlm. 88–103; R4 Ch3 problem 7 hlm. 49–50 | Terbit: [PC10.1 A](ch10-01a-complex.md) |
+| PC10.06 | Barisan sebagai fungsi integer, rekursi vs eksplisit, indeks | pendalaman | R4 Ch2 hlm. 21–35; R7 VI §2 hlm. 289–303 | Terbit: [PC10.1 B](ch10-01b-sequences.md) |
+| PC10.07 | Barisan aritmetika/geometri dan jumlah parsial; induksi | pendalaman | R1 §§16.1–16.3 hlm. 383–399; R3 Pendahuluan 2 hlm. 18–29 | Terbit: [PC10.1 B](ch10-01b-sequences.md) |
+| PC10.08 | Jumlah teleskopik, beda hingga, rekurensi kompleks/trig series | pendalaman | R7 Appendix hlm. 525–526; R4 Ch2 hlm. 21–35 | Terbit: [PC10.1 B](ch10-01b-sequences.md) |
+| PC10.09 | Konvergensi barisan, epsilon–N, tetap/bolak-balik dan penyangkal | pendalaman | R7 VI §2 hlm. 289–303; R3 Pendahuluan 2 hlm. 18–29 | Terbit: [PC10.1 B](ch10-01b-sequences.md) |
+| PC10.10 | Konvergensi monoton terbatas dan peran kelengkapan (dinyatakan) | pendalaman | R7 VI §2 hlm. 289–303; R4 Ch8 hlm. 133–143 (peta Calc I) | Terbit: [PC10.1 B](ch10-01b-sequences.md) |
+| PC10.11 | Sifat barisan geometri, Bernoulli, akar ke-n dan asymptotics dasar | pendalaman | R7 Supplement VI hlm. 322–328 | Terbit: [PC10.1 B](ch10-01b-sequences.md) |
+| PC10.12 | Jumlah geometri tak hingga, desimal berulang dan Zeno | pendalaman | R3 Pendahuluan 2 hlm. 18–29; R7 II §2 hlm. 58–72 (relevan hlm. 61–68), VI §2 hlm. 289–303 | Terbit: [PC10.1 C](ch10-01c-geometric-series.md) |
+| PC10.13 | Harmonik dan harmonik ganjil divergen, syarat suku menuju nol | pendalaman | R3 Pendahuluan 2 hlm. 18–29 | Terbit: [PC10.1 C](ch10-01c-geometric-series.md) |
+| PC10.14 | Deret digit terhapus, jumlah berbobot geometri dan estimasi ekor | pendalaman | R3 Pendahuluan 2 hlm. 18–29 | Terbit: [PC10.1 C](ch10-01c-geometric-series.md) |
+| PC10.15 | Bilangan e: taksiran jumlah faktorial dan irasionalitas | pendalaman | R7 VI §2 hlm. 289–303 | Terbit: [PC10.1 D](ch10-01d-constants-iteration.md) |
+| PC10.16 | Pi via poligon dalam/luar, pecahan berlanjut dan iterasi akar | pendalaman | R7 VI §2 hlm. 289–303; Supplement VI hlm. 322–328; Appendix hlm. 537–538 | Terbit: [PC10.1 D](ch10-01d-constants-iteration.md) |
+| PC10.17 | Evaluasi kompleks, barisan, konvergensi awal dan jumlah geometri | asesmen | R7 II §5 hlm. 88–103, VI §2 hlm. 289–303; R3 Pendahuluan 2 hlm. 18–29 | Terbit: [PC10.1 E](ch10-01e-mastery.md) |
 
 ### PC11 — Gerbang menuju analisis dan kesiapan Calculus I
 

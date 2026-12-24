@@ -92921,6 +92921,4490 @@ Jangan melanjutkan hanya berdasarkan skor total apabila masih mengulangi kesalah
 
 Istilah ekstremum, minimum, maksimum, refleksi, garis singgung, orientasi dan kurva level dijelaskan sesuai fungsi matematisnya. Definisi turunan, teorema nilai ekstrem formal, bukti regularitas garis singgung umum dan metode optimasi kalkulus tetap berada pada bagian yang relevan. Paket ini menutup evaluasi PC09 tanpa mengklaim penuntasan teori projektif atau diferensial yang lebih lanjut.
 
+### Bab PC 10.1 A — Bilangan kompleks, akar kesatuan, dan geometri argumen
+
+Di bilangan real, persamaan $x^2=-1$ tidak mempunyai solusi. Ini bukan kegagalan cara mencari, melainkan batas dari sistem bilangan real.
+
+Kita akan membangun sistem yang lebih luas menggunakan pasangan bilangan real. Sistem yang baru ini memiliki aturan aljabar yang konsisten dan memungkinkan persamaan tersebut memiliki solusi. Geometri bidang juga memperoleh cara penulisan yang efisien: satu bilangan kompleks dapat mewakili satu titik, arah, perubahan skala, dan rotasi.
+
+**Prasyarat:** pasangan koordinat, operasi polinomial, bentuk polar, radian, rumus penjumlahan trigonometrik, deret geometri berhingga, teorema faktor dan batas akar. Kita belum memakai deret tak berhingga ataupun kalkulus kompleks.
+
+#### 1. Membangun bilangan kompleks dari pasangan real
+
+Himpunan bilangan kompleks, ditulis $\mathbb C$, dapat didefinisikan sebagai semua pasangan real $(a,b)$. Tetapi pasangan itu baru menjadi sistem bilangan dengan memilih operasi yang tepat.
+
+Penjumlahan didefinisikan komponen demi komponen:
+
+```math
+(a,b)+(c,d)=(a+c,b+d).
+```
+
+Perkalian didefinisikan dengan aturan
+
+```math
+(a,b)(c,d)=(ac-bd,ad+bc).
+```
+
+Aturan ini bukan perkalian komponen demi komponen. Pemilihan tanda minus pada komponen pertama memungkinkan muncul unsur yang kuadratnya -1.
+
+Identifikasikan bilangan real $a$ dengan pasangan $(a,0)$. Kita periksa:
+
+```math
+(a,0)+(c,0)=(a+c,0),\qquad
+(a,0)(c,0)=(ac,0).
+```
+
+Dengan demikian operasi real yang sudah dikenal tetap dipertahankan.
+
+Definisikan $i=(0,1)$. Maka
+
+```math
+i^2=(0,1)(0,1)=(-1,0)=-1.
+```
+
+Setiap pasangan $(a,b)$ dapat ditulis
+
+```math
+(a,b)=(a,0)+(b,0)(0,1)=a+bi.
+```
+
+Bilangan $a$ disebut bagian real, dan $b$ bagian imajiner:
+
+```math
+\operatorname{Re}(a+bi)=a,\qquad
+\operatorname{Im}(a+bi)=b.
+```
+
+Perhatikan bahwa bagian imajiner ialah bilangan real $b$, bukan $bi$.
+
+Penamaan *imajiner* bersifat historis. Bilangan kompleks adalah objek matematis yang didefinisikan dengan aturan aljabar yang jelas, bukan sekadar sesuatu yang dibayangkan tanpa definisi.
+
+##### Operasi dalam bentuk a+bi
+
+Karena distributivitas, aturan pasangan cocok dengan pengembangan perkalian yang sudah dikenal:
+
+```math
+(a+bi)(c+di)=ac+adi+bci+bdi^2
+=(ac-bd)+(ad+bc)i.
+```
+
+Contoh $z=2-3i$, $w=4+i$:
+
+```math
+z+w=6-2i,
+\qquad
+zw=(8+3)+(2-12)i=11-10i.
+```
+
+Dua bilangan kompleks sama tepat ketika bagian real dan imajinernya masing-masing sama. Ini akan membantu menyelesaikan persamaan kompleks dengan mengubahnya menjadi dua persamaan real.
+
+##### Hukum aljabar tetap konsisten
+
+Komutativitas penjumlahan dan perkalian langsung mengikuti komutativitas operasi real dalam definisi pasangan. Identitas penjumlahan ialah $(0,0)$, identitas perkalian ialah $(1,0)$, dan invers aditif $(a,b)$ ialah $(-a,-b)$.
+
+Untuk menjelaskan asosiativitas perkalian tanpa mengembangkan terlalu banyak suku, pasangkan matriks pada setiap bilangan:
+
+```math
+M(a,b)=\begin{pmatrix}a&-b\\ b&a\end{pmatrix}.
+```
+
+Perkalian langsung menunjukkan
+
+```math
+M(a,b)M(c,d)=M(ac-bd,ad+bc).
+```
+
+Penjumlahan matriks juga sesuai dengan penjumlahan pasangan. Karena dua matriks ini sama hanya jika kedua komponennya sama, pemetaan pasangan ke matriks tersebut injektif.
+
+Asosiativitas perkalian matriks dan distributivitas matriks kemudian memberi asosiativitas serta distributivitas perkalian pasangan. Alternatifnya, setiap hukum dapat diverifikasi melalui perluasan komponen real.
+
+Kita telah mendefinisikan operasi tanpa mengandaikan keberadaan akar negatif pada bilangan real. Jadi sistem baru tidak diperoleh dari satu aturan simbolis yang berdiri sendiri.
+
+##### Dua akar dari -1
+
+Andaikan $(a+bi)^2=-1$. Maka
+
+```math
+a^2-b^2=-1,\qquad 2ab=0.
+```
+
+Jika $b=0$, persamaan meminta $a^2=-1$ dalam real, mustahil. Karena itu $a=0$. Lalu $b^2=1$, sehingga $b=1$ atau $b=-1$.
+
+Jadi tepat dua solusi, $i$ dan $-i$. Kita tidak menulis $\sqrt{-1}=i$ sebagai pernyataan tanpa konvensi; persamaan $z^2=-1$ mempunyai dua akar. Jika simbol akar tunggal kompleks digunakan, pemilihan cabang harus dijelaskan nanti.
+
+**Kredit:** R1 Serge Lang, *Basic Mathematics* (1971), §15.1 hlm. 375–379, konstruksi pasangan, bagian real/imajiner, operasi dan $i^2=-1$; R7 Richard Courant dan Herbert Robbins, revisi Ian Stewart, *What Is Mathematics?* edisi kedua 1996, II §5 hlm. 88–103, bilangan kompleks dan makna geometris. Pembuktian hukum dengan matriks dikembangkan orisinal.
+
+#### 2. Konjugat, modulus, dan invers perkalian
+
+Untuk $z=a+bi$, definisikan konjugat
+
+```math
+\overline z=a-bi.
+```
+
+Secara geometri, konjugat mencerminkan titik terhadap sumbu real. Konjugasi dua kali mengembalikan unsur asal.
+
+Dengan mengalikan,
+
+```math
+z\overline z=a^2+b^2.
+```
+
+Hasilnya real nonnegatif. Ini memotivasi modulus (atau nilai mutlak) kompleks, yang didefinisikan oleh
+
+```math
+|z|=\sqrt{a^2+b^2}.
+```
+
+Modulus adalah jarak dari titik ke asal dalam bidang kompleks. Jadi $|z|\ge0$, dan $|z|=0$ tepat ketika $z=0$.
+
+Dari definisi,
+
+```math
+z\overline z=|z|^2.
+```
+
+Bagian real dan imajiner juga dapat dipulihkan melalui konjugat:
+
+```math
+\operatorname{Re}z=\frac{z+\overline z}{2},\qquad
+\operatorname{Im}z=\frac{z-\overline z}{2i}.
+```
+
+Identitas kedua mempunyai penyebut $2i$, bukan 2: selisih $z-\bar z=2bi$.
+
+##### Invers perkalian
+
+Jika $z\ne0$, $|z|^2>0$. Maka definisikan
+
+```math
+z^{-1}=\frac{\overline z}{|z|^2}.
+```
+
+Perkalian oleh $z$ menghasilkan
+
+```math
+zz^{-1}=\frac{z\overline z}{|z|^2}=1.
+```
+
+Keunikan mengikuti sifat perkalian. Jika $zw=1$ dan $zu=1$, kalikan persamaan pertama dengan $u$: $uzw=u$; karena $uz=1$, hasilnya $w=u$.
+
+Bilangan 0 tidak memiliki invers, karena $0w=0$ untuk setiap $w$.
+
+Pembagian $w/z$ didefinisikan sebagai $wz^{-1}$ hanya untuk $z\ne0$.
+
+Contoh:
+
+```math
+\frac{3+2i}{1-2i}
+=\frac{(3+2i)(1+2i)}{(1-2i)(1+2i)}
+=\frac{-1+8i}{5}.
+```
+
+Kita mengalikan dengan konjugat penyebut, bukan mencoba membagi bagian real dan bagian imajiner masing-masing.
+
+Dengan semua hukum yang telah diperiksa dan invers perkalian untuk setiap unsur nonnol, $\mathbb C$ merupakan sebuah medan (field): sistem bilangan tempat penjumlahan, pengurangan, perkalian, pembagian nonnol, dan hukum aljabarnya bekerja sesuai definisi.
+
+Akibat penting: tidak ada pembagi nol yang nonnol. Jika $zw=0$ dan $z\ne0$, kalikan dengan $z^{-1}$ untuk mendapatkan $w=0$.
+
+##### Konjugasi dan modulus pada operasi
+
+Untuk setiap $z,w\in\mathbb C$, dari aturan pasangan diperoleh
+
+```math
+\overline{z+w}=\overline z+\overline w,
+\qquad
+\overline{zw}=\overline z\,\overline w.
+```
+
+Konjugasi perkalian dapat diverifikasi langsung: jika $z=a+bi,w=c+di$, kedua ruas sama dengan $(ac-bd)-(ad+bc)i$.
+
+Akibatnya
+
+```math
+|zw|^2=zw\,\overline{zw}
+=(z\overline z)(w\overline w)=|z|^2|w|^2.
+```
+
+Karena kedua modulus nonnegatif, ambil akar kuadrat:
+
+```math
+|zw|=|z||w|.
+```
+
+Untuk $w\ne0$, ini memberi $|z/w|=|z|/|w|$.
+
+Ketaksamaan segitiga juga berlaku. Titik $z+w$ diperoleh dengan menjumlahkan kedua vektor bidang. Panjang perpindahan langsung tidak lebih besar dari panjang dua perpindahan berturut-turut:
+
+```math
+|z+w|\le|z|+|w|.
+```
+
+Bukti aljabar tambahan: $|z+w|^2=|z|^2+|w|^2+2\operatorname{Re}(z\bar w)$, dan $\operatorname{Re}(z\bar w)\le|z\bar w|=|z||w|$. Maka $|z+w|^2\le(|z|+|w|)^2$. Kedua ruas nonnegatif memberi hasil setelah akar kuadrat.
+
+**Kredit:** R1 §15.1 hlm. 377–379, konjugat, invers unik, nilai mutlak, perkalian modulus dan ketaksamaan segitiga. Hasil OCR pada formula bagian imajiner hlm. 378 menampilkan notasi kurang jelas; identitas di sini diverifikasi langsung dari definisi.
+
+#### 3. Bentuk polar dan argumen
+
+Ambil $z=a+bi\ne0$. Radius $\rho=|z|>0$. Karena
+
+```math
+(a/\rho)^2+(b/\rho)^2=1,
+```
+
+pasangan $(a/\rho,b/\rho)$ berada pada lingkaran satuan. Maka ada sudut real $\theta$ dengan
+
+```math
+z=\rho(\cos\theta+i\sin\theta).
+```
+
+Sudut $\theta$ disebut argumen (argument) dari $z$. Jika $\theta$ merupakan argumen, maka semua $\theta+2k\pi$, $k\in\mathbb Z$, juga argumen. Argumen sebagai kelas sudut ditentukan modulo $2\pi$.
+
+Kita dapat memilih satu argumen utama $\operatorname{Arg}z\in(-\pi,\pi]$. Pilihan cabang lain mungkin; naskah ini menggunakan konvensi tersebut.
+
+Untuk $z=0$, modulusnya 0 tetapi tidak ada arah dari asal ke dirinya sendiri. Jadi $\operatorname{Arg}0$ tidak didefinisikan. Menulis $0=\rho(\cos\theta+i\sin\theta)$ dengan $\rho=0$ untuk sembarang $\theta$ hanyalah representasi perkalian nol, bukan pemberian argumen yang unik.
+
+##### Menghitung argumen dengan kuadran
+
+Contoh $z=-\sqrt3+i$: modulus $\sqrt{3+1}=2$. Titik berada di kuadran kedua. Kosinus sudut $-\sqrt3/2$ dan sinus $1/2$, maka argumen utama $5\pi/6$.
+
+Jangan hanya menghitung arktangen rasio $b/a$ tanpa memeriksa tanda keduanya. Untuk contoh tersebut, $\arctan(-1/\sqrt3)=-\pi/6$ menunjuk kuadran keempat, bukan arah titiknya.
+
+Jika $a=0,b>0$, argumen utama $\pi/2$; jika $a=0,b<0$, argumen utama $-\pi/2$.
+
+Untuk real positif, argumen utama 0; untuk real negatif, argumen utama $\pi$. Simetri konjugat membalik sudut modulo $2\pi$. Perhatikan bahwa $\operatorname{Arg}(\overline z)=-\operatorname{Arg}z$ sebagai kesamaan bilangan real dapat gagal pada sumbu real negatif karena cabang memilih $\pi$, bukan $-\pi$.
+
+##### Notasi cis dan eksponensial sudut
+
+Gunakan singkatan
+
+```math
+\operatorname{cis}\theta=\cos\theta+i\sin\theta.
+```
+
+Cis hanyalah notasi untuk titik lingkaran satuan. Kita juga boleh menggunakan $e^{i\theta}$ sebagai notasi yang didefinisikan dalam bab ini oleh
+
+```math
+e^{i\theta}:=\operatorname{cis}\theta.
+```
+
+Kita belum membuktikan definisi eksponensial kompleks umum melalui deret, termasuk kesetaraannya dengan bentuk ini. Dalam bagian ini, notasi $e^{i\theta}$ hanya ditetapkan untuk sudut real $\theta$, dan aturan perkaliannya segera dibuktikan dari identitas trigonometrik.
+
+Contoh $\operatorname{cis}(\pi/2)=i$, $\operatorname{cis}(\pi)=-1$, dan $\operatorname{cis}(2\pi)=1$. Menuliskan $e^{i\pi}=-1$ sesuai definisi sudut tersebut, bukan penerapan mekanis hukum pangkat real pada kompleks yang belum dibangun.
+
+**Kredit:** R1 §15.2 hlm. 380–382, bentuk polar dan notasi eksponensial sudut; R7 II §5 hlm. 88–103, representasi dan argumen geometris.
+
+#### 4. Perkalian polar berarti rotasi dan perubahan skala
+
+Dari rumus penjumlahan sudut,
+
+```math
+\operatorname{cis}\theta\operatorname{cis}\phi
+=\operatorname{cis}(\theta+\phi).
+```
+
+Untuk membuktikan, perluas produk $(\cos\theta+i\sin\theta)(\cos\phi+i\sin\phi)$. Bagian realnya $\cos\theta\cos\phi-\sin\theta\sin\phi=\cos(\theta+\phi)$. Bagian imajinernya $\sin\theta\cos\phi+\cos\theta\sin\phi=\sin(\theta+\phi)$.
+
+Maka untuk $z=r\operatorname{cis}\theta,w=s\operatorname{cis}\phi$, dengan $r,s>0$,
+
+```math
+zw=rs\operatorname{cis}(\theta+\phi).
+```
+
+Modulus dikalikan, argumen dijumlahkan modulo $2\pi$. Jika salah satu faktor nol, produk nol dan argumennya tidak terdefinisi; kita tidak menjumlahkan argumen bilangan nol.
+
+Contoh:
+
+```math
+(2\operatorname{cis}(\pi/6))
+(3\operatorname{cis}(\pi/3))
+=6\operatorname{cis}(\pi/2)=6i.
+```
+
+##### Interpretasi geometri
+
+Perkalian sebuah titik $z$ dengan konstanta $w=s\operatorname{cis}\phi\ne0$ mengubah jarak titik dari asal dengan faktor $s$ dan memutar arahnya sebesar $\phi$.
+
+Jika $s=1$, transformasinya rotasi murni. Dengan $w=i$, kita mendapat
+
+```math
+i(a+bi)=-b+ai.
+```
+
+Ini tepat rotasi berlawanan arah jarum jam sebesar $\pi/2$. Jika $w=-1$, rotasinya $\pi$. Jika $w>0$ real, hanya terjadi dilatasi positif; jika $w<0$ real, dilatasi faktor $|w|$ sekaligus rotasi $\pi$.
+
+Pusat tetap dipetakan ke pusat. Jarak antartitik juga dikalikan $s$: $|wz_1-wz_2|=|w||z_1-z_2|$.
+
+Untuk $z,w$ nonnol,
+
+```math
+\frac zw=\frac rs\operatorname{cis}(\theta-\phi).
+```
+
+Sebab invers $w$ adalah $(1/s)\operatorname{cis}(-\phi)$, yang membalik rotasi dan skala.
+
+Jadi fungsi $z\mapsto wz$ adalah bijeksi bidang kompleks, dengan invers $z\mapsto z/w$ bila $w\ne0$. Jika $w=0$, semua titik dipetakan ke asal, tidak invertibel.
+
+**Kredit:** R1 §15.2 hlm. 380–382, teorema perkalian polar dengan rumus sudut; R7 II §5 hlm. 88–103, perkalian geometris serta rotasi.
+
+#### 5. Rumus De Moivre untuk pangkat bulat
+
+Untuk setiap sudut real $\theta$ dan bilangan bulat $n$, berlaku
+
+```math
+(\operatorname{cis}\theta)^n=\operatorname{cis}(n\theta).
+```
+
+Inilah rumus De Moivre pada lingkaran satuan.
+
+##### Pangkat positif
+
+Untuk $n=1$, pernyataan langsung benar. Andaikan formula berlaku untuk $n=k>0$, maka
+
+```math
+(\operatorname{cis}\theta)^{k+1}
+=\operatorname{cis}(k\theta)\operatorname{cis}\theta
+=\operatorname{cis}((k+1)\theta).
+```
+
+Induksi membuktikan semua pangkat bulat positif.
+
+##### Pangkat nol dan negatif
+
+Karena $\operatorname{cis}\theta$ bermodulus 1, unsur itu tidak nol. Maka pangkat nolnya terdefinisi sebagai 1, sama dengan $\operatorname{cis}(0)$.
+
+Jika $n=-m$ dengan $m>0$, invers $\operatorname{cis}\theta$ adalah $\operatorname{cis}(-\theta)$, sehingga
+
+```math
+(\operatorname{cis}\theta)^{-m}
+=(\operatorname{cis}(-\theta))^m
+=\operatorname{cis}(-m\theta).
+```
+
+Jadi rumus benar juga untuk bilangan bulat negatif.
+
+Untuk $z=r\operatorname{cis}\theta\ne0$ dengan $r>0$,
+
+```math
+z^n=r^n\operatorname{cis}(n\theta),
+\qquad n\in\mathbb Z.
+```
+
+Kasus $z=0$ berbeda: $0^n=0$ untuk $n>0$, tetapi $0^n$ tidak didefinisikan untuk $n<0$. Untuk $0^0$, kita tidak membuat konvensi di sini; aturan pangkat bulat untuk unsur nonnol tidak boleh diterapkan tanpa syarat.
+
+Contoh:
+
+```math
+(\sqrt2\operatorname{cis}(\pi/4))^6
+=8\operatorname{cis}(3\pi/2)=-8i.
+```
+
+Dan
+
+```math
+(2\operatorname{cis}(\pi/3))^{-2}
+=\frac14\operatorname{cis}(-2\pi/3)
+=-\frac18-\frac{\sqrt3}{8}i.
+```
+
+Rumus tersebut tidak menyatakan bahwa pemangkatan kompleks dengan eksponen real sebarang selalu bermakna tunggal. Misalnya akar pangkat dua dari kompleks nonnol justru mempunyai dua nilai; kita akan membahasnya sebagai persamaan.
+
+**Kredit:** R1 §15.2 hlm. 381–382, pangkat dan perkalian polar; R7 II §5 hlm. 88–103, rumus De Moivre. Bukti semua pangkat bulat serta pembatasan nol dijabarkan di sini.
+
+#### 6. Akar pangkat n: mencari seluruh solusi
+
+Misalkan $n$ bilangan bulat positif dan $z=r\operatorname{cis}\theta\ne0$ dengan $r>0$. Kita mencari semua $w$ yang memenuhi $w^n=z$.
+
+Jika $w=s\operatorname{cis}\phi$, maka $w\ne0$ dan $s>0$. Rumus De Moivre memberi
+
+```math
+w^n=s^n\operatorname{cis}(n\phi).
+```
+
+Kesamaan modulus memerlukan $s^n=r$, sehingga $s=r^{1/n}$, akar real positif yang unik.
+
+Kesamaan arah memerlukan $n\phi=\theta+2k\pi$ untuk suatu $k\in\mathbb Z$. Maka
+
+```math
+w_k=r^{1/n}\operatorname{cis}\left(\frac{\theta+2k\pi}{n}\right).
+```
+
+Jika indeks $k$ ditambah $n$, sudut bertambah $2\pi$ dan titik tidak berubah. Karenanya cukup mengambil $k=0,1,\ldots,n-1$.
+
+##### Mengapa tepat n akar berbeda?
+
+Untuk dua indeks $j,k$ pada rentang tersebut, jika $w_j=w_k$, argumen berbeda kelipatan $2\pi$. Selisih argumen ialah $2\pi(j-k)/n$. Jadi $j-k$ habis dibagi $n$.
+
+Tetapi $|j-k|<n$, sehingga $j=k$. Semua $n$ akar berbeda.
+
+Sebaliknya, jika $w$ berakar pada $z$, kesamaan modulus dan argumen yang kita turunkan memaksanya berbentuk $w_k$ untuk suatu $k$ bulat. Setiap bilangan bulat mempunyai sisa di antara 0 dan $n-1$ setelah dibagi $n$. Semua solusi sudah tercantum.
+
+Pembuktian ini tidak memakai Teorema Dasar Aljabar. Ia memakai bentuk polar dan hukum pangkat untuk persamaan khusus $w^n=z$.
+
+Jika $z=0$, satu-satunya akar adalah $w=0$: jika $w\ne0$, modulus $|w|^n>0$. Akar 0 memiliki multiplikitas $n$ dalam polinomial $w^n$, tetapi hanya satu akar berbeda.
+
+##### Contoh akar kuadrat dan kubik
+
+Cari akar kuadrat dari $8i=8\operatorname{cis}(\pi/2)$. Besar modulus akar $\sqrt8=2\sqrt2$; sudutnya
+
+```math
+\pi/4,\qquad5\pi/4.
+```
+
+Bentuk Kartesiusnya $2+2i$ dan $-2-2i$. Kuadrat keduanya sama dengan $8i$, sehingga keduanya sah.
+
+Cari akar kubik dari -27. Bentuk polar $27\operatorname{cis}\pi$, sehingga modulus akar 3 dan sudut
+
+```math
+\pi/3,\qquad\pi,\qquad5\pi/3.
+```
+
+Hasilnya $\frac32+\frac{3\sqrt3}{2}i,\ -3,\ \frac32-\frac{3\sqrt3}{2}i$.
+
+Akar real -3 adalah salah satu dari tiga akar kompleks. Jadi mencari akar dengan bilangan kompleks bukan berarti menghilangkan solusi real; real terkandung dalam kompleks.
+
+##### Ambiguitas akar ketika ditulis sebagai fungsi
+
+Jika sebuah buku menuliskan $z^{1/n}$ sebagai satu nilai kompleks, konvensi cabang diperlukan. Pada bab ini $r^{1/n}$ untuk modulus positif selalu berarti akar real positif, sedangkan semua nilai akar kompleks ditulis sebagai himpunan $w_k$.
+
+Tidak boleh menggunakan aturan $(z^{1/n})^n=z$ untuk menyimpulkan bahwa $(z^n)^{1/n}=z$ tanpa mengetahui pilihan cabang. Bahkan pada bilangan real nonnegatif, akar kuadrat utama membutuhkan pembatasan arah tanda.
+
+**Kredit:** R1 §15.2 hlm. 381–382, problems 3–5, jumlah akar pangkat dan akar kesatuan; R7 II §5 hlm. 88–103, pembagian sudut dan akar kompleks. Bukti kelengkapan daftar menggunakan modulus serta kongruensi sudut secara eksplisit.
+
+#### 7. Akar kesatuan dan pentagon beraturan
+
+Akar kesatuan berorde $n$ adalah solusi persamaan
+
+```math
+w^n=1.
+```
+
+Kata kesatuan mengacu pada unsur identitas perkalian 1. Dari bagian sebelumnya, semua akar ialah
+
+```math
+w_k=\operatorname{cis}(2k\pi/n),\qquad
+k=0,1,\ldots,n-1.
+```
+
+Seluruhnya terletak pada lingkaran satuan, dengan jarak sudut antartitik berturutan $2\pi/n$ radian. Jika $n\ge3$, titik-titik menjadi simpul poligon beraturan bersisi $n$; untuk $n=2$ hanya dua titik berlawanan, dan $n=1$ satu titik.
+
+Definisikan $\zeta=\operatorname{cis}(2\pi/n)$. Semua akar adalah $\zeta^k$. Perkalian dua akar memberi akar lain, karena
+
+```math
+(\zeta^j)(\zeta^k)=\zeta^{j+k}.
+```
+
+Pangkat dapat direduksi modulo $n$ karena $\zeta^n=1$.
+
+Akar yang pangkat-pangkatnya menghasilkan semua akar kesatuan disebut akar kesatuan primitif. Secara umum, $\zeta^k$ primitif tepat ketika $\gcd(k,n)=1$.
+
+Untuk membuktikan, perhatikan orde (pangkat positif terkecil yang kembali ke 1) dari $\zeta^k$: kita perlu $n\mid km$. Jika $g=\gcd(k,n)$, tuliskan $k=gk', n=gn'$ dengan $\gcd(k',n')=1$. Kondisi setara $n'\mid k'm$, sehingga menurut aturan pembagian bilangan bulat relatif prima, $n'\mid m$. Pangkat positif terkecil ialah $m=n/g$. Ini sama dengan $n$ tepat ketika $g=1$.
+
+Contoh untuk $n=6$, $\zeta^2$ hanya berorde 3, sedangkan $\zeta^5$ berorde 6.
+
+##### Jumlah semua akar kesatuan
+
+Untuk $n\ge2$, $\zeta\ne1$. Identitas jumlah geometri berhingga memberi
+
+```math
+(1-\zeta)(1+\zeta+\cdots+\zeta^{n-1})=1-\zeta^n=0.
+```
+
+Karena $1-\zeta\ne0$, kita boleh membagi. Maka jumlah semua $n$ akar kesatuan adalah 0.
+
+Ini merupakan identitas aljabar; kita tidak mengandalkan gambar simetri saja. Untuk $n=1$, jumlahnya 1, sehingga syarat $n\ge2$ penting.
+
+##### Mencari nilai eksak kosinus sudut 72 derajat
+
+Untuk pentagon beraturan, ambil $n=5$ dan $\zeta=\operatorname{cis}(2\pi/5)$. Sudut $2\pi/5$ sama dengan $72^\circ$.
+
+Dari jumlah akar kesatuan,
+
+```math
+1+\zeta+\zeta^2+\zeta^3+\zeta^4=0.
+```
+
+Bagi dengan $\zeta^2\ne0$. Gunakan $\zeta^5=1$:
+
+```math
+\zeta^{-2}+\zeta^{-1}+1+\zeta+\zeta^2=0.
+```
+
+Letakkan $t=\zeta+\zeta^{-1}$. Karena $\zeta^{-1}=\overline\zeta$, kita mempunyai $t=2\cos(2\pi/5)$.
+
+Kuadratkan $t$:
+
+```math
+t^2=\zeta^2+2+\zeta^{-2}.
+```
+
+Maka identitas jumlah akar berubah menjadi
+
+```math
+(t^2-2)+t+1=0,
+\qquad t^2+t-1=0.
+```
+
+Rumus kuadrat memberikan $t=(-1\pm\sqrt5)/2$. Sudut $2\pi/5$ berada di kuadran pertama, sehingga kosinusnya positif, dan $t>0$. Ambil akar bertanda plus:
+
+```math
+\cos(2\pi/5)=\frac{\sqrt5-1}{4}.
+```
+
+Karena sudut berada di kuadran pertama,
+
+```math
+\sin(2\pi/5)=\frac{\sqrt{10+2\sqrt5}}4.
+```
+
+Nilai sinus diperoleh dengan mengambil akar positif dari $1-\cos^2(2\pi/5)$.
+
+Panjang sisi pentagon pada lingkaran satuan ialah jarak antara 1 dan $\zeta$:
+
+```math
+|\zeta-1|^2
+=2-\zeta-\overline\zeta
+=2-\frac{\sqrt5-1}{2}
+=\frac{5-\sqrt5}{2}.
+```
+
+Jadi panjang sisi ialah $\sqrt{(5-\sqrt5)/2}$. Ini menghubungkan nilai aljabar akar kesatuan dengan geometri poligon beraturan.
+
+**Kredit:** R7 II §5 hlm. 88–103, akar kesatuan dan pentagon; R1 §15.2 hlm. 382, problem 5, akar kesatuan untuk n=2,3,4,5. Derivasi kuadrat serta pemilihan tanda dikerjakan eksplisit.
+
+#### 8. Argumen selisih dan hasil bagi sebagai ukuran sudut
+
+Bilangan kompleks dapat digunakan untuk menuliskan arah suatu ruas pada bidang.
+
+Untuk dua titik berbeda $a,b\in\mathbb C$, vektor dari $a$ menuju $b$ adalah $b-a$. Karena $b-a\ne0$, kita dapat membicarakan argumen vektor tersebut.
+
+Jika $a,b,c$ tiga titik dengan $b\ne a$ dan $c\ne a$, besar sudut berarah dari vektor $b-a$ menuju vektor $c-a$, sebagai kelas modulo $2\pi$, ialah
+
+```math
+\arg\frac{c-a}{b-a}
+\equiv \arg(c-a)-\arg(b-a)\pmod{2\pi}.
+```
+
+Tanda $\arg$ di sini menyatakan kelas sudut, bukan bilangan utama yang harus selalu berada dalam satu interval.
+
+Contoh $a=1+i,b=3+i,c=1+3i$. Vektor $b-a=2$, vektor $c-a=2i$. Hasil bagi ialah $i$; argumen $\pi/2$, jadi sudut dari arah pertama menuju arah kedua adalah siku-siku berlawanan arah jarum jam.
+
+Jika hasil bagi $(c-a)/(b-a)$ real nonnol, argumennya 0 atau $\pi$ modulo $2\pi$. Artinya ketiga titik segaris. Jika hasil bagi imajiner murni nonnol, argumennya $\pi/2$ atau $-\pi/2$, sehingga arah kedua vektor tegak lurus.
+
+Jika kita hanya membandingkan arah garis tak berorientasi, sudut diambil modulo $\pi$, karena arah vektor dan kebalikannya menyatakan garis yang sama. Hal ini penting pada kriteria rasio silang.
+
+##### Argumen utama dapat membutuhkan reduksi
+
+Jika $\operatorname{Arg}z=3\pi/4$ dan $\operatorname{Arg}w=-3\pi/4$, selisihnya $3\pi/2$. Tetapi $\operatorname{Arg}(z/w)=-\pi/2$ pada cabang $(-\pi,\pi]$. Kedua sudut setara modulo $2\pi$.
+
+Jadi aturan hasil bagi argumen merupakan aturan kongruensi sudut, bukan kesamaan angka utama tanpa pemeriksaan cabang.
+
+#### 9. Rasio silang kompleks dan kondisi segaris atau selingkaran
+
+Untuk empat titik kompleks berbeda $p,q,r,s$, gunakan konvensi rasio silang dari bab pemetaan proyektif:
+
+```math
+\chi=[p,q;r,s]=\frac{(p-r)(q-s)}{(p-s)(q-r)}.
+```
+
+Semua selisih dalam formula nonnol karena titik-titik berbeda. Jadi $\chi$ terdefinisi dan nonnol.
+
+Kita dapat mengelompokkan:
+
+```math
+\chi=\frac{(p-r)/(q-r)}{(p-s)/(q-s)}.
+```
+
+Dengan aturan argumen hasil bagi, $\arg\chi$ adalah selisih antara dua sudut berarah: sudut dari arah $q-r$ menuju $p-r$, dan sudut dari arah $q-s$ menuju $p-s$.
+
+Untuk bilangan kompleks nonnol, menjadi real berarti argumen sama dengan 0 modulo $\pi$. Maka
+
+```math
+\chi\in\mathbb R
+\quad\Longleftrightarrow\quad
+\arg\frac{p-r}{q-r}\equiv
+\arg\frac{p-s}{q-s}\pmod{\pi}.
+```
+
+Artinya dua sudut yang memandang ruas $pq$ sama sebagai sudut berarah modulo $\pi$. Modulo $\pi$ penting: kesamaan sudut biasa tanpa orientasi tidak selalu merupakan pembacaan yang tepat untuk titik di dua sisi chord.
+
+##### Kriteria segaris atau selingkaran: pembuktian aljabar lengkap
+
+Definisikan konstanta nonnol
+
+```math
+K=\frac{p-r}{q-r}.
+```
+
+Untuk titik variabel $z\ne p$, rumus
+
+```math
+W(z)=K\frac{q-z}{p-z}
+```
+
+sama dengan rasio silang $[p,q;r,z]$. Kita hendak menemukan semua titik yang membuat $W(z)$ real.
+
+Sebuah bilangan kompleks real tepat ketika sama dengan konjugatnya. Dengan mengalikan penyebut nonnol $p-z$ serta konjugatnya, kondisi $W(z)=\overline{W(z)}$ setara dengan
+
+```math
+K(q-z)(\bar p-\bar z)
+-\bar K(\bar q-\bar z)(p-z)=0.
+```
+
+Ruas kiri berupa suatu kompleks dikurangi konjugatnya. Membagi dengan $2i$ memberi persamaan real yang sama dengan bagian imajiner hasil kali pertama bernilai nol.
+
+Tuliskan $z=x+iy$. Perluas
+
+```math
+K(q-z)(\bar p-\bar z)
+=K|z|^2-K\bar p\,z-Kq\,\bar z+Kq\bar p.
+```
+
+Bagian imajiner ruas kanan mempunyai bentuk
+
+```math
+A(x^2+y^2)+Bx+Cy+D=0,
+```
+
+dengan konstanta real $A,B,C,D$ dan $A=\operatorname{Im}K$.
+
+Jika $p,q,r$ tidak segaris, rasio $(p-r)/(q-r)$ tidak real (lihat bagian 8), sehingga $A\ne0$. Bagi dengan $A$ dan lengkapi kuadrat pada $x,y$. Persamaan itu adalah persamaan lingkaran, atau bisa merosot menjadi titik/kosong jika konstanta radius kuadrat tidak positif.
+
+Tetapi substitusi $p,q,r$ ke persamaan yang sudah diperluas memberi nol:
+
+- pada $z=p$, faktor $\bar p-\bar z$ nol;
+- pada $z=q$, faktor $q-z$ nol;
+- pada $z=r$, hasil kali pertama real karena $W(r)=1$ dan pengali penyebut $|p-r|^2$ real.
+
+Jadi ada tiga titik nyata berbeda di dalam lokus. Radius kuadrat harus positif. Lingkaran tersebut melalui $p,q,r$. Karena tiga titik tidak segaris menentukan tepat satu lingkaran, ini adalah lingkaran mereka.
+
+Maka untuk $s\ne p,q,r$, rasio silang real tepat ketika $s$ berada pada lingkaran yang melalui $p,q,r$. Semua langkah setelah syarat $z\ne p$ bersifat ekuivalen, sehingga arah kebalikan juga berlaku.
+
+Jika $p,q,r$ segaris, $K$ real nonnol. Dalam kasus ini $W(s)$ real iff $(q-s)/(p-s)$ real, yang setara dengan $p,q,s$ segaris. Maka keempat titik segaris.
+
+Kesimpulan untuk empat titik berbeda:
+
+```math
+[p,q;r,s]\in\mathbb R
+\quad\Longleftrightarrow\quad
+p,q,r,s\text{ segaris atau selingkaran}.
+```
+
+Kondisi perbedaan titik perlu disebutkan; jika penyebut nol, rasio silang dalam formula tersebut tidak terdefinisi.
+
+##### Contoh pada lingkaran dan contoh penolakan
+
+Ambil $p=1,q=-1,r=i,s=-i$. Empat titik berbeda berada pada lingkaran satuan. Hitung
+
+```math
+\chi=\frac{(1-i)(-1+i)}{(1+i)(-1-i)}=-1.
+```
+
+Nilainya real negatif; real tidak harus positif karena argumen hanya dibandingkan modulo $\pi$.
+
+Jika diganti $s=2i$, kita memperoleh
+
+```math
+\chi=\frac{(1-i)(-1-2i)}{(1-2i)(-1-i)}
+=\frac{-3-i}{-3+i}
+=\frac{4+3i}{5}.
+```
+
+Bagian imajiner yang tidak nol menunjukkan empat titik ini tidak segaris atau selingkaran. Karena tiga titik pertama menentukan lingkaran satuan, $2i$ memang bukan anggota lingkaran tersebut.
+
+**Kredit:** R7 II §5 hlm. 88–103, geometri hasil bagi kompleks, sudut, dan hubungan rasio silang dengan titik-titik pada garis/lingkaran. Pembuktian lokus melalui bagian imajiner dan contoh disusun orisinal; konvensi rasio silang disamakan dengan bab proyektif sebelumnya.
+
+#### 10. Polinomial kompleks dan batas jumlah akar
+
+Pada bab polinomial real, kita membuktikan pembagian, teorema faktor, dan batas jumlah akar. Pembuktian tersebut menggunakan operasi medan, hukum derajat produk, dan pencoretan faktor nonnol.
+
+Semua sifat itu telah kita periksa pada bilangan kompleks. Maka sebagian teori aljabar berpindah ke $\mathbb C$ tanpa perlu kalkulus.
+
+Polinomial kompleks adalah ekspresi
+
+```math
+P(z)=a_nz^n+a_{n-1}z^{n-1}+\cdots+a_0,
+\qquad a_j\in\mathbb C.
+```
+
+Jika $a_n\ne0$, derajatnya $n$. Konstanta nonnol mempunyai derajat 0. Polinomial nol memiliki seluruh koefisien nol dan tidak diberi derajat nonnegatif seperti polinomial nonnol.
+
+##### Teorema faktor dalam bilangan kompleks
+
+Untuk setiap $c\in\mathbb C$, identitas selisih pangkat masih berlaku:
+
+```math
+z^k-c^k=(z-c)\sum_{j=0}^{k-1}z^{k-1-j}c^j,
+\qquad k\ge1.
+```
+
+Maka $P(z)-P(c)$ kelipatan $z-c$. Jadi ada polinomial $Q$ sehingga
+
+```math
+P(z)=(z-c)Q(z)+P(c).
+```
+
+Dari sini $P(c)=0$ tepat ketika $z-c$ merupakan faktor polinomial. Bukti dua arah sama dengan kasus real; tidak ada pembagian oleh nol.
+
+Jika $P$ nonnol berderajat $n$, ia mempunyai paling banyak $n$ akar kompleks berbeda. Buktinya melalui induksi: konstanta nonnol tidak berakar; jika $P$ punya akar $c$, faktorkan $(z-c)Q$, dengan $\deg Q=n-1$. Untuk setiap akar lain $d\ne c$, $0=(d-c)Q(d)$. Karena $d-c\ne0$ memiliki invers, $Q(d)=0$. Hipotesis induksi membatasi akar lain sebanyak $n-1$.
+
+Polinomial nol adalah pengecualian: setiap kompleks merupakan akar.
+
+##### Multiplikitas
+
+Jika $c$ akar $P$ nonnol, faktorkan berulang sampai sisa faktor $Q$ tidak nol nilainya di $c$:
+
+```math
+P(z)=(z-c)^mQ(z),\qquad Q(c)\ne0.
+```
+
+Pangkat $m$ disebut multiplikitas. Prosedur berhenti karena setiap pembagian tepat menurunkan derajat satu.
+
+Jika pangkat lebih tinggi $(z-c)^{m+1}$ juga membagi $P$, pencoretan faktor polinomial nonnol akan memberi $Q(c)=0$, bertentangan dengan definisi. Jadi $m$ maksimum.
+
+Jumlah multiplikitas akar berbeda paling besar derajat. Sejauh ini, semua hasil merupakan batas jumlah akar. Kita belum membuktikan bahwa setiap polinomial kompleks nonkonstan sungguh mempunyai akar.
+
+##### Teorema Dasar Aljabar (FTA)
+
+Pernyataan Teorema Dasar Aljabar (*Fundamental Theorem of Algebra*) adalah:
+
+Setiap polinomial satu variabel dengan koefisien kompleks, berderajat positif, mempunyai setidaknya satu akar kompleks.
+
+Jika menerima teorema ini, kita dapat menerapkan teorema faktor dan mengulang pada hasil bagi nonkonstan sampai memperoleh
+
+```math
+P(z)=a_n\prod_{j=1}^{n}(z-c_j).
+```
+
+Jadi seluruh akar kompleks, dihitung dengan multiplikitas, berjumlah tepat derajat. Akar yang muncul berulang pada daftar $c_j$ dihitung sesuai berapa kali faktornya muncul.
+
+Teorema Dasar Aljabar **belum dibuktikan di bab ini**. Pernyataan adanya $n$ akar untuk persamaan khusus $z^n=w$ sudah terbukti melalui polar, tetapi tidak membuktikan FTA untuk setiap polinomial.
+
+Salah contoh penalaran: mengatakan bahwa karena polinomial derajat $n$ memiliki paling banyak $n$ akar, maka ia pasti mempunyai $n$ akar. Batas atas tidak pernah secara otomatis menjamin batas bawah. FTA memberi keberadaan yang belum diberikan oleh teorema batas akar.
+
+##### Akar konjugat dari polinomial real
+
+Jika semua koefisien $P$ adalah real, maka konjugasi memberi
+
+```math
+P(\overline z)=\overline{P(z)}.
+```
+
+Ini karena $\overline{a_j}=a_j$ dan konjugasi menjaga penjumlahan serta perkalian.
+
+Jika $P(c)=0$, maka $P(\bar c)=\overline0=0$. Jadi setiap akar nonreal muncul bersama konjugatnya.
+
+Multiplikitasnya pun sama. Jika $P(z)=(z-c)^mQ(z)$ dengan $Q(c)\ne0$, konjugasikan identitas yang telah dievaluasi pada $\bar z$:
+
+```math
+P(z)=(z-\bar c)^m\overline{Q(\bar z)}.
+```
+
+Polinomial kedua bernilai $\overline{Q(c)}\ne0$ pada $z=\bar c$, sehingga multiplikitas $\bar c$ tepat $m$.
+
+Jika $c=a+bi$ dengan $b\ne0$, produk faktor konjugat adalah
+
+```math
+(z-c)(z-\bar c)=(z-a)^2+b^2.
+```
+
+Ini faktor kuadrat berkoefisien real dan tidak memiliki akar real.
+
+Contoh:
+
+```math
+P(z)=(z-1)^2(z^2+4z+13).
+```
+
+Faktor kuadrat adalah $(z+2)^2+9$, sehingga akar kompleksnya $-2+3i,-2-3i$, masing-masing sederhana. Akar 1 bermultiplikitas dua. Jumlah multiplikitas $1+1+2=4$, sama dengan derajat.
+
+Untuk polinomial berkoefisien kompleks umum, aturan pasangan konjugat tidak berlaku. Contoh $P(z)=z-(1+i)$ mempunyai satu akar $1+i$, tetapi $1-i$ tidak berakar. Syarat semua koefisien real diperlukan.
+
+**Kredit:** R4 Ch3 problem 7 hlm. 49–50, teorema sisa, faktor dan batas akar; R1 §15.2 hlm. 382, problem 4, penerapan batas akar pada kompleks; R7 II §5 hlm. 88–103, pernyataan Teorema Dasar Aljabar dan konteks akar kompleks. Multiplikitas dan pasangan konjugat dibuktikan melalui sifat medan, tanpa menyatakan telah membuktikan FTA.
+
+#### 11. Catatan istilah dan cara mengetahui hasil
+
+- **Kompleks** terkait Latin *complexus*, yang terjalin atau mencakup banyak bagian. Bilangan kompleks memiliki dua komponen real dengan operasi khusus.
+- **Imajiner** terkait *imaginary*. Ini sebutan historis yang tidak menilai apakah konstruksi matematisnya sah.
+- **Konjugat** terkait akar Latin dengan makna mengikat atau memasangkan; dalam kompleks, ia mengganti tanda bagian imajiner.
+- **Modulus** berkaitan dengan Latin *modulus*, ukuran kecil. Modulus kompleks adalah besaran jarak.
+- **Argumen** secara historis menunjukkan besaran masukan atau arah. Dalam kompleks, ia adalah sudut yang hanya ditentukan modulo satu putaran.
+- **Medan** (*field*) adalah nama struktur aljabar dengan operasi dan invers tertentu. Istilah ini bukan medan fisik.
+- **Primitif** berkaitan dengan asal pertama; pada akar kesatuan, pangkat-pangkatnya menghasilkan semua akar kelompok yang dimaksud.
+- **Modulo** berarti menurut ukuran tertentu; pada argumen kita membandingkan selisih sudut sebagai kelipatan $2\pi$ atau $\pi$ sesuai konteks.
+- **Fundamental** berkaitan dengan dasar. Nama Teorema Dasar Aljabar tidak menghilangkan kewajiban membedakan pernyataan dan pembuktian.
+
+Rujukan leksikal: [complex](https://www.merriam-webster.com/dictionary/complex), [imaginary](https://www.merriam-webster.com/dictionary/imaginary), [conjugate](https://www.merriam-webster.com/dictionary/conjugate), [modulus](https://www.merriam-webster.com/dictionary/modulus), [argument](https://www.merriam-webster.com/dictionary/argument), [primitive](https://www.merriam-webster.com/dictionary/primitive), [modulo](https://www.merriam-webster.com/dictionary/modulo), [fundamental](https://www.merriam-webster.com/dictionary/fundamental). Riwayat eponim rumus: [MacTutor, Abraham de Moivre](https://mathshistory.st-andrews.ac.uk/Biographies/De_Moivre/).
+
+Cara mengetahui hasil:
+
+- Konstruksi pasangan dan pembuktian hukum memastikan bilangan kompleks merupakan struktur konsisten, bukan pernyataan simbolik $i^2=-1$ yang berdiri sendiri.
+- Argumen tentang arah harus memakai selisih sudut modulo periode dan mengecualikan unsur nol.
+- Bentuk polar menghasilkan semua akar persamaan pangkat khusus karena modulus dan arah diperiksa dua arah.
+- Rasio silang real iff sudut sama modulo $\pi$ dibuktikan dari argumen; keadaan segaris atau selingkaran diperiksa melalui lokus Kartesius.
+- Batas akar adalah teorema ketaksamaan, sedangkan FTA merupakan pernyataan keberadaan. Kita membedakan apa yang telah dibuktikan dan apa yang baru dinyatakan untuk studi lanjut.
+
+#### 12. Latihan bertingkat
+
+**Tingkat A — konstruksi, operasi dan modulus.**
+
+1. Tuliskan pasangan $(5,-2)$ sebagai bilangan kompleks dan sebutkan Re serta Im.
+
+2. Hitung $(3+4i)+(-2+5i)$ dan $(3+4i)-(-2+5i)$.
+
+3. Hitung $(2+5i)(3-2i)$.
+
+4. Hitung $(1-3i)^2$.
+
+5. Cari $a,b$ real agar $(a+bi)(2+i)=7+6i$.
+
+6. Buktikan $(a,b)(1,0)=(a,b)$ dari definisi pasangan.
+
+7. Tentukan semua $z$ dengan $z^2=-9$ melalui komponen real dan imajiner.
+
+8. Cari konjugat dan modulus $z=-5+12i$.
+
+9. Hitung $z\bar z$ untuk $z=4-7i$.
+
+10. Tentukan Re dan Im dari $z$ bila $z+\bar z=8$ dan $z-\bar z=-6i$.
+
+11. Hitung invers $2+3i$.
+
+12. Hitung $(1+4i)/(2-i)$.
+
+13. Hitung modulus $(3+4i)/(1+\sqrt3 i)$.
+
+14. Buktikan jika $zw=0$ dan $w\ne0$, maka $z=0$.
+
+15. Tentukan apakah konjugasi menjaga perkalian dengan membuktikan langsung untuk $z=a+bi,w=c+di$.
+
+16. Untuk $z=1-i,w=2+3i$, verifikasi ketaksamaan segitiga.
+
+**Tingkat B — polar, rotasi, pangkat.**
+
+17. Tuliskan $z=-2-2i$ dalam bentuk polar dengan argumen utama.
+
+18. Tuliskan $z=3-\sqrt3 i$ dalam bentuk polar utama.
+
+19. Tentukan argumen utama $-7$, $5i$, dan $-4i$.
+
+20. Mengapa $\operatorname{Arg}0$ tidak didefinisikan?
+
+21. Hitung $4\operatorname{cis}(2\pi/3)$ dalam bentuk Kartesius.
+
+22. Hitung $2\operatorname{cis}(\pi/4)\cdot5\operatorname{cis}(-\pi/4)$.
+
+23. Hitung $12\operatorname{cis}(5\pi/6)/(3\operatorname{cis}(\pi/3))$.
+
+24. Apakah hasil kali $i(3-2i)$ merupakan rotasi atau skala? Cari titik akhirnya.
+
+25. Untuk $w=2\operatorname{cis}(\pi/2)$ dan $z=1+i$, tentukan $wz$ dan jelaskan perubahan geometri.
+
+26. Hitung $(2\operatorname{cis}(\pi/4))^4$.
+
+27. Hitung $(3\operatorname{cis}(-\pi/3))^{-3}$.
+
+28. Apakah $0^{-2}$ adalah bilangan kompleks? Apa arti $z^0$ jika $z\ne0$?
+
+29. Hitung $(1+i)^8$ menggunakan bentuk polar.
+
+**Tingkat C — akar dan akar kesatuan.**
+
+30. Cari dua akar kuadrat dari $16\operatorname{cis}(2\pi/3)$.
+
+31. Cari semua akar kubik dari $8i$.
+
+32. Cari empat akar dari -16.
+
+33. Tentukan semua solusi $w^5=0$ dan banyak akar berbeda.
+
+34. Buktikan indeks $k$ dan $k+n$ pada rumus akar memberi titik sama.
+
+35. Tuliskan semua akar kesatuan keempat.
+
+36. Tuliskan semua akar kesatuan ketiga dalam bentuk Kartesius.
+
+37. Jika $\zeta=\operatorname{cis}(2\pi/8)$, tentukan orde $\zeta^6$.
+
+38. Untuk $\zeta$ akar kesatuan primitif ke-7, hitung $1+\zeta+\cdots+\zeta^6$.
+
+39. Buktikan $\cos(2\pi/5)$ memenuhi persamaan $4u^2+2u-1=0$.
+
+40. Berapa panjang sisi pentagon beraturan pada lingkaran radius 2?
+
+**Tingkat D — geometri argumen dan faktor polinomial.**
+
+41. Ambil titik $a=2+i,b=5+i,c=2-2i$. Hitung sudut berarah dari $b-a$ ke $c-a$.
+
+42. Apakah $1+i,3+3i,5+5i$ segaris? Gunakan hasil bagi selisih.
+
+43. Hitung Arg dari hasil bagi bila Arg pembilang $5\pi/6$ dan Arg penyebut $-5\pi/6$.
+
+44. Hitung rasio silang $[0,2;3,5]$ dan tafsirkan.
+
+45. Hitung rasio silang $[1,-1;i,-i]$.
+
+46. Hitung rasio silang $[0,1;i,1+i]$ dan jelaskan geometrinya.
+
+47. Periksa apakah empat titik $1,-1,i,3i$ selingkaran dengan menentukan lingkaran tiga titik pertama.
+
+48. Cari sisa pembagian polinomial $P(z)=z^3+2z+1$ oleh $z-i$.
+
+49. Faktorkan $z^2+6z+13$ di kompleks.
+
+50. Tentukan akar dan multiplikitas $P(z)=(z^2+1)^3(z-2)^2$.
+
+51. Apakah $P(z)=z-2i$ harus berakar di $-2i$? Jelaskan.
+
+52. Jika polinomial real nonnol memiliki akar $4+i$ bermultiplikitas 2, akar lain apa yang dijamin?
+
+53. Apakah polinomial kompleks derajat 3 dapat mempunyai empat akar berbeda? Apakah batas tersebut sendiri membuktikan adanya tiga akar?
+
+54. Bandingkan akar polinomial nol dengan akar polinomial konstanta nonnol.
+
+#### 13. Pembahasan latihan
+
+1. $5-2i$, bagian real 5 dan bagian imajiner -2.
+
+2. Jumlah $1+9i$, selisih $5-i$.
+
+3. Bagian real $6+10=16$, bagian imajiner $-4+15=11$. Hasil $16+11i$.
+
+4. $1-6i+9i^2=-8-6i$.
+
+5. $2a-b=7$, $a+2b=6$. Dari $b=2a-7$, diperoleh $5a=20$, jadi $a=4,b=1$.
+
+6. Produk memberi $(a\cdot1-b\cdot0,a\cdot0+b\cdot1)=(a,b)$.
+
+7. Jika $z=a+bi$, $2ab=0$ dan $a^2-b^2=-9$. Kasus $b=0$ mustahil, sehingga $a=0,b=\pm3$. Solusi $\pm3i$.
+
+8. $\bar z=-5-12i$ dan modulus $\sqrt{25+144}=13$.
+
+9. $4^2+7^2=65$.
+
+10. $\operatorname{Re}z=8/2=4$, $\operatorname{Im}z=(-6i)/(2i)=-3$. Jadi $z=4-3i$.
+
+11. Konjugat $2-3i$, modulus kuadrat 13. Invers $(2-3i)/13$.
+
+12. Kalikan pembilang dan penyebut dengan $2+i$. Hasil pembilang $-2+9i$, penyebut 5. Jadi $-2/5+9i/5$.
+
+13. Modulus pembilang 5, penyebut 2, sehingga modulus hasil bagi $5/2$.
+
+14. Kalikan dengan $w^{-1}$ yang ada karena $w\ne0$. Asosiativitas memberi $z=0w^{-1}=0$.
+
+15. Konjugat produk $(ac-bd)-(ad+bc)i$; perkalian konjugat $(a-bi)(c-di)$ memberi hasil yang sama.
+
+16. $|z+w|=|3+2i|=\sqrt{13}$, ruas kanan $\sqrt2+\sqrt{13}$. Ketaksamaan jelas karena $\sqrt2>0$.
+
+17. Modulus $2\sqrt2$, kuadran ketiga, argumen utama $-3\pi/4$. Bentuk $2\sqrt2\operatorname{cis}(-3\pi/4)$.
+
+18. Modulus $\sqrt{9+3}=2\sqrt3$, kosinus $\sqrt3/2$, sinus $-1/2$, argumen $-\pi/6$.
+
+19. Berturut-turut $\pi,\pi/2,-\pi/2$.
+
+20. Modulus nol membuat arah tidak unik. Semua sudut memberi produk nol dengan radius nol; tidak ada satu arah yang ditentukan oleh titik asal.
+
+21. Kosinus $-1/2$, sinus $\sqrt3/2$. Hasil $-2+2\sqrt3 i$.
+
+22. Modulus produk 10, sudut 0; hasil 10.
+
+23. Modulus 4, sudut $5\pi/6-\pi/3=\pi/2$. Hasil $4i$.
+
+24. Modulus $i$ adalah 1, argumen $\pi/2$, jadi rotasi. Produk $2+3i$.
+
+25. $w=2i$, hasil $-2+2i$. Rotasi $\pi/2$ dan skala jarak faktor 2.
+
+26. Modulus $2^4=16$, sudut $4\pi/4=\pi$, hasil -16.
+
+27. Modulus $3^{-3}=1/27$, sudut $(-3)(-\pi/3)=\pi$. Hasil $-1/27$.
+
+28. Pangkat negatif 0 tidak terdefinisi karena 0 tak memiliki invers. Untuk $z\ne0$, $z^0=1$.
+
+29. $1+i=\sqrt2\operatorname{cis}(\pi/4)$. Pangkat delapan memberi $(\sqrt2)^8=16$, sudut $2\pi$, hasil 16.
+
+30. Modulus 4, sudut $\pi/3$ dan $4\pi/3$. Bentuk $2+2\sqrt3i$ serta $-2-2\sqrt3i$.
+
+31. Modulus 2, sudut $\pi/6,5\pi/6,3\pi/2$. Bentuk $\sqrt3+i,-\sqrt3+i,-2i$.
+
+32. Modulus 2, sudut $\pi/4,3\pi/4,5\pi/4,7\pi/4$. Keempat akar $\pm\sqrt2\pm\sqrt2 i$, dengan semua kombinasi tanda.
+
+33. Hanya $w=0$, satu akar berbeda. Dalam polinomial $w^5$, multiplikitasnya 5.
+
+34. Sudut $(\theta+2(k+n)\pi)/n$ sama dengan sudut indeks $k$ ditambah $2\pi$. Cis tidak berubah.
+
+35. $1,i,-1,-i$, sesuai sudut $0,\pi/2,\pi,3\pi/2$.
+
+36. $1,-1/2+\sqrt3 i/2,-1/2-\sqrt3 i/2$.
+
+37. Orde $8/\gcd(8,6)=8/2=4$.
+
+38. Identitas geometri memberi $(1-\zeta)$ kali jumlah = $1-\zeta^7=0$. Karena $\zeta\ne1$, jumlah 0.
+
+39. Dari $\zeta^2+\zeta^{-2}+\zeta+\zeta^{-1}+1=0$, tetapkan $t=\zeta+\zeta^{-1}=2u$. Maka $t^2+t-1=0$, sehingga $4u^2+2u-1=0$.
+
+40. Pada lingkaran satuan panjang sisi $\sqrt{(5-\sqrt5)/2}$. Dilatasi faktor 2 memberi $2\sqrt{(5-\sqrt5)/2}=\sqrt{10-2\sqrt5}$.
+
+41. Vektor $3$ dan $-3i$. Hasil bagi $-i$; argumen $-\pi/2$ (searah jarum jam).
+
+42. Dari titik pertama, vektor $2+2i$ dan $4+4i$. Hasil bagi 2 real nonnol, sehingga ketiganya segaris.
+
+43. Selisih $5\pi/3$. Reduksi ke $(-\pi,\pi]$ memberi $-\pi/3$.
+
+44. $(-3)(-3)/[(-5)(-1)]=9/5$, real. Keempat titik berada pada garis real.
+
+45. Pembilang $(1-i)(-1+i)=2i$; penyebut $(1+i)(-1-i)=-2i$. Hasil -1, real; empat titik selingkaran.
+
+46. Pembilang $(-i)(-i)=-1$; penyebut $(-1-i)(1-i)=-2$, hasil $1/2$. Empat titik adalah simpul persegi, selingkaran.
+
+47. Tiga titik pertama berbeda dan tidak segaris, menentukan lingkaran satuan. Modulus $3i$ ialah 3, bukan 1, sehingga tidak selingkaran. Kriteria rasio silang memberi hasil nonreal.
+
+48. Sisa $P(i)=i^3+2i+1=1+i$.
+
+49. Bentuk $(z+3)^2+4$, akar $-3\pm2i$. Faktor $(z+3-2i)(z+3+2i)$.
+
+50. $z^2+1=(z-i)(z+i)$. Akar $i,-i$ masing-masing bermultiplikitas 3; 2 bermultiplikitas 2. Total 8 sesuai derajat.
+
+51. Tidak. $P(-2i)=-4i\ne0$. Koefisien bukan semuanya real, sehingga pasangan konjugat tidak dijamin.
+
+52. Akar $4-i$ dengan multiplikitas sama 2, karena konjugasi terhadap identitas faktorisasi menjaga koefisien real.
+
+53. Tidak dapat, menurut teorema batas akar. Batas atas tidak menjamin keberadaan; untuk jumlah tepat tiga dihitung multiplikitas perlu FTA dan faktor berulang.
+
+54. Polinomial nol bernilai nol pada semua kompleks, memiliki tak terhingga banyak akar, tanpa derajat nonnegatif biasa. Konstanta nonnol berderajat nol, tidak memiliki akar.
+
+#### 14. Evaluasi mandiri
+
+Tuliskan operasi komponen, syarat unsur nonnol, reduksi argumen modulo satu putaran, dan alasan seluruh akar telah ditemukan. Untuk rasio silang, periksa semua titik berbeda dan interpretasi lokusnya.
+
+1. Hitung $(4-3i)(2+5i)$, konjugat produk, dan modulus produk. Periksa konsistensinya dengan sifat modulus.
+
+2. Selesaikan $(2-3i)z=1+4i$ dan jelaskan keabsahan pembagian.
+
+3. Buktikan rumus invers setiap $z=a+bi\ne0$ dan tunjukkan mengapa nol tidak dapat dibagi.
+
+4. Ubah $-1-\sqrt3 i$ ke bentuk polar utama dan hitung pangkat -3.
+
+5. Cari semua akar keempat dari $81i$ dalam bentuk polar dan jelaskan mengapa tidak ada duplikasi.
+
+6. Jika $\zeta=\operatorname{cis}(2\pi/12)$, tentukan orde $\zeta^8$ dan daftar pangkat yang dihasilkannya.
+
+7. Turunkan nilai $\cos(2\pi/5)$ dari jumlah akar kesatuan, lalu sebutkan syarat pemilihan akar kuadrat.
+
+8. Hitung $[0,2;i,2+i]$ dan tentukan apakah empat titik segaris atau selingkaran.
+
+9. Tentukan $[0,1;2,i]$ dan jelaskan apakah empat titik memenuhi kriteria selingkaran/segaris.
+
+10. Polinomial real berderajat 5 mempunyai akar $1+2i$ bermultiplikitas dua dan akar 3 sederhana. Berikan faktorisasi hingga koefisien utama dan jelaskan jumlah akar berbeda/multiplikitas.
+
+#### 15. Pembahasan evaluasi dan audit sumber
+
+1. Produk $(8+15)+(20-6)i=23+14i$. Konjugat $23-14i$. Modulus $\sqrt{529+196}=\sqrt{725}=5\sqrt{29}$. Modulus faktor pertama 5, faktor kedua $\sqrt{29}$, hasil kali sama.
+
+2. Pembagi nonnol. $z=(1+4i)(2+3i)/13=(-10+11i)/13$. Perkalian kembali dengan $2-3i$ memberikan bagian real $( -20+33)/13=1$, imajiner $(30+22)/13=4$.
+
+3. Karena $a^2+b^2>0$, kandidat invers ialah $\bar z/|z|^2$. Perkaliannya $z(\bar z/|z|^2)=z\bar z/|z|^2=1$. Jika $z=0$, $0w=0$ untuk semua $w$, sehingga tidak ada invers.
+
+4. Modulus 2, argumen $-2\pi/3$. Pangkat $-3$ memberi modulus $1/8$ serta sudut $2\pi$, jadi $1/8$.
+
+5. Modulus 3, argumen $\theta=\pi/2$. Sudut $\pi/8+k\pi/2$, $k=0,1,2,3$. Jika dua titik sama, beda sudut harus kelipatan $2\pi$, sehingga beda indeks kelipatan 4; pada rentang indeks tersebut berarti sama. Setiap solusi pasti demikian dari kesamaan modulus dan argumen.
+
+6. Orde $12/\gcd(12,8)=3$. Tiga unsur $1,\zeta^8,\zeta^{16}=\zeta^4$. Pangkat berikutnya kembali ke 1.
+
+7. Ambil $\zeta^5=1,\zeta\ne1$; jumlah lima pangkat nol. Bagi dengan $\zeta^2$, tetapkan $t=\zeta+\zeta^{-1}=2\cos(2\pi/5)$. Persamaan menjadi $t^2+t-1=0$. Karena sudut kuadran pertama, $t>0$, sehingga $t=(\sqrt5-1)/2$ dan kosinus $(\sqrt5-1)/4$.
+
+8. Pembilang $(-i)(-i)=-1$; penyebut $(-2-i)(2-i)=-5$. Rasio $1/5$ real. Titik $0,2,i$ tidak segaris, maka keempatnya selingkaran (mereka adalah simpul persegi panjang).
+
+9. Pembilang $(-2)(1-i)=-2+2i$. Penyebut $(-i)(-1)=i$. Hasil $2+2i$, bukan real. Ketiga titik real segaris, tetapi titik $i$ tidak berada pada garis itu; tidak ada lingkaran yang melalui tiga titik segaris berbeda.
+
+10. Akar konjugat $1-2i$ bermultiplikitas dua. Jadi $P(z)=a(z-3)((z-1)^2+4)^2$, dengan $a$ real nonnol. Tiga akar berbeda (1+2i,1-2i,3), total multiplikitas $2+2+1=5$. Derajat telah habis, sehingga tidak ada faktor nonkonstan lain; ini tidak membutuhkan pengulangan pembuktian FTA.
+
+##### Audit cakupan dan sumber
+
+- **PC10.01:** Bagian 1–3 memuat konstruksi pasangan real sebagai medan kompleks, identitas $i^2=-1$, bagian real/imajiner, operasi, konjugasi, invers nonnol, modulus, ketaksamaan segitiga, argumen nonnol dan cabang utama.
+- **PC10.02:** Bagian 4–5 memuat perkalian polar, interpretasi rotasi/dilatasi, hasil bagi dan invers rotasi, serta bukti De Moivre untuk pangkat positif, nol dan negatif dengan pembatasan unsur nol.
+- **PC10.03:** Bagian 6–7 memuat semua akar pangkat positif, bukti kelengkapan dan ketidakduplikasian, kasus akar nol, akar kesatuan serta orde primitif, jumlah akar kesatuan, pentagon dan derivasi eksak nilai kosinus 72 derajat.
+- **PC10.04:** Bagian 8–9 memuat argumen selisih/hasil bagi, sudut berarah modulo satu putaran dan $\pi$, rasio silang kompleks, bukti kriteria real ekuivalen segaris/selingkaran melalui lokus Kartesius serta syarat titik berbeda.
+- **PC10.05:** Bagian 10 memuat polinomial kompleks, pembuktian teorema sisa/faktor dan batas akar, multiplikitas, FTA sebagai pernyataan belum dibuktikan, serta pasangan akar konjugat dengan multiplikitas sama pada koefisien real.
+- **Bukti sumber:** R1 §§15.1–15.2 hlm. 375–382 (PDF Library 391–398), R4 Ch3 problem 7 hlm. 49–50 (PDF 68–69) dibaca ulang. R7 II §5 hlm. 88–103 telah diaudit penuh melalui OCR oleh tim pada fase pemetaan. Formula bagian imajiner R1 hlm. 378 kurang jelas pada OCR; pembagian oleh $2i$ diverifikasi langsung dari definisi. Penalaran matriks, kuantifikasi orde akar kesatuan, kriteria rasio silang dua arah, dan pasangan multiplikitas konjugat merupakan pengembangan orisinal.
+- Terdapat 54 latihan dan 10 evaluasi dengan 64 pembahasan terpisah. Tidak ada penggunaan kalkulus kompleks atau pembuktian Teorema Dasar Aljabar. Definisi eksponensial kompleks melalui deret tak berhingga tetap merupakan materi lanjutan.
+
+### Bab PC 10.1 B — Barisan, jumlah parsial dan konvergensi
+
+> **Pertanyaan utama:** bagaimana suatu aturan indeks menghasilkan urutan bilangan, bagaimana kita menjumlahkan suku-sukunya secara eksak, dan apa makna matematis dari mengatakan bahwa urutan tersebut akhirnya mendekati suatu nilai?
+
+Barisan merupakan salah satu tempat terbaik untuk belajar membedakan sebuah perhitungan berhingga dari klaim tentang proses tak berhingga. Kita dapat memperoleh suku ke-100 melalui rumus, tetapi untuk mengatakan bahwa semua suku yang cukup jauh mendekati suatu bilangan, kita membutuhkan definisi dan pembuktian yang berbeda.
+
+Bab ini membangun teori barisan dan deret dasar sampai konvergensi monoton serta perilaku geometri. Kajian limit fungsi real kontinu, turunan, integral umum dan kriteria deret lanjutan akan dilakukan pada Calculus I dan II.
+
+#### 1. Barisan sebagai fungsi dari indeks bulat
+
+##### 1.1 Definisi dan indeks awal
+
+Barisan (*sequence*, dari Latin *sequi*, mengikuti) adalah fungsi yang domainnya berupa indeks bilangan bulat berurutan. Dalam bab ini, barisan tak berhingga biasanya mempunyai domain $\mathbb N=\{1,2,3,\ldots\}$. Kita juga akan memakai $\mathbb N_0=\{0,1,2,\ldots\}$ jika menetapkan keadaan awal pada langkah nol.
+
+Untuk fungsi $a:\mathbb N\to\mathbb R$, tulis $a_n=a(n)$ dan barisannya $(a_n)_{n\ge1}$.
+
+Indeks (*index*, Latin *index*, penunjuk) adalah nomor posisi, bukan nilai suku. Misalnya barisan
+
+```math
+a_n=\frac{(-1)^n}{n+1},\qquad n\ge1
+```
+
+mempunyai suku $a_1=-1/2$, $a_2=1/3$, $a_3=-1/4$ dan seterusnya. Nilai dapat negatif, pecahan atau berulang; yang harus bulat adalah indeks.
+
+Barisan juga dapat berhingga, misalnya fungsi dari $\{0,1,\ldots,5\}$ ke $\mathbb R$. Barisan kompleks memakai kodomain $\mathbb C$.
+
+Barisan berbeda dari himpunan nilai. Urutan $(2,5,2,5,\ldots)$ menyimpan posisi serta pengulangan; himpunan nilainya hanya $\{2,5\}$.
+
+##### 1.2 Bentuk eksplisit dan rekursif
+
+Bentuk eksplisit (*explicit*, Latin *explicare*, membentangkan atau menjelaskan) menentukan nilai langsung dari indeks. Misalnya:
+
+```math
+a_n=3n^2-1,\qquad n\ge0.
+```
+
+Kita dapat menghitung $a_{100}=29999$ tanpa terlebih dahulu menghitung $a_{99}$.
+
+Bentuk rekursif atau rekurensi (*recursion*, Latin *recurrere*, kembali) menerangkan bagaimana suku baru diperoleh dari suku sebelumnya, disertai satu atau beberapa keadaan awal.
+
+```math
+b_0=2,\qquad b_{n+1}=3b_n+1,\quad n\ge0.
+```
+
+Urutannya $2,7,22,67,\ldots$. Jika hanya aturan $b_{n+1}=3b_n+1$ diberikan tanpa $b_0$, terdapat banyak kemungkinan barisan.
+
+Untuk memperoleh bentuk eksplisit, cari suatu nilai tetap $c$ yang memenuhi $c=3c+1$, yaitu $c=-1/2$. Kurangi nilai tetap itu dari setiap suku:
+
+```math
+b_{n+1}+\frac12=3\left(b_n+\frac12\right).
+```
+
+Maka dari keadaan awal $b_0+1/2=5/2$ kita memperoleh kandidat
+
+```math
+b_n=\frac52\,3^n-\frac12.
+```
+
+Verifikasi $n=0$ memberi 2. Substitusi kandidat ke aturan rekurensi menghasilkan kandidat untuk $n+1$. Prinsip induksi menyatakan semua suku kandidat sama dengan suku barisan semula.
+
+##### 1.3 Keadaan awal sebanyak orde rekurensi
+
+Fibonacci adalah keluarga barisan terkenal dengan aturan menggabungkan dua suku sebelumnya. Sebagai contoh orisinal, pilih
+
+```math
+c_0=2,\quad c_1=3,\quad
+c_{n+2}=c_{n+1}+c_n.
+```
+
+Suku awal $2,3,5,8,13,21,\dots$. Kita perlu dua nilai awal sebab aturan memakai dua suku. Untuk $n\ge0$ aturan ini menentukan satu-satunya barisan: setiap suku diperoleh dari dua suku terdahulu yang sudah ditentukan.
+
+Kita dapat juga bekerja dengan rekurensi bertingkat. Ambil
+
+```math
+a_0=1,\quad a_1=4,\quad a_{n+2}=2a_{n+1}-a_n.
+```
+
+Hitung beda:
+
+```math
+a_{n+2}-a_{n+1}=a_{n+1}-a_n.
+```
+
+Beda tetap 3, sehingga $a_n=1+3n$. Pendekatan sistematis seperti ini lebih kuat daripada mencari pola dari tiga atau empat bilangan.
+
+Jika hanya diberikan $2,4,8$, kita mungkin menebak suku keempat 16, tetapi barisan lain dapat mempunyai tiga suku awal sama. Contoh $a_n=2^n+(n-1)(n-2)(n-3)$ untuk $n\ge1$ cocok dengan tiga suku pertama dan memberi 22 pada suku keempat. Aturan atau asumsi kelas barisan dibutuhkan untuk menentukan kelanjutan.
+
+##### 1.4 Induksi, induksi kuat dan prinsip urutan baik
+
+Induksi matematika bukan sekadar mengamati pola lalu menebak. Kata induksi berasal dari Latin *inducere*, membawa masuk atau menuntun. Prinsip induksi pada bilangan asli menyatakan:
+
+1. Buktikan pernyataan $P(n_0)$ pada indeks awal.
+2. Untuk setiap $n\ge n_0$, **andaikan** $P(n)$ benar dan buktikan $P(n+1)$.
+
+Keduanya bersama-sama menjamin $P(n)$ untuk semua integer $n\ge n_0$. Kita memakai prinsip ini sebagai sifat dasar bilangan asli.
+
+Induksi kuat mengizinkan kita memakai semua pernyataan terdahulu $P(n_0),\ldots,P(n)$ untuk membuktikan $P(n+1)$. Bentuk kuat mengikuti dari induksi biasa dengan mendefinisikan pernyataan baru $Q(n)$ sebagai "seluruh $P(k)$ benar untuk $n_0\le k\le n$".
+
+Principle *well-ordering* atau prinsip urutan baik menyatakan setiap himpunan tak kosong bilangan asli memiliki elemen terkecil. Ini ekuivalen dengan induksi. Misalnya, jika sebuah himpunan contoh tandingan terhadap $P$ tak kosong, pilih contoh tandingan terkecil $m$. Jika indeks awal benar, maka $m>n_0$; minimalitas membuat $P(m-1)$ benar. Langkah induksi lalu membuat $P(m)$ benar, kontradiksi.
+
+Sebaliknya, prinsip induksi menunjukkan tidak mungkin ada himpunan tak kosong asli tanpa elemen terkecil. Jika himpunan $A$ tidak memiliki elemen terkecil, 1 tidak berada di $A$. Andaikan seluruh bilangan sampai $n$ tidak berada di $A$; $n+1$ pun tidak mungkin berada di $A$, karena akan menjadi elemen terkecil. Induksi memaksa tak ada bilangan asli dalam $A$, kontradiksi.
+
+Kesalahan umum adalah membuktikan $P(n+1)$ dengan mengandaikannya benar, atau memakai langkah yang hanya berlaku untuk $n\ge2$ padahal awal pembuktian $n=1$.
+
+Fungsi faktorial memberi contoh lain tentang definisi rekursif: $0!=1$ dan $(n+1)!=(n+1)n!$ untuk $n\ge0$. Produk kosong ditetapkan 1 agar aturan berlaku mulai dari 0. Jika kita menghitung banyak fungsi dari suatu himpunan dengan $n$ anggota menuju himpunan dengan $m$ anggota, jumlah pilihan memenuhi rekurensi $P_{n+1}=mP_n$, $P_0=1$, karena setiap elemen domain baru memiliki $m$ pilihan keluaran. Maka $P_n=m^n$ untuk $n\ge1$; untuk domain kosong selalu terdapat tepat satu fungsi kosong. Ini adalah contoh bahwa rekurensi juga menyatakan penghitungan kombinatorial, bukan hanya pola bilangan.
+
+##### 1.5 Contoh induksi untuk rumus rekursif
+
+Definisikan secara rekursif $u_0=1,u_{n+1}=a u_n$ dengan $a$ real tetap. Maka $u_n=a^n$ untuk setiap $n\ge1$, serta $u_0=1$ menurut konvensi produk kosong. Untuk $a=0$, rumus pangkat positif tetap berlaku dan $u_0$ didefinisikan terpisah.
+
+Buktikan hukum $u_{n+m}=u_nu_m$ untuk semua indeks taknegatif dengan induksi pada $m$ dengan $n$ tetap. Saat $m=0$, kedua ruas $u_n$. Jika benar untuk $m$, maka
+
+```math
+u_{n+m+1}=a u_{n+m}
+=a u_nu_m=u_nu_{m+1}.
+```
+
+Perhatikan bahwa kita tidak melakukan induksi serentak pada dua indeks; satu indeks diperlakukan tetap, satu bergerak.
+
+Sebagai contoh induksi kuat, setiap integer $n>1$ dapat dipecah menjadi hasil kali bilangan prima. Jika $n$ prima, selesai. Jika tidak, $n=ab$ dengan $1<a,b<n$. Asumsi induksi kuat memungkinkan kita menerapkan hasil pada $a,b$, lalu menggabungkan faktor prima keduanya. Ini membuktikan keberadaan faktorisasi; keunikan memerlukan argumen lain yang sudah dipelajari pada Basic Math.
+
+#### 2. Jumlah berhingga dan barisan aritmetika/geometri
+
+##### 2.1 Notasi sigma dan jumlah parsial
+
+Simbol $\Sigma$ adalah huruf besar sigma dari alfabet Yunani, digunakan untuk menjumlahkan suku. Definisi yang tidak ambigu:
+
+```math
+S_0=0,\qquad S_n=\sum_{k=1}^n a_k
+=S_{n-1}+a_n\quad(n\ge1).
+```
+
+$S_n$ disebut jumlah parsial (*partial sum*), jumlah dari suku pertama hingga indeks $n$.
+
+Huruf $k$ merupakan indeks terikat di dalam tanda sigma. Kita boleh menggantinya dengan $j$ tanpa mengubah nilai. Namun huruf yang sudah berperan sebagai batas bebas sebaiknya tidak dipakai sebagai indeks terikat yang sama.
+
+Untuk indeks $k=m,m+1,\ldots,n$ dengan $m\le n$, terdapat $n-m+1$ suku. Jika kita menetapkan jumlah kosong bernilai nol, $\sum_{k=m}^{m-1}a_k=0$.
+
+Contoh:
+
+```math
+\sum_{k=3}^{6}(2k-1)=5+7+9+11=32.
+```
+
+Mereindeksasi dengan $j=k-3$ memberi
+
+```math
+\sum_{j=0}^{3}(2j+5)=32.
+```
+
+Batas dan rumus suku harus diubah bersama-sama.
+
+##### 2.2 Barisan aritmetika
+
+Barisan aritmetika adalah barisan dengan beda tetap $d$. Untuk indeks mulai 0, definisi $a_0=A,a_{n+1}=a_n+d$ menghasilkan
+
+```math
+a_n=A+nd.
+```
+
+Bukti induksi: untuk 0 formula benar; jika $a_n=A+nd$, maka $a_{n+1}=A+(n+1)d$.
+
+Jika indeks mulai 1 dan suku pertama $a_1=A$, rumusnya $a_n=A+(n-1)d$.
+
+Untuk menjumlahkan $n$ suku pertama dari indeks 1, pasangkan jumlah dengan urutan yang dibalik. Setiap pasangan berjumlah $2A+(n-1)d$, dan ada $n$ pasangan pada dua salinan jumlah. Maka
+
+```math
+S_n=\frac n2[2A+(n-1)d]
+=\frac n2(a_1+a_n).
+```
+
+Pemasangan ini masih berlaku untuk $n$ ganjil karena kita menjumlahkan dua salinan, bukan membagi suku menjadi pasangan terpisah hanya sekali.
+
+Bukti induksi memberi pemeriksaan tambahan. Formula benar untuk $n=1$. Jika benar untuk $n$, tambahkan $A+nd$ dan peroleh
+
+```math
+\begin{aligned}
+S_{n+1}
+&=\frac n2[2A+(n-1)d]+A+nd\\
+&=\frac{n+1}{2}(2A+nd).
+\end{aligned}
+```
+
+Contoh: barisan $7,11,15,\ldots$ mempunyai $A=7,d=4$. Suku ke-20 bernilai $7+19(4)=83$. Jumlah 20 suku pertama $20(7+83)/2=900$.
+
+##### 2.3 Barisan geometri dan syarat rasio
+
+Barisan geometri mempunyai rasio tetap $r$ dalam pengertian aturan perkalian $a_{n+1}=ra_n$. Definisi ini juga berlaku ketika ada suku nol, tidak seperti definisi rasio $a_{n+1}/a_n$ yang meminta penyebut bukan nol setiap saat.
+
+Untuk suku pertama $A$,
+
+```math
+a_n=A r^{n-1},\qquad n\ge1,
+```
+
+dengan pangkat nol dibaca sebagai produk kosong (suku awal tetap $A$). Jika $A\ne0,r=0$, suku pertama $A$, semua berikutnya nol. Jika $A=0$, seluruh suku nol.
+
+Untuk $r\ne1$, jumlah $n$ suku pertama adalah
+
+```math
+S_n=A\frac{1-r^n}{1-r}.
+```
+
+Ada dua cara pembuktian.
+
+Pertama, tulis dua ekspresi berhingga:
+
+```math
+S_n=A+Ar+\cdots+Ar^{n-1},
+```
+
+```math
+rS_n=Ar+Ar^2+\cdots+Ar^n.
+```
+
+Kurangi keduanya, suku tengah saling menghapus:
+
+```math
+(1-r)S_n=A-Ar^n.
+```
+
+Pembagian oleh $1-r$ sah tepat jika $r\ne1$.
+
+Kedua, induksi. Untuk $n=1$ formula memberi $A(1-r)/(1-r)=A$. Jika benar untuk $n$, tambahkan $Ar^n$ dan satukan penyebut:
+
+```math
+S_{n+1}=
+A\frac{1-r^n+r^n(1-r)}{1-r}
+=A\frac{1-r^{n+1}}{1-r}.
+```
+
+Jika $r=1$, semua suku sama dengan $A$, sehingga $S_n=nA$. Jangan memasukkan $r=1$ ke formula hasil bagi sehingga menghasilkan $0/0$.
+
+Dari indeks 0 sampai $n$ terdapat $n+1$ suku. Jadi
+
+```math
+\sum_{k=0}^n r^k=\frac{1-r^{n+1}}{1-r}\quad(r\ne1).
+```
+
+Pangkat $n+1$ bukan kesalahan; ia mengikuti jumlah suku yang dipilih.
+
+Formula geometri juga muncul dari produk berlipat. Untuk bilangan $x$ dengan $x\ne1$,
+
+```math
+(1+x)(1+x^2)\cdots(1+x^{2^{n-1}})
+=\frac{1-x^{2^n}}{1-x}\quad(n\ge1).
+```
+
+Bukti: kalikan kedua ruas dengan $1-x$. Identitas $(1-t)(1+t)=1-t^2$ membatalkan faktor secara berulang, menghasilkan $1-x^{2^n}$. Kita tidak membagi faktor-faktor tengah, sehingga formula tetap sah jika salah satu faktor itu nol. Untuk $x=1$ produk seluruhnya $2^n$ dan formula hasil bagi tidak dapat digunakan.
+
+Keluarga produk ini konsisten dengan deret geometri: ruas kanan adalah jumlah $1+x+\cdots+x^{2^n-1}$. Secara kombinatorial setiap pilihan antara 1 atau $x^{2^j}$ pada faktor berkorespondensi dengan representasi biner eksponen dari 0 sampai $2^n-1$; ekspansi produk memperoleh setiap pangkat tepat sekali. Prinsip penghitungan serta koefisien binomial/Pascal telah dibuktikan dalam Basic Math, dan identitas di sini menunjukkan hubungan dengan jumlah berhingga.
+
+##### 2.4 Penjumlahan berbobot dan contoh rekurensi
+
+Jika $S_n=\sum_{k=0}^{n-1}(p+kd)r^k$, susun jumlah dan versi dikali $r$. Ketika dikurangi, hasil beda koefisien pada pangkat tengah menjadi konstan. Identitas ini bermanfaat pada barisan yang mengandung pertumbuhan linear sekaligus faktor geometri.
+
+Contoh untuk $\sum_{k=1}^n k r^{k-1}$. Tuliskan
+
+```math
+S_n=1+2r+3r^2+\cdots+nr^{n-1}.
+```
+
+Dikali $r$:
+
+```math
+rS_n=r+2r^2+\cdots+nr^n.
+```
+
+Kurangi dengan hati-hati:
+
+```math
+(1-r)S_n=1+r+\cdots+r^{n-1}-nr^n.
+```
+
+Dengan formula geometri, untuk $r\ne1$:
+
+```math
+S_n=\frac{1-r^n}{(1-r)^2}-\frac{nr^n}{1-r}.
+```
+
+Jika $r=1$, jumlahnya $n(n+1)/2$. Formula ini adalah identitas finite; sebelum menyatakan limit saat $n\to\infty$ kita harus terlebih dahulu membuktikan perilaku $nr^n$.
+
+##### 2.5 Rata-rata aritmetika dan rata-rata geometri
+
+Istilah barisan aritmetika/geometri berbeda dari istilah rata-rata aritmetika/geometri. Untuk bilangan positif $a_1,\dots,a_n$, definisikan
+
+```math
+A_n=\frac{a_1+\cdots+a_n}{n},\qquad
+G_n=(a_1\cdots a_n)^{1/n}.
+```
+
+Ketaksamaan rata-rata aritmetika-geometri menyatakan $A_n\ge G_n$ untuk bilangan taknegatif.
+
+Kasus dua bilangan berasal dari $(\sqrt a-\sqrt b)^2\ge0$, sehingga $(a+b)/2\ge\sqrt{ab}$. Untuk banyak bilangan, kita dapat membuktikan kasus $n=2^k$ melalui induksi pada $k$: bagi bilangan menjadi dua kelompok sama besar, terapkan hasil pada setiap kelompok, lalu terapkan ketaksamaan dua bilangan terhadap kedua rata-rata.
+
+Secara eksplisit, bila setiap kelompok berukuran $m$ dan rata-rata aritmetikanya $A_1,A_2$, maka
+
+```math
+\frac{A_1+A_2}{2}
+\ge\sqrt{A_1A_2}\ge\sqrt{G_1G_2},
+```
+
+yang sama dengan rata-rata geometri seluruh $2m$ bilangan.
+
+Untuk $n$ sembarang dan $A_n>0$, pilih pangkat dua $N>n$ dan tambahkan $N-n$ bilangan, masing-masing bernilai $A_n$. Rata-rata seluruhnya tetap $A_n$. Maka
+
+```math
+A_n^N\ge (a_1\cdots a_n)A_n^{N-n}.
+```
+
+Bagi dengan $A_n^{N-n}>0$, lalu ambil akar pangkat $n$. Hasil $A_n\ge G_n$. Jika $A_n=0$ untuk semua bilangan taknegatif, maka semua nol dan kesamaan berlaku.
+
+Kesamaan pada kasus umum menuntut semua bilangan sama; ketaksamaan dua bilangan ketat bila berbeda, dan langkah pengelompokan mempertahankan syarat kesamaan. Teknik menambah elemen ini mengikat satu keluarga pembuktian induksi R4 Bab 2 dengan studi barisan.
+
+#### 3. Teleskopik, beda hingga, dan rekurensi kompleks/trigonometri
+
+##### 3.1 Jumlah teleskopik
+
+Nama teleskopik berkaitan dengan bentuk teleskop yang dapat dipendekkan dengan memasukkan bagian-bagian ke dalam satu sama lain. Secara aljabar, jumlah ini memiliki suku bersesuaian yang saling membatalkan.
+
+Misalkan $a_k=b_k-b_{k+1}$. Maka
+
+```math
+\sum_{k=1}^n a_k
+=(b_1-b_2)+(b_2-b_3)+\cdots+(b_n-b_{n+1})
+=b_1-b_{n+1}.
+```
+
+Contoh:
+
+```math
+\frac1{k(k+1)}=\frac1k-\frac1{k+1}.
+```
+
+Sehingga
+
+```math
+\sum_{k=1}^n\frac1{k(k+1)}=1-\frac1{n+1}.
+```
+
+Suku terakhir adalah $1/(n+1)$, bukan $1/n$, karena setiap suku ke-$n$ menyertakan nilai berikutnya.
+
+Untuk contoh kedua, gunakan
+
+```math
+\frac{2k+1}{k^2(k+1)^2}
+=\frac1{k^2}-\frac1{(k+1)^2}.
+```
+
+Maka jumlah $n$ suku pertama adalah $1-1/(n+1)^2$.
+
+##### 3.2 Beda hingga dan indeks bergeser
+
+Beda hingga pertama (*finite difference*) pada barisan $a_n$ adalah
+
+```math
+\Delta a_n=a_{n+1}-a_n.
+```
+
+Beda kedua $\Delta^2a_n=\Delta a_{n+1}-\Delta a_n$. Kata "hingga" menunjukkan kita memakai perubahan terhingga satu langkah indeks, bukan turunan.
+
+Jika $a_n=2n^2-3n+5$, maka
+
+```math
+\Delta a_n=2(2n+1)-3=4n-1,
+```
+
+dan $\Delta^2a_n=4$.
+
+Untuk polinomial berderajat $p\ge1$ dalam $n$, beda pertama menurunkan derajat satu. Alasannya, dari binomial, $(n+1)^p-n^p$ memiliki suku utama $pn^{p-1}$; suku $n^p$ saling menghapus. Maka beda ke-$p$ suatu polinomial derajat $p$ dengan koefisien utama $a$ adalah konstanta $p!a$; beda berikutnya nol.
+
+Sebaliknya, jika $\Delta^2 a_n=d$ tetap untuk seluruh indeks taknegatif, maka $\Delta a_n=\Delta a_0+nd$. Menjumlahkan beda dari 0 sampai $n-1$:
+
+```math
+a_n=a_0+n\Delta a_0+\frac{d n(n-1)}2.
+```
+
+Ini merupakan pembuktian bentuk kuadrat dari informasi beda yang berlaku untuk **seluruh** indeks, bukan hanya dari tabel kecil.
+
+##### 3.3 Menurunkan rumus jumlah pangkat
+
+Untuk $k$ integer positif, identitas selisih kuadrat:
+
+```math
+(k+1)^2-k^2=2k+1.
+```
+
+Jumlahkan dari $k=1$ sampai $n$. Sisi kiri teleskopik:
+
+```math
+(n+1)^2-1=2\sum_{k=1}^n k+n.
+```
+
+Susun ulang menghasilkan $\sum_{k=1}^n k=n(n+1)/2$.
+
+Untuk jumlah kuadrat, gunakan identitas kubik:
+
+```math
+(k+1)^3-k^3=3k^2+3k+1.
+```
+
+Jumlahkan:
+
+```math
+(n+1)^3-1=3\sum_{k=1}^n k^2+3\frac{n(n+1)}2+n.
+```
+
+Dari sini diperoleh
+
+```math
+\sum_{k=1}^n k^2=\frac{n(n+1)(2n+1)}6.
+```
+
+Untuk jumlah kubik, selisih pangkat empat:
+
+```math
+(k+1)^4-k^4=4k^3+6k^2+4k+1.
+```
+
+Setelah penjumlahan dan substitusi kedua hasil yang sudah diketahui,
+
+```math
+\sum_{k=1}^n k^3=\left(\frac{n(n+1)}2\right)^2.
+```
+
+Untuk pangkat empat, identitas yang sesuai adalah $(k+1)^5-k^5=5k^4+10k^3+10k^2+5k+1$. Perhitungan serupa memberikan
+
+```math
+\sum_{k=1}^n k^4=
+\frac{n(n+1)(2n+1)(3n^2+3n-1)}{30}.
+```
+
+Rumus-rumus ini tidak perlu dihafal semuanya. Prinsip selisih pangkat memberi algoritma membangunnya.
+
+Secara umum, jika $S_p(n)=\sum_{k=1}^n k^p$ dengan $p\ge1$, gunakan $(k+1)^{p+1}-k^{p+1}$, lalu jumlahkan. Suku pertama $(p+1)\sum k^p$, sedangkan semua suku lain melibatkan pangkat lebih kecil. Dengan induksi pada $p$, $S_p(n)$ merupakan polinomial berderajat $p+1$ dengan koefisien utama $1/(p+1)$. Rumus pangkat tinggi dapat dihitung secara berulang dengan metode ini.
+
+Sebagai contoh reindeksasi, jumlah kuadrat bilangan ganjil pertama:
+
+```math
+\sum_{k=1}^n(2k-1)^2
+=4\sum_{k=1}^n k^2-4\sum_{k=1}^n k+n
+=\frac{n(4n^2-1)}3.
+```
+
+Untuk jumlah yang mulai dari indeks $m$, kurangkan jumlah sampai $m-1$ dari jumlah sampai $n$.
+
+##### 3.4 Rekurensi Fibonacci dan beda antarsuku
+
+Kembali ke Fibonacci standar $F_0=0,F_1=1,F_{n+2}=F_{n+1}+F_n$. Kita dapat menurunkan bentuk eksplisit tanpa menebak satu suku.
+
+Cari solusi bentuk $r^n$ dengan $r\ne0$. Substitusi ke rekurensi:
+
+```math
+r^{n+2}=r^{n+1}+r^n
+\quad\Longrightarrow\quad r^2-r-1=0.
+```
+
+Kedua akar $\varphi=(1+\sqrt5)/2$, $\psi=(1-\sqrt5)/2$. Karena rekurensi linear, setiap kombinasi $A\varphi^n+B\psi^n$ memenuhi aturan.
+
+Pilih $A,B$ untuk memenuhi $F_0=0,F_1=1$. Dari $A+B=0$ dan $A(\varphi-\psi)=1$, diperoleh $A=1/\sqrt5,B=-1/\sqrt5$.
+
+```math
+F_n=\frac{\varphi^n-\psi^n}{\sqrt5}.
+```
+
+Verifikasi kedua keadaan awal dan rekurensi menjamin kesamaan untuk setiap indeks melalui induksi kuat. Ini bukan klaim bahwa setiap rekurensi dapat dipecahkan dengan pendekatan yang sama; ia bekerja di sini karena aturan linear dengan koefisien tetap dan dua akar berbeda.
+
+##### 3.5 Jumlah geometri kompleks
+
+Pada PC 10.1 A kita mempelajari bilangan kompleks dan identitas rotasi, termasuk bentuk polar dan hukum pangkat kompleks. Definisikan $z=r(\cos\theta+i\sin\theta)$ dengan $r\ge0$ dan $i^2=-1$.
+
+Untuk integer $n\ge0$, De Moivre memberi
+
+```math
+z^n=r^n(\cos n\theta+i\sin n\theta).
+```
+
+Hukum tersebut telah dibuktikan dari perkalian kompleks atau identitas penjumlahan trig; tidak kita asumsikan sebagai formula baru tanpa bukti.
+
+Formula geometri berhingga tetap berlaku di kompleks karena distributivitas:
+
+```math
+1+z+\cdots+z^n=\frac{1-z^{n+1}}{1-z},\qquad z\ne1.
+```
+
+Ambil bagian real dan imajiner untuk memperoleh identitas jumlah bersama faktor $r^k$. Untuk $r=1$ dan $\theta$ bukan kelipatan $2\pi$, tulis $z=\cos\theta+i\sin\theta$ dan gunakan bentuk setengah sudut:
+
+```math
+1-z=-2i\sin(\theta/2)
+\left(\cos(\theta/2)+i\sin(\theta/2)\right).
+```
+
+Rumus sejenis untuk $1-z^{n+1}$ memberikan
+
+```math
+\sum_{k=0}^n \cos(k\theta)
+=\frac{\sin((n+1)\theta/2)\cos(n\theta/2)}
+{\sin(\theta/2)},
+```
+
+```math
+\sum_{k=0}^n \sin(k\theta)
+=\frac{\sin((n+1)\theta/2)\sin(n\theta/2)}
+{\sin(\theta/2)}.
+```
+
+Syarat $\sin(\theta/2)\ne0$ persis $\theta\notin2\pi\mathbb Z$. Jika $\theta$ kelipatan $2\pi$, jumlah kosinus $n+1$, jumlah sinus nol.
+
+Kita dapat memeriksa hasil juga tanpa membagi kompleks. Identitas jumlah-ke-produk memberi
+
+```math
+2\sin(\theta/2)\cos(k\theta)
+=\sin((k+1/2)\theta)-\sin((k-1/2)\theta).
+```
+
+Jumlahkan terhadap $k$, sisi kanan teleskopik dan diperoleh identitas kosinus di atas. Rumus sinus mengikuti dengan cara serupa dari selisih kosinus. Tidak perlu menambahkan teori kompleks untuk mendapatkan kedua formula tersebut, walaupun pendekatan kompleks sering lebih singkat.
+
+Untuk contoh akar kesatuan, ambil $z=\cos(2\pi/m)+i\sin(2\pi/m)$ dengan integer $m\ge2$. De Moivre memberi $z^m=1$ dan $z\ne1$. Maka
+
+```math
+1+z+\cdots+z^{m-1}=\frac{1-z^m}{1-z}=0.
+```
+
+Artinya jumlah vektor yang merata di lingkaran satuan menghilang. Bagian real dan imajiner masing-masing nol. Hasil berlaku lebih umum bagi setiap $z\ne1$ dengan $z^m=1$. Untuk $m=1$, akar kesatuan satu-satunya adalah 1 dan jumlahnya 1, bukan 0.
+
+##### 3.6 Hubungan dengan rekurensi trigonometri
+
+Untuk sudut tetap $\theta$, identitas penjumlahan memberikan rekurensi
+
+```math
+u_{n+2}=2\cos\theta\,u_{n+1}-u_n
+```
+
+bagi $u_n=\cos(n\theta)$ maupun $u_n=\sin(n\theta)$. Variabel indeks adalah integer, berbeda dari fungsi sudut real kontinu yang kita pelajari pada PC 7.
+
+Contoh: bila $\theta=\pi/3$, koefisien $2\cos\theta=1$. Dari $u_0=1,u_1=1/2$ kita dapat menghasilkan barisan kosinus tanpa mengukur ulang sudut: $1,1/2,-1/2,-1,-1/2,1/2,1,\ldots$.
+
+Untuk solusi kompleks $u_{n+1}=zu_n$ dengan $z=r(\cos\theta+i\sin\theta)$, besar setiap suku dikalikan $r$ dan sudutnya bertambah $\theta$. Ini menunjukkan mengapa rasio kompleks dapat menghasilkan perubahan besar dan rotasi sekaligus.
+
+#### 4. Konvergensi: definisi epsilon–N
+
+##### 4.1 Bukan sekadar tampak mendekati
+
+Kata konvergen (*converge*, Latin *convergere*, mengarah bersama) menyatakan bahwa suku barisan akhirnya berada di dekat nilai tertentu dengan toleransi yang dapat dipilih sekecil apa pun.
+
+Untuk $a_n=1/n$, kita menduga nilai yang didekati adalah nol. Tetapi pernyataan "sukunya makin kecil" saja tidak memberi ukuran kedekatan yang diinginkan.
+
+Definisi **limit barisan** ($\lim$, Latin *limes*, batas):
+
+```math
+\lim_{n\to\infty}a_n=L
+```
+
+jika dan hanya jika
+
+```math
+\forall\varepsilon>0\quad
+\exists N\in\mathbb N\quad
+\forall n\ge N,\quad |a_n-L|<\varepsilon.
+```
+
+Epsilon ($\varepsilon$) merupakan huruf Yunani yang dipakai untuk menyatakan toleransi positif. Bilangan $N$ adalah ambang indeks yang boleh bergantung pada toleransi.
+
+Bacalah urutannya dengan cermat:
+
+1. Toleransi seberapa kecil pun boleh diminta.
+2. Kita harus menemukan indeks $N$ yang cukup.
+3. **Setiap** indeks setelah ambang tersebut harus memenuhi toleransi, bukan hanya beberapa indeks terpilih.
+
+Tulisan $n\to\infty$ bukan berarti memasukkan bilangan bernama tak hingga ke rumus $a_n$. Ia merangkum pernyataan mengenai seluruh indeks cukup besar. Epsilon harus positif; kita tidak meminta error tepat nol.
+
+##### 4.2 Contoh pembuktian limit langsung
+
+Untuk $a_n=5/(n+2)$, dugaan limitnya nol. Ambil sembarang $\varepsilon>0$. Pilih integer positif $N>5/\varepsilon$. Untuk setiap $n\ge N$,
+
+```math
+|a_n-0|=\frac5{n+2}<\frac5N<\varepsilon.
+```
+
+Maka limit nol terbukti.
+
+Contoh kedua:
+
+```math
+b_n=\frac{3n-2}{n+5}.
+```
+
+Kita memprediksi limit 3 dengan membagi pembilang dan penyebut oleh $n$. Tetapi kita dapat membuktikan prediksi tanpa aturan limit:
+
+```math
+\left|\frac{3n-2}{n+5}-3\right|
+=\frac{17}{n+5}.
+```
+
+Pilih $N>17/\varepsilon$. Maka untuk $n\ge N$, error kurang dari $\varepsilon$.
+
+Kita tidak perlu memilih ambang terkecil. Setiap pilihan $N$ yang bekerja untuk semua indeks selanjutnya sudah cukup.
+
+##### 4.3 Konvergensi tidak berarti harus monoton
+
+Contoh:
+
+```math
+a_n=2+\frac{(-1)^n}{n}.
+```
+
+Suku berganti sisi terhadap 2, jadi tidak monoton dan tidak pernah tepat mencapai 2. Tetapi selisih absolut $|a_n-2|=1/n$. Dengan memilih $N>1/\varepsilon$, barisan konvergen ke 2.
+
+Barisan yang akhirnya konstan juga konvergen. Misalnya $b_n=5$ untuk setiap $n\ge10$, sementara sembilan suku awal sembarang. Pilih $N=10$ untuk setiap toleransi; error nol.
+
+Contoh lain $c_n=1$ bila $n$ genap dan $c_n=1+1/n$ bila $n$ ganjil. Suku genap tepat di limit, suku ganjil tidak; limitnya 1 karena error selalu paling tinggi $1/n$.
+
+Jadi konvergensi boleh terjadi dari atas, dari bawah, secara bolak-balik, atau dengan tepat mencapai nilai limit pada sebagian suku. Ia bukan perubahan satu arah.
+
+##### 4.4 Penyangkal: cara membuktikan barisan tidak konvergen
+
+Negasi definisi limit $L$ adalah adanya $\varepsilon_0>0$ sehingga **untuk setiap** ambang $N$, tersedia suatu $n\ge N$ yang memenuhi $|a_n-L|\ge\varepsilon_0$.
+
+Untuk membuktikan bahwa $a_n=(-1)^n$ tidak memiliki limit real, kita tidak cukup mengatakan "kelihatannya naik-turun". Andaikan ada limit $L$. Pilih $\varepsilon=1/2$. Setelah ambang sembarang $N$, ada satu indeks genap dan satu ganjil. Maka seharusnya
+
+```math
+|1-L|<1/2,\qquad |-1-L|<1/2.
+```
+
+Tetapi ketaksamaan segitiga memberi
+
+```math
+2=|1-(-1)|\le |1-L|+|-1-L|<1,
+```
+
+kontradiksi.
+
+Barisan $a_n=n$ juga tidak mempunyai limit real. Untuk sembarang calon $L$, pilih $n>\max(N,L+1)$; maka $|n-L|>1$.
+
+Keduanya divergen, tetapi dengan perilaku berbeda. Satu terbatas namun berosilasi tanpa mengecil; yang lain tidak terbatas. Menulis $a_n\to+\infty$ dapat merangkum bahwa $a_n$ akhirnya melampaui setiap ambang positif, bukan bahwa ia konvergen ke bilangan real bernama tak hingga.
+
+##### 4.5 Keunikan limit dan perubahan suku awal
+
+Andaikan barisan mempunyai limit real $L$ dan $M$ dengan $L\ne M$. Pilih $\varepsilon=|L-M|/3$. Ada ambang $N_L,N_M$. Untuk $n\ge\max(N_L,N_M)$,
+
+```math
+|L-M|\le|L-a_n|+|a_n-M|
+<2|L-M|/3,
+```
+
+kontradiksi. Jadi limit real, jika ada, unik.
+
+Karena definisi mengizinkan memilih $N$ sesudah indeks tertentu, mengubah sejumlah berhingga suku awal tidak mengubah limit. Misalnya $a_1$ diganti nilai satu juta pada barisan $1/n$; limit tetap nol.
+
+Namun mengubah tak berhingga banyak suku dapat memengaruhi konvergensi. Mengganti semua suku genap $1/n$ dengan 1 akan memberi contoh yang tidak konvergen.
+
+##### 4.6 Hukum limit sederhana
+
+Misalkan $a_n\to A$ dan $b_n\to B$. Kita ingin memperoleh limit jumlah.
+
+Untuk toleransi $\varepsilon>0$, pilih ambang masing-masing sehingga $|a_n-A|<\varepsilon/2$ dan $|b_n-B|<\varepsilon/2$. Untuk indeks yang melampaui keduanya,
+
+```math
+|(a_n+b_n)-(A+B)|
+\le|a_n-A|+|b_n-B|<\varepsilon.
+```
+
+Untuk perkalian skalar $c\ne0$, pilih toleransi $\varepsilon/|c|$ pada barisan awal; jika $c=0$, hasil identik nol.
+
+Untuk produk, konvergensi $b_n\to B$ mengakibatkan $|b_n|\le|B|+1$ pada semua indeks cukup besar (pilih toleransi 1). Identitas
+
+```math
+a_nb_n-AB=(a_n-A)b_n+A(b_n-B)
+```
+
+memungkinkan membatasi error oleh $(|B|+1)|a_n-A|+|A||b_n-B|$. Pilih masing-masing error cukup kecil, misalnya kurang dari $\varepsilon/[2(|B|+1)]$ dan $\varepsilon/[2(|A|+1)]$. Maka limit produk $AB$.
+
+Untuk hasil bagi jika $B\ne0$, pilih ambang yang membuat $|b_n-B|<|B|/2$, sehingga $|b_n|\ge|B|/2>0$. Hasil bagi sah pada indeks cukup besar dan
+
+```math
+\left|\frac{a_n}{b_n}-\frac AB\right|
+\le
+\frac{2|a_n-A|}{|B|}
++\frac{2|A||b_n-B|}{|B|^2}.
+```
+
+Kedua error dapat diperkecil, sehingga limit hasil bagi $A/B$. Bila $B=0$ tidak ada hukum pembagian langsung; misalnya $(1/n)/(1/n)=1$, tetapi $(1/n)/(1/n^2)=n$.
+
+Teorema apit (*squeeze theorem*): bila $l_n\le a_n\le u_n$ untuk seluruh indeks cukup besar dan kedua batas menuju $L$, maka $a_n\to L$. Untuk setiap toleransi positif, kedua batas akhirnya berada di dalam $(L-\varepsilon,L+\varepsilon)$; maka suku diapit juga berada di sana.
+
+Kita akan memperluas prinsip-prinsip ini ke limit fungsi pada Calculus I.
+
+##### 4.7 Deret bukan sekadar barisan suku
+
+Deret (*series*, Latin *series*, rangkaian) ialah ekspresi penjumlahan suku barisan. Deret tak berhingga $\sum_{k=1}^\infty a_k$ didefinisikan mempunyai jumlah $S$ jika barisan jumlah parsial $S_n=\sum_{k=1}^n a_k$ konvergen ke $S$.
+
+Syarat perlu agar deret konvergen adalah $a_n\to0$. Ini mengikuti dari
+
+```math
+a_n=S_n-S_{n-1},
+```
+
+karena bila kedua jumlah parsial menuju $S$, selisihnya menuju nol.
+
+Namun kebalikannya tidak benar. Barisan suku $a_n=1/n$ konvergen ke nol, sedangkan deret harmonik $\sum_{n=1}^\infty1/n$ divergen. Kita akan membuktikannya dengan pengelompokan pada §5.5.
+
+Jangan memakai aljabar deret tak berhingga sebelum mengetahui konvergensinya. Penjumlahan parsial yang berhingga selalu bermakna; manipulasinya dapat diteruskan ke limit hanya dengan pembenaran.
+
+#### 5. Barisan monoton terbatas dan kelengkapan
+
+##### 5.1 Terbatas, monoton dan supremum
+
+Barisan disebut naik (secara takketat) jika $a_{n+1}\ge a_n$ untuk setiap indeks. Disebut turun jika $a_{n+1}\le a_n$. Kata monoton berasal dari Yunani *monotonos*, satu nada; secara matematika berarti arah urutan yang tidak berubah.
+
+Barisan disebut terbatas atas jika ada real $M$ dengan $a_n\le M$ untuk semua indeks. Terbatas bawah jika ada $m$ dengan $a_n\ge m$. Jika kedua sifat berlaku, barisan disebut terbatas.
+
+Batas atas tidak perlu menjadi anggota barisan. Untuk $a_n=1-1/n$, misalnya, 1 adalah batas atas meskipun setiap suku lebih kecil dari 1.
+
+Supremum adalah batas atas terkecil dari suatu himpunan. Infimum adalah batas bawah terbesar, dari Latin *infimus*, paling bawah. Kita memakai **aksioma kelengkapan real**: setiap himpunan real tak kosong yang terbatas atas memiliki supremum dalam $\mathbb R$.
+
+Infimum mengikuti dengan membalik tanda: jika $A$ terbatas bawah, maka $-A$ terbatas atas dan $\inf A=-\sup(-A)$.
+
+##### 5.2 Teorema konvergensi monoton
+
+Misalkan barisan $a_n$ naik dan terbatas atas. Himpunan nilai $A=\{a_n:n\ge1\}$ tak kosong dan terbatas atas. Dengan kelengkapan, ada $L=\sup A$.
+
+Ambil $\varepsilon>0$. Bilangan $L-\varepsilon$ bukan batas atas karena lebih kecil daripada supremum. Maka terdapat $N$ sehingga
+
+```math
+a_N>L-\varepsilon.
+```
+
+Untuk setiap indeks $n\ge N$, monotonisitas membuat $a_n\ge a_N$. Selain itu $a_n\le L$ karena $L$ adalah batas atas. Maka
+
+```math
+L-\varepsilon<a_n\le L.
+```
+
+Dari sini $|a_n-L|<\varepsilon$. Itu persis definisi konvergensi, jadi $a_n\to L$.
+
+Untuk barisan turun dan terbatas bawah, terapkan teorema sebelumnya pada barisan $-a_n$, atau gunakan $L=\inf A$ dan alasan simetris.
+
+Teorema tidak mengatakan bahwa setiap barisan terbatas akan konvergen. Contoh $(-1)^n$ terbatas tetapi bukan monoton dan tidak konvergen. Teorema juga tidak mengatakan bahwa setiap barisan monoton akan konvergen; $n$ naik tetapi tidak terbatas atas.
+
+##### 5.3 Selang bersarang, digit desimal, dan kelengkapan
+
+Kelengkapan juga membenarkan pendekatan suatu bilangan melalui selang yang bersarang. Misalkan selang tertutup $[l_n,u_n]$ saling bersarang: $l_n$ naik, $u_n$ turun, dan $l_n\le u_n$ untuk seluruh $n$. Anggap juga $u_n-l_n\to0$.
+
+Kedua barisan ujung terbatas dan monoton, sehingga mempunyai limit $L$ dan $U$. Selisih menuju nol, maka $L=U$. Setiap selang memuat limit bersama: untuk semua $m\ge n$, $l_n\le l_m\le u_m\le u_n$. Jika limit berada di luar salah satu batas, definisi konvergensi memberi kontradiksi. Jadi terdapat tepat satu titik dalam seluruh selang bersarang; jika ada dua titik berbeda, jaraknya positif dan pada akhirnya lebih besar daripada panjang selang.
+
+Sebagai contoh, untuk suatu bilangan real $a\ge0$, pendekatan desimal terpotong
+
+```math
+l_n=\frac{\lfloor10^n a\rfloor}{10^n},
+\qquad u_n=l_n+10^{-n}
+```
+
+memenuhi $l_n\le a<u_n$. Lebar selang $10^{-n}\to0$. Dengan demikian $a$ adalah limit potongan desimal tersebut. Digit desimal tak berhingga adalah representasi limit, bukan sebuah bilangan yang masih menunggu digit terakhir untuk selesai.
+
+Perlu dicatat bahwa representasi desimal tertentu bisa tidak unik. Misalnya $0{,}999\ldots$ dan $1{,}000\ldots$ mempunyai limit sama: potongan desimal pertama $1-10^{-n}$ menuju 1. Perbedaan representasi simbol bukan perbedaan nilai real.
+
+##### 5.4 Menyelesaikan rekurensi dengan teorema monoton
+
+Ambil $a_1=1$, dan
+
+```math
+a_{n+1}=\sqrt{2+a_n}.
+```
+
+Buktikan dulu bahwa $1\le a_n<2$. Basis benar. Jika $1\le a_n<2$, maka $3\le2+a_n<4$, sehingga $\sqrt3\le a_{n+1}<2$.
+
+Karena $a_n<2$ dan $a_n\ge1$, kita dapat memeriksa
+
+```math
+a_{n+1}^2-a_n^2
+=2+a_n-a_n^2=(2-a_n)(a_n+1)>0.
+```
+
+Kedua sisi suku positif, maka $a_{n+1}>a_n$. Jadi barisan naik dan terbatas atas oleh 2. Teorema monoton menjamin limit $L$ ada.
+
+Kita tidak perlu memakai hukum limit akar yang belum dibuktikan. Dari rekurensi diperoleh $a_{n+1}^2=2+a_n$. Suku geser $a_{n+1}$ mempunyai limit sama (ambil ambang satu indeks lebih awal jika perlu). Hukum limit produk dan jumlah memberi
+
+```math
+L^2=2+L.
+```
+
+Solusinya $2$ atau $-1$. Karena $a_n\ge1$ untuk semua $n$, limit juga paling kecil 1; maka $L=2$.
+
+Urutan alasan penting: **buktikan keberadaan limit terlebih dahulu**, baru selesaikan persamaan titik tetap. Persamaan $L^2=2+L$ sendirian tidak memastikan barisan konvergen.
+
+Contoh lain, rekurensi $u_{n+1}=2-u_n, u_1=0$ menghasilkan $0,2,0,2,\dots$. Meskipun titik tetap memenuhi $L=2-L$ sehingga $L=1$, barisan tidak konvergen. Persamaan titik tetap hanya syarat perlu jika limit ada.
+
+##### 5.5 Deret harmonik dan deret kuadrat kebalikan
+
+Jumlah parsial harmonik
+
+```math
+H_n=\sum_{k=1}^n\frac1k
+```
+
+naik karena setiap suku tambahan positif. Pertanyaannya ialah apakah ia terbatas atas.
+
+Kelompokkan indeks dari $2^{j-1}+1$ sampai $2^j$. Ada $2^{j-1}$ suku, dan setiap suku paling kecil $1/2^j$. Maka keseluruhan kelompok paling kecil $1/2$.
+
+Dari kelompok untuk $j=1,2,\dots,m$,
+
+```math
+H_{2^m}\ge1+\frac m2.
+```
+
+Ruas kanan dapat melebihi sembarang ambang. Jadi jumlah parsial tidak terbatas atas. Deret harmonik divergen, meskipun sukunya $1/n\to0$.
+
+Sebagai pembanding,
+
+```math
+\sum_{k=1}^n\frac1{k^2}
+```
+
+memiliki jumlah parsial naik, tetapi terbatas atas. Untuk $k\ge2$,
+
+```math
+\frac1{k^2}<\frac1{k(k-1)}
+=\frac1{k-1}-\frac1k.
+```
+
+Jadi jumlah parsial paling tinggi $1+(1-1/n)<2$ untuk $n\ge2$. Teorema monoton menjamin limit berhingga. Kita belum menentukan nilainya yang eksak (hasil lebih lanjut dibahas pada Calculus II).
+
+Kedua contoh membedakan kriteria cukup dan perlu: suku mengarah nol adalah perlu untuk deret konvergen, tetapi tidak cukup.
+
+##### 5.6 Pembanding terkait sumber R3: harmonik ganjil dan digit
+
+Menghapus semua penyebut genap dari deret harmonik tetap menghasilkan jumlah yang tidak terbatas. Suku ke-$k$ menjadi $1/(2k-1)>1/(2k)$. Maka jumlah parsialnya lebih besar daripada separuh jumlah parsial harmonik.
+
+Namun menghapus semua penyebut yang memuat satu digit tertentu memberikan hasil berbeda. Kita buktikan keterbatasannya dengan penghitungan.
+
+Kelompokkan integer yang tidak mengandung digit 7 berdasarkan panjang representasi desimal $j$. Setiap posisi mempunyai paling banyak 9 pilihan digit, sehingga banyaknya integer dengan $j$ digit yang diizinkan paling tinggi $9^j$. Setiap integer positif dengan $j$ digit sedikitnya $10^{j-1}$. Maka jumlah kebalikannya pada satu kelompok paling tinggi
+
+```math
+\frac{9^j}{10^{j-1}}=10(9/10)^j.
+```
+
+Jumlah atas seluruh kelompok dibatasi oleh deret geometri berasio $9/10$ dengan jumlah berhingga (dibuktikan di §6.2). Maka jumlah parsial deret yang disaring ini naik dan terbatas, sehingga konvergen.
+
+Kita tidak menghitung nilai persisnya. Contoh ini menunjukkan bahwa perubahan pada himpunan indeks dapat mengubah konvergensi, dan pengelompokan perlu dipahami sebagai bukti batas yang sah, bukan mengubah urutan deret sesuka hati.
+
+#### 6. Perilaku geometri, Bernoulli dan akar ke-n
+
+##### 6.1 Ketaksamaan Bernoulli dan sifat Archimedes
+
+Untuk $h\ge-1$ dan integer $n\ge1$, ketaksamaan Bernoulli:
+
+```math
+(1+h)^n\ge1+nh.
+```
+
+Bukti induksi. Untuk $n=1$, kedua ruas sama. Jika benar untuk $n$, karena $1+h\ge0$ kita boleh mengalikan tanpa membalik ketaksamaan:
+
+```math
+\begin{aligned}
+(1+h)^{n+1}
+&\ge(1+nh)(1+h)\\
+&=1+(n+1)h+nh^2\\
+&\ge1+(n+1)h.
+\end{aligned}
+```
+
+Untuk $h>0$ ketaksamaan juga tampak langsung dari ekspansi binomial yang semua sukunya taknegatif. Bukti induksi di atas mencakup $-1\le h<0$.
+
+Kita juga menggunakan sifat Archimedes dari bilangan real: untuk setiap real $M$ terdapat integer positif $n>M$. Sifat ini mengikuti dari kelengkapan real. Jika himpunan asli mempunyai batas atas dan $L$ supremumnya, $L-1$ bukan batas atas, sehingga ada asli $n>L-1$. Tetapi kemudian $n+1>L$, bertentangan.
+
+Sifat tersebut memungkinkan memilih integer di atas bilangan besar seperti $5/\varepsilon$ dalam pembuktian limit.
+
+##### 6.2 Perilaku $r^n$ dan deret geometri tak berhingga
+
+Jika $|r|<1$, kita ingin membuktikan $r^n\to0$ bahkan bila $r$ negatif. Untuk $r=0$ langsung benar bagi $n\ge1$. Untuk $0<|r|<1$, tulis $1/|r|=1+h$ dengan $h>0$. Bernoulli memberi
+
+```math
+|r|^n=\frac1{(1+h)^n}\le\frac1{1+nh}.
+```
+
+Untuk $\varepsilon>0$, pilih $N>1/(h\varepsilon)$. Maka untuk semua $n\ge N$, $|r|^n<\varepsilon$. Jadi $r^n\to0$.
+
+Jika $r=1$, barisan pangkat konstan 1. Jika $r=-1$, barisan berganti 1 dan $-1$, tidak konvergen. Jika $r>1$, tulis $r=1+h$ dan Bernoulli memberi $r^n\ge1+nh$, sehingga $r^n\to+\infty$ dalam pengertian melampaui setiap ambang. Jika $r<-1$, besar suku tidak terbatas dan tanda berganti.
+
+Maka untuk $A\ne0$, deret geometri $\sum_{k=0}^\infty Ar^k$ memiliki jumlah berhingga tepat ketika $|r|<1$. Dari formula jumlah parsial berhingga,
+
+```math
+\sum_{k=0}^n Ar^k=\frac{A(1-r^{n+1})}{1-r},
+```
+
+diperoleh
+
+```math
+\sum_{k=0}^\infty Ar^k=\frac A{1-r},
+\qquad |r|<1.
+```
+
+Error jumlah setelah indeks $n$ eksak:
+
+```math
+\left|\frac A{1-r}-\sum_{k=0}^n Ar^k\right|
+=\frac{|A||r|^{n+1}}{|1-r|}.
+```
+
+Untuk $|r|\ge1$ dan $A\ne0$, suku deret tidak menuju nol; sehingga deret divergen. Kasus $A=0$ merupakan deret nol dan selalu mempunyai jumlah nol.
+
+Untuk $z$ kompleks, definisi konvergensi memakai modulus $|z_n-L|$ sebagai ukuran jarak. Jika $|z|<1$, maka $|z^n|=|z|^n\to0$, sehingga $\sum_{k=0}^\infty z^k=1/(1-z)$. Jika $|z|\ge1$, suku tidak menuju nol dan deret tersebut divergen.
+
+Untuk $z=r(\cos\theta+i\sin\theta)$ dengan $0\le r<1$, kalikan $1/(1-z)$ dengan konjugat penyebut $1-r\cos\theta+ir\sin\theta$. Hasil:
+
+```math
+\begin{aligned}
+\sum_{k=0}^{\infty}r^k\cos(k\theta)
+&=\frac{1-r\cos\theta}{1-2r\cos\theta+r^2},\\
+\sum_{k=0}^{\infty}r^k\sin(k\theta)
+&=\frac{r\sin\theta}{1-2r\cos\theta+r^2}.
+\end{aligned}
+```
+
+Penyebut adalah $|1-z|^2>0$ karena $|z|<1$ memastikan $z\ne1$. Kedua barisan jumlah parsial real dan imajiner konvergen karena besar selisih setiap komponen tidak melebihi modulus error kompleks. Dengan demikian perubahan arah fase tidak menghilangkan kewajiban besar suku mengecil.
+
+##### 6.3 Geometri berbobot: limit $nr^n$
+
+Untuk $|r|<1$, kita juga mempunyai $n|r|^n\to0$. Ini penting untuk jumlah berbobot pada §2.4.
+
+Jika $r=0$, langsung benar. Jika $0<|r|<1$, tulis $1/|r|=1+h$, $h>0$. Dari ekspansi binomial:
+
+```math
+(1+h)^n\ge\frac{n(n-1)}2 h^2,\qquad n\ge2.
+```
+
+Jadi
+
+```math
+n|r|^n\le\frac{2}{(n-1)h^2}.
+```
+
+Ruas kanan menuju nol melalui definisi epsilon–N yang telah dibuktikan.
+
+Maka
+
+```math
+\sum_{k=1}^\infty k r^{k-1}=\frac1{(1-r)^2},
+\qquad |r|<1.
+```
+
+Sebagai ilustrasi, $1+3/3+5/3^2+7/3^3+\cdots$ ialah deret dengan suku $(2k+1)(1/3)^k$ untuk $k\ge0$. Pecah menjadi $2\sum k r^k+\sum r^k$. Pada $r=1/3$,
+
+```math
+2\frac{r}{(1-r)^2}+\frac1{1-r}
+=2\frac{1/3}{(2/3)^2}+\frac32=3.
+```
+
+Ini menggeneralisasi trik penggeseran deret berbobot di R3 tanpa melakukan penjumlahan tak berhingga yang belum dibenarkan.
+
+##### 6.4 Akar ke-n menuju satu
+
+Untuk tetap $a>0$, kita akan membuktikan
+
+```math
+a^{1/n}\longrightarrow 1.
+```
+
+Jika $a>1$, tulis $a^{1/n}=1+h_n$ dengan $h_n>0$. Bernoulli memberi
+
+```math
+a=(1+h_n)^n\ge1+nh_n,
+```
+
+sehingga $0<h_n\le(a-1)/n$. Teorema apit memberikan $h_n\to0$ dan $a^{1/n}\to1$.
+
+Untuk $0<a<1$, gunakan $a^{1/n}=1/(1/a)^{1/n}$. Basis $1/a>1$, sehingga penyebut menuju 1 dan kebalikannya menuju 1. Jika $a=1$, barisan sudah konstan 1.
+
+Untuk $a=0$, akar ke-$n$ bernilai nol; teorema jelas mensyaratkan $a>0$. Basis negatif tidak mempunyai akar real ke-$n$ untuk setiap $n$, sehingga bukan barisan real lengkap yang dimaksud.
+
+Fakta lain yang berguna adalah $n^{1/n}\to1$. Untuk $\varepsilon>0$, ekspansi binomial memberi
+
+```math
+(1+\varepsilon)^n\ge\frac{n(n-1)}2\varepsilon^2.
+```
+
+Untuk $n>1+2/\varepsilon^2$, ruas kanan melebihi $n$. Maka $1\le n^{1/n}<1+\varepsilon$. Dengan definisi epsilon–N, limitnya 1.
+
+Ini membedakan besar pertumbuhan $n$ dari pertumbuhan eksponensial dengan basis di atas 1: eksponensial akhirnya melampaui $n$ untuk setiap basis tersebut.
+
+##### 6.5 Rasio dan perilaku asimtotik
+
+Istilah asimtotik (*asymptotic*) merujuk pada perilaku ketika indeks membesar. Untuk barisan $a_n,b_n$ dengan $b_n\ne0$ akhirnya, notasi $a_n\sim b_n$ sering berarti
+
+```math
+\frac{a_n}{b_n}\longrightarrow1.
+```
+
+Contoh $a_n=5n^2-4n+1$ dan $b_n=5n^2$. Hasil bagi adalah $1-4/(5n)+1/(5n^2)$ yang menuju 1.
+
+Notasi ini bukan kesamaan dan tidak menjamin $a_n-b_n\to0$. Pada contoh tersebut, selisih $-4n+1$ tidak menuju nol.
+
+Jika sebuah barisan memenuhi $a_n\ne0$ pada semua indeks cukup besar dan
+
+```math
+\left|\frac{a_{n+1}}{a_n}\right|\le q<1
+```
+
+untuk suatu $q\ge0$ dan setiap indeks setelah ambang $N$, maka $|a_n|\le |a_N|q^{n-N}$, dibuktikan dengan induksi. Karena $q^{n-N}\to0$, barisan $a_n\to0$. Bertukar tanda tidak mengubah estimasi modulus ini.
+
+Jika rasio $a_{n+1}/a_n$ mempunyai limit $r$ dengan $|r|<1$, pilih $q$ yang memenuhi $|r|<q<1$. Definisi limit rasio menjamin kendali di atas akhirnya. Jadi $a_n\to0$.
+
+Untuk $|r|>1$, jika rasio terdefinisi akhirnya, pilih $q$ antara 1 dan $|r|$. Setelah indeks cukup besar, $|a_{n+1}|\ge q|a_n|$, sehingga besar suku tumbuh tak terbatas. Jika $r< -1$, tanda akhirnya berganti.
+
+Untuk $|r|=1$, informasi rasio saja belum cukup. Barisan $1/n$, $n$, dan 1 semuanya mempunyai rasio menuju 1, tetapi masing-masing menuju nol, membesar tanpa batas, dan konstan 1. Barisan $(-1)^n$ memiliki rasio $-1$ dan divergen, sedangkan $(-1)^n/n$ juga memiliki rasio menuju $-1$ tetapi konvergen ke nol.
+
+##### 6.6 Desimal berulang dan model langkah/mantulan
+
+Desimal berulang bisa dinyatakan melalui limit deret geometri. Contoh $0{,}272727\ldots$:
+
+```math
+\frac{27}{100}+\frac{27}{100^2}+
+\frac{27}{100^3}+\cdots
+=\frac{27/100}{1-1/100}
+=\frac{27}{99}=\frac3{11}.
+```
+
+Kita menghitung jumlah limit dari jumlah parsial desimal, bukan menyatakan bahwa setelah sekian banyak digit terdapat digit terakhir.
+
+Sebagai model langkah, sebuah titik bergerak dari 0 menuju 1 dengan setiap langkah menempuh setengah jarak tersisa. Setelah $n$ langkah, posisinya $1-2^{-n}$, yang menuju 1. Bila setiap langkah memerlukan tepat satu detik, seluruh jumlah waktu setelah $n$ langkah adalah $n$ detik; tanpa batas. Jika durasi langkah mengecil berasio $1/2$ dengan langkah pertama satu detik, total durasinya menuju 2 detik. Konvergensi jarak saja belum menentukan konvergensi waktu; diperlukan model waktu.
+
+Jika keadaan lampu secara ideal bergantian antara "nyala" dan "mati" pada durasi yang mengecil dengan rasio $1/2$, total durasi dapat mendekati nilai real berhingga, tetapi urutan keadaan tidak memiliki limit. Maka aturan per langkah tidak menentukan keadaan akhir pada saat batas tersebut. Model memerlukan ketentuan tambahan bila ingin memaknai keadaan sesudah seluruh langkah.
+
+Sekarang model pantulan ideal. Sebuah benda dilepas dari tinggi 5 meter. Setelah setiap kali menyentuh permukaan, tinggi naiknya $3/4$ dari tinggi sebelumnya. Sentuhan pertama terjadi setelah jatuh 5 meter. Jarak sampai sentuhan ke-$n$ adalah
+
+```math
+D_n=5+2\sum_{k=1}^{n-1}5(3/4)^k.
+```
+
+Faktor 2 menghitung gerak naik dan turun pada setiap pantulan setelah jatuh awal. Menggunakan jumlah geometri berhingga,
+
+```math
+D_n=35-30(3/4)^{n-1}.
+```
+
+Untuk $n=1$, hasilnya 5, sesuai awal penghitungan. Ketika $n\to\infty$, jarak model menuju 35 meter. Benda nyata tidak melakukan pantulan tak berhingga menurut model sempurna; yang terbukti ialah limit jarak model matematis.
+
+#### 7. Jembatan ke luas dan volume melalui jumlah berhingga
+
+##### 7.1 Luas di bawah kurva sebagai apitan jumlah persegi panjang
+
+R1 §16.2 menggunakan jumlah pangkat untuk luas dan volume, yang mengantar konsep integral. Kita belum mendefinisikan integral umum, tetapi dapat mempelajari beberapa pendekatan geometri dengan batas eksak.
+
+Ambil daerah $0\le x\le h$, $0\le y\le x^2$, dengan $h>0$. Bagi interval horizontal menjadi $n$ bagian sama panjang $h/n$. Karena $x^2$ naik pada interval tersebut, persegi panjang yang memakai tinggi ujung kiri berada di dalam daerah, sedangkan yang memakai tinggi ujung kanan menutupi daerah.
+
+Jumlah bawah dan atas:
+
+```math
+L_n=\frac{h^3}{n^3}\sum_{k=0}^{n-1}k^2,
+\qquad
+U_n=\frac{h^3}{n^3}\sum_{k=1}^{n}k^2.
+```
+
+Formula jumlah kuadrat menunjukkan
+
+```math
+U_n=\frac{h^3(n+1)(2n+1)}{6n^2}\to\frac{h^3}{3}.
+```
+
+Selisih jumlah atas dan bawah hanya berasal dari suku batas:
+
+```math
+U_n-L_n=\frac{h^3}{n}.
+```
+
+Maka $L_n$ menuju nilai yang sama. Dengan anggapan ukuran luas geometris monoton terhadap pemuatan daerah (yang telah dipelajari pada geometri), luas daerah diapit di antara keduanya. Jadi luasnya $h^3/3$.
+
+Jika tinggi kurva dikalikan konstanta $c>0$, kedua jumlah dikalikan $c$, sehingga luas $ch^3/3$. Untuk daerah di bawah $y=x^3$, metode serupa memakai jumlah kubik dan memberi luas $h^4/4$.
+
+##### 7.2 Volume kerucut dan benda putar
+
+Ambil kerucut dengan tinggi $h>0$ dan jari-jari alas $R>0$. Gunakan koordinat tinggi $x$ diukur dari puncak. Penampang tegak lurus sumbu berjarak $x$ memiliki jari-jari $Rx/h$.
+
+Bagi tinggi menjadi $n$ bagian sama panjang. Volume silinder atas:
+
+```math
+U_n=\frac hn\sum_{k=1}^n\pi
+\left(R\frac{k}{n}\right)^2
+=\frac{\pi R^2h}{n^3}\sum_{k=1}^n k^2.
+```
+
+Volume silinder bawah memakai indeks $0$ sampai $n-1$. Selisihnya $\pi R^2h/n\to0$, dan kedua volume pendekatan menuju
+
+```math
+V=\frac{\pi R^2h}{3}.
+```
+
+Kita memakai sifat monoton volume dan pembatasan silinder yang telah dikenal dari geometri. Ini mengulang pembuktian volume kerucut dengan pendekatan barisan jumlah.
+
+Untuk benda hasil memutar kurva $y=\sqrt x$ sekitar sumbu horizontal pada $0\le x\le h$, luas penampang adalah $\pi x$. Jumlah atas
+
+```math
+U_n=\frac{\pi h^2}{n^2}\sum_{k=1}^n k
+=\frac{\pi h^2(n+1)}{2n}
+```
+
+menuju $\pi h^2/2$. Jumlah bawah berbeda $\pi h^2/n$ dan menuju nilai sama.
+
+Untuk setengah bola berjari-jari $R$, penampang pada $0\le x\le R$ mempunyai luas $\pi(R^2-x^2)$ yang menurun. Gunakan tinggi penampang ujung kanan untuk batas bawah dan ujung kiri untuk batas atas. Salah satu jumlahnya adalah
+
+```math
+L_n=\frac Rn
+\sum_{k=1}^n\pi\left(R^2-\frac{R^2k^2}{n^2}\right)
+=\pi R^3-\frac{\pi R^3}{n^3}\sum_{k=1}^n k^2.
+```
+
+Limit $L_n=2\pi R^3/3$. Selisih kedua pendekatan paling tinggi $\pi R^3/n$; maka volume setengah bola $2\pi R^3/3$ dan bola penuh $4\pi R^3/3$.
+
+Konstruksi ini menerangkan **alasan** jumlah pangkat berguna bagi kalkulus. Definisi integral Riemann, syarat integrabilitas dan metode integrasi umum belum diklaim terselesaikan pada bab barisan.
+
+##### 7.3 Catatan penggunaan sumber dan batas klaim
+
+**Kredit sumber.** R4 Michael Spivak, *Calculus* edisi 4 (2008), Bab 2 hlm. 21–35: induksi biasa/kuat, prinsip urutan baik, definisi rekursif, sigma, jumlah pangkat, Bernoulli, Fibonacci, dan rata-rata aritmetika/geometri. Bab 8 hlm. 133–143: batas atas/bawah, supremum, kelengkapan sebagai dasar analisis; limit fungsi dan materi lanjutan peta Calculus I tidak dinyatakan selesai di sini. R1 Serge Lang, *Basic Mathematics* (1971), §§16.1–16.3 hlm. 383–399: induksi, jumlah pangkat, aplikasi luas/volume dan deret geometri real/kompleks. R3 Silvanus P. Thompson, *Calculus Made Easy*, expanded edition by Martin Gardner, Preliminary Chapter 2 hlm. 18–29: deret dan limit, proses langkah, model waktu/lampu, desimal berulang, harmonik dan model pantulan, jumlah berbobot; diskusi infinitesimal di hlm. 21–24 diberikan sebagai sejarah/fondasi. R7 Courant, Robbins dan Stewart, *What Is Mathematics?* edisi 2, VI §2 hlm. 289–303 dan Supplement VI (sumber sebelumnya diaudit dari OCR tim): barisan, konsep batas, limit monoton, dan geometri/asimtotik.
+
+Kita memakai pendekatan epsilon–N di dalam sistem bilangan real biasa. R3 mencatat perdebatan historis mengenai infinitesimal dan bahwa analisis nonstandar memberikan kerangka lain yang sah; kita tidak menganggap bilangan real positif dapat lebih kecil dari seluruh $1/n$ (ini akan melawan sifat Archimedes). Teori hiperreal berada di luar lingkup bab ini.
+
+Asal istilah: [sequence](https://www.etymonline.com/word/sequence), [index](https://www.etymonline.com/word/index), [recursive](https://www.etymonline.com/word/recursive), [induction](https://www.etymonline.com/word/induction), [series](https://www.etymonline.com/word/series), [converge](https://www.etymonline.com/word/converge), [limit](https://www.etymonline.com/word/limit), [monotone](https://www.etymonline.com/word/monotone), [supreme](https://www.etymonline.com/word/supreme). Seluruh pembuktian, ilustrasi dan latihan berikut disusun orisinal.
+
+#### 8. Latihan bertingkat
+
+Gunakan indeks awal yang diberikan. Jika diminta membuktikan limit, tunjukkan ambang $N$ sebagai fungsi toleransi atau berikan pembuktian dengan teorema yang telah terbukti. Jawaban numerik saja belum cukup.
+
+##### A. Indeks, rekurensi dan induksi
+
+1. Untuk $a_n=(-2)^n/(n+1)$ dengan $n\ge0$, tulis enam suku pertama, lalu tulis rumus barisan yang sama dengan indeks mulai 1.
+2. Tentukan empat suku awal (termasuk indeks 0) untuk $b_0=3,b_{n+1}=2b_n+4$. Cari bentuk eksplisit.
+3. Barisan $c_1=2,c_2=7,c_n=2c_{n-1}-c_{n-2}$ untuk $n\ge3$. Cari bentuk eksplisit dan buktikan lewat beda.
+4. Jelaskan mengapa $u_{n+2}=u_{n+1}+u_n$ tidak menentukan satu barisan jika hanya $u_0=2$ diketahui. Beri dua pilihan awal yang berbeda.
+5. Buat dua barisan eksplisit dengan tiga suku awal $3,6,12$ tetapi suku keempat berbeda.
+6. Buktikan dengan induksi $\sum_{k=1}^n(3k-2)=n(3n-1)/2$.
+7. Buktikan bahwa $n(n+1)(n+2)$ habis dibagi 6 untuk $n\ge1$ dengan induksi.
+8. Sebuah pembuktian mengklaim $P(n)$ benar untuk semua $n\ge1$ karena $P(1)$ benar dan $P(n)\Rightarrow P(n+1)$ bila $n\ge2$. Jelaskan masalahnya dan apa yang perlu ditambahkan.
+9. Jika $f(x+y)=f(x)+f(y)$ untuk semua real, buktikan $f(nx)=nf(x)$ untuk integer positif $n$.
+10. Buktikan dengan induksi pada $m$ bahwa $(a^n)^m=a^{nm}$ untuk integer positif $n,m$ dan basis real tetap $a$, memakai definisi rekursif pangkat bulat.
+
+##### B. Barisan aritmetika dan geometri
+
+11. Barisan aritmetika mempunyai $a_1=9,d=-4$. Cari $a_{12}$ dan $S_{12}$.
+12. Barisan aritmetika dengan $a_4=11, a_{10}=35$. Tentukan suku pertama, beda, dan jumlah sepuluh suku pertama.
+13. Jumlahkan $8+13+18+\cdots+98$; tentukan jumlah suku tanpa menebak.
+14. Ubah $\sum_{k=4}^{8}(3k+1)$ menjadi jumlah dengan indeks mulai 0, lalu hitung.
+15. Hitung $S_6$ untuk barisan geometri $a_1=6,r=-2$.
+16. Hitung $\sum_{k=0}^{8}(1/2)^k$.
+17. Untuk $a_1=7,r=1$, hitung jumlah 25 suku. Jelaskan mengapa formula hasil bagi tidak dapat langsung dipakai.
+18. Barisan geometri dimulai $A,-A/3,A/9,\ldots$. Tentukan $a_7$ dan jumlah empat suku pertama.
+19. Buktikan $\sum_{k=0}^{n-1}r^k=(1-r^n)/(1-r)$ dengan mengalikan jumlah dan mengurangkan, untuk $r\ne1$.
+20. Dengan $S_n=\sum_{k=1}^n kr^{k-1}$, turunkan $(1-r)S_n=\sum_{k=0}^{n-1}r^k-nr^n$. Hitung $S_4$ untuk $r=1/2$.
+
+##### C. Teleskopik, beda hingga, rekurensi trig dan kompleks
+
+21. Hitung $\sum_{k=2}^{n}1/[k(k+1)]$ untuk $n\ge2$.
+22. Hitung $\sum_{k=1}^{n}[1/(k+1)^2-1/(k+2)^2]$.
+23. Gunakan identitas selisih kubik untuk mencari $\sum_{k=1}^{n}k^2$, dengan asumsi rumus jumlah $k$ sudah diketahui.
+24. Hitung $\sum_{k=3}^{7} k^3$ menggunakan rumus jumlah pangkat.
+25. Hitung jumlah kuadrat bilangan genap pertama dari 2 hingga $2n$.
+26. Untuk $a_n=3n^3-2n$, hitung $\Delta a_n,\Delta^2 a_n,\Delta^3 a_n$.
+27. Diketahui $a_0=4,\Delta a_0=5$, dan $\Delta^2a_n=6$ semua $n\ge0$. Temukan $a_n$ dalam bentuk eksplisit.
+28. Gunakan identitas beda pangkat untuk menjelaskan mengapa jumlah pangkat ke-5 adalah polinomial berderajat 6 dengan koefisien utama $1/6$.
+29. Untuk Fibonacci standar, hitung $F_7$ dan buktikan bahwa $F_{n+2}-F_{n+1}=F_n$. Gunakan untuk menghitung $\sum_{k=1}^{n}F_k$.
+30. Hitung $\sum_{k=0}^3 z^k$ untuk $z=i$ dan untuk $z=2i$.
+31. Tentukan $\sum_{k=0}^{4}\cos(k\,2\pi/5)$ dan $\sum_{k=0}^{4}\sin(k\,2\pi/5)$ dengan akar kesatuan.
+32. Hitung $\sum_{k=0}^{2}\cos(k\pi/3)$ dan $\sum_{k=0}^{2}\sin(k\pi/3)$ menggunakan formula penjumlahan trig.
+33. Untuk rekurensi $u_0=0,u_1=\sqrt3/2,u_{n+2}=u_{n+1}-u_n$, tentukan empat suku sesudah $u_1$ dan jelaskan hubungan dengan sinus.
+34. Buktikan bahwa $\sum_{k=1}^n (2k-1)^2=n(4n^2-1)/3$ dengan mengembangkan kuadrat dan memakai jumlah pangkat.
+
+##### D. Epsilon–N, kelengkapan, dan monotonisitas
+
+35. Buktikan $\lim_{n\to\infty}7/(2n+5)=0$ menggunakan epsilon–N.
+36. Buktikan $\lim_{n\to\infty}(4n+3)/(n+2)=4$ dengan mengendalikan error.
+37. Untuk $a_n=(-1)^n/(n+2)$, buktikan limit nol; apakah barisan monoton?
+38. Tentukan limit $a_n$ jika $a_n=3$ untuk $n\ge15$ dan suku sebelumnya sembarang. Tulis argumen epsilon–N.
+39. Buktikan $a_n=2$ untuk $n$ genap dan $a_n=-3$ untuk $n$ ganjil tidak memiliki limit real.
+40. Buktikan bahwa $a_n=n^2$ tidak mempunyai limit real.
+41. Buktikan dengan definisi bahwa jumlah barisan yang berlimit 2 dan $-3$ berlimit $-1$.
+42. Untuk $a_n=n/(n+1)$, tentukan apakah naik atau turun, apakah terbatas, dan buktikan limitnya.
+43. Buktikan bahwa jika barisan naik dan terbatas atas, supremum nilai sukunya adalah limitnya.
+44. Jika $a_1=3$ dan $a_{n+1}=(a_n+5)/2$, buktikan monoton dan terbatas, lalu temukan limitnya.
+45. Jika $b_1=1$ dan $b_{n+1}=4-b_n$, apakah titik tetap 2 merupakan limit barisan? Jelaskan.
+46. Tentukan limit bersama selang $[1-10^{-n},1]$ untuk $n\ge1$; jelaskan mengapa hanya ada satu titik yang termasuk semua selang.
+47. Gunakan pengelompokan pangkat dua untuk menunjukkan $H_{2^6}\ge4$; apakah deret harmonik ganjil $\sum_{k\ge1}1/(2k-1)$ konvergen?
+48. Buktikan bahwa jumlah $\sum_{k=3}^n1/k^2$ dibatasi atas oleh $1/2$ lalu simpulkan konvergensi deretnya.
+
+##### E. Perilaku geometri, akar dan model
+
+49. Buktikan Bernoulli untuk $h=-1/4$ melalui induksi, termasuk mengapa pengalian tidak membalik tanda.
+50. Buktikan $(3/5)^n\to0$ menggunakan Bernoulli dan pilih syarat $N$ agar besar nilai kurang dari $0{,}01$.
+51. Klasifikasikan konvergensi barisan pangkat $r^n$ untuk $r=-2,-1,-1/3,0,1,3/2$.
+52. Hitung $\sum_{k=0}^\infty 4(-1/3)^k$, dan beri formula error setelah suku indeks $n$.
+53. Untuk $a=7$, buktikan $7^{1/n}\to1$ dan beri syarat integer $n$ agar $7^{1/n}-1<10^{-3}$.
+54. Tunjukkan bahwa $n^{1/n}\to1$ dengan batas suku binomial kuadrat.
+55. Hitung $\sum_{k=0}^\infty (2k+1)(1/4)^k$ menggunakan identitas jumlah berbobot.
+56. Tentukan limit $\sum_{k=0}^n (i/2)^k$ saat $n\to\infty$, dan hitung bagian real serta imajiner hasilnya.
+57. Misalkan $a_n=(-1)^n/3^n$. Hitung rasio dan limitnya. Berikan dua contoh barisan dengan rasio menuju 1 tetapi limitnya berbeda atau tidak ada.
+58. Ubah desimal berulang $0{,}181818\ldots$ menjadi pecahan menggunakan deret geometri.
+59. Benda model dijatuhkan dari tinggi 12 meter dan setiap kali memantul mencapai $1/3$ tinggi sebelumnya. Berapa jarak yang ditempuh sampai sentuhan permukaan keempat? Berapa limit jarak total model?
+60. Untuk daerah $0\le x\le3,0\le y\le x^2$, tulis formula jumlah persegi panjang atas dan bawah untuk $n$ partisi sama panjang, lalu tentukan luasnya melalui limit.
+
+#### 9. Solusi latihan
+
+##### A. Indeks, rekurensi dan induksi
+
+**1.** Suku dari 0 sampai 5 adalah $1,-1,4/3,-2,16/5,-16/3$. Jika kita memakai indeks mulai 1, letakkan $b_n=a_{n-1}=(-2)^{n-1}/n$.
+
+**2.** Suku awal $3,10,24,52$. Titik tetap rekurensi ialah $c=-4$ karena $c=2c+4$. Maka $b_{n+1}+4=2(b_n+4)$, sehingga $b_n=7\cdot2^n-4$. Formula memenuhi $b_0=3$ dan rekurensi, jadi benar menurut induksi.
+
+**3.** $c_n-c_{n-1}=c_{n-1}-c_{n-2}$. Beda tetap $7-2=5$. Maka $c_n=2+5(n-1)=5n-3$, yang berlaku bagi seluruh indeks karena beda dipertahankan oleh rekurensi.
+
+**4.** Kita dapat memilih $u_1=1$, memberi awal $2,1,3,4,7,\ldots$, atau $u_1=4$, memberi $2,4,6,10,16,\ldots$. Kedua pilihan memenuhi aturan, tetapi keluaran berbeda.
+
+**5.** Contoh $a_n=3\cdot2^{n-1}$ dan $b_n=3\cdot2^{n-1}+(n-1)(n-2)(n-3)$. Pada $n=1,2,3$, tambahan nol. Pada $n=4$ hasilnya 24 dan 30.
+
+**6.** Untuk $n=1$, kedua sisi 1. Andaikan formula benar untuk $n$. Tambahkan $3(n+1)-2=3n+1$:
+
+```math
+\frac{n(3n-1)}2+3n+1
+=\frac{(n+1)(3n+2)}2
+=\frac{(n+1)[3(n+1)-1]}2.
+```
+
+Induksi selesai.
+
+**7.** Untuk 1 hasil kali 6. Jika $n(n+1)(n+2)$ habis dibagi 6, selisih terhadap suku berikutnya
+
+```math
+(n+1)(n+2)(n+3)-n(n+1)(n+2)=3(n+1)(n+2)
+```
+
+habis dibagi 6 karena dua integer berurutan mempunyai salah satunya genap. Maka suku berikutnya juga habis dibagi 6. Induksi selesai.
+
+**8.** Langkah dari 1 menuju 2 hilang, sebab implikasi baru tersedia untuk $n\ge2$. Perlu membuktikan $P(2)$ secara langsung atau memperkuat langkah agar berlaku juga pada $n=1$.
+
+**9.** Untuk $n=1$, benar. Andaikan $f(nx)=nf(x)$. Maka $f((n+1)x)=f(nx+x)=f(nx)+f(x)=(n+1)f(x)$.
+
+**10.** Dengan $n$ tetap, basis $m=1$ memberi $a^n=a^n$. Jika $(a^n)^m=a^{nm}$, maka
+
+```math
+(a^n)^{m+1}=a^{nm}a^n=a^{nm+n}=a^{n(m+1)}.
+```
+
+Hukum penjumlahan pangkat bulat sebelumnya telah dibuktikan melalui induksi dari definisi produk berulang.
+
+##### B. Barisan aritmetika dan geometri
+
+**11.** $a_{12}=9+11(-4)=-35$. $S_{12}=12(9-35)/2=-156$.
+
+**12.** $a_{10}-a_4=6d=24$, jadi $d=4$. Dari $11=A+3(4)$ didapat $A=-1$. Jumlah $10(-1+35)/2=170$.
+
+**13.** $98=8+(n-1)5$, sehingga $n=19$. Jumlah $19(8+98)/2=1007$.
+
+**14.** Letakkan $j=k-4$, maka jumlah $\sum_{j=0}^{4}(3j+13)$. Nilainya $3(0+1+2+3+4)+5(13)=95$.
+
+**15.** $S_6=6[1-(-2)^6]/[1-(-2)]=6(1-64)/3=-126$.
+
+**16.** Ada sembilan suku, sehingga $(1-2^{-9})/(1-1/2)=2-1/256=511/256$.
+
+**17.** Semua suku 7, sehingga jumlah $25\cdot7=175$. Formula hasil bagi untuk $r\ne1$ memiliki penyebut $1-r=0$ jika dipakai pada rasio 1.
+
+**18.** $a_7=A(-1/3)^6=A/729$. Jumlah
+
+```math
+S_4=A\frac{1-(-1/3)^4}{1+1/3}
+=\frac{20A}{27}.
+```
+
+**19.** Tuliskan $S=1+r+\cdots+r^{n-1}$ dan $rS=r+r^2+\cdots+r^n$. Selisihnya $S-rS=1-r^n$. Bagi dengan $1-r\ne0$. Untuk $r=1$ jumlahnya $n$ melalui definisi.
+
+**20.** Dalam $S_n-rS_n$, suku tengah pada pangkat $r^j$ memiliki beda koefisien $(j+1)-j=1$, sementara suku terakhir $-nr^n$. Maka identitas berlaku. Untuk $n=4,r=1/2$:
+
+```math
+S_4=1+1+\frac34+\frac12=\frac{13}{4}.
+```
+
+##### C. Teleskopik, beda hingga, rekurensi trig dan kompleks
+
+**21.** Gunakan $1/[k(k+1)]=1/k-1/(k+1)$. Semua suku tengah hilang, tersisa $1/2-1/(n+1)$.
+
+**22.** Teleskopik langsung: $1/2^2-1/(n+2)^2$.
+
+**23.** Identitas $(k+1)^3-k^3=3k^2+3k+1$ dijumlahkan menjadi
+
+```math
+(n+1)^3-1=3\sum_{k=1}^n k^2+3n(n+1)/2+n.
+```
+
+Kurangi dua suku terakhir, bagi 3, lalu faktorkan hasil menjadi $n(n+1)(2n+1)/6$.
+
+**24.** Rumus jumlah dari 1 sampai 7 memberi $(7\cdot8/2)^2=784$. Kurangi jumlah sampai 2, yaitu 9. Hasil 775.
+
+**25.** $\sum_{k=1}^n(2k)^2=4\sum_{k=1}^n k^2=2n(n+1)(2n+1)/3$.
+
+**26.** Beda pertama
+
+```math
+3[(n+1)^3-n^3]-2=9n^2+9n+1.
+```
+
+Beda kedua $18n+18$, beda ketiga 18.
+
+**27.** Formula beda tetap kedua memberi
+
+```math
+a_n=4+5n+\frac{6n(n-1)}2=3n^2+2n+4.
+```
+
+Periksa $a_0=4,a_1=9$, beda pertama 5 pada 0 dan beda kedua konstan 6.
+
+**28.** Dari selisih $(k+1)^6-k^6=6k^5+$ suku pangkat lebih kecil, penjumlahan sisi kiri menghasilkan $(n+1)^6-1$. Jumlah setiap suku pangkat lebih kecil berderajat maksimum 5 berdasarkan induksi pada pangkat. Maka setelah dipindah dan dibagi 6, suku utama $\sum k^5$ adalah $n^6/6$.
+
+**29.** Fibonacci: $0,1,1,2,3,5,8,13$, jadi $F_7=13$. Rekurensi langsung memberi $F_{n+2}-F_{n+1}=F_n$. Jumlahkan $n$ suku dengan indeks $k$ dari 1:
+
+```math
+\sum_{k=1}^n F_k
+=\sum_{k=1}^n(F_{k+2}-F_{k+1})
+=F_{n+2}-F_2=F_{n+2}-1.
+```
+
+**30.** Untuk $z=i$, jumlah $1+i-1-i=0$. Untuk $z=2i$, pangkat dua $-4$, pangkat tiga $-8i$, sehingga jumlah $-3-6i$.
+
+**31.** Tetapkan $z=\cos(2\pi/5)+i\sin(2\pi/5)$. Karena $z^5=1,z\ne1$, jumlah $1+z+\cdots+z^4=0$. Bagian real dan imajiner menunjukkan kedua jumlah trig nol.
+
+**32.** Masukkan $n=2,\theta=\pi/3$. Formula kosinus:
+
+```math
+\frac{\sin(\pi/2)\cos(\pi/3)}{\sin(\pi/6)}=1.
+```
+
+Formula sinus:
+
+```math
+\frac{\sin(\pi/2)\sin(\pi/3)}{\sin(\pi/6)}=\sqrt3.
+```
+
+**33.** Suku $u_2=\sqrt3/2,u_3=0,u_4=-\sqrt3/2,u_5=-\sqrt3/2$. Ini adalah $u_n=\sin(n\pi/3)$ karena koefisien rekurensinya $2\cos(\pi/3)=1$ dan kedua nilai awal cocok.
+
+**34.** Ekspansi memberi $(2k-1)^2=4k^2-4k+1$. Jumlah:
+
+```math
+4\frac{n(n+1)(2n+1)}6
+-4\frac{n(n+1)}2+n
+=\frac{n(4n^2-1)}3.
+```
+
+##### D. Epsilon–N, kelengkapan dan monotonisitas
+
+**35.** Ambil $\varepsilon>0$. Pilih integer positif $N>7/(2\varepsilon)$. Untuk $n\ge N$, $7/(2n+5)<7/(2N)<\varepsilon$.
+
+**36.** Selisih dari 4 adalah
+
+```math
+\left|\frac{4n+3}{n+2}-4\right|=\frac5{n+2}.
+```
+
+Pilih $N>5/\varepsilon$. Untuk $n\ge N$, selisih kurang dari $\varepsilon$.
+
+**37.** Besar suku $1/(n+2)$. Pilih $N>1/\varepsilon$. Limit nol. Karena tanda berganti pada seluruh indeks dan suku tidak pernah nol, barisan bukan monoton.
+
+**38.** Untuk setiap $\varepsilon>0$, pilih $N=15$. Semua $n\ge15$ memberi $|a_n-3|=0<\varepsilon$, limit 3.
+
+**39.** Andaikan limit $L$. Pilih $\varepsilon=1$. Setelah ambang, kita dapat memilih indeks genap dan ganjil sehingga $|2-L|<1$ dan $|-3-L|<1$. Ketaksamaan segitiga memberi $5<2$, kontradiksi.
+
+**40.** Untuk calon limit $L$ dan ambang $N$, pilih integer $n>\max(N,|L|+2)$. Maka $|n^2-L|>1$. Dengan toleransi tetap 1, tidak ada ambang yang memenuhi definisi untuk seluruh indeks berikutnya.
+
+**41.** Untuk $\varepsilon>0$ pilih ambang bagi kedua barisan sehingga masing-masing error dari 2 atau $-3$ kurang dari $\varepsilon/2$. Pilih maksimum ambang. Selisih jumlah dari $-1$ paling besar jumlah kedua error, jadi kurang dari $\varepsilon$.
+
+**42.** $a_n=1-1/(n+1)$, sehingga naik ketika $n$ bertambah, dan terbatas atas oleh 1. Untuk $\varepsilon>0$ pilih $N>1/\varepsilon$; error dari 1 yaitu $1/(n+1)<\varepsilon$, maka limit 1.
+
+**43.** Dengan kelengkapan, $L=\sup\{a_n\}$ ada. Untuk toleransi $\varepsilon>0$, karena $L-\varepsilon$ bukan batas atas, ada $a_N>L-\varepsilon$. Untuk $n\ge N$, monotonisitas dan batas atas memberi $L-\varepsilon<a_n\le L$. Maka $|a_n-L|<\varepsilon$.
+
+**44.** Basis $3\le a_1<5$. Jika $3\le a_n<5$ maka $4\le(a_n+5)/2<5$. Selain itu $a_{n+1}-a_n=(5-a_n)/2>0$. Jadi naik dan terbatas atas oleh 5, mempunyai limit $L$. Ambil limit rekurensi menggunakan hukum jumlah dan skalar: $L=(L+5)/2$, maka $L=5$.
+
+**45.** Barisannya $1,3,1,3,\ldots$, sehingga tidak konvergen. Jika limit ada ia harus memenuhi $L=4-L$, tetapi persamaan titik tetap hanya syarat perlu, bukan bukti keberadaan limit.
+
+**46.** Ujung bawah menuju 1, ujung atas konstan 1. Panjang selang $10^{-n}$ menuju nol. Titik 1 berada di seluruh selang. Jika $x<1$, pilih $n$ sehingga $10^{-n}<1-x$; saat itu $x<1-10^{-n}$ dan berada di luar selang. Jika $x>1$ tidak memenuhi batas atas. Jadi 1 satu-satunya titik bersama.
+
+**47.** Setiap kelompok antara indeks $2^{j-1}+1$ dan $2^j$ mempunyai jumlah paling kecil $1/2$. Dengan enam kelompok, $H_{64}\ge1+6/2=4$. Karena $1/(2k-1)>1/(2k)$ dan deret harmonik tak terbatas, deret harmonik ganjil juga divergen.
+
+**48.** Untuk $k\ge3$,
+
+```math
+\frac1{k^2}<\frac1{k(k-1)}=\frac1{k-1}-\frac1k.
+```
+
+Maka jumlah dari 3 sampai $n$ kurang dari $1/2-1/n<1/2$. Jumlah parsial naik dan terbatas; teorema monoton menjamin konvergensi.
+
+##### E. Perilaku geometri, akar dan model
+
+**49.** Basis $n=1$: $(3/4)^1=1-1/4$. Jika $(3/4)^n\ge1-n/4$, kita boleh mengalikan $3/4>0$ tanpa membalik tanda:
+
+```math
+(3/4)^{n+1}\ge(1-n/4)(1-1/4)
+=1-(n+1)/4+n/16\ge1-(n+1)/4.
+```
+
+**50.** $5/3=1+2/3$. Bernoulli memberi $(3/5)^n\le1/(1+2n/3)$. Untuk toleransi $0{,}01$, pilih $N>150$ agar $2n/3>100$ dan hasil kurang dari $0{,}01$. Untuk toleransi umum $\varepsilon$, pilih $N>3/(2\varepsilon)$.
+
+**51.** $(-2)^n$ tidak terbatas dan tanda berganti; $(-1)^n$ terbatas tetapi divergen; $(-1/3)^n\to0$; $0^n=0$ untuk $n\ge1$; $1^n=1$; $(3/2)^n$ membesar tanpa batas.
+
+**52.** Jumlah $4/(1+1/3)=3$. Jika dijumlahkan dari indeks 0 sampai $n$, error absolut
+
+```math
+\frac{4(1/3)^{n+1}}{4/3}=\frac1{3^n}.
+```
+
+**53.** $7^{1/n}-1\le6/n$ oleh Bernoulli. Ini membuktikan limit 1 dengan memilih $N>6/\varepsilon$. Untuk toleransi $10^{-3}$ pilih $n>6000$.
+
+**54.** Untuk $\varepsilon>0$, ekspansi $(1+\varepsilon)^n$ memiliki suku $n(n-1)\varepsilon^2/2$. Jika $n>1+2/\varepsilon^2$, suku tersebut lebih besar dari $n$. Maka $1\le n^{1/n}<1+\varepsilon$, membuktikan limit 1.
+
+**55.** Dengan $r=1/4$, gunakan identitas $\sum r^k=1/(1-r)$ dan $\sum kr^k=r/(1-r)^2$. Hasil
+
+```math
+2\frac{1/4}{(3/4)^2}+\frac1{3/4}
+=\frac89+\frac43=\frac{20}{9}.
+```
+
+**56.** Rasio $i/2$ bermodulus $1/2<1$, sehingga jumlah parsial menuju $1/(1-i/2)$. Kalikan dengan konjugat:
+
+```math
+\frac{1+i/2}{1+1/4}=\frac45+\frac25 i.
+```
+
+Bagian real $4/5$, imajiner $2/5$.
+
+**57.** Rasio $-1/3$; karena modulusnya kurang dari 1, limit nol. Contoh rasio menuju 1: $1/n$ (limit nol) dan $n$ (membesar tanpa batas). Barisan konstan 2 juga memiliki rasio 1 tetapi limit 2.
+
+**58.** $18/100+18/100^2+\cdots$ merupakan deret geometri dengan suku awal $18/100$, rasio $1/100$. Hasil $18/99=2/11$.
+
+**59.** Jarak sampai sentuhan keempat meliputi jatuh awal dan tiga perjalanan naik–turun:
+
+```math
+D_4=12+24\left(\frac13+\frac19+\frac1{27}\right)
+=12+\frac{104}{9}=\frac{212}{9}\text{ meter}.
+```
+
+Limit total $12+24[(1/3)/(1-1/3)]=24$ meter dalam model.
+
+**60.** Lebar setiap partisi $3/n$. Jumlah atas dan bawah:
+
+```math
+U_n=\frac{27}{n^3}\sum_{k=1}^{n}k^2,\qquad
+L_n=\frac{27}{n^3}\sum_{k=0}^{n-1}k^2.
+```
+
+Selisih $27/n$ menuju nol; $U_n=27(n+1)(2n+1)/(6n^2)$ menuju 9. Maka luas daerah 9 satuan persegi.
+
+#### 10. Evaluasi penguasaan
+
+1. Barisan $a_0=2,a_{n+1}=4a_n-3$. Temukan bentuk eksplisit dan verifikasi induksi.
+2. Buktikan $\sum_{k=1}^n(4k+1)=n(2n+3)$ dengan induksi. Tunjukkan bagaimana hasil juga diperoleh dari jumlah aritmetika.
+3. Hitung $\sum_{k=0}^{7}(-2)^k$, kemudian jelaskan apakah deret tak berhingga dengan rasio sama konvergen.
+4. Hitung $\sum_{k=1}^n [1/(2k-1)-1/(2k+1)]$ dan limitnya.
+5. Untuk $a_n=n^3+2n^2$, tentukan beda pertama, kedua, ketiga, dan jelaskan mengapa beda keempat nol.
+6. Buktikan $\lim_{n\to\infty}(5n+7)/(2n+1)=5/2$ melalui pilihan epsilon–N.
+7. Tentukan apakah $a_n=(-1)^n$ memiliki limit, dan apakah $b_n=(-1)^n/n^2$ memiliki limit. Berikan pembuktian keduanya.
+8. Barisan $a_1=2,a_{n+1}=\sqrt{6+a_n}$. Buktikan naik dan terbatas, lalu cari limit dengan mengendalikan akar kandidat.
+9. Untuk $c_n=(2/3)^n$, buktikan limit nol melalui Bernoulli. Hitung $\sum_{k=0}^\infty c_k$ dan formula error setelah indeks $n$.
+10. Model benda putar dihasilkan dari kurva $y=\sqrt x$ pada $0\le x\le4$ sekitar sumbu horizontal. Gunakan jumlah penampang silinder atas/bawah untuk menentukan volume limit tanpa formula integral umum.
+
+#### 11. Solusi evaluasi dan diagnosis
+
+**1.** Titik tetap $c=4c-3$ memberi $c=1$. Maka $a_{n+1}-1=4(a_n-1)$ dan $a_0-1=1$. Kandidat $a_n=1+4^n$ memenuhi $a_0=2$. Substitusi kandidat pada rekurensi:
+
+```math
+4(1+4^n)-3=1+4^{n+1}.
+```
+
+Induksi menjamin formula di seluruh domain.
+
+**2.** Basis $n=1$: 5. Jika jumlah sampai $n$ ialah $n(2n+3)$, tambahkan $4(n+1)+1=4n+5$:
+
+```math
+n(2n+3)+4n+5=(n+1)(2n+5).
+```
+
+Ini formula untuk $n+1$. Dari aritmetika, suku pertama 5, terakhir $4n+1$, sehingga jumlah $n(5+4n+1)/2=n(2n+3)$.
+
+**3.** Ada delapan suku. Jumlah geometri $(1-(-2)^8)/(1+2)=-255/3=-85$. Deret tak berhingga divergen karena besar suku $2^k$ tidak menuju nol.
+
+**4.** Suku $-1/(2k+1)$ saling menghapus dengan suku $1/(2(k+1)-1)$ berikutnya. Tersisa $1-1/(2n+1)$; limit 1.
+
+**5.** Beda pertama $3n^2+7n+3$. Beda kedua $6n+10$, beda ketiga 6, beda keempat nol. Derajat polinomial awal 3 dan beda menurunkan derajat tiap kali sampai konstanta.
+
+**6.**
+
+```math
+\left|\frac{5n+7}{2n+1}-\frac52\right|
+=\frac{9}{4n+2}.
+```
+
+Pilih integer $N>9/(4\varepsilon)$. Maka untuk semua $n\ge N$ error kurang dari $\varepsilon$.
+
+**7.** Jika $(-1)^n$ memiliki limit $L$, toleransi $1/2$ mengharuskan nilai 1 dan $-1$ sama-sama berjarak kurang dari $1/2$ dari $L$ pada indeks cukup besar, mustahil karena jarak keduanya 2. Jadi divergen.
+
+Untuk barisan kedua, $|b_n|=1/n^2$. Pilih $N>1/\sqrt\varepsilon$. Untuk seluruh $n\ge N$, error kurang dari $\varepsilon$, sehingga limit nol.
+
+**8.** Buktikan $2\le a_n<3$. Basis benar; jika $2\le a_n<3$, maka $8\le6+a_n<9$, sehingga $2<\sqrt{6+a_n}<3$. Selain itu
+
+```math
+a_{n+1}^2-a_n^2=6+a_n-a_n^2=(3-a_n)(a_n+2)>0.
+```
+
+Kedua suku positif, jadi barisan naik. Dengan teorema monoton, limit $L$ ada di $[2,3]$. Dari $a_{n+1}^2=6+a_n$, hukum limit memberi $L^2=6+L$, dengan akar 3 dan $-2$. Hanya 3 berada pada interval batas.
+
+**9.** $3/2=1+1/2$, maka $(2/3)^n\le1/(1+n/2)$. Untuk setiap toleransi, pilih $N>2/\varepsilon$. Limit 0. Jumlah deret $1/(1-2/3)=3$. Jumlah dari indeks 0 sampai $n$ adalah $3[1-(2/3)^{n+1}]$, sehingga error $3(2/3)^{n+1}$.
+
+**10.** Luas penampang $\pi x$ dan lebar partisi $4/n$. Volume atas
+
+```math
+U_n=\frac{16\pi}{n^2}\sum_{k=1}^n k
+=\frac{8\pi(n+1)}{n}.
+```
+
+Volume bawah memakai indeks 0 sampai $n-1$, sehingga $L_n=8\pi(n-1)/n$. Keduanya menuju $8\pi$, maka volume benda putar $8\pi$ satuan kubik dengan asumsi volume diapit oleh kedua aproksimasi silinder.
+
+##### Gerbang kesiapan
+
+Anda siap melanjutkan ketika:
+
+- Mampu membedakan domain indeks, nilai suku dan jumlah parsial.
+- Dapat memulai induksi dan rekurensi dengan indeks serta jumlah kondisi awal yang tepat.
+- Dapat memperoleh jumlah aritmetika, geometri dan teleskopik secara aljabar berhingga terlebih dahulu.
+- Mampu menulis dan memakai definisi epsilon–N termasuk penyangkalannya.
+- Memahami mengapa barisan monoton terbatas memerlukan sifat kelengkapan real.
+- Mampu membuktikan perilaku pangkat geometri, Bernoulli, akar ke-$n$, dan membedakan limit suku dari jumlah deret.
+- Dapat menerangkan pendekatan luas/volume sebagai apitan dua jumlah, tanpa menyebutnya integral umum yang belum didefinisikan.
+
+Jika menemui kesulitan, ulangi pembuktian untuk satu contoh kecil terlebih dahulu. Fokus pada syarat yang membuat setiap langkah sah; perhitungan numerik berikutnya akan jauh lebih mudah jika syarat tersebut sudah dipahami.
+
+### Bab PC 10.1 C — Deret geometri tak hingga dan cara mengendalikan jumlah
+
+Di bagian sebelumnya, kita telah mempelajari barisan, jumlah parsial, dan gagasan konvergensi. Kini kita ingin menjumlahkan suku-suku berjumlah tak hingga secara bertanggung jawab.
+
+Kita akan membuktikan rumus deret geometri menggunakan jumlah berhingga dan batas galat. Kemudian kita akan melihat mengapa bilangan desimal berulang merupakan pecahan, mengapa gerak yang dibagi menjadi banyak bagian dapat berlangsung selama waktu total yang berhingga, serta mengapa deret yang sukunya mendekati nol belum tentu mempunyai jumlah berhingga.
+
+#### 1. Deret geometri tak hingga dari jumlah parsial
+
+**Kredit sumber:** R7, Richard Courant dan Herbert Robbins, direvisi Ian Stewart, *What Is Mathematics?*, edisi kedua (1996), Bab II §2, khususnya artikel 2–4 hlm. cetak 61–68 (PDF 86–93), dan Bab VI §2 hlm. 289–303 (PDF 314–328). R3, Silvanus P. Thompson dan Martin Gardner, *Calculus Made Easy* edisi 1998, Preliminary Chapter 2 hlm. 18–29 (PDF 25–36).
+
+##### 1.1 Jumlah tak hingga bukan operasi aritmetika tunggal
+
+Suatu deret ditulis:
+
+```math
+a_0+a_1+a_2+\cdots.
+```
+
+Notasi tiga titik menunjukkan bahwa aturan sukunya berlanjut. Tetapi kita tidak perlu membayangkan satu operasi yang menambahkan semua suku sekaligus.
+
+Untuk setiap bilangan bulat $N\ge0$, definisikan jumlah parsial:
+
+```math
+S_N=\sum_{k=0}^N a_k.
+```
+
+Di sini ada tepat $N+1$ suku, jadi penjumlahannya berhingga.
+
+Kita mengatakan deret mempunyai jumlah $S$ jika barisan $S_N$ berkonvergensi ke bilangan real $S$:
+
+```math
+\sum_{k=0}^{\infty}a_k=S
+\quad\text{berarti}\quad
+\lim_{N\to\infty}S_N=S.
+```
+
+Dengan bahasa toleransi, ini berarti untuk setiap $\varepsilon>0$ ada indeks $N_0$ sedemikian sehingga $|S_N-S|<\varepsilon$ bagi setiap $N\ge N_0$.
+
+Kata *limit* berasal dari Latin *limes*, batas, tetapi nilai limit tidak harus menjadi batas atas. Suatu barisan dapat mendekati limit dari bawah, dari atas, atau kedua sisi secara bergantian. Kata konvergensi terkait gagasan bergerak ke arah yang sama. Definisi matematisnya adalah syarat toleransi di atas, bukan sekadar arti kata atau bentuk gambar.
+
+##### 1.2 Mengingat jumlah geometri berhingga
+
+Deret geometri mempunyai rasio suku berturut-turut yang tetap, misalkan $q$. Untuk suku pertama $a$, tulis:
+
+```math
+S_N=a+aq+aq^2+\cdots+aq^N.
+```
+
+Kalikan dengan $q$:
+
+```math
+qS_N=aq+aq^2+\cdots+aq^{N+1}.
+```
+
+Kurangkan kedua identitas, yang masing-masing masih berisi banyak suku berhingga.
+
+```math
+(1-q)S_N=a-aq^{N+1}.
+```
+
+Jika $q\ne1$, pembagian sah:
+
+```math
+\boxed{S_N=\frac{a(1-q^{N+1})}{1-q}.}
+```
+
+Jika $q=1$, tidak boleh membagi dengan $1-q$. Semua $N+1$ suku sama dengan $a$, sehingga $S_N=(N+1)a$.
+
+##### 1.3 Membuktikan pangkat rasio kecil menuju nol
+
+Agar rumus jumlah berhingga menghasilkan jumlah tak hingga, kita harus memahami $q^{N+1}$.
+
+Jika $q=0$, pangkat positif nol secara langsung. Untuk $0<|q|<1$, definisikan $p=1/|q|-1>0$ sehingga $|q|=1/(1+p)$.
+
+Dengan ketaksamaan Bernoulli (atau ekspansi binomial), untuk bilangan asli $n$:
+
+```math
+(1+p)^n\ge1+np.
+```
+
+Kedua ruas positif. Mengambil kebalikan membalik ketaksamaan:
+
+```math
+|q|^n=\frac1{(1+p)^n}
+\le\frac1{1+np}.
+```
+
+Bagi setiap toleransi $\delta>0$, pilih $n>1/(p\delta)$. Batas kanan lebih kecil dari $\delta$. Jumlah indeks berikutnya juga memenuhi batas karena $n$ semakin besar.
+
+Maka $|q|^n\to0$, sehingga $q^n\to0$ pula, baik untuk rasio positif maupun negatif.
+
+Ini bukti aljabar, bukan asumsi bahwa semakin dekat akhirnya “menjadi nol”. Untuk setiap indeks berhingga dan $q\ne0$, pangkat $q^n$ tidak nol.
+
+##### 1.4 Rumus tak hingga dan batas galat eksak
+
+Dengan $|q|<1$, suku $q^{N+1}$ cenderung nol. Rumus jumlah parsial memberi calon limit $a/(1-q)$.
+
+Hitung galat secara eksak:
+
+```math
+\begin{aligned}
+S-S_N
+&=\frac a{1-q}-\frac{a(1-q^{N+1})}{1-q}\\
+&=\frac{aq^{N+1}}{1-q}.
+\end{aligned}
+```
+
+Maka:
+
+```math
+\boxed{\sum_{k=0}^{\infty}aq^k=\frac a{1-q}
+\quad (|q|<1),}
+```
+
+```math
+\boxed{|S-S_N|=\frac{|a||q|^{N+1}}{|1-q|}.}
+```
+
+Bukti konvergensi lengkap: jika $a=0$, galat identik nol. Jika $a\ne0$, pilih indeks dengan $|q|^{N+1}<\varepsilon|1-q|/|a|$. Keberadaan ambang tersebut telah dibuktikan di bagian sebelumnya. Kemudian $|S-S_N|<\varepsilon$ untuk semua indeks yang lebih besar.
+
+Ini juga memberikan batas pada banyaknya suku yang diperlukan untuk mencapai toleransi, bukan sekadar jawaban simbolik.
+
+##### 1.5 Contoh positif dan negatif
+
+Untuk deret $6+2+2/3+2/9+\cdots$, suku awal enam dan rasio sepertiga. Jumlahnya $6/(1-1/3)=9$.
+
+Jika ingin galat kurang dari $0.01$, jumlah sampai indeks $N$ mempunyai galat $9/3^{N+1}$. Dengan $N=6$, galat $9/2187=1/243$ kurang dari $0.01$. Ingat bahwa sampai indeks enam berarti tujuh suku.
+
+Rasio negatif membuat tanda berganti. Contoh:
+
+```math
+2-1+\frac12-\frac14+\cdots
+=\frac{2}{1-(-1/2)}=\frac43.
+```
+
+Jumlah parsial pertama lebih besar dari $4/3$, jumlah kedua lebih kecil, jumlah ketiga lebih besar. Galatnya makin kecil dalam nilai mutlak. Jadi konvergensi tidak memerlukan jumlah parsial selalu meningkat atau selalu berada di bawah limit.
+
+Untuk bentuk dengan tanda berganti yang memiliki rasio efektif $-q$, $|q|<1$, rumusnya menggunakan penyebut $1+q$. Kita tidak perlu menemukan aturan baru.
+
+##### 1.6 Mengapa syarat |q|<1 tidak boleh dihapus?
+
+Untuk $a\ne0$ dan $|q|\ge1$, suku $aq^n$ tidak mendekati nol. Bagian 4 akan membuktikan bahwa suku yang menuju nol diperlukan bagi konvergensi suatu deret. Maka deret tersebut tidak mempunyai jumlah real berhingga.
+
+Khusus $q=-1$, deret $a-a+a-a+\cdots$ memiliki jumlah parsial yang berganti antara $a$ dan nol. Jika $a\ne0$, tidak ada satu limit.
+
+Menuliskan $a/(1-q)=a/2$ untuk $q=-1$ bukanlah penggunaan yang sah dari rumus deret geometri tak hingga. Metode lain kadang-kadang memberikan nilai regularisasi untuk deret tertentu, tetapi itu bukan jumlah menurut definisi jumlah parsial yang kita gunakan.
+
+Pengecualian trivial: jika $a=0$, deret identik nol untuk rasio berapa pun.
+
+#### 2. Desimal berulang sebagai deret geometri
+
+**Kredit sumber:** R7 II §2 artikel 2–4 hlm. 61–68; R3 Preliminary Chapter 2 hlm. 25–26. R7 mengembangkan bentuk desimal, perluasan periodik, dan proses pembagian dengan sisa. Kita memperluas metode yang sama dengan contoh berbeda dan memisahkan status kelengkapan real dari hitungan deret.
+
+##### 2.1 Potongan berhingga dan ekor desimal
+
+Misalkan suatu bilangan antara nol dan satu mempunyai digit desimal $d_1,d_2,\ldots$. Masukan berhingga yang pertama $N$ digit menyatakan:
+
+```math
+x_N=\frac{d_1}{10}+\frac{d_2}{10^2}+\cdots+\frac{d_N}{10^N}.
+```
+
+Setiap digit berada di antara nol dan sembilan. Maka ekor setelah indeks $N$ tidak melebihi:
+
+```math
+\sum_{k=N+1}^{\infty}\frac9{10^k}
+=\frac{9/10^{N+1}}{1-1/10}=10^{-N}.
+```
+
+Jadi prefiks desimal menentukan bilangan dalam interval panjang $10^{-N}$. Semakin banyak digit, semakin sempit interval tersebut.
+
+Pada Basic Math dan bagian limit, kita telah membedakan eksistensi nilai real dari pendekatan rasionalnya. Pada topik selanjutnya mengenai kelengkapan, interval tertutup bersarang yang lebarnya menuju nol akan dipakai untuk menjelaskan fondasi yang lebih ketat. Di sini kita memakai hasil konvergensi deret geometri untuk memastikan batas ekor.
+
+##### 2.2 Desimal berhingga dan faktor penyebut
+
+Suatu pecahan $p/q$ dalam bentuk paling sederhana, $q>0$, dapat ditulis sebagai desimal berhingga tepat ketika $q$ membagi $10^N$ untuk suatu $N\ge0$.
+
+Buktinya, jika pecahan memiliki $N$ digit desimal berhingga maka ia dapat ditulis sebagai bilangan bulat dibagi $10^N$. Karena $p,q$ relatif prima satu sama lain, $q$ harus membagi $10^N$.
+
+Sebaliknya, jika $q$ membagi $10^N$, kita dapat mengalikan pembilang dan penyebut sehingga penyebutnya $10^N$. Bentuk demikian langsung memiliki desimal berhingga.
+
+Karena $10^N=2^N5^N$, penyebut sebuah pecahan sederhana memiliki desimal berhingga jika dan hanya jika faktor primanya hanya dua dan lima, dengan penyebut satu juga diperbolehkan.
+
+Contoh: $7/40$ berakhir karena $40=2^3\cdot5$. Dengan mengubah penyebut menjadi 1000, kita memperoleh $175/1000=0.175$.
+
+Pecahan $4/15$ tidak berakhir karena penyebut sederhana mempunyai faktor tiga.
+
+##### 2.3 Mengubah blok digit yang berulang menjadi pecahan
+
+Misalkan:
+
+```math
+x=0.\overline{27}=0.272727\ldots.
+```
+
+Blok berulangnya mempunyai dua digit. Nilai setiap blok berturut-turut menyatakan:
+
+```math
+x=\frac{27}{100}+\frac{27}{100^2}+\frac{27}{100^3}+\cdots.
+```
+
+Rasio $1/100$, sehingga:
+
+```math
+x=\frac{27/100}{1-1/100}
+=\frac{27}{99}=\frac3{11}.
+```
+
+Secara umum, jika blok terdiri dari $m$ digit dan nilai bulat bloknya $B$ (angka nol di awal tetap dihitung dalam panjang $m$), maka:
+
+```math
+\boxed{0.\overline{B}=\frac{B}{10^m-1}.}
+```
+
+Contoh: untuk blok $004$, panjangnya tiga walaupun nilai bulatnya empat. Maka $0.\overline{004}=4/999$, bukan $4/9$.
+
+Jika ada bagian desimal yang tidak berulang di awal, pisahkan kontribusinya. Contoh:
+
+```math
+x=0.3\overline{18}.
+```
+
+Bagian awal $3/10$. Blok 18 dimulai setelah satu tempat desimal, sehingga ekor berulangnya $10^{-1}(18/99)$. Maka:
+
+```math
+x=\frac3{10}+\frac1{10}\frac{18}{99}
+=\frac3{10}+\frac1{55}
+=\frac7{22}.
+```
+
+Pembuktian ini tidak mengasumsikan bahwa tanda tiga titik boleh langsung diperlakukan sebagai jumlah aljabar tanpa memeriksa konvergensi. Ekor merupakan deret geometri konvergen yang sudah kita buktikan.
+
+##### 2.4 Kebalikan: setiap bilangan rasional akhirnya periodik
+
+Misalkan $0\le p/q<1$ dengan $q>0$ bilangan bulat. Pembagian panjang desimal bergantung pada sisa.
+
+Pada setiap tahap, sisa $r$ memenuhi $0\le r<q$. Untuk memperoleh digit berikutnya, kalikan sisa dengan sepuluh, lalu bagi hasilnya dengan $q$. Digit baru adalah hasil bagi bulat; sisa baru menentukan tahap selanjutnya.
+
+Ada dua kemungkinan.
+
+- Jika suatu sisa menjadi nol, semua digit setelahnya nol. Desimal berhenti atau dapat diperluas dengan nol tak hingga.
+- Jika sisa tidak pernah nol, ia hanya dapat mengambil $q-1$ kemungkinan nilai bukan nol. Setelah paling banyak $q$ tahap penyimpanan sisa, suatu sisa pasti terulang.
+
+Karena sisa yang sama menghasilkan digit berikutnya dan sisa baru yang sama, seluruh proses setelah pengulangan mengulang pola sebelumnya.
+
+Maka setiap bilangan rasional memiliki ekspansi desimal yang akhirnya periodik. Bagian sebelum kemunculan periode mungkin tidak berulang.
+
+Contoh pembagian $2/15$: mula-mula $20=1(15)+5$, sehingga digit pertama satu dan sisa lima. Selanjutnya $50=3(15)+5$ kembali pada sisa lima yang sama. Digit tiga akan berulang selamanya:
+
+```math
+2/15=0.1\overline3.
+```
+
+Sebaliknya, bagian 2.3 telah membuktikan desimal yang akhirnya berulang merupakan pecahan rasional. Jadi rasional tepat sama dengan bilangan real yang memiliki ekspansi desimal akhirnya periodik, dengan konvensi representasi yang kita jelaskan berikutnya. Bilangan rasional negatif atau lebih besar dari satu dapat ditangani dengan memisahkan tanda dan bagian bulatnya.
+
+##### 2.5 Dua representasi desimal bagi titik yang sama
+
+Pertimbangkan:
+
+```math
+0.999\ldots=\sum_{k=1}^{\infty}\frac9{10^k}.
+```
+
+Rumus deret geometri memberi:
+
+```math
+\frac{9/10}{1-1/10}=1.
+```
+
+Interpretasi yang sama melalui jumlah parsial: setelah $N$ digit sembilan, nilai $x_N=1-10^{-N}$. Selisihnya dari satu adalah $10^{-N}$, yang menjadi sekecil yang diinginkan.
+
+Maka:
+
+```math
+\boxed{0.999\ldots=1.}
+```
+
+Tidak ada selisih positif real yang lebih kecil dari $10^{-N}$ untuk setiap bilangan asli $N$, karena jika selisihnya $\delta>0$, kita dapat memilih $N$ dengan $10^{-N}<\delta$. Satu dan desimal tak berhingga itu adalah bilangan real yang sama.
+
+Ini berbeda dari desimal **berhingga** seperti $0.999$, yang masih lebih kecil dari satu sebesar $0.001$.
+
+Demikian pula, $2.46000\ldots=2.45999\ldots$. Untuk membuktikan, bagian yang berulang sembilan setelah digit lima menyumbang tepat $0.01$, sehingga $2.45+0.01=2.46$.
+
+Jika ingin representasi tunggal, kita dapat memilih konvensi untuk menghindari ekor sembilan selamanya, dan memakai ekspansi yang berakhir nol untuk desimal berhingga.
+
+##### 2.6 Mengapa tidak harus basis sepuluh?
+
+Pembagian dengan sisa berlaku juga bagi basis bulat $b\ge2$. Pada setiap langkah, kalikan sisa dengan $b$, bukan sepuluh. Banyak kemungkinan sisa tetap berhingga, sehingga pembuktian akhirnya periodik tidak berubah.
+
+Jika blok panjang $m$ mempunyai nilai bulat $B$ dalam basis tersebut, maka:
+
+```math
+0.\overline{B}_b=\frac{B}{b^m-1}.
+```
+
+Dalam formula ini $B$ di pembilang adalah nilai bulat dari blok yang ditulis dalam basis $b$, dan bilangan di ruas kanan kita tafsirkan sebagai pecahan biasa.
+
+Contoh: $0.\overline{101}_2$. Blok biner $101$ bernilai lima, panjang tiga, sehingga hasilnya $5/(2^3-1)=5/7$.
+
+Untuk representasi berhingga, penyebut sederhana harus membagi suatu pangkat $b$. Ini menjelaskan mengapa, misalnya, $1/3$ tidak berakhir dalam basis 10 tetapi berakhir dalam basis 12, karena $1/3=4/12$.
+
+Identitas duplikasi endpoint juga berlaku dalam setiap basis: $0.\overline{(b-1)}_b=1$.
+
+##### 2.7 Pola siklik pada digit
+
+Proses periodik kadang memberi kaitan menarik antara perkalian bilangan rasional dan rotasi blok digit.
+
+Contohnya, $1/13=0.\overline{076923}$. Mengalikan dengan sepuluh memindahkan digit pertama ke bagian bulat dan memutar blok desimal menjadi $0.\overline{769230}$ pada bagian pecahannya. Bagian pecahan itu sebenarnya $10/13$.
+
+Secara umum, setiap perkalian dengan suatu pangkat basis dan pengambilan bagian pecahan memindahkan posisi awal blok secara siklik. Tidak semua kelipatan pembilang otomatis memberi permutasi siklik; itu tergantung pada sisa pembagian yang muncul dari perkalian dengan basis.
+
+Kita memperoleh pola tersebut dari mekanisme sisa, bukan dari suatu keajaiban tentang digit yang berdiri sendiri.
+
+#### 3. Zeno, perjalanan berhingga, dan benda memantul
+
+**Kredit sumber:** R3 Preliminary Chapter 2 hlm. 19–21 dan 26–29. Sumber menggunakan model halving, lampu yang berulang kali berganti keadaan, serta bola yang tinggi pantulnya mengecil. Contoh numerik berikut disusun orisinal.
+
+##### 3.1 Jarak berhingga tidak berarti jumlah langkah berhingga
+
+Misalkan seseorang bergerak dari titik asal menuju tujuan yang berjarak 18 meter.
+
+Bagi garis menjadi bagian-bagian dengan panjang:
+
+```math
+9,\quad \frac92,\quad \frac94,\quad \frac98,\ldots
+```
+
+Setelah $N+1$ bagian, total jarak yang ditempuh:
+
+```math
+S_N=18(1-2^{-(N+1)}).
+```
+
+Limitnya 18 meter. Ini hasil matematis dari deret geometri.
+
+Jika orang bergerak dengan kecepatan tetap tiga meter per detik tanpa berhenti, waktu untuk setiap bagian sama dengan panjang dibagi tiga. Total waktu:
+
+```math
+3+\frac32+\frac34+\cdots=6\,\mathrm{s}.
+```
+
+Dalam model gerak kontinu $x(t)=3t$ untuk $0\le t\le6$, orang benar-benar mencapai posisi tujuan pada enam detik.
+
+Pada gerak nyata, kecepatan mungkin berubah. Hasil enam detik memerlukan asumsi model kecepatan tetap, bukan semata-mata karena jaraknya telah dibagi dua tak hingga kali.
+
+##### 3.2 Jika setiap tahap menambahkan jeda tetap
+
+Ubah model sebelumnya: pada akhir setiap bagian, orang berhenti selama satu detik sebelum melanjutkan.
+
+Jarak antar tahap masih membentuk deret geometri yang sama. Tetapi waktu setelah $N+1$ tahap sedikitnya $N+1$ detik akibat jeda. Maka waktu total tidak terbatas.
+
+Dengan demikian dua model memiliki jumlah jarak yang sama, tetapi berbeda dalam waktu mencapai tujuan. Paradoks Zeno menjadi lebih jelas ketika kita memisahkan pembagian geometri dari aturan waktu.
+
+Zeno dari Elea dikenal dalam sejarah filsafat karena persoalan mengenai gerak dan ketakterhinggaan. Dalam kerangka real yang kita gunakan, sebuah proses kontinu tidak harus menyelesaikan tugas-tugas diskret dengan jeda terpisah hanya karena kita dapat membagi jaraknya menjadi tak hingga banyak bagian.
+
+##### 3.3 Suatu akumulasi waktu belum menentukan keadaan akhir
+
+Bayangkan indikator digital yang mulai pada keadaan mati. Setelah 4 detik ia berubah menjadi menyala. Setelah 2 detik berikutnya ia berubah menjadi mati lagi, lalu setelah 1 detik berubah, dan interval terus dibagi dua.
+
+Jumlah waktu menuju batas proses adalah:
+
+```math
+4+2+1+\frac12+\cdots=8\,\mathrm{s}.
+```
+
+Namun keadaan setelah setiap perubahan bergantian antara menyala dan mati. Jika kita menyatakan keadaan sebagai nol dan satu, barisan hasil itu tidak konvergen.
+
+Maka konvergensi deret waktu tidak membuktikan adanya limit keadaan perangkat. Untuk memberi nilai tepat pada waktu delapan detik, model harus menyediakan aturan tambahan. Tidak ada “perubahan terakhir” yang dapat kita pakai untuk menentukan keadaan akhir dari jadwal tak hingga tersebut.
+
+##### 3.4 Bola memantul dan total panjang lintasan
+
+Misalkan bola dilepas dari ketinggian $H>0$. Setiap pantulan mempunyai tinggi $q$ kali tinggi sebelumnya, dengan $0<q<1$.
+
+Jarak jatuh pertama adalah $H$. Pantulan pertama naik sejauh $Hq$ dan turun sejauh $Hq$. Pantulan berikutnya naik dan turun sejauh masing-masing $Hq^2$.
+
+Total panjang lintasan ideal:
+
+```math
+\begin{aligned}
+D&=H+2Hq+2Hq^2+\cdots\\
+ &=H+2H\frac q{1-q}\\
+ &=H\frac{1+q}{1-q}.
+\end{aligned}
+```
+
+Contoh: $H=3$ meter dan $q=2/3$. Total lintasan ideal $3(1+2/3)/(1-2/3)=15$ meter.
+
+Perhatikan bahwa jarak jatuh pertama hanya dihitung sekali. Setiap tinggi pantulan setelah itu dihitung dua kali karena bola naik lalu turun.
+
+Apakah model menyatakan waktu gerak juga berhingga? Itu memerlukan aturan gerak. Pada model jatuh bebas ideal dengan percepatan tetap dan tanpa jeda, waktu untuk menempuh suatu tinggi dari keadaan diam sebanding dengan akar tinggi. Maka rasio durasi tiap pantulan menjadi $\sqrt q<1$, sehingga jumlah durasi pantulan juga berhingga. Kesimpulan itu bergantung pada hukum gerak tambahan; menurunnya jarak atau durasi menuju nol saja bukan bukti bahwa jumlah seluruh durasi berhingga.
+
+Jika setiap benturan mempunyai jeda tetap positif, jumlah waktu kembali tidak berhingga. Ini menunjukkan batas dari model, bukan kontradiksi matematika.
+
+##### 3.5 Mendekati nol tidak sama dengan menghapus suatu besaran
+
+Dalam diskusi sejarah, R3 hlm. 21–24 membahas kontroversi mengenai *infinitesimal* (besaran sangat kecil dalam pendekatan awal kalkulus), dari perdebatan George Berkeley dan tokoh lain hingga analisis nonstandar yang dikembangkan Abraham Robinson.
+
+Pembahasan itu menggambarkan bahwa matematika dapat membangun kerangka yang berbeda untuk memahami perubahan. Namun pada bilangan real standar dalam kursus ini, $2^{-n}$ positif untuk setiap bilangan asli berhingga $n$. Kita tidak menyatakan $2^{-n}=0$ pada indeks berhingga.
+
+Analisis nonstandar memberikan definisi tersendiri dalam sistem bilangan yang diperluas; ia bukan izin untuk menghapus suku real positif tanpa pengendalian galat. Kita akan menggunakan pendekatan limit real yang eksplisit melalui toleransi.
+
+#### 4. Harmonik, syarat suku menuju nol, dan tanda berselang-seling
+
+**Kredit sumber:** R3 Preliminary Chapter 2 hlm. 24–25, yang membedakan deret harmonik, harmonik dengan penyebut ganjil, dan deret yang sukunya mendekati nol. Pembuktian pengelompokan berikut dipaparkan sebagai penurunan orisinal.
+
+##### 4.1 Syarat perlu konvergensi
+
+Misalkan $\sum_{k=1}^{\infty}a_k$ konvergen ke $S$. Jumlah parsial $S_n$ memenuhi:
+
+```math
+a_n=S_n-S_{n-1}.
+```
+
+Untuk $\varepsilon>0$, jika $n$ cukup besar sehingga $S_n$ dan $S_{n-1}$ keduanya berbeda dari $S$ kurang dari $\varepsilon/2$, maka:
+
+```math
+|a_n|
+=|S_n-S_{n-1}|
+\le|S_n-S|+|S_{n-1}-S|
+<\varepsilon.
+```
+
+Jadi jika deret konvergen, sukunya harus menuju nol.
+
+Kontraposisi memberi uji divergensi yang berguna: jika suku **tidak** menuju nol, deret tidak dapat konvergen.
+
+Tetapi implikasi sebaliknya salah. Suku menuju nol saja tidak menjamin deret konvergen. Kata *harmonik* pada deret berikut berasal dari tradisi perbandingan harmonik dan musik; yang akan kita gunakan sekarang adalah definisi suku yang tepat.
+
+##### 4.2 Deret harmonik divergen
+
+Deret harmonik adalah:
+
+```math
+1+\frac12+\frac13+\frac14+\frac15+\cdots.
+```
+
+Sukunya $1/n$ memang menuju nol. Namun lihat jumlah parsial pada indeks berupa pangkat dua.
+
+Kelompokkan penyebut dari $2^{j-1}+1$ sampai $2^j$, untuk $j=1,2,\ldots$. Di setiap kelompok terdapat $2^{j-1}$ suku, dan masing-masing sedikitnya $1/2^j$.
+
+Maka jumlah setiap kelompok sedikitnya:
+
+```math
+2^{j-1}\frac1{2^j}=\frac12.
+```
+
+Akibatnya:
+
+```math
+H_{2^m}
+=\sum_{n=1}^{2^m}\frac1n
+\ge1+\frac m2.
+```
+
+Bagi setiap bilangan besar $M$, kita dapat memilih $m$ cukup besar sehingga $1+m/2>M$. Karena jumlah parsial harmonik tidak menurun, semua jumlah parsial setelah indeks itu juga melampaui $M$.
+
+Jadi deret harmonik divergen menuju $+\infty$. Pertumbuhannya mungkin sangat lambat, tetapi tidak berhenti pada batas berhingga.
+
+##### 4.3 Penyebut ganjil saja juga tidak cukup
+
+Pertimbangkan:
+
+```math
+1+\frac13+\frac15+\frac17+\cdots.
+```
+
+Suku ke-$n$ adalah $1/(2n-1)$, dengan $n\ge1$. Karena $2n-1<2n$:
+
+```math
+\frac1{2n-1}>\frac1{2n}=\frac12\frac1n.
+```
+
+Jumlahkan sampai $N$:
+
+```math
+\sum_{n=1}^N\frac1{2n-1}>\frac12 H_N.
+```
+
+Ruas kanan tumbuh tanpa batas karena deret harmonik divergen. Oleh sebab itu deret harmonik ganjil juga divergen.
+
+Hal yang sama memperlihatkan deret harmonik penyebut genap $\sum 1/(2n)=\frac12\sum1/n$ divergen. Jadi menghapus separuh suku berdasarkan paritas belum membuat deret mempunyai jumlah berhingga.
+
+##### 4.4 Deret berselang-seling dan konvergensi absolut
+
+Untuk deret geometri dengan rasio $-r$, $0<r<1$, nilai mutlak sukunya membentuk deret geometri positif dengan rasio $r$, yang konvergen. Maka deret aslinya konvergen **secara absolut**: jumlah nilai mutlak setiap sukunya berhingga.
+
+Konvergensi bersyarat berbeda. Suatu deret konvergen bersyarat jika deret aslinya konvergen tetapi deret nilai mutlaknya divergen.
+
+Pertimbangkan contoh harmonik berselang-seling:
+
+```math
+1-\frac12+\frac13-\frac14+\cdots.
+```
+
+Untuk jumlah parsial genap, setiap pasangan memberi nilai positif:
+
+```math
+A_{2m}=\sum_{j=1}^m\left(\frac1{2j-1}-\frac1{2j}\right).
+```
+
+Ketika $m$ bertambah, jumlah genap tidak menurun.
+
+Jumlah parsial ganjil berikutnya adalah $A_{2m+1}=A_{2m}+1/(2m+1)$. Barisan jumlah ganjil tidak menaik karena perubahan dari satu indeks ganjil ke indeks ganjil selanjutnya adalah $-1/(2m+2)+1/(2m+3)<0$.
+
+Kedua barisan tetap berurutan, setiap jumlah genap paling tinggi satu, dan setiap jumlah ganjil tidak kurang dari jumlah genap yang berdekatan. Dengan teorema barisan monoton terbatas (yang sudah diperkenalkan pada bagian konvergensi awal), masing-masing mempunyai limit.
+
+Selisih antara jumlah ganjil dan genap yang terkait adalah $1/(2m+1)$, yang menuju nol. Jadi kedua limit sama dan seluruh deret konvergen.
+
+Kita tidak perlu mencari nilai tepat limit tersebut sekarang. Ketika semua tanda diganti positif, deret menjadi harmonik yang divergen. Maka ini contoh konvergensi bersyarat.
+
+Aturan pengelompokan harus menghormati urutan suku. Kita hanya membandingkan jumlah parsial genap dan ganjil yang dibentuk secara berurutan, bukan menyusun ulang suku-suku tak hingga menurut selera. Analisis perubahan urutan pada deret tak hingga akan ditempatkan pada bagian deret yang lebih lanjut.
+
+#### 5. Deret harmonik dengan digit yang dihilangkan
+
+**Kredit sumber:** R3 Preliminary Chapter 2 hlm. 25. Sumber melaporkan bahwa menghapus semua penyebut yang memuat digit tertentu mengubah deret harmonik menjadi deret konvergen. Kita membuktikan hasilnya dan memperluasnya melalui penghitungan digit, tanpa menyalin tabel pendekatan numerik sumber.
+
+##### 5.1 Mengapa jenis penghapusan penting?
+
+Dua deret berikut terdengar mirip:
+
+- menghapus semua penyebut genap dari deret harmonik;
+- menghapus semua penyebut yang mengandung digit tujuh, pada posisi mana pun.
+
+Tetapi efeknya berbeda. Deret penyebut ganjil tetap divergen, seperti yang baru dibuktikan. Deret tanpa digit tujuh konvergen. Kita akan mengukur perbedaan tersebut melalui penghitungan banyak penyebut dalam setiap kelompok panjang digit.
+
+##### 5.2 Menghitung penyebut dengan tepat k digit
+
+Gunakan sistem basis sepuluh dan abaikan bilangan nol sebagai penyebut.
+
+Pada bilangan asli dengan tepat $k$ digit, digit pertama tidak boleh nol. Jika digit tujuh juga dilarang, digit pertama memiliki delapan pilihan: sembilan digit bukan nol dikurangi tujuh.
+
+Untuk setiap dari $k-1$ posisi lainnya, terdapat sembilan pilihan (semua digit kecuali tujuh).
+
+Maka banyak bilangan dengan tepat $k$ digit dan tanpa digit tujuh adalah:
+
+```math
+8\cdot9^{k-1}.
+```
+
+Setiap penyebut dalam kelompok itu paling kecil $10^{k-1}$, sehingga setiap suku kebalikannya paling besar $10^{-(k-1)}$.
+
+Karena itu jumlah suku untuk kelompok tersebut paling besar:
+
+```math
+8\cdot9^{k-1}\cdot10^{-(k-1)}
+=8\left(\frac9{10}\right)^{k-1}.
+```
+
+##### 5.3 Konvergensi dan batas ekor
+
+Susun suku-suku yang dipertahankan menurut urutan penyebut yang semakin besar. Semua suku positif, sehingga jumlah parsial tidak menurun.
+
+Jumlah semua kelompok digit dibatasi oleh deret geometri:
+
+```math
+\sum_{k=1}^{\infty}8(9/10)^{k-1}
+=\frac8{1-9/10}=80.
+```
+
+Jadi setiap jumlah parsial dibatasi di atas oleh 80. Dengan teorema monoton terbatas, deret tanpa digit tujuh konvergen.
+
+Bilangan 80 adalah **batas atas kasar**, bukan nilai tepat dari deret. Kita mengganti setiap penyebut dalam kelompok dengan penyebut terkecil yang mungkin, sehingga sebagian besar suku asli lebih kecil daripada batas yang digunakan.
+
+Jika kita menyelesaikan semua kelompok yang memiliki paling banyak $K$ digit, ekor yang tersisa paling besar:
+
+```math
+\sum_{k=K+1}^{\infty}8(9/10)^{k-1}
+=80(9/10)^K.
+```
+
+Ini memberi jaminan praktis. Untuk suatu toleransi tertentu, pilih $K$ cukup besar agar batas tersebut kurang dari toleransi. Metode mungkin sangat konservatif, tetapi ia menjamin galat tanpa perlu mengetahui nilai tepat seluruh jumlah.
+
+##### 5.4 Digit nol adalah kasus berbeda dalam penghitungan
+
+Jika digit nol dilarang, digit pertama masih memiliki sembilan pilihan (satu hingga sembilan), dan tiap digit selanjutnya juga sembilan pilihan.
+
+Maka banyak penyebut dengan tepat $k$ digit tanpa nol adalah $9\cdot9^{k-1}$. Batas jumlahnya menjadi $9(9/10)^{k-1}$ dan batas seluruh deret 90.
+
+Ini tidak bertentangan dengan konvergensi untuk digit bukan nol. Perbedaan berasal dari aturan digit pertama.
+
+##### 5.5 Perluasan ke basis lain dan lebih dari satu digit terlarang
+
+Dalam basis bulat $b\ge2$, jika satu digit bukan nol dilarang, digit pertama mempunyai $b-2$ pilihan. Setiap posisi lainnya mempunyai $b-1$ pilihan.
+
+Untuk penyebut dengan tepat $k$ digit basis $b$, minimal penyebutnya $b^{k-1}$. Maka batas jumlah kelompoknya adalah:
+
+```math
+(b-2)\left(\frac{b-1}{b}\right)^{k-1}.
+```
+
+Karena rasio $(b-1)/b<1$, jumlah kelompok mempunyai batas berhingga. Jika $b=2$ dan digit satu dilarang, tidak ada penyebut positif yang tersisa, sehingga jumlahnya nol; rumus jumlah pilihan sesuai dengan kasus ini.
+
+Jika digit nol dilarang, digit pertama dan semua posisi lain mempunyai $b-1$ pilihan; konstanta di depan berubah, tetapi rasio tetap kurang dari satu.
+
+Kita juga dapat menghapus lebih dari satu digit. Dalam desimal, jika digit dua dan lima dilarang, terdapat tujuh pilihan untuk digit pertama dan delapan untuk setiap posisi berikutnya. Deret batasnya $7(8/10)^{k-1}$ dengan jumlah 35.
+
+Secara umum, semakin sedikit digit yang diizinkan, semakin kecil laju pertumbuhan jumlah penyebut per panjang digit. Penghitungan ini adalah alasan matematis mengapa penghapusan berdasarkan digit dapat memengaruhi konvergensi dengan cara berbeda dari sekadar menghapus penyebut genap.
+
+#### 6. Jumlah geometri berbobot tanpa turunan
+
+**Kredit sumber:** R7 II §2 artikel 3 hlm. 63–66, khususnya latihan 4–5 hlm. 66, serta R3 Preliminary Chapter 2 hlm. 29 (PDF 36). Sumber memperlihatkan bagaimana pembobotan linear dapat diselesaikan melalui pergeseran dan penjumlahan. Kita menggunakan identitas berhingga dan batas ekor agar pembuktian tidak mengasumsikan jumlah yang sedang dicari.
+
+Deret berikut bukan deret geometri biasa:
+
+```math
+1+2q+3q^2+4q^3+\cdots.
+```
+
+Walaupun ada faktor $q^k$, koefisiennya juga bertambah dengan indeks. Mari kita turunkan hasilnya tanpa diferensiasi.
+
+##### 6.1 Identitas berhingga dengan koefisien yang bertambah
+
+Definisikan:
+
+```math
+W_N=1+2q+3q^2+\cdots+(N+1)q^N.
+```
+
+Perkalian jumlah ini dengan $q$:
+
+```math
+qW_N=q+2q^2+3q^3+\cdots+(N+1)q^{N+1}.
+```
+
+Kurangkan suku yang memiliki pangkat sama. Pada setiap pangkat dari satu hingga $N$, koefisien hanya berbeda satu. Maka:
+
+```math
+(1-q)W_N=1+q+q^2+\cdots+q^N-(N+1)q^{N+1}.
+```
+
+Jika $q\ne1$, gunakan jumlah geometri berhingga:
+
+```math
+(1-q)W_N=\frac{1-q^{N+1}}{1-q}-(N+1)q^{N+1}.
+```
+
+Kalikan kedua ruas dengan $1-q$ dan bagi untuk memperoleh:
+
+```math
+\boxed{
+W_N=\frac{1-(N+2)q^{N+1}+(N+1)q^{N+2}}{(1-q)^2}.
+}
+```
+
+Semua manipulasi terjadi pada polinomial dan jumlah berhingga, sehingga sah sebelum kita berbicara tentang konvergensi.
+
+##### 6.2 Apakah faktor N dapat mengalahkan pangkat yang mengecil?
+
+Kita telah membuktikan $|q|^n$ menuju nol untuk $|q|<1$. Tetapi di sini kita masih memiliki faktor indeks yang membesar. Kita harus membuktikan bahwa $n|q|^n$ juga menuju nol.
+
+Jika $q=0$, hasil langsung. Untuk $0<|q|<1$, tulis $|q|=1/(1+p)$ dengan $p>0$.
+
+Untuk bilangan asli $n\ge2$, teorema binomial memberi:
+
+```math
+(1+p)^n\ge\binom n2p^2
+=\frac{n(n-1)}2p^2.
+```
+
+Karena ruas kanan positif:
+
+```math
+n|q|^n
+=\frac{n}{(1+p)^n}
+\le\frac{2}{(n-1)p^2}.
+```
+
+Ruas kanan mendekati nol. Maka $n|q|^n\to0$. Bukti ini menunjukkan mekanisme eksplisit mengapa pertumbuhan linear pada koefisien kalah dari peluruhan geometri.
+
+Dalam hasil untuk $W_N$, suku $(N+2)q^{N+1}$ menuju nol karena $(N+2)=(N+1)+1$ dan kedua komponen yang terkait pangkat tersebut menuju nol. Hal yang sama berlaku bagi $(N+1)q^{N+2}$.
+
+Akibatnya:
+
+```math
+\boxed{\sum_{k=0}^{\infty}(k+1)q^k
+=\frac1{(1-q)^2},\qquad |q|<1.}
+```
+
+##### 6.3 Batas mutlak ekor deret berbobot
+
+Dari rumus eksak jumlah parsial:
+
+```math
+W-W_N
+=\frac{(N+2)q^{N+1}-(N+1)q^{N+2}}{(1-q)^2}.
+```
+
+Oleh sebab itu:
+
+```math
+|W-W_N|
+\le
+\frac{(N+2)|q|^{N+1}+(N+1)|q|^{N+2}}{|1-q|^2}.
+```
+
+Kita dapat pula membatasi jumlah seluruh nilai mutlak ekor melalui rumus positif.
+
+Tuliskan $r=|q|<1$. Ekor setelah $W_N$ adalah suku berindeks $N+1$ dan seterusnya. Pindahkan indeks dengan $k=N+1+j$:
+
+```math
+\sum_{k=N+1}^{\infty}(k+1)r^k
+=r^{N+1}\sum_{j=0}^{\infty}(N+2+j)r^j.
+```
+
+Karena jumlah $\sum r^j=1/(1-r)$ dan $\sum jr^j=r/(1-r)^2$ (menggeser indeks pada rumus berbobot yang telah terbukti), maka:
+
+```math
+\boxed{
+\sum_{k=N+1}^{\infty}(k+1)r^k
+=r^{N+1}
+\left(\frac{N+2}{1-r}
++\frac r{(1-r)^2}\right).
+}
+```
+
+Semua deret di sini sudah terbukti konvergen; penggeseran indeks hanya memindahkan batas awal daftar suku dan dapat dibaca melalui jumlah parsial.
+
+Ini merupakan batas yang pasti bagi galat deret dengan rasio $q$, baik positif maupun negatif, karena nilai mutlak dari jumlah ekor tidak melebihi jumlah nilai mutlak ekornya.
+
+##### 6.4 Mengubah koefisien tanpa memulai dari awal
+
+Ambil:
+
+```math
+\sum_{k=0}^{\infty}(3k+2)\left(\frac14\right)^k.
+```
+
+Karena $3k+2=3(k+1)-1$, gunakan gabungan formula berbobot dan formula geometri biasa:
+
+```math
+\begin{aligned}
+S&=\frac3{(1-1/4)^2}-\frac1{1-1/4}\\
+&=\frac{16}{3}-\frac43=4.
+\end{aligned}
+```
+
+Kombinasi linear deret ini sah karena kedua deret pembentuk telah terbukti konvergen; pada setiap jumlah parsial kita dapat menerapkan distributivitas, kemudian mengambil limit.
+
+Untuk deret berbobot dengan rasio negatif, misalnya:
+
+```math
+\sum_{k=0}^{\infty}(k+1)(-1/3)^k,
+```
+
+gunakan bentuk yang sama dengan $q=-1/3$. Hasilnya $1/(4/3)^2=9/16$. Nilai mutlak sukunya menghasilkan deret berbobot dengan $r=1/3$, yang sudah kita buktikan konvergen. Jadi deret ini konvergen absolut walaupun tandanya berganti.
+
+##### 6.5 Hubungan dengan latihan limit aljabar R7
+
+Pada akhir pembahasan geometri, R7 hlm. 66 juga memberikan keluarga latihan limit rasio polinomial dan jumlah pangkat yang dinormalisasi. Mereka berkaitan dengan dominasi pangkat yang kita pelajari sebelumnya, bukan deret tak hingga dengan suku individu.
+
+Contoh dengan konstanta yang berbeda:
+
+```math
+\frac{2n^2+3n-1}{n^2+5}\to2.
+```
+
+Bagi pembilang dan penyebut dengan $n^2$ untuk melihat bahwa bagian berpangkat lebih rendah cenderung nol, sedangkan penyebut hasil pembagian menuju satu dan akhirnya bukan nol.
+
+Contoh lain, gunakan formula jumlah pangkat yang sudah dibuktikan melalui induksi pada bagian sebelumnya:
+
+```math
+\frac{\sum_{k=1}^n k}{n^2}=\frac{1+1/n}{2}\to\frac12,
+```
+
+```math
+\frac{\sum_{k=1}^n k^2}{n^3}
+=\frac{(1+1/n)(2+1/n)}6\to\frac13,
+```
+
+```math
+\frac{\sum_{k=1}^n k^3}{n^4}
+=\frac{(1+1/n)^2}{4}\to\frac14.
+```
+
+Kita menuliskan hasil tersebut sebagai limit barisan **jumlah yang dinormalisasi**. Ia tidak berarti deret $1+2+3+\cdots$ mempunyai jumlah $1/2$, atau deret pangkat lain konvergen. Faktor normalisasi mengubah masalah matematis yang sedang diteliti.
+
+Bentuk limit ini juga memberi persiapan untuk jumlah yang muncul pada kalkulus integral, tetapi kita tidak mengklaim telah membuktikan hubungan tersebut di sini.
+
+#### 7. Latihan bertahap
+
+Untuk soal toleransi, pertahankan perbedaan antara  $N$ sebagai indeks terakhir dan jumlah suku yang dihitung. Untuk desimal berulang, catat panjang blok termasuk nol di depannya.
+
+##### A — deret geometri dan galat
+
+1. Jumlahkan $\sum_{k=0}^{\infty}5(1/4)^k$.
+2. Jumlahkan $3-1+1/3-1/9+\cdots$.
+3. Jumlahkan $\sum_{k=1}^{\infty}2(1/5)^k$ dengan memperhatikan indeks awal.
+4. Apakah deret $4+4+4+\cdots$ mempunyai jumlah real berhingga?
+5. Tentukan apakah deret $2-2+2-2+\cdots$ konvergen, dengan memeriksa jumlah parsial.
+6. Untuk $q=-3/5$, gunakan $p=1/|q|-1$ dan batas Bernoulli guna membuktikan $q^n\to0$.
+7. Untuk deret $\sum_{k=0}^{\infty}4(1/2)^k$, tulis galat eksak setelah indeks $N$.
+8. Dari soal 7, temukan indeks yang cukup agar galat kurang dari $0.02$.
+9. Jumlahkan $\sum_{k=0}^{\infty}7(-1/4)^k$ dan hitung besar galat setelah indeks tiga.
+10. Mengapa kita tidak boleh membuktikan deret geometri tak hingga dengan langsung menamai seluruh deret $S$ lalu menggesernya tanpa memastikan konvergensi?
+
+##### B — desimal, basis, dan interpretasi gerak
+
+11. Ubah $0.\overline{42}$ menjadi pecahan sederhana.
+12. Ubah $0.\overline{006}$ menjadi pecahan sederhana.
+13. Ubah $0.2\overline7$ menjadi pecahan sederhana.
+14. Ubah $1.04\overline{12}$ menjadi pecahan atau bentuk jumlah pecahan eksak.
+15. Buktikan melalui deret geometri bahwa $0.4999\ldots=0.5$.
+16. Tentukan apakah pecahan $9/250$, $11/60$, dan $5/16$ mempunyai desimal berhingga.
+17. Lakukan pembagian panjang untuk $1/11$ dan tunjukkan pengulangan sisa.
+18. Ubah $0.\overline{21}_3$ menjadi pecahan biasa.
+19. Benda bergerak sepanjang 24 meter dengan kecepatan konstan empat meter per detik. Bagilah lintasan menjadi separuh, separuh sisa, dan seterusnya. Jumlahkan waktu pada bagian-bagian tersebut.
+20. Pada soal 19, jika ada jeda setengah detik setelah setiap bagian, apakah total waktu tetap berhingga?
+21. Bola dijatuhkan dari delapan meter dan tiap tinggi pantul adalah seperempat tinggi sebelumnya. Tentukan panjang lintasan total ideal.
+22. Suatu indikator berganti keadaan pada interval waktu $2,1,1/2,1/4,\ldots$ detik. Hitung total waktu dan jelaskan apakah keadaan indikator pada waktu limit otomatis diketahui.
+
+##### C — harmonik dan digit dihilangkan
+
+23. Tunjukkan jumlah suku harmonik untuk penyebut 9 sampai 16 sedikitnya $1/2$.
+24. Dengan pengelompokan hingga indeks $2^m$, temukan $m$ yang cukup untuk menjamin $H_{2^m}>10$.
+25. Buktikan deret $\sum_{n=1}^{\infty}1/(3n)$ divergen.
+26. Buktikan deret $\sum_{n=1}^{\infty}1/(3n-2)$ divergen dengan pembandingan langsung.
+27. Dari definisi konvergensi jumlah parsial, buktikan bahwa suku harus menuju nol.
+28. Berikan dua contoh deret berbeda yang sukunya menuju nol tetapi hanya salah satunya konvergen. Jelaskan alasannya.
+29. Jelaskan mengapa deret harmonik berselang-seling bukan contoh konvergensi absolut.
+30. Hitung banyak bilangan asli yang mempunyai tepat tiga digit dan tidak memuat digit enam.
+31. Untuk deret harmonik yang membuang penyebut yang mengandung digit enam, berikan batas atas bagi kelompok tiga digit.
+32. Untuk deret yang membuang penyebut dengan digit nol, berikan batas atas kasar bagi seluruh deret.
+33. Dalam basis lima, bila digit dua dilarang, berapa banyak penyebut positif dengan tepat $k$ digit? Berikan batas jumlah kelompok dan simpulkan konvergensi.
+34. Untuk desimal yang melarang digit satu dan delapan sekaligus, berikan batas atas kasar bagi seluruh deret kebalikan penyebut yang diizinkan.
+
+##### D — deret berbobot dan batas ekor
+
+35. Jumlahkan $\sum_{k=0}^{\infty}(k+1)(1/3)^k$.
+36. Jumlahkan $\sum_{k=0}^{\infty}(k+1)(-1/2)^k$.
+37. Jumlahkan $\sum_{k=1}^{\infty}k(1/5)^k$.
+38. Jumlahkan $\sum_{k=0}^{\infty}(2k+5)(1/3)^k$.
+39. Untuk $q=1/2$, hitung galat eksak $W-W_N$ saat $N=4$.
+40. Untuk deret berbobot dengan $q=-1/4$, hitung batas jumlah nilai mutlak ekor setelah indeks $N=3$.
+41. Gunakan suku binomial berderajat dua untuk membuktikan $n(4/5)^n\to0$.
+42. Tentukan limit $\bigl(\sum_{k=1}^n 3k^2\bigr)/n^3$. Jelaskan mengapa hasilnya bukan jumlah deret $3+12+27+\cdots$.
+
+#### 8. Pembahasan latihan
+
+##### A
+
+1. Suku awal lima, rasio $1/4$. Jumlah $5/(1-1/4)=20/3$.
+2. Suku awal tiga, rasio $-1/3$. Jumlah $3/(1+1/3)=9/4$.
+3. Indeks mulai satu, sehingga suku awal $2/5$. Jumlah $(2/5)/(1-1/5)=1/2$.
+4. Jumlah parsial pada indeks $N$ adalah $4(N+1)$, yang tumbuh tanpa batas. Jadi divergen.
+5. Jumlah parsial bergantian antara dua dan nol, sehingga tidak ada satu limit real.
+6. $p=5/3-1=2/3$. Bernoulli memberi $|q|^n\le1/(1+(2/3)n)$, yang menuju nol. Karena $|q^n|=|q|^n$, pangkat asal juga menuju nol.
+7. Jumlah lengkap delapan. Galat setelah indeks $N$ adalah $8(1/2)^{N+1}$.
+8. Untuk $N=8$, galat $8/512=1/64=0.015625<0.02$. Jadi jumlah sembilan suku cukup.
+9. Jumlah $7/(1+1/4)=28/5$. Setelah indeks tiga, besar galat $(28/5)(1/4)^4=7/320$.
+10. Jika deret belum terbukti konvergen, simbol $S$ belum tentu merujuk pada bilangan real berhingga. Menggeser atau mengurangkan “jumlah” yang tidak ada bukan operasi yang dibenarkan. Gunakan jumlah parsial berhingga, baru ambil limit dengan batas yang sah.
+
+##### B
+
+11. $42/99=14/33$.
+12. Panjang blok tiga, sehingga $6/999=2/333$.
+13. $2/10+10^{-1}(7/9)=1/5+7/90=25/90=5/18$.
+14. Pisahkan bagian bulat, awalan, dan blok berulang: $1+4/100+(1/100)(12/99)=1+1/25+1/825$. Ini sama dengan $859/825$.
+15. Bagian awal $4/10$ dan ekor $\sum_{k=2}^{\infty}9/10^k=(9/100)/(1-1/10)=1/10$. Jumlahnya $5/10=0.5$.
+16. $9/250$ sudah sederhana dan $250=2\cdot5^3$, sehingga berhingga. $11/60$ sudah sederhana dengan faktor tiga pada penyebut, sehingga tidak berhingga. $5/16$ mempunyai penyebut $2^4$, sehingga berhingga.
+17. Mula-mula $10=0(11)+10$, lalu $100=9(11)+1$. Sisa satu kembali seperti keadaan awal. Digit nol dan sembilan berulang, sehingga $1/11=0.\overline{09}$.
+18. Blok $21$ dalam basis tiga bernilai $2(3)+1=7$. Penyebut $3^2-1=8$. Maka nilai $7/8$.
+19. Bagian pertama panjang 12 meter, sehingga waktu tiga detik. Rasio waktu selanjutnya $1/2$. Jumlah $3/(1-1/2)=6$ detik.
+20. Tidak. Jumlah jeda setelah $N$ tahap adalah $N/2$ detik, yang tidak terbatas, walaupun jumlah durasi bergerak berhingga.
+21. $D=H(1+q)/(1-q)=8(5/4)/(3/4)=40/3$ meter.
+22. Jumlah waktu $2/(1-1/2)=4$ detik. Tetapi keadaan berganti terus, sehingga tidak mempunyai limit yang ditentukan oleh jadwal tersebut. Diperlukan aturan tambahan untuk memberi keadaan pada waktu tepat empat detik.
+
+##### C
+
+23. Ada delapan suku dan setiap suku sedikitnya $1/16$. Jumlahnya sedikitnya $8/16=1/2$.
+24. Batas $1+m/2$. Supaya lebih besar dari sepuluh, pilih $m=19$; batas menjadi $10.5$. Indeks $2^{19}$ cukup menurut batas ini.
+25. Jumlah parsialnya $(1/3)H_N$. Karena $H_N$ tidak terbatas, kelipatan positifnya juga tidak terbatas.
+26. Untuk $n\ge1$, $3n-2<3n$, sehingga $1/(3n-2)>1/(3n)$. Jumlah pembanding divergen, maka jumlah asli juga tidak terbatas.
+27. Jika $S_n\to S$, maka $S_{n-1}\to S$. Untuk toleransi $\varepsilon$, pilih indeks cukup besar agar kedua selisih dari $S$ kurang dari $\varepsilon/2$. Ketaksamaan segitiga memberi $|a_n|=|S_n-S_{n-1}|<\varepsilon$, sehingga suku menuju nol.
+28. Deret $\sum_{n=1}^{\infty} 1/2^n$ dan $\sum_{n=1}^{\infty}1/n$ sama-sama memiliki suku menuju nol. Yang pertama geometri dengan rasio setengah sehingga konvergen; yang kedua divergen melalui pengelompokan dyadik.
+29. Nilai mutlak suku dari harmonik berselang-seling adalah $1/n$. Deret nilai mutlak itu divergen, sementara deret asli konvergen karena pasangan jumlah parsial genap dan ganjil monoton terbatas dengan selisih menuju nol.
+30. Digit pertama delapan pilihan, dua digit berikutnya masing-masing sembilan pilihan. Jumlah $8\cdot9^2=648$ bilangan.
+31. Setiap penyebut tiga digit sedikitnya 100, maka jumlah kelompok dibatasi $648/100=6.48$.
+32. Batas jumlah kelompok panjang $k$ ialah $9(9/10)^{k-1}$; jumlah batas geometri $9/(1-0.9)=90$.
+33. Digit pertama punya tiga pilihan, setiap digit berikutnya empat. Jumlah penyebut $3\cdot4^{k-1}$. Setiap penyebut sedikitnya $5^{k-1}$, sehingga kelompoknya dibatasi $3(4/5)^{k-1}$. Semua kelompok dibatasi jumlah geometri 15, sehingga deret konvergen.
+34. Digit pertama punya tujuh pilihan, setiap posisi berikutnya delapan. Batas kelompok $7(8/10)^{k-1}$, sehingga batas seluruh deret $7/(1-0.8)=35$.
+
+##### D
+
+35. $1/(1-1/3)^2=9/4$.
+36. $1/(1+1/2)^2=4/9$. Deret nilai mutlak juga konvergen.
+37. Dari $\sum_{j=0}^{\infty}(j+1)q^j=1/(1-q)^2$, kalikan $q$ dan gunakan indeks $k=j+1$. Maka $\sum_{k=1}^{\infty}kq^k=q/(1-q)^2$. Untuk $q=1/5$, hasil $(1/5)/(4/5)^2=5/16$.
+38. $2k+5=2(k+1)+3$. Jumlah $2/(1-1/3)^2+3/(1-1/3)=9/2+9/2=9$.
+39. Jumlah penuh $W=4$. Rumus galat memberi:
+
+```math
+   W-W_4=\frac{6(1/2)^5-5(1/2)^6}{(1/2)^2}
+   =\frac7{16}.
+```
+
+   Ini galat tepat, bukan sekadar batas.
+40. Ambil $r=1/4$. Ekor mutlak:
+
+```math
+   r^4\left(\frac5{1-r}+\frac r{(1-r)^2}\right)
+   =\frac1{256}\left(\frac{20}{3}+\frac49\right)
+   =\frac1{36}.
+```
+
+   Karena ini jumlah nilai mutlak ekor, besar galat deret bertanda tidak melebihi $1/36$.
+41. Tulis $4/5=1/(1+1/4)$. Binomial memberi $(1+1/4)^n\ge n(n-1)/32$, sehingga $n(4/5)^n\le32/(n-1)$ untuk $n\ge2$. Batas menuju nol.
+42. Formula jumlah kuadrat memberi $3\sum k^2/n^3=(1+1/n)(2+1/n)/2$, yang menuju satu. Deret $\sum 3k^2$ tanpa faktor normalisasi justru mempunyai suku yang tidak menuju nol, sehingga divergen.
+
+#### 9. Evaluasi mandiri PC 10.1 C
+
+1. Untuk $|q|<1$, buktikan formula $\sum_{k=0}^{\infty}aq^k=a/(1-q)$ melalui jumlah parsial dan batas toleransi. Tangani $q=0$ atau $a=0$ secara langsung jika diperlukan.
+2. Tentukan jumlah $\sum_{k=0}^{\infty}9(-1/3)^k$ dan indeks yang cukup agar galat kurang dari $0.001$.
+3. Ubah $0.45\overline{06}$ menjadi pecahan eksak. Pertahankan nol pertama pada blok berulang.
+4. Buktikan setiap pecahan rasional mempunyai ekspansi yang akhirnya periodik pada basis bulat $b\ge2$. Gunakan sisa pembagian yang mungkin muncul.
+5. Buktikan $0.24999\ldots=0.25$ tanpa menggunakan pendekatan desimal sebagai bukti kesamaan.
+6. Sebuah bola dilepas dari lima meter dan rasio tinggi pantulan $3/5$. Hitung total panjang lintasan ideal. Jika tiap benturan menambahkan jeda tetap sepersepuluh detik, apa yang dapat kita simpulkan tentang waktu ideal total pada skenario tak hingga pantulan itu?
+7. Buktikan deret harmonik ganjil divergen dengan membandingkannya terhadap deret harmonik, dan jelaskan mengapa fakta bahwa sukunya menuju nol tidak cukup.
+8. Pada deret kebalikan bilangan bulat positif, semua penyebut yang memuat digit tiga dihapus. Buktikan konvergensinya dengan mengelompokkan menurut panjang desimal dan tuliskan batas ekor setelah semua penyebut paling banyak $K$ digit telah dijumlahkan.
+9. Buktikan formula berbobot $\sum_{k=0}^{\infty}(k+1)q^k=1/(1-q)^2$ melalui identitas jumlah berhingga. Jelaskan alasan faktor indeks dikali pangkat kecil menuju nol.
+10. Hitung $\sum_{k=0}^{\infty}(4k+3)(-1/2)^k$, dan jelaskan mengapa kombinasi aljabarnya sah serta apakah deret konvergen absolut.
+
+#### 10. Kunci evaluasi dan gerbang penguasaan
+
+1. Jumlah parsial $S_N=a(1-q^{N+1})/(1-q)$, karena pengurangan $S_N-qS_N$ membatalkan suku tengah. Untuk $0<|q|<1$, tulis $|q|=1/(1+p)$ dengan $p>0$. Bernoulli memberi $|q|^{N+1}\le1/(1+(N+1)p)\to0$. Galat terhadap $a/(1-q)$ adalah $|a||q|^{N+1}/|1-q|$, yang dapat dibuat lebih kecil dari setiap $\varepsilon>0$. Jika $q=0$, deret hanya memiliki suku awal yang mungkin bukan nol; jika $a=0$, semua suku nol. Jadi formula berlaku tanpa operasi tak berhingga yang belum dijamin.
+2. Jumlah $9/(1+1/3)=27/4$. Galat setelah indeks $N$ ialah $(27/4)(1/3)^{N+1}$. Pilih $N=8$, memberi galat $27/(4\cdot3^9)=1/2916<0.001$. Sembilan suku cukup.
+3. Bagian awal $45/100$. Blok $06$ panjang dua dan bernilai enam, dimulai setelah dua digit. Maka:
+
+```math
+   0.45\overline{06}=\frac{45}{100}+\frac1{100}\frac6{99}
+   =\frac{1487}{3300}.
+```
+
+4. Untuk pecahan dengan penyebut $q>0$, setiap sisa pembagian posisi baru berada dalam $\{0,\ldots,q-1\}$. Digit berikut diperoleh dari membagi $br$ dengan $q$, sehingga sisa yang sama selalu melahirkan tahap berikutnya yang sama. Jika sisa nol, ekspansi dapat diperpanjang nol terus. Jika tidak, ada hanya $q-1$ kemungkinan sisa dan suatu sisa pasti terulang setelah berhingga banyak langkah. Maka digit selanjutnya berulang secara deterministis. Bagian bulat dan tanda tidak mengubah argumen ini.
+5. $0.24999\ldots$ adalah $24/100+\sum_{k=3}^{\infty}9/10^k$. Ekor geometri tersebut bernilai $(9/1000)/(1-1/10)=1/100$. Jumlah $25/100=0.25$.
+6. Total panjang ideal $5(1+3/5)/(1-3/5)=20$ meter. Namun jika ada jeda tetap $0.1$ detik pada setiap benturan dalam skenario tak hingga, jumlah jedanya tumbuh tanpa batas. Waktu total tidak berhingga meskipun jumlah panjang lintasan berhingga.
+7. Karena $1/(2n-1)>1/(2n)$, jumlah parsial harmonik ganjil melebihi setengah jumlah parsial harmonik biasa. Yang terakhir tak terbatas dari pengelompokan pangkat dua, sehingga yang pertama juga tak terbatas. Konvergensi deret memerlukan suku menuju nol, tetapi kondisi itu bukan syarat cukup; contoh ini memenuhi syarat suku tetapi gagal konvergen.
+8. Untuk kelompok $k$ digit tanpa tiga, banyak penyebutnya $8\cdot9^{k-1}$. Masing-masing paling kecil $10^{k-1}$, sehingga kelompoknya dibatasi $8(9/10)^{k-1}$. Jumlah semua kelompok dibatasi oleh deret geometri bernilai 80, dan jumlah parsial tidak menurun karena suku positif. Maka deret konvergen. Ekor sesudah kelompok $K$ paling besar $80(9/10)^K$.
+9. Jika $W_N=\sum_{k=0}^N(k+1)q^k$, pengurangan $qW_N$ dari $W_N$ memberi $(1-q)W_N=\sum_{k=0}^Nq^k-(N+1)q^{N+1}$. Gunakan jumlah geometri berhingga untuk memperoleh $W_N=[1-(N+2)q^{N+1}+(N+1)q^{N+2}]/(1-q)^2$. Untuk $0<|q|<1$, tulis $|q|=1/(1+p)$, $p>0$. Suku binomial orde dua memberi $n|q|^n\le2/((n-1)p^2)\to0$. Maka semua suku koreksi pembilang hilang dalam limit, menghasilkan $1/(1-q)^2$. Kasus $q=0$ hanya memberi suku awal satu.
+10. Gunakan $4k+3=4(k+1)-1$:
+
+```math
+    S=\frac4{(1+1/2)^2}-\frac1{1+1/2}
+    =\frac{16}9-\frac23=\frac{10}9.
+```
+
+    Kedua deret pembentuk konvergen, sehingga linearitas jumlah parsial dan limit membenarkan operasi. Deret nilai mutlaknya $\sum(4k+3)(1/2)^k$ juga konvergen sebagai kombinasi deret berbobot dan geometri dengan rasio setengah. Jadi konvergensinya absolut.
+
+Gerbang penguasaan:
+
+- Dapat menjelaskan arti jumlah tak hingga melalui jumlah parsial dan membuktikan galatnya menuju nol.
+- Dapat mengubah desimal berulang dengan prefiks menjadi pecahan, menjelaskan dua representasi endpoint, dan menunjukkan mekanisme sisa berhingga.
+- Dapat membedakan jumlah jarak, jumlah waktu, dan limit keadaan dalam model Zeno atau pantulan.
+- Dapat membuktikan divergensi harmonik dengan pengelompokan dan menyebut syarat suku menuju nol sebagai syarat perlu, bukan cukup.
+- Dapat membuktikan konvergensi deret digit terhapus melalui penghitungan kelompok dan memberi batas ekor yang sah.
+- Dapat menurunkan rumus berbobot dari penjumlahan berhingga, mengendalikan faktor indeks melalui binomial, dan membedakan konvergensi absolut serta bersyarat.
+
+Jika belum dapat menjelaskan alasan tersebut, ulangi pembuktian terkait sebelum bergerak ke estimasi bilangan $e$, pecahan berlanjut, dan iterasi akar.
+
+#### 11. Atribusi, audit sumber, dan batas cakupan
+
+- **R3:** Silvanus P. Thompson dan Martin Gardner, *Calculus Made Easy*, edisi perluasan 1998, Preliminary Chapter 2 hlm. cetak 18–29 (PDF 25–36), dibaca langsung sepenuhnya. Bagian konvergensi, Zeno, proses perubahan keadaan, harmonik, digit terhapus, desimal periodik, bola pantul dan deret berbobot menjadi landasan materi. Pembuktian batas digit, geometri dengan toleransi, pengelompokan divergensi, dan contoh numerik ditulis orisinal.
+- **R7:** Richard Courant dan Herbert Robbins, direvisi Ian Stewart, *What Is Mathematics?*, edisi kedua, Oxford University Press, 1996. Bab II §2 telah diperiksa lengkap melalui OCR dari PDF asli 591 halaman, dengan halaman cetak 58–72 (PDF 83–97; halaman terakhir berbagi dengan §3). Formula latihan pada hlm. 66 diperiksa visual. Artikel 2–4 hlm. 61–68 tentang desimal, deret geometri, pangkat rasio kecil dengan Bernoulli, limit rasio, jumlah berbobot, dua representasi desimal, dan periodisitas melalui sisa menjadi sumber langsung bab ini. Artikel 1 tentang incommensurability dan artikel 5–6 tentang interval bersarang, potongan Dedekind dan barisan Cauchy telah dibaca, tetapi pendalaman fondasi tersebut tidak dinyatakan selesai di PC10.12; ia tetap menjadi lingkup PC11 yang relevan.
+- **R7 VI §2:** hlm. 289–303 (PDF 314–328), telah diaudit sebelumnya melalui OCR dan pemeriksaan visual. Konvergensi, batas toleransi, monoton terbatas dan pendekatan numerik menjadi landasan. Pendalaman bilangan $e$, $\pi$, pecahan berlanjut dan iterasi akar dilanjutkan pada PC10.15–16.
+- R3 hlm. 21–24 membahas sejarah infinitesimal serta analisis nonstandar. Kita mencatat perbedaan pendekatan, tetapi tidak mengklaim membuktikan teori analisis nonstandar. Pendekatan bab ini menggunakan limit dalam bilangan real standar.
+- Semua contoh, formula yang diturunkan langkah demi langkah, tabel penalaran, latihan, dan pembahasan dibuat secara orisinal; tidak ada reproduksi soal, tabel angka, atau isi bacaan yang lengkap.
+
+Bab ini memperkenalkan konvergensi bersyarat dengan contoh harmonik berselang-seling, tetapi tidak mengklaim menuntaskan seluruh uji deret atau teori perubahan urutan suku. Materi itu tetap membutuhkan pembahasan tersendiri ketika mencapai deret tak hingga pada kalkulus.
+
+### Bab PC 10.1 D — Bilangan e, poligon untuk pi, pecahan berlanjut dan iterasi akar
+
+> **Pertanyaan utama:** bagaimana kita memastikan bahwa suatu barisan benar-benar menghasilkan bilangan tertentu, dan bagaimana kita membatasi galat bila penghitungannya dihentikan?
+
+PC 6 memperkenalkan e sebagai basis pertumbuhan majemuk; bagian sebelumnya di PC 10 membangun limit barisan, jumlah geometri dan ketaksamaan. Sekarang kita gunakan fondasi itu untuk memberi jaminan aproksimasi, membuktikan irasionalitas e, dan memahami beberapa algoritme matematika tanpa mengandalkan turunan.
+
+Ketika kita menggunakan prosedur numerik, yang kita cari bukan hanya deretan angka yang terlihat stabil. Kita memerlukan alasan tentang keberadaan target, galat, serta syarat agar prosedur mendekatinya.
+
+#### 1. Bilangan e dan taksiran faktorial
+
+Kita telah mendefinisikan bilangan e di PC 6 melalui limit jumlah faktorial parsial,
+
+```math
+S_m=\sum_{k=0}^m\frac1{k!},\qquad
+e=\sup\{S_m:m\ge0\}.
+```
+
+Barisan S meningkat karena tiap suku baru positif. Ia terbatas atas (misalnya oleh 3), sehingga kelengkapan real menjamin supremum. Pada PC 6 kita juga membuktikan bahwa jumlah parsial mendekati supremum dan bahwa barisan pertumbuhan majemuk $(1+1/n)^n$ mendekati e.
+
+Kata *faktorial* berkaitan dengan faktor, yakni bilangan yang dikalikan. Untuk k bilangan bulat positif, $k!=1\cdot2\cdots k$, sedangkan 0!=1 adalah produk kosong. Suku faktorial berkurang cepat, membuat jumlah e lebih mudah diperkirakan daripada beberapa deret lain.
+
+##### 1.1 Batas sisa
+
+Untuk m≥1, kita tulis bagian setelah suku ke-m sebagai ekor,
+
+```math
+R_m=e-S_m=\sum_{j=1}^\infty\frac1{(m+j)!}.
+```
+
+Untuk setiap j≥1,
+
+```math
+(m+j)!=m!(m+1)(m+2)\cdots(m+j)
+\ge m!(m+1)^j.
+```
+
+Karena semua faktor positif, mengambil kebalikan menghasilkan batas atas untuk suku ekor. Jumlah geometri dengan rasio $1/(m+1)<1$ memberi
+
+```math
+0<R_m\le
+\frac1{m!}\sum_{j=1}^\infty
+\left(\frac1{m+1}\right)^j
+=\frac1{m\,m!}.
+```
+
+Ketaksamaan sebenarnya ketat di sebelah kanan, karena untuk j≥2 terdapat faktor $m+2>m+1$. Maka
+
+```math
+0<e-S_m<\frac1{m\,m!}.
+```
+
+Ini jaminan untuk nilai sebenarnya, bukan hanya selisih dua hasil aproksimasi yang kebetulan berdekatan.
+
+##### 1.2 Menghitung tanpa kehilangan alasan
+
+Ambil m=5.
+
+```math
+S_5=1+1+\frac12+\frac16+\frac1{24}+\frac1{120}
+=\frac{163}{60}.
+```
+
+Batas ekor adalah $1/(5\cdot120)=1/600$. Maka
+
+```math
+\frac{163}{60}<e<\frac{163}{60}+\frac1{600}.
+```
+
+Secara desimal ini memberi $2.716666\ldots<e<2.718333\ldots$.
+
+Untuk m=8, pilihan itu lebih tajam:
+
+```math
+S_8=\frac{109601}{40320},
+\qquad
+0<e-S_8<\frac1{322560}.
+```
+
+Lebar interval kurang dari 0,000003101. Namun, lebar sempit tidak otomatis memastikan sebanyak itu digit desimal awal sama. Jika interval menyeberangi batas pembulatan, kita perlu mempersempitnya lagi.
+
+Prinsipnya: bila ingin menjamin pembulatan sampai k tempat desimal, tunjukkan bahwa seluruh interval pembatas jatuh dalam satu sel pembulatan yang sama.
+
+#### 2. Membuktikan irasionalitas e
+
+Bilangan **irasional** adalah real yang tidak dapat dinyatakan sebagai hasil bagi dua bilangan bulat dengan penyebut taknol. Kita ingin membuktikan bahwa e termasuk kelas tersebut.
+
+Sifat irasional tidak dapat dibuktikan dengan menunjukkan banyak digit desimal yang tampak tidak berulang. Kita memerlukan argumen terhadap setiap kemungkinan pecahan.
+
+Andaikan, demi kontradiksi, bahwa $e=p/q$ untuk p,q bilangan bulat dengan q≥1. Pilih bilangan bulat $m\ge\max(q,2)$.
+
+Karena q membagi m!, bilangan
+
+```math
+m!e=m!\frac pq
+```
+
+adalah bilangan bulat.
+
+Di sisi lain, $m!S_m$ juga bulat, karena untuk setiap k≤m, bilangan k! membagi m!. Maka selisih
+
+```math
+m!(e-S_m)
+```
+
+harus bilangan bulat.
+
+Tetapi ketaksamaan ekor membuktikan
+
+```math
+0<m!(e-S_m)<\frac1m<1.
+```
+
+Tidak ada bilangan bulat di antara 0 dan 1. Kontradiksi tersebut membuat asumsi e rasional runtuh. Jadi e irasional.
+
+Perhatikan dua komponen pembuktian: pembagi faktorial memastikan sesuatu bulat; batas sisa memastikan angka yang sama berada ketat di antara dua bilangan bulat berurutan. Keduanya diperlukan.
+
+Hasil ini tidak membuktikan e transendental. Irasionalitas hanya menolak pecahan bilangan bulat. Transendensi menolak akar setiap polinomial taknol dengan koefisien rasional; itu lebih kuat dan bukan sasaran Precalculus.
+
+**Kredit:** R7 Courant–Robbins, VI §2, hlm. 289–303 (PDF314–328), bagian e dan irasionalitasnya. Kita memakai kembali batas faktorial dari PC 6 dan memilih m≥q,2 untuk menghindari persoalan kasus penyebut kecil.
+
+#### 3. Pertumbuhan majemuk untuk laju sembarang
+
+Pada PC 6, kita membuktikan $(1+1/n)^n\to e$. Saat itu kita menahan klaim laju r secara umum sampai memiliki fondasi barisan dan eksponen real. Sekarang kita dapat memperluas argumen tanpa turunan.
+
+Kita ingin melihat bahwa untuk r real tetap,
+
+```math
+\left(1+\frac rn\right)^n\longrightarrow e^r,
+```
+
+dengan n cukup besar sehingga basis positif. Jika r=0, setiap suku bernilai 1, sama dengan $e^0$.
+
+Ambil r>0. Untuk n besar, pilih bilangan bulat $m=\lfloor n/r\rfloor$, sehingga
+
+```math
+m\le n/r<m+1,
+\qquad
+\frac1{m+1}<\frac rn\le\frac1m.
+```
+
+Naikkan semua basis positif ke pangkat n:
+
+```math
+\left(1+\frac1{m+1}\right)^n
+\le\left(1+\frac rn\right)^n
+\le\left(1+\frac1m\right)^n.
+```
+
+Tuliskan batas kiri dan kanan dengan barisan majemuk B:
+
+```math
+B_{m+1}^{\,n/(m+1)}
+\le\left(1+\frac rn\right)^n
+\le B_m^{\,n/m}.
+```
+
+Dari definisi m, baik $n/m$ maupun $n/(m+1)$ mendekati r, dan kedua basis B mendekati e.
+
+Mengapa mengganti basis/eksponen yang berubah dengan e dan r sah? Kita sudah memiliki hukum pangkat dan kontinuitas pangkat real terhadap eksponen di PC 6. Untuk basis positif yang mendekati e, ambil dua basis tetap mendekati e dari bawah dan atas. Pilih keduanya lebih besar dari 1. Untuk eksponen yang mendekati r, pilih dua **eksponen rasional positif** yang mengapitnya dan mendekati r. Monotonitas pangkat dalam basis positif untuk eksponen positif dan dalam eksponen untuk basis >1 mengapit hasil di antara pangkat rasional basis tetap.
+
+Dengan memilih eksponen rasional cukup rapat, pangkat e pada keduanya dapat dibuat sedekat mungkin dengan $e^r$. Untuk eksponen rasional tetap, perubahan basis kecil juga membuat pangkat kecil perubahannya: akar positif dan pangkat bulat kontinu melalui identitas selisih pangkat dan batas positif pada basis. Pilih kedua basis tetap cukup dekat dengan e untuk memenuhi toleransi. Argumen ini membuktikan batas kiri dan kanan mendekati $e^r$ tanpa memakai klaim bahwa setiap operasi limit selalu boleh ditukar.
+
+Jika r negatif, tulis r=-s dengan s>0. Untuk n>s,
+
+```math
+\left(1-\frac sn\right)^{-n}
+=\left(1+\frac{s}{n-s}\right)^n.
+```
+
+Pilih m sebagai lantai $(n-s)/s$. Batas yang sama berlaku untuk basis kanan, dan $n/m$ serta $n/(m+1)$ mendekati s. Jadi ruas kanan mendekati $e^s>0$. Dengan mengambil kebalikan (karena nilai batas positif), hasil awal mendekati $e^{-s}=e^r$.
+
+Ini menyediakan pembenaran untuk pertumbuhan majemuk dengan r tetap dan periode yang semakin kecil. Argumen tidak berarti bahwa suatu proses nyata selalu memiliki laju r konstan.
+
+Rumus deret eksponensial untuk argumen real sembarang akan kembali dibahas ketika konvergensi deret fungsi dan teknik deret dipelajari dalam Calculus II. Dalam bagian ini kita hanya membuktikan limit majemuk laju tetap; definisi e dengan jumlah faktorial tetap sudah disahkan.
+
+#### 4. Pi melalui poligon beraturan
+
+Konstanta π adalah rasio keliling lingkaran terhadap diameternya. Pada lingkaran satuan, keliling $2\pi$. Geometri memberi cara membatasi nilai tersebut dengan poligon beraturan dari dalam dan luar.
+
+Kita tidak akan mengklaim bahwa satu perhitungan poligon menghasilkan seluruh digit π. Kita akan memberi dua batas yang semakin rapat.
+
+##### 4.1 Poligon dalam
+
+Untuk poligon beraturan n sisi yang terinskripsi dalam lingkaran satuan (n≥3), sudut pusat antara dua titik berturutan adalah $2\pi/n$.
+
+Tarik garis dari pusat menuju titik tengah suatu sisi. Segitiga siku-siku yang terbentuk memiliki hipotenusa 1 dan kaki di depan sudut $\pi/n$ sama dengan setengah panjang sisi.
+
+Jadi panjang sisi dalam
+
+```math
+s_n=2\sin(\pi/n).
+```
+
+Keliling poligon dalam $2n\sin(\pi/n)$. Setengah keliling adalah
+
+```math
+L_n=n\sin(\pi/n).
+```
+
+##### 4.2 Poligon luar
+
+Untuk poligon beraturan yang sisi-sisinya menyinggung lingkaran, radius menuju titik singgung panjangnya 1. Setengah sisi poligon luar adalah $\tan(\pi/n)$, sehingga setengah keliling
+
+```math
+U_n=n\tan(\pi/n).
+```
+
+Dari ketaksamaan geometri PC 8,
+
+```math
+\sin(\pi/n)<\pi/n<\tan(\pi/n)
+\qquad(n\ge3).
+```
+
+Maka
+
+```math
+L_n<\pi<U_n.
+```
+
+Penalaran ini mengikat antara nilai π sebagai ukuran geometri dan panjang poligon, bukan mendefinisikan π dari kalkulator fungsi sinus. Pada metode Archimedes, panjang sisi setelah menggandakan jumlah sisi diperoleh dengan geometri dan akar kuadrat, sehingga tidak memerlukan nilai numerik π sebagai masukan.
+
+##### 4.3 Menggandakan jumlah sisi
+
+Tuliskan $\theta=\pi/n$. Untuk poligon dengan 2n sisi, sudut setengahnya $\theta/2$.
+
+```math
+L_{2n}=2n\sin(\theta/2).
+```
+
+Karena $\sin\theta=2\sin(\theta/2)\cos(\theta/2)$ dan $0<\cos(\theta/2)<1$,
+
+```math
+L_n=L_{2n}\cos(\theta/2)<L_{2n}.
+```
+
+Batas bawah naik ketika jumlah sisi digandakan.
+
+Untuk batas atas, rumus tangen ganda memberi
+
+```math
+\tan\theta=\frac{2\tan(\theta/2)}
+{1-\tan^2(\theta/2)}.
+```
+
+Karena $0<\theta\le\pi/3$, penyebut positif dan kurang dari 1. Maka $U_n>U_{2n}$. Batas atas turun.
+
+##### 4.4 Mengukur lebar interval
+
+Kita ingin menunjukkan bahwa perbedaan dua batas dapat dibuat kecil.
+
+```math
+\begin{aligned}
+U_n-L_n
+&=n(\tan\theta-\sin\theta)\\
+&=n\sin\theta\frac{1-\cos\theta}{\cos\theta}.
+\end{aligned}
+```
+
+Pada n≥3, $0<\theta\le\pi/3$ dan $\cos\theta\ge1/2$. Selain itu, $\sin\theta\le\theta$ dan $1-\cos\theta\le\theta^2/2$ dari estimasi PC 8.
+
+Maka
+
+```math
+0<U_n-L_n\le n\theta^3=\frac{\pi^3}{n^2}.
+```
+
+Dari poligon luar persegi (n=4), $U_4=4$ sehingga $\pi<4$. Akibatnya
+
+```math
+U_n-L_n<\frac{64}{n^2}.
+```
+
+Jika ingin lebar interval kurang dari 0,001 berdasarkan batas konservatif ini, cukup n lebih besar daripada $\sqrt{64000}$. Kita dapat memilih n=256 atau menggandakan mulai n=4 hingga 256. Batas ini bukan ukuran galat tajam Archimedes, tetapi jaminan eksplisit.
+
+##### 4.5 Perhitungan dengan segi enam dan segi dua belas
+
+Untuk n=6, sudut $\theta=\pi/6$. Kita tahu $\sin\theta=1/2$ dan $\tan\theta=1/\sqrt3$, sehingga
+
+```math
+3<\pi<2\sqrt3.
+```
+
+Jika n=12, dari identitas sudut selisih atau setengah sudut,
+
+```math
+\sin(\pi/12)=\frac{\sqrt6-\sqrt2}{4},
+\qquad \tan(\pi/12)=2-\sqrt3.
+```
+
+Maka
+
+```math
+3(\sqrt6-\sqrt2)<\pi<12(2-\sqrt3).
+```
+
+Secara kasar interval kedua sekitar (3,1058;3,2154), lebih sempit daripada interval pertama (3;3,4642). Kita dapat mempersempitnya melalui setengah sudut, menggunakan akar kuadrat serta tanda positif yang sesuai.
+
+
+Untuk memulai dari persegi, gunakan panjang sisi dalam $s_4=\sqrt2$. Jika panjang sisi saat ini s_n dan radius 1, setengah sisi adalah $\sin\theta=s_n/2$. Karena $\theta=\pi/n$ berada pada kuadran I untuk n≥3,
+
+```math
+\cos\theta=\sqrt{1-s_n^2/4},\qquad
+s_{2n}=\sqrt{2-2\sqrt{1-s_n^2/4}}.
+```
+
+Rumus ini memungkinkan kita menghitung sisi poligon 8,16,32 dan seterusnya dengan akar kuadrat, tanpa perlu mengetahui angka π lebih dahulu. Bentuk akar bersarang muncul karena kita menerapkan rumus berulang; sifat s_n positif membuat pilihan akar tidak ambigu.
+
+Setengah sisi luar $t_n=\tan\theta$ dapat juga diperbarui melalui
+
+```math
+t_{2n}=\frac{t_n}{1+\sqrt{1+t_n^2}},
+```
+
+sebab $\tan(\theta/2)=\sin\theta/(1+\cos\theta)$ untuk sudut terkait. Mulailah dengan $t_4=1$; batas atasnya $U_n=nt_n$.
+
+R7 hlm. 300 juga menyebut deret Leibniz untuk π/4, jumlah kebalikan kuadrat yang berkaitan dengan π², serta produk Wallis. Ketiganya merupakan hubungan lain antara π dan bilangan bulat. Bukti deret dan produk tersebut tidak mengikuti dari rumus poligon saja, sehingga pembuktiannya ditunda ke Calculus II. Irasionalitas dan transendensi π juga bukan hasil dari estimasi poligon ini.
+
+Kita tidak membuktikan irasionalitas π dengan prosedur ini. Dua barisan poligon yang mendekati nilai sama belum menyatakan apakah limit itu rasional atau irasional.
+
+#### 5. Pecahan berlanjut
+
+Pecahan berlanjut (*continued fraction*) menyusun pembagian secara bertingkat. Bentuk sederhana dimulai dari bilangan bulat $a_0$ dan dilanjutkan oleh bilangan bulat positif $a_1,a_2,\ldots$
+
+```math
+[a_0;a_1,a_2,\ldots]
+=a_0+\cfrac1{a_1+\cfrac1{a_2+\cdots}}.
+```
+
+Untuk bentuk berhingga, kita menghitung dari bagian terdalam ke luar. Untuk bentuk takhingga, simbol tersebut baru bermakna setelah menunjukkan bahwa pecahan berhingga yang memotongnya mendekati nilai tertentu.
+
+##### 5.1 Contoh berhingga dan algoritme Euclid
+
+Hitung $[1;2,3]$. Dari dalam, $2+1/3=7/3$, sehingga
+
+```math
+[1;2,3]=1+\frac37=\frac{10}{7}.
+```
+
+Sebaliknya, untuk bilangan rasional positif, algoritme Euclid menemukan bagi bulat dan sisa. Untuk 17/5,
+
+```math
+17=3\cdot5+2,\qquad
+5=2\cdot2+1,\qquad
+2=2\cdot1.
+```
+
+Dengan membalik hasil bagi pada tiap sisa,
+
+```math
+\frac{17}5=3+\frac25
+=3+\frac1{2+1/2}=[3;2,2].
+```
+
+Algoritme berakhir karena sisa positif menurun sebagai bilangan bulat. Representasi berhingga tidak sepenuhnya unik jika bagian akhir diizinkan bernilai 1: $[a_0;\ldots,a_k]=[a_0;\ldots,a_k-1,1]$ untuk $a_k\ge2$.
+
+##### 5.2 Konvergen dan rekurensi
+
+Pecahan berhingga sampai indeks n disebut **konvergen** dalam konteks continued fraction. Kita tulis $p_n/q_n$. Kata konvergen menunjukkan arah menuju satu nilai, tetapi untuk bagian ini ia juga nama setiap pemotongan, bukan klaim bahwa semua pemotongan sama.
+
+Inisialisasi
+
+```math
+p_{-2}=0,\ p_{-1}=1,\qquad
+q_{-2}=1,\ q_{-1}=0.
+```
+
+Untuk n≥0, tetapkan
+
+```math
+p_n=a_np_{n-1}+p_{n-2},\quad
+q_n=a_nq_{n-1}+q_{n-2}.
+```
+
+Dari perkalian matriks
+
+```math
+\begin{pmatrix}a_0&1\\1&0\end{pmatrix}
+\cdots
+\begin{pmatrix}a_n&1\\1&0\end{pmatrix}
+=
+\begin{pmatrix}p_n&p_{n-1}\\q_n&q_{n-1}\end{pmatrix},
+```
+
+yang dapat dibuktikan dengan induksi, kolom pertama memberikan pembilang/penyebut pecahan berlanjut berhingga. Matriks setiap faktor merepresentasikan operasi $z\mapsto a+1/z$ pada argumen sah; untuk tahap terakhir, pembacaan nilai a_n dapat dipandang langsung sebagai kolom $(a_n,1)$, sehingga tidak perlu membuat pembagian real oleh nol.
+
+Setiap matriks faktor berdeterminan -1. Maka
+
+```math
+p_nq_{n-1}-p_{n-1}q_n=(-1)^{n+1}.
+```
+
+Untuk n≥1, kedua penyebut positif, sehingga
+
+```math
+\frac{p_n}{q_n}-\frac{p_{n-1}}{q_{n-1}}
+=\frac{(-1)^{n+1}}{q_nq_{n-1}}.
+```
+
+Selisih pemotongan berturutan berganti tanda dan magnitudonya kecil jika penyebut besar.
+
+##### 5.3 Mengapa pemotongan takhingga mendekati satu nilai
+
+Untuk n≥2, rekurensi menulis konvergen baru sebagai rata-rata berbobot dua sebelumnya:
+
+```math
+\frac{p_n}{q_n}
+=\frac{a_nq_{n-1}(p_{n-1}/q_{n-1})
++q_{n-2}(p_{n-2}/q_{n-2})}
+{a_nq_{n-1}+q_{n-2}}.
+```
+
+Bobotnya positif. Maka konvergen baru berada di antara dua konvergen sebelumnya. Dengan tanda selisih tadi, pemotongan indeks genap membentuk batas bawah yang naik; indeks ganjil membentuk batas atas yang turun. Interval yang dibentuk setiap pasangan berturutan bersarang.
+
+Untuk n≥2, $q_n\ge q_{n-1}+q_{n-2}$ dengan $q_0=1$ dan $q_1\ge1$, sehingga q_n menuju tak hingga. Lebar interval $1/(q_nq_{n-1})$ menuju nol.
+
+Kelengkapan real memastikan ada satu nilai yang berada pada semua interval bersarang; lebarnya yang menuju nol menjamin hanya satu. Ini membuktikan konvergensi continued fraction sederhana takhingga dengan koefisien positif setelah $a_0$.
+
+##### 5.4 Dua contoh terkenal
+
+Dari
+
+```math
+\sqrt2=1+(\sqrt2-1)
+=1+\frac1{1+\sqrt2},
+```
+
+dan $1+\sqrt2=2+1/(1+\sqrt2)$, kita memperoleh pola
+
+```math
+\sqrt2=[1;2,2,2,\ldots].
+```
+
+Untuk memverifikasi bahwa hasil ini adalah limit pemotongan, perhatikan bahwa $\sqrt2$ terletak di antara dua konvergen pertama 1 dan 3/2. Rekurensi lengkap dari bentuk tail yang positif menempatkan $\sqrt2$ di antara konvergen berturutan berikutnya; atau alternatifnya, gunakan bahwa pemotongan ekor memenuhi fungsi $u\mapsto1/(2+u)$ pada [0,1], yang berkontraksi, dan nilai tetapnya $\sqrt2-1$.
+
+Konvergen awal adalah 1,3/2,7/5,17/12,41/29. Setiap pasangan genap/ganjil memberi batas.
+
+Untuk rasio emas positif $\varphi=(1+\sqrt5)/2$, berlaku $\varphi=1+1/\varphi$. Maka pecahan berlanjutnya $[1;1,1,\ldots]$. Konvergen 1,2,3/2,5/3,8/5,13/8 dan seterusnya memberi rasio bilangan Fibonacci berturutan.
+
+Kita tidak menggeneralisasi bahwa setiap bilangan irasional mempunyai pola periodik dalam pecahan berlanjutnya. Periodisitas untuk irasional kuadrat merupakan hasil yang lebih khusus, dengan bukti yang tidak dibangun dalam bab ini.
+
+#### 6. Iterasi akar dan syarat titik tetap
+
+**Iterasi** adalah pengulangan penerapan aturan yang sama; dari Latin *iterare*, mengulang. Penerapan berulang suatu fungsi F dimulai dari nilai awal yang jelas:
+
+```math
+x_0=c,\qquad x_{n+1}=F(x_n).
+```
+
+Jika barisan konvergen ke L dan F cukup kontinu di L, kita dapat memperoleh $L=F(L)$. Namun persamaan titik tetap saja tidak membuktikan bahwa barisan konvergen, juga tidak menjamin memilih akar yang benar.
+
+##### 6.1 Akar bersarang yang terbukti konvergen
+
+Ambil
+
+```math
+a_0=0,\qquad a_{n+1}=\sqrt{1+a_n}.
+```
+
+Semua suku terdefinisi karena $a_0$ nonnegatif dan akar menghasilkan nonnegatif.
+
+Akan kita buktikan urutan naik dan terbatas. Pertama, $a_1=1\ge a_0$. Jika $a_n\ge a_{n-1}$, monotonitas akar positif memberi
+
+```math
+a_{n+1}=\sqrt{1+a_n}\ge
+\sqrt{1+a_{n-1}}=a_n.
+```
+
+Kedua, jika a_n≤2, maka $a_{n+1}\le\sqrt3<2$. Dengan induksi semua suku berada dalam [0,2]. Jadi barisan monoton terbatas dan konvergen ke L≥0.
+
+Dari relasi $a_{n+1}^2=1+a_n$, dengan mengambil pendekatan nilai pada polinomial, kita peroleh $L^2=1+L$. Solusi kuadrat
+
+```math
+L=\frac{1\pm\sqrt5}{2}.
+```
+
+Karena L nonnegatif, L adalah rasio emas positif.
+
+Perhatikan urutan alasan: pertama konvergensi, baru persamaan limit, lalu pemilihan akar. Jika hanya menyelesaikan persamaan kuadrat, kita belum membuktikan bahwa akar bersarang mendekati akar tersebut.
+
+##### 6.2 Iterasi kubik dengan batas eksplisit
+
+Sumber R7 Supplement VI memberi contoh iterasi
+
+```math
+x_0=0,\qquad x_{n+1}=\frac1{3-x_n^2}.
+```
+
+Periksa domain terlebih dahulu. Untuk $x\in[0,1/2]$, penyebut berada antara 11/4 dan 3. Maka
+
+```math
+\frac13\le F(x)\le\frac4{11}<\frac12.
+```
+
+F memetakan interval [0,1/2] ke dirinya sendiri. Karena F meningkat pada interval tersebut, x₁≥x₀ mengakibatkan barisan naik melalui induksi. Ia dibatasi 1/2, sehingga konvergen. Nilai L dalam interval memenuhi
+
+```math
+L(3-L^2)=1,
+\qquad L^3-3L+1=0.
+```
+
+Tidak semua akar kubik adalah hasil iterasi dari nilai awal itu. Untuk melihat keunikan titik tetap dalam interval, ambil u,v di [0,1/2]:
+
+```math
+|F(u)-F(v)|
+=\frac{|u-v||u+v|}{(3-u^2)(3-v^2)}
+\le\frac{16}{121}|u-v|.
+```
+
+Jika u dan v dua titik tetap berbeda, ketaksamaan itu akan menuntut $1\le16/121$, mustahil. Jadi hanya satu titik tetap dalam interval.
+
+Bahkan kita dapat membatasi galat iterasi. Untuk q=16/121 dan titik tetap L,
+
+```math
+|x_{n+1}-L|\le q|x_n-L|,
+\qquad
+|x_n-L|\le \frac12q^n.
+```
+
+Ini membuktikan galat berkurang setidaknya menurut batas tersebut. Kita tidak mengklaim q merupakan konstanta optimal.
+
+##### 6.3 Tidak semua iterasi konvergen
+
+Untuk $x_{n+1}=1-x_n$ dengan $x_0=0$, urutannya 0,1,0,1,... tidak memiliki limit. Fungsi itu memiliki titik tetap 1/2, tetapi keberadaannya tidak membuat semua nilai awal mengarah ke sana.
+
+Untuk $x_{n+1}=2x_n$ dan $x_0=0$, barisan konstan nol dan konvergen. Untuk x₀=1, barisan $2^n$ tidak terbatas. Nilai awal dan interval yang dipertahankan penting.
+
+Di PC 11, kita akan mengembangkan pengertian kontinuitas dan mengapa batas titik demi titik dari fungsi-fungsi tidak selalu mempertahankan sifat kontinu. Di sini fokus kita pada iterasi bilangan dengan pembuktian konvergensi spesifik.
+
+#### 7. Latihan bertahap
+
+##### A. Faktorial, e dan aproksimasi
+
+1. Hitung $S_3$ dan $S_4$ sebagai pecahan.
+2. Hitung $S_6$ sebagai pecahan, kemudian tulis interval pembatas untuk e.
+3. Berapa batas ekor setelah suku $1/7!$?
+4. Jika m=9, periksa apakah batas ekor kurang dari $10^{-6}$.
+5. Dengan menggunakan $S_5$, apakah interval pembatas menjamin pembulatan e sampai tiga desimal? Jelaskan.
+6. Buktikan $e<3$ menggunakan ketaksamaan $k!\ge2^{k-1}$ untuk k≥1, dengan ketaksamaan ketat setidaknya pada satu suku.
+7. Jelaskan mengapa $m!S_m$ bulat untuk setiap m bulat taknegatif.
+8. Andaikan e=p/15. Gunakan m tertentu untuk menunjukkan kontradiksi faktorial. Tidak perlu mengetahui p.
+9. Mengapa pembuktian bahwa e irasional tidak membuktikan e transendental?
+10. Untuk r=2, tulis pembatas pada $(1+2/n)^n$ dari prinsip bagian 3 ketika n genap. Apa nilai limitnya?
+11. Untuk r=-1 dan n>1, tulis kembali $(1-1/n)^{-n}$ dalam bentuk faktor majemuk positif. Apa nilai yang didekati bentuk awalnya?
+12. Jelaskan mengapa basis $1+r/n$ harus positif bagi argumen laju majemuk umum (walaupun pangkat n bulat).
+
+##### B. Aproksimasi pi
+
+13. Untuk poligon dalam dan luar n=4 pada lingkaran satuan, hitung $L_4$ dan $U_4$ tanpa kalkulator trig.
+14. Untuk n=6, turunkan panjang sisi dalam dan setengah keliling luar dari segitiga siku-siku.
+15. Untuk n=8, gunakan rumus akar setengah sudut dari persegi. Tentukan panjang sisi dan $L_8$.
+16. Untuk n=8, hitung $t_8$ dari $t_4=1$ dan tentukan $U_8$.
+17. Buktikan $L_{2n}>L_n$ dari identitas sudut ganda.
+18. Buktikan $U_{2n}<U_n$ dengan rumus tangen ganda.
+19. Pilih jumlah sisi dengan batas lebar interval kurang dari 0,01 menggunakan $64/n^2$. Berikan satu pilihan pangkat dua.
+20. Untuk n=12, gunakan $2-\sqrt3$ sebagai tangen dan tulis interval pembatas π dalam bentuk eksak.
+21. Jelaskan mengapa sebuah batas interval π yang semakin sempit tidak dengan sendirinya membuktikan irasionalitasnya.
+
+##### C. Pecahan berlanjut dan iterasi
+
+22. Ubah $[2;3,4]$ menjadi pecahan.
+23. Ubah 29/12 ke pecahan berlanjut melalui algoritme Euclid.
+24. Hitung lima konvergen pertama $[2;1,1,1,\ldots]$ dengan rekurensi.
+25. Untuk $[1;3,3,3,\ldots]$, hitung empat konvergen pertama dan interval berdasarkan dua yang terakhir.
+26. Buktikan bahwa determinan dua konvergen berturutan bernilai mutlak 1 dengan rekurensi.
+27. Hitung lima konvergen pertama $[1;2,2,\ldots]$. Beri batas √2 dari dua yang terakhir.
+28. Untuk $\varphi=[1;1,\ldots]$, gunakan persamaan titik tetap dan pilih akar yang sah.
+29. Dengan $x_0=0$ dan $x_{n+1}=\sqrt{2+x_n}$, buktikan urutan naik dan dibatasi 2, lalu temukan limit.
+30. Untuk iterasi $x_{n+1}=1/(3-x_n^2)$ dan $x_0=0$, hitung $x_1$ dan $x_2$ secara eksak.
+31. Gunakan batas q=16/121 untuk memperkirakan galat sesudah tiga iterasi pada soal 30.
+32. Berikan contoh fungsi yang mempunyai titik tetap tetapi iterasi dari suatu nilai awal tidak konvergen.
+33. Untuk $x_{n+1}=(x_n+3)/2$ dan $x_0=0$, temukan bentuk eksplisit serta limit; buktikan rumus dengan induksi.
+34. Mengapa menyelesaikan $L=\sqrt{1+L}$ tidak cukup untuk membuktikan bahwa akar bersarang yang bersangkutan mempunyai limit?
+35. Untuk $F(x)=1/(2+x)$ di [0,1], buktikan $|F(u)-F(v)|\le |u-v|/4$. Gunakan untuk menjelaskan konvergensi nilai ekor pecahan berlanjut √2.
+36. Jelaskan kapan kita boleh menggunakan pembagian dalam rekurensi $x_{n+1}=1/(3-x_n^2)$. Apakah setiap nilai awal real sah untuk semua iterasi?
+
+#### 8. Evaluasi penguasaan
+
+1. Hitung jumlah faktorial hingga $1/5!$ dan interval jaminan untuk e. Bandingkan dengan batas bila dihentikan pada m=4.
+2. Tunjukkan dengan argumen faktorial bahwa e tidak mungkin berbentuk p/8.
+3. Jika $r=3$ dan n kelipatan 3, tuliskan $(1+3/n)^n$ dengan barisan $B_m=(1+1/m)^m$. Deduksi limit dengan alasan.
+4. Hitung $L_8$ dan $U_8$ dalam akar kuadrat. Jelaskan mengapa keduanya mengapit π.
+5. Pilih n=128. Apakah rumus $64/n^2$ menjamin lebar interval π kurang dari 0,005? Tunjukkan.
+6. Ubah 43/19 ke pecahan berlanjut melalui Euclid, lalu hitung kembali nilainya dari bentuk berlanjut.
+7. Untuk pecahan berlanjut $[0;2,2,\ldots]$, tentukan empat konvergen pertama dan nilai yang didekati dengan persamaan titik tetap serta argumen kontraksi.
+8. Buktikan bahwa pada continued fraction sederhana takhingga, penyebut konvergen tidak mungkin tetap terbatas.
+9. Untuk akar bersarang $x_{n+1}=\sqrt{3+x_n}$ dari $x_0=0$, buktikan konvergensi dengan batas 3 dan temukan nilai limit.
+10. Bandingkan $x_{n+1}=1-x_n$ dari $x_0=0$ dan x₀=1/2. Apakah nilai titik tetap saja memprediksi perilaku keduanya dengan benar?
+
+#### 9. Pembahasan latihan
+
+##### A. Faktorial, e dan aproksimasi
+
+1. $S_3=8/3$, $S_4=65/24$.
+2. $S_6=(163/60)+1/720=1957/720$. Jadi $1957/720<e<1957/720+1/4320$.
+3. $7!=5040$, sehingga batas $1/(7\cdot5040)=1/35280$.
+4. $9!=362880$, sehingga batas $1/(9\cdot362880)=1/3265920<10^{-6}$.
+5. Tidak. Interval $(2.716666\ldots,2.718333\ldots)$ menyeberangi batas pembulatan pada tiga desimal. Perlu m lebih besar atau batas ekor lebih tajam.
+6. Induksi: dari $k!\ge2^{k-1}$ dan k+1≥2, didapat $(k+1)!\ge2^k$. Ketaksamaan ketat untuk k≥3. Jumlah semua suku terbalik dibatasi oleh $1+\sum_{k=1}^\infty 2^{-(k-1)}=3$. Karena misalnya suku 1/3! lebih kecil dari batas 1/4, selisih positif tetap, sehingga e<3.
+7. $m!S_m=\sum_{k=0}^m m!/k!$. Setiap hasil bagi ialah produk bilangan bulat k+1 sampai m (atau 1 jika k=m).
+8. Pilih m=15. Karena 15 membagi 15!, $m!e$ bulat, begitu juga $m!S_m$. Selisih di antara 0 dan $1/m=1/15$, tidak mungkin bulat.
+9. Irasional hanya berarti bukan pecahan rasional. Bilangan √2 irasional tetapi akar polinomial $x^2-2$ berkoefisien bulat, jadi tidak transendental. Sifat lebih kuat memerlukan bukti tambahan.
+10. Jika n=2m, maka $(1+2/n)^n=((1+1/m)^m)^2=B_m^2$. Karena $B_m\to e$, limit $e^2$ (perkalian bilangan mendekati e sah karena faktor terbatas).
+11. $(1-1/n)^{-n}=(1+1/(n-1))^n=B_{n-1}^{n/(n-1)}$ mendekati e. Basis awal positif; bentuk awal kebalikan dari bentuk tersebut, sehingga mendekati 1/e.
+12. Untuk n besar relatif terhadap |r|, $1+r/n>0$. Pembuktian memakai eksponen real dan monotonitas pangkat pada basis positif. Jika basis nol atau negatif, hukum pangkat real tersebut tidak selalu berlaku; kasus awal yang finit tidak menentukan limit.
+
+##### B. Aproksimasi pi
+
+13. $L_4=4\sin(\pi/4)=2\sqrt2$. $U_4=4\tan(\pi/4)=4$.
+14. Setengah sisi dalam $\sin(\pi/6)=1/2$, sisi dalam 1. Setengah sisi luar $\tan(\pi/6)=1/\sqrt3$, jadi $U_6=6/\sqrt3=2\sqrt3$.
+15. Sisi dalam $s_8=\sqrt{2-\sqrt2}$ dari rumus setengah sudut. $L_8=4s_8=4\sqrt{2-\sqrt2}$.
+16. $t_8=1/(1+\sqrt2)=\sqrt2-1$, sehingga $U_8=8(\sqrt2-1)$.
+17. Dengan $\theta=\pi/n$, $L_n=n\sin\theta=2n\sin(\theta/2)\cos(\theta/2)=L_{2n}\cos(\theta/2)<L_{2n}$.
+18. $U_n=n\tan\theta=2n\tan(\theta/2)/(1-\tan^2(\theta/2))$. Penyebut positif kurang dari satu, jadi $U_n>2n\tan(\theta/2)=U_{2n}$.
+19. Perlu n²>6400, n>80. Pilih n=128, sehingga $64/n^2=1/256<0.01$.
+20. Batas eksak $3(\sqrt6-\sqrt2)<\pi<12(2-\sqrt3)$.
+21. Bilangan rasional juga dapat diperkirakan oleh interval bersarang yang lebarnya menuju nol. Prosedur tersebut menjelaskan letak target, tidak menguji apakah ia memiliki representasi sebagai pecahan.
+
+##### C. Pecahan berlanjut dan iterasi
+
+22. $[2;3,4]=2+1/(3+1/4)=2+4/13=30/13$.
+23. $29=2\cdot12+5$, $12=2\cdot5+2$, $5=2\cdot2+1$, $2=2\cdot1$, sehingga $[2;2,2,2]$.
+24. Pembilang/penyebut berturut-turut 2/1,3/1,5/2,8/3,13/5.
+25. Konvergen 1/1,4/3,13/10,43/33. Batas terakhir $13/10$ dan $43/33$, dengan lebar $1/(10\cdot33)$.
+26. Tulis $D_n=p_nq_{n-1}-p_{n-1}q_n$. Rekurensi memberi $D_n=p_{n-2}q_{n-1}-p_{n-1}q_{n-2}=-D_{n-1}$. Pada n=0, $D_0=-1$. Maka $D_n=(-1)^{n+1}$, magnitudo 1.
+27. Konvergen 1,3/2,7/5,17/12,41/29. Dua yang terakhir memberi $41/29<\sqrt2<17/12$. Verifikasi alternatif: kuadrat 41/29 lebih kecil dari 2 karena 1681<1682; kuadrat 17/12 lebih besar karena 289>288.
+28. Ekor identik memberi $\varphi=1+1/\varphi$. Kalikan φ positif, $\varphi^2-\varphi-1=0$. Pilih $(1+\sqrt5)/2$ karena konvergen positif dan batas 1 sampai 2.
+29. $x_1=\sqrt2>x_0$. F(x)=√(2+x) meningkat di [0,2] dan memetakan [0,2] kembali ke [0,2], sebab √(2+2)=2. Jadi naik terbatas. Limit memenuhi $L^2=2+L$, akar 2 atau -1; L≥0 sehingga 2.
+30. $x_1=1/3$, $x_2=1/(3-1/9)=9/26$.
+31. Dari estimasi galat bagian 6.2, $|x_3-L|\le\frac12(16/121)^3$.
+32. F(x)=1-x mempunyai titik tetap x=1/2. Dari $x_0=0$, urutan 0,1,0,1,... divergen. Ini penyangkal terhadap klaim semua iterasi konvergen jika titik tetap ada.
+33. Bentuk eksplisit $x_n=3(1-2^{-n})$. Pada n=0, hasil nol. Jika rumus benar pada n, maka $(x_n+3)/2=3(1-2^{-(n+1)})$. Karena $2^{-n}\to0$, limit 3.
+34. Persamaan itu hanya kondisi perlu bagi limit yang ada dan nonnegatif. Kita harus memastikan barisan terdefinisi, konvergen, dan operasi akar dapat diterapkan pada limit; bukti monoton terbatas memenuhi syarat tersebut pada contoh ini.
+35. $|F(u)-F(v)|=|u-v|/((2+u)(2+v))\le|u-v|/4$. F menjaga [0,1] dan memiliki titik tetap α=√2-1 di dalam interval. Dari $|x_{n+1}-\alpha|\le|x_n-\alpha|/4$, induksi menghasilkan galat paling besar $4^{-n}|x_0-\alpha|$. Jadi ekor mendekati α, dan pecahan penuh mendekati 1+α=√2.
+36. Setiap langkah harus memenuhi $3-x_n^2\ne0$. Nilai awal ±√3 langsung tidak sah. Ada pula nilai awal lain yang suatu saat dapat menghasilkan nilai terlarang; interval [0,1/2] dipilih untuk menjamin semua iterasi sah.
+
+#### 10. Pembahasan evaluasi penguasaan
+
+1. $S_5=163/60$. Interval $(163/60,\,163/60+1/600)$. Untuk m=4, $S_4=65/24$ dan lebar $1/96$; interval m=5 jauh lebih sempit.
+2. Jika e=p/8, pilih m=8. Bilangan $8! e$ dan $8! S_8$ keduanya bulat. Selisih $8!(e-S_8)$ lebih dari 0 dan kurang dari 1/8, kontradiksi.
+3. Jika n=3m, maka $(1+3/n)^n=(1+1/m)^{3m}=B_m^3$. Karena $B_m\to e$ dan pangkat tiga kontinu (identitas selisih kubik dan keterbatasan), limit $e^3$.
+4. $L_8=4\sqrt{2-\sqrt2}$ dan $U_8=8(\sqrt2-1)$. Poligon dalam memiliki sisi 2sin(π/8), poligon luar 2tan(π/8); ketaksamaan $\sin\theta<\theta<\tan\theta$ mengapit π.
+5. $64/128^2=1/256=0.00390625<0.005$. Ya, jaminan cukup.
+6. $43=2(19)+5$, $19=3(5)+4$, $5=1(4)+1$, $4=4(1)$. Bentuk $[2;3,1,4]$. Dari dalam: $1+1/4=5/4$, $3+4/5=19/5$, $2+5/19=43/19$.
+7. Konvergen 0,1/2,2/5,5/12. Ekor memenuhi $u=1/(2+u)$ dengan akar positif $\sqrt2-1$. Fungsi kontraksi pada [0,1] dengan konstanta 1/4, sehingga pemotongan yang mulai dari 0 mendekati akar itu.
+8. Karena semua a_n≥1 untuk n≥1, $q_n\ge q_{n-1}+q_{n-2}$. $q_0=1$ dan $q_1\ge1$; selanjutnya setiap dua langkah paling sedikit menggandakan penyebut awal pasangan karena barisan tidak menurun. Maka penyebut membesar tanpa batas.
+9. F meningkat pada [0,3] dan memetakan interval itu ke dalamnya, karena $\sqrt{3+3}=\sqrt6<3$. x₁≥x₀, sehingga urutan naik dan bounded. Limit L≥0 memenuhi $L^2=3+L$, jadi $L=(1+\sqrt{13})/2$.
+10. Dari 0, nilai bergantian 0 dan 1, tidak konvergen. Dari 1/2, nilai tetap 1/2 untuk semua n. Persamaan titik tetap sama tidak membedakan basin awal. Karena itu titik tetap perlu dipisahkan dari bukti konvergensi iterasi.
+
+#### 11. Kredit dan titik berhenti
+
+R7 Courant–Robbins, *What Is Mathematics?*, VI §2 hlm.289–303 (PDF314–328), Supplement VI hlm.322–328 (PDF347–353), dan Appendix hlm.537–538 (PDF562–563), menjadi sumber untuk definisi e dari jumlah parsial, estimasi dan irasionalitas e, poligon dalam/luar serta rumus akar bersarang, continued fractions √2/rasio emas, dan iterasi akar serta kubik. Pemaparan dan latihan dibuat baru, dengan estimasi eksplisit dan pembuktian kondisi konvergensi, termasuk kontraksi kubik pada interval yang dipertahankan.
+
+R3 *Calculus Made Easy*, Bab XIV hlm.150–156, diperiksa langsung pada PC6 untuk konteks pemajemukan. Limit majemuk laju umum dibuktikan sekarang dengan pengapitan; deret eksponensial argumen real sembarang serta rumus Leibniz, jumlah kuadrat balik dan produk Wallis masih menunggu teori deret. Sifat irasionalitas π, transendensi π dan e, serta teorema umum periodic continued fraction tidak diklaim telah dibuktikan. Supplement VI mengenai limit pointwise dan peran kontinuitas ditangani pada PC11.
+
+Sebelum menuju evaluasi integratif, pastikan Anda dapat membedakan nilai pasti, batas galat, dan perkiraan; menurunkan ketaksamaan poligon tanpa kalkulator π; membaca rekurensi konvergen serta membuktikan interval bersarang; dan tidak menyimpulkan konvergensi iterasi hanya dari adanya titik tetap.
+
+[Kembali ke peta Precalculus](books/precalculus/README.md).
+
+### Bab PC 10.1 E — Evaluasi penguasaan bilangan kompleks, barisan, dan konvergensi
+
+Bab PC 10 menghubungkan beberapa dunia matematika: bilangan kompleks sebagai perluasan bilangan real, rotasi dan akar kesatuan; barisan dan jumlah berhingga; konvergensi dan jumlah takhingga; serta nilai yang dapat didefinisikan melalui proses pendekatan.
+
+Evaluasi ini tidak meminta hafalan banyak rumus tanpa alasan. Anda perlu menunjukkan mengapa solusi lengkap, mengapa batas galat berlaku, dan mengapa sebuah proses konvergen atau tidak. Sebagian materi akan diperdalam kembali di kalkulus dan linear algebra, tetapi semua soal dapat dikerjakan dengan fondasi yang telah diajarkan.
+
+#### 1. Petunjuk pengerjaan
+
+Ada 28 soal utama, empat poin tiap soal, total 112. Empat soal tantangan opsional menyusul. Kerjakan tanpa melihat kunci terlebih dahulu.
+
+Gunakan notasi $i^2=-1$. Argumen bilangan kompleks hanya didefinisikan untuk bilangan tidak nol, dan sudut berbeda kelipatan $2\pi$ mewakili arah sama. Pada barisan, sebutkan indeks awal dan pastikan semua rekursi terdefinisi. Pada deret, buat jumlah parsial terlebih dahulu dan jangan membagi atau menukar limit tanpa syarat.
+
+#### 2. Soal utama (28 soal)
+
+##### Bagian A — bilangan kompleks dan akar
+
+1. Untuk $z=3-4i,w=-2+i$, hitung z+w, zw, konjugat z dan modulus z.
+2. Tentukan $1/(2-3i)$ dalam bentuk a+bi. Periksa dengan perkalian kompleks.
+3. Tulis $z=-\sqrt3+i$ dalam bentuk polar dengan argumen pada $[0,2\pi)$. Hitung $z^3$.
+4. Gunakan De Moivre untuk memperoleh $z^{-2}$ bila $z=2(\cos(\pi/6)+i\sin(\pi/6))$. Jelaskan mengapa z tidak boleh nol.
+5. Cari seluruh akar kubik kompleks dari -8. Jelaskan mengapa daftar itu lengkap dan akar-akarnya berbeda.
+6. Untuk $\omega=\cos(2\pi/5)+i\sin(2\pi/5)$, tunjukkan $1+\omega+\omega^2+\omega^3+\omega^4=0$. Dari sana, turunkan nilai eksak $\cos(2\pi/5)$.
+7. Untuk titik kompleks $a=1,b=i,c=-1,d=-i$, hitung rasio silang $(a-c)(b-d)/((a-d)(b-c))$. Jelaskan hubungannya dengan sudut modulo $\pi$, dengan syarat penyebut tidak nol.
+8. Polinomial real $P(x)=x^4+2x^2+1$. Faktorkan ke faktor linear kompleks, tentukan multiplikitas dan hubungkan dengan aturan konjugasi. Apakah perhitungan ini merupakan bukti Fundamental Theorem of Algebra untuk seluruh polinomial kompleks?
+
+##### Bagian B — barisan, induksi dan jumlah berhingga
+
+9. Barisan didefinisikan $a_0=5$ dan $a_{n+1}=2a_n-3$. Hitung empat suku awal, temukan rumus eksplisit dan buktikan dengan induksi.
+10. Barisan aritmetika dengan $a_1=7$ dan selisih -3. Hitung $a_{12}$ dan jumlah dua belas suku.
+11. Hitung jumlah berhingga $5+5(-2)+5(-2)^2+\cdots+5(-2)^5$. Jelaskan mengapa rumus jumlah berhingga tidak membutuhkan |r|<1.
+12. Hitung $\sum_{k=1}^{n}1/(k(k+2))$ melalui pemisahan pecahan dan teleskopik. Untuk n≥2, tuliskan hasil sebagai empat suku batas.
+13. Jika $b_n=2n^2-3n+4$, hitung beda pertama dan beda kedua. Jelaskan apa yang ditunjukkan beda kedua tentang derajat polinomial.
+14. Diberikan $a_n=\omega^n$ dengan $\omega$ akar kesatuan pangkat empat yang bukan 1 atau -1 dan $\operatorname{Im}(\omega)>0$. Hitung jumlah $a_0$ sampai $a_7$.
+15. Buktikan dengan definisi epsilon–N bahwa $a_n=(2n+1)/(n+4)$ mendekati 2. Berikan N yang eksplisit.
+16. Barisan $c_n=n/(n+1)$, n≥1. Buktikan naik, terbatas, konvergen, dan temukan limit. Bedakan bukti keberadaan limit dari identifikasi nilainya.
+
+##### Bagian C — konvergensi, deret dan estimasi
+
+17. Tunjukkan $d_n=(-1)^n/(n+2)$ konvergen ke 0, sedangkan $(-1)^n$ divergen. Berikan bukti, bukan pernyataan dari grafik.
+18. Gunakan ketaksamaan Bernoulli untuk membuktikan bahwa $7^{1/n}$ mendekati 1.
+19. Hitung $\sum_{n=0}^{\infty}3(-1/4)^n$ dari jumlah parsial dan limit geometrik. Apa yang terjadi untuk rasio +1 dan -1?
+20. Ubah desimal $0.2\overline{36}$ menjadi pecahan menggunakan perkalian 10 dan 100 serta pengurangan.
+21. Dua pelari ideal bergerak saling mendekat dengan jarak awal 60 m, laju masing-masing 2 m/s dan 3 m/s. Seekor objek simulasi bergerak bolak-balik di antara mereka dengan laju 8 m/s, tanpa waktu tunggu dan mulai di posisi pelari pertama. Hitung total waktu sebelum mereka bertemu dan panjang lintasan benda. Jelaskan mengapa jumlah lintasan kecil takhingga tidak berarti waktunya takhingga.
+22. Buktikan deret $\sum_{n=1}^{\infty}1/(2n-1)$ divergen dengan perbandingan terhadap harmonik. Mengapa suku yang menuju nol bukan syarat cukup konvergensi?
+23. Untuk deret kebalikan bilangan bulat positif yang dalam basis 10 **tidak mengandung digit 4**, berikan batas atas jumlah seluruh suku menggunakan kelompok panjang digit. Jangan menghitung jumlah persis.
+24. Hitung $\sum_{n=1}^\infty n/3^n$ dengan identitas jumlah berbobot (tanpa turunan). Sebutkan persyaratan yang membuat pengurangan dan limit sah.
+
+##### Bagian D — e, pi, pecahan berlanjut, dan iterasi
+
+25. Hitung $S_5$ bagi e dan batas galat eksplisitnya. Jelaskan secara singkat bagaimana batas ekor membuktikan irasionalitas e.
+26. Hitung $L_6$ dan $U_6$ untuk pendekatan π. Buktikan bahwa menggandakan jumlah sisi menghasilkan interval pembatas yang lebih sempit.
+27. Ubah 31/13 ke pecahan berlanjut berhingga. Gunakan algoritme Euclid, kemudian pulihkan pecahan dari bentuk tersebut.
+28. Untuk $x_0=0$ dan $x_{n+1}=\sqrt{5+x_n}$, buktikan konvergensi dengan batas atas 3 (atau pilih batas lain yang sah), kemudian tentukan limit. Jelaskan mengapa menyelesaikan persamaan titik tetap saja belum cukup.
+
+#### 3. Tantangan opsional
+
+**T1.** Cari seluruh akar kompleks pangkat enam dari 64. Tunjukkan jumlah semua akar nol dengan jumlah geometri, dan jelaskan syarat bahwa rasio yang digunakan bukan 1.
+
+**T2.** Misalkan barisan $b_n$ konvergen dan seluruh sukunya memenuhi $0<b_n<1$. Apakah limit harus ketat di antara 0 dan 1? Beri dua penyangkal yang berbeda. Lalu buktikan jika $b_n$ berada di interval tertutup $[a,b]$ untuk semua n, bahwa limit juga berada di sana.
+
+**T3.** Untuk basis 5, pertimbangkan deret kebalikan semua bilangan bulat positif yang tidak mengandung digit 2 dalam representasi basis 5. Buktikan konvergensi dengan mengelompokkan sesuai panjang representasi dan berikan batas atas.
+
+**T4.** Ambil $F(x)=1/(4+x)$ untuk $0\le x\le1$, dengan iterasi $x_0=0$. Buktikan F mempertahankan interval, merupakan kontraksi dengan konstanta 1/16, dan temukan titik tetap positif. Berikan batas galat sesudah n iterasi.
+
+#### 4. Pembahasan Bagian A
+
+**1.** Penjumlahan komponen memberi $1-3i$. Perkalian
+
+```math
+(3-4i)(-2+i)=-6+3i+8i-4i^2=-2+11i.
+```
+
+Konjugat z=3+4i dan modulus √(9+16)=5.
+
+**2.** Kalikan pembilang dan penyebut dengan konjugat 2+3i.
+
+```math
+\frac1{2-3i}=\frac{2+3i}{4+9}=\frac2{13}+\frac3{13}i.
+```
+
+Perkalian dengan 2−3i memberi 1, sehingga invers benar.
+
+**3.** Modulus $|z|=\sqrt{3+1}=2$. Karena komponen real negatif dan imajiner positif, argumen $5\pi/6$. Maka
+
+```math
+z^3=8\left(\cos(5\pi/2)+i\sin(5\pi/2)\right)=8i.
+```
+
+**4.** De Moivre berlaku untuk bilangan bukan nol dan eksponen bulat negatif melalui invers pangkat positif.
+
+```math
+z^{-2}=\frac14\left(\cos(-\pi/3)+i\sin(-\pi/3)\right)
+=\frac18-\frac{\sqrt3}8i.
+```
+
+Jika z nol, pangkat negatif meminta invers nol yang tidak terdefinisi.
+
+**5.** Tulis -8 dengan modulus 8 dan argumen $\pi$. Akar kubik mempunyai modulus 2 dan argumen $(\pi+2k\pi)/3$ untuk k=0,1,2. Maka akar $1+\sqrt3 i$, -2, dan $1-\sqrt3 i$. Ketiga argumen berbeda modulo $2\pi$, dan setiap akar harus memiliki modulus serta argumen tersebut; daftar lengkap.
+
+**6.** Karena $\omega^5=1$ dan $\omega\ne1$, jumlah geometri berhingga $(1-\omega^5)/(1-\omega)$ sama dengan nol.
+
+Bagi persamaan jumlah akar dengan $\omega^2$:
+
+```math
+(\omega^2+\omega^{-2})+(\omega+\omega^{-1})+1=0.
+```
+
+Ambil $c=\cos(2\pi/5)$. Maka $\omega+\omega^{-1}=2c$, dan $\omega^2+\omega^{-2}=2\cos(4\pi/5)=4c^2-2$. Hasilnya $4c^2+2c-1=0$. Karena sudut $2\pi/5$ berada di kuadran I, c positif, yaitu $(\sqrt5-1)/4$.
+
+**7.** Pembilang $(1-(-1))(i-(-i))=4i$. Penyebut $(1+i)(1+i)=2i$. Rasio sama dengan 2, real positif. Argumen hasil bagi adalah 0 modulo $2\pi$; secara umum rasio real taknol berarti perbedaan argumen terkait 0 modulo $\pi$. Empat titik berbeda dan berada pada lingkaran satuan, sehingga hubungan sudut yang diselidiki memang berlaku.
+
+**8.** $P(x)=(x^2+1)^2=(x-i)^2(x+i)^2$. Akar i dan -i masing-masing multiplikitas dua dan berpasangan konjugat; ini sesuai koefisien real. Faktorisasi spesifik ini bukan bukti bahwa setiap polinomial kompleks nonkonstan mempunyai akar.
+
+#### 5. Pembahasan Bagian B
+
+**9.** Suku awal 5,7,11,19. Perhatikan selisih dari 3 berlipat dua: $a_{n+1}-3=2(a_n-3)$. Maka $a_n=3+2^{n+1}$. Pada n=0 hasil 5; jika benar pada n, $2a_n-3=3+2^{n+2}$, sehingga induksi sah.
+
+**10.** $a_{12}=7+11(-3)=-26$. Jumlah $S_{12}=12(7-26)/2=-114$.
+
+**11.** Jumlah
+
+```math
+5\frac{1-(-2)^6}{1-(-2)}
+=\frac{5(1-64)}3=-105.
+```
+
+Identitas jumlah berhingga diperoleh dengan aljabar dan berlaku untuk rasio tak sama 1. Syarat |r|<1 diperlukan ketika ingin limit takhingga menuju jumlah real tertentu, bukan ketika jumlah berhenti pada enam suku.
+
+**12.** Karena
+
+```math
+\frac1{k(k+2)}=\frac12\left(\frac1k-\frac1{k+2}\right),
+```
+
+penjumlahan menyisakan
+
+```math
+\frac12\left(1+\frac12-\frac1{n+1}-\frac1{n+2}\right).
+```
+
+Semua suku bagian tengah batal untuk n≥2. Rumus juga benar pada n=1 melalui substitusi langsung.
+
+**13.** $b_{n+1}-b_n=4n-1$. Beda kedua 4. Beda pertama polinomial linear, kedua konstan taknol, sesuai derajat dua; beda ketiga nol.
+
+**14.** Akar yang dipilih adalah i. Suku-sukunya berulang 1,i,-1,-i; setiap blok empat menjumlah 0. Maka delapan suku menjumlah nol. Dapat pula memakainya sebagai jumlah geometri dengan rasio i≠1 dan i⁸=1.
+
+**15.** Untuk n≥1,
+
+```math
+\left|\frac{2n+1}{n+4}-2\right|
+=\frac7{n+4}\le\frac7n.
+```
+
+Untuk setiap $\varepsilon>0$, pilih bilangan bulat $N>7/\varepsilon$. Maka jika n≥N, galat <ε. Pernyataan kuantifier membuktikan konvergensi, bukan sekadar menduga nilai batas.
+
+**16.** $c_{n+1}-c_n=1/((n+1)(n+2))>0$ dan c_n<1. Prinsip monoton terbatas pada bilangan real memberi keberadaan limit. Karena $1-c_n=1/(n+1)$, dari batas sederhana kita identifikasi limitnya 1. Peran teorema adalah keberadaan; perhitungan memberi nilai.
+
+#### 6. Pembahasan Bagian C
+
+**17.** Galat $|d_n|=1/(n+2)$ menjadi kurang dari ε dengan n≥N>1/ε, sehingga d_n→0. Untuk $(-1)^n$, suku genap 1, ganjil -1. Jika ada limit L, untuk ε=1/2, semua suku cukup jauh harus di interval yang sama sepanjang 1 di sekitar L; tidak mungkin memuat keduanya. Maka divergen.
+
+**18.** Tulis $7^{1/n}=1+c_n$ dengan c_n>0. Bernoulli memberi $7=(1+c_n)^n\ge1+nc_n$, sehingga $0<c_n\le6/n$. Pilih n cukup besar supaya $6/n<\varepsilon$. Maka akar pangkat n mendekati 1.
+
+**19.** Jumlah parsial sampai indeks n ialah $3(1-(-1/4)^{n+1})/(1+1/4)$. Pangkat rasio menuju nol karena $|-1/4|<1$, jadi hasil $3/(5/4)=12/5$. Untuk rasio +1 dengan suku awal 3, jumlah parsial tumbuh tanpa batas; untuk -1, jumlah parsial bergantian 3 dan 0, tidak konvergen.
+
+**20.** Misal x=0,2363636... . Maka 10x=2,363636... dan 1000x=236,363636... . Kurangkan: 990x=234, sehingga $x=234/990=13/55$. Perkalian dan pengurangan sah karena desimal berulang didefinisikan oleh jumlah geometri yang konvergen.
+
+**21.** Laju mendekat 5 m/s, waktu sampai bertemu 12 detik. Benda ideal bergerak terus pada laju 8 m/s, sehingga total jarak 96 m. Setiap lintasan merupakan bagian waktu; jumlah panjangnya dibatasi laju kali total waktu. Model mengabaikan waktu balik arah dan mengasumsikan laju tetap. Tidak menyatakan benda fisik sungguh dapat melakukan jumlah pembalikan takhingga.
+
+**22.** Karena $2n-1<2n$, kita punya $1/(2n-1)>1/(2n)$. Jumlah parsial deret ganjil melebihi setengah jumlah parsial harmonik, yang divergen melalui pengelompokan blok. Kedua suku menuju nol, tetapi jumlah tetap divergen. Jadi syarat itu perlu bagi konvergensi deret, bukan cukup.
+
+**23.** Pada bilangan k digit tanpa 4, digit pertama memiliki delapan kemungkinan (1–9 kecuali 4), sisa masing-masing sembilan (0–9 kecuali 4). Banyaknya $8\cdot9^{k-1}$. Setiap bilangan k digit sekurang-kurangnya $10^{k-1}$, sehingga jumlah kontribusi kelompok tak lebih dari $8(9/10)^{k-1}$. Jumlah batas geometrik seluruh k adalah $8/(1-9/10)=80$. Deret nonnegatif dibatasi, sehingga jumlah parsial monoton terbatas dan konvergen.
+
+**24.** Untuk |r|<1, tetapkan jumlah berhingga $T_N=\sum_{n=1}^N nr^n$. Kurangkan rT_N dari T_N:
+
+```math
+(1-r)T_N=\sum_{n=1}^N r^n-Nr^{N+1}.
+```
+
+Saat N membesar, jumlah geometri mendekati $r/(1-r)$ dan $Nr^{N+1}\to0$ karena |r|<1 (dibuktikan pada latihan barisan berbobot). Maka $T=r/(1-r)^2$. Dengan r=1/3, hasil $(1/3)/(2/3)^2=3/4$. Semua pengurangan dilakukan pada jumlah berhingga sebelum mengambil limit.
+
+#### 7. Pembahasan Bagian D
+
+**25.** $S_5=163/60$ dan $0<e-S_5<1/600$. Jika e=p/q, pilih m≥max(q,2). Bilangan $m!e$ dan $m!S_m$ harus bulat, sehingga selisihnya bulat. Tetapi batas $0<m!(e-S_m)<1/m<1$ menghasilkan kontradiksi. Jadi e irasional.
+
+**26.** $L_6=3$ dan $U_6=2\sqrt3$. Untuk setiap n≥3, tetapkan $\theta=\pi/n$. Karena $L_n=L_{2n}\cos(\theta/2)$ dengan faktor antara nol dan satu, $L_n<L_{2n}$. Dan $U_n=U_{2n}/(1-\tan^2(\theta/2))$, penyebut di antara nol dan satu, sehingga $U_{2n}<U_n$. Kedua batas selalu mengapit π, jadi interval lebih sempit.
+
+**27.** $31=2(13)+5$, $13=2(5)+3$, $5=1(3)+2$, $3=1(2)+1$, $2=2(1)$. Bentuknya $[2;2,1,1,2]$. Hitung dari belakang: $1+1/2=3/2$, kemudian $1+2/3=5/3$, kemudian $2+3/5=13/5$, akhirnya $2+5/13=31/13$.
+
+**28.** F(x)=√(5+x) pada [0,3] menghasilkan nilai antara √5 dan √8<3. Karena $x_1>x_0$ dan F meningkat, dengan induksi barisan naik; batas 3 juga berlaku melalui induksi. Jadi limit L ada dan nonnegatif. Dari $L^2=5+L$ diperoleh $L=(1+\sqrt{21})/2$ (akar lain negatif). Persamaan titik tetap sendiri hanya memberi kandidat; pembuktian monoton terbatas menjamin bahwa iterasi mencapai limit.
+
+#### 8. Pembahasan tantangan
+
+**T1.** Modulus setiap akar adalah $64^{1/6}=2$. Argumen $k\pi/3$ untuk k=0,…,5. Keenam akar berbeda dan lengkap. Ambil $\zeta=\cos(\pi/3)+i\sin(\pi/3)$. Akarnya $2\zeta^k$; jumlah $2(1-\zeta^6)/(1-\zeta)=0$ karena $\zeta^6=1,\zeta\ne1$. Perhatikan bahwa rasio 1 akan melarang pembagian dengan $1-\zeta$ pada metode ini.
+
+**T2.** Penyangkal limit bawah: $b_n=1/(n+1)$ untuk n≥1 mendekati 0. Penyangkal limit atas: $b_n=n/(n+1)$ mendekati 1. Semua suku ketat di antara 0 dan 1, tetapi limit dapat berada di batas. Untuk interval tertutup [a,b], jika L<a, pilih $\varepsilon=(a-L)/2$; semua suku cukup jauh harus <a, bertentangan dengan syarat. Jika L>b, pilih $\varepsilon=(L-b)/2$ dan memperoleh kontradiksi bahwa semua suku cukup jauh >b. Maka a≤L≤b.
+
+**T3.** Dalam basis 5, untuk k digit, digit pertama mempunyai tiga pilihan (1,3,4) dan digit berikutnya empat (0,1,3,4). Jumlah bilangan $3\cdot4^{k-1}$. Masing-masing paling kecil $5^{k-1}$. Jumlah kebalikan kelompok dibatasi $3(4/5)^{k-1}$. Karena jumlah geometri batas $3/(1-4/5)=15$, jumlah parsial nonnegatif monoton dan terbatas, sehingga deret konvergen.
+
+**T4.** Pada [0,1], F(x) berada di [1/5,1/4], bagian dari [0,1]. Untuk u,v dalam interval,
+
+```math
+|F(u)-F(v)|
+=\frac{|u-v|}{(4+u)(4+v)}
+\le\frac{|u-v|}{16}.
+```
+
+Persamaan titik tetap positif $L=1/(4+L)$ memberi $L^2+4L-1=0$, sehingga $L=\sqrt5-2$ di [0,1]. Karena F menjaga interval dan kontraksi, dari $|x_{n+1}-L|\le |x_n-L|/16$ kita memperoleh $|x_n-L|\le16^{-n}|x_0-L|\le16^{-n}$, yang menuju nol. Ini bukti konvergensi, bukan sekadar menemukan titik tetap.
+
+#### 9. Penilaian dan pemulihan
+
+Setiap soal mempunyai empat unsur penilaian: model atau definisi benar, domain/indeks/syarat benar, perhitungan benar, dan alasan/kelengkapan yang relevan. Pada bukti, jawaban akhir tanpa argumen tidak mendapat nilai penuh.
+
+Ambang penguasaan total 90/112, dan target kelompok: A sekurang-kurangnya 23/32, B sekurang-kurangnya 23/32, C sekurang-kurangnya 23/32, D sekurang-kurangnya 12/16. Empat soal tantangan tidak masuk nilai utama.
+
+Jika gagal pada A, ulangi representasi, argumen, akar dan konjugasi. Jika gagal pada B, ulangi rekurensi, penghitung jumlah dan kuantifier barisan. Jika gagal pada C, bedakan penurunan suku dan konvergensi jumlah, kemudian lakukan bukti berbasis pengelompokan/estimasi. Jika gagal pada D, ulangi kondisi dan batas sebelum menghitung nilai pendekatan.
+
+#### 10. Kredit dan batas cakupan
+
+Sumber R7 Courant–Robbins, *What Is Mathematics?*, II §5 hlm.88–103, VI §2 hlm.289–303, Supplement VI hlm.322–328, Appendix hlm.525–526 dan 537–538, telah diaudit aktual. R7 II §2 hlm.58–72 telah dibaca kembali penuh, materi geometri jumlah/desimal pada hlm.61–68 menjadi basis latihan C. R3 *Calculus Made Easy*, Pendahuluan 2 hlm.18–29 diperiksa kembali sebagai sumber deret, gerak ideal dan keluarga pembatasan digit. R1 §§15.1–15.2,16.1–16.3 dan R4 Ch2,Ch3 problem7 serta Ch8 menjadi fondasi aljabar, bukti barisan dan batasan akar polinomial.
+
+Semua masalah, contoh, data, dan pembahasan dibuat orisinal. Bukti umum FTA, teori lengkap limit fungsi dan kontinuitas, teori deret fungsi dan integral, serta sifat transendental tidak menjadi klaim penguasaan dari evaluasi ini. PC 11 menguji jembatan dari fondasi real dan argumen matematis ke kalkulus.
+
+[Kembali ke peta Precalculus](books/precalculus/README.md).
+
 ## Calculus I
 
 [Peta domain](books/calculus-1/README.md)
