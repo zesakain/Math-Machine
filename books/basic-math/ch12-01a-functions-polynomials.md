@@ -1,651 +1,1003 @@
 # Bab 12.1 A — Fungsi, polinomial sebagai fungsi dan grafik
 
-**Sumber:** R1 Bab 13 §§1–3 hlm.313–333 sampai heading §4. Bab ini memperjelas fungsi nilai real, operasi pointwise, genap/ganjil, teorema akar dan koefisien, algoritma division, rational functions dan semua keluarga sketsa. Bab 12.1 B akan membahas exponential/log.
+**Sumber:** R1 Bab 13 §§1–3 hlm. 313–333, hingga awal §4. Bab ini membahas fungsi bernilai real, operasi pada fungsi, simetri, polinomial dan akarnya, pembagian polinomial serta grafik. Bab 12.1 B akan melanjutkan ke eksponensial dan logaritma.
 
-## 1. Fungsi: input, domain, hasil
+## 1. Fungsi: masukan, domain dan hasil
+
+Bayangkan mesin yang menerima satu bilangan, mengalikannya dengan dirinya sendiri, lalu memberikan hasilnya. Jika masukannya 3, keluarannya 9. Jika masukannya −3, keluarannya juga 9. Yang penting: satu masukan tidak boleh memiliki dua keluaran berbeda menurut aturan itu.
 
 | Istilah | Etimologi | Arti |
 |---|---|---|
-| Fungsi | Latin *functio*, pelaksanaan (dari *fungi*, melakukan). | Aturan yang untuk tiap input dalam domain memberi tepat satu output. |
-| Domain | Latin *dominium*, wilayah/kepemilikan. | Himpunan input yang diizinkan. |
-| Kodomain | Domain target yang dinyatakan. | Himpunan yang memuat semua output; tidak harus semuanya tercapai. |
-| Range/image | Inggris *range*, jangkauan. | Himpunan output yang benar-benar dihasilkan: f(D). |
-| Pointwise | Inggris *point* + *wise*, per titik. | Operasi pada nilai masing-masing input. |
-| Polinomial | Yunani *poly*, banyak + akar *nomen* (nama) dalam istilah *nomial*. | Jumlah berhingga dari powers integer nonnegative dengan koefisien. |
-| Derajat | Latin *gradus*, langkah. | Pangkat tertinggi dengan koefisien nonzero pada polinomial bukan nol. |
-| Akar fungsi | Kiasan root/sumber. | Input c yang memberi f(c)=0, bukan output akar kuadrat. |
-| Leading coefficient | Koefisien terdepan. | Koefisien derajat tertinggi nonzero. |
-| Sisa / remainder | Latin *remanere*, tertinggal. | R dalam identitas f=qg+r dengan derajat r lebih kecil dari g, atau r=0. |
-| Floor | Inggris *floor*, lantai. | Bilangan bulat terbesar tidak melebihi x, ditulis ⌊x⌋. |
+| Fungsi | Latin *functio*, pelaksanaan (dari *fungi*, melakukan). | Aturan yang memberikan tepat satu keluaran untuk setiap masukan yang diizinkan. |
+| Domain | Latin *dominium*, wilayah atau kepemilikan. | Himpunan masukan yang diizinkan. |
+| Kodomain | Wilayah tujuan yang dinyatakan. | Himpunan yang memuat semua keluaran; tidak semuanya harus tercapai. |
+| Jangkauan/citra (*range/image*) | Inggris *range*, jangkauan. | Himpunan keluaran yang benar-benar tercapai. |
+| Per titik (*pointwise*) | Inggris *point* + *wise*, per titik. | Operasi yang dilakukan pada nilai masing-masing masukan. |
+| Polinomial | Yunani *poly*, banyak, dan unsur *nomial* terkait nama atau suku. | Jumlah berhingga suku berpangkat bulat nonnegatif dengan koefisien. |
+| Derajat | Latin *gradus*, langkah. | Pangkat terbesar dengan koefisien tidak nol pada polinomial bukan nol. |
+| Akar fungsi | Kiasan akar atau sumber. | Masukan yang membuat nilai fungsi nol; bukan operasi akar kuadrat. |
+| Koefisien utama (*leading coefficient*) | Koefisien suku berderajat tertinggi. | Koefisien yang tidak nol di depan pangkat tertinggi. |
+| Sisa (*remainder*) | Latin *remanere*, tertinggal. | Bagian yang tersisa dalam pembagian. |
+| Fungsi lantai (*floor*) | Inggris *floor*, lantai. | Bilangan bulat terbesar yang tidak melebihi masukan. |
 
-R1 memakai istilah *function* ketika input/output adalah bilangan; untuk *mapping* yang lebih umum Bab 14. Konvensi modern fungsi mencakup himpunan arbitrary; dalam bagian ini domain D⊆R, kodomain R, kecuali dinyatakan lain. Tulis f:D→R, x↦f(x). f adalah keseluruhan aturan, f(x) satu nilai. Ungkapan "misalkan f(x) sebuah fungsi" informal menghilangkan quantifier; secara tepat "definisikan f pada D dengan f(x)=... untuk setiap x∈D". 
-   
-Contoh f(x)=x², domain seluruh R, range [0,∞). f(−3)=9, f(3)=9; fungsi boleh dua input memberi output sama. g(x)=x+2, domain/range R. h(x)=7 konstan, range{7}. Fungsi akar kuadrat √x domain [0,∞), value principal nonnegative; fungsi akar kubik ∛x domain R, value ∛(−8)=−2.
+R1 memakai istilah *function* terutama untuk fungsi bernilai bilangan, dan *mapping* untuk pemetaan yang lebih umum di Bab 14. Dalam pengertian modern fungsi boleh memetakan himpunan apa pun, tetapi di sini kita memakai bilangan real kecuali dinyatakan lain.
 
-Akar pangkat4 real domain [0,∞), ∜81=3. Reciprocals 1/x domain R\{0}; f(2/3)=3/2,f(−2/5)=−5/2. Untuk f(x)=1/(x²−3), domain excludes ±√3; f(2)=1. f(x)=√(x+2)/(x−1) domain x≥−2 dan x≠1, irisan dua conditions.
-   
-Aturan tidak harus formula continuous: d(x)=0 jika x rasional,1 jika irasional. Unique output karena setiap real either rational atau irasional exclusive. d(3/5)=0,d(−2)=0,d(√2)=1. Tidak perlu algorithm decimal finite untuk memutuskan semua input; definisi matematis jelas. Data tabel hypothetical:
-   
-| Tahun relatif t integer | Jumlah item tercatat P(t) |
+```math
+f:D\to\mathbb R,\qquad x\mapsto f(x),\qquad D\subseteq\mathbb R
+```
+
+Huruf $f$ melambangkan keseluruhan aturan. Tulisan $f(x)$ hanya melambangkan nilai aturan tersebut pada masukan $x$.
+
+**Contoh fungsi kuadrat.** Tetapkan $f(x)=x^2$ untuk semua real. Maka
+
+```math
+f(-3)=(-3)^2=9,\qquad f(3)=3^2=9.
+```
+
+Domainnya seluruh real dan jangkauannya $[0,\infty)$. Tidak dilarang dua masukan berbeda mempunyai keluaran yang sama. Satu masukan harus mempunyai tepat satu keluaran.
+
+**Contoh lain:**
+
+- Fungsi $g(x)=x+2$ mempunyai domain dan jangkauan $\mathbb R$.
+- Fungsi konstan $h(x)=7$ mempunyai jangkauan $\{7\}$.
+- Fungsi $\sqrt{x}$ hanya mempunyai nilai real jika $x\ge0$; nilainya adalah akar utama nonnegatif.
+- Fungsi $\sqrt[3]{x}$ berlaku pada seluruh real; $\sqrt[3]\{-8\}=-2$.
+- Fungsi akar pangkat empat mempunyai domain $[0,\infty)$; $\sqrt[4]\{81\}=3$.
+
+**Menentukan domain dari penyebut dan akar.** Fungsi $1/x$ tidak terdefinisi ketika $x=0$.
+
+```math
+f\left(\frac23\right)=\frac32,\qquad f\left(-\frac25\right)=-\frac52.
+```
+
+Jika $f(x)=1/(x^2-3)$, penyebut nol pada $x=\pm\sqrt3$, sehingga keduanya harus dikeluarkan. Contoh nilai yang sah: $f(2)=1$.
+
+Untuk fungsi yang memadukan akar dan penyebut,
+
+```math
+f(x)=\frac{\sqrt{x+2}}{x-1},
+```
+
+syarat akar adalah $x+2\ge0$. Syarat penyebut adalah $x\ne1$. Keduanya harus dipenuhi, jadi domain $x\ge-2$ dengan pengecualian $x=1$.
+
+**Fungsi tidak harus berupa rumus yang mulus.** Misalkan
+
+```math
+d(x)=\begin{cases}
+0,&x\in\mathbb Q,\\
+1,&x\notin\mathbb Q.
+\end{cases}
+```
+
+Setiap bilangan real merupakan rasional atau irasional, tidak sekaligus keduanya. Oleh karena itu setiap masukan memperoleh tepat satu nilai. Misalnya $d(3/5)=0$, $d(-2)=0$, dan $d(\sqrt2)=1$. Kita tidak memerlukan algoritme desimal berhingga untuk menentukan setiap masukan agar definisi matematika ini sah.
+
+Data pengamatan juga dapat menentukan fungsi. Berikut tabel hipotetis:
+
+| Tahun relatif $t$ | Jumlah benda tercatat $P(t)$ |
 |---:|---:|
 | 0 | 120 |
 | 1 | 132 |
 | 3 | 156 |
 | 5 | 190 |
-   
-Domain data {0,1,3,5}, value t=2 tidak diketahui, bukan automatically interpolate. Model kontinu berbeda dari survey observations. R1 p316 population historical dan subway fare dipakai untuk menunjukkan nilai depend on year; kita gunakan tabel hipotetis agar tidak menulis data lama seakan statistik kini. Fungsi harga diskret per tahun, misal H(0)=2,H(1)=2,H(2)=3, juga sah jika domain tahun disebut dan satu nilai per input. Unit (orang/rupiah/item) harus jelas.
 
-Dua fungsi sama bila domain sama (dan codomain yang disepakati) dan setiap input memberi value sama. x²/x dan x memiliki nilai sama untuk x≠0, tetapi natural domain pertama excludes0; sebagai functions pada natural domains tidak sama. Pada restricted common domain x≠0, mereka sama. 
-   
+Domain data adalah $\{0,1,3,5\}$. Nilai pada $t=2$ tidak diberikan. Kita tidak otomatis menganggap ada interpolasi atau model kontinu.
+
+R1 hlm. 316 memakai contoh data penduduk historis dan tarif kereta bawah tanah untuk menunjukkan ketergantungan pada tahun. Di sini kita gunakan data hipotetis agar tidak menganggap statistik lama sebagai keadaan kini. Tarif diskret $H(0)=2,H(1)=2,H(2)=3$ juga sah jika satuan dan domain tahunnya jelas.
+
+Dua fungsi sama jika domain dan kodomain yang disepakati sama dan setiap masukan memberi nilai yang sama. Sebagai contoh,
+
+```math
+\frac{x^2}{x}=x\qquad(x\ne0).
+```
+
+Namun fungsi pertama tidak mempunyai nilai di nol, sedangkan $x\mapsto x$ berlaku untuk seluruh real. Kedua fungsi alami itu **tidak sama**. Jika keduanya dibatasi pada $x\ne0$, barulah sama.
+
 ## 2. Operasi fungsi dan paritas
 
-Jika f,g:D→R, definisikan
+Jika $f,g:D\to\mathbb R$, kita dapat menjumlahkan atau mengalikan nilainya pada setiap titik.
 
 ```math
-(f+g)(x)=f(x)+g(x),\ (fg)(x)=f(x)g(x),\ (-f)(x)=-f(x).
+(f+g)(x)=f(x)+g(x)
 ```
-
-Jika domain berbeda, pakai intersection D_f∩D_g; quotient f/g additionally require g(x)≠0. 
-Contoh f=x²,g=sin x: (f+g)(π)=π². (fg)(π)=0. Ini berbeda dari composition f∘g(π)=f(sinπ)=0, g∘f(π)=sin(π²) generally not0. Bab 14 membahas composition; jangan baca fg sebagai composition. (−f)(x) adalah −f(x), beda dari f(−x) (untuk f=x², −x² versus x²).
-   
-Pada domain bersama, zero function 0(x)=0, one function1(x)=1. Hukum closure, commutativity/associativity of sum/product, additive inverse, distributivity semuanya dari real numbers per input. Contoh proof distributivity:
-$((f+g)h)(x)=(f(x)+g(x))h(x)=f(x)h(x)+g(x)h(x)=(fh+gh)(x).$
-Karena x arbitrary, (f+g)h=fh+gh. **R1 p316 baris terakhir pembuktian tercetak (fh+fg)(x)** (visual verified), tidak konsisten; bentuk benar fh+gh dari dua suku yang dikalikan h. Jangan menjiplak typo. 
-   
-Fungsi genap apabila domain symmetric (x∈D ⇒−x∈D) dan f(−x)=f(x); graph symmetric y-axis. Fungsi ganjil iff f(−x)=−f(x); graph symmetric origin. Definisi R1 menyebut semua real, tetapi exercises tan/cot (domain bukan seluruh real) tetap dinilai dengan domain symmetric alami.
-
-Contoh x² dan |x| genap; x³ dan 1/x on nonzero ganjil; function defined piecewise f(x)=1/x if x≠0, f(0)=0 juga ganjil, tetapi berbeda dari reciprocal dengan natural domain. Constant nonzero genap not odd; zero function both. f(x)=x²+x neither (check f(1)=2,f(−1)=0). Jika odd domain contains0, f(0)=−f(0) ⇒f(0)=0; tidak menjamin odd hanya karena f(0)=0.
-   
-Sin odd, cos even, tan odd on its domain, cot odd; sin², cos², tan² even on respective domains. Sum of two evens is even; sum of odds odd; mixed generally neither but can be even/odd if one zero. Product parity: odd·odd even (two minus cancel); even·odd odd; even·even even. Proof for each at −x. 
-   
-Every real-valued function on symmetric D uniquely decomposes into even and odd:
 
 ```math
-f_e(x)=\frac{f(x)+f(-x)}2,\quad f_o(x)=\frac{f(x)-f(-x)}2.
+(fg)(x)=f(x)g(x),\qquad (-f)(x)=-f(x).
 ```
 
-At −x, f_e same, f_o changes sign; sum=f(x). Uniqueness: if f=e+o where e even,o odd, f(-x)=e(x)−o(x); sum/diff determines e,o. Example f(x)=3x³−2x²+x+4 has even part −2x²+4 and odd part3x³+x. For arbitrary non-symmetric D formula may call f(-x) undefined, do not apply.
+Jika domainnya berbeda, gunakan irisan domain kedua fungsi. Untuk hasil bagi $f/g$, keluarkan juga masukan yang membuat $g(x)=0$.
+
+Misalkan $f(x)=x^2$ dan $g(x)=\sin x$. Maka
+
+```math
+(f+g)(\pi)=\pi^2,\qquad (fg)(\pi)=0.
+```
+
+Perkalian fungsi bukan komposisi fungsi. Pada komposisi, keluaran fungsi kedua menjadi masukan fungsi pertama:
+
+```math
+(f\circ g)(\pi)=f(\sin\pi)=0,\qquad
+(g\circ f)(\pi)=\sin(\pi^2).
+```
+
+Nilai yang kedua pada umumnya tidak nol. Bab 12.2 akan memperdalam komposisi. Bedakan juga $(-f)(x)=-x^2$ dari $f(-x)=x^2$.
+
+Pada domain bersama, fungsi nol mempunyai nilai 0 di setiap titik dan fungsi satu mempunyai nilai 1 di setiap titik. Sifat tertutup, komutatif, asosiatif, lawan penjumlahan, dan distributif berasal dari hukum bilangan real yang diterapkan di tiap titik.
+
+**Bukti distributif.** Pilih sembarang $x$ pada domain bersama.
+
+```math
+((f+g)h)(x)=(f(x)+g(x))h(x)
+```
+
+```math
+=f(x)h(x)+g(x)h(x)=(fh+gh)(x).
+```
+
+Karena benar di setiap $x$, diperoleh $(f+g)h=fh+gh$. Pada pembuktian R1 hlm. 316 terdapat cetakan $(fh+fg)(x)$ di baris akhir; pemeriksaan visual dan distribusi menunjukkan bahwa bentuk yang benar adalah $fh+gh$.
+
+**Fungsi genap dan ganjil.** Syarat awalnya domain simetris terhadap nol: jika $x\in D$, maka $-x\in D$.
+
+- Fungsi genap memenuhi $f(-x)=f(x)$. Grafiknya simetris terhadap sumbu $y$.
+- Fungsi ganjil memenuhi $f(-x)=-f(x)$. Grafiknya simetris terhadap titik asal.
+
+Contoh genap ialah $x^2$ dan $\lvert x\rvert$. Contoh ganjil ialah $x^3$ dan $1/x$ pada domain real bukan nol. Fungsi yang didefinisikan sebagai $1/x$ untuk $x\ne0$ dan diberi nilai nol tepat di $x=0$ juga ganjil, tetapi bukan fungsi kebalikan dengan domain alami semula.
+
+Fungsi konstan bukan nol genap dan tidak ganjil. Fungsi nol sekaligus genap dan ganjil. Fungsi $x^2+x$ tidak keduanya: $f(1)=2$ sedangkan $f(-1)=0$.
+
+Jika fungsi ganjil mempunyai masukan nol, maka $f(0)=-f(0)$, sehingga $f(0)=0$. Syarat ini perlu, tetapi tidak cukup untuk menjamin kejanggalan.
+
+Sinus ganjil; kosinus genap; tangen dan kotangen ganjil pada domain masing-masing. Kuadrat dari sinus, kosinus, dan tangen genap. Definisi pada R1 menyebut seluruh real, tetapi latihan tangen dan kotangen tetap tepat menggunakan domain alaminya yang simetris.
+
+- Jumlah dua fungsi genap adalah genap.
+- Jumlah dua fungsi ganjil adalah ganjil.
+- Jumlah fungsi genap dan ganjil umumnya bukan keduanya, meski pengecualian terjadi, misalnya salah satunya nol.
+- Hasil kali dua fungsi ganjil genap, hasil kali fungsi genap dan ganjil ganjil, dan hasil kali dua fungsi genap genap.
+
+Untuk memeriksa hasil kali dua fungsi ganjil, cukup ganti $x$ dengan $-x$:
+
+```math
+f(-x)g(-x)=(-f(x))(-g(x))=f(x)g(x).
+```
+
+Dua kasus lain dibuktikan dengan cara yang sama.
+
+**Dekomposisi (penguraian) genap dan ganjil.** Setiap fungsi real pada domain simetris dapat ditulis sebagai jumlah bagian genap dan ganjil:
+
+```math
+f_e(x)=\frac{f(x)+f(-x)}2,\qquad
+f_o(x)=\frac{f(x)-f(-x)}2.
+```
+
+Jika $x$ diganti dengan $-x$, nilai $f_e$ tetap dan $f_o$ berubah tanda. Jumlah kedua rumus memberikan $f(x)$.
+
+Keunikan: misalkan $f=e+o$, dengan $e$ genap dan $o$ ganjil. Maka
+
+```math
+f(x)=e(x)+o(x),\qquad f(-x)=e(x)-o(x).
+```
+
+Jumlahkan kedua persamaan untuk memperoleh $e(x)$. Kurangkan untuk memperoleh $o(x)$. Jadi kedua rumus di atas adalah satu-satunya kemungkinan.
+
+Sebagai contoh, untuk
+
+```math
+f(x)=3x^3-2x^2+x+4,
+```
+
+bagian genapnya $-2x^2+4$ dan bagian ganjilnya $3x^3+x$. Domain harus simetris; jika tidak, $f(-x)$ mungkin tidak terdefinisi.
 
 ## 3. Polinomial sebagai fungsi: akar dan keunikan representasi
 
-A polynomial function f:R→R has expression $f(x)=\sum_{k=0}^n a_k x^k$ with finite n≥0, coefficients real; term x^0=1 for constant polynomial convention even x=0. A formal polynomial and its function of real inputs can be distinguished conceptually; over R they correspond uniquely, as proved below.
-
-Polynomial f not identically zero can be written with leading coefficient a_n≠0; degree n. Missing powers coefficient0 (not absent from system of representation). Example f=−4x⁵+2x³−x−7 has coefficients [−4,0,2,0,−1,−7] descending. R1 p322 example polynomial has −7x³ but listed coefficient +7; signed coefficient must −7 (visual confirmed).
-
-Zero polynomial corresponds all coefficients0, has every real number root and no highest nonzero coefficient; degree undefined (sometimes −∞ convention in abstract algebra). Nonzero constant degree0 and no root. Root c if f(c)=0; one zero value not same as zero function.
-   
-Quadratic roots formula from Bab 4.3: a≠0, discriminant Δ. Δ<0 no real roots, Δ=0 one distinct potentially repeated, Δ>0 two distinct. If roots c1,c2 real (including equal), factor a(x−c1)(x−c2). If Δ<0, irreducible into real linear factors (but not complex, later).
-
-Higher degree no general easy factoring; theorem Abel–Ruffini states general polynomial of degree≥5 cannot be solved **in radicals** by one universal formula, not that each quintic has no roots/formulas/numerical methods.
-
-Source p322 describes this result without proving; we record status historical theorem, not require proof here.
-
-**Factor theorem using shifted powers (R1 proof).** For polynomial f of degree at most n and root c:
-write x=(x−c)+c. Expand each x^k=((x−c)+c)^k using repeated multiplication/distribution (binomial theorem generalized later); gives f(x)=b_0+b_1(x−c)+...+b_n(x−c)^n. At x=c all shifted powers k>0 vanish, hence b_0=f(c)=0. Factor:
+Fungsi polinomial mempunyai bentuk
 
 ```math
-f(x)=(x-c)[b_1+b_2(x-c)+\dots+b_n(x-c)^{n-1}].
+f(x)=\sum_{k=0}^{n}a_kx^k,
 ```
 
-Bracket polynomial g degree≤n−1. If f≠0, degree n≥1 and leading coefficient a_n nonzero, highest shifted power (x−c)^n comes only from a_n x^n and coefficient b_n=a_n, so g degree exactly n−1, leading coefficient a_n.
+dengan $n$ bilangan bulat nonnegatif dan koefisien real. Suku konstanta memakai $x^0=1$, termasuk di titik nol menurut konvensi polinomial.
 
-Zero f can factor (x−c)*0 trivially, degree caveat. Converse if f=(x−c)g then f(c)=0, because 0 times g(c). Example f(x)=2x³−3x²−8x+12, c=2: f(2)=16−12−16+12=0, shift x=z+2: f=2(z³+6z²+12z+8)−3(z²+4z+4)−8z−16+12 =2z³+9z²+4z, factor z(2z²+9z+4) ⇒ (x−2)(2x²+x−6). Check by multiplication.
-   
-**Root bound.** Nonzero polynomial degree n has at most n distinct real roots. For n=0 constant nonzero no roots. For n≥1, if there is root c1, factor f=(x−c1)g degree n−1. If c2≠c1 also root, evaluate 0=(c2−c1)g(c2) ⇒g(c2)=0 because nonzero factor.
+Polinomial formal dan fungsi nilai real yang dihasilkannya dapat dibedakan secara konsep. Di atas bilangan real, representasi koefisiennya unik; kita akan membuktikan hal itu.
 
-Repeat for distinct roots. After at most n factors, remaining polynomial constant nonzero (leading coefficient unchanged). Any new root not among factors gives product nonzero. Thus at most n distinct. Repeated roots might permit multiplicity, e.g. x² has root0 with multiplicity2 but one distinct.
+Jika polinomial bukan nol, pilih pangkat terbesar $n$ yang mempunyai koefisien $a_n\ne0$. Angka $n$ adalah **derajat**, dan $a_n$ adalah koefisien utama.
 
-This proof is iterative decreasing degree, can cast as induction later. It doesn't say all degree n polynomials attain n real roots; f=x²+1 none, g=(x²+1)x one, h=x⁴+1 none.
-   
-**Uniqueness.** Suppose two expressions equal for every real x, pad lower degree with zeros and subtract. Difference polynomial vanishes for all real x (infinitely many roots). If any difference coefficient nonzero, choose highest nonzero degree m; root bound says at most m, contradiction.
+Contoh:
 
-Therefore coefficients equal all, leading degree uniquely determined. This explains why comparing coefficients is legitimate, not mere pattern matching. Test finitely many inputs only enough if known degree bound: at least n+1 distinct inputs for two polys degree≤n.
+```math
+f(x)=-4x^5+2x^3-x-7.
+```
 
-Example x(x−1)(x−2) and zero agree at 0,1,2 but different elsewhere, three tests not sufficient for degree3. This fact relies on infinite field R, not universal over arbitrary finite sets of inputs.
+Derajatnya lima. Jika koefisien ditulis dari pangkat lima hingga nol, daftarnya $(-4,0,2,0,-1,-7)$. Pangkat yang tidak tampak mempunyai koefisien nol. R1 hlm. 322 mencetak satu koefisien bertanda keliru; koefisien dari suku $-7x^3$ harus $-7$, bukan $+7$.
 
-deg(fg)=deg f+deg g for both nonzero: highest term a_n b_m x^{n+m} unique pair of leading terms, coefficient nonzero in R, all other exponent lower. Sum degree≤max; can cancel top term causing lower degree or zero. If degree3 polynomial factors f=gh with deg g,deg h≥1, sum degrees3 ⇒one degree1 and other2; real linear factor has real root, hence f has root.
+Polinomial nol mempunyai semua koefisien nol. Ia tidak mempunyai pangkat terbesar dengan koefisien bukan nol; derajatnya tidak didefinisikan di sini (sebagian teori memakai konvensi $-\infty$). Setiap real adalah akarnya. Sebaliknya, konstanta bukan nol berderajat nol dan tidak memiliki akar.
 
-Even if cubic irreducible over Q, it has real root by other continuity argument (later), but this exercise is conditional on factorization.
+Bilangan $c$ disebut akar jika $f(c)=0$. Satu masukan yang menghasilkan nol tidak berarti seluruh fungsi adalah fungsi nol.
 
-Monic integer polynomial f(x)=x^n+a_{n-1}x^{n-1}+...+a_0. If integer c≠0 root, 0=f(c) implies a_0=−c(c^{n−1}+...+a_1) ⇒c divides constant term. c=0 root iff a_0=0; no finite divisor search on zero. General rational root theorem preview: p/q reduced and nonzero lead a_n, constant a0; cleared q^n, divisibility p|a0,q|a_n. No claim all candidates roots, evaluate. Example x³−2x²−5x+6 possible integer divisors ±1,±2,±3,±6; f(1)=0,f(−2)=0,f(3)=0; factor (x−1)(x+2)(x−3). 
-   
-For n≥1, roots x^n−1: n odd only x=1 (strictly increasing odd power real); n even x=±1 (absolute value^n=1). x^n+1: n odd only −1; n even none. Geometric factor identity $x^n-1=(x-1)(1+x+\cdots+x^{n-1})$ by telescoping multiplication, even x=1 (identity true, quotient separately undefined). For x^n+1 odd n, factor x+1 and alternating series; check by multiplying. If n=0, x^0−1 zero polynomial, x^0+1=2, different case. 
-   
-## 4. Long division, remainder theorem, dan fungsi rasional
+**Akar persamaan kuadrat.** Dari Bab 4.3, diskriminan $\Delta=b^2-4ac$ menentukan jumlah akar real berbeda ketika $a\ne0$. Jika $\Delta<0$, tidak ada akar real; jika $\Delta=0$, satu akar berbeda yang dapat berulang; jika $\Delta>0$, dua akar berbeda.
 
-Analog integer division: n,d positive, find q,r with n=qd+r, 0≤r<d. Example 458/19: 19*24=456, r2. Standard digit process: take prefix45, qdigit2 (2*19=38≤45,3*19=57>45), subtract7, bring8 ⇒78, digit4 (76≤78<95), subtract2. Remainder smaller than divisor. Polynomial adapts *highest degree* not numeric order. 
-   
-Division theorem over R[x]: for f polynomial, nonzero g, exist unique q,r with f=qg+r, r=0 or deg r<deg g. Source calls this Euclidean algorithm/division; distinction: *division with remainder* one stage, Euclidean algorithm repeated divisions finds GCD (future progression). 
-   
-If deg f<deg g or f=0, q=0,r=f. Else choose lead term t=(a_n/b_m)x^{n-m} (g leading nonzero), subtract t g to cancel highest degree; remainder new degree lower or zero. Add t to quotient accumulator q. Repeat with degree strictly decreasing natural number, so terminate at r=0 or less than m.
+Jika akar realnya $c_1,c_2$, termasuk kemungkinan sama, maka
 
-Invariant f=qg+current remainder at every step; initial q=0. This proves existence for any real coefficients (division by leading possible). If g constant nonzero, finish r=0. Uniqueness: if qg+r=q'g+r', then (q−q')g=r'−r. If q−q'≠0, left degree≥m, right zero or degree<m; contradiction. Therefore q=q',r=r'.
-   
-Worked source-family example original f=5x³−2x²+4x−7, g=x²+2. First 5x, product5x³+10x, subtract:−2x²−6x−7. Next −2, product −2x²−4, subtract:−6x−3. Thus q=5x−2,r=−6x−3. Verification f=(5x−2)(x²+2)−6x−3; expand 5x³−2x²+10x−4−6x−3=f. R1 p325 example actual r=−3x+5 and g=x²+1, but equation (1) prints +3x+5; a later sentence calls g=x²+2. Correct by expansion: (4x−3)(x²+1)+(−3x+5)=4x³−3x²+x+2. This is a source correction, not reproduction of problem set. 
-   
-Remainder theorem: divide f by x−c ⇒ f=q(x)(x−c)+r, where deg r<1 ⇒ r constant or0. Evaluate at x=c ⇒r=f(c). Thus root iff remainder0 ⇒ factor theorem alternate. Example f=2x³+x−4 and c=−1 gives r=−7; divide by x+1, q=2x²−2x+3; verify (x+1)q−7=f. 
-   
-For nonzero divisor polynomial, rational function f/g natural domain excludes roots of g. Division f=qg+r gives $f/g=q+r/g$ only on original domain. If cancellation removes roots, simplified polynomial/quotient may have larger natural domain, but original remains excluded. Example (x²−4)/(x−2)=x+2 on x≠2, not same as x+2 all real. 
-   
-Common denominator method: R=f/g,S=u/v, domain g≠0,v≠0. Sum (fv+ug)/(gv). Can use polynomial LCD when factor common, but full product also valid; preserve restrictions. Example $R=(x^2+1)/(x-3)$, S=(2x−1)/(x+2) ⇒ numerator (x²+1)(x+2)+(2x−1)(x−3)=x³+2x²+x+2+2x²−7x+3=x³+4x²−6x+5, denominator (x−3)(x+2), domain x≠3,−2. If denominators x²+1, no real exclusions; coefficients real, complex roots irrelevant to real domain. Mixed higher-degree numerator, x² denominator, nonmonic 3x+... all handled by same formula. 
+```math
+f(x)=a(x-c_1)(x-c_2).
+```
 
-## 5. Grafik fungsi dan sign chart
+Jika $\Delta<0$, polinomial kuadrat tidak dapat diuraikan menjadi faktor linear real. Hal ini tidak berlaku jika kelak kita memperluas bilangan ke kompleks.
 
-Graph f:D→R = set of (x,f(x)) for x∈D. Every vertical line crosses at most one graph point. Restricted domain means graph no values outside. Parabola, trig, reciprocal from earlier chapters. 
-   
-For f(x)=k/x² with k>0, x>0, decreasing; as x approaches0 positive large, as x→∞ tends0. If full domain nonzero, even, both positive branches. Model inverse-square magnitude uses distance d>0: units of coefficient depend quantity*d², no claim all physical laws share formula. f=1/x³ odd, signs same x; decreasing on each branch, asymptotes x=0,y=0.
+Untuk derajat lebih tinggi, teorema Abel–Ruffini menyatakan bahwa tidak ada satu rumus umum dalam radikal yang memecahkan semua polinomial derajat lima atau lebih. Ini bukan klaim bahwa tiap persamaan derajat lima tidak mempunyai akar, rumus khusus atau metode numerik. R1 menyebutnya sebagai teorema yang belum dibuktikan di sini.
 
-For −1/x³ signs reversed, increasing on branch. f=−1/(x−h)² nonpositive (strict negative domain x≠h), vertical asymptote h, horizontal0, both branches below.
-   
-Shift trig: f(x)=sin(x−a) translates graph to right by a. Why? Let X=x−a, y=sin X ⇒x=X+a. Negative a shifts left. Cos analogous. sin(x−π)=−sinx, cos(x−π)=−cosx; sin(x−π/4) phase shift, same period and amplitude. Do not confuse right shift with multiplying frequency. 
-   
-Absolute value graph f=|x−h|+k is V-shape vertex(h,k), slopes −1 left,+1 right. f=−|x| opens down. Mixed f=x+|x| equals 0 if x≤0,2x if x≥0; piecewise branches meet at0. x−|x| equals2x if x≤0,0 if x≥0; |x|−x equals−2x if x≤0,0 if x≥0. −x+|x| same latter. Const shift k sign; f=−2+|x| vertex(0,−2); x→x+h moves left h. Use definitions, not drawing guessing. 
-   
-For f=(x−r)(x−s), r<s, roots r,s. Sign chart: x<r two negatives product+, r<x<s positive*negative−, x>s ++. At roots0. For leading coefficient negative reverse signs; if repeated root r=s, (x−r)²≥0 and touches x-axis no crossing.
+**Teorema faktor.** Misalkan $c$ akar suatu polinomial $f$ berderajat paling tinggi $n$. Tulis $x=(x-c)+c$. Dengan mengembangkan tiap pangkat menggunakan distribusi, diperoleh
 
-Vertex((r+s)/2,−(s−r)²/4) for leading1 (complete square). y-intercept rs. Example (x+3)(x−2): roots −3,2, vertex(−1/2,−25/4), f(0)=−6, signs +/−/+. This gives quick shape before exact sample. With repeated root e.g. (x+4)² no sign change.
+```math
+f(x)=b_0+b_1(x-c)+\cdots+b_n(x-c)^n.
+```
 
-Higher-degree repeated root parity decides sign change (odd crosses, even touches in generic isolated root).
-   
-Floor ⌊x⌋ greatest integer ≤x (not trunc toward0). For x∈[n,n+1), floor=n. Examples floor 2.8=2, floor−2.1=−3, floor−2=−2; graph staircase horizontal segments left endpoint closed right endpoint open. ⌊x⌋+1 shifts up1; ⌊x+1⌋ shifts left1 and identity ⌊x+1⌋=⌊x⌋+1 for integer shift; prove via n≤x<n+1. Similarly ⌊x+2⌋=⌊x⌋+2. 
-Fractional part frac(x)=x−⌊x⌋∈[0,1), period1: x=n+t, t∈[0,1). Graph sawtooth slope+1 each branch, jumps to0 at integer; for x negative frac positive (e.g. −2.1−(−3)=0.9). ⌊x⌋−x=−frac(x) range(−1,0], slope−1 branches. ⌊x⌋+x =2n+t on branch x∈[n,n+1), slope1 with jumps of size1 at integers, not period1 (f(x+1)=f(x)+2). Graph endpoint open/closed important.
-   
-![Grafik piecewise, floor dan fractional part](assets/function-piecewise.svg)
-   
+Jika $x=c$, semua suku berpangkat positif menjadi nol. Karena itu $b_0=f(c)=0$. Faktor bersama $x-c$ dapat dikeluarkan.
+
+```math
+f(x)=(x-c)\big[b_1+b_2(x-c)+\cdots+b_n(x-c)^{n-1}\big].
+```
+
+Isi kurung merupakan polinomial berderajat paling tinggi $n-1$. Jika $f\ne0$ berderajat $n\ge1$, maka $b_n=a_n\ne0$: suku berpangkat tertinggi pada pengembangan hanya berasal dari $a_nx^n$. Karena itu derajat faktor sisa tepat $n-1$. Untuk polinomial nol, faktorisasi $(x-c)\cdot0$ tetap sah.
+
+Sebaliknya, jika $f(x)=(x-c)g(x)$, maka $f(c)=0$. Dengan demikian $c$ akar jika dan hanya jika $x-c$ adalah faktor.
+
+Contoh:
+
+```math
+f(x)=2x^3-3x^2-8x+12.
+```
+
+Uji $c=2$: $f(2)=16-12-16+12=0$. Misalkan $z=x-2$, sehingga $x=z+2$. Mengembangkan suku memberikan
+
+```math
+f(z+2)=2z^3+9z^2+4z=z(2z^2+9z+4).
+```
+
+Kembalikan $z=x-2$.
+
+```math
+f(x)=(x-2)(2x^2+x-6).
+```
+
+Perkalian ulang menghasilkan polinomial awal.
+
+**Batas jumlah akar berbeda.** Polinomial bukan nol berderajat $n$ mempunyai paling banyak $n$ akar real berbeda.
+
+Bila $n=0$, konstanta bukan nol tidak memiliki akar. Untuk $n\ge1$, pilih satu akar $c_1$ jika ada. Teorema faktor memberi
+
+```math
+f(x)=(x-c_1)g(x),\qquad \deg(g)=n-1.
+```
+
+Jika terdapat akar lain $c_2\ne c_1$, masukkan ke dalam identitas. Karena $c_2-c_1\ne0$, faktor lain harus nol: $g(c_2)=0$.
+
+Ulangi untuk setiap akar yang berbeda. Setiap langkah menurunkan derajat satu. Setelah paling banyak $n$ langkah, polinomial sisa adalah konstanta bukan nol; tidak dapat mempunyai akar baru. Ini memberikan bukti batas tersebut.
+
+Akar dapat berulang, seperti akar 0 bermultipisitas dua pada $x^2$, tetapi tetap hanya satu akar berbeda. Tidak setiap polinomial memiliki $n$ akar real: $x^2+1$ dan $x^4+1$ tidak punya, sedangkan $x(x^2+1)$ hanya memiliki satu.
+
+**Keunikan koefisien.** Misalkan dua ekspresi polinomial sama pada seluruh real. Lengkapi pangkat yang hilang dengan koefisien nol lalu kurangkan kedua ekspresi. Polinomial selisih bernilai nol di tak hingga banyak titik.
+
+Jika salah satu koefisien selisih bukan nol, ada derajat tertinggi $m$. Batas akar menyatakan paling banyak $m$ akar; ini kontradiksi. Jadi semua koefisien sama.
+
+Jika diketahui derajat kedua polinomial tidak melebihi $n$, kesamaan pada $n+1$ masukan berbeda sudah cukup. Tanpa jumlah yang cukup, contoh $x(x-1)(x-2)$ dan polinomial nol setuju pada 0, 1, 2 tetapi tidak di titik lain. Argumen ini memakai sifat bilangan real, bukan seluruh himpunan hingga.
+
+**Derajat hasil kali dan jumlah.** Untuk polinomial $f,g$ bukan nol dengan derajat $n,m$, suku $a_n b_m x^{n+m}$ hanya berasal dari perkalian kedua suku tertinggi. Koefisiennya bukan nol. Karena itu
+
+```math
+\deg(fg)=\deg f+\deg g.
+```
+
+Derajat jumlah tidak melebihi derajat terbesar dari kedua suku; suku utama dapat saling menghapus. Jika polinomial kubik merupakan hasil kali dua polinomial real berderajat positif, derajat kedua faktor berjumlah tiga. Salah satunya linear dan mempunyai akar real; akar itu juga akar polinomial kubik. Ini hasil kondisional dari faktorisasi, bukan pembuktian umum bahwa setiap kubik mempunyai akar real melalui kontinuitas.
+
+**Batas kandidat akar bulat.** Misalkan polinomial monik berkoefisien bulat
+
+```math
+f(x)=x^n+a_{n-1}x^{n-1}+\cdots+a_0.
+```
+
+Jika bilangan bulat $c\ne0$ akar, maka
+
+```math
+a_0=-c(c^{n-1}+a_{n-1}c^{n-2}+\cdots+a_1).
+```
+
+Karena faktor dalam kurung bulat, $c$ membagi $a_0$. Nol merupakan akar tepat ketika $a_0=0$; kasus ini tidak memberi daftar pembagi hingga dari nol.
+
+Teorema akar rasional yang lebih umum menyatakan, jika $p/q$ dalam bentuk sederhana merupakan akar dari polinomial bulat dengan koefisien utama $a_n\ne0$, maka $p$ membagi $a_0$ dan $q$ membagi $a_n$, setelah persamaan dikalikan dengan $q^n$. Kandidat harus diuji; tidak semuanya akar.
+
+Contoh $x^3-2x^2-5x+6$. Kandidat bulatnya pembagi 6: $\pm1,\pm2,\pm3,\pm6$. Uji langsung menghasilkan $1,-2,3$ sebagai akar; faktorisasi lengkapnya $(x-1)(x+2)(x-3)$.
+
+**Keluarga pangkat.** Untuk $n\ge1$, $x^n-1$ mempunyai akar 1, juga −1 jika $n$ genap. Polinomial $x^n+1$ mempunyai akar −1 jika $n$ ganjil dan tidak memiliki akar real jika $n$ genap.
+
+```math
+x^n-1=(x-1)(1+x+\cdots+x^{n-1}).
+```
+
+Perkalian ruas kanan membatalkan suku tengah satu per satu. Identitas tetap benar pada $x=1$, walaupun hasil bagi yang memakai penyebut $x-1$ tidak terdefinisi di sana. Jika $n$ ganjil, $x^n+1$ memiliki faktor $x+1$ dan faktor sisa berupa jumlah dengan tanda berselang-seling. Uji melalui perkalian ulang. Untuk $n=0$, kasusnya berbeda: $x^0-1=0$, sedangkan $x^0+1=2$.
+
+## 4. Pembagian panjang, teorema sisa dan fungsi rasional
+
+Bagian ini memperkenalkan pembagian bersusun (*long division*) dan teorema sisa (*remainder theorem*).
+
+Pada pembagian bilangan bulat positif $n,d$, carilah $q,r$ dengan $n=qd+r$ dan $0\le r<d$.
+
+Contoh membagi 458 dengan 19: mula-mula 45 memuat dua kali 19, sisa 7. Turunkan angka 8 sehingga tersisa 78. Empat kali 19 adalah 76, sisa 2.
+
+```math
+458=19(24)+2.
+```
+
+Pada pembagian polinomial, yang diukur bukan besar bilangan, melainkan derajat.
+
+**Teorema pembagian polinomial.** Untuk polinomial $f$ dan pembagi $g\ne0$, ada tepat satu pasangan $q,r$ dengan
+
+```math
+f=qg+r,\qquad r=0\ \text{atau}\ \deg r<\deg g.
+```
+
+Jika $f=0$ atau derajat $f$ lebih kecil daripada $g$, ambil $q=0,r=f$. Jika tidak, suku utama $a_nx^n$ dibagi suku utama $b_mx^m$ dari $g$ (dengan $b_m\ne0$). Ini menghasilkan suku hasil bagi
+
+```math
+t=\frac{a_n}{b_m}x^{n-m}.
+```
+
+Kurangkan $tg$ dari polinomial yang sedang dibagi. Suku tertinggi menjadi nol. Tambahkan $t$ pada hasil bagi yang telah terkumpul.
+
+Ulangi hingga sisanya nol atau derajatnya kurang dari pembagi. Proses berhenti karena pada tiap langkah derajat sisa menurun. Sepanjang proses identitas $f=qg+\text{sisa saat ini}$ tetap terjaga. Jika pembagi adalah konstanta bukan nol, sisa akhirnya nol.
+
+Keunikan: dari $qg+r=q'g+r'$ diperoleh $(q-q')g=r'-r$. Jika $q-q'\ne0$, derajat ruas kiri setidaknya derajat $g$. Ruas kanan nol atau berderajat lebih kecil daripada $g$, kontradiksi. Maka $q=q'$ dan $r=r'$.
+
+R1 mengaitkan pembagian ini dengan algoritme Euclid. Pembagian bersisa adalah satu tahap; algoritme Euclid lengkap mengulang pembagian untuk menentukan FPB polinomial.
+
+**Contoh langkah demi langkah.** Bagilah $f(x)=5x^3-2x^2+4x-7$ dengan $g(x)=x^2+2$.
+
+Pertama, $5x^3/x^2=5x$. Kalikan lalu kurangkan.
+
+```math
+f(x)-5x(x^2+2)=-2x^2-6x-7.
+```
+
+Kedua, $-2x^2/x^2=-2$. Kalikan lalu kurangkan.
+
+```math
+(-2x^2-6x-7)-(-2)(x^2+2)=-6x-3.
+```
+
+Derajat sisa sekarang satu, lebih kecil dari derajat pembagi dua. Jadi
+
+```math
+q(x)=5x-2,\qquad r(x)=-6x-3.
+```
+
+Pemeriksaan:
+
+```math
+(5x-2)(x^2+2)-6x-3=5x^3-2x^2+4x-7.
+```
+
+Catatan sumber: pada contoh R1 hlm. 325, sisa yang benar adalah $-3x+5$ dengan pembagi $x^2+1$, bukan $+3x+5$ atau pembagi $x^2+2$ seperti pada dua cetakan yang tidak konsisten. Perkalian ulang memverifikasinya:
+
+```math
+(4x-3)(x^2+1)+(-3x+5)=4x^3-3x^2+x+2.
+```
+
+**Teorema sisa.** Jika pembagi $x-c$, derajat sisa harus kurang dari satu. Jadi sisa konstan atau nol.
+
+```math
+f(x)=q(x)(x-c)+r.
+```
+
+Substitusikan $x=c$; diperoleh $r=f(c)$. Dengan demikian $c$ akar jika dan hanya jika sisa pembagian $x-c$ adalah nol.
+
+Contoh $f(x)=2x^3+x-4$ dibagi $x+1$. Maka $c=-1$ dan $r=f(-1)=-7$. Hasil bagi $q=2x^2-2x+3$, dan perkalian ulang $(x+1)q-7=f(x)$.
+
+**Fungsi rasional.** Bentuk $f/g$ dengan $g$ polinomial bukan nol mempunyai domain alami yang mengecualikan akar penyebut. Identitas pembagian memberi
+
+```math
+\frac fg=q+\frac rg\qquad(g\ne0).
+```
+
+Penyederhanaan tidak memulihkan masukan yang terlarang. Contoh $(x^2-4)/(x-2)=x+2$ hanya untuk $x\ne2$, bukan kesamaan fungsi pada seluruh real.
+
+Untuk menjumlahkan dua fungsi rasional $R=f/g$ dan $S=u/v$,
+
+```math
+R+S=\frac{fv+ug}{gv},\qquad g(x)\ne0,\ v(x)\ne0.
+```
+
+KPK polinomial dapat mempersingkat perhitungan, tetapi hasil kali penyebut selalu menjadi pilihan yang sah dengan syarat domain tetap dipertahankan.
+
+Contoh:
+
+```math
+R=\frac{x^2+1}{x-3},\qquad S=\frac{2x-1}{x+2}.
+```
+
+Pembilang bersama:
+
+```math
+(x^2+1)(x+2)+(2x-1)(x-3)=x^3+4x^2-6x+5.
+```
+
+Hasilnya $(x^3+4x^2-6x+5)/[(x-3)(x+2)]$ pada $x\ne3,-2$. Penyebut $x^2+1$ tidak mempunyai akar real, sehingga tidak menambah pengecualian real. Cara yang sama berlaku pada berbagai derajat dan pembagi nonmonik.
+
+## 5. Grafik fungsi dan tabel tanda
+
+Grafik fungsi $f:D\to\mathbb R$ ialah himpunan titik
+
+```math
+\{(x,f(x)):x\in D\}.
+```
+
+Garis vertikal hanya dapat berpotongan dengan grafik fungsi pada paling banyak satu titik. Masukan di luar domain tidak mempunyai titik grafik.
+
+**Fungsi kebalikan dan kuadrat kebalikan.** Untuk $f(x)=k/x^2$ dengan $k>0,x>0$, nilai turun ketika $x$ membesar. Saat $x$ mendekati nol dari kanan, nilai membesar tanpa batas. Saat $x$ membesar tanpa batas, nilai mendekati nol. Jika domainnya semua real bukan nol, grafik genap dengan dua cabang positif.
+
+Model besaran kuadrat kebalikan menggunakan jarak $d>0$. Satuan koefisien tergantung besaran dan kuadrat satuan jarak; rumus itu bukan hukum universal atas semua benda.
+
+Keluarga contoh:
+
+- $1/x^3$ adalah ganjil, tandanya mengikuti tanda $x$, menurun pada masing-masing cabang, dengan asimtot $x=0,y=0$.
+- $-1/x^3$ mempunyai tanda sebaliknya dan meningkat pada setiap cabang.
+- $-1/(x-h)^2$ negatif pada seluruh domain $x\ne h$, dengan asimtot vertikal $x=h$ dan horizontal $y=0$.
+
+**Pergeseran grafik trigonometri.** Pada $f(x)=\sin(x-a)$, tetapkan $X=x-a$, sehingga $x=X+a$. Grafik asal bergeser sebesar $a$ ke kanan. Jika $a<0$, pergeseran ke kiri. Kosinus mengikuti prinsip yang sama.
+
+```math
+\sin(x-\pi)=-\sin x,\qquad \cos(x-\pi)=-\cos x.
+```
+
+Pergeseran $\pi/4$ mengubah fase, bukan periode atau amplitudo. Jangan disamakan dengan perubahan frekuensi.
+
+**Grafik nilai mutlak.** Bentuk $f(x)=\lvert x-h\rvert+k$ berbentuk V dengan titik puncak $(h,k)$. Kemiringan cabang kiri $-1$, dan cabang kanan $1$. Bentuk $-\lvert x\rvert$ membuka ke bawah.
+
+Dari definisi nilai mutlak,
+
+```math
+x+\lvert x\rvert=\begin{cases}
+0,&x\le0,\\
+2x,&x\ge0.
+\end{cases}
+```
+
+Demikian pula $x-\lvert x\rvert=2x$ jika $x\le0$ dan nol jika $x\ge0$. Bentuk $\lvert x\rvert-x$ atau $-x+\lvert x\rvert$ adalah $-2x$ jika $x\le0$ dan nol jika $x\ge0$. Cabang bertemu di titik asal. Grafik $-2+\lvert x\rvert$ mempunyai puncak $(0,-2)$. Pergantian $x$ menjadi $x+h$ menggeser grafik ke kiri sejauh $h$.
+
+**Tabel tanda (*sign chart*) untuk faktor kuadrat.** Misalkan $f(x)=(x-r)(x-s)$ dengan $r<s$. Akar ialah $r,s$.
+
+| Interval | Tanda faktor pertama | Tanda faktor kedua | Tanda hasil kali |
+|---|---|---|---|
+| $x<r$ | − | − | + |
+| $r<x<s$ | + | − | − |
+| $x>s$ | + | + | + |
+
+Pada kedua akar, nilai nol. Jika koefisien utama negatif, semua tanda terbalik. Jika akar sama, $f(x)=(x-r)^2$ tidak negatif dan hanya menyentuh sumbu $x$.
+
+Dengan melengkapkan kuadrat pada koefisien utama 1, titik puncaknya
+
+```math
+\left(\frac{r+s}{2},-\frac{(s-r)^2}{4}\right).
+```
+
+Titik potong sumbu $y$ mempunyai ordinat $rs$. Contoh $(x+3)(x-2)$ berakar di −3 dan 2, puncaknya $(-1/2,-25/4)$, dan $f(0)=-6$. Tabel tanda adalah $+,-,+$. Pada $(x+4)^2$, tanda tidak berubah di −4.
+
+Untuk derajat lebih tinggi, di sekitar akar terisolasi, faktor berpangkat ganjil mengubah tanda ketika melewati akar, sedangkan faktor berpangkat genap tidak.
+
+**Fungsi lantai.** Bilangan $\lfloor x\rfloor$ ialah bilangan bulat terbesar yang tidak melebihi $x$, bukan pembulatan menuju nol.
+
+```math
+\lfloor 2.8\rfloor=2,\quad \lfloor -2.1\rfloor=-3,\quad \lfloor -2\rfloor=-2.
+```
+
+Jika $n\le x<n+1$, maka $\lfloor x\rfloor=n$. Grafik berbentuk tangga mendatar, ujung kiri tertutup dan ujung kanan terbuka. Jika $x$ diganti dengan $x+1$, dari $n\le x<n+1$ diperoleh $n+1\le x+1<n+2$. Oleh sebab itu
+
+```math
+\lfloor x+1\rfloor=\lfloor x\rfloor+1.
+```
+
+Identitas serupa berlaku untuk pergeseran bulat sebesar 2. Pergeseran ke kiri satu satuan menghasilkan grafik yang sama dengan pergeseran ke atas satu satuan.
+
+**Bagian pecahan.** Definisikan $\mathrm{frac}(x)=x-\lfloor x\rfloor$. Jika $x=n+t$ dengan $0\le t<1$, maka hasilnya $t$. Jadi jangkauan $[0,1)$ dan periodenya satu. Grafik mirip gigi gergaji, dengan kemiringan $+1$ pada setiap cabang dan melompat kembali ke nol pada bilangan bulat.
+
+Untuk $x=-2.1$, bagian pecahannya $-2.1-(-3)=0.9$, bukan $-0.1$.
+
+Bentuk $\lfloor x\rfloor-x=-\mathrm{frac}(x)$ mempunyai jangkauan $(-1,0]$ dan kemiringan $-1$. Bentuk $x+\lfloor x\rfloor=2n+t$ untuk $x\in[n,n+1)$ mempunyai kemiringan $+1$ di setiap ruas dan melompat satu satuan pada bilangan bulat; ia bukan periodik karena $f(x+1)=f(x)+2$. Tandai selalu ujung terbuka dan tertutup.
+
+![Grafik bagian-bagian fungsi, fungsi lantai dan bagian pecahan](assets/function-piecewise.svg)
+
 ## 6. Latihan bertingkat
 
-1. f(x)=x^2+2x−2, cari f(-6) dan f(−(-6)).
-2. f(x)=2x^2+x−1, cari f(-5/2) dan f(−(-5/2)).
-3. f(x)=3x^2, cari f(-4/3) dan f(−(-4/3)).
-4. f(x)=x^2−x+1, cari f(-3) dan f(−(-3)).
-5. f(x)=2x^2−2x−2, cari f(-1) dan f(−(-1)).
-6. f(x)=3x^2+2x−1, cari f(-1/3) dan f(−(-1/3)).
-7. f(x)=x^2+x, cari f(0) dan f(−(0)).
-8. f(x)=2x^2+1, cari f(1/2) dan f(−(1/2)).
-9. f(x)=3x^2−x−2, cari f(2/3) dan f(−(2/3)).
-10. f(x)=x^2−2x−1, cari f(3) dan f(−(3)).
-11. f(x)=2x^2+2x, cari f(2) dan f(−(2)).
-12. f(x)=3x^2+x+1, cari f(5/3) dan f(−(5/3)).
-13. f(x)=x+|x|,g=x−|x|; nilai pada -6.
-14. f(x)=x+|x|,g=x−|x|; nilai pada -5.
-15. f(x)=x+|x|,g=x−|x|; nilai pada -4.
-16. f(x)=x+|x|,g=x−|x|; nilai pada -3.
-17. f(x)=x+|x|,g=x−|x|; nilai pada -2.
-18. f(x)=x+|x|,g=x−|x|; nilai pada -1.
-19. f(x)=x+|x|,g=x−|x|; nilai pada 0.
-20. f(x)=x+|x|,g=x−|x|; nilai pada 1.
-21. f(x)=x+|x|,g=x−|x|; nilai pada 2.
-22. f(x)=x+|x|,g=x−|x|; nilai pada 3.
-23. f(x)=x+|x|,g=x−|x|; nilai pada 4.
-24. f(x)=x+|x|,g=x−|x|; nilai pada 5.
-25. Domain 1/(x²−25) dan nilai at 6.
-26. Domain 1/(x²−16) dan nilai at 5.
-27. Domain 1/(x²−9) dan nilai at 4.
-28. Domain 1/(x²−4) dan nilai at 3.
-29. Domain 1/(x²−1) dan nilai at 2.
-30. Domain 1/(x²−0) dan nilai at 1.
-31. Domain 1/(x²−1) dan nilai at 2.
-32. Domain 1/(x²−4) dan nilai at 3.
-33. Domain 1/(x²−9) dan nilai at 4.
-34. Domain 1/(x²−16) dan nilai at 5.
-35. Domain 1/(x²−25) dan nilai at 6.
-36. Domain 1/(x²−36) dan nilai at 7.
-37. Dekomposisi even/odd f=−x^3+2x^2−2x−3.
-38. Dekomposisi even/odd f=x^4+x^2−x−2.
-39. Dekomposisi even/odd f=x^3−1.
-40. Dekomposisi even/odd f=x^4+2x^3+2x^2+x.
-41. Dekomposisi even/odd f=−x^3+x^2+2x+1.
-42. Dekomposisi even/odd f=x^4−2x+2.
-43. Dekomposisi even/odd f=x^3+2x^2−x+3.
-44. Dekomposisi even/odd f=x^4+2x^3+x^2+4.
-45. Dekomposisi even/odd f=−x^3+x+5.
-46. Dekomposisi even/odd f=x^4+2x^2+2x+6.
-47. Dekomposisi even/odd f=x^3+x^2−2x+7.
-48. Dekomposisi even/odd f=x^4+2x^3−x+8.
-49. f=x^2−2x−3,g=x^2−2x−1. Deg product and leading coefficient.
-50. f=2x^3−x−2,g=x^2−2x. Deg product and leading coefficient.
-51. f=3x^4+2x^3+x^2−1,g=x^2−2x+1. Deg product and leading coefficient.
-52. f=4x^5−3x^4+3x^3+2x^2+x,g=x^2−2x−1. Deg product and leading coefficient.
-53. f=5x^2+2x+1,g=x^2−2x. Deg product and leading coefficient.
-54. f=x^3−3x^2+3x+2,g=x^2−2x+1. Deg product and leading coefficient.
-55. f=2x^4−x^3−2x^2−3x+3,g=x^2−2x−1. Deg product and leading coefficient.
-56. f=3x^5+x^4−x^2−2x−3,g=x^2−2x. Deg product and leading coefficient.
-57. f=4x^2−x−2,g=x^2−2x+1. Deg product and leading coefficient.
-58. f=5x^3+x^2−1,g=x^2−2x−1. Deg product and leading coefficient.
-59. f=x^4+3x^3+2x^2+x,g=x^2−2x. Deg product and leading coefficient.
-60. f=2x^5−2x^4−3x^3+3x^2+2x+1,g=x^2−2x+1. Deg product and leading coefficient.
-61. f=x^3+8x^2+11x−6; test root c=-6, factor.
-62. f=2x^3+11x^2+5x; test root c=-5, factor.
-63. f=3x^3+12x^2+x+4; test root c=-4, factor.
-64. f=x^3+5x^2+8x+6; test root c=-3, factor.
-65. f=2x^3+5x^2+x−2; test root c=-2, factor.
-66. f=3x^3+3x^2; test root c=-1, factor.
-67. f=x^3+2x^2+x; test root c=0, factor.
-68. f=2x^3−x^2+x−2; test root c=1, factor.
-69. f=3x^3−6x^2−x+2; test root c=2, factor.
-70. f=x^3−x^2−6x; test root c=3, factor.
-71. f=2x^3−7x^2−3x−4; test root c=4, factor.
-72. f=3x^3−15x^2+2x−10; test root c=5, factor.
-73. Quadratic x^2+4x−12; roots and factors.
-74. Quadratic 2x^2+4x−30; roots and factors.
-75. Quadratic 3x^2−48; roots and factors.
-76. Quadratic 4x^2−8x−60; roots and factors.
-77. Quadratic x^2−4x−12; roots and factors.
-78. Quadratic 2x^2−2x−4; roots and factors.
-79. Quadratic 3x^2−9x; roots and factors.
-80. Quadratic 4x^2−20x+16; roots and factors.
-81. Quadratic x^2−7x+10; roots and factors.
-82. Quadratic 2x^2−18x+36; roots and factors.
-83. Quadratic 3x^2−18x+24; roots and factors.
-84. Quadratic 4x^2−32x+60; roots and factors.
-85. Long division 4x^3−x−2 by x−2.
-86. Long division 3x^4−x^3+x^2+x+2 by x^2−1.
-87. Long division 4x^3−x by x^2+1.
-88. Long division 3x^4−x^3+x^2−x+4 by x^2−x.
-89. Long division 4x^3−x+2 by x^2−x+1.
-90. Long division 3x^4−x^3+x^2+2x+6 by x^2+x−1.
-91. Long division 4x^3−x+4 by x^3+2.
-92. Long division 3x^4−x^3+x^2+8 by x^3−x+1.
-93. Long division 4x^3−x+6 by x^3−1.
-94. Long division 3x^4−x^3+x^2−2x+10 by x^2−5.
-95. Long division 4x^3−x+8 by x+2.
-96. Long division 3x^4−x^3+x^2+x+12 by 3x+1.
-97. Long division 4x^3−x+10 by 4x+6.
-98. Long division 3x^4−x^3+x^2−x+14 by x^4−x^2+1.
-99. Long division 4x^3−x+12 by x^3−5x.
-100. Long division 3x^4−x^3+x^2+2x+16 by x^3−2x^2.
-101. Long division 4x^3−x+14 by x−2.
-102. Long division 3x^4−x^3+x^2+18 by x^2−1.
-103. Long division 4x^3−x+16 by x^2+1.
-104. Long division 3x^4−x^3+x^2−2x+20 by x^2−x.
-105. Long division 4x^3−x+18 by x^2−x+1.
-106. Long division 3x^4−x^3+x^2+x+22 by x^2+x−1.
-107. Long division 4x^3−x+20 by x^3+2.
-108. Long division 3x^4−x^3+x^2−x+24 by x^3−x+1.
-109. Long division 4x^3−x+22 by x^3−1.
-110. Long division 3x^4−x^3+x^2+2x+26 by x^2−5.
-111. Long division 4x^3−x+24 by x+2.
-112. Long division 3x^4−x^3+x^2+28 by 3x+1.
-113. Long division 4x^3−x+26 by 4x+6.
-114. Long division 3x^4−x^3+x^2−2x+30 by x^4−x^2+1.
-115. Long division 4x^3−x+28 by x^3−5x.
-116. Long division 3x^4−x^3+x^2+x+32 by x^3−2x^2.
-117. Remainder 3x^3−2x^2+x−4 divided by x−(-2).
-118. Remainder 3x^3−2x^2+x−3 divided by x−(-1).
-119. Remainder 3x^3−2x^2+x−2 divided by x−(0).
-120. Remainder 3x^3−2x^2+x−1 divided by x−(1).
-121. Remainder 3x^3−2x^2+x divided by x−(2).
-122. Remainder 3x^3−2x^2+x+1 divided by x−(-2).
-123. Remainder 3x^3−2x^2+x+2 divided by x−(-1).
-124. Remainder 3x^3−2x^2+x+3 divided by x−(0).
-125. Remainder 3x^3−2x^2+x+4 divided by x−(1).
-126. Remainder 3x^3−2x^2+x+5 divided by x−(2).
-127. Remainder 3x^3−2x^2+x+6 divided by x−(-2).
-128. Remainder 3x^3−2x^2+x+7 divided by x−(-1).
-129. Jumlah (x+1)/(x+3) + (−3x+2)/(x−2); domain.
-130. Jumlah (4x−2)/(3x+1) + (2x−1)/(2x+4); domain.
-131. Jumlah (x^2−2)/(x+2) + (2x^3+3)/(x+1); domain.
-132. Jumlah (x^2−2x+1)/(3x−4) + (x+3)/(x^2+2); domain.
-133. Jumlah (x^3+1)/(x+4) + (x^4−2)/(3x+1); domain.
-134. Jumlah (x^4−1)/(x) + (x−1)/(x^2+2); domain.
-135. Jumlah (x^3−2x)/(x^2) + (x^2+1)/(x−2); domain.
-136. Jumlah (2x^3−1)/(x^2+2) + (x−3)/(x+3); domain.
-137. Jumlah (x+3)/(x+3) + (−3x+2)/(x−2); domain.
-138. Jumlah (4x)/(3x+1) + (2x−1)/(2x+4); domain.
-139. Jumlah (x^2)/(x+2) + (2x^3+3)/(x+1); domain.
-140. Jumlah (x^2−2x+3)/(3x−4) + (x+3)/(x^2+2); domain.
-141. Jumlah (x^3+3)/(x+4) + (x^4−2)/(3x+1); domain.
-142. Jumlah (x^4+1)/(x) + (x−1)/(x^2+2); domain.
-143. Jumlah (x^3−2x+2)/(x^2) + (x^2+1)/(x−2); domain.
-144. Jumlah (2x^3+1)/(x^2+2) + (x−3)/(x+3); domain.
-145. Sketch f=|x−(-5)|+(-2).
-146. Sketch f=|x−(-4)|+(-1).
-147. Sketch f=|x−(-3)|+(0).
-148. Sketch f=|x−(-2)|+(1).
-149. Sketch f=|x−(-1)|+(-2).
-150. Sketch f=|x−(0)|+(-1).
-151. Sketch f=|x−(1)|+(0).
-152. Sketch f=|x−(2)|+(1).
-153. Sketch f=|x−(3)|+(-2).
-154. Sketch f=|x−(4)|+(-1).
-155. Sketch f=(x−(-5))(x−(-4)); roots, signs, vertex.
-156. Sketch f=(x−(-4))(x−(-2)); roots, signs, vertex.
-157. Sketch f=(x−(-3))(x−(0)); roots, signs, vertex.
-158. Sketch f=(x−(-2))(x−(2)); roots, signs, vertex.
-159. Sketch f=(x−(-1))(x−(0)); roots, signs, vertex.
-160. Sketch f=(x−(0))(x−(2)); roots, signs, vertex.
-161. Sketch f=(x−(1))(x−(4)); roots, signs, vertex.
-162. Sketch f=(x−(2))(x−(6)); roots, signs, vertex.
-163. Sketch f=(x−(3))(x−(4)); roots, signs, vertex.
-164. Sketch f=(x−(4))(x−(6)); roots, signs, vertex.
-165. Sketch f=1/(x−(-4))^2+(-1).
-166. Sketch f=−1/(x−(-3))^3+(0).
-167. Sketch f=1/(x−(-2))^2+(1).
-168. Sketch f=−1/(x−(-1))^3+(-1).
-169. Sketch f=1/(x−(0))^2+(0).
-170. Sketch f=−1/(x−(1))^3+(1).
-171. Sketch f=1/(x−(2))^2+(-1).
-172. Sketch f=−1/(x−(3))^3+(0).
-173. Domain ∛x and ∜x; ∛−64,∜81.
-174. 1/x at 2/5 and −3/4.
-175. Domain √(x−4)/(x+2).
-176. Rule 0 if rational, 1 otherwise a function?
-177. Parity x,x²,x³,|x|.
-178. Parity 1/x and extension f(0)=0.
-179. Parity sin,cos,tan,cot,sin²,cos²,tan².
-180. Prove even+odd decomposition unique.
-181. Prove two odds sum odd; two evens sum even.
-182. Proof product odd·odd even, odd·even odd, even·even even.
-183. Proof distributivity pointwise.
-184. Nonzero polynomial deg n has more than n roots?
-185. Degree zero polynomial?
-186. Cubic factors into nonconstant real polys implies real root.
-187. Examples degree2/3/4 with 0/1/0 real roots.
-188. Monic integer poly integer root c≠0 divides a0, proof.
-189. Roots x^n−1 and x^n+1,n≥1.
-190. Proof x^n−1 factor x−1 sum powers.
-191. Why compare coefficients if equal for every x?
-192. Why division terminates?
-193. Why q,r unique?
-194. Graph x+|x|,x−|x|.
-195. Graph −x+|x| and |x|−x.
-196. Graph −2+|x|.
-197. Graph sin(x−π),cos(x−π).
-198. Graph sin(x−π/4),cos(x−π/4).
-199. Graph x(x+4).
-200. Graph (x−3)².
-201. Graph floor⌊x⌋; −2.1,3.7.
-202. Graph ⌊x⌋+1 and ⌊x+1⌋.
-203. Graph ⌊x+2⌋.
-204. Graph x−⌊x⌋ and ⌊x⌋−x.
-205. Graph x+⌊x⌋.
-206. Original denominator root canceled: restore x?
-207. Inverse-square magnitude k/x² x>0 vs full domain.
-208. Factor 2x²−3x−1 over reals.
-209. Factor 3x²−2x−4 over reals.
-210. Factor x²−6x+9.
-211. Can 2x²+x+4 factor into real linear factors?
-212. Sketch y=1/x³ and y=−1/x³.
-213. Sketch y=−1/x² and y=−1/(x−3)².
-214. Evaluate f=2x+x²−5 at ±2.
-215. Give one example of nonformula data table & domain.
+1. Untuk $f(x)=x^2+2x-2$, hitung $f(-6)$ dan $f(-(-6))$.
+2. Untuk $f(x)=2x^2+x-1$, hitung $f(-5/2)$ dan $f(-(-5/2))$.
+3. Untuk $f(x)=3x^2$, hitung $f(-4/3)$ dan $f(-(-4/3))$.
+4. Untuk $f(x)=x^2-x+1$, hitung $f(-3)$ dan $f(-(-3))$.
+5. Untuk $f(x)=2x^2-2x-2$, hitung $f(-1)$ dan $f(-(-1))$.
+6. Untuk $f(x)=3x^2+2x-1$, hitung $f(-1/3)$ dan $f(-(-1/3))$.
+7. Untuk $f(x)=x^2+x$, hitung $f(0)$ dan $f(-(0))$.
+8. Untuk $f(x)=2x^2+1$, hitung $f(1/2)$ dan $f(-(1/2))$.
+9. Untuk $f(x)=3x^2-x-2$, hitung $f(2/3)$ dan $f(-(2/3))$.
+10. Untuk $f(x)=x^2-2x-1$, hitung $f(3)$ dan $f(-(3))$.
+11. Untuk $f(x)=2x^2+2x$, hitung $f(2)$ dan $f(-(2))$.
+12. Untuk $f(x)=3x^2+x+1$, hitung $f(5/3)$ dan $f(-(5/3))$.
+13. Diberikan $f(x)=x+\lvert x\rvert ,g=x-\lvert x\rvert$. Hitung keduanya pada $x=-6$.
+14. Diberikan $f(x)=x+\lvert x\rvert ,g=x-\lvert x\rvert$. Hitung keduanya pada $x=-5$.
+15. Diberikan $f(x)=x+\lvert x\rvert ,g=x-\lvert x\rvert$. Hitung keduanya pada $x=-4$.
+16. Diberikan $f(x)=x+\lvert x\rvert ,g=x-\lvert x\rvert$. Hitung keduanya pada $x=-3$.
+17. Diberikan $f(x)=x+\lvert x\rvert ,g=x-\lvert x\rvert$. Hitung keduanya pada $x=-2$.
+18. Diberikan $f(x)=x+\lvert x\rvert ,g=x-\lvert x\rvert$. Hitung keduanya pada $x=-1$.
+19. Diberikan $f(x)=x+\lvert x\rvert ,g=x-\lvert x\rvert$. Hitung keduanya pada $x=0$.
+20. Diberikan $f(x)=x+\lvert x\rvert ,g=x-\lvert x\rvert$. Hitung keduanya pada $x=1$.
+21. Diberikan $f(x)=x+\lvert x\rvert ,g=x-\lvert x\rvert$. Hitung keduanya pada $x=2$.
+22. Diberikan $f(x)=x+\lvert x\rvert ,g=x-\lvert x\rvert$. Hitung keduanya pada $x=3$.
+23. Diberikan $f(x)=x+\lvert x\rvert ,g=x-\lvert x\rvert$. Hitung keduanya pada $x=4$.
+24. Diberikan $f(x)=x+\lvert x\rvert ,g=x-\lvert x\rvert$. Hitung keduanya pada $x=5$.
+25. Tentukan domain $1/(x^2-25)$ dan nilai pada $x=6$.
+26. Tentukan domain $1/(x^2-16)$ dan nilai pada $x=5$.
+27. Tentukan domain $1/(x^2-9)$ dan nilai pada $x=4$.
+28. Tentukan domain $1/(x^2-4)$ dan nilai pada $x=3$.
+29. Tentukan domain $1/(x^2-1)$ dan nilai pada $x=2$.
+30. Tentukan domain $1/(x^2-0)$ dan nilai pada $x=1$.
+31. Tentukan domain $1/(x^2-1)$ dan nilai pada $x=2$.
+32. Tentukan domain $1/(x^2-4)$ dan nilai pada $x=3$.
+33. Tentukan domain $1/(x^2-9)$ dan nilai pada $x=4$.
+34. Tentukan domain $1/(x^2-16)$ dan nilai pada $x=5$.
+35. Tentukan domain $1/(x^2-25)$ dan nilai pada $x=6$.
+36. Tentukan domain $1/(x^2-36)$ dan nilai pada $x=7$.
+37. Tentukan bagian genap dan ganjil dari $f=-x^3+2x^2-2x-3$.
+38. Tentukan bagian genap dan ganjil dari $f=x^4+x^2-x-2$.
+39. Tentukan bagian genap dan ganjil dari $f=x^3-1$.
+40. Tentukan bagian genap dan ganjil dari $f=x^4+2x^3+2x^2+x$.
+41. Tentukan bagian genap dan ganjil dari $f=-x^3+x^2+2x+1$.
+42. Tentukan bagian genap dan ganjil dari $f=x^4-2x+2$.
+43. Tentukan bagian genap dan ganjil dari $f=x^3+2x^2-x+3$.
+44. Tentukan bagian genap dan ganjil dari $f=x^4+2x^3+x^2+4$.
+45. Tentukan bagian genap dan ganjil dari $f=-x^3+x+5$.
+46. Tentukan bagian genap dan ganjil dari $f=x^4+2x^2+2x+6$.
+47. Tentukan bagian genap dan ganjil dari $f=x^3+x^2-2x+7$.
+48. Tentukan bagian genap dan ganjil dari $f=x^4+2x^3-x+8$.
+49. Diberikan $f=x^2-2x-3,g=x^2-2x-1$. Tentukan derajat hasil kali dan koefisien utama.
+50. Diberikan $f=2x^3-x-2,g=x^2-2x$. Tentukan derajat hasil kali dan koefisien utama.
+51. Diberikan $f=3x^4+2x^3+x^2-1,g=x^2-2x+1$. Tentukan derajat hasil kali dan koefisien utama.
+52. Diberikan $f=4x^5-3x^4+3x^3+2x^2+x,g=x^2-2x-1$. Tentukan derajat hasil kali dan koefisien utama.
+53. Diberikan $f=5x^2+2x+1,g=x^2-2x$. Tentukan derajat hasil kali dan koefisien utama.
+54. Diberikan $f=x^3-3x^2+3x+2,g=x^2-2x+1$. Tentukan derajat hasil kali dan koefisien utama.
+55. Diberikan $f=2x^4-x^3-2x^2-3x+3,g=x^2-2x-1$. Tentukan derajat hasil kali dan koefisien utama.
+56. Diberikan $f=3x^5+x^4-x^2-2x-3,g=x^2-2x$. Tentukan derajat hasil kali dan koefisien utama.
+57. Diberikan $f=4x^2-x-2,g=x^2-2x+1$. Tentukan derajat hasil kali dan koefisien utama.
+58. Diberikan $f=5x^3+x^2-1,g=x^2-2x-1$. Tentukan derajat hasil kali dan koefisien utama.
+59. Diberikan $f=x^4+3x^3+2x^2+x,g=x^2-2x$. Tentukan derajat hasil kali dan koefisien utama.
+60. Diberikan $f=2x^5-2x^4-3x^3+3x^2+2x+1,g=x^2-2x+1$. Tentukan derajat hasil kali dan koefisien utama.
+61. Untuk $f=x^3+8x^2+11x-6$, uji akar $c=-6$ lalu faktorkan.
+62. Untuk $f=2x^3+11x^2+5x$, uji akar $c=-5$ lalu faktorkan.
+63. Untuk $f=3x^3+12x^2+x+4$, uji akar $c=-4$ lalu faktorkan.
+64. Untuk $f=x^3+5x^2+8x+6$, uji akar $c=-3$ lalu faktorkan.
+65. Untuk $f=2x^3+5x^2+x-2$, uji akar $c=-2$ lalu faktorkan.
+66. Untuk $f=3x^3+3x^2$, uji akar $c=-1$ lalu faktorkan.
+67. Untuk $f=x^3+2x^2+x$, uji akar $c=0$ lalu faktorkan.
+68. Untuk $f=2x^3-x^2+x-2$, uji akar $c=1$ lalu faktorkan.
+69. Untuk $f=3x^3-6x^2-x+2$, uji akar $c=2$ lalu faktorkan.
+70. Untuk $f=x^3-x^2-6x$, uji akar $c=3$ lalu faktorkan.
+71. Untuk $f=2x^3-7x^2-3x-4$, uji akar $c=4$ lalu faktorkan.
+72. Untuk $f=3x^3-15x^2+2x-10$, uji akar $c=5$ lalu faktorkan.
+73. Tentukan akar dan faktor polinomial kuadrat $x^2+4x-12$.
+74. Tentukan akar dan faktor polinomial kuadrat $2x^2+4x-30$.
+75. Tentukan akar dan faktor polinomial kuadrat $3x^2-48$.
+76. Tentukan akar dan faktor polinomial kuadrat $4x^2-8x-60$.
+77. Tentukan akar dan faktor polinomial kuadrat $x^2-4x-12$.
+78. Tentukan akar dan faktor polinomial kuadrat $2x^2-2x-4$.
+79. Tentukan akar dan faktor polinomial kuadrat $3x^2-9x$.
+80. Tentukan akar dan faktor polinomial kuadrat $4x^2-20x+16$.
+81. Tentukan akar dan faktor polinomial kuadrat $x^2-7x+10$.
+82. Tentukan akar dan faktor polinomial kuadrat $2x^2-18x+36$.
+83. Tentukan akar dan faktor polinomial kuadrat $3x^2-18x+24$.
+84. Tentukan akar dan faktor polinomial kuadrat $4x^2-32x+60$.
+85. Bagilah $4x^3-x-2$ dengan $x-2$; tentukan hasil bagi dan sisa.
+86. Bagilah $3x^4-x^3+x^2+x+2$ dengan $x^2-1$; tentukan hasil bagi dan sisa.
+87. Bagilah $4x^3-x$ dengan $x^2+1$; tentukan hasil bagi dan sisa.
+88. Bagilah $3x^4-x^3+x^2-x+4$ dengan $x^2-x$; tentukan hasil bagi dan sisa.
+89. Bagilah $4x^3-x+2$ dengan $x^2-x+1$; tentukan hasil bagi dan sisa.
+90. Bagilah $3x^4-x^3+x^2+2x+6$ dengan $x^2+x-1$; tentukan hasil bagi dan sisa.
+91. Bagilah $4x^3-x+4$ dengan $x^3+2$; tentukan hasil bagi dan sisa.
+92. Bagilah $3x^4-x^3+x^2+8$ dengan $x^3-x+1$; tentukan hasil bagi dan sisa.
+93. Bagilah $4x^3-x+6$ dengan $x^3-1$; tentukan hasil bagi dan sisa.
+94. Bagilah $3x^4-x^3+x^2-2x+10$ dengan $x^2-5$; tentukan hasil bagi dan sisa.
+95. Bagilah $4x^3-x+8$ dengan $x+2$; tentukan hasil bagi dan sisa.
+96. Bagilah $3x^4-x^3+x^2+x+12$ dengan $3x+1$; tentukan hasil bagi dan sisa.
+97. Bagilah $4x^3-x+10$ dengan $4x+6$; tentukan hasil bagi dan sisa.
+98. Bagilah $3x^4-x^3+x^2-x+14$ dengan $x^4-x^2+1$; tentukan hasil bagi dan sisa.
+99. Bagilah $4x^3-x+12$ dengan $x^3-5x$; tentukan hasil bagi dan sisa.
+100. Bagilah $3x^4-x^3+x^2+2x+16$ dengan $x^3-2x^2$; tentukan hasil bagi dan sisa.
+101. Bagilah $4x^3-x+14$ dengan $x-2$; tentukan hasil bagi dan sisa.
+102. Bagilah $3x^4-x^3+x^2+18$ dengan $x^2-1$; tentukan hasil bagi dan sisa.
+103. Bagilah $4x^3-x+16$ dengan $x^2+1$; tentukan hasil bagi dan sisa.
+104. Bagilah $3x^4-x^3+x^2-2x+20$ dengan $x^2-x$; tentukan hasil bagi dan sisa.
+105. Bagilah $4x^3-x+18$ dengan $x^2-x+1$; tentukan hasil bagi dan sisa.
+106. Bagilah $3x^4-x^3+x^2+x+22$ dengan $x^2+x-1$; tentukan hasil bagi dan sisa.
+107. Bagilah $4x^3-x+20$ dengan $x^3+2$; tentukan hasil bagi dan sisa.
+108. Bagilah $3x^4-x^3+x^2-x+24$ dengan $x^3-x+1$; tentukan hasil bagi dan sisa.
+109. Bagilah $4x^3-x+22$ dengan $x^3-1$; tentukan hasil bagi dan sisa.
+110. Bagilah $3x^4-x^3+x^2+2x+26$ dengan $x^2-5$; tentukan hasil bagi dan sisa.
+111. Bagilah $4x^3-x+24$ dengan $x+2$; tentukan hasil bagi dan sisa.
+112. Bagilah $3x^4-x^3+x^2+28$ dengan $3x+1$; tentukan hasil bagi dan sisa.
+113. Bagilah $4x^3-x+26$ dengan $4x+6$; tentukan hasil bagi dan sisa.
+114. Bagilah $3x^4-x^3+x^2-2x+30$ dengan $x^4-x^2+1$; tentukan hasil bagi dan sisa.
+115. Bagilah $4x^3-x+28$ dengan $x^3-5x$; tentukan hasil bagi dan sisa.
+116. Bagilah $3x^4-x^3+x^2+x+32$ dengan $x^3-2x^2$; tentukan hasil bagi dan sisa.
+117. Hitung sisa $3x^3-2x^2+x-4$ jika dibagi $x-(-2)$.
+118. Hitung sisa $3x^3-2x^2+x-3$ jika dibagi $x-(-1)$.
+119. Hitung sisa $3x^3-2x^2+x-2$ jika dibagi $x-(0)$.
+120. Hitung sisa $3x^3-2x^2+x-1$ jika dibagi $x-(1)$.
+121. Hitung sisa $3x^3-2x^2+x$ jika dibagi $x-(2)$.
+122. Hitung sisa $3x^3-2x^2+x+1$ jika dibagi $x-(-2)$.
+123. Hitung sisa $3x^3-2x^2+x+2$ jika dibagi $x-(-1)$.
+124. Hitung sisa $3x^3-2x^2+x+3$ jika dibagi $x-(0)$.
+125. Hitung sisa $3x^3-2x^2+x+4$ jika dibagi $x-(1)$.
+126. Hitung sisa $3x^3-2x^2+x+5$ jika dibagi $x-(2)$.
+127. Hitung sisa $3x^3-2x^2+x+6$ jika dibagi $x-(-2)$.
+128. Hitung sisa $3x^3-2x^2+x+7$ jika dibagi $x-(-1)$.
+129. Jumlahkan $(x+1)/(x+3) + (-3x+2)/(x-2)$ dan tentukan domain.
+130. Jumlahkan $(4x-2)/(3x+1) + (2x-1)/(2x+4)$ dan tentukan domain.
+131. Jumlahkan $(x^2-2)/(x+2) + (2x^3+3)/(x+1)$ dan tentukan domain.
+132. Jumlahkan $(x^2-2x+1)/(3x-4) + (x+3)/(x^2+2)$ dan tentukan domain.
+133. Jumlahkan $(x^3+1)/(x+4) + (x^4-2)/(3x+1)$ dan tentukan domain.
+134. Jumlahkan $(x^4-1)/(x) + (x-1)/(x^2+2)$ dan tentukan domain.
+135. Jumlahkan $(x^3-2x)/(x^2) + (x^2+1)/(x-2)$ dan tentukan domain.
+136. Jumlahkan $(2x^3-1)/(x^2+2) + (x-3)/(x+3)$ dan tentukan domain.
+137. Jumlahkan $(x+3)/(x+3) + (-3x+2)/(x-2)$ dan tentukan domain.
+138. Jumlahkan $(4x)/(3x+1) + (2x-1)/(2x+4)$ dan tentukan domain.
+139. Jumlahkan $(x^2)/(x+2) + (2x^3+3)/(x+1)$ dan tentukan domain.
+140. Jumlahkan $(x^2-2x+3)/(3x-4) + (x+3)/(x^2+2)$ dan tentukan domain.
+141. Jumlahkan $(x^3+3)/(x+4) + (x^4-2)/(3x+1)$ dan tentukan domain.
+142. Jumlahkan $(x^4+1)/(x) + (x-1)/(x^2+2)$ dan tentukan domain.
+143. Jumlahkan $(x^3-2x+2)/(x^2) + (x^2+1)/(x-2)$ dan tentukan domain.
+144. Jumlahkan $(2x^3+1)/(x^2+2) + (x-3)/(x+3)$ dan tentukan domain.
+145. Sketsakan $f=\lvert x-(-5)\rvert +(-2)$.
+146. Sketsakan $f=\lvert x-(-4)\rvert +(-1)$.
+147. Sketsakan $f=\lvert x-(-3)\rvert +(0)$.
+148. Sketsakan $f=\lvert x-(-2)\rvert +(1)$.
+149. Sketsakan $f=\lvert x-(-1)\rvert +(-2)$.
+150. Sketsakan $f=\lvert x-(0)\rvert +(-1)$.
+151. Sketsakan $f=\lvert x-(1)\rvert +(0)$.
+152. Sketsakan $f=\lvert x-(2)\rvert +(1)$.
+153. Sketsakan $f=\lvert x-(3)\rvert +(-2)$.
+154. Sketsakan $f=\lvert x-(4)\rvert +(-1)$.
+155. Sketsakan $f=(x-(-5))(x-(-4))$; tentukan akar, tanda, dan titik puncak.
+156. Sketsakan $f=(x-(-4))(x-(-2))$; tentukan akar, tanda, dan titik puncak.
+157. Sketsakan $f=(x-(-3))(x-(0))$; tentukan akar, tanda, dan titik puncak.
+158. Sketsakan $f=(x-(-2))(x-(2))$; tentukan akar, tanda, dan titik puncak.
+159. Sketsakan $f=(x-(-1))(x-(0))$; tentukan akar, tanda, dan titik puncak.
+160. Sketsakan $f=(x-(0))(x-(2))$; tentukan akar, tanda, dan titik puncak.
+161. Sketsakan $f=(x-(1))(x-(4))$; tentukan akar, tanda, dan titik puncak.
+162. Sketsakan $f=(x-(2))(x-(6))$; tentukan akar, tanda, dan titik puncak.
+163. Sketsakan $f=(x-(3))(x-(4))$; tentukan akar, tanda, dan titik puncak.
+164. Sketsakan $f=(x-(4))(x-(6))$; tentukan akar, tanda, dan titik puncak.
+165. Sketsakan $f=1/(x-(-4))^2+(-1)$.
+166. Sketsakan $f=-1/(x-(-3))^3+(0)$.
+167. Sketsakan $f=1/(x-(-2))^2+(1)$.
+168. Sketsakan $f=-1/(x-(-1))^3+(-1)$.
+169. Sketsakan $f=1/(x-(0))^2+(0)$.
+170. Sketsakan $f=-1/(x-(1))^3+(1)$.
+171. Sketsakan $f=1/(x-(2))^2+(-1)$.
+172. Sketsakan $f=-1/(x-(3))^3+(0)$.
+173. Tentukan domain $\sqrt[3]{x}$ dan $\sqrt[4]{x}$, lalu hitung $\sqrt[3]\{-64\}$ dan $\sqrt[4]\{81\}$.
+174. Hitung $1/x$ pada $x=2/5$ dan $x=-3/4$.
+175. Tentukan domain $\sqrt{x-4}/(x+2)$.
+176. Apakah aturan yang memberi nol pada bilangan rasional dan satu pada bilangan lainnya merupakan fungsi?
+177. Tentukan paritas $x,x^2,x^3,\lvert x\rvert$.
+178. Tentukan paritas $1/x$ dan perluasannya dengan $f(0)=0$.
+179. Tentukan paritas $\sin  x,\cos  x,\tan  x,\cot  x,\sin ^2 x,\cos ^2 x,\tan ^2 x$.
+180. Buktikan bahwa penguraian genap dan ganjil unik.
+181. Buktikan jumlah dua fungsi ganjil adalah ganjil dan jumlah dua fungsi genap adalah genap.
+182. Buktikan sifat paritas hasil kali dua fungsi ganjil, fungsi ganjil dan genap, serta dua fungsi genap.
+183. Buktikan sifat distributif operasi fungsi per titik.
+184. Dapatkah polinomial bukan nol berderajat n mempunyai lebih dari n akar berbeda?
+185. Berapa derajat polinomial nol?
+186. Buktikan bahwa jika polinomial kubik merupakan hasil kali dua polinomial real tak konstan, ia mempunyai akar real.
+187. Berikan contoh polinomial derajat 2,3,4 dengan berturut-turut nol, satu, dan nol akar real.
+188. Buktikan akar bulat $c\ne 0$ dari polinomial monik berkoefisien bulat membagi konstanta $a_0$.
+189. Tentukan akar real $x^n-1,x^n+1$ untuk $n\ge 1$.
+190. Buktikan faktorisasi $x^n-1$ menjadi faktor $x-1$ dan jumlah pangkat.
+191. Mengapa koefisien sama jika dua polinomial sama pada setiap real?
+192. Mengapa pembagian polinomial berhenti?
+193. Mengapa hasil bagi q dan sisa r unik?
+194. Gambar grafik $x+\lvert x\rvert ,x-\lvert x\rvert$.
+195. Gambar grafik $-x+\lvert x\rvert ,\lvert x\rvert -x$.
+196. Gambar grafik $-2+\lvert x\rvert$.
+197. Gambar grafik $\sin (x-\pi ),\cos (x-\pi )$.
+198. Gambar grafik $\sin (x-\pi /4),\cos (x-\pi /4)$.
+199. Gambar grafik $x(x+4)$.
+200. Gambar grafik $(x-3)^2$.
+201. Gambar grafik $\lfloor x\rfloor$ dan hitung pada -2.1 dan 3.7.
+202. Gambar grafik $\lfloor x\rfloor +1,\lfloor x+1\rfloor$.
+203. Gambar grafik $\lfloor x+2\rfloor$.
+204. Gambar grafik $x-\lfloor x\rfloor ,\lfloor x\rfloor -x$.
+205. Gambar grafik $x+\lfloor x\rfloor$.
+206. Jika nol penyebut asli hilang setelah pencoretan faktor, apakah boleh memasukkan kembali nilai tersebut?
+207. Jelaskan perbedaan grafik model $k/x^2$ pada $x>0$ dan domain alami penuh.
+208. Faktorkan $2x^2-3x-1$ di atas real.
+209. Faktorkan $3x^2-2x-4$ di atas real.
+210. Faktorkan $x^2-6x+9$.
+211. Dapatkah $2x^2+x+4$ difaktorkan menjadi dua faktor linear real?
+212. Sketsakan $y=1/x^3$ dan $y=-1/x^3$.
+213. Sketsakan $y=-1/x^2$ dan $y=-1/(x-3)^2$.
+214. Hitung $f=2x+x^2-5$ pada $x=\pm 2$.
+215. Berikan contoh fungsi berupa tabel data tanpa rumus dan nyatakan domainnya.
 
 ## 7. Pembahasan latihan
 
-1. 22,46.
-2. 9,14.
-3. 16/3,16/3.
-4. 13,7.
-5. 2,-2.
-6. -4/3,0.
-7. 0,0.
-8. 3/2,3/2.
-9. -4/3,0.
-10. 2,14.
-11. 12,4.
-12. 11,23/3.
-13. f=0,g=-12.
-14. f=0,g=-10.
-15. f=0,g=-8.
-16. f=0,g=-6.
-17. f=0,g=-4.
-18. f=0,g=-2.
-19. f=0,g=0.
-20. f=2,g=0.
-21. f=4,g=0.
-22. f=6,g=0.
-23. f=8,g=0.
-24. f=10,g=0.
-25. x≠±5; f=1/11.
-26. x≠±4; f=1/9.
-27. x≠±3; f=1/7.
-28. x≠±2; f=1/5.
-29. x≠±1; f=1/3.
-30. x≠0; f=1.
-31. x≠±1; f=1/3.
-32. x≠±2; f=1/5.
-33. x≠±3; f=1/7.
-34. x≠±4; f=1/9.
-35. x≠±5; f=1/11.
-36. x≠±6; f=1/13.
-37. even 2x^2−3, odd −x^3−2x.
-38. even x^4+x^2−2, odd −x.
-39. even −1, odd x^3.
-40. even x^4+2x^2, odd 2x^3+x.
-41. even x^2+1, odd −x^3+2x.
-42. even x^4+2, odd −2x.
-43. even 2x^2+3, odd x^3−x.
-44. even x^4+x^2+4, odd 2x^3.
-45. even 5, odd −x^3+x.
-46. even x^4+2x^2+6, odd 2x.
-47. even x^2+7, odd x^3−2x.
-48. even x^4+8, odd 2x^3−x.
-49. degree 4, lead 1.
-50. degree 5, lead 2.
-51. degree 6, lead 3.
-52. degree 7, lead 4.
-53. degree 4, lead 5.
-54. degree 5, lead 1.
-55. degree 6, lead 2.
-56. degree 7, lead 3.
-57. degree 4, lead 4.
-58. degree 5, lead 5.
-59. degree 6, lead 1.
-60. degree 7, lead 2.
-61. f(c)=0; (x−(-6))(x^2+2x−1).
-62. f(c)=0; (x−(-5))(2x^2+x).
-63. f(c)=0; (x−(-4))(3x^2+1).
-64. f(c)=0; (x−(-3))(x^2+2x+2).
-65. f(c)=0; (x−(-2))(2x^2+x−1).
-66. f(c)=0; (x−(-1))(3x^2).
-67. f(c)=0; (x−(0))(x^2+2x+1).
-68. f(c)=0; (x−(1))(2x^2+x+2).
-69. f(c)=0; (x−(2))(3x^2−1).
-70. f(c)=0; (x−(3))(x^2+2x).
-71. f(c)=0; (x−(4))(2x^2+x+1).
-72. f(c)=0; (x−(5))(3x^2+2).
-73. Roots -6,2; 1(x−(-6))(x−(2)).
-74. Roots -5,3; 2(x−(-5))(x−(3)).
-75. Roots -4,4; 3(x−(-4))(x−(4)).
-76. Roots -3,5; 4(x−(-3))(x−(5)).
-77. Roots -2,6; 1(x−(-2))(x−(6)).
-78. Roots -1,2; 2(x−(-1))(x−(2)).
-79. Roots 0,3; 3(x−(0))(x−(3)).
-80. Roots 1,4; 4(x−(1))(x−(4)).
-81. Roots 2,5; 1(x−(2))(x−(5)).
-82. Roots 3,6; 2(x−(3))(x−(6)).
-83. Roots 4,2; 3(x−(4))(x−(2)).
-84. Roots 5,3; 4(x−(5))(x−(3)).
-85. q=4x^2+8x+15,r=28; f=qg+r, deg r smaller or zero.
-86. q=3x^2−x+4,r=6; f=qg+r, deg r smaller or zero.
-87. q=4x,r=−5x; f=qg+r, deg r smaller or zero.
-88. q=3x^2+2x+3,r=2x+4; f=qg+r, deg r smaller or zero.
-89. q=4x+4,r=−x−2; f=qg+r, deg r smaller or zero.
-90. q=3x^2−4x+8,r=−10x+14; f=qg+r, deg r smaller or zero.
-91. q=4,r=−x−4; f=qg+r, deg r smaller or zero.
-92. q=3x−1,r=4x^2−4x+9; f=qg+r, deg r smaller or zero.
-93. q=4,r=−x+10; f=qg+r, deg r smaller or zero.
-94. q=3x^2−x+16,r=−7x+90; f=qg+r, deg r smaller or zero.
-95. q=4x^2−8x+15,r=−22; f=qg+r, deg r smaller or zero.
-96. q=x^3−2/3x^2+5/9x+4/27,r=320/27; f=qg+r, deg r smaller or zero.
-97. q=x^2−3/2x+2,r=−2; f=qg+r, deg r smaller or zero.
-98. q=3,r=−x^3+4x^2−x+11; f=qg+r, deg r smaller or zero.
-99. q=4,r=19x+12; f=qg+r, deg r smaller or zero.
-100. q=3x+5,r=11x^2+2x+16; f=qg+r, deg r smaller or zero.
-101. q=4x^2+8x+15,r=44; f=qg+r, deg r smaller or zero.
-102. q=3x^2−x+4,r=−x+22; f=qg+r, deg r smaller or zero.
-103. q=4x,r=−5x+16; f=qg+r, deg r smaller or zero.
-104. q=3x^2+2x+3,r=x+20; f=qg+r, deg r smaller or zero.
-105. q=4x+4,r=−x+14; f=qg+r, deg r smaller or zero.
-106. q=3x^2−4x+8,r=−11x+30; f=qg+r, deg r smaller or zero.
-107. q=4,r=−x+12; f=qg+r, deg r smaller or zero.
-108. q=3x−1,r=4x^2−5x+25; f=qg+r, deg r smaller or zero.
-109. q=4,r=−x+26; f=qg+r, deg r smaller or zero.
-110. q=3x^2−x+16,r=−3x+106; f=qg+r, deg r smaller or zero.
-111. q=4x^2−8x+15,r=−6; f=qg+r, deg r smaller or zero.
-112. q=x^3−2/3x^2+5/9x−5/27,r=761/27; f=qg+r, deg r smaller or zero.
-113. q=x^2−3/2x+2,r=14; f=qg+r, deg r smaller or zero.
-114. q=3,r=−x^3+4x^2−2x+27; f=qg+r, deg r smaller or zero.
-115. q=4,r=19x+28; f=qg+r, deg r smaller or zero.
-116. q=3x+5,r=11x^2+x+32; f=qg+r, deg r smaller or zero.
-117. r=f(-2)=-38, q=3x^2−8x+17.
-118. r=f(-1)=-9, q=3x^2−5x+6.
-119. r=f(0)=-2, q=3x^2−2x+1.
-120. r=f(1)=1, q=3x^2+x+2.
-121. r=f(2)=18, q=3x^2+4x+9.
-122. r=f(-2)=-33, q=3x^2−8x+17.
-123. r=f(-1)=-4, q=3x^2−5x+6.
-124. r=f(0)=3, q=3x^2−2x+1.
-125. r=f(1)=6, q=3x^2+x+2.
-126. r=f(2)=23, q=3x^2+4x+9.
-127. r=f(-2)=-28, q=3x^2−8x+17.
-128. r=f(-1)=1, q=3x^2−5x+6.
-129. (−2x^2−8x+4)/(x^2+x−6); x+3≠0 dan x−2≠0.
-130. (14x^2+11x−9)/(6x^2+14x+4); 3x+1≠0 dan 2x+4≠0.
-131. (2x^4+5x^3+x^2+x+4)/(x^2+3x+2); x+2≠0 dan x+1≠0.
-132. (x^4−2x^3+6x^2+x−10)/(3x^3−4x^2+6x−8); 3x−4≠0 dan x^2+2≠0.
-133. (x^5+7x^4+x^3+x−7)/(3x^2+13x+4); x+4≠0 dan 3x+1≠0.
-134. (x^6+2x^4−x−2)/(x^3+2x); x≠0 dan x^2+2≠0.
-135. (2x^4−2x^3−x^2+4x)/(x^3−2x^2); x^2≠0 dan x−2≠0.
-136. (2x^4+7x^3−3x^2+x−9)/(x^3+3x^2+2x+6); x^2+2≠0 dan x+3≠0.
-137. (−2x^2−6x)/(x^2+x−6); x+3≠0 dan x−2≠0.
-138. (14x^2+15x−1)/(6x^2+14x+4); 3x+1≠0 dan 2x+4≠0.
-139. (2x^4+5x^3+x^2+3x+6)/(x^2+3x+2); x+2≠0 dan x+1≠0.
-140. (x^4−2x^3+8x^2+x−6)/(3x^3−4x^2+6x−8); 3x−4≠0 dan x^2+2≠0.
-141. (x^5+7x^4+x^3+7x−5)/(3x^2+13x+4); x+4≠0 dan 3x+1≠0.
-142. (x^6+2x^4+2x^2−x+2)/(x^3+2x); x≠0 dan x^2+2≠0.
-143. (2x^4−2x^3−x^2+6x−4)/(x^3−2x^2); x^2≠0 dan x−2≠0.
-144. (2x^4+7x^3−3x^2+3x−3)/(x^3+3x^2+2x+6); x^2+2≠0 dan x+3≠0.
-145. V vertex(-5,-2), slopes −1,+1; range [-2,∞).
-146. V vertex(-4,-1), slopes −1,+1; range [-1,∞).
-147. V vertex(-3,0), slopes −1,+1; range [0,∞).
-148. V vertex(-2,1), slopes −1,+1; range [1,∞).
-149. V vertex(-1,-2), slopes −1,+1; range [-2,∞).
-150. V vertex(0,-1), slopes −1,+1; range [-1,∞).
-151. V vertex(1,0), slopes −1,+1; range [0,∞).
-152. V vertex(2,1), slopes −1,+1; range [1,∞).
-153. V vertex(3,-2), slopes −1,+1; range [-2,∞).
-154. V vertex(4,-1), slopes −1,+1; range [-1,∞).
-155. Roots -5,-4, +outside −between; vertex(-9/2,-1/4), intercept 20.
-156. Roots -4,-2, +outside −between; vertex(-3,-1), intercept 8.
-157. Roots -3,0, +outside −between; vertex(-3/2,-9/4), intercept 0.
-158. Roots -2,2, +outside −between; vertex(0,-4), intercept -4.
-159. Roots -1,0, +outside −between; vertex(-1/2,-1/4), intercept 0.
-160. Roots 0,2, +outside −between; vertex(1,-1), intercept 0.
-161. Roots 1,4, +outside −between; vertex(5/2,-9/4), intercept 4.
-162. Roots 2,6, +outside −between; vertex(4,-4), intercept 12.
-163. Roots 3,4, +outside −between; vertex(7/2,-1/4), intercept 12.
-164. Roots 4,6, +outside −between; vertex(5,-1), intercept 24.
-165. Domain x≠-4; asymptote x=-4,y=-1; above horizontal asymptote, symmetric.
-166. Domain x≠-3; asymptote x=-3,y=0; opposite signs relative center, increasing branches.
-167. Domain x≠-2; asymptote x=-2,y=1; above horizontal asymptote, symmetric.
-168. Domain x≠-1; asymptote x=-1,y=-1; opposite signs relative center, increasing branches.
-169. Domain x≠0; asymptote x=0,y=0; above horizontal asymptote, symmetric.
-170. Domain x≠1; asymptote x=1,y=1; opposite signs relative center, increasing branches.
-171. Domain x≠2; asymptote x=2,y=-1; above horizontal asymptote, symmetric.
-172. Domain x≠3; asymptote x=3,y=0; opposite signs relative center, increasing branches.
-173. R,[0,∞); −4,3.
-174. 5/2,−4/3.
-175. [4,∞), denominator exclusion −2 already outside.
-176. Yes, unique output for all real inputs.
-177. Odd x,x³; even x²,|x|.
-178. Both odd on respective domains.
-179. Odd sin,tan,cot; even cos and squares.
-180. Sum difference f(x)±f(−x) forces e,o.
-181. Signs at −x both reversed or both maintained.
-182. Multiply signs at −x.
-183. Expand (f(x)+g(x))h(x) for all x, gives fh+gh.
-184. No, factor distinct roots successively, degree decreases.
-185. Undefined; nonzero constant degree0.
-186. Degrees sum3, one linear factor.
-187. x²+2,x(x²+2),x⁴+2.
-188. Move a0, factor c on other terms.
-189. First odd n 1, even ±1; second odd −1, even none.
-190. Expand telescoping.
-191. Difference infinite roots; nonzero polynomial contradiction.
-192. Degree remainder strictly decreases.
-193. (q−q')g=r'−r, unequal degree bounds contradiction.
-194. 0 left/2x right; 2x left/0 right.
-195. −2x left,0 right.
-196. V vertex(0,−2).
-197. Right shiftπ, negated originals.
-198. Right shiftπ/4, period2π amplitude1.
-199. Roots−4,0, vertex(−2,−4), positive outside.
-200. Vertex(3,0), touches axis nonnegative.
-201. −3,3; horizontal left closed right open.
-202. Same, upward1 or left1.
-203. Floor+2.
-204. Sawtooth period1, ranges[0,1) and(−1,0].
-205. On [n,n+1), y=x+n, slope1 jumps1, not periodic.
-206. No; may define extension separately.
-207. Magnitude positive decreasing x>0; full even, x≠0.
-208. Roots (3±√17)/4, f=2(x−(3+√17)/4)(x−(3−√17)/4).
-209. Roots (1±√13)/3; f=3 times both linear factors.
-210. (x−3)², repeated root.
-211. Δ=1−32<0, no.
-212. Asymptotes x=0,y=0; first odd same signs/decreasing branches, second opposite signs/increasing.
-213. Both below horizontal0; vertical asymptotes 0 and3, each symmetric about its vertical asymptote.
-214. f(2)=3, f(−2)=−5.
-215. t∈{0,2,5}, f(0)=1,f(2)=4,f(5)=9, other data undefined.
+1. $22,46$.
+2. $9,14$.
+3. $16/3,16/3$.
+4. $13,7$.
+5. $2,-2$.
+6. $-4/3,0$.
+7. $0,0$.
+8. $3/2,3/2$.
+9. $-4/3,0$.
+10. $2,14$.
+11. $12,4$.
+12. $11,23/3$.
+13. $f=0,g=-12$.
+14. $f=0,g=-10$.
+15. $f=0,g=-8$.
+16. $f=0,g=-6$.
+17. $f=0,g=-4$.
+18. $f=0,g=-2$.
+19. $f=0,g=0$.
+20. $f=2,g=0$.
+21. $f=4,g=0$.
+22. $f=6,g=0$.
+23. $f=8,g=0$.
+24. $f=10,g=0$.
+25. Domain $x\ne \pm 5$, nilai $f=1/11$.
+26. Domain $x\ne \pm 4$, nilai $f=1/9$.
+27. Domain $x\ne \pm 3$, nilai $f=1/7$.
+28. Domain $x\ne \pm 2$, nilai $f=1/5$.
+29. Domain $x\ne \pm 1$, nilai $f=1/3$.
+30. Domain $x\ne 0$, nilai $f=1$.
+31. Domain $x\ne \pm 1$, nilai $f=1/3$.
+32. Domain $x\ne \pm 2$, nilai $f=1/5$.
+33. Domain $x\ne \pm 3$, nilai $f=1/7$.
+34. Domain $x\ne \pm 4$, nilai $f=1/9$.
+35. Domain $x\ne \pm 5$, nilai $f=1/11$.
+36. Domain $x\ne \pm 6$, nilai $f=1/13$.
+37. Bagian genap $2x^2-3$, bagian ganjil $-x^3-2x$.
+38. Bagian genap $x^4+x^2-2$, bagian ganjil $-x$.
+39. Bagian genap $-1$, bagian ganjil $x^3$.
+40. Bagian genap $x^4+2x^2$, bagian ganjil $2x^3+x$.
+41. Bagian genap $x^2+1$, bagian ganjil $-x^3+2x$.
+42. Bagian genap $x^4+2$, bagian ganjil $-2x$.
+43. Bagian genap $2x^2+3$, bagian ganjil $x^3-x$.
+44. Bagian genap $x^4+x^2+4$, bagian ganjil $2x^3$.
+45. Bagian genap $5$, bagian ganjil $-x^3+x$.
+46. Bagian genap $x^4+2x^2+6$, bagian ganjil $2x$.
+47. Bagian genap $x^2+7$, bagian ganjil $x^3-2x$.
+48. Bagian genap $x^4+8$, bagian ganjil $2x^3-x$.
+49. Derajat 4, koefisien utama 1.
+50. Derajat 5, koefisien utama 2.
+51. Derajat 6, koefisien utama 3.
+52. Derajat 7, koefisien utama 4.
+53. Derajat 4, koefisien utama 5.
+54. Derajat 5, koefisien utama 1.
+55. Derajat 6, koefisien utama 2.
+56. Derajat 7, koefisien utama 3.
+57. Derajat 4, koefisien utama 4.
+58. Derajat 5, koefisien utama 5.
+59. Derajat 6, koefisien utama 1.
+60. Derajat 7, koefisien utama 2.
+61. $f(c)=0$; faktor $(x-(-6))(x^2+2x-1)$.
+62. $f(c)=0$; faktor $(x-(-5))(2x^2+x)$.
+63. $f(c)=0$; faktor $(x-(-4))(3x^2+1)$.
+64. $f(c)=0$; faktor $(x-(-3))(x^2+2x+2)$.
+65. $f(c)=0$; faktor $(x-(-2))(2x^2+x-1)$.
+66. $f(c)=0$; faktor $(x-(-1))(3x^2)$.
+67. $f(c)=0$; faktor $(x-(0))(x^2+2x+1)$.
+68. $f(c)=0$; faktor $(x-(1))(2x^2+x+2)$.
+69. $f(c)=0$; faktor $(x-(2))(3x^2-1)$.
+70. $f(c)=0$; faktor $(x-(3))(x^2+2x)$.
+71. $f(c)=0$; faktor $(x-(4))(2x^2+x+1)$.
+72. $f(c)=0$; faktor $(x-(5))(3x^2+2)$.
+73. Akar $-6,2$; faktor $1(x-(-6))(x-(2))$.
+74. Akar $-5,3$; faktor $2(x-(-5))(x-(3))$.
+75. Akar $-4,4$; faktor $3(x-(-4))(x-(4))$.
+76. Akar $-3,5$; faktor $4(x-(-3))(x-(5))$.
+77. Akar $-2,6$; faktor $1(x-(-2))(x-(6))$.
+78. Akar $-1,2$; faktor $2(x-(-1))(x-(2))$.
+79. Akar $0,3$; faktor $3(x-(0))(x-(3))$.
+80. Akar $1,4$; faktor $4(x-(1))(x-(4))$.
+81. Akar $2,5$; faktor $1(x-(2))(x-(5))$.
+82. Akar $3,6$; faktor $2(x-(3))(x-(6))$.
+83. Akar $4,2$; faktor $3(x-(4))(x-(2))$.
+84. Akar $5,3$; faktor $4(x-(5))(x-(3))$.
+85. $q=4x^2+8x+15,r=28$; periksa $f=qg+r$, sisa nol atau berderajat lebih kecil daripada pembagi.
+86. $q=3x^2-x+4,r=6$; periksa $f=qg+r$, sisa nol atau berderajat lebih kecil daripada pembagi.
+87. $q=4x,r=-5x$; periksa $f=qg+r$, sisa nol atau berderajat lebih kecil daripada pembagi.
+88. $q=3x^2+2x+3,r=2x+4$; periksa $f=qg+r$, sisa nol atau berderajat lebih kecil daripada pembagi.
+89. $q=4x+4,r=-x-2$; periksa $f=qg+r$, sisa nol atau berderajat lebih kecil daripada pembagi.
+90. $q=3x^2-4x+8,r=-10x+14$; periksa $f=qg+r$, sisa nol atau berderajat lebih kecil daripada pembagi.
+91. $q=4,r=-x-4$; periksa $f=qg+r$, sisa nol atau berderajat lebih kecil daripada pembagi.
+92. $q=3x-1,r=4x^2-4x+9$; periksa $f=qg+r$, sisa nol atau berderajat lebih kecil daripada pembagi.
+93. $q=4,r=-x+10$; periksa $f=qg+r$, sisa nol atau berderajat lebih kecil daripada pembagi.
+94. $q=3x^2-x+16,r=-7x+90$; periksa $f=qg+r$, sisa nol atau berderajat lebih kecil daripada pembagi.
+95. $q=4x^2-8x+15,r=-22$; periksa $f=qg+r$, sisa nol atau berderajat lebih kecil daripada pembagi.
+96. $q=x^3-2/3x^2+5/9x+4/27,r=320/27$; periksa $f=qg+r$, sisa nol atau berderajat lebih kecil daripada pembagi.
+97. $q=x^2-3/2x+2,r=-2$; periksa $f=qg+r$, sisa nol atau berderajat lebih kecil daripada pembagi.
+98. $q=3,r=-x^3+4x^2-x+11$; periksa $f=qg+r$, sisa nol atau berderajat lebih kecil daripada pembagi.
+99. $q=4,r=19x+12$; periksa $f=qg+r$, sisa nol atau berderajat lebih kecil daripada pembagi.
+100. $q=3x+5,r=11x^2+2x+16$; periksa $f=qg+r$, sisa nol atau berderajat lebih kecil daripada pembagi.
+101. $q=4x^2+8x+15,r=44$; periksa $f=qg+r$, sisa nol atau berderajat lebih kecil daripada pembagi.
+102. $q=3x^2-x+4,r=-x+22$; periksa $f=qg+r$, sisa nol atau berderajat lebih kecil daripada pembagi.
+103. $q=4x,r=-5x+16$; periksa $f=qg+r$, sisa nol atau berderajat lebih kecil daripada pembagi.
+104. $q=3x^2+2x+3,r=x+20$; periksa $f=qg+r$, sisa nol atau berderajat lebih kecil daripada pembagi.
+105. $q=4x+4,r=-x+14$; periksa $f=qg+r$, sisa nol atau berderajat lebih kecil daripada pembagi.
+106. $q=3x^2-4x+8,r=-11x+30$; periksa $f=qg+r$, sisa nol atau berderajat lebih kecil daripada pembagi.
+107. $q=4,r=-x+12$; periksa $f=qg+r$, sisa nol atau berderajat lebih kecil daripada pembagi.
+108. $q=3x-1,r=4x^2-5x+25$; periksa $f=qg+r$, sisa nol atau berderajat lebih kecil daripada pembagi.
+109. $q=4,r=-x+26$; periksa $f=qg+r$, sisa nol atau berderajat lebih kecil daripada pembagi.
+110. $q=3x^2-x+16,r=-3x+106$; periksa $f=qg+r$, sisa nol atau berderajat lebih kecil daripada pembagi.
+111. $q=4x^2-8x+15,r=-6$; periksa $f=qg+r$, sisa nol atau berderajat lebih kecil daripada pembagi.
+112. $q=x^3-2/3x^2+5/9x-5/27,r=761/27$; periksa $f=qg+r$, sisa nol atau berderajat lebih kecil daripada pembagi.
+113. $q=x^2-3/2x+2,r=14$; periksa $f=qg+r$, sisa nol atau berderajat lebih kecil daripada pembagi.
+114. $q=3,r=-x^3+4x^2-2x+27$; periksa $f=qg+r$, sisa nol atau berderajat lebih kecil daripada pembagi.
+115. $q=4,r=19x+28$; periksa $f=qg+r$, sisa nol atau berderajat lebih kecil daripada pembagi.
+116. $q=3x+5,r=11x^2+x+32$; periksa $f=qg+r$, sisa nol atau berderajat lebih kecil daripada pembagi.
+117. $r=f(-2)=-38, q=3x^2-8x+17$.
+118. $r=f(-1)=-9, q=3x^2-5x+6$.
+119. $r=f(0)=-2, q=3x^2-2x+1$.
+120. $r=f(1)=1, q=3x^2+x+2$.
+121. $r=f(2)=18, q=3x^2+4x+9$.
+122. $r=f(-2)=-33, q=3x^2-8x+17$.
+123. $r=f(-1)=-4, q=3x^2-5x+6$.
+124. $r=f(0)=3, q=3x^2-2x+1$.
+125. $r=f(1)=6, q=3x^2+x+2$.
+126. $r=f(2)=23, q=3x^2+4x+9$.
+127. $r=f(-2)=-28, q=3x^2-8x+17$.
+128. $r=f(-1)=1, q=3x^2-5x+6$.
+129. $(-2x^2-8x+4)/(x^2+x-6)$; syarat $x+3\ne 0$ dan $x-2\ne 0$.
+130. $(14x^2+11x-9)/(6x^2+14x+4)$; syarat $3x+1\ne 0$ dan $2x+4\ne 0$.
+131. $(2x^4+5x^3+x^2+x+4)/(x^2+3x+2)$; syarat $x+2\ne 0$ dan $x+1\ne 0$.
+132. $(x^4-2x^3+6x^2+x-10)/(3x^3-4x^2+6x-8)$; syarat $3x-4\ne 0$ dan $x^2+2\ne 0$.
+133. $(x^5+7x^4+x^3+x-7)/(3x^2+13x+4)$; syarat $x+4\ne 0$ dan $3x+1\ne 0$.
+134. $(x^6+2x^4-x-2)/(x^3+2x)$; syarat $x\ne 0$ dan $x^2+2\ne 0$.
+135. $(2x^4-2x^3-x^2+4x)/(x^3-2x^2)$; syarat $x^2\ne 0$ dan $x-2\ne 0$.
+136. $(2x^4+7x^3-3x^2+x-9)/(x^3+3x^2+2x+6)$; syarat $x^2+2\ne 0$ dan $x+3\ne 0$.
+137. $(-2x^2-6x)/(x^2+x-6)$; syarat $x+3\ne 0$ dan $x-2\ne 0$.
+138. $(14x^2+15x-1)/(6x^2+14x+4)$; syarat $3x+1\ne 0$ dan $2x+4\ne 0$.
+139. $(2x^4+5x^3+x^2+3x+6)/(x^2+3x+2)$; syarat $x+2\ne 0$ dan $x+1\ne 0$.
+140. $(x^4-2x^3+8x^2+x-6)/(3x^3-4x^2+6x-8)$; syarat $3x-4\ne 0$ dan $x^2+2\ne 0$.
+141. $(x^5+7x^4+x^3+7x-5)/(3x^2+13x+4)$; syarat $x+4\ne 0$ dan $3x+1\ne 0$.
+142. $(x^6+2x^4+2x^2-x+2)/(x^3+2x)$; syarat $x\ne 0$ dan $x^2+2\ne 0$.
+143. $(2x^4-2x^3-x^2+6x-4)/(x^3-2x^2)$; syarat $x^2\ne 0$ dan $x-2\ne 0$.
+144. $(2x^4+7x^3-3x^2+3x-3)/(x^3+3x^2+2x+6)$; syarat $x^2+2\ne 0$ dan $x+3\ne 0$.
+145. Berbentuk V, puncak $(-5,-2)$, kemiringan $-1,+1$, jangkauan $[-2,\infty )$.
+146. Berbentuk V, puncak $(-4,-1)$, kemiringan $-1,+1$, jangkauan $[-1,\infty )$.
+147. Berbentuk V, puncak $(-3,0)$, kemiringan $-1,+1$, jangkauan $[0,\infty )$.
+148. Berbentuk V, puncak $(-2,1)$, kemiringan $-1,+1$, jangkauan $[1,\infty )$.
+149. Berbentuk V, puncak $(-1,-2)$, kemiringan $-1,+1$, jangkauan $[-2,\infty )$.
+150. Berbentuk V, puncak $(0,-1)$, kemiringan $-1,+1$, jangkauan $[-1,\infty )$.
+151. Berbentuk V, puncak $(1,0)$, kemiringan $-1,+1$, jangkauan $[0,\infty )$.
+152. Berbentuk V, puncak $(2,1)$, kemiringan $-1,+1$, jangkauan $[1,\infty )$.
+153. Berbentuk V, puncak $(3,-2)$, kemiringan $-1,+1$, jangkauan $[-2,\infty )$.
+154. Berbentuk V, puncak $(4,-1)$, kemiringan $-1,+1$, jangkauan $[-1,\infty )$.
+155. Akar $-5,-4$, positif di luar interval antara akar dan negatif di antaranya; puncak $(-9/2,-1/4)$, ordinat potong sumbu y $20$.
+156. Akar $-4,-2$, positif di luar interval antara akar dan negatif di antaranya; puncak $(-3,-1)$, ordinat potong sumbu y $8$.
+157. Akar $-3,0$, positif di luar interval antara akar dan negatif di antaranya; puncak $(-3/2,-9/4)$, ordinat potong sumbu y $0$.
+158. Akar $-2,2$, positif di luar interval antara akar dan negatif di antaranya; puncak $(0,-4)$, ordinat potong sumbu y $-4$.
+159. Akar $-1,0$, positif di luar interval antara akar dan negatif di antaranya; puncak $(-1/2,-1/4)$, ordinat potong sumbu y $0$.
+160. Akar $0,2$, positif di luar interval antara akar dan negatif di antaranya; puncak $(1,-1)$, ordinat potong sumbu y $0$.
+161. Akar $1,4$, positif di luar interval antara akar dan negatif di antaranya; puncak $(5/2,-9/4)$, ordinat potong sumbu y $4$.
+162. Akar $2,6$, positif di luar interval antara akar dan negatif di antaranya; puncak $(4,-4)$, ordinat potong sumbu y $12$.
+163. Akar $3,4$, positif di luar interval antara akar dan negatif di antaranya; puncak $(7/2,-1/4)$, ordinat potong sumbu y $12$.
+164. Akar $4,6$, positif di luar interval antara akar dan negatif di antaranya; puncak $(5,-1)$, ordinat potong sumbu y $24$.
+165. Domain $x\ne -4$, asimtot $x=-4,y=-1$. Kedua cabang di atas asimtot horizontal dan simetris terhadap asimtot vertikal.
+166. Domain $x\ne -3$, asimtot $x=-3,y=0$. Tanda berlawanan relatif terhadap pusat dan masing-masing cabang meningkat.
+167. Domain $x\ne -2$, asimtot $x=-2,y=1$. Kedua cabang di atas asimtot horizontal dan simetris terhadap asimtot vertikal.
+168. Domain $x\ne -1$, asimtot $x=-1,y=-1$. Tanda berlawanan relatif terhadap pusat dan masing-masing cabang meningkat.
+169. Domain $x\ne 0$, asimtot $x=0,y=0$. Kedua cabang di atas asimtot horizontal dan simetris terhadap asimtot vertikal.
+170. Domain $x\ne 1$, asimtot $x=1,y=1$. Tanda berlawanan relatif terhadap pusat dan masing-masing cabang meningkat.
+171. Domain $x\ne 2$, asimtot $x=2,y=-1$. Kedua cabang di atas asimtot horizontal dan simetris terhadap asimtot vertikal.
+172. Domain $x\ne 3$, asimtot $x=3,y=0$. Tanda berlawanan relatif terhadap pusat dan masing-masing cabang meningkat.
+173. Domain masing-masing seluruh real dan $[0,\infty )$; hasil masing-masing -4 dan 3.
+174. $5/2$ dan $-4/3$.
+175. Domain $[4,\infty )$; akar penyebut -2 sudah di luar domain.
+176. Ya, tiap masukan real mempunyai tepat satu keluaran.
+177. Ganjil: $x,x^3$; genap: $x^2,\lvert x\rvert$.
+178. Keduanya ganjil pada domain masing-masing.
+179. Ganjil: sinus, tangen, kotangen; genap: kosinus dan ketiga fungsi kuadrat.
+180. Jumlah dan selisih $f(x)$ dan $f(-x)$ menentukan kedua bagian secara tunggal.
+181. Saat x diganti -x, tanda kedua fungsi ganjil sama-sama terbalik dan kedua fungsi genap tetap.
+182. Kalikan tanda masing-masing ketika x diganti -x.
+183. Kembangkan $(f(x)+g(x))h(x)$ untuk setiap x; diperoleh $fh+gh$.
+184. Tidak. Faktorkan akar berbeda berturut-turut; derajat sisa menurun.
+185. Tidak terdefinisi; jangan disamakan dengan konstanta bukan nol berderajat nol.
+186. Jumlah derajat tiga, sehingga salah satu faktor harus linear.
+187. Contoh $x^2+2,x(x^2+2),x^4+2$.
+188. Pindahkan $a_0$ ke ruas lain, lalu keluarkan faktor c pada seluruh suku.
+189. Bentuk pertama: n ganjil akar 1, n genap akar ±1. Bentuk kedua: n ganjil akar -1, n genap tidak ada.
+190. Kembangkan perkalian; suku-suku tengah saling menghapus.
+191. Polinomial selisih mempunyai tak hingga akar. Jika bukan nol, menyalahi batas akar.
+192. Derajat sisa berkurang ketat pada setiap tahap.
+193. $(q-q')g=r'-r$; derajat kedua ruas bertentangan jika q-q' bukan nol.
+194. Grafik pertama nol di kiri dan 2x di kanan; grafik kedua 2x di kiri dan nol di kanan.
+195. Kedua grafik sama: -2x di kiri dan nol di kanan.
+196. Grafik V dengan puncak $(0,-2)$.
+197. Pergeseran ke kanan π; sama dengan negatif fungsi asal.
+198. Pergeseran ke kanan π/4; periode 2π dan amplitudo satu tetap.
+199. Akar -4,0; puncak $(-2,-4)$; positif di luar interval akar.
+200. Puncak $(3,0)$; menyentuh sumbu x dan tidak negatif.
+201. Nilai -3 dan 3; garis mendatar dengan ujung kiri tertutup dan ujung kanan terbuka.
+202. Kedua grafik sama, bergeser ke atas satu atau ke kiri satu.
+203. Fungsi lantai ditambah dua.
+204. Keduanya berbentuk gigi gergaji berperiode satu, jangkauan $[0,1)$ dan $(-1,0]$.
+205. Pada $[n,n+1)$, $y=x+n$; kemiringan satu, lompatan satu, tidak periodik.
+206. Tidak. Perluasan boleh didefinisikan terpisah.
+207. Untuk k>0, positif dan menurun pada x>0. Domain alami penuh memberi fungsi genap dengan x≠0.
+208. Akar $(3\pm \sqrt{17})/4$ dan faktor $2(x-(3+\sqrt{17})/4)(x-(3-\sqrt{17})/4)$.
+209. Akar $(1\pm \sqrt{13})/3$; faktor tiga kali hasil kali dua faktor linear berdasarkan akar.
+210. $(x-3)^2$, akar berulang.
+211. Tidak, karena $\Delta =1-32<0$.
+212. Asimtot $x=0,y=0$. Grafik pertama bertanda mengikuti x dan cabang menurun, grafik kedua bertanda sebaliknya dan meningkat.
+213. Kedua grafik di bawah asimtot horizontal $y=0$. Asimtot vertikal masing-masing 0 dan 3; simetris terhadap asimtot vertikal.
+214. $f(2)=3,f(-2)=-5$.
+215. Contoh domain $t\in \{0,2,5\}$ dengan $f(0)=1,f(2)=4,f(5)=9$. Nilai waktu lain tidak diberikan.
 
 ## 8. Evaluasi mandiri
 
-Target 20/25. Nyatakan domain dan codomain, prove with actual rules, verify qg+r, mark endpoints on graph.
+Target 20/25. Nyatakan domain dan kodomain, buktikan dengan aturan yang tepat, periksa identitas pembagian dan tandai ujung grafik.
 
-1. Function f(x)=1/(x²−4), domain and f(3).
-2. ∜(−16) real? ∛(−27)?
-3. Evaluate f(x)=x²+|x| at −3.
-4. Distinguish f and f(x).
-5. For f(x)=x²+x, even and odd components.
-6. Function defined all real, odd and even simultaneously?
-7. Parity tan²x and sinx.
-8. Polynomial f=5x⁴−2x²+1, coefficient list.
-9. f and g degree3/5 nonzero, deg product?
-10. Does polynomial of degree4 need four distinct real roots?
-11. f=x³−4x, root factorization.
-12. f=x²−2x−1, real factorization.
-13. Integer monic polynomial constant6, candidates nonzero integer roots?
-14. Real roots x⁶+1; x⁷+1.
-15. Divide 2x³+x²+3 by x²+1.
-16. Remainder x³−2x+1 by x−2.
-17. Prove polynomial division uniqueness.
-18. Sum 1/(x−1)+1/(x+1).
-19. Simplify (x²−9)/(x−3).
-20. Sketch y=|x+2|−1, vertex.
-21. Sketch y=(x−1)(x+2), signs roots.
-22. floor−1.2 and fractional part.
-23. Graph floor x−x range and period.
-24. Graph cos(x−π/4) compared cosx.
-25. Why polynomial representation unique over R?
+1. Diberikan $f(x)=1/(x^2-4)$. Tentukan domain dan $f(3)$.
+2. Apakah $\sqrt[4]\{-16\}$ real? Berapa $\sqrt[3]\{-27\}$?
+3. Hitung $f(x)=x^2+\lvert x\rvert$ pada x=-3.
+4. Bedakan f dan $f(x)$.
+5. Untuk $f(x)=x^2+x$, tentukan bagian genap dan ganjil.
+6. Jika domain seluruh real, fungsi apa yang genap sekaligus ganjil?
+7. Tentukan paritas $\tan ^2 x$ dan $\sin  x$.
+8. Untuk $f=5x^4-2x^2+1$, tuliskan daftar koefisien.
+9. Jika f,g bukan nol berderajat 3 dan 5, berapa derajat hasil kali?
+10. Haruskah polinomial derajat 4 memiliki empat akar real berbeda?
+11. Faktorkan $f=x^3-4x$ dan tentukan akarnya.
+12. Faktorkan $f=x^2-2x-1$ di atas real.
+13. Untuk polinomial monik bulat dengan konstanta 6, berikan kandidat akar bulat bukan nol.
+14. Tentukan akar real $x^6+1$ dan $x^7+1$.
+15. Bagilah $2x^3+x^2+3$ dengan $x^2+1$.
+16. Hitung sisa $x^3-2x+1$ jika dibagi $x-2$.
+17. Buktikan keunikan pembagian polinomial.
+18. Jumlahkan $1/(x-1)+1/(x+1)$.
+19. Sederhanakan $(x^2-9)/(x-3)$.
+20. Sketsakan $y=\lvert x+2\rvert -1$ dan tentukan puncaknya.
+21. Sketsakan $y=(x-1)(x+2)$ serta nyatakan akar dan tanda.
+22. Hitung fungsi lantai pada -1.2 dan bagian pecahannya.
+23. Tentukan jangkauan dan periode grafik $\lfloor x\rfloor -x$.
+24. Bandingkan grafik $\cos (x-\pi /4)$ dengan $\cos  x$.
+25. Mengapa representasi polinomial unik di atas bilangan real?
 
 ## 9. Pembahasan evaluasi dan audit
 
-1. R\{−2,2}, f(3)=1/5.
-2. Undefined real; −3.
+1. Domain real kecuali -2 dan 2; $f(3)=1/5$.
+2. Tidak terdefinisi dalam real; -3.
 3. 12.
-4. f entire function, f(x) value at x.
-5. x² and x.
-6. Only zero function.
-7. Even on domain, odd on R.
-8. [5,0,−2,0,1], degree4.
+4. f adalah seluruh aturan fungsi, $f(x)$ adalah nilai pada masukan x.
+5. Bagian genap x² dan bagian ganjil x.
+6. Hanya fungsi nol.
+7. Genap pada domain alaminya; ganjil pada real.
+8. Daftar $[5,0,-2,0,1]$; derajat 4.
 9. 8.
-10. No, e.g. x⁴+1 none.
-11. x(x−2)(x+2), roots−2,0,2.
-12. (x−(1+√2))(x−(1−√2)).
-13. ±1,±2,±3,±6; test.
-14. None; −1.
-15. q=2x+1,r=−2x+2.
-16. f(2)=5.
-17. (q−q')g=r'−r; degrees contradiction if q−q' nonzero.
-18. 2x/(x²−1), exclude±1.
-19. x+3 only x≠3.
-20. (−2,−1), V opening up.
-21. −2,1; positive outside, negative inside; vertex(−1/2,−9/4).
-22. −2;0.8.
-23. (−1,0], period1.
-24. Shift rightπ/4, period/amplitude unchanged.
-25. Difference vanishes infinitely, nonzero root bound contradicts.
+10. Tidak, misalnya $x^4+1$ tidak mempunyai akar real.
+11. $x(x-2)(x+2)$, akar -2,0,2.
+12. $(x-(1+\sqrt{2}))(x-(1-\sqrt{2}))$.
+13. Kandidat ±1,±2,±3,±6; semuanya harus diuji.
+14. Tidak ada; -1.
+15. $q=2x+1,r=-2x+2$.
+16. $f(2)=5$.
+17. $(q-q')g=r'-r$; derajat bertentangan jika q-q' bukan nol.
+18. $2x/(x^2-1)$, domain mengecualikan ±1.
+19. $x+3$ hanya pada x≠3.
+20. Puncak $(-2,-1)$, V membuka ke atas.
+21. Akar -2,1; positif di luar interval akar, negatif di antaranya; puncak $(-1/2,-9/4)$.
+22. -2; 0.8.
+23. Jangkauan $(-1,0]$, periode satu.
+24. Bergeser ke kanan π/4; periode dan amplitudo tetap.
+25. Selisih kedua polinomial mempunyai tak hingga akar, bertentangan dengan batas akar bila selisih bukan nol.
 
-**Audit:** R1 §§13.1–13.3 (pp313–333) full. Function definitions, arbitrary/data/domain, pointwise laws and parity proofs; polynomial degree, shifted-power factor theorem, root bound and uniqueness, leading coefficient, rational roots, quadratics real-irrational/repeated/no real, nth ±1, Euclidean division with exact rational coefficients and identity/remainder, rational sums all eight families; graph all reciprocal/trig/abs/factored/floor variants.
+**Audit:** R1 §§13.1–13.3 hlm. 313–333 dibaca lengkap. Cakupan: definisi fungsi, data dan domain, hukum operasi per titik serta bukti paritas; derajat, teorema faktor melalui pangkat geser, batas akar, keunikan koefisien, akar rasional, kuadrat real dengan akar irasional/berulang/tidak real, keluarga pangkat ±1; pembagian Euclid dengan koefisien rasional eksak, identitas dan teorema sisa, delapan keluarga penjumlahan fungsi rasional; sketsa kebalikan, trigonometri, nilai mutlak, faktor, lantai dan bagian pecahan.
 
-Printed typos distributivity fh+fg p316, coefficient −7 p322 and remainder +3x p325 resolved. Original examples and exercises, not reproducing source sets. Exponential/log reserved next chapter.
+Kekeliruan cetak pada hlm. 316, 322 dan 325 diperiksa dan dikoreksi. Contoh serta latihan orisinal. Eksponensial dan logaritma dibahas pada bab berikut.
+

@@ -77,3 +77,6 @@ for item in (inline, round_math, display, code, inline_code):
     assert rewrite_links(item, source) == item, f'Protected math/code changed: {item}'
 assert rewrite_links('[real link](README.md)', source) == '[real link](books/basic-math/README.md)'
 assert rewrite_links(inline + '\n\n[real link](README.md)', source) == inline + '\n\n[real link](books/basic-math/README.md)'
+
+dollar_display = '$$\n' + r'[(x+1)](x-1)' + '\n$$'
+assert rewrite_links(dollar_display, source) == dollar_display

@@ -10562,7 +10562,7 @@
       },
       {
         "path": "books/basic-math/ch11-01a-radians-sin-cos.md",
-        "heading": "2. Dari arah ray ke sinus dan kosinus"
+        "heading": "2. Dari arah sinar ke sinus dan kosinus"
       },
       {
         "path": "books/basic-math/ch11-01a-radians-sin-cos.md",
@@ -10608,7 +10608,7 @@
       },
       {
         "path": "books/basic-math/ch11-01a-radians-sin-cos.md",
-        "heading": "2. Dari arah ray ke sinus dan kosinus"
+        "heading": "2. Dari arah sinar ke sinus dan kosinus"
       },
       {
         "path": "books/basic-math/ch11-01a-radians-sin-cos.md",
@@ -10654,7 +10654,7 @@
       },
       {
         "path": "books/basic-math/ch11-01a-radians-sin-cos.md",
-        "heading": "2. Dari arah ray ke sinus dan kosinus"
+        "heading": "2. Dari arah sinar ke sinus dan kosinus"
       },
       {
         "path": "books/basic-math/ch11-01a-radians-sin-cos.md",
@@ -10696,7 +10696,7 @@
     "manuscript": [
       {
         "path": "books/basic-math/ch11-01b-tangent-rotation-matrix.md",
-        "heading": "1. Tangen dan fungsi reciprocal: definisi dengan domain"
+        "heading": "1. Tangen dan fungsi resiprokal: definisi dan domain"
       },
       {
         "path": "books/basic-math/ch11-01b-tangent-rotation-matrix.md",
@@ -10712,11 +10712,11 @@
       },
       {
         "path": "books/basic-math/ch11-01b-tangent-rotation-matrix.md",
-        "heading": "5. Identitas double-angle, half-angle dan multiple angles"
+        "heading": "5. Identitas sudut ganda, setengah sudut dan kelipatan sudut"
       },
       {
         "path": "books/basic-math/ch11-01b-tangent-rotation-matrix.md",
-        "heading": "6. Dari polar rotation ke matriks"
+        "heading": "6. Dari rotasi polar ke matriks"
       },
       {
         "path": "books/basic-math/ch11-01b-tangent-rotation-matrix.md",
@@ -10742,7 +10742,7 @@
     "manuscript": [
       {
         "path": "books/basic-math/ch11-01b-tangent-rotation-matrix.md",
-        "heading": "1. Tangen dan fungsi reciprocal: definisi dengan domain"
+        "heading": "1. Tangen dan fungsi resiprokal: definisi dan domain"
       },
       {
         "path": "books/basic-math/ch11-01b-tangent-rotation-matrix.md",
@@ -10758,11 +10758,11 @@
       },
       {
         "path": "books/basic-math/ch11-01b-tangent-rotation-matrix.md",
-        "heading": "5. Identitas double-angle, half-angle dan multiple angles"
+        "heading": "5. Identitas sudut ganda, setengah sudut dan kelipatan sudut"
       },
       {
         "path": "books/basic-math/ch11-01b-tangent-rotation-matrix.md",
-        "heading": "6. Dari polar rotation ke matriks"
+        "heading": "6. Dari rotasi polar ke matriks"
       },
       {
         "path": "books/basic-math/ch11-01b-tangent-rotation-matrix.md",
@@ -10788,7 +10788,7 @@
     "manuscript": [
       {
         "path": "books/basic-math/ch11-01b-tangent-rotation-matrix.md",
-        "heading": "1. Tangen dan fungsi reciprocal: definisi dengan domain"
+        "heading": "1. Tangen dan fungsi resiprokal: definisi dan domain"
       },
       {
         "path": "books/basic-math/ch11-01b-tangent-rotation-matrix.md",
@@ -10804,11 +10804,11 @@
       },
       {
         "path": "books/basic-math/ch11-01b-tangent-rotation-matrix.md",
-        "heading": "5. Identitas double-angle, half-angle dan multiple angles"
+        "heading": "5. Identitas sudut ganda, setengah sudut dan kelipatan sudut"
       },
       {
         "path": "books/basic-math/ch11-01b-tangent-rotation-matrix.md",
-        "heading": "6. Dari polar rotation ke matriks"
+        "heading": "6. Dari rotasi polar ke matriks"
       },
       {
         "path": "books/basic-math/ch11-01b-tangent-rotation-matrix.md",
@@ -10918,11 +10918,11 @@
       },
       {
         "path": "books/basic-math/ch11-02-analytic-conics.md",
-        "heading": "4. Elips: mixed dilation dan persamaan kanonik"
+        "heading": "4. Elips: dilatasi campuran dan persamaan kanonik"
       },
       {
         "path": "books/basic-math/ch11-02-analytic-conics.md",
-        "heading": "5. Hiperbola rectangular: reciprocal, domain dan asimtot"
+        "heading": "5. Hiperbola siku-siku: fungsi resiprokal, domain dan asimtot"
       },
       {
         "path": "books/basic-math/ch11-02-analytic-conics.md",
@@ -10930,7 +10930,7 @@
       },
       {
         "path": "books/basic-math/ch11-02-analytic-conics.md",
-        "heading": "7. Unified classification and proof strategy"
+        "heading": "7. Klasifikasi terpadu dan strategi pembuktian"
       },
       {
         "path": "books/basic-math/ch11-02-analytic-conics.md",
@@ -10968,11 +10968,11 @@
       },
       {
         "path": "books/basic-math/ch11-02-analytic-conics.md",
-        "heading": "4. Elips: mixed dilation dan persamaan kanonik"
+        "heading": "4. Elips: dilatasi campuran dan persamaan kanonik"
       },
       {
         "path": "books/basic-math/ch11-02-analytic-conics.md",
-        "heading": "5. Hiperbola rectangular: reciprocal, domain dan asimtot"
+        "heading": "5. Hiperbola siku-siku: fungsi resiprokal, domain dan asimtot"
       },
       {
         "path": "books/basic-math/ch11-02-analytic-conics.md",
@@ -10980,7 +10980,7 @@
       },
       {
         "path": "books/basic-math/ch11-02-analytic-conics.md",
-        "heading": "7. Unified classification and proof strategy"
+        "heading": "7. Klasifikasi terpadu dan strategi pembuktian"
       },
       {
         "path": "books/basic-math/ch11-02-analytic-conics.md",
@@ -11018,11 +11018,11 @@
       },
       {
         "path": "books/basic-math/ch11-02-analytic-conics.md",
-        "heading": "4. Elips: mixed dilation dan persamaan kanonik"
+        "heading": "4. Elips: dilatasi campuran dan persamaan kanonik"
       },
       {
         "path": "books/basic-math/ch11-02-analytic-conics.md",
-        "heading": "5. Hiperbola rectangular: reciprocal, domain dan asimtot"
+        "heading": "5. Hiperbola siku-siku: fungsi resiprokal, domain dan asimtot"
       },
       {
         "path": "books/basic-math/ch11-02-analytic-conics.md",
@@ -11030,7 +11030,7 @@
       },
       {
         "path": "books/basic-math/ch11-02-analytic-conics.md",
-        "heading": "7. Unified classification and proof strategy"
+        "heading": "7. Klasifikasi terpadu dan strategi pembuktian"
       },
       {
         "path": "books/basic-math/ch11-02-analytic-conics.md",
@@ -11068,11 +11068,11 @@
       },
       {
         "path": "books/basic-math/ch11-02-analytic-conics.md",
-        "heading": "4. Elips: mixed dilation dan persamaan kanonik"
+        "heading": "4. Elips: dilatasi campuran dan persamaan kanonik"
       },
       {
         "path": "books/basic-math/ch11-02-analytic-conics.md",
-        "heading": "5. Hiperbola rectangular: reciprocal, domain dan asimtot"
+        "heading": "5. Hiperbola siku-siku: fungsi resiprokal, domain dan asimtot"
       },
       {
         "path": "books/basic-math/ch11-02-analytic-conics.md",
@@ -11080,7 +11080,7 @@
       },
       {
         "path": "books/basic-math/ch11-02-analytic-conics.md",
-        "heading": "7. Unified classification and proof strategy"
+        "heading": "7. Klasifikasi terpadu dan strategi pembuktian"
       },
       {
         "path": "books/basic-math/ch11-02-analytic-conics.md",
@@ -11118,11 +11118,11 @@
       },
       {
         "path": "books/basic-math/ch11-02-analytic-conics.md",
-        "heading": "4. Elips: mixed dilation dan persamaan kanonik"
+        "heading": "4. Elips: dilatasi campuran dan persamaan kanonik"
       },
       {
         "path": "books/basic-math/ch11-02-analytic-conics.md",
-        "heading": "5. Hiperbola rectangular: reciprocal, domain dan asimtot"
+        "heading": "5. Hiperbola siku-siku: fungsi resiprokal, domain dan asimtot"
       },
       {
         "path": "books/basic-math/ch11-02-analytic-conics.md",
@@ -11130,7 +11130,7 @@
       },
       {
         "path": "books/basic-math/ch11-02-analytic-conics.md",
-        "heading": "7. Unified classification and proof strategy"
+        "heading": "7. Klasifikasi terpadu dan strategi pembuktian"
       },
       {
         "path": "books/basic-math/ch11-02-analytic-conics.md",
@@ -11156,7 +11156,7 @@
     "manuscript": [
       {
         "path": "books/basic-math/ch12-01a-functions-polynomials.md",
-        "heading": "1. Fungsi: input, domain, hasil"
+        "heading": "1. Fungsi: masukan, domain dan hasil"
       },
       {
         "path": "books/basic-math/ch12-01a-functions-polynomials.md",
@@ -11168,11 +11168,11 @@
       },
       {
         "path": "books/basic-math/ch12-01a-functions-polynomials.md",
-        "heading": "4. Long division, remainder theorem, dan fungsi rasional"
+        "heading": "4. Pembagian panjang, teorema sisa dan fungsi rasional"
       },
       {
         "path": "books/basic-math/ch12-01a-functions-polynomials.md",
-        "heading": "5. Grafik fungsi dan sign chart"
+        "heading": "5. Grafik fungsi dan tabel tanda"
       },
       {
         "path": "books/basic-math/ch12-01a-functions-polynomials.md",
@@ -11198,7 +11198,7 @@
     "manuscript": [
       {
         "path": "books/basic-math/ch12-01a-functions-polynomials.md",
-        "heading": "1. Fungsi: input, domain, hasil"
+        "heading": "1. Fungsi: masukan, domain dan hasil"
       },
       {
         "path": "books/basic-math/ch12-01a-functions-polynomials.md",
@@ -11210,11 +11210,11 @@
       },
       {
         "path": "books/basic-math/ch12-01a-functions-polynomials.md",
-        "heading": "4. Long division, remainder theorem, dan fungsi rasional"
+        "heading": "4. Pembagian panjang, teorema sisa dan fungsi rasional"
       },
       {
         "path": "books/basic-math/ch12-01a-functions-polynomials.md",
-        "heading": "5. Grafik fungsi dan sign chart"
+        "heading": "5. Grafik fungsi dan tabel tanda"
       },
       {
         "path": "books/basic-math/ch12-01a-functions-polynomials.md",
@@ -11240,7 +11240,7 @@
     "manuscript": [
       {
         "path": "books/basic-math/ch12-01a-functions-polynomials.md",
-        "heading": "1. Fungsi: input, domain, hasil"
+        "heading": "1. Fungsi: masukan, domain dan hasil"
       },
       {
         "path": "books/basic-math/ch12-01a-functions-polynomials.md",
@@ -11252,11 +11252,11 @@
       },
       {
         "path": "books/basic-math/ch12-01a-functions-polynomials.md",
-        "heading": "4. Long division, remainder theorem, dan fungsi rasional"
+        "heading": "4. Pembagian panjang, teorema sisa dan fungsi rasional"
       },
       {
         "path": "books/basic-math/ch12-01a-functions-polynomials.md",
-        "heading": "5. Grafik fungsi dan sign chart"
+        "heading": "5. Grafik fungsi dan tabel tanda"
       },
       {
         "path": "books/basic-math/ch12-01a-functions-polynomials.md",
@@ -11286,15 +11286,15 @@
       },
       {
         "path": "books/basic-math/ch12-01b-exponential-logarithm.md",
-        "heading": "2. Model exponential: unit waktu dan konstanta"
+        "heading": "2. Model eksponensial: satuan waktu dan konstanta"
       },
       {
         "path": "books/basic-math/ch12-01b-exponential-logarithm.md",
-        "heading": "3. Logaritma sebagai inverse dengan domain tegas"
+        "heading": "3. Logaritma sebagai invers dengan domain yang tegas"
       },
       {
         "path": "books/basic-math/ch12-01b-exponential-logarithm.md",
-        "heading": "4. Solving equations and calibrating models"
+        "heading": "4. Menyelesaikan persamaan dan mengalibrasi model"
       },
       {
         "path": "books/basic-math/ch12-01b-exponential-logarithm.md",
@@ -11324,15 +11324,15 @@
       },
       {
         "path": "books/basic-math/ch12-01b-exponential-logarithm.md",
-        "heading": "2. Model exponential: unit waktu dan konstanta"
+        "heading": "2. Model eksponensial: satuan waktu dan konstanta"
       },
       {
         "path": "books/basic-math/ch12-01b-exponential-logarithm.md",
-        "heading": "3. Logaritma sebagai inverse dengan domain tegas"
+        "heading": "3. Logaritma sebagai invers dengan domain yang tegas"
       },
       {
         "path": "books/basic-math/ch12-01b-exponential-logarithm.md",
-        "heading": "4. Solving equations and calibrating models"
+        "heading": "4. Menyelesaikan persamaan dan mengalibrasi model"
       },
       {
         "path": "books/basic-math/ch12-01b-exponential-logarithm.md",
@@ -11358,7 +11358,7 @@
     "manuscript": [
       {
         "path": "books/basic-math/ch12-02-mappings-permutations.md",
-        "heading": "1. Pemetaan umum dan citra: jenis input berbeda bukan masalah"
+        "heading": "1. Pemetaan umum dan citra: jenis masukan dapat berbeda"
       },
       {
         "path": "books/basic-math/ch12-02-mappings-permutations.md",
@@ -11366,19 +11366,19 @@
       },
       {
         "path": "books/basic-math/ch12-02-mappings-permutations.md",
-        "heading": "3. Iteration of self-mappings, powers and identities"
+        "heading": "3. Iterasi pemetaan diri, pangkat dan identitas"
       },
       {
         "path": "books/basic-math/ch12-02-mappings-permutations.md",
-        "heading": "4. Permutations: representation, product and inverse"
+        "heading": "4. Permutasi: representasi, komposisi dan invers"
       },
       {
         "path": "books/basic-math/ch12-02-mappings-permutations.md",
-        "heading": "5. Orbit/cycle decomposition, periods"
+        "heading": "5. Dekomposisi orbit dan siklus, periode"
       },
       {
         "path": "books/basic-math/ch12-02-mappings-permutations.md",
-        "heading": "6. Sign theorem and split/merge proof"
+        "heading": "6. Teorema tanda dan bukti pemisahan/penggabungan siklus"
       },
       {
         "path": "books/basic-math/ch12-02-mappings-permutations.md",
@@ -11404,7 +11404,7 @@
     "manuscript": [
       {
         "path": "books/basic-math/ch12-02-mappings-permutations.md",
-        "heading": "1. Pemetaan umum dan citra: jenis input berbeda bukan masalah"
+        "heading": "1. Pemetaan umum dan citra: jenis masukan dapat berbeda"
       },
       {
         "path": "books/basic-math/ch12-02-mappings-permutations.md",
@@ -11412,19 +11412,19 @@
       },
       {
         "path": "books/basic-math/ch12-02-mappings-permutations.md",
-        "heading": "3. Iteration of self-mappings, powers and identities"
+        "heading": "3. Iterasi pemetaan diri, pangkat dan identitas"
       },
       {
         "path": "books/basic-math/ch12-02-mappings-permutations.md",
-        "heading": "4. Permutations: representation, product and inverse"
+        "heading": "4. Permutasi: representasi, komposisi dan invers"
       },
       {
         "path": "books/basic-math/ch12-02-mappings-permutations.md",
-        "heading": "5. Orbit/cycle decomposition, periods"
+        "heading": "5. Dekomposisi orbit dan siklus, periode"
       },
       {
         "path": "books/basic-math/ch12-02-mappings-permutations.md",
-        "heading": "6. Sign theorem and split/merge proof"
+        "heading": "6. Teorema tanda dan bukti pemisahan/penggabungan siklus"
       },
       {
         "path": "books/basic-math/ch12-02-mappings-permutations.md",
@@ -11450,7 +11450,7 @@
     "manuscript": [
       {
         "path": "books/basic-math/ch12-02-mappings-permutations.md",
-        "heading": "1. Pemetaan umum dan citra: jenis input berbeda bukan masalah"
+        "heading": "1. Pemetaan umum dan citra: jenis masukan dapat berbeda"
       },
       {
         "path": "books/basic-math/ch12-02-mappings-permutations.md",
@@ -11458,19 +11458,19 @@
       },
       {
         "path": "books/basic-math/ch12-02-mappings-permutations.md",
-        "heading": "3. Iteration of self-mappings, powers and identities"
+        "heading": "3. Iterasi pemetaan diri, pangkat dan identitas"
       },
       {
         "path": "books/basic-math/ch12-02-mappings-permutations.md",
-        "heading": "4. Permutations: representation, product and inverse"
+        "heading": "4. Permutasi: representasi, komposisi dan invers"
       },
       {
         "path": "books/basic-math/ch12-02-mappings-permutations.md",
-        "heading": "5. Orbit/cycle decomposition, periods"
+        "heading": "5. Dekomposisi orbit dan siklus, periode"
       },
       {
         "path": "books/basic-math/ch12-02-mappings-permutations.md",
-        "heading": "6. Sign theorem and split/merge proof"
+        "heading": "6. Teorema tanda dan bukti pemisahan/penggabungan siklus"
       },
       {
         "path": "books/basic-math/ch12-02-mappings-permutations.md",

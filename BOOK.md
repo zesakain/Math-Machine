@@ -44041,23 +44041,27 @@ Target 20/25, benar seluruh soal implikasi dua arah dan konstruksi. Ulangi jangk
 
 | Istilah | Asal | Definisi/status |
 |---|---|---|
-| Sudut pusat | Latin *centrum*, pusat. | Vertex terletak pada pusat lingkaran; dua ray menuju titik pada keliling. |
-| Sudut keliling (*inscribed*) | Latin *inscribere*, menulis di dalam. | Vertex dan dua ujung ruas sinarnya terletak pada lingkaran, berbeda satu sama lain. |
+| Sudut pusat | Latin *centrum*, pusat. | Titik sudut terletak pada pusat lingkaran; dua sinar menuju titik keliling. |
+| Sudut keliling (*inscribed angle*) | Latin *inscribere*, menulis di dalam. | Titik sudut serta dua titik yang menentukan sinarnya terletak pada lingkaran dan saling berbeda. |
 | Busur (*arc*) | Latin *arcus*, bentuk lengkung. | Bagian lingkaran dibatasi dua titik, ada dua pilihan. |
-| Diameter | Yunani *dia*, melintasi, *metron*, ukuran. | Chord melalui pusat, panjang 2r. |
-| Tangen | Latin *tangere*, menyentuh. | Untuk lingkaran pada P: garis melalui P perpendicular radius OP; sifat potong tunggal dibuktikan. |
+| Diameter | Yunani *dia*, melintasi, *metron*, ukuran. | Tali busur yang melalui pusat, panjangnya 2r. |
+| Tangen | Latin *tangere*, menyentuh. | Garis yang melalui titik P pada lingkaran dan tegak lurus jari-jari OP; sifat potong tunggal akan dibuktikan. |
 | Sekan | Latin *secare*, memotong. | Garis yang memotong lingkaran di dua titik berbeda. |
 | Konsentris | Latin *con*, bersama, *centrum*. | Lingkaran dengan pusat sama. |
-| Siklik | Yunani *kyklos*, lingkaran. | Poligon yang semua vertex-nya terletak pada lingkaran yang sama. |
+| Siklik | Yunani *kyklos*, lingkaran. | Poligon yang seluruh titik sudutnya berada pada lingkaran yang sama. |
 | Poligon | Yunani *polys*, banyak, *gōnia*, sudut. | Rantai tertutup ruas yang sederhana dan membatasi satu daerah. |
 | Cembung/konveks | Latin *convexus*, melengkung ke luar. | Setiap ruas antara dua titik daerah tertutup tetap berada dalam daerah; R8 menggunakan titik-titik batas. |
 | Cekung/konkaf | Latin *concavus*, berongga. | Poligon tidak cembung. |
 | Beraturan | Inggris *regular*, Latin *regula*, aturan. | Semua sisi sama panjang dan semua sudut interior sama besar. |
-| Apotema | *Apothem*, dari Yunani *apotithenai*, meletakkan. | Jarak perpendicular dari pusat poligon beraturan ke salah satu sisi. |
+| Apotema | *Apothem*, dari Yunani *apotithenai*, meletakkan. | Jarak tegak lurus dari pusat poligon beraturan ke salah satu sisi. |
 
-Ambil tiga titik P,Q,M berbeda pada lingkaran pusat O. Busur PQ memiliki dua kandidat; sudut keliling PMQ mencegat busur PQ yang **tidak memuat M**. Ukuran busur dalam derajat adalah ukuran sudut pusat yang menyapu busur tersebut, termasuk busur mayor yang >180. Ukuran derajat busur bukan panjang busur dalam meter. Satu putaran penuh 360°. Misal busur 250° dan 110° adalah dua busur pelengkap antara endpoints yang sama. Vertex M menentukan yang mana dicegat. 
+Ambil tiga titik $P,Q,M$ berbeda pada lingkaran berpusat $O$. Ada dua busur yang menghubungkan $P$ dan $Q$. Sudut keliling $\angle PMQ$ mencegat busur $PQ$ yang **tidak memuat $M$**.
+
+Ukuran busur dalam derajat adalah ukuran sudut pusat yang menyapu busur tersebut. Busur mayor dapat melebihi $180^\circ$. Misalnya dua busur antara titik ujung yang sama dapat berukuran $250^\circ$ dan $110^\circ$, yang jumlahnya satu putaran penuh $360^\circ$.
+
+Ukuran busur dalam derajat tidak sama dengan panjang busur dalam meter. Pilihan titik sudut $M$ menentukan busur mana yang dicegat.
      
-Eksperimen: gambar tiga lingkaran dan pilih M sehingga garis MO membagi, berada di sisi luar, atau tepat menjadi satu kaki sudut keliling. Ukur sudut keliling dan busur pusat penghubung. Hasil mendekati faktor setengah dalam ketiga kasus; ini dugaan yang akan dibuktikan, bukan syarat memakai busur derajat dalam semua soal.
+Eksperimen: gambar tiga lingkaran. Pilih titik M sehingga diameter melalui M berada tepat pada salah satu kaki sudut keliling, berada di antara kedua kaki, atau berada di luar sudut. Ukur sudut keliling dan sudut pusat yang menghadap busur sama. Hasilnya mendekati perbandingan 1:2. Eksperimen ini memotivasi teorema berikut, tetapi tidak menggantikan bukti.
 
 ##### 2. Teorema sudut keliling (R8 5-4)
 
@@ -44067,55 +44071,120 @@ Eksperimen: gambar tiga lingkaran dan pilih M sehingga garis MO membagi, berada 
      
 Bukti: gambar diameter MR melalui pusat. Ada tiga konfigurasi.
      
-1. Salah satu ray melewati O, misal Q=R. Segitiga MOP sama kaki (OM=OP=r), sehingga sudut ∠MPO sama dengan ∠PMO=α. Jumlah sudut segitiga memberi ∠MOP=180−2α; ray OM dan OQ berlawanan, sehingga ∠POQ=180−∠MOP=2α. Busur PQ yang tidak memuat M tepat busur ini. Kasus ray P melewati O simetris.
-2. P dan Q berada pada sisi berbeda garis MR. Ray MR berada di dalam sudut PMQ, sehingga sudut keliling adalah jumlah dua sudut PMR dan RMQ. Busur yang tidak memuat M juga terdiri dari dua bagian PR dan RQ melalui R. Dari kasus pertama masing-masing sudut setengah busurnya; penjumlahan membuktikan hasil untuk busur gabungan, termasuk yang melebihi 180°. Tidak otomatis mengambil sudut pusat minor.
-3. P,Q di sisi sama garis MR. Salah satu sudut terhadap ray MR lebih besar, katakan ∠RMQ≥∠RMP; selisihnya ∠PMQ. Busur RQ yang tidak memuat M mencakup RP yang tidak memuat M (pilih orientasi mengikuti urutan endpoint). Maka ukuran busur PQ adalah selisih keduanya. Dari kasus pertama, selisih dua sudut setengah selisih dua busur, sehingga hasil.
+1. **Diameter menjadi salah satu kaki sudut:** misalkan $Q=R$. Segitiga $MOP$ sama kaki karena $OM=OP=r$. Jadi $\angle MPO=\angle PMO=\alpha$. Jumlah sudut segitiga memberi $\angle MOP=180^\circ-2\alpha$. Sinar $OM$ dan $OQ$ berlawanan, sehingga $\angle POQ=180^\circ-\angle MOP=2\alpha$. Busur $PQ$ yang tidak memuat $M$ tepat merupakan busur yang dihadapinya. Jika sinar menuju $P$ yang melalui pusat, buktinya simetris.
+2. **Diameter berada di dalam sudut:** apabila $P$ dan $Q$ pada sisi berbeda garis $MR$, sinar $MR$ berada di dalam $\angle PMQ$. Ukuran sudut tersebut adalah jumlah ukuran $\angle PMR$ dan $\angle RMQ$. Busur $PQ$ yang tidak memuat $M$ terdiri atas bagian $PR$ dan $RQ$ melalui $R$. Kasus pertama menunjukkan tiap sudut keliling bernilai setengah ukuran busur bagiannya. Jumlahkan kedua hasil itu. Bukti tetap berlaku ketika busur gabungan melebihi $180^\circ$.
+3. **Diameter berada di luar sudut:** apabila $P,Q$ berada di sisi sama garis $MR$, salah satu sudut terhadap sinar $MR$ lebih besar. Misalkan $\angle RMQ\ge\angle RMP$. Selisih kedua sudut adalah $\angle PMQ$. Pada busur yang tidak memuat $M$, bagian $RQ$ mencakup bagian $RP$ menurut urutan titiknya. Ukuran busur $PQ$ adalah selisih keduanya. Terapkan kasus pertama pada masing-masing sudut, lalu kurangkan. Hasilnya tetap setengah ukuran busur yang dicegat.
    
 P,Q,M berbeda; jika M=P atau M=Q, sudut tidak terdefinisi seperti di atas. Kasus P=Q dikeluarkan, tidak dianggap sudut pusat penuh/0 tanpa konvensi tambahan.
 
-Misal busur PQ yang tidak memuat M 96°, sudut PMQ 48°. Jika M berpindah ke busur lawannya, sudut baru mencegat busur 264° sehingga 132°, bukan 48°. Akibat (R8 menyebut contoh Apollonius): seluruh vertex M pada busur yang sama di antara P,Q memberikan sudut keliling yang sama, karena semuanya mencegat busur lawan yang sama.
+Contoh: jika busur $PQ$ yang tidak memuat $M$ berukuran $96^\circ$, sudut keliling $\angle PMQ=48^\circ$. Jika $M$ berpindah ke busur lawan, busur yang dicegat menjadi $264^\circ$, sehingga sudut barunya $132^\circ$, bukan $48^\circ$.
 
-Jika PQ diameter, busur dicegat setengah lingkaran 180°, sudut keliling 90° (Teorema 5-5). Ini membuktikan segitiga dalam setengah lingkaran selalu kanan tanpa mengukur.
+Akibat pertama: semua titik sudut $M$ pada busur yang sama antara $P,Q$ memberikan sudut keliling sama, karena semuanya menghadap busur lawan yang sama. R8 mengaitkan contoh ini dengan Apollonius.
 
-Segiempat siklik sederhana ABCD dalam urutan mengelilingi lingkaran: sudut A mencegat busur BCD, sudut C mencegat busur DAB, kedua busur bersama penuh 360. Maka A+C=180°. Demikian pula B+D=180°. Jumlah semua 360 seperti segiempat umum; sisi mungkin tidak sama dan sudut mungkin tidak siku. Jangan mengasumsikan segiempat sembarang siklik.
+Akibat kedua (R8 Teorema 5-5): jika $PQ$ merupakan diameter, busur yang dicegat adalah setengah lingkaran $180^\circ$. Maka sudut keliling $90^\circ$. Jadi setiap segitiga yang dibentuk oleh diameter dan satu titik lain pada keliling lingkaran adalah segitiga siku-siku.
+
+Segiempat siklik sederhana $ABCD$ memiliki titik-titik sudut berurutan pada keliling lingkaran. Sudut di $A$ mencegat busur $BCD$, sedangkan sudut di $C$ mencegat busur $DAB$. Kedua busur itu bersama-sama membentuk lingkaran penuh $360^\circ$.
+
+Maka $\angle A+\angle C=180^\circ$. Dengan cara yang sama, $\angle B+\angle D=180^\circ$.
+
+Jumlah seluruh sudut tetap $360^\circ$, sebagaimana segiempat pada umumnya. Tidak berarti semua sisi sama atau semua sudut siku-siku. Jangan mengasumsikan semua segiempat sembarang bersifat siklik.
 
 ###### 2.1 Dua chord berpotongan di dalam
 
-P,Q,R,S empat titik berbeda mengelilingi lingkaran dengan chord PQ dan RS benar-benar berpotongan di X. Sudut $\angle RXP$ menjadi sudut luar segitiga PXS pada X, karena XR dan XS sinar berlawanan. Maka $\angle RXP=\angle XPS+\angle PSX$. Karena XP mengarah ke Q dan XS mengarah ke R dari S, $\angle XPS=\angle QPS$, $\angle PSX=\angle PSR$. Kedua sudut keliling masing-masing setengah busur QS dan PR yang sesuai. Jadi
+Misalkan $P,Q,R,S$ adalah empat titik berbeda pada lingkaran, dan tali busur $PQ$ serta $RS$ berpotongan di interior lingkaran pada titik $X$.
+
+Karena sinar $XR$ dan $XS$ berlawanan, $\angle RXP$ adalah sudut luar segitiga $PXS$ pada titik $X$. Teorema sudut luar memberi
+
+```math
+\angle RXP=\angle XPS+\angle PSX.
+```
+
+Dari $P$, sinar $PX$ menuju $Q$, sehingga $\angle XPS=\angle QPS$. Dari $S$, sinar $SX$ menuju $R$, sehingga $\angle PSX=\angle PSR$. Kedua sudut keliling tersebut menghadap busur $QS$ dan $PR$ yang sesuai. Terapkan teorema sudut keliling:
 
 ```math
 m(\angle RXP)=\frac12(m(\widehat{RP})+m(\widehat{QS})).
 ```
 
-Busur tersebut tidak memuat vertex masing-masing, dan pasangan sudut bertolak belakang memotong pasangan busur yang sama. Pasangan sudut tetangga memakai dua busur sisa sehingga jumlahnya 180. Jika X adalah pusat pun formula berlaku dan menyesuaikan busur yang diperlukan. Contoh arcnya 84° dan 46°, sudut 65°.
+Masing-masing busur tidak memuat titik sudut keliling terkait. Pasangan sudut bertolak belakang menghadap pasangan busur yang sama, sedangkan sudut tetangga menggunakan dua busur sisanya; jumlah ukuran kedua sudut tetangga $180^\circ$.
+
+Jika $X$ adalah pusat, rumus tetap berlaku. Contoh: busur yang bersesuaian berukuran $84^\circ$ dan $46^\circ$, sehingga sudut perpotongannya $(84^\circ+46^\circ)/2=65^\circ$.
 
 ###### 2.2 Dua sekan dari satu titik luar
 
-A di luar lingkaran. Ray pertama memotong di B (dekat), D (jauh), ray kedua di C (dekat), E (jauh). Tarik DC. Sudut luar segitiga ACD pada C adalah ∠DCE (karena CA dan CE berlawanan), sehingga ∠DAE=∠DCE−∠ADC. Di D, ray DA menuju B, jadi ∠ADC=∠BDC. Kedua sudut keliling menghadap DE (busur jauh yang tidak memuat C) dan BC (busur dekat yang tidak memuat D). Maka 
+Titik $A$ berada di luar lingkaran. Sinar pertama memotong lingkaran di $B$ (titik dekat) dan $D$ (titik jauh); sinar kedua memotong di $C$ (dekat) serta $E$ (jauh). Tarik ruas $DC$.
+
+Sudut $\angle DCE$ adalah sudut luar segitiga $ACD$ pada titik $C$, sebab $CA$ dan $CE$ merupakan sinar berlawanan. Maka
+
+```math
+\angle DAE=\angle DCE-\angle ADC.
+```
+
+Dari $D$, sinar $DA$ juga menuju $B$, sehingga $\angle ADC=\angle BDC$. Kedua sudut keliling itu menghadap busur jauh $DE$ (tidak memuat $C$) dan busur dekat $BC$ (tidak memuat $D$). Oleh teorema sudut keliling,
 
 ```math
 m(\angle A)=\frac12(m(\widehat{DE})-m(\widehat{BC})).
 ```
 
-Gunakan busur jauh dan dekat yang tepat dalam susunan sekan, bukan sembarang busur minor. Contoh 130° dan 36° memberi 47°. Jika kedua ray sama, sudut nol (degenerat); jika tangen, perlu limit atau argumen terpisah, tidak langsung memakai dua titik potong berbeda.
+Pilih busur jauh dan busur dekat yang benar dalam susunan sekan; jangan sembarang memilih dua busur minor.
+
+Contoh: jika busur jauh $130^\circ$ dan busur dekat $36^\circ$, sudut pada titik luar adalah $(130^\circ-36^\circ)/2=47^\circ$.
+
+Jika kedua sinar sama, sudutnya degenerat (nol). Jika salah satunya tangen, dibutuhkan argumen tersendiri atau limit; tidak langsung memakai rumus yang mengandaikan dua titik potong berbeda pada setiap garis.
 
 ##### 3. Chord dan tangen
 
-Chord AB panjang $2\sqrt{r^2-d^2}$ bila jarak pusat ke garis chord d, $0\le d<r$. Mediatriks dari §7.1 membagi chord menjadi dua, dan segitiga kanan dengan hipotenusa r dan kaki d memberi separuh chord. Jika d=0 diameter panjang 2r; jika d=r satu titik tangen, bukan chord nonnol.
+Misalkan tali busur $AB$ berada pada jarak $d$ dari pusat lingkaran dengan jari-jari $r$. Untuk tali busur tak nol, $0\le d<r$.
 
-Jika d>r tidak ada perpotongan. Untuk dua lingkaran konsentris radius R>r, chord lingkaran luar yang tangen lingkaran dalam berjarak r dari pusat, panjang $2\sqrt{R^2-r^2}$. Misal R=13,r=5, panjang24.
+Mediatriks membagi tali busur menjadi dua bagian sama. Segitiga siku-siku yang terbentuk mempunyai hipotenusa $r$, satu kaki $d$, dan kaki lainnya setengah panjang tali busur. Dari Pythagoras,
 
-Definisi tangen lingkaran di T: garis melalui T dan perpendicular OT. Untuk X≠T pada tangen, segitiga OTX kanan, $OX^2=OT^2+TX^2>r^2$, maka X di luar lingkaran. Jadi garis tangen memotong di T saja. Converse: jika garis melalui satu titik lingkaran saja, proyeksi pusat ke garis pada H; jika H≠T, OH<r, sehingga titik pada garis berjarak $\sqrt{r^2-OH^2}>0$ di kedua sisi H memberi dua potongan.
+```math
+AB=2\sqrt{r^2-d^2}.
+```
 
-Jadi H=T dan tangen. Tidak memperluas definisi ini ke kurva sembarang: garis x=0 memotong parabola y=x² sekali tetapi bukan tangen di origin; garis y=0 tangen lokal kurva $y=x^2(x-1)$ di 0, sekaligus memotong di x=1; garis y=0 tangen pada dua titik kurva $y=x^2(x-1)^2$; garis itu sendiri tangen terhadap dirinya di semua titik dalam makna kalkulus.
+Jika $d=0$, tali busurnya diameter dengan panjang $2r$. Jika $d=r$, hanya ada satu titik singgung; jika $d>r$, garis tidak berpotongan dengan lingkaran.
 
-Bukti turunan datang pada Kalkulus I; di sini contoh mengingatkan bahwa jumlah perpotongan bukan definisi umum tangen.
+Untuk dua lingkaran konsentris berjari-jari $R>r$, tali busur lingkaran luar yang menyinggung lingkaran dalam berjarak $r$ dari pusat. Panjangnya $2\sqrt{R^2-r^2}$. Misalnya $R=13,r=5$ menghasilkan panjang 24.
 
-Dari titik M di luar lingkaran, tangen MT memberi kanan OTM, sehingga $MT^2=OM^2-r^2$ dan $MT=\sqrt{OM^2-r^2}$. Jika dari M ada dua tangen MT dan MU, karena OM,r sama, MT=MU. Misal OM=17,r=8, panjang tangennya15. Jika M pada lingkaran, satu tangen di M; jika M di interior, tak ada tangen yang melalui M.
+**Definisi tangen pada lingkaran.** Tangen di titik $T$ adalah garis melalui $T$ yang tegak lurus jari-jari $OT$.
 
-Untuk segiempat cembung yang seluruh sisi menyinggung lingkaran di interior sisi, setiap vertex mengirim dua ruas tangen yang panjangnya sama. Namai panjang tangen dari empat vertex a,b,c,d. Sisi-sisinya a+b, b+c, c+d, d+a. Jadi jumlah sisi berhadapan masing-masing a+b+c+d. Ini perlu, bukan klaim converse otomatis untuk semua segiempat.
+Untuk titik $X\ne T$ pada garis tangen, segitiga $OTX$ siku-siku. Pythagoras memberi
 
-Segitiga dengan lingkar luar-tangen pada tiga garis sisi (*excircle*): R vertex luar, dua ray dari R menyangga lingkaran di P,T. Garis ketiga memotong dua ray di Q,S sebelum titik singgung P,T dan tangent di E antara Q,S. Karena QP=QE dan ST=SE, berlaku
+```math
+OX^2=OT^2+TX^2>r^2.
+```
+
+Maka $X$ berada di luar lingkaran. Jadi garis tangen bertemu lingkaran hanya pada $T$.
+
+**Kebalikan.** Misalkan sebuah garis melalui tepat satu titik lingkaran $T$. Proyeksi pusat ke garis adalah $H$. Jika $H\ne T$, maka $OH<r$. Terdapat dua titik pada garis yang berjarak $\sqrt{r^2-OH^2}>0$ dari $H$ di dua arah berlawanan; keduanya berada pada lingkaran. Ini bertentangan dengan hanya satu titik potong. Jadi $H=T$ dan garis tersebut merupakan tangen.
+
+Sifat perpotongan tunggal ini khusus bagi lingkaran. Kita tidak menjadikannya definisi tangen untuk semua kurva:
+
+- Garis $x=0$ memotong parabola $y=x^2$ hanya sekali, tetapi bukan tangen di titik asal.
+- Garis $y=0$ merupakan tangen lokal kurva $y=x^2(x-1)$ pada $x=0$, sekaligus memotongnya pada $x=1$.
+- Garis itu menyinggung kurva $y=x^2(x-1)^2$ pada dua titik.
+- Sebuah garis merupakan tangen bagi dirinya sendiri pada semua titik dalam pengertian kalkulus.
+
+Pembuktian formal melalui turunan diberikan pada Kalkulus I. Contoh ini hanya menunjukkan mengapa jumlah titik potong bukan definisi tangen yang umum.
+
+Dari titik luar $M$, tarik tangen $MT$ ke lingkaran berpusat $O$. Segitiga $OTM$ siku-siku di $T$, sehingga
+
+```math
+MT^2=OM^2-r^2,\qquad MT=\sqrt{OM^2-r^2}.
+```
+
+Jika terdapat dua garis tangen $MT$ dan $MU$ dari titik yang sama, panjang keduanya sama karena $OM$ dan $r$ sama.
+
+Contoh: $OM=17$ dan $r=8$ menghasilkan panjang tangen 15. Jika $M$ pada lingkaran, ada satu garis tangen di $M$. Jika $M$ di interior lingkaran, tidak ada garis tangen yang melaluinya.
+
+Misalkan setiap sisi segiempat cembung menyinggung sebuah lingkaran di interior ruas sisi. Dari setiap titik sudut, kedua ruas tangen menuju lingkaran sama panjang.
+
+Sebut panjang-panjang tangen dari empat titik sudut berurutan sebagai $a,b,c,d$. Keempat sisi segiempat memiliki panjang $a+b$, $b+c$, $c+d$, dan $d+a$. Jumlah panjang setiap pasangan sisi berhadapan adalah $a+b+c+d$.
+
+Ini merupakan syarat yang diperlukan. Kita tidak langsung menyimpulkan kebalikannya untuk setiap segiempat.
+
+Pertimbangkan lingkaran singgung luar segitiga (*excircle*) yang menyinggung tiga garis penyangga sisinya. Dua sinar dari titik $R$ menyangga lingkaran di $P,T$. Garis ketiga memotong kedua sinar di $Q,S$ sebelum titik singgung $P,T$, dan menyinggung lingkaran di $E$ yang berada antara $Q,S$.
+
+Karena ruas tangen dari titik yang sama memiliki panjang yang sama, $QP=QE$ dan $ST=SE$. Maka keliling segitiga $RQS$ memenuhi
 
 ```math
 RQ+RS+QS=(RP-QP)+(RT-ST)+(QE+ES)=RP+RT=2RP.
@@ -44123,41 +44192,76 @@ RQ+RS+QS=(RP-QP)+(RT-ST)+(QE+ES)=RP+RT=2RP.
 
 Jadi bila RP=8 cm, keliling segitiga RQS=16 cm, walau tidak tahu panjang tiap sisi. Susunan titik wajib sebagaimana dinyatakan; jika garis ketiga bersinggungan di luar ruas QS, hubungan penjumlahan/selisih harus disesuaikan.
 
-**Tangen dan sekan pusat.** M di luar, OM=d>r, sekan sepanjang garis MO memotong lingkaran di Q dekat dan R jauh. MQ=d−r, MR=d+r. Tangen MP memenuhi $MP^2=d^2-r^2=(d-r)(d+r)=MQ\cdot MR$. Ini membuktikan kasus garis sekan melalui pusat. Teorema kuasa titik umum untuk sekan tak melalui pusat bukan sesuatu yang telah dibuktikan di sini. 
+**Tangen dan sekan yang melalui pusat.** Misalkan titik luar $M$ berjarak $d>r$ dari pusat $O$. Sekan sepanjang garis $MO$ memotong lingkaran di $Q$ (dekat) dan $R$ (jauh).
+
+```math
+MQ=d-r,\qquad MR=d+r.
+```
+
+Jika $MP$ ruas tangen, Pythagoras memberi
+
+```math
+MP^2=d^2-r^2=(d-r)(d+r)=MQ\cdot MR.
+```
+
+Ini membuktikan kasus ketika sekan melalui pusat. Teorema kuasa titik untuk sekan sembarang yang tidak melalui pusat belum kita buktikan.
      
 Bentuk luas cakram dan keliling radius sembarang akan diturunkan melalui skala dan pendekatan pada bahasan dilatasi; tidak dicampurkan dengan ukuran busur dalam derajat.
 
 ##### 4. Apa itu poligon?
 
-Ambil titik-titik berbeda $P_1,\ldots,P_n$, n integer≥3, hubungkan berurutan sampai kembali ke P₁. Poligon sederhana adalah gabungan n ruas $P_1P_2,\ldots,P_nP_1$ yang hanya berpotongan pada endpoint bersebelahan dan menutup satu daerah.
+Ambil titik-titik berbeda $P_1,\ldots,P_n$ dengan $n$ bilangan bulat dan $n\ge3$. Hubungkan berurutan hingga kembali ke $P_1$.
 
-Bentuk terbuka, lingkaran melengkung, rantai dengan cabang, bentuk "dasi kupu-kupu" bersilang sendiri, dua loops terpisah tidak memenuhi definisi ini. Tiga titik segaris tidak menutup daerah segitiga. Dalam R8, kita fokus poligon tanpa simpul datar yang tidak perlu untuk rumus sudut ketat; sebuah simpul tambahan kollinear pada sisi boleh dianggap satu subdivisi, bukan vertex sudut proper. *Vertex* berasal Latin *vertex*, puncak. 3-gon segitiga; 4-gon quadrilateral (Latin *quattuor*, empat dan *latus*, sisi); 5-gon pentagon (Yunani *pente*); 6-gon hexagon (*hex*); 8-gon octagon (*oktō*); 12-gon dodecagon (*dōdeka*). Untuk n besar, cukup gunakan n-gon.
+Poligon sederhana adalah gabungan $n$ ruas $P_1P_2,\ldots,P_nP_1$ yang hanya berpotongan pada titik ujung bersebelahan dan membatasi satu daerah. Rantai terbuka, lingkaran melengkung, rantai bercabang, bentuk dasi kupu-kupu yang bersilang sendiri, dua lintasan tertutup terpisah, dan tiga titik segaris yang tidak membatasi daerah bukanlah contoh poligon sederhana dalam definisi ini.
+
+Untuk pembuktian sudut ketat, R8 berfokus pada poligon tanpa simpul datar tambahan yang tak diperlukan. Titik segaris pada suatu sisi dapat dipandang sebagai subdivisi sisi, bukan titik sudut baru.
+
+Istilah *vertex* berasal dari Latin *vertex*, puncak. Poligon tiga sisi disebut segitiga. Poligon empat sisi disebut segiempat (*quadrilateral*, Latin *quattuor*, empat dan *latus*, sisi). Segi lima (*pentagon*, Yunani *pente*), segi enam (*hexagon*, *hex*), segi delapan (*octagon*, *oktō*), dan segi dua belas (*dodecagon*, *dōdeka*) dinamai menurut jumlah sisinya. Untuk jumlah sisi lain, cukup sebut poligon bersisi $n$.
 
 ![Cembung, cekung dan bukan poligon sederhana](books/basic-math/geometry/assets/polygon-types.svg)
 
-R8 mendefinisikan cembung dengan mengambil dua titik X,Y pada batas: seluruh ruas XY harus berada di daerah tertutup. Ini setara dengan definisi semua titik daerah untuk poligon sederhana: pada garis melalui sebarang dua titik interior/batas, titik terluar dari irisan pada garis ada di batas karena daerah tertutup dan terbatas; bila kondisi batas berlaku semua ruas di antara kedua titik terluar ada di daerah, termasuk dua titik awal.
+R8 mendefinisikan daerah cembung dengan mengambil dua titik $X,Y$ pada batasnya: seluruh ruas $XY$ harus berada di daerah tertutup.
 
-Sebaliknya jelas. Pada poligon cekung, temukan dua titik batas di kedua sisi lekukan sehingga ruasnya keluar daerah. Jangan uji hanya beberapa pasangan kebetulan dan mengklaim cembung sudah dibuktikan. Contoh poligon (0,0),(4,0),(4,4),(2,1),(0,4) mempunyai ruas antara (4,4),(0,4) melintasi luar lekukan, sehingga cekung.
+Untuk poligon sederhana, definisi tersebut setara dengan syarat bagi semua pasangan titik pada daerah. Ambil garis melalui dua titik daerah. Karena daerah tertutup dan terbatas, terdapat titik-titik terluar dari irisannya dengan garis yang berada pada batas. Jika syarat R8 terpenuhi, seluruh ruas di antara kedua titik terluar berada dalam daerah, termasuk ruas antara dua titik awal. Kebalikannya langsung karena pasangan titik batas juga termasuk pasangan titik daerah.
 
-Rectangle cembung karena setiap komponen pada titik interpolasi tetap di dalam interval koordinat rectangle.
+Pada poligon cekung, kita dapat mencari dua titik pada kedua sisi lekukan sedemikian sehingga ruas yang menghubungkannya keluar dari daerah. Memeriksa beberapa pasangan acak yang kebetulan memenuhi syarat tidak cukup untuk membuktikan kecembungan.
 
-Untuk poligon strictly convex, setiap sudut interior kurang dari 180° (dan >0); bentuk cekung memiliki setidaknya satu refleks >180°. Pada konvensi cembung lemah, titik kollinear dapat menghasilkan sudut lurus180, tetapi rumus umum tetap jika titik itu dihitung sebagai vertex tambahan dan dekomposisi ditangani dengan segitiga degenerat. Di sini hapus titik kollinear agar bukti triangulasi sederhana, sesuai R8 yang memusatkan pada bentuk cembung. 
+Contoh: poligon dengan titik $(0,0),(4,0),(4,4),(2,1),(0,4)$ adalah cekung karena ruas yang menghubungkan $(4,4)$ dan $(0,4)$ keluar melalui lekukan. Sebaliknya, persegi panjang adalah cembung karena setiap komponen pada interpolasi antara dua titiknya tetap dalam interval koordinat persegi panjang.
+
+Poligon cembung ketat memiliki setiap sudut interior di antara $0^\circ$ dan $180^\circ$. Poligon cekung memiliki sedikitnya satu sudut refleks lebih besar dari $180^\circ$.
+
+Jika definisi kecembungan lemah mengizinkan titik tambahan segaris, sudut lurus $180^\circ$ dapat muncul. Rumus jumlah sudut masih dapat diterapkan dengan menghitung titik tersebut sebagai titik sudut tambahan dan memperhitungkan dekomposisi degenerat. Dalam bab ini, kita menghapus titik segaris yang tidak diperlukan agar pembuktian melalui pembagian segitiga lebih sederhana.
      
-Eksperimen ukur sudut rectangle sembarang, pentagon, hexagon. Dengan busur derajat jumlahnya dekat 360,540,720; klaim untuk semua n hanya lewat bukti.
+Eksperimen: ukur semua sudut dalam persegi panjang, segi lima, dan segi enam. Jumlahnya mendekati 360°, 540°, dan 720°. Untuk membuktikan rumus yang berlaku bagi seluruh n, kita memerlukan argumen umum.
 
 ##### 5. Jumlah sudut interior dan eksterior
 
 ![Triangulasi kipas dan poligon beraturan](books/basic-math/geometry/assets/polygon-fan.svg)
 
-Dalam poligon cembung nondegenerat, semua diagonal dari P₁ ke P₃,...,Pₙ₋₁ berada di dalam daerah. Membagi poligon menjadi $n-2$ segitiga $P_1P_iP_{i+1}$ untuk i=2..n−1 dengan interior tak bertumpang tindih. Karena tiap diagonal berada dalam daerah (cembung), urutan vertex di batas memisahkan semua sektor di P₁, dan gabungan segitiga menutup poligon. Setiap sudut polygon terurai menjadi jumlah sudut segitiga pada vertex yang sama; maka
+Untuk poligon cembung yang tidak degenerat, tarik semua diagonal dari $P_1$ menuju $P_3,\ldots,P_{n-1}$. Semua diagonal berada dalam daerah karena kecembungan.
+
+Diagonal tersebut membagi poligon menjadi $n-2$ segitiga, yaitu $P_1P_iP_{i+1}$ untuk $i=2,\ldots,n-1$. Interior segitiga-segitiga itu tidak tumpang tindih: urutan titik pada batas memisahkan sektor-sektor di $P_1$. Gabungan semua segitiga menutup daerah poligon.
+
+Setiap sudut poligon terurai menjadi jumlah sudut segitiga pada titik sudut yang sama. Karena jumlah sudut satu segitiga adalah $180^\circ$, jumlah seluruh sudut interior poligon adalah
 
 ```math
 S_n=(n-2)180^\circ.
 ```
 
-Khusus n=3:180; n=4:360; n=5:540; n=6:720; n=7:900; n=13:1980. Jumlah diagonal dari satu vertex n−3, jumlah *seluruh* diagonal n(n−3)/2 karena setiap vertex punya n−3 kandidat nonbertetangga, setiap diagonal dihitung dua kali.
+Contoh jumlah sudut dalam:
 
-Jika $S$ diberikan, $n=S/180+2$ harus integer≥3. Tidak setiap angka S sah. Bentuk cekung tidak selalu bisa dipotong kipas dari satu vertex; rumus jumlah sudut juga berlaku untuk poligon sederhana melalui triangulasi yang sah, pembuktian konstruksi umum tidak diperlukan di sini. Bentuk silang tidak termasuk.
+- $n=3$: $180^\circ$.
+- $n=4$: $360^\circ$.
+- $n=5$: $540^\circ$.
+- $n=6$: $720^\circ$.
+- $n=7$: $900^\circ$.
+- $n=13$: $1980^\circ$.
+
+Dari setiap titik sudut, terdapat $n-3$ diagonal karena dua titik tetangga dan titik itu sendiri tidak menghasilkan diagonal. Jika seluruh titik sudut dihitung, setiap diagonal tercatat dua kali. Jadi jumlah diagonal adalah $n(n-3)/2$.
+
+Jika jumlah sudut $S$ diketahui, selesaikan $n=S/180+2$. Hasilnya harus merupakan bilangan bulat minimal 3. Tidak semua angka $S$ sah.
+
+Poligon cekung sederhana juga memenuhi rumus jumlah sudut ini melalui pembagian segitiga yang sah, tetapi tidak selalu dapat dibagi dengan kipas dari satu titik sudut. Bukti konstruksi pembagian umum tidak diperlukan pada tahap ini. Poligon bersilang sendiri dikecualikan.
 
 Perhatikan dua jenis sudut luar:
 - Sudut putar luar (antara perpanjangan sisi masuk dan sisi keluar) pada poligon cembung bernilai $180-\alpha$ untuk sudut interior α. Jumlah $n180-S_n=360^\circ$.
@@ -44167,9 +44271,13 @@ Contoh quadrilateral interior 90,90,90,90: sudut putar masing-masing90, jumlah36
 
 ##### 6. Poligon beraturan
 
-Beraturan iff semua sisi sama **dan** semua sudut sama. Rectangle 2×5 punya empat sudut sama tetapi sisi tidak semua sama; belah ketupat miring punya empat sisi sama tetapi sudut tidak semua sama; persegi memenuhi keduanya. Segitiga sama sisi memenuhi sifat sudut 60 dari Bab 7.1. Keliling poligon adalah jumlah panjang sisi; beraturan dengan panjang sisi s memiliki P=ns. 
+Poligon disebut beraturan jika dan hanya jika semua sisi sama panjang **dan** semua sudut interior sama besar.
+
+Persegi panjang $2\times5$ memenuhi kesamaan sudut tetapi tidak kesamaan sisi. Belah ketupat miring memenuhi kesamaan sisi tetapi tidak kesamaan sudut. Persegi memenuhi keduanya, sebagaimana segitiga sama sisi dengan tiga sudut $60^\circ$.
+
+Jika sebuah poligon beraturan memiliki $n$ sisi masing-masing panjang $s$, kelilingnya adalah $P=ns$.
      
-Setiap sudut regular n-gon
+Setiap sudut interior pada poligon beraturan bersisi $n$ mempunyai ukuran
 
 ```math
 \alpha=(n-2)180/n=180-360/n,\qquad n=360/(180-\alpha).
@@ -44177,96 +44285,138 @@ Setiap sudut regular n-gon
 
 Jika α=156°, n=360/24=15 sah. Jika α=154°, n=360/26=180/13 bukan integer, mustahil untuk poligon beraturan cembung. Jika α≥180 atau <60, n tak sah. Jika S=1440°, n=10; S=1800° n=12.
      
-Perimeter dan area tidak sama: regular pentagon sisi4 keliling20, area tidak otomatis 80. Segitiga dan hexagon formula area tersedia dari dekomposisi.
+Keliling dan luas merupakan besaran berbeda. Segi lima beraturan dengan sisi 4 mempunyai keliling 20; luasnya tidak otomatis 80. Untuk bentuk tertentu, luas diperoleh melalui pembagian daerah menjadi segitiga.
 
 ###### 6.1 Titik pada lingkaran dengan radius berjarak sudut sama
 
-Pilih lingkaran radius R>0, titik P₁, kemudian n vertex berurutan dengan selisih sudut pusat θ=360/n. Untuk n≥3, θ≤120<180. Setiap segitiga pusat O,P_i,P_{i+1} sama kaki karena dua radius sama. Sudut alasnya $(180-\theta)/2=90-180/n$, maka sudut interior poligon adalah dua sudut alas, $180-360/n$.
+Pilih lingkaran berjari-jari $R>0$ serta titik $P_1$ pada keliling. Tandai $n$ titik sudut berurutan dengan selisih sudut pusat
 
-Untuk menyamakan chord P_iP_{i+1} dan chord berikutnya, kita tidak mengasumsikan lingkaran beraturan: kedua segitiga radius sama r dan sudut puncak θ sama. Letakkan satu segitiga di puncak dan sejajarkan sinar pertama; sinar kedua pada sisi ditentukan unik oleh θ, endpoint pada masing-masing sinar ditentukan oleh jarak r.
+```math
+\theta=\frac{360^\circ}{n}.
+```
 
-Jadi bangun bersesuaian sama melalui rotasi, chord sama. Secara sintetik, refleksikan terhadap garis yang membagi sudut pusat di antara kedua chord: dua radius sejajar simetri terhadap ray OP_{i+1}; titik pada radius yang sama panjang dipertukarkan oleh refleksi garis (yang dibuktikan preserving distance pada pembahasan refleksi/6.2).
+Untuk $n\ge3$, selalu $\theta\le120^\circ<180^\circ$. Setiap segitiga $OP_iP_{i+1}$ sama kaki karena kedua sisi dari pusat merupakan jari-jari. Sudut alasnya
 
-Maka jarak ke P_{i+1} sama. Untuk n=3, sudut pusat minor antara P_i dan P_{i+2} justru 120, dan bisektor interior minor tidak melewati P_{i+1}; gunakan sinar lawan dari bisektor atau garis sumbu secara utuh. Hindari asumsi palsu bahwa 2θ selalu ≤180. Konstruksi menghasilkan poligon regular.
+```math
+\frac{180^\circ-\theta}{2}=90^\circ-\frac{180^\circ}{n}.
+```
 
-Dengan jangka: untuk hexagon, ambil radius R sebagai bukaan jangka. Dari P₁ pada lingkaran, tanda P₂ pada perpotongan busur dari P₁ dengan lingkaran; segitiga O P₁ P₂ sama sisi, sudut pusat60. Ulang dalam arah yang sama dan selalu pilih intersection baru, kembali ke P₁ setelah enam langkah.
+Sudut interior poligon merupakan jumlah dua sudut alas dari segitiga pusat yang bertetangga. Nilainya $180^\circ-360^\circ/n$.
 
-Konstruksi square: dua diameter perpendicular, empat ujung memberi selisih90; octagon dengan membagi masing-masing sudut pusat90 menjadi dua45. Untuk pentagon, dapat menggunakan protractor 72° sebagai konstruksi aproksimasi; konstruksi jangka/penggaris eksak lebih sulit.
+Mengapa semua tali busur $P_iP_{i+1}$ sama panjang? Setiap pasangan segitiga pusat mempunyai dua jari-jari sama dan sudut pusat yang sama. Menyejajarkan salah satu sinar dan mengatur arah sinar kedua sebesar sudut yang ditentukan menghasilkan bangun yang bersesuaian melalui rotasi. Maka tali busurnya sama.
 
-Tidak setiap n-gon dapat dikonstruksi eksak hanya dengan jangka/penggaris; pembuktian syaratnya memerlukan aljabar lanjut, bukan dari ketidaktelitian alat.
+Secara sintetik, refleksi melalui garis $OP_{i+1}$ menukar kedua titik tetangganya, sebab keduanya berada pada jari-jari dengan simpangan sudut dan jarak yang sama. Refleksi mempertahankan jarak, sebagaimana dibuktikan dalam pembahasan transformasi.
+
+Khusus $n=3$, sudut pusat minor antara $P_i$ dan $P_{i+2}$ adalah $120^\circ$; sinar pembaginya tidak melewati $P_{i+1}$. Gunakan garis refleksi secara utuh atau sinar lawannya. Jangan mengasumsikan $2\theta$ selalu kurang dari atau sama dengan $180^\circ$.
+
+Karena sisi-sisinya sama panjang dan sudut-sudutnya sama besar, konstruksi ini menghasilkan poligon beraturan.
+
+**Konstruksi jangka dan penggaris.**
+
+- Segi enam beraturan: gunakan jari-jari $R$ sebagai bukaan jangka. Dari $P_1$, tandai perpotongan busur jangka dengan lingkaran sebagai $P_2$. Segitiga $OP_1P_2$ sama sisi, sehingga sudut pusat $60^\circ$. Ulangi dalam arah yang sama pada keliling; setelah enam langkah kembali ke $P_1$.
+- Persegi: tarik dua diameter tegak lurus. Keempat ujungnya berselisih sudut pusat $90^\circ$.
+- Segi delapan: bagi dua setiap sudut pusat $90^\circ$ menjadi $45^\circ$.
+
+Segi lima dapat dibuat secara pendekatan dengan busur derajat $72^\circ$. Konstruksi eksaknya hanya dengan jangka dan penggaris lebih sulit. Tidak semua jumlah sisi memungkinkan konstruksi eksak tersebut; pembuktian syaratnya termasuk materi aljabar lanjut, bukan sekadar keterbatasan ketelitian alat.
      
-Bila protractor diizinkan, bagi 360 dengan n, radius sepanjang sudut yang berulang, sambungkan titik berurutan. Akurasi sudut berkurang bila pengukuran berantai; lebih baik baca sudut total iθ terhadap satu baseline setiap kali.
+Jika busur derajat diizinkan, bagi $360^\circ$ dengan $n$. Gambar jari-jari pada sudut pusat yang berulang, lalu hubungkan titik-titik pada keliling secara berurutan.
 
-Projek desain: regular 5-gon sebagai rangka, tarik satu pentagon kecil sepusat, hubungkan vertex luar dan tegaskan bidang segitiga antar radius. Bentuk bintang dekoratif boleh bersilangan, namun jangan menyebut seluruh outline bintang self-intersect sebagai poligon sederhana tanpa definisi baru. Coba alternatif n=6 atau n=8 dengan desain orisinal.
+Untuk mengurangi akumulasi galat, ukur sudut dari satu garis acuan yang sama, yaitu $i\theta$, daripada mengukur sudut berikutnya dari jari-jari terakhir.
+
+**Proyek desain:** gunakan segi lima beraturan sebagai rangka. Buat segi lima kecil sepusat, hubungkan titik-titik sudut yang bersesuaian, dan tebalkan beberapa daerah segitiga yang dibatasi jari-jari. Coba pula bentuk enam atau delapan sisi dengan pola sendiri.
+
+Bentuk bintang dekoratif dapat memiliki sisi bersilangan. Namun, seluruh batas bintang yang bersilang sendiri bukan poligon sederhana dalam definisi yang digunakan di sini.
 
 ###### 6.2 Hexagon, apotema, dan perimeter tetap
 
-Regular hexagon tersusun dari enam segitiga sama sisi masing-masing sisi s=R. Luas $6(s^2\sqrt3/4)=3s^2\sqrt3/2$. Apotema a adalah tinggi segitiga kecil, sehingga $A=6(sa/2)=3sa$. Pada regular n-gon yang mempunyai pusat dengan tinggi ke setiap sisi a, dekomposisi serupa memberi $A=nsa/2=Pa/2$.
+Segi enam beraturan tersusun dari enam segitiga sama sisi dengan panjang sisi $s=R$. Jumlah luasnya
 
-Misal hexagon keliling36, s=6, luas $54\sqrt3$; bila a diberikan 5 dan sisi 4 (data mungkin tidak konsisten untuk hexagon reguler), secara formal 3sa=60 tetapi nilai a harus sesuai $a=s\sqrt3/2$ supaya bangun itu benar ada.
+```math
+6\frac{s^2\sqrt3}{4}=\frac{3s^2\sqrt3}{2}.
+```
 
-Lembar rectangle W×L dengan empat persegi pojok dipotong sisi x, $0<x<\min(W,L)/2$. Di tiap pojok, dua sisi sepanjang x yang hilang digantikan dua sisi baru sepanjang x, sehingga keliling tetap $2(W+L)$. Area berkurang $4x^2$, jadi $WL-4x^2$. Hasilnya bukan poligon cembung lagi, tetapi tetap sederhana dalam interval tersebut. Bila x mencapai setengah sisi pendek, bagian penghubung bisa lenyap; formula perimeter perlu tinjau kasus degenerat.
+Apotema $a$ adalah tinggi tiap segitiga kecil. Karena itu, luas juga dapat ditulis $6(sa/2)=3sa$.
+
+Untuk poligon beraturan bersisi $n$ dengan panjang sisi $s$, pusat yang sama dan apotema $a$, pembagian serupa memberikan
+
+```math
+A=\frac{nsa}{2}=\frac{Pa}{2}.
+```
+
+Contoh segi enam beraturan dengan keliling 36 mempunyai $s=6$ dan luas $54\sqrt3$.
+
+Jika diberikan $a=5$ dan $s=4$, memasukkannya ke $3sa$ menghasilkan 60. Namun, data tersebut tidak konsisten untuk segi enam beraturan, sebab apotema harus memenuhi $a=s\sqrt3/2$. Periksa keberadaan bangun sebelum memakai rumus.
+
+Ambil lembar persegi panjang berukuran $W\times L$. Potong persegi bersisi $x$ pada setiap pojok, dengan
+
+```math
+0<x<\frac{\min(W,L)}{2}.
+```
+
+Pada tiap pojok, dua sisi dengan panjang $x$ hilang dan diganti dua sisi baru dengan panjang yang sama. Jadi keliling tetap $2(W+L)$.
+
+Luasnya berkurang sebesar $4x^2$, sehingga luas baru $WL-4x^2$. Hasil potongan bukan poligon cembung, tetapi tetap sederhana selama syarat tersebut terpenuhi. Jika $x$ mencapai setengah sisi pendek, bagian penghubung dapat lenyap. Kasus degenerat itu memerlukan pemeriksaan keliling tersendiri.
 
 ##### 7. Latihan
 
 Nyatakan busur yang dicegat, tipe sudut luar, dan kondisi bangun.
-1. Busur dicegat sudut keliling 34°. Sudut keliling? Jika vertex berpindah ke busur lain?
+1. Busur yang dicegat sudut keliling berukuran 34°. Berapa ukuran sudut keliling? Bagaimana jika titik sudut berpindah ke busur lain?
 
-2. Busur dicegat sudut keliling 57°. Sudut keliling? Jika vertex berpindah ke busur lain?
+2. Busur yang dicegat sudut keliling berukuran 57°. Berapa ukuran sudut keliling? Bagaimana jika titik sudut berpindah ke busur lain?
 
-3. Busur dicegat sudut keliling 82°. Sudut keliling? Jika vertex berpindah ke busur lain?
+3. Busur yang dicegat sudut keliling berukuran 82°. Berapa ukuran sudut keliling? Bagaimana jika titik sudut berpindah ke busur lain?
 
-4. Busur dicegat sudut keliling 96°. Sudut keliling? Jika vertex berpindah ke busur lain?
+4. Busur yang dicegat sudut keliling berukuran 96°. Berapa ukuran sudut keliling? Bagaimana jika titik sudut berpindah ke busur lain?
 
-5. Busur dicegat sudut keliling 125°. Sudut keliling? Jika vertex berpindah ke busur lain?
+5. Busur yang dicegat sudut keliling berukuran 125°. Berapa ukuran sudut keliling? Bagaimana jika titik sudut berpindah ke busur lain?
 
-6. Busur dicegat sudut keliling 148°. Sudut keliling? Jika vertex berpindah ke busur lain?
+6. Busur yang dicegat sudut keliling berukuran 148°. Berapa ukuran sudut keliling? Bagaimana jika titik sudut berpindah ke busur lain?
 
-7. Busur dicegat sudut keliling 180°. Sudut keliling? Jika vertex berpindah ke busur lain?
+7. Busur yang dicegat sudut keliling berukuran 180°. Berapa ukuran sudut keliling? Bagaimana jika titik sudut berpindah ke busur lain?
 
-8. Busur dicegat sudut keliling 210°. Sudut keliling? Jika vertex berpindah ke busur lain?
+8. Busur yang dicegat sudut keliling berukuran 210°. Berapa ukuran sudut keliling? Bagaimana jika titik sudut berpindah ke busur lain?
 
-9. Busur dicegat sudut keliling 260°. Sudut keliling? Jika vertex berpindah ke busur lain?
+9. Busur yang dicegat sudut keliling berukuran 260°. Berapa ukuran sudut keliling? Bagaimana jika titik sudut berpindah ke busur lain?
 
-10. Busur dicegat sudut keliling 314°. Sudut keliling? Jika vertex berpindah ke busur lain?
+10. Busur yang dicegat sudut keliling berukuran 314°. Berapa ukuran sudut keliling? Bagaimana jika titik sudut berpindah ke busur lain?
 
-11. Sudut keliling 18°. Ukuran busur yang dicegat?
+11. Sudut keliling 18°. Hitung ukuran busur yang dicegat.
 
-12. Sudut keliling 37°. Ukuran busur yang dicegat?
+12. Sudut keliling 37°. Hitung ukuran busur yang dicegat.
 
-13. Sudut keliling 64°. Ukuran busur yang dicegat?
+13. Sudut keliling 64°. Hitung ukuran busur yang dicegat.
 
-14. Sudut keliling 75°. Ukuran busur yang dicegat?
+14. Sudut keliling 75°. Hitung ukuran busur yang dicegat.
 
-15. Sudut keliling 96°. Ukuran busur yang dicegat?
+15. Sudut keliling 96°. Hitung ukuran busur yang dicegat.
 
-16. Sudut keliling 118°. Ukuran busur yang dicegat?
+16. Sudut keliling 118°. Hitung ukuran busur yang dicegat.
 
-17. Sudut keliling 139°. Ukuran busur yang dicegat?
+17. Sudut keliling 139°. Hitung ukuran busur yang dicegat.
 
-18. Dua chord berpotongan di interior, busur yang dicegat sudut/baliknya 45°,75°. Cari sudut.
+18. Dua tali busur berpotongan di interior, busur yang dicegat sudut dan sudut bertolak belakangnya 45°,75°. Cari sudut.
 
-19. Dua chord berpotongan di interior, busur yang dicegat sudut/baliknya 82°,46°. Cari sudut.
+19. Dua tali busur berpotongan di interior, busur yang dicegat sudut dan sudut bertolak belakangnya 82°,46°. Cari sudut.
 
-20. Dua chord berpotongan di interior, busur yang dicegat sudut/baliknya 100°,150°. Cari sudut.
+20. Dua tali busur berpotongan di interior, busur yang dicegat sudut dan sudut bertolak belakangnya 100°,150°. Cari sudut.
 
-21. Dua chord berpotongan di interior, busur yang dicegat sudut/baliknya 32°,98°. Cari sudut.
+21. Dua tali busur berpotongan di interior, busur yang dicegat sudut dan sudut bertolak belakangnya 32°,98°. Cari sudut.
 
-22. Dua chord berpotongan di interior, busur yang dicegat sudut/baliknya 68°,120°. Cari sudut.
+22. Dua tali busur berpotongan di interior, busur yang dicegat sudut dan sudut bertolak belakangnya 68°,120°. Cari sudut.
 
-23. Dua chord berpotongan di interior, busur yang dicegat sudut/baliknya 14°,124°. Cari sudut.
+23. Dua tali busur berpotongan di interior, busur yang dicegat sudut dan sudut bertolak belakangnya 14°,124°. Cari sudut.
 
-24. Dua sekan dari satu vertex luar, busur jauh 130°, dekat 30°. Sudut luar?
+24. Dua sekan dari satu titik luar, busur jauh 130°, dekat 30°; hitung ukuran sudut pada titik luar.
 
-25. Dua sekan dari satu vertex luar, busur jauh 142°, dekat 78°. Sudut luar?
+25. Dua sekan dari satu titik luar, busur jauh 142°, dekat 78°; hitung ukuran sudut pada titik luar.
 
-26. Dua sekan dari satu vertex luar, busur jauh 180°, dekat 40°. Sudut luar?
+26. Dua sekan dari satu titik luar, busur jauh 180°, dekat 40°; hitung ukuran sudut pada titik luar.
 
-27. Dua sekan dari satu vertex luar, busur jauh 114°, dekat 62°. Sudut luar?
+27. Dua sekan dari satu titik luar, busur jauh 114°, dekat 62°; hitung ukuran sudut pada titik luar.
 
-28. Dua sekan dari satu vertex luar, busur jauh 94°, dekat 22°. Sudut luar?
+28. Dua sekan dari satu titik luar, busur jauh 94°, dekat 22°; hitung ukuran sudut pada titik luar.
 
-29. Dua sekan dari satu vertex luar, busur jauh 205°, dekat 45°. Sudut luar?
+29. Dua sekan dari satu titik luar, busur jauh 205°, dekat 45°; hitung ukuran sudut pada titik luar.
 
 30. Segiempat siklik sudut A=47°. Cari C.
 
@@ -44278,101 +44428,101 @@ Nyatakan busur yang dicegat, tipe sudut luar, dan kondisi bangun.
 
 34. Segiempat siklik sudut A=156°. Cari C.
 
-35. Lingkaran radius 13, garis berjarak 5 dari pusat. Panjang chord jika ada?
+35. Lingkaran jari-jari 13, garis berjarak 5 dari pusat. Panjang tali busur jika ada?
 
-36. Lingkaran radius 17, garis berjarak 8 dari pusat. Panjang chord jika ada?
+36. Lingkaran jari-jari 17, garis berjarak 8 dari pusat. Panjang tali busur jika ada?
 
-37. Lingkaran radius 10, garis berjarak 6 dari pusat. Panjang chord jika ada?
+37. Lingkaran jari-jari 10, garis berjarak 6 dari pusat. Panjang tali busur jika ada?
 
-38. Lingkaran radius 8, garis berjarak 3 dari pusat. Panjang chord jika ada?
+38. Lingkaran jari-jari 8, garis berjarak 3 dari pusat. Panjang tali busur jika ada?
 
-39. Lingkaran radius 25, garis berjarak 7 dari pusat. Panjang chord jika ada?
+39. Lingkaran jari-jari 25, garis berjarak 7 dari pusat. Panjang tali busur jika ada?
 
-40. Lingkaran radius 12, garis berjarak 4 dari pusat. Panjang chord jika ada?
+40. Lingkaran jari-jari 12, garis berjarak 4 dari pusat. Panjang tali busur jika ada?
 
-41. Lingkaran radius 14, garis berjarak 0 dari pusat. Panjang chord jika ada?
+41. Lingkaran jari-jari 14, garis berjarak 0 dari pusat. Panjang tali busur jika ada?
 
-42. Lingkaran radius 13, garis berjarak 12 dari pusat. Panjang chord jika ada?
+42. Lingkaran jari-jari 13, garis berjarak 12 dari pusat. Panjang tali busur jika ada?
 
-43. Lingkaran radius 6, garis berjarak 6 dari pusat. Panjang chord jika ada?
+43. Lingkaran jari-jari 6, garis berjarak 6 dari pusat. Panjang tali busur jika ada?
 
-44. Lingkaran radius 7, garis berjarak 8 dari pusat. Panjang chord jika ada?
+44. Lingkaran jari-jari 7, garis berjarak 8 dari pusat. Panjang tali busur jika ada?
 
-45. Titik M jarak 13 dari pusat radius 5. Panjang tangen dari M jika ada?
+45. Titik M jarak 13 dari pusat jari-jari 5. Panjang tangen dari M jika ada?
 
-46. Titik M jarak 17 dari pusat radius 8. Panjang tangen dari M jika ada?
+46. Titik M jarak 17 dari pusat jari-jari 8. Panjang tangen dari M jika ada?
 
-47. Titik M jarak 15 dari pusat radius 9. Panjang tangen dari M jika ada?
+47. Titik M jarak 15 dari pusat jari-jari 9. Panjang tangen dari M jika ada?
 
-48. Titik M jarak 26 dari pusat radius 10. Panjang tangen dari M jika ada?
+48. Titik M jarak 26 dari pusat jari-jari 10. Panjang tangen dari M jika ada?
 
-49. Titik M jarak 9 dari pusat radius 4. Panjang tangen dari M jika ada?
+49. Titik M jarak 9 dari pusat jari-jari 4. Panjang tangen dari M jika ada?
 
-50. Titik M jarak 12 dari pusat radius 7. Panjang tangen dari M jika ada?
+50. Titik M jarak 12 dari pusat jari-jari 7. Panjang tangen dari M jika ada?
 
-51. Titik M jarak 5 dari pusat radius 5. Panjang tangen dari M jika ada?
+51. Titik M jarak 5 dari pusat jari-jari 5. Panjang tangen dari M jika ada?
 
-52. Titik M jarak 4 dari pusat radius 7. Panjang tangen dari M jika ada?
+52. Titik M jarak 4 dari pusat jari-jari 7. Panjang tangen dari M jika ada?
 
-53. Lingkaran konsentris radius luar 10, dalam 6. Chord luar tangent lingkar dalam?
+53. Lingkaran konsentris jari-jari luar 10, dalam 6. Tali busur luar tangen lingkar dalam?
 
-54. Lingkaran konsentris radius luar 13, dalam 12. Chord luar tangent lingkar dalam?
+54. Lingkaran konsentris jari-jari luar 13, dalam 12. Tali busur luar tangen lingkar dalam?
 
-55. Lingkaran konsentris radius luar 17, dalam 15. Chord luar tangent lingkar dalam?
+55. Lingkaran konsentris jari-jari luar 17, dalam 15. Tali busur luar tangen lingkar dalam?
 
-56. Lingkaran konsentris radius luar 15, dalam 9. Chord luar tangent lingkar dalam?
+56. Lingkaran konsentris jari-jari luar 15, dalam 9. Tali busur luar tangen lingkar dalam?
 
-57. Lingkaran konsentris radius luar 5, dalam 3. Chord luar tangent lingkar dalam?
+57. Lingkaran konsentris jari-jari luar 5, dalam 3. Tali busur luar tangen lingkar dalam?
 
-58. Regular 3-gon: jumlah interior, masing-masing sudut, sudut putar luar?
+58. Beraturan 3-gon: jumlah interior, masing-masing sudut, sudut putar luar?
 
-59. Regular 4-gon: jumlah interior, masing-masing sudut, sudut putar luar?
+59. Beraturan 4-gon: jumlah interior, masing-masing sudut, sudut putar luar?
 
-60. Regular 5-gon: jumlah interior, masing-masing sudut, sudut putar luar?
+60. Beraturan 5-gon: jumlah interior, masing-masing sudut, sudut putar luar?
 
-61. Regular 6-gon: jumlah interior, masing-masing sudut, sudut putar luar?
+61. Beraturan 6-gon: jumlah interior, masing-masing sudut, sudut putar luar?
 
-62. Regular 7-gon: jumlah interior, masing-masing sudut, sudut putar luar?
+62. Beraturan 7-gon: jumlah interior, masing-masing sudut, sudut putar luar?
 
-63. Regular 8-gon: jumlah interior, masing-masing sudut, sudut putar luar?
+63. Beraturan 8-gon: jumlah interior, masing-masing sudut, sudut putar luar?
 
-64. Regular 10-gon: jumlah interior, masing-masing sudut, sudut putar luar?
+64. Beraturan 10-gon: jumlah interior, masing-masing sudut, sudut putar luar?
 
-65. Regular 11-gon: jumlah interior, masing-masing sudut, sudut putar luar?
+65. Beraturan 11-gon: jumlah interior, masing-masing sudut, sudut putar luar?
 
-66. Regular 12-gon: jumlah interior, masing-masing sudut, sudut putar luar?
+66. Beraturan 12-gon: jumlah interior, masing-masing sudut, sudut putar luar?
 
-67. Regular 13-gon: jumlah interior, masing-masing sudut, sudut putar luar?
+67. Beraturan 13-gon: jumlah interior, masing-masing sudut, sudut putar luar?
 
-68. Regular 14-gon: jumlah interior, masing-masing sudut, sudut putar luar?
+68. Beraturan 14-gon: jumlah interior, masing-masing sudut, sudut putar luar?
 
-69. Regular 20-gon: jumlah interior, masing-masing sudut, sudut putar luar?
+69. Beraturan 20-gon: jumlah interior, masing-masing sudut, sudut putar luar?
 
-70. Regular 25-gon: jumlah interior, masing-masing sudut, sudut putar luar?
+70. Beraturan 25-gon: jumlah interior, masing-masing sudut, sudut putar luar?
 
-71. Sudut interior regular polygon 120°. Tentukan n atau tunjukkan mustahil.
+71. Sudut interior poligon beraturan 120°. Tentukan n atau tunjukkan mustahil.
 
-72. Sudut interior regular polygon 144°. Tentukan n atau tunjukkan mustahil.
+72. Sudut interior poligon beraturan 144°. Tentukan n atau tunjukkan mustahil.
 
-73. Sudut interior regular polygon 150°. Tentukan n atau tunjukkan mustahil.
+73. Sudut interior poligon beraturan 150°. Tentukan n atau tunjukkan mustahil.
 
-74. Sudut interior regular polygon 156°. Tentukan n atau tunjukkan mustahil.
+74. Sudut interior poligon beraturan 156°. Tentukan n atau tunjukkan mustahil.
 
-75. Sudut interior regular polygon 162°. Tentukan n atau tunjukkan mustahil.
+75. Sudut interior poligon beraturan 162°. Tentukan n atau tunjukkan mustahil.
 
-76. Sudut interior regular polygon 168°. Tentukan n atau tunjukkan mustahil.
+76. Sudut interior poligon beraturan 168°. Tentukan n atau tunjukkan mustahil.
 
-77. Sudut interior regular polygon 154°. Tentukan n atau tunjukkan mustahil.
+77. Sudut interior poligon beraturan 154°. Tentukan n atau tunjukkan mustahil.
 
-78. Sudut interior regular polygon 151°. Tentukan n atau tunjukkan mustahil.
+78. Sudut interior poligon beraturan 151°. Tentukan n atau tunjukkan mustahil.
 
-79. Sudut interior regular polygon 130°. Tentukan n atau tunjukkan mustahil.
+79. Sudut interior poligon beraturan 130°. Tentukan n atau tunjukkan mustahil.
 
-80. Sudut interior regular polygon 180°. Tentukan n atau tunjukkan mustahil.
+80. Sudut interior poligon beraturan 180°. Tentukan n atau tunjukkan mustahil.
 
-81. Sudut interior regular polygon 54°. Tentukan n atau tunjukkan mustahil.
+81. Sudut interior poligon beraturan 54°. Tentukan n atau tunjukkan mustahil.
 
-82. Sudut interior regular polygon 165°. Tentukan n atau tunjukkan mustahil.
+82. Sudut interior poligon beraturan 165°. Tentukan n atau tunjukkan mustahil.
 
 83. Jumlah sudut interior cembung 540°. Berapa sisi?
 
@@ -44400,51 +44550,51 @@ Nyatakan busur yang dicegat, tipe sudut luar, dan kondisi bangun.
 
 95. 13-gon cembung: jumlah sudut putar luar dan sektor luar mayor?
 
-96. Regular hexagon sisi 2: keliling, area, apotema?
+96. Segi enam beraturan sisi 2: keliling, luas, apotema?
 
-97. Regular hexagon sisi 4: keliling, area, apotema?
+97. Segi enam beraturan sisi 4: keliling, luas, apotema?
 
-98. Regular hexagon sisi 5: keliling, area, apotema?
+98. Segi enam beraturan sisi 5: keliling, luas, apotema?
 
-99. Regular hexagon sisi 6: keliling, area, apotema?
+99. Segi enam beraturan sisi 6: keliling, luas, apotema?
 
-100. Regular hexagon sisi 8: keliling, area, apotema?
+100. Segi enam beraturan sisi 8: keliling, luas, apotema?
 
-101. Regular hexagon sisi 12: keliling, area, apotema?
+101. Segi enam beraturan sisi 12: keliling, luas, apotema?
 
-102. Rectangle 4×7, potong empat persegi sudut sisi 1. Luas dan keliling baru?
+102. Persegi panjang 4×7, potong empat persegi sudut sisi 1. Luas dan keliling baru?
 
-103. Rectangle 6×8, potong empat persegi sudut sisi 2. Luas dan keliling baru?
+103. Persegi panjang 6×8, potong empat persegi sudut sisi 2. Luas dan keliling baru?
 
-104. Rectangle 7×9, potong empat persegi sudut sisi 1.5. Luas dan keliling baru?
+104. Persegi panjang 7×9, potong empat persegi sudut sisi 1.5. Luas dan keliling baru?
 
-105. Rectangle 5×12, potong empat persegi sudut sisi 2. Luas dan keliling baru?
+105. Persegi panjang 5×12, potong empat persegi sudut sisi 2. Luas dan keliling baru?
 
-106. Regular 7-gon sisi 3. Keliling dan jumlah diagonal dari satu vertex?
+106. Beraturan 7-gon sisi 3. Keliling dan jumlah diagonal dari satu titik sudut?
 
-107. Regular 9-gon sisi 2. Keliling dan jumlah diagonal dari satu vertex?
+107. Beraturan 9-gon sisi 2. Keliling dan jumlah diagonal dari satu titik sudut?
 
-108. Regular 11-gon sisi 4. Keliling dan jumlah diagonal dari satu vertex?
+108. Beraturan 11-gon sisi 4. Keliling dan jumlah diagonal dari satu titik sudut?
 
-109. Regular 13-gon sisi 5. Keliling dan jumlah diagonal dari satu vertex?
+109. Beraturan 13-gon sisi 5. Keliling dan jumlah diagonal dari satu titik sudut?
 
-110. Regular 20-gon sisi 2. Keliling dan jumlah diagonal dari satu vertex?
+110. Beraturan 20-gon sisi 2. Keliling dan jumlah diagonal dari satu titik sudut?
 
 111. Jelaskan beda ukuran busur 120° dan panjangnya.
 
-112. Buktikan kasus satu ray sudut keliling melewati pusat.
+112. Buktikan kasus satu sinar sudut keliling melewati pusat.
 
-113. Buktikan kasus ray di antara dua ray lainnya dan kasus di luar.
+113. Buktikan kasus sinar di antara dua sinar lainnya dan kasus di luar.
 
 114. Dua titik M,N pada busur yang sama AB. Mengapa ∠AMB=∠ANB?
 
-115. Jika AB diameter dan vertex P di circle bukan ujung, buktikan siku.
+115. Jika AB diameter dan titik sudut P di lingkaran bukan ujung, buktikan siku.
 
 116. Lingkaran dibagi empat busur mengelilingi oleh X,Y,Z,W. Jumlah empat busur?
 
 117. Buktikan sudut berhadapan segiempat siklik saling suplementer.
 
-118. Buktikan rumus dua chord berpotongan di dalam.
+118. Buktikan rumus dua tali busur berpotongan di dalam.
 
 119. Buktikan rumus sudut antara dua sekan luar.
 
@@ -44456,47 +44606,47 @@ Nyatakan busur yang dicegat, tipe sudut luar, dan kondisi bangun.
 
 123. Segiempat circumscribed: buktikan jumlah sisi berhadapan sama.
 
-124. Segitiga excircle seperti §3: panjang tangent R ke lingkaran 11. Keliling?
+124. Segitiga lingkaran singgung luar seperti §3: panjang tangen R ke lingkaran 11. Keliling?
 
 125. Buktikan MP²=MQ·MR jika sekan melalui pusat.
 
-126. Lingkaran radius6: chord melalui pusat, panjang? Chord berjarak6?
+126. Lingkaran radius6: tali busur melalui pusat, panjang? Tali busur berjarak6?
 
-127. Sudut keliling 90° dan satu segitiga sama kaki di circle, diameter sebagai alas; cari sudut lain.
+127. Sudut keliling 90° dan satu segitiga sama kaki di lingkaran, diameter sebagai alas; cari sudut lain.
 
-128. Klasifikasi rectangle, C-shape simple, boomerang bersilangan, lingkaran, rantai terbuka.
+128. Klasifikasi persegi panjang, C-shape simple, boomerang bersilangan, lingkaran, rantai terbuka.
 
-129. Buktikan rectangle memenuhi definisi convex dengan komponen.
+129. Buktikan persegi panjang memenuhi definisi cembung dengan komponen.
 
-130. Berikan titik yang membantah convex pada contoh (0,0),(4,0),(4,4),(2,1),(0,4).
+130. Berikan titik yang membantah cembung pada contoh (0,0),(4,0),(4,4),(2,1),(0,4).
 
-131. Buktikan formula jumlah sudut dari fan triangulation.
+131. Buktikan rumus jumlah sudut dari fan triangulation.
 
-132. Buktikan perbedaan jumlah exterior mayor dan turning angle.
+132. Buktikan perbedaan jumlah luar mayor dan turning sudut.
 
-133. Contoh equilateral polygon tidak regular, dan equiangular polygon tidak regular.
+133. Contoh sama sisi poligon tidak beraturan, dan equiangular poligon tidak beraturan.
 
-134. Sama kaki satu sisi 12, satu sisi 5. Perimeter unik?
+134. Sama kaki satu sisi 12, satu sisi 5. Keliling unik?
 
-135. Sisi segitiga n+2,2n−1,3n−5. Cari semua n real sehingga isosceles proper dan kemungkinan equilateral.
+135. Sisi segitiga n+2,2n−1,3n−5. Cari semua n real sehingga sama kaki proper dan kemungkinan sama sisi.
 
-136. Regular triangle perimeter 30, square perimeter30. Luas kedua?
+136. Beraturan segitiga keliling 30, persegi perimeter30. Luas kedua?
 
-137. Buktikan regular polygon bisa dibentuk dengan central angles sama.
+137. Buktikan poligon beraturan bisa dibentuk dengan central sudut-sudut sama.
 
-138. Buat regular hexagon dengan jangka.
+138. Buat segi enam beraturan dengan jangka.
 
-139. Buat square dan octagon inscribed.
+139. Buat persegi dan segi delapan inscribed.
 
-140. Gambar regular pentagon dengan protractor, langkah sudut?
+140. Gambar segi lima beraturan dengan protractor, langkah sudut?
 
-141. Buktikan area hexagon 3sa dan 3s²√3/2.
+141. Buktikan luas segi enam 3sa dan 3s²√3/2.
 
-142. Hexagon regular perimeter30. Area?
+142. Segi enam beraturan perimeter30. Luas?
 
-143. Buktikan perimeter sheet metal tetap ketika cut corners x.
+143. Buktikan keliling sheet metal tetap ketika cut corners x.
 
-144. Gambar regular polygon n=8, buat bintang dekoratif dengan pentahapan vertex. Apa beda outline dan polygon sederhana?
+144. Gambar poligon beraturan n=8, buat bintang dekoratif dengan pentahapan titik sudut. Apa beda outline dan poligon sederhana?
 
 ##### 8. Evaluasi mandiri
 
@@ -44506,49 +44656,49 @@ Nyatakan busur yang dicegat, tipe sudut luar, dan kondisi bangun.
 
 3. Busur 252°, sudut keliling?
 
-4. Chord berpotongan interior, busur 42,86. Sudut?
+4. Tali busur berpotongan interior, busur 42,86. Sudut?
 
-5. Chord berpotongan interior, busur 118,24. Sudut?
+5. Tali busur berpotongan interior, busur 118,24. Sudut?
 
 6. Sekan luar, busur jauh 136, dekat 64. Sudut?
 
 7. Sekan luar, busur jauh 172, dekat 26. Sudut?
 
-8. Chord radius 25, jarak 15 dari pusat. Panjang?
+8. Tali busur jari-jari 25, jarak 15 dari pusat. Panjang?
 
-9. Chord radius 10, jarak 6 dari pusat. Panjang?
+9. Tali busur jari-jari 10, jarak 6 dari pusat. Panjang?
 
-10. Regular 9-gon. Total sudut, satu interior?
+10. Beraturan 9-gon. Total sudut, satu interior?
 
-11. Regular 16-gon. Total sudut, satu interior?
+11. Beraturan 16-gon. Total sudut, satu interior?
 
-12. Regular 24-gon. Total sudut, satu interior?
+12. Beraturan 24-gon. Total sudut, satu interior?
 
-13. Regular polygon α=168°. n?
+13. Poligon beraturan α=168°. n?
 
-14. Regular polygon α=152°. n?
+14. Poligon beraturan α=152°. n?
 
 15. Buktikan sudut keliling ketika diameter berada di dalam sudut.
 
-16. Diameter endpoints P,Q, sudut keliling M?
+16. Diameter titik-titik ujung P,Q, sudut keliling M?
 
-17. Buktikan supplementary opposite siklik.
+17. Buktikan supplementary berhadapan siklik.
 
 18. Segiempat bersinggung, sisi 8,11,13,x. Cari x bila urutan benar.
 
 19. Tangen MP=8, sekan pusat MQ=4. MR?
 
-20. Sektor luar mayor pada hexagon: total? Turning angle?
+20. Sektor luar mayor pada segi enam: total? Turning sudut?
 
-21. Tunjukkan contoh polygon equiangular tetapi tidak equilateral.
+21. Tunjukkan contoh poligon equiangular tetapi tidak sama sisi.
 
-22. Buktikan formula n(n−3)/2.
+22. Buktikan rumus n(n−3)/2.
 
-23. Cut corners pada 6×8 dengan x=2. Area dan keliling?
+23. Cut corners pada 6×8 dengan x=2. Luas dan keliling?
 
-24. Regular hexagon sisi 10, area?
+24. Segi enam beraturan sisi 10, luas?
 
-25. Jelaskan mengapa garis sepintas yang berpotongan sekali tidak menjadi definisi tangent umum.
+25. Jelaskan mengapa garis sepintas yang berpotongan sekali tidak menjadi definisi tangen umum.
 
 ##### 9. Pembahasan latihan
 
@@ -44636,7 +44786,7 @@ Nyatakan busur yang dicegat, tipe sudut luar, dan kondisi bangun.
 
 42. $2\sqrt{25}=2(5)$.
 
-43. Tangent, satu titik bukan chord nonnol.
+43. Tangen, satu titik bukan tali busur nonnol.
 
 44. Tidak berpotongan.
 
@@ -44704,15 +44854,15 @@ Nyatakan busur yang dicegat, tipe sudut luar, dan kondisi bangun.
 
 76. $n=360/12=30$.
 
-77. $n=360/26=\frac{180}{13}$ bukan integer ≥3. Tidak sah.
+77. $n=360/26=\frac{180}{13}$ bukan bilangan bulat ≥3. Tidak sah.
 
-78. $n=360/29=\frac{360}{29}$ bukan integer ≥3. Tidak sah.
+78. $n=360/29=\frac{360}{29}$ bukan bilangan bulat ≥3. Tidak sah.
 
-79. $n=360/50=\frac{36}{5}$ bukan integer ≥3. Tidak sah.
+79. $n=360/50=\frac{36}{5}$ bukan bilangan bulat ≥3. Tidak sah.
 
 80. Penyebut tidak positif, mustahil.
 
-81. $n=360/126=\frac{20}{7}$ bukan integer ≥3. Tidak sah.
+81. $n=360/126=\frac{20}{7}$ bukan bilangan bulat ≥3. Tidak sah.
 
 82. $n=360/15=24$.
 
@@ -44730,7 +44880,7 @@ Nyatakan busur yang dicegat, tipe sudut luar, dan kondisi bangun.
 
 89. $n=1800/180+2=12$.
 
-90. Tidak mungkin, n=S/180+2 bukan integer.
+90. Tidak mungkin, n=S/180+2 bukan bilangan bulat.
 
 91. $360^\circ$, $(n+2)180=1260^\circ$.
 
@@ -44772,11 +44922,11 @@ Nyatakan busur yang dicegat, tipe sudut luar, dan kondisi bangun.
 
 110. $P=40$, $n-3=17$. Seluruh diagonal 170.
 
-111. 120° ukuran sudut pusat yang menyapu busur. Panjang tergantung radius, satuannya panjang.
+111. 120° ukuran sudut pusat yang menyapu busur. Panjang tergantung jari-jari, satuannya panjang.
 
 112. MOP sama kaki dengan dua sudut α, pusat ∠MOP=180−2α; sudut pusat suplementer yang menghadap busur =2α.
 
-113. Tarik diameter dari vertex, gunakan kasus diameter untuk tiap bagian; pada interior tambah dua sudut/busur, pada exterior kurangi.
+113. Tarik diameter dari titik sudut, gunakan kasus diameter untuk tiap bagian; pada interior tambah dua sudut/busur, pada luar kurangi.
 
 114. Keduanya mencegat busur lain AB yang sama, jadi setengah ukuran sama.
 
@@ -44786,59 +44936,59 @@ Nyatakan busur yang dicegat, tipe sudut luar, dan kondisi bangun.
 
 117. Busur lawan yang dicegat dua sudut bersama seluruh lingkaran, setengah jumlah=180.
 
-118. Tentukan segitiga dari X dan dua endpoint yang sesuai, sudut RXP adalah sudut luar. Dua sudut jauh sudut keliling terhadap RP dan QS; tambah setengah.
+118. Tentukan segitiga dari X dan dua titik ujung yang sesuai, sudut RXP adalah sudut luar. Dua sudut jauh sudut keliling terhadap RP dan QS; tambah setengah.
 
-119. Pada segitiga ACD, exterior di C=angle A + angle ADC. Keduanya sudut keliling terhadap busur jauh/near; kurangkan.
+119. Pada segitiga ACD, luar di C=sudut A + sudut ADC. Keduanya sudut keliling terhadap busur jauh/near; kurangkan.
 
 120. OX²=OT²+TX²>r² untuk X lain di garis.
 
-121. Tidak: garis x=0 dan parabola y=x² hanya satu intersection tetapi bukan tangen di origin. Kalkulus membuktikan definisi lokal.
+121. Tidak: garis x=0 dan parabola y=x² hanya satu perpotongan tetapi bukan tangen di titik asal. Kalkulus membuktikan definisi lokal.
 
 122. Pythagoras memberi keduanya akar OM²−r².
 
-123. Parameter panjang tangen dari vertex a,b,c,d, sisi a+b,b+c,c+d,d+a, dua jumlah a+b+c+d.
+123. Parameter panjang tangen dari titik sudut a,b,c,d, sisi a+b,b+c,c+d,d+a, dua jumlah a+b+c+d.
 
-124. 22, karena QP=QE, ST=SE dan RP=RT; substitusi jumlah perimeter.
+124. 22, karena QP=QE, ST=SE dan RP=RT; substitusi jumlah keliling.
 
 125. OM=d, MQ=d−r, MR=d+r, Pythagoras MP²=d²−r².
 
-126. 12; pada jarak6 hanya tangent point, bukan chord panjang positif.
+126. 12; pada jarak6 hanya tangen titik, bukan tali busur panjang positif.
 
-127. 45°,45° karena sudut siku di vertex dan dua base angles sama.
+127. 45°,45° karena sudut siku di titik sudut dan dua alas sudut-sudut sama.
 
-128. Rectangle poligon cembung; C-shape simple cekung; tiga terakhir bukan poligon sederhana (persilangan, kurva, tidak tertutup).
+128. Persegi panjang poligon cembung; C-shape simple cekung; tiga terakhir bukan poligon sederhana (persilangan, kurva, tidak tertutup).
 
 129. Setiap titik interpolasi t∈[0,1] antara x,y yang dalam interval sumbu tetap dalam masing-masing interval.
 
 130. X=(4,4),Y=(0,4), bagian ruas (2,4) di luar notch.
 
-131. Diagonal P1 ke P3...P(n−1) membagi convex polygon menjadi n−2 triangle yang interiornya disjoint; semua sudut terbagi tanpa overlap.
+131. Diagonal P1 ke P3...P(n−1) membagi cembung poligon menjadi n−2 segitiga yang interiornya disjoint; semua sudut terbagi tanpa overlap.
 
 132. Mayor=360−α; turning=180−α. Jumlahkan α=(n−2)180; hasil (n+2)180 dan 360.
 
-133. Belah ketupat miring; rectangle non-square.
+133. Belah ketupat miring; persegi panjang non-persegi.
 
 134. Sisi kembar tidak boleh 5 karena 5+5<12; jadi 12,12,5 dan perimeter29.
 
 135. Samakan pasangan: n+2=2n−1→n=3 memberi 5,5,4 sah; n+2=3n−5→n=3.5 memberi 5.5,6,5.5 sah; 2n−1=3n−5→n=4 memberi 6,7,7 sah. Tidak ada satu n memenuhi semua pasangan.
 
-136. Triangle sisi10 →25√3; square sisi7.5→56.25.
+136. Segitiga sisi10 →25√3; persegi sisi7.5→56.25.
 
-137. Setiap segitiga pusat isosceles, base angles 90−180/n, jadi interior dua kali. Dua chord bersesuaian sama melalui simetri atau kesamaan radius dan sudut pusat; ulangi semua.
+137. Setiap segitiga pusat sama kaki, alas sudut-sudut 90−180/n, jadi interior dua kali. Dua tali busur bersesuaian sama melalui simetri atau kesamaan jari-jari dan sudut pusat; ulangi semua.
 
-138. Radius r sebagai bukaan; enam segitiga sama sisi pusat, 6×60° menutup satu putaran, pilih intersection baru arah konsisten.
+138. Jari-jari r sebagai bukaan; enam segitiga sama sisi pusat, 6×60° menutup satu putaran, pilih perpotongan baru arah konsisten.
 
-139. Dua diameter perpendicular untuk square; bisek masing-masing sudut pusat90 untuk octagon.
+139. Dua diameter tegak lurus untuk persegi; bagi dua masing-masing sudut pusat 90° untuk segi delapan.
 
-140. 360/5=72°, tandai spokes 0,72,144,216,288; sambung urutan. Ini pendekatan alat, bukan bukti constructibility eksak.
+140. 360/5=72°, tandai jari-jari pada sudut 0,72,144,216,288; sambung urutan. Ini pendekatan alat, bukan bukti keterbangunan eksak dengan jangka dan penggaris.
 
-141. Enam segitiga dengan alas s tinggi a memberi 3sa. Pada hexagon reguler a=s√3/2, substitusi.
+141. Enam segitiga dengan alas s tinggi a memberi 3sa. Pada segi enam beraturan a=s√3/2, substitusi.
 
 142. s=5, A=75√3/2.
 
-143. Masing-masing pojok dua sisi panjang x hilang, dua sisi baru x datang. Total perimeter tidak berubah; area turun 4x².
+143. Masing-masing pojok dua sisi panjang x hilang, dua sisi baru x datang. Total keliling tidak berubah; luas turun 4x².
 
-144. Hubungkan vertex terurut untuk octagon cembung; sambung vertex bergantian menghasilkan motif yang mungkin berpotongan; tidak otomatis batas polygon sederhana.
+144. Hubungkan titik sudut terurut untuk segi delapan cembung; sambung titik sudut bergantian menghasilkan motif yang mungkin berpotongan; tidak otomatis batas poligon sederhana.
 
 ##### 10. Pembahasan evaluasi
 
@@ -44870,7 +45020,7 @@ Nyatakan busur yang dicegat, tipe sudut luar, dan kondisi bangun.
 
 14. Bukan bilangan bulat; $n=\frac{90}{7}$.
 
-15. Pisahkan dengan diameter, masing-masing setengah busur; tambahkan yang tidak memuat vertex.
+15. Pisahkan dengan diameter, masing-masing setengah busur; tambahkan yang tidak memuat titik sudut.
 
 16. 90°, karena busur dicegat 180.
 
@@ -44880,21 +45030,21 @@ Nyatakan busur yang dicegat, tipe sudut luar, dan kondisi bangun.
 
 19. MP²=MQ·MR ⇒ MR=16.
 
-20. (6+2)180=1440°, turning360°.
+20. (6+2)180=1440°, jumlah sudut putar 360°.
 
-21. Rectangle 2×5.
+21. Persegi panjang 2×5.
 
-22. Dari setiap vertex n−3 diagonal ke non-neighbor, hitung dua kali tiap diagonal.
+22. Dari setiap titik sudut n−3 diagonal ke titik sudut yang bukan tetangga, hitung dua kali tiap diagonal.
 
 23. 48−16=32, 28.
 
 24. 150√3.
 
-25. Tangent lokal, dapat memotong kurva di titik lain, dan sekant yang kebetulan satu intersection belum tentu tangent.
+25. Tangen lokal, dapat memotong kurva di titik lain, dan sekan yang kebetulan satu perpotongan belum tentu tangen.
 
 ##### 11. Gerbang penguasaan
 
-Target 20/25 evaluasi, benar semua pemilihan busur, syarat chord/tangent, konveksitas dan tipe exterior. Gunakan konstruksi ulang bila diagram membingungkan. Kredit R8 §5.3 hlm. 148–161 dan seluruh Bab 6 hlm. 162–176; latihan dibuat orisinal. Selanjutnya kriteria kongruensi R8 Bab 7.
+Sasaran 20/25 evaluasi, benar semua pemilihan busur, syarat tali busur/tangen, konveksitas dan tipe luar. Gunakan konstruksi ulang bila diagram membingungkan. Kredit R8 §5.3 hlm. 148–161 dan seluruh Bab 6 hlm. 162–176; latihan dibuat orisinal. Selanjutnya kriteria kongruensi R8 Bab 7.
 
 #### Bab 8.2 — Kongruensi, pembuktian bangun, dan segitiga khusus
 
@@ -44902,22 +45052,32 @@ Target 20/25 evaluasi, benar semua pemilihan busur, syarat chord/tangent, konvek
 
 ##### 1. Kesamaan objek vs kongruensi
 
-Dua segitiga dari kertas dapat berada di tempat dan orientasi berbeda, namun ketika dipindah atau dibalik menutupi satu sama lain tanpa peregangan. Kita menyebut kedua segitiga kongruen, bukan sama sebagai himpunan titik.
+Bayangkan dua segitiga yang dipotong dari kertas. Letak dan orientasi keduanya mungkin berbeda. Jika salah satunya dapat dipindah atau dibalik sehingga tepat menutupi yang lain tanpa peregangan, keduanya disebut **kongruen**. Keduanya tidak harus sama sebagai himpunan titik.
 
-Lambang $\triangle ABC\cong\triangle XYZ$ menyatakan urutan pasangan A↔X, B↔Y, C↔Z. Maka enam relasi: AB=XY,BC=YZ,CA=ZX; ∠A=∠X, ∠B=∠Y, ∠C=∠Z. Keliling dan luas pun sama. Jika urutan tertulis berbeda, periksa korespondensi sebelum mengambil kesimpulan.
+Notasi $\triangle ABC\cong\triangle XYZ$ menyatakan korespondensi $A\leftrightarrow X$, $B\leftrightarrow Y$, $C\leftrightarrow Z$. Konsekuensinya, tiga sisi dan tiga sudut yang bersesuaian sama:
 
-Persegi pada lokasi berbeda dapat kongruen tetapi bukan set titik yang sama. Dua segitiga bentuk sama skala berbeda sebangun, tidak kongruen (kecuali faktor skala panjang 1).
+```math
+AB=XY,\quad BC=YZ,\quad CA=ZX,
+```
+
+```math
+\angle A=\angle X,\quad \angle B=\angle Y,\quad \angle C=\angle Z.
+```
+
+Keliling serta luasnya pun sama. Jangan mengambil kesimpulan dari urutan titik yang belum diperiksa.
+
+Contoh: dua persegi sama ukuran pada lokasi berbeda kongruen, tetapi bukan himpunan titik yang sama. Dua segitiga dengan bentuk sama tetapi skala berbeda disebut sebangun, bukan kongruen, kecuali faktor skala panjangnya 1.
      
 | Istilah | Asal | Makna/status |
 |---|---|---|
 | Kongruen | Latin *congruere*, sesuai/bertepatan. | Kesamaan bentuk dan ukuran melalui pemindahan kaku, definisi informal saat ini. |
-| Korespondensi | Latin *correspondere*, saling berpadanan. | Pemetaan urutan vertex dan sisi/angle yang bersesuaian; syarat tes. |
+| Korespondensi | Latin *correspondere*, saling berpadanan. | Pemetaan urutan titik sudut, sisi, dan sudut yang bersesuaian; diperlukan pada kriteria kongruensi. |
 | SSS | *side-side-side*. | Tiga pasangan sisi sama panjang; postulat pada tahap ini. |
 | SAS | *side-angle-side*. | Dua pasangan sisi dan sudut apit sama; postulat. |
 | ASA | *angle-side-angle*. | Dua pasangan sudut dan satu sisi bersesuaian sama; versi apit sebagai postulat, nonapit mengikuti jumlah sudut. |
-| Mediatriks dan median | Latin *medius*, tengah. | Mediatriks garis tegak lurus midpoint; median segitiga ruas vertex ke midpoint sisi lawan. |
-| Incenter | Latin *in*, di dalam dan *centrum*. | Perpotongan bisektor sudut interior, pusat lingkar dalam. |
-| Incircle | *in* + *circulus*. | Lingkaran berada di daerah segitiga dan tangent pada ketiga sisi. |
+| Mediatriks dan median | Latin *medius*, tengah. | Mediatriks adalah garis tegak lurus ruas melalui titik tengahnya. Median segitiga ialah ruas dari titik sudut ke titik tengah sisi lawan. |
+| Pusat lingkaran dalam (*incenter*) | Latin *in*, di dalam dan *centrum*. | Perpotongan garis bagi sudut dalam segitiga. |
+| Lingkaran dalam (*incircle*) | *in* + *circulus*. | Lingkaran di dalam daerah segitiga yang menyinggung ketiga sisi. |
 | Jajar genjang | Bentuk dua pasang sisi berhadapan sejajar. | Definisi, bukan semua sifat yang tampak di gambar. |
 | Rasio sisi | Latin *ratio*, perbandingan. | Hubungan proporsional antara panjang, khusus segitiga 45–45 dan 30–60. |
 
@@ -44925,225 +45085,370 @@ Persegi pada lokasi berbeda dapat kongruen tetapi bukan set titik yang sama. Dua
 
 ![Korespondensi segitiga dan bukan kongruensi](books/basic-math/geometry/assets/congruence-criteria.svg)
 
-Eksperimen: bangun segitiga dengan panjang 5,7,9 memakai jangka. Bentuk lain jika puncak di sisi seberang alas adalah refleksi; tidak muncul ukuran baru. Coba dua sisi panjang 5 dan 8 serta sudut 30°, tetapi jangan menentukan letak sudut.
+**Eksperimen dengan jangka.** Cobalah empat konstruksi berikut.
 
-Dapat berbeda ukuran. Coba dua sudut 48°,62° tanpa panjang: ubah skala sesuka hati. Tambahkan sisi 4, tetapi tidak dinyatakan sisi berhadapan sudut mana: masih bisa membentuk bentuk yang sama dengan skala berbeda.
+1. Buat segitiga dengan panjang sisi 5, 7, dan 9. Jika puncaknya dibuat di sisi seberang alas, kita hanya memperoleh refleksi, bukan ukuran baru.
+2. Tentukan dua panjang sisi 5 dan 8 serta satu sudut $30^\circ$, tetapi jangan nyatakan letak sudut. Dapat muncul segitiga berbeda ukuran.
+3. Tentukan dua sudut $48^\circ$ dan $62^\circ$ tanpa panjang sisi. Segitiga dapat diperbesar atau diperkecil sesuka hati.
+4. Tambahkan panjang 4 pada konstruksi ketiga. Jika tidak dinyatakan sisi yang panjangnya 4, ukurannya masih dapat bervariasi. Tetapi jika 4 merupakan panjang sisi di antara kedua sudut yang diketahui, ukuran ditentukan.
 
-Jika sisi 4 ditentukan di antara angle 48 dan 62, konstruksi terkunci. Ini observasi yang mengilhami tes berikut, bukan pembuktian formal postulat itu.
+Ini merupakan pengamatan yang memotivasi kriteria berikut, bukan pembuktian formal postulat.
      
-**SSS.** Jika tiga pasang sisi bersesuaian sama panjang, dua segitiga kongruen. Jika ΔABC mempunyai AB=4, BC=6, CA=7 dan ΔXYZ mempunyai XY=6,YZ=7,ZX=4, maka pasangan A↔Z, B↔X,C↔Y; tulis ΔABC≅ΔZXY, bukan ΔXYZ tanpa memeriksa urutan. Syarat segitiga proper, ketiga sisi >0 dan memenuhi ketaksamaan ketat. Jika suatu tripel data mustahil, tidak ada segitiga untuk dikongruenkan.
+**SSS (sisi-sisi-sisi).** Jika tiga pasang sisi bersesuaian sama panjang, dua segitiga kongruen.
+
+Contoh: $\triangle ABC$ mempunyai $AB=4,BC=6,CA=7$, dan $\triangle XYZ$ mempunyai $XY=6,YZ=7,ZX=4$. Korespondensinya $A\leftrightarrow Z$, $B\leftrightarrow X$, $C\leftrightarrow Y$. Tuliskan $\triangle ABC\cong\triangle ZXY$, bukan $\triangle ABC\cong\triangle XYZ$.
+
+Kriteria berlaku untuk segitiga yang tidak degenerat: panjang sisi positif dan memenuhi ketaksamaan segitiga secara ketat. Tripel panjang yang mustahil tidak menentukan segitiga yang dapat dikongruenkan.
      
-**SAS.** Jika dua sisi dan sudut di antara keduanya bersesuaian sama, kongruen. Contoh AB=PQ, AC=PR dan ∠A=∠P. Sudut ∠B bukan sudut yang mengapit AB dan AC; SSA tidak cukup secara umum. Counterexample konstruktif: letakkan titik A=(0,0), ray AB mendatar positif, ray AC membentuk 30° dengan AB dan AC=8.
+**SAS (sisi-sudut-sisi).** Jika dua pasang sisi dan sudut di antara kedua sisi tersebut bersesuaian sama, kedua segitiga kongruen. Contoh: $AB=PQ,AC=PR$, dan $\angle A=\angle P$. Sudut di $A$ adalah sudut apit dari $AB$ dan $AC$.
 
-Dengan segitiga khusus yang akan dibuktikan pada §5, C=(4√3,4). Cari B=(x,0) dengan BC=5: $(x-4\sqrt3)^2+16=25$, sehingga $x=4\sqrt3\pm3$, dua positif berbeda. Kedua segitiga punya AC=8, BC=5 dan sudut A=30°, tetapi AB berbeda.
+Sudut di $B$ bukan sudut apit dari kedua sisi itu. Kriteria SSA (dua sisi dan satu sudut bukan sudut apit) tidak cukup secara umum.
 
-Ini memperlihatkan dua sisi dan sudut nonapit tidak cukup; beberapa data SSA punya satu solusi (misal right hypotenuse-leg), beberapa nol, jangan mengganti SAS begitu saja.
+**Contoh penyangkal SSA.** Letakkan $A=(0,0)$, sinar $AB$ mendatar positif, dan sinar $AC$ membentuk sudut $30^\circ$ dengan $AB$. Ambil $AC=8$. Menggunakan segitiga khusus yang akan dibuktikan di §5, diperoleh $C=(4\sqrt3,4)$.
+
+Cari titik $B=(x,0)$ dengan $BC=5$. Rumus jarak memberi
+
+```math
+(x-4\sqrt3)^2+16=25.
+```
+
+Jadi
+
+```math
+x=4\sqrt3\pm3.
+```
+
+Kedua solusi positif dan berbeda. Kedua segitiga mempunyai $AC=8$, $BC=5$, dan sudut di $A$ sebesar $30^\circ$, tetapi panjang $AB$ berbeda.
+
+Sebagian data SSA menentukan satu solusi, misalnya hipotenusa dan satu kaki pada segitiga siku-siku. Sebagian data menghasilkan nol atau dua solusi. Karena itu, jangan mengganti SAS dengan SSA tanpa pembuktian tambahan.
      
-**ASA.** Dua sudut bersesuaian dan satu sisi bersesuaian sama. Jika sisi itu sisi apit, gunakan langsung. Jika bukan, sudut ketiga sama dari jumlah180, sehingga kita dapat memilih pasangan dua sudut yang mengapit sisi diketahui. Itulah AAS sebagai konsekuensi ASA. Contoh ∠A=42, ∠B=73 dan AC=9; sudut C=65 sehingga ∠A,∠C mengapit AC. 
+**ASA (sudut-sisi-sudut).** Jika dua pasangan sudut dan sisi apit yang bersesuaian sama, kedua segitiga kongruen.
+
+Jika sisi yang diketahui bukan sisi apit kedua sudut, kita dapat menggunakan jumlah sudut dalam segitiga $180^\circ$ untuk memperoleh sudut ketiga. Pilih dua sudut yang mengapit sisi yang diketahui, lalu gunakan ASA. Dengan demikian AAS (sudut-sudut-sisi) adalah akibat ASA.
+
+Contoh: $\angle A=42^\circ$, $\angle B=73^\circ$, dan $AC=9$. Sudut $C$ adalah $65^\circ$. Kini sisi $AC$ diapit oleh sudut $A$ dan $C$.
      
-AAA hanya menetapkan sudut, bukan ukuran: segitiga sama sisi 3 dan 5 keduanya 60° tapi tidak kongruen. Sisi satu panjang yang tidak dipetakan juga tidak cukup: misal satu segitiga 30–60–90 memiliki sisi terpendek 6, yang lain hipotenusa 6.
+**Batas kriteria.** AAA hanya menentukan sudut, bukan ukuran. Segitiga sama sisi dengan sisi 3 dan dengan sisi 5 sama-sama mempunyai tiga sudut $60^\circ$, tetapi tidak kongruen.
 
-Angka sudut dan salah satu sisi sama, tetapi ukurannya berbeda. Dalam segitiga kanan, dua kaki sama memberi SAS (siku apit), satu kaki dan hypotenuse sama memberi kaki lainnya sama melalui Pythagoras lalu SSS, dan satu sisi bersesuaian serta satu sudut lancip bersesuaian memberi ASA karena sudut kanan sudah sama.
+Panjang satu sisi juga harus dihubungkan dengan korespondensi yang benar. Dua segitiga $30$–$60$–$90$ dapat sama-sama memiliki suatu sisi panjang 6, tetapi pada segitiga pertama sisi itu terpendek dan pada segitiga kedua merupakan hipotenusa. Ukurannya tidak sama.
 
-Jika diketahui panjang sisi 2 dan3 tanpa menyebut hypotenuse, ada dua right triangles proper: keduanya kaki memberi hypotenuse√13, atau 3 hypotenuse dan2 kaki memberi kaki√5. Tidak boleh 2 hypotenuse karena lebih pendek dari3.
+Untuk segitiga siku-siku, beberapa kriteria khusus dapat diturunkan:
+
+- Dua kaki bersesuaian sama: gunakan SAS dengan sudut siku-siku sebagai sudut apit.
+- Hipotenusa dan satu kaki bersesuaian sama: gunakan Pythagoras untuk mendapatkan kaki lain, lalu SSS.
+- Satu sisi dan satu sudut lancip yang bersesuaian sama: gunakan ASA karena sudut siku-siku juga diketahui.
+
+Jika hanya dikatakan bahwa dua sisi segitiga siku-siku panjangnya 2 dan 3 tanpa menyebut hipotenusa, ada dua kemungkinan. Keduanya dapat menjadi kaki sehingga hipotenusa $\sqrt{13}$; atau 3 merupakan hipotenusa dan 2 merupakan kaki, sehingga kaki lain $\sqrt5$. Panjang 2 tidak dapat menjadi hipotenusa yang lebih pendek dari sisi 3.
 
 ##### 3. Menulis bukti
 
-Tentukan tujuan, pisahkan diberikan dari deduksi, beri pasangan vertex dengan urutan benar, pilih kriteria, baru turunkan sisi atau sudut lain. Sisi yang sama diberi alasan **sisi bersama**; kesamaan sudut vertikal diturunkan sebelumnya, bukan karena gambar tampak sama.
+Cara menulis bukti kongruensi secara sistematis:
 
-Contoh ruas PR dan QS berpotongan di O dan saling membagi dua. PO=OR, QO=OS, ∠POQ=∠ROS (vertical), sehingga ΔPOQ≅ΔROS oleh SAS. Maka PQ=RS, serta sudut alternat pada diagonal PR dan PQ/RS sama. Ini nanti menjadi bukti paralel.
-     
-Angle bisector: M pada bisektor sudut AOB. Proyeksikan M ke OA dan OB di X,Y. Untuk M interior bukan vertex, masing-masing berada pada sisi ray (karena separuh sudut <90). ∠XOM=∠MOY, ∠OXM=∠OYM=90, OM bersama. ASA memberi ΔOXM≅ΔOYM, lalu MX=MY. M=O trivially jarak nol. Jika sinar asli membentuk sudut refleks, gunakan bisektor sudut interior yang dimaksud; jarak ke *garis* penyangga punya dua bisektor, internal dan external.
-     
-Segitiga ABC dengan AB=BC, BN bisektor ∠ABC. AB=BC, BN bersama, ∠ABN=∠NBC; SAS memberi ΔABN≅ΔCBN. Jadi AN=NC, dan sudut ∠ANB=∠BNC suplementer sehingga keduanya90. Alternatif mulai tinggi BN: kedua segitiga kanan punya hypotenuse sama dan BN sama, lalu SSS, sehingga bisektor. 
-     
-Segitiga PQR dengan ∠P=∠R: karena kedua sudut sama positif dan jumlah total180, masing-masing <90, kaki tinggi dari Q jatuh di interior PR. Dua segitiga kanan memiliki sudut di P dan R sama, tinggi QH bersama, ASA memberi ΔPHQ≅ΔRHQ, maka PQ=RQ.
+1. Tentukan tujuan.
+2. Pisahkan fakta yang diberikan dari fakta hasil deduksi.
+3. Tulis pasangan titik sudut dengan urutan benar.
+4. Pilih kriteria yang syaratnya dapat dibuktikan.
+5. Baru turunkan kesamaan sisi atau sudut yang belum diketahui.
 
-Ini converse yang ditunda. Jika ketiga sudut equal, dua penerapan converse menyamakan semua sisi, jadi sama sisi. Sekarang pembuktian sudut 60 pada dua radius langsung: triangle pusat dengan dua radius sama serta angle puncak60, angles lain60; oleh converse ketiga sisi sama.
+Sisi yang sama karena dipakai kedua segitiga disebut **sisi bersama**. Kesamaan sudut bertolak belakang mengikuti teorema sudut, bukan gambar.
+
+Contoh: ruas $PR$ dan $QS$ berpotongan di $O$ dan saling membagi dua. Maka $PO=OR$, $QO=OS$, dan $\angle POQ=\angle ROS$ karena sudut bertolak belakang. SAS memberi $\triangle POQ\cong\triangle ROS$. Jadi $PQ=RS$ dan sudut dalam berseberangan terhadap transversal $PR$ bersesuaian sama. Kesamaan sudut tersebut nantinya membuktikan kesejajaran.
      
-Segitiga sama kaki dengan tinggi dari puncak ke alas mempunyai dua right triangles kongruen (kaki sama dari midpoint dan tinggi bersama). Ini menegaskan sudut apex dibagi dua, base angle sama, dan median-perpendicular-bisector berimpit pada puncak. Pada segitiga sama sisi, berlaku di setiap vertex.
+**Garis bagi sudut.** Misalkan $M$ berada pada garis bagi sudut dalam $AOB$. Proyeksikan $M$ secara tegak lurus pada $OA$ dan $OB$, dengan kaki proyeksi $X,Y$.
+
+Apabila $M$ bukan titik sudut, kedua proyeksi berada pada sinar terkait karena separuh sudut dalam kurang dari $90^\circ$. Kita memperoleh sudut $\angle XOM=\angle MOY$ serta $\angle OXM=\angle OYM=90^\circ$. Karena $OM$ merupakan sisi bersama, ASA (melalui AAS) memberi $\triangle OXM\cong\triangle OYM$.
+
+Akibatnya $MX=MY$, yaitu $M$ berjarak sama dari kedua garis sisi. Jika $M=O$, kedua jaraknya nol.
+
+Untuk sudut refleks atau jarak terhadap garis penyangga, perhatikan bahwa dua garis yang berpotongan memiliki dua garis bagi, yaitu garis bagi sudut dalam dan sudut luar.
+     
+**Segitiga sama kaki.** Misalkan $AB=BC$ dan $BN$ adalah garis bagi $\angle ABC$. Kita mempunyai dua sisi bersesuaian $AB=BC$, sisi bersama $BN$, dan sudut apit $\angle ABN=\angle NBC$.
+
+SAS memberi $\triangle ABN\cong\triangle CBN$. Jadi $AN=NC$, dan $\angle ANB=\angle BNC$. Karena kedua sudut terakhir berpelurus, masing-masing berukuran $90^\circ$.
+
+Alternatifnya, mulai dengan tinggi $BN$. Kedua segitiga siku-siku mempunyai hipotenusa sama panjang dan satu kaki bersama. Pythagoras memberikan kaki lainnya sama, sehingga SSS membuktikan bahwa $BN$ juga membagi sudut.
+     
+**Kebalikan teorema segitiga sama kaki.** Misalkan $\triangle PQR$ mempunyai $\angle P=\angle R$. Karena kedua sudut ini positif dan jumlah tiga sudut adalah $180^\circ$, masing-masing kurang dari $90^\circ$.
+
+Tarik tinggi dari $Q$ menuju $PR$, dengan kaki $H$. Karena kedua sudut alas lancip, $H$ berada di interior ruas $PR$. Dua segitiga siku-siku $PHQ$ dan $RHQ$ mempunyai dua pasang sudut yang sama serta sisi bersama $QH$. ASA (melalui AAS) memberi kongruensi. Maka $PQ=RQ$.
+
+Jika ketiga sudut sama, terapkan hasil tersebut dua kali untuk menyamakan ketiga sisi. Jadi segitiga sama sudut merupakan segitiga sama sisi.
+
+Sebagai contoh, segitiga yang dibentuk oleh dua jari-jari lingkaran dengan sudut pusat $60^\circ$ adalah sama kaki. Dua sudut lainnya masing-masing $60^\circ$, sehingga menurut kebalikan teorema ini segitiga tersebut sama sisi.
+     
+Tinggi dari puncak segitiga sama kaki menghasilkan dua segitiga siku-siku yang kongruen. Maka ruas tersebut sekaligus menjadi median (ruas ke titik tengah alas), garis bagi sudut puncak, dan mediatriks alas. Pada segitiga sama sisi, sifat ini berlaku dari setiap titik sudut.
 
 ###### 3.1 Model pengukuran dan alat
 
-- **Lebar air:** andaikan jarak P ke Q melintasi kolam tidak bisa diukur langsung, cari C di darat yang mempunyai garis ukur bebas ke kedua titik. Pada perpanjangan CP ke sisi seberang C, tandai P' dengan CP'=CP, lakukan Q' dari CQ. Sudut di C vertikal sama, SAS ΔPCQ≅ΔP'CQ'. Ruas P'Q'=PQ boleh diukur jika benar berada pada darat. Model mengasumsikan bidang datar dan jalur lain aman/tersedia, bukan selalu konstruksi fisik mungkin.
-- **Rod berputar ala Thales:** A di shore, B titik atas rod tegak lurus tanah. A,D dan A,D' pada bidang mendatar, angle BAD dan BAD' 90. Sighting B–D dipertahankan sudut terhadap BA lalu diputar, sehingga ∠ABD=∠ABD'. BA bersama, ASA memberi AD=AD'. Tinggi mata/rod dan kebutuhan ground datar harus sama. Jika titik D di permukaan yang berbeda ketinggian, model tidak sah.
-- **Baseline dua sudut:** X,Z dua titik darat. Ukur ∠ZXY dan ∠XZY terhadap titik Y jauh. Buat dua ray dengan sudut bersesuaian pada sisi lain XZ yang bertemu Y'. ASA menjamin XY'=XY dan ZY'=ZY. Butuh dua sightline distinct tidak paralel dan baseline terukur. Ini model survey hypotetis, bukan teknik operasional untuk tujuan berbahaya.
-- **Mekanisme engsel:** dua batang berpotongan di H, panjang bagian di masing-masing batang berpasangan sama pada kedua sisi (H midpoint). Dari SAS, segitiga di atas dan bawah H kongruen; sudut alternat membuktikan batang garis penghubung ujung atas sejajar penghubung ujung bawah. Jika bawah horizontal, atas horizontal. Engsel papan setrika dan alat penjepit rahang sejajar memakai geometri ini; kelonggaran dan deformasi nyata diabaikan.
+- **Lebar air:** anggap jarak dari $P$ ke $Q$ melintasi kolam tidak dapat diukur langsung. Pilih titik $C$ di darat dengan jalur pengukuran bebas menuju kedua titik. Perpanjang $PC$ melewati $C$ hingga titik $P'$ sehingga $CP'=CP$, dan lakukan hal serupa untuk memperoleh $Q'$. Sudut di $C$ bertolak belakang sama, sehingga SAS memberi $\triangle PCQ\cong\triangle P'CQ'$. Jarak $P'Q'=PQ$ dapat diukur jika berada di darat. Model ini memerlukan bidang datar dan jalur yang sesuai.
+- **Model batang berputar Thales:** misalkan $A$ adalah pangkal batang vertikal di tanah dan $B$ ujung atasnya. Titik $D,D'$ berada pada bidang tanah horizontal melalui $A$. Dengan mempertahankan sudut pandang $\angle ABD=\angle ABD'$ saat arah pandangan diputar, kedua segitiga siku-siku mempunyai sisi bersama $BA$, sudut di $A$ siku-siku, serta sudut di $B$ yang sama. ASA memberi $AD=AD'$. Jika ketinggian tanah di titik sasaran berbeda, asumsi model ini tidak terpenuhi.
+- **Garis dasar dan dua sudut:** pilih dua titik darat $X,Z$ dengan jarak $XZ$ yang diketahui. Ukur $\angle ZXY$ dan $\angle XZY$ terhadap titik jauh $Y$. Bentuk dua sinar dengan sudut yang bersesuaian pada sisi lain $XZ$, hingga bertemu di $Y'$. ASA menjamin $XY'=XY$ dan $ZY'=ZY$. Dibutuhkan dua garis pandang yang berbeda dan tidak sejajar, serta garis dasar yang dapat diukur. Ini adalah model pengukuran geometri ideal.
+- **Mekanisme engsel:** dua batang berpotongan di H. Pada tiap batang, H merupakan titik tengah antara kedua ujung. Melalui SAS, segitiga di atas dan bawah H kongruen. Sudut dalam berseberangan kemudian membuktikan garis penghubung ujung atas sejajar garis penghubung ujung bawah. Jika garis bawah horizontal, garis atas juga horizontal. Engsel papan setrika dan rahang penjepit sejajar menggambarkan geometri ini, dengan mengabaikan kelonggaran dan deformasi nyata.
 
 ###### 3.2 Model area orbit diskret
 
-R8 hlm.186–188 mengadaptasi argumen geometri Newton melalui Richard Feynman, *The Character of Physical Law* (MIT Press). Kita gunakan model langkah berwaktu sama. S=(0,0) pusat, posisi awal P₀, berikutnya P₁. Jika bergerak dengan kecepatan tetap, prediksi P₂*=P₁+(P₁−P₀). P₀,P₁,P₂* segaris dan P₀P₁=P₁P₂*.
+R8 hlm. 186–188 mengadaptasi argumen geometri Newton melalui Richard Feynman, *The Character of Physical Law* (MIT Press). Kita gunakan model langkah dengan selang waktu sama. Misalkan $S=(0,0)$ pusat, $P_0$ posisi awal, dan $P_1$ posisi berikutnya.
 
-Segitiga SP₀P₁ dan SP₁P₂* memiliki alas bersama SP₁; tinggi masing-masing sama karena proyeksi P₀,P₂* ke penyangga SP₁ membentuk dua segitiga kanan dengan hipotenusa sama (P₁P₀=P₁P₂*) dan sudut sesuai (vertical atau suplementer, sudut lancip sama); ASA, atau hasil area dari alas yang berada pada satu garis dan vertex S yang sama.
+Jika geraknya tetap, prediksi posisi selanjutnya adalah
 
-Gaya sentral dalam pendekatan impuls pada P₁ mengubah posisi prediksi dengan perpindahan sejajar SP₁, sehingga P₂ pada garis melalui P₂* sejajar SP₁. Tinggi terhadap SP₁ tidak berubah oleh perpindahan sejajar; luas triangle SP₁P₂ sama dengan SP₁P₂*.
+```math
+P_2^*=P_1+(P_1-P_0).
+```
 
-Jadi dua luas langkah sama. Contoh P₀=(0,2),P₁=(3,2), P₂*=(6,2); area pertama=3, kedua prediksi=3. Jika P₂=P₂*−P₁=(3,0), area kedua juga3. Efek lintasan lengkung kontinu dan limit langkah kecil belum dibuktikan.
+Titik $P_0,P_1,P_2^*$ segaris, dan $P_0P_1=P_1P_2^*$. Segitiga $SP_0P_1$ dan $SP_1P_2^*$ mempunyai alas dengan panjang sama pada satu garis. Tinggi dari $S$ terhadap garis itu juga sama. Maka luas kedua segitiga sama.
 
-Tidak menyatakan orbit fisik hanya segitiga, dan gaya bukan selalu menentukan arah gerak. Ide ini memperlihatkan fungsi kongruensi/area dalam model, bukan eksperimen baru.
+Dalam model gaya sentral dengan pendekatan impuls di $P_1$, perpindahan tambahan dari $P_2^*$ ke $P_2$ sejajar $SP_1$. Ini tidak mengubah tinggi terhadap garis $SP_1$, sehingga luas $SP_1P_2$ sama dengan luas $SP_1P_2^*$.
+
+Contoh $P_0=(0,2),P_1=(3,2),P_2^*=(6,2)$. Luas langkah pertama adalah 3 dan luas prediksi langkah kedua juga 3. Jika $P_2=P_2^*-P_1=(3,0)$, luas langkah kedua tetap 3.
+
+Argumen tersebut membuktikan kesamaan luas pada model segitiga diskret. Limit langkah kecil dan lintasan kontinu belum kita buktikan. Kita juga tidak menyatakan bahwa gaya selalu menentukan arah gerak; model memisahkan gerak tanpa perubahan kecepatan dari perpindahan tambahan sejajar arah pusat.
 
 ##### 4. Aplikasi parallelogram, rhombus dan incircle
 
 ![Diagonal membagi dua dan garis bisektor](books/basic-math/geometry/assets/congruent-applications.svg)
 
-ABCD parallelogram sederhana. Tarik AC. Karena AB∥DC dan AD∥BC, sudut alternat pada AC berpasangan sama, AC bersama, ASA memberi ΔABC≅ΔCDA. Maka AB=CD dan BC=DA. Luas keduanya masing-masing bh/2 dengan alas AB,CD dan tinggi h yang sama (PD), sehingga area parallelogram bh.
+Misalkan $ABCD$ sebuah jajargenjang sederhana. Tarik diagonal $AC$. Karena $AB\parallel DC$ dan $AD\parallel BC$, dua pasang sudut dalam berseberangan terhadap $AC$ sama. Sisi $AC$ merupakan sisi bersama. Dengan ASA, $\triangle ABC\cong\triangle CDA$.
 
-Ini bukti R8 7-1 dan 7-2. Bukti kedua via potong-pindah: andaikan AB horizontal, DC digeser mendatar p dari AB, dengan 0≤p≤AB. Turunkan tinggi dari D dan C ke garis AB di M,N. Kedua segitiga ADM dan BCN kanan, kaki DM=CN=h, AM=BN=p, RT sama luas.
+Jadi $AB=CD$ dan $BC=DA$. Luas kedua segitiga adalah $bh/2$, dengan alas bersesuaian $AB,CD$ dan tinggi $h$ yang sama. Luas jajargenjang adalah
 
-Daerah MBCD ditambah ADM (parallelogram) sama luas dengan daerah MBCD ditambah BCN (rectangle M–N–C–D). Bila p<0, cerminkan; jika p>b, dekomposisi sederhana ini perlu potongan lebih panjang, tetapi bukti dua segitiga melalui diagonal selalu berlaku.
+```math
+A=2\cdot\frac{bh}{2}=bh.
+```
+
+Ini membuktikan R8 Teorema 7-1 dan 7-2.
+
+**Alternatif potong-pindah.** Andaikan $AB$ horizontal dan sisi $DC$ bergeser mendatar sejauh $p$, dengan $0\le p\le AB$. Proyeksikan $D$ dan $C$ ke garis $AB$, menghasilkan $M,N$. Segitiga siku-siku $ADM$ dan $BCN$ mempunyai kaki $DM=CN=h$ dan $AM=BN=p$, sehingga kongruen secara SAS.
+
+Luas daerah $MBCD$ ditambah $ADM$ (jajargenjang) sama dengan luas $MBCD$ ditambah $BCN$ (persegi panjang $MNCD$). Jika pergeseran negatif, cerminkan konstruksinya. Pergeseran yang melebihi panjang alas membutuhkan pembagian tambahan, tetapi bukti melalui diagonal selalu berlaku.
      
-**Diagonal membagi dua (langsung):** jika O perpotongan AC dan BD, AB=CD dan sudut alternat ∠BAO=∠DCO, ∠ABO=∠CDO. ASA memberi ΔAOB≅ΔCOD; AO=CO, BO=DO. **Converse:** jika diagonal saling membagi dua maka ΔAOB≅ΔCOD via SAS, sudut alternat sama sehingga AB∥CD. Ulangi ΔAOD≅ΔCOB untuk AD∥CB. 
-     
-**Converse sisi lawan sama:** quadrilateral sederhana dengan AB=CD, AD=BC. Pilih diagonal AC, SSS memberi ΔABC≅ΔCDA; sudut alternat sesuai memberikan dua pasang sisi sejajar jika vertex B,D pada sisi berbeda garis AC.
+**Diagonal saling membagi dua.** Misalkan $O$ titik perpotongan diagonal $AC$ dan $BD$ pada jajargenjang. Karena $AB=CD$ dan sudut dalam berseberangan $\angle BAO=\angle DCO$, $\angle ABO=\angle CDO$, ASA memberi $\triangle AOB\cong\triangle COD$. Maka $AO=CO$ dan $BO=DO$.
 
-Jika bangun sederhana tetapi cekung, data dua pasangan sisi lawan sama dan diagonal AC dapat memastikan B,D berbeda sisi: bila pada sisi sama, gunakan diagonal BD atau koordinat perpotongan dua circles dan urutan; untuk kasus cembung seperti R8 Bab 6, B,D memang di sisi berbeda. Di sini tetapkan syarat cembung sebagaimana konvensi R8.
-
-**Converse satu pasangan sisi:** AB=CD dan AB∥CD; diagonal AC, sudut apit alternat sama dan AC bersama, SAS memberi ΔABC≅ΔCDA. Maka pasangan sisi lain parallel dari alternat.
+**Kebalikannya.** Jika diagonal suatu segiempat saling membagi dua, SAS memberi $\triangle AOB\cong\triangle COD$, dari kedua pasangan bagian diagonal dan sudut bertolak belakang. Kesamaan sudut dalam berseberangan memberi $AB\parallel CD$. Ulangi argumen untuk $\triangle AOD\cong\triangle COB$ agar memperoleh $AD\parallel CB$. Jadi segiempat tersebut merupakan jajargenjang.
      
-Belah ketupat: sisi semua sama, diagonal AC membagi dua triangles ABC dan ADC kongruen SSS, sehingga ∠BAC=∠CAD dan ∠BCA=∠ACD. Hal serupa diagonal BD, jadi keduanya membagi sudut di endpoint. Tegak lurus dan saling membagi dua sudah diperoleh dari mediatriks.
+**Kebalikan: dua pasang sisi lawan sama panjang.** Anggap segiempat cembung $ABCD$ dengan $AB=CD$ dan $AD=BC$. Pilih diagonal $AC$. SSS memberi $\triangle ABC\cong\triangle CDA$. Karena $B,D$ berada di sisi berlainan garis $AC$, kesamaan sudut dalam berseberangan membuktikan bahwa dua pasang sisi lawan sejajar.
 
-Converse: bila parallelogram diagonal AC membagi angle A (dan lawannya), ∠BAC=∠CAD. Dari AD∥BC, ∠CAD=∠BCA. Maka ∠BAC=∠BCA, converse isosceles memberi BC=BA atau sisi tetangga sama. Sisi berhadapan juga sama, semua empat sisi sama, rhombus.
-     
-Model empat vertex X,Y,Z,W dua diagonal XZ,YW berpotongan dimana bisektor sudut di X dan Z terletak sepanjang XZ. ∠YXZ=∠ZXW, ∠YZX=∠XZW, XZ bersama. ASA memberi ΔXYZ≅ΔXWZ, sehingga XY=XW dan ZY=ZW. Maka X,Z berada pada mediatriks YW; jadi titik potong O adalah midpoint YW. Ini contoh dua tahap kongruensi + mediatriks (atau SAS pada XOY, XOW). 
-     
-Contoh perpanjangan parallelogram: E,C,B,F tersusun membentuk parallelogram (E–C–B–F urut). D,C,B segaris dalam urutan D–C–B; E,F,A segaris dalam urutan E–F–A. D dan A dibentuk sedemikian rupa sehingga ∠EDC=∠FAB.
+Kecembungan memastikan susunan titik yang dibutuhkan dan merupakan konvensi R8 Bab 6. Untuk bangun cekung, posisi titik terhadap diagonal harus dianalisis secara terpisah; jangan membaca sudut dalam berseberangan langsung dari gambar cembung.
 
-Karena EF∥CB, EC∥FB, ray CD berlawanan CB dan ray FA berlawanan FE, sudut ECD=∠BFA (kedua sudut ditentukan sisi sejajar dengan ray yang sesuai). EC=BF (sisi berhadapan). Sudut D=A diberikan; dua sudut dan sisi bersesuaian ASA memberi ΔEDC≅ΔBAF dengan E↔B,C↔F,D↔A. Ini menjaga korespondensi, bukan menebak tulisan urutan.
+**Kebalikan: satu pasang sisi lawan sama panjang sekaligus sejajar.** Jika $AB=CD$ dan $AB\parallel CD$, pilih diagonal $AC$. Sudut apit dalam berseberangan sama, $AC$ merupakan sisi bersama, sehingga SAS memberi kongruensi. Kesamaan pasangan sudut dalam berseberangan yang lain membuktikan $AD\parallel BC$.
+     
+Pada belah ketupat, keempat sisi sama. Diagonal $AC$ membagi bangun menjadi dua segitiga kongruen karena SSS. Akibatnya $\angle BAC=\angle CAD$ dan $\angle BCA=\angle ACD$. Hal serupa berlaku untuk diagonal $BD$. Jadi kedua diagonal membagi sudut pada titik ujung masing-masing. Ketegaklurusan serta sifat saling membagi dua diperoleh dari mediatriks.
+
+**Kebalikannya.** Misalkan diagonal $AC$ pada jajargenjang membagi sudut di $A$ menjadi dua bagian sama. Maka $\angle BAC=\angle CAD$. Karena $AD\parallel BC$, berlaku $\angle CAD=\angle BCA$. Jadi $\angle BAC=\angle BCA$.
+
+Kebalikan teorema segitiga sama kaki memberi $BC=BA$. Sisi-sisi yang berhadapan pada jajargenjang juga sama, sehingga keempat sisi sama. Maka bangun tersebut adalah belah ketupat.
+     
+Misalkan segiempat $XYZW$ dengan diagonal $XZ$ dan $YW$ berpotongan. Diagonal $XZ$ merupakan garis bagi sudut di $X$ dan $Z$. Jadi $\angle YXZ=\angle ZXW$ serta $\angle YZX=\angle XZW$, dan $XZ$ adalah sisi bersama.
+
+ASA memberi $\triangle XYZ\cong\triangle XWZ$. Akibatnya $XY=XW$ dan $ZY=ZW$. Kedua titik $X,Z$ berada pada mediatriks $YW$. Garis $XZ$ merupakan mediatriks tersebut, sehingga titik perpotongan $O$ adalah titik tengah $YW$. Ini contoh pembuktian dua tahap: kongruensi, kemudian mediatriks.
+     
+**Contoh dengan perpanjangan jajargenjang.** Titik $E,C,B,F$ membentuk jajargenjang dalam urutan tersebut. Titik $D,C,B$ segaris, berurutan $D$–$C$–$B$, sedangkan $E,F,A$ segaris dengan urutan $E$–$F$–$A$. Diberikan $\angle EDC=\angle FAB$.
+
+Karena $EF\parallel CB$ dan $EC\parallel FB$, serta sinar $CD$ berlawanan dengan $CB$ dan sinar $FA$ berlawanan dengan $FE$, sudut $\angle ECD=\angle BFA$. Sisi $EC=BF$ karena keduanya sisi berhadapan.
+
+Dua pasang sudut dan satu sisi bersesuaian sama, sehingga ASA (melalui AAS) memberi $\triangle EDC\cong\triangle BAF$. Korespondensi yang benar adalah $E\leftrightarrow B$, $D\leftrightarrow A$, $C\leftrightarrow F$.
 
 ###### 4.1 Bisektor dan lingkar dalam
 
-Jika I interior angle PQR, Q vertex, jarak perpendicular ke penyangga PQ dan QR sama, buktikan QI membagi angle. Kaki proyeksi X,Y dapat berada pada perpanjangan jika sudut Q tumpul. Jika I≠Q dan kedua kaki bukan Q, right triangles QIX dan QIY memiliki hypotenuse QI sama dan satu kaki IX=IY; kongruen (HL melalui Pythagoras), sehingga sudut lancip antara QI dan masing-masing penyangga sama.
+**Kebalikan teorema garis bagi sudut.** Titik $I$ berada dalam interior sudut $PQR$ yang besarnya kurang dari $180^\circ$, dan berjarak sama dari garis penyangga $PQ$ serta $QR$. Kita akan membuktikan $QI$ membagi sudut tersebut.
 
-Jika satu kaki pada perpanjangan negatif ray, sudut interior terhadap salah satu ray ialah supplement sudut lancip itu, sehingga jumlah dua sudut =180, bertentangan angle PQR<180. Jadi keduanya di ray masing-masing dan dua sudut internal sama.
+Tarik proyeksi tegak lurus dari $I$ menuju kedua garis, dengan kaki $X,Y$. Jika sudut tumpul, mula-mula kaki proyeksi mungkin berada pada perpanjangan salah satu sinar.
 
-Jika proyeksi tepat Q pada satu sisi, IX=QI, kesamaan memaksa proyeksi lain juga Q sehingga kedua ray perpendicular QI; mereka akan sama atau lawan, bukan angle proper. Jadi kasus itu tidak muncul untuk I interior. Arah langsung sudah dibuktikan §3.
+Untuk $I\ne Q$ dan $X,Y\ne Q$, segitiga siku-siku $QIX$ dan $QIY$ mempunyai hipotenusa bersama $QI$ serta kaki $IX=IY$. Pythagoras memberi kaki lain yang sama panjang, sehingga SSS memberi kongruensi. Jadi sudut lancip antara $QI$ dan masing-masing garis penyangga sama.
+
+Jika salah satu kaki berada di perpanjangan arah negatif, sudut interior terhadap sinar terkait merupakan suplementer sudut lancip itu. Jumlah kedua sudut akan menjadi $180^\circ$, bertentangan dengan asumsi sudut awal kurang dari $180^\circ$. Maka kedua kaki berada pada sinar masing-masing, sehingga kedua sudut dalam sama.
+
+Jika $X=Q$, maka $IX=QI$. Kesamaan jarak memaksa $Y=Q$ juga. Kedua garis harus tegak lurus $QI$; sinar-sinar tersebut lalu berimpit atau berlawanan, bukan sudut dalam yang tidak degenerat. Kasus itu tidak terjadi bagi $I$ di interior sudut yang dimaksud.
+
+Arah langsung telah dibuktikan pada §3.
      
-Pada segitiga ABC, dua bisektor internal berpotongan di I dalam interior: ray bisektor dari A memotong BC di titik interior M (karena ray terletak di antara AB,AC, dan daerah convex). Bisektor B dari B menuju sisi lawannya memotong AM karena kedua ujung berada pada sisi berbeda penyangga AM (B dan C berbeda sisi; endpoint di AC sisi C).
+**Titik perpotongan tiga garis bagi sudut dalam.** Dalam segitiga $ABC$, garis bagi sudut $A$ memotong ruas sisi lawan $BC$ di suatu titik interior $M$. Ini karena sinarnya terletak di antara $AB,AC$ dan daerah segitiga cembung.
 
-Titik potong berada di kedua ruas bisektor. I sama jarak ke AB dan AC, serta ke AB dan BC. Maka jarak AC=BC; converse pada angle C membuat I di bisektor ketiga. Jarak ke semua sisi positif karena I interior, sebut r.
+Sinar garis bagi sudut $B$ menuju sisi $AC$ memotong ruas $AM$. Alasannya, kedua ujung ruas garis bagi tersebut berada di sisi yang berbeda dari garis penyangga $AM$. Misalkan titik potongnya $I$, yang berada di dalam segitiga.
 
-Lingkaran pusat I radius r tangent pada penyangga tiap sisi, kaki tangent sebenarnya pada ruas sisi: proyeksi ke AB berada pada ray dari A menuju B (I di bisektor A) dan dari B menuju A (bisektor B), jadi di antara A,B; demikian lainnya.
+Menurut teorema garis bagi sudut,
 
-Cakram berada di segitiga karena tersimpan dalam tiga half-plane yang membatasinya. Jika lingkar lain di dalam segitiga tangent pada semua sisi, pusatnya interior dan sama jarak tiga sisi, jadi pada semua bisektor internal, pusat I unik dan radius ditentukan. Excircle berada di luar, tidak masuk definisi incircle.
+```math
+d(I,AB)=d(I,AC),\qquad d(I,AB)=d(I,BC).
+```
+
+Jadi $d(I,AC)=d(I,BC)$. Kebalikan teorema pada sudut $C$ memastikan bahwa $I$ juga terletak pada garis bagi sudut dalam $C$. Ketiga garis bagi bertemu di $I$.
+
+Karena $I$ interior, jarak bersama ke ketiga garis sisi positif. Sebut jarak itu $r$. Lingkaran berpusat $I$ berjari-jari $r$ menyinggung masing-masing garis sisi.
+
+Kaki proyeksi pada $AB$ terletak pada sinar $AB$ dan sinar $BA$, karena $I$ berada pada garis bagi sudut $A$ dan $B$. Maka kaki tersebut berada pada ruas $AB$. Dengan alasan yang sama, titik singgung pada sisi lain berada pada ruasnya masing-masing.
+
+Cakram berada di dalam daerah segitiga karena tersimpan dalam ketiga setengah bidang yang membatasinya. Lingkaran lain yang berada di dalam segitiga dan menyinggung ketiga sisi harus mempunyai pusat yang berjarak sama dari semua sisi. Pusat itu harus terletak pada ketiga garis bagi sudut dalam, yaitu $I$. Jadi lingkaran dalam unik. Lingkaran singgung luar tidak termasuk definisi ini.
      
-**Segitiga medial:** pada sama sisi ABC, D,E,F midpoint BC,CA,AB. Segitiga AEF, BFD dan CDE memiliki dua kaki s/2 dan angle apit60, SAS memberi kongruen. Masing-masing segitiga juga sama sisi (isosceles dengan apex60), jadi setiap sisi DE,EF,FD=s/2; medial regular. 
+**Segitiga medial.** Misalkan $ABC$ sama sisi dengan panjang sisi $s$, dan $D,E,F$ adalah titik tengah $BC,CA,AB$.
+
+Segitiga $AEF,BFD,CDE$ masing-masing mempunyai dua sisi panjang $s/2$ dan sudut apit $60^\circ$. SAS memberi kongruensi. Setiap segitiga juga sama sisi, karena mempunyai dua sisi sama panjang dan sudut puncak $60^\circ$. Maka $DE=EF=FD=s/2$, sehingga segitiga medial $DEF$ beraturan.
      
-**Salin sudut alternatif:** O vertex, arc radius r memotong ray di S,T. Buat ray dari P, ambil Q sejauh r dari P. Dengan jangka radius ST dari Q, potong arc radius r dari P di R pada sisi sesuai. OS=PQ=r, OT=PR=r, ST=QR. SSS ΔOST≅ΔPQR, maka angle O=P. Untuk sektor luar atau nol gunakan konvensi sebelumnya.
+**Menyalin sudut dengan jangka.** Misalkan $O$ titik sudut awal. Busur berjari-jari $r$ berpusat di $O$ memotong kedua sinar di $S,T$.
+
+Buat sinar baru dari $P$ dan ambil $Q$ sejauh $r$ dari $P$. Dengan jangka berpusat $Q$ dan berjari-jari $ST$, potong busur berpusat $P$ berjari-jari $r$ di titik $R$ pada sisi yang dipilih.
+
+Sekarang $OS=PQ=r$, $OT=PR=r$, dan $ST=QR$. SSS memberi $\triangle OST\cong\triangle PQR$, sehingga sudut di $O$ sama dengan sudut di $P$. Untuk sudut luar atau nol, sesuaikan konvensi arah yang telah dibahas sebelumnya.
 
 ##### 5. Segitiga khusus
 
 ![Dua pola segitiga khusus](books/basic-math/geometry/assets/special-triangles.svg)
 
 ###### 5.1 45–45–90
-Jika salah satu sudut lancip 45°, sudut lain 45°. Converse isosceles memberi kaki sama. Misal a panjang kaki, h²=2a², h=a√2. Rasio pendek:panjang:hipotenusa $1:1:\sqrt2$. Jika hypotenuse 10, kaki masing-masing $10/\sqrt2=5\sqrt2$. Keliling $10+10\sqrt2$, luas $(5\sqrt2)^2/2=25$. Sebaliknya segitiga kanan dengan kaki sama selalu 45–45.
+Jika satu sudut lancip berukuran $45^\circ$, sudut lancip lainnya juga $45^\circ$. Kebalikan teorema segitiga sama kaki memastikan kedua kakinya sama.
+
+Misalkan panjang kaki $a$ dan hipotenusa $h$. Pythagoras memberi
+
+```math
+h^2=2a^2,\qquad h=a\sqrt2.
+```
+
+Rasionya $1:1:\sqrt2$ untuk kaki pertama, kaki kedua, dan hipotenusa.
+
+Jika hipotenusa 10, tiap kaki $10/\sqrt2=5\sqrt2$, keliling $10+10\sqrt2$, dan luas $(5\sqrt2)^2/2=25$.
+
+Sebaliknya, segitiga siku-siku yang memiliki dua kaki sama panjang selalu mempunyai dua sudut lancip $45^\circ$.
 
 ###### 5.2 30–60–90
-Ambil ABC kanan di B, ∠A=30°, ∠C=60°. Perpanjang CB melalui B ke C' dengan BC'=BC. AB bersama, sudut apit siku, SAS memberi ΔABC≅ΔABC'. Maka ∠C'=60 dan ∠C'AB=30; ∠CAC'=60, sehingga triangle ACC' sama sisi (converse).
+Ambil segitiga $ABC$ siku-siku di $B$, dengan $\angle A=30^\circ$ dan $\angle C=60^\circ$. Perpanjang $CB$ melewati $B$ hingga $C'$ dengan $BC'=BC$.
 
-Jadi CC'=2BC=AC, BC=a, AC=2a, AB=$\sqrt{4a^2-a^2}=a\sqrt3$. Urutan berdasarkan lawan sudut: sisi di hadapan 30 adalah a (terpendek), di hadapan 60 adalah a√3, di hadapan 90 adalah 2a. Rasio $1:\sqrt3:2$ bila urut panjang.
+Sisi $AB$ bersama, kedua kaki $BC,BC'$ sama, dan sudut apitnya siku-siku. SAS memberi $\triangle ABC\cong\triangle ABC'$. Maka $\angle C'=60^\circ$ dan $\angle C'AB=30^\circ$.
 
-Sumber juga menulis $1:2:\sqrt3$ dengan urutan kaki pendek–hypotenuse–kaki panjang; selalu sebut urutan. Jika kaki panjang 12, a=12/√3=4√3, hypotenuse 8√3. Keliling $a(3+\sqrt3)$, luas $a^2\sqrt3/2$.
+Akibatnya $\angle CAC'=60^\circ$. Segitiga $ACC'$ mempunyai tiga sudut $60^\circ$, sehingga sama sisi. Jadi $AC=CC'=2BC$.
+
+Jika $BC=a$, maka $AC=2a$ dan Pythagoras memberi
+
+```math
+AB=\sqrt{4a^2-a^2}=a\sqrt3.
+```
+
+Urutkan menurut sudut di hadapan masing-masing sisi:
+
+- $30^\circ$: kaki pendek $a$.
+- $60^\circ$: kaki panjang $a\sqrt3$.
+- $90^\circ$: hipotenusa $2a$.
+
+Rasio panjang meningkat adalah $1:\sqrt3:2$. Sumber juga menulis $1:2:\sqrt3$ dengan urutan kaki pendek, hipotenusa, kaki panjang. Selalu tulis urutannya.
+
+Contoh jika kaki panjang 12, maka $a=12/\sqrt3=4\sqrt3$ dan hipotenusa $8\sqrt3$. Secara umum kelilingnya $a(3+\sqrt3)$ dan luasnya $a^2\sqrt3/2$.
      
-Sudut pusat120° pada lingkaran radius10, segitiga radius 10-10 dengan alas chord, base angles30°. Setelah tinggi dari pusat, hypotenuse10, kaki pendek tinggi5 (di hadapan 30°), separuh chord5√3, chord10√3, luas25√3. 
+Contoh lingkaran berjari-jari 10 dengan sudut pusat $120^\circ$. Segitiga yang dibentuk dua jari-jari mempunyai sudut alas masing-masing $30^\circ$. Tarik tinggi dari pusat menuju tali busur. Kedua segitiga siku-siku mempunyai hipotenusa 10, tinggi 5 (di hadapan sudut $30^\circ$), dan setengah tali busur $5\sqrt3$.
+
+Jadi tali busur panjangnya $10\sqrt3$ dan luas segitiga pusat $\frac12(10\sqrt3)(5)=25\sqrt3$.
      
-Model: tali layang lurus panjang 40 m, sudut terhadap tanah datar60°, tinggi relatif pangkal $20\sqrt3$ m dan jarak mendatar20 m. Jika sudut30°, tinggi20 dan mendatar20√3. Atap bersudut60° terhadap lantai, ingin dinding vertikal tinggi h=2.4 m: jarak mendatar dari tepi $h/\sqrt3=0.8\sqrt3$; jika lebar6 m, ruang tengah $6-1.6\sqrt3$. Syarat ruang positif dan kerangka atap ideal.
+**Model segitiga khusus.** Tali layang-layang lurus panjang 40 m membentuk sudut $60^\circ$ terhadap tanah datar. Tinggi relatif terhadap pangkal tali adalah $20\sqrt3$ m dan jarak mendatar 20 m. Jika sudutnya $30^\circ$, tinggi dan jarak mendatarnya bertukar nilai.
+
+Untuk model atap yang membentuk $60^\circ$ terhadap lantai, dinding setinggi 2,4 m membutuhkan jarak mendatar dari tepi $2.4/\sqrt3=0.8\sqrt3$ m. Jika lebar total lantai 6 m dan atap simetris, ruang mendatar di tengah adalah $6-1.6\sqrt3$ m. Rumus memerlukan ruang positif dan bentuk atap ideal.
      
-Trapesium 1: basis atas b=8, dari sisi kiri turun membentuk 60 terhadap horizontal dengan panjang miring6; tinggi $3\sqrt3$, offset horizontal3. Sisi kanan membentuk 45°, tinggi yang sama (PD), offset $3\sqrt3$.
+**Trapesium 1.** Panjang alas atas 8. Kaki kiri sepanjang 6 membentuk sudut $60^\circ$ terhadap horizontal.
 
-Asumsi kaki melebar ke bawah; basis bawah $11+3\sqrt3$, luas $\frac12(19+3\sqrt3)3\sqrt3=(57\sqrt3+27)/2$. Jika kaki miring inward, offset dikurangi. Trapesium 2: alas bawah8, dua sudut atas45, kaki miring kanan 4√2; tinggi4, offset horizontal masing-masing4, alas atas16, luas48.
+Tinggi trapesium $3\sqrt3$ dan pergeseran mendatar kaki kiri 3. Jika kaki kanan membentuk $45^\circ$, pergeseran mendatarnya juga $3\sqrt3$, karena kedua alas sejajar dan tingginya sama.
 
-Triangle gabungan: J=(0,0),Y=(14,0), B=(7,7); BO sejajar (−1,−1) dan BY=(7,−7). Garis kemiringan 1 dan −1 berpotongan perpendicular (terbukti dari segitiga kaki sama di arah berlawanan, atau dot product nanti).
+Asumsikan kedua kaki melebar ke bawah. Alas bawah $11+3\sqrt3$, sehingga luas
 
-Ambil O=(3,3) pada JB, tinggi ke alas JY=3 dan area JOY=21. Jangan memasukkan panjang diagonal sebagai tinggi.
+```math
+\frac12(19+3\sqrt3)(3\sqrt3)=\frac{57\sqrt3+27}{2}.
+```
+
+Jika kaki mengarah ke dalam, pergeseran mendatar harus dikurangi, bukan ditambahkan.
+
+**Trapesium 2.** Alas bawah panjang 8, dua sudut atas $45^\circ$, dan kaki miring kanan panjang $4\sqrt2$. Tingginya 4, kedua pergeseran mendatarnya 4, dan alas atas 16. Luasnya $\frac12(8+16)4=48$.
+
+**Gabungan segitiga.** Ambil $J=(0,0), Y=(14,0), B=(7,7)$ dan $O=(3,3)$ pada ruas $JB$. Arah $BO$ sejajar $(-1,-1)$, sedangkan arah $BY$ searah $(7,-7)$. Kedua arah tegak lurus karena gradiennya 1 dan -1, atau kelak dapat diperiksa dengan hasil kali titik. Tinggi dari $O$ ke alas $JY$ adalah 3, sehingga luas $\triangle JOY=21$. Panjang diagonal bukan tinggi tegak lurus.
      
-Parallelogram dengan sisi alas s=9, tinggi h=5√3, maka luas45√3; jika sisi miring 10 dan membentuk 60°, tinggi diketahui dari pola 30–60–90. Untuk bentuk dengan ekstensi, gunakan garis perpendicular dan hitung offset, lalu basis dari sisi berhadapan sama.
+Untuk jajargenjang beralas $s=9$ dan tinggi $h=5\sqrt3$, luasnya $45\sqrt3$. Jika sisi miring sepanjang 10 membentuk sudut $60^\circ$, tinggi tersebut diperoleh melalui pola segitiga $30$–$60$–$90$. Bila diperlukan perpanjangan alas, gunakan proyeksi tegak lurus dan hitung pergeseran mendatar, bukan mengubah panjang sisi lawan.
 
-Jika segitiga ABC sama sisi dan ABD kanan di A, C pada BD dan AC ray 30° dari AD, maka ∠ACD=180−60=120. AB vertikal, AD mendatar, C di BD. ∠BAC=60, jadi ∠CAD=30; ∠ABD=60 karena C pada BD; ∠ADB=30. ΔACD memiliki sudut A=30 dan D=30, jadi AC=CD; AB=BC=AC sehingga BC=CD. Sudut 120 di C benar. Ini menggabungkan converse isosceles dan special triangles.
+Contoh gabungan: $\triangle ABC$ sama sisi, $\triangle ABD$ siku-siku di $A$, titik $C$ berada pada ruas $BD$, dan sinar $AC$ membentuk sudut $30^\circ$ dari $AD$. Karena $AB$ tegak lurus $AD$ serta $\angle BAC=60^\circ$, maka $\angle CAD=30^\circ$. Sudut di $B$ pada $\triangle ABD$ adalah $60^\circ$, sehingga sudut di $D$ adalah $30^\circ$.
+
+Jadi pada $\triangle ACD$ kedua sudut di $A,D$ berukuran $30^\circ$. Sudut di $C$ adalah $120^\circ$, dan kebalikan teorema segitiga sama kaki memberi $AC=CD$. Karena $\triangle ABC$ sama sisi, $BC=AC=CD$.
      
-Kartu ingatan: 45–45 memiliki dua kaki sama dan hypotenuse √2 kali; 30–60 memiliki hypotenuse dua kali kaki pendek dan kaki panjang √3 kali. Uji dengan rekonstruksi, jangan hanya menyebut rasio.
+Kartu ingatan: segitiga 45–45 mempunyai dua kaki sama dan hipotenusa √2 kali panjang kaki. Segitiga 30–60 mempunyai hipotenusa dua kali kaki pendek dan kaki panjang √3 kali kaki pendek. Uji dengan merekonstruksi segitiga dari rasio, jangan hanya menghafalkan angka.
 
-Parallelogram QUYE dengan Q=(0,9), U=(7,9), E=(4,0), Y=(11,0); QU∥EY, QE∥UY. Sisi bawah EY=7, tinggi dari Q ke garis EY=9, luas63. Sisi miring UY=QE dari pasangan sisi berhadapan, $QE=\sqrt{4^2+9^2}=\sqrt{97}$. Pada parallelogram XMAS dengan O pada perpanjangan garis XM, OX=3, OS=6 dan OS⊥OM, serta AS=8, gunakan XM=AS=8 dan tinggi dari S pada garis perpanjangan adalah 6; luas48. OX tidak ikut alas atau tinggi. 
+Jajargenjang $QUYE$ mempunyai $Q=(0,9),U=(7,9),E=(4,0),Y=(11,0)$. Sisi $QU\parallel EY$, dan $QE\parallel UY$.
+
+Panjang alas $EY=7$, tinggi dari $Q$ ke garis $EY=9$, sehingga luasnya 63. Sisi miring $UY=QE$ karena keduanya berhadapan, dan $QE=\sqrt{4^2+9^2}=\sqrt{97}$.
+
+Pada jajargenjang $XMAS$, misalkan $O$ berada pada perpanjangan $XM$, $OX=3$, $OS=6$, $OS\perp OM$, dan $AS=8$. Sisi berhadapan memberi $XM=AS=8$. Tinggi dari $S$ ke garis penyangga $XM$ adalah 6, sehingga luasnya $8(6)=48$. Panjang $OX$ tidak ikut menjadi alas atau tinggi.
      
 ##### 6. Latihan
 
 Perhatikan syarat korespondensi dan jangan menjadikan gambar sebagai hipotesis.
-1. 45–45–90 kaki 2. Temukan hypotenuse, perimeter, area.
+1. Segitiga 45–45–90 dengan panjang kaki 2. Temukan hipotenusa, keliling, luas.
 
-2. 45–45–90 kaki 3. Temukan hypotenuse, perimeter, area.
+2. Segitiga 45–45–90 dengan panjang kaki 3. Temukan hipotenusa, keliling, luas.
 
-3. 45–45–90 kaki 5. Temukan hypotenuse, perimeter, area.
+3. Segitiga 45–45–90 dengan panjang kaki 5. Temukan hipotenusa, keliling, luas.
 
-4. 45–45–90 kaki 6. Temukan hypotenuse, perimeter, area.
+4. Segitiga 45–45–90 dengan panjang kaki 6. Temukan hipotenusa, keliling, luas.
 
-5. 45–45–90 kaki 8. Temukan hypotenuse, perimeter, area.
+5. Segitiga 45–45–90 dengan panjang kaki 8. Temukan hipotenusa, keliling, luas.
 
-6. 45–45–90 kaki 11. Temukan hypotenuse, perimeter, area.
+6. Segitiga 45–45–90 dengan panjang kaki 11. Temukan hipotenusa, keliling, luas.
 
-7. 45–45–90 kaki 14. Temukan hypotenuse, perimeter, area.
+7. Segitiga 45–45–90 dengan panjang kaki 14. Temukan hipotenusa, keliling, luas.
 
-8. 45–45–90 kaki 20. Temukan hypotenuse, perimeter, area.
+8. Segitiga 45–45–90 dengan panjang kaki 20. Temukan hipotenusa, keliling, luas.
 
-9. 45–45–90 hypotenuse 3. Kaki dan area?
+9. Segitiga 45–45–90 dengan hipotenusa 3. Hitung panjang kaki dan luasnya.
 
-10. 45–45–90 hypotenuse 6. Kaki dan area?
+10. Segitiga 45–45–90 dengan hipotenusa 6. Hitung panjang kaki dan luasnya.
 
-11. 45–45–90 hypotenuse 9. Kaki dan area?
+11. Segitiga 45–45–90 dengan hipotenusa 9. Hitung panjang kaki dan luasnya.
 
-12. 45–45–90 hypotenuse 10. Kaki dan area?
+12. Segitiga 45–45–90 dengan hipotenusa 10. Hitung panjang kaki dan luasnya.
 
-13. 45–45–90 hypotenuse 12. Kaki dan area?
+13. Segitiga 45–45–90 dengan hipotenusa 12. Hitung panjang kaki dan luasnya.
 
-14. 45–45–90 hypotenuse 16. Kaki dan area?
+14. Segitiga 45–45–90 dengan hipotenusa 16. Hitung panjang kaki dan luasnya.
 
-15. 30–60–90 kaki pendek 1. Kaki panjang, hypotenuse, area?
+15. Segitiga 30–60–90 dengan kaki pendek 1. Hitung kaki panjang, hipotenusa, dan luas.
 
-16. 30–60–90 kaki pendek 3. Kaki panjang, hypotenuse, area?
+16. Segitiga 30–60–90 dengan kaki pendek 3. Hitung kaki panjang, hipotenusa, dan luas.
 
-17. 30–60–90 kaki pendek 4. Kaki panjang, hypotenuse, area?
+17. Segitiga 30–60–90 dengan kaki pendek 4. Hitung kaki panjang, hipotenusa, dan luas.
 
-18. 30–60–90 kaki pendek 5. Kaki panjang, hypotenuse, area?
+18. Segitiga 30–60–90 dengan kaki pendek 5. Hitung kaki panjang, hipotenusa, dan luas.
 
-19. 30–60–90 kaki pendek 7. Kaki panjang, hypotenuse, area?
+19. Segitiga 30–60–90 dengan kaki pendek 7. Hitung kaki panjang, hipotenusa, dan luas.
 
-20. 30–60–90 kaki pendek 9. Kaki panjang, hypotenuse, area?
+20. Segitiga 30–60–90 dengan kaki pendek 9. Hitung kaki panjang, hipotenusa, dan luas.
 
-21. 30–60–90 kaki pendek 12. Kaki panjang, hypotenuse, area?
+21. Segitiga 30–60–90 dengan kaki pendek 12. Hitung kaki panjang, hipotenusa, dan luas.
 
-22. 30–60–90 kaki pendek 15. Kaki panjang, hypotenuse, area?
+22. Segitiga 30–60–90 dengan kaki pendek 15. Hitung kaki panjang, hipotenusa, dan luas.
 
-23. 30–60–90 hypotenuse 5. Kedua kaki dan luas?
+23. Segitiga 30–60–90 dengan hipotenusa 5. Hitung panjang kedua kaki dan luasnya.
 
-24. 30–60–90 hypotenuse 6. Kedua kaki dan luas?
+24. Segitiga 30–60–90 dengan hipotenusa 6. Hitung panjang kedua kaki dan luasnya.
 
-25. 30–60–90 hypotenuse 8. Kedua kaki dan luas?
+25. Segitiga 30–60–90 dengan hipotenusa 8. Hitung panjang kedua kaki dan luasnya.
 
-26. 30–60–90 hypotenuse 10. Kedua kaki dan luas?
+26. Segitiga 30–60–90 dengan hipotenusa 10. Hitung panjang kedua kaki dan luasnya.
 
-27. 30–60–90 hypotenuse 15. Kedua kaki dan luas?
+27. Segitiga 30–60–90 dengan hipotenusa 15. Hitung panjang kedua kaki dan luasnya.
 
-28. 30–60–90 hypotenuse 18. Kedua kaki dan luas?
+28. Segitiga 30–60–90 dengan hipotenusa 18. Hitung panjang kedua kaki dan luasnya.
 
-29. 30–60–90 kaki panjang 3. Kaki pendek dan hypotenuse?
+29. Segitiga 30–60–90 dengan kaki panjang 3. Hitung kaki pendek dan hipotenusanya.
 
-30. 30–60–90 kaki panjang 6. Kaki pendek dan hypotenuse?
+30. Segitiga 30–60–90 dengan kaki panjang 6. Hitung kaki pendek dan hipotenusanya.
 
-31. 30–60–90 kaki panjang 9. Kaki pendek dan hypotenuse?
+31. Segitiga 30–60–90 dengan kaki panjang 9. Hitung kaki pendek dan hipotenusanya.
 
-32. 30–60–90 kaki panjang 12. Kaki pendek dan hypotenuse?
+32. Segitiga 30–60–90 dengan kaki panjang 12. Hitung kaki pendek dan hipotenusanya.
 
-33. 30–60–90 kaki panjang 15. Kaki pendek dan hypotenuse?
+33. Segitiga 30–60–90 dengan kaki panjang 15. Hitung kaki pendek dan hipotenusanya.
 
-34. Lingkaran radius 2, angle pusat 120°. Luas triangle dua radius?
+34. Lingkaran jari-jari 2, sudut pusat 120°. Hitung luas segitiga yang dibentuk oleh kedua jari-jari.
 
-35. Lingkaran radius 4, angle pusat 120°. Luas triangle dua radius?
+35. Lingkaran jari-jari 4, sudut pusat 120°. Hitung luas segitiga yang dibentuk oleh kedua jari-jari.
 
-36. Lingkaran radius 6, angle pusat 120°. Luas triangle dua radius?
+36. Lingkaran jari-jari 6, sudut pusat 120°. Hitung luas segitiga yang dibentuk oleh kedua jari-jari.
 
-37. Lingkaran radius 8, angle pusat 120°. Luas triangle dua radius?
+37. Lingkaran jari-jari 8, sudut pusat 120°. Hitung luas segitiga yang dibentuk oleh kedua jari-jari.
 
-38. Lingkaran radius 10, angle pusat 120°. Luas triangle dua radius?
+38. Lingkaran jari-jari 10, sudut pusat 120°. Hitung luas segitiga yang dibentuk oleh kedua jari-jari.
 
-39. Lingkaran radius 12, angle pusat 120°. Luas triangle dua radius?
+39. Lingkaran jari-jari 12, sudut pusat 120°. Hitung luas segitiga yang dibentuk oleh kedua jari-jari.
 
 40. Tali layang ideal 20 m membentuk60° terhadap tanah. Tinggi relatif pangkal dan horizontal?
 
@@ -45155,39 +45460,39 @@ Perhatikan syarat korespondensi dan jangan menjadikan gambar sebagai hipotesis.
 
 44. Tali layang ideal 50 m membentuk60° terhadap tanah. Tinggi relatif pangkal dan horizontal?
 
-45. Atap miring 60°, tinggi dinding 2, lebar dasar 6. Offset dan lebar tengah?
+45. Atap miring 60°, tinggi dinding 2, lebar dasar 6. Pergeseran dan lebar tengah?
 
-46. Atap miring 60°, tinggi dinding 3, lebar dasar 8. Offset dan lebar tengah?
+46. Atap miring 60°, tinggi dinding 3, lebar dasar 8. Pergeseran dan lebar tengah?
 
-47. Atap miring 60°, tinggi dinding 4, lebar dasar 10. Offset dan lebar tengah?
+47. Atap miring 60°, tinggi dinding 4, lebar dasar 10. Pergeseran dan lebar tengah?
 
-48. Atap miring 60°, tinggi dinding 3, lebar dasar 12. Offset dan lebar tengah?
+48. Atap miring 60°, tinggi dinding 3, lebar dasar 12. Pergeseran dan lebar tengah?
 
-49. Trapesium symmetric alas atas b=6, kedua kaki miring panjang 4 melebar ke bawah pada45°. Tinggi dan area?
+49. Trapesium simetris alas atas b=6, kedua kaki miring panjang 4 melebar ke bawah pada45°. Tinggi dan luas?
 
-50. Trapesium symmetric alas atas b=10, kedua kaki miring panjang 6 melebar ke bawah pada45°. Tinggi dan area?
+50. Trapesium simetris alas atas b=10, kedua kaki miring panjang 6 melebar ke bawah pada45°. Tinggi dan luas?
 
-51. Trapesium symmetric alas atas b=8, kedua kaki miring panjang 8 melebar ke bawah pada45°. Tinggi dan area?
+51. Trapesium simetris alas atas b=8, kedua kaki miring panjang 8 melebar ke bawah pada45°. Tinggi dan luas?
 
-52. Trapesium symmetric alas atas b=12, kedua kaki miring panjang 5 melebar ke bawah pada45°. Tinggi dan area?
+52. Trapesium simetris alas atas b=12, kedua kaki miring panjang 5 melebar ke bawah pada45°. Tinggi dan luas?
 
-53. Trapesium alas atas 4, kaki kiri panjang 6 pada60°, kaki kanan45° ke luar. Area?
+53. Trapesium alas atas 4, kaki kiri panjang 6 pada60°, kaki kanan45° ke luar. Luas?
 
-54. Trapesium alas atas 5, kaki kiri panjang 8 pada60°, kaki kanan45° ke luar. Area?
+54. Trapesium alas atas 5, kaki kiri panjang 8 pada60°, kaki kanan45° ke luar. Luas?
 
-55. Trapesium alas atas 10, kaki kiri panjang 4 pada60°, kaki kanan45° ke luar. Area?
+55. Trapesium alas atas 10, kaki kiri panjang 4 pada60°, kaki kanan45° ke luar. Luas?
 
-56. Trapesium alas atas 8, kaki kiri panjang 10 pada60°, kaki kanan45° ke luar. Area?
+56. Trapesium alas atas 8, kaki kiri panjang 10 pada60°, kaki kanan45° ke luar. Luas?
 
-57. Parallelogram alas 7, tinggi 5 (bisa jatuh pada perpanjangan alas). Area?
+57. Jajargenjang alas 7, tinggi 5 (bisa jatuh pada perpanjangan alas). Luas?
 
-58. Parallelogram alas 9, tinggi 6 (bisa jatuh pada perpanjangan alas). Area?
+58. Jajargenjang alas 9, tinggi 6 (bisa jatuh pada perpanjangan alas). Luas?
 
-59. Parallelogram alas 12, tinggi 8 (bisa jatuh pada perpanjangan alas). Area?
+59. Jajargenjang alas 12, tinggi 8 (bisa jatuh pada perpanjangan alas). Luas?
 
-60. Parallelogram alas 4, tinggi 3 (bisa jatuh pada perpanjangan alas). Area?
+60. Jajargenjang alas 4, tinggi 3 (bisa jatuh pada perpanjangan alas). Luas?
 
-61. Parallelogram alas 8, tinggi 14 (bisa jatuh pada perpanjangan alas). Area?
+61. Jajargenjang alas 8, tinggi 14 (bisa jatuh pada perpanjangan alas). Luas?
 
 62. Jika ΔABC≅ΔDEF, tulis enam kesamaan dan dua kesamaan tambahan.
 
@@ -45203,103 +45508,103 @@ Perhatikan syarat korespondensi dan jangan menjadikan gambar sebagai hipotesis.
 
 68. BC=ZY,CA=YX,∠C=∠Y. Korespondensi?
 
-69. Buat counterexample SSA numerik.
+69. Buat contoh penyangkal SSA numerik.
 
-70. Dua angle 45 dan70 serta satu sisi panjang9 tanpa posisi yang ditentukan. Mengapa belum cukup?
+70. Dua sudut 45 dan70 serta satu sisi panjang9 tanpa posisi yang ditentukan. Mengapa belum cukup?
 
-71. Right triangle mempunyai dua sisi panjang4 dan5, berapa bentuk nonkongruen?
+71. Segitiga siku-siku mempunyai dua sisi panjang4 dan5, berapa bentuk nonkongruen?
 
-72. Buktikan right triangle satu kaki dan hypotenuse sama memberi kongruen.
+72. Buktikan segitiga siku-siku satu kaki dan hipotenusa sama memberi kongruen.
 
-73. Buktikan right triangle satu sudut lancip corresponding dan satu sisi corresponding cukup.
+73. Buktikan segitiga siku-siku satu sudut lancip bersesuaian dan satu sisi bersesuaian cukup.
 
-74. Dua diagonal saling membagi dua di H. Buktikan triangle opposite kongruen.
+74. Dua diagonal saling membagi dua di H. Buktikan segitiga berhadapan kongruen.
 
-75. Buktikan titik pada internal bisector sama jarak ke sisi.
+75. Buktikan titik pada dalam garis bagi sama jarak ke sisi.
 
-76. Buktikan converse jika titik interior angle dan jarak ke dua penyangga sama.
+76. Buktikan kebalikan jika titik interior sudut dan jarak ke dua penyangga sama.
 
-77. Buktikan isosceles height apex membagi angle dengan kongruensi.
+77. Buktikan sama kaki tinggi puncak membagi sudut dengan kongruensi.
 
-78. Buktikan converse isosceles dari equal base angles.
+78. Buktikan kebalikan sama kaki dari sama alas sudut-sudut.
 
-79. Buktikan equiangular triangle sama sisi.
+79. Buktikan equiangular segitiga sama sisi.
 
 80. Survey kolam: refleksi melalui titik C untuk P,Q pada garis CP,CQ. Mengapa jarak salinan sama?
 
-81. Rod vertical AB, titik D dan D' di permukaan tanah horizontal, angle ABD=ABD'. Buktikan AD=AD'.
+81. Rod vertikal AB, titik D dan D' di permukaan tanah horizontal, sudut ABD=ABD'. Buktikan AD=AD'.
 
-82. Dua titik baseline X,Z, ray sightline ke Y dan ke Y' direproduksi sudutnya. Bukti?
+82. Dua titik baseline X,Z, sinar sightline ke Y dan ke Y' direproduksi sudutnya. Bukti?
 
-83. Engsel dua batang di midpoint menghasilkan rahang atas/bawah parallel. Jelaskan.
+83. Engsel dua batang di titik tengah menghasilkan rahang atas/bawah sejajar. Jelaskan.
 
-84. Model orbit diskret: mengapa perpindahan akhir sejajar sisi S–P1 tidak mengubah swept triangle area?
+84. Model orbit diskret: mengapa perpindahan akhir sejajar sisi S–P1 tidak mengubah swept segitiga luas?
 
-85. Buktikan sisi opposite parallelogram sama.
+85. Buktikan sisi berhadapan jajargenjang sama.
 
-86. Buktikan area parallelogram dua cara.
+86. Buktikan luas jajargenjang dua cara.
 
-87. Buktikan diagonal parallelogram membagi dua dan converse.
+87. Buktikan diagonal jajargenjang membagi dua dan kebalikan.
 
-88. Jika satu pair opposite sides parallel dan equal, buktikan parallelogram.
+88. Jika satu pair sisi-sisi berhadapan sejajar dan sama, buktikan jajargenjang.
 
-89. Jika opposite sides sama pada convex quadrilateral, buktikan parallelogram.
+89. Jika sisi-sisi berhadapan sama pada cembung quadrilateral, buktikan jajargenjang.
 
-90. Buktikan diagonal rhombus bisector angle dan perpendicular.
+90. Buktikan diagonal rhombus garis bagi sudut dan tegak lurus.
 
-91. Diagonal satu parallelogram membagi angle vertex A. Cukup rhombus?
+91. Diagonal satu jajargenjang membagi sudut titik sudut A. Cukup rhombus?
 
-92. Kedua bisector internal A,B meet I; buktikan I pada C.
+92. Kedua garis bagi dalam A,B meet I; buktikan I pada C.
 
-93. Buktikan incircle ada dan unik.
+93. Buktikan lingkaran dalam ada dan unik.
 
-94. Apa yang salah jika memakai excenter dalam bukti incircle?
+94. Apa yang salah jika memakai excenter dalam bukti lingkaran dalam?
 
-95. Buktikan medial triangle dari sama sisi ABC juga sama sisi.
+95. Buktikan medial segitiga dari sama sisi ABC juga sama sisi.
 
-96. Pada dua triangles YXZ dan WXZ, angle X dan Z masing-masing dibagi diagonal XZ. Buktikan sumbu YW.
+96. Pada dua segitiga YXZ dan WXZ, sudut X dan Z masing-masing dibagi diagonal XZ. Buktikan sumbu YW.
 
-97. Konfigurasi E–C–B–F parallelogram, D–C–B dan E–F–A collinear, angle EDC=FAB. Buktikan triangles exterior kongruen.
+97. Konfigurasi E–C–B–F jajargenjang, D–C–B dan E–F–A segaris, sudut EDC=FAB. Buktikan segitiga luar kongruen.
 
-98. Buktikan copying angle dengan SSS.
+98. Buktikan copying sudut dengan SSS.
 
 99. Derive 30–60–90 dari mirror di kaki yang pendek.
 
-100. Derive 45–45–90 dari converse isosceles.
+100. Derive 45–45–90 dari kebalikan sama kaki.
 
-101. Jika right triangle sisi 4,4,4√2 dan triangle lain right dengan satu kaki4 dan acute45, congruent?
+101. Jika segitiga siku-siku sisi 4,4,4√2 dan segitiga lain right dengan satu kaki4 dan acute45, kongruen?
 
 102. Roof pitch60, sidewalls tinggi 3, floor width6. Jarak tepi dan lebar ruang?
 
-103. Trapesium kaki 6 dan6, masing-masing angle45 terhadap horizontal, lower base6, melebar ke atas. Area?
+103. Trapesium kaki 6 dan6, masing-masing angle45 terhadap horizontal, bawah base6, melebar ke atas. Luas?
 
-104. J=(0,0),Y=(14,0),B=(7,7),O=(3,3). Cari area JOY.
+104. J=(0,0),Y=(14,0),B=(7,7),O=(3,3). Cari luas JOY.
 
-105. ABC equilateral, C∈BD, ABD right at A, angle CAD30°. Prove BC=CD.
+105. ABC sama sisi, C∈BD, ABD right at A, sudut CAD30°. Buktikan BC=CD.
 
-106. Parallelogram Q=(0,9),U=(7,9),E=(4,0),Y=(11,0) (order Q,U,Y,E). Area and UY?
+106. Jajargenjang Q=(0,9),U=(7,9),E=(4,0),Y=(11,0) (order Q,U,Y,E). Luas and UY?
 
-107. O on extension of XM, OS perpendicular OM, OS=6, AS=8 in parallelogram XMAS. Area?
+107. O on extension of XM, OS tegak lurus OM, OS=6, AS=8 in jajargenjang XMAS. Luas?
 
-108. Tentukan perbedaan panjang sisi berhadapan angle30 dan60 pada right triangle hypotenuse 14.
+108. Tentukan perbedaan panjang sisi berhadapan angle30 dan60 pada segitiga siku-siku hipotenusa 14.
 
 ##### 7. Evaluasi mandiri
 
-1. 45–45–90 kaki 4. Area dan hypotenuse?
+1. Segitiga 45–45–90 dengan panjang kaki 4. Luas dan hipotenusa?
 
-2. 45–45–90 kaki 7. Area dan hypotenuse?
+2. Segitiga 45–45–90 dengan panjang kaki 7. Luas dan hipotenusa?
 
-3. 45–45–90 kaki 11. Area dan hypotenuse?
+3. Segitiga 45–45–90 dengan panjang kaki 11. Luas dan hipotenusa?
 
-4. 30–60–90 kaki terpendek 3. Kaki lainnya dan hypotenuse?
+4. 30–60–90 kaki terpendek 3. Kaki lainnya dan hipotenusa?
 
-5. 30–60–90 kaki terpendek 6. Kaki lainnya dan hypotenuse?
+5. 30–60–90 kaki terpendek 6. Kaki lainnya dan hipotenusa?
 
-6. 30–60–90 kaki terpendek 9. Kaki lainnya dan hypotenuse?
+6. 30–60–90 kaki terpendek 9. Kaki lainnya dan hipotenusa?
 
-7. 30–60–90 hypotenuse 8, area?
+7. Segitiga 30–60–90 dengan hipotenusa 8, luas?
 
-8. 30–60–90 hypotenuse 14, area?
+8. Segitiga 30–60–90 dengan hipotenusa 14, luas?
 
 9. SSS: AB=YZ, BC=ZX, CA=XY. Urutan kongruen?
 
@@ -45307,33 +45612,33 @@ Perhatikan syarat korespondensi dan jangan menjadikan gambar sebagai hipotesis.
 
 11. SAS: AB=XY,AC=XZ,∠A=∠X. Simpulan?
 
-12. Dua right triangle satu hypotenuse equal dan corresponding acute angle equal. Mengapa congruent?
+12. Dua segitiga siku-siku satu hipotenusa sama dan bersesuaian acute sudut sama. Mengapa kongruen?
 
-13. Buktikan converse same base angles → isosceles.
+13. Buktikan kebalikan same alas sudut-sudut → sama kaki.
 
-14. Buktikan opposite sides parallelogram equal.
+14. Buktikan sisi-sisi berhadapan jajargenjang sama.
 
-15. Buktikan diagonal midpoint ⇒ parallelogram.
+15. Buktikan diagonal titik tengah ⇒ jajargenjang.
 
-16. Buktikan satu diagonal bisects angle parallelogram ⇒ rhombus.
+16. Buktikan satu diagonal bisects sudut jajargenjang ⇒ rhombus.
 
-17. Buktikan incenter exists and unique.
+17. Buktikan pusat lingkaran dalam exists and unique.
 
-18. Buktikan incircle tangent pada segment, bukan sekadar lines.
+18. Buktikan lingkaran dalam tangen pada segment, bukan sekadar garis-garis.
 
-19. Survey dua rays menyalin baseline angles, apa test?
+19. Survey dua sinar-sinar menyalin baseline sudut-sudut, apa test?
 
 20. Model engsel: mengapa top horizontal jika bottom horizontal?
 
-21. Trapezoid base8 dan16, height4. Area?
+21. Trapezoid base8 dan16, height4. Luas?
 
-22. Circle radius6 central 120°, chord dan area triangle pusat?
+22. Lingkaran radius6 central 120°, tali busur dan luas segitiga pusat?
 
-23. Derive formula hypotenuse 2a tidak memakai trig.
+23. Derive rumus hipotenusa 2a tidak memakai trig.
 
-24. Kaki panjang30–60 adalah9, cari pendek/hypotenuse.
+24. Kaki panjang30–60 adalah9, cari pendek/hipotenusa.
 
-25. Model equal-area orbit diskret: apakah membuktikan hukum kontinu?
+25. Model sama-luas orbit diskret: apakah membuktikan hukum kontinu?
 
 ##### 8. Pembahasan latihan
 
@@ -45403,17 +45708,17 @@ Perhatikan syarat korespondensi dan jangan menjadikan gambar sebagai hipotesis.
 
 33. $5\sqrt3$, $10\sqrt3$.
 
-34. Tinggi 1, chord $2\sqrt3$; area $1\sqrt3$.
+34. Tinggi 1, tali busur $2\sqrt3$; luas $1\sqrt3$.
 
-35. Tinggi 2, chord $4\sqrt3$; area $4\sqrt3$.
+35. Tinggi 2, tali busur $4\sqrt3$; luas $4\sqrt3$.
 
-36. Tinggi 3, chord $6\sqrt3$; area $9\sqrt3$.
+36. Tinggi 3, tali busur $6\sqrt3$; luas $9\sqrt3$.
 
-37. Tinggi 4, chord $8\sqrt3$; area $16\sqrt3$.
+37. Tinggi 4, tali busur $8\sqrt3$; luas $16\sqrt3$.
 
-38. Tinggi 5, chord $10\sqrt3$; area $25\sqrt3$.
+38. Tinggi 5, tali busur $10\sqrt3$; luas $25\sqrt3$.
 
-39. Tinggi 6, chord $12\sqrt3$; area $36\sqrt3$.
+39. Tinggi 6, tali busur $12\sqrt3$; luas $36\sqrt3$.
 
 40. $10\sqrt3$ dan 10 m.
 
@@ -45425,29 +45730,29 @@ Perhatikan syarat korespondensi dan jangan menjadikan gambar sebagai hipotesis.
 
 44. $25\sqrt3$ dan 25 m.
 
-45. Offset $\frac{2}{3}\sqrt3$ di tiap sisi, lebar $6-\frac{4}{3}\sqrt3$.
+45. Pergeseran $\frac{2}{3}\sqrt3$ di tiap sisi, lebar $6-\frac{4}{3}\sqrt3$.
 
-46. Offset $1\sqrt3$ di tiap sisi, lebar $8-2\sqrt3$.
+46. Pergeseran $1\sqrt3$ di tiap sisi, lebar $8-2\sqrt3$.
 
-47. Offset $\frac{4}{3}\sqrt3$ di tiap sisi, lebar $10-\frac{8}{3}\sqrt3$.
+47. Pergeseran $\frac{4}{3}\sqrt3$ di tiap sisi, lebar $10-\frac{8}{3}\sqrt3$.
 
-48. Offset $1\sqrt3$ di tiap sisi, lebar $12-2\sqrt3$.
+48. Pergeseran $1\sqrt3$ di tiap sisi, lebar $12-2\sqrt3$.
 
-49. $h=2\sqrt2$, bawah $6+4\sqrt2$; area $12\sqrt2+8$.
+49. $h=2\sqrt2$, bawah $6+4\sqrt2$; luas $12\sqrt2+8$.
 
-50. $h=3\sqrt2$, bawah $10+6\sqrt2$; area $30\sqrt2+18$.
+50. $h=3\sqrt2$, bawah $10+6\sqrt2$; luas $30\sqrt2+18$.
 
-51. $h=4\sqrt2$, bawah $8+8\sqrt2$; area $32\sqrt2+32$.
+51. $h=4\sqrt2$, bawah $8+8\sqrt2$; luas $32\sqrt2+32$.
 
-52. $h=\frac{5}{2}\sqrt2$, bawah $12+5\sqrt2$; area $30\sqrt2+\frac{25}{2}$.
+52. $h=\frac{5}{2}\sqrt2$, bawah $12+5\sqrt2$; luas $30\sqrt2+\frac{25}{2}$.
 
-53. $h=3\sqrt3$, offset kiri 3, kanan h; area $(4+\frac{3}{2}+h/2)h$.
+53. $h=3\sqrt3$, pergeseran kiri 3, kanan h; luas $(4+\frac{3}{2}+h/2)h$.
 
-54. $h=4\sqrt3$, offset kiri 4, kanan h; area $(5+2+h/2)h$.
+54. $h=4\sqrt3$, pergeseran kiri 4, kanan h; luas $(5+2+h/2)h$.
 
-55. $h=2\sqrt3$, offset kiri 2, kanan h; area $(10+1+h/2)h$.
+55. $h=2\sqrt3$, pergeseran kiri 2, kanan h; luas $(10+1+h/2)h$.
 
-56. $h=5\sqrt3$, offset kiri 5, kanan h; area $(8+\frac{5}{2}+h/2)h$.
+56. $h=5\sqrt3$, pergeseran kiri 5, kanan h; luas $(8+\frac{5}{2}+h/2)h$.
 
 57. $35$.
 
@@ -45459,13 +45764,13 @@ Perhatikan syarat korespondensi dan jangan menjadikan gambar sebagai hipotesis.
 
 61. $112$.
 
-62. AB=DE,BC=EF,AC=DF; ∠A=D,B=E,C=F; perimeter dan area sama.
+62. AB=DE,BC=EF,AC=DF; ∠A=D,B=E,C=F; keliling dan luas sama.
 
 63. A↔Z,B↔X,C↔Y, jadi ΔABC≅ΔZXY.
 
 64. Tidak umum; sudut bukan apit, SSA.
 
-65. Tidak, AAA hanya bentuk. Contoh triangle sisi2 dan4 sama sudut.
+65. Tidak, AAA hanya bentuk. Contoh segitiga sisi2 dan4 sama sudut.
 
 66. Ya, AAS mengikuti ASA karena ∠C=∠Z.
 
@@ -45475,7 +45780,7 @@ Perhatikan syarat korespondensi dan jangan menjadikan gambar sebagai hipotesis.
 
 69. A=(0,0),C=(4√3,4),B=(4√3±3,0); AC=8,BC=5, ∠A=30, AB berbeda.
 
-70. Bisa memilih sisi 9 berhadapan 45 atau70, menghasilkan skala berbeda; harus menetapkan sisi corresponding.
+70. Bisa memilih sisi 9 berhadapan 45 atau70, menghasilkan skala berbeda; harus menetapkan sisi bersesuaian.
 
 71. Dua: keduanya kaki → hipotenusa√41; 5 hipotenusa dan4 kaki → kaki3.
 
@@ -45483,75 +45788,75 @@ Perhatikan syarat korespondensi dan jangan menjadikan gambar sebagai hipotesis.
 
 73. Sudut kanan sama, sudut lancip diketahui, ASA/AAS.
 
-74. Dua pair bagian diagonal equal, sudut vertical equal, SAS.
+74. Dua pair bagian diagonal sama, sudut vertikal sama, SAS.
 
-75. Dua right triangles shared hypotenuse dan equal half-angle; ASA.
+75. Dua segitiga siku-siku shared hipotenusa dan sama half-sudut; ASA.
 
-76. HL via Pythagoras/SSS membuat sudut lancip antar penyangga sama. Jika salah satu foot berada pada perpanjangan, dua sudut interior suplementer →180 contradiction; sehingga angle internal equal.
+76. HL via Pythagoras/SSS membuat sudut lancip antar penyangga sama. Jika salah satu foot berada pada perpanjangan, dua sudut interior suplementer →180 contradiction; sehingga sudut dalam sama.
 
-77. Height berada di mediatriks, dua kaki right triangle sama, RT memberi half-angle equal.
+77. Tinggi berada di mediatriks, dua kaki segitiga siku-siku sama, RT memberi half-sudut sama.
 
-78. Kedua angle alas<90; turun height interior, dua right triangles shared height/angle correspond, ASA, sisi miring sama.
+78. Kedua sudut alas<90; turun tinggi interior, dua segitiga siku-siku shared tinggi/sudut correspond, ASA, sisi miring sama.
 
-79. Ulang dua kali converse isosceles.
+79. Ulang dua kali kebalikan sama kaki.
 
-80. Dua sisi terhadap C sama, angle vertical equal, SAS. Pastikan jalur ukur salinan di darat.
+80. Dua sisi terhadap C sama, sudut vertikal sama, SAS. Pastikan jalur ukur salinan di darat.
 
-81. Kedua angle A siku, BA sama, ASA.
+81. Kedua sudut A siku, BA sama, ASA.
 
-82. XZ common side dan dua angle corresponding equal → ASA.
+82. XZ sisi bersama dan dua sudut bersesuaian sama → ASA.
 
-83. SAS triangles above/below; equal alternate angles → parallel. Diperlukan engsel tepat midpoint dan batang kaku.
+83. SAS segitiga above/below; sama sudut dalam berseberangan → sejajar. Diperlukan engsel tepat titik tengah dan batang kaku.
 
-84. Base SP1 tetap, jarak perpendicular endpoint ke garis base tetap; area bh/2 sama.
+84. Alas SP1 tetap, jarak tegak lurus titik ujung ke garis alas tetap; luas bh/2 sama.
 
-85. Diagonal AC, dua pairs alternate equal, AC common, ASA → opposite sides equal.
+85. Diagonal AC, dua pasangan dalam berseberangan sama, AC bersama, ASA → sisi-sisi berhadapan sama.
 
-86. Dua triangles diagonal masing-masing bh/2. Atau potong segitiga sudut dan pindah ke sisi lain menjadi rectangle dengan tinggi sama pada offset sesuai.
+86. Dua segitiga diagonal masing-masing bh/2. Atau potong segitiga sudut dan pindah ke sisi lain menjadi persegi panjang dengan tinggi sama pada pergeseran sesuai.
 
-87. Langsung ASA dari sisi opposite equal dan dua pasangan alternate. Converse SAS dari midpoint dan vertical angle, alternate angles imply parallel.
+87. Langsung ASA dari sisi berhadapan sama dan dua pasangan dalam berseberangan. Kebalikan SAS dari titik tengah dan vertikal sudut, sudut dalam berseberangan imply sejajar.
 
-88. Diagonal AC, angle alternate equal, AC common, sisi opposite equal, SAS; another pairs alternate equal → parallel.
+88. Diagonal AC, sudut dalam berseberangan sama, AC bersama, sisi berhadapan sama, SAS; another pasangan dalam berseberangan sama → sejajar.
 
-89. Diagonal AC, SSS dua triangle, sudut alternate equal sehingga both pairs parallel.
+89. Diagonal AC, SSS dua segitiga, sudut dalam berseberangan sama sehingga keduanya pasangan sejajar.
 
-90. SSS memberi triangle congruent, menyamakan half angles; masing-masing endpoint equal distance other diagonal endpoints memberi mediatriks.
+90. SSS memberi segitiga kongruen, menyamakan half sudut-sudut; masing-masing titik ujung sama jarak other diagonal titik-titik ujung memberi mediatriks.
 
-91. Ya. Alternate angle dari parallel memberi equal angles sebuah triangle, converse isosceles dua adjacent sides equal; semua sisi equal.
+91. Ya. Dalam berseberangan sudut dari sejajar memberi sama sudut-sudut sebuah segitiga, kebalikan sama kaki dua bersebelahan sisi-sisi sama; semua sisi sama.
 
-92. Equal distance ke AB,AC serta AB,BC; transitive equality → AC,BC equal → converse internal bisector C.
+92. Sama jarak ke AB,AC serta AB,BC; transitive equality → AC,BC sama → kebalikan dalam garis bagi C.
 
-93. I intersection bisectors, r=distance tiap side; feet di segmen karena bisectors adjacent; tangent. Setiap center interior tangent ketiganya sama jarak ke sides, hence I unique.
+93. I perpotongan garis bagi, r=jarak tiap sisi; kaki di segmen karena garis bagi bersebelahan; tangen. Setiap pusat interior tangen ketiganya sama jarak ke sisi-sisi, hence I unique.
 
-94. Excenter di luar dan dapat tangent pada perpanjangan sisi, tidak memenuhi circle inside segitiga.
+94. Excenter di luar dan dapat tangen pada perpanjangan sisi, tidak memenuhi lingkaran di dalam segitiga.
 
-95. Tiga corner triangles SAS dengan dua side s/2 dan included angle60; tiap triangle sama sisi. Inner edges identik s/2.
+95. Tiga pojok segitiga SAS dengan dua sisi s/2 dan included angle60; tiap segitiga sama sisi. Dalam rusuk identik s/2.
 
-96. ASA memberi XY=XW dan ZY=ZW; X,Z keduanya equidistant, maka garis XZ mediatriks.
+96. ASA memberi XY=XW dan ZY=ZW; X,Z keduanya berjarak sama, maka garis XZ mediatriks.
 
-97. EC=BF, ∠ECD=∠BFA karena arah parallel dan suplementer yang sesuai, ∠EDC=∠FAB diberikan; ASA membuktikan ΔEDC≅ΔBAF.
+97. EC=BF, ∠ECD=∠BFA karena arah sejajar dan suplementer yang sesuai, ∠EDC=∠FAB diberikan; ASA membuktikan ΔEDC≅ΔBAF.
 
-98. Dua radius OS,OT disalin ke PQ,PR; chord ST=QR dengan compass. SSS → ∠SOT=∠QPR.
+98. Dua jari-jari OS,OT disalin ke PQ,PR; tali busur ST=QR dengan compass. SSS → ∠SOT=∠QPR.
 
-99. Extend C past B with BC'=BC. Two triangles SAS via AB and right angles; large ACC' punya 3 angle60 sehingga equilateral. AC=CC'=2BC; sisanya Pythagoras.
+99. Extend C past B with BC'=BC. Two segitiga SAS via AB and right sudut-sudut; large ACC' punya 3 angle60 sehingga sama sisi. AC=CC'=2BC; sisanya Pythagoras.
 
-100. Dua acute angle45 equal, legs equal; Pythagoras c=a√2.
+100. Dua acute angle45 sama, kaki sama; Pythagoras c=a√2.
 
 101. Ya, pola45–45 memberi kedua kaki4 dan c=4√2; SSS atau ASA.
 
-102. Offset √3, width 6−2√3.
+102. Pergeseran √3, lebar 6−2√3.
 
-103. h=3√2, selisih alas 6√2; atas6+6√2, area (6+3√2)3√2=18√2+18.
+103. h=3√2, selisih alas 6√2; atas6+6√2, luas (6+3√2)3√2=18√2+18.
 
-104. Height 3, base14, area21.
+104. Tinggi 3, base14, area21.
 
-105. Angle D=30 since B=60. Triangle ACD has angles A,D=30; AC=CD. Since ABC equilateral AC=BC, done.
+105. Sudut D=30 since B=60. Segitiga ACD has sudut-sudut A,D=30; AC=CD. Since ABC sama sisi AC=BC, done.
 
 106. Base7, height9, area63. UY=QE=√97.
 
-107. XM=AS=8 and OS gives height 6, area48.
+107. XM=AS=8 dan OS menghasilkan tinggi 6, luas 48.
 
-108. 7√3−7, karena legs7,7√3.
+108. 7√3−7, karena kaki-kakinya 7,7√3.
 
 ##### 9. Pembahasan evaluasi
 
@@ -45577,37 +45882,37 @@ Perhatikan syarat korespondensi dan jangan menjadikan gambar sebagai hipotesis.
 
 11. ΔABC≅ΔXYZ.
 
-12. Angle right juga equal; ASA dengan sisi hypotenuse corresponding.
+12. Sudut siku-siku juga sama; ASA dengan sisi hipotenusa bersesuaian.
 
-13. Height interior, dua right triangle sama sudut, tinggi common, ASA.
+13. Tinggi interior, dua segitiga siku-siku sama sudut, tinggi bersama, ASA.
 
-14. Diagonal AC, alternate angle pairs equal, AC common, ASA.
+14. Diagonal AC, dalam berseberangan sudut pasangan sama, AC bersama, ASA.
 
-15. SAS pairs opposite, alternate angles equal gives both pairs parallel.
+15. SAS pasangan berhadapan, sudut dalam berseberangan sama menghasilkan keduanya pasangan sejajar.
 
-16. Alternate + half-angle equality implies isosceles triangle adjacent sides equal; opposite sides equal.
+16. Kesamaan sudut dalam berseberangan dan sudut hasil pembagian menunjukkan segitiga sama kaki. Sisi-sisi bertetangga sama, demikian pula sisi-sisi berhadapan.
 
-17. Dua internal bisectors meet inside; equal distances transitive to three sides; third via converse. Any incircle center same distances hence same intersection.
+17. Dua garis bagi sudut dalam bertemu di interior segitiga. Karena jarak ke ketiga sisi sama, kebalikan teorema garis bagi sudut memastikan titik tersebut juga berada di garis bagi ketiga. Pusat setiap lingkaran dalam harus berada di titik perpotongan yang sama.
 
-18. Feet from I on each side lie on appropriate rays from both endpoints because I on internal bisectors, therefore on segment.
+18. Kaki proyeksi dari I ke setiap sisi terletak pada kedua sinar dari kedua ujung sisi tersebut. Karena I berada pada garis bagi sudut dalam, kaki proyeksi terletak pada ruas sisi.
 
-19. ASA, baseline common dan dua angles corresponding.
+19. ASA, garis dasar bersama dan dua sudut-sudut bersesuaian.
 
-20. SAS opposite triangles, alternate angles yield parallel. Depends midpoint hinge and stiff bars.
+20. SAS berhadapan segitiga, sudut dalam berseberangan membuktikan kesejajaran. Hal ini bergantung pada engsel di titik tengah dan batang yang kaku.
 
 21. 48.
 
-22. Chord6√3, height3; area9√3.
+22. Tali busur 6√3, tinggi 3, dan luas 9√3.
 
-23. Refleksi right triangle through leg with adjacent30, two triangles SAS; large triangle equiangular60, thus equilateral; side on base doubled.
+23. Refleksikan segitiga siku-siku melalui kaki yang bersebelahan dengan sudut 30°. Kedua segitiga kongruen berdasarkan SAS. Segitiga besar memiliki tiga sudut 60°, sehingga sama sisi dan panjang alasnya dua kali kaki pendek.
 
 24. 3√3 dan6√3.
 
-25. Tidak, langkah discrete dengan impulse pusat dan area triangles sama; limit continuous memerlukan argument lanjutan.
+25. Tidak, model diskret menggunakan impuls sejajar arah pusat dan kesamaan luas segitiga; limit kontinu memerlukan argumen lanjutan.
 
 ##### 10. Gerbang penguasaan dan sumber
 
-Target 20/25, semua soal tentang syarat SSS/ASA/SAS/SSA, incenter dan pembuktian converse harus benar. Ulangi §5 untuk rasio 30–60 dan 45–45. Kredit R8 Bab 7 §§1–3 hlm.177–209. Bukti postulat melalui isometri tetap menjadi kewajiban Bab 12; selanjutnya dilatasi dan kesebangunan.
+Sasaran 20/25, semua soal tentang syarat SSS/ASA/SAS/SSA, pusat lingkaran dalam dan pembuktian kebalikan harus benar. Ulangi §5 untuk rasio 30–60 dan 45–45. Kredit R8 Bab 7 §§1–3 hlm.177–209. Bukti postulat melalui isometri tetap menjadi kewajiban Bab 12; selanjutnya dilatasi dan kesebangunan.
 
 #### Bab 8.3 A — Dilatasi, luas, panjang, dan skala campuran
 
@@ -48415,22 +48720,30 @@ Sasaran 20/25, benar seluruh faktor dimension, tinggi/miring, bukti piramida and
 
 ##### 1. Titik, arah, dan vektor
 
-Titik P adalah posisi pada suatu sistem koordinat. Vektor terletak $\overrightarrow{PQ}$ mempunyai pangkal P dan ujung Q, dengan perpindahan bebas Q−P. Jika P=(2,1),Q=(5,3), perpindahan (3,2); jika M=(−1,7),N=(2,9), perpindahan juga (3,2).
+Titik $P$ menyatakan posisi pada sistem koordinat. Vektor terletak $\overrightarrow{PQ}$ mempunyai pangkal $P$ dan ujung $Q$. Vektor perpindahannya adalah $Q-P$.
 
-Dua panah terletak berbeda tetapi vektor bebas sama. Panjang adalah jarak titik ujung $\sqrt{3^{2}+2^{2}}=\sqrt{13}$. Dalam pembahasan R1/R8, titik yang direpresentasikan oleh koordinat sering disebut vektor dari titik asal; kita mengikuti notasi komponen tetapi tidak menganggap penjumlahan dua posisi sebagai operasi bebas dari pilihan titik asal.
+Jika $P=(2,1)$ dan $Q=(5,3)$, perpindahannya $(3,2)$. Jika $M=(-1,7)$ dan $N=(2,9)$, perpindahannya juga $(3,2)$. Kedua panah terletak pada tempat berbeda, tetapi vektor bebas yang diwakilinya sama.
+
+Panjang atau norma vektor itu ialah
+
+```math
+\sqrt{3^2+2^2}=\sqrt{13}.
+```
+
+Dalam R1 dan R8, titik yang dinyatakan dengan koordinat sering disebut vektor dari titik asal. Kita juga memakai notasi komponen, tetapi ingat bahwa penjumlahan dua posisi bergantung pada pilihan titik asal.
      
 | Istilah | Asal | Makna/status |
 |---|---|---|
-| Vektor | Latin *vector*, pembawa. | Pada tahap ini tuple real yang menyatakan displacement, besaran berarah, atau representasi posisi relatif titik asal. |
+| Vektor | Latin *vector*, pembawa. | Pada tahap ini, susunan bilangan real yang menyatakan perpindahan, besaran berarah, atau posisi relatif terhadap titik asal. |
 | Magnitudo | Latin *magnitudo*, kebesaran. | Panjang/norma tak negatif, bukan komponen bertanda. |
 | Resultan | Latin *resultare*, menghasilkan/mantul. | Jumlah vektor dalam model yang mengizinkan superposisi. |
-| Skalar | Latin *scala*, tangga/skala. | Satu bilangan real yang mengalikan komponen atau hasil hasil kali titik. |
-| Norm | Latin *norma*, aturan/siku. | Panjang vektor dalam model Euclidean. |
-| Hasil kali titik | Nama dari tanda titik di antara vektor. | Jumlah hasil kali komponen corresponding, menghasilkan scalar. |
+| Skalar | Latin *scala*, tangga/skala. | Satu bilangan real yang mengalikan komponen, atau menjadi hasil dari perkalian titik. |
+| Norma | Latin *norma*, aturan/siku. | Panjang vektor dalam model Euclidean. |
+| Hasil kali titik | Nama dari tanda titik di antara vektor. | Jumlah perkalian setiap pasangan komponen bersesuaian. Hasilnya satu skalar. |
 | Ortogonal | Yunani *orthos*, tegak/lurus dan *gōnia*, sudut. | Dalam aljabar hasil kali titik nol; untuk vektor tak nol, tegak lurus geometris. |
 | Proyeksi | Latin *proicere*, melempar ke depan. | Komponen vektor sepanjang suatu garis arah, diperoleh melalui kaki tegak lurus. |
-| Komponen | Latin *componere*, menyusun. | R1/R8 menyebut koefisien c terhadap vektor referensi B; komponen panjang bertanda berbeda jika B bukan unit. |
-| Unit vector | Latin *unitas*, kesatuan. | Vektor yang norm-nya1. |
+| Komponen | Latin *componere*, menyusun. | R1/R8 menyebut koefisien c terhadap vektor acuan B sebagai komponen. Panjang komponen bertanda berbeda jika B bukan vektor satuan. |
+| Vektor satuan (*unit vector*) | Latin *unitas*, kesatuan. | Vektor dengan norma 1. |
 | Isometri | Yunani *isos*, sama, *metron*, ukuran. | Pemetaan yang mempertahankan jarak setiap pasangan. |
 | Invers | Latin *invertere*, membalik. | Pemetaan G yang memenuhi F∘G=G∘F=id. |
 
@@ -48444,61 +48757,214 @@ Untuk A=(a₁,a₂), B=(b₁,b₂):
 A+B=(a_1+b_1,a_2+b_2),\quad -A=(-a_1,-a_2),\quad A-B=(a_1-b_1,a_2-b_2),\quad cA=(ca_1,ca_2).
 ```
 
-Semua operasi menghasilkan vektor, kecuali hasil kali titik nanti. Misal A=(3,−1), B=(−2,5), A+B=(1,4), A−B=(5,−6). Untuk tuple n dimensi operasi sama per komponen. 3D: (1,4,−2)+(3,−1,5)=(4,3,3), selisih (−2,5,−7).
-     
-Hukum: komutativitas A+B=B+A, associativity A+(B+C)=(A+B)+C, identitas O=(0,0), additive invers A+(−A)=O. Buktikan tiap komponen memakai hukum bilangan: komponen i dari A+(B+C) adalah $a_i+(b_i+c_i)=(a_i+b_i)+c_i$. Demikian lainnya. Perkalian scalar: $b(cA)=(bc)A$, $(b+c)A=bA+cA$, $c(A+B)=cA+cB$, $1A=A$, $0A=O$. Bukti misal komponen i dari kiri distributivity terakhir $c(a_i+b_i)=ca_i+cb_i$. Juga $cA-cB=c(A-B)$ dari distributivity dan invers. 
-     
-Secara geometris, dari O ke A, lalu dari A berjalan displacement B, mencapai A+B. Dari O ke B kemudian A juga sama. Jika A,B nonkollinear, empat titik O,A,A+B,B membentuk jajargenjang. Jika one zero atau segaris, konstruksi menjadi degenerat tetapi identitas aljabar masih sah.
+Semua operasi tersebut menghasilkan vektor. Sebagai contoh, jika $A=(3,-1)$ dan $B=(-2,5)$, maka
 
-Untuk A−B, dari O ke −B, lalu A; jajargenjang O,A,A−B,−B. Atau karena $(A-B)+B=A$, jajargenjang O,B,A,A−B juga sah (jika not segaris). R1 hlm.220–221 dan R8 latihan p300 menyebut O,A,B,A−B tanpa konsisten urutan: empat titik itu memang dapat jadi jajargenjang dalam urutan O,B,A,A−B; O,A,B,A−B bukan urutan keliling dalam umum.
+```math
+A+B=(1,4),\qquad A-B=(5,-6).
+```
 
-Vektor bebas A−B juga merupakan translasi panah dari B ke A. Misal A=(1,4),B=(3,2), A−B=(−2,2), bukan perubahan dari A ke B (itu B−A).
+Untuk tiga atau lebih dimensi, kita menerapkan aturan yang sama pada setiap komponen. Misalnya
+
+```math
+(1,4,-2)+(3,-1,5)=(4,3,3).
+```
+
+Selisih kedua vektor adalah $(-2,5,-7)$.
+     
+**Hukum penjumlahan.** Penjumlahan vektor komutatif: $A+B=B+A$. Penjumlahan juga asosiatif: $A+(B+C)=(A+B)+C$. Vektor nol $O=(0,0)$ adalah unsur identitas, sedangkan $-A$ adalah invers penjumlahan $A$.
+
+Mengapa sifat asosiatif berlaku? Periksa komponen ke-$i$:
+
+```math
+a_i+(b_i+c_i)=(a_i+b_i)+c_i.
+```
+
+Karena hukum bilangan itu berlaku untuk setiap komponen, persamaan kedua vektor juga berlaku.
+
+**Hukum perkalian skalar.** Untuk bilangan real $b,c$,
+
+```math
+b(cA)=(bc)A,\qquad (b+c)A=bA+cA,
+```
+
+```math
+c(A+B)=cA+cB,\qquad 1A=A,\qquad 0A=O.
+```
+
+Sebagai contoh, komponen ke-$i$ dari $c(A+B)$ adalah $c(a_i+b_i)=ca_i+cb_i$. Ini membuktikan distributivitas perkalian skalar terhadap penjumlahan vektor. Dengan menggunakan distributivitas dan invers penjumlahan, diperoleh pula $cA-cB=c(A-B)$.
+     
+**Interpretasi geometris.** Berangkat dari $O$ menuju $A$, kemudian bergerak sebesar vektor $B$. Titik akhir adalah $A+B$. Jika urutannya dibalik, kita mencapai titik yang sama.
+
+Apabila $A,B$ tidak segaris, empat titik $O,A,A+B,B$ membentuk keliling jajargenjang. Jika salah satu vektor nol atau keduanya segaris, jajargenjang menjadi degenerat, tetapi identitas aljabarnya masih berlaku.
+
+Untuk selisih $A-B$, kita dapat bergerak dari $O$ sebesar $-B$, lalu sebesar $A$. Jajargenjangnya memiliki urutan titik $O,A,A-B,-B$. Alternatifnya, karena $(A-B)+B=A$, urutan $O,B,A,A-B$ juga sah.
+
+Catatan sumber: R1 hlm. 220–221 dan latihan R8 hlm. 300 menyebut empat titik $O,A,B,A-B$ tanpa urutan keliling yang konsisten. Urutan yang sesuai untuk konstruksi terakhir adalah $O,B,A,A-B$.
+
+Vektor bebas $A-B$ juga merupakan perpindahan dari $B$ ke $A$. Misalnya $A=(1,4),B=(3,2)$ memberi $A-B=(-2,2)$, bukan perpindahan dari $A$ ke $B$ (yang bernilai $B-A$).
      
 Dengan B≠0, $A+tB$ untuk semua t real adalah garis melalui A dengan arah B. Pilihan t=1,2,3,...,−1,−2,±1/2 hanya sebagian titik di garis. Jika B=0, semua A+tB=A, bukan garis. 
      
-**Model angin.** Sumbu x Timur, y Utara. Kecepatan pesawat relatif udara $P=(60,80)$ km/jam, angin velocity relatif ground $W=(20,0)$ km/jam. Model Galilean kecepatan relatif udara + kecepatan medium terhadap ground = velocity ground $P+W=(80,80)$, speed $80\sqrt2$ km/jam dan arah45° timur dari utara. R8 hlm.299 menyebut resultan “gaya” dari besaran speed; jelas kita menggunakan *kecepatan* dengan satuan km/jam, bukan force yang satuannya newton.
+**Model angin.** Gunakan sumbu $x$ untuk arah timur dan sumbu $y$ untuk arah utara. Misalkan kecepatan pesawat relatif terhadap udara adalah $P=(60,80)$ km/jam, sedangkan kecepatan angin relatif terhadap tanah adalah $W=(20,0)$ km/jam.
 
-Bila force digabung, resultan menentukan acceleration, bukan langsung ground velocity. Jika P relatif ground sudah diketahui, jangan menambahkan wind lagi. Vektor wind “westerly” pada konvensi biasanya datang dari barat, menuju timur; nyatakan tanda komponen.
+Dalam model penjumlahan kecepatan Galilea, kecepatan terhadap tanah adalah
+
+```math
+P+W=(80,80).
+```
+
+Kelajuannya $80\sqrt2$ km/jam, dengan arah $45^\circ$ ke timur dari utara.
+
+R8 hlm. 299 menyebut besaran ini sebagai gaya. Kita membedakannya: satuan km/jam adalah satuan kecepatan, bukan gaya (newton). Resultan gaya menentukan percepatan, bukan langsung kecepatan terhadap tanah. Jika kecepatan terhadap tanah sudah diketahui, jangan menambahkan kecepatan angin sekali lagi.
+
+Angin barat (*westerly*) biasanya berarti angin yang datang dari barat, yaitu bergerak ke timur. Karena itu, nyatakan tanda komponen dan arah angin dengan jelas.
      
-Contoh orientasi heading30° timur utara dengan speed100 dan angin timur15: P=(50,50√3), W=(15,0), ground=(65,50√3); speed $\sqrt{4225+7500}=5\sqrt{469}$ km/jam. Sudut tidak perlu ditebak dari visual; dapat dicari lewat arah dan trigonometri kelak. Ini contoh pedagogis operasi vektor, bukan navigasi empiris. 
+Contoh lain: pesawat bergerak $30^\circ$ ke timur dari utara dengan kelajuan 100 km/jam. Angin bergerak ke timur dengan kelajuan 15 km/jam.
+
+```math
+P=(50,50\sqrt3),\quad W=(15,0),\quad P+W=(65,50\sqrt3).
+```
+
+Kelajuan terhadap tanah adalah
+
+```math
+\sqrt{65^2+(50\sqrt3)^2}=\sqrt{11725}=5\sqrt{469}\ \text{km/jam}.
+```
+
+Arah dapat dicari menggunakan trigonometri, bukan hanya menebaknya dari gambar. Ini model pedagogis operasi vektor, bukan perhitungan navigasi empiris.
 
 ##### 3. Translasi, refleksi dan hukum pemetaan (R1 §9.2)
 
-$T_A(P)=P+A$, dengan A displacement tetap. Selisih citra $T_A(P)-T_A(Q)=P-Q$, jadi jarak tetap; isometry. Invers $T_A^{-1}=T_{-A}$, karena apply both orders menghasilkan P. Komposisi $T_A\circ T_B(P)=(P+B)+A=P+(A+B)$, jadi $T_{A+B}$. Dalam koordinat, translasi by zero identitas semua titik; jika A≠O, titik tetap P tidak ada (P+A=P gives A=0).
-     
-Norm $\|A\|=d(O,A)=\sqrt{\sum a_i^{2}}$, $\|cA\|=|c|\|A\|$, $\|-A\|=\|A\|$, $d(A,B)=\|A-B\|=\|B-A\|$. Unit vector dari A≠0 yaitu $\widehat A=A/\|A\|$; norm1 dari penskalaan teorema. Notasi dua garis vertikal A di sumber ditulis $\|A\|$ untuk membedakan nilai mutlak scalar. 
+Translasi dengan perpindahan tetap $A$ didefinisikan melalui $T_A(P)=P+A$. Untuk dua titik $P,Q$,
 
-Lingkaran radius r pusat A adalah citra lingkaran pusat O under T_A: jika $\|X\|=r$, citra $Y=X+A$ memenuhi $\|Y-A\|=r$; sebaliknya letakkan X=Y−A. Untuk cakram, ganti = dengan ≤; dalam R³, permukaan bola dan bola analog. Tidak hanya inklusi, sudah terbukti equality of sets melalui kedua arah. 
+```math
+T_A(P)-T_A(Q)=P-Q.
+```
 
-Refleksi pusat R_Q(P)=Q−(P−Q)=2Q−P. Jika melalui titik asal, R_O(P)=−P. Q titik tengah antara P dan citra, dan displacement from Q berbalik. Selisih citra negative original, norm tetap, sehingga isometry; $R_Q^2(P)=2Q-(2Q-P)=P$, invers sendiri. Titik tetap exactly Q: 2Q−P=P gives P=Q. Komposisi translasi after refleksi: $T_A\circ R_O(P)=A-P=R_{A/2}(P)$. Demikian $R_Q=T_{2Q}\circ R_O$. 
+Norma selisihnya tetap, sehingga translasi adalah isometri. Inversnya $T_A^{-1}=T_{-A}$, karena menerapkan kedua translasi dalam urutan mana pun mengembalikan titik awal.
+
+Komposisi dua translasi:
+
+```math
+(T_A\circ T_B)(P)=(P+B)+A=P+(A+B).
+```
+
+Jadi $T_A\circ T_B=T_{A+B}$.
+
+Translasi dengan vektor nol adalah identitas. Jika $A\ne O$, tidak ada titik tetap, sebab $P+A=P$ akan mengharuskan $A=0$.
      
-Dilatasi positif pusat Q: $F_{r,Q}(P)=Q+r(P-Q)=rP+(1-r)Q$; yaitu $T_{(1-r)Q}\circ F_{r,O}$. Invers $F_{r,O}^{-1}=F_{1/r,O}$ (r>0). Konjugasi (menerapkan pemetaan, operasi, lalu invers dengan urutan yang dinyatakan) 
+Norma sebuah vektor $A=(a_1,\ldots,a_n)$ adalah
+
+```math
+\|A\|=d(O,A)=\sqrt{\sum_{i=1}^{n}a_i^2}.
+```
+
+Penskalaan memberikan $\|cA\|=|c|\|A\|$ dan $\|-A\|=\|A\|$. Jarak antara dua vektor posisi adalah
+
+```math
+d(A,B)=\|A-B\|=\|B-A\|.
+```
+
+Vektor satuan yang searah dengan $A\ne0$ adalah $\widehat A=A/\|A\|$. Normanya 1 menurut sifat penskalaan. Tanda dua garis vertikal membedakan norma vektor dari nilai mutlak skalar.
+
+Lingkaran berjari-jari $r$ dengan pusat $A$ merupakan citra lingkaran berpusat $O$ melalui translasi $T_A$.
+
+Jika $\|X\|=r$, citra $Y=X+A$ memenuhi $\|Y-A\|=r$. Sebaliknya, jika $\|Y-A\|=r$, ambil $X=Y-A$; maka $\|X\|=r$ dan $T_A(X)=Y$. Jadi kedua himpunan titik tepat sama, bukan hanya satu himpunan termuat di dalam yang lain.
+
+Untuk cakram, ganti persamaan jarak dengan ketaksamaan $\le r$. Dalam ruang tiga dimensi, berlaku argumen yang sama bagi permukaan bola dan bola padat.
+
+Refleksi terhadap pusat $Q$ didefinisikan oleh
+
+```math
+R_Q(P)=Q-(P-Q)=2Q-P.
+```
+
+Pusat $Q$ merupakan titik tengah antara $P$ dan $R_Q(P)$. Jika $Q=O$, hasilnya $R_O(P)=-P$.
+
+Selisih dua titik citra merupakan negatif dari selisih awal, sehingga normanya tetap. Ini membuktikan bahwa refleksi pusat adalah isometri. Selain itu,
+
+```math
+R_Q^2(P)=2Q-(2Q-P)=P.
+```
+
+Maka refleksi pusat adalah invers dirinya sendiri. Titik tetapnya hanya $Q$, karena persamaan $2Q-P=P$ menghasilkan $P=Q$.
+
+Komposisi translasi setelah refleksi terhadap titik asal memberikan $T_A\circ R_O(P)=A-P=R_{A/2}(P)$. Dengan demikian $R_Q=T_{2Q}\circ R_O$.
+     
+Dilatasi dengan faktor positif $r$ dan pusat $Q$ memenuhi
+
+```math
+F_{r,Q}(P)=Q+r(P-Q)=rP+(1-r)Q.
+```
+
+Jadi $F_{r,Q}=T_{(1-r)Q}\circ F_{r,O}$. Invers $F_{r,O}$ adalah $F_{1/r,O}$.
+
+Kita dapat mengaplikasikan invers dilatasi, lalu translasi, lalu dilatasi semula. Proses ini disebut konjugasi dan menghasilkan
 
 ```math
 F_{r,O}\circ T_A\circ F_{r,O}^{-1}(P)=r(P/r+A)=P+rA=T_{rA}(P).
 ```
 
-Juga $R_O\circ T_A\circ R_O^{-1}(P)=-(-P+A)=P-A=T_{-A}(P)$. Faktor r=0 dikecualikan dari invers. Refleksi melalui x-axis $S_x(x,y)=(x,-y)$ preserves kuadrat jarak karena hanya beda tanda y; titik-titik tetap y=0. Refleksi melalui y-axis $S_y(x,y)=(-x,y)$, titik-titik tetap x=0; masing-masing involution. Untuk lingkaran pusat P, citra under R_Q has pusat $2Q-P$ sama radius: norm of translated displacement preserved. Untuk cakram sama inequality; bukti kebalikan from invers. 
+Dengan cara yang sama,
+
+```math
+R_O\circ T_A\circ R_O^{-1}(P)=-(-P+A)=P-A=T_{-A}(P).
+```
+
+Faktor dilatasi $r=0$ tidak mempunyai invers sehingga tidak boleh digunakan dalam konjugasi yang membutuhkan invers.
+
+Refleksi terhadap sumbu $x$, yakni $S_x(x,y)=(x,-y)$, mempertahankan kuadrat jarak karena tanda selisih koordinat $y$ hanya dibalik. Himpunan titik tetapnya $y=0$. Refleksi terhadap sumbu $y$ adalah $S_y(x,y)=(-x,y)$ dengan titik-titik tetap $x=0$. Keduanya merupakan invers diri sendiri.
+
+Citra lingkaran berpusat $P$ oleh $R_Q$ mempunyai pusat $2Q-P$ dan jari-jari sama. Untuk cakram berlaku ketaksamaan jarak terhadap pusat. Arah sebaliknya mengikuti keberadaan invers.
      
-3D: semua operasi di atas T_A,R_Q,F_r dan komposisi sama per komponen. Definisikan $S_{xy}(x,y,z)=(x,y,-z)$ refleksi melalui bidang xy; fixed z=0; analogous planes xz,yz. Isometry of R³ jika dan hanya jika semua pair distances preserved; bukti translasi and refleksi pusat unchanged, operations dot-free.
+Dalam tiga dimensi, translasi $T_A$, refleksi pusat $R_Q$, dilatasi $F_r$, dan komposisinya mengikuti aturan yang sama pada setiap komponen.
 
-Lingkaran in 3D belongs to bidang; permukaan bola citra by translasi r,A as above. Aksioma abstrak transformasi/isometri lebih lengkap di Bab 10; di sini operasi coordinate yang diminta R1 §9.2 diselesaikan.
+Refleksi terhadap bidang $xy$ adalah $S_{xy}(x,y,z)=(x,y,-z)$, dengan himpunan titik tetap $z=0$. Refleksi pada bidang $xz$ dan $yz$ diperoleh dengan membalik komponen yang tegak lurus masing-masing bidang.
 
-Basic vektor-vektor satuan $E_1=(1,0),E_2=(0,1)$; setiap A $a_1E_1+a_2E_2$. Scalar multiples cE1=(c,0), cE2=(0,c). Persegi axis-terselaraskan bawah left A and sisi s>0 titik-titik sudut A,A+sE1,A+sE1+sE2,A+sE2.
+Suatu pemetaan $\mathbb R^3$ disebut isometri jika dan hanya jika semua jarak pasangan titik dipertahankan. Bukti translasi dan refleksi pusat tidak berubah dari dua dimensi. Lingkaran di ruang tiga dimensi berada pada suatu bidang, sedangkan permukaan bola dapat ditranslasi sesuai aturan sebelumnya.
 
-Under faktor r>0, new bawah left rA and sisi rs; luas r²s². Persegi panjang lebar w and tinggi h similarly wE1,hE2, luas scaled r²wh. If r negative, pojok order changes, still size |r| and "bawah-left" may no longer be citra of A; no false ordering claim. For 3D unit triple E1,E2,E3 and box rumus sebangun.
+Teori abstrak isometri dan transformasi dibahas lebih lengkap di Bab 10. Di sini kita telah memahami operasi koordinat yang diminta R1 §9.2.
+
+Vektor satuan dasar dalam bidang adalah $E_1=(1,0)$ dan $E_2=(0,1)$. Setiap vektor $A=(a_1,a_2)$ dapat dituliskan $A=a_1E_1+a_2E_2$. Perkalian skalar memberi $cE_1=(c,0)$ dan $cE_2=(0,c)$.
+
+Sebuah persegi sejajar sumbu dengan titik sudut kiri bawah $A$ dan sisi $s>0$ memiliki empat titik sudut:
+
+```math
+A,\quad A+sE_1,\quad A+sE_1+sE_2,\quad A+sE_2.
+```
+
+Dilatasi positif $r$ memindahkan titik sudut tersebut ke posisi yang diperoleh dengan mengalikan masing-masing vektor dengan $r$. Panjang sisi baru $rs$, dan luasnya $r^2s^2$.
+
+Untuk persegi panjang dengan lebar $w$ dan tinggi $h$, gunakan perpindahan $wE_1$ serta $hE_2$. Luas baru $r^2wh$. Jika $r<0$, posisi kiri-bawah dapat berubah; hanya panjang sisi yang pasti dikalikan $|r|$.
+
+Dalam tiga dimensi gunakan tiga vektor satuan dasar $E_1,E_2,E_3$. Rumus untuk balok mengikuti gagasan yang sama.
      
-**Project writing exercise R1:** write full sentences on operations, permukaan bola/bola translations, titik refleksi, invers/komposisi and nD per komponen generalization. R1 exercise 34 refers to volume/mixed dilations in R1 §7.1, already audited in 8.3 A and permukaan bola bukti completed in 9.1; exercises below integrate them. 
+**Proyek penulisan R1:** jelaskan dalam kalimat lengkap operasi vektor, translasi permukaan bola dan bola, refleksi pusat, invers, komposisi, dan perluasan per komponen ke dimensi n. Latihan R1 nomor 34 merujuk ke volume dan dilatasi campuran pada R1 §7.1 yang telah diaudit di Bab 8.3 A; pembuktian volume dan luas permukaan bola diberikan pada Bab 9.1. Latihan berikut menghubungkan topik-topik itu.
 
 ##### 4. Dot product
 
-For A,B berdimensi sama:
+Untuk dua vektor $A,B$ berdimensi sama, definisikan
 
 ```math
 A\cdot B=\sum_i a_i b_i.
 ```
 
-In 2D A=(3,−2),B=(4,5), dot=12−10=2. Hasil kali titik yields one scalar, not (12,−10), not a titik. Positive, zero, negative mungkin; when A tak nol, self-dot positive. SP1 commutative; SP2 bilinear distribution over addition in both arguments; SP3 scalar factoring; SP4 positive definite ($A\cdot A\ge0$ with equality jika dan hanya jika A=0). Buktikan dari real:
+Contoh: $A=(3,-2)$ dan $B=(4,5)$ memberikan
+
+```math
+A\cdot B=3(4)+(-2)(5)=2.
+```
+
+Hasil kali titik menghasilkan satu skalar, bukan pasangan $(12,-10)$ dan bukan sebuah titik. Nilainya dapat positif, nol, atau negatif. Namun, untuk vektor tak nol, hasil kali titik vektor dengan dirinya sendiri selalu positif.
+
+Sifat-sifat utama:
+
+- SP1: komutatif, $A\cdot B=B\cdot A$.
+- SP2: distributif terhadap penjumlahan pada kedua argumen.
+- SP3: faktor skalar dapat dikeluarkan dari hasil kali titik.
+- SP4: $A\cdot A\ge0$, dan bernilai nol tepat jika $A=0$.
+
+Kita membuktikannya langsung dari hukum bilangan real.
 
 ```math
 A\cdot(B+C)=\sum a_i(b_i+c_i)=\sum a_ib_i+\sum a_ic_i,
@@ -48508,11 +48974,13 @@ A\cdot(B+C)=\sum a_i(b_i+c_i)=\sum a_ib_i+\sum a_ic_i,
 (tA)\cdot B=\sum(ta_i)b_i=t\sum a_ib_i=A\cdot(tB).
 ```
 
-SP1 follows commutative per komponen, SP4 jumlah squares tak negatif and if semua zero then vector zero. This works in 2D, 3D, nD. Not claiming a full abstract dalam product theory covered now.
+SP1 mengikuti sifat komutatif perkalian pada setiap komponen. SP4 diperoleh karena jumlah kuadrat komponen tidak negatif, dan jumlah itu nol hanya jika seluruh komponennya nol. Bukti ini berlaku untuk dua, tiga, atau n dimensi. Teori hasil kali dalam yang lebih abstrak akan dibahas kemudian.
      
-Rumus $\|A\|^{2}=A\cdot A$; write $A^{2}$ as shorthand only if defined, not $A^{3}$ or $A\cdot B\cdot C$, which are type errors because A·B scalar, dot expects two vectors. However $(A\cdot B)C$ is scalar multiplication of C and sah. 
+Karena $\|A\|^2=A\cdot A$, beberapa buku memakai $A^2$ sebagai singkatan jika didefinisikan sebelumnya. Namun, jangan memperluas notasi itu seenaknya menjadi $A^3$ atau $A\cdot B\cdot C$. Hasil kali titik membutuhkan dua vektor, sedangkan $A\cdot B$ sudah menjadi skalar.
+
+Sebaliknya, $(A\cdot B)C$ sah karena merupakan perkalian sebuah skalar dengan vektor $C$.
      
-Using SP1–SP3:
+Gunakan SP1–SP3 untuk memperoleh tiga identitas berikut:
 
 ```math
 (A+B)\cdot(A+B)=\|A\|^{2}+2A\cdot B+\|B\|^{2},
@@ -48526,25 +48994,55 @@ Using SP1–SP3:
 (A+B)\cdot(A-B)=\|A\|^{2}-\|B\|^{2}.
 ```
 
-Derivation first: distribute A over two terms and B over two terms; cross terms equal by komutativitas. Second cross terms negative; third cancel. Therefore
+Untuk identitas pertama, distribusikan kedua suku di masing-masing vektor. Dua suku silang sama karena komutativitas. Pada identitas kedua, kedua suku silang bertanda negatif. Pada identitas ketiga, suku silang saling menghapus. Menjumlahkan dua identitas pertama menghasilkan
 
 ```math
 \|A+B\|^{2}+\|A-B\|^{2}=2\|A\|^{2}+2\|B\|^{2}.
 ```
 
-This is jajargenjang law for kuadrat lengths: two diagonals are A+B and A−B (taking O as a pojok), sisi lengths setiap duplicated. Also selisih $\|A+B\|^{2}-\|A-B\|^{2}=4A\cdot B$. 
+Inilah hukum jajargenjang untuk kuadrat panjang. Kedua diagonal dinyatakan oleh $A+B$ dan $A-B$, sedangkan dua pasang sisi mempunyai panjang $\|A\|$ dan $\|B\|$.
+
+Mengurangkan dua identitas pertama juga memberikan
+
+```math
+\|A+B\|^2-\|A-B\|^2=4A\cdot B.
+```
+
      
-Caution hukum pembatalan: A·B=A·C need not imply B=C. A=(1,0), B=(3,2), C=(3,−5), dot both3. If X⊥A algebraically, A·(B+X)=A·B, so infinitely many contoh for tak nol A in 2D.
+**Hati-hati: hukum pembatalan tidak selalu berlaku.** Persamaan $A\cdot B=A\cdot C$ tidak mengharuskan $B=C$. Ambil $A=(1,0)$, $B=(3,2)$, dan $C=(3,-5)$. Kedua hasil kali titik adalah 3 walaupun vektornya berbeda.
+
+Jika $X\cdot A=0$, maka $A\cdot(B+X)=A\cdot B$. Untuk vektor tak nol pada bidang, terdapat tak terhingga contoh dengan memilih kelipatan vektor tegak lurusnya.
 
 ##### 5. Orthogonality and geometrical meaning
 
 ![Dot product zero, equal diagonals and perpendicular directions](books/basic-math/geometry/assets/vector-orthogonal.svg)
 
-For two tak nol vectors A,B, sinar-sinar OA and OB tegak lurus jika dan hanya jika A is on mediatriks of titik-titik ujung B and −B, which is garis through O tegak lurus B (B≠0). By titik tengah/permukaan bola teorema, $d(A,B)=d(A,-B)$, i.e. $\|A-B\|=\|A+B\|$.
+Untuk dua vektor tak nol $A,B$, sinar $OA$ dan $OB$ tegak lurus jika dan hanya jika titik $A$ terletak pada mediatriks ruas dengan ujung $B$ dan $-B$.
 
-Persegi both (tak negatif), expansion selisih shows jika dan hanya jika 4A·B=0 jika dan hanya jika A·B=0. Conversely follows sama steps. This does not assert zero vector defines a geometris sinar; in algebra, 0 is ortogonal to every vector (0·A=0), but no arah, hence not a proper geometris tegak lurus.
+Mediatriks itu melalui $O$ dan tegak lurus terhadap arah $B$. Karena setiap titik mediatriks berjarak sama dari kedua ujung ruas,
+
+```math
+d(A,B)=d(A,-B)\quad\Longleftrightarrow\quad \|A-B\|=\|A+B\|.
+```
+
+Kuadratkan kedua panjang yang tidak negatif. Identitas selisih kuadrat norma pada bagian sebelumnya memberikan
+
+```math
+4A\cdot B=0\quad\Longleftrightarrow\quad A\cdot B=0.
+```
+
+Jadi dua vektor tak nol tegak lurus secara geometris tepat ketika hasil kali titiknya nol. Kedua arah pembuktian menggunakan kesetaraan yang sama.
+
+Dalam aljabar, vektor nol ortogonal terhadap semua vektor karena $0\cdot A=0$. Namun, vektor nol tidak menentukan arah atau sinar, sehingga tidak membentuk sudut siku-siku secara geometris.
      
-Given A=(a,b)≠0, B₀=(-b,a) tegak lurus because dot −ab+ba=0 and $\|B_0\|=\|A\|$. Semua perpendiculars $tB_0$ real; if t=0 zero aljabar, t≠0 geometrical. To show completeness: if a≠0, condition au+bv=0 gives u=−bv/a, t=v/a; if a=0,b≠0 then v=0 and t=−u/b. 
+Jika $A=(a,b)\ne0$, vektor $B_0=(-b,a)$ tegak lurus terhadapnya karena $-ab+ba=0$. Normanya sama dengan norma $A$.
+
+Semua vektor ortogonal terhadap $A$ berbentuk $tB_0$ dengan $t$ real. Untuk membuktikan bahwa tidak ada bentuk lain, ambil $B=(u,v)$ yang memenuhi $au+bv=0$.
+
+- Jika $a\ne0$, maka $u=-bv/a$. Pilih $t=v/a$, sehingga $B=tB_0$.
+- Jika $a=0$, maka $b\ne0$ dan $v=0$. Pilih $t=-u/b$.
+
+Nilai $t=0$ menghasilkan vektor nol; hanya $t\ne0$ yang menentukan arah tegak lurus geometris.
      
 Dua vektor yang berpangkal pada titik berbeda, yaitu $Q-P$ dan $N-M$, mempunyai arah tegak lurus jika kedua vektor tak nol dan hasil kali titiknya nol. Membalik urutan kedua ujung suatu vektor mengubah tandanya, tetapi tidak mengubah kesimpulan bahwa hasil kali titik nol.
 
@@ -48580,78 +49078,120 @@ Sepasang vektor tak nol yang ortogonal juga bebas linear. Artinya, jika $xA+yB=0
 
 ![Projection along line and residual](books/basic-math/geometry/assets/vector-projection.svg)
 
-Given A, B≠0, seek P=cB on garis through titik asal with arah B such that A−P tegak lurus B. Condition $(A-cB)\cdot B=0$ yields $A\cdot B=c(B\cdot B)$. SP4 implies penyebut positive, hence unique
+Diberikan $A$ dan vektor acuan $B\ne0$. Kita mencari titik $P=cB$ pada garis yang melalui titik asal dan searah dengan $B$, dengan syarat $A-P$ tegak lurus terhadap $B$.
+
+Syarat aljabarnya:
+
+```math
+(A-cB)\cdot B=0.
+```
+
+Distribusikan hasil kali titik sehingga $A\cdot B=c(B\cdot B)$. Karena SP4 menjamin $B\cdot B>0$, ada tepat satu nilai $c$:
 
 ```math
 c=\frac{A\cdot B}{B\cdot B},\qquad \operatorname{proj}_B A=cB.
 ```
 
-Check kebalikan: chosen c satisfies dot-zero by substitusi. Residual $E=A-cB$ ortogonal; decomposition A=P+E. For B=(2,1) and A=(3,4), dot10, B·B=5, c=2, P=(4,2), E=(−1,2), dot E·B=−2+2=0. c may negative if A projects toward berhadapan sinar; e.g A=(−3,1), B=(2,0), c=−3/2, P=(−3,0), residual (0,1). c is coordinate **multiplier** relatif B, source calls komponen; bertanda projected panjang = c‖B‖ = A·B/‖B‖, not selalu c.
+Untuk memeriksa hasil, substitusikan nilai $c$ ke persamaan sebelumnya. Vektor sisa $E=A-cB$ ortogonal terhadap $B$. Kita memperoleh penguraian $A=P+E$.
 
-Projection vector arah is along garis, bertanda. Actual magnitude $|c|\|B\|$. If B unit, coefficient equals bertanda panjang and dot A·B. If B zero, denominator0, no reference arah; projection onto zero subspace could define zero separately but rumus not sah.
+**Contoh 1:** $A=(3,4)$ dan $B=(2,1)$.
+
+```math
+A\cdot B=10,\quad B\cdot B=5,\quad c=2.
+```
+
+```math
+P=(4,2),\qquad E=(-1,2).
+```
+
+Periksa $E\cdot B=-2+2=0$.
+
+**Contoh 2:** $A=(-3,1)$, $B=(2,0)$. Maka $c=-3/2$, $P=(-3,0)$, dan $E=(0,1)$. Koefisien negatif menunjukkan proyeksi menuju arah berlawanan dari $B$.
+
+Koefisien $c$ adalah pengali relatif terhadap vektor acuan $B$. R1 dan R8 menyebutnya komponen. Panjang proyeksi bertanda adalah $c\|B\|=A\cdot B/\|B\|$, sedangkan magnitudonya $|c|\|B\|$. Kedua besaran itu tidak selalu sama dengan $c$.
+
+Jika $B$ merupakan vektor satuan, koefisien $c$ sama dengan panjang proyeksi bertanda dan sama dengan $A\cdot B$. Jika $B=0$, penyebut rumus nol dan tidak ada arah acuan. Proyeksi ke ruang nol dapat didefinisikan tersendiri, tetapi rumus di atas tidak sah.
      
-Basic axes E1,E2 unit, A·E1=a₁,A·E2=a₂, projections a₁E1,a₂E2. For 3D unit basis E₁,E₂,E₃ similarly. For A=(−2,5,1),B=(1,2,−1), dot=7, B²=6, c=7/6, P=(7/6,7/3,−7/6), E=(−19/6,8/3,13/6), dot E·B=−19/6+16/3−13/6=0. Norm and titik terdekat: for any other tB,
+Untuk vektor satuan dasar $E_1,E_2$, berlaku $A\cdot E_1=a_1$ dan $A\cdot E_2=a_2$. Proyeksi vektornya berturut-turut $a_1E_1$ dan $a_2E_2$. Dalam tiga dimensi, tambahkan $E_3$.
+
+Contoh ruang tiga dimensi: $A=(-2,5,1)$ dan $B=(1,2,-1)$.
+
+```math
+A\cdot B=7,\qquad B\cdot B=6,\qquad c=7/6.
+```
+
+```math
+P=(7/6,7/3,-7/6),\qquad E=(-19/6,8/3,13/6).
+```
+
+Pemeriksaan: $E\cdot B=-19/6+16/3-13/6=0$.
+
+Mengapa proyeksi merupakan titik terdekat? Bandingkan jarak ke $P=cB$ dengan jarak ke sembarang titik $tB$ pada garis.
 
 ```math
 A-tB=E+(c-t)B,\quad \|A-tB\|^{2}=\|E\|^{2}+(c-t)^2\|B\|^{2}.
 ```
 
-Thus P unique closest titik to A on entire garis. If projecting onto sinar t≥0 and c<0, titik terdekat sinar titik asal, not negative P; onto segment t∈[0,1], clamp c to interval. (Extension; distinguish geometris projection garis vs closest constrained.) 
-     
-Skala B by any k≠0: projection vector unchanged because coefficient relatif kB becomes c/k. Bertanda projected panjang relatif orientation flips when k<0, magnitudes sama. A navigator or physical model can decompose wind velocity W along chosen tak nol course arah B and crosswind residual ortogonal; longitudinal komponen might oppose travel, do not assume it selalu pushes forward as in source drawing.
+Suku kedua selalu tak negatif dan bernilai nol tepat ketika $t=c$. Karena itu, $P$ adalah satu-satunya titik pada seluruh garis yang berjarak paling dekat dari $A$.
 
-Contoh W=(−3,4), desired arah B=(1,0), W_parallel=(−3,0), W_perp=(0,4). Headwind magnitude3, tegak lurus magnitude4. This is vector decomposition, not physical bukti about thrust.
+Jika kendala yang diberikan adalah sinar $t\ge0$ tetapi $c<0$, titik terdekat pada sinar adalah titik asal. Untuk ruas dengan $0\le t\le1$, pilih $t=c$ jika berada dalam interval; jika tidak, pilih ujung interval yang terdekat dengan $c$. Bedakan proyeksi pada garis lengkap dari masalah titik terdekat yang mempunyai kendala.
+     
+Mengganti arah acuan $B$ dengan $kB$, untuk $k\ne0$, tidak mengubah vektor proyeksi. Koefisien baru menjadi $c/k$, sehingga $(c/k)(kB)=cB$. Panjang proyeksi bertanda berubah tanda jika $k<0$, tetapi magnitudonya tetap.
+
+**Contoh penguraian kecepatan angin.** Arah perjalanan $B=(1,0)$ dan angin $W=(-3,4)$. Proyeksi ke arah perjalanan adalah $(-3,0)$; komponen tegak lurusnya $(0,4)$. Jadi komponen angin yang berlawanan dengan arah perjalanan bermagnitudo 3, dan komponen melintangnya bermagnitudo 4.
+
+Komponen sepanjang arah perjalanan tidak selalu mendorong ke depan. Ini adalah penguraian vektor berdasarkan model kecepatan, bukan bukti tentang besarnya gaya dorong.
 
 ##### 7. Latihan
 
 Tuliskan tiap komponen dan periksa penyebut; jika istilah "tegak lurus" digunakan untuk arah, pastikan vektor bukan nol.
-1. Plot jika 2D, hitung A+B dan A−B untuk A=(1,3),B=(4,2).
+1. Gambarkan jika vektornya dua dimensi. Hitung A+B dan A−B untuk A=(1,3),B=(4,2).
 
-2. Hitung dot A=(1,3),B=(4,2), apakah ortogonal secara aljabar?
+2. Hitung hasil kali titik untuk A=(1,3),B=(4,2), apakah ortogonal secara aljabar?
 
-3. Plot jika 2D, hitung A+B dan A−B untuk A=(-2,5),B=(3,1).
+3. Gambarkan jika vektornya dua dimensi. Hitung A+B dan A−B untuk A=(-2,5),B=(3,1).
 
-4. Hitung dot A=(-2,5),B=(3,1), apakah ortogonal secara aljabar?
+4. Hitung hasil kali titik untuk A=(-2,5),B=(3,1), apakah ortogonal secara aljabar?
 
-5. Plot jika 2D, hitung A+B dan A−B untuk A=(3,-2),B=(-4,-3).
+5. Gambarkan jika vektornya dua dimensi. Hitung A+B dan A−B untuk A=(3,-2),B=(-4,-3).
 
-6. Hitung dot A=(3,-2),B=(-4,-3), apakah ortogonal secara aljabar?
+6. Hitung hasil kali titik untuk A=(3,-2),B=(-4,-3), apakah ortogonal secara aljabar?
 
-7. Plot jika 2D, hitung A+B dan A−B untuk A=(-3,-4),B=(2,5).
+7. Gambarkan jika vektornya dua dimensi. Hitung A+B dan A−B untuk A=(-3,-4),B=(2,5).
 
-8. Hitung dot A=(-3,-4),B=(2,5), apakah ortogonal secara aljabar?
+8. Hitung hasil kali titik untuk A=(-3,-4),B=(2,5), apakah ortogonal secara aljabar?
 
-9. Plot jika 2D, hitung A+B dan A−B untuk A=(2,7),B=(2,1).
+9. Gambarkan jika vektornya dua dimensi. Hitung A+B dan A−B untuk A=(2,7),B=(2,1).
 
-10. Hitung dot A=(2,7),B=(2,1), apakah ortogonal secara aljabar?
+10. Hitung hasil kali titik untuk A=(2,7),B=(2,1), apakah ortogonal secara aljabar?
 
-11. Plot jika 2D, hitung A+B dan A−B untuk A=(1,2),B=(2,4).
+11. Gambarkan jika vektornya dua dimensi. Hitung A+B dan A−B untuk A=(1,2),B=(2,4).
 
-12. Hitung dot A=(1,2),B=(2,4), apakah ortogonal secara aljabar?
+12. Hitung hasil kali titik untuk A=(1,2),B=(2,4), apakah ortogonal secara aljabar?
 
-13. Plot jika 2D, hitung A+B dan A−B untuk A=(0,0),B=(3,2).
+13. Gambarkan jika vektornya dua dimensi. Hitung A+B dan A−B untuk A=(0,0),B=(3,2).
 
-14. Hitung dot A=(0,0),B=(3,2), apakah ortogonal secara aljabar?
+14. Hitung hasil kali titik untuk A=(0,0),B=(3,2), apakah ortogonal secara aljabar?
 
-15. Plot jika 2D, hitung A+B dan A−B untuk A=(5,-1),B=(-3,6).
+15. Gambarkan jika vektornya dua dimensi. Hitung A+B dan A−B untuk A=(5,-1),B=(-3,6).
 
-16. Hitung dot A=(5,-1),B=(-3,6), apakah ortogonal secara aljabar?
+16. Hitung hasil kali titik untuk A=(5,-1),B=(-3,6), apakah ortogonal secara aljabar?
 
-17. Plot jika 2D, hitung A+B dan A−B untuk A=(2,-5),B=(-2,-5).
+17. Gambarkan jika vektornya dua dimensi. Hitung A+B dan A−B untuk A=(2,-5),B=(-2,-5).
 
-18. Hitung dot A=(2,-5),B=(-2,-5), apakah ortogonal secara aljabar?
+18. Hitung hasil kali titik untuk A=(2,-5),B=(-2,-5), apakah ortogonal secara aljabar?
 
-19. Plot jika 2D, hitung A+B dan A−B untuk A=(-6,3),B=(-1,-2).
+19. Gambarkan jika vektornya dua dimensi. Hitung A+B dan A−B untuk A=(-6,3),B=(-1,-2).
 
-20. Hitung dot A=(-6,3),B=(-1,-2), apakah ortogonal secara aljabar?
+20. Hitung hasil kali titik untuk A=(-6,3),B=(-1,-2), apakah ortogonal secara aljabar?
 
-21. Plot jika 2D, hitung A+B dan A−B untuk A=(3,1,4),B=(2,-1,5).
+21. Gambarkan jika vektornya dua dimensi. Hitung A+B dan A−B untuk A=(3,1,4),B=(2,-1,5).
 
-22. Hitung dot A=(3,1,4),B=(2,-1,5), apakah ortogonal secara aljabar?
+22. Hitung hasil kali titik untuk A=(3,1,4),B=(2,-1,5), apakah ortogonal secara aljabar?
 
-23. Plot jika 2D, hitung A+B dan A−B untuk A=(0,2,-3),B=(4,1,1).
+23. Gambarkan jika vektornya dua dimensi. Hitung A+B dan A−B untuk A=(0,2,-3),B=(4,1,1).
 
-24. Hitung dot A=(0,2,-3),B=(4,1,1), apakah ortogonal secara aljabar?
+24. Hitung hasil kali titik untuk A=(0,2,-3),B=(4,1,1), apakah ortogonal secara aljabar?
 
 25. A=(2,3),B=(-1,5), c=3. Hitung cA−cB dan c(A−B).
 
@@ -48663,15 +49203,15 @@ Tuliskan tiap komponen dan periksa penyebut; jika istilah "tegak lurus" digunaka
 
 29. A=(-2,-5),B=(1,1), c=0. Hitung cA−cB dan c(A−B).
 
-30. Plot A=(1,3), B=(4,2), dan A+tB untuk t=−2,−1,1/2,2. Apa hasil umum?
+30. Gambarkan A=(1,3), B=(4,2), dan A+tB untuk t=−2,−1,1/2,2. Apa hasil umum?
 
-31. Plot A=(-2,5), B=(3,1), dan A+tB untuk t=−2,−1,1/2,2. Apa hasil umum?
+31. Gambarkan A=(-2,5), B=(3,1), dan A+tB untuk t=−2,−1,1/2,2. Apa hasil umum?
 
-32. Plot A=(3,-2), B=(-4,-3), dan A+tB untuk t=−2,−1,1/2,2. Apa hasil umum?
+32. Gambarkan A=(3,-2), B=(-4,-3), dan A+tB untuk t=−2,−1,1/2,2. Apa hasil umum?
 
-33. Plot A=(-3,-4), B=(2,5), dan A+tB untuk t=−2,−1,1/2,2. Apa hasil umum?
+33. Gambarkan A=(-3,-4), B=(2,5), dan A+tB untuk t=−2,−1,1/2,2. Apa hasil umum?
 
-34. Plot A=(2,7), B=(2,1), dan A+tB untuk t=−2,−1,1/2,2. Apa hasil umum?
+34. Gambarkan A=(2,7), B=(2,1), dan A+tB untuk t=−2,−1,1/2,2. Apa hasil umum?
 
 35. T_A(P) untuk P=(1,3), A=(4,2). Invers?
 
@@ -48709,43 +49249,43 @@ Tuliskan tiap komponen dan periksa penyebut; jika istilah "tegak lurus" digunaka
 
 52. Konjugasi translasi A=(1,2,3) dengan dilatasi r=4 (r≠0; perkalian bila negatif). Translasi akhir?
 
-53. Lingkaran pusat P=(1,3), radius4; translasi oleh A=(4,2), juga refleksi titik asal. Centers?
+53. Lingkaran pusat P=(1,3), radius4; translasi oleh A=(4,2), juga refleksi titik asal. Pusat?
 
-54. Lingkaran pusat P=(-2,5), radius4; translasi oleh A=(3,1), juga refleksi titik asal. Centers?
+54. Lingkaran pusat P=(-2,5), radius4; translasi oleh A=(3,1), juga refleksi titik asal. Pusat?
 
-55. Lingkaran pusat P=(3,-2), radius4; translasi oleh A=(-4,-3), juga refleksi titik asal. Centers?
+55. Lingkaran pusat P=(3,-2), radius4; translasi oleh A=(-4,-3), juga refleksi titik asal. Pusat?
 
-56. Lingkaran pusat P=(-3,-4), radius4; translasi oleh A=(2,5), juga refleksi titik asal. Centers?
+56. Lingkaran pusat P=(-3,-4), radius4; translasi oleh A=(2,5), juga refleksi titik asal. Pusat?
 
-57. Cari norm A=(3,5) dan norm −A.
+57. Cari norma A=(3,5) dan norma −A.
 
-58. Cari norm A=(-3,5) dan norm −A.
+58. Cari norma A=(-3,5) dan norma −A.
 
-59. Cari norm A=(3,-5) dan norm −A.
+59. Cari norma A=(3,-5) dan norma −A.
 
-60. Cari norm A=(-3,-5) dan norm −A.
+60. Cari norma A=(-3,-5) dan norma −A.
 
-61. Cari norm A=(0,4) dan norm −A.
+61. Cari norma A=(0,4) dan norma −A.
 
-62. Cari norm A=(5,12) dan norm −A.
+62. Cari norma A=(5,12) dan norma −A.
 
-63. Cari norm A=(4,6) dan norm −A.
+63. Cari norma A=(4,6) dan norma −A.
 
-64. Cari norm A=(-7,-2) dan norm −A.
+64. Cari norma A=(-7,-2) dan norma −A.
 
-65. Cari norm A=(1,2,3) dan norm −A.
+65. Cari norma A=(1,2,3) dan norma −A.
 
-66. Cari norm A=(-4,0,2) dan norm −A.
+66. Cari norma A=(-4,0,2) dan norma −A.
 
-67. Untuk A=(1,3),B=(4,2), cari norm(A+B)², norm(A−B)² dan verifikasi identitas selisih.
+67. Untuk A=(1,3),B=(4,2), cari norma(A+B)², norma(A−B)² dan verifikasi identitas selisih.
 
-68. Untuk A=(-2,5),B=(3,1), cari norm(A+B)², norm(A−B)² dan verifikasi identitas selisih.
+68. Untuk A=(-2,5),B=(3,1), cari norma(A+B)², norma(A−B)² dan verifikasi identitas selisih.
 
-69. Untuk A=(3,-2),B=(-4,-3), cari norm(A+B)², norm(A−B)² dan verifikasi identitas selisih.
+69. Untuk A=(3,-2),B=(-4,-3), cari norma(A+B)², norma(A−B)² dan verifikasi identitas selisih.
 
-70. Untuk A=(-3,-4),B=(2,5), cari norm(A+B)², norm(A−B)² dan verifikasi identitas selisih.
+70. Untuk A=(-3,-4),B=(2,5), cari norma(A+B)², norma(A−B)² dan verifikasi identitas selisih.
 
-71. Untuk A=(2,7),B=(2,1), cari norm(A+B)², norm(A−B)² dan verifikasi identitas selisih.
+71. Untuk A=(2,7),B=(2,1), cari norma(A+B)², norma(A−B)² dan verifikasi identitas selisih.
 
 72. A=(3,4); cari dua vektor tegak lurus sama panjang; apakah tegak lurus pada 2A juga?
 
@@ -48759,15 +49299,15 @@ Tuliskan tiap komponen dan periksa penyebut; jika istilah "tegak lurus" digunaka
 
 77. A=(1,2); cari dua vektor tegak lurus sama panjang; apakah tegak lurus pada 2A juga?
 
-78. P=(1,3),Q=(4,7),M=(5,1). Cari dua N sehingga MN⊥PQ dan panjang equal.
+78. P=(1,3),Q=(4,7),M=(5,1). Cari dua N sehingga MN⊥PQ dan panjang sama.
 
-79. P=(2,1),Q=(6,2),M=(-3,4). Cari dua N sehingga MN⊥PQ dan panjang equal.
+79. P=(2,1),Q=(6,2),M=(-3,4). Cari dua N sehingga MN⊥PQ dan panjang sama.
 
-80. P=(-2,7),Q=(1,2),M=(3,-1). Cari dua N sehingga MN⊥PQ dan panjang equal.
+80. P=(-2,7),Q=(1,2),M=(3,-1). Cari dua N sehingga MN⊥PQ dan panjang sama.
 
-81. P=(4,4),Q=(4,8),M=(2,5). Cari dua N sehingga MN⊥PQ dan panjang equal.
+81. P=(4,4),Q=(4,8),M=(2,5). Cari dua N sehingga MN⊥PQ dan panjang sama.
 
-82. P=(1,2),Q=(5,2),M=(0,0). Cari dua N sehingga MN⊥PQ dan panjang equal.
+82. P=(1,2),Q=(5,2),M=(0,0). Cari dua N sehingga MN⊥PQ dan panjang sama.
 
 83. Uji PQ⊥MN: P=(1,2),Q=(4,6),M=(0,0),N=(4,-3).
 
@@ -48777,29 +49317,29 @@ Tuliskan tiap komponen dan periksa penyebut; jika istilah "tegak lurus" digunaka
 
 86. Uji PQ⊥MN: P=(0,0),Q=(1,4),M=(4,5),N=(8,4).
 
-87. A=(3,4),B=(2,1). Hitung c, projection, residual.
+87. A=(3,4),B=(2,1). Hitung c, proyeksi, vektor sisa.
 
-88. A=(5,-4),B=(2,-3). Hitung c, projection, residual.
+88. A=(5,-4),B=(2,-3). Hitung c, proyeksi, vektor sisa.
 
-89. A=(1,7),B=(3,2). Hitung c, projection, residual.
+89. A=(1,7),B=(3,2). Hitung c, proyeksi, vektor sisa.
 
-90. A=(-3,2),B=(2,5). Hitung c, projection, residual.
+90. A=(-3,2),B=(2,5). Hitung c, proyeksi, vektor sisa.
 
-91. A=(3,2),B=(-2,4). Hitung c, projection, residual.
+91. A=(3,2),B=(-2,4). Hitung c, proyeksi, vektor sisa.
 
-92. A=(3,4),B=(1,0). Hitung c, projection, residual.
+92. A=(3,4),B=(1,0). Hitung c, proyeksi, vektor sisa.
 
-93. A=(1,5),B=(0,2). Hitung c, projection, residual.
+93. A=(1,5),B=(0,2). Hitung c, proyeksi, vektor sisa.
 
-94. A=(0,0),B=(2,3). Hitung c, projection, residual.
+94. A=(0,0),B=(2,3). Hitung c, proyeksi, vektor sisa.
 
-95. A=(1,7),B=(0,0). Hitung c, projection, residual.
+95. A=(1,7),B=(0,0). Hitung c, proyeksi, vektor sisa.
 
-96. A=(1,2,3),B=(2,1,-1). Hitung c, projection, residual.
+96. A=(1,2,3),B=(2,1,-1). Hitung c, proyeksi, vektor sisa.
 
 97. Buktikan empat hukum penjumlahan vektor di R² dan R³.
 
-98. Buktikan distributivity (r+s)A dan r(A+B), scalar associativity.
+98. Buktikan distributivitas (r+s)A dan r(A+B), skalar associativity.
 
 99. Buktikan cA−cB=c(A−B).
 
@@ -48809,9 +49349,9 @@ Tuliskan tiap komponen dan periksa penyebut; jika istilah "tegak lurus" digunaka
 
 102. Apa beda A−B dan B−A?
 
-103. Vektor velocity relatif medium (60,80) dan medium ground (20,0). Resultant speed?
+103. Vektor velocity relatif medium (60,80) dan medium ground (20,0). Resultan speed?
 
-104. Buktikan translasi isometry dan invers.
+104. Buktikan translasi isometri dan invers.
 
 105. Buktikan T_A∘T_B=T_{A+B}.
 
@@ -48825,21 +49365,21 @@ Tuliskan tiap komponen dan periksa penyebut; jika istilah "tegak lurus" digunaka
 
 110. Buktikan R_O∘T_A∘R_O^{-1}=T_{−A}.
 
-111. Plot refleksi Sx and Sy of (−2,7),(5,−3).
+111. Gambarkan refleksi Sx and Sy of (−2,7),(5,−3).
 
-112. Buktikan Sx dan Sy isometry serta fixed sets.
+112. Buktikan Sx dan Sy isometri serta tetap sets.
 
 113. Translasi T_A titik-titik tetap? Refleksi R_Q?
 
 114. Buktikan translasi lingkaran/cakram dari titik asal ke A dua arah.
 
-115. Buktikan refleksi R_Q of lingkaran pusat P has pusat 2Q−P and unchanged radius.
+115. Buktikan refleksi R_Q of lingkaran pusat P has pusat 2Q−P and tidak berubah jari-jari.
 
-116. Dalam 3D tunjukkan T_A dan R_Q isometry, komposisi sama.
+116. Dalam 3D tunjukkan T_A dan R_Q isometri, komposisi sama.
 
 117. Permukaan bola pusat C=(1,−2,3) radius4 reflected through Q=(−1,1,2). New pusat?
 
-118. Tuliskan A=(−3,5) via basis E1,E2 and plot A+2E1,A+3E2,A+2E1+3E2.
+118. Tuliskan A=(−3,5) via basis E1,E2 and gambarkan A+2E1,A+3E2,A+2E1+3E2.
 
 119. Axis-terselaraskan persegi bawah-left A=(2,−1), side3, dilate2. Corners?
 
@@ -48849,11 +49389,11 @@ Tuliskan tiap komponen dan periksa penyebut; jika istilah "tegak lurus" digunaka
 
 122. Mixed skala 2D (ax,by), 3D (ax,by,cz), factors?
 
-123. Prove SP1–4 in 2D and nD.
+123. Buktikan SP1–4 in 2D and nD.
 
-124. Prove (A+B)² and (A+B)·(A−B).
+124. Buktikan (A+B)² and (A+B)·(A−B).
 
-125. Buktikan dot hukum pembatalan tak berlaku dengan A tak nol.
+125. Buktikan hasil kali titik hukum pembatalan tak berlaku dengan A tak nol.
 
 126. Jika A·X=0, apa A·(B+X)?
 
@@ -48861,11 +49401,11 @@ Tuliskan tiap komponen dan periksa penyebut; jika istilah "tegak lurus" digunaka
 
 128. Buktikan geometris tegak lurus jika dan hanya jika aljabar for tak nol A,B.
 
-129. Zero vector dot every vector=0. Geometris tegak lurus sinar?
+129. Vektor nol hasil kali titik every vektor=0. Geometris tegak lurus sinar?
 
-130. A⊥B and A⊥C, then A⊥B+C?
+130. A⊥B and A⊥C, maka A⊥B+C?
 
-131. A⊥B and c scalar. Prove A⊥cB.
+131. A⊥B and c skalar. Buktikan A⊥cB.
 
 132. Buktikan analytic Pythagoras.
 
@@ -48875,27 +49415,27 @@ Tuliskan tiap komponen dan periksa penyebut; jika istilah "tegak lurus" digunaka
 
 135. Derive semua perpendiculars to (a,b)≠0.
 
-136. Buktikan projection rumus.
+136. Buktikan proyeksi rumus.
 
 137. Why c not selalu bertanda projected panjang?
 
-138. Show projection onto kB unchanged vector k≠0.
+138. Show proyeksi onto kB tidak berubah vektor k≠0.
 
-139. Buktikan projection titik terdekat.
+139. Buktikan proyeksi titik terdekat.
 
 140. A projects garis to c<0, nearest on sinar t≥0?
 
-141. Wind W=(5,−3), desired B=(0,1). Along/cross komponen?
+141. Wind W=(5,−3), desired B=(0,1). Sepanjang/silang komponen?
 
 ##### 8. Evaluasi mandiri
 
-1. A=(1,3),B=(4,2); jumlah and dot?
+1. A=(1,3),B=(4,2); jumlah and hasil kali titik?
 
-2. A=(-2,5),B=(3,1); jumlah and dot?
+2. A=(-2,5),B=(3,1); jumlah and hasil kali titik?
 
-3. A=(3,-2),B=(-4,-3); jumlah and dot?
+3. A=(3,-2),B=(-4,-3); jumlah and hasil kali titik?
 
-4. A=(-3,-4),B=(2,5); jumlah and dot?
+4. A=(-3,-4),B=(2,5); jumlah and hasil kali titik?
 
 5. Cari tegak lurus A=(4,7) panjang sama.
 
@@ -48903,13 +49443,13 @@ Tuliskan tiap komponen dan periksa penyebut; jika istilah "tegak lurus" digunaka
 
 7. Cari tegak lurus A=(0,4) panjang sama.
 
-8. A=(2,5),B=(3,1), projection?
+8. A=(2,5),B=(3,1), proyeksi?
 
-9. A=(4,-2),B=(0,3), projection?
+9. A=(4,-2),B=(0,3), proyeksi?
 
-10. A=(1,2),B=(0,0), projection?
+10. A=(1,2),B=(0,0), proyeksi?
 
-11. Buktikan distributivity scalar terhadap jumlah.
+11. Buktikan distributivitas skalar terhadap jumlah.
 
 12. Vektor A+B jajargenjang degenerat kapan?
 
@@ -48923,21 +49463,21 @@ Tuliskan tiap komponen dan periksa penyebut; jika istilah "tegak lurus" digunaka
 
 17. Lingkaran pusat (4,−1), reflect titik asal.
 
-18. A tak nol, normalize A/||A||; norm?
+18. A tak nol, normalize A/||A||; norma?
 
 19. Buktikan SP3.
 
-20. Buktikan jika dan hanya jika dot zero dan norm(A+B)=norm(A−B).
+20. Buktikan jika dan hanya jika hasil kali titik nol dan norma(A+B)=norma(A−B).
 
-21. Dot zero bila salah satu vector zero; tegak lurus sinar-sinar?
+21. Dot nol bila salah satu vektor nol; tegak lurus sinar-sinar?
 
 22. Buktikan jajargenjang kuadrat identitas.
 
 23. Jika A⊥B tak nol dan xA+yB=0, apa x,y?
 
-24. Bedakan coefficient projection c dan bertanda projected panjang.
+24. Bedakan coefficient proyeksi c dan bertanda projected panjang.
 
-25. Buktikan projection residual ortogonal.
+25. Buktikan proyeksi vektor sisa ortogonal.
 
 ##### 9. Pembahasan latihan
 
@@ -49011,31 +49551,31 @@ Tuliskan tiap komponen dan periksa penyebut; jika istilah "tegak lurus" digunaka
 
 35. $(5,5)$; invers $T_{(-4,-2)}$.
 
-36. $2Q-P=(7,1)$, fixed hanya Q.
+36. $2Q-P=(7,1)$, tetap hanya Q.
 
 37. $(1,6)$; invers $T_{(-3,-1)}$.
 
-38. $2Q-P=(8,-3)$, fixed hanya Q.
+38. $2Q-P=(8,-3)$, tetap hanya Q.
 
 39. $(-1,-5)$; invers $T_{(4,3)}$.
 
-40. $2Q-P=(-11,-4)$, fixed hanya Q.
+40. $2Q-P=(-11,-4)$, tetap hanya Q.
 
 41. $(-1,1)$; invers $T_{(-2,-5)}$.
 
-42. $2Q-P=(7,14)$, fixed hanya Q.
+42. $2Q-P=(7,14)$, tetap hanya Q.
 
 43. $(4,8)$; invers $T_{(-2,-1)}$.
 
-44. $2Q-P=(2,-5)$, fixed hanya Q.
+44. $2Q-P=(2,-5)$, tetap hanya Q.
 
 45. $(3,6)$; invers $T_{(-2,-4)}$.
 
-46. $2Q-P=(3,6)$, fixed hanya Q.
+46. $2Q-P=(3,6)$, tetap hanya Q.
 
 47. $(3,2)$; invers $T_{(-3,-2)}$.
 
-48. $2Q-P=(6,4)$, fixed hanya Q.
+48. $2Q-P=(6,4)$, tetap hanya Q.
 
 49. $T_{rA}=T_{(6,-10)}$.
 
@@ -49083,17 +49623,17 @@ Tuliskan tiap komponen dan periksa penyebut; jika istilah "tegak lurus" digunaka
 
 71. $80$, $36$; selisih $44=4(11)$.
 
-72. $(-4,3)$ dan $(4,-3)$, norms equal, dot0. Yes, dot terhadap 2A=2dot(A,B)=0.
+72. $(-4,3)$ dan $(4,-3)$, norma sama, hasil kali titik0. Yes, hasil kali titik terhadap 2A=2dot(A,B)=0.
 
-73. $(-5,-2)$ dan $(5,2)$, norms equal, dot0. Yes, dot terhadap 2A=2dot(A,B)=0.
+73. $(-5,-2)$ dan $(5,2)$, norma sama, hasil kali titik0. Yes, hasil kali titik terhadap 2A=2dot(A,B)=0.
 
-74. $(-8,0)$ dan $(8,0)$, norms equal, dot0. Yes, dot terhadap 2A=2dot(A,B)=0.
+74. $(-8,0)$ dan $(8,0)$, norma sama, hasil kali titik0. Yes, hasil kali titik terhadap 2A=2dot(A,B)=0.
 
-75. $(0,6)$ dan $(0,-6)$, norms equal, dot0. Yes, dot terhadap 2A=2dot(A,B)=0.
+75. $(0,6)$ dan $(0,-6)$, norma sama, hasil kali titik0. Yes, hasil kali titik terhadap 2A=2dot(A,B)=0.
 
-76. $(3,-4)$ dan $(-3,4)$, norms equal, dot0. Yes, dot terhadap 2A=2dot(A,B)=0.
+76. $(3,-4)$ dan $(-3,4)$, norma sama, hasil kali titik0. Yes, hasil kali titik terhadap 2A=2dot(A,B)=0.
 
-77. $(-2,1)$ dan $(2,-1)$, norms equal, dot0. Yes, dot terhadap 2A=2dot(A,B)=0.
+77. $(-2,1)$ dan $(2,-1)$, norma sama, hasil kali titik0. Yes, hasil kali titik terhadap 2A=2dot(A,B)=0.
 
 78. $(1,4)$ dan $(9,-2)$; perpindahan ±(-4,3).
 
@@ -49105,13 +49645,13 @@ Tuliskan tiap komponen dan periksa penyebut; jika istilah "tegak lurus" digunaka
 
 82. $(0,4)$ dan $(0,-4)$; perpindahan ±(0,4).
 
-83. Displacements (3,4) dan (4,-3), dot0; ya.
+83. Vektor perpindahan (3,4) dan (4,-3), hasil kali titik0; ya.
 
-84. Displacements (1,2) dan (1,3), dot7; tidak.
+84. Vektor perpindahan (1,2) dan (1,3), hasil kali titik7; tidak.
 
-85. Displacements (3,0) dan (0,5), dot0; ya.
+85. Vektor perpindahan (3,0) dan (0,5), hasil kali titik0; ya.
 
-86. Displacements (1,4) dan (4,-1), dot0; ya.
+86. Vektor perpindahan (1,4) dan (4,-1), hasil kali titik0; ya.
 
 87. $c=2, P=(4,2), E=(-1,2)$; $E\cdot B=0$.
 
@@ -49163,13 +49703,13 @@ Tuliskan tiap komponen dan periksa penyebut; jika istilah "tegak lurus" digunaka
 
 111. Sx: (−2,−7),(5,3). Sy: (2,7),(−5,−3).
 
-112. Kuadrat differences unchanged. Sx fixed jika dan hanya jika y=0; Sy jika dan hanya jika x=0.
+112. Kuadrat differences tidak berubah. Sx tetap jika dan hanya jika y=0; Sy jika dan hanya jika x=0.
 
-113. T_A semua jika A=0, none jika A≠0. R_Q only Q.
+113. T_A semua jika A=0, none jika A≠0. R_Q hanya Q.
 
-114. Y=X+A, norm(Y−A)=normX. Kebalikan X=Y−A. Equality r lingkaran, inequality ≤r cakram.
+114. Y=X+A, norma(Y−A)=normX. Kebalikan X=Y−A. Equality r lingkaran, inequality ≤r cakram.
 
-115. R_Q preserves jarak; invers itself gives both inklusi.
+115. R_Q preserves jarak; invers itself menghasilkan keduanya inklusi.
 
 116. Sama selisih algebra with three coordinates; sama invers and komposisi.
 
@@ -49183,55 +49723,55 @@ Tuliskan tiap komponen dan periksa penyebut; jika istilah "tegak lurus" digunaka
 
 121. Absolute factor1/||A||, product1, A≠0.
 
-122. ab,abc untuk positive factors, bukti grid in 8.3 A and 9.1.
+122. ab,abc untuk positif factors, bukti grid in 8.3 A and 9.1.
 
-123. Per komponen komutativitas/distributivity/scalar factoring. Jumlah squares tak negatif, zero jika dan hanya jika each0.
+123. Per komponen komutativitas/distributivitas/skalar factoring. Jumlah kuadrat tak negatif, nol jika dan hanya jika each0.
 
-124. Distribute four terms and use SP1; cross terms add for first, cancel for second.
+124. Distribute four suku-suku and use SP1; suku-suku silang add for first, saling menghapus for second.
 
-125. A=(1,0),B=(2,1),C=(2,−8), both dots2 while B≠C.
+125. A=(1,0),B=(2,1),C=(2,−8), keduanya hasil kali titiks2 while B≠C.
 
 126. A·B+A·X=A·B.
 
-127. Squares difference4A·B; norm tak negatif.
+127. Kuadrat difference4A·B; norma tak negatif.
 
-128. A lies on mediator of B,−B jika dan hanya jika berjarak sama; equal norms jumlah/selisih; expansion gives dot0.
+128. A lies on mediator of B,−B jika dan hanya jika berjarak sama; norma sama jumlah/selisih; expansion menghasilkan hasil kali titik0.
 
-129. No sinar defined; ortogonal algebraically only.
+129. No sinar defined; ortogonal algebraically hanya.
 
-130. Dot linear, equals0; resultant zero only aljabar relation.
+130. Dot linear, sama dengan nol; resultan nol hanya aljabar relasi.
 
-131. A·cB=c A·B=0, geometris only if cB tak nol.
+131. A·cB=c A·B=0, geometris hanya jika cB tak nol.
 
-132. Expand norm(A+B)²=S+2dot, dot0 gives jumlah squares.
+132. Ekspansikan norma(A+B)²=S+2dot, hasil kali titik0 menghasilkan jumlah kuadrat.
 
-133. Add kuadrat expansions; cross terms cancel, diagonal squares twice jumlah sisi kuadrat.
+133. Jumlahkan dua hasil ekspansi kuadrat; suku-suku silang saling menghapus, diagonal kuadrat dua kali jumlah kuadrat sisi.
 
-134. Dot with A then B: x||A||²=0,y||B||²=0, so x=y=0.
+134. Ambil hasil kali titik dengan A lalu B: x||A||²=0,y||B||²=0, sehingga x=y=0.
 
-135. Condition au+bv=0, solve one coordinate; solutions t(−b,a).
+135. Dari syarat au+bv=0, selesaikan satu koordinat; solusinya t(−b,a).
 
-136. (A−cB)·B=0, solve c=A·B/(B·B), den positive jika dan hanya jika B≠0, substitusikan.
+136. (A−cB)·B=0, selesaikan c=A·B/(B·B), penyebut positif jika dan hanya jika B≠0, substitusikan.
 
-137. If B not unit, c multiplies B; bertanda panjang c||B||. If unit, equal.
+137. Jika B bukan vektor satuan, c multiplies B; bertanda panjang c||B||. Jika B vektor satuan, keduanya sama.
 
-138. Coefficient becomes c/k; keluaran sama cB.
+138. Koefisien menjadi c/k; keluaran sama cB.
 
-139. Residual E ortogonal B, norm(A−tB)²=||E||²+(c−t)²||B||², minimum at c.
+139. Vektor sisa E ortogonal B, norma(A−tB)²=||E||²+(c−t)²||B||², minimum saat t=c.
 
-140. Titik asal via minimizing persegi; constrained projection differs.
+140. Titik asal karena kuadrat jarak minimum dicapai di sana; kendala sinar membatasi hasil proyeksi.
 
-141. (0,−3), (5,0), bertanda panjang−3, headwind.
+141. (0,−3), (5,0), bertanda panjang−3, angin berlawanan arah perjalanan.
 
 ##### 10. Pembahasan evaluasi
 
-1. $(5,5)$, dot 10.
+1. $(5,5)$, hasil kali titik 10.
 
-2. $(1,6)$, dot -1.
+2. $(1,6)$, hasil kali titik -1.
 
-3. $(-1,-5)$, dot -6.
+3. $(-1,-5)$, hasil kali titik -6.
 
-4. $(-1,1)$, dot -26.
+4. $(-1,1)$, hasil kali titik -26.
 
 5. $(-7,4)$.
 
@@ -49243,41 +49783,41 @@ Tuliskan tiap komponen dan periksa penyebut; jika istilah "tegak lurus" digunaka
 
 9. $c=\frac{-2}{3}$, $P=(0,-2)$.
 
-10. Undefined, B=0.
+10. Tidak terdefinisi karena B=0.
 
-11. Per coordinate r(aᵢ+bᵢ)=raᵢ+rbᵢ.
+11. Pada setiap komponen r(aᵢ+bᵢ)=raᵢ+rbᵢ.
 
 12. A,B segaris atau salah satu nol.
 
-13. Selisih after adding sama vector unchanged.
+13. Selisih sesudah penambahan vektor yang sama tidak berubah.
 
-14. (−3,5), fixed Q.
+14. (−3,5), tetap Q.
 
 15. T_{(6,−9)}.
 
 16. T_{(−2,−4)}.
 
-17. Pusat (−4,1), radius unchanged.
+17. Pusat (−4,1), jari-jari tidak berubah.
 
 18. 1.
 
 19. (cA)·B=∑caᵢbᵢ=c∑aᵢbᵢ.
 
-20. Selisih kuadrat 4dot; tak negatif norms.
+20. Selisih kuadrat 4dot; tak negatif norma.
 
-21. Tidak proper, zero vector no sinar.
+21. Tidak ada sudut geometris: vektor nol tidak menentukan sinar.
 
-22. Expand norm jumlah and selisih; cross terms cancel.
+22. Ekspansikan norma jumlah dan selisih; suku-suku silang saling menghapus.
 
-23. Keduanya 0 dengan dot terhadap A dan B.
+23. Keduanya 0 dengan hasil kali titik terhadap A dan B.
 
 24. c=(A·B)/||B||²; bertanda panjang c||B||.
 
-25. Substitusikan c into (A−cB)·B, result A·B−A·B=0.
+25. Substitusikan c ke (A−cB)·B, hasilnya A·B−A·B=0.
 
 ##### 11. Gerbang penguasaan
 
-Sasaran 20/25, benar soal arah, zero vector, hukum pembatalan, invers dan projection. R8 §§10.1–10.4 dan R1 §9.2 seluruh halaman dan latihan dibaca, termasuk tiga-dimensional exercise akhir. R8 §§10.5–10.7 dan R1 §§10.3–10.4 tetap terbuka sampai naskah garis/bidang dan latihan lengkap tersedia.
+Sasaran 20/25, benar soal arah, vektor nol, hukum pembatalan, invers dan proyeksi. R8 §§10.1–10.4 dan R1 §9.2 seluruh halaman dan latihan dibaca, termasuk latihan akhir tiga dimensi. R8 §§10.5–10.7 dan R1 §§10.3–10.4 tetap terbuka sampai naskah garis/bidang dan latihan lengkap tersedia.
 
 #### Bab 9.2 B — Garis parametrik, persamaan normal dan bidang 3D
 
@@ -49287,18 +49827,37 @@ Sasaran 20/25, benar soal arah, zero vector, hukum pembatalan, invers dan projec
 
 | Istilah | Asal | Definisi dan status |
 |---|---|---|
-| Sejajar (*sejajar*) | Yunani *para* (di samping), *semuaēlōn* (satu sama lain). | Untuk arah tak nol, salah satu kelipatan tak nol lainnya; untuk garis bidang dapat juga berimpit sesuai konvensi R1/R8. |
+| Sejajar (*parallel*) | Yunani *para* (di samping), *allēlōn* (satu sama lain). | Dua arah tak nol saling sejajar jika salah satunya adalah kelipatan tak nol dari arah lainnya. Dalam konvensi R1/R8, garis yang berimpit juga dapat disebut sejajar. |
 | Parametrik | *Parameter*, Yunani *para*, *metron*. | Bentuk yang memberi setiap titik dengan nilai t dari domain. |
-| Intersep | Latin *intercipere*, memotong. | Perpotongan dengan sumbu/axis yang ditentukan. |
+| Intersep | Latin *intercipere*, memotong. | Perpotongan dengan sumbu koordinat yang ditentukan. |
 | Determinan | Latin *determinare*, membatasi/menentukan. | Untuk dua vektor 2D, ad−bc mengukur apakah keduanya saling kelipatan. |
 | Normal | Latin *norma*, siku tukang. | Vektor tak nol tegak lurus arah garis atau seluruh arah suatu bidang. |
 | Persamaan implisit | Latin *implicare*, melipat bersama. | Persamaan yang menggambarkan himpunan solusi tanpa parameter eksplisit. |
-| Bidang | Dalam bahasa Inggris *bidang*, Latin *planus*, datar. | Di ruang R³, himpunan titik yang memenuhi satu linear persamaan tidak degenerat. |
+| Bidang (*plane*) | Latin *planus*, datar. | Di ruang tiga dimensi, himpunan titik yang memenuhi satu persamaan linear tidak degenerat. |
 | Hyperplane | Yunani *hyper*, di atas/melebihi. | Generalisasi bidang dari satu syarat linear dalam n-dimensi. |
 
-Dua displacement tak nol A,B sejajar jika dan hanya jika A=cB untuk scalar c≠0; c>0 sama arah, c<0 berlawanan. Jika A=cB maka B=A/c, relasi symmetric. Jika B=dC, A=cdC, sehingga transitive. Untuk located vectors PQ,MN, bandingkan Q−P dan N−M. Definisi tidak berubah jika titik ujung dibalik, sebab hanya mengganti tanda faktor. Jika salah satu displacement nol, tidak memiliki arah; relasi sejajar geometris bukan didefinisikan melalui “0 selalu kelipatan”. 
+Dua vektor perpindahan tak nol $A,B$ sejajar jika dan hanya jika $A=cB$ untuk suatu skalar $c\ne0$. Jika $c>0$, keduanya searah; jika $c<0$, berlawanan arah.
 
-Untuk A=(a,b), B=(c,d) tak nol, $A\parallel B$ jika dan hanya jika $ad-bc=0$. A=λB langsung memberi $\lambda cd-\lambda dc=0$. Kebalikan: jika c≠0, λ=a/c, dari ad=bc diperoleh b=λd; jika c=0 dan d≠0, ad=0 memaksa a=0, λ=b/d. Karena A≠0, λ≠0. Jangan gunakan pembagian c ketika c=0. Determinan zero condition ini tepat untuk arah tak nol, bukan klaim sudut 0 dalam segala kasus. Di R³, perlu cek semua minor pairs atau scalar multiple komponen, tidak hanya satu ad−bc.
+Sifat ini simetris, karena $A=cB$ memberi $B=A/c$. Sifatnya juga transitif: jika $B=dC$, maka $A=cdC$.
+
+Untuk panah terletak $PQ$ dan $MN$, bandingkan perpindahannya, yaitu $Q-P$ dan $N-M$. Membalik urutan ujung hanya mengganti tanda faktor. Vektor nol tidak mempunyai arah geometris; jangan mendefinisikan kesejajaran geometris berdasarkan anggapan bahwa nol adalah kelipatan setiap vektor.
+
+Untuk $A=(a,b)$ dan $B=(c,d)$ yang keduanya tak nol, berlaku
+
+```math
+A\parallel B\quad\Longleftrightarrow\quad ad-bc=0.
+```
+
+Bukti maju: jika $A=\lambda B$, berarti $a=\lambda c,b=\lambda d$. Jadi $ad-bc=\lambda cd-\lambda dc=0$.
+
+Bukti balik: anggap $ad-bc=0$.
+
+- Jika $c\ne0$, pilih $\lambda=a/c$. Dari $ad=bc$ diperoleh $b=\lambda d$.
+- Jika $c=0$, maka $d\ne0$ karena $B$ tak nol. Persamaan $ad=0$ memberi $a=0$. Pilih $\lambda=b/d$.
+
+Pada kedua kasus, $\lambda\ne0$ karena $A\ne0$. Jadi $A=\lambda B$. Jangan membagi dengan $c$ tanpa memeriksa kasus $c=0$.
+
+Dalam tiga dimensi, periksa seluruh pasangan minor atau kesebandingan semua komponen; satu persamaan $ad-bc=0$ saja tidak cukup.
 
 ![Parameter garis dan normal](books/basic-math/geometry/assets/parametric-normal.svg)
 
@@ -49308,19 +49867,57 @@ Garis analitik melalui P dengan arah A≠0:
 L(P,A)=\{P+tA:t\in\mathbb R\}.
 ```
 
-Jika P=(p,q),A=(a,b), koordinat $x(t)=p+ta,y(t)=q+tb$. Pada titik asal, P=O; garis melalui titik lain ialah translasi dari garis titik asal. t boleh negatif, nol positif; untuk sinar t≥0, untuk segment menuju P+A, t∈[0,1]. Jika diberikan P,Q berbeda, pilih A=Q−P. 
-     
-Ganti A dengan cA (c≠0) menghasilkan garis sama karena s=ct memetakan seluruh real bijektif, tetapi parameter berbeda. Jika pangkal P' berada pada garis, P'=P+t₀A, maka $P'+sA=P+(s+t₀)A$, garis sama. Jika arah berbeda yang bukan scalar multiple, dua garis tidak sejajar. Di 2D, dua garis dengan arah sejajar bisa berimpit jika titik salah satu berada di lainnya, atau tidak berpotongan. Di 3D, dua garis tak sejajar belum tentu berpotongan (miring), jadi teorema bidang jangan diterapkan blindly.
-     
-Contoh A=(1,−5),P=(−3,4), parameter $x=-3+t,y=4-5t$; t=1 gives (−2,−1). R1 hlm.238 salah konsistensi arah (1,−5) dan (1,−1); jika dipilih (1,−1) modelnya garis lain. Tetapkan arah pertama dan hitung sesuai definisi. 
+Jika $P=(p,q)$ dan $A=(a,b)$, koordinat titik pada garis adalah
 
-Jika model partikel velocity A (unit panjang/waktu) mulai di P at time0, posisi $P+tA$. Speed $\|A\|$ unit panjang/waktu. cA>0 memperbesar speed faktor c, menelusuri global garis yang sama; arah berlawanan bila c<0. Tetapi jika hanya waktu masa depan t≥0, jalur fisik hanya sinar dan c<0 menghasilkan sinar lain. c=0 benda diam, bukan garis. Untuk time-varying velocity, linear parameter model tidak berlaku.
+```math
+x(t)=p+ta,\qquad y(t)=q+tb.
+```
+
+Garis yang melalui titik asal adalah kasus khusus $P=O$. Garis melalui titik lain dapat diperoleh melalui translasi.
+
+Parameter $t$ pada garis lengkap mengambil semua nilai real: negatif, nol, dan positif. Untuk sinar, gunakan $t\ge0$. Untuk ruas menuju $P+A$, gunakan $0\le t\le1$. Jika diberikan dua titik berbeda $P,Q$, pilih arah $A=Q-P$.
+     
+Mengganti arah $A$ dengan $cA$, untuk $c\ne0$, menghasilkan garis yang sama. Alasannya, $s=ct$ bergerak melalui semua bilangan real saat $t$ bergerak melalui semua bilangan real. Yang berubah hanyalah parameterisasinya.
+
+Jika titik pangkal baru $P'$ sudah berada pada garis, terdapat $t_0$ sehingga $P'=P+t_0A$. Maka
+
+```math
+P'+sA=P+(s+t_0)A.
+```
+
+Karena $s+t_0$ mengambil semua nilai real, himpunan titiknya tetap sama.
+
+Dalam bidang, dua garis dengan arah sejajar berimpit atau tidak berpotongan. Untuk membedakan keduanya, periksa apakah pangkal garis kedua berada pada garis pertama. Dua garis bidang yang tidak sejajar pasti berpotongan. Dalam ruang tiga dimensi, dua garis tak sejajar masih mungkin tidak berpotongan, yaitu garis bersilangan.
+     
+Contoh: $P=(-3,4)$ dan $A=(1,-5)$. Persamaan parameternya $x=-3+t,\ y=4-5t$. Untuk $t=1$, hasilnya $(-2,-1)$.
+
+Catatan sumber: R1 hlm. 238 menggunakan arah $(1,-5)$ lalu $(1,-1)$ secara tidak konsisten. Jika arah kedua dipilih, garisnya berbeda. Kita memakai arah pertama sesuai definisi.
+
+**Model partikel.** Jika suatu partikel berangkat dari $P$ pada waktu nol dengan kecepatan tetap $A$ (satuan panjang per waktu), posisinya pada waktu $t$ adalah $P+tA$. Kelajuannya $\|A\|$.
+
+Mengalikan kecepatan dengan skalar $c>0$ memperbesar atau memperkecil kelajuan dengan faktor $c$, tanpa mengubah garis lintasan lengkap. Untuk $c<0$, arahnya terbalik. Jika hanya waktu masa depan yang diizinkan, $t\ge0$, lintasan fisik hanya merupakan sinar, dan faktor negatif menghasilkan sinar berlawanan.
+
+Jika $c=0$, partikel diam. Jika kecepatan berubah terhadap waktu, model linear $P+tA$ tidak berlaku secara umum.
 
 ##### 2. Intersep dan perpotongan
 
-Untuk garis P+tA, x-axis y=0. Jika b≠0, t=−q/b dan x=p−aq/b. Jika b=0,q=0, garis itu x-axis (seluruh garis berpotongan), bukan satu titik; jika b=0,q≠0, tidak berpotongan. Analog y-axis: a≠0 memberi t=−p/a dan y=q−bp/a. Kalau a=0,p=0, coincide y-axis; kalau a=0,p≠0, tidak memotong y-axis. 
+**Intersep sumbu x.** Pada garis $P+tA$, tetapkan $y=q+tb=0$.
+
+- Jika $b\ne0$, maka $t=-q/b$ dan intersepnya mempunyai koordinat $x=p-aq/b$.
+- Jika $b=0$ dan $q=0$, seluruh garis berimpit dengan sumbu $x$.
+- Jika $b=0$ dan $q\ne0$, tidak ada intersep sumbu $x$.
+
+**Intersep sumbu y.** Tetapkan $x=p+ta=0$.
+
+- Jika $a\ne0$, maka $t=-p/a$ dan $y=q-bp/a$.
+- Jika $a=0$ dan $p=0$, garis berimpit dengan sumbu $y$.
+- Jika $a=0$ dan $p\ne0$, tidak ada intersep sumbu $y$.
      
-Contoh P=(2,1),Q=(−1,5), A=(−3,4). At y=0: t=−1/4, x=11/4. At x=0: t=2/3, y=11/3. Dua intersep berbeda cukup untuk sketsa garis. Jika titik asal menjadi satu-satunya intersep kedua sumbu pada garis nonaxis, pilih t berbeda untuk titik kedua. 
+Contoh: $P=(2,1)$, $Q=(-1,5)$, sehingga $A=Q-P=(-3,4)$.
+
+Untuk intersep sumbu $x$, ambil $y=0$. Diperoleh $t=-1/4$ dan titik $(11/4,0)$. Untuk intersep sumbu $y$, ambil $x=0$. Diperoleh $t=2/3$ dan titik $(0,11/3)$.
+
+Dua intersep berbeda cukup untuk menggambar garis. Bila kedua intersep berada di titik asal dan garis bukan sumbu koordinat, pilih parameter lain untuk mendapatkan titik kedua.
      
 Dua garis $P+tA$ dan $Q+sB$ berpotongan jika dan hanya jika ada t,s real memenuhi
 
@@ -49328,51 +49925,107 @@ Dua garis $P+tA$ dan $Q+sB$ berpotongan jika dan hanya jika ada t,s real memenuh
 ta-sc=q_x-p_x,\quad tb-sd=q_y-p_y
 ```
 
-dengan A=(a,b),B=(c,d); koefisien matriks determinan $bc-ad$. Jika A dan B tidak sejajar, ad−bc≠0, sistem punya solusi unik (Bab 4.5 tentang eliminasi); jadi perpotongan exactly one in bidang. Jika determinan nol: either none or sama garis; uji apakah Q−P kelipatan A. Bukti korespondensi: setiap solusi parameter menghasilkan titik bersama; setiap titik bersama punya parameter di masing-masing garis. 
-     
-Contoh L₁=(0,2)+t(2,1), L₂=(5,0)+s(−1,2). Persamaan 2t+s=5, t−2s=−2. Dari s=5−2t, substitusi t−10+4t=−2, 5t=8 sehingga t=8/5, s=9/5. Titik (16/5,18/5) pada kedua garis. Untuk model dua partikel yang mulai pada t=s=0 dan velocity A,B, perpotongan path belum menjamin encounter: perlu t=s≥0 (dan unit waktu sama), sementara contoh ini t≠s.
+Di sini $A=(a,b)$, $B=(c,d)$, dan determinan matriks koefisiennya adalah $bc-ad$.
 
-Jika parameter salah satu negatif, perpotongan berada pada extension sebelum waktu awal. Gunakan istilah "potensial perpotongan lintasan", bukan collision pasti; soal sumber 7–10 diadaptasi menjadi particle geometry abstrak.
+Jika kedua arah tidak sejajar, $ad-bc\ne0$. Sistem mempunyai satu solusi unik, sebagaimana dibahas dalam eliminasi pada Bab 4.5. Jadi kedua garis pada bidang memiliki tepat satu titik perpotongan.
+
+Jika determinan nol, arah kedua garis sejajar. Periksa apakah $Q-P$ merupakan kelipatan $A$: jika ya, kedua garis berimpit; jika tidak, keduanya tidak berpotongan.
+
+Kesetaraan dengan masalah parameter berlaku dua arah. Setiap pasangan parameter yang memenuhi sistem menghasilkan satu titik bersama. Sebaliknya, setiap titik bersama mempunyai suatu parameter di masing-masing garis.
+     
+**Contoh.** Misalkan dua garis
+
+```math
+L_1=(0,2)+t(2,1),\qquad L_2=(5,0)+s(-1,2).
+```
+
+Samakan kedua koordinat:
+
+```math
+2t+s=5,\qquad t-2s=-2.
+```
+
+Dari persamaan pertama, $s=5-2t$. Substitusi ke persamaan kedua menghasilkan $5t=8$, sehingga $t=8/5$ dan $s=9/5$. Titik perpotongannya $(16/5,18/5)$.
+
+Jika kedua garis menampilkan model lintasan partikel yang dimulai pada waktu nol, perpotongan lintasan tersebut tidak menjamin keduanya bertemu secara fisik. Untuk pertemuan, diperlukan waktu yang sama, yaitu $t=s\ge0$, dengan satuan waktu yang sesuai. Pada contoh ini $t\ne s$.
+
+Parameter negatif menunjukkan bahwa titik perpotongan berada pada perpanjangan lintasan sebelum waktu awal. Latihan R1 nomor 7–10 diadaptasi sebagai geometri partikel abstrak, bukan prediksi tabrakan fisik.
 
 ##### 3. Garis dan circle
 
 ![Sekan, tangent dan external line](books/basic-math/geometry/assets/line-circle-intersections.svg)
 
-Untuk lingkaran pusat C, radius r>0, garis P+tA, A≠0. Substitusikan into $d(P+tA,C)^2=r^{2}$. Definisikan $U=P-C$. Expand hasil kali titik:
+Misalkan lingkaran berpusat $C$ dengan jari-jari $r>0$, serta garis parametrik $P+tA$ dengan $A\ne0$. Titik pada garis juga berada pada lingkaran tepat ketika
+
+```math
+d(P+tA,C)^2=r^2.
+```
+
+Definisikan $U=P-C$. Dengan ekspansi hasil kali titik, persamaan itu menjadi
 
 ```math
 \|A\|^{2}t^{2}+2(U\cdot A)t+\|U\|^{2}-r^{2}=0.
 ```
 
-Koefisien utama positive. Diskriminan 
+Karena $A\ne0$, koefisien utama persamaan kuadrat positif. Diskriminannya adalah
 
 ```math
 \Delta=4[(U\cdot A)^2-\|A\|^{2}(\|U\|^{2}-r^{2})].
 ```
 
-Jika positif ada dua real t distinct ⇒ dua titik; nol satu t ⇒ garis singgung; negatif tidak ada perpotongan. Parameter rumus:
+Jika $\Delta>0$, terdapat dua nilai parameter real yang berbeda; garis memotong lingkaran di dua titik. Jika $\Delta=0$, ada satu nilai parameter ganda dan garis menyinggung lingkaran. Jika $\Delta<0$, tidak ada perpotongan real.
+
+Rumus untuk parameter adalah
 
 ```math
 t=\frac{-U\cdot A\pm\sqrt{(U\cdot A)^2+\|A\|^{2}(r^{2}-\|U\|^{2})}}{\|A\|^{2}}.
 ```
 
-Setelah mendapatkan t, substitusikan back untuk titik. Jangan menukar akar t dengan koordinat x hanya jika a=1,p=0. Jika P di dalam cakram, $\|U\|\le r$, radikan tak negatif, jadi setidaknya satu perpotongan. P interior strict ⇒ radikan>0 ⇒ dua. P on batas gives one known t=0; jika U·A=0 juga t=0 double, garis singgung, jika not0 second titik. Ini bukti R1 soal18, termasuk semua batas branches dan pusat sembarang. 
+Setelah memperoleh parameter $t$, substitusikan kembali ke $P+tA$ untuk menemukan titik potong. Parameter tidak selalu sama dengan nilai koordinat $x$. Sebagai contoh, $x=t$ hanya jika komponen $x$ dari $P$ adalah nol dan komponen $x$ dari $A$ adalah 1.
+
+Jika $P$ berada dalam cakram, $\|U\|\le r$, radikan tidak negatif sehingga sekurang-kurangnya ada satu titik potong. Jika $P$ berada tepat di interior, $\|U\|<r$, radikan positif dan ada dua titik potong. Jika $P$ pada batas, $t=0$ adalah salah satu akar. Bila $U\cdot A=0$, akar itu ganda dan garis menyinggung; bila tidak nol, ada titik potong lain.
+
+Ini menjelaskan semua kasus batas pada latihan R1 nomor 18, termasuk pusat lingkaran yang bukan titik asal.
      
-Jarak minimum dari C ke garis (norm residual projection U onto A) juga mengklasifikasi: 
+Cara geometris: hitung jarak minimum dari pusat $C$ ke garis. Dengan proyeksi pada arah $A$, kuadrat jarak tersebut adalah
 
 ```math
 d_\perp^2=\|U\|^{2}-(U\cdot A)^2/\|A\|^{2},
 ```
 
-karena dari P closest parameter −(U·A)/‖A‖². Radikan $=\|A\|^{2}(r^{2}-d_\perp^{2})$. Jika $d_\perp>r$, garis tidak berpotongan dengan lingkaran. Jika $d_\perp=r$, garis menyinggung lingkaran. Jika $d_\perp<r$, ada dua titik potong. Dua cara — persamaan kuadrat aljabar dan bukti geometri dengan titik terdekat — memberikan hasil yang sama. 
+Parameter yang menghasilkan titik terdekat dari $C$ ialah
+
+```math
+t_*=-\frac{U\cdot A}{\|A\|^2}.
+```
+
+Radikan dalam rumus kuadrat dapat ditulis $\|A\|^2(r^2-d_\perp^2)$. Akibatnya:
+
+- Jika $d_\perp>r$, garis tidak berpotongan dengan lingkaran.
+- Jika $d_\perp=r$, garis menyinggung lingkaran.
+- Jika $d_\perp<r$, ada dua titik potong.
+
+Persamaan kuadrat dan bukti geometris memberikan klasifikasi yang sama.
 
 **Contoh 1.** Lingkaran titik asal r=5, garis (−4,3)+t(2,0). Substitusikan (−4+2t)²+9=25 ⇒ (−4+2t)²=16 ⇒ t=0,4; titik-titik (−4,3),(4,3). 
      
 **Contoh 2.** Lingkaran pusat (2,−1), r=1, garis (0,0)+t(1,0). Substitusikan (t−2)²+1=1⇒t=2, garis singgung (2,0).
      
-**Contoh 3.** Lingkaran titik asal r=2, garis (−5,0)+t(1,1), expanded $2t^{2}-10t+21=0$, discriminant100−168=−68, no real t. 
+**Contoh 3.** Lingkaran berpusat di titik asal dengan $r=2$, dan garis $(-5,0)+t(1,1)$.
+
+Setelah ekspansi, persamaan parameter adalah $2t^2-10t+21=0$. Diskriminannya $100-168=-68$. Karena negatif, tidak ada parameter real dan garis tidak berpotongan dengan lingkaran.
      
-**Koreksi R1 p242.** Untuk garis (−1,2)+t(3,−4), lingkaran r=2 pusat O, expansion $25t^{2}-22t+1=0$ memang benar; roots $\frac{22\pm\sqrt{384}}{50}=\frac{11\pm4\sqrt6}{25}$. Sumber lanjut salah mengganti 22 menjadi14 dan constant11 menjadi7. Cek dengan rumus quadratic atau product roots=1/25 dan jumlah=22/25. Titik-titik $( -1+3t,2-4t)$ evaluated on correct roots; not reconstruct wrong contoh.
+**Koreksi R1 hlm. 242.** Untuk garis $(-1,2)+t(3,-4)$ dan lingkaran berpusat $O$ berjari-jari 2, hasil ekspansi $25t^2-22t+1=0$ memang benar.
+
+Akar-akarnya
+
+```math
+t=\frac{22\pm\sqrt{384}}{50}=\frac{11\pm4\sqrt6}{25}.
+```
+
+Sumber kemudian mengganti 22 menjadi 14 dan 11 menjadi 7 secara tidak konsisten. Pemeriksaan melalui rumus kuadrat atau identitas jumlah dan hasil kali akar memberikan jumlah $22/25$ dan hasil kali $1/25$.
+
+Titik potong dihitung melalui $(-1+3t,2-4t)$ dengan nilai $t$ yang benar.
      
 ##### 4. Ordinary equation untuk garis
 
@@ -49382,31 +50035,75 @@ Normal vector N=(a,b)≠0, titik alas P=(p,q). Himpunan X=(x,y) yang memenuhi $(
 ax+by=ap+bq=c.
 ```
 
-Jika X=P, displacement zero (kesetaraan aljabar sah), titik alas termasuk garis; jika X≠P, displacement geometris tegak lurus. Arah untuk garis adalah D=(-b,a) (atau negative) karena dot=0. **Bukti dua arah**: semua P+tD memenuhi persamaan, sebab dot(D,N)=0. Sebaliknya jika (X-P)·N=0, general solution tegak lurus dari 9.2 A memberi X-P=tD. Jadi equality of sets, bukan hanya satu implication. 
+Jika $X=P$, perpindahan nol memenuhi persamaan. Jika $X\ne P$, perpindahan $X-P$ tegak lurus terhadap $N$. Vektor arah garis adalah $D=(-b,a)$ atau negatifnya.
+
+**Bukti dua arah.** Setiap titik $P+tD$ memenuhi persamaan karena $D\cdot N=0$. Sebaliknya, jika $(X-P)\cdot N=0$, hasil di Bab 9.2 A menunjukkan bahwa setiap vektor yang ortogonal terhadap $N$ merupakan kelipatan $D$. Jadi $X-P=tD$ untuk suatu $t$, sehingga $X$ berada pada garis tersebut.
+
+Kita telah menunjukkan bahwa kedua bentuk persamaan menentukan himpunan titik yang sama.
      
-Dari parametric $P=(p,q),D=(u,v)\ne0$, pilih normal $N=(v,-u)$, ordinary persamaan:
+Dari bentuk parametrik $P=(p,q),D=(u,v)\ne0$, pilih normal $N=(v,-u)$. Persamaan garis berbentuk
 
 ```math
 v x-u y=vp-uq.
 ```
 
-Ini sama dengan menghilangkan parameter dari x=p+tu,y=q+tv melalui multiplikasi v dan −u. Jika salah satu komponen arah zero, metode tetap sah. Sebaliknya dari ax+by=c dengan (a,b)≠(0,0), jika b≠0 ambil P=(0,c/b), jika b=0 ambil P=(c/a,0), arah (-b,a). Jika a=b=0, persamaan 0=c memberi seluruh bidang jika c=0 atau empty jika c≠0, bukan garis. R1 p247 menuliskan bentuk umum tanpa syarat ini; syarat perlu. 
+Hasil ini sama dengan menghilangkan parameter dari $x=p+tu,y=q+tv$ dengan mengalikan persamaan pertama dengan $v$ dan persamaan kedua dengan $-u$, lalu menjumlahkannya. Metode itu tetap sah jika salah satu komponen arah nol.
+
+Sebaliknya, untuk persamaan $ax+by=c$ dengan $(a,b)\ne(0,0)$:
+
+- Jika $b\ne0$, pilih $P=(0,c/b)$.
+- Jika $b=0$, maka $a\ne0$ dan pilih $P=(c/a,0)$.
+- Pada kedua kasus, vektor arah $D=(-b,a)$.
+
+Jika $a=b=0$, persamaan $0=c$ memberikan seluruh bidang bila $c=0$ atau himpunan kosong bila $c\ne0$, bukan garis. R1 hlm. 247 menuliskan bentuk umum; syarat bahwa normal tak nol harus dinyatakan.
      
-Contoh P=(1,−2),D=(3,4). N=(4,−3), c=4+6=10, garis $4x-3y=10$. Dari persamaan to slope: y=(4/3)x−10/3, arah rasio 4/3. Beda arah dan normal: arah sejajar garis, normal tegak lurus garis; tidak interchangeable. 
+Contoh: $P=(1,-2)$, $D=(3,4)$. Pilih normal $N=(4,-3)$ dan hitung $N\cdot P=4+6=10$. Persamaan garisnya $4x-3y=10$.
+
+Bentuk dengan gradien adalah $y=(4/3)x-10/3$, sehingga gradiennya $4/3$, sesuai perbandingan komponen arah. Vektor arah sejajar dengan garis, sedangkan normal tegak lurus terhadap garis; keduanya tidak dapat dipertukarkan.
      
-Contoh P=(2,5), N=(−3,7), persamaan −3x+7y=29. R8 p313 menulis koefisien 7; pemeriksaan visual dan substitusi P memberi −6+35=29. Contoh persamaan 5x−7y=9: jika x=2, −7y=−1 ⇒ y=1/7 (positive), verify 10−1=9. R8 p314 penulisan tanda harus dihasilkan oleh aljabar ini.
+Contoh lain: $P=(2,5)$, $N=(-3,7)$. Persamaannya $-3x+7y=29$, sesuai pemeriksaan $-6+35=29$. Pemeriksaan visual R8 hlm. 313 dan substitusi titik awal memastikan koefisien 7.
+
+Pada persamaan $5x-7y=9$, jika $x=2$ diperoleh $-7y=-1$, sehingga $y=1/7$. Periksa $10-1=9$. Tanda pada contoh R8 hlm. 314 perlu ditentukan dengan langkah aljabar ini.
 
 ###### 4.1 Line–line perpendicular
 
-Garis N·X=c and M·X=d ordinary persamaan tidak degenerat. Arah masing-masing (-n_y,n_x), (-m_y,m_x). Dot directions equal N·M (expand komponen), maka garis-garis tegak lurus jika dan hanya jika N·M=0. Sejajar jika dan hanya jika normals sejajar tak nol; if ratios semua terms including c match then coincide. Contoh L1 normal(2,3), L2 normal(−3,2), dot0, tegak lurus. Normal(2,3),(4,6), sejajar.
+Ambil dua garis $N\cdot X=c$ dan $M\cdot X=d$ dengan normal tak nol. Vektor arah masing-masing dapat dipilih sebagai $(-n_y,n_x)$ dan $(-m_y,m_x)$. Hasil kali titik kedua arah sama dengan $N\cdot M$ karena
+
+```math
+(-n_y)(-m_y)+n_xm_x=n_xm_x+n_ym_y.
+```
+
+Jadi kedua garis tegak lurus jika dan hanya jika $N\cdot M=0$. Kedua garis sejajar jika dan hanya jika normalnya sejajar. Jika semua koefisien, termasuk ruas kanan, berbanding dengan faktor yang sama, garisnya berimpit.
+
+Contoh: normal $(2,3)$ dan $(-3,2)$ menghasilkan hasil kali titik nol, sehingga garis-garisnya tegak lurus. Normal $(2,3)$ dan $(4,6)$ sejajar.
      
-Untuk kedua garis bentuk y=m₁x+b₁, y=m₂x+b₂, normal $(m_1,-1),(m_2,-1)$, dot $m_1m_2+1$. Jadi tegak lurus jika dan hanya jika $m_1m_2=-1$. Vertical garis-garis tidak punya slope berhingga, sehingga jangan mengalikan "∞" dengan zero. Garis x=a vertical dengan normal(1,0) tegak lurus horizontal y=b dengan normal(0,1). Dua vertical sejajar, dan dua horizontal sejajar. 
+Untuk dua garis yang dapat ditulis $y=m_1x+b_1$ dan $y=m_2x+b_2$, normalnya $(m_1,-1)$ serta $(m_2,-1)$. Hasil kali titik normalnya $m_1m_2+1$. Maka garis-garis tersebut tegak lurus tepat ketika $m_1m_2=-1$.
+
+Garis vertikal tidak mempunyai gradien berhingga. Jangan mencoba mengalikan “tak hingga” dengan nol. Gunakan normal: garis $x=a$ mempunyai normal $(1,0)$, dan garis $y=b$ mempunyai normal $(0,1)$; keduanya tegak lurus. Dua garis vertikal sejajar atau berimpit, demikian pula dua garis horizontal.
      
-Menemukan garis melalui P tegak lurus segment QR: ambil N=R−Q (if Q≠R), persamaan N·X=N·P. Untuk garis melalui P sejajar segment QR, arah D=R−Q, normal rotasi D. Contoh Q=(−1,2), R=(4,0), P=(3,2); tegak lurus garis normal(5,−2) gives $5x-2y=11$, sejajar garis normal(−2,−5) gives $2x+5y=16$.
+Untuk mencari garis melalui $P$ yang tegak lurus ruas $QR$ dengan $Q\ne R$, pilih normal $N=R-Q$ dan persamaan $N\cdot X=N\cdot P$.
+
+Untuk garis melalui $P$ yang sejajar ruas $QR$, pilih arah $D=R-Q$ dan normal yang tegak lurus arah tersebut.
+
+Contoh $Q=(-1,2),R=(4,0),P=(3,2)$. Garis tegak lurus memakai normal $(5,-2)$ dan persamaan $5x-2y=11$. Garis sejajar memakai normal $(-2,-5)$ atau $(2,5)$ dan persamaan $2x+5y=16$.
      
 ##### 5. 3D dan nD: dot, norm, proyeksi
 
-R8 §10.6 meminta mengulangi semua SP1–SP4 dan identitas di dimensi lebih tinggi. Untuk A=(a₁,a₂,a₃), B=(b₁,b₂,b₃), dot $\sum_{i=1}^3a_ib_i$, addition, scalar multiply per komponen; norm √(A·A), d(A,B)=‖A−B‖. Perkalian skalar komutatif distributive: $(tA)\cdot B=t(A\cdot B)$, karena setiap term linear. Contoh A=(3,−1,4), B=(−2,5,3), dot=1. $\|A\|=\sqrt{26}$, d²=25+36+1=62, jarak√62. Projection coefficient A·B/B·B=1/38, projection=(−2/38,5/38,3/38).
+R8 §10.6 meminta kita memperluas SP1–SP4 dan identitas sebelumnya ke dimensi lebih tinggi. Untuk $A=(a_1,a_2,a_3)$ dan $B=(b_1,b_2,b_3)$,
+
+```math
+A\cdot B=\sum_{i=1}^3a_i b_i.
+```
+
+Penjumlahan dan perkalian skalar dilakukan per komponen. Norma adalah $\sqrt{A\cdot A}$ dan jarak antara $A,B$ adalah $\|A-B\|$. Faktor skalar dapat dikeluarkan: $(tA)\cdot B=t(A\cdot B)$, karena setiap suku dikalikan dengan $t$.
+
+Contoh $A=(3,-1,4),B=(-2,5,3)$ memberikan $A\cdot B=1$, $\|A\|=\sqrt{26}$, serta
+
+```math
+\|A-B\|^2=25+36+1=62.
+```
+
+Koefisien proyeksi $A$ pada $B$ adalah $(A\cdot B)/(B\cdot B)=1/38$, dan vektor proyeksinya $(-2/38,5/38,3/38)$.
      
 Secara aljabar, dua vektor ortogonal jika $A\cdot B=0$. Untuk dua vektor tak nol yang berpangkal sama, ini berarti sudut siku-siku pada bidang yang direntang keduanya, termasuk ketika ruang sekitarnya berdimensi tiga.
 
@@ -49424,52 +50121,125 @@ Norma kuadrat masing-masing positif, sehingga $x=y=z=0$.
 
 Untuk basis satuan $E_1,E_2,E_3$, hasil kali titik $A\cdot E_i$ adalah komponen $a_i$. Dalam $\mathbb R^4$, misalnya $A=(1,-2,3,4)$ dan $B=(2,1,-4,5)$ memberi hasil kali titik $2-2-12+20=8$. Dalam dimensi $n$, definisinya tetap jumlah $n$ hasil kali komponen, dan bukti sifat dasarnya sama.
      
-Projection onto tak nol B: $c=(A\cdot B)/(B\cdot B), cB$ and residual dot0. In R³, tegak lurus subspace to B is a bidang through titik asal, rather than a garis as 2D. Contoh A=(4,−2,1), B=(2,1,−1), dot=5, B²=6, projection=(5/3,5/6,−5/6), residual=(7/3,−17/6,11/6); dot=14/3−17/6−11/6=0. Norm A=√21, jarak A−B=(2,−3,2), norm√17. Normalized A/√21 length1. 
+Proyeksi $A$ pada arah $B\ne0$ mempunyai koefisien $c=(A\cdot B)/(B\cdot B)$, vektor proyeksi $cB$, dan sisa yang ortogonal terhadap $B$. Dalam tiga dimensi, semua vektor yang tegak lurus terhadap $B$ membentuk bidang melalui titik asal, bukan garis seperti pada dua dimensi.
+
+Contoh $A=(4,-2,1),B=(2,1,-1)$:
+
+```math
+A\cdot B=5,\quad B\cdot B=6,\quad c=5/6.
+```
+
+```math
+P=(5/3,5/6,-5/6),\quad E=(7/3,-17/6,11/6).
+```
+
+Periksa hasil kali titik $E\cdot B=14/3-17/6-11/6=0$. Norma $A$ adalah $\sqrt{21}$ dan $A-B=(2,-3,2)$ bernorma $\sqrt{17}$. Vektor satuan searah dengan $A$ ialah $A/\sqrt{21}$.
 
 ##### 6. Plane as one normal equation in R³
 
 ![Line direction and 3D plane normal](books/basic-math/geometry/assets/plane-normal.svg)
 
-Bidang through P=(p,q,r) with tak nol normal N=(a,b,c):
+Bidang yang melalui $P=(p,q,r)$ dengan vektor normal tak nol $N=(a,b,c)$ didefinisikan oleh
 
 ```math
 \Pi=\{X:(X-P)\cdot N=0\},\quad ax+by+cz=ap+bq+cr.
 ```
 
-By geometris interpretation, every displacement P→X in bidang is tegak lurus N. Algebraically this is one linear kendala and two free coordinates: if c≠0, $z=(K-ax-by)/c$ with K=N·P. Parameter form
+Secara geometris, setiap perpindahan dari $P$ ke titik $X$ pada bidang tegak lurus terhadap $N$. Secara aljabar, satu persamaan linear memberi satu kendala dan dua koordinat bebas.
+
+Tuliskan $K=N\cdot P$. Jika $c\ne0$, selesaikan $z$:
+
+```math
+z=\frac{K-ax-by}{c}.
+```
+
+Bentuk parametriknya adalah
 
 ```math
 X=(0,0,K/c)+u(1,0,-a/c)+v(0,1,-b/c).
 ```
 
-Both arah vectors tegak lurus N and independent (first coordinate identifies u, second v), so every solution belongs to this bidang. If c=0, pick a or b tak nol instead; no pembagian by zero. If N=0, $0=K$ gives entire space if K=0, else empty, not a bidang. 
+Kedua vektor arah pada bentuk di atas tegak lurus terhadap $N$. Keduanya bebas linear, karena komponen pertama dan kedua menentukan parameter $u$ dan $v$ secara langsung. Setiap solusi persamaan bidang dapat dituliskan dalam bentuk itu.
+
+Jika $c=0$, pilih salah satu dari $a,b$ yang tak nol dan selesaikan koordinat yang bersesuaian. Tidak diperlukan pembagian dengan nol.
+
+Jika $N=0$, persamaan $0=K$ menghasilkan seluruh ruang bila $K=0$, atau himpunan kosong bila $K\ne0$. Itu bukan sebuah bidang.
      
 Contoh P=(−2,1,4), N=(3,−1,2), K=−6−1+8=1, persamaan 3x−y+2z=1. Test P:1. Another solution (0,−1,0), and (1,2,0). 
      
-Two planes (tak nol normals) tegak lurus jika dan hanya jika normals dot0 (sudut dihedral as sudut between normals up to supplement). Contoh N=(2,3,1), M=(1,−2,4), dot2−6+4=0, hence planes tegak lurus regardless constants. To see geometry, pick arah perpotongan $D\ne0$ both tegak lurus normals (when normals not sejajar); in a bidang normal to D, normals N,M lie in that bidang and garis-garis representing cross sections tegak lurus those normals.
+Dua bidang dengan normal tak nol $N,M$ tegak lurus jika dan hanya jika $N\cdot M=0$. Sudut antara bidang (sudut dihedral) bersesuaian dengan sudut antara normal, atau sudut suplementernya.
 
-Sudut cross sections equals normal sudut. In the tegak lurus case both 90. Keberadaan of D follows from solving two homogeneous persamaan in three komponen with independent rows (or hasil kali silang in later vector theory), no hasil kali silang rumus required here. If normals sejajar, planes sejajar or coincide (test constants).
+Contoh: $N=(2,3,1)$ dan $M=(1,-2,4)$ memberi
+
+```math
+N\cdot M=2-6+4=0.
+```
+
+Jadi kedua bidang tegak lurus, terlepas dari nilai ruas kanan persamaan bidangnya.
+
+Mengapa sudut normal dapat digunakan? Untuk dua normal yang tidak sejajar, pilih arah perpotongan $D\ne0$ yang tegak lurus terhadap keduanya. Pada bidang yang normalnya $D$, kedua normal $N,M$ terletak di dalam bidang tersebut. Penampang kedua bidang awal adalah dua garis yang masing-masing tegak lurus dengan normalnya. Sudut antara garis penampang sama dengan sudut antara normal atau pelengkapnya. Pada kasus siku-siku, kedua sudut itu sama-sama $90^\circ$.
+
+Arah $D$ dapat diperoleh dari dua persamaan homogen dalam tiga komponen dengan baris bebas, atau melalui hasil kali silang yang akan dipelajari nanti. Jika kedua normal sejajar, bidang-bidangnya sejajar atau berimpit; periksa ruas kanan persamaannya.
      
-Geometris garis in R³ cannot be defined by one normal persamaan (unless additional constraints); one persamaan defines bidang. Garis defined parametrically P+tD with D≠0. A pair of nonparallel planes intersects along garis, subject to linear-system consistency (nonparallel normals give rank2 and solution). For illustration consider x+y+z=3 and x−y=1. Set y=t, then x=t+1,z=2−2t. Garis $X=(1,0,2)+t(1,1,-2)$. 
+Satu persamaan linear dengan normal tak nol di $\mathbb R^3$ menentukan sebuah bidang, bukan garis. Garis ruang dapat ditentukan secara parametrik sebagai $P+tD$ dengan arah $D\ne0$.
+
+Dua bidang dengan normal bebas linear berpotongan sepanjang garis. Misalnya
+
+```math
+x+y+z=3,\qquad x-y=1.
+```
+
+Ambil $y=t$. Maka $x=t+1$ dan $z=2-2t$. Garis perpotongannya
+
+```math
+X=(1,0,2)+t(1,1,-2).
+```
+
      
-Garis-bidang perpotongan extension: plug P+tD into bidang N·X=K, $t(N\cdot D)=K-N\cdot P$. If N·D≠0 unique t; if N·D=0 and K=N·P semua t (garis in bidang); if N·D=0 but K≠N·P no perpotongan. Contoh P=(0,1,2),D=(1,2,-1), bidang x+y+z=7, denominator2, initial sum3, t=2, titik (2,5,0). 
+**Perpotongan garis dan bidang.** Substitusikan garis $P+tD$ ke persamaan bidang $N\cdot X=K$:
+
+```math
+t(N\cdot D)=K-N\cdot P.
+```
+
+Ada tiga kemungkinan:
+
+- $N\cdot D\ne0$: terdapat satu nilai $t$, sehingga ada satu titik potong.
+- $N\cdot D=0$ dan $K=N\cdot P$: seluruh garis terletak pada bidang.
+- $N\cdot D=0$ tetapi $K\ne N\cdot P$: garis tidak berpotongan dengan bidang.
+
+Contoh: $P=(0,1,2),D=(1,2,-1)$ dan bidang $x+y+z=7$. Penyebutnya $1+2-1=2$, sedangkan jumlah koordinat awal adalah 3. Maka $t=(7-3)/2=2$ dan titik potong $(2,5,0)$.
      
-Jarak from titik X to bidang (extension): project displacement X−P onto N (normal), magnitude $|(X-P)\cdot N|/\|N\|=|N\cdot X-K|/\|N\|$. Ortogonal residual lies in bidang by dot0; minimum via Pythagoras as for garis projection. Similarly jarak from titik to ordinary garis in R² $|ax+by-c|/\sqrt{a^{2}+b^{2}}$. Do not use dengan N=0. 
+**Jarak titik ke bidang.** Proyeksikan perpindahan $X-P$ pada normal tak nol $N$. Magnitudo proyeksi adalah
+
+```math
+d(X,\Pi)=\frac{|(X-P)\cdot N|}{\|N\|}=\frac{|N\cdot X-K|}{\|N\|}.
+```
+
+Sisa perpindahan tegak lurus terhadap $N$, sehingga terletak pada arah bidang. Teorema Pythagoras menunjukkan bahwa jarak yang diperoleh adalah jarak minimum, sama seperti pada proyeksi ke garis.
+
+Untuk garis $ax+by=c$ dalam bidang dua dimensi, rumus yang bersesuaian adalah
+
+```math
+\frac{|ax+by-c|}{\sqrt{a^2+b^2}}.
+```
+
+Kedua rumus hanya sah jika vektor normal tak nol.
 
 ##### 7. Latihan
 
-Gunakan beragam tanda, kasus degenerat, dan parameter yang benar. Jangan menganggap dua path intersections sama dengan pertemuan pada waktu yang sama.
+Gunakan beragam tanda, kasus degenerat, dan parameter yang benar. Jangan menganggap perpotongan dua lintasan sama dengan pertemuan pada waktu yang sama.
 
-1. Tuliskan parametrik garis lewat (2, 5), (5, 3) dan intersepsi kedua sumbu.
-2. Tuliskan parametrik garis lewat (-3, 1), (-1, 5) dan intersepsi kedua sumbu.
-3. Tuliskan parametrik garis lewat (4, -1), (2, 2) dan intersepsi kedua sumbu.
-4. Tuliskan parametrik garis lewat (0, 6), (4, 6) dan intersepsi kedua sumbu.
-5. Tuliskan parametrik garis lewat (-5, 2), (-5, 5) dan intersepsi kedua sumbu.
-6. Tuliskan parametrik garis lewat (0, 0), (0, -2) dan intersepsi kedua sumbu.
-7. Tuliskan parametrik garis lewat (0, 0), (3, 0) dan intersepsi kedua sumbu.
-8. Tuliskan parametrik garis lewat (1, -4), (3, -1) dan intersepsi kedua sumbu.
-9. Tuliskan parametrik garis lewat (3, 2), (2, 0) dan intersepsi kedua sumbu.
-10. Tuliskan parametrik garis lewat (4, 4), (5, 5) dan intersepsi kedua sumbu.
+1. Tuliskan parametrik garis lewat (2, 5), (5, 3) dan intersep pada kedua sumbu.
+2. Tuliskan parametrik garis lewat (-3, 1), (-1, 5) dan intersep pada kedua sumbu.
+3. Tuliskan parametrik garis lewat (4, -1), (2, 2) dan intersep pada kedua sumbu.
+4. Tuliskan parametrik garis lewat (0, 6), (4, 6) dan intersep pada kedua sumbu.
+5. Tuliskan parametrik garis lewat (-5, 2), (-5, 5) dan intersep pada kedua sumbu.
+6. Tuliskan parametrik garis lewat (0, 0), (0, -2) dan intersep pada kedua sumbu.
+7. Tuliskan parametrik garis lewat (0, 0), (3, 0) dan intersep pada kedua sumbu.
+8. Tuliskan parametrik garis lewat (1, -4), (3, -1) dan intersep pada kedua sumbu.
+9. Tuliskan parametrik garis lewat (3, 2), (2, 0) dan intersep pada kedua sumbu.
+10. Tuliskan parametrik garis lewat (4, 4), (5, 5) dan intersep pada kedua sumbu.
 11. Cari perpotongan (2, 5)+t(3, -2) dan (0, 6)+u(4, 0). Untuk model partikel waktu t,u≥0, periksa apakah pertemuan serentak.
 12. Cari perpotongan (-3, 1)+t(2, 4) dan (-5, 2)+u(0, 3). Untuk model partikel waktu t,u≥0, periksa apakah pertemuan serentak.
 13. Cari perpotongan (4, -1)+t(-2, 3) dan (0, 0)+u(0, -2). Untuk model partikel waktu t,u≥0, periksa apakah pertemuan serentak.
@@ -49674,22 +50444,22 @@ Gunakan beragam tanda, kasus degenerat, dan parameter yang benar. Jangan mengang
 72. Persamaan 9t² +12t +20=0; Δ=-576; tidak ada.
 73. Persamaan 9t² +6t +46=0; Δ=-1620; tidak ada.
 74. Persamaan 9t² -12t +4=0; Δ=0; t=2/3 (tangen); titik diberikan dengan memasukkan tiap t ke (-5, 2)+t(0, 3).
-75. Dot=-12; koefisien=-2; proyeksi=(-2, -4, 2); sisa=(-3, 2, 1); norma √38, jarak √68; sisa·B=0.
-76. Dot=-9; koefisien=-9/5; proyeksi=(-18/5, -9/5, 0); sisa=(-2/5, 4/5, 2); norma √21, jarak √44; sisa·B=0.
-77. Dot=-8; koefisien=-4/5; proyeksi=(-12/5, 0, -4/5); sisa=(-3/5, 0, 9/5); norma √10, jarak √36; sisa·B=0.
-78. Dot=-9; koefisien=-1/2; proyeksi=(-2, 1/2, 1/2); sisa=(0, 1/2, -1/2); norma √5, jarak √41; sisa·B=0.
-79. Dot=-5; koefisien=-1; proyeksi=(-1, 2, 0); sisa=(0, 0, -1); norma √6, jarak √21; sisa·B=0.
-80. Dot=4; koefisien=2/7; proyeksi=(4/7, -6/7, 2/7); sisa=(-4/7, -8/7, -16/7); norma √8, jarak √14; sisa·B=0.
-81. Dot=4; koefisien=2/7; proyeksi=(6/7, 4/7, -2/7); sisa=(1/7, -11/7, -19/7); norma √11, jarak √17; sisa·B=0.
-82. Dot=8; koefisien=8/17; proyeksi=(32/17, 8/17, 0); sisa=(2/17, -8/17, 3); norma √13, jarak √14; sisa·B=0.
-83. Dot=5; koefisien=5/2; proyeksi=(5/2, 0, 5/2); sisa=(1/2, 1, -1/2); norma √14, jarak √6; sisa·B=0.
-84. Dot=5; koefisien=5/6; proyeksi=(5/3, -5/6, -5/6); sisa=(7/3, 17/6, 11/6); norma √21, jarak √17; sisa·B=0.
-85. Dot=19; koefisien=19/13; proyeksi=(57/13, -38/13, 0); sisa=(8/13, 12/13, 0); norma √29, jarak √4; sisa·B=0.
-86. Dot=26; koefisien=1; proyeksi=(4, -3, 1); sisa=(2, 2, -2); norma √38, jarak √12; sisa·B=0.
-87. Dot=9; koefisien=3/2; proyeksi=(3/2, 3, -3/2); sisa=(11/2, -3, -1/2); norma √53, jarak √41; sisa·B=0.
-88. Dot=17; koefisien=17/5; proyeksi=(34/5, 17/5, 0); sisa=(6/5, -12/5, -3); norma √74, jarak √45; sisa·B=0.
-89. Dot=30; koefisien=3; proyeksi=(9, 0, 3); sisa=(0, 2, 0); norma √94, jarak √44; sisa·B=0.
-90. Dot=40; koefisien=20/9; proyeksi=(80/9, -20/9, -20/9); sisa=(10/9, 2/9, 38/9); norma √108, jarak √46; sisa·B=0.
+75. Hasil kali titik =-12; koefisien=-2; proyeksi=(-2, -4, 2); sisa=(-3, 2, 1); norma √38, jarak √68; sisa·B=0.
+76. Hasil kali titik =-9; koefisien=-9/5; proyeksi=(-18/5, -9/5, 0); sisa=(-2/5, 4/5, 2); norma √21, jarak √44; sisa·B=0.
+77. Hasil kali titik =-8; koefisien=-4/5; proyeksi=(-12/5, 0, -4/5); sisa=(-3/5, 0, 9/5); norma √10, jarak √36; sisa·B=0.
+78. Hasil kali titik =-9; koefisien=-1/2; proyeksi=(-2, 1/2, 1/2); sisa=(0, 1/2, -1/2); norma √5, jarak √41; sisa·B=0.
+79. Hasil kali titik =-5; koefisien=-1; proyeksi=(-1, 2, 0); sisa=(0, 0, -1); norma √6, jarak √21; sisa·B=0.
+80. Hasil kali titik =4; koefisien=2/7; proyeksi=(4/7, -6/7, 2/7); sisa=(-4/7, -8/7, -16/7); norma √8, jarak √14; sisa·B=0.
+81. Hasil kali titik =4; koefisien=2/7; proyeksi=(6/7, 4/7, -2/7); sisa=(1/7, -11/7, -19/7); norma √11, jarak √17; sisa·B=0.
+82. Hasil kali titik =8; koefisien=8/17; proyeksi=(32/17, 8/17, 0); sisa=(2/17, -8/17, 3); norma √13, jarak √14; sisa·B=0.
+83. Hasil kali titik =5; koefisien=5/2; proyeksi=(5/2, 0, 5/2); sisa=(1/2, 1, -1/2); norma √14, jarak √6; sisa·B=0.
+84. Hasil kali titik =5; koefisien=5/6; proyeksi=(5/3, -5/6, -5/6); sisa=(7/3, 17/6, 11/6); norma √21, jarak √17; sisa·B=0.
+85. Hasil kali titik =19; koefisien=19/13; proyeksi=(57/13, -38/13, 0); sisa=(8/13, 12/13, 0); norma √29, jarak √4; sisa·B=0.
+86. Hasil kali titik =26; koefisien=1; proyeksi=(4, -3, 1); sisa=(2, 2, -2); norma √38, jarak √12; sisa·B=0.
+87. Hasil kali titik =9; koefisien=3/2; proyeksi=(3/2, 3, -3/2); sisa=(11/2, -3, -1/2); norma √53, jarak √41; sisa·B=0.
+88. Hasil kali titik =17; koefisien=17/5; proyeksi=(34/5, 17/5, 0); sisa=(6/5, -12/5, -3); norma √74, jarak √45; sisa·B=0.
+89. Hasil kali titik =30; koefisien=3; proyeksi=(9, 0, 3); sisa=(0, 2, 0); norma √94, jarak √44; sisa·B=0.
+90. Hasil kali titik =40; koefisien=20/9; proyeksi=(80/9, -20/9, -20/9); sisa=(10/9, 2/9, 38/9); norma √108, jarak √46; sisa·B=0.
 91. 1x+2y-2z=-15; titik lain (-1, -3, 4).
 92. 2x+1y-1z=-8; titik lain (-1, -3, 3).
 93. 3x=-3; titik lain (-1, -3, 2).
@@ -49730,7 +50500,7 @@ Gunakan beragam tanda, kasus degenerat, dan parameter yang benar. Jangan mengang
 128. B tak nol: |A−cB|²=|A|²−(A·B)²/|B|²≥0; B=0 langsung.
 129. Dot dengan A memberi x|A|²=0, sehingga x=0; analog y=z=0.
 130. a,b,c, karena basis unit hanya satu koordinat 1.
-131. Dot=jumlah a_i b_i; simetri, distributif, homogen, positif definit mengikuti masing-masing sifat bilangan real.
+131. Hasil kali titik =jumlah a_i b_i; simetri, distributif, homogen, positif definit mengikuti masing-masing sifat bilangan real.
 132. Setiap identitas SP1–3 berlaku per komponen, lalu jumlahkan. SP4: jumlah a_i²≥0, nol jika dan hanya jika setiap a_i=0.
 133. Bukan, seluruh R³. Jika konstanta tidak nol, himpunan kosong.
 134. Konstanta harus mengalami faktor proporsional yang sama; jika tidak bidang sejajar berbeda.
@@ -49771,7 +50541,7 @@ Kerjakan tanpa melihat kunci. Bedakan representasi, operasi, dan kondisi eksiste
 ##### 10. Kunci evaluasi dan audit sumber
 
 1. (3,−1)+t(−4,8); t=1/2, ya.
-2. x-axis t=2, (4,0); y-axis t=−2, (0,−8).
+2. sumbu x t=2, (4,0); sumbu y t=−2, (0,−8).
 3. (4,0) pada x; tidak ada pada y.
 4. t=u=1; (3,4).
 5. Arah proporsional, perpindahan (0,3) tidak proporsional dengan arah.
@@ -49780,23 +50550,23 @@ Kerjakan tanpa melihat kunci. Bedakan representasi, operasi, dan kondisi eksiste
 8. 5x−3y=−13; normal (5,−3).
 9. −2x+3y=10.
 10. 2(−1)+1(2)=0, ya.
-11. Ya, arah (1,0),(0,1) dot0.
+11. Ya, arah (1,0),(0,1) hasil kali titik nol.
 12. t=0, satu titik (0,2).
 13. t²=−7, tidak ada.
 14. (1+t−3)²=16, t=6 atau −2; (2,7),(2,−1).
 15. Δ/4=(W·D)²+|D|²(r²−|W|²)>0.
-16. Dot=3; |A|=√29; A−B=(3,−4,2), jarak √29.
-17. c=5/2, proyeksi (5/2,5/2,0), sisa (−1/2,1/2,4), dot sisa dan B=0.
+16. Hasil kali titik =3; |A|=√29; A−B=(3,−4,2), jarak √29.
+17. c=5/2, proyeksi (5/2,5/2,0), sisa (−1/2,1/2,4), hasil kali titik vektor sisa dengan B=0.
 18. Tak terdefinisi, penyebut nol.
 19. Distribusi dan simetri; suku campuran 2A·B=0.
-20. Ya, dot dengan tiap vektor memberikan masing-masing koefisien nol.
+20. Ya, hasil kali titik dengan tiap vektor memberikan masing-masing koefisien nol.
 21. 2x−y+4z=12.
-22. Dot (1,1,−1)·(1,−1,0)=0, ya.
+22. Hasil kali titik (1,1,−1)·(1,−1,0)=0, ya.
 23. Tidak, konstanta pertama semestinya 10 untuk berimpit; sejajar berbeda.
-24. P dot N=3,D dot N=1,t=3, titik (4,5,−3).
+24. P hasil kali titik dengan N=3,D hasil kali titik dengan N=1,t=3, titik (4,5,−3).
 25. |2+6−2|/√9=2.
 
-**Audit:** R8 §§10.5–10.7 meliputi normal, konversi koordinat, perpendicularity, SP1–4 di R³/Rⁿ, proyeksi, norma/jarak, kebebasan tiga vektor ortogonal, basis koordinat, persamaan bidang dan normal pasangan bidang. R1 §§10.3–10.4 mencakup sejajar jika dan hanya jika determinan nol, garis parametrik, intersep kedua sumbu, perpotongan lintasan, lingkaran berpusat sembarang dan bukti cakram, serta ekuivalensi persamaan biasa.
+**Audit:** R8 §§10.5–10.7 meliputi normal, konversi koordinat, ketegaklurusan, SP1–4 di R³/Rⁿ, proyeksi, norma/jarak, kebebasan tiga vektor ortogonal, basis koordinat, persamaan bidang dan normal pasangan bidang. R1 §§10.3–10.4 mencakup sejajar jika dan hanya jika determinan nol, garis parametrik, intersep kedua sumbu, perpotongan lintasan, lingkaran berpusat sembarang dan bukti cakram, serta ekuivalensi persamaan biasa.
 
 Sumber p238 dan p242 diuji secara aljabar; koreksi ditulis eksplisit. Semua soal latihan dan evaluasi merupakan contoh baru; tidak menyalin kumpulan soal sumber.
 
@@ -52137,66 +52907,110 @@ Koreksi p381 F(A)=F(C) dan p386 tidak segaris dipastikan visual secara kontekstu
 
 #### Bab 11.1 A — Radian, sinus, kosinus dan grafik periodik
 
-**Sumber:** R1 Serge Lang, *Basic Mathematics*, Bab 11 §§1–3 hlm. 249–266 sampai judul §4. Semua tipe konversi, tanda/special angles, aplikasi segitiga siku, polar coordinates, solusi restricted angle dan sketsa sin/cos multipel termuat. Fungsi tangen dan rumus penjumlahan/rotasi umum berikutnya.
+**Sumber:** R1 Serge Lang, *Basic Mathematics*, Bab 11 §§1–3 hlm. 249–266 sampai judul §4. Semua tipe konversi, tanda/sudut istimewa, aplikasi segitiga siku, polar koordinat, solusi terbatas sudut dan sketsa sinus dan kosinus multipel termuat. Fungsi tangen dan rumus penjumlahan/rotasi umum berikutnya.
 
 ##### 1. Mengapa radian?
 
 | Istilah | Etimologi | Arti |
 |---|---|---|
 | Trigonometri | Yunani *trigōnon* (segitiga) + *metron* (ukuran). | Studi hubungan sudut dan panjang; diperluas menjadi fungsi bilangan real. |
-| Radian | Latin *radius*, jari-jari/ruji. | Ukuran sudut yang dinormalisasi terhadap radius lingkaran. |
+| Radian | Latin *jari-jari*, jari-jari/ruji. | Ukuran sudut yang dinormalisasi terhadap jari-jari lingkaran. |
 | Busur | Latin *arcus*, lengkung. | Bagian keliling lingkaran. |
-| Sektor | Latin *secare*, memotong. | Bagian cakram dibatasi dua radius dan busur pilihan. |
-| Sinus | Latin *sinus*, lipatan/teluk; istilah trigonometri melewati sejarah penerjemahan Sanskrit dan Arab. | Ordinat titik unit circle pada sudut yang diberikan. |
-| Kosinus | *Complementary sine*, sinus komplemen. | Absis titik unit circle. |
-| Kuadran | Latin *quadrans*, seperempat. | Salah satu empat bagian bidang oleh dua axes, tidak termasuk axes. |
-| Polar | Latin *polus*, poros/kutub (dari Yunani *polos*). | Koordinat jarak radial dan arah sudut dari origin. |
+| Sektor | Latin *secare*, memotong. | Bagian cakram dibatasi dua jari-jari dan busur pilihan. |
+| Sinus | Latin *sinus*, lipatan/teluk; istilah trigonometri melewati sejarah penerjemahan Sanskrit dan Arab. | Ordinat titik lingkaran satuan pada sudut yang diberikan. |
+| Kosinus | *Complementary sine*, sinus komplemen. | Absis titik lingkaran satuan. |
+| Kuadran | Latin *quadrans*, seperempat. | Salah satu empat bagian bidang oleh dua sumbu, tidak termasuk sumbu. |
+| Polar | Latin *polus*, poros/kutub (dari Yunani *polos*). | Koordinat jarak radial dan arah sudut dari titik asal. |
 | Periodik | Yunani *periodos*, perjalanan mengelilingi. | Fungsi f dengan f(x+T)=f(x) semua x, untuk T>0. |
-| Amplitudo | Latin *amplitudo*, keluasan. | Untuk gelombang sin/cos berskala, setengah selisih nilai maksimum-minimum. |
+| Amplitudo | Latin *amplitudo*, keluasan. | Untuk gelombang sinus dan kosinus berskala, setengah selisih nilai maksimum-minimum. |
 
-Derajat adalah pembagian satu putaran menjadi 360 bagian; nyaman historis dan ukur sudut, tetapi konstanta 360 bukan panjang alami pada lingkaran. Pada Bab 8.3 kita mendefinisikan π sebagai luas unit disk dan membuktikan keliling unit circle =2π, dan perubahan skala area r², panjang r. Radian memanfaatkan ukuran itu.
+Derajat membagi satu putaran menjadi 360 bagian. Namun, radian menggunakan besaran alami yang sudah kita pelajari: panjang busur dan jari-jari.
 
-Untuk sektor S dari unit disk D berpusat C, definisikan θ∈[0,2π] sebagai bilangan dengan
+Misalkan sebuah sektor S berada pada cakram satuan D. Definisikan sudut $\theta\in[0,2\pi]$ melalui perbandingan luas:
+
 
 ```math
 \frac{\operatorname{area}(S)}{\operatorname{area}(D)}=\frac{\theta}{2\pi}.
 ```
 
-Karena area(D)=π, area(S)=θ/2. Definisi ini mengikuti R1 hlm.249–250. Dari hubungan rasio luas sektor dan busur pada Bab 8.3, 
+Karena luas D adalah $\pi$, luas S menjadi $\theta/2$. Dari hubungan luas sektor dan panjang busur yang dibuktikan pada Bab 8.3, untuk jari-jari satu berlaku:
+
 
 ```math
-\frac{s}{2\pi}=\frac{\theta}{2\pi},\quad s=\theta
+\frac{s}{2\pi}=\frac{\theta}{2\pi},\qquad s=\theta.
 ```
 
-untuk radius1. Jika radius r>0, panjang busur = rθ, area sektor = r²θ/2 untuk θ∈[0,2π]. Bentuk yang familiar θ=s/r. Jika θ berorientasi negatif, panjang fisik lintasan |rθ| untuk satu gerak tanpa berbalik; nilai θ signed bukan panjang negatif.
+Untuk jari-jari $r>0$, panjang busur dan luas sektor masing-masing adalah:
 
-Jika |θ|>2π, lintasan dapat memutar berulang, tetapi sektor sebagai himpunan dibatasi oleh satu lingkaran; rumus θr²/2 untuk total sweep menghitung multiplicity dan bukan lagi luas himpunan region sederhana. Sudut 1 radian menghadap busur sepanjang radius, kira-kira 57.2958°. Ini ukuran dari rasio dua panjang (dimensionless), bukan panjang satuan meter.
+
+```math
+s=r\theta,\qquad A=\frac{r^2\theta}{2}.
+```
+
+Dengan demikian $\theta=s/r$. Satuan panjang pada pembilang dan penyebut saling habis, sehingga sudut dalam radian tidak berdimensi. Satu radian adalah sudut yang menghadap busur sepanjang jari-jari (sekitar 57,2958 derajat).
+
+Ingat batas makna rumus luas. Jika sudut negatif, panjang lintasan fisik adalah $|r\theta|$ untuk gerak tanpa berbalik. Jika $|\theta|>2\pi$, perjalanan melewati lebih dari satu putaran; rumus sapuan memperhitungkan bagian yang dilewati berulang, bukan luas himpunan sektor sederhana.
 
 ![Sektor unit dan panjang busur](books/basic-math/assets/radian-sector.svg)
 
-Konversi: satu putaran 360°=2π rad; setengah putaran 180°=π rad. Jika α dalam derajat, θ=απ/180. Sebaliknya α=180θ/π. Kalikan π/180 atau 180/π, jangan menggabungkan keduanya tanpa alasan. 
-Contoh 110°=11π/18; −210°=−7π/6; 3π/8=67.5°; 19π/6=570° (arah akhir =210°). θ=7/4 rad bukan 7/4 derajat: α=315/π°. Jika ingin jawaban 0≤α<360°, reduksi modulo 360 setelah konversi. 
-Untuk setiap real x, terdapat unik n integer dan w∈[0,2π) dengan x=2πn+w. Ambil n=floor(x/(2π)), lalu w=x−2πn. Bukti sama dengan modulo derajat Bab 10.1; |w−w'|<2π tidak mungkin kelipatan nonzero 2π. Arah akhir x sama w. Apabila x<0, urutan putaran fisik clockwise. Misal x=−9π/4: n=−2, w=7π/4; arah akhir QIV. θ=2π identitas putaran akhir; ukuran satu putaran penuh tetap 2π, berbeda dari perjalanan nol. 
+**Konversi satuan.** Karena $360^\circ=2\pi$ radian, maka $180^\circ=\pi$ radian. Jika $\alpha$ dalam derajat dan $\theta$ dalam radian, rumusnya adalah:
 
-R1 menyebut faktor 2 sebelum π sering membuat notasi sirkular lebih panjang. Beberapa orang memakai τ=2π untuk satu full turn; itu hanya konvensi notasi, tidak mengubah geometri. Jangan mengklaim asal penetapan π sebagai keputusan satu orang kuno tanpa bukti historis; kita gunakan definisi yang sudah ditetapkan.
-
-##### 2. Dari arah ray ke sinus dan kosinus
-
-Diberikan ray dari origin O dengan arah sudut θ dari sumbu x positif. Pilih P=(a,b)≠O pada ray. r=√(a²+b²)>0. Definisikan
 
 ```math
-\sin\theta=b/r,\quad \cos\theta=a/r.
+\theta=\frac{\alpha\pi}{180},\qquad \alpha=\frac{180\theta}{\pi}.
 ```
 
-Independensi dari pemilihan titik: bila Q=cP pada ray yang sama dengan c>0, jarak normanya √(c²(a²+b²))=c r, sehingga b'/r'=cb/(cr)=b/r. Demikian cos. Jika c<0, arah ray lawan; pembatalan tanda bukan pembuktian yang sama, karena √(c²)=|c|. Jika c=0 origin, pembagian tidak sah. Dengan c=1/r, titik unit U=(a/r,b/r) tepat satu pada ray; sehingga 
+Contoh:
+
+- $110^\circ=11\pi/18$ radian.
+- $-210^\circ=-7\pi/6$ radian.
+- $3\pi/8$ radian = $67{,}5^\circ$.
+- $19\pi/6$ radian = $570^\circ$, dengan arah akhir $210^\circ$.
+- $7/4$ radian = $315/\pi$ derajat.
+
+Arah akhir berbeda dari banyaknya putaran. Untuk setiap bilangan real x terdapat bilangan bulat n yang unik dan $w\in[0,2\pi)$ sehingga
+
+
+```math
+x=2\pi n+w.
+```
+
+Ambil $n=\lfloor x/(2\pi)\rfloor$, lalu $w=x-2\pi n$. Keunikannya mengikuti fakta bahwa selisih dua kandidat w kurang dari $2\pi$, sehingga tidak mungkin merupakan kelipatan tak nol dari $2\pi$.
+
+Contohnya, $x=-9\pi/4$ memberikan $n=-2$ dan $w=7\pi/4$. Arah akhir berada di kuadran IV. Sudut $2\pi$ memang berakhir pada arah awal, tetapi tetap menggambarkan perjalanan satu putaran penuh, bukan perjalanan nol.
+
+R1 juga membahas bahwa penulisan $2\pi$ sering muncul untuk satu putaran penuh. Sebagian orang menamainya $\tau=2\pi$. Ini hanya konvensi notasi; geometri dan rumus tidak berubah.
+
+##### 2. Dari arah sinar ke sinus dan kosinus
+
+Ambil sebuah sinar dari titik asal O dengan arah sudut $\theta$ terhadap sumbu x positif. Pilih titik $P=(a,b)\ne O$ pada sinar tersebut. Panjang OP adalah
+
+
+```math
+r=\sqrt{a^2+b^2}>0.
+```
+
+Definisi sinus dan kosinus ialah
+
+
+```math
+\sin\theta=\frac{b}{r},\qquad \cos\theta=\frac{a}{r}.
+```
+
+Mengapa hasilnya tidak bergantung pada titik yang dipilih? Jika $Q=cP$ berada pada sinar yang sama, maka $c>0$. Panjang OQ adalah $\sqrt{c^2(a^2+b^2)}=cr$. Karena itu perbandingan koordinat terhadap panjang tetap sama.
+
+Syarat $c>0$ penting. Jika c negatif, sinar berlawanan arah, dan $\sqrt{c^2}=|c|$, bukan c. Jika $c=0$, titiknya O sehingga pembagian tidak sah.
+
+Dengan memilih $c=1/r$, kita memperoleh titik satuan unik pada sinar:
+
 
 ```math
 U_\theta=(\cos\theta,\sin\theta).
 ```
 
-Urutan ini penting: x adalah kosinus, y sinus. Definition unit circle mencakup semua arah tanpa mengasumsikan sisi segitiga selalu positif. Contoh P=(−3,4),r=5; cos=−3/5,sin=4/5, QII. P=(6,−8),r=10; cos3/5,sin−4/5,QIV.
+Urutannya penting: koordinat x adalah kosinus, koordinat y adalah sinus. Misalnya $P=(-3,4)$ berada pada kuadran II dan $r=5$, sehingga $\cos\theta=-3/5$ serta $\sin\theta=4/5$. Untuk $P=(6,-8)$, hasilnya $3/5$ dan $-4/5$.
 
-![Unit circle dan tanda kuadran](books/basic-math/assets/trig-unit-circle.svg)
+![Lingkaran satuan dan tanda kuadran](books/basic-math/assets/trig-unit-circle.svg)
 
 | Arah | cos (x) | sin (y) |
 |---|---:|---:|
@@ -52210,863 +53024,1502 @@ Urutan ini penting: x adalah kosinus, y sinus. Definition unit circle mencakup s
 | θ=3π/2 | 0 | −1 |
 | θ=2π | 1 | 0 |
 
-Untuk sudut akut dalam triangle kanan, panjang hypotenuse r, adjacent a (kaki yang bersinggungan dengan sudut), opposite b (kaki di seberang). sin=b/r, cos=a/r. Ini **khusus rasio sisi positif** karena θ acute. Di QII-QIV, gunakan coordinate ray bertanda. "Adjacent" bukan dua sisi mana pun: hypotenuse juga menyentuh sudut, tetapi definisi adjacent memilih **kaki** non-hypotenuse. R1 p263 exercise9 secara tekstual menyebut angle antara dua legs, tetapi Fig.11-20 (diperiksa visual) menempatkan θ antara kaki a dan hypotenuse c; bila sudut legs satu sama lain, itu π/2 dan cos0, tidak sesuai data soal. Kita memakai figur yang benar, cosθ=a/c, sinθ=b/c.
+Dalam segitiga siku-siku, r adalah sisi miring. Untuk sudut lancip, a adalah kaki yang berdekatan dengan sudut dan b kaki yang berhadapan. Maka $\cos\theta=a/r$ dan $\sin\theta=b/r$. Sisi miring juga menyentuh sudut, tetapi bukan kaki samping.
 
-Fungsi real: untuk sembarang x, ambil w∈[0,2π) searah akhir x. Definisikan sin x=sin w, cos x=cos w. Maka periodik:
+Di luar kuadran I, gunakan koordinat bertanda, bukan panjang sisi positif. Catatan sumber: latihan 9 pada R1 hlm. 263 menyebut sudut antara dua kaki, sedangkan Gambar 11-20 menunjukkan sudut antara kaki a dan sisi miring c. Kita mengikuti gambar: $\cos\theta=a/c$. Jika sudutnya antara kedua kaki, sudut itu siku-siku dan kosinusnya nol.
+
+Sekarang perluas sinus dan kosinus untuk setiap bilangan real x: gunakan arah akhir $w\in[0,2\pi)$ yang telah didefinisikan. Akibatnya, untuk setiap bilangan bulat k berlaku
+
 
 ```math
-\sin(x+2k\pi)=\sin x,\quad\cos(x+2k\pi)=\cos x
+\sin(x+2k\pi)=\sin x,\qquad \cos(x+2k\pi)=\cos x.
 ```
 
-untuk k integer. "Function" kini input bilangan real dalam radian kecuali ditandai degree; sin(30) berarti 30 radian, bukan 30°. Kalkulator mesin mode DEG vs RAD harus diperiksa. 
+Masukan fungsi ini berupa radian kecuali ditandai derajat. Jadi $\sin(30)$ dan $\sin(30^\circ)$ berbeda.
 
-Identitas dasar:
+**Identitas dasar.** Titik U berada pada lingkaran satuan, sehingga
+
 
 ```math
 \sin^2x+\cos^2x=1.
 ```
 
-Bukti: U=(cos x,sin x) pada unit circle, jadi x-coordinate²+y-coordinate²=1. Notasi sin²x=(sin x)² **bukan** sin(x²); sin 2x berarti sin(2x), berbeda dari 2 sin x. Misal x=π/2: sin(2x)=0,2sin x=2. Karena jumlah kuadrat1, |sin|,|cos|≤1; bila mengetahui satu nilai saja, yang lain ±√(1−known²), pilih tanda berdasarkan quadrant. Contoh sin x=3/5, x QII ⇒cos=−4/5; tanpa quadrant keduanya ± mungkin. sin x=1.2 mustahil real.
+Notasi $\sin^2x$ berarti $(\sin x)^2$, bukan $\sin(x^2)$. Demikian pula $\sin(2x)$ bukan $2\sin x$; pada $x=\pi/2$ nilainya masing-masing 0 dan 2.
+
+Dari identitas itu, $|\sin x|\le1$ dan $|\cos x|\le1$. Jika $\sin x=3/5$ dan x di kuadran II, maka $\cos x=-4/5$. Tanpa informasi kuadran, kedua tanda $\pm4/5$ mungkin. Nilai sinus 1,2 tidak mungkin untuk x real.
 
 ##### 3. Nilai istimewa dari segitiga, refleksi dan rotasi
 
-Triangle kanan dengan kedua kaki 1 (45–45–90) memiliki hypotenuse√2. Jadi sin(π/4)=cos(π/4)=1/√2=√2/2. Triangle equilateral side2 kemudia altitude membelah alas length1, tinggi√3 dari Pythagoras. Ini menghasilkan 30–60–90: untuk vertex angle 30°, opposite1, adjacent√3, hypotenuse2 →sinπ/6=1/2, cosπ/6=√3/2. Untuk 60° tukar kaki. Lihat Bab 8.2; bentuk khusus berasal dari geometri, bukan hafalan tabel.
-
-Untuk menentukan semua tanda dan nilai multiples π/6 dan π/4, gambar ray reference angle antara 0 dan π/2 ke axis horizontal terdekat. Ambil nilai mutlak sin/cos reference, letakkan tanda berdasar quadrant. Misal θ=7π/6 (210°) referenceπ/6, sin−1/2, cos−√3/2. θ=−3π/4 arah akhir5π/4, sin−√2/2, cos−√2/2. Pada axes gunakan nilai tepat. Tabel lengkap berikut mencakup n=0 sampai satu putaran; untuk n negatif, gunakan rumus parity yang dibuktikan setelahnya. 
+Segitiga siku-siku dengan kedua kaki sepanjang 1 memiliki sisi miring $\sqrt2$. Maka
 
 
-**Multiples π/6: positif, nol, negatif**
+```math
+\sin(\pi/4)=\cos(\pi/4)=\frac{\sqrt2}{2}.
+```
 
-| n | x=nπ/6 | Derajat signed | sin x | cos x |
+Segitiga sama sisi dengan sisi 2 dapat dibelah oleh garis tingginya menjadi dua segitiga siku-siku. Separuh alas panjangnya 1, dan tingginya $\sqrt3$. Maka untuk sudut 30 derajat:
+
+
+```math
+\sin(\pi/6)=\frac12,\qquad \cos(\pi/6)=\frac{\sqrt3}{2}.
+```
+
+Untuk 60 derajat, tukarkan panjang kedua kaki. Nilai ini berasal dari Pythagoras dan geometri (Bab 8.2), bukan dari dugaan atau hafalan tanpa alasan.
+
+Untuk sudut lain, cari dahulu sudut acuan terhadap sumbu horizontal terdekat. Gunakan nilai mutlak sinus dan kosinus dari sudut acuan, kemudian beri tanda sesuai kuadran. Contoh $7\pi/6$ memiliki sudut acuan $\pi/6$ di kuadran III, sehingga sinusnya $-1/2$ dan kosinusnya $-\sqrt3/2$.
+
+Sudut $-3\pi/4$ berakhir pada $5\pi/4$; kedua nilai adalah $-\sqrt2/2$. Untuk sudut tepat pada sumbu, baca koordinat titik satuannya.
+
+**Kelipatan π/6: positif, nol, negatif**
+
+| n | x=nπ/6 | Derajat bertanda | sin x | cos x |
 |---:|---|---:|---|---|
-| -12 | -2·π | -360° | 0 | 1 |
-| -11 | -11·π/6 | -330° | 1/2 | √3/2 |
-| -10 | -5·π/3 | -300° | √3/2 | 1/2 |
-| -9 | -3·π/2 | -270° | 1 | 0 |
-| -8 | -4·π/3 | -240° | √3/2 | −1/2 |
-| -7 | -7·π/6 | -210° | 1/2 | −√3/2 |
-| -6 | −π | -180° | 0 | −1 |
-| -5 | -5·π/6 | -150° | −1/2 | −√3/2 |
-| -4 | -2·π/3 | -120° | −√3/2 | −1/2 |
-| -3 | −π/2 | -90° | −1 | 0 |
-| -2 | −π/3 | -60° | −√3/2 | 1/2 |
-| -1 | −π/6 | -30° | −1/2 | √3/2 |
-| 0 | 0 | 0° | 0 | 1 |
-| 1 | π/6 | 30° | 1/2 | √3/2 |
-| 2 | π/3 | 60° | √3/2 | 1/2 |
-| 3 | π/2 | 90° | 1 | 0 |
-| 4 | 2·π/3 | 120° | √3/2 | −1/2 |
-| 5 | 5·π/6 | 150° | 1/2 | −√3/2 |
-| 6 | π | 180° | 0 | −1 |
-| 7 | 7·π/6 | 210° | −1/2 | −√3/2 |
-| 8 | 4·π/3 | 240° | −√3/2 | −1/2 |
-| 9 | 3·π/2 | 270° | −1 | 0 |
-| 10 | 5·π/3 | 300° | −√3/2 | 1/2 |
-| 11 | 11·π/6 | 330° | −1/2 | √3/2 |
-| 12 | 2·π | 360° | 0 | 1 |
+| $-12$ | $-2\cdot \pi$ | $-360^{\circ}$ | $0$ | $1$ |
+| $-11$ | $-11\cdot \pi /6$ | $-330^{\circ}$ | $1/2$ | $\sqrt{3}/2$ |
+| $-10$ | $-5\cdot \pi /3$ | $-300^{\circ}$ | $\sqrt{3}/2$ | $1/2$ |
+| $-9$ | $-3\cdot \pi /2$ | $-270^{\circ}$ | $1$ | $0$ |
+| $-8$ | $-4\cdot \pi /3$ | $-240^{\circ}$ | $\sqrt{3}/2$ | $-1/2$ |
+| $-7$ | $-7\cdot \pi /6$ | $-210^{\circ}$ | $1/2$ | $-\sqrt{3}/2$ |
+| $-6$ | $-\pi$ | $-180^{\circ}$ | $0$ | $-1$ |
+| $-5$ | $-5\cdot \pi /6$ | $-150^{\circ}$ | $-1/2$ | $-\sqrt{3}/2$ |
+| $-4$ | $-2\cdot \pi /3$ | $-120^{\circ}$ | $-\sqrt{3}/2$ | $-1/2$ |
+| $-3$ | $-\pi /2$ | $-90^{\circ}$ | $-1$ | $0$ |
+| $-2$ | $-\pi /3$ | $-60^{\circ}$ | $-\sqrt{3}/2$ | $1/2$ |
+| $-1$ | $-\pi /6$ | $-30^{\circ}$ | $-1/2$ | $\sqrt{3}/2$ |
+| $0$ | $0$ | $0^{\circ}$ | $0$ | $1$ |
+| $1$ | $\pi /6$ | $30^{\circ}$ | $1/2$ | $\sqrt{3}/2$ |
+| $2$ | $\pi /3$ | $60^{\circ}$ | $\sqrt{3}/2$ | $1/2$ |
+| $3$ | $\pi /2$ | $90^{\circ}$ | $1$ | $0$ |
+| $4$ | $2\cdot \pi /3$ | $120^{\circ}$ | $\sqrt{3}/2$ | $-1/2$ |
+| $5$ | $5\cdot \pi /6$ | $150^{\circ}$ | $1/2$ | $-\sqrt{3}/2$ |
+| $6$ | $\pi$ | $180^{\circ}$ | $0$ | $-1$ |
+| $7$ | $7\cdot \pi /6$ | $210^{\circ}$ | $-1/2$ | $-\sqrt{3}/2$ |
+| $8$ | $4\cdot \pi /3$ | $240^{\circ}$ | $-\sqrt{3}/2$ | $-1/2$ |
+| $9$ | $3\cdot \pi /2$ | $270^{\circ}$ | $-1$ | $0$ |
+| $10$ | $5\cdot \pi /3$ | $300^{\circ}$ | $-\sqrt{3}/2$ | $1/2$ |
+| $11$ | $11\cdot \pi /6$ | $330^{\circ}$ | $-1/2$ | $\sqrt{3}/2$ |
+| $12$ | $2\cdot \pi$ | $360^{\circ}$ | $0$ | $1$ |
 
-**Multiples π/4: positif, nol, negatif**
+**Kelipatan π/4: positif, nol, negatif**
 
-| n | x=nπ/4 | Derajat signed | sin x | cos x |
+| n | x=nπ/4 | Derajat bertanda | sin x | cos x |
 |---:|---|---:|---|---|
-| -8 | -2·π | -360° | 0 | 1 |
-| -7 | -7·π/4 | -315° | √2/2 | √2/2 |
-| -6 | -3·π/2 | -270° | 1 | 0 |
-| -5 | -5·π/4 | -225° | √2/2 | −√2/2 |
-| -4 | −π | -180° | 0 | −1 |
-| -3 | -3·π/4 | -135° | −√2/2 | −√2/2 |
-| -2 | −π/2 | -90° | −1 | 0 |
-| -1 | −π/4 | -45° | −√2/2 | √2/2 |
-| 0 | 0 | 0° | 0 | 1 |
-| 1 | π/4 | 45° | √2/2 | √2/2 |
-| 2 | π/2 | 90° | 1 | 0 |
-| 3 | 3·π/4 | 135° | √2/2 | −√2/2 |
-| 4 | π | 180° | 0 | −1 |
-| 5 | 5·π/4 | 225° | −√2/2 | −√2/2 |
-| 6 | 3·π/2 | 270° | −1 | 0 |
-| 7 | 7·π/4 | 315° | −√2/2 | √2/2 |
-| 8 | 2·π | 360° | 0 | 1 |
+| $-8$ | $-2\cdot \pi$ | $-360^{\circ}$ | $0$ | $1$ |
+| $-7$ | $-7\cdot \pi /4$ | $-315^{\circ}$ | $\sqrt{2}/2$ | $\sqrt{2}/2$ |
+| $-6$ | $-3\cdot \pi /2$ | $-270^{\circ}$ | $1$ | $0$ |
+| $-5$ | $-5\cdot \pi /4$ | $-225^{\circ}$ | $\sqrt{2}/2$ | $-\sqrt{2}/2$ |
+| $-4$ | $-\pi$ | $-180^{\circ}$ | $0$ | $-1$ |
+| $-3$ | $-3\cdot \pi /4$ | $-135^{\circ}$ | $-\sqrt{2}/2$ | $-\sqrt{2}/2$ |
+| $-2$ | $-\pi /2$ | $-90^{\circ}$ | $-1$ | $0$ |
+| $-1$ | $-\pi /4$ | $-45^{\circ}$ | $-\sqrt{2}/2$ | $\sqrt{2}/2$ |
+| $0$ | $0$ | $0^{\circ}$ | $0$ | $1$ |
+| $1$ | $\pi /4$ | $45^{\circ}$ | $\sqrt{2}/2$ | $\sqrt{2}/2$ |
+| $2$ | $\pi /2$ | $90^{\circ}$ | $1$ | $0$ |
+| $3$ | $3\cdot \pi /4$ | $135^{\circ}$ | $\sqrt{2}/2$ | $-\sqrt{2}/2$ |
+| $4$ | $\pi$ | $180^{\circ}$ | $0$ | $-1$ |
+| $5$ | $5\cdot \pi /4$ | $225^{\circ}$ | $-\sqrt{2}/2$ | $-\sqrt{2}/2$ |
+| $6$ | $3\cdot \pi /2$ | $270^{\circ}$ | $-1$ | $0$ |
+| $7$ | $7\cdot \pi /4$ | $315^{\circ}$ | $-\sqrt{2}/2$ | $\sqrt{2}/2$ |
+| $8$ | $2\cdot \pi$ | $360^{\circ}$ | $0$ | $1$ |
 
 
 ##### 4. Identitas perubahan sudut dari geometri
 
-Refleksi terhadap x-axis membawa U_x=(cos x,sin x) ke (cos x,−sin x), yaitu U_{−x}. Maka
+Refleksi terhadap sumbu x mengubah titik $(\cos x,\sin x)$ menjadi $(\cos x,-\sin x)$, yaitu titik dengan arah $-x$.
+
 
 ```math
-\cos(-x)=\cos x,\quad\sin(-x)=-\sin x.
+\cos(-x)=\cos x,\qquad \sin(-x)=-\sin x.
 ```
 
-Kosinus fungsi genap (even: f(−x)=f(x)), sinus fungsi ganjil (odd: f(−x)=−f(x)). Hubungan tersebut berlakusemua real x dari modulo dan refleksi, bukan hanya x acute. 
-Rotasi +π/2 memetakan (a,b)→(−b,a), sehingga U_{x+π/2}=(-sin x,cos x). Karena itu
+Kosinus adalah fungsi genap, yang memenuhi $f(-x)=f(x)$. Sinus adalah fungsi ganjil, yang memenuhi $f(-x)=-f(x)$. Hubungan berlaku untuk seluruh bilangan real x.
+
+Rotasi $\pi/2$ berlawanan arah jarum jam mengubah $(a,b)$ menjadi $(-b,a)$. Maka
+
 
 ```math
-\sin(x+\pi/2)=\cos x,\quad \cos(x+\pi/2)=-\sin x.
+\sin(x+\pi/2)=\cos x,\qquad \cos(x+\pi/2)=-\sin x.
 ```
 
-Rotasi −π/2 memberi U_{x−π/2}=(sin x,−cos x), jadi cos(x−π/2)=sin x dan sin(x−π/2)=−cos x. Khusus x∈[0,π/2], sin(π/2−x)=cos x; secara identitas fungsi berlaku semua real (substitusi −x dan parity). Itulah makna "complementary sine". 
-Rotasi π: U_{x+π}=−U_x ⇒sin(x+π)=−sin x,cos(x+π)=−cos x. Refleksi y-axis: U_{π−x}=(-cos x,sin x), sin(π−x)=sin x,cos(π−x)=−cos x. Identitas ini diperoleh dari transformasi, bukan rumus penjumlahan umum yang belum dipelajari.
+Rotasi $-\pi/2$ mengubah $(a,b)$ menjadi $(b,-a)$, sehingga $\cos(x-\pi/2)=\sin x$ dan $\sin(x-\pi/2)=-\cos x$. Dari sifat genap dan ganjil diperoleh juga $\sin(\pi/2-x)=\cos x$, asal istilah kosinus (sinus komplemen).
 
-Ketika memilih x dari nilai sin/cos, tentukan interval terlebih dahulu. Di [0,π/2], sin naik 0→1 dan cos turun 1→0, sehingga setiap nilai di [0,1] memberi satu sudut unik. Sine pada [−π/2,π/2] naik −1→1, jadi sin x=−√3/2 memiliki x=−π/3 di interval ini.
+Rotasi $\pi$ menghasilkan titik yang berlawanan: $\sin(x+\pi)=-\sin x$ dan $\cos(x+\pi)=-\cos x$. Refleksi terhadap sumbu y menghasilkan $\sin(\pi-x)=\sin x$ serta $\cos(\pi-x)=-\cos x$.
 
-Cos restricted [0,π] menurun 1→−1; jika interval hanya [0,π/2], cos negative tidak ada solusi. Contoh cos x=√2/2 dan 0≤x≤π/2 ⇒x=π/4; jika 0≤x<2π, juga x=7π/4. Sin x=1/2 pada 0≤x<2π memberi π/6 dan 5π/6. Solusi semua real menambahkan 2kπ. Ini persiapan inverse trig; belum menggunakan arcsin sebagai fungsi tanpa menetapkan domain/range.
+Semua identitas tersebut berasal dari geometri transformasi. Rumus penjumlahan umum baru akan dibuktikan pada Bab 11.1 B.
+
+**Menentukan sudut dari nilai fungsi.** Nyatakan interval yang diizinkan sebelum mencari solusi. Pada $[0,\pi/2]$, sinus naik dari 0 ke 1 dan kosinus turun dari 1 ke 0. Setiap nilai di antara 0 dan 1 mempunyai satu sudut unik pada interval ini.
+
+Pada $[-\pi/2,\pi/2]$, sinus naik dari -1 ke 1. Misalnya $\sin x=-\sqrt3/2$ memberikan $x=-\pi/3$ pada interval tersebut. Kosinus pada $[0,\pi]$ turun dari 1 ke -1. Di $[0,\pi/2]$, nilai kosinus negatif tidak mempunyai solusi.
+
+Untuk $\cos x=\sqrt2/2$ pada $[0,\pi/2]$, satu solusi adalah $\pi/4$. Jika interval diperluas menjadi $[0,2\pi)$, solusi kedua ialah $7\pi/4$. Sementara $\sin x=1/2$ di $[0,2\pi)$ menghasilkan $\pi/6$ dan $5\pi/6$.
+
+Untuk solusi seluruh bilangan real, tambahkan $2k\pi$ pada setiap solusi dalam satu putaran, dengan k bilangan bulat. Ini mempersiapkan konsep fungsi trigonometri invers; kita belum mendefinisikan invers tanpa menentukan domain dan daerah hasil.
 
 ##### 5. Aplikasi segitiga siku dan koordinat polar
 
-Model jarak: sebuah benda bergerak sepanjang garis lurus dari P, observer O berjarak d tegak lurus terhadap lintasan di P. Pada suatu saat observer membentuk sudut θ antara ray OP dan OB. Triangle siku OPB, OB=c hypotenuse, BP=b opposite. cosθ=d/c, sinθ=b/c.
-Contoh d=900 m dan cosθ=0.6=3/5. c=d/cos=1500 m; b=√(1500²−900²)=1200 m. Jika elapsed 5 menit, rata-rata speed sepanjang lintasan bila mulai P dan bergerak searah =240 m/menit, bukan c dibagi waktu (c jarak ke observer). Untuk target di arah belakang lintasan, jarak tetap positif; geometri ray memberi orientasi tersendiri. Model sumber tentang observasi perahu atau balloon diperlakukan sebagai model geometri hipotetis, bukan panduan real-time lokasi benda.
+Misalkan benda bergerak lurus dari P, sementara pengamat O berjarak d secara tegak lurus dari lintasan di P. Sudut antara OP dan arah pengamatan OB adalah $\theta$. Pada segitiga siku-siku OPB, c adalah jarak pengamat ke benda dan b adalah jarak yang telah ditempuh benda.
 
-Model ascension vertikal: titik P di tanah, balloon naik tepat vertikal, observer O pada garis horizontal d=0.8 km dari P. Jika θ=π/3, cosθ=1/2, c=1.6 km, tinggi b=√(1.6²−0.8²)=0.8√3 km. Jika sinθ=0.6 dan c=500 m, opposite b=300 m; adjacent a=400 m dari cos=0.8.
-
-Jika adjacent a=3 dan cosθ=0.2, c=15 dan opposite√216=6√6. Jika opposite b=4 dan sinθ=0.8, c=5, adjacent3. Domain umum: θ acute, sin/cos positive ≤1; denominator zero tidak dapat dipakai, sudut 0 atau π/2 menandakan degenerasi triangle. Tidak membulatkan hasil sebelum formula exact.
-Ukuran sudut dengan alat ukur dapat mengurangi kebutuhan mengukur jarak langsung; hasil tetap bergantung keakuratan pengukuran d dan θ serta asumsi level/geometri ideal.
-
-**Koordinat polar.** Titik Cartesian (x,y), r=√(x²+y²)≥0. Bila r>0, direction unit (x/r,y/r), pilih θ sehingga cosθ=x/r,sinθ=y/r. Maka
 
 ```math
-x=r\cos\theta,\quad y=r\sin\theta.
+\cos\theta=\frac dc,\qquad \sin\theta=\frac bc.
 ```
 
-Bentuk inverse r=norm dan sudut dari direction. Selalu pilih θ lewat kedua tanda, bukan cos saja. Jika r=0, semua θ memberi (0,0); arah tidak unik, tidak boleh hitung x/r. Konvensi standar r≥0 dan 0≤θ<2π memberi unik bagi r>0; alternatif θ+2kπ sama titik.
+Jika $d=900$ m dan $\cos\theta=3/5$, jarak pengamat ke benda adalah $c=900/(3/5)=1500$ m. Jarak tempuh benda:
 
-Sistem dengan radius signed mengizinkan (−r,θ)=(r,θ+π), tapi bukan konvensi r=norm. Cartesian berasal dari nama René Descartes (Latin Cartesius) dalam nomenklatur koordinat; sistem rectangular memakai axes perpendicular seperti di Bab 6.1.
 
-Contoh polar (4,−π/6) → (2√3,−2), QIV; (3,5π/4) →(−3√2/2,−3√2/2). Dari Cartesian (−3,3√3), r=6, cos=−1/2,sin=√3/2 ⇒θ=2π/3. Dari (−5,0), r=5,θ=π. Dari (√5,−√5), r=√10, θ=7π/4 atau −π/4. 
-Jika a²+b²=1 maka (a,b) ada di unit circle; ray menuju titik menentukan θ, unique modulo2π. Jika a>0, pilih θ∈(−π/2,π/2) (representasi signed) dengan tanda b; jika b=0, θ=0. Jika a<0, QII atau QIII, atau negative x-axis bila b=0.
+```math
+b=\sqrt{1500^2-900^2}=1200\ \text{m}.
+```
 
-Jika a=0, b=±1, arah π/2 atau 3π/2. R1 memakai bentuk signed angle ketika a positive; untuk w principal [0,2π) ubah sudut negative dengan tambah2π. Untuk nilai arbitrary seperti (a,b)=(2,3), dapat menentukan quadrant dan normalized pair tanpa menghitung sudut desimal; penulisan atan2(y,x) adalah fungsi komputasional yang akan dijelaskan setelah tangent dan inverse trig, bukan syarat pembelajaran sekarang.
+Bila waktu tempuh 5 menit, kecepatan rata-rata sepanjang lintasan adalah 240 m/menit, bukan c dibagi waktu. Jika benda bergerak ke arah berlawanan, jaraknya tetap tidak negatif; orientasi ditentukan terpisah.
+
+Untuk benda yang naik vertikal, misalkan pengamat sejauh 0,8 km secara horizontal dari titik awal dan sudut elevasi $\pi/3$. Karena kosinusnya $1/2$, sisi miring adalah 1,6 km dan tinggi benda $0{,}8\sqrt3$ km.
+
+Contoh lain:
+
+- Jika $\sin\theta=0{,}6$ dan $c=500$ m, kaki depan 300 m dan kaki samping 400 m.
+- Jika kaki samping 3 dan $\cos\theta=0{,}2$, sisi miring 15 dan kaki depan $6\sqrt6$.
+- Jika kaki depan 4 dan $\sin\theta=0{,}8$, sisi miring 5 dan kaki samping 3.
+
+Asumsikan $\theta$ lancip dan segitiga tidak degenerat. Jangan membagi dengan nol atau membulatkan hasil sebelum rumus eksak diperoleh. Pengukuran tetap bergantung pada ketepatan alat dan asumsi geometri ideal.
+
+**Koordinat polar.** Bagi titik Kartesius $(x,y)$, tentukan $r=\sqrt{x^2+y^2}\ge0$. Jika $r>0$, arah satuannya adalah $(x/r,y/r)$. Maka
+
+
+```math
+x=r\cos\theta,\qquad y=r\sin\theta.
+```
+
+Untuk kembali dari koordinat Kartesius ke polar, tentukan r dan cari arah menggunakan tanda kedua koordinat. Jika $r=0$, semua sudut menggambarkan titik asal; jangan membagi dengan r.
+
+Konvensi standar $r\ge0$ serta $0\le\theta<2\pi$ membuat representasi unik untuk $r>0$. Sistem lain kadang mengizinkan radius bertanda; dalam konvensi itu $(-r,\theta)$ berarti titik yang sama dengan $(r,\theta+\pi)$.
+
+Istilah Kartesius berasal dari nama René Descartes (Latin Cartesius), merujuk sistem koordinat dengan dua sumbu tegak lurus.
+
+Contoh:
+
+- Polar $(4,-\pi/6)$ menjadi $(2\sqrt3,-2)$.
+- Polar $(3,5\pi/4)$ menjadi $(-3\sqrt2/2,-3\sqrt2/2)$.
+- Kartesius $(-3,3\sqrt3)$ memiliki $r=6$ dan $\theta=2\pi/3$.
+- Kartesius $(-5,0)$ memiliki $r=5$ dan $\theta=\pi$.
+- Kartesius $(\sqrt5,-\sqrt5)$ memiliki $r=\sqrt{10}$ dan $\theta=7\pi/4$ (atau $-\pi/4$).
+
+Jika $a^2+b^2=1$, titik $(a,b)$ berada pada lingkaran satuan dan menentukan arah yang unik modulo $2\pi$. Bila $a>0$, representasi sudut bertanda dapat dipilih dalam $(-\pi/2,\pi/2)$ berdasarkan tanda b. Jika $a<0$, arah berada di kuadran II atau III, atau tepat pada sumbu x negatif bila $b=0$. Jika $a=0$, maka $b=\pm1$ dan arahnya vertikal.
+
+Untuk titik umum seperti $(2,3)$, kita dapat menentukan kuadran dan arah satuan tanpa menghitung sudut desimal. Fungsi komputasional atan2(y,x) akan dipahami setelah tangen invers; itu bukan prasyarat untuk memahami koordinat polar.
 
 ##### 6. Grafik sin dan cos
 
-Satu sudut t sebagai real radian menjadi absis horizontal grafik; ordinat adalah sin t (tinggi titik unit circle), bukan menggambar circle itu sendiri. Interval [0,2π]:
-- sin: 0 naik ke1 di π/2; turun ke0 diπ; turun ke−1 di3π/2; naik ke0 di2π.
-- cos: 1 turun ke0 diπ/2; turun ke−1 diπ; naik ke0 di3π/2; naik ke1 di2π.
-Bukti monotonicity dari posisi pada quarter circle: ketika bergerak counterclockwise, koordinat vertikal/horizontal berubah monotonic sesuai quadrant. Pada quarter circle bisa juga gunakan y=±√(1−x²), x bergerak dari 1 ke0 dan seterusnya. Ini **bukan** bukti derivative; calculus akan membuktikan rate perubahan dan continuum lebih formal.
-Setiap grafik diulang per2π; period terkecil adalah 2π (untuk sinus, sin T=0 ⇒T integer π; agar f(x+T)=f(x) untuk semua x perlu juga sin(π/2+T)=1, sehingga T=2πk; cos, cos T=cos0=1 sudah memaksa kelipatan 2π). Amplitudo1, range [−1,1], domain seluruh real. Zeros sin kπ; cos π/2+kπ. Max/min sin pada π/2+2kπ dan3π/2+2kπ; cos pada 2kπ danπ+2kπ.
+Pada grafik fungsi sinus, koordinat horizontal adalah sudut x dalam radian. Koordinat vertikal adalah tinggi titik pada lingkaran satuan, bukan gambar lingkaran itu sendiri.
+
+Dalam satu putaran $[0,2\pi]$:
+
+- Sinus mulai dari 0, naik ke 1 pada $\pi/2$, turun ke 0 pada $\pi$, turun ke -1 pada $3\pi/2$, lalu naik ke 0.
+- Kosinus mulai dari 1, turun ke 0 pada $\pi/2$, turun ke -1 pada $\pi$, naik ke 0 pada $3\pi/2$, lalu naik ke 1.
+
+Sifat naik dan turun berasal dari gerak titik pada setiap seperempat lingkaran. Pada bagian tersebut, ordinat juga dapat dipahami dari $y=\pm\sqrt{1-x^2}$ dengan absis titik lingkaran sebagai variabel. Ini bukan pembuktian menggunakan turunan; kalkulus kelak memformalkan laju perubahan.
+
+Kedua grafik berulang setiap $2\pi$. Untuk sinus, periode T harus memenuhi $\sin T=0$, sehingga T adalah kelipatan $\pi$. Namun nilai sinus di $\pi/2$ harus tetap 1 ketika digeser T, sehingga T harus kelipatan $2\pi$. Untuk kosinus, syarat $\cos T=1$ langsung memaksa T kelipatan $2\pi$.
+
+Periode positif terkecil keduanya adalah $2\pi$, amplitudonya 1, domain seluruh real, dan daerah hasil $[-1,1]$.
+
+- Nol sinus: $k\pi$; nol kosinus: $\pi/2+k\pi$.
+- Maksimum sinus: $\pi/2+2k\pi$; minimum: $3\pi/2+2k\pi$.
+- Maksimum kosinus: $2k\pi$; minimum: $\pi+2k\pi$.
 
 ![Grafik sinus dan kosinus](books/basic-math/assets/trig-periodic-graphs.svg)
 
-Untuk y=sin nx atau cos nx, n positive integer seperti 2,3,4,5 (seluruh keluarga source §3), period T=2π/n, amplitude unchanged. Di x=0 sampai 2π/n, sampel quarter positions 0,π/(2n),π/n,3π/(2n),2π/n, ordinat same sequence dasar. Dalam interval 0…2π terdapat n siklus. Jika n<0, |n| period denominator dan parity: sin(−nx)=−sin nx, cos(−nx)=cos nx. n=0 fungsi constant (0 atau1), every positive T is period, tidak ada least positive period. 
-Perluasan y=A sin(Bx)+D (or cos) dengan B≠0, A≠0: amplitudo |A|, centerline D, range [D−|A|,D+|A|], period2π/|B|. Contoh 2sin3x−1 →range[−3,1], period2π/3, zero saat sin3x=1/2. Ini belum model time-frequency applied full; x dalam radian, kalau x adalah waktu, parameter B harus memiliki unit rad/time. 
+Untuk $y=\sin(nx)$ atau $y=\cos(nx)$ dengan n bilangan bulat positif, periode menjadi $T=2\pi/n$, sedangkan amplitudo tetap 1. Lima titik contoh satu siklus berada pada absis
 
-Untuk sin(−x), cermin grafik sin pada x-axis atau y-axis (odd); cos(−x)=cos x, mirror y-axis tidak mengubah. Untuk sin(2x), compress horizontal factor 1/2 (jangan multiply amplitude). Cos(3x) compress to period2π/3. Buat tabel sample lima titik sebelum smooth sketch; grafik di sini ialah fungsi exact yang didefinisikan dengan unit circle, bukan polylines yang menghubungkan sampel. Diagram sampel numerik hanya ilustrasi. 
+
+```math
+0,\quad \frac{\pi}{2n},\quad \frac{\pi}{n},\quad \frac{3\pi}{2n},\quad \frac{2\pi}{n}.
+```
+
+Ordinat mengikuti urutan dasar yang sama; dalam interval $[0,2\pi]$ terdapat n siklus.
+
+Untuk n negatif, gunakan $|n|$ dalam rumus periode dan sifat genap/ganjil. Bila n nol, fungsi konstan (0 atau 1); semua bilangan positif menjadi periode, sehingga tidak ada periode positif terkecil.
+
+Perluasan bagi $y=A\sin(Bx)+D$ atau kosinus dengan $A,B\ne0$: amplitudo $|A|$, garis tengah D, daerah hasil $[D-|A|,D+|A|]$ serta periode $2\pi/|B|$. Contoh $2\sin(3x)-1$ mempunyai daerah hasil $[-3,1]$, periode $2\pi/3$, dan bernilai nol saat $\sin(3x)=1/2$.
+
+Jika x merepresentasikan waktu, B harus mempunyai satuan radian per satuan waktu. Kita belum membahas teori gelombang.
+
+Grafik $\sin(-x)$ merupakan pencerminan grafik sinus terhadap sumbu x (atau y). Grafik $\cos(-x)$ tetap sama. Mengubah $\sin x$ menjadi $\sin(2x)$ mempersempit siklus secara horizontal, bukan memperbesar amplitudonya.
+
+Buat lima titik contoh terlebih dahulu, kemudian sketsakan kurvanya. Fungsi yang sebenarnya didefinisikan melalui lingkaran satuan; segmen garis yang menghubungkan titik contoh hanyalah ilustrasi.
 
 ##### 7. Latihan bertingkat
 
-1. Ubah 25° ke radian exact dan arah akhir [0,360).
-2. Ubah 35° ke radian exact dan arah akhir [0,360).
-3. Ubah 50° ke radian exact dan arah akhir [0,360).
-4. Ubah 65° ke radian exact dan arah akhir [0,360).
-5. Ubah 80° ke radian exact dan arah akhir [0,360).
-6. Ubah 95° ke radian exact dan arah akhir [0,360).
-7. Ubah 115° ke radian exact dan arah akhir [0,360).
-8. Ubah 125° ke radian exact dan arah akhir [0,360).
-9. Ubah 155° ke radian exact dan arah akhir [0,360).
-10. Ubah 170° ke radian exact dan arah akhir [0,360).
-11. Ubah 200° ke radian exact dan arah akhir [0,360).
-12. Ubah 255° ke radian exact dan arah akhir [0,360).
-13. Ubah 305° ke radian exact dan arah akhir [0,360).
-14. Ubah 335° ke radian exact dan arah akhir [0,360).
-15. Ubah -35° ke radian exact dan arah akhir [0,360).
-16. Ubah -725° ke radian exact dan arah akhir [0,360).
-17. Ubah 750° ke radian exact dan arah akhir [0,360).
-18. Ubah 1020° ke radian exact dan arah akhir [0,360).
-19. Ubah π/12 rad ke derajat signed, dan arah akhir principal.
-20. Ubah 7·π/18 rad ke derajat signed, dan arah akhir principal.
-21. Ubah 19·π/8 rad ke derajat signed, dan arah akhir principal.
-22. Ubah −π/3 rad ke derajat signed, dan arah akhir principal.
-23. Ubah 17·π/6 rad ke derajat signed, dan arah akhir principal.
-24. Ubah -11·π/4 rad ke derajat signed, dan arah akhir principal.
-25. Ubah 31·π/9 rad ke derajat signed, dan arah akhir principal.
-26. Ubah 25·π/12 rad ke derajat signed, dan arah akhir principal.
-27. Ubah -31·π/6 rad ke derajat signed, dan arah akhir principal.
-28. Ubah 13·π/3 rad ke derajat signed, dan arah akhir principal.
-29. Ubah 7·π/5 rad ke derajat signed, dan arah akhir principal.
-30. Ubah -9·π/8 rad ke derajat signed, dan arah akhir principal.
-31. Ubah 49·π/12 rad ke derajat signed, dan arah akhir principal.
-32. Ubah 11·π/10 rad ke derajat signed, dan arah akhir principal.
-33. Ubah 15·π/7 rad ke derajat signed, dan arah akhir principal.
-34. Ubah 3·π/2 rad ke derajat signed, dan arah akhir principal.
-35. Radius 2, sudut π/6. Cari panjang busur dan area sektor (θ≤2π).
-36. Radius 3, sudut π/2. Cari panjang busur dan area sektor (θ≤2π).
-37. Radius 4, sudut π/2. Cari panjang busur dan area sektor (θ≤2π).
-38. Radius 5, sudut π. Cari panjang busur dan area sektor (θ≤2π).
-39. Radius 6, sudut 5·π/6. Cari panjang busur dan area sektor (θ≤2π).
-40. Radius 7, sudut 3·π/2. Cari panjang busur dan area sektor (θ≤2π).
-41. Radius 8, sudut 7·π/6. Cari panjang busur dan area sektor (θ≤2π).
-42. Radius 9, sudut π/4. Cari panjang busur dan area sektor (θ≤2π).
-43. Radius 10, sudut π/3. Cari panjang busur dan area sektor (θ≤2π).
-44. Radius 11, sudut 3·π/4. Cari panjang busur dan area sektor (θ≤2π).
-45. Tentukan sin,cos −π dan sketsa arah.
-46. Tentukan sin,cos -5·π/4 dan sketsa arah.
-47. Tentukan sin,cos -2·π/3 dan sketsa arah.
-48. Tentukan sin,cos -3·π/4 dan sketsa arah.
-49. Tentukan sin,cos −π/3 dan sketsa arah.
-50. Tentukan sin,cos −π/4 dan sketsa arah.
-51. Tentukan sin,cos 0 dan sketsa arah.
-52. Tentukan sin,cos π/4 dan sketsa arah.
-53. Tentukan sin,cos π/3 dan sketsa arah.
-54. Tentukan sin,cos 3·π/4 dan sketsa arah.
-55. Tentukan sin,cos 2·π/3 dan sketsa arah.
-56. Tentukan sin,cos 5·π/4 dan sketsa arah.
-57. Ray melalui (3,4). Hitung r, sin θ dan cos θ.
-58. Ray melalui (-3,4). Hitung r, sin θ dan cos θ.
-59. Ray melalui (-5,-12). Hitung r, sin θ dan cos θ.
-60. Ray melalui (5,-12). Hitung r, sin θ dan cos θ.
-61. Ray melalui (0,7). Hitung r, sin θ dan cos θ.
-62. Ray melalui (-8,0). Hitung r, sin θ dan cos θ.
-63. Ray melalui (9,12). Hitung r, sin θ dan cos θ.
-64. Ray melalui (8,-15). Hitung r, sin θ dan cos θ.
-65. Ray melalui (-20,21). Hitung r, sin θ dan cos θ.
-66. Ray melalui (7,24). Hitung r, sin θ dan cos θ.
-67. Sudut Q1, |sin θ|=3/5. Cari sin dan cos.
-68. Sudut Q2, |sin θ|=3/5. Cari sin dan cos.
-69. Sudut Q3, |sin θ|=3/5. Cari sin dan cos.
-70. Sudut Q4, |sin θ|=3/5. Cari sin dan cos.
-71. Sudut Q1, |sin θ|=5/13. Cari sin dan cos.
-72. Sudut Q2, |sin θ|=5/13. Cari sin dan cos.
-73. Sudut Q3, |sin θ|=5/13. Cari sin dan cos.
-74. Sudut Q4, |sin θ|=5/13. Cari sin dan cos.
-75. Sudut Q1, |sin θ|=8/17. Cari sin dan cos.
-76. Sudut Q2, |sin θ|=8/17. Cari sin dan cos.
-77. Sudut Q3, |sin θ|=8/17. Cari sin dan cos.
-78. Sudut Q4, |sin θ|=8/17. Cari sin dan cos.
-79. Sudut Q1, |sin θ|=7/25. Cari sin dan cos.
-80. Sudut Q2, |sin θ|=7/25. Cari sin dan cos.
-81. Sudut Q3, |sin θ|=7/25. Cari sin dan cos.
-82. Sudut Q4, |sin θ|=7/25. Cari sin dan cos.
-83. Observer berjarak perpendicular 300 m dari awal lintasan, sudut ke objek π/6. Cari jarak observer-object.
-84. Observer berjarak perpendicular 400 m dari awal lintasan, sudut ke objek π/4. Cari jarak observer-object.
-85. Observer berjarak perpendicular 500 m dari awal lintasan, sudut ke objek π/3. Cari jarak observer-object.
-86. Observer berjarak perpendicular 600 m dari awal lintasan, sudut ke objek π/6. Cari jarak observer-object.
-87. Observer berjarak perpendicular 700 m dari awal lintasan, sudut ke objek π/4. Cari jarak observer-object.
-88. Observer berjarak perpendicular 800 m dari awal lintasan, sudut ke objek π/3. Cari jarak observer-object.
-89. Observer berjarak perpendicular 900 m dari awal lintasan, sudut ke objek π/6. Cari jarak observer-object.
-90. Observer berjarak perpendicular 1000 m dari awal lintasan, sudut ke objek π/4. Cari jarak observer-object.
-91. Observer berjarak perpendicular 1100 m dari awal lintasan, sudut ke objek π/3. Cari jarak observer-object.
-92. Observer berjarak perpendicular 1200 m dari awal lintasan, sudut ke objek π/6. Cari jarak observer-object.
-93. Observer 5 km dari dasar benda naik vertikal. Jika cos θ=1/5, jarak observer-object?
-94. Observer 6 km dari dasar benda naik vertikal. Jika cos θ=3/10, jarak observer-object?
-95. Observer 7 km dari dasar benda naik vertikal. Jika cos θ=2/5, jarak observer-object?
-96. Observer 8 km dari dasar benda naik vertikal. Jika cos θ=1/2, jarak observer-object?
-97. Observer 9 km dari dasar benda naik vertikal. Jika cos θ=3/5, jarak observer-object?
-98. Observer 10 km dari dasar benda naik vertikal. Jika cos θ=7/10, jarak observer-object?
-99. Observer 11 km dari dasar benda naik vertikal. Jika cos θ=4/5, jarak observer-object?
-100. Observer 12 km dari dasar benda naik vertikal. Jika cos θ=1/5, jarak observer-object?
-101. Observer 13 km dari dasar benda naik vertikal. Jika cos θ=3/10, jarak observer-object?
-102. Observer 14 km dari dasar benda naik vertikal. Jika cos θ=2/5, jarak observer-object?
-103. Adjacent a=5, cos θ=1/10; hypotenuse?
-104. Opposite b=6, sin θ=1/5; hypotenuse?
-105. Hypotenuse c=7, cos θ=3/10; adjacent?
-106. Hypotenuse c=8, sin θ=2/5; opposite?
-107. Adjacent a=9, cos θ=1/2; hypotenuse?
-108. Opposite b=10, sin θ=3/5; hypotenuse?
-109. Hypotenuse c=11, cos θ=7/10; adjacent?
-110. Hypotenuse c=12, sin θ=1/10; opposite?
-111. Adjacent a=13, cos θ=1/5; hypotenuse?
-112. Opposite b=14, sin θ=3/10; hypotenuse?
-113. Hypotenuse c=15, cos θ=2/5; adjacent?
-114. Hypotenuse c=16, sin θ=1/2; opposite?
-115. Plot polar (1,−π) dan ubah Cartesian.
-116. Plot polar (2,-5·π/4) dan ubah Cartesian.
-117. Plot polar (3,-2·π/3) dan ubah Cartesian.
-118. Plot polar (4,-3·π/4) dan ubah Cartesian.
-119. Plot polar (5,−π/3) dan ubah Cartesian.
-120. Plot polar (1,−π/4) dan ubah Cartesian.
-121. Plot polar (2,0) dan ubah Cartesian.
-122. Plot polar (3,π/4) dan ubah Cartesian.
-123. Plot polar (4,π/3) dan ubah Cartesian.
-124. Plot polar (5,3·π/4) dan ubah Cartesian.
-125. Plot polar (1,2·π/3) dan ubah Cartesian.
-126. Plot polar (2,5·π/4) dan ubah Cartesian.
-127. Cartesian (2,2), cari polar principal.
-128. Cartesian (-4,-4), cari polar principal.
-129. Cartesian (3,3√3), cari polar principal.
-130. Cartesian (-2,2√3), cari polar principal.
-131. Cartesian (0,-7), cari polar principal.
-132. Cartesian (8,0), cari polar principal.
-133. Cartesian (-9,0), cari polar principal.
-134. Cartesian (√5,−√5), cari polar principal.
-135. Cartesian (0,0), cari polar principal.
-136. Cartesian (-4,−4√3), cari polar principal.
-137. Temukan semua θ dengan sin θ=√2/2, [0,π/2].
-138. Temukan semua θ dengan sin θ=1/2, [0,π/2].
-139. Temukan semua θ dengan sin θ=√3/2, [0,π/2].
-140. Temukan semua θ dengan cos θ=1/2, [0,π/2].
-141. Temukan semua θ dengan cos θ=√2/2, [0,π/2].
-142. Temukan semua θ dengan cos θ=√3/2, [0,π/2].
-143. Temukan semua θ dengan sin θ=−1/2, [−π/2,π/2].
-144. Temukan semua θ dengan sin θ=−√2/2, [−π/2,π/2].
-145. Temukan semua θ dengan sin θ=−√3/2, [−π/2,π/2].
-146. Temukan semua θ dengan sin θ=0, [−π/2,π/2].
-147. Temukan semua θ dengan cos θ=0, [0,π/2].
-148. Temukan semua θ dengan cos θ=1, [0,π/2].
-149. Temukan semua θ dengan cos θ=−1/2, [0,π/2].
-150. Temukan semua θ dengan sin θ=1, [0,2π).
-151. Temukan semua θ dengan sin θ=−1/2, [0,2π).
-152. Temukan semua θ dengan cos θ=1/2, [0,2π).
-153. Sketsa y=sin(1x). Beri period dan lima sample satu siklus.
-154. Sketsa y=cos(1x). Beri period dan lima sample satu siklus.
-155. Sketsa y=sin(2x). Beri period dan lima sample satu siklus.
-156. Sketsa y=cos(2x). Beri period dan lima sample satu siklus.
-157. Sketsa y=sin(3x). Beri period dan lima sample satu siklus.
-158. Sketsa y=cos(3x). Beri period dan lima sample satu siklus.
-159. Sketsa y=sin(4x). Beri period dan lima sample satu siklus.
-160. Sketsa y=cos(4x). Beri period dan lima sample satu siklus.
-161. Sketsa y=sin(5x). Beri period dan lima sample satu siklus.
-162. Sketsa y=cos(5x). Beri period dan lima sample satu siklus.
-163. Sketsa y=sin(-1x). Beri period dan lima sample satu siklus.
-164. Sketsa y=cos(-1x). Beri period dan lima sample satu siklus.
-165. Sketsa y=sin(-2x). Beri period dan lima sample satu siklus.
-166. Sketsa y=cos(-2x). Beri period dan lima sample satu siklus.
-167. Sketsa y=sin(-3x). Beri period dan lima sample satu siklus.
-168. Sketsa y=cos(-3x). Beri period dan lima sample satu siklus.
-169. Sketsa y=sin(-4x). Beri period dan lima sample satu siklus.
-170. Sketsa y=cos(-4x). Beri period dan lima sample satu siklus.
-171. Sketsa y=sin(-5x). Beri period dan lima sample satu siklus.
-172. Sketsa y=cos(-5x). Beri period dan lima sample satu siklus.
-173. Mengapa radian ratio s/r tak berdimensi?
-174. Area sector radius r dengan angle 3π?
-175. Mengapa √(c²)=|c| penting dalam proof independence ray?
-176. Ray (0,0) dapat mendefinisikan sin,cos?
-177. Proof sin²+cos²=1.
-178. sin²x sama dengan sin(x²)?
-179. Proof parity sin odd dan cos even.
-180. Proof sin(x+π/2)=cos x.
-181. Proof cos(x−π/2)=sin x.
-182. Apa range sin,cos?
-183. Cos input −1.2 mungkin real?
-184. Polar point r=0 mempunyai berapa arah?
-185. Jika a²+b²=1 apakah ada θ dengan cos θ=a, sin θ=b?
-186. Bedakan y=sin2x vs y=2sinx.
-187. Buktikan period terkecil cos=2π.
-188. Mengapa sin(kπ)=0 belum membuat π period?
-189. Sebut interval monotonic sin dan cos selama [0,2π].
-190. Grafik sin(−x), cos(−x) dibanding asli?
-191. Apa mode kalkulator jika input π/3?
-192. Jika θ angle di antara dua legs right triangle, cosθ=0.3 mungkin?
+1. Ubah $25^{\circ}$ ke radian eksak dan arah akhir pada interval $[0,360)$.
+
+2. Ubah $35^{\circ}$ ke radian eksak dan arah akhir pada interval $[0,360)$.
+
+3. Ubah $50^{\circ}$ ke radian eksak dan arah akhir pada interval $[0,360)$.
+
+4. Ubah $65^{\circ}$ ke radian eksak dan arah akhir pada interval $[0,360)$.
+
+5. Ubah $80^{\circ}$ ke radian eksak dan arah akhir pada interval $[0,360)$.
+
+6. Ubah $95^{\circ}$ ke radian eksak dan arah akhir pada interval $[0,360)$.
+
+7. Ubah $115^{\circ}$ ke radian eksak dan arah akhir pada interval $[0,360)$.
+
+8. Ubah $125^{\circ}$ ke radian eksak dan arah akhir pada interval $[0,360)$.
+
+9. Ubah $155^{\circ}$ ke radian eksak dan arah akhir pada interval $[0,360)$.
+
+10. Ubah $170^{\circ}$ ke radian eksak dan arah akhir pada interval $[0,360)$.
+
+11. Ubah $200^{\circ}$ ke radian eksak dan arah akhir pada interval $[0,360)$.
+
+12. Ubah $255^{\circ}$ ke radian eksak dan arah akhir pada interval $[0,360)$.
+
+13. Ubah $305^{\circ}$ ke radian eksak dan arah akhir pada interval $[0,360)$.
+
+14. Ubah $335^{\circ}$ ke radian eksak dan arah akhir pada interval $[0,360)$.
+
+15. Ubah $-35^{\circ}$ ke radian eksak dan arah akhir pada interval $[0,360)$.
+
+16. Ubah $-725^{\circ}$ ke radian eksak dan arah akhir pada interval $[0,360)$.
+
+17. Ubah $750^{\circ}$ ke radian eksak dan arah akhir pada interval $[0,360)$.
+
+18. Ubah $1020^{\circ}$ ke radian eksak dan arah akhir pada interval $[0,360)$.
+
+19. Ubah $\pi /12$ rad ke derajat bertanda dan tentukan arah akhir.
+
+20. Ubah $7\cdot \pi /18$ rad ke derajat bertanda dan tentukan arah akhir.
+
+21. Ubah $19\cdot \pi /8$ rad ke derajat bertanda dan tentukan arah akhir.
+
+22. Ubah $-\pi /3$ rad ke derajat bertanda dan tentukan arah akhir.
+
+23. Ubah $17\cdot \pi /6$ rad ke derajat bertanda dan tentukan arah akhir.
+
+24. Ubah $-11\cdot \pi /4$ rad ke derajat bertanda dan tentukan arah akhir.
+
+25. Ubah $31\cdot \pi /9$ rad ke derajat bertanda dan tentukan arah akhir.
+
+26. Ubah $25\cdot \pi /12$ rad ke derajat bertanda dan tentukan arah akhir.
+
+27. Ubah $-31\cdot \pi /6$ rad ke derajat bertanda dan tentukan arah akhir.
+
+28. Ubah $13\cdot \pi /3$ rad ke derajat bertanda dan tentukan arah akhir.
+
+29. Ubah $7\cdot \pi /5$ rad ke derajat bertanda dan tentukan arah akhir.
+
+30. Ubah $-9\cdot \pi /8$ rad ke derajat bertanda dan tentukan arah akhir.
+
+31. Ubah $49\cdot \pi /12$ rad ke derajat bertanda dan tentukan arah akhir.
+
+32. Ubah $11\cdot \pi /10$ rad ke derajat bertanda dan tentukan arah akhir.
+
+33. Ubah $15\cdot \pi /7$ rad ke derajat bertanda dan tentukan arah akhir.
+
+34. Ubah $3\cdot \pi /2$ rad ke derajat bertanda dan tentukan arah akhir.
+
+35. Radius 2, sudut $\pi /6$. Cari panjang busur dan luas sektor $(\theta \le 2\pi )$.
+
+36. Radius 3, sudut $\pi /2$. Cari panjang busur dan luas sektor $(\theta \le 2\pi )$.
+
+37. Radius 4, sudut $\pi /2$. Cari panjang busur dan luas sektor $(\theta \le 2\pi )$.
+
+38. Radius 5, sudut $\pi$. Cari panjang busur dan luas sektor $(\theta \le 2\pi )$.
+
+39. Radius 6, sudut $5\cdot \pi /6$. Cari panjang busur dan luas sektor $(\theta \le 2\pi )$.
+
+40. Radius 7, sudut $3\cdot \pi /2$. Cari panjang busur dan luas sektor $(\theta \le 2\pi )$.
+
+41. Radius 8, sudut $7\cdot \pi /6$. Cari panjang busur dan luas sektor $(\theta \le 2\pi )$.
+
+42. Radius 9, sudut $\pi /4$. Cari panjang busur dan luas sektor $(\theta \le 2\pi )$.
+
+43. Radius 10, sudut $\pi /3$. Cari panjang busur dan luas sektor $(\theta \le 2\pi )$.
+
+44. Radius 11, sudut $3\cdot \pi /4$. Cari panjang busur dan luas sektor $(\theta \le 2\pi )$.
+
+45. Tentukan sinus dan kosinus $-\pi$ dan sketsa arah.
+
+46. Tentukan sinus dan kosinus $-5\cdot \pi /4$ dan sketsa arah.
+
+47. Tentukan sinus dan kosinus $-2\cdot \pi /3$ dan sketsa arah.
+
+48. Tentukan sinus dan kosinus $-3\cdot \pi /4$ dan sketsa arah.
+
+49. Tentukan sinus dan kosinus $-\pi /3$ dan sketsa arah.
+
+50. Tentukan sinus dan kosinus $-\pi /4$ dan sketsa arah.
+
+51. Tentukan sinus dan kosinus 0 dan sketsa arah.
+
+52. Tentukan sinus dan kosinus $\pi /4$ dan sketsa arah.
+
+53. Tentukan sinus dan kosinus $\pi /3$ dan sketsa arah.
+
+54. Tentukan sinus dan kosinus $3\cdot \pi /4$ dan sketsa arah.
+
+55. Tentukan sinus dan kosinus $2\cdot \pi /3$ dan sketsa arah.
+
+56. Tentukan sinus dan kosinus $5\cdot \pi /4$ dan sketsa arah.
+
+57. Sinar melalui $(3,4)$. Hitung r, $\sin  \theta$ dan $\cos  \theta$.
+
+58. Sinar melalui $(-3,4)$. Hitung r, $\sin  \theta$ dan $\cos  \theta$.
+
+59. Sinar melalui $(-5,-12)$. Hitung r, $\sin  \theta$ dan $\cos  \theta$.
+
+60. Sinar melalui $(5,-12)$. Hitung r, $\sin  \theta$ dan $\cos  \theta$.
+
+61. Sinar melalui $(0,7)$. Hitung r, $\sin  \theta$ dan $\cos  \theta$.
+
+62. Sinar melalui $(-8,0)$. Hitung r, $\sin  \theta$ dan $\cos  \theta$.
+
+63. Sinar melalui $(9,12)$. Hitung r, $\sin  \theta$ dan $\cos  \theta$.
+
+64. Sinar melalui $(8,-15)$. Hitung r, $\sin  \theta$ dan $\cos  \theta$.
+
+65. Sinar melalui $(-20,21)$. Hitung r, $\sin  \theta$ dan $\cos  \theta$.
+
+66. Sinar melalui $(7,24)$. Hitung r, $\sin  \theta$ dan $\cos  \theta$.
+
+67. Sudut kuadran I, $|\sin  \theta |=3/5$. Cari $\sin$ dan $\cos$.
+
+68. Sudut kuadran II, $|\sin  \theta |=3/5$. Cari $\sin$ dan $\cos$.
+
+69. Sudut kuadran III, $|\sin  \theta |=3/5$. Cari $\sin$ dan $\cos$.
+
+70. Sudut kuadran IV, $|\sin  \theta |=3/5$. Cari $\sin$ dan $\cos$.
+
+71. Sudut kuadran I, $|\sin  \theta |=5/13$. Cari $\sin$ dan $\cos$.
+
+72. Sudut kuadran II, $|\sin  \theta |=5/13$. Cari $\sin$ dan $\cos$.
+
+73. Sudut kuadran III, $|\sin  \theta |=5/13$. Cari $\sin$ dan $\cos$.
+
+74. Sudut kuadran IV, $|\sin  \theta |=5/13$. Cari $\sin$ dan $\cos$.
+
+75. Sudut kuadran I, $|\sin  \theta |=8/17$. Cari $\sin$ dan $\cos$.
+
+76. Sudut kuadran II, $|\sin  \theta |=8/17$. Cari $\sin$ dan $\cos$.
+
+77. Sudut kuadran III, $|\sin  \theta |=8/17$. Cari $\sin$ dan $\cos$.
+
+78. Sudut kuadran IV, $|\sin  \theta |=8/17$. Cari $\sin$ dan $\cos$.
+
+79. Sudut kuadran I, $|\sin  \theta |=7/25$. Cari $\sin$ dan $\cos$.
+
+80. Sudut kuadran II, $|\sin  \theta |=7/25$. Cari $\sin$ dan $\cos$.
+
+81. Sudut kuadran III, $|\sin  \theta |=7/25$. Cari $\sin$ dan $\cos$.
+
+82. Sudut kuadran IV, $|\sin  \theta |=7/25$. Cari $\sin$ dan $\cos$.
+
+83. Pengamat berada pada jarak tegak lurus 300 m dari awal lintasan, sudut ke objek $\pi /6$. Cari jarak pengamat ke objek.
+
+84. Pengamat berada pada jarak tegak lurus 400 m dari awal lintasan, sudut ke objek $\pi /4$. Cari jarak pengamat ke objek.
+
+85. Pengamat berada pada jarak tegak lurus 500 m dari awal lintasan, sudut ke objek $\pi /3$. Cari jarak pengamat ke objek.
+
+86. Pengamat berada pada jarak tegak lurus 600 m dari awal lintasan, sudut ke objek $\pi /6$. Cari jarak pengamat ke objek.
+
+87. Pengamat berada pada jarak tegak lurus 700 m dari awal lintasan, sudut ke objek $\pi /4$. Cari jarak pengamat ke objek.
+
+88. Pengamat berada pada jarak tegak lurus 800 m dari awal lintasan, sudut ke objek $\pi /3$. Cari jarak pengamat ke objek.
+
+89. Pengamat berada pada jarak tegak lurus 900 m dari awal lintasan, sudut ke objek $\pi /6$. Cari jarak pengamat ke objek.
+
+90. Pengamat berada pada jarak tegak lurus 1000 m dari awal lintasan, sudut ke objek $\pi /4$. Cari jarak pengamat ke objek.
+
+91. Pengamat berada pada jarak tegak lurus 1100 m dari awal lintasan, sudut ke objek $\pi /3$. Cari jarak pengamat ke objek.
+
+92. Pengamat berada pada jarak tegak lurus 1200 m dari awal lintasan, sudut ke objek $\pi /6$. Cari jarak pengamat ke objek.
+
+93. Pengamat 5 km dari dasar benda naik vertikal. Jika $\cos  \theta =1/5$, berapa jarak pengamat ke objek?
+
+94. Pengamat 6 km dari dasar benda naik vertikal. Jika $\cos  \theta =3/10$, berapa jarak pengamat ke objek?
+
+95. Pengamat 7 km dari dasar benda naik vertikal. Jika $\cos  \theta =2/5$, berapa jarak pengamat ke objek?
+
+96. Pengamat 8 km dari dasar benda naik vertikal. Jika $\cos  \theta =1/2$, berapa jarak pengamat ke objek?
+
+97. Pengamat 9 km dari dasar benda naik vertikal. Jika $\cos  \theta =3/5$, berapa jarak pengamat ke objek?
+
+98. Pengamat 10 km dari dasar benda naik vertikal. Jika $\cos  \theta =7/10$, berapa jarak pengamat ke objek?
+
+99. Pengamat 11 km dari dasar benda naik vertikal. Jika $\cos  \theta =4/5$, berapa jarak pengamat ke objek?
+
+100. Pengamat 12 km dari dasar benda naik vertikal. Jika $\cos  \theta =1/5$, berapa jarak pengamat ke objek?
+
+101. Pengamat 13 km dari dasar benda naik vertikal. Jika $\cos  \theta =3/10$, berapa jarak pengamat ke objek?
+
+102. Pengamat 14 km dari dasar benda naik vertikal. Jika $\cos  \theta =2/5$, berapa jarak pengamat ke objek?
+
+103. Kaki samping $a=5, \cos  \theta =1/10$; sisi miring?
+
+104. Kaki depan $b=6, \sin  \theta =1/5$; sisi miring?
+
+105. Sisi miring $c=7, \cos  \theta =3/10$; kaki samping?
+
+106. Sisi miring $c=8, \sin  \theta =2/5$; kaki depan?
+
+107. Kaki samping $a=9, \cos  \theta =1/2$; sisi miring?
+
+108. Kaki depan $b=10, \sin  \theta =3/5$; sisi miring?
+
+109. Sisi miring $c=11, \cos  \theta =7/10$; kaki samping?
+
+110. Sisi miring $c=12, \sin  \theta =1/10$; kaki depan?
+
+111. Kaki samping $a=13, \cos  \theta =1/5$; sisi miring?
+
+112. Kaki depan $b=14, \sin  \theta =3/10$; sisi miring?
+
+113. Sisi miring $c=15, \cos  \theta =2/5$; kaki samping?
+
+114. Sisi miring $c=16, \sin  \theta =1/2$; kaki depan?
+
+115. Gambarkan polar $(1,-\pi )$ dan ubah Kartesius.
+
+116. Gambarkan polar $(2,-5\cdot \pi /4)$ dan ubah Kartesius.
+
+117. Gambarkan polar $(3,-2\cdot \pi /3)$ dan ubah Kartesius.
+
+118. Gambarkan polar $(4,-3\cdot \pi /4)$ dan ubah Kartesius.
+
+119. Gambarkan polar $(5,-\pi /3)$ dan ubah Kartesius.
+
+120. Gambarkan polar $(1,-\pi /4)$ dan ubah Kartesius.
+
+121. Gambarkan polar $(2,0)$ dan ubah Kartesius.
+
+122. Gambarkan polar $(3,\pi /4)$ dan ubah Kartesius.
+
+123. Gambarkan polar $(4,\pi /3)$ dan ubah Kartesius.
+
+124. Gambarkan polar $(5,3\cdot \pi /4)$ dan ubah Kartesius.
+
+125. Gambarkan polar $(1,2\cdot \pi /3)$ dan ubah Kartesius.
+
+126. Gambarkan polar $(2,5\cdot \pi /4)$ dan ubah Kartesius.
+
+127. Kartesius $(2,2)$, cari polar utama.
+
+128. Kartesius $(-4,-4)$, cari polar utama.
+
+129. Kartesius $(3,3\sqrt{3})$, cari polar utama.
+
+130. Kartesius $(-2,2\sqrt{3})$, cari polar utama.
+
+131. Kartesius $(0,-7)$, cari polar utama.
+
+132. Kartesius $(8,0)$, cari polar utama.
+
+133. Kartesius $(-9,0)$, cari polar utama.
+
+134. Kartesius $(\sqrt{5},-\sqrt{5})$, cari polar utama.
+
+135. Kartesius $(0,0)$, cari polar utama.
+
+136. Kartesius $(-4,-4\sqrt{3})$, cari polar utama.
+
+137. Temukan semua $\theta$ dengan $\sin  \theta =\sqrt{2}/2, [0,\pi /2]$.
+
+138. Temukan semua $\theta$ dengan $\sin  \theta =1/2, [0,\pi /2]$.
+
+139. Temukan semua $\theta$ dengan $\sin  \theta =\sqrt{3}/2, [0,\pi /2]$.
+
+140. Temukan semua $\theta$ dengan $\cos  \theta =1/2, [0,\pi /2]$.
+
+141. Temukan semua $\theta$ dengan $\cos  \theta =\sqrt{2}/2, [0,\pi /2]$.
+
+142. Temukan semua $\theta$ dengan $\cos  \theta =\sqrt{3}/2, [0,\pi /2]$.
+
+143. Temukan semua $\theta$ dengan $\sin  \theta =-1/2, [-\pi /2,\pi /2]$.
+
+144. Temukan semua $\theta$ dengan $\sin  \theta =-\sqrt{2}/2, [-\pi /2,\pi /2]$.
+
+145. Temukan semua $\theta$ dengan $\sin  \theta =-\sqrt{3}/2, [-\pi /2,\pi /2]$.
+
+146. Temukan semua $\theta$ dengan $\sin  \theta =0, [-\pi /2,\pi /2]$.
+
+147. Temukan semua $\theta$ dengan $\cos  \theta =0, [0,\pi /2]$.
+
+148. Temukan semua $\theta$ dengan $\cos  \theta =1, [0,\pi /2]$.
+
+149. Temukan semua $\theta$ dengan $\cos  \theta =-1/2, [0,\pi /2]$.
+
+150. Temukan semua $\theta$ dengan $\sin  \theta =1, [0,2\pi )$.
+
+151. Temukan semua $\theta$ dengan $\sin  \theta =-1/2, [0,2\pi )$.
+
+152. Temukan semua $\theta$ dengan $\cos  \theta =1/2, [0,2\pi )$.
+
+153. Sketsa $y=\sin (1x)$. Beri periode dan lima titik contoh satu siklus.
+
+154. Sketsa $y=\cos (1x)$. Beri periode dan lima titik contoh satu siklus.
+
+155. Sketsa $y=\sin (2x)$. Beri periode dan lima titik contoh satu siklus.
+
+156. Sketsa $y=\cos (2x)$. Beri periode dan lima titik contoh satu siklus.
+
+157. Sketsa $y=\sin (3x)$. Beri periode dan lima titik contoh satu siklus.
+
+158. Sketsa $y=\cos (3x)$. Beri periode dan lima titik contoh satu siklus.
+
+159. Sketsa $y=\sin (4x)$. Beri periode dan lima titik contoh satu siklus.
+
+160. Sketsa $y=\cos (4x)$. Beri periode dan lima titik contoh satu siklus.
+
+161. Sketsa $y=\sin (5x)$. Beri periode dan lima titik contoh satu siklus.
+
+162. Sketsa $y=\cos (5x)$. Beri periode dan lima titik contoh satu siklus.
+
+163. Sketsa $y=\sin (-1x)$. Beri periode dan lima titik contoh satu siklus.
+
+164. Sketsa $y=\cos (-1x)$. Beri periode dan lima titik contoh satu siklus.
+
+165. Sketsa $y=\sin (-2x)$. Beri periode dan lima titik contoh satu siklus.
+
+166. Sketsa $y=\cos (-2x)$. Beri periode dan lima titik contoh satu siklus.
+
+167. Sketsa $y=\sin (-3x)$. Beri periode dan lima titik contoh satu siklus.
+
+168. Sketsa $y=\cos (-3x)$. Beri periode dan lima titik contoh satu siklus.
+
+169. Sketsa $y=\sin (-4x)$. Beri periode dan lima titik contoh satu siklus.
+
+170. Sketsa $y=\cos (-4x)$. Beri periode dan lima titik contoh satu siklus.
+
+171. Sketsa $y=\sin (-5x)$. Beri periode dan lima titik contoh satu siklus.
+
+172. Sketsa $y=\cos (-5x)$. Beri periode dan lima titik contoh satu siklus.
+
+173. Mengapa radian rasio $s/r$ tak berdimensi?
+
+174. Area sektor jari-jari r dengan sudut $3\pi$?
+
+175. Mengapa $\sqrt{c^2}=|c|$ penting dalam bukti ketidakbergantungan sinar?
+
+176. Sinar $(0,0)$ dapat mendefinisikan sinus dan kosinus?
+
+177. Buktikan $\sin ^2+\cos ^2=1$.
+
+178. $\sin ^2x$ sama dengan $\sin (x^2)$?
+
+179. Buktikan sifat genap atau ganjil sinus ganjil dan kosinus genap.
+
+180. Buktikan $\sin (x+\pi /2)=\cos  x$.
+
+181. Buktikan $\cos (x-\pi /2)=\sin  x$.
+
+182. Apa daerah hasil sinus dan kosinus?
+
+183. Cos masukan $-1.2$ mungkin real?
+
+184. Polar titik $r=0$ mempunyai berapa arah?
+
+185. Jika $a^2+b^2=1$ apakah ada $\theta$ dengan $\cos  \theta =a, \sin  \theta =b$?
+
+186. Bedakan $y=\sin 2x$ dengan $y=2\sin x$.
+
+187. Buktikan periode terkecil $\cos =2\pi$.
+
+188. Mengapa $\sin (k\pi )=0$ belum membuat $\pi$ periode?
+
+189. Sebut interval monoton $\sin$ dan $\cos$ selama $[0,2\pi ]$.
+
+190. Grafik $\sin (-x), \cos (-x)$ dibanding asli?
+
+191. Apa mode kalkulator jika masukan $\pi /3$?
+
+192. Jika $\theta$ sudut di antara dua kaki segitiga siku-siku, $\cos \theta =0.3$ mungkin?
+
 
 ##### 8. Pembahasan latihan
 
-1. 5·π/36 rad; arah akhir 25°.
-2. 7·π/36 rad; arah akhir 35°.
-3. 5·π/18 rad; arah akhir 50°.
-4. 13·π/36 rad; arah akhir 65°.
-5. 4·π/9 rad; arah akhir 80°.
-6. 19·π/36 rad; arah akhir 95°.
-7. 23·π/36 rad; arah akhir 115°.
-8. 25·π/36 rad; arah akhir 125°.
-9. 31·π/36 rad; arah akhir 155°.
-10. 17·π/18 rad; arah akhir 170°.
-11. 10·π/9 rad; arah akhir 200°.
-12. 17·π/12 rad; arah akhir 255°.
-13. 61·π/36 rad; arah akhir 305°.
-14. 67·π/36 rad; arah akhir 335°.
-15. -7·π/36 rad; arah akhir 325°.
-16. -145·π/36 rad; arah akhir 355°.
-17. 25·π/6 rad; arah akhir 30°.
-18. 17·π/3 rad; arah akhir 300°.
-19. 15°; principal 15°.
-20. 70°; principal 70°.
-21. 855/2°; principal 135/2°.
-22. -60°; principal 300°.
-23. 510°; principal 150°.
-24. -495°; principal 225°.
-25. 620°; principal 260°.
-26. 375°; principal 15°.
-27. -930°; principal 150°.
-28. 780°; principal 60°.
-29. 252°; principal 252°.
-30. -405/2°; principal 315/2°.
-31. 735°; principal 15°.
-32. 198°; principal 198°.
-33. 2700/7°; principal 180/7°.
-34. 270°; principal 270°.
-35. s=π/3; A=π/3.
-36. s=3·π/2; A=9·π/4.
-37. s=2·π; A=4·π.
-38. s=5·π; A=25·π/2.
-39. s=5·π; A=15·π.
-40. s=21·π/2; A=147·π/4.
-41. s=28·π/3; A=112·π/3.
-42. s=9·π/4; A=81·π/8.
-43. s=10·π/3; A=50·π/3.
-44. s=33·π/4; A=363·π/8.
-45. sin=0, cos=−1, sudut principal π.
-46. sin=√2/2, cos=−√2/2, sudut principal 3·π/4.
-47. sin=−√3/2, cos=−1/2, sudut principal 4·π/3.
-48. sin=−√2/2, cos=−√2/2, sudut principal 5·π/4.
-49. sin=−√3/2, cos=1/2, sudut principal 5·π/3.
-50. sin=−√2/2, cos=√2/2, sudut principal 7·π/4.
-51. sin=0, cos=1, sudut principal 0.
-52. sin=√2/2, cos=√2/2, sudut principal π/4.
-53. sin=√3/2, cos=1/2, sudut principal π/3.
-54. sin=√2/2, cos=−√2/2, sudut principal 3·π/4.
-55. sin=√3/2, cos=−1/2, sudut principal 2·π/3.
-56. sin=−√2/2, cos=−√2/2, sudut principal 5·π/4.
-57. r=5, sin=4/5, cos=3/5.
-58. r=5, sin=4/5, cos=-3/5.
-59. r=13, sin=-12/13, cos=-5/13.
-60. r=13, sin=-12/13, cos=5/13.
-61. r=7, sin=1, cos=0.
-62. r=8, sin=0, cos=-1.
-63. r=15, sin=4/5, cos=3/5.
-64. r=17, sin=-15/17, cos=8/17.
-65. r=29, sin=21/29, cos=-20/29.
-66. r=25, sin=24/25, cos=7/25.
-67. 3/5, 4/5.
-68. 3/5, -4/5.
-69. -3/5, -4/5.
-70. -3/5, 4/5.
-71. 5/13, 12/13.
-72. 5/13, -12/13.
-73. -5/13, -12/13.
-74. -5/13, 12/13.
-75. 8/17, 15/17.
-76. 8/17, -15/17.
-77. -8/17, -15/17.
-78. -8/17, 15/17.
-79. 7/25, 24/25.
-80. 7/25, -24/25.
-81. -7/25, -24/25.
-82. -7/25, 24/25.
-83. cos=√3/2; c=300/cos=600√3/3 m.
-84. cos=√2/2; c=400/cos=400√2 m.
-85. cos=1/2; c=500/cos=1000 m.
-86. cos=√3/2; c=600/cos=1200√3/3 m.
-87. cos=√2/2; c=700/cos=700√2 m.
-88. cos=1/2; c=800/cos=1600 m.
-89. cos=√3/2; c=900/cos=1800√3/3 m.
-90. cos=√2/2; c=1000/cos=1000√2 m.
-91. cos=1/2; c=1100/cos=2200 m.
-92. cos=√3/2; c=1200/cos=2400√3/3 m.
-93. 25 km (a/cos).
-94. 20 km (a/cos).
-95. 35/2 km (a/cos).
-96. 16 km (a/cos).
-97. 15 km (a/cos).
-98. 100/7 km (a/cos).
-99. 55/4 km (a/cos).
-100. 60 km (a/cos).
-101. 130/3 km (a/cos).
-102. 35 km (a/cos).
+1. $5\cdot \pi /36$ rad; arah akhir $25^{\circ}$.
+
+2. $7\cdot \pi /36$ rad; arah akhir $35^{\circ}$.
+
+3. $5\cdot \pi /18$ rad; arah akhir $50^{\circ}$.
+
+4. $13\cdot \pi /36$ rad; arah akhir $65^{\circ}$.
+
+5. $4\cdot \pi /9$ rad; arah akhir $80^{\circ}$.
+
+6. $19\cdot \pi /36$ rad; arah akhir $95^{\circ}$.
+
+7. $23\cdot \pi /36$ rad; arah akhir $115^{\circ}$.
+
+8. $25\cdot \pi /36$ rad; arah akhir $125^{\circ}$.
+
+9. $31\cdot \pi /36$ rad; arah akhir $155^{\circ}$.
+
+10. $17\cdot \pi /18$ rad; arah akhir $170^{\circ}$.
+
+11. $10\cdot \pi /9$ rad; arah akhir $200^{\circ}$.
+
+12. $17\cdot \pi /12$ rad; arah akhir $255^{\circ}$.
+
+13. $61\cdot \pi /36$ rad; arah akhir $305^{\circ}$.
+
+14. $67\cdot \pi /36$ rad; arah akhir $335^{\circ}$.
+
+15. $-7\cdot \pi /36$ rad; arah akhir $325^{\circ}$.
+
+16. $-145\cdot \pi /36$ rad; arah akhir $355^{\circ}$.
+
+17. $25\cdot \pi /6$ rad; arah akhir $30^{\circ}$.
+
+18. $17\cdot \pi /3$ rad; arah akhir $300^{\circ}$.
+
+19. $15^{\circ}$; utama $15^{\circ}$.
+
+20. $70^{\circ}$; utama $70^{\circ}$.
+
+21. $855/2^{\circ}$; utama $135/2^{\circ}$.
+
+22. $-60^{\circ}$; utama $300^{\circ}$.
+
+23. $510^{\circ}$; utama $150^{\circ}$.
+
+24. $-495^{\circ}$; utama $225^{\circ}$.
+
+25. $620^{\circ}$; utama $260^{\circ}$.
+
+26. $375^{\circ}$; utama $15^{\circ}$.
+
+27. $-930^{\circ}$; utama $150^{\circ}$.
+
+28. $780^{\circ}$; utama $60^{\circ}$.
+
+29. $252^{\circ}$; utama $252^{\circ}$.
+
+30. $-405/2^{\circ}$; utama $315/2^{\circ}$.
+
+31. $735^{\circ}$; utama $15^{\circ}$.
+
+32. $198^{\circ}$; utama $198^{\circ}$.
+
+33. $2700/7^{\circ}$; utama $180/7^{\circ}$.
+
+34. $270^{\circ}$; utama $270^{\circ}$.
+
+35. $s=\pi /3; A=\pi /3$.
+
+36. $s=3\cdot \pi /2; A=9\cdot \pi /4$.
+
+37. $s=2\cdot \pi ; A=4\cdot \pi$.
+
+38. $s=5\cdot \pi ; A=25\cdot \pi /2$.
+
+39. $s=5\cdot \pi ; A=15\cdot \pi$.
+
+40. $s=21\cdot \pi /2; A=147\cdot \pi /4$.
+
+41. $s=28\cdot \pi /3; A=112\cdot \pi /3$.
+
+42. $s=9\cdot \pi /4; A=81\cdot \pi /8$.
+
+43. $s=10\cdot \pi /3; A=50\cdot \pi /3$.
+
+44. $s=33\cdot \pi /4; A=363\cdot \pi /8$.
+
+45. $\sin =0, \cos =-1$, sudut utama $\pi$.
+
+46. $\sin =\sqrt{2}/2, \cos =-\sqrt{2}/2$, sudut utama $3\cdot \pi /4$.
+
+47. $\sin =-\sqrt{3}/2, \cos =-1/2$, sudut utama $4\cdot \pi /3$.
+
+48. $\sin =-\sqrt{2}/2, \cos =-\sqrt{2}/2$, sudut utama $5\cdot \pi /4$.
+
+49. $\sin =-\sqrt{3}/2, \cos =1/2$, sudut utama $5\cdot \pi /3$.
+
+50. $\sin =-\sqrt{2}/2, \cos =\sqrt{2}/2$, sudut utama $7\cdot \pi /4$.
+
+51. $\sin =0, \cos =1$, sudut utama 0.
+
+52. $\sin =\sqrt{2}/2, \cos =\sqrt{2}/2$, sudut utama $\pi /4$.
+
+53. $\sin =\sqrt{3}/2, \cos =1/2$, sudut utama $\pi /3$.
+
+54. $\sin =\sqrt{2}/2, \cos =-\sqrt{2}/2$, sudut utama $3\cdot \pi /4$.
+
+55. $\sin =\sqrt{3}/2, \cos =-1/2$, sudut utama $2\cdot \pi /3$.
+
+56. $\sin =-\sqrt{2}/2, \cos =-\sqrt{2}/2$, sudut utama $5\cdot \pi /4$.
+
+57. $r=5, \sin =4/5, \cos =3/5$.
+
+58. $r=5, \sin =4/5, \cos =-3/5$.
+
+59. $r=13, \sin =-12/13, \cos =-5/13$.
+
+60. $r=13, \sin =-12/13, \cos =5/13$.
+
+61. $r=7, \sin =1, \cos =0$.
+
+62. $r=8, \sin =0, \cos =-1$.
+
+63. $r=15, \sin =4/5, \cos =3/5$.
+
+64. $r=17, \sin =-15/17, \cos =8/17$.
+
+65. $r=29, \sin =21/29, \cos =-20/29$.
+
+66. $r=25, \sin =24/25, \cos =7/25$.
+
+67. $3/5, 4/5$.
+
+68. $3/5, -4/5$.
+
+69. $-3/5, -4/5$.
+
+70. $-3/5, 4/5$.
+
+71. $5/13, 12/13$.
+
+72. $5/13, -12/13$.
+
+73. $-5/13, -12/13$.
+
+74. $-5/13, 12/13$.
+
+75. $8/17, 15/17$.
+
+76. $8/17, -15/17$.
+
+77. $-8/17, -15/17$.
+
+78. $-8/17, 15/17$.
+
+79. $7/25, 24/25$.
+
+80. $7/25, -24/25$.
+
+81. $-7/25, -24/25$.
+
+82. $-7/25, 24/25$.
+
+83. $\cos =\sqrt{3}/2; c=300/\cos =600\sqrt{3}/3$ m.
+
+84. $\cos =\sqrt{2}/2; c=400/\cos =400\sqrt{2}$ m.
+
+85. $\cos =1/2; c=500/\cos =1000$ m.
+
+86. $\cos =\sqrt{3}/2; c=600/\cos =1200\sqrt{3}/3$ m.
+
+87. $\cos =\sqrt{2}/2; c=700/\cos =700\sqrt{2}$ m.
+
+88. $\cos =1/2; c=800/\cos =1600$ m.
+
+89. $\cos =\sqrt{3}/2; c=900/\cos =1800\sqrt{3}/3$ m.
+
+90. $\cos =\sqrt{2}/2; c=1000/\cos =1000\sqrt{2}$ m.
+
+91. $\cos =1/2; c=1100/\cos =2200$ m.
+
+92. $\cos =\sqrt{3}/2; c=1200/\cos =2400\sqrt{3}/3$ m.
+
+93. 25 km $(a/cos)$.
+
+94. 20 km $(a/cos)$.
+
+95. $35/2$ km $(a/cos)$.
+
+96. 16 km $(a/cos)$.
+
+97. 15 km $(a/cos)$.
+
+98. $100/7$ km $(a/cos)$.
+
+99. $55/4$ km $(a/cos)$.
+
+100. 60 km $(a/cos)$.
+
+101. $130/3$ km $(a/cos)$.
+
+102. 35 km $(a/cos)$.
+
 103. 50.
+
 104. 30.
-105. 21/10.
-106. 16/5.
+
+105. $21/10$.
+
+106. $16/5$.
+
 107. 18.
-108. 50/3.
-109. 77/10.
-110. 6/5.
+
+108. $50/3$.
+
+109. $77/10$.
+
+110. $6/5$.
+
 111. 65.
-112. 140/3.
+
+112. $140/3$.
+
 113. 6.
+
 114. 8.
-115. (1·−1, 1·0); gunakan perkalian exact yang ditunjukkan; radius 1.
-116. (2·−√2/2, 2·√2/2); gunakan perkalian exact yang ditunjukkan; radius 2.
-117. (3·−1/2, 3·−√3/2); gunakan perkalian exact yang ditunjukkan; radius 3.
-118. (4·−√2/2, 4·−√2/2); gunakan perkalian exact yang ditunjukkan; radius 4.
-119. (5·1/2, 5·−√3/2); gunakan perkalian exact yang ditunjukkan; radius 5.
-120. (1·√2/2, 1·−√2/2); gunakan perkalian exact yang ditunjukkan; radius 1.
-121. (2·1, 2·0); gunakan perkalian exact yang ditunjukkan; radius 2.
-122. (3·√2/2, 3·√2/2); gunakan perkalian exact yang ditunjukkan; radius 3.
-123. (4·1/2, 4·√3/2); gunakan perkalian exact yang ditunjukkan; radius 4.
-124. (5·−√2/2, 5·√2/2); gunakan perkalian exact yang ditunjukkan; radius 5.
-125. (1·−1/2, 1·√3/2); gunakan perkalian exact yang ditunjukkan; radius 1.
-126. (2·−√2/2, 2·−√2/2); gunakan perkalian exact yang ditunjukkan; radius 2.
-127. (2√2, π/4).
-128. (4√2, 5π/4).
-129. (6, π/3).
-130. (4, 2π/3).
-131. (7, 3π/2).
-132. (8, 0).
-133. (9, π).
-134. (√10, 7π/4).
-135. (0, sebarang θ).
-136. (8, 4π/3).
-137. π/4.
-138. π/6.
-139. π/3.
-140. π/3.
-141. π/4.
-142. π/6.
-143. −π/6.
-144. −π/4.
-145. −π/3.
+
+115. $(1\cdot -1, 1\cdot 0)$; gunakan perkalian eksak yang ditunjukkan; jari-jari 1.
+
+116. $(2\cdot -\sqrt{2}/2, 2\cdot \sqrt{2}/2)$; gunakan perkalian eksak yang ditunjukkan; jari-jari 2.
+
+117. $(3\cdot -1/2, 3\cdot -\sqrt{3}/2)$; gunakan perkalian eksak yang ditunjukkan; jari-jari 3.
+
+118. $(4\cdot -\sqrt{2}/2, 4\cdot -\sqrt{2}/2)$; gunakan perkalian eksak yang ditunjukkan; jari-jari 4.
+
+119. $(5\cdot 1/2, 5\cdot -\sqrt{3}/2)$; gunakan perkalian eksak yang ditunjukkan; jari-jari 5.
+
+120. $(1\cdot \sqrt{2}/2, 1\cdot -\sqrt{2}/2)$; gunakan perkalian eksak yang ditunjukkan; jari-jari 1.
+
+121. $(2\cdot 1, 2\cdot 0)$; gunakan perkalian eksak yang ditunjukkan; jari-jari 2.
+
+122. $(3\cdot \sqrt{2}/2, 3\cdot \sqrt{2}/2)$; gunakan perkalian eksak yang ditunjukkan; jari-jari 3.
+
+123. $(4\cdot 1/2, 4\cdot \sqrt{3}/2)$; gunakan perkalian eksak yang ditunjukkan; jari-jari 4.
+
+124. $(5\cdot -\sqrt{2}/2, 5\cdot \sqrt{2}/2)$; gunakan perkalian eksak yang ditunjukkan; jari-jari 5.
+
+125. $(1\cdot -1/2, 1\cdot \sqrt{3}/2)$; gunakan perkalian eksak yang ditunjukkan; jari-jari 1.
+
+126. $(2\cdot -\sqrt{2}/2, 2\cdot -\sqrt{2}/2)$; gunakan perkalian eksak yang ditunjukkan; jari-jari 2.
+
+127. $(2\sqrt{2}, \pi /4)$.
+
+128. $(4\sqrt{2}, 5\pi /4)$.
+
+129. $(6, \pi /3)$.
+
+130. $(4, 2\pi /3)$.
+
+131. $(7, 3\pi /2)$.
+
+132. $(8, 0)$.
+
+133. $(9, \pi )$.
+
+134. $(\sqrt{10}, 7\pi /4)$.
+
+135. Radius 0; semua sudut $\theta$ menggambarkan titik asal.
+
+136. $(8, 4\pi /3)$.
+
+137. $\pi /4$.
+
+138. $\pi /6$.
+
+139. $\pi /3$.
+
+140. $\pi /3$.
+
+141. $\pi /4$.
+
+142. $\pi /6$.
+
+143. $-\pi /6$.
+
+144. $-\pi /4$.
+
+145. $-\pi /3$.
+
 146. 0.
-147. π/2.
+
+147. $\pi /2$.
+
 148. 0.
+
 149. tidak ada.
-150. π/2.
-151. 7π/6,11π/6.
-152. π/3,5π/3.
-153. T=2·π; x=[0, π/2, π, 3·π/2, 2·π], y=[0, 1, 0, -1, 0]; amplitude1.
-154. T=2·π; x=[0, π/2, π, 3·π/2, 2·π], y=[1, 0, -1, 0, 1]; amplitude1.
-155. T=π; x=[0, π/4, π/2, 3·π/4, π], y=[0, 1, 0, -1, 0]; amplitude1.
-156. T=π; x=[0, π/4, π/2, 3·π/4, π], y=[1, 0, -1, 0, 1]; amplitude1.
-157. T=2·π/3; x=[0, π/6, π/3, π/2, 2·π/3], y=[0, 1, 0, -1, 0]; amplitude1.
-158. T=2·π/3; x=[0, π/6, π/3, π/2, 2·π/3], y=[1, 0, -1, 0, 1]; amplitude1.
-159. T=π/2; x=[0, π/8, π/4, 3·π/8, π/2], y=[0, 1, 0, -1, 0]; amplitude1.
-160. T=π/2; x=[0, π/8, π/4, 3·π/8, π/2], y=[1, 0, -1, 0, 1]; amplitude1.
-161. T=2·π/5; x=[0, π/10, π/5, 3·π/10, 2·π/5], y=[0, 1, 0, -1, 0]; amplitude1.
-162. T=2·π/5; x=[0, π/10, π/5, 3·π/10, 2·π/5], y=[1, 0, -1, 0, 1]; amplitude1.
-163. T=2·π; x=[0, π/2, π, 3·π/2, 2·π], y=[0, -1, 0, 1, 0]; amplitude1.
-164. T=2·π; x=[0, π/2, π, 3·π/2, 2·π], y=[1, 0, -1, 0, 1]; amplitude1.
-165. T=π; x=[0, π/4, π/2, 3·π/4, π], y=[0, -1, 0, 1, 0]; amplitude1.
-166. T=π; x=[0, π/4, π/2, 3·π/4, π], y=[1, 0, -1, 0, 1]; amplitude1.
-167. T=2·π/3; x=[0, π/6, π/3, π/2, 2·π/3], y=[0, -1, 0, 1, 0]; amplitude1.
-168. T=2·π/3; x=[0, π/6, π/3, π/2, 2·π/3], y=[1, 0, -1, 0, 1]; amplitude1.
-169. T=π/2; x=[0, π/8, π/4, 3·π/8, π/2], y=[0, -1, 0, 1, 0]; amplitude1.
-170. T=π/2; x=[0, π/8, π/4, 3·π/8, π/2], y=[1, 0, -1, 0, 1]; amplitude1.
-171. T=2·π/5; x=[0, π/10, π/5, 3·π/10, 2·π/5], y=[0, -1, 0, 1, 0]; amplitude1.
-172. T=2·π/5; x=[0, π/10, π/5, 3·π/10, 2·π/5], y=[1, 0, -1, 0, 1]; amplitude1.
-173. Numerator dan denominator keduanya panjang satuan sama, sehingga rasio angka tak berdimensi.
-174. Jika sweep dihitung multiplicity, 3πr²/2; bukan region sector biasa, satu putaran sudah cakram lalu half overlap.
-175. c>0 untuk ray sama, denominator c r. c<0 menghasilkan arah opposite dan tanda sin/cos berbeda.
-176. Tidak, origin tidak memberi arah dan pembagi r=0.
-177. Unit point memiliki koordinat cos,sin dan norm1.
+
+150. $\pi /2$.
+
+151. $7\pi /6,11\pi /6$.
+
+152. $\pi /3,5\pi /3$.
+
+153. $T=2\cdot \pi ; x=[0, \pi /2, \pi , 3\cdot \pi /2, 2\cdot \pi ], y=[0, 1, 0, -1, 0]$; amplitudo 1.
+
+154. $T=2\cdot \pi ; x=[0, \pi /2, \pi , 3\cdot \pi /2, 2\cdot \pi ], y=[1, 0, -1, 0, 1]$; amplitudo 1.
+
+155. $T=\pi ; x=[0, \pi /4, \pi /2, 3\cdot \pi /4, \pi ], y=[0, 1, 0, -1, 0]$; amplitudo 1.
+
+156. $T=\pi ; x=[0, \pi /4, \pi /2, 3\cdot \pi /4, \pi ], y=[1, 0, -1, 0, 1]$; amplitudo 1.
+
+157. $T=2\cdot \pi /3; x=[0, \pi /6, \pi /3, \pi /2, 2\cdot \pi /3], y=[0, 1, 0, -1, 0]$; amplitudo 1.
+
+158. $T=2\cdot \pi /3; x=[0, \pi /6, \pi /3, \pi /2, 2\cdot \pi /3], y=[1, 0, -1, 0, 1]$; amplitudo 1.
+
+159. $T=\pi /2; x=[0, \pi /8, \pi /4, 3\cdot \pi /8, \pi /2], y=[0, 1, 0, -1, 0]$; amplitudo 1.
+
+160. $T=\pi /2; x=[0, \pi /8, \pi /4, 3\cdot \pi /8, \pi /2], y=[1, 0, -1, 0, 1]$; amplitudo 1.
+
+161. $T=2\cdot \pi /5; x=[0, \pi /10, \pi /5, 3\cdot \pi /10, 2\cdot \pi /5], y=[0, 1, 0, -1, 0]$; amplitudo 1.
+
+162. $T=2\cdot \pi /5; x=[0, \pi /10, \pi /5, 3\cdot \pi /10, 2\cdot \pi /5], y=[1, 0, -1, 0, 1]$; amplitudo 1.
+
+163. $T=2\cdot \pi ; x=[0, \pi /2, \pi , 3\cdot \pi /2, 2\cdot \pi ], y=[0, -1, 0, 1, 0]$; amplitudo 1.
+
+164. $T=2\cdot \pi ; x=[0, \pi /2, \pi , 3\cdot \pi /2, 2\cdot \pi ], y=[1, 0, -1, 0, 1]$; amplitudo 1.
+
+165. $T=\pi ; x=[0, \pi /4, \pi /2, 3\cdot \pi /4, \pi ], y=[0, -1, 0, 1, 0]$; amplitudo 1.
+
+166. $T=\pi ; x=[0, \pi /4, \pi /2, 3\cdot \pi /4, \pi ], y=[1, 0, -1, 0, 1]$; amplitudo 1.
+
+167. $T=2\cdot \pi /3; x=[0, \pi /6, \pi /3, \pi /2, 2\cdot \pi /3], y=[0, -1, 0, 1, 0]$; amplitudo 1.
+
+168. $T=2\cdot \pi /3; x=[0, \pi /6, \pi /3, \pi /2, 2\cdot \pi /3], y=[1, 0, -1, 0, 1]$; amplitudo 1.
+
+169. $T=\pi /2; x=[0, \pi /8, \pi /4, 3\cdot \pi /8, \pi /2], y=[0, -1, 0, 1, 0]$; amplitudo 1.
+
+170. $T=\pi /2; x=[0, \pi /8, \pi /4, 3\cdot \pi /8, \pi /2], y=[1, 0, -1, 0, 1]$; amplitudo 1.
+
+171. $T=2\cdot \pi /5; x=[0, \pi /10, \pi /5, 3\cdot \pi /10, 2\cdot \pi /5], y=[0, -1, 0, 1, 0]$; amplitudo 1.
+
+172. $T=2\cdot \pi /5; x=[0, \pi /10, \pi /5, 3\cdot \pi /10, 2\cdot \pi /5], y=[1, 0, -1, 0, 1]$; amplitudo 1.
+
+173. Numerator dan penyebut keduanya panjang satuan sama, sehingga rasio angka tak berdimensi.
+
+174. Jika sapuan dihitung keberulangan, $3\pi r^2/2$; bukan daerah sektor biasa, satu putaran sudah cakram lalu half overlap.
+
+175. c>0 untuk sinar sama, penyebut c r. c<0 menghasilkan arah kaki depan dan tanda sinus dan kosinus berbeda.
+
+176. Tidak, titik asal tidak memberi arah dan pembagi $r=0$.
+
+177. Unit titik memiliki koordinat cos,sin dan norma 1.
+
 178. Tidak, yang pertama kuadrat nilai sinus.
-179. R_x maps (cos x,sin x)→(cos x,−sin x) pada direction −x.
-180. Quarter CCW maps (a,b)→(−b,a), coordinate sin baru ialah a.
-181. Quarter CW maps (a,b)→(b,−a), coordinate cos baru ialah b.
-182. [−1,1]. Dari norm unit dan setiap coordinate value tercapai.
-183. Tidak, |cos|≤1.
-184. Semua θ memetakan origin, arah tidak unik.
-185. Ya, (a,b) pada unit circle menentukan ray dan sudut unique modulo2π.
-186. Pertama periodπ dan amplitude1; kedua period2π dan amplitude2.
-187. Untuk period T, cosT=cos0=1 ⇒T=2πk; positive smallest 2π.
-188. Karena sin(π/2+π)=−1 sedangkan sinπ/2=1.
-189. Sin naik [0,π/2] dan[3π/2,2π], turun [π/2,3π/2]. Cos turun [0,π], naik [π,2π].
-190. Sin reflected, cos sama karena parity.
+
+179. Refleksi terhadap sumbu x memetakan $(\cos x,\sin x)$ ke $(\cos x,-\sin x)$, yang mempunyai arah $-x$.
+
+180. Rotasi seperempat putaran berlawanan arah jarum jam memetakan $(a,b)$ ke $(-b,a)$. Sinus baru adalah koordinat y, yaitu a.
+
+181. Rotasi seperempat putaran searah jarum jam memetakan $(a,b)$ ke $(b,-a)$. Kosinus baru adalah koordinat x, yaitu b.
+
+182. $[-1,1]$. Dari norma satuan dan setiap koordinat nilai tercapai.
+
+183. Tidak, $|cos|\le 1$.
+
+184. Semua $\theta$ memetakan titik asal, arah tidak unik.
+
+185. Ya, $(a,b)$ pada lingkaran satuan menentukan sinar dan sudut unik modulo $2\pi$.
+
+186. Pertama periode $\pi$ dan amplitudo 1; kedua periode $2\pi$ dan amplitudo 2.
+
+187. Untuk periode T, $cosT=\cos 0=1 \Rightarrow T=2\pi k$; positif terkecil $2\pi$.
+
+188. Karena $\sin (\pi /2+\pi )=-1$ sedangkan $\sin \pi /2=1$.
+
+189. Sin naik $[0,\pi /2]$ dan[3π/2,2π], turun $[\pi /2,3\pi /2]$. Cos turun $[0,\pi ]$, naik $[\pi ,2\pi ]$.
+
+190. Sin dicerminkan, $\cos$ sama karena sifat genap atau ganjil.
+
 191. RAD; derajat ekuivalen60° di DEG.
-192. Tidak, θ=π/2, cos0; rasio cos a/c berlaku angle antara adjacent leg dan hypotenuse.
+
+192. Tidak, $\theta =\pi /2, \cos 0$; rasio $\cos  a/c$ berlaku sudut antara kaki samping kaki dan sisi miring.
+
 
 ##### 9. Evaluasi mandiri
 
-Target 20/25. Nyatakan domain, interval sudut, unit, exact radicals sebelum desimal. Grafik harus menunjukkan nol, ekstrem, period dan skala.
+Target 20/25. Nyatakan domain, interval sudut, satuan, bentuk akar eksak sebelum desimal. Grafik harus menunjukkan nol, ekstrem, periode dan skala.
 
-1. Ubah 155° ke radian.
-2. Ubah −17π/6 ke derajat signed dan principal.
-3. R=5, θ=2π/3, panjang busur dan area sektor?
-4. Jika x=−13π/4, representasi 2πn+w?
-5. Ray melalui (−7,24), sin/cos?
-6. Ray di QIV, sin=−5/13. cos?
-7. sin 5π/6 dan cos 5π/6?
-8. sin −π/4, cos −π/4.
-9. sin 23π/6, cos 23π/6.
-10. Mengapa x=r cosθ, y=r sinθ valid r=0?
-11. Polar (6,5π/6) menjadi Cartesian?
-12. Cartesian (−2,−2√3) jadi polar principal?
-13. Jika (a,b)=(0,1), direction θ?
-14. Selesaikan sin θ=−√2/2, θ∈[−π/2,π/2].
-15. Selesaikan cos θ=−√3/2, θ∈[0,2π).
-16. Buktikan sin(x+π/2)=cos x.
-17. Buktikan sin²x+cos²x=1.
-18. Observer adjacent120 m, cos θ=3/5; hypotenuse dan opposite?
-19. Hypotenuse 30 cm, sin θ=0.8, opposite dan adjacent?
-20. Graph y=sin4x, period dan amplitude?
-21. Graph y=cos(−5x), period dan nilai x=0?
-22. Graph y=3sin2x−4, range/period?
-23. Apakah cos(−x)=−cos x?
-24. Di [0,2π] kapan sin mencapai minimum?
-25. Apakah cos θ=1.1 mungkin bagi θ real?
+1. Ubah $155^{\circ}$ ke radian.
+
+2. Ubah $-17\pi /6$ ke derajat bertanda dan utama.
+
+3. $R=5, \theta =2\pi /3$, panjang busur dan luas sektor?
+
+4. Jika $x=-13\pi /4$, representasi $2\pi n+w$?
+
+5. Sinar melalui $(-7,24)$, sinus dan kosinus?
+
+6. Sinar di QIV, $\sin =-5/13. \cos$?
+
+7. $\sin  5\pi /6$ dan $\cos  5\pi /6$?
+
+8. $\sin  -\pi /4, \cos  -\pi /4$.
+
+9. $\sin  23\pi /6, \cos  23\pi /6$.
+
+10. Mengapa $x=r \cos \theta , y=r \sin \theta$ sah $r=0$?
+
+11. Polar $(6,5\pi /6)$ menjadi Kartesius?
+
+12. Kartesius $(-2,-2\sqrt{3})$ jadi polar utama?
+
+13. Jika $(a,b)=(0,1)$, arah sudut $\theta$?
+
+14. Selesaikan $\sin  \theta =-\sqrt{2}/2, \theta \in [-\pi /2,\pi /2]$.
+
+15. Selesaikan $\cos  \theta =-\sqrt{3}/2, \theta \in [0,2\pi )$.
+
+16. Buktikan $\sin (x+\pi /2)=\cos  x$.
+
+17. Buktikan $\sin ^2x+\cos ^2x=1$.
+
+18. Pengamat kaki samping120 m, $\cos  \theta =3/5$; sisi miring dan kaki depan?
+
+19. Sisi miring 30 cm, $\sin  \theta =0.8$, kaki depan dan kaki samping?
+
+20. Grafik $y=\sin 4x$, periode dan amplitudo?
+
+21. Grafik $y=\cos (-5x)$, periode dan nilai $x=0$?
+
+22. Grafik $y=3\sin 2x-4$, daerah hasil/periode?
+
+23. Apakah $\cos (-x)=-\cos  x$?
+
+24. Di $[0,2\pi ]$ kapan $\sin$ mencapai minimum?
+
+25. Apakah $\cos  \theta =1.1$ mungkin bagi $\theta$ real?
+
 
 ##### 10. Pembahasan evaluasi dan audit
 
-1. 31π/36.
-2. −510°, principal210°.
-3. 10π/3,25π/3.
-4. n=−2,w=3π/4.
-5. sin24/25, cos−7/25.
-6. +12/13.
-7. 1/2,−√3/2.
-8. −√2/2,√2/2.
-9. −1/2,√3/2 (principal11π/6).
-10. Kedua right side 0, semua θ memetakan origin; rumus direction divide by r tidak valid.
-11. (−3√3,3).
-12. (4,4π/3).
-13. π/2 modulo2π.
-14. −π/4.
-15. 5π/6,7π/6.
-16. Rotasi +π/2 pada unit vector (cos x,sin x) memberi (−sin x,cos x).
-17. Norm titik unit circle=1, kuadrat norm ialah jumlah dua kuadrat koordinat.
+1. $31\pi /36$.
+
+2. $-510^{\circ}$, utama210°.
+
+3. $10\pi /3,25\pi /3$.
+
+4. $n=-2,w=3\pi /4$.
+
+5. $\sin 24/25, \cos -7/25$.
+
+6. $+12/13$.
+
+7. $1/2,-\sqrt{3}/2$.
+
+8. $-\sqrt{2}/2,\sqrt{2}/2$.
+
+9. $-1/2,\sqrt{3}/2$ (utama11π/6).
+
+10. Kedua ruas kanan 0, semua $\theta$ memetakan titik asal; rumus arah divide dengan r tidak sah.
+
+11. $(-3\sqrt{3},3)$.
+
+12. $(4,4\pi /3)$.
+
+13. $\pi /2$ modulo $2\pi$.
+
+14. $-\pi /4$.
+
+15. $5\pi /6,7\pi /6$.
+
+16. Rotasi $+\pi/2$ pada vektor satuan $(\cos x,\sin x)$ memberi $(-\sin x,\cos x)$.
+
+17. Norma titik lingkaran satuan adalah 1. Kuadrat norma merupakan jumlah kuadrat kedua koordinat.
+
 18. 200 m,160 m.
+
 19. 24 cm,18 cm.
-20. π/2,1.
-21. 2π/5,1.
-22. [−7,−1],π.
-23. Tidak, cos even; x=0 memberi 1≠−1.
-24. x=3π/2, nilai −1.
-25. Tidak, unit circle memberi |coordinate|≤1.
 
-**Audit:** R1 §§11.1–11.3 dibaca penuh hlm.249–266, termasuk semua keluarga latihan akhir. Pengukuran sudut melalui ratio area dan busur, konversi rational multiple π, arah arbitrary signed/periodic, unit circle dan independence ray, tanda empat quadrant, triangle special, identitas π/2/parity, seluruh tabel positive/negative multiples π/6 dan π/4, model jarak/ketinggian, polar dua arah dan origin, solusi restricted, grafik sin/cos, n=2…5 dan parity.
+20. $\pi /2,1$.
 
-Kekeliruan tekstual p263 angle di antara kedua kaki diperjelas sesuai gambar aslinya. Elaborasi period minimum dan skala grafik orisinal. Tangen belum ditutup dalam bagian ini.
+21. $2\pi /5,1$.
+
+22. $[-7,-1],\pi$.
+
+23. Tidak, kosinus genap; $x=0$ memberi $1\ne -1$.
+
+24. $x=3\pi /2$, nilai $-1$.
+
+25. Tidak, lingkaran satuan memberi nilai mutlak koordinat tidak lebih besar dari 1.
+
+
+**Audit:** R1 §§11.1–11.3 dibaca penuh hlm.249–266, termasuk semua keluarga latihan akhir. Pengukuran sudut melalui rasio luas dan busur, konversi rasional multiple π, arah sembarang bertanda/periodik, lingkaran satuan dan ketidakbergantungan sinar, tanda empat kuadran, segitiga istimewa, identitas π/2/sifat genap atau ganjil, seluruh tabel positif/negatif kelipatan π/6 dan π/4, model jarak/ketinggian, polar dua arah dan titik asal, solusi terbatas, grafik sinus dan kosinus, n=2…5 dan sifat genap atau ganjil.
+
+Kekeliruan tekstual p263 sudut di antara kedua kaki diperjelas sesuai gambar aslinya. Elaborasi periode positif terkecil dan skala grafik orisinal. Tangen belum ditutup dalam bagian ini.
 
 #### Bab 11.1 B — Tangen, identitas penjumlahan dan matriks rotasi
 
-**Sumber:** R1 Bab 11 §§4–6 hlm. 266–280 (hingga Bab 12). Tangen, cot/sec/csc, aplikasi pengukuran dan pantulan biliar, identitas sum/difference, double/half/multiple-angle, product-to-sum, model optimisasi dan seluruh matriks rotasi/mixed dilation.
+**Sumber:** R1 Bab 11 §§4–6 hlm. 266–280 (hingga Bab 12). Tangen, cot/sec/csc, aplikasi pengukuran dan pantulan biliar, identitas penjumlahan/selisih, double/half/kelipatan sudut, hasil kali menjadi jumlah, model optimisasi dan seluruh matriks rotasi/dilatasi tak seragam.
 
-##### 1. Tangen dan fungsi reciprocal: definisi dengan domain
+##### 1. Tangen dan fungsi resiprokal: definisi dan domain
 
 | Istilah | Etimologi | Arti |
 |---|---|---|
-| Tangen | Latin *tangere*, menyentuh. | Secara trigonometri sin x/cos x, berkaitan slope garis yang memotong unit tangent line. |
-| Kotangen | *Complementary tangent*, tangen komplemen. | cos x/sin x; reciprocal tan ketika tan terdefinisi dan nonzero. |
+| Tangen | Latin *tangere*, menyentuh. | Secara trigonometri sin x/cos x, berkaitan kemiringan garis yang memotong garis singgung lingkaran satuan. |
+| Kotangen | *Complementary singgung*, tangen komplemen. | cos x/sin x; kebalikan tan ketika tan terdefinisi dan tak nol. |
 | Sekan | Latin *secare*, memotong. | 1/cos x, hanya ketika cos x≠0. |
 | Kosekan | *Complementary secant*. | 1/sin x, hanya ketika sin x≠0. |
 | Asimtot | Yunani *asymptōtos*, tidak berimpit. | Garis yang didekati grafik dalam suatu limit; asimtot vertikal terjadi saat nilai fungsi tidak terbatas dekat absis tertentu. |
-| Identitas | Latin *identitas*, kesamaan. | Persamaan yang benar untuk setiap input pada domain bersama. |
-| Matriks | Latin *matrix*, induk/wadah. | Susunan bilangan menurut baris dan kolom; tindakan pada vektor kolom melalui dot product baris. |
+| Identitas | Latin *identitas*, kesamaan. | Persamaan yang benar untuk setiap masukan pada domain bersama. |
+| Matriks | Latin *matriks*, induk/wadah. | Susunan bilangan menurut baris dan kolom; tindakan pada vektor kolom melalui hasil kali titik baris. |
 
-Dari unit circle, bila cos x≠0,
+Dari koordinat lingkaran satuan, definisikan tangen ketika $\cos x\ne0$:
+
 
 ```math
 \tan x=\frac{\sin x}{\cos x}.
 ```
 
-Bila ray melalui (a,b)≠O, sin=b/r dan cos=a/r, sehingga tan=b/a jika a≠0. Dalam triangle kanan acute, tan=opposite/adjacent: rasio dua kaki, bukan hypotenuse. Contoh ray (−3,4), tan=−4/3, meskipun radius5; ray parallel (6,−8) memberi sama karena ray opposite memiliki slope sama. Jika a=0, arah vertikal, tan tidak terdefinisi (b≠0). Null vector bukan ray. 
+Jika sinar melewati $(a,b)\ne O$, sinusnya $b/r$ dan kosinusnya $a/r$. Jadi $\tan x=b/a$ jika $a\ne0$. Untuk sudut lancip dalam segitiga siku-siku, ini adalah rasio kaki depan terhadap kaki samping, bukan sisi miring.
 
-Domain tan: R kecuali x=π/2+kπ, k∈Z. Karena cos nol persis titik tersebut dan sin ±1, tidak ada pembatalan. Tanda QI+, QII−, QIII+, QIV−; pada horizontal rays tan0=tanπ=0. Tan negative angle odd: tan(−x)=−tan x. Dari sin(x+π)=−sin x dan cos(x+π)=−cos x, quotient tetap, jadi period π. Ini period terkecil positive: tan T=tan0=0 memaksa T∈πZ. 
-Tangen slope dari garis melalui origin y=mx ialah m=b/a. Untuk garis umum y=mx+c, pilih vektor arah (1,m) atau (−1,−m); kedua tan sama. Tidak memakai origin coordinate dari titik pada garis umum secara langsung.
+Contoh: sinar melalui $(-3,4)$ mempunyai tangen $-4/3$. Sinar melalui $(6,-8)$ memberikan nilai yang sama karena kedua sinar berlawanan arah dan terletak pada garis yang sama. Sinar vertikal tidak mempunyai tangen yang terdefinisi, dan vektor nol bukan sinar.
 
-Sebagai contoh garis y=−2x+5 mempunyai slope−2 dari difference dua titik, sedangkan P=(1,3) pada garis memberi y/x=3 yang bukan slope. Vertical line tidak mempunyai slope finite. Jika dua garis nonvertical perpendicular, slopes m₁m₂=−1 (dot product (1,m1)·(1,m2)=0), atau horizontal dan vertikal sebagai kasus terpisah.
+Domain tangen adalah semua x real kecuali $x=\pi/2+k\pi$ (k bilangan bulat). Pada titik tersebut kosinus nol tetapi sinus bernilai $\pm1$. Tidak ada faktor yang dapat dibatalkan untuk menghindari pembagian dengan nol.
 
-Nilai tan special:
-- θ=π/6 →(1/2)/(√3/2)=1/√3=√3/3.
-- θ=π/4 →1.
-- θ=π/3 →√3.
-- θ=0 →0; θ=π/2 tak terdefinisi, bukan angka infinity yang bisa dipakai membagi.
- 
-Jika tan=t real, sin=t cos, maka identitas sin²+cos²=1 ⇒(1+t²)cos²=1. Jadi **semua pasangan** $(\cos,\sin)=(\varepsilon/\sqrt{1+t^2},\varepsilon t/\sqrt{1+t^2})$, ε=±1 (kedua terkait tanda). Misalnya t=−3/2, cos=±2/√13, sin=∓3/√13.
+Tanda tangen positif di kuadran I dan III, negatif di II dan IV. Pada arah horizontal, $\tan0=\tan\pi=0$. Dari sifat sinus dan kosinus terhadap sudut negatif dan rotasi $\pi$, diperoleh
 
-Tanda bukan dua pilihan independen. t=0, sin0, cos±1 (arah 0 atau π). Jika interval acute, cos positive. Bila hanya ingin θ∈(−π/2,π/2), tan memiliki satu solusi tiap t karena monotonic dan unbounded, inverse tan diperkenalkan secara konseptual, fungsi inverse terperinci di bab fungsi.
-
-Fungsi reciprocal:
 
 ```math
-\cot x=\frac{\cos x}{\sin x}\quad(\sin x\ne0),\qquad \sec x=\frac1{\cos x},\quad \csc x=\frac1{\sin x}.
+\tan(-x)=-\tan x,\qquad \tan(x+\pi)=\tan x.
 ```
 
-R1 hlm.270 mendefinisikan cot x=1/tan x. Definisi literal ini hanya berlaku ketika tan ada dan bukan nol, yakni sin≠0 **dan** cos≠0; formula cos/sin memperluas domain pada cos=0 (cot=0), definisi standar kotangen. Kita bedakan keduanya dengan jelas, bukan menyamakan pembagian oleh fungsi tak terdefinisi. 
-Domain kotangen/cosecant: x≠kπ. Domain secant: x≠π/2+kπ. Tan dan cot periodπ (cot(−x)=−cot x); sec dan csc period2π, sec even, csc odd. Csc tidak pernah 0, sec juga tidak. Range cot/tan seluruh real; sec/csc $(-\infty,-1]\cup[1,\infty)$, karena |sin|,|cos|≤1. Identitas:
+Periode positif terkecil adalah $\pi$, karena $\tan T=\tan0=0$ mengharuskan T kelipatan $\pi$.
+
+**Hubungan dengan kemiringan garis.** Pada garis $y=mx$ yang melalui titik asal, $m=b/a$ adalah tangen sudut arah. Untuk garis $y=mx+c$, gunakan vektor arah $(1,m)$, bukan rasio dari sembarang titik ke titik asal.
+
+Misalnya $y=-2x+5$ memiliki kemiringan -2. Titik $(1,3)$ memang berada di garis, tetapi rasio 3/1 bukan kemiringannya. Garis vertikal tidak memiliki kemiringan berhingga. Jika dua garis tidak vertikal saling tegak lurus, hasil kali kemiringannya -1, sebab $(1,m_1)\cdot(1,m_2)=1+m_1m_2=0$. Garis horizontal dan vertikal merupakan kasus terpisah.
+
+Nilai istimewa:
+
+- $\tan(\pi/6)=\sqrt3/3$.
+- $\tan(\pi/4)=1$.
+- $\tan(\pi/3)=\sqrt3$.
+- $\tan0=0$; $\tan(\pi/2)$ tidak terdefinisi, bukan bilangan tak hingga.
+
+Jika $\tan x=t$, maka $\sin x=t\cos x$. Substitusikan ke identitas Pythagoras:
+
 
 ```math
-1+\tan^2x=\sec^2x
+(1+t^2)\cos^2x=1.
 ```
 
-dari bagi sin²+cos²=1 dengan cos² (cos≠0);
+Jadi semua pasangan yang mungkin adalah
+
 
 ```math
-1+\cot^2x=\csc^2x
+(\cos x,\sin x)=\left(\frac{\varepsilon}{\sqrt{1+t^2}},\frac{\varepsilon t}{\sqrt{1+t^2}}\right),\qquad \varepsilon\in\{-1,1\}.
 ```
 
-dari bagi dengan sin² (sin≠0). Tidak memperluas identitas algebra ke titik yang salah satu fungsi tidak terdefinisi; domain bersama penting.
+Tanda kedua komponen bergantung satu sama lain. Contohnya jika $t=-3/2$, maka kosinus $\pm2/\sqrt{13}$ dan sinus $\mp3/\sqrt{13}$. Jika $t=0$, sinus nol dan kosinus $\pm1$. Jika sudutnya lancip, pilih kosinus positif.
+
+Di interval $(-\pi/2,\pi/2)$, setiap nilai t real memiliki satu sudut unik; sifat ini mempersiapkan definisi fungsi invers tangen.
+
+**Fungsi kebalikan.**
 
 
-###### Tabel reciprocal multiples π/6, signed
+```math
+\cot x=\frac{\cos x}{\sin x},\qquad \sec x=\frac1{\cos x},\qquad \csc x=\frac1{\sin x}.
+```
 
-| n | sudut rad | degree signed | tan | cot standar | sec | csc |
+Kotangen dan kosekan tidak terdefinisi pada $x=k\pi$. Sekan tidak terdefinisi pada $x=\pi/2+k\pi$.
+
+Perlu membedakan definisi standar kotangen dari $1/\tan x$ pada R1 hlm. 270. Bentuk $1/\tan x$ hanya sah ketika sinus dan kosinus sama-sama tak nol. Definisi standar $\cos x/\sin x$ juga sah ketika kosinus nol; misalnya $\cot(\pi/2)=0$.
+
+Tangen dan kotangen mempunyai periode $\pi$ dan daerah hasil seluruh real. Sekan dan kosekan mempunyai periode $2\pi$, dengan daerah hasil $(-\infty,-1]\cup[1,\infty)$. Sekan genap, kosekan ganjil, dan keduanya tidak pernah bernilai nol.
+
+Dari identitas $\sin^2x+\cos^2x=1$, bagi dengan $\cos^2x$ jika kosinus tak nol:
+
+
+```math
+1+\tan^2x=\sec^2x.
+```
+
+Jika sinus tak nol, bagi dengan $\sin^2x$:
+
+
+```math
+1+\cot^2x=\csc^2x.
+```
+
+Kedua identitas hanya berlaku pada domain bersama fungsi-fungsi terkait.
+
+###### Tabel fungsi resiprokal untuk kelipatan π/6 bertanda
+
+| n | sudut rad | derajat bertanda | tan | kotangen standar | sec | csc |
 |---:|---|---:|---|---|---|---|
-| -12 | -2·π | -360° | 0 | — | 1 | — |
-| -11 | -11·π/6 | -330° | √3/3 | √3 | 2√3/3 | 2 |
-| -10 | -5·π/3 | -300° | √3 | √3/3 | 2 | 2√3/3 |
-| -9 | -3·π/2 | -270° | — | 0 | — | 1 |
-| -8 | -4·π/3 | -240° | −√3 | −√3/3 | −2 | 2√3/3 |
-| -7 | -7·π/6 | -210° | −√3/3 | −√3 | −2√3/3 | 2 |
-| -6 | −π | -180° | 0 | — | −1 | — |
-| -5 | -5·π/6 | -150° | √3/3 | √3 | −2√3/3 | −2 |
-| -4 | -2·π/3 | -120° | √3 | √3/3 | −2 | −2√3/3 |
-| -3 | −π/2 | -90° | — | 0 | — | −1 |
-| -2 | −π/3 | -60° | −√3 | −√3/3 | 2 | −2√3/3 |
-| -1 | −π/6 | -30° | −√3/3 | −√3 | 2√3/3 | −2 |
-| 0 | 0 | 0° | 0 | — | 1 | — |
-| 1 | π/6 | 30° | √3/3 | √3 | 2√3/3 | 2 |
-| 2 | π/3 | 60° | √3 | √3/3 | 2 | 2√3/3 |
-| 3 | π/2 | 90° | — | 0 | — | 1 |
-| 4 | 2·π/3 | 120° | −√3 | −√3/3 | −2 | 2√3/3 |
-| 5 | 5·π/6 | 150° | −√3/3 | −√3 | −2√3/3 | 2 |
-| 6 | π | 180° | 0 | — | −1 | — |
-| 7 | 7·π/6 | 210° | √3/3 | √3 | −2√3/3 | −2 |
-| 8 | 4·π/3 | 240° | √3 | √3/3 | −2 | −2√3/3 |
-| 9 | 3·π/2 | 270° | — | 0 | — | −1 |
-| 10 | 5·π/3 | 300° | −√3 | −√3/3 | 2 | −2√3/3 |
-| 11 | 11·π/6 | 330° | −√3/3 | −√3 | 2√3/3 | −2 |
-| 12 | 2·π | 360° | 0 | — | 1 | — |
+| $-12$ | $-2\cdot \pi$ | $-360^{\circ}$ | $0$ | — | $1$ | — |
+| $-11$ | $-11\cdot \pi /6$ | $-330^{\circ}$ | $\sqrt{3}/3$ | $\sqrt{3}$ | $2\sqrt{3}/3$ | $2$ |
+| $-10$ | $-5\cdot \pi /3$ | $-300^{\circ}$ | $\sqrt{3}$ | $\sqrt{3}/3$ | $2$ | $2\sqrt{3}/3$ |
+| $-9$ | $-3\cdot \pi /2$ | $-270^{\circ}$ | — | $0$ | — | $1$ |
+| $-8$ | $-4\cdot \pi /3$ | $-240^{\circ}$ | $-\sqrt{3}$ | $-\sqrt{3}/3$ | $-2$ | $2\sqrt{3}/3$ |
+| $-7$ | $-7\cdot \pi /6$ | $-210^{\circ}$ | $-\sqrt{3}/3$ | $-\sqrt{3}$ | $-2\sqrt{3}/3$ | $2$ |
+| $-6$ | $-\pi$ | $-180^{\circ}$ | $0$ | — | $-1$ | — |
+| $-5$ | $-5\cdot \pi /6$ | $-150^{\circ}$ | $\sqrt{3}/3$ | $\sqrt{3}$ | $-2\sqrt{3}/3$ | $-2$ |
+| $-4$ | $-2\cdot \pi /3$ | $-120^{\circ}$ | $\sqrt{3}$ | $\sqrt{3}/3$ | $-2$ | $-2\sqrt{3}/3$ |
+| $-3$ | $-\pi /2$ | $-90^{\circ}$ | — | $0$ | — | $-1$ |
+| $-2$ | $-\pi /3$ | $-60^{\circ}$ | $-\sqrt{3}$ | $-\sqrt{3}/3$ | $2$ | $-2\sqrt{3}/3$ |
+| $-1$ | $-\pi /6$ | $-30^{\circ}$ | $-\sqrt{3}/3$ | $-\sqrt{3}$ | $2\sqrt{3}/3$ | $-2$ |
+| $0$ | $0$ | $0^{\circ}$ | $0$ | — | $1$ | — |
+| $1$ | $\pi /6$ | $30^{\circ}$ | $\sqrt{3}/3$ | $\sqrt{3}$ | $2\sqrt{3}/3$ | $2$ |
+| $2$ | $\pi /3$ | $60^{\circ}$ | $\sqrt{3}$ | $\sqrt{3}/3$ | $2$ | $2\sqrt{3}/3$ |
+| $3$ | $\pi /2$ | $90^{\circ}$ | — | $0$ | — | $1$ |
+| $4$ | $2\cdot \pi /3$ | $120^{\circ}$ | $-\sqrt{3}$ | $-\sqrt{3}/3$ | $-2$ | $2\sqrt{3}/3$ |
+| $5$ | $5\cdot \pi /6$ | $150^{\circ}$ | $-\sqrt{3}/3$ | $-\sqrt{3}$ | $-2\sqrt{3}/3$ | $2$ |
+| $6$ | $\pi$ | $180^{\circ}$ | $0$ | — | $-1$ | — |
+| $7$ | $7\cdot \pi /6$ | $210^{\circ}$ | $\sqrt{3}/3$ | $\sqrt{3}$ | $-2\sqrt{3}/3$ | $-2$ |
+| $8$ | $4\cdot \pi /3$ | $240^{\circ}$ | $\sqrt{3}$ | $\sqrt{3}/3$ | $-2$ | $-2\sqrt{3}/3$ |
+| $9$ | $3\cdot \pi /2$ | $270^{\circ}$ | — | $0$ | — | $-1$ |
+| $10$ | $5\cdot \pi /3$ | $300^{\circ}$ | $-\sqrt{3}$ | $-\sqrt{3}/3$ | $2$ | $-2\sqrt{3}/3$ |
+| $11$ | $11\cdot \pi /6$ | $330^{\circ}$ | $-\sqrt{3}/3$ | $-\sqrt{3}$ | $2\sqrt{3}/3$ | $-2$ |
+| $12$ | $2\cdot \pi$ | $360^{\circ}$ | $0$ | — | $1$ | — |
 
-###### Tabel reciprocal multiples π/4, signed
+###### Tabel fungsi resiprokal untuk kelipatan π/4 bertanda
 
-| n | sudut rad | degree signed | tan | cot standar | sec | csc |
+| n | sudut rad | derajat bertanda | tan | kotangen standar | sec | csc |
 |---:|---|---:|---|---|---|---|
-| -8 | -2·π | -360° | 0 | — | 1 | — |
-| -7 | -7·π/4 | -315° | 1 | 1 | √2 | √2 |
-| -6 | -3·π/2 | -270° | — | 0 | — | 1 |
-| -5 | -5·π/4 | -225° | −1 | −1 | −√2 | √2 |
-| -4 | −π | -180° | 0 | — | −1 | — |
-| -3 | -3·π/4 | -135° | 1 | 1 | −√2 | −√2 |
-| -2 | −π/2 | -90° | — | 0 | — | −1 |
-| -1 | −π/4 | -45° | −1 | −1 | √2 | −√2 |
-| 0 | 0 | 0° | 0 | — | 1 | — |
-| 1 | π/4 | 45° | 1 | 1 | √2 | √2 |
-| 2 | π/2 | 90° | — | 0 | — | 1 |
-| 3 | 3·π/4 | 135° | −1 | −1 | −√2 | √2 |
-| 4 | π | 180° | 0 | — | −1 | — |
-| 5 | 5·π/4 | 225° | 1 | 1 | −√2 | −√2 |
-| 6 | 3·π/2 | 270° | — | 0 | — | −1 |
-| 7 | 7·π/4 | 315° | −1 | −1 | √2 | −√2 |
-| 8 | 2·π | 360° | 0 | — | 1 | — |
+| $-8$ | $-2\cdot \pi$ | $-360^{\circ}$ | $0$ | — | $1$ | — |
+| $-7$ | $-7\cdot \pi /4$ | $-315^{\circ}$ | $1$ | $1$ | $\sqrt{2}$ | $\sqrt{2}$ |
+| $-6$ | $-3\cdot \pi /2$ | $-270^{\circ}$ | — | $0$ | — | $1$ |
+| $-5$ | $-5\cdot \pi /4$ | $-225^{\circ}$ | $-1$ | $-1$ | $-\sqrt{2}$ | $\sqrt{2}$ |
+| $-4$ | $-\pi$ | $-180^{\circ}$ | $0$ | — | $-1$ | — |
+| $-3$ | $-3\cdot \pi /4$ | $-135^{\circ}$ | $1$ | $1$ | $-\sqrt{2}$ | $-\sqrt{2}$ |
+| $-2$ | $-\pi /2$ | $-90^{\circ}$ | — | $0$ | — | $-1$ |
+| $-1$ | $-\pi /4$ | $-45^{\circ}$ | $-1$ | $-1$ | $\sqrt{2}$ | $-\sqrt{2}$ |
+| $0$ | $0$ | $0^{\circ}$ | $0$ | — | $1$ | — |
+| $1$ | $\pi /4$ | $45^{\circ}$ | $1$ | $1$ | $\sqrt{2}$ | $\sqrt{2}$ |
+| $2$ | $\pi /2$ | $90^{\circ}$ | — | $0$ | — | $1$ |
+| $3$ | $3\cdot \pi /4$ | $135^{\circ}$ | $-1$ | $-1$ | $-\sqrt{2}$ | $\sqrt{2}$ |
+| $4$ | $\pi$ | $180^{\circ}$ | $0$ | — | $-1$ | — |
+| $5$ | $5\cdot \pi /4$ | $225^{\circ}$ | $1$ | $1$ | $-\sqrt{2}$ | $-\sqrt{2}$ |
+| $6$ | $3\cdot \pi /2$ | $270^{\circ}$ | — | $0$ | — | $-1$ |
+| $7$ | $7\cdot \pi /4$ | $315^{\circ}$ | $-1$ | $-1$ | $\sqrt{2}$ | $-\sqrt{2}$ |
+| $8$ | $2\cdot \pi$ | $360^{\circ}$ | $0$ | — | $1$ | — |
 
 
 ##### 2. Grafik dan limit intuitif
 
-Di 0≤x<π/2, sin naik 0→1, cos turun 1→0, maka reciprocal 1/cos positif naik, produk sin·1/cos naik. Dekat π/2 dari kiri, sin→1 dan cos→0⁺ sehingga tan→+∞. Pada −π/2<x≤0, tan odd memberi monotonic naik dari −∞ ke0; seluruh interval (−π/2,π/2) naik.
+Pada $0\le x<\pi/2$, sinus naik dari 0 menuju 1, sedangkan kosinus turun dari 1 menuju 0. Karena itu kebalikan kosinus naik, dan hasil kali $\sin x(1/\cos x)$ juga naik.
 
-Untuk interval (π/2,3π/2) dan (−3π/2,−π/2), gunakan period π. Di antara setiap dua asimtot vertikal x=π/2+kπ, tan continuous dan strictly increasing; di asimtot tidak ada titik grafik. Nilai dari kanan π/2 menuju −∞, bukan "melompat" dari finite ke finite.
+Ketika x mendekati $\pi/2$ dari kiri, sinus mendekati 1 sementara kosinus positif mendekati nol. Tangen menuju $+\infty$. Sifat ganjil menunjukkan bahwa pada $(-\pi/2,0]$ tangen naik dari $-\infty$ menuju 0.
 
-Bukti monotonic untuk seluruh branch dapat juga dari slope oriented direction, dan dengan rumus penjumlahan berikut sin difference/two positive cos in interval. Continuity unit circle digunakan secara geometris; formal limit akan dikembangkan dalam Calculus.
+Pada interval lain, gunakan periode $\pi$. Di antara dua asimtot vertikal $\pi/2+k\pi$, fungsi tangen kontinu dan naik ketat. Pada asimtotnya tidak ada titik grafik. Dari kanan $\pi/2$, tangen menuju $-\infty$, bukan melompat antara dua bilangan berhingga.
 
-Kotangen standard =tan(π/2−x), karena complementary identities; setiap branch (kπ,(k+1)π) turun dari +∞ ke−∞, nol di π/2+kπ, vertical asymptotes kπ. Bila memakai reciprocal literal 1/tan, muncul lubang tambahan pada zeros cot yang merupakan x dengan tan undefined; standard melengkapi dengan nilai0 yang limitnya 0. 
-Secant/cosecant: reciprocal cos/sin, masing-masing tak terdefinisi pada zero denominator. Pada bagian dengan cos positive, sec≥1 dengan minimum1 pada x=2kπ; dengan cos negative, sec≤−1 dengan maximum−1 pada π+2kπ. Csc analog shift quarter turn. Grafik memiliki cabang dari −∞ hingga−1 atau1 hingga+∞, bukan sin/cos yang dibalik secara vertical saja. 
-Buat sampel nilai θ=0,π/6,π/4,π/3,π/2,π,3π/2 dan lanjutkan modulo; titik tidak terdefinisi harus diberi tanda "—" dan asimtot putus-putus. Jangan menghubungkan polylines melewati asimtot. 
+Penjelasan ini memakai kekontinuan lingkaran satuan secara geometri. Bukti limit formal dikembangkan dalam kalkulus; dengan rumus penjumlahan nanti, kenaikan juga dapat dibuktikan dari tanda sinus selisih dua sudut.
+
+Kotangen standar memenuhi $\cot x=\tan(\pi/2-x)$. Setiap cabang $(k\pi,(k+1)\pi)$ turun dari $+\infty$ menuju $-\infty$ dan bernilai nol pada $\pi/2+k\pi$. Asimtot vertikalnya berada pada $k\pi$.
+
+Jika memakai bentuk literal $1/\tan x$, nilai nol kotangen menjadi lubang tambahan, sebab tangen tidak terdefinisi di sana. Definisi standar mengisi lubang itu dengan nilai nol.
+
+Sekan dan kosekan adalah kebalikan kosinus dan sinus. Sekan mempunyai cabang positif dengan minimum 1 pada $2k\pi$, serta cabang negatif dengan maksimum -1 pada $\pi+2k\pi$. Kosekan serupa, bergeser seperempat putaran.
+
+Untuk sketsa, gunakan sudut contoh $0,\pi/6,\pi/4,\pi/3,\pi/2,\pi,3\pi/2$. Beri tanda bahwa titik tertentu tidak terdefinisi, gambar asimtot sebagai garis putus-putus, dan jangan menghubungkan segmen melintasi asimtot.
 
 ![Tangen dan kotangen](books/basic-math/assets/tan-cot-graphs.svg)
+
 ![Sekan dan kosekan](books/basic-math/assets/sec-csc-graphs.svg)
 
 ##### 3. Pengukuran, geometri lintasan dan pantulan ideal
 
-Model tinggi: jarak horizontal d ke basis menara, ray pengamatan ke puncak membentuk elevation θ terhadap **horizontal** setinggi mata. Jika mata berada h0 di atas basis, tinggi total h=h0+d tanθ. Jika observer ground-level dengan h0=0, h=d tanθ.
+**Contoh menara.** Misalkan d adalah jarak horizontal pengamat ke dasar menara dan sudut elevasi ke puncak adalah $\theta$. Jika tinggi mata pengamat dari dasar menara $h_0$, maka tinggi menara
 
-Contoh d=70 m, h0=1.6 m, θ=π/4, h=71.6 m. Untuk puncak dengan sudut terhadap ray yang menunjuk ke **basis langsung**, bukan horizontal, angle yang terukur ialah jumlah sudut elevation dan depression; perlu h0 atau ukuran arah horizontal, tidak cukup langsung h=d tanθ tanpa asumsi. R1 exercise9 menyederhanakan dengan mata pada ground-level; kita nyatakan asumsi.
-Model balloon: d=240 m, tanθ=√3 pada θ=π/3, tinggi=240√3 m. Triangle dengan observer di garis perpendicular terhadap lintasan dan travelled distance s: hypotenuse c=√(d²+s²), sin=s/c, cos=d/c, tan=s/d. Contoh d=3 km,s=4 km memberi sin4/5,cos3/5,tan4/3. Tidak memerlukan pengukuran langsung objek. Ini model hipotetis, bukan panduan pelacakan.
-
-**Pantulan biliar (model ideal R1 p271).** Kita bentuk rectangle width W=8, height H=12 (berbeda dari source 7×10), origin O=(0,0), B=(W,0), C=(W,H), P=(0,p) dengan p=7. Benda kecil bergerak dari P menuju kanan-bawah membuat sudut acute θ terhadap **vertikal ke bawah**, bukan horizontal. t=tanθ>0.
-
-Law of reflection: komponen normal terhadap dinding berubah tanda, tangential tetap (model tanpa spin, friction, radius). Tujuan menghitung jarak untuk urutan hit bottom Q→right M→top N.
-Perpindahan awal mesti Δy=−p, Δx=p t. Maka Q=(p t,0). Syarat 0<pt<W agar Q berada dalam sisi bawah (bukan corner). d(O,Q)=pt; d(P,Q)=p√(1+t²); d(Q,B)=W−pt. Setelah pantul bottom, Δy positif dan ratio Δx/Δy=t. Sampai vertical wall x=W:
 
 ```math
-M=(W,m),\quad m=\frac{W-pt}{t}=\frac Wt-p.
+h=h_0+d\tan\theta.
 ```
 
-Syarat 0<m<H. d(B,M)=m; d(Q,M)=m√(1+t²)=(W−pt)√(1+t^{-2}); d(M,C)=H−m. Setelah pantul vertical wall, Δx negatif, Δy positif, mencapai top:
+Misalnya $d=70$ m, $h_0=1{,}6$ m, dan $\theta=\pi/4$, sehingga $h=71{,}6$ m.
+
+Sudut elevasi harus diukur terhadap arah horizontal setinggi mata. Jika sudut yang diukur adalah sudut antara sinar menuju dasar dan puncak, kita juga memerlukan sudut depresi atau tinggi mata. Jangan langsung memakai $h=d\tan\theta$ kecuali asumsi tinggi mata nol tepat. R1 mengambil asumsi yang disederhanakan ini.
+
+**Contoh lintasan.** Pada model benda vertikal, $d=240$ m dan $\theta=\pi/3$ memberikan tinggi $240\sqrt3$ m. Untuk lintasan dengan jarak tegak lurus d dan jarak tempuh s, sisi miring $c=\sqrt{d^2+s^2}$. Rasio trigonometri masing-masing $s/c$, $d/c$, dan $s/d$. Jika $d=3$ km dan $s=4$ km, hasilnya $4/5$, $3/5$, dan $4/3$.
+
+Ini model geometri ideal, bukan informasi lokasi benda tertentu.
+
+**Pantulan biliar ideal.** Ambil persegi panjang dengan lebar W dan tinggi H. Beri nama titik $O=(0,0)$, $B=(W,0)$, $C=(W,H)$, dan titik berangkat $P=(0,p)$. Sudut lancip $\theta$ diukur dari arah vertikal ke bawah. Tetapkan $t=\tan\theta>0$.
+
+Dalam pembahasan ideal ini, komponen gerak yang normal terhadap dinding berbalik tanda, sedangkan komponen sejajar dinding tetap. Abaikan gesekan, putaran dan ukuran bola. Kita mempelajari urutan biliar memantul di bawah (Q), kanan (M), lalu atas (N).
+
+Langkah pertama: penurunan vertikal p menghasilkan perubahan horizontal pt. Maka $Q=(pt,0)$ dan diperlukan $0<pt<W$. Panjang segmen terkait:
+
 
 ```math
-N=(W-t(H-m), H)=(2W-t(H+p), H).
+OQ=pt,\qquad PQ=p\sqrt{1+t^2},\qquad QB=W-pt.
 ```
 
-d(M,N)=(H−m)√(1+t²). Syarat 0<x_N<W dan urutan sebelumnya ⇒
+Setelah memantul di bawah, gerak naik; perubahan horizontal hingga sisi kanan ialah $W-pt$. Ketinggian tumbukan M adalah
+
 
 ```math
-\frac{W}{H+p}<t<\min(W/p,\;2W/(H+p)).
+M=(W,m),\qquad m=\frac{W-pt}{t}=\frac Wt-p.
 ```
 
-Karena m>0 memberi t<W/p dan m<H memberi t>W/(H+p), x_N>0 memberi t<2W/(H+p), x_N<W ekuivalen t>W/(H+p). Jika equality, salah satu hit corner, model pantul corner perlu aturan tambahan. Untuk W=8,H=12,p=7, rentang 8/19<t<16/19 (W/p>16/19). 
-Contoh t=1/2: Q=(7/2,0), m=16−7=9, M=(8,9), N=(16−19/2,12)=(13/2,12). d(O,Q)=7/2, d(P,Q)=7√5/2, d(Q,B)=9/2, d(B,M)=9, d(Q,M)=9√5/2, d(M,C)=3, d(M,N)=3√5/2. Untuk θ=30° t=1/√3, periksa rentang, formula menghasilkan Qx=7/√3, m=8√3−7, N_x=16−19/√3, jarak masing-masing dari formula tersebut. 
-Jika diberikan s=sinθ, θ acute ⇒cosθ=√(1−s²), t=s/√(1−s²). Maka lima formula:
+Diperlukan $0<m<H$. Panjang BM adalah m, QM adalah $m\sqrt{1+t^2}$, dan MC adalah $H-m$.
+
+Setelah memantul di sisi kanan, komponen horizontal berubah menjadi negatif. Titik pertemuan dengan sisi atas ialah
+
 
 ```math
-d(O,Q)=\frac{ps}{\sqrt{1-s^2}},\quad d(P,Q)=\frac p{\sqrt{1-s^2}},\quad d(Q,B)=W-\frac{ps}{\sqrt{1-s^2}},
+N=(W-t(H-m),H)=(2W-t(H+p),H).
+```
+
+Panjang MN adalah $(H-m)\sqrt{1+t^2}$. Agar N berada di tengah sisi atas, bukan sudut atau sisi lain, gabungkan syarat sebelumnya:
+
+
+```math
+\frac{W}{H+p}<t<\min\left(\frac Wp,\frac{2W}{H+p}\right).
+```
+
+Batas bawah berasal dari $m<H$ dan $x_N<W$; batas atas berasal dari $m>0$ serta $x_N>0$. Pada kesamaan, salah satu tumbukan terjadi di sudut meja, dan model pantulan biasa tidak lagi cukup.
+
+Contoh dengan $W=8,H=12,p=7$: rentangnya $8/19<t<16/19$. Jika $t=1/2$, diperoleh $Q=(7/2,0)$, $M=(8,9)$ dan $N=(13/2,12)$.
+
+Ketujuh panjang secara berurutan adalah
+
+
+```math
+OQ=\frac72,\quad PQ=\frac{7\sqrt5}2,\quad QB=\frac92,\quad BM=9,
 ```
 
 ```math
-d(B,M)=\frac{W\sqrt{1-s^2}}s-p,\quad d(Q,M)=\frac Ws-\frac p{\sqrt{1-s^2}}.
+QM=\frac{9\sqrt5}2,\quad MC=3,\quad MN=\frac{3\sqrt5}2.
 ```
 
-Semua berlaku hanya 0<s<1 dan angular domain for intended sequence. Hubungan ini menyelesaikan keluarga source p271 tentang parameter tan dan sin, bukan sekadar plot. 
+Bila $\theta=\pi/6$, $t=1/\sqrt3$ berada di dalam rentang yang sama. Diperoleh $x_Q=7/\sqrt3$, $m=8\sqrt3-7$, serta $x_N=16-19/\sqrt3$.
+
+Jika masukan yang diketahui adalah $s=\sin\theta$, gunakan $\cos\theta=\sqrt{1-s^2}$ karena sudutnya lancip. Maka $t=s/\sqrt{1-s^2}$. Substitusi menghasilkan lima hubungan:
+
+
+```math
+OQ=\frac{ps}{\sqrt{1-s^2}},\qquad PQ=\frac p{\sqrt{1-s^2}},\qquad QB=W-\frac{ps}{\sqrt{1-s^2}},
+```
+
+```math
+BM=\frac{W\sqrt{1-s^2}}s-p,\qquad QM=\frac Ws-\frac p{\sqrt{1-s^2}}.
+```
+
+Rumus hanya berlaku ketika $0<s<1$ dan syarat urutan tumbukan terpenuhi. Ini mencakup kelompok latihan R1 hlm. 271 yang menggunakan parameter tangen maupun sinus.
 
 ![Pantulan pada tiga sisi](books/basic-math/assets/billiard-trig.svg)
 
 ##### 4. Rumus penjumlahan sinus dan kosinus
 
-Tujuan tidak hanya menghafal formula. Kita ingin memperoleh koordinat arah x+y dari arah x dan y, dengan operasi bilangan. R1 memberi pembuktian melalui dua coordinate systems dan squared distance. Gunakan unit circle dan isometri rotasi geometris yang telah dibuktikan (atau perubahan axes orthogonal yang mempertahankan jarak). Jangan menggunakan formula matriks rotasi trig yang sedang ingin dibuktikan, karena ia bergantung rumus penjumlahan.
+Tujuannya memperoleh koordinat arah $A+B$ dari koordinat arah A dan B. Pembuktian R1 menggunakan dua sistem koordinat serta jarak antar titik. Kita tidak boleh menggunakan matriks rotasi trigonometri yang baru akan diturunkan dari rumus ini.
 
-Ambil P=U_0=(1,0), Q=U_{A+B}=(cos(A+B),sin(A+B)). Dari squared Euclidean distance,
+Ambil titik $P=(1,0)$ dan $Q=(\cos(A+B),\sin(A+B))$ pada lingkaran satuan. Kuadrat jaraknya:
+
 
 ```math
 d(P,Q)^2=(\cos(A+B)-1)^2+\sin^2(A+B)=2-2\cos(A+B).
 ```
 
-Sekarang ubah axes menjadi sumbu x' yang arah A dan sumbu y' yang arah A+π/2. Secara definisi radian dan angle orientation, relatif axes baru P berada pada sudut −A, Q pada sudut B; jarak tidak berubah (unit orthonormal axes; bisa dipahami memutar seluruh figur −A, tanpa menggunakan komponen matrix). Maka P'=(cos A,−sin A), Q'=(cos B,sin B). 
+Ganti sumbu koordinat: sumbu x baru mengarah pada sudut A, dan sumbu y baru pada $A+\pi/2$. Relatif terhadap sumbu baru, P berada pada sudut $-A$, Q pada sudut B. Pergantian ini mempertahankan jarak, karena sumbu saling tegak lurus dan bersatuan sama.
+
+Koordinatnya kini $P'=(\cos A,-\sin A)$ dan $Q'=(\cos B,\sin B)$. Oleh karena itu
+
 
 ```math
-d(P',Q')^2=(\cos B-\cos A)^2+(\sin B+\sin A)^2=2-2\cos A\cos B+2\sin A\sin B.
+d(P',Q')^2=(\cos B-\cos A)^2+(\sin B+\sin A)^2.
 ```
 
-Kedua jarak sama, sehingga 
+Uraikan kuadrat dan gunakan identitas Pythagoras. Hasilnya
+
+
+```math
+d(P',Q')^2=2-2\cos A\cos B+2\sin A\sin B.
+```
+
+Kedua kuadrat jarak sama. Setelah menyederhanakan, diperoleh
+
 
 ```math
 \boxed{\cos(A+B)=\cos A\cos B-\sin A\sin B}.
 ```
 
-Untuk sine, gunakan sin(A+B)=cos(A+B−π/2). Terapkan formula cos sum dengan A dan B−π/2. Dari quarter-turn identities cos(B−π/2)=sin B, sin(B−π/2)=−cos B. Maka
+Untuk sinus, gunakan $\sin(A+B)=\cos(A+B-\pi/2)$. Terapkan rumus kosinus terhadap A dan $B-\pi/2$. Identitas rotasi seperempat putaran memberi $\cos(B-\pi/2)=\sin B$ dan $\sin(B-\pi/2)=-\cos B$. Maka
+
 
 ```math
 \boxed{\sin(A+B)=\sin A\cos B+\cos A\sin B}.
 ```
 
-Formula berlaku semua real A,B karena modulo, tidak hanya acute. Contoh A=π/3,B=π/4, jumlah7π/12=105°. sin=√3/2·√2/2+1/2·√2/2=(√6+√2)/4, cos=(√2−√6)/4 negative QII. 
+Rumus berlaku bagi semua sudut real, tidak hanya sudut lancip.
 
-Difference formula dari ganti B→−B dengan parity:
+Contoh $A=\pi/3,B=\pi/4$ mempunyai jumlah $7\pi/12$. Substitusi memberi sinus $(\sqrt6+\sqrt2)/4$ dan kosinus $(\sqrt2-\sqrt6)/4$. Kosinus negatif sesuai posisi di kuadran II.
+
+Ganti B dengan $-B$ dan gunakan sifat genap/ganjil, maka
+
 
 ```math
-\sin(A-B)=\sin A\cos B-\cos A\sin B,\quad
+\sin(A-B)=\sin A\cos B-\cos A\sin B,
+```
+
+```math
 \cos(A-B)=\cos A\cos B+\sin A\sin B.
 ```
 
-Contoh sin(π/12)=sin(π/3−π/4)=(√6−√2)/4, cos(π/12)=(√6+√2)/4. Periksa masing-masing nonnegative (15° in QI), jumlah kuadrat1. 
-Formula tan addition (pengembangan): jika cos A,cos B≠0 dan 1−tan A tan B≠0,
+Contoh $\pi/12=\pi/3-\pi/4$ menghasilkan sinus $(\sqrt6-\sqrt2)/4$ dan kosinus $(\sqrt6+\sqrt2)/4$. Keduanya positif karena sudut 15 derajat berada di kuadran I.
+
+Rumus tangen penjumlahan diperoleh dengan membagi rumus sinus oleh rumus kosinus, lalu membagi pembilang dan penyebut dengan $\cos A\cos B$:
+
 
 ```math
 \tan(A+B)=\frac{\tan A+\tan B}{1-\tan A\tan B}.
 ```
 
-Dari quotient dua rumus dan bagi numerator/denominator dengan cos A cos B. Syarat terakhir ekuivalen cos(A+B)≠0 under syarat awal. Jika cos A nol, formula quotient ini tidak berlaku meskipun tan(A+B) mungkin ada; gunakan rumus sin/cos asli, jangan memperluas secara simbolik. Misal tan(π/4+π/4) undefined (denominator0), sementara sin/cos formula valid. 
+Syaratnya $\cos A\ne0$, $\cos B\ne0$, dan $1-\tan A\tan B\ne0$. Jika salah satu kosinus nol, bentuk hasil bagi ini tidak sah meskipun tangen jumlah mungkin terdefinisi. Untuk $\pi/4+\pi/4$, penyebut nol karena hasil akhirnya $\pi/2$.
 
-##### 5. Identitas double-angle, half-angle dan multiple angles
+##### 5. Identitas sudut ganda, setengah sudut dan kelipatan sudut
 
-Set A=B=x:
+Tetapkan $A=B=x$ dalam rumus penjumlahan. Kita memperoleh identitas sudut ganda:
 
-```math
-\sin2x=2\sin x\cos x,\quad \cos2x=\cos^2 x-\sin^2 x.
-```
-
-Dengan Pythagorean identity, cos2x=2cos²x−1=1−2sin²x. Isolasi kuadrat:
 
 ```math
-\cos^2 x=\frac{1+\cos2x}{2},\quad \sin^2 x=\frac{1-\cos2x}{2}.
+\sin(2x)=2\sin x\cos x,\qquad \cos(2x)=\cos^2x-\sin^2x.
 ```
 
-Ini empat formula SC6–SC9 R1. Semua untuk real x tanpa pembagi fungsi trig. Untuk half-angle ganti x→x/2:
+Identitas Pythagoras memberi $\cos(2x)=2\cos^2x-1=1-2\sin^2x$. Susun ulang untuk memperoleh
+
 
 ```math
-\cos(x/2)=\pm\sqrt{\frac{1+\cos x}{2}},\quad
-\sin(x/2)=\pm\sqrt{\frac{1-\cos x}{2}}.
+\cos^2x=\frac{1+\cos(2x)}{2},\qquad \sin^2x=\frac{1-\cos(2x)}{2}.
 ```
 
-Tanda harus sesuai interval half angle. Jika 0≤x≤π/2, x/2∈[0,π/4], kedua nonnegative. Jika −π/2≤x≤0, x/2∈[−π/4,0], cos positive dan sin nonpositive. Data cos x saja tidak menentukan sign keduanya untuk arbitrary real x, karena x dan x+2π mempunyai cos sama tetapi half angles differ π dan signs flip. 
-Contoh cos(π/8)=√((1+√2/2)/2)=√(2+√2)/2, sin(π/8)=√(2−√2)/2. Nilai positif sebab π/8 QI. Contoh x=−3π/4, cos x=−√2/2, x/2=−3π/8 QIV, sin half=−√(2+√2)/2, cos half=√(2−√2)/2. 
-Jika sin x=3/5 dan x acute, cos x=4/5, sin2x=24/25, cos2x=1−2·9/25=7/25. Jika sin x=3/5 tanpa quadrant, cos=±4/5, sin2x=±24/25, cos2x=7/25 tetap. **Catatan source R1 p276 exercise5:** meminta satu nilai sin2x dari sin x saja tetapi tidak mencetak interval; dua tanda harus dipertimbangkan, atau jika mengadopsi interval acute dari contoh sebelumnya, sebut asumsi. Exercise6 cos2x memang unik dari sin²x. 
+Keempat bentuk SC6–SC9 dalam R1 berlaku bagi semua real x. Untuk sudut setengah, ganti x dengan $x/2$:
 
-Multiple-angle derivasi: tulis s=sin x,c=cos x. 
 
 ```math
-\sin3x=\sin(2x+x)=2sc\cdot c+(c^2-s^2)s=3sc^2-s^3=3s-4s^3.
+\cos(x/2)=\pm\sqrt{\frac{1+\cos x}{2}},\qquad \sin(x/2)=\pm\sqrt{\frac{1-\cos x}{2}}.
 ```
 
-Cos3x=(c²−s²)c−2sc·s=c³−3cs²=4c³−3c. 
+Pilih tanda berdasarkan kuadran sudut setengah. Jika $0\le x\le\pi/2$, kedua fungsi tidak negatif. Jika $-\pi/2\le x\le0$, kosinus positif dan sinus tidak positif. Tanpa batas sudut, $\cos x$ saja tidak menentukan tanda, karena mengganti x dengan $x+2\pi$ menambahkan $\pi$ ke sudut setengah.
+
+Contoh $\cos(\pi/8)=\sqrt{2+\sqrt2}/2$ dan $\sin(\pi/8)=\sqrt{2-\sqrt2}/2$. Kedua nilai positif. Jika $x=-3\pi/4$, sudut setengah berada di kuadran IV, sehingga sinusnya $-\sqrt{2+\sqrt2}/2$ dan kosinusnya $\sqrt{2-\sqrt2}/2$.
+
+Jika $\sin x=3/5$ dan x lancip, $\cos x=4/5$. Maka $\sin(2x)=24/25$ dan $\cos(2x)=7/25$. Tanpa informasi kuadran, $\sin(2x)$ memiliki dua kemungkinan $\pm24/25$, tetapi $\cos(2x)=7/25$ tetap unik. Ini memperjelas latihan 5–6 R1 hlm. 276 yang tidak selalu mencantumkan interval.
+
+**Kelipatan sudut.** Untuk mempersingkat penulisan, tetapkan $s=\sin x$ dan $c=\cos x$. Dari rumus penjumlahan dan sudut ganda:
+
 
 ```math
-\sin4x=2\sin2x\cos2x=4sc(c^2-s^2).
+\sin(3x)=\sin(2x+x)=2sc\cdot c+(c^2-s^2)s.
+```
+
+Sederhanakan menggunakan $c^2=1-s^2$, sehingga $\sin(3x)=3s-4s^3$. Dengan cara serupa $\cos(3x)=c^3-3cs^2=4c^3-3c$.
+
+
+```math
+\sin(4x)=2\sin(2x)\cos(2x)=4sc(c^2-s^2).
+```
+
+Karena $\cos(4x)=(c^2-s^2)^2-(2sc)^2=c^4-6s^2c^2+s^4$, rumus $\sin(5x)=\sin(4x)c+\cos(4x)s$ memberi
+
+
+```math
+\sin(5x)=5sc^4-10s^3c^2+s^5=16s^5-20s^3+5s.
+```
+
+Langkah berulang untuk n berikutnya adalah
+
+
+```math
+\sin((n+1)x)=\sin(nx)c+\cos(nx)s,
 ```
 
 ```math
-\sin5x=\sin(4x+x)=\sin4x\,c+\cos4x\,s.
+\cos((n+1)x)=\cos(nx)c-\sin(nx)s.
 ```
 
-Dari cos4x=(c²−s²)²−(2sc)²=c⁴−6s²c²+s⁴, maka sin5x=5sc⁴−10s³c²+s⁵=16s⁵−20s³+5s. 
-Satu metode berulang:
-sin((n+1)x)=sin(nx)c+cos(nx)s dan cos((n+1)x)=cos(nx)c−sin(nx)s, dimulai n=1. Tidak perlu menghafal polinom panjang. Pastikan rumus hanya exponent pada nilai sin/cos, bukan pada angle.
+Mulailah dari n=1; tidak perlu menghafal polinom panjang.
 
-Product-to-sum untuk m,n integer (nyatanya berlaku semua real):
+**Hasil kali menjadi jumlah.** Kurangi dua rumus kosinus penjumlahan dan selisih untuk memperoleh hasil kali dua sinus. Jumlahkan untuk memperoleh hasil kali dua kosinus. Jumlahkan rumus sinus penjumlahan dan selisih untuk memperoleh hasil kali sinus dan kosinus:
+
 
 ```math
 \sin(mx)\sin(nx)=\frac{\cos((m-n)x)-\cos((m+n)x)}2,
@@ -53080,554 +54533,1104 @@ Product-to-sum untuk m,n integer (nyatanya berlaku semua real):
 \cos(mx)\cos(nx)=\frac{\cos((m+n)x)+\cos((m-n)x)}2.
 ```
 
-Bukti: expand cos sum/diff; kurangkan dua persamaan menghasilkan 2 sin·sin, jumlahkan memberi 2 cos·cos. Expand sin sum/diff; jumlah memberi 2 sin·cos. Tanda penting pada perbedaan. Sebaliknya dapat mengurai sum dua fungsi melalui ganti A=(u+v)/2, B=(u−v)/2, misal sin u+sin v=2sin((u+v)/2)cos((u−v)/2). Ini pengembangan yang akan membantu kalkulus integrasi, bukan komposisi musik.
+Rumus berlaku juga untuk m dan n real. Sebaliknya, dengan mengganti $A=(u+v)/2$ dan $B=(u-v)/2$, diperoleh misalnya $\sin u+\sin v=2\sin((u+v)/2)\cos((u-v)/2)$. Bentuk ini berguna untuk integrasi di kalkulus.
 
-Optimisasi model matematis: panjang horizontal suatu aliran air ideal diberikan d(θ)=2K sinθ cosθ, K>0 tetap dan 0≤θ≤π/2. Gunakan sin2θ: d=K sin2θ≤K. Kesamaan jika 2θ=π/2, θ=π/4 (45°), karena 2θ∈[0,π]. Endpoint θ=0 atauπ/2 memberi d=0.
+**Optimisasi model matematis.** Misalkan panjang horizontal suatu aliran air ideal diberikan oleh $d(\theta)=2K\sin\theta\cos\theta$ untuk $K>0$ tetap dan $0\le\theta\le\pi/2$. Maka $d=K\sin(2\theta)\le K$.
 
-Jika arah/level/nozzle berbeda atau efek tahanan lingkungan, model tidak otomatis berlaku. R1 memberi dua latihan serupa bentuk 2v²/g sinθ cosθ dan 2c sinθ cosθ; kita menganalisis **ekspresi fungsi** untuk v,g,c konstanta positif, bukan klaim akurasi dunia fisik. Batas maksimum masing-masing v²/g dan c diperoleh karena amplitude pengali.
+Kesamaan tercapai saat $2\theta=\pi/2$, yaitu $\theta=\pi/4$ (45 derajat). Kedua ujung interval memberi d=0. Latihan R1 menggunakan bentuk serupa dengan $K=v^2/g$ atau $K=c$, sehingga maksimum masing-masing adalah konstanta tersebut. Ini analisis ekspresi matematika berdasarkan asumsi model, bukan klaim akurasi fisika di semua kondisi.
 
-##### 6. Dari polar rotation ke matriks
+##### 6. Dari rotasi polar ke matriks
 
-R1 Bab 11 §6 kini membuktikan formula coordinate rotation yang sebelumnya hanya preview Geometri. Jika P=(x,y) ditulis polar (r,θ), rotasi origin φ mengirim P' ke (r,θ+φ). Gunakan rumus penjumlahan:
+Sekarang kita dapat membuktikan rumus koordinat rotasi yang telah diperkenalkan pada geometri. Tulis $P=(x,y)=(r\cos\theta,r\sin\theta)$. Rotasi sebesar $\phi$ terhadap titik asal memberi arah $\theta+\phi$ dan mempertahankan r.
+
 
 ```math
 \begin{aligned}
-x'&=r\cos(\theta+\phi)=r\cos\theta\cos\phi-r\sin\theta\sin\phi\\
+x'&=r\cos(\theta+\phi)\\
+&=r\cos\theta\cos\phi-r\sin\theta\sin\phi\\
 &=x\cos\phi-y\sin\phi,\\
-y'&=r\sin(\theta+\phi)=r\sin\theta\cos\phi+r\cos\theta\sin\phi\\
+y'&=r\sin(\theta+\phi)\\
+&=r\sin\theta\cos\phi+r\cos\theta\sin\phi\\
 &=x\sin\phi+y\cos\phi.
 \end{aligned}
 ```
 
-Kasus r=0 langsung P=P'=origin, sehingga berlaku semua titik. Notasi vektor kolom:
+Jika $r=0$, kedua koordinat tetap nol. Rumus berlaku bagi semua titik.
+
+Dengan vektor kolom, tulis
+
 
 ```math
-R_\phi=\begin{pmatrix}\cos\phi&-\sin\phi\\\sin\phi&\cos\phi\end{pmatrix},\qquad
-R_\phi\begin{pmatrix}x\\y\end{pmatrix}
-=\begin{pmatrix}x'\\y'\end{pmatrix}.
+R_\phi=
+\begin{pmatrix}
+\cos\phi&-\sin\phi\\
+\sin\phi&\cos\phi
+\end{pmatrix},\qquad
+R_\phi\begin{pmatrix}x\\y\end{pmatrix}=\begin{pmatrix}x'\\y'\end{pmatrix}.
 ```
 
-Definisi multiplication matrix-vector 2×2: untuk M=((a,b),(c,d)), hasil (ax+by,cx+dy). Ini dot tiap baris dengan kolom, bukan operasi komponen satu-satu atau penjumlahan diagonal. Contoh M=((4,−2),(3,1)), P=(2,5), hasil (8−10,6+5)=(−2,11). Ukuran vektor column2×1 cocok karena matrix punya 2 kolom. 
-Kolom pertama R ialah image e1=(1,0), kolom kedua image e2=(0,1). Keduanya orthonormal (norm1 dan dot0). Dengan ekspansi (cx−sy)²+(sx+cy)²=x²+y², norm terpelihara. Bukti ini dapat digunakan **setelah** rumus addition sudah terbukti; jika memakai sebagai premis pembuktian addition, circular. Determinan c²+s²=1 sehingga orientasi tetap. 
+Perkalian matriks berukuran 2 × 2 dengan vektor kolom $(x,y)$ mengalikan setiap baris dengan kolom, lalu menjumlahkan hasilnya. Misalnya
+
+
+```math
+\begin{pmatrix}4&-2\\3&1\end{pmatrix}
+\begin{pmatrix}2\\5\end{pmatrix}
+=\begin{pmatrix}8-10\\6+5\end{pmatrix}
+=\begin{pmatrix}-2\\11\end{pmatrix}.
+```
+
+Kolom pertama matriks rotasi adalah citra $(1,0)$, kolom kedua adalah citra $(0,1)$. Norma keduanya 1 dan hasil kali titiknya nol: kedua kolom ortonormal.
+
+Jika $c=\cos\phi$ dan $s=\sin\phi$, maka $(cx-sy)^2+(sx+cy)^2=x^2+y^2$. Jadi rotasi mempertahankan norma. Determinannya $c^2+s^2=1$, sehingga orientasi tetap. Bukti ini menggunakan rumus penjumlahan yang telah terbukti, tidak menjadi premis yang melingkar.
 
 ![Rotasi matriks dan basis](books/basic-math/assets/trig-rotation-matrix.svg)
 
-φ=π/2: matrix ((0,−1),(1,0)), image (−y,x); φ=π: ((−1,0),(0,−1)), image (−x,−y); φ=−π/2: ((0,1),(−1,0)), image (y,−x). φ=π/4: matrix √2/2·((1,−1),(1,1)), image ((x−y)√2/2,(x+y)√2/2). φ=π/3: matrix ((1/2,−√3/2),(√3/2,1/2)). φ=−π/3: matrix ((1/2,√3/2),(−√3/2,1/2)). Nilai yang sama dengan formula unit-circle previous. Example P=(2,−4), θ=π/6: x'=2·√3/2−(−4)·1/2=√3+2, y'=2·1/2+(−4)√3/2=1−2√3. Squared norms =20 both. 
-Rotasi arbitrary center C=(a,b) bukan linear terhadap origin kecuali C=O atau φ=0; formula P'=C+Rφ(P−C), yaitu translate origin first, rotate, translate back. Contoh C=(1,2),P=(4,3), φ=π/2, shifted (3,1), rotated (−1,3), add C→(0,5). 
+Contoh matriks khusus:
 
-Dilation relative origin factor r ialah matrix diag(r,r), image (rx,ry). Mixed dilation F_{a,b} dari Bab 8.3 diagonal (a,b) (x,y)→(ax,by). Jika a,b nonzero, inverses diag(1/a,1/b); jika salah satu nol, tidak injective di plane. Norm faktor sama jika |a|=|b|, tetapi isometri hanya |a|=|b|=1. Reflection in x-axis represented diag(1,−1). Tidak semua 2×2 matrices rotation: M=((2,0),(0,1)) stretches x, M=((1,1),(0,1)) shears (1,1)→(2,1) changing length. 
 
-Komposisi matriks rotation (preview): Rφ setelah Rψ ⇒ R_{φ+ψ}. Perhatikan urutan multiplication matrix ditentukan action pada vector: Rφ Rψ P. Kita dapat menguji entri dengan addition identities, misalnya (1,1)=cosφ cosψ−sinφ sinψ=cos(φ+ψ); (1,2)=−cosφ sinψ−sinφ cosψ=−sin(...); baris kedua analog.
+```math
+R_{\pi/2}=\begin{pmatrix}0&-1\\1&0\end{pmatrix},
+\qquad R_\pi=\begin{pmatrix}-1&0\\0&-1\end{pmatrix},
+\qquad R_{-\pi/2}=\begin{pmatrix}0&1\\-1&0\end{pmatrix}.
+```
 
-Secara object matrix relation RφRψ=R_{φ+ψ}=RψRφ **untuk rotation center origin**. Inverse R_{−φ}, transpose Rφ^T=R_{−φ}. Teori general matrix multiplication, rank, basis, determinant, dan linear transformations menjadi target Linear Algebra; bab ini cukup interpretasi konkret.
+Ketiganya menghasilkan $(-y,x)$, $(-x,-y)$, dan $(y,-x)$ secara berurutan. Untuk $\pi/4$, matriksnya
+
+
+```math
+R_{\pi/4}=\frac{\sqrt2}{2}\begin{pmatrix}1&-1\\1&1\end{pmatrix}.
+```
+
+Untuk $\pi/3$, baris pertama $(1/2,-\sqrt3/2)$ dan baris kedua $(\sqrt3/2,1/2)$. Untuk $-\pi/3$, tanda sinus dibalik.
+
+Contoh rotasi $P=(2,-4)$ sebesar $\pi/6$:
+
+
+```math
+x'=\sqrt3+2,\qquad y'=1-2\sqrt3.
+```
+
+Jumlah kuadrat koordinat sebelum dan sesudahnya sama, yakni 20.
+
+Untuk rotasi berpusat di $C=(a,b)$, kurangkan dahulu C, rotasikan terhadap titik asal, lalu tambahkan kembali C:
+
+
+```math
+P'=C+R_\phi(P-C).
+```
+
+Contoh $C=(1,2)$, $P=(4,3)$, $\phi=\pi/2$. Vektor yang digeser adalah $(3,1)$, setelah rotasi menjadi $(-1,3)$, sehingga $P'=(0,5)$.
+
+Dilatasi seragam relatif terhadap titik asal dengan faktor r memiliki matriks diagonal $\operatorname{diag}(r,r)$. Dilatasi tak seragam memiliki matriks $\operatorname{diag}(a,b)$ dan memetakan $(x,y)$ ke $(ax,by)$. Jika a dan b tak nol, inversnya $\operatorname{diag}(1/a,1/b)$; jika salah satu nol, pemetaan tidak injektif.
+
+Norma berubah dengan faktor yang sama ke segala arah jika $|a|=|b|$. Pemetaan tersebut adalah isometri hanya jika keduanya 1 dalam nilai mutlak. Refleksi terhadap sumbu x menggunakan $\operatorname{diag}(1,-1)$.
+
+Tidak semua matriks adalah rotasi. Contohnya, $\operatorname{diag}(2,1)$ meregangkan arah horizontal, sedangkan matriks dengan baris $(1,1)$ dan $(0,1)$ mengubah $(1,1)$ menjadi $(2,1)$, sehingga panjang berubah.
+
+**Komposisi rotasi.** Terapkan rotasi $\psi$ terlebih dahulu, kemudian $\phi$. Dilihat dari penjumlahan arah atau dari perkalian entri matriks, kita memperoleh
+
+
+```math
+R_\phi R_\psi=R_{\phi+\psi}=R_\psi R_\phi.
+```
+
+Contoh entri kiri atas adalah $\cos\phi\cos\psi-\sin\phi\sin\psi=\cos(\phi+\psi)$. Entri kiri bawah berasal dari rumus sinus penjumlahan. Kesamaan ini khusus untuk rotasi dengan pusat yang sama (di sini titik asal), bukan izin menukar matriks sembarang.
+
+Invers rotasi ialah $R_{-\phi}$, yang juga sama dengan transpos $R_\phi^T$. Teori umum perkalian matriks, basis, determinan, pangkat matriks dan transformasi linear akan dibahas di domain Aljabar Linear.
 
 ##### 7. Latihan bertingkat
 
-1. Ray (2,3), hitung tan dan cot standar.
-2. Ray (-4,3), hitung tan dan cot standar.
-3. Ray (-3,-7), hitung tan dan cot standar.
-4. Ray (8,-2), hitung tan dan cot standar.
-5. Ray (0,5), hitung tan dan cot standar.
-6. Ray (-5,0), hitung tan dan cot standar.
-7. Ray (9,12), hitung tan dan cot standar.
-8. Ray (11,-5), hitung tan dan cot standar.
-9. Ray (-7,0), hitung tan dan cot standar.
-10. Ray (0,-3), hitung tan dan cot standar.
-11. Jika tan θ=1, semua possible cos/sin?
-12. Jika tan θ=-1, semua possible cos/sin?
-13. Jika tan θ=2/3, semua possible cos/sin?
-14. Jika tan θ=-3/2, semua possible cos/sin?
-15. Jika tan θ=0, semua possible cos/sin?
-16. Jika tan θ=3/4, semua possible cos/sin?
-17. Jika tan θ=5/12, semua possible cos/sin?
-18. Jika tan θ=-5/12, semua possible cos/sin?
-19. Jika tan θ=7/24, semua possible cos/sin?
-20. Jika tan θ=-2/5, semua possible cos/sin?
-21. Observer horizontal 25m dari basis, height mata 1.5m, elevation π/6; tinggi total?
-22. Observer horizontal 35m dari basis, height mata 1.5m, elevation π/3; tinggi total?
-23. Observer horizontal 45m dari basis, height mata 1.5m, elevation π/4; tinggi total?
-24. Observer horizontal 55m dari basis, height mata 1.5m, elevation π/6; tinggi total?
-25. Observer horizontal 65m dari basis, height mata 1.5m, elevation π/3; tinggi total?
-26. Observer horizontal 75m dari basis, height mata 1.5m, elevation π/4; tinggi total?
-27. Observer horizontal 85m dari basis, height mata 1.5m, elevation π/6; tinggi total?
-28. Observer horizontal 95m dari basis, height mata 1.5m, elevation π/3; tinggi total?
-29. Observer horizontal 105m dari basis, height mata 1.5m, elevation π/4; tinggi total?
-30. Observer horizontal 115m dari basis, height mata 1.5m, elevation π/6; tinggi total?
-31. Radius lintasan observer ideal d=2, travel 5. Cari sin,cos,tan angle observer.
-32. Radius lintasan observer ideal d=3, travel 6. Cari sin,cos,tan angle observer.
-33. Radius lintasan observer ideal d=4, travel 7. Cari sin,cos,tan angle observer.
-34. Radius lintasan observer ideal d=5, travel 8. Cari sin,cos,tan angle observer.
-35. Radius lintasan observer ideal d=6, travel 9. Cari sin,cos,tan angle observer.
-36. Radius lintasan observer ideal d=7, travel 10. Cari sin,cos,tan angle observer.
-37. Radius lintasan observer ideal d=8, travel 11. Cari sin,cos,tan angle observer.
-38. Radius lintasan observer ideal d=9, travel 12. Cari sin,cos,tan angle observer.
-39. Biliar ideal W=8,H=12,p=7, tanθ=1/2. Cari hit Q,M,N dan tujuh jarak source family.
-40. Biliar ideal W=9,H=13,p=8, tanθ=1/2. Cari hit Q,M,N dan tujuh jarak source family.
-41. Biliar ideal W=10,H=14,p=9, tanθ=1/2. Cari hit Q,M,N dan tujuh jarak source family.
-42. Biliar ideal W=11,H=15,p=10, tanθ=1/2. Cari hit Q,M,N dan tujuh jarak source family.
-43. Biliar ideal W=12,H=16,p=11, tanθ=1/2. Cari hit Q,M,N dan tujuh jarak source family.
-44. Biliar ideal W=13,H=17,p=12, tanθ=1/2. Cari hit Q,M,N dan tujuh jarak source family.
-45. Biliar ideal W=14,H=18,p=13, tanθ=1/2. Cari hit Q,M,N dan tujuh jarak source family.
-46. Biliar ideal W=15,H=19,p=14, tanθ=1/2. Cari hit Q,M,N dan tujuh jarak source family.
-47. sin x=1/11 tanpa quadrant. Tentukan sin2x,cos2x.
-48. sin x=2/11 tanpa quadrant. Tentukan sin2x,cos2x.
-49. sin x=3/11 tanpa quadrant. Tentukan sin2x,cos2x.
-50. sin x=4/11 tanpa quadrant. Tentukan sin2x,cos2x.
-51. sin x=5/11 tanpa quadrant. Tentukan sin2x,cos2x.
-52. sin x=6/11 tanpa quadrant. Tentukan sin2x,cos2x.
-53. sin x=7/11 tanpa quadrant. Tentukan sin2x,cos2x.
-54. sin x=8/11 tanpa quadrant. Tentukan sin2x,cos2x.
-55. sin x=9/11 tanpa quadrant. Tentukan sin2x,cos2x.
-56. sin x=10/11 tanpa quadrant. Tentukan sin2x,cos2x.
-57. cos x=1/11, x∈[0,π/2]. Cari sin(x/2),cos(x/2); ulangi x∈[−π/2,0].
-58. cos x=2/11, x∈[0,π/2]. Cari sin(x/2),cos(x/2); ulangi x∈[−π/2,0].
-59. cos x=3/11, x∈[0,π/2]. Cari sin(x/2),cos(x/2); ulangi x∈[−π/2,0].
-60. cos x=4/11, x∈[0,π/2]. Cari sin(x/2),cos(x/2); ulangi x∈[−π/2,0].
-61. cos x=5/11, x∈[0,π/2]. Cari sin(x/2),cos(x/2); ulangi x∈[−π/2,0].
-62. cos x=6/11, x∈[0,π/2]. Cari sin(x/2),cos(x/2); ulangi x∈[−π/2,0].
-63. cos x=7/11, x∈[0,π/2]. Cari sin(x/2),cos(x/2); ulangi x∈[−π/2,0].
-64. cos x=8/11, x∈[0,π/2]. Cari sin(x/2),cos(x/2); ulangi x∈[−π/2,0].
-65. cos x=9/11, x∈[0,π/2]. Cari sin(x/2),cos(x/2); ulangi x∈[−π/2,0].
-66. cos x=10/11, x∈[0,π/2]. Cari sin(x/2),cos(x/2); ulangi x∈[−π/2,0].
-67. Rotation π/2: tulis matriks dan x',y'.
-68. Rotasi π/2 pada (4,2), beri coordinates exact dan plot.
-69. Rotasi π/2 pada (5,-3), beri coordinates exact dan plot.
-70. Rotasi π/2 pada (-3,4), beri coordinates exact dan plot.
-71. Rotasi π/2 pada (1,-2), beri coordinates exact dan plot.
-72. Rotasi π/2 pada (0,4), beri coordinates exact dan plot.
-73. Rotasi π/2 pada (2,0), beri coordinates exact dan plot.
-74. Rotasi π/2 pada (-2,2), beri coordinates exact dan plot.
-75. Rotasi π/2 pada (-3,-1), beri coordinates exact dan plot.
-76. Rotasi π/2 pada (3,1), beri coordinates exact dan plot.
-77. Rotasi π/2 pada (-4,-2), beri coordinates exact dan plot.
-78. Rotation π/4: tulis matriks dan x',y'.
-79. Rotasi π/4 pada (4,2), beri coordinates exact dan plot.
-80. Rotasi π/4 pada (5,-3), beri coordinates exact dan plot.
-81. Rotasi π/4 pada (-3,4), beri coordinates exact dan plot.
-82. Rotasi π/4 pada (1,-2), beri coordinates exact dan plot.
-83. Rotasi π/4 pada (0,4), beri coordinates exact dan plot.
-84. Rotasi π/4 pada (2,0), beri coordinates exact dan plot.
-85. Rotasi π/4 pada (-2,2), beri coordinates exact dan plot.
-86. Rotasi π/4 pada (-3,-1), beri coordinates exact dan plot.
-87. Rotasi π/4 pada (3,1), beri coordinates exact dan plot.
-88. Rotasi π/4 pada (-4,-2), beri coordinates exact dan plot.
-89. Rotation π/3: tulis matriks dan x',y'.
-90. Rotasi π/3 pada (4,2), beri coordinates exact dan plot.
-91. Rotasi π/3 pada (5,-3), beri coordinates exact dan plot.
-92. Rotasi π/3 pada (-3,4), beri coordinates exact dan plot.
-93. Rotasi π/3 pada (1,-2), beri coordinates exact dan plot.
-94. Rotasi π/3 pada (0,4), beri coordinates exact dan plot.
-95. Rotasi π/3 pada (2,0), beri coordinates exact dan plot.
-96. Rotasi π/3 pada (-2,2), beri coordinates exact dan plot.
-97. Rotasi π/3 pada (-3,-1), beri coordinates exact dan plot.
-98. Rotasi π/3 pada (3,1), beri coordinates exact dan plot.
-99. Rotasi π/3 pada (-4,-2), beri coordinates exact dan plot.
-100. Rotation π/6: tulis matriks dan x',y'.
-101. Rotasi π/6 pada (4,2), beri coordinates exact dan plot.
-102. Rotasi π/6 pada (5,-3), beri coordinates exact dan plot.
-103. Rotasi π/6 pada (-3,4), beri coordinates exact dan plot.
-104. Rotasi π/6 pada (1,-2), beri coordinates exact dan plot.
-105. Rotasi π/6 pada (0,4), beri coordinates exact dan plot.
-106. Rotasi π/6 pada (2,0), beri coordinates exact dan plot.
-107. Rotasi π/6 pada (-2,2), beri coordinates exact dan plot.
-108. Rotasi π/6 pada (-3,-1), beri coordinates exact dan plot.
-109. Rotasi π/6 pada (3,1), beri coordinates exact dan plot.
-110. Rotasi π/6 pada (-4,-2), beri coordinates exact dan plot.
-111. Rotation 3·π/4: tulis matriks dan x',y'.
-112. Rotasi 3·π/4 pada (4,2), beri coordinates exact dan plot.
-113. Rotasi 3·π/4 pada (5,-3), beri coordinates exact dan plot.
-114. Rotasi 3·π/4 pada (-3,4), beri coordinates exact dan plot.
-115. Rotasi 3·π/4 pada (1,-2), beri coordinates exact dan plot.
-116. Rotasi 3·π/4 pada (0,4), beri coordinates exact dan plot.
-117. Rotasi 3·π/4 pada (2,0), beri coordinates exact dan plot.
-118. Rotasi 3·π/4 pada (-2,2), beri coordinates exact dan plot.
-119. Rotasi 3·π/4 pada (-3,-1), beri coordinates exact dan plot.
-120. Rotasi 3·π/4 pada (3,1), beri coordinates exact dan plot.
-121. Rotasi 3·π/4 pada (-4,-2), beri coordinates exact dan plot.
-122. Rotation 3·π/2: tulis matriks dan x',y'.
-123. Rotasi 3·π/2 pada (4,2), beri coordinates exact dan plot.
-124. Rotasi 3·π/2 pada (5,-3), beri coordinates exact dan plot.
-125. Rotasi 3·π/2 pada (-3,4), beri coordinates exact dan plot.
-126. Rotasi 3·π/2 pada (1,-2), beri coordinates exact dan plot.
-127. Rotasi 3·π/2 pada (0,4), beri coordinates exact dan plot.
-128. Rotasi 3·π/2 pada (2,0), beri coordinates exact dan plot.
-129. Rotasi 3·π/2 pada (-2,2), beri coordinates exact dan plot.
-130. Rotasi 3·π/2 pada (-3,-1), beri coordinates exact dan plot.
-131. Rotasi 3·π/2 pada (3,1), beri coordinates exact dan plot.
-132. Rotasi 3·π/2 pada (-4,-2), beri coordinates exact dan plot.
-133. Rotation −π/2: tulis matriks dan x',y'.
-134. Rotasi −π/2 pada (4,2), beri coordinates exact dan plot.
-135. Rotasi −π/2 pada (5,-3), beri coordinates exact dan plot.
-136. Rotasi −π/2 pada (-3,4), beri coordinates exact dan plot.
-137. Rotasi −π/2 pada (1,-2), beri coordinates exact dan plot.
-138. Rotasi −π/2 pada (0,4), beri coordinates exact dan plot.
-139. Rotasi −π/2 pada (2,0), beri coordinates exact dan plot.
-140. Rotasi −π/2 pada (-2,2), beri coordinates exact dan plot.
-141. Rotasi −π/2 pada (-3,-1), beri coordinates exact dan plot.
-142. Rotasi −π/2 pada (3,1), beri coordinates exact dan plot.
-143. Rotasi −π/2 pada (-4,-2), beri coordinates exact dan plot.
-144. Rotation −π/3: tulis matriks dan x',y'.
-145. Rotasi −π/3 pada (4,2), beri coordinates exact dan plot.
-146. Rotasi −π/3 pada (5,-3), beri coordinates exact dan plot.
-147. Rotasi −π/3 pada (-3,4), beri coordinates exact dan plot.
-148. Rotasi −π/3 pada (1,-2), beri coordinates exact dan plot.
-149. Rotasi −π/3 pada (0,4), beri coordinates exact dan plot.
-150. Rotasi −π/3 pada (2,0), beri coordinates exact dan plot.
-151. Rotasi −π/3 pada (-2,2), beri coordinates exact dan plot.
-152. Rotasi −π/3 pada (-3,-1), beri coordinates exact dan plot.
-153. Rotasi −π/3 pada (3,1), beri coordinates exact dan plot.
-154. Rotasi −π/3 pada (-4,-2), beri coordinates exact dan plot.
-155. Rotation −π/4: tulis matriks dan x',y'.
-156. Rotasi −π/4 pada (4,2), beri coordinates exact dan plot.
-157. Rotasi −π/4 pada (5,-3), beri coordinates exact dan plot.
-158. Rotasi −π/4 pada (-3,4), beri coordinates exact dan plot.
-159. Rotasi −π/4 pada (1,-2), beri coordinates exact dan plot.
-160. Rotasi −π/4 pada (0,4), beri coordinates exact dan plot.
-161. Rotasi −π/4 pada (2,0), beri coordinates exact dan plot.
-162. Rotasi −π/4 pada (-2,2), beri coordinates exact dan plot.
-163. Rotasi −π/4 pada (-3,-1), beri coordinates exact dan plot.
-164. Rotasi −π/4 pada (3,1), beri coordinates exact dan plot.
-165. Rotasi −π/4 pada (-4,-2), beri coordinates exact dan plot.
-166. Rotation 5·π/4: tulis matriks dan x',y'.
-167. Rotasi 5·π/4 pada (4,2), beri coordinates exact dan plot.
-168. Rotasi 5·π/4 pada (5,-3), beri coordinates exact dan plot.
-169. Rotasi 5·π/4 pada (-3,4), beri coordinates exact dan plot.
-170. Rotasi 5·π/4 pada (1,-2), beri coordinates exact dan plot.
-171. Rotasi 5·π/4 pada (0,4), beri coordinates exact dan plot.
-172. Rotasi 5·π/4 pada (2,0), beri coordinates exact dan plot.
-173. Rotasi 5·π/4 pada (-2,2), beri coordinates exact dan plot.
-174. Rotasi 5·π/4 pada (-3,-1), beri coordinates exact dan plot.
-175. Rotasi 5·π/4 pada (3,1), beri coordinates exact dan plot.
-176. Rotasi 5·π/4 pada (-4,-2), beri coordinates exact dan plot.
-177. Hitung sin,cos(π/12) dari π/3−π/4.
-178. Hitung sin,cos(5π/12) dari π/4+π/6.
-179. Hitung sin,cos(7π/12) dari π/3+π/4.
-180. Hitung sin,cos(11π/12).
-181. Hitung sin,cos(−π/12).
-182. Hitung sin,cos(17π/12).
-183. Hitung sin,cos(23π/12).
-184. Buktikan cos(A+B) dengan dua sistem coordinate.
-185. Turunkan sin(A+B) dari formula cos.
-186. Turunkan sin(A−B), cos(A−B).
-187. Bukti sin2x formula, cos2x formula.
-188. Buktikan cos²x=(1+cos2x)/2 dan sin²x=(1−cos2x)/2.
-189. Jika sinx=0.7 dan x tidak diketahui quadrant, sin2x unik?
-190. Mengapa tanda half-angle tidak boleh selalu plus?
-191. Buktikan sin3x=3sinx−4sin³x.
-192. Buktikan sin4x=4sc(c²−s²).
-193. Buktikan sin5x=16s⁵−20s³+5s.
-194. Product-to-sum sin(3x)sin(5x).
-195. Product-to-sum sin(4x)cos(7x).
-196. Product-to-sum cos(3x)cos(8x).
-197. Buktikan tiga product-to-sum identities untuk m,n integer.
-198. Maksimalkan Ksin2θ, K>0, θ∈[0,π/2].
-199. Model d=2c sinθ cosθ dengan c=8, maksimum θ dan d?
-200. tan domain dan period minimum.
-201. Cot reciprocal literal domain dan standard domain?
-202. Buktikan 1+tan²=sec² dan 1+cot²=csc².
-203. Sketsa tan pada −π/2<x≤0, π/2<x<3π/2, −3π/2<x<−π/2.
-204. Sketsa cot standard dan sebut holes literal reciprocal.
-205. Sketsa sec dan csc, beri domain/range.
-206. Hubungan slope garis nonvertical y=mx+c dan tan direction.
-207. Biliar W,H,p dan t=tanθ; beri formula semua 7 distances dan syarat sequence.
-208. Biliar dengan input sinθ=s, turunkan 5 formula.
-209. Biliar W=8,H=12,p=7, θ=π/6. Hitung Q,M,N dan distances.
-210. Matrix [[2,−1],[3,4]] dikalikan vector (−2,3).
-211. Dilation r=−2 dan mixed a=3,b=−4, matriks?
-212. Matriks rotation φ,ψ,φ+ψ, buktikan product.
-213. Buktikan rotation matrix preservation norma.
-214. Mengapa formula matriks rotasi diturunkan dari polar, bukan dipakai langsung untuk proof addition?
-215. Rotasi pusat (2,−1), P=(3,2), −90°.
-216. Jika tan A dan tan B finite, kapan tan(A+B) formula quotient tidak berlaku?
-217. Tower elevated angle from horizontal 30°, d=40, eye height1.6; tinggi?
-218. Jika A=π/2, B=π/4, tan A undefined tetapi tan(A+B)?
+1. Sinar $(2,3)$, hitung $\tan$ dan kotangen standar.
+
+2. Sinar $(-4,3)$, hitung $\tan$ dan kotangen standar.
+
+3. Sinar $(-3,-7)$, hitung $\tan$ dan kotangen standar.
+
+4. Sinar $(8,-2)$, hitung $\tan$ dan kotangen standar.
+
+5. Sinar $(0,5)$, hitung $\tan$ dan kotangen standar.
+
+6. Sinar $(-5,0)$, hitung $\tan$ dan kotangen standar.
+
+7. Sinar $(9,12)$, hitung $\tan$ dan kotangen standar.
+
+8. Sinar $(11,-5)$, hitung $\tan$ dan kotangen standar.
+
+9. Sinar $(-7,0)$, hitung $\tan$ dan kotangen standar.
+
+10. Sinar $(0,-3)$, hitung $\tan$ dan kotangen standar.
+
+11. Jika $\tan  \theta =1$, semua semua kemungkinan kosinus dan sinus?
+
+12. Jika $\tan  \theta =-1$, semua semua kemungkinan kosinus dan sinus?
+
+13. Jika $\tan  \theta =2/3$, semua semua kemungkinan kosinus dan sinus?
+
+14. Jika $\tan  \theta =-3/2$, semua semua kemungkinan kosinus dan sinus?
+
+15. Jika $\tan  \theta =0$, semua semua kemungkinan kosinus dan sinus?
+
+16. Jika $\tan  \theta =3/4$, semua semua kemungkinan kosinus dan sinus?
+
+17. Jika $\tan  \theta =5/12$, semua semua kemungkinan kosinus dan sinus?
+
+18. Jika $\tan  \theta =-5/12$, semua semua kemungkinan kosinus dan sinus?
+
+19. Jika $\tan  \theta =7/24$, semua semua kemungkinan kosinus dan sinus?
+
+20. Jika $\tan  \theta =-2/5$, semua semua kemungkinan kosinus dan sinus?
+
+21. Pengamat horizontal 25m dari dasar, tinggi mata 1.5m, elevasi $\pi /6$; tinggi total?
+
+22. Pengamat horizontal 35m dari dasar, tinggi mata 1.5m, elevasi $\pi /3$; tinggi total?
+
+23. Pengamat horizontal 45m dari dasar, tinggi mata 1.5m, elevasi $\pi /4$; tinggi total?
+
+24. Pengamat horizontal 55m dari dasar, tinggi mata 1.5m, elevasi $\pi /6$; tinggi total?
+
+25. Pengamat horizontal 65m dari dasar, tinggi mata 1.5m, elevasi $\pi /3$; tinggi total?
+
+26. Pengamat horizontal 75m dari dasar, tinggi mata 1.5m, elevasi $\pi /4$; tinggi total?
+
+27. Pengamat horizontal 85m dari dasar, tinggi mata 1.5m, elevasi $\pi /6$; tinggi total?
+
+28. Pengamat horizontal 95m dari dasar, tinggi mata 1.5m, elevasi $\pi /3$; tinggi total?
+
+29. Pengamat horizontal 105m dari dasar, tinggi mata 1.5m, elevasi $\pi /4$; tinggi total?
+
+30. Pengamat horizontal 115m dari dasar, tinggi mata 1.5m, elevasi $\pi /6$; tinggi total?
+
+31. Pada model lintasan ideal, jarak tegak lurus pengamat $d=2$, jarak tempuh 5. Cari sinus, kosinus, dan tangen sudut pengamat.
+
+32. Pada model lintasan ideal, jarak tegak lurus pengamat $d=3$, jarak tempuh 6. Cari sinus, kosinus, dan tangen sudut pengamat.
+
+33. Pada model lintasan ideal, jarak tegak lurus pengamat $d=4$, jarak tempuh 7. Cari sinus, kosinus, dan tangen sudut pengamat.
+
+34. Pada model lintasan ideal, jarak tegak lurus pengamat $d=5$, jarak tempuh 8. Cari sinus, kosinus, dan tangen sudut pengamat.
+
+35. Pada model lintasan ideal, jarak tegak lurus pengamat $d=6$, jarak tempuh 9. Cari sinus, kosinus, dan tangen sudut pengamat.
+
+36. Pada model lintasan ideal, jarak tegak lurus pengamat $d=7$, jarak tempuh 10. Cari sinus, kosinus, dan tangen sudut pengamat.
+
+37. Pada model lintasan ideal, jarak tegak lurus pengamat $d=8$, jarak tempuh 11. Cari sinus, kosinus, dan tangen sudut pengamat.
+
+38. Pada model lintasan ideal, jarak tegak lurus pengamat $d=9$, jarak tempuh 12. Cari sinus, kosinus, dan tangen sudut pengamat.
+
+39. Biliar ideal $W=8,H=12,p=7, \tan \theta =1/2$. Cari titik tumbuk Q,M,N dan ketujuh jarak dalam model.
+
+40. Biliar ideal $W=9,H=13,p=8, \tan \theta =1/2$. Cari titik tumbuk Q,M,N dan ketujuh jarak dalam model.
+
+41. Biliar ideal $W=10,H=14,p=9, \tan \theta =1/2$. Cari titik tumbuk Q,M,N dan ketujuh jarak dalam model.
+
+42. Biliar ideal $W=11,H=15,p=10, \tan \theta =1/2$. Cari titik tumbuk Q,M,N dan ketujuh jarak dalam model.
+
+43. Biliar ideal $W=12,H=16,p=11, \tan \theta =1/2$. Cari titik tumbuk Q,M,N dan ketujuh jarak dalam model.
+
+44. Biliar ideal $W=13,H=17,p=12, \tan \theta =1/2$. Cari titik tumbuk Q,M,N dan ketujuh jarak dalam model.
+
+45. Biliar ideal $W=14,H=18,p=13, \tan \theta =1/2$. Cari titik tumbuk Q,M,N dan ketujuh jarak dalam model.
+
+46. Biliar ideal $W=15,H=19,p=14, \tan \theta =1/2$. Cari titik tumbuk Q,M,N dan ketujuh jarak dalam model.
+
+47. $\sin  x=1/11$ tanpa informasi kuadran. Tentukan sin2x,cos2x.
+
+48. $\sin  x=2/11$ tanpa informasi kuadran. Tentukan sin2x,cos2x.
+
+49. $\sin  x=3/11$ tanpa informasi kuadran. Tentukan sin2x,cos2x.
+
+50. $\sin  x=4/11$ tanpa informasi kuadran. Tentukan sin2x,cos2x.
+
+51. $\sin  x=5/11$ tanpa informasi kuadran. Tentukan sin2x,cos2x.
+
+52. $\sin  x=6/11$ tanpa informasi kuadran. Tentukan sin2x,cos2x.
+
+53. $\sin  x=7/11$ tanpa informasi kuadran. Tentukan sin2x,cos2x.
+
+54. $\sin  x=8/11$ tanpa informasi kuadran. Tentukan sin2x,cos2x.
+
+55. $\sin  x=9/11$ tanpa informasi kuadran. Tentukan sin2x,cos2x.
+
+56. $\sin  x=10/11$ tanpa informasi kuadran. Tentukan sin2x,cos2x.
+
+57. $\cos  x=1/11, x\in [0,\pi /2]$. Cari $\sin (x/2),\cos (x/2)$; ulangi $x\in [-\pi /2,0]$.
+
+58. $\cos  x=2/11, x\in [0,\pi /2]$. Cari $\sin (x/2),\cos (x/2)$; ulangi $x\in [-\pi /2,0]$.
+
+59. $\cos  x=3/11, x\in [0,\pi /2]$. Cari $\sin (x/2),\cos (x/2)$; ulangi $x\in [-\pi /2,0]$.
+
+60. $\cos  x=4/11, x\in [0,\pi /2]$. Cari $\sin (x/2),\cos (x/2)$; ulangi $x\in [-\pi /2,0]$.
+
+61. $\cos  x=5/11, x\in [0,\pi /2]$. Cari $\sin (x/2),\cos (x/2)$; ulangi $x\in [-\pi /2,0]$.
+
+62. $\cos  x=6/11, x\in [0,\pi /2]$. Cari $\sin (x/2),\cos (x/2)$; ulangi $x\in [-\pi /2,0]$.
+
+63. $\cos  x=7/11, x\in [0,\pi /2]$. Cari $\sin (x/2),\cos (x/2)$; ulangi $x\in [-\pi /2,0]$.
+
+64. $\cos  x=8/11, x\in [0,\pi /2]$. Cari $\sin (x/2),\cos (x/2)$; ulangi $x\in [-\pi /2,0]$.
+
+65. $\cos  x=9/11, x\in [0,\pi /2]$. Cari $\sin (x/2),\cos (x/2)$; ulangi $x\in [-\pi /2,0]$.
+
+66. $\cos  x=10/11, x\in [0,\pi /2]$. Cari $\sin (x/2),\cos (x/2)$; ulangi $x\in [-\pi /2,0]$.
+
+67. Rotasi $\pi /2$: tulis matriks dan x',y'.
+
+68. Rotasi $\pi /2$ pada $(4,2)$, berikan koordinat eksak dan gambarkan titiknya.
+
+69. Rotasi $\pi /2$ pada $(5,-3)$, berikan koordinat eksak dan gambarkan titiknya.
+
+70. Rotasi $\pi /2$ pada $(-3,4)$, berikan koordinat eksak dan gambarkan titiknya.
+
+71. Rotasi $\pi /2$ pada $(1,-2)$, berikan koordinat eksak dan gambarkan titiknya.
+
+72. Rotasi $\pi /2$ pada $(0,4)$, berikan koordinat eksak dan gambarkan titiknya.
+
+73. Rotasi $\pi /2$ pada $(2,0)$, berikan koordinat eksak dan gambarkan titiknya.
+
+74. Rotasi $\pi /2$ pada $(-2,2)$, berikan koordinat eksak dan gambarkan titiknya.
+
+75. Rotasi $\pi /2$ pada $(-3,-1)$, berikan koordinat eksak dan gambarkan titiknya.
+
+76. Rotasi $\pi /2$ pada $(3,1)$, berikan koordinat eksak dan gambarkan titiknya.
+
+77. Rotasi $\pi /2$ pada $(-4,-2)$, berikan koordinat eksak dan gambarkan titiknya.
+
+78. Rotasi $\pi /4$: tulis matriks dan x',y'.
+
+79. Rotasi $\pi /4$ pada $(4,2)$, berikan koordinat eksak dan gambarkan titiknya.
+
+80. Rotasi $\pi /4$ pada $(5,-3)$, berikan koordinat eksak dan gambarkan titiknya.
+
+81. Rotasi $\pi /4$ pada $(-3,4)$, berikan koordinat eksak dan gambarkan titiknya.
+
+82. Rotasi $\pi /4$ pada $(1,-2)$, berikan koordinat eksak dan gambarkan titiknya.
+
+83. Rotasi $\pi /4$ pada $(0,4)$, berikan koordinat eksak dan gambarkan titiknya.
+
+84. Rotasi $\pi /4$ pada $(2,0)$, berikan koordinat eksak dan gambarkan titiknya.
+
+85. Rotasi $\pi /4$ pada $(-2,2)$, berikan koordinat eksak dan gambarkan titiknya.
+
+86. Rotasi $\pi /4$ pada $(-3,-1)$, berikan koordinat eksak dan gambarkan titiknya.
+
+87. Rotasi $\pi /4$ pada $(3,1)$, berikan koordinat eksak dan gambarkan titiknya.
+
+88. Rotasi $\pi /4$ pada $(-4,-2)$, berikan koordinat eksak dan gambarkan titiknya.
+
+89. Rotasi $\pi /3$: tulis matriks dan x',y'.
+
+90. Rotasi $\pi /3$ pada $(4,2)$, berikan koordinat eksak dan gambarkan titiknya.
+
+91. Rotasi $\pi /3$ pada $(5,-3)$, berikan koordinat eksak dan gambarkan titiknya.
+
+92. Rotasi $\pi /3$ pada $(-3,4)$, berikan koordinat eksak dan gambarkan titiknya.
+
+93. Rotasi $\pi /3$ pada $(1,-2)$, berikan koordinat eksak dan gambarkan titiknya.
+
+94. Rotasi $\pi /3$ pada $(0,4)$, berikan koordinat eksak dan gambarkan titiknya.
+
+95. Rotasi $\pi /3$ pada $(2,0)$, berikan koordinat eksak dan gambarkan titiknya.
+
+96. Rotasi $\pi /3$ pada $(-2,2)$, berikan koordinat eksak dan gambarkan titiknya.
+
+97. Rotasi $\pi /3$ pada $(-3,-1)$, berikan koordinat eksak dan gambarkan titiknya.
+
+98. Rotasi $\pi /3$ pada $(3,1)$, berikan koordinat eksak dan gambarkan titiknya.
+
+99. Rotasi $\pi /3$ pada $(-4,-2)$, berikan koordinat eksak dan gambarkan titiknya.
+
+100. Rotasi $\pi /6$: tulis matriks dan x',y'.
+
+101. Rotasi $\pi /6$ pada $(4,2)$, berikan koordinat eksak dan gambarkan titiknya.
+
+102. Rotasi $\pi /6$ pada $(5,-3)$, berikan koordinat eksak dan gambarkan titiknya.
+
+103. Rotasi $\pi /6$ pada $(-3,4)$, berikan koordinat eksak dan gambarkan titiknya.
+
+104. Rotasi $\pi /6$ pada $(1,-2)$, berikan koordinat eksak dan gambarkan titiknya.
+
+105. Rotasi $\pi /6$ pada $(0,4)$, berikan koordinat eksak dan gambarkan titiknya.
+
+106. Rotasi $\pi /6$ pada $(2,0)$, berikan koordinat eksak dan gambarkan titiknya.
+
+107. Rotasi $\pi /6$ pada $(-2,2)$, berikan koordinat eksak dan gambarkan titiknya.
+
+108. Rotasi $\pi /6$ pada $(-3,-1)$, berikan koordinat eksak dan gambarkan titiknya.
+
+109. Rotasi $\pi /6$ pada $(3,1)$, berikan koordinat eksak dan gambarkan titiknya.
+
+110. Rotasi $\pi /6$ pada $(-4,-2)$, berikan koordinat eksak dan gambarkan titiknya.
+
+111. Rotasi $3\cdot \pi /4$: tulis matriks dan x',y'.
+
+112. Rotasi $3\cdot \pi /4$ pada $(4,2)$, berikan koordinat eksak dan gambarkan titiknya.
+
+113. Rotasi $3\cdot \pi /4$ pada $(5,-3)$, berikan koordinat eksak dan gambarkan titiknya.
+
+114. Rotasi $3\cdot \pi /4$ pada $(-3,4)$, berikan koordinat eksak dan gambarkan titiknya.
+
+115. Rotasi $3\cdot \pi /4$ pada $(1,-2)$, berikan koordinat eksak dan gambarkan titiknya.
+
+116. Rotasi $3\cdot \pi /4$ pada $(0,4)$, berikan koordinat eksak dan gambarkan titiknya.
+
+117. Rotasi $3\cdot \pi /4$ pada $(2,0)$, berikan koordinat eksak dan gambarkan titiknya.
+
+118. Rotasi $3\cdot \pi /4$ pada $(-2,2)$, berikan koordinat eksak dan gambarkan titiknya.
+
+119. Rotasi $3\cdot \pi /4$ pada $(-3,-1)$, berikan koordinat eksak dan gambarkan titiknya.
+
+120. Rotasi $3\cdot \pi /4$ pada $(3,1)$, berikan koordinat eksak dan gambarkan titiknya.
+
+121. Rotasi $3\cdot \pi /4$ pada $(-4,-2)$, berikan koordinat eksak dan gambarkan titiknya.
+
+122. Rotasi $3\cdot \pi /2$: tulis matriks dan x',y'.
+
+123. Rotasi $3\cdot \pi /2$ pada $(4,2)$, berikan koordinat eksak dan gambarkan titiknya.
+
+124. Rotasi $3\cdot \pi /2$ pada $(5,-3)$, berikan koordinat eksak dan gambarkan titiknya.
+
+125. Rotasi $3\cdot \pi /2$ pada $(-3,4)$, berikan koordinat eksak dan gambarkan titiknya.
+
+126. Rotasi $3\cdot \pi /2$ pada $(1,-2)$, berikan koordinat eksak dan gambarkan titiknya.
+
+127. Rotasi $3\cdot \pi /2$ pada $(0,4)$, berikan koordinat eksak dan gambarkan titiknya.
+
+128. Rotasi $3\cdot \pi /2$ pada $(2,0)$, berikan koordinat eksak dan gambarkan titiknya.
+
+129. Rotasi $3\cdot \pi /2$ pada $(-2,2)$, berikan koordinat eksak dan gambarkan titiknya.
+
+130. Rotasi $3\cdot \pi /2$ pada $(-3,-1)$, berikan koordinat eksak dan gambarkan titiknya.
+
+131. Rotasi $3\cdot \pi /2$ pada $(3,1)$, berikan koordinat eksak dan gambarkan titiknya.
+
+132. Rotasi $3\cdot \pi /2$ pada $(-4,-2)$, berikan koordinat eksak dan gambarkan titiknya.
+
+133. Rotasi $-\pi /2$: tulis matriks dan x',y'.
+
+134. Rotasi $-\pi /2$ pada $(4,2)$, berikan koordinat eksak dan gambarkan titiknya.
+
+135. Rotasi $-\pi /2$ pada $(5,-3)$, berikan koordinat eksak dan gambarkan titiknya.
+
+136. Rotasi $-\pi /2$ pada $(-3,4)$, berikan koordinat eksak dan gambarkan titiknya.
+
+137. Rotasi $-\pi /2$ pada $(1,-2)$, berikan koordinat eksak dan gambarkan titiknya.
+
+138. Rotasi $-\pi /2$ pada $(0,4)$, berikan koordinat eksak dan gambarkan titiknya.
+
+139. Rotasi $-\pi /2$ pada $(2,0)$, berikan koordinat eksak dan gambarkan titiknya.
+
+140. Rotasi $-\pi /2$ pada $(-2,2)$, berikan koordinat eksak dan gambarkan titiknya.
+
+141. Rotasi $-\pi /2$ pada $(-3,-1)$, berikan koordinat eksak dan gambarkan titiknya.
+
+142. Rotasi $-\pi /2$ pada $(3,1)$, berikan koordinat eksak dan gambarkan titiknya.
+
+143. Rotasi $-\pi /2$ pada $(-4,-2)$, berikan koordinat eksak dan gambarkan titiknya.
+
+144. Rotasi $-\pi /3$: tulis matriks dan x',y'.
+
+145. Rotasi $-\pi /3$ pada $(4,2)$, berikan koordinat eksak dan gambarkan titiknya.
+
+146. Rotasi $-\pi /3$ pada $(5,-3)$, berikan koordinat eksak dan gambarkan titiknya.
+
+147. Rotasi $-\pi /3$ pada $(-3,4)$, berikan koordinat eksak dan gambarkan titiknya.
+
+148. Rotasi $-\pi /3$ pada $(1,-2)$, berikan koordinat eksak dan gambarkan titiknya.
+
+149. Rotasi $-\pi /3$ pada $(0,4)$, berikan koordinat eksak dan gambarkan titiknya.
+
+150. Rotasi $-\pi /3$ pada $(2,0)$, berikan koordinat eksak dan gambarkan titiknya.
+
+151. Rotasi $-\pi /3$ pada $(-2,2)$, berikan koordinat eksak dan gambarkan titiknya.
+
+152. Rotasi $-\pi /3$ pada $(-3,-1)$, berikan koordinat eksak dan gambarkan titiknya.
+
+153. Rotasi $-\pi /3$ pada $(3,1)$, berikan koordinat eksak dan gambarkan titiknya.
+
+154. Rotasi $-\pi /3$ pada $(-4,-2)$, berikan koordinat eksak dan gambarkan titiknya.
+
+155. Rotasi $-\pi /4$: tulis matriks dan x',y'.
+
+156. Rotasi $-\pi /4$ pada $(4,2)$, berikan koordinat eksak dan gambarkan titiknya.
+
+157. Rotasi $-\pi /4$ pada $(5,-3)$, berikan koordinat eksak dan gambarkan titiknya.
+
+158. Rotasi $-\pi /4$ pada $(-3,4)$, berikan koordinat eksak dan gambarkan titiknya.
+
+159. Rotasi $-\pi /4$ pada $(1,-2)$, berikan koordinat eksak dan gambarkan titiknya.
+
+160. Rotasi $-\pi /4$ pada $(0,4)$, berikan koordinat eksak dan gambarkan titiknya.
+
+161. Rotasi $-\pi /4$ pada $(2,0)$, berikan koordinat eksak dan gambarkan titiknya.
+
+162. Rotasi $-\pi /4$ pada $(-2,2)$, berikan koordinat eksak dan gambarkan titiknya.
+
+163. Rotasi $-\pi /4$ pada $(-3,-1)$, berikan koordinat eksak dan gambarkan titiknya.
+
+164. Rotasi $-\pi /4$ pada $(3,1)$, berikan koordinat eksak dan gambarkan titiknya.
+
+165. Rotasi $-\pi /4$ pada $(-4,-2)$, berikan koordinat eksak dan gambarkan titiknya.
+
+166. Rotasi $5\cdot \pi /4$: tulis matriks dan x',y'.
+
+167. Rotasi $5\cdot \pi /4$ pada $(4,2)$, berikan koordinat eksak dan gambarkan titiknya.
+
+168. Rotasi $5\cdot \pi /4$ pada $(5,-3)$, berikan koordinat eksak dan gambarkan titiknya.
+
+169. Rotasi $5\cdot \pi /4$ pada $(-3,4)$, berikan koordinat eksak dan gambarkan titiknya.
+
+170. Rotasi $5\cdot \pi /4$ pada $(1,-2)$, berikan koordinat eksak dan gambarkan titiknya.
+
+171. Rotasi $5\cdot \pi /4$ pada $(0,4)$, berikan koordinat eksak dan gambarkan titiknya.
+
+172. Rotasi $5\cdot \pi /4$ pada $(2,0)$, berikan koordinat eksak dan gambarkan titiknya.
+
+173. Rotasi $5\cdot \pi /4$ pada $(-2,2)$, berikan koordinat eksak dan gambarkan titiknya.
+
+174. Rotasi $5\cdot \pi /4$ pada $(-3,-1)$, berikan koordinat eksak dan gambarkan titiknya.
+
+175. Rotasi $5\cdot \pi /4$ pada $(3,1)$, berikan koordinat eksak dan gambarkan titiknya.
+
+176. Rotasi $5\cdot \pi /4$ pada $(-4,-2)$, berikan koordinat eksak dan gambarkan titiknya.
+
+177. Hitung sinus dan kosinus(π/12) dari $\pi /3-\pi /4$.
+
+178. Hitung sinus dan kosinus(5π/12) dari $\pi /4+\pi /6$.
+
+179. Hitung sinus dan kosinus(7π/12) dari $\pi /3+\pi /4$.
+
+180. Hitung sinus dan kosinus(11π/12).
+
+181. Hitung sinus dan kosinus(−π/12).
+
+182. Hitung sinus dan kosinus(17π/12).
+
+183. Hitung sinus dan kosinus(23π/12).
+
+184. Buktikan $\cos (A+B)$ dengan dua sistem koordinat.
+
+185. Turunkan $\sin (A+B)$ dari rumus $\cos$.
+
+186. Turunkan $\sin (A-B), \cos (A-B)$.
+
+187. Bukti sin2x rumus, cos2x rumus.
+
+188. Buktikan $\cos ^2x=(1+\cos 2x)/2$ dan $\sin ^2x=(1-\cos 2x)/2$.
+
+189. Jika $\sin x=0.7$ dan x tidak diketahui kuadran, sin2x unik?
+
+190. Mengapa tanda sudut setengah tidak boleh selalu plus?
+
+191. Buktikan $\sin 3x=3\sin x-4\sin ^3x$.
+
+192. Buktikan $\sin 4x=4sc(c^2-s^2)$.
+
+193. Buktikan $\sin 5x=16s^5-20s^3+5s$.
+
+194. Hasil kali menjadi jumlah $\sin (3x)\sin (5x)$.
+
+195. Hasil kali menjadi jumlah $\sin (4x)\cos (7x)$.
+
+196. Hasil kali menjadi jumlah $\cos (3x)\cos (8x)$.
+
+197. Buktikan tiga hasil kali menjadi jumlah identities untuk m,n bilangan bulat.
+
+198. Maksimalkan Ksin2θ, $K>0, \theta \in [0,\pi /2]$.
+
+199. Model $d=2c \sin \theta  \cos \theta$ dengan $c=8$, maksimum $\theta$ dan d?
+
+200. domain tangen dan periode positif terkecil.
+
+201. Kotangen kebalikan literal domain dan domain standar?
+
+202. Buktikan $1+\tan ^2=\sec ^2$ dan $1+\cot ^2=\csc ^2$.
+
+203. Sketsa $\tan$ pada $-\pi /2<x\le 0, \pi /2<x<3\pi /2, -3\pi /2<x<-\pi /2$.
+
+204. Sketsa kotangen standar dan sebut lubang literal kebalikan.
+
+205. Sketsa $\sec$ dan $\csc$, beri domain/daerah hasil.
+
+206. Hubungan kemiringan garis nonvertical $y=mx+c$ dan $\tan$ arah.
+
+207. Biliar W,H,p dan $t=\tan \theta$; beri rumus semua 7 jarak dan syarat urutan.
+
+208. Biliar dengan masukan $\sin \theta =s$, turunkan 5 rumus.
+
+209. Biliar $W=8,H=12,p=7, \theta =\pi /6$. Hitung Q,M,N dan jarak.
+
+210. Matriks $\begin{pmatrix}2&-1\\3&4\end{pmatrix}$ dikalikan vektor $(-2,3)$.
+
+211. Dilatasi $r=-2$ dan tak seragam $a=3,b=-4$, matriks?
+
+212. Matriks rotasi $\phi ,\psi ,\phi +\psi$, buktikan hasil kali.
+
+213. Buktikan rotasi matriks pelestarian norma.
+
+214. Mengapa rumus matriks rotasi diturunkan dari polar, bukan dipakai langsung untuk bukti penjumlahan?
+
+215. Rotasi pusat $(2,-1), P=(3,2), -90^{\circ}$.
+
+216. Jika $\tan  A$ dan $\tan  B$ berhingga, kapan $\tan (A+B)$ rumus hasil bagi tidak berlaku?
+
+217. Menara elevated sudut terhadap horizontal $30^{\circ}, d=40$, tinggi mata1.6; tinggi?
+
+218. Jika $A=\pi /2, B=\pi /4, \tan  A$ tak terdefinisi tetapi $\tan (A+B)$?
+
 
 ##### 8. Pembahasan latihan
 
-1. tan=3/2; cot=2/3.
-2. tan=-3/4; cot=-4/3.
-3. tan=7/3; cot=3/7.
-4. tan=-1/4; cot=-4.
-5. tan=tidak terdefinisi; cot=0.
-6. tan=0; cot=tidak terdefinisi.
-7. tan=4/3; cot=3/4.
-8. tan=-5/11; cot=-11/5.
-9. tan=0; cot=tidak terdefinisi.
-10. tan=tidak terdefinisi; cot=0.
-11. cos=ε·1/√2, sin=ε·(1)/√2, ε=±1 bersama.
-12. cos=ε·1/√2, sin=ε·(-1)/√2, ε=±1 bersama.
-13. cos=ε·3/√13, sin=ε·(2)/√13, ε=±1 bersama.
-14. cos=ε·2/√13, sin=ε·(-3)/√13, ε=±1 bersama.
-15. cos=ε·1/√1, sin=ε·(0)/√1, ε=±1 bersama.
-16. cos=ε·4/√25, sin=ε·(3)/√25, ε=±1 bersama.
-17. cos=ε·12/√169, sin=ε·(5)/√169, ε=±1 bersama.
-18. cos=ε·12/√169, sin=ε·(-5)/√169, ε=±1 bersama.
-19. cos=ε·24/√625, sin=ε·(7)/√625, ε=±1 bersama.
-20. cos=ε·5/√29, sin=ε·(-2)/√29, ε=±1 bersama.
-21. 25√3/3+1.5 m.
-22. 35√3+1.5 m.
-23. 45+1.5 m.
-24. 55√3/3+1.5 m.
-25. 65√3+1.5 m.
-26. 75+1.5 m.
-27. 85√3/3+1.5 m.
-28. 95√3+1.5 m.
-29. 105+1.5 m.
-30. 115√3/3+1.5 m.
-31. c=√29, sin=5/c, cos=2/c, tan=5/2.
-32. c=√45, sin=6/c, cos=3/c, tan=2.
-33. c=√65, sin=7/c, cos=4/c, tan=7/4.
-34. c=√89, sin=8/c, cos=5/c, tan=8/5.
-35. c=√117, sin=9/c, cos=6/c, tan=3/2.
-36. c=√149, sin=10/c, cos=7/c, tan=10/7.
-37. c=√185, sin=11/c, cos=8/c, tan=11/8.
-38. c=√225, sin=12/c, cos=9/c, tan=4/3.
-39. Q=(3.5,0), M=(8,9), N=(6.5,12); OQ=3.5, PQ=7√5/2, QB=4.5, BM=9, QM=9√5/2, MC=3, MN=3√5/2.
-40. Q=(4,0), M=(9,10), N=(7.5,13); OQ=4, PQ=8√5/2, QB=5, BM=10, QM=10√5/2, MC=3, MN=3√5/2.
-41. Q=(4.5,0), M=(10,11), N=(8.5,14); OQ=4.5, PQ=9√5/2, QB=5.5, BM=11, QM=11√5/2, MC=3, MN=3√5/2.
-42. Q=(5,0), M=(11,12), N=(9.5,15); OQ=5, PQ=10√5/2, QB=6, BM=12, QM=12√5/2, MC=3, MN=3√5/2.
-43. Q=(5.5,0), M=(12,13), N=(10.5,16); OQ=5.5, PQ=11√5/2, QB=6.5, BM=13, QM=13√5/2, MC=3, MN=3√5/2.
-44. Q=(6,0), M=(13,14), N=(11.5,17); OQ=6, PQ=12√5/2, QB=7, BM=14, QM=14√5/2, MC=3, MN=3√5/2.
-45. Q=(6.5,0), M=(14,15), N=(12.5,18); OQ=6.5, PQ=13√5/2, QB=7.5, BM=15, QM=15√5/2, MC=3, MN=3√5/2.
-46. Q=(7,0), M=(15,16), N=(13.5,19); OQ=7, PQ=14√5/2, QB=8, BM=16, QM=16√5/2, MC=3, MN=3√5/2.
-47. sin2x=±2√120/121; cos2x=119/121.
-48. sin2x=±4√117/121; cos2x=113/121.
-49. sin2x=±6√112/121; cos2x=103/121.
-50. sin2x=±8√105/121; cos2x=89/121.
-51. sin2x=±10√96/121; cos2x=71/121.
-52. sin2x=±12√85/121; cos2x=49/121.
-53. sin2x=±14√72/121; cos2x=23/121.
-54. sin2x=±16√57/121; cos2x=-7/121.
-55. sin2x=±18√40/121; cos2x=-41/121.
-56. sin2x=±20√21/121; cos2x=-79/121.
-57. sin half=√(5/11), cos half=√(6/11); pada interval negatif hanya sin half berubah tanda (atau nol jika endpoint).
-58. sin half=√(9/22), cos half=√(13/22); pada interval negatif hanya sin half berubah tanda (atau nol jika endpoint).
-59. sin half=√(4/11), cos half=√(7/11); pada interval negatif hanya sin half berubah tanda (atau nol jika endpoint).
-60. sin half=√(7/22), cos half=√(15/22); pada interval negatif hanya sin half berubah tanda (atau nol jika endpoint).
-61. sin half=√(3/11), cos half=√(8/11); pada interval negatif hanya sin half berubah tanda (atau nol jika endpoint).
-62. sin half=√(5/22), cos half=√(17/22); pada interval negatif hanya sin half berubah tanda (atau nol jika endpoint).
-63. sin half=√(2/11), cos half=√(9/11); pada interval negatif hanya sin half berubah tanda (atau nol jika endpoint).
-64. sin half=√(3/22), cos half=√(19/22); pada interval negatif hanya sin half berubah tanda (atau nol jika endpoint).
-65. sin half=√(1/11), cos half=√(10/11); pada interval negatif hanya sin half berubah tanda (atau nol jika endpoint).
-66. sin half=√(1/22), cos half=√(21/22); pada interval negatif hanya sin half berubah tanda (atau nol jika endpoint).
-67. matrix [[0,−1],[1,0]]; x'=0·x+(−1)·y, y'=1·x+(0)·y.
-68. (−2, 4); norm²=20.
-69. (3, 5); norm²=34.
-70. (−4, −3); norm²=25.
-71. (2, 1); norm²=5.
-72. (−4, 0); norm²=16.
-73. (0, 2); norm²=4.
-74. (−2, −2); norm²=8.
-75. (1, −3); norm²=10.
-76. (−1, 3); norm²=10.
-77. (2, −4); norm²=20.
-78. matrix [[(√2)/2,(−√2)/2],[(√2)/2,(√2)/2]]; x'=(√2)/2·x+((−√2)/2)·y, y'=(√2)/2·x+((√2)/2)·y.
-79. (√2, 3√2); norm²=20.
-80. (4√2, √2); norm²=34.
-81. ((−7√2)/2, (√2)/2); norm²=25.
-82. ((3√2)/2, (−√2)/2); norm²=5.
-83. (−2√2, 2√2); norm²=16.
-84. (√2, √2); norm²=4.
-85. (−2√2, 0); norm²=8.
-86. (−√2, −2√2); norm²=10.
-87. (√2, 2√2); norm²=10.
-88. (−√2, −3√2); norm²=20.
-89. matrix [[(1)/2,(−√3)/2],[(√3)/2,(1)/2]]; x'=(1)/2·x+((−√3)/2)·y, y'=(√3)/2·x+((1)/2)·y.
-90. (2−√3, 1+2√3); norm²=20.
-91. ((5+3√3)/2, (−3+5√3)/2); norm²=34.
-92. ((−3−4√3)/2, (4−3√3)/2); norm²=25.
-93. ((1+2√3)/2, (−2+√3)/2); norm²=5.
-94. (−2√3, 2); norm²=16.
-95. (1, √3); norm²=4.
-96. (−1−√3, 1−√3); norm²=8.
-97. ((−3+√3)/2, (−1−3√3)/2); norm²=10.
-98. ((3−√3)/2, (1+3√3)/2); norm²=10.
-99. (−2+√3, −1−2√3); norm²=20.
-100. matrix [[(√3)/2,(−1)/2],[(1)/2,(√3)/2]]; x'=(√3)/2·x+((−1)/2)·y, y'=(1)/2·x+((√3)/2)·y.
-101. (−1+2√3, 2+√3); norm²=20.
-102. ((3+5√3)/2, (5−3√3)/2); norm²=34.
-103. ((−4−3√3)/2, (−3+4√3)/2); norm²=25.
-104. ((2+√3)/2, (1−2√3)/2); norm²=5.
-105. (−2, 2√3); norm²=16.
-106. (√3, 1); norm²=4.
-107. (−1−√3, −1+√3); norm²=8.
-108. ((1−3√3)/2, (−3−√3)/2); norm²=10.
-109. ((−1+3√3)/2, (3+√3)/2); norm²=10.
-110. (1−2√3, −2−√3); norm²=20.
-111. matrix [[(−√2)/2,(−√2)/2],[(√2)/2,(−√2)/2]]; x'=(−√2)/2·x+((−√2)/2)·y, y'=(√2)/2·x+((−√2)/2)·y.
-112. (−3√2, √2); norm²=20.
-113. (−√2, 4√2); norm²=34.
-114. ((−√2)/2, (−7√2)/2); norm²=25.
-115. ((√2)/2, (3√2)/2); norm²=5.
-116. (−2√2, −2√2); norm²=16.
-117. (−√2, √2); norm²=4.
-118. (0, −2√2); norm²=8.
-119. (2√2, −√2); norm²=10.
-120. (−2√2, √2); norm²=10.
-121. (3√2, −√2); norm²=20.
-122. matrix [[0,1],[−1,0]]; x'=0·x+(1)·y, y'=−1·x+(0)·y.
-123. (2, −4); norm²=20.
-124. (−3, −5); norm²=34.
-125. (4, 3); norm²=25.
-126. (−2, −1); norm²=5.
-127. (4, 0); norm²=16.
-128. (0, −2); norm²=4.
-129. (2, 2); norm²=8.
-130. (−1, 3); norm²=10.
-131. (1, −3); norm²=10.
-132. (−2, 4); norm²=20.
-133. matrix [[0,1],[−1,0]]; x'=0·x+(1)·y, y'=−1·x+(0)·y.
-134. (2, −4); norm²=20.
-135. (−3, −5); norm²=34.
-136. (4, 3); norm²=25.
-137. (−2, −1); norm²=5.
-138. (4, 0); norm²=16.
-139. (0, −2); norm²=4.
-140. (2, 2); norm²=8.
-141. (−1, 3); norm²=10.
-142. (1, −3); norm²=10.
-143. (−2, 4); norm²=20.
-144. matrix [[(1)/2,(√3)/2],[(−√3)/2,(1)/2]]; x'=(1)/2·x+((√3)/2)·y, y'=(−√3)/2·x+((1)/2)·y.
-145. (2+√3, 1−2√3); norm²=20.
-146. ((5−3√3)/2, (−3−5√3)/2); norm²=34.
-147. ((−3+4√3)/2, (4+3√3)/2); norm²=25.
-148. ((1−2√3)/2, (−2−√3)/2); norm²=5.
-149. (2√3, 2); norm²=16.
-150. (1, −√3); norm²=4.
-151. (−1+√3, 1+√3); norm²=8.
-152. ((−3−√3)/2, (−1+3√3)/2); norm²=10.
-153. ((3+√3)/2, (1−3√3)/2); norm²=10.
-154. (−2−√3, −1+2√3); norm²=20.
-155. matrix [[(√2)/2,(√2)/2],[(−√2)/2,(√2)/2]]; x'=(√2)/2·x+((√2)/2)·y, y'=(−√2)/2·x+((√2)/2)·y.
-156. (3√2, −√2); norm²=20.
-157. (√2, −4√2); norm²=34.
-158. ((√2)/2, (7√2)/2); norm²=25.
-159. ((−√2)/2, (−3√2)/2); norm²=5.
-160. (2√2, 2√2); norm²=16.
-161. (√2, −√2); norm²=4.
-162. (0, 2√2); norm²=8.
-163. (−2√2, √2); norm²=10.
-164. (2√2, −√2); norm²=10.
-165. (−3√2, √2); norm²=20.
-166. matrix [[(−√2)/2,(√2)/2],[(−√2)/2,(−√2)/2]]; x'=(−√2)/2·x+((√2)/2)·y, y'=(−√2)/2·x+((−√2)/2)·y.
-167. (−√2, −3√2); norm²=20.
-168. (−4√2, −√2); norm²=34.
-169. ((7√2)/2, (−√2)/2); norm²=25.
-170. ((−3√2)/2, (√2)/2); norm²=5.
-171. (2√2, −2√2); norm²=16.
-172. (−√2, −√2); norm²=4.
-173. (2√2, 0); norm²=8.
-174. (√2, 2√2); norm²=10.
-175. (−√2, −2√2); norm²=10.
-176. (√2, 3√2); norm²=20.
-177. sin=(√6−√2)/4, cos=(√6+√2)/4.
-178. sin=(√6+√2)/4, cos=(√6−√2)/4.
-179. sin=(√6+√2)/4, cos=(√2−√6)/4.
-180. Reference π/12 QII: sin=(√6−√2)/4, cos=−(√6+√2)/4.
-181. sin=−(√6−√2)/4, cos=(√6+√2)/4.
-182. Reference 5π/12 QIII: sin=−(√6+√2)/4, cos=−(√6−√2)/4.
-183. Reference π/12 QIV: sin=−(√6−√2)/4, cos=(√6+√2)/4.
-184. d²(U0,U_{A+B})=2−2cos(A+B). Rotate axes by A, coordinates (cosA,−sinA),(cosB,sinB); d²=2−2cosAcosB+2sinAsinB; equate.
-185. sin(A+B)=cos(A+B−π/2); cos(B−π/2)=sinB, sin(B−π/2)=−cosB; expand.
-186. Ganti B→−B, cos even/sin odd; sinAcosB−cosAsinB, cosAcosB+sinAsinB.
-187. Set A=B=x pada sum identities.
-188. Tambah/kurang cos2x=cos²−sin² dan identitas cos²+sin²=1; bagi2.
-189. Tidak, cosx=±√0.51; sin2x=±1.4√0.51, cos2x=0.02 unik.
-190. sin half negative untuk x negative dalam interval −π/2..0; cos/sin sign arbitrary domain ditentukan oleh x/2, x dan x+2π punya cos sama tapi half angles differ π.
-191. sin(2x+x)=(2sc)c+(c²−s²)s=3s(1−s²)−s³.
-192. sin(2·2x)=2sin2xcos2x, pakai double angle.
-193. sin(4x+x)=4sc(c²−s²)c+(c⁴−6s²c²+s⁴)s=5sc⁴−10s³c²+s⁵; substitute c²=1−s².
-194. (cos(−2x)−cos8x)/2=(cos2x−cos8x)/2.
-195. (sin11x+sin(−3x))/2=(sin11x−sin3x)/2.
-196. (cos11x+cos(−5x))/2=(cos11x+cos5x)/2.
-197. Perluas sum/diff cos dan sin. Kurangi pasangan cos untuk sin·sin; jumlah cos untuk cos·cos; jumlah sin untuk sin·cos; bagi2.
-198. Maximum K pada θ=π/4, karena sin2θ≤1 dan equality at 2θ=π/2.
-199. d=8sin2θ≤8, pada θ=45° dalam domain acute.
-200. x≠π/2+kπ, T=π; any period must map tan0=0 to zero so multiple π.
-201. 1/tan x perlu sin≠0 sekaligus cos≠0; cos/sin standard hanya sin≠0, termasuk cot(π/2)=0.
-202. Bagi sin²+cos²=1 dengan cos² atau sin² pada domain respective.
-203. Setiap branch strictly increasing, periodπ, vertical asymptotes ujung; tan0=0, tanda di branch mengikuti x−kπ.
-204. Branch decreasing, asymptotes kπ, zeros π/2+kπ; reciprocal literal mempunyai holes at zeros karena tan undefined.
-205. Sec asymptote cos zeros; csc asymptote sin zeros; range (−∞,−1]∪[1,∞). Sec even,csc odd.
-206. Direction (1,m), tan angle =m; titik absolute ratio y/x mungkin tidak sama bila c≠0.
-207. OQ=pt; PQ=p√(1+t²); QB=W−pt; BM=W/t−p=m; QM=m√(1+t²); MC=H−m; MN=(H−m)√(1+t²). W/(H+p)<t<min(W/p,2W/(H+p)).
-208. t=s/√(1−s²); OQ=ps/√(1−s²), PQ=p/√(1−s²), QB=W−OQ, BM=W√(1−s²)/s−p, QM=W/s−p/√(1−s²), syarat sequence sebelumnya.
-209. t=1/√3; Qx=7/√3,m=8√3−7,Nx=16−19/√3. OQ=7/√3, PQ=14/√3, QB=8−7/√3, BM=m, QM=2m/√3, MC=19−8√3, MN=2(19−8√3)/√3.
-210. (−7,6).
-211. diag(−2,−2), diag(3,−4).
-212. Rφ=[[cφ,−sφ],[sφ,cφ]] analog ψ; row-column product identities memberi Rφ+ψ.
-213. Expand (cx−sy)²+(sx+cy)²=(c²+s²)(x²+y²)=x²+y².
-214. Jika addition diperlukan untuk menetapkan matriks, memakai matriks saat membuktikan addition melingkar; proof dua axes independen.
-215. u=(1,3)→(3,−1)→(5,−2).
-216. Denominator1−tan A tan B=0 ⇒ cos(A+B)=0, tan undefined; juga jika cos A/B=0 formula tidak dapat dibentuk.
-217. 40√3/3+1.6. Jika measured angle antara rays basis dan top, perlu depression/horizontal info.
-218. Tan3π/4=−1; gunakan sin/cos langsung, bukan tangent addition quotient.
+1. $\tan =3/2; \cot =2/3$.
+
+2. $\tan =-3/4; \cot =-4/3$.
+
+3. $\tan =7/3; \cot =3/7$.
+
+4. $\tan =-1/4; \cot =-4$.
+
+5. tan=tidak terdefinisi; $\cot =0$.
+
+6. $\tan =0$; cot=tidak terdefinisi.
+
+7. $\tan =4/3; \cot =3/4$.
+
+8. $\tan =-5/11; \cot =-11/5$.
+
+9. $\tan =0$; cot=tidak terdefinisi.
+
+10. tan=tidak terdefinisi; $\cot =0$.
+
+11. $\cos =\varepsilon \cdot 1/\sqrt{2}, \sin =\varepsilon \cdot (1)/\sqrt{2}$, tanda $\varepsilon$ yang sama pada kedua rasio, $\varepsilon =\pm 1$.
+
+12. $\cos =\varepsilon \cdot 1/\sqrt{2}, \sin =\varepsilon \cdot (-1)/\sqrt{2}$, tanda $\varepsilon$ yang sama pada kedua rasio, $\varepsilon =\pm 1$.
+
+13. $\cos =\varepsilon \cdot 3/\sqrt{13}, \sin =\varepsilon \cdot (2)/\sqrt{13}$, tanda $\varepsilon$ yang sama pada kedua rasio, $\varepsilon =\pm 1$.
+
+14. $\cos =\varepsilon \cdot 2/\sqrt{13}, \sin =\varepsilon \cdot (-3)/\sqrt{13}$, tanda $\varepsilon$ yang sama pada kedua rasio, $\varepsilon =\pm 1$.
+
+15. $\cos =\varepsilon \cdot 1/\sqrt{1}, \sin =\varepsilon \cdot (0)/\sqrt{1}$, tanda $\varepsilon$ yang sama pada kedua rasio, $\varepsilon =\pm 1$.
+
+16. $\cos =\varepsilon \cdot 4/\sqrt{25}, \sin =\varepsilon \cdot (3)/\sqrt{25}$, tanda $\varepsilon$ yang sama pada kedua rasio, $\varepsilon =\pm 1$.
+
+17. $\cos =\varepsilon \cdot 12/\sqrt{169}, \sin =\varepsilon \cdot (5)/\sqrt{169}$, tanda $\varepsilon$ yang sama pada kedua rasio, $\varepsilon =\pm 1$.
+
+18. $\cos =\varepsilon \cdot 12/\sqrt{169}, \sin =\varepsilon \cdot (-5)/\sqrt{169}$, tanda $\varepsilon$ yang sama pada kedua rasio, $\varepsilon =\pm 1$.
+
+19. $\cos =\varepsilon \cdot 24/\sqrt{625}, \sin =\varepsilon \cdot (7)/\sqrt{625}$, tanda $\varepsilon$ yang sama pada kedua rasio, $\varepsilon =\pm 1$.
+
+20. $\cos =\varepsilon \cdot 5/\sqrt{29}, \sin =\varepsilon \cdot (-2)/\sqrt{29}$, tanda $\varepsilon$ yang sama pada kedua rasio, $\varepsilon =\pm 1$.
+
+21. $25\sqrt{3}/3+1.5$ m.
+
+22. $35\sqrt{3}+1.5$ m.
+
+23. $45+1.5$ m.
+
+24. $55\sqrt{3}/3+1.5$ m.
+
+25. $65\sqrt{3}+1.5$ m.
+
+26. $75+1.5$ m.
+
+27. $85\sqrt{3}/3+1.5$ m.
+
+28. $95\sqrt{3}+1.5$ m.
+
+29. $105+1.5$ m.
+
+30. $115\sqrt{3}/3+1.5$ m.
+
+31. $c=\sqrt{29}, \sin =5/c, \cos =2/c, \tan =5/2$.
+
+32. $c=\sqrt{45}, \sin =6/c, \cos =3/c, \tan =2$.
+
+33. $c=\sqrt{65}, \sin =7/c, \cos =4/c, \tan =7/4$.
+
+34. $c=\sqrt{89}, \sin =8/c, \cos =5/c, \tan =8/5$.
+
+35. $c=\sqrt{117}, \sin =9/c, \cos =6/c, \tan =3/2$.
+
+36. $c=\sqrt{149}, \sin =10/c, \cos =7/c, \tan =10/7$.
+
+37. $c=\sqrt{185}, \sin =11/c, \cos =8/c, \tan =11/8$.
+
+38. $c=\sqrt{225}, \sin =12/c, \cos =9/c, \tan =4/3$.
+
+39. $Q=(3.5,0), M=(8,9), N=(6.5,12); OQ=3.5, PQ=7\sqrt{5}/2, QB=4.5, BM=9, QM=9\sqrt{5}/2, MC=3, MN=3\sqrt{5}/2$.
+
+40. $Q=(4,0), M=(9,10), N=(7.5,13); OQ=4, PQ=8\sqrt{5}/2, QB=5, BM=10, QM=10\sqrt{5}/2, MC=3, MN=3\sqrt{5}/2$.
+
+41. $Q=(4.5,0), M=(10,11), N=(8.5,14); OQ=4.5, PQ=9\sqrt{5}/2, QB=5.5, BM=11, QM=11\sqrt{5}/2, MC=3, MN=3\sqrt{5}/2$.
+
+42. $Q=(5,0), M=(11,12), N=(9.5,15); OQ=5, PQ=10\sqrt{5}/2, QB=6, BM=12, QM=12\sqrt{5}/2, MC=3, MN=3\sqrt{5}/2$.
+
+43. $Q=(5.5,0), M=(12,13), N=(10.5,16); OQ=5.5, PQ=11\sqrt{5}/2, QB=6.5, BM=13, QM=13\sqrt{5}/2, MC=3, MN=3\sqrt{5}/2$.
+
+44. $Q=(6,0), M=(13,14), N=(11.5,17); OQ=6, PQ=12\sqrt{5}/2, QB=7, BM=14, QM=14\sqrt{5}/2, MC=3, MN=3\sqrt{5}/2$.
+
+45. $Q=(6.5,0), M=(14,15), N=(12.5,18); OQ=6.5, PQ=13\sqrt{5}/2, QB=7.5, BM=15, QM=15\sqrt{5}/2, MC=3, MN=3\sqrt{5}/2$.
+
+46. $Q=(7,0), M=(15,16), N=(13.5,19); OQ=7, PQ=14\sqrt{5}/2, QB=8, BM=16, QM=16\sqrt{5}/2, MC=3, MN=3\sqrt{5}/2$.
+
+47. $\sin 2x=\pm 2\sqrt{120}/121; \cos 2x=119/121$.
+
+48. $\sin 2x=\pm 4\sqrt{117}/121; \cos 2x=113/121$.
+
+49. $\sin 2x=\pm 6\sqrt{112}/121; \cos 2x=103/121$.
+
+50. $\sin 2x=\pm 8\sqrt{105}/121; \cos 2x=89/121$.
+
+51. $\sin 2x=\pm 10\sqrt{96}/121; \cos 2x=71/121$.
+
+52. $\sin 2x=\pm 12\sqrt{85}/121; \cos 2x=49/121$.
+
+53. $\sin 2x=\pm 14\sqrt{72}/121; \cos 2x=23/121$.
+
+54. $\sin 2x=\pm 16\sqrt{57}/121; \cos 2x=-7/121$.
+
+55. $\sin 2x=\pm 18\sqrt{40}/121; \cos 2x=-41/121$.
+
+56. $\sin 2x=\pm 20\sqrt{21}/121; \cos 2x=-79/121$.
+
+57. sinus sudut setengah=√(5/11), kosinus sudut setengah=√(6/11); pada interval negatif hanya sinus sudut setengah berubah tanda (atau nol jika titik ujung).
+
+58. sinus sudut setengah=√(9/22), kosinus sudut setengah=√(13/22); pada interval negatif hanya sinus sudut setengah berubah tanda (atau nol jika titik ujung).
+
+59. sinus sudut setengah=√(4/11), kosinus sudut setengah=√(7/11); pada interval negatif hanya sinus sudut setengah berubah tanda (atau nol jika titik ujung).
+
+60. sinus sudut setengah=√(7/22), kosinus sudut setengah=√(15/22); pada interval negatif hanya sinus sudut setengah berubah tanda (atau nol jika titik ujung).
+
+61. sinus sudut setengah=√(3/11), kosinus sudut setengah=√(8/11); pada interval negatif hanya sinus sudut setengah berubah tanda (atau nol jika titik ujung).
+
+62. sinus sudut setengah=√(5/22), kosinus sudut setengah=√(17/22); pada interval negatif hanya sinus sudut setengah berubah tanda (atau nol jika titik ujung).
+
+63. sinus sudut setengah=√(2/11), kosinus sudut setengah=√(9/11); pada interval negatif hanya sinus sudut setengah berubah tanda (atau nol jika titik ujung).
+
+64. sinus sudut setengah=√(3/22), kosinus sudut setengah=√(19/22); pada interval negatif hanya sinus sudut setengah berubah tanda (atau nol jika titik ujung).
+
+65. sinus sudut setengah=√(1/11), kosinus sudut setengah=√(10/11); pada interval negatif hanya sinus sudut setengah berubah tanda (atau nol jika titik ujung).
+
+66. sinus sudut setengah=√(1/22), kosinus sudut setengah=√(21/22); pada interval negatif hanya sinus sudut setengah berubah tanda (atau nol jika titik ujung).
+
+67. matriks $[[0,-1],[1,0]]; x'=0\cdot x+(-1)\cdot y, y'=1\cdot x+(0)\cdot y$.
+
+68. $(-2, 4)$; kuadrat norma=20.
+
+69. $(3, 5)$; kuadrat norma=34.
+
+70. $(-4, -3)$; kuadrat norma=25.
+
+71. $(2, 1)$; kuadrat norma=5.
+
+72. $(-4, 0)$; kuadrat norma=16.
+
+73. $(0, 2)$; kuadrat norma=4.
+
+74. $(-2, -2)$; kuadrat norma=8.
+
+75. $(1, -3)$; kuadrat norma=10.
+
+76. $(-1, 3)$; kuadrat norma=10.
+
+77. $(2, -4)$; kuadrat norma=20.
+
+78. matriks $[[(\sqrt{2})/2,(-\sqrt{2})/2],[(\sqrt{2})/2,(\sqrt{2})/2]]; x'=(\sqrt{2})/2\cdot x+((-\sqrt{2})/2)\cdot y, y'=(\sqrt{2})/2\cdot x+((\sqrt{2})/2)\cdot y$.
+
+79. $(\sqrt{2}, 3\sqrt{2})$; kuadrat norma=20.
+
+80. $(4\sqrt{2}, \sqrt{2})$; kuadrat norma=34.
+
+81. $((-7\sqrt{2})/2, (\sqrt{2})/2)$; kuadrat norma=25.
+
+82. $((3\sqrt{2})/2, (-\sqrt{2})/2)$; kuadrat norma=5.
+
+83. $(-2\sqrt{2}, 2\sqrt{2})$; kuadrat norma=16.
+
+84. $(\sqrt{2}, \sqrt{2})$; kuadrat norma=4.
+
+85. $(-2\sqrt{2}, 0)$; kuadrat norma=8.
+
+86. $(-\sqrt{2}, -2\sqrt{2})$; kuadrat norma=10.
+
+87. $(\sqrt{2}, 2\sqrt{2})$; kuadrat norma=10.
+
+88. $(-\sqrt{2}, -3\sqrt{2})$; kuadrat norma=20.
+
+89. matriks $[[(1)/2,(-\sqrt{3})/2],[(\sqrt{3})/2,(1)/2]]; x'=(1)/2\cdot x+((-\sqrt{3})/2)\cdot y, y'=(\sqrt{3})/2\cdot x+((1)/2)\cdot y$.
+
+90. $(2-\sqrt{3}, 1+2\sqrt{3})$; kuadrat norma=20.
+
+91. $((5+3\sqrt{3})/2, (-3+5\sqrt{3})/2)$; kuadrat norma=34.
+
+92. $((-3-4\sqrt{3})/2, (4-3\sqrt{3})/2)$; kuadrat norma=25.
+
+93. $((1+2\sqrt{3})/2, (-2+\sqrt{3})/2)$; kuadrat norma=5.
+
+94. $(-2\sqrt{3}, 2)$; kuadrat norma=16.
+
+95. $(1, \sqrt{3})$; kuadrat norma=4.
+
+96. $(-1-\sqrt{3}, 1-\sqrt{3})$; kuadrat norma=8.
+
+97. $((-3+\sqrt{3})/2, (-1-3\sqrt{3})/2)$; kuadrat norma=10.
+
+98. $((3-\sqrt{3})/2, (1+3\sqrt{3})/2)$; kuadrat norma=10.
+
+99. $(-2+\sqrt{3}, -1-2\sqrt{3})$; kuadrat norma=20.
+
+100. matriks $[[(\sqrt{3})/2,(-1)/2],[(1)/2,(\sqrt{3})/2]]; x'=(\sqrt{3})/2\cdot x+((-1)/2)\cdot y, y'=(1)/2\cdot x+((\sqrt{3})/2)\cdot y$.
+
+101. $(-1+2\sqrt{3}, 2+\sqrt{3})$; kuadrat norma=20.
+
+102. $((3+5\sqrt{3})/2, (5-3\sqrt{3})/2)$; kuadrat norma=34.
+
+103. $((-4-3\sqrt{3})/2, (-3+4\sqrt{3})/2)$; kuadrat norma=25.
+
+104. $((2+\sqrt{3})/2, (1-2\sqrt{3})/2)$; kuadrat norma=5.
+
+105. $(-2, 2\sqrt{3})$; kuadrat norma=16.
+
+106. $(\sqrt{3}, 1)$; kuadrat norma=4.
+
+107. $(-1-\sqrt{3}, -1+\sqrt{3})$; kuadrat norma=8.
+
+108. $((1-3\sqrt{3})/2, (-3-\sqrt{3})/2)$; kuadrat norma=10.
+
+109. $((-1+3\sqrt{3})/2, (3+\sqrt{3})/2)$; kuadrat norma=10.
+
+110. $(1-2\sqrt{3}, -2-\sqrt{3})$; kuadrat norma=20.
+
+111. matriks $[[(-\sqrt{2})/2,(-\sqrt{2})/2],[(\sqrt{2})/2,(-\sqrt{2})/2]]; x'=(-\sqrt{2})/2\cdot x+((-\sqrt{2})/2)\cdot y, y'=(\sqrt{2})/2\cdot x+((-\sqrt{2})/2)\cdot y$.
+
+112. $(-3\sqrt{2}, \sqrt{2})$; kuadrat norma=20.
+
+113. $(-\sqrt{2}, 4\sqrt{2})$; kuadrat norma=34.
+
+114. $((-\sqrt{2})/2, (-7\sqrt{2})/2)$; kuadrat norma=25.
+
+115. $((\sqrt{2})/2, (3\sqrt{2})/2)$; kuadrat norma=5.
+
+116. $(-2\sqrt{2}, -2\sqrt{2})$; kuadrat norma=16.
+
+117. $(-\sqrt{2}, \sqrt{2})$; kuadrat norma=4.
+
+118. $(0, -2\sqrt{2})$; kuadrat norma=8.
+
+119. $(2\sqrt{2}, -\sqrt{2})$; kuadrat norma=10.
+
+120. $(-2\sqrt{2}, \sqrt{2})$; kuadrat norma=10.
+
+121. $(3\sqrt{2}, -\sqrt{2})$; kuadrat norma=20.
+
+122. matriks $[[0,1],[-1,0]]; x'=0\cdot x+(1)\cdot y, y'=-1\cdot x+(0)\cdot y$.
+
+123. $(2, -4)$; kuadrat norma=20.
+
+124. $(-3, -5)$; kuadrat norma=34.
+
+125. $(4, 3)$; kuadrat norma=25.
+
+126. $(-2, -1)$; kuadrat norma=5.
+
+127. $(4, 0)$; kuadrat norma=16.
+
+128. $(0, -2)$; kuadrat norma=4.
+
+129. $(2, 2)$; kuadrat norma=8.
+
+130. $(-1, 3)$; kuadrat norma=10.
+
+131. $(1, -3)$; kuadrat norma=10.
+
+132. $(-2, 4)$; kuadrat norma=20.
+
+133. matriks $[[0,1],[-1,0]]; x'=0\cdot x+(1)\cdot y, y'=-1\cdot x+(0)\cdot y$.
+
+134. $(2, -4)$; kuadrat norma=20.
+
+135. $(-3, -5)$; kuadrat norma=34.
+
+136. $(4, 3)$; kuadrat norma=25.
+
+137. $(-2, -1)$; kuadrat norma=5.
+
+138. $(4, 0)$; kuadrat norma=16.
+
+139. $(0, -2)$; kuadrat norma=4.
+
+140. $(2, 2)$; kuadrat norma=8.
+
+141. $(-1, 3)$; kuadrat norma=10.
+
+142. $(1, -3)$; kuadrat norma=10.
+
+143. $(-2, 4)$; kuadrat norma=20.
+
+144. matriks $[[(1)/2,(\sqrt{3})/2],[(-\sqrt{3})/2,(1)/2]]; x'=(1)/2\cdot x+((\sqrt{3})/2)\cdot y, y'=(-\sqrt{3})/2\cdot x+((1)/2)\cdot y$.
+
+145. $(2+\sqrt{3}, 1-2\sqrt{3})$; kuadrat norma=20.
+
+146. $((5-3\sqrt{3})/2, (-3-5\sqrt{3})/2)$; kuadrat norma=34.
+
+147. $((-3+4\sqrt{3})/2, (4+3\sqrt{3})/2)$; kuadrat norma=25.
+
+148. $((1-2\sqrt{3})/2, (-2-\sqrt{3})/2)$; kuadrat norma=5.
+
+149. $(2\sqrt{3}, 2)$; kuadrat norma=16.
+
+150. $(1, -\sqrt{3})$; kuadrat norma=4.
+
+151. $(-1+\sqrt{3}, 1+\sqrt{3})$; kuadrat norma=8.
+
+152. $((-3-\sqrt{3})/2, (-1+3\sqrt{3})/2)$; kuadrat norma=10.
+
+153. $((3+\sqrt{3})/2, (1-3\sqrt{3})/2)$; kuadrat norma=10.
+
+154. $(-2-\sqrt{3}, -1+2\sqrt{3})$; kuadrat norma=20.
+
+155. matriks $[[(\sqrt{2})/2,(\sqrt{2})/2],[(-\sqrt{2})/2,(\sqrt{2})/2]]; x'=(\sqrt{2})/2\cdot x+((\sqrt{2})/2)\cdot y, y'=(-\sqrt{2})/2\cdot x+((\sqrt{2})/2)\cdot y$.
+
+156. $(3\sqrt{2}, -\sqrt{2})$; kuadrat norma=20.
+
+157. $(\sqrt{2}, -4\sqrt{2})$; kuadrat norma=34.
+
+158. $((\sqrt{2})/2, (7\sqrt{2})/2)$; kuadrat norma=25.
+
+159. $((-\sqrt{2})/2, (-3\sqrt{2})/2)$; kuadrat norma=5.
+
+160. $(2\sqrt{2}, 2\sqrt{2})$; kuadrat norma=16.
+
+161. $(\sqrt{2}, -\sqrt{2})$; kuadrat norma=4.
+
+162. $(0, 2\sqrt{2})$; kuadrat norma=8.
+
+163. $(-2\sqrt{2}, \sqrt{2})$; kuadrat norma=10.
+
+164. $(2\sqrt{2}, -\sqrt{2})$; kuadrat norma=10.
+
+165. $(-3\sqrt{2}, \sqrt{2})$; kuadrat norma=20.
+
+166. matriks $[[(-\sqrt{2})/2,(\sqrt{2})/2],[(-\sqrt{2})/2,(-\sqrt{2})/2]]; x'=(-\sqrt{2})/2\cdot x+((\sqrt{2})/2)\cdot y, y'=(-\sqrt{2})/2\cdot x+((-\sqrt{2})/2)\cdot y$.
+
+167. $(-\sqrt{2}, -3\sqrt{2})$; kuadrat norma=20.
+
+168. $(-4\sqrt{2}, -\sqrt{2})$; kuadrat norma=34.
+
+169. $((7\sqrt{2})/2, (-\sqrt{2})/2)$; kuadrat norma=25.
+
+170. $((-3\sqrt{2})/2, (\sqrt{2})/2)$; kuadrat norma=5.
+
+171. $(2\sqrt{2}, -2\sqrt{2})$; kuadrat norma=16.
+
+172. $(-\sqrt{2}, -\sqrt{2})$; kuadrat norma=4.
+
+173. $(2\sqrt{2}, 0)$; kuadrat norma=8.
+
+174. $(\sqrt{2}, 2\sqrt{2})$; kuadrat norma=10.
+
+175. $(-\sqrt{2}, -2\sqrt{2})$; kuadrat norma=10.
+
+176. $(\sqrt{2}, 3\sqrt{2})$; kuadrat norma=20.
+
+177. $\sin =(\sqrt{6}-\sqrt{2})/4, \cos =(\sqrt{6}+\sqrt{2})/4$.
+
+178. $\sin =(\sqrt{6}+\sqrt{2})/4, \cos =(\sqrt{6}-\sqrt{2})/4$.
+
+179. $\sin =(\sqrt{6}+\sqrt{2})/4, \cos =(\sqrt{2}-\sqrt{6})/4$.
+
+180. Reference $\pi /12$ QII: $\sin =(\sqrt{6}-\sqrt{2})/4, \cos =-(\sqrt{6}+\sqrt{2})/4$.
+
+181. $\sin =-(\sqrt{6}-\sqrt{2})/4, \cos =(\sqrt{6}+\sqrt{2})/4$.
+
+182. Reference $5\pi /12$ QIII: $\sin =-(\sqrt{6}+\sqrt{2})/4, \cos =-(\sqrt{6}-\sqrt{2})/4$.
+
+183. Reference $\pi /12$ QIV: $\sin =-(\sqrt{6}-\sqrt{2})/4, \cos =(\sqrt{6}+\sqrt{2})/4$.
+
+184. $d^2(U_0,U_{A+B})=2-2\cos(A+B)$. Rotasikan sumbu dengan A. Koordinat baru $(\cos A,-\sin A)$ dan $(\cos B,\sin B)$ menghasilkan $d^2=2-2\cos A\cos B+2\sin A\sin B$. Samakan kedua hasil.
+
+185. $\sin (A+B)=\cos (A+B-\pi /2); \cos (B-\pi /2)=\sin B, \sin (B-\pi /2)=-\cos B$; uraikan.
+
+186. Ganti $B\to -B$, kosinus genap/sinus ganjil; sinAcosB−cosAsinB, cosAcosB+sinAsinB.
+
+187. Tetapkan $A=B=x$ dalam identitas penjumlahan.
+
+188. Tambah/kurang $\cos 2x=\cos ^2-\sin ^2$ dan identitas $\cos ^2+\sin ^2=1$; bagi2.
+
+189. Tidak, $\cos x=\pm \sqrt{0.51}; \sin 2x=\pm 1.4\sqrt{0.51}, \cos 2x=0.02$ unik.
+
+190. sinus sudut setengah negatif untuk x negatif dalam interval $-\pi /2..0$; kosinus dan sinus tanda sembarang domain ditentukan oleh $x/2, x$ dan $x+2\pi$ punya $\cos$ sama tapi half sudut djika dan hanya jikaer $\pi$.
+
+191. $\sin (2x+x)=(2sc)c+(c^2-s^2)s=3s(1-s^2)-s^3$.
+
+192. sin(2·2x)=2sin2xcos2x, pakai double sudut.
+
+193. $\sin (4x+x)=4sc(c^2-s^2)c+(c^4-6s^2c^2+s^4)s=5sc^4-10s^3c^2+s^5$; substitute $c^2=1-s^2$.
+
+194. $(\cos (-2x)-\cos 8x)/2=(\cos 2x-\cos 8x)/2$.
+
+195. $(\sin 11x+\sin (-3x))/2=(\sin 11x-\sin 3x)/2$.
+
+196. $(\cos 11x+\cos (-5x))/2=(\cos 11x+\cos 5x)/2$.
+
+197. Perluas jumlah/djika dan hanya jika $\cos$ dan $\sin$. Kurangi pasangan $\cos$ untuk sin·sin; jumlah $\cos$ untuk cos·cos; jumlah $\sin$ untuk sin·cos; bagi2.
+
+198. Maximum K pada $\theta =\pi /4$, karena $\sin 2\theta \le 1$ dan equality pada $2\theta =\pi /2$.
+
+199. $d=8\sin 2\theta \le 8$, pada $\theta =45^{\circ}$ dalam domain lancip.
+
+200. $x\ne \pi /2+k\pi , T=\pi$; setiap periode harus memetakan $\tan 0=0$ ke titik nol sehingga T merupakan kelipatan $\pi$.
+
+201. $1/\tan  x$ perlu $\sin \ne 0$ sekaligus $\cos \ne 0$; kosinus dan sinus standar hanya $\sin \ne 0$, termasuk $\cot (\pi /2)=0$.
+
+202. Bagi $\sin ^2+\cos ^2=1$ dengan $\cos ^2$ atau $\sin ^2$ pada domain masing-masing.
+
+203. Setiap cabang naik ketat, periode $\pi$, vertikal asimtot ujung; $\tan 0=0$, tanda di cabang mengikuti $x-k\pi$.
+
+204. Branch menurun, asimtot $k\pi$, titik nol $\pi /2+k\pi$; kebalikan literal mempunyai lubang pada titik nol karena $\tan$ tak terdefinisi.
+
+205. Sekan asimtot $\cos$ titik nol; $\csc$ asimtot $\sin$ titik nol; daerah hasil $(-\infty ,-1]\cup [1,\infty )$. Sekan genap,kosekan ganjil.
+
+206. Arah $(1,m), \tan$ sudut $=m$; titik rasio terhadap titik asal $y/x$ mungkin tidak sama bila $c\ne 0$.
+
+207. $OQ=pt; PQ=p\sqrt{1+t^2}; QB=W-pt; BM=W/t-p=m; QM=m\sqrt{1+t^2}; MC=H-m; MN=(H-m)\sqrt{1+t^2}$. W/(H+p)<t<min(W/p,2W/(H+p)).
+
+208. $t=s/\sqrt{1-s^2}; OQ=ps/\sqrt{1-s^2}, PQ=p/\sqrt{1-s^2}, QB=W-OQ, BM=W\sqrt{1-s^2}/s-p, QM=W/s-p/\sqrt{1-s^2}$, syarat urutan sebelumnya.
+
+209. $t=1/\sqrt{3}; Qx=7/\sqrt{3},m=8\sqrt{3}-7,Nx=16-19/\sqrt{3}. OQ=7/\sqrt{3}, PQ=14/\sqrt{3}, QB=8-7/\sqrt{3}, BM=m, QM=2m/\sqrt{3}, MC=19-8\sqrt{3}, MN=2(19-8\sqrt{3})/\sqrt{3}$.
+
+210. $(-7,6)$.
+
+211. $\operatorname{diag}(-2,-2), \operatorname{diag}(3,-4)$.
+
+212. $R\phi =[[c\phi ,-s\phi ],[s\phi ,c\phi ]]$ analog $\psi$; hasil kali baris-kolom identities memberi $R\phi +\psi$.
+
+213. Uraikan $(cx-sy)^2+(sx+cy)^2=(c^2+s^2)(x^2+y^2)=x^2+y^2$.
+
+214. Jika penjumlahan diperlukan untuk menetapkan matriks, memakai matriks saat membuktikan penjumlahan melingkar; bukti dua sumbu independen.
+
+215. $u=(1,3)\to (3,-1)\to (5,-2)$.
+
+216. Denominator1−tan $A \tan  B=0 \Rightarrow  \cos (A+B)=0, \tan$ tak terdefinisi; juga jika kosinus A atau $B=0$ rumus tidak dapat dibentuk.
+
+217. $40\sqrt{3}/3+1.6$. Jika measured sudut antara sinar dasar dan atas, perlu depression/horizontal info.
+
+218. Tan3π/4=−1; gunakan sinus dan kosinus langsung, bukan singgung penjumlahan hasil bagi.
+
 
 ##### 9. Evaluasi mandiri
 
-Target 20/25. Periksa domain dan tanda; buktikan identitas, jangan sekadar tulis ekspresi akhir; gambar rotasi/graph memakai skala dan axis.
+Target 20/25. Periksa domain dan tanda; buktikan identitas, jangan sekadar tulis ekspresi akhir; gambar rotasi/grafik memakai skala dan sumbu.
 
-1. tan π/6, cot π/6, sec π/6, csc π/6.
-2. tan π/2, cot π/2 standard, sec π/2, csc π/2.
-3. Ray through (−4,3), tan and cot.
-4. tan θ=−2, give all sin and cos possibilities.
-5. Domain tan and min period.
-6. Domain sec/csc and range.
-7. Proof 1+tan²x=sec²x.
-8. Angle from horizontal π/3, adjacent 50, eye height1.7. Tower height?
-9. Biliar W=8,H=12,p=7,t=1/2. Hit M,N?
-10. For billiards t too large so pt≥W, expected Q bottom?
-11. cos(A+B) identity and sin(A+B) identity.
-12. Compute sin(π/12),cos(π/12).
-13. Compute sin(−π/12).
-14. sin x=4/5 and x QII. sin2x,cos2x?
-15. If cos x=3/5, x∈[0,π/2], exact sin(x/2),cos(x/2)?
-16. Same cos x=3/5, x∈[−π/2,0], signs and roots?
-17. sin3x in terms s=sin x.
-18. Product-to-sum sin(2x)cos(5x).
-19. Maximum 2Ksinθcosθ on [0,π/2], K>0.
-20. Rotation matrix π/4.
-21. Rotation π/2 of (−2,5).
-22. Rotation −π/3 of (2,0).
-23. Matrix [[3,−1],[2,4]] times column (2,−3).
-24. Mixed dilation (x,y)→(2x,−3y), matrix and isometry?
-25. Show Rφ Rψ=Rφ+ψ without assuming entry multiplication commutes for arbitrary matrices.
+1. $\tan  \pi /6, \cot  \pi /6, \sec  \pi /6, \csc  \pi /6$.
+
+2. $\tan  \pi /2, \cot  \pi /2$ standar, $\sec  \pi /2, \csc  \pi /2$.
+
+3. Sinar melalui $(-4,3), \tan$ dan $\cot$.
+
+4. $\tan  \theta =-2$, give semua $\sin$ dan $\cos$ possibilities.
+
+5. Domain $\tan$ dan min periode.
+
+6. Domain $sec/\csc$ dan daerah hasil.
+
+7. Buktikan $1+\tan ^2x=\sec ^2x$.
+
+8. Sudut terhadap horizontal $\pi /3$, kaki samping 50, tinggi mata1.7. Berapa tinggi menara?
+
+9. Biliar $W=8,H=12,p=7,t=1/2$. Hit M,N?
+
+10. Untuk billiards t too large sehingga $pt\ge W$, diperkirakan Q bawah?
+
+11. $\cos (A+B)$ identity dan $\sin (A+B)$ identity.
+
+12. Hitung $\sin (\pi /12),\cos (\pi /12)$.
+
+13. Hitung $\sin (-\pi /12)$.
+
+14. $\sin  x=4/5$ dan x QII. sin2x,cos2x?
+
+15. Jika $\cos  x=3/5, x\in [0,\pi /2]$, eksak $\sin (x/2),\cos (x/2)$?
+
+16. Sama $\cos  x=3/5, x\in [-\pi /2,0]$, tanda dan bentuk akar?
+
+17. Nyatakan $\sin(3x)$ dalam bentuk $s=\sin x$.
+
+18. Hasil kali menjadi jumlah $\sin (2x)\cos (5x)$.
+
+19. Maximum 2Ksinθcosθ pada $[0,\pi /2], K>0$.
+
+20. Rotasi matriks $\pi /4$.
+
+21. Rotasi $\pi /2$ dari $(-2,5)$.
+
+22. Rotasi $-\pi /3$ dari $(2,0)$.
+
+23. Matriks $\begin{pmatrix}3&-1\\2&4\end{pmatrix}$ times kolom $(2,-3)$.
+
+24. Dilatasi tak seragam $(x,y)\to (2x,-3y)$, matriks dan isometri?
+
+25. Buktikan $R\phi  R\psi =R\phi +\psi$ tanpa assuming entri perkalian komutatif untuk matriks sembarang.
+
 
 ##### 10. Pembahasan evaluasi dan audit
 
-1. √3/3,√3,2√3/3,2.
-2. Undefined,0,undefined,1.
-3. −3/4,−4/3.
-4. cos=ε/√5, sin=−2ε/√5, ε=±1.
-5. x≠π/2+kπ; π.
-6. sec excludes cos0, csc excludes sin0; both (−∞,−1]∪[1,∞).
-7. Divide sin²+cos²=1 by cos² when cos nonzero.
-8. 50√3+1.7.
-9. M=(8,9), N=(13/2,12).
-10. No, ray hits wall right or corner first; formulas for specified order no longer applicable.
-11. cosAcosB−sinAsinB; sinAcosB+cosAsinB.
-12. (√6−√2)/4,(√6+√2)/4.
-13. −(√6−√2)/4.
-14. −24/25,−7/25.
-15. √(1/5),√(4/5), both positive.
-16. sin half −√(1/5), cos half +√(4/5).
-17. 3s−4s³.
-18. (sin7x−sin3x)/2.
-19. K at θ=π/4.
-20. [[√2/2,−√2/2],[√2/2,√2/2]].
-21. (−5,−2).
-22. (1,−√3).
-23. (9,−8).
-24. diag(2,−3), not isometry because norms generally change.
-25. Apply addition identities to four entries (or action on polar θ→θ+ψ+φ); for same origin rotations commute, not general matrices.
+1. $\sqrt{3}/3,\sqrt{3},2\sqrt{3}/3,2$.
 
-**Audit:** seluruh R1 §§11.4–11.6 hlm.266–280 dan keluarga akhir telah dicakup: tan/cot/sec/csc domain, table all signed multiples, graph branches, slope, tan-known sign pairs, model height/distance/balloon and billiards 7 distances plus general t and sin with feasibility; sum/difference proof two axes, double/half/multiple-angle sign and SC formulas, exact π/12 multiples, all product-to-sum, bounded optimization, matrix coordinate proof via polar, all 10 rotations ×10 new points plus dilation and matrix composition. P270 cot reciprocal domain and p276 missing quadrant clarified; Fig.11-28 p271 and p280 exercised visually.
+2. Tak terdefinisi,0,tak terdefinisi,1.
 
-All source families covered with original examples. Next Bab 11.2 analytic geometry; R1 chapter 11 coverage fully complete.
+3. $-3/4,-4/3$.
+
+4. $\cos =\varepsilon /\sqrt{5}, \sin =-2\varepsilon /\sqrt{5}, \varepsilon =\pm 1$.
+
+5. $x\ne \pi /2+k\pi ; \pi$.
+
+6. $\sec$ mengecualikan $\cos 0, \csc$ mengecualikan sin0; keduanya $(-\infty ,-1]\cup [1,\infty )$.
+
+7. Divide $\sin ^2+\cos ^2=1$ dengan $\cos ^2$ ketika $\cos$ tak nol.
+
+8. $50\sqrt{3}+1.7$.
+
+9. $M=(8,9), N=(13/2,12)$.
+
+10. Tidak, sinar menumbuk dinding kanan atau sudut meja terlebih dahulu; rumus untuk urutan yang ditentukan tidak berlaku lagi.
+
+11. $\cos(A+B)=\cos A\cos B-\sin A\sin B$; $\sin(A+B)=\sin A\cos B+\cos A\sin B$.
+
+12. $(\sqrt{6}-\sqrt{2})/4,(\sqrt{6}+\sqrt{2})/4$.
+
+13. $-(\sqrt{6}-\sqrt{2})/4$.
+
+14. $-24/25,-7/25$.
+
+15. $\sqrt{1/5},\sqrt{4/5}$, keduanya positif.
+
+16. sinus sudut setengah $-\sqrt{1/5}$, kosinus sudut setengah $+\sqrt{4/5}$.
+
+17. $3s-4s^3$.
+
+18. $(\sin 7x-\sin 3x)/2$.
+
+19. K pada $\theta =\pi /4$.
+
+20. $\begin{pmatrix}\sqrt{2}/2&-\sqrt{2}/2\\\sqrt{2}/2&\sqrt{2}/2\end{pmatrix}$.
+
+21. $(-5,-2)$.
+
+22. $(1,-\sqrt{3})$.
+
+23. $(9,-8)$.
+
+24. $\operatorname{diag}(2,-3)$, bukan isometri karena norma umumnya berubah.
+
+25. Terapkan identitas penjumlahan pada keempat entri, atau gunakan perubahan sudut polar $\theta\to\theta+\psi+\phi$. Rotasi dengan pusat yang sama komutatif, tetapi matriks umum belum tentu.
+
+
+**Audit:** seluruh R1 §§11.4–11.6 hlm.266–280 dan keluarga akhir telah dicakup: tan/cot/sec/csc domain, table semua bertanda kelipatan, grafik cabang, kemiringan, tan-known tanda pairs, model tinggi/jarak/balloon dan billiards 7 jarak plus general t dan sin dengan feasibility; penjumlahan/selisih bukti two sumbu, double/half/kelipatan sudut tanda dan SC formulas, eksak π/12 kelipatan, semua hasil kali menjadi jumlah, bounded optimization, matriks koordinat bukti via polar, semua 10 rotations ×10 new titik plus dilatasi dan matriks composition. P270 cot kebalikan domain dan p276 missing kuadran clarified; Fig.11-28 p271 dan p280 exercised visually.
+
+All sumber families covered dengan original examples. Next Bab 11.2 analytic geometry; R1 chapter 11 coverage fully lengkapi.
 
 #### Bab 11.2 — Geometri analitik: garis, parabola, elips dan hiperbola
 
-**Sumber:** R1 Bab 12 §§1–5 hlm.281–310 hingga Part Four. Bab ini mempertemukan teknik koordinat, persamaan kuadrat, transformasi dan trig dengan kurva sederhana. Semua source exercises 31 kelompok garis, 25 parabola/circle, 13 ellipse, 27 hyperbola dan delapan rotation groups dikembangkan menjadi variasi orisinal. Fokus sumber adalah grafik persamaan, bukan teori conic lengkap; kita tambahkan lokus fokus/directrix secara eksplisit untuk mempersiapkan Precalculus.
+**Sumber:** R1 Bab 12 §§1–5 hlm.281–310 hingga Part Four. Bab ini mempertemukan teknik koordinat, persamaan kuadrat, transformasi dan trig dengan kurva sederhana. Semua latihan sumber 31 kelompok garis, 25 parabola/lingkaran, 13 elips, 27 hiperbola dan delapan kelompok rotasi dikembangkan menjadi variasi orisinal. Fokus sumber adalah grafik persamaan, bukan teori conic lengkap; kita tambahkan lokus fokus/direktriks secara eksplisit untuk mempersiapkan Precalculus.
 
 ##### 1. Grafik adalah himpunan solusi, bukan goresan
 
@@ -53637,2534 +55640,4198 @@ All source families covered with original examples. Next Bab 11.2 analytic geome
 | Grafik | Yunani *graphein*, menggambar/menulis. | Himpunan titik yang memenuhi suatu aturan atau persamaan. |
 | Lokus | Latin *locus*, tempat. | Himpunan semua titik yang memenuhi kondisi tertentu. |
 | Konik (*conic*) | Yunani *kōnos*, kerucut. | Kurva standar yang dapat muncul sebagai irisan bidang dengan kerucut. Di sini mula-mula didefinisikan via persamaan. |
-| Parabola | Yunani *parabolē*, perbandingan/aplikasi. | Kurva kuadrat axis-aligned atau rotasinya; juga lokus ekuadistan fokus–directrix. |
-| Elips | Yunani *elleipsis*, kekurangan. | Mixed dilation circle, ekuivalen jumlah jarak dua fokus tetap untuk parameter tertentu. |
-| Hiperbola | Yunani *hyperbolē*, melampaui. | Kurva dua branch dari xy=c≠0 dalam bentuk rectangular, atau bentuk kanonik selisih kuadrat. |
-| Fokus | Latin *focus*, perapian/titik pusat. | Titik khusus dari karakterisasi jarak/optika. |
-| Directrix | Latin *dirigere*, mengarahkan. | Garis referensi dalam definisi lokus parabola. |
-| Sumbu mayor/minor | Latin *major* (lebih besar), *minor* (lebih kecil). | Dua diameter tegak lurus elips sepanjang axes utama; semi-axis panjang setengah diameternya. |
+| Parabola | Yunani *parabolē*, perbandingan/aplikasi. | Kurva kuadrat searah sumbu atau rotasinya; juga lokus ekuadistan fokus–direktriks. |
+| Elips | Yunani *elleipsis*, kekurangan. | Dilatasi tak seragam lingkaran, ekuivalen jumlah jarak dua fokus tetap untuk parameter tertentu. |
+| Hiperbola | Yunani *hyperbolē*, melampaui. | Kurva dua cabang dari xy=c≠0 dalam bentuk siku-siku, atau bentuk kanonik selisih kuadrat. |
+| Fokus | Latin *fokus*, perapian/titik pusat. | Titik khusus dari karakterisasi jarak/optika. |
+| Direktriks | Latin *dirigere*, mengarahkan. | Garis referensi dalam definisi lokus parabola. |
+| Sumbu mayor/minor | Latin *mayor* (lebih besar), *minor* (lebih kecil). | Dua diameter tegak lurus elips sepanjang sumbu utama; setengah sumbu panjang setengah diameternya. |
 | Asimtot | Yunani *asymptōtos*, tidak berimpit. | Garis yang selisih jaraknya menuju nol pada bagian ekstrem kurva tertentu. |
 
-Untuk expression F(x,y) dan konstanta c, grafik adalah $\{(x,y):F(x,y)=c\}$ di domain yang sah. Jika F berpenyebut x−2, domain mengeluarkan x=2; mengalikan equation dengan x−2 tidak memberi izin menambahkan titik terlarang. 
-Grafik equation bisa bukan grafik fungsi y=f(x): vertical line x=2, circle x²+y²=r², parabola sideways x=y² punya beberapa y bagi x tertentu. Itu bukan kegagalan grafik, hanya berbeda kategori. Untuk memverifikasi bentuk perlu dua arah: semua titik dari parameter memenuhi persamaan, dan setiap solusi dapat direpresentasikan pada bentuk yang diberikan. Plot sampel hanya pemeriksaan/ilustrasi, bukan bukti penuh.
+Grafik persamaan $F(x,y)=c$ adalah himpunan seluruh titik $(x,y)$ yang memenuhi persamaan tersebut dan domainnya. Misalnya jika F berpenyebut $x-2$, nilai $x=2$ dilarang. Mengalikan persamaan dengan $x-2$ tidak mengizinkan kita menambahkan titik terlarang.
+
+Grafik persamaan tidak harus berbentuk fungsi $y=f(x)$. Garis vertikal $x=2$ dan lingkaran $x^2+y^2=r^2$ dapat mempunyai beberapa ordinat y untuk satu x. Parabola mendatar $x=y^2$ juga demikian. Tidak ada kegagalan definisi: grafik persamaan dan grafik fungsi memang berbeda kategori.
+
+Untuk membuktikan suatu bentuk grafik, tunjukkan dua arah: setiap titik dari bentuk parametrik memenuhi persamaan, dan setiap titik yang memenuhi persamaan dapat diperoleh dari bentuk parametrik itu. Gambar beberapa titik berguna sebagai ilustrasi, tetapi bukan pembuktian lengkap.
 
 ##### 2. Garis: sintesis aljabar dan koordinat
 
-y=ax adalah {(x,ax)=x(1,a):x∈R}. Arah (1,a) nonzero, x semua real, maka garis melalui origin. Jika a>0, ketika bergerak ke kanan y bertambah (garis naik); jika a<0, y turun; a=0 horizontal. Untuk y=ax+b, ubah coordinate y'=y−b. Maka y'=ax; dalam coordinate asli image dari garis y=ax oleh T_(0,b), sehingga parallel (coincide jika b=0). Di y=−x, legs proyeksi horizontal/vertical sama panjang |x|, bukan kedua leg signed identik. 
+Persamaan $y=ax$ dapat ditulis sebagai titik parametrik $(x,ax)=x(1,a)$ untuk setiap x real. Karena vektor $(1,a)$ tak nol, grafiknya adalah garis melalui titik asal.
 
-Slope $m=(y_2-y_1)/(x_2-x_1)$ bila x2≠x1. Derivasi dari yi=mxi+b, kurangi. Jika order dibalik numerator dan denominator sama-sama berubah tanda, quotient tetap. Ini signed ratio, bukan sekadar panjang legs. Slope terkait tangent direction atan: vektor arah (1,m), jadi tanθ=m. Bentuk point-slope
+Jika $a>0$, garis naik ke kanan. Jika $a<0$, garis menurun. Jika a nol, garis horizontal. Bentuk $y=ax+b$ diperoleh dengan translasi vertikal sebesar b; garis baru sejajar dengan garis awal, dan berimpit jika b nol.
+
+Dalam $y=-x$, proyeksi horizontal dan vertikal sebuah titik mempunyai panjang sama $|x|$, tetapi koordinat bertandanya saling berlawanan.
+
+**Kemiringan.** Untuk dua titik berbeda $(x_1,y_1)$ dan $(x_2,y_2)$ dengan $x_2\ne x_1$, kemiringannya adalah
+
 
 ```math
-y-y_1=m(x-x_1)
+m=\frac{y_2-y_1}{x_2-x_1}.
 ```
 
-berlaku untuk semua x, termasuk x=x1. Bentuk quotient $(y-y_1)/(x-x_1)=m$ tidak mencakup anchor x=x1 kecuali dikembalikan ke cross-multiply form; jangan menghapus anchor dari line yang valid. Jika dua distinct points memiliki x sama, line vertical x=x1; slope tidak terdefinisi. Jika keduanya identik, tak cukup data line unik.
+Rumus diperoleh dengan mengurangkan dua persamaan $y_i=mx_i+b$. Jika urutan titik dibalik, pembilang dan penyebut sama-sama berubah tanda, sehingga hasil bagi tetap. Ini rasio bertanda, bukan sekadar rasio dua panjang.
 
-Contoh garis melalui (−2,5) dan (4,−1): m=−6/6=−1. Substitusi anchor y−5=−(x+2) ⇒y=−x+3. Uji (4,−1). Jika x=0, intercept y=3; jika y=0, x=3. Untuk line y=mx+b dan m=0, intercept x tidak ada jika b≠0, seluruh line coincide x-axis bila b=0. Axis y always intercept (0,b). Vertical x=c, intercept x=(c,0), y-intercept none if c≠0, seluruh line if c=0.
+Vektor arah $(1,m)$ menunjukkan hubungan dengan trigonometri: tangen sudut arah sama dengan m. Bentuk persamaan melalui titik acuan adalah
 
-Irrational coordinates bukan alasan mengubah ke decimal: line melalui (√2,3) dan (π,−1) memiliki m=−4/(π−√2), intercept b=3+4√2/(π−√2). Syarat π−√2 nonzero karena π>3>√2. Bentuk y−3=m(x−√2) just as exact, lebih ringkas. Contoh x1=−√3,x2=√3 dan y1=1,y2=7 ⇒m=6/(2√3)=√3. 
-Parametrik P+tD, D=(a,b)≠0 memberi slope b/a jika a≠0, tidak bergantung P. Bila a=0, vertical. Ini koheren dengan Bab 9.2 B normal equation: untuk Ax+By=C dengan B≠0, y=(C−Ax)/B, m=−A/B; B=0,A≠0 vertical x=C/A; A=B=0 menghasilkan seluruh plane atau empty, bukan line. 
 
-Parallel equality m1=m2; jika intercept berbeda, tiada solusi karena mx+b=mx+d memaksa b=d; jika sama, garis coincide. Jika slopes berbeda, persamaan (m1−m2)x=b2−b1 memberi tepat satu x dan y. Untuk general equations matriks dua ruas, gunakan eliminasi/2×2 determinant dari Bab 9.2 B; vertical cases direct substitution. 
-Contoh y=3x−2 dan y=−x+6: x=2,y=4. Contoh 2x−3y=1 dan x+y=4: dari x=4−y, 8−2y−3y=1 ⇒y=7/5,x=13/5. Uji kedua original equations. Jika 2x+4y=6 dan x+2y=3, sama line; jika second x+2y=4, parallel berbeda. 
-   
-Line–circle: untuk circle pusat (h,k),r>0 dan line y=mx+b, substitusi
+```math
+y-y_1=m(x-x_1).
+```
+
+Bentuk ini mencakup titik acuan $x=x_1$. Sebaliknya bentuk hasil bagi $(y-y_1)/(x-x_1)=m$ tidak terdefinisi di titik tersebut. Gunakan bentuk tanpa penyebut agar titik acuan tidak hilang.
+
+Jika kedua titik berbeda mempunyai x yang sama, garisnya vertikal $x=x_1$ dan kemiringannya tidak terdefinisi. Jika kedua titik identik, informasi itu tidak cukup menentukan satu garis.
+
+**Contoh.** Garis melalui $(-2,5)$ dan $(4,-1)$ mempunyai $m=-6/6=-1$. Substitusi titik pertama memberi $y-5=-(x+2)$, sehingga $y=-x+3$. Titik kedua memenuhi persamaan, dan titik potong kedua sumbu masing-masing $(0,3)$ dan $(3,0)$.
+
+Pada $y=mx+b$, titik potong sumbu y selalu $(0,b)$. Jika m nol, titik potong x tidak ada ketika b tak nol; jika keduanya nol, garis berimpit dengan sumbu x. Garis vertikal $x=c$ memotong sumbu x di $(c,0)$; ia tidak memotong sumbu y jika c tak nol, dan berimpit dengan sumbu y jika c nol.
+
+Koordinat irasional tidak perlu dibulatkan. Garis melalui $(\sqrt2,3)$ dan $(\pi,-1)$ mempunyai
+
+
+```math
+m=\frac{-4}{\pi-\sqrt2},\qquad b=3+\frac{4\sqrt2}{\pi-\sqrt2}.
+```
+
+Penyebut tak nol karena $\pi>3>\sqrt2$. Bentuk $y-3=m(x-\sqrt2)$ sama eksaknya. Garis melalui $(-\sqrt3,1)$ dan $(\sqrt3,7)$ mempunyai $m=6/(2\sqrt3)=\sqrt3$.
+
+Pada bentuk parametrik $P+tD$ dengan $D=(a,b)\ne0$, kemiringan $b/a$ jika $a\ne0$; jika a nol garis vertikal. Untuk persamaan umum $Ax+By=C$ dengan $B\ne0$, kemiringannya $-A/B$. Jika $B=0,A\ne0$, garis vertikal $x=C/A$. Jika A dan B nol, grafik adalah seluruh bidang atau kosong, bukan sebuah garis.
+
+**Perpotongan dua garis.** Jika kemiringan sama, kedua garis sejajar berbeda atau berimpit sesuai titik potong sumbu y. Jika berbeda, persamaan $(m_1-m_2)x=b_2-b_1$ menentukan tepat satu x, lalu y.
+
+Contoh $y=3x-2$ dan $y=-x+6$ berpotongan di $(2,4)$. Contoh lain, $2x-3y=1$ dan $x+y=4$: substitusi $x=4-y$ memberi $8-5y=1$, sehingga $(x,y)=(13/5,7/5)$. Periksa kedua persamaan asli.
+
+Persamaan $2x+4y=6$ dan $x+2y=3$ menyatakan garis yang sama. Jika persamaan kedua diganti dengan $x+2y=4$, garisnya sejajar berbeda.
+
+**Garis dan lingkaran.** Untuk lingkaran berpusat $(h,k)$ dengan $r>0$ dan garis $y=mx+b$, substitusi menghasilkan
+
 
 ```math
 (x-h)^2+(mx+b-k)^2=r^2.
 ```
 
-Expanded:
+Setelah diuraikan:
+
 
 ```math
 (1+m^2)x^2+[-2h+2m(b-k)]x+h^2+(b-k)^2-r^2=0.
 ```
 
-Leading coefficient >0. Jika discriminant Δ<0 tidak ada real points; Δ=0 satu (tangen); Δ>0 dua x distinct each yields y. Vertical line x=c substitusi (y−k)²=r²−(c−h)². 
-Contoh circle x²+y²=9, y=x+1 ⇒2x²+2x−8=0 ⇒x=(-1±√17)/2,y=(1±√17)/2 dengan tanda terkait. Circle radius2, line y=2 horizontal gives x=0 tangent. Line y=3 gives x²=−5, none. Untuk center (1,−2),r=3 dan line y=−2x+1, set X=x−1, Y=y+2; Y=−2X+1, X²+(−2X+1)²=9 ⇒5X²−4X−8=0, Δ176, X=(2±2√11)/5, x=1+X, y=−2x+1. Ini juga dapat diperoleh dari parametric intersection (9.2 B). 
-   
-![Slope dan perpotongan circle](books/basic-math/assets/analytic-lines-circle.svg)
+Koefisien utama positif. Diskriminan negatif berarti tidak ada titik real; nol berarti satu titik singgung; positif berarti dua x berbeda, masing-masing dengan y yang ditentukan garis. Untuk garis vertikal $x=c$ cukup selesaikan $(y-k)^2=r^2-(c-h)^2$.
+
+Contoh $x^2+y^2=9$ dan $y=x+1$ menghasilkan $2x^2+2x-8=0$, sehingga $x=(-1\pm\sqrt{17})/2$ dan $y=(1\pm\sqrt{17})/2$ dengan tanda terkait. Lingkaran berjari-jari 2 berpusat di asal menyinggung $y=2$ di $(0,2)$; garis $y=3$ tidak memotongnya.
+
+Untuk pusat $(1,-2)$ dan jari-jari 3, dengan garis $y=-2x+1$, tetapkan $X=x-1$ dan $Y=y+2$. Maka $Y=-2X+1$ dan $5X^2-4X-8=0$. Diskriminannya 176, sehingga $X=(2\pm2\sqrt{11})/5$. Kembali ke $x=1+X$, lalu hitung y dari garis asli.
+
+![Kemiringan dan perpotongan lingkaran](books/basic-math/assets/analytic-lines-circle.svg)
 
 ##### 3. Parabola: kuadrat, translasinya dan orientasi
 
-Grafik y=x², x real, y≥0, minimum (0,0), symmetric through y-axis karena (−x)²=x². **Bukan** y>0 untuk semua x; y=0 pada x=0 (R1 p292 perlu dibatasi). Untuk x≥0, square naik; untuk x≤0, turun menuju0 (jika x meningkat dari -4 ke -1, x² turun). Tabel −3,−2,−1,0,1,2,3 memberi 9,4,1,0,1,4,9.
-    
-Shift origin to (h,k), X=x−h,Y=y−k. Bentuk canonical Y=aX² dengan a≠0 berarti
+Grafik dasar $y=x^2$ mempunyai domain seluruh real, daerah hasil $y\ge0$, dan minimum $(0,0)$. Simetrinya terhadap sumbu y mengikuti $(-x)^2=x^2$.
+
+Perhatikan bahwa $y>0$ tidak berlaku pada x nol; itulah pembatas yang diperlukan pada pernyataan R1 hlm. 292. Jika x bertambah dari -4 ke -1, kuadratnya menurun. Pada x tidak negatif, kuadratnya meningkat. Untuk x=-3,-2,-1,0,1,2,3, nilai y adalah 9,4,1,0,1,4,9.
+
+Geser titik asal ke $(h,k)$ dengan $X=x-h$ dan $Y=y-k$. Bentuk kanonik $Y=aX^2$ dengan $a\ne0$ menjadi
+
 
 ```math
 y=k+a(x-h)^2.
 ```
 
-Vertex (h,k), axis x=h; a>0 opens upward, range y≥k; a<0 opens downward, range y≤k. Semakin besar |a|, untuk fixed horizontal offset, |y−k| lebih besar (lebih curam/sempit relatif axes). a=0 adalah horizontal line y=k, bukan parabola. Menukar x,y menghasilkan sideways form x=h+a(y−k)², membuka kanan/kiri tergantung a, axis y=k. Tidak selalu fungsi y(x); untuk (x−h)/a≥0 ada ± roots. 
-    
-Contoh y=−3(x+2)²+5, vertex (−2,5), symmetric vertical axis x=−2, opens down, points x=−3,−1 yield y=2. Input x=−2 minimum? bukan, maximum 5. Contoh x=1+2(y+3)², vertex (1,−3), opens right, axis y=−3, points y=−4/−2 give x=3. 
-   
-Melengkapi kuadrat: y=Ax²+Bx+C, A≠0. Faktor A:
+Titik puncaknya $(h,k)$ dan sumbu simetrinya $x=h$. Jika a positif, parabola membuka ke atas dan $y\ge k$; jika negatif, membuka ke bawah dan $y\le k$. Semakin besar $|a|$, semakin besar simpangan vertikal untuk simpangan horizontal yang tetap. Jika a nol, objeknya garis, bukan parabola.
+
+Tukar peran x dan y untuk memperoleh parabola mendatar $x=h+a(y-k)^2$. Ia membuka ke kanan atau kiri mengikuti tanda a, dengan sumbu $y=k$. Ini tidak selalu grafik fungsi y dari x karena satu x dapat memiliki dua y.
+
+Contoh $y=-3(x+2)^2+5$ mempunyai titik puncak $(-2,5)$ dan nilai maksimum 5, bukan minimum. Titik pada x=-3 dan x=-1 sama-sama mempunyai y=2. Contoh $x=1+2(y+3)^2$ mempunyai titik puncak $(1,-3)$, membuka ke kanan, dan untuk y=-4 atau y=-2 memberi x=3.
+
+**Melengkapi kuadrat.** Jika $y=Ax^2+Bx+C$ dengan $A\ne0$, maka
+
 
 ```math
 y=A\left(x+\frac{B}{2A}\right)^2+C-\frac{B^2}{4A}.
 ```
 
-h=−B/(2A),k=C−B²/(4A). Misal 3y−2x²+8x−5=0 ⇒3y=2(x−2)²−8+5=2(x−2)²−3 ⇒y+1=(2/3)(x−2)². Vertex(2,−1). Untuk x−2y²+6y−4=0 ⇒x=2(y−3/2)²−9/2+4=2(y−3/2)²−1/2, vertex (−1/2,3/2), horizontal. 
-   
-Circle completing square recap from 6.3: x²+y²+Dx+Ey+F=0 ⇒(x+D/2)²+(y+E/2)²=(D²+E²)/4−F. RHS>0 circle,=0 singleton,<0 empty. Exercises R1 §12.2 mix circle and parabola; identify type via squared terms, not guess from numbers. Example x²+y²+6x−4y−3=0 ⇒(x+3)²+(y−2)²=16; center(−3,2),r4. Example x²+y²−2y+2=0 ⇒x²+(y−1)²=−1: empty.
-   
-Intersection parabola–line for y=f(x) quadratic and y=mx+b: solve f(x)−mx−b=0, then y. Examples y=(x−1)²+1, y=2x ⇒x²−4x+2=0 →x=2±√2, y=4±2√2. y=x²,y=2x−1 ⇒(x−1)²=0 tangent (1,1); y=x²,y=−1 no real intersection. Horizontal parabola and nonvertical line: substitute y=mx+b into x=h+a(y−k)², results quadratic if m≠0. If m=0, y constant yields one x; vertical line may produce 0,1,2 y roots. 
+Titik puncak adalah $(-B/(2A),C-B^2/(4A))$. Misalnya $3y-2x^2+8x-5=0$ dapat disusun menjadi $y+1=(2/3)(x-2)^2$, sehingga titik puncaknya $(2,-1)$.
 
-###### Lokus fokus dan directrix (pendalaman)
+Untuk bentuk mendatar $x-2y^2+6y-4=0$, diperoleh $x=2(y-3/2)^2-1/2$ dan puncak $(-1/2,3/2)$.
 
-Untuk $y=k+(x-h)^2/(4p)$, p≠0, focus (h,k+p), directrix y=k−p. Set X=x−h,Y=y−k. Ekuasi jarak squared ke focus dan line:
+Lingkaran pun dapat dikenali dengan melengkapi dua kuadrat:
+
+
+```math
+x^2+y^2+Dx+Ey+F=0
+\iff (x+D/2)^2+(y+E/2)^2=(D^2+E^2)/4-F.
+```
+
+Jika ruas kanan positif, grafiknya lingkaran. Jika nol, satu titik; jika negatif, kosong. Contohnya $x^2+y^2+6x-4y-3=0$ memberi $(x+3)^2+(y-2)^2=16$, pusat $(-3,2)$ dan jari-jari 4. Sementara $x^2+y^2-2y+2=0$ memberi $x^2+(y-1)^2=-1$, yang mustahil secara real.
+
+**Perpotongan parabola dan garis.** Substitusi persamaan garis ke persamaan parabola, lalu selesaikan persamaan kuadrat yang dihasilkan.
+
+Contoh $y=(x-1)^2+1$ dan $y=2x$ memberi $x^2-4x+2=0$, sehingga $x=2\pm\sqrt2$ dan $y=4\pm2\sqrt2$. Garis $y=2x-1$ menyinggung $y=x^2$ di $(1,1)$ karena $(x-1)^2=0$. Garis $y=-1$ tidak memotong parabola dasar.
+
+Untuk parabola mendatar, substitusi $y=mx+b$ menghasilkan persamaan kuadrat jika $m\ne0$. Jika m nol, y tetap dan x tunggal. Garis vertikal dapat memberi nol, satu, atau dua ordinat.
+
+###### Lokus fokus dan garis direktriks (pendalaman)
+
+Ambil $y=k+(x-h)^2/(4p)$ dengan $p\ne0$. Fokusnya $(h,k+p)$, direktriksnya garis $y=k-p$. Dengan $X=x-h$ dan $Y=y-k$, persamaan kuadrat jarak titik ke fokus dan garis adalah
+
 
 ```math
 X^2+(Y-p)^2=(Y+p)^2\iff X^2=4pY.
 ```
 
-Kedua jarak nonnegative, square equality equivalent asli. Jadi lokus exactly parabola dengan a=1/(4p). Jika p<0, opens down. Sideways X=Y²/(4p) focus(h+p,k),directrix x=h−p. Contoh y=2x²: p=1/8, focus (0,1/8), directrix y=−1/8. Source p296 menyebut optical focus tanpa derivasi; kita tambahkan pembuktian jarak dan model di bawah.
+Kedua jarak tidak negatif, sehingga persamaan kuadrat jarak ekuivalen dengan kesamaan jarak asli. Jadi parabola persis lokus tersebut, dengan $a=1/(4p)$. Jika p negatif, parabola membuka ke bawah. Untuk bentuk mendatar $X=Y^2/(4p)$, fokusnya $(h+p,k)$ dan direktriksnya $x=h-p$.
 
-Model pantulan ideal: parabola horizontal Y²=4pX,p>0; parameter point P=(pt²,2pt), focus F=(p,0). Tangent direction D=(t,1) from algebraic tangent line $X=pt^{2}+t(Y-2pt)$ (substitusi yields $(Y-2pt)^2=0$ sebagai intersection tunggal), normal N=(1,−t).
+Contoh $y=2x^2$ memiliki $p=1/8$, fokus $(0,1/8)$ dan direktriks $y=-1/8$.
 
-Ray incoming horizontal from positive x toward mirror has direction I=(−1,0). Reflect direction across tangent line $I'=I-2(I\cdot N)/(N\cdot N)N$, giving $I'=((1-t^{2})/(1+t^{2}),-2t/(1+t^{2}))$. F−P=p(1−t²,−2t)=p(1+t²)I', positive scalar.
+**Pantulan ideal.** Untuk parabola mendatar $Y^2=4pX$, $p>0$, parameter titik dapat ditulis $P=(pt^2,2pt)$. Fokus F adalah $(p,0)$.
 
-Maka outgoing ray menuju focus. Ini hukum ideal geometric reflection, tanpa wave/material optics; parabola mirror can focus rays parallel axis, not every incoming horizontal ray regardless direction/side.
-   
+Garis singgung di P adalah $X=pt^2+t(Y-2pt)$. Substitusi ke persamaan parabola menghasilkan $(Y-2pt)^2=0$, sehingga perpotongannya tunggal. Arah garis singgung $D=(t,1)$ dan normal $N=(1,-t)$.
+
+Untuk sinar datang sejajar sumbu dari arah x positif, vektor arahnya $I=(-1,0)$. Rumus pemantulan terhadap garis singgung memberi
+
+
+```math
+I'=I-\frac{2(I\cdot N)}{N\cdot N}N
+=\left(\frac{1-t^2}{1+t^2},-\frac{2t}{1+t^2}\right).
+```
+
+Vektor dari P ke fokus adalah $F-P=p(1-t^2,-2t)=p(1+t^2)I'$. Faktor ini positif; maka sinar pantul menuju fokus. Pembahasan R1 hlm. 296 menyebut fenomena fokus optis; di sini kita memperoleh pembuktian berdasarkan hukum pemantulan ideal. Asumsi arah sinar datang penting, dan model ini tidak membahas sifat gelombang atau bahan cermin.
+
 ![Parabola dan lokasi fokus](books/basic-math/assets/analytic-parabola.svg)
 
-##### 4. Elips: mixed dilation dan persamaan kanonik
+##### 4. Elips: dilatasi campuran dan persamaan kanonik
 
-Mixed stretch F_ab(x,y)=(ax,by), a,b>0. Unit circle x²+y²=1 gives image (u,v) satisfying
+Mulailah dari lingkaran satuan $x^2+y^2=1$. Peregangan tak seragam $F_{a,b}(x,y)=(ax,by)$ dengan $a,b>0$ menghasilkan titik $(u,v)$ yang memenuhi
+
 
 ```math
 \frac{u^2}{a^2}+\frac{v^2}{b^2}=1.
 ```
 
-Converse: if (u,v) satisfies, choose x=u/a,y=v/b; then norm1 and F_ab(x,y)=(u,v). **Perbaikan cetak R1 p298:** pembuktian arah balik tercetak y=u/b (diverifikasi visual); benar y=v/b, karena v=by. Jika mengambil u/b, F_ab yields (u,u), salah kecuali u=v.
+Sebaliknya, jika $(u,v)$ memenuhi persamaan ini, pilih $x=u/a$ dan $y=v/b$. Maka titik awal berada di lingkaran satuan dan $F_{a,b}(x,y)=(u,v)$.
 
-Dua inklusi menjaga equality kurva. Jika a atau b=0, mixed image menjadi segment/point (bukan ellipse nondegenerate), karena inverse division by zero unavailable. Untuk a,b nonzero bertanda, shape uses absolute values, tetapi R1 memilih positive.
-   
-Translation center (h,k):
+Kedua arah menunjukkan kesamaan himpunan. Pada R1 hlm. 298 tercetak $y=u/b$ dalam arah balik; rumus yang benar $y=v/b$, karena $v=by$. Jika menggunakan u, titik keluarannya menjadi $(u,u)$, yang umumnya salah.
+
+Jika a atau b nol, hasil pemetaan menjadi ruas atau titik, bukan elips nondegenerat. Jika faktor bertanda tak nol digunakan, bentuknya bergantung nilai mutlak faktor.
+
+Translasi pusat ke $(h,k)$ memberi bentuk kanonik:
+
 
 ```math
 \frac{(x-h)^2}{a^2}+\frac{(y-k)^2}{b^2}=1.
 ```
 
-Extremities (h±a,k),(h,k±b), karena jika Y=0, X²/a²=1; jika X=0, Y²/b²=1. Dari sum nonnegative, |X|≤a,|Y|≤b; these extrema attained, center h,k is midpoint symmetry not point on boundary (sum0). If a=b circle radius a; if a>b major horizontal, if b>a major vertical. Full axis lengths2a,2b; denominator adalah kuadrat semi-axis, jangan membaca denom25 sebagai length25: a5. Parameter x=h+a cosθ,y=k+b sinθ; conversely normalize unit circle then choose θ, all points included.
+Titik ekstremnya $(h\pm a,k)$ dan $(h,k\pm b)$. Hal ini mengikuti dari persamaan dengan salah satu koordinat relatif nol serta batas $|x-h|\le a$ dan $|y-k|\le b$. Pusat elips tidak berada pada batas elips.
 
-Contoh $9(x+2)^2+4(y-1)^2=36$ ⇒$(x+2)^2/4+(y-1)^2/9=1$, center(−2,1), semi axes2,3; major vertical, endpoints (−4,1),(0,1),(−2,−2),(−2,4). Example $16x^{2}+25(y+1)^{2}=1$, a=1/4,b=1/5, center(0,−1); axis lengths1/2,2/5. 
-If general $Ax^{2}+By^{2}+Dx+Ey+F=0$ with A,B>0, complete squares separately; normalized RHS K>0 gives denominators K/A,K/B. K=0 singleton, K<0 empty. If A/B opposite signs hyperbola or pair lines; see later. 
-   
-Line intersection: y=mx+d, set X=x−h, Y=mX+(mh+d−k)=mX+e. Substitute
+Jika $a=b$, bentuknya lingkaran. Bila $a>b$, sumbu mayor horizontal; jika $b>a$, vertikal. Panjang kedua sumbu penuh adalah 2a dan 2b. Penyebut adalah kuadrat panjang setengah sumbu; misalnya penyebut 25 berarti panjang setengah sumbu 5.
 
-```math
-(1/a^2+m^2/b^2)X^2+(2me/b^2)X+(e^2/b^2-1)=0.
-```
+Bentuk parametrik yang mencakup semua titik elips adalah
 
-Use Δ classify and X→x=h+X,y=mx+d. Vertical line x=c yields 0/1/2 y depending normalized coordinate. Example ellipse x²/9+y²/4=1, line y=x. Then (1/9+1/4)x²=1 ⇒x²=36/13⇒x=y=±6/√13, same sign. Line x=3 yields y=0 tangent; line x=4 gives no solution. 
-   
-Focus property (extension): if a>b, let c=√(a²−b²) and F±=(±c,0). For P=(a cosθ,b sinθ), 
 
 ```math
-d(P,F_+)^2=(a\cos\theta-c)^2+b^2\sin^2\theta
-=a^2-2ac\cos\theta+c^2\cos^2\theta=(a-c\cos\theta)^2.
+x=h+a\cos\theta,\qquad y=k+b\sin\theta.
 ```
 
-Because a>c, sqrt= a−c cosθ. Other distance a+c cosθ. Sum=2a. Conversely if d_++d_-=2a, subtract squared distances to find d_-−d_+=2cx/a, hence d_+=a−cx/a, use squared equality d_+²=(a−cx/a)² and d_+²=(x−c)²+y². Equate and cancel −2cx: x²+c²+y²=a²+c²x²/a² ⇒ y²=(a²−c²)(1−x²/a²)=b²(1−x²/a²). Thus x²/a²+y²/b²=1 (for a>b>0; if c=0 circle). No sign ambiguity because distances known nonnegative. Translate/rotate if center/major axis different. 
-   
-![Elips dari mixed dilation](books/basic-math/assets/analytic-ellipse.svg)
+Untuk arah balik, bagi koordinat relatif dengan a dan b, lalu gunakan fakta setiap titik lingkaran satuan mempunyai arah sudut.
 
-##### 5. Hiperbola rectangular: reciprocal, domain dan asimtot
+Contoh $9(x+2)^2+4(y-1)^2=36$ menjadi $(x+2)^2/4+(y-1)^2/9=1$. Pusatnya $(-2,1)$, setengah sumbunya 2 dan 3, serta titik ekstremnya $(-4,1),(0,1),(-2,-2),(-2,4)$. Sumbu mayor vertikal.
 
-Untuk $xy=c$, c≠0, x dan y tidak boleh nol, sehingga ekuivalen y=c/x dengan domain x∈R\{0}. Jika c>0, sign x,y sama ⇒ branches QI,QIII. Jika c<0, signs opposite ⇒ QII,QIV. Fungsi odd: f(−x)=−f(x), symmetry origin.
+Contoh $16x^2+25(y+1)^2=1$ mempunyai $a=1/4$ dan $b=1/5$, pusat $(0,-1)$, dengan panjang sumbu penuh $1/2$ dan $2/5$.
 
-Karena xy symmetric under swap x,y, graph juga symmetric pada y=x; dengan central reflection, juga y=−x. Jika c=0, equation xy=0 berarti union axes x=0 atau y=0, bukan hyperbola nondegenerate, dan tidak ekuivalen y=0/x tanpa menjaga vertical branch. R1 menyatakan bentuk c number, kita tambahkan syarat yang perlu.
+Untuk persamaan umum $Ax^2+By^2+Dx+Ey+F=0$ dengan A,B positif, lengkapi dua kuadrat. Jika ruas kanan K positif, penyebutnya $K/A$ dan $K/B$. Jika K nol, satu titik; jika negatif, kosong. Koefisien kuadrat berlawanan tanda menuju hiperbola atau pasangan garis.
 
-Behavior: c>0, pada x>0, jika x bertambah maka c/x berkurang; pada x<0, untuk x1<x2<0, 1/x1 >1/x2 (misal −4<−2 ⇒−1/4>−1/2), juga strictly decreasing. Pada c<0 kebalikannya increasing setiap branch. Dekat x=0 dari kanan, magnitude c/x arbitrarily large; dari kiri sign opposite. Saat x→±∞, y→0 karena |c|/|x|→0. Jadi asimtot vertical x=0, horizontal y=0. Tidak menyatakan curve menyentuh axis di x infinity yang bukan titik real; kedua axes tidak pernah dicapai untuk c≠0.
+**Perpotongan dengan garis.** Untuk $y=mx+d$, gunakan $X=x-h$, $Y=mX+e$ dengan $e=mh+d-k$. Substitusi menghasilkan
 
-Translation center (h,k):
 
 ```math
-(x-h)(y-k)=c,\quad y=k+\frac{c}{x-h},\quad x\ne h.
+\left(\frac1{a^2}+\frac{m^2}{b^2}\right)X^2+\frac{2me}{b^2}X+\frac{e^2}{b^2}-1=0.
 ```
 
-Asymptotes x=h,y=k. Relative quadrants same sign properties. Center is intersection asymptotes, not on curve. Table example c=−6,h=2,k=−1: offsets X=−3,−2,−1,1,2,3; Y=c/X=2,3,6,−6,−3,−2; add center. Curve branches in relative II,IV. 
-General bilinear equation axy+bx+dy+e=0,a≠0:
-divide by a; $xy+(b/a)x+(d/a)y=-e/a$.
-Complete the rectangular product
+Gunakan diskriminan, kembalikan x melalui $x=h+X$, lalu hitung y. Untuk garis vertikal $x=c$, selesaikan kuadrat ordinat relatif dari persamaan elips.
+
+Contoh $x^2/9+y^2/4=1$ dan $y=x$ memberi $x^2=36/13$, sehingga $x=y=\pm6/\sqrt{13}$ dengan tanda yang sama. Garis $x=3$ menyinggung, garis $x=4$ tidak berpotongan.
+
+**Sifat fokus (pengembangan).** Jika $a>b$, definisikan $c=\sqrt{a^2-b^2}$ dan $F_\pm=(\pm c,0)$. Untuk $P=(a\cos\theta,b\sin\theta)$:
+
 
 ```math
-(x+d/a)(y+b/a)=bd/a^2-e/a.
+\begin{aligned}
+d(P,F_+)^2&=(a\cos\theta-c)^2+b^2\sin^2\theta\\
+&=a^2-2ac\cos\theta+c^2\cos^2\theta\\
+&=(a-c\cos\theta)^2.
+\end{aligned}
 ```
 
-Thus h=−d/a,k=−b/a,c=bd/a²−e/a. Example $2xy-6x+4y-10=0$: $(x+2)(y-3)=5-6=-1$. Center (−2,3), c negative, asymptotes x=−2,y=3. If c=0, pair lines. 
-   
-For rational form $y=(ax+b)/(cx+d), c\ne0$, domain cx+d≠0; perform division:
+Karena $a>c$, jaraknya $a-c\cos\theta$. Jarak ke fokus lain adalah $a+c\cos\theta$, sehingga jumlah kedua jarak 2a.
+
+Sebaliknya, jika $d_++d_-=2a$, selisih kuadrat kedua jarak adalah $4cx$. Jadi $d_--d_+=2cx/a$ dan $d_+=a-cx/a$. Kuadratkan bentuk yang terakhir dan samakan dengan $(x-c)^2+y^2$:
+
 
 ```math
-y=\frac a c+\frac{bc-ad}{c^2}\frac1{x+d/c}.
+(x-c)^2+y^2=(a-cx/a)^2.
 ```
 
-Check expansion: a/c + [(bc−ad)/c²]/(x+d/c) = [a(cx+d)+(bc−ad)]/[c(cx+d)] = (ax+b)/(cx+d). Center h=−d/c,k=a/c, product constant C=(bc−ad)/c². If C=0, constant y=k with hole x=h, not entire line, because original rational excludes h. If C≠0, curve rectangular hyperbola.
+Batalkan suku $-2cx$ pada kedua ruas. Diperoleh $y^2=(a^2-c^2)(1-x^2/a^2)=b^2(1-x^2/a^2)$. Ini tepat persamaan elips. Tidak ada masalah tanda karena kedua jarak telah diketahui tidak negatif. Jika c nol, kedua fokus berimpit dan grafik lingkaran.
 
-Example $y=(3x+7)/(x-2)=3+13/(x-2)$; h=2,k=3,C=13. Another $y=(-2x+1)/(x+4)=-2+9/(x+4)$, C=9. If denominator linear coefficient c=0 but d≠0, rational expression reduces line, not hyperbola. If c=d=0 undefined all inputs.
-   
-Line intersection with y=mx+b:
+Untuk pusat atau orientasi sumbu berbeda, terapkan translasi atau rotasi yang sesuai.
+
+![Elips dari dilatasi tak seragam](books/basic-math/assets/analytic-ellipse.svg)
+
+##### 5. Hiperbola siku-siku: fungsi resiprokal, domain dan asimtot
+
+Jika $xy=c$ dengan $c\ne0$, maka x dan y tidak nol. Persamaan ekuivalen dengan $y=c/x$ pada domain $x\ne0$.
+
+Bila c positif, x dan y bertanda sama; cabangnya berada di kuadran I dan III. Bila c negatif, tandanya berlawanan; cabang di II dan IV. Karena $f(-x)=-f(x)$, grafik simetris terhadap titik asal. Menukar x dengan y mempertahankan persamaan, sehingga juga simetris terhadap $y=x$ dan $y=-x$.
+
+Jika c nol, persamaan $xy=0$ menyatakan gabungan kedua sumbu, bukan hiperbola nondegenerat. Menulis $y=0/x$ saja akan menghilangkan sumbu vertikal.
+
+Untuk c positif, grafik menurun pada masing-masing cabang. Pada sisi negatif juga demikian: $-4<-2$ tetapi $-1/4>-1/2$. Untuk c negatif, masing-masing cabang meningkat.
+
+Ketika x mendekati nol dari kanan atau kiri, besar nilai $c/x$ tumbuh tak terbatas. Ketika $|x|$ menuju tak hingga, $|c|/|x|$ mendekati nol. Jadi asimtot vertikal adalah $x=0$, dan asimtot horizontal $y=0$. Kedua sumbu tidak pernah dicapai untuk c tak nol.
+
+Translasi pusat ke $(h,k)$ menghasilkan
+
 
 ```math
-(x-h)(mx+b-k)=c.
+(x-h)(y-k)=c,\qquad y=k+\frac{c}{x-h},\qquad x\ne h.
 ```
 
-Set X=x−h, e=mh+b−k: $mX^{2}+eX-c=0$. If m≠0, quadratic classify Δ=e²+4mc; since c≠0, root X=0 impossible. If m=0, equation eX=c: when e≠0 unique X, when e=0 no solution (horizontal asymptote). Vertical x=r similarly one point if r≠h, none if r=h. Example $(x-1)(y+2)=3,y=x+1$, X=x−1,Y=x+3=X+4; X²+4X−3=0 ⇒X=−2±√7, x=−1±√7, y=±√7, same sign. Example y=1/x with line y=−x gives x²=−1 no real. Line y=−x+2 gives x²−2x+1=0 tangent (1,1). 
-   
-Physical illustrative inverse relationship in R1 p303: magnitude scales like k/x on positive distance axis. Distance is nonnegative; if referring to both sides of origin x coordinate real but x≠0, distance is |x|, hence magnitude f=k/|x| for k>0, not negative force magnitude on left. A signed component with direction can instead be k/x for repulsive along x-axis (positive for x>0, negative for x<0).
+Asimtotnya $x=h$ dan $y=k$. Pusat adalah perpotongan kedua asimtot, bukan titik kurva.
 
-This distinction model quantity versus signed coordinate avoids interpreting a negative number as negative magnitude. No claim this inverse-distance physical law universally holds; source assumes a particular hypothetical model.
-   
-![Hiperbola reciprocal dan asimtot](books/basic-math/assets/analytic-reciprocal.svg)
+Contoh $c=-6,h=2,k=-1$. Untuk koordinat relatif $X=-3,-2,-1,1,2,3$, nilai $Y=c/X$ berturut-turut 2,3,6,-6,-3,-2. Tambahkan pusat untuk memperoleh titik asli. Cabangnya berada di kuadran relatif II dan IV.
+
+**Bentuk persamaan bilinear.** Jika $axy+bx+dy+e=0$ dengan $a\ne0$, bagi dengan a dan lengkapi hasil kali:
+
+
+```math
+(x+d/a)(y+b/a)=\frac{bd}{a^2}-\frac ea.
+```
+
+Maka $h=-d/a,k=-b/a$ dan $c=bd/a^2-e/a$. Misalnya $2xy-6x+4y-10=0$ menjadi $(x+2)(y-3)=-1$. Pusat $(-2,3)$, asimtot $x=-2,y=3$, dan c negatif. Jika c nol, bentuk ini menjadi pasangan garis.
+
+**Bentuk rasional.** Untuk $y=(ax+b)/(cx+d)$ dengan $c\ne0$, lakukan pembagian aljabar:
+
+
+```math
+y=\frac ac+\frac{bc-ad}{c^2}\frac1{x+d/c}.
+```
+
+Jika digabungkan kembali ke penyebut bersama, pembilangnya tepat $ax+b$. Pusatnya $h=-d/c,k=a/c$ dan konstanta hasil kali $C=(bc-ad)/c^2$.
+
+Bila C nol, grafik garis konstan dengan lubang di $x=h$, sebab domain asli tetap melarang nilai itu. Bila C tak nol, bentuknya hiperbola siku-siku. Contoh $(3x+7)/(x-2)=3+13/(x-2)$ dan $(-2x+1)/(x+4)=-2+9/(x+4)$.
+
+Jika c nol tetapi d tak nol, bentuk rasional menjadi garis. Jika c dan d nol, tidak terdefinisi untuk semua masukan.
+
+**Perpotongan dengan garis.** Untuk $y=mx+b$, tetapkan $X=x-h$, $e=mh+b-k$. Substitusi ke hiperbola memberi $mX^2+eX-c=0$. Jika m tak nol, diskriminannya $e^2+4mc$. Karena c tak nol, X=0 bukan akar.
+
+Jika m nol dan e tak nol, terdapat tepat satu X. Jika keduanya nol, garis adalah asimtot horizontal dan tidak memotong. Garis vertikal $x=r$ memotong di satu titik jika $r\ne h$, tidak memotong jika $r=h$.
+
+Contoh $(x-1)(y+2)=3$ dengan $y=x+1$ menghasilkan $X^2+4X-3=0$. Maka $X=-2\pm\sqrt7$, $x=-1\pm\sqrt7$, dan $y=\pm\sqrt7$ dengan tanda terkait. Untuk $y=1/x$, garis $y=-x$ tidak berpotongan karena $x^2=-1$. Garis $y=-x+2$ menyinggung di $(1,1)$.
+
+**Contoh besaran fisika hipotetis.** Pada model R1 hlm. 303, besar suatu besaran dianggap berbanding terbalik dengan jarak. Untuk koordinat x di kedua sisi titik asal, jarak adalah $|x|$, sehingga besar besaran adalah $k/|x|$ untuk k positif, bukan bilangan negatif.
+
+Komponen bertanda yang menyatakan arah dapat dimodelkan $k/x$ untuk arah radial menjauhi titik asal. Ini pembeda penting antara besar besaran dan komponen bertanda, bukan klaim bahwa semua besaran fisika mengikuti hukum invers jarak.
+
+![Hiperbola hasil kali tetap dan asimtot](books/basic-math/assets/analytic-reciprocal.svg)
 
 ##### 6. Rotasi hiperbola, selisih kuadrat, dan dilatasi
 
-Ambil H={(x,y):xy=c}, c≠0. Rotasi CCW π/4 around origin:
+Ambil hiperbola $xy=c$ dengan $c\ne0$. Rotasi sebesar $\pi/4$ berlawanan arah jarum jam terhadap titik asal memberi
+
 
 ```math
-u=(x-y)/\sqrt2,\qquad v=(x+y)/\sqrt2.
+u=\frac{x-y}{\sqrt2},\qquad v=\frac{x+y}{\sqrt2}.
 ```
 
-Then $v^{2}-u^{2}=((x+y)^{2}-(x-y)^{2})/2=2xy=2c$. This gives inclusion image⊆{v²−u²=2c}. Converse: given (u,v) satisfying v²−u²=2c, inverse rotation θ=−π/4 gives $x=(u+v)/\sqrt2,\ y=(v-u)/\sqrt2$; then xy=(v²−u²)/2=c. Substitution into forward matrix returns (u,v) exactly. Hence equality, not just one inclusion. 
-   
-Clockwise −π/4 gives u=(x+y)/√2,v=(−x+y)/√2, so $u^{2}-v^{2}=2c$. Rotasi 3π/4 gives same orientation sign as −π/4 (anggular separation π gives central reflection, original hyperbola centrally symmetric); equation u²−v²=2c. Rotasi −3π/4 gives same as +π/4: v²−u²=2c. Check via sin/cos signs or central reflection. 
-   
-If c>0, CCW gives vertical branches v=±√(u²+2c), vertices (0,±√(2c)), no u-axis intersection. If c<0, rewrite u²−v²=−2c>0, horizontal branches u=±√(v²−2c), vertices (±√(-2c),0). Asymptotes after rotation are u=v, u=−v, because x-axis maps to u=v and y-axis maps to u=−v. Can also derive $|\sqrt{u^2+K}-|u||=K/(\sqrt{u^2+K}+|u|)\to0$, proof actual gap. 
-   
-Example xy=7→v²−u²=14 (CCW), vertical vertices ±√14; xy=−5→v²−u²=−10 ⇔u²−v²=10 horizontal ±√10. Clockwise rotate xy=−5→u²−v²=−10 ⇔v²−u²=10 vertical. This handles all signs. If c=0, rotated pair axes become pair lines u=±v, not hyperbola.
+Kurangkan kuadrat kedua koordinat:
 
-Relation with uniform dilation r>0: if original xy=1, scaling coordinates (r x,r y) gives their product r²; conversely divide by r. Thus xy=c>0 is dilation by √c. For c<0 use xy=−1 then scale √|c|, or reflect one axis first. Rotation commutes with dilation about **same origin**:
 
 ```math
-R_\theta(rP)=rR_\theta(P),
+v^2-u^2=\frac{(x+y)^2-(x-y)^2}{2}=2xy=2c.
 ```
 
-because matrix action linear, factor r each component. Geometrically radius scaled and angle unchanged. If distinct centers, generally not commute. R1 theorem therefore rotating dilation r of xy=1 gives v²−u²=2r². To produce v²−u²=18, original xy=9; r=3. Factor2 is important. 
-   
-General axis-aligned hyperbola canonical $(u-h)^2/a^2-(v-k)^2/b^2=1$ with a,b>0 horizontal; vertical swap. Mixed dilation of rectangular diagonal difference curve yields different slopes asymptotes $(v-k)=\pm(b/a)(u-h)$. For horizontal branches vertices(h±a,k), no v-axis intersection through center. Focus property (extra): c=√(a²+b²); foci(h±c,k); difference of distances **absolute value**=2a. Show for right branch relative X≥a, $Y^{2}=b^{2}(X^{2}/a^{2}-1)$. Then
+Ini membuktikan setiap titik hasil rotasi memenuhi $v^2-u^2=2c$. Untuk membuktikan arah balik, gunakan invers rotasi:
+
 
 ```math
-d((X,Y),(c,0))^2=(cX/a-a)^2,\quad d((X,Y),(-c,0))^2=(cX/a+a)^2.
+x=\frac{u+v}{\sqrt2},\qquad y=\frac{v-u}{\sqrt2}.
 ```
 
-Since cX/a≥c>a, distances positive expressions, difference2a. Left branch swaps. Conversely, on the branch where d_-−d_+=2a, the difference of squares is 4cX, so (d_-+d_+)·2a=4cX ⇒ sum=2cX/a. Thus d_+=cX/a−a. Squaring and expanding (X−c)²+Y²=(cX/a−a)² cancels −2cX: Y²=(c²/a²−1)X²+a²−c²=b²(X²/a²−1). Therefore X²/a²−Y²/b²=1; since sum is nonnegative, X≥a. Other branch swaps foci/sign X. No confuse c focus distance with reciprocal constant c; denote f when needed. 
-   
-![Rotated reciprocal hyperbolas](books/basic-math/assets/analytic-rotated-hyperbola.svg)
-   
-##### 7. Unified classification and proof strategy
+Jika $v^2-u^2=2c$, maka $xy=(v^2-u^2)/2=c$. Substitusi balik dalam rotasi awal memberi $(u,v)$. Jadi himpunan hasil rotasi tepat sama dengan kurva persamaan selisih kuadrat tersebut.
 
-For equations with no xy cross term, after completing squares:
-- one variable squared plus one linear other ⇒ parabola if both coefficients nonzero;
-- equal same-sign quadratic coefficients after normalization ⇒ circle if RHS positive;
-- same sign distinct ⇒ ellipse if RHS positive;
-- opposite signs, nonzero constant ⇒ hyperbola (may rotate and scale);
-- zero RHS in same-sign ⇒ point (or empty if incompatible), in opposite signs ⇒ two intersecting lines;
-- if only linear terms ⇒ line (or whole/empty for all coeff zero).
-For pure xy cross term plus linear terms, factor to rectangular hyperbola or pair lines. General mixed xy and x²/y² can require rotational diagonalization (eigenvectors later Linear Algebra); do not claim all can be reduced by merely completing square separately. 
-   
-For graph tasks, list: (1) domain restrictions; (2) canonical form through equivalent, reversible transformations; (3) center/vertex/asymptotes/extrema depending type; (4) symmetry and shape; (5) sample points; (6) if intersection requested solve algebra and substitute **original** equations, not graph approximation alone; (7) recognize degeneracy and count real solutions. 
-   
-For all conic applications, our coordinate treatment does not demand understanding all optical details, orbital mechanics, or physics. Source intentionally introduces shapes before calculus. The formal relation to plane sections of cones and full classification of conics remains enrichment; knowledge here is enough to recognize common graph families and prove transforms.
-   
+Untuk rotasi $-\pi/4$, diperoleh $u=(x+y)/\sqrt2$ dan $v=(-x+y)/\sqrt2$, sehingga $u^2-v^2=2c$. Rotasi $3\pi/4$ memberi bentuk yang sama karena berbeda $\pi$ dari $-\pi/4$ dan hiperbola simetris terhadap titik asal. Rotasi $-3\pi/4$ memberi $v^2-u^2=2c$, sama dengan $\pi/4$.
+
+Bila c positif, rotasi $\pi/4$ memberi cabang vertikal $v=\pm\sqrt{u^2+2c}$ dengan titik puncak $(0,\pm\sqrt{2c})$. Tidak ada perpotongan sumbu u. Bila c negatif, tulis $u^2-v^2=-2c>0$; cabang horizontal dengan titik puncak $(\pm\sqrt{-2c},0)$.
+
+Asimtot yang telah dirotasikan adalah $u=v$ dan $u=-v$. Ini karena sumbu koordinat awal berubah menjadi kedua garis tersebut. Jarak pendekatan juga dapat dihitung, untuk $K>0$:
+
+
+```math
+\left|\sqrt{u^2+K}-|u|\right|=\frac{K}{\sqrt{u^2+K}+|u|}\longrightarrow0
+```
+
+ketika $|u|$ menuju tak hingga.
+
+Contoh $xy=7$ berotasi $\pi/4$ menjadi $v^2-u^2=14$ dengan puncak vertikal. Untuk $xy=-5$ hasilnya $u^2-v^2=10$ dengan puncak horizontal. Jika yang terakhir diputar $-\pi/4$, hasilnya $v^2-u^2=10$ dengan puncak vertikal. Untuk c nol, rotasi menghasilkan pasangan garis $u=\pm v$, bukan hiperbola.
+
+**Dilatasi seragam.** Dari $xy=1$, kalikan kedua koordinat dengan r positif. Hasil kali koordinat baru adalah $r^2$; sebaliknya bagi dahulu dengan r. Jadi $xy=c>0$ merupakan dilatasi dengan faktor $\sqrt c$. Untuk c negatif, mulai dari $xy=-1$ lalu gunakan $\sqrt{|c|}$, atau refleksikan salah satu sumbu terlebih dahulu.
+
+Rotasi dan dilatasi terhadap titik asal yang sama saling komutatif:
+
+
+```math
+R_\theta(rP)=rR_\theta(P).
+```
+
+Hal ini dapat dibuktikan dengan memfaktorkan r pada setiap komponen matriks. Secara geometris dilatasi mengubah panjang radial, rotasi mengubah arah; apabila pusatnya berbeda, keduanya tidak selalu komutatif.
+
+Oleh sebab itu dilatasi faktor r dari $xy=1$ lalu rotasi $\pi/4$ memberi $v^2-u^2=2r^2$. Untuk memperoleh $v^2-u^2=18$, pilih r=3 dan persamaan awal setelah dilatasi $xy=9$. Faktor dua tidak boleh hilang.
+
+**Bentuk umum searah sumbu.** Hiperbola horizontal dengan pusat $(h,k)$ mempunyai persamaan
+
+
+```math
+\frac{(u-h)^2}{a^2}-\frac{(v-k)^2}{b^2}=1,\qquad a,b>0.
+```
+
+Untuk bentuk vertikal, tukar peran dua koordinat. Bentuk ini dapat diperoleh dari dilatasi tak seragam kurva selisih kuadrat. Asimtot bentuk horizontal adalah $v-k=\pm(b/a)(u-h)$. Puncaknya $(h\pm a,k)$ dan tidak memotong sumbu vertikal relatif melalui pusat.
+
+**Sifat fokus (pengembangan).** Tetapkan $c=\sqrt{a^2+b^2}$ dan fokus relatif $(\pm c,0)$. Pada cabang kanan dengan $X\ge a$, gunakan
+
+
+```math
+Y^2=b^2(X^2/a^2-1).
+```
+
+Substitusi ke kuadrat jarak memberi
+
+
+```math
+d((X,Y),(c,0))^2=(cX/a-a)^2,\qquad
+d((X,Y),(-c,0))^2=(cX/a+a)^2.
+```
+
+Karena $cX/a\ge c>a$, kedua bentuk di dalam kuadrat positif. Selisih jarak adalah 2a. Cabang kiri menukar fokus, sehingga nilai mutlak selisih jarak selalu 2a.
+
+Sebaliknya, jika $d_--d_+=2a$, selisih kuadrat kedua jarak adalah $4cX$. Maka $(d_-+d_+)\cdot2a=4cX$ dan $d_+=cX/a-a$.
+
+Samakan $(X-c)^2+Y^2=(cX/a-a)^2$, lalu batalkan suku $-2cX$. Hasilnya $Y^2=b^2(X^2/a^2-1)$, tepat persamaan hiperbola. Syarat jarak tidak negatif dan persamaan memastikan $X\ge a$. Cabang lain diperoleh dengan menukar fokus dan tanda X. Jangan menyamakan c sebagai jarak fokus dengan konstanta hasil kali xy; keduanya parameter berbeda.
+
+![Hiperbola setelah rotasi](books/basic-math/assets/analytic-rotated-hyperbola.svg)
+
+##### 7. Klasifikasi terpadu dan strategi pembuktian
+
+Setelah melengkapi kuadrat dalam persamaan tanpa suku silang xy, kita dapat mengenali beberapa bentuk dasar:
+
+- Satu variabel berpangkat dua dan variabel lain linear, keduanya dengan koefisien tak nol: parabola.
+- Dua koefisien kuadrat bertanda sama, sama besar setelah normalisasi, dan ruas kanan positif: lingkaran.
+- Dua koefisien kuadrat bertanda sama yang berbeda ukuran, dengan ruas kanan positif: elips.
+- Koefisien kuadrat berlawanan tanda dan konstanta tidak nol: hiperbola.
+- Ruas kanan nol dengan kedua tanda sama menghasilkan satu titik; tanda berlawanan menghasilkan dua garis berpotongan.
+- Jika hanya ada suku linear, grafik garis, atau seluruh bidang/kosong bila semua koefisien variabel nol.
+
+Untuk suku silang xy disertai suku linear, lengkapi bentuk hasil kali agar terlihat hiperbola siku-siku atau pasangan garis. Persamaan yang mengandung xy sekaligus kuadrat x dan y dapat memerlukan rotasi untuk menghilangkan suku silang; teknik vektor eigen akan dijelaskan pada Aljabar Linear. Jadi tidak semua bentuk umum dapat diselesaikan dengan melengkapi kuadrat secara terpisah.
+
+Langkah kerja untuk sketsa grafik:
+
+1) Periksa domain dan larangan pembagian nol.
+2) Susun ke bentuk kanonik menggunakan transformasi yang ekuivalen dan dapat dibalik.
+3) Catat pusat, titik puncak, asimtot, atau titik ekstrem sesuai jenis kurva.
+4) Tentukan simetri dan bentuk cabangnya.
+5) Cari beberapa titik contoh.
+6) Jika diminta perpotongan, selesaikan persamaan aljabar dan periksa solusi pada persamaan asli.
+7) Kenali kasus degenerat dan jumlah solusi real.
+
+Pembahasan koordinat ini tidak memerlukan seluruh teori optika, mekanika orbit, atau irisan kerucut. R1 memperkenalkan bentuk grafik sebelum kalkulus. Hubungan formal dengan irisan kerucut dan klasifikasi umum merupakan pengembangan berikutnya.
+
 ##### 8. Latihan bertingkat
 
-1. Sketch y=-3x+(-8); slope, intersep.
-2. Sketch y=-2x+(-7); slope, intersep.
-3. Sketch y=-1x+(-6); slope, intersep.
-4. Sketch y=0x+(-5); slope, intersep.
-5. Sketch y=1x+(-4); slope, intersep.
-6. Sketch y=2x+(-3); slope, intersep.
-7. Sketch y=3x+(-2); slope, intersep.
-8. Sketch y=-3x+(-1); slope, intersep.
-9. Sketch y=-2x+(0); slope, intersep.
-10. Sketch y=-1x+(1); slope, intersep.
-11. Sketch y=0x+(2); slope, intersep.
-12. Sketch y=1x+(3); slope, intersep.
-13. Sketch y=2x+(4); slope, intersep.
-14. Sketch y=3x+(5); slope, intersep.
-15. Sketch y=-3x+(6); slope, intersep.
-16. Sketch y=-2x+(7); slope, intersep.
-17. Garis through (-8, -3) dan (-10, -2), cari slope dan persamaan.
-18. Garis through (-7, -2) dan (-8, 0), cari slope dan persamaan.
-19. Garis through (-6, -1) dan (-6, 2), cari slope dan persamaan.
-20. Garis through (-5, 0) dan (-4, 1), cari slope dan persamaan.
-21. Garis through (-4, 1) dan (-2, 3), cari slope dan persamaan.
-22. Garis through (-3, 2) dan (-5, 5), cari slope dan persamaan.
-23. Garis through (-2, -3) dan (-3, -2), cari slope dan persamaan.
-24. Garis through (-1, -2) dan (-1, 0), cari slope dan persamaan.
-25. Garis through (0, -1) dan (1, 2), cari slope dan persamaan.
-26. Garis through (1, 0) dan (3, 1), cari slope dan persamaan.
-27. Garis through (2, 1) dan (0, 3), cari slope dan persamaan.
-28. Garis through (3, 2) dan (2, 5), cari slope dan persamaan.
-29. Garis through (4, -3) dan (4, -2), cari slope dan persamaan.
-30. Garis through (5, -2) dan (6, 0), cari slope dan persamaan.
-31. Garis through (6, -1) dan (8, 2), cari slope dan persamaan.
-32. Garis through (7, 0) dan (5, 1), cari slope dan persamaan.
-33. Interseksi y=-2x+(-4), y=0x+(3).
-34. Interseksi y=-1x+(-3), y=1x+(2).
-35. Interseksi y=0x+(-2), y=2x+(1).
-36. Interseksi y=1x+(-1), y=3x+(0).
-37. Interseksi y=2x+(0), y=-3x+(-1).
-38. Interseksi y=-2x+(1), y=-2x+(-2).
-39. Interseksi y=-1x+(2), y=-1x+(-3).
-40. Interseksi y=0x+(3), y=0x+(3).
-41. Interseksi y=1x+(4), y=1x+(2).
-42. Interseksi y=2x+(5), y=2x+(1).
-43. Interseksi y=-2x+(6), y=3x+(0).
-44. Interseksi y=-1x+(7), y=-3x+(-1).
-45. Potong 1x+(2)y=-3 dan 3x+(-1)y=4.
-46. Potong 2x+(1)y=-2 dan 4x+(0)y=3.
-47. Potong 3x+(0)y=-1 dan 1x+(1)y=2.
-48. Potong 4x+(-1)y=0 dan 2x+(2)y=1.
-49. Potong 1x+(-2)y=1 dan 3x+(-1)y=0.
-50. Potong 2x+(2)y=2 dan 4x+(0)y=-1.
-51. Potong 3x+(1)y=3 dan 1x+(1)y=-2.
-52. Potong 4x+(0)y=-3 dan 2x+(2)y=-3.
-53. Potong 1x+(-1)y=-2 dan 3x+(-1)y=4.
-54. Potong 2x+(-2)y=-1 dan 4x+(0)y=3.
-55. Potong 3x+(2)y=0 dan 1x+(1)y=2.
-56. Potong 4x+(1)y=1 dan 2x+(2)y=1.
-57. Garis slope -2 through (-3, -2).
-58. Garis slope -1 through (-2, -1).
-59. Garis slope 0 through (-1, 0).
-60. Garis slope 1 through (0, 1).
-61. Garis slope 2 through (1, -2).
-62. Garis slope -2 through (2, -1).
-63. Garis slope -1 through (3, 0).
-64. Garis slope 0 through (4, 1).
-65. Sketch x=-3 dan y=-3; slope dan intersep.
-66. Sketch x=-2 dan y=-2; slope dan intersep.
-67. Sketch x=-1 dan y=-1; slope dan intersep.
-68. Sketch x=0 dan y=0; slope dan intersep.
-69. Sketch x=1 dan y=1; slope dan intersep.
-70. Sketch x=2 dan y=2; slope dan intersep.
-71. Slope through (√2,1),(√2,−3).
-72. Slope through (−√3,−2),(√3,4).
-73. Line through (π,3),(√2,−2).
-74. Line through (−1,√2),(2,−√2).
-75. Slope −1/3 through (√5,−2).
-76. Slope through (2,−5),(√7,−5).
-77. Sketch family y=(3/2)x+b for b∈{−4,−1,0,2,5}.
-78. Slope of (π,−2)+t(√3,1)?
-79. Slope of (√2,3)+t(0,−5)?
-80. Prove slope does not depend order points.
-81. Why point-slope form not quotient at anchor?
-82. Line y=-2x+(-3) with circle center (-2, -2),r=1, intersections.
-83. Line y=-1x+(-2) with circle center (-1, -1),r=2, intersections.
-84. Line y=0x+(-1) with circle center (0, 0),r=3, intersections.
-85. Line y=1x+(0) with circle center (1, 1),r=4, intersections.
-86. Line y=2x+(1) with circle center (-2, 2),r=1, intersections.
-87. Line y=-2x+(2) with circle center (-1, -2),r=2, intersections.
-88. Line y=-1x+(3) with circle center (0, -1),r=3, intersections.
-89. Line y=0x+(-3) with circle center (1, 0),r=4, intersections.
-90. Line y=1x+(-2) with circle center (-2, 1),r=1, intersections.
-91. Line y=2x+(-1) with circle center (-1, 2),r=2, intersections.
-92. Line y=-2x+(0) with circle center (0, -2),r=3, intersections.
-93. Line y=-1x+(1) with circle center (1, -1),r=4, intersections.
-94. Vertical x=-4 intersects circle center (-2, -4),r=1.
-95. Vertical x=-2 intersects circle center (-1, -3),r=2.
-96. Vertical x=0 intersects circle center (0, -2),r=3.
-97. Vertical x=2 intersects circle center (1, -1),r=4.
-98. Vertical x=4 intersects circle center (2, 0),r=1.
-99. Vertical x=-4 intersects circle center (-2, 1),r=2.
-100. Vertical x=-2 intersects circle center (-1, 2),r=3.
-101. Vertical x=0 intersects circle center (0, 3),r=4.
-102. Complete square y=1x²+(12)x+(34).
-103. Complete square y=-2x²+(-20)x+(-51).
-104. Complete square y=3x²+(24)x+(48).
-105. Complete square y=-4x²+(-24)x+(-35).
-106. Complete square y=1x²+(4)x+(6).
-107. Complete square y=-2x²+(-4)x+(-4).
-108. Complete square y=3x²+(0)x+(-1).
-109. Complete square y=-4x²+(8)x+(-4).
-110. Complete square y=1x²+(-4)x+(5).
-111. Complete square y=-2x²+(12)x+(-16).
-112. Complete square y=3x²+(-24)x+(46).
-113. Complete square y=-4x²+(40)x+(-101).
-114. Complete square y=1x²+(-12)x+(36).
-115. Complete square y=-2x²+(28)x+(-97).
-116. Complete square x=1y²+(4)y+(-1).
-117. Complete square x=-2y²+(-4)y+(-6).
-118. Complete square x=3y²+(0)y+(-3).
-119. Complete square x=-1y²+(2)y+(-3).
-120. Complete square x=2y²+(8)y+(7).
-121. Complete square x=-3y²+(-6)y+(-3).
-122. Complete square x=1y²+(0)y+(1).
-123. Complete square x=-2y²+(4)y+(0).
-124. Complete square x=3y²+(12)y+(15).
-125. Complete square x=-1y²+(-2)y+(3).
-126. Complete square x²+y²+(4)x+(8)y+(21)=0; classify.
-127. Complete square x²+y²+(2)x+(6)y+(10)=0; classify.
-128. Complete square x²+y²+(0)x+(4)y+(3)=0; classify.
-129. Complete square x²+y²+(-2)x+(2)y+(0)=0; classify.
-130. Complete square x²+y²+(-4)x+(0)y+(1)=0; classify.
-131. Complete square x²+y²+(4)x+(-2)y+(1)=0; classify.
-132. Complete square x²+y²+(2)x+(-4)y+(6)=0; classify.
-133. Complete square x²+y²+(0)x+(-6)y+(9)=0; classify.
-134. Complete square x²+y²+(-2)x+(-8)y+(16)=0; classify.
-135. Complete square x²+y²+(-4)x+(-10)y+(27)=0; classify.
-136. Parabola y=1(x−(-2))²+(-2), line y=-2x+(-5); intersection.
-137. Parabola y=-2(x−(-1))²+(-1), line y=-1x+(-4); intersection.
-138. Parabola y=3(x−(0))²+(0), line y=0x+(-3); intersection.
-139. Parabola y=-4(x−(1))²+(1), line y=1x+(-2); intersection.
-140. Parabola y=1(x−(-2))²+(2), line y=2x+(-1); intersection.
-141. Parabola y=-2(x−(-1))²+(-2), line y=-2x+(0); intersection.
-142. Parabola y=3(x−(0))²+(-1), line y=-1x+(1); intersection.
-143. Parabola y=-4(x−(1))²+(0), line y=0x+(2); intersection.
-144. Parabola y=1(x−(-2))²+(1), line y=1x+(3); intersection.
-145. Parabola y=-2(x−(-1))²+(2), line y=2x+(4); intersection.
-146. Parabola y=3(x−(0))²+(-2), line y=-2x+(5); intersection.
-147. Parabola y=-4(x−(1))²+(-1), line y=-1x+(6); intersection.
-148. Ellipse (x−(-1))²/1+(y−(-2))²/1=1; center, extrema and intersect y=-1x+(-3).
-149. Ellipse 4(x−(0))²+4(y−(-1))²=16; center, extrema and intersect y=0x+(-2).
-150. Ellipse (x−(1))²/9+(y−(0))²/9=1; center, extrema and intersect y=1x+(-1).
-151. Ellipse 16(x−(2))²+16(y−(1))²=256; center, extrema and intersect y=-1x+(0).
-152. Ellipse (x−(-1))²/1+(y−(2))²/25=1; center, extrema and intersect y=0x+(1).
-153. Ellipse 1(x−(0))²+4(y−(-2))²=4; center, extrema and intersect y=1x+(2).
-154. Ellipse (x−(1))²/9+(y−(-1))²/4=1; center, extrema and intersect y=-1x+(3).
-155. Ellipse 9(x−(2))²+16(y−(0))²=144; center, extrema and intersect y=0x+(-3).
-156. Ellipse (x−(-1))²/1+(y−(1))²/16=1; center, extrema and intersect y=1x+(-2).
-157. Ellipse 25(x−(0))²+4(y−(2))²=100; center, extrema and intersect y=-1x+(-1).
-158. Ellipse (x−(1))²/9+(y−(-2))²/1=1; center, extrema and intersect y=0x+(0).
-159. Ellipse 4(x−(2))²+16(y−(-1))²=64; center, extrema and intersect y=1x+(1).
-160. Graph 1x²+4y²=1.
-161. Graph 4x²+9y²=1.
-162. Graph 9x²+16y²=1.
-163. Graph 16x²+4y²=1.
-164. Graph 25x²+9y²=1.
-165. Graph 36x²+16y²=1.
-166. Sketch (x−(-3))(y−(-2))=1; center, asimtot, branches, domain; intersect y=x−3.
-167. Sketch y=-1+(-2)/(x−(-2)); center, asimtot, branches, domain; intersect y=x−3.
-168. Sketch xy+(0)x+(1)y+(-3)=0; center, asimtot, branches, domain; intersect y=x−3.
-169. Sketch y=(1x+(-4))/(x−(0)); center, asimtot, branches, domain; intersect y=x−3.
-170. Sketch (x−(1))(y−(2))=5; center, asimtot, branches, domain; intersect y=x−3.
-171. Sketch y=-2+(-6)/(x−(2)); center, asimtot, branches, domain; intersect y=x−3.
-172. Sketch xy+(1)x+(3)y+(-4)=0; center, asimtot, branches, domain; intersect y=x−3.
-173. Sketch y=(0x+(-1))/(x−(-2)); center, asimtot, branches, domain; intersect y=x−3.
-174. Sketch (x−(-1))(y−(1))=2; center, asimtot, branches, domain; intersect y=x−3.
-175. Sketch y=2+(-3)/(x−(0)); center, asimtot, branches, domain; intersect y=x−3.
-176. Sketch xy+(2)x+(-1)y+(-6)=0; center, asimtot, branches, domain; intersect y=x−3.
-177. Sketch y=(-1x+(-3))/(x−(2)); center, asimtot, branches, domain; intersect y=x−3.
-178. Sketch (x−(-3))(y−(0))=6; center, asimtot, branches, domain; intersect y=x−3.
-179. Sketch y=1+(-7)/(x−(-2)); center, asimtot, branches, domain; intersect y=x−3.
-180. Sketch xy+(-2)x+(1)y+(-3)=0; center, asimtot, branches, domain; intersect y=x−3.
-181. Sketch y=(-2x+(-2))/(x−(0)); center, asimtot, branches, domain; intersect y=x−3.
-182. Sketch (x−(1))(y−(-1))=3; center, asimtot, branches, domain; intersect y=x−3.
-183. Sketch y=0+(-4)/(x−(2)); center, asimtot, branches, domain; intersect y=x−3.
-184. Sketch xy+(-1)x+(3)y+(-8)=0; center, asimtot, branches, domain; intersect y=x−3.
-185. Sketch y=(2x+(-2))/(x−(-2)); center, asimtot, branches, domain; intersect y=x−3.
-186. Sketch (x−(-1))(y−(-2))=7; center, asimtot, branches, domain; intersect y=x−3.
-187. Sketch y=-1+(-1)/(x−(0)); center, asimtot, branches, domain; intersect y=x−3.
-188. Sketch xy+(0)x+(-1)y+(-2)=0; center, asimtot, branches, domain; intersect y=x−3.
-189. Sketch y=(1x+(-5))/(x−(2)); center, asimtot, branches, domain; intersect y=x−3.
-190. Sketch (x−(-3))(y−(2))=4; center, asimtot, branches, domain; intersect y=x−3.
-191. Sketch y=-2+(-5)/(x−(-2)); center, asimtot, branches, domain; intersect y=x−3.
-192. Ubah y=(-4x+(-2))/(1x+(-2)) ke canonical.
-193. Ubah y=(-3x+(-1))/(2x+(-1)) ke canonical.
-194. Ubah y=(-2x+(0))/(3x+(0)) ke canonical.
-195. Ubah y=(-1x+(1))/(1x+(1)) ke canonical.
-196. Ubah y=(0x+(2))/(2x+(-2)) ke canonical.
-197. Ubah y=(1x+(-2))/(3x+(-1)) ke canonical.
-198. Ubah y=(2x+(-1))/(1x+(0)) ke canonical.
-199. Ubah y=(3x+(0))/(2x+(1)) ke canonical.
-200. Rotate xy=2 by π/4. Equation and vertices.
-201. Rotate xy=-3 by −π/4. Equation and vertices.
-202. Rotate xy=4 by 3·π/4. Equation and vertices.
-203. Rotate xy=-5 by -3·π/4. Equation and vertices.
-204. Rotate xy=6 by π/4. Equation and vertices.
-205. Rotate xy=-7 by −π/4. Equation and vertices.
-206. Rotate xy=8 by 3·π/4. Equation and vertices.
-207. Rotate xy=-9 by -3·π/4. Equation and vertices.
-208. Rotate xy=10 by π/4. Equation and vertices.
-209. Rotate xy=-11 by −π/4. Equation and vertices.
-210. Rotate xy=12 by 3·π/4. Equation and vertices.
-211. Rotate xy=-13 by -3·π/4. Equation and vertices.
-212. Graph equation F(x,y)=c: bagaimana buktikan two set inclusions?
-213. Apakah vertical line grafik fungsi y(x)?
-214. x² positive for all x?
-215. Parabola a=0 in y=k+a(x−h)²?
-216. Definisi focus/directrix equation y=x²/(4p) dari distance?
-217. Parabola x=2(y−1)²−3, focus and directrix.
-218. Buktikan parabola mirror horizontal mengarah parallel incoming ray menuju focus ideal.
-219. Buktikan image mixed stretch circle exactly ellipse.
-220. Mengapa y=u/b converse source tidak tepat?
-221. Ellipse a=2,b=5; major axis?
-222. Jika a=b=4 center(3,1), ellipse type?
-223. Jika mixed dilation b=0, apakah ellipse?
-224. Focus property horizontal ellipse a=5,b=3.
-225. xy=0 graph?
-226. Rational (2x−6)/(x−3) graph and hole?
-227. Bukti |c/x|→0 as |x|→∞.
-228. Physical magnitude reciprocal distance on both sides of origin?
-229. Derive rotated hyperbola with inverse proof.
-230. Dilation factor to turn xy=1 into xy=12?
-231. Do rotation and dilation commute?
-232. Horizontal hyperbola x²/4−y²/9=1 vertices and asymptotes.
-233. Horizontal hyperbola x²/9−y²/16=1 foci and distance difference.
-234. Equation x²−y²=0 means?
-235. Equation 2x²+3y²=0 means?
-236. Equation x²+y²=−3 graph?
-237. Graph of line and circle exact intersection method?
+1. Sketsakan $y=-3x+(-8)$; kemiringan, intersep.
+
+2. Sketsakan $y=-2x+(-7)$; kemiringan, intersep.
+
+3. Sketsakan $y=-1x+(-6)$; kemiringan, intersep.
+
+4. Sketsakan $y=0x+(-5)$; kemiringan, intersep.
+
+5. Sketsakan $y=1x+(-4)$; kemiringan, intersep.
+
+6. Sketsakan $y=2x+(-3)$; kemiringan, intersep.
+
+7. Sketsakan $y=3x+(-2)$; kemiringan, intersep.
+
+8. Sketsakan $y=-3x+(-1)$; kemiringan, intersep.
+
+9. Sketsakan $y=-2x+(0)$; kemiringan, intersep.
+
+10. Sketsakan $y=-1x+(1)$; kemiringan, intersep.
+
+11. Sketsakan $y=0x+(2)$; kemiringan, intersep.
+
+12. Sketsakan $y=1x+(3)$; kemiringan, intersep.
+
+13. Sketsakan $y=2x+(4)$; kemiringan, intersep.
+
+14. Sketsakan $y=3x+(5)$; kemiringan, intersep.
+
+15. Sketsakan $y=-3x+(6)$; kemiringan, intersep.
+
+16. Sketsakan $y=-2x+(7)$; kemiringan, intersep.
+
+17. Garis melalui $(-8, -3)$ dan $(-10, -2)$, cari kemiringan dan persamaan.
+
+18. Garis melalui $(-7, -2)$ dan $(-8, 0)$, cari kemiringan dan persamaan.
+
+19. Garis melalui $(-6, -1)$ dan $(-6, 2)$, cari kemiringan dan persamaan.
+
+20. Garis melalui $(-5, 0)$ dan $(-4, 1)$, cari kemiringan dan persamaan.
+
+21. Garis melalui $(-4, 1)$ dan $(-2, 3)$, cari kemiringan dan persamaan.
+
+22. Garis melalui $(-3, 2)$ dan $(-5, 5)$, cari kemiringan dan persamaan.
+
+23. Garis melalui $(-2, -3)$ dan $(-3, -2)$, cari kemiringan dan persamaan.
+
+24. Garis melalui $(-1, -2)$ dan $(-1, 0)$, cari kemiringan dan persamaan.
+
+25. Garis melalui $(0, -1)$ dan $(1, 2)$, cari kemiringan dan persamaan.
+
+26. Garis melalui $(1, 0)$ dan $(3, 1)$, cari kemiringan dan persamaan.
+
+27. Garis melalui $(2, 1)$ dan $(0, 3)$, cari kemiringan dan persamaan.
+
+28. Garis melalui $(3, 2)$ dan $(2, 5)$, cari kemiringan dan persamaan.
+
+29. Garis melalui $(4, -3)$ dan $(4, -2)$, cari kemiringan dan persamaan.
+
+30. Garis melalui $(5, -2)$ dan $(6, 0)$, cari kemiringan dan persamaan.
+
+31. Garis melalui $(6, -1)$ dan $(8, 2)$, cari kemiringan dan persamaan.
+
+32. Garis melalui $(7, 0)$ dan $(5, 1)$, cari kemiringan dan persamaan.
+
+33. Interseksi $y=-2x+(-4), y=0x+(3)$.
+
+34. Interseksi $y=-1x+(-3), y=1x+(2)$.
+
+35. Interseksi $y=0x+(-2), y=2x+(1)$.
+
+36. Interseksi $y=1x+(-1), y=3x+(0)$.
+
+37. Interseksi $y=2x+(0), y=-3x+(-1)$.
+
+38. Interseksi $y=-2x+(1), y=-2x+(-2)$.
+
+39. Interseksi $y=-1x+(2), y=-1x+(-3)$.
+
+40. Interseksi $y=0x+(3), y=0x+(3)$.
+
+41. Interseksi $y=1x+(4), y=1x+(2)$.
+
+42. Interseksi $y=2x+(5), y=2x+(1)$.
+
+43. Interseksi $y=-2x+(6), y=3x+(0)$.
+
+44. Interseksi $y=-1x+(7), y=-3x+(-1)$.
+
+45. Potong $1x+(2)y=-3$ dan $3x+(-1)y=4$.
+
+46. Potong $2x+(1)y=-2$ dan $4x+(0)y=3$.
+
+47. Potong $3x+(0)y=-1$ dan $1x+(1)y=2$.
+
+48. Potong $4x+(-1)y=0$ dan $2x+(2)y=1$.
+
+49. Potong $1x+(-2)y=1$ dan $3x+(-1)y=0$.
+
+50. Potong $2x+(2)y=2$ dan $4x+(0)y=-1$.
+
+51. Potong $3x+(1)y=3$ dan $1x+(1)y=-2$.
+
+52. Potong $4x+(0)y=-3$ dan $2x+(2)y=-3$.
+
+53. Potong $1x+(-1)y=-2$ dan $3x+(-1)y=4$.
+
+54. Potong $2x+(-2)y=-1$ dan $4x+(0)y=3$.
+
+55. Potong $3x+(2)y=0$ dan $1x+(1)y=2$.
+
+56. Potong $4x+(1)y=1$ dan $2x+(2)y=1$.
+
+57. Garis kemiringan $-2$ melalui $(-3, -2)$.
+
+58. Garis kemiringan $-1$ melalui $(-2, -1)$.
+
+59. Garis kemiringan 0 melalui $(-1, 0)$.
+
+60. Garis kemiringan 1 melalui $(0, 1)$.
+
+61. Garis kemiringan 2 melalui $(1, -2)$.
+
+62. Garis kemiringan $-2$ melalui $(2, -1)$.
+
+63. Garis kemiringan $-1$ melalui $(3, 0)$.
+
+64. Garis kemiringan 0 melalui $(4, 1)$.
+
+65. Sketsakan $x=-3$ dan $y=-3$; kemiringan dan intersep.
+
+66. Sketsakan $x=-2$ dan $y=-2$; kemiringan dan intersep.
+
+67. Sketsakan $x=-1$ dan $y=-1$; kemiringan dan intersep.
+
+68. Sketsakan $x=0$ dan $y=0$; kemiringan dan intersep.
+
+69. Sketsakan $x=1$ dan $y=1$; kemiringan dan intersep.
+
+70. Sketsakan $x=2$ dan $y=2$; kemiringan dan intersep.
+
+71. Kemiringan melalui $(\sqrt{2},1),(\sqrt{2},-3)$.
+
+72. Kemiringan melalui $(-\sqrt{3},-2),(\sqrt{3},4)$.
+
+73. Garis melalui $(\pi ,3),(\sqrt{2},-2)$.
+
+74. Garis melalui $(-1,\sqrt{2}),(2,-\sqrt{2})$.
+
+75. Kemiringan $-1/3$ melalui $(\sqrt{5},-2)$.
+
+76. Kemiringan melalui $(2,-5),(\sqrt{7},-5)$.
+
+77. Sketsakan kelompok $y=(3/2)x+b$ untuk $b\in {-4,-1,0,2,5}$.
+
+78. Kemiringan dari $(\pi ,-2)+t(\sqrt{3},1)$?
+
+79. Kemiringan dari $(\sqrt{2},3)+t(0,-5)$?
+
+80. Buktikan kemiringan memang bukan depend order titik.
+
+81. Mengapa bentuk persamaan titik-kemiringan bukan hasil bagi pada titik acuan?
+
+82. Garis $y=-2x+(-3)$ dengan pusat lingkaran $(-2, -2),r=1$, titik perpotongan.
+
+83. Garis $y=-1x+(-2)$ dengan pusat lingkaran $(-1, -1),r=2$, titik perpotongan.
+
+84. Garis $y=0x+(-1)$ dengan pusat lingkaran $(0, 0),r=3$, titik perpotongan.
+
+85. Garis $y=1x+(0)$ dengan pusat lingkaran $(1, 1),r=4$, titik perpotongan.
+
+86. Garis $y=2x+(1)$ dengan pusat lingkaran $(-2, 2),r=1$, titik perpotongan.
+
+87. Garis $y=-2x+(2)$ dengan pusat lingkaran $(-1, -2),r=2$, titik perpotongan.
+
+88. Garis $y=-1x+(3)$ dengan pusat lingkaran $(0, -1),r=3$, titik perpotongan.
+
+89. Garis $y=0x+(-3)$ dengan pusat lingkaran $(1, 0),r=4$, titik perpotongan.
+
+90. Garis $y=1x+(-2)$ dengan pusat lingkaran $(-2, 1),r=1$, titik perpotongan.
+
+91. Garis $y=2x+(-1)$ dengan pusat lingkaran $(-1, 2),r=2$, titik perpotongan.
+
+92. Garis $y=-2x+(0)$ dengan pusat lingkaran $(0, -2),r=3$, titik perpotongan.
+
+93. Garis $y=-1x+(1)$ dengan pusat lingkaran $(1, -1),r=4$, titik perpotongan.
+
+94. Vertical $x=-4$ memotong pusat lingkaran $(-2, -4),r=1$.
+
+95. Vertical $x=-2$ memotong pusat lingkaran $(-1, -3),r=2$.
+
+96. Vertical $x=0$ memotong pusat lingkaran $(0, -2),r=3$.
+
+97. Vertical $x=2$ memotong pusat lingkaran $(1, -1),r=4$.
+
+98. Vertical $x=4$ memotong pusat lingkaran $(2, 0),r=1$.
+
+99. Vertical $x=-4$ memotong pusat lingkaran $(-2, 1),r=2$.
+
+100. Vertical $x=-2$ memotong pusat lingkaran $(-1, 2),r=3$.
+
+101. Vertical $x=0$ memotong pusat lingkaran $(0, 3),r=4$.
+
+102. Lengkapi kuadrat $y=1x^2+(12)x+(34)$.
+
+103. Lengkapi kuadrat $y=-2x^2+(-20)x+(-51)$.
+
+104. Lengkapi kuadrat $y=3x^2+(24)x+(48)$.
+
+105. Lengkapi kuadrat $y=-4x^2+(-24)x+(-35)$.
+
+106. Lengkapi kuadrat $y=1x^2+(4)x+(6)$.
+
+107. Lengkapi kuadrat $y=-2x^2+(-4)x+(-4)$.
+
+108. Lengkapi kuadrat $y=3x^2+(0)x+(-1)$.
+
+109. Lengkapi kuadrat $y=-4x^2+(8)x+(-4)$.
+
+110. Lengkapi kuadrat $y=1x^2+(-4)x+(5)$.
+
+111. Lengkapi kuadrat $y=-2x^2+(12)x+(-16)$.
+
+112. Lengkapi kuadrat $y=3x^2+(-24)x+(46)$.
+
+113. Lengkapi kuadrat $y=-4x^2+(40)x+(-101)$.
+
+114. Lengkapi kuadrat $y=1x^2+(-12)x+(36)$.
+
+115. Lengkapi kuadrat $y=-2x^2+(28)x+(-97)$.
+
+116. Lengkapi kuadrat $x=1y^2+(4)y+(-1)$.
+
+117. Lengkapi kuadrat $x=-2y^2+(-4)y+(-6)$.
+
+118. Lengkapi kuadrat $x=3y^2+(0)y+(-3)$.
+
+119. Lengkapi kuadrat $x=-1y^2+(2)y+(-3)$.
+
+120. Lengkapi kuadrat $x=2y^2+(8)y+(7)$.
+
+121. Lengkapi kuadrat $x=-3y^2+(-6)y+(-3)$.
+
+122. Lengkapi kuadrat $x=1y^2+(0)y+(1)$.
+
+123. Lengkapi kuadrat $x=-2y^2+(4)y+(0)$.
+
+124. Lengkapi kuadrat $x=3y^2+(12)y+(15)$.
+
+125. Lengkapi kuadrat $x=-1y^2+(-2)y+(3)$.
+
+126. Lengkapi kuadrat $x^2+y^2+(4)x+(8)y+(21)=0$; klasifikasikan.
+
+127. Lengkapi kuadrat $x^2+y^2+(2)x+(6)y+(10)=0$; klasifikasikan.
+
+128. Lengkapi kuadrat $x^2+y^2+(0)x+(4)y+(3)=0$; klasifikasikan.
+
+129. Lengkapi kuadrat $x^2+y^2+(-2)x+(2)y+(0)=0$; klasifikasikan.
+
+130. Lengkapi kuadrat $x^2+y^2+(-4)x+(0)y+(1)=0$; klasifikasikan.
+
+131. Lengkapi kuadrat $x^2+y^2+(4)x+(-2)y+(1)=0$; klasifikasikan.
+
+132. Lengkapi kuadrat $x^2+y^2+(2)x+(-4)y+(6)=0$; klasifikasikan.
+
+133. Lengkapi kuadrat $x^2+y^2+(0)x+(-6)y+(9)=0$; klasifikasikan.
+
+134. Lengkapi kuadrat $x^2+y^2+(-2)x+(-8)y+(16)=0$; klasifikasikan.
+
+135. Lengkapi kuadrat $x^2+y^2+(-4)x+(-10)y+(27)=0$; klasifikasikan.
+
+136. Parabola $y=1(x-(-2))^2+(-2)$, garis $y=-2x+(-5)$; perpotongan.
+
+137. Parabola $y=-2(x-(-1))^2+(-1)$, garis $y=-1x+(-4)$; perpotongan.
+
+138. Parabola $y=3(x-(0))^2+(0)$, garis $y=0x+(-3)$; perpotongan.
+
+139. Parabola $y=-4(x-(1))^2+(1)$, garis $y=1x+(-2)$; perpotongan.
+
+140. Parabola $y=1(x-(-2))^2+(2)$, garis $y=2x+(-1)$; perpotongan.
+
+141. Parabola $y=-2(x-(-1))^2+(-2)$, garis $y=-2x+(0)$; perpotongan.
+
+142. Parabola $y=3(x-(0))^2+(-1)$, garis $y=-1x+(1)$; perpotongan.
+
+143. Parabola $y=-4(x-(1))^2+(0)$, garis $y=0x+(2)$; perpotongan.
+
+144. Parabola $y=1(x-(-2))^2+(1)$, garis $y=1x+(3)$; perpotongan.
+
+145. Parabola $y=-2(x-(-1))^2+(2)$, garis $y=2x+(4)$; perpotongan.
+
+146. Parabola $y=3(x-(0))^2+(-2)$, garis $y=-2x+(5)$; perpotongan.
+
+147. Parabola $y=-4(x-(1))^2+(-1)$, garis $y=-1x+(6)$; perpotongan.
+
+148. Elips $(x-(-1))^2/1+(y-(-2))^2/1=1$; pusat, titik ekstrem dan potong $y=-1x+(-3)$.
+
+149. Elips $4(x-(0))^2+4(y-(-1))^2=16$; pusat, titik ekstrem dan potong $y=0x+(-2)$.
+
+150. Elips $(x-(1))^2/9+(y-(0))^2/9=1$; pusat, titik ekstrem dan potong $y=1x+(-1)$.
+
+151. Elips $16(x-(2))^2+16(y-(1))^2=256$; pusat, titik ekstrem dan potong $y=-1x+(0)$.
+
+152. Elips $(x-(-1))^2/1+(y-(2))^2/25=1$; pusat, titik ekstrem dan potong $y=0x+(1)$.
+
+153. Elips $1(x-(0))^2+4(y-(-2))^2=4$; pusat, titik ekstrem dan potong $y=1x+(2)$.
+
+154. Elips $(x-(1))^2/9+(y-(-1))^2/4=1$; pusat, titik ekstrem dan potong $y=-1x+(3)$.
+
+155. Elips $9(x-(2))^2+16(y-(0))^2=144$; pusat, titik ekstrem dan potong $y=0x+(-3)$.
+
+156. Elips $(x-(-1))^2/1+(y-(1))^2/16=1$; pusat, titik ekstrem dan potong $y=1x+(-2)$.
+
+157. Elips $25(x-(0))^2+4(y-(2))^2=100$; pusat, titik ekstrem dan potong $y=-1x+(-1)$.
+
+158. Elips $(x-(1))^2/9+(y-(-2))^2/1=1$; pusat, titik ekstrem dan potong $y=0x+(0)$.
+
+159. Elips $4(x-(2))^2+16(y-(-1))^2=64$; pusat, titik ekstrem dan potong $y=1x+(1)$.
+
+160. Grafik $1x^2+4y^2=1$.
+
+161. Grafik $4x^2+9y^2=1$.
+
+162. Grafik $9x^2+16y^2=1$.
+
+163. Grafik $16x^2+4y^2=1$.
+
+164. Grafik $25x^2+9y^2=1$.
+
+165. Grafik $36x^2+16y^2=1$.
+
+166. Sketsakan $(x-(-3))(y-(-2))=1$; tentukan pusat, asimtot, cabang, dan domain; cari perpotongan dengan $y=x-3$.
+
+167. Sketsakan $y=-1+(-2)/(x-(-2))$; tentukan pusat, asimtot, cabang, dan domain; cari perpotongan dengan $y=x-3$.
+
+168. Sketsakan $xy+(0)x+(1)y+(-3)=0$; tentukan pusat, asimtot, cabang, dan domain; cari perpotongan dengan $y=x-3$.
+
+169. Sketsakan $y=(1x+(-4))/(x-(0))$; tentukan pusat, asimtot, cabang, dan domain; cari perpotongan dengan $y=x-3$.
+
+170. Sketsakan $(x-(1))(y-(2))=5$; tentukan pusat, asimtot, cabang, dan domain; cari perpotongan dengan $y=x-3$.
+
+171. Sketsakan $y=-2+(-6)/(x-(2))$; tentukan pusat, asimtot, cabang, dan domain; cari perpotongan dengan $y=x-3$.
+
+172. Sketsakan $xy+(1)x+(3)y+(-4)=0$; tentukan pusat, asimtot, cabang, dan domain; cari perpotongan dengan $y=x-3$.
+
+173. Sketsakan $y=(0x+(-1))/(x-(-2))$; tentukan pusat, asimtot, cabang, dan domain; cari perpotongan dengan $y=x-3$.
+
+174. Sketsakan $(x-(-1))(y-(1))=2$; tentukan pusat, asimtot, cabang, dan domain; cari perpotongan dengan $y=x-3$.
+
+175. Sketsakan $y=2+(-3)/(x-(0))$; tentukan pusat, asimtot, cabang, dan domain; cari perpotongan dengan $y=x-3$.
+
+176. Sketsakan $xy+(2)x+(-1)y+(-6)=0$; tentukan pusat, asimtot, cabang, dan domain; cari perpotongan dengan $y=x-3$.
+
+177. Sketsakan $y=(-1x+(-3))/(x-(2))$; tentukan pusat, asimtot, cabang, dan domain; cari perpotongan dengan $y=x-3$.
+
+178. Sketsakan $(x-(-3))(y-(0))=6$; tentukan pusat, asimtot, cabang, dan domain; cari perpotongan dengan $y=x-3$.
+
+179. Sketsakan $y=1+(-7)/(x-(-2))$; tentukan pusat, asimtot, cabang, dan domain; cari perpotongan dengan $y=x-3$.
+
+180. Sketsakan $xy+(-2)x+(1)y+(-3)=0$; tentukan pusat, asimtot, cabang, dan domain; cari perpotongan dengan $y=x-3$.
+
+181. Sketsakan $y=(-2x+(-2))/(x-(0))$; tentukan pusat, asimtot, cabang, dan domain; cari perpotongan dengan $y=x-3$.
+
+182. Sketsakan $(x-(1))(y-(-1))=3$; tentukan pusat, asimtot, cabang, dan domain; cari perpotongan dengan $y=x-3$.
+
+183. Sketsakan $y=0+(-4)/(x-(2))$; tentukan pusat, asimtot, cabang, dan domain; cari perpotongan dengan $y=x-3$.
+
+184. Sketsakan $xy+(-1)x+(3)y+(-8)=0$; tentukan pusat, asimtot, cabang, dan domain; cari perpotongan dengan $y=x-3$.
+
+185. Sketsakan $y=(2x+(-2))/(x-(-2))$; tentukan pusat, asimtot, cabang, dan domain; cari perpotongan dengan $y=x-3$.
+
+186. Sketsakan $(x-(-1))(y-(-2))=7$; tentukan pusat, asimtot, cabang, dan domain; cari perpotongan dengan $y=x-3$.
+
+187. Sketsakan $y=-1+(-1)/(x-(0))$; tentukan pusat, asimtot, cabang, dan domain; cari perpotongan dengan $y=x-3$.
+
+188. Sketsakan $xy+(0)x+(-1)y+(-2)=0$; tentukan pusat, asimtot, cabang, dan domain; cari perpotongan dengan $y=x-3$.
+
+189. Sketsakan $y=(1x+(-5))/(x-(2))$; tentukan pusat, asimtot, cabang, dan domain; cari perpotongan dengan $y=x-3$.
+
+190. Sketsakan $(x-(-3))(y-(2))=4$; tentukan pusat, asimtot, cabang, dan domain; cari perpotongan dengan $y=x-3$.
+
+191. Sketsakan $y=-2+(-5)/(x-(-2))$; tentukan pusat, asimtot, cabang, dan domain; cari perpotongan dengan $y=x-3$.
+
+192. Ubah $y=(-4x+(-2))/(1x+(-2))$ ke kanonik.
+
+193. Ubah $y=(-3x+(-1))/(2x+(-1))$ ke kanonik.
+
+194. Ubah $y=(-2x+(0))/(3x+(0))$ ke kanonik.
+
+195. Ubah $y=(-1x+(1))/(1x+(1))$ ke kanonik.
+
+196. Ubah $y=(0x+(2))/(2x+(-2))$ ke kanonik.
+
+197. Ubah $y=(1x+(-2))/(3x+(-1))$ ke kanonik.
+
+198. Ubah $y=(2x+(-1))/(1x+(0))$ ke kanonik.
+
+199. Ubah $y=(3x+(0))/(2x+(1))$ ke kanonik.
+
+200. Rotasikan $xy=2$ dengan $\pi /4$. Persamaan dan titik puncak.
+
+201. Rotasikan $xy=-3$ dengan $-\pi /4$. Persamaan dan titik puncak.
+
+202. Rotasikan $xy=4$ dengan $3\cdot \pi /4$. Persamaan dan titik puncak.
+
+203. Rotasikan $xy=-5$ dengan $-3\cdot \pi /4$. Persamaan dan titik puncak.
+
+204. Rotasikan $xy=6$ dengan $\pi /4$. Persamaan dan titik puncak.
+
+205. Rotasikan $xy=-7$ dengan $-\pi /4$. Persamaan dan titik puncak.
+
+206. Rotasikan $xy=8$ dengan $3\cdot \pi /4$. Persamaan dan titik puncak.
+
+207. Rotasikan $xy=-9$ dengan $-3\cdot \pi /4$. Persamaan dan titik puncak.
+
+208. Rotasikan $xy=10$ dengan $\pi /4$. Persamaan dan titik puncak.
+
+209. Rotasikan $xy=-11$ dengan $-\pi /4$. Persamaan dan titik puncak.
+
+210. Rotasikan $xy=12$ dengan $3\cdot \pi /4$. Persamaan dan titik puncak.
+
+211. Rotasikan $xy=-13$ dengan $-3\cdot \pi /4$. Persamaan dan titik puncak.
+
+212. Untuk grafik persamaan $F(x,y)=c$, bagaimana membuktikan kedua inklusi himpunan?
+
+213. Apakah garis vertikal grafik fungsi $y(x)$?
+
+214. $x^2$ positif untuk semua x?
+
+215. Parabola $a=0$ dalam $y=k+a(x-h)^2$?
+
+216. Definisi fokus/direktriks persamaan $y=x^2/(4p)$ dari jarak?
+
+217. Parabola $x=2(y-1)^2-3$, fokus dan direktriks.
+
+218. Buktikan parabola cermin horizontal mengarah sejajar sinar datang menuju fokus ideal.
+
+219. Buktikan citra peregangan tak seragam lingkaran exactly elips.
+
+220. Mengapa $y=u/b$ arah balik sumber tidak tepat?
+
+221. Elips $a=2,b=5$; sumbu mayor?
+
+222. Jika $a=b=4$ pusat $(3,1)$, elips type?
+
+223. Jika dilatasi tak seragam $b=0$, apakah elips?
+
+224. Fokus property horizontal elips $a=5,b=3$.
+
+225. $xy=0$ grafik?
+
+226. Rational $(2x-6)/(x-3)$ grafik dan titik yang dikeluarkan?
+
+227. Bukti $|c/x|\to 0$ saat $|x|\to \infty$.
+
+228. Physical besar nilai kebalikan jarak pada kedua sisi dari titik asal?
+
+229. Turunkan rotated hiperbola dengan invers bukti.
+
+230. Dilatasi factor ke putaran $xy=1$ into $xy=12$?
+
+231. Apakah rotasi dan dilatasi komutatif?
+
+232. Horizontal hiperbola $x^2/4-y^2/9=1$ titik puncak dan asimtot.
+
+233. Horizontal hiperbola $x^2/9-y^2/16=1$ titik fokus dan jarak selisih.
+
+234. Persamaan $x^2-y^2=0$ berarti?
+
+235. Persamaan $2x^2+3y^2=0$ berarti?
+
+236. Persamaan $x^2+y^2=-3$ grafik?
+
+237. Grafik dari garis dan lingkaran metode perpotongan eksak?
+
 
 ##### 9. Pembahasan latihan
 
-1. Slope -3; y-int (0,-8); x-int (-8/3,0).
-2. Slope -2; y-int (0,-7); x-int (-7/2,0).
-3. Slope -1; y-int (0,-6); x-int (-6,0).
-4. Slope 0; y-int (0,-5); x-int tidak ada.
-5. Slope 1; y-int (0,-4); x-int (4,0).
-6. Slope 2; y-int (0,-3); x-int (3/2,0).
-7. Slope 3; y-int (0,-2); x-int (2/3,0).
-8. Slope -3; y-int (0,-1); x-int (-1/3,0).
-9. Slope -2; y-int (0,0); x-int (0,0).
-10. Slope -1; y-int (0,1); x-int (1,0).
-11. Slope 0; y-int (0,2); x-int tidak ada.
-12. Slope 1; y-int (0,3); x-int (-3,0).
-13. Slope 2; y-int (0,4); x-int (-2,0).
-14. Slope 3; y-int (0,5); x-int (-5/3,0).
-15. Slope -3; y-int (0,6); x-int (2,0).
-16. Slope -2; y-int (0,7); x-int (7/2,0).
-17. m=-1/2, y−(-3)=(-1/2)(x−(-8))
-18. m=-2, y−(-2)=(-2)(x−(-7))
-19. x=-6, slope undefined
-20. m=1, y−(0)=(1)(x−(-5))
-21. m=1, y−(1)=(1)(x−(-4))
-22. m=-3/2, y−(2)=(-3/2)(x−(-3))
-23. m=-1, y−(-3)=(-1)(x−(-2))
-24. x=-1, slope undefined
-25. m=3, y−(-1)=(3)(x−(0))
-26. m=1/2, y−(0)=(1/2)(x−(1))
-27. m=-1, y−(1)=(-1)(x−(2))
-28. m=-3, y−(2)=(-3)(x−(3))
-29. x=4, slope undefined
-30. m=2, y−(-2)=(2)(x−(5))
-31. m=3/2, y−(-1)=(3/2)(x−(6))
-32. m=-1/2, y−(0)=(-1/2)(x−(7))
-33. (-7/2,3)
-34. (-5/2,-1/2)
-35. (-3/2,-2)
-36. (-1/2,-3/2)
-37. (-1/5,-2/5)
+1. Kemiringan $-3$; titik potong sumbu $y (0,-8)$; titik potong sumbu $x (-8/3,0)$.
+
+2. Kemiringan $-2$; titik potong sumbu $y (0,-7)$; titik potong sumbu $x (-7/2,0)$.
+
+3. Kemiringan $-1$; titik potong sumbu $y (0,-6)$; titik potong sumbu $x (-6,0)$.
+
+4. Kemiringan 0; titik potong sumbu $y (0,-5)$; titik potong sumbu x tidak ada.
+
+5. Kemiringan 1; titik potong sumbu $y (0,-4)$; titik potong sumbu $x (4,0)$.
+
+6. Kemiringan 2; titik potong sumbu $y (0,-3)$; titik potong sumbu $x (3/2,0)$.
+
+7. Kemiringan 3; titik potong sumbu $y (0,-2)$; titik potong sumbu $x (2/3,0)$.
+
+8. Kemiringan $-3$; titik potong sumbu $y (0,-1)$; titik potong sumbu $x (-1/3,0)$.
+
+9. Kemiringan $-2$; titik potong sumbu $y (0,0)$; titik potong sumbu $x (0,0)$.
+
+10. Kemiringan $-1$; titik potong sumbu $y (0,1)$; titik potong sumbu $x (1,0)$.
+
+11. Kemiringan 0; titik potong sumbu $y (0,2)$; titik potong sumbu x tidak ada.
+
+12. Kemiringan 1; titik potong sumbu $y (0,3)$; titik potong sumbu $x (-3,0)$.
+
+13. Kemiringan 2; titik potong sumbu $y (0,4)$; titik potong sumbu $x (-2,0)$.
+
+14. Kemiringan 3; titik potong sumbu $y (0,5)$; titik potong sumbu $x (-5/3,0)$.
+
+15. Kemiringan $-3$; titik potong sumbu $y (0,6)$; titik potong sumbu $x (2,0)$.
+
+16. Kemiringan $-2$; titik potong sumbu $y (0,7)$; titik potong sumbu $x (7/2,0)$.
+
+17. $m=-1/2, y-(-3)=(-1/2)(x-(-8))$
+
+18. $m=-2, y-(-2)=(-2)(x-(-7))$
+
+19. $x=-6$, kemiringan tak terdefinisi
+
+20. $m=1, y-(0)=(1)(x-(-5))$
+
+21. $m=1, y-(1)=(1)(x-(-4))$
+
+22. $m=-3/2, y-(2)=(-3/2)(x-(-3))$
+
+23. $m=-1, y-(-3)=(-1)(x-(-2))$
+
+24. $x=-1$, kemiringan tak terdefinisi
+
+25. $m=3, y-(-1)=(3)(x-(0))$
+
+26. $m=1/2, y-(0)=(1/2)(x-(1))$
+
+27. $m=-1, y-(1)=(-1)(x-(2))$
+
+28. $m=-3, y-(2)=(-3)(x-(3))$
+
+29. $x=4$, kemiringan tak terdefinisi
+
+30. $m=2, y-(-2)=(2)(x-(5))$
+
+31. $m=3/2, y-(-1)=(3/2)(x-(6))$
+
+32. $m=-1/2, y-(0)=(-1/2)(x-(7))$
+
+33. $(-7/2,3)$
+
+34. $(-5/2,-1/2)$
+
+35. $(-3/2,-2)$
+
+36. $(-1/2,-3/2)$
+
+37. $(-1/5,-2/5)$
+
 38. sejajar berbeda, kosong
+
 39. sejajar berbeda, kosong
+
 40. berimpit
+
 41. sejajar berbeda, kosong
+
 42. sejajar berbeda, kosong
-43. (6/5,18/5)
-44. (-4,11)
-45. (5/7,-13/7).
-46. (3/4,-7/2).
-47. (-1/3,7/3).
-48. (1/10,2/5).
-49. (-1/5,-3/5).
-50. (-1/4,5/4).
-51. (5/2,-9/2).
-52. (-3/4,-3/4).
-53. (3,5).
-54. (3/4,5/4).
-55. (-4,6).
-56. (1/6,1/3).
-57. y=-2x+(-8).
-58. y=-1x+(-3).
-59. y=0x+(0).
-60. y=1x+(1).
-61. y=2x+(-4).
-62. y=-2x+(3).
-63. y=-1x+(3).
-64. y=0x+(1).
-65. Vertical x=-3, slope undefined; horizontal y=-3, slope0. Intersep x pada vertical (-3,0), y pada horizontal (0,-3); jika 0 coincide axes terkait.
-66. Vertical x=-2, slope undefined; horizontal y=-2, slope0. Intersep x pada vertical (-2,0), y pada horizontal (0,-2); jika 0 coincide axes terkait.
-67. Vertical x=-1, slope undefined; horizontal y=-1, slope0. Intersep x pada vertical (-1,0), y pada horizontal (0,-1); jika 0 coincide axes terkait.
-68. Vertical x=0, slope undefined; horizontal y=0, slope0. Intersep x pada vertical (0,0), y pada horizontal (0,0); jika 0 coincide axes terkait.
-69. Vertical x=1, slope undefined; horizontal y=1, slope0. Intersep x pada vertical (1,0), y pada horizontal (0,1); jika 0 coincide axes terkait.
-70. Vertical x=2, slope undefined; horizontal y=2, slope0. Intersep x pada vertical (2,0), y pada horizontal (0,2); jika 0 coincide axes terkait.
-71. Undefined, x=√2.
-72. m=√3; y+2=√3(x+√3).
-73. m=5/(π−√2), y−3=m(x−π).
-74. m=−2√2/3, y−√2=m(x+1).
-75. y+2=−(x−√5)/3.
-76. 0, y=−5.
-77. Same slope, vertical shifts, all distinct parallel.
-78. 1/√3, independent of P.
-79. Undefined, x=√2.
-80. Reverse changes numerator and denominator sign, quotient same.
-81. Avoid division zero when x=x1; anchor valid.
-82. Quadratic 5x²+(8)x+(4)=0; Δ=-16; tidak ada real; y=-2x+(-3).
-83. Quadratic 2x²+(4)x+(-2)=0; Δ=32; x=(-4±√32)/(4); y=-1x+(-2).
-84. Quadratic 1x²+(0)x+(-8)=0; Δ=32; x=(0±√32)/(2); y=0x+(-1).
-85. Quadratic 2x²+(-4)x+(-14)=0; Δ=128; x=(4±√128)/(4); y=1x+(0).
-86. Quadratic 5x²+(0)x+(4)=0; Δ=-80; tidak ada real; y=2x+(1).
-87. Quadratic 5x²+(-14)x+(13)=0; Δ=-64; tidak ada real; y=-2x+(2).
-88. Quadratic 2x²+(-8)x+(7)=0; Δ=8; x=(8±√8)/(4); y=-1x+(3).
-89. Quadratic 1x²+(-2)x+(-6)=0; Δ=28; x=(2±√28)/(2); y=0x+(-3).
-90. Quadratic 2x²+(-2)x+(12)=0; Δ=-92; tidak ada real; y=1x+(-2).
-91. Quadratic 5x²+(-10)x+(6)=0; Δ=-20; tidak ada real; y=2x+(-1).
-92. Quadratic 5x²+(-8)x+(-5)=0; Δ=164; x=(8±√164)/(10); y=-2x+(0).
-93. Quadratic 2x²+(-6)x+(-11)=0; Δ=124; x=(6±√124)/(4); y=-1x+(1).
-94. none
-95. (-2, -3±√3).
-96. (0, -2±√9).
-97. (2, -1±√15).
-98. none
-99. (-4, 1)
-100. (-2, 2±√8).
-101. (0, 3±√16).
-102. y=1(x−(-6))²+(-2); vertex(-6, -2), axis x=-6, opens up.
-103. y=-2(x−(-5))²+(-1); vertex(-5, -1), axis x=-5, opens down.
-104. y=3(x−(-4))²+(0); vertex(-4, 0), axis x=-4, opens up.
-105. y=-4(x−(-3))²+(1); vertex(-3, 1), axis x=-3, opens down.
-106. y=1(x−(-2))²+(2); vertex(-2, 2), axis x=-2, opens up.
-107. y=-2(x−(-1))²+(-2); vertex(-1, -2), axis x=-1, opens down.
-108. y=3(x−(0))²+(-1); vertex(0, -1), axis x=0, opens up.
-109. y=-4(x−(1))²+(0); vertex(1, 0), axis x=1, opens down.
-110. y=1(x−(2))²+(1); vertex(2, 1), axis x=2, opens up.
-111. y=-2(x−(3))²+(2); vertex(3, 2), axis x=3, opens down.
-112. y=3(x−(4))²+(-2); vertex(4, -2), axis x=4, opens up.
-113. y=-4(x−(5))²+(-1); vertex(5, -1), axis x=5, opens down.
-114. y=1(x−(6))²+(0); vertex(6, 0), axis x=6, opens up.
-115. y=-2(x−(7))²+(1); vertex(7, 1), axis x=7, opens down.
-116. x=-5+(1)(y−(-2))²; vertex(-5, -2), axis y=-2, opens right.
-117. x=-4+(-2)(y−(-1))²; vertex(-4, -1), axis y=-1, opens left.
-118. x=-3+(3)(y−(0))²; vertex(-3, 0), axis y=0, opens right.
-119. x=-2+(-1)(y−(1))²; vertex(-2, 1), axis y=1, opens left.
-120. x=-1+(2)(y−(-2))²; vertex(-1, -2), axis y=-2, opens right.
-121. x=0+(-3)(y−(-1))²; vertex(0, -1), axis y=-1, opens left.
-122. x=1+(1)(y−(0))²; vertex(1, 0), axis y=0, opens right.
-123. x=2+(-2)(y−(1))²; vertex(2, 1), axis y=1, opens left.
-124. x=3+(3)(y−(-2))²; vertex(3, -2), axis y=-2, opens right.
-125. x=4+(-1)(y−(-1))²; vertex(4, -1), axis y=-1, opens left.
-126. (x−(-2))²+(y−(-4))²=-1; empty.
-127. (x−(-1))²+(y−(-3))²=0; point (-1, -3).
-128. (x−(0))²+(y−(-2))²=1; circle center (0, -2),r=√1.
-129. (x−(1))²+(y−(-1))²=2; circle center (1, -1),r=√2.
-130. (x−(2))²+(y−(0))²=3; circle center (2, 0),r=√3.
-131. (x−(-2))²+(y−(1))²=4; circle center (-2, 1),r=√4.
-132. (x−(-1))²+(y−(2))²=-1; empty.
-133. (x−(0))²+(y−(3))²=0; point (0, 3).
-134. (x−(1))²+(y−(4))²=1; circle center (1, 4),r=√1.
-135. (x−(2))²+(y−(5))²=2; circle center (2, 5),r=√2.
-136. 1x²+(6)x+(7)=0; Δ=8; x=(-6±√8)/(2); y=-2x+(-5).
-137. -2x²+(-3)x+(1)=0; Δ=17; x=(3±√17)/(-4); y=-1x+(-4).
-138. 3x²+(0)x+(3)=0; Δ=-36; tidak ada real; y=0x+(-3).
-139. -4x²+(7)x+(-1)=0; Δ=33; x=(-7±√33)/(-8); y=1x+(-2).
-140. 1x²+(2)x+(7)=0; Δ=-24; tidak ada real; y=2x+(-1).
-141. -2x²+(-2)x+(-4)=0; Δ=-28; tidak ada real; y=-2x+(0).
-142. 3x²+(1)x+(-2)=0; Δ=25; x=2/3 atau -1; y=-1x+(1).
-143. -4x²+(8)x+(-6)=0; Δ=-32; tidak ada real; y=0x+(2).
-144. 1x²+(3)x+(2)=0; Δ=1; x=-1 atau -2; y=1x+(3).
-145. -2x²+(-6)x+(-4)=0; Δ=4; x=-2 atau -1; y=2x+(4).
-146. 3x²+(2)x+(-7)=0; Δ=88; x=(-2±√88)/(6); y=-2x+(5).
-147. -4x²+(9)x+(-11)=0; Δ=-95; tidak ada real; y=-1x+(6).
-148. Center (-1, -2), extrema (-2, -2),(0, -2),(-1, -3),(-1, -1); X=x−(-1), 2X²+(0)X+(-1)=0; Δ=8; X=(0±√8)/(4); x=X+(-1), y=-1x+(-3).
-149. Center (0, -1), extrema (-2, -1),(2, -1),(0, -3),(0, 1); X=x−(0), 4X²+(0)X+(-12)=0; Δ=192; X=(0±√192)/(8); x=X+(0), y=0x+(-2).
-150. Center (1, 0), extrema (-2, 0),(4, 0),(1, -3),(1, 3); X=x−(1), 18X²+(0)X+(-81)=0; Δ=5832; X=(0±√5832)/(36); x=X+(1), y=1x+(-1).
-151. Center (2, 1), extrema (-2, 1),(6, 1),(2, -3),(2, 5); X=x−(2), 32X²+(96)X+(-112)=0; Δ=23552; X=(-96±√23552)/(64); x=X+(2), y=-1x+(0).
-152. Center (-1, 2), extrema (-2, 2),(0, 2),(-1, -3),(-1, 7); X=x−(-1), 25X²+(0)X+(-24)=0; Δ=2400; X=(0±√2400)/(50); x=X+(-1), y=0x+(1).
-153. Center (0, -2), extrema (-2, -2),(2, -2),(0, -3),(0, -1); X=x−(0), 5X²+(32)X+(60)=0; Δ=-176; tidak ada real; x=X+(0), y=1x+(2).
-154. Center (1, -1), extrema (-2, -1),(4, -1),(1, -3),(1, 1); X=x−(1), 13X²+(-54)X+(45)=0; Δ=576; X=3 atau 15/13; x=X+(1), y=-1x+(3).
-155. Center (2, 0), extrema (-2, 0),(6, 0),(2, -3),(2, 3); X=x−(2), 9X²+(0)X+(0)=0; Δ=0; X=0; x=X+(2), y=0x+(-3).
-156. Center (-1, 1), extrema (-2, 1),(0, 1),(-1, -3),(-1, 5); X=x−(-1), 17X²+(-8)X+(0)=0; Δ=64; X=8/17 atau 0; x=X+(-1), y=1x+(-2).
-157. Center (0, 2), extrema (-2, 2),(2, 2),(0, -3),(0, 7); X=x−(0), 29X²+(24)X+(-64)=0; Δ=8000; X=(-24±√8000)/(58); x=X+(0), y=-1x+(-1).
-158. Center (1, -2), extrema (-2, -2),(4, -2),(1, -3),(1, -1); X=x−(1), 1X²+(0)X+(27)=0; Δ=-108; tidak ada real; x=X+(1), y=0x+(0).
-159. Center (2, -1), extrema (-2, -1),(6, -1),(2, -3),(2, 1); X=x−(2), 20X²+(128)X+(192)=0; Δ=1024; X=-12/5 atau -4; x=X+(2), y=1x+(1).
-160. Center origin, semi-axis 1/1,1/2, extrema (±1/1,0),(0,±1/2).
-161. Center origin, semi-axis 1/2,1/3, extrema (±1/2,0),(0,±1/3).
-162. Center origin, semi-axis 1/3,1/4, extrema (±1/3,0),(0,±1/4).
-163. Center origin, semi-axis 1/4,1/2, extrema (±1/4,0),(0,±1/2).
-164. Center origin, semi-axis 1/5,1/3, extrema (±1/5,0),(0,±1/3).
-165. Center origin, semi-axis 1/6,1/4, extrema (±1/6,0),(0,±1/4).
-166. Center (-3, -2), x=-3,y=-2, branches relative I/III, x≠-3. X=x−(-3), X²+(-4)X−(1)=0; Δ=20; X=(4±√20)/(2); x=X+(-3), y=x−3.
-167. Center (-2, -1), x=-2,y=-1, branches relative II/IV, x≠-2. X=x−(-2), X²+(-4)X−(-2)=0; Δ=8; X=(4±√8)/(2); x=X+(-2), y=x−3.
-168. Center (-1, 0), x=-1,y=0, branches relative I/III, x≠-1. X=x−(-1), X²+(-4)X−(3)=0; Δ=28; X=(4±√28)/(2); x=X+(-1), y=x−3.
-169. Center (0, 1), x=0,y=1, branches relative II/IV, x≠0. X=x−(0), X²+(-4)X−(-4)=0; Δ=0; X=2; x=X+(0), y=x−3.
-170. Center (1, 2), x=1,y=2, branches relative I/III, x≠1. X=x−(1), X²+(-4)X−(5)=0; Δ=36; X=5 atau -1; x=X+(1), y=x−3.
-171. Center (2, -2), x=2,y=-2, branches relative II/IV, x≠2. X=x−(2), X²+(1)X−(-6)=0; Δ=-23; tidak ada real; x=X+(2), y=x−3.
-172. Center (-3, -1), x=-3,y=-1, branches relative I/III, x≠-3. X=x−(-3), X²+(-5)X−(7)=0; Δ=53; X=(5±√53)/(2); x=X+(-3), y=x−3.
-173. Center (-2, 0), x=-2,y=0, branches relative II/IV, x≠-2. X=x−(-2), X²+(-5)X−(-1)=0; Δ=21; X=(5±√21)/(2); x=X+(-2), y=x−3.
-174. Center (-1, 1), x=-1,y=1, branches relative I/III, x≠-1. X=x−(-1), X²+(-5)X−(2)=0; Δ=33; X=(5±√33)/(2); x=X+(-1), y=x−3.
-175. Center (0, 2), x=0,y=2, branches relative II/IV, x≠0. X=x−(0), X²+(-5)X−(-3)=0; Δ=13; X=(5±√13)/(2); x=X+(0), y=x−3.
-176. Center (1, -2), x=1,y=-2, branches relative I/III, x≠1. X=x−(1), X²+(0)X−(4)=0; Δ=16; X=2 atau -2; x=X+(1), y=x−3.
-177. Center (2, -1), x=2,y=-1, branches relative II/IV, x≠2. X=x−(2), X²+(0)X−(-5)=0; Δ=-20; tidak ada real; x=X+(2), y=x−3.
-178. Center (-3, 0), x=-3,y=0, branches relative I/III, x≠-3. X=x−(-3), X²+(-6)X−(6)=0; Δ=60; X=(6±√60)/(2); x=X+(-3), y=x−3.
-179. Center (-2, 1), x=-2,y=1, branches relative II/IV, x≠-2. X=x−(-2), X²+(-6)X−(-7)=0; Δ=8; X=(6±√8)/(2); x=X+(-2), y=x−3.
-180. Center (-1, 2), x=-1,y=2, branches relative I/III, x≠-1. X=x−(-1), X²+(-6)X−(1)=0; Δ=40; X=(6±√40)/(2); x=X+(-1), y=x−3.
-181. Center (0, -2), x=0,y=-2, branches relative II/IV, x≠0. X=x−(0), X²+(-1)X−(-2)=0; Δ=-7; tidak ada real; x=X+(0), y=x−3.
-182. Center (1, -1), x=1,y=-1, branches relative I/III, x≠1. X=x−(1), X²+(-1)X−(3)=0; Δ=13; X=(1±√13)/(2); x=X+(1), y=x−3.
-183. Center (2, 0), x=2,y=0, branches relative II/IV, x≠2. X=x−(2), X²+(-1)X−(-4)=0; Δ=-15; tidak ada real; x=X+(2), y=x−3.
-184. Center (-3, 1), x=-3,y=1, branches relative I/III, x≠-3. X=x−(-3), X²+(-7)X−(5)=0; Δ=69; X=(7±√69)/(2); x=X+(-3), y=x−3.
-185. Center (-2, 2), x=-2,y=2, branches relative II/IV, x≠-2. X=x−(-2), X²+(-7)X−(-6)=0; Δ=25; X=6 atau 1; x=X+(-2), y=x−3.
-186. Center (-1, -2), x=-1,y=-2, branches relative I/III, x≠-1. X=x−(-1), X²+(-2)X−(7)=0; Δ=32; X=(2±√32)/(2); x=X+(-1), y=x−3.
-187. Center (0, -1), x=0,y=-1, branches relative II/IV, x≠0. X=x−(0), X²+(-2)X−(-1)=0; Δ=0; X=1; x=X+(0), y=x−3.
-188. Center (1, 0), x=1,y=0, branches relative I/III, x≠1. X=x−(1), X²+(-2)X−(2)=0; Δ=12; X=(2±√12)/(2); x=X+(1), y=x−3.
-189. Center (2, 1), x=2,y=1, branches relative II/IV, x≠2. X=x−(2), X²+(-2)X−(-3)=0; Δ=-8; tidak ada real; x=X+(2), y=x−3.
-190. Center (-3, 2), x=-3,y=2, branches relative I/III, x≠-3. X=x−(-3), X²+(-8)X−(4)=0; Δ=80; X=(8±√80)/(2); x=X+(-3), y=x−3.
-191. Center (-2, -2), x=-2,y=-2, branches relative II/IV, x≠-2. X=x−(-2), X²+(-3)X−(-5)=0; Δ=-11; tidak ada real; x=X+(-2), y=x−3.
-192. y=-4+(-10)/(x−(2)), x≠2; hyperbola.
-193. y=-3/2+(-5/4)/(x−(1/2)), x≠1/2; hyperbola.
-194. y=-2/3+(0)/(x−(0)), x≠0; constant line with hole.
-195. y=-1+(2)/(x−(-1)), x≠-1; hyperbola.
-196. y=0+(1)/(x−(1)), x≠1; hyperbola.
-197. y=1/3+(-5/9)/(x−(1/3)), x≠1/3; hyperbola.
-198. y=2+(-1)/(x−(0)), x≠0; hyperbola.
-199. y=3/2+(-3/4)/(x−(-1/2)), x≠-1/2; hyperbola.
-200. v²−u²=4; vertical, (0,±√4); asymptotes v=±u.
-201. v²−u²=6; vertical, (0,±√6); asymptotes v=±u.
-202. v²−u²=-8; horizontal, (±√8,0); asymptotes v=±u.
-203. v²−u²=-10; horizontal, (±√10,0); asymptotes v=±u.
-204. v²−u²=12; vertical, (0,±√12); asymptotes v=±u.
-205. v²−u²=14; vertical, (0,±√14); asymptotes v=±u.
-206. v²−u²=-16; horizontal, (±√16,0); asymptotes v=±u.
-207. v²−u²=-18; horizontal, (±√18,0); asymptotes v=±u.
-208. v²−u²=20; vertical, (0,±√20); asymptotes v=±u.
-209. v²−u²=22; vertical, (0,±√22); asymptotes v=±u.
-210. v²−u²=-24; horizontal, (±√24,0); asymptotes v=±u.
-211. v²−u²=-26; horizontal, (±√26,0); asymptotes v=±u.
-212. Parameter points all satisfy, every solution expressible by parameter with domain; two directions.
-213. Tidak, one x multiple y, tetapi valid graph equation.
-214. Nonnegative; x=0 gives0.
-215. Horizontal line, not nondegenerate parabola.
-216. Square d(P,F)=d(P,line): x²+(y−p)²=(y+p)², iff x²=4py.
-217. p=1/8, vertex(−3,1), focus(−23/8,1), line x=−25/8.
-218. Parameter P=(pt²,2pt), tangent (t,1), normal(1,−t); reflection of (−1,0) proportional to F−P with positive scalar p(1+t²).
-219. u=ax,v=by ⇒u²/a²+v²/b²=1; inverse x=u/a,y=v/b returns unit circle.
-220. v=by, inverse wajib y=v/b; y=u/b gives output (u,u).
-221. Vertical, length10, minor4.
-222. Circle radius4.
-223. Unit circle maps to segment [−|a|,|a|] at y=0; no inverse.
-224. c=4; foci(±4,0), sum distances10.
-225. Union axes, not nondegenerate hyperbola.
-226. y=2 for x≠3; point (3,2) omitted.
-227. For ε>0 choose |x|>|c|/ε.
-228. k/|x|, x≠0; signed radial outward component k/x possible.
-229. u=(x−y)/√2,v=(x+y)/√2 ⇒v²−u²=2xy; inverse x=(u+v)/√2,y=(v−u)/√2 gives xy=c.
-230. √12=2√3, product scales r².
-231. Same origin yes R(rP)=rR(P); different centers not necessarily.
-232. (±2,0), y=±(3/2)x.
-233. c=5, foci(±5,0), abs difference6.
-234. Pair lines y=±x.
-235. Origin singleton.
+
+43. $(6/5,18/5)$
+
+44. $(-4,11)$
+
+45. $(5/7,-13/7)$.
+
+46. $(3/4,-7/2)$.
+
+47. $(-1/3,7/3)$.
+
+48. $(1/10,2/5)$.
+
+49. $(-1/5,-3/5)$.
+
+50. $(-1/4,5/4)$.
+
+51. $(5/2,-9/2)$.
+
+52. $(-3/4,-3/4)$.
+
+53. $(3,5)$.
+
+54. $(3/4,5/4)$.
+
+55. $(-4,6)$.
+
+56. $(1/6,1/3)$.
+
+57. $y=-2x+(-8)$.
+
+58. $y=-1x+(-3)$.
+
+59. $y=0x+(0)$.
+
+60. $y=1x+(1)$.
+
+61. $y=2x+(-4)$.
+
+62. $y=-2x+(3)$.
+
+63. $y=-1x+(3)$.
+
+64. $y=0x+(1)$.
+
+65. Vertical $x=-3$, kemiringan tak terdefinisi; horizontal $y=-3$, kemiringan0. Intersep x pada vertikal $(-3,0), y$ pada horizontal $(0,-3)$; jika 0 berimpit sumbu terkait.
+
+66. Vertical $x=-2$, kemiringan tak terdefinisi; horizontal $y=-2$, kemiringan0. Intersep x pada vertikal $(-2,0), y$ pada horizontal $(0,-2)$; jika 0 berimpit sumbu terkait.
+
+67. Vertical $x=-1$, kemiringan tak terdefinisi; horizontal $y=-1$, kemiringan0. Intersep x pada vertikal $(-1,0), y$ pada horizontal $(0,-1)$; jika 0 berimpit sumbu terkait.
+
+68. Vertical $x=0$, kemiringan tak terdefinisi; horizontal $y=0$, kemiringan0. Intersep x pada vertikal $(0,0), y$ pada horizontal $(0,0)$; jika 0 berimpit sumbu terkait.
+
+69. Vertical $x=1$, kemiringan tak terdefinisi; horizontal $y=1$, kemiringan0. Intersep x pada vertikal $(1,0), y$ pada horizontal $(0,1)$; jika 0 berimpit sumbu terkait.
+
+70. Vertical $x=2$, kemiringan tak terdefinisi; horizontal $y=2$, kemiringan0. Intersep x pada vertikal $(2,0), y$ pada horizontal $(0,2)$; jika 0 berimpit sumbu terkait.
+
+71. Tak terdefinisi, $x=\sqrt{2}$.
+
+72. $m=\sqrt{3}; y+2=\sqrt{3}(x+\sqrt{3})$.
+
+73. $m=5/(\pi -\sqrt{2}), y-3=m(x-\pi )$.
+
+74. $m=-2\sqrt{2}/3, y-\sqrt{2}=m(x+1)$.
+
+75. $y+2=-(x-\sqrt{5})/3$.
+
+76. $0, y=-5$.
+
+77. Sama kemiringan, vertikal shifts, semua distinct sejajar.
+
+78. $1/\sqrt{3}$, tak bergantung pada P.
+
+79. Tak terdefinisi, $x=\sqrt{2}$.
+
+80. Reverse changes pembilang dan penyebut tanda, hasil bagi sama.
+
+81. Hindari pembagian dengan nol ketika $x=x1$; titik acuan sah.
+
+82. Quadratic $5x^2+(8)x+(4)=0; \Delta =-16$; tidak ada solusi real; $y=-2x+(-3)$.
+
+83. Quadratic $2x^2+(4)x+(-2)=0; \Delta =32; x=(-4\pm \sqrt{32})/(4); y=-1x+(-2)$.
+
+84. Quadratic $1x^2+(0)x+(-8)=0; \Delta =32; x=(0\pm \sqrt{32})/(2); y=0x+(-1)$.
+
+85. Quadratic $2x^2+(-4)x+(-14)=0; \Delta =128; x=(4\pm \sqrt{128})/(4); y=1x+(0)$.
+
+86. Quadratic $5x^2+(0)x+(4)=0; \Delta =-80$; tidak ada solusi real; $y=2x+(1)$.
+
+87. Quadratic $5x^2+(-14)x+(13)=0; \Delta =-64$; tidak ada solusi real; $y=-2x+(2)$.
+
+88. Quadratic $2x^2+(-8)x+(7)=0; \Delta =8; x=(8\pm \sqrt{8})/(4); y=-1x+(3)$.
+
+89. Quadratic $1x^2+(-2)x+(-6)=0; \Delta =28; x=(2\pm \sqrt{28})/(2); y=0x+(-3)$.
+
+90. Quadratic $2x^2+(-2)x+(12)=0; \Delta =-92$; tidak ada solusi real; $y=1x+(-2)$.
+
+91. Quadratic $5x^2+(-10)x+(6)=0; \Delta =-20$; tidak ada solusi real; $y=2x+(-1)$.
+
+92. Quadratic $5x^2+(-8)x+(-5)=0; \Delta =164; x=(8\pm \sqrt{164})/(10); y=-2x+(0)$.
+
+93. Quadratic $2x^2+(-6)x+(-11)=0; \Delta =124; x=(6\pm \sqrt{124})/(4); y=-1x+(1)$.
+
+94. tidak ada
+
+95. $(-2, -3\pm \sqrt{3})$.
+
+96. $(0, -2\pm \sqrt{9})$.
+
+97. $(2, -1\pm \sqrt{15})$.
+
+98. tidak ada
+
+99. $(-4, 1)$
+
+100. $(-2, 2\pm \sqrt{8})$.
+
+101. $(0, 3\pm \sqrt{16})$.
+
+102. $y=1(x-(-6))^2+(-2)$; titik puncak $(-6, -2)$, sumbu $x=-6$, membuka ke atas.
+
+103. $y=-2(x-(-5))^2+(-1)$; titik puncak $(-5, -1)$, sumbu $x=-5$, membuka ke bawah.
+
+104. $y=3(x-(-4))^2+(0)$; titik puncak $(-4, 0)$, sumbu $x=-4$, membuka ke atas.
+
+105. $y=-4(x-(-3))^2+(1)$; titik puncak $(-3, 1)$, sumbu $x=-3$, membuka ke bawah.
+
+106. $y=1(x-(-2))^2+(2)$; titik puncak $(-2, 2)$, sumbu $x=-2$, membuka ke atas.
+
+107. $y=-2(x-(-1))^2+(-2)$; titik puncak $(-1, -2)$, sumbu $x=-1$, membuka ke bawah.
+
+108. $y=3(x-(0))^2+(-1)$; titik puncak $(0, -1)$, sumbu $x=0$, membuka ke atas.
+
+109. $y=-4(x-(1))^2+(0)$; titik puncak $(1, 0)$, sumbu $x=1$, membuka ke bawah.
+
+110. $y=1(x-(2))^2+(1)$; titik puncak $(2, 1)$, sumbu $x=2$, membuka ke atas.
+
+111. $y=-2(x-(3))^2+(2)$; titik puncak $(3, 2)$, sumbu $x=3$, membuka ke bawah.
+
+112. $y=3(x-(4))^2+(-2)$; titik puncak $(4, -2)$, sumbu $x=4$, membuka ke atas.
+
+113. $y=-4(x-(5))^2+(-1)$; titik puncak $(5, -1)$, sumbu $x=5$, membuka ke bawah.
+
+114. $y=1(x-(6))^2+(0)$; titik puncak $(6, 0)$, sumbu $x=6$, membuka ke atas.
+
+115. $y=-2(x-(7))^2+(1)$; titik puncak $(7, 1)$, sumbu $x=7$, membuka ke bawah.
+
+116. $x=-5+(1)(y-(-2))^2$; titik puncak $(-5, -2)$, sumbu $y=-2$, membuka ke kanan.
+
+117. $x=-4+(-2)(y-(-1))^2$; titik puncak $(-4, -1)$, sumbu $y=-1$, membuka ke kiri.
+
+118. $x=-3+(3)(y-(0))^2$; titik puncak $(-3, 0)$, sumbu $y=0$, membuka ke kanan.
+
+119. $x=-2+(-1)(y-(1))^2$; titik puncak $(-2, 1)$, sumbu $y=1$, membuka ke kiri.
+
+120. $x=-1+(2)(y-(-2))^2$; titik puncak $(-1, -2)$, sumbu $y=-2$, membuka ke kanan.
+
+121. $x=0+(-3)(y-(-1))^2$; titik puncak $(0, -1)$, sumbu $y=-1$, membuka ke kiri.
+
+122. $x=1+(1)(y-(0))^2$; titik puncak $(1, 0)$, sumbu $y=0$, membuka ke kanan.
+
+123. $x=2+(-2)(y-(1))^2$; titik puncak $(2, 1)$, sumbu $y=1$, membuka ke kiri.
+
+124. $x=3+(3)(y-(-2))^2$; titik puncak $(3, -2)$, sumbu $y=-2$, membuka ke kanan.
+
+125. $x=4+(-1)(y-(-1))^2$; titik puncak $(4, -1)$, sumbu $y=-1$, membuka ke kiri.
+
+126. $(x-(-2))^2+(y-(-4))^2=-1$; kosong.
+
+127. $(x-(-1))^2+(y-(-3))^2=0$; titik $(-1, -3)$.
+
+128. $(x-(0))^2+(y-(-2))^2=1$; pusat lingkaran $(0, -2),r=\sqrt{1}$.
+
+129. $(x-(1))^2+(y-(-1))^2=2$; pusat lingkaran $(1, -1),r=\sqrt{2}$.
+
+130. $(x-(2))^2+(y-(0))^2=3$; pusat lingkaran $(2, 0),r=\sqrt{3}$.
+
+131. $(x-(-2))^2+(y-(1))^2=4$; pusat lingkaran $(-2, 1),r=\sqrt{4}$.
+
+132. $(x-(-1))^2+(y-(2))^2=-1$; kosong.
+
+133. $(x-(0))^2+(y-(3))^2=0$; titik $(0, 3)$.
+
+134. $(x-(1))^2+(y-(4))^2=1$; pusat lingkaran $(1, 4),r=\sqrt{1}$.
+
+135. $(x-(2))^2+(y-(5))^2=2$; pusat lingkaran $(2, 5),r=\sqrt{2}$.
+
+136. $1x^2+(6)x+(7)=0; \Delta =8; x=(-6\pm \sqrt{8})/(2); y=-2x+(-5)$.
+
+137. $-2x^2+(-3)x+(1)=0; \Delta =17; x=(3\pm \sqrt{17})/(-4); y=-1x+(-4)$.
+
+138. $3x^2+(0)x+(3)=0; \Delta =-36$; tidak ada solusi real; $y=0x+(-3)$.
+
+139. $-4x^2+(7)x+(-1)=0; \Delta =33; x=(-7\pm \sqrt{33})/(-8); y=1x+(-2)$.
+
+140. $1x^2+(2)x+(7)=0; \Delta =-24$; tidak ada solusi real; $y=2x+(-1)$.
+
+141. $-2x^2+(-2)x+(-4)=0; \Delta =-28$; tidak ada solusi real; $y=-2x+(0)$.
+
+142. $3x^2+(1)x+(-2)=0; \Delta =25; x=2/3$ atau $-1; y=-1x+(1)$.
+
+143. $-4x^2+(8)x+(-6)=0; \Delta =-32$; tidak ada solusi real; $y=0x+(2)$.
+
+144. $1x^2+(3)x+(2)=0; \Delta =1; x=-1$ atau $-2; y=1x+(3)$.
+
+145. $-2x^2+(-6)x+(-4)=0; \Delta =4; x=-2$ atau $-1; y=2x+(4)$.
+
+146. $3x^2+(2)x+(-7)=0; \Delta =88; x=(-2\pm \sqrt{88})/(6); y=-2x+(5)$.
+
+147. $-4x^2+(9)x+(-11)=0; \Delta =-95$; tidak ada solusi real; $y=-1x+(6)$.
+
+148. Pusat $(-1, -2)$, titik ekstrem $(-2, -2),(0, -2),(-1, -3),(-1, -1); X=x-(-1), 2X^2+(0)X+(-1)=0; \Delta =8; X=(0\pm \sqrt{8})/(4); x=X+(-1), y=-1x+(-3)$.
+
+149. Pusat $(0, -1)$, titik ekstrem $(-2, -1),(2, -1),(0, -3),(0, 1); X=x-(0), 4X^2+(0)X+(-12)=0; \Delta =192; X=(0\pm \sqrt{192})/(8); x=X+(0), y=0x+(-2)$.
+
+150. Pusat $(1, 0)$, titik ekstrem $(-2, 0),(4, 0),(1, -3),(1, 3); X=x-(1), 18X^2+(0)X+(-81)=0; \Delta =5832; X=(0\pm \sqrt{5832})/(36); x=X+(1), y=1x+(-1)$.
+
+151. Pusat $(2, 1)$, titik ekstrem $(-2, 1),(6, 1),(2, -3),(2, 5); X=x-(2), 32X^2+(96)X+(-112)=0; \Delta =23552; X=(-96\pm \sqrt{23552})/(64); x=X+(2), y=-1x+(0)$.
+
+152. Pusat $(-1, 2)$, titik ekstrem $(-2, 2),(0, 2),(-1, -3),(-1, 7); X=x-(-1), 25X^2+(0)X+(-24)=0; \Delta =2400; X=(0\pm \sqrt{2400})/(50); x=X+(-1), y=0x+(1)$.
+
+153. Pusat $(0, -2)$, titik ekstrem $(-2, -2),(2, -2),(0, -3),(0, -1); X=x-(0), 5X^2+(32)X+(60)=0; \Delta =-176$; tidak ada solusi real; $x=X+(0), y=1x+(2)$.
+
+154. Pusat $(1, -1)$, titik ekstrem $(-2, -1),(4, -1),(1, -3),(1, 1); X=x-(1), 13X^2+(-54)X+(45)=0; \Delta =576; X=3$ atau $15/13; x=X+(1), y=-1x+(3)$.
+
+155. Pusat $(2, 0)$, titik ekstrem $(-2, 0),(6, 0),(2, -3),(2, 3); X=x-(2), 9X^2+(0)X+(0)=0; \Delta =0; X=0; x=X+(2), y=0x+(-3)$.
+
+156. Pusat $(-1, 1)$, titik ekstrem $(-2, 1),(0, 1),(-1, -3),(-1, 5); X=x-(-1), 17X^2+(-8)X+(0)=0; \Delta =64; X=8/17$ atau $0; x=X+(-1), y=1x+(-2)$.
+
+157. Pusat $(0, 2)$, titik ekstrem $(-2, 2),(2, 2),(0, -3),(0, 7); X=x-(0), 29X^2+(24)X+(-64)=0; \Delta =8000; X=(-24\pm \sqrt{8000})/(58); x=X+(0), y=-1x+(-1)$.
+
+158. Pusat $(1, -2)$, titik ekstrem $(-2, -2),(4, -2),(1, -3),(1, -1); X=x-(1), 1X^2+(0)X+(27)=0; \Delta =-108$; tidak ada solusi real; $x=X+(1), y=0x+(0)$.
+
+159. Pusat $(2, -1)$, titik ekstrem $(-2, -1),(6, -1),(2, -3),(2, 1); X=x-(2), 20X^2+(128)X+(192)=0; \Delta =1024; X=-12/5$ atau $-4; x=X+(2), y=1x+(1)$.
+
+160. Pusat titik asal, setengah sumbu $1/1,1/2$, titik ekstrem $(\pm 1/1,0),(0,\pm 1/2)$.
+
+161. Pusat titik asal, setengah sumbu $1/2,1/3$, titik ekstrem $(\pm 1/2,0),(0,\pm 1/3)$.
+
+162. Pusat titik asal, setengah sumbu $1/3,1/4$, titik ekstrem $(\pm 1/3,0),(0,\pm 1/4)$.
+
+163. Pusat titik asal, setengah sumbu $1/4,1/2$, titik ekstrem $(\pm 1/4,0),(0,\pm 1/2)$.
+
+164. Pusat titik asal, setengah sumbu $1/5,1/3$, titik ekstrem $(\pm 1/5,0),(0,\pm 1/3)$.
+
+165. Pusat titik asal, setengah sumbu $1/6,1/4$, titik ekstrem $(\pm 1/6,0),(0,\pm 1/4)$.
+
+166. Pusat $(-3, -2), x=-3,y=-2$, cabang relatif I/III, $x\ne -3. X=x-(-3), X^2+(-4)X-(1)=0; \Delta =20; X=(4\pm \sqrt{20})/(2); x=X+(-3), y=x-3$.
+
+167. Pusat $(-2, -1), x=-2,y=-1$, cabang relatif $II/IV, x\ne -2. X=x-(-2), X^2+(-4)X-(-2)=0; \Delta =8; X=(4\pm \sqrt{8})/(2); x=X+(-2), y=x-3$.
+
+168. Pusat $(-1, 0), x=-1,y=0$, cabang relatif I/III, $x\ne -1. X=x-(-1), X^2+(-4)X-(3)=0; \Delta =28; X=(4\pm \sqrt{28})/(2); x=X+(-1), y=x-3$.
+
+169. Pusat $(0, 1), x=0,y=1$, cabang relatif $II/IV, x\ne 0. X=x-(0), X^2+(-4)X-(-4)=0; \Delta =0; X=2; x=X+(0), y=x-3$.
+
+170. Pusat $(1, 2), x=1,y=2$, cabang relatif I/III, $x\ne 1. X=x-(1), X^2+(-4)X-(5)=0; \Delta =36; X=5$ atau $-1; x=X+(1), y=x-3$.
+
+171. Pusat $(2, -2), x=2,y=-2$, cabang relatif $II/IV, x\ne 2. X=x-(2), X^2+(1)X-(-6)=0; \Delta =-23$; tidak ada solusi real; $x=X+(2), y=x-3$.
+
+172. Pusat $(-3, -1), x=-3,y=-1$, cabang relatif I/III, $x\ne -3. X=x-(-3), X^2+(-5)X-(7)=0; \Delta =53; X=(5\pm \sqrt{53})/(2); x=X+(-3), y=x-3$.
+
+173. Pusat $(-2, 0), x=-2,y=0$, cabang relatif $II/IV, x\ne -2. X=x-(-2), X^2+(-5)X-(-1)=0; \Delta =21; X=(5\pm \sqrt{21})/(2); x=X+(-2), y=x-3$.
+
+174. Pusat $(-1, 1), x=-1,y=1$, cabang relatif I/III, $x\ne -1. X=x-(-1), X^2+(-5)X-(2)=0; \Delta =33; X=(5\pm \sqrt{33})/(2); x=X+(-1), y=x-3$.
+
+175. Pusat $(0, 2), x=0,y=2$, cabang relatif $II/IV, x\ne 0. X=x-(0), X^2+(-5)X-(-3)=0; \Delta =13; X=(5\pm \sqrt{13})/(2); x=X+(0), y=x-3$.
+
+176. Pusat $(1, -2), x=1,y=-2$, cabang relatif I/III, $x\ne 1. X=x-(1), X^2+(0)X-(4)=0; \Delta =16; X=2$ atau $-2; x=X+(1), y=x-3$.
+
+177. Pusat $(2, -1), x=2,y=-1$, cabang relatif $II/IV, x\ne 2. X=x-(2), X^2+(0)X-(-5)=0; \Delta =-20$; tidak ada solusi real; $x=X+(2), y=x-3$.
+
+178. Pusat $(-3, 0), x=-3,y=0$, cabang relatif I/III, $x\ne -3. X=x-(-3), X^2+(-6)X-(6)=0; \Delta =60; X=(6\pm \sqrt{60})/(2); x=X+(-3), y=x-3$.
+
+179. Pusat $(-2, 1), x=-2,y=1$, cabang relatif $II/IV, x\ne -2. X=x-(-2), X^2+(-6)X-(-7)=0; \Delta =8; X=(6\pm \sqrt{8})/(2); x=X+(-2), y=x-3$.
+
+180. Pusat $(-1, 2), x=-1,y=2$, cabang relatif I/III, $x\ne -1. X=x-(-1), X^2+(-6)X-(1)=0; \Delta =40; X=(6\pm \sqrt{40})/(2); x=X+(-1), y=x-3$.
+
+181. Pusat $(0, -2), x=0,y=-2$, cabang relatif $II/IV, x\ne 0. X=x-(0), X^2+(-1)X-(-2)=0; \Delta =-7$; tidak ada solusi real; $x=X+(0), y=x-3$.
+
+182. Pusat $(1, -1), x=1,y=-1$, cabang relatif I/III, $x\ne 1. X=x-(1), X^2+(-1)X-(3)=0; \Delta =13; X=(1\pm \sqrt{13})/(2); x=X+(1), y=x-3$.
+
+183. Pusat $(2, 0), x=2,y=0$, cabang relatif $II/IV, x\ne 2. X=x-(2), X^2+(-1)X-(-4)=0; \Delta =-15$; tidak ada solusi real; $x=X+(2), y=x-3$.
+
+184. Pusat $(-3, 1), x=-3,y=1$, cabang relatif I/III, $x\ne -3. X=x-(-3), X^2+(-7)X-(5)=0; \Delta =69; X=(7\pm \sqrt{69})/(2); x=X+(-3), y=x-3$.
+
+185. Pusat $(-2, 2), x=-2,y=2$, cabang relatif $II/IV, x\ne -2. X=x-(-2), X^2+(-7)X-(-6)=0; \Delta =25; X=6$ atau $1; x=X+(-2), y=x-3$.
+
+186. Pusat $(-1, -2), x=-1,y=-2$, cabang relatif I/III, $x\ne -1. X=x-(-1), X^2+(-2)X-(7)=0; \Delta =32; X=(2\pm \sqrt{32})/(2); x=X+(-1), y=x-3$.
+
+187. Pusat $(0, -1), x=0,y=-1$, cabang relatif $II/IV, x\ne 0. X=x-(0), X^2+(-2)X-(-1)=0; \Delta =0; X=1; x=X+(0), y=x-3$.
+
+188. Pusat $(1, 0), x=1,y=0$, cabang relatif I/III, $x\ne 1. X=x-(1), X^2+(-2)X-(2)=0; \Delta =12; X=(2\pm \sqrt{12})/(2); x=X+(1), y=x-3$.
+
+189. Pusat $(2, 1), x=2,y=1$, cabang relatif $II/IV, x\ne 2. X=x-(2), X^2+(-2)X-(-3)=0; \Delta =-8$; tidak ada solusi real; $x=X+(2), y=x-3$.
+
+190. Pusat $(-3, 2), x=-3,y=2$, cabang relatif I/III, $x\ne -3. X=x-(-3), X^2+(-8)X-(4)=0; \Delta =80; X=(8\pm \sqrt{80})/(2); x=X+(-3), y=x-3$.
+
+191. Pusat $(-2, -2), x=-2,y=-2$, cabang relatif $II/IV, x\ne -2. X=x-(-2), X^2+(-3)X-(-5)=0; \Delta =-11$; tidak ada solusi real; $x=X+(-2), y=x-3$.
+
+192. $y=-4+(-10)/(x-(2)), x\ne 2$; hiperbola.
+
+193. $y=-3/2+(-5/4)/(x-(1/2)), x\ne 1/2$; hiperbola.
+
+194. $y=-2/3+(0)/(x-(0)), x\ne 0$; constant garis dengan lubang.
+
+195. $y=-1+(2)/(x-(-1)), x\ne -1$; hiperbola.
+
+196. $y=0+(1)/(x-(1)), x\ne 1$; hiperbola.
+
+197. $y=1/3+(-5/9)/(x-(1/3)), x\ne 1/3$; hiperbola.
+
+198. $y=2+(-1)/(x-(0)), x\ne 0$; hiperbola.
+
+199. $y=3/2+(-3/4)/(x-(-1/2)), x\ne -1/2$; hiperbola.
+
+200. $v^2-u^2=4$; vertikal, $(0,\pm \sqrt{4})$; asimtot $v=\pm u$.
+
+201. $v^2-u^2=6$; vertikal, $(0,\pm \sqrt{6})$; asimtot $v=\pm u$.
+
+202. $v^2-u^2=-8$; horizontal, $(\pm \sqrt{8},0)$; asimtot $v=\pm u$.
+
+203. $v^2-u^2=-10$; horizontal, $(\pm \sqrt{10},0)$; asimtot $v=\pm u$.
+
+204. $v^2-u^2=12$; vertikal, $(0,\pm \sqrt{12})$; asimtot $v=\pm u$.
+
+205. $v^2-u^2=14$; vertikal, $(0,\pm \sqrt{14})$; asimtot $v=\pm u$.
+
+206. $v^2-u^2=-16$; horizontal, $(\pm \sqrt{16},0)$; asimtot $v=\pm u$.
+
+207. $v^2-u^2=-18$; horizontal, $(\pm \sqrt{18},0)$; asimtot $v=\pm u$.
+
+208. $v^2-u^2=20$; vertikal, $(0,\pm \sqrt{20})$; asimtot $v=\pm u$.
+
+209. $v^2-u^2=22$; vertikal, $(0,\pm \sqrt{22})$; asimtot $v=\pm u$.
+
+210. $v^2-u^2=-24$; horizontal, $(\pm \sqrt{24},0)$; asimtot $v=\pm u$.
+
+211. $v^2-u^2=-26$; horizontal, $(\pm \sqrt{26},0)$; asimtot $v=\pm u$.
+
+212. Parameter titik semua satisfy, setiap solution expressible dengan parameter dengan domain; two arah.
+
+213. Tidak; satu nilai x dapat memiliki beberapa nilai y. Walaupun bukan grafik fungsi y dari x, objek tersebut tetap grafik persamaan.
+
+214. Nonnegative; $x=0$ memberikan0.
+
+215. Horizontal garis, bukan nondegenerat parabola.
+
+216. Kuadratkan d(P,F)=d(P,garis): $x^2+(y-p)^2=(y+p)^2$, jika dan hanya jika $x^2=4py$.
+
+217. $p=1/8$, titik puncak $(-3,1)$, fokus $(-23/8,1)$, garis $x=-25/8$.
+
+218. Parameter $P=(pt^2,2pt)$, singgung $(t,1)$, normal(1,−t); refleksi dari $(-1,0)$ sebanding ke $F-P$ dengan skalar positif $p(1+t^2)$.
+
+219. u=ax,v=dengan $\Rightarrow u^2/a^2+v^2/b^2=1$; invers $x=u/a,y=v/b$ mengembalikan lingkaran satuan.
+
+220. v=dengan, invers wajib $y=v/b; y=u/b$ memberikan keluaran $(u,u)$.
+
+221. Vertical, panjang 10, sumbu minor 4.
+
+222. Lingkaran jari-jari4.
+
+223. Lingkaran satuan dipetakan ke ruas $[-|a|,|a|]$ pada $y=0$. Pemetaan ini tidak memiliki invers.
+
+224. $c=4$; titik fokus $(\pm 4,0)$, jumlah jarak10.
+
+225. Gabungan dua sumbu, bukan nondegenerat hiperbola.
+
+226. $y=2$ untuk $x\ne 3$; titik $(3,2)$ dikeluarkan.
+
+227. Untuk $\varepsilon >0$ pilih $|x|>|c|/\varepsilon$.
+
+228. $k/|x|, x\ne 0$; bertanda radial outward component $k/x$ mungkin.
+
+229. $u=(x-y)/\sqrt{2},v=(x+y)/\sqrt{2} \Rightarrow v^2-u^2=2xy$; invers $x=(u+v)/\sqrt{2},y=(v-u)/\sqrt{2}$ memberikan $xy=c$.
+
+230. $\sqrt{12}=2\sqrt{3}$, hasil kali scales $r^2$.
+
+231. Sama titik asal ya $R(rP)=rR(P)$; pusat yang berbeda belum tentu.
+
+232. $(\pm 2,0), y=\pm (3/2)x$.
+
+233. $c=5$, titik fokus $(\pm 5,0)$, nilai mutlak selisih6.
+
+234. Pair lines $y=\pm x$.
+
+235. Titik asal titik tunggal.
+
 236. Empty real.
-237. Substitute line, solve quadratic, check all real roots in original.
+
+237. Substitute garis, solve quadratic, check semua akar real dalam original.
+
 
 ##### 10. Evaluasi mandiri
 
-Target 20/25. Tuliskan bentuk canonical, domain, center/vertex, axes/asymptotes, exact intersection, serta sketsa. Untuk bukti gunakan dua inklusi.
+Target 20/25. Tuliskan bentuk kanonik, domain, pusat/titik puncak, sumbu/asimtot, eksak perpotongan, serta sketsa. Untuk bukti gunakan dua inklusi.
 
-1. Garis through (−1,5),(2,−1).
-2. Garis through (√2,1),(√2,4).
-3. Line y=2x+1 and y=−x+7, intersection?
-4. Line x−2y=3 and 2x−4y=6, intersection?
-5. Intersection y=x and x²+y²=8.
-6. Intersection y=3 and x²+y²=4.
-7. Vertex y=3x²−12x+7.
-8. Vertex x=−2y²−8y+3.
-9. Circle x²+y²+4x−6y−3=0.
-10. Parabola y=x² and line y=4x−4.
-11. Parabola y=x²/8, focus/directrix.
-12. Ellipse (x+1)²/16+(y−2)²/9=1, center/extrema.
-13. Ellipse 9x²+16y²=1, semi-axis.
-14. Ellipse x²/16+y²/9=1 intersects y=0?
-15. Prove ellipse mixed stretch inverse.
-16. Ellipse a=13,b=5 horizontal, foci sum distances?
-17. Hyperbola xy=−4, signs and asymptotes?
-18. y=(2x+5)/(x−1) canonical?
-19. y=(3x+6)/(x+2) graph?
-20. Hyperbola (x−1)(y+2)=2 and y=x−2 intersection.
-21. Rotate xy=6 CCW45°.
-22. Rotate xy=−3 clockwise45°.
-23. For x²/25−y²/9=1, asymptotes and vertices?
-24. x²−4y²=0, graph?
-25. Why y=1/x at x=0 undefined rather than infinity?
+1. Garis melalui $(-1,5),(2,-1)$.
+
+2. Garis melalui $(\sqrt{2},1),(\sqrt{2},4)$.
+
+3. Garis $y=2x+1$ dan $y=-x+7$, perpotongan?
+
+4. Garis $x-2y=3$ dan $2x-4y=6$, perpotongan?
+
+5. Perpotongan $y=x$ dan $x^2+y^2=8$.
+
+6. Perpotongan $y=3$ dan $x^2+y^2=4$.
+
+7. Titik puncak $y=3x^2-12x+7$.
+
+8. Titik puncak $x=-2y^2-8y+3$.
+
+9. Lingkaran $x^2+y^2+4x-6y-3=0$.
+
+10. Parabola $y=x^2$ dan garis $y=4x-4$.
+
+11. Parabola $y=x^2/8$, fokus/direktriks.
+
+12. Elips $(x+1)^2/16+(y-2)^2/9=1$, pusat/titik ekstrem.
+
+13. Elips $9x^2+16y^2=1$, setengah sumbu.
+
+14. Elips $x^2/16+y^2/9=1$ memotong $y=0$?
+
+15. Buktikan elips peregangan tak seragam invers.
+
+16. Elips $a=13,b=5$ horizontal, titik fokus dan jumlah jarak?
+
+17. Hiperbola $xy=-4$, tanda dan asimtot?
+
+18. $y=(2x+5)/(x-1)$ kanonik?
+
+19. $y=(3x+6)/(x+2)$ grafik?
+
+20. Hiperbola $(x-1)(y+2)=2$ dan $y=x-2$ perpotongan.
+
+21. Rotasikan $xy=6$ berlawanan arah jarum jam45°.
+
+22. Rotasikan $xy=-3$ searah jarum jam sebesar $45^{\circ}$.
+
+23. Untuk $x^2/25-y^2/9=1$, asimtot dan titik puncak?
+
+24. $x^2-4y^2=0$, grafik?
+
+25. Mengapa $y=1/x$ pada $x=0$ tak terdefinisi alih-alih tak hingga?
+
 
 ##### 11. Pembahasan evaluasi dan audit
 
-1. m=−2, y=−2x+3.
-2. x=√2; slope undefined.
-3. (2,5).
-4. Berimpit, seluruh line.
-5. (2,2),(−2,−2).
-6. None.
-7. y=3(x−2)²−5, vertex(2,−5), opens up.
-8. x=−2(y+2)²+11, vertex(11,−2), opens left.
-9. Center(−2,3), radius4.
-10. (x−2)²=0, tangent(2,4).
-11. p=2, focus(0,2), directrix y=−2.
-12. Center(−1,2), extrema(−5,2),(3,2),(−1,−1),(−1,5).
-13. a=1/3,b=1/4.
-14. (±4,0).
-15. Choose x=u/a,y=v/b; normalized sum1 ensures initial circle.
-16. c=12, foci(±12,0), sum26.
-17. Branches QII,QIV, axes.
-18. y=2+7/(x−1), center(1,2), x≠1.
-19. y=3, hole at x=−2.
-20. X=x−1; Y=y+2=x=X+1; X²+X−2=0⇒X=1 or −2; points(2,0),(−1,−3).
-21. v²−u²=12, vertices(0,±√12).
-22. u²−v²=−6⇒v²−u²=6, vertical.
-23. y=±3x/5, vertices(±5,0).
-24. pair lines x=±2y.
-25. Division by zero not defined; one-sided limits diverge, no graph point at x=0.
+1. $m=-2, y=-2x+3$.
 
-**Audit:** R1 Bab 12 §§1–5 hlm.281–310 dibaca utuh hingga Part Four. R1 p298 inverse ellipse y=u/b diperiksa visual dan diperbaiki v/b, p292 positive squared value dibatasi x≠0, c=0 reciprocal degenerates, p303 signed magnitude dibedakan domain.
+2. $x=\sqrt{2}$; kemiringan tak terdefinisi.
 
-Semua keluarga line including irrational/fractions/slope/parametric/parallel/intersections, parabola circle square completion (both directions/signs/vertical), ellipse normalization and line intersection, 26 families hyperbola rational/shift/factor plus line intersections, all rotation signs, proof forward/inverse and positive dilation commute.
+3. $(2,5)$.
 
-Lokus fokus/directrix, optical ideal, general conic degeneracy and focal properties are original depth extensions. All exercises original. R1 Bab12 selesai.
+4. Berimpit, seluruh garis.
+
+5. $(2,2),(-2,-2)$.
+
+6. Tidak ada.
+
+7. $y=3(x-2)^2-5$, titik puncak $(2,-5)$, membuka ke atas.
+
+8. $x=-2(y+2)^2+11$, titik puncak $(11,-2)$, membuka ke kiri.
+
+9. Pusat $(-2,3)$, jari-jari4.
+
+10. $(x-2)^2=0$, singgung(2,4).
+
+11. $p=2$, fokus $(0,2)$, direktriks $y=-2$.
+
+12. Pusat $(-1,2)$, titik ekstrem $(-5,2),(3,2),(-1,-1),(-1,5)$.
+
+13. $a=1/3,b=1/4$.
+
+14. $(\pm 4,0)$.
+
+15. Pilih $x=u/a$ dan $y=v/b$. Maka $x^2+y^2=1$, sehingga titik awal berada pada lingkaran satuan.
+
+16. $c=12$, titik fokus $(\pm 12,0)$, jumlah 26.
+
+17. Cabang di kuadran II dan IV; asimtotnya adalah kedua sumbu koordinat.
+
+18. $y=2+7/(x-1)$, pusat $(1,2), x\ne 1$.
+
+19. $y=3$, lubang pada $x=-2$.
+
+20. $X=x-1; Y=y+2=x=X+1; X^2+X-2=0\Rightarrow X=1$ atau $-2$; titik $(2,0),(-1,-3)$.
+
+21. $v^2-u^2=12$, titik puncak $(0,\pm \sqrt{12})$.
+
+22. $u^2-v^2=-6\Rightarrow v^2-u^2=6$, vertikal.
+
+23. $y=\pm 3x/5$, titik puncak $(\pm 5,0)$.
+
+24. pasangan garis $x=\pm 2y$.
+
+25. Pembagian dengan nol tidak terdefinisi; limit satu sisi tidak berhingga, tidak ada titik grafik pada $x=0$.
+
+
+**Audit:** R1 Bab 12 §§1–5 hlm.281–310 dibaca utuh hingga Part Four. R1 p298 invers elips y=u/b diperiksa visual dan diperbaiki v/b, p292 positif squared nilai dibatasi x≠0, c=0 kebalikan degenerates, p303 bertanda besar nilai dibedakan domain.
+
+Semua keluarga garis termasuk irasional/fractions/kemiringan/parametric/sejajar/titik perpotongan, parabola lingkaran kuadrat completion (keduanya arah/tanda/vertikal), elips normalization dan garis perpotongan, 26 families hiperbola rasional/shift/factor plus garis titik perpotongan, semua rotasi tanda, bukti forward/invers dan positif dilatasi commute.
+
+Lokus fokus/direktriks, optical ideal, general conic degeneracy dan focal properties are original depth extensions. All exercises original. R1 Bab12 selesai.
 
 #### Bab 12.1 A — Fungsi, polinomial sebagai fungsi dan grafik
 
-**Sumber:** R1 Bab 13 §§1–3 hlm.313–333 sampai heading §4. Bab ini memperjelas fungsi nilai real, operasi pointwise, genap/ganjil, teorema akar dan koefisien, algoritma division, rational functions dan semua keluarga sketsa. Bab 12.1 B akan membahas exponential/log.
+**Sumber:** R1 Bab 13 §§1–3 hlm. 313–333, hingga awal §4. Bab ini membahas fungsi bernilai real, operasi pada fungsi, simetri, polinomial dan akarnya, pembagian polinomial serta grafik. Bab 12.1 B akan melanjutkan ke eksponensial dan logaritma.
 
-##### 1. Fungsi: input, domain, hasil
+##### 1. Fungsi: masukan, domain dan hasil
+
+Bayangkan mesin yang menerima satu bilangan, mengalikannya dengan dirinya sendiri, lalu memberikan hasilnya. Jika masukannya 3, keluarannya 9. Jika masukannya −3, keluarannya juga 9. Yang penting: satu masukan tidak boleh memiliki dua keluaran berbeda menurut aturan itu.
 
 | Istilah | Etimologi | Arti |
 |---|---|---|
-| Fungsi | Latin *functio*, pelaksanaan (dari *fungi*, melakukan). | Aturan yang untuk tiap input dalam domain memberi tepat satu output. |
-| Domain | Latin *dominium*, wilayah/kepemilikan. | Himpunan input yang diizinkan. |
-| Kodomain | Domain target yang dinyatakan. | Himpunan yang memuat semua output; tidak harus semuanya tercapai. |
-| Range/image | Inggris *range*, jangkauan. | Himpunan output yang benar-benar dihasilkan: f(D). |
-| Pointwise | Inggris *point* + *wise*, per titik. | Operasi pada nilai masing-masing input. |
-| Polinomial | Yunani *poly*, banyak + akar *nomen* (nama) dalam istilah *nomial*. | Jumlah berhingga dari powers integer nonnegative dengan koefisien. |
-| Derajat | Latin *gradus*, langkah. | Pangkat tertinggi dengan koefisien nonzero pada polinomial bukan nol. |
-| Akar fungsi | Kiasan root/sumber. | Input c yang memberi f(c)=0, bukan output akar kuadrat. |
-| Leading coefficient | Koefisien terdepan. | Koefisien derajat tertinggi nonzero. |
-| Sisa / remainder | Latin *remanere*, tertinggal. | R dalam identitas f=qg+r dengan derajat r lebih kecil dari g, atau r=0. |
-| Floor | Inggris *floor*, lantai. | Bilangan bulat terbesar tidak melebihi x, ditulis ⌊x⌋. |
+| Fungsi | Latin *functio*, pelaksanaan (dari *fungi*, melakukan). | Aturan yang memberikan tepat satu keluaran untuk setiap masukan yang diizinkan. |
+| Domain | Latin *dominium*, wilayah atau kepemilikan. | Himpunan masukan yang diizinkan. |
+| Kodomain | Wilayah tujuan yang dinyatakan. | Himpunan yang memuat semua keluaran; tidak semuanya harus tercapai. |
+| Jangkauan/citra (*range/image*) | Inggris *range*, jangkauan. | Himpunan keluaran yang benar-benar tercapai. |
+| Per titik (*pointwise*) | Inggris *point* + *wise*, per titik. | Operasi yang dilakukan pada nilai masing-masing masukan. |
+| Polinomial | Yunani *poly*, banyak, dan unsur *nomial* terkait nama atau suku. | Jumlah berhingga suku berpangkat bulat nonnegatif dengan koefisien. |
+| Derajat | Latin *gradus*, langkah. | Pangkat terbesar dengan koefisien tidak nol pada polinomial bukan nol. |
+| Akar fungsi | Kiasan akar atau sumber. | Masukan yang membuat nilai fungsi nol; bukan operasi akar kuadrat. |
+| Koefisien utama (*leading coefficient*) | Koefisien suku berderajat tertinggi. | Koefisien yang tidak nol di depan pangkat tertinggi. |
+| Sisa (*remainder*) | Latin *remanere*, tertinggal. | Bagian yang tersisa dalam pembagian. |
+| Fungsi lantai (*floor*) | Inggris *floor*, lantai. | Bilangan bulat terbesar yang tidak melebihi masukan. |
 
-R1 memakai istilah *function* ketika input/output adalah bilangan; untuk *mapping* yang lebih umum Bab 14. Konvensi modern fungsi mencakup himpunan arbitrary; dalam bagian ini domain D⊆R, kodomain R, kecuali dinyatakan lain. Tulis f:D→R, x↦f(x). f adalah keseluruhan aturan, f(x) satu nilai. Ungkapan "misalkan f(x) sebuah fungsi" informal menghilangkan quantifier; secara tepat "definisikan f pada D dengan f(x)=... untuk setiap x∈D". 
-   
-Contoh f(x)=x², domain seluruh R, range [0,∞). f(−3)=9, f(3)=9; fungsi boleh dua input memberi output sama. g(x)=x+2, domain/range R. h(x)=7 konstan, range{7}. Fungsi akar kuadrat √x domain [0,∞), value principal nonnegative; fungsi akar kubik ∛x domain R, value ∛(−8)=−2.
+R1 memakai istilah *function* terutama untuk fungsi bernilai bilangan, dan *mapping* untuk pemetaan yang lebih umum di Bab 14. Dalam pengertian modern fungsi boleh memetakan himpunan apa pun, tetapi di sini kita memakai bilangan real kecuali dinyatakan lain.
 
-Akar pangkat4 real domain [0,∞), ∜81=3. Reciprocals 1/x domain R\{0}; f(2/3)=3/2,f(−2/5)=−5/2. Untuk f(x)=1/(x²−3), domain excludes ±√3; f(2)=1. f(x)=√(x+2)/(x−1) domain x≥−2 dan x≠1, irisan dua conditions.
-   
-Aturan tidak harus formula continuous: d(x)=0 jika x rasional,1 jika irasional. Unique output karena setiap real either rational atau irasional exclusive. d(3/5)=0,d(−2)=0,d(√2)=1. Tidak perlu algorithm decimal finite untuk memutuskan semua input; definisi matematis jelas. Data tabel hypothetical:
-   
-| Tahun relatif t integer | Jumlah item tercatat P(t) |
+```math
+f:D\to\mathbb R,\qquad x\mapsto f(x),\qquad D\subseteq\mathbb R
+```
+
+Huruf $f$ melambangkan keseluruhan aturan. Tulisan $f(x)$ hanya melambangkan nilai aturan tersebut pada masukan $x$.
+
+**Contoh fungsi kuadrat.** Tetapkan $f(x)=x^2$ untuk semua real. Maka
+
+```math
+f(-3)=(-3)^2=9,\qquad f(3)=3^2=9.
+```
+
+Domainnya seluruh real dan jangkauannya $[0,\infty)$. Tidak dilarang dua masukan berbeda mempunyai keluaran yang sama. Satu masukan harus mempunyai tepat satu keluaran.
+
+**Contoh lain:**
+
+- Fungsi $g(x)=x+2$ mempunyai domain dan jangkauan $\mathbb R$.
+- Fungsi konstan $h(x)=7$ mempunyai jangkauan $\{7\}$.
+- Fungsi $\sqrt{x}$ hanya mempunyai nilai real jika $x\ge0$; nilainya adalah akar utama nonnegatif.
+- Fungsi $\sqrt[3]{x}$ berlaku pada seluruh real; $\sqrt[3]\{-8\}=-2$.
+- Fungsi akar pangkat empat mempunyai domain $[0,\infty)$; $\sqrt[4]\{81\}=3$.
+
+**Menentukan domain dari penyebut dan akar.** Fungsi $1/x$ tidak terdefinisi ketika $x=0$.
+
+```math
+f\left(\frac23\right)=\frac32,\qquad f\left(-\frac25\right)=-\frac52.
+```
+
+Jika $f(x)=1/(x^2-3)$, penyebut nol pada $x=\pm\sqrt3$, sehingga keduanya harus dikeluarkan. Contoh nilai yang sah: $f(2)=1$.
+
+Untuk fungsi yang memadukan akar dan penyebut,
+
+```math
+f(x)=\frac{\sqrt{x+2}}{x-1},
+```
+
+syarat akar adalah $x+2\ge0$. Syarat penyebut adalah $x\ne1$. Keduanya harus dipenuhi, jadi domain $x\ge-2$ dengan pengecualian $x=1$.
+
+**Fungsi tidak harus berupa rumus yang mulus.** Misalkan
+
+```math
+d(x)=\begin{cases}
+0,&x\in\mathbb Q,\\
+1,&x\notin\mathbb Q.
+\end{cases}
+```
+
+Setiap bilangan real merupakan rasional atau irasional, tidak sekaligus keduanya. Oleh karena itu setiap masukan memperoleh tepat satu nilai. Misalnya $d(3/5)=0$, $d(-2)=0$, dan $d(\sqrt2)=1$. Kita tidak memerlukan algoritme desimal berhingga untuk menentukan setiap masukan agar definisi matematika ini sah.
+
+Data pengamatan juga dapat menentukan fungsi. Berikut tabel hipotetis:
+
+| Tahun relatif $t$ | Jumlah benda tercatat $P(t)$ |
 |---:|---:|
 | 0 | 120 |
 | 1 | 132 |
 | 3 | 156 |
 | 5 | 190 |
-   
-Domain data {0,1,3,5}, value t=2 tidak diketahui, bukan automatically interpolate. Model kontinu berbeda dari survey observations. R1 p316 population historical dan subway fare dipakai untuk menunjukkan nilai depend on year; kita gunakan tabel hipotetis agar tidak menulis data lama seakan statistik kini. Fungsi harga diskret per tahun, misal H(0)=2,H(1)=2,H(2)=3, juga sah jika domain tahun disebut dan satu nilai per input. Unit (orang/rupiah/item) harus jelas.
 
-Dua fungsi sama bila domain sama (dan codomain yang disepakati) dan setiap input memberi value sama. x²/x dan x memiliki nilai sama untuk x≠0, tetapi natural domain pertama excludes0; sebagai functions pada natural domains tidak sama. Pada restricted common domain x≠0, mereka sama. 
-   
+Domain data adalah $\{0,1,3,5\}$. Nilai pada $t=2$ tidak diberikan. Kita tidak otomatis menganggap ada interpolasi atau model kontinu.
+
+R1 hlm. 316 memakai contoh data penduduk historis dan tarif kereta bawah tanah untuk menunjukkan ketergantungan pada tahun. Di sini kita gunakan data hipotetis agar tidak menganggap statistik lama sebagai keadaan kini. Tarif diskret $H(0)=2,H(1)=2,H(2)=3$ juga sah jika satuan dan domain tahunnya jelas.
+
+Dua fungsi sama jika domain dan kodomain yang disepakati sama dan setiap masukan memberi nilai yang sama. Sebagai contoh,
+
+```math
+\frac{x^2}{x}=x\qquad(x\ne0).
+```
+
+Namun fungsi pertama tidak mempunyai nilai di nol, sedangkan $x\mapsto x$ berlaku untuk seluruh real. Kedua fungsi alami itu **tidak sama**. Jika keduanya dibatasi pada $x\ne0$, barulah sama.
+
 ##### 2. Operasi fungsi dan paritas
 
-Jika f,g:D→R, definisikan
+Jika $f,g:D\to\mathbb R$, kita dapat menjumlahkan atau mengalikan nilainya pada setiap titik.
 
 ```math
-(f+g)(x)=f(x)+g(x),\ (fg)(x)=f(x)g(x),\ (-f)(x)=-f(x).
+(f+g)(x)=f(x)+g(x)
 ```
-
-Jika domain berbeda, pakai intersection D_f∩D_g; quotient f/g additionally require g(x)≠0. 
-Contoh f=x²,g=sin x: (f+g)(π)=π². (fg)(π)=0. Ini berbeda dari composition f∘g(π)=f(sinπ)=0, g∘f(π)=sin(π²) generally not0. Bab 14 membahas composition; jangan baca fg sebagai composition. (−f)(x) adalah −f(x), beda dari f(−x) (untuk f=x², −x² versus x²).
-   
-Pada domain bersama, zero function 0(x)=0, one function1(x)=1. Hukum closure, commutativity/associativity of sum/product, additive inverse, distributivity semuanya dari real numbers per input. Contoh proof distributivity:
-$((f+g)h)(x)=(f(x)+g(x))h(x)=f(x)h(x)+g(x)h(x)=(fh+gh)(x).$
-Karena x arbitrary, (f+g)h=fh+gh. **R1 p316 baris terakhir pembuktian tercetak (fh+fg)(x)** (visual verified), tidak konsisten; bentuk benar fh+gh dari dua suku yang dikalikan h. Jangan menjiplak typo. 
-   
-Fungsi genap apabila domain symmetric (x∈D ⇒−x∈D) dan f(−x)=f(x); graph symmetric y-axis. Fungsi ganjil iff f(−x)=−f(x); graph symmetric origin. Definisi R1 menyebut semua real, tetapi exercises tan/cot (domain bukan seluruh real) tetap dinilai dengan domain symmetric alami.
-
-Contoh x² dan |x| genap; x³ dan 1/x on nonzero ganjil; function defined piecewise f(x)=1/x if x≠0, f(0)=0 juga ganjil, tetapi berbeda dari reciprocal dengan natural domain. Constant nonzero genap not odd; zero function both. f(x)=x²+x neither (check f(1)=2,f(−1)=0). Jika odd domain contains0, f(0)=−f(0) ⇒f(0)=0; tidak menjamin odd hanya karena f(0)=0.
-   
-Sin odd, cos even, tan odd on its domain, cot odd; sin², cos², tan² even on respective domains. Sum of two evens is even; sum of odds odd; mixed generally neither but can be even/odd if one zero. Product parity: odd·odd even (two minus cancel); even·odd odd; even·even even. Proof for each at −x. 
-   
-Every real-valued function on symmetric D uniquely decomposes into even and odd:
 
 ```math
-f_e(x)=\frac{f(x)+f(-x)}2,\quad f_o(x)=\frac{f(x)-f(-x)}2.
+(fg)(x)=f(x)g(x),\qquad (-f)(x)=-f(x).
 ```
 
-At −x, f_e same, f_o changes sign; sum=f(x). Uniqueness: if f=e+o where e even,o odd, f(-x)=e(x)−o(x); sum/diff determines e,o. Example f(x)=3x³−2x²+x+4 has even part −2x²+4 and odd part3x³+x. For arbitrary non-symmetric D formula may call f(-x) undefined, do not apply.
+Jika domainnya berbeda, gunakan irisan domain kedua fungsi. Untuk hasil bagi $f/g$, keluarkan juga masukan yang membuat $g(x)=0$.
+
+Misalkan $f(x)=x^2$ dan $g(x)=\sin x$. Maka
+
+```math
+(f+g)(\pi)=\pi^2,\qquad (fg)(\pi)=0.
+```
+
+Perkalian fungsi bukan komposisi fungsi. Pada komposisi, keluaran fungsi kedua menjadi masukan fungsi pertama:
+
+```math
+(f\circ g)(\pi)=f(\sin\pi)=0,\qquad
+(g\circ f)(\pi)=\sin(\pi^2).
+```
+
+Nilai yang kedua pada umumnya tidak nol. Bab 12.2 akan memperdalam komposisi. Bedakan juga $(-f)(x)=-x^2$ dari $f(-x)=x^2$.
+
+Pada domain bersama, fungsi nol mempunyai nilai 0 di setiap titik dan fungsi satu mempunyai nilai 1 di setiap titik. Sifat tertutup, komutatif, asosiatif, lawan penjumlahan, dan distributif berasal dari hukum bilangan real yang diterapkan di tiap titik.
+
+**Bukti distributif.** Pilih sembarang $x$ pada domain bersama.
+
+```math
+((f+g)h)(x)=(f(x)+g(x))h(x)
+```
+
+```math
+=f(x)h(x)+g(x)h(x)=(fh+gh)(x).
+```
+
+Karena benar di setiap $x$, diperoleh $(f+g)h=fh+gh$. Pada pembuktian R1 hlm. 316 terdapat cetakan $(fh+fg)(x)$ di baris akhir; pemeriksaan visual dan distribusi menunjukkan bahwa bentuk yang benar adalah $fh+gh$.
+
+**Fungsi genap dan ganjil.** Syarat awalnya domain simetris terhadap nol: jika $x\in D$, maka $-x\in D$.
+
+- Fungsi genap memenuhi $f(-x)=f(x)$. Grafiknya simetris terhadap sumbu $y$.
+- Fungsi ganjil memenuhi $f(-x)=-f(x)$. Grafiknya simetris terhadap titik asal.
+
+Contoh genap ialah $x^2$ dan $\lvert x\rvert$. Contoh ganjil ialah $x^3$ dan $1/x$ pada domain real bukan nol. Fungsi yang didefinisikan sebagai $1/x$ untuk $x\ne0$ dan diberi nilai nol tepat di $x=0$ juga ganjil, tetapi bukan fungsi kebalikan dengan domain alami semula.
+
+Fungsi konstan bukan nol genap dan tidak ganjil. Fungsi nol sekaligus genap dan ganjil. Fungsi $x^2+x$ tidak keduanya: $f(1)=2$ sedangkan $f(-1)=0$.
+
+Jika fungsi ganjil mempunyai masukan nol, maka $f(0)=-f(0)$, sehingga $f(0)=0$. Syarat ini perlu, tetapi tidak cukup untuk menjamin kejanggalan.
+
+Sinus ganjil; kosinus genap; tangen dan kotangen ganjil pada domain masing-masing. Kuadrat dari sinus, kosinus, dan tangen genap. Definisi pada R1 menyebut seluruh real, tetapi latihan tangen dan kotangen tetap tepat menggunakan domain alaminya yang simetris.
+
+- Jumlah dua fungsi genap adalah genap.
+- Jumlah dua fungsi ganjil adalah ganjil.
+- Jumlah fungsi genap dan ganjil umumnya bukan keduanya, meski pengecualian terjadi, misalnya salah satunya nol.
+- Hasil kali dua fungsi ganjil genap, hasil kali fungsi genap dan ganjil ganjil, dan hasil kali dua fungsi genap genap.
+
+Untuk memeriksa hasil kali dua fungsi ganjil, cukup ganti $x$ dengan $-x$:
+
+```math
+f(-x)g(-x)=(-f(x))(-g(x))=f(x)g(x).
+```
+
+Dua kasus lain dibuktikan dengan cara yang sama.
+
+**Dekomposisi (penguraian) genap dan ganjil.** Setiap fungsi real pada domain simetris dapat ditulis sebagai jumlah bagian genap dan ganjil:
+
+```math
+f_e(x)=\frac{f(x)+f(-x)}2,\qquad
+f_o(x)=\frac{f(x)-f(-x)}2.
+```
+
+Jika $x$ diganti dengan $-x$, nilai $f_e$ tetap dan $f_o$ berubah tanda. Jumlah kedua rumus memberikan $f(x)$.
+
+Keunikan: misalkan $f=e+o$, dengan $e$ genap dan $o$ ganjil. Maka
+
+```math
+f(x)=e(x)+o(x),\qquad f(-x)=e(x)-o(x).
+```
+
+Jumlahkan kedua persamaan untuk memperoleh $e(x)$. Kurangkan untuk memperoleh $o(x)$. Jadi kedua rumus di atas adalah satu-satunya kemungkinan.
+
+Sebagai contoh, untuk
+
+```math
+f(x)=3x^3-2x^2+x+4,
+```
+
+bagian genapnya $-2x^2+4$ dan bagian ganjilnya $3x^3+x$. Domain harus simetris; jika tidak, $f(-x)$ mungkin tidak terdefinisi.
 
 ##### 3. Polinomial sebagai fungsi: akar dan keunikan representasi
 
-A polynomial function f:R→R has expression $f(x)=\sum_{k=0}^n a_k x^k$ with finite n≥0, coefficients real; term x^0=1 for constant polynomial convention even x=0. A formal polynomial and its function of real inputs can be distinguished conceptually; over R they correspond uniquely, as proved below.
-
-Polynomial f not identically zero can be written with leading coefficient a_n≠0; degree n. Missing powers coefficient0 (not absent from system of representation). Example f=−4x⁵+2x³−x−7 has coefficients [−4,0,2,0,−1,−7] descending. R1 p322 example polynomial has −7x³ but listed coefficient +7; signed coefficient must −7 (visual confirmed).
-
-Zero polynomial corresponds all coefficients0, has every real number root and no highest nonzero coefficient; degree undefined (sometimes −∞ convention in abstract algebra). Nonzero constant degree0 and no root. Root c if f(c)=0; one zero value not same as zero function.
-   
-Quadratic roots formula from Bab 4.3: a≠0, discriminant Δ. Δ<0 no real roots, Δ=0 one distinct potentially repeated, Δ>0 two distinct. If roots c1,c2 real (including equal), factor a(x−c1)(x−c2). If Δ<0, irreducible into real linear factors (but not complex, later).
-
-Higher degree no general easy factoring; theorem Abel–Ruffini states general polynomial of degree≥5 cannot be solved **in radicals** by one universal formula, not that each quintic has no roots/formulas/numerical methods.
-
-Source p322 describes this result without proving; we record status historical theorem, not require proof here.
-
-**Factor theorem using shifted powers (R1 proof).** For polynomial f of degree at most n and root c:
-write x=(x−c)+c. Expand each x^k=((x−c)+c)^k using repeated multiplication/distribution (binomial theorem generalized later); gives f(x)=b_0+b_1(x−c)+...+b_n(x−c)^n. At x=c all shifted powers k>0 vanish, hence b_0=f(c)=0. Factor:
+Fungsi polinomial mempunyai bentuk
 
 ```math
-f(x)=(x-c)[b_1+b_2(x-c)+\dots+b_n(x-c)^{n-1}].
+f(x)=\sum_{k=0}^{n}a_kx^k,
 ```
 
-Bracket polynomial g degree≤n−1. If f≠0, degree n≥1 and leading coefficient a_n nonzero, highest shifted power (x−c)^n comes only from a_n x^n and coefficient b_n=a_n, so g degree exactly n−1, leading coefficient a_n.
+dengan $n$ bilangan bulat nonnegatif dan koefisien real. Suku konstanta memakai $x^0=1$, termasuk di titik nol menurut konvensi polinomial.
 
-Zero f can factor (x−c)*0 trivially, degree caveat. Converse if f=(x−c)g then f(c)=0, because 0 times g(c). Example f(x)=2x³−3x²−8x+12, c=2: f(2)=16−12−16+12=0, shift x=z+2: f=2(z³+6z²+12z+8)−3(z²+4z+4)−8z−16+12 =2z³+9z²+4z, factor z(2z²+9z+4) ⇒ (x−2)(2x²+x−6). Check by multiplication.
-   
-**Root bound.** Nonzero polynomial degree n has at most n distinct real roots. For n=0 constant nonzero no roots. For n≥1, if there is root c1, factor f=(x−c1)g degree n−1. If c2≠c1 also root, evaluate 0=(c2−c1)g(c2) ⇒g(c2)=0 because nonzero factor.
+Polinomial formal dan fungsi nilai real yang dihasilkannya dapat dibedakan secara konsep. Di atas bilangan real, representasi koefisiennya unik; kita akan membuktikan hal itu.
 
-Repeat for distinct roots. After at most n factors, remaining polynomial constant nonzero (leading coefficient unchanged). Any new root not among factors gives product nonzero. Thus at most n distinct. Repeated roots might permit multiplicity, e.g. x² has root0 with multiplicity2 but one distinct.
+Jika polinomial bukan nol, pilih pangkat terbesar $n$ yang mempunyai koefisien $a_n\ne0$. Angka $n$ adalah **derajat**, dan $a_n$ adalah koefisien utama.
 
-This proof is iterative decreasing degree, can cast as induction later. It doesn't say all degree n polynomials attain n real roots; f=x²+1 none, g=(x²+1)x one, h=x⁴+1 none.
-   
-**Uniqueness.** Suppose two expressions equal for every real x, pad lower degree with zeros and subtract. Difference polynomial vanishes for all real x (infinitely many roots). If any difference coefficient nonzero, choose highest nonzero degree m; root bound says at most m, contradiction.
+Contoh:
 
-Therefore coefficients equal all, leading degree uniquely determined. This explains why comparing coefficients is legitimate, not mere pattern matching. Test finitely many inputs only enough if known degree bound: at least n+1 distinct inputs for two polys degree≤n.
+```math
+f(x)=-4x^5+2x^3-x-7.
+```
 
-Example x(x−1)(x−2) and zero agree at 0,1,2 but different elsewhere, three tests not sufficient for degree3. This fact relies on infinite field R, not universal over arbitrary finite sets of inputs.
+Derajatnya lima. Jika koefisien ditulis dari pangkat lima hingga nol, daftarnya $(-4,0,2,0,-1,-7)$. Pangkat yang tidak tampak mempunyai koefisien nol. R1 hlm. 322 mencetak satu koefisien bertanda keliru; koefisien dari suku $-7x^3$ harus $-7$, bukan $+7$.
 
-deg(fg)=deg f+deg g for both nonzero: highest term a_n b_m x^{n+m} unique pair of leading terms, coefficient nonzero in R, all other exponent lower. Sum degree≤max; can cancel top term causing lower degree or zero. If degree3 polynomial factors f=gh with deg g,deg h≥1, sum degrees3 ⇒one degree1 and other2; real linear factor has real root, hence f has root.
+Polinomial nol mempunyai semua koefisien nol. Ia tidak mempunyai pangkat terbesar dengan koefisien bukan nol; derajatnya tidak didefinisikan di sini (sebagian teori memakai konvensi $-\infty$). Setiap real adalah akarnya. Sebaliknya, konstanta bukan nol berderajat nol dan tidak memiliki akar.
 
-Even if cubic irreducible over Q, it has real root by other continuity argument (later), but this exercise is conditional on factorization.
+Bilangan $c$ disebut akar jika $f(c)=0$. Satu masukan yang menghasilkan nol tidak berarti seluruh fungsi adalah fungsi nol.
 
-Monic integer polynomial f(x)=x^n+a_{n-1}x^{n-1}+...+a_0. If integer c≠0 root, 0=f(c) implies a_0=−c(c^{n−1}+...+a_1) ⇒c divides constant term. c=0 root iff a_0=0; no finite divisor search on zero. General rational root theorem preview: p/q reduced and nonzero lead a_n, constant a0; cleared q^n, divisibility p|a0,q|a_n. No claim all candidates roots, evaluate. Example x³−2x²−5x+6 possible integer divisors ±1,±2,±3,±6; f(1)=0,f(−2)=0,f(3)=0; factor (x−1)(x+2)(x−3). 
-   
-For n≥1, roots x^n−1: n odd only x=1 (strictly increasing odd power real); n even x=±1 (absolute value^n=1). x^n+1: n odd only −1; n even none. Geometric factor identity $x^n-1=(x-1)(1+x+\cdots+x^{n-1})$ by telescoping multiplication, even x=1 (identity true, quotient separately undefined). For x^n+1 odd n, factor x+1 and alternating series; check by multiplying. If n=0, x^0−1 zero polynomial, x^0+1=2, different case. 
-   
-##### 4. Long division, remainder theorem, dan fungsi rasional
+**Akar persamaan kuadrat.** Dari Bab 4.3, diskriminan $\Delta=b^2-4ac$ menentukan jumlah akar real berbeda ketika $a\ne0$. Jika $\Delta<0$, tidak ada akar real; jika $\Delta=0$, satu akar berbeda yang dapat berulang; jika $\Delta>0$, dua akar berbeda.
 
-Analog integer division: n,d positive, find q,r with n=qd+r, 0≤r<d. Example 458/19: 19*24=456, r2. Standard digit process: take prefix45, qdigit2 (2*19=38≤45,3*19=57>45), subtract7, bring8 ⇒78, digit4 (76≤78<95), subtract2. Remainder smaller than divisor. Polynomial adapts *highest degree* not numeric order. 
-   
-Division theorem over R[x]: for f polynomial, nonzero g, exist unique q,r with f=qg+r, r=0 or deg r<deg g. Source calls this Euclidean algorithm/division; distinction: *division with remainder* one stage, Euclidean algorithm repeated divisions finds GCD (future progression). 
-   
-If deg f<deg g or f=0, q=0,r=f. Else choose lead term t=(a_n/b_m)x^{n-m} (g leading nonzero), subtract t g to cancel highest degree; remainder new degree lower or zero. Add t to quotient accumulator q. Repeat with degree strictly decreasing natural number, so terminate at r=0 or less than m.
+Jika akar realnya $c_1,c_2$, termasuk kemungkinan sama, maka
 
-Invariant f=qg+current remainder at every step; initial q=0. This proves existence for any real coefficients (division by leading possible). If g constant nonzero, finish r=0. Uniqueness: if qg+r=q'g+r', then (q−q')g=r'−r. If q−q'≠0, left degree≥m, right zero or degree<m; contradiction. Therefore q=q',r=r'.
-   
-Worked source-family example original f=5x³−2x²+4x−7, g=x²+2. First 5x, product5x³+10x, subtract:−2x²−6x−7. Next −2, product −2x²−4, subtract:−6x−3. Thus q=5x−2,r=−6x−3. Verification f=(5x−2)(x²+2)−6x−3; expand 5x³−2x²+10x−4−6x−3=f. R1 p325 example actual r=−3x+5 and g=x²+1, but equation (1) prints +3x+5; a later sentence calls g=x²+2. Correct by expansion: (4x−3)(x²+1)+(−3x+5)=4x³−3x²+x+2. This is a source correction, not reproduction of problem set. 
-   
-Remainder theorem: divide f by x−c ⇒ f=q(x)(x−c)+r, where deg r<1 ⇒ r constant or0. Evaluate at x=c ⇒r=f(c). Thus root iff remainder0 ⇒ factor theorem alternate. Example f=2x³+x−4 and c=−1 gives r=−7; divide by x+1, q=2x²−2x+3; verify (x+1)q−7=f. 
-   
-For nonzero divisor polynomial, rational function f/g natural domain excludes roots of g. Division f=qg+r gives $f/g=q+r/g$ only on original domain. If cancellation removes roots, simplified polynomial/quotient may have larger natural domain, but original remains excluded. Example (x²−4)/(x−2)=x+2 on x≠2, not same as x+2 all real. 
-   
-Common denominator method: R=f/g,S=u/v, domain g≠0,v≠0. Sum (fv+ug)/(gv). Can use polynomial LCD when factor common, but full product also valid; preserve restrictions. Example $R=(x^2+1)/(x-3)$, S=(2x−1)/(x+2) ⇒ numerator (x²+1)(x+2)+(2x−1)(x−3)=x³+2x²+x+2+2x²−7x+3=x³+4x²−6x+5, denominator (x−3)(x+2), domain x≠3,−2. If denominators x²+1, no real exclusions; coefficients real, complex roots irrelevant to real domain. Mixed higher-degree numerator, x² denominator, nonmonic 3x+... all handled by same formula. 
+```math
+f(x)=a(x-c_1)(x-c_2).
+```
 
-##### 5. Grafik fungsi dan sign chart
+Jika $\Delta<0$, polinomial kuadrat tidak dapat diuraikan menjadi faktor linear real. Hal ini tidak berlaku jika kelak kita memperluas bilangan ke kompleks.
 
-Graph f:D→R = set of (x,f(x)) for x∈D. Every vertical line crosses at most one graph point. Restricted domain means graph no values outside. Parabola, trig, reciprocal from earlier chapters. 
-   
-For f(x)=k/x² with k>0, x>0, decreasing; as x approaches0 positive large, as x→∞ tends0. If full domain nonzero, even, both positive branches. Model inverse-square magnitude uses distance d>0: units of coefficient depend quantity*d², no claim all physical laws share formula. f=1/x³ odd, signs same x; decreasing on each branch, asymptotes x=0,y=0.
+Untuk derajat lebih tinggi, teorema Abel–Ruffini menyatakan bahwa tidak ada satu rumus umum dalam radikal yang memecahkan semua polinomial derajat lima atau lebih. Ini bukan klaim bahwa tiap persamaan derajat lima tidak mempunyai akar, rumus khusus atau metode numerik. R1 menyebutnya sebagai teorema yang belum dibuktikan di sini.
 
-For −1/x³ signs reversed, increasing on branch. f=−1/(x−h)² nonpositive (strict negative domain x≠h), vertical asymptote h, horizontal0, both branches below.
-   
-Shift trig: f(x)=sin(x−a) translates graph to right by a. Why? Let X=x−a, y=sin X ⇒x=X+a. Negative a shifts left. Cos analogous. sin(x−π)=−sinx, cos(x−π)=−cosx; sin(x−π/4) phase shift, same period and amplitude. Do not confuse right shift with multiplying frequency. 
-   
-Absolute value graph f=|x−h|+k is V-shape vertex(h,k), slopes −1 left,+1 right. f=−|x| opens down. Mixed f=x+|x| equals 0 if x≤0,2x if x≥0; piecewise branches meet at0. x−|x| equals2x if x≤0,0 if x≥0; |x|−x equals−2x if x≤0,0 if x≥0. −x+|x| same latter. Const shift k sign; f=−2+|x| vertex(0,−2); x→x+h moves left h. Use definitions, not drawing guessing. 
-   
-For f=(x−r)(x−s), r<s, roots r,s. Sign chart: x<r two negatives product+, r<x<s positive*negative−, x>s ++. At roots0. For leading coefficient negative reverse signs; if repeated root r=s, (x−r)²≥0 and touches x-axis no crossing.
+**Teorema faktor.** Misalkan $c$ akar suatu polinomial $f$ berderajat paling tinggi $n$. Tulis $x=(x-c)+c$. Dengan mengembangkan tiap pangkat menggunakan distribusi, diperoleh
 
-Vertex((r+s)/2,−(s−r)²/4) for leading1 (complete square). y-intercept rs. Example (x+3)(x−2): roots −3,2, vertex(−1/2,−25/4), f(0)=−6, signs +/−/+. This gives quick shape before exact sample. With repeated root e.g. (x+4)² no sign change.
+```math
+f(x)=b_0+b_1(x-c)+\cdots+b_n(x-c)^n.
+```
 
-Higher-degree repeated root parity decides sign change (odd crosses, even touches in generic isolated root).
-   
-Floor ⌊x⌋ greatest integer ≤x (not trunc toward0). For x∈[n,n+1), floor=n. Examples floor 2.8=2, floor−2.1=−3, floor−2=−2; graph staircase horizontal segments left endpoint closed right endpoint open. ⌊x⌋+1 shifts up1; ⌊x+1⌋ shifts left1 and identity ⌊x+1⌋=⌊x⌋+1 for integer shift; prove via n≤x<n+1. Similarly ⌊x+2⌋=⌊x⌋+2. 
-Fractional part frac(x)=x−⌊x⌋∈[0,1), period1: x=n+t, t∈[0,1). Graph sawtooth slope+1 each branch, jumps to0 at integer; for x negative frac positive (e.g. −2.1−(−3)=0.9). ⌊x⌋−x=−frac(x) range(−1,0], slope−1 branches. ⌊x⌋+x =2n+t on branch x∈[n,n+1), slope1 with jumps of size1 at integers, not period1 (f(x+1)=f(x)+2). Graph endpoint open/closed important.
-   
-![Grafik piecewise, floor dan fractional part](books/basic-math/assets/function-piecewise.svg)
-   
+Jika $x=c$, semua suku berpangkat positif menjadi nol. Karena itu $b_0=f(c)=0$. Faktor bersama $x-c$ dapat dikeluarkan.
+
+```math
+f(x)=(x-c)\big[b_1+b_2(x-c)+\cdots+b_n(x-c)^{n-1}\big].
+```
+
+Isi kurung merupakan polinomial berderajat paling tinggi $n-1$. Jika $f\ne0$ berderajat $n\ge1$, maka $b_n=a_n\ne0$: suku berpangkat tertinggi pada pengembangan hanya berasal dari $a_nx^n$. Karena itu derajat faktor sisa tepat $n-1$. Untuk polinomial nol, faktorisasi $(x-c)\cdot0$ tetap sah.
+
+Sebaliknya, jika $f(x)=(x-c)g(x)$, maka $f(c)=0$. Dengan demikian $c$ akar jika dan hanya jika $x-c$ adalah faktor.
+
+Contoh:
+
+```math
+f(x)=2x^3-3x^2-8x+12.
+```
+
+Uji $c=2$: $f(2)=16-12-16+12=0$. Misalkan $z=x-2$, sehingga $x=z+2$. Mengembangkan suku memberikan
+
+```math
+f(z+2)=2z^3+9z^2+4z=z(2z^2+9z+4).
+```
+
+Kembalikan $z=x-2$.
+
+```math
+f(x)=(x-2)(2x^2+x-6).
+```
+
+Perkalian ulang menghasilkan polinomial awal.
+
+**Batas jumlah akar berbeda.** Polinomial bukan nol berderajat $n$ mempunyai paling banyak $n$ akar real berbeda.
+
+Bila $n=0$, konstanta bukan nol tidak memiliki akar. Untuk $n\ge1$, pilih satu akar $c_1$ jika ada. Teorema faktor memberi
+
+```math
+f(x)=(x-c_1)g(x),\qquad \deg(g)=n-1.
+```
+
+Jika terdapat akar lain $c_2\ne c_1$, masukkan ke dalam identitas. Karena $c_2-c_1\ne0$, faktor lain harus nol: $g(c_2)=0$.
+
+Ulangi untuk setiap akar yang berbeda. Setiap langkah menurunkan derajat satu. Setelah paling banyak $n$ langkah, polinomial sisa adalah konstanta bukan nol; tidak dapat mempunyai akar baru. Ini memberikan bukti batas tersebut.
+
+Akar dapat berulang, seperti akar 0 bermultipisitas dua pada $x^2$, tetapi tetap hanya satu akar berbeda. Tidak setiap polinomial memiliki $n$ akar real: $x^2+1$ dan $x^4+1$ tidak punya, sedangkan $x(x^2+1)$ hanya memiliki satu.
+
+**Keunikan koefisien.** Misalkan dua ekspresi polinomial sama pada seluruh real. Lengkapi pangkat yang hilang dengan koefisien nol lalu kurangkan kedua ekspresi. Polinomial selisih bernilai nol di tak hingga banyak titik.
+
+Jika salah satu koefisien selisih bukan nol, ada derajat tertinggi $m$. Batas akar menyatakan paling banyak $m$ akar; ini kontradiksi. Jadi semua koefisien sama.
+
+Jika diketahui derajat kedua polinomial tidak melebihi $n$, kesamaan pada $n+1$ masukan berbeda sudah cukup. Tanpa jumlah yang cukup, contoh $x(x-1)(x-2)$ dan polinomial nol setuju pada 0, 1, 2 tetapi tidak di titik lain. Argumen ini memakai sifat bilangan real, bukan seluruh himpunan hingga.
+
+**Derajat hasil kali dan jumlah.** Untuk polinomial $f,g$ bukan nol dengan derajat $n,m$, suku $a_n b_m x^{n+m}$ hanya berasal dari perkalian kedua suku tertinggi. Koefisiennya bukan nol. Karena itu
+
+```math
+\deg(fg)=\deg f+\deg g.
+```
+
+Derajat jumlah tidak melebihi derajat terbesar dari kedua suku; suku utama dapat saling menghapus. Jika polinomial kubik merupakan hasil kali dua polinomial real berderajat positif, derajat kedua faktor berjumlah tiga. Salah satunya linear dan mempunyai akar real; akar itu juga akar polinomial kubik. Ini hasil kondisional dari faktorisasi, bukan pembuktian umum bahwa setiap kubik mempunyai akar real melalui kontinuitas.
+
+**Batas kandidat akar bulat.** Misalkan polinomial monik berkoefisien bulat
+
+```math
+f(x)=x^n+a_{n-1}x^{n-1}+\cdots+a_0.
+```
+
+Jika bilangan bulat $c\ne0$ akar, maka
+
+```math
+a_0=-c(c^{n-1}+a_{n-1}c^{n-2}+\cdots+a_1).
+```
+
+Karena faktor dalam kurung bulat, $c$ membagi $a_0$. Nol merupakan akar tepat ketika $a_0=0$; kasus ini tidak memberi daftar pembagi hingga dari nol.
+
+Teorema akar rasional yang lebih umum menyatakan, jika $p/q$ dalam bentuk sederhana merupakan akar dari polinomial bulat dengan koefisien utama $a_n\ne0$, maka $p$ membagi $a_0$ dan $q$ membagi $a_n$, setelah persamaan dikalikan dengan $q^n$. Kandidat harus diuji; tidak semuanya akar.
+
+Contoh $x^3-2x^2-5x+6$. Kandidat bulatnya pembagi 6: $\pm1,\pm2,\pm3,\pm6$. Uji langsung menghasilkan $1,-2,3$ sebagai akar; faktorisasi lengkapnya $(x-1)(x+2)(x-3)$.
+
+**Keluarga pangkat.** Untuk $n\ge1$, $x^n-1$ mempunyai akar 1, juga −1 jika $n$ genap. Polinomial $x^n+1$ mempunyai akar −1 jika $n$ ganjil dan tidak memiliki akar real jika $n$ genap.
+
+```math
+x^n-1=(x-1)(1+x+\cdots+x^{n-1}).
+```
+
+Perkalian ruas kanan membatalkan suku tengah satu per satu. Identitas tetap benar pada $x=1$, walaupun hasil bagi yang memakai penyebut $x-1$ tidak terdefinisi di sana. Jika $n$ ganjil, $x^n+1$ memiliki faktor $x+1$ dan faktor sisa berupa jumlah dengan tanda berselang-seling. Uji melalui perkalian ulang. Untuk $n=0$, kasusnya berbeda: $x^0-1=0$, sedangkan $x^0+1=2$.
+
+##### 4. Pembagian panjang, teorema sisa dan fungsi rasional
+
+Bagian ini memperkenalkan pembagian bersusun (*long division*) dan teorema sisa (*remainder theorem*).
+
+Pada pembagian bilangan bulat positif $n,d$, carilah $q,r$ dengan $n=qd+r$ dan $0\le r<d$.
+
+Contoh membagi 458 dengan 19: mula-mula 45 memuat dua kali 19, sisa 7. Turunkan angka 8 sehingga tersisa 78. Empat kali 19 adalah 76, sisa 2.
+
+```math
+458=19(24)+2.
+```
+
+Pada pembagian polinomial, yang diukur bukan besar bilangan, melainkan derajat.
+
+**Teorema pembagian polinomial.** Untuk polinomial $f$ dan pembagi $g\ne0$, ada tepat satu pasangan $q,r$ dengan
+
+```math
+f=qg+r,\qquad r=0\ \text{atau}\ \deg r<\deg g.
+```
+
+Jika $f=0$ atau derajat $f$ lebih kecil daripada $g$, ambil $q=0,r=f$. Jika tidak, suku utama $a_nx^n$ dibagi suku utama $b_mx^m$ dari $g$ (dengan $b_m\ne0$). Ini menghasilkan suku hasil bagi
+
+```math
+t=\frac{a_n}{b_m}x^{n-m}.
+```
+
+Kurangkan $tg$ dari polinomial yang sedang dibagi. Suku tertinggi menjadi nol. Tambahkan $t$ pada hasil bagi yang telah terkumpul.
+
+Ulangi hingga sisanya nol atau derajatnya kurang dari pembagi. Proses berhenti karena pada tiap langkah derajat sisa menurun. Sepanjang proses identitas $f=qg+\text{sisa saat ini}$ tetap terjaga. Jika pembagi adalah konstanta bukan nol, sisa akhirnya nol.
+
+Keunikan: dari $qg+r=q'g+r'$ diperoleh $(q-q')g=r'-r$. Jika $q-q'\ne0$, derajat ruas kiri setidaknya derajat $g$. Ruas kanan nol atau berderajat lebih kecil daripada $g$, kontradiksi. Maka $q=q'$ dan $r=r'$.
+
+R1 mengaitkan pembagian ini dengan algoritme Euclid. Pembagian bersisa adalah satu tahap; algoritme Euclid lengkap mengulang pembagian untuk menentukan FPB polinomial.
+
+**Contoh langkah demi langkah.** Bagilah $f(x)=5x^3-2x^2+4x-7$ dengan $g(x)=x^2+2$.
+
+Pertama, $5x^3/x^2=5x$. Kalikan lalu kurangkan.
+
+```math
+f(x)-5x(x^2+2)=-2x^2-6x-7.
+```
+
+Kedua, $-2x^2/x^2=-2$. Kalikan lalu kurangkan.
+
+```math
+(-2x^2-6x-7)-(-2)(x^2+2)=-6x-3.
+```
+
+Derajat sisa sekarang satu, lebih kecil dari derajat pembagi dua. Jadi
+
+```math
+q(x)=5x-2,\qquad r(x)=-6x-3.
+```
+
+Pemeriksaan:
+
+```math
+(5x-2)(x^2+2)-6x-3=5x^3-2x^2+4x-7.
+```
+
+Catatan sumber: pada contoh R1 hlm. 325, sisa yang benar adalah $-3x+5$ dengan pembagi $x^2+1$, bukan $+3x+5$ atau pembagi $x^2+2$ seperti pada dua cetakan yang tidak konsisten. Perkalian ulang memverifikasinya:
+
+```math
+(4x-3)(x^2+1)+(-3x+5)=4x^3-3x^2+x+2.
+```
+
+**Teorema sisa.** Jika pembagi $x-c$, derajat sisa harus kurang dari satu. Jadi sisa konstan atau nol.
+
+```math
+f(x)=q(x)(x-c)+r.
+```
+
+Substitusikan $x=c$; diperoleh $r=f(c)$. Dengan demikian $c$ akar jika dan hanya jika sisa pembagian $x-c$ adalah nol.
+
+Contoh $f(x)=2x^3+x-4$ dibagi $x+1$. Maka $c=-1$ dan $r=f(-1)=-7$. Hasil bagi $q=2x^2-2x+3$, dan perkalian ulang $(x+1)q-7=f(x)$.
+
+**Fungsi rasional.** Bentuk $f/g$ dengan $g$ polinomial bukan nol mempunyai domain alami yang mengecualikan akar penyebut. Identitas pembagian memberi
+
+```math
+\frac fg=q+\frac rg\qquad(g\ne0).
+```
+
+Penyederhanaan tidak memulihkan masukan yang terlarang. Contoh $(x^2-4)/(x-2)=x+2$ hanya untuk $x\ne2$, bukan kesamaan fungsi pada seluruh real.
+
+Untuk menjumlahkan dua fungsi rasional $R=f/g$ dan $S=u/v$,
+
+```math
+R+S=\frac{fv+ug}{gv},\qquad g(x)\ne0,\ v(x)\ne0.
+```
+
+KPK polinomial dapat mempersingkat perhitungan, tetapi hasil kali penyebut selalu menjadi pilihan yang sah dengan syarat domain tetap dipertahankan.
+
+Contoh:
+
+```math
+R=\frac{x^2+1}{x-3},\qquad S=\frac{2x-1}{x+2}.
+```
+
+Pembilang bersama:
+
+```math
+(x^2+1)(x+2)+(2x-1)(x-3)=x^3+4x^2-6x+5.
+```
+
+Hasilnya $(x^3+4x^2-6x+5)/[(x-3)(x+2)]$ pada $x\ne3,-2$. Penyebut $x^2+1$ tidak mempunyai akar real, sehingga tidak menambah pengecualian real. Cara yang sama berlaku pada berbagai derajat dan pembagi nonmonik.
+
+##### 5. Grafik fungsi dan tabel tanda
+
+Grafik fungsi $f:D\to\mathbb R$ ialah himpunan titik
+
+```math
+\{(x,f(x)):x\in D\}.
+```
+
+Garis vertikal hanya dapat berpotongan dengan grafik fungsi pada paling banyak satu titik. Masukan di luar domain tidak mempunyai titik grafik.
+
+**Fungsi kebalikan dan kuadrat kebalikan.** Untuk $f(x)=k/x^2$ dengan $k>0,x>0$, nilai turun ketika $x$ membesar. Saat $x$ mendekati nol dari kanan, nilai membesar tanpa batas. Saat $x$ membesar tanpa batas, nilai mendekati nol. Jika domainnya semua real bukan nol, grafik genap dengan dua cabang positif.
+
+Model besaran kuadrat kebalikan menggunakan jarak $d>0$. Satuan koefisien tergantung besaran dan kuadrat satuan jarak; rumus itu bukan hukum universal atas semua benda.
+
+Keluarga contoh:
+
+- $1/x^3$ adalah ganjil, tandanya mengikuti tanda $x$, menurun pada masing-masing cabang, dengan asimtot $x=0,y=0$.
+- $-1/x^3$ mempunyai tanda sebaliknya dan meningkat pada setiap cabang.
+- $-1/(x-h)^2$ negatif pada seluruh domain $x\ne h$, dengan asimtot vertikal $x=h$ dan horizontal $y=0$.
+
+**Pergeseran grafik trigonometri.** Pada $f(x)=\sin(x-a)$, tetapkan $X=x-a$, sehingga $x=X+a$. Grafik asal bergeser sebesar $a$ ke kanan. Jika $a<0$, pergeseran ke kiri. Kosinus mengikuti prinsip yang sama.
+
+```math
+\sin(x-\pi)=-\sin x,\qquad \cos(x-\pi)=-\cos x.
+```
+
+Pergeseran $\pi/4$ mengubah fase, bukan periode atau amplitudo. Jangan disamakan dengan perubahan frekuensi.
+
+**Grafik nilai mutlak.** Bentuk $f(x)=\lvert x-h\rvert+k$ berbentuk V dengan titik puncak $(h,k)$. Kemiringan cabang kiri $-1$, dan cabang kanan $1$. Bentuk $-\lvert x\rvert$ membuka ke bawah.
+
+Dari definisi nilai mutlak,
+
+```math
+x+\lvert x\rvert=\begin{cases}
+0,&x\le0,\\
+2x,&x\ge0.
+\end{cases}
+```
+
+Demikian pula $x-\lvert x\rvert=2x$ jika $x\le0$ dan nol jika $x\ge0$. Bentuk $\lvert x\rvert-x$ atau $-x+\lvert x\rvert$ adalah $-2x$ jika $x\le0$ dan nol jika $x\ge0$. Cabang bertemu di titik asal. Grafik $-2+\lvert x\rvert$ mempunyai puncak $(0,-2)$. Pergantian $x$ menjadi $x+h$ menggeser grafik ke kiri sejauh $h$.
+
+**Tabel tanda (*sign chart*) untuk faktor kuadrat.** Misalkan $f(x)=(x-r)(x-s)$ dengan $r<s$. Akar ialah $r,s$.
+
+| Interval | Tanda faktor pertama | Tanda faktor kedua | Tanda hasil kali |
+|---|---|---|---|
+| $x<r$ | − | − | + |
+| $r<x<s$ | + | − | − |
+| $x>s$ | + | + | + |
+
+Pada kedua akar, nilai nol. Jika koefisien utama negatif, semua tanda terbalik. Jika akar sama, $f(x)=(x-r)^2$ tidak negatif dan hanya menyentuh sumbu $x$.
+
+Dengan melengkapkan kuadrat pada koefisien utama 1, titik puncaknya
+
+```math
+\left(\frac{r+s}{2},-\frac{(s-r)^2}{4}\right).
+```
+
+Titik potong sumbu $y$ mempunyai ordinat $rs$. Contoh $(x+3)(x-2)$ berakar di −3 dan 2, puncaknya $(-1/2,-25/4)$, dan $f(0)=-6$. Tabel tanda adalah $+,-,+$. Pada $(x+4)^2$, tanda tidak berubah di −4.
+
+Untuk derajat lebih tinggi, di sekitar akar terisolasi, faktor berpangkat ganjil mengubah tanda ketika melewati akar, sedangkan faktor berpangkat genap tidak.
+
+**Fungsi lantai.** Bilangan $\lfloor x\rfloor$ ialah bilangan bulat terbesar yang tidak melebihi $x$, bukan pembulatan menuju nol.
+
+```math
+\lfloor 2.8\rfloor=2,\quad \lfloor -2.1\rfloor=-3,\quad \lfloor -2\rfloor=-2.
+```
+
+Jika $n\le x<n+1$, maka $\lfloor x\rfloor=n$. Grafik berbentuk tangga mendatar, ujung kiri tertutup dan ujung kanan terbuka. Jika $x$ diganti dengan $x+1$, dari $n\le x<n+1$ diperoleh $n+1\le x+1<n+2$. Oleh sebab itu
+
+```math
+\lfloor x+1\rfloor=\lfloor x\rfloor+1.
+```
+
+Identitas serupa berlaku untuk pergeseran bulat sebesar 2. Pergeseran ke kiri satu satuan menghasilkan grafik yang sama dengan pergeseran ke atas satu satuan.
+
+**Bagian pecahan.** Definisikan $\mathrm{frac}(x)=x-\lfloor x\rfloor$. Jika $x=n+t$ dengan $0\le t<1$, maka hasilnya $t$. Jadi jangkauan $[0,1)$ dan periodenya satu. Grafik mirip gigi gergaji, dengan kemiringan $+1$ pada setiap cabang dan melompat kembali ke nol pada bilangan bulat.
+
+Untuk $x=-2.1$, bagian pecahannya $-2.1-(-3)=0.9$, bukan $-0.1$.
+
+Bentuk $\lfloor x\rfloor-x=-\mathrm{frac}(x)$ mempunyai jangkauan $(-1,0]$ dan kemiringan $-1$. Bentuk $x+\lfloor x\rfloor=2n+t$ untuk $x\in[n,n+1)$ mempunyai kemiringan $+1$ di setiap ruas dan melompat satu satuan pada bilangan bulat; ia bukan periodik karena $f(x+1)=f(x)+2$. Tandai selalu ujung terbuka dan tertutup.
+
+![Grafik bagian-bagian fungsi, fungsi lantai dan bagian pecahan](books/basic-math/assets/function-piecewise.svg)
+
 ##### 6. Latihan bertingkat
 
-1. f(x)=x^2+2x−2, cari f(-6) dan f(−(-6)).
-2. f(x)=2x^2+x−1, cari f(-5/2) dan f(−(-5/2)).
-3. f(x)=3x^2, cari f(-4/3) dan f(−(-4/3)).
-4. f(x)=x^2−x+1, cari f(-3) dan f(−(-3)).
-5. f(x)=2x^2−2x−2, cari f(-1) dan f(−(-1)).
-6. f(x)=3x^2+2x−1, cari f(-1/3) dan f(−(-1/3)).
-7. f(x)=x^2+x, cari f(0) dan f(−(0)).
-8. f(x)=2x^2+1, cari f(1/2) dan f(−(1/2)).
-9. f(x)=3x^2−x−2, cari f(2/3) dan f(−(2/3)).
-10. f(x)=x^2−2x−1, cari f(3) dan f(−(3)).
-11. f(x)=2x^2+2x, cari f(2) dan f(−(2)).
-12. f(x)=3x^2+x+1, cari f(5/3) dan f(−(5/3)).
-13. f(x)=x+|x|,g=x−|x|; nilai pada -6.
-14. f(x)=x+|x|,g=x−|x|; nilai pada -5.
-15. f(x)=x+|x|,g=x−|x|; nilai pada -4.
-16. f(x)=x+|x|,g=x−|x|; nilai pada -3.
-17. f(x)=x+|x|,g=x−|x|; nilai pada -2.
-18. f(x)=x+|x|,g=x−|x|; nilai pada -1.
-19. f(x)=x+|x|,g=x−|x|; nilai pada 0.
-20. f(x)=x+|x|,g=x−|x|; nilai pada 1.
-21. f(x)=x+|x|,g=x−|x|; nilai pada 2.
-22. f(x)=x+|x|,g=x−|x|; nilai pada 3.
-23. f(x)=x+|x|,g=x−|x|; nilai pada 4.
-24. f(x)=x+|x|,g=x−|x|; nilai pada 5.
-25. Domain 1/(x²−25) dan nilai at 6.
-26. Domain 1/(x²−16) dan nilai at 5.
-27. Domain 1/(x²−9) dan nilai at 4.
-28. Domain 1/(x²−4) dan nilai at 3.
-29. Domain 1/(x²−1) dan nilai at 2.
-30. Domain 1/(x²−0) dan nilai at 1.
-31. Domain 1/(x²−1) dan nilai at 2.
-32. Domain 1/(x²−4) dan nilai at 3.
-33. Domain 1/(x²−9) dan nilai at 4.
-34. Domain 1/(x²−16) dan nilai at 5.
-35. Domain 1/(x²−25) dan nilai at 6.
-36. Domain 1/(x²−36) dan nilai at 7.
-37. Dekomposisi even/odd f=−x^3+2x^2−2x−3.
-38. Dekomposisi even/odd f=x^4+x^2−x−2.
-39. Dekomposisi even/odd f=x^3−1.
-40. Dekomposisi even/odd f=x^4+2x^3+2x^2+x.
-41. Dekomposisi even/odd f=−x^3+x^2+2x+1.
-42. Dekomposisi even/odd f=x^4−2x+2.
-43. Dekomposisi even/odd f=x^3+2x^2−x+3.
-44. Dekomposisi even/odd f=x^4+2x^3+x^2+4.
-45. Dekomposisi even/odd f=−x^3+x+5.
-46. Dekomposisi even/odd f=x^4+2x^2+2x+6.
-47. Dekomposisi even/odd f=x^3+x^2−2x+7.
-48. Dekomposisi even/odd f=x^4+2x^3−x+8.
-49. f=x^2−2x−3,g=x^2−2x−1. Deg product and leading coefficient.
-50. f=2x^3−x−2,g=x^2−2x. Deg product and leading coefficient.
-51. f=3x^4+2x^3+x^2−1,g=x^2−2x+1. Deg product and leading coefficient.
-52. f=4x^5−3x^4+3x^3+2x^2+x,g=x^2−2x−1. Deg product and leading coefficient.
-53. f=5x^2+2x+1,g=x^2−2x. Deg product and leading coefficient.
-54. f=x^3−3x^2+3x+2,g=x^2−2x+1. Deg product and leading coefficient.
-55. f=2x^4−x^3−2x^2−3x+3,g=x^2−2x−1. Deg product and leading coefficient.
-56. f=3x^5+x^4−x^2−2x−3,g=x^2−2x. Deg product and leading coefficient.
-57. f=4x^2−x−2,g=x^2−2x+1. Deg product and leading coefficient.
-58. f=5x^3+x^2−1,g=x^2−2x−1. Deg product and leading coefficient.
-59. f=x^4+3x^3+2x^2+x,g=x^2−2x. Deg product and leading coefficient.
-60. f=2x^5−2x^4−3x^3+3x^2+2x+1,g=x^2−2x+1. Deg product and leading coefficient.
-61. f=x^3+8x^2+11x−6; test root c=-6, factor.
-62. f=2x^3+11x^2+5x; test root c=-5, factor.
-63. f=3x^3+12x^2+x+4; test root c=-4, factor.
-64. f=x^3+5x^2+8x+6; test root c=-3, factor.
-65. f=2x^3+5x^2+x−2; test root c=-2, factor.
-66. f=3x^3+3x^2; test root c=-1, factor.
-67. f=x^3+2x^2+x; test root c=0, factor.
-68. f=2x^3−x^2+x−2; test root c=1, factor.
-69. f=3x^3−6x^2−x+2; test root c=2, factor.
-70. f=x^3−x^2−6x; test root c=3, factor.
-71. f=2x^3−7x^2−3x−4; test root c=4, factor.
-72. f=3x^3−15x^2+2x−10; test root c=5, factor.
-73. Quadratic x^2+4x−12; roots and factors.
-74. Quadratic 2x^2+4x−30; roots and factors.
-75. Quadratic 3x^2−48; roots and factors.
-76. Quadratic 4x^2−8x−60; roots and factors.
-77. Quadratic x^2−4x−12; roots and factors.
-78. Quadratic 2x^2−2x−4; roots and factors.
-79. Quadratic 3x^2−9x; roots and factors.
-80. Quadratic 4x^2−20x+16; roots and factors.
-81. Quadratic x^2−7x+10; roots and factors.
-82. Quadratic 2x^2−18x+36; roots and factors.
-83. Quadratic 3x^2−18x+24; roots and factors.
-84. Quadratic 4x^2−32x+60; roots and factors.
-85. Long division 4x^3−x−2 by x−2.
-86. Long division 3x^4−x^3+x^2+x+2 by x^2−1.
-87. Long division 4x^3−x by x^2+1.
-88. Long division 3x^4−x^3+x^2−x+4 by x^2−x.
-89. Long division 4x^3−x+2 by x^2−x+1.
-90. Long division 3x^4−x^3+x^2+2x+6 by x^2+x−1.
-91. Long division 4x^3−x+4 by x^3+2.
-92. Long division 3x^4−x^3+x^2+8 by x^3−x+1.
-93. Long division 4x^3−x+6 by x^3−1.
-94. Long division 3x^4−x^3+x^2−2x+10 by x^2−5.
-95. Long division 4x^3−x+8 by x+2.
-96. Long division 3x^4−x^3+x^2+x+12 by 3x+1.
-97. Long division 4x^3−x+10 by 4x+6.
-98. Long division 3x^4−x^3+x^2−x+14 by x^4−x^2+1.
-99. Long division 4x^3−x+12 by x^3−5x.
-100. Long division 3x^4−x^3+x^2+2x+16 by x^3−2x^2.
-101. Long division 4x^3−x+14 by x−2.
-102. Long division 3x^4−x^3+x^2+18 by x^2−1.
-103. Long division 4x^3−x+16 by x^2+1.
-104. Long division 3x^4−x^3+x^2−2x+20 by x^2−x.
-105. Long division 4x^3−x+18 by x^2−x+1.
-106. Long division 3x^4−x^3+x^2+x+22 by x^2+x−1.
-107. Long division 4x^3−x+20 by x^3+2.
-108. Long division 3x^4−x^3+x^2−x+24 by x^3−x+1.
-109. Long division 4x^3−x+22 by x^3−1.
-110. Long division 3x^4−x^3+x^2+2x+26 by x^2−5.
-111. Long division 4x^3−x+24 by x+2.
-112. Long division 3x^4−x^3+x^2+28 by 3x+1.
-113. Long division 4x^3−x+26 by 4x+6.
-114. Long division 3x^4−x^3+x^2−2x+30 by x^4−x^2+1.
-115. Long division 4x^3−x+28 by x^3−5x.
-116. Long division 3x^4−x^3+x^2+x+32 by x^3−2x^2.
-117. Remainder 3x^3−2x^2+x−4 divided by x−(-2).
-118. Remainder 3x^3−2x^2+x−3 divided by x−(-1).
-119. Remainder 3x^3−2x^2+x−2 divided by x−(0).
-120. Remainder 3x^3−2x^2+x−1 divided by x−(1).
-121. Remainder 3x^3−2x^2+x divided by x−(2).
-122. Remainder 3x^3−2x^2+x+1 divided by x−(-2).
-123. Remainder 3x^3−2x^2+x+2 divided by x−(-1).
-124. Remainder 3x^3−2x^2+x+3 divided by x−(0).
-125. Remainder 3x^3−2x^2+x+4 divided by x−(1).
-126. Remainder 3x^3−2x^2+x+5 divided by x−(2).
-127. Remainder 3x^3−2x^2+x+6 divided by x−(-2).
-128. Remainder 3x^3−2x^2+x+7 divided by x−(-1).
-129. Jumlah (x+1)/(x+3) + (−3x+2)/(x−2); domain.
-130. Jumlah (4x−2)/(3x+1) + (2x−1)/(2x+4); domain.
-131. Jumlah (x^2−2)/(x+2) + (2x^3+3)/(x+1); domain.
-132. Jumlah (x^2−2x+1)/(3x−4) + (x+3)/(x^2+2); domain.
-133. Jumlah (x^3+1)/(x+4) + (x^4−2)/(3x+1); domain.
-134. Jumlah (x^4−1)/(x) + (x−1)/(x^2+2); domain.
-135. Jumlah (x^3−2x)/(x^2) + (x^2+1)/(x−2); domain.
-136. Jumlah (2x^3−1)/(x^2+2) + (x−3)/(x+3); domain.
-137. Jumlah (x+3)/(x+3) + (−3x+2)/(x−2); domain.
-138. Jumlah (4x)/(3x+1) + (2x−1)/(2x+4); domain.
-139. Jumlah (x^2)/(x+2) + (2x^3+3)/(x+1); domain.
-140. Jumlah (x^2−2x+3)/(3x−4) + (x+3)/(x^2+2); domain.
-141. Jumlah (x^3+3)/(x+4) + (x^4−2)/(3x+1); domain.
-142. Jumlah (x^4+1)/(x) + (x−1)/(x^2+2); domain.
-143. Jumlah (x^3−2x+2)/(x^2) + (x^2+1)/(x−2); domain.
-144. Jumlah (2x^3+1)/(x^2+2) + (x−3)/(x+3); domain.
-145. Sketch f=|x−(-5)|+(-2).
-146. Sketch f=|x−(-4)|+(-1).
-147. Sketch f=|x−(-3)|+(0).
-148. Sketch f=|x−(-2)|+(1).
-149. Sketch f=|x−(-1)|+(-2).
-150. Sketch f=|x−(0)|+(-1).
-151. Sketch f=|x−(1)|+(0).
-152. Sketch f=|x−(2)|+(1).
-153. Sketch f=|x−(3)|+(-2).
-154. Sketch f=|x−(4)|+(-1).
-155. Sketch f=(x−(-5))(x−(-4)); roots, signs, vertex.
-156. Sketch f=(x−(-4))(x−(-2)); roots, signs, vertex.
-157. Sketch f=(x−(-3))(x−(0)); roots, signs, vertex.
-158. Sketch f=(x−(-2))(x−(2)); roots, signs, vertex.
-159. Sketch f=(x−(-1))(x−(0)); roots, signs, vertex.
-160. Sketch f=(x−(0))(x−(2)); roots, signs, vertex.
-161. Sketch f=(x−(1))(x−(4)); roots, signs, vertex.
-162. Sketch f=(x−(2))(x−(6)); roots, signs, vertex.
-163. Sketch f=(x−(3))(x−(4)); roots, signs, vertex.
-164. Sketch f=(x−(4))(x−(6)); roots, signs, vertex.
-165. Sketch f=1/(x−(-4))^2+(-1).
-166. Sketch f=−1/(x−(-3))^3+(0).
-167. Sketch f=1/(x−(-2))^2+(1).
-168. Sketch f=−1/(x−(-1))^3+(-1).
-169. Sketch f=1/(x−(0))^2+(0).
-170. Sketch f=−1/(x−(1))^3+(1).
-171. Sketch f=1/(x−(2))^2+(-1).
-172. Sketch f=−1/(x−(3))^3+(0).
-173. Domain ∛x and ∜x; ∛−64,∜81.
-174. 1/x at 2/5 and −3/4.
-175. Domain √(x−4)/(x+2).
-176. Rule 0 if rational, 1 otherwise a function?
-177. Parity x,x²,x³,|x|.
-178. Parity 1/x and extension f(0)=0.
-179. Parity sin,cos,tan,cot,sin²,cos²,tan².
-180. Prove even+odd decomposition unique.
-181. Prove two odds sum odd; two evens sum even.
-182. Proof product odd·odd even, odd·even odd, even·even even.
-183. Proof distributivity pointwise.
-184. Nonzero polynomial deg n has more than n roots?
-185. Degree zero polynomial?
-186. Cubic factors into nonconstant real polys implies real root.
-187. Examples degree2/3/4 with 0/1/0 real roots.
-188. Monic integer poly integer root c≠0 divides a0, proof.
-189. Roots x^n−1 and x^n+1,n≥1.
-190. Proof x^n−1 factor x−1 sum powers.
-191. Why compare coefficients if equal for every x?
-192. Why division terminates?
-193. Why q,r unique?
-194. Graph x+|x|,x−|x|.
-195. Graph −x+|x| and |x|−x.
-196. Graph −2+|x|.
-197. Graph sin(x−π),cos(x−π).
-198. Graph sin(x−π/4),cos(x−π/4).
-199. Graph x(x+4).
-200. Graph (x−3)².
-201. Graph floor⌊x⌋; −2.1,3.7.
-202. Graph ⌊x⌋+1 and ⌊x+1⌋.
-203. Graph ⌊x+2⌋.
-204. Graph x−⌊x⌋ and ⌊x⌋−x.
-205. Graph x+⌊x⌋.
-206. Original denominator root canceled: restore x?
-207. Inverse-square magnitude k/x² x>0 vs full domain.
-208. Factor 2x²−3x−1 over reals.
-209. Factor 3x²−2x−4 over reals.
-210. Factor x²−6x+9.
-211. Can 2x²+x+4 factor into real linear factors?
-212. Sketch y=1/x³ and y=−1/x³.
-213. Sketch y=−1/x² and y=−1/(x−3)².
-214. Evaluate f=2x+x²−5 at ±2.
-215. Give one example of nonformula data table & domain.
+1. Untuk $f(x)=x^2+2x-2$, hitung $f(-6)$ dan $f(-(-6))$.
+2. Untuk $f(x)=2x^2+x-1$, hitung $f(-5/2)$ dan $f(-(-5/2))$.
+3. Untuk $f(x)=3x^2$, hitung $f(-4/3)$ dan $f(-(-4/3))$.
+4. Untuk $f(x)=x^2-x+1$, hitung $f(-3)$ dan $f(-(-3))$.
+5. Untuk $f(x)=2x^2-2x-2$, hitung $f(-1)$ dan $f(-(-1))$.
+6. Untuk $f(x)=3x^2+2x-1$, hitung $f(-1/3)$ dan $f(-(-1/3))$.
+7. Untuk $f(x)=x^2+x$, hitung $f(0)$ dan $f(-(0))$.
+8. Untuk $f(x)=2x^2+1$, hitung $f(1/2)$ dan $f(-(1/2))$.
+9. Untuk $f(x)=3x^2-x-2$, hitung $f(2/3)$ dan $f(-(2/3))$.
+10. Untuk $f(x)=x^2-2x-1$, hitung $f(3)$ dan $f(-(3))$.
+11. Untuk $f(x)=2x^2+2x$, hitung $f(2)$ dan $f(-(2))$.
+12. Untuk $f(x)=3x^2+x+1$, hitung $f(5/3)$ dan $f(-(5/3))$.
+13. Diberikan $f(x)=x+\lvert x\rvert ,g=x-\lvert x\rvert$. Hitung keduanya pada $x=-6$.
+14. Diberikan $f(x)=x+\lvert x\rvert ,g=x-\lvert x\rvert$. Hitung keduanya pada $x=-5$.
+15. Diberikan $f(x)=x+\lvert x\rvert ,g=x-\lvert x\rvert$. Hitung keduanya pada $x=-4$.
+16. Diberikan $f(x)=x+\lvert x\rvert ,g=x-\lvert x\rvert$. Hitung keduanya pada $x=-3$.
+17. Diberikan $f(x)=x+\lvert x\rvert ,g=x-\lvert x\rvert$. Hitung keduanya pada $x=-2$.
+18. Diberikan $f(x)=x+\lvert x\rvert ,g=x-\lvert x\rvert$. Hitung keduanya pada $x=-1$.
+19. Diberikan $f(x)=x+\lvert x\rvert ,g=x-\lvert x\rvert$. Hitung keduanya pada $x=0$.
+20. Diberikan $f(x)=x+\lvert x\rvert ,g=x-\lvert x\rvert$. Hitung keduanya pada $x=1$.
+21. Diberikan $f(x)=x+\lvert x\rvert ,g=x-\lvert x\rvert$. Hitung keduanya pada $x=2$.
+22. Diberikan $f(x)=x+\lvert x\rvert ,g=x-\lvert x\rvert$. Hitung keduanya pada $x=3$.
+23. Diberikan $f(x)=x+\lvert x\rvert ,g=x-\lvert x\rvert$. Hitung keduanya pada $x=4$.
+24. Diberikan $f(x)=x+\lvert x\rvert ,g=x-\lvert x\rvert$. Hitung keduanya pada $x=5$.
+25. Tentukan domain $1/(x^2-25)$ dan nilai pada $x=6$.
+26. Tentukan domain $1/(x^2-16)$ dan nilai pada $x=5$.
+27. Tentukan domain $1/(x^2-9)$ dan nilai pada $x=4$.
+28. Tentukan domain $1/(x^2-4)$ dan nilai pada $x=3$.
+29. Tentukan domain $1/(x^2-1)$ dan nilai pada $x=2$.
+30. Tentukan domain $1/(x^2-0)$ dan nilai pada $x=1$.
+31. Tentukan domain $1/(x^2-1)$ dan nilai pada $x=2$.
+32. Tentukan domain $1/(x^2-4)$ dan nilai pada $x=3$.
+33. Tentukan domain $1/(x^2-9)$ dan nilai pada $x=4$.
+34. Tentukan domain $1/(x^2-16)$ dan nilai pada $x=5$.
+35. Tentukan domain $1/(x^2-25)$ dan nilai pada $x=6$.
+36. Tentukan domain $1/(x^2-36)$ dan nilai pada $x=7$.
+37. Tentukan bagian genap dan ganjil dari $f=-x^3+2x^2-2x-3$.
+38. Tentukan bagian genap dan ganjil dari $f=x^4+x^2-x-2$.
+39. Tentukan bagian genap dan ganjil dari $f=x^3-1$.
+40. Tentukan bagian genap dan ganjil dari $f=x^4+2x^3+2x^2+x$.
+41. Tentukan bagian genap dan ganjil dari $f=-x^3+x^2+2x+1$.
+42. Tentukan bagian genap dan ganjil dari $f=x^4-2x+2$.
+43. Tentukan bagian genap dan ganjil dari $f=x^3+2x^2-x+3$.
+44. Tentukan bagian genap dan ganjil dari $f=x^4+2x^3+x^2+4$.
+45. Tentukan bagian genap dan ganjil dari $f=-x^3+x+5$.
+46. Tentukan bagian genap dan ganjil dari $f=x^4+2x^2+2x+6$.
+47. Tentukan bagian genap dan ganjil dari $f=x^3+x^2-2x+7$.
+48. Tentukan bagian genap dan ganjil dari $f=x^4+2x^3-x+8$.
+49. Diberikan $f=x^2-2x-3,g=x^2-2x-1$. Tentukan derajat hasil kali dan koefisien utama.
+50. Diberikan $f=2x^3-x-2,g=x^2-2x$. Tentukan derajat hasil kali dan koefisien utama.
+51. Diberikan $f=3x^4+2x^3+x^2-1,g=x^2-2x+1$. Tentukan derajat hasil kali dan koefisien utama.
+52. Diberikan $f=4x^5-3x^4+3x^3+2x^2+x,g=x^2-2x-1$. Tentukan derajat hasil kali dan koefisien utama.
+53. Diberikan $f=5x^2+2x+1,g=x^2-2x$. Tentukan derajat hasil kali dan koefisien utama.
+54. Diberikan $f=x^3-3x^2+3x+2,g=x^2-2x+1$. Tentukan derajat hasil kali dan koefisien utama.
+55. Diberikan $f=2x^4-x^3-2x^2-3x+3,g=x^2-2x-1$. Tentukan derajat hasil kali dan koefisien utama.
+56. Diberikan $f=3x^5+x^4-x^2-2x-3,g=x^2-2x$. Tentukan derajat hasil kali dan koefisien utama.
+57. Diberikan $f=4x^2-x-2,g=x^2-2x+1$. Tentukan derajat hasil kali dan koefisien utama.
+58. Diberikan $f=5x^3+x^2-1,g=x^2-2x-1$. Tentukan derajat hasil kali dan koefisien utama.
+59. Diberikan $f=x^4+3x^3+2x^2+x,g=x^2-2x$. Tentukan derajat hasil kali dan koefisien utama.
+60. Diberikan $f=2x^5-2x^4-3x^3+3x^2+2x+1,g=x^2-2x+1$. Tentukan derajat hasil kali dan koefisien utama.
+61. Untuk $f=x^3+8x^2+11x-6$, uji akar $c=-6$ lalu faktorkan.
+62. Untuk $f=2x^3+11x^2+5x$, uji akar $c=-5$ lalu faktorkan.
+63. Untuk $f=3x^3+12x^2+x+4$, uji akar $c=-4$ lalu faktorkan.
+64. Untuk $f=x^3+5x^2+8x+6$, uji akar $c=-3$ lalu faktorkan.
+65. Untuk $f=2x^3+5x^2+x-2$, uji akar $c=-2$ lalu faktorkan.
+66. Untuk $f=3x^3+3x^2$, uji akar $c=-1$ lalu faktorkan.
+67. Untuk $f=x^3+2x^2+x$, uji akar $c=0$ lalu faktorkan.
+68. Untuk $f=2x^3-x^2+x-2$, uji akar $c=1$ lalu faktorkan.
+69. Untuk $f=3x^3-6x^2-x+2$, uji akar $c=2$ lalu faktorkan.
+70. Untuk $f=x^3-x^2-6x$, uji akar $c=3$ lalu faktorkan.
+71. Untuk $f=2x^3-7x^2-3x-4$, uji akar $c=4$ lalu faktorkan.
+72. Untuk $f=3x^3-15x^2+2x-10$, uji akar $c=5$ lalu faktorkan.
+73. Tentukan akar dan faktor polinomial kuadrat $x^2+4x-12$.
+74. Tentukan akar dan faktor polinomial kuadrat $2x^2+4x-30$.
+75. Tentukan akar dan faktor polinomial kuadrat $3x^2-48$.
+76. Tentukan akar dan faktor polinomial kuadrat $4x^2-8x-60$.
+77. Tentukan akar dan faktor polinomial kuadrat $x^2-4x-12$.
+78. Tentukan akar dan faktor polinomial kuadrat $2x^2-2x-4$.
+79. Tentukan akar dan faktor polinomial kuadrat $3x^2-9x$.
+80. Tentukan akar dan faktor polinomial kuadrat $4x^2-20x+16$.
+81. Tentukan akar dan faktor polinomial kuadrat $x^2-7x+10$.
+82. Tentukan akar dan faktor polinomial kuadrat $2x^2-18x+36$.
+83. Tentukan akar dan faktor polinomial kuadrat $3x^2-18x+24$.
+84. Tentukan akar dan faktor polinomial kuadrat $4x^2-32x+60$.
+85. Bagilah $4x^3-x-2$ dengan $x-2$; tentukan hasil bagi dan sisa.
+86. Bagilah $3x^4-x^3+x^2+x+2$ dengan $x^2-1$; tentukan hasil bagi dan sisa.
+87. Bagilah $4x^3-x$ dengan $x^2+1$; tentukan hasil bagi dan sisa.
+88. Bagilah $3x^4-x^3+x^2-x+4$ dengan $x^2-x$; tentukan hasil bagi dan sisa.
+89. Bagilah $4x^3-x+2$ dengan $x^2-x+1$; tentukan hasil bagi dan sisa.
+90. Bagilah $3x^4-x^3+x^2+2x+6$ dengan $x^2+x-1$; tentukan hasil bagi dan sisa.
+91. Bagilah $4x^3-x+4$ dengan $x^3+2$; tentukan hasil bagi dan sisa.
+92. Bagilah $3x^4-x^3+x^2+8$ dengan $x^3-x+1$; tentukan hasil bagi dan sisa.
+93. Bagilah $4x^3-x+6$ dengan $x^3-1$; tentukan hasil bagi dan sisa.
+94. Bagilah $3x^4-x^3+x^2-2x+10$ dengan $x^2-5$; tentukan hasil bagi dan sisa.
+95. Bagilah $4x^3-x+8$ dengan $x+2$; tentukan hasil bagi dan sisa.
+96. Bagilah $3x^4-x^3+x^2+x+12$ dengan $3x+1$; tentukan hasil bagi dan sisa.
+97. Bagilah $4x^3-x+10$ dengan $4x+6$; tentukan hasil bagi dan sisa.
+98. Bagilah $3x^4-x^3+x^2-x+14$ dengan $x^4-x^2+1$; tentukan hasil bagi dan sisa.
+99. Bagilah $4x^3-x+12$ dengan $x^3-5x$; tentukan hasil bagi dan sisa.
+100. Bagilah $3x^4-x^3+x^2+2x+16$ dengan $x^3-2x^2$; tentukan hasil bagi dan sisa.
+101. Bagilah $4x^3-x+14$ dengan $x-2$; tentukan hasil bagi dan sisa.
+102. Bagilah $3x^4-x^3+x^2+18$ dengan $x^2-1$; tentukan hasil bagi dan sisa.
+103. Bagilah $4x^3-x+16$ dengan $x^2+1$; tentukan hasil bagi dan sisa.
+104. Bagilah $3x^4-x^3+x^2-2x+20$ dengan $x^2-x$; tentukan hasil bagi dan sisa.
+105. Bagilah $4x^3-x+18$ dengan $x^2-x+1$; tentukan hasil bagi dan sisa.
+106. Bagilah $3x^4-x^3+x^2+x+22$ dengan $x^2+x-1$; tentukan hasil bagi dan sisa.
+107. Bagilah $4x^3-x+20$ dengan $x^3+2$; tentukan hasil bagi dan sisa.
+108. Bagilah $3x^4-x^3+x^2-x+24$ dengan $x^3-x+1$; tentukan hasil bagi dan sisa.
+109. Bagilah $4x^3-x+22$ dengan $x^3-1$; tentukan hasil bagi dan sisa.
+110. Bagilah $3x^4-x^3+x^2+2x+26$ dengan $x^2-5$; tentukan hasil bagi dan sisa.
+111. Bagilah $4x^3-x+24$ dengan $x+2$; tentukan hasil bagi dan sisa.
+112. Bagilah $3x^4-x^3+x^2+28$ dengan $3x+1$; tentukan hasil bagi dan sisa.
+113. Bagilah $4x^3-x+26$ dengan $4x+6$; tentukan hasil bagi dan sisa.
+114. Bagilah $3x^4-x^3+x^2-2x+30$ dengan $x^4-x^2+1$; tentukan hasil bagi dan sisa.
+115. Bagilah $4x^3-x+28$ dengan $x^3-5x$; tentukan hasil bagi dan sisa.
+116. Bagilah $3x^4-x^3+x^2+x+32$ dengan $x^3-2x^2$; tentukan hasil bagi dan sisa.
+117. Hitung sisa $3x^3-2x^2+x-4$ jika dibagi $x-(-2)$.
+118. Hitung sisa $3x^3-2x^2+x-3$ jika dibagi $x-(-1)$.
+119. Hitung sisa $3x^3-2x^2+x-2$ jika dibagi $x-(0)$.
+120. Hitung sisa $3x^3-2x^2+x-1$ jika dibagi $x-(1)$.
+121. Hitung sisa $3x^3-2x^2+x$ jika dibagi $x-(2)$.
+122. Hitung sisa $3x^3-2x^2+x+1$ jika dibagi $x-(-2)$.
+123. Hitung sisa $3x^3-2x^2+x+2$ jika dibagi $x-(-1)$.
+124. Hitung sisa $3x^3-2x^2+x+3$ jika dibagi $x-(0)$.
+125. Hitung sisa $3x^3-2x^2+x+4$ jika dibagi $x-(1)$.
+126. Hitung sisa $3x^3-2x^2+x+5$ jika dibagi $x-(2)$.
+127. Hitung sisa $3x^3-2x^2+x+6$ jika dibagi $x-(-2)$.
+128. Hitung sisa $3x^3-2x^2+x+7$ jika dibagi $x-(-1)$.
+129. Jumlahkan $(x+1)/(x+3) + (-3x+2)/(x-2)$ dan tentukan domain.
+130. Jumlahkan $(4x-2)/(3x+1) + (2x-1)/(2x+4)$ dan tentukan domain.
+131. Jumlahkan $(x^2-2)/(x+2) + (2x^3+3)/(x+1)$ dan tentukan domain.
+132. Jumlahkan $(x^2-2x+1)/(3x-4) + (x+3)/(x^2+2)$ dan tentukan domain.
+133. Jumlahkan $(x^3+1)/(x+4) + (x^4-2)/(3x+1)$ dan tentukan domain.
+134. Jumlahkan $(x^4-1)/(x) + (x-1)/(x^2+2)$ dan tentukan domain.
+135. Jumlahkan $(x^3-2x)/(x^2) + (x^2+1)/(x-2)$ dan tentukan domain.
+136. Jumlahkan $(2x^3-1)/(x^2+2) + (x-3)/(x+3)$ dan tentukan domain.
+137. Jumlahkan $(x+3)/(x+3) + (-3x+2)/(x-2)$ dan tentukan domain.
+138. Jumlahkan $(4x)/(3x+1) + (2x-1)/(2x+4)$ dan tentukan domain.
+139. Jumlahkan $(x^2)/(x+2) + (2x^3+3)/(x+1)$ dan tentukan domain.
+140. Jumlahkan $(x^2-2x+3)/(3x-4) + (x+3)/(x^2+2)$ dan tentukan domain.
+141. Jumlahkan $(x^3+3)/(x+4) + (x^4-2)/(3x+1)$ dan tentukan domain.
+142. Jumlahkan $(x^4+1)/(x) + (x-1)/(x^2+2)$ dan tentukan domain.
+143. Jumlahkan $(x^3-2x+2)/(x^2) + (x^2+1)/(x-2)$ dan tentukan domain.
+144. Jumlahkan $(2x^3+1)/(x^2+2) + (x-3)/(x+3)$ dan tentukan domain.
+145. Sketsakan $f=\lvert x-(-5)\rvert +(-2)$.
+146. Sketsakan $f=\lvert x-(-4)\rvert +(-1)$.
+147. Sketsakan $f=\lvert x-(-3)\rvert +(0)$.
+148. Sketsakan $f=\lvert x-(-2)\rvert +(1)$.
+149. Sketsakan $f=\lvert x-(-1)\rvert +(-2)$.
+150. Sketsakan $f=\lvert x-(0)\rvert +(-1)$.
+151. Sketsakan $f=\lvert x-(1)\rvert +(0)$.
+152. Sketsakan $f=\lvert x-(2)\rvert +(1)$.
+153. Sketsakan $f=\lvert x-(3)\rvert +(-2)$.
+154. Sketsakan $f=\lvert x-(4)\rvert +(-1)$.
+155. Sketsakan $f=(x-(-5))(x-(-4))$; tentukan akar, tanda, dan titik puncak.
+156. Sketsakan $f=(x-(-4))(x-(-2))$; tentukan akar, tanda, dan titik puncak.
+157. Sketsakan $f=(x-(-3))(x-(0))$; tentukan akar, tanda, dan titik puncak.
+158. Sketsakan $f=(x-(-2))(x-(2))$; tentukan akar, tanda, dan titik puncak.
+159. Sketsakan $f=(x-(-1))(x-(0))$; tentukan akar, tanda, dan titik puncak.
+160. Sketsakan $f=(x-(0))(x-(2))$; tentukan akar, tanda, dan titik puncak.
+161. Sketsakan $f=(x-(1))(x-(4))$; tentukan akar, tanda, dan titik puncak.
+162. Sketsakan $f=(x-(2))(x-(6))$; tentukan akar, tanda, dan titik puncak.
+163. Sketsakan $f=(x-(3))(x-(4))$; tentukan akar, tanda, dan titik puncak.
+164. Sketsakan $f=(x-(4))(x-(6))$; tentukan akar, tanda, dan titik puncak.
+165. Sketsakan $f=1/(x-(-4))^2+(-1)$.
+166. Sketsakan $f=-1/(x-(-3))^3+(0)$.
+167. Sketsakan $f=1/(x-(-2))^2+(1)$.
+168. Sketsakan $f=-1/(x-(-1))^3+(-1)$.
+169. Sketsakan $f=1/(x-(0))^2+(0)$.
+170. Sketsakan $f=-1/(x-(1))^3+(1)$.
+171. Sketsakan $f=1/(x-(2))^2+(-1)$.
+172. Sketsakan $f=-1/(x-(3))^3+(0)$.
+173. Tentukan domain $\sqrt[3]{x}$ dan $\sqrt[4]{x}$, lalu hitung $\sqrt[3]\{-64\}$ dan $\sqrt[4]\{81\}$.
+174. Hitung $1/x$ pada $x=2/5$ dan $x=-3/4$.
+175. Tentukan domain $\sqrt{x-4}/(x+2)$.
+176. Apakah aturan yang memberi nol pada bilangan rasional dan satu pada bilangan lainnya merupakan fungsi?
+177. Tentukan paritas $x,x^2,x^3,\lvert x\rvert$.
+178. Tentukan paritas $1/x$ dan perluasannya dengan $f(0)=0$.
+179. Tentukan paritas $\sin  x,\cos  x,\tan  x,\cot  x,\sin ^2 x,\cos ^2 x,\tan ^2 x$.
+180. Buktikan bahwa penguraian genap dan ganjil unik.
+181. Buktikan jumlah dua fungsi ganjil adalah ganjil dan jumlah dua fungsi genap adalah genap.
+182. Buktikan sifat paritas hasil kali dua fungsi ganjil, fungsi ganjil dan genap, serta dua fungsi genap.
+183. Buktikan sifat distributif operasi fungsi per titik.
+184. Dapatkah polinomial bukan nol berderajat n mempunyai lebih dari n akar berbeda?
+185. Berapa derajat polinomial nol?
+186. Buktikan bahwa jika polinomial kubik merupakan hasil kali dua polinomial real tak konstan, ia mempunyai akar real.
+187. Berikan contoh polinomial derajat 2,3,4 dengan berturut-turut nol, satu, dan nol akar real.
+188. Buktikan akar bulat $c\ne 0$ dari polinomial monik berkoefisien bulat membagi konstanta $a_0$.
+189. Tentukan akar real $x^n-1,x^n+1$ untuk $n\ge 1$.
+190. Buktikan faktorisasi $x^n-1$ menjadi faktor $x-1$ dan jumlah pangkat.
+191. Mengapa koefisien sama jika dua polinomial sama pada setiap real?
+192. Mengapa pembagian polinomial berhenti?
+193. Mengapa hasil bagi q dan sisa r unik?
+194. Gambar grafik $x+\lvert x\rvert ,x-\lvert x\rvert$.
+195. Gambar grafik $-x+\lvert x\rvert ,\lvert x\rvert -x$.
+196. Gambar grafik $-2+\lvert x\rvert$.
+197. Gambar grafik $\sin (x-\pi ),\cos (x-\pi )$.
+198. Gambar grafik $\sin (x-\pi /4),\cos (x-\pi /4)$.
+199. Gambar grafik $x(x+4)$.
+200. Gambar grafik $(x-3)^2$.
+201. Gambar grafik $\lfloor x\rfloor$ dan hitung pada -2.1 dan 3.7.
+202. Gambar grafik $\lfloor x\rfloor +1,\lfloor x+1\rfloor$.
+203. Gambar grafik $\lfloor x+2\rfloor$.
+204. Gambar grafik $x-\lfloor x\rfloor ,\lfloor x\rfloor -x$.
+205. Gambar grafik $x+\lfloor x\rfloor$.
+206. Jika nol penyebut asli hilang setelah pencoretan faktor, apakah boleh memasukkan kembali nilai tersebut?
+207. Jelaskan perbedaan grafik model $k/x^2$ pada $x>0$ dan domain alami penuh.
+208. Faktorkan $2x^2-3x-1$ di atas real.
+209. Faktorkan $3x^2-2x-4$ di atas real.
+210. Faktorkan $x^2-6x+9$.
+211. Dapatkah $2x^2+x+4$ difaktorkan menjadi dua faktor linear real?
+212. Sketsakan $y=1/x^3$ dan $y=-1/x^3$.
+213. Sketsakan $y=-1/x^2$ dan $y=-1/(x-3)^2$.
+214. Hitung $f=2x+x^2-5$ pada $x=\pm 2$.
+215. Berikan contoh fungsi berupa tabel data tanpa rumus dan nyatakan domainnya.
 
 ##### 7. Pembahasan latihan
 
-1. 22,46.
-2. 9,14.
-3. 16/3,16/3.
-4. 13,7.
-5. 2,-2.
-6. -4/3,0.
-7. 0,0.
-8. 3/2,3/2.
-9. -4/3,0.
-10. 2,14.
-11. 12,4.
-12. 11,23/3.
-13. f=0,g=-12.
-14. f=0,g=-10.
-15. f=0,g=-8.
-16. f=0,g=-6.
-17. f=0,g=-4.
-18. f=0,g=-2.
-19. f=0,g=0.
-20. f=2,g=0.
-21. f=4,g=0.
-22. f=6,g=0.
-23. f=8,g=0.
-24. f=10,g=0.
-25. x≠±5; f=1/11.
-26. x≠±4; f=1/9.
-27. x≠±3; f=1/7.
-28. x≠±2; f=1/5.
-29. x≠±1; f=1/3.
-30. x≠0; f=1.
-31. x≠±1; f=1/3.
-32. x≠±2; f=1/5.
-33. x≠±3; f=1/7.
-34. x≠±4; f=1/9.
-35. x≠±5; f=1/11.
-36. x≠±6; f=1/13.
-37. even 2x^2−3, odd −x^3−2x.
-38. even x^4+x^2−2, odd −x.
-39. even −1, odd x^3.
-40. even x^4+2x^2, odd 2x^3+x.
-41. even x^2+1, odd −x^3+2x.
-42. even x^4+2, odd −2x.
-43. even 2x^2+3, odd x^3−x.
-44. even x^4+x^2+4, odd 2x^3.
-45. even 5, odd −x^3+x.
-46. even x^4+2x^2+6, odd 2x.
-47. even x^2+7, odd x^3−2x.
-48. even x^4+8, odd 2x^3−x.
-49. degree 4, lead 1.
-50. degree 5, lead 2.
-51. degree 6, lead 3.
-52. degree 7, lead 4.
-53. degree 4, lead 5.
-54. degree 5, lead 1.
-55. degree 6, lead 2.
-56. degree 7, lead 3.
-57. degree 4, lead 4.
-58. degree 5, lead 5.
-59. degree 6, lead 1.
-60. degree 7, lead 2.
-61. f(c)=0; (x−(-6))(x^2+2x−1).
-62. f(c)=0; (x−(-5))(2x^2+x).
-63. f(c)=0; (x−(-4))(3x^2+1).
-64. f(c)=0; (x−(-3))(x^2+2x+2).
-65. f(c)=0; (x−(-2))(2x^2+x−1).
-66. f(c)=0; (x−(-1))(3x^2).
-67. f(c)=0; (x−(0))(x^2+2x+1).
-68. f(c)=0; (x−(1))(2x^2+x+2).
-69. f(c)=0; (x−(2))(3x^2−1).
-70. f(c)=0; (x−(3))(x^2+2x).
-71. f(c)=0; (x−(4))(2x^2+x+1).
-72. f(c)=0; (x−(5))(3x^2+2).
-73. Roots -6,2; 1(x−(-6))(x−(2)).
-74. Roots -5,3; 2(x−(-5))(x−(3)).
-75. Roots -4,4; 3(x−(-4))(x−(4)).
-76. Roots -3,5; 4(x−(-3))(x−(5)).
-77. Roots -2,6; 1(x−(-2))(x−(6)).
-78. Roots -1,2; 2(x−(-1))(x−(2)).
-79. Roots 0,3; 3(x−(0))(x−(3)).
-80. Roots 1,4; 4(x−(1))(x−(4)).
-81. Roots 2,5; 1(x−(2))(x−(5)).
-82. Roots 3,6; 2(x−(3))(x−(6)).
-83. Roots 4,2; 3(x−(4))(x−(2)).
-84. Roots 5,3; 4(x−(5))(x−(3)).
-85. q=4x^2+8x+15,r=28; f=qg+r, deg r smaller or zero.
-86. q=3x^2−x+4,r=6; f=qg+r, deg r smaller or zero.
-87. q=4x,r=−5x; f=qg+r, deg r smaller or zero.
-88. q=3x^2+2x+3,r=2x+4; f=qg+r, deg r smaller or zero.
-89. q=4x+4,r=−x−2; f=qg+r, deg r smaller or zero.
-90. q=3x^2−4x+8,r=−10x+14; f=qg+r, deg r smaller or zero.
-91. q=4,r=−x−4; f=qg+r, deg r smaller or zero.
-92. q=3x−1,r=4x^2−4x+9; f=qg+r, deg r smaller or zero.
-93. q=4,r=−x+10; f=qg+r, deg r smaller or zero.
-94. q=3x^2−x+16,r=−7x+90; f=qg+r, deg r smaller or zero.
-95. q=4x^2−8x+15,r=−22; f=qg+r, deg r smaller or zero.
-96. q=x^3−2/3x^2+5/9x+4/27,r=320/27; f=qg+r, deg r smaller or zero.
-97. q=x^2−3/2x+2,r=−2; f=qg+r, deg r smaller or zero.
-98. q=3,r=−x^3+4x^2−x+11; f=qg+r, deg r smaller or zero.
-99. q=4,r=19x+12; f=qg+r, deg r smaller or zero.
-100. q=3x+5,r=11x^2+2x+16; f=qg+r, deg r smaller or zero.
-101. q=4x^2+8x+15,r=44; f=qg+r, deg r smaller or zero.
-102. q=3x^2−x+4,r=−x+22; f=qg+r, deg r smaller or zero.
-103. q=4x,r=−5x+16; f=qg+r, deg r smaller or zero.
-104. q=3x^2+2x+3,r=x+20; f=qg+r, deg r smaller or zero.
-105. q=4x+4,r=−x+14; f=qg+r, deg r smaller or zero.
-106. q=3x^2−4x+8,r=−11x+30; f=qg+r, deg r smaller or zero.
-107. q=4,r=−x+12; f=qg+r, deg r smaller or zero.
-108. q=3x−1,r=4x^2−5x+25; f=qg+r, deg r smaller or zero.
-109. q=4,r=−x+26; f=qg+r, deg r smaller or zero.
-110. q=3x^2−x+16,r=−3x+106; f=qg+r, deg r smaller or zero.
-111. q=4x^2−8x+15,r=−6; f=qg+r, deg r smaller or zero.
-112. q=x^3−2/3x^2+5/9x−5/27,r=761/27; f=qg+r, deg r smaller or zero.
-113. q=x^2−3/2x+2,r=14; f=qg+r, deg r smaller or zero.
-114. q=3,r=−x^3+4x^2−2x+27; f=qg+r, deg r smaller or zero.
-115. q=4,r=19x+28; f=qg+r, deg r smaller or zero.
-116. q=3x+5,r=11x^2+x+32; f=qg+r, deg r smaller or zero.
-117. r=f(-2)=-38, q=3x^2−8x+17.
-118. r=f(-1)=-9, q=3x^2−5x+6.
-119. r=f(0)=-2, q=3x^2−2x+1.
-120. r=f(1)=1, q=3x^2+x+2.
-121. r=f(2)=18, q=3x^2+4x+9.
-122. r=f(-2)=-33, q=3x^2−8x+17.
-123. r=f(-1)=-4, q=3x^2−5x+6.
-124. r=f(0)=3, q=3x^2−2x+1.
-125. r=f(1)=6, q=3x^2+x+2.
-126. r=f(2)=23, q=3x^2+4x+9.
-127. r=f(-2)=-28, q=3x^2−8x+17.
-128. r=f(-1)=1, q=3x^2−5x+6.
-129. (−2x^2−8x+4)/(x^2+x−6); x+3≠0 dan x−2≠0.
-130. (14x^2+11x−9)/(6x^2+14x+4); 3x+1≠0 dan 2x+4≠0.
-131. (2x^4+5x^3+x^2+x+4)/(x^2+3x+2); x+2≠0 dan x+1≠0.
-132. (x^4−2x^3+6x^2+x−10)/(3x^3−4x^2+6x−8); 3x−4≠0 dan x^2+2≠0.
-133. (x^5+7x^4+x^3+x−7)/(3x^2+13x+4); x+4≠0 dan 3x+1≠0.
-134. (x^6+2x^4−x−2)/(x^3+2x); x≠0 dan x^2+2≠0.
-135. (2x^4−2x^3−x^2+4x)/(x^3−2x^2); x^2≠0 dan x−2≠0.
-136. (2x^4+7x^3−3x^2+x−9)/(x^3+3x^2+2x+6); x^2+2≠0 dan x+3≠0.
-137. (−2x^2−6x)/(x^2+x−6); x+3≠0 dan x−2≠0.
-138. (14x^2+15x−1)/(6x^2+14x+4); 3x+1≠0 dan 2x+4≠0.
-139. (2x^4+5x^3+x^2+3x+6)/(x^2+3x+2); x+2≠0 dan x+1≠0.
-140. (x^4−2x^3+8x^2+x−6)/(3x^3−4x^2+6x−8); 3x−4≠0 dan x^2+2≠0.
-141. (x^5+7x^4+x^3+7x−5)/(3x^2+13x+4); x+4≠0 dan 3x+1≠0.
-142. (x^6+2x^4+2x^2−x+2)/(x^3+2x); x≠0 dan x^2+2≠0.
-143. (2x^4−2x^3−x^2+6x−4)/(x^3−2x^2); x^2≠0 dan x−2≠0.
-144. (2x^4+7x^3−3x^2+3x−3)/(x^3+3x^2+2x+6); x^2+2≠0 dan x+3≠0.
-145. V vertex(-5,-2), slopes −1,+1; range [-2,∞).
-146. V vertex(-4,-1), slopes −1,+1; range [-1,∞).
-147. V vertex(-3,0), slopes −1,+1; range [0,∞).
-148. V vertex(-2,1), slopes −1,+1; range [1,∞).
-149. V vertex(-1,-2), slopes −1,+1; range [-2,∞).
-150. V vertex(0,-1), slopes −1,+1; range [-1,∞).
-151. V vertex(1,0), slopes −1,+1; range [0,∞).
-152. V vertex(2,1), slopes −1,+1; range [1,∞).
-153. V vertex(3,-2), slopes −1,+1; range [-2,∞).
-154. V vertex(4,-1), slopes −1,+1; range [-1,∞).
-155. Roots -5,-4, +outside −between; vertex(-9/2,-1/4), intercept 20.
-156. Roots -4,-2, +outside −between; vertex(-3,-1), intercept 8.
-157. Roots -3,0, +outside −between; vertex(-3/2,-9/4), intercept 0.
-158. Roots -2,2, +outside −between; vertex(0,-4), intercept -4.
-159. Roots -1,0, +outside −between; vertex(-1/2,-1/4), intercept 0.
-160. Roots 0,2, +outside −between; vertex(1,-1), intercept 0.
-161. Roots 1,4, +outside −between; vertex(5/2,-9/4), intercept 4.
-162. Roots 2,6, +outside −between; vertex(4,-4), intercept 12.
-163. Roots 3,4, +outside −between; vertex(7/2,-1/4), intercept 12.
-164. Roots 4,6, +outside −between; vertex(5,-1), intercept 24.
-165. Domain x≠-4; asymptote x=-4,y=-1; above horizontal asymptote, symmetric.
-166. Domain x≠-3; asymptote x=-3,y=0; opposite signs relative center, increasing branches.
-167. Domain x≠-2; asymptote x=-2,y=1; above horizontal asymptote, symmetric.
-168. Domain x≠-1; asymptote x=-1,y=-1; opposite signs relative center, increasing branches.
-169. Domain x≠0; asymptote x=0,y=0; above horizontal asymptote, symmetric.
-170. Domain x≠1; asymptote x=1,y=1; opposite signs relative center, increasing branches.
-171. Domain x≠2; asymptote x=2,y=-1; above horizontal asymptote, symmetric.
-172. Domain x≠3; asymptote x=3,y=0; opposite signs relative center, increasing branches.
-173. R,[0,∞); −4,3.
-174. 5/2,−4/3.
-175. [4,∞), denominator exclusion −2 already outside.
-176. Yes, unique output for all real inputs.
-177. Odd x,x³; even x²,|x|.
-178. Both odd on respective domains.
-179. Odd sin,tan,cot; even cos and squares.
-180. Sum difference f(x)±f(−x) forces e,o.
-181. Signs at −x both reversed or both maintained.
-182. Multiply signs at −x.
-183. Expand (f(x)+g(x))h(x) for all x, gives fh+gh.
-184. No, factor distinct roots successively, degree decreases.
-185. Undefined; nonzero constant degree0.
-186. Degrees sum3, one linear factor.
-187. x²+2,x(x²+2),x⁴+2.
-188. Move a0, factor c on other terms.
-189. First odd n 1, even ±1; second odd −1, even none.
-190. Expand telescoping.
-191. Difference infinite roots; nonzero polynomial contradiction.
-192. Degree remainder strictly decreases.
-193. (q−q')g=r'−r, unequal degree bounds contradiction.
-194. 0 left/2x right; 2x left/0 right.
-195. −2x left,0 right.
-196. V vertex(0,−2).
-197. Right shiftπ, negated originals.
-198. Right shiftπ/4, period2π amplitude1.
-199. Roots−4,0, vertex(−2,−4), positive outside.
-200. Vertex(3,0), touches axis nonnegative.
-201. −3,3; horizontal left closed right open.
-202. Same, upward1 or left1.
-203. Floor+2.
-204. Sawtooth period1, ranges[0,1) and(−1,0].
-205. On [n,n+1), y=x+n, slope1 jumps1, not periodic.
-206. No; may define extension separately.
-207. Magnitude positive decreasing x>0; full even, x≠0.
-208. Roots (3±√17)/4, f=2(x−(3+√17)/4)(x−(3−√17)/4).
-209. Roots (1±√13)/3; f=3 times both linear factors.
-210. (x−3)², repeated root.
-211. Δ=1−32<0, no.
-212. Asymptotes x=0,y=0; first odd same signs/decreasing branches, second opposite signs/increasing.
-213. Both below horizontal0; vertical asymptotes 0 and3, each symmetric about its vertical asymptote.
-214. f(2)=3, f(−2)=−5.
-215. t∈{0,2,5}, f(0)=1,f(2)=4,f(5)=9, other data undefined.
+1. $22,46$.
+2. $9,14$.
+3. $16/3,16/3$.
+4. $13,7$.
+5. $2,-2$.
+6. $-4/3,0$.
+7. $0,0$.
+8. $3/2,3/2$.
+9. $-4/3,0$.
+10. $2,14$.
+11. $12,4$.
+12. $11,23/3$.
+13. $f=0,g=-12$.
+14. $f=0,g=-10$.
+15. $f=0,g=-8$.
+16. $f=0,g=-6$.
+17. $f=0,g=-4$.
+18. $f=0,g=-2$.
+19. $f=0,g=0$.
+20. $f=2,g=0$.
+21. $f=4,g=0$.
+22. $f=6,g=0$.
+23. $f=8,g=0$.
+24. $f=10,g=0$.
+25. Domain $x\ne \pm 5$, nilai $f=1/11$.
+26. Domain $x\ne \pm 4$, nilai $f=1/9$.
+27. Domain $x\ne \pm 3$, nilai $f=1/7$.
+28. Domain $x\ne \pm 2$, nilai $f=1/5$.
+29. Domain $x\ne \pm 1$, nilai $f=1/3$.
+30. Domain $x\ne 0$, nilai $f=1$.
+31. Domain $x\ne \pm 1$, nilai $f=1/3$.
+32. Domain $x\ne \pm 2$, nilai $f=1/5$.
+33. Domain $x\ne \pm 3$, nilai $f=1/7$.
+34. Domain $x\ne \pm 4$, nilai $f=1/9$.
+35. Domain $x\ne \pm 5$, nilai $f=1/11$.
+36. Domain $x\ne \pm 6$, nilai $f=1/13$.
+37. Bagian genap $2x^2-3$, bagian ganjil $-x^3-2x$.
+38. Bagian genap $x^4+x^2-2$, bagian ganjil $-x$.
+39. Bagian genap $-1$, bagian ganjil $x^3$.
+40. Bagian genap $x^4+2x^2$, bagian ganjil $2x^3+x$.
+41. Bagian genap $x^2+1$, bagian ganjil $-x^3+2x$.
+42. Bagian genap $x^4+2$, bagian ganjil $-2x$.
+43. Bagian genap $2x^2+3$, bagian ganjil $x^3-x$.
+44. Bagian genap $x^4+x^2+4$, bagian ganjil $2x^3$.
+45. Bagian genap $5$, bagian ganjil $-x^3+x$.
+46. Bagian genap $x^4+2x^2+6$, bagian ganjil $2x$.
+47. Bagian genap $x^2+7$, bagian ganjil $x^3-2x$.
+48. Bagian genap $x^4+8$, bagian ganjil $2x^3-x$.
+49. Derajat 4, koefisien utama 1.
+50. Derajat 5, koefisien utama 2.
+51. Derajat 6, koefisien utama 3.
+52. Derajat 7, koefisien utama 4.
+53. Derajat 4, koefisien utama 5.
+54. Derajat 5, koefisien utama 1.
+55. Derajat 6, koefisien utama 2.
+56. Derajat 7, koefisien utama 3.
+57. Derajat 4, koefisien utama 4.
+58. Derajat 5, koefisien utama 5.
+59. Derajat 6, koefisien utama 1.
+60. Derajat 7, koefisien utama 2.
+61. $f(c)=0$; faktor $(x-(-6))(x^2+2x-1)$.
+62. $f(c)=0$; faktor $(x-(-5))(2x^2+x)$.
+63. $f(c)=0$; faktor $(x-(-4))(3x^2+1)$.
+64. $f(c)=0$; faktor $(x-(-3))(x^2+2x+2)$.
+65. $f(c)=0$; faktor $(x-(-2))(2x^2+x-1)$.
+66. $f(c)=0$; faktor $(x-(-1))(3x^2)$.
+67. $f(c)=0$; faktor $(x-(0))(x^2+2x+1)$.
+68. $f(c)=0$; faktor $(x-(1))(2x^2+x+2)$.
+69. $f(c)=0$; faktor $(x-(2))(3x^2-1)$.
+70. $f(c)=0$; faktor $(x-(3))(x^2+2x)$.
+71. $f(c)=0$; faktor $(x-(4))(2x^2+x+1)$.
+72. $f(c)=0$; faktor $(x-(5))(3x^2+2)$.
+73. Akar $-6,2$; faktor $1(x-(-6))(x-(2))$.
+74. Akar $-5,3$; faktor $2(x-(-5))(x-(3))$.
+75. Akar $-4,4$; faktor $3(x-(-4))(x-(4))$.
+76. Akar $-3,5$; faktor $4(x-(-3))(x-(5))$.
+77. Akar $-2,6$; faktor $1(x-(-2))(x-(6))$.
+78. Akar $-1,2$; faktor $2(x-(-1))(x-(2))$.
+79. Akar $0,3$; faktor $3(x-(0))(x-(3))$.
+80. Akar $1,4$; faktor $4(x-(1))(x-(4))$.
+81. Akar $2,5$; faktor $1(x-(2))(x-(5))$.
+82. Akar $3,6$; faktor $2(x-(3))(x-(6))$.
+83. Akar $4,2$; faktor $3(x-(4))(x-(2))$.
+84. Akar $5,3$; faktor $4(x-(5))(x-(3))$.
+85. $q=4x^2+8x+15,r=28$; periksa $f=qg+r$, sisa nol atau berderajat lebih kecil daripada pembagi.
+86. $q=3x^2-x+4,r=6$; periksa $f=qg+r$, sisa nol atau berderajat lebih kecil daripada pembagi.
+87. $q=4x,r=-5x$; periksa $f=qg+r$, sisa nol atau berderajat lebih kecil daripada pembagi.
+88. $q=3x^2+2x+3,r=2x+4$; periksa $f=qg+r$, sisa nol atau berderajat lebih kecil daripada pembagi.
+89. $q=4x+4,r=-x-2$; periksa $f=qg+r$, sisa nol atau berderajat lebih kecil daripada pembagi.
+90. $q=3x^2-4x+8,r=-10x+14$; periksa $f=qg+r$, sisa nol atau berderajat lebih kecil daripada pembagi.
+91. $q=4,r=-x-4$; periksa $f=qg+r$, sisa nol atau berderajat lebih kecil daripada pembagi.
+92. $q=3x-1,r=4x^2-4x+9$; periksa $f=qg+r$, sisa nol atau berderajat lebih kecil daripada pembagi.
+93. $q=4,r=-x+10$; periksa $f=qg+r$, sisa nol atau berderajat lebih kecil daripada pembagi.
+94. $q=3x^2-x+16,r=-7x+90$; periksa $f=qg+r$, sisa nol atau berderajat lebih kecil daripada pembagi.
+95. $q=4x^2-8x+15,r=-22$; periksa $f=qg+r$, sisa nol atau berderajat lebih kecil daripada pembagi.
+96. $q=x^3-2/3x^2+5/9x+4/27,r=320/27$; periksa $f=qg+r$, sisa nol atau berderajat lebih kecil daripada pembagi.
+97. $q=x^2-3/2x+2,r=-2$; periksa $f=qg+r$, sisa nol atau berderajat lebih kecil daripada pembagi.
+98. $q=3,r=-x^3+4x^2-x+11$; periksa $f=qg+r$, sisa nol atau berderajat lebih kecil daripada pembagi.
+99. $q=4,r=19x+12$; periksa $f=qg+r$, sisa nol atau berderajat lebih kecil daripada pembagi.
+100. $q=3x+5,r=11x^2+2x+16$; periksa $f=qg+r$, sisa nol atau berderajat lebih kecil daripada pembagi.
+101. $q=4x^2+8x+15,r=44$; periksa $f=qg+r$, sisa nol atau berderajat lebih kecil daripada pembagi.
+102. $q=3x^2-x+4,r=-x+22$; periksa $f=qg+r$, sisa nol atau berderajat lebih kecil daripada pembagi.
+103. $q=4x,r=-5x+16$; periksa $f=qg+r$, sisa nol atau berderajat lebih kecil daripada pembagi.
+104. $q=3x^2+2x+3,r=x+20$; periksa $f=qg+r$, sisa nol atau berderajat lebih kecil daripada pembagi.
+105. $q=4x+4,r=-x+14$; periksa $f=qg+r$, sisa nol atau berderajat lebih kecil daripada pembagi.
+106. $q=3x^2-4x+8,r=-11x+30$; periksa $f=qg+r$, sisa nol atau berderajat lebih kecil daripada pembagi.
+107. $q=4,r=-x+12$; periksa $f=qg+r$, sisa nol atau berderajat lebih kecil daripada pembagi.
+108. $q=3x-1,r=4x^2-5x+25$; periksa $f=qg+r$, sisa nol atau berderajat lebih kecil daripada pembagi.
+109. $q=4,r=-x+26$; periksa $f=qg+r$, sisa nol atau berderajat lebih kecil daripada pembagi.
+110. $q=3x^2-x+16,r=-3x+106$; periksa $f=qg+r$, sisa nol atau berderajat lebih kecil daripada pembagi.
+111. $q=4x^2-8x+15,r=-6$; periksa $f=qg+r$, sisa nol atau berderajat lebih kecil daripada pembagi.
+112. $q=x^3-2/3x^2+5/9x-5/27,r=761/27$; periksa $f=qg+r$, sisa nol atau berderajat lebih kecil daripada pembagi.
+113. $q=x^2-3/2x+2,r=14$; periksa $f=qg+r$, sisa nol atau berderajat lebih kecil daripada pembagi.
+114. $q=3,r=-x^3+4x^2-2x+27$; periksa $f=qg+r$, sisa nol atau berderajat lebih kecil daripada pembagi.
+115. $q=4,r=19x+28$; periksa $f=qg+r$, sisa nol atau berderajat lebih kecil daripada pembagi.
+116. $q=3x+5,r=11x^2+x+32$; periksa $f=qg+r$, sisa nol atau berderajat lebih kecil daripada pembagi.
+117. $r=f(-2)=-38, q=3x^2-8x+17$.
+118. $r=f(-1)=-9, q=3x^2-5x+6$.
+119. $r=f(0)=-2, q=3x^2-2x+1$.
+120. $r=f(1)=1, q=3x^2+x+2$.
+121. $r=f(2)=18, q=3x^2+4x+9$.
+122. $r=f(-2)=-33, q=3x^2-8x+17$.
+123. $r=f(-1)=-4, q=3x^2-5x+6$.
+124. $r=f(0)=3, q=3x^2-2x+1$.
+125. $r=f(1)=6, q=3x^2+x+2$.
+126. $r=f(2)=23, q=3x^2+4x+9$.
+127. $r=f(-2)=-28, q=3x^2-8x+17$.
+128. $r=f(-1)=1, q=3x^2-5x+6$.
+129. $(-2x^2-8x+4)/(x^2+x-6)$; syarat $x+3\ne 0$ dan $x-2\ne 0$.
+130. $(14x^2+11x-9)/(6x^2+14x+4)$; syarat $3x+1\ne 0$ dan $2x+4\ne 0$.
+131. $(2x^4+5x^3+x^2+x+4)/(x^2+3x+2)$; syarat $x+2\ne 0$ dan $x+1\ne 0$.
+132. $(x^4-2x^3+6x^2+x-10)/(3x^3-4x^2+6x-8)$; syarat $3x-4\ne 0$ dan $x^2+2\ne 0$.
+133. $(x^5+7x^4+x^3+x-7)/(3x^2+13x+4)$; syarat $x+4\ne 0$ dan $3x+1\ne 0$.
+134. $(x^6+2x^4-x-2)/(x^3+2x)$; syarat $x\ne 0$ dan $x^2+2\ne 0$.
+135. $(2x^4-2x^3-x^2+4x)/(x^3-2x^2)$; syarat $x^2\ne 0$ dan $x-2\ne 0$.
+136. $(2x^4+7x^3-3x^2+x-9)/(x^3+3x^2+2x+6)$; syarat $x^2+2\ne 0$ dan $x+3\ne 0$.
+137. $(-2x^2-6x)/(x^2+x-6)$; syarat $x+3\ne 0$ dan $x-2\ne 0$.
+138. $(14x^2+15x-1)/(6x^2+14x+4)$; syarat $3x+1\ne 0$ dan $2x+4\ne 0$.
+139. $(2x^4+5x^3+x^2+3x+6)/(x^2+3x+2)$; syarat $x+2\ne 0$ dan $x+1\ne 0$.
+140. $(x^4-2x^3+8x^2+x-6)/(3x^3-4x^2+6x-8)$; syarat $3x-4\ne 0$ dan $x^2+2\ne 0$.
+141. $(x^5+7x^4+x^3+7x-5)/(3x^2+13x+4)$; syarat $x+4\ne 0$ dan $3x+1\ne 0$.
+142. $(x^6+2x^4+2x^2-x+2)/(x^3+2x)$; syarat $x\ne 0$ dan $x^2+2\ne 0$.
+143. $(2x^4-2x^3-x^2+6x-4)/(x^3-2x^2)$; syarat $x^2\ne 0$ dan $x-2\ne 0$.
+144. $(2x^4+7x^3-3x^2+3x-3)/(x^3+3x^2+2x+6)$; syarat $x^2+2\ne 0$ dan $x+3\ne 0$.
+145. Berbentuk V, puncak $(-5,-2)$, kemiringan $-1,+1$, jangkauan $[-2,\infty )$.
+146. Berbentuk V, puncak $(-4,-1)$, kemiringan $-1,+1$, jangkauan $[-1,\infty )$.
+147. Berbentuk V, puncak $(-3,0)$, kemiringan $-1,+1$, jangkauan $[0,\infty )$.
+148. Berbentuk V, puncak $(-2,1)$, kemiringan $-1,+1$, jangkauan $[1,\infty )$.
+149. Berbentuk V, puncak $(-1,-2)$, kemiringan $-1,+1$, jangkauan $[-2,\infty )$.
+150. Berbentuk V, puncak $(0,-1)$, kemiringan $-1,+1$, jangkauan $[-1,\infty )$.
+151. Berbentuk V, puncak $(1,0)$, kemiringan $-1,+1$, jangkauan $[0,\infty )$.
+152. Berbentuk V, puncak $(2,1)$, kemiringan $-1,+1$, jangkauan $[1,\infty )$.
+153. Berbentuk V, puncak $(3,-2)$, kemiringan $-1,+1$, jangkauan $[-2,\infty )$.
+154. Berbentuk V, puncak $(4,-1)$, kemiringan $-1,+1$, jangkauan $[-1,\infty )$.
+155. Akar $-5,-4$, positif di luar interval antara akar dan negatif di antaranya; puncak $(-9/2,-1/4)$, ordinat potong sumbu y $20$.
+156. Akar $-4,-2$, positif di luar interval antara akar dan negatif di antaranya; puncak $(-3,-1)$, ordinat potong sumbu y $8$.
+157. Akar $-3,0$, positif di luar interval antara akar dan negatif di antaranya; puncak $(-3/2,-9/4)$, ordinat potong sumbu y $0$.
+158. Akar $-2,2$, positif di luar interval antara akar dan negatif di antaranya; puncak $(0,-4)$, ordinat potong sumbu y $-4$.
+159. Akar $-1,0$, positif di luar interval antara akar dan negatif di antaranya; puncak $(-1/2,-1/4)$, ordinat potong sumbu y $0$.
+160. Akar $0,2$, positif di luar interval antara akar dan negatif di antaranya; puncak $(1,-1)$, ordinat potong sumbu y $0$.
+161. Akar $1,4$, positif di luar interval antara akar dan negatif di antaranya; puncak $(5/2,-9/4)$, ordinat potong sumbu y $4$.
+162. Akar $2,6$, positif di luar interval antara akar dan negatif di antaranya; puncak $(4,-4)$, ordinat potong sumbu y $12$.
+163. Akar $3,4$, positif di luar interval antara akar dan negatif di antaranya; puncak $(7/2,-1/4)$, ordinat potong sumbu y $12$.
+164. Akar $4,6$, positif di luar interval antara akar dan negatif di antaranya; puncak $(5,-1)$, ordinat potong sumbu y $24$.
+165. Domain $x\ne -4$, asimtot $x=-4,y=-1$. Kedua cabang di atas asimtot horizontal dan simetris terhadap asimtot vertikal.
+166. Domain $x\ne -3$, asimtot $x=-3,y=0$. Tanda berlawanan relatif terhadap pusat dan masing-masing cabang meningkat.
+167. Domain $x\ne -2$, asimtot $x=-2,y=1$. Kedua cabang di atas asimtot horizontal dan simetris terhadap asimtot vertikal.
+168. Domain $x\ne -1$, asimtot $x=-1,y=-1$. Tanda berlawanan relatif terhadap pusat dan masing-masing cabang meningkat.
+169. Domain $x\ne 0$, asimtot $x=0,y=0$. Kedua cabang di atas asimtot horizontal dan simetris terhadap asimtot vertikal.
+170. Domain $x\ne 1$, asimtot $x=1,y=1$. Tanda berlawanan relatif terhadap pusat dan masing-masing cabang meningkat.
+171. Domain $x\ne 2$, asimtot $x=2,y=-1$. Kedua cabang di atas asimtot horizontal dan simetris terhadap asimtot vertikal.
+172. Domain $x\ne 3$, asimtot $x=3,y=0$. Tanda berlawanan relatif terhadap pusat dan masing-masing cabang meningkat.
+173. Domain masing-masing seluruh real dan $[0,\infty )$; hasil masing-masing -4 dan 3.
+174. $5/2$ dan $-4/3$.
+175. Domain $[4,\infty )$; akar penyebut -2 sudah di luar domain.
+176. Ya, tiap masukan real mempunyai tepat satu keluaran.
+177. Ganjil: $x,x^3$; genap: $x^2,\lvert x\rvert$.
+178. Keduanya ganjil pada domain masing-masing.
+179. Ganjil: sinus, tangen, kotangen; genap: kosinus dan ketiga fungsi kuadrat.
+180. Jumlah dan selisih $f(x)$ dan $f(-x)$ menentukan kedua bagian secara tunggal.
+181. Saat x diganti -x, tanda kedua fungsi ganjil sama-sama terbalik dan kedua fungsi genap tetap.
+182. Kalikan tanda masing-masing ketika x diganti -x.
+183. Kembangkan $(f(x)+g(x))h(x)$ untuk setiap x; diperoleh $fh+gh$.
+184. Tidak. Faktorkan akar berbeda berturut-turut; derajat sisa menurun.
+185. Tidak terdefinisi; jangan disamakan dengan konstanta bukan nol berderajat nol.
+186. Jumlah derajat tiga, sehingga salah satu faktor harus linear.
+187. Contoh $x^2+2,x(x^2+2),x^4+2$.
+188. Pindahkan $a_0$ ke ruas lain, lalu keluarkan faktor c pada seluruh suku.
+189. Bentuk pertama: n ganjil akar 1, n genap akar ±1. Bentuk kedua: n ganjil akar -1, n genap tidak ada.
+190. Kembangkan perkalian; suku-suku tengah saling menghapus.
+191. Polinomial selisih mempunyai tak hingga akar. Jika bukan nol, menyalahi batas akar.
+192. Derajat sisa berkurang ketat pada setiap tahap.
+193. $(q-q')g=r'-r$; derajat kedua ruas bertentangan jika q-q' bukan nol.
+194. Grafik pertama nol di kiri dan 2x di kanan; grafik kedua 2x di kiri dan nol di kanan.
+195. Kedua grafik sama: -2x di kiri dan nol di kanan.
+196. Grafik V dengan puncak $(0,-2)$.
+197. Pergeseran ke kanan π; sama dengan negatif fungsi asal.
+198. Pergeseran ke kanan π/4; periode 2π dan amplitudo satu tetap.
+199. Akar -4,0; puncak $(-2,-4)$; positif di luar interval akar.
+200. Puncak $(3,0)$; menyentuh sumbu x dan tidak negatif.
+201. Nilai -3 dan 3; garis mendatar dengan ujung kiri tertutup dan ujung kanan terbuka.
+202. Kedua grafik sama, bergeser ke atas satu atau ke kiri satu.
+203. Fungsi lantai ditambah dua.
+204. Keduanya berbentuk gigi gergaji berperiode satu, jangkauan $[0,1)$ dan $(-1,0]$.
+205. Pada $[n,n+1)$, $y=x+n$; kemiringan satu, lompatan satu, tidak periodik.
+206. Tidak. Perluasan boleh didefinisikan terpisah.
+207. Untuk k>0, positif dan menurun pada x>0. Domain alami penuh memberi fungsi genap dengan x≠0.
+208. Akar $(3\pm \sqrt{17})/4$ dan faktor $2(x-(3+\sqrt{17})/4)(x-(3-\sqrt{17})/4)$.
+209. Akar $(1\pm \sqrt{13})/3$; faktor tiga kali hasil kali dua faktor linear berdasarkan akar.
+210. $(x-3)^2$, akar berulang.
+211. Tidak, karena $\Delta =1-32<0$.
+212. Asimtot $x=0,y=0$. Grafik pertama bertanda mengikuti x dan cabang menurun, grafik kedua bertanda sebaliknya dan meningkat.
+213. Kedua grafik di bawah asimtot horizontal $y=0$. Asimtot vertikal masing-masing 0 dan 3; simetris terhadap asimtot vertikal.
+214. $f(2)=3,f(-2)=-5$.
+215. Contoh domain $t\in \{0,2,5\}$ dengan $f(0)=1,f(2)=4,f(5)=9$. Nilai waktu lain tidak diberikan.
 
 ##### 8. Evaluasi mandiri
 
-Target 20/25. Nyatakan domain dan codomain, prove with actual rules, verify qg+r, mark endpoints on graph.
+Target 20/25. Nyatakan domain dan kodomain, buktikan dengan aturan yang tepat, periksa identitas pembagian dan tandai ujung grafik.
 
-1. Function f(x)=1/(x²−4), domain and f(3).
-2. ∜(−16) real? ∛(−27)?
-3. Evaluate f(x)=x²+|x| at −3.
-4. Distinguish f and f(x).
-5. For f(x)=x²+x, even and odd components.
-6. Function defined all real, odd and even simultaneously?
-7. Parity tan²x and sinx.
-8. Polynomial f=5x⁴−2x²+1, coefficient list.
-9. f and g degree3/5 nonzero, deg product?
-10. Does polynomial of degree4 need four distinct real roots?
-11. f=x³−4x, root factorization.
-12. f=x²−2x−1, real factorization.
-13. Integer monic polynomial constant6, candidates nonzero integer roots?
-14. Real roots x⁶+1; x⁷+1.
-15. Divide 2x³+x²+3 by x²+1.
-16. Remainder x³−2x+1 by x−2.
-17. Prove polynomial division uniqueness.
-18. Sum 1/(x−1)+1/(x+1).
-19. Simplify (x²−9)/(x−3).
-20. Sketch y=|x+2|−1, vertex.
-21. Sketch y=(x−1)(x+2), signs roots.
-22. floor−1.2 and fractional part.
-23. Graph floor x−x range and period.
-24. Graph cos(x−π/4) compared cosx.
-25. Why polynomial representation unique over R?
+1. Diberikan $f(x)=1/(x^2-4)$. Tentukan domain dan $f(3)$.
+2. Apakah $\sqrt[4]\{-16\}$ real? Berapa $\sqrt[3]\{-27\}$?
+3. Hitung $f(x)=x^2+\lvert x\rvert$ pada x=-3.
+4. Bedakan f dan $f(x)$.
+5. Untuk $f(x)=x^2+x$, tentukan bagian genap dan ganjil.
+6. Jika domain seluruh real, fungsi apa yang genap sekaligus ganjil?
+7. Tentukan paritas $\tan ^2 x$ dan $\sin  x$.
+8. Untuk $f=5x^4-2x^2+1$, tuliskan daftar koefisien.
+9. Jika f,g bukan nol berderajat 3 dan 5, berapa derajat hasil kali?
+10. Haruskah polinomial derajat 4 memiliki empat akar real berbeda?
+11. Faktorkan $f=x^3-4x$ dan tentukan akarnya.
+12. Faktorkan $f=x^2-2x-1$ di atas real.
+13. Untuk polinomial monik bulat dengan konstanta 6, berikan kandidat akar bulat bukan nol.
+14. Tentukan akar real $x^6+1$ dan $x^7+1$.
+15. Bagilah $2x^3+x^2+3$ dengan $x^2+1$.
+16. Hitung sisa $x^3-2x+1$ jika dibagi $x-2$.
+17. Buktikan keunikan pembagian polinomial.
+18. Jumlahkan $1/(x-1)+1/(x+1)$.
+19. Sederhanakan $(x^2-9)/(x-3)$.
+20. Sketsakan $y=\lvert x+2\rvert -1$ dan tentukan puncaknya.
+21. Sketsakan $y=(x-1)(x+2)$ serta nyatakan akar dan tanda.
+22. Hitung fungsi lantai pada -1.2 dan bagian pecahannya.
+23. Tentukan jangkauan dan periode grafik $\lfloor x\rfloor -x$.
+24. Bandingkan grafik $\cos (x-\pi /4)$ dengan $\cos  x$.
+25. Mengapa representasi polinomial unik di atas bilangan real?
 
 ##### 9. Pembahasan evaluasi dan audit
 
-1. R\{−2,2}, f(3)=1/5.
-2. Undefined real; −3.
+1. Domain real kecuali -2 dan 2; $f(3)=1/5$.
+2. Tidak terdefinisi dalam real; -3.
 3. 12.
-4. f entire function, f(x) value at x.
-5. x² and x.
-6. Only zero function.
-7. Even on domain, odd on R.
-8. [5,0,−2,0,1], degree4.
+4. f adalah seluruh aturan fungsi, $f(x)$ adalah nilai pada masukan x.
+5. Bagian genap x² dan bagian ganjil x.
+6. Hanya fungsi nol.
+7. Genap pada domain alaminya; ganjil pada real.
+8. Daftar $[5,0,-2,0,1]$; derajat 4.
 9. 8.
-10. No, e.g. x⁴+1 none.
-11. x(x−2)(x+2), roots−2,0,2.
-12. (x−(1+√2))(x−(1−√2)).
-13. ±1,±2,±3,±6; test.
-14. None; −1.
-15. q=2x+1,r=−2x+2.
-16. f(2)=5.
-17. (q−q')g=r'−r; degrees contradiction if q−q' nonzero.
-18. 2x/(x²−1), exclude±1.
-19. x+3 only x≠3.
-20. (−2,−1), V opening up.
-21. −2,1; positive outside, negative inside; vertex(−1/2,−9/4).
-22. −2;0.8.
-23. (−1,0], period1.
-24. Shift rightπ/4, period/amplitude unchanged.
-25. Difference vanishes infinitely, nonzero root bound contradicts.
+10. Tidak, misalnya $x^4+1$ tidak mempunyai akar real.
+11. $x(x-2)(x+2)$, akar -2,0,2.
+12. $(x-(1+\sqrt{2}))(x-(1-\sqrt{2}))$.
+13. Kandidat ±1,±2,±3,±6; semuanya harus diuji.
+14. Tidak ada; -1.
+15. $q=2x+1,r=-2x+2$.
+16. $f(2)=5$.
+17. $(q-q')g=r'-r$; derajat bertentangan jika q-q' bukan nol.
+18. $2x/(x^2-1)$, domain mengecualikan ±1.
+19. $x+3$ hanya pada x≠3.
+20. Puncak $(-2,-1)$, V membuka ke atas.
+21. Akar -2,1; positif di luar interval akar, negatif di antaranya; puncak $(-1/2,-9/4)$.
+22. -2; 0.8.
+23. Jangkauan $(-1,0]$, periode satu.
+24. Bergeser ke kanan π/4; periode dan amplitudo tetap.
+25. Selisih kedua polinomial mempunyai tak hingga akar, bertentangan dengan batas akar bila selisih bukan nol.
 
-**Audit:** R1 §§13.1–13.3 (pp313–333) full. Function definitions, arbitrary/data/domain, pointwise laws and parity proofs; polynomial degree, shifted-power factor theorem, root bound and uniqueness, leading coefficient, rational roots, quadratics real-irrational/repeated/no real, nth ±1, Euclidean division with exact rational coefficients and identity/remainder, rational sums all eight families; graph all reciprocal/trig/abs/factored/floor variants.
+**Audit:** R1 §§13.1–13.3 hlm. 313–333 dibaca lengkap. Cakupan: definisi fungsi, data dan domain, hukum operasi per titik serta bukti paritas; derajat, teorema faktor melalui pangkat geser, batas akar, keunikan koefisien, akar rasional, kuadrat real dengan akar irasional/berulang/tidak real, keluarga pangkat ±1; pembagian Euclid dengan koefisien rasional eksak, identitas dan teorema sisa, delapan keluarga penjumlahan fungsi rasional; sketsa kebalikan, trigonometri, nilai mutlak, faktor, lantai dan bagian pecahan.
 
-Printed typos distributivity fh+fg p316, coefficient −7 p322 and remainder +3x p325 resolved. Original examples and exercises, not reproducing source sets. Exponential/log reserved next chapter.
+Kekeliruan cetak pada hlm. 316, 322 dan 325 diperiksa dan dikoreksi. Contoh serta latihan orisinal. Eksponensial dan logaritma dibahas pada bab berikut.
 
 #### Bab 12.1 B — Eksponensial, logaritma dan pemodelan perubahan
 
-**Sumber:** R1 Bab 13 §§4–5 hlm.333–343, hlm.344 kosong, hingga Bab14. Fokus pangkat real positif dan sifatnya, exponential/log inverse, perubahan base, grafik, seluruh keluarga model pertumbuhan/peluruhan dan penentuan parameter. Domain dan asumsi matematika dijaga ketat.
+**Sumber:** R1 Bab 13 §§4–5 hlm. 333–343; hlm. 344 kosong, hingga Bab 14. Tujuan bab ini ialah memahami pangkat real dengan basis positif, logaritma sebagai fungsi invers, perubahan basis, grafik, dan model pertumbuhan atau peluruhan. Kita selalu menjaga syarat domain, satuan, dan asumsi model.
 
 ##### 1. Dari pangkat rasional ke eksponen real
 
 | Istilah | Etimologi | Arti |
 |---|---|---|
-| Eksponen | Latin *exponere*, menaruh ke luar/menyatakan. | Bilangan x pada a^x yang menentukan tingkat pangkat. |
-| Basis | Yunani *basis*, alas/tumpuan. | Bilangan a yang dipangkatkan; untuk fungsi exponential real semua x, pilih a>0. |
-| Eksponensial | Dari eksponen. | Fungsi x↦a^x dengan basis tetap dan input di eksponen. |
-| Logaritma | Yunani *logos*, rasio/perhitungan + *arithmos*, bilangan. | Eksponen yang diperlukan agar basis a menghasilkan y. |
-| Monoton | Yunani *monos*, satu + *tonos*, nada/tegangan. | Fungsi selalu increasing atau selalu decreasing di interval. |
-| Waktu paruh | *Half-life*. | Interval yang membuat model amount berkurang menjadi setengah, jika rate fractional constant. |
-| Parameter | Yunani *para* dan *metron*, ukuran. | Konstanta yang memilih anggota keluarga fungsi, bukan selalu input bebas. |
+| Eksponen | Latin *exponere*, menaruh ke luar atau menyatakan. | Bilangan $x$ pada $a^x$ yang menentukan pangkat. |
+| Basis | Yunani *basis*, alas atau tumpuan. | Bilangan yang dipangkatkan; untuk eksponensial real pada seluruh real, pilih $a>0$. |
+| Eksponensial | Dari eksponen. | Fungsi $x\mapsto a^x$ dengan basis tetap dan masukan berada pada eksponen. |
+| Logaritma | Yunani *logos*, rasio atau perhitungan, dan *arithmos*, bilangan. | Eksponen yang diperlukan agar suatu basis menghasilkan bilangan tertentu. |
+| Monoton | Yunani *monos*, satu, dan *tonos*, nada atau tegangan. | Fungsi yang selalu bergerak ke satu arah (menaik atau menurun) pada suatu interval. |
+| Waktu paruh | Inggris *half-life*. | Lama interval yang membuat jumlah tinggal separuh dalam model peluruhan berasio tetap. |
+| Parameter | Yunani *para* dan *metron*, ukuran. | Konstanta yang memilih satu anggota keluarga fungsi, bukan selalu masukan bebas. |
 
-Dalam Bab 2.3 D, untuk a>0 dan x=m/n rasional (n>0), $a^{m/n}=(\sqrt[n]{a})^m$ dengan akar positif dan inverse jika m negative. Tidak cukup menulis formula ini saat x irasional karena tidak ada pasangan integer m,n yang tepat. R1 secara jujur **mengasumsikan keberadaan** perluasan pangkat real a^x, dengan sifat EXP1–4, tanpa membuktikan analisis/kelengkapan real.
-
-Kita mengikuti status tersebut; calculus akan mengembangkan exp dari limit/series/integral. Jangan mendefinisikan a^π melalui sekadar decimal truncation tanpa membuktikan limit exists and independent approximation.
-
-Asumsi untuk setiap a,b>0 dan x,y real:
+Untuk $a>0$ dan bilangan rasional $x=m/n$ dengan $n>0$, Bab 2.3 D mendefinisikan
 
 ```math
-a^{x+y}=a^x a^y,\quad (a^x)^y=a^{xy},\quad (ab)^x=a^x b^x,\quad a>1,\ x<y\Rightarrow a^x<a^y.
+a^{m/n}=(\sqrt[n]{a})^m.
 ```
 
-Nilai a^x positive (as part of exponential function extension). Dari a^0=a^{0+0}=(a^0)² dan a^0≠0 ⇒a^0=1. Lalu a^x a^{−x}=a^0=1⇒a^{−x}=1/a^x. Quotient a^x/a^y=a^{x−y}. 
-   
-Jika a>1, x>0⇒a^x>1, x<0⇒0<a^x<1. Jika 0<a<1, b=1/a>1 dan a^x=b^{−x} dari power/product identities, sehingga x<y ⇒−x>−y⇒a^x>a^y: strictly decreasing, positive all. Jika a=1, exponent extension gives 1^x=1 (1^x=(1·1)^x=(1^x)^2 and positive), constant. a=0 tidak bisa mendefinisikan all real x karena negative powers; a<0 tidak real untuk arbitrary rational/irrational x. 
-   
-Exponential graph domain R, range (0,∞) untuk a≠1 (surjectivity ke positive R diasumsikan seperti R1 §5); y-intercept1; no x-intercept; horizontal asymptote y=0 ketika x→−∞ bagi a>1, x→+∞ bagi a<1. Untuk integer n≥0, a^n grows unbounded as a>1 (write a=1+δ, δ>0; (1+δ)^n≥1+nδ from induction or binomial positivity; proof induction later); inverse tends0 opposite.
+Akar yang dipakai positif. Jika $m<0$, gunakan kebalikan pangkat positif. Definisi ini belum menjelaskan pangkat irasional, sebab bilangan seperti $\pi$ tidak bisa ditulis tepat sebagai $m/n$.
 
-Monotonic extends bounds to real x via adjacent integers. Continuity assumed as part of standard extension, not established from sample tables; can be derived from inequalities/power laws and completeness in Precalculus.
-   
-Sample a=3, x=−2,−1,−1/2,0,1/2,1,2 gives 1/9,1/3,1/√3,1,√3,3,9. a=1/3 gives reciprocal order, graph reflection in y-axis since (1/3)^x=3^{−x}. For 1<a<b, at x>0, b^x>a^x (ratio (b/a)^x>1); at x<0, b^x<a^x; x=0 equal.
+R1 **mengasumsikan keberadaan** perluasan $a^x$ ke semua eksponen real, dengan sifat EXP1–4. Buku itu belum membuktikan perluasan melalui kelengkapan bilangan real. Kita mengikuti status tersebut. Pembuktian lebih lanjut memerlukan limit, deret atau integral dan akan berkembang di Precalculus serta Calculus.
 
-Source "which steeper" graph comparison means growth higher for x>0 and lower for x<0, not formal derivative steepness at every negative x. Derivative later: slope as local rate not identical to height comparison.
+Jangan menganggap pemotongan desimal $\pi$ sebagai definisi yang sudah lengkap tanpa membuktikan bahwa limitnya ada dan tidak bergantung pada cara pendekatan.
 
-Graph f(x)=C a^{kx}, C>0, y-intercept C. For a>1, k>0 growth, k<0 decay, k=0 constant. If 0<a<1 signs reverse; express as base>1 and signed exponent for consistent convention.
-
-![Exponential and inverse log graph](books/basic-math/assets/exp-log-graphs.svg)
-
-##### 2. Model exponential: unit waktu dan konstanta
-
-Jika quantity P(t) multiplied by fixed positive ratio r each interval τ>0, P(t+τ)=r P(t). For integer multiples nτ, P(nτ)=P(0)r^n (successive multiplication). Continuous extension model
+Sifat yang diasumsikan untuk $a,b>0$, dan $x,y\in\mathbb R$:
 
 ```math
-P(t)=C r^{t/\tau}
+a^{x+y}=a^xa^y
 ```
-
-if t real, C=P(0); this interpolation is additional modeling assumption, not implied by discrete data alone. For counting organisms, real-valued model approximates expectation/trend; counts physically integer, no claim exact fractional organism. 
-   
-Contoh hypothetical inventory doubles every 4 days, C=75. P(t)=75·2^{t/4}; t=0 75,4 150,8 300,12 600. At t=2 model gives75√2, noninteger acceptable as modeled expectation. Triples every 30 years starting 20,000, formula 20000·3^{t/30}, after 60 years180000,90 years540000. Doubling every 5 min starting 2,000, model 2000·2^{t/5}, after 20 min32000. Note exponent t/τ dimensionless, if t minutes τ minutes, convert hours before substitution. 
-   
-General function C a^{kt}: C initial. If k has unit reciprocal time, exponent dimensionless. Decay e.g. A(t)=48·2^{-t/6}; time unit years, A(6)=24, A(12)=12, A(−6)=96 mathematically, negative time may outside physical model domain t≥0. In R1 §13.4 radiation/decay models express decreasing quantity; we treat abstract decay constant, not instructions for handling any substance. R1 p337 exercise4 states initial 4 g but formula coefficient5; both can't be true, verified visual.
-
-Formula f(t)=5a^{-3t} yields f(0)=5; if initial amount 4 intended, use 4a^{-3t}. Any answer must declare which data assumed. Our examples consistent.
-   
-If a=16, C=3, exponent t in hours, f(1/4)=3·16^{1/4}=6, f(1/2)=12, f(1)=48. Distinguish t=quarter,half from 5 hours. For decay C=80, base2, exponent−0.01t with t years, t=100 gives40,500 gives80/32=2.5,1000 gives80/1024. Exact ratio even if tiny, not zero; under model no finite t with quantity exactly zero. 
-   
-A simple check: if C>0 and a>1, expected decreasing data require k<0 in exponent +kt. If someone gives positive k and claims decay, check model sign/rate. Model rate proportional to present amount is described in source; solving differential equation is later calculus. Here assume given exponential formula, do algebra to calibrate/evaluate.
-
-##### 3. Logaritma sebagai inverse dengan domain tegas
-
-Pilih a>0,a≠1. For y>0 define x=log_a y iff a^x=y. Existence across all y positive assumed by R1 (range of exponential) and uniqueness from strict monotonicity (a>1 or a<1). Not defined real for y≤0, or base0/negative/1. Base1: output1 for every exponent, inverse not single-valued for y=1 and no output other y. 
-   
-Example log_2 32=5 because 2^5=32, log_3(1/27)=−3, log_5√5=1/2, log_{1/2}8=−3, log_{1/2}(1/8)=3. log_a 1=0, log_a a=1. 
 
 ```math
-a^{\log_a y}=y\ (y>0),\qquad\log_a(a^x)=x\ (x\in R).
+(a^x)^y=a^{xy}
 ```
 
-First formula requires y>0; second all real x. Do not use log_a(a x) as x; multiplication a·x not exponent. 
-   
-Graph log inverse a^x: switch x,y, reflection on line y=x. Domain (0,∞), range R; passes (1,0),(a,1),(1/a,−1). Vertical asymptote x=0. For a>1 increasing strictly, a<1 decreasing. Example base3 table y inputs 1/9,1/3,1,3,9; outputs−2,−1,0,1,2. Graph axes draw only positive x; log approaches −∞ near0+ for a>1, +∞ for a<1. Log never crosses y-axis x=0. 
-   
-Proof LOG1: x,y>0, let u=log_a x,v=log_a y. Then xy=a^u a^v=a^{u+v}, so log_a(xy)=u+v by uniqueness.
-LOG2: log_a1=0 since a^0=1.
-LOG3: if a>1 and 0<x<y, suppose u≥v; exponential monotone implies x≥y, contradiction, so log x<log y. For 0<a<1 inequality reverses. 
-Quotient log_a(x/y)=log_a x−log_a y, since x/y=a^{u−v}; x,y positive. Power log_a(x^r)=r log_a x, x>0 and r real: x=a^u ⇒x^r=a^{ur}. If x<0 and power even yields positive, log(x²) may exist but 2log x undefined; use $\log_a(x^2)=2\log_a|x|$ for x≠0. Do not claim log(x+y)=log x+log y.
+```math
+(ab)^x=a^xb^x
+```
 
-Counterexample base2, log2(2+2)=2, sum1+1=2 coincidentally same; choose x=y=1: log2 2=1 but sum0. Likewise log of a product of two negative numbers may exist (product positive) but splitting each log invalid. All identities preserve their domain.
-   
-Change of base with b>0,b≠1: let z=log_a y, so y=a^z. Apply log_b: log_b y=z log_b a. Denominator nonzero because a≠1. Therefore
+```math
+a>1,\ x<y\ \Longrightarrow\ a^x<a^y.
+```
+
+Nilai $a^x$ positif dalam perluasan ini. Dari $a^0=(a^0)^2$ dan $a^0\ne0$, diperoleh $a^0=1$. Kemudian
+
+```math
+a^xa^{-x}=a^0=1
+```
+
+```math
+a^{-x}=\frac1{a^x},\qquad
+\frac{a^x}{a^y}=a^{x-y}.
+```
+
+**Arah perubahan fungsi.** Jika $a>1$, semakin besar $x$, semakin besar $a^x$. Untuk $x>0$, nilainya lebih dari 1; untuk $x<0$, nilainya berada di antara 0 dan 1.
+
+Jika $0<a<1$, tetapkan $b=1/a>1$. Sifat pangkat memberi $a^x=b^{-x}$. Karena $x<y$ berarti $-x> -y$, maka $a^x>a^y$. Fungsi sekarang menurun ketat. Jika $a=1$, sifat perkalian dan kepositifan menunjukkan $1^x=1$; fungsi konstan.
+
+Basis nol tidak dapat digunakan untuk semua eksponen real karena pangkat negatifnya tidak terdefinisi. Basis negatif juga tidak menghasilkan bilangan real untuk sembarang pangkat rasional dan irasional.
+
+**Grafik.** Domain fungsi eksponensial adalah seluruh real. Untuk $a\ne1$, jangkauan $(0,\infty)$ diasumsikan seperti R1 §5. Grafik memotong sumbu $y$ di 1 dan tidak memotong sumbu $x$.
+
+Jika $a>1$, tulis $a=1+\delta$ dengan $\delta>0$. Untuk bilangan bulat $n\ge0$, pengembangan binomial atau induksi memberi
+
+```math
+a^n=(1+\delta)^n\ge1+n\delta.
+```
+
+Jadi $a^n$ tumbuh tanpa batas. Kebalikannya $a^{-n}$ mendekati nol. Karena monoton, batas ini berlaku juga untuk eksponen real di antara bilangan bulat. Asimtot horizontalnya $y=0$ pada $x\to-\infty$. Untuk $0<a<1$, arah sebaliknya: grafik mendekati nol pada $x\to+\infty$. Kontinuitas merupakan bagian perluasan yang belum dibuktikan, bukan kesimpulan dari tabel sampel.
+
+Contoh nilai fungsi basis 3:
+
+| $x$ | $3^x$ | $(1/3)^x$ |
+|---:|---:|---:|
+| −2 | $1/9$ | $9$ |
+| −1 | $1/3$ | $3$ |
+| −1/2 | $1/\sqrt3$ | $\sqrt3$ |
+| 0 | 1 | 1 |
+| 1/2 | $\sqrt3$ | $1/\sqrt3$ |
+| 1 | 3 | $1/3$ |
+| 2 | 9 | $1/9$ |
+
+Karena $(1/3)^x=3^{-x}$, kedua grafik saling merupakan refleksi terhadap sumbu $y$.
+
+Jika $1<a<b$, untuk $x>0$ berlaku $b^x>a^x$, sebab $(b/a)^x>1$. Untuk $x<0$ urutannya berbalik; pada $x=0$ keduanya sama. Ini perbandingan ketinggian grafik, bukan klaim kemiringan turunannya pada setiap titik. Turunan dibahas di kalkulus.
+
+Bentuk $C a^{kx}$ dengan $C>0$ memiliki titik potong sumbu $y$ sebesar $C$. Jika $a>1$, $k>0$ memberi pertumbuhan, $k<0$ peluruhan, dan $k=0$ konstanta. Jika $a<1$, arah berubah. Untuk konsistensi, banyak model memakai basis lebih dari satu dan memilih tanda $k$ sesuai arah perubahan.
+
+![Grafik eksponensial dan logaritma invers](books/basic-math/assets/exp-log-graphs.svg)
+
+##### 2. Model eksponensial: satuan waktu dan konstanta
+
+Misalkan jumlah $P(t)$ dikali rasio tetap $r>0$ setiap interval $\tau>0$.
+
+```math
+P(t+\tau)=rP(t).
+```
+
+Untuk waktu yang merupakan kelipatan bulat interval, perkalian berulang memberi $P(n\tau)=P(0)r^n$. Kita dapat **memilih** model waktu kontinu:
+
+```math
+P(t)=Cr^{t/\tau},\qquad C=P(0).
+```
+
+Perluasan ke waktu real adalah asumsi tambahan, bukan kesimpulan otomatis dari pengamatan diskret. Jumlah benda yang sebenarnya bulat dapat didekati sebagai tren atau nilai harapan, bukan berarti ada bagian pecahan dari satu organisme.
+
+**Contoh jumlah berlipat ganda.** Jumlah awal 75 dan berlipat dua setiap 4 hari.
+
+```math
+P(t)=75\cdot2^{t/4}.
+```
+
+| $t$ (hari) | Nilai model |
+|---:|---:|
+| 0 | 75 |
+| 4 | 150 |
+| 8 | 300 |
+| 12 | 600 |
+
+Pada hari kedua, model memberi $75\sqrt2$, bukan hitungan benda bulat yang pasti.
+
+Jika jumlah awal 20.000 berlipat tiga setiap 30 tahun, model $20.000\cdot3^{t/30}$ memberi 180.000 setelah 60 tahun dan 540.000 setelah 90 tahun.
+
+Jika jumlah awal 2.000 berlipat dua setiap 5 menit, model $2000\cdot2^{t/5}$ memberi 32.000 setelah 20 menit. Eksponen $t/\tau$ tidak bersatuan. Bila $t$ dalam menit dan $\tau$ dalam jam, samakan satuannya dulu.
+
+**Contoh peluruhan.** Jika $A(t)=48\cdot2^{-t/6}$ dengan $t$ tahun, maka
+
+```math
+A(6)=24,\qquad A(12)=12.
+```
+
+Secara aljabar $A(-6)=96$, tetapi waktu negatif dapat berada di luar domain model fisik $t\ge0$.
+
+R1 §13.4 membahas model peluruhan. Kita mempelajarinya sebagai perhitungan abstrak, bukan petunjuk mengenai penanganan suatu bahan. Pada hlm. 337 latihan 4, data awal tertulis 4 g tetapi koefisien rumus 5. Keduanya tidak dapat sekaligus benar: $f(t)=5a^{-3t}$ memberi $f(0)=5$. Jika yang dimaksud jumlah awal 4, koefisien harus 4. Nyatakan data mana yang diasumsikan saat menjawab.
+
+Jika $f(t)=3\cdot16^t$, dengan waktu dalam jam, maka
+
+```math
+f(1/4)=6,\qquad f(1/2)=12,\qquad f(1)=48.
+```
+
+Seperempat jam berbeda dari lima jam. Selalu baca satuannya.
+
+Pada model $A(t)=80\cdot2^{-0.01t}$, dengan $t$ tahun, $A(100)=40$, $A(500)=80/32=2.5$ dan $A(1000)=80/1024$. Nilai sangat kecil bukan nol. Untuk $C>0$, tidak ada waktu berhingga yang membuat $Ce^{-kt}=0$.
+
+Jika $C>0,a>1$, data menurun memerlukan $k<0$ dalam $Ca^{kt}$. Jika seseorang memakai $k>0$ untuk peluruhan, periksa tanda dan bentuk eksponennya.
+
+Sumber membahas perubahan yang lajunya sebanding dengan jumlah saat ini. Penyelesaian persamaan diferensialnya dibahas nanti. Di sini kita mengasumsikan model eksponensial dan menentukan parameter melalui aljabar.
+
+##### 3. Logaritma sebagai invers dengan domain yang tegas
+
+Logaritma adalah **fungsi invers** dari eksponensial dengan basis yang sama. Pilih $a>0$ dan $a\ne1$. Jika $y>0$, definisikan:
+
+```math
+x=\log_a y\quad\Longleftrightarrow\quad a^x=y.
+```
+
+Keberadaan invers untuk semua $y>0$ mengikuti asumsi jangkauan eksponensial dalam R1. Keunikan eksponen mengikuti sifat monoton ketat.
+
+Logaritma real tidak didefinisikan pada $y\le0$, atau jika basis nol, negatif, atau satu. Basis satu selalu menghasilkan satu, sehingga tidak bisa dibalik secara tunggal.
+
+Contoh:
+
+```math
+\log_2 32=5,\qquad \log_3(1/27)=-3
+```
+
+```math
+\log_5\sqrt5=\frac12,\quad
+\log_{1/2}8=-3,\quad
+\log_{1/2}(1/8)=3.
+```
+
+Selalu baca hasil logaritma sebagai pangkat yang membuat basis menghasilkan argumen. Karena $a^0=1,a^1=a$,
+
+```math
+\log_a1=0,\qquad \log_a a=1.
+```
+
+Identitas invers:
+
+```math
+a^{\log_a y}=y\quad(y>0)
+```
+
+```math
+\log_a(a^x)=x\quad(x\in\mathbb R).
+```
+
+Fungsi $\log_a(ax)$ tidak sama dengan $x$; $ax$ adalah hasil kali dan bukan pangkat $a^x$.
+
+**Grafik logaritma.** Tukarkan koordinat $x,y$ pada grafik eksponensial; hasilnya refleksi terhadap garis $y=x$. Domain logaritma $(0,\infty)$, jangkauan seluruh real, dan grafik melalui $(1,0),(a,1),(1/a,-1)$. Asimtot vertikalnya $x=0$. Grafik tidak pernah memotong sumbu $y$.
+
+Jika $a>1$, grafik meningkat; jika $0<a<1$, grafik menurun. Basis 3 memberi masukan $1/9,1/3,1,3,9$ dengan nilai berturut-turut −2,−1,0,1,2. Saat masukan mendekati nol dari kanan, nilai turun tanpa batas untuk $a>1$, dan naik tanpa batas untuk $a<1$.
+
+**Hukum perkalian logaritma.** Misalkan $x,y>0$. Ambil $u=\log_a x$ dan $v=\log_a y$; berarti $x=a^u$ dan $y=a^v$.
+
+```math
+xy=a^ua^v=a^{u+v}.
+```
+
+Karena eksponen logaritma unik,
+
+```math
+\log_a(xy)=\log_a x+\log_a y.
+```
+
+**Hukum urutan.** Jika $a>1$ dan $0<x<y$, maka $\log_a x<\log_a y$. Jika sebaliknya, fungsi eksponensial yang meningkat akan menyiratkan $x\ge y$, kontradiksi. Untuk basis di antara nol dan satu, ketidaksamaan terbalik.
+
+Dari hukum pangkat diperoleh pula, jika $x,y>0$ dan $r\in\mathbb R$,
+
+```math
+\log_a(x/y)=\log_a x-\log_a y
+```
+
+```math
+\log_a(x^r)=r\log_a x.
+```
+
+Pembuktian terakhir: tulis $x=a^u$ dan pangkatkan dengan $r$, sehingga $x^r=a^{ur}$. Syarat $x>0$ penting. Jika $x<0$, $\log_a(x^2)$ mungkin terdefinisi tetapi $\log_a x$ tidak. Rumus yang memang sah untuk $x\ne0$ ialah $\log_a(x^2)=2\log_a\lvert x\rvert$.
+
+Tidak ada hukum $\log(x+y)=\log x+\log y$. Untuk basis 2 dan $x=y=1$, ruas kiri $\log_2\,2=1$, sedangkan ruas kanan $0+0=0$. Dua bilangan negatif juga dapat menghasilkan produk positif, tetapi logaritma setiap faktornya tidak terdefinisi secara real.
+
+**Perubahan basis.** Pilih basis lain $b>0,b\ne1$. Misalkan $z=\log_a y$, sehingga $y=a^z$. Terapkan logaritma basis $b$.
+
+```math
+\log_b y=z\log_b a.
+```
+
+Karena $a\ne1$, penyebutnya bukan nol:
 
 ```math
 \log_a y=\frac{\log_b y}{\log_b a}.
 ```
 
-R1 uses symbol e for an arbitrary fixed base>1 when discussing formalism, and mentions there is one especially useful base in calculus. Modern standard $e\approx2.71828$ Euler number, $\ln=\log_e$ natural logarithm. R1 exercise p341 supposes base chosen so log2=0.6; that hypothetical base $b=2^{1/0.6}=2^{5/3}$ is **not** standard Euler e. In that exercise, log denotes fixed hypothetical base b; e used as arbitrary letter.
+Dalam pembahasan umum, R1 memakai simbol $e$ sebagai suatu basis tetap lebih dari satu dan menyebut satu basis khusus yang berguna di kalkulus. Dalam notasi modern, $e\approx2.71828$ adalah bilangan Euler dan $\ln=\log_e$ logaritma natural.
 
-Use notation log_b to avoid confusion. E.g. if log_b2=0.6 then log_b(2^{3/5})=0.36, log_b(2^{5/2})=1.5, log_b(2^{1/6})=0.1, log_b8=1.8, log_b(1/2)=−0.6, log_b(1/16)=−2.4. If a arbitrary positive, log_b(a^x)=x log_b a by property power; valid even base a<1.
+Pada R1 hlm. 341, basis hipotetis dipilih sehingga $\log 2=0.6$. Basis itu bukan bilangan Euler, karena
 
-Euler e definition and calculus reasons will be developed later; for now ln properties apply given same base assumptions.
+```math
+b^{0.6}=2\quad\Longrightarrow\quad b=2^{5/3}.
+```
 
-##### 4. Solving equations and calibrating models
+Gunakan lambang $\log_b$ untuk menghindari kebingungan. Jika $\log_b 2=0.6$, hukum pangkat memberi $\log_b(2^{3/5})=0.36$, $\log_b(2^{5/2})=1.5$, dan $\log_b(2^{1/6})=0.1$. Selain itu $\log_b8=1.8$, $\log_b(1/2)=-0.6$, dan $\log_b(1/16)=-2.4$.
 
-If $C a^{kt}=Y$ with C>0,Y>0,a>0≠1:
-divide C, take log_a of positive quantity, kt=log_a(Y/C); if t unknown and k≠0,
+Untuk $a>0$, $\log_b(a^x)=x\log_b a$ juga sah ketika $0<a<1$. Definisi bilangan Euler dan alasan perannya di kalkulus akan dibahas kelak.
+
+##### 4. Menyelesaikan persamaan dan mengalibrasi model
+
+Bagian ini membahas penyelesaian persamaan dan penentuan parameter model.
+
+Misalkan $Ca^{kt}=Y$, dengan $C>0,Y>0,a>0,a\ne1$. Bagi dengan $C$, kemudian gunakan logaritma.
+
+```math
+a^{kt}=\frac YC
+```
+
+```math
+kt=\log_a(Y/C).
+```
+
+Jika $k\ne0$, waktu yang dicari adalah
 
 ```math
 t=\frac{\log_a(Y/C)}k.
 ```
 
-If k unknown and t≠0, $k=\log_a(Y/C)/t$. If k=0, model constant C; every t solution when Y=C, otherwise none. If t=0 in calibration, gives C only, cannot identify k. If Y≤0 and C>0, no solution in positive model. Check sign of t and physically allowed interval. 
-   
-Example starting 120 units, observed 45 at t=2 hours, model C2^{kt}: k=(1/2)log_2(45/120)=(1/2)log_2(3/8)<0. If use natural exp C e^{kt}, then k=ln(3/8)/2 reciprocal hours. These are different numeric parameters but same family when base change (k_e=k_2 ln2). 
-   
-Time to fraction f∈(0,1) of initial amount C under A(t)=Ce^{-kt},k>0: solve Ce^{-kt}=f C, cancel C because C≠0; −kt=ln f, t=−ln f/k. Half-life T=ln2/k, one-third time ln3/k. Example d(t)=C3^{-4t}: one-third ratio (1/3)=3^{-1}⇒t=1/4, no C dependence when C positive. If C=0, all amounts0 and time to fraction undefined as meaningful proportion; equation 0=0 all times. 
-   
-If growth ratio over observation time τ>0 is R=P(τ)/C, with R>0, model general:
+Jika $t\ne0$ diketahui, parameter $k=\log_a(Y/C)/t$. Jika $k=0$, model konstan $C$; setiap waktu memenuhi persamaan apabila $Y=C$, dan tidak ada solusi apabila $Y\ne C$. Pengamatan pada $t=0$ hanya menentukan $C$, bukan $k$. Jika $Y\le0$, tidak ada solusi model positif. Periksa juga apakah waktu yang diperoleh berada dalam interval model fisiknya.
+
+**Contoh menentukan parameter.** Jumlah awal 120; setelah 2 jam jumlahnya 45. Pada model $P(t)=120\cdot2^{kt}$, substitusikan pengamatan:
 
 ```math
-P(t)=C e^{(\ln R/\tau)t}=C R^{t/\tau}.
+2^{2k}=\frac{45}{120}=\frac38
 ```
 
-For target Y, $t=\tau \ln(Y/C)/\ln R$ if R≠1. This ratio formula avoids computing k separately. 
-   
-**Worked model families (original):**
-- Count grows from 2,000 to 4,000 in 15 min, target 20,000: ratio R=2, t=15 ln10/ln2 ≈49.83 min. Check unit and monotonic. 
-- Decay amount loses 20% after 5 min: remaining fraction0.8, not0.2. At half remaining, t=5 ln0.5/ln0.8 ≈15.53 min. The phrase “half has decomposed” means half remains. 
-- Hypothetical population C=80,000 at t=0 (year 2000) and 120,000 at t=20: R=1.5. In 2035 (t=35) model P=80,000·1.5^{35/20}; target160,000 time t=20ln2/ln1.5 ≈34.19 years after2000; if asked first whole year at/above target, round **up** to2035 (nearest year depends question). 
-- Atmospheric pressure model p(h)=C e^{−kh}: at sea level h=0, C=100 units; at h=4km, p=62. Then p(7km)=100(0.62)^{7/4}. Units conversion if heights given in feet/meters; no universal model accuracy claim. 
-- Quantity decomposes from 45 to15 in 3 h, R=1/3. At 95% decomposed, remaining Y=0.05*45=2.25; t=3 ln0.05/ln(1/3)≈8.18 h. 
-- Speed model s(t)=18e^{−kt} units/min, halved in 3 min. k=ln2/3; target10 units/min time t=3 ln(18/10)/ln2 ≈2.54 min. Speed itself positive scalar, not position or displacement; don't integrate (calculus later).
-- Temperature difference to ambient d(t)=Ce^{−kt}, d(0)=80,d(30)=20. R=1/4, then d(15)=80(1/4)^{1/2}=40. d=50 time t=30 ln(5/8)/ln(1/4), d=5 time t=30 ln(1/16)/ln(1/4)=60. If ambient temp is T0, actual temperature T=T0+d; model for difference, not ratio absolute temperatures. 
-- Initial amount unknown C, f(t)=Ce^{3t}, given f(2)=12 ⇒C=12e^{−6}. Positive remains. 
-- Given C3^{-2t}, one-half time log_3 2 /2, one-third time1/2. Exact logs acceptable. 
-   
-In a log-linear representation, $y=\ln P(t)$ ⇒ y=ln C+kt. Slope k from two positive observations, intercept ln C. Plot log of amount vs t, not amount vs log time (different model). Data fitting from two points fixes parameters but not proof that model valid at future times; need model assumptions and empirical verification. 
-   
-![Model growth and decay with fixed ratios](books/basic-math/assets/exponential-models.svg)
+```math
+k=\frac12\log_2(3/8)<0.
+```
+
+Bila basis diganti ke Euler dan model ditulis $120e^{kt}$, parameter barunya $\ln(3/8)/2$, dengan satuan per jam. Nilai numeriknya berbeda; fungsi yang dihasilkan sama karena perubahan basis, $k_e=k_2\ln2$.
+
+**Waktu untuk mencapai suatu pecahan.** Misalkan $A(t)=Ce^{-kt}$, $k>0,C>0$, dan target $fC$ dengan $0<f<1$.
+
+```math
+e^{-kt}=f,\qquad -kt=\ln f
+```
+
+```math
+t=-\frac{\ln f}k.
+```
+
+Waktu paruh diperoleh dengan $f=1/2$, yaitu $T=\ln2/k$. Waktu hingga tinggal sepertiga adalah $\ln3/k$. Pada model $C3^{-4t}$, untuk target $C/3$ berlaku $3^{-4t}=3^{-1}$, jadi $t=1/4$.
+
+Tidak bergantung pada $C$ selama $C>0$. Jika $C=0$, semua nilai model nol; waktu untuk mencapai suatu proporsi bukan lagi konsep yang bermakna, karena persamaan $0=0$ terpenuhi setiap waktu.
+
+**Rumus langsung dari rasio pengamatan.** Jika setelah waktu $\tau>0$ rasio jumlahnya $R=P(\tau)/C>0$,
+
+```math
+P(t)=C R^{t/\tau}=Ce^{(\ln R/\tau)t}.
+```
+
+Jika $R\ne1$, waktu untuk mencapai $Y>0$ adalah
+
+```math
+t=\frac{\tau\ln(Y/C)}{\ln R}.
+```
+
+Rumus ini menghindari keharusan menentukan $k$ secara terpisah.
+
+**Keluarga contoh orisinal:**
+
+**Contoh 1.** Jumlah bertambah dari 2.000 menjadi 4.000 dalam 15 menit. Untuk mencapai 20.000, rasio pengamatan 2 dan target sepuluh kali jumlah awal.
+
+```math
+t=\frac{15\ln10}{\ln2}\approx49.83\ \text{menit}.
+```
+
+**Contoh 2.** Jumlah berkurang 20% setelah 5 menit. Pecahan yang tersisa adalah 0,8, bukan 0,2. Waktu hingga tinggal separuh:
+
+```math
+t=\frac{5\ln0.5}{\ln0.8}\approx15.53\ \text{menit}.
+```
+
+**Contoh 3.** Populasi hipotetis 80.000 pada tahun 2000 dan 120.000 pada tahun 2020. Pada tahun 2035, $t=35$ dan jumlah yang dimodelkan $80000\cdot1.5^{35/20}$. Waktu mencapai 160.000:
+
+```math
+t=\frac{20\ln2}{\ln1.5}\approx34.19\ \text{tahun}.
+```
+
+Waktu ini sekitar tahun 2034. Jika pertanyaan meminta tahun bulat pertama yang mencapai atau melampaui target, bulatkan ke atas: 2035.
+
+**Contoh 4.** Model tekanan atmosfer $p(h)=Ce^{-kh}$. Pada $h=0$, $C=100$ satuan. Pada $h=4$ km, nilai 62. Maka
+
+```math
+p(7)=100(0.62)^{7/4}.
+```
+
+Samakan terlebih dahulu satuan ketinggian. Model ini bukan jaminan ketepatan untuk seluruh atmosfer.
+
+**Contoh 5.** Jumlah berkurang dari 45 menjadi 15 dalam 3 jam. Jika 95% telah terurai, tersisa $0.05(45)=2.25$. Dengan rasio pengamatan $1/3$:
+
+```math
+t=\frac{3\ln0.05}{\ln(1/3)}\approx8.18\ \text{jam}.
+```
+
+**Contoh 6.** Model laju $s(t)=18e^{-kt}$, dalam satuan jarak per menit, dengan waktu paruh 3 menit. Jadi $k=\ln2/3$. Waktu ketika laju turun menjadi 10:
+
+```math
+t=\frac{3\ln(18/10)}{\ln2}\approx2.54\ \text{menit}.
+```
+
+Laju adalah skalar positif, bukan posisi atau perpindahan. Tidak perlu mengintegrasikannya di sini.
+
+**Contoh 7.** Selisih suhu terhadap lingkungan $d(t)=Ce^{-kt}$. Jika $d(0)=80$ dan $d(30)=20$, rasionya $1/4$. Pada $t=15$, $d(15)=80(1/4)^{1/2}=40$. Untuk target 50, waktu $30\ln(5/8)/\ln(1/4)$; target 5 dicapai pada $t=60$. Suhu sebenarnya $T=T_0+d$, dengan $T_0$ suhu lingkungan. Rumus eksponensial dipakai untuk **selisih** suhu, bukan langsung rasio suhu mutlak.
+
+**Contoh 8.** Jika $f(t)=Ce^{3t}$ dan $f(2)=12$, maka $Ce^6=12$, sehingga $C=12e^{-6}$. Nilainya positif.
+
+**Contoh 9.** Untuk $C3^{-2t}$, waktu paruh $\log_3(2)/2$ dan waktu hingga tersisa sepertiga $1/2$. Bentuk logaritma eksak sah; tidak harus segera mengubahnya menjadi desimal.
+
+**Representasi log-linear.** Jika $P(t)=Ce^{kt}$, ambil logaritma:
+
+```math
+\ln P(t)=\ln C+kt.
+```
+
+Grafik $\ln P$ terhadap $t$ berbentuk garis, dengan kemiringan $k$ dan titik potong $\ln C$. Jangan menggambar $P$ terhadap $\ln t$; itu hubungan lain.
+
+Dua pengamatan positif menentukan parameter model ini, tetapi tidak membuktikan model akan tetap tepat untuk waktu mendatang. Kecocokan model memerlukan alasan dan pengujian empiris.
+
+![Model pertumbuhan dan peluruhan dengan rasio tetap](books/basic-math/assets/exponential-models.svg)
 
 ##### 5. Latihan bertingkat
 
-1. Sketch f=2^(1t), sample t=−2,−1,0,1,2.
-2. Sketch f=2^(-1t), sample t=−2,−1,0,1,2.
-3. Sketch f=3^(1t), sample t=−2,−1,0,1,2.
-4. Sketch f=3^(-1t), sample t=−2,−1,0,1,2.
-5. Sketch f=4^(1t), sample t=−2,−1,0,1,2.
-6. Sketch f=4^(-1t), sample t=−2,−1,0,1,2.
-7. Sketch f=5^(1t), sample t=−2,−1,0,1,2.
-8. Sketch f=5^(-1t), sample t=−2,−1,0,1,2.
-9. Sketch f=7^(1t), sample t=−2,−1,0,1,2.
-10. Sketch f=7^(-1t), sample t=−2,−1,0,1,2.
-11. Sketch f=9^(1t), sample t=−2,−1,0,1,2.
-12. Sketch f=9^(-1t), sample t=−2,−1,0,1,2.
-13. Hitung log_2(1/8).
-14. Hitung log_2(1/4).
-15. Hitung log_2(1/2).
-16. Hitung log_2(1).
-17. Hitung log_2(2).
-18. Hitung log_2(4).
-19. Hitung log_2(8).
-20. Hitung log_3(1/27).
-21. Hitung log_3(1/9).
-22. Hitung log_3(1/3).
-23. Hitung log_3(1).
-24. Hitung log_3(3).
-25. Hitung log_3(9).
-26. Hitung log_3(27).
-27. Hitung log_4(1/64).
-28. Hitung log_4(1/16).
-29. Hitung log_4(1/4).
-30. Hitung log_4(1).
-31. Hitung log_4(4).
-32. Hitung log_4(16).
-33. Hitung log_4(64).
-34. Hitung log_5(1/125).
-35. Hitung log_5(1/25).
-36. Hitung log_5(1/5).
-37. Hitung log_5(1).
-38. Hitung log_5(5).
-39. Hitung log_5(25).
-40. Hitung log_5(125).
-41. Hitung log_7(1/343).
-42. Hitung log_7(1/49).
-43. Hitung log_7(1/7).
-44. Hitung log_7(1).
-45. Hitung log_7(7).
-46. Hitung log_7(49).
-47. Hitung log_7(343).
-48. Hitung log_10(1/1000).
-49. Hitung log_10(1/100).
-50. Hitung log_10(1/10).
-51. Hitung log_10(1).
-52. Hitung log_10(10).
-53. Hitung log_10(100).
-54. Hitung log_10(1000).
-55. Hitung log_2(2^(1)) dan log_(1/2)(2^(1)).
-56. Hitung log_2(2^(1/2)) dan log_(1/2)(2^(1/2)).
-57. Hitung log_2(2^(1/3)) dan log_(1/2)(2^(1/3)).
-58. Hitung log_2(2^(1/4)) dan log_(1/2)(2^(1/4)).
-59. Hitung log_3(3^(1)) dan log_(1/3)(3^(1)).
-60. Hitung log_3(3^(1/2)) dan log_(1/3)(3^(1/2)).
-61. Hitung log_3(3^(1/3)) dan log_(1/3)(3^(1/3)).
-62. Hitung log_3(3^(1/4)) dan log_(1/3)(3^(1/4)).
-63. Hitung log_5(5^(1)) dan log_(1/5)(5^(1)).
-64. Hitung log_5(5^(1/2)) dan log_(1/5)(5^(1/2)).
-65. Hitung log_5(5^(1/3)) dan log_(1/5)(5^(1/3)).
-66. Hitung log_5(5^(1/4)) dan log_(1/5)(5^(1/4)).
-67. Hitung log_8(8^(1)) dan log_(1/8)(8^(1)).
-68. Hitung log_8(8^(1/2)) dan log_(1/8)(8^(1/2)).
-69. Hitung log_8(8^(1/3)) dan log_(1/8)(8^(1/3)).
-70. Hitung log_8(8^(1/4)) dan log_(1/8)(8^(1/4)).
-71. Hitung log_11(11^(1)) dan log_(1/11)(11^(1)).
-72. Hitung log_11(11^(1/2)) dan log_(1/11)(11^(1/2)).
-73. Hitung log_11(11^(1/3)) dan log_(1/11)(11^(1/3)).
-74. Hitung log_11(11^(1/4)) dan log_(1/11)(11^(1/4)).
-75. Quantity starts 1000, factor 2 every 2 min. Formula dan after 6 min, 10 min.
-76. Quantity starts 2000, factor 3 every 3 min. Formula dan after 9 min, 15 min.
-77. Quantity starts 3000, factor 2 every 4 min. Formula dan after 12 min, 20 min.
-78. Quantity starts 4000, factor 3 every 5 min. Formula dan after 15 min, 25 min.
-79. Quantity starts 5000, factor 2 every 2 min. Formula dan after 6 min, 10 min.
-80. Quantity starts 6000, factor 3 every 3 min. Formula dan after 9 min, 15 min.
-81. Quantity starts 7000, factor 2 every 4 min. Formula dan after 12 min, 20 min.
-82. Quantity starts 8000, factor 3 every 5 min. Formula dan after 15 min, 25 min.
-83. Quantity starts 9000, factor 2 every 2 min. Formula dan after 6 min, 10 min.
-84. Quantity starts 10000, factor 3 every 3 min. Formula dan after 9 min, 15 min.
-85. Decay A(t)=80·2^{−t/2}. Initial, after 6, time to 1/2 fraction.
-86. Decay A(t)=160·3^{−t/3}. Initial, after 9, time to 1/3 fraction.
-87. Decay A(t)=240·4^{−t/4}. Initial, after 12, time to 1/4 fraction.
-88. Decay A(t)=320·2^{−t/5}. Initial, after 15, time to 1/2 fraction.
-89. Decay A(t)=400·3^{−t/2}. Initial, after 6, time to 1/3 fraction.
-90. Decay A(t)=480·4^{−t/3}. Initial, after 9, time to 1/4 fraction.
-91. Decay A(t)=560·2^{−t/4}. Initial, after 12, time to 1/2 fraction.
-92. Decay A(t)=640·3^{−t/5}. Initial, after 15, time to 1/3 fraction.
-93. Decay A(t)=720·4^{−t/2}. Initial, after 6, time to 1/4 fraction.
-94. Decay A(t)=800·2^{−t/3}. Initial, after 9, time to 1/2 fraction.
-95. f(t)=8·16^t, evaluate t=0,1/4,1/2,1.
-96. f(t)=12·81^t, evaluate t=0,1/4,1/2,1.
-97. f(t)=16·625^t, evaluate t=0,1/4,1/2,1.
-98. f(t)=20·1296^t, evaluate t=0,1/4,1/2,1.
-99. f(t)=24·16^t, evaluate t=0,1/4,1/2,1.
-100. f(t)=28·81^t, evaluate t=0,1/4,1/2,1.
-101. f(t)=32·625^t, evaluate t=0,1/4,1/2,1.
-102. f(t)=36·1296^t, evaluate t=0,1/4,1/2,1.
-103. Known f(t)=C·2^{kt}, C=100, f(2)=50, find k.
-104. Known f(t)=C·3^{kt}, C=200, f(3)=55, find k.
-105. Known f(t)=C·4^{kt}, C=300, f(4)=60, find k.
-106. Known f(t)=C·2^{kt}, C=400, f(5)=65, find k.
-107. Known f(t)=C·3^{kt}, C=500, f(6)=70, find k.
-108. Known f(t)=C·4^{kt}, C=600, f(7)=75, find k.
-109. Known f(t)=C·2^{kt}, C=700, f(8)=80, find k.
-110. Known f(t)=C·3^{kt}, C=800, f(9)=85, find k.
-111. Decay fraction 0.4 remains after 2 h. Time until fraction 0.1 remains?
-112. Decay fraction 0.6 remains after 3 h. Time until fraction 0.2 remains?
-113. Decay fraction 0.8 remains after 4 h. Time until fraction 0.3 remains?
-114. Decay fraction 1 remains after 5 h. Time until fraction 0.1 remains?
-115. Decay fraction 0.4 remains after 6 h. Time until fraction 0.2 remains?
-116. Decay fraction 0.6 remains after 7 h. Time until fraction 0.3 remains?
-117. Decay fraction 0.8 remains after 8 h. Time until fraction 0.1 remains?
-118. Decay fraction 1 remains after 9 h. Time until fraction 0.2 remains?
-119. Decay fraction 0.4 remains after 10 h. Time until fraction 0.3 remains?
-120. Decay fraction 0.6 remains after 11 h. Time until fraction 0.1 remains?
-121. Decay fraction 0.8 remains after 12 h. Time until fraction 0.2 remains?
-122. Decay fraction 1 remains after 13 h. Time until fraction 0.3 remains?
-123. Population model C=10000, factor 2 per 20 years. After 40, time to 80000.
-124. Population model C=20000, factor 3 per 25 years. After 50, time to 540000.
-125. Population model C=30000, factor 4 per 30 years. After 60, time to 1920000.
-126. Population model C=40000, factor 2 per 35 years. After 70, time to 320000.
-127. Population model C=50000, factor 3 per 40 years. After 80, time to 1350000.
-128. Population model C=60000, factor 4 per 45 years. After 90, time to 3840000.
-129. Population model C=70000, factor 2 per 50 years. After 100, time to 560000.
-130. Population model C=80000, factor 3 per 55 years. After 110, time to 2160000.
-131. Population model C=90000, factor 4 per 60 years. After 120, time to 5760000.
-132. Population model C=100000, factor 2 per 65 years. After 130, time to 800000.
-133. Pressure model p(0)=50, p(2)=15. Find p(4).
-134. Pressure model p(0)=60, p(3)=21. Find p(6).
-135. Pressure model p(0)=70, p(4)=28. Find p(8).
-136. Pressure model p(0)=80, p(5)=36. Find p(10).
-137. Pressure model p(0)=90, p(6)=45. Find p(12).
-138. Pressure model p(0)=100, p(7)=55.00000000000001. Find p(14).
-139. Pressure model p(0)=110, p(8)=66. Find p(16).
-140. Pressure model p(0)=120, p(9)=78. Find p(18).
-141. f(t)=C·2^{1t}, f(1)=6, find C.
-142. f(t)=C·3^{2t}, f(1)=54, find C.
-143. f(t)=C·4^{3t}, f(1)=576, find C.
-144. f(t)=C·5^{4t}, f(1)=7500, find C.
-145. f(t)=C·6^{5t}, f(1)=116640, find C.
-146. f(t)=C·7^{1t}, f(1)=126, find C.
-147. f(t)=C·8^{2t}, f(1)=1344, find C.
-148. f(t)=C·9^{3t}, f(1)=17496, find C.
-149. f(t)=C·10^{4t}, f(1)=270000, find C.
-150. f(t)=C·11^{5t}, f(1)=4831530, find C.
-151. Given log_b(2)=u, log_b(3)=v, express log_b(2^5/3²).
-152. Given log_b(3)=u, log_b(4)=v, express log_b(3^6/4²).
-153. Given log_b(4)=u, log_b(5)=v, express log_b(4^7/5²).
-154. Given log_b(5)=u, log_b(6)=v, express log_b(5^8/6²).
-155. Given log_b(2)=u, log_b(7)=v, express log_b(2^9/7²).
-156. Given log_b(3)=u, log_b(8)=v, express log_b(3^10/8²).
-157. Given log_b(4)=u, log_b(9)=v, express log_b(4^11/9²).
-158. Given log_b(5)=u, log_b(10)=v, express log_b(5^12/10²).
-159. Given log_b(2)=u, log_b(11)=v, express log_b(2^13/11²).
-160. Given log_b(3)=u, log_b(12)=v, express log_b(3^14/12²).
-161. Proof a^{-x}=1/a^x and quotient law.
-162. If 0<a<1, compare a^x,a^y for x<y.
-163. Why a>0 for all-real exponential definition?
-164. Do a=1 have inverse log?
-165. Given 1<a<b, compare a^x and b^x at x>0, x<0.
-166. Graph log2 x and log3 x with sample inverse values.
-167. Graph log_(1/3)x.
-168. Proof log_a(xy)=log_a x+log_a y.
-169. Proof log_a x^r=r log_a x.
-170. Proof change of base.
-171. Can log(−2) real? Can log((-2)²) split as 2log(−2)?
-172. Is log(x+y)=log x+log y?
-173. Given log_b2=0.6, log_b(2^{3/5}),log_b(2^{5/2}),log_b(2^{1/6}),log_b8,log_b(1/2),log_b(1/16).
-174. If initial amount text C=4 but formula coefficient 5, what to do?
-175. If C=0, decay time to 1/3 original amount unique?
-176. A(t)=Ce^{-5t}, one-half time.
-177. A(t)=Ce^{-7t}, one-third time.
-178. C3^{-5t}, time to one-third.
-179. Bacterial model C positive, doubles every12 min, target 10C.
-180. After 3 min, 10% lost. Time to half decomposed.
-181. Population t=0 year2000 P=40k, t=50 P=80k. Year when160k?
-182. Pressure 30 at sea level, 24 at6000ft, find 10000ft.
-183. Quantity from 36 to12 over 4h, time until 95% decomposed.
-184. Speed s0=20, halves after4min, time to12.
-185. Temperature difference d0=100,d(40)=40. Find d(20) and t for16.
-186. Population C=80k grows factor5 every100yr. P after200yr, time to800k.
-187. What units does k have in e^{kt}?
-188. Explain discrete growth vs continuous assumption.
-189. If k=0 in C e^{kt}, solve target Y.
-190. If Y<0 and C>0, solve Ce^{kt}=Y.
+1. Sketsakan $f=2^{t}$ dengan sampel $t=-2,-1,0,1,2$.
+2. Sketsakan $f=2^{-t}$ dengan sampel $t=-2,-1,0,1,2$.
+3. Sketsakan $f=3^{t}$ dengan sampel $t=-2,-1,0,1,2$.
+4. Sketsakan $f=3^{-t}$ dengan sampel $t=-2,-1,0,1,2$.
+5. Sketsakan $f=4^{t}$ dengan sampel $t=-2,-1,0,1,2$.
+6. Sketsakan $f=4^{-t}$ dengan sampel $t=-2,-1,0,1,2$.
+7. Sketsakan $f=5^{t}$ dengan sampel $t=-2,-1,0,1,2$.
+8. Sketsakan $f=5^{-t}$ dengan sampel $t=-2,-1,0,1,2$.
+9. Sketsakan $f=7^{t}$ dengan sampel $t=-2,-1,0,1,2$.
+10. Sketsakan $f=7^{-t}$ dengan sampel $t=-2,-1,0,1,2$.
+11. Sketsakan $f=9^{t}$ dengan sampel $t=-2,-1,0,1,2$.
+12. Sketsakan $f=9^{-t}$ dengan sampel $t=-2,-1,0,1,2$.
+13. Hitung $\log_{2}(1/8)$.
+14. Hitung $\log_{2}(1/4)$.
+15. Hitung $\log_{2}(1/2)$.
+16. Hitung $\log_{2}(1)$.
+17. Hitung $\log_{2}(2)$.
+18. Hitung $\log_{2}(4)$.
+19. Hitung $\log_{2}(8)$.
+20. Hitung $\log_{3}(1/27)$.
+21. Hitung $\log_{3}(1/9)$.
+22. Hitung $\log_{3}(1/3)$.
+23. Hitung $\log_{3}(1)$.
+24. Hitung $\log_{3}(3)$.
+25. Hitung $\log_{3}(9)$.
+26. Hitung $\log_{3}(27)$.
+27. Hitung $\log_{4}(1/64)$.
+28. Hitung $\log_{4}(1/16)$.
+29. Hitung $\log_{4}(1/4)$.
+30. Hitung $\log_{4}(1)$.
+31. Hitung $\log_{4}(4)$.
+32. Hitung $\log_{4}(16)$.
+33. Hitung $\log_{4}(64)$.
+34. Hitung $\log_{5}(1/125)$.
+35. Hitung $\log_{5}(1/25)$.
+36. Hitung $\log_{5}(1/5)$.
+37. Hitung $\log_{5}(1)$.
+38. Hitung $\log_{5}(5)$.
+39. Hitung $\log_{5}(25)$.
+40. Hitung $\log_{5}(125)$.
+41. Hitung $\log_{7}(1/343)$.
+42. Hitung $\log_{7}(1/49)$.
+43. Hitung $\log_{7}(1/7)$.
+44. Hitung $\log_{7}(1)$.
+45. Hitung $\log_{7}(7)$.
+46. Hitung $\log_{7}(49)$.
+47. Hitung $\log_{7}(343)$.
+48. Hitung $\log_{10}(1/1000)$.
+49. Hitung $\log_{10}(1/100)$.
+50. Hitung $\log_{10}(1/10)$.
+51. Hitung $\log_{10}(1)$.
+52. Hitung $\log_{10}(10)$.
+53. Hitung $\log_{10}(100)$.
+54. Hitung $\log_{10}(1000)$.
+55. Hitung $\log_{2}(2^{1})$ dan $\log_{1/2}(2^{1})$.
+56. Hitung $\log_{2}(2^{1/2})$ dan $\log_{1/2}(2^{1/2})$.
+57. Hitung $\log_{2}(2^{1/3})$ dan $\log_{1/2}(2^{1/3})$.
+58. Hitung $\log_{2}(2^{1/4})$ dan $\log_{1/2}(2^{1/4})$.
+59. Hitung $\log_{3}(3^{1})$ dan $\log_{1/3}(3^{1})$.
+60. Hitung $\log_{3}(3^{1/2})$ dan $\log_{1/3}(3^{1/2})$.
+61. Hitung $\log_{3}(3^{1/3})$ dan $\log_{1/3}(3^{1/3})$.
+62. Hitung $\log_{3}(3^{1/4})$ dan $\log_{1/3}(3^{1/4})$.
+63. Hitung $\log_{5}(5^{1})$ dan $\log_{1/5}(5^{1})$.
+64. Hitung $\log_{5}(5^{1/2})$ dan $\log_{1/5}(5^{1/2})$.
+65. Hitung $\log_{5}(5^{1/3})$ dan $\log_{1/5}(5^{1/3})$.
+66. Hitung $\log_{5}(5^{1/4})$ dan $\log_{1/5}(5^{1/4})$.
+67. Hitung $\log_{8}(8^{1})$ dan $\log_{1/8}(8^{1})$.
+68. Hitung $\log_{8}(8^{1/2})$ dan $\log_{1/8}(8^{1/2})$.
+69. Hitung $\log_{8}(8^{1/3})$ dan $\log_{1/8}(8^{1/3})$.
+70. Hitung $\log_{8}(8^{1/4})$ dan $\log_{1/8}(8^{1/4})$.
+71. Hitung $\log_{11}(11^{1})$ dan $\log_{1/11}(11^{1})$.
+72. Hitung $\log_{11}(11^{1/2})$ dan $\log_{1/11}(11^{1/2})$.
+73. Hitung $\log_{11}(11^{1/3})$ dan $\log_{1/11}(11^{1/3})$.
+74. Hitung $\log_{11}(11^{1/4})$ dan $\log_{1/11}(11^{1/4})$.
+75. Jumlah awal 1000, dikali 2 setiap 2 menit. Tuliskan rumus model dan hitung nilai setelah 6 menit dan 10 menit.
+76. Jumlah awal 2000, dikali 3 setiap 3 menit. Tuliskan rumus model dan hitung nilai setelah 9 menit dan 15 menit.
+77. Jumlah awal 3000, dikali 2 setiap 4 menit. Tuliskan rumus model dan hitung nilai setelah 12 menit dan 20 menit.
+78. Jumlah awal 4000, dikali 3 setiap 5 menit. Tuliskan rumus model dan hitung nilai setelah 15 menit dan 25 menit.
+79. Jumlah awal 5000, dikali 2 setiap 2 menit. Tuliskan rumus model dan hitung nilai setelah 6 menit dan 10 menit.
+80. Jumlah awal 6000, dikali 3 setiap 3 menit. Tuliskan rumus model dan hitung nilai setelah 9 menit dan 15 menit.
+81. Jumlah awal 7000, dikali 2 setiap 4 menit. Tuliskan rumus model dan hitung nilai setelah 12 menit dan 20 menit.
+82. Jumlah awal 8000, dikali 3 setiap 5 menit. Tuliskan rumus model dan hitung nilai setelah 15 menit dan 25 menit.
+83. Jumlah awal 9000, dikali 2 setiap 2 menit. Tuliskan rumus model dan hitung nilai setelah 6 menit dan 10 menit.
+84. Jumlah awal 10000, dikali 3 setiap 3 menit. Tuliskan rumus model dan hitung nilai setelah 9 menit dan 15 menit.
+85. Model peluruhan $A(t)=80\cdot 2^{-t/2}$. Tentukan jumlah awal, jumlah pada $t=6$, dan waktu sampai jumlah tinggal $1/2$ dari awal.
+86. Model peluruhan $A(t)=160\cdot 3^{-t/3}$. Tentukan jumlah awal, jumlah pada $t=9$, dan waktu sampai jumlah tinggal $1/3$ dari awal.
+87. Model peluruhan $A(t)=240\cdot 4^{-t/4}$. Tentukan jumlah awal, jumlah pada $t=12$, dan waktu sampai jumlah tinggal $1/4$ dari awal.
+88. Model peluruhan $A(t)=320\cdot 2^{-t/5}$. Tentukan jumlah awal, jumlah pada $t=15$, dan waktu sampai jumlah tinggal $1/2$ dari awal.
+89. Model peluruhan $A(t)=400\cdot 3^{-t/2}$. Tentukan jumlah awal, jumlah pada $t=6$, dan waktu sampai jumlah tinggal $1/3$ dari awal.
+90. Model peluruhan $A(t)=480\cdot 4^{-t/3}$. Tentukan jumlah awal, jumlah pada $t=9$, dan waktu sampai jumlah tinggal $1/4$ dari awal.
+91. Model peluruhan $A(t)=560\cdot 2^{-t/4}$. Tentukan jumlah awal, jumlah pada $t=12$, dan waktu sampai jumlah tinggal $1/2$ dari awal.
+92. Model peluruhan $A(t)=640\cdot 3^{-t/5}$. Tentukan jumlah awal, jumlah pada $t=15$, dan waktu sampai jumlah tinggal $1/3$ dari awal.
+93. Model peluruhan $A(t)=720\cdot 4^{-t/2}$. Tentukan jumlah awal, jumlah pada $t=6$, dan waktu sampai jumlah tinggal $1/4$ dari awal.
+94. Model peluruhan $A(t)=800\cdot 2^{-t/3}$. Tentukan jumlah awal, jumlah pada $t=9$, dan waktu sampai jumlah tinggal $1/2$ dari awal.
+95. Diberikan $f(t)=8\cdot 16^t$, hitung pada $t=0,1/4,1/2,1$.
+96. Diberikan $f(t)=12\cdot 81^t$, hitung pada $t=0,1/4,1/2,1$.
+97. Diberikan $f(t)=16\cdot 625^t$, hitung pada $t=0,1/4,1/2,1$.
+98. Diberikan $f(t)=20\cdot 1296^t$, hitung pada $t=0,1/4,1/2,1$.
+99. Diberikan $f(t)=24\cdot 16^t$, hitung pada $t=0,1/4,1/2,1$.
+100. Diberikan $f(t)=28\cdot 81^t$, hitung pada $t=0,1/4,1/2,1$.
+101. Diberikan $f(t)=32\cdot 625^t$, hitung pada $t=0,1/4,1/2,1$.
+102. Diberikan $f(t)=36\cdot 1296^t$, hitung pada $t=0,1/4,1/2,1$.
+103. Diketahui $f(t)=C\cdot 2^{kt}, C=100, f(2)=50$. Tentukan k.
+104. Diketahui $f(t)=C\cdot 3^{kt}, C=200, f(3)=55$. Tentukan k.
+105. Diketahui $f(t)=C\cdot 4^{kt}, C=300, f(4)=60$. Tentukan k.
+106. Diketahui $f(t)=C\cdot 2^{kt}, C=400, f(5)=65$. Tentukan k.
+107. Diketahui $f(t)=C\cdot 3^{kt}, C=500, f(6)=70$. Tentukan k.
+108. Diketahui $f(t)=C\cdot 4^{kt}, C=600, f(7)=75$. Tentukan k.
+109. Diketahui $f(t)=C\cdot 2^{kt}, C=700, f(8)=80$. Tentukan k.
+110. Diketahui $f(t)=C\cdot 3^{kt}, C=800, f(9)=85$. Tentukan k.
+111. Pecahan 0.4 dari jumlah awal masih tersisa setelah 2 jam. Berapa waktu hingga tersisa pecahan 0.1 dari awal?
+112. Pecahan 0.6 dari jumlah awal masih tersisa setelah 3 jam. Berapa waktu hingga tersisa pecahan 0.2 dari awal?
+113. Pecahan 0.8 dari jumlah awal masih tersisa setelah 4 jam. Berapa waktu hingga tersisa pecahan 0.3 dari awal?
+114. Pecahan 1 dari jumlah awal masih tersisa setelah 5 jam. Berapa waktu hingga tersisa pecahan 0.1 dari awal?
+115. Pecahan 0.4 dari jumlah awal masih tersisa setelah 6 jam. Berapa waktu hingga tersisa pecahan 0.2 dari awal?
+116. Pecahan 0.6 dari jumlah awal masih tersisa setelah 7 jam. Berapa waktu hingga tersisa pecahan 0.3 dari awal?
+117. Pecahan 0.8 dari jumlah awal masih tersisa setelah 8 jam. Berapa waktu hingga tersisa pecahan 0.1 dari awal?
+118. Pecahan 1 dari jumlah awal masih tersisa setelah 9 jam. Berapa waktu hingga tersisa pecahan 0.2 dari awal?
+119. Pecahan 0.4 dari jumlah awal masih tersisa setelah 10 jam. Berapa waktu hingga tersisa pecahan 0.3 dari awal?
+120. Pecahan 0.6 dari jumlah awal masih tersisa setelah 11 jam. Berapa waktu hingga tersisa pecahan 0.1 dari awal?
+121. Pecahan 0.8 dari jumlah awal masih tersisa setelah 12 jam. Berapa waktu hingga tersisa pecahan 0.2 dari awal?
+122. Pecahan 1 dari jumlah awal masih tersisa setelah 13 jam. Berapa waktu hingga tersisa pecahan 0.3 dari awal?
+123. Model penduduk hipotetis dengan jumlah awal 10000, dikali 2 setiap 20 tahun. Hitung jumlah setelah 40 tahun dan waktu mencapai 80000.
+124. Model penduduk hipotetis dengan jumlah awal 20000, dikali 3 setiap 25 tahun. Hitung jumlah setelah 50 tahun dan waktu mencapai 540000.
+125. Model penduduk hipotetis dengan jumlah awal 30000, dikali 4 setiap 30 tahun. Hitung jumlah setelah 60 tahun dan waktu mencapai 1920000.
+126. Model penduduk hipotetis dengan jumlah awal 40000, dikali 2 setiap 35 tahun. Hitung jumlah setelah 70 tahun dan waktu mencapai 320000.
+127. Model penduduk hipotetis dengan jumlah awal 50000, dikali 3 setiap 40 tahun. Hitung jumlah setelah 80 tahun dan waktu mencapai 1350000.
+128. Model penduduk hipotetis dengan jumlah awal 60000, dikali 4 setiap 45 tahun. Hitung jumlah setelah 90 tahun dan waktu mencapai 3840000.
+129. Model penduduk hipotetis dengan jumlah awal 70000, dikali 2 setiap 50 tahun. Hitung jumlah setelah 100 tahun dan waktu mencapai 560000.
+130. Model penduduk hipotetis dengan jumlah awal 80000, dikali 3 setiap 55 tahun. Hitung jumlah setelah 110 tahun dan waktu mencapai 2160000.
+131. Model penduduk hipotetis dengan jumlah awal 90000, dikali 4 setiap 60 tahun. Hitung jumlah setelah 120 tahun dan waktu mencapai 5760000.
+132. Model penduduk hipotetis dengan jumlah awal 100000, dikali 2 setiap 65 tahun. Hitung jumlah setelah 130 tahun dan waktu mencapai 800000.
+133. Model eksponensial tekanan: $p(0)=50, p(2)=15$. Tentukan $p(4)$.
+134. Model eksponensial tekanan: $p(0)=60, p(3)=21$. Tentukan $p(6)$.
+135. Model eksponensial tekanan: $p(0)=70, p(4)=28$. Tentukan $p(8)$.
+136. Model eksponensial tekanan: $p(0)=80, p(5)=36$. Tentukan $p(10)$.
+137. Model eksponensial tekanan: $p(0)=90, p(6)=45$. Tentukan $p(12)$.
+138. Model eksponensial tekanan: $p(0)=100, p(7)=55$. Tentukan $p(14)$.
+139. Model eksponensial tekanan: $p(0)=110, p(8)=66$. Tentukan $p(16)$.
+140. Model eksponensial tekanan: $p(0)=120, p(9)=78$. Tentukan $p(18)$.
+141. Diketahui $f(t)=C\cdot 2^t, f(1)=6$. Tentukan C.
+142. Diketahui $f(t)=C\cdot 3^{2t}, f(1)=54$. Tentukan C.
+143. Diketahui $f(t)=C\cdot 4^{3t}, f(1)=576$. Tentukan C.
+144. Diketahui $f(t)=C\cdot 5^{4t}, f(1)=7500$. Tentukan C.
+145. Diketahui $f(t)=C\cdot 6^{5t}, f(1)=116640$. Tentukan C.
+146. Diketahui $f(t)=C\cdot 7^t, f(1)=126$. Tentukan C.
+147. Diketahui $f(t)=C\cdot 8^{2t}, f(1)=1344$. Tentukan C.
+148. Diketahui $f(t)=C\cdot 9^{3t}, f(1)=17496$. Tentukan C.
+149. Diketahui $f(t)=C\cdot 10^{4t}, f(1)=270000$. Tentukan C.
+150. Diketahui $f(t)=C\cdot 11^{5t}, f(1)=4831530$. Tentukan C.
+151. Diberikan $\log_{b}(2)=u, \log_{b}(3)=v$. Nyatakan $\log_{b}(2^5/3^2)$ dalam u dan v.
+152. Diberikan $\log_{b}(3)=u, \log_{b}(4)=v$. Nyatakan $\log_{b}(3^6/4^2)$ dalam u dan v.
+153. Diberikan $\log_{b}(4)=u, \log_{b}(5)=v$. Nyatakan $\log_{b}(4^7/5^2)$ dalam u dan v.
+154. Diberikan $\log_{b}(5)=u, \log_{b}(6)=v$. Nyatakan $\log_{b}(5^8/6^2)$ dalam u dan v.
+155. Diberikan $\log_{b}(2)=u, \log_{b}(7)=v$. Nyatakan $\log_{b}(2^9/7^2)$ dalam u dan v.
+156. Diberikan $\log_{b}(3)=u, \log_{b}(8)=v$. Nyatakan $\log_{b}(3^{10}/8^2)$ dalam u dan v.
+157. Diberikan $\log_{b}(4)=u, \log_{b}(9)=v$. Nyatakan $\log_{b}(4^{11}/9^2)$ dalam u dan v.
+158. Diberikan $\log_{b}(5)=u, \log_{b}(10)=v$. Nyatakan $\log_{b}(5^{12}/10^2)$ dalam u dan v.
+159. Diberikan $\log_{b}(2)=u, \log_{b}(11)=v$. Nyatakan $\log_{b}(2^{13}/11^2)$ dalam u dan v.
+160. Diberikan $\log_{b}(3)=u, \log_{b}(12)=v$. Nyatakan $\log_{b}(3^{14}/12^2)$ dalam u dan v.
+161. Buktikan $a^{-x}=1/a^x$ dan hukum hasil bagi pangkat.
+162. Jika $0<a<1$, bandingkan $a^x,a^y$ untuk $x<y$.
+163. Mengapa $a>0$ diperlukan bagi definisi eksponensial pada seluruh real?
+164. Apakah basis $a=1$ mempunyai invers logaritma?
+165. Diberikan $1<a<b$; bandingkan $a^x,b^x$ untuk $x>0$ dan $x<0$.
+166. Gambar grafik $\log_{2} x$ dan $\log_{3} x$ dengan sampel nilai inversnya.
+167. Gambar grafik $\log_{1/3}x$.
+168. Buktikan $\log_{a}(xy)=\log_{a} x+\log_{a} y$.
+169. Buktikan $\log_{a}(x^r)=r \log_{a} x$.
+170. Buktikan rumus perubahan basis logaritma.
+171. Apakah $\log (-2)$ real? Bolehkah $\log ((-2)^2)$ ditulis sebagai $2\log (-2)$?
+172. Apakah $\log (x+y)=\log  x+\log  y$?
+173. Diberikan $\log_{b} 2=0.6$. Hitung $\log_{b}(2^{3/5}),\log_{b}(2^{5/2}),\log_{b}(2^{1/6}),\log_{b} 8,\log_{b}(1/2),\log_{b}(1/16)$.
+174. Teks menyebut jumlah awal C=4, tetapi koefisien rumus 5. Apa yang perlu dilakukan?
+175. Jika C=0, apakah waktu peluruhan hingga sepertiga jumlah awal unik?
+176. Untuk $A(t)=Ce^{-5t}$, tentukan waktu paruh.
+177. Untuk $A(t)=Ce^{-7t}$, tentukan waktu hingga tersisa sepertiga.
+178. Untuk $C3^{-5t}$, tentukan waktu hingga tersisa sepertiga.
+179. Model jumlah bakteri hipotetis dengan C positif berlipat dua setiap 12 menit. Kapan mencapai 10C?
+180. Setelah 3 menit, 10% hilang. Kapan separuh telah terurai?
+181. Populasi hipotetis P=40.000 pada t=0 (tahun 2000), dan P=80.000 pada t=50. Tahun berapa mencapai 160.000?
+182. Tekanan hipotetis 30 di permukaan laut dan 24 pada 6000 kaki. Hitung nilai pada 10.000 kaki.
+183. Jumlah berkurang dari 36 menjadi 12 dalam 4 jam. Berapa waktu hingga 95% telah terurai?
+184. Laju awal 20 dan turun separuh setelah 4 menit. Berapa waktu untuk mencapai 12?
+185. Selisih suhu awal 100, $d(40)=40$. Tentukan $d(20)$ dan waktu ketika d=16.
+186. Populasi awal 80.000, dikali 5 setiap 100 tahun. Hitung setelah 200 tahun dan waktu mencapai 800.000.
+187. Apa satuan k dalam $e^{kt}$?
+188. Jelaskan perbedaan pertumbuhan diskret dan asumsi model kontinu.
+189. Jika k=0 dalam $Ce^{kt}$, selesaikan persamaan untuk target Y.
+190. Jika Y<0 dan C>0, selesaikan $Ce^{kt}=Y$.
 
 ##### 6. Pembahasan latihan
 
-1. Values [1/4, 1/2, 1, 2, 4], increasing, tends0 to left, range (0,∞).
-2. Values [4, 2, 1, 1/2, 1/4], decreasing, tends0 to right, range (0,∞).
-3. Values [1/9, 1/3, 1, 3, 9], increasing, tends0 to left, range (0,∞).
-4. Values [9, 3, 1, 1/3, 1/9], decreasing, tends0 to right, range (0,∞).
-5. Values [1/16, 1/4, 1, 4, 16], increasing, tends0 to left, range (0,∞).
-6. Values [16, 4, 1, 1/4, 1/16], decreasing, tends0 to right, range (0,∞).
-7. Values [1/25, 1/5, 1, 5, 25], increasing, tends0 to left, range (0,∞).
-8. Values [25, 5, 1, 1/5, 1/25], decreasing, tends0 to right, range (0,∞).
-9. Values [1/49, 1/7, 1, 7, 49], increasing, tends0 to left, range (0,∞).
-10. Values [49, 7, 1, 1/7, 1/49], decreasing, tends0 to right, range (0,∞).
-11. Values [1/81, 1/9, 1, 9, 81], increasing, tends0 to left, range (0,∞).
-12. Values [81, 9, 1, 1/9, 1/81], decreasing, tends0 to right, range (0,∞).
-13. -3 karena 2^-3=1/8.
-14. -2 karena 2^-2=1/4.
-15. -1 karena 2^-1=1/2.
-16. 0 karena 2^0=1.
-17. 1 karena 2^1=2.
-18. 2 karena 2^2=4.
-19. 3 karena 2^3=8.
-20. -3 karena 3^-3=1/27.
-21. -2 karena 3^-2=1/9.
-22. -1 karena 3^-1=1/3.
-23. 0 karena 3^0=1.
-24. 1 karena 3^1=3.
-25. 2 karena 3^2=9.
-26. 3 karena 3^3=27.
-27. -3 karena 4^-3=1/64.
-28. -2 karena 4^-2=1/16.
-29. -1 karena 4^-1=1/4.
-30. 0 karena 4^0=1.
-31. 1 karena 4^1=4.
-32. 2 karena 4^2=16.
-33. 3 karena 4^3=64.
-34. -3 karena 5^-3=1/125.
-35. -2 karena 5^-2=1/25.
-36. -1 karena 5^-1=1/5.
-37. 0 karena 5^0=1.
-38. 1 karena 5^1=5.
-39. 2 karena 5^2=25.
-40. 3 karena 5^3=125.
-41. -3 karena 7^-3=1/343.
-42. -2 karena 7^-2=1/49.
-43. -1 karena 7^-1=1/7.
-44. 0 karena 7^0=1.
-45. 1 karena 7^1=7.
-46. 2 karena 7^2=49.
-47. 3 karena 7^3=343.
-48. -3 karena 10^-3=1/1000.
-49. -2 karena 10^-2=1/100.
-50. -1 karena 10^-1=1/10.
-51. 0 karena 10^0=1.
-52. 1 karena 10^1=10.
-53. 2 karena 10^2=100.
-54. 3 karena 10^3=1000.
-55. 1, -1.
-56. 1/2, -1/2.
-57. 1/3, -1/3.
-58. 1/4, -1/4.
-59. 1, -1.
-60. 1/2, -1/2.
-61. 1/3, -1/3.
-62. 1/4, -1/4.
-63. 1, -1.
-64. 1/2, -1/2.
-65. 1/3, -1/3.
-66. 1/4, -1/4.
-67. 1, -1.
-68. 1/2, -1/2.
-69. 1/3, -1/3.
-70. 1/4, -1/4.
-71. 1, -1.
-72. 1/2, -1/2.
-73. 1/3, -1/3.
-74. 1/4, -1/4.
-75. P(t)=1000·2^{t/2}; 8000, 32000.
-76. P(t)=2000·3^{t/3}; 54000, 486000.
-77. P(t)=3000·2^{t/4}; 24000, 96000.
-78. P(t)=4000·3^{t/5}; 108000, 972000.
-79. P(t)=5000·2^{t/2}; 40000, 160000.
-80. P(t)=6000·3^{t/3}; 162000, 1458000.
-81. P(t)=7000·2^{t/4}; 56000, 224000.
-82. P(t)=8000·3^{t/5}; 216000, 1944000.
-83. P(t)=9000·2^{t/2}; 72000, 288000.
-84. P(t)=10000·3^{t/3}; 270000, 2430000.
-85. C=80, A(6)=10, time 2.
-86. C=160, A(9)=160/27, time 3.
-87. C=240, A(12)=15/4, time 4.
-88. C=320, A(15)=40, time 5.
-89. C=400, A(6)=400/27, time 2.
-90. C=480, A(9)=15/2, time 3.
-91. C=560, A(12)=70, time 4.
-92. C=640, A(15)=640/27, time 5.
-93. C=720, A(6)=45/4, time 2.
-94. C=800, A(9)=100, time 3.
-95. 8,16,32,128.
-96. 12,36,108,972.
-97. 16,80,400,10000.
-98. 20,120,720,25920.
-99. 24,48,96,384.
-100. 28,84,252,2268.
-101. 32,160,800,20000.
-102. 36,216,1296,46656.
-103. k=log_2(1/2)/2, negative.
-104. k=log_3(11/40)/3, negative.
-105. k=log_4(1/5)/4, negative.
-106. k=log_2(13/80)/5, negative.
-107. k=log_3(7/50)/6, negative.
-108. k=log_4(1/8)/7, negative.
-109. k=log_2(4/35)/8, negative.
-110. k=log_3(17/160)/9, negative.
-111. t=2 ln(0.1)/ln(0.4)≈5.0259 h.
-112. t=3 ln(0.2)/ln(0.6)≈9.4520 h.
-113. t=4 ln(0.3)/ln(0.8)≈21.5820 h.
-114. R=1, model constant; no finite time when target fraction <1.
-115. t=6 ln(0.2)/ln(0.4)≈10.5388 h.
-116. t=7 ln(0.3)/ln(0.6)≈16.4984 h.
-117. t=8 ln(0.1)/ln(0.8)≈82.5508 h.
-118. R=1, model constant; no finite time when target fraction <1.
-119. t=10 ln(0.3)/ln(0.4)≈13.1396 h.
-120. t=11 ln(0.1)/ln(0.6)≈49.5833 h.
-121. t=12 ln(0.2)/ln(0.8)≈86.5508 h.
-122. R=1, model constant; no finite time when target fraction <1.
-123. P(40)=40000; t=3·20=60 years.
-124. P(50)=180000; t=3·25=75 years.
-125. P(60)=480000; t=3·30=90 years.
-126. P(70)=160000; t=3·35=105 years.
-127. P(80)=450000; t=3·40=120 years.
-128. P(90)=960000; t=3·45=135 years.
-129. P(100)=280000; t=3·50=150 years.
-130. P(110)=720000; t=3·55=165 years.
-131. P(120)=1440000; t=3·60=180 years.
-132. P(130)=400000; t=3·65=195 years.
-133. p(h)=50·0.3^{h/2}; target 4.5 (or exact product).
-134. p(h)=60·0.35^{h/3}; target 7.35 (or exact product).
-135. p(h)=70·0.4^{h/4}; target 11.200000000000001 (or exact product).
-136. p(h)=80·0.45^{h/5}; target 16.2 (or exact product).
-137. p(h)=90·0.5^{h/6}; target 22.5 (or exact product).
-138. p(h)=100·0.55^{h/7}; target 30.250000000000007 (or exact product).
-139. p(h)=110·0.6^{h/8}; target 39.6 (or exact product).
-140. p(h)=120·0.65^{h/9}; target 50.7 (or exact product).
-141. C=3.
-142. C=6.
-143. C=9.
-144. C=12.
-145. C=15.
-146. C=18.
-147. C=21.
-148. C=24.
-149. C=27.
-150. C=30.
-151. 5u−2v.
-152. 6u−2v.
-153. 7u−2v.
-154. 8u−2v.
-155. 9u−2v.
-156. 10u−2v.
-157. 11u−2v.
-158. 12u−2v.
-159. 13u−2v.
-160. 14u−2v.
-161. a^xa^{-x}=a^0=1; a^x/a^y=a^x a^{-y}.
-162. a=b^{-1}, b>1, -x>-y ⇒a^x>a^y.
-163. Negative base has nonreal even-root for rational 1/2, zero lacks reciprocal negative exponent.
-164. No, constant exponential1.
-165. b^x>a^x for positive x, reverse for negative; equal at0.
-166. log_a inputs 1/a²,1/a,1,a,a² gives −2,−1,0,1,2; increasing, vertical asymptote x=0.
-167. Decreasing, passes (1,0),(1/3,1),(3,−1), x>0.
-168. x=a^u,y=a^v ⇒xy=a^{u+v}; uniqueness log.
-169. x=a^u, x^r=(a^u)^r=a^{ur}.
-170. Let z=log_a x, x=a^z; log_b x=z log_b a; divide nonzero.
-171. First undefined real; second log4 exists but split invalid. Use 2log|−2|.
-172. No, x=y=1: log2 2=1 vs 0.
-173. 0.36,1.5,0.1,1.8,−0.6,−2.4; b is hypothetical, not Euler e.
-174. Inconsistent: formula gives f(0)=5; if C4 intended correct coefficient to4; distinguish assumptions.
-175. No, all t satisfy 0=0, fraction ratio not meaningful; require C>0.
-176. ln2/5.
-177. ln3/7.
-178. t=1/5.
-179. 12ln10/ln2 min.
-180. 3 ln(1/2)/ln(0.9).
-181. t=100, 2100 under model.
-182. 30(24/30)^{10000/6000}=30(4/5)^{5/3}.
-183. 4ln0.05/ln(1/3) h.
-184. 4 ln(12/20)/ln0.5 min.
-185. 100√0.4, t=80 min (0.4²=0.16).
-186. 2,000,000; 100ln10/ln5 years.
-187. 1/time; exponent dimensionless.
-188. Multiplicative observations only dictate times nτ; real t interpolation requires model assumption.
-189. Every t if Y=C, none otherwise.
-190. No real solution because exponential positive.
+1. Nilai $[1/4, 1/2, 1, 2, 4]$. Grafik meningkat, mendekati nol ke arah kiri, jangkauan $(0,\infty )$.
+2. Nilai $[4, 2, 1, 1/2, 1/4]$. Grafik menurun, mendekati nol ke arah kanan, jangkauan $(0,\infty )$.
+3. Nilai $[1/9, 1/3, 1, 3, 9]$. Grafik meningkat, mendekati nol ke arah kiri, jangkauan $(0,\infty )$.
+4. Nilai $[9, 3, 1, 1/3, 1/9]$. Grafik menurun, mendekati nol ke arah kanan, jangkauan $(0,\infty )$.
+5. Nilai $[1/16, 1/4, 1, 4, 16]$. Grafik meningkat, mendekati nol ke arah kiri, jangkauan $(0,\infty )$.
+6. Nilai $[16, 4, 1, 1/4, 1/16]$. Grafik menurun, mendekati nol ke arah kanan, jangkauan $(0,\infty )$.
+7. Nilai $[1/25, 1/5, 1, 5, 25]$. Grafik meningkat, mendekati nol ke arah kiri, jangkauan $(0,\infty )$.
+8. Nilai $[25, 5, 1, 1/5, 1/25]$. Grafik menurun, mendekati nol ke arah kanan, jangkauan $(0,\infty )$.
+9. Nilai $[1/49, 1/7, 1, 7, 49]$. Grafik meningkat, mendekati nol ke arah kiri, jangkauan $(0,\infty )$.
+10. Nilai $[49, 7, 1, 1/7, 1/49]$. Grafik menurun, mendekati nol ke arah kanan, jangkauan $(0,\infty )$.
+11. Nilai $[1/81, 1/9, 1, 9, 81]$. Grafik meningkat, mendekati nol ke arah kiri, jangkauan $(0,\infty )$.
+12. Nilai $[81, 9, 1, 1/9, 1/81]$. Grafik menurun, mendekati nol ke arah kanan, jangkauan $(0,\infty )$.
+13. $-3$ karena $2^{-3}=1/8$.
+14. $-2$ karena $2^{-2}=1/4$.
+15. $-1$ karena $2^{-1}=1/2$.
+16. $0$ karena $2^0=1$.
+17. $1$ karena $2^1=2$.
+18. $2$ karena $2^2=4$.
+19. $3$ karena $2^3=8$.
+20. $-3$ karena $3^{-3}=1/27$.
+21. $-2$ karena $3^{-2}=1/9$.
+22. $-1$ karena $3^{-1}=1/3$.
+23. $0$ karena $3^0=1$.
+24. $1$ karena $3^1=3$.
+25. $2$ karena $3^2=9$.
+26. $3$ karena $3^3=27$.
+27. $-3$ karena $4^{-3}=1/64$.
+28. $-2$ karena $4^{-2}=1/16$.
+29. $-1$ karena $4^{-1}=1/4$.
+30. $0$ karena $4^0=1$.
+31. $1$ karena $4^1=4$.
+32. $2$ karena $4^2=16$.
+33. $3$ karena $4^3=64$.
+34. $-3$ karena $5^{-3}=1/125$.
+35. $-2$ karena $5^{-2}=1/25$.
+36. $-1$ karena $5^{-1}=1/5$.
+37. $0$ karena $5^0=1$.
+38. $1$ karena $5^1=5$.
+39. $2$ karena $5^2=25$.
+40. $3$ karena $5^3=125$.
+41. $-3$ karena $7^{-3}=1/343$.
+42. $-2$ karena $7^{-2}=1/49$.
+43. $-1$ karena $7^{-1}=1/7$.
+44. $0$ karena $7^0=1$.
+45. $1$ karena $7^1=7$.
+46. $2$ karena $7^2=49$.
+47. $3$ karena $7^3=343$.
+48. $-3$ karena $10^{-3}=1/1000$.
+49. $-2$ karena $10^{-2}=1/100$.
+50. $-1$ karena $10^{-1}=1/10$.
+51. $0$ karena $10^0=1$.
+52. $1$ karena $10^1=10$.
+53. $2$ karena $10^2=100$.
+54. $3$ karena $10^3=1000$.
+55. $1, -1$.
+56. $1/2, -1/2$.
+57. $1/3, -1/3$.
+58. $1/4, -1/4$.
+59. $1, -1$.
+60. $1/2, -1/2$.
+61. $1/3, -1/3$.
+62. $1/4, -1/4$.
+63. $1, -1$.
+64. $1/2, -1/2$.
+65. $1/3, -1/3$.
+66. $1/4, -1/4$.
+67. $1, -1$.
+68. $1/2, -1/2$.
+69. $1/3, -1/3$.
+70. $1/4, -1/4$.
+71. $1, -1$.
+72. $1/2, -1/2$.
+73. $1/3, -1/3$.
+74. $1/4, -1/4$.
+75. Model $P(t)=1000\cdot 2^{t/2}$. Dua nilai yang ditanya: $8000, 32000$.
+76. Model $P(t)=2000\cdot 3^{t/3}$. Dua nilai yang ditanya: $54000, 486000$.
+77. Model $P(t)=3000\cdot 2^{t/4}$. Dua nilai yang ditanya: $24000, 96000$.
+78. Model $P(t)=4000\cdot 3^{t/5}$. Dua nilai yang ditanya: $108000, 972000$.
+79. Model $P(t)=5000\cdot 2^{t/2}$. Dua nilai yang ditanya: $40000, 160000$.
+80. Model $P(t)=6000\cdot 3^{t/3}$. Dua nilai yang ditanya: $162000, 1458000$.
+81. Model $P(t)=7000\cdot 2^{t/4}$. Dua nilai yang ditanya: $56000, 224000$.
+82. Model $P(t)=8000\cdot 3^{t/5}$. Dua nilai yang ditanya: $216000, 1944000$.
+83. Model $P(t)=9000\cdot 2^{t/2}$. Dua nilai yang ditanya: $72000, 288000$.
+84. Model $P(t)=10000\cdot 3^{t/3}$. Dua nilai yang ditanya: $270000, 2430000$.
+85. $C=80, A(6)=10$. Waktu mencapai pecahan target: 2 satuan waktu.
+86. $C=160, A(9)=160/27$. Waktu mencapai pecahan target: 3 satuan waktu.
+87. $C=240, A(12)=15/4$. Waktu mencapai pecahan target: 4 satuan waktu.
+88. $C=320, A(15)=40$. Waktu mencapai pecahan target: 5 satuan waktu.
+89. $C=400, A(6)=400/27$. Waktu mencapai pecahan target: 2 satuan waktu.
+90. $C=480, A(9)=15/2$. Waktu mencapai pecahan target: 3 satuan waktu.
+91. $C=560, A(12)=70$. Waktu mencapai pecahan target: 4 satuan waktu.
+92. $C=640, A(15)=640/27$. Waktu mencapai pecahan target: 5 satuan waktu.
+93. $C=720, A(6)=45/4$. Waktu mencapai pecahan target: 2 satuan waktu.
+94. $C=800, A(9)=100$. Waktu mencapai pecahan target: 3 satuan waktu.
+95. $8,16,32,128$.
+96. $12,36,108,972$.
+97. $16,80,400,10000$.
+98. $20,120,720,25920$.
+99. $24,48,96,384$.
+100. $28,84,252,2268$.
+101. $32,160,800,20000$.
+102. $36,216,1296,46656$.
+103. $k=\log_{2}(1/2)/2$, bernilai negatif.
+104. $k=\log_{3}(11/40)/3$, bernilai negatif.
+105. $k=\log_{4}(1/5)/4$, bernilai negatif.
+106. $k=\log_{2}(13/80)/5$, bernilai negatif.
+107. $k=\log_{3}(7/50)/6$, bernilai negatif.
+108. $k=\log_{4}(1/8)/7$, bernilai negatif.
+109. $k=\log_{2}(4/35)/8$, bernilai negatif.
+110. $k=\log_{3}(17/160)/9$, bernilai negatif.
+111. $t=2 \ln (0.1)/\ln (0.4)\approx 5.0259$ jam.
+112. $t=3 \ln (0.2)/\ln (0.6)\approx 9.4520$ jam.
+113. $t=4 \ln (0.3)/\ln (0.8)\approx 21.5820$ jam.
+114. Rasio satu, model konstan. Tidak ada waktu berhingga untuk mencapai pecahan di bawah satu.
+115. $t=6 \ln (0.2)/\ln (0.4)\approx 10.5388$ jam.
+116. $t=7 \ln (0.3)/\ln (0.6)\approx 16.4984$ jam.
+117. $t=8 \ln (0.1)/\ln (0.8)\approx 82.5508$ jam.
+118. Rasio satu, model konstan. Tidak ada waktu berhingga untuk mencapai pecahan di bawah satu.
+119. $t=10 \ln (0.3)/\ln (0.4)\approx 13.1396$ jam.
+120. $t=11 \ln (0.1)/\ln (0.6)\approx 49.5833$ jam.
+121. $t=12 \ln (0.2)/\ln (0.8)\approx 86.5508$ jam.
+122. Rasio satu, model konstan. Tidak ada waktu berhingga untuk mencapai pecahan di bawah satu.
+123. $P(40)=40000; t=3\cdot 20=60$ tahun untuk mencapai target.
+124. $P(50)=180000; t=3\cdot 25=75$ tahun untuk mencapai target.
+125. $P(60)=480000; t=3\cdot 30=90$ tahun untuk mencapai target.
+126. $P(70)=160000; t=3\cdot 35=105$ tahun untuk mencapai target.
+127. $P(80)=450000; t=3\cdot 40=120$ tahun untuk mencapai target.
+128. $P(90)=960000; t=3\cdot 45=135$ tahun untuk mencapai target.
+129. $P(100)=280000; t=3\cdot 50=150$ tahun untuk mencapai target.
+130. $P(110)=720000; t=3\cdot 55=165$ tahun untuk mencapai target.
+131. $P(120)=1440000; t=3\cdot 60=180$ tahun untuk mencapai target.
+132. $P(130)=400000; t=3\cdot 65=195$ tahun untuk mencapai target.
+133. Model $p(h)=50\cdot 0.3^{h/2}$; nilai $p(4)=4.5$.
+134. Model $p(h)=60\cdot 0.35^{h/3}$; nilai $p(6)=7.35$.
+135. Model $p(h)=70\cdot 0.4^{h/4}$; nilai $p(8)=11.2$.
+136. Model $p(h)=80\cdot 0.45^{h/5}$; nilai $p(10)=16.2$.
+137. Model $p(h)=90\cdot 0.5^{h/6}$; nilai $p(12)=22.5$.
+138. Model $p(h)=100\cdot 0.55^{h/7}$; nilai $p(14)=30.25$.
+139. Model $p(h)=110\cdot 0.6^{h/8}$; nilai $p(16)=39.6$.
+140. Model $p(h)=120\cdot 0.65^{h/9}$; nilai $p(18)=50.7$.
+141. $C=3$.
+142. $C=6$.
+143. $C=9$.
+144. $C=12$.
+145. $C=15$.
+146. $C=18$.
+147. $C=21$.
+148. $C=24$.
+149. $C=27$.
+150. $C=30$.
+151. $5u-2v$.
+152. $6u-2v$.
+153. $7u-2v$.
+154. $8u-2v$.
+155. $9u-2v$.
+156. $10u-2v$.
+157. $11u-2v$.
+158. $12u-2v$.
+159. $13u-2v$.
+160. $14u-2v$.
+161. $a^xa^{-x}=a^0=1$; $a^x/a^y=a^xa^{-y}$.
+162. Tuliskan $a=b^{-1},b>1$; karena $-x>-y$, diperoleh $a^x>a^y$.
+163. Basis negatif tidak mempunyai akar genap real untuk eksponen 1/2; basis nol tidak mempunyai pangkat negatif yang sah.
+164. Tidak, eksponensialnya konstan 1.
+165. $b^x>a^x$ untuk x positif; kebalikannya jika x negatif dan sama pada x=0.
+166. Masukan $1/a^2,1/a,1,a,a^2$ memberi nilai -2,-1,0,1,2; grafik meningkat dan asimtot vertikal x=0.
+167. Menurun, melalui $(1,0),(1/3,1),(3,-1)$, dengan x>0.
+168. Ambil $x=a^u,y=a^v$, maka $xy=a^{u+v}$; gunakan keunikan logaritma.
+169. Tulis $x=a^u$, sehingga $x^r=(a^u)^r=a^{ur}$.
+170. Ambil $z=\log_{a} x$ sehingga $x=a^z$; maka $\log_{b} x=z \log_{b} a$. Bagi dengan koefisien bukan nol.
+171. Pertama tidak terdefinisi dalam real; kedua ada tetapi pemisahan logaritma tidak sah. Gunakan $2log\lvert -2\rvert$.
+172. Tidak, ambil x=y=1: $\log_{2} 2=1$, bukan 0.
+173. Nilai 0.36,1.5,0.1,1.8,-0.6,-2.4; b basis hipotetis, bukan Euler e.
+174. Data tidak konsisten: f(0)=5. Jika jumlah awal dimaksud 4, ubah koefisien menjadi 4; nyatakan asumsi.
+175. Tidak; semua t memenuhi 0=0, rasio tidak bermakna. Harus C>0.
+176. $\ln 2/5$.
+177. $\ln 3/7$.
+178. $t=1/5$.
+179. $12 \ln 10/\ln 2$ menit.
+180. $3 \ln (1/2)/\ln (0.9)$ menit.
+181. t=100; tahun 2100 menurut model.
+182. $30(24/30)^{10000/6000}=30(4/5)^{5/3}$.
+183. $4 \ln 0.05/\ln (1/3)$ jam.
+184. $4 \ln (12/20)/\ln 0.5$ menit.
+185. $100\sqrt{0.4}$; t=80 menit karena $0.4^2=0.16$.
+186. 2.000.000; $100 \ln 10/\ln 5$ tahun.
+187. Satuan kebalikan waktu; eksponen harus tidak bersatuan.
+188. Pengamatan perkalian hanya menentukan waktu nτ; interpolasi waktu real memerlukan asumsi model.
+189. Semua t jika Y=C, tidak ada solusi jika berbeda.
+190. Tidak ada solusi real sebab eksponensial positif.
 
 ##### 7. Evaluasi mandiri
 
-Target 20/25; setiap model nyatakan unit, domain, ratio remaining vs loss, positive quantities and parameter. Tulis exact log dulu, baru decimal.
+Target 20/25. Nyatakan satuan, domain, perbedaan rasio sisa dengan rasio kehilangan, kepositifan dan parameter. Tuliskan bentuk logaritma eksak dulu, baru pendekatan desimal.
 
-1. Why exponential all-real basis positive?
-2. For a=3 compute 3^{-2},3^{1/2},3^0.
-3. Graph f=(1/4)^x increasing/decreasing?
-4. If 1<a<b, compare at x=−1.
-5. Compute log_2 128, log_5(1/125).
-6. Compute log_9 3.
-7. Compute log_{1/3}27.
-8. Domain log_a x? Conditions base?
-9. Why log_a1=0?
-10. Proof log products from exponential law.
-11. Express log_2 5 via ln.
-12. Can log(−1) split from log((-1)*(-1))?
-13. Given hypothetical log_b2=0.6, log_b 32 and log_b√2.
-14. Population C=2000 doubles every5 days. After15?
-15. Decay A=64·2^{-t/4}; t=12?
-16. Decay A(t)=Ce^{-3t}, half-life.
-17. Given f(t)=Ce^{2t}, f(1)=5, C?
-18. Given f(t)=40·2^{kt}, f(3)=5; find k.
-19. Quantity remaining 75% after10 min; time to half?
-20. Twice initial after8min; target 8× initial.
-21. p(0)=30,p(4000)=20; exponential p(8000)?
-22. Temperature difference 80→20 in30min, d(15)?
-23. Quantity from30→10 over4h, time to 90% lost.
-24. Speed halves in2min, time to quarter initial.
-25. If C>0 and Y≤0, solve Ce^{kt}=Y.
+1. Mengapa basis positif diperlukan untuk eksponensial pada seluruh real?
+2. Untuk a=3, hitung $3^{-2},3^{1/2},3^0$.
+3. Apakah grafik $f=(1/4)^x$ meningkat atau menurun?
+4. Jika $1<a<b$, bandingkan nilainya pada x=-1.
+5. Hitung $\log_{2} 128,\log_{5}(1/125)$.
+6. Hitung $\log_{9} 3$.
+7. Hitung $\log_{1/3}27$.
+8. Tentukan domain $\log_{a} x$ serta syarat basis.
+9. Mengapa $\log_{a} 1=0$?
+10. Buktikan hukum logaritma hasil kali dari hukum eksponensial.
+11. Nyatakan $\log_{2} 5$ melalui logaritma natural.
+12. Bolehkah logaritma dari (-1)(-1) dipisahkan menjadi dua logaritma dari -1?
+13. Diberikan $\log_{b} 2=0.6$ untuk basis hipotetis. Hitung $\log_{b} 32$ dan $\log_{b} \sqrt{2}$.
+14. Populasi hipotetis awal 2000 berlipat dua setiap 5 hari. Berapa setelah 15 hari?
+15. Model peluruhan $A=64\cdot 2^{-t/4}$. Hitung pada t=12.
+16. Untuk $A(t)=Ce^{-3t}$, tentukan waktu paruh.
+17. Diketahui $f(t)=Ce^{2t},f(1)=5$. Tentukan C.
+18. Diketahui $f(t)=40\cdot 2^{kt},f(3)=5$. Tentukan k.
+19. Jumlah tersisa 75% setelah 10 menit; kapan tersisa separuh?
+20. Jumlah berlipat dua setelah 8 menit; kapan mencapai 8 kali jumlah awal?
+21. Model eksponensial $p(0)=30,p(4000)=20$. Tentukan $p(8000)$.
+22. Selisih suhu turun dari 80 menjadi 20 dalam 30 menit. Tentukan $d(15)$.
+23. Jumlah berkurang dari 30 menjadi 10 dalam 4 jam. Kapan 90% telah hilang?
+24. Laju turun separuh dalam 2 menit. Berapa waktu hingga seperempat awal?
+25. Jika C>0 dan Y≤0, selesaikan $Ce^{kt}=Y$.
 
 ##### 8. Pembahasan evaluasi dan audit
 
-1. Negative base even roots not real; zero lacks inverse.
-2. 1/9,√3,1.
-3. Decreasing, positive, passes (0,1), tends0 right.
-4. 1/a>1/b, a^x>b^x.
-5. 7,−3.
+1. Basis negatif tidak mempunyai akar genap real; nol tidak mempunyai invers perkalian.
+2. $1/9,\sqrt{3},1$.
+3. Menurun, positif, melalui $(0,1)$ dan mendekati nol ke kanan.
+4. $1/a>1/b$, sehingga $a^x>b^x$ pada x=-1.
+5. 7 dan -3.
 6. 1/2.
-7. −3.
-8. x>0, a>0,a≠1.
-9. a^0=1.
-10. Let u,v logs then targets=a^u,a^v, product=a^{u+v}.
-11. ln5/ln2.
-12. No, product positive log1=0 but individual logs undefined.
-13. 3 and0.3.
-14. 16000.
+7. -3.
+8. $x>0,a>0,a\ne 1$.
+9. $a^0=1$.
+10. Gunakan $x=a^u,y=a^v$ sehingga $xy=a^{u+v}$.
+11. $\ln 5/\ln 2$.
+12. Tidak, logaritma produk positif ada (log 1 = 0), tetapi logaritma setiap faktor tidak terdefinisi.
+13. 3 dan 0.3.
+14. 16.000.
 15. 8.
-16. ln2/3.
-17. 5e^{-2}.
-18. k=−1, ratio1/8=2^−3.
-19. 10 ln0.5/ln0.75 ≈24.09min.
-20. 24min.
-21. 30(2/3)²=40/3.
+16. $\ln 2/3$.
+17. $5e^{-2}$.
+18. $k=-1$, sebab rasio $1/8=2^{-3}$ selama tiga satuan waktu.
+19. $10 \ln 0.5/\ln 0.75\approx 24.09$ menit.
+20. 24 menit.
+21. $30(2/3)^2=40/3$.
 22. 40.
-23. 4 ln0.1/ln(1/3) h.
-24. 4min.
-25. No real t solution.
+23. $4 \ln 0.1/\ln (1/3)$ jam.
+24. 4 menit.
+25. Tidak ada solusi t real.
 
-**Audit:** R1 §§13.4–13.5 dibaca lengkap hlm.333–343, hlm.344 kosong. EXP 1–4 asumsi perluasan real dan positive/inverse/monotonic bases, growth/decay graph comparisons, semua model integer/fractional time, source initial C contradiction p337, log existence/range as assumption, laws and proof/change of base, hypothetical log2=0.6 distinction from Euler e, all model calibration/time families (population, growth, decay, pressure, sugar, speed, cooling). Original exercises, not copied source. Bab13 R1 complete.
+**Audit:** R1 §§13.4–13.5 dibaca lengkap hlm. 333–343; hlm. 344 kosong. Cakupan: asumsi EXP 1–4 dan perluasan ke pangkat real, kepositifan, invers, monoton dan perbandingan basis, semua model waktu bulat/pecahan beserta kekeliruan data awal hlm. 337, keberadaan logaritma sebagai asumsi jangkauan, hukum logaritma, bukti perubahan basis, perbedaan basis hipotetis log2=0.6 dari bilangan Euler, seluruh keluarga kalibrasi model dan waktu (penduduk, pertumbuhan, peluruhan, tekanan, gula, laju, pendinginan). Contoh dan latihan orisinal. Bab 13 R1 selesai.
 
 #### Bab 12.2 — Pemetaan umum, komposisi, invers dan permutasi
 
-**Sumber:** R1 Bab 14 §§1–3 hlm.345–374 sampai Bab15. Ini memperluas fungsi real dan isometri menjadi pemetaan himpunan umum, parametrization/region, iterasi, inverse, permutation transpositions/cycles dan parity proof. Semua kelompok latihan akhir termasuk J4/J5/J6, inverse, orbit dan factorial enumeration.
+**Sumber:** R1 Bab 14 §§1–3 hlm. 345–374, hingga Bab 15. Bab ini memperluas konsep fungsi ke pemetaan himpunan umum, parametrisasi, komposisi dan invers, serta permutasi dan pembuktian paritasnya. Seluruh keluarga latihan, termasuk permutasi $J_4,J_5,J_6$, orbit dan penghitungan faktorial, dipertahankan.
 
-##### 1. Pemetaan umum dan citra: jenis input berbeda bukan masalah
+##### 1. Pemetaan umum dan citra: jenis masukan dapat berbeda
 
 | Istilah | Etimologi | Definisi |
 |---|---|---|
-| Pemetaan | Kiasan peta. | f:S→T, setiap x∈S memiliki tepat satu nilai f(x)∈T. |
-| Parametrisasi | Yunani para/metron. | Pemetaan parameter ke titik/objek; image adalah kurva atau region. |
-| Prapeta (*preimage*) | *Pre-* sebelum + image. | $f^{-1}(B)=\{x\in S:f(x)\in B\}$ untuk subset target; tidak harus inverse map. |
-| Bijeksi | Latin *bi*, dua + akar *jacere*, melempar. | Injektif sekaligus surjektif. |
-| Orbit | Latin *orbita*, lintasan. | Set titik yang diperoleh melalui iterasi invertible motion, untuk permutation finite berupa cycle. |
-| Siklus | Yunani *kyklos*, lingkaran. | Urutan titik orbit dengan mapping dari setiap titik ke berikutnya, terakhir ke pertama. |
-| Transposisi | Latin *transponere*, memindah posisi. | Permutasi yang menukar persis dua label dan menetapkan sisanya. |
-| Paritas | Latin *paritas*, kesamaan. | Genap/ganjil jumlah transpositions modulo2. |
-| Faktorial | Dari faktor. | n!=n(n−1)…1, 0!=1. |
+| Pemetaan | Kiasan peta. | Aturan yang memberikan tepat satu unsur tujuan bagi tiap unsur asal. |
+| Parametrisasi | Yunani *para*, di samping, dan *metron*, ukuran. | Pemetaan parameter ke titik atau objek; citranya dapat berupa kurva atau daerah. |
+| Prapeta (*preimage*) | Inggris *pre-*, sebelum, dan *image*, citra. | Himpunan semua masukan yang dipetakan ke suatu himpunan tujuan. |
+| Bijeksi | Latin *bi*, dua, dan *jacere*, melempar. | Pemetaan injektif sekaligus surjektif. |
+| Orbit | Latin *orbita*, lintasan. | Himpunan unsur yang diperoleh dengan iterasi pemetaan yang dapat dibalik. |
+| Siklus | Yunani *kyklos*, lingkaran. | Urutan unsur yang dipetakan ke unsur berikutnya dan akhirnya kembali ke awal. |
+| Transposisi | Latin *transponere*, memindah posisi. | Permutasi yang hanya menukar dua label, sementara sisanya tetap. |
+| Paritas | Latin *paritas*, kesamaan. | Sifat genap atau ganjil suatu jumlah. |
+| Faktorial | Dari faktor. | Hasil kali bilangan bulat positif sampai $n$: $n!=1\cdot2\cdots n$, dengan $0!=1$. |
 
-Jika S,T arbitrary sets, f:S→T memberikan persis satu nilai setiap x; domain S, codomain T. R1 memakai function jika nilai real, sehingga f:R²→R seperti f(x,y)=x²+cos(xy) fungsi dua peubah; mapping R→R² seperti t↦(t,t²) bukan fungsi nilai real menurut convention sumber, meskipun secara modern tetap fungsi. 
-Citra subset A⊆S: f(A)={f(x):x∈A}. Beda dengan f(x) satu nilai. Range f(S)⊆T. Prapeta B⊆T: set semua input menuju B; notasi f^{-1}(B) tidak memerlukan invertible f (misalnya x², preimage {4}={−2,2}). Jika inverse exists, preimage singleton corresponds inverse value. Empty image empty; sum/union images f(A∪B)=f(A)∪f(B), intersection hanya subset f(A∩B)⊆f(A)∩f(B), equality if injective; example x²,A={−1},B={1}: image intersection empty but common value1. Ini perluasan dasar.
-   
-Parametric line t↦P+tA, A≠0, image entire line; t restricted [0,1] segment, t≥0 ray. Circle θ↦(cosθ,sinθ) image unit circle, periodic not injective from R; can restrict θ∈[0,2π) for bijection. θ↦(cos2θ,sin2θ) same image, parameter wraps twice over [0,2π). Radius r positive: (r cosθ,r sinθ); region if radius varies. Mixed stretch θ↦(a cosθ,b sinθ), a,b>0 image ellipse by two directions normalized unit circle. 
-   
-Other curves: t↦(t²,t³), x=t²≥0,y=t³, relation y²=x³. Conversely for x>0 and y²=x³, t=y/x gives t²=x,t³=y, plus t=0 origin. Curve cusp, not parabola; x increases as |t| grows, not as t increases globally (negative side decreases toward0).
+Jika $S$ dan $T$ himpunan apa pun, pemetaan
 
-Source p346 says increases with t; clarify. t↦(1−t²,t) image full sideways parabola x=1−y², since t=y any real. t↦(t²,t⁴) gives y=x² with x≥0, only right half parabola; converse choose t=√x. t↦(t⁴,t⁸) likewise right half y=x²; t↦(t²,−t⁴) gives right half downward y=−x².
+```math
+f:S\to T
+```
 
-Distinguish equation from exact image when parameter restricted: must include inequalities and recover parameter.
-    
-![Parametric curve and polar regions](books/basic-math/assets/mapping-parameters.svg)
-   
-Model coordinate trajectory hypothetical animation: x(t)=ct, y(t)=h−at², h,a,c>0, define t∈[0,√(h/a)] until y=0. Height at t known, solve y=q≥0: t=√((h−q)/a), q≤h. At ground t0=√(h/a); horizontal displacement and distance from origin (x0,0) = c√(h/a) positive.
+memberikan tepat satu nilai $f(x)\in T$ untuk setiap $x\in S$. Himpunan $S$ adalah domain dan $T$ kodomain.
 
-Eliminating t=x/c yields y=h−(a/c²)x² over 0≤x≤c√(h/a), part of parabola. Example c=4,h=18,a=2, t0=3, x0=12, t at height10 equals2; height0 at t3. Source p347 uses half g and units ft/sec; as model $a=g/2$ if gravity acceleration constant, no drag, horizontal initial velocity. We use hypothetical numerical positions/trajectory to learn parametrization rather than target any object.
-Other source family path x=ct,y=h−at³ with t≥0. Example c=2,h=16,a=2; x≥0, y=16−x³/4. t at x-axis =∛8=2, position(4,0). For d units below axis, y=−d ⇒t=∛((h+d)/a), not negative root. At 2 units below, t=∛9; at5 below ∛(21/2); at7 below ∛(23/2). Distance from origin at hit=4; at below axis actual Euclidean distance √(x²+d²), not horizontal coordinate alone. Source p349 uses particle with specified formula; model law assumed, not derived from physical magnets.
-   
-Polar map F:R²→R², F(r,θ)=(r cosθ,r sinθ). If r allowed all real, negative radius same as positive −r and θ+π; for r≥0,θ∈[0,2π) unique for nonzero points. Origin all θ images. Rectangle in parameter plane r1≤r≤r2, θ1≤θ≤θ2 with 0≤r1<r2,0≤θ1<θ2≤2π: image annular sector between circles radii r1,r2 and the two radial rays, inclusive boundaries. If r1=0, solid sector. If θ range0..π/2, first-quadrant sector; if θ full0..2π and r1>0, full annulus; angle endpoints represent same ray.
+R1 memakai istilah fungsi jika keluaran berupa bilangan real. Contoh
 
-Example r1=2,r2=4, θ1=π/6,θ2=2π/3: annular sector crossing y-axis, exact area=(r2²−r1²)(θ2−θ1)/2=12·π/2/2=3π.
-Map H(x,y)=(2^y cos x,2^y sin x) (R1 p350): for y fixed c, radius2^c>0, x varies full R ⇒circle; y=3 radius8; y=−4 radius1/16. For x fixed θ, y∈R makes radius2^y all positive ⇒ray direction θ **excluding origin** (no finite y gives radius0).
+```math
+f:\mathbb R^2\to\mathbb R,\qquad f(x,y)=x^2+\cos(xy)
+```
 
-Examples x=π/4 diagonal first quadrant, x=π/3 ray ratio tan√3, x=−3π/2 equivalent π/2 positive y-axis, x=4π/3 QIII. The domain plane includes x as angle and y exponent, not Cartesian destination coords. Whole image plane except origin, proof via polar and log_2 radius.
-   
-Distance function d_P:R²→[0,∞), X↦d(X,P), range all nonnegative. Circle radius r is preimage {r}, disk preimage [0,r]. Example d_{(2,−1)}((5,3))=5. Also f(x,y)=x²+cos(xy), at (2,π/2)=4+cosπ=3. Arbitrary association temperature t↦T(t) with domain time. These show target dimension need not match domain.
+adalah fungsi dua peubah. Pemetaan $t\mapsto(t,t^2)$ dari $\mathbb R$ ke $\mathbb R^2$ bukan fungsi bernilai real menurut konvensi sumber. Dalam pengertian modern keduanya tetap fungsi.
+
+**Citra dan prapeta.** Jika $A\subseteq S$, citra $A$ ialah
+
+```math
+f(A)=\{f(x):x\in A\}.
+```
+
+Ini himpunan keluaran, berbeda dari $f(x)$ yang merupakan satu keluaran. Citra seluruh domain $f(S)\subseteq T$ adalah jangkauan pemetaan.
+
+Jika $B\subseteq T$, prapetanya
+
+```math
+f^{-1}(B)=\{x\in S:f(x)\in B\}.
+```
+
+Notasi ini tidak menuntut fungsi invers. Sebagai contoh, untuk $f(x)=x^2$ pada real, prapeta $\{4\}$ adalah $\{-2,2\}$, meskipun $f$ tidak mempunyai invers pada seluruh real. Jika invers memang ada, prapeta sebuah himpunan satu unsur sesuai dengan nilai inversnya.
+
+Citra himpunan kosong kosong. Untuk gabungan,
+
+```math
+f(A\cup B)=f(A)\cup f(B).
+```
+
+Untuk irisan, yang dijamin adalah
+
+```math
+f(A\cap B)\subseteq f(A)\cap f(B).
+```
+
+Kesamaan berlaku jika pemetaan injektif. Contoh perbedaan: pada $f(x)=x^2$, ambil $A=\{-1\},B=\{1\}$. Citra irisan kosong, tetapi irisan citra memuat 1.
+
+**Pemetaan parameter ke garis dan lingkaran.** Jika vektor arah $A\ne0$,
+
+```math
+t\mapsto P+tA
+```
+
+dengan $t\in\mathbb R$ mempunyai citra seluruh garis melalui $P$ dengan arah $A$. Jika $t\in[0,1]$, citranya hanya ruas garis; jika $t\ge0$, berupa sinar.
+
+Pemetaan $\theta\mapsto(\cos\theta,\sin\theta)$ mempunyai citra lingkaran satuan. Karena periodik, ia tidak injektif pada seluruh real. Membatasi $\theta\in[0,2\pi)$ membuatnya bijektif ke lingkaran tersebut. Pemetaan $\theta\mapsto(\cos2\theta,\sin2\theta)$ mempunyai citra sama, tetapi berputar dua kali saat $\theta$ menelusuri interval itu.
+
+Untuk radius $r>0$, pemetaan $(r\cos\theta,r\sin\theta)$ memberi lingkaran berjari-jari $r$. Jika radius juga berubah, citra dapat berupa daerah. Peregangan berbeda pada kedua sumbu, $(a\cos\theta,b\sin\theta)$ untuk $a,b>0$, memberi elips; membagi koordinat dengan $a,b$ mengembalikannya ke lingkaran satuan.
+
+**Kurva dengan parameter lain.** Ambil $t\mapsto(t^2,t^3)$.
+
+```math
+x=t^2\ge0,\qquad y=t^3\quad\Longrightarrow\quad y^2=x^3.
+```
+
+Sebaliknya, untuk $x>0,y^2=x^3$, pilih $t=y/x$. Substitusikan untuk memperoleh $t^2=x,t^3=y$. Titik asal diperoleh dari $t=0$. Dengan demikian persamaan dan syarat $x\ge0$ benar-benar mencakup seluruh citra.
+
+Kurva ini mempunyai ujung runcing dan bukan parabola. Saat $t<0$ bergerak menuju nol, $x=t^2$ mengecil. R1 hlm. 346 menyatakan $x$ meningkat bersama $t$; yang tepat adalah meningkat bersama $\lvert t\rvert$, tidak pada seluruh real.
+
+Keluarga lain:
+
+- $t\mapsto(1-t^2,t)$ memberi seluruh parabola menyamping $x=1-y^2$, karena $t=y$ dapat bernilai sembarang real.
+- $t\mapsto(t^2,t^4)$ memberi $y=x^2$ dengan $x\ge0$, hanya separuh kanan parabola. Sebaliknya pilih $t=\sqrt{x}$.
+- $t\mapsto(t^4,t^8)$ juga memberi separuh kanan parabola tersebut.
+- $t\mapsto(t^2,-t^4)$ memberi separuh kanan parabola $y=-x^2$.
+
+Persamaan yang diperoleh dengan menghapus parameter harus disertai syarat domain. Periksa juga arah balik: apakah setiap titik yang memenuhi persamaan dan syarat memiliki parameter yang sah?
+
+![Kurva berparameter dan daerah polar](books/basic-math/assets/mapping-parameters.svg)
+
+**Contoh lintasan koordinat hipotetis.** Misalkan suatu titik animasi memiliki
+
+```math
+x(t)=ct,\qquad y(t)=h-at^2,
+```
+
+dengan $h,a,c>0$ dan $0\le t\le\sqrt{h/a}$. Jika tinggi tertentu $q$ diketahui, dengan $0\le q\le h$, selesaikan
+
+```math
+q=h-at^2,\qquad t=\sqrt{\frac{h-q}{a}}.
+```
+
+Saat mencapai $y=0$, waktu $t_0=\sqrt{h/a}$. Titiknya $(c\sqrt{h/a},0)$. Jarak terhadap titik asal pada saat itu $c\sqrt{h/a}$ karena koordinat vertikal nol dan koordinat horizontal positif.
+
+Untuk menghapus parameter, gunakan $t=x/c$:
+
+```math
+y=h-\frac a{c^2}x^2,\qquad 0\le x\le c\sqrt{h/a}.
+```
+
+Ini bagian parabola, bukan seluruh parabola. Contoh $c=4,h=18,a=2$ memberi $t_0=3$ dan $x_0=12$. Saat tinggi 10, $t=2$.
+
+Sumber hlm. 347 memakai setengah percepatan gravitasi dan satuan kaki/detik. Dalam model ideal dengan percepatan gravitasi konstan, tanpa hambatan dan kecepatan awal vertikal nol, $a=g/2$. Kita mempelajari parametrisasi titik hipotetis, bukan penargetan objek.
+
+Untuk keluarga kurva lain, misalkan $x=ct,\ y=h-at^3$ dengan $t\ge0$. Pada contoh $c=2,h=16,a=2$, penghapusan parameter memberi
+
+```math
+y=16-\frac{x^3}{4},\qquad x\ge0.
+```
+
+Titik saat $y=0$ ialah $(4,0)$, karena $t=\sqrt[3]8=2$. Jika titik berada $d$ satuan di bawah sumbu, berarti $y=-d$, bukan $d$. Maka
+
+```math
+t=\sqrt[3]{\frac{h+d}{a}}.
+```
+
+Untuk $d=2,5,7$, waktu masing-masing $\sqrt[3]9,\sqrt[3]{21/2},\sqrt[3]{23/2}$. Jarak Euclidean dari titik asal kemudian $\sqrt{x^2+d^2}$, bukan sekadar koordinat horizontal. R1 hlm. 349 memberikan hukum lintasan tertentu; rumus di sini dianggap model, bukan diturunkan dari hukum magnet.
+
+**Pemetaan polar.** Definisikan
+
+```math
+F(r,\theta)=(r\cos\theta,r\sin\theta).
+```
+
+Untuk $r\ge0,\ 0\le\theta<2\pi$, setiap titik bukan nol memiliki pasangan polar unik. Titik asal dapat diwakili setiap sudut dengan radius nol. Jika radius negatif diizinkan, pasangan $(r,\theta)$ dengan $r<0$ setara dengan $(-r,\theta+\pi)$.
+
+Persegi panjang parameter $r_1\le r\le r_2,\ \theta_1\le\theta\le\theta_2$, dengan $0\le r_1<r_2$, dan $0\le\theta_1<\theta_2\le2\pi$, dipetakan ke juring cincin yang dibatasi dua lingkaran dan dua sinar. Jika $r_1=0$, daerahnya juring penuh dari pusat. Jika sudut mencakup $[0,2\pi]$ dan $r_1>0$, daerahnya seluruh cincin; kedua ujung sudut memberi sinar yang sama. Sudut $[0,\pi/2]$ memberi juring di kuadran pertama.
+
+Luas juring cincin:
+
+```math
+A=\tfrac12(r_2^2-r_1^2)(\theta_2-\theta_1),
+```
+
+dengan sudut dalam radian. Contoh $r_1=2,r_2=4,\theta_1=\pi/6,\theta_2=2\pi/3$ memberi luas $3\pi$; daerahnya melintasi sumbu $y$.
+
+R1 hlm. 350 memberikan pemetaan
+
+```math
+H(x,y)=(2^y\cos x,2^y\sin x).
+```
+
+Jika $y=c$ tetap dan $x$ bebas, citranya lingkaran radius $2^c$. Contoh $c=3$ memberi radius 8; $c=-4$ memberi $1/16$.
+
+Jika $x=\theta$ tetap dan $y$ bebas, radius dapat bernilai setiap bilangan positif. Citranya sinar berarah $\theta$, tetapi **tidak termasuk titik asal**. Contoh $x=\pi/4$ memberi diagonal kuadran pertama, $x=\pi/3$ memberi sinar dengan rasio $v/u=\sqrt3$, $x=-3\pi/2$ searah sumbu $y$ positif, dan $x=4\pi/3$ di kuadran ketiga. Huruf $x,y$ adalah parameter sudut dan eksponen, bukan koordinat tujuan.
+
+Seluruh citranya bidang tanpa titik asal: setiap titik bukan nol mempunyai radius $r>0$ dan sudut $\theta$; pilih $y=\log_2 r,x=\theta$.
+
+Pemetaan jarak terhadap titik tetap $P$ ialah $d_P(X)=d(X,P)$, dari bidang ke bilangan nonnegatif. Prapeta $\{r\}$ adalah lingkaran radius $r$ untuk $r>0$ (titik $P$ untuk $r=0$); prapeta $[0,r]$ adalah cakram tertutup. Contoh $d_{(2,-1)}((5,3))=5$.
+
+Contoh fungsi lain $f(x,y)=x^2+\cos(xy)$ memberi $f(2,\pi/2)=4+\cos\pi=3$. Hubungan suhu $T(t)$ bergantung pada waktu. Semua contoh menunjukkan bahwa jenis atau dimensi tujuan tidak harus sama dengan jenis atau dimensi asal.
 
 ##### 2. Komposisi dan invers dengan domain/kodomain
 
-If f:S→T, g:U→V, T⊆U ensures (g∘f):S→V well-defined. More generally enough f(S)⊆U even if declared T not subset U. If this fails, can restrict S'={x∈S:f(x)∈U}, do **not** claim entire original domain; source p352 sec example reflects restriction.
+Misalkan $f:S\to T$ dan $g:U\to V$. Jika $T\subseteq U$ (atau cukup $f(S)\subseteq U$), keluaran $f$ selalu merupakan masukan yang sah bagi $g$. Komposisinya
 
-Example f:R→R,x↦3x−2, g(u)=1/cos u with domain u≠π/2+kπ. Composite g∘f(x)=1/cos(3x−2), domain x≠(2+π/2+kπ)/3. Composition sin(x²) from f square and g sin; f∘g=sin²x, generally different. For f:S→T and identity I_S,I_T, f∘I_S=f=I_T∘f (identity on correct set).
+```math
+(g\circ f)(x)=g(f(x)).
+```
 
-Composition associative: h∘(g∘f)=(h∘g)∘f because h(g(f(x))) every x. Works arbitrary sets with compatible types.
-   
-Inverse g:T→S is two identities $g∘f=I_S,\ f∘g=I_T$. If inverse exists, injective and surjective: f(x)=f(y) ⇒g values x=y; every z∈T reached by f(g(z)). Conversely if both, unique preimage defines g; then both identities.
+Jika syarat gagal, domain komposisi dibatasi menjadi
 
-Inverse uniqueness if g,h both: g=g∘I_T=g∘(f∘h)=(g∘f)∘h=h. Example square f:(0,∞)→(0,∞) bijective, inverse positive sqrt; [0,∞) variant also bijective; on R square not injective. Exp a^x:R→(0,∞),a>0≠1, inverse log; if declare codomain R, not onto, so inverse as map R→R unavailable. Translation/rotation inverse earlier.
-   
-Mixed dilation F_{a,b}(x,y)=(ax,by), a,b nonzero. Inverse (u,v)→(u/a,v/b); both directions verified. If either coefficient zero no injectivity. Another f(x,y)=(2x+y,x−3y), solve u=2x+y,v=x−3y. Multiply v by2, subtract from u: u−2v=7y (check 2x+y−(2x−6y)=7y), y=(u−2v)/7, x=(3u+v)/7.
+```math
+S'=\{x\in S:f(x)\in U\}.
+```
 
-Substitute both identities. In general M=[[a,b],[c,d]], determinant D=ad−bc. If D≠0, inverse (u,v)→((du−bv)/D,(−cu+av)/D). Derive elimination by multiplication and subtraction, no matrix general theory needed. If D=0, either zero matrix or two columns dependent; nonzero kernel vector (b,−a) when first row nonzero, second dot cb−da=−D=0; if first row zero pick perpendicular to second. Then noninjective, no inverse.
-   
-Cancellation h∘f=h∘g and h invertible ⇒ compose h^{-1} left, f=g. Left cancellation needs injective h; right cancellation for f∘h=g∘h needs h surjective. Inverses of composition reverse order: (f∘g)^{-1}=g^{-1}∘f^{-1}, general list reverse by cancellation adjacent. If every f_i involution f_i²=I and f_1∘...∘f_m∘f=I, compose inverse of product left ⇒f=f_m∘...∘f_1. Do not reorder arbitrary noncommuting functions.
+Jangan menetapkan domain semula secara otomatis.
 
-##### 3. Iteration of self-mappings, powers and identities
+Contoh $f(x)=3x-2$ dan $g(u)=1/\cos u$. Karena $g$ tidak terdefinisi pada $u=\pi/2+k\pi,\ k\in\mathbb Z$,
 
-For f:S→S, f^k means composition k times, f^0=I_S. For x fixed f²(x)=f(f(x)), not f(x)². Example f(x)=x+3 ⇒f^k(x)=x+3k; invertible f^{-k}=x−3k. Translation F(X)=X+A ⇒F^k(X)=X+kA for integer k. f(x)=x³ ⇒f^2(x)=x^9,f^3=x^{27},f^k=x^{3^k} (nonnegative k). For negative k, inverse f^{-1}(x)=∛x and iterated root of index3^k, valid all real since odd root. Do not write general negative rational power of negative x without careful convention; root notation handles it. 
-   
-For m,n≥0, f^{m+n}=f^m∘f^n, grouping iteration. If invertible define f^{-k}=(f^{-1})^k. Cancellation f^k∘f^{-k}=I: base1 definition; induction step f^{k+1}∘f^{-(k+1)}=f∘(f^k∘f^{-k})∘f^{-1}=I. Opposite direction analogous. This proves integer exponent law by signs/length reduction; induction formal chapter16. 
-   
-If f^m=f^n, invertible, compose f^{-n} ⇒f^{m−n}=I. Example f^4=f ⇒f³=I, not necessarily f=I (3-cycle example). If f^3=f^5=I then f²=I (difference), f^3/f² composition gives f=I. If f^4=f^{11}=I, gcd1 ⇒ f=I via exponent Euclid. If f^n=I, inverse f^{n−1} (if n=1 then f=I, any positive power I). If f,g commute and both invertible, integer powers commute: from fg=gf, multiply by inverses gives relations with inverse; grouping can collect powers. Examples f³g² f^{-2}f⁵g^{-5}=f^6 g^{−3}; f⁴g⁵ f^{-5}g^{-7}g²f²=f¹g^0=f. Only if commute! 
-   
-For commuting involutions f²=g²=I, (fg)²=f g f g=f²g²=I, thus (fg)^n=I for n even, fg for n odd (integer negative too, because inverse itself). **R1 p359 exercise10 asks to prove (fg)^3=I.** Printed visual confirms; false generally. Counterexample set{1,2}, f swap 1↔2, g=I, commute both squared identity; fg=f≠I, cube f≠I. Correct (fg)^3=fg. If additionally fg=I then cube I. This is logical source audit rather than reproducing false statement.
+```math
+(g\circ f)(x)=\frac1{\cos(3x-2)}
+```
 
-##### 4. Permutations: representation, product and inverse
+dengan pengecualian
 
-Let J_n={1,…,n}. A permutation σ:J_n→J_n is injective; because n finite, n distinct values within n labels imply onto ⇒ bijection. We use list [σ(1),σ(2),…,σ(n)] for second row of standard two-row notation. Example σ=[2,4,1,3] on J4: σ(1)=2, σ(2)=4, etc. Invalid [2,2,1,3] repeats output. Identity [1,2,3,4]. 
-   
-Product στ means σ∘τ, τ done first: (στ)(i)=σ(τ(i)). Example σ=[2,3,1,4], τ=[1,4,3,2]. Compute στ=[2,4,1,3]; τσ=[4,3,1,2] different. Show every i, don't concatenate lists or multiply componentwise. Inverse σ^{-1}(j)=i iff σ(i)=j, so inverse list computed by place index i at slot σ(i). For σ=[2,4,1,3], inverse=[3,1,4,2]; composition both ways identity. Product inverse reverses order, powers from previous. 
-   
-Transposition (a b) swaps a,b distinct and fixes all others. Square I, inverse itself. R1 uses bracket cycle [a,b]; to avoid ambiguity with whole-image list we use parentheses for cycles. Identity empty product of transpositions (0 factors).
+```math
+x\ne\frac{2+\pi/2+k\pi}{3}.
+```
 
-Every permutation can factor into transpositions via fixing labels descending: if σ(n)=k≠n, left-multiply τ_n=(n k), so τ_nσ(n)=n. If already fixed τ_n=I. This leaves remaining labels in J_{n−1} because permutation injective, now fix n−1 similarly without disturbing n.
+Jika $f(x)=x^2$ dan $g(x)=\sin x$, komposisi $g\circ f=\sin(x^2)$, sedangkan $f\circ g=\sin^2 x$. Urutan penting.
 
-Continue to 1. Then τ_1…τ_n σ=I ⇒σ=τ_n…τ_1 (reverse inverse; each τ involution). Omit identity factors. Example σ=[4,1,3,2] J4: σ(4)=2, τ4=(4 2), product sends4→4, list[2,1,3,4]. σ'(3)=3 no action; next τ2=(2 1) sends2→2, remainder I.
+Pemetaan identitas $I_S$ membiarkan setiap unsur $S$ tetap. Untuk $f:S\to T$, berlaku $f\circ I_S=f=I_T\circ f$. Hati-hati bahwa identitas melekat pada himpunan yang sesuai.
 
-Hence σ=(4 2)(2 1). Nonunique: insert ττ anywhere to get same permutation with two extra factors. Does this imply parity unique? Need proof below, not assumption from these examples.
+Komposisi bersifat asosiatif:
 
-##### 5. Orbit/cycle decomposition, periods
+```math
+h\circ(g\circ f)=(h\circ g)\circ f.
+```
 
-For any label i, sequence i,σ(i),σ²(i),... cannot all distinct because n finite. If σ^r(i)=σ^s(i), r<s, apply σ^{-r} ⇒σ^{s-r}(i)=i. Choose least positive k with σ^k(i)=i; first k labels distinct, otherwise subtract exponents to deduce smaller positive period. Orbit set {i,…,σ^{k−1}(i)}. Cycle (i σ(i) … σ^{k−1}(i)) maps each to next, last to first; rotating start position same cycle, reversing usually inverse not same. Fixed point length1. 
-   
-Orbits either equal or disjoint: if σ^r(a)=σ^s(b), then a=σ^{s−r}(b) with inverse allowed, so every iterate of a belongs orbit b (reduce exponent modulo its period); conversely b orbit a. Hence disjoint partitions J_n.
+Kedua ruas memberi $h(g(f(x)))$ pada setiap masukan jika domain dan kodomainnya cocok.
 
-Permutation equals product of disjoint cycles (each acts identity outside support), cycles commute because supports disjoint. Order of cycles not important but order **within** cycle essential. Example σ=[3,5,1,6,2,4,7] on J7 ⇒(1 3)(2 5)(4 6)(7) three transpositions and fixed7.
+**Pemetaan invers.** Invers $g:T\to S$ dari $f:S\to T$ harus memenuhi kedua identitas:
 
-Period of each moved element2, fixed7 order1. Another σ=[2,3,1,5,6,4,7] ⇒(1 2 3)(4 5 6)(7), each 3-cycle order3. Whole permutation order lcm of cycle lengths including1: σ^m=I iff m divisible by each length. If lengths2 and3, order6; if identity n singletons, order1.
-   
-A k-cycle (a1 a2 … ak) can express as transpositions (a1 ak)(a1 a_{k-1})…(a1 a2); check rightmost mapping a1→a2, a_j→a_{j+1}, ak→a1. Exactly k−1 factors. Example (1 4 2 6)=(1 6)(1 2)(1 4). This creates an alternative to descending fixing algorithm; if disjoint cycles count c incl fixed, sum(k_i−1)=n−c. 
-   
-![Cycle split and merge](books/basic-math/assets/permutation-cycles.svg)
+```math
+g\circ f=I_S,\qquad f\circ g=I_T.
+```
 
-##### 6. Sign theorem and split/merge proof
+Jika invers ada, maka pemetaan injektif: dari $f(x)=f(y)$, terapkan $g$ untuk memperoleh $x=y$. Ia juga surjektif: untuk setiap $z\in T$, $f(g(z))=z$ membuktikan $z$ tercapai.
 
-Let τ=(a b) and multiply on left τσ. This changes only arrows whose targets are a or b: instead of predecessor of a→a, goes to b; predecessor of b→b goes to a. All other arrows unchanged. Two cases:
-   
-- a,b belong to **same** cycle. Rotate cycle written (a,u1,…,ur,b,v1,…,vs), with either list possibly empty. After τσ, predecessor of b (ur or a if none) now points to a, closing first cycle (a,u1,…,ur). Predecessor of a (vs or b) now points to b, closing second (b,v1,…,vs). Other cycles untouched, count increases1. Examples σ=(1 2 3 4 5), τ=(2 5): σ arrows 1→2 swapped to5,4→5 swapped to2, cycles (1 5)(2 3 4), count1→2.
-- a,b belong to **different** cycles (a,u1,…,ur) and (b,v1,…,vs). Swap the two arrows closing them; first cycle goes at predecessor a onward to b then traverses second, predecessor b returns a. Merged cycle (a,u1,…,ur,b,v1,…,vs), count decreases1. Works fixed singleton (empty lists). Example σ=(1 2)(3 4 5), τ=(1 3): product cycle(1 2 3 4 5).
-   
-Thus left multiplication by any transposition changes orbit count by ±1, regardless which labels and current σ. Start identity with n cycles (all singleton). If σ=τ1…τm, apply τm first, then ...,τ1. After m operations, count c satisfies c−n≡m mod2 because each ±1≡1 mod2. Hence
+Sebaliknya, jika $f$ injektif dan surjektif, setiap $z\in T$ mempunyai tepat satu prapeta $x\in S$. Definisikan $g(z)=x$; kedua identitas terpenuhi. Invers unik: jika $g$ dan $h$ keduanya invers,
+
+```math
+g=g\circ I_T=g\circ(f\circ h)=(g\circ f)\circ h=h.
+```
+
+Contoh fungsi kuadrat pada seluruh real tidak injektif. Jika domain dan kodomainnya $[0,\infty)$, ia bijektif, dengan invers akar kuadrat utama. Hal yang sama untuk domain/kodomain $(0,\infty)$. Eksponensial $a^x$, $a>0,a\ne1$, bijektif dari real ke $(0,\infty)$, dengan invers logaritma. Jika kodomainnya seluruh real, ia tidak surjektif.
+
+**Contoh invers pemetaan koordinat.** Dilatasi campuran
+
+```math
+F_{a,b}(x,y)=(ax,by)
+```
+
+mempunyai invers $(u,v)\mapsto(u/a,v/b)$ ketika $a,b\ne0$. Jika salah satu koefisien nol, koordinat asal yang berbeda akan mempunyai citra sama, sehingga tidak injektif.
+
+Untuk $f(x,y)=(2x+y,x-3y)$, tulis keluaran $u=2x+y,\ v=x-3y$. Eliminasi:
+
+```math
+u-2v=7y,\qquad y=\frac{u-2v}7.
+```
+
+Substitusikan untuk memperoleh $x=(3u+v)/7$. Jadi
+
+```math
+f^{-1}(u,v)=\left(\frac{3u+v}7,\frac{u-2v}7\right).
+```
+
+Kedua komposisi dengan $f$ mengembalikan koordinat semula.
+
+Secara umum, jika $u=ax+by,\ v=cx+dy$, tulis $D=ad-bc$. Bila $D\ne0$, eliminasi memberi
+
+```math
+x=\frac{du-bv}{D},\qquad y=\frac{-cu+av}{D}.
+```
+
+Jika $D=0$ dan baris pertama bukan nol, vektor bukan nol $(b,-a)$ dipetakan ke $(0,0)$, sebab $ab-ba=0$ dan $cb-da=-D=0$. Jika baris pertama nol, gunakan vektor tegak lurus baris kedua yang bukan nol. Jika kedua baris nol, setiap vektor dipetakan ke nol. Dalam semua kasus $D=0$ pemetaan tidak injektif, sehingga tidak mempunyai invers.
+
+**Pencoretan dalam komposisi.** Jika $h\circ f=h\circ g$ dan $h$ injektif, hasilnya $f=g$; bila invers tersedia, terapkan invers kiri. Jika $f\circ h=g\circ h$, pencoretan kanan memerlukan $h$ surjektif agar setiap masukan $f,g$ tercapai.
+
+Invers komposisi membalik urutan:
+
+```math
+(f\circ g)^{-1}=g^{-1}\circ f^{-1}.
+```
+
+Buktikan dengan mengomposisikan kedua arah dan menghapus pasangan invers yang berdekatan. Untuk banyak pemetaan urutannya dibalik seluruhnya. Jika $f_i^2=I$ (involusi) dan $f_1\circ\cdots\circ f_m\circ f=I$, maka $f=f_m\circ\cdots\circ f_1$. Jangan menukar pemetaan yang tidak komutatif.
+
+##### 3. Iterasi pemetaan diri, pangkat dan identitas
+
+Pangkat pemetaan adalah komposisi berulang. Untuk $f:S\to S$, $f^k$ berarti $f$ dikomposisikan $k$ kali, sedangkan $f^0=I_S$.
+
+```math
+f^2(x)=f(f(x)).
+```
+
+Ini **bukan** kuadrat nilai $(f(x))^2$. Contoh $f(x)=x+3$: setelah $k$ langkah, $f^k(x)=x+3k$; inversnya $f^{-1}(x)=x-3$. Karena itu $f^{-k}(x)=x-3k$. Untuk translasi vektor $F(X)=X+A$, berlaku $F^k(X)=X+kA$ untuk bilangan bulat $k$.
+
+Contoh $f(x)=x^3$:
+
+```math
+f^2(x)=x^9,\qquad f^3(x)=x^{27},\qquad f^k(x)=x^{3^k}\ (k\ge0).
+```
+
+Untuk $k>0$, $f^{-k}(x)$ adalah akar berindeks $3^k$, sah pada semua real karena indeks ganjil. Gunakan notasi akar; pangkat rasional negatif untuk basis negatif membutuhkan konvensi domain yang cermat.
+
+Jika $m,n\ge0$, sifat asosiatif memberi
+
+```math
+f^{m+n}=f^m\circ f^n.
+```
+
+Jika $f$ dapat dibalik, definisikan $f^{-k}=(f^{-1})^k$. Dari $f\circ f^{-1}=I$, dan jika $f^k\circ f^{-k}=I$, maka
+
+```math
+f^{k+1}\circ f^{-(k+1)}=f\circ I\circ f^{-1}=I.
+```
+
+Pembuktian arah sebaliknya sama. Ini membenarkan pencoretan pangkat berlawanan dan hukum pangkat bulat untuk pemetaan dapat dibalik.
+
+Jika $f^m=f^n$, komposisikan dengan $f^{-n}$ sehingga $f^{m-n}=I$. Contoh $f^4=f$ memberi $f^3=I$, belum tentu $f=I$; siklus tiga akan menjadi contoh.
+
+Jika $f^3=f^5=I$, diperoleh $f^2=I$ dari selisih eksponen. Menghapus $f^2$ dari $f^3$ memberi $f=I$. Jika $f^4=f^{11}=I$, ulangi pengurangan eksponen seperti algoritme Euclid hingga FPB 1, sehingga $f=I$. Jika $f^n=I$ untuk $n\ge1$, inversnya $f^{n-1}$.
+
+Untuk dua pemetaan invertibel yang saling komutatif ($fg=gf$), pangkat bulat keduanya juga komutatif. Kita boleh mengumpulkan faktor dan menambah eksponennya. Contoh:
+
+```math
+f^3g^2f^{-2}f^5g^{-5}=f^6g^{-3}
+```
+
+```math
+f^4g^5f^{-5}g^{-7}g^2f^2=f.
+```
+
+Pengelompokan ini tidak berlaku jika pemetaan tidak komutatif.
+
+**Involusi dan contoh sangkalan.** Jika $f^2=g^2=I$ dan $fg=gf$,
+
+```math
+(fg)^2=fgfg=f^2g^2=I.
+```
+
+Jadi $(fg)^n=I$ jika $n$ genap dan $fg$ jika $n$ ganjil, termasuk pangkat bulat negatif. R1 hlm. 359 latihan 10 meminta pembuktian $(fg)^3=I$, tetapi ini tidak benar secara umum. Ambil himpunan $\{1,2\}$; $f$ menukar kedua unsur dan $g=I$. Keduanya komutatif dan kuadratnya identitas, namun $fg=f\ne I$. Kubiknya tetap $f\ne I$. Yang benar secara umum adalah $(fg)^3=fg$, dan baru menjadi $I$ bila $fg=I$.
+
+##### 4. Permutasi: representasi, komposisi dan invers
+
+**Permutasi** adalah bijeksi pada himpunan hingga. Ambil $J_n=\{1,2,\ldots,n\}$. Pemetaan injektif $J_n\to J_n$ otomatis surjektif, karena $n$ keluaran berbeda harus mengisi seluruh $n$ label.
+
+Tuliskan permutasi dengan daftar keluaran
+
+```math
+\sigma=[\sigma(1),\sigma(2),\ldots,\sigma(n)].
+```
+
+Misalnya pada $J_4$, $\sigma=[2,4,1,3]$ berarti $1\mapsto2,\ 2\mapsto4,\ 3\mapsto1,\ 4\mapsto3$. Daftar $[2,2,1,3]$ bukan permutasi karena keluaran 2 berulang. Identitas adalah $[1,2,3,4]$.
+
+**Perkalian berarti komposisi.** Dengan konvensi $\sigma\tau=\sigma\circ\tau$, kerjakan $\tau$ dahulu, baru $\sigma$. Contoh
+
+```math
+\sigma=[2,3,1,4],\qquad \tau=[1,4,3,2].
+```
+
+| Masukan $i$ | $\tau(i)$ | $\sigma(\tau(i))$ | $\tau(\sigma(i))$ |
+|---:|---:|---:|---:|
+| 1 | 1 | 2 | 4 |
+| 2 | 4 | 4 | 3 |
+| 3 | 3 | 1 | 1 |
+| 4 | 2 | 3 | 2 |
+
+Hasil $\sigma\tau=[2,4,1,3]$, sedangkan $\tau\sigma=[4,3,1,2]$. Urutan perkalian berpengaruh. Jangan menggabung daftar atau mengalikan angka pada posisi yang sama.
+
+Untuk invers, $\sigma^{-1}(j)=i$ jika $\sigma(i)=j$. Letakkan indeks asal $i$ pada posisi keluaran $\sigma(i)$. Contoh $[2,4,1,3]^{-1}=[3,1,4,2]$, yang bila dikomposisikan kedua arah memberi identitas.
+
+**Transposisi.** Lambang $(a\ b)$ menukar tepat dua label berbeda $a,b$, sisanya tetap. Kuadratnya identitas dan inversnya dirinya sendiri. R1 menggunakan kurung siku untuk siklus; di sini gunakan kurung biasa agar tidak rancu dengan daftar keluaran seluruh permutasi.
+
+Setiap permutasi dapat dinyatakan sebagai hasil kali transposisi. Berikut cara membuktikannya.
+
+- **Langkah 1.** Jika $\sigma(n)=k\ne n$, kalikan di kiri dengan $\tau_n=(n\ k)$. Hasil sekarang menetapkan label $n$.
+- **Langkah 2.** Karena pemetaan injektif, label sisanya dipetakan dalam $J_{n-1}$.
+- **Langkah 3.** Lakukan hal yang sama untuk $n-1,n-2,\ldots,1$, tanpa mengganggu label yang sudah tetap.
+- **Langkah 4.** Jika label sudah tetap, langkah itu cukup menggunakan identitas.
+
+Hasil akhir $\tau_1\cdots\tau_n\sigma=I$. Balikkan urutan dan gunakan fakta bahwa setiap transposisi adalah invers dirinya:
+
+```math
+\sigma=\tau_n\cdots\tau_1.
+```
+
+Contoh $\sigma=[4,1,3,2]$. Label 4 dipetakan ke 2, sehingga $\tau_4=(4\ 2)$. Setelah perkalian kiri, daftar menjadi $[2,1,3,4]$. Label 3 sudah tetap. Gunakan $\tau_2=(2\ 1)$ untuk mendapatkan identitas. Maka
+
+```math
+\sigma=(4\ 2)(2\ 1).
+```
+
+Faktorisasi ini tidak unik. Kita dapat menyisipkan $\tau\tau=I$ dan menambah dua faktor tanpa mengubah permutasi. Apakah genap/ganjil banyak faktor tetap unik? Itu akan dibuktikan pada §6.
+
+##### 5. Dekomposisi orbit dan siklus, periode
+
+**Orbit dan periode.** Pilih suatu label $i$ dan ikuti urutan $i,\sigma(i),\sigma^2(i),\ldots$. Karena hanya ada $n$ label, suatu unsur akhirnya berulang.
+
+Jika $\sigma^r(i)=\sigma^s(i)$ untuk $r<s$, terapkan $\sigma^{-r}$, sehingga $\sigma^{s-r}(i)=i$. Ambil bilangan positif terkecil $k$ yang memenuhi $\sigma^k(i)=i$. Bilangan $k$ adalah periode label itu. Unsur sebelum kembali ke $i$ semuanya berbeda; jika ada pengulangan lebih awal, terdapat periode positif yang lebih kecil.
+
+Orbitnya adalah $\{i,\sigma(i),\ldots,\sigma^{k-1}(i)\}$. Siklus
+
+```math
+(i\ \sigma(i)\ \cdots\ \sigma^{k-1}(i))
+```
+
+menunjukkan bahwa setiap label dikirim ke label sesudahnya dan label terakhir kembali ke awal. Mengganti titik awal siklus tidak mengubah pemetaan, tetapi membalik arah biasanya menghasilkan invers yang berbeda. Label tetap mempunyai periode satu.
+
+**Orbit sama atau saling lepas.** Jika $\sigma^r(a)=\sigma^s(b)$, maka $a=\sigma^{s-r}(b)$. Karena pemetaan invertibel, seluruh iterasi $a$ merupakan unsur orbit $b$ dan sebaliknya. Jadi kedua orbit sama. Jika tidak memiliki unsur bersama, keduanya saling lepas.
+
+Setiap permutasi karenanya merupakan hasil kali siklus-siklus saling lepas. Siklus dengan orbit berbeda komutatif karena bertindak pada himpunan label yang berbeda. Urutan di dalam satu siklus tetap penting.
+
+Contoh
+
+```math
+[3,5,1,6,2,4,7]=(1\ 3)(2\ 5)(4\ 6)(7).
+```
+
+Tiga siklus panjang dua dan label 7 tetap. Contoh lain:
+
+```math
+[2,3,1,5,6,4,7]=(1\ 2\ 3)(4\ 5\ 6)(7).
+```
+
+Orde permutasi ialah bilangan positif terkecil $m$ yang membuat $\sigma^m=I$. Karena setiap label dalam siklus panjang $k$ kembali setelah kelipatan $k$, orde merupakan KPK semua panjang siklus, termasuk panjang satu. Siklus panjang 2 dan 3 memberi orde 6; identitas hanya mempunyai siklus panjang satu, sehingga orde 1.
+
+**Memecah satu siklus menjadi transposisi.** Siklus panjang $k$ dapat ditulis sebagai
+
+```math
+(a_1\ a_2\ \cdots\ a_k)=(a_1\ a_k)(a_1\ a_{k-1})\cdots(a_1\ a_2).
+```
+
+Kerjakan dari kanan dan periksa: $a_1\to a_2,\ a_j\to a_{j+1}$, dan $a_k\to a_1$. Ada $k-1$ faktor. Contoh $(1\ 4\ 2\ 6)=(1\ 6)(1\ 2)(1\ 4)$.
+
+Jika permutasi pada $n$ label memiliki $c$ siklus saling lepas, termasuk titik tetap, metode ini memberikan $\sum_i(k_i-1)=n-c$ transposisi.
+
+![Pemecahan dan penggabungan siklus](books/basic-math/assets/permutation-cycles.svg)
+
+##### 6. Teorema tanda dan bukti pemisahan/penggabungan siklus
+
+Tujuan kita adalah membuktikan bahwa seluruh faktorisasi transposisi dari permutasi yang sama memiliki paritas sama. Jangan mengasumsikan hal ini hanya dari contoh.
+
+Ambil transposisi $\tau=(a\ b)$ dan kalikan $\sigma$ di kiri: $\tau\sigma$. Pemetaan ini hanya mengubah dua anak panah: yang tadinya menuju $a$ kini menuju $b$, dan yang tadinya menuju $b$ kini menuju $a$. Ada dua kasus.
+
+**Kasus satu: $a,b$ berada dalam siklus sama.** Tulis siklus itu sebagai
+
+```math
+(a\ u_1\ \cdots\ u_r\ b\ v_1\ \cdots\ v_s).
+```
+
+Salah satu daftar $u$ atau $v$ boleh kosong. Pendahulu $b$ sekarang menunjuk $a$, sedangkan pendahulu $a$ sekarang menunjuk $b$. Siklus semula terpisah menjadi
+
+```math
+(a\ u_1\ \cdots\ u_r)(b\ v_1\ \cdots\ v_s).
+```
+
+Siklus lain tidak berubah, dan jumlah siklus bertambah satu.
+
+Contoh $\sigma=(1\ 2\ 3\ 4\ 5)$, $\tau=(2\ 5)$. Panah $1\to2$ berubah menjadi $1\to5$; panah $4\to5$ berubah menjadi $4\to2$. Hasil $(1\ 5)(2\ 3\ 4)$, dari satu menjadi dua siklus.
+
+**Kasus dua: $a,b$ berada dalam siklus berbeda.** Tulis keduanya
+
+```math
+(a\ u_1\ \cdots\ u_r)(b\ v_1\ \cdots\ v_s).
+```
+
+Setelah panah penutup ditukar, siklus pertama masuk ke yang kedua, lalu kembali ke awal. Hasil:
+
+```math
+(a\ u_1\ \cdots\ u_r\ b\ v_1\ \cdots\ v_s).
+```
+
+Jumlah siklus berkurang satu. Kasus daftar kosong, yaitu label tetap, juga sah.
+
+Contoh $\sigma=(1\ 2)(3\ 4\ 5)$, $\tau=(1\ 3)$ memberi $\tau\sigma=(1\ 2\ 3\ 4\ 5)$, dari dua menjadi satu siklus.
+
+**Kesimpulan paritas.** Setiap perkalian kiri dengan transposisi mengubah jumlah siklus tepat $+1$ atau $-1$. Identitas pada $n$ label mempunyai $n$ siklus satu unsur.
+
+Jika $\sigma=\tau_1\cdots\tau_m$, mulai dari identitas, kalikan $\tau_m$ dahulu, kemudian faktor-faktor berikutnya dari kanan ke kiri. Setelah $m$ langkah, jumlah siklus $c$ memenuhi
+
+```math
+c-n\equiv m\pmod2,
+```
+
+karena $+1$ dan $-1$ sama-sama kongruen dengan 1 modulo 2. Maka
 
 ```math
 m\equiv n-c\pmod2.
 ```
 
-m may differ between decompositions but parity fixed. Define sign $\operatorname{sgn}σ=(-1)^m=(-1)^{n-c}$. Even iff sign+1, odd iff−1. Identity sign+1. Transposition sign−1. Product sign multiplicative: concatenate transposition factorizations, number sums, parity exponent adds; sign inverse same because reverse factors same count. 
-   
-Example σ=(1 5 2)(3 4)(6) on J6 has c=3, n−c=3 odd, sign−1; transposition representation (1 2)(1 5)(3 4) length3. Counting cycles faster than explicitly forming transpositions for sign, though both can verify.
-   
-Alternative check via inversion count: list σ(1)…σ(n), count pairs i<j with σ(i)>σ(j). Swapping adjacent **outputs** changes exactly one inversion parity; arbitrary transposition of values can be decomposed into odd number of adjacent swaps (distance d gives 2d−1). Starting identity inversion0, sign=(-1)^{#inversions}. This is independent computational check; no need use it to replace split/merge proof. 
-   
-For n≥2, number even permutations equals odd: fix transposition τ, map E→odd by σ↦τσ (sign flips). It is bijective because inverse same τ. n=1 only identity even, n=0 empty bijection convention. 
-   
-Number of permutations J_n is n!, proof: choose image of1 n options, image2 remaining n−1, ...; product n!. R1 asks inductive proof using transposition cosets: assume J_n has n!, extend each σ to fix n+1. Every permutation π of J_{n+1} has π(n+1)=k, if k≠n+1 left-multiply τ_k=(k n+1) so fixes n+1, giving unique extended σ.
+Nilai $m$ dapat berbeda menurut faktorisasi, tetapi paritasnya hanya ditentukan oleh $n,c$, bukan pilihan faktorisasi. Definisikan tanda permutasi:
 
-Thus π=τσ for k=1..n or τ=I for k=n+1. Different k yield different image of n+1; same k and different σ differ by cancellation, all distinct. Therefore |S_{n+1}|=(n+1)|S_n|=(n+1)! from base n=1. Even/odd each n!/2 for n≥2. This proof recovers actual construction, not assumption group size.
-   
+```math
+\operatorname{sgn}\sigma=(-1)^m=(-1)^{n-c}.
+```
+
+Tanda +1 berarti genap dan −1 berarti ganjil. Identitas genap; transposisi ganjil. Perkalian menggabungkan daftar faktor, sehingga tanda hasil kali merupakan perkalian tanda. Invers membalik urutan transposisi tetapi tidak mengubah jumlahnya, sehingga tandanya tetap.
+
+Contoh $\sigma=(1\ 5\ 2)(3\ 4)(6)$ pada $J_6$. Ada tiga siklus, maka $n-c=3$ ganjil dan tanda −1. Faktorisasi transposisinya $(1\ 2)(1\ 5)(3\ 4)$, juga tiga faktor.
+
+**Pemeriksaan alternatif melalui inversi.** Pada daftar keluaran, inversi adalah pasangan posisi $i<j$ dengan $\sigma(i)>\sigma(j)$. Pertukaran dua keluaran berdampingan mengubah tepat satu paritas inversi. Transposisi nilai dengan jarak posisi $d$ dapat dibentuk dari $2d-1$ pertukaran berdampingan, bilangan ganjil. Dari identitas yang tidak memiliki inversi, diperoleh
+
+```math
+\operatorname{sgn}\sigma=(-1)^{\#\text{inversi}}.
+```
+
+Ini cara pemeriksaan tambahan, bukan pengganti bukti pemecahan/penggabungan siklus di atas.
+
+**Menghitung permutasi.** Ada $n!$ permutasi pada $J_n$: pilih keluaran label 1 dari $n$ pilihan, keluaran label 2 dari $n-1$ pilihan tersisa, dan seterusnya hingga pilihan terakhir.
+
+R1 meminta juga bukti induksi dengan transposisi. Asumsikan $J_n$ memiliki $n!$ permutasi. Perluas masing-masing dengan menetapkan label $n+1$. Setiap permutasi $\pi$ pada $J_{n+1}$ mempunyai $\pi(n+1)=k$. Jika $k\ne n+1$, perkalian kiri $(k\ n+1)$ membuat label $n+1$ tetap, sehingga hasilnya salah satu perluasan $\sigma$. Jika $k=n+1$, gunakan identitas.
+
+Maka setiap $\pi$ unik berbentuk $\tau_k\sigma$, dengan $n+1$ pilihan $\tau_k$ dan $n!$ pilihan $\sigma$. Jika $k$ berbeda, citra $n+1$ berbeda; jika $k$ sama, pencoretan memberi bahwa dua $\sigma$ berbeda menghasilkan permutasi berbeda. Jadi
+
+```math
+\lvert S_{n+1}\rvert=(n+1)\lvert S_n\rvert=(n+1)!.
+```
+
+Basis $n=1$ memiliki satu permutasi. Untuk $n=0$, satu bijeksi kosong menurut konvensi $0!=1$.
+
+Untuk $n\ge2$, pilih satu transposisi tetap $\tau$. Pemetaan $\sigma\mapsto\tau\sigma$ membalik tanda dan memiliki invers yang sama. Maka permutasi genap dan ganjil sama banyak, masing-masing $n!/2$. Untuk $n=1$, satu-satunya permutasi adalah identitas genap.
+
 ##### 7. Latihan bertingkat
 
-1. Permutasi σ=[2,4,1,3] J4: transposition factorization, inverse, disjoint cycles, sign and order.
-2. Permutasi σ=[1,2,3,4] J4: transposition factorization, inverse, disjoint cycles, sign and order.
-3. Permutasi σ=[3,4,2,1] J4: transposition factorization, inverse, disjoint cycles, sign and order.
-4. Permutasi σ=[3,4,1,2] J4: transposition factorization, inverse, disjoint cycles, sign and order.
-5. Permutasi σ=[2,1,4,3] J4: transposition factorization, inverse, disjoint cycles, sign and order.
-6. Permutasi σ=[2,3,4,1] J4: transposition factorization, inverse, disjoint cycles, sign and order.
-7. Permutasi σ=[1,3,2,4] J4: transposition factorization, inverse, disjoint cycles, sign and order.
-8. Permutasi σ=[2,4,3,1] J4: transposition factorization, inverse, disjoint cycles, sign and order.
-9. Permutasi σ=[1,4,3,2] J4: transposition factorization, inverse, disjoint cycles, sign and order.
-10. Permutasi σ=[4,1,2,3] J4: transposition factorization, inverse, disjoint cycles, sign and order.
-11. Permutasi σ=[4,1,2,5,3] J5: transposition factorization, inverse, disjoint cycles, sign and order.
-12. Permutasi σ=[2,4,5,3,1] J5: transposition factorization, inverse, disjoint cycles, sign and order.
-13. Permutasi σ=[5,4,1,3,2] J5: transposition factorization, inverse, disjoint cycles, sign and order.
-14. Permutasi σ=[4,1,5,3,2] J5: transposition factorization, inverse, disjoint cycles, sign and order.
-15. Permutasi σ=[2,1,5,3,4] J5: transposition factorization, inverse, disjoint cycles, sign and order.
-16. Permutasi σ=[5,1,4,3,2] J5: transposition factorization, inverse, disjoint cycles, sign and order.
-17. Permutasi σ=[4,1,2,3,5] J5: transposition factorization, inverse, disjoint cycles, sign and order.
-18. Permutasi σ=[2,4,1,3,5] J5: transposition factorization, inverse, disjoint cycles, sign and order.
-19. Permutasi σ=[2,4,1,5,3] J5: transposition factorization, inverse, disjoint cycles, sign and order.
-20. Permutasi σ=[2,5,4,3,1] J5: transposition factorization, inverse, disjoint cycles, sign and order.
-21. Permutasi σ=[1,5,3,2,4,6] J6: transposition factorization, inverse, disjoint cycles, sign and order.
-22. Permutasi σ=[3,6,2,1,4,5] J6: transposition factorization, inverse, disjoint cycles, sign and order.
-23. Permutasi σ=[3,6,5,4,1,2] J6: transposition factorization, inverse, disjoint cycles, sign and order.
-24. Permutasi σ=[2,5,4,3,6,1] J6: transposition factorization, inverse, disjoint cycles, sign and order.
-25. Permutasi σ=[1,6,3,2,5,4] J6: transposition factorization, inverse, disjoint cycles, sign and order.
-26. Permutasi σ=[6,4,3,1,2,5] J6: transposition factorization, inverse, disjoint cycles, sign and order.
-27. Permutasi σ=[3,2,1,4,5,6] J6: transposition factorization, inverse, disjoint cycles, sign and order.
-28. Permutasi σ=[6,4,1,3,2,5] J6: transposition factorization, inverse, disjoint cycles, sign and order.
-29. Permutasi σ=[1,6,5,2,3,4] J6: transposition factorization, inverse, disjoint cycles, sign and order.
-30. Permutasi σ=[2,4,5,6,3,1] J6: transposition factorization, inverse, disjoint cycles, sign and order.
-31. σ=[2,3,1],τ=[2,1,3]. Calculate στ,τσ; commute? sign product.
-32. σ=[2,3,1],τ=[2,1,3]. Calculate στ,τσ; commute? sign product.
-33. σ=[3,1,2],τ=[2,3,1]. Calculate στ,τσ; commute? sign product.
-34. σ=[2,3,1],τ=[2,3,1]. Calculate στ,τσ; commute? sign product.
-35. σ=[2,3,1],τ=[2,3,1]. Calculate στ,τσ; commute? sign product.
-36. σ=[1,4,3,2],τ=[2,1,4,3]. Calculate στ,τσ; commute? sign product.
-37. σ=[3,2,1,4],τ=[2,3,4,1]. Calculate στ,τσ; commute? sign product.
-38. σ=[3,4,1,2],τ=[4,1,2,3]. Calculate στ,τσ; commute? sign product.
-39. σ=[1,3,2,4],τ=[2,4,3,1]. Calculate στ,τσ; commute? sign product.
-40. σ=[1,4,3,2],τ=[2,4,1,3]. Calculate στ,τσ; commute? sign product.
-41. σ=[5,1,4,3,2],τ=[4,1,5,3,2]. Calculate στ,τσ; commute? sign product.
-42. σ=[2,4,1,3,5],τ=[5,1,4,3,2]. Calculate στ,τσ; commute? sign product.
-43. σ=[5,1,4,3,2],τ=[2,5,1,3,4]. Calculate στ,τσ; commute? sign product.
-44. σ=[4,5,2,3,1],τ=[4,5,2,3,1]. Calculate στ,τσ; commute? sign product.
-45. σ=[5,4,1,3,2],τ=[2,1,4,5,3]. Calculate στ,τσ; commute? sign product.
-46. σ=[5,4,1,2,3,6],τ=[6,5,2,1,4,3]. Calculate στ,τσ; commute? sign product.
-47. σ=[3,2,1,6,5,4],τ=[2,5,4,3,6,1]. Calculate στ,τσ; commute? sign product.
-48. σ=[1,3,4,5,6,2],τ=[3,5,2,6,4,1]. Calculate στ,τσ; commute? sign product.
-49. σ=[3,2,1,4,5,6],τ=[2,4,5,3,6,1]. Calculate στ,τσ; commute? sign product.
-50. σ=[3,5,1,2,6,4],τ=[2,6,5,1,4,3]. Calculate στ,τσ; commute? sign product.
-51. σ=[3,4,1,2], left multiply τ=(1 3). Give orbit decomposition before/after and count change.
-52. σ=[2,1,4,3], left multiply τ=(2 4). Give orbit decomposition before/after and count change.
-53. σ=[1,3,2,4], left multiply τ=(3 1). Give orbit decomposition before/after and count change.
-54. σ=[2,4,3,1], left multiply τ=(4 2). Give orbit decomposition before/after and count change.
-55. σ=[1,4,3,2], left multiply τ=(1 3). Give orbit decomposition before/after and count change.
-56. σ=[3,4,5,2,1], left multiply τ=(1 3). Give orbit decomposition before/after and count change.
-57. σ=[1,5,3,2,4], left multiply τ=(2 4). Give orbit decomposition before/after and count change.
-58. σ=[3,4,1,5,2], left multiply τ=(3 5). Give orbit decomposition before/after and count change.
-59. σ=[1,3,5,2,4], left multiply τ=(4 1). Give orbit decomposition before/after and count change.
-60. σ=[1,5,3,2,4], left multiply τ=(5 2). Give orbit decomposition before/after and count change.
-61. σ=[2,4,3,5,6,1], left multiply τ=(1 3). Give orbit decomposition before/after and count change.
-62. σ=[3,6,5,4,1,2], left multiply τ=(2 4). Give orbit decomposition before/after and count change.
-63. σ=[2,4,6,3,5,1], left multiply τ=(3 5). Give orbit decomposition before/after and count change.
-64. σ=[1,5,4,6,3,2], left multiply τ=(4 6). Give orbit decomposition before/after and count change.
-65. σ=[2,4,5,1,6,3], left multiply τ=(5 1). Give orbit decomposition before/after and count change.
-66. Parametric x=2t,y=6−1t², until y=0. Time, hit coordinate, equation image.
-67. Parametric x=3t,y=8−2t², until y=0. Time, hit coordinate, equation image.
-68. Parametric x=4t,y=10−3t², until y=0. Time, hit coordinate, equation image.
-69. Parametric x=2t,y=12−4t², until y=0. Time, hit coordinate, equation image.
-70. Parametric x=3t,y=14−1t², until y=0. Time, hit coordinate, equation image.
-71. Parametric x=4t,y=16−2t², until y=0. Time, hit coordinate, equation image.
-72. Parametric x=2t,y=18−3t², until y=0. Time, hit coordinate, equation image.
-73. Parametric x=3t,y=20−4t², until y=0. Time, hit coordinate, equation image.
-74. Parametric x=4t,y=22−1t², until y=0. Time, hit coordinate, equation image.
-75. Parametric x=2t,y=24−2t², until y=0. Time, hit coordinate, equation image.
-76. Path x=1t,y=9−1t³, t≥0. Time y=0 and y=−5, path equation.
-77. Path x=2t,y=10−2t³, t≥0. Time y=0 and y=−5, path equation.
-78. Path x=3t,y=11−3t³, t≥0. Time y=0 and y=−5, path equation.
-79. Path x=1t,y=12−4t³, t≥0. Time y=0 and y=−5, path equation.
-80. Path x=2t,y=13−1t³, t≥0. Time y=0 and y=−5, path equation.
-81. Path x=3t,y=14−2t³, t≥0. Time y=0 and y=−5, path equation.
-82. Path x=1t,y=15−3t³, t≥0. Time y=0 and y=−5, path equation.
-83. Path x=2t,y=16−4t³, t≥0. Time y=0 and y=−5, path equation.
-84. Parametrization θ↦(1cosθ,1sinθ) all real. Describe image, proof.
-85. Parametrization θ↦(2cosθ,2sinθ) all real. Describe image, proof.
-86. Parametrization θ↦(3cosθ,3sinθ) all real. Describe image, proof.
-87. Parametrization θ↦(4cosθ,4sinθ) all real. Describe image, proof.
-88. Parametrization θ↦(1cosθ,5sinθ) all real. Describe image, proof.
-89. Parametrization θ↦(2cosθ,1sinθ) all real. Describe image, proof.
-90. Parametrization θ↦(3cosθ,2sinθ) all real. Describe image, proof.
-91. Parametrization θ↦(4cosθ,3sinθ) all real. Describe image, proof.
-92. Parametrization θ↦(1cosθ,4sinθ) all real. Describe image, proof.
-93. Parametrization θ↦(2cosθ,5sinθ) all real. Describe image, proof.
-94. Polar rectangle r∈[1,3],θ∈[0π/6,2π/6]. Image region area?
-95. Polar rectangle r∈[2,4],θ∈[1π/6,3π/6]. Image region area?
-96. Polar rectangle r∈[3,5],θ∈[2π/6,4π/6]. Image region area?
-97. Polar rectangle r∈[1,3],θ∈[0π/6,2π/6]. Image region area?
-98. Polar rectangle r∈[2,4],θ∈[1π/6,3π/6]. Image region area?
-99. Polar rectangle r∈[3,5],θ∈[2π/6,4π/6]. Image region area?
-100. Polar rectangle r∈[1,3],θ∈[0π/6,2π/6]. Image region area?
-101. Polar rectangle r∈[2,4],θ∈[1π/6,3π/6]. Image region area?
-102. f(x)=x+(-5); find f^1,f^{−1}, value at -2.
-103. f(x)=x+(-4); find f^2,f^{−2}, value at -1.
-104. f(x)=x+(-3); find f^3,f^{−3}, value at 0.
-105. f(x)=x+(-2); find f^4,f^{−4}, value at 1.
-106. f(x)=x+(-1); find f^1,f^{−1}, value at 2.
-107. f(x)=x+(0); find f^2,f^{−2}, value at -2.
-108. f(x)=x+(1); find f^3,f^{−3}, value at -1.
-109. f(x)=x+(2); find f^4,f^{−4}, value at 0.
-110. f(x)=x+(3); find f^1,f^{−1}, value at 1.
-111. f(x)=x+(4); find f^2,f^{−2}, value at 2.
-112. F(x,y)=(2x+(0)y,-1x+(3)y); find inverse.
-113. F(x,y)=(3x+(1)y,0x+(4)y); find inverse.
-114. F(x,y)=(4x+(-1)y,1x+(5)y); find inverse.
-115. F(x,y)=(1x+(0)y,2x+(2)y); find inverse.
-116. F(x,y)=(2x+(1)y,-2x+(3)y); find inverse.
-117. F(x,y)=(3x+(-1)y,-1x+(4)y); find inverse.
-118. F(x,y)=(4x+(0)y,0x+(5)y); find inverse.
-119. F(x,y)=(1x+(1)y,1x+(2)y); find inverse.
-120. F(x,y)=(2x+(-1)y,2x+(3)y); find inverse.
-121. Define mapping f:S→T and image of subset A.
-122. Square preimage of {4}, inverse function on R?
-123. Parametric (cos2θ,sin2θ), image all real θ.
-124. t↦(1−t²,t), image.
-125. t↦(t²,t⁴), image.
-126. t↦(t⁴,t⁸), image.
-127. t↦(t²,−t⁴), image.
-128. t↦(t²,t³), exact image.
-129. H(x,y)=(2^y cos x,2^y sin x), image lines y=3 and y=−4.
-130. H image x=π/4 and x=−3π/2.
-131. H image entire R²?
-132. Polar region r∈[0,3],θ∈[0,π/2].
-133. Polar region r∈[2,3],θ∈[0,2π].
-134. Distance function from P=(2,−1) and X=(5,3).
-135. f(x,y)=x²+cos(xy), at (2,π/2).
-136. Compose f(x)=3x−2, g(u)=sec u, domain.
-137. Compare f∘g and g∘f for f=x²,g=sin x.
-138. Proof mapping composition associative.
-139. Proof inverse unique.
-140. Invertible ⇒ injective and onto.
-141. Inverse mixed dilation (ax,by).
-142. Inverse of product f1...fm.
-143. If f^4=f and f invertible, what follows?
-144. If f³=f^5=I, show f=I.
-145. If f^4=f^11=I, show f=I.
-146. If f^n=I, inverse?
-147. If f,g commute, simplify f³g²f^{-2}f⁵g^{-5}.
-148. If f,g commute, simplify f⁴g⁵f^{-5}g^{-7}g²f².
-149. If f,g commute, simplify f⁴ f^{-8} g² f³ g³ f^{-2}.
-150. If involutions f_i and f1…fm f=I, solve f.
-151. If f²=g²=I and commute, (fg)³=I?
-152. For f=x³, f^k and f^{-k} on R.
-153. Why permutation injective on Jn onto?
-154. Show transpositions generate permutations.
-155. Why cycles disjoint or equal?
-156. Proof cycle k implies element period k.
-157. Express cycle (1 4 2 6) transpositions.
-158. Why sign well-defined independent factorization?
-159. Proof same-cycle split and different-cycle merge.
-160. Sign σ inverse sign and sign product?
-161. Even/odd number equality for n≥2.
-162. Count permutations by induction using τ extensions.
-163. Which is faster sign by orbit or transpositions?
-164. Identity permutation orbit count and sign J6.
-165. Count even and odd permutations J5.
+1. Permutasi $\sigma =[2,4,1,3] J_{4}$: tuliskan faktorisasi transposisi, invers, siklus saling lepas, tanda dan orde.
+2. Permutasi $\sigma =[1,2,3,4] J_{4}$: tuliskan faktorisasi transposisi, invers, siklus saling lepas, tanda dan orde.
+3. Permutasi $\sigma =[3,4,2,1] J_{4}$: tuliskan faktorisasi transposisi, invers, siklus saling lepas, tanda dan orde.
+4. Permutasi $\sigma =[3,4,1,2] J_{4}$: tuliskan faktorisasi transposisi, invers, siklus saling lepas, tanda dan orde.
+5. Permutasi $\sigma =[2,1,4,3] J_{4}$: tuliskan faktorisasi transposisi, invers, siklus saling lepas, tanda dan orde.
+6. Permutasi $\sigma =[2,3,4,1] J_{4}$: tuliskan faktorisasi transposisi, invers, siklus saling lepas, tanda dan orde.
+7. Permutasi $\sigma =[1,3,2,4] J_{4}$: tuliskan faktorisasi transposisi, invers, siklus saling lepas, tanda dan orde.
+8. Permutasi $\sigma =[2,4,3,1] J_{4}$: tuliskan faktorisasi transposisi, invers, siklus saling lepas, tanda dan orde.
+9. Permutasi $\sigma =[1,4,3,2] J_{4}$: tuliskan faktorisasi transposisi, invers, siklus saling lepas, tanda dan orde.
+10. Permutasi $\sigma =[4,1,2,3] J_{4}$: tuliskan faktorisasi transposisi, invers, siklus saling lepas, tanda dan orde.
+11. Permutasi $\sigma =[4,1,2,5,3] J_{5}$: tuliskan faktorisasi transposisi, invers, siklus saling lepas, tanda dan orde.
+12. Permutasi $\sigma =[2,4,5,3,1] J_{5}$: tuliskan faktorisasi transposisi, invers, siklus saling lepas, tanda dan orde.
+13. Permutasi $\sigma =[5,4,1,3,2] J_{5}$: tuliskan faktorisasi transposisi, invers, siklus saling lepas, tanda dan orde.
+14. Permutasi $\sigma =[4,1,5,3,2] J_{5}$: tuliskan faktorisasi transposisi, invers, siklus saling lepas, tanda dan orde.
+15. Permutasi $\sigma =[2,1,5,3,4] J_{5}$: tuliskan faktorisasi transposisi, invers, siklus saling lepas, tanda dan orde.
+16. Permutasi $\sigma =[5,1,4,3,2] J_{5}$: tuliskan faktorisasi transposisi, invers, siklus saling lepas, tanda dan orde.
+17. Permutasi $\sigma =[4,1,2,3,5] J_{5}$: tuliskan faktorisasi transposisi, invers, siklus saling lepas, tanda dan orde.
+18. Permutasi $\sigma =[2,4,1,3,5] J_{5}$: tuliskan faktorisasi transposisi, invers, siklus saling lepas, tanda dan orde.
+19. Permutasi $\sigma =[2,4,1,5,3] J_{5}$: tuliskan faktorisasi transposisi, invers, siklus saling lepas, tanda dan orde.
+20. Permutasi $\sigma =[2,5,4,3,1] J_{5}$: tuliskan faktorisasi transposisi, invers, siklus saling lepas, tanda dan orde.
+21. Permutasi $\sigma =[1,5,3,2,4,6] J_{6}$: tuliskan faktorisasi transposisi, invers, siklus saling lepas, tanda dan orde.
+22. Permutasi $\sigma =[3,6,2,1,4,5] J_{6}$: tuliskan faktorisasi transposisi, invers, siklus saling lepas, tanda dan orde.
+23. Permutasi $\sigma =[3,6,5,4,1,2] J_{6}$: tuliskan faktorisasi transposisi, invers, siklus saling lepas, tanda dan orde.
+24. Permutasi $\sigma =[2,5,4,3,6,1] J_{6}$: tuliskan faktorisasi transposisi, invers, siklus saling lepas, tanda dan orde.
+25. Permutasi $\sigma =[1,6,3,2,5,4] J_{6}$: tuliskan faktorisasi transposisi, invers, siklus saling lepas, tanda dan orde.
+26. Permutasi $\sigma =[6,4,3,1,2,5] J_{6}$: tuliskan faktorisasi transposisi, invers, siklus saling lepas, tanda dan orde.
+27. Permutasi $\sigma =[3,2,1,4,5,6] J_{6}$: tuliskan faktorisasi transposisi, invers, siklus saling lepas, tanda dan orde.
+28. Permutasi $\sigma =[6,4,1,3,2,5] J_{6}$: tuliskan faktorisasi transposisi, invers, siklus saling lepas, tanda dan orde.
+29. Permutasi $\sigma =[1,6,5,2,3,4] J_{6}$: tuliskan faktorisasi transposisi, invers, siklus saling lepas, tanda dan orde.
+30. Permutasi $\sigma =[2,4,5,6,3,1] J_{6}$: tuliskan faktorisasi transposisi, invers, siklus saling lepas, tanda dan orde.
+31. Diberikan $\sigma =[2,3,1],\tau =[2,1,3]$. Hitung $\sigma \tau ,\tau \sigma$. Apakah komutatif? Tentukan tanda hasil kali.
+32. Diberikan $\sigma =[2,3,1],\tau =[2,1,3]$. Hitung $\sigma \tau ,\tau \sigma$. Apakah komutatif? Tentukan tanda hasil kali.
+33. Diberikan $\sigma =[3,1,2],\tau =[2,3,1]$. Hitung $\sigma \tau ,\tau \sigma$. Apakah komutatif? Tentukan tanda hasil kali.
+34. Diberikan $\sigma =[2,3,1],\tau =[2,3,1]$. Hitung $\sigma \tau ,\tau \sigma$. Apakah komutatif? Tentukan tanda hasil kali.
+35. Diberikan $\sigma =[2,3,1],\tau =[2,3,1]$. Hitung $\sigma \tau ,\tau \sigma$. Apakah komutatif? Tentukan tanda hasil kali.
+36. Diberikan $\sigma =[1,4,3,2],\tau =[2,1,4,3]$. Hitung $\sigma \tau ,\tau \sigma$. Apakah komutatif? Tentukan tanda hasil kali.
+37. Diberikan $\sigma =[3,2,1,4],\tau =[2,3,4,1]$. Hitung $\sigma \tau ,\tau \sigma$. Apakah komutatif? Tentukan tanda hasil kali.
+38. Diberikan $\sigma =[3,4,1,2],\tau =[4,1,2,3]$. Hitung $\sigma \tau ,\tau \sigma$. Apakah komutatif? Tentukan tanda hasil kali.
+39. Diberikan $\sigma =[1,3,2,4],\tau =[2,4,3,1]$. Hitung $\sigma \tau ,\tau \sigma$. Apakah komutatif? Tentukan tanda hasil kali.
+40. Diberikan $\sigma =[1,4,3,2],\tau =[2,4,1,3]$. Hitung $\sigma \tau ,\tau \sigma$. Apakah komutatif? Tentukan tanda hasil kali.
+41. Diberikan $\sigma =[5,1,4,3,2],\tau =[4,1,5,3,2]$. Hitung $\sigma \tau ,\tau \sigma$. Apakah komutatif? Tentukan tanda hasil kali.
+42. Diberikan $\sigma =[2,4,1,3,5],\tau =[5,1,4,3,2]$. Hitung $\sigma \tau ,\tau \sigma$. Apakah komutatif? Tentukan tanda hasil kali.
+43. Diberikan $\sigma =[5,1,4,3,2],\tau =[2,5,1,3,4]$. Hitung $\sigma \tau ,\tau \sigma$. Apakah komutatif? Tentukan tanda hasil kali.
+44. Diberikan $\sigma =[4,5,2,3,1],\tau =[4,5,2,3,1]$. Hitung $\sigma \tau ,\tau \sigma$. Apakah komutatif? Tentukan tanda hasil kali.
+45. Diberikan $\sigma =[5,4,1,3,2],\tau =[2,1,4,5,3]$. Hitung $\sigma \tau ,\tau \sigma$. Apakah komutatif? Tentukan tanda hasil kali.
+46. Diberikan $\sigma =[5,4,1,2,3,6],\tau =[6,5,2,1,4,3]$. Hitung $\sigma \tau ,\tau \sigma$. Apakah komutatif? Tentukan tanda hasil kali.
+47. Diberikan $\sigma =[3,2,1,6,5,4],\tau =[2,5,4,3,6,1]$. Hitung $\sigma \tau ,\tau \sigma$. Apakah komutatif? Tentukan tanda hasil kali.
+48. Diberikan $\sigma =[1,3,4,5,6,2],\tau =[3,5,2,6,4,1]$. Hitung $\sigma \tau ,\tau \sigma$. Apakah komutatif? Tentukan tanda hasil kali.
+49. Diberikan $\sigma =[3,2,1,4,5,6],\tau =[2,4,5,3,6,1]$. Hitung $\sigma \tau ,\tau \sigma$. Apakah komutatif? Tentukan tanda hasil kali.
+50. Diberikan $\sigma =[3,5,1,2,6,4],\tau =[2,6,5,1,4,3]$. Hitung $\sigma \tau ,\tau \sigma$. Apakah komutatif? Tentukan tanda hasil kali.
+51. Diberikan $\sigma =[3,4,1,2]$. Kalikan di kiri dengan $\tau =(1\,3)$. Tuliskan orbit sebelum dan sesudah serta perubahan jumlah siklus.
+52. Diberikan $\sigma =[2,1,4,3]$. Kalikan di kiri dengan $\tau =(2\,4)$. Tuliskan orbit sebelum dan sesudah serta perubahan jumlah siklus.
+53. Diberikan $\sigma =[1,3,2,4]$. Kalikan di kiri dengan $\tau =(3\,1)$. Tuliskan orbit sebelum dan sesudah serta perubahan jumlah siklus.
+54. Diberikan $\sigma =[2,4,3,1]$. Kalikan di kiri dengan $\tau =(4\,2)$. Tuliskan orbit sebelum dan sesudah serta perubahan jumlah siklus.
+55. Diberikan $\sigma =[1,4,3,2]$. Kalikan di kiri dengan $\tau =(1\,3)$. Tuliskan orbit sebelum dan sesudah serta perubahan jumlah siklus.
+56. Diberikan $\sigma =[3,4,5,2,1]$. Kalikan di kiri dengan $\tau =(1\,3)$. Tuliskan orbit sebelum dan sesudah serta perubahan jumlah siklus.
+57. Diberikan $\sigma =[1,5,3,2,4]$. Kalikan di kiri dengan $\tau =(2\,4)$. Tuliskan orbit sebelum dan sesudah serta perubahan jumlah siklus.
+58. Diberikan $\sigma =[3,4,1,5,2]$. Kalikan di kiri dengan $\tau =(3\,5)$. Tuliskan orbit sebelum dan sesudah serta perubahan jumlah siklus.
+59. Diberikan $\sigma =[1,3,5,2,4]$. Kalikan di kiri dengan $\tau =(4\,1)$. Tuliskan orbit sebelum dan sesudah serta perubahan jumlah siklus.
+60. Diberikan $\sigma =[1,5,3,2,4]$. Kalikan di kiri dengan $\tau =(5\,2)$. Tuliskan orbit sebelum dan sesudah serta perubahan jumlah siklus.
+61. Diberikan $\sigma =[2,4,3,5,6,1]$. Kalikan di kiri dengan $\tau =(1\,3)$. Tuliskan orbit sebelum dan sesudah serta perubahan jumlah siklus.
+62. Diberikan $\sigma =[3,6,5,4,1,2]$. Kalikan di kiri dengan $\tau =(2\,4)$. Tuliskan orbit sebelum dan sesudah serta perubahan jumlah siklus.
+63. Diberikan $\sigma =[2,4,6,3,5,1]$. Kalikan di kiri dengan $\tau =(3\,5)$. Tuliskan orbit sebelum dan sesudah serta perubahan jumlah siklus.
+64. Diberikan $\sigma =[1,5,4,6,3,2]$. Kalikan di kiri dengan $\tau =(4\,6)$. Tuliskan orbit sebelum dan sesudah serta perubahan jumlah siklus.
+65. Diberikan $\sigma =[2,4,5,1,6,3]$. Kalikan di kiri dengan $\tau =(5\,1)$. Tuliskan orbit sebelum dan sesudah serta perubahan jumlah siklus.
+66. Lintasan berparameter $x=2t,y=6-1t^2$, hingga $y=0$. Tentukan waktu, koordinat pertemuan dengan sumbu x, dan persamaan citra.
+67. Lintasan berparameter $x=3t,y=8-2t^2$, hingga $y=0$. Tentukan waktu, koordinat pertemuan dengan sumbu x, dan persamaan citra.
+68. Lintasan berparameter $x=4t,y=10-3t^2$, hingga $y=0$. Tentukan waktu, koordinat pertemuan dengan sumbu x, dan persamaan citra.
+69. Lintasan berparameter $x=2t,y=12-4t^2$, hingga $y=0$. Tentukan waktu, koordinat pertemuan dengan sumbu x, dan persamaan citra.
+70. Lintasan berparameter $x=3t,y=14-1t^2$, hingga $y=0$. Tentukan waktu, koordinat pertemuan dengan sumbu x, dan persamaan citra.
+71. Lintasan berparameter $x=4t,y=16-2t^2$, hingga $y=0$. Tentukan waktu, koordinat pertemuan dengan sumbu x, dan persamaan citra.
+72. Lintasan berparameter $x=2t,y=18-3t^2$, hingga $y=0$. Tentukan waktu, koordinat pertemuan dengan sumbu x, dan persamaan citra.
+73. Lintasan berparameter $x=3t,y=20-4t^2$, hingga $y=0$. Tentukan waktu, koordinat pertemuan dengan sumbu x, dan persamaan citra.
+74. Lintasan berparameter $x=4t,y=22-1t^2$, hingga $y=0$. Tentukan waktu, koordinat pertemuan dengan sumbu x, dan persamaan citra.
+75. Lintasan berparameter $x=2t,y=24-2t^2$, hingga $y=0$. Tentukan waktu, koordinat pertemuan dengan sumbu x, dan persamaan citra.
+76. Lintasan $x=1t,y=9-1t^3, t\ge 0$. Tentukan waktu saat $y=0$ dan $y=-5$, lalu persamaan lintasannya.
+77. Lintasan $x=2t,y=10-2t^3, t\ge 0$. Tentukan waktu saat $y=0$ dan $y=-5$, lalu persamaan lintasannya.
+78. Lintasan $x=3t,y=11-3t^3, t\ge 0$. Tentukan waktu saat $y=0$ dan $y=-5$, lalu persamaan lintasannya.
+79. Lintasan $x=1t,y=12-4t^3, t\ge 0$. Tentukan waktu saat $y=0$ dan $y=-5$, lalu persamaan lintasannya.
+80. Lintasan $x=2t,y=13-1t^3, t\ge 0$. Tentukan waktu saat $y=0$ dan $y=-5$, lalu persamaan lintasannya.
+81. Lintasan $x=3t,y=14-2t^3, t\ge 0$. Tentukan waktu saat $y=0$ dan $y=-5$, lalu persamaan lintasannya.
+82. Lintasan $x=1t,y=15-3t^3, t\ge 0$. Tentukan waktu saat $y=0$ dan $y=-5$, lalu persamaan lintasannya.
+83. Lintasan $x=2t,y=16-4t^3, t\ge 0$. Tentukan waktu saat $y=0$ dan $y=-5$, lalu persamaan lintasannya.
+84. Parametrisasi $\theta \mapsto (1\cos \theta ,1\sin \theta )$, sudut seluruh real. Deskripsikan dan buktikan citranya.
+85. Parametrisasi $\theta \mapsto (2\cos \theta ,2\sin \theta )$, sudut seluruh real. Deskripsikan dan buktikan citranya.
+86. Parametrisasi $\theta \mapsto (3\cos \theta ,3\sin \theta )$, sudut seluruh real. Deskripsikan dan buktikan citranya.
+87. Parametrisasi $\theta \mapsto (4\cos \theta ,4\sin \theta )$, sudut seluruh real. Deskripsikan dan buktikan citranya.
+88. Parametrisasi $\theta \mapsto (1\cos \theta ,5\sin \theta )$, sudut seluruh real. Deskripsikan dan buktikan citranya.
+89. Parametrisasi $\theta \mapsto (2\cos \theta ,1\sin \theta )$, sudut seluruh real. Deskripsikan dan buktikan citranya.
+90. Parametrisasi $\theta \mapsto (3\cos \theta ,2\sin \theta )$, sudut seluruh real. Deskripsikan dan buktikan citranya.
+91. Parametrisasi $\theta \mapsto (4\cos \theta ,3\sin \theta )$, sudut seluruh real. Deskripsikan dan buktikan citranya.
+92. Parametrisasi $\theta \mapsto (1\cos \theta ,4\sin \theta )$, sudut seluruh real. Deskripsikan dan buktikan citranya.
+93. Parametrisasi $\theta \mapsto (2\cos \theta ,5\sin \theta )$, sudut seluruh real. Deskripsikan dan buktikan citranya.
+94. Persegi panjang parameter polar $r\in [1,3],\theta \in [0\pi /6,2\pi /6]$. Tentukan daerah citra dan luasnya.
+95. Persegi panjang parameter polar $r\in [2,4],\theta \in [1\pi /6,3\pi /6]$. Tentukan daerah citra dan luasnya.
+96. Persegi panjang parameter polar $r\in [3,5],\theta \in [2\pi /6,4\pi /6]$. Tentukan daerah citra dan luasnya.
+97. Persegi panjang parameter polar $r\in [1,3],\theta \in [0\pi /6,2\pi /6]$. Tentukan daerah citra dan luasnya.
+98. Persegi panjang parameter polar $r\in [2,4],\theta \in [1\pi /6,3\pi /6]$. Tentukan daerah citra dan luasnya.
+99. Persegi panjang parameter polar $r\in [3,5],\theta \in [2\pi /6,4\pi /6]$. Tentukan daerah citra dan luasnya.
+100. Persegi panjang parameter polar $r\in [1,3],\theta \in [0\pi /6,2\pi /6]$. Tentukan daerah citra dan luasnya.
+101. Persegi panjang parameter polar $r\in [2,4],\theta \in [1\pi /6,3\pi /6]$. Tentukan daerah citra dan luasnya.
+102. Diberikan $f(x)=x+(-5)$. Tentukan $f^1,f^{-1}$ dan nilai pangkat positif pada $x=-2$.
+103. Diberikan $f(x)=x+(-4)$. Tentukan $f^2,f^{-2}$ dan nilai pangkat positif pada $x=-1$.
+104. Diberikan $f(x)=x+(-3)$. Tentukan $f^3,f^{-3}$ dan nilai pangkat positif pada $x=0$.
+105. Diberikan $f(x)=x+(-2)$. Tentukan $f^4,f^{-4}$ dan nilai pangkat positif pada $x=1$.
+106. Diberikan $f(x)=x+(-1)$. Tentukan $f^1,f^{-1}$ dan nilai pangkat positif pada $x=2$.
+107. Diberikan $f(x)=x+(0)$. Tentukan $f^2,f^{-2}$ dan nilai pangkat positif pada $x=-2$.
+108. Diberikan $f(x)=x+(1)$. Tentukan $f^3,f^{-3}$ dan nilai pangkat positif pada $x=-1$.
+109. Diberikan $f(x)=x+(2)$. Tentukan $f^4,f^{-4}$ dan nilai pangkat positif pada $x=0$.
+110. Diberikan $f(x)=x+(3)$. Tentukan $f^1,f^{-1}$ dan nilai pangkat positif pada $x=1$.
+111. Diberikan $f(x)=x+(4)$. Tentukan $f^2,f^{-2}$ dan nilai pangkat positif pada $x=2$.
+112. Tentukan invers dari $F(x,y)=(2x+(0)y,-1x+(3)y)$.
+113. Tentukan invers dari $F(x,y)=(3x+(1)y,0x+(4)y)$.
+114. Tentukan invers dari $F(x,y)=(4x+(-1)y,1x+(5)y)$.
+115. Tentukan invers dari $F(x,y)=(1x+(0)y,2x+(2)y)$.
+116. Tentukan invers dari $F(x,y)=(2x+(1)y,-2x+(3)y)$.
+117. Tentukan invers dari $F(x,y)=(3x+(-1)y,-1x+(4)y)$.
+118. Tentukan invers dari $F(x,y)=(4x+(0)y,0x+(5)y)$.
+119. Tentukan invers dari $F(x,y)=(1x+(1)y,1x+(2)y)$.
+120. Tentukan invers dari $F(x,y)=(2x+(-1)y,2x+(3)y)$.
+121. Definisikan pemetaan $f:S\to T$ dan citra himpunan bagian A.
+122. Tentukan prapeta {4} pada fungsi kuadrat. Apakah ada invers pada seluruh real?
+123. Untuk parametrisasi $(\cos 2\theta ,\sin 2\theta )$, tentukan citra seluruh real θ.
+124. Tentukan citra $t\mapsto (1-t^2,t)$.
+125. Tentukan citra $t\mapsto (t^2,t^4)$.
+126. Tentukan citra $t\mapsto (t^4,t^8)$.
+127. Tentukan citra $t\mapsto (t^2,-t^4)$.
+128. Tentukan citra tepat $t\mapsto (t^2,t^3)$.
+129. Pada $H(x,y)=(2^y \cos  x,2^y \sin  x)$, tentukan citra garis y=3 dan y=-4.
+130. Tentukan citra garis x=π/4 dan x=-3π/2 oleh H.
+131. Apakah citra H seluruh bidang real?
+132. Tentukan daerah polar $r\in [0,3],\theta \in [0,\pi /2]$.
+133. Tentukan daerah polar $r\in [2,3],\theta \in [0,2\pi ]$.
+134. Hitung fungsi jarak dari $P=(2,-1)$ pada $X=(5,3)$.
+135. Hitung $f(x,y)=x^2+\cos (xy)$ pada $(2,\pi /2)$.
+136. Bentuk komposisi $f(x)=3x-2,g(u)=\sec  u$ dan tentukan domain.
+137. Bandingkan $f\circ g,g\circ f$ untuk $f=x^2,g=\sin  x$.
+138. Buktikan sifat asosiatif komposisi pemetaan.
+139. Buktikan keunikan invers.
+140. Buktikan pemetaan yang dapat dibalik injektif dan surjektif.
+141. Tentukan invers dilatasi campuran $(ax,by)$.
+142. Tentukan invers komposisi $f_1\ldots f_m$.
+143. Jika $f^4=f$ dan f dapat dibalik, apa kesimpulannya?
+144. Jika $f^3=f^5=I$, buktikan f=I.
+145. Jika $f^4=f^{11}=I$, buktikan f=I.
+146. Jika $f^n=I$, tentukan invers f.
+147. Jika f,g komutatif, sederhanakan $f^3g^2f^{-2}f^5g^{-5}$.
+148. Jika f,g komutatif, sederhanakan $f^4g^5f^{-5}g^{-7}g^2f^2$.
+149. Jika f,g komutatif, sederhanakan $f^4 f^{-8} g^2 f^3 g^3 f^{-2}$.
+150. Jika seluruh $f_i$ involusi dan $f_1\ldots f_m f=I$, tentukan f.
+151. Jika $f^2=g^2=I$ dan keduanya komutatif, apakah $(fg)^3=I$?
+152. Untuk $f=x^3$, tentukan $f^k$ dan $f^{-k}$ pada real.
+153. Mengapa permutasi injektif pada J_n juga surjektif?
+154. Buktikan bahwa transposisi membentuk setiap permutasi.
+155. Mengapa dua orbit siklus sama atau saling lepas?
+156. Buktikan siklus panjang k membuat periode tiap unsurnya k.
+157. Tuliskan siklus $(1\,4\,2\,6)$ sebagai transposisi.
+158. Mengapa tanda permutasi tidak bergantung pada pilihan faktorisasi?
+159. Buktikan pemecahan siklus yang sama dan penggabungan siklus berbeda.
+160. Bagaimana tanda invers dan hasil kali permutasi?
+161. Buktikan banyak permutasi genap dan ganjil sama untuk n≥2.
+162. Hitung banyak permutasi melalui induksi dengan perluasan transposisi.
+163. Mana yang biasanya lebih cepat: menghitung tanda melalui orbit atau transposisi?
+164. Tentukan jumlah orbit dan tanda identitas pada J6.
+165. Hitung banyak permutasi genap dan ganjil pada J5.
 
 ##### 8. Pembahasan latihan
 
-1. Transpositions (4 3)(3 1)(2 1), inverse [3,1,4,2], cycles (1 2 4 3), c=1, sign -1, order 4.
-2. Transpositions I, inverse [1,2,3,4], cycles (1)(2)(3)(4), c=4, sign 1, order 1.
-3. Transpositions (4 1)(3 2)(2 1), inverse [4,3,1,2], cycles (1 3 2 4), c=1, sign -1, order 4.
-4. Transpositions (4 2)(3 1), inverse [3,4,1,2], cycles (1 3)(2 4), c=2, sign 1, order 2.
-5. Transpositions (4 3)(2 1), inverse [2,1,4,3], cycles (1 2)(3 4), c=2, sign 1, order 2.
-6. Transpositions (4 1)(3 1)(2 1), inverse [4,1,2,3], cycles (1 2 3 4), c=1, sign -1, order 4.
-7. Transpositions (3 2), inverse [1,3,2,4], cycles (1)(2 3)(4), c=3, sign -1, order 2.
-8. Transpositions (4 1)(2 1), inverse [4,1,3,2], cycles (1 2 4)(3), c=2, sign 1, order 3.
-9. Transpositions (4 2), inverse [1,4,3,2], cycles (1)(2 4)(3), c=3, sign -1, order 2.
-10. Transpositions (4 3)(3 2)(2 1), inverse [2,3,4,1], cycles (1 4 3 2), c=1, sign -1, order 4.
-11. Transpositions (5 3)(4 3)(3 2)(2 1), inverse [2,3,5,1,4], cycles (1 4 5 3 2), c=1, sign 1, order 5.
-12. Transpositions (5 1)(4 3)(3 1)(2 1), inverse [5,1,4,2,3], cycles (1 2 4 3 5), c=1, sign 1, order 5.
-13. Transpositions (5 2)(4 3)(3 1)(2 1), inverse [3,5,4,2,1], cycles (1 5 2 4 3), c=1, sign 1, order 5.
-14. Transpositions (5 2)(4 3)(3 2)(2 1), inverse [2,5,4,1,3], cycles (1 4 3 5 2), c=1, sign 1, order 5.
-15. Transpositions (5 4)(4 3)(2 1), inverse [2,1,4,5,3], cycles (1 2)(3 5 4), c=2, sign -1, order 6.
-16. Transpositions (5 2)(4 3)(2 1), inverse [2,5,4,3,1], cycles (1 5 2)(3 4), c=2, sign -1, order 6.
-17. Transpositions (4 3)(3 2)(2 1), inverse [2,3,4,1,5], cycles (1 4 3 2)(5), c=2, sign -1, order 4.
-18. Transpositions (4 3)(3 1)(2 1), inverse [3,1,4,2,5], cycles (1 2 4 3)(5), c=2, sign -1, order 4.
-19. Transpositions (5 3)(4 3)(3 1)(2 1), inverse [3,1,5,2,4], cycles (1 2 4 5 3), c=1, sign 1, order 5.
-20. Transpositions (5 1)(4 3)(2 1), inverse [5,1,4,3,2], cycles (1 2 5)(3 4), c=2, sign -1, order 6.
-21. Transpositions (5 4)(4 2), inverse [1,4,3,5,2,6], cycles (1)(2 5 4)(3)(6), c=4, sign 1, order 3.
-22. Transpositions (6 5)(5 4)(4 1)(3 2)(2 1), inverse [4,3,1,5,6,2], cycles (1 3 2 6 5 4), c=1, sign -1, order 6.
-23. Transpositions (6 2)(5 1)(3 1), inverse [5,6,1,4,3,2], cycles (1 3 5)(2 6)(4), c=3, sign -1, order 6.
-24. Transpositions (6 1)(5 1)(4 3)(2 1), inverse [6,1,4,3,2,5], cycles (1 2 5 6)(3 4), c=2, sign 1, order 4.
-25. Transpositions (6 4)(4 2), inverse [1,4,3,6,5,2], cycles (1)(2 6 4)(3)(5), c=4, sign 1, order 3.
-26. Transpositions (6 5)(5 2)(4 1)(2 1), inverse [4,5,3,2,6,1], cycles (1 6 5 2 4)(3), c=2, sign 1, order 5.
-27. Transpositions (3 1), inverse [3,2,1,4,5,6], cycles (1 3)(2)(4)(5)(6), c=5, sign -1, order 2.
-28. Transpositions (6 5)(5 2)(4 3)(3 1)(2 1), inverse [3,5,4,2,6,1], cycles (1 6 5 2 4 3), c=1, sign -1, order 6.
-29. Transpositions (6 4)(5 3)(4 2), inverse [1,4,5,6,3,2], cycles (1)(2 6 4)(3 5), c=3, sign -1, order 6.
-30. Transpositions (6 1)(5 3)(4 1)(2 1), inverse [6,1,5,2,3,4], cycles (1 2 4 6)(3 5), c=2, sign 1, order 4.
-31. στ=[3,2,1], τσ=[1,3,2], no; sign -1.
-32. στ=[3,2,1], τσ=[1,3,2], no; sign -1.
-33. στ=[1,2,3], τσ=[1,2,3], yes; sign 1.
-34. στ=[3,1,2], τσ=[3,1,2], yes; sign 1.
-35. στ=[3,1,2], τσ=[3,1,2], yes; sign 1.
-36. στ=[4,1,2,3], τσ=[2,3,4,1], no; sign -1.
-37. στ=[2,1,4,3], τσ=[4,3,2,1], no; sign 1.
-38. στ=[2,3,4,1], τσ=[2,3,4,1], yes; sign -1.
-39. στ=[3,4,2,1], τσ=[2,3,4,1], no; sign -1.
-40. στ=[4,2,1,3], τσ=[2,3,1,4], no; sign 1.
-41. στ=[3,5,2,4,1], τσ=[2,4,3,5,1], no; sign -1.
-42. στ=[5,2,3,1,4], τσ=[1,3,5,4,2], no; sign 1.
-43. στ=[1,2,5,4,3], τσ=[4,2,3,1,5], no; sign -1.
-44. στ=[3,1,5,2,4], τσ=[3,1,5,2,4], yes; sign 1.
-45. στ=[4,5,3,2,1], τσ=[3,5,2,4,1], no; sign -1.
-46. στ=[6,3,4,5,2,1], τσ=[4,1,6,5,2,3], no; sign 1.
-47. στ=[2,5,6,1,4,3], τσ=[4,5,2,1,6,3], no; sign 1.
-48. στ=[4,6,3,2,5,1], τσ=[3,2,6,4,1,5], no; sign -1.
-49. στ=[2,4,5,1,6,3], τσ=[5,4,2,3,6,1], no; sign 1.
-50. στ=[5,4,6,3,2,1], τσ=[5,4,2,6,3,1], no; sign -1.
-51. Before (1 3)(2 4); after (1)(2 4)(3); count 2→3; split, sign flips.
-52. Before (1 2)(3 4); after (1 4 3 2); count 2→1; merge, sign flips.
-53. Before (1)(2 3)(4); after (1 3 2)(4); count 3→2; merge, sign flips.
-54. Before (1 2 4)(3); after (1 4)(2)(3); count 2→3; split, sign flips.
-55. Before (1)(2 4)(3); after (1 3)(2 4); count 3→2; merge, sign flips.
-56. Before (1 3 5)(2 4); after (1)(2 4)(3 5); count 2→3; split, sign flips.
-57. Before (1)(2 5 4)(3); after (1)(2 5)(3)(4); count 3→4; split, sign flips.
-58. Before (1 3)(2 4 5); after (1 5 2 4 3); count 2→1; merge, sign flips.
-59. Before (1)(2 3 5 4); after (1 4 2 3 5); count 2→1; merge, sign flips.
-60. Before (1)(2 5 4)(3); after (1)(2)(3)(4 5); count 3→4; split, sign flips.
-61. Before (1 2 4 5 6)(3); after (1 2 4 5 6 3); count 2→1; merge, sign flips.
-62. Before (1 3 5)(2 6)(4); after (1 3 5)(2 6 4); count 3→2; merge, sign flips.
-63. Before (1 2 4 3 6)(5); after (1 2 4 5 3 6); count 2→1; merge, sign flips.
-64. Before (1)(2 5 3 4 6); after (1)(2 5 3 6)(4); count 2→3; split, sign flips.
-65. Before (1 2 4)(3 5 6); after (1 2 4 5 6 3); count 2→1; merge, sign flips.
-66. t0=√(6/1); x0=2√(6/1); y=6−(1/4)x², 0≤x≤x0.
-67. t0=√(8/2); x0=3√(8/2); y=8−(2/9)x², 0≤x≤x0.
-68. t0=√(10/3); x0=4√(10/3); y=10−(3/16)x², 0≤x≤x0.
-69. t0=√(12/4); x0=2√(12/4); y=12−(4/4)x², 0≤x≤x0.
-70. t0=√(14/1); x0=3√(14/1); y=14−(1/9)x², 0≤x≤x0.
-71. t0=√(16/2); x0=4√(16/2); y=16−(2/16)x², 0≤x≤x0.
-72. t0=√(18/3); x0=2√(18/3); y=18−(3/4)x², 0≤x≤x0.
-73. t0=√(20/4); x0=3√(20/4); y=20−(4/9)x², 0≤x≤x0.
-74. t0=√(22/1); x0=4√(22/1); y=22−(1/16)x², 0≤x≤x0.
-75. t0=√(24/2); x0=2√(24/2); y=24−(2/4)x², 0≤x≤x0.
-76. t0=∛(9/1), x0=1t0; t_{−5}=∛(14/1); y=9−(1/1)x³, x≥0.
-77. t0=∛(10/2), x0=2t0; t_{−5}=∛(15/2); y=10−(2/8)x³, x≥0.
-78. t0=∛(11/3), x0=3t0; t_{−5}=∛(16/3); y=11−(3/27)x³, x≥0.
-79. t0=∛(12/4), x0=1t0; t_{−5}=∛(17/4); y=12−(4/1)x³, x≥0.
-80. t0=∛(13/1), x0=2t0; t_{−5}=∛(18/1); y=13−(1/8)x³, x≥0.
-81. t0=∛(14/2), x0=3t0; t_{−5}=∛(19/2); y=14−(2/27)x³, x≥0.
-82. t0=∛(15/3), x0=1t0; t_{−5}=∛(20/3); y=15−(3/1)x³, x≥0.
-83. t0=∛(16/4), x0=2t0; t_{−5}=∛(21/4); y=16−(4/8)x³, x≥0.
-84. Ellipse x²/1+y²/1=1 (circle if a=b); normalize to unit and recover θ.
-85. Ellipse x²/4+y²/4=1 (circle if a=b); normalize to unit and recover θ.
-86. Ellipse x²/9+y²/9=1 (circle if a=b); normalize to unit and recover θ.
-87. Ellipse x²/16+y²/16=1 (circle if a=b); normalize to unit and recover θ.
-88. Ellipse x²/1+y²/25=1 (circle if a=b); normalize to unit and recover θ.
-89. Ellipse x²/4+y²/1=1 (circle if a=b); normalize to unit and recover θ.
-90. Ellipse x²/9+y²/4=1 (circle if a=b); normalize to unit and recover θ.
-91. Ellipse x²/16+y²/9=1 (circle if a=b); normalize to unit and recover θ.
-92. Ellipse x²/1+y²/16=1 (circle if a=b); normalize to unit and recover θ.
-93. Ellipse x²/4+y²/25=1 (circle if a=b); normalize to unit and recover θ.
-94. Annular sector with both radial boundaries, area (8)π/6 = 8π/6.
-95. Annular sector with both radial boundaries, area (12)π/6 = 12π/6.
-96. Annular sector with both radial boundaries, area (16)π/6 = 16π/6.
-97. Annular sector with both radial boundaries, area (8)π/6 = 8π/6.
-98. Annular sector with both radial boundaries, area (12)π/6 = 12π/6.
-99. Annular sector with both radial boundaries, area (16)π/6 = 16π/6.
-100. Annular sector with both radial boundaries, area (8)π/6 = 8π/6.
-101. Annular sector with both radial boundaries, area (12)π/6 = 12π/6.
-102. x+(-5),x−(-5), f^1(-2)=-7.
-103. x+(-8),x−(-8), f^2(-1)=-9.
-104. x+(-9),x−(-9), f^3(0)=-9.
-105. x+(-8),x−(-8), f^4(1)=-7.
-106. x+(-1),x−(-1), f^1(2)=1.
-107. x+(0),x−(0), f^2(-2)=-2.
-108. x+(3),x−(3), f^3(-1)=2.
-109. x+(8),x−(8), f^4(0)=8.
-110. x+(3),x−(3), f^1(1)=4.
-111. x+(8),x−(8), f^2(2)=10.
-112. D=6; (u,v)↦((3u−(0)v)/6,(−(-1)u+2v)/6).
-113. D=12; (u,v)↦((4u−(1)v)/12,(−(0)u+3v)/12).
-114. D=21; (u,v)↦((5u−(-1)v)/21,(−(1)u+4v)/21).
-115. D=2; (u,v)↦((2u−(0)v)/2,(−(2)u+1v)/2).
-116. D=8; (u,v)↦((3u−(1)v)/8,(−(-2)u+2v)/8).
-117. D=11; (u,v)↦((4u−(-1)v)/11,(−(-1)u+3v)/11).
-118. D=20; (u,v)↦((5u−(0)v)/20,(−(0)u+4v)/20).
-119. D=1; (u,v)↦((2u−(1)v)/1,(−(1)u+1v)/1).
-120. D=8; (u,v)↦((3u−(-1)v)/8,(−(2)u+2v)/8).
-121. Each x∈S one output in T; f(A) set all f(x) x∈A.
-122. {−2,2}; no inverse with domain R.
-123. Unit circle; angle wraps, not injective.
-124. Full sideways parabola x=1−y².
-125. Right half y=x², x≥0.
-126. Right half y=x², x≥0.
-127. Right half y=−x², x≥0.
-128. y²=x³, x≥0; if x>0 t=y/x, origin t0.
-129. Circles radius8 and1/16.
-130. Rays in direction45° and90°, origin excluded.
-131. R² minus origin because radius always >0, every positive r=2^y.
-132. Quarter disk radius3, area9π/4.
-133. Full annulus area5π.
-134. 5; preimage {5} circle center P radius5.
+1. Transposisi $(4\,3)(3\,1)(2\,1)$, invers $[3,1,4,2]$, siklus $(1\,2\,4\,3)$, jumlah siklus 1, tanda -1, orde 4.
+2. Transposisi $I$, invers $[1,2,3,4]$, siklus $(1)(2)(3)(4)$, jumlah siklus 4, tanda 1, orde 1.
+3. Transposisi $(4\,1)(3\,2)(2\,1)$, invers $[4,3,1,2]$, siklus $(1\,3\,2\,4)$, jumlah siklus 1, tanda -1, orde 4.
+4. Transposisi $(4\,2)(3\,1)$, invers $[3,4,1,2]$, siklus $(1\,3)(2\,4)$, jumlah siklus 2, tanda 1, orde 2.
+5. Transposisi $(4\,3)(2\,1)$, invers $[2,1,4,3]$, siklus $(1\,2)(3\,4)$, jumlah siklus 2, tanda 1, orde 2.
+6. Transposisi $(4\,1)(3\,1)(2\,1)$, invers $[4,1,2,3]$, siklus $(1\,2\,3\,4)$, jumlah siklus 1, tanda -1, orde 4.
+7. Transposisi $(3\,2)$, invers $[1,3,2,4]$, siklus $(1)(2\,3)(4)$, jumlah siklus 3, tanda -1, orde 2.
+8. Transposisi $(4\,1)(2\,1)$, invers $[4,1,3,2]$, siklus $(1\,2\,4)(3)$, jumlah siklus 2, tanda 1, orde 3.
+9. Transposisi $(4\,2)$, invers $[1,4,3,2]$, siklus $(1)(2\,4)(3)$, jumlah siklus 3, tanda -1, orde 2.
+10. Transposisi $(4\,3)(3\,2)(2\,1)$, invers $[2,3,4,1]$, siklus $(1\,4\,3\,2)$, jumlah siklus 1, tanda -1, orde 4.
+11. Transposisi $(5\,3)(4\,3)(3\,2)(2\,1)$, invers $[2,3,5,1,4]$, siklus $(1\,4\,5\,3\,2)$, jumlah siklus 1, tanda 1, orde 5.
+12. Transposisi $(5\,1)(4\,3)(3\,1)(2\,1)$, invers $[5,1,4,2,3]$, siklus $(1\,2\,4\,3\,5)$, jumlah siklus 1, tanda 1, orde 5.
+13. Transposisi $(5\,2)(4\,3)(3\,1)(2\,1)$, invers $[3,5,4,2,1]$, siklus $(1\,5\,2\,4\,3)$, jumlah siklus 1, tanda 1, orde 5.
+14. Transposisi $(5\,2)(4\,3)(3\,2)(2\,1)$, invers $[2,5,4,1,3]$, siklus $(1\,4\,3\,5\,2)$, jumlah siklus 1, tanda 1, orde 5.
+15. Transposisi $(5\,4)(4\,3)(2\,1)$, invers $[2,1,4,5,3]$, siklus $(1\,2)(3\,5\,4)$, jumlah siklus 2, tanda -1, orde 6.
+16. Transposisi $(5\,2)(4\,3)(2\,1)$, invers $[2,5,4,3,1]$, siklus $(1\,5\,2)(3\,4)$, jumlah siklus 2, tanda -1, orde 6.
+17. Transposisi $(4\,3)(3\,2)(2\,1)$, invers $[2,3,4,1,5]$, siklus $(1\,4\,3\,2)(5)$, jumlah siklus 2, tanda -1, orde 4.
+18. Transposisi $(4\,3)(3\,1)(2\,1)$, invers $[3,1,4,2,5]$, siklus $(1\,2\,4\,3)(5)$, jumlah siklus 2, tanda -1, orde 4.
+19. Transposisi $(5\,3)(4\,3)(3\,1)(2\,1)$, invers $[3,1,5,2,4]$, siklus $(1\,2\,4\,5\,3)$, jumlah siklus 1, tanda 1, orde 5.
+20. Transposisi $(5\,1)(4\,3)(2\,1)$, invers $[5,1,4,3,2]$, siklus $(1\,2\,5)(3\,4)$, jumlah siklus 2, tanda -1, orde 6.
+21. Transposisi $(5\,4)(4\,2)$, invers $[1,4,3,5,2,6]$, siklus $(1)(2\,5\,4)(3)(6)$, jumlah siklus 4, tanda 1, orde 3.
+22. Transposisi $(6\,5)(5\,4)(4\,1)(3\,2)(2\,1)$, invers $[4,3,1,5,6,2]$, siklus $(1\,3\,2\,6\,5\,4)$, jumlah siklus 1, tanda -1, orde 6.
+23. Transposisi $(6\,2)(5\,1)(3\,1)$, invers $[5,6,1,4,3,2]$, siklus $(1\,3\,5)(2\,6)(4)$, jumlah siklus 3, tanda -1, orde 6.
+24. Transposisi $(6\,1)(5\,1)(4\,3)(2\,1)$, invers $[6,1,4,3,2,5]$, siklus $(1\,2\,5\,6)(3\,4)$, jumlah siklus 2, tanda 1, orde 4.
+25. Transposisi $(6\,4)(4\,2)$, invers $[1,4,3,6,5,2]$, siklus $(1)(2\,6\,4)(3)(5)$, jumlah siklus 4, tanda 1, orde 3.
+26. Transposisi $(6\,5)(5\,2)(4\,1)(2\,1)$, invers $[4,5,3,2,6,1]$, siklus $(1\,6\,5\,2\,4)(3)$, jumlah siklus 2, tanda 1, orde 5.
+27. Transposisi $(3\,1)$, invers $[3,2,1,4,5,6]$, siklus $(1\,3)(2)(4)(5)(6)$, jumlah siklus 5, tanda -1, orde 2.
+28. Transposisi $(6\,5)(5\,2)(4\,3)(3\,1)(2\,1)$, invers $[3,5,4,2,6,1]$, siklus $(1\,6\,5\,2\,4\,3)$, jumlah siklus 1, tanda -1, orde 6.
+29. Transposisi $(6\,4)(5\,3)(4\,2)$, invers $[1,4,5,6,3,2]$, siklus $(1)(2\,6\,4)(3\,5)$, jumlah siklus 3, tanda -1, orde 6.
+30. Transposisi $(6\,1)(5\,3)(4\,1)(2\,1)$, invers $[6,1,5,2,3,4]$, siklus $(1\,2\,4\,6)(3\,5)$, jumlah siklus 2, tanda 1, orde 4.
+31. $\sigma \tau =[3,2,1], \tau \sigma =[1,3,2]$. Tidak komutatif. Tanda hasil kali -1.
+32. $\sigma \tau =[3,2,1], \tau \sigma =[1,3,2]$. Tidak komutatif. Tanda hasil kali -1.
+33. $\sigma \tau =[1,2,3], \tau \sigma =[1,2,3]$. Komutatif. Tanda hasil kali 1.
+34. $\sigma \tau =[3,1,2], \tau \sigma =[3,1,2]$. Komutatif. Tanda hasil kali 1.
+35. $\sigma \tau =[3,1,2], \tau \sigma =[3,1,2]$. Komutatif. Tanda hasil kali 1.
+36. $\sigma \tau =[4,1,2,3], \tau \sigma =[2,3,4,1]$. Tidak komutatif. Tanda hasil kali -1.
+37. $\sigma \tau =[2,1,4,3], \tau \sigma =[4,3,2,1]$. Tidak komutatif. Tanda hasil kali 1.
+38. $\sigma \tau =[2,3,4,1], \tau \sigma =[2,3,4,1]$. Komutatif. Tanda hasil kali -1.
+39. $\sigma \tau =[3,4,2,1], \tau \sigma =[2,3,4,1]$. Tidak komutatif. Tanda hasil kali -1.
+40. $\sigma \tau =[4,2,1,3], \tau \sigma =[2,3,1,4]$. Tidak komutatif. Tanda hasil kali 1.
+41. $\sigma \tau =[3,5,2,4,1], \tau \sigma =[2,4,3,5,1]$. Tidak komutatif. Tanda hasil kali -1.
+42. $\sigma \tau =[5,2,3,1,4], \tau \sigma =[1,3,5,4,2]$. Tidak komutatif. Tanda hasil kali 1.
+43. $\sigma \tau =[1,2,5,4,3], \tau \sigma =[4,2,3,1,5]$. Tidak komutatif. Tanda hasil kali -1.
+44. $\sigma \tau =[3,1,5,2,4], \tau \sigma =[3,1,5,2,4]$. Komutatif. Tanda hasil kali 1.
+45. $\sigma \tau =[4,5,3,2,1], \tau \sigma =[3,5,2,4,1]$. Tidak komutatif. Tanda hasil kali -1.
+46. $\sigma \tau =[6,3,4,5,2,1], \tau \sigma =[4,1,6,5,2,3]$. Tidak komutatif. Tanda hasil kali 1.
+47. $\sigma \tau =[2,5,6,1,4,3], \tau \sigma =[4,5,2,1,6,3]$. Tidak komutatif. Tanda hasil kali 1.
+48. $\sigma \tau =[4,6,3,2,5,1], \tau \sigma =[3,2,6,4,1,5]$. Tidak komutatif. Tanda hasil kali -1.
+49. $\sigma \tau =[2,4,5,1,6,3], \tau \sigma =[5,4,2,3,6,1]$. Tidak komutatif. Tanda hasil kali 1.
+50. $\sigma \tau =[5,4,6,3,2,1], \tau \sigma =[5,4,2,6,3,1]$. Tidak komutatif. Tanda hasil kali -1.
+51. Sebelum $(1\,3)(2\,4)$, sesudah $(1)(2\,4)(3)$. Perubahan jumlah siklus $2\to 3$: terpisah menjadi dua, tanda berubah.
+52. Sebelum $(1\,2)(3\,4)$, sesudah $(1\,4\,3\,2)$. Perubahan jumlah siklus $2\to 1$: bergabung menjadi satu, tanda berubah.
+53. Sebelum $(1)(2\,3)(4)$, sesudah $(1\,3\,2)(4)$. Perubahan jumlah siklus $3\to 2$: bergabung menjadi satu, tanda berubah.
+54. Sebelum $(1\,2\,4)(3)$, sesudah $(1\,4)(2)(3)$. Perubahan jumlah siklus $2\to 3$: terpisah menjadi dua, tanda berubah.
+55. Sebelum $(1)(2\,4)(3)$, sesudah $(1\,3)(2\,4)$. Perubahan jumlah siklus $3\to 2$: bergabung menjadi satu, tanda berubah.
+56. Sebelum $(1\,3\,5)(2\,4)$, sesudah $(1)(2\,4)(3\,5)$. Perubahan jumlah siklus $2\to 3$: terpisah menjadi dua, tanda berubah.
+57. Sebelum $(1)(2\,5\,4)(3)$, sesudah $(1)(2\,5)(3)(4)$. Perubahan jumlah siklus $3\to 4$: terpisah menjadi dua, tanda berubah.
+58. Sebelum $(1\,3)(2\,4\,5)$, sesudah $(1\,5\,2\,4\,3)$. Perubahan jumlah siklus $2\to 1$: bergabung menjadi satu, tanda berubah.
+59. Sebelum $(1)(2\,3\,5\,4)$, sesudah $(1\,4\,2\,3\,5)$. Perubahan jumlah siklus $2\to 1$: bergabung menjadi satu, tanda berubah.
+60. Sebelum $(1)(2\,5\,4)(3)$, sesudah $(1)(2)(3)(4\,5)$. Perubahan jumlah siklus $3\to 4$: terpisah menjadi dua, tanda berubah.
+61. Sebelum $(1\,2\,4\,5\,6)(3)$, sesudah $(1\,2\,4\,5\,6\,3)$. Perubahan jumlah siklus $2\to 1$: bergabung menjadi satu, tanda berubah.
+62. Sebelum $(1\,3\,5)(2\,6)(4)$, sesudah $(1\,3\,5)(2\,6\,4)$. Perubahan jumlah siklus $3\to 2$: bergabung menjadi satu, tanda berubah.
+63. Sebelum $(1\,2\,4\,3\,6)(5)$, sesudah $(1\,2\,4\,5\,3\,6)$. Perubahan jumlah siklus $2\to 1$: bergabung menjadi satu, tanda berubah.
+64. Sebelum $(1)(2\,5\,3\,4\,6)$, sesudah $(1)(2\,5\,3\,6)(4)$. Perubahan jumlah siklus $2\to 3$: terpisah menjadi dua, tanda berubah.
+65. Sebelum $(1\,2\,4)(3\,5\,6)$, sesudah $(1\,2\,4\,5\,6\,3)$. Perubahan jumlah siklus $2\to 1$: bergabung menjadi satu, tanda berubah.
+66. $t_0=\sqrt{6/1}; x_0=2\sqrt{6/1}; y=6-(1/4)x^2, 0\le x\le x_0$.
+67. $t_0=\sqrt{8/2}; x_0=3\sqrt{8/2}; y=8-(2/9)x^2, 0\le x\le x_0$.
+68. $t_0=\sqrt{10/3}; x_0=4\sqrt{10/3}; y=10-(3/16)x^2, 0\le x\le x_0$.
+69. $t_0=\sqrt{12/4}; x_0=2\sqrt{12/4}; y=12-(4/4)x^2, 0\le x\le x_0$.
+70. $t_0=\sqrt{14/1}; x_0=3\sqrt{14/1}; y=14-(1/9)x^2, 0\le x\le x_0$.
+71. $t_0=\sqrt{16/2}; x_0=4\sqrt{16/2}; y=16-(2/16)x^2, 0\le x\le x_0$.
+72. $t_0=\sqrt{18/3}; x_0=2\sqrt{18/3}; y=18-(3/4)x^2, 0\le x\le x_0$.
+73. $t_0=\sqrt{20/4}; x_0=3\sqrt{20/4}; y=20-(4/9)x^2, 0\le x\le x_0$.
+74. $t_0=\sqrt{22/1}; x_0=4\sqrt{22/1}; y=22-(1/16)x^2, 0\le x\le x_0$.
+75. $t_0=\sqrt{24/2}; x_0=2\sqrt{24/2}; y=24-(2/4)x^2, 0\le x\le x_0$.
+76. $t_0=\sqrt[3]{9/1}, x_0=1t_0; t_{-5}=\sqrt[3]{14/1}; y=9-(1/1)x^3, x\ge 0$.
+77. $t_0=\sqrt[3]{10/2}, x_0=2t_0; t_{-5}=\sqrt[3]{15/2}; y=10-(2/8)x^3, x\ge 0$.
+78. $t_0=\sqrt[3]{11/3}, x_0=3t_0; t_{-5}=\sqrt[3]{16/3}; y=11-(3/27)x^3, x\ge 0$.
+79. $t_0=\sqrt[3]{12/4}, x_0=1t_0; t_{-5}=\sqrt[3]{17/4}; y=12-(4/1)x^3, x\ge 0$.
+80. $t_0=\sqrt[3]{13/1}, x_0=2t_0; t_{-5}=\sqrt[3]{18/1}; y=13-(1/8)x^3, x\ge 0$.
+81. $t_0=\sqrt[3]{14/2}, x_0=3t_0; t_{-5}=\sqrt[3]{19/2}; y=14-(2/27)x^3, x\ge 0$.
+82. $t_0=\sqrt[3]{15/3}, x_0=1t_0; t_{-5}=\sqrt[3]{20/3}; y=15-(3/1)x^3, x\ge 0$.
+83. $t_0=\sqrt[3]{16/4}, x_0=2t_0; t_{-5}=\sqrt[3]{21/4}; y=16-(4/8)x^3, x\ge 0$.
+84. Elips $x^2/1+y^2/1=1$ (lingkaran jika a=b). Untuk arah balik, bagi koordinat dengan masing-masing semisumbu dan cari sudutnya pada lingkaran satuan.
+85. Elips $x^2/4+y^2/4=1$ (lingkaran jika a=b). Untuk arah balik, bagi koordinat dengan masing-masing semisumbu dan cari sudutnya pada lingkaran satuan.
+86. Elips $x^2/9+y^2/9=1$ (lingkaran jika a=b). Untuk arah balik, bagi koordinat dengan masing-masing semisumbu dan cari sudutnya pada lingkaran satuan.
+87. Elips $x^2/16+y^2/16=1$ (lingkaran jika a=b). Untuk arah balik, bagi koordinat dengan masing-masing semisumbu dan cari sudutnya pada lingkaran satuan.
+88. Elips $x^2/1+y^2/25=1$ (lingkaran jika a=b). Untuk arah balik, bagi koordinat dengan masing-masing semisumbu dan cari sudutnya pada lingkaran satuan.
+89. Elips $x^2/4+y^2/1=1$ (lingkaran jika a=b). Untuk arah balik, bagi koordinat dengan masing-masing semisumbu dan cari sudutnya pada lingkaran satuan.
+90. Elips $x^2/9+y^2/4=1$ (lingkaran jika a=b). Untuk arah balik, bagi koordinat dengan masing-masing semisumbu dan cari sudutnya pada lingkaran satuan.
+91. Elips $x^2/16+y^2/9=1$ (lingkaran jika a=b). Untuk arah balik, bagi koordinat dengan masing-masing semisumbu dan cari sudutnya pada lingkaran satuan.
+92. Elips $x^2/1+y^2/16=1$ (lingkaran jika a=b). Untuk arah balik, bagi koordinat dengan masing-masing semisumbu dan cari sudutnya pada lingkaran satuan.
+93. Elips $x^2/4+y^2/25=1$ (lingkaran jika a=b). Untuk arah balik, bagi koordinat dengan masing-masing semisumbu dan cari sudutnya pada lingkaran satuan.
+94. Juring cincin dengan kedua batas radial; luas $(8)\pi /6 = 8\pi /6$.
+95. Juring cincin dengan kedua batas radial; luas $(12)\pi /6 = 12\pi /6$.
+96. Juring cincin dengan kedua batas radial; luas $(16)\pi /6 = 16\pi /6$.
+97. Juring cincin dengan kedua batas radial; luas $(8)\pi /6 = 8\pi /6$.
+98. Juring cincin dengan kedua batas radial; luas $(12)\pi /6 = 12\pi /6$.
+99. Juring cincin dengan kedua batas radial; luas $(16)\pi /6 = 16\pi /6$.
+100. Juring cincin dengan kedua batas radial; luas $(8)\pi /6 = 8\pi /6$.
+101. Juring cincin dengan kedua batas radial; luas $(12)\pi /6 = 12\pi /6$.
+102. $x+(-5),x-(-5), f^1(-2)=-7$.
+103. $x+(-8),x-(-8), f^2(-1)=-9$.
+104. $x+(-9),x-(-9), f^3(0)=-9$.
+105. $x+(-8),x-(-8), f^4(1)=-7$.
+106. $x+(-1),x-(-1), f^1(2)=1$.
+107. $x+(0),x-(0), f^2(-2)=-2$.
+108. $x+(3),x-(3), f^3(-1)=2$.
+109. $x+(8),x-(8), f^4(0)=8$.
+110. $x+(3),x-(3), f^1(1)=4$.
+111. $x+(8),x-(8), f^2(2)=10$.
+112. $D=6; (u,v)\mapsto ((3u-(0)v)/6,(-(-1)u+2v)/6)$.
+113. $D=12; (u,v)\mapsto ((4u-(1)v)/12,(-(0)u+3v)/12)$.
+114. $D=21; (u,v)\mapsto ((5u-(-1)v)/21,(-(1)u+4v)/21)$.
+115. $D=2; (u,v)\mapsto ((2u-(0)v)/2,(-(2)u+1v)/2)$.
+116. $D=8; (u,v)\mapsto ((3u-(1)v)/8,(-(-2)u+2v)/8)$.
+117. $D=11; (u,v)\mapsto ((4u-(-1)v)/11,(-(-1)u+3v)/11)$.
+118. $D=20; (u,v)\mapsto ((5u-(0)v)/20,(-(0)u+4v)/20)$.
+119. $D=1; (u,v)\mapsto ((2u-(1)v)/1,(-(1)u+1v)/1)$.
+120. $D=8; (u,v)\mapsto ((3u-(-1)v)/8,(-(2)u+2v)/8)$.
+121. Setiap $x\in S$ mempunyai tepat satu keluaran dalam T; $f(A)$ adalah himpunan seluruh $f(x)$ untuk $x\in A$.
+122. $\{-2,2\}$; tidak ada invers pada seluruh real.
+123. Lingkaran satuan; sudut berulang sehingga tidak injektif.
+124. Seluruh parabola menyamping $x=1-y^2$.
+125. Separuh kanan $y=x^2,x\ge 0$.
+126. Separuh kanan $y=x^2,x\ge 0$.
+127. Separuh kanan $y=-x^2,x\ge 0$.
+128. $y^2=x^3,x\ge 0$; jika x>0, t=y/x; titik asal t=0.
+129. Lingkaran berjari-jari 8 dan 1/16.
+130. Sinar berarah 45° dan 90°, titik asal tidak termasuk.
+131. Tidak; bidang real tanpa titik asal, karena radius selalu positif dan setiap r positif dapat ditulis $r=2^y$.
+132. Seperempat cakram berjari-jari 3, luas $9\pi /4$.
+133. Cincin penuh, luas $5\pi$.
+134. 5; prapeta {5} ialah lingkaran berpusat P dengan radius 5.
 135. 3.
-136. g∘f=sec(3x−2); x≠(2+π/2+kπ)/3.
-137. sin²x and sin(x²), generally different.
-138. At x both sides h(g(f(x))).
-139. g=g(fh)=(gf)h=h with typed identities.
-140. f(x)=f(y) apply inverse; any z=f(f^{-1}(z)).
-141. (u/a,v/b) if a,b≠0.
-142. Reverse list of inverse maps.
-143. f³=I, not necessarily I.
-144. Difference powers gives f²=I; then f=f³f^{-2}=I.
-145. gcd(4,11)=1 via subtraction powers.
-146. f^{n−1}, identity case n=1 handled.
-147. f^6g^{-3}.
+136. $g\circ f=\sec (3x-2)$, domain $x\ne (2+\pi /2+k\pi )/3$.
+137. $\sin ^2 x$ dan $\sin (x^2)$; pada umumnya berbeda.
+138. Pada setiap masukan, kedua ruas memberikan $h(g(f(x)))$.
+139. $g=g\circ (f\circ h)=(g\circ f)\circ h=h$, karena identitas pada domain dan kodomain yang sesuai.
+140. Jika $f(x)=f(y)$, terapkan invers; setiap z tercapai karena $z=f(f^{-1}(z))$.
+141. $(u/a,v/b)$ jika a dan b bukan nol.
+142. Daftar invers dengan urutan terbalik.
+143. $f^3=I$, belum tentu f sendiri identitas.
+144. Selisih pangkat memberi $f^2=I$; maka $f=f^3f^{-2}=I$.
+145. FPB(4,11)=1 melalui pengurangan eksponen.
+146. $f^{n-1}$; untuk n=1, f adalah identitas.
+147. $f^6g^{-3}$.
 148. f.
-149. f^{-3}g^5.
-150. f=fm…f1.
-151. In general false: (fg)²=I, cube fg; e.g f swap g identity.
-152. f^k=x^{3^k}; inverse iterated odd 3^kth root.
-153. n distinct images within n-element set exhaust it.
-154. Fix labels descending by left multiplications, then invert product.
-155. If common iterate, apply inverse powers, a in orbit b and conversely.
-156. Finite orbit repeat, inverse yields return, least positive return has first k distinct.
-157. (1 6)(1 2)(1 4).
-158. Each left transposition alters orbit count ±1, parity m≡n−c.
-159. Swap incoming arrows to a,b. Same cycle closes two separate; across cycles reconnect into one.
-160. sgn σ^{-1}=sgn σ, product multiplicative by concatenating factors.
-161. Left multiply fixed swap provides sign-flipping bijection.
-162. Each image of n+1 selects unique transposition to fix it, then σ on Jn; (n+1)n!.
-163. Orbit count often faster: compute n−c directly without constructing factors; both give same parity.
-164. 6 singleton cycles, n−c=0, sign+1.
-165. 5!=120, each60.
+149. $f^{-3}g^5$.
+150. $f=f_m\ldots f_1$.
+151. Salah secara umum: $(fg)^2=I$ dan kubiknya fg. Ambil f transposisi dan g identitas.
+152. $f^k=x^{3^k}$; invers pangkat positif berupa akar ganjil berindeks 3^k.
+153. n keluaran berbeda di dalam himpunan n unsur mencakup semuanya.
+154. Tetapkan label dari terbesar ke terkecil lewat transposisi kiri, lalu balik urutan hasil kali.
+155. Jika ada satu iterasi bersama, terapkan pangkat invers sehingga setiap orbit memuat orbit lainnya.
+156. Karena himpunan hingga, orbit berulang; invers menunjukkan kembalinya ke titik awal. Periode positif terkecil membuat k unsur pertama berbeda.
+157. $(1\,6)(1\,2)(1\,4)$.
+158. Tiap transposisi kiri mengubah jumlah siklus ±1, sehingga $m\equiv n-c$ modulo 2.
+159. Tukar dua panah yang menuju a dan b. Siklus yang sama menjadi dua siklus; siklus berbeda menyambung menjadi satu.
+160. Tanda invers sama, tanda hasil kali adalah perkalian tanda karena daftar faktor digabung.
+161. Kalikan di kiri dengan satu transposisi tetap; ini memberi bijeksi yang membalik tanda.
+162. Citra label n+1 menentukan transposisi unik untuk membuatnya tetap. Sisanya permutasi J_n; total $(n+1)n!$.
+163. Jumlah orbit biasanya lebih cepat: hitung n-c langsung tanpa membentuk transposisi, paritasnya sama.
+164. Enam siklus satu unsur, n-c=0, tanda +1.
+165. 5!=120, masing-masing 60.
 
 ##### 9. Evaluasi mandiri
 
-Target20/25. Tuliskan domain dan output sets; komposisi right-first, invers typed; untuk permutation verify list and cycles contain each label exactly once. Proof parity must use split/merge or equivalent.
+Target 20/25. Tuliskan domain dan himpunan tujuan. Kerjakan komposisi dari kanan, jaga jenis domain/kodomain invers, dan periksa bahwa setiap label muncul tepat sekali dalam daftar dan siklus. Bukti paritas menggunakan pemecahan dan penggabungan atau bukti ekuivalen.
 
-1. f:S→T definition.
-2. Preimage f(x)=x² of {9}, domain R.
-3. Parametric curve (t²,t³), equation and condition.
-4. Parametric (t²,t⁴) full parabola?
-5. Polar map r∈[1,3],θ∈[0,π/2], area?
-6. H(x,y)=(2^y cos x,2^y sin x), y=−2 image.
-7. Path x=3t,y=8−2t², hit ground/time/x.
-8. Composition f=x+1,g=x²: g∘f and f∘g.
-9. g=sec u,f=2x, composite domain.
-10. Invert f:R→R,x↦x+5.
-11. Square f:R→R inverse?
-12. Inverse of F(x,y)=(2x,y/3).
-13. Mapping f(x)=x+4, f^{-3}(x).
-14. For f(x)=x³, f²(x).
-15. f³=f^4=I implies?
-16. f,g commuting involutions, (fg)^5?
-17. σ=[2,3,1,4], inverse?
-18. σ=[2,3,1,4], τ=[2,1,3,4], στ?
-19. σ=[2,3,1,4], cycle decomposition and sign.
-20. σ=(1 2 3)(4 5), order/sign J5.
-21. σ=(1 2 3 4), τ=(1 3), τσ cycles?
-22. σ=(1 2)(3 4), τ=(1 3), τσ cycle?
-23. Proof parity of decomposition independent.
-24. Permutations of J6, even count.
-25. Why permutations of Jn can all expressed in swaps?
+1. Definisikan pemetaan $f:S\to T$.
+2. Tentukan prapeta {9} pada $f(x)=x^2$ dengan domain real.
+3. Tentukan persamaan dan syarat citra kurva berparameter $(t^2,t^3)$.
+4. Apakah parametrisasi $(t^2,t^4)$ menghasilkan parabola penuh?
+5. Tentukan luas daerah polar $r\in [1,3],\theta \in [0,\pi /2]$.
+6. Pada $H(x,y)=(2^y \cos  x,2^y \sin  x)$, tentukan citra garis y=-2.
+7. Lintasan $x=3t,y=8-2t^2$: kapan dan di koordinat mana mencapai sumbu x?
+8. Untuk $f=x+1,g=x^2$, tentukan $g\circ f$ dan $f\circ g$.
+9. Untuk $g=\sec  u,f=2x$, tentukan domain komposisi.
+10. Tentukan invers $f:\mathbb R\to \mathbb R,x\mapsto x+5$.
+11. Apakah kuadrat $f:\mathbb R\to \mathbb R$ mempunyai invers?
+12. Tentukan invers $F(x,y)=(2x,y/3)$.
+13. Jika $f(x)=x+4$, tentukan $f^{-3}(x)$.
+14. Jika $f(x)=x^3$, tentukan $f^2(x)$.
+15. Apa hasil jika $f^3=f^4=I$?
+16. Jika f,g involusi komutatif, tentukan $(fg)^5$.
+17. Tentukan invers $\sigma =[2,3,1,4]$.
+18. Untuk $\sigma =[2,3,1,4],\tau =[2,1,3,4]$, hitung $\sigma \tau$.
+19. Tentukan penguraian siklus dan tanda $\sigma =[2,3,1,4]$.
+20. Untuk $\sigma =(1\,2\,3)(4\,5)$ pada J5, tentukan orde dan tanda.
+21. Jika $\sigma =(1\,2\,3\,4),\tau =(1\,3)$, tentukan siklus $\tau \sigma$.
+22. Jika $\sigma =(1\,2)(3\,4),\tau =(1\,3)$, tentukan siklus $\tau \sigma$.
+23. Buktikan paritas faktorisasi independen dari pilihan faktorisasi.
+24. Hitung permutasi J6 serta jumlah yang genap.
+25. Mengapa seluruh permutasi J_n dapat dinyatakan melalui pertukaran dua label?
 
 ##### 10. Pembahasan evaluasi dan audit
 
-1. Each input x∈S maps to exactly one f(x)∈T.
-2. {−3,3}.
-3. y²=x³, x≥0.
-4. Only part y=x²,x≥0.
-5. (9−1)π/4=2π.
-6. Circle r=1/4.
-7. t=2,x=6.
-8. (x+1)², x²+1.
-9. x≠π/4+kπ/2.
-10. f^{-1}(y)=y−5.
-11. No, not injective and not onto negative outputs.
-12. (u/2,3v).
-13. x−12.
-14. x^9.
-15. f=I by composing f^{-3}.
+1. Setiap $x\in S$ dipetakan ke tepat satu $f(x)\in T$.
+2. $\{-3,3\}$.
+3. $y^2=x^3,x\ge 0$.
+4. Tidak; hanya bagian $y=x^2,x\ge 0$.
+5. $(9-1)\pi /4=2\pi$.
+6. Lingkaran dengan r=1/4.
+7. t=2, x=6.
+8. $(x+1)^2,x^2+1$.
+9. $x\ne \pi /4+k\pi /2$.
+10. $f^{-1}(y)=y-5$.
+11. Tidak. Tidak injektif dan tidak surjektif ke keluaran negatif.
+12. $(u/2,3v)$.
+13. $x-12$.
+14. $x^9$.
+15. $f=I$ dengan mengomposisikan $f^{-3}$.
 16. fg.
-17. [3,1,2,4].
-18. [3,2,1,4].
-19. (1 2 3)(4), even +1.
-20. order6; sign−1 (5−2=3).
-21. (1 2)(3 4), split.
-22. (1 2 3 4), merge.
-23. Each transposition changes number of cycles by ±1; m≡n−c modulo2.
-24. 6!=720; 360 even.
-25. Fix labels descending, then compose inverse of fixing sequence, each swap inverse itself.
+17. $[3,1,2,4]$.
+18. $[3,2,1,4]$.
+19. $(1\,2\,3)(4)$, tanda genap +1.
+20. Orde 6, tanda -1 karena 5-2=3.
+21. $(1\,2)(3\,4)$, terpisah.
+22. $(1\,2\,3\,4)$, bergabung.
+23. Setiap transposisi mengubah jumlah siklus ±1; $m\equiv n-c$ modulo 2.
+24. 6!=720, jumlah genap 360.
+25. Tetapkan label berturut-turut dari terbesar; balik susunan pertukaran yang telah digunakan karena masing-masing pertukaran merupakan invers dirinya sendiri.
 
-**Audit:** R1 Bab14 §§1–3 pp345–374 full. General mappings and image/preimage, exact parametrization and region/trajectory families, exponential polar map, composition domain restriction, inverse and cancellation, iteration with signed powers and involution counterexample p359, permutation lists/products/inverses/transposition generation, cycles/orbit proof, split/merge parity, equal even/odd count and n! enumeration, all J4/J5/J6 exercises with independently validated transposition product, inverse, cycle, order and inversion parity. Original problems, not source copies. Next complex numbers.
+**Audit:** R1 Bab 14 §§1–3 hlm. 345–374 dibaca lengkap. Cakupan: pemetaan umum, citra dan prapeta, seluruh keluarga parametrisasi dan daerah/lintasan, pemetaan polar eksponensial, batas domain komposisi, invers dan pencoretan, iterasi pangkat bulat serta contoh sangkalan involusi hlm. 359, daftar dan produk permutasi, invers, pembentukan transposisi, pembuktian orbit/siklus dan paritas dengan pemecahan dan penggabungan, penghitungan n! serta kesamaan jumlah genap/ganjil; seluruh latihan J4/J5/J6 divalidasi terhadap faktorisasi, invers, siklus, orde dan paritas inversi secara independen. Soal orisinal, bukan salinan sumber. Bab berikut bilangan kompleks.
 
 #### Bab 13.1 — Bilangan kompleks, konjugat, modulus dan akar polar
 

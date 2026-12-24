@@ -27,3 +27,14 @@ Pemilik meminta perbaikan keterbacaan dan rumus, bukan penambahan cakupan. Basel
 Pemeriksaan seluruh 89 bab mengidentifikasi paragraf panjang. Sebanyak 571 pemisah paragraf ditambahkan di 81 berkas pada batas kalimat yang tidak berada di dalam rumus, kode, tautan, heading, tabel atau daftar. Perubahan tahap ini hanya whitespace dan diverifikasi ekuivalen jika whitespace diabaikan; bukan klaim bahwa semua gaya bahasa telah ditulis ulang. Lebar paragraf dan ruang sebelum/sesudah display math diperbaiki untuk layar desktop dan ponsel.
 
 - Strict source/HTML comparison identified another real defect: link rebasing parsed `[(2a+1)(b-3)](c+6)` in TeX as a link; now excludes math and code from rebasing. Monolithic canonical and HTML formula multiset checks added, as well as standalone link-rewrite regression.
+
+## Verifikasi deployment tahap ketiga
+
+Commit fcd0da4901c86b0fc04203071f40b0872647131c, workflow 51631685426, build dan deploy PASS. Sumber, BOOK dan HTML bab cocok pada 46.198 rumus; 32.363 masukan TeX unik dikompilasi MathJax 3.2.2 tanpa galat. Pemeriksaan independen seluruh 89 halaman publik setelah deploy: HTTP 200 89/89, 46.198 wrapper, nol perintah TeX mentah dan nol dolar literal bersebelahan dengan wrapper. Baseline sebelumnya memiliki 126 node TeX mentah pada 22 halaman, dan 188 kemunculan dolar literal pada 25 halaman. Jumlah galat MathJax baseline lama belum diukur.
+
+## Perbaikan bahasa lanjutan
+
+- Integrasi cabang bridge11 81b5d47bd47cebf77dd6dcc39197f8213b4b4e38: 3 bab radian, trig dan geometri analitik. 1.444 baris latihan/pembahasan dipertahankan; audit numerik independen terpilih: 186 cek trig dan 568 cek lain tanpa kegagalan; bukan klaim semua jawaban diverifikasi ulang.
+- Integrasi cabang bridge12 f0a7b9a360d5c44b9f9c9c222e56b001a93aaf2e: 3 bab fungsi/polinomial, eksponensial/logaritma, pemetaan/permutasi; 1.290 baris latihan/pembahasan dipertahankan, gaya bahasa Indonesia, rumus dan hasil desimal yang pernah terpengaruh floating point dibenahi. 21 judul bilingual/Inggris dialihbahasakan dan referensi heading pada ledger diperbarui.
+- Integrasi cabang geometry2 bf9a66cdc4a52ffa3c79884354d9c0fa6fd8ea14: 4 bab (tali busur/poligon, kongruensi, vektor/proyeksi, garis/bidang), 149 paragraf teori ditulis ulang; 1.260 entri bernomor dan 499 rumus latihan dipertahankan, koreksi arah chord/proyeksi dan istilah sudut.
+- Tidak ada locator baru ditambahkan. Evaluasi menyeluruh atas pedagogi setiap soal masih berlanjut; automasi tidak menilai kualitas penjelasan.
