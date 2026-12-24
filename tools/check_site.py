@@ -139,3 +139,15 @@ la_evidence = json.loads((root / 'books/linear-algebra/coverage-evidence.json').
 la_html = la_coverage.read_text(encoding='utf-8')
 assert f'{len(la_evidence)}/{len(la_units)}' in la_html
 assert 'LA13.04' in la_html
+
+calc2 = list((root / 'books/calculus-2').glob('ch*.md'))
+for chapter in calc2:
+    heading = chapter.read_text(encoding='utf-8').splitlines()[0][2:]
+    assert book.index('## Calculus II') < book.index('### '+heading)
+cii_coverage = site / 'calculus-2/coverage/index.html'
+assert cii_coverage.is_file(), 'Missing Calculus II coverage map'
+cii_units = json.loads((root / 'books/calculus-2/coverage-units.json').read_text(encoding='utf-8'))['units']
+cii_evidence = json.loads((root / 'books/calculus-2/coverage-evidence.json').read_text(encoding='utf-8'))
+cii_html = cii_coverage.read_text(encoding='utf-8')
+assert f'{len(cii_evidence)}/{len(cii_units)}' in cii_html
+assert 'CII24.08' in cii_html

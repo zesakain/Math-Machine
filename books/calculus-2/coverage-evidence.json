@@ -1,0 +1,187 @@
+{
+  "CII01.01": {
+    "source_pages": "R6 Ch3 hlm.73–91; R4 Ch19 hlm.399–401",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch01-01a-quadrature.md",
+        "heading": "CII01.01 — Taksiran kiri, kanan dan titik tengah"
+      }
+    ],
+    "audit": "Actual R6 Ch3 pp73–102 all and R4 Ch19 pp399–401 Problems47–49; modulus of continuity/midpoint and monotonic bounds, trap nonuniform and interpolation, Simpson exact cubics, rigorous Rolle/Hermite and Taylor error derivation, signed mean value forms, non-smooth caveat, tolerance and conditional Richardson. Corrections R6 pp81–83,88 numeric/formula/index. Existing CI Riemann and FTC used as prerequisites, not counted again.",
+    "assessment": "50+10 original practice/evaluation questions with separate full solutions; exact arithmetic/proof checks."
+  },
+  "CII01.02": {
+    "source_pages": "R6 Ch3 hlm.79–83; R4 Ch19 hlm.399–401",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch01-01a-quadrature.md",
+        "heading": "CII01.02 — Trapesium komposit dan interpolasi linear"
+      }
+    ],
+    "audit": "Actual R6 Ch3 pp73–102 all and R4 Ch19 pp399–401 Problems47–49; modulus of continuity/midpoint and monotonic bounds, trap nonuniform and interpolation, Simpson exact cubics, rigorous Rolle/Hermite and Taylor error derivation, signed mean value forms, non-smooth caveat, tolerance and conditional Richardson. Corrections R6 pp81–83,88 numeric/formula/index. Existing CI Riemann and FTC used as prerequisites, not counted again.",
+    "assessment": "50+10 original practice/evaluation questions with separate full solutions; exact arithmetic/proof checks."
+  },
+  "CII01.03": {
+    "source_pages": "R6 Ch3 hlm.81–84; R4 Ch19 hlm.399–401",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch01-01a-quadrature.md",
+        "heading": "CII01.03 — Aturan Simpson: integralkan parabola, bukan gambar"
+      }
+    ],
+    "audit": "Actual R6 Ch3 pp73–102 all and R4 Ch19 pp399–401 Problems47–49; modulus of continuity/midpoint and monotonic bounds, trap nonuniform and interpolation, Simpson exact cubics, rigorous Rolle/Hermite and Taylor error derivation, signed mean value forms, non-smooth caveat, tolerance and conditional Richardson. Corrections R6 pp81–83,88 numeric/formula/index. Existing CI Riemann and FTC used as prerequisites, not counted again.",
+    "assessment": "50+10 original practice/evaluation questions with separate full solutions; exact arithmetic/proof checks."
+  },
+  "CII01.04": {
+    "source_pages": "R4 Ch19 hlm.399–401; R6 Ch3 hlm.73–91; pengayaan midpoint",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch01-01a-quadrature.md",
+        "heading": "CII01.04 — Pembuktian batas galat"
+      }
+    ],
+    "audit": "Actual R6 Ch3 pp73–102 all and R4 Ch19 pp399–401 Problems47–49; modulus of continuity/midpoint and monotonic bounds, trap nonuniform and interpolation, Simpson exact cubics, rigorous Rolle/Hermite and Taylor error derivation, signed mean value forms, non-smooth caveat, tolerance and conditional Richardson. Corrections R6 pp81–83,88 numeric/formula/index. Existing CI Riemann and FTC used as prerequisites, not counted again.",
+    "assessment": "50+10 original practice/evaluation questions with separate full solutions; exact arithmetic/proof checks."
+  },
+  "CII01.05": {
+    "source_pages": "R6 Ch3 hlm.73–102; R4 Ch19 hlm.399–401",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch01-01a-quadrature.md",
+        "heading": "CII01.05 — Memilih langkah dan membaca jaminan"
+      }
+    ],
+    "audit": "Actual R6 Ch3 pp73–102 all and R4 Ch19 pp399–401 Problems47–49; modulus of continuity/midpoint and monotonic bounds, trap nonuniform and interpolation, Simpson exact cubics, rigorous Rolle/Hermite and Taylor error derivation, signed mean value forms, non-smooth caveat, tolerance and conditional Richardson. Corrections R6 pp81–83,88 numeric/formula/index. Existing CI Riemann and FTC used as prerequisites, not counted again.",
+    "assessment": "50+10 original practice/evaluation questions with separate full solutions; exact arithmetic/proof checks."
+  },
+  "CII01.06": {
+    "source_pages": "R6 Ch1–4 hlm.11–116, Ch16–17 hlm.343–352; R4 Ch19 hlm.399–401; CI/PC prasyarat",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch01-01b-mastery.md",
+        "heading": "1. Peta kesiapan"
+      },
+      {
+        "path": "books/calculus-2/ch01-01b-mastery.md",
+        "heading": "2. Soal utama"
+      },
+      {
+        "path": "books/calculus-2/ch01-01b-mastery.md",
+        "heading": "3. Tantangan opsional"
+      },
+      {
+        "path": "books/calculus-2/ch01-01b-mastery.md",
+        "heading": "9. Gerbang penguasaan dan kredit"
+      }
+    ],
+    "audit": "Actual R6 Ch1–4 pp11–116 and Ch16–17 pp343–352; R4 Ch19 pp399–401. Readiness domain/L'Hôpital/FTC/signed area and error proof, finite sample counterexample, exact arithmetic checked and 20+4 original solved. Assesses quadrature new content and prior foundations without counting new prerequisite units.",
+    "assessment": "20+4 original practice/evaluation questions with separate full solutions; exact arithmetic/proof checks."
+  },
+  "CII02.01": {
+    "source_pages": "R6 Ch4 hlm.105–116; R4 Ch19 hlm.363–388; R3 tabel hlm.276–278",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch02-01a-substitution-strategy.md",
+        "heading": "1. Keluarga primitif, domain dan strategi penulisan ulang"
+      }
+    ],
+    "audit": "Actual R6 Ch4–5 pp105–134, R4 Ch19 pp363–375,381–388, R3 XX pp227–234; primitive families/domains, algebraic rewrites, inverse trig signs, pullback FTC proof including nonmonotone and zero derivative, affine and nonlinear matching, constants per interval, missing factor/counterexample. Source correction formulas abs/branch, no division by du or x=0, elementary existence distinction.",
+    "assessment": "56+10 original practice/evaluation questions with separate full solutions; exact arithmetic/proof checks."
+  },
+  "CII02.02": {
+    "source_pages": "R6 Ch5 hlm.117–134; R4 Ch19 hlm.363–388; R3 XX hlm.227–234",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch02-01a-substitution-strategy.md",
+        "heading": "2. Teorema substitusi sebagai aturan rantai terbalik"
+      }
+    ],
+    "audit": "Actual R6 Ch4–5 pp105–134, R4 Ch19 pp363–375,381–388, R3 XX pp227–234; primitive families/domains, algebraic rewrites, inverse trig signs, pullback FTC proof including nonmonotone and zero derivative, affine and nonlinear matching, constants per interval, missing factor/counterexample. Source correction formulas abs/branch, no division by du or x=0, elementary existence distinction.",
+    "assessment": "56+10 original practice/evaluation questions with separate full solutions; exact arithmetic/proof checks."
+  },
+  "CII02.03": {
+    "source_pages": "R6 Ch5 hlm.117–134; R3 XX hlm.227–234",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch02-01a-substitution-strategy.md",
+        "heading": "3. Substitusi afin dan pencocokan faktor tetap"
+      }
+    ],
+    "audit": "Actual R6 Ch4–5 pp105–134, R4 Ch19 pp363–375,381–388, R3 XX pp227–234; primitive families/domains, algebraic rewrites, inverse trig signs, pullback FTC proof including nonmonotone and zero derivative, affine and nonlinear matching, constants per interval, missing factor/counterexample. Source correction formulas abs/branch, no division by du or x=0, elementary existence distinction.",
+    "assessment": "56+10 original practice/evaluation questions with separate full solutions; exact arithmetic/proof checks."
+  },
+  "CII02.04": {
+    "source_pages": "R6 Ch5 hlm.117–134; R4 Ch19 hlm.363–388",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch02-01a-substitution-strategy.md",
+        "heading": "4. Substitusi nonlinear: akar, pangkat, trig, eksponensial dan log"
+      }
+    ],
+    "audit": "Actual R6 Ch4–5 pp105–134, R4 Ch19 pp363–375,381–388, R3 XX pp227–234; primitive families/domains, algebraic rewrites, inverse trig signs, pullback FTC proof including nonmonotone and zero derivative, affine and nonlinear matching, constants per interval, missing factor/counterexample. Source correction formulas abs/branch, no division by du or x=0, elementary existence distinction.",
+    "assessment": "56+10 original practice/evaluation questions with separate full solutions; exact arithmetic/proof checks."
+  },
+  "CII02.05": {
+    "source_pages": "R6 Ch4–5 hlm.105–134; R3 XX hlm.227–234",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch02-01a-substitution-strategy.md",
+        "heading": "5. Faktor yang belum tersedia dan pemilihan strategi"
+      }
+    ],
+    "audit": "Actual R6 Ch4–5 pp105–134, R4 Ch19 pp363–375,381–388, R3 XX pp227–234; primitive families/domains, algebraic rewrites, inverse trig signs, pullback FTC proof including nonmonotone and zero derivative, affine and nonlinear matching, constants per interval, missing factor/counterexample. Source correction formulas abs/branch, no division by du or x=0, elementary existence distinction.",
+    "assessment": "56+10 original practice/evaluation questions with separate full solutions; exact arithmetic/proof checks."
+  },
+  "CII02.06": {
+    "source_pages": "R4 Ch19 hlm.363–388; R6 Ch5 hlm.117–134",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch02-01b-inverse-definite-substitution.md",
+        "heading": "Substitusi melalui fungsi invers (CII02.06)"
+      }
+    ],
+    "audit": "Actual R6 Ch5 pp117–134, R4 Ch19 pp363–388 relevant sections, R3 XX pp227–234. Inverse branch differentiability, pullback nonmonotone proof distinctions, transformed endpoints and orientation, improper split by limit, rationalization nested roots, exp, hyperbolic alternate, complete square and nonelementary caveats. All original examples/solutions.",
+    "assessment": "45+10 original practice/evaluation questions with separate full solutions; exact arithmetic/proof checks."
+  },
+  "CII02.07": {
+    "source_pages": "R6 Ch5 hlm.128–134; R4 Ch19 hlm.363–388",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch02-01b-inverse-definite-substitution.md",
+        "heading": "Mengubah batas integral tentu (CII02.07)"
+      }
+    ],
+    "audit": "Actual R6 Ch5 pp117–134, R4 Ch19 pp363–388 relevant sections, R3 XX pp227–234. Inverse branch differentiability, pullback nonmonotone proof distinctions, transformed endpoints and orientation, improper split by limit, rationalization nested roots, exp, hyperbolic alternate, complete square and nonelementary caveats. All original examples/solutions.",
+    "assessment": "45+10 original practice/evaluation questions with separate full solutions; exact arithmetic/proof checks."
+  },
+  "CII02.08": {
+    "source_pages": "R4 Ch19 hlm.363–388; R3 XX hlm.227–234; R6 Ch5 hlm.117–134",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch02-01b-inverse-definite-substitution.md",
+        "heading": "Substitusi berantai dan rasionalisasi (CII02.08)"
+      }
+    ],
+    "audit": "Actual R6 Ch5 pp117–134, R4 Ch19 pp363–388 relevant sections, R3 XX pp227–234. Inverse branch differentiability, pullback nonmonotone proof distinctions, transformed endpoints and orientation, improper split by limit, rationalization nested roots, exp, hyperbolic alternate, complete square and nonelementary caveats. All original examples/solutions.",
+    "assessment": "45+10 original practice/evaluation questions with separate full solutions; exact arithmetic/proof checks."
+  },
+  "CII02.09": {
+    "source_pages": "R6 Ch4–5 hlm.105–134; R4 Ch19 hlm.363–388; R3 XX hlm.227–234",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch02-01c-mastery.md",
+        "heading": "2. Soal utama"
+      },
+      {
+        "path": "books/calculus-2/ch02-01c-mastery.md",
+        "heading": "3. Tantangan opsional"
+      },
+      {
+        "path": "books/calculus-2/ch02-01c-mastery.md",
+        "heading": "9. Gerbang penguasaan dan kredit"
+      }
+    ],
+    "audit": "Actual R6 Ch4–5 pp105–134, R4 Ch19 pp363–388 and R3 XX pp227–234. Cumulative domains and branch, nonlinear matching, endpoint/turnaround, rationalization, improper no principal value, inverse vs pullback, 24+4 original solved with exact derivative and endpoint checks.",
+    "assessment": "24+4 original practice/evaluation questions with separate full solutions; exact arithmetic/proof checks."
+  }
+}

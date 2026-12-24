@@ -196,6 +196,10 @@ def prepare_site(book: str) -> None:
             coverage = "books/linear-algebra/COVERAGE.md"
             targets[coverage] = "linear-algebra/coverage.md"
             items.insert(1, {"Audit unit Linear Algebra": targets[coverage]})
+        if slug == "calculus-2":
+            coverage = "books/calculus-2/COVERAGE.md"
+            targets[coverage] = "calculus-2/coverage.md"
+            items.insert(1, {"Audit unit Calculus II": targets[coverage]})
         if slug == "basic-math":
             coverage = "books/basic-math/COVERAGE.md"
             targets[coverage] = "basic-math/coverage.md"

@@ -151999,7 +151999,2444 @@ Kredit: R5a Korman, *Lectures on Linear Algebra and its Applications*, versi pen
 
 [Peta domain](books/calculus-2/README.md)
 
-*Bab lengkap belum tersedia; lihat peta domain.*
+### 1.1 A. Kuadratur numerik: dari taksiran menuju jaminan galat
+
+Integral tertentu sudah dipelajari dalam Kalkulus I. Sekarang kita menghadapi masalah yang berbeda: bagaimana menghitung nilainya apabila antiturunannya tidak diketahui, atau apabila kita hanya memiliki tabel pengukuran?
+
+Kita tidak mengganti definisi integral. Kita membangun suatu bilangan yang mendekati integral, kemudian menyelidiki seberapa jauh bilangan tersebut boleh meleset.
+
+**Prasyarat.** Jumlah Riemann, kontinuitas pada selang tertutup, Teorema Dasar Kalkulus, Teorema Rolle dan teorema nilai rata-rata, turunan sampai orde empat, serta polinom dan interpolasi dasar dari Precalculus.
+
+**Rujukan bab.** R6, Mark Zegarelli, *Calculus II For Dummies*, Bab 3, hlm. 73–102; khususnya hlm. 74–83 untuk lima metode, 83–89 untuk jumlah hingga, 89–102 untuk perbandingan integral bertanda dan antiturunan. R4, Michael Spivak, *Calculus*, Bab 19, hlm. 399–401, soal 47–49, untuk galat trapesium, interpolasi, dan Simpson. Semua contoh, latihan, dan derivasi di bawah disusun sendiri.
+
+#### CII01.01 — Taksiran kiri, kanan dan titik tengah
+
+##### Dari kata ke konsep
+
+*Quadrature* berasal dari kata Latin yang berhubungan dengan persegi. Dahulu, mengukur luas berarti mencari persegi yang luasnya sama dengan suatu bangun. Dalam analisis numerik, kuadratur adalah pendekatan untuk menghitung integral tertentu menggunakan sejumlah nilai fungsi.
+
+*Galat* adalah selisih nilai sebenarnya dengan nilai pendekatan. Di bab ini kita menetapkan konvensi berikut.
+
+```math
+I=\int_a^b f(x)\,dx,\qquad E_Q=I-Q.
+```
+
+Galat bertanda $E_Q$ memberi arah kesalahan. Galat absolut $|E_Q|$ mengukur besarnya kesalahan tanpa memedulikan arahnya.
+
+Ambil $a\lt b$, bilangan bulat positif $n$, lebar $h=(b-a)/n$, dan titik $x_i=a+ih$. Definisikan:
+
+```math
+L_n=h\sum_{i=0}^{n-1}f(x_i),
+\qquad
+R_n=h\sum_{i=1}^{n}f(x_i).
+```
+
+Kiri memakai titik awal setiap potongan, kanan memakai titik akhir. Huruf $L$ dan $R$ berasal dari *left* dan *right*.
+
+Untuk titik tengah, gunakan $m_i=(x_{i-1}+x_i)/2$.
+
+```math
+M_n=h\sum_{i=1}^{n}f(m_i).
+```
+
+Ketiga formula menjumlahkan lebar kali tinggi. Tinggi negatif tetap memberikan kontribusi negatif. Ini integral bertanda, bukan luas geometris absolut.
+
+##### Contoh dari tabel
+
+Untuk $f(x)=x^2+2x$ pada $[0,2]$, gunakan dua potongan. Lebar $h=1$. Nilai di titik $0,1,2$ adalah $0,3,8$. Di titik tengah $1/2,3/2$, nilainya $5/4,21/4$.
+
+```math
+L_2=3,\qquad R_2=11,\qquad M_2=\frac{13}{2}.
+```
+
+Nilai sebenarnya, yang dapat digunakan untuk memeriksa metode, ialah
+
+```math
+I=\left[\frac{x^3}{3}+x^2\right]_0^2=\frac{20}{3}.
+```
+
+Galat absolut titik tengah adalah $1/6$. Kiri dan kanan meleset lebih jauh. Namun contoh ini tidak membuktikan titik tengah selalu lebih baik.
+
+##### Mengapa ketiganya tetap menuju integral?
+
+Jika $f$ kontinu pada $[a,b]$, ia kontinu seragam. Artinya, ketika dua titik cukup berdekatan, nilai fungsinya berbeda paling banyak sejumlah kecil yang berlaku seragam untuk seluruh selang.
+
+Definisikan modulus kontinuitas
+
+```math
+\omega(h)=\sup\{|f(u)-f(v)|:u,v\in[a,b],\ |u-v|\le h\}.
+```
+
+Untuk pilihan titik sampel $\xi_i$ dalam setiap potongan, selisih integral dan taksiran pada potongan tersebut memenuhi
+
+```math
+\left|\int_{x_{i-1}}^{x_i}\big(f(x)-f(\xi_i)\big)\,dx\right|
+\le h\omega(h).
+```
+
+Jumlahkan semua potongan. Kita memperoleh
+
+```math
+|I-Q_n|\le(b-a)\omega(h).
+```
+
+Karena $\omega(h)\to0$ ketika $h\to0$, metode kiri, kanan, dan tengah konvergen. Konvergensi tidak berarti galat harus turun pada setiap kenaikan $n$; pembagian yang tidak saling bersarang dapat memberikan hasil yang berosilasi.
+
+Teorema ini juga berlaku bagi jumlah sampel dari fungsi terbatas yang Riemann-integrabel, dengan argumen celah jumlah atas-bawah yang telah dipelajari. Kontinuitas adalah hipotesis nyaman untuk batas seragam di atas, bukan syarat yang perlu.
+
+##### Jika laju perubahan terbatas
+
+Andaikan $f$ dapat diturunkan dan $|f'(x)|\le K$. Teorema nilai rata-rata memberi $|f(x)-f(\xi)|\le K|x-\xi|$.
+
+Pada sebuah potongan, jarak dari ujung kiri atau kanan memiliki integral $h^2/2$. Jarak dari titik tengah memiliki integral $h^2/4$. Maka
+
+```math
+|I-L_n|,\ |I-R_n|
+\le \frac{K(b-a)^2}{2n},
+\qquad
+|I-M_n|\le\frac{K(b-a)^2}{4n}.
+```
+
+Ini batas orde $1/n$. Nanti kita memperoleh batas lebih baik bagi titik tengah jika turunan keduanya tersedia.
+
+##### Monoton dan tanda galat
+
+Bila $f$ naik, $f(x_{i-1})\le f(x)\le f(x_i)$ pada setiap potongan. Setelah integrasi diperoleh $L_n\le I\le R_n$. Untuk fungsi turun, ketaksamaan berbalik.
+
+Bahkan tanpa monotonicitas, selisih dua jumlah teleskopik:
+
+```math
+R_n-L_n=h\big(f(b)-f(a)\big).
+```
+
+Keduanya bisa sama walaupun keduanya salah. Contohnya $f(x)=x(1-x)$ pada $[0,1]$, $n=1$. Kiri dan kanan sama-sama nol, tetapi integralnya $1/6$.
+
+##### Dari jumlah hingga ke galat tepat
+
+Perhatikan fungsi $x^2$ pada $[0,B]$, $B\gt 0$. Dengan $x_i=iB/n$,
+
+```math
+R_n=\frac{B^3}{n^3}\sum_{i=1}^n i^2.
+```
+
+Gunakan rumus jumlah kuadrat dari Basic Math, bukan sekadar mengganti jumlah dengan integral.
+
+```math
+R_n=\frac{B^3}{3}+\frac{B^3}{2n}+\frac{B^3}{6n^2}.
+```
+
+Ini memberikan integral dalam limit, sekaligus galat untuk setiap $n$. Untuk $B=4$, koefisiennya $64/3$, $32/n$, dan $32/(3n^2)$. Ekspansi di R6 hlm. 88–89 tidak konsisten dengan rumus jumlah kuadrat; hasil limit kebetulan tetap benar.
+
+#### CII01.02 — Trapesium komposit dan interpolasi linear
+
+Trapesium berasal melalui bahasa Yunani dari kata yang berkaitan dengan meja; dalam geometri yang kita perlukan hanyalah dua sisi paralel. *Interpolasi* berasal dari istilah Latin yang berkaitan dengan memperbarui atau menyisipkan: kita membangun nilai di antara titik-titik yang diketahui.
+
+Pada selang $[u,v]$, pilih garis $P$ melalui dua titik $(u,f(u))$ dan $(v,f(v))$.
+
+```math
+P(x)=\frac{v-x}{v-u}f(u)+\frac{x-u}{v-u}f(v).
+```
+
+Integralkan dua bobot linear tersebut. Keduanya mempunyai integral $(v-u)/2$.
+
+```math
+T_{[u,v]}=\frac{v-u}{2}[f(u)+f(v)].
+```
+
+Dengan demikian, trapesium adalah integral eksak garis interpolasi, bukan tebakan geometris semata. Untuk fungsi yang berubah tanda, rumus itu tetap berlaku secara aljabar.
+
+##### Gabungkan potongan
+
+Untuk partisi seragam, titik interior dipakai dua kali. Titik pertama dan terakhir dipakai satu kali.
+
+```math
+T_n=h\left[\frac{f(a)+f(b)}2+
+\sum_{i=1}^{n-1}f(x_i)\right]=\frac{L_n+R_n}{2}.
+```
+
+Untuk partisi tak seragam $a=x_0\lt x_1\lt \cdots\lt x_n=b$, lebar $h_i=x_i-x_{i-1}$ tidak boleh dipindah ke luar jumlah.
+
+```math
+T=\sum_{i=1}^n\frac{h_i}{2}
+[f(x_{i-1})+f(x_i)].
+```
+
+Misalnya, pengukuran laju pada waktu $0,1,3$ detik menghasilkan $2,5,4$ meter per detik. Dengan interpolasi linear, perpindahan taksiran:
+
+```math
+T=\frac12(2+5)+\frac22(5+4)=\frac{25}{2}\ \mathrm m.
+```
+
+Ini eksak untuk laju linear pada masing-masing potongan. Tanpa informasi perubahan di antaranya, galat terhadap laju sebenarnya belum diketahui.
+
+##### Kurva cembung dan cek arah
+
+Jika $f''\ge0$, grafik cembung berada di bawah tali busur. Maka trapesium memberi taksiran atas. Titik tengah memberi taksiran bawah karena
+
+```math
+f(m)\le \frac{f(m-s)+f(m+s)}2.
+```
+
+Integralkan terhadap $s$ dari nol sampai $h/2$. Hasilnya $M_n\le I\le T_n$. Fungsi cekung memenuhi arah terbalik. Ini bukan klaim bahwa $M_n$ pasti lebih dekat: besar galat masih perlu diperiksa.
+
+##### Memakai kembali sampel
+
+Ketika setiap selang dibagi dua, nilai fungsi pada titik lama tidak perlu dihitung lagi. Titik baru persis titik tengah partisi lama:
+
+```math
+T_{2n}=\frac{T_n+M_n}{2}.
+```
+
+Rumus ini membedakan pengurangan jumlah evaluasi fungsi dari pengurangan galat. Pembuktian galat tetap dibutuhkan.
+
+#### CII01.03 — Aturan Simpson: integralkan parabola, bukan gambar
+
+Aturan Simpson dinamai dari Thomas Simpson. Epistemologinya berasal dari interpolasi polinom: jika kita dapat mengganti bagian kecil kurva dengan polinom sederhana, kita dapat menghitung integral polinom itu dengan tepat.
+
+Pilih satu panel $[m-h,m+h]$. Ganti koordinat menjadi $t=(x-m)/h$, sehingga tiga simpul menjadi $-1,0,1$. Tiga basis polinom Lagrange adalah
+
+```math
+\ell_-(t)=\frac{t(t-1)}2,\qquad
+\ell_0(t)=1-t^2,\qquad
+\ell_+(t)=\frac{t(t+1)}2.
+```
+
+Pada simpulnya masing-masing, basis bernilai satu dan pada dua simpul lain bernilai nol. Jadi parabola interpolasi adalah
+
+```math
+P(m+ht)=f(m-h)\ell_-(t)+f(m)\ell_0(t)+f(m+h)\ell_+(t).
+```
+
+Masing-masing integral basis dari $-1$ sampai $1$ adalah $1/3,4/3,1/3$. Ingat $dx=h\,dt$. Maka
+
+```math
+S_{\rm panel}=\frac h3[f(m-h)+4f(m)+f(m+h)].
+```
+
+Bobot 1, 4, 1 muncul dari integrasi polinom basis, bukan pola yang harus dihafal tanpa alasan.
+
+##### Komposit
+
+Bagi selang menjadi $n$ subselang sama lebar, dengan $n$ **genap**. Satu panel memerlukan dua subselang. Jumlah panel adalah $n/2$.
+
+```math
+S_n=\frac h3\left[f(x_0)+
+4\sum_{j=1}^{n/2}f(x_{2j-1})+
+2\sum_{j=1}^{n/2-1}f(x_{2j})+f(x_n)\right].
+```
+
+Titik batas panel interior memperoleh bobot dua, sedangkan titik tengah panel memperoleh bobot empat. Simpson masih dapat digunakan pada panel yang lebarnya berbeda-beda, asalkan setiap panel sendiri terbelah dua sama panjang dan masing-masing diberi faktor lebarnya.
+
+Tiga titik yang tidak berjarak sama memerlukan bobot interpolasi lain. Jangan paksa formula 1–4–1.
+
+##### Ketepatan polinom kubik
+
+Kita membangun parabola, tetapi metode juga eksak bagi polinom derajat tiga! Untuk polinom kubik $q$, selisih $q-P$ mempunyai tiga akar pada simpul. Maka
+
+```math
+q(x)-P(x)=A(x-m+h)(x-m)(x-m-h).
+```
+
+Dalam koordinat $s=x-m$, ini adalah $A(s^3-h^2s)$, fungsi ganjil. Integralnya pada $[-h,h]$ nol. Jadi integral $q$ dan $P$ sama.
+
+Contoh: $f(x)=2x^3-x+1$ pada $[0,2]$. Nilai tiga simpul $0,1,2$ adalah $1,2,15$. Simpson memberi $(1+8+15)/3=8$.
+
+Antiturunan memberi $[x^4/2-x^2/2+x]_0^2=8$. Pemeriksaan ini menegaskan exactness, bukan hanya kemiripan angka.
+
+##### Hubungan empat metode
+
+Pada satu panel lebar $2h$, trapesium kasar memakai kedua ujung, sedangkan titik tengah kasar memakai simpul tengah. Maka untuk seluruh selang:
+
+```math
+S_{2n}=\frac{T_n+2M_n}{3}
+=\frac{4T_{2n}-T_n}{3}.
+```
+
+Hubungan itu memungkinkan pemakaian ulang sampel untuk partisi bersarang. Ia tidak menjamin Simpson selalu lebih baik pada data arbitrer.
+
+#### CII01.04 — Pembuktian batas galat
+
+Di sini $f\in C^k[a,b]$ berarti turunan sampai orde $k$ kontinu pada selang tersebut, dengan pemahaman turunan satu sisi di ujung.
+
+##### Trapesium: sisa interpolasi linear
+
+Andaikan $f\in C^2[u,v]$. Untuk $x$ di interior, ambil polinom linear $P$ melalui ujung, dan definisikan
+
+```math
+g(t)=f(t)-P(t)-C(t-u)(t-v),
+\qquad
+C=\frac{f(x)-P(x)}{(x-u)(x-v)}.
+```
+
+Fungsi $g$ mempunyai tiga akar berbeda $u,x,v$. Rolle dua kali memberi sebuah $\xi$ dengan $g''(\xi)=0$. Oleh sebab itu
+
+```math
+f(x)-P(x)=\frac{f''(\xi)}2(x-u)(x-v).
+```
+
+Sisa ini benar juga di ujung dalam arti kedua ruas nol. Dengan $\sup|f''|\le K_2$ dan $h=v-u$,
+
+```math
+\left|\int_u^v(f-P)\,dx\right|
+\le \frac{K_2}{2}\int_0^h s(h-s)\,ds
+=\frac{K_2h^3}{12}.
+```
+
+Untuk partisi seragam, jumlahkan $n$ batas:
+
+```math
+|I-T_n|\le\frac{K_2(b-a)^3}{12n^2}.
+```
+
+Pada partisi tak seragam, batasnya $\frac1{12}\sum_i K_{2,i}h_i^3$.
+
+Karena faktor $(x-u)(x-v)$ nonpositif, kita juga dapat membatasi sisa di antara minimum dan maksimum turunan kedua pada seluruh selang. Kontinuitas $f''$ dan teorema nilai antara lalu memberi suatu $c$ dengan
+
+```math
+I-T_n=-\frac{(b-a)^3}{12n^2}f''(c).
+```
+
+Titik $c$ tidak diketahui. Bentuk ini bukan cara menemukan galat persis tanpa informasi tambahan, melainkan identitas keberadaan.
+
+##### Titik tengah: suku linear saling meniadakan
+
+Andaikan kembali $f\in C^2$. Pada satu potongan $[m-h/2,m+h/2]$, Taylor dengan sisa orde dua memberi
+
+```math
+f(m+s)=f(m)+f'(m)s+r(s),
+\qquad |r(s)|\le \frac{K_2s^2}2.
+```
+
+Integral $s$ pada selang simetris adalah nol. Maka batas galat panel titik tengah
+
+```math
+\frac{K_2}2\int_{-h/2}^{h/2}s^2\,ds
+=\frac{K_2h^3}{24}.
+```
+
+Gabungkan seluruh potongan:
+
+```math
+|I-M_n|\le\frac{K_2(b-a)^3}{24n^2}.
+```
+
+Sama seperti trapesium, jika memakai minimum dan maksimum $f''$ pada argumen Taylor, terdapat $c$ dengan $I-M_n=(b-a)^3f''(c)/(24n^2)$. Tanda berlawanan dengan trapesium untuk fungsi cembung.
+
+##### Simpson: mengapa orde empat?
+
+Gunakan satu panel $[u,v]$ dengan titik tengah $m$ dan lebar total $v-u=2h$. Parabola $P$ cocok dengan nilai di tiga simpul, tetapi belum tentu cocok dengan kemiringan di tengah.
+
+Tambah polinom kubik yang nol pada ketiga simpul:
+
+```math
+Q(x)=P(x)+A(x-u)(x-m)(x-v).
+```
+
+Turunan suku tambahan pada $m$ ialah $-Ah^2$. Pilih $A=(P'(m)-f'(m))/h^2$ agar $Q'(m)=f'(m)$. Karena tambahan ganjil terhadap $m$, integral $Q$ tetap sama dengan Simpson.
+
+Untuk $x$ berbeda dari ketiga simpul definisikan
+
+```math
+w(t)=(t-u)(t-m)^2(t-v),
+\qquad
+g(t)=f(t)-Q(t)-\frac{f(x)-Q(x)}{w(x)}w(t).
+```
+
+Fungsi $g$ bernilai nol di $u,m,v,x$ dan $g'(m)=0$. Hitung akar dengan pengulangan: titik $m$ memberi akar ganda. Aplikasi Rolle berturut-turut menghasilkan paling sedikit empat akar pada $g'$, tiga pada $g''$, dua pada $g'''$, dan satu pada $g^{(4)}$.
+
+Karena $Q$ kubik dan $w$ monik derajat empat,
+
+```math
+f(x)-Q(x)=\frac{f^{(4)}(\xi)}{24}w(x).
+```
+
+Andaikan $|f^{(4)}|\le K_4$. Dalam koordinat $s=x-m$, $w(x)=s^2(s^2-h^2)\le0$. Integrasi menghasilkan
+
+```math
+\int_{-h}^{h}(h^2s^2-s^4)\,ds
+=\frac{4h^5}{15}.
+```
+
+Jadi batas galat satu panel $K_4h^5/90$, setara $K_4(v-u)^5/2880$. Untuk $n$ subselang seragam, ada $n/2$ panel:
+
+```math
+|I-S_n|\le\frac{K_4(b-a)^5}{180n^4}.
+```
+
+Jika $f^{(4)}$ kontinu, argumen minimum–maksimum tanda sisa juga memberi
+
+```math
+I-S_n=-\frac{(b-a)^5}{180n^4}f^{(4)}(c),
+\qquad a\lt c\lt b.
+```
+
+Inilah alasan Simpson berorde empat: bukan karena grafik parabola selalu lebih mirip, melainkan karena simetri menghapus kontribusi kubik, dan sisa orde empat dapat dikendalikan.
+
+#### CII01.05 — Memilih langkah dan membaca jaminan
+
+##### Dari toleransi menuju jumlah potongan
+
+*Toleransi* berarti kadar kesalahan yang masih dapat diterima. Bila target galat absolut adalah $\varepsilon\gt 0$, pilih $n$ yang memenuhi batas teoritis.
+
+```math
+n_T\ge\sqrt{\frac{K_2(b-a)^3}{12\varepsilon}},
+\qquad
+n_M\ge\sqrt{\frac{K_2(b-a)^3}{24\varepsilon}}.
+```
+
+```math
+n_S\ge\sqrt[4]{\frac{K_4(b-a)^5}{180\varepsilon}}.
+```
+
+Bulatkan ke atas, minimum satu bagi trapesium/titik tengah, minimum dua dan genap bagi Simpson. Jika ingin galat **ketat** lebih kecil daripada target, pilih bilangan yang membuat ketaksamaan ketat.
+
+Misalkan kita hendak mengintegralkan $\cos x$ pada $[0,2]$ dengan galat paling banyak $10^{-4}$. Kedua batas turunan dapat dipilih satu.
+
+- Trapesium: $n\ge\sqrt{8/0.0012}$, jadi $n=82$ cukup.
+- Titik tengah: $n\ge\sqrt{8/0.0024}$, jadi $n=58$ cukup.
+- Simpson: $n\ge(32/0.018)^{1/4}$, jadi $n=8$ cukup.
+
+Ini batas yang cukup, bukan bukti bahwa setiap jumlah lebih kecil pasti gagal.
+
+##### Exactness, galat aktual, dan galat pembulatan
+
+Ketepatan polinom berarti hasil integral benar dalam aritmetika eksak untuk kelas fungsi tertentu. Trapesium dan titik tengah eksak hingga derajat satu, Simpson hingga derajat tiga. Beberapa fungsi nonpolinom juga dapat kebetulan diintegralkan secara tepat.
+
+Galat aktual mungkin jauh lebih kecil daripada batas. Ketika menggunakan angka desimal, ada galat pembulatan tambahan. Jika setiap sampel salah paling banyak $\delta$, bobot kuadratur nonnegatif dan jumlahnya $b-a$; galat karena sampel paling banyak $(b-a)\delta$. Pembulatan perhitungan akhir harus dihitung terpisah.
+
+R6 hlm. 81–83 memberi motivasi Simpson, tetapi perlu koreksi: indeks bobot komposit harus berurutan; nilai $1/3.5=2/7$ bukan $0.290$; memakai $h/3$ eksak dan semua sampel eksak pada contoh $\int_1^5 dx/x$ dengan delapan subselang menghasilkan kira-kira $1.61084656$, yang membulat ke $1.611$, bukan $1.609$. Nilai benar $\ln5\approx1.60943791$. Perbedaan masih ada tanpa pembulatan.
+
+##### Pembagian lebih halus bukan bukti jaminan
+
+Untuk fungsi yang mulus, jika galat utama benar-benar sebanding dengan $h^p$, mengurangi $h$ menjadi separuh menghasilkan galat kira-kira $1/2^p$ semula. Namun batas orde $p$ sendiri tidak membuktikan rasio itu.
+
+Sebagai pemeriksaan praktis, bandingkan dua hasil pembagian. Jika tersedia bukti ekspansi galat $Q_n=I+Ch^p+o(h^p)$, selisih dua taksiran memberi perkiraan galat halus:
+
+```math
+I-Q_{2n}\approx\frac{Q_{2n}-Q_n}{2^p-1}.
+```
+
+Ini estimator, bukan sertifikat untuk setiap fungsi. Sertifikat berasal dari hipotesis dan batas turunan, atau dari metode pembatas lain yang benar.
+
+##### Ketika hipotesis gagal
+
+Fungsi $f(x)=|x|$ pada $[-1,1]$ kontinu tetapi tidak memiliki turunan pertama di nol. Simpson dengan $n=2$ menghasilkan $2/3$, padahal integralnya satu. Batas orde empat di atas tidak dapat dipakai.
+
+Pecah selang tepat di nol. Pada setiap sisi fungsi linear, sehingga trapesium eksak. Strategi pemotongan perlu disesuaikan dengan keteraturan fungsi.
+
+Untuk $f(x)=1/\sqrt{x}$ pada $(0,1]$, nilai ujung kiri tak terdefinisi dan fungsi tak terbatas. Integral tak wajar ini baru akan dipelajari kemudian. Jangan memakai Simpson dengan menaruh angka nol secara sewenang-wenang di ujung.
+
+Terakhir, sejumlah sampel tidak dapat memberi jaminan bagi **semua** fungsi kontinu. Untuk simpul $t_1,\dots,t_k$, polinom
+
+```math
+p(x)=C\prod_{j=1}^k(x-t_j)^2
+```
+
+nol pada semua simpul, tetapi integralnya dapat dibuat sebesar apa pun dengan memilih $C\gt 0$. Informasi nilai sampel saja belum cukup. Hipotesis kelicinan dan batas turunan memberi pengetahuan tambahan yang membuat jaminan mungkin.
+
+##### Cek pemahaman singkat
+
+Sebelum berlatih, jelaskan sendiri tiga perbedaan: integral bertanda vs luas geometris, nilai pendekatan vs batas galat, dan konvergensi vs exactness. Ketiganya sering tertukar dalam perhitungan numerik.
+
+#### Latihan bertahap
+
+Kerjakan dengan pecahan eksak bila memungkinkan. Tulis simpul, lebar, dan satuan sebelum menjumlahkan. Untuk soal galat, gunakan konvensi $I-Q$.
+
+##### A. Persegi panjang (1–10)
+
+1. Untuk $f(x)=3x-1$ pada $[0,2]$, $n=2$, hitung $L_2,R_2,M_2$.
+2. Untuk $x^2$ pada $[0,2]$, $n=4$, hitung ketiga taksiran dan galat absolutnya.
+3. Untuk $f(x)=4-x^2$ pada $[0,2]$, $n=2$, hitung taksiran kiri dan kanan; tentukan yang mengapit atas.
+4. Jika $f(x)=7$ pada $[-2,3]$, hitung ketiga metode untuk $n=9$.
+5. Buktikan rumus $R_n-L_n$ dari suku ujung.
+6. Hitung $L_1,R_1$ untuk $f(x)=1-x^2$ pada $[-1,1]$. Mengapa kesamaan keduanya tidak cukup?
+7. Untuk integral $x^2$ pada $[0,3]$, tulis $R_n$ sebagai fungsi $n$ menggunakan rumus jumlah kuadrat.
+8. Andaikan $|f'|\le3$ pada $[0,4]$. Berapa batas galat $L_{12}$, $M_{12}$ dengan turunan pertama?
+9. Fungsi kontinu memenuhi $\omega(h)\le2\sqrt h$. Beri batas umum galat sampel pada $[0,9]$ dengan $n=36$.
+10. Bila kecepatan $v(t)=-2$ m/s selama tiga detik, apa integral perpindahan dan jarak tempuh?
+
+##### B. Trapesium (11–20)
+
+11. Hitung $T_4$ bagi $x^2$ di $[0,2]$.
+12. Hitung $T_2$ bagi $4-x^2$ di $[0,2]$; arah galat?
+13. Data $(0,2),(2,3),(5,1)$: tentukan integral interpolasi linear.
+14. Temukan garis interpolasi nilai $f(1)=3$, $f(4)=-3$, dan integralnya.
+15. Jika $L_n=8$, $R_n=12$, berapa $T_n$? Apakah pasti $I=10$?
+16. Jika $T_4=7$, $M_4=6$, tentukan $T_8$.
+17. Buktikan $T_n=I$ bagi fungsi afin.
+18. Jelaskan mengapa $M_n\le I\le T_n$ untuk $f(x)=e^x$.
+19. Untuk $f(x)=-x^2$ di $[0,2]$ dengan $n=2$, urutkan $M_2,I,T_2$.
+20. Dua potongan mempunyai lebar $1,2$, batas $|f''|$ berturut-turut $2,3$. Beri batas galat trapesium tak seragam.
+
+##### C. Simpson (21–30)
+
+21. Hitung $S_4$ untuk $x^3$ di $[0,2]$.
+22. Hitung $S_4$ untuk $x^4$ di $[0,2]$ dan galat bertandanya.
+23. Hitung $S_2$ untuk $x^4$ pada $[-1,1]$.
+24. Diberi nilai $1,3,2,4,5$ pada $x=0,1,2,3,4$. Tentukan $S_4$.
+25. Tuliskan semua bobot untuk $S_6$.
+26. Apakah $S_5$ dengan pola bobot standar boleh dipakai? Jelaskan.
+27. Integrasikan $\ell_0(t)=1-t^2$ pada $[-1,1]$; hubungkan dengan bobot tengah Simpson.
+28. Mengapa kubik dengan akar pada tiga simpul Simpson mempunyai integral nol pada panel simetris?
+29. Jika $T_3=6$, $T_6=5$, tentukan $S_6$.
+30. Dua panel $[0,2]$ dan $[2,6]$ mempunyai sampel berurutan $f(0)=2,f(1)=1,f(2)=4,f(4)=3,f(6)=5$. Hitung Simpson per panel dan jumlahkan.
+
+##### D. Galat dan pembuktian (31–40)
+
+31. Hitung $\int_0^h s(h-s)\,ds$.
+32. Untuk $f=x^2$ pada $[0,3]$ dan $n=3$, tentukan galat trapesium dengan identitas turunan kedua.
+33. Untuk kasus sama, tentukan galat titik tengah.
+34. Untuk $f=x^4$ di $[0,2]$, $n=4$, gunakan identitas galat Simpson. Cocokkan nomor 22.
+35. Hitung galat Simpson untuk polinom kubik pada selang manapun. Mengapa?
+36. Andaikan $-3\le f''\le-1$ di selang panjang dua. Beri interval untuk $I-T_2$.
+37. Mengapa pembuktian trapesium dengan Rolle memerlukan dua turunan?
+38. Untuk panel pusat $m=0$, $h=2$, hitung $\int_{-2}^2(4s^2-s^4)\,ds$.
+39. Pada konstruksi Hermite Simpson, $P'(m)=3$, $f'(m)=-1$, $h=2$. Tentukan $A$ dan verifikasi turunan $Q$.
+40. Jika semua subselang tak seragam memiliki lebar maksimal $d$ dan $|f''|\le K$, buktikan $|I-T|\le K(b-a)d^2/12$.
+
+##### E. Toleransi dan batas pengetahuan (41–50)
+
+41. Pada selang panjang tiga, $K_2=2$ dan target $0.01$, pilih $n$ trapesium yang cukup.
+42. Untuk data sama, pilih $n$ titik tengah yang cukup.
+43. Pada selang panjang dua, $K_4=24$ dan target $0.001$, pilih $n$ Simpson genap yang cukup.
+44. Jika $K_4=0$ pada selang dan $f\in C^4$, apa konsekuensi untuk Simpson?
+45. Fungsi $f(x)=|x|$ di $[-2,2]$. Hitung $S_2$ dan bandingkan dengan nilai benar.
+46. Pecah kasus nomor 45 di nol dan gunakan trapesium pada masing-masing sisi. Hitung.
+47. Semua sampel pada $[1,6]$ dibulatkan dengan galat maksimal $0.002$. Berapa batas galat tambahan akibat sampel?
+48. Estimasi orde dua menghasilkan $Q_n=3.1,Q_{2n}=3.04$; dengan asumsi ekspansi galat berorde dua, perkirakan $I$.
+49. Buat fungsi kontinu taknegatif pada $[0,1]$ yang nol pada $0,1/2,1$ tetapi integral positif.
+50. Apakah dua pembagian berurutan yang kebetulan memberi hasil sama membuktikan hasil eksak? Beri alasan.
+
+#### Solusi latihan
+
+1. $h=1$; nilai simpul $-1,2,5$. Kiri $1$, kanan $7$, tengah $4$. Integral benar $4$.
+2. $h=1/2$. Kiri $7/4$, kanan $15/4$, tengah $21/8$. Integral $8/3$. Galat absolut berturut-turut $11/12,13/12,1/24$.
+3. Nilai simpul $4,3,0$; $L_2=7,R_2=3$. Fungsi turun, kiri batas atas, kanan batas bawah.
+4. Lebar $5/9$ dan semua tinggi tujuh. Setiap metode memberi $35$.
+5. Kurangi jumlah dengan indeks interior $1,\ldots,n-1$ yang sama. Tinggal $hf(b)-hf(a)$.
+6. Kedua nilai nol karena kedua ujung bernilai nol. Integral $[x-x^3/3]_{-1}^1=4/3$.
+7. Gunakan $B=3$ dalam rumus jumlah kuadrat. $R_n=9+27/(2n)+9/(2n^2)$.
+8. $3(4)^2/(2\cdot12)=2$ bagi kiri; tengah $1$.
+9. $h=1/4$, $\omega(h)\le1$, maka batas galat sembilan. Batas kasar tetap sah.
+10. Perpindahan $-6$ m; jarak tempuh $\int_0^3|v|dt=6$ m.
+11. $T_4=(7/4+15/4)/2=11/4$.
+12. $T_2=(7+3)/2=5$; $I=16/3$, jadi galat $1/3$ dan taksiran bawah, sesuai cekung.
+13. Luas bertanda potongan $2(2+3)/2=5$ dan $3(3+1)/2=6$. Jumlah $11$.
+14. Kemiringan $(-3-3)/(4-1)=-2$; $P(x)=5-2x$. Integral $3(3-3)/2=0$.
+15. $T_n=10$. Tidak pasti sama dengan integral; ini rata-rata dua taksiran.
+16. $T_8=(7+6)/2=13/2$.
+17. Garis interpolasi berimpit dengan fungsi afin pada setiap potongan. Setiap galat lokal nol.
+18. Turunan kedua $e^x\gt 0$; grafik di bawah tali busur, dan rata-rata pasangan nilai simetris paling sedikit nilai tengah. Integrasi memberi urutan.
+19. $M_2=-5/2$, $I=-8/3$, $T_2=-3$. Urutan $T_2\lt I\lt M_2$.
+20. $(2\cdot1^3+3\cdot2^3)/12=13/6$.
+21. Sampel $0,1/8,1,27/8,8$. Bobot $1,4,2,4,1$, faktor $1/6$. Hasil $4$, tepat.
+22. Sampel $0,1/16,1,81/16,16$. Hasil $77/12$. Integral $32/5$, selisih $32/5-77/12=-1/60$.
+23. Sampel $1,0,1$, faktor $1/3$, jadi $2/3$. Integral $2/5$.
+24. $S_4=(1+12+4+16+5)/3=38/3$.
+25. $1,4,2,4,2,4,1$. Empat melekat pada indeks ganjil; dua pada indeks interior genap.
+26. Tidak. Lima subselang tidak bisa dipasangkan menjadi panel dua subselang tanpa sisa.
+27. $[t-t^3/3]_{-1}^1=4/3$, sehingga bobot tengah pada panel adalah $4h/3$.
+28. Ketiga akar $m-h,m,m+h$ membuat polinom berbentuk $A(s^3-h^2s)$, $s=x-m$. Karena ganjil, integral simetris nol.
+29. $(4T_6-T_3)/3=(20-6)/3=14/3$.
+30. Panel pertama $(2+4+4)/3=10/3$. Panel kedua $2(4+12+5)/3=14$. Jumlah $52/3$.
+31. $[hs^2/2-s^3/3]_0^h=h^3/6$.
+32. $I-T_3=-27(2)/(12\cdot9)=-1/2$. Jadi trapesium terlalu tinggi $1/2$.
+33. $I-M_3=27(2)/(24\cdot9)=1/4$. Titik tengah terlalu rendah $1/4$.
+34. $I-S_4=-2^5(24)/(180\cdot4^4)=-1/60$, cocok dengan hitungan langsung.
+35. Nol; baik dari simetri sisa kubik maupun $f^{(4)}=0$.
+36. Faktor $-(2^3)/(12\cdot2^2)=-1/6$. Karena $f''(c)$ di antara $-3$ dan $-1$, galat di antara $1/6$ dan $1/2$.
+37. Tiga akar pada fungsi bantu memberi dua akar turunan pertama, lalu satu akar turunan kedua. Tanpa keteraturan ini, sisa yang memuat $f''$ tidak terjamin.
+38. $4h^5/15$ dengan $h=2$, yaitu $128/15$.
+39. $A=(3-(-1))/4=1$. Turunan tambahan $-Ah^2=-4$; $Q'(m)=3-4=-1$.
+40. Dari batas per potongan, $\sum_i h_i^3\le d^2\sum_i h_i=d^2(b-a)$. Kalikan $K/12$.
+41. $n^2\ge 54/0.12=450$; $\sqrt{450}\approx21.22$, jadi $22$.
+42. $n^2\ge54/0.24=225$, jadi $15$ cukup untuk galat paling banyak $0.01$. Untuk target ketat pilih $16$.
+43. $n^4\ge24\cdot32/0.18=4266.67$. Karena $8^4=4096$ kurang, pilih $10$ genap.
+44. Turunan keempat nol menyebabkan $f$ polinom derajat paling tinggi tiga, menurut integrasi berulang. Simpson eksak.
+45. $h=2$; $S_2=2(2+0+2)/3=8/3$. Integral dua segitiga adalah $4$.
+46. Masing-masing trapesium $2(2+0)/2=2$ dan $2(0+2)/2=2$; jumlah empat.
+47. $(6-1)0.002=0.01$, sebelum galat pembulatan operasi lainnya.
+48. Dengan $p=2$, $I\approx Q_{2n}+(Q_{2n}-Q_n)/3=3.04-0.02=3.02$. Belum merupakan sertifikat.
+49. Ambil $p(x)=x^2(x-1/2)^2(x-1)^2$. Polinom nonnegatif, positif pada sebagian interior, sehingga integral positif.
+50. Tidak. Ambil produk kuadrat akar di gabungan semua simpul dua pembagian. Kedua taksiran nol, integral positif.
+
+#### Evaluasi mandiri
+
+1. Pada $[1,3]$, $f(x)=x^2$, $n=2$. Hitung $L,R,M,T,S$, integral, dan seluruh galat bertanda.
+2. Beri bukti dari teorema nilai rata-rata bahwa galat sampel ujung pada $[a,b]$ tidak melebihi $K(b-a)^2/(2n)$ ketika $|f'|\le K$.
+3. Untuk data laju $f(0)=-2,f(1)=3,f(4)=5$, gunakan trapesium. Apakah hasilnya pasti jarak total?
+4. Buktikan bobot Simpson 1–4–1 lewat integrasi tepat terhadap basis $1,t,t^2$ pada $[-1,1]$.
+5. Buktikan $S_{2n}=(4T_{2n}-T_n)/3$.
+6. Untuk $f=x^4$ pada $[-1,1]$, tentukan $n$ Simpson yang menjamin galat paling banyak $10^{-3}$. Gunakan identitas galat untuk memeriksa.
+7. Jika $f''$ berada antara 2 dan 6 pada selang panjang 3, $n=3$, beri interval galat trapesium dan titik tengah.
+8. Di $[0,2]$ diketahui $f(x)=|x-1|$. Bandingkan $S_2$ dengan dua trapesium dan jelaskan kegagalan hipotesis.
+9. Beri contoh fungsi kontinu nonpolinom yang diintegralkan eksak dengan semua aturan seragam di selang simetris. Buktikan untuk titik tengah, trapesium, Simpson; apakah kiri dan kanan terpisah juga selalu eksak?
+10. Diberi enam sampel fungsi kontinu dan tidak ada batas turunan. Buktikan tidak ada batas galat universal hingga yang ditentukan hanya dari keenam sampel tersebut.
+
+#### Solusi evaluasi
+
+1. $h=1$; simpul $1,2,3$, tinggi $1,4,9$; titik tengah tinggi $9/4,25/4$. Maka $L=5,R=13,M=17/2,T=9,S=26/3$. Integral $26/3$. Galat berurutan $11/3,-13/3,1/6,-1/3,0$.
+2. Pada interval lokal panjang $h$, $|f(x)-f(x_{i-1})|\le K(x-x_{i-1})$. Integral ruas kanan $Kh^2/2$. Jumlahkan $n$ kali; untuk ujung kanan gunakan $K(x_i-x)$.
+3. $T=1(-2+3)/2+3(3+5)/2=25/2$. Ini taksiran perpindahan bertanda, bukan jarak total. Bahkan jika interpolasi linear eksak, ada kontribusi negatif pada bagian awal.
+4. Anggap bobot $u,v,w$ untuk simpul $-1,0,1$. Exactness untuk $1,t,t^2$ memberi $u+v+w=2$, $-u+w=0$, $u+w=2/3$. Solusi $u=w=1/3$, $v=4/3$. Perubahan variabel memberi faktor $h$.
+5. Karena $T_{2n}=(T_n+M_n)/2$ dan $S_{2n}=(T_n+2M_n)/3$, substitusi $M_n=2T_{2n}-T_n$ menghasilkan identitas.
+6. $K_4=24$, panjang dua. Perlu $n^4\ge24\cdot32/(180\cdot0.001)=4266.67$. Pilih $n=10$. Galat aktual $-24\cdot32/(180\cdot10^4)=-0.000426666\ldots$, memenuhi target. $n=8$ gagal karena besar galat $1/960\approx0.00104167$.
+7. Trapesium $I-T_n=-(27/(12\cdot9))f''(c)=-f''(c)/4$; interval $[-3/2,-1/2]$. Titik tengah $I-M_n=f''(d)/8$; interval $[1/4,3/4]$.
+8. $S_2=(1+4(0)+1)/3=2/3$. Integral benar satu; dua trapesium masing-masing $1/2$. Fungsi tidak dapat diturunkan di $1$, sehingga teorema Simpson orde empat tidak berlaku.
+9. Misalnya $\sin x$ pada $[-1,1]$, integral nol karena ganjil. Pada simpul simetris dengan bobot sama, pasangan membatalkan; simpul tengah jika ada bernilai nol. Ini berlaku bagi titik tengah, trapesium, Simpson. Kiri dan kanan terpisah tidak simetris: dengan $n=1$, kiri $-2\sin1$ dan kanan $2\sin1$.
+10. Pilih suatu fungsi kontinu yang cocok dengan enam sampel (misalnya interpolasi linear melalui simpul). Tambah $C\prod_{j=1}^6(x-t_j)^2$. Nilai sampel tetap sama; integral tambahan positif dan tumbuh tanpa batas ketika $C\to\infty$ pada selang yang panjangnya positif. Pendekatan apa pun yang hanya memakai keenam nilai tetap sama, jadi galat tidak dapat dibatasi universal.
+
+#### Ringkasan dan audit belajar
+
+- Kuadratur memakai sampel; integral adalah limit atau nilai eksak yang hendak ditaksir.
+- Kontinuitas cukup untuk konvergensi. Monoton membantu menentukan arah galat kiri/kanan. Kelengkungan mengapit integral dengan titik tengah dan trapesium.
+- Trapesium mengintegralkan garis, Simpson mengintegralkan parabola panel simetris dan juga eksak untuk kubik.
+- Galat trapesium dan titik tengah terkendali oleh turunan kedua; Simpson oleh turunan keempat. Jumlah panel, partisi, dan hipotesis harus dicek.
+- Selisih antarhasil bukan jaminan tanpa informasi tambahan. Toleransi teoritis dan pembulatan merupakan dua masalah yang berbeda.
+
+**Catatan sumber dan batas cakupan.** R6 hlm. 83–102 juga mengulang jumlah Riemann, FTC, integral bertanda, dan antiturunan; materi tersebut sudah dibuktikan dalam Kalkulus I dan di sini dipakai, bukan dihitung lagi sebagai bab baru. R4 soal 47–49 memberi dasar galat dengan interpolasi dan Rolle, termasuk interpolasi kubik Hermite yang mempertahankan bobot Simpson. Metode titik tengah orde dua, partisi tak seragam, analisis pembulatan, dan contoh ketidakmungkinan sertifikat dari sampel terbatas merupakan pengayaan asli. Integral tak wajar belum dikerjakan dalam bab ini.
+
+### CII 1.1 B — Gerbang kesiapan dan evaluasi kuadratur
+
+Calculus II tidak dimulai dengan menghafal lebih banyak antiturunan. Kita perlu dapat memperkirakan hasil integral, menyatakan batas galat dan menentukan kapan sebuah rumus tidak sah. Evaluasi ini juga membantu Anda menemukan bagian Calculus I yang perlu diulang tanpa mengulang seluruh buku.
+
+#### 1. Peta kesiapan
+
+Sumber R6 Bab 1–4 mengulang sebagian besar Precalculus dan Calculus I. Materi berikut telah dibangun sebelumnya.
+
+| Keterampilan prasyarat | Hal yang harus sanggup dijelaskan | Kembali ke |
+|---|---|---|
+| Polinomial, pecahan, pangkat dan akar | Domain dan aljabar yang tidak mengubah kesamaan | Basic Math, Precalculus |
+| Trigonometri, logaritma dan eksponensial | Identitas dengan domain dan radian | Precalculus |
+| Limit dan bentuk tak tentu | Hipotesis L’Hôpital, satu sisi, basis positif untuk bentuk pangkat | Calculus I Bab 2 dan 7 |
+| Turunan dan aturan rantai | Turunan fungsi komposisi dan inverse | Calculus I Bab 4–6 |
+| Integral tentu dan partisi | Mesh menuju nol, kontinuitas atau Riemann-integrability | Calculus I Bab 9 |
+| FTC dan antiturunan | Antiturunan per interval, batas dan konstanta | Calculus I Bab 10 |
+| Signed area, kerja dan posisi | Bedakan akumulasi bertanda dan ukuran geometris | Calculus I Bab 11 |
+
+Kuadratur, aturan trapesium/Simpson, error bound dan pilihan langkah pada bab ini adalah materi pendalaman baru. Kita tidak menghitung prasyarat di tabel sebagai unit baru.
+
+Untuk semua aturan berikut, tuliskan $h=(b-a)/n$ bila pembagian seragam. Ketika $n$ genap, Simpson komposit memakai $n$ subinterval, bukan $n$ panel masing-masing dua subinterval. Jangan mencampur kedua konvensi tersebut.
+
+#### 2. Soal utama
+
+Empat kelompok dengan masing-masing lima soal. Kerjakan secara manual; jika perlu, pertahankan jawaban sebagai pecahan atau ekspresi eksak. Nilai empat poin per soal: metode, hipotesis, perhitungan dan pemeriksaan.
+
+##### A — Kesiapan konseptual
+
+**A1.** Tentukan $\lim_{x\to0^+}x^x$ dengan menunjukkan transformasi pangkat yang sah. Jelaskan mengapa bentuk $0^0$ tidak boleh langsung dianggap nol.
+
+**A2.** Tentukan domain real $f(x)=\log(x^2-1)$ dan jelaskan pada komponen mana antiturunannya dapat berbeda konstanta.
+
+**A3.** Hitung $\int_{-1}^{1}(x-1/2)\,dx$ dan luas geometris antara grafik dan sumbu $x$.
+
+**A4.** Jika $f$ kontinu pada $[a,b]$, jelaskan apakah selalu berlaku bahwa setiap jumlah Riemann baru dengan lebih banyak titik pasti lebih dekat ke integral daripada jumlah sebelumnya.
+
+**A5.** Bedakan tiga masalah: keberadaan integral tentu, keberadaan antiturunan, dan adanya antiturunan dalam fungsi elementer.
+
+##### B — Aturan perkiraan
+
+**B1.** Gunakan jumlah kiri, kanan dan titik tengah dengan $n=2$ untuk menghitung perkiraan $\int_0^2 x^2\,dx$. Bandingkan dengan nilai eksak.
+
+**B2.** Hitung aturan trapesium komposit pada partisi tidak seragam $0,1,3$ untuk $\int_0^3 x^2\,dx$.
+
+**B3.** Hitung Simpson dengan dua subinterval untuk $\int_0^2 (x^3-2x+1)\,dx$. Verifikasi nilai eksak.
+
+**B4.** Untuk $f(x)=x^4$ pada $[0,2]$, hitung Simpson $n=2$ serta galat bertanda $I-S_2$.
+
+**B5.** Jika $f$ meningkat pada $[a,b]$ dan partisi seragam, buktikan bahwa selisih jumlah kanan dan kiri ialah $h(f(b)-f(a))$.
+
+##### C — Batas galat
+
+Gunakan definisi $M_k=\max_{[a,b]}|f^{(k)}|$ ketika turunan yang diperlukan kontinu.
+
+**C1.** Untuk $\int_0^1 e^x\,dx$, berapa $n$ minimal yang cukup menurut bound trapesium untuk galat absolut tidak lebih dari $1/1000$? Boleh memakai $e\lt 3$ untuk bound sederhana, tetapi bedakan pilihan yang cukup dan pilihan minimal berdasarkan bound eksak.
+
+**C2.** Untuk $\int_0^1 x^2\,dx$, tentukan galat midpoint $n=4$ dan periksa bound teoritis.
+
+**C3.** Untuk $\int_0^1 x^4\,dx$, pilih $n$ genap terkecil yang memenuhi bound Simpson untuk galat absolut paling tinggi $1/10000$.
+
+**C4.** Mengapa memilih $n$ dua kali lebih banyak biasanya menurunkan bound trapesium menjadi seperempat, sedangkan Simpson menjadi seperenam belas? Apakah ini memastikan galat aktual selalu menurun dengan rasio yang tepat?
+
+**C5.** Apakah bound Simpson dengan turunan keempat kontinu dapat langsung digunakan untuk $f(x)=|x|$ pada $[-1,1]$? Berikan alasan dan cara memperbaiki metode.
+
+##### D — Validitas dan keputusan metode
+
+**D1.** Buktikan aturan trapesium tepat untuk semua fungsi afin pada suatu interval, termasuk interval tidak seragam.
+
+**D2.** Jelaskan mengapa Simpson tepat untuk setiap polinomial berderajat paling tinggi tiga, walaupun aturan berasal dari interpolasi kuadrat.
+
+**D3.** Pada $[-1,1]$, temukan dua fungsi berbeda yang bernilai sama di ketiga node Simpson $-1,0,1$, tetapi mempunyai integral berbeda.
+
+**D4.** Untuk integral $\int_1^2 \frac1x dx$, metode mana yang lebih masuk akal jika hanya perlu perkiraan kasar: menggunakan FTC, atau banyak panel Simpson? Jelaskan pilihan, dan jika tidak punya antiturunan elementer apa alternatifnya?
+
+**D5.** Setelah melakukan Simpson untuk $f$, seseorang memperoleh hasil yang berubah ketika $n$ ditambah. Apakah hal ini cukup untuk menyatakan bahwa nilai terakhir pasti benar dalam tiga desimal? Apa bukti tambahan yang harus ada?
+
+#### 3. Tantangan opsional
+
+**T1.** Turunkan formula Simpson satu panel pada interval $[-h,h]$ dengan mengintegrasikan interpolasi kuadrat melalui ketiga titik $-h,0,h$.
+
+**T2.** Untuk $f\in C^2[a,b]$, buktikan midpoint error bound pada satu interval panjang $h$ menggunakan Taylor orde satu dengan remainder.
+
+**T3.** Untuk $f$ kontinu, buktikan konvergensi jumlah titik tengah saat mesh pergi ke nol menggunakan uniform continuity tanpa menyatakan secara keliru semua perkiraan bertambah akurat monoton.
+
+**T4.** Berikan contoh fungsi kontinu takdiferensiabel yang bisa ditangani kuadratur setelah dipecah menjadi interval halus, lalu turunkan integral eksaknya dari pecahan tersebut.
+
+#### 4. Pembahasan A
+
+**A1.** Karena $x\gt 0$, tulis $x^x=e^{x\ln x}$. Eksponen berbentuk $0\cdot(-\infty)$; ubah menjadi $\ln x/(1/x)$. Menurut L’Hôpital,
+
+```math
+\lim_{x\to0^+}\frac{\ln x}{1/x}
+=\lim_{x\to0^+}\frac{1/x}{-1/x^2}
+=\lim_{x\to0^+}(-x)=0.
+```
+
+Fungsi eksponensial kontinu, sehingga limit $e^0=1$. Ini bukan penetapan nilai umum untuk $0^0$, melainkan hasil dari fungsi dan arah limit tertentu.
+
+**A2.** Argumen log harus positif, $x^2-1\gt 0$. Domain $(-\infty,-1)\cup(1,\infty)$. Kedua komponen terputus, sehingga antiturunan bila ada boleh mempunyai konstanta independen pada keduanya. Formula yang sama secara simbolik tidak menghubungkan nilai konstanta melintasi titik di luar domain.
+
+**A3.** Antiturunan $x^2/2-x/2$. Nilai tentu $-1$. Luas geometris memisah pada akar $x=1/2$:
+
+```math
+\int_{-1}^{1/2}(1/2-x)dx+
+\int_{1/2}^{1}(x-1/2)dx=\frac98+\frac18=\frac54.
+```
+
+Nilai signed dan luas tidak sama.
+
+**A4.** Tidak. Teorema Riemann menyatakan semua jumlah bertanda dengan mesh cukup kecil mendekati integral dalam toleransi tertentu, bukan bahwa setiap urutan nilai menjadi makin dekat secara monoton. Partisi/tag yang berbeda bisa memberi galat dengan tanda dan besar berbeda. Misalnya jumlah midpoint pada suatu fungsi bisa eksak karena simetri, kemudian suatu partisi lebih halus dengan tag tidak simetris memberi galat kecil yang nonnol.
+
+**A5.** Fungsi kontinu di interval tertutup pasti Riemann-integrabel. Pada interval terbuka, fungsi kontinu memiliki antiturunan melalui FTC dengan satu titik dasar. Akan tetapi bentuk antiturunan itu tidak harus dapat diekspresikan dari fungsi elementer secara berhingga; integral tentu atau antiturunan yang didefinisikan sebagai integral tetap ada. Jadi ketiadaan formula elementer tidak berarti integral tidak ada.
+
+#### 5. Pembahasan B
+
+**B1.** $h=1$, node $0,1,2$. Jumlah kiri $0+1=1$, kanan $1+4=5$, midpoint $(1/2)^2+(3/2)^2=5/2$. Nilai eksak $8/3$. Karena $x^2$ meningkat pada interval ini, nilai kiri di bawah dan kanan di atas.
+
+**B2.** Pada subinterval $[0,1]$, trapesium $(1/2)(0+1)=1/2$. Pada $[1,3]$, lebar dua, trapesium $(2/2)(1+9)=10$. Total $21/2$. Integral eksak $9$. Fungsi convex membuat kedua perkiraan trapesium lebih tinggi.
+
+**B3.** $h=1$. Nilai fungsi di $0,1,2$ ialah $1,0,5$. Simpson
+
+```math
+S_2=\frac13(1+4(0)+5)=2.
+```
+
+Antiturunan $x^4/4-x^2+x$ memberi $4-4+2=2$. Kesesuaian ini juga dijamin exactness untuk kubik.
+
+**B4.** Node memberi $0,1,16$. Maka $S_2=(0+4+16)/3=20/3$. Integral eksak $2^5/5=32/5$. Galat $I-S_2=32/5-20/3=-4/15$; tanda negatif berarti overestimate.
+
+**B5.** Kurangkan kedua jumlah:
+
+```math
+R_n-L_n=h\sum_{i=1}^n\big(f(x_i)-f(x_{i-1})\big)
+=h(f(b)-f(a)).
+```
+
+Suku interior saling membatalkan. Jika $f$ meningkat, selisih nonnegatif dan integral di antara kedua jumlah. Identitas aljabar berlaku pada partisi seragam bahkan tanpa monotonicity; monotonicity menjamin ketaksamaan bound.
+
+#### 6. Pembahasan C
+
+**C1.** Bound trapesium komposit adalah $M_2(b-a)^3/(12n^2)$. Untuk $f=e^x$, $M_2=e$, interval panjang satu. Syarat $e/(12n^2)\le1/1000$, atau $n^2\ge1000e/12$. Dengan $e\approx2.71828$, akar batas $\approx15.05$, maka integer minimal berdasarkan bound itu adalah $16$. Menggunakan bound $e\lt 3$ memberi $n^2\ge250$ dan juga $n=16$. Ini tidak menyatakan bahwa galat aktual pasti melampaui toleransi jika $n=15$; hanya bound tersebut belum menjamin.
+
+**C2.** $h=1/4$ dan midpoint $1/8,3/8,5/8,7/8$.
+
+```math
+M_4=\frac14\frac{1+9+25+49}{64}=\frac{21}{64}.
+```
+
+Integral $1/3$, sehingga $I-M_4=1/3-21/64=1/192$. Bound midpoint $M_2/(24n^2)=2/(24\cdot16)=1/192$, tepat karena turunan kedua konstan.
+
+**C3.** $M_4=24$. Bound Simpson dengan $n$ subinterval genap ialah
+
+```math
+\frac{24}{180n^4}\le\frac1{10000}
+\quad\Longleftrightarrow\quad
+n^4\ge\frac{4000}{3}.
+```
+
+$6^4=1296$ belum cukup; $8^4=4096$ cukup. Jadi $n=8$ adalah pilihan genap terkecil menurut bound.
+
+**C4.** Dalam bound trapesium, faktor langkah muncul sebagai $n^{-2}$, sedangkan Simpson $n^{-4}$. Mengganti $n$ dengan $2n$ menurunkan bound masing-masing menjadi $1/4$ dan $1/16$. Ini hanya batas atas untuk galat absolut, bukan rumus galat aktual setiap fungsi. Jika aturan eksak atau leading error terhapus, galat aktual dapat berbeda.
+
+**C5.** Tidak. $|x|$ tidak terdiferensialkan di nol, sehingga hipotesis $C^4$ tidak dipenuhi. Pecah interval di nol. Pada $[-1,0]$, fungsi $-x$; pada $[0,1]$, fungsi $x$. Keduanya afin, sehingga trapesium (atau Simpson) eksak jika diterapkan terpisah.
+
+#### 7. Pembahasan D
+
+**D1.** Untuk fungsi afin $f(x)=mx+c$, grafiknya garis. Secara aljabar,
+
+```math
+\int_a^b(mx+c)dx
+=\frac{b-a}{2}\big(f(a)+f(b)\big).
+```
+
+Ini berlaku pada setiap subinterval secara sendiri-sendiri. Jumlahkan untuk partisi apa pun, karena integral aditif. Tidak perlu lebar sama.
+
+**D2.** Pada panel simetris $[-h,h]$, aturan Simpson tepat untuk setiap polinomial derajat nol, satu dan dua karena berasal dari interpolasi kuadrat. Suku kubik $x^3$ ganjil, integral nol, dan node simetris juga memberi jumlah Simpson nol. Jadi aturan tepat sampai kubik. Untuk panel tidak berpusat nol, geser koordinat ke titik tengah; polinomial kubik tetap polinomial kubik.
+
+**D3.** Ambil $f(x)=0$ dan $g(x)=x^2(1-x^2)$. Pada node $-1,0,1$ semuanya nol, sehingga nilai Simpson sama. Tetapi
+
+```math
+\int_{-1}^1 g(x)dx=\frac23-\frac25=\frac4{15}\ne0.
+```
+
+Sejumlah sampel saja tidak menjamin estimasi tepat untuk semua fungsi kontinu.
+
+**D4.** FTC memberi hasil eksak $\ln 2$ dengan satu perhitungan; ini lebih sederhana. Jika primitif elementer tidak tersedia atau masukan adalah data diskret, metode kuadratur berguna selama informasi regularitas atau galat memadai. Tidak ada keharusan menggunakan metode yang paling rumit.
+
+**D5.** Tidak. Perubahan kecil antardua perkiraan hanya indikator yang kadang berguna, bukan jaminan umum. Dibutuhkan error bound yang terbukti menggunakan estimasi turunan/regularitas, atau metode interval/estimasi dengan kontrol galat. Untuk tiga desimal, pertimbangkan juga jarak hasil ke ambang pembulatan; toleransi galat saja belum menjamin pembulatan benar jika interval galat melintasi ambang.
+
+#### 8. Pembahasan tantangan
+
+**T1.** Tulis interpolator kuadrat $p_2(t)=c_0+c_1t+c_2t^2$, dengan nilai di $-h,0,h$ berturut-turut $f_-,f_0,f_+$. Maka $c_0=f_0$ dan $c_2=(f_-+f_+-2f_0)/(2h^2)$. Suku ganjil berintegral nol. Karena itu
+
+```math
+\int_{-h}^h p_2(t)dt
+=2hf_0+\frac{2h^3}{3}c_2
+=\frac h3(f_-+4f_0+f_+).
+```
+
+Ini persis Simpson satu panel. Kesalahan hanya berasal dari mengganti $f$ dengan interpolator; untuk kubik, suku ganjil yang tersisa juga terintegral nol.
+
+**T2.** Pada subinterval dengan midpoint $m$, Taylor orde satu memberi $f(m+t)=f(m)+tf'(m)+R(t)$, dengan $|R(t)|\le M_2t^2/2$ sepanjang subinterval. Integral suku linear nol karena interval simetris. Jadi
+
+```math
+\left|\int_{m-h/2}^{m+h/2}f(x)dx-hf(m)\right|
+\le\frac{M_2}{2}\int_{-h/2}^{h/2}t^2dt
+=\frac{M_2h^3}{24}.
+```
+
+Jumlahkan atas $n$ subinterval untuk memperoleh bound komposit $M_2(b-a)^3/(24n^2)$.
+
+**T3.** Kontinuitas pada interval kompak memberi modulus uniform: untuk setiap $\epsilon\gt 0$, ada $\delta\gt 0$ sehingga $|f(x)-f(y)|\lt \epsilon/(b-a)$ bila $|x-y|\lt \delta$. Jika mesh partisi kurang dari $\delta$, setiap titik subinterval berjarak kurang dari $\delta$ dari midpoint. Maka selisih integral dan jumlah midpoint dalam nilai absolut paling tinggi
+
+```math
+\sum_i\int_{x_{i-1}}^{x_i}|f(x)-f(m_i)|dx
+\lt \sum_i\frac{\epsilon}{b-a}(x_i-x_{i-1})=\epsilon.
+```
+
+Ini membuktikan konvergensi tanpa klaim monoton terhadap $n$.
+
+**T4.** Misalnya $f(x)=|x-1/3|$ pada $[0,1]$ kontinu dengan sudut di $1/3$. Pecah pada titik itu. Di sebelah kiri, $f(x)=1/3-x$, di sebelah kanan $f(x)=x-1/3$. Kedua bagian afin. Integral
+
+```math
+\frac12(1/3)^2+\frac12(2/3)^2=\frac5{18}.
+```
+
+Trapesium pada setiap bagian eksak. Pelajarannya adalah memanfaatkan struktur piecewise, bukan memaksakan satu error bound halus pada seluruh domain.
+
+#### 9. Gerbang penguasaan dan kredit
+
+Target minimum 64/80 poin utama, serta 14/20 pada setiap kelompok. Jika gagal A, kembali ke bab prasyarat yang sesuai. Jika gagal B–D, ulangi derivasi aturan dan asal bound sebelum menentukan $n$.
+
+R6 Mark Zegarelli, *Calculus II For Dummies*, 2008, Bab 1–4 hlm.11–116, khususnya Bab 3 hlm.73–102; Bab 16–17 hlm.343–352 untuk pemahaman dan pengecekan jawaban. R4 Michael Spivak, *Calculus*, edisi keempat, Bab 19 hlm.399–401 untuk estimasi kuadratur. Seluruh soal dan solusi orisinal, dengan koreksi khusus atas gagasan sumber mengenai kedekatan setiap aproksimasi, definisi indefinite integral dan pembulatan. Materi review tidak dihitung sebagai unit baru; asesmen menguji penggunaannya sebagai prasyarat pendalaman.
+
+### Bab 2.1 A — Strategi antiturunan dan substitusi
+
+**Prasyarat:** aturan rantai, turunan fungsi dasar, Teorema Dasar Kalkulus (FTC), domain fungsi dan identitas trigonometri.
+
+**Tujuan:** bukan menghafalkan daftar jawaban, melainkan membaca struktur integran, menentukan kapan substitusi sah, lalu membuktikan hasilnya melalui turunan.
+
+#### 1. Keluarga primitif, domain dan strategi penulisan ulang
+
+Misalkan kita mengetahui $F'(x)=f(x)$ pada suatu interval $I$. Kita menyebut $F$ sebagai primitif atau antiturunan bagi $f$.
+
+Istilah *primitif* berakar dari Latin *primitivus*, yang pertama. Antiturunan adalah operasi yang mencari fungsi asal dari suatu turunan. Istilah *integran* menunjuk fungsi yang diintegralkan; kata integral berakar pada Latin *integer*, utuh. Arti modernnya tidak sekadar luas geometris, melainkan akumulasi yang didefinisikan melalui limit jumlah.
+
+Jika $F$ dan $G$ sama-sama primitif bagi $f$ pada suatu interval, maka $(F-G)'=0$. Teorema nilai rata-rata menjamin $F-G$ konstan. Karena itu semua primitif pada interval tersebut berbentuk
+
+```math
+\int f(x)\,dx=F(x)+C.
+```
+
+Tanda integral tak tentu adalah notasi untuk keluarga fungsi. Ia bukan bilangan, tidak sama dengan integral tentu dan bukan definisi awal integral Riemann.
+
+Jika domain terputus, setiap komponen interval memiliki konstanta sendiri. Misalkan $f(x)=1/x$. Pada domain $x\ne0$, dua keluarga berikut boleh dipilih secara independen:
+
+```math
+F(x)=
+\begin{cases}
+\ln x+C_+, & x\gt 0,\\
+\ln(-x)+C_-, & x\lt 0.
+\end{cases}
+```
+
+Penyingkatan $\ln|x|+C$ lazim pada satu interval yang tidak memotong nol. Jangan menganggap satu konstanta memadai untuk seluruh domain terputus.
+
+##### Peta keluarga antiturunan
+
+Kita sudah menurunkan identitas turunan dasar pada Kalkulus I. Di sini kita menggunakannya terbalik. Semua baris tabel harus dipahami pada interval di mana integran dan hasilnya terdefinisi; konstanta $C$ tetap ada.
+
+| Integran | Salah satu primitif | Syarat penting |
+|---|---|---|
+| $0$ | $0$ | konstanta bebas |
+| $1$ | $x$ | seluruh real |
+| $x^p$ | $x^{p+1}/(p+1)$ | $p\ne-1$, $x\gt 0$ untuk pangkat real umum |
+| $1/x$ | $\ln|x|$ | $x\ne0$ |
+| $e^x$ | $e^x$ | seluruh real |
+| $a^x$ | $a^x/\ln a$ | $a\gt 0,\ a\ne1$ |
+| $\cos x$ | $\sin x$ | seluruh real |
+| $\sin x$ | $-\cos x$ | seluruh real |
+| $\sec^2x$ | $\tan x$ | $\cos x\ne0$ |
+| $\csc^2x$ | $-\cot x$ | $\sin x\ne0$ |
+| $\sec x\tan x$ | $\sec x$ | $\cos x\ne0$ |
+| $\csc x\cot x$ | $-\csc x$ | $\sin x\ne0$ |
+| $1/\sqrt{1-x^2}$ | $\arcsin x$ | $-1\lt x\lt 1$ |
+| $-1/\sqrt{1-x^2}$ | $\arccos x$ | $-1\lt x\lt 1$ |
+| $1/(1+x^2)$ | $\arctan x$ | seluruh real |
+| $-1/(1+x^2)$ | $\operatorname{arccot}x$ | cabang $(0,\pi)$ |
+| $1/(|x|\sqrt{x^2-1})$ | $\operatorname{arcsec}x$ | $|x|\gt 1$, cabang standar |
+| $-1/(|x|\sqrt{x^2-1})$ | $\operatorname{arccsc}x$ | $|x|\gt 1$, cabang standar |
+
+Untuk fungsi arcsec, gunakan invers secant pada $[0,\pi]$ tanpa $\pi/2$. Untuk arccsc, gunakan invers cosecant pada $[-\pi/2,\pi/2]$ tanpa nol. Turunannya pada interior domain memakai $|x|$, bukan $x$ saja.
+
+Pangkat bulat nonnegatif berlaku di seluruh real. Pangkat rasional dengan penyebut ganjil juga dapat memiliki domain negatif, tetapi turunan harus diperiksa pada titik nol. Untuk $a=1$, integran $1^x=1$, sehingga primitifnya $x$, bukan rumus pembagian oleh $\ln1$.
+
+##### Mengapa pangkat minus satu berbeda?
+
+Jika $p\ne-1$, aturan pangkat memberi
+
+```math
+\frac{d}{dx}\left(\frac{x^{p+1}}{p+1}\right)=x^p
+```
+
+pada domain yang sesuai. Untuk $p=-1$ penyebut menjadi nol, jadi rumus tersebut tidak bermakna. Sebagai gantinya, turunan $\ln|x|$ ialah $1/x$ pada kedua sisi nol.
+
+##### Linearitas dan strategi menulis ulang
+
+Jika $F'=f$ dan $G'=g$ pada interval sama, maka $(\alpha F+\beta G)'=\alpha f+\beta g$. Oleh karena itu kita dapat mengintegralkan jumlah dan kelipatan skalar secara terpisah.
+
+Contoh:
+
+```math
+\int\left(6x^2-\frac3x+2e^x\right)dx
+=2x^3-3\ln|x|+2e^x+C.
+```
+
+Konstanta dari masing-masing suku dapat digabung karena jumlah konstanta adalah konstanta. Kasus skalar nol tetap menghasilkan keluarga semua konstanta sebagai primitif fungsi nol.
+
+Kadang kesulitan hanya berasal dari cara integran ditulis. Misalkan $x\gt 0$.
+
+```math
+\int\frac{(x^2+1)(x-2)}{\sqrt x}\,dx.
+```
+
+Perluas pembilang terlebih dahulu: $x^3-2x^2+x-2$. Bagi setiap suku dengan $\sqrt x$.
+
+```math
+\int(x^{5/2}-2x^{3/2}+x^{1/2}-2x^{-1/2})\,dx.
+```
+
+Setiap pangkat dapat diintegralkan langsung.
+
+```math
+\frac27x^{7/2}-\frac45x^{5/2}
++\frac23x^{3/2}-4\sqrt x+C.
+```
+
+Perhatikan bahwa $x=0$ semula tidak termasuk domain. Penulisan ulang tidak boleh menghapus syarat itu.
+
+Contoh lain:
+
+```math
+\int \frac{\sin x\,\tan x}{\sec^2x}\,dx.
+```
+
+Pada interval dengan $\cos x\ne0$, integran sama dengan $\sin^2x\cos x$. Ini belum langsung masuk tabel, tetapi membuka jalan ke substitusi $u=\sin x$.
+
+Jika suatu penyederhanaan memperluas domain, hasil hanya diklaim bagi integran asal pada domain asal. Misalnya $\sec x\cos x=1$ ketika $\cos x\ne0$. Primitif di setiap interval ialah $x+C$, bukan alasan untuk mengisi sendiri titik yang dikeluarkan.
+
+##### Primitif dan keterintegralan berbeda
+
+Fungsi kontinu pada interval tertutup mempunyai integral Riemann. Fungsi kontinu juga mempunyai primitif pada interval melalui fungsi akumulasi FTC. Namun primitif itu belum tentu dapat ditulis sebagai kombinasi fungsi elementer.
+
+Contoh $e^{-x^2}$ kontinu dan primitifnya dapat didefinisikan oleh $\int_0^x e^{-t^2}\,dt$. Fakta bahwa primitif elementer tidak ada merupakan teorema yang lebih lanjut, bukan bukti bahwa integralnya tidak ada. Jika metode kita gagal, itu juga belum membuktikan tidak ada bentuk elementer.
+
+Fungsi diskontinu yang terbatas pada interval tertutup bisa Riemann-integrabel. Sebagai contoh, fungsi tangga dengan satu lompatan mempunyai integral tetapi tidak mempunyai primitif pada lingkungan lompatan: turunan memiliki sifat nilai antara. Pemisahan konsep ini menghindari klaim keliru bahwa semua integran mempunyai antiturunan.
+
+#### 2. Teorema substitusi sebagai aturan rantai terbalik
+
+*Substitusi* berasal dari Latin *substituere*, menempatkan sesuatu sebagai pengganti. Di dalam integral kita mengganti ekspresi dengan variabel baru untuk menampakkan suatu aturan turunan.
+
+Misalkan $F'=f$ pada interval $J$, dan fungsi $g:I\to J$ terdiferensialkan. Dengan aturan rantai,
+
+```math
+(F\circ g)'(x)=F'(g(x))g'(x)=f(g(x))g'(x).
+```
+
+Karena itu, pada setiap interval yang sesuai,
+
+```math
+\int f(g(x))g'(x)\,dx=F(g(x))+C.
+```
+
+Inilah teorema substitusi dalam bentuk primitif. Dengan $u=g(x)$ dan $du=g'(x)dx$, kita biasa menulis
+
+```math
+\int f(g(x))g'(x)\,dx=\left.\int f(u)\,du\right|_{u=g(x)}.
+```
+
+Tanda di kanan adalah petunjuk melakukan dua tahap: pilih primitif terhadap $u$, kemudian komposisikan kembali dengan $g$. Ini bukan persamaan antara dua fungsi yang memiliki variabel bebas berbeda.
+
+##### Bukti integral tentu
+
+Jika $g$ kontinu dan memiliki turunan kontinu pada $[a,b]$, serta $f$ kontinu pada interval $J$ yang memuat citra $g$, maka FTC memberikan
+
+```math
+\int_a^b f(g(x))g'(x)\,dx
+=F(g(b))-F(g(a)).
+```
+
+FTC untuk $f$ juga memberi
+
+```math
+F(g(b))-F(g(a))=\int_{g(a)}^{g(b)}f(u)\,du.
+```
+
+Kedua persamaan membuktikan substitusi integral tentu. Syarat-syarat ini cukup dan nyaman; ada generalisasi lain, tetapi jangan mengabaikannya saat menggunakan teorema.
+
+##### Fungsi pengganti tidak harus monoton
+
+Pada substitusi pullback di atas, $g$ tidak perlu mempunyai invers dan $g'$ boleh nol. Contoh $g(x)=x^2$ pada $[-2,2]$.
+
+```math
+\int_{-2}^{2} 2x e^{x^2}\,dx
+=\int_{4}^{4}e^u\,du=0.
+```
+
+Alasannya bukan karena setiap $u$ muncul sekali. Saat $x$ bergerak dari $-2$ ke nol, $u$ turun dari 4 ke 0. Saat $x$ bergerak dari nol ke 2, $u$ naik kembali. Faktor $g'=2x$ membawa tanda orientasi. Akumulasi signed saling meniadakan.
+
+Periksa primitif $e^{x^2}$ secara langsung: turunannya tepat integran. Tidak ada pembagian dengan $x$ pada titik nol.
+
+Lain halnya jika kita hendak mengganti $dx$ dengan rumus yang memerlukan $x=g^{-1}(u)$. Ini memerlukan cabang invers yang sah; akan dibahas pada unit berikut.
+
+##### Domain komposisi
+
+Contoh integran
+
+```math
+\frac{2x}{x^2-4}.
+```
+
+Dengan $u=x^2-4$, kita menggunakan primitif $\ln|u|$. Karena $u=0$ terjadi pada $x=\pm2$, domain terbagi menjadi tiga interval. Pada masing-masing interval,
+
+```math
+\int \frac{2x}{x^2-4}\,dx=\ln|x^2-4|+C.
+```
+
+Kita tidak boleh menggunakan FTC untuk menghitung integral dari $-3$ sampai $3$ melalui dua singularitas tersebut sebagai integral proper. Pembahasan integral improper memerlukan limit satu sisi terpisah.
+
+##### Apa sebenarnya arti du?
+
+Jika $u=g(x)$, notasi $du=g'(x)dx$ merangkum hubungan diferensial. Dalam substitusi kita mencari produk yang sesuai $g'(x)dx$, lalu memindahkannya menjadi $du$.
+
+Misalnya untuk $g(x)=x^3$, kita boleh mengganti $3x^2dx$ dengan $du$. Kita tidak perlu membagi dengan $x^2$. Jika kita menulis $dx=du/(3x^2)$, perlu menjelaskan bahwa bentuk tersebut hanya sah di tempat pembagi tak nol dan bagaimana $x$ diekspresikan dalam $u$.
+
+Cara yang paling aman adalah membuktikan hasil melalui turunan. Notasi efisien bukan pengganti syarat teorema.
+
+#### 3. Substitusi afin dan pencocokan faktor tetap
+
+Fungsi afin berbentuk $g(x)=ax+b$. Istilah *afin* berasal dari Latin *affinis*, berhubungan atau berdekatan. Jika $a\ne0$, aturan rantai memberi
+
+```math
+\frac{d}{dx}\left(\frac1aF(ax+b)\right)=f(ax+b).
+```
+
+Jadi
+
+```math
+\int f(ax+b)\,dx=\frac1aF(ax+b)+C.
+```
+
+Jika $a=0$, integran konstan $f(b)$ jika terdefinisi, dan primitif $f(b)x+C$. Rumus $1/a$ tidak boleh digunakan.
+
+Contoh:
+
+```math
+\int \cos(3x-2)\,dx=\frac13\sin(3x-2)+C.
+```
+
+Jika faktor dalam negatif, tanda ikut berubah.
+
+```math
+\int e^{5-2x}\,dx=-\frac12e^{5-2x}+C.
+```
+
+Periksa dengan aturan rantai: $(-1/2)(-2)=1$.
+
+Contoh inverse trig:
+
+```math
+\int\frac{dx}{1+(4x-1)^2}
+=\frac14\arctan(4x-1)+C.
+```
+
+Contoh pangkat:
+
+```math
+\int\sqrt{3-5x}\,dx
+=-\frac{2}{15}(3-5x)^{3/2}+C,
+\qquad x\lt 3/5.
+```
+
+Untuk primitif interior, syarat $x\lt 3/5$ memberi akar positif dan turunan biasa. Nilai batas dapat diperiksa terpisah.
+
+##### Pencocokan faktor dalam suatu produk
+
+Jika terdapat produk $g'(x)f(g(x))$, kita tidak perlu mencoba aturan integral produk umum (tidak ada rumus sederhana untuk produk primitif).
+
+```math
+\int 7\sin^4x\cos x\,dx
+=\frac75\sin^5x+C.
+```
+
+Pilih $g(x)=\sin x$, karena turunannya $\cos x$. Fungsi luar $f(u)=u^4$. Kita dapat membuktikan hasil dengan mendiferensiasikan pangkat lima.
+
+Tidak ada syarat bahwa primitif $g$ harus sudah diketahui. Misalnya jika $g(x)=e^{-x^2}$, kita tetap dapat mengintegralkan $g(x)g'(x)$ karena
+
+```math
+\left(\frac{g(x)^2}{2}\right)'=g(x)g'(x).
+```
+
+Ini mengenali pola aturan rantai, bukan menyelesaikan primitif $g$ sendiri.
+
+##### Jangan memilih hanya ekspresi terdalam
+
+Perhatikan $\int e^{3x}\sin(e^{3x})\,dx$. Ekspresi terdalam adalah $3x$. Namun penggantian $u=e^{3x}$ lebih berguna, sebab $du=3e^{3x}dx$ cocok dengan faktor luar yang tersedia.
+
+```math
+\int e^{3x}\sin(e^{3x})\,dx
+=\frac13\int\sin u\,du
+=-\frac13\cos(e^{3x})+C.
+```
+
+Pemilihan yang baik mengurangi jumlah struktur bersarang pada integran setelah penggantian.
+
+#### 4. Substitusi nonlinear: akar, pangkat, trig, eksponensial dan log
+
+##### Akar dengan faktor turunan
+
+Pertimbangkan
+
+```math
+\int x\sqrt{5+2x^2}\,dx.
+```
+
+Langkah pertama: identifikasi ekspresi di bawah akar. Pilih $u=5+2x^2$.
+
+Langkah kedua: $du=4x\,dx$. Faktor $x\,dx$ sudah ada sehingga dapat diganti $du/4$.
+
+Langkah ketiga: integralkan terhadap variabel baru.
+
+```math
+\frac14\int u^{1/2}\,du=\frac16u^{3/2}+C.
+```
+
+Langkah keempat: kembalikan $u$.
+
+```math
+\frac16(5+2x^2)^{3/2}+C.
+```
+
+Turunan hasil ialah $(1/6)(3/2)(4x)\sqrt{5+2x^2}=x\sqrt{5+2x^2}$. Pembuktian berlaku pada seluruh real; turunan $g$ yang nol saat $x=0$ tidak menghalangi.
+
+##### Pecahan dengan turunan penyebut
+
+```math
+\int\frac{6x-2}{(3x^2-2x+7)^3}\,dx.
+```
+
+Pilih $u=3x^2-2x+7$. Turunan $6x-2$ tepat pembilang. Diskriminan kuadrat negatif dan koefisien utama positif, sehingga $u\gt 0$ pada semua real.
+
+```math
+\int u^{-3}\,du=-\frac1{2u^2}+C.
+```
+
+Jadi primitifnya $-1/[2(3x^2-2x+7)^2]+C$.
+
+Pangkat minus satu menghasilkan log:
+
+```math
+\int\frac{g'(x)}{g(x)}\,dx=\ln|g(x)|+C
+```
+
+di setiap interval tempat $g\ne0$.
+
+Contoh:
+
+```math
+\int\frac{\cos x}{2+\sin x}\,dx
+=\ln(2+\sin x)+C.
+```
+
+Karena $2+\sin x\ge1$, nilai mutlak sebenarnya boleh dilepas.
+
+##### Fungsi trig bersarang
+
+```math
+\int\sec^2x\, e^{\tan x}\,dx.
+```
+
+Turunan $\tan x$ ialah $\sec^2x$. Maka pilihan $u=\tan x$ memberikan $\int e^u\,du=e^u+C$, sehingga hasil $e^{\tan x}+C$ pada setiap interval bebas singularitas tangent.
+
+Contoh arah sebaliknya:
+
+```math
+\int \csc^2x\cos(\cot x)\,dx
+=-\int\cos u\,du=-\sin(\cot x)+C.
+```
+
+Tanda negatif berasal dari $u=\cot x$, $du=-\csc^2x\,dx$.
+
+##### Log bersarang
+
+```math
+\int\frac{\ln(\ln x)}{x\ln x}\,dx,\qquad x\gt 1.
+```
+
+Pilihan $u=\ln(\ln x)$ membuat $du=dx/(x\ln x)$. Maka integran menjadi $u\,du$.
+
+```math
+\frac12[\ln(\ln x)]^2+C.
+```
+
+Syarat $x\gt 1$ menjamin $\ln x\gt 0$. Jika integran semula $\ln|\ln x|/(x\ln x)$, ada pula interval $0\lt x\lt 1$, dengan konstanta independen.
+
+##### Bentuk turunan inverse trig
+
+```math
+\int\frac{2x}{\sqrt{1-x^4}}\,dx.
+```
+
+Pilih $u=x^2$. Pada $-1\lt x\lt 1$, $\sqrt{1-x^4}\gt 0$. Maka
+
+```math
+\int\frac{du}{\sqrt{1-u^2}}=\arcsin u+C
+=\arcsin(x^2)+C.
+```
+
+Meskipun $g$ tidak monoton pada seluruh interval, aturan rantai mengesahkan hasil.
+
+#### 5. Faktor yang belum tersedia dan pemilihan strategi
+
+Tidak semua faktor yang kita inginkan sudah terlihat. Kadang kita dapat menguraikan pembilang, mengalikan dengan satu, atau mengganti bentuk aljabar sebelum substitusi.
+
+##### Memunculkan turunan menggunakan faktorisasi
+
+```math
+\int\frac{3x^2+6x}{x^3+3x^2+4}\,dx.
+```
+
+Turunan penyebut memang pembilang: $3x^2+6x$. Maka hasil $\ln|x^3+3x^2+4|+C$ pada interval tanpa akar penyebut.
+
+Jika pembilang $x^2+2x$ saja, faktor $3$ kurang. Kita cukup keluarkan $1/3$:
+
+```math
+\int\frac{x^2+2x}{x^3+3x^2+4}\,dx
+=\frac13\ln|x^3+3x^2+4|+C.
+```
+
+Ini tidak memerlukan pembagian oleh $x(x+2)$; kita hanya memakai identitas faktor konstan.
+
+##### Memecah pembilang menjadi bagian turunan dan sisa
+
+```math
+\int\frac{4x+7}{x^2+3x+5}\,dx.
+```
+
+Turunan penyebut $2x+3$. Tulis $4x+7=2(2x+3)+1$.
+
+```math
+=2\int\frac{2x+3}{x^2+3x+5}\,dx+
+\int\frac{dx}{x^2+3x+5}.
+```
+
+Integral pertama $2\ln(x^2+3x+5)$ karena penyebut positif. Untuk integral kedua, lengkapkan kuadrat.
+
+```math
+x^2+3x+5=(x+3/2)^2+11/4.
+```
+
+Substitusi afin $u=(2x+3)/\sqrt{11}$, dengan $du=2dx/\sqrt{11}$, menghasilkan
+
+```math
+\int\frac{dx}{x^2+3x+5}
+=\frac{2}{\sqrt{11}}\arctan\frac{2x+3}{\sqrt{11}}+C.
+```
+
+Gabungkan kedua primitif. Metode ini merupakan salah satu jembatan ke teknik pecahan parsial tanpa mengklaim semua kasusnya selesai sekarang.
+
+##### Menulis ulang agar faktor muncul
+
+```math
+\int\frac{dx}{e^x+e^{-x}}.
+```
+
+Faktor $e^x dx$ tidak tampak pada pembilang. Kalikan pembilang dan penyebut dengan $e^x$, sah karena positif.
+
+```math
+\int\frac{e^x\,dx}{e^{2x}+1}.
+```
+
+Sekarang pilih $u=e^x$, menghasilkan $\arctan(e^x)+C$.
+
+Contoh rasionalisasi:
+
+```math
+\int\frac{dx}{\sqrt x+1},\qquad x\gt 0.
+```
+
+Kita dapat mengenali bahwa turunan $\sqrt x$ adalah $1/(2\sqrt x)$, tetapi faktor tersebut belum tersedia. Kalikan dengan satu dalam bentuk $2\sqrt x/(2\sqrt x)$.
+
+```math
+\int\frac{2\sqrt x}{\sqrt x+1}\frac{dx}{2\sqrt x}.
+```
+
+Dengan $u=\sqrt x$, hasilnya
+
+```math
+\int \frac{2u}{u+1}\,du
+=2\int\left(1-\frac1{u+1}\right)du.
+```
+
+Jadi $2\sqrt x-2\ln(\sqrt x+1)+C$. Ini dibuktikan pada $x\gt 0$, dan bukan pembagian dengan nol pada titik batas.
+
+##### Pencocokan dapat gagal
+
+Misalkan $\int x\cos x\,dx$. Mengambil $u=x$ hanya mengganti nama variabel. Mengambil $u=\cos x$ menghasilkan faktor $du=-\sin x dx$ yang tidak tersedia. Metode bagian tidak otomatis menyelesaikan semua produk, tetapi integral ini memiliki struktur yang tepat untuk integrasi parsial (bab berikut).
+
+Sebaliknya $\int x\cos(x^2)\,dx$ cocok langsung dengan $u=x^2$. Hasil $\frac12\sin(x^2)+C$.
+
+Untuk $\int e^{x^2}\,dx$, mengambil $u=x^2$ tidak langsung membuat integran $e^u\,du$; faktor $2x$ hilang. Jangan menulis jawaban $e^{x^2}/(2x)$: turunan hasil itu mempunyai suku tambahan dan tidak sama dengan integran. Integralnya dapat dinyatakan melalui fungsi akumulasi; tidak semua integral elementer memiliki primitif elementer.
+
+##### Urutan keputusan
+
+1. Tentukan domain dan titik yang dikecualikan.
+2. Cari primitif langsung dalam tabel.
+3. Perluas atau sederhanakan aljabar, tetapi pertahankan domain asal.
+4. Cari fungsi dalam $g$ yang turunannya tampak, mungkin berbeda skalar.
+5. Jika perlu, uraikan pembilang atau kalikan dengan satu yang sah untuk memunculkan faktor.
+6. Jika faktor tetap tidak cocok, jangan memaksakan substitusi. Pertimbangkan bagian, identitas trig, pecahan parsial atau metode lanjut sesuai struktur.
+7. Turunkan hasil dan periksa kembali domain.
+
+Tidak ada daftar yang menjamin kita selalu menemukan primitif elementer. Strategi membantu memilih langkah yang produktif, bukan algoritma universal untuk semua fungsi.
+
+#### Latihan bertahap
+
+Untuk setiap integral tak tentu, sebutkan domain atau interval yang digunakan. Gunakan $C$ pada jawaban; periksa dengan mendiferensiasikan kembali.
+
+##### A. Primitif dasar dan penulisan ulang
+
+1. Cari semua primitif fungsi nol pada $(0,1)$.
+2. Integralkan $5x^4-2x+7$.
+3. Integralkan $3/x^2-4/x$.
+4. Integralkan $x^{1/3}+x^{-2/3}$ pada $x\gt 0$.
+5. Integralkan $4^x+2e^x$.
+6. Integralkan $\sin x-4\cos x$.
+7. Integralkan $3\sec^2x+4\csc x\cot x$.
+8. Integralkan $1/\sqrt{1-x^2}-2/(1+x^2)$.
+9. Integralkan $-1/(|x|\sqrt{x^2-1})$ pada $x\lt -1$.
+10. Jelaskan mengapa $x^p/(p)$ bukan primitif $x^p$ pada umumnya.
+11. Tulis semua primitif $1/x$ pada $\mathbb R\setminus\{0\}$.
+12. Integralkan $(x^2-1)(x+3)/x^2$.
+13. Integralkan $(2x^2+3x-1)/\sqrt x$ pada $x\gt 0$.
+14. Integralkan $\cos^2x\,\sec x$ dengan domain asal.
+15. Integralkan $\sin x\,\csc x+\cos x\,\sec x$ dengan domain asal.
+
+##### B. Teorema substitusi
+
+16. Jika $F'=f$, buktikan $(F(g(x)))'=f(g(x))g'(x)$ dan jelaskan arti $+C$.
+17. Hitung $\int_{-1}^{1}2x\cos(x^2)\,dx$ memakai substitusi, lalu jelaskan mengapa monotonisitas tidak diperlukan.
+18. Hitung $\int_1^2 (-1)e^{3-x}\,dx$ menggunakan batas $u$.
+19. Apakah rumus substitusi pullback untuk $f(g(x))g'(x)$ tetap sah ketika $g'(x)=0$ di satu titik? Berikan contoh.
+20. Temukan kesalahan dalam klaim $\int_{-2}^2 2x/(x^2-1)\,dx=\int_3^3du/u=0$.
+21. Jelaskan mengapa primitif dari $\cos(x^2)$ tidak dapat diperoleh sekadar mengganti $u=x^2$ dan menghapus $dx$.
+22. Cari $\int (g(x))^2g'(x)\,dx$ untuk fungsi $g$ terdiferensialkan.
+
+##### C. Afin dan faktor konstan
+
+23. Integralkan $\sin(7x+2)$.
+24. Integralkan $e^{4-3x}$.
+25. Integralkan $(6x-5)^4$.
+26. Integralkan $1/(2x+7)$.
+27. Integralkan $\sec^2(1-5x)$.
+28. Integralkan $1/[1+(3x+2)^2]$.
+29. Integralkan $1/\sqrt{1-(2x-1)^2}$.
+30. Integralkan $\sqrt{8-2x}$ pada interior domain.
+31. Integralkan $\cos(0x+2)$; mengapa shortcut $1/a$ gagal?
+32. Integralkan $7\tan(4x)\sec^2(4x)$.
+33. Integralkan $e^{2x}\cos(e^{2x})$.
+
+##### D. Substitusi nonlinear
+
+34. Integralkan $x(4+x^2)^5$.
+35. Integralkan $x^3/\sqrt{3+x^4}$.
+36. Integralkan $(4x+1)/(2x^2+x+3)^2$.
+37. Integralkan $x/(x^2-9)$.
+38. Integralkan $\sin^5x\cos x$.
+39. Integralkan $\cos^4x\sin x$.
+40. Integralkan $\csc^2x\,e^{2\cot x}$.
+41. Integralkan $e^{\sin x}\cos x$.
+42. Integralkan $e^{e^x}e^x$.
+43. Integralkan $(\ln x)^4/x$.
+44. Integralkan $1/[x\ln x]$ pada $0\lt x\lt 1$.
+45. Integralkan $3x^2/(1+x^6)$.
+46. Integralkan $2x/\sqrt{1-x^4}$.
+
+##### E. Menemukan strategi
+
+47. Integralkan $(x+2)/(x^2+4x+8)$.
+48. Integralkan $(6x+13)/(x^2+4x+8)$ dengan memisahkan pembilang.
+49. Integralkan $1/(e^{2x}+e^{-2x})$.
+50. Integralkan $1/(\sqrt x+2)$ pada $x\gt 0$.
+51. Integralkan $(e^x+1)^2e^x$ dengan satu substitusi, tanpa ekspansi terhadap $x$.
+52. Integralkan $(\tan x)^3\sec^2x$. Berikan pilihan $u$ yang efisien.
+53. Apakah $\int x^2e^{x^3}\,dx$ dan $\int x^2e^x\,dx$ sama-sama cocok dengan substitusi $u=x^3$? Hitung yang cocok, jelaskan pilihan metode untuk yang lain.
+54. Tunjukkan bahwa $F(x)=e^{x^2}/(2x)$ bukan primitif $e^{x^2}$ pada $x\gt 0$.
+55. Mengapa $\int x\cos x\,dx$ sebaiknya tidak dipaksa menjadi substitusi $u=\cos x$? Bandingkan dengan $\int x\cos(x^2)\,dx$.
+56. Integralkan $\frac{1+\sin x}{\cos x}$ pada interval dengan $\cos x\ne0$. Gunakan penulisan ulang dan identitas turunan log agar tidak perlu menghafal primitif secant terlebih dahulu.
+
+#### Pembahasan latihan
+
+1. Semua fungsi konstan $C$ pada interval itu, karena turunan nol memaksa fungsi konstan.
+2. $x^5-x^2+7x+C$ pada seluruh real.
+3. $-3/x-4\ln|x|+C$, pada interval $x\ne0$.
+4. $\frac34x^{4/3}+3x^{1/3}+C$, dengan $x\gt 0$.
+5. $4^x/\ln4+2e^x+C$.
+6. $-\cos x-4\sin x+C$.
+7. $3\tan x-4\csc x+C$ pada interval dengan $\sin x,\cos x$ keduanya tak nol.
+8. $\arcsin x-2\arctan x+C$ dengan $|x|\lt 1$.
+9. $\operatorname{arccsc}x+C$ pada cabang yang ditetapkan di §1. Modulus pada penyebut penting.
+10. Jika $p\ne0$, turunan $x^p/p$ adalah $x^{p-1}$, bukan $x^p$. Rumus benar menaikkan pangkat satu dan membagi dengan pangkat baru, kecuali $p=-1$.
+11. Untuk $x\gt 0$ hasil $\ln x+C_+$; untuk $x\lt 0$ hasil $\ln(-x)+C_-$. Tiap konstanta bebas.
+12. Integran menjadi $x+3-1/x-3/x^2$. Primitif $\frac12x^2+3x-\ln|x|+3/x+C$ pada interval $x\ne0$.
+13. Integran menjadi $2x^{3/2}+3x^{1/2}-x^{-1/2}$. Hasil $\frac45x^{5/2}+2x^{3/2}-2\sqrt x+C$.
+14. Pada $\cos x\ne0$ integran sama dengan $\cos x$, hasil $\sin x+C$ per interval.
+15. Pada $\sin x\cos x\ne0$ integran sama dengan $2$, hasil $2x+C$ pada masing-masing interval.
+
+16. Aturan rantai memberi turunan $F'(g(x))g'(x)=f(g(x))g'(x)$. Menambahkan konstanta tidak mengubah turunan. Sebaliknya dua primitif berbeda oleh konstanta pada interval terhubung.
+17. $u=x^2$, $du=2x\,dx$; kedua batas menjadi $1$. Integral $\int_1^1\cos u\,du=0$. Pembuktian FTC memakai komposisi, bukan invertibilitas $g$.
+18. $u=3-x$, batas $2$ ke $1$, hasil $\int_2^1e^u\,du=e-e^2$.
+19. Ya. Pada $g=x^2$, $\int 2x e^{x^2}dx=e^{x^2}+C$ berlaku juga pada $x=0$, karena pembuktiannya aturan rantai.
+20. Citra menyentuh $u=0$ pada $x=\pm1$; integran tidak kontinu di interval dan singularitas harus diperlakukan terpisah. FTC proper tidak dapat diterapkan.
+21. Turunan $x^2$ ialah $2x$ yang tidak ada. Menghapus $dx$ dan menulis $\int\cos u\,du$ mengabaikan faktor rantai.
+22. $g(x)^3/3+C$ pada interval tempat $g$ terdiferensialkan, karena turunannya $g^2g'$.
+
+23. $-\cos(7x+2)/7+C$.
+24. $-e^{4-3x}/3+C$.
+25. $(6x-5)^5/30+C$.
+26. $\frac12\ln|2x+7|+C$, kecuali $x=-7/2$.
+27. $-\tan(1-5x)/5+C$ pada interval bebas pole.
+28. $\arctan(3x+2)/3+C$.
+29. $\arcsin(2x-1)/2+C$ pada $0\lt x\lt 1$.
+30. $-(8-2x)^{3/2}/3+C$ pada $x\lt 4$.
+31. Integran konstan $\cos2$, primitif $x\cos2+C$. Koefisien dalam nol sehingga pembagian oleh nol tidak sah.
+32. $u=\tan(4x)$, $du=4\sec^2(4x)dx$. Hasil $7u^2/8+C=7\tan^2(4x)/8+C$.
+33. $u=e^{2x}$, $du=2e^{2x}dx$. Hasil $\frac12\sin(e^{2x})+C$.
+
+34. $u=4+x^2$, $du=2x dx$. Hasil $(4+x^2)^6/12+C$.
+35. $u=3+x^4$, $du=4x^3dx$. Hasil $\sqrt{3+x^4}/2+C$.
+36. $u=2x^2+x+3\gt 0$, $du=(4x+1)dx$. Hasil $-1/(2x^2+x+3)+C$.
+37. $u=x^2-9$, $du=2x dx$. Hasil $\frac12\ln|x^2-9|+C$ pada interval tanpa $\pm3$.
+38. $u=\sin x$, $du=\cos x dx$. Hasil $\sin^6x/6+C$.
+39. $u=\cos x$, $du=-\sin x dx$. Hasil $-\cos^5x/5+C$.
+40. $u=2\cot x$, $du=-2\csc^2x dx$. Hasil $-e^{2\cot x}/2+C$ pada $\sin x\ne0$.
+41. $u=\sin x$, $du=\cos x dx$. Hasil $e^{\sin x}+C$.
+42. $u=e^x$, $du=e^x dx$. Hasil $e^{e^x}+C$.
+43. $u=\ln x$, $du=dx/x$. Hasil $(\ln x)^5/5+C$, $x\gt 0$.
+44. $u=\ln x\lt 0$, $du=dx/x$. Hasil $\ln|\ln x|+C$; tidak boleh menulis $\ln(\ln x)$ di interval ini.
+45. $u=x^3$, $du=3x^2dx$. Hasil $\arctan(x^3)+C$.
+46. $u=x^2$, $du=2x dx$. Hasil $\arcsin(x^2)+C$ di $|x|\lt 1$.
+
+47. $u=x^2+4x+8$, $du=2(x+2)dx$. Hasil $\frac12\ln(x^2+4x+8)+C$.
+48. $6x+13=3(2x+4)+1$. Bagian pertama $3\ln(x^2+4x+8)$. Penyebut $(x+2)^2+4$, bagian kedua $\frac12\arctan((x+2)/2)$. Jumlah ditambah $C$.
+49. Kalikan pembilang dan penyebut dengan $e^{2x}$. Integran menjadi $e^{2x}/(1+e^{4x})$. $u=e^{2x}$, $du=2e^{2x}dx$. Hasil $\frac12\arctan(e^{2x})+C$.
+50. Kalikan dengan $2\sqrt x/(2\sqrt x)$, lalu $u=\sqrt x$. Integral $\int 2u/(u+2)\,du=\int(2-4/(u+2))du$. Hasil $2\sqrt x-4\ln(\sqrt x+2)+C$.
+51. $u=e^x+1$ dan $du=e^xdx$. Hasil $(e^x+1)^3/3+C$.
+52. $u=\tan x$ dan $du=\sec^2x dx$. Hasil $\tan^4x/4+C$ pada interval bebas pole.
+53. Integral pertama cocok karena $du=3x^2dx$, hasil $e^{x^3}/3+C$. Integral kedua bukan komposisi eksponensial terhadap $x^3$; metode integrasi parsial akan menurunkan faktor polinomial berulang hingga habis.
+54. Aturan produk:
+```math
+F'(x)=e^{x^2}-\frac{e^{x^2}}{2x^2}\ne e^{x^2}.
+```
+55. $u=\cos x$ tidak mempunyai faktor $-\sin x dx$ pada integran. Bentuk $x\cos x$ cocok untuk integrasi parsial. Pada $x\cos(x^2)$, $u=x^2$, $du=2x dx$, memberi $\frac12\sin(x^2)+C$.
+56. Pada domain asal, pembilang dapat dikalikan dengan $\cos x$ melalui pola
+```math
+\frac{1+\sin x}{\cos x}
+=\frac{\cos x}{1-\sin x}.
+```
+Identitas ini sah karena $\cos x\ne0$ menjamin $\sin x\ne1$. Turunan $1-\sin x$ adalah $-\cos x$. Jadi hasil $-\ln|1-\sin x|+C$.
+
+#### Evaluasi mandiri
+
+Masing-masing soal bernilai empat poin: satu untuk domain dan metode, dua untuk perhitungan atau pembuktian, satu untuk hasil/verifikasi. Target 32/40. Jika salah domain, ulangi §1–2; jika salah konstanta atau faktor rantai, ulangi §3–4; jika metode mandek, ulangi §5.
+
+1. Integralkan $(x^3+2x-4)/x^2$ dan tulis keluarga konstanta di seluruh domain asal.
+2. Cari primitif $3/\sqrt{1-x^2}+2/(1+x^2)$ beserta intervalnya.
+3. Buktikan substitusi tentu dengan hipotesis $g\in C^1[a,b]$, $f$ kontinu pada interval yang memuat citra $g$.
+4. Hitung $\int_{-2}^2 3x^2e^{x^3}\,dx$ melalui batas baru.
+5. Integralkan $\csc^2(4-3x)$.
+6. Integralkan $2x\cos(1+x^2)$.
+7. Integralkan $x^2/(5+x^3)$ dengan memperhatikan akar penyebut.
+8. Integralkan $(8x-5)/(2x^2-x+4)$ dengan memecah pembilang.
+9. Integralkan $1/(e^x+9e^{-x})$.
+10. Jelaskan kegagalan rumus $\int f(g(x))dx=F(g(x))/g'(x)+C$ untuk $f(u)=e^u$, $g(x)=x^2$, kemudian nyatakan rumus substitusi yang benar.
+
+#### Pembahasan evaluasi
+
+1. Integran $x+2/x-4/x^2$. Primitif
+```math
+\frac{x^2}{2}+2\ln|x|+\frac4x+C.
+```
+Pada interval negatif dan positif pilih masing-masing $C_-$ dan $C_+$.
+2. $3\arcsin x+2\arctan x+C$, $-1\lt x\lt 1$. Turunkan kedua fungsi untuk verifikasi.
+3. Pilih $F'=f$ melalui FTC pada interval yang memuat citra. Aturan rantai memberi $(F\circ g)'=f(g)g'$. FTC pada $[a,b]$ memberi $F(g(b))-F(g(a))=\int_{g(a)}^{g(b)}f(u)\,du$. Tidak diperlukan invers.
+4. $u=x^3$, $du=3x^2dx$, batas $-8$ ke $8$. Hasil $e^8-e^{-8}$. Turunan $e^{x^3}$ memverifikasi.
+5. $u=4-3x$ sehingga $du=-3dx$. Primitif $\cot(4-3x)/3+C$, pada interval $\sin(4-3x)\ne0$.
+6. $u=1+x^2$, $du=2x dx$; hasil $\sin(1+x^2)+C$, seluruh real.
+7. $u=5+x^3$, $du=3x^2dx$. Primitif $\frac13\ln|5+x^3|+C$ pada dua interval yang dipisahkan $x=-\sqrt[3]5$.
+8. $8x-5=2(4x-1)-3$. Penyebut positif dan
+```math
+2x^2-x+4=\frac{(4x-1)^2+31}{8}.
+```
+Bagian pertama $2\ln(2x^2-x+4)$. Untuk bagian sisa, pilih $u=(4x-1)/\sqrt{31}$. Maka
+```math
+\int\frac{dx}{2x^2-x+4}=\frac{2}{\sqrt{31}}\arctan u+C.
+```
+Hasil gabungan $2\ln(2x^2-x+4)-\frac6{\sqrt{31}}\arctan((4x-1)/\sqrt{31})+C$.
+9. Kalikan pembilang dan penyebut dengan $e^x$, menghasilkan $e^x/(e^{2x}+9)$. Pilih $u=e^x/3$ sehingga $du=e^x dx/3$. Hasil $\frac13\arctan(e^x/3)+C$.
+10. Kandidat $e^{x^2}/(2x)$ tidak terdefinisi di nol dan turunannya $e^{x^2}-e^{x^2}/(2x^2)$, bukan $e^{x^2}$. Rumus yang benar adalah $\int f(g(x))g'(x)dx=F(g(x))+C$. Bila faktor rantai tidak tersedia, substitusi tersebut tidak otomatis menyelesaikan integral.
+
+#### Sumber dan batas cakupan
+
+R6 Mark Zegarelli, *Calculus II for Dummies* (2008), Ch4 hlm. 105–116 dan Ch5 hlm. 117–134 (PDF +17), dibaca langsung: daftar primitif, linearitas, pangkat, penyederhanaan aljabar/trig, makna integrabilitas, substitusi afin dan nonlinear serta awal perubahan batas. R4 Michael Spivak, *Calculus*, edisi keempat (2008), Ch19 hlm. 363–375, 381–388 (PDF +19), dibaca langsung: primitif versus integral, teorema substitusi, faktor yang tidak tampak, notasi Leibniz, latihan manipulasi, dan batas primitif elementer. R3 Silvanus P. Thompson dan Martin Gardner, *Calculus Made Easy*, edisi 1998, Ch XX hlm. 227–234 (PDF +7): substitusi, reciprocal eksponensial, melengkapi kuadrat, rasionalisasi dan pemilihan teknik.
+
+Koreksi penting: R6 hlm. 106–107 log perlu nilai mutlak, eksponensial perlu basis yang sah dan invers secant/cosecant perlu modulus; hlm. 115 diskontinuitas tidak selalu berarti gagal integrabilitas dan batas keterintegralan harus disebutkan; hlm. 129 tidak perlu mengetahui primitif fungsi dalam untuk pola $g'g$. Semua contoh dan latihan ditulis orisinal. Bukti substitusi diturunkan dari aturan rantai/FTC.
+
+Perubahan variabel melalui invers/cabang, perubahan batas lanjut, dan substitusi berantai akan diperluas di bagian berikut. Integrasi parsial, substitusi trigonometri umum, reduksi dan pecahan parsial lengkap tetap pada bab yang sesuai.
+
+### Bab 2.1 B — Substitusi balik, batas integral, dan pilihan variabel
+
+Pada bagian A kita mempelajari substitusi yang langsung muncul dari aturan rantai. Sekarang kita menghadapi situasi yang berbeda: integran tidak mengandung seluruh turunan yang kita butuhkan, dan kita harus menyatakan variabel lama melalui variabel baru.
+
+Tujuan bab ini bukan menghafal lebih banyak rumus. Tujuannya adalah mengetahui kapan perubahan variabel sah dan kapan perubahan itu menghilangkan informasi.
+
+#### Substitusi melalui fungsi invers (CII02.06)
+
+##### Dari persamaan menuju cabang invers
+
+Kata *invers* berasal dari gagasan Latin *invertere*, membalik. Invers fungsi bukan sekadar bilangan kebalikan. Invers membalik hubungan input dan output.
+
+Ambil fungsi $g(x)=x^2$. Jika kita memilih $u=g(x)$, maka $u$ tidak menentukan satu $x$ pada seluruh garis bilangan.
+
+Untuk $u=9$ terdapat dua kemungkinan: $x=3$ dan $x=-3$.
+
+Agar invers merupakan fungsi, kita membatasi domain:
+
+- Pada $x\gt 0$, inversnya $x=\sqrt u$.
+- Pada $x\lt 0$, inversnya $x=-\sqrt u$.
+
+Masing-masing disebut **cabang**. Cabang berarti bagian dari hubungan yang telah dipilih sehingga setiap input baru menghasilkan tepat satu output lama.
+
+Sekarang ambil $g:I\to J$, dengan $I$ suatu interval. Asumsikan $g$ terdiferensialkan kontinu, satu-ke-satu, dan $g'(x)\ne0$ pada $I$. Tuliskan $h=g^{-1}$.
+
+Turunan invers diperoleh dengan menurunkan identitas berikut.
+
+```math
+g(h(u))=u.
+```
+
+Aturan rantai memberi
+
+```math
+g'(h(u))h'(u)=1.
+```
+
+Karena faktor pertama tidak nol,
+
+```math
+h'(u)=\frac1{g'(h(u))}.
+```
+
+Syarat turunan tidak nol memastikan langkah pembagian sah. Satu-ke-satu saja tidak menjamin bahwa invers memiliki turunan hingga di setiap titik. Contohnya $g(x)=x^3$ di nol; invers akar pangkat tiga memiliki kemiringan yang tidak hingga di nol.
+
+##### Teorema substitusi balik
+
+Misalkan $F$ kontinu pada $I$. Dengan hipotesis di atas, bentuk integral pada variabel baru adalah
+
+```math
+\int F(x)\,dx=\left.\int F(h(u))h'(u)\,du\right|_{u=g(x)}.
+```
+
+Notasi di kanan berarti: cari satu antiturunan $K$ dari $F(h(u))h'(u)$, kemudian tulis $K(g(x))+C$.
+
+**Bukti.** Karena $h(g(x))=x$,
+
+```math
+\begin{aligned}
+\frac{d}{dx}K(g(x))
+&=K'(g(x))g'(x)\\
+&=F(h(g(x)))h'(g(x))g'(x)\\
+&=F(x).
+\end{aligned}
+```
+
+Teorema ini menjelaskan mengapa penulisan $dx=h'(u)\,du$ bekerja. Kita tidak menganggap $dx$ sebagai bilangan bebas yang dapat dibagi sembarang.
+
+##### Contoh 1: akar yang tidak membawa seluruh turunannya
+
+Cari antiturunan $1/(2+\sqrt x)$ pada $x\gt 0$.
+
+Pilih $u=\sqrt x$. Kita tidak melihat faktor $1/(2\sqrt x)$ di integran semula. Tetapi kita dapat membalik substitusi: $x=u^2$, $dx=2u\,du$, dengan $u\gt 0$.
+
+```math
+\begin{aligned}
+\int\frac{dx}{2+\sqrt x}
+&=\int\frac{2u}{2+u}\,du\\
+&=\int\left(2-\frac4{u+2}\right)du\\
+&=2u-4\ln(u+2)+C.
+\end{aligned}
+```
+
+Masukkan kembali $u=\sqrt x$.
+
+```math
+2\sqrt x-4\ln(2+\sqrt x)+C.
+```
+
+Periksa dengan menurunkannya pada $x\gt 0$.
+
+```math
+\frac1{\sqrt x}-\frac2{\sqrt x(2+\sqrt x)}
+=\frac1{2+\sqrt x}.
+```
+
+Perhatikan bahwa dua suku turunan tampak singular di nol jika dilihat terpisah. Integran semula justru kontinu di nol. Untuk integral tentu yang menyertakan ujung nol, gunakan substitusi parametrik $x=u^2$ langsung (dibahas di bawah), atau ambil limit dari interval yang menjauhi nol. Jangan menyimpulkan integran semula singular hanya karena ekspresi turunan antara terlihat demikian.
+
+##### Contoh 2: eksponensial, kebalikan, dan domain
+
+Hitung
+
+```math
+\int\frac{dx}{3+e^x}.
+```
+
+Pilih $u=e^x$, sehingga $u\gt 0$, $x=\ln u$ dan $dx=du/u$.
+
+```math
+\begin{aligned}
+\int\frac{dx}{3+e^x}
+&=\int\frac{du}{u(3+u)}\\
+&=\frac13\int\left(\frac1u-\frac1{u+3}\right)du\\
+&=\frac13(\ln u-\ln(u+3))+C\\
+&=\frac{x-\ln(3+e^x)}3+C.
+\end{aligned}
+```
+
+Identitas pecahan pada baris kedua dapat diperiksa dengan menyamakan penyebut. Kita akan menyelidiki pemecahan pecahan secara sistematis pada bab khusus nanti.
+
+##### Contoh 3: dua cabang menghasilkan dua tanda
+
+Hitung $\int 1/(1+x^2)\,dx$ melalui $u=x^2$. Ini bukan pilihan paling efisien; kita sengaja memilihnya untuk mengamati tanda.
+
+Jika $x\gt 0$, maka $x=\sqrt u$ dan
+
+```math
+dx=\frac{1}{2\sqrt u}\,du.
+```
+
+Jika $x\lt 0$, maka $x=-\sqrt u$ dan
+
+```math
+dx=-\frac{1}{2\sqrt u}\,du.
+```
+
+Pada cabang positif, integral menjadi
+
+```math
+\int\frac{du}{2\sqrt u(1+u)}.
+```
+
+Substitusi berikutnya $v=\sqrt u$ memberikan $\arctan v+C$. Kembali ke $x\gt 0$, hasilnya $\arctan x+C$.
+
+Pada cabang negatif, tanda minus menghasilkan $-\arctan\sqrt u+C$. Karena $\sqrt{x^2}=-x$ pada $x\lt 0$, hasilnya kembali $\arctan x+C$.
+
+Menghapus tanda minus pada cabang negatif akan menghasilkan fungsi dengan turunan berlawanan. Satu rumus antiturunan global $\arctan x$ dapat diperiksa langsung; konstruksi per cabang tidak otomatis membuktikan sambungan di nol.
+
+##### Contoh 4: memilih parameter baru
+
+Kita juga boleh memulai dari $x=h(u)$, bukan selalu $u=g(x)$.
+
+Contohnya, untuk akar $\sqrt{16-x^2}$, pilih $x=4\sin t$ pada $-\pi/2\lt t\lt \pi/2$. Cabang tersebut menjamin $\cos t\gt 0$.
+
+```math
+\sqrt{16-x^2}=4\sqrt{\cos^2t}=4\cos t.
+```
+
+Karena $dx=4\cos t\,dt$,
+
+```math
+\begin{aligned}
+\int\sqrt{16-x^2}\,dx
+&=16\int\cos^2t\,dt\\
+&=8t+4\sin(2t)+C\\
+&=8\arcsin(x/4)+\frac{x}{2}\sqrt{16-x^2}+C.
+\end{aligned}
+```
+
+Jika kita memilih cabang dengan $\cos t\lt 0$, akar di atas bernilai $-4\cos t$, bukan $4\cos t$. Pada bab trigonometri kita akan mengembangkan teknik ini untuk ketiga bentuk akar kuadrat.
+
+##### Jebakan: menyederhanakan tanpa memperhatikan interval
+
+Pada $\int dx/(x-2)$, antiturunan yang benar adalah $\ln|x-2|+C$ di setiap interval yang tidak melintasi 2.
+
+Mengganti dengan $\ln(x-2)$ hanya sah di $x\gt 2$. Pada $x\lt 2$, gunakan $\ln(2-x)$.
+
+Primitif pada dua interval terpisah boleh memiliki dua konstanta yang berbeda. Satu simbol $C$ biasanya dipahami sebagai konstanta pada interval kerja, bukan syarat kesamaan di seluruh domain terputus.
+
+#### Mengubah batas integral tentu (CII02.07)
+
+Kata *definit* berkaitan dengan Latin *definire*, memberi batas. Integral tentu memiliki dua batas dan menghasilkan bilangan, bukan keluarga antiturunan.
+
+Misalkan $g$ terdiferensialkan kontinu pada $[a,b]$ dan $f$ kontinu pada suatu interval yang memuat seluruh gambar $g([a,b])$.
+
+```math
+\int_a^b f(g(x))g'(x)\,dx
+=\int_{g(a)}^{g(b)} f(u)\,du.
+```
+
+**Bukti.** Ambil satu antiturunan $H$ dari $f$. Dengan Teorema Dasar Kalkulus dan aturan rantai,
+
+```math
+\begin{aligned}
+\int_a^b f(g(x))g'(x)\,dx
+&=[H(g(x))]_a^b\\
+&=H(g(b))-H(g(a))\\
+&=\int_{g(a)}^{g(b)}f(u)\,du.
+\end{aligned}
+```
+
+Inilah bentuk **tarik balik** (pullback) integral pada satu dimensi. Yang ditarik balik adalah bentuk $f(u)\,du$ melalui $u=g(x)$ sehingga muncul faktor $g'(x)$.
+
+Syarat satu-ke-satu tidak dipakai dalam bukti ini. Yang dibutuhkan adalah kontinuitas pada seluruh jalur gambar dan aturan rantai. Namun jika kita perlu memakai invers untuk menyatakan $x$ melalui $u$, barulah kita memerlukan cabang yang cocok.
+
+##### Contoh 5: dua cara yang sama sahnya
+
+Hitung
+
+```math
+\int_1^3\frac{x}{1+x^2}\,dx.
+```
+
+Ambil $u=1+x^2$, sehingga $x\,dx=du/2$.
+
+Cara pertama: cari antiturunan dalam $x$, kemudian evaluasi.
+
+```math
+\left[\frac12\ln(1+x^2)\right]_1^3
+=\frac12\ln 5.
+```
+
+Cara kedua: ubah kedua batas sebelum mengintegralkan. Pada $x=1$, $u=2$; pada $x=3$, $u=10$.
+
+```math
+\frac12\int_2^{10}\frac{du}{u}
+=\frac12\ln5.
+```
+
+Jangan mengevaluasi $\ln u$ memakai batas 1 dan 3 karena keduanya merupakan nilai $x$, bukan $u$.
+
+##### Contoh 6: orientasi terbalik
+
+Hitung
+
+```math
+\int_0^2\frac{dx}{5-x}.
+```
+
+Ambil $u=5-x$, sehingga $du=-dx$. Batas berubah dari 5 menjadi 3.
+
+```math
+-\int_5^3\frac{du}{u}
+=\int_3^5\frac{du}{u}
+=\ln(5/3).
+```
+
+**Orientasi** adalah arah perjalanan dari batas awal menuju batas akhir. Integral berarah memenuhi $\int_b^a f=-\int_a^b f$.
+
+Perhatikan dua tanda: satu dari turunan substitusi dan satu dari pembalikan batas. Jangan membalik batas sambil melupakan minus yang sebelumnya sudah dipakai.
+
+##### Contoh 7: substitusi tidak harus monoton
+
+Ambil
+
+```math
+\int_{-2}^2 2x(1+x^2)^3\,dx.
+```
+
+Substitusi $u=1+x^2$ memberi batas 5 dan 5, maka hasilnya nol.
+
+Fungsi $g(x)=1+x^2$ menurun pada separuh kiri dan meningkat pada separuh kanan. Integral pertama membatalkan integral kedua secara berarah. Tidak ada kontradiksi.
+
+Bandingkan dengan
+
+```math
+\int_{-2}^2 2|x|(1+x^2)^3\,dx.
+```
+
+Sekarang faktor $2|x|$ tidak sama dengan $g'(x)=2x$ pada separuh kiri. Kita harus memecah interval di nol.
+
+Pada bagian kiri, $2|x|=-2x$. Pada bagian kanan, $2|x|=2x$. Maka
+
+```math
+\begin{aligned}
+\int_{-2}^2 2|x|(1+x^2)^3\,dx
+&=-\int_5^1 u^3\,du+\int_1^5 u^3\,du\\
+&=2\frac{5^4-1}{4}\\
+&=312.
+\end{aligned}
+```
+
+Kedua integral tersebut memakai $u$ yang sama, tetapi koefisien tanda berbeda. Ini menjelaskan mengapa tidak sah memakai batas sama untuk setiap integran yang sekadar mengandung $x^2$.
+
+##### Contoh 8: ujung interval dan invers yang tidak mulus
+
+Hitung
+
+```math
+\int_0^4\frac{dx}{2+\sqrt x}.
+```
+
+Daripada membagi dengan turunan $\sqrt x$ di nol, parametrisasikan $x=t^2$ dengan $0\le t\le2$.
+
+Fungsi $h(t)=t^2$ mulus dan integran semula kontinu. Teorema tarik balik memberi langsung
+
+```math
+\begin{aligned}
+\int_0^4\frac{dx}{2+\sqrt x}
+&=\int_0^2\frac{2t}{2+t}\,dt\\
+&=[2t-4\ln(t+2)]_0^2\\
+&=4-4\ln2.
+\end{aligned}
+```
+
+Di sini $h'(0)=0$ tidak mengganggu teorema tarik balik. Kita tidak membagi dengannya.
+
+##### Integral tak wajar: ubah batas, lalu ambil limit
+
+Kata *tak wajar* (**improper**) berarti definisi integral memakai limit karena interval tidak terbatas atau integran tidak terbatas dekat titik tertentu. Bab integral tak wajar akan membahas seluruh teorinya. Untuk sekarang, pakai satu prinsip: jangan langsung melakukan aljabar pada simbol tak hingga seolah-olah ia bilangan real.
+
+Hitung
+
+```math
+\int_0^1\frac{dx}{\sqrt x}.
+```
+
+Pada $0\lt \varepsilon\lt 1$ lakukan $x=t^2$. Batas baru $\sqrt\varepsilon$ dan 1.
+
+```math
+\begin{aligned}
+\int_0^1 x^{-1/2}\,dx
+&=\lim_{\varepsilon\to0^+}\int_\varepsilon^1 x^{-1/2}\,dx\\
+&=\lim_{\varepsilon\to0^+}2\int_{\sqrt\varepsilon}^1 dt\\
+&=2.
+\end{aligned}
+```
+
+Untuk titik singular di dalam interval, pisahkan kiri dan kanan serta ambil limit masing-masing.
+
+Misalnya $\int_{-1}^1 dx/x$ tidak konvergen. Bagian kiri cenderung $-\infty$, sedangkan bagian kanan cenderung $+\infty$. Menjumlahkan keduanya menjadi nol hanya akan menghitung suatu limit simetris khusus (**nilai utama Cauchy**), bukan integral tak wajar biasa.
+
+**Aturan kerja:** sebelum mengganti variabel, catat titik singular. Setelah mengganti variabel, jangan menghapus limit yang mendefinisikan integral.
+
+#### Substitusi berantai dan rasionalisasi (CII02.08)
+
+Kata *rasionalisasi* dalam konteks ini berarti mengubah akar atau bentuk nonrasional menjadi pecahan polinomial melalui identitas atau parameter baru. Ini berbeda dari pernyataan bahwa nilai sebuah bilangan adalah rasional.
+
+##### Dua substitusi atau satu substitusi gabungan
+
+Hitung
+
+```math
+\int\frac{e^x}{\sqrt{5+e^x}+1}\,dx.
+```
+
+Pertama, ambil $v=e^x$. Maka $dv=e^x\,dx$ dan
+
+```math
+\int\frac{dv}{\sqrt{5+v}+1}.
+```
+
+Lalu pilih $u=\sqrt{5+v}$, sehingga $v=u^2-5$ dan $dv=2u\,du$.
+
+```math
+\int\frac{2u}{u+1}du=2u-2\ln(u+1)+C.
+```
+
+Akhirnya,
+
+```math
+2\sqrt{5+e^x}-2\ln(1+\sqrt{5+e^x})+C.
+```
+
+Kita juga dapat langsung memilih $u=\sqrt{5+e^x}$. Karena $2u\,du=e^x\,dx$, metode gabungan memberikan ekspresi yang sama.
+
+Rantai substitusi bukan aturan baru. Setiap langkah menerapkan teorema yang sama. Tuliskan keadaan awal, variabel perantara, dan hubungan akhir apabila belum yakin.
+
+##### Akar bertingkat
+
+Hitung $\int dx/\sqrt{1+\sqrt x}$ pada $x\gt 0$.
+
+Pilih $u=\sqrt{1+\sqrt x}$. Maka $u\gt 1$ dan
+
+```math
+\sqrt x=u^2-1,\qquad x=(u^2-1)^2.
+```
+
+Turunkan persamaan terakhir.
+
+```math
+dx=4u(u^2-1)\,du.
+```
+
+Jadi
+
+```math
+\begin{aligned}
+\int\frac{dx}{\sqrt{1+\sqrt x}}
+&=4\int(u^2-1)\,du\\
+&=\frac43u^3-4u+C.
+\end{aligned}
+```
+
+Kembali ke $x$:
+
+```math
+\frac43(1+\sqrt x)^{3/2}-4\sqrt{1+\sqrt x}+C.
+```
+
+Pemeriksaan: turunan terhadap $u$ adalah $4(u^2-1)$. Turunan $u$ terhadap $x$ adalah $1/(4u\sqrt x)$. Hasil kali keduanya $1/u$ karena $u^2-1=\sqrt x$.
+
+##### Dua akar dari variabel yang sama
+
+Pada $x\gt 0$, ekspresi $\sqrt x$ dan $\sqrt[3]x$ memiliki penyebut pangkat 2 dan 3. KPK keduanya adalah 6. Pilih $t=x^{1/6}$.
+
+Kita tidak perlu memanipulasi akar satu demi satu:
+
+```math
+x=t^6,\quad \sqrt x=t^3,\quad \sqrt[3]x=t^2,\quad dx=6t^5dt.
+```
+
+Contoh:
+
+```math
+\begin{aligned}
+\int\frac{dx}{\sqrt x+\sqrt[3]x}
+&=6\int\frac{t^5}{t^3+t^2}dt\\
+&=6\int\frac{t^3}{t+1}dt\\
+&=6\int\left(t^2-t+1-\frac1{t+1}\right)dt\\
+&=2t^3-3t^2+6t-6\ln(t+1)+C.
+\end{aligned}
+```
+
+Masukkan kembali $t=x^{1/6}$. Cabang positif wajib karena pangkat bahkan memasuki substitusi; jangan memperluas rumus ini ke negatif tanpa audit domain.
+
+##### Mengalikan dengan sekawan
+
+Terkadang perubahan bentuk aljabar lebih murah daripada perubahan variabel.
+
+```math
+\frac1{\sqrt{x+1}-\sqrt x}
+=\sqrt{x+1}+\sqrt x,\qquad x\ge0.
+```
+
+Pembuktiannya cukup mengalikan dua ekspresi sekawan: hasilnya $(x+1)-x=1$.
+
+Jadi antiturunan pada $x\gt 0$ adalah
+
+```math
+\frac23(x+1)^{3/2}+\frac23x^{3/2}+C.
+```
+
+Metode ini tidak membutuhkan integrasi pecahan rasional maupun substitusi trigonometri.
+
+Namun inversi sekawan hanya sah saat faktor yang kita gunakan tidak nol. Untuk ekspresi $\sqrt{x^2}+x$, faktor $\sqrt{x^2}-x$ justru nol pada $x\ge0$. Menulis identitas dalam bentuk pecahan dengan penyebut nol akan menciptakan langkah tak sah.
+
+##### Penyebut kuadrat: melengkapkan kuadrat dahulu
+
+Hitung $\int dx/(x^2-6x+13)$.
+
+```math
+x^2-6x+13=(x-3)^2+4.
+```
+
+Substitusi $u=(x-3)/2$ memberi $dx=2\,du$.
+
+```math
+\int\frac{dx}{(x-3)^2+4}
+=\frac12\int\frac{du}{1+u^2}
+=\frac12\arctan((x-3)/2)+C.
+```
+
+Tidak ada akar yang perlu dipecahkan. Yang diperlukan adalah mengenali bentuk antiturunan arctan.
+
+##### Parameter hiperbolik sebagai alternatif
+
+Kita sudah mengenal definisi $\sinh t=(e^t-e^{-t})/2$ dan $\cosh t=(e^t+e^{-t})/2$ dari Kalkulus I.
+
+Dari definisi tersebut,
+
+```math
+\cosh^2t-\sinh^2t=1,\qquad \cosh t\gt 0.
+```
+
+Untuk $\sqrt{x^2+9}$, pilihan $x=3\sinh t$ membuat akar menjadi $3\cosh t$.
+
+```math
+\int\frac{dx}{\sqrt{x^2+9}}
+=\int\frac{3\cosh t}{3\cosh t}dt
+=t+C.
+```
+
+Untuk mendapatkan $t$ dalam $x$, selesaikan $e^t-e^{-t}=2x/3$.
+
+Jika $v=e^t\gt 0$, maka $v^2-(2x/3)v-1=0$. Hanya akar positif yang mungkin.
+
+```math
+t=\ln\left(\frac{x+\sqrt{x^2+9}}{3}\right).
+```
+
+Argumen log selalu positif karena $\sqrt{x^2+9}\gt |x|$.
+
+Pada bentuk $\sqrt{x^2-a^2}$ dengan $a\gt 0$, $x=a\cosh t$ hanya meliputi $x\ge a$. Cabang $x\le-a$ memerlukan tanda berbeda. Teknik hiperbolik bukan selalu lebih singkat, tetapi menunjukkan bahwa pemilihan parameter didasarkan pada identitas dan domain.
+
+##### Strategi memilih metode
+
+Sebelum mengintegralkan, tanyakan secara berurutan:
+
+1. Bisakah bentuk diuraikan atau difaktorkan tanpa mengubah variabel?
+2. Adakah komposisi dengan turunan bagian dalam sudah hadir?
+3. Jika tidak, adakah invers sederhana yang menyatakan semua bagian melalui satu parameter?
+4. Jika beberapa akar pangkat hadir, adakah KPK penyebut pangkat atau sekawan yang menyederhanakan semuanya?
+5. Apakah penyebut kuadrat lebih mudah dilengkapkan kuadrat?
+6. Setelah transformasi, apakah integran baru benar-benar lebih sederhana? Jika tidak, coba metode lain.
+
+Substitusi bukan algoritme universal untuk menghasilkan bentuk elementer. Sebagai contoh, $e^{-x^2}$ kontinu untuk semua $x$, sehingga $A(x)=\int_0^x e^{-t^2}\,dt$ merupakan antiturunan yang sah.
+
+Tetapi tidak ada antiturunan elementer untuk fungsi tersebut. Ini hasil teori yang lebih lanjut (lihat R4, hlm. 363), bukan kesimpulan dari satu atau dua substitusi yang gagal.
+
+Sebaliknya, apabila kita berhasil mereduksi integran menjadi fungsi rasional, keberadaan antiturunan elementer mengikuti teori pecahan parsial yang akan dipelajari nanti. Jangan mengacaukan keberadaan antiturunan dengan tersedianya bentuk tertutup yang mudah dihitung.
+
+#### Latihan bertingkat
+
+Kerjakan tanpa melihat jawaban. Untuk setiap antiturunan, sebutkan interval yang digunakan. Untuk setiap integral tentu, tuliskan pasangan batas lama dan batas baru. Huruf $C$ adalah konstanta pada interval yang sedang digunakan.
+
+##### A. Invers dan cabang (1–15)
+
+1. Cari invers $u=3x-2$ dan hubungan diferensialnya.
+2. Cari invers $u=x^2+2$ secara terpisah untuk $x\gt 0$ dan $x\lt 0$.
+3. Tunjukkan bahwa $g(x)=x^3$ satu-ke-satu, tetapi inversnya tidak terdiferensialkan hingga di nol.
+4. Hitung $\int dx/(3+\sqrt x)$ pada $x\gt 0$.
+5. Hitung $\int dx/(4+\sqrt[3]x)$ pada $x\gt 0$.
+6. Hitung $\int dx/(2+e^x)$.
+7. Hitung $\int(e^x+2)/(e^x+1)\,dx$ melalui $u=e^x$.
+8. Hitung $\int dx/(1+\sqrt{x+4})$ pada $x\gt -4$.
+9. Hitung $\int dx/(\sqrt x(1+\sqrt x))$ pada $x\gt 0$.
+10. Seorang pelajar mengubah $u=x^2$ menjadi $dx=du/(2\sqrt u)$ pada $x\lt 0$. Koreksi dan beri alasan.
+11. Hitung $\int dx/(x+4)$ pada $x\lt -4$ serta pada $x\gt -4$.
+12. Hitung $\int dx/\sqrt{25-x^2}$ dengan $x=5\sin t$ pada cabang utama.
+13. Hitung $\int dx/\sqrt{x^2+4}$ melalui $x=2\sinh t$.
+14. Hitung $\int dx/\sqrt{x^2-4}$ pada $x\gt 2$ menggunakan $x=2\cosh t$, $t\gt 0$.
+15. Tunjukkan bahwa $\ln(x^2+1)$ dan $2\ln\sqrt{x^2+1}$ identik. Mengapa tidak boleh menyimpulkan identitas sejenis untuk $\ln x^2=2\ln x$ pada semua $x\ne0$?
+
+##### B. Integral tentu dan batas (16–30)
+
+16. Hitung $\int_0^2 x(2+x^2)\,dx$.
+17. Hitung $\int_1^2 2x/(1+x^2)\,dx$.
+18. Hitung $\int_0^2 e^{-2x}\,dx$ melalui $u=-2x$.
+19. Hitung $\int_1^3 dx/(7-x)$.
+20. Hitung $\int_{-1}^1 x(4+x^2)^7\,dx$ tanpa ekspansi.
+21. Hitung $\int_{-1}^1 |x|(4+x^2)^2\,dx$.
+22. Hitung $\int_0^{2\pi}\sin x\cos x\,dx$ melalui $u=\sin x$.
+23. Hitung $\int_0^\pi|\cos x|\,dx$ dengan memecah interval.
+24. Hitung $\int_0^9 dx/(3+\sqrt x)$ melalui $x=t^2$.
+25. Hitung $\int_0^1 1/\sqrt[3]x\,dx$ sebagai integral tak wajar.
+26. Hitung $\int_1^\infty x^{-3}\,dx$ melalui $u=1/x$.
+27. Tentukan apakah $\int_0^1 dx/(1-x)$ konvergen.
+28. Tentukan apakah $\int_{-2}^2 dx/x^2$ konvergen. Jelaskan mengapa tidak boleh memakai satu antiturunan pada seluruh interval.
+29. Dengan $u=x^2$, seseorang mendapat $\int_{-1}^1 x^2\,dx=0$. Temukan kesalahannya dan hasil yang benar.
+30. Jelaskan mengapa rumus perubahan batas tetap berlaku untuk $g(x)=\cos x$ pada $[0,2\pi]$ jika $f$ kontinu pada $[-1,1]$; berikan nilai integral umum $\int_0^{2\pi}f(\cos x)(-\sin x)\,dx$.
+
+##### C. Substitusi berantai dan keputusan metode (31–45)
+
+31. Hitung $\int e^{2x}/(1+e^{2x})\,dx$.
+32. Hitung $\int e^x/\sqrt{7+e^x}\,dx$.
+33. Hitung $\int e^x/(2+\sqrt{3+e^x})\,dx$.
+34. Hitung $\int dx/\sqrt{2+\sqrt x}$ pada $x\gt 0$.
+35. Hitung $\int \sqrt x/(1+\sqrt x)\,dx$ pada $x\gt 0$.
+36. Hitung $\int dx/(\sqrt x+\sqrt[3]x)$ dengan parameter $t=x^{1/6}$, tetapi jelaskan mengapa $t=x^{1/2}$ saja tidak langsung mengubah seluruh integran menjadi fungsi rasional.
+37. Hitung $\int dx/(\sqrt{x+4}-\sqrt x)$ pada $x\gt 0$.
+38. Hitung $\int dx/(x^2+4x+8)$.
+39. Hitung $\int(2x-4)/(x^2-4x+10)\,dx$.
+40. Hitung $\int dx/(x^2+6x+18)$.
+41. Hitung $\int dx/(\sqrt{1+e^x})$ dengan memilih $u=\sqrt{1+e^x}$, pada seluruh garis real.
+42. Hitung $\int dx/(x^{1/2}+x)$ pada $x\gt 0$.
+43. Hitung $\int dx/(x^{1/3}+x^{2/3})$ pada $x\gt 0$.
+44. Apakah $\int e^{-x^2}\,dx$ memiliki antiturunan? Apakah antiturunannya harus elementer? Bedakan kedua klaim.
+45. Buktikan bahwa $\int e^x/(1+e^x+e^{4x})\,dx$ memiliki antiturunan elementer tanpa mencarinya secara eksplisit, menggunakan fakta yang akan dibuktikan dalam bab pecahan parsial.
+
+#### Pembahasan latihan
+
+##### A. Invers dan cabang
+
+1. $u=3x-2$ memberi $x=(u+2)/3$, maka $dx=du/3$. Invers berlaku untuk seluruh real.
+2. Karena $u-2=x^2$, pada cabang positif $x=\sqrt{u-2}$ dan $dx=du/(2\sqrt{u-2})$. Untuk cabang negatif, masing-masing memperoleh tanda minus. Keduanya memakai $u\gt 2$.
+3. Untuk $b\gt a$, $b^3-a^3=(b-a)(b^2+ab+a^2)\gt 0$. Faktor kedua positif kecuali keduanya nol, yang tidak mungkin jika $b\gt a$. Tetapi $\lim_{h\to0}\sqrt[3]h/h=\lim_{h\to0}|h|^{-2/3}$ tidak hingga.
+4. $t=\sqrt x$ memberi $\int2t/(t+3)\,dt$. Uraikan $2t/(t+3)=2-6/(t+3)$. Hasil $2\sqrt x-6\ln(3+\sqrt x)+C$.
+5. $t=\sqrt[3]x\gt 0$ memberi $dx=3t^2dt$. Pembagian $t^2/(t+4)=t-4+16/(t+4)$ memberi $3t^2/2-12t+48\ln(t+4)+C$, dengan $t=\sqrt[3]x$.
+6. $u=e^x$ mengubah integral menjadi $\int du/[u(u+2)]$. Pecah menjadi $(1/2)(1/u-1/(u+2))$. Hasil $(x-\ln(2+e^x))/2+C$.
+7. Dengan $u=e^x$, integran baru $(u+2)/[u(u+1)]=2/u-1/(u+1)$. Hasil $2x-\ln(1+e^x)+C$.
+8. $t=\sqrt{x+4}$ memberi $dx=2t\,dt$. Setelah membagi $2t/(1+t)$, hasil $2\sqrt{x+4}-2\ln(1+\sqrt{x+4})+C$.
+9. $t=\sqrt x\gt 0$ memberi $\int2/(1+t)\,dt$. Jadi $2\ln(1+\sqrt x)+C$. Faktor $\sqrt x$ tidak boleh dicoret ketika $x=0$, titik itu memang di luar domain.
+10. $u=x^2$ dan $x\lt 0$ mengharuskan $x=-\sqrt u$. Turunan invers memberi $dx=-du/(2\sqrt u)$. Periksa $du=2x\,dx$ dengan $x=-\sqrt u$.
+11. Untuk $x\lt -4$, jawabannya $\ln(-x-4)+C_1$; turunan $(-1)/(-x-4)=1/(x+4)$. Untuk $x\gt -4$, $\ln(x+4)+C_2$. Konstanta independen.
+12. Cabang $-\pi/2\lt t\lt \pi/2$ menjadikan $\sqrt{25-x^2}=5\cos t$. Karena $dx=5\cos t\,dt$, integral menjadi $t+C=\arcsin(x/5)+C$.
+13. Gunakan $\sqrt{x^2+4}=2\cosh t$ dan $dx=2\cosh t\,dt$. Integral $t+C=\ln((x+\sqrt{x^2+4})/2)+C$.
+14. Pada $t\gt 0$, $\sqrt{x^2-4}=2\sinh t$. Faktor $2\sinh t$ saling membatalkan, sehingga integral $t+C$. Menyelesaikan $x=2\cosh t$ pada cabang positif memberi $t=\ln((x+\sqrt{x^2-4})/2)$.
+15. $\sqrt{x^2+1}\gt 0$ sehingga hukum $\ln a^2=2\ln a$ sah untuk $a=\sqrt{x^2+1}$. Tetapi untuk $x\lt 0$, $\ln x$ tidak terdefinisi pada real. Identitas yang berlaku ialah $\ln(x^2)=2\ln|x|$.
+
+##### B. Integral tentu
+
+16. $u=2+x^2$, batas 2 dan 6. Hasil $(1/2)\int_2^6u\,du=(36-4)/4=8$.
+17. $u=1+x^2$, batas 2 dan 5; hasil $\ln(5/2)$.
+18. Batas $u=0,-4$, serta $dx=-du/2$. Hasil $-(1/2)[e^u]_0^{-4}=(1-e^{-4})/2$.
+19. $u=7-x$, batas 6 dan 4. Hasil $-\int_6^4du/u=\ln(3/2)$.
+20. $u=4+x^2$, kedua batas 5 dan $x\,dx=du/2$. Hasil 0; teorema tetap berlaku walaupun $u(x)$ bukan satu-ke-satu.
+21. Fungsi genap. Hasil $2\int_0^1 x(4+x^2)^2dx=\int_4^5u^2du=(125-64)/3=61/3$.
+22. Batas $u=0,0$, hasil 0. Faktor $\cos x$ merupakan turunan tepat dari $\sin x$.
+23. $\cos x$ nonnegatif pada $[0,\pi/2]$ dan nonpositif pada $[\pi/2,\pi]$. Karena itu hasil $[\sin x]_0^{\pi/2}-[\sin x]_{\pi/2}^{\pi}=2$.
+24. $t$ dari 0 hingga 3. Hasil $[2t-6\ln(t+3)]_0^3=6-6\ln2$.
+25. Untuk $\varepsilon\gt 0$, antiturunan $3x^{2/3}/2$. Limit $\frac32(1-\varepsilon^{2/3})$ saat $\varepsilon\to0^+$ adalah $3/2$.
+26. Pada $[1,R]$, $u=1/x$ memberi batas 1 dan $1/R$ serta $x^{-3}dx=-u\,du$. Hasil $\frac12(1-R^{-2})$; limit $1/2$.
+27. Integral terpotong $[0,1-\varepsilon]$ bernilai $-\ln\varepsilon$. Limitnya $+\infty$. Jadi divergen.
+28. Masing-masing sisi divergen ke $+\infty$, misalnya $\int_\varepsilon^2 dx/x^2=1/\varepsilon-1/2$. Antiturunan $-1/x$ tidak terdefinisi di nol.
+29. $x^2dx$ bukan $u$ kali diferensial $du=2x\,dx$. Pada cabang positif $x^2dx=(\sqrt u/2)\,du$; negatif memberi tanda minus. Dengan kesimetrian hasil $2\int_0^1x^2dx=2/3$.
+30. Fungsi $g$ terdiferensialkan kontinu, $f$ kontinu pada seluruh gambar. Aturan rantai berlaku tanpa invers, sehingga integral $[H(\cos x)]_0^{2\pi}=H(1)-H(1)=0$.
+
+##### C. Substitusi berantai
+
+31. $u=1+e^{2x}$, $du=2e^{2x}dx$. Hasil $\frac12\ln(1+e^{2x})+C$.
+32. $u=7+e^x$, $du=e^x dx$. Hasil $2\sqrt{7+e^x}+C$.
+33. $u=\sqrt{3+e^x}$, maka $e^x dx=2u\,du$. Integral $\int(2-4/(u+2))du$; hasil $2u-4\ln(u+2)+C$ dengan substitusi kembali.
+34. $u=\sqrt{2+\sqrt x}$ sehingga $x=(u^2-2)^2$, $dx=4u(u^2-2)du$. Hasil $4u^3/3-8u+C$.
+35. $t=\sqrt x$ memberi $\int2t^2/(1+t)dt$. Bagi polinomial menjadi $2(t-1+1/(t+1))$. Hasil $t^2-2t+2\ln(1+t)+C$.
+36. $t=x^{1/6}$ membuat sesama akar menjadi $t^3,t^2$. Integral $6\int t^3/(t+1)dt$, hasil $2t^3-3t^2+6t-6\ln(1+t)+C$. Jika memakai $s=x^{1/2}$, maka $x^{1/3}=s^{2/3}$ bukan polinomial dalam $s$.
+37. Kalikan sekawan; selisih kuadrat 4. Integran $(\sqrt{x+4}+\sqrt x)/4$. Hasil $[(x+4)^{3/2}+x^{3/2}]/6+C$.
+38. Penyebut $(x+2)^2+4$. Dengan $u=(x+2)/2$, hasil $\frac12\arctan((x+2)/2)+C$.
+39. Pembilang persis turunan penyebut, yang selalu positif karena $(x-2)^2+6\gt 0$. Hasil $\ln(x^2-4x+10)+C$.
+40. Penyebut $(x+3)^2+9$. Hasil $\frac13\arctan((x+3)/3)+C$.
+41. $u=\sqrt{1+e^x}\gt 1$, $x=\ln(u^2-1)$ sehingga $dx=2u/(u^2-1)\,du$. Integran menjadi $2/(u^2-1)=1/(u-1)-1/(u+1)$. Jawaban $\ln((u-1)/(u+1))+C$; rasio positif.
+42. $t=\sqrt x\gt 0$. Penyebut $t+t^2$ dan $dx=2t\,dt$. Hasil $2\int dt/(1+t)=2\ln(1+\sqrt x)+C$.
+43. $t=\sqrt[3]x\gt 0$, $dx=3t^2dt$. Integran baru $3t/(1+t)=3-3/(1+t)$. Hasil $3t-3\ln(1+t)+C$.
+44. Ada antiturunan $A(x)=\int_0^x e^{-t^2}dt$ berdasarkan Teorema Dasar Kalkulus. Tidak ada yang elementer; ini teorema lanjutan, tidak dibuktikan dengan kegagalan menebak substitusi.
+45. Dengan $u=e^x$, integral menjadi $\int du/(1+u+u^4)$. Ini fungsi rasional, penyebut positif pada $u\gt 0$. Teori integrasi fungsi rasional menjamin adanya antiturunan elementer; substitusi kembali $u=e^x$ mempertahankan sifat elementer pada interval domainnya.
+
+#### Evaluasi penguasaan
+
+Kerjakan sepuluh soal berikut sendiri sebelum membaca pembahasannya.
+
+1. Jelaskan perbedaan antara substitusi tarik balik dan substitusi melalui invers. Berikan contoh ketika satu-ke-satu tidak diperlukan.
+2. Hitung $\int dx/(5+\sqrt{2x+1})$ pada $x\gt -1/2$.
+3. Hitung $\int dx/(4+e^{-x})$ dengan menyatakan $x$ melalui variabel baru.
+4. Hitung $\int_0^3 2x\sqrt{16-x^2}\,dx$ melalui batas baru.
+5. Hitung $\int_{-2}^2 |x|e^{x^2}\,dx$. Bandingkan dengan $\int_{-2}^2 xe^{x^2}\,dx$.
+6. Hitung $\int_0^8 dx/(2+\sqrt[3]x)$.
+7. Hitung $\int_0^1 x^{-2/3}dx$ dengan definisi tak wajar dan substitusi $x=t^3$.
+8. Hitung $\int e^x/(3+\sqrt{2+e^x})dx$ dengan satu substitusi.
+9. Hitung $\int dx/(\sqrt{x+9}-\sqrt x)$ pada $x\gt 0$ tanpa memakai substitusi trigonometrik.
+10. Seorang pelajar mengklaim bahwa $\int_{-1}^1 dx/x=0$ karena $\ln|-1|=\ln|1|=0$. Tunjukkan cacat argumentasinya. Berikan contoh persamaan antiturunan yang sah pada kedua komponen domain namun tidak menjadikan integral melintasi singularitas konvergen.
+
+##### Pembahasan evaluasi
+
+1. Tarik balik membentuk $f(g(x))g'(x)$ dari $f(u)$. Tidak perlu membalik $g$, sehingga $g(x)=x^2$ di $[-1,1]$ dapat digunakan secara langsung. Substitusi melalui invers menyatakan kembali $x=h(u)$; untuk satu nilai $u$, kita membutuhkan tepat satu nilai $x$ pada cabang kerja; gunakan hipotesis turunan tak nol jika membagi dengan turunan $g$.
+2. $u=\sqrt{2x+1}\gt 0$. Karena $x=(u^2-1)/2$, $dx=u\,du$. Integran baru $u/(u+5)=1-5/(u+5)$. Jawaban $u-5\ln(u+5)+C$.
+3. $u=e^{-x}\gt 0$, $x=-\ln u$, $dx=-du/u$. Integral $-\frac14\int(1/u-1/(4+u))du$. Hasil $(x+\ln(4+e^{-x}))/4+C$.
+4. Pilih $u=16-x^2$; batas 16 dan 7, $du=-2x\,dx$. Hasil $-\int_{16}^7\sqrt u\,du=\frac23(64-7\sqrt7)$.
+5. Fungsi pertama genap, sehingga $2\int_0^2 xe^{x^2}dx=\int_0^4e^u du=e^4-1$. Fungsi kedua ganjil dan integral nol. Menyamakan keduanya mengabaikan nilai mutlak.
+6. $t=\sqrt[3]x$, $x=t^3$, batas 0 dan 2. Integran menjadi $3t^2/(t+2)=3(t-2+4/(t+2))$. Evaluasi $[3t^2/2-6t+12\ln(t+2)]_0^2=-6+12\ln2$.
+7. Pada $[\varepsilon,1]$, $t\in[\sqrt[3]\varepsilon,1]$ dan $x^{-2/3}dx=3dt$. Limit $3(1-\sqrt[3]\varepsilon)\to3$.
+8. $u=\sqrt{2+e^x}$, $e^x dx=2u\,du$. Maka hasil $\int(2-6/(u+3))du=2u-6\ln(u+3)+C$.
+9. Sekawan memberikan penyebut selisih kuadrat 9. Integran $(\sqrt{x+9}+\sqrt x)/9$ dan hasil $2[(x+9)^{3/2}+x^{3/2}]/27+C$.
+10. Teorema Dasar Kalkulus memerlukan integran kontinu pada interval tertutup dalam bentuk yang digunakan pelajar. $1/x$ tidak kontinu pada nol. Antiturunan $\ln|x|+C$ valid pada setiap interval yang tidak memuat nol (konstanta dapat berbeda). Integral kiri $\int_{-1}^{-\varepsilon} dx/x=\ln\varepsilon\to-\infty$, integral kanan $\int_{\delta}^1dx/x=-\ln\delta\to+\infty$. Masing-masing gagal; tidak boleh membatalkan ketakhinggaan. Nilai utama simetris merupakan objek lain.
+
+#### Ringkasan dan pemeriksaan diri
+
+- Dapatkah saya menuliskan invers beserta intervalnya?
+- Dapatkah saya menjelaskan mengapa $\sqrt{x^2}=|x|$, bukan $x$ secara global?
+- Kapan turunan nol boleh muncul dalam teorema tarik balik dan kapan membuat pembagian tidak sah?
+- Ketika mengubah batas, apakah semua batas dan simbol diferensial sesuai variabel yang sama?
+- Bisakah saya memilih antara substitusi langsung, invers, gabungan, sekawan, dan melengkapkan kuadrat?
+- Sudahkah saya memisahkan limit pada titik singular dan membedakan antiturunan elementer dari antiturunan yang dijamin teorema?
+
+Jika dua pertanyaan terakhir masih sulit, ulangi latihan 27–30 dan 33–45. Jangan mempercepat pemilihan metode dengan mengorbankan domain.
+
+#### Kredit sumber dan batas cakupan
+
+- **R6, Mark Zegarelli, *Calculus II For Dummies* (2008), Bab 5, hlm. 117–134 (khususnya 132–133):** urutan substitusi, penggantian batas dan keluarga latihan komposisi/produk. Langkah perubahan batas pada buku diperluas di sini dengan bukti, orientasi, kasus tidak monoton dan penanganan titik singular.
+- **R4, Michael Spivak, *Calculus*, edisi keempat, Bab 19, hlm. 363–388 (khususnya 369–375 dan latihan 5, 7, 10–11 hlm. 383–386):** definisi antiturunan elementer, teorema substitusi, penggunaan invers, akar dan eksponen, substitusi berturut-turut serta parameter hiperbolik. Bukti di hlm. 374 mensyaratkan turunan invers yang ada dan pembagian yang sah; satu-ke-satu sendiri tidak cukup di titik turunan nol. Beberapa bentuk log pada contoh sumber ditulis dengan domain positif tersirat; materi di sini memakai nilai mutlak atau menyatakan interval secara eksplisit.
+- **R3, Silvanus P. Thompson, *Calculus Made Easy*, Bab XX, hlm. 227–234 (khususnya 230–232 dan latihan XIX hlm. 233–234):** substitusi, rasionalisasi, melengkapkan kuadrat, pemfaktoran, beberapa parameter alternatif, kesetaraan antiturunan dan perhatian pada bentuk tak tentu. Metode pecahan parsial penuh dan substitusi trigonometri sistematis disediakan di bab lanjutan; pembuktian teorema nonelementer berada di luar lingkup kalkulus ini.
+
+Semua contoh, pertanyaan dan pembahasan pada bagian ini disusun ulang secara mandiri. Cakupan bagian ini adalah CII02.06–08.
+
+### CII 2.1 C — Evaluasi strategi substitusi
+
+Substitusi bukan aturan yang mengizinkan kita mengganti huruf dengan bebas. Ia adalah cara membaca aturan rantai secara terbalik, atau mengubah koordinat integral pada cabang yang sah. Evaluasi ini menguji metode dan batasnya.
+
+#### 1. Petunjuk
+
+Kerjakan empat kelompok utama, masing-masing enam soal. Tulis domain relevan dan pilihan substitusi sebelum menghitung. Untuk integral tentu, jangan meninggalkan variabel lama setelah mengganti batas. Untuk antiturunan, verifikasi hasil dengan turunan.
+
+Penilaian empat poin per soal: pilihan metode, hipotesis/domain, hasil dan pemeriksaan. Target di bagian akhir.
+
+#### 2. Soal utama
+
+##### A — Pemilihan bentuk dan domain
+
+**A1.** Hitung $\int(5x^4-3/x+2/\sqrt{x})dx$ pada domain real yang sesuai.
+
+**A2.** Hitung $\int \frac{7}{3x+2}dx$. Tentukan interval domain dan peran konstanta integrasi.
+
+**A3.** Hitung $\int\frac{dx}{\sqrt{16-(x-1)^2}}$ pada $(-3,5)$.
+
+**A4.** Hitung $\int\frac{x^3+2x}{x^2+2}\,dx$; apakah perlu pecahan parsial?
+
+**A5.** Apakah pembatalan $x/x^2=1/x$ berarti fungsi asli terdefinisi di nol? Jelaskan.
+
+**A6.** Bedakan $\int e^{x^2}dx$ dengan $\int xe^{x^2}dx$; selesaikan yang mempunyai matching factor, jelaskan batas kesimpulan untuk yang lain.
+
+##### B — Substitusi nonlinear
+
+**B1.** Hitung $\int \frac{3x^2}{(1+x^3)^4}dx$ pada setiap interval domain.
+
+**B2.** Hitung $\int x^3\sqrt{1+x^2}\,dx$. Petunjuk: sisakan satu faktor $x$.
+
+**B3.** Hitung $\int \frac{\cos x}{2+\sin x}dx$. Apakah diperlukan log absolut dalam bentuk akhir?
+
+**B4.** Hitung $\int \frac{e^x}{1+e^{2x}}dx$.
+
+**B5.** Hitung $\int\frac{(\ln x)^3}{x}dx$ pada $x\gt 0$.
+
+**B6.** Hitung $\int\frac{dx}{x\sqrt{\ln x}}$ dan tentukan domain real.
+
+##### C — Integral tentu, cabang dan orientasi
+
+**C1.** Gunakan substitusi untuk $\int_0^2(1+x^2)^3(2x)\,dx$.
+
+**C2.** Gunakan substitusi untuk $\int_{-2}^1 2x e^{x^2}\,dx$. Jelaskan mengapa $u=x^2$ tidak monoton di seluruh interval tetapi pullback tetap sah.
+
+**C3.** Hitung $\int_0^1\frac{dx}{\sqrt{1-x^2}}$ sebagai integral improper melalui limit dan substitusi $x=\sin t$.
+
+**C4.** Hitung $\int_2^5 \frac{3}{8-x}dx$ dengan batas baru menurun.
+
+**C5.** Mengapa membalik $u=x^2$ menjadi $x=\sqrt u$ pada integral di $[-1,1]$ tidak sah tanpa pemisahan interval?
+
+**C6.** Periksa keberadaan $\int_{-1}^1\frac{2x}{x^2}dx$. Apakah substitusi atau simetri membuktikan nilainya nol?
+
+##### D — Rangkaian substitusi dan rasionalisasi
+
+**D1.** Hitung $\int \frac{dx}{1+\sqrt x}$ pada $x\gt 0$.
+
+**D2.** Hitung $\int \frac{dx}{\sqrt x+\sqrt[3]x}$ pada $x\gt 0$ dengan substitusi yang menghilangkan kedua akar.
+
+**D3.** Hitung $\int \frac{e^x}{e^x+e^{-x}}dx$.
+
+**D4.** Hitung $\int\frac{dx}{x^2+4x+8}$ dengan complete square dan substitusi afin.
+
+**D5.** Hitung $\int\frac{dx}{\sqrt{x^2+9}+x}$ pada seluruh real; boleh menggunakan bentuk antiturunan hiperbolik yang telah diberikan sebagai alternatif atau derivasi melalui rasionalisasi dan log.
+
+**D6.** Buktikan bahwa $\int_a^b f(g(x))g'(x)dx=F(g(b))-F(g(a))$ dapat bernilai nol walaupun integrand tidak identik nol.
+
+#### 3. Tantangan opsional
+
+**T1.** Hitung $\int x^5/(1+x^2)^2 dx$ dengan substitusi tunggal dan aljabar pada variabel baru.
+
+**T2.** Hitung $\int_0^1 \frac{dx}{(1+\sqrt x)^2}$ sebagai integral tentu, menggunakan substitusi akar dan batas baru.
+
+**T3.** Untuk $g(x)=x^2$, jelaskan perbedaan antara pullback $\int_{-a}^a f(g(x))g'(x)dx$ dan integral $\int_{-a}^a f(g(x))dx$, dengan $a\gt 0$. Berikan kedua formula dengan kondisi yang tepat.
+
+**T4.** Jika $g$ kontinu terdiferensialkan pada interval dan $f$ kontinu di interval yang memuat citranya, buktikan teorema substitusi tentu tanpa mengasumsikan $g'(x)\ne0$. Lalu jelaskan hipotesis tambahan yang dibutuhkan untuk menggunakan invers terdiferensialkan.
+
+#### 4. Pembahasan A
+
+**A1.** Domain bersama memerlukan $x\gt 0$ dari akar dan penyebut. Integrasi per suku:
+
+```math
+x^5-3\ln x+4\sqrt x+C.
+```
+
+Verifikasi dengan turunan $5x^4-3/x+2/\sqrt x$.
+
+**A2.** Pilih $u=3x+2$, $du=3dx$. Maka
+
+```math
+\frac73\ln|3x+2|+C.
+```
+
+Domain $x\ne-2/3$, dua komponen. Konstanta boleh berbeda pada masing-masing interval.
+
+**A3.** Pilih $u=(x-1)/4$, maka $dx=4du$ dan penyebut $4\sqrt{1-u^2}$. Hasil $\arcsin((x-1)/4)+C$ pada interval yang diberi. Turunan positif cocok dengan integrand.
+
+**A4.** Pembilang $x(x^2+2)$, penyebut selalu positif real. Integrand menyederhana menjadi $x$, sehingga hasil $x^2/2+C$. Pecahan parsial berlebihan.
+
+**A5.** Tidak. Operasi pembatalan sah ketika $x\ne0$. Domain asli dan ekspresi sederhana tetap mengecualikan nol. Menulis ulang bentuk aljabar tidak menciptakan nilai di titik yang sebelumnya tidak terdefinisi.
+
+**A6.** Untuk $xe^{x^2}$, pilih $u=x^2$, sehingga hasil $\frac12 e^{x^2}+C$. Untuk $e^{x^2}$ tidak ada faktor $x$ yang cocok; substitusi sederhana itu tidak menghasilkan $\int e^u du$. Fungsi kontinu ini mempunyai antiturunan melalui integral bertitik dasar, tetapi antiturunannya bukan fungsi elementer. Tidak membuktikan non-elementer hanya dari kegagalan satu substitusi; itu hasil teori yang lebih dalam.
+
+#### 5. Pembahasan B
+
+**B1.** $u=1+x^3$, $du=3x^2 dx$. Integral $u^{-4}$ menghasilkan
+
+```math
+-\frac{1}{3(1+x^3)^3}+C.
+```
+
+Domain mengecualikan $x=-1$, dengan konstanta independen pada setiap komponen.
+
+**B2.** Tulis $x^3dx=x^2(xdx)$. Dengan $u=1+x^2$, $x^2=u-1$ dan $xdx=du/2$. Maka
+
+```math
+\frac12\int(u^{3/2}-u^{1/2})du
+=\frac15u^{5/2}-\frac13u^{3/2}+C.
+```
+
+Kembalikan $u=1+x^2$. Ini berlaku pada seluruh real karena pullback tidak membutuhkan $x$ nonnol.
+
+**B3.** $u=2+\sin x$ selalu paling sedikit satu, dan $du=\cos xdx$. Hasil $\ln(2+\sin x)+C$. Nilai absolut dapat dihilangkan karena argumen positif untuk semua real, bukan karena log selalu mengabaikan tanda.
+
+**B4.** Dengan $u=e^x$, $du=e^xdx$, integral menjadi $\int du/(1+u^2)$. Hasil $\arctan(e^x)+C$.
+
+**B5.** $u=\ln x$, $du=dx/x$, sehingga $(\ln x)^4/4+C$ pada $x\gt 0$.
+
+**B6.** Agar $\sqrt{\ln x}$ menjadi penyebut real nonnol, $\ln x\gt 0$, yaitu $x\gt 1$. Dengan $u=\ln x$, integral $\int u^{-1/2}du=2\sqrt{\ln x}+C$.
+
+#### 6. Pembahasan C
+
+**C1.** $u=1+x^2$, batas dari satu ke lima.
+
+```math
+\int_1^5u^3du=\frac{5^4-1}{4}=156.
+```
+
+**C2.** $u=x^2$, batas $u(-2)=4$, $u(1)=1$. Karena integrand adalah $(e^{x^2})'$, FTC berlaku langsung dan nilai $e-e^4$. Tidak ada pembagian dengan $g'$ atau kebutuhan $g$ injective. Jika dipisah di nol, batas baru $4\to0$ dan $0\to1$ juga menghasilkan nilai yang sama.
+
+**C3.** Tulis limit $\lim_{b\to1^-}\int_0^b dx/\sqrt{1-x^2}$. Dengan $x=\sin t$ pada cabang $t\in[0,\arcsin b]$, $\cos t\gt 0$. Integral berubah menjadi $\arcsin b$, karena penyebut $\cos t$ dan $dx=\cos t\,dt$. Limit $\pi/2$ ada. Jangan menerapkan pembagian $\cos t$ pada titik ujung yang nol tanpa terlebih dahulu memakai limit.
+
+**C4.** Pilih $u=8-x$, $du=-dx$. Batas enam ke tiga.
+
+```math
+-3\int_6^3\frac{du}{u}=3\ln2.
+```
+
+Nilainya positif, sesuai integrand positif pada interval asal.
+
+**C5.** Fungsi $x^2$ mengambil nilai yang sama pada $x$ positif dan negatif; invers tunggal $\sqrt u$ hanya mengembalikan cabang nonnegatif. Pada cabang negatif inversnya $-\sqrt u$. Syarat injectivity diperlukan untuk substitution melalui invers; jika tidak, pecah dan gunakan cabang yang benar.
+
+**C6.** Integrand $2/x$ singular di nol. Definisi improper mengharuskan dua limit terpisah. Integral pada $[-1,0)$ menuju $-\infty$, dan pada $(0,1]$ menuju $+\infty$. Karena kedua nilai bukan real terbatas, integral improper tidak ada sebagai jumlah real. Pembatalan dengan batas simetris memberi principal value nol, tetapi itu konsep berbeda.
+
+#### 7. Pembahasan D
+
+**D1.** Pilih $u=\sqrt x$ sehingga $x=u^2$ dan $dx=2u\,du$ pada cabang positif. Maka
+
+```math
+\int\frac{2u}{1+u}du=2u-2\ln(1+u)+C.
+```
+
+Hasil $2\sqrt x-2\ln(1+\sqrt x)+C$.
+
+**D2.** Pilih $x=u^6$ untuk menghilangkan akar kuadrat dan kubik sekaligus, dengan $u\gt 0$. Penyebut $u^3+u^2=u^2(u+1)$, $dx=6u^5du$. Integral menjadi $6\int u^3/(u+1)du$. Bagi polinomial:
+
+```math
+\frac{u^3}{u+1}=u^2-u+1-\frac1{u+1}.
+```
+
+Jadi hasil $2u^3-3u^2+6u-6\ln(u+1)+C$ dengan $u=x^{1/6}$.
+
+**D3.** Kalikan pembilang dan penyebut dengan $e^x$, menghasilkan $e^{2x}/(e^{2x}+1)$. Pilih $u=1+e^{2x}$, $du=2e^{2x}dx$. Hasil $\frac12\ln(1+e^{2x})+C$.
+
+**D4.** Penyebut $(x+2)^2+4$. Pilih $u=(x+2)/2$. Maka hasil
+
+```math
+\frac12\arctan\left(\frac{x+2}{2}\right)+C.
+```
+
+Verifikasi dengan turunan chain rule.
+
+**D5.** Karena $\sqrt{x^2+9}\gt |x|$, penyebut selalu positif. Rasionalisasi:
+
+```math
+\frac{1}{\sqrt{x^2+9}+x}=\frac{\sqrt{x^2+9}-x}{9}.
+```
+
+Untuk akar, pilih $x=3\sinh t$, sehingga $\sqrt{x^2+9}=3\cosh t$ dan $dx=3\cosh t\,dt$. Integral akar menjadi $9\int\cosh^2t\,dt$, yang menghasilkan
+
+```math
+\int\sqrt{x^2+9}\,dx
+=\frac{x\sqrt{x^2+9}}2+\frac92\ln\left(x+\sqrt{x^2+9}\right)+C.
+```
+
+Konstanta $\ln3$ terserap. Jadi antiturunan awal adalah
+
+```math
+\frac{x\sqrt{x^2+9}-x^2}{18}
++\frac12\ln\left(x+\sqrt{x^2+9}\right)+C.
+```
+
+Argumen log positif untuk semua real. Turunannya memberi bentuk rasionalisasi tadi. Substitusi hiperbolik akan ditata sistematis pada bab integral trig berikutnya; di sini dipakai sebagai contoh alternatif yang diverifikasi.
+
+**D6.** Jika $g(a)=g(b)$, ruas kanan nol, walaupun $g$ bervariasi di interior. Pilih $g(x)=x^2$, $f(u)=1$, interval $[-1,1]$. Integrand $2x$ bukan fungsi nol, tetapi integral nol karena antiturunan $x^2$ bernilai sama di kedua batas. Ini menunjukkan signed accumulation, bukan luas absolut.
+
+#### 8. Pembahasan tantangan
+
+**T1.** Pilih $u=1+x^2$, sehingga $x^5dx=(x^2)^2(xdx)=(u-1)^2du/2$. Maka
+
+```math
+\frac12\int\frac{(u-1)^2}{u^2}du
+=\frac12\int(1-2/u+1/u^2)du
+=\frac u2-\ln u-\frac1{2u}+C.
+```
+
+Karena $u\gt 0$, tidak perlu absolut. Kembalikan variabel.
+
+**T2.** Pilih $u=\sqrt x$, sehingga $dx=2u\,du$. Batas nol ke satu. Integrand $2u/(1+u)^2$. Pada titik awal, invers $x=u^2$ justru terdiferensialkan dengan baik; substitusi formula pullback dapat diverifikasi langsung. Pilih $v=1+u$, batas satu ke dua:
+
+```math
+2\int_1^2(1/v-1/v^2)\,dv
+=2[\ln v+1/v]_1^2
+=2\ln2-1.
+```
+
+**T3.** Jika $f$ kontinu pada $[0,a^2]$, dengan $F'=f$,
+
+```math
+\int_{-a}^a f(x^2)2x\,dx=F(a^2)-F(a^2)=0.
+```
+
+Sebaliknya, $f(x^2)$ adalah fungsi genap. Untuk integral tanpa faktor $2x$, tulis
+
+```math
+\int_{-a}^a f(x^2)\,dx
+=2\int_0^a f(x^2)\,dx
+=\int_0^{a^2}\frac{f(u)}{\sqrt u}\,du.
+```
+
+Ruas terakhir improper pada nol, tetapi konvergen karena $f$ kontinu dan karenanya bounded pada interval kompak. Pembuktian melalui substitusi pada $[\varepsilon,a]$ lalu limit $\varepsilon\to0^+$. Dua integral berbeda karena jacobian/scaling yang berbeda.
+
+**T4.** Ambil antiturunan $F$ dari $f$ pada interval yang memuat citra $g$. Aturan rantai memberi $(F\circ g)'=f(g(x))g'(x)$. FTC menghasilkan identitas batas tanpa kebutuhan $g'$ nonnol atau monoton. Untuk mengubah integral dengan invers, kita perlu cabang $g$ satu-satu dan kondisi differentiability invers yang sesuai, biasanya $g'$ kontinu nonnol pada bagian interval. Jika ada titik singular atau ekstremum, pisahkan cabang atau gunakan limit. Teorema pullback tidak boleh disamakan dengan pembagian $dx=du/g'(x)$ di semua titik.
+
+#### 9. Gerbang penguasaan dan kredit
+
+Target minimal 77 dari 96 poin serta 17 dari 24 pada tiap kelompok. Sebelum lulus, Anda harus dapat menjelaskan mengapa $g$ boleh tidak monoton dalam pullback tetapi cabang invers harus jelas, serta membedakan improper integral dari principal value.
+
+Kredit R6 Zegarelli, *Calculus II For Dummies*, 2008, Bab 4–5 hlm.105–134; R4 Spivak, *Calculus*, edisi keempat Ch19 hlm.363–388; R3 Thompson–Gardner, *Calculus Made Easy*, XX hlm.227–234. Semua soal dan pembahasan adalah orisinal, termasuk domain absolut dan cabang inverse trig, substitusi bertingkat, missing factors dan contoh integral improper. Pendalaman integral tak wajar dan hiperbolik sistematis tetap pada bab yang sesuai.
 
 ## Referensi
 

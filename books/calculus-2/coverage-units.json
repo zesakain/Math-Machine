@@ -1,0 +1,1819 @@
+{
+  "version": "CII-v1",
+  "unit_count": 245,
+  "chapters": {
+    "CII01": {
+      "title": "Kuadratur, galat dan kesiapan Calculus II",
+      "count": 6
+    },
+    "CII02": {
+      "title": "Strategi antiturunan dan substitusi lanjutan",
+      "count": 9
+    },
+    "CII03": {
+      "title": "Integrasi parsial dan reduksi",
+      "count": 9
+    },
+    "CII04": {
+      "title": "Integral trigonometri, trig substitution dan hiperbolik",
+      "count": 10
+    },
+    "CII05": {
+      "title": "Rasional, pecahan parsial dan rasionalisasi",
+      "count": 9
+    },
+    "CII06": {
+      "title": "Integral tak wajar, konvergensi dan integral khusus",
+      "count": 12
+    },
+    "CII07": {
+      "title": "Aplikasi integral: luas, volume dan permukaan revolusi",
+      "count": 10
+    },
+    "CII08": {
+      "title": "Kurva parametrik, panjang, kelengkungan dan orbit",
+      "count": 12
+    },
+    "CII09": {
+      "title": "Barisan takhingga dan kelengkapan",
+      "count": 9
+    },
+    "CII10": {
+      "title": "Deret numerik dan uji konvergensi",
+      "count": 15
+    },
+    "CII11": {
+      "title": "Taylor polinomial, aproksimasi dan galat",
+      "count": 10
+    },
+    "CII12": {
+      "title": "Konvergensi seragam dan pertukaran limit",
+      "count": 9
+    },
+    "CII13": {
+      "title": "Power series real dan fungsi analitik",
+      "count": 11
+    },
+    "CII14": {
+      "title": "Irasionalitas, transendensi dan batas heuristik",
+      "count": 9
+    },
+    "CII15": {
+      "title": "Lapangan dan konstruksi bilangan real",
+      "count": 9
+    },
+    "CII16": {
+      "title": "Kalkulus multivariabel: turunan, Hessian dan fungsi invers",
+      "count": 12
+    },
+    "CII17": {
+      "title": "Integral berganda dan perubahan koordinat",
+      "count": 10
+    },
+    "CII18": {
+      "title": "Permukaan, metric, integral permukaan dan kelengkungan",
+      "count": 12
+    },
+    "CII19": {
+      "title": "Bilangan kompleks lanjutan dan fungsi kompleks",
+      "count": 9
+    },
+    "CII20": {
+      "title": "Deret kompleks, fungsi elementer dan asimtotik",
+      "count": 11
+    },
+    "CII21": {
+      "title": "Persamaan diferensial skalar dan pengantar PDE",
+      "count": 11
+    },
+    "CII22": {
+      "title": "Sistem diferensial linear homogen dan matrix exponential",
+      "count": 11
+    },
+    "CII23": {
+      "title": "Sistem berubah koefisien, periodik dan Hamiltonian",
+      "count": 12
+    },
+    "CII24": {
+      "title": "Sintesis Calculus II dan gerbang akhir",
+      "count": 8
+    }
+  },
+  "units": {
+    "CII01.01": {
+      "chapter": "CII01",
+      "title": "Jumlah kiri/kanan/titik tengah sebagai estimasi numerik, monotone bounds dan mesh",
+      "source_pages": "R6 Ch3 hlm.73–91; R4 Ch19 hlm.399–401",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII01.02": {
+      "chapter": "CII01",
+      "title": "Trapesium komposit, partisi tidak seragam, interpolasi linear dan bukti bobot",
+      "source_pages": "R6 Ch3 hlm.79–83; R4 Ch19 hlm.399–401",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII01.03": {
+      "chapter": "CII01",
+      "title": "Simpson dari interpolasi kuadrat, n genap, ketepatan kubik dan syarat",
+      "source_pages": "R6 Ch3 hlm.81–84; R4 Ch19 hlm.399–401",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII01.04": {
+      "chapter": "CII01",
+      "title": "Galat trap/midpoint/Simpson melalui sisa interpolasi dan integral, exactness dan tanda",
+      "source_pages": "R4 Ch19 hlm.399–401; R6 Ch3 hlm.73–91; pengayaan midpoint",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII01.05": {
+      "chapter": "CII01",
+      "title": "Pilih langkah untuk toleransi, perbandingan aturan, keterbatasan non-smooth dan estimasi manual",
+      "source_pages": "R6 Ch3 hlm.73–102; R4 Ch19 hlm.399–401",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII01.06": {
+      "chapter": "CII01",
+      "title": "Asesmen kuadratur dan kesiapan: domain, L’Hôpital, FTC, signed area dan antiturunan (review tidak dihitung sebagai materi baru)",
+      "source_pages": "R6 Ch1–4 hlm.11–116, Ch16–17 hlm.343–352; R4 Ch19 hlm.399–401; CI/PC prasyarat",
+      "depth": "asesmen",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII02.01": {
+      "chapter": "CII02",
+      "title": "Keluarga antiturunan sebagai strategi, domain dan verifikasi, aljabar awal, inverse trig dan tanda",
+      "source_pages": "R6 Ch4 hlm.105–116; R4 Ch19 hlm.363–388; R3 tabel hlm.276–278",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII02.02": {
+      "chapter": "CII02",
+      "title": "Substitusi pullback lewat FTC dan chain rule, kondisi komposisi dan g tidak perlu monoton",
+      "source_pages": "R6 Ch5 hlm.117–134; R4 Ch19 hlm.363–388; R3 XX hlm.227–234",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII02.03": {
+      "chapter": "CII02",
+      "title": "Substitusi afin a≠0, faktor skala, mengenali derivative matching",
+      "source_pages": "R6 Ch5 hlm.117–134; R3 XX hlm.227–234",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII02.04": {
+      "chapter": "CII02",
+      "title": "Pencocokan nonlinear: akar, pangkat, trig, exp, log dan interval domain",
+      "source_pages": "R6 Ch5 hlm.117–134; R4 Ch19 hlm.363–388",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII02.05": {
+      "chapter": "CII02",
+      "title": "Faktor yang tampak hilang, rewrite yang sah, pilih inner function dan noncontoh",
+      "source_pages": "R6 Ch4–5 hlm.105–134; R3 XX hlm.227–234",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII02.06": {
+      "chapter": "CII02",
+      "title": "Substitusi invers, cabang satu-satu dan regularitas, tanda akar serta konstanta per interval",
+      "source_pages": "R4 Ch19 hlm.363–388; R6 Ch5 hlm.117–134",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII02.07": {
+      "chapter": "CII02",
+      "title": "Substitusi integral tentu, endpoint dan orientasi, no mixed variable, improper via limit terpisah",
+      "source_pages": "R6 Ch5 hlm.128–134; R4 Ch19 hlm.363–388",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII02.08": {
+      "chapter": "CII02",
+      "title": "Substitusi bertingkat, rationalizing akar dan exp, bentuk non-elementer dan keputusan metode",
+      "source_pages": "R4 Ch19 hlm.363–388; R3 XX hlm.227–234; R6 Ch5 hlm.117–134",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII02.09": {
+      "chapter": "CII02",
+      "title": "Asesmen strategi, domain, perubahan variabel dan verifikasi",
+      "source_pages": "R6 Ch4–5 hlm.105–134; R4 Ch19 hlm.363–388; R3 XX hlm.227–234",
+      "depth": "asesmen",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII03.01": {
+      "chapter": "CII03",
+      "title": "Identitas parts dari product rule/FTC, indefinite dan definite, kelayakan suku batas",
+      "source_pages": "R6 Ch6 hlm.135–150; R4 Ch19 hlm.363–388; R3 XX hlm.227–234",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII03.02": {
+      "chapter": "CII03",
+      "title": "Memilih u/dv sebagai heuristik dan bukan hukum, log/invers/trig/aljabar/exp",
+      "source_pages": "R6 Ch6 hlm.135–150; R4 Ch19 hlm.363–388",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII03.03": {
+      "chapter": "CII03",
+      "title": "Log dan inverse trig tunggal serta komposisi pangkat, interval dan konstanta",
+      "source_pages": "R6 Ch6 hlm.138–146; R4 Ch19 hlm.363–388",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII03.04": {
+      "chapter": "CII03",
+      "title": "Polynomial × exp/trig, parts berulang, tabel finite dengan remainder sah",
+      "source_pages": "R6 Ch6 hlm.140–147; R4 Ch19 hlm.363–388",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII03.05": {
+      "chapter": "CII03",
+      "title": "Cyclic exp×sin/cos, konstanta tetap, solusi identitas dan parameter nol/resonance",
+      "source_pages": "R6 Ch6 hlm.147–150; R3 XXI hlm.239–242; R4 Ch19 hlm.363–388",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII03.06": {
+      "chapter": "CII03",
+      "title": "Rumus reduksi xⁿeˣ, (ln x)ⁿ, higher primitives dan convolution",
+      "source_pages": "R4 Ch19 hlm.363–398; R3 XX hlm.227–234",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII03.07": {
+      "chapter": "CII03",
+      "title": "Integral fungsi inverse melalui parts/cabang, hubungan primitif dan geometri",
+      "source_pages": "R4 Ch19 hlm.363–388; R6 Ch6 hlm.135–150",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII03.08": {
+      "chapter": "CII03",
+      "title": "Parts untuk estimasi: Riemann–Lebesgue via C¹ dan approximation step; batas generalisasi",
+      "source_pages": "R4 Ch19 hlm.388–398",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII03.09": {
+      "chapter": "CII03",
+      "title": "Asesmen parts, reduksi, siklik dan pemilihan teknik",
+      "source_pages": "R6 Ch6 hlm.135–150; R4 Ch19 hlm.363–398; R3 XX hlm.227–234",
+      "depth": "asesmen",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII04.01": {
+      "chapter": "CII04",
+      "title": "Enam primitive trigonometri dasar, log abs, perioda singular, derivasi",
+      "source_pages": "R6 Ch7 hlm.151–172; R3 tabel hlm.276–278",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII04.02": {
+      "chapter": "CII04",
+      "title": "Sin/cos pangkat ganjil-genap, pilih faktor, domain pangkat noninteger dan negatif",
+      "source_pages": "R6 Ch7 hlm.152–160; R4 Ch19 hlm.363–388",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII04.03": {
+      "chapter": "CII04",
+      "title": "Half-angle/product-to-sum, sin mx cos nx dan kasus resonance m=±n",
+      "source_pages": "R6 Ch7 hlm.154–160; R3 tabel hlm.276–278",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII04.04": {
+      "chapter": "CII04",
+      "title": "Tan/sec parity dan recurrence odd sec/even powers/pure tan; cot/csc tanda dan recurrence",
+      "source_pages": "R6 Ch7 hlm.160–164; R4 Ch19 hlm.363–388",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII04.05": {
+      "chapter": "CII04",
+      "title": "Substitusi √(a²−bx²) dengan sin, cabang dan inverse triangle",
+      "source_pages": "R6 Ch7 hlm.164–172; R4 Ch19 hlm.363–388",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII04.06": {
+      "chapter": "CII04",
+      "title": "Substitusi √(a²+bx²) dengan tan, skala a/√b, domain dan tanda",
+      "source_pages": "R6 Ch7 hlm.164–172; R4 Ch19 hlm.363–388",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII04.07": {
+      "chapter": "CII04",
+      "title": "Substitusi √(bx²−a²) dengan sec, cabang negatif/positif dan singularitas",
+      "source_pages": "R6 Ch7 hlm.164–172; R4 Ch19 hlm.363–388",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII04.08": {
+      "chapter": "CII04",
+      "title": "Complete square, memilih trig atau substitution sederhana, rational trig t=tan(x/2) dan cabang",
+      "source_pages": "R6 Ch7 hlm.164–172; R4 Ch19 hlm.363–388",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII04.09": {
+      "chapter": "CII04",
+      "title": "Hiperbolik sinh/cosh dan invers log, √(a²+x²)/√(x²−a²), perbandingan metode",
+      "source_pages": "R3 XX,XXIII hlm.227–234,263–275; R4 Ch19 hlm.363–388",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII04.10": {
+      "chapter": "CII04",
+      "title": "Asesmen semua keluarga trig, substitusi, domain dan reduksi",
+      "source_pages": "R6 Ch7 hlm.151–172; R3 XX,XXIII hlm.227–234,263–275; R4 Ch19 hlm.363–388",
+      "depth": "asesmen",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII05.01": {
+      "chapter": "CII05",
+      "title": "Proper rational, polynomial long division, aljabar dekomposisi PC sebagai prasyarat",
+      "source_pages": "R6 Ch8 hlm.173–194; R4 Ch19 hlm.363–388",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII05.02": {
+      "chapter": "CII05",
+      "title": "Bukti bentuk dekomposisi faktor koprima real, unik dan degree numerator, klarifikasi irreducible",
+      "source_pages": "R6 Ch8 hlm.173–184; R4 Ch19 hlm.363–388",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII05.03": {
+      "chapter": "CII05",
+      "title": "Linear factor berbeda, root plugging pada identitas cleared denominators, coefficient system",
+      "source_pages": "R6 Ch8 hlm.177–186; R3 XIII,XX hlm.139–149,227–234",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII05.04": {
+      "chapter": "CII05",
+      "title": "Linear factor repeated, log dan inverse powers, domain per komponen",
+      "source_pages": "R6 Ch8 hlm.177–186; R4 Ch19 hlm.363–388",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII05.05": {
+      "chapter": "CII05",
+      "title": "Irreducible quadratic, derivative splitting, complete square, arctan dengan kondisi discriminant",
+      "source_pages": "R6 Ch8 hlm.179–186; R4 Ch19 hlm.363–388",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII05.06": {
+      "chapter": "CII05",
+      "title": "Repeated quadratic Qᵏ dan recurrence arctan/trig, mixed factors",
+      "source_pages": "R6 Ch8 hlm.173–194; R4 Ch19 hlm.363–388",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII05.07": {
+      "chapter": "CII05",
+      "title": "Improper rational expression (degree) dan quotient polynomial, gabung teknik",
+      "source_pages": "R6 Ch8 hlm.187–194; R3 XX hlm.227–234",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII05.08": {
+      "chapter": "CII05",
+      "title": "Rasionalisasi nested radical/exponential, rational trig universal branch dan contoh non-elementer",
+      "source_pages": "R4 Ch19 hlm.363–388; R3 XX hlm.227–234",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII05.09": {
+      "chapter": "CII05",
+      "title": "Asesmen dekomposisi integrasi, domain, verifikasi dan metode gabungan",
+      "source_pages": "R6 Ch8 hlm.173–194; R4 Ch19 hlm.363–388; R3 XX hlm.227–234",
+      "depth": "asesmen",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII06.01": {
+      "chapter": "CII06",
+      "title": "Improper di ±∞ satu/dua endpoint, setiap limit independen dan nilai extended vs DNE",
+      "source_pages": "R6 Ch9 hlm.197–204; R4 Ch19 hlm.388–398",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII06.02": {
+      "chapter": "CII06",
+      "title": "Endpoint singular/internal split, tidak ada principal-value cancellation, p-test dekat nol vs ∞",
+      "source_pages": "R6 Ch9 hlm.199–204; R4 Ch19 hlm.388–398",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII06.03": {
+      "chapter": "CII06",
+      "title": "Comparison integral positive, limit comparison dan convergence absolut/conditional",
+      "source_pages": "R6 Ch9 hlm.199–204; R4 Ch19 hlm.388–398; Ch23 hlm.471–498",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII06.04": {
+      "chapter": "CII06",
+      "title": "Integral osilasi sin x/x, Dirichlet/parts dengan boundary, convergence vs absolute",
+      "source_pages": "R4 Ch19 hlm.388–398; Ch23 hlm.471–498",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII06.05": {
+      "chapter": "CII06",
+      "title": "Weighted mean value theorem kedua dan finite Abel summation, monotone weights",
+      "source_pages": "R4 Ch19 hlm.388–398; Ch23 hlm.471–498",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII06.06": {
+      "chapter": "CII06",
+      "title": "Approximating identity compact/noncompact, limit under integral dengan estimasi dan counterexample",
+      "source_pages": "R4 Ch19 hlm.388–398; Ch24 hlm.499–525",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII06.07": {
+      "chapter": "CII06",
+      "title": "Integral refleksi/simetri dan log sin, double-angle/trig improper",
+      "source_pages": "R4 Ch19 hlm.388–398",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII06.08": {
+      "chapter": "CII06",
+      "title": "Gamma integral convergence, recurrence dan factorial, special values dengan prasyarat",
+      "source_pages": "R4 Ch19 hlm.388–398; Ch21 hlm.442–451",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII06.09": {
+      "chapter": "CII06",
+      "title": "Frullani dengan hipotesis endpoint/regularity dan pembuktian limit",
+      "source_pages": "R4 Ch19 hlm.388–398",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII06.10": {
+      "chapter": "CII06",
+      "title": "Wallis integrals/product dan bounds, hubung factorial asymptotics",
+      "source_pages": "R4 Ch19 hlm.388–398; Ch27 hlm.575–578; R7 VIII Supplement §3 hlm.472–482",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII06.11": {
+      "chapter": "CII06",
+      "title": "Improper parts, substitution dengan limit, integral parameter; Gaussian hanya setelah integrasi ganda",
+      "source_pages": "R4 Ch19 hlm.388–398; R6 Ch9 hlm.197–204",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII06.12": {
+      "chapter": "CII06",
+      "title": "Asesmen konvergensi, osilasi, singularitas, integral khusus dan hipotesis",
+      "source_pages": "R6 Ch9 hlm.197–204; R4 Ch19 hlm.388–398",
+      "depth": "asesmen",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII07.01": {
+      "chapter": "CII07",
+      "title": "Piecewise area, intersections dan switching sign, ∫|f−g|, dx/dy dan inverse branches",
+      "source_pages": "R6 Ch9 hlm.204–214; R4 Ch19 hlm.388–408",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII07.02": {
+      "chapter": "CII07",
+      "title": "Area polar dari sektor dan syarat ray coverage, nonoverlap dan signed orientation",
+      "source_pages": "R4 Ch13 P24 hlm.253–281, Ch19 hlm.388–408; R6 Ch2 hlm.50–51",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII07.03": {
+      "chapter": "CII07",
+      "title": "Slicing cross-section area A(x), volume prism/pyramid/scaled/noncongruent, model piecewise",
+      "source_pages": "R6 Ch10 hlm.219–226; R4 Ch19 Appendix hlm.402–408",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII07.04": {
+      "chapter": "CII07",
+      "title": "Disk/washer arbitrary axis, inner/outer radial distance, crossed curves, axis crossing",
+      "source_pages": "R6 Ch10 hlm.226–234; R4 Ch19 Appendix hlm.402–408",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII07.05": {
+      "chapter": "CII07",
+      "title": "Shell method limit annulus, radius/h, axis crossing dan duplicate radius, dx/dy",
+      "source_pages": "R6 Ch10 hlm.234–240; R4 Ch19 Appendix hlm.402–408",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII07.06": {
+      "chapter": "CII07",
+      "title": "Disk/shell equivalence, choose by region, ellipsoid, torus, drilled sphere dan cylinder intersection",
+      "source_pages": "R4 Ch19 Appendix hlm.402–408; R6 Ch10 hlm.219–240",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII07.07": {
+      "chapter": "CII07",
+      "title": "Permukaan revolusi dari frustum, radius absolut, regularitas, caps dan parameter",
+      "source_pages": "R6 Ch10 hlm.229–230; R4 Ch19 Appendix hlm.402–408",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII07.08": {
+      "chapter": "CII07",
+      "title": "Sphere/zone area, volume/surface of Gabriel horn dan paint caveat",
+      "source_pages": "R4 Ch19 Appendix hlm.402–408",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII07.09": {
+      "chapter": "CII07",
+      "title": "Kerja dan momen/centroid: akumulasi weighted, invarian unit, pendalaman beyond CI",
+      "source_pages": "R7 VIII Supplement §1 hlm.462–468; R6 Ch9–10 hlm.197–240; CI11 prasyarat",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII07.10": {
+      "chapter": "CII07",
+      "title": "Asesmen luas, volume, shell/washer, permukaan dan model weighted",
+      "source_pages": "R6 Ch9–10 hlm.197–240; R4 Ch19 Appendix hlm.402–408; R7 VIII Supplement §1 hlm.462–468",
+      "depth": "asesmen",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII08.01": {
+      "chapter": "CII08",
+      "title": "Kurva vektor, parameter, velocity/acceleration/speed dan orientasi regular, basis LA prasyarat",
+      "source_pages": "R4 Ch12 Appendix hlm.244–252; R5b §7.3 hlm.268–276; R3 XXII–XXIII hlm.249–275",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII08.02": {
+      "chapter": "CII08",
+      "title": "Arc length graph via polygon sums, C¹ dan uniform continuity, chord vs arc",
+      "source_pages": "R6 Ch9 hlm.215–217; R4 Ch19 hlm.388–398; R3 XXIII hlm.263–275",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII08.03": {
+      "chapter": "CII08",
+      "title": "Arc length parametrik/inverse graph dan monotone reparam invariance, vertical tangents",
+      "source_pages": "R4 Ch19 hlm.388–398; R5b §7.3 hlm.268–276; R3 XXIII hlm.263–275",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII08.04": {
+      "chapter": "CII08",
+      "title": "Polar arc length dan improper endpoints, cardioid/spiral/astroid/circle",
+      "source_pages": "R3 XXIII hlm.263–275; R4 Ch19 hlm.388–398",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII08.05": {
+      "chapter": "CII08",
+      "title": "Unit speed, arc-length parameter, unit tangent dan derivative normal",
+      "source_pages": "R5b §7.3 hlm.268–276; R3 XXII hlm.249–262",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII08.06": {
+      "chapter": "CII08",
+      "title": "Signed curvature vs magnitude, κ formula graph/param, cusp/κ=0 boundary, concavity not curvature",
+      "source_pages": "R3 XXII hlm.249–262; R5b §7.3 hlm.268–276",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII08.07": {
+      "chapter": "CII08",
+      "title": "Osculating center through second-order contact, radius/sign, graph/vertical branch, circle/catenary/cycloid",
+      "source_pages": "R3 XXII–XXIII hlm.249–275; R4 Ch19 hlm.388–398",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII08.08": {
+      "chapter": "CII08",
+      "title": "Catenary, tractrix, cycloid dan hyperbolic arc cases, nonoverlap/multiplicity and units",
+      "source_pages": "R3 XXII–XXIII hlm.249–275; R4 Ch19 hlm.388–398",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII08.09": {
+      "chapter": "CII08",
+      "title": "Kepler area law from polar area + determinant, central acceleration iff constant angular momentum with r>0",
+      "source_pages": "R4 Ch17 hlm.330–338",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII08.10": {
+      "chapter": "CII08",
+      "title": "Inverse-square orbit conic using angle parameter, M≠0, monotone angle branch, radial degeneracy",
+      "source_pages": "R4 Ch17 hlm.334–338",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII08.11": {
+      "chapter": "CII08",
+      "title": "Kepler third law for elliptical orbits, converse conic under central force, physical assumptions",
+      "source_pages": "R4 Ch17 hlm.336–338",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII08.12": {
+      "chapter": "CII08",
+      "title": "Asesmen curve/length/curvature/orbit with hypotheses",
+      "source_pages": "R6 Ch9 hlm.215–217; R3 XXII–XXIII hlm.249–275; R4 Ch17 hlm.330–338, Ch19 hlm.388–408; R5b §7.3 hlm.268–276",
+      "depth": "asesmen",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII09.01": {
+      "chapter": "CII09",
+      "title": "Definisi ε–N dan index, limit uniqueness/laws and boundedness, sequential function limits with precise domain",
+      "source_pages": "R6 Ch11 hlm.243–260; R4 Ch22 hlm.452–470",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII09.02": {
+      "chapter": "CII09",
+      "title": "Monotone bounded convergence, subsequence, peak points dan monotone subsequence theorem",
+      "source_pages": "R4 Ch22 hlm.452–470",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII09.03": {
+      "chapter": "CII09",
+      "title": "Bolzano–Weierstrass for bounded sequences, extraction, proofs and nonexample",
+      "source_pages": "R4 Ch22 hlm.452–470; CI03 completeness prasyarat",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII09.04": {
+      "chapter": "CII09",
+      "title": "Cauchy criterion iff convergence in R, proof via completeness/BW",
+      "source_pages": "R4 Ch22 hlm.452–470",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII09.05": {
+      "chapter": "CII09",
+      "title": "limsup/liminf and extended values, characterization via tail sup/inf, oscillation",
+      "source_pages": "R4 Ch22 hlm.452–470",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII09.06": {
+      "chapter": "CII09",
+      "title": "Nested sequences, fixed point/contraction proof, rates and Newton example conditions",
+      "source_pages": "R4 Ch22 hlm.452–470",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII09.07": {
+      "chapter": "CII09",
+      "title": "Asymptotic scales exp/powers/log, factorial and log factorial bounds, sequence ratios",
+      "source_pages": "R7 VIII Supplement §2 hlm.469–472; R4 Ch22 hlm.452–470",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII09.08": {
+      "chapter": "CII09",
+      "title": "Riemann sum limits and extension real exponent, Stirling preliminary only",
+      "source_pages": "R4 Ch22 hlm.452–470; R7 VIII Supplement §2 hlm.469–472",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII09.09": {
+      "chapter": "CII09",
+      "title": "Asesmen sequential convergence, Cauchy, subsequence, estimates dan asymptotic",
+      "source_pages": "R6 Ch11 hlm.243–260; R4 Ch22 hlm.452–470; R7 VIII Supplement §2 hlm.469–472",
+      "depth": "asesmen",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII10.01": {
+      "chapter": "CII10",
+      "title": "Partial sums vs terms, index shift finite prefix, linearity only convergent, nth-term necessary not sufficient",
+      "source_pages": "R6 Ch11–12 hlm.243–264; R4 Ch23 hlm.471–498; R7 VIII Supplement §3 hlm.472–481",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII10.02": {
+      "chapter": "CII10",
+      "title": "Geometric series finite proof, r=±1, |r|<1 and a=0, telescoping general",
+      "source_pages": "R6 Ch11 hlm.243–260; R4 Ch23 hlm.471–498",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII10.03": {
+      "chapter": "CII10",
+      "title": "Positive series monotone partial sums and harmonic/p-series proof, dyadic condensation",
+      "source_pages": "R6 Ch11–12 hlm.243–282; R4 Ch23 hlm.471–498; R7 VIII Supplement §3 hlm.472–482",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII10.04": {
+      "chapter": "CII10",
+      "title": "Direct comparison eventual nonnegative, proof and direction, finite-prefix",
+      "source_pages": "R6 Ch12 hlm.261–282; R4 Ch23 hlm.471–498",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII10.05": {
+      "chapter": "CII10",
+      "title": "Limit comparison positive finite, 0/∞ one-way extensions, polynomial dominant order",
+      "source_pages": "R6 Ch12 hlm.261–282; R4 Ch23 hlm.471–498",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII10.06": {
+      "chapter": "CII10",
+      "title": "Integral test with eventually positive continuous decreasing, rectangle and remainder bounds",
+      "source_pages": "R6 Ch12 hlm.261–282; R4 Ch23 hlm.471–498",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII10.07": {
+      "chapter": "CII10",
+      "title": "Ratio test absolute, nonzero eventual and limsup variants, threshold inconclusive",
+      "source_pages": "R6 Ch12 hlm.261–282; R4 Ch23 hlm.471–498",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII10.08": {
+      "chapter": "CII10",
+      "title": "Root test and limsup, comparison to ratio and sparse terms, threshold 1",
+      "source_pages": "R6 Ch12 hlm.261–282; R4 Ch23 hlm.471–498",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII10.09": {
+      "chapter": "CII10",
+      "title": "Alternating series even/odd proof, eventual monotonic/tending zero, remainder bounds",
+      "source_pages": "R6 Ch12 hlm.261–282; R4 Ch23 hlm.471–498",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII10.10": {
+      "chapter": "CII10",
+      "title": "Absolute convergence via Cauchy, conditional, regrouping and rearrangement theorem",
+      "source_pages": "R4 Ch23 hlm.471–488; R6 Ch12 hlm.261–282",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII10.11": {
+      "chapter": "CII10",
+      "title": "Dirichlet and Abel summation by parts, bounded partial sum hypotheses",
+      "source_pages": "R4 Ch23 hlm.471–498; Ch19 hlm.388–398",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII10.12": {
+      "chapter": "CII10",
+      "title": "Cauchy product/double product convergence absolute; conditional boundary",
+      "source_pages": "R4 Ch23 hlm.486–498",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII10.13": {
+      "chapter": "CII10",
+      "title": "Cesàro summation, infinite products via logs and decimal/repeating/Egyptian fractions families",
+      "source_pages": "R4 Ch23 hlm.471–498; R7 VIII Supplement §3 hlm.472–482",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII10.14": {
+      "chapter": "CII10",
+      "title": "ζ(s), Euler prime product for s>1 via finite factorization, harmonic contradiction to finite primes",
+      "source_pages": "R7 VIII Supplement §3 hlm.472–482",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII10.15": {
+      "chapter": "CII10",
+      "title": "Asesmen uji deret, remainder, conditional/rearrangement dan produk",
+      "source_pages": "R6 Ch11–12 hlm.243–282; R4 Ch23 hlm.471–498; R7 VIII Supplement §3 hlm.472–482",
+      "depth": "asesmen",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII11.01": {
+      "chapter": "CII11",
+      "title": "Taylor polynomial uniqueness/order contact, o((x−a)^n), distinguish exact finite and infinite",
+      "source_pages": "R4 Ch20 hlm.411–419; R6 Ch13 hlm.283–304",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII11.02": {
+      "chapter": "CII11",
+      "title": "Higher derivative extremum and flat-function counterexample, first nonzero derivative",
+      "source_pages": "R4 Ch20 hlm.411–419",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII11.03": {
+      "chapter": "CII11",
+      "title": "Taylor remainder integral proof via parts and smoothness",
+      "source_pages": "R4 Ch20 hlm.420–430",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII11.04": {
+      "chapter": "CII11",
+      "title": "Lagrange/CMVT proof and Cauchy remainder with location ξ and domain",
+      "source_pages": "R4 Ch20 hlm.420–441; R6 Ch13 hlm.301–304",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII11.05": {
+      "chapter": "CII11",
+      "title": "Bound on exp/sin/cos/log/arctan, interval and x<0 signs, choose degree for tolerance",
+      "source_pages": "R4 Ch20 hlm.420–430; R6 Ch13 hlm.291–304",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII11.06": {
+      "chapter": "CII11",
+      "title": "Finite geometric identity arctan/log approximation, Leibniz π remainder and precision",
+      "source_pages": "R4 Ch20 hlm.420–430; R7 VIII Supplement §3 hlm.472–482",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII11.07": {
+      "chapter": "CII11",
+      "title": "Algebra of truncations: recenter, product, reciprocal, composition, limit evaluation",
+      "source_pages": "R4 Ch20 problems hlm.431–441",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII11.08": {
+      "chapter": "CII11",
+      "title": "Taylor applied root approximation, second derivative symmetry example and conditions",
+      "source_pages": "R4 Ch20 problems hlm.431–441",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII11.09": {
+      "chapter": "CII11",
+      "title": "Convergence of Taylor series not equality f; smooth flat exp(−1/x²), prove remainder→0 for elementary targets",
+      "source_pages": "R4 Ch20 hlm.428–441; Ch24 hlm.499–525; R6 Ch13 hlm.298–304",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII11.10": {
+      "chapter": "CII11",
+      "title": "Asesmen Taylor, error, approximation vs representation, examples boundary",
+      "source_pages": "R4 Ch20 hlm.411–441; R6 Ch13 hlm.283–304",
+      "depth": "asesmen",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII12.01": {
+      "chapter": "CII12",
+      "title": "Pointwise vs uniform quantifiers, sup norm and examples near endpoints",
+      "source_pages": "R4 Ch24 hlm.499–525",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII12.02": {
+      "chapter": "CII12",
+      "title": "Uniform limit continuous, comparison to prior uniform continuity, proof",
+      "source_pages": "R4 Ch24 hlm.499–525",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII12.03": {
+      "chapter": "CII12",
+      "title": "Uniform convergence and integrability/integral interchange with bound, counterexamples",
+      "source_pages": "R4 Ch24 hlm.499–525",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII12.04": {
+      "chapter": "CII12",
+      "title": "Uniform convergence derivative plus convergence at one point, theorem and counterexample",
+      "source_pages": "R4 Ch24 hlm.499–525",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII12.05": {
+      "chapter": "CII12",
+      "title": "Uniform Cauchy criterion, Weierstrass M-test, series of functions",
+      "source_pages": "R4 Ch24 hlm.499–525",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII12.06": {
+      "chapter": "CII12",
+      "title": "Dini monotone convergence of continuous functions on compact, proof and counterexamples",
+      "source_pages": "R4 Ch24 hlm.499–525",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII12.07": {
+      "chapter": "CII12",
+      "title": "Step/regulated approximations, continuity issues and length example",
+      "source_pages": "R4 Ch24 hlm.499–525",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII12.08": {
+      "chapter": "CII12",
+      "title": "Continuous nowhere differentiable construction and proof family with explicit conditions",
+      "source_pages": "R4 Ch24 hlm.499–525",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII12.09": {
+      "chapter": "CII12",
+      "title": "Asesmen uniform convergence/limit interchange and hypotheses",
+      "source_pages": "R4 Ch24 hlm.499–525",
+      "depth": "asesmen",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII13.01": {
+      "chapter": "CII13",
+      "title": "Power series center, radius 0/R/∞, inside/outside proof using comparison, both endpoints individually",
+      "source_pages": "R6 Ch13 hlm.286–290; R4 Ch24 hlm.499–525",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII13.02": {
+      "chapter": "CII13",
+      "title": "Radius Cauchy–Hadamard real limsup and ratio special case, zero coefficients",
+      "source_pages": "R4 Ch24 hlm.499–525; Ch27 hlm.555–578; R6 Ch13 hlm.286–290",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII13.03": {
+      "chapter": "CII13",
+      "title": "Termwise integral & derivative interior via compact-uniform bounds, same radius and constants",
+      "source_pages": "R6 Ch13 hlm.286–304; R4 Ch24 hlm.499–525",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII13.04": {
+      "chapter": "CII13",
+      "title": "Taylor/Maclaurin coefficient uniqueness, analytic vs smooth, identity principle real local",
+      "source_pages": "R4 Ch24 hlm.499–525; R6 Ch13 hlm.291–304",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII13.05": {
+      "chapter": "CII13",
+      "title": "exp/sin/cos rigorous representations from remainder and ODE, integration successive bounds",
+      "source_pages": "R4 Ch20 hlm.420–430; Ch24 hlm.499–525; R7 VIII Supplement §3 hlm.472–482",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII13.06": {
+      "chapter": "CII13",
+      "title": "Geometric/log/arctan series, endpoints, alternating errors, symmetric log acceleration",
+      "source_pages": "R7 VIII Supplement §3 hlm.472–482; R4 Ch20,24 hlm.420–441,499–525",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII13.07": {
+      "chapter": "CII13",
+      "title": "Generalized binomial proof via ODE/coefficient recurrence, radius and endpoint classification",
+      "source_pages": "R4 Ch23–24 hlm.471–525; R7 VIII Supplement §3 hlm.472–482",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII13.08": {
+      "chapter": "CII13",
+      "title": "Absolute product, reciprocal, composition/recenter local, power series identity boundary",
+      "source_pages": "R4 Ch24 hlm.499–525",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII13.09": {
+      "chapter": "CII13",
+      "title": "Abel endpoint theorem and Abel summation, Cauchy product limit boundary",
+      "source_pages": "R4 Ch24 hlm.499–525",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII13.10": {
+      "chapter": "CII13",
+      "title": "Sine infinite product convergence and Wallis deduction, exact identity vs heuristic/theorem",
+      "source_pages": "R7 VIII Supplement §3 hlm.472–482; R4 Ch19 hlm.388–398",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII13.11": {
+      "chapter": "CII13",
+      "title": "Asesmen power series radius, endpoints, operations, error and representation",
+      "source_pages": "R6 Ch13 hlm.283–304; R4 Ch24 hlm.499–525; R7 VIII Supplement §3 hlm.472–482",
+      "depth": "asesmen",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII14.01": {
+      "chapter": "CII14",
+      "title": "Polynomial integral device, derivative integers at endpoints and factorial domination",
+      "source_pages": "R4 Ch16 hlm.324–329",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII14.02": {
+      "chapter": "CII14",
+      "title": "Proof π² irrational via integral identity; polygon area recursion and Viète product",
+      "source_pages": "R4 Ch16 hlm.324–329",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII14.03": {
+      "chapter": "CII14",
+      "title": "Algebraic vs transcendental, elementary e irrational, Hermite integral scheme and factorial",
+      "source_pages": "R4 Ch21 hlm.442–451",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII14.04": {
+      "chapter": "CII14",
+      "title": "Detailed e transcendence proof prime choice, divisibility and shifted integral control",
+      "source_pages": "R4 Ch21 hlm.442–451",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII14.05": {
+      "chapter": "CII14",
+      "title": "Countability integers/rationals/algebraic, Cantor diagonal decimal, uncountable reals",
+      "source_pages": "R4 Ch21 hlm.442–451",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII14.06": {
+      "chapter": "CII14",
+      "title": "Liouville lower bound and explicit transcendental factorial decimal, proof",
+      "source_pages": "R4 Ch21 hlm.442–451",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII14.07": {
+      "chapter": "CII14",
+      "title": "Monotone discontinuities countable and convex derivative except countably, local extrema exercise families",
+      "source_pages": "R4 Ch21 hlm.442–451",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII14.08": {
+      "chapter": "CII14",
+      "title": "Legendre valuation log(n!), PNT heuristic, asymptotic derivative invalid and proof-vs-heuristic",
+      "source_pages": "R7 VIII Supplement §4 hlm.482–486",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII14.09": {
+      "chapter": "CII14",
+      "title": "Asesmen irrationality, transcendence, countability and heuristic boundaries",
+      "source_pages": "R4 Ch16,21 hlm.324–329,442–451; R7 VIII Supplement §4 hlm.482–486",
+      "depth": "asesmen",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII15.01": {
+      "chapter": "CII15",
+      "title": "Field axioms and characteristic, finite fields F2/F3/GF4 versus Z/4, ordered field limitations",
+      "source_pages": "R4 Ch28 hlm.581–587; LA11 field prasyarat",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII15.02": {
+      "chapter": "CII15",
+      "title": "Adjoining nonsquare root F(√a), inverse norms, char2 root caveat, quaternion division ring noncommutative",
+      "source_pages": "R4 Ch28 hlm.581–587",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII15.03": {
+      "chapter": "CII15",
+      "title": "Dedekind cut four properties, Q embedding, sqrt2 cut, total order and supremum union",
+      "source_pages": "R4 Ch29 hlm.588–600",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII15.04": {
+      "chapter": "CII15",
+      "title": "Cut addition/negative and additive crossing-grid proof, order preservation",
+      "source_pages": "R4 Ch29 hlm.588–600",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII15.05": {
+      "chapter": "CII15",
+      "title": "Positive multiplication cut and signed extension, inverse, distributive proof and mixed sign caveats",
+      "source_pages": "R4 Ch29 hlm.588–600",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII15.06": {
+      "chapter": "CII15",
+      "title": "Cauchy completion quotient, well-defined operations/inverse, positivity and completeness via diagonal",
+      "source_pages": "R4 Ch29 hlm.588–600",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII15.07": {
+      "chapter": "CII15",
+      "title": "Decimal construction not eventually nine, lex order, approaching/truncation and field operations",
+      "source_pages": "R4 Ch29 hlm.588–600",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII15.08": {
+      "chapter": "CII15",
+      "title": "Ordered field isomorphism existence uniqueness via Q dense, complete→Archimedean, rational bounds, structural invariance",
+      "source_pages": "R4 Ch30 hlm.601–606",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII15.09": {
+      "chapter": "CII15",
+      "title": "Asesmen field, construction/completeness and uniqueness proof",
+      "source_pages": "R4 Ch28–30 hlm.581–606",
+      "depth": "asesmen",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII16.01": {
+      "chapter": "CII16",
+      "title": "R^n domains, Cartesian/cylindrical/spherical coordinate chart and singular axes; graph, level set, partial slice",
+      "source_pages": "R6 Ch14 hlm.307–323; R5b §7.2 hlm.263–268; R3 XVI hlm.184–190",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII16.02": {
+      "chapter": "CII16",
+      "title": "Limit in several variables, paths vs all directions, continuity and counterexamples to partials imply differentiable",
+      "source_pages": "R6 Ch14 hlm.319–323; R5b §7.2 hlm.263–268; pengayaan rigorous",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII16.03": {
+      "chapter": "CII16",
+      "title": "Total derivative as linear map, Jacobian matrix, o(||h||), C¹ sufficient, partial vs total differential",
+      "source_pages": "R5b §7.2 hlm.263–268; R3 XVI hlm.184–190",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII16.04": {
+      "chapter": "CII16",
+      "title": "Gradient, directional derivative, tangent plane and radial examples (∇r, Δr off origin)",
+      "source_pages": "R3 XVI hlm.184–190; R5b §§7.1–7.3 hlm.254–276",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII16.05": {
+      "chapter": "CII16",
+      "title": "Chain rule multivariable matrix proof, composite variable dependence and implicit relations",
+      "source_pages": "R5b §7.2 hlm.263–268; R3 XVI hlm.184–190",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII16.06": {
+      "chapter": "CII16",
+      "title": "Mixed partial equality under C², nonexample under missing regularity",
+      "source_pages": "R3 XVI hlm.184–190; R5b §7.1 hlm.254–263",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII16.07": {
+      "chapter": "CII16",
+      "title": "Inverse function theorem C¹ and nonsingular Jacobian, local vs global, proof via contraction or bounds",
+      "source_pages": "R5b §7.2 hlm.263–268",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII16.08": {
+      "chapter": "CII16",
+      "title": "Implicit function theorem/regular level set and parameter graph, Jacobian rank",
+      "source_pages": "R5b §7.2,7.3 hlm.263–276; pengayaan from IFT",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII16.09": {
+      "chapter": "CII16",
+      "title": "Multivariate Taylor through line restriction, Hessian symmetry, little-o of norm²",
+      "source_pages": "R5b §7.1 hlm.254–263",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII16.10": {
+      "chapter": "CII16",
+      "title": "Second derivative test SPD/ND/indefinite, semidefinite inconclusive and local/global counterexample",
+      "source_pages": "R5b §7.1 hlm.254–263; R3 XII,XVI hlm.132–138,184–190",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII16.11": {
+      "chapter": "CII16",
+      "title": "Constrained optimization elimination, Lagrange multiplier regular hypersurface, boundary and compactness",
+      "source_pages": "R3 XVI hlm.184–190; R5b §7.1 hlm.254–263; pengayaan Lagrange",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII16.12": {
+      "chapter": "CII16",
+      "title": "Asesmen partial/total, Jacobian/IFT, chain, Taylor and optimization",
+      "source_pages": "R6 Ch14 hlm.307–323; R3 XVI hlm.184–190; R5b §§7.1–7.2 hlm.254–268",
+      "depth": "asesmen",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII17.01": {
+      "chapter": "CII17",
+      "title": "Double integral via partition/Riemann sums on rectangle, signed volume and Fubini continuous proof",
+      "source_pages": "R6 Ch14 hlm.323–326; R5b §7.2 hlm.263–268",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII17.02": {
+      "chapter": "CII17",
+      "title": "Iterated integrals variable limits/Type I-II regions and changing order, piecewise",
+      "source_pages": "R6 Ch14 hlm.323–326; R5b §7.2 hlm.263–268",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII17.03": {
+      "chapter": "CII17",
+      "title": "Triple integrals, region slicing and order/solid volume, cross sections earlier",
+      "source_pages": "R6 Ch14 hlm.323–326; R5b §7.2 hlm.263–268",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII17.04": {
+      "chapter": "CII17",
+      "title": "Jacobian change variables theorem rationale via linear approximation/volume, |det| and orientation",
+      "source_pages": "R5b §7.2 hlm.263–268",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII17.05": {
+      "chapter": "CII17",
+      "title": "Polar integration r dr dθ, sector/range, multiple coverage and radial integrals",
+      "source_pages": "R5b §7.2 hlm.263–268; R6 Ch14 hlm.314–326",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII17.06": {
+      "chapter": "CII17",
+      "title": "Cylindrical and spherical Jacobians with ρ,φ bounds and singularities",
+      "source_pages": "R5b §7.2 hlm.263–268; R6 Ch14 hlm.314–326",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII17.07": {
+      "chapter": "CII17",
+      "title": "Linear ellipsoid/cylinder/parallelogram transforms, density and normalization",
+      "source_pages": "R5b §7.2 hlm.263–268",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII17.08": {
+      "chapter": "CII17",
+      "title": "Improper multiple integral positive and exhaustion, Gaussian integral via polar and gamma half",
+      "source_pages": "R4 Ch19 hlm.388–398; R5b §7.2 hlm.263–268",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII17.09": {
+      "chapter": "CII17",
+      "title": "Volume intersection cylinders, weighted mass/centroid and region splitting",
+      "source_pages": "R4 Ch19 Appendix hlm.402–408; R6 Ch10,14 hlm.219–240,323–326",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII17.10": {
+      "chapter": "CII17",
+      "title": "Asesmen double/triple, Jacobian, region/density and Gaussian",
+      "source_pages": "R6 Ch14 hlm.323–326; R5b §7.2 hlm.263–268; R4 Ch19 hlm.388–408",
+      "depth": "asesmen",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII18.01": {
+      "chapter": "CII18",
+      "title": "Regular parametrized surface chart rank2, tangent plane cross product, orientation and chart transitions",
+      "source_pages": "R5b §7.3 hlm.268–276",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII18.02": {
+      "chapter": "CII18",
+      "title": "Coordinate examples sphere/torus/revolution/helicoid/Mercator, seam/pole & nonunique coordinates",
+      "source_pages": "R5b §7.3 hlm.268–276",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII18.03": {
+      "chapter": "CII18",
+      "title": "First fundamental form Gram metric E,F,G, positive definiteness, curve length on surface",
+      "source_pages": "R5b §7.4 hlm.276–284; LA08/13 prasyarat",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII18.04": {
+      "chapter": "CII18",
+      "title": "Angles and orthogonal coordinate iff F=0, conformal factor and Mercator/loxodrome caveats",
+      "source_pages": "R5b §7.4 hlm.276–284",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII18.05": {
+      "chapter": "CII18",
+      "title": "Surface area element sqrt(EG−F²), local parallelogram limit, injectivity/multiplicity and surface scalar integrals",
+      "source_pages": "R5b §7.4 hlm.276–284",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII18.06": {
+      "chapter": "CII18",
+      "title": "Second fundamental form L,M,N, normal displacement through second jet and oriented normal",
+      "source_pages": "R5b §7.5 hlm.284–291",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII18.07": {
+      "chapter": "CII18",
+      "title": "Normal curvature II/I and path independence given tangent direction, graph/revolution examples",
+      "source_pages": "R5b §7.5 hlm.284–291",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII18.08": {
+      "chapter": "CII18",
+      "title": "Principal curvatures/directions generalized symmetric eigenproblem relative I-metric; sign and repetition",
+      "source_pages": "R5b §§7.5–7.6 hlm.284–296; LA10/13 prasyarat",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII18.09": {
+      "chapter": "CII18",
+      "title": "Euler formula normal curvature and true orthogonality of directions, sphere/cylinder/plane",
+      "source_pages": "R5b §7.6 hlm.291–296",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII18.10": {
+      "chapter": "CII18",
+      "title": "Gaussian curvature determinant ratio, elliptic/hyperbolic/parabolic/flat/umbilic, orientation invariance",
+      "source_pages": "R5b §7.6 hlm.291–296",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII18.11": {
+      "chapter": "CII18",
+      "title": "Local graph quadratic model via IFT and physical tangent coordinates, torus sign/degenerate cases",
+      "source_pages": "R5b §7.6 hlm.291–296",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII18.12": {
+      "chapter": "CII18",
+      "title": "Asesmen regular surface, metric, area, second form and curvature",
+      "source_pages": "R5b §§7.3–7.6 hlm.268–296",
+      "depth": "asesmen",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII19.01": {
+      "chapter": "CII19",
+      "title": "Complex field construction, Cardano depressed cubic branch pairing and zero/repeated cases",
+      "source_pages": "R4 Ch25 hlm.526–540; PC10 prasyarat",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII19.02": {
+      "chapter": "CII19",
+      "title": "Nth roots and primitive roots unity, conjugation/real factors, complex plane loci and half-plane",
+      "source_pages": "R4 Ch25 hlm.526–540; PC10 prasyarat",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII19.03": {
+      "chapter": "CII19",
+      "title": "Complex limit and continuity componentwise/all paths, topology compact rectangle and extreme modulus",
+      "source_pages": "R4 Ch26 hlm.541–554",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII19.04": {
+      "chapter": "CII19",
+      "title": "Argument/root branches and no global continuous root even on circle, algebraic vs continuous choice",
+      "source_pages": "R4 Ch26 hlm.541–554",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII19.05": {
+      "chapter": "CII19",
+      "title": "Fundamental theorem algebra minimum modulus proof via coercivity and leading local term direction",
+      "source_pages": "R4 Ch26 hlm.541–554",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII19.06": {
+      "chapter": "CII19",
+      "title": "Real factorization and nonnegative polynomial sum of squares, Gauss–Lucas convex hull proof",
+      "source_pages": "R4 Ch26 hlm.541–554",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII19.07": {
+      "chapter": "CII19",
+      "title": "Complex derivative, conjugate non-differentiable, Cauchy–Riemann necessary and sufficient under real differentiability",
+      "source_pages": "R4 Ch26 hlm.541–554",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII19.08": {
+      "chapter": "CII19",
+      "title": "Derivative zero on connected domain constant, power/rational derivative and modulus counterexamples",
+      "source_pages": "R4 Ch26 hlm.541–554",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII19.09": {
+      "chapter": "CII19",
+      "title": "Asesmen complex algebra, branches, FTA and derivative",
+      "source_pages": "R4 Ch25–26 hlm.526–554",
+      "depth": "asesmen",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII20.01": {
+      "chapter": "CII20",
+      "title": "Complex sequences/series Cauchy, absolute comparison and componentwise convergence/rearrangement",
+      "source_pages": "R4 Ch27 hlm.555–560,567–571",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII20.02": {
+      "chapter": "CII20",
+      "title": "Power disks radius limsup proof/0/∞ and boundary cases, sparse coefficient ratio cautions",
+      "source_pages": "R4 Ch27 hlm.557–560,568–569",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII20.03": {
+      "chapter": "CII20",
+      "title": "Complex series derivative direct tail estimate, same radius, all derivatives and coefficient uniqueness, recenter radius bound",
+      "source_pages": "R4 Ch27 hlm.560–567",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII20.04": {
+      "chapter": "CII20",
+      "title": "Complex product/reciprocal/composition, analytic identity and singularity, holomorphic→analytic flagged theorem beyond proof scope",
+      "source_pages": "R4 Ch27 hlm.560–567",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII20.05": {
+      "chapter": "CII20",
+      "title": "Entire exp/sin/cos by series, addition formulas, imaginary-axis growth, Euler and range",
+      "source_pages": "R4 Ch27 hlm.563–571; R7 VIII Supplement §3 hlm.472–482",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII20.06": {
+      "chapter": "CII20",
+      "title": "Complex log and branch multivalued powers, rational/irrational exponents and exponent law failures",
+      "source_pages": "R4 Ch27 hlm.563–571",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII20.07": {
+      "chapter": "CII20",
+      "title": "Generating functions Fibonacci, trig finite sums/resonance, series composition/division examples",
+      "source_pages": "R4 Ch27 problems hlm.570–572",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII20.08": {
+      "chapter": "CII20",
+      "title": "Bernoulli numbers z/(e^z−1), parity/recurrence, cot/tan series and polynomial finite differences/Faulhaber",
+      "source_pages": "R4 Ch27 hlm.572–575",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII20.09": {
+      "chapter": "CII20",
+      "title": "Bernoulli polynomials, Euler–Maclaurin remainder via integral, periodic extension, not universal series convergence",
+      "source_pages": "R4 Ch27 hlm.575–578",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII20.10": {
+      "chapter": "CII20",
+      "title": "Stirling strong formula and Wallis normalization/remainder, relative asymptotic vs convergent expansion",
+      "source_pages": "R4 Ch27 hlm.575–578; R7 VIII Supplement §2–3 hlm.469–482",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII20.11": {
+      "chapter": "CII20",
+      "title": "Asesmen complex series, branches, generating functions and asymptotic",
+      "source_pages": "R4 Ch27 hlm.555–578; R7 VIII Supplement §2–3 hlm.469–482",
+      "depth": "asesmen",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII21.01": {
+      "chapter": "CII21",
+      "title": "ODE/PDE classification, order vs degree, linear/nonlinear and solution family/domain/IVP verification",
+      "source_pages": "R6 Ch15 hlm.327–340; R3 XXI hlm.235–248",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII21.02": {
+      "chapter": "CII21",
+      "title": "Separable vs autonomous, equilibria lost by division, implicit integrals/log abs and branch intervals",
+      "source_pages": "R6 Ch15 hlm.333–336; R3 XXI hlm.235–248",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII21.03": {
+      "chapter": "CII21",
+      "title": "First-order linear integrating factor derive, variable coefficients and isolated singularities, uniqueness interval",
+      "source_pages": "R6 Ch15 hlm.336–339; R3 XXI hlm.235–248",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII21.04": {
+      "chapter": "CII21",
+      "title": "Constant forcing equilibrium/transient and asymptotic only with sign condition, initial conditions",
+      "source_pages": "R3 XXI hlm.235–248; R6 Ch15 hlm.333–339",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII21.05": {
+      "chapter": "CII21",
+      "title": "Sinusoidal forcing via cyclic parts, phase and transient, resonance/zero parameter distinctions",
+      "source_pages": "R3 XXI hlm.239–242",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII21.06": {
+      "chapter": "CII21",
+      "title": "Exact differential Mdx+Ndy=0, mixed partial condition and rectangle/simply connected, potential",
+      "source_pages": "R3 XXI hlm.242–243; R3 XVI hlm.184–190",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII21.07": {
+      "chapter": "CII21",
+      "title": "Integrating factor μ(x) or μ(y) condition and singular domains",
+      "source_pages": "R3 XXI hlm.242–243",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII21.08": {
+      "chapter": "CII21",
+      "title": "Second order constant linear homogeneous, characteristic distinct/repeated/complex roots and IVP",
+      "source_pages": "R3 XXI hlm.244–246; R6 Ch15 hlm.327–340",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII21.09": {
+      "chapter": "CII21",
+      "title": "Harmonic/exp/hyperbolic solutions, conserved energy sign/turning points and damped discriminant",
+      "source_pages": "R3 XXI hlm.244–246",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII21.10": {
+      "chapter": "CII21",
+      "title": "Wave PDE d'Alembert characteristics ξ,η, chain proof, domain and initial data; classify not all PDE theory",
+      "source_pages": "R3 XVI,XXI hlm.184–190,246–248",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII21.11": {
+      "chapter": "CII21",
+      "title": "Asesmen scalar ODE, exactness, forcing, second order and wave",
+      "source_pages": "R6 Ch15 hlm.327–340; R3 XVI,XXI hlm.184–190,235–248",
+      "depth": "asesmen",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII22.01": {
+      "chapter": "CII22",
+      "title": "x′=Ax over real vectors, superposition, solution basis, initial value and independence constant",
+      "source_pages": "R5b §6.1 hlm.192–201",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII22.02": {
+      "chapter": "CII22",
+      "title": "Real distinct/repeated semisimple eigenmodes, symmetric and defective rank2, preimage family",
+      "source_pages": "R5b §6.1 hlm.192–201",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII22.03": {
+      "chapter": "CII22",
+      "title": "Complex realification Re/Im entire conjugate pair, sinusoidal/spiral/trace-det 2D stability",
+      "source_pages": "R5b §6.2 hlm.201–206",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII22.04": {
+      "chapter": "CII22",
+      "title": "Bounded ±∞ iff Re spectrum zero semisimple, skew 3D periodic, incommensurate frequencies and zero matrix",
+      "source_pages": "R5b §6.2 hlm.201–206",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII22.05": {
+      "chapter": "CII22",
+      "title": "Matrix exponential power series convergence absolute/compact-uniform and Frobenius I-term correction, termwise derivative",
+      "source_pages": "R5b §6.3 hlm.207–213; R4 Ch24 hlm.499–525",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII22.06": {
+      "chapter": "CII22",
+      "title": "Matrix exponential semigroup/inverse/commuting via Cauchy product; noncommuting counterexample",
+      "source_pages": "R5b §6.3 hlm.207–213",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII22.07": {
+      "chapter": "CII22",
+      "title": "Spectrum/determinant trace via Jordan, symmetric SPD, skew orthogonal, matrix sin and transpose",
+      "source_pages": "R5b §6.3 hlm.207–213",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII22.08": {
+      "chapter": "CII22",
+      "title": "Jordan exponential general chains, realification, asymptotic decays vs discrete criterion, rank3/4 cases",
+      "source_pages": "R5b §6.4 hlm.214–228; LA12 prasyarat",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII22.09": {
+      "chapter": "CII22",
+      "title": "Global IVP x=e^{A(t−t0)}x0 and uniqueness via inverse derivative product",
+      "source_pages": "R5b §§6.3–6.4 hlm.207–228",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII22.10": {
+      "chapter": "CII22",
+      "title": "Fundamental matrix normalized/arbitrary, propagator X(t)X(s)^−1, continuous-coefficient bridge and skew pairing",
+      "source_pages": "R5b §6.4 hlm.223–228",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII22.11": {
+      "chapter": "CII22",
+      "title": "Asesmen linear systems, series exp, Jordan and continuous stability",
+      "source_pages": "R5b §§6.1–6.4 hlm.192–228",
+      "depth": "asesmen",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII23.01": {
+      "chapter": "CII23",
+      "title": "Linear continuous A(t),f(t) on intervals, existence/uniqueness via Picard/integral factorial majorant",
+      "source_pages": "R5b §6.5 hlm.228–233; pengayaan rigorous",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII23.02": {
+      "chapter": "CII23",
+      "title": "Nonhomogeneous solution difference plus kernel, undetermined coefficients polynomial/exp/sine and resonance",
+      "source_pages": "R5b §6.5 hlm.228–233,240–242",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII23.03": {
+      "chapter": "CII23",
+      "title": "Variation of parameters/Duhamel derivation, propagator and verification initial values",
+      "source_pages": "R5b §6.5 hlm.228–233",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII23.04": {
+      "chapter": "CII23",
+      "title": "Wronskian Liouville via multilinearity without circular invertibility, trace/determinant",
+      "source_pages": "R5b §6.5 hlm.241–242",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII23.05": {
+      "chapter": "CII23",
+      "title": "Adjoint z′=−Aᵀz, inverse transpose fundamental, conserved pairing",
+      "source_pages": "R5b §6.5 hlm.242–243",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII23.06": {
+      "chapter": "CII23",
+      "title": "Periodic coeff/forcing, monodromy, phase similarity and affine fixed point",
+      "source_pages": "R5b §6.5 hlm.233–236",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII23.07": {
+      "chapter": "CII23",
+      "title": "Periodic Fredholm condition via adjoint integrals, singular cases and Massera restricted",
+      "source_pages": "R5b §6.5 hlm.233–236",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII23.08": {
+      "chapter": "CII23",
+      "title": "Floquet multiplier stability, semisimple unit circle and compact interpolation; factorization via complex matrix log as enrichment",
+      "source_pages": "R5b §6.5 hlm.233–236; LA12 recurrence prasyarat",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII23.09": {
+      "chapter": "CII23",
+      "title": "Hamiltonian Newton potential, canonical q,p, energy ∂tH, autonomous only",
+      "source_pages": "R5b §6.5 hlm.237–240",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII23.10": {
+      "chapter": "CII23",
+      "title": "Linear Hamiltonian JS, symplectic invariant XᵀJX=J, trace zero and determinant one",
+      "source_pages": "R5b §6.5 hlm.237–240,243",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII23.11": {
+      "chapter": "CII23",
+      "title": "Symplectic reciprocal/conjugate spectrum and multiplicity, bounded/unstable modes, energy caveat",
+      "source_pages": "R5b §6.5 hlm.237–240,243",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII23.12": {
+      "chapter": "CII23",
+      "title": "Asesmen nonhomogeneous, periodic/Fredholm/Floquet and Hamiltonian",
+      "source_pages": "R5b §6.5 hlm.228–243",
+      "depth": "asesmen",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII24.01": {
+      "chapter": "CII24",
+      "title": "Sintesis pemilihan teknik integral, aplikasi geometri, improper dan galat with explicit hypotheses",
+      "source_pages": "R6 Ch1–10 hlm.11–240; R4 Ch19 hlm.363–408; R3 XX–XXIII hlm.227–275",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII24.02": {
+      "chapter": "CII24",
+      "title": "Sintesis sequence/series/Taylor, analytic vs formal, multivariable/complex/ODE cross-links and proof boundaries",
+      "source_pages": "R6 Ch11–17 hlm.243–352; R4 Ch20–30 hlm.411–606; R5b Ch6–7 hlm.192–296; R7 VIII Supplement hlm.462–486",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII24.03": {
+      "chapter": "CII24",
+      "title": "Masalah rekreasional pursuit/regular polygon spiral, laju dan minimal path, Zeno dan time-reversal ambiguity (matematika tanpa komputasi)",
+      "source_pages": "R3 Appendix hlm.296–304; R5b §7.4 hlm.276–284",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII24.04": {
+      "chapter": "CII24",
+      "title": "Recreational limit/series paradox, stair-step arc vs uniform limit, fractal area/perimeter, attached cubes dan correction tetrahedron",
+      "source_pages": "R3 Appendix hlm.304–308; R4 Ch24 hlm.499–525",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII24.05": {
+      "chapter": "CII24",
+      "title": "Recreational extremum casebook, reflection/AM–GM/Heron/minimal route, constrained domain, isoperimetric as stated theorem and historic questions",
+      "source_pages": "R3 Appendix hlm.308–317; R3 XI,XVI hlm.116–131,184–190",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII24.06": {
+      "chapter": "CII24",
+      "title": "Recreational cylinder intersection/Cavalieri/cork, centroid, rolling cycloid/hypocycloid, area and geometric alternatives",
+      "source_pages": "R3 Appendix hlm.315–325; R4 Ch19 Appendix hlm.402–408",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII24.07": {
+      "chapter": "CII24",
+      "title": "Audit hipotesis, koreksi sumber dan remedi lintas bab; readiness vs mastery, review earlier domains",
+      "source_pages": "R6 Ch1–17 hlm.11–352; R4 Ch16–17,19–30 hlm.324–338,363–606; R3/R5b/R7 analisis lanjut",
+      "depth": "pendalaman",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    },
+    "CII24.08": {
+      "chapter": "CII24",
+      "title": "Evaluasi akhir seluruh Calculus II dengan derivation, applications, counterexamples and solutions",
+      "source_pages": "R6 Ch1–17 hlm.11–352; R4 Ch16–17,19–30 hlm.324–338,363–606; R3/R5b/R7 scopes actual",
+      "depth": "asesmen",
+      "source_status": "peta dari pembacaan aktual sumber; audit halaman dan keluarga latihan penuh sebelum menutup unit"
+    }
+  }
+}

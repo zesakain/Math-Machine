@@ -1,24 +1,43 @@
 # Calculus II
 
-**Prasyarat:** Calculus I dan Precalculus. Linear Algebra dipelajari terlebih dahulu dalam jalur ini untuk membantu aplikasi selanjutnya.
+**Prasyarat:** [Basic Math](../basic-math/README.md), [Precalculus](../precalculus/README.md), [Calculus I](../calculus-1/README.md) dan [Linear Algebra](../linear-algebra/README.md). Semua telah mencapai bukti naskah lengkap dan strict gate. Calculus II menuntaskan matematika lanjutan sesuai sumber pengguna, termasuk jembatan wajib Korman, tanpa memasukkan komputasi perangkat lunak.
 
-## Urutan bab yang direncanakan
+**CII-v1: 245 unit pedagogis dalam 24 bab, 15/245 unit telah memiliki bukti.** [Peta detail sumber, koreksi dan ledger](COVERAGE.md).
 
-1. Substitusi lanjutan dan strategi pemilihan variabel.
-2. Integration by parts, alasan dari aturan hasil kali.
-3. Integral trigonometrik, substitusi trigonometri dan domain.
-4. Pecahan parsial: faktorisasi, dekomposisi, integrasi.
-5. Aplikasi integral: luas, volume, panjang busur, kerja dan momen.
-6. Integral tak wajar, limit dan konvergensi.
-7. Barisan, deret, geometri, telescoping dan jumlah parsial.
-8. Uji konvergensi: perbandingan, integral, rasio, akar dan alternatif.
-9. Power series, radius/interval konvergensi, Taylor dan Maclaurin.
-10. Sisa Taylor, galat aproksimasi, diferensiasi/integrasi deret.
-11. Kurva parametrik dan polar; panjang lintasan dan koordinat.
-12. Pengantar yang dibatasi: persamaan diferensial dan kalkulus multivariabel, sebagai jembatan ke fase berikutnya, bukan spesialisasi komputasi.
+## Naskah terbit
 
-**Rujukan utama:** R6 Mark Zegarelli, *Calculus II For Dummies*; R3 *Calculus Made Easy* dan R4 Spivak untuk intuisi serta ketelitian. [Register referensi](../../REFERENCES.md).
+- [CII 1.1 A — Kuadratur, galat dan kesiapan](ch01-01a-quadrature.md)
+- [CII 1.1 B — Evaluasi integratif kuadratur](ch01-01b-mastery.md)
+- [CII 2.1 A — Strategi antiturunan dan substitusi](ch02-01a-substitution-strategy.md)
+- [CII 2.1 B — Invers, batas tentu dan substitusi berantai](ch02-01b-inverse-definite-substitution.md)
+- [CII 2.1 C — Evaluasi integratif substitusi](ch02-01c-mastery.md)
+- **Berikutnya:** CII 3.1 — Integrasi parsial dan reduksi.
 
-**Gerbang penguasaan:** pilih teknik integral tanpa petunjuk, uji konvergensi dengan syarat tepat, turunkan aproksimasi Taylor, nyatakan domain dan galat.
+## Urutan bab
 
-Belum ada bab lengkap di domain ini.
+- **CII01** — Kuadratur, galat dan kesiapan Calculus II (6 unit)
+- **CII02** — Strategi antiturunan dan substitusi lanjutan (9 unit)
+- **CII03** — Integrasi parsial dan reduksi (9 unit)
+- **CII04** — Integral trigonometri, trig substitution dan hiperbolik (10 unit)
+- **CII05** — Rasional, pecahan parsial dan rasionalisasi (9 unit)
+- **CII06** — Integral tak wajar, konvergensi dan integral khusus (12 unit)
+- **CII07** — Aplikasi integral: luas, volume dan permukaan revolusi (10 unit)
+- **CII08** — Kurva parametrik, panjang, kelengkungan dan orbit (12 unit)
+- **CII09** — Barisan takhingga dan kelengkapan (9 unit)
+- **CII10** — Deret numerik dan uji konvergensi (15 unit)
+- **CII11** — Taylor polinomial, aproksimasi dan galat (10 unit)
+- **CII12** — Konvergensi seragam dan pertukaran limit (9 unit)
+- **CII13** — Power series real dan fungsi analitik (11 unit)
+- **CII14** — Irasionalitas, transendensi dan batas heuristik (9 unit)
+- **CII15** — Lapangan dan konstruksi bilangan real (9 unit)
+- **CII16** — Kalkulus multivariabel: turunan, Hessian dan fungsi invers (12 unit)
+- **CII17** — Integral berganda dan perubahan koordinat (10 unit)
+- **CII18** — Permukaan, metric, integral permukaan dan kelengkungan (12 unit)
+- **CII19** — Bilangan kompleks lanjutan dan fungsi kompleks (9 unit)
+- **CII20** — Deret kompleks, fungsi elementer dan asimtotik (11 unit)
+- **CII21** — Persamaan diferensial skalar dan pengantar PDE (11 unit)
+- **CII22** — Sistem diferensial linear homogen dan matrix exponential (11 unit)
+- **CII23** — Sistem berubah koefisien, periodik dan Hamiltonian (12 unit)
+- **CII24** — Sintesis Calculus II dan gerbang akhir (8 unit)
+
+[Register referensi](../../REFERENCES.md). Peta memisahkan review prasyarat, karya orisinal dan jembatan analisis lanjutan. Setiap perubahan status memerlukan pemeriksaan sumber aktual, derivasi, contoh, latihan/solusi, serta gerbang rendering MathJax. Tidak ada penghitungan ulang materi yang sudah dikuasai di domain terdahulu. Gerbang akhir memeriksa semua 24 kelompok; buku selesai bukan berarti pembaca sudah lulus.
