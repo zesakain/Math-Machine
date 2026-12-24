@@ -2,7 +2,7 @@
 
 **Prasyarat:** [Basic Math](../basic-math/README.md), [Precalculus](../precalculus/README.md), [Calculus I](../calculus-1/README.md) dan [Linear Algebra](../linear-algebra/README.md). Semua telah mencapai bukti naskah lengkap dan strict gate. Calculus II menuntaskan matematika lanjutan sesuai sumber pengguna, termasuk jembatan wajib Korman, tanpa memasukkan komputasi perangkat lunak.
 
-**CII-v1: 245 unit pedagogis dalam 24 bab, 43/245 unit telah memiliki bukti.** [Peta detail sumber, koreksi dan ledger](COVERAGE.md).
+**CII-v1: 245 unit pedagogis dalam 24 bab, 65/245 unit telah memiliki bukti.** [Peta detail sumber, koreksi dan ledger](COVERAGE.md).
 
 ## Naskah terbit
 
@@ -20,7 +20,14 @@
 - [CII 5.1 A — Fungsi rasional, faktor linear dan bukti dekomposisi](ch05-01a-rational-linear-factors.md)
 - [CII 5.1 B — Faktor kuadratik, reduksi dan rasionalisasi](ch05-01b-rational-quadratic-factors.md)
 - [CII 5.1 C — Evaluasi integratif pecahan parsial](ch05-01c-mastery.md)
-- **Berikutnya:** CII 6.1 — Integral tak wajar, konvergensi dan integral khusus.
+- [CII 6.1 A — Integral tak wajar, comparison dan osilasi](ch06-01a-improper-convergence.md)
+- [CII 6.1 B — Weighted mean, kernel, log sinus dan Gamma](ch06-01b-weighted-gamma.md)
+- [CII 6.1 C — Frullani, Wallis dan perubahan parameter](ch06-01c-frullani-wallis.md)
+- [CII 6.1 D — Evaluasi integratif improper](ch06-01d-mastery.md)
+- [CII 7.1 A — Luas, penampang, disk/washer dan shell](ch07-01a-area-volume.md)
+- [CII 7.1 B — Permukaan revolusi, centroid dan kerja berbobot](ch07-01b-revolution-centroid.md)
+- [CII 7.1 C — Evaluasi integratif aplikasi integral](ch07-01c-mastery.md)
+- **Berikutnya:** CII 8.1 — Kurva, arclength, curvature dan orbit.
 
 ## Urutan bab
 

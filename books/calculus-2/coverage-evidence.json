@@ -515,5 +515,263 @@
     ],
     "audit": "Actual R6 Ch8 pp173–194, R4 Ch19 pp363–388, R3 XIII and XX pp139–149,227–234. 24+4 cumulative solved examples including long division and uniqueness proof, linear/quadratic repeated and mixed, improper singular and rationalizing cases. Exact algebra/derivative checks.",
     "assessment": "24+4 original practice/evaluation questions with separate full solutions; exact checks."
+  },
+  "CII06.01": {
+    "source_pages": "R6 Ch9 hlm.197–204; R4 Ch19 hlm.388–398",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch06-01a-improper-convergence.md",
+        "heading": "CII06.01 — Ujung tak berhingga dan limit independen"
+      }
+    ],
+    "audit": "Actual R6 Ch9 pp197–204, R4 Ch19 pp388–398 and Ch23 pp471–482,494. Independent endpoint limits/PV, extended infinity vs oscillation, peak counterexample f→0 not necessary, Cauchy criterion, p-test, comparison directions, abs/conditional, Dirichlet and sin/x tail/absolute divergence, finite singular oscillatory substitution. All examples and solutions original.",
+    "assessment": "50+10 original practice/evaluation questions with separate full solutions; exact checks."
+  },
+  "CII06.02": {
+    "source_pages": "R6 Ch9 hlm.199–204; R4 Ch19 hlm.388–398",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch06-01a-improper-convergence.md",
+        "heading": "CII06.02 — Ujung singular, pemisahan internal dan uji pangkat"
+      }
+    ],
+    "audit": "Actual R6 Ch9 pp197–204, R4 Ch19 pp388–398 and Ch23 pp471–482,494. Independent endpoint limits/PV, extended infinity vs oscillation, peak counterexample f→0 not necessary, Cauchy criterion, p-test, comparison directions, abs/conditional, Dirichlet and sin/x tail/absolute divergence, finite singular oscillatory substitution. All examples and solutions original.",
+    "assessment": "50+10 original practice/evaluation questions with separate full solutions; exact checks."
+  },
+  "CII06.03": {
+    "source_pages": "R6 Ch9 hlm.199–204; R4 Ch19 hlm.388–398; Ch23 hlm.471–498",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch06-01a-improper-convergence.md",
+        "heading": "CII06.03 — Uji perbandingan, absolut dan kondisional"
+      }
+    ],
+    "audit": "Actual R6 Ch9 pp197–204, R4 Ch19 pp388–398 and Ch23 pp471–482,494. Independent endpoint limits/PV, extended infinity vs oscillation, peak counterexample f→0 not necessary, Cauchy criterion, p-test, comparison directions, abs/conditional, Dirichlet and sin/x tail/absolute divergence, finite singular oscillatory substitution. All examples and solutions original.",
+    "assessment": "50+10 original practice/evaluation questions with separate full solutions; exact checks."
+  },
+  "CII06.04": {
+    "source_pages": "R4 Ch19 hlm.388–398; Ch23 hlm.471–498",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch06-01a-improper-convergence.md",
+        "heading": "CII06.04 — Osilasi, Dirichlet dan batas ekor"
+      }
+    ],
+    "audit": "Actual R6 Ch9 pp197–204, R4 Ch19 pp388–398 and Ch23 pp471–482,494. Independent endpoint limits/PV, extended infinity vs oscillation, peak counterexample f→0 not necessary, Cauchy criterion, p-test, comparison directions, abs/conditional, Dirichlet and sin/x tail/absolute divergence, finite singular oscillatory substitution. All examples and solutions original.",
+    "assessment": "50+10 original practice/evaluation questions with separate full solutions; exact checks."
+  },
+  "CII06.05": {
+    "source_pages": "R4 Ch19 hlm.388–398; Ch23 hlm.471–498",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch06-01b-weighted-gamma.md",
+        "heading": "Teorema nilai rata-rata kedua dan penjumlahan Abel (CII06.05)"
+      }
+    ],
+    "audit": "Actual R4 Ch19 pp389,391–394,397–398, Ch23 pp495–496, Ch24 pp499–506,520,522–525 and Ch21 pp442–451. Second weighted MVT smooth+finite Abel proof including jumps/Riemann integrable, Dirichlet tail, compact/Cauchy kernels normalization and uniform tails, log-sin convergence and exact symmetry, Gamma convergence/factorial/scaling, continuity/log-convexity local tails. Gamma half pending Gaussian; theorem stated not pretended. Source family checked.",
+    "assessment": "50+10 original practice/evaluation questions with separate full solutions; exact checks."
+  },
+  "CII06.06": {
+    "source_pages": "R4 Ch19 hlm.388–398; Ch24 hlm.499–525",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch06-01b-weighted-gamma.md",
+        "heading": "Kernel pemusat dan limit integral berbobot (CII06.06)"
+      }
+    ],
+    "audit": "Actual R4 Ch19 pp389,391–394,397–398, Ch23 pp495–496, Ch24 pp499–506,520,522–525 and Ch21 pp442–451. Second weighted MVT smooth+finite Abel proof including jumps/Riemann integrable, Dirichlet tail, compact/Cauchy kernels normalization and uniform tails, log-sin convergence and exact symmetry, Gamma convergence/factorial/scaling, continuity/log-convexity local tails. Gamma half pending Gaussian; theorem stated not pretended. Source family checked.",
+    "assessment": "50+10 original practice/evaluation questions with separate full solutions; exact checks."
+  },
+  "CII06.07": {
+    "source_pages": "R4 Ch19 hlm.388–398",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch06-01b-weighted-gamma.md",
+        "heading": "Integral tak wajar logaritma sinus (CII06.07)"
+      }
+    ],
+    "audit": "Actual R4 Ch19 pp389,391–394,397–398, Ch23 pp495–496, Ch24 pp499–506,520,522–525 and Ch21 pp442–451. Second weighted MVT smooth+finite Abel proof including jumps/Riemann integrable, Dirichlet tail, compact/Cauchy kernels normalization and uniform tails, log-sin convergence and exact symmetry, Gamma convergence/factorial/scaling, continuity/log-convexity local tails. Gamma half pending Gaussian; theorem stated not pretended. Source family checked.",
+    "assessment": "50+10 original practice/evaluation questions with separate full solutions; exact checks."
+  },
+  "CII06.08": {
+    "source_pages": "R4 Ch19 hlm.388–398; Ch21 hlm.442–451",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch06-01b-weighted-gamma.md",
+        "heading": "Fungsi Gamma: interpolasi faktorial melalui integral (CII06.08)"
+      }
+    ],
+    "audit": "Actual R4 Ch19 pp389,391–394,397–398, Ch23 pp495–496, Ch24 pp499–506,520,522–525 and Ch21 pp442–451. Second weighted MVT smooth+finite Abel proof including jumps/Riemann integrable, Dirichlet tail, compact/Cauchy kernels normalization and uniform tails, log-sin convergence and exact symmetry, Gamma convergence/factorial/scaling, continuity/log-convexity local tails. Gamma half pending Gaussian; theorem stated not pretended. Source family checked.",
+    "assessment": "50+10 original practice/evaluation questions with separate full solutions; exact checks."
+  },
+  "CII06.09": {
+    "source_pages": "R4 Ch19 hlm.388–398",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch06-01c-frullani-wallis.md",
+        "heading": "9. Integral Frullani"
+      }
+    ],
+    "audit": "Actual R4 Ch19 pp388–398, R6 Ch9 pp197–204, R7 VIII Supplement §3 p482 actual. Frullani independent endpoints and cutoff log scaling error with exact proof, convergent-tail alternate, Wallis recurrence/product and finite error/factorial, improper parts/substitution, damped parameter limit uniform tails/sinc exact value and sin²/x², counterexamples. Gaussian and Stirling full proof deferred.",
+    "assessment": "50+10 original practice/evaluation questions with separate full solutions; exact checks."
+  },
+  "CII06.10": {
+    "source_pages": "R4 Ch19 hlm.388–398; Ch27 hlm.575–578; R7 VIII Supplement §3 hlm.472–482",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch06-01c-frullani-wallis.md",
+        "heading": "10. Integrasi pangkat sinus dan produk Wallis"
+      }
+    ],
+    "audit": "Actual R4 Ch19 pp388–398, R6 Ch9 pp197–204, R7 VIII Supplement §3 p482 actual. Frullani independent endpoints and cutoff log scaling error with exact proof, convergent-tail alternate, Wallis recurrence/product and finite error/factorial, improper parts/substitution, damped parameter limit uniform tails/sinc exact value and sin²/x², counterexamples. Gaussian and Stirling full proof deferred.",
+    "assessment": "50+10 original practice/evaluation questions with separate full solutions; exact checks."
+  },
+  "CII06.11": {
+    "source_pages": "R4 Ch19 hlm.388–398; R6 Ch9 hlm.197–204",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch06-01c-frullani-wallis.md",
+        "heading": "11. Integrasi parsial tak wajar, substitusi dan perubahan parameter"
+      }
+    ],
+    "audit": "Actual R4 Ch19 pp388–398, R6 Ch9 pp197–204, R7 VIII Supplement §3 p482 actual. Frullani independent endpoints and cutoff log scaling error with exact proof, convergent-tail alternate, Wallis recurrence/product and finite error/factorial, improper parts/substitution, damped parameter limit uniform tails/sinc exact value and sin²/x², counterexamples. Gaussian and Stirling full proof deferred.",
+    "assessment": "50+10 original practice/evaluation questions with separate full solutions; exact checks."
+  },
+  "CII06.12": {
+    "source_pages": "R6 Ch9 hlm.197–204; R4 Ch19 hlm.388–398",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch06-01d-mastery.md",
+        "heading": "2. Soal utama"
+      },
+      {
+        "path": "books/calculus-2/ch06-01d-mastery.md",
+        "heading": "3. Tantangan opsional"
+      },
+      {
+        "path": "books/calculus-2/ch06-01d-mastery.md",
+        "heading": "9. Gerbang penguasaan dan kredit"
+      }
+    ],
+    "audit": "Actual R6 Ch9 pp197–204, R4 Ch19 pp388–398/Ch21 pp442–451/Ch23 pp471–498 and R7 VIII Supplement §3 p482; cumulative 24+4 solved p-test, comparison/Cauchy, weighted/Abel, kernels, log sine, Gamma, Frullani and Wallis. Exact arithmetic and proof conditions checked.",
+    "assessment": "24+4 original practice/evaluation questions with separate full solutions; exact checks."
+  },
+  "CII07.01": {
+    "source_pages": "R6 Ch9 hlm.204–214; R4 Ch19 hlm.388–408",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch07-01a-area-volume.md",
+        "heading": "CII07.01 — Luas antara kurva: pilih irisan, bukan sekadar tanda"
+      }
+    ],
+    "audit": "Actual R6 Ch9 pp204–214/Ch10 pp219–240, R4 Ch13 P24 p277 and Ch19 Appendix pp402–408. Piecewise areas and |integral| caveat, polar sector squeeze and nonrepeat/orientation, variable cross-section Jordan box inner/outer proof, disk/washer arbitrary axis/radial overlap, shell annulus squeeze, duplicate radius union, disk-shell equality substitution/parts. Actual source families and corrections.",
+    "assessment": "50+10 original practice/evaluation questions with separate full solutions; exact checks."
+  },
+  "CII07.02": {
+    "source_pages": "R4 Ch13 P24 hlm.253–281, Ch19 hlm.388–408; R6 Ch2 hlm.50–51",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch07-01a-area-volume.md",
+        "heading": "CII07.02 — Luas polar: sektor, arah, dan penghitungan ganda"
+      }
+    ],
+    "audit": "Actual R6 Ch9 pp204–214/Ch10 pp219–240, R4 Ch13 P24 p277 and Ch19 Appendix pp402–408. Piecewise areas and |integral| caveat, polar sector squeeze and nonrepeat/orientation, variable cross-section Jordan box inner/outer proof, disk/washer arbitrary axis/radial overlap, shell annulus squeeze, duplicate radius union, disk-shell equality substitution/parts. Actual source families and corrections.",
+    "assessment": "50+10 original practice/evaluation questions with separate full solutions; exact checks."
+  },
+  "CII07.03": {
+    "source_pages": "R6 Ch10 hlm.219–226; R4 Ch19 Appendix hlm.402–408",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch07-01a-area-volume.md",
+        "heading": "CII07.03 — Volume dengan irisan penampang"
+      }
+    ],
+    "audit": "Actual R6 Ch9 pp204–214/Ch10 pp219–240, R4 Ch13 P24 p277 and Ch19 Appendix pp402–408. Piecewise areas and |integral| caveat, polar sector squeeze and nonrepeat/orientation, variable cross-section Jordan box inner/outer proof, disk/washer arbitrary axis/radial overlap, shell annulus squeeze, duplicate radius union, disk-shell equality substitution/parts. Actual source families and corrections.",
+    "assessment": "50+10 original practice/evaluation questions with separate full solutions; exact checks."
+  },
+  "CII07.04": {
+    "source_pages": "R6 Ch10 hlm.226–234; R4 Ch19 Appendix hlm.402–408",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch07-01a-area-volume.md",
+        "heading": "CII07.04 — Disk dan washer: radius adalah jarak"
+      }
+    ],
+    "audit": "Actual R6 Ch9 pp204–214/Ch10 pp219–240, R4 Ch13 P24 p277 and Ch19 Appendix pp402–408. Piecewise areas and |integral| caveat, polar sector squeeze and nonrepeat/orientation, variable cross-section Jordan box inner/outer proof, disk/washer arbitrary axis/radial overlap, shell annulus squeeze, duplicate radius union, disk-shell equality substitution/parts. Actual source families and corrections.",
+    "assessment": "50+10 original practice/evaluation questions with separate full solutions; exact checks."
+  },
+  "CII07.05": {
+    "source_pages": "R6 Ch10 hlm.234–240; R4 Ch19 Appendix hlm.402–408",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch07-01a-area-volume.md",
+        "heading": "CII07.05 — Metode kulit silinder: keliling kali tinggi kali tebal"
+      }
+    ],
+    "audit": "Actual R6 Ch9 pp204–214/Ch10 pp219–240, R4 Ch13 P24 p277 and Ch19 Appendix pp402–408. Piecewise areas and |integral| caveat, polar sector squeeze and nonrepeat/orientation, variable cross-section Jordan box inner/outer proof, disk/washer arbitrary axis/radial overlap, shell annulus squeeze, duplicate radius union, disk-shell equality substitution/parts. Actual source families and corrections.",
+    "assessment": "50+10 original practice/evaluation questions with separate full solutions; exact checks."
+  },
+  "CII07.06": {
+    "source_pages": "R4 Ch19 Appendix hlm.402–408; R6 Ch10 hlm.219–240",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch07-01b-revolution-centroid.md",
+        "heading": "6. Kesetaraan metode cakram dan selimut silinder"
+      }
+    ],
+    "audit": "Actual R4 Ch19 Appendix pp402–408, R6 Ch10 pp219–240 full, R7 VIII Supplement §1 pp462–468 actual OCR. Disk/shell equivalence with inverse and overlap, ellipsoid/torus/napkin ring/crossed cylinders/triangle slices, frustum limit and multiplicity/caps, sphere/zone/ellipsoid surfaces, horn p-family and paint caveat, work/pumping and mass centroid/Pappus condition.",
+    "assessment": "52+10 original practice/evaluation questions with separate full solutions; exact checks."
+  },
+  "CII07.07": {
+    "source_pages": "R6 Ch10 hlm.229–230; R4 Ch19 Appendix hlm.402–408",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch07-01b-revolution-centroid.md",
+        "heading": "7. Luas permukaan hasil putaran"
+      }
+    ],
+    "audit": "Actual R4 Ch19 Appendix pp402–408, R6 Ch10 pp219–240 full, R7 VIII Supplement §1 pp462–468 actual OCR. Disk/shell equivalence with inverse and overlap, ellipsoid/torus/napkin ring/crossed cylinders/triangle slices, frustum limit and multiplicity/caps, sphere/zone/ellipsoid surfaces, horn p-family and paint caveat, work/pumping and mass centroid/Pappus condition.",
+    "assessment": "52+10 original practice/evaluation questions with separate full solutions; exact checks."
+  },
+  "CII07.08": {
+    "source_pages": "R4 Ch19 Appendix hlm.402–408",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch07-01b-revolution-centroid.md",
+        "heading": "8. Bola, zona, elipsoid dan terompet tak hingga"
+      }
+    ],
+    "audit": "Actual R4 Ch19 Appendix pp402–408, R6 Ch10 pp219–240 full, R7 VIII Supplement §1 pp462–468 actual OCR. Disk/shell equivalence with inverse and overlap, ellipsoid/torus/napkin ring/crossed cylinders/triangle slices, frustum limit and multiplicity/caps, sphere/zone/ellipsoid surfaces, horn p-family and paint caveat, work/pumping and mass centroid/Pappus condition.",
+    "assessment": "52+10 original practice/evaluation questions with separate full solutions; exact checks."
+  },
+  "CII07.09": {
+    "source_pages": "R7 VIII Supplement §1 hlm.462–468; R6 Ch9–10 hlm.197–240; CI11 prasyarat",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch07-01b-revolution-centroid.md",
+        "heading": "9. Kerja berbobot, momen dan pusat massa"
+      }
+    ],
+    "audit": "Actual R4 Ch19 Appendix pp402–408, R6 Ch10 pp219–240 full, R7 VIII Supplement §1 pp462–468 actual OCR. Disk/shell equivalence with inverse and overlap, ellipsoid/torus/napkin ring/crossed cylinders/triangle slices, frustum limit and multiplicity/caps, sphere/zone/ellipsoid surfaces, horn p-family and paint caveat, work/pumping and mass centroid/Pappus condition.",
+    "assessment": "52+10 original practice/evaluation questions with separate full solutions; exact checks."
+  },
+  "CII07.10": {
+    "source_pages": "R6 Ch9–10 hlm.197–240; R4 Ch19 Appendix hlm.402–408; R7 VIII Supplement §1 hlm.462–468",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch07-01c-mastery.md",
+        "heading": "2. Soal utama"
+      },
+      {
+        "path": "books/calculus-2/ch07-01c-mastery.md",
+        "heading": "3. Tantangan opsional"
+      },
+      {
+        "path": "books/calculus-2/ch07-01c-mastery.md",
+        "heading": "9. Gerbang penguasaan dan kredit"
+      }
+    ],
+    "audit": "Actual R6 Ch9–10 pp204–240, R4 Ch13 polar area/Ch19 Appendix pp402–408 and R7 VIII Supplement §1 pp462–468. Cumulative 24+4 solved source types, exact area/volume/centroid/units, washer vs shell overlaps, frustum proof conditions, sphere zone/horn and Cavalieri. Finite regular region scope; Fubini later.",
+    "assessment": "24+4 original practice/evaluation questions with separate full solutions; exact checks."
   }
 }

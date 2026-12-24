@@ -1,6 +1,6 @@
 # Peta cakupan Calculus II
 
-**CII-v1 — 245 unit pedagogis dalam 24 bab; 43/245 unit telah memiliki bukti naskah.**
+**CII-v1 — 245 unit pedagogis dalam 24 bab; 65/245 unit telah memiliki bukti naskah.**
 
 Penyebut dibekukan dari lingkup yang dipetakan melalui pembacaan halaman sumber aktual, bukan dari jumlah halaman, jumlah soal, atau target persentase. Satu unit adalah kelompok konsep, metode, pembuktian, keluarga latihan dan kasus batas yang berbeda. Setiap unit terbit membutuhkan pembacaan lengkap halaman yang relevan, uraian orisinal, contoh/noncontoh, latihan dan solusi, lalu pemeriksaan bukti. Peta ini tidak menyatakan bahwa seluruh teks yang dipetakan telah selesai ditulis atau diaudit semantik. Beberapa bab R4 yang dicross-check melalui bagian aktual (20,22–24) memerlukan pembacaan penuh latihan saat unit ditutup.
 
@@ -36,8 +36,8 @@ Ini merupakan satu domain akhir matematika dari lima domain yang diminta. Lingku
 | CII03 — Integrasi parsial dan reduksi | 9 | 9 | 0 |
 | CII04 — Integral trigonometri, trig substitution dan hiperbolik | 10 | 10 | 0 |
 | CII05 — Rasional, pecahan parsial dan rasionalisasi | 9 | 9 | 0 |
-| CII06 — Integral tak wajar, konvergensi dan integral khusus | 12 | 0 | 12 |
-| CII07 — Aplikasi integral: luas, volume dan permukaan revolusi | 10 | 0 | 10 |
+| CII06 — Integral tak wajar, konvergensi dan integral khusus | 12 | 12 | 0 |
+| CII07 — Aplikasi integral: luas, volume dan permukaan revolusi | 10 | 10 | 0 |
 | CII08 — Kurva parametrik, panjang, kelengkungan dan orbit | 12 | 0 | 12 |
 | CII09 — Barisan takhingga dan kelengkapan | 9 | 0 | 9 |
 | CII10 — Deret numerik dan uji konvergensi | 15 | 0 | 15 |
@@ -55,7 +55,7 @@ Ini merupakan satu domain akhir matematika dari lima domain yang diminta. Lingku
 | CII22 — Sistem diferensial linear homogen dan matrix exponential | 11 | 0 | 11 |
 | CII23 — Sistem berubah koefisien, periodik dan Hamiltonian | 12 | 0 | 12 |
 | CII24 — Sintesis Calculus II dan gerbang akhir | 8 | 0 | 8 |
-| **Total** | **245** | **43** | **202** |
+| **Total** | **245** | **65** | **180** |
 
 ## Rincian unit
 
@@ -133,33 +133,33 @@ Tingkat **pendalaman** berarti konsep/metode/pembuktian baru atau aplikasi subst
 
 | ID | Sasaran | Tingkat | Sumber cetak | Status |
 |---|---|---|---|---|
-| CII06.01 | Improper di ±∞ satu/dua endpoint, setiap limit independen dan nilai extended vs DNE | pendalaman | R6 Ch9 hlm.197–204; R4 Ch19 hlm.388–398 | Terbuka |
-| CII06.02 | Endpoint singular/internal split, tidak ada principal-value cancellation, p-test dekat nol vs ∞ | pendalaman | R6 Ch9 hlm.199–204; R4 Ch19 hlm.388–398 | Terbuka |
-| CII06.03 | Comparison integral positive, limit comparison dan convergence absolut/conditional | pendalaman | R6 Ch9 hlm.199–204; R4 Ch19 hlm.388–398; Ch23 hlm.471–498 | Terbuka |
-| CII06.04 | Integral osilasi sin x/x, Dirichlet/parts dengan boundary, convergence vs absolute | pendalaman | R4 Ch19 hlm.388–398; Ch23 hlm.471–498 | Terbuka |
-| CII06.05 | Weighted mean value theorem kedua dan finite Abel summation, monotone weights | pendalaman | R4 Ch19 hlm.388–398; Ch23 hlm.471–498 | Terbuka |
-| CII06.06 | Approximating identity compact/noncompact, limit under integral dengan estimasi dan counterexample | pendalaman | R4 Ch19 hlm.388–398; Ch24 hlm.499–525 | Terbuka |
-| CII06.07 | Integral refleksi/simetri dan log sin, double-angle/trig improper | pendalaman | R4 Ch19 hlm.388–398 | Terbuka |
-| CII06.08 | Gamma integral convergence, recurrence dan factorial, special values dengan prasyarat | pendalaman | R4 Ch19 hlm.388–398; Ch21 hlm.442–451 | Terbuka |
-| CII06.09 | Frullani dengan hipotesis endpoint/regularity dan pembuktian limit | pendalaman | R4 Ch19 hlm.388–398 | Terbuka |
-| CII06.10 | Wallis integrals/product dan bounds, hubung factorial asymptotics | pendalaman | R4 Ch19 hlm.388–398; Ch27 hlm.575–578; R7 VIII Supplement §3 hlm.472–482 | Terbuka |
-| CII06.11 | Improper parts, substitution dengan limit, integral parameter; Gaussian hanya setelah integrasi ganda | pendalaman | R4 Ch19 hlm.388–398; R6 Ch9 hlm.197–204 | Terbuka |
-| CII06.12 | Asesmen konvergensi, osilasi, singularitas, integral khusus dan hipotesis | asesmen | R6 Ch9 hlm.197–204; R4 Ch19 hlm.388–398 | Terbuka |
+| CII06.01 | Improper di ±∞ satu/dua endpoint, setiap limit independen dan nilai extended vs DNE | pendalaman | R6 Ch9 hlm.197–204; R4 Ch19 hlm.388–398 | Terbit: [CII06 A](ch06-01a-improper-convergence.md) |
+| CII06.02 | Endpoint singular/internal split, tidak ada principal-value cancellation, p-test dekat nol vs ∞ | pendalaman | R6 Ch9 hlm.199–204; R4 Ch19 hlm.388–398 | Terbit: [CII06 A](ch06-01a-improper-convergence.md) |
+| CII06.03 | Comparison integral positive, limit comparison dan convergence absolut/conditional | pendalaman | R6 Ch9 hlm.199–204; R4 Ch19 hlm.388–398; Ch23 hlm.471–498 | Terbit: [CII06 A](ch06-01a-improper-convergence.md) |
+| CII06.04 | Integral osilasi sin x/x, Dirichlet/parts dengan boundary, convergence vs absolute | pendalaman | R4 Ch19 hlm.388–398; Ch23 hlm.471–498 | Terbit: [CII06 A](ch06-01a-improper-convergence.md) |
+| CII06.05 | Weighted mean value theorem kedua dan finite Abel summation, monotone weights | pendalaman | R4 Ch19 hlm.388–398; Ch23 hlm.471–498 | Terbit: [CII06 B](ch06-01b-weighted-gamma.md) |
+| CII06.06 | Approximating identity compact/noncompact, limit under integral dengan estimasi dan counterexample | pendalaman | R4 Ch19 hlm.388–398; Ch24 hlm.499–525 | Terbit: [CII06 B](ch06-01b-weighted-gamma.md) |
+| CII06.07 | Integral refleksi/simetri dan log sin, double-angle/trig improper | pendalaman | R4 Ch19 hlm.388–398 | Terbit: [CII06 B](ch06-01b-weighted-gamma.md) |
+| CII06.08 | Gamma integral convergence, recurrence dan factorial, special values dengan prasyarat | pendalaman | R4 Ch19 hlm.388–398; Ch21 hlm.442–451 | Terbit: [CII06 B](ch06-01b-weighted-gamma.md) |
+| CII06.09 | Frullani dengan hipotesis endpoint/regularity dan pembuktian limit | pendalaman | R4 Ch19 hlm.388–398 | Terbit: [CII06 C](ch06-01c-frullani-wallis.md) |
+| CII06.10 | Wallis integrals/product dan bounds, hubung factorial asymptotics | pendalaman | R4 Ch19 hlm.388–398; Ch27 hlm.575–578; R7 VIII Supplement §3 hlm.472–482 | Terbit: [CII06 C](ch06-01c-frullani-wallis.md) |
+| CII06.11 | Improper parts, substitution dengan limit, integral parameter; Gaussian hanya setelah integrasi ganda | pendalaman | R4 Ch19 hlm.388–398; R6 Ch9 hlm.197–204 | Terbit: [CII06 C](ch06-01c-frullani-wallis.md) |
+| CII06.12 | Asesmen konvergensi, osilasi, singularitas, integral khusus dan hipotesis | asesmen | R6 Ch9 hlm.197–204; R4 Ch19 hlm.388–398 | Terbit: [CII06 D](ch06-01d-mastery.md) |
 
 ### CII07 — Aplikasi integral: luas, volume dan permukaan revolusi
 
 | ID | Sasaran | Tingkat | Sumber cetak | Status |
 |---|---|---|---|---|
-| CII07.01 | Piecewise area, intersections dan switching sign, ∫|f−g|, dx/dy dan inverse branches | pendalaman | R6 Ch9 hlm.204–214; R4 Ch19 hlm.388–408 | Terbuka |
-| CII07.02 | Area polar dari sektor dan syarat ray coverage, nonoverlap dan signed orientation | pendalaman | R4 Ch13 P24 hlm.253–281, Ch19 hlm.388–408; R6 Ch2 hlm.50–51 | Terbuka |
-| CII07.03 | Slicing cross-section area A(x), volume prism/pyramid/scaled/noncongruent, model piecewise | pendalaman | R6 Ch10 hlm.219–226; R4 Ch19 Appendix hlm.402–408 | Terbuka |
-| CII07.04 | Disk/washer arbitrary axis, inner/outer radial distance, crossed curves, axis crossing | pendalaman | R6 Ch10 hlm.226–234; R4 Ch19 Appendix hlm.402–408 | Terbuka |
-| CII07.05 | Shell method limit annulus, radius/h, axis crossing dan duplicate radius, dx/dy | pendalaman | R6 Ch10 hlm.234–240; R4 Ch19 Appendix hlm.402–408 | Terbuka |
-| CII07.06 | Disk/shell equivalence, choose by region, ellipsoid, torus, drilled sphere dan cylinder intersection | pendalaman | R4 Ch19 Appendix hlm.402–408; R6 Ch10 hlm.219–240 | Terbuka |
-| CII07.07 | Permukaan revolusi dari frustum, radius absolut, regularitas, caps dan parameter | pendalaman | R6 Ch10 hlm.229–230; R4 Ch19 Appendix hlm.402–408 | Terbuka |
-| CII07.08 | Sphere/zone area, volume/surface of Gabriel horn dan paint caveat | pendalaman | R4 Ch19 Appendix hlm.402–408 | Terbuka |
-| CII07.09 | Kerja dan momen/centroid: akumulasi weighted, invarian unit, pendalaman beyond CI | pendalaman | R7 VIII Supplement §1 hlm.462–468; R6 Ch9–10 hlm.197–240; CI11 prasyarat | Terbuka |
-| CII07.10 | Asesmen luas, volume, shell/washer, permukaan dan model weighted | asesmen | R6 Ch9–10 hlm.197–240; R4 Ch19 Appendix hlm.402–408; R7 VIII Supplement §1 hlm.462–468 | Terbuka |
+| CII07.01 | Piecewise area, intersections dan switching sign, ∫|f−g|, dx/dy dan inverse branches | pendalaman | R6 Ch9 hlm.204–214; R4 Ch19 hlm.388–408 | Terbit: [CII07 A](ch07-01a-area-volume.md) |
+| CII07.02 | Area polar dari sektor dan syarat ray coverage, nonoverlap dan signed orientation | pendalaman | R4 Ch13 P24 hlm.253–281, Ch19 hlm.388–408; R6 Ch2 hlm.50–51 | Terbit: [CII07 A](ch07-01a-area-volume.md) |
+| CII07.03 | Slicing cross-section area A(x), volume prism/pyramid/scaled/noncongruent, model piecewise | pendalaman | R6 Ch10 hlm.219–226; R4 Ch19 Appendix hlm.402–408 | Terbit: [CII07 A](ch07-01a-area-volume.md) |
+| CII07.04 | Disk/washer arbitrary axis, inner/outer radial distance, crossed curves, axis crossing | pendalaman | R6 Ch10 hlm.226–234; R4 Ch19 Appendix hlm.402–408 | Terbit: [CII07 A](ch07-01a-area-volume.md) |
+| CII07.05 | Shell method limit annulus, radius/h, axis crossing dan duplicate radius, dx/dy | pendalaman | R6 Ch10 hlm.234–240; R4 Ch19 Appendix hlm.402–408 | Terbit: [CII07 A](ch07-01a-area-volume.md) |
+| CII07.06 | Disk/shell equivalence, choose by region, ellipsoid, torus, drilled sphere dan cylinder intersection | pendalaman | R4 Ch19 Appendix hlm.402–408; R6 Ch10 hlm.219–240 | Terbit: [CII07 B](ch07-01b-revolution-centroid.md) |
+| CII07.07 | Permukaan revolusi dari frustum, radius absolut, regularitas, caps dan parameter | pendalaman | R6 Ch10 hlm.229–230; R4 Ch19 Appendix hlm.402–408 | Terbit: [CII07 B](ch07-01b-revolution-centroid.md) |
+| CII07.08 | Sphere/zone area, volume/surface of Gabriel horn dan paint caveat | pendalaman | R4 Ch19 Appendix hlm.402–408 | Terbit: [CII07 B](ch07-01b-revolution-centroid.md) |
+| CII07.09 | Kerja dan momen/centroid: akumulasi weighted, invarian unit, pendalaman beyond CI | pendalaman | R7 VIII Supplement §1 hlm.462–468; R6 Ch9–10 hlm.197–240; CI11 prasyarat | Terbit: [CII07 B](ch07-01b-revolution-centroid.md) |
+| CII07.10 | Asesmen luas, volume, shell/washer, permukaan dan model weighted | asesmen | R6 Ch9–10 hlm.197–240; R4 Ch19 Appendix hlm.402–408; R7 VIII Supplement §1 hlm.462–468 | Terbit: [CII07 C](ch07-01c-mastery.md) |
 
 ### CII08 — Kurva parametrik, panjang, kelengkungan dan orbit
 

@@ -159414,6 +159414,3758 @@ Target 77/96 poin dan minimal 17/24 tiap kelompok. Jika keliru memilih degree nu
 
 Kredit R6 Zegarelli Ch8 hlm.173–194, R4 Spivak Ch19 hlm.363–388, R3 Thompson–Gardner XIII dan XX hlm.139–149,227–234. Aljabar dekomposisi telah dikenalkan pada Precalculus; di sini kelengkapan pembuktian dan teknik integrasi, recurrence serta pemilihan metode adalah pendalaman. Semua contoh dan solusi orisinal. Kesalahan sumber mengenai real irreducibility, numerator base degree, tanda log, dan repeated quadratic diperbaiki dalam materi.
 
+### 6.1 A. Integral tak wajar — memberi makna pada batas yang tidak biasa
+
+Dalam Kalkulus I, integral Riemann diperkenalkan pada selang tertutup dan terbatas, dengan fungsi yang terbatas dan Riemann-integrabel. Sekarang kita memperluas gagasan tersebut melalui limit.
+
+Bayangkan debit air yang menurun sepanjang waktu, tetapi tidak pernah benar-benar berhenti. Mungkinkah jumlah air yang mengalir selama waktu yang tak berbatas tetap berhingga? Atau pertimbangkan fungsi yang melonjak di dekat satu titik. Apakah luas di sekitar lonjakan pasti tak berhingga?
+
+Kedua pertanyaan ini tidak dapat dijawab hanya dengan melihat penampilan grafik. Kita harus memisahkan integral biasa dari limitnya.
+
+**Prasyarat:** integral tentu dan FTC, limit satu sisi dan di tak hingga, kelengkapan real, uji monotonicitas, ketaksamaan integral, substitusi, integrasi parsial dan fungsi rasional.
+
+**Rujukan:** R6, Mark Zegarelli, *Calculus II For Dummies*, Bab 9, hlm. 197–204. R4, Michael Spivak, *Calculus*, Bab 19, hlm. 388–398, khususnya soal 35–39 dan 43(a) hlm. 391–394,397; Bab 23 hlm. 471–482 dan soal 17 hlm. 494 sebagai jembatan deret, perbandingan, dan konvergensi absolut. Contoh dan latihan bab ini adalah susunan asli. Evaluasi eksak integral khusus, gamma/Wallis/Gaussian, dan hubungan dengan deret dipelajari tersendiri, bukan dinyatakan selesai di sini.
+
+#### CII06.01 — Ujung tak berhingga dan limit independen
+
+##### Arti istilah
+
+Integral *improper*, diterjemahkan sebagai integral tak wajar, bukan integral yang salah. Kata *proper* berkaitan dengan sesuatu yang memenuhi sifat atau kondisi asal. Kita meninggalkan sebagian hipotesis integral tentu biasa, lalu mendefinisikan objek baru menggunakan limit integral biasa.
+
+*Konvergen* berakar dari Latin *convergere*, menuju bersama atau mendekat. Dalam konteks integral tak wajar, konvergen berarti limit yang mendefinisikan integral ada sebagai bilangan real berhingga. *Divergen* berarti gagal mencapai limit real berhingga. Divergensi dapat terjadi karena limit menuju $+\infty$, menuju $-\infty$, atau karena tidak ada limit bahkan dalam pengertian extended real.
+
+Perbedaan ini penting. R6 hlm. 201–204 menyebut batas yang menuju tak hingga sebagai DNE (*does not exist*). Secara real berhingga itu benar, tetapi dalam analisis kita perlu membedakan divergent ke $+\infty$ dari osilasi tanpa batas tunggal.
+
+##### Definisi pada satu ujung
+
+Andaikan $f$ Riemann-integrabel pada setiap selang terbatas $[a,R]$ dengan $R\gt a$. Definisikan
+
+```math
+\int_a^\infty f(x)\,dx
+:=\lim_{R\to+\infty}\int_a^R f(x)\,dx,
+```
+
+jika limit ada berhingga.
+
+Definisi serupa pada ujung kiri:
+
+```math
+\int_{-\infty}^b f(x)\,dx
+:=\lim_{L\to-\infty}\int_L^b f(x)\,dx.
+```
+
+Perhatikan bahwa simbol tak hingga bukan bilangan yang dimasukkan ke antiturunan. Kita menghitung dengan $R,L$ berhingga, baru mengambil limit.
+
+##### Contoh: laju menurun yang jumlahnya berhingga
+
+Hitung $\int_0^\infty 6e^{-3x}\,dx$.
+
+```math
+\int_0^R6e^{-3x}\,dx
+=[-2e^{-3x}]_0^R=2(1-e^{-3R}).
+```
+
+Ketika $R\to+\infty$, eksponensial menuju nol. Hasil integral tak wajar adalah 2.
+
+Jika $x$ adalah detik dan laju $6e^{-3x}$ liter per detik, nilai integral adalah 2 liter. Selang waktu tak berhingga tidak mengharuskan jumlah air tak berhingga.
+
+Sebaliknya,
+
+```math
+\int_1^R\frac{dx}{x}=\ln R.
+```
+
+Fungsi $1/x$ menuju nol, tetapi integralnya menuju $+\infty$. Peluruhan menuju nol saja tidak cukup.
+
+Contoh limit yang bukan $\pm\infty$:
+
+```math
+\int_0^R\cos x\,dx=\sin R.
+```
+
+Ada barisan $R\to\infty$ yang memberikan nilai 1 dan barisan lain yang memberikan nilai $-1$. Limit tidak ada. Jangan menyebutnya $+\infty$ atau $-\infty$.
+
+##### Apakah integrasi konvergen memaksa fungsi menuju nol?
+
+Tidak, tanpa hipotesis tambahan. Misalkan fungsi kontinu terdiri dari puncak segitiga tinggi satu di setiap bilangan bulat $n\ge1$, dengan setengah lebar $h_n=2^{-n-2}$, dan nol di luar segitiga. Setiap luas segitiga ialah $h_n$. Semua segitiga terpisah, sehingga luas total berhingga (jumlah geometrik).
+
+Namun $f(n)=1$ untuk semua $n$. Jadi $\lim_{x\to\infty}f(x)$ tidak nol, bahkan tidak ada.
+
+Jika $f$ nonnegatif dan tak meningkat, konvergensi memang memaksa limitnya nol. Fungsi monoton nonnegatif memiliki limit $l\ge0$; bila $l\gt 0$, integral dari $a$ ke $R$ paling sedikit $l(R-a)$ dan divergen.
+
+##### Dua ujung tak berhingga
+
+Untuk $\int_{-\infty}^{\infty} f$, pilih titik pisah real $c$. Definisi biasa mensyaratkan kedua integral
+
+```math
+\int_{-\infty}^c f(x)\,dx,\qquad
+\int_c^\infty f(x)\,dx
+```
+
+konvergen **secara independen** dan berhingga. Jumlah kedua limit itulah integral.
+
+Jika keduanya konvergen, pilihan $c$ tidak mengubah jumlah: mengganti titik pisah hanya memindahkan satu integral biasa berhingga dari satu bagian ke bagian lain. Kebalikannya: bila satu bagian divergen, pemindahan titik pisah tidak memperbaiki divergensi, karena hanya menambah atau mengurangi bilangan berhingga.
+
+Contoh $\int_{-\infty}^{\infty}e^{-|x|}\,dx$: pisahkan di nol, peroleh $\int_{-\infty}^0e^x dx=1$ dan $\int_0^\infty e^{-x}dx=1$. Jumlah 2.
+
+Namun
+
+```math
+\int_{-R}^{R}\frac{x}{1+x^2}\,dx=0
+```
+
+untuk setiap $R\gt 0$. Mengapa ini tidak membuktikan konvergensi? Karena antiturunan $\frac12\ln(1+x^2)$ menunjukkan bagian kiri menuju $-\infty$ dan bagian kanan menuju $+\infty$. Kedua limit terpisah gagal.
+
+Limit simetris ini disebut nilai utama Cauchy (*Cauchy principal value*). Ia dapat bermakna dalam teori lain, tetapi bukan definisi integral tak wajar biasa. Kita tidak boleh melakukan operasi $-\infty+\infty=0$.
+
+##### Kriteria Cauchy untuk ekor integral
+
+Untuk fungsi yang lokal Riemann-integrabel, definisikan $F(R)=\int_a^R f$. Kelengkapan real memberi ekuivalensi:
+
+```math
+\int_a^\infty f\ \text{konvergen}
+\iff
+\forall\varepsilon\gt 0\ \exists R_0
+\ \forall v\gt u\ge R_0:
+\left|\int_u^v f(x)\,dx\right|\lt \varepsilon.
+```
+
+Jika limit $F(R)$ ada, selisih $F(v)-F(u)$ kecil karena keduanya dekat limit. Sebaliknya, ambil barisan $R_n=a+n$; kondisi di atas membuat $F(R_n)$ barisan Cauchy, maka konvergen. Untuk $R$ di antara dua anggota yang cukup besar, selisih dengan $F(R_n)$ juga kecil, sehingga seluruh limit $F(R)$ ada.
+
+Kriteria ini sangat berguna ketika antiturunan tidak diketahui. Yang kita kendalikan bukan seluruh luas, melainkan semua ekor yang cukup jauh. Versi satu sisi dekat titik singular memakai $a\lt u\lt v\lt a+\delta$ sebagai ganti ekor besar.
+
+#### CII06.02 — Ujung singular, pemisahan internal dan uji pangkat
+
+##### Singularitas
+
+Kata *singular* berasal dari Latin *singularis*, sesuatu yang tersendiri. Di sini singularitas menunjuk titik tempat fungsi tidak memenuhi keteraturan yang kita perlukan, misalnya tidak terbatas atau tidak didefinisikan.
+
+Asimtot vertikal adalah perilaku limit tak hingga pada salah satu sisi. Tidak berarti nilai fungsi di titik tersebut sama dengan tak hingga; nilai tersebut bisa tidak didefinisikan sama sekali.
+
+Tidak semua ketakteraturan adalah asimtot vertikal. Fungsi $\sin(1/x)$ terdefinisi untuk $x\ne0$ dan berosilasi dekat nol, tetapi tetap terbatas. Jika kita memberikan nilai apa saja di nol, fungsi tersebut Riemann-integrabel pada $[0,1]$: ia kontinu kecuali di satu titik, dan kontribusi selang kecil di sekitar nol dikendalikan oleh panjang selangnya. Limit integral terpotong pun ada.
+
+##### Definisi dekat ujung
+
+Jika $f$ integrabel pada setiap $[a+\varepsilon,b]$ untuk $\varepsilon\gt 0$ cukup kecil tetapi tidak memenuhi hipotesis di $a$, kita definisikan
+
+```math
+\int_a^b f(x)\,dx
+:=\lim_{\varepsilon\downarrow0}\int_{a+\varepsilon}^b f(x)\,dx
+```
+
+apabila limit berhingga. Untuk ujung kanan yang singular gunakan $b-\varepsilon$ dan limit dari kiri.
+
+Contoh:
+
+```math
+\int_0^4\frac{dx}{\sqrt{x}}
+=\lim_{\varepsilon\downarrow0}
+[2\sqrt{x}]_\varepsilon^4=4.
+```
+
+Integran tumbuh tanpa batas di nol, tetapi luas berhingga. Perhatikan: limit dihitung sebelum substitusi nilai nol pada integran. Antiturunan memiliki limit berhingga, yang menjadi dasar hasil.
+
+##### Titik singular di interior
+
+Jika $c$ berada antara $a$ dan $b$ dan merupakan titik singular, dua limit harus dihitung terpisah.
+
+```math
+\int_a^b f(x)\,dx=
+\lim_{u\uparrow c}\int_a^u f(x)\,dx+
+\lim_{v\downarrow c}\int_v^b f(x)\,dx.
+```
+
+Syaratnya kedua limit berhingga. Jika ada beberapa titik singular, pisahkan di semuanya. Jika dua ujung pada suatu potongan bermasalah, gunakan satu titik aman di dalam dan periksa masing-masing ujung secara independen.
+
+Misalnya $\int_{-1}^2 |x|^{-1/2}\,dx$ mempunyai satu singularitas di nol. Bagian kiri, dengan substitusi $t=-x$, menjadi $\int_0^1 t^{-1/2}dt=2$. Bagian kanan $\int_0^2x^{-1/2}dx=2\sqrt2$. Jumlah $2+2\sqrt2$.
+
+Untuk $\int_{-1}^1 dx/x$, bagian kiri menuju $-\infty$ dan kanan $+\infty$. Limit simetris nol tidak menyelamatkan integral biasa. Untuk $\int_{-1}^1 dx/x^2$, kedua bagian menuju $+\infty$; bahkan nilai utama simetris divergen.
+
+##### Uji pangkat di tak hingga
+
+Untuk $p$ real dan $a\gt 0$,
+
+```math
+\int_a^R x^{-p}\,dx
+=\begin{cases}
+\dfrac{R^{1-p}-a^{1-p}}{1-p}, & p\ne1,\\[4pt]
+\ln R-\ln a, & p=1.
+\end{cases}
+```
+
+Jika $p\gt 1$, eksponen $1-p$ negatif, sehingga $R^{1-p}\to0$. Jika $p\lt 1$, suku tersebut membesar tanpa batas. Jika $p=1$, logaritma membesar.
+
+Maka
+
+```math
+\int_a^\infty x^{-p}\,dx\ \text{konvergen}
+\iff p\gt 1,
+\qquad I=\frac{a^{1-p}}{p-1}\quad (p\gt 1).
+```
+
+##### Uji pangkat dekat nol
+
+Untuk $b\gt 0$,
+
+```math
+\int_\varepsilon^b x^{-p}\,dx
+=\frac{b^{1-p}-\varepsilon^{1-p}}{1-p}\quad(p\ne1).
+```
+
+Sekarang $\varepsilon$ menuju nol, bukan tak hingga. Jika $p\lt 1$, pangkat $1-p$ positif dan suku bawah menuju nol. Jika $p\gt 1$, suku bawah membesar; untuk $p=1$, $-\ln\varepsilon$ membesar.
+
+```math
+\int_0^b x^{-p}\,dx\ \text{konvergen}
+\iff p\lt 1,
+\qquad I=\frac{b^{1-p}}{1-p}\quad(p\lt 1).
+```
+
+Jangan tertukar: di tak hingga perlu peluruhan cepat ($p\gt 1$), dekat nol perlu lonjakan tidak terlalu kuat ($p\lt 1$). Tidak ada $p$ yang membuat $\int_0^\infty x^{-p}dx$ konvergen di kedua ujung.
+
+Uji pangkat dekat $c$ memakai perubahan variabel $t=|x-c|$ pada tiap sisi.
+
+##### Contoh dua singularitas
+
+Pertimbangkan $\int_0^1 x^{-2/3}(1-x)^{-1/4}dx$. Kita belum memerlukan antiturunan.
+
+Pada $(0,1/2]$, faktor $(1-x)^{-1/4}$ terbatas oleh $2^{1/4}$. Karena $2/3\lt 1$, singularitas nol dapat ditangani. Pada $[1/2,1)$, faktor $x^{-2/3}$ terbatas oleh $2^{2/3}$, dan $1/4\lt 1$. Jadi integral konvergen pada kedua ujung. Argumen ini akan diformalkan dalam uji perbandingan.
+
+#### CII06.03 — Uji perbandingan, absolut dan kondisional
+
+##### Pengetahuan tanpa antiturunan
+
+Kita tidak selalu dapat mencari nilai integral dalam bentuk elementer. Tetapi sering kali kita dapat membuktikan konvergensinya. Ini adalah pengetahuan yang berbeda: mengetahui integral ada bukan mengetahui nilai tepatnya.
+
+Misalkan $0\le f(x)\le g(x)$ untuk semua $x\ge A$, dan kedua fungsi integrabel pada setiap potongan terbatas. Kita periksa bagian ekor saja; potongan awal yang regular menambah bilangan berhingga.
+
+Karena $f\ge0$, $F(R)=\int_A^R f$ merupakan fungsi tak menurun. Jika $\int_A^\infty g$ konvergen, $F$ dibatasi dari atas, maka memiliki limit real berhingga menurut kelengkapan.
+
+```math
+0\le f\le g,\quad
+\int_A^\infty g\lt \infty
+\quad\Longrightarrow\quad
+\int_A^\infty f\lt \infty.
+```
+
+Sebaliknya, bila $\int_A^\infty f=+\infty$, maka integral $g$ juga divergen ke $+\infty$, karena taksirannya selalu lebih besar.
+
+Tidak berlaku implikasi sebaliknya. Fungsi kecil dapat konvergen meski pembanding besar divergen ($x^{-2}\le x^{-1}$ pada $x\ge1$). Fungsi besar dapat divergen meski pembanding kecil konvergen.
+
+Prinsip yang sama berlaku di dekat ujung singular: ganti integrasi sampai $R$ menjadi integrasi dari $\varepsilon$, gunakan fungsi batas monoton.
+
+##### Contoh perbandingan
+
+Untuk $x\ge1$, $e^{-x^2}\le e^{-x}$. Karena ekor eksponensial konvergen dan bagian $[0,1]$ kontinu, $\int_0^\infty e^{-x^2}dx$ konvergen. Kita belum menghitung nilainya.
+
+Sebaliknya, untuk $x\ge1$,
+
+```math
+\frac{1}{\sqrt{x^2+4}}\ge\frac{1}{\sqrt5\,x}.
+```
+
+Karena perbandingan dengan $1/x$, integral pertama divergen pada tak hingga.
+
+##### Uji perbandingan limit
+
+Andaikan $f,g$ nonnegatif dekat ujung yang diperiksa, dan $g\gt 0$. Jika
+
+```math
+\lim_{x\to\infty}\frac{f(x)}{g(x)}=L,
+\qquad 0\lt L\lt \infty,
+```
+
+maka terdapat angka $m,M\gt 0$ sehingga $mg(x)\le f(x)\le Mg(x)$ untuk semua $x$ cukup besar. Misalnya, dari definisi limit ambil $m=L/2$ dan $M=3L/2$.
+
+Akibatnya kedua integral konvergen bersama atau divergen bersama. Untuk singularitas ujung, ganti limit dengan limit satu sisi menuju titik tersebut.
+
+Jika $L=0$, kita hanya memperoleh batas atas bagi $f$ oleh kelipatan $g$. Jadi konvergensi $g$ menyiratkan konvergensi $f$, dan divergensi $f$ menyiratkan divergensi $g$. Jika $g$ divergen, belum ada keputusan.
+
+Jika $L=+\infty$, diperoleh batas bawah bagi $f$ oleh kelipatan $g$. Divergensi $g$ menyiratkan divergensi $f$, dan konvergensi $f$ menyiratkan konvergensi $g$. Jika $g$ konvergen, belum ada keputusan.
+
+Contoh:
+
+```math
+\frac{(2x+3)/(x^3+5)}{x^{-2}}\longrightarrow2
+\qquad(x\to\infty).
+```
+
+Karena $\int_1^\infty x^{-2}dx$ konvergen, integral fungsi rasional tersebut juga konvergen.
+
+Dekat nol, $(e^x-1)/x\to1$, sehingga $(e^x-1)/x^{3/2}$ sebanding dengan $x^{-1/2}$ dan integrabel. Sebaliknya $(e^x-1)/x^2$ sebanding dengan $x^{-1}$, sehingga divergen.
+
+##### Konvergensi absolut
+
+Jika integral dari $|f|$ konvergen, kita menyebut $f$ terintegralkan secara absolut pada daerah itu. *Absolut* berkaitan dengan Latin *absolutus*, lepas dari yang lain: di sini besar kontribusi dihitung tanpa tanda yang dapat saling membatalkan.
+
+Dari ketaksamaan segitiga integral,
+
+```math
+\left|\int_u^v f(x)\,dx\right|
+\le\int_u^v |f(x)|\,dx.
+```
+
+Jika ekor integral $|f|$ menuju nol menurut kriteria Cauchy, maka ekor integral $f$ pun memenuhi kriteria itu. Jadi konvergensi absolut menyiratkan konvergensi. Untuk daerah yang memiliki beberapa ujung singular, gunakan argumen pada setiap ujung.
+
+Contoh:
+
+```math
+\left|\frac{\cos x}{x^2+1}\right|
+\le\frac1{x^2+1}\le\frac1{x^2}\quad(x\ge1).
+```
+
+Maka $\int_0^\infty \cos x/(1+x^2)\,dx$ konvergen absolut. Tidak perlu mengetahui nilai tepatnya.
+
+Konvergensi *kondisional* berarti integral bertanda konvergen, tetapi integral nilai absolutnya tidak. Kata ini tidak berarti konvergensi hanya benar jika kita memilih pemotongan simetris: setiap ujung biasa tetap harus konvergen sendiri. Ia berarti pembatalan tanda diperlukan agar ekor kecil. Contoh penting dibuktikan pada bagian berikut.
+
+#### CII06.04 — Osilasi, Dirichlet dan batas ekor
+
+*Osilasi* berakar dari kata Latin yang berkaitan dengan ayunan. Fungsi osilatori berulang kali berubah tanda atau nilai. Pembatalan positif dan negatif dapat membuat integral bertanda konvergen walaupun luas absolut tak berhingga.
+
+##### Contoh pusat: integral sinus dibagi x
+
+Pertimbangkan
+
+```math
+I=\int_0^\infty\frac{\sin x}{x}\,dx.
+```
+
+Dekat nol, $\sin x/x\to1$. Berikan nilai satu di nol untuk memperoleh perluasan kontinu. Bagian awal integrabel.
+
+Untuk ekor, gunakan integral tentu pada $1\le A\lt B$. Integrasi parsial dengan $u=1/x,dv=\sin x\,dx$ memberi
+
+```math
+\int_A^B\frac{\sin x}{x}\,dx
+=\left[-\frac{\cos x}{x}\right]_A^B
+-\int_A^B\frac{\cos x}{x^2}\,dx.
+```
+
+Taksir nilai absolut:
+
+```math
+\left|\int_A^B\frac{\sin x}{x}\,dx\right|
+\le\frac1A+\frac1B+\int_A^B\frac{dx}{x^2}
+=\frac2A.
+```
+
+Karena $A$ dapat dibuat sebesar apa pun dan $B\gt A$ bebas, kriteria Cauchy menyatakan integral konvergen. Inilah argumen yang melandasi R4 soal 43(a) hlm. 397. Bentuk ini juga memberi batas galat ekor $2/A$ bila integral dipotong pada $A$.
+
+**Kita belum menghitung nilai tepat integral.** Soal 43(b–d) mengembangkan langkah tambahan untuk mendapatkan nilai $\pi/2$. Pembuktian eksak tersebut dibahas terpisah, bukan disimpulkan dari batas Cauchy.
+
+##### Mengapa tidak absolut?
+
+Untuk setiap bilangan bulat $k\ge1$, ambil selang
+
+```math
+J_k=[k\pi+\pi/6,\ k\pi+5\pi/6].
+```
+
+Di seluruh selang ini $|\sin x|\ge1/2$, dan $x\le(k+1)\pi$. Panjang selang $2\pi/3$, sehingga
+
+```math
+\int_{J_k}\frac{|\sin x|}{x}\,dx
+\ge\frac{1}{3(k+1)}.
+```
+
+Jumlah kontribusi dari selang yang saling terpisah itu tak terbatas, sebab jumlah harmonik divergen: kumpulkan bilangan bulat $k+1$ pada blok dari $2^j$ hingga $2^{j+1}-1$, setiap blok mempunyai $2^j$ suku masing-masing paling sedikit $1/2^{j+1}$, sehingga sumbangan minimal $1/2$.
+
+Dengan demikian integral absolut divergen; integral sinus dibagi x konvergen kondisional.
+
+##### Uji Dirichlet
+
+Dirichlet adalah nama matematikawan Peter Gustav Lejeune Dirichlet. Dalam versi integral yang kita perlukan, kondisi pertama mengendalikan akumulasi osilasi, kondisi kedua memperkecil amplitudo.
+
+Misalkan $f$ kontinu pada $[a,\infty)$, dan primitif terakumulasi
+
+```math
+F(x)=\int_a^x f(t)\,dt
+```
+
+terbatas: $|F(x)|\le M$. Misalkan $g\in C^1[a,\infty)$ nonnegatif, tak meningkat, dan $g(x)\to0$.
+
+Untuk $a\le A\lt B$, gunakan parsial tentu:
+
+```math
+\int_A^B f(x)g(x)\,dx
+=[F(x)g(x)]_A^B-\int_A^B F(x)g'(x)\,dx.
+```
+
+Karena $g'\le0$, berlaku
+
+```math
+\left|\int_A^B fg\right|
+\le M(g(A)+g(B))+M\int_A^B(-g'(x))\,dx
+=2Mg(A).
+```
+
+Limit $g(A)\to0$ memberi kriteria Cauchy, jadi $\int_a^\infty fg$ konvergen. Kita tidak menuntut $f(x)\to0$; yang terbatas adalah integral parsial $F$.
+
+Sumber R4 hlm. 391–393 juga memakai teorema nilai rata-rata integral kedua dan analog Abel untuk bobot monoton yang lebih umum. Pembuktian di sini memakai versi terdiferensialkan yang cukup bagi contoh kita; tidak secara diam-diam menganggap semua bobot monoton mempunyai turunan kontinu.
+
+##### Keluarga sinus dan pangkat
+
+Untuk $p\gt 0$, $\int_1^\infty \sin x/x^p$ konvergen menurut Dirichlet karena $x^{-p}$ menurun menuju nol dan integral parsial sinus terbatas.
+
+Jika $p\gt 1$, perbandingan nilai absolut dengan $x^{-p}$ memberi konvergensi absolut. Jika $0\lt p\le1$, argumen selang $J_k$ sebelumnya memberi
+
+```math
+\int_{J_k}\frac{|\sin x|}{x^p}\,dx
+\ge\frac{\pi}{3[(k+1)\pi]^p}.
+```
+
+Untuk $k\ge1$ dan $p\le1$, ini sekurang-kurangnya suatu konstanta positif kali $1/(k+1)$. Maka divergen absolut, sehingga konvergen kondisional.
+
+Untuk $p=0$, $\int_1^R\sin x\,dx$ berosilasi. Untuk $p\lt 0$, pada setiap $J_{2k}$ (tempat sinus positif), integral minimal sebanding dengan $(2k\pi)^{-p}$ dan bahkan membesar. Potongan tersebut melanggar kriteria Cauchy. Jadi integral tidak konvergen bagi $p\le0$.
+
+##### Osilasi di dekat titik singular
+
+Substitusi dapat mengubah masalah dekat nol menjadi masalah tak hingga. Contoh:
+
+```math
+\int_\varepsilon^1\frac{\sin(1/x)}{x}\,dx
+=\int_1^{1/\varepsilon}\frac{\sin t}{t}\,dt,
+\qquad t=\frac1x.
+```
+
+Karena integral ekor sinus dibagi t konvergen kondisional, integral awal pun konvergen kondisional. Berlawanan dengan fungsi $\sin(1/x)$ yang terbatas, fungsi $\sin(1/x)/x$ tidak terbatas di dekat nol dan memerlukan definisi tak wajar.
+
+Contoh lain: $\int_1^\infty \sin(x^2)\,dx$. Substitusi $t=x^2$ menghasilkan $\frac12\int_1^\infty t^{-1/2}\sin t\,dt$, konvergen kondisional. Walaupun amplitudo integran asal tidak turun, osilasi makin rapat dan memberikan pembatalan. Ini sekaligus contoh bahwa fungsi yang terintegralkan secara kondisional tidak harus menuju nol.
+
+##### Integrasi parsial pada batas tak wajar
+
+R4 soal 39 hlm. 394 menyajikan versi parsial tak wajar. Kita harus menyebut hipotesis secara eksplisit: jika $u,v$ cukup mulus pada semua selang terbatas, $\lim_{R\to\infty}u(R)v(R)$ berhingga, dan salah satu dari $\int_a^\infty u'v$ atau $\int_a^\infty uv'$ konvergen, maka yang lain konvergen dan identitas parsial berlaku dengan batas tersebut.
+
+Buktinya langsung: tulis identitas tentu pada $[a,R]$. Dua dari tiga komponen di hubungan itu memiliki limit berhingga; akibatnya komponen ketiga juga mempunyai limit dan sama dengan selisih yang tepat.
+
+Tanpa hipotesis ini tidak sah mengurangi dua kuantitas tak berhingga untuk menghasilkan angka berhingga. Pada contoh sinus dibagi x, hasil kali batas $-\cos R/R$ menuju nol dan integral sisa $\cos x/x^2$ konvergen absolut. Semua kondisi telah diperiksa.
+
+##### Diagnosis singkat
+
+Jika menghadapi integral tak wajar, tanyakan: apakah ujung tak terbatas, apakah ada singularitas internal, apakah fungsi nonnegatif, apakah ada pembanding sederhana, atau apakah tanda berosilasi sehingga perlu Cauchy/Dirichlet? Pemilihan metode bergantung pada jawaban itu.
+
+#### Latihan bertahap
+
+Jika integral divergen, tentukan apakah limit menuju $+\infty$, $-\infty$, atau tidak ada limit tunggal bila dapat ditentukan. Jangan menggunakan antiturunan pada titik tak terdefinisi.
+
+##### A. Ujung tak hingga (1–12)
+
+1. Hitung $\int_0^\infty 4e^{-2x}dx$.
+2. Hitung $\int_{-\infty}^1 e^{2x}dx$.
+3. Hitung $\int_2^\infty x^{-3}dx$.
+4. Tentukan $\int_1^\infty -dx/x$.
+5. Tentukan konvergensi $\int_0^\infty\sin x\,dx$ dan jelaskan jenis divergensinya.
+6. Hitung $\int_{-\infty}^\infty (1+x^2)^{-1}dx$ dengan dua limit.
+7. Hitung $\int_{-\infty}^\infty e^{-2|x|}dx$.
+8. Apakah $\int_{-\infty}^\infty x/(x^2+4)dx$ konvergen? Bandingkan dengan pemotongan simetris.
+9. Buktikan bahwa perubahan titik pisah dari 0 ke 2 tidak mengubah jumlah integral dua sisi yang konvergen.
+10. Andaikan $f\ge0$ tak meningkat di $[1,\infty)$ dan $\int_1^\infty f$ konvergen. Buktikan $f(x)\to0$.
+11. Buat fungsi kontinu nonnegatif dengan luas ekor berhingga dan nilai $f(n)=2$ pada setiap bilangan asli.
+12. Gunakan definisi Cauchy untuk membuktikan konvergensi $\int_1^\infty x^{-4}dx$, tanpa memasukkan nilai tak hingga ke antiturunan.
+
+##### B. Ujung singular dan uji pangkat (13–24)
+
+13. Hitung $\int_0^9 x^{-1/2}dx$.
+14. Hitung $\int_0^8 x^{-2/3}dx$.
+15. Tentukan $\int_0^2 -x^{-5/4}dx$.
+16. Hitung $\int_1^3 (3-x)^{-1/2}dx$.
+17. Hitung $\int_{-2}^3 |x-1|^{-1/3}dx$ dengan pemisahan.
+18. Tentukan konvergensi $\int_0^\infty x^{-1/4}dx$ pada kedua ujung.
+19. Tentukan konvergensi $\int_0^\infty x^{-3/2}dx$ pada kedua ujung.
+20. Hitung $\int_0^1\ln x\,dx$ dan jelaskan limit $x\ln x$ di nol.
+21. Hitung $\int_0^1(-\ln x)^2dx$ melalui parsial tentu dan limit.
+22. Tentukan konvergensi $\int_0^{2\pi}\sec^2x\,dx$; identifikasi semua titik singular.
+23. Hitung $\int_{-2}^2 dx/x$ jika dimaknai nilai utama simetris; apakah integral tak wajar biasa ada?
+24. Untuk $\sin(1/x)$ pada $0\lt x\le1$, apakah limit fungsi di nol ada? Apakah integral dekat nol konvergen? Buktikan.
+
+##### C. Perbandingan (25–38)
+
+25. Buktikan konvergensi $\int_1^\infty dx/(x^3+2)$.
+26. Buktikan divergensi $\int_1^\infty dx/\sqrt{x^2+9}$.
+27. Tentukan konvergensi $\int_0^1 dx/[x^{1/3}(1+x)]$.
+28. Tentukan konvergensi $\int_0^1 (1+x^2)/x\,dx$.
+29. Gunakan perbandingan limit untuk $\int_1^\infty(3x^2+1)/(x^5+1)dx$.
+30. Gunakan perbandingan limit bagi $\int_0^1 \sin x/x^{3/2}dx$.
+31. Gunakan perbandingan limit bagi $\int_0^1 (1-\cos x)/x^3\,dx$.
+32. Jika $f/g\to0$ dan integral $g$ divergen, berikan dua contoh $f$ nonnegatif: satu konvergen, satu divergen.
+33. Jika $f/g\to\infty$ dan integral $g$ konvergen, berikan dua contoh $f$ nonnegatif: satu konvergen, satu divergen.
+34. Tentukan konvergensi absolut $\int_1^\infty\sin(x^2)/(x^2+2)dx$.
+35. Tentukan konvergensi $\int_0^\infty dx/[\sqrt x(1+x)]$ pada dua ujung.
+36. Tentukan konvergensi $\int_2^\infty dx/[x(\ln x)^2]$ dan hitung nilai.
+37. Tentukan konvergensi $\int_2^\infty dx/[x\ln x]$ melalui substitusi.
+38. Buktikan konvergensi $\int_0^\pi\ln(\sin x)dx$ secara absolut, tanpa menghitung nilai.
+
+##### D. Osilasi (39–50)
+
+39. Dengan parsial tentu, turunkan rumus ekor $\int_A^B\cos x/x\,dx$ untuk $1\le A\lt B$. Beri batas $2/A$.
+40. Tentukan konvergensi $\int_1^\infty \cos x/\sqrt{x}\,dx$.
+41. Tentukan konvergensi absolut $\int_1^\infty\cos x/x^3\,dx$.
+42. Tentukan konvergensi $\int_1^\infty x\sin x\,dx$ dengan kriteria Cauchy.
+43. Beri batas galat pemotongan $\int_1^\infty\sin x/x\,dx$ jika dipotong di $A=400$.
+44. Buktikan $\int_1^\infty|\cos x|/x\,dx$ divergen dengan memilih selang yang memenuhi $|\cos x|\ge1/2$.
+45. Tentukan konvergensi $\int_0^1\cos(1/x)/x\,dx$.
+46. Tentukan konvergensi absolut $\int_0^1 \sin(1/x)/\sqrt{x}\,dx$.
+47. Tentukan konvergensi $\int_1^\infty\cos(x^3)\,dx$.
+48. Tentukan konvergensi $\int_1^\infty\sin x/\ln(1+x)\,dx$; buktikan juga apakah absolut.
+49. Jika $|F|\le3$, $F'=f$, dan $g=1/x^2$ untuk $x\ge1$, beri batas ekor $|\int_A^B fg|$ menurut Dirichlet.
+50. Beri contoh pemakaian parsial tak wajar yang sah dan satu situasi yang gagal karena batas hasil kali tidak ada.
+
+#### Solusi latihan
+
+1. $[-2e^{-2x}]_0^R=2-2e^{-2R}\to2$.
+2. $[e^{2x}/2]_L^1\to e^2/2$, karena $L\to-\infty$.
+3. $[-1/(2x^2)]_2^R\to1/8$.
+4. $-\ln R\to-\infty$. Divergen ke negatif tak hingga.
+5. $1-\cos R$ berubah antara nol dan dua sepanjang barisan yang tak berbatas. Limit tidak ada; bukan divergensi ke tak hingga.
+6. Antiturunan $\arctan x$, pilih titik pisah nol. Limit kiri $\pi/2$, kanan $\pi/2$, jumlah $\pi$.
+7. $\int_{-\infty}^0e^{2x}dx=1/2$, $\int_0^\infty e^{-2x}dx=1/2$. Jumlah satu.
+8. Primitif $\frac12\ln(x^2+4)$. Kiri menuju $-\infty$, kanan $+\infty$. Limit simetris nol karena ganjil, tetapi integral biasa divergen.
+9. Bagian kiri baru = bagian kiri lama $+\int_0^2 f$; bagian kanan baru = bagian kanan lama $-\int_0^2 f$. Suku integral biasa saling hapus.
+10. Karena $f$ nonnegatif dan tak meningkat, limit $l\ge0$ ada. Jika $l\gt 0$, $\int_1^R f\ge l(R-1)\to\infty$, kontradiksi. Jadi $l=0$.
+11. Puncak segitiga tinggi dua di $n$, setengah lebar $2^{-n-3}$, nol di luar masing-masing segitiga. Segitiga terpisah, luas $2(2^{-n-3})$, jumlah geometriknya berhingga. Kontinu, tetapi nilai di $n$ selalu dua.
+12. Untuk $B\gt A\ge1$, $|\int_A^B x^{-4}dx|=(A^{-3}-B^{-3})/3\le1/(3A^3)$. Ini menuju nol seragam terhadap $B\gt A$, memenuhi Cauchy.
+13. $[2\sqrt x]_\varepsilon^9\to6$.
+14. Primitif $3x^{1/3}$, sehingga hasil enam.
+15. Primitif $4x^{-1/4}$. Nilai batas $4(2^{-1/4}-\varepsilon^{-1/4})\to-\infty$.
+16. Substitusi $t=3-x$, integral dari nol sampai dua $t^{-1/2}$, hasil $2\sqrt2$.
+17. Kiri singular $x=1$ memberi $\int_0^3 t^{-1/3}dt=(3/2)3^{2/3}$. Kanan memberi $(3/2)2^{2/3}$. Jumlah keduanya.
+18. Pangkat $p=1/4\lt 1$: dekat nol konvergen; tak hingga divergen ke positif tak hingga.
+19. Pangkat $p=3/2\gt 1$: dekat nol divergen; tak hingga konvergen.
+20. Primitif $x\ln x-x$. Tulis $x=e^{-t}$, maka $x\ln x=-te^{-t}\to0$. Hasil $-1$.
+21. Primitif $x[(\ln x)^2-2\ln x+2]$. Masing-masing $x(\ln x)^k$ dengan $k=0,1,2$ menuju nol pada $x\downarrow0$, dari dominasi eksponensial atas pangkat. Nilai atas dua, bawah nol, hasil dua.
+22. Singular di $\pi/2,3\pi/2$. Pada $[0,\pi/2)$, $\int_0^R\sec^2x\,dx=\tan R\to+\infty$; sekurang-kurangnya satu bagian divergen dan semua bagian nonnegatif, sehingga integral tidak konvergen.
+23. Pemotongan $[-2,-\varepsilon]$ dan $[\varepsilon,2]$ memberi jumlah nol. Namun bagian kiri menuju $-\infty$ dan kanan $+\infty$, jadi integral biasa tidak ada.
+24. Ambil $x=1/(\pi/2+2k\pi)$ dan $x=1/(3\pi/2+2k\pi)$; nilai fungsi masing-masing $1,-1$, sehingga limit tidak ada. Tetapi $|\sin(1/x)|\le1$, maka integral dekat nol konvergen absolut.
+25. Untuk $x\ge1$, $0\lt 1/(x^3+2)\le x^{-3}$. Uji pangkat.
+26. $x^2+9\le10x^2$ untuk $x\ge1$. Jadi integran $\ge1/(\sqrt{10}x)$ dan divergen.
+27. Faktor $1/(1+x)\le1$, sehingga integran $\le x^{-1/3}$, yang konvergen dekat nol.
+28. Integran $\ge1/x$ pada $(0,1]$, jadi divergen.
+29. Bandingkan $g=x^{-3}$. Rasio $(3x^5+x^3)/(x^5+1)\to3$. Konvergen.
+30. Bandingkan $g=x^{-1/2}$. Rasio $\sin x/x\to1$, jadi konvergen.
+31. Bandingkan $g=x^{-1}$. Rasio $(1-\cos x)/x^2\to1/2$; misalnya dari identitas $1-\cos x=2\sin^2(x/2)$. Divergen.
+32. Pilih $g=1/x$ di $x\ge2$. Jika $f=x^{-2}$, rasio menuju nol dan integral konvergen. Jika $f=1/[x\ln x]$, rasio juga menuju nol tetapi substitusi log menunjukkan divergensi.
+33. Pilih $g=x^{-3}$ di $x\ge1$. Untuk $f=x^{-2}$ rasio $x\to\infty$ dan integral konvergen. Untuk $f=x^{-1}$ rasio $x^2\to\infty$ dan integral divergen.
+34. Nilai absolut integran paling banyak $1/x^2$ untuk $x\ge1$, sehingga konvergen absolut.
+35. Dekat nol pembanding $x^{-1/2}$ memiliki rasio limit satu; di tak hingga pembanding $x^{-3/2}$ juga rasio satu. Kedua bagian konvergen.
+36. $t=\ln x$. Integral $\int_{\ln2}^\infty dt/t^2=1/\ln2$, konvergen.
+37. Substitusi sama memberi $\int_{\ln2}^\infty dt/t$, divergen.
+38. Pada $0\lt x\lt \pi/2$ dekat nol, $\sin x/x\to1$ sehingga rasio terbatas antara dua konstanta positif. Maka $\ln(\sin x)=\ln x+\ln(\sin x/x)$, dan suku kedua terbatas dekat nol. Karena $|\ln x|=-\ln x$ di $(0,1)$ dan soal 20 membuktikan integrabilitasnya, nilai absolut log sinus integrabel dekat nol. Dekat $\pi$ pakai $\sin(\pi-x)=\sin x$. Bagian tengah kontinu.
+39. Parsial memberi $[\sin x/x]_A^B+\int_A^B\sin x/x^2\,dx$. Nilai absolut $\le1/B+1/A+\int_A^B x^{-2}dx=2/A$.
+40. Dirichlet dengan bobot $x^{-1/2}$ memberi konvergensi. Pada selang dekat kelipatan $\pi$ dengan $|\cos x|\ge1/2$, kontribusi absolut sedikitnya konstanta kali $(k+1)^{-1/2}$, yang lebih besar daripada kelipatan $1/(k+1)$. Maka kondisional.
+41. Pembanding $x^{-3}$ konvergen, jadi absolut.
+42. Pada $[2k\pi+\pi/6,2k\pi+5\pi/6]$, $\sin x\ge1/2$ dan $x\ge2k\pi$. Integral minimal $(2\pi/3)k\pi$, membesar. Ekor tidak memenuhi Cauchy.
+43. $2/A=2/400=1/200=0.005$; batas, bukan nilai galat tepat.
+44. Pada $[k\pi,k\pi+\pi/3]$, $|\cos x|\ge1/2$ dan $x\le(k+1)\pi$. Integral minimal $1/[6(k+1)]$, jumlah harmonik divergen.
+45. Substitusi $t=1/x$ memberi $\int_1^\infty \cos t/t\,dt$. Konvergen oleh nomor 39, bukan absolut oleh nomor 44. Jadi kondisional.
+46. Nilai absolut paling banyak $x^{-1/2}$ yang integrabel di nol. Konvergen absolut.
+47. $t=x^3$, $dx=\tfrac13t^{-2/3}dt$. Dirichlet memberi konvergensi; pembuktian selang cosinus seperti nomor 40 menunjukkan tidak absolut karena $p=2/3$. Jadi kondisional.
+48. Bobot $1/\ln(1+x)$ positif, turun ke nol; Dirichlet memberi konvergensi. Pada selang $J_k$, kontribusi absolut minimal $(\pi/3)/\ln(1+(k+1)\pi)$. Karena $\ln(1+z)\le z$ untuk $z\ge0$, jumlahnya dibatasi dari bawah kelipatan harmonik. Jadi kondisional.
+49. Batas $2Mg(A)=6/A^2$.
+50. Sah: parsial $\int_1^\infty xe^{-x}dx$, hasil kali $-xe^{-x}\to0$ dan sisa $\int e^{-x}$ konvergen. Gagal: parsial $\int_1^\infty\sin x\,dx$ dengan $u=1,v=-\cos x$; suku batas tidak memiliki limit. Identitas pada setiap selang terbatas tetap benar, tetapi tidak memberi nilai tak wajar berhingga.
+
+#### Evaluasi mandiri
+
+1. Hitung $\int_{-\infty}^\infty 3/(1+4x^2)\,dx$ dengan limit independen.
+2. Tentukan konvergensi semua ujung dari $\int_0^\infty dx/[x^p(1+x)]$ sebagai fungsi $p$ real.
+3. Hitung $\int_{-1}^4|x+1/2|^{-1/2}dx$ dan sertakan dua limit.
+4. Tentukan konvergensi $\int_0^1(e^x-1)/x^{5/2}dx$ dan $\int_0^1(e^x-1)/x^{4/3}dx$.
+5. Buktikan uji perbandingan positif pada ujung singular dengan kelengkapan real.
+6. Buktikan konvergensi absolut $\int_0^\infty\sin x/[x(1+x)]\,dx$ di kedua ujung.
+7. Dengan integrasi parsial tentu, buktikan batas $\left|\int_A^B\sin x/x^p\,dx\right|\le2/A^p$ untuk $B\gt A\ge1$, $p\gt 0$. Klasifikasikan absolut/kondisional.
+8. Tentukan konvergensi $\int_0^1 \sin(1/x)/x^{3/2}dx$ dan $\int_0^1 \sin(1/x)/x^2dx$ melalui substitusi.
+9. Buktikan bahwa integral tak wajar $\int_1^\infty \sin x/x$ tidak konvergen absolut tanpa menggunakan nilai eksak integral sinus.
+10. Gunakan parsial untuk menghitung $\int_0^\infty xe^{-2x}dx$, dan nyatakan mengapa setiap suku limit sah.
+
+#### Solusi evaluasi
+
+1. Antiturunan $(3/2)\arctan(2x)$, pisah di nol. Bagian kiri limit $3\pi/4$, kanan $3\pi/4$. Jumlah $3\pi/2$.
+2. Dekat nol rasio integran terhadap $x^{-p}$ menuju satu, sehingga konvergen bila $p\lt 1$. Di tak hingga rasio terhadap $x^{-(p+1)}$ menuju satu, sehingga syarat $p+1\gt 1$, yaitu $p\gt 0$. Integral dua ujung konvergen tepat bila $0\lt p\lt 1$.
+3. Singular di $-1/2$. Substitusi $t=-x-1/2$ pada kiri dan $t=x+1/2$ pada kanan. Limit kiri $\lim_{\varepsilon\downarrow0}\int_\varepsilon^{1/2}t^{-1/2}dt=2\sqrt{1/2}=\sqrt2$. Limit kanan $\lim_{\delta\downarrow0}\int_\delta^{9/2}t^{-1/2}dt=3\sqrt2$. Jumlah $4\sqrt2$.
+4. Karena $(e^x-1)/x\to1$, pembanding pertama $x^{-3/2}$ divergen dan kedua $x^{-1/3}$ konvergen. Kedua integran positif pada $(0,1]$.
+5. Jika $0\le f\le g$ pada $(a,b]$, $F(\varepsilon)=\int_{a+\varepsilon}^b f$ meningkat ketika $\varepsilon$ turun. Jika integral $g$ berhingga, semua $F$ dibatasi dari atas oleh nilai tersebut. Supremumnya real berhingga dan limit saat $\varepsilon\downarrow0$ sama dengan supremum: untuk setiap selisih positif, ada nilai yang berada lebih dekat supremum, dan semua nilai dengan $\varepsilon$ lebih kecil tidak lebih jauh. Jadi $f$ konvergen. Arah divergensi mengikuti ketaksamaan yang sama.
+6. Dekat nol, $|\sin x|/x\le1$, sehingga integran absolut $\le1/(1+x)\le1$. Di tak hingga $|\sin x|/[x(1+x)]\le x^{-2}$. Kedua ujung konvergen absolut.
+7. Parsial: $[-x^{-p}\cos x]_A^B-p\int_A^B x^{-p-1}\cos x\,dx$. Taksir $A^{-p}+B^{-p}+p\int_A^B x^{-p-1}dx=2A^{-p}$. Ini memberi konvergensi untuk semua $p\gt 0$. Absolut bila $p\gt 1$ dari perbandingan; bila $p\le1$, selang $J_k$ memberi batas bawah deret harmonik.
+8. $t=1/x$, $dx=-t^{-2}dt$. Kasus pertama menjadi $\int_1^\infty t^{-1/2}\sin t\,dt$, konvergen kondisional. Kasus kedua menjadi $\int_1^\infty\sin t\,dt$, tidak konvergen (osilasi).
+9. Gunakan selang $[k\pi+\pi/6,k\pi+5\pi/6]$ yang panjang $2\pi/3$, dengan $|\sin x|\ge1/2$ dan $x\le(k+1)\pi$. Luas masing-masing paling sedikit $1/(3(k+1))$. Jumlah atas selang-selang terpisah tersebut membesar tanpa batas, sebab blok harmonik berkontribusi paling sedikit konstanta positif. Jadi integral absolut divergen, tanpa perlu nilai integral bertanda.
+10. Pada $[0,R]$, $u=x,dv=e^{-2x}dx$, $v=-e^{-2x}/2$. Maka $\int_0^Rxe^{-2x}dx=[-xe^{-2x}/2]_0^R+\frac12\int_0^Re^{-2x}dx$. Batas produk menuju nol dari dominasi eksponensial terhadap pangkat; integral sisa menuju $1/2$. Hasil $1/4$.
+
+#### Ringkasan dan audit belajar
+
+Integral tak wajar adalah limit integral biasa. Dua ujung tak berhingga dan dua sisi singular internal tidak boleh dibatalkan dengan pemotongan simetris. Konvergen berarti limit real berhingga; divergensi ke tak hingga dan osilasi dibedakan.
+
+Uji pangkat memberikan pembanding dasar, dengan batas $p\gt 1$ pada tak hingga dan $p\lt 1$ dekat nol. Untuk integran nonnegatif, monotonicitas jumlah parsial dan kelengkapan real membenarkan uji perbandingan. Konvergensi absolut mengendalikan integral bertanda melalui ketaksamaan segitiga. Osilasi memungkinkan konvergensi kondisional, yang dibuktikan menggunakan Cauchy atau Dirichlet.
+
+**Batas cakupan sumber:** R4 hlm. 393–398 juga berisi evaluasi integral log sinus, gamma, Wallis, Gaussian, nilai eksak integral sinus, serta identitas integral berbeda skala. Bagian ini membuktikan keterintegralan dan syarat limit yang akan diperlukan untuk metode khusus tersebut; evaluasi khusus tidak diklaim selesai. R4 Bab 23 hlm. 473–482 membahas perbandingan, integral test dan konvergensi absolut bagi **deret**; prinsip analitis terkait dikenalkan di sini pada integral, sedangkan semua uji deret diajarkan pada domain bab deret. Tidak ada penggabungan dua limit yang gagal hanya karena ekspresi aljabarnya tampak dapat disederhanakan.
+
+### Bab 6.1 B — Bobot monoton, kernel pemusat, dan fungsi Gamma
+
+Pada bagian A, kita telah melihat bahwa integral tak wajar harus didefinisikan melalui limit yang benar. Sekarang kita menggunakan prinsip tersebut pada beberapa teorema dan integral yang memiliki peran lebih luas.
+
+Kita tidak akan hanya belajar menghitung. Kita akan mempelajari alasan mengapa suatu limit boleh diambil, bagaimana sebuah bobot membuat kontribusi tertentu dominan, dan bagaimana integral dapat mendefinisikan fungsi baru.
+
+#### Teorema nilai rata-rata kedua dan penjumlahan Abel (CII06.05)
+
+Kata **bobot** berarti faktor yang mengubah kontribusi masing-masing bagian integral. Jika kita mengintegralkan $f(x)\phi(x)$, maka $\phi(x)$ memberi bobot kepada $f(x)$.
+
+Kita sudah mempelajari Teorema Nilai Rata-rata untuk Integral. Bentuk pertama umumnya menggunakan fungsi kontinu yang dikalikan bobot nonnegatif. Bentuk kedua memakai hipotesis yang berbeda: bobotnya monoton.
+
+Misalkan $f$ Riemann-integrabel pada $[a,b]$ dan $\phi$ monoton pada $[a,b]$. Artinya $\phi$ tidak menurun atau tidak meningkat; tidak harus monoton ketat, dan tidak harus kontinu.
+
+Maka terdapat $\xi\in[a,b]$ sehingga
+
+```math
+\boxed{
+\int_a^b f(x)\phi(x)\,dx
+=\phi(a)\int_a^\xi f(x)\,dx
++\phi(b)\int_\xi^b f(x)\,dx.
+}
+```
+
+Titik $\xi$ bergantung pada kedua fungsi; ia tidak harus unik.
+
+Hipotesis monotonitas melekat pada $\phi$. Fungsi $f$ bahkan boleh berubah tanda. Karena $\phi$ monoton pada interval tertutup berhingga, ia terbatas dan Riemann-integrabel; hasil kalinya dengan $f$ juga Riemann-integrabel.
+
+##### Kasus yang mudah dibuktikan melalui integrasi parsial
+
+Pertama asumsikan $f$ kontinu, $\phi$ memiliki turunan kontinu, $\phi$ tidak meningkat, dan $\phi(b)=0$.
+
+Definisikan
+
+```math
+F(x)=\int_a^x f(t)\,dt.
+```
+
+Dengan integrasi parsial,
+
+```math
+\begin{aligned}
+\int_a^b f(x)\phi(x)\,dx
+&=[F(x)\phi(x)]_a^b
+-\int_a^b F(x)\phi'(x)\,dx\\
+&=\int_a^b F(x)(-\phi'(x))\,dx.
+\end{aligned}
+```
+
+Suku batas nol karena $F(a)=0$ dan $\phi(b)=0$.
+
+Bobot $-\phi'(x)$ nonnegatif. Karena $F$ kontinu, terdapat minimum $m$ dan maksimum $M$ dari $F$ pada interval.
+
+```math
+m\int_a^b(-\phi')\le
+\int_a^b F(-\phi')\le
+M\int_a^b(-\phi').
+```
+
+Integral bobot adalah $\phi(a)-\phi(b)=\phi(a)$.
+
+Jika $\phi(a)=0$, monotonitas dan $\phi(b)=0$ memaksa $\phi$ identik nol. Teorema jelas benar.
+
+Jika $\phi(a)\gt 0$, bagi ketaksamaan dengan $\phi(a)$. Nilai rata-rata yang diperoleh ada di antara $m$ dan $M$. Teorema Nilai Antara untuk $F$ menjamin terdapat $\xi$ dengan
+
+```math
+\int_a^b f(x)\phi(x)\,dx=\phi(a)F(\xi).
+```
+
+Namun pembuktian di atas membutuhkan turunan $\phi$. Kita sekarang akan menghapus asumsi tersebut menggunakan aljabar jumlah berhingga.
+
+##### Penjumlahan parsial Abel
+
+Kata *parsial* berarti sebagian. Diberikan bilangan $a_1,\dots,a_n$ dan $b_1,\dots,b_n$, definisikan jumlah parsial $s_k=a_1+\cdots+a_k$ dan $s_0=0$.
+
+Karena $a_k=s_k-s_{k-1}$,
+
+```math
+\begin{aligned}
+\sum_{k=1}^n a_kb_k
+&=\sum_{k=1}^n(s_k-s_{k-1})b_k\\
+&=\sum_{k=1}^{n-1}s_k(b_k-b_{k+1})+s_nb_n.
+\end{aligned}
+```
+
+Persamaan kedua diperoleh dengan menggeser indeks pada jumlah yang mengandung $s_{k-1}$. Semua jumlah berhingga, sehingga tidak ada persoalan pertukaran limit.
+
+Inilah **rumus penjumlahan Abel**, atau *summation by parts*. Ia merupakan analog diskret dari integrasi parsial.
+
+Jika $b_1\ge b_2\ge\cdots\ge b_n\ge0$ dan $m\le s_k\le M$, maka semua koefisien $b_k-b_{k+1}$ dan $b_n$ nonnegatif. Jumlah seluruh koefisien adalah $b_1$ (penjumlahan teleskopik).
+
+Akibatnya,
+
+```math
+m b_1\le\sum_{k=1}^n a_kb_k\le M b_1.
+```
+
+Ini disebut **Lemma Abel**.
+
+Sebagai contoh, pilih $a_1=3,a_2=-4,a_3=2$ dan $b_1=5,b_2=3,b_3=1$. Jumlah parsialnya $3,-1,1$. Nilai bobot adalah $15-12+2=5$.
+
+Rumus Abel memberi $3(5-3)+(-1)(3-1)+1(1)=5$, sesuai perhitungan langsung.
+
+Karena $m=-1$ dan $M=3$, kita juga langsung mengetahui bahwa jumlah tersebut berada dalam interval $[-5,15]$.
+
+##### Bukti umum Teorema Nilai Rata-rata kedua
+
+Kita pertahankan sementara asumsi $\phi$ tidak meningkat dan $\phi(b)=0$, tetapi $f$ hanya Riemann-integrabel dan $\phi$ boleh melompat.
+
+Ambil partisi $a=x_0\lt x_1\lt \cdots\lt x_n=b$. Definisikan
+
+```math
+a_k=\int_{x_{k-1}}^{x_k}f(t)\,dt,\qquad
+b_k=\phi(x_{k-1}).
+```
+
+Jumlah parsial $s_k=\int_a^{x_k}f=F(x_k)$. Karena $F$ kontinu (bahkan Lipschitz, sebab $f$ terbatas), terdapat minimum $m$ dan maksimum $M$ dari $F$.
+
+Lemma Abel memberi
+
+```math
+m\phi(a)\le
+\sum_{k=1}^{n}\phi(x_{k-1})
+\int_{x_{k-1}}^{x_k} f(t)dt
+\le M\phi(a).
+```
+
+Kita perlu membuktikan bahwa jumlah tengah mendekati $\int_a^b f(t)\phi(t)dt$ saat lebar partisi maksimum, yaitu *mesh*, menuju nol.
+
+Misalkan $|f(t)|\le K$ dan lebar terbesar tiap potongan adalah $\delta$.
+
+Karena bobot tidak meningkat,
+
+```math
+0\le\phi(x_{k-1})-\phi(t)
+\le\phi(x_{k-1})-\phi(x_k)
+```
+
+pada potongan ke-$k$.
+
+Jadi nilai mutlak selisih kedua integral dibatasi oleh
+
+```math
+\begin{aligned}
+&K\sum_{k=1}^{n}(x_k-x_{k-1})
+\bigl(\phi(x_{k-1})-\phi(x_k)\bigr)\\
+&\qquad\le K\delta(\phi(a)-\phi(b)).
+\end{aligned}
+```
+
+Ketika $\delta\to0$, batas tersebut menuju nol. Kita memperoleh
+
+```math
+m\phi(a)\le\int_a^b f(t)\phi(t)dt\le M\phi(a).
+```
+
+Dengan argumen nilai antara yang sama seperti sebelumnya, terdapat $\xi$ sehingga integral sama dengan $\phi(a)F(\xi)$.
+
+Untuk bobot tidak meningkat yang tidak memenuhi $\phi(b)=0$, definisikan $\psi(x)=\phi(x)-\phi(b)$. Bobot baru tidak meningkat, nonnegatif, dan nol di $b$.
+
+Hasil sebelumnya memberi
+
+```math
+\begin{aligned}
+\int_a^b f\phi
+&=\phi(b)\int_a^b f+\int_a^b f\psi\\
+&=\phi(b)F(b)+(\phi(a)-\phi(b))F(\xi)\\
+&=\phi(a)\int_a^\xi f+\phi(b)\int_\xi^b f.
+\end{aligned}
+```
+
+Jika $\phi$ tidak menurun, gunakan hasil tersebut untuk $-\phi$, yang tidak meningkat, lalu kalikan kesamaan dengan $-1$.
+
+Dengan demikian teorema berlaku tanpa turunan bobot.
+
+##### Mengapa monotonitas tidak boleh dihapus?
+
+Ambil $f(x)=1$ dan $\phi(x)=x(1-x)$ pada $[0,1]$.
+
+Kedua nilai ujung bobot nol. Jika teorema diterapkan tanpa syarat monoton, sisi kanan selalu nol untuk setiap $\xi$.
+
+Namun
+
+```math
+\int_0^1x(1-x)\,dx=\frac16.
+```
+
+Bobot naik lalu turun; ia tidak monoton. Contoh ini menyangkal klaim yang lebih luas.
+
+##### Jembatan menuju uji Dirichlet
+
+Jika $F(x)=\int_A^x f$ terbatas pada $[A,\infty)$, dan $g$ tidak meningkat, nonnegatif serta menuju nol, maka pada setiap interval $[u,v]\subset[A,\infty)$ berlaku
+
+```math
+\left|\int_u^v f(t)g(t)\,dt\right|
+\le 2K g(u),\qquad |F(x)|\le K.
+```
+
+Sebab primitif bertolak dari $u$, yaitu $F(x)-F(u)$, bernilai mutlak paling besar $2K$. Terapkan teorema kedua kepada $g-g(v)$, atau langsung pecah menjadi dua suku dengan bobot $g(u)$ dan $g(v)$ pada rumus. Cara langsung yang tepat menggunakan
+
+```math
+\int_u^v f g
+=(g(u)-g(v))(F(\xi)-F(u))
++g(v)(F(v)-F(u)).
+```
+
+Karena dua koefisien nonnegatif dan jumlahnya $g(u)$, batasnya benar. Saat $u$ membesar, batas menuju nol. Kriteria Cauchy untuk integral tak wajar menjamin konvergensi.
+
+Contoh: $f(t)=\cos t$, $g(t)=1/t$ pada $[1,\infty)$. Primitif kosinus terbatas; integral $\int_1^\infty (\cos t)/t\,dt$ konvergen. Pembatalan tanda berperan. Bukti ini belum menunjukkan konvergensi mutlak (bahkan integral mutlaknya divergen).
+
+Analogi diskretnya mengikuti Lemma Abel: jika jumlah parsial $a_n$ terbatas, dan $b_n$ tidak meningkat menuju nol, maka $\sum a_nb_n$ konvergen. Kita akan mempelajari uji Dirichlet, uji Abel dan konvergensi seragam suatu deret secara sistematis pada bab deret.
+
+#### Kernel pemusat dan limit integral berbobot (CII06.06)
+
+Kita mempelajari **identitas pendekatan** (*approximate identity*). Kata *aproksimasi* berasal dari Latin *approximare*, mendekatkan.
+
+Masalahnya begini: kita ingin memperoleh nilai fungsi $f$ di titik tertentu, tetapi operasi yang kita ketahui adalah integral. Dapatkah kita memilih bobot yang semakin terkonsentrasi di dekat titik tersebut sehingga integral mendekati nilai $f$?
+
+##### Kernel dengan penyangga kompak
+
+Misalkan $\phi$ Riemann-integrabel, nonnegatif, dan bernilai nol di luar $[-1,1]$, dengan
+
+```math
+\int_{-1}^{1}\phi(t)\,dt=1.
+```
+
+Himpunan tertutup yang memuat tempat fungsi mungkin tidak nol disebut **penyangga** (*support*). Di sini penyangga berada dalam interval tertutup dan terbatas, sehingga kompak.
+
+Untuk $h\gt 0$ definisikan
+
+```math
+\phi_h(x)=\frac1h\phi(x/h).
+```
+
+Substitusi $x=ht$ menunjukkan bahwa
+
+```math
+\int_{-h}^{h}\phi_h(x)\,dx=1.
+```
+
+Bobot menyempit, tetapi massanya tetap satu. Faktor $1/h$ sangat penting. Tanpanya, massa justru menuju nol.
+
+Jika $f$ Riemann-integrabel pada $[-1,1]$ dan kontinu di nol, maka
+
+```math
+\lim_{h\to0^+}\int_{-1}^{1}\phi_h(x)f(x)\,dx=f(0).
+```
+
+**Bukti.** Untuk $0\lt h\le1$, integran nol di luar $[-h,h]$. Karena massa kernel satu,
+
+```math
+\begin{aligned}
+\int_{-1}^{1}\phi_h(x)f(x)\,dx-f(0)
+&=\int_{-h}^{h}\phi_h(x)(f(x)-f(0))dx.
+\end{aligned}
+```
+
+Untuk setiap $\varepsilon\gt 0$, kontinuitas $f$ di nol memberikan $\delta\gt 0$ sehingga $|f(x)-f(0)|\lt \varepsilon$ jika $|x|\lt \delta$.
+
+Pilih $h\lt \delta$. Karena bobot nonnegatif,
+
+```math
+\left|\int_{-1}^{1}\phi_h(x)f(x)\,dx-f(0)\right|
+\le\varepsilon\int_{-h}^{h}\phi_h(x)\,dx=\varepsilon.
+```
+
+Tidak diperlukan kontinuitas $f$ di semua titik. Hanya kontinuitas di pusat dan keterintegralan pada interval kerja.
+
+##### Contoh 1: rata-rata lokal
+
+Ambil $\phi(t)=1/2$ untuk $|t|\le1$, dan nol di luar interval.
+
+Maka
+
+```math
+\phi_h(x)=\begin{cases}
+1/(2h),&|x|\le h,\\
+0,&|x|\gt h.
+\end{cases}
+```
+
+Integral berikut merupakan rata-rata nilai $f$ pada interval kecil.
+
+```math
+\frac1{2h}\int_{-h}^{h} f(x)\,dx.
+```
+
+Untuk $f(x)=3+x^2$, rata-ratanya
+
+```math
+3+\frac{h^2}{3},
+```
+
+dan limitnya 3.
+
+Jika pusat diganti menjadi $c$, cukup pakai $\phi_h(x-c)$ dan syarat kontinuitas di $c$; hasilnya $f(c)$.
+
+##### Kernel dengan ekor tak kompak
+
+Tidak semua kernel bernilai nol di luar interval berhingga. Ambil
+
+```math
+K_h(x)=\frac{h}{\pi(h^2+x^2)},\qquad h\gt 0.
+```
+
+Ini disebut kernel Cauchy. Ia nonnegatif dan memiliki massa satu pada seluruh garis real:
+
+```math
+\int_{-\infty}^{\infty}K_h(x)dx
+=\frac1\pi[\arctan(x/h)]_{-\infty}^{\infty}=1.
+```
+
+Setiap kernel $K_h$ memiliki ekor di luar interval mana pun. Karena itu, bukti kompak tidak dapat dipakai begitu saja.
+
+Untuk $\delta\gt 0$, pada $|x|\ge\delta$ berlaku
+
+```math
+K_h(x)\le\frac{h}{\pi x^2}.
+```
+
+Maka massa ekor memenuhi
+
+```math
+\int_{|x|\ge\delta}K_h(x)dx
+\le\frac{2h}{\pi\delta}\to0.
+```
+
+Ini fakta yang kita perlukan: bukan penyangga mengecil secara harfiah, melainkan massa di luar setiap lingkungan pusat menghilang.
+
+Jika $f$ terbatas pada seluruh garis real, locally Riemann-integrabel, dan kontinu di nol, integral $K_h f$ konvergen mutlak. Misalkan $|f|\le B$.
+
+Tetapkan $\varepsilon\gt 0$ dan pilih $\delta$ dari kontinuitas $f$ di nol.
+
+Pisahkan galat:
+
+```math
+\int_{\mathbb R}K_h(x)(f(x)-f(0))dx
+=\int_{|x|\lt \delta}\cdots+\int_{|x|\ge\delta}\cdots.
+```
+
+Integral pertama bernilai mutlak paling besar $\varepsilon$, karena massa kernel tidak melebihi satu.
+
+Integral kedua dibatasi $2B$ kali massa ekor, sehingga menuju nol. Maka
+
+```math
+\lim_{h\to0^+}\int_{\mathbb R}K_h(x)f(x)dx=f(0).
+```
+
+Notasi $\int_{\mathbb R}$ pada konteks ini berarti integral tak wajar dari kedua sisi, yang telah dibuktikan konvergen mutlak.
+
+##### Kasus interval terbatas
+
+Dalam masalah sumber, kernel tidak dinormalisasi dengan $\pi$. Jika $f$ Riemann-integrabel pada $[-1,1]$ dan kontinu di nol, maka
+
+```math
+\lim_{h\to0^+}\int_{-1}^1\frac{h f(x)}{h^2+x^2}dx
+=\pi f(0).
+```
+
+Salah satu bukti adalah memperluas $f$ menjadi nol di luar $[-1,1]$. Perluasan itu masih terbatas, Riemann-integrabel pada tiap interval tertutup berhingga, dan kontinu di pusat. Gunakan hasil sebelumnya, kemudian kalikan dengan $\pi$.
+
+Cara lain: massa pada $[-1,1]$ adalah $2\arctan(1/h)\to\pi$. Kita pisahkan galat bagian dekat pusat dan bagian luar dengan estimasi ekor tadi.
+
+##### Kontinuitas pusat benar-benar diperlukan
+
+Misalkan $f(x)=1$ untuk $x\gt 0$, $f(x)=0$ untuk $x\lt 0$, dan $f(0)=0$.
+
+Kernel kotak yang simetris menghasilkan
+
+```math
+\frac1{2h}\int_{-h}^h f(x)dx=\frac12.
+```
+
+Nilai rata-rata tidak mendekati $f(0)=0$. Nilai khusus di satu titik tidak memengaruhi integral, sehingga tidak mungkin semua fungsi terintegralkan selalu dipulihkan pada setiap titik tanpa syarat tambahan.
+
+##### Jangan menukar limit dan integral tanpa hipotesis
+
+Kernel $K_h(x)$ menuju nol untuk setiap $x\ne0$. Tetapi massanya selalu satu.
+
+Jika seseorang menulis $\lim_{h\to0}\int K_h=\int\lim_{h\to0}K_h=0$, ia telah melakukan pertukaran limit yang tidak dibenarkan. Di nol kernel justru tidak memiliki limit hingga; mengubah nilai di satu titik tidak mengembalikan konvergensi seragam.
+
+Pada interval berhingga, konvergensi seragam $f_n\to f$ untuk fungsi Riemann-integrabel memang memungkinkan pertukaran integral karena
+
+```math
+\left|\int_a^b(f_n-f)\right|
+\le (b-a)\sup_{x\in[a,b]}|f_n(x)-f(x)|.
+```
+
+Pada interval tak terbatas, perkiraan ini tidak cukup. Kita memerlukan kontrol ekor atau teorema konvergensi yang sesuai.
+
+Kita akan mempelajari bentuk-bentuk konvergensi seragam lebih jauh pada bab deret. Untuk sekarang, bukti kernel dilakukan secara eksplisit dengan massa dan ekor, bukan dengan menebak pertukaran limit.
+
+#### Integral tak wajar logaritma sinus (CII06.07)
+
+Pertimbangkan
+
+```math
+I=\int_0^\pi\ln(\sin x)\,dx.
+```
+
+Pada $0\lt x\lt \pi$, $\sin x\gt 0$, sehingga logaritma terdefinisi. Namun di kedua ujung, $\sin x$ menuju nol dan logaritma menuju $-\infty$.
+
+Sebelum menghitung nilai integral, kita harus memastikan integral tak wajar itu konvergen.
+
+##### Konvergensi di ujung nol dan π
+
+Pada $0\lt x\le\pi/2$, kita memiliki
+
+```math
+\frac{2x}{\pi}\le\sin x\le x.
+```
+
+Ketaksamaan kiri berasal dari kekonkafan sinus pada $[0,\pi/2]$: grafiknya berada di atas tali busur kedua ujung. Ketaksamaan kanan berasal dari $\sin x\le x$ pada $x\ge0$.
+
+Logaritma monoton naik, sehingga
+
+```math
+\ln(2x/\pi)\le\ln(\sin x)\le\ln x.
+```
+
+Untuk menjamin integrabilitas mutlak, cukup gunakan $0\lt \sin x\le1$, sehingga
+
+```math
+0\le-\ln(\sin x)\le-\ln(2x/\pi).
+```
+
+Integral $-\ln x$ dari 0 ke 1 konvergen. Memang antiturunannya adalah $-x\ln x+x$, dan $x\ln x\to0$ saat $x\to0^+$.
+
+Untuk membuktikan limit terakhir, tulis $x=e^{-s}$ sehingga $x|\ln x|=se^{-s}\to0$ ketika $s\to\infty$. Eksponensial mendominasi pangkat pertama.
+
+Maka $\ln(\sin x)$ terintegralkan mutlak pada separuh kiri. Pada separuh kanan, gunakan $\sin(\pi-x)=\sin x$. Kedua limit ujung berhingga secara terpisah.
+
+##### Menghitung melalui simetri
+
+Definisikan
+
+```math
+A=\int_0^{\pi/2}\ln(\sin x)\,dx.
+```
+
+Substitusi $u=\pi/2-x$, dilakukan terlebih dahulu pada interval terpotong, memberi
+
+```math
+A=\int_0^{\pi/2}\ln(\cos x)\,dx.
+```
+
+Kedua integral telah terbukti konvergen mutlak melalui simetri. Karena itu, penjumlahan dan penggabungan log sah.
+
+```math
+2A=\int_0^{\pi/2}\ln(\sin x\cos x)\,dx.
+```
+
+Identitas $\sin(2x)=2\sin x\cos x$ memberi
+
+```math
+2A=\int_0^{\pi/2}\ln(\sin(2x))dx
+-\frac{\pi}{2}\ln2.
+```
+
+Substitusi $u=2x$ mengubah integral pertama menjadi $I/2$. Simetri terhadap $\pi/2$ memberi $I=2A$. Maka
+
+```math
+2A=A-\frac{\pi}{2}\ln2.
+```
+
+Selesaikan persamaan untuk $A$:
+
+```math
+A=-\frac{\pi}{2}\ln2.
+```
+
+Dengan demikian,
+
+```math
+\boxed{\int_0^\pi\ln(\sin x)\,dx=-\pi\ln2}.
+```
+
+Kita memperoleh nilai eksak tanpa mencari antiturunan elementer logaritma sinus.
+
+##### Bentuk lain yang mengikuti hasil tersebut
+
+Karena $\ln(\sin^2x)=2\ln(\sin x)$ di interior interval,
+
+```math
+\int_0^\pi\ln(\sin^2x)\,dx=-2\pi\ln2.
+```
+
+Untuk $\ln(2\sin x)$,
+
+```math
+\int_0^\pi\ln(2\sin x)\,dx
+=\pi\ln2+I=0.
+```
+
+Pada interval dengan sinus negatif, kita harus menggunakan $\ln|\sin x|$ jika ingin mempertahankan nilai real. Jika titik nol berada di dalam interval, pisahkan integral di setiap titik tersebut. Hasil untuk satu periode dapat dihitung melalui simetri dan periodisitas nilai mutlak, setelah semua integral bagian terbukti konvergen.
+
+#### Fungsi Gamma: interpolasi faktorial melalui integral (CII06.08)
+
+Huruf kapital Yunani $\Gamma$ dibaca gamma.
+
+Untuk setiap bilangan real $s\gt 0$, fungsi Gamma didefinisikan oleh
+
+```math
+\Gamma(s)=\int_0^\infty t^{s-1}e^{-t}\,dt.
+```
+
+**Interpolasi** berarti membangun fungsi yang menghubungkan nilai-nilai pada titik diskret dengan nilai-nilai di antara titik tersebut. Gamma akan menghubungkan faktorial bilangan bulat dengan parameter real positif.
+
+Akan tetapi definisi integral saja tidak cukup. Kita harus membuktikan bahwa nilai tersebut ada.
+
+##### Konvergensi dekat nol
+
+Untuk $0\lt t\le1$, berlaku $0\lt e^{-t}\le1$, sehingga
+
+```math
+0\le t^{s-1}e^{-t}\le t^{s-1}.
+```
+
+Jika $s\gt 0$, integral pembanding
+
+```math
+\int_0^1t^{s-1}dt=\frac1s
+```
+
+berhingga.
+
+Jika $s\le0$, justru $e^{-t}\ge e^{-1}$ pada interval tersebut, sehingga integran lebih besar atau sama dengan $e^{-1}t^{s-1}$. Integral pangkat ini divergen di nol. Jadi definisi integral Gamma hanya berlaku untuk $s\gt 0$ dalam pembahasan kita.
+
+##### Konvergensi di tak hingga
+
+Untuk $t\ge1$, pilih bilangan bulat $m\ge\max(s-1,0)$.
+
+Maka $t^{s-1}\le t^m$. Karena eksponensial tumbuh lebih cepat daripada setiap pangkat tetap, terdapat konstanta $C$ sehingga $t^m\le C e^{t/2}$ pada $[1,\infty)$.
+
+Kita dapat membuktikan pernyataan tersebut melalui seri eksponensial (persamaan $e^{t/2}\ge(t/2)^m/m!$ untuk $t\ge0$), atau melalui teorema pertumbuhan yang telah dibuktikan pada domain sebelumnya. Dengan cara pertama, pilih $C=2^m m!$.
+
+Akibatnya,
+
+```math
+0\le t^{s-1}e^{-t}\le Ce^{-t/2}.
+```
+
+Integral pembanding di tak hingga konvergen. Dengan demikian, $\Gamma(s)$ terdefinisi untuk semua $s\gt 0$.
+
+##### Relasi rekursi
+
+Kita ingin menghubungkan $\Gamma(s+1)$ dengan $\Gamma(s)$. Lakukan integrasi parsial terlebih dahulu pada interval terpotong $[\varepsilon,R]$.
+
+```math
+\int_\varepsilon^R t^s e^{-t}dt
+=[-t^s e^{-t}]_\varepsilon^R
++s\int_\varepsilon^R t^{s-1}e^{-t}dt.
+```
+
+Karena $s\gt 0$, suku ujung bawah $\varepsilon^s e^{-\varepsilon}\to0$ saat $\varepsilon\to0^+$.
+
+Suku ujung atas $R^s e^{-R}\to0$ karena eksponensial mendominasi pangkat.
+
+Dua integral telah dibuktikan konvergen, sehingga kita boleh mengambil kedua limit. Hasilnya
+
+```math
+\boxed{\Gamma(s+1)=s\Gamma(s)}.
+```
+
+Perhatikan: kita tidak menulis suku batas di tak hingga seolah-olah $\infty$ adalah angka, tetapi menghitung limitnya.
+
+##### Faktorial sebagai kasus khusus
+
+Nilai dasar adalah
+
+```math
+\Gamma(1)=\int_0^\infty e^{-t}dt=1.
+```
+
+Maka
+
+```math
+\Gamma(2)=1,\qquad
+\Gamma(3)=2,\qquad
+\Gamma(4)=6.
+```
+
+Dengan induksi,
+
+```math
+\Gamma(n)=(n-1)!,
+\qquad n=1,2,3,\ldots.
+```
+
+Jadi $n!=\Gamma(n+1)$, bukan $\Gamma(n)$. Pergeseran satu indeks ini sering menjadi sumber kesalahan.
+
+##### Parameter skala positif
+
+Untuk $\lambda\gt 0$, hitung
+
+```math
+\int_0^\infty t^{s-1}e^{-\lambda t}dt.
+```
+
+Substitusi $u=\lambda t$ pada integral terpotong menghasilkan faktor $\lambda^{-s}$. Setelah mengambil limit,
+
+```math
+\int_0^\infty t^{s-1}e^{-\lambda t}dt
+=\frac{\Gamma(s)}{\lambda^s}.
+```
+
+Contoh:
+
+```math
+\int_0^\infty t^3 e^{-2t}dt=\frac{\Gamma(4)}{2^4}=\frac38.
+```
+
+Syarat $\lambda\gt 0$ penting. Untuk $\lambda=0$ dan $s\gt 0$, integral pangkat saja divergen di tak hingga; untuk $\lambda\lt 0$, eksponensial meningkat.
+
+##### Bentuk dengan eksponen pangkat
+
+Jika $q,r\gt 0$, substitusi $u=t^q$ memberikan
+
+```math
+\int_0^\infty t^{r-1}e^{-t^q}dt
+=\frac1q\Gamma(r/q).
+```
+
+Contoh:
+
+```math
+\int_0^\infty t^5e^{-t^2}dt
+=\frac12\Gamma(3)=1.
+```
+
+Untuk nilai $s=1/2$,
+
+```math
+\Gamma(1/2)=2\int_0^\infty e^{-u^2}du.
+```
+
+Integral di kanan disebut integral Gaussian. Nilai eksaknya $\sqrt\pi/2$ akan dibuktikan pada bagian integral Gaussian. Jadi $\Gamma(1/2)=\sqrt\pi$ mengikuti hasil itu, tetapi kita belum menggunakannya sebagai fakta yang sudah dibuktikan pada bab ini.
+
+Relasi rekursi sudah cukup untuk menyatakan
+
+```math
+\Gamma(3/2)=\frac12\Gamma(1/2),\qquad
+\Gamma(5/2)=\frac34\Gamma(1/2).
+```
+
+Setelah nilai dasar setengah dibuktikan, seluruh nilai positif setengah-bulat diperoleh.
+
+##### Kontinuitas Gamma dan kontrol ekor
+
+Gamma bukan hanya cocok dengan faktorial pada bilangan bulat. Ia kontinu untuk parameter positif.
+
+Ambil interval parameter tertutup $[\alpha,\beta]\subset(0,\infty)$.
+
+Pada $0\lt t\le1$,
+
+```math
+t^{s-1}e^{-t}\le t^{\alpha-1}.
+```
+
+Pada $t\ge1$, pilih bilangan bulat $m\ge\max(\beta-1,0)$, sehingga
+
+```math
+t^{s-1}e^{-t}\le Ce^{-t/2}
+```
+
+dengan $C$ yang sama untuk semua $s\in[\alpha,\beta]$.
+
+Kedua fungsi pembanding terintegralkan. Maka kontribusi $t\to0$ dan $t\to\infty$ dapat dibuat kecil secara seragam terhadap parameter $s$.
+
+Pada interval terpotong $[\varepsilon,R]$, integran kontinu bersama pada persegi panjang kompak $[\alpha,\beta]\times[\varepsilon,R]$. Kontinuitas seragam menjamin integral terpotong kontinu dalam $s$.
+
+Gabungkan: pilih batas kecil $\varepsilon$ dan besar $R$ agar kedua ekor kecil, lalu pilih $s$ dekat parameter sasaran agar beda integral terpotong kecil. Ini membuktikan kontinuitas $\Gamma$, tanpa menukar limit secara sembarang.
+
+##### Mengapa rekursi tidak mencirikan Gamma secara unik?
+
+Jika $p(s)$ kontinu, positif, berperiode satu, dan $p(1)=1$, maka fungsi
+
+```math
+H(s)=p(s)\Gamma(s)
+```
+
+juga memenuhi $H(1)=1$ dan $H(s+1)=sH(s)$.
+
+Sebagai contoh, pilih $p(s)=1+\frac12\sin(2\pi s)$. Faktor ini bernilai sedikitnya $1/2$ sehingga positif ketat.
+
+Maka $H$ berbeda dari Gamma pada beberapa nilai, meskipun cocok di semua bilangan bulat positif.
+
+Gamma mempunyai satu sifat penting tambahan: $\ln\Gamma$ konveks. Kita dapat melihat konveksitas titik tengah dengan Cauchy–Schwarz untuk integral pada interval terpotong, kemudian mengambil limit.
+
+```math
+\Gamma\left(\frac{s+t}{2}\right)^2
+\le\Gamma(s)\Gamma(t),\qquad s,t\gt 0.
+```
+
+Memang integran kiri sebelum kuadrat adalah hasil kali $\sqrt{u^{s-1}e^{-u}}$ dan $\sqrt{u^{t-1}e^{-u}}$. Semua integral kuadrat yang diperlukan konvergen.
+
+Mengambil log, membagi dua, dan menggunakan kontinuitas memberi ketaksamaan konveksitas titik tengah, lalu semua kombinasi konveks (mula-mula koefisien diadik, kemudian limit).
+
+Teorema Bohr–Mollerup yang lebih lanjut menyatakan bahwa Gamma adalah satu-satunya fungsi positif log-konveks pada $(0,\infty)$ yang memenuhi normalisasi 1 dan rekursi tersebut. Kami menyebutkannya sebagai teorema, bukan berpura-pura telah membuktikan keunikannya di sini.
+
+Relasi faktorial integral $\int_0^\infty t^n e^{-t}dt=n!$ juga akan menjadi alat dalam pembuktian transendensi $e$. Bukti tersebut memerlukan pertimbangan bilangan prima dan estimasi faktorial tambahan; menunggu materi analisis lanjutan.
+
+#### Latihan bertingkat
+
+Untuk setiap integral tak wajar, jelaskan konvergensinya dahulu. Untuk persoalan limit integral, jangan memakai pertukaran limit tanpa pembenaran.
+
+##### A. Bobot monoton dan Abel (1–13)
+
+1. Hitung jumlah parsial untuk $a=(2,-5,4)$.
+2. Dengan $a$ pada soal 1 dan $b=(4,2,1)$, hitung $\sum a_k b_k$ langsung, lalu melalui rumus Abel.
+3. Gunakan Lemma Abel untuk membatasi nilai pada soal 2 dari minimum dan maksimum jumlah parsial.
+4. Misalkan $|s_k|\le4$ dan $b_k$ tidak meningkat, nonnegatif, dengan $b_1=1/10$. Batasi $\left|\sum_{k=1}^n a_kb_k\right|$.
+5. Jika $a=(1,-1,1,-1)$ dan $b=(1,1/2,1/3,1/4)$, periksa Lemma Abel.
+6. Buktikan rumus penjumlahan Abel untuk $n=3$ dengan mengembangkan kedua ruas.
+7. Ambil $f(x)=2x$, $\phi(x)=1-x$ pada $[0,1]$. Temukan $\xi$ pada Teorema Nilai Rata-rata kedua.
+8. Ambil $f(x)=1$, $\phi(x)=2+x$ pada $[0,2]$. Temukan $\xi$.
+9. Ambil $f(x)=1$, dan $\phi(x)=3$ pada $[0,1)$, $\phi(x)=1$ pada $[1,2]$. Temukan $\xi$ dan jelaskan mengapa teorema berlaku meskipun $\phi$ tidak kontinu.
+10. Ambil $f(x)=x-1$, $\phi(x)=2-x$ pada $[0,2]$. Hitung integral berbobot dan cari semua $\xi$ yang memenuhi rumus.
+11. Berikan contoh bobot nonmonoton dengan kedua nilai ujung nol yang menghasilkan integral berbobot tidak nol.
+12. Misalkan $f$ kontinu dan $F(x)=\int_1^x f$ memenuhi $|F(x)|\le5$. Jika $g(x)=1/\sqrt x$, beri batas untuk $|\int_u^vf g|$ pada $v\gt u\ge1$. Simpulkan konvergensi.
+13. Buktikan bahwa $\int_1^\infty \sin t/(t+2)\,dt$ konvergen tanpa mencari nilai eksak.
+
+##### B. Kernel pemusat (14–26)
+
+14. Tunjukkan bahwa $\phi(t)=1$ pada $[-1/2,1/2]$ dan nol di luar interval memiliki massa satu.
+15. Tentukan $\phi_h(x)=\phi(x/h)/h$ pada soal 14 dan hitung massanya.
+16. Hitung $\frac1{2h}\int_{-h}^h (5-3x+x^2)dx$ dan limitnya.
+17. Hitung $\frac1{2h}\int_{1-h}^{1+h}x^2dx$ dan limitnya.
+18. Untuk kernel kotak $\frac1{2h}$ pada $[-h,h]$, hitung integral berbobot $f(x)=|x|$.
+19. Ambil kernel segitiga $\phi(t)=1-|t|$ untuk $|t|\le1$, nol di luar. Hitung massanya dan $\int_{-h}^h x^2\phi_h(x)dx$.
+20. Buktikan bahwa $\int_{-1}^1 h/(h^2+x^2)\,dx\to\pi$.
+21. Bagi kernel Cauchy ternormalisasi $K_h$, batasi massa ekor di luar $[-2,2]$.
+22. Jika $f$ terbatas oleh 7 pada seluruh real, kontinu di nol, dan $|f(x)-f(0)|\le0{,}01$ untuk $|x|\le1/4$, berikan batas galat integral berbobot $K_h$.
+23. Hitung rata-rata simetris dari fungsi $f(x)=2$ untuk $x\lt 0$ dan $f(x)=6$ untuk $x\gt 0$, dengan nilai $f(0)=100$.
+24. Ambil $g_n(x)=n$ pada $(0,1/n)$, dan nol di luar. Tunjukkan $g_n\to0$ titik demi titik pada $[0,1]$, tetapi integralnya tetap satu.
+25. Jika $f_n\to f$ seragam pada $[-2,3]$ dan $\sup|f_n-f|\le1/n$, batasi galat integrasinya.
+26. Tunjukkan bahwa untuk fungsi $f$ terbatas dan kontinu di $c$, limit $\int_{\mathbb R}K_h(x-c)f(x)dx=f(c)$. Apa yang berubah dari bukti pusat nol?
+
+##### C. Integral logaritma sinus (27–37)
+
+27. Hitung $\int_0^1\ln x\,dx$ dengan limit ujung nol.
+28. Hitung $\int_0^a\ln x\,dx$ untuk $a\gt 0$.
+29. Buktikan $\int_0^{\pi/2}|\ln(\sin x)|dx$ konvergen dari batas tali busur.
+30. Hitung $\int_0^{\pi/2}\ln(\cos x)dx$.
+31. Hitung $\int_0^\pi\ln(4\sin x)dx$.
+32. Hitung $\int_0^\pi\ln(\sin^2x)dx$.
+33. Hitung $\int_{\pi}^{2\pi}\ln|\sin x|dx$.
+34. Hitung $\int_0^{2\pi}\ln|\sin x|dx$, dengan pemisahan titik singular yang perlu.
+35. Hitung $\int_0^{\pi/4}\ln(\sin 2x)dx$.
+36. Hitung $\int_0^{\pi/2}\ln(\sin x\cos x)dx$.
+37. Apakah $\int_{-\pi/2}^{0}\ln(\sin x)dx$ terdefinisi sebagai integral real? Jika tidak, bagaimana bentuk modifikasinya yang dapat dihitung?
+
+##### D. Fungsi Gamma (38–50)
+
+38. Buktikan konvergensi integral Gamma dekat nol untuk $s=1/3$.
+39. Buktikan divergensi integral definisinya dekat nol pada $s=0$ dan $s=-1/2$.
+40. Hitung $\Gamma(5)$ dan $\Gamma(6)$.
+41. Hitung $\Gamma(4)/\Gamma(2)$.
+42. Hitung $\int_0^\infty t^2e^{-4t}dt$.
+43. Hitung $\int_0^\infty te^{-3t}dt$.
+44. Hitung $\int_0^\infty t^7e^{-t^2}dt$.
+45. Hitung $\int_0^\infty t^8e^{-t^3}dt$.
+46. Nyatakan $\Gamma(7/2)$ dan $\Gamma(9/2)$ dalam kelipatan $\Gamma(1/2)$.
+47. Nyatakan $\int_0^\infty e^{-4t^2}dt$ dalam $\Gamma(1/2)$, tanpa memakai nilai Gaussian yang belum dibuktikan.
+48. Tunjukkan bahwa $\Gamma(s+2)=s(s+1)\Gamma(s)$ pada $s\gt 0$.
+49. Tunjukkan bahwa $H(s)=(1+\frac14\sin(2\pi s))\Gamma(s)$ mempunyai nilai faktorial pada bilangan bulat tetapi bukan Gamma.
+50. Gunakan Cauchy–Schwarz integral untuk membuktikan $\Gamma(2)^2\le\Gamma(1)\Gamma(3)$ dan periksa nilai kedua sisi.
+
+#### Pembahasan latihan
+
+##### A. Bobot monoton dan Abel
+
+1. $s_1=2$, $s_2=-3$, $s_3=1$.
+2. Langsung: $2(4)-5(2)+4(1)=2$. Melalui Abel: $2(4-2)-3(2-1)+1(1)=2$.
+3. $m=-3,M=2,b_1=4$. Batas $-12\le\sum a_kb_k\le8$, memuat nilai 2.
+4. Karena semua koefisien Abel nonnegatif dan totalnya $b_1$, batas $4b_1=2/5$.
+5. Jumlah parsial $1,0,1,0$; maka $m=0,M=1$, $b_1=1$. Jumlah $1-1/2+1/3-1/4=7/12$ berada di $[0,1]$.
+6. Sisi kanan $(a_1)(b_1-b_2)+(a_1+a_2)(b_2-b_3)+(a_1+a_2+a_3)b_3$. Kumpulkan koefisien tiap $a_i$; hasil $a_1b_1+a_2b_2+a_3b_3$.
+7. Integral $2\int_0^1(x-x^2)dx=1/3$. Ruas teorema $\int_0^\xi2x dx=\xi^2$. Jadi $\xi=1/\sqrt3$.
+8. Integral $\int_0^2(2+x)dx=6$. Bobot ujung 2 dan 4, sehingga $2\xi+4(2-\xi)=6$. Hasil $\xi=1$.
+9. Integral berbobot $3+1=4$. Ruas teorema $3\xi+1(2-\xi)=2+2\xi$, hasil $\xi=1$. Bobot monoton tidak meningkat dan Riemann-integrabel, meskipun melompat.
+10. Integran $(x-1)(2-x)=-x^2+3x-2$, integral $-8/3+6-4=-2/3$. Bobot di kedua ujung 2 dan 0. Persamaan $2(\xi^2/2-\xi)=-2/3$ memberi $\xi^2-2\xi+2/3=0$, maka $\xi=1\pm1/\sqrt3$, keduanya di $[0,2]$.
+11. Contoh baru: pada $[0,1]$ pakai $f=1$ dan $\phi=x^2(1-x)$. Integral $1/3-1/4=1/12$, sedangkan sisi kanan teorema tanpa monotonitas nol.
+12. Karena $|F(x)-F(u)|\le10$, perkiraan $|\int_u^vf g|\le10/\sqrt u$. Ini menuju nol saat $u\to\infty$ secara independen dari $v\gt u$, sehingga kriteria Cauchy terpenuhi.
+13. Antiturunan berjangkar dari sinus adalah $-\cos x+\cos1$, bernilai mutlak paling besar 2. Bobot positif $1/(t+2)$ tidak meningkat ke nol. Perkiraan Cauchy dari teorema memberi $4/(u+2)$ untuk setiap $v\gt u$. Integral konvergen.
+
+##### B. Kernel pemusat
+
+14. Panjang penyangga 1, tinggi 1. Massanya $1\cdot1=1$.
+15. Kernel tinggi $1/h$ pada $[-h/2,h/2]$, nol di luar. Massanya $h/h=1$.
+16. Suku linear ganjil sehingga integral pada interval simetris nol. Nilai rata-rata $5+h^2/3\to5$.
+17. Ganti $u=x-1$. Rata-rata $(1+u)^2$ ialah $1+h^2/3\to1$.
+18. Rata-rata $2\int_0^h xdx/(2h)=h/2\to0=f(0)$.
+19. $\int_{-1}^1(1-|t|)dt=2(1-1/2)=1$. Substitusi $x=ht$ memberi $2h^2\int_0^1 t^2(1-t)dt=2h^2(1/3-1/4)=h^2/6$.
+20. Evaluasi $[\arctan(x/h)]_{-1}^{1}=2\arctan(1/h)$, limit $\pi$.
+21. Gunakan $\delta=2$ pada perkiraan ekor: massa paling besar $h/\pi$.
+22. Galat bagian dekat $\le0{,}01$; bagian luar $\le2B$ kali massa ekor, yaitu $14\cdot 2h/(\pi/4)=112h/\pi$. Jadi galat total paling besar $0{,}01+112h/\pi$.
+23. Rata-rata setiap sisi memiliki panjang $h$, sehingga $(2h+6h)/(2h)=4$. Nilai 100 di satu titik tidak memengaruhi integral. Kontinuitas pusat tidak berlaku.
+24. Untuk setiap $x\gt 0$, ambil $n\gt 1/x$ sehingga $g_n(x)=0$; di nol memang nol. Namun $\int_0^1g_n(x)dx=n(1/n)=1$. Limit titik demi titik saja tidak membenarkan pertukaran integral.
+25. Panjang interval 5. Galat paling besar $5/n\to0$.
+26. Substitusi $u=x-c$ memberi kernel pusat nol dengan fungsi baru $g(u)=f(c+u)$. Ia terbatas dan kontinu di nol; kontrol ekor tetap identik. Limitnya $g(0)=f(c)$.
+
+##### C. Integral logaritma sinus
+
+27. $[x\ln x-x]_\varepsilon^1=-1-\varepsilon\ln\varepsilon+\varepsilon\to-1$.
+28. Dengan limit yang sama, hasil $a\ln a-a$.
+29. Pada interior interval, $|\ln(\sin x)|=-\ln(\sin x)\le-\ln(2x/\pi)$. Integral pembanding hingga di nol; bagian lain kontinu. Maka konvergen mutlak.
+30. Ganti $u=\pi/2-x$ pada interval terpotong, lalu ambil limit: hasil $-\pi\ln2/2$.
+31. $\ln(4\sin x)=\ln4+\ln(\sin x)$, sehingga hasil $\pi\ln4-\pi\ln2=\pi\ln2$.
+32. $2\int_0^\pi\ln(\sin x)dx=-2\pi\ln2$.
+33. Ganti $u=x-\pi$. Pada interior, $|\sin x|=\sin u$. Hasil $-\pi\ln2$.
+34. Pisah di $\pi$ dan tangani nol, $\pi$, serta $2\pi$ dengan limit masing-masing. Kedua bagian konvergen melalui hasil sebelumnya; jumlah $-2\pi\ln2$.
+35. $u=2x$, batas 0 dan $\pi/2$. Hasil separuh $A$, yaitu $-\pi\ln2/4$.
+36. Jumlah dua integral sama, masing-masing $-\pi\ln2/2$. Hasil $-\pi\ln2$.
+37. $\sin x\lt 0$ pada interval interior, sehingga $\ln(\sin x)$ tidak terdefinisi sebagai fungsi real. Gunakan $\ln|\sin x|$; substitusi $u=-x$ memberi hasil $A=-\pi\ln2/2$.
+
+##### D. Gamma
+
+38. Pada $0\lt t\le1$, integran dibatasi $t^{-2/3}$. Integral pembanding 3 berhingga.
+39. Untuk $0\lt t\le1$, $e^{-t}\ge e^{-1}$. Pada $s=0$, pembanding bawah $e^{-1}/t$ divergen; pada $s=-1/2$, pembanding bawah $e^{-1}t^{-3/2}$ juga divergen.
+40. $\Gamma(5)=4!=24$, $\Gamma(6)=5!=120$.
+41. $\Gamma(4)=3!=6$, $\Gamma(2)=1!=1$; rasio 6.
+42. $\Gamma(3)/4^3=2/64=1/32$.
+43. $\Gamma(2)/3^2=1/9$.
+44. Dengan $q=2,r=8$, hasil $\Gamma(4)/2=3$.
+45. Dengan $q=3,r=9$, hasil $\Gamma(3)/3=2/3$.
+46. Rekursi berulang memberi $\Gamma(7/2)=(5/2)(3/2)(1/2)\Gamma(1/2)=15\Gamma(1/2)/8$. Selanjutnya $\Gamma(9/2)=105\Gamma(1/2)/16$.
+47. Ganti $u=2t$, sehingga hasil $\frac12\int_0^\infty e^{-u^2}du=\Gamma(1/2)/4$.
+48. Terapkan rekursi dua kali: $\Gamma(s+2)=(s+1)\Gamma(s+1)=(s+1)s\Gamma(s)$.
+49. Pada bilangan bulat $n$, $\sin(2\pi n)=0$, sehingga $H(n)=\Gamma(n)=(n-1)!$. Pada $s=1/4$, faktor menjadi $5/4\ne1$, dan Gamma positif, maka $H(1/4)\ne\Gamma(1/4)$. Faktor berperiode satu juga menjaga rekursi $H(s+1)=sH(s)$.
+50. Pakai $s=1,t=3$ pada bukti Cauchy–Schwarz untuk fungsi akar integran. Sisi kiri $\Gamma(2)^2=1$, sisi kanan $\Gamma(1)\Gamma(3)=2$. Ketaksamaan benar dan ketat.
+
+#### Evaluasi penguasaan
+
+1. Turunkan identitas Abel dan buktikan Lemma Abel dengan koefisien nonnegatif yang jumlahnya $b_1$.
+2. Pakai teorema nilai rata-rata kedua untuk $f(x)=x$, $\phi(x)=3-2x$ pada $[0,1]$. Temukan $\xi$.
+3. Buktikan konvergensi $\int_2^\infty (\cos x)/(x-1)\,dx$ melalui kontrol Cauchy dari bobot monoton.
+4. Misalkan $f$ kontinu di nol, terbatas oleh 2 pada $\mathbb R$, dan $|f(x)-f(0)|\le|x|$ untuk $|x|\le1$. Untuk $0\lt h\lt 1$, gunakan $\delta=\sqrt h$ pada estimasi kernel Cauchy. Temukan batas galat yang menuju nol.
+5. Buktikan bahwa bobot $\phi_h$ dengan penyangga kompak harus memiliki faktor $1/h$ agar massa tetap satu, dan beri contoh apa yang terjadi jika faktor itu dihilangkan.
+6. Buktikan nilai $\int_0^\pi\ln(\sin x)dx$ melalui konvergensi ujung, simetri dan identitas sudut ganda.
+7. Hitung $\int_0^{\pi}\ln(8\sin^2x)dx$.
+8. Turunkan rekursi Gamma dengan interval terpotong. Di mana tepatnya syarat $s\gt 0$ digunakan?
+9. Hitung $\int_0^\infty t^{11}e^{-t^4}dt$, lalu hitung $\int_0^\infty t^3e^{-5t}dt$.
+10. Buktikan kontinuitas Gamma pada parameter $s_0\gt 0$ melalui batas ekor yang seragam pada interval parameter tertutup di sekitar $s_0$. Mengapa rekursi dan nilai $\Gamma(1)=1$ saja belum mencirikan Gamma?
+
+##### Pembahasan evaluasi
+
+1. Dari $a_k=s_k-s_{k-1}$, pindahkan indeks pada jumlah kedua sehingga tersisa $\sum_{k=1}^{n-1}s_k(b_k-b_{k+1})+s_nb_n$. Untuk bobot tidak meningkat dan nonnegatif, semua koefisien nonnegatif. Jika $m\le s_k\le M$, ganti setiap $s_k$ oleh batas bawah dan atas. Jumlah koefisien $b_1$ karena teleskopik; diperoleh $mb_1\le\sum a_kb_k\le Mb_1$.
+2. Integral $\int_0^1(3x-2x^2)dx=3/2-2/3=5/6$. Rumus teorema memberi $3(\xi^2/2)+1((1-\xi^2)/2)=\xi^2+1/2$. Jadi $\xi^2=1/3$ dan $\xi=1/\sqrt3$.
+3. Primitif berjangkar $\int_2^x\cos tdt=\sin x-\sin2$, terbatas oleh 2. Bobot $1/(x-1)$ positif, tidak meningkat menuju nol. Untuk $v\gt u\ge2$, perkiraan $4/(u-1)\to0$. Maka kriteria Cauchy menjamin integral konvergen.
+4. Bagian dekat dibatasi $\sqrt h$ karena $|x|\le\sqrt h$. Bagian jauh dibatasi $2B$ kali massa ekor: $4\cdot 2h/(\pi\sqrt h)=8\sqrt h/\pi$. Total $\sqrt h(1+8/\pi)\to0$.
+5. Substitusi $x=ht$ memberi $\int\phi(x/h)dx=h\int\phi(t)dt=h$. Maka faktor $1/h$ menjadikan massa satu. Jika dihilangkan, ambil $f=1$; integral yang diharapkan mendekati $f(0)=1$ justru bernilai $h\to0$.
+6. Gunakan $\sin x\ge2x/\pi$ di separuh kiri untuk membandingkan $-\ln(\sin x)$ dengan integral logaritma yang konvergen. Separuh kanan melalui refleksi. Tetapkan $A=\int_0^{\pi/2}\ln\sin x\,dx$ dan dengan simetri $\int_0^{\pi/2}\ln\cos x\,dx=A$. Karena keduanya berhingga, gabungkan menjadi $2A=\int_0^{\pi/2}\ln\sin(2x)dx-(\pi/2)\ln2=A-(\pi/2)\ln2$. Maka $I=2A=-\pi\ln2$.
+7. Pada interior, $\ln(8\sin^2x)=3\ln2+2\ln(\sin x)$. Integral $3\pi\ln2-2\pi\ln2=\pi\ln2$.
+8. Pada $[\varepsilon,R]$, integrasi parsial memberi $\int_\varepsilon^R t^se^{-t}dt=[-t^se^{-t}]_\varepsilon^R+s\int_\varepsilon^R t^{s-1}e^{-t}dt$. Jika $s\gt 0$, ujung bawah $\varepsilon^s e^{-\varepsilon}\to0$ dan integral Gamma dekat nol berhingga. Ujung atas $R^se^{-R}\to0$ untuk parameter tetap. Maka $\Gamma(s+1)=s\Gamma(s)$.
+9. Integral pertama dengan $q=4,r=12$ adalah $\Gamma(3)/4=1/2$. Integral kedua adalah $\Gamma(4)/5^4=6/625$.
+10. Ambil $\alpha=s_0/2$, $\beta=2s_0$ sehingga $s_0\in[\alpha,\beta]$. Dekat nol, semua integran dibatasi $t^{\alpha-1}$; dekat tak hingga semuanya dibatasi $C e^{-t/2}$ dengan $C$ bersama. Pilih $\varepsilon$ kecil dan $R$ besar agar ekor kecil, lalu gunakan kontinuitas seragam integran pada persegi panjang parameter–variabel terpotong. Jumlah ketiga galat dapat dibuat sekecil mungkin. Untuk ketidakunikan, faktor positif kontinu berperiode satu dengan nilai 1 di bilangan bulat mempertahankan rekursi dan normalisasi namun mengubah nilai lain.
+
+#### Ringkasan dan pemeriksaan diri
+
+- Bisakah saya menggunakan identitas jumlah Abel tanpa memperlakukan jumlah tak hingga sebagai jumlah berhingga?
+- Mengapa bobot monoton memungkinkan perkiraan yang tidak membutuhkan turunannya?
+- Dapatkah saya membuktikan bahwa massa kernel tetap satu dan ekornya menghilang?
+- Sudahkah saya membedakan limit titik demi titik dari limit integral?
+- Mengapa $\ln(\sin x)$ perlu diperiksa konvergensinya sebelum dilakukan aljabar?
+- Apakah saya ingat hubungan $\Gamma(n+1)=n!$?
+- Bisakah saya membuktikan relasi Gamma dengan limit di kedua ujung, bukan simbol tak hingga yang dianggap nilai biasa?
+
+#### Kredit sumber dan batas cakupan
+
+- **R4, Michael Spivak, *Calculus*, edisi keempat, Bab 19, hlm. 389 (latihan 26):** kernel kompak, kernel $h/(h^2+x^2)$ dan perkiraan ekor; dikembangkan ke kernel terpusat dan fungsi terbatas pada seluruh real. Hlm. 391–393 (latihan 35–36): Teorema Nilai Rata-rata kedua, penjumlahan parsial dan Lemma Abel; bukti umum di sini memakai perkiraan mesh yang eksplisit. Hlm. 394 (latihan 38–40): logaritma sinus, integrasi parsial tak wajar, Gamma dan relasi faktorial. Hlm. 397–398 (latihan 42–46): integral Gaussian, Dirichlet, Gamma setengah dan integral lain disediakan pada bagian berikutnya. Nilai Gamma setengah tidak dihitung sebelum pembuktian Gaussian.
+- **R4, Bab 23 hlm. 495–496, latihan 22 dan Bab 24 hlm. 520,522:** Lemma Abel digunakan untuk uji Dirichlet/Abel, konvergensi seragam deret trigonometrik pada interval yang menjauhi titik khusus, serta Teorema Abel. Materi deret tersebut akan dibahas tersendiri. Bab 24 hlm. 499–506 dan 523–525 mendukung pembahasan perbedaan konvergensi titik demi titik dan seragam, pertukaran integral dan batas penggunaan kontrol ekor.
+- **R4, Bab 21 hlm. 442–451 (khususnya 444–447):** integral Gamma pada bilangan bulat dipakai dalam pembuktian transendensi $e$. Kami menyediakan identitas faktorial dasarnya sekarang dan tidak mengklaim telah membuktikan transendensi tersebut.
+
+Semua contoh, latihan dan evaluasi disusun mandiri. Bagian ini mencakup CII06.05–08.
+
+### Integral khusus: Frullani, Wallis dan perubahan parameter
+
+Sebuah integral tak wajar bukan integral biasa dengan simbol tak hingga yang ditambahkan.
+
+Nilainya didefinisikan oleh limit integral pada interval berhingga. Oleh karena itu, setiap penggantian variabel, integrasi parsial, atau perubahan parameter harus menghormati limit tersebut.
+
+#### 9. Integral Frullani
+
+##### Mengapa selisih dua fungsi dapat lebih mudah diintegralkan?
+
+Perhatikan
+
+```math
+I=\int_0^\infty\frac{e^{-2x}-e^{-7x}}x\,dx.
+```
+
+Masing-masing suku memiliki singularitas di nol. Misalnya $e^{-2x}/x$ berperilaku seperti $1/x$ saat $x\to0^+$.
+
+Namun selisih pembilang mendekati nol. Dari turunan eksponensial, kita mengetahui bahwa
+
+```math
+\lim_{x\to0^+}\frac{e^{-2x}-e^{-7x}}x=5.
+```
+
+Ini memberi harapan bahwa integral gabungan konvergen. Kita belum boleh menyimpulkan bahwa hasilnya adalah selisih dari dua integral tak wajar yang masing-masing divergen.
+
+Integral semacam ini disebut integral Frullani, menurut matematikawan Giuliano Frullani. Nama tersebut merupakan eponim, yaitu nama yang berasal dari seseorang.
+
+##### Teorema dan hipotesis
+
+Misalkan $f(x)/x$ dapat diintegralkan pada setiap interval $[c,d]$ dengan $0\lt c\lt d\lt \infty$. Andaikan limit berhingga
+
+```math
+\lim_{x\to0^+}f(x)=A,\qquad
+\lim_{x\to\infty}f(x)=B
+```
+
+ada. Untuk setiap $a,b\gt 0$ berlaku
+
+```math
+\boxed{
+\int_0^\infty\frac{f(ax)-f(bx)}x\,dx
+=(A-B)\ln\frac ba.
+}
+```
+
+Kita akan membuktikan bukan sekadar identitas formal, melainkan konvergensi di kedua ujung secara terpisah.
+
+##### Bukti melalui batas potong berhingga
+
+Ambil $0\lt \varepsilon\lt R$. Pada interval tersebut kedua integral biasa terdefinisi. Gunakan $u=ax$ pada suku pertama dan $u=bx$ pada suku kedua.
+
+```math
+\begin{aligned}
+I_{\varepsilon,R}
+&=\int_{a\varepsilon}^{aR}\frac{f(u)}u\,du
+-\int_{b\varepsilon}^{bR}\frac{f(u)}u\,du\\
+&=\int_{a\varepsilon}^{b\varepsilon}\frac{f(u)}u\,du
+-\int_{aR}^{bR}\frac{f(u)}u\,du.
+\end{aligned}
+```
+
+Persamaan terakhir mengikuti aditivitas integral berorientasi; benar sekalipun $b\lt a$.
+
+Pada awalnya, anggap $b\gt a$. Ubah suku pertama menjadi nilai konstan dan galat:
+
+```math
+\int_{a\varepsilon}^{b\varepsilon}\frac{f(u)}u\,du
+=A\ln\frac ba+
+\int_{a\varepsilon}^{b\varepsilon}\frac{f(u)-A}u\,du.
+```
+
+Untuk setiap $\eta\gt 0$ terdapat $\delta\gt 0$ sehingga $\lvert f(u)-A\rvert\lt \eta$ ketika $0\lt u\lt \delta$. Jika $b\varepsilon\lt \delta$, maka besar galat tidak melampaui
+
+```math
+\eta\int_{a\varepsilon}^{b\varepsilon}\frac{du}u
+=\eta\ln\frac ba.
+```
+
+Karena $\eta$ dapat dibuat sekecil apa pun, limit suku awal adalah $A\ln(b/a)$.
+
+Pada suku akhir, gunakan limit $f(u)\to B$ dan ambil $aR$ lebih besar daripada batas yang diperlukan. Galatnya juga dibatasi oleh $\eta\ln(b/a)$. Limit suku akhir adalah $B\ln(b/a)$.
+
+Untuk memastikan kedua ujung konvergen terpisah, tetapkan salah satu batas potong pada $1$, dan biarkan batas lain menuju ujung masing-masing. Perhitungan yang sama menunjukkan limit keduanya ada.
+
+Jika $a=b$, integran nol. Jika $b\lt a$, tukarkan kedua parameter; tanda integral dan tanda logaritma berbalik. Selesai.
+
+##### Contoh nontrivial
+
+Ambil $f(u)=e^{-u^2}$. Limit awalnya $1$ dan limit akhirnya $0$. Meskipun fungsi $e^{-u^2}$ tidak mempunyai primitif elementer, teorema memberi
+
+```math
+\int_0^\infty\frac{e^{-4x^2}-e^{-25x^2}}x\,dx=\ln\frac52.
+```
+
+Perhatikan parameter skala: $a=2$ dan $b=5$, bukan $4$ dan $25$.
+
+Contoh kedua, $f(u)=u/(1+u)$. Limit awal $0$, limit akhir $1$. Maka
+
+```math
+\int_0^\infty\left(\frac3{1+3x}-\frac8{1+8x}\right)\,dx
+=-\ln\frac83.
+```
+
+Kita dapat memverifikasi secara elementer pada potongan hingga:
+
+```math
+\left[\ln(1+3x)-\ln(1+8x)\right]_0^R
+\longrightarrow\ln(3/8).
+```
+
+##### Varian tanpa limit di tak hingga
+
+Ada varian penting. Pertahankan limit berhingga $f(0^+)=A$ dan integrabilitas lokal. Ganti syarat $f(\infty)=B$ dengan syarat bahwa $\int_c^\infty f(u)/u\,du$ konvergen untuk suatu $c\gt 0$.
+
+Berdasarkan integrabilitas lokal, konvergensi ini berlaku juga untuk semua $c\gt 0$. Kriteria Cauchy untuk integral tak wajar memberi
+
+```math
+\lim_{R\to\infty}\int_{aR}^{bR}\frac{f(u)}u\,du=0.
+```
+
+Maka integral Frullani tersebut bernilai $A\ln(b/a)$.
+
+Sebagai contoh, $f(u)=\cos u$ tidak mempunyai limit di tak hingga. Tetapi $\int_c^\infty \cos u/u\,du$ konvergen: integrasi parsial menggunakan primitif $\sin u$ menghasilkan suku batas yang menuju nol dan integral dengan penyebut $u^2$ yang konvergen absolut. Akibatnya
+
+```math
+\int_0^\infty\frac{\cos(2x)-\cos(9x)}x\,dx=\ln\frac92.
+```
+
+Jangan menerapkan teorema bila salah satu paket syarat belum terpenuhi. Ambil $f(u)=u$. Untuk $a\ne b$, integran Frullani menjadi konstanta $a-b$ dan divergen di tak hingga.
+
+Tidak semua hasil Frullani harus konvergen absolut. Teorema di atas menjamin konvergensi biasa, bukan jaminan integral nilai mutlak.
+
+#### 10. Integrasi pangkat sinus dan produk Wallis
+
+##### Integral yang menghasilkan perkalian rasional
+
+Definisikan, untuk bilangan bulat $m\ge0$,
+
+```math
+J_m=\int_0^{\pi/2}\sin^m x\,dx.
+```
+
+Dua nilai awal mudah dihitung:
+
+```math
+J_0=\frac\pi2,\qquad J_1=1.
+```
+
+Untuk $m\ge2$, ambil $u=\sin^{m-1}x$, $dv=\sin x\,dx$. Maka $du=(m-1)\sin^{m-2}x\cos x\,dx$ dan $v=-\cos x$.
+
+Suku batas nol pada kedua ujung. Karena $\cos^2x=1-\sin^2x$,
+
+```math
+J_m=(m-1)(J_{m-2}-J_m).
+```
+
+Pindahkan suku terakhir:
+
+```math
+\boxed{J_m=\frac{m-1}{m}J_{m-2}.}
+```
+
+Persamaan yang mengaitkan suku indeks sekarang dengan indeks sebelumnya disebut *relasi rekurensi*. Kata rekurensi berasal dari Latin *recurrere*, kembali atau berulang.
+
+Untuk indeks genap dan ganjil diperoleh
+
+```math
+\begin{aligned}
+J_{2n}&=\frac{1\cdot3\cdots(2n-1)}{2\cdot4\cdots2n}\frac\pi2,\\
+J_{2n+1}&=\frac{2\cdot4\cdots2n}{3\cdot5\cdots(2n+1)}.
+\end{aligned}
+```
+
+Perkalian kosong untuk $n=0$ diartikan sebagai $1$.
+
+##### Mengapa perbandingan mendekati satu?
+
+Karena $0\le\sin x\le1$ pada interval integrasi, menambah pangkat tidak dapat memperbesar integran.
+
+```math
+0\lt J_{2n+1}\le J_{2n}\le J_{2n-1}.
+```
+
+Rekurensi memberi $J_{2n-1}=(2n+1)J_{2n+1}/(2n)$, untuk $n\ge1$. Jadi
+
+```math
+1\le\frac{J_{2n}}{J_{2n+1}}\le1+\frac1{2n}.
+```
+
+Kedua batas menuju $1$. Teorema apit membuktikan rasio integral menuju $1$.
+
+##### Dari rasio ke produk Wallis
+
+Definisikan produk berhingga
+
+```math
+W_n=\prod_{k=1}^{n}\frac{(2k)^2}{(2k-1)(2k+1)}.
+```
+
+Dari rumus integral genap dan ganjil,
+
+```math
+\frac{J_{2n}}{J_{2n+1}}=\frac{\pi}{2W_n}.
+```
+
+Dengan demikian
+
+```math
+W_n\le\frac\pi2\le\left(1+\frac1{2n}\right)W_n.
+```
+
+Produk Wallis (dinamai untuk John Wallis) adalah limit berikut:
+
+```math
+\boxed{
+\frac\pi2=\lim_{n\to\infty}W_n
+=\prod_{k=1}^\infty\frac{(2k)^2}{(2k-1)(2k+1)}.
+}
+```
+
+Simbol produk tak hingga di sini didefinisikan sebagai limit produk berhingga. Tidak ada operasi mengalikan bilangan yang tak terbatas secara seketika.
+
+Kita juga memiliki galat eksplisit:
+
+```math
+0\le\frac\pi2-W_n
+\le\frac{W_n}{2n}\le\frac{\pi}{4n}.
+```
+
+Batas ini dapat digunakan tanpa mengetahui nilai integral secara numerik. Sebagai contoh, $W_2=64/45$ memberi
+
+```math
+\frac{128}{45}\le\pi\le\frac{32}{9}.
+```
+
+Batas ini belum sempit, tetapi sudah sahih. Kita dapat memperbesar $n$ untuk memperbaikinya. Faktor baru $4k^2/(4k^2-1)\gt 1$, sehingga $W_n$ meningkat.
+
+##### Normalisasi faktorial
+
+Tuliskan
+
+```math
+A_n=\frac{2\cdot4\cdots2n}{1\cdot3\cdots(2n-1)}
+=\frac{4^n(n!)^2}{(2n)!}.
+```
+
+Pembilang barisan genap adalah $2^n n!$, sedangkan perkalian ganjil adalah $(2n)!/(2^n n!)$. Inilah asal bentuk faktorial tersebut.
+
+Dari produk Wallis,
+
+```math
+W_n=\frac{A_n^2}{2n+1}.
+```
+
+Maka, dengan mengambil akar positif setelah limit,
+
+```math
+\lim_{n\to\infty}\frac{A_n}{\sqrt n}=\sqrt\pi.
+```
+
+Hasil ekuivalen untuk koefisien binomial pusat ialah
+
+```math
+\lim_{n\to\infty}\frac{\sqrt n}{4^n}\binom{2n}{n}
+=\frac1{\sqrt\pi}.
+```
+
+Ini merupakan bahan penting untuk normalisasi rumus asimtotik faktorial. Kita belum membuktikan rumus Stirling penuh.
+
+##### Dua keluarga integral terkait
+
+Substitusi $x=\sin\theta$ pada interval $[0,1]$ memberi
+
+```math
+\int_0^1(1-x^2)^n\,dx
+=\int_0^{\pi/2}\cos^{2n+1}\theta\,d\theta
+=J_{2n+1}.
+```
+
+Kesamaan terakhir berasal dari refleksi $\theta\mapsto\pi/2-\theta$.
+
+Substitusi $x=\tan\theta$ pada batas hingga, lalu mengambil limit, memberi untuk $n\ge1$
+
+```math
+\int_0^\infty\frac{dx}{(1+x^2)^n}
+=\int_0^{\pi/2}\cos^{2n-2}\theta\,d\theta
+=J_{2n-2}.
+```
+
+Kedua hubungan menghubungkan integral polinomial, integral tak wajar rasional, dan produk Wallis. Integrasi Gaussian akan dibuktikan melalui integral ganda pada bab selanjutnya; tidak diperlukan untuk membuktikan Wallis.
+
+#### 11. Integrasi parsial tak wajar, substitusi dan perubahan parameter
+
+##### Integrasi parsial harus dilakukan sebelum limit
+
+Misalkan $u$ dan $v$ terdiferensialkan kontinu pada setiap potongan $[a,R]$, dengan $a$ tetap dan $R$ berhingga. Identitas yang benar adalah
+
+```math
+\int_a^R uv'\,dx=u(R)v(R)-u(a)v(a)-\int_a^R u'v\,dx.
+```
+
+Jika limit suku batas dan integral terakhir berhingga, integral kiri juga konvergen dan kita boleh mengambil limit.
+
+Sebaliknya, bila dua suku kanan divergen dengan arah yang sama, pengurangan keduanya tidak dapat langsung ditafsirkan sebagai bilangan.
+
+Contoh:
+
+```math
+\begin{aligned}
+\int_1^R\frac{\ln x}{x^2}\,dx
+&=-\frac{\ln R}R+\int_1^R\frac{dx}{x^2}\\
+&=-\frac{\ln R}R+1-\frac1R.
+\end{aligned}
+```
+
+Ketika $R\to\infty$, suku $\ln R/R$ menuju nol, misalnya dengan aturan L'Hôpital. Integral bernilai $1$.
+
+Untuk singularitas nol, prosedurnya sama dengan batas bawah $\varepsilon\gt 0$. Sebagai contoh,
+
+```math
+\int_0^1\ln x\,dx
+=\lim_{\varepsilon\to0^+}[x\ln x-x]_\varepsilon^1=-1.
+```
+
+Di sini $\varepsilon\ln\varepsilon\to0$. Fungsi log tidak terdefinisi di nol; limit suku bataslah yang ada.
+
+##### Integral osilatif dan konvergensi bersyarat
+
+Pertimbangkan
+
+```math
+D=\int_0^\infty\frac{\sin x}{x}\,dx.
+```
+
+Dekat nol, integran mempunyai limit $1$, sehingga bagian awal konvergen. Di tak hingga integrasi parsial memberi
+
+```math
+\int_1^R\frac{\sin x}x\,dx
+=-\frac{\cos R}R+\cos1
+-\int_1^R\frac{\cos x}{x^2}\,dx.
+```
+
+Suku batas menuju nol. Integral terakhir konvergen absolut karena $\lvert \cos x\rvert/x^2\le1/x^2$. Maka $D$ konvergen.
+
+Namun integral nilai mutlak divergen. Untuk setiap bilangan bulat $k\ge1$, pada interval $[k\pi+\pi/6,k\pi+5\pi/6]$ berlaku $\lvert\sin x\rvert\ge1/2$. Karena $x\le(k+1)\pi$, luas pada interval itu paling sedikit
+
+```math
+\frac{2\pi/3}{2(k+1)\pi}=\frac1{3(k+1)}.
+```
+
+Jumlah batas bawah divergen seperti deret harmonik. Jadi $D$ konvergen bersyarat.
+
+##### Menghitung nilai melalui peredaman
+
+Untuk $t\gt 0$, definisikan
+
+```math
+F(t)=\int_0^\infty e^{-tx}\frac{\sin x}{x}\,dx.
+```
+
+Faktor eksponensial menjamin konvergensi absolut di tak hingga. Kita ingin menentukan turunan terhadap $t$, tetapi pertukaran limit dan integral perlu dibuktikan.
+
+Tetapkan $t_0\gt 0$. Untuk $\lvert h\rvert\lt t_0/2$, teorema nilai rata-rata memberi
+
+```math
+\left\lvert
+\frac{e^{-(t_0+h)x}-e^{-t_0x}}h\frac{\sin x}{x}
+\right\rvert\le e^{-t_0x/2}.
+```
+
+Batas tersebut mempunyai integral hingga. Pada setiap interval $[0,R]$ hasil bagi beda konvergen seragam ke $-e^{-t_0x}\sin x$ (turunan parameter kontinu pada persegi panjang kompak). Ekor dari $R$ ke tak hingga dibatasi oleh integral eksponensial yang dapat dibuat sekecil apa pun, seragam dalam $h$.
+
+Inilah alasan kita dapat menukar limit dan integral tanpa mengandalkan kalkulus formal:
+
+```math
+F'(t)=-\int_0^\infty e^{-tx}\sin x\,dx
+=-\frac1{1+t^2}.
+```
+
+Nilai integral eksponensial-sinus mengikuti dua kali integrasi parsial pada batas hingga dan suku batas eksponensial yang menuju nol.
+
+Jadi $F(t)=-\arctan t+C$. Karena $\lvert\sin x\rvert\le x$, berlaku $\lvert F(t)\rvert\le1/t$; maka $F(t)\to0$ ketika $t\to\infty$. Akibatnya $C=\pi/2$.
+
+Terakhir kita perlu membuktikan $F(t)\to D$ ketika $t\to0^+$, walaupun $D$ tidak konvergen absolut.
+
+Untuk $t\ge0$, fungsi $g_t(x)=e^{-tx}/x$ positif, menurun, dan menuju nol. Integrasi parsial pada $[R,S]$ memberi
+
+```math
+\left\lvert\int_R^S g_t(x)\sin x\,dx\right\rvert
+\le g_t(R)+g_t(S)+\int_R^S(-g_t'(x))\,dx
+=2g_t(R)\le\frac2R.
+```
+
+Jadi ekor integral kecil secara seragam dalam $t$. Pada $[0,R]$, faktor $e^{-tx}\to1$ seragam, dan $\sin x/x$ memiliki ekstensi kontinu di nol.
+
+Gabungkan kedua fakta ini:
+
+```math
+D=\lim_{t\to0^+}F(t)=\frac\pi2.
+```
+
+Sebagai aplikasi, integrasi parsial finite dengan batas bawah $\varepsilon$ menunjukkan
+
+```math
+\int_0^\infty\left(\frac{\sin x}{x}\right)^2\,dx
+=\int_0^\infty\frac{\sin(2x)}x\,dx
+=\frac\pi2.
+```
+
+Suku batas $-\sin^2x/x$ menuju nol pada kedua ujung; dekat nol gunakan $\lvert\sin x\rvert\le x$. Penggantian $u=2x$ dilakukan dahulu pada interval hingga.
+
+##### Substitusi dan batas yang berubah
+
+Misalnya, untuk $p\gt 1$,
+
+```math
+\int_1^\infty x^{-p}\,dx
+=\int_0^1 u^{p-2}\,du=\frac1{p-1},
+```
+
+dengan $u=1/x$. Pada langkah berhingga, batas bawah baru ialah $1/R$, bukan nol. Kondisi $p\gt 1$ memastikan bahwa limit tersebut sah.
+
+Hal serupa berlaku untuk perubahan parameter. Contoh peringatan:
+
+```math
+f_t(x)=t e^{-tx},\qquad t\gt 0,\quad x\ge0.
+```
+
+Untuk setiap $x$ tetap, $f_t(x)\to0$ saat $t\to0^+$. Namun integralnya selalu $1$. Limit titik demi titik bukan jaminan bahwa limit dapat melewati integral pada interval tak hingga. Dalam contoh ini massa integral berpindah ke daerah yang semakin jauh.
+
+Dari sudut epistemologi, yaitu kajian tentang dasar pengetahuan yang sah, pembuktian batas seragam dan syarat konvergensi merupakan bagian dari pengetahuan matematis. Keberhasilan manipulasi simbol pada sebuah contoh tidak dapat menggantikannya.
+
+#### Latihan bertahap
+
+Bila sebuah integral tak wajar muncul, tuliskan alasan konvergensinya terlebih dahulu. Pada produk Wallis, gunakan produk berhingga sebelum menyatakan limit.
+
+
+1. Tentukan limit ujung $f(u)=e^{-3u}$.
+2. Hitung $\int_0^\infty (e^{-3x}-e^{-11x})\,dx/x$.
+3. Hitung $\int_0^\infty(e^{-16x^2}-e^{-x^2})\,dx/x$.
+4. Hitung $\int_0^\infty(e^{-8x^3}-e^{-27x^3})\,dx/x$.
+5. Hitung $\int_0^\infty[(1+2x)^{-1}-(1+5x)^{-1}]\,dx/x$.
+6. Hitung $\int_0^\infty[(1+4x^2)^{-1}-(1+49x^2)^{-1}]\,dx/x$.
+7. Gunakan $f(u)=1-e^{-u}$ untuk menghitung $\int_0^\infty(e^{-9x}-e^{-2x})\,dx/x$.
+8. Tentukan integral Frullani untuk $f(u)=\arctan u$, $a=1$, $b=4$.
+9. Tentukan integral Frullani jika $a=b=6$.
+10. Jelaskan kesalahan memisahkan integral soal 2 menjadi dua integral tak wajar secara langsung.
+11. Buktikan dengan integrasi parsial bahwa $\int_1^\infty\cos u/u\,du$ konvergen.
+12. Hitung $\int_0^\infty[\cos(3x)-\cos(10x)]\,dx/x$.
+13. Tentukan integral Frullani untuk $f(u)=u$ dan $a=2,b=3$, bila ada.
+14. Tentukan apakah teorema Frullani pertama berlaku pada $f(u)=\sin u$. Apakah variannya berlaku?
+15. Hitung $\int_0^\infty[\sin(2x)-\sin(5x)]\,dx/x$.
+16. Bila $a=2,b=6$ dan $\lvert f(u)-A\rvert\le0.01$ untuk $u\le0.2$, tentukan syarat pada $\varepsilon$ agar galat suku awal tidak lebih dari $0.01\ln3$.
+17. Hitung $J_2$.
+18. Hitung $J_3$.
+19. Hitung $J_4$.
+20. Hitung $J_5$.
+21. Hitung $J_6$.
+22. Hitung $J_7$.
+23. Verifikasi secara persis bahwa $J_5\le J_4\le J_3$ melalui perbandingan integran, bukan angka pendekatan.
+24. Hitung $J_2/J_3$.
+25. Hitung $W_1,W_2,W_3$.
+26. Tentukan selang sah untuk $\pi$ dari $W_3$.
+27. Buktikan $W_{n+1}\gt W_n$.
+28. Tentukan $n$ yang menjamin galat $2W_n$ sebagai pendekatan $\pi$ paling banyak $0.001$, dengan batas $\pi\lt 4$.
+29. Hitung $A_3$ melalui perkalian dan faktorial.
+30. Jelaskan mengapa $A_n/\sqrt n$ menuju $\sqrt\pi$, bukan $\pi$.
+31. Hitung $\int_0^1(1-x^2)^3\,dx$ melalui $J_m$.
+32. Hitung $\int_0^\infty dx/(1+x^2)^3$.
+33. Hitung $\int_0^\infty dx/(1+4x^2)^2$.
+34. Hitung $\int_1^\infty(\ln x)/x^3\,dx$.
+35. Hitung $\int_0^1x^2\ln x\,dx$.
+36. Hitung $\int_0^1(\ln x)^2\,dx$.
+37. Hitung $\int_0^\infty x e^{-4x}\,dx$.
+38. Hitung $\int_0^\infty x^2 e^{-2x}\,dx$ dengan integrasi parsial berulang.
+39. Buktikan $\int_2^\infty\sin x/x\,dx$ konvergen.
+40. Berikan interval yang menunjukkan $\int_0^\infty\lvert\cos x\rvert/x\,dx$ divergen di tak hingga (abaikan singularitas nol).
+41. Hitung $\int_0^\infty\sin(3x)/x\,dx$.
+42. Hitung $\int_0^\infty\sin^2(5x)/x^2\,dx$ melalui penggantian skala.
+43. Hitung $\int_0^\infty e^{-2x}\sin x\,dx$.
+44. Hitung $\int_0^\infty e^{-3x}\sin x/x\,dx$.
+45. Dengan $R=400$, tentukan batas atas absolut untuk ekor $\int_R^\infty e^{-tx}\sin x/x\,dx$ yang berlaku untuk semua $t\ge0$.
+46. Hitung $\int_2^\infty x^{-3}\,dx$ memakai $u=1/x$.
+47. Hitung $\int_0^1[\ln(x)]/ \sqrt x\,dx$ melalui $x=u^2$.
+48. Untuk $f_t(x)=t e^{-tx}$, hitung integral pada $[0,R]$, lalu jelaskan mengapa ekor tidak kecil secara seragam untuk $t\gt 0$.
+49. Misalkan $F(t)=\int_0^\infty e^{-tx}\sin x/x\,dx$. Mengapa membatasi hasil bagi beda hanya dengan $1$ tidak cukup untuk membuktikan pertukaran turunan parameter dan integral?
+50. Berikan contoh identitas integrasi parsial pada interval hingga yang menghasilkan dua suku divergen ketika batas menuju tak hingga, walaupun integral awal berhingga.
+
+#### Pembahasan latihan
+
+1. $A=1$ dan $B=0$.
+2. Gunakan $f(u)=e^{-u}$, $a=3,b=11$. Hasil $\ln(11/3)$.
+3. $f(u)=e^{-u^2}$, $a=4,b=1$. Hasil $-\ln4$.
+4. $f(u)=e^{-u^3}$, $a=2,b=3$. Hasil $\ln(3/2)$.
+5. $f(u)=1/(1+u)$ memiliki limit $1,0$. Hasil $\ln(5/2)$.
+6. Gunakan $f(u)=1/(1+u^2)$ dengan $a=2,b=7$. Hasil $\ln(7/2)$.
+7. Limit $0,1$, dengan selisih $f(2x)-f(9x)$ sama dengan pembilang. Hasil $-\ln(9/2)$.
+8. Limit $0,\pi/2$; hasil $-(\pi/2)\ln4$.
+9. Integran nol; hasil nol.
+10. Di dekat nol, masing-masing integran berperilaku seperti $1/x$, sehingga keduanya divergen. Selisih pada potongan hingga sah, tetapi selisih dua nilai tak hingga tidak didefinisikan.
+11. $\int_1^R\cos u/u\,du=[\sin u/u]_1^R+\int_1^R\sin u/u^2\,du$. Suku batas memiliki limit; integral terakhir konvergen absolut.
+12. Gunakan varian dengan $f(u)=\cos u$, $A=1$, ekor konvergen berdasarkan soal 11. Hasil $\ln(10/3)$.
+13. Integran $-1$. Divergen menuju $-\infty$.
+14. Limit $\sin u$ di tak hingga tidak ada, jadi versi pertama gagal. Varian berlaku karena ekor $\int_1^\infty\sin u/u\,du$ konvergen melalui parsial dan $A=0$.
+15. Varian Frullani memberi $0\ln(5/2)=0$.
+16. Agar $6\varepsilon\le0.2$, pilih $0\lt \varepsilon\le1/30$. Batas galat ialah $0.01\int_{2\varepsilon}^{6\varepsilon}du/u=0.01\ln3$.
+17. $J_2=J_0/2=\pi/4$.
+18. $J_3=(2/3)J_1=2/3$.
+19. $J_4=(3/4)J_2=3\pi/16$.
+20. $J_5=(4/5)J_3=8/15$.
+21. $J_6=(5/6)J_4=5\pi/32$.
+22. $J_7=(6/7)J_5=16/35$.
+23. Karena $0\le\sin x\le1$, berlaku $\sin^5x\le\sin^4x\le\sin^3x$ pada seluruh interval. Integrasi mempertahankan ketaksamaan.
+24. $(\pi/4)/(2/3)=3\pi/8$.
+25. $W_1=4/3$, $W_2=64/45$, $W_3=(64/45)(36/35)=256/175$.
+26. Dari $2W_3\le\pi\le 2(1+1/6)W_3$, hasil $512/175\le\pi\le1792/525$.
+27. $W_{n+1}/W_n=4(n+1)^2/[4(n+1)^2-1]\gt 1$.
+28. Galat paling banyak $\pi/(2n)\lt 2/n$. Pilih $n=2000$ untuk memperoleh galat kurang dari $0.001$.
+29. $A_3=(2\cdot4\cdot6)/(1\cdot3\cdot5)=16/5$. Rumus $4^3(3!)^2/6!=16/5$.
+30. $A_n^2/n=W_n(2+1/n)\to\pi$. Karena $A_n$ positif, mengambil akar memberi $\sqrt\pi$.
+31. Substitusi sinus memberi $J_7=16/35$.
+32. Substitusi tangent memberi $J_4=3\pi/16$.
+33. Letakkan $u=2x$, sehingga integral adalah $J_2/2=\pi/8$.
+34. Primitif $-\ln x/(2x^2)-1/(4x^2)$ memiliki limit nol di tak hingga. Nilai integral $1/4$.
+35. Parsial pada $[\varepsilon,1]$ memberi primitif $x^3\ln x/3-x^3/9$. Limit suku batas bawah nol; hasil $-1/9$.
+36. Parsial memberi $[x(\ln x)^2]_\varepsilon^1-2\int_\varepsilon^1\ln x\,dx$. Batas pertama menuju nol dan integral log menuju $-1$. Hasil $2$.
+37. Parsial dengan $v=-e^{-4x}/4$ memberi suku batas nol dan $(1/4)\int_0^\infty e^{-4x}\,dx=1/16$.
+38. Parsial dua kali memberi $2/2^3=1/4$. Semua suku batas polinomial dikali eksponensial menuju nol di tak hingga, dan kebutuhan konvergensi berakhir pada integral eksponensial.
+39. Gunakan parsial dengan $v=-\cos x$. Suku batas $-\cos x/x$ menuju nol, dan integral $\cos x/x^2$ konvergen absolut.
+40. Pada $[k\pi-\pi/3,k\pi+\pi/3]$ untuk $k\ge1$, nilai mutlak cosinus minimal $1/2$; penyebut paling besar $(k+1)\pi$. Tiap potongan memberi batas bawah $1/[3(k+1)]$, sehingga jumlah divergen.
+41. Dengan $u=3x$ pada potongan hingga, limit menuju integral $D=\pi/2$.
+42. $u=5x$ memberi faktor $5$ di luar integral $\sin^2u/u^2$. Hasil $5\pi/2$.
+43. Dua kali parsial, atau diferensiasi primitif $e^{-2x}(-2\sin x-\cos x)/5$, memberi $1/5$.
+44. Rumus peredaman memberi $\pi/2-\arctan3$.
+45. Batas ekor $2/R=1/200=0.005$.
+46. $\int_{1/R}^{1/2}u\,du\to1/8$.
+47. Untuk $x=u^2$, integran-diferensial menjadi $4\ln u\,du$. Hasil $-4$ setelah limit bawah.
+48. Integral potongan $1-e^{-tR}$, ekor $e^{-tR}$. Untuk setiap $R$ tetap, ekor dapat mendekati $1$ dengan memilih $t$ mendekati nol; tidak ada batas seragam menuju nol.
+49. Integral dari fungsi pembatas konstan $1$ di garis setengah real divergen. Kita memerlukan kontrol ekor yang dapat dibuat kecil seragam; eksponensial dengan laju $t_0/2\gt 0$ menyediakan kontrol tersebut.
+50. Ambil $u=e^x$, $v=1+e^{-2x}$ pada $[0,R]$: $uv'=-2e^{-x}$ dan integral kiri menuju $-2$. Sementara $uv=e^x+e^{-x}$ dan $\int u'v\,dx=\int(e^x+e^{-x})\,dx$ masing-masing divergen di tak hingga. Selisih pada batas hingga sah, tetapi limit tidak boleh dipisah.
+
+#### Evaluasi mandiri
+
+Setiap soal bernilai empat poin. Berikan penjelasan konvergensi dan hitung secara eksak.
+
+1. Hitung $\int_0^\infty(e^{-9x^2}-e^{-64x^2})\,dx/x$ tanpa mencari primitif Gaussian.
+2. Buktikan teorema Frullani untuk $a\gt b\gt 0$ melalui kasus $a\lt b$.
+3. Evaluasi $\int_0^\infty[\cos(4x)-\cos(7x)]\,dx/x$ dan sebutkan mengapa varian diperlukan.
+4. Turunkan relasi rekurensi $J_m$ tanpa menggunakan rumus hafalan.
+5. Hitung $W_4$ dan berikan batas bawah serta atas untuk $\pi$ menggunakan ketaksamaan Wallis.
+6. Nyatakan $\int_0^\infty dx/(1+9x^2)^4$ dalam bentuk $J_m$, lalu hitung.
+7. Hitung $\int_0^1 x(\ln x)^2\,dx$.
+8. Hitung $\int_0^\infty \sin^2(2x)/x^2\,dx$ dan jelaskan konvergensi pada kedua ujung.
+9. Buktikan bahwa $\int_0^\infty e^{-t x}\sin x/x\,dx$ mendekati $D$ saat $t\to0^+$ menggunakan kontrol ekor.
+10. Tunjukkan mengapa perubahan parameter yang konvergen titik demi titik tidak otomatis mengizinkan pertukaran limit dan integral. Beri contoh yang bukan dari latihan 48.
+
+#### Pembahasan evaluasi
+
+**1.** Gunakan $f(u)=e^{-u^2}$, $a=3$, $b=8$. Kedua limit Frullani ada dan berhingga, integrabilitas lokal jelas. Hasil $\ln(8/3)$.
+
+**2.** Untuk $a\gt b$, pertukarkan nama $a,b$. Integral bertukar tanda, dan $\ln(a/b)=-\ln(b/a)$. Konvergensi tidak berubah karena hanya terjadi perkalian dengan $-1$. Dengan demikian hasil tetap $(A-B)\ln(b/a)$.
+
+**3.** Limit cosinus di tak hingga tidak ada. Tetapi ekor $\int_c^\infty\cos u/u\,du$ konvergen dengan parsial: suku batas $\sin u/u$ menuju nol dan integral $\sin u/u^2$ konvergen absolut. Karena $A=1$, varian memberi $\ln(7/4)$.
+
+**4.** Ambil $u=\sin^{m-1}x$, $dv=\sin x\,dx$. Suku batas hilang untuk $m\ge2$. Kita memperoleh
+
+```math
+J_m=(m-1)\int_0^{\pi/2}\sin^{m-2}x\cos^2x\,dx
+=(m-1)(J_{m-2}-J_m).
+```
+
+Selesaikan untuk $J_m$ sehingga $J_m=(m-1)J_{m-2}/m$.
+
+**5.** $W_4=(256/175)(64/63)=16384/11025$. Ketaksamaan Wallis memberi
+
+```math
+\frac{32768}{11025}\le\pi\le\frac{4096}{1225}.
+```
+
+Kedua batas sah karena rasio $J_8/J_9$ berada di antara $1$ dan $9/8$.
+
+**6.** Ambil $u=3x$, kemudian $u=\tan\theta$ dengan batas atas menuju $\pi/2$. Integral baru $J_6/3=5\pi/96$. Integran baru kontinu di ujung; konvergensi limit terjamin.
+
+**7.** Parsial pada $[\varepsilon,1]$ memakai $u=(\ln x)^2$, $dv=x\,dx$. Suku batas bawah menuju nol. Integral menjadi $-\int_0^1 x\ln x\,dx$. Parsial kedua memberi $\int_0^1 x\ln x\,dx=-1/4$. Maka hasil $1/4$.
+
+**8.** Dekat nol, integran tidak melebihi $4$ karena $\lvert\sin(2x)\rvert\le2x$. Di tak hingga integran tidak melebihi $1/x^2$. Jadi konvergen absolut. Penggantian $u=2x$ memberi $2\int_0^\infty\sin^2u/u^2\,du=\pi$.
+
+**9.** Tetapkan $\eta\gt 0$. Pilih $R$ cukup besar agar $4/R\lt \eta/2$. Berkat integrasi parsial, ekor dari kedua integral masing-masing tidak lebih dari $2/R$. Pada $[0,R]$, konvergensi faktor $e^{-tx}\to1$ seragam, sehingga selisih integral terbatas kurang dari $\eta/2$ untuk $t$ cukup kecil. Jumlah dua galat kurang dari $\eta$. Dengan definisi limit, $F(t)\to D$.
+
+**10.** Untuk $n$ bilangan bulat positif, ambil fungsi segitiga
+
+```math
+h_n(x)=\max\{1-\lvert x-n\rvert,0\},\qquad x\ge0.
+```
+
+Untuk setiap $x$ tetap, $h_n(x)=0$ ketika $n\gt x+1$, sehingga limitnya nol. Tetapi luas segitiga adalah $1$ pada setiap $n$. Maka integral fungsi limit nol, sedangkan limit integral sama dengan $1$. Massa integral berpindah ke kanan tanpa mengecil; kontrol ekor seragam gagal.
+
+##### Kriteria penguasaan
+
+Target minimal $32/40$. Bila argumen konvergensi di soal 3, 8, atau 9 masih hilang, ulangi bagian batas potong. Jika perhitungan Wallis benar tetapi pembuktian limit tidak jelas, ulangi rasio $J_{2n}/J_{2n+1}$ sebelum melanjutkan.
+
+#### Referensi dan audit cakupan
+
+R4 Michael Spivak, *Calculus*, edisi keempat (2008), Bab 19 hlm. 388–398, terutama soal tentang integral pangkat sinus dan produk Wallis hlm. 394–397, integral osilatif dan Frullani hlm. 397–398. R6 Mark Zegarelli, *Calculus II For Dummies* (2008), Bab 9 hlm. 197–204, untuk konvergensi dan batas potong. R7 Richard Courant, Herbert Robbins dan Ian Stewart, *What Is Mathematics?*, edisi kedua (1996), suplemen Bab VIII §3, hlm. 482, untuk produk Wallis dalam konteks produk tak hingga.
+
+Bukti Wallis di sini memakai relasi rekurensi dan apitan; hasil tentang produk sinus Euler yang menjadi konteks R7 tidak diasumsikan maupun dibuktikan di sini. Bukti nilai integral sinc memakai peredaman eksponensial dengan estimasi ekor eksplisit, sebagai alternatif terhadap pendekatan deret trigonometri R4. Bentuk khusus Frullani dan varian ekor konvergen dipertahankan, bukan sekadar pernyataan formula. Semua contoh dan latihan baru. Evaluasi Gaussian dan normalisasi Stirling penuh disediakan pada bab berikutnya yang relevan.
+
+### CII 6.1 D — Evaluasi integral tak wajar dan integral khusus
+
+Pada integral tentu biasa, FTC memberikan cara hitung. Pada integral tak wajar, kita harus terlebih dahulu memeriksa limit pada titik yang hilang atau batas takhingga. Antiturunan yang benar tidak cukup untuk menyatakan integral konvergen.
+
+#### 1. Petunjuk
+
+Empat kelompok, masing-masing enam soal. Pada setiap soal improper, tulis limit yang sesuai. Jika ada dua titik singular, jangan satukan limit sebelum memeriksa keduanya. Penilaian empat poin per soal: definisi limit/domain, metode, hasil, dan pengecekan convergence.
+
+#### 2. Soal utama
+
+##### A — Definisi dan p-test
+
+**A1.** Tentukan keberadaan dan nilai $\int_2^\infty x^{-3}dx$.
+
+**A2.** Tentukan keberadaan dan nilai $\int_0^2 x^{-1/2}dx$.
+
+**A3.** Tentukan keberadaan $\int_0^1 x^{-3/2}dx$.
+
+**A4.** Tentukan keberadaan dan nilai $\int_{-\infty}^\infty \frac{dx}{1+x^2}$, dengan pemisahan kedua ekor.
+
+**A5.** Apakah $\int_{-2}^2x^{-3}dx$ konvergen? Apa arti principal value jika memakai pemotongan simetris?
+
+**A6.** Hitung $\int_0^3 \frac{dx}{|x-1|^{2/3}}$, bila konvergen.
+
+##### B — Perbandingan dan pembatalan osilasi
+
+**B1.** Buktikan $\int_1^\infty dx/(x^2+3)$ konvergen tanpa menghitung antiturunan.
+
+**B2.** Tentukan keberadaan $\int_1^\infty\frac{x^2}{x^3+1}dx$ dengan limit comparison.
+
+**B3.** Buktikan $\int_0^1 \frac{e^{-x}}{\sqrt x}dx$ konvergen melalui perbandingan.
+
+**B4.** Buktikan $\int_1^\infty \cos x/x\,dx$ konvergen melalui parts, termasuk limit suku batas.
+
+**B5.** Buktikan $\int_1^\infty |\cos x|/x\,dx$ divergen dengan subinterval yang nilai mutlak cosine dibatasi dari bawah.
+
+**B6.** Jika integral $\int_1^\infty |f(x)|dx$ konvergen, mengapa $\int_1^\infty f(x)dx$ juga konvergen? Jelaskan dengan Cauchy criterion.
+
+##### C — Weighted estimates, Gamma dan simetri
+
+**C1.** Untuk $f(x)=x$ pada $[0,1]$ dan bobot positif $w(x)=2x+1$, hitung $\int_0^1wf/\int_0^1w$. Periksa berada di antara min dan max $f$.
+
+**C2.** Buktikan formula finite summation by parts:
+
+```math
+\sum_{k=1}^n a_k b_k
+=A_n b_n+\sum_{k=1}^{n-1}A_k(b_k-b_{k+1}),
+\qquad A_k=\sum_{j=1}^ka_j.
+```
+
+**C3.** Definisikan $K_\epsilon(x)=1/(2\epsilon)$ pada $|x|\lt \epsilon$ dan nol selainnya. Buktikan $\int_\mathbb R K_\epsilon=1$ serta untuk $f$ kontinu di nol, $\int K_\epsilon(x)f(x)dx\to f(0)$.
+
+**C4.** Buktikan bahwa $J=\int_0^{\pi/2}\ln(\sin x)dx$ konvergen, dengan perkiraan dekat nol dan kontinuitas di ujung lain.
+
+**C5.** Gunakan substitusi $x\mapsto\pi/2-x$, identitas $2\sin x\cos x=\sin2x$ dan simetri untuk menemukan nilai $J$.
+
+**C6.** Buktikan $\Gamma(s+1)=s\Gamma(s)$ untuk $s\gt 0$, dengan $\Gamma(s)=\int_0^\infty t^{s-1}e^{-t}dt$. Hitung $\Gamma(5)$.
+
+##### D — Frullani, Wallis dan operasi improper
+
+**D1.** Untuk $a,b\gt 0$, hitung $\int_0^\infty(e^{-ax}-e^{-bx})/x\,dx$ menggunakan formula Frullani atau limit parameter yang sah.
+
+**D2.** Tunjukkan bahwa dalam D1, masing-masing integral $\int_0^\infty e^{-ax}/x\,dx$ divergen dekat nol; mengurangkan dua integral divergen tidak sah.
+
+**D3.** Turunkan recurrence Wallis $W_n=\int_0^{\pi/2}\sin^n x\,dx$, untuk integer $n\ge2$.
+
+**D4.** Hitung $W_2,W_3,W_4$, dan periksa urutannya.
+
+**D5.** Hitung $\int_0^\infty x^2e^{-x}dx$ melalui Gamma atau parts dua kali, menyatakan limit batas.
+
+**D6.** Hitung $\int_0^\infty \frac{2x}{(1+x^2)^2}dx$ melalui substitusi dengan limit hingga terlebih dahulu.
+
+#### 3. Tantangan opsional
+
+**T1.** Buktikan p-test pada $\int_0^1 x^{-p}dx$ dan $\int_1^\infty x^{-p}dx$ untuk semua real $p$, termasuk $p=1$.
+
+**T2.** Buktikan versi Dirichlet integral: jika $F(t)=\int_a^t f(x)dx$ terbatas dan $g$ positif menurun menuju nol serta $C^1$, maka $\int_a^\infty f(x)g(x)dx$ konvergen.
+
+**T3.** Derivasikan Wallis product melalui recurrence $W_n$ dan squeeze. Jaga faktor dua pada base case.
+
+**T4.** Buktikan Frullani untuk fungsi $f$ kontinu pada $(0,\infty)$ dengan limit real $f(0^+)$ dan $f(\infty)$, integral dipahami sebagai dua limit terpisah, serta $a,b\gt 0$. Gunakan pemotongan dan substitusi yang sah. Bedakan convergence of difference dari convergence masing-masing suku.
+
+#### 4. Pembahasan A
+
+**A1.** Untuk $R\gt 2$,
+
+```math
+\int_2^R x^{-3}dx=\left[-\frac{1}{2x^2}\right]_2^R.
+```
+
+Saat $R\to\infty$, hasil $1/8$. Konvergen.
+
+**A2.** Ambil $\epsilon\to0^+$. Integral $[2\sqrt x]_\epsilon^2\to2\sqrt2$. Konvergen.
+
+**A3.** $\int_\epsilon^1 x^{-3/2}dx=2/\sqrt\epsilon-2$, menuju $+\infty$. Divergen.
+
+**A4.** Integral dari nol ke $R$ ialah $\arctan R\to\pi/2$. Integral dari $-R$ ke nol juga menuju $\pi/2$. Dua limit ada secara independen, jadi jumlah $\pi$.
+
+**A5.** $x^{-3}$ singular di nol. Pada $[-2,0)$, integral menuju $-\infty$; pada $(0,2]$, menuju $+\infty$. Tidak ada integral improper real. Jika memotong simetris di $\pm\epsilon$, kedua bagian saling membatalkan sehingga principal value nol; ini tidak sama dengan integral improper yang diminta.
+
+**A6.** Pecah di satu. Pada kiri, substitusi $u=1-x$ memberi $\int_0^1u^{-2/3}du=3$. Pada kanan, $u=x-1$ memberi $\int_0^2u^{-2/3}du=3\sqrt[3]2$. Keduanya konvergen karena eksponen $2/3\lt 1$. Total $3+3\sqrt[3]2$.
+
+#### 5. Pembahasan B
+
+**B1.** Untuk $x\ge1$, $0\lt 1/(x^2+3)\le1/x^2$. Integral pembanding konvergen, sehingga integral asli konvergen.
+
+**B2.** Bandingkan dengan $1/x$. Rasionya
+
+```math
+\frac{x^2/(x^3+1)}{1/x}=\frac{x^3}{x^3+1}\longrightarrow1.
+```
+
+Kedua fungsi positif untuk $x\ge1$. Integral harmonic $\int_1^\infty dx/x$ divergen, sehingga yang asli juga.
+
+**B3.** Pada $0\lt x\le1$, $0\lt e^{-x}\le1$, jadi integrand $\le x^{-1/2}$. Integral pembanding konvergen di nol.
+
+**B4.** Untuk $R\gt 1$,
+
+```math
+\int_1^R\frac{\cos x}{x}dx
+=\left[\frac{\sin x}{x}\right]_1^R+\int_1^R\frac{\sin x}{x^2}dx.
+```
+
+Suku batas di $R$ menuju nol. Integral sisa konvergen absolut karena $|\sin x|/x^2\le1/x^2$. Maka integral awal konvergen.
+
+**B5.** Untuk setiap integer $n\ge1$, pada interval $[2\pi n-\pi/3,2\pi n+\pi/3]$, $|\cos x|\ge1/2$. Interval saling terpisah dan berada di atas satu. Kontribusi integral pada tiap interval paling sedikit
+
+```math
+\frac{\pi/3}{2\pi n+\pi/3}=\frac1{6n+1}.
+```
+
+Jumlah lower bounds divergen seperti harmonic. Maka integral mutlak divergen. Bersama B4, integral cosine over x konvergen kondisional.
+
+**B6.** Untuk $R\lt S$ yang cukup besar, convergence absolut memastikan $\int_R^S|f|\lt \epsilon$. Ketaksamaan integral memberi $|\int_R^S f|\le\int_R^S|f|\lt \epsilon$. Maka partial integral $\int_1^Rf$ memenuhi kriteria Cauchy dalam real dan memiliki limit terbatas. Hipotesis integrabilitas pada tiap interval hingga diperlukan.
+
+#### 6. Pembahasan C
+
+**C1.** Pembilang $\int_0^1(2x^2+x)dx=2/3+1/2=7/6$. Penyebut $\int_0^1(2x+1)dx=2$. Hasil $7/12$, berada antara nol dan satu. Ini rata-rata berbobot positif.
+
+**C2.** Gunakan $a_k=A_k-A_{k-1}$ dengan $A_0=0$. Maka
+
+```math
+\sum_{k=1}^n a_kb_k=\sum_{k=1}^nA_kb_k-\sum_{k=1}^nA_{k-1}b_k.
+```
+
+Geser indeks pada jumlah kedua menjadi $\sum_{k=0}^{n-1}A_kb_{k+1}$. Pisahkan suku akhir $A_nb_n$; hasil identitas soal.
+
+**C3.** Integral kernel adalah tinggi $1/(2\epsilon)$ kali panjang $2\epsilon$, sehingga satu. Selisih terhadap $f(0)$ dibatasi
+
+```math
+\left|\int K_\epsilon(x)f(x)dx-f(0)\right|
+\le\sup_{|x|\le\epsilon}|f(x)-f(0)|\int K_\epsilon(x)dx.
+```
+
+Kekontinuan membuat supremum menuju nol. Kernel mempunyai support kompak yang menyusut; kasus kernel noncompact memerlukan kontrol ekor tambahan.
+
+**C4.** Pada $(0,\pi/2]$, $\ln(\sin x)$ kontinu. Dekat nol, $\sin x$ sebanding dengan $x$; misalnya untuk $0\lt x\le\pi/2$, $(2/\pi)x\le\sin x\le x$. Sehingga $\ln x+\ln(2/\pi)\le\ln(\sin x)\le\ln x$. Integral $\ln x$ dekat nol konvergen karena $x\ln x-x\to0$. Maka perbandingan menjamin convergence (bahkan integral absolut, karena $\ln\sin x\le0$).
+
+**C5.** Substitusi simetri memberi $\int_0^{\pi/2}\ln(\cos x)dx=J$. Maka
+
+```math
+2J=\int_0^{\pi/2}\ln(\sin x\cos x)dx
+=-\frac{\pi}{2}\ln2+\int_0^{\pi/2}\ln(\sin2x)dx.
+```
+
+Dengan $u=2x$, integral terakhir $\frac12\int_0^\pi\ln(\sin u)du$. Simetri terhadap $\pi/2$ membuat itu sama $J$. Jadi
+
+```math
+J=-\frac{\pi}{2}\ln2.
+```
+
+Semua manipulasi sah karena integral yang digunakan konvergen; dua singularitas pada interval $[0,\pi]$ ditangani terpisah.
+
+**C6.** $\Gamma(s+1)$ mempunyai integrand $t^s e^{-t}$. Untuk $s\gt 0$, dekat nol integrabel dan batas $t^s e^{-t}\to0$. Di infinity, eksponensial mengalahkan pangkat dan batas juga nol. Parts memberi
+
+```math
+\Gamma(s+1)=[-t^se^{-t}]_0^\infty+
+s\int_0^\infty t^{s-1}e^{-t}dt=s\Gamma(s).
+```
+
+$\Gamma(1)=\int_0^\infty e^{-t}dt=1$, sehingga $\Gamma(5)=4!=24$.
+
+#### 7. Pembahasan D
+
+**D1.** Untuk integrand selisih, Frullani dengan $f(t)=e^{-t}$, $f(0^+)=1$, $f(\infty)=0$ memberi
+
+```math
+\int_0^\infty\frac{e^{-ax}-e^{-bx}}{x}dx
+=\ln(b/a).
+```
+
+Jika $b\gt a$, integrand nonnegatif dan hasil positif; jika $a=b$, nol. Bukti umum diberikan di T4.
+
+**D2.** Karena $e^{-ax}\to1$ saat $x\to0^+$, ada $\delta\gt 0$ sehingga $e^{-ax}\ge1/2$ di $(0,\delta)$. Maka $e^{-ax}/x\ge1/(2x)$ dan integral divergen di nol. Hal yang sama untuk $b$. Selisih integrand dapat terintegral karena singularitas utama saling membatalkan sebelum limit; tidak boleh menulis $\infty-\infty$ sebagai bilangan.
+
+**D3.** Tulis $\sin^n x=\sin^{n-1}x\sin x$. Parts dengan $u=\sin^{n-1}x$, $dv=\sin xdx$. Suku batas nol pada kedua ujung untuk $n\ge2$. Maka $W_n=(n-1)\int\sin^{n-2}x\cos^2x\,dx=(n-1)(W_{n-2}-W_n)$, sehingga $W_n=(n-1)W_{n-2}/n$.
+
+**D4.** Dari $W_0=\pi/2,W_1=1$, diperoleh $W_2=\pi/4$, $W_3=2/3$, $W_4=3\pi/16$. Pada interval, $0\le\sin x\le1$, jadi $W_2\gt W_3\gt W_4$, sesuai antar nilai tersebut.
+
+**D5.** Integral adalah $\Gamma(3)=2!=2$. Alternatif parts berulang dua kali menghasilkan suku batas $-x^2e^{-x}$ dan $-2xe^{-x}$, masing-masing nol pada kedua batas; integral sisanya $2\int_0^\infty e^{-x}dx=2$.
+
+**D6.** Pada $[0,R]$, pilih $u=1+x^2$, batas $1\to1+R^2$. Maka
+
+```math
+\int_0^R\frac{2x}{(1+x^2)^2}dx
+=\int_1^{1+R^2}u^{-2}du=1-\frac{1}{1+R^2}.
+```
+
+Ambil limit $R\to\infty$, hasil satu.
+
+#### 8. Pembahasan tantangan
+
+**T1.** Untuk $p\ne1$, antiturunan $x^{1-p}/(1-p)$. Dekat nol, $x^{1-p}\to0$ jika $p\lt 1$, divergen jika $p\gt 1$. Jadi integral pada $(0,1]$ konvergen iff $p\lt 1$, dengan nilai $1/(1-p)$. Pada infinity, $R^{1-p}\to0$ jika $p\gt 1$, sedangkan jika $p\lt 1$ tumbuh. Integral di $[1,\infty)$ konvergen iff $p\gt 1$, bernilai $1/(p-1)$. Untuk $p=1$, log divergen di kedua ujung. Ini dua teorema dengan arah syarat berlawanan.
+
+**T2.** Karena $F'=f$ dan $g$ $C^1$, parts pada $[a,R]$ memberi
+
+```math
+\int_a^Rfg=F(R)g(R)-\int_a^R F(t)g'(t)dt
+```
+
+karena $F(a)=0$. Jika $|F|\le M$, suku pertama menuju nol. Karena $g$ menurun, $g'\le0$ dan $\int_a^\infty |g'|=g(a)$ via FTC dan limit. Maka integral sisa konvergen absolut, dibatasi $M g(a)$. Jadi integral awal konvergen. Asumsikan $f$ kontinu atau cukup regular agar $F$ memiliki sifat yang dibutuhkan untuk parts.
+
+**T3.** Dari recurrence,
+
+```math
+W_{2n}=\frac{(2n-1)!!}{(2n)!!}\frac{\pi}{2},
+\qquad
+W_{2n+1}=\frac{(2n)!!}{(2n+1)!!}.
+```
+
+Karena $W_{2n+1}\le W_{2n}\le W_{2n-1}$ dan $W_{2n+1}/W_{2n-1}=2n/(2n+1)$, diperoleh
+
+```math
+\frac{2n}{2n+1}\le\frac{W_{2n+1}}{W_{2n}}\le1.
+```
+
+Rasio menuju satu. Substitusi bentuk double factorial:
+
+```math
+\frac{W_{2n+1}}{W_{2n}}
+=\frac{2}{\pi}\prod_{k=1}^n\frac{(2k)^2}{(2k-1)(2k+1)}.
+```
+
+Maka produk Wallis konvergen ke $\pi/2$. Tidak perlu menganggap produk takhingga terdefinisi sebelum limit partial product dibuktikan.
+
+**T4.** Untuk $a,b\gt 0$, anggap dulu $a\lt b$. Pada batas hingga $0\lt \delta\lt R$,
+
+```math
+\int_\delta^R\frac{f(ax)-f(bx)}x dx
+=\int_{a\delta}^{aR}\frac{f(t)}t dt-
+\int_{b\delta}^{bR}\frac{f(t)}t dt
+=\int_{a\delta}^{b\delta}\frac{f(t)}t dt-
+\int_{aR}^{bR}\frac{f(t)}t dt.
+```
+
+Ketika $\delta\to0^+$, beda integral pertama dari $f(0^+)\ln(b/a)$ dibatasi $\sup_{a\delta\le t\le b\delta}|f(t)-f(0^+)|\ln(b/a)\to0$. Demikian juga saat $R\to\infty$, integral kedua mendekati $f(\infty)\ln(b/a)$. Kedua limit dapat diambil independen (misalnya pecah di satu terlebih dahulu). Maka integral selisih
+
+```math
+\big(f(0^+)-f(\infty)\big)\ln(b/a).
+```
+
+Kasus $b\lt a$ mengikuti pembalikan tanda dan $a=b$ nol. Tidak diperlukan konvergensi integral masing-masing $f(ax)/x$ dan $f(bx)/x$; yang diuji adalah integral dari selisih.
+
+#### 9. Gerbang penguasaan dan kredit
+
+Target 77/96 poin dan minimal 17/24 setiap kelompok. Jika gagal A atau B, ulangi konsep limit, comparison dan absolute convergence sebelum memakai integral khusus. Untuk C dan D, pastikan syarat domain, keberadaan integral dan suku batas ditulis sebelum formula.
+
+Kredit R6 Zegarelli Ch9 hlm.197–204; R4 Spivak Ch19 hlm.388–398 dan Ch23 hlm.471–498, Ch21 hlm.442–451 (factorial integral), R7 Courant–Robbins Supplement VIII §3 hlm.482 (Wallis). Semua soal dan pembahasan orisinal dan hipotesis dikoreksi. Integral Gaussian dan $\Gamma(1/2)$ akan diselesaikan pada integrasi berganda, bukan dianggap terbukti di sini.
+
+### 7.1 A. Integral sebagai pengukuran luas dan volume
+
+Integral tentu bukan hanya cara menghitung luas di bawah grafik. Kita dapat mengukur daerah di antara beberapa kurva, daerah yang lebih mudah ditulis dalam koordinat polar, serta benda ruang yang mempunyai penampang berubah-ubah.
+
+Gagasan penyatu seluruh bagian ini adalah mengiris objek menjadi potongan kecil, menghitung ukuran potongannya, lalu mengambil limit jumlah. Yang terpenting adalah memilih potongan yang benar-benar membentuk objek tanpa menghitung bagian yang sama dua kali.
+
+**Prasyarat:** luas dan volume bangun dasar, koordinat Kartesius dan polar (Precalculus), fungsi invers, integral Riemann, FTC, serta substitusi.
+
+**Rujukan:** R6, Mark Zegarelli, *Calculus II For Dummies*, Bab 9 hlm. 204–214 (luas), Bab 10 hlm. 219–240 (penampang, disk, washer, shell). R4, Michael Spivak, *Calculus*, Bab 13 soal 24 hlm. 277 (luas polar) serta Appendix Bab 19, *The Cosmopolitan Integral* hlm. 402–408, terutama hlm. 402–403 dan soal 1–10 hlm. 404–407. Contoh dan latihan disusun baru; panjang kurva, luas permukaan putar, dan aplikasi integral lanjutan diteruskan pada bab sesudahnya.
+
+#### CII07.01 — Luas antara kurva: pilih irisan, bukan sekadar tanda
+
+##### Istilah dan dasar konsep
+
+Luas adalah ukuran dua dimensi. *Area* dalam bahasa Latin berkaitan dengan tempat atau ruang terbuka. Untuk daerah pada bidang, satuan luas adalah kuadrat satuan panjang, misalnya meter persegi.
+
+Pertimbangkan dua fungsi kontinu $f,g$ pada $[a,b]$, $f(x)\ge g(x)$ untuk seluruh selang. Daerah tertutup yang dimaksud adalah semua titik $(x,y)$ dengan $a\le x\le b$ dan $g(x)\le y\le f(x)$.
+
+Irisan vertikal pada posisi $x$ mempunyai tinggi $f(x)-g(x)$; jika lebar kecilnya $\Delta x$, luas kira-kira $(f-g)\Delta x$. Karena kedua fungsi kontinu seragam, perbedaan antara persegi panjang dalam dan luar dapat dibuat sekecil mungkin.
+
+```math
+A=\int_a^b[f(x)-g(x)]\,dx.
+```
+
+Kita tidak mensyaratkan kedua fungsi positif: jika keduanya di bawah sumbu horizontal, tingginya tetap nilai atas dikurangi nilai bawah.
+
+##### Potongan jika urutan kurva berubah
+
+Apabila kedua fungsi berpotongan, tinggi irisan yang benar adalah $|f(x)-g(x)|$. Maka
+
+```math
+A=\int_a^b |f(x)-g(x)|\,dx.
+```
+
+Dalam praktik, cari titik potong $f=g$, kemudian periksa tanda pada tiap selang. Jika tanda berubah, pecah integral. Suatu akar singgung tidak selalu mengubah urutan, sehingga memecah di akar singgung boleh, tetapi tidak selalu perlu.
+
+Contoh: hitung luas antara $y=x^2$ dan $y=2x$ pada $[-1,3]$. Titik potong $x=0,2$. Uji tanda $2x-x^2=x(2-x)$: negatif pada bagian kiri dan kanan, positif di tengah.
+
+```math
+A=\int_{-1}^0(x^2-2x)\,dx+
+\int_0^2(2x-x^2)\,dx+
+\int_2^3(x^2-2x)\,dx.
+```
+
+Ketiga nilai adalah $4/3,4/3,4/3$, sehingga luas total 4.
+
+Perhatikan bahwa $\left|\int_{-1}^3(2x-x^2)dx\right|=4/3$, bukan 4. R6 hlm. 209 menggunakan analogi nilai absolut: bentuk benar ialah integral dari nilai absolut, bukan nilai absolut integral, kecuali fungsi selisih bertanda tetap hampir di seluruh selang.
+
+##### Irisan horizontal
+
+Kita juga bisa memilih garis horizontal. Jika pada setiap $y\in[c,d]$, batas kanan $x=R(y)$ dan kiri $x=L(y)$, maka
+
+```math
+A=\int_c^d[R(y)-L(y)]\,dy.
+```
+
+Huruf $R,L$ berarti *right* dan *left*. Aturan ini sama dengan atas dikurangi bawah, tetapi arah irisan berubah.
+
+Misalnya daerah di antara $x=y^2$ dan $x=2y+3$, dengan perpotongan $y^2=2y+3$ yaitu $y=-1,3$. Di antaranya garis berada di kanan parabola.
+
+```math
+A=\int_{-1}^3(2y+3-y^2)\,dy
+=\frac{32}{3}.
+```
+
+Mengiris vertikal juga mungkin, tetapi harus memisahkan beberapa rentang $x$ karena parabola mempunyai dua cabang invers. Irisan horizontal menghindari kesulitan itu.
+
+##### Batas yang berganti
+
+Pertimbangkan segitiga dengan titik $(0,0),(4,0),(1,3)$. Dua sisi miring memberi batas atas berbeda.
+
+- Dari $x=0$ sampai $1$, sisi atas $y=3x$.
+- Dari $x=1$ sampai $4$, sisi atas $y=4-x$.
+- Batas bawah $y=0$.
+
+```math
+A=\int_0^1 3x\,dx+\int_1^4(4-x)\,dx=6.
+```
+
+Jika menggunakan $dy$, batas kiri $x=y/3$, kanan $x=4-y$, dan $0\le y\le3$. Integral tunggal $\int_0^3 (4-4y/3)dy=6$. Ini konfirmasi dengan rumus luas segitiga.
+
+Jika satu irisan memuat dua selang terpisah, tinggi atau lebar irisan ialah **jumlah panjang** kedua selang. Jangan gunakan jarak antara ujung terluar jika terdapat celah di antaranya.
+
+##### Prosedur untuk masalah luas
+
+1. Gambarkan atau deskripsikan posisi kurva.
+2. Cari perpotongan dan batas domain.
+3. Pilih arah irisan yang memberi batas paling sederhana.
+4. Pecah bila batas berubah, urutan berganti, atau irisan terputus.
+5. Pastikan integran panjang nonnegatif.
+6. Periksa satuan dan kewajaran hasil.
+
+#### CII07.02 — Luas polar: sektor, arah, dan penghitungan ganda
+
+##### Koordinat dan sektor
+
+Kata *polar* berakar dari Latin dan Yunani yang berkaitan dengan poros atau kutub. Dalam koordinat polar, titik direpresentasikan oleh radius $r$ dan sudut $\theta$ dalam radian:
+
+```math
+(x,y)=(r\cos\theta,r\sin\theta).
+```
+
+Kita telah mempelajari di Precalculus bahwa satu titik dapat mempunyai beberapa representasi polar ($\theta$ modulo $2\pi$, atau radius negatif dengan pergeseran sudut $\pi$).
+
+Sektor lingkaran berjari-jari $r\ge0$ dan sudut $\Delta\theta\ge0$ radian memiliki luas
+
+```math
+A_{\rm sektor}=\frac12r^2\Delta\theta,
+```
+
+karena pecahan $\Delta\theta/(2\pi)$ dari luas lingkaran $\pi r^2$.
+
+##### Bukti luas polar
+
+Andaikan $r=f(\theta)\ge0$ kontinu pada $[\alpha,\beta]$, dengan $0\le\beta-\alpha\le2\pi$. Daerah yang diukur terdiri dari ruas pada setiap sinar, dari radius nol sampai $f(\theta)$. Sinar interior tidak diulang.
+
+Ambil partisi sudut. Di subselang sudut, minimum dan maksimum $f$ adalah $m_i,M_i$. Sektor dengan radius $m_i$ berada di dalam daerah, sedangkan sektor radius $M_i$ menutupinya. Menjumlahkan sektor (yang tidak bertumpang tindih pada interior) memberi
+
+```math
+\frac12\sum_i m_i^2\Delta\theta_i
+\le A\le
+\frac12\sum_i M_i^2\Delta\theta_i.
+```
+
+Kedua jumlah adalah setengah jumlah bawah dan atas untuk $f^2$. Karena $f^2$ kontinu, celah menuju nol. Maka
+
+```math
+A=\frac12\int_\alpha^\beta f(\theta)^2\,d\theta.
+```
+
+Inilah pembuktian dari R4 Bab 13 soal 24: bukan luas persegi panjang dengan tinggi $r$, melainkan luas sektor dengan kuadrat radius.
+
+##### Daerah di antara dua kurva polar
+
+Jika pada setiap sinar terdapat satu interval radial dari $r_{\rm in}(\theta)$ sampai $r_{\rm out}(\theta)$ dengan $0\le r_{\rm in}\le r_{\rm out}$, maka
+
+```math
+A=\frac12\int_\alpha^\beta
+(r_{\rm out}^2-r_{\rm in}^2)\,d\theta.
+```
+
+Bila radius luar dan dalam bertukar, pecah di sudut perpotongan yang relevan. Bila ada lebih dari satu interval radial pada satu sinar, jumlahkan sektor cincin yang tidak beririsan. Gunakan batas radius fisik nonnegatif; bukan sekadar membandingkan dua angka radius bertanda.
+
+Contoh $r=2+\cos\theta$ dan lingkaran $r=1$, sudut penuh. Radius pertama selalu $\ge1$.
+
+```math
+A=\frac12\int_0^{2\pi}[(2+\cos\theta)^2-1]\,d\theta
+=\frac12(6\pi+\pi)=\frac{7\pi}{2}.
+```
+
+Suku kosinus linear mempunyai integral nol, sementara $\int_0^{2\pi}\cos^2\theta\,d\theta=\pi$.
+
+##### Contoh satu kelopak
+
+Ambil $r=2\cos(2\theta)$ pada $-\pi/4\le\theta\le\pi/4$. Radius nonnegatif pada rentang ini dan kurva berawal serta berakhir di asal. Luas satu kelopak ialah
+
+```math
+A_{\rm kelopak}=\frac12\int_{-\pi/4}^{\pi/4}4\cos^2(2\theta)\,d\theta=\frac{\pi}{2}.
+```
+
+Dalam satu periode $2\pi$, kurva mawar mempunyai empat kelopak berbeda, tiap kelopak sama luas. Kita dapat mengalikan hasil empat bila telah memastikan keempat interior terpisah.
+
+##### Radius negatif dan orientasi
+
+Jika $r(\theta)\lt 0$, titik fisik berada pada radius $|r|$ di sudut $\theta+\pi$. Rumus sektor untuk radius nonnegatif tetap dapat dipakai setelah menerjemahkan sinar. Jika beberapa bagian kurva menelusuri sinar daerah yang sama, menjumlahkannya dapat menghitung daerah itu lebih dari sekali.
+
+Contoh $r=2\cos\theta$ pada $[-\pi/2,\pi/2]$: radius nonnegatif. Kurva memenuhi $r^2=2r\cos\theta$, atau $x^2+y^2=2x$, yaitu lingkaran berpusat $(1,0)$ dengan radius satu. Integral sektor memberi luas $\pi$.
+
+Jika kita memperpanjang sampai $[-\pi/2,3\pi/2]$, bagian radius negatif mengulangi lingkaran yang sama. Integral $\frac12\int r^2d\theta$ memberi $2\pi$, bukan luas geometris baru.
+
+Membalik arah integral dari $\beta$ ke $\alpha$ membalik tandanya. Itu adalah orientasi parameter, bukan luas fisik negatif. Untuk pelacakan bersama beberapa putaran atau kurva saling potong, perlu menganalisis daerah yang diinginkan terlebih dahulu. Rumus radial tidak memberikan otomatis luas union dari semua daerah yang mungkin tertelusuri.
+
+#### CII07.03 — Volume dengan irisan penampang
+
+##### Dari luas ke volume
+
+*Volume* berhubungan dengan Latin *volumen*, sesuatu yang digulung. Dalam geometri, volume adalah ukuran tiga dimensi, dengan satuan kubik seperti meter kubik.
+
+*Penampang* adalah irisan benda dengan bidang. Jika kita mengiris tegak lurus sumbu $x$ pada posisi $x$, bentuk dua dimensinya dapat berupa disk, segiempat, segitiga, atau daerah yang sama sekali berbeda.
+
+Misalkan $A(x)$ adalah luas penampang tegak lurus sumbu $x$ dari sebuah benda di antara $x=a$ dan $x=b$. Dalam kondisi yang sesuai,
+
+```math
+V=\int_a^b A(x)\,dx.
+```
+
+##### Alasan di balik formula
+
+Untuk prisma, penampangnya konstan $A_0$, dan rumus langsung memberi $A_0(b-a)$. Untuk benda melengkung, kita ingin menghubungkan jumlah irisan dengan ukuran ruang yang sudah dimiliki.
+
+Kondisi yang cukup: benda terbatas dan terukur secara Jordan, artinya dapat didekati dari dalam dan luar oleh gabungan berhingga kotak yang sejajar sumbu dengan selisih volume sekecil mungkin. Anggap setiap penampang yang kita gunakan mempunyai luas yang terukur dan fungsi $A(x)$ Riemann-integrabel.
+
+Untuk gabungan kotak berhingga, pisahkan pada seluruh sisi kotak agar interior kotak saling terpisah. Fungsi luas penampang menjadi konstan sepotong-sepotong, selain titik batas yang tidak memengaruhi integral. Maka volume tepat sama dengan integral luas penampang.
+
+Jika $S_{\rm in}\subset S\subset S_{\rm out}$, luas penampang dari kotak-kotak dalam dan luar juga mengapit $A(x)$ untuk setiap $x$ (batas bidang tidak memengaruhi integral). Integralkan:
+
+```math
+V(S_{\rm in})\le\int_a^b A(x)\,dx\le V(S_{\rm out}).
+```
+
+Kita dapat membuat selisih volume luar-dalam sekecil mungkin menurut definisi keterukuran Jordan. Volume benda $S$ juga berada dalam apitan yang sama. Hasilnya keduanya sama.
+
+Argumen ini cukup untuk benda-benda teratur dalam bab ini, yang dapat diaproksimasi dengan kotak. Rumus lebih umum juga dikenal terkait prinsip Cavalieri: benda dengan luas penampang yang sama pada setiap posisi mempunyai volume yang sama.
+
+R6 hlm. 220–225 berbicara tentang penampang yang kongruen atau serupa. Keserupaan dapat mempermudah menghitung $A(x)$, tetapi **bukan syarat wajib**. Bentuk penampang boleh berubah, selama luas tersedia dan asumsi pengukuran terpenuhi. Memilih irisan tegak lurus sumbu $y$ pun sah tanpa harus "memutar benda menjadi arah $x$".
+
+##### Prisma, piramida dan kerucut
+
+Prisma dengan alas berluas $A_0$ dan tinggi $h$ mempunyai volume $A_0h$.
+
+Untuk piramida, ukur koordinat $x$ dari puncak menuju alas di $x=h$. Semua penampang sejajar alas serupa dengan alas; skala panjang $x/h$. Luas berskala kuadrat:
+
+```math
+A(x)=A_0\left(\frac{x}{h}\right)^2.
+```
+
+Maka
+
+```math
+V=\frac{A_0}{h^2}\int_0^h x^2dx=\frac13A_0h.
+```
+
+Rumus ini juga berlaku pada kerucut dengan alas lingkaran, karena prinsip keserupaan sama. Kerucut berjari-jari alas $R$ mempunyai volume $\pi R^2h/3$.
+
+##### Contoh penampang segitiga
+
+Daerah alas terletak di bawah $y=4-x^2$ dan di atas $y=0$ pada $[-2,2]$. Penampang tegak lurus $x$ adalah segitiga sama kaki dengan alas panjang $b(x)=4-x^2$ dan tinggi $b(x)/2$.
+
+```math
+A(x)=\frac12b(x)\frac{b(x)}2=\frac{(4-x^2)^2}{4}.
+```
+
+```math
+V=\frac14\int_{-2}^2 (16-8x^2+x^4)\,dx=\frac{128}{15}.
+```
+
+Tidak ada rotasi dalam definisi benda ini. Kita menggunakan bentuk penampang dari informasi geometris yang diberikan.
+
+##### Contoh penampang tidak serupa
+
+Untuk $0\le x\le1$, misalkan penampang persegi panjang mempunyai lebar $1+x$ dan tinggi $1+x^2$. Rasio sisi berubah, jadi penampang tidak semua serupa.
+
+```math
+V=\int_0^1(1+x)(1+x^2)\,dx
+=1+\frac12+\frac13+\frac14=\frac{25}{12}.
+```
+
+Keserupaan tidak dibutuhkan, yang penting luasnya.
+
+##### Dua silinder saling memotong
+
+Ambil dua silinder berjari-jari $R$ dengan poros saling tegak lurus, didefinisikan oleh $x^2+z^2\le R^2$ dan $y^2+z^2\le R^2$. Kita mencari volume perpotongan.
+
+Pada ketinggian $z$, $|z|\le R$, kedua ketaksamaan membatasi $x$ dan $y$ secara independen antara $-\sqrt{R^2-z^2}$ dan $+\sqrt{R^2-z^2}$. Jadi penampang berbentuk persegi bersisi $2\sqrt{R^2-z^2}$.
+
+```math
+V=\int_{-R}^R 4(R^2-z^2)\,dz=\frac{16R^3}{3}.
+```
+
+Perhatikan bahwa volume gabungan dua silinder tanpa batas panjang bukan volume yang ditanyakan; yang digunakan adalah daerah perpotongannya yang terbatas.
+
+#### CII07.04 — Disk dan washer: radius adalah jarak
+
+##### Istilah
+
+*Disk* berarti cakram padat, sedangkan *washer* berarti cincin pipih dengan lubang pusat (seperti ring pada baut). Metode ini menggunakan penampang tegak lurus sumbu putar.
+
+Jika daerah antara kurva $y=f(x)\ge0$ dan sumbu $x$ diputar sekeliling sumbu $x$, setiap penampang menjadi disk berjari-jari $f(x)$. Luas penampang $\pi f(x)^2$. Maka
+
+```math
+V=\pi\int_a^b f(x)^2\,dx.
+```
+
+Jika daerah yang diputar tidak menyentuh poros dan penampang mempunyai radius dalam $r(x)$ serta luar $R(x)$, luas cincin $\pi(R^2-r^2)$:
+
+```math
+V=\pi\int_a^b[R(x)^2-r(x)^2]\,dx.
+```
+
+Jangan kuadratkan selisih $R-r$. Cincin diperoleh dengan mengurangi luas disk dalam dari disk luar, bukan membuat disk beradius selisih.
+
+##### Poros horizontal tidak harus sumbu x
+
+Misalkan kita memutar interval vertikal $[u(x),v(x)]$, dengan $u(x)\le v(x)$, mengelilingi garis $y=k$. Jarak titik ke poros adalah $|y-k|$.
+
+Radius luar dan dalam yang benar:
+
+```math
+R(x)=\max(|u(x)-k|,|v(x)-k|),
+```
+
+```math
+r(x)=
+\begin{cases}
+0,&u(x)\le k\le v(x),\\
+\min(|u(x)-k|,|v(x)-k|),&\text{jika tidak}.
+\end{cases}
+```
+
+Mengapa? Fungsi $y\mapsto|y-k|$ pada interval mempunyai minimum nol jika poros dilintasi, dan maksimum pada salah satu ujung. Semua jarak antara minimum dan maksimum tercapai karena kontinuitas. Jadi hasil rotasi interval mengisi seluruh cincin atau disk, tanpa hitungan ganda.
+
+Jika irisan memiliki beberapa interval terpisah, rotasi menghasilkan union interval radial. Gabungkan bagian yang saling tumpang tindih sebelum menghitung luas; tidak boleh langsung menjumlahkan cincin yang overlap.
+
+##### Contoh dengan poros bergeser
+
+Daerah $0\le x\le2$, $x\le y\le x+1$, diputar sekitar $y=-1$. Poros di bawah daerah, sehingga $R=x+2$, $r=x+1$.
+
+```math
+V=\pi\int_0^2[(x+2)^2-(x+1)^2]dx
+=\pi\int_0^2(2x+3)dx=10\pi.
+```
+
+##### Contoh ketika poros melintasi daerah
+
+Ambil $0\le x\le2$, $0\le y\le x$, dan putar sekitar $y=1$. Untuk $0\le x\le1$, interval di bawah poros, $R=1,r=1-x$. Untuk $1\le x\le2$, poros berada di dalam interval; ujung terjauh tetap $y=0$, jadi $R=1,r=0$.
+
+```math
+V=\pi\int_0^1[1-(1-x)^2]dx+\pi\int_1^2 1\,dx
+=\frac{5\pi}{3}.
+```
+
+Jika naif memakai $\pi[(x-1)^2-1]$ akan mendapat integran negatif pada sebagian rentang, pertanda radius salah. Jika menggunakan $\pi[1-(x-1)^2]$ untuk seluruh rentang, bagian setelah $x=1$ akan dianggap memiliki lubang yang sebenarnya tidak ada.
+
+##### Poros vertikal
+
+Jika poros $x=k$, pilih penampang horizontal dan radius diukur secara horizontal: $|x-k|$. Rumus sama dengan sebelumnya dengan variabel $y$ dan batas kiri-kanan.
+
+Contoh daerah $0\le y\le4$, $0\le x\le\sqrt y$, diputar sekitar $x=0$. Volume $\pi\int_0^4 y\,dy=8\pi$. Tidak perlu mengganti nama sumbu atau menuntut semua irisan tegak lurus sumbu $x$.
+
+##### Bola dan ellipsoid
+
+Bola berjari-jari $R$ memiliki penampang pada koordinat $x$ berupa disk beradius $\sqrt{R^2-x^2}$. Maka
+
+```math
+V=\pi\int_{-R}^{R}(R^2-x^2)dx=\frac{4\pi R^3}{3}.
+```
+
+Ellipsoid rotasi dengan sumbu panjang horizontal $a$ dan radius vertikal $b$ diperoleh dari elips $x^2/a^2+y^2/b^2=1$. Radius penggalan $b\sqrt{1-x^2/a^2}$. Jadi volumenya $4\pi ab^2/3$.
+
+Jika bola dilubangi silinder berjari-jari $r\lt R$ melalui pusat sepanjang poros $x$, benda sisa memiliki penampang cincin saat $|x|\le h=\sqrt{R^2-r^2}$. Di luar rentang itu lubang telah menghabiskan seluruh disk.
+
+```math
+V=\pi\int_{-h}^h(R^2-x^2-r^2)\,dx
+=\frac{4\pi h^3}{3}.
+```
+
+Hasilnya bergantung hanya pada tinggi $2h$ sisa cincin, bukan pada $R$ dan $r$ secara terpisah.
+
+#### CII07.05 — Metode kulit silinder: keliling kali tinggi kali tebal
+
+##### Dari cincin tebal menuju integral
+
+*Shell* berarti kulit atau lapisan. Dalam metode kulit silinder, kita mengiris daerah sejajar poros putar, bukan tegak lurus poros.
+
+Pertama ambil daerah $a\le x\le b$, $0\le a\lt b$, $0\le y\le f(x)$ dengan $f$ kontinu nonnegatif. Putar sekeliling sumbu $y$.
+
+Pada potongan radial $[r,r+\Delta r]$, jika tingginya konstan $H$, volume cincin tebal tepat
+
+```math
+V_{\rm cincin}=\pi[(r+\Delta r)^2-r^2]H
+=2\pi\left(r+\frac{\Delta r}2\right)H\Delta r.
+```
+
+Dengan radius titik tengah, ekspresi keliling kali tinggi kali ketebalan ternyata tepat untuk cincin berketebalan hingga yang tingginya konstan.
+
+Untuk tinggi berubah, minimum dan maksimum $f$ pada tiap subselang memberi volume dalam dan luar. Keduanya dapat ditulis menggunakan faktor keliling radius tengah dan lebar. Karena $x$ dan $f(x)$ kontinu seragam, celah kedua jumlah menuju nol. Riemann sum memberi
+
+```math
+V=2\pi\int_a^b x f(x)\,dx.
+```
+
+Jika batas bawah $g(x)$ juga ada dan $f\ge g$, tinggi menjadi $f-g$ karena pada setiap radius terdapat interval vertikal tersebut. Untuk pembuktian dalam-luar, kontrol batas bawah dan atas secara terpisah (maksimum batas bawah, minimum batas atas untuk bagian dalam; jika selisih negatif ambil tinggi nol). Kontinuitas seragam membuat galat volume menuju nol, sehingga hasil tetap sama.
+
+```math
+V=2\pi\int_a^b x[f(x)-g(x)]\,dx.
+```
+
+##### Poros bergeser dan irisan horizontal
+
+Jika poros vertikal $x=k$ berada di luar bagian interior daerah dan $x\mapsto |x-k|$ satu-ke-satu pada rentang, rumusnya
+
+```math
+V=2\pi\int_a^b |x-k|[f(x)-g(x)]\,dx.
+```
+
+Poros horizontal $y=k$ memakai irisan horizontal:
+
+```math
+V=2\pi\int_c^d |y-k|[R(y)-L(y)]\,dy.
+```
+
+Dalam hal ini tinggi shell adalah panjang horizontal. Dimensi perkalian tetap panjang pangkat tiga.
+
+##### Contoh bandingkan dua metode
+
+Daerah $0\le x\le2$, $0\le y\le x^2$, diputar sekitar sumbu $y$. Metode kulit:
+
+```math
+V=2\pi\int_0^2 x\cdot x^2\,dx=8\pi.
+```
+
+Jika memilih washer terhadap $y$, untuk $0\le y\le4$ kita memiliki $x$ dari $\sqrt y$ sampai 2. Maka $R=2,r=\sqrt y$.
+
+```math
+V=\pi\int_0^4(4-y)\,dy=8\pi.
+```
+
+Kedua metode mengukur benda yang sama. Kesamaan bukan kebetulan, melainkan karena masing-masing memberi pemisahan ruang yang tidak tumpang tindih.
+
+##### Identitas analitis ketika dua metode bertemu
+
+R4 Appendix soal 7 hlm. 406 memotivasi kesamaan tertentu antara disk dan shell melalui fungsi invers. Ambil $f$ nonnegatif, terdiferensialkan kontinu, meningkat ketat pada $[a,b]$. Substitusi $y=f(x)$ memberi
+
+```math
+2\pi\int_{f(a)}^{f(b)}y f^{-1}(y)\,dy
+=2\pi\int_a^b x f(x)f'(x)\,dx.
+```
+
+Karena $(f^2)'=2ff'$, integrasi parsial menghasilkan
+
+```math
+2\pi\int_{f(a)}^{f(b)}y f^{-1}(y)\,dy
+=\pi[b f(b)^2-a f(a)^2]-\pi\int_a^b f(x)^2\,dx.
+```
+
+Untuk interpretasi volume, ambil $0\le a\lt b$: ruas kanan adalah volume silinder radius $f(b)$ dan panjang $b$, dikurangi silinder radius $f(a)$ dan panjang $a$, dikurangi benda dengan disk radius $f(x)$ di $[a,b]$. Ruang yang tersisa memiliki kulit radius $y$ dengan tinggi $f^{-1}(y)$ pada $[f(a),f(b)]$. Hubungan tersebut menunjukkan secara analitis bahwa dua pemilihan irisan konsisten; tidak perlu mengasumsikan turunan invers berhingga di setiap ujung.
+
+##### Bahaya dua sisi poros
+
+Ambil persegi panjang $-1\le x\le1$, $0\le y\le2$ dan putar tentang $x=0$. Jika langsung mengintegralkan $2\pi|x|$ kali tinggi dari $-1$ ke 1, hasilnya $4\pi$. Tetapi kedua sisi menghasilkan **kulit yang sama** pada radius $r=|x|$. Benda hasil rotasi adalah silinder radius satu, tinggi dua, volume $2\pi$.
+
+Perbaikan: untuk radius $r\gt 0$, kumpulkan interval vertikal dari kedua titik $x=k-r$ dan $x=k+r$ yang ada dalam daerah. Panjang tinggi yang benar ialah panjang union interval tersebut; bukan otomatis penjumlahan.
+
+```math
+V=2\pi\int_0^{R_{\max}} r\,H(r)\,dr,
+```
+
+dengan $H(r)$ panjang total interval vertikal union pada radius itu. Rumus ini berlaku untuk benda yang dapat dipartisi menjadi shell teratur seperti di atas.
+
+Jika interval kedua sisi saling terpisah, panjangnya boleh dijumlahkan; jika overlap, hitung bagian overlap satu kali. Sebagai contoh, jika pada radius $r$ sisi kiri mempunyai tinggi vertikal $[0,2]$ dan kanan $[1,4]$, union adalah $[0,4]$ sehingga panjang empat, bukan lima.
+
+##### Torus
+
+Putar disk $(x-a)^2+y^2\le b^2$, $a\gt b\gt 0$, sekitar sumbu $y$. Torus adalah benda berbentuk cincin tiga dimensi. Poros berada di luar disk, jadi tiap radius unik. Pada $a-b\le x\le a+b$, tinggi kulit $2\sqrt{b^2-(x-a)^2}$.
+
+```math
+V=4\pi\int_{a-b}^{a+b}x\sqrt{b^2-(x-a)^2}\,dx.
+```
+
+Substitusi $t=x-a$. Suku $t\sqrt{b^2-t^2}$ ganjil dan integralnya nol pada $[-b,b]$. Suku sisa memakai luas setengah lingkaran:
+
+```math
+V=4\pi a\int_{-b}^b\sqrt{b^2-t^2}\,dt
+=2\pi^2ab^2.
+```
+
+Hipotesis $a\gt b$ memastikan disk tidak melintasi poros; formula ini tidak boleh dipakai tanpa pemeriksaan pada kasus torus yang menyeberangi poros.
+
+##### Memilih disk, washer atau shell
+
+- Jika irisan tegak lurus poros memberikan satu disk atau cincin dengan radius mudah ditulis, gunakan metode penampang.
+- Jika irisan sejajar poros memberikan kulit dengan tinggi mudah ditulis dan setiap radius unik, shell lebih efisien.
+- Jika poros melintasi daerah, periksa apakah disk menjadi tanpa lubang dan apakah radius shell tertelusuri dua kali.
+- Jika metode memerlukan fungsi invers yang rumit, coba arah irisan lain. Tidak ada metode yang selalu paling pendek.
+- Luas permukaan putar adalah masalah lain; keliling kali tinggi tidak memberikan volumenya tanpa ketebalan, dan bukan formula luas permukaan kurva melengkung.
+
+#### Latihan bertahap
+
+Tulis irisan yang dipilih, batas integrasi dan satuan. Pada rotasi, gambarkan poros dan ukur jarak radius dari poros, bukan dari sumbu yang kebetulan digunakan dalam persamaan.
+
+##### A. Luas Kartesius (1–10)
+
+1. Cari luas di antara $y=x+2$ dan $y=x^2$ pada $[0,1]$.
+2. Cari luas antara $y=x$ dan $y=x^2$ pada $[0,1]$.
+3. Hitung luas antara $y=x$ dan $y=x^3$ pada $[-1,1]$.
+4. Hitung $\int_{-1}^1(x-x^3)dx$; bandingkan dengan nomor 3.
+5. Cari luas tertutup oleh $y=3-x^2$ dan $y=2$.
+6. Cari luas antara $x=y^2$ dan $x=4$ untuk $-2\le y\le2$.
+7. Daerah tertutup oleh $x=2y$ dan $x=y^2$. Gunakan irisan horizontal.
+8. Cari luas segitiga $(0,0),(3,0),(2,4)$ dengan irisan horizontal.
+9. Daerah terdiri dari dua bagian vertikal $0\le y\le1$ dan $2\le y\le x+3$ pada $0\le x\le2$. Hitung luas union.
+10. Untuk $y=|x|$ dan $y=2$ pada $[-2,2]$, hitung luas di antaranya; apakah boleh memakai simetri?
+
+##### B. Luas polar (11–20)
+
+11. Temukan luas sektor radius tiga dan sudut $\pi/4$.
+12. Hitung luas disk $r=4$ dengan integral polar.
+13. Hitung luas daerah $0\le r\le3\theta$ untuk $0\le\theta\le1$.
+14. Hitung luas antara cincin $r=1$ dan $r=3$ pada sudut $0\le\theta\le\pi/2$.
+15. Hitung luas satu kelopak $r=\sin(2\theta)$ pada $[0,\pi/2]$.
+16. Hitung luas tertutup satu putaran kurva $r=1+\cos\theta$ pada $[0,2\pi]$.
+17. Untuk $r=2\sin\theta$ pada $[0,\pi]$, tentukan luas. Identifikasi lingkarannya.
+18. Apakah $\frac12\int_0^{2\pi}(2\sin\theta)^2d\theta$ memberi luas lingkaran pada nomor 17? Jelaskan.
+19. Untuk $r=2+\sin\theta$ dan $r=2-\sin\theta$, hitung luas di antara dua radius pada semua sinar, dengan mengurutkan radius luar dan dalam.
+20. Jika $r(\theta)=3$ dan integral orientasi dari $1$ ke 0, berapa nilai integral sektor bertanda? Berapa luas fisiknya?
+
+##### C. Penampang ruang (21–30)
+
+21. Prisma memiliki penampang persegi panjang $3\times5$ dan panjang 7. Hitung volume.
+22. Piramida memiliki alas persegi sisi 4 dan tinggi 9. Hitung volume melalui skala penampang.
+23. Kerucut berjari-jari alas 3, tinggi 6. Gunakan formula integral.
+24. Penampang tegak lurus $x$ adalah persegi dengan sisi $2x+1$ untuk $0\le x\le2$. Hitung volume.
+25. Penampang adalah segitiga sama sisi dengan sisi $x$ pada $0\le x\le3$. Hitung volume.
+26. Penampang persegi panjang memiliki sisi $x+1$ dan $2-x$ untuk $0\le x\le1$. Hitung volume.
+27. Alas benda adalah lingkaran $x^2+y^2\le1$. Penampang tegak lurus $x$ berupa persegi dengan sisi sama dengan lebar alas. Hitung volume.
+28. Untuk alas yang sama, penampang berupa segitiga sama sisi dengan sisi sama dengan lebar alas. Hitung volume.
+29. Hitung volume perpotongan dua silinder tegak lurus berjari-jari 2 melalui irisan persegi.
+30. Sebutkan syarat yang cukup bagi $V=\int A(x)dx$. Apakah keserupaan penampang merupakan syarat wajib?
+
+##### D. Disk dan washer (31–40)
+
+31. Putar daerah $0\le x\le2$, $0\le y\le x$ sekitar sumbu $x$. Hitung volume.
+32. Putar $0\le x\le1$, $0\le y\le\sqrt x$ sekitar sumbu $x$.
+33. Putar daerah $0\le x\le2$, $1\le y\le x+1$ sekitar sumbu $x$.
+34. Putar $0\le x\le1$, $x\le y\le2$ sekitar $y=-1$.
+35. Putar $0\le x\le1$, $0\le y\le x+1$ sekitar $y=1$. Tentukan radius.
+36. Putar persegi panjang $0\le x\le3$, $-2\le y\le1$ sekitar $y=0$. Hitung volume tanpa penghitungan ganda.
+37. Putar $0\le y\le2$, $1\le x\le y+1$ sekitar $x=0$.
+38. Putar $0\le y\le1$, $0\le x\le y$ sekitar $x=2$.
+39. Bola radius 3 dilubangi sepanjang diameter oleh silinder radius $\sqrt5$. Hitung volume sisa.
+40. Ellipsoid rotasi diperoleh dari $x^2/9+y^2/4=1$ diputar sekitar sumbu $x$. Hitung volume.
+
+##### E. Kulit silinder (41–50)
+
+41. Putar $0\le x\le2$, $0\le y\le3$ sekitar sumbu $y$ dengan shell.
+42. Putar $1\le x\le3$, $0\le y\le x$ sekitar sumbu $y$.
+43. Putar $0\le x\le2$, $0\le y\le2-x$ sekitar $x=-1$.
+44. Putar $0\le y\le3$, $0\le x\le y$ sekitar $y=0$ dengan shell horizontal.
+45. Daerah $0\le x\le1$, $x^2\le y\le x$ diputar sekitar $y$. Hitung dengan shell.
+46. Periksa hasil nomor 45 dengan washer horizontal.
+47. Putar $-2\le x\le2$, $0\le y\le1$ sekitar $x=0$. Mengapa menjumlahkan kedua sisi tidak sah? Hitung volume.
+48. Pada masing-masing radius $0\lt r\lt 2$, sisi kiri daerah memberi $y\in[0,3]$ dan sisi kanan $y\in[2,5]$. Putar sekitar sumbu $y$. Hitung volume union.
+49. Pada kondisi yang sama dengan nomor 48, ganti interval kanan menjadi $[4,6]$. Hitung volume.
+50. Torus diperoleh dengan memutar disk $(x-5)^2+y^2\le4$ sekitar sumbu $y$. Hitung volume.
+
+#### Solusi latihan
+
+1. Selisih $x+2-x^2\ge0$ pada selang. Integral $[x^2/2+2x-x^3/3]_0^1=13/6$ satuan persegi.
+2. $x\ge x^2$ pada $[0,1]$. Integral $1/2-1/3=1/6$.
+3. Pada $[0,1]$, selisih $x-x^3\ge0$. Pada $[-1,0]$, selisih berlawanan. Simetri nilai absolut memberi $2\int_0^1(x-x^3)dx=1/2$.
+4. Nol karena integran ganjil; luas fisik dari nomor 3 ialah $1/2$. Nilai absolut integral bukan luas total.
+5. Titik potong $\pm1$. Tinggi $1-x^2$. Integral $2(1-1/3)=4/3$.
+6. Lebar $4-y^2\ge0$. Integral $[4y-y^3/3]_{-2}^2=32/3$.
+7. Potong di $y=0,2$; kanan $2y$, kiri $y^2$. Integral $[y^2-y^3/3]_0^2=4/3$.
+8. Untuk $0\le y\le4$, kiri $x=y/2$, kanan $x=3-y/4$. Luas $\int_0^4(3-3y/4)dy=6$.
+9. Panjang irisan $1+(x+3-2)=x+2$. Integral $[x^2/2+2x]_0^2=6$; celah $1\lt y\lt 2$ tidak dihitung.
+10. Tinggi $2-|x|$ genap. Luas $2\int_0^2(2-x)dx=4$.
+11. $\frac12(3^2)(\pi/4)=9\pi/8$.
+12. $\frac12\int_0^{2\pi}16d\theta=16\pi$.
+13. $\frac12\int_0^1 9\theta^2d\theta=3/2$.
+14. Radius luar tiga, dalam satu. Luas $\frac12(9-1)(\pi/2)=2\pi$.
+15. $\frac12\int_0^{\pi/2}\sin^2(2\theta)d\theta=\pi/8$.
+16. $\frac12\int_0^{2\pi}(1+2\cos\theta+\cos^2\theta)d\theta=(2\pi+\pi)/2=3\pi/2$.
+17. Luas $\frac12\int_0^\pi4\sin^2\theta\,d\theta=\pi$. Dari $r^2=2r\sin\theta$, $x^2+(y-1)^2=1$, lingkaran radius satu berpusat $(0,1)$.
+18. Tidak. Pada bagian $[\pi,2\pi]$, radius negatif menelusuri lingkaran yang sama. Integral memberi $2\pi$, dua kali luas.
+19. Selisih kuadrat $(2+\sin\theta)^2-(2-\sin\theta)^2=8\sin\theta$. Luas $\frac12\int_0^{2\pi}8|\sin\theta|d\theta=16$.
+20. Integral bertanda $\frac12\int_1^0 9\,d\theta=-9/2$. Luas sektor sebenarnya $9/2$.
+21. $15\cdot7=105$ satuan kubik.
+22. $A(x)=16(x/9)^2$ dari puncak. Integral $16\cdot9/3=48$.
+23. $A(x)=\pi(3x/6)^2$, volume $\pi(3^2)(6)/3=18\pi$.
+24. $\int_0^2(4x^2+4x+1)dx=32/3+8+2=62/3$.
+25. Luas segitiga sama sisi $\sqrt3 x^2/4$. Volume $\frac{\sqrt3}4\int_0^3 x^2dx=9\sqrt3/4$.
+26. $\int_0^1(x+1)(2-x)dx=\int_0^1(2+x-x^2)dx=13/6$.
+27. Lebar alas $2\sqrt{1-x^2}$. Luas persegi $4(1-x^2)$. Volume $\int_{-1}^1 4(1-x^2)dx=16/3$.
+28. Luas segitiga $\sqrt3(1-x^2)$. Integral pada $[-1,1]$ memberi $4\sqrt3/3$.
+29. $A(z)=4(4-z^2)$ untuk $-2\le z\le2$. Volume $16(2^3)/3=128/3$.
+30. Benda terbatas terukur Jordan dengan penampang terukur dan fungsi luas penampang Riemann-integrabel merupakan syarat cukup. Keserupaan tidak wajib; persegi panjang dengan rasio sisi berubah pun sah.
+31. Disk radius $x$. Volume $\pi\int_0^2x^2dx=8\pi/3$.
+32. Disk radius $\sqrt x$. Volume $\pi\int_0^1x dx=\pi/2$.
+33. Washer $R=x+1,r=1$. Integran $\pi(x^2+2x)$; volume $\pi(8/3+4)=20\pi/3$.
+34. Poros $-1$, $R=3,r=x+1$. Volume $\pi\int_0^1(9-(x+1)^2)dx=20\pi/3$.
+35. Poros dilintasi setiap irisan. Jarak ujung $1$ dan $x$. Karena $x\le1$, radius luar satu, dalam nol. Volume $\pi$.
+36. Poros di dalam, radius luar dua, dalam nol. Volume $\pi(2^2)(3)=12\pi$. Sisi $0\le y\le1$ tidak membentuk volume tambahan.
+37. Pada irisan horizontal, $R=y+1,r=1$. Volume $\pi\int_0^2(y^2+2y)dy=20\pi/3$.
+38. Poros kanan, $R=2,r=2-y$. Volume $\pi\int_0^1(4-(2-y)^2)dy=\pi(2-1/3)=5\pi/3$.
+39. $h=\sqrt{9-5}=2$. Volume $4\pi h^3/3=32\pi/3$.
+40. $a=3,b=2$; volume $4\pi ab^2/3=16\pi$.
+41. $V=2\pi\int_0^2 3x dx=12\pi$.
+42. Radius $x$, tinggi $x$. Volume $2\pi\int_1^3x^2dx=52\pi/3$.
+43. Radius $x+1$, tinggi $2-x$. Volume $2\pi\int_0^2(2+x-x^2)dx=20\pi/3$.
+44. Radius $y$, tinggi horizontal $y$. Volume $2\pi\int_0^3 y^2dy=18\pi$.
+45. Radius $x$, tinggi $x-x^2$. Volume $2\pi\int_0^1(x^2-x^3)dx=\pi/6$.
+46. Untuk $0\le y\le1$, $y\le x\le\sqrt y$, sehingga washer $R=\sqrt y,r=y$. Volume $\pi\int_0^1(y-y^2)dy=\pi/6$.
+47. Radius $r$ berasal dari dua titik $x=\pm r$ dengan interval tinggi identik. Hitung satu sisi: $2\pi\int_0^2r dr=4\pi$, juga volume silinder radius dua tinggi satu.
+48. Union interval vertikal $[0,5]$, tinggi lima. Volume $2\pi\int_0^2 5r dr=20\pi$.
+49. Kedua interval terpisah, panjang total $3+2=5$, volume tetap $20\pi$. Celah antara 3 dan 4 tidak dihitung.
+50. $a=5,b=2$. Rumus torus $2\pi^2ab^2$ memberi $40\pi^2$.
+
+#### Evaluasi mandiri
+
+1. Temukan luas antara $y=x^2-1$ dan $y=1-x$ pada $[-2,2]$. Cari semua perpotongan, pecah tanda dengan benar.
+2. Temukan luas daerah segitiga $(0,0),(6,0),(2,4)$ dengan irisan vertikal dan horizontal; periksa kesamaan.
+3. Buktikan formula luas polar dengan sektor dalam dan luar, dengan menyatakan hipotesis tidak tumpang tindih.
+4. Untuk kurva $r=3\cos\theta$ pada $[-\pi/2,\pi/2]$, hitung luas dan identifikasi lingkaran. Berapa hasil integral jika mengulang sudut satu putaran penuh?
+5. Sebuah benda mempunyai alas elips $x^2/4+y^2\le1$ dan penampang tegak lurus $x$ berbentuk persegi dengan sisi sama panjang lebar alas. Hitung volume.
+6. Turunkan rumus volume piramida dari integral dan jelaskan skala panjang versus skala luas.
+7. Putar $0\le x\le3$, $0\le y\le x$ sekitar $y=1$. Tentukan rentang ketika radius luar berubah dan hitung volume.
+8. Putar daerah $0\le x\le2$, $0\le y\le\sqrt{x}$ sekitar sumbu $y$. Hitung menggunakan shell dan washer.
+9. Benda hasil putaran persegi panjang $-1\le x\le2$, $0\le y\le3$ sekitar sumbu $y$. Hitung volume dengan union radius. Bandingkan dengan hasil penjumlahan shell dari kedua sisi tanpa koreksi.
+10. Buktikan volume torus untuk $a\gt b\gt 0$ dengan metode shell. Jelaskan mengapa hipotesis poros di luar disk digunakan.
+
+#### Solusi evaluasi
+
+1. Selisih $(1-x)-(x^2-1)=2-x-x^2$. Akar $x=-2,1$. Selisih nonnegatif pada $[-2,1]$, negatif pada $[1,2]$. Luas $\int_{-2}^1(2-x-x^2)dx+\int_1^2(x^2+x-2)dx$. Bagian pertama $9/2$, kedua $11/6$, jumlah $19/3$.
+2. Vertikal: batas atas $2x$ untuk $0\le x\le2$, dan $6-x$ untuk $2\le x\le6$. Luas $[x^2]_0^2+[6x-x^2/2]_2^6=4+8=12$. Horizontal: kiri $x=y/2$, kanan $x=6-y$, $0\le y\le4$. Luas $\int_0^4(6-3y/2)dy=12$.
+3. Tetapkan $r=f(\theta)\ge0$ kontinu, rentang sudut paling panjang $2\pi$ tanpa pengulangan sinar interior. Minimum dan maksimum radius pada potongan memberi sektor dalam-luar berluas $\frac12m_i^2\Delta\theta_i$ dan $\frac12M_i^2\Delta\theta_i$. Jumlah sektor mengapit luas daerah. Karena $f^2$ kontinu, jumlah bawah dan atas menyatu saat mesh menuju nol. Jadi luas $\frac12\int f^2$.
+4. Luas $\frac92\int_{-\pi/2}^{\pi/2}\cos^2\theta\,d\theta=9\pi/4$. Lingkaran $x^2+y^2=3x$, pusat $(3/2,0)$, radius $3/2$. Interval sepanjang $2\pi$ mengulangi kurva dengan radius negatif sehingga rumus bertanda positif memberi $9\pi/2$, dua kali luas.
+5. Lebar alas pada $x$ ialah $2\sqrt{1-x^2/4}$. Luas persegi $4-x^2$. Volume $\int_{-2}^2(4-x^2)dx=32/3$.
+6. Pada jarak $x$ dari puncak, penampang sejajar alas memiliki skala panjang $x/h$. Luas skala kuadrat, sehingga $A(x)=A_0x^2/h^2$. Integral hingga alas memberi $A_0h/3$.
+7. $0\le x\le1$: radius $R=1,r=1-x$. $1\le x\le2$: poros di dalam, $R=1,r=0$. $2\le x\le3$: poros di dalam, ujung atas lebih jauh, $R=x-1,r=0$. Volume $\pi[2/3+1+\int_2^3(x-1)^2dx]=\pi(2/3+1+7/3)=4\pi$.
+8. Shell: $2\pi\int_0^2x^{3/2}dx=2\pi(2/5)2^{5/2}=16\pi\sqrt2/5$. Washer: $0\le y\le\sqrt2$, $y^2\le x\le2$. Volume $\pi\int_0^{\sqrt2}(4-y^4)dy=\pi(4\sqrt2-4\sqrt2/5)=16\pi\sqrt2/5$.
+9. Union radius $[0,2]$, tinggi tiga. Volume $2\pi\int_0^2 3rdr=12\pi$. Penjumlahan salah dari kedua sisi memberi $2\pi[3\int_0^1rdr+3\int_0^2rdr]=15\pi$, menghitung radius $0\lt r\lt 1$ dua kali.
+10. Radius $x\in[a-b,a+b]$ tunggal karena semua $x\gt 0$ dan poros di luar disk. Tinggi $2\sqrt{b^2-(x-a)^2}$. Dengan $t=x-a$, volume $4\pi\int_{-b}^b(t+a)\sqrt{b^2-t^2}dt$. Suku ganjil bernilai nol, suku lain $4\pi a$ dikali luas setengah lingkaran $\pi b^2/2$. Hasil $2\pi^2ab^2$. Jika disk melintasi poros, radius pada kedua sisi dapat menghasilkan kulit yang sama; argumen ini tidak otomatis berlaku.
+
+#### Ringkasan dan audit belajar
+
+Luas Kartesius menjumlahkan panjang irisan. Periksa perpotongan, pergantian urutan, dan irisan yang terputus. Luas polar menjumlahkan sektor lingkaran, bukan persegi panjang; radius bertanda dan pengulangan sinar harus diperiksa.
+
+Volume diperoleh dari integral luas penampang untuk benda teratur. Penampang tidak harus serupa. Metode disk dan washer mengukur penampang tegak lurus poros; radius adalah jarak nyata dari garis poros dan radius dalam nol saat poros dilintasi. Shell memakai cincin tebal dan irisan sejajar poros; jika kedua sisi daerah menghasilkan radius sama, gabungkan interval yang bertumpang tindih sebelum integrasi.
+
+R4 Appendix hlm. 403–408 juga mengembangkan luas permukaan putar, termasuk bola/ellipsoid/torus dan terompet tak hingga, sedangkan R6 Bab 9–10 mencakup nilai rata-rata, panjang kurva, dan luas permukaan. Bagian ini menyelesaikan luas dan volume; keluarga panjang, permukaan, dan aplikasi lainnya diulas pada locator sesudahnya, bukan dihitung selesai di sini.
+
+### Volume, luas permukaan, kerja dan titik berat
+
+Integral yang sama dapat menggambarkan besaran fisik yang berbeda. Kuncinya adalah mengetahui unsur kecil apa yang dijumlahkan: potongan volume, luas selimut, kerja, atau momen massa.
+
+#### 6. Kesetaraan metode cakram dan selimut silinder
+
+##### Menghitung objek yang sama dengan dua cara
+
+Putar daerah $0\le x\le2$, $0\le y\le x^2$ terhadap sumbu $y$.
+
+Dengan selimut silinder, setiap pita vertikal mempunyai jari-jari $x$ dan tinggi $x^2$. Volume adalah
+
+```math
+V=2\pi\int_0^2 x\cdot x^2\,dx=8\pi.
+```
+
+Dengan cincin mendatar, $0\le y\le4$. Untuk setiap $y$, batas dalam $x=\sqrt y$ dan batas luar $x=2$. Maka
+
+```math
+V=\pi\int_0^4(4-y)\,dy=8\pi.
+```
+
+Kita tidak boleh menggunakan cakram berjari-jari $\sqrt y$: daerah yang diputar berada di sebelah kanan kurva tersebut, bukan di sebelah kirinya.
+
+##### Kesetaraan melalui integrasi parsial
+
+Misalkan $f$ meningkat ketat, terdiferensialkan kontinu, dan $f(x)\ge0$ pada $[a,b]$ dengan $0\le a\lt b$. Pertimbangkan daerah dari $x=a$ sampai $x=b$ di bawah grafik, lalu putar terhadap sumbu $y$.
+
+Metode cincin menggunakan cakram terpotong dari sumbu hingga batas luar $b$. Untuk $0\le y\le f(a)$, jari-jari dalamnya $a$. Untuk $f(a)\le y\le f(b)$, jari-jari dalamnya $f^{-1}(y)$.
+
+```math
+V=\pi(b^2-a^2)f(a)+\pi\int_{f(a)}^{f(b)}\left[b^2-f^{-1}(y)^2\right]dy.
+```
+
+Gunakan $y=f(x)$ pada integral kedua. Penggantian ini sah oleh aturan rantai meski $f'$ dapat nol pada sebagian titik.
+
+```math
+V=\pi b^2f(b)-\pi a^2f(a)-\pi\int_a^b x^2 f'(x)\,dx
+=2\pi\int_a^b x f(x)\,dx.
+```
+
+Persamaan terakhir berasal dari integrasi parsial. Jadi kesetaraan metode dapat diperoleh secara analitis, bukan hanya dari gambar.
+
+Jika daerah melintasi sumbu putar, pita pada kedua sisi dapat menghasilkan selimut dengan jari-jari yang sama. Jangan menjumlahkan volume dua kali. Gunakan gabungan rentang tinggi pada setiap jari-jari atau pilih metode cincin yang lebih sederhana.
+
+##### Elipsoid putar
+
+Elipsoid berasal dari kata *elips* dan akhiran yang berarti berbentuk serupa. Putar elips
+
+```math
+\frac{x^2}{a^2}+\frac{y^2}{b^2}=1,\qquad a,b\gt 0
+```
+
+terhadap sumbu $x$. Pada posisi $x$, jari-jari cakram adalah $b\sqrt{1-x^2/a^2}$.
+
+```math
+V=\pi b^2\int_{-a}^a(1-x^2/a^2)\,dx
+=\frac43\pi ab^2.
+```
+
+Dengan $a=b=r$, kita memulihkan volume bola $4\pi r^3/3$.
+
+##### Torus
+
+*Torus* berasal dari Latin, menunjuk pada bentuk bantalan membulat. Putar lingkaran berpusat di $(R,0)$ dan berjari-jari $r$ terhadap sumbu $y$, dengan $R\gt r\gt 0$. Benda padatnya berbentuk cincin tiga dimensi.
+
+Pada tinggi $y$, dua jari-jari adalah $R\pm\sqrt{r^2-y^2}$.
+
+```math
+\begin{aligned}
+V&=\pi\int_{-r}^r\left[(R+\sqrt{r^2-y^2})^2
+-(R-\sqrt{r^2-y^2})^2\right]dy\\
+&=4\pi R\int_{-r}^r\sqrt{r^2-y^2}\,dy\\
+&=2\pi^2Rr^2.
+\end{aligned}
+```
+
+Syarat $R\gt r$ memastikan lubang tidak menyentuh atau melintasi sumbu. Kasus $R\lt r$ memerlukan penanganan gabungan volume baru.
+
+##### Bola berlubang
+
+Bola berjari-jari $R$ dilubangi oleh silinder koaksial berjari-jari $a$, dengan $0\lt a\lt R$. Sisa benda mempunyai tinggi
+
+```math
+h=2c,\qquad c=\sqrt{R^2-a^2}.
+```
+
+Pada posisi aksial $z$ dengan $\lvert z\rvert\le c$, cincin memiliki jari-jari luar $\sqrt{R^2-z^2}$ dan dalam $a$.
+
+```math
+V=\pi\int_{-c}^c(c^2-z^2)\,dz
+=\frac43\pi c^3=\frac{\pi h^3}{6}.
+```
+
+Kesimpulan yang mengejutkan: volume sisa bergantung hanya pada tinggi sisa $h$, bukan secara terpisah pada radius awal dan radius lubang.
+
+##### Irisan dua silinder
+
+Ambil dua silinder berjari-jari sama $r$ dengan sumbu masing-masing sejajar sumbu $x$ dan $y$, saling tegak lurus:
+
+```math
+y^2+z^2\le r^2,\qquad x^2+z^2\le r^2.
+```
+
+Pada tinggi $z$, perpotongan kedua syarat memberi persegi dengan sisi $2\sqrt{r^2-z^2}$. Jadi
+
+```math
+V=\int_{-r}^r4(r^2-z^2)\,dz=\frac{16r^3}{3}.
+```
+
+Tidak ada faktor $\pi$ karena irisan mendatar adalah persegi, bukan lingkaran.
+
+Bila irisan tegak dari alas lingkaran berjari-jari $r$ berupa segitiga sama sisi, panjang sisinya $2\sqrt{r^2-x^2}$, luasnya $\sqrt3(r^2-x^2)$, sehingga volume $\frac43\sqrt3r^3$. Prinsip irisan tidak mensyaratkan benda berputar.
+
+#### 7. Luas permukaan hasil putaran
+
+##### Dari garis miring ke selimut frustum
+
+Frustum berasal dari Latin *frustum*, potongan. Dalam geometri ini menunjuk pada kerucut yang puncaknya dipotong oleh bidang sejajar alas.
+
+Jika dua jari-jari frustum adalah $r_1,r_2$ dan panjang rusuk miringnya $s$, luas selimutnya
+
+```math
+S=\pi(r_1+r_2)s.
+```
+
+Untuk membuktikan, lengkapi frustum menjadi kerucut besar. Kesebangunan memberi panjang rusuk miring kedua kerucut sebanding dengan jari-jari. Selisih luas selimut $\pi r\ell$ menghasilkan $\pi(r_1+r_2)s$. Jika $r_1=r_2$, frustum menjadi silinder dan rumusnya $2\pi r_1s$.
+
+##### Turunkan rumus permukaan kurva
+
+Misalkan $f(x)\ge0$ dan $f\in C^1[a,b]$. Putar grafik $y=f(x)$ terhadap sumbu $x$.
+
+Bagi interval menjadi titik $x_0=a\lt x_1\lt \cdots\lt x_n=b$. Potongan grafik didekati oleh ruas garis. Panjang ruas adalah
+
+```math
+s_i=\sqrt{(x_i-x_{i-1})^2+(f(x_i)-f(x_{i-1}))^2}.
+```
+
+Luas frustum bersesuaian adalah $\pi(f(x_{i-1})+f(x_i))s_i$. Teorema nilai rata-rata memberi suatu $\xi_i$ dalam interval sehingga
+
+```math
+s_i=\sqrt{1+f'(\xi_i)^2}\,\Delta x_i.
+```
+
+Kontinuitas seragam $f$ memastikan rata-rata dua nilai ujung mendekati nilai $f(\xi_i)$ ketika mesh menuju nol. Karena $f'$ kontinu, faktor akar terbatas. Jadi selisih jumlah frustum dan jumlah Riemann dari $2\pi f(x)\sqrt{1+f'(x)^2}$ menuju nol.
+
+Dengan demikian, luas selimut adalah
+
+```math
+\boxed{S=2\pi\int_a^b f(x)\sqrt{1+f'(x)^2}\,dx.}
+```
+
+Jika grafik negatif, gunakan $\lvert f(x)\rvert$ sebagai jari-jari. Untuk grafik yang melintasi nol, pisahkan potongan sesuai tanda; dengan grafik terhadap $x$ yang tunggal, titik sumbu tidak menyebabkan pengulangan bidang selimut.
+
+Bagian penutup berbentuk cakram atau cincin pada ujung bukan bagian dari rumus ini. Tambahkan luasnya jika yang diminta seluruh permukaan benda tertutup.
+
+##### Parameter umum
+
+Untuk kurva reguler $x=x(t),y=y(t)$, $t\in[\alpha,\beta]$, luas selimut terhadap sumbu $x$ adalah
+
+```math
+S=2\pi\int_\alpha^\beta \lvert y(t)\rvert\sqrt{x'(t)^2+y'(t)^2}\,dt.
+```
+
+Terhadap sumbu $y$, ganti jari-jari menjadi $\lvert x(t)\rvert$.
+
+Rumus ini mengukur permukaan yang disapu sepanjang lintasan. Bila kurva menyapu bagian permukaan yang sama lebih dari sekali, integral menghitung multiplicity, yakni jumlah lintasan yang melewati bagian tersebut. Untuk luas geometris permukaan, gunakan parameter yang tidak mengulang bagian positif luas.
+
+Contoh: satu lingkaran penuh pada bidang $xy$ diputar terhadap diameter bukan dua belahan bola yang terpisah. Belahan atas dan bawah membentuk permukaan bola yang sama. Gunakan hanya satu setengah lingkaran.
+
+##### Contoh: kerucut terpotong
+
+Putar grafik $y=1+2x$, $0\le x\le3$, terhadap sumbu $x$. Jari-jari ujung $1,7$, dan panjang miring $3\sqrt5$.
+
+```math
+S=2\pi\int_0^3(1+2x)\sqrt5\,dx=24\pi\sqrt5.
+```
+
+Jika kedua ujung ditutup, tambah $\pi(1^2+7^2)=50\pi$. Luas total tidak sama dengan volume; satuannya panjang kuadrat, bukan pangkat tiga.
+
+#### 8. Bola, zona, elipsoid dan terompet tak hingga
+
+##### Zona bola
+
+Putar $f(x)=\sqrt{r^2-x^2}$ terhadap sumbu $x$. Pada $-r\lt x\lt r$,
+
+```math
+f'(x)=-\frac{x}{\sqrt{r^2-x^2}},\qquad
+f(x)\sqrt{1+f'(x)^2}=r.
+```
+
+Permukaan antara bidang $x=c$ dan $x=d$ mempunyai luas
+
+```math
+S=2\pi r(d-c).
+```
+
+Bagian ini disebut zona bola. Luasnya hanya bergantung pada tinggi $d-c$, bukan lokasinya.
+
+Untuk seluruh bola, ambil limit $c\to-r^+$ dan $d\to r^-$ karena turunan grafik tidak terhingga di kedua kutub. Hasil $4\pi r^2$. Alternatifnya, parameter setengah lingkaran menghindari singularitas turunan grafik.
+
+Ada konsekuensi geometris menarik: pada proyeksi ortogonal belahan bola ke cakram, pita paralel dengan lebar $w$ terangkat menjadi setengah zona seluas $\pi rw$, terlepas dari arah pita. Jika kumpulan pita dengan jumlah lebar tepat $2r$ menutup cakram, lalu ada tumpang tindih positif luas pada bagian dalam cakram, luas naikannya tidak cukup untuk menutup seluruh belahan tanpa pengulangan. Ini menjelaskan mengapa tumpang tindih dalam pengaturan strip yang semula menutup tepat dapat menyebabkan kekurangan cakupan.
+
+##### Permukaan torus
+
+Gunakan kurva pembangkit
+
+```math
+x=R+r\cos t,\qquad y=r\sin t,\qquad 0\le t\le2\pi.
+```
+
+Karena $R\gt r$, $x\gt 0$. Kecepatan sepanjang kurva adalah $r$. Putar terhadap sumbu $y$:
+
+```math
+S=2\pi r\int_0^{2\pi}(R+r\cos t)\,dt=4\pi^2Rr.
+```
+
+Parameter pembangkit mengulang titik awal di akhir, tetapi tidak mengulang busur positif panjang. Karena itu tidak ada penghitungan luas ganda.
+
+##### Permukaan elipsoid putar
+
+Untuk elips pembangkit $x=a\cos t$, $y=b\sin t$, $0\le t\le\pi$, hitung luas rotasi terhadap sumbu $x$.
+
+```math
+S=2\pi b\int_0^\pi \sin t\sqrt{a^2\sin^2t+b^2\cos^2t}\,dt.
+```
+
+Dengan $u=\cos t$ dan simetri,
+
+```math
+S=4\pi b\int_0^1\sqrt{a^2+(b^2-a^2)u^2}\,du.
+```
+
+Terdapat tiga kasus.
+
+Jika $a=b$, hasil $4\pi a^2$.
+
+Jika $a\gt b$, definisikan $e=\sqrt{1-b^2/a^2}$. Ini bilangan positif kurang dari satu. Dari integral akar selisih kuadrat,
+
+```math
+S=2\pi b^2+\frac{2\pi ab}{e}\arcsin e.
+```
+
+Jika $b\gt a$, definisikan $q=\sqrt{b^2/a^2-1}$. Dari integral akar jumlah kuadrat,
+
+```math
+S=2\pi b^2+\frac{2\pi ab}{q}\operatorname{arsinh}q.
+```
+
+Kedua rumus memiliki limit yang benar pada kasus bola karena $\arcsin e/e\to1$ dan $\operatorname{arsinh}q/q\to1$.
+
+##### Terompet Gabriel
+
+Putar grafik $y=1/x$, $x\ge1$, terhadap sumbu $x$.
+
+Potong objek pada $x=T$. Volume bagian terbatas
+
+```math
+V(T)=\pi\int_1^T\frac{dx}{x^2}=\pi(1-1/T).
+```
+
+Limitnya $\pi$. Jadi benda tak hingga panjang dapat memiliki volume berhingga.
+
+Luas selimut bagian tersebut adalah
+
+```math
+S(T)=2\pi\int_1^T\frac1x\sqrt{1+\frac1{x^4}}\,dx
+\ge2\pi\ln T.
+```
+
+Batas bawah menuju tak hingga, sehingga luas permukaannya tak berhingga.
+
+Bagaimana benda dapat diisi cat dengan jumlah berhingga, tetapi tidak mempunyai cukup cat untuk melapisi permukaan dengan ketebalan konstan positif? Ketika $x$ membesar, jari-jari tabung menuju nol. Lapisan yang menempati interior tidak dapat mempertahankan ketebalan radial positif yang sama di sepanjang tabung. Volume di dalam dan luas batas tidak mengukur hal yang sama.
+
+Model ini ideal matematis; ukuran molekul atau ketebalan minimum lapisan menghilangkan asumsi geometris tanpa batas tersebut.
+
+Lebih umum, untuk $y=x^{-p}$, $x\ge1$, $p\gt 0$, volume berhingga jika dan hanya jika $2p\gt 1$. Luas selimut berhingga jika dan hanya jika $p\gt 1$, karena
+
+```math
+1\le\sqrt{1+p^2x^{-2p-2}}\le\sqrt{1+p^2}.
+```
+
+Ini memberi perbandingan dua arah dengan integral $x^{-p}$. Terompet dengan volume berhingga dan luas tak berhingga terjadi pada $1/2\lt p\le1$.
+
+#### 9. Kerja berbobot, momen dan pusat massa
+
+##### Kerja dari penjumlahan gaya kecil
+
+Jika gaya $F(x)$ sejajar arah perpindahan posisi $x$, kerja untuk perpindahan kecil $\Delta x$ didekati oleh $F(\xi)\Delta x$.
+
+Untuk gaya kontinu dan perpindahan dari $a$ ke $b$,
+
+```math
+W=\int_a^b F(x)\,dx.
+```
+
+Kerja memiliki satuan newton meter atau joule. Tanda kerja menunjukkan kesesuaian arah gaya dengan perpindahan. Kerja negatif bukan kesalahan hitung.
+
+Contoh: pegas ideal memiliki gaya pemulih $F(x)=-kx$, $k\gt 0$. Untuk meregangkan pegas dari posisi $x_1$ ke $x_2$ secara kuasistatik, gaya luar menyeimbangkan gaya pegas dan melakukan kerja
+
+```math
+W_{\rm luar}=\int_{x_1}^{x_2}kx\,dx=\frac k2(x_2^2-x_1^2).
+```
+
+Kerja oleh pegas adalah negatif dari nilai ini. Bila $k=80\,\mathrm{N/m}$, $x_1=0.1\,\mathrm m$, $x_2=0.3\,\mathrm m$, kerja luar $3.2\,\mathrm J$.
+
+##### Memindahkan isi wadah
+
+Tangki tegak silinder berjari-jari $r$ terisi air dari dasar $z=0$ hingga $z=H$. Air dipompa menuju lubang di $z=L$, dengan $L\ge H$. Misalkan rapat massa $\rho$ konstan dan percepatan gravitasi $g$ konstan.
+
+Potongan setebal $dz$ mempunyai volume $\pi r^2dz$, massa $\rho\pi r^2dz$, berat $\rho g\pi r^2dz$. Potongan tersebut diangkat sejauh $L-z$.
+
+```math
+W=\rho g\pi r^2\int_0^H(L-z)\,dz
+=\rho g\pi r^2(LH-H^2/2).
+```
+
+Rumus ini berbeda dari berat seluruh air dikali jarak $L$, karena ketinggian awal setiap potongan berbeda. Jika rapat massa bergantung pada ketinggian atau tangki menyempit, letakkan $\rho(z)$ dan luas irisan $A(z)$ di dalam integral.
+
+Kerja ini adalah model ideal untuk pertambahan energi potensial tanpa kehilangan energi karena gesekan atau pompa.
+
+##### Momen massa
+
+Momen berasal dari Latin *momentum*, terkait dorongan atau pengaruh. Momen pertama massa terhadap titik asal mengukur distribusi massa dengan memberi bobot jarak bertanda.
+
+Untuk batang pada $a\le x\le b$ dengan rapat massa linear $\lambda(x)\ge0$, massa dan momen adalah
+
+```math
+M=\int_a^b\lambda(x)\,dx,\qquad
+Q=\int_a^b x\lambda(x)\,dx.
+```
+
+Jika $M\gt 0$, pusat massa
+
+```math
+\bar x=\frac QM.
+```
+
+Satuan $\lambda$ adalah kg/m, massa kg, momen pertama kg m, dan pusat massa m. Bila semua massa berada pada $[a,b]$, mengintegralkan $a\lambda(x)\le x\lambda(x)\le b\lambda(x)$ menunjukkan $a\le\bar x\le b$.
+
+Untuk batang sepanjang $2$ m dengan $\lambda(x)=1+x$ kg/m ketika $x$ diukur numerik dalam meter,
+
+```math
+M=4,\qquad Q=\frac{14}{3},\qquad \bar x=\frac76\ \mathrm m.
+```
+
+Pusat massa bergeser ke kanan titik tengah karena sisi kanan lebih rapat.
+
+##### Centroid bidang
+
+Centroid adalah pusat geometris suatu daerah (berasal dari *centre* dan akhiran bentuk *-oid*). Untuk lamina homogen, centroid berimpit dengan pusat massa.
+
+Misalkan daerah dibatasi oleh $g(x)\le y\le f(x)$ pada $[a,b]$, dengan $g,f$ kontinu dan luas $A\gt 0$.
+
+Irisan vertikal mempunyai luas kecil $(f-g)\,dx$. Titik tengah irisan berada di $y=(f+g)/2$. Dengan penjumlahan Riemann, diperoleh
+
+```math
+\begin{gathered}
+A=\int_a^b(f-g)\,dx,\\
+\bar x=\frac1A\int_a^b x(f-g)\,dx,\qquad
+\bar y=\frac1{2A}\int_a^b(f^2-g^2)\,dx.
+\end{gathered}
+```
+
+Untuk daerah $0\le y\le x^2$, $0\le x\le1$,
+
+```math
+A=\frac13,\qquad \bar x=\frac34,\qquad \bar y=\frac3{10}.
+```
+
+Jika rapat massa hanya bergantung pada $x$, kalikan setiap irisan dan momen dengan $\rho(x)$, lalu bagi dengan massa. Rapat massa yang bergantung pada kedua koordinat akan ditangani melalui integral ganda.
+
+##### Teorema Pappus sebagai akibat formula momen
+
+Misalkan daerah berada pada satu sisi sumbu $y$, dengan $x\ge0$, dan diputar penuh tanpa mengulang volume positif. Dari metode selimut,
+
+```math
+V=2\pi\int_a^b x(f-g)\,dx=2\pi\bar x A.
+```
+
+Artinya volume adalah luas pembangkit dikali jarak yang ditempuh centroid. Untuk torus, luas cakram pembangkit $\pi r^2$ dan lintasan centroid $2\pi R$, sehingga volume $2\pi^2Rr^2$ kembali diperoleh.
+
+Demikian pula untuk kurva reguler panjang $L_c$ di satu sisi sumbu, definisikan centroid panjang $\bar x_c=\int x\,ds/L_c$. Luas putarnya $2\pi\bar x_c L_c$, selama sapuan tidak berulang. Torus memiliki centroid kurva pada jarak $R$ dan keliling $2\pi r$, sehingga kembali mendapatkan $4\pi^2Rr$.
+
+Jangan menggunakan formula ini secara buta jika sumbu memotong interior pembangkit; misalnya daerah simetris terhadap sumbu memiliki $\bar x=0$ tetapi volume putar positif.
+
+Dari sudut epistemologi, keberhasilan dua formula untuk satu contoh tidak otomatis membuktikan keduanya berlaku untuk semua bentuk. Kesetaraan metode di atas bertumpu pada representasi irisan, hipotesis geometri, dan penjumlahan limit. Satuan dan tanda juga merupakan alat pemeriksaan yang berguna.
+
+#### Latihan bertahap
+
+Gunakan panjang dalam satuan yang konsisten. Asumsikan rapat massa positif dan konstanta gravitasi seragam untuk masalah kerja, kecuali dinyatakan lain.
+
+
+1. Putar daerah di bawah $y=2x$, $0\le x\le3$, terhadap sumbu $y$ dan hitung dengan selimut.
+2. Hitung volume soal 1 dengan cincin.
+3. Putar daerah di bawah $y=x^3$, $0\le x\le2$, terhadap sumbu $y$ dengan selimut.
+4. Hitung soal 3 dengan cincin.
+5. Putar persegi panjang $1\le x\le4$, $0\le y\le3$, terhadap sumbu $y$.
+6. Putar daerah $-2\le x\le2$, $0\le y\le1$ terhadap sumbu $y$. Jelaskan mengapa menjumlahkan kedua sisi salah.
+7. Hitung volume elipsoid dengan semisumbu aksial $a=5$ dan radius ekuator $b=2$.
+8. Hitung volume bola berjari-jari $4$.
+9. Hitung volume torus dengan $R=6,r=2$.
+10. Hitung volume torus dengan $R=4,r=1$.
+11. Bola berjari-jari $5$ dilubangi silinder berjari-jari $3$ melalui pusat. Hitung tinggi sisa dan volume.
+12. Suatu bola berlubang memiliki tinggi sisa $6$. Tentukan volume sisa.
+13. Hitung volume irisan dua silinder tegak lurus dengan jari-jari $3$.
+14. Alas benda adalah cakram berjari-jari $2$. Irisan tegak terhadap diameter selalu persegi. Hitung volume.
+15. Ganti irisan persegi soal 14 dengan segitiga sama sisi; hitung volume.
+16. Piramida beralas luas $20$ memiliki tinggi $9$. Turunkan luas irisan sejajar alas dan hitung volume.
+17. Hitung luas selimut frustum berjari-jari $2$ dan $5$ dengan panjang miring $4$.
+18. Putar grafik $y=3$, $0\le x\le4$, terhadap sumbu $x$; hitung luas selimut dan luas total bila ditutup.
+19. Putar grafik $y=2x$, $0\le x\le3$, terhadap sumbu $x$; hitung luas selimut.
+20. Putar grafik $y=-2$, $0\le x\le5$, terhadap sumbu $x$; hitung luas selimut.
+21. Putar grafik $y=1-x$ pada $[0,2]$ terhadap sumbu $x$. Hitung luas selimut.
+22. Kurva $x=t,y=3t$, $0\le t\le2$, diputar terhadap sumbu $y$. Hitung luas selimut.
+23. Putar kurva setengah lingkaran $x=2\cos t,y=2\sin t$, $0\le t\le\pi$, terhadap sumbu $x$; hitung luas selimut.
+24. Jika parameter soal 23 diperluas hingga $2\pi$, berapa luas sapuan dengan multiplicity? Berapa luas geometrisnya?
+25. Hitung luas zona pada bola berjari-jari $7$, tinggi zona $3$.
+26. Hitung luas bola berjari-jari $5$.
+27. Tentukan luas selimut topi bola berjari-jari $4$ dengan tinggi $1$; jangan masukkan bidang datar penutup.
+28. Hitung luas torus dengan $R=6,r=2$.
+29. Hitung luas torus dengan $R=5,r=1$.
+30. Hitung luas elipsoid putar dengan $a=2,b=1$ dalam bentuk fungsi invers trigonometri.
+31. Hitung luas elipsoid putar dengan $a=1,b=\sqrt2$ dalam bentuk arsinh.
+32. Untuk terompet Gabriel, hitung volume hingga $T=4$.
+33. Buktikan bahwa luas permukaan terompet Gabriel dari $1$ hingga $T$ minimal $2\pi\ln T$.
+34. Tentukan konvergensi volume dan luas selimut untuk $y=x^{-3/4}$, $x\ge1$.
+35. Tentukan konvergensi volume dan luas selimut untuk $y=x^{-2}$, $x\ge1$, dan hitung volumenya.
+36. Tentukan konvergensi volume dan luas untuk $y=x^{-1/2}$, $x\ge1$.
+37. Gaya konstan $7$ N searah gerak sejauh $3$ m. Hitung kerja.
+38. Gaya $F(x)=12x$ N dengan $x$ dalam meter. Hitung kerja dari $0$ hingga $2$ m.
+39. Pegas $k=50$ N/m diregangkan dari $0.2$ hingga $0.4$ m. Hitung kerja luar.
+40. Pada pegas soal 39, hitung kerja oleh pegas selama peregangan tersebut.
+41. Tangki silinder $r=1,H=2,L=3$ dalam meter. Densitas air $1000$ kg/m³ dan $g=10$ m/s². Hitung kerja ideal memompa air.
+42. Tangki berbentuk kerucut dengan titik puncak dasar $z=0$, tinggi $2$, radius atas $1$, penuh air. Hitung kerja ideal mengangkat air sampai $z=2$ memakai $\rho g=10000$ N/m³.
+43. Batang $0\le x\le3$ mempunyai $\lambda(x)=2$ kg/m. Hitung massa, momen, pusat.
+44. Batang $0\le x\le2$ mempunyai $\lambda(x)=x$ kg/m. Hitung massa, momen, pusat.
+45. Batang $-1\le x\le1$ mempunyai $\lambda(x)=2+x$. Hitung pusat massa.
+46. Hitung centroid persegi panjang $[0,3]\times[0,2]$.
+47. Hitung centroid daerah $0\le x\le2$, $0\le y\le x$.
+48. Hitung centroid daerah $0\le x\le1$, $x^2\le y\le x$.
+49. Hitung centroid daerah $0\le x\le1$, $0\le y\le1-x$ dengan rapat massa bidang $\rho(x)=1+x$.
+50. Gunakan Pappus untuk menghitung volume putar persegi panjang $[2,4]\times[0,3]$ terhadap sumbu $y$.
+51. Gunakan centroid panjang untuk menentukan luas selimut silinder dari ruas garis $x=4$, $1\le y\le6$, diputar terhadap sumbu $y$.
+52. Berikan contoh saat Pappus tidak dapat diterapkan langsung karena sumbu melintasi interior pembangkit.
+
+#### Pembahasan latihan
+
+1. $2\pi\int_0^3 2x^2\,dx=36\pi$.
+2. Pada $0\le y\le6$, cincin luar radius $3$ dan dalam $y/2$. Nilai $\pi\int_0^6(9-y^2/4)\,dy=36\pi$.
+3. $2\pi\int_0^2x^4\,dx=64\pi/5$.
+4. Cincin pada tinggi $y$ mempunyai radius luar $2$ dan dalam $y^{1/3}$. Integral $\pi\int_0^8(4-y^{2/3})\,dy=64\pi/5$.
+5. Luas cincin $15\pi$ dan tinggi $3$; volume $45\pi$.
+6. Benda adalah silinder radius $2$ dan tinggi $1$, volume $4\pi$. Pita kiri dan kanan menyapu selimut yang sama, sehingga penjumlahan keduanya menggandakan benda.
+7. $\frac43\pi(5)(2^2)=80\pi/3$.
+8. $\frac43\pi4^3=256\pi/3$.
+9. $2\pi^2(6)(2^2)=48\pi^2$.
+10. $2\pi^2(4)(1^2)=8\pi^2$.
+11. $c=\sqrt{25-9}=4$, tinggi $8$, volume $4\pi c^3/3=256\pi/3$.
+12. $\pi6^3/6=36\pi$.
+13. $16(3^3)/3=144$.
+14. Luas persegi pada posisi $x$ adalah $4(4-x^2)$. Integral pada $[-2,2]$ bernilai $128/3$.
+15. Luas irisan $\sqrt3(4-x^2)$. Integral bernilai $32\sqrt3/3$.
+16. Pada ketinggian $z$ dari dasar, skala panjang $1-z/9$, luas $20(1-z/9)^2$. Volume $\int_0^9 20(1-z/9)^2\,dz=60$.
+17. $\pi(2+5)4=28\pi$.
+18. Selimut $2\pi(3)(4)=24\pi$. Tambah kedua penutup $18\pi$, total $42\pi$.
+19. $2\pi\int_0^3 2x\sqrt5\,dx=18\pi\sqrt5$.
+20. Radius $\lvert -2\rvert=2$. Luas $20\pi$.
+21. Turunan $-1$, kecepatan grafik $\sqrt2$. Integral $2\pi\sqrt2\int_0^2\lvert1-x\rvert\,dx=2\pi\sqrt2$.
+22. Radius $t$, kecepatan $\sqrt{10}$. Luas $2\pi\sqrt{10}\int_0^2t\,dt=4\pi\sqrt{10}$.
+23. Radius $2\sin t$, kecepatan $2$. Luas $8\pi\int_0^\pi\sin t\,dt=16\pi$.
+24. Integral dengan radius mutlak pada $[0,2\pi]$ bernilai $32\pi$, tetapi permukaan yang sama disapu dua kali. Luas geometris $16\pi$.
+25. $2\pi(7)(3)=42\pi$.
+26. $4\pi(5^2)=100\pi$.
+27. $2\pi(4)(1)=8\pi$.
+28. $4\pi^2(6)(2)=48\pi^2$.
+29. $4\pi^2(5)(1)=20\pi^2$.
+30. $e=\sqrt3/2$. Hasil $2\pi+(8\pi/\sqrt3)\arcsin(\sqrt3/2)=2\pi+8\pi^2/(3\sqrt3)$.
+31. $q=1$. Hasil $4\pi+2\sqrt2\pi\operatorname{arsinh}1$.
+32. $\pi(1-1/4)=3\pi/4$.
+33. Faktor $\sqrt{1+x^{-4}}\ge1$. Integrasi mempertahankan ketaksamaan, sehingga $S(T)\ge2\pi\int_1^Tdx/x=2\pi\ln T$.
+34. Volume berhingga karena $2p=3/2\gt 1$; luas tak berhingga karena $p=3/4\le1$.
+35. Keduanya berhingga. Volume $\pi\int_1^\infty x^{-4}\,dx=\pi/3$.
+36. Keduanya divergen: volume berperilaku seperti integral $1/x$, dan luas setidaknya $2\pi\int_1^\infty x^{-1/2}dx$.
+37. $W=7\cdot3=21$ J.
+38. $\int_0^2 12x\,dx=24$ J.
+39. $50(0.4^2-0.2^2)/2=3$ J.
+40. Gaya pegas berlawanan arah peregangan; kerja $-3$ J.
+41. $10000\pi\int_0^2(3-z)\,dz=40000\pi$ J.
+42. Radius irisan $z/2$, luas $\pi z^2/4$. Kerja $10000\pi\int_0^2 (z^2/4)(2-z)\,dz=(10000\pi)/3$ J.
+43. $M=6$ kg, $Q=9$ kg m, $\bar x=3/2$ m.
+44. $M=2$ kg, $Q=8/3$ kg m, $\bar x=4/3$ m.
+45. $M=\int_{-1}^1(2+x)dx=4$. Momen $\int_{-1}^1(2x+x^2)dx=2/3$. Pusat $1/6$.
+46. Simetri memberi $(3/2,1)$.
+47. Luas $\int_0^2x\,dx=2$. Momen terhadap sumbu $y$ adalah $\int_0^2x^2 dx=8/3$; terhadap sumbu $x$ adalah $\frac12\int_0^2x^2dx=4/3$. Centroid $(4/3,2/3)$.
+48. $A=\int_0^1(x-x^2)dx=1/6$. Momen $x$ berbobot luas $=1/3-1/4=1/12$; momen $y$ berbobot luas $=(1/3-1/5)/2=1/15$. Centroid $(1/2,2/5)$.
+49. Massa $\int_0^1(1+x)(1-x)dx=2/3$. Momen pertama terhadap sumbu $y$ adalah $\int_0^1 x(1-x^2)dx=1/4$; terhadap sumbu $x$ ialah $\frac12\int_0^1(1+x)(1-x)^2dx=5/24$. Pusat massa $(3/8,5/16)$.
+50. Luas $6$, centroid berjarak $3$ dari sumbu. Volume $2\pi(3)(6)=36\pi$.
+51. Panjang kurva $5$ dan centroid panjang berjarak $4$. Luas selimut $2\pi(4)(5)=40\pi$.
+52. Cakram berjari-jari $1$ berpusat di titik asal yang diputar terhadap sumbu $y$ menghasilkan bola. Centroid berada tepat pada sumbu, sehingga formula $2\pi\bar x A$ memberi nol jika diterapkan tanpa syarat. Kesalahannya ialah sumbu melintasi interior dan sapuan berulang.
+
+#### Evaluasi mandiri
+
+Setiap soal bernilai empat poin. Nyatakan jari-jari, panjang, tinggi, atau bobot yang dijumlahkan sebelum menghitung. Jangan sertakan tutup bila hanya luas selimut diminta.
+
+1. Putar daerah di bawah $y=x^2+1$, $1\le x\le3$, terhadap sumbu $y$. Hitung dengan selimut dan cincin.
+2. Bola berjari-jari $13$ dilubangi silinder berjari-jari $5$. Hitung volume yang tersisa.
+3. Benda irisan dua silinder dengan sumbu tegak lurus memiliki radius sama $2$. Turunkan volume menggunakan potongan mendatar.
+4. Suatu frustum mempunyai jari-jari ujung $1,4$ dan tinggi aksial $4$. Tentukan luas permukaan total tertutup.
+5. Hitung luas permukaan sferis antara bidang $x=-2$ dan $x=3$ pada bola berjari-jari $5$. Jelaskan mengapa luas tidak bergantung pada posisi bidang bila jaraknya tetap.
+6. Hitung volume dan luas selimut torus dengan $R=7,r=2$.
+7. Terompet $y=x^{-2/3}$, $x\ge1$, diputar terhadap sumbu $x$. Hitung volume dan buktikan luas selimut divergen.
+8. Tangki silinder radius $2$ m berisi cairan hingga tinggi $3$ m. Cairan diangkat hingga tinggi $5$ m. Gunakan berat per satuan volume $9000$ N/m³. Hitung kerja ideal.
+9. Tentukan massa, momen dan pusat massa batang $0\le x\le4$ dengan rapat linear $\lambda(x)=1+2x$ kg/m.
+10. Tentukan centroid daerah $0\le x\le1$, $0\le y\le x^3$, lalu hitung volume putar terhadap sumbu $y$ melalui Pappus.
+
+#### Pembahasan evaluasi
+
+**1.** Selimut:
+
+```math
+V=2\pi\int_1^3x(x^2+1)dx=2\pi(20+4)=48\pi.
+```
+
+Untuk $0\le y\le2$, jari-jari dalam $1$ dan luar $3$. Untuk $2\le y\le10$, bagian dalam $\sqrt{y-1}$. Maka
+
+```math
+V=\pi\left[\int_0^2 8\,dy+\int_2^{10}(10-y)\,dy\right]=48\pi.
+```
+
+**2.** Tinggi setengah sisa $c=\sqrt{169-25}=12$. Pada posisi $z$ luas cincin $\pi(144-z^2)$ untuk $-12\le z\le12$. Volume $4\pi(12^3)/3=2304\pi$.
+
+**3.** Untuk tinggi $z$ antara $-2$ dan $2$, kedua syarat silinder membatasi $x,y$ masing-masing pada $[-\sqrt{4-z^2},\sqrt{4-z^2}]$. Luas persegi $4(4-z^2)$, volume
+
+```math
+\int_{-2}^2 4(4-z^2)\,dz=\frac{128}{3}.
+```
+
+**4.** Panjang miring $\sqrt{4^2+(4-1)^2}=5$. Selimut $\pi(4+1)5=25\pi$. Dua tutup memberi $\pi(1+16)=17\pi$. Total $42\pi$.
+
+**5.** $S=2\pi r(d-c)=2\pi(5)(5)=50\pi$. Pada setiap posisi interior grafik bola, produk antara radius dan faktor panjang busur sama dengan $r$, konstan. Jadi perpindahan zona selama tingginya tetap tidak mengubah luas permukaan sferisnya.
+
+**6.** Volume $2\pi^2Rr^2=56\pi^2$, luas $4\pi^2Rr=56\pi^2$. Nilai numeriknya kebetulan sama, tetapi satuannya masing-masing panjang kubik dan panjang kuadrat.
+
+**7.** Volume
+
+```math
+V=\pi\int_1^\infty x^{-4/3}dx=3\pi.
+```
+
+Untuk luas, faktor panjang busur minimal $1$. Karena itu $S(T)\ge2\pi\int_1^T x^{-2/3}dx=6\pi(T^{1/3}-1)$, yang divergen.
+
+**8.** Irisan air beratnya $9000(4\pi)dz$. Jarak angkat $5-z$. Kerja
+
+```math
+W=36000\pi\int_0^3(5-z)dz=378000\pi\ \mathrm J.
+```
+
+**9.** Massa $\int_0^4(1+2x)dx=20$ kg. Momen $\int_0^4(x+2x^2)dx=8+128/3=152/3$ kg m. Pusat massa $\bar x=38/15$ m, lebih besar dari titik tengah karena rapat massa meningkat.
+
+**10.** Luas $A=1/4$. Momen $\int_0^1x^4dx=1/5$ dan $\frac12\int_0^1x^6dx=1/14$. Centroid $(4/5,2/7)$. Volume $2\pi(4/5)(1/4)=2\pi/5$. Sumbu menyentuh batas, tidak memotong interior positif luas, sehingga penggunaan Pappus sah.
+
+##### Kriteria penguasaan
+
+Target minimal $32/40$. Ulangi soal 1 bila pemilihan cincin dan selimut belum benar. Ulangi soal 4–7 apabila luas, volume, penutup atau limit tak wajar masih tertukar. Ulangi soal 8–10 jika satuan atau jarak berbobot belum jelas.
+
+#### Referensi dan audit cakupan
+
+R4 Michael Spivak, *Calculus*, edisi keempat (2008), Lampiran Bab 19 hlm. 402–408 untuk pembuktian metode cakram/selimut melalui jumlah, frustum dan permukaan, elipsoid, torus, bola berlubang, irisan nonlingkaran, zona bola serta terompet tak hingga. R6 Mark Zegarelli, *Calculus II For Dummies* (2008), Bab 10 hlm. 219–240 untuk volume, metode irisan, putaran dan luas permukaan; metode di sini mempertahankan pemisahan daerah dan radius mutlak saat sumbu memotong atau bergeser. R7 Richard Courant, Herbert Robbins dan Ian Stewart, *What Is Mathematics?*, edisi kedua (1996), suplemen Bab VIII §1 hlm. 464–468 untuk definisi integral melalui jumlah, kerja gaya berubah dan dasar panjang busur.
+
+Contoh dan latihan disusun baru. Variasi momen, centroid, dan teorema Pappus merupakan pengembangan dari metode irisan dan jumlah berbobot; tidak diatribusikan sebagai kutipan dari sumber. Integral ganda dan permukaan umum akan dibahas dalam bab multivariabel.
+
+### CII 7.1 C — Evaluasi aplikasi integral geometris
+
+Satu gambar dapat menghasilkan beberapa integral yang berbeda: luas di bidang, volume dalam ruang, luas permukaan, kerja, dan momen. Pilihan irisan atau koordinat harus sesuai dengan besaran yang dicari.
+
+#### 1. Petunjuk
+
+Empat kelompok, enam soal masing-masing. Gambarkan atau jelaskan region sebelum memilih integral. Pada volume putar, nyatakan sumbu, radius, tinggi, dan interval. Jika region melintasi sumbu putar, jangan menghitung radius yang sama dua kali. Catat satuan hasil bila tersedia.
+
+#### 2. Soal utama
+
+##### A — Luas dan koordinat polar
+
+**A1.** Hitung luas antara $y=x$ dan $y=x^2$ pada $0\le x\le1$.
+
+**A2.** Hitung luas di antara $y=x^2-1$ dan $y=0$ pada $[-2,2]$. Pecah interval pada titik potong.
+
+**A3.** Hitung luas daerah dibatasi $x=y^2$ dan $x=4$ dari $y=-2$ hingga $y=2$, menggunakan $dy$.
+
+**A4.** Hitung luas cardioid $r=2(1+\cos\theta)$ sepanjang satu putaran $0\le\theta\le2\pi$.
+
+**A5.** Hitung luas kelopak tunggal kurva polar $r=\sin2\theta$ dengan $0\le\theta\le\pi/2$.
+
+**A6.** Jelaskan mengapa formula polar $A=\frac12\int r(\theta)^2d\theta$ membutuhkan interval yang tidak menduplikasi region atau interpretasi multiplicity.
+
+##### B — Volume irisan dan revolusi
+
+**B1.** Sebuah solid mempunyai cross-section persegi pada posisi $x\in[0,3]$ dengan sisi $2x$. Hitung volume.
+
+**B2.** Turunkan volume piramida dengan tinggi $h\gt 0$ dan luas alas $A_0$, memakai similarity penampang yang sejajar alas.
+
+**B3.** Putar daerah $0\le y\le x^2$, $0\le x\le2$ terhadap sumbu $x$. Hitung dengan disk.
+
+**B4.** Putar daerah antara $y=x$ dan $y=x^2$ pada $0\le x\le1$ terhadap sumbu $x$. Hitung dengan washer.
+
+**B5.** Putar daerah $0\le x\le1$, $0\le y\le 1-x$ terhadap sumbu $y$. Hitung volume dengan shell, lalu disk memakai $dy$.
+
+**B6.** Putar daerah persegi panjang $-1\le y\le2, 0\le x\le3$ terhadap sumbu $x$. Apakah washer dengan outer radius dua dan inner radius satu benar? Hitung volume.
+
+##### C — Geometri ruang dan luas permukaan
+
+**C1.** Hitung volume ellipsoid $x^2/a^2+y^2/b^2+z^2/c^2\le1$ untuk $a,b,c\gt 0$ menggunakan irisan $x$.
+
+**C2.** Sebuah torus terbentuk dari memutar disk radius $r$ berpusat di $(R,0)$ pada bidang $xy$ terhadap sumbu $y$, dengan $R\gt r\gt 0$. Gunakan shell atau centroid untuk memperoleh volume dengan pembuktian.
+
+**C3.** Dua silinder unit radius pada sumbu $x$ dan $y$ berpotongan. Hitung volume bersama menggunakan irisan pada $z$.
+
+**C4.** Putar garis $y=x$ pada $0\le x\le2$ terhadap sumbu $x$. Hitung luas permukaan lateral dengan formula frustum; jangan sertakan tutup.
+
+**C5.** Putar $y=\sqrt{a^2-x^2}$ dari $x=u$ hingga $x=v$, dengan $-a\lt u\lt v\lt a$, terhadap sumbu $x$. Hitung luas zona bola, $a\gt 0$.
+
+**C6.** Untuk $y=1/x$, $x\ge1$, hitung volume revolusi terhadap sumbu $x$ dan buktikan luas permukaan lateral takhingga.
+
+##### D — Kerja, centroid dan pilihan metode
+
+**D1.** Gaya $F(x)=k x$, $k\gt 0$, bekerja dari $x=0$ ke $x=d\gt 0$ searah gerak. Hitung kerja, dan jelaskan satuan.
+
+**D2.** Sebuah tangki silinder radius $r$ dan tinggi $H$ terisi air sampai tinggi $H$. Hitung kerja memompa seluruh air ke ketinggian puncak tangki. Gunakan massa jenis $\rho$ dan percepatan gravitasi $g$.
+
+**D3.** Cari centroid lamina densitas seragam pada daerah $0\le x\le2$, $0\le y\le x$.
+
+**D4.** Untuk batang pada $0\le x\le L$ dengan densitas linear $\lambda(x)=cx$ dan $c\gt 0,L\gt 0$, cari massa dan pusat massanya.
+
+**D5.** Bandingkan luas permukaan putar dengan volume putar. Mengapa $\pi\int y^2dx$ tidak boleh digunakan untuk luas permukaan?
+
+**D6.** Pada shell method, region berada di kedua sisi sumbu putar. Jelaskan dengan contoh bagaimana menggunakan $|x|$ sebagai radius tanpa memperhitungkan overlap dapat menghitung volume dua kali.
+
+#### 3. Tantangan opsional
+
+**T1.** Buktikan secara matematis prinsip irisan volume untuk solid bersusunan baik melalui Riemann sums, dan jelaskan kapan tidak cukup mengetahui bahwa semua penampang mempunyai bentuk yang sama.
+
+**T2.** Derivasikan area permukaan revolusi dari luas lateral frustum dengan parameter kurva regular, termasuk radius nonnegatif. Jelaskan batas formula pada overlap.
+
+**T3.** Sebuah lubang silinder radius $a$ dibor melalui pusat bola radius $R$, $0\lt a\lt R$. Buktikan volume yang tersisa bergantung hanya pada tinggi cincin $h=2\sqrt{R^2-a^2}$, yaitu $\pi h^3/6$.
+
+**T4.** Buktikan formula centroid dari integral pertama untuk lamina dengan density seragam dan gunakan untuk volume torus dengan pusat disk $R\gt r$; jelaskan mengapa sumbu tidak boleh memotong disk untuk formula sederhana tersebut.
+
+#### 4. Pembahasan A
+
+**A1.** Pada $[0,1]$, $x\ge x^2$. Luas $\int_0^1(x-x^2)dx=1/2-1/3=1/6$.
+
+**A2.** Akar $x=\pm1$. Fungsi $x^2-1$ positif pada sisi luar dan negatif di tengah. Karena genap,
+
+```math
+A=2\left(\int_0^1(1-x^2)dx+\int_1^2(x^2-1)dx\right)
+=2(2/3+4/3)=4.
+```
+
+**A3.** Irisan horizontal dari kiri $x=y^2$ ke kanan $x=4$. Luas
+
+```math
+\int_{-2}^2(4-y^2)dy=16-\frac{16}{3}=\frac{32}{3}.
+```
+
+**A4.** Radius nonnegatif dan satu putaran menelusuri region sekali (kecuali titik awal/ujung). Area
+
+```math
+A=\frac12\int_0^{2\pi}4(1+\cos\theta)^2d\theta
+=2(2\pi+0+\pi)=6\pi.
+```
+
+**A5.** Pada interval diberikan, radius nonnegatif dan menjadi nol di kedua ujung, membentuk satu kelopak. Luas $\frac12\int_0^{\pi/2}\sin^2 2\theta\,d\theta=\pi/8$. Kelopak lain bukan bagian dari integral ini.
+
+**A6.** Formula diturunkan dari penjumlahan sektor pada rentang sudut. Jika region yang sama terjangkau dua kali, elemen luas dapat dihitung dua kali. Misalnya lingkaran $r=1$ pada $0\le\theta\le4\pi$ memberi integral $2\pi$, tetapi luas geometrisnya hanya $\pi$. Pilih interval satu cakupan atau nyatakan bahwa integral menghitung dengan multiplicity.
+
+#### 5. Pembahasan B
+
+**B1.** Luas penampang $A(x)=(2x)^2=4x^2$. Volume $\int_0^34x^2dx=36$ satuan kubik.
+
+**B2.** Ukur $x$ dari puncak. Penampang pada jarak $x$ sebangun dengan alas dengan faktor panjang $x/h$, sehingga area $A_0(x/h)^2$. Integral
+
+```math
+V=\int_0^hA_0\frac{x^2}{h^2}dx=\frac{A_0 h}{3}.
+```
+
+Kesamaan bentuk saja belum cukup: kita perlu skala area pada setiap $x$.
+
+**B3.** Radius disk $y=x^2$. Jadi $V=\pi\int_0^2x^4dx=32\pi/5$.
+
+**B4.** Outer radius $x$, inner radius $x^2$ untuk $0\le x\le1$. Jadi $V=\pi\int_0^1(x^2-x^4)dx=2\pi/15$.
+
+**B5.** Shell radius $x$, tinggi $1-x$. Maka $V=2\pi\int_0^1x(1-x)dx=\pi/3$. Disk horizontal pada $0\le y\le1$ mempunyai radius $1-y$. Hasil $\pi\int_0^1(1-y)^2dy=\pi/3$, cocok.
+
+**B6.** Region melintasi sumbu. Setiap irisan menghasilkan seluruh disk sampai radius dua, bukan washer berlubang radius satu. Maka $V=\pi\cdot2^2\cdot3=12\pi$. Mengurangi inner radius satu akan menghapus bagian yang sesungguhnya terisi.
+
+#### 6. Pembahasan C
+
+**C1.** Pada $x\in[-a,a]$, irisan elips memenuhi $y^2/b^2+z^2/c^2\le1-x^2/a^2$. Kedua semisumbu adalah $b\sqrt{1-x^2/a^2}$ dan $c\sqrt{1-x^2/a^2}$. Luas $\pi bc(1-x^2/a^2)$. Jadi
+
+```math
+V=\pi bc\int_{-a}^a (1-x^2/a^2)dx
+=\frac43\pi abc.
+```
+
+**C2.** Shell radius $x$, tinggi $2\sqrt{r^2-(x-R)^2}$ pada $x\in[R-r,R+r]$. Karena $R\gt r$, radius positif dan tidak ada duplicate crossing. Dengan $u=x-R$,
+
+```math
+V=4\pi\int_{-r}^r(R+u)\sqrt{r^2-u^2}\,du.
+```
+
+Suku ganjil hilang. Integral akar adalah luas setengah lingkaran $\pi r^2/2$. Maka $V=2\pi^2Rr^2$.
+
+**C3.** Silinder sepanjang $x$ memenuhi $y^2+z^2\le1$, dan sepanjang $y$ memenuhi $x^2+z^2\le1$. Pada $z$ tetap, masing-masing $x,y$ berada di antara $\pm\sqrt{1-z^2}$. Penampang persegi area $4(1-z^2)$. Maka $V=\int_{-1}^14(1-z^2)dz=16/3$.
+
+**C4.** Dari frustum limit, $dS=2\pi y\sqrt{1+(y')^2}dx$ karena $y\ge0$. Dengan $y=x$, $S=2\pi\sqrt2\int_0^2 xdx=4\pi\sqrt2$. Ini sama dengan luas lateral cone radius dua dan slant height $2\sqrt2$.
+
+**C5.** $y'=-x/\sqrt{a^2-x^2}$. Maka
+
+```math
+y\sqrt{1+(y')^2}=\sqrt{a^2-x^2}\frac{a}{\sqrt{a^2-x^2}}=a.
+```
+
+Area zona $S=2\pi a(v-u)$. Bila rentang diperpanjang ke endpoint $\pm a$, gunakan limit dan kontinuitas hasil.
+
+**C6.** Volume $V=\pi\int_1^\infty x^{-2}dx=\pi$. Luas lateral
+
+```math
+S=2\pi\int_1^\infty \frac1x\sqrt{1+\frac1{x^4}}dx
+\ge2\pi\int_1^\infty\frac{dx}{x}=+\infty.
+```
+
+Ini Gabriel's horn. Membandingkan volume isi dengan cat lapisan berketebalan positif konstan memerlukan model fisik berbeda; luas takhingga tidak sama dengan volume bahan cat sembarang thickness.
+
+#### 7. Pembahasan D
+
+**D1.** Kerja ialah $W=\int_0^dkx\,dx=kd^2/2$. Jika gaya newton dan posisi meter, unit $k$ adalah newton per meter, hasil joule. Tanda positif karena gaya searah perpindahan.
+
+**D2.** Gunakan ketinggian $y$ dari dasar tangki, $0\le y\le H$. Elemen volume $\pi r^2dy$, massa $\rho\pi r^2dy$, berat $\rho g\pi r^2dy$. Jarak pompa $H-y$. Maka
+
+```math
+W=\rho g\pi r^2\int_0^H (H-y)dy
+=\frac12\rho g\pi r^2H^2.
+```
+
+Model mengabaikan kehilangan mesin/gesekan; ini kerja ideal melawan gravitasi.
+
+**D3.** Luas daerah $A=\int_0^2x\,dx=2$. Momen terhadap sumbu $y$ adalah $\int_0^2x\cdot x\,dx=8/3$. Jadi $\bar x=4/3$. Momen terhadap sumbu $x$, menggunakan irisan vertikal dengan centroid $x/2$, adalah $\int_0^2 x(x/2)dx=4/3$. Maka $\bar y=2/3$. Cocok dengan rata-rata koordinat tiga vertex segitiga $(0,0),(2,0),(2,2)$.
+
+**D4.** Massa $M=\int_0^Lcx\,dx=cL^2/2$. Momen pertama $\int_0^Lx(cx)dx=cL^3/3$. Jadi pusat massa $(cL^3/3)/(cL^2/2)=2L/3$, lebih dekat ke ujung padat.
+
+**D5.** Volume disk menjumlahkan area penampang $\pi y^2$ dikalikan tebal $dx$, sehingga unit panjang kubik. Luas permukaan menjumlahkan keliling $2\pi|y|$ dikalikan elemen panjang lintasan $ds$, unit panjang kuadrat. Faktor $ds/dx=\sqrt{1+(y')^2}$ memperhitungkan kemiringan. Rumus volume tidak mengukur luas.
+
+**D6.** Ambil rectangle $-1\le x\le1$, $0\le y\le1$, diputar terhadap sumbu $y$. Radius $x$ positif dan negatif menghasilkan shell yang sama pada setiap $|x|$. Volume sebenarnya silinder unit radius/height, $\pi$. Tetapi $2\pi\int_{-1}^1|x|dx=2\pi$ menghitung dua kali. Gunakan satu sisi atau tinggi union shell per radius.
+
+#### 8. Pembahasan tantangan
+
+**T1.** Untuk solid yang mempunyai penampang dengan area $A(x)$ kontinu dan tersedia pendekatan irisan tipis yang konsisten, volume tiap slab di sekitar $x_i$ dapat dibatasi melalui luas penampang minimum dan maksimum di interval dikalikan tebal, di bawah hipotesis regularitas region yang membuat perbandingan slab sah (misalnya cross-section yang nested di tiap interval). Menjumlahkan menghasilkan lower/upper sums atas $A(x)$ yang konvergen saat mesh menuju nol. Dalam kasus umum yang kontinu secara sesuai, pendekatan Riemann tiga dimensi atau Fubini mengukuhkan $V=\int A(x)dx$; tidak boleh mengklaim continuity of area saja mengatasi semua masalah measurability. Penampang sebangun tetapi luas berubah memerlukan skala yang tepat. Persamaan area tiap penampang dengan solid lain sepanjang tinggi yang sama memberi volume sama melalui integral (Cavalieri).
+
+**T2.** Pada potongan parametrik kecil, dengan radius $r_i,r_{i+1}\ge0$ dan jarak chord $s_i$, frustum lateral memiliki area $\pi(r_i+r_{i+1})s_i$ (dengan cylinder sebagai kasus sama radius). Untuk kurva $C^1$ regular, chord length divided by langkah parameter mendekati speed secara seragam pada interval kompak. Radius kontinu. Maka sum frusta menuju
+
+```math
+S=2\pi\int r(t)\sqrt{x'(t)^2+y'(t)^2}\,dt,
+```
+
+dengan $r(t)$ jarak ke sumbu dan komponen kurva pada bidang meridian. Untuk graph terhadap sumbu horizontal, $r=|y|$. Ini memberi parameter area dengan multiplicity; jika region permukaan dilalui dua kali, luas geometris harus menghitungnya sekali. Caps tidak termasuk dan perlu ditambahkan sesuai permintaan.
+
+**T3.** Ambil koordinat sepanjang lubang $z$. Cincin sisa pada $|z|\le h/2$ punya outer radius $\sqrt{R^2-z^2}$ dan inner radius $a$. Area washer
+
+```math
+\pi(R^2-z^2-a^2)=\pi(h^2/4-z^2).
+```
+
+Maka
+
+```math
+V=\pi\int_{-h/2}^{h/2}(h^2/4-z^2)dz
+=\pi(h^3/4-h^3/12)=\frac{\pi h^3}{6}.
+```
+
+Tidak ada sisa di luar interval karena radius bola di sana kurang dari radius bor. Hasil bergantung hanya pada $h$.
+
+**T4.** Untuk lamina densitas seragam dan area $A\gt 0$, momen pertama terhadap sumbu $y$ adalah $\int_{\mathcal R}x\,dA$. Pusat massa memiliki koordinat $\bar x=\frac1A\int_{\mathcal R}x\,dA$ melalui limit jumlah elemen area. Jika $\mathcal R$ berada sepenuhnya di sisi $x\gt 0$ dari sumbu putar dan tidak menghasilkan overlap, shell method memberi
+
+```math
+V=2\pi\int_{\mathcal R}x\,dA=2\pi A\bar x.
+```
+
+Disk torus area $\pi r^2$ dan $\bar x=R$ lewat simetri; jadi $V=2\pi^2Rr^2$. Jika sumbu memotong disk, bagian $x\lt 0$ dan $x\gt 0$ dapat memberi volume shell yang sama; integral signed tidak lagi volume biasa, dan menggunakan absolute tanpa memperhitungkan union juga dapat salah.
+
+#### 9. Gerbang penguasaan dan kredit
+
+Target minimal 77/96 dan 17/24 tiap kelompok. Jika salah memilih radius, buat sketsa dan tulis jarak ke sumbu. Jika salah unit, identifikasi apakah besaran adalah luas, panjang, volume, massa, atau kerja sebelum menghitung.
+
+Kredit R6 Zegarelli Ch9–10 hlm.204–240, R4 Spivak Ch13 problem polar area dan Ch19 Appendix hlm.402–408, R7 Courant–Robbins Supplement VIII §1 hlm.462–468. Semua soal dan solusi orisinal; sumber mengandung kasus axis crossing dan faktor numerik yang memerlukan koreksi. Teori integral berganda/Fubini yang lebih umum tetap dibangun kemudian; derivasi irisan dan volume di sini memakai region reguler yang sesuai.
+
 ## Referensi
 
 Kredit per bagian terdapat dalam naskah. Lihat [register referensi lengkap](REFERENCES.md).
