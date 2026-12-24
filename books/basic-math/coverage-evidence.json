@@ -1,1 +1,136 @@
-{}
+{
+  "R1 1.3": {
+    "source_pages": "14–22 (sampai sebelum judul §4), R1 edisi 1971",
+    "manuscript": [
+      {
+        "path": "books/basic-math/ch00-02-arithmetic.md",
+        "heading": "2. Mengapa hukum perkalian bekerja?"
+      },
+      {
+        "path": "books/basic-math/ch00-02-arithmetic.md",
+        "heading": "3. Pangkat: menghitung berapa kali kita mengalikan"
+      },
+      {
+        "path": "books/basic-math/ch00-02-arithmetic.md",
+        "heading": "10. Latihan bertingkat"
+      },
+      {
+        "path": "books/basic-math/ch00-02-arithmetic.md",
+        "heading": "11. Pembahasan latihan"
+      },
+      {
+        "path": "books/basic-math/ch00-02-arithmetic.md",
+        "heading": "12. Evaluasi penguasaan tanpa kunci"
+      }
+    ],
+    "audit": "Meliputi komutativitas, asosiativitas, distribusi dua arah, identitas, derivasi nol dan tanda, pengelompokan faktor angka/huruf dan tiga hukum eksponen positif, tiga identitas kuadrat/selisih, perkalian tiga kelompok, ekspansi kubik/kuartik dan pertumbuhan multiplikatif. Semua kategori latihan sumber hingga p. 22 dipetakan ke contoh, latihan dan evaluasi orisinal."
+  },
+  "R1 1.4": {
+    "source_pages": "22–26 (sampai sebelum judul §5), R1 edisi 1971",
+    "manuscript": [
+      {
+        "path": "books/basic-math/ch00-02-arithmetic.md",
+        "heading": "5. Faktor, kelipatan, dan keterbagian"
+      },
+      {
+        "path": "books/basic-math/ch00-02-arithmetic.md",
+        "heading": "6. Genap, ganjil, dan bukti tentang kelas sisa"
+      },
+      {
+        "path": "books/basic-math/ch00-02-arithmetic.md",
+        "heading": "7.2 Dekomposisi prima"
+      },
+      {
+        "path": "books/basic-math/ch00-02-arithmetic.md",
+        "heading": "10. Latihan bertingkat"
+      },
+      {
+        "path": "books/basic-math/ch00-02-arithmetic.md",
+        "heading": "11. Pembahasan latihan"
+      },
+      {
+        "path": "books/basic-math/ch00-02-arithmetic.md",
+        "heading": "12. Evaluasi penguasaan tanpa kunci"
+      }
+    ],
+    "audit": "Definisi paritas untuk semua integer, bukti empat kasus jumlah, produk dan pangkat, kuadrat dan konvers, (-1) berpangkat, d|n termasuk tanda nonpositif, pangkat prima terbesar, kongruensi modulo positif umum dan pelestarian jumlah/produk, tiga kasus sisa untuk 3|n². Tidak mengabaikan latihan pada halaman 26 yang berbagi halaman dengan §5."
+  },
+  "R2 1.2": {
+    "source_pages": "7–10, R2 koleksi revisi 2009/PDF 2010",
+    "manuscript": [
+      {
+        "path": "books/basic-math/ch00-02-arithmetic.md",
+        "heading": "1. Dari benda yang berulang menjadi sebuah operasi"
+      },
+      {
+        "path": "books/basic-math/ch00-02-arithmetic.md",
+        "heading": "3. Pangkat: menghitung berapa kali kita mengalikan"
+      },
+      {
+        "path": "books/basic-math/ch00-02-arithmetic.md",
+        "heading": "5.1 Daftar faktor yang lengkap"
+      },
+      {
+        "path": "books/basic-math/ch00-02-arithmetic.md",
+        "heading": "10. Latihan bertingkat"
+      },
+      {
+        "path": "books/basic-math/ch00-02-arithmetic.md",
+        "heading": "11. Pembahasan latihan"
+      }
+    ],
+    "audit": "Repetisi penjumlahan sebagai model, faktor/hasil kali dan pembagi tepat, menulis produk campuran angka dan huruf dengan notasi eksponen, mengembangkan tanpa pangkat, daftar lengkap faktor melalui pasangan. Contoh baru dan evaluasi."
+  },
+  "R2 1.3": {
+    "source_pages": "11–14 (sampai sebelum §1.4), R2 koleksi revisi 2009/PDF 2010",
+    "manuscript": [
+      {
+        "path": "books/basic-math/ch00-02-arithmetic.md",
+        "heading": "7. Bilangan prima dan komposit: atom dalam perkalian"
+      },
+      {
+        "path": "books/basic-math/ch00-02-arithmetic.md",
+        "heading": "8.4 Cara kedua: algoritme Euclid dan bukti lema"
+      },
+      {
+        "path": "books/basic-math/ch00-02-arithmetic.md",
+        "heading": "10. Latihan bertingkat"
+      },
+      {
+        "path": "books/basic-math/ch00-02-arithmetic.md",
+        "heading": "11. Pembahasan latihan"
+      },
+      {
+        "path": "books/basic-math/ch00-02-arithmetic.md",
+        "heading": "12. Evaluasi penguasaan tanpa kunci"
+      }
+    ],
+    "audit": "Klasifikasi, pengujian prima, satu-satunya prima genap, prinsip fundamental eksistensi dan unik (dengan bukti lema), metode pembagian prima terkecil sampai 1, contoh bilangan kecil serta enam digit, soal faktorisasi. Syarat n>1 dan prima satu faktor dinyatakan eksplisit."
+  },
+  "R2 1.4": {
+    "source_pages": "14–18 (sampai sebelum §1.5), R2 koleksi revisi 2009/PDF 2010",
+    "manuscript": [
+      {
+        "path": "books/basic-math/ch00-02-arithmetic.md",
+        "heading": "8. FPB dan KPK: dua pertanyaan yang hampir berlawanan"
+      },
+      {
+        "path": "books/basic-math/ch00-02-arithmetic.md",
+        "heading": "9. Lokakarya pemahaman: sebelum beralih ke pecahan"
+      },
+      {
+        "path": "books/basic-math/ch00-02-arithmetic.md",
+        "heading": "10. Latihan bertingkat"
+      },
+      {
+        "path": "books/basic-math/ch00-02-arithmetic.md",
+        "heading": "11. Pembahasan latihan"
+      },
+      {
+        "path": "books/basic-math/ch00-02-arithmetic.md",
+        "heading": "12. Evaluasi penguasaan tanpa kunci"
+      }
+    ],
+    "audit": "Kelipatan positif dan bersama, representasi daftar/garis, syarat least positive, prosedur mengambil maksimum eksponen dengan bukti, kasus dua, tiga dan empat input termasuk bilangan yang membagi input lain, aplikasi periode dan latihan. Pembahasan asli dan cek jawaban."
+  }
+}

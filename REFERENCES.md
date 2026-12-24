@@ -10,9 +10,9 @@ Buku ini merupakan satu karya ajar orisinal dengan sumber akademik yang dinyatak
 
 Serge Lang. *Basic Mathematics*. Addison-Wesley Publishing Company, 1971.
 
-- **Diperiksa:** Foreword hlm. ix–xii; daftar isi lengkap hlm. xiii–xv (diperiksa ulang pada salinan PDF tambahan dengan penomoran cetak yang sama; 17 bab dan interlude); Bab 1 §1–§3 hlm. 5–18.
+- **Diperiksa:** Foreword hlm. ix–xii; daftar isi lengkap hlm. xiii–xv (diperiksa ulang pada salinan PDF tambahan dengan penomoran cetak yang sama; 17 bab dan interlude); Bab 1 §1–§4 hlm. 5–26 (sampai sebelum judul §5; §3–§4 diperiksa ulang lengkap termasuk latihan di halaman yang berbagi heading berikutnya).
 - **Peran:** fondasi bilangan asli/bulat, interpretasi geometris, hukum operasi, penalaran dari aturan dasar ke hasil turunan, integrasi aljabar dan geometri. Pada bab fondasi, konvensi Lang mengenai nol sebagai bilangan asli dibandingkan secara eksplisit dengan R2.
-- **Digunakan di:** Bab 0.1, 1.1, 1.2. Bagian 1 §4–§6, bab 2–17 akan dibaca sesuai kebutuhan, tidak dinyatakan sudah diperiksa.
+- **Digunakan di:** Bab 0.1, [0.2](books/basic-math/ch00-02-arithmetic.md), 1.1, 1.2. Bagian 1 §5–§6, bab 2–17 akan dibaca sesuai kebutuhan, tidak dinyatakan sudah diperiksa.
 - Hak cipta berada pada pemegang haknya. Tidak ada reproduksi PDF atau isi bab.
 
 ### R2
@@ -21,9 +21,9 @@ Serge Lang. *Basic Mathematics*. Addison-Wesley Publishing Company, 1971.
 
 Wade Ellis dan Denny Burzynski. *Elementary Algebra*. Connexions, Rice University, Houston. Collection revision 8 Mei 2009; PDF 16 Agustus 2010. Edisi koleksi mencantumkan [Creative Commons Attribution 2.0](https://creativecommons.org/licenses/by/2.0/) dan informasi lisensi/atribusi modul pada hlm. 875.
 
-- **Diperiksa:** halaman judul/lisensi, Preface hlm. 1–4, lampiran akhir hlm. 869–870, daftar isi lengkap (diperiksa ulang melalui daftar isi yang disediakan: bab 1–11, lampiran 12 dan glosarium), §1.1–1.3 hlm. 7–12; §2.3.2–2.3.3 hlm. 55–57; §2.4 hlm. 63–68; §4.2, hlm. 198–202 dan §4.3 hlm. 206–210.
+- **Diperiksa:** halaman judul/lisensi, Preface hlm. 1–4, lampiran akhir hlm. 869–870, daftar isi lengkap (diperiksa ulang melalui daftar isi yang disediakan: bab 1–11, lampiran 12 dan glosarium), §1.1–1.4 hlm. 7–18 (hingga sebelum §1.5); §2.5 hlm. 71–79 (hingga sebelum §2.6); §3.6 hlm. 144–152; §2.3.2–2.3.3 hlm. 55–57; §2.4 hlm. 63–68; §4.2, hlm. 198–202 dan §4.3 hlm. 206–210.
 - **Peran:** arithmetic review, terminologi faktor/produk/pangkat/pecahan, sifat real, perbedaan suku dan faktor, koefisien, persamaan, praktik dan proficiency exam. Naskah Math-Machine menggunakan contoh dan penjelasan orisinal.
-- **Digunakan di:** Bab 0.1, 1.1, 1.2. Kredit halaman dan bagian lebih lanjut ditambahkan setelah diperiksa.
+- **Digunakan di:** Bab 0.1, [0.2](books/basic-math/ch00-02-arithmetic.md), 1.1, 1.2. Kredit halaman dan bagian lebih lanjut ditambahkan setelah diperiksa.
 - Atribusi koleksi secara khusus wajib dipertahankan bila mengambil atau mengadaptasi materi berlisensi; jangan mengasumsikan lisensi terpisah semua modul tanpa pemeriksaan. Tidak ada PDF sumber yang disertakan dalam repositori.
 
 ## Bacaan akademik lanjutan yang akan digunakan
@@ -83,6 +83,18 @@ Entri [variable](https://www.merriam-webster.com/dictionary/variable), [constant
 **MacTutor: sejarah kata dan simbol dalam geometri**
 
 [Mathematical Words (G)](https://mathshistory.st-andrews.ac.uk/Miller/mathword/g/) dan [Earliest Uses of Symbols from Geometry](https://mathshistory.st-andrews.ac.uk/Miller/mathsym/geometry/). Kredit: etimologi geometri dan sejarah notasi titik, ruas, dan garis. Dipakai dalam Bab 5.1.
+
+### H6
+
+**Merriam-Webster: kosakata perkalian, pembagian dan teori bilangan**
+
+Entri [multiply](https://www.merriam-webster.com/dictionary/multiply), [factor](https://www.merriam-webster.com/dictionary/factor), [product](https://www.merriam-webster.com/dictionary/product), [power](https://www.merriam-webster.com/dictionary/power), [base](https://www.merriam-webster.com/dictionary/base), [exponent](https://www.merriam-webster.com/dictionary/exponent), [square](https://www.merriam-webster.com/dictionary/square), [cube](https://www.merriam-webster.com/dictionary/cube), [divide](https://www.merriam-webster.com/dictionary/divide), [dividend](https://www.merriam-webster.com/dictionary/dividend), [divisor](https://www.merriam-webster.com/dictionary/divisor), [quotient](https://www.merriam-webster.com/dictionary/quotient), [remainder](https://www.merriam-webster.com/dictionary/remainder), [parity](https://www.merriam-webster.com/dictionary/parity), [prime](https://www.merriam-webster.com/dictionary/prime), [composite](https://www.merriam-webster.com/dictionary/composite), [congruent](https://www.merriam-webster.com/dictionary/congruent), [modulo](https://www.merriam-webster.com/dictionary/modulo), [lemma](https://www.merriam-webster.com/dictionary/lemma). Bagian word history diverifikasi untuk akar leksikal; tidak mengklaim tanggal masuk setiap istilah ke bahasa Indonesia. Dipakai di Bab 0.2.
+
+### H7
+
+**Euclid, Elements Buku VII; Clay Mathematics Institute, edisi sejarah**
+
+[Proposisi 2 (ukuran bersama terbesar)](https://www.claymath.org/library/historical/euclid/files/elem.7.2.html), [Proposisi 30 (pembagi prima pada hasil kali)](https://www.claymath.org/library/historical/euclid/files/elem.7.30.html), dan [MacTutor: Étienne Bézout](https://mathshistory.st-andrews.ac.uk/Biographies/Bezout/). Dipakai pada Bab 0.2 untuk konteks sejarah FPB, lema Euclid dan identitas Bézout; pembuktian versi pembagian dengan sisa dan kombinasi bulat ditulis orisinal. Tidak mengklaim mereproduksi bentuk bukti sejarah.
 
 ## Aturan atribusi
 
