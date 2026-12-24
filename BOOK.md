@@ -110448,15 +110448,15 @@ Jika fungsi $F$ kontinu pada $[a,b]$, diferensiabel pada $(a,b)$, dan $F(a)=F(b)
 
 Untuk fungsi $f$ dengan hipotesis kontinuitas/diferensiabilitas yang sama, kurangi garis sekan:
 
-~~~math
+```math
 F(x)=f(x)-f(a)-\frac{f(b)-f(a)}{b-a}(x-a).
-~~~
+```
 
 Sekarang $F(a)=F(b)=0$, sehingga ada $c\in(a,b)$ dengan $F'(c)=0$. Maka
 
-~~~math
+```math
 f'(c)=\frac{f(b)-f(a)}{b-a}.
-~~~
+```
 
 Ini teorema nilai rata-rata (*Mean Value Theorem*, MVT). Untuk fungsi yang diferensiabel pada sebuah interval, jika $f'=0$ di seluruh interior, teorema tersebut memberi $f(u)=f(v)$ bagi sembarang $u\lt v$ dalam interval (termasuk ujung jika fungsi kontinu di sana). Jadi fungsi konstan. Jika $f'\gt 0$ di seluruh interior, ia naik ketat; jika $f'\lt 0$, turun ketat.
 
