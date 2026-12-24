@@ -43,7 +43,8 @@ Kredit peta: daftar isi R1 hlm. xiii–xv, daftar isi R2 (bab dan nomor seksi te
 | [3.1 E / E4](ch03-01e-e4-mastery.md) | Konsolidasi tujuh kelompok sasaran dan ringkasan, 125 latihan tambahan/25 ujian dengan pembahasan terpisah, diagnosis dan remediasi. **Tersedia, seluruh komponen Bab 4 R2 telah diaudit.** | R2 4.1, 4.9–4.11, S4, E4 |
 | [3.2 A](ch03-02a-missing-factors.md) | Faktor hilang bila faktor diketahui: bilangan, monomial/kelompok berpangkat, indeks simbolik, distribusi balik suku demi suku, bukti faktor monomial dan keunikan, domain dan verifikasi perkalian. **Tersedia.** | R2 6.2–6.3 |
 | [3.2 B](ch03-02b-gcf-grouping.md) | Faktor monomial bersama terbesar, tanda, kelompok berulang, pengelompokan dua pasangan, batas metode, bukti maksimalitas dan domain. **Tersedia.** | R2 6.4–6.5 |
-| 3.2 C dst | **Berikutnya 3.2 C (R2 §6.6):** selisih kuadrat, aturan faktorisasi, trinomial kuadrat sempurna; trinomial lainnya dan E6 menyusul. | R2 6.6–6.8 |
+| [3.2 C](ch03-02c-special-factors.md) | Kuadrat sempurna monomial dan trinomial, selisih dua kuadrat, GCF dan langkah berulang, domain koefisien serta batas jumlah kuadrat. **Tersedia.** | R2 6.6 |
+| 3.2 D dst | **Berikutnya 3.2 D (R2 §6.7):** trinomial koefisien utama satu, pasangan jumlah/produk dan tanda; §6.8 dan E6 menyusul. | R2 6.7–6.8 |
 | 3.3 | Akar utama dan radikal; bentuk ekuivalen, simplifikasi, operasi perkalian/pembagian/penjumlahan/pengurangan, rasionalisasi pembilang/penyebut, bentuk aljabar a+b√d dengan koefisien rasional, produk/invers serta domain; hubungan kuadrat dengan nilai mutlak. | R1 3 §2–3; R2 9.2–9.6 |
 | 3.4 | Persamaan akar dan penerapan; pembatasan domain, solusi semu akibat pengkuadratan, pemeriksaan solusi asli. | R1 3 §2; R2 9.7 |
 | 4.1 | Ekspresi rasional dan domain, penyederhanaan, kali/bagi, penyebut bersama, tambah/kurang, ekspresi rasional bertingkat, pembagian polinomial dan sisa. | R2 8.2–8.6, 8.9–8.10 |
@@ -92,6 +93,6 @@ Setelah geometri, selesaikan materi R1 yang belum tercakup. Bagian ini memberi p
 - **R2:** bab 1 → A; bab 2–3 → A/B; bab 4 → A/B; bab 5 → A/B; bab 6–11 → B; lampiran bab 12 → B. Setiap bab memiliki tujuan, ringkasan, latihan orisinal, pembahasan dan pengujian penguasaan.
 - **R8:** Bab 1–12 → C, semua 55 seksi, termasuk ruang berdimensi lebih tinggi, bola, proyeksi, bidang, dan dekomposisi isometri. Lihat [peta rinci](geometry/README.md).
 
-Satu unit dapat dipecah menjadi banyak installment yang substantif. Jangan menandai unit selesai hanya karena pernah disebut atau dibuatkan kerangka. Urutan next umum: 3.2 C → sisa B → C (lanjut dari 5.2) → D; kemajuan 1.1–1.2 dan 5.1 yang sudah tersedia dipertahankan. Tidak beralih ke domain Precalculus sampai gerbang ini dipenuhi.
+Satu unit dapat dipecah menjadi banyak installment yang substantif. Jangan menandai unit selesai hanya karena pernah disebut atau dibuatkan kerangka. Urutan next umum: 3.2 D → sisa B → C (lanjut dari 5.2) → D; kemajuan 1.1–1.2 dan 5.1 yang sudah tersedia dipertahankan. Tidak beralih ke domain Precalculus sampai gerbang ini dipenuhi.
 
 **Gerbang penguasaan akhir Basic Math:** dapat menjelaskan definisi dan asal istilah, mengerjakan soal baru, membuktikan identitas, membedakan pembuktian dari pengukuran, menggunakan garis/lingkaran dan koordinat, menguasai aljabar kuadrat serta sistem sederhana, menyusun bukti geometri/transformasi, menjelaskan induksi dan pemetaan dasar. Lakukan evaluasi orisinal terpadu dan remediasi apabila ada konsep kritis yang belum dikuasai.

@@ -1998,5 +1998,67 @@
       }
     ],
     "audit": "Dua pasang dan alternatif, tanda, GCF global, sisa kelompok, pangkat tinggi/multipeubah, kegagalan metode, semua lima review (produk, ilmiah, domain, garis bilangan, GCF). R2 §§6.4–6.5 hlm. 362–370 dibaca utuh hingga heading §6.6 (PDF 370–378), jawaban relevan hlm. 402–404 dibaca tanpa menutup S6; hlm. 364, 366–370 dan 403–404 diperiksa visual. Ditutup setelah audit GCF koefisien dan pangkat (minimum, peubah tidak hadir, suku sejenis, bentuk panjang, tinggi/multipeubah), pilihan tanda, kelompok berulang/lawan tanda dan pangkat, semua keluarga latihan dan tiga review §6.4; dua pasang, pemasangan alternatif, heuristik tanda dan jumlah suku, GCF global sebelum pengelompokan, tinggi/multipeubah, kegagalan pengelompokan dan kelima review §6.5 termasuk domain rasional dan grafik satu peubah. Klaim faktor monomial pada review 6.150 dibedakan dari hasil bagi rasional yang bukan polinomial. Bukti maksimalitas GCF, kasus nol, normalisasi rasional/real, perbedaan jumlah suku ganjil/genap, tiga pemasangan dan batas simpulan merupakan perluasan orisinal. 105 latihan dan 20 evaluasi dengan pembahasan terpisah, 429 cek eksak simbolik melalui koefisien/eksponen dan ekspansi SymPy, 1.035 substitusi eksak, 40 pemeriksaan formula manual; soal konsep dan domain diperiksa terpisah."
+  },
+  "R2 6.6": {
+    "source_pages": "R2 Ellis–Burzynski 2009/PDF 2010, §6.6 hlm. 370–378 (PDF 378–386 sebelum §6.7; visual hlm. 370–373, 376–378); jawaban relevan hlm. 404–406 (visual 405)",
+    "manuscript": [
+      {
+        "path": "books/basic-math/ch03-02c-special-factors.md",
+        "heading": "1. Arah pengetahuan: dari perkalian menuju faktorisasi"
+      },
+      {
+        "path": "books/basic-math/ch03-02c-special-factors.md",
+        "heading": "2. Bahasa, definisi, dan apa yang sebenarnya diketahui"
+      },
+      {
+        "path": "books/basic-math/ch03-02c-special-factors.md",
+        "heading": "3. Kuadrat sempurna monomial: uji semua koefisien dan semua pangkat"
+      },
+      {
+        "path": "books/basic-math/ch03-02c-special-factors.md",
+        "heading": "4. Selisih dua kuadrat: temukan basis dan perhatikan tanda"
+      },
+      {
+        "path": "books/basic-math/ch03-02c-special-factors.md",
+        "heading": "5. Aturan pertama: keluarkan faktor monomial bersama"
+      },
+      {
+        "path": "books/basic-math/ch03-02c-special-factors.md",
+        "heading": "6. Aturan kedua: periksa setiap faktor lagi"
+      },
+      {
+        "path": "books/basic-math/ch03-02c-special-factors.md",
+        "heading": "7. Jumlah dua kuadrat: batas yang perlu dibuktikan"
+      },
+      {
+        "path": "books/basic-math/ch03-02c-special-factors.md",
+        "heading": "8. Trinomial kuadrat sempurna: periksa pertengahan dengan eksak"
+      },
+      {
+        "path": "books/basic-math/ch03-02c-special-factors.md",
+        "heading": "9. Noncontoh dan review: jangan menebak pola"
+      },
+      {
+        "path": "books/basic-math/ch03-02c-special-factors.md",
+        "heading": "10. Latihan bertingkat"
+      },
+      {
+        "path": "books/basic-math/ch03-02c-special-factors.md",
+        "heading": "11. Pembahasan latihan"
+      },
+      {
+        "path": "books/basic-math/ch03-02c-special-factors.md",
+        "heading": "12. Evaluasi penguasaan"
+      },
+      {
+        "path": "books/basic-math/ch03-02c-special-factors.md",
+        "heading": "13. Pembahasan evaluasi (buka sesudah selesai)"
+      },
+      {
+        "path": "books/basic-math/ch03-02c-special-factors.md",
+        "heading": "14. Ringkasan dan arah berikutnya"
+      }
+    ],
+    "audit": "R2 §6.6 hlm. 370–378 dibaca utuh hingga heading §6.7 (PDF 378–386); jawaban relevan hlm. 404–406 dibaca tanpa menutup S6, visual hlm. 370–373, 376–378 dan 405. Ditutup setelah audit pengertian basis kuadrat, invers identitas konjugat, koefisien dan semua pangkat, tanda terbalik, GCF monomial dan bertanda, rekursi selisih kuadrat pada pangkat tinggi/multipeubah, aturan faktorisasi, trinomial kuadrat sempurna dengan suku tengah tepat ±2AB, noncontoh/ketidakcocokan tanda dan eksponen, koefisien rasional, seluruh keluarga latihan dan dua review. Pengulangan peubah pada faktor jumlah di kunci soal 6.239 diperiksa visual dan dikoreksi secara penalaran; klaim terlalu luas mengenai jumlah dua kuadrat dibatasi ke peubah bebas real dengan bukti dan contoh pembantah. Syarat perlu/cukup basis monomial, akar utama vs basis formal, kelas koefisien, penghentian langkah rekursif, batas ketakteruraian merupakan perluasan orisinal. 118 latihan, 24 evaluasi dan 142 pembahasan, 601 pemeriksaan simbolik eksak (koefisien/eksponen dan ekspansi SymPy), 1.758 substitusi eksak, 45 pemeriksaan formula manual; soal konsep ditinjau terpisah."
   }
 }
