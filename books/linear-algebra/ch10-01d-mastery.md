@@ -68,7 +68,7 @@ Tunjukkan hubungan pivot $D$ dengan minor utama terdepan dan klasifikasi.
 
 **D5.** Apakah $B$ invertibel saja menjamin semua nilai eigen dari $Ax=\lambda Bx$ real? Gunakan $B=\operatorname{diag}(1,-1)$ dan $A=\begin{pmatrix}0&1\\1&0\end{pmatrix}$.
 
-**D6.** Misalkan $\lambda_1\le\cdots\le\lambda_n$ nilai eigen tergeneralisasi dari pasangan simetris dengan $B$ definit positif. Buktikan batas $ \lambda_1\le x^TAx/(x^TBx)\le\lambda_n$ untuk semua $x\ne0$. Jelaskan kapan kesamaan tercapai.
+**D6.** Misalkan $\lambda_1\le\cdots\le\lambda_n$ nilai eigen tergeneralisasi dari pasangan simetris dengan $B$ definit positif. Buktikan batas $\lambda_1\le x^TAx/(x^TBx)\le\lambda_n$ untuk semua $x\ne0$. Jelaskan kapan kesamaan tercapai.
 
 ## 3. Tantangan opsional
 
