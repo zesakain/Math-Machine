@@ -280,15 +280,15 @@ f(\mathbf a+\mathbf h)-f(\mathbf a)=
 \sum_{j=1}^n[f(\mathbf a^{(j)})-f(\mathbf a^{(j-1)})].
 ```
 
-Pada setiap ruas hanya koordinat ke-$j$ berubah. Teorema nilai rata-rata satu variabel memberi suatu titik $\boldsymbol\xi_j$ di ruas itu sehingga suku ke-$j$ bernilai $\partial_j f(\boldsymbol\xi_j)h_j$. Bila $h_j=0$, suku nol tanpa perlu memilih titik khusus.
+Pada setiap ruas hanya koordinat ke-$j$ berubah. Teorema nilai rata-rata satu variabel memberi suatu titik $\xi_j$ di ruas itu sehingga suku ke-$j$ bernilai $\partial_j f(\xi_j)h_j$. Bila $h_j=0$, suku nol tanpa perlu memilih titik khusus.
 
 Kurangi bentuk linear $\sum_j\partial_j f(\mathbf a)h_j$. Galat dibatasi oleh
 
 ```math
-\sum_{j=1}^n|\partial_j f(\boldsymbol\xi_j)-\partial_j f(\mathbf a)|\,|h_j|.
+\sum_{j=1}^n|\partial_j f(\xi_j)-\partial_j f(\mathbf a)|\,|h_j|.
 ```
 
-Semua $\boldsymbol\xi_j$ menuju $\mathbf a$ saat $\mathbf h\to0$. Karena jumlah koordinat berhingga dan turunan parsial kontinu di $\mathbf a$, untuk $\mathbf h$ cukup kecil semua perbedaan turunan lebih kecil dari $\varepsilon$.
+Semua $\xi_j$ menuju $\mathbf a$ saat $\mathbf h\to0$. Karena jumlah koordinat berhingga dan turunan parsial kontinu di $\mathbf a$, untuk $\mathbf h$ cukup kecil semua perbedaan turunan lebih kecil dari $\varepsilon$.
 
 Dengan ketaksamaan Cauchy–Schwarz, $\sum|h_j|\le\sqrt n\|\mathbf h\|$. Maka besar galat tidak melebihi $\varepsilon\sqrt n\|\mathbf h\|$. Karena $\varepsilon$ dapat dibuat sekecil apa pun, galat adalah $o(\|\mathbf h\|)$.
 
@@ -730,10 +730,10 @@ Setiap soal bernilai empat poin. Gunakan definisi yang sesuai, dan bedakan perub
 
 ```math
 f(\mathbf a+\mathbf h)-f(\mathbf a)
-=\sum_{j=1}^n \partial_jf(\boldsymbol\xi_j)h_j,
+=\sum_{j=1}^n \partial_jf(\xi_j)h_j,
 ```
 
-dengan setiap $\boldsymbol\xi_j$ menuju $\mathbf a$ saat $\mathbf h\to0$. Kontinuitas parsial membuat selisih $\partial_jf(\boldsymbol\xi_j)-\partial_jf(\mathbf a)$ kurang dari $\varepsilon$ untuk seluruh $j$ jika perpindahan cukup kecil.
+dengan setiap $\xi_j$ menuju $\mathbf a$ saat $\mathbf h\to0$. Kontinuitas parsial membuat selisih $\partial_jf(\xi_j)-\partial_jf(\mathbf a)$ kurang dari $\varepsilon$ untuk seluruh $j$ jika perpindahan cukup kecil.
 
 Galat terhadap bentuk linear $\sum_j\partial_jf(\mathbf a)h_j$ tidak melebihi $\varepsilon\sum|h_j|\le\varepsilon\sqrt n\|\mathbf h\|$. Ini memberi $o(\|\mathbf h\|)$ karena $\varepsilon$ arbitrer. Fungsi vektor ditangani komponen demi komponen.
 
