@@ -1,5 +1,7 @@
 """Smoke-test the generated output, not only the MkDocs configuration."""
 from pathlib import Path
+import json
+import re
 
 root = Path(__file__).resolve().parents[1]
 site = root / "site"
@@ -36,6 +38,26 @@ for chapter in sorted(geo.glob("ch*.md")):
     chapter_pages.append(page)
 for asset in (geo / "assets").glob("*.svg"):
     assert (site / "basic-math/geometry/assets" / asset.name).is_file(), f"Missing diagram {asset.name}"
+bridge = [p for p in sorted((root / 'books/basic-math').glob('ch*.md'))
+          if int(re.match(r'^ch(\d+)', p.name)[1]) >= 11]
+if bridge:
+    book = (root / 'BOOK.md').read_text(encoding='utf-8')
+    geometry_marker = book.index('### High School Geometry')
+    bridge_marker = book.index('### Fondasi jembatan')
+    assert geometry_marker < bridge_marker, 'Geometry must precede bridge in BOOK'
+    for chapter in geo.glob('ch*.md'):
+        heading = chapter.read_text(encoding='utf-8').splitlines()[0][2:]
+        assert geometry_marker < book.index('#### '+heading) < bridge_marker
+    for chapter in bridge:
+        heading = chapter.read_text(encoding='utf-8').splitlines()[0][2:]
+        assert bridge_marker < book.index('#### '+heading)
+    nav = json.loads((root / 'mkdocs.generated.yml').read_text(encoding='utf-8'))['nav']
+    basic = next(item['Basic Math'] for item in nav if 'Basic Math' in item)
+    assert next(i for i, item in enumerate(basic) if 'High School Geometry' in item) < next(i for i, item in enumerate(basic) if 'Fondasi jembatan' in item)
+    bridge_nav = next(item['Fondasi jembatan'] for item in basic if 'Fondasi jembatan' in item)
+    assert len(bridge_nav) == len(bridge)
+for asset in (root / 'books/basic-math/assets').glob('*.svg'):
+    assert (site / 'basic-math/assets' / asset.name).is_file(), f'Missing bridge diagram {asset.name}'
 assert len(chapter_pages) >= 4, "Expected existing arithmetic/algebra and geometry chapters"
 assert (site / "references" / "index.html").is_file(), "Missing references"
 assert (site / "book" / "index.html").is_file(), "Missing monolithic reading page"

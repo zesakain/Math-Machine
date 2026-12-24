@@ -42,6 +42,11 @@ def chapters(slug: str) -> dict[str, str]:
     return {p.name: f"books/{slug}/{p.name}" for p in sorted(folder.glob("ch*.md"))}
 
 
+def is_bridge_chapter(name: str) -> bool:
+    match = re.match(r'^ch(\d+)', name)
+    return match is not None and int(match[1]) >= 11
+
+
 def geometry_chapters() -> dict[str, str]:
     folder = ROOT / "books" / "basic-math" / "geometry"
     return {p.name: f"books/basic-math/geometry/{p.name}" for p in sorted(folder.glob("ch*.md"))}
@@ -97,6 +102,10 @@ def make_book() -> str:
             names = sorted(set(entries) | set(SLOTS))
         else:
             names = sorted(entries)
+        bridge_names = []
+        if slug == 'basic-math':
+            bridge_names = [name for name in names if is_bridge_chapter(name)]
+            names = [name for name in names if name not in bridge_names]
         if not names:
             parts.append("*Bab lengkap belum tersedia; lihat peta domain.*")
         for name in names:
@@ -110,6 +119,11 @@ def make_book() -> str:
                       "[Peta geometri sekolah](books/basic-math/geometry/README.md)"]
             for name, path in geometry_chapters().items():
                 parts.append(normalize_headings(rewrite_links(read(path), path), slug, name, depth=3).strip())
+            if bridge_names:
+                parts.append('### Fondasi jembatan')
+                for name in bridge_names:
+                    path = entries[name]
+                    parts.append(normalize_headings(rewrite_links(read(path), path), slug, name, depth=3).strip())
     parts += ["## Referensi", "Kredit per bagian terdapat dalam naskah. "
               "Lihat [register referensi lengkap](REFERENCES.md)."]
     return "\n\n".join(parts) + "\n"
@@ -138,10 +152,15 @@ def prepare_site(book: str) -> None:
         index = f"books/{slug}/README.md"
         targets[index] = f"{slug}/index.md"
         items = [{"Peta pembelajaran": targets[index]}]
+        bridge_items = []
         for path in chapters(slug).values():
             target = f"{slug}/{Path(path).name}"
             targets[path] = target
-            items.append({title(read(path)): target})
+            item = {title(read(path)): target}
+            if slug == 'basic-math' and is_bridge_chapter(Path(path).name):
+                bridge_items.append(item)
+            else:
+                items.append(item)
         for asset in sorted((ROOT / "books" / slug / "assets").glob("*.svg")):
             targets[f"books/{slug}/assets/{asset.name}"] = f"{slug}/assets/{asset.name}"
         if slug == "basic-math":
@@ -159,6 +178,8 @@ def prepare_site(book: str) -> None:
             for asset in sorted((ROOT / geo / "assets").glob("*.svg")):
                 targets[f"{geo}/assets/{asset.name}"] = f"basic-math/geometry/assets/{asset.name}"
             items.append({"High School Geometry": geo_items})
+            if bridge_items:
+                items.append({'Fondasi jembatan': bridge_items})
         nav.append({label: items})
     nav.extend([{"Kurikulum": "curriculum.md"}, {"Referensi": "references.md"},
                 {"Naskah utuh": "book.md"}])

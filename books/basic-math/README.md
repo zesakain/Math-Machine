@@ -105,7 +105,7 @@ Setelah geometri, selesaikan materi R1 yang belum tercakup. Bagian ini memberi p
 
 | Unit | Target | Sumber |
 |---|---|---|
-| 11.1 | Radian dari panjang busur, sinus dan kosinus lingkaran satuan, grafik periodik, tangen serta kasus tidak terdefinisi; rumus penjumlahan dan rotasi koordinat. | R1 11 §1–6 |
+| [11.1 A](ch11-01a-radians-sin-cos.md), 11.1 B | Radian dari panjang busur, sinus dan kosinus lingkaran satuan, grafik periodik, tangen serta kasus tidak terdefinisi; rumus penjumlahan dan rotasi koordinat. | R1 11 §1–6 |
 | 11.2 | Geometri analitik garis, parabola, elips, hiperbola sebagai lokus; bentuk persamaan dan rotasi hiperbola; hubungan parameter dan bentuk. | R1 12 §1–5 |
 | 12.1 | Fungsi sebagai aturan dengan domain/kodomain, polinomial sebagai fungsi, grafik, eksponensial dan logaritma sebagai invers pada domain tepat. | R1 13 §1–5 |
 | 12.2 | Pemetaan, notasi citra/prapeta, komposisi dan invers ketika ada, bijeksi dan permutasi; kaitan dengan transformasi geometri. | R1 14 §1–3 |
