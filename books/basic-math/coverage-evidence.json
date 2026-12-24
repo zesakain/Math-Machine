@@ -4452,5 +4452,129 @@
       }
     ],
     "audit": "R2 §§10.4–10.5 hlm. 742–755 (PDF 750–763 hingga §10.6) dibaca utuh, jawaban 800–803; visual 743–744,748,755,803 (angka, kalkulator dan grafik). Ekstraksi akar tiga kasus, bilangan/koefisien pecahan dan bertanda, bentuk $x^2=K$, kuadrat kelompok/parameter, literal multipeubah/pangkat tinggi, akar utama vs himpunan ±, syarat radikan dan kasus nol koefisien atau faktor, kalkulator integer/desimal dan pembulatan. Contoh 10.19 cek pecahan kuadrat ganda dikoreksi; 10.21 domain tanda dan cabang nol, 10.162 parameter nol semua solusi, 10.214/215 syarat radikan. Melengkapkan kuadrat dengan derivasi setengah koefisien, konstanta pelengkap integer/rasional/signed, normalisasi monik/nonmonik/negatif/pecahan/desimal, akar rasional/irasional/ulang/kosong, konstanta nol, kasus dua ruas serta kalkulator pembulatan persepuluh/perseratus, semua sepuluh review grafik/pertidaksamaan/persamaan rasional/produk radikal/grafik garis/faktorisasi/produk dan ekstraksi. R1 Bab 4 hlm. 83–89 ditinjau, belum ditutup sampai rumus dan solusi kompleks semua keluarga. 166 latihan,25 evaluasi,191 pembahasan; 156 cek himpunan solusi dua jalur,227 substitusi,71 identitas melengkapkan kuadrat,58 pembulatan Decimal presisi tinggi,13 cek tambahan manual SymPy; kasus parameter, domain dan soal konsep ditinjau."
+  },
+  "R2 10.6": {
+    "source_pages": "R2 Ellis–Burzynski 2009/PDF 2010 §10.6 hlm. 755–763 (PDF 763–771), jawaban 803–805; visual 758,760,763",
+    "manuscript": [
+      {
+        "path": "books/basic-math/ch04-03c-quadratic-formula.md",
+        "heading": "1. Kenali koefisien sebelum menggunakan formula"
+      },
+      {
+        "path": "books/basic-math/ch04-03c-quadratic-formula.md",
+        "heading": "2. Derivasi formula: dari apa yang sudah diketahui"
+      },
+      {
+        "path": "books/basic-math/ch04-03c-quadratic-formula.md",
+        "heading": "3. Diskriminan: satu bilangan menentukan jumlah akar real"
+      },
+      {
+        "path": "books/basic-math/ch04-03c-quadratic-formula.md",
+        "heading": "4. Contoh perlahan"
+      },
+      {
+        "path": "books/basic-math/ch04-03c-quadratic-formula.md",
+        "heading": "5. Koefisien irasional dan tanda"
+      },
+      {
+        "path": "books/basic-math/ch04-03c-quadratic-formula.md",
+        "heading": "6. Pengantar bilangan kompleks: apa yang dilakukan saat tidak ada akar real?"
+      },
+      {
+        "path": "books/basic-math/ch04-03c-quadratic-formula.md",
+        "heading": "7. Hubungan dengan grafik dan bukti bagian berikut"
+      },
+      {
+        "path": "books/basic-math/ch04-03c-quadratic-formula.md",
+        "heading": "8. Lima review R2 §10.6"
+      },
+      {
+        "path": "books/basic-math/ch04-03c-quadratic-formula.md",
+        "heading": "9. Latihan bertingkat (137 soal)"
+      },
+      {
+        "path": "books/basic-math/ch04-03c-quadratic-formula.md",
+        "heading": "10. Pembahasan latihan"
+      },
+      {
+        "path": "books/basic-math/ch04-03c-quadratic-formula.md",
+        "heading": "11. Evaluasi penguasaan (25 soal)"
+      },
+      {
+        "path": "books/basic-math/ch04-03c-quadratic-formula.md",
+        "heading": "12. Pembahasan evaluasi (buka sesudah selesai)"
+      },
+      {
+        "path": "books/basic-math/ch04-03c-quadratic-formula.md",
+        "heading": "13. Remediasi dan arah berikutnya"
+      }
+    ],
+    "audit": "R2 §10.6 hlm. 755–763 (PDF 763–771 hingga §10.7), jawaban 803–805 dibaca utuh; visual 758,760,763. R1 Bab 4 hlm. 83–89 (PDF 99–105, hlm. 90 kosong), dibaca utuh dan visual 86–87,89. Semua keluarga: koefisien baku/ruas/pangkat kosong, derivasi rumus dari melengkapkan kuadrat, mutlak denominator dan tanda ±, akar rasional/irasional/ulang/kosong, koefisien negatif/nol tengah/konstanta, bentuk produk/dua ruas/kelompok/ekspansi, lima review R2. R1 semua contoh melengkapkan kuadrat dan rumus serta semua 16 latihan berupa koefisien integer/negatif/monik-nonmonik/dua ruas dan enam keluarga koefisien akar irasional, termasuk uji tanda radikan bertingkat dan permintaan solusi dalam sistem lebih besar jika tidak real. R1 hlm. 86 akar denominator perlu mutlak; hlm. 87 contoh 4 numerator tercetak 4 bukan 2, simpulan negatif tetap benar. R2 10.44 tanda ± akar utama diperjelas. Definisi operasi kompleks dan invers nonnol, bukti faktor nol dan akar kompleks, pasangan konjugat, klasifikasi parameter, identitas alternatif $(2ax+b)^2=\\Delta$, diskriminan dan urutan akar serta kelas rasional adalah perluasan orisinal. Audit silang 4.3 A–C menutup R1 Bab 4 tanpa mengklaim Bab 15 kompleks/geometri analitik selesai. 137 latihan,25 evaluasi,162 pembahasan; 120 himpunan solusi real,81 himpunan kompleks,207 substitusi,136 cek koefisien,120 identitas diskriminan,17 cek formula narasi independen dengan SymPy."
+  },
+  "R1 4": {
+    "source_pages": "R1 Serge Lang 1971 Bab 4 hlm. 83–89 (PDF 99–105; hlm. 90 kosong), visual 86–87,89",
+    "manuscript": [
+      {
+        "path": "books/basic-math/ch04-03a-quadratic-factoring.md",
+        "heading": "5. Ketika faktorisasi integer gagal: pisahkan ketidakmampuan metode dari ketidakmungkinan solusi"
+      },
+      {
+        "path": "books/basic-math/ch04-03b-extraction-completing-square.md",
+        "heading": "6. Metode langkah demi langkah"
+      },
+      {
+        "path": "books/basic-math/ch04-03c-quadratic-formula.md",
+        "heading": "1. Kenali koefisien sebelum menggunakan formula"
+      },
+      {
+        "path": "books/basic-math/ch04-03c-quadratic-formula.md",
+        "heading": "2. Derivasi formula: dari apa yang sudah diketahui"
+      },
+      {
+        "path": "books/basic-math/ch04-03c-quadratic-formula.md",
+        "heading": "3. Diskriminan: satu bilangan menentukan jumlah akar real"
+      },
+      {
+        "path": "books/basic-math/ch04-03c-quadratic-formula.md",
+        "heading": "4. Contoh perlahan"
+      },
+      {
+        "path": "books/basic-math/ch04-03c-quadratic-formula.md",
+        "heading": "5. Koefisien irasional dan tanda"
+      },
+      {
+        "path": "books/basic-math/ch04-03c-quadratic-formula.md",
+        "heading": "6. Pengantar bilangan kompleks: apa yang dilakukan saat tidak ada akar real?"
+      },
+      {
+        "path": "books/basic-math/ch04-03c-quadratic-formula.md",
+        "heading": "7. Hubungan dengan grafik dan bukti bagian berikut"
+      },
+      {
+        "path": "books/basic-math/ch04-03c-quadratic-formula.md",
+        "heading": "8. Lima review R2 §10.6"
+      },
+      {
+        "path": "books/basic-math/ch04-03c-quadratic-formula.md",
+        "heading": "9. Latihan bertingkat (137 soal)"
+      },
+      {
+        "path": "books/basic-math/ch04-03c-quadratic-formula.md",
+        "heading": "10. Pembahasan latihan"
+      },
+      {
+        "path": "books/basic-math/ch04-03c-quadratic-formula.md",
+        "heading": "11. Evaluasi penguasaan (25 soal)"
+      },
+      {
+        "path": "books/basic-math/ch04-03c-quadratic-formula.md",
+        "heading": "12. Pembahasan evaluasi (buka sesudah selesai)"
+      },
+      {
+        "path": "books/basic-math/ch04-03c-quadratic-formula.md",
+        "heading": "13. Remediasi dan arah berikutnya"
+      }
+    ],
+    "audit": "R2 §10.6 hlm. 755–763 (PDF 763–771 hingga §10.7), jawaban 803–805 dibaca utuh; visual 758,760,763. R1 Bab 4 hlm. 83–89 (PDF 99–105, hlm. 90 kosong), dibaca utuh dan visual 86–87,89. Semua keluarga: koefisien baku/ruas/pangkat kosong, derivasi rumus dari melengkapkan kuadrat, mutlak denominator dan tanda ±, akar rasional/irasional/ulang/kosong, koefisien negatif/nol tengah/konstanta, bentuk produk/dua ruas/kelompok/ekspansi, lima review R2. R1 semua contoh melengkapkan kuadrat dan rumus serta semua 16 latihan berupa koefisien integer/negatif/monik-nonmonik/dua ruas dan enam keluarga koefisien akar irasional, termasuk uji tanda radikan bertingkat dan permintaan solusi dalam sistem lebih besar jika tidak real. R1 hlm. 86 akar denominator perlu mutlak; hlm. 87 contoh 4 numerator tercetak 4 bukan 2, simpulan negatif tetap benar. R2 10.44 tanda ± akar utama diperjelas. Definisi operasi kompleks dan invers nonnol, bukti faktor nol dan akar kompleks, pasangan konjugat, klasifikasi parameter, identitas alternatif $(2ax+b)^2=\\Delta$, diskriminan dan urutan akar serta kelas rasional adalah perluasan orisinal. Audit silang 4.3 A–C menutup R1 Bab 4 tanpa mengklaim Bab 15 kompleks/geometri analitik selesai. 137 latihan,25 evaluasi,162 pembahasan; 120 himpunan solusi real,81 himpunan kompleks,207 substitusi,136 cek koefisien,120 identitas diskriminan,17 cek formula narasi independen dengan SymPy."
   }
 }
