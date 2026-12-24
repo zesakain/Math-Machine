@@ -360,7 +360,7 @@ Gunakan koefisien bulat atau rasional sesuai soal, kecuali bila real disebut eks
 104. Apakah $180x^8y^2$ merupakan kuadrat monomial rasional? Bagaimana jika real?
 105. Apakah $36p^3q^4$ merupakan kuadrat monomial polinomial real?
 106. Apakah $-49m^2n^8$ merupakan kuadrat monomial real?
-107. Kenali basis monomial rasional dari $rac{64}{121}u^{12}v^6$.
+107. Kenali basis monomial rasional dari $\frac{64}{121}u^{12}v^6$.
 108. Faktorkan $28x^5-63x^3$. Jangan hilangkan GCF.
 109. Faktorkan $18a^7b^3-50a^3b^7$.
 110. Apakah $3x^2-11$ mempunyai pola selisih dua kuadrat monomial rasional? Tulis faktornya dalam real.
@@ -523,7 +523,7 @@ Tanpa melihat kunci, selesaikan 24 soal. Nomor 1â€“7 menguji selisih kuadrat, 8â
 21. Review: faktorkan $9(r+4)m-5(r+4)n$.
 22. Review: kelompokkan $7ab+21ac-4db-12dc$.
 23. Perhatikan $w^{12}-1$. Berhentilah setelah menerapkan selisih dua kuadrat berulang, lalu jelaskan mengapa belum bisa menyimpulkan semuanya tak teruraikan.
-24. Apakah $sqrt{x^2}=x$ pada semua real? Apakah $x$ basis formal bagi monomial $x^2$?
+24. Apakah $\sqrt{x^2}=x$ pada semua real? Apakah $x$ basis formal bagi monomial $x^2$?
 
 ## 13. Pembahasan evaluasi (buka sesudah selesai)
 

@@ -208,8 +208,8 @@ Nomor 1–22: faktor hilang bilangan/monomial/kelompok, konstanta besar, pangkat
 104. Sederhanakan $12p^2qr+18p^2qr-7p^3q^2r+21p^3q^2$ lalu keluarkan GCF; apakah pengelompokan dua pasang standar masih langsung sesuai?
 105. Uji ketiga pemasangan pada $3x^3+5x^2+7y+11$.
 106. Faktorkan jika mungkin $21a^2b^2-5ab-8b$ dengan GCF dahulu. Apakah pola homogen dengan ujung $X=ab$ dan $Y=1$ sesuai?
-107. Periksa bentuk $rac{3}{8}u^2-rac{11}{8}u+rac12$. Faktorkan dalam rasional.
-108. Faktorkan $rac{3}{8}u^2-rac{7}{8}u+rac12$ dalam rasional.
+107. Periksa bentuk $\frac{3}{8}u^2-\frac{11}{8}u+\frac12$. Faktorkan dalam rasional.
+108. Faktorkan $\frac{3}{8}u^2-\frac{7}{8}u+\frac12$ dalam rasional.
 109. Buktikan bahwa satu produk saja tidak menentukan unik faktor lainnya jika faktor pertama tidak diberikan; gunakan produk $30x^4y^3$.
 
 ## 7. Pembahasan suplementasi

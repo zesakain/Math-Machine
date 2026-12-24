@@ -2322,5 +2322,117 @@
       }
     ],
     "audit": "265 label jawaban unik diperiksa, 37 suplementasi dan 13 ujian. Seluruh 130 soal E6 mempunyai pembahasan terpisah, atribusi dan remediasi; semua jawaban orisinal dari instalmen sebelumnya dipertahankan. R2 §6.1 hlm. 353, §6.9 hlm. 393–394, §6.10 hlm. 394–398, §6.11 hlm. 398–399 dan S6 hlm. 400–410 (PDF 361 dan 401–418 hingga heading Bab 7 hlm. 411) dibaca utuh; hlm. 353, 394–399, 409–410 diperiksa visual, beserta halaman jawaban relevan sebelumnya. Paket E6 menutup tujuh sasaran, ringkasan faktor/GCF/pengelompokan/produk khusus/aturan/monik-nonmonik, 75 soal suplementasi sumber (20+11+9+35 keluarga), 13 soal ujian sumber dan 265 label jawaban unik S6 (37 suplementasi dan seluruh 13 ujian). Semua keluarga latihan orisinal dicakup: faktor hilang monomial/kelompok/indeks simbolik dan konstanta besar dengan hasil rasional, GCF dan kelompok berulang, gabungkan suku sejenis, pengelompokan gagal, produk khusus, monik/nonmonik, GCF bertanda, pangkat tinggi dan multipeubah, bentuk tak homogen dan pecahan. 6.400 faktor 513 dibaca visual; 6.457 konstanta 1/2 (bukan 12) dikonfirmasi dari kunci; 6.465 faktor pertama tidak dicetak, ketidakunikan dibahas tanpa merekonstruksi sumber, memberi soal orisinal lengkap. 109 latihan, 21 evaluasi, 130 pembahasan terpisah dan remediasi; 119 cek simbolik, 357 substitusi eksak, 8 enumerasi, 17 identitas manual dan 19 instansiasi indeks. R2 Bab 6 semua unit ditutup, bukan klaim penguasaan pembaca atau seluruh Basic Math."
+  },
+  "R2 9.2": {
+    "source_pages": "R2 Ellis–Burzynski 2009/PDF 2010, §9.2 hlm. 660–669 (PDF 668–677 sebelum §9.3; visual 661, 668–669); jawaban relevan hlm. 713–717 (visual 713)",
+    "manuscript": [
+      {
+        "path": "books/basic-math/ch03-03a-square-roots.md",
+        "heading": "1. Akar adalah pertanyaan yang dibalik"
+      },
+      {
+        "path": "books/basic-math/ch03-03a-square-roots.md",
+        "heading": "2. Bahasa dan konvensi"
+      },
+      {
+        "path": "books/basic-math/ch03-03a-square-roots.md",
+        "heading": "3. Eksistensi, keunikan dan nol"
+      },
+      {
+        "path": "books/basic-math/ch03-03a-square-roots.md",
+        "heading": "4. Tanda dan radikan: kapan sebuah ekspresi real?"
+      },
+      {
+        "path": "books/basic-math/ch03-03a-square-roots.md",
+        "heading": "5. Kuadrat sempurna dan eksponen genap: gunakan nilai mutlak"
+      },
+      {
+        "path": "books/basic-math/ch03-03a-square-roots.md",
+        "heading": "9. Dua pemeriksaan independen: kuadrat dan domain"
+      },
+      {
+        "path": "books/basic-math/ch03-03a-square-roots.md",
+        "heading": "10. Review lintas materi: lima keluarga dari masing-masing seksi"
+      },
+      {
+        "path": "books/basic-math/ch03-03a-square-roots.md",
+        "heading": "11. Latihan bertingkat (158 soal)"
+      },
+      {
+        "path": "books/basic-math/ch03-03a-square-roots.md",
+        "heading": "12. Pembahasan latihan"
+      },
+      {
+        "path": "books/basic-math/ch03-03a-square-roots.md",
+        "heading": "13. Evaluasi penguasaan (25 soal)"
+      },
+      {
+        "path": "books/basic-math/ch03-03a-square-roots.md",
+        "heading": "14. Pembahasan evaluasi (buka setelah selesai)"
+      },
+      {
+        "path": "books/basic-math/ch03-03a-square-roots.md",
+        "heading": "15. Ringkasan dan arah berikutnya"
+      }
+    ],
+    "audit": "Seluruh definisi, akar utama/sekunder dan tanda, angka bulat/pecahan/desimal, apitan, domain linear, genap/kelompok/indeks, rasio, jumlah bukan kuadrat, lima review. R2 §§9.2–9.3 hlm. 660–677 dibaca utuh hingga heading §9.4 (PDF 668–685); jawaban relevan hlm. 713–717 dibaca tanpa menutup S9, visual hlm. 661, 668–669, 672–673, 676–677 dan 713. R1 Bab 3 §2 hlm. 65–70 (PDF 81–86) dibaca ulang untuk akar utama, nilai mutlak dan hasil bagi; tetap terbuka sampai rasionalisasi konjugat, produk/invers bentuk a+b√d dan persamaan akar lengkap. Ditutup dua seksi R2 setelah audit definisi dua akar, utama/sekunder, nol, tanda dalam/luar, radikan/tanda radikal, integer/pecahan/desimal, aproksimasi dan apitan, pembatasan domain, genap/ganjil dan pangkat simbolik, tinggi/multipeubah/kelompok, nilai mutlak, kuadrat sempurna rasional, sifat produk/hasil bagi beserta syarat dan noncontoh jumlah/selisih, koefisien luar, simplifikasi pecahan dan rasionalisasi denominator satu radikal, bentuk kuadrat polinomial dan seluruh sepuluh review (rasional, pembagian, persamaan, pertidaksamaan, grafik, kemiringan, pecahan kompleks dan akar). Kunci 9.8–9.9 dikoreksi dari kuadrat; 9.23/9.26 dan bentuk sejenis menuntut nilai mutlak kecuali tanda tambahan. Bukti keunikan, pecahan kuadrat rasional, domain umum/cabang nol, review eksplisit dan batas kelas merupakan perluasan. 158 latihan, 25 evaluasi, 183 jawaban, 124 cek eksak simbolik, 249 substitusi, 11 cek pembulatan, 15 cek batas domain, 35 formula manual dan 5 cek eksak tambahan. Soal konsep ditinjau."
+  },
+  "R2 9.3": {
+    "source_pages": "R2 Ellis–Burzynski 2009/PDF 2010, §9.3 hlm. 669–677 (PDF 677–685 sebelum §9.4; visual 669, 672–673,676–677); jawaban relevan hlm. 713–717 (visual 713)",
+    "manuscript": [
+      {
+        "path": "books/basic-math/ch03-03a-square-roots.md",
+        "heading": "2. Bahasa dan konvensi"
+      },
+      {
+        "path": "books/basic-math/ch03-03a-square-roots.md",
+        "heading": "4. Tanda dan radikan: kapan sebuah ekspresi real?"
+      },
+      {
+        "path": "books/basic-math/ch03-03a-square-roots.md",
+        "heading": "5. Kuadrat sempurna dan eksponen genap: gunakan nilai mutlak"
+      },
+      {
+        "path": "books/basic-math/ch03-03a-square-roots.md",
+        "heading": "6. Sifat produk dan hasil bagi: teorema dengan syarat"
+      },
+      {
+        "path": "books/basic-math/ch03-03a-square-roots.md",
+        "heading": "7. Menyederhanakan tanpa pecahan: pemisahan pangkat ganjil"
+      },
+      {
+        "path": "books/basic-math/ch03-03a-square-roots.md",
+        "heading": "8. Menyederhanakan pecahan dan merasionalkan satu radikal"
+      },
+      {
+        "path": "books/basic-math/ch03-03a-square-roots.md",
+        "heading": "9. Dua pemeriksaan independen: kuadrat dan domain"
+      },
+      {
+        "path": "books/basic-math/ch03-03a-square-roots.md",
+        "heading": "10. Review lintas materi: lima keluarga dari masing-masing seksi"
+      },
+      {
+        "path": "books/basic-math/ch03-03a-square-roots.md",
+        "heading": "11. Latihan bertingkat (158 soal)"
+      },
+      {
+        "path": "books/basic-math/ch03-03a-square-roots.md",
+        "heading": "12. Pembahasan latihan"
+      },
+      {
+        "path": "books/basic-math/ch03-03a-square-roots.md",
+        "heading": "13. Evaluasi penguasaan (25 soal)"
+      },
+      {
+        "path": "books/basic-math/ch03-03a-square-roots.md",
+        "heading": "14. Pembahasan evaluasi (buka setelah selesai)"
+      },
+      {
+        "path": "books/basic-math/ch03-03a-square-roots.md",
+        "heading": "15. Ringkasan dan arah berikutnya"
+      }
+    ],
+    "audit": "Kuadrat sempurna rasional, sifat produk/hasil bagi, noncontoh jumlah/selisih, genap/ganjil, koefisien luar, pangkat/kelompok tinggi, pecahan, penyebut satu radikal, nilai mutlak kuadrat polinomial, lima review. R2 §§9.2–9.3 hlm. 660–677 dibaca utuh hingga heading §9.4 (PDF 668–685); jawaban relevan hlm. 713–717 dibaca tanpa menutup S9, visual hlm. 661, 668–669, 672–673, 676–677 dan 713. R1 Bab 3 §2 hlm. 65–70 (PDF 81–86) dibaca ulang untuk akar utama, nilai mutlak dan hasil bagi; tetap terbuka sampai rasionalisasi konjugat, produk/invers bentuk a+b√d dan persamaan akar lengkap. Ditutup dua seksi R2 setelah audit definisi dua akar, utama/sekunder, nol, tanda dalam/luar, radikan/tanda radikal, integer/pecahan/desimal, aproksimasi dan apitan, pembatasan domain, genap/ganjil dan pangkat simbolik, tinggi/multipeubah/kelompok, nilai mutlak, kuadrat sempurna rasional, sifat produk/hasil bagi beserta syarat dan noncontoh jumlah/selisih, koefisien luar, simplifikasi pecahan dan rasionalisasi denominator satu radikal, bentuk kuadrat polinomial dan seluruh sepuluh review (rasional, pembagian, persamaan, pertidaksamaan, grafik, kemiringan, pecahan kompleks dan akar). Kunci 9.8–9.9 dikoreksi dari kuadrat; 9.23/9.26 dan bentuk sejenis menuntut nilai mutlak kecuali tanda tambahan. Bukti keunikan, pecahan kuadrat rasional, domain umum/cabang nol, review eksplisit dan batas kelas merupakan perluasan. 158 latihan, 25 evaluasi, 183 jawaban, 124 cek eksak simbolik, 249 substitusi, 11 cek pembulatan, 15 cek batas domain, 35 formula manual dan 5 cek eksak tambahan. Soal konsep ditinjau."
   }
 }

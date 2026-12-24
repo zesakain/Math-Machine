@@ -495,10 +495,9 @@ Kerjakan 24 soal secara mandiri. Nomor 1–12 menguji pasangan tanda, GCF, bentu
 14. Uji apakah pola monik dapat difaktorkan dengan pasangan bulat: $4 a^{3} - 20 a^{2} + 52 a$.
 15. Uji apakah pola monik dapat difaktorkan dengan pasangan bulat: $m^{2} + 7 n^{2}$.
 16. Faktorkan dalam kelas rasional: $u^{2} - \frac{11 u v}{24} - \frac{5 v^{2}}{16}$.
-17. Untuk $x^2+bx+c$ dengan $b,c$ integer dan $c
-e0$, mengapa cukup memeriksa pembagi positif $dlesqrt{|c|}$?
+17. Untuk $x^2+bx+c$ dengan $b,c$ integer dan $c\ne0$, mengapa cukup memeriksa pembagi positif $d\le\sqrt{|c|}$?
 18. Jelaskan mengapa jika $c>0$ dan $b=0$ tidak ada pasangan real.
-19. Faktorkan $x^2-rac{11}{6}x+rac56$ dengan pasangan rasional.
+19. Faktorkan $x^2-\frac{11}{6}x+\frac56$ dengan pasangan rasional.
 20. Buktikan bahwa $x^2-6x+13$ tidak dapat menjadi produk dua faktor real berderajat positif.
 21. Review pengelompokan: faktorkan $28au-12av+21bu-9bv$.
 22. Review selisih kuadrat: faktorkan $75p^2-147q^2$.

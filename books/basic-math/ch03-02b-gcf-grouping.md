@@ -347,7 +347,7 @@ Jangan membaca pembahasan sebelum mencoba. Nomor 1–38 melatih faktor monomial 
 99. Review: jika $q=4$, selesaikan $3(p-1)=2(2p-q)$.
 100. Review: benarkah $5w^4$ merupakan faktor polinomial $15w^4-10w^3$? Cari hasil bagi.
 101. Review: sederhanakan $(r^4s^7)(r^3s^2)$.
-102. Review: hitung $(6	imes10^{-6})(7	imes10^4)$ dalam notasi ilmiah.
+102. Review: hitung $(6\times10^{-6})(7\times10^4)$ dalam notasi ilmiah.
 103. Review: tentukan domain real dari $f(u)=11/(u-7)$.
 104. Review: gambar $yge -5$ pada garis bilangan.
 105. Review: faktorkan $42p^4q^5+28p^3q^6-14p^2q^7$.

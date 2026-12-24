@@ -333,7 +333,7 @@ Kerjakan dengan menggunakan GCF dan menjaga tanda. Nomor 1–40 melatih percobaa
 104. Review: selesaikan $6(3x-1)-5(x+4)=0$.
 105. Review: faktorkan $x^7-13x^6+40x^5$.
 106. Faktorkan $6x^2+5x-6$ dengan menulis produk sementara, nilai pengali a dan ekspansi balik.
-107. Faktorkan $rac{5}{6}x^2+rac{7}{12}x-rac14$ dengan membersihkan penyebut dahulu.
+107. Faktorkan $\frac{5}{6}x^2+\frac{7}{12}x-\frac14$ dengan membersihkan penyebut dahulu.
 
 ## 12. Pembahasan latihan
 
