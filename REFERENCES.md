@@ -10,9 +10,9 @@ Buku ini merupakan satu karya ajar orisinal dengan sumber akademik yang dinyatak
 
 Serge Lang. *Basic Mathematics*. Addison-Wesley Publishing Company, 1971.
 
-- **Diperiksa:** Foreword hlm. ix–xii; daftar isi lengkap hlm. xiii–xv (diperiksa ulang pada salinan PDF tambahan dengan penomoran cetak yang sama; 17 bab dan interlude); Bab 1 §1–§4 hlm. 5–26 (sampai sebelum judul §5; §3–§4 diperiksa ulang lengkap termasuk latihan di halaman yang berbagi heading berikutnya).
+- **Diperiksa:** Foreword hlm. ix–xii; daftar isi lengkap hlm. xiii–xv (diperiksa ulang pada salinan PDF tambahan dengan penomoran cetak yang sama; 17 bab dan interlude); Bab 1 §1–§4 hlm. 5–26 (sampai sebelum judul §5; §3–§4 diperiksa ulang lengkap termasuk latihan di halaman yang berbagi heading berikutnya); §5 hlm. 26–41, §6 hlm. 42–51 (hlm. 52 kosong dan Bab 2 mulai hlm. 53), termasuk semua tipe latihan. Cakupan §5–6 masih diteruskan pada unit persamaan, ekspresi rasional, model dan geometri/identitas yang dipetakan.
 - **Peran:** fondasi bilangan asli/bulat, interpretasi geometris, hukum operasi, penalaran dari aturan dasar ke hasil turunan, integrasi aljabar dan geometri. Pada bab fondasi, konvensi Lang mengenai nol sebagai bilangan asli dibandingkan secara eksplisit dengan R2.
-- **Digunakan di:** Bab 0.1, [0.2](books/basic-math/ch00-02-arithmetic.md), 1.1, 1.2. Bagian 1 §5–§6, bab 2–17 akan dibaca sesuai kebutuhan, tidak dinyatakan sudah diperiksa.
+- **Digunakan di:** Bab 0.1, [0.2](books/basic-math/ch00-02-arithmetic.md), 1.1, 1.2. [Bab 0.3](books/basic-math/ch00-03-rational.md) menggunakan §5–6, belum menutup seluruh kewajiban latihan kedua seksi; bab 2–17 akan dibaca sesuai kebutuhan, tidak dinyatakan sudah diperiksa.
 - Hak cipta berada pada pemegang haknya. Tidak ada reproduksi PDF atau isi bab.
 
 ### R2
@@ -21,9 +21,9 @@ Serge Lang. *Basic Mathematics*. Addison-Wesley Publishing Company, 1971.
 
 Wade Ellis dan Denny Burzynski. *Elementary Algebra*. Connexions, Rice University, Houston. Collection revision 8 Mei 2009; PDF 16 Agustus 2010. Edisi koleksi mencantumkan [Creative Commons Attribution 2.0](https://creativecommons.org/licenses/by/2.0/) dan informasi lisensi/atribusi modul pada hlm. 875.
 
-- **Diperiksa:** halaman judul/lisensi, Preface hlm. 1–4, lampiran akhir hlm. 869–870, daftar isi lengkap (diperiksa ulang melalui daftar isi yang disediakan: bab 1–11, lampiran 12 dan glosarium), §1.1–1.4 hlm. 7–18 (hingga sebelum §1.5); §2.5 hlm. 71–79 (hingga sebelum §2.6); §3.6 hlm. 144–152; §2.3.2–2.3.3 hlm. 55–57; §2.4 hlm. 63–68; §4.2, hlm. 198–202 dan §4.3 hlm. 206–210.
+- **Diperiksa:** halaman judul/lisensi, Preface hlm. 1–4, lampiran akhir hlm. 869–870, daftar isi lengkap (diperiksa ulang melalui daftar isi yang disediakan: bab 1–11, lampiran 12 dan glosarium), §1.1–1.4 hlm. 7–18 (hingga sebelum §1.5); §1.5–1.8 hlm. 18–40 (mencakup latihan pada batas heading §1.6, §1.7 dan §1.8, serta awal paket jawaban hlm. 41); §2.5 hlm. 71–79 (hingga sebelum §2.6); §3.6 hlm. 144–152; §2.3.2–2.3.3 hlm. 55–57; §2.4 hlm. 63–68; §4.2, hlm. 198–202 dan §4.3 hlm. 206–210.
 - **Peran:** arithmetic review, terminologi faktor/produk/pangkat/pecahan, sifat real, perbedaan suku dan faktor, koefisien, persamaan, praktik dan proficiency exam. Naskah Math-Machine menggunakan contoh dan penjelasan orisinal.
-- **Digunakan di:** Bab 0.1, [0.2](books/basic-math/ch00-02-arithmetic.md), 1.1, 1.2. Kredit halaman dan bagian lebih lanjut ditambahkan setelah diperiksa.
+- **Digunakan di:** Bab 0.1, [0.2](books/basic-math/ch00-02-arithmetic.md), [0.3](books/basic-math/ch00-03-rational.md), 1.1, 1.2. Kredit halaman dan bagian lebih lanjut ditambahkan setelah diperiksa.
 - Atribusi koleksi secara khusus wajib dipertahankan bila mengambil atau mengadaptasi materi berlisensi; jangan mengasumsikan lisensi terpisah semua modul tanpa pemeriksaan. Tidak ada PDF sumber yang disertakan dalam repositori.
 
 ## Bacaan akademik lanjutan yang akan digunakan
@@ -95,6 +95,18 @@ Entri [multiply](https://www.merriam-webster.com/dictionary/multiply), [factor](
 **Euclid, Elements Buku VII; Clay Mathematics Institute, edisi sejarah**
 
 [Proposisi 2 (ukuran bersama terbesar)](https://www.claymath.org/library/historical/euclid/files/elem.7.2.html), [Proposisi 30 (pembagi prima pada hasil kali)](https://www.claymath.org/library/historical/euclid/files/elem.7.30.html), dan [MacTutor: Étienne Bézout](https://mathshistory.st-andrews.ac.uk/Biographies/Bezout/). Dipakai pada Bab 0.2 untuk konteks sejarah FPB, lema Euclid dan identitas Bézout; pembuktian versi pembagian dengan sisa dan kombinasi bulat ditulis orisinal. Tidak mengklaim mereproduksi bentuk bukti sejarah.
+
+### H8
+
+**Merriam-Webster dan MacTutor: bahasa pecahan, perbandingan dan pendekatan**
+
+Entri leksikal [fraction](https://www.merriam-webster.com/dictionary/fraction), [numerator](https://www.merriam-webster.com/dictionary/numerator), [denominator](https://www.merriam-webster.com/dictionary/denominator), [denominate](https://www.merriam-webster.com/dictionary/denominate), [improper](https://www.merriam-webster.com/dictionary/improper), [rational](https://www.merriam-webster.com/dictionary/rational), [equivalent](https://www.merriam-webster.com/dictionary/equivalent), [reciprocal](https://www.merriam-webster.com/dictionary/reciprocal), [inverse](https://www.merriam-webster.com/dictionary/inverse), [decimal](https://www.merriam-webster.com/dictionary/decimal), [percent](https://www.merriam-webster.com/dictionary/percent), [proportion](https://www.merriam-webster.com/dictionary/proportion), [approximate](https://www.merriam-webster.com/dictionary/approximate), [period](https://www.merriam-webster.com/dictionary/period), [canonical](https://www.merriam-webster.com/dictionary/canonical), [contradict](https://www.merriam-webster.com/dictionary/contradict), [real](https://www.merriam-webster.com/dictionary/real) dan [MacTutor, riwayat ratio dan rational](https://mathshistory.st-andrews.ac.uk/Miller/mathword/r/). Penggunaan di Bab 0.3 membedakan riwayat leksikal dan definisi matematika; tidak mengklaim bahwa semua bentuk Indonesia berasal langsung dari Latin.
+
+### H9
+
+**MacTutor: factorial dan binomial**
+
+[Riwayat istilah F](https://mathshistory.st-andrews.ac.uk/Miller/mathword/f/) dan [riwayat istilah B](https://mathshistory.st-andrews.ac.uk/Miller/mathword/b/). Kredit: perkembangan istilah factorial dan binomial; tidak mengulang klaim pencetus koefisien binomial yang diperdebatkan. Dipakai di Bab 0.3.
 
 ## Aturan atribusi
 

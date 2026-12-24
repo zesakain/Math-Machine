@@ -16,7 +16,7 @@ R2 juga memerlukan 11 paket pembahasan sumber (dipetakan di bawah), glosarium, k
 - ID memakai nomor bab/seksi sumber; I berarti interlude R1. Angka halaman merujuk awal tercetak dari daftar isi, tidak berarti seluruh rentang telah diperiksa.
 - Unit merujuk [peta Basic Math](README.md). Huruf di unit geometri merujuk [peta geometri](geometry/README.md). E1–E11 adalah checkpoint gabungan untuk memastikan tujuan, evaluasi, ringkasan, latihan dan pembahasan R2 terpenuhi walaupun materi beberapa bab sumber disebar ke beberapa bab Math-Machine.
 - Satu seksi sumber dapat dipecah menjadi beberapa installment; konsep yang sama boleh terintegrasi tetapi harus tetap dapat dilacak ke setiap sumber.
-- Semua baris di bawah adalah kontrak cakupan. Bukti status selesai hanya sah bila tercatat halaman sumber aktual yang dibaca, target bagian naskah yang benar-benar tersedia, dan hasil pemeriksaan konsep/bukti/latihan. Tidak boleh menandai baris selesai hanya karena topiknya disebut. Bab 0.1, 0.2, 1.1, 1.2, 5.1 memiliki naskah. Lima seksi sumber sudah diperiksa utuh dan diberi bukti pada ledger: R1 1.3–1.4 dan R2 1.2–1.4. R2 2.5 dan 3.6 belum ditutup karena materi review rasional/real dilanjutkan. Catat bukti per unit di [ledger bukti](coverage-evidence.json).
+- Semua baris di bawah adalah kontrak cakupan. Bukti status selesai hanya sah bila tercatat halaman sumber aktual yang dibaca, target bagian naskah yang benar-benar tersedia, dan hasil pemeriksaan konsep/bukti/latihan. Tidak boleh menandai baris selesai hanya karena topiknya disebut. Bab 0.1, 0.2, 0.3, 1.1, 1.2, 5.1 memiliki naskah. Sembilan seksi sumber sudah diperiksa utuh dan diberi bukti pada ledger: R1 1.3–1.4 dan R2 1.2–1.8. R1 1.5–1.6 sudah dibaca penuh, tetapi masih memerlukan latihan persamaan, model dan identitas yang tercantum pada target lintas unit; R2 2.5 dan 3.6 belum ditutup karena review rasional/real dilanjutkan. Catat bukti per unit di [ledger bukti](coverage-evidence.json).
 - Sebelum tiap installment: baca seksi sumber lengkap (termasuk subjudul, definisi, proposisi, kasus batas, metode, jenis contoh dan soal). Untuk seksi panjang, buat checklist subkonsep, lanjutkan melalui beberapa installment, lalu verifikasi satu per satu. Sumber yang belum dibaca tetap terbuka. Sebelum beralih ke Precalculus, semua unit dan komponen evaluasi harus lolos pemeriksaan isi.
 
 ## R1 — Serge Lang, Basic Mathematics
@@ -29,8 +29,8 @@ Edisi 1971, daftar isi hlm. xiii–xv dari [R1](../../REFERENCES.md#r1). Termasu
 | R1 1.2 | 8 | 0.1 / 1.2 | Hukum penjumlahan, invers aditif |
 | R1 1.3 | 14 | 0.2 / 1.2 | Hukum perkalian dan distribusi, aturan tanda, pangkat, ekspansi kubik/kuartik serta model pertumbuhan multiplikatif |
 | R1 1.4 | 22 | 0.2 | Paritas, keterbagian, kuadrat dan konvers, pangkat faktor prima, kongruensi modulo dan bukti dengan kasus sisa |
-| R1 1.5 | 26 | 0.3 | Bilangan rasional dan operasi |
-| R1 1.6 | 42 | 0.3 | Invers perkalian dan syarat bukan nol |
+| R1 1.5 | 26 | 0.3 / 1.3 / 4.3 | Rasional, kesetaraan, reduksi, operasi, pendekatan akar kuadrat/kubik, irasionalitas, faktorial dan identitas binomial, pertumbuhan/penyusutan serta ambang, persamaan linear dan kuadrat sederhana |
+| R1 1.6 | 42 | 0.3 / 1.3 / 4.1 / 4.2 / 6.3d / 14.1 | Invers unik, hukum pencoretan/hasil kali nol, pecahan rasional dan domain, identitas hasil bagi polinomial serta jumlah geometri, parametrik lingkaran, konversi satuan, perjalanan, tiket, campuran pengenceran/penggantian/penguapan dan kapasitas |
 | R1 2.1 | 53 | 4.5 | Sistem dua peubah |
 | R1 2.2 | 57 | 4.5 | Eliminasi tiga peubah |
 | R1 3.1 | 61 | 1.2 / 2.1 | Sifat operasi pada real |
@@ -104,10 +104,10 @@ Edisi 1971, daftar isi hlm. xiii–xv dari [R1](../../REFERENCES.md#r1). Termasu
 | R2 1.2 | 7 | 0.2 | Mengurai hasil kali, faktor dan eksponen |
 | R2 1.3 | 11 | 0.2 | Dekomposisi bilangan menjadi prima |
 | R2 1.4 | 14 | 0.2 | Mencari kelipatan positif bersama terkecil |
-| R2 1.5 | 18 | 0.3 | Kesetaraan representasi pecahan |
-| R2 1.6 | 22 | 0.3 | Empat operasi pada pecahan |
-| R2 1.7 | 28 | 0.3 | Desimal dan nilai tempat |
-| R2 1.8 | 36 | 0.3 | Persentase dan basis dari persentase |
+| R2 1.5 | 18 | 0.3 | Pecahan senilai, reduksi melalui faktorisasi prima/FPB, ekspansi ke pembilang atau penyebut target |
+| R2 1.6 | 22 | 0.3 | Empat operasi pada pecahan, lebih dari dua faktor/suku, pencoretan faktor, invers pembagi, LCD melalui KPK |
+| R2 1.7 | 28 | 0.3 | Desimal dan nilai tempat, empat algoritme dan pergeseran, konversi dua arah, pembulatan 2/3 tempat dan bentuk campuran desimal |
+| R2 1.8 | 36 | 0.3 | Arti persen, konversi pecahan/desimal ke persen dan persen ke desimal termasuk >100%, pecahan persen dan basis |
 | R2 2.1 | 47 | E2 | Tujuan terukur untuk 0.1 / 1.1–1.2 / 2.1 / 2.3 |
 | R2 2.2 | 48 | 1.1 / 1.4 | Arti simbol, notasi dan konvensi |
 | R2 2.3 | 55 | 0.1 / 2.1 | Representasi bilangan real pada garis |

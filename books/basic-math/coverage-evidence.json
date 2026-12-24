@@ -132,5 +132,133 @@
       }
     ],
     "audit": "Kelipatan positif dan bersama, representasi daftar/garis, syarat least positive, prosedur mengambil maksimum eksponen dengan bukti, kasus dua, tiga dan empat input termasuk bilangan yang membagi input lain, aplikasi periode dan latihan. Pembahasan asli dan cek jawaban."
+  },
+  "R2 1.5": {
+    "source_pages": "18–22 (hingga sebelum §1.6), R2 koleksi revisi 2009/PDF 2010",
+    "manuscript": [
+      {
+        "path": "books/basic-math/ch00-03-rational.md",
+        "heading": "2. Dua bentuk tulisan, satu bilangan"
+      },
+      {
+        "path": "books/basic-math/ch00-03-rational.md",
+        "heading": "2.1 Uji kesetaraan"
+      },
+      {
+        "path": "books/basic-math/ch00-03-rational.md",
+        "heading": "2.2 Mengubah bentuk tanpa mengubah nilai"
+      },
+      {
+        "path": "books/basic-math/ch00-03-rational.md",
+        "heading": "2.3 Tanda dan bentuk kanonik"
+      },
+      {
+        "path": "books/basic-math/ch00-03-rational.md",
+        "heading": "10. Latihan bertingkat"
+      },
+      {
+        "path": "books/basic-math/ch00-03-rational.md",
+        "heading": "11. Pembahasan latihan"
+      }
+    ],
+    "audit": "Definisi senilai, uji silang, pencoretan faktor prima dan FPB termasuk bentuk tak wajar/irreducible, ekspansi dengan faktor sama untuk target pembilang dan penyebut serta kasus tidak mungkin. Latihan A3–A8 dengan cek."
+  },
+  "R2 1.6": {
+    "source_pages": "22–28 (hingga sebelum §1.7), R2 koleksi revisi 2009/PDF 2010",
+    "manuscript": [
+      {
+        "path": "books/basic-math/ch00-03-rational.md",
+        "heading": "3. Menjumlahkan berarti menyamakan ukuran unit"
+      },
+      {
+        "path": "books/basic-math/ch00-03-rational.md",
+        "heading": "3.1 KPK sebagai penyebut bersama terkecil"
+      },
+      {
+        "path": "books/basic-math/ch00-03-rational.md",
+        "heading": "4. Perkalian: bagian dari suatu bagian"
+      },
+      {
+        "path": "books/basic-math/ch00-03-rational.md",
+        "heading": "4.1 Hemat kerja dengan mencoret faktor"
+      },
+      {
+        "path": "books/basic-math/ch00-03-rational.md",
+        "heading": "5. Invers perkalian dan hasil bagi"
+      },
+      {
+        "path": "books/basic-math/ch00-03-rational.md",
+        "heading": "5.1 Mengapa pembagian berarti mengalikan kebalikan"
+      },
+      {
+        "path": "books/basic-math/ch00-03-rational.md",
+        "heading": "10. Latihan bertingkat"
+      },
+      {
+        "path": "books/basic-math/ch00-03-rational.md",
+        "heading": "11. Pembahasan latihan"
+      }
+    ],
+    "audit": "Empat operasi, perkalian beberapa pecahan dan reduksi dahulu, invers dan syarat nonnol, pembagian dengan invers pembagi, penjumlahan/pengurangan penyebut sama dan berbeda termasuk tiga suku, LCD, penyederhanaan, latihan B9–B18 dan pembahasan."
+  },
+  "R2 1.7": {
+    "source_pages": "28–36 (hingga sebelum §1.8), R2 koleksi revisi 2009/PDF 2010",
+    "manuscript": [
+      {
+        "path": "books/basic-math/ch00-03-rational.md",
+        "heading": "6. Desimal: mengubah unit bagian menjadi pangkat sepuluh"
+      },
+      {
+        "path": "books/basic-math/ch00-03-rational.md",
+        "heading": "6.1 Operasi desimal berhingga"
+      },
+      {
+        "path": "books/basic-math/ch00-03-rational.md",
+        "heading": "6.2 Dari pecahan ke desimal: algoritme sisa"
+      },
+      {
+        "path": "books/basic-math/ch00-03-rational.md",
+        "heading": "6.3 Desimal berulang, kecermatan, dan pembulatan"
+      },
+      {
+        "path": "books/basic-math/ch00-03-rational.md",
+        "heading": "6.4 Bentuk campuran desimal"
+      },
+      {
+        "path": "books/basic-math/ch00-03-rational.md",
+        "heading": "10. Latihan bertingkat"
+      },
+      {
+        "path": "books/basic-math/ch00-03-rational.md",
+        "heading": "11. Pembahasan latihan"
+      }
+    ],
+    "audit": "Nilai tempat, penyebut pangkat 10, tambah/kurang sejajar termasuk tiga suku, kali dengan jumlah posisi, geser kedua angka untuk bagi dan cek, pergeseran 10/100/1000, konversi dua arah dan pembagi kecil, bentuk campuran dan desimal campuran, pembulatan dua/tiga posisi serta contoh latihan C22–C28 dan C30."
+  },
+  "R2 1.8": {
+    "source_pages": "36–40, R2 koleksi revisi 2009/PDF 2010",
+    "manuscript": [
+      {
+        "path": "books/basic-math/ch00-03-rational.md",
+        "heading": "7. Persen dan rasio: menetapkan pembanding"
+      },
+      {
+        "path": "books/basic-math/ch00-03-rational.md",
+        "heading": "7.1 Tiga arah konversi"
+      },
+      {
+        "path": "books/basic-math/ch00-03-rational.md",
+        "heading": "7.2 Persentase dari apa?"
+      },
+      {
+        "path": "books/basic-math/ch00-03-rational.md",
+        "heading": "10. Latihan bertingkat"
+      },
+      {
+        "path": "books/basic-math/ch00-03-rational.md",
+        "heading": "11. Pembahasan latihan"
+      }
+    ],
+    "audit": "Arti persen, konversi pecahan dan desimal ke persen, persen ke desimal/pecahan, termasuk >100% dan persen sangat kecil, hasil berulang dan pembulatan, basis persentase. Latihan C29–C32 dan evaluasi."
   }
 }
