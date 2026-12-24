@@ -2025,5 +2025,257 @@
     ],
     "audit": "R1 §§11.1–11.6, R7 VI §1 actual; penilaian identitas/rotation, tanda rumus ganda/setengah, produk/jumlah, fase, seluruh solusi/domain, inverse branches/folding/compositions, estimasi dan beda kuosien tanpa turunan; ambang 77/96 dan 17/24 tiap kelompok.",
     "assessment": "24 soal utama +4 tantangan, pembahasan terpisah;3.567 cek numerik gabungan bagian estimasi/penilaian dan audit bukti."
+  },
+  "PC09.01": {
+    "source_pages": "R7 II §3 hlm. 72–77; Appendix hlm. 526–532; R4 Ch4 hlm. 65–74",
+    "manuscript": [
+      {
+        "path": "books/precalculus/ch09-01a-conic-loci.md",
+        "heading": "1. Lokus dan lingkaran"
+      }
+    ],
+    "audit": "R7 II §3/Appendix, R4 Ch4 aktual. Definisi lokus dua arah, persamaan lingkaran umum dan lengkap kuadrat, jari-jari nyata/merosot/kosong, tiga titik nonkolinear unik vs kolinear/duplikat.",
+    "assessment": "45 latihan,10 evaluasi,55 pembahasan;60 cek metrik/rotasi independen."
+  },
+  "PC09.02": {
+    "source_pages": "R4 Ch4 problem 21–22 hlm. 73–74; R7 Appendix hlm. 526–532",
+    "manuscript": [
+      {
+        "path": "books/precalculus/ch09-01a-conic-loci.md",
+        "heading": "2. Parabola: fokus dan direktriks"
+      }
+    ],
+    "audit": "R4 Ch4 problem21–22, R7 Appendix aktual. Jarak titik–garis dari proyeksi, sumbu umum, bukti fokus/direktriks ekuivalen dua arah, kasus fokus pada direktriks.",
+    "assessment": "45 latihan,10 evaluasi,55 pembahasan;60 cek metrik/rotasi independen."
+  },
+  "PC09.03": {
+    "source_pages": "R4 Ch4 hlm. 65–68; R7 II §3 hlm. 72–77; IV §8 hlm. 198–201",
+    "manuscript": [
+      {
+        "path": "books/precalculus/ch09-01a-conic-loci.md",
+        "heading": "3. Elips: jumlah jarak ke dua fokus"
+      }
+    ],
+    "audit": "R4 Ch4, R7 II §3 dan IV §8. Lokus jumlah jarak, syarat a,c, degenerasi segmen/kosong dan lingkaran, tanda dalam pembalikan kuadrat, eksentrisitas dan direktriks.",
+    "assessment": "45 latihan,10 evaluasi,55 pembahasan;60 cek metrik/rotasi independen."
+  },
+  "PC09.04": {
+    "source_pages": "R4 Ch4 hlm. 65–74; R7 II §3 hlm. 72–77; IV §8 hlm. 198–201",
+    "manuscript": [
+      {
+        "path": "books/precalculus/ch09-01a-conic-loci.md",
+        "heading": "4. Hiperbola: selisih mutlak jarak, cabang, dan asimtot"
+      }
+    ],
+    "audit": "R4 Ch4, R7 II §3/IV §8. Lokus selisih mutlak, degenerasi sinar/mediatriks/kosong/sama fokus, bukti dua arah, tanda cabang, batas error asimtot, rotasi xy=k.",
+    "assessment": "45 latihan,10 evaluasi,55 pembahasan;60 cek metrik/rotasi independen."
+  },
+  "PC09.05": {
+    "source_pages": "R4 Ch4 hlm. 65–74; R7 IV §8 hlm. 198–201",
+    "manuscript": [
+      {
+        "path": "books/precalculus/ch09-01b-conic-classification.md",
+        "heading": "1. Persamaan kuadrat umum dalam dua variabel"
+      },
+      {
+        "path": "books/precalculus/ch09-01b-conic-classification.md",
+        "heading": "2. Rotasi untuk menghapus suku silang"
+      },
+      {
+        "path": "books/precalculus/ch09-01b-conic-classification.md",
+        "heading": "3. Klasifikasi lengkap setelah rotasi dan translasi"
+      }
+    ],
+    "audit": "R4 Ch4 dan R7 IV §8 aktual. Diskriminan tidak cukup, rotasi eliminasi suku silang, translasi komplet-kuadrat, rank2/rank1/rank0, semua gabungan garis/parallel/titik/kosong/seluruh bidang, kasus nyata dan nondegenerat.",
+    "assessment": "44 latihan,10 evaluasi,54 pembahasan;252 cek aljabar/klasifikasi +120 cek spasial Dandelin."
+  },
+  "PC09.06": {
+    "source_pages": "R4 Ch4 Appendix 2 hlm. 80–83; R7 IV §8 hlm. 198–201",
+    "manuscript": [
+      {
+        "path": "books/precalculus/ch09-01b-conic-classification.md",
+        "heading": "4. Irisan kerucut dalam ruang tiga dimensi"
+      }
+    ],
+    "audit": "R4 Ch4 Appendix2 aktual, R7 IV §8. Kerucut dan potongan bidang dengan orientasi ortonormal, kemiringan vs generator, ellipse/parabola/hyperbola/lingkaran, puncak/vertikal/garis, perbedaan silinder.",
+    "assessment": "44 latihan,10 evaluasi,54 pembahasan;252 cek aljabar/klasifikasi +120 cek spasial Dandelin."
+  },
+  "PC09.07": {
+    "source_pages": "R4 Ch4 Appendix 2 hlm. 80–83; R7 IV §8 hlm. 198–201",
+    "manuscript": [
+      {
+        "path": "books/precalculus/ch09-01b-conic-classification.md",
+        "heading": "5. Bola Dandelin: pembuktian sifat fokus"
+      }
+    ],
+    "audit": "R4 Appendix2 aktual dan R7 IV §8; konstruksi keberadaan bola dengan radius/posisi, panjang garis singgung sama dan tanda penjumlahan/selisih, elips/hiperbola, parabola fokus-direktriks, situasi batas.",
+    "assessment": "44 latihan,10 evaluasi,54 pembahasan;252 cek aljabar/klasifikasi +120 cek spasial Dandelin."
+  },
+  "PC09.08": {
+    "source_pages": "R4 Ch4 Appendix 3 hlm. 84–89; R1 §14.1 hlm. 345–351",
+    "manuscript": [
+      {
+        "path": "books/precalculus/ch09-01c-polar-curves.md",
+        "heading": "1. Pemetaan dari koordinat polar ke bidang"
+      },
+      {
+        "path": "books/precalculus/ch09-01c-polar-curves.md",
+        "heading": "2. Konversi Kartesius, kuadran dan jarak"
+      },
+      {
+        "path": "books/precalculus/ch09-01c-polar-curves.md",
+        "heading": "3. Kurva polar sebagai himpunan titik, bukan relasi pada radius dan sudut saja"
+      }
+    ],
+    "audit": "R4 Appendix3 dan R1 §14.1 aktual; polar radius bertanda, nonunik/asal, normalisasi sudut, konversi dua arah, kurva sebagai citra dan konsekuensi domain.",
+    "assessment": "52 latihan,10 evaluasi,62 pembahasan;6.191 cek rasional/modular eksak,1.384 cek numerik Cassini."
+  },
+  "PC09.09": {
+    "source_pages": "R4 Ch4 Appendix 3 hlm. 84–89",
+    "manuscript": [
+      {
+        "path": "books/precalculus/ch09-01c-polar-curves.md",
+        "heading": "4. Konik dengan fokus di pusat dan direktriks"
+      },
+      {
+        "path": "books/precalculus/ch09-01c-polar-curves.md",
+        "heading": "5. Klasifikasi, parameter konik, dan radius negatif"
+      }
+    ],
+    "audit": "R4 Appendix3 actual; derivasi fokus/direktriks dari rasio jarak, orientasi, e dan e=0, penyebut dan radius bertanda, kedua cabang hiperbola dan pembuktian sebaliknya.",
+    "assessment": "52 latihan,10 evaluasi,62 pembahasan;6.191 cek rasional/modular eksak,1.384 cek numerik Cassini."
+  },
+  "PC09.10": {
+    "source_pages": "R4 Ch4 Appendix 3 hlm. 84–89",
+    "manuscript": [
+      {
+        "path": "books/precalculus/ch09-01c-polar-curves.md",
+        "heading": "6. Lingkaran, garis dan spiral"
+      },
+      {
+        "path": "books/precalculus/ch09-01c-polar-curves.md",
+        "heading": "7. Kurva mawar: berapa kelopak yang benar-benar berbeda?"
+      }
+    ],
+    "audit": "R4 Appendix3 actual; orientasi lingkaran/garis, spiral, simetri dan periode, hitung kelopak odd/even termasuk nilai radius negatif dan lintasan.",
+    "assessment": "52 latihan,10 evaluasi,62 pembahasan;6.191 cek rasional/modular eksak,1.384 cek numerik Cassini."
+  },
+  "PC09.11": {
+    "source_pages": "R4 Ch4 Appendix 3 hlm. 84–89",
+    "manuscript": [
+      {
+        "path": "books/precalculus/ch09-01c-polar-curves.md",
+        "heading": "8. Cardioid dan limaçon"
+      },
+      {
+        "path": "books/precalculus/ch09-01c-polar-curves.md",
+        "heading": "9. Mengubah limaçon dan cardioid ke persamaan Kartesius"
+      },
+      {
+        "path": "books/precalculus/ch09-01c-polar-curves.md",
+        "heading": "10. Lemniscate dan keluarga kurva Cassini"
+      }
+    ],
+    "audit": "R4 Appendix3 actual; cardioid/limaçon, dimple/inner loop dengan ketaksamaan, konversi dan pembuktian sebaliknya termasuk asal semu, Cassini dan lemniscate, level produk jarak dan tanda akar.",
+    "assessment": "52 latihan,10 evaluasi,62 pembahasan;6.191 cek rasional/modular eksak,1.384 cek numerik Cassini."
+  },
+  "PC09.12": {
+    "source_pages": "R1 §14.1 hlm. 345–351; R7 VI §1 hlm. 273–289",
+    "manuscript": [
+      {
+        "path": "books/precalculus/ch09-01d-parametric-projective.md",
+        "heading": "1. Kurva sebagai citra pemetaan"
+      },
+      {
+        "path": "books/precalculus/ch09-01d-parametric-projective.md",
+        "heading": "2. Waktu, perpindahan dan laju rata-rata"
+      }
+    ],
+    "audit": "R1 §14.1 aktual pp345–351 dan R7 VI §1 audit. Citra tepat parameter garis/sinar/ruas, konik dan kurva polinomial, bukti dua arah dan batas parameter, reparametrisasi, arah/pengulangan, perpindahan/kelajuan vs vektor rata-rata. Turunan belum diklaim.",
+    "assessment": "48 latihan,10 evaluasi,58 pembahasan;869 cek numerik independen pemetaan/inversi/identitas dan audit bukti."
+  },
+  "PC09.13": {
+    "source_pages": "R7 VI §1 hlm. 273–289; R3 Pendahuluan 1 hlm. 10–17",
+    "manuscript": [
+      {
+        "path": "books/precalculus/ch09-01d-parametric-projective.md",
+        "heading": "3. Pemetaan dengan beberapa variabel"
+      },
+      {
+        "path": "books/precalculus/ch09-01d-parametric-projective.md",
+        "heading": "4. Pemetaan bidang dan koordinat parameter"
+      }
+    ],
+    "audit": "R7 VI §1 audit, R3 Pendahuluan1 actual pp10–17, R1 §14.1 actual. Domain/citra, skalar vs vektor, grafik vs level dimension, irisan level, komposisi lintasan dan penyangkal semua garis, image polar domain persegi panjang/tepi, affine/nonlinear maps.",
+    "assessment": "48 latihan,10 evaluasi,58 pembahasan;869 cek numerik independen pemetaan/inversi/identitas dan audit bukti."
+  },
+  "PC09.14": {
+    "source_pages": "R7 VI §1 hlm. 273–289",
+    "manuscript": [
+      {
+        "path": "books/precalculus/ch09-01d-parametric-projective.md",
+        "heading": "5. Koordinat homogen dan transformasi proyektif bidang"
+      },
+      {
+        "path": "books/precalculus/ch09-01d-parametric-projective.md",
+        "heading": "6. Inversi lingkaran"
+      }
+    ],
+    "audit": "R7 VI §1 full prior audit. Homogeneous triple/projective plane, distinct added directions, invertible 3×3 maps, affine-chart restrictions and missing images, line incidence proof and counterexample metric invariance, involutive circle inversion arbitrary center, line↔circle classification two-way and exclusions, not a projective matrix mapping.",
+    "assessment": "48 latihan,10 evaluasi,58 pembahasan;869 cek numerik independen pemetaan/inversi/identitas dan audit bukti."
+  },
+  "PC09.15": {
+    "source_pages": "R7 VII §1 hlm. 330–338; R8 Bab 1–12 (prasyarat)",
+    "manuscript": [
+      {
+        "path": "books/precalculus/ch09-01e-geometric-mastery.md",
+        "heading": "1. Ekstremum dengan kendala geometris"
+      },
+      {
+        "path": "books/precalculus/ch09-01e-geometric-mastery.md",
+        "heading": "2. Teorema Heron: jalan terpendek melalui sebuah garis"
+      },
+      {
+        "path": "books/precalculus/ch09-01e-geometric-mastery.md",
+        "heading": "3. Penerapan ekstremum pada segitiga"
+      },
+      {
+        "path": "books/precalculus/ch09-01e-geometric-mastery.md",
+        "heading": "4. Sifat pantulan elips dan hiperbola"
+      },
+      {
+        "path": "books/precalculus/ch09-01e-geometric-mastery.md",
+        "heading": "5. Ekstremum selisih jarak dan jarak ke kurva"
+      }
+    ],
+    "audit": "R7 VII §1 (pp330–338) dan IV §8 actual prior, R8 geometry prerequisites, R4 appendices. Heron refleksi dengan kendala garis/segmen dan attainment, variasi segitiga, bukti garis singgung double root, unit focal vectors refleksi elips/hiperbola dan vertex, maksimum/minimum bersyarat dan ketakberadaan; luas Heron dibedakan dari shortest path.",
+    "assessment": "Contoh pembuktian dan evaluasi kelompok geometri;43 cek numerik independen metrik/normal."
+  },
+  "PC09.16": {
+    "source_pages": "R4 Ch4 Appendices hlm. 75–89; R7 IV §8 hlm. 198–214, VII §1 hlm. 330–338",
+    "manuscript": [
+      {
+        "path": "books/precalculus/ch09-01e-geometric-mastery.md",
+        "heading": "6. Evaluasi menyeluruh PC09 (28 soal utama)"
+      },
+      {
+        "path": "books/precalculus/ch09-01e-geometric-mastery.md",
+        "heading": "7. Empat tantangan opsional"
+      },
+      {
+        "path": "books/precalculus/ch09-01e-geometric-mastery.md",
+        "heading": "8. Kunci Kelompok A"
+      },
+      {
+        "path": "books/precalculus/ch09-01e-geometric-mastery.md",
+        "heading": "12. Pembahasan tantangan"
+      },
+      {
+        "path": "books/precalculus/ch09-01e-geometric-mastery.md",
+        "heading": "13. Penilaian dan pemulihan"
+      }
+    ],
+    "audit": "R4 Ch4 Appendices actual, R7 IV §8/VII §1 prior full audit; penilaian seluruh 16 PC09 units, konik/degenerate classification, Dandelin, signed polar and loci, param/level/projective/inversion, extrema evidence, 90/112 gate with group remediation.",
+    "assessment": "28 soal utama+4 tantangan, pembahasan lengkap terpisah;43 cek numerik bersama bagian geometri dan audit bukti."
   }
 }

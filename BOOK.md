@@ -88101,6 +88101,4826 @@ Semua contoh, soal latihan, evaluasi, dan pembahasan dibuat orisinal.
 
 [Kembali ke peta Precalculus](books/precalculus/README.md).
 
+### Bab PC 9.1 A — Lokus lingkaran, parabola, elips, dan hiperbola
+
+Selama ini kita sering menggunakan persamaan untuk menentukan nilai suatu fungsi. Tetapi sebuah persamaan dua koordinat tidak harus menentukan tepat satu hasil $y$ untuk setiap $x$.
+
+Bab ini memperluas cara pandang kita. Kita mulai dari kondisi geometris yang harus dipenuhi sebuah titik, kemudian memperoleh persamaan koordinat yang menggambarkan semua titik tersebut. Empat bentuk yang akan dipelajari adalah lingkaran, parabola, elips, dan hiperbola. Mereka merupakan keluarga konik yang akan dihubungkan dengan irisan kerucut pada bagian berikutnya.
+
+#### 1. Lokus dan lingkaran
+
+**Kredit sumber:** R7, Richard Courant dan Herbert Robbins, direvisi Ian Stewart, *What Is Mathematics?* edisi kedua (1996), Bab II §3 hlm. 72–77, Appendix hlm. 526–532 (PDF 97–102 dan 551–557). R4, Michael Spivak, *Calculus* edisi keempat (2008), Bab 4 hlm. 65–74 (PDF 84–93).
+
+##### 1.1 Lokus sebagai himpunan penyelesaian geometris
+
+Kata **lokus** (*locus*) menelusuri Latin *locus*, tempat. Dalam matematika, lokus adalah himpunan semua titik yang memenuhi suatu kondisi.
+
+Contoh: lokus titik yang berjarak dua dari sumbu mendatar terdiri dari dua garis, $y=2$ dan $y=-2$. Kita tidak mencari satu titik saja.
+
+Pada contoh lain, lokus titik yang berjarak sama dari $(0,0)$ dan $(4,0)$ adalah garis $x=2$. Untuk membuktikannya, tulis persamaan jarak:
+
+```math
+\sqrt{x^2+y^2}=\sqrt{(x-4)^2+y^2}.
+```
+
+Kedua ruas tidak negatif, sehingga penguadratan merupakan langkah dua arah: hasil kuadrat sama jika dan hanya jika kedua jarak sama.
+
+```math
+x^2+y^2=(x-4)^2+y^2
+\quad\Longleftrightarrow\quad x=2.
+```
+
+Garis itu merupakan garis sumbu tegak lurus ruas yang menghubungkan kedua titik tetap.
+
+Dua arah implikasi diperlukan dalam pembuktian lokus:
+
+- Jika suatu titik memenuhi kondisi geometris, maka koordinatnya memenuhi persamaan aljabar.
+- Jika koordinatnya memenuhi persamaan aljabar, maka titik itu benar-benar memenuhi kondisi geometris.
+
+Tanpa arah kedua, proses manipulasi persamaan mungkin memasukkan titik tambahan yang sebenarnya tidak memenuhi kondisi semula.
+
+##### 1.2 Lingkaran dari jarak terhadap pusat
+
+Ambil pusat $C=(h,k)$ dan jari-jari $r>0$. Lingkaran adalah lokus titik $P$ dengan $d(P,C)=r$.
+
+Gunakan rumus jarak dari Basic Math:
+
+```math
+\sqrt{(x-h)^2+(y-k)^2}=r.
+```
+
+Kedua ruas tidak negatif. Karena itu kita dapat menguadratkan dan membalik langkah tersebut secara sah:
+
+```math
+\boxed{(x-h)^2+(y-k)^2=r^2.}
+```
+
+Kondisi tersebut adalah persamaan lingkaran, bukan fungsi tunggal $y=f(x)$ pada seluruh lokus. Sebagai contoh, lingkaran berjari-jari tiga berpusat di asal mengandung $(0,3)$ dan $(0,-3)$ yang mempunyai absis sama.
+
+Kita dapat membagi lingkaran menjadi dua grafik:
+
+```math
+y=k+\sqrt{r^2-(x-h)^2},
+\qquad h-r\le x\le h+r,
+```
+
+```math
+y=k-\sqrt{r^2-(x-h)^2},
+\qquad h-r\le x\le h+r.
+```
+
+Akar real memaksa domain tersebut. Kedua grafik bertemu pada ujung kiri dan kanan. Tidak semua lokus yang berguna harus menjadi grafik fungsi tunggal.
+
+Kata *circle* berkaitan dengan Latin *circulus*, lingkaran kecil. Dalam bab ini lingkaran berarti garis tepi atau himpunan titik pada jarak tetap; cakram berarti bagian dalam beserta garis tepinya jika memakai syarat jarak tidak melebihi jari-jari.
+
+##### 1.3 Mengenali lingkaran dari persamaan umum
+
+Perhatikan bentuk:
+
+```math
+x^2+y^2+Dx+Ey+F=0.
+```
+
+Untuk menemukan pusatnya, kelompokkan suku $x$ dan $y$. Lengkapi kuadrat dengan menambah dan mengurang kuadrat setengah koefisien linear.
+
+```math
+\left(x+\frac D2\right)^2+
+\left(y+\frac E2\right)^2
+=\frac{D^2+E^2}{4}-F.
+```
+
+Definisikan $K=(D^2+E^2)/4-F$.
+
+- Jika $K>0$, persamaan menyatakan lingkaran berpusat di $(-D/2,-E/2)$ dengan jari-jari $\sqrt K$.
+- Jika $K=0$, kedua kuadrat harus nol, sehingga lokus hanya satu titik pusat. Ini bukan lingkaran dengan jari-jari positif.
+- Jika $K<0$, tidak ada penyelesaian real karena jumlah kuadrat tidak mungkin negatif.
+
+Contoh:
+
+```math
+x^2+y^2-6x+4y+5=0.
+```
+
+Setelah melengkapi kuadrat:
+
+```math
+(x-3)^2+(y+2)^2=8.
+```
+
+Pusat $(3,-2)$, jari-jari $2\sqrt2$.
+
+Contoh lain:
+
+```math
+x^2+y^2+2x-8y+20=0
+\quad\Longleftrightarrow\quad
+(x+1)^2+(y-4)^2=-3.
+```
+
+Lokusnya kosong, walaupun ekspresi awal menyerupai persamaan lingkaran.
+
+Jika kedua koefisien kuadrat sama dengan suatu bilangan bukan nol $A$, bagi seluruh persamaan dengan $A$ terlebih dahulu. Jika koefisien berbeda atau terdapat suku silang $xy$, bentuk umumnya dapat menjadi konik lain. Klasifikasi konik melalui translasi dan rotasi akan dipelajari setelah kita memahami masing-masing lokus.
+
+##### 1.4 Lingkaran melalui tiga titik berbeda
+
+Dua titik berbeda menentukan satu garis, tetapi belum menentukan satu lingkaran. Berapa titik yang diperlukan?
+
+Misalkan $P_1,P_2,P_3$ tiga titik berbeda. Jika sebuah lingkaran melewati ketiganya, pusatnya berjarak sama dari ketiga titik. Maka pusat harus berada pada dua garis sumbu tegak lurus, masing-masing untuk ruas $P_1P_2$ dan $P_1P_3$.
+
+Jika ketiga titik tidak segaris, dua ruas tersebut mempunyai arah tidak sejajar. Garis-garis sumbu tegak lurusnya juga tidak sejajar, sehingga bertemu tepat di satu titik $C$. Karena $C$ berjarak sama dari $P_1,P_2$ dan juga dari $P_1,P_3$, ia benar-benar merupakan pusat suatu lingkaran melalui ketiga titik.
+
+Jari-jari $d(C,P_1)$ positif, sebab jika nol maka $C=P_1$ dan jarak ke $P_2$ tidak nol, berlawanan dengan sifat pusat.
+
+Ini membuktikan **keberadaan dan keunikan** lingkaran melalui tiga titik berbeda yang tidak segaris. Istilah *nonkolinear* berarti tidak berada pada satu garis; akar leksikal *collinear* terkait Latin *linea*, garis.
+
+##### 1.5 Menentukan pusat secara sistematis
+
+Ambil tiga titik $(1,2),(5,2),(1,6)$. Misalkan pusat $(h,k)$.
+
+Dari kesamaan kuadrat jarak ke dua titik pertama:
+
+```math
+(h-1)^2+(k-2)^2=(h-5)^2+(k-2)^2.
+```
+
+Batalan suku yang sama menghasilkan $h=3$. Dari kesamaan jarak ke titik pertama dan ketiga, kita memperoleh $k=4$.
+
+Jari-jari kuadratnya $(3-1)^2+(4-2)^2=8$. Maka persamaan lingkaran:
+
+```math
+(x-3)^2+(y-4)^2=8.
+```
+
+Cara lain adalah memasukkan koordinat ketiga titik ke bentuk $x^2+y^2+Dx+Ey+F=0$ dan menyelesaikan sistem linear untuk $D,E,F$. Kedua metode ekuivalen, karena pusat adalah $(-D/2,-E/2)$.
+
+Untuk sistem pusat yang umum, mengurangkan dua persamaan kuadrat jarak menghilangkan $h^2+k^2$ dan menghasilkan persamaan linear. Dua persamaan demikian mempunyai determinan tidak nol persis ketika vektor $P_2-P_1$ dan $P_3-P_1$ tidak sejajar. Ini adalah bentuk aljabar dari alasan geometris keunikan.
+
+##### 1.6 Tiga titik segaris dan kasus pengulangan
+
+Jika tiga titik **berbeda** segaris, tidak ada lingkaran berjari-jari positif yang melewati ketiganya.
+
+Mengapa? Pilih koordinat berarah sepanjang garis itu, dengan kaki tegak lurus dari kandidat pusat pada koordinat $s$. Jarak kuadrat suatu titik pada garis dengan koordinat $t$ terhadap pusat dapat ditulis $(t-s)^2+d^2$, di mana $d$ jarak pusat ke garis.
+
+Agar titik berada pada lingkaran berjari-jari $r$, diperlukan:
+
+```math
+(t-s)^2=r^2-d^2.
+```
+
+Persamaan kuadrat ini memiliki paling banyak dua penyelesaian real berbeda. Jadi paling banyak dua titik berbeda dari garis dapat berada pada lingkaran.
+
+Jika tiga data mengandung pengulangan, kita wajib menghitung titik **berbeda**, bukan hanya jumlah data yang ditulis. Dua titik berbeda saja memiliki tak hingga banyak kandidat pusat di garis sumbu tegak lurus. Satu titik saja memiliki tak hingga banyak lingkaran berjari-jari positif yang melewatinya.
+
+#### 2. Parabola: fokus dan direktriks
+
+**Kredit sumber:** R4 Bab 4 soal 21–22 hlm. 73–74; R7 Appendix hlm. 526–532. Rumus jarak, sumbu tegak lurus dan rotasi menggunakan fondasi Basic Math.
+
+Kata *parabola* berasal dari Yunani *parabolē*, berkaitan dengan perbandingan atau penempatan berdampingan. Dalam geometri klasik, ia adalah satu jenis konik.
+
+Kita menggunakan definisi lokus yang tepat:
+
+**Parabola** adalah himpunan titik yang berjarak sama dari sebuah titik tetap yang disebut fokus dan sebuah garis tetap yang disebut direktriks, dengan fokus tidak terletak pada direktriks.
+
+Kata *focus* berasal dari Latin untuk tempat perapian atau pusat perhatian; *directrix* menamai garis pengarah. Kedua istilah memiliki kedudukan matematis yang spesifik dalam definisi.
+
+##### 2.1 Jarak dari titik ke sebuah garis
+
+Misalkan garis $\ell$ dinyatakan:
+
+```math
+Ax+By+C=0,\qquad (A,B)\ne(0,0).
+```
+
+Vektor $n=(A,B)$ tegak lurus garis, karena selisih koordinat dua titik pada garis memenuhi $A\Delta x+B\Delta y=0$.
+
+Untuk titik $P=(x,y)$, pilih sembarang titik $Q=(q_x,q_y)$ pada garis. Panjang komponen vektor $P-Q$ sepanjang unit normal $n/\|n\|$ merupakan jarak tegak lurus yang ingin kita ukur.
+
+```math
+d(P,\ell)=
+\frac{|A(x-q_x)+B(y-q_y)|}{\sqrt{A^2+B^2}}.
+```
+
+Karena $Aq_x+Bq_y=-C$, kita memperoleh:
+
+```math
+\boxed{d(P,\ell)=\frac{|Ax+By+C|}{\sqrt{A^2+B^2}}.}
+```
+
+Komponen sejajar garis tidak berpengaruh terhadap jarak tegak lurus. Untuk memastikan jarak yang dimaksud memang yang terpendek, kaki proyeksi tegak lurus memberi jarak tersebut, sedangkan setiap titik garis lain membentuk segitiga siku-siku dengan jarak yang lebih besar, melalui Teorema Pythagoras.
+
+Syarat $(A,B)\ne(0,0)$ wajib: jika normal nol, persamaan bukan garis yang sah dan pembagian di atas tidak dapat dilakukan.
+
+##### 2.2 Bentuk standar parabola vertikal
+
+Ambil fokus $F=(0,p)$ dan direktriks $y=-p$ dengan $p\ne0$. Jarak sebuah titik $P=(x,y)$ dari fokus dan garis adalah:
+
+```math
+d(P,F)=\sqrt{x^2+(y-p)^2},
+\qquad d(P,\ell)=|y+p|.
+```
+
+Kedua jarak tidak negatif, sehingga kesamaan jarak ekuivalen dengan kesamaan kuadrat:
+
+```math
+\begin{aligned}
+x^2+(y-p)^2&=(y+p)^2\\
+x^2&=4py.
+\end{aligned}
+```
+
+Jadi persamaan standarnya:
+
+```math
+\boxed{x^2=4py,\qquad p\ne0.}
+```
+
+Sebaliknya, jika titik memenuhi $x^2=4py$, maka:
+
+```math
+x^2+(y-p)^2
+=4py+(y-p)^2=(y+p)^2.
+```
+
+Ambil akar utama kedua ruas. Karena jarak tidak negatif, kita kembali memperoleh $d(P,F)=|y+p|=d(P,\ell)$. Ini membuktikan bahwa tidak ada titik tambahan yang muncul melalui penguadratan.
+
+Titik puncak (*vertex*) adalah $(0,0)$, titik tengah antara fokus dan titik terdekat direktriks pada sumbu. Sumbu parabola adalah $x=0$. Jika $p>0$, grafik terbuka ke atas. Jika $p<0$, grafik terbuka ke bawah.
+
+Perhatikan bahwa $p$ dapat bertanda. Jarak fokus ke puncak adalah $|p|$, bukan jarak negatif.
+
+##### 2.3 Translasi dan sumbu mendatar
+
+Jika titik puncak $(h,k)$ dan sumbunya vertikal, ganti $x$ dengan $x-h$, dan $y$ dengan $y-k$:
+
+```math
+(x-h)^2=4p(y-k).
+```
+
+Fokus $(h,k+p)$, direktriks $y=k-p$.
+
+Jika sumbunya mendatar, tukar peran koordinat:
+
+```math
+(y-k)^2=4p(x-h).
+```
+
+Fokus $(h+p,k)$, direktriks $x=h-p$. Untuk $p>0$ parabola terbuka ke kanan; untuk $p<0$ terbuka ke kiri.
+
+Contoh: $y=2(x-1)^2-3$. Ubah menjadi $(x-1)^2=(1/2)(y+3)$. Maka $4p=1/2$, atau $p=1/8$. Puncaknya $(1,-3)$, fokus $(1,-23/8)$, direktriks $y=-25/8$.
+
+Meskipun bentuk awal merupakan grafik fungsi kuadrat, interpretasi fokus dan direktriks berasal dari kesetaraan jarak yang telah dibuktikan.
+
+##### 2.4 Sumbu yang tidak sejajar sumbu koordinat
+
+Definisi fokus dan direktriks tidak bergantung pada orientasi koordinat.
+
+Misalkan fokus $F$ berada di luar garis $\ell$. Tentukan kaki tegak lurus $D$ dari fokus ke garis tersebut. Misalkan:
+
+- $V=(F+D)/2$ adalah titik tengah.
+- $p=\|F-D\|/2>0$ adalah jarak puncak ke fokus.
+- $n=(F-D)/\|F-D\|$ adalah vektor satuan dari direktriks menuju fokus.
+- $m$ adalah suatu vektor satuan yang tegak lurus $n$.
+
+Untuk titik $P$, gunakan koordinat lokal:
+
+```math
+u=(P-V)\cdot n,\qquad
+v=(P-V)\cdot m.
+```
+
+Karena $n,m$ ortonormal, panjang dan jarak dalam koordinat lokal sama dengan panjang dan jarak pada koordinat awal.
+
+Fokus memiliki koordinat lokal $(u,v)=(p,0)$. Direktriks memiliki persamaan $u=-p$, sebab ia tegak lurus $n$ dan melewati titik $D=V-pn$.
+
+Maka definisi jarak menjadi:
+
+```math
+\sqrt{(u-p)^2+v^2}=|u+p|.
+```
+
+Seperti sebelumnya, kuadrat kedua ruas memberi $v^2=4pu$, dan langkah ini dapat dibalik karena kedua ruas tidak negatif.
+
+Jadi bentuk parabola dengan orientasi sembarang adalah:
+
+```math
+\boxed{\bigl((P-V)\cdot m\bigr)^2=4p\bigl((P-V)\cdot n\bigr).}
+```
+
+Karena $p>0$, $u\ge0$ pada parabola, sehingga arah bukaan menuju fokus.
+
+##### 2.5 Contoh sumbu miring
+
+Ambil fokus $F=(2,2)$ dan direktriks $x+y=0$. Kaki tegak lurus dari $F$ adalah $(0,0)$, sehingga puncak $V=(1,1)$, dan $p=\sqrt2$.
+
+Pilih unit normal dan unit vektor tegak lurus:
+
+```math
+n=\frac{(1,1)}{\sqrt2},\qquad
+m=\frac{(1,-1)}{\sqrt2}.
+```
+
+Untuk $P=(x,y)$:
+
+```math
+u=\frac{x+y-2}{\sqrt2},\qquad
+v=\frac{x-y}{\sqrt2}.
+```
+
+Substitusi ke $v^2=4pu$:
+
+```math
+\frac{(x-y)^2}{2}=4(x+y-2).
+```
+
+Jadi persamaan parabola adalah:
+
+```math
+(x-y)^2=8(x+y-2).
+```
+
+Periksa titik puncak $(1,1)$: kedua ruas nol. Garis sumbu parabola adalah $x=y$ dan bukaannya menuju arah $(1,1)$.
+
+##### 2.6 Jika fokus berada pada direktriks
+
+Definisi parabola nondegenerat memerlukan fokus di luar garis. Jika fokus terletak pada direktriks, kita masih dapat memeriksa kondisi jaraknya, tetapi hasilnya bukan parabola biasa.
+
+Pilih koordinat lokal yang menempatkan fokus di asal dan direktriks sebagai $u=0$. Kesamaan jarak:
+
+```math
+\sqrt{u^2+v^2}=|u|.
+```
+
+Kuadratkan kedua ruas. Hasil $v^2=0$, sehingga $v=0$.
+
+Lokusnya adalah seluruh garis melalui fokus dan tegak lurus direktriks. Ini menunjukkan mengapa menghapus syarat $p\ne0$ dari parabola standar akan mengubah jenis objek geometris yang diperoleh.
+
+#### 3. Elips: jumlah jarak ke dua fokus
+
+**Kredit sumber:** R4 Bab 4 hlm. 65–68, R7 Bab II §3 hlm. 72–77, R7 Bab IV §8 hlm. 198–201, serta Appendix hlm. 526–532. Bagian ini hanya memakai definisi metrik dan persamaan elips; pembuktian irisan kerucut serta bola Dandelin akan dibahas kemudian.
+
+Kata *elips* berkaitan dengan Yunani *elleipsis*, kekurangan. Nama ini berkembang dalam tradisi konik klasik. Secara matematis, kita akan menetapkan elips melalui jumlah jarak.
+
+Ambil dua fokus $F_L=(-c,0)$ dan $F_R=(c,0)$, dengan $c\ge0$. Elips nondegenerat adalah lokus titik yang jumlah jaraknya ke kedua fokus tetap, sama dengan $2a$ untuk $a>c$.
+
+##### 3.1 Mengapa jumlah jarak tidak boleh terlalu kecil?
+
+Dari ketaksamaan segitiga:
+
+```math
+d(P,F_L)+d(P,F_R)\ge d(F_L,F_R)=2c.
+```
+
+Jika $a<c$, persyaratan jumlah jarak $2a$ mustahil: lokus kosong.
+
+Jika $a=c>0$, jumlah jarak sama dengan jarak lurus kedua fokus. Kesamaan ketaksamaan segitiga berlaku tepat ketika $P$ berada pada ruas tertutup antara kedua fokus, termasuk kedua ujung. Lokus menjadi sebuah ruas, bukan elips nondegenerat.
+
+Jika kedua fokus berhimpit, $c=0$, jumlah jarak adalah dua kali jarak ke pusat. Untuk $a>0$, lokusnya lingkaran berjari-jari $a$. Jika juga $a=0$, lokus satu titik pusat.
+
+Kasus jumlah negatif tidak menghasilkan titik. Kita biasanya memilih $2a>2c\ge0$ untuk memperoleh elips yang mempunyai bagian dalam.
+
+##### 3.2 Menurunkan persamaan elips
+
+Asumsikan $a>c>0$. Definisikan dua jarak:
+
+```math
+d_L=\sqrt{(x+c)^2+y^2},\qquad
+d_R=\sqrt{(x-c)^2+y^2}.
+```
+
+Kondisi lokusnya $d_L+d_R=2a$.
+
+Daripada dua kali menguadratkan akar tanpa mengawasi tanda, hitung selisih kuadrat kedua jarak:
+
+```math
+\begin{aligned}
+d_L^2-d_R^2
+&=(x+c)^2-(x-c)^2\\
+&=4cx.
+\end{aligned}
+```
+
+Faktorkan:
+
+```math
+(d_L-d_R)(d_L+d_R)=4cx.
+```
+
+Karena jumlah jarak $2a>0$, kita dapat membagi untuk memperoleh $d_L-d_R=2cx/a$.
+
+Jumlah dan selisih kedua persamaan menentukan jarak masing-masing:
+
+```math
+d_L=a+\frac{cx}{a},\qquad
+d_R=a-\frac{cx}{a}.
+```
+
+Kuadratkan persamaan $d_R$:
+
+```math
+(x-c)^2+y^2=\left(a-\frac{cx}{a}\right)^2.
+```
+
+Kembangkan kedua ruas:
+
+```math
+x^2-2cx+c^2+y^2
+=a^2-2cx+\frac{c^2x^2}{a^2}.
+```
+
+Batalan suku linear memberi:
+
+```math
+\left(1-\frac{c^2}{a^2}\right)x^2+y^2=a^2-c^2.
+```
+
+Definisikan $b=\sqrt{a^2-c^2}>0$. Karena $b^2=a^2-c^2$, pembagian dengan $b^2$ sah. Maka:
+
+```math
+\boxed{\frac{x^2}{a^2}+\frac{y^2}{b^2}=1,\qquad b^2=a^2-c^2.}
+```
+
+##### 3.3 Membuktikan arah balik
+
+Persamaan aljabar telah diturunkan dari kondisi fokus. Kita masih harus membuktikan tidak ada titik tambahan dari proses kuadrat.
+
+Ambil $P=(x,y)$ yang memenuhi persamaan elips. Karena kedua suku tidak negatif, $x^2/a^2\le1$, sehingga $|x|\le a$.
+
+Dari persamaan elips, kalkulasi balik menunjukkan:
+
+```math
+(x+c)^2+y^2=\left(a+\frac{cx}{a}\right)^2,
+\qquad
+(x-c)^2+y^2=\left(a-\frac{cx}{a}\right)^2.
+```
+
+Sebelum mengambil akar, periksa tanda:
+
+```math
+a\pm \frac{cx}{a}\ge a-\frac{c|x|}{a}\ge a-c>0.
+```
+
+Karena kedua ekspresi positif, akar kuadrat utamanya memang masing-masing $a+cx/a$ dan $a-cx/a$. Maka:
+
+```math
+d_L+d_R
+=\left(a+\frac{cx}{a}\right)
++\left(a-\frac{cx}{a}\right)=2a.
+```
+
+Jadi titik pada persamaan pasti memenuhi kondisi metrik fokus. Kedua arah telah lengkap.
+
+Kasus $c=0$ juga sesuai dengan bentuk persamaan: $b=a$, sehingga persamaan menjadi lingkaran $x^2+y^2=a^2$. Definisi jumlah jarak langsung memberi hasil yang sama.
+
+##### 3.4 Sumbu, fokus, dan citra cabang
+
+Pada elips standar dengan $a>b>0$, sumbu utama mendatar dan panjangnya $2a$. Titik ujungnya $(-a,0)$ dan $(a,0)$. Sumbu minor vertikal mempunyai panjang $2b$ dengan titik ujung $(0,-b)$ dan $(0,b)$.
+
+Fokus berada pada $(-c,0),(c,0)$ dengan:
+
+```math
+c=\sqrt{a^2-b^2}.
+```
+
+Kata “sumbu utama” di sini mengacu pada diameter yang lebih panjang pada elips nonlingkaran; untuk lingkaran semua diameter sama panjang.
+
+Untuk menggambar elips, kita dapat memakai dua cabang grafik alami:
+
+```math
+y=\pm b\sqrt{1-\frac{x^2}{a^2}},
+\qquad -a\le x\le a.
+```
+
+Tanda positif memberi setengah atas; tanda negatif memberi setengah bawah. Gabungan keduanya bukan fungsi tunggal pada absis yang interior karena mempunyai dua hasil.
+
+Tidak ada rotasi yang membuat seluruh elips nondegenerat menjadi grafik fungsi real tunggal dari satu koordinat terhadap koordinat lainnya. Alasannya, garis vertikal melalui pusat setelah rotasi memotong elips di dua titik berlawanan jarak dari pusat: setiap arah melalui pusat mempunyai dua titik batas yang berbeda. Jadi uji garis vertikal tetap gagal bagi lokus lengkap.
+
+Dua cabang alami di atas adalah cara yang mudah dipelajari, bukan satu-satunya kemungkinan membagi elips menjadi dua himpunan yang masing-masing merupakan grafik. Kita dapat memilih cabang atas pada absis tertentu dan bawah pada absis lain, tetapi bentuk itu mungkin melompat-lompat. Definisi kontinuitas nantinya membantu membedakan pilihan cabang yang lebih alami.
+
+##### 3.5 Eksentrisitas
+
+Eksentrisitas (*eccentricity*) dalam elips didefinisikan sebagai:
+
+```math
+e=\frac ca,\qquad 0\le e<1.
+```
+
+Riwayat katanya berkaitan dengan gagasan berada di luar pusat. Secara matematis ia adalah rasio dua panjang, bukan jarak fokus itu sendiri.
+
+Jika $e=0$, kedua fokus berhimpit dan elips adalah lingkaran. Jika $e$ semakin mendekati satu dari bawah, perbandingan sumbu minor terhadap sumbu utama mengecil:
+
+```math
+\frac ba=\sqrt{1-e^2}.
+```
+
+Ini menjelaskan dalam arti rasio bentuk mengapa elips dengan $e$ lebih besar makin memanjang.
+
+Contoh: elips $x^2/25+y^2/9=1$ mempunyai $a=5,b=3,c=4$, dan eksentrisitas $4/5$. Jumlah jarak dari dua fokus ke setiap titik pada elips adalah sepuluh.
+
+Jika sumbu utama vertikal, tukar peran $x,y$. Terapkan translasi untuk pusat lain. Jangan memilih penyebut pertama sebagai $a^2$ tanpa memeriksa arah sumbu utama: dalam konvensi kita $a$ adalah semisumbu utama, maka pada elips nilainya terbesar.
+
+##### 3.6 Hubungan fokus dan direktriks
+
+Untuk $c>0$, pilih fokus kanan $(c,0)$ dan garis $x=a^2/c$. Karena $a>c$, posisi garis itu lebih besar dari $a$, sedangkan $x\le a$ pada elips.
+
+Jarak dari titik elips ke garis tersebut adalah $a^2/c-x$. Dari pembuktian sebelumnya, jarak ke fokus kanan ialah $d_R=a-cx/a$. Maka:
+
+```math
+d_R=\frac ca\left(\frac{a^2}{c}-x\right)
+=e\,d(P,\ell).
+```
+
+Jadi rasio jarak ke fokus terhadap jarak ke direktriks konstan sebesar eksentrisitas $e$.
+
+Untuk elips dengan fokus berhimpit ($c=0$), rumus direktriks $a^2/c$ tidak mempunyai arti berhingga. Lingkaran kita perlakukan melalui definisi jarak terhadap pusat. Kaitan fokus–direktriks umum juga akan dipakai dalam bab koordinat polar konik.
+
+#### 4. Hiperbola: selisih mutlak jarak, cabang, dan asimtot
+
+**Kredit sumber:** R4 Bab 4 hlm. 65–74 (termasuk hubungan rotasi $xy=c$ pada soal 23 hlm. 74), R7 II §3 hlm. 72–77, IV §8 hlm. 198–201, dan Appendix hlm. 526–532.
+
+Kata *hiperbola* berkaitan dengan Yunani *hyperbolē*, kelebihan. Dalam definisi metrik, kita beralih dari jumlah jarak menjadi selisih mutlak dua jarak.
+
+Dengan fokus $F_L=(-c,0)$ dan $F_R=(c,0)$, $c>0$, hiperbola nondegenerat adalah lokus titik dengan:
+
+```math
+|d_L-d_R|=2a,\qquad 0<a<c.
+```
+
+Tanda mutlak penting. Jika kita hanya meminta $d_L-d_R=2a$, kita memperoleh satu cabang saja, bukan hiperbola lengkap.
+
+##### 4.1 Batas selisih jarak
+
+Ketaksamaan segitiga terbalik memberi:
+
+```math
+|d_L-d_R|\le d(F_L,F_R)=2c.
+```
+
+Maka kondisi $a>c$ mustahil.
+
+Jika $a=c>0$, kesamaan berarti titik segaris dengan kedua fokus dan berada pada salah satu sisi luar ruas antara fokus, termasuk titik fokus sendiri. Lokus menjadi dua sinar yang mengarah keluar dari $(-c,0)$ dan $(c,0)$.
+
+Jika $a=0$ dengan $c>0$, kedua jarak sama. Lokus adalah sumbu tegak lurus ruas fokus, yakni garis $x=0$.
+
+Jika $c=0$, kedua fokus sama, sehingga selisih jarak selalu nol. Untuk nilai selisih nol, lokus seluruh bidang; untuk nilai selisih positif, lokus kosong.
+
+Kita memilih $0<a<c$ untuk menghasilkan dua cabang konik yang tidak degenerat.
+
+##### 4.2 Menurunkan persamaan untuk kedua cabang
+
+Ambil cabang kanan terlebih dahulu, yaitu kondisi $d_L-d_R=2a$.
+
+Seperti dalam elips:
+
+```math
+d_L^2-d_R^2=4cx.
+```
+
+Faktorkan dan gunakan selisih jarak:
+
+```math
+2a(d_L+d_R)=4cx.
+```
+
+Karena jumlah jarak positif, $x>0$. Maka:
+
+```math
+d_L=\frac{cx}{a}+a,\qquad
+d_R=\frac{cx}{a}-a.
+```
+
+Kuadratkan persamaan kedua dan gunakan rumus jarak:
+
+```math
+(x-c)^2+y^2=\left(\frac{cx}{a}-a\right)^2.
+```
+
+Kembangkan kedua ruas:
+
+```math
+x^2-2cx+c^2+y^2
+=\frac{c^2x^2}{a^2}-2cx+a^2.
+```
+
+Setelah membatalkan suku linear, susun:
+
+```math
+\left(\frac{c^2}{a^2}-1\right)x^2-y^2=c^2-a^2.
+```
+
+Definisikan $b=\sqrt{c^2-a^2}>0$. Maka:
+
+```math
+\boxed{\frac{x^2}{a^2}-\frac{y^2}{b^2}=1,\qquad b^2=c^2-a^2.}
+```
+
+Pada cabang kiri, kondisi $d_R-d_L=2a$ dapat diperoleh dengan pencerminan terhadap sumbu vertikal: ganti $x$ dengan $-x$. Persamaan kuadrat yang diperoleh tetap sama. Karena definisi menggunakan selisih mutlak, kedua cabang termasuk dalam lokus.
+
+##### 4.3 Arah balik dan tanda jarak
+
+Ambil pasangan $(x,y)$ yang memenuhi persamaan hiperbola. Karena $y^2/b^2\ge0$, diperoleh $x^2/a^2\ge1$, sehingga $|x|\ge a$.
+
+Untuk $x\ge a$, kalkulasi balik dari persamaan menunjukkan:
+
+```math
+\begin{aligned}
+(x+c)^2+y^2&=(cx/a+a)^2,\\
+(x-c)^2+y^2&=(cx/a-a)^2.
+\end{aligned}
+```
+
+Kedua ekspresi sebelum dikuadratkan positif. Ekspresi pertama jelas positif; ekspresi kedua memenuhi $cx/a-a\ge c-a>0$.
+
+Maka akar kuadrat memberi $d_L=cx/a+a$ dan $d_R=cx/a-a$. Selisihnya $2a$.
+
+Untuk $x\le-a$, cerminkan titik tersebut terhadap sumbu vertikal. Pencerminan menukar kedua fokus, sehingga selisih jarak berganti tanda sementara nilai mutlak tetap $2a$.
+
+Dengan demikian seluruh titik pada persamaan memenuhi kondisi lokus tanpa tambahan titik dari penguadratan.
+
+##### 4.4 Sumbu, fokus, dan eksentrisitas
+
+Hiperbola standar mendatar mempunyai dua puncak $(-a,0)$ dan $(a,0)$. Tidak ada titik dengan $|x|<a$, khususnya tidak ada intersep dengan sumbu vertikal.
+
+Fokus berada di $(-c,0)$ dan $(c,0)$, dengan:
+
+```math
+c=\sqrt{a^2+b^2}.
+```
+
+Parameter $b>0$ dapat dipakai untuk membentuk persegi panjang pembantu dengan sudut $(\pm a,\pm b)$. Ia bukan panjang dari pusat ke intersep vertikal hiperbola; memang intersep tersebut tidak ada.
+
+Berbeda dengan elips, eksentrisitas hiperbola adalah:
+
+```math
+e=\frac ca>1.
+```
+
+Untuk fokus kanan, direktriks dapat dipilih $x=a^2/c$. Pada cabang kanan $x\ge a>a^2/c$; jarak ke garis adalah $x-a^2/c$, dan jarak ke fokus kanan adalah $cx/a-a$. Maka $d_R=e(x-a^2/c)$.
+
+Pada cabang kiri, jarak ke fokus kanan adalah $c(-x)/a+a$, sedangkan jarak ke garis adalah $a^2/c-x$. Persamaan rasio yang sama berlaku. Jadi kedua cabang memenuhi $d_R=e\,d(P,\ell)$ pada titik fokus dan direktriks yang dipilih.
+
+##### 4.5 Menurunkan asimtot dengan batas galat
+
+Persamaan hiperbola mendatar dapat diselesaikan terhadap $y$:
+
+```math
+y=\pm\frac ba\sqrt{x^2-a^2},\qquad |x|\ge a.
+```
+
+Kita menduga garis $y=(b/a)x$ dan $y=-(b/a)x$ merupakan asimtotnya. Kata *asimtot* menelusuri Yunani *asymptōtos*, gagasan tidak bertemu. Namun definisi modern melalui perilaku pendekatan tidak melarang suatu grafik memotong asimtot pada titik berhingga.
+
+Mari buktikan pendekatannya. Untuk $|x|\ge a$, bandingkan besar ordinat hiperbola dengan besar ordinat garis:
+
+```math
+\begin{aligned}
+\frac ba|x|-\frac ba\sqrt{x^2-a^2}
+&=\frac ba\,
+\frac{x^2-(x^2-a^2)}
+{|x|+\sqrt{x^2-a^2}}\\
+&=\frac{ab}{|x|+\sqrt{x^2-a^2}}\\
+&\le\frac{ab}{|x|}.
+\end{aligned}
+```
+
+Kita merasionalisasi selisih dua akar dan menggunakan penyebut positif karena $|x|\ge a>0$.
+
+Untuk setiap toleransi $\varepsilon>0$, cukup ambil $|x|>\max\{a,ab/\varepsilon\}$ agar selisih ordinat kurang dari $\varepsilon$.
+
+Ketika $x$ besar positif, setengah atas cabang kanan mendekati garis $y=(b/a)x$, dan setengah bawah mendekati $y=-(b/a)x$. Ketika $x$ besar negatif, garis yang cocok bertukar untuk masing-masing tanda ordinat. Maka kedua garis merupakan asimtot dengan pasangan cabang yang sesuai.
+
+Pada hiperbola standar ini, tidak ada perpotongan dengan garis asimtot: memasukkan $y=\pm(b/a)x$ ke persamaan hiperbola memberikan nol sama dengan satu. Itu hasil khusus dari persamaan, bukan aturan universal tentang asimtot.
+
+Contoh: $x^2/9-y^2/16=1$. Parameter $a=3,b=4,c=5$; fokus $(\pm5,0)$ dan puncak $(\pm3,0)$. Asimtot $y=\pm(4/3)x$. Batas selisih besar ordinat adalah $12/|x|$, sehingga $|x|>120$ cukup menjamin selisih kurang dari $0.1$.
+
+##### 4.6 Orientasi lain dan transformasi
+
+Untuk hiperbola dengan sumbu utama vertikal, gunakan:
+
+```math
+\frac{y^2}{a^2}-\frac{x^2}{b^2}=1.
+```
+
+Puncak $(0,\pm a)$, fokus $(0,\pm c)$, dan asimtot $y=\pm(a/b)x$. Perhatikan bahwa gradien berbeda dari bentuk mendatar karena peran $x,y$ dipertukarkan.
+
+Jika pusat bukan asal, gunakan koordinat $X=x-h$, $Y=y-k$. Sebagai contoh:
+
+```math
+\frac{(x-2)^2}{4}-\frac{(y+1)^2}{9}=1.
+```
+
+Pusat $(2,-1)$, puncak $(0,-1)$ dan $(4,-1)$, fokus $(2\pm\sqrt{13},-1)$, serta asimtot $y+1=\pm(3/2)(x-2)$.
+
+Syarat fokus dan selisih jaraknya tetap sama karena translasi dan rotasi adalah isometri.
+
+##### 4.7 Mengapa grafik xy=K juga hiperbola?
+
+Kurva $xy=K$ dengan konstanta $K\ne0$ mempunyai bentuk $y=K/x$ pada domain $x\ne0$. Sekilas bentuk persamaannya berbeda dari hiperbola standar.
+
+Gunakan perubahan koordinat rotasi:
+
+```math
+U=\frac{x+y}{\sqrt2},\qquad
+V=\frac{-x+y}{\sqrt2}.
+```
+
+Ini setara menerapkan matriks rotasi $-\pi/4$ terhadap vektor koordinat titik. Perubahan koordinat inversnya adalah:
+
+```math
+x=\frac{U-V}{\sqrt2},\qquad
+y=\frac{U+V}{\sqrt2}.
+```
+
+Substitusi ke $xy=K$:
+
+```math
+\frac{(U-V)(U+V)}2=K
+\quad\Longleftrightarrow\quad
+U^2-V^2=2K.
+```
+
+Jika $K>0$, kita dapat membagi dengan $2K$ dan memperoleh hiperbola mendatar dalam koordinat $U,V$, dengan $a=b=\sqrt{2K}$.
+
+Jika $K<0$, kalikan dengan negatif satu dan tulis $V^2-U^2=2|K|$. Hiperbolanya vertikal dalam koordinat baru, dengan $a=b=\sqrt{2|K|}$.
+
+Jadi kurva $xy=K$ adalah hiperbola dengan semisumbu pembantu yang sama (hiperbola siku-siku), hanya terorientasi berbeda. Panjang dan sudut tetap karena transformasi merupakan rotasi.
+
+Membaca langsung pada koordinat awal, asimtotnya adalah sumbu $x$ dan sumbu $y$, karena $y=K/x$ mendekati nol ketika $|x|$ membesar dan besar mutlaknya membesar tanpa batas ketika $x$ mendekati nol melalui masukan bukan nol.
+
+Jika $K=0$, persamaan $xy=0$ berarti $x=0$ atau $y=0$. Lokusnya gabungan dua sumbu. Ia bukan grafik $y=0/x$ pada domain $x\ne0$; pembagian dengan $x$ akan membuang seluruh sumbu vertikal. Kasus ini merupakan konik degenerat yang akan muncul kembali pada klasifikasi umum.
+
+#### 5. Latihan bertahap
+
+Pada soal lokus, jelaskan kedua arah bila diminta. Dalam soal fokus, bedakan panjang yang harus positif dan parameter bertanda. Jangan mengganti bentuk selisih mutlak hiperbola dengan selisih biasa tanpa memeriksa cabang.
+
+##### A — lokus dan lingkaran
+
+1. Tentukan lokus titik yang berjarak tiga dari sumbu vertikal.
+2. Buktikan lokus titik yang sama jauhnya dari $(-2,0)$ dan $(6,0)$.
+3. Tuliskan persamaan lingkaran berpusat $(4,-1)$ dan berjari-jari tiga.
+4. Tentukan pusat dan jari-jari lingkaran $x^2+y^2+8x-6y+16=0$.
+5. Klasifikasikan lokus $x^2+y^2-4x+2y+5=0$.
+6. Klasifikasikan lokus $2x^2+2y^2+4x-8y+14=0$.
+7. Nyatakan dua cabang fungsi dari lingkaran $(x-2)^2+(y+1)^2=9$ beserta domain masing-masing.
+8. Tentukan lingkaran melalui $(0,0),(4,0),(0,6)$.
+9. Apakah lingkaran dapat melalui tiga titik berbeda $(1,1),(2,3),(3,5)$? Berikan alasan.
+10. Jelaskan berapa banyak lingkaran berjari-jari positif dapat melewati dua titik berbeda.
+
+##### B — parabola
+
+11. Tentukan jarak titik $(3,-1)$ ke garis $3x-4y+2=0$.
+12. Tentukan persamaan parabola dengan fokus $(0,2)$ dan direktriks $y=-2$.
+13. Tentukan fokus, direktriks, dan arah bukaan dari $x^2=-12y$.
+14. Untuk $(x+2)^2=8(y-1)$, tentukan puncak, fokus, dan direktriks.
+15. Untuk $(y-4)^2=-16(x+1)$, tentukan puncak, fokus, direktriks, dan arah bukaan.
+16. Ubahlah $y=3(x-2)^2+5$ ke bentuk fokus–direktriks dan tentukan kedua komponennya.
+17. Buktikan titik $(4,2)$ terletak pada parabola berfokus $(0,2)$ dengan direktriks $y=-2$, menggunakan dua jarak.
+18. Tentukan apakah titik $(-2,-1)$ terletak pada parabola $(x+1)^2=4(y+2)$.
+19. Dalam koordinat lokal dengan fokus $(p,0)$ dan direktriks $u=-p$, buktikan arah balik dari $v^2=4pu$ ke kondisi jarak.
+20. Untuk fokus $(3,3)$ dan direktriks $x+y=0$, temukan puncak, $p$, dan persamaan parabola dalam $x,y$.
+21. Tentukan lokus titik yang berjarak sama dari fokus $(2,0)$ dan direktriks $y=0$. Mengapa bukan parabola biasa?
+
+##### C — elips
+
+22. Jika fokus $(-4,0),(4,0)$ dan jumlah jarak sepuluh, tentukan persamaan elips.
+23. Untuk elips $x^2/36+y^2/20=1$, tentukan fokus, puncak sumbu utama, dan eksentrisitas.
+24. Untuk elips $x^2/9+y^2/25=1$, tentukan arah sumbu utama, fokus, dan eksentrisitas.
+25. Jika kedua fokus $(-3,0),(3,0)$, tentukan lokus untuk jumlah jarak empat, enam dan delapan secara terpisah.
+26. Untuk fokus berhimpit di $(1,2)$ dan jumlah jarak delapan, temukan persamaan lokus.
+27. Tentukan dua cabang alami elips $(x+1)^2/16+(y-2)^2/9=1$ dan domain masing-masing.
+28. Jika elips memiliki semisumbu utama mendatar tujuh, dan eksentrisitas $3/7$, tentukan $c,b$ dan persamaannya di asal.
+29. Buktikan bahwa untuk setiap titik pada elips standar nondegenerat, $a\pm cx/a$ keduanya positif. Mengapa ini penting bagi pembuktian dua arah?
+30. Untuk elips $x^2/16+y^2/7=1$, tentukan garis direktriks yang terkait dengan fokus kanan.
+31. Periksa titik $(0,3)$ pada elips $x^2/25+y^2/9=1$ dengan menghitung dua jarak fokus, bukan sekadar substitusi.
+32. Jelaskan mengapa lokus elips lengkap gagal menjadi grafik tunggal $y=f(x)$ setelah rotasi.
+
+##### D — hiperbola
+
+33. Jika fokus $(-5,0),(5,0)$ dan selisih mutlak jarak enam, tentukan persamaan hiperbola.
+34. Untuk hiperbola $x^2/16-y^2/9=1$, tentukan puncak, fokus, dan eksentrisitas.
+35. Untuk hiperbola $y^2/9-x^2/16=1$, tentukan puncak, fokus, dan asimtot.
+36. Dengan fokus $(-2,0),(2,0)$, klasifikasikan lokus jika selisih mutlak jaraknya nol, empat, atau enam.
+37. Tentukan lokus selisih mutlak jarak nol jika kedua fokus berada di titik $(1,4)$ yang sama.
+38. Pada hiperbola $x^2/9-y^2/16=1$, periksa titik $(3,0)$ dan $(-3,0)$ menggunakan jarak ke kedua fokus.
+39. Buktikan bahwa untuk cabang kanan hiperbola dengan $0<a<c$, nilai $cx/a-a$ positif jika $x\ge a$.
+40. Tentukan asimtot dan ambang $|x|$ yang cukup agar selisih ordinat terhadap garis yang cocok kurang dari $0.02$ bagi hiperbola $x^2/25-y^2/4=1$.
+41. Tentukan pusat, puncak, fokus, dan asimtot dari $(x+3)^2/9-(y-2)^2/4=1$.
+42. Untuk hiperbola $x^2/4-y^2/5=1$, tentukan direktriks yang terkait dengan fokus kanan.
+43. Transformasikan $xy=8$ ke persamaan standar dalam koordinat $U=(x+y)/\sqrt2$, $V=(-x+y)/\sqrt2$. Tentukan semisumbu pembantu dan asimtot pada koordinat awal.
+44. Lakukan hal yang sama untuk $xy=-3$, dan sebutkan arah sumbu pada koordinat baru.
+45. Jelaskan mengapa $xy=0$ tidak boleh dianggap sama sebagai lokus dengan rumus $y=0/x$.
+
+#### 6. Pembahasan latihan
+
+##### A
+
+1. Jarak dari sumbu vertikal adalah $|x|$. Jadi lokus $x=3$ atau $x=-3$.
+2. Kesamaan kuadrat jarak memberi $(x+2)^2+y^2=(x-6)^2+y^2$. Batalan dan penyederhanaan memberi $16x=32$, sehingga $x=2$. Karena kedua jarak tidak negatif dan semua langkah setara, setiap titik pada garis itu juga memenuhi kondisi awal.
+3. $(x-4)^2+(y+1)^2=9$.
+4. Lengkapi kuadrat: $(x+4)^2+(y-3)^2=9$. Pusat $(-4,3)$, jari-jari tiga.
+5. $(x-2)^2+(y+1)^2=0$. Lokus hanya satu titik $(2,-1)$.
+6. Bagi dengan dua, lalu lengkapi kuadrat: $x^2+y^2+2x-4y+7=0$ menjadi $(x+1)^2+(y-2)^2=-2$. Lokus kosong.
+7. $y=-1+\sqrt{9-(x-2)^2}$ dan $y=-1-\sqrt{9-(x-2)^2}$, masing-masing dengan domain $-1\le x\le5$.
+8. Garis sumbu tegak lurus ruas mendatar adalah $x=2$. Untuk ruas vertikal, $y=3$. Pusat $(2,3)$ dan jari-jari kuadrat 13. Persamaannya $(x-2)^2+(y-3)^2=13$.
+9. Ketiga titik berbeda berada pada garis $y=2x-1$. Lingkaran dengan jari-jari positif tidak dapat bertemu sebuah garis pada lebih dari dua titik berbeda. Jadi tidak ada lingkaran demikian.
+10. Tak hingga banyak. Setiap titik pada garis sumbu tegak lurus ruas antara dua titik dapat menjadi pusat. Jari-jari adalah jarak pusat terhadap salah satu titik dan selalu positif.
+
+##### B
+
+11. Jarak $|3(3)-4(-1)+2|/\sqrt{9+16}=15/5=3$.
+12. $p=2$, sehingga $x^2=8y$.
+13. $4p=-12$, jadi $p=-3$. Fokus $(0,-3)$, direktriks $y=3$, terbuka ke bawah.
+14. Puncak $(-2,1)$, $p=2$, fokus $(-2,3)$, direktriks $y=-1$.
+15. Puncak $(-1,4)$, $p=-4$, fokus $(-5,4)$, direktriks $x=3$, terbuka ke kiri.
+16. $(x-2)^2=(y-5)/3$, sehingga $4p=1/3$ dan $p=1/12$. Fokus $(2,61/12)$, direktriks $y=59/12$.
+17. Jarak ke fokus $(0,2)$ adalah empat. Jarak ke garis $y=-2$ juga $|2+2|=4$. Kedua jarak sama.
+18. Substitusi memberi ruas kiri $(-2+1)^2=1$, ruas kanan $4(-1+2)=4$. Tidak berada pada parabola.
+19. Dari $v^2=4pu$, kita memperoleh $(u-p)^2+v^2=(u+p)^2$. Ambil akar utama: jarak fokus $\sqrt{(u-p)^2+v^2}=|u+p|$, sama dengan jarak ke garis $u=-p$.
+20. Kaki tegak lurus $(0,0)$, puncak $(3/2,3/2)$ dan $p=3\sqrt2/2$. Koordinat lokal $u=(x+y-3)/\sqrt2$, $v=(x-y)/\sqrt2$. Persamaan $v^2=4pu$ menjadi $(x-y)^2=12(x+y-3)$.
+21. Kesamaan jarak $\sqrt{(x-2)^2+y^2}=|y|$ memberi $(x-2)^2=0$. Lokus $x=2$. Fokus berada pada direktriks, sehingga kondisi degenerat, bukan parabola dengan fokus di luar direktriks.
+
+##### C
+
+22. Jumlah jarak sepuluh berarti $a=5$. Dengan $c=4$, $b^2=25-16=9$. Persamaan $x^2/25+y^2/9=1$.
+23. $a=6,b^2=20,c=\sqrt{36-20}=4$. Fokus $(\pm4,0)$, puncak utama $(\pm6,0)$, eksentrisitas $2/3$.
+24. Penyebut lebih besar adalah 25 pada komponen $y$, sehingga sumbu utama vertikal. $a=5,b=3,c=4$, fokus $(0,\pm4)$, eksentrisitas $4/5$.
+25. Jarak antar fokus enam. Jumlah empat lebih kecil, sehingga lokus kosong. Jumlah enam memberi ruas sumbu mendatar antara $(-3,0)$ dan $(3,0)$. Jumlah delapan memberi $a=4,c=3,b^2=7$; elips $x^2/16+y^2/7=1$.
+26. Kedua fokus berhimpit, sehingga dua kali jarak ke pusat sama dengan delapan. Jari-jari empat; lokus $(x-1)^2+(y-2)^2=16$.
+27. $y=2\pm3\sqrt{1-(x+1)^2/16}$, dengan $-5\le x\le3$.
+28. $c=ae=7(3/7)=3$, lalu $b=\sqrt{49-9}=2\sqrt{10}$. Persamaan $x^2/49+y^2/40=1$.
+29. Persamaan elips memberi $|x|\le a$. Jadi $a\pm cx/a\ge a-c|x|/a\ge a-c>0$. Ketika mengambil akar kuadrat dari kuadrat kedua ekspresi, kita dapat mempertahankan tanda positif dan kembali memperoleh jarak yang benar.
+30. $a=4,b^2=7,c=\sqrt{16-7}=3$. Direktriks kanan $x=a^2/c=16/3$.
+31. Fokusnya $(-4,0),(4,0)$. Jarak titik $(0,3)$ ke setiap fokus $\sqrt{4^2+3^2}=5$. Jumlah sepuluh, sama dengan $2a$, sehingga titik berada pada elips.
+32. Setelah rotasi, pusat tetap berada di bagian dalam elips. Setiap garis melalui pusat memotong batas elips pada dua titik berlawanan yang berbeda. Garis vertikal melalui pusat karenanya memiliki dua titik lokus pada absis sama. Uji garis vertikal gagal.
+
+##### D
+
+33. $c=5$, selisih enam berarti $a=3$. Maka $b^2=25-9=16$. Persamaan $x^2/9-y^2/16=1$.
+34. $a=4,b=3,c=5$. Puncak $(\pm4,0)$, fokus $(\pm5,0)$, eksentrisitas $5/4$.
+35. Sumbu utama vertikal, $a=3,b=4,c=5$. Puncak $(0,\pm3)$, fokus $(0,\pm5)$, asimtot $y=\pm(3/4)x$.
+36. Jarak kedua fokus empat. Selisih nol memberi garis sumbu tegak lurus $x=0$. Selisih empat memberi dua sinar luar pada sumbu mendatar, yakni $x\le-2,y=0$ dan $x\ge2,y=0$. Selisih enam mustahil karena ketaksamaan segitiga terbalik.
+37. Kedua jarak sama pada setiap titik bidang karena fokus berhimpit. Lokus seluruh bidang real.
+38. Fokus $(\pm5,0)$. Pada $(3,0)$, jarak ke kiri delapan dan ke kanan dua; selisih mutlak enam. Pada $(-3,0)$, kedua jarak ditukar. Maka kedua titik memenuhi $2a=6$.
+39. Karena $x\ge a>0$, $cx/a\ge c$. Jadi $cx/a-a\ge c-a>0$. Ini memastikan bahwa ketika mengambil akar kuadrat dari $(cx/a-a)^2$, hasilnya memang $cx/a-a$.
+40. $a=5,b=2$, asimtot $y=\pm(2/5)x$. Batas selisih besar ordinat $ab/|x|=10/|x|$. Maka $|x|>500$ cukup agar kurang dari $0.02$.
+41. Pusat $(-3,2)$; $a=3,b=2,c=\sqrt{13}$. Puncak $(-6,2),(0,2)$; fokus $(-3\pm\sqrt{13},2)$; asimtot $y-2=\pm(2/3)(x+3)$.
+42. $a=2,b^2=5,c=3$. Direktriks untuk fokus kanan adalah $x=4/3$.
+43. $xy=(U^2-V^2)/2$, maka $U^2-V^2=16$. Bentuk standar $U^2/16-V^2/16=1$, sehingga $a=b=4$. Dalam koordinat awal, asimtot $x=0$ dan $y=0$.
+44. $U^2-V^2=-6$, sehingga $V^2/6-U^2/6=1$. Sumbu utama mengarah sepanjang koordinat $V$ dan $a=b=\sqrt6$. Dalam koordinat awal, kedua sumbu menjadi asimtot.
+45. Pada setiap titik sumbu vertikal, $x=0$ dan produk $xy=0$ untuk sembarang $y$. Membagi dengan $x$ hanya diperbolehkan pada domain $x\ne0$, sehingga rumus $y=0/x$ membuang seluruh sumbu vertikal dan titik asal. Kedua himpunan titik berbeda.
+
+#### 7. Evaluasi mandiri PC 9.1 A
+
+1. Klasifikasikan lokus $x^2+y^2-10x+4y+13=0$. Tentukan pusat, jari-jari, dan intersep vertikal jika ada.
+2. Tentukan persamaan lingkaran melalui tiga titik $(2,1),(6,1),(2,7)$. Jelaskan mengapa pusat unik.
+3. Buktikan melalui persamaan jarak bahwa parabola berfokus $(p,0)$ dengan direktriks $x=-p$, $p\ne0$, mempunyai persamaan $y^2=4px$, dan buktikan arah baliknya.
+4. Tentukan puncak, fokus, direktriks dan arah bukaan parabola $(y+2)^2=20(x-3)$.
+5. Untuk fokus elips $(-6,0),(6,0)$ dengan jumlah jarak 20, turunkan persamaan dan hitung eksentrisitas.
+6. Buktikan arah balik dari persamaan elips standar kepada jumlah jarak $2a$, dengan menjelaskan mengapa tidak ada masalah tanda setelah mengambil akar.
+7. Klasifikasikan lokus elips dengan dua fokus berjarak enam ketika jumlah jaraknya lima, enam, dan sepuluh.
+8. Untuk hiperbola $x^2/36-y^2/64=1$, tentukan fokus, puncak, eksentrisitas, asimtot, serta ambang $|x|$ yang cukup agar selisih ordinat terhadap garis yang sesuai kurang dari $0.1$.
+9. Buktikan bahwa titik yang memenuhi hiperbola standar dengan $x\ge a$ mempunyai selisih jarak fokus $2a$, dengan memeriksa tanda sebelum mengambil akar.
+10. Ubah kurva $xy=18$ ke koordinat hasil rotasi $-\pi/4$. Tentukan bentuk standar, lokasi puncak dalam koordinat baru dan koordinat awal. Jelaskan perbedaan kasus $xy=0$.
+
+#### 8. Kunci evaluasi dan gerbang penguasaan
+
+1. Lengkapi kuadrat: $(x-5)^2+(y+2)^2=16$. Ini lingkaran dengan pusat $(5,-2)$ dan jari-jari empat. Untuk intersep vertikal, $x=0$ menuntut $25+(y+2)^2=16$, mustahil. Tidak ada intersep vertikal.
+2. Sumbu tegak lurus dua ruas awal memberi $h=4$ dan $k=4$. Jari-jari kuadrat terhadap $(2,1)$ adalah $4+9=13$. Lingkaran $(x-4)^2+(y-4)^2=13$. Kedua sumbu tegak lurus bertemu di satu titik karena ketiga titik tidak segaris; tidak ada kandidat pusat lain.
+3. Jarak fokus $\sqrt{(x-p)^2+y^2}$, jarak direktriks $|x+p|$. Keduanya tidak negatif, jadi kesamaan jarak setara dengan $(x-p)^2+y^2=(x+p)^2$. Sederhanakan menjadi $y^2=4px$. Untuk arah balik, masukkan $4px$ menggantikan $y^2$; didapat $(x-p)^2+y^2=(x+p)^2$. Ambil akar utama kedua ruas, kembali ke kesamaan jarak.
+4. Puncak $(3,-2)$, $p=5$, fokus $(8,-2)$, direktriks $x=-2$, terbuka ke kanan.
+5. $a=10,c=6,b^2=100-36=64$. Dari jumlah jarak, selisih kuadrat jarak menghasilkan $d_L-d_R=2cx/a$. Maka $d_R=a-cx/a$. Kuadratkan, sederhanakan dan bagi dengan $b^2>0$ untuk memperoleh $x^2/100+y^2/64=1$. Eksentrisitas $6/10=3/5$.
+6. Dari $x^2/a^2+y^2/b^2=1$ dan $b^2=a^2-c^2>0$, kita memperoleh $|x|\le a$. Hitungan balik memberi kuadrat jarak $(a\pm cx/a)^2$. Karena $a\pm cx/a\ge a-c>0$, akar utama memiliki tanda positif yang benar. Maka jumlah dua jarak $(a+cx/a)+(a-cx/a)=2a$.
+7. Jumlah lima lebih kecil daripada jarak kedua fokus, jadi lokus kosong. Jumlah enam sama dengan jarak fokus dan lokusnya ruas tertutup di antara fokus. Jumlah sepuluh memberi elips nondegenerat dengan $a=5,c=3,b=4$ dalam koordinat yang pusatnya titik tengah dan sumbu utama melalui kedua fokus.
+8. $a=6,b=8,c=10$. Fokus $(\pm10,0)$, puncak $(\pm6,0)$, eksentrisitas $5/3$, asimtot $y=\pm(4/3)x$. Selisih besar ordinat dibatasi $48/|x|$, sehingga $|x|>480$ cukup agar kurang dari $0.1$.
+9. Dari persamaan hiperbola, $c^2=a^2+b^2$ dan hitungan balik memberi $d_L^2=(cx/a+a)^2$, $d_R^2=(cx/a-a)^2$. Karena $x\ge a$ dan $c>a$, ekspresi kedua minimal $c-a>0$, sedangkan pertama jelas positif. Maka $d_L=cx/a+a$, $d_R=cx/a-a$, sehingga $d_L-d_R=2a$.
+10. Dengan $U=(x+y)/\sqrt2$, $V=(-x+y)/\sqrt2$, produk $xy=(U^2-V^2)/2$. Maka $U^2-V^2=36$, atau $U^2/36-V^2/36=1$. Puncaknya $(U,V)=(6,0)$ dan $(-6,0)$. Transformasi invers memberi pasangan koordinat awal $(3\sqrt2,3\sqrt2)$ serta $(-3\sqrt2,-3\sqrt2)$. Jika $xy=0$, lokus gabungan dua garis sumbu, bukan hiperbola dengan dua puncak dan fokus yang berbeda.
+
+Gerbang penguasaan:
+
+- Dapat menerjemahkan kondisi lokus ke persamaan dan membuktikan arah balik.
+- Dapat membedakan lingkaran positif, titik, dan lokus kosong; menjelaskan keunikan lingkaran tiga titik tidak segaris.
+- Dapat memakai jarak titik ke garis dan parameter fokus/direktriks pada orientasi yang tepat.
+- Dapat menurunkan persamaan elips serta hiperbola, termasuk pemeriksaan tanda akar dan kasus degenerat.
+- Dapat membedakan parameter $a,b,c$, eksentrisitas, sumbu utama, dan lokasi fokus.
+- Dapat memperoleh asimtot dengan batas selisih aljabar dan menggunakan rotasi untuk mengubah bentuk $xy=K$.
+
+#### 9. Atribusi dan batas cakupan
+
+- **R4:** Michael Spivak, *Calculus*, edisi keempat, Publish or Perish, 2008. Bab 4 hlm. cetak 65–74 (PDF 84–93) dibaca langsung, khususnya definisi lingkaran, elips dan hiperbola pada hlm. 65–68, soal fokus/direktriks dan jarak titik ke garis hlm. 73–74, serta soal rotasi kurva $xy=c$ hlm. 74. Bukti dua arah dan penanganan kasus degenerat diperdalam secara orisinal.
+- **R7:** Richard Courant dan Herbert Robbins, revisi Ian Stewart, *What Is Mathematics?*, edisi kedua, Oxford University Press, 1996. Bab II §3 hlm. 72–77, Bab IV §8 hlm. 198–201, dan Appendix hlm. 526–532 telah dibaca melalui OCR dan audit visual (masing-masing PDF 97–102, 223–226, 551–557). Materi metrik fokus, klasifikasi bentuk standar, persamaan garis, lingkaran tiga titik dan hubungan kurva dengan koordinat menjadi landasan. Pembahasan tidak mengklaim seluruh Bab IV §8 selesai: konik projektif dan teorema dual jauh melampaui lingkup bab ini.
+- Geometri jarak, Teorema Pythagoras, garis sumbu tegak lurus, status kesamaan pada ketaksamaan segitiga, dan rotasi dari Basic Math serta PC08 dipakai sebagai prasyarat. Tidak ada locator Basic Math baru yang diklaim.
+
+Latihan, contoh koordinat, penurunan persamaan, dan pembahasan disusun orisinal. Istilah lokus, fokus, direktriks, eksentrisitas dan asimtot diperjelas menurut fungsi matematisnya; riwayat leksikal bukan pengganti pembuktian.
+
+Klasifikasi persamaan konik kuadrat umum, irisan permukaan kerucut dengan bidang, bola Dandelin, koordinat polar bertanda dan persamaan polar konik akan dibahas pada PC09.05 dan seterusnya.
+
+### Bab PC 9.1 B — Menyatukan irisan kerucut: klasifikasi, degenerasi dan bola Dandelin
+
+> **Pertanyaan utama:** bila sebuah persamaan kuadrat dalam dua variabel tidak ditulis dalam bentuk standar, bagaimana kita mengetahui kurva yang ditentukannya? Mengapa mengiris sebuah kerucut dengan bidang menghasilkan elips, parabola, atau hiperbola?
+
+Kita telah mengenal definisi geometris konik melalui fokus dan jarak, beserta persamaan koordinat lingkaran, elips, parabola dan hiperbola. Sekarang kita akan menghubungkan tiga sudut pandang: persamaan kuadrat umum, orientasi bidang yang memotong kerucut di ruang tiga dimensi, dan pembuktian sifat fokus melalui bola yang menyinggung bidang tersebut.
+
+Tidak setiap persamaan kuadrat dua variabel menghasilkan kurva konik nondegenerat. Ada persamaan yang hanya menghasilkan dua garis, satu garis, satu titik, atau himpunan kosong. Kita akan menuliskan syarat yang membedakan kasus-kasus itu.
+
+#### 1. Persamaan kuadrat umum dalam dua variabel
+
+##### 1.1 Persamaan dan himpunan titik
+
+Bentuk umum yang kita telaah adalah
+
+```math
+Ax^2+Bxy+Cy^2+Dx+Ey+F=0,
+```
+
+dengan $A,B,C,D,E,F$ real. Bagian kuadrat adalah $Ax^2+Bxy+Cy^2$. Suku $Bxy$ disebut suku silang (*cross term*) karena memuat kedua variabel sekaligus.
+
+Jika sekurang-kurangnya salah satu dari $A,B,C$ bukan nol, persamaan berderajat dua. Jika semuanya nol, persamaan turun menjadi persamaan linear atau konstanta; kasus tersebut tetap akan kita tangani.
+
+Himpunan penyelesaian persamaan dua variabel tidak selalu merupakan grafik dari satu fungsi $y=f(x)$. Sebagai contoh, pada lingkaran tertentu satu absis memungkinkan dua ordinat. Yang kita klasifikasikan adalah himpunan semua pasangan $(x,y)$ yang memenuhi persamaan, bukan hanya grafik yang lolos uji garis vertikal.
+
+Konik berasal dari istilah Yunani yang berkaitan dengan *kōnos*, kerucut. Kata degenerat berkaitan dengan Latin *degenerare*, menyimpang dari bentuk asal. Dalam klasifikasi ini degenerasi berarti bentuk kuadrat khusus yang kehilangan bentuk kurva konik nondegenerat; istilah tersebut bukan penilaian kualitas kurva.
+
+##### 1.2 Persamaan tanpa suku silang: dua pusat kuadrat
+
+Sebelum menangani $Bxy$, perhatikan
+
+```math
+Ax^2+Cy^2+Dx+Ey+F=0
+```
+
+dengan $A\ne0$ dan $C\ne0$. Lengkapi kuadrat untuk masing-masing variabel:
+
+```math
+A\left(x+\frac{D}{2A}\right)^2
++C\left(y+\frac{E}{2C}\right)^2
+=\frac{D^2}{4A}+\frac{E^2}{4C}-F.
+```
+
+Kita dapat mengganti koordinat dengan
+
+```math
+u=x+\frac{D}{2A},\qquad
+v=y+\frac{E}{2C}.
+```
+
+Ini translasi, yaitu perpindahan titik asal tanpa mengubah panjang atau sudut. Dengan menamai ruas kanan $K$, persamaan menjadi
+
+```math
+Au^2+Cv^2=K.
+```
+
+Jika $A,C$ bertanda sama, kita dapat mengalikan seluruh persamaan dengan $-1$ bila keduanya negatif. Setelah langkah ini, kedua koefisien positif. Saat $K>0$, pembagian dengan $K$ memberi persamaan elips; jika $A=C$, elips tersebut lingkaran.
+
+Jika $K=0$, kedua suku taknegatif harus nol. Himpunan solusi satu titik, yakni pusat. Jika $K<0$, kedua suku taknegatif tidak mungkin menghasilkan bilangan negatif; tidak ada titik real.
+
+Jika $A,C$ berlainan tanda, bentuknya hiperbola bila $K\ne0$. Jika $K=0$ persamaan dapat difaktorkan menjadi dua faktor linear, sehingga menghasilkan dua garis berpotongan.
+
+Jadi tanda koefisien kuadrat saja belum cukup. Kita juga harus mengetahui nilai $K$ setelah melengkapi kuadrat.
+
+##### 1.3 Jika hanya satu variabel dikuadratkan
+
+Misalkan $A\ne0,C=0,B=0$. Persamaan berbentuk
+
+```math
+Ax^2+Dx+Ey+F=0.
+```
+
+Lengkapi kuadrat untuk $x$:
+
+```math
+A\left(x+\frac D{2A}\right)^2+Ey+
+\left(F-\frac{D^2}{4A}\right)=0.
+```
+
+Jika $E\ne0$, kita dapat mengisolasi $y$ sehingga diperoleh grafik parabola. Nilai koefisien dan lokasi puncak dibaca dari bentuk kuadrat sempurna.
+
+Jika $E=0$, persamaan hanya membatasi $x$. Dengan $h=-D/(2A)$:
+
+```math
+(x-h)^2=\frac{D^2/(4A)-F}{A}.
+```
+
+Ruas kanan positif menghasilkan dua nilai $x$, dan untuk setiap nilai itu $y$ bebas. Himpunan solusi dua garis vertikal sejajar. Ruas kanan nol menghasilkan satu garis. Ruas kanan negatif menghasilkan himpunan kosong.
+
+Kasus ketika hanya $y$ dikuadratkan sama setelah peran variabel ditukar.
+
+#### 2. Rotasi untuk menghapus suku silang
+
+##### 2.1 Rotasi koordinat, bukan meregangkan kurva
+
+Suku $Bxy$ dapat menunjukkan bahwa sumbu alami kurva tidak sejajar dengan sumbu koordinat awal. Kita mencari sistem koordinat yang diputar sedemikian rupa agar tidak ada suku silang.
+
+Gunakan substitusi rotasi
+
+```math
+x=u\cos\theta-v\sin\theta,\qquad
+y=u\sin\theta+v\cos\theta.
+```
+
+Ini menyatakan bahwa arah sumbu baru $u$ adalah $(\cos\theta,\sin\theta)$ dan arah sumbu baru $v$ adalah $(-\sin\theta,\cos\theta)$.
+
+Koordinat dapat dipulihkan:
+
+```math
+u=x\cos\theta+y\sin\theta,\qquad
+v=-x\sin\theta+y\cos\theta.
+```
+
+Kedua transformasi saling invers karena $\cos^2\theta+\sin^2\theta=1$. Selain itu
+
+```math
+x^2+y^2=u^2+v^2.
+```
+
+Dengan mengganti $x,y,u,v$ oleh selisih koordinat dua titik, kita juga mendapatkan bahwa jarak antartitik tetap. Jadi rotasi mengubah cara kita menamai titik, bukan panjang dan sudut kurva.
+
+##### 2.2 Menghitung koefisien baru
+
+Untuk memperpendek penulisan pada derivasi, pakai $c=\cos\theta$ dan $s=\sin\theta$.
+
+```math
+x^2=c^2u^2-2csuv+s^2v^2,
+```
+
+```math
+xy=csu^2+(c^2-s^2)uv-csv^2,
+```
+
+```math
+y^2=s^2u^2+2csuv+c^2v^2.
+```
+
+Substitusi ke bagian kuadrat dan kumpulkan koefisien:
+
+```math
+\begin{aligned}
+A'&=Ac^2+Bcs+Cs^2,\\
+B'&=-2Acs+B(c^2-s^2)+2Ccs,\\
+C'&=As^2-Bcs+Cc^2.
+\end{aligned}
+```
+
+Suku silang baru hilang jika $B'=0$. Karena $\sin2\theta=2cs$ dan $\cos2\theta=c^2-s^2$,
+
+```math
+B'=(C-A)\sin2\theta+B\cos2\theta.
+```
+
+Kita ingin menyelesaikan
+
+```math
+(A-C)\sin2\theta=B\cos2\theta.
+```
+
+Jika $A=C,B=0$, bagian kuadrat sudah berbentuk $A(x^2+y^2)$. Setiap rotasi mempertahankan bentuk tanpa suku silang.
+
+Jika pasangan $(A-C,B)$ tidak nol, letakkan
+
+```math
+r=\sqrt{(A-C)^2+B^2}>0.
+```
+
+Pilih sudut $2\theta$ sehingga
+
+```math
+\cos2\theta=\frac{A-C}{r},\qquad
+\sin2\theta=\frac B r.
+```
+
+Pasangan ruas kanan berada pada lingkaran satuan, sehingga sudut tersebut ada. Kedua nilai memenuhi persamaan yang diinginkan. Maka $B'=0$.
+
+Kita dapat menulis $\tan2\theta=B/(A-C)$ bila pembagian dan tangen terdefinisi, tetapi memilih sudut hanya dari nilai tangen dapat menimbulkan ambiguitas kuadran. Pasangan sinus dan kosinus jelas mengatasi kasus $A=C$ tetapi $B\ne0$.
+
+Koefisien linear juga berubah menurut substitusi:
+
+```math
+D'=D\cos\theta+E\sin\theta,\qquad
+E'=-D\sin\theta+E\cos\theta.
+```
+
+Konstanta $F$ tidak berubah pada rotasi yang berpusat di titik asal.
+
+##### 2.3 Koefisien utama dan diskriminan
+
+Dari rumus koefisien baru serta pilihan sudut di atas, kita dapat menulis
+
+```math
+\lambda_1=\frac{A+C+r}{2},
+\qquad
+\lambda_2=\frac{A+C-r}{2}.
+```
+
+Untuk membuktikan bentuk pertama, tuliskan $c^2=(1+\cos2\theta)/2$, $s^2=(1-\cos2\theta)/2$, $cs=\sin2\theta/2$. Maka
+
+```math
+A'=\frac{A+C}{2}
++\frac{(A-C)\cos2\theta+B\sin2\theta}{2}
+=\frac{A+C+r}{2}.
+```
+
+Koefisien kedua diperoleh secara serupa. Jika $r=0$ kedua koefisien sama dengan $A=C$; kita boleh memilih $\theta=0$.
+
+Bilangan $\lambda_1,\lambda_2$ adalah koefisien pada kedua arah sumbu utama setelah rotasi. Dalam Linear Algebra keduanya dikenal sebagai nilai eigen dari bentuk kuadrat simetris; istilah eigen berasal dari bahasa Jerman *eigen*, milik sendiri. Namun kita baru saja menurunkan nilainya dengan identitas trig dasar, tanpa memerlukan teorema diagonal matriks tingkat lanjut.
+
+Jumlah dan produk koefisien tersebut adalah
+
+```math
+\lambda_1+\lambda_2=A+C,
+```
+
+```math
+\lambda_1\lambda_2=AC-\frac{B^2}{4}.
+```
+
+Sekarang definisikan diskriminan konik
+
+```math
+\Delta_c=B^2-4AC.
+```
+
+Dengan demikian $\lambda_1\lambda_2=-\Delta_c/4$. Jika $\Delta_c<0$, produk positif, sehingga kedua koefisien utama bertanda sama. Jika $\Delta_c>0$, produk negatif, kedua koefisien berlainan tanda. Jika $\Delta_c=0$, sedikitnya satu koefisien nol.
+
+Diskriminan membedakan **bentuk bagian kuadrat**, bukan secara otomatis bentuk himpunan solusi lengkap. Koefisien linear dan konstanta bisa menimbulkan degenerasi.
+
+##### 2.4 Contoh rotasi dengan koefisien eksak
+
+Klasifikasikan
+
+```math
+5x^2+6xy+5y^2=8.
+```
+
+Karena $A=C=5,B=6$, maka $r=6$, dan pilih $2\theta=\pi/2$, yaitu $\theta=\pi/4$. Koefisien utama $\lambda_1=8,\lambda_2=2$.
+
+Secara eksplisit, $x=(u-v)/\sqrt2$, $y=(u+v)/\sqrt2$. Persamaan menjadi
+
+```math
+8u^2+2v^2=8
+\quad\Longleftrightarrow\quad
+u^2+\frac{v^2}{4}=1.
+```
+
+Ini elips berpusat di titik asal, dengan setengah sumbu sepanjang 1 pada arah $u$ dan 2 pada arah $v$. Sumber suku silang ialah orientasi relatif terhadap sumbu lama.
+
+Sebagai pembanding,
+
+```math
+5x^2+6xy+5y^2=-8
+```
+
+mempunyai diskriminan sama, tetapi setelah rotasi menjadi $8u^2+2v^2=-8$, sehingga tak memiliki titik real.
+
+#### 3. Klasifikasi lengkap setelah rotasi dan translasi
+
+##### 3.1 Bentuk yang perlu diperiksa
+
+Setelah menghapus suku silang, persamaan selalu memiliki bentuk
+
+```math
+\lambda_1u^2+\lambda_2v^2+pu+qv+F=0.
+```
+
+Di sini $p=D'$ dan $q=E'$. Rotasi bersifat bijektif pada bidang, jadi persamaan baru mempunyai himpunan solusi yang bersesuaian satu-satu dengan himpunan lama. Tidak ada titik yang hilang karena pembagian dengan variabel atau penguadratan sepihak.
+
+Kita memisahkan tiga kasus berdasarkan banyaknya koefisien $\lambda_i$ yang tidak nol. Dalam Linear Algebra banyaknya arah kuadrat nonnol disebut rank (peringkat), tetapi di sini cukup mengamati dua bilangan hasil rotasi.
+
+##### 3.2 Rank dua: pusat dan bentuk standar
+
+Jika $\lambda_1,\lambda_2\ne0$, lengkapi kuadrat untuk masing-masing:
+
+```math
+\lambda_1\left(u+\frac p{2\lambda_1}\right)^2+
+\lambda_2\left(v+\frac q{2\lambda_2}\right)^2=K,
+```
+
+dengan
+
+```math
+K=\frac{p^2}{4\lambda_1}+\frac{q^2}{4\lambda_2}-F.
+```
+
+Koordinat pusat dalam sistem baru ialah $(-p/(2\lambda_1),-q/(2\lambda_2))$. Setelah translasi, tulis koordinat baru $U=u+p/(2\lambda_1)$ dan $V=v+q/(2\lambda_2)$.
+
+Jika koefisien utama bertanda sama, balik tanda persamaan bila perlu hingga keduanya positif. Kemudian:
+
+- $K>0$: elips, dan lingkaran tepat bila kedua koefisien positif sama.
+- $K=0$: satu titik di pusat.
+- $K<0$: himpunan kosong.
+
+Saat $K>0$, bentuk normalisasi ialah
+
+```math
+\frac{U^2}{K/\lambda_1}+\frac{V^2}{K/\lambda_2}=1.
+```
+
+Kedua penyebut positif dan memberi kuadrat setengah sumbu. Istilah normalisasi berkaitan dengan *norma*, standar atau aturan; di sini artinya menata persamaan dalam bentuk baku melalui operasi yang menjaga himpunan solusi.
+
+Jika koefisien berlainan tanda, tukar variabel bila perlu hingga bentuknya $aU^2-bV^2=K$, dengan $a,b>0$.
+
+- $K>0$: hiperbola membuka sepanjang arah $U$.
+- $K<0$: hiperbola membuka sepanjang arah $V$.
+- $K=0$: dua garis berpotongan, sebab $(\sqrt a U-\sqrt b V)(\sqrt a U+\sqrt b V)=0$.
+
+Ketika $K\ne0$, asimtot dalam koordinat terpusat adalah kedua garis
+
+```math
+\sqrt a\,U=\pm\sqrt b\,V.
+```
+
+Pada kasus $K=0$, garis-garis tersebut sendiri menjadi himpunan solusi, bukan sekadar arah pendekatan.
+
+##### 3.3 Pusat langsung dalam koordinat lama
+
+Untuk bentuk umum dengan $\Delta_c\ne0$, pusat juga dapat ditemukan tanpa rotasi dahulu. Geser $x=h+X,y=k+Y$. Koefisien linear baru adalah
+
+```math
+2Ah+Bk+D,\qquad Bh+2Ck+E.
+```
+
+Tetapkan keduanya nol. Sistemnya
+
+```math
+\begin{aligned}
+2Ah+Bk&=-D,\\
+Bh+2Ck&=-E.
+\end{aligned}
+```
+
+Determinannya $4AC-B^2\ne0$, sehingga pusat unik. Kita dapat menyelesaikan sistem ini melalui eliminasi.
+
+Pada pusat, misalkan nilai ruas kiri persamaan awal adalah $Q(h,k)$. Bagian setelah translasi menjadi
+
+```math
+AX^2+BXY+CY^2=-Q(h,k).
+```
+
+Sekarang rotasi menghapus suku silang tanpa menimbulkan suku linear baru.
+
+Contoh:
+
+```math
+5x^2+6xy+5y^2-16x-16y=0.
+```
+
+Sistem pusat $10h+6k=16,6h+10k=16$. Kurangi kedua persamaan: $4h-4k=0$, sehingga $h=k=1$.
+
+Substitusi $(1,1)$ menghasilkan $5+6+5-16-16=-16$. Setelah translasi dan rotasi $\pi/4$, diperoleh
+
+```math
+8U^2+2V^2=16
+\quad\Longleftrightarrow\quad
+\frac{U^2}{2}+\frac{V^2}{8}=1.
+```
+
+Elips berpusat di $(1,1)$ dalam koordinat awal. Setengah sumbu $\sqrt2$ dan $2\sqrt2$ sepanjang arah rotasi.
+
+##### 3.4 Rank satu: parabola atau garis sejajar
+
+Misalkan setelah rotasi dan bila perlu menukar variabel, bentuknya
+
+```math
+\lambda u^2+pu+qv+F=0,\qquad\lambda\ne0.
+```
+
+Lengkapi kuadrat:
+
+```math
+\lambda\left(u+\frac p{2\lambda}\right)^2+
+qv+F-\frac{p^2}{4\lambda}=0.
+```
+
+Jika $q\ne0$, geser $v$ untuk menghapus konstanta:
+
+```math
+U=u+\frac p{2\lambda},\qquad
+V=v+\frac{F-p^2/(4\lambda)}{q}.
+```
+
+Diperoleh
+
+```math
+U^2=-\frac q\lambda V.
+```
+
+Karena $q,\lambda$ bukan nol, koefisiennya bukan nol. Ini parabola dengan puncak di $(U,V)=(0,0)$ dan arah membuka ditentukan oleh tanda $-q/\lambda$.
+
+Pada bentuk $U^2=4p_f V$, fokusnya $(0,p_f)$ dan direktriksnya $V=-p_f$, dengan $p_f=-q/(4\lambda)$. Ini mengikuti definisi fokus–direktriks yang telah diperdalam pada PC 9.1 A. Simbol $p_f$ dibedakan dari koefisien linear $p$.
+
+Jika $q=0$, persamaan tidak membatasi $v$. Kita mendapatkan
+
+```math
+U^2=\frac{p^2/(4\lambda)-F}{\lambda}.
+```
+
+Sesuai tanda ruas kanan, hasilnya dua garis sejajar, satu garis, atau himpunan kosong. Pada kasus satu garis, aljabar sering menyebutnya garis ganda karena ekspresi merupakan kuadrat faktor linear; himpunan titiknya tetap satu garis, tidak mempunyai dua salinan geometris.
+
+Contoh $\left(x+y\right)^2=4(x-y)$. Koefisien $A=C=1,B=2$, diskriminan nol. Pilih rotasi $\pi/4$, sehingga $x+y=\sqrt2 u$, $x-y=-\sqrt2 v$. Persamaan menjadi
+
+```math
+2u^2=-4\sqrt2 v
+\quad\Longleftrightarrow\quad
+u^2=-2\sqrt2 v.
+```
+
+Ini parabola nondegenerat dengan fokus di arah $v$ negatif. Sebaliknya $(x+y)^2=4$ mempunyai bagian kuadrat sama, tetapi kurvanya dua garis sejajar $x+y=\pm2$.
+
+##### 3.5 Rank nol dan persamaan identik
+
+Jika $A=B=C=0$, bentuk asal adalah
+
+```math
+Dx+Ey+F=0.
+```
+
+Jika $D$ atau $E$ bukan nol, hasilnya satu garis lurus. Jika keduanya nol dan $F\ne0$, persamaan mustahil, sehingga tidak ada titik. Jika semua koefisien nol, persamaan $0=0$ benar untuk setiap titik, sehingga himpunan solusi seluruh bidang $\mathbb R^2$.
+
+Ini bukan konik berderajat dua; kita mencatatnya agar algoritma dapat menangani semua koefisien termasuk kasus nol.
+
+Mengalikan seluruh persamaan dengan konstanta bukan nol menjaga himpunan solusi dan tanda diskriminan (karena diskriminan dikalikan kuadrat konstanta). Mengalikannya dengan nol akan mengubahnya menjadi $0=0$ dan umumnya mengubah himpunan solusi menjadi seluruh bidang. Transformasi demikian tidak ekuivalen.
+
+##### 3.6 Panduan klasifikasi dan noncontoh
+
+| Bagian kuadrat | Kondisi sesudah rotasi dan translasi | Himpunan solusi |
+| --- | --- | --- |
+| Rank dua, tanda sama | $K>0$ setelah koefisien dibuat positif | elips/lingkaran |
+| Rank dua, tanda sama | $K=0$ | satu titik |
+| Rank dua, tanda sama | $K<0$ | kosong |
+| Rank dua, tanda berbeda | $K\ne0$ | hiperbola |
+| Rank dua, tanda berbeda | $K=0$ | dua garis berpotongan |
+| Rank satu | koefisien linear arah bebas bukan nol | parabola |
+| Rank satu | koefisien linear bebas nol, ruas kanan kuadrat positif | dua garis sejajar |
+| Rank satu | koefisien linear bebas nol, ruas kanan kuadrat nol | satu garis |
+| Rank satu | koefisien linear bebas nol, ruas kanan kuadrat negatif | kosong |
+| Rank nol | setidaknya satu koefisien linear bukan nol | satu garis |
+| Rank nol | linear nol, konstanta bukan nol | kosong |
+| Rank nol | mutlak semua koefisien nol | seluruh bidang |
+
+Sebagai diagnosis cepat, tiga persamaan $x^2+y^2=1$, $x^2+y^2=0$, $x^2+y^2=-1$ memiliki $\Delta_c=-4$ yang sama. Tetapi hasilnya berturut-turut lingkaran, titik, dan kosong.
+
+Demikian pula $x^2-y^2=1$ hiperbola, sedangkan $x^2-y^2=0$ dua garis, walaupun keduanya mempunyai $\Delta_c=4$. Jadi memakai tanda diskriminan saja untuk menamai kurva merupakan kesalahan.
+
+#### 4. Irisan kerucut dalam ruang tiga dimensi
+
+##### 4.1 Kerucut ganda dan garis pembentuk
+
+Dalam ruang $\mathbb R^3$, pilih sumbu $z$ sebagai sumbu vertikal. Suatu garis yang melalui titik asal dan mempunyai kemiringan positif $c$ terhadap bidang horizontal diputar mengelilingi sumbu $z$. Agar tidak tercampur dengan simbol $C$ koefisien kuadrat, kita memakai $\kappa>0$ untuk kemiringan tersebut.
+
+Permukaan kerucut ganda yang dihasilkan mempunyai persamaan
+
+```math
+z=\pm\kappa\sqrt{x^2+y^2},
+```
+
+atau ekuivalen
+
+```math
+z^2=\kappa^2(x^2+y^2).
+```
+
+Kedua tanda diperlukan karena kerucut mempunyai bagian atas dan bawah. Bagian masing-masing disebut nappe. Kata *nappe* dari bahasa Prancis untuk lapisan atau kain; dalam geometri dipakai untuk salah satu bagian kerucut ganda.
+
+Garis lurus pada permukaan yang melalui puncak disebut garis pembentuk atau generator. Setiap generator membentuk sudut yang sama terhadap sumbu kerucut.
+
+Untuk membayangkan orientasinya, definisikan setengah sudut puncak $\alpha$ sebagai sudut antara generator bagian atas dan sumbu $z$ positif. Maka
+
+```math
+\tan\alpha=1/\kappa,\quad
+\sin\alpha=\frac1{\sqrt{1+\kappa^2}},
+\quad
+\cos\alpha=\frac{\kappa}{\sqrt{1+\kappa^2}}.
+```
+
+Sebuah kerucut yang lebih sempit mempunyai $\alpha$ lebih kecil, atau $\kappa$ lebih besar.
+
+Kita membahas permukaan kerucut tak berhingga. Jika bahan fisik berupa kerucut terpotong atau terbatas, sebagian irisan matematis mungkin terpotong oleh batas bahan tersebut.
+
+##### 4.2 Bentuk bidang pemotong setelah rotasi horizontal
+
+Karena kerucut simetris terhadap rotasi di sekitar sumbu $z$, kita dapat menyelaraskan arah kemiringan bidang pemotong dengan sumbu $x$.
+
+Setelah rotasi demikian, bidang tidak vertikal dapat ditulis
+
+```math
+z=Mx+b.
+```
+
+Di dalam bidang, satu arah sejajar sumbu $y$. Arah kedua adalah $(1,0,M)$ yang mempunyai panjang $\sqrt{1+M^2}$. Gunakan koordinat bidang yang sungguh ortonormal:
+
+```math
+(u,v)\longmapsto
+\left(\frac{u}{\sqrt{1+M^2}},\ v,\
+b+\frac{Mu}{\sqrt{1+M^2}}\right).
+```
+
+Titik asal koordinat bidang ialah $(0,0,b)$. Vektor perubahan per satuan $u$ dan $v$ masing-masing memiliki panjang 1 dan saling tegak lurus. Karena itulah jarak dalam koordinat $(u,v)$ sama dengan jarak Euclidean pada bidang.
+
+Substitusi persamaan kerucut:
+
+```math
+\left(b+\frac{Mu}{\sqrt{1+M^2}}\right)^2
+=\kappa^2\left(\frac{u^2}{1+M^2}+v^2\right).
+```
+
+Setelah mengumpulkan semua suku,
+
+```math
+\frac{\kappa^2-M^2}{1+M^2}\,u^2+\kappa^2v^2
+-\frac{2Mb}{\sqrt{1+M^2}}\,u-b^2=0.
+```
+
+Ini persamaan kuadrat dalam dua koordinat bidang yang baru. Karena tidak ada suku silang, kita dapat langsung memakai klasifikasi §3.
+
+Penting: penguadratan aman di sini karena persamaan permukaan kerucut **ganda** sejak awal memuat tanda plus dan minus. Jika kita hanya mengambil nappe atas, syarat $z\ge0$ masih harus diperiksa setelah penguadratan.
+
+##### 4.3 Bidang yang tidak melewati puncak: $b\ne0$
+
+Misalkan
+
+```math
+a=\frac{\kappa^2-M^2}{1+M^2}.
+```
+
+Jika $a\ne0$, lengkapi kuadrat terhadap $u$. Pusat dalam koordinat bidang berada pada
+
+```math
+u_0=\frac{Mb\sqrt{1+M^2}}{\kappa^2-M^2},
+\qquad v_0=0.
+```
+
+Bentuk terpusat:
+
+```math
+a(u-u_0)^2+\kappa^2v^2
+=\frac{b^2\kappa^2}{\kappa^2-M^2}.
+```
+
+Jika $\lvert M\rvert<\kappa$, maka $a>0$ dan ruas kanan positif. Jadi irisan elips. Kasus horizontal $M=0$ menghasilkan lingkaran berjari-jari $|b|/\kappa$. Jika $M\ne0$, kedua koefisien berbeda dan irisan berupa elips nonlingkaran.
+
+Secara geometris, bidang miring lebih sedikit daripada generator. Dari $z=Mx+b$ dan $z=\pm\kappa\sqrt{x^2+y^2}$, jika $b>0$ irisan hanya berada pada nappe atas: jika $z<0$, maka $b=z-Mx<0$ karena $|Mx|\le |M|\sqrt{x^2+y^2}<\kappa\sqrt{x^2+y^2}=|z|$, kontradiksi. Untuk $b<0$ situasinya dipantulkan.
+
+Jika $\lvert M\rvert>\kappa$, koefisien $a$ negatif dan $\kappa^2$ positif. Ruas kanan negatif, jadi persamaan hiperbola nondegenerat. Dalam bentuk hiperbola terpusat tadi, koordinat $u$ dapat membesar ke kedua arah. Karena $M\ne0$, ketinggian $z=b+Mu/\sqrt{1+M^2}$ dapat menjadi positif atau negatif. Jadi bidang ini sungguh berpotongan dengan kedua nappe.
+
+Jika $\lvert M\rvert=\kappa$, suku $u^2$ hilang. Karena $\kappa>0$ dan $b\ne0$, koefisien linear $u$ tidak nol. Kita memperoleh
+
+```math
+\kappa^2v^2-\frac{2Mb}{\sqrt{1+M^2}}u-b^2=0.
+```
+
+Ini parabola. Secara geometris bidang sejajar dengan salah satu generator kerucut. Untuk $b>0$ nappe bawah tetap tidak mungkin dipotong: jika $z\le0$, maka $z-Mx\le0$. Parabola memotong hanya satu nappe.
+
+##### 4.4 Bidang melalui puncak: $b=0$
+
+Jika $b=0$, persamaan reduksi menjadi
+
+```math
+a u^2+\kappa^2 v^2=0.
+```
+
+Kini hasil berbeda:
+
+- $\lvert M\rvert<\kappa$: kedua koefisien positif, sehingga hanya puncak $(0,0,0)$.
+- $\lvert M\rvert=\kappa$: koefisien $u^2$ nol, sehingga $v=0$. Hasilnya satu garis pembentuk kerucut.
+- $\lvert M\rvert>\kappa$: koefisien berbeda tanda, sehingga dua garis pembentuk berpotongan di puncak.
+
+Inilah kasus degenerat yang harus dibedakan dari irisan tidak melalui puncak. Orientasi bidang saja tidak menentukan apakah kurva nondegenerat.
+
+##### 4.5 Bidang vertikal
+
+Setelah rotasi horizontal, bidang vertikal dapat ditulis $x=d$. Koordinat $(y,z)$ ortonormal pada bidang ini. Persamaan irisan
+
+```math
+z^2-\kappa^2y^2=\kappa^2d^2.
+```
+
+Jika $d\ne0$, hiperbola nondegenerat yang memotong kedua nappe. Jika $d=0$, dua garis $z=\pm\kappa y$ berpotongan di puncak.
+
+Kita tidak mencoba menulis bidang vertikal sebagai $z=Mx+b$ dengan $M$ tak hingga. Koefisien dalam persamaan adalah bilangan real. Bidang vertikal dianalisis sebagai kasus tersendiri.
+
+##### 4.6 Hubungan dengan sudut bidang dan nama konik
+
+Sudut kemiringan bidang terhadap horizontal adalah $\beta=\arctan|M|$ untuk bidang tidak vertikal. Generator membuat sudut $\arctan\kappa=\pi/2-\alpha$ terhadap horizontal.
+
+| Orientasi | Bidang tidak melalui puncak | Bidang melalui puncak |
+| --- | --- | --- |
+| horizontal / $\lvert M\rvert<\kappa$ | lingkaran jika horizontal, selain itu elips | titik |
+| $\lvert M\rvert=\kappa$ | parabola | satu generator |
+| $\lvert M\rvert>\kappa$ atau bidang vertikal | hiperbola | dua generator |
+
+Nama-nama ini berakar pada bahasa Yunani: *elleipsis* (kekurangan atau penghilangan), *parabolē* (perbandingan atau peletakan berdampingan), dan *hyperbolē* (kelebihan atau melampaui). Sejarahnya berkaitan dengan bentuk persamaan konik kuno, bukan hanya kemiringan bidang. R4 Appendix 2 hlm. 82 secara khusus mengingatkan agar hubungan intuitif nama dan orientasi tidak diperlakukan sebagai sejarah lengkap.
+
+##### 4.7 Sebuah pembanding: irisan silinder
+
+Sesuai dengan latihan R4 Appendix 2 hlm. 82–83, perhatikan silinder tegak berjari-jari $\rho>0$ dengan persamaan $x^2+y^2=\rho^2$.
+
+Jika bidang $z=Mx+b$, koordinat ortonormal yang sama memberi
+
+```math
+\frac{u^2}{1+M^2}+v^2=\rho^2.
+```
+
+Ini elips, atau lingkaran jika $M=0$. Sumbu semimayor adalah $\rho\sqrt{1+M^2}$, semiminor $\rho$.
+
+Jika bidang vertikal $x=d$, maka $y^2=\rho^2-d^2$ dan $z$ bebas. Hasilnya dua garis sejajar jika $|d|<\rho$, satu garis jika $|d|=\rho$, dan kosong jika $|d|>\rho$.
+
+Silinder berbeda dari kerucut ganda: bidang vertikal pada kerucut umumnya menghasilkan hiperbola, sedangkan bidang vertikal pada silinder dapat menghasilkan garis-garis sejajar. Kita akan memakai silinder sebagai pengenalan konstruksi bola fokus.
+
+#### 5. Bola Dandelin: pembuktian sifat fokus
+
+##### 5.1 Prinsip dasar panjang ruas menyinggung
+
+Bola Dandelin adalah bola yang menyinggung permukaan kerucut dan bidang pemotong. Nama ini merujuk pada matematikawan yang mengembangkan konstruksi geometris tersebut. Ide utamanya ialah menggunakan dua ruas garis singgung dari satu titik luar bola.
+
+Ambil bola berpusat $O$ dengan jari-jari $r>0$, serta titik luar $P$. Jika garis dari $P$ menyinggung bola di $T$, jari-jari $OT$ tegak lurus garis singgung. Maka segitiga $OPT$ siku-siku di $T$:
+
+```math
+PT^2=PO^2-OT^2=PO^2-r^2.
+```
+
+Ruas kanan hanya bergantung pada $P$, $O$, dan $r$, bukan pada titik singgung tertentu. Jadi dua ruas garis singgung dari $P$ ke bola yang sama memiliki panjang sama.
+
+Ini adalah lemma geometri yang akan kita pakai berulang kali. Kesetaraan panjang berlaku untuk **bola yang sama**, bukan otomatis antara ruas menyinggung dua bola berbeda.
+
+##### 5.2 Pengenalan melalui silinder
+
+Untuk silinder berjari-jari $\rho$ dan bidang $z=Mx+b$ tidak vertikal, dua bola berjari-jari $\rho$ dapat dipasang dengan pusat pada sumbu $z$, masing-masing di satu sisi bidang, sehingga kedua bola menyinggung silinder dan bidang.
+
+Secara eksak, jarak pusat $(0,0,z_i)$ ke bidang adalah $|z_i-b|/\sqrt{1+M^2}$. Jadi pilihan
+
+```math
+z_1=b-\rho\sqrt{1+M^2},
+\qquad
+z_2=b+\rho\sqrt{1+M^2}
+```
+
+membuat kedua bola menyinggung bidang.
+
+Setiap bola juga menyinggung silinder sepanjang lingkaran ekuator pada ketinggian $z_i$. Namai titik singgung bidang $F_1,F_2$. Titik sembarang $P$ pada irisan bidang dan silinder berada pada suatu generator vertikal silinder. Garis generator ini menyinggung kedua bola pada titik $T_1,T_2$ di ekuator.
+
+Dua bola terletak pada sisi berbeda bidang. Maka $P$ berada di antara $T_1,T_2$ sepanjang generator vertikal. Dengan lemma panjang singgung,
+
+```math
+PF_1=PT_1,\qquad PF_2=PT_2.
+```
+
+Sehingga
+
+```math
+PF_1+PF_2=PT_1+PT_2=T_1T_2
+=2\rho\sqrt{1+M^2}.
+```
+
+Jumlah jarak dari setiap titik irisan ke $F_1,F_2$ tetap. Jadi irisan mempunyai sifat fokus elips; bahkan konstanta jumlahnya sama dengan dua kali semimayor yang diperoleh secara aljabar pada §4.7.
+
+Bila bidang horizontal, dua titik singgung berimpit di pusat lingkaran. Jumlah jarak tetap dua kali jari-jari, sesuai lingkaran sebagai kasus elips.
+
+##### 5.3 Keberadaan bola Dandelin pada kerucut
+
+Untuk kerucut dengan setengah sudut $\alpha$ seperti §4.1, pilih bola yang pusatnya pada sumbu $z$, yakni $(0,0,z_i)$ dengan $z_i\ne0$.
+
+Dalam penampang yang melalui sumbu, jarak pusat ke garis generator terdekat adalah $|z_i|\sin\alpha$. Jadi bola berjari-jari
+
+```math
+r_i=|z_i|\sin\alpha
+```
+
+menyinggung permukaan kerucut sepanjang sebuah lingkaran. Titik singgung pada setiap generator merupakan proyeksi tegak lurus pusat ke generator. Karena geometri rotasi, ketinggian lingkaran singgung ialah $z_i\cos^2\alpha$.
+
+Untuk bidang $z=Mx+b$, vektor normal satuan adalah $(-M,0,1)/\sqrt{1+M^2}$. Vektor normal berarti arah tegak lurus bidang. Proyeksi selisih antara pusat bola dan titik $(0,0,b)$ pada arah ini mempunyai besar $|z_i-b|/\sqrt{1+M^2}$, tepat jarak tegak lurus pusat ke bidang. Agar bola juga menyinggung bidang, diperlukan
+
+```math
+|z_i-b|=k|z_i|,
+\quad k=\sin\alpha\sqrt{1+M^2}.
+```
+
+Perhatikan $k<1$ jika $\lvert M\rvert<\kappa$, $k=1$ jika $\lvert M\rvert=\kappa$, dan $k>1$ jika $\lvert M\rvert>\kappa$.
+
+Anggap $b>0$ (jika $b<0$ kita dapat memantulkan ruang secara vertikal). Untuk $k\ne1$, terdapat dua solusi
+
+```math
+z_1=\frac b{1+k},
+\qquad z_2=\frac b{1-k}.
+```
+
+Karena $z_1,z_2$ bukan nol, kedua bola tidak merosot menjadi titik. Untuk $k=1$, hanya solusi terhingga $z_1=b/2$ yang tersisa.
+
+Konstruksi ini membuktikan keberadaan bola, tidak hanya mengandalkan gambar. Bila bidang vertikal $x=d$ dengan $d\ne0$, jarak pusat sepanjang sumbu ke bidang adalah $|d|$. Maka dua bola dapat dipasang dengan pusat $z_i=\pm|d|/\sin\alpha$ dan jari-jari $|d|$.
+
+##### 5.4 Irisan elips: jumlah jarak fokus konstan
+
+Untuk $k<1$, kedua pusat bola berada pada nappe atas. Lebih tepatnya $0<z_1<b<z_2$. Pusat-pusat terletak pada sisi berbeda bidang pemotong $P$; kedua bola juga terletak pada sisi berbeda bidang karena masing-masing menyinggung bidang.
+
+Namai fokus $F_1,F_2$ sebagai titik singgung kedua bola dengan bidang. Ambil titik sembarang $X$ pada irisan kerucut dan bidang. Garis pembentuk yang melalui $X$ menyinggung bola pertama di $T_1$ dan bola kedua di $T_2$.
+
+Titik $T_1$ dan $T_2$ berada pada sisi berbeda bidang atau pada batasnya. Garis pembentuk berpotongan dengan bidang di $X$, sehingga $X$ terletak di antara kedua titik singgung. Dari lemma:
+
+```math
+XF_1=XT_1,\qquad XF_2=XT_2.
+```
+
+Maka
+
+```math
+XF_1+XF_2=XT_1+XT_2=T_1T_2.
+```
+
+Mengapa panjang $T_1T_2$ konstan untuk seluruh generator? Kedua lingkaran singgung berada pada ketinggian tetap $z_1\cos^2\alpha$ dan $z_2\cos^2\alpha$. Setiap generator membuat sudut $\alpha$ dengan sumbu vertikal, sehingga
+
+```math
+T_1T_2=|z_2-z_1|\cos\alpha.
+```
+
+Nilai ini tidak bergantung pada pilihan titik $X$. Maka jumlah jarak dari setiap $X$ ke kedua fokus konstan.
+
+Pembuktian ini memberi sifat definisi fokus elips secara geometris. Klasifikasi aljabar sebelumnya telah menunjukkan bahwa irisan itu seluruh elips, bukan hanya bagian terpilih dari suatu lokus. Kedua sudut pandang saling melengkapi.
+
+##### 5.5 Irisan hiperbola: selisih mutlak jarak konstan
+
+Jika $k>1$, pusat $z_1>0$ dan $z_2<0$. Kedua bola menyinggung kerucut pada nappe yang berbeda. Pusat keduanya berada pada sisi yang sama dari bidang pemotong, karena $z_1-b<0$ dan $z_2-b<0$.
+
+Kasus bidang vertikal juga memiliki sifat ini: kedua pusat berada pada sumbu $z$ yang sama dan satu sisi bidang $x=d$.
+
+Ambil $X$ pada irisan, kemudian perpanjang generator sebagai garis lurus penuh melalui kedua nappe. Garis ini menyinggung kedua bola pada $T_1,T_2$. Kedua titik singgung berada pada sisi yang sama bidang (atau batasnya). Karena $X$ adalah titik perpotongan garis dengan bidang, $X$ berada di luar bagian dalam ruas $T_1T_2$.
+
+Maka selisih mutlak panjang ruas pada garis yang sama adalah
+
+```math
+\big|XT_1-XT_2\big|=T_1T_2.
+```
+
+Gunakan lemma panjang singgung ke masing-masing bola dan ketinggian lingkaran singgung yang tetap:
+
+```math
+|XF_1-XF_2|=T_1T_2
+=|z_2-z_1|\cos\alpha.
+```
+
+Inilah sifat fokus hiperbola: selisih **mutlak** jarak ke kedua fokus konstan.
+
+Tanda selisih bergantung pada cabang mana yang memuat $X$. Tidak boleh mengganti nilai mutlak dengan $XF_1-XF_2$ yang diklaim positif pada kedua cabang.
+
+Perbedaan terhadap kasus elips bukan karena panjang ruas garis singgung berubah aturannya. Lemma sama; yang berubah adalah posisi titik $X$ relatif terhadap $T_1,T_2$. Untuk elips, $X$ di antara, maka jumlah; untuk hiperbola, $X$ di luar, maka selisih mutlak.
+
+##### 5.6 Irisan parabola: fokus dan direktriks
+
+Untuk $k=1$, bidang sejajar satu arah generator dan terdapat satu bola dengan pusat $z_1=b/2$. Namai titik singgung bola dengan bidang sebagai $F_1$. Lingkaran singgung bola dengan kerucut berada pada bidang horizontal dengan ketinggian tertentu $z_t=z_1\cos^2\alpha$.
+
+Perpotongan bidang horizontal $z=z_t$ dengan bidang pemotong adalah suatu garis $\ell$ di bidang pemotong. Karena $|M|=\kappa>0$, kedua bidang tidak sejajar, sehingga garis ini memang ada. Garis $\ell$ akan menjadi direktriks.
+
+Ambil $X$ pada irisan. Generator melalui $X$ menyinggung bola di $T$ dengan ketinggian $z_t$. Dari segitiga sepanjang generator,
+
+```math
+XT=\frac{|z_X-z_t|}{\cos\alpha}.
+```
+
+Menurut lemma panjang singgung, $XF_1=XT$.
+
+Sekarang hitung jarak tegak lurus dalam bidang pemotong dari $X$ ke garis $\ell$. Arah paling curam dalam bidang membuat sudut $\beta$ terhadap horizontal. Garis $\ell$ horizontal, sehingga arah paling curam tegak lurus $\ell$ dalam bidang tersebut. Maka
+
+```math
+d(X,\ell)=\frac{|z_X-z_t|}{\sin\beta}.
+```
+
+Karena bidang sejajar generator, $\beta=\pi/2-\alpha$, sehingga $\sin\beta=\cos\alpha$. Dari dua formula ini,
+
+```math
+XF_1=d(X,\ell).
+```
+
+Ini tepat sifat fokus–direktriks yang mendefinisikan parabola. Kita memperoleh fokus dan direktriks bukan dengan menebak bentuk persamaan, tetapi melalui satu bola yang menyinggung kerucut dan bidang.
+
+##### 5.7 Catatan tentang pembuktian dan sumber
+
+Identitas panjang ruas singgung adalah akibat Pythagoras, bukan asumsi bahwa semua kurva irisan harus mempunyai fokus. Klasifikasi analitik menunjukkan bagaimana persamaan tergantung orientasi dan letak bidang. Konstruksi Dandelin menunjukkan mengapa titik singgung bola menghasilkan fokus.
+
+Dua pendekatan dapat dibandingkan pada kasus sederhana. Untuk irisan horizontal lingkaran, pusat kedua bola berada pada sumbu kerucut dan titik singgung bidang berimpit di pusat lingkaran. Untuk hiperbola, dua fokus berbeda dan kedua nappe dipotong. Untuk parabola, hanya satu bola terhingga dan garis direktriks diperoleh dari bidang lingkaran singgung.
+
+**Kredit sumber.** R4 Michael Spivak, *Calculus*, edisi 4 (2008), Bab 4 hlm. 65–74, khususnya Problem 16 hlm. 72, memberi klasifikasi bentuk kuadrat tanpa suku silang dan kasus degenerat; Appendix 2 hlm. 80–83 menghubungkan kerucut, orientasi bidang, persamaan pada bidang irisan, silinder, dan konstruksi bola untuk sifat fokus elips/hiperbola. Pembuktian eksplisit kasus puncak, rotasi suku silang, keberadaan bola, serta direktriks parabola di sini melengkapi uraian sumber, bukan disalin dari sumber. R7 Courant, Robbins dan Stewart, *What Is Mathematics?* edisi 2, IV §8 hlm. 198–201 (sumber telah diaudit tim): irisan kerucut dan geometri fokus. Sumber PC 9.1 A dan Basic Math tentang persamaan fokus/direktriks dipakai sebagai prasyarat. Etimologi dapat ditelusuri melalui [cone](https://www.etymonline.com/word/cone), [degenerate](https://www.etymonline.com/word/degenerate), [ellipse](https://www.etymonline.com/word/ellipse), [parabola](https://www.etymonline.com/word/parabola), [hyperbola](https://www.etymonline.com/word/hyperbola), serta catatan historis R4 hlm. 82. Uraian, contoh dan latihan berikut disusun ulang secara orisinal.
+
+#### 6. Latihan bertingkat
+
+Untuk setiap klasifikasi, tunjukkan perubahan koordinat dan bentuk akhir. Jangan menjawab hanya dari tanda diskriminan. Bila menghitung masalah kerucut atau bola, tuliskan apakah bidang melewati puncak dan apakah pemotong mempunyai orientasi vertikal.
+
+##### A. Persamaan tanpa suku silang
+
+1. Klasifikasikan $4x^2+9y^2-8x+36y+4=0$ dan cari pusat serta panjang setengah sumbunya.
+2. Klasifikasikan $-4x^2-y^2+8x-6y-13=0$.
+3. Klasifikasikan $2x^2+2y^2+4x-8y+14=0$.
+4. Klasifikasikan $3x^2-12y^2-6x-48y-15=0$; cari pusat, arah membuka, dan asimtot.
+5. Klasifikasikan $x^2-4y^2+2x+16y-15=0$; nyatakan garis-garis jika degenerat.
+6. Klasifikasikan $x^2-8x-6y+10=0$ dan tentukan puncak serta arah buka.
+7. Klasifikasikan $9y^2+18y-27=0$.
+8. Klasifikasikan $2x^2-12x+18=0$.
+9. Klasifikasikan $4y^2+8y+7=0$.
+10. Klasifikasikan $5x-3y+2=0$, $0=6$, dan $0=0$.
+
+##### B. Rotasi, diskriminan, dan pusat
+
+11. Untuk $A=9,B=4,C=6$, hitung $r,\lambda_1,\lambda_2,\Delta_c$.
+12. Untuk $A=1,B=4,C=1$, cari sudut rotasi yang menghilangkan suku silang dan koefisien utama.
+13. Klasifikasikan $5x^2-6xy+5y^2=16$ melalui rotasi. Nyatakan panjang kedua setengah sumbu.
+14. Klasifikasikan $2x^2+8xy+2y^2+12=0$ melalui rotasi. Nyatakan arah pembukaan dalam koordinat baru.
+15. Klasifikasikan $3x^2+6xy+3y^2=0$.
+16. Klasifikasikan $3x^2+6xy+3y^2-6x+6y=0$.
+17. Klasifikasikan $3x^2+6xy+3y^2-12=0$.
+18. Klasifikasikan $3x^2+6xy+3y^2+12=0$.
+19. Tentukan pusat dalam koordinat lama dan klasifikasikan $4x^2+2xy+4y^2-6x-6y+4=0$.
+20. Tentukan pusat dan bentuk standar berotasi dari $4x^2+2xy+4y^2-6x-6y+9/5=0$.
+21. Untuk $Q(x,y)=2x^2-2xy+2y^2$, hitung diskriminan dan tunjukkan dua persamaan dengan bagian kuadrat $Q$ yang tidak mempunyai jenis solusi sama.
+22. Tunjukkan bahwa mengalikan seluruh persamaan dengan konstanta tak nol tidak mengubah klasifikasi, meskipun nilai diskriminan berubah.
+23. Cari semua nilai $k$ sehingga $x^2+2kxy+y^2=1$ merupakan elips, parabola/degenerat tipe rank satu, atau hiperbola. Klasifikasikan kasus $k=\pm1$ secara lengkap.
+24. Buktikan bahwa rotasi $x=cu-sv,y=su+cv$ menjaga jarak dua titik.
+
+##### C. Kerucut dan orientasi bidang
+
+25. Kerucut $z^2=9(x^2+y^2)$ dipotong bidang $z=12$. Tentukan irisan.
+26. Untuk kerucut yang sama, klasifikasikan irisan dengan $z=x+2$ dan tuliskan persamaan dalam koordinat bidang ortonormal.
+27. Klasifikasikan $z=3x+2$ pada kerucut yang sama. Tulis persamaan parabola dalam koordinat ortonormal.
+28. Klasifikasikan $z=4x+2$ pada kerucut yang sama. Tentukan jenis dan arah utama irisan pada koordinat bidang.
+29. Klasifikasikan irisan kerucut $z^2=4(x^2+y^2)$ dengan masing-masing bidang $z=x$, $z=2x$, $z=5x$.
+30. Klasifikasikan irisan kerucut yang sama dengan bidang vertikal $x=3$ dan $x=0$.
+31. Untuk sebuah kerucut dengan $\kappa=2$, apakah bidang $z=-x-4$ memotong nappe atas, bawah, keduanya atau hanya puncak? Jelaskan.
+32. Beri contoh bidang yang tidak melalui puncak dan sejajar salah satu generator dari kerucut $\kappa=4$; sebutkan jenis irisannya.
+33. Silinder $x^2+y^2=16$ dipotong bidang $z=2x+3$. Tentukan kedua setengah sumbu irisan.
+34. Klasifikasikan irisan silinder yang sama dengan bidang $x=1$, $x=4$, dan $x=5$.
+
+##### D. Bola Dandelin dan sifat fokus
+
+35. Sebuah bola berjari-jari 5 memiliki pusat $O$. Titik luar $P$ berjarak 13 dari pusat. Dua garis melalui $P$ menyinggung bola. Tentukan kedua panjang ruas singgung dan jelaskan mengapa sama.
+36. Untuk silinder berjari-jari 3 dan bidang $z=2x+1$, tentukan ketinggian kedua pusat bola singgung serta konstanta jumlah jarak fokus.
+37. Kerucut $\kappa=\sqrt3$ dipotong bidang $z=6$. Tentukan $k$, ketinggian dua pusat bola dan konstanta jumlah jarak fokus.
+38. Kerucut $\kappa=\sqrt3$ dipotong bidang $z=\sqrt3 x+4$. Tentukan $k$, pusat bola Dandelin yang terhingga, jari-jari bola, dan ketinggian lingkaran singgung.
+39. Kerucut yang sama dipotong bidang $z=\sqrt{15}x+6$. Tentukan $k$, ketinggian kedua pusat bola, serta konstanta selisih mutlak jarak fokus.
+40. Untuk kerucut $\kappa=1$ dipotong bidang vertikal $x=2$, tentukan pusat dan jari-jari kedua bola Dandelin serta konstanta selisih fokus.
+41. Jelaskan secara geometris mengapa pada elips titik irisan $X$ berada di antara dua titik singgung generator, sedangkan pada hiperbola $X$ berada di luar ruas antara keduanya.
+42. Pada parabola hasil irisan kerucut, jelaskan mengapa jarak titik $X$ ke fokus sama dengan jaraknya ke direktriks. Tulis dua segitiga/jarak yang dipakai.
+43. Kerucut $z^2=4(x^2+y^2)$ dipotong bidang horizontal $z=8$. Tentukan irisan secara aljabar, kemudian hitung jumlah jarak fokus menggunakan dua bola Dandelin untuk memeriksa kesesuaiannya.
+44. Apakah dua bola Dandelin untuk irisan yang melewati puncak dengan bidang horizontal $z=0$ dapat memiliki jari-jari positif? Jelaskan dengan persamaan singgung.
+
+#### 7. Pembahasan latihan
+
+##### A. Persamaan tanpa suku silang
+
+**1.** Lengkapi kuadrat:
+
+```math
+4(x-1)^2+9(y+2)^2=36.
+```
+
+Hasil elips $ (x-1)^2/9+(y+2)^2/4=1$. Pusat $(1,-2)$ dan setengah sumbu 3, 2.
+
+**2.** Lengkapi kedua kuadrat:
+
+```math
+-4(x-1)^2-(y+3)^2=0.
+```
+
+Hanya titik $(1,-3)$ yang memenuhi, sebab kedua suku takpositif harus nol.
+
+**3.**
+
+```math
+2(x+1)^2+2(y-2)^2=-4.
+```
+
+Tidak ada solusi real karena ruas kiri taknegatif.
+
+**4.**
+
+```math
+3(x-1)^2-12(y+2)^2=-30.
+```
+
+Atur bentuk standar:
+
+```math
+\frac{(y+2)^2}{5/2}-\frac{(x-1)^2}{10}=1.
+```
+
+Hiperbola membuka arah vertikal, pusat $(1,-2)$. Asimtot $y+2=\pm(x-1)/2$.
+
+**5.**
+
+```math
+(x+1)^2-4(y-2)^2=0.
+```
+
+Hasil dua garis berpotongan $x+1=\pm2(y-2)$.
+
+**6.**
+
+```math
+(x-4)^2=6(y+1).
+```
+
+Parabola membuka ke atas, puncak $(4,-1)$.
+
+**7.** $9(y+1)^2=36$ atau $(y+1)^2=4$. Hasil dua garis horizontal $y=1$ dan $y=-3$.
+
+**8.** $2(x-3)^2=0$. Hasil satu garis vertikal $x=3$ (faktor kuadrat, kadang disebut garis ganda).
+
+**9.** $4(y+1)^2=-3$, tidak ada solusi real.
+
+**10.** Persamaan pertama garis $y=(5x+2)/3$. Persamaan kedua kosong. Persamaan ketiga seluruh $\mathbb R^2$.
+
+##### B. Rotasi, diskriminan dan pusat
+
+**11.** $r=\sqrt{(9-6)^2+4^2}=5$. Koefisien utama $(15+5)/2=10$ dan $(15-5)/2=5$. Diskriminan $16-216=-200$, sesuai $-4(10)(5)$.
+
+**12.** $A-C=0,B=4$. Pilih $2\theta=\pi/2$, sehingga $\theta=\pi/4$. Koefisien utama $(2+4)/2=3$, dan $(2-4)/2=-1$.
+
+**13.** Karena $A=C=5,B=-6$, pilih $\theta=-\pi/4$. Koefisien utama 8 dan 2. Bentuk $8u^2+2v^2=16$, atau $u^2/2+v^2/8=1$. Elips dengan setengah sumbu $\sqrt2$ dan $2\sqrt2$.
+
+**14.** Pilih $\theta=\pi/4$. Koefisien utama $(4+8)/2=6$, $(4-8)/2=-2$. Maka $6u^2-2v^2=-12$, atau
+
+```math
+\frac{v^2}{6}-\frac{u^2}{2}=1.
+```
+
+Hiperbola membuka sepanjang arah $v$.
+
+**15.** Persamaan $3(x+y)^2=0$, sehingga $x+y=0$. Ini satu garis. Rotasi $\pi/4$ memberi $6u^2=0$.
+
+**16.** Gunakan $x+y=\sqrt2 u$, $x-y=-\sqrt2 v$ pada rotasi $\pi/4$. Maka $6u^2+6\sqrt2 v=0$, atau
+
+```math
+u^2=-\sqrt2 v.
+```
+
+Parabola membuka arah $v$ negatif.
+
+**17.** $3(x+y)^2=12$, sehingga $x+y=\pm2$. Hasil dua garis sejajar.
+
+**18.** $3(x+y)^2=-12$ mustahil; tidak ada solusi real.
+
+**19.** Pusat menyelesaikan $8h+2k=6,2h+8k=6$. Kurangkan sehingga $h=k$, lalu $h=k=3/5$. Evaluasi bagian lengkap di pusat memberi $Q(h,k)=2/5$.
+
+Setelah translasi, bagian kuadrat harus sama dengan $-2/5$. Karena rotasi memberi koefisien $5,3$ yang positif, tidak ada solusi real. Pusat aljabar yang unik tidak menjamin adanya kurva real.
+
+**20.** Sistem pusat sama, $(3/5,3/5)$. Nilai persamaan pada pusat menjadi $-9/5$. Untuk $A=C=4,B=2$, rotasi $\pi/4$ menghasilkan koefisien utama $5,3$. Maka
+
+```math
+5U^2+3V^2=\frac95
+\quad\Longleftrightarrow\quad
+\frac{U^2}{9/25}+\frac{V^2}{3/5}=1.
+```
+
+Elips berpusat di $(3/5,3/5)$.
+
+**21.** $A=C=2,B=-2$, diskriminan $4-16=-12$. Rotasi $-\pi/4$ memberi koefisien $3,1$, keduanya positif. Jadi $Q=1$ merupakan elips tetapi $Q=-1$ kosong. $Q=0$ merupakan contoh tambahan, satu titik.
+
+**22.** Perkalian dengan konstanta $c\ne0$ ekuivalen dengan pembagian kembali oleh $c$, sehingga himpunan solusi tetap. Bagian kuadrat berubah menjadi $cA,cB,cC$, dan diskriminan baru $c^2(B^2-4AC)$. Tanda tidak berubah karena $c^2>0$.
+
+**23.** Diskriminan $4k^2-4$. Jika $|k|<1$, koefisien utama $1+|k|$ dan $1-|k|$ keduanya positif dan ruas kanan 1 positif, sehingga elips (lingkaran bila $k=0$). Jika $|k|>1$, tanda berbeda dan ruas kanan bukan nol, sehingga hiperbola.
+
+Untuk $k=1$, persamaan $(x+y)^2=1$, dua garis $x+y=\pm1$. Untuk $k=-1$, persamaan $(x-y)^2=1$, dua garis $x-y=\pm1$. Meskipun rank satu, kedua kasus bukan parabola karena tidak ada suku linear pada arah bebas.
+
+**24.** Ambil dua titik dengan selisih $(\Delta u,\Delta v)$. Selisih baru ialah $(c\Delta u-s\Delta v,s\Delta u+c\Delta v)$. Jumlah kuadratnya
+
+```math
+(c^2+s^2)(\Delta u)^2+
+(c^2+s^2)(\Delta v)^2,
+```
+
+karena suku silang saling menghapus. Dengan $c^2+s^2=1$, ini tepat kuadrat jarak asal.
+
+##### C. Kerucut dan orientasi bidang
+
+**25.** Substitusi $z=12$ memberi $144=9(x^2+y^2)$, sehingga lingkaran $x^2+y^2=16$ berjari-jari 4 pada bidang $z=12$.
+
+**26.** $\kappa=3,M=1,b=2$. Karena $\lvert M\rvert<\kappa$ dan $b\ne0$, irisan elips. Dalam koordinat ortonormal bidang:
+
+```math
+4u^2+9v^2-2\sqrt2 u-4=0.
+```
+
+Lengkapi kuadrat untuk melihat bentuknya:
+
+```math
+4\left(u-\frac{\sqrt2}{4}\right)^2+9v^2=\frac92.
+```
+
+**27.** $M=\kappa=3,b=2$. Suku kuadrat $u$ hilang. Persamaan
+
+```math
+9v^2-\frac{12}{\sqrt{10}}u-4=0.
+```
+
+Ini parabola dengan arah buka $u$ positif.
+
+**28.** $M=4,b=2,|M|>\kappa$. Persamaan
+
+```math
+-\frac7{17}u^2+9v^2-\frac{16}{\sqrt{17}}u-4=0.
+```
+
+Pusat dalam koordinat bidang $(u_0,0)$ dengan $u_0=-8\sqrt{17}/7$. Bentuk terpusat
+
+```math
+-\frac7{17}(u-u_0)^2+9v^2=-\frac{36}{7}.
+```
+
+Setelah membalik tanda, arah pembukaannya sepanjang $u$. Irisan hiperbola nondegenerat.
+
+**29.** Semua bidang melewati puncak. Dengan $\kappa=2$, bidang $z=x$ menghasilkan satu titik karena $|M|<2$. Bidang $z=2x$ menghasilkan satu generator karena $|M|=2$. Bidang $z=5x$ menghasilkan dua generator karena $|M|>2$.
+
+**30.** Untuk $x=3$, persamaan irisan $z^2-4y^2=36$, hiperbola. Untuk $x=0$, $z^2-4y^2=0$, sehingga dua garis $z=\pm2y$ pada bidang $x=0$.
+
+**31.** $|M|=1<2$, maka irisan elips. Karena $b=-4<0$, irisan hanya nappe bawah. Jika $z\ge0$ pada kerucut, $z-Mx$ taknegatif, bahkan positif kecuali puncak; tidak mungkin sama dengan $-4$.
+
+**32.** Misalnya $z=4x+1$. Karena $|M|=\kappa=4$ dan $b=1\ne0$, irisan parabola dan tidak melalui puncak.
+
+**33.** Jari-jari silinder 4, kemiringan $M=2$. Setengah sumbu $\rho\sqrt{1+M^2}=4\sqrt5$ dan $\rho=4$.
+
+**34.** Untuk $x=1$, $y^2=15$, menghasilkan garis $y=\pm\sqrt{15}$ dengan $z$ bebas pada bidang $x=1$. Untuk $x=4$, $y=0$ dan $z$ bebas, satu garis. Untuk $x=5$, $y^2=-9$, tidak ada titik.
+
+##### D. Bola Dandelin dan fokus
+
+**35.** Dari Pythagoras panjang ruas singgung $\sqrt{13^2-5^2}=\sqrt{144}=12$. Kedua ruas sama karena hanya bergantung pada jarak ke pusat dan jari-jari.
+
+**36.** $z_1=1-3\sqrt5,z_2=1+3\sqrt5$. Lingkaran ekuator kedua bola memiliki selisih ketinggian $6\sqrt5$, yang menjadi konstanta jumlah jarak fokus.
+
+**37.** $\sin\alpha=1/2$, $\cos\alpha=\sqrt3/2$. Karena $M=0$, $k=1/2$. Pusat $z_1=6/(1+1/2)=4$, $z_2=6/(1-1/2)=12$.
+
+Panjang antara titik singgung pada generator $|12-4|\sqrt3/2=4\sqrt3$. Lingkaran horizontal mempunyai jari-jari $6/\sqrt3=2\sqrt3$, sehingga jumlah dua jarak pusat tepat $4\sqrt3$.
+
+**38.** $k=\sin\alpha\sqrt{1+M^2}=(1/2)\sqrt4=1$. Pusat terhingga $z_1=b/2=2$. Jari-jari $1$. Ketinggian lingkaran singgung $z_t=2\cos^2\alpha=3/2$.
+
+**39.** $k=(1/2)\sqrt{1+15}=2$. Pusat $z_1=6/3=2$, $z_2=6/(-1)=-6$. Konstanta selisih mutlak jarak fokus $|2-(-6)|\sqrt3/2=4\sqrt3$.
+
+**40.** Untuk $\kappa=1$, $\sin\alpha=\cos\alpha=1/\sqrt2$. Bidang vertikal berjarak 2 dari sumbu. Maka pusat berada pada $z_i=\pm2\sqrt2$ dan masing-masing jari-jari 2. Konstanta selisih
+
+```math
+|2\sqrt2-(-2\sqrt2)|\frac1{\sqrt2}=4.
+```
+
+Ini sesuai persamaan hiperbola $z^2-y^2=4$ dalam bidang $x=2$, yang konstanta selisih fokusnya $2a=4$.
+
+**41.** Pada elips, dua pusat bola berada pada sisi berlawanan bidang. Masing-masing bola seluruhnya berada pada setengah ruang sisinya karena menyinggung bidang. Maka kedua titik singgung pada generator juga berada pada sisi berlawanan atau batas, dan perpotongan generator dengan bidang berada di antara keduanya.
+
+Pada hiperbola, dua bola berada pada sisi bidang yang sama, sehingga dua titik singgungnya juga di sisi yang sama atau batas. Titik perpotongan generator terletak di luar ruas itu. Oleh lemma kesamaan ruas singgung, jumlah berlaku pada elips, selisih mutlak pada hiperbola.
+
+**42.** Ruas generator dari $X$ ke titik singgung bola $T$ sama dengan ruas $XF$ pada bidang, karena keduanya menyinggung bola yang sama. Jarak $XT$ ialah $|z_X-z_t|/\cos\alpha$. Jarak tegak lurus dalam bidang dari $X$ ke garis direktriks (perpotongan bidang irisan dengan bidang horizontal lingkaran singgung) adalah $|z_X-z_t|/\sin\beta$. Pada parabola $\beta=\pi/2-\alpha$, sehingga kedua hasil sama.
+
+**43.** Substitusi $z=8$: $x^2+y^2=16$, lingkaran berjari-jari 4. Untuk $\kappa=2$, $\sin\alpha=1/\sqrt5$, $\cos\alpha=2/\sqrt5$. Karena $M=0,b=8$, pusat bola $z_1=8/(1+1/\sqrt5)$, $z_2=8/(1-1/\sqrt5)$. Selisih pusatnya
+
+```math
+z_2-z_1
+=8\frac{2/\sqrt5}{1-1/5}
+=4\sqrt5.
+```
+
+Kalikan dengan $\cos\alpha=2/\sqrt5$ untuk memperoleh 8, sama dengan dua kali jari-jari lingkaran.
+
+**44.** Pada $b=0,M=0$, persamaan singgung $|z_i|=k|z_i|$ dengan $k=\sin\alpha<1$. Maka $z_i=0$, sehingga jari-jari $|z_i|\sin\alpha=0$. Tidak ada dua bola Dandelin positif yang sesuai dengan irisan degenerat titik.
+
+#### 8. Evaluasi penguasaan
+
+1. Klasifikasikan $9x^2+4y^2-36x+8y+31=0$, lalu tentukan pusat dan panjang setengah sumbu jika konik nondegenerat.
+2. Klasifikasikan $x^2-y^2+4x+6y+13=0$ dan tentukan garis jika degenerat.
+3. Tentukan sudut rotasi yang menghilangkan suku silang pada $7x^2+4xy+4y^2=14$, beserta bentuk standar dan setengah sumbunya.
+4. Klasifikasikan $(x-y)^2+6(x+y)-9=0$ melalui rotasi $\theta=-\pi/4$. Tentukan bentuk setelah melengkapi kuadrat.
+5. Buat tiga contoh persamaan dengan $\Delta_c=0$ dan rank satu yang masing-masing menghasilkan parabola, dua garis sejajar, dan kosong. Jelaskan perbedaannya.
+6. Untuk kerucut $z^2=16(x^2+y^2)$, analisis jenis irisan dengan $z=3x+1$, $z=4x+1$, $z=5x+1$, lalu dengan bidang yang sama setelah konstanta 1 diganti 0.
+7. Kerucut $z^2=9(x^2+y^2)$ dipotong bidang vertikal $x=-2$. Tentukan persamaan hiperbola pada bidang itu serta konstanta selisih fokus.
+8. Silinder $x^2+y^2=25$ dipotong bidang $z=(3/4)x+2$. Tentukan dua setengah sumbu elips serta pusat-pusat bola yang menyinggung bidang dan silinder.
+9. Kerucut $\kappa=\sqrt3$ dipotong bidang $z=\sqrt3 x+8$. Hitung pusat dan jari-jari bola Dandelin, serta jelaskan geometri garis direktriksnya.
+10. Buktikan menggunakan lemma garis singgung bahwa dua bola pada sisi berbeda bidang menghasilkan jumlah jarak fokus, tetapi dua bola pada sisi yang sama menghasilkan selisih mutlak. Terangkan mengapa nilai mutlak tidak boleh diabaikan.
+
+#### 9. Solusi evaluasi
+
+**1.** Lengkapi kuadrat:
+
+```math
+9(x-2)^2+4(y+1)^2=9.
+```
+
+Elips berpusat $(2,-1)$, setengah sumbu horizontal 1 dan vertikal $3/2$.
+
+**2.** Setelah melengkapi kuadrat,
+
+```math
+(x+2)^2-(y-3)^2=-18.
+```
+
+Hasilnya hiperbola, bukan degenerat. Bentuk normalisasinya
+
+```math
+\frac{(y-3)^2}{18}-\frac{(x+2)^2}{18}=1.
+```
+
+Pusat $(-2,3)$, membuka arah vertikal. Asimtot $y-3=\pm(x+2)$. Garis-garis asimtot bukan himpunan solusi hiperbola.
+
+**3.** $A-C=3,B=4,r=5$. Pilih sudut $2\theta$ dengan $\cos2\theta=3/5$, $\sin2\theta=4/5$. Jika $\theta$ pada kuadran pertama, identitas setengah sudut memberi $\cos\theta=2/\sqrt5$ dan $\sin\theta=1/\sqrt5$.
+
+Koefisien utama $\lambda_1=(11+5)/2=8,\lambda_2=(11-5)/2=3$. Persamaan $8u^2+3v^2=14$, atau
+
+```math
+\frac{u^2}{7/4}+\frac{v^2}{14/3}=1.
+```
+
+Elips, setengah sumbu $\sqrt7/2$ dan $\sqrt{14/3}$.
+
+**4.** Untuk $\theta=-\pi/4$, substitusi $x=(u+v)/\sqrt2$, $y=(-u+v)/\sqrt2$. Maka $x-y=\sqrt2u$, $x+y=\sqrt2v$. Persamaan tereduksi $2u^2+6\sqrt2v-9=0$. Tidak ada suku linear $u$. Bentuk puncak:
+
+```math
+u^2=-3\sqrt2\left(v-\frac{3}{2\sqrt2}\right).
+```
+
+Parabola membuka arah $v$ negatif.
+
+**5.** Contoh $x^2-y=0$ (parabola), $x^2-1=0$ (dua garis $x=\pm1$), dan $x^2+1=0$ (kosong). Ketiganya mempunyai $A=1,B=C=0$, sehingga diskriminan nol dan rank satu.
+
+Persamaan pertama mempunyai koefisien linear bukan nol pada arah bebas $y$; dua persamaan lain tidak. Pada dua yang tidak memuat $y$, ruas kanan kuadrat masing-masing positif dan negatif.
+
+**6.** $\kappa=4$. Untuk $b=1$, bidang $M=3$ memotong elips, $M=4$ parabola, $M=5$ hiperbola. Untuk $b=0$, orientasi sama tetapi semua bidang melalui puncak. Hasil berturut-turut satu titik, satu generator, dan dua generator berpotongan.
+
+**7.** Dengan $x=-2$, persamaan $z^2-9y^2=36$, atau $z^2/36-y^2/4=1$. Hiperbola berparameter semisumbu transversal $a=6$, sehingga konstanta selisih mutlak fokus $2a=12$.
+
+**8.** $\rho=5,M=3/4$, $\sqrt{1+M^2}=5/4$. Semisumbu $25/4$ dan 5. Pusat bola berada pada sumbu $z$ di ketinggian
+
+```math
+z_1=2-\frac{25}{4}=-\frac{17}{4},
+\qquad
+z_2=2+\frac{25}{4}=\frac{33}{4}.
+```
+
+Kedua bola berjari-jari 5.
+
+**9.** $\sin\alpha=1/2,\cos\alpha=\sqrt3/2$. Dengan $M=\sqrt3$, $k=1$; pusat terhingga pada $z_1=b/2=4$, jari-jari 2. Bidang lingkaran singgung $z_t=z_1\cos^2\alpha=3$. Direktriks adalah irisan bidang $z=3$ dan bidang pemotong $z=\sqrt3 x+8$. Maka direktriks terdiri dari titik dengan $z=3,x=-5/\sqrt3,y$ bebas. Garis tersebut berada dalam bidang parabola dan horizontal.
+
+**10.** Untuk titik irisan $X$, generator menyinggung masing-masing bola di $T_1,T_2$. Lemma memberikan $XF_1=XT_1,XF_2=XT_2$.
+
+Jika bola pada sisi berlawanan bidang, $X$ di antara $T_1,T_2$, sehingga $XF_1+XF_2=T_1T_2$ konstan. Jika bola pada sisi sama, $X$ di luar ruas $T_1T_2$, sehingga $|XF_1-XF_2|=T_1T_2$ konstan. Nilai mutlak diperlukan sebab bergerak ke cabang yang lain dapat menukar fokus mana yang lebih dekat; selisih bertanda akan berubah tanda.
+
+##### Gerbang kesiapan
+
+Anda siap melanjutkan apabila mampu menghapus suku silang dengan rotasi yang menjaga panjang, melengkapi kuadrat dan menangani rank satu tanpa membagi koefisien nol. Diskriminan memberi arah awal klasifikasi, tetapi selalu periksa konstanta hasil translasi dan suku linear pada arah bebas.
+
+Anda juga harus dapat menjelaskan perbedaan irisan bidang yang melalui puncak dengan yang tidak melalui puncak, serta membuktikan sifat fokus melalui ruas-ruas singgung yang sama panjang. Jangan menggunakan keberadaan fokus sebagai asumsi sebelum menjelaskan konstruksinya.
+
+### Bab PC 9.1 C — Koordinat polar, konik, dan kurva berbentuk kelopak
+
+Dalam koordinat Kartesius, kita menentukan titik dengan dua perpindahan: mendatar dan vertikal. Kini kita akan menggunakan arah serta jarak dari pusat. Cara ini sering membuat persamaan lingkaran, spiral, atau konik fokus jauh lebih sederhana.
+
+Namun satu titik dapat mempunyai beberapa pasangan koordinat polar. Pada bab ini kita memakai jari-jari bertanda, sehingga kita harus memperhatikan arah sebenarnya, domain sudut, dan pemeriksaan balik ketika mengubah persamaan.
+
+**Prasyarat:** trigonometri lingkaran satuan, radian, persamaan lingkaran, jarak dua titik, fokus dan direktriks konik, serta konsep citra pemetaan. Semua titik dan bilangan real.
+
+#### 1. Pemetaan dari koordinat polar ke bidang
+
+Ambil pusat $O=(0,0)$ dan arah horizontal positif sebagai acuan sudut. Untuk suatu pasangan bilangan real $(r,\theta)$, definisikan titik
+
+```math
+F(r,\theta)=(r\cos\theta,r\sin\theta).
+```
+
+Besar sudut $\theta$ diukur berlawanan arah jarum jam dari arah horizontal positif jika bernilai positif. Sudut negatif menunjuk arah sebaliknya.
+
+Koordinat $(r,\theta)$ dinamakan **koordinat polar**. Kata polar berkaitan dengan kutub atau titik pusat. Berbeda dari koordinat Kartesius $(x,y)$ yang menentukan perpindahan sepanjang dua sumbu, koordinat polar menentukan arah dan perpindahan bertanda sepanjang arah itu.
+
+Jika $r>0$, titik berada sejauh $r$ dalam arah $\theta$. Jika $r<0$, titik berada sejauh $|r|$ dalam arah yang berlawanan, yaitu $\theta+\pi$. Jika $r=0$, titiknya selalu pusat, berapa pun $\theta$.
+
+Contoh:
+
+```math
+F(2,\pi/3)=(1,\sqrt3).
+```
+
+Sedangkan
+
+```math
+F(-2,\pi/3)=(-1,-\sqrt3).
+```
+
+Jangan menafsirkan jarak fisik yang negatif. Jarak ke pusat selalu
+
+```math
+\rho=\sqrt{x^2+y^2}=|r|.
+```
+
+Kita akan memakai $\rho$ sebagai jarak nonnegatif dan $r$ sebagai koordinat radial bertanda, supaya keduanya tidak tercampur.
+
+##### Banyak pasangan, satu titik
+
+Dari periode sinus dan kosinus,
+
+```math
+F(r,\theta+2k\pi)=F(r,\theta),\qquad k\in\mathbb Z.
+```
+
+Selain itu,
+
+```math
+F(-r,\theta+\pi)=F(r,\theta).
+```
+
+Alasannya, penambahan $\pi$ membalik tanda kedua komponen vektor arah, lalu tanda negatif pada jari-jari membaliknya kembali.
+
+Untuk $r\ne0$, dua pasangan $(r,\theta)$ dan $(s,\phi)$ mewakili titik yang sama tepat ketika salah satu kondisi berikut berlaku:
+
+- $s=r$ dan $\phi=\theta+2k\pi$;
+- $s=-r$ dan $\phi=\theta+(2k+1)\pi$.
+
+Buktinya, kesamaan titik memberi $r^2=s^2$ dari kuadrat jaraknya, sehingga $s=r$ atau $s=-r$. Pada kasus pertama, bagi vektor dengan $r$; kedua sudut mempunyai pasangan sinus-kosinus sama. Pada kasus kedua, pindahkan tanda negatif menjadi tambahan $\pi$ dan gunakan alasan yang sama.
+
+Jika titik adalah pusat, semua pasangan $(0,\theta)$ mewakilinya. Tidak ada arah unik di pusat. Pemetaan $F$ memberi satu titik untuk setiap pasangan, tetapi bukan pemetaan injektif pada seluruh ruang pasangan real.
+
+##### Pilihan koordinat unik
+
+Untuk titik selain pusat, kita dapat menetapkan $\rho>0$ dan $0\le\theta<2\pi$. Ini memilih tepat satu wakil untuk setiap titik nonpusat. Kita tidak memasukkan $2\pi$ bersamaan dengan 0 karena keduanya menuju sinar yang sama.
+
+Jika menghendaki cabang sudut lain, misalnya $-\pi<\theta\le\pi$, pilihan unik juga mungkin. Namun sudut harus berpindah dari ujung satu cabang ke ujung lain ketika titik melintasi sinar pemisah. Pemilihan tersebut tidak membuat pusat memiliki arah unik.
+
+**Kredit:** R4 Michael Spivak, *Calculus*, edisi keempat 2008, Bab 4 Appendix 3, hlm. 84–85, polar, ambiguitas pusat, jari-jari negatif dan konversi; R1 Serge Lang, *Basic Mathematics* (1971), §14.1 hlm. 345–351, pemetaan dan citra, khususnya pemetaan koordinat polar pada latihan 6–7.
+
+#### 2. Konversi Kartesius, kuadran dan jarak
+
+Untuk mengubah polar ke Kartesius kita memakai $x=r\cos\theta$ dan $y=r\sin\theta$. Arah sebaliknya memerlukan pemilihan tanda radius dan cabang sudut.
+
+Untuk $P\ne O$, mulailah dari
+
+```math
+\rho=\sqrt{x^2+y^2}>0,\qquad
+\cos\theta=x/\rho,\qquad \sin\theta=y/\rho.
+```
+
+Kedua rasio menentukan titik lingkaran satuan. Jika $x\ne0$, kita dapat menghitung $\tan\theta=y/x$. Akan tetapi tangen mengulang setiap $\pi$ dan tidak menentukan kuadran. Periksa tanda $x,y$ secara eksplisit.
+
+Contoh $P=(-3,3)$. Jaraknya $\rho=3\sqrt2$. Tangen $-1$, tetapi titik berada di kuadran kedua, jadi sudut dalam $[0,2\pi)$ ialah $3\pi/4$, bukan $-\pi/4$.
+
+Wakil dengan radius negatif diperoleh dengan mengubah sudut $\pi$:
+
+```math
+(-3,3)=F(3\sqrt2,3\pi/4)
+=F(-3\sqrt2,7\pi/4).
+```
+
+Jika $x=0,y>0$, sudut baku $\pi/2$. Jika $x=0,y<0$, sudut baku $3\pi/2$. Jangan membagi dengan $x=0$.
+
+##### Jarak antara dua titik dalam koordinat polar
+
+Misalkan $P=F(r_1,\theta_1)$ dan $Q=F(r_2,\theta_2)$, dengan radius bertanda. Dari rumus jarak Kartesius,
+
+```math
+d^2=(r_1\cos\theta_1-r_2\cos\theta_2)^2
++(r_1\sin\theta_1-r_2\sin\theta_2)^2.
+```
+
+Buka kuadrat, gunakan $\sin^2\theta+\cos^2\theta=1$ dan identitas kosinus selisih. Hasilnya:
+
+```math
+d^2=r_1^2+r_2^2-2r_1r_2\cos(\theta_1-\theta_2).
+```
+
+Untuk radius nonnegatif, ini persis hukum kosinus pada segitiga $OPQ$. Untuk radius negatif, rumus tetap sah sebagai identitas aljabar; arah geometris sinar yang sesungguhnya telah bergeser $\pi$ dan tanda silang menyesuaikan secara otomatis.
+
+Contoh $P=F(-2,0)=(-2,0)$ dan $Q=F(3,\pi/2)=(0,3)$. Suku kosinus silang nol, sehingga $d^2=4+9=13$ dan $d=\sqrt{13}$.
+
+##### Citra himpunan koordinat
+
+Pemetaan polar dapat digunakan untuk sekumpulan pasangan, bukan hanya satu titik.
+
+- Radius tetap $\rho=R>0$, sudut lengkap $[0,2\pi)$, menghasilkan lingkaran pusat $O$ dan radius $R$.
+- Sudut tetap $\theta_0$, $r\in[0,\infty)$, menghasilkan sinar dari pusat.
+- Sudut tetap $\theta_0$, $r\in\mathbb R$, menghasilkan garis melalui pusat.
+- Untuk $0<r_1<r_2$ dan $\alpha\le\theta\le\beta$ dengan $0<\beta-\alpha<2\pi$, gambar dari persegi panjang koordinat $[r_1,r_2]\times[\alpha,\beta]$ menjadi sektor gelang: area antara dua busur dan dua ruas radial.
+
+Jika $r_1=0$, seluruh titik batas radius 0 dipetakan ke pusat. Jika sudut mencakup satu putaran penuh, hasilnya gelang lengkap (annulus), atau cakram jika radius bawah 0. Bentuk tersebut adalah citra di bidang, bukan bentuk persegi panjang awal dalam ruang koordinat polar.
+
+**Kredit:** R4 Appendix 3 hlm. 84–85, problem 1 hlm. 88, rumus jarak dan konversi; R1 §14.1 hlm. 345–351, latihan 6–7 tentang citra garis, persegi panjang koordinat, cakram dan sektor gelang.
+
+#### 3. Kurva polar sebagai himpunan titik, bukan relasi pada radius dan sudut saja
+
+Untuk fungsi radial $r=f(\theta)$, grafik polar adalah himpunan
+
+```math
+\{(f(\theta)\cos\theta,f(\theta)\sin\theta):
+\theta\in S\},
+```
+
+dengan $S$ domain sudut yang dipilih. Ini berbeda dari grafik biasa dengan sumbu mendatar $\theta$ dan sumbu tegak $r$.
+
+Kita menelusuri kurva dengan memilih nilai sudut dan menghitung titik bidang. Dua sudut berbeda dapat menggambar titik yang sama. Selain itu, jika persamaan melibatkan $r$ secara implisit, seperti $r^2=g(\theta)$, kita mengambil semua pasangan real yang memenuhi persamaan dan syarat domain, bukan memilih satu akar tanpa alasan.
+
+##### Uji simetri yang cukup
+
+Misalkan $S=\mathbb R$ dan $r=f(\theta)$.
+
+Jika $f(-\theta)=f(\theta)$, maka penggantian $\theta$ dengan $-\theta$ mencerminkan komponen $y$ dan menjaga $x$. Grafik simetris terhadap sumbu $x$.
+
+Jika $f(-\theta)=-f(\theta)$, titik baru adalah $(-x,y)$; grafik simetris terhadap sumbu $y$. Perhatikan bahwa ini memakai radius bertanda.
+
+Jika $f(\theta+\pi)=f(\theta)$, perubahan $\theta$ sebesar $\pi$ membuat titik menjadi $(-x,-y)$; grafik simetris terhadap pusat.
+
+Syarat-syarat ini cukup untuk simetri masing-masing, bukan satu-satunya cara kurva geometris dapat simetris. Jika domain sudut terbatas, kita juga perlu memastikan bahwa sudut pengganti berada dalam domain atau mempunyai wakil yang sah.
+
+##### Kapan satu penelusuran berulang?
+
+Jika $f(\theta+T)=f(\theta)$, belum tentu titik bidang pada dua sudut tersebut sama. Kita perlu memperhitungkan rotasi arah antara $\theta$ dan $\theta+T$.
+
+Secara khusus, jika $f(\theta+\pi)=-f(\theta)$, maka
+
+```math
+F(f(\theta+\pi),\theta+\pi)
+=F(f(\theta),\theta).
+```
+
+Ini memberikan periode penelusuran $\pi$ walaupun fungsi radial sendiri mungkin berperiode $2\pi$.
+
+Perbedaan antara periode fungsi radial dan periode pemetaan titik sangat penting ketika menghitung kelopak kurva mawar.
+
+**Kredit:** R4 Appendix 3 hlm. 85–86 dan problem 2 hlm. 88, grafik dan syarat simetri; R1 §14.1 hlm. 345–346, grafik sebagai citra pemetaan.
+
+#### 4. Konik dengan fokus di pusat dan direktriks
+
+Ambil fokus $O=(0,0)$ dan direktriks garis $x=d$, dengan $d>0$. Direktriks (*directrix*) adalah garis tetap yang menentukan kondisi jarak suatu konik.
+
+Kita ingin himpunan titik $P=(x,y)$ yang memenuhi
+
+```math
+\rho=e\,|d-x|,\qquad
+\rho=\sqrt{x^2+y^2}.
+```
+
+Parameter $e>0$ adalah eksentrisitas. Ia merupakan rasio jarak ke fokus terhadap jarak ke direktriks.
+
+- $0<e<1$: elips.
+- $e=1$: parabola.
+- $e>1$: hiperbola.
+
+Kita akan menurunkan persamaan polar untuk ketiga jenis dan memeriksa kembali klasifikasi ini dari persamaan Kartesius.
+
+##### Memilih tanda radius yang sesuai
+
+Karena $d>0$ dan $e>0$, titik asal tidak memenuhi kondisi: ruas kiri nol, ruas kanan $ed>0$. Jadi setiap titik konik mempunyai $\rho>0$.
+
+Jika kita bertahan dengan radius nonnegatif $\rho$, persamaan fokus-direktriks ialah
+
+```math
+\rho=e\,|d-\rho\cos\theta|.
+```
+
+Untuk titik di sisi $x<d$, nilai mutlak dapat dibuka sebagai $d-x$. Untuk titik pada sisi $x>d$, tandanya berubah. Kita tidak boleh menghapus nilai mutlak begitu saja.
+
+Gunakan koordinat radial bertanda $r$ yang dipilih menurut kondisi
+
+```math
+r=e(d-x).
+```
+
+Karena $\rho=e|d-x|$, pilihan ini memberikan $|r|=\rho$. Kita selalu dapat memilih sudut $\theta$ sehingga $x=r\cos\theta$ dan $y=r\sin\theta$ sesuai tanda $r$.
+
+Substitusi memberi
+
+```math
+r=e(d-r\cos\theta),
+\qquad
+r(1+e\cos\theta)=ed.
+```
+
+Definisikan $p=ed>0$. Maka persamaan polar
+
+```math
+r=\frac{p}{1+e\cos\theta},
+\qquad 1+e\cos\theta\ne0.
+```
+
+Penyebut tidak boleh nol. Jika nol, identitas sebelumnya akan menuntut $0=p$, bertentangan dengan $p>0$.
+
+##### Pemeriksaan balik: tidak kehilangan cabang konik
+
+Ambil sembarang pasangan yang memenuhi persamaan polar tersebut. Dari persamaan, $r=p-e r\cos\theta=e(d-x)$. Jarak titik ke pusat adalah $|r|$, maka
+
+```math
+\rho=|r|=e|d-x|.
+```
+
+Jadi setiap titik grafik memenuhi definisi fokus-direktriks.
+
+Sebaliknya, dari setiap titik yang memenuhi definisi fokus-direktriks kita sudah bisa memilih radius bertanda $r=e(d-x)$ dan sudut yang sesuai. Karena persamaan kemudian memberi $r(1+e\cos\theta)=p$, penyebut tidak mungkin nol. Jadi titik termasuk grafik polar. Kedua arah terbukti.
+
+Jika direktriks berada pada $y=d$, ganti $x$ dengan $y=r\sin\theta$. Persamaan menjadi $r=p/(1+e\sin\theta)$. Jika direktriks berada pada $x=-d$, kita dapat memiringkan arah acuan sebesar $\pi$, sehingga bentuknya $r=p/(1-e\cos\theta)$. Untuk direktriks dengan arah normal sudut $\phi$, bentuk umumnya $r=p/(1+e\cos(\theta-\phi))$ bila direktriks memenuhi $x\cos\phi+y\sin\phi=d$.
+
+**Kredit:** R4 Appendix 3 hlm. 86–88, bentuk polar fokus, eksentrisitas, hiperbola/parabola dan eliminasi Kartesius. Pada problem 6 hlm. 88, hasil OCR mengenai orientasi garis dan komponen kosinus/sinus tampak tidak selaras. Kita memberikan derivasi eksplisit untuk masing-masing orientasi, bukan menebak diagram.
+
+#### 5. Klasifikasi, parameter konik, dan radius negatif
+
+Dari $r=p-ex$ dan $r^2=x^2+y^2$, kuadratkan:
+
+```math
+x^2+y^2=(p-ex)^2.
+```
+
+Setelah membuka kuadrat,
+
+```math
+(1-e^2)x^2+y^2=p^2-2epx.
+```
+
+Dalam kasus ini penguadratan tidak memperkenalkan titik palsu, karena kedua besaran jarak sejak awal nonnegatif: persamaan kuadrat setara dengan $\sqrt{x^2+y^2}=|p-ex|$. Itu adalah kondisi fokus-direktriks yang kita definisikan.
+
+##### Elips: 0<e<1
+
+Tetapkan $h=1-e^2>0$. Lengkapi kuadrat:
+
+```math
+h\left(x+\frac{ep}{h}\right)^2+y^2=\frac{p^2}{h}.
+```
+
+Bagi kedua ruas dengan $p^2/h$:
+
+```math
+\frac{(x+ep/h)^2}{(p/h)^2}
++\frac{y^2}{p^2/h}=1.
+```
+
+Ini elips berpusat di $(-ep/h,0)$ dengan semisumbu panjang $a=p/(1-e^2)$, semisumbu pendek $b=p/\sqrt{1-e^2}$, dan jarak fokus dari pusat $c=ea$.
+
+Panjang sumbu sebenarnya ialah $2a$ dan $2b$. Parameter $p$ mengendalikan ukuran, sedangkan $e$ mengendalikan perbandingan $b/a=\sqrt{1-e^2}$.
+
+Pada elips, penyebut $1+e\cos\theta$ selalu positif karena $1-e>0$. Radius polar selalu positif untuk semua sudut.
+
+Bila elips didefinisikan dengan jumlah jarak ke dua fokus $2a$, letakkan satu fokus di $(0,0)$ dan fokus lain $(-2c,0)$. Maka
+
+```math
+\rho+\sqrt{(x+2c)^2+y^2}=2a.
+```
+
+Pindahkan $\rho$ ke kanan; kedua ruas nonnegatif. Setelah dikuadratkan, gunakan $\rho^2=x^2+y^2$:
+
+```math
+4a^2-4a\rho=4cx+4c^2.
+```
+
+Dengan $e=c/a$, diperoleh
+
+```math
+\rho=a(1-e^2)-ex.
+```
+
+Ini sama dengan persamaan sebelumnya dengan $p=a(1-e^2)$. Untuk pemeriksaan balik pada elips, dari persamaan polar kita tahu radius maksimum $p/(1-e)=a(1+e)<2a$. Jadi $2a-\rho>0$, dan penguadratan dapat dibalik untuk memperoleh jumlah jarak $2a$.
+
+##### Parabola: e=1
+
+Koefisien kuadrat $x$ menghilang:
+
+```math
+y^2=p^2-2px.
+```
+
+Tulis
+
+```math
+x=\frac p2-\frac{y^2}{2p}.
+```
+
+Puncak berada di $(p/2,0)$; parabola membuka ke kiri. Fokus di $O$ dan direktriks $x=p$.
+
+Penyebut $1+\cos\theta$ nonnegatif dan nol saat $\theta=\pi+2k\pi$. Untuk sudut lain radius positif. Tidak ada titik real berhingga pada arah terlarang; tidak boleh meletakkan nilai radius sembarang di sana.
+
+##### Hiperbola: e>1
+
+Tetapkan $h=e^2-1>0$. Lengkapi kuadrat:
+
+```math
+h\left(x-\frac{ep}{h}\right)^2-y^2=\frac{p^2}{h}.
+```
+
+Maka
+
+```math
+\frac{(x-ep/h)^2}{(p/h)^2}
+-\frac{y^2}{p^2/h}=1.
+```
+
+Ini hiperbola berpusat di $(ep/h,0)$, semisumbu transversal $a=p/(e^2-1)$ dan semisumbu konjugat $b=p/\sqrt{e^2-1}$. Jarak fokus $c=ea$, sehingga salah satu fokus berada di titik asal.
+
+Dalam definisi dua fokus, hiperbola ini mempunyai fokus kedua $(2c,0)$ dan perbedaan mutlak jarak $2a$. Pada cabang kiri, pusat fokus kedua lebih jauh: jarak kedua $d_2=\rho+2a$; penguadratan memberi $\rho=p-ex$. Pada cabang kanan, $\rho=d_2+2a$; hasil penguadratan memberi $\rho=ex-p$. Kedua hubungan digabung dengan radius bertanda $r=p-ex$. Kesetaraan juga mengikuti bentuk Kartesius hiperbola dan definisi fokus yang telah dibuktikan pada bab konik sebelumnya.
+
+Perhatikan penyebut: $1+e\cos\theta$ bisa positif, nol, atau negatif. Sudut dengan penyebut negatif menghasilkan radius negatif, bukan jarak negatif. Radius positif menelusuri cabang dengan $x<d$; radius negatif menelusuri cabang dengan $x>d$. Membatasi radius positif saja akan membuang satu cabang.
+
+Contoh $p=3,e=2$ dan $\theta=\pi$: penyebut $1-2=-1$, jadi $r=-3$. Titiknya $(3,0)$. Direktriksnya $x=d=3/2$, dan jarak ke fokus 3 sama dengan $e|3-3/2|=3$, sehingga sah.
+
+Jika $\theta=0$, radius $r=1$, titik $(1,0)$ juga memenuhi definisi. Kedua titik berada di cabang berbeda. Sudut terlarang adalah $\cos\theta=-1/2$, yaitu $2\pi/3$ dan $4\pi/3$ modulo $2\pi$.
+
+##### Kasus e=0
+
+Dalam keluarga persamaan $r=p/(1+e\cos\theta)$, jika $p>0$ dipertahankan sebagai parameter bebas dan $e=0$, kurva menjadi lingkaran $r=p$.
+
+Namun bila kita mempertahankan definisi $p=ed$ dengan direktriks berhingga tetap, $e=0$ memaksa $p=0$. Kondisi $\rho=0|d-x|$ hanya memberi pusat. Jadi lingkaran $e=0$ adalah perluasan keluarga polar dengan parameter $p$ bebas, bukan konik nondegenerat dengan direktriks finite dan rasio jarak nol.
+
+**Kredit:** R4 Appendix 3 hlm. 86–88, parameter elips dari fokus, formula $a,b$, klasifikasi konik dan problem 5–7. Bukti dua arah, pilihan radius bertanda, serta kasus batas $e=0$ dijelaskan secara eksplisit.
+
+#### 6. Lingkaran, garis dan spiral
+
+##### Lingkaran pusat asal
+
+Jika $r=R$ dengan $R>0$, kita memperoleh seluruh lingkaran berpusat di asal dengan radius $R$ ketika $\theta$ mencakup satu putaran. Persamaan Kartesiusnya $x^2+y^2=R^2$.
+
+Jika $r=-R$, himpunannya tetap lingkaran yang sama, tetapi titik mulai dan arah radial bergeser $\pi$. Jika $r=0$, kurva hanya pusat.
+
+##### Lingkaran yang melalui pusat
+
+Pertimbangkan $r=a\cos\theta$ dengan $a>0$. Kalikan dengan $r$:
+
+```math
+r^2=ar\cos\theta=ax.
+```
+
+Maka
+
+```math
+(x-a/2)^2+y^2=(a/2)^2.
+```
+
+Lingkaran berpusat di $(a/2,0)$ dan radius $a/2$, melalui pusat.
+
+Untuk pemeriksaan balik, ambil titik pada lingkaran yang bukan pusat. Pilih $r=\rho>0$ dan sudut titik tersebut. Karena $\rho^2=ax=a\rho\cos\theta$, kita dapat bagi dengan $\rho>0$ sehingga $\rho=a\cos\theta$. Titik pusat sendiri diperoleh pada $\theta=\pi/2$ karena $r=0$. Jadi persamaan setara sebagai himpunan titik.
+
+Demikian pula $r=a\sin\theta$ menghasilkan $x^2+(y-a/2)^2=(a/2)^2$. Untuk koefisien $a<0$, pusat berpindah ke sisi negatif, radius $|a|/2$.
+
+Perhatikan penelusuran: pada $r=a\cos\theta$, perubahan sudut sebesar $\pi$ membalik tanda radius dan arah sekaligus, sehingga titik yang digambar tetap. Kurva lengkap dapat digambar pada interval sepanjang $\pi$; meneruskan sampai $2\pi$ mengulang lingkaran tersebut.
+
+##### Garis dari sekan
+
+Misalkan $r=a\sec\theta$ dengan $a\ne0$, pada sudut $\cos\theta\ne0$. Maka $r\cos\theta=a$, sehingga $x=a$.
+
+Sebaliknya, semua titik pada garis $x=a$ mempunyai $x\ne0$, sehingga $\cos\theta\ne0$ untuk koordinat radius nonnol yang sah. Pilih radius nonnegatif dan sudut titik, lalu bagi persamaan $r\cos\theta=a$ dengan kosinus.
+
+Jadi grafik polar ini tepat garis vertikal $x=a$. Jika $r=a\csc\theta$, dengan $a\ne0$ dan $\sin\theta\ne0$, hasilnya garis horizontal $y=a$.
+
+##### Spiral Archimedes
+
+Persamaan
+
+```math
+r=k\theta,\qquad k>0
+```
+
+disebut spiral Archimedes. Pada $\theta\ge0$, radius meningkat linear dengan sudut. Setiap kenaikan satu putaran $2\pi$ menambah radius $2k\pi$. Karena itu jarak radial antara dua lilitan berturut-turut tetap.
+
+Untuk $k=1$, beberapa titik:
+
+| $\theta$ | $r$ | $(x,y)$ |
+| --- | --- | --- |
+| 0 | 0 | $(0,0)$ |
+| $\pi/2$ | $\pi/2$ | $(0,\pi/2)$ |
+| $\pi$ | $\pi$ | $(-\pi,0)$ |
+| $3\pi/2$ | $3\pi/2$ | $(0,-3\pi/2)$ |
+| $2\pi$ | $2\pi$ | $(2\pi,0)$ |
+
+Jika sudut negatif juga dimasukkan, radiusnya negatif; arah sebenarnya bergeser $\pi$. Fungsi radial ganjil ($f(-\theta)=-f(\theta)$), maka kurva penuh simetris terhadap sumbu $y$.
+
+Kurva ini tidak berupa satu lingkaran yang berulang, karena jarak $|r|=k|\theta|$ berubah tanpa batas. Kurva spiral lain dapat memakai hubungan radius yang berbeda. Misalnya $r=R e^{k\theta}$ dengan $R,k>0$ mengalikan radius dengan $e^{2k\pi}$ pada setiap putaran, bukan menambah jarak tetap. Ini spiral logaritmik, disebut demikian karena $\ln(r/R)=k\theta$.
+
+**Kredit:** R4 Appendix 3 hlm. 85–86, lingkaran dan spiral Archimedes; problem 3(i)–(ii), 4 hlm. 88, sin dan sekan. Spiral logaritmik merupakan contoh tambahan dari fungsi eksponensial.
+
+#### 7. Kurva mawar: berapa kelopak yang benar-benar berbeda?
+
+Kurva mawar (*rose curve*) mempunyai bentuk
+
+```math
+r=a\cos(n\theta),\qquad a>0,\quad n\in\mathbb Z_{>0}.
+```
+
+Kita ingin mengenali jumlah kelopak geometris, bukan hanya berapa kali fungsi radial berganti tanda.
+
+Radius nol terjadi ketika
+
+```math
+n\theta=\pi/2+k\pi.
+```
+
+Jadi jarak antara dua sudut nol berturut-turut adalah $\pi/n$. Di antara nol-nol tersebut, radius tidak berubah tanda dan kurva berangkat dari asal lalu kembali ke asal.
+
+Puncak besar radius $|r|=a$ terjadi pada $\theta=k\pi/n$. Ini merupakan tengah setiap interval yang terletak di antara dua nol berturut-turut.
+
+##### Kelopak positif dan negatif
+
+Pada interval di mana $r>0$, arah titik adalah arah $\theta$.
+
+Pada interval di mana $r<0$, arah sebenarnya $\theta+\pi$. Dengan demikian bentuk kelopak negatif tidak dibaca dari sudut $\theta$ saja. Kita harus memeriksa apakah arah setelah digeser $\pi$ sama dengan arah kelopak yang sudah digambar.
+
+Untuk $\theta+\pi$,
+
+```math
+f(\theta+\pi)=a\cos(n\theta+n\pi)=(-1)^n f(\theta).
+```
+
+Jika $n$ ganjil, radius berbalik tanda. Arah juga berbalik, maka kedua titik sama. Seluruh kurva dapat ditelusuri pada interval sudut sepanjang $\pi$.
+
+Jika $n$ genap, radius tidak berbalik. Titik menjadi kebalikan geometrisnya, sehingga kelopak pada setengah putaran berikutnya baru (kecuali titik asal).
+
+##### Mengapa jumlah kelopak tepat n atau 2n?
+
+Dalam satu putaran penuh $2\pi$, ada $2n$ interval antara nol berturut-turut. Masing-masing memberi satu kelopak yang berangkat dan kembali ke pusat. Pada bagian dalam setiap interval, radius nonnol; sudut sebenarnya berbeda dari $\theta$ hanya sebesar 0 atau $\pi$ yang tetap sepanjang interval. Karena panjang interval $\pi/n\le\pi$, arah tidak berulang di dalamnya. Maka satu interval tidak menggandakan kelopak di dalam dirinya.
+
+Dua sudut dengan titik nonpusat sama mesti berbeda kelipatan $2\pi$, atau berbeda $\pi$ dengan radius berlawanan tanda. Dalam satu putaran penuh, kemungkinan kedua terjadi tepat ketika $n$ ganjil, menurut identitas di atas.
+
+Oleh karena itu:
+
+- $n$ ganjil: $2n$ interval parameter menggambar setiap kelopak dua kali; ada tepat $n$ kelopak.
+- $n$ genap: tidak ada pasangan interval berbeda yang menggandakan titik nonpusat; ada tepat $2n$ kelopak.
+
+Contoh $r=2\cos(3\theta)$: tiga kelopak. Puncak kelopak positif mengarah pada $0,2\pi/3,4\pi/3$; kelopak negatif menelusuri puncak yang sama setelah perpindahan $\pi$.
+
+Contoh $r=2\cos(2\theta)$: empat kelopak, puncaknya pada arah $0,\pi/2,\pi,3\pi/2$. Dua puncak terakhir tidak otomatis terlihat jika kita hanya memeriksa radius positif.
+
+Untuk $r=a\sin(n\theta)$, gunakan $\sin(n\theta)=\cos(n\theta-\pi/2)$. Kurva diputar sebesar $\pi/(2n)$ dibanding mawar kosinus. Jumlah kelopak tetap sama.
+
+##### Mengganti r dengan nilai mutlak
+
+Jika $r=|a\cos(n\theta)|$, semua radius nonnegatif. Pada satu putaran penuh, terdapat $2n$ interval nol yang masing-masing menggambar kelopak dalam arah interval tersebut.
+
+Untuk $n$ genap, grafiknya sama dengan mawar bertanda: setiap kelopak negatif sudah dapat dipetakan ke kelopak positif yang searah melalui wakil sudut berbeda. Lebih tepat, jika $\cos(n\theta)<0$, titik pada grafik mutlak dapat diperoleh pada grafik bertanda dengan mengganti sudut $\theta$ menjadi $\theta+\pi$, karena radius bertanda tetap negatif dan arah berbalik. Sebaliknya setiap titik bertanda dapat direpresentasikan pada grafik mutlak.
+
+Untuk $n$ ganjil, grafik mutlak mempunyai $2n$ kelopak, sedangkan grafik bertanda hanya $n$. Ia menambahkan kelopak yang sebelumnya dilipat ke arah berlawanan.
+
+##### Konversi Kartesius untuk mawar berkelopak empat
+
+Untuk $r=a\cos(2\theta)$ dan $r\ne0$,
+
+```math
+\cos(2\theta)=\cos^2\theta-\sin^2\theta
+=\frac{x^2-y^2}{r^2}.
+```
+
+Maka $r^3=a(x^2-y^2)$. Kuadratkan dan gunakan $r^2=x^2+y^2$:
+
+```math
+(x^2+y^2)^3=a^2(x^2-y^2)^2.
+```
+
+Pemeriksaan balik: untuk titik nonpusat yang memenuhi persamaan, $\rho^3=|a(x^2-y^2)|$. Pilih $r$ dengan magnitudo $\rho$ dan tanda yang sama dengan $a(x^2-y^2)$, sehingga $r^3=a(x^2-y^2)$. Pilih sudut yang sesuai dengan radius bertanda itu. Membagi dengan $r^2$ mengembalikan persamaan mawar.
+
+Untuk pusat, $r=0$ dapat terjadi pada $\theta=\pi/4+k\pi/2$, sehingga pusat juga termasuk grafik. Tidak ada titik ekstra.
+
+**Kredit:** R4 Appendix 3 problem 3(iii)–(vi), problem 4 hlm. 88, mawar kosinus dan bentuk nilai mutlak. Pembuktian jumlah kelopak umum, periode penelusuran, dan pemeriksaan Cartesius disusun orisinal.
+
+#### 8. Cardioid dan limaçon
+
+Ambil keluarga
+
+```math
+r=a+b\cos\theta,\qquad a>0,\ b>0.
+```
+
+Keluarga ini disebut limaçon (*limaçon*, dari kata Prancis untuk siput). Garis simetrinya sumbu $x$ karena fungsi radial genap. Bentuk dengan sinus dapat diperoleh dengan rotasi seperempat putaran.
+
+Bentuk kurva berubah tergantung perbandingan $a/b$. Kita mulai dari nilai radius minimum dan maksimum: masing-masing $a-b$ dan $a+b$.
+
+##### Cardioid: a=b
+
+Jika $a=b$, persamaan menjadi $r=a(1+\cos\theta)$. Radius tidak negatif, mencapai nol tepat pada $\theta=\pi+2k\pi$. Kurva menyempit ke pusat pada arah tersebut. Bentuk bernama cardioid (*cardioid*, berbentuk hati).
+
+Misalnya $r=2(1+\cos\theta)$: pada 0 nilai 4, pada $\pi/2$ nilai 2, pada $\pi$ nol, pada $3\pi/2$ nilai 2. Keempat posisi dan simetri memberi kerangka sketsa.
+
+Grafik cardioid ini juga diberikan oleh $r=-a+a\cos\theta$. Sebab jika $(r,\theta)$ memenuhi $r=a(1+\cos\theta)$, wakil $(r',\theta')=(-r,\theta+\pi)$ memenuhi $r'=-a+a\cos\theta'$. Sebaliknya transformasi wakil tersebut dapat dibalik.
+
+Kita belum menggunakan diferensial untuk menyatakan sifat garis singgung di pusat; yang dibuktikan adalah radius mencapai nol pada satu arah per putaran dan kurva kembali ke pusat.
+
+##### Limaçon tanpa putaran dalam: a>b
+
+Ketika $a>b$, radius selalu positif. Grafik tidak pernah melalui pusat dan setiap sudut pada satu putaran memberikan arah titik yang unik. Tidak ada simpul yang terjadi karena radius menjadi negatif.
+
+Untuk membedakan apakah ada lekukan di sisi kiri, perhatikan koordinat mendatar
+
+```math
+x(\theta)=(a+b\cos\theta)\cos\theta.
+```
+
+Letakkan $u=\cos\theta$ sehingga $-1\le u\le1$ dan $x=a u+b u^2$. Di sudut $\pi$, $u=-1$, titik di sisi kiri sumbu $x$ mempunyai koordinat $-a+b$.
+
+Selisih koordinat mendatar titik lain terhadap titik ini adalah
+
+```math
+(a u+b u^2)-(-a+b)
+=(u+1)\bigl(a+b(u-1)\bigr).
+```
+
+Jika $b<a<2b$, untuk $u$ yang cukup dekat dengan -1 dari kanan, faktor kedua negatif; faktor pertama positif. Maka terdapat titik berdekatan di atas dan di bawah sumbu $x$ yang lebih jauh ke kiri daripada titik pada sumbu. Ini membuktikan adanya lekukan pada sisi kiri (*dimple*).
+
+Jika $a\ge2b$, faktor kedua nonnegatif untuk semua $u\in[-1,1]$. Tidak ada titik lebih jauh ke kiri daripada titik sumbu tersebut. Pada $a=2b$, selisih menjadi $b(u+1)^2$, tetap nonnegatif. Jadi ambang $a=2b$ benar-benar membedakan ada atau tidaknya lekukan tipe ini. Istilah “cembung” untuk seluruh kurva memerlukan pemeriksaan geometri lebih lanjut; kita belum membuktikan kriteria kelengkungan global.
+
+##### Limaçon dengan putaran dalam: 0<a<b
+
+Sekarang radius minimum $a-b<0$. Ada dua sudut dalam satu putaran yang membuat radius nol, karena $\cos\theta=-a/b$ mempunyai dua solusi berbeda.
+
+Pada interval di antara kedua akar itu sekitar $\pi$, radius negatif. Titik-titiknya dipetakan ke arah berlawanan, membentuk putaran yang lebih kecil. Pada interval sisanya, radius positif membentuk putaran luar. Keduanya bertemu di pusat.
+
+Untuk menunjukkan putaran negatif bukan hanya pengulangan lintasan positif, andaikan titik nonpusat yang sama muncul di dua sudut berbeda dalam satu putaran. Berdasarkan ekuivalensi polar, kedua sudut harus berbeda $\pi$ dan radiusnya berlawanan tanda.
+
+Tetapi
+
+```math
+r(\theta+\pi)=a-b\cos\theta,\qquad
+-r(\theta)=-a-b\cos\theta.
+```
+
+Kedua bilangan itu sama hanya jika $a=0$, padahal $a>0$. Jadi tidak terjadi duplikasi titik nonpusat; dua putaran mempunyai lintasan berbeda.
+
+Contoh $r=1+2\cos\theta$. Radius nol ketika $\cos\theta=-1/2$, sudut $2\pi/3,4\pi/3$. Pada $\theta=0$, radius 3, titik $(3,0)$. Pada $\theta=\pi$, radius -1, titik $(1,0)$ di sisi positif, berada pada putaran dalam.
+
+**Kredit:** R4 Appendix 3 problems 8–9 hlm. 89, cardioid dan contoh limaçon dengan dan tanpa radius negatif. Bukti ambang lekukan dan ketidakduplikasian putaran dirancang dari persamaan koordinat.
+
+#### 9. Mengubah limaçon dan cardioid ke persamaan Kartesius
+
+Mulai dari $r=a+b\cos\theta$. Kalikan dengan $r$:
+
+```math
+r^2=ar+br\cos\theta=ar+bx.
+```
+
+Tuliskan $s=x^2+y^2=r^2$. Maka $s-bx=ar$. Jika kita kuadratkan, diperoleh
+
+```math
+(x^2+y^2-bx)^2=a^2(x^2+y^2).
+```
+
+Persamaan ini benar untuk semua titik pada grafik polar. Tetapi kita harus memeriksa arah sebaliknya.
+
+Untuk sebuah titik nonpusat yang memenuhi persamaan kuadrat, $\rho=\sqrt{s}>0$. Persamaan memberi
+
+```math
+|s-bx|=a\rho.
+```
+
+Pilih radius bertanda $r=(s-bx)/a$. Karena $|r|=\rho$, ada sudut yang mewakili titik dengan radius tersebut. Persamaan $s-bx=ar$ dapat dibagi dengan $r\ne0$ untuk memperoleh
+
+```math
+r=a+b\frac xr=a+b\cos\theta.
+```
+
+Jadi semua titik nonpusat pada persamaan Kartesius tersebut benar-benar ada pada grafik bertanda.
+
+Bagaimana dengan pusat? Persamaan Kartesius selalu menerima $(0,0)$, sebab seluruh sukunya nol. Namun pada persamaan polar $r=a+b\cos\theta$, radius nol hanya mungkin bila $a\le b$. Jika $a>b$, pusat merupakan titik tambahan palsu karena pengalian dengan radius dan langkah pembagian balik tidak sah di nol.
+
+Untuk cardioid $a=b$, asal memang sah; tidak ada titik tambahan. Jika memakai radius nonnegatif saja untuk limaçon $a<b$, persamaan kuadrat dapat menyertakan titik putaran yang hanya terwakili oleh radius negatif. Jadi konvensi radius harus disebut.
+
+Contoh untuk $r=3(1-\sin\theta)$, persamaan sebelum kuadrat dengan radius nonnegatif adalah
+
+```math
+x^2+y^2+3y=3\sqrt{x^2+y^2}.
+```
+
+Persamaan kuadratnya
+
+```math
+(x^2+y^2+3y)^2=9(x^2+y^2).
+```
+
+Jika titik nonpusat memenuhi bentuk kuadrat, tanda negatif di ruas kanan persamaan sebelum kuadrat akan memberi $\rho^2=-3\rho-3y\le0$ karena $y\ge-\rho$. Kontradiksi dengan $\rho>0$. Jadi tanda positif benar, dan pusat juga sah. Ini adalah pemeriksaan balik yang lengkap, bukan hanya eliminasi maju.
+
+**Kredit:** R4 Appendix 3 problem 8 hlm. 89, konversi cardioid dan persamaan Kartesius. Analisis titik tambahan di pusat untuk limaçon umum merupakan pengembangan eksplisit.
+
+#### 10. Lemniscate dan keluarga kurva Cassini
+
+Ambil dua titik tetap $F_1=(-c,0)$ dan $F_2=(c,0)$ dengan $c>0$. Kita mencari himpunan titik $P$ yang hasil kali jaraknya ke kedua fokus merupakan konstanta $q>0$.
+
+```math
+d_1d_2=q.
+```
+
+Inilah keluarga kurva Cassini. Nama Cassini merujuk pada astronom Giovanni Domenico Cassini, yang membahas kurva tersebut dalam sejarah astronomi. Parameter $q$ memiliki satuan panjang kuadrat, karena merupakan hasil kali dua jarak.
+
+Tuliskan $d_1^2=(x+c)^2+y^2$ dan $d_2^2=(x-c)^2+y^2$. Karena jarak nonnegatif, kondisi $d_1d_2=q>0$ setara dengan $d_1^2d_2^2=q^2$.
+
+Dengan $s=x^2+y^2$,
+
+```math
+(s+c^2+2cx)(s+c^2-2cx)=q^2.
+```
+
+Gunakan selisih kuadrat:
+
+```math
+s^2-2c^2(x^2-y^2)+c^4=q^2.
+```
+
+Dalam koordinat polar, $s=r^2$ dan $x^2-y^2=r^2\cos2\theta$, sehingga
+
+```math
+r^4-2c^2 r^2\cos2\theta+c^4=q^2.
+```
+
+Setiap langkah setara karena penguadratan berlaku pada hasil kali jarak nonnegatif dengan target positif. Tidak ada tanda negatif hasil kali jarak yang mungkin terlewat.
+
+##### Kasus khusus: lemniscate
+
+Bila $q=c^2$, persamaan Kartesius menjadi
+
+```math
+(x^2+y^2)^2=2c^2(x^2-y^2).
+```
+
+Pada titik nonpusat, persamaan polar dapat dibagi $r^2$ dan memberi
+
+```math
+r^2=2c^2\cos2\theta.
+```
+
+Ini lemniscate Bernoulli, kurva dengan bentuk menyerupai pita atau angka delapan. Radius real hanya ada bila $\cos2\theta\ge0$.
+
+Jika $\theta$ dekat 0, kosinus 2 sudut positif; lintasan berada di sisi kanan. Jika $\theta$ dekat $\pi$, kondisi sama dan lintasan berada di sisi kiri. Pada arah $\theta=\pi/4,3\pi/4,5\pi/4,7\pi/4$, radius nol dan titiknya pusat.
+
+Perlu memeriksa pusat setelah membagi dengan $r^2$: pada titik pusat, kedua jarak $d_1=d_2=c$, sehingga hasil kalinya $c^2$. Jadi asal memang termasuk kurva dan juga diperoleh dari persamaan $r^2=2c^2\cos2\theta$ pada empat sudut batas.
+
+Puncak horizontal berada pada $x=\pm\sqrt2 c,y=0$. Ini mengikuti $r^2=2c^2$ ketika $\theta=0$ atau $\pi$. Tidak ada titik nonpusat pada sumbu vertikal karena $\cos\pi=-1$.
+
+##### Dua keluarga bentuk lainnya
+
+Untuk mengamati bentuk saat $q\ne c^2$, ambil $z=r^2\ge0$. Persamaan kuadrat dalam $z$ memberi
+
+```math
+z=c^2\cos2\theta
+\ \pm\sqrt{q^2-c^4\sin^2 2\theta}.
+```
+
+Kita hanya menerima akar $z$ real dan nonnegatif.
+
+Jika $q>c^2$, maka $q^2-c^4\sin^2 2\theta$ selalu positif, dan
+
+```math
+q^2-c^4\sin^2 2\theta
+>c^4\cos^2 2\theta.
+```
+
+Akibatnya akar dengan tanda plus selalu positif, dan tanda minus selalu negatif. Untuk setiap arah ada tepat satu jarak positif dari pusat, sehingga penelusuran membentuk satu kurva tertutup yang mengelilingi pusat. Bentuk ini tidak harus elips.
+
+Jika $0<q<c^2$, hasil kali dua akar dari persamaan kuadrat $z$ ialah $c^4-q^2>0$. Agar keduanya positif, jumlah akar $2c^2\cos2\theta$ harus positif. Syarat akar real juga memerlukan $|\sin2\theta|\le q/c^2$.
+
+Gabungan kondisi tersebut membatasi sudut ke dua rentang sekitar arah 0 dan $\pi$. Dalam interior rentang masing-masing tersedia dua jarak positif; pada batas ketika diskriminan nol dua jarak berimpit. Citra pada setiap rentang membentuk satu putaran terpisah. Pusat tidak ikut karena di pusat hasil kali jarak $c^2>q$. Jadi dua putaran terpisah, masing-masing di sekitar satu fokus.
+
+Contoh dengan $c=2$:
+
+- $q=3$ lebih kecil dari $c^2=4$: dua kelompok tertutup terpisah.
+- $q=4$: lemniscate dengan dua putaran yang bertemu di pusat.
+- $q=5$ lebih besar dari 4: satu kelompok tertutup yang mengelilingi pusat.
+
+Dengan demikian, perubahan hasil kali jarak menghasilkan perubahan bentuk kurva. Ini berbeda dari elips yang menggunakan **jumlah** jarak, serta hiperbola yang menggunakan **selisih mutlak** jarak.
+
+**Kredit:** R4 Appendix 3 problem 10 hlm. 89, lemniscate, persamaan Kartesius, hasil kali jarak fokus, dan kasus di sekitar nilai kritis. Klasifikasi dua akar radius kuadrat digunakan untuk memberi alasan lebih eksplisit daripada sketsa.
+
+#### 11. Catatan istilah dan cara mengetahui hasil
+
+- **Polar** berkaitan dengan *pole*, kutub atau pusat.
+- **Radius** berasal dari Latin yang berarti batang atau jari-jari; radius bertanda pada koordinat bukan jarak negatif.
+- **Kartesius** adalah eponim terkait René Descartes; persamaan Kartesius memakai koordinat mendatar dan vertikal.
+- **Direktriks** berkaitan dengan garis yang mengarahkan. Di bab ini sifatnya ditetapkan oleh kondisi rasio jarak.
+- **Eksentrisitas** berasal dari istilah yang terkait penyimpangan dari pusat; definisinya di konik adalah rasio fokus terhadap direktriks.
+- **Spiral** berkaitan dengan bentuk lilitan. Spiral Archimedes dan logaritmik berbeda dalam aturan pertambahan radius.
+- **Cardioid** berasal dari unsur Yunani yang merujuk pada jantung dan bentuk menyerupai. 
+- **Limaçon** berasal dari bahasa Prancis untuk siput.
+- **Lemniscate** berkaitan dengan pita atau simpul berbentuk pita. 
+- **Cassini** adalah nama eponim. Identitas hasil kali jarak menentukan kurvanya, bukan nama tersebut.
+
+Riwayat nama kurva: [MacTutor, Spiral of Archimedes](https://mathshistory.st-andrews.ac.uk/Curves/Spiral/), [Cardioid](https://mathshistory.st-andrews.ac.uk/Curves/Cardioid/), [Limacon of Pascal](https://mathshistory.st-andrews.ac.uk/Curves/Limacon/), [Lemniscate of Bernoulli](https://mathshistory.st-andrews.ac.uk/Curves/Lemniscate/), dan [Cassinian Ovals](https://mathshistory.st-andrews.ac.uk/Curves/Cassinian/).
+
+Sumber leksikal: [polar](https://www.merriam-webster.com/dictionary/polar), [radius](https://www.merriam-webster.com/dictionary/radius), [directrix](https://www.merriam-webster.com/dictionary/directrix), [eccentricity](https://www.merriam-webster.com/dictionary/eccentricity), [spiral](https://www.merriam-webster.com/dictionary/spiral), [cardioid](https://www.merriam-webster.com/dictionary/cardioid), [limacon](https://www.merriam-webster.com/dictionary/limacon), [lemniscate](https://www.merriam-webster.com/dictionary/lemniscate).
+
+Cara mengetahui hasil:
+
+- Konversi berasal dari definisi pemetaan. Kesetaraan dua pasangan diperiksa melalui arah dan jarak.
+- Persamaan polar menentukan citra himpunan pasangan; jumlah pasangan bukan jumlah titik geometris.
+- Klasifikasi konik memakai kondisi jarak dan pelengkapan kuadrat.
+- Eliminasi variabel sering memberikan implikasi maju saja. Pemeriksaan balik, khususnya tanda radius dan titik pusat, diperlukan untuk kesetaraan.
+- Jumlah kelopak dibuktikan dengan interval nol dan kondisi duplikasi titik, bukan hanya pengamatan gambar.
+- Bentuk Cassini dibedakan dari kondisi akar kuadrat radius, sedangkan kelengkungan dan analisis gerak pada kurva akan masuk materi berikutnya.
+
+#### 12. Latihan bertingkat
+
+**Tingkat A — konversi dan citra koordinat.**
+
+1. Ubah $(4,\pi/6)$ dari polar ke Kartesius.
+
+2. Ubah $(-6,\pi/3)$ ke Kartesius.
+
+3. Berikan tiga pasangan polar berbeda untuk titik $(2,0)$.
+
+4. Tentukan wakil polar baku $r>0,0\le\theta<2\pi$ untuk $(-4,-4)$.
+
+5. Tentukan wakil baku untuk $(0,-7)$.
+
+6. Apakah $(0,\pi/6)$ dan $(0,-5\pi/9)$ berbeda titik?
+
+7. Tentukan apakah $(3,\pi/4)$ dan $(-3,5\pi/4)$ mewakili titik yang sama.
+
+8. Tentukan apakah $(2,\pi/3)$ dan $(2,4\pi/3)$ mewakili titik yang sama.
+
+9. Hitung jarak titik polar $(2,0)$ dan $(3,\pi/3)$.
+
+10. Hitung jarak titik $(-2,0)$ dan $(3,\pi/3)$.
+
+11. Deskripsikan citra $1\le r\le3$, $0\le\theta\le\pi/2$.
+
+12. Deskripsikan citra $0\le r\le4$, $0\le\theta<2\pi$.
+
+13. Deskripsikan grafik $r=2$ untuk $\theta\in[0,\pi]$.
+
+14. Fungsi $r=f(\theta)$ ganjil pada seluruh real. Simetri apa yang langsung mengikuti?
+
+**Tingkat B — konik fokus dan direktriks.**
+
+15. Turunkan persamaan polar konik fokus asal, direktriks $x=4$, eksentrisitas $1/2$.
+
+16. Untuk konik latihan 15, hitung pusat dan kedua semisumbu.
+
+17. Untuk fokus asal, direktriks $y=3$ dan $e=1$, tulis persamaan polar dan Kartesius.
+
+18. Tentukan puncak parabola latihan 17 dan arah buka.
+
+19. Tentukan titik yang ditelusuri $r=4/(1+3\cos\theta)$ ketika $\theta=\pi$. Periksa kondisi fokus-direktriks.
+
+20. Cari sudut terlarang dari $r=4/(1+2\cos\theta)$ pada satu putaran $[0,2\pi)$.
+
+21. Ubah $r=3/(1+2\cos\theta)$ ke bentuk Kartesius standar.
+
+22. Untuk hiperbola latihan 21, jelaskan mengapa membatasi $r>0$ membuang cabang.
+
+23. Jika $e=0,p=5$ pada rumus polar $r=p/(1+e\cos\theta)$, kurva apa? Apakah ini berasio fokus-direktriks nol dengan direktriks finite?
+
+24. Konik $r=8/(1+\frac12\cos\theta)$ adalah elips. Cari dua fokus dan semisumbu.
+
+**Tingkat C — lingkaran, spiral, mawar.**
+
+25. Konversikan $r=6\cos\theta$ ke Kartesius dan sebutkan pusat/radius.
+
+26. Konversikan $r=-8\sin\theta$ ke Kartesius.
+
+27. Konversikan $r=5\sec\theta$ ke Kartesius, dan jelaskan arah balik.
+
+28. Konversikan $r=-2\csc\theta$ ke Kartesius.
+
+29. Spiral $r=3\theta$ pada $\theta\ge0$: berapa selisih radial tiap putaran?
+
+30. Untuk spiral $r=2\theta$ dengan sudut negatif diizinkan, cari titik saat $\theta=-\pi/2$.
+
+31. Untuk spiral $r=4e^{\theta/2}$, berapa rasio radius dari satu putaran ke berikutnya?
+
+32. Tentukan jumlah kelopak dan radius puncak $r=3\cos(5\theta)$.
+
+33. Tentukan jumlah kelopak $r=\sin(4\theta)$ dan rotasinya terhadap mawar kosinus dengan n sama.
+
+34. Untuk $r=2\cos(2\theta)$, sebutkan titik puncak kelopak pada bidang.
+
+35. Bandingkan jumlah kelopak $r=|\cos(3\theta)|$ dengan $r=\cos(3\theta)$.
+
+36. Apakah $r=|\cos(4\theta)|$ mempunyai himpunan titik sama dengan $r=\cos(4\theta)$?
+
+37. Konversi $r=3\cos(2\theta)$ ke persamaan Kartesius.
+
+38. Untuk $r=2\cos(2\theta)$, apakah $(0,2)$ memenuhi persamaan bila kita memakai radius bertanda?
+
+**Tingkat D — limaçon dan Cassini.**
+
+39. Klasifikasikan $r=5+5\cos\theta$: nilai radius terbesar/kecil, serta apakah melalui asal.
+
+40. Klasifikasikan $r=3+2\cos\theta$ berdasarkan lekukan yang dibuktikan.
+
+41. Klasifikasikan $r=5+2\cos\theta$ dan jelaskan ambang sisi kiri.
+
+42. Untuk $r=1+3\cos\theta$, jelaskan interval putaran dalam.
+
+43. Pada latihan 42, temukan titik saat $\theta=\pi$.
+
+44. Konversi $r=2+3\cos\theta$ ke Kartesius dan periksa asal.
+
+45. Konversi $r=4+2\cos\theta$ ke Kartesius. Apakah persamaan kuadrat memiliki titik tambahan?
+
+46. Konversi cardioid $r=2(1+\sin\theta)$ ke Kartesius dan periksa tanda akar.
+
+47. Jika fokus Cassini adalah $(-3,0),(3,0)$ dan hasil kali jaraknya 9, tulis persamaan polar dan Kartesius.
+
+48. Pada lemniscate latihan 47, cari titik puncak horizontal dan periksa pusat.
+
+49. Untuk fokus Cassini $(-2,0),(2,0)$ dan hasil kali jarak $q=3$, tentukan persamaan kuadrat dalam $z=r^2$ dan jenis bentuk.
+
+50. Untuk fokus yang sama dengan latihan 49 tetapi $q=6$, jelaskan mengapa ada satu radius positif pada semua arah.
+
+51. Mengapa penguadratan kondisi Cassini $d_1d_2=q>0$ tidak menambah solusi dari $d_1d_2=-q$?
+
+52. Sebutkan perbedaan definisi elips, hiperbola, dan Cassini dari dua fokus.
+
+#### 13. Pembahasan latihan
+
+1. $x=4\sqrt3/2=2\sqrt3$, $y=4/2=2$.
+
+2. $x=-3$, $y=-3\sqrt3$. Radius negatif menunjuk ke kuadran ketiga.
+
+3. Contoh $(2,0),(2,2\pi),(-2,\pi)$. Semua memberi Kartesius $(2,0)$.
+
+4. $r=4\sqrt2$, kuadran ketiga dengan sudut $5\pi/4$.
+
+5. $r=7,\theta=3\pi/2$.
+
+6. Tidak. Radius 0 menghasilkan titik asal untuk semua sudut.
+
+7. Ya, radius berlawanan tanda dan sudut berbeda $\pi$.
+
+8. Tidak. Radius sama dan arah berlawanan; kedua titik merupakan kebalikan terhadap pusat.
+
+9. $d^2=4+9-12(1/2)=7$. Jarak $\sqrt7$.
+
+10. $d^2=4+9-2(-2)(3)(1/2)=19$. Jarak $\sqrt{19}$.
+
+11. Sektor gelang kuadran pertama, antara lingkaran berjari-jari 1 dan 3 serta ruas pada sumbu positif. Kedua batas termasuk.
+
+12. Cakram tertutup dengan radius 4, termasuk pusat dan lingkaran batas.
+
+13. Setengah lingkaran bagian atas, berpusat di asal, termasuk dua ujung.
+
+14. Karena $f(-\theta)=-f(\theta)$, titik pada $-\theta$ menjadi $(-x,y)$. Grafik simetris terhadap sumbu $y$.
+
+15. $p=ed=2$. Persamaan $r=2/(1+\frac12\cos\theta)$, penyebut selalu positif.
+
+16. $h=1-1/4=3/4$. Pusat $(-ep/h,0)=(-4/3,0)$. Semisumbu panjang $p/h=8/3$, pendek $p/\sqrt h=4/\sqrt3$.
+
+17. $p=3$. Polar $r=3/(1+\sin\theta)$ dengan penyebut nonnol. Kartesius $x^2+y^2=(3-y)^2$, jadi $x^2=9-6y$.
+
+18. Dari $y=3/2-x^2/6$, puncak $(0,3/2)$ dan buka ke bawah.
+
+19. $r=4/(1-3)=-2$, sehingga titik $(2,0)$. Direktriks $x=p/e=4/3$. Jarak fokus 2, dan $3|2-4/3|=2$.
+
+20. Penyebut nol iff $\cos\theta=-1/2$, sehingga $2\pi/3,4\pi/3$.
+
+21. $-3x^2+y^2=9-12x$. Susun $3(x-2)^2-y^2=3$, jadi $(x-2)^2-y^2/3=1$.
+
+22. $r=p-ex=3-2x$. Cabang kanan mempunyai $x\ge3>3/2$, jadi $r<0$. Cabang kiri mencakup $x\le1<3/2$, dengan $r>0$.
+
+23. Kurva lingkaran radius 5. Tidak: untuk $p=ed$ dan direktriks finite, $e=0$ memaksa $p=0$; lingkaran radius positif merupakan perluasan keluarga parameter bebas.
+
+24. $a=8/(3/4)=32/3$, $c=ea=16/3$, $b=8/\sqrt{3/4}=16/\sqrt3$. Pusat $(-16/3,0)$, fokus $(0,0)$ dan $(-32/3,0)$.
+
+25. $r^2=6x$. Maka $(x-3)^2+y^2=9$. Pusat $(3,0)$, radius 3.
+
+26. $x^2+y^2=-8y$, sehingga $x^2+(y+4)^2=16$. Pusat $(0,-4)$, radius 4.
+
+27. Persamaan $x=5$, domain $\cos\theta\ne0$. Setiap titik pada garis memiliki $x\ne0$, sehingga radius nonnol dan kosinus nonnol, maka $r=5/\cos\theta$ sah.
+
+28. $r\sin\theta=-2$ memberi $y=-2$. Arah balik valid karena setiap titik garis memiliki $y\ne0$.
+
+29. $r(\theta+2\pi)-r(\theta)=6\pi$.
+
+30. $r=-\pi$, sehingga $x=0$ dan $y=(-\pi)(-1)=\pi$. Titik $(0,\pi)$.
+
+31. $r(\theta+2\pi)/r(\theta)=e^\pi$.
+
+32. $n=5$ ganjil memberi 5 kelopak; besar radius puncak 3.
+
+33. $n=4$ genap memberi 8 kelopak. Karena sinus sama dengan $\cos(4(\theta-\pi/8))$, rotasi $\pi/8$.
+
+34. Puncak pada arah horizontal/vertikal: $(2,0),(0,2),(-2,0),(0,-2)$. Radius bertanda negatif pada sudut $\pi/2$ dan $3\pi/2$ menggambar sisi vertikal berlawanan.
+
+35. Bentuk mutlak memiliki 6 kelopak karena semuanya radial positif; bentuk bertanda hanya 3 karena penelusuran setelah tambahan $\pi$ berulang.
+
+36. Ya. Jika radius bertanda negatif, geser sudut $\pi$ untuk memperoleh wakil dengan radius positif pada bentuk mutlak. Pada bentuk bertanda genap, fungsi radial tidak berubah ketika sudut ditambah $\pi$, sehingga arah balik pun sah.
+
+37. Kalikan dengan $r^2$ untuk memperoleh $r^3=3(x^2-y^2)$ pada nonpusat; kuadratkan: $(x^2+y^2)^3=9(x^2-y^2)^2$. Pusat sah karena mawar melalui pusat.
+
+38. Ya. Ambil $(r,\theta)=(-2,3\pi/2)$; $2\cos(3\pi)=-2$ dan titiknya $(0,2)$.
+
+39. Cardioid karena $a=b=5$. Radius maksimum 10, minimum 0 pada $\theta=\pi$, jadi melalui asal.
+
+40. $b<a<2b$ karena $2<3<4$. Radius positif selalu, tetapi terdapat lekukan pada sisi kiri.
+
+41. $a=5\ge2b=4$. Radius positif dan tidak ada titik yang lebih jauh ke kiri dari titik pada $\theta=\pi$. Tidak mengklaim bukti kelengkungan global.
+
+42. Radius negatif ketika $\cos\theta<-1/3$. Pada satu putaran, intervalnya antara $\alpha=\arccos(-1/3)$ dan $2\pi-\alpha$. Kedua ujung radius nol.
+
+43. $r=1-3=-2$ sehingga titik $(2,0)$, yakni puncak radial negatif yang berada pada sisi positif.
+
+44. $(x^2+y^2-3x)^2=4(x^2+y^2)$. Pusat sah karena $r=0$ terjadi saat $\cos\theta=-2/3$.
+
+45. $(x^2+y^2-2x)^2=16(x^2+y^2)$. Asal memenuhi persamaan kuadrat tetapi tidak memenuhi grafik polar karena radius selalu sekurang-kurangnya 2. Asal harus dibuang.
+
+46. Sebelum kuadrat, $s-2y=2\rho$. Sesudah kuadrat, $(x^2+y^2-2y)^2=4(x^2+y^2)$. Untuk titik nonpusat, tanda negatif memberi $\rho^2=2y-2\rho\le0$, kontradiksi. Asal juga sah.
+
+47. $c=3,q=9=c^2$. Lemniscate $r^2=18\cos2\theta$; Kartesius $(x^2+y^2)^2=18(x^2-y^2)$.
+
+48. Puncak $x=\pm3\sqrt2,y=0$. Kedua fokus berjarak 3 dari pusat, hasil kali 9, jadi pusat sah.
+
+49. $z^2-8\cos2\theta\,z+16=9$, atau $z^2-8\cos2\theta\,z+7=0$. Karena $q=3<4=c^2$, dua putaran terpisah.
+
+50. Akar $z=4\cos2\theta\pm\sqrt{36-16\sin^22\theta}$. Akar kuadrat lebih besar dari $|4\cos2\theta|$, jadi tanda plus memberi $z>0$, tanda minus $z<0$. Satu jarak positif tiap arah; kurva satu putaran mengelilingi pusat.
+
+51. Jarak $d_1,d_2$ nonnegatif, sehingga hasil kalinya nonnegatif. Akar negatif dari persamaan kuadrat mustahil untuk hasil kali jarak. Karena $q>0$, kesetaraan tetap.
+
+52. Elips menetapkan jumlah dua jarak, hiperbola menetapkan selisih mutlak dua jarak, Cassini menetapkan hasil kali dua jarak. Tiga syarat berbeda dapat menghasilkan bentuk geometris berbeda.
+
+#### 14. Evaluasi mandiri
+
+Tulis konvensi radius, domain sudut, dan pemeriksaan balik setiap eliminasi. Ketika diminta mengenali kurva, tunjukkan alasan aljabar serta informasi geometris yang diperoleh.
+
+1. Tentukan koordinat Kartesius $(-4,5\pi/6)$, lalu tulis wakil polar nonnegatif dengan sudut pada $[0,2\pi)$.
+
+2. Tentukan jarak antara titik polar $(-3,\pi/4)$ dan $(5,3\pi/4)$, dengan menggunakan formula jarak bertanda.
+
+3. Fokus di asal, direktriks $x=6$, eksentrisitas $2/3$. Tentukan persamaan polar, pusat dan semisumbu elips, dan jelaskan domain sudut.
+
+4. Untuk fokus asal dan direktriks $x=3$ dengan $e=2$, tulis persamaan polar dan periksa titik pada $\theta=\pi$. Jelaskan domain radius bertanda.
+
+5. Konversikan $r=4\sin\theta$ ke Kartesius dan buktikan arah balik termasuk pusat.
+
+6. Bandingkan himpunan kelopak $r=\cos(6\theta)$, $r=\cos(7\theta)$ dan $r=|\cos(7\theta)|$. Jelaskan periode penelusuran dua bentuk bertanda.
+
+7. Tentukan apakah $r=5+3\cos\theta$ mempunyai lekukan pada sisi kiri. Gunakan selisih koordinat, bukan gambar saja.
+
+8. Ubah $r=3+2\cos\theta$ ke Kartesius, lalu tentukan apakah asal harus dikeluarkan.
+
+9. Dua fokus Cassini berjarak 8 (berada di $(-4,0),(4,0)$) dan hasil kali jaraknya $q=16$. Turunkan persamaan lemniscate Kartesius, radius polar maksimum, dan titik pertemuan dengan sumbu vertikal.
+
+10. Untuk fokus Cassini $(-4,0),(4,0)$ dan $q=20$, buktikan satu radius kuadrat positif untuk setiap arah dan jelaskan bentuknya; bandingkan dengan q=10.
+
+#### 15. Pembahasan evaluasi dan audit sumber
+
+1. $x=(-4)(-\sqrt3/2)=2\sqrt3$, $y=(-4)(1/2)=-2$. Wakil radius positif 4 dan sudut $5\pi/6+\pi=11\pi/6$.
+
+2. Selisih sudut $-\pi/2$ dengan kosinus nol. $d^2=9+25=34$, jadi $d=\sqrt{34}$.
+
+3. $p=4$, sehingga $r=4/(1+\frac23\cos\theta)$. Karena $1-e>0$, penyebut tidak nol pada seluruh real. Pusat $(-ep/(1-e^2),0)=(-24/5,0)$; semisumbu panjang $a=36/5$, pendek $b=12/\sqrt5$.
+
+4. $p=6$, rumus $r=6/(1+2\cos\theta)$ dengan larangan $\cos\theta=-1/2$. Saat $\theta=\pi$, $r=-6$ dan titik $(6,0)$. Jarak asal 6, jarak direktriks 3, jadi rasio benar 2. Radius negatif diperlukan untuk cabang di sisi kanan direktriks.
+
+5. $r^2=4y$, jadi $x^2+(y-2)^2=4$. Jika titik bukan asal, pilih $r=\rho>0$; bagi $r^2=4r\sin\theta$ dengan $r$ untuk mendapatkan persamaan polar. Jika asal, pilih $\theta=0$ sehingga radius nol. Jadi seluruh lingkaran dan hanya lingkaran itu.
+
+6. Untuk n genap 6 ada 12 kelopak dan penelusuran baru selesai setelah $2\pi$, karena penambahan $\pi$ tidak membalik radius. Untuk n ganjil 7 ada 7 kelopak dan penelusuran berulang setelah $\pi$. Bentuk mutlak 7 memiliki 14 kelopak karena radius selalu nonnegatif dan semua rentang sudut berbeda menghasilkan kelopak dalam arah tersebut.
+
+7. $b<a<2b$ karena $3<5<6$. Tuliskan $u=\cos\theta$. Selisih terhadap titik kiri sumbu adalah $(u+1)(5+3(u-1))=(u+1)(2+3u)$. Untuk $u>-1$ cukup dekat -1, faktor kedua negatif sehingga terdapat titik lebih kiri dari titik sumbu. Ini lekukan tipe yang dibuktikan.
+
+8. Persamaan $(x^2+y^2-2x)^2=9(x^2+y^2)$. Semua titik nonpusat memiliki wakil radius bertanda sah melalui pilihan $r=(s-2x)/3$. Asal memenuhi persamaan kuadrat tetapi radius polar paling kecil 1, jadi asal harus dikeluarkan.
+
+9. $c=4$, $q=c^2$. Jadi $(x^2+y^2)^2=32(x^2-y^2)$, dan $r^2=32\cos2\theta$ pada sudut yang sah. Radius maksimum $\sqrt{32}=4\sqrt2$. Pada sumbu vertikal $x=0$, persamaan memberi $y^4=-32y^2$, sehingga hanya $y=0$.
+
+10. Untuk $q=20>16$, akar $z=16\cos2\theta\pm\sqrt{400-256\sin^22\theta}$. Akar kuadrat selalu melebihi $|16\cos2\theta|$. Maka tepat satu akar positif pada setiap arah, kurva tertutup mengelilingi pusat. Untuk $q=10<16$, syarat diskriminan real serta jumlah akar positif membatasi arah ke sekitar 0 dan $\pi$, dan dua akar positif menyatu di ujung masing-masing rentang; dua putaran terpisah.
+
+##### Audit cakupan dan sumber
+
+- **PC09.08:** Bagian 1–3 memuat pemetaan polar bertanda, ekuivalensi lengkap dan nonkeunikan pusat, wakil baku dan kuadran, jarak bertanda, citra sektor/gelang, grafik polar sebagai himpunan titik, simetri dan periode penelusuran.
+- **PC09.09:** Bagian 4–5 memuat persamaan fokus-direktriks dengan eksentrisitas, nilai mutlak dan pilihan tanda untuk dua cabang, pembuktian dua arah, orientasi direktriks, penyebut terlarang, klasifikasi dari Kartesius, parameter semisumbu/fokus, koneksi definisi dua fokus, serta kasus batas lingkaran.
+- **PC09.10:** Bagian 6–7 memuat lingkaran pusat asal/yang melalui asal, garis sekan/kosekan, spiral Archimedes/logaritmik, simetri, periode penelusuran, mawar sin/kos beserta jumlah kelopak ganjil/genap, nilai mutlak, dan konversi mawar berkelopak empat dengan pemeriksaan balik.
+- **PC09.11:** Bagian 8–10 memuat cardioid dan ekuivalensi bentuk radius negatif, limaçon dengan dan tanpa putaran dalam, bukti ambang lekukan, pembatasan klaim cembung, konversi Kartesius dan titik ekstra pusat, lemniscate/Cassini dengan hasil kali jarak, persamaan polar/Kartesius, serta klasifikasi radius kuadrat.
+- **Bukti sumber:** R4 Bab 4 Appendix 3 hlm. 84–89 (PDF Library 103–108) dan seluruh bagian aktual termasuk problems 1–10 dibaca ulang; R1 §14.1 hlm. 345–351 (PDF 361–367) dibaca ulang. Pada R4 problem 6, teks OCR mengenai orientasi direktriks dan komponen kosinus/sinus kurang selaras; derivasi mandiri memakai orientasi yang disebut secara eksplisit. Istilah semisumbu $a,b$ dibedakan dari panjang penuh sumbu. Seluruh contoh/latihan asli dan pembuktian kelopak, lekukan, radius bertanda, pemeriksaan balik, dan klasifikasi Cassini dibuat untuk bab ini.
+- Terdapat 52 latihan dan 10 evaluasi dengan pembahasan terpisah. Persamaan parametrik umum, arah dan kecepatan lintasan, kelengkungan, serta kalkulus kurva akan dibahas pada unit lanjutan.
+
+### Bab PC 9.1 D — Kurva parametrik, beberapa variabel, dan pemetaan proyektif
+
+> **Pertanyaan utama:** jika kurva merupakan kumpulan titik, bagaimana kita mencatat arah penelusuran, dan bagaimana kita mengubah koordinat tanpa kehilangan informasi tentang domain?
+
+Di PC 9 A–C, kita mendeskripsikan konik dan kurva polar melalui persamaan atau lokus. Persamaan dapat menjawab pertanyaan apakah sebuah titik berada pada kurva. Namun, persamaan itu belum tentu menjawab kapan suatu titik dicapai, bagaimana kurva ditelusuri, atau berapa kali suatu titik dikunjungi.
+
+Kita akan membedakan jejak geometris dari pemetaan itu sendiri. Kita juga memperluas pengertian fungsi ke beberapa variabel, kemudian menyelidiki transformasi proyektif dan inversi lingkaran. Semua langkah tetap memakai geometri, aljabar, dan konsep pemetaan yang telah dikembangkan.
+
+#### 1. Kurva sebagai citra pemetaan
+
+**Parameter** adalah peubah yang mengatur posisi pada kurva; dari Yunani *para* (di samping) dan *metron* (ukuran). **Parametrisasi** memberikan koordinat titik sebagai fungsi parameter.
+
+Misalkan I adalah sebuah interval real dan
+
+```math
+\gamma:I\to\mathbb R^2,\qquad
+\gamma(t)=(x(t),y(t)).
+```
+
+Satu nilai t menghasilkan tepat satu pasangan koordinat. Himpunan seluruh hasilnya
+
+```math
+\gamma(I)=\{\gamma(t):t\in I\}
+```
+
+disebut citra pemetaan. Untuk kurva, kita menyebut himpunan titik ini jejak atau lintasan geometris.
+
+Jejak dan pemetaan tidak selalu dapat dipertukarkan. Dua aturan waktu berbeda dapat menghasilkan himpunan titik yang persis sama.
+
+##### 1.1 Garis, sinar, ruas
+
+Pilih titik awal P=(2,-1) dan vektor arah A=(3,4). Aturan
+
+```math
+\gamma(t)=P+tA=(2+3t,-1+4t)
+```
+
+memberi titik pada garis melalui P berarah A.
+
+Jika $I=\mathbb R$, seluruh garis tercapai. Jika $I=[0,\infty)$, hanya sinar dari P ke arah A. Jika $I=[0,1]$, jejaknya ruas yang berujung P dan P+A=(5,3).
+
+Persamaan garis tanpa batas parameter dapat diperoleh dengan menghapus t:
+
+```math
+t=\frac{x-2}{3},\qquad
+y=-1+\frac43(x-2).
+```
+
+Untuk parameter $0\le t\le1$, tambahkan syarat $2\le x\le5$. Tanpa syarat ini kita secara tidak sengaja memperluas jejak menjadi seluruh garis.
+
+Jika A=0, semua t menghasilkan P. Pemetaan konstan ini tidak menelusuri sebuah garis. Pada interval yang hanya memuat satu parameter, jejaknya juga hanya satu titik.
+
+##### 1.2 Elips dan orientasi
+
+Perhatikan
+
+```math
+\gamma(t)=(5\cos t,3\sin t),
+\qquad 0\le t\le2\pi.
+```
+
+Setiap titik hasil memenuhi
+
+```math
+\frac{x^2}{25}+\frac{y^2}{9}=1.
+```
+
+Ini diperoleh dari identitas kuadrat trigonometri.
+
+Arah sebaliknya juga perlu dibuktikan. Jika sebuah titik memenuhi persamaan elips, koordinat $(x/5,y/3)$ berada pada lingkaran satuan. Ada sudut t sehingga kosinus dan sinusnya tepat kedua koordinat itu; maka titik berada pada citra $\gamma$.
+
+Jejaknya seluruh elips. Pada t=0 titik mulai di (5,0), lalu melalui (0,3),(-5,0),(0,-3), dan kembali ke (5,0).
+
+Pemetaan yang memakai t antara 0 dan $4\pi$ melewati elips dua kali. Pemetaan $\widetilde\gamma(t)=(5\cos t,-3\sin t)$ untuk satu putaran mempunyai citra sama, tetapi arah berlawanan.
+
+Jika hanya interval $[0,\pi/2]$ diberikan, jejaknya seperempat elips di kuadran I.
+
+##### 1.3 Hapus parameter secara hati-hati
+
+Misalkan
+
+```math
+\gamma(t)=(t^2,t^3),\qquad t\in\mathbb R.
+```
+
+Setiap titik hasil memenuhi
+
+```math
+y^2=x^3.
+```
+
+Untuk membuktikan arah sebaliknya, biarkan titik (x,y) memenuhi persamaan. Karena $y^2\ge0$, harus $x\ge0$. Jika x=0, y=0 dan pilih t=0. Jika x>0, pilih $t=y/x$. Maka
+
+```math
+t^2=\frac{y^2}{x^2}=x,
+\qquad t^3=t\cdot t^2=y.
+```
+
+Jadi seluruh lokus $y^2=x^3$ memang citra $\gamma$.
+
+Apabila kita membatasi t≥0, citra hanya bagian y≥0 dari lokus tersebut. Jika kita menggunakan interval $[-1,1]$, tambahkan batas $0\le x\le1$ dan pencocokan tanda y.
+
+Contoh lain:
+
+```math
+\rho(t)=(t^4,t^8),\qquad t\in\mathbb R.
+```
+
+Semua hasil memenuhi $y=x^2$ dan $x\ge0$. Untuk setiap x≥0, ada t real dengan $t^4=x$. Maka jejaknya hanya bagian kanan parabola. Menulis $y=x^2$ tanpa syarat x≥0 akan menambah titik yang tidak dicapai.
+
+##### 1.4 Arah, pengulangan, dan parameter baru
+
+Ambil dua pemetaan dari interval yang sama $[0,1]$:
+
+```math
+\alpha(t)=(t,2t),\qquad
+\beta(t)=(t^2,2t^2).
+```
+
+Karena $t^2$ mengambil semua nilai di [0,1], jejaknya ruas sama. Keduanya berawal di (0,0) dan berakhir di (1,2). Namun, pada t=1/2, posisi $\alpha$ adalah (1/2,1) sementara posisi $\beta$ adalah (1/4,1/2).
+
+Dengan demikian aturan parameter berbeda, meskipun lintasan dan arah sama.
+
+Definisikan
+
+```math
+\eta(t)=\alpha(1-t).
+```
+
+Jejak tetap sama, sekarang arah terbalik. Jika kita memakai fungsi parameter $h(t)$ yang naik lalu turun, titik dapat dikunjungi ulang. Ini adalah gagasan **reparametrisasi**: menuliskan pemetaan yang sama atau citra sama dengan aturan parameter baru, dengan perhatian khusus pada domain dan cara penelusuran.
+
+Pemetaan berparameter tidak otomatis injektif. Contoh lingkaran kembali ke titik awal pada akhir putaran. Pada parameter satu putaran dengan interval $[0,2\pi)$, justru setiap titik lingkaran dicapai tepat sekali.
+
+#### 2. Waktu, perpindahan dan laju rata-rata
+
+Jika t mewakili waktu, koordinat menggambarkan posisi. **Perpindahan** antara dua waktu adalah vektor selisih posisi.
+
+```math
+\Delta P=\gamma(t_2)-\gamma(t_1).
+```
+
+Kecepatan rata-rata berbentuk vektor
+
+```math
+\overline v=\frac{\gamma(t_2)-\gamma(t_1)}{t_2-t_1},
+\qquad t_2>t_1.
+```
+
+Magnitudo vektor tersebut adalah jarak lurus antara posisi awal dan akhir dibagi selang waktu. Ini berbeda dari panjang perjalanan di sepanjang lintasan dibagi waktu. Yang kedua disebut kelajuan rata-rata.
+
+Sebagai contoh, sebuah demonstrasi ideal titik bergerak menurut
+
+```math
+\gamma(t)=(3t,12-t^2),
+\qquad 0\le t\le\sqrt{12}.
+```
+
+Satuan posisi meter; t dalam detik. Kita tidak menyatakan bahwa rumus ini berasal dari dinamika tertentu; ia diberikan sebagai aturan gerak untuk belajar membaca parameter.
+
+Pada t=1, posisi (3,11); pada t=3, posisi (9,3). Perpindahan (6,-8) meter, sehingga vektor rata-rata (3,-4) meter per detik, dan magnitudonya 5 meter per detik.
+
+Jejak memenuhi $y=12-x^2/9$ dengan $0\le x\le3\sqrt{12}$. Tanpa batas ini kita tidak dapat menyimpulkan semua titik parabola dikunjungi.
+
+Pada lintasan berulang, perpindahan bisa nol meskipun panjang lintasan positif. Sebuah putaran lingkaran berjari-jari r total panjangnya $2\pi r$. Jika dilalui dalam durasi T, kelajuan rata-rata $2\pi r/T$, sedangkan vektor kecepatan rata-rata nol.
+
+Laju sesaat membutuhkan analisis perubahan dalam selang yang semakin kecil. Kita belum memperkenalkan turunan, sehingga tidak akan mengklaim rumus kecepatan sesaat berdasarkan pembagian langsung oleh selang nol.
+
+#### 3. Pemetaan dengan beberapa variabel
+
+Sebuah pemetaan umum dapat menerima satu angka, pasangan, atau lebih banyak koordinat. Dalam notasi,
+
+```math
+F:D\subseteq\mathbb R^n\to\mathbb R^m.
+```
+
+Di sini n adalah jumlah koordinat input, dan m jumlah koordinat keluaran. Bila m=1, keluaran disebut skalar. Bila m>1, keluaran terdiri dari beberapa koordinat.
+
+Kata skalar berhubungan dengan Latin *scala*, tangga atau skala. Dalam konteks ini, skalar berarti satu nilai bilangan, bukan vektor berkomponen beberapa.
+
+Misalkan
+
+```math
+F(x,y)=\sqrt{9-x^2-y^2}.
+```
+
+Dua input menentukan tepat satu keluaran, dengan syarat bagian dalam akar tidak negatif. Domain adalah cakram tertutup $x^2+y^2\le9$. Citra $[0,3]$, sebab jarak dari asal dapat mengambil semua nilai antara 0 dan 3. Contohnya, $F(0,0)=3$ dan $F(3,0)=0$.
+
+##### 3.1 Grafik, irisan, dan himpunan level
+
+Grafik fungsi skalar dua variabel ialah himpunan titik dalam ruang tiga dimensi:
+
+```math
+G_F=\{(x,y,z):(x,y)\in D,\ z=F(x,y)\}.
+```
+
+Untuk fungsi di atas, grafik merupakan setengah permukaan bola, bukan seluruh bola:
+
+```math
+x^2+y^2+z^2=9,\qquad z\ge0.
+```
+
+Syarat z≥0 menjaga arah sebaliknya.
+
+Sebaliknya, sebuah **himpunan level** (*level set*) pada nilai tetap c didefinisikan sebagai
+
+```math
+L_c=\{(x,y)\in D:F(x,y)=c\}.
+```
+
+Pada contoh F, bila $0<c<3$, level adalah lingkaran $x^2+y^2=9-c^2$. Jika c=3, level hanya asal; jika c=0, lingkaran radius 3. Untuk c<0 atau c>3, level kosong.
+
+Jangan mencampur himpunan level dengan grafik. Level ini berada dalam ruang input dua dimensi; grafik berada dalam ruang tiga dimensi. Irisan grafik pada bidang z=c dapat diproyeksikan ke level dalam domain.
+
+Untuk fungsi dari $\mathbb R^3$ ke real, grafik umumnya berada dalam $\mathbb R^4$ (tiga input dan satu keluaran). Kita dapat memvisualisasikan level dalam $\mathbb R^3$. R3 Pendahuluan 1 memberi contoh fungsi beberapa variabel dan perluasan koordinat; kita membedakan dengan tegas ruang input dari ruang grafik.
+
+##### 3.2 Level yang tidak selalu lingkaran
+
+Misalkan $H(x,y)=xy$. Pada c=0, level memenuhi xy=0. Jadi gabungan dua sumbu. Pada c=4, level ialah hiperbola $y=4/x$, dengan x taknol. Pada c=-4, cabang terletak pada dua kuadran yang berbeda.
+
+Untuk fungsi $K(x,y,z)=x^2+2y^2+z^2$, level c=8 adalah permukaan elipsoid dalam ruang input tiga dimensi. Level c=0 hanya (0,0,0). Level negatif kosong.
+
+Contoh domain bukan seluruh bidang:
+
+```math
+J(x,y)=\frac{x+y}{x-y}.
+```
+
+Domain melarang garis x=y. Level untuk c memberi $(1-c)x+(1+c)y=0$ dengan syarat x≠y. Ketika c=1, level y=0 tanpa titik asal; ketika c=-1, level x=0 tanpa titik asal. Tidak boleh mengembalikan asal hanya karena persamaan linear level dipenuhi.
+
+##### 3.3 Pembatasan ke lintasan
+
+Untuk mengetahui nilai F sepanjang suatu kurva $\gamma$, bentuk komposisi $F\circ\gamma$. Masukan parameter sah jika titik kurva berada pada domain F.
+
+Misalkan $H(x,y)=x^2+y^2$. Sepanjang $\gamma(t)=(3t,4t)$,
+
+```math
+H(\gamma(t))=25t^2.
+```
+
+Sepanjang $\rho(t)=(5\cos t,5\sin t)$,
+
+```math
+H(\rho(t))=25.
+```
+
+Kedua pemetaan menggunakan parameter satu dimensi, tetapi fungsi dua variabel mempunyai perilaku berbeda sepanjang lintasan yang berbeda.
+
+Untuk soal lebih tajam, definisikan
+
+```math
+Q(x,y)=\frac{xy}{x^2+y^2},
+\qquad (x,y)\ne(0,0).
+```
+
+Sepanjang garis y=mx, dengan x taknol, kita memperoleh
+
+```math
+Q(x,mx)=\frac{m}{1+m^2}.
+```
+
+Pada y=0 nilainya 0, pada y=x nilainya 1/2, pada y=-x nilainya -1/2. Jadi tidak ada satu nilai yang didekati sepanjang semua lintasan ke asal.
+
+Namun, kesamaan nilai pada beberapa lintasan tidak otomatis membuktikan nilai pendekatan universal. Misalkan
+
+```math
+P(x,y)=\frac{x^2y}{x^4+y^2},
+\qquad (x,y)\ne(0,0).
+```
+
+Sepanjang y=mx dengan x taknol,
+
+```math
+P(x,mx)=\frac{mx}{x^2+m^2}.
+```
+
+Jika m≠0, magnitudonya dapat dibuat kecil dengan x. Jika m=0, nilainya 0. Sepanjang vertikal x=0, hasil juga nol. Semua garis menuju asal memberi nilai pendekatan 0.
+
+Tetapi di parabola y=x² untuk x taknol,
+
+```math
+P(x,x^2)=\frac{x^4}{2x^4}=\frac12.
+```
+
+Perbedaan ini menunjukkan bahaya memeriksa hanya garis. Bukti limit banyak variabel umum bukan materi Precalculus; yang kita tetapkan adalah penyangkal eksplisit untuk klaim universal.
+
+#### 4. Pemetaan bidang dan koordinat parameter
+
+Dalam R1 §14.1, pemetaan bidang memperlihatkan bagaimana garis atau persegi panjang dapat berubah menjadi lingkaran, ruas radial, dan sektor.
+
+Ambil pemetaan polar
+
+```math
+F(r,\theta)=(r\cos\theta,r\sin\theta).
+```
+
+Pada $r=R>0$ tetap, $\theta$ real penuh, citra lingkaran radius R. Pada $\theta=\theta_0$ tetap dan $r\ge0$, citra sinar arah $\theta_0$. Jika r dibolehkan negatif, citra menjadi seluruh garis dengan arah $\theta_0$ melalui asal.
+
+Jika domain sumber adalah persegi panjang parameter
+
+```math
+1\le r\le3,\qquad
+\frac\pi4\le\theta\le\frac{3\pi}4,
+```
+
+citranya potongan cincin pada kuadran I dan II, dibatasi dua busur radius 1 dan 3 serta dua ruas radial.
+
+Jika r dimulai dari 0, sektor mencakup asal, tetapi semua nilai $\theta$ pada $r=0$ menghasilkan satu titik sama. Jika $\theta$ mencakup 0 sampai $2\pi$, citra cincin penuh, dan dua tepi sudut berimpit. Pada r>0 dan interval sudut setengah terbuka sepanjang $2\pi$, tiap titik mempunyai satu representasi di domain tersebut; pada r=0, keunikan gagal.
+
+Bandingkan dengan pemetaan afin
+
+```math
+A(x,y)=(2x-y, x+3y).
+```
+
+Matriksnya mempunyai determinan 7, sehingga invers ada. Garis parameter P+tV dipetakan menjadi A(P)+tA(V). Karena V taknol dan A injektif, arah A(V) juga taknol. Ini menunjukkan pemetaan afin takdegenerat mengirim garis ke garis, dan mempertahankan parameter linier (meskipun panjang atau sudut dapat berubah).
+
+Pemetaan nonlinier dapat mengubah garis ke kurva. Misalkan
+
+```math
+T(x,y)=(x,y+x^2).
+```
+
+Garis y=1 berubah menjadi parabola $Y=1+X^2$. Sebaliknya, $T^{-1}(X,Y)=(X,Y-X^2)$ terdefinisi di seluruh bidang; jadi perubahan geometri garis bukan berarti pemetaan tidak bisa dibalik.
+
+#### 5. Koordinat homogen dan transformasi proyektif bidang
+
+Pada PC 5, kita memperkenalkan garis proyektif sebagai perluasan garis real dengan representasi homogen. Kini kita perluas ide itu ke bidang.
+
+Kata *proyeksi* berkaitan dengan Latin *proicere*, melempar ke depan. Secara geometri, proyeksi dapat menggambarkan hubungan antara suatu objek dan bidang tempat bayangannya ditampilkan. Dalam geometri proyektif, kita menambahkan titik arah tak hingga sebagai **objek baru**, bukan sebagai bilangan real.
+
+Definisikan titik proyektif
+
+```math
+[X:Y:Z],
+```
+
+yakni kelas triple real taknol. Triple dianggap mewakili titik sama jika berbeda hanya melalui perkalian dengan skalar taknol:
+
+```math
+[X:Y:Z]=[\lambda X:\lambda Y:\lambda Z]
+\qquad(\lambda\ne0).
+```
+
+Jika Z≠0, kita memilih wakil Z=1 dan mendapatkan titik bidang biasa
+
+```math
+(x,y)=\left(\frac XZ,\frac YZ\right).
+```
+
+Jika Z=0, triple tetap sah asalkan X dan Y tidak sekaligus nol. Ia mewakili suatu arah pada garis tak hingga. Kita tidak membaginya dengan nol.
+
+Contoh $[4:-6:2]=[2:-3:1]$ merupakan titik biasa (2,-3), sedangkan $[3:2:0]$ adalah titik proyektif tambahan.
+
+##### 5.1 Transformasi dengan matriks 3×3
+
+Misalkan M matriks real 3×3 yang dapat dibalik. Pemetaan
+
+```math
+[X:Y:Z]\longmapsto[M(X,Y,Z)^{\mathsf T}]
+```
+
+terdefinisi pada setiap titik proyektif. Notasi ruas kanan berarti kelas homogen dari tiga komponen hasil matriks.
+
+Ada dua alasan mengapa ini sah.
+
+Pertama, M tidak mengirim vektor taknol ke vektor nol karena M memiliki invers. Kedua, mengganti wakil vektor v dengan $\lambda v$ mengubah $Mv$ menjadi $\lambda Mv$, yang masih mewakili titik sama.
+
+Invers proyektif diberikan oleh matriks $M^{-1}$. Jika semua koefisien M dikalikan skalar taknol, pemetaan titik tetap sama.
+
+Dalam koordinat biasa, matriks
+
+```math
+M=\begin{pmatrix}
+a&b&c\\
+d&e&f\\
+g&h&i
+\end{pmatrix}
+```
+
+menghasilkan
+
+```math
+(x,y)\longmapsto
+\left(\frac{ax+by+c}{gx+hy+i},
+\frac{dx+ey+f}{gx+hy+i}\right)
+```
+
+pada domain $gx+hy+i\ne0$. Jika penyebut nol, titik hasil berada di Z=0, bukan pada bidang real biasa.
+
+Kita tidak perlu terlebih dahulu menguasai teori umum matriks untuk memahami representasi ini. Invertibilitas 3×3 akan diperdalam di Linear Algebra. Di sini kita memilih matriks dengan invers eksplisit dan memeriksa identitasnya secara langsung.
+
+##### 5.2 Contoh domain dan invers eksplisit
+
+Ambil
+
+```math
+M=\begin{pmatrix}
+1&0&0\\
+0&1&0\\
+1&0&1
+\end{pmatrix}.
+```
+
+Hasilnya pada bidang biasa adalah
+
+```math
+F(x,y)=\left(\frac{x}{1+x},\frac{y}{1+x}\right),
+\qquad x\ne-1.
+```
+
+Jika $(u,v)=F(x,y)$, dari $u=x/(1+x)$ kita memperoleh $x=u/(1-u)$, yang memerlukan u≠1. Dari v, $y=v(1+x)=v/(1-u)$.
+
+Jadi
+
+```math
+F^{-1}(u,v)=\left(\frac{u}{1-u},\frac{v}{1-u}\right),
+\qquad u\ne1.
+```
+
+Periksa komposisi: $1+x=1/(1-u)$ pada titik invers. Masukkan kembali menghasilkan (u,v). Domain asal ialah bidang tanpa garis x=-1; citra ialah bidang tanpa garis u=1. Kedua garis memiliki peran berbeda. Transformasi real biasa adalah bijeksi antara dua domain tersebut, bukan dari seluruh bidang ke seluruh bidang.
+
+Dalam bidang proyektif, titik $[-1:y:1]$ dipetakan ke $[-1:y:0]$. Karena itu larangan real x=-1 tidak berarti tidak ada hasil dalam geometri yang diperluas.
+
+##### 5.3 Garis dan insidensi
+
+Insidensi menyatakan hubungan suatu titik berada pada garis. Dalam koordinat homogen, sebuah garis dapat ditulis
+
+```math
+l_1X+l_2Y+l_3Z=0
+```
+
+dengan koefisien tidak semua nol. Jika v adalah wakil titik dan l vektor kolom koefisien, hubungan itu ditulis $l^{\mathsf T}v=0$.
+
+Jika w=Mv, maka v=$M^{-1}w$. Jadi titik hasil memenuhi
+
+```math
+l^{\mathsf T}M^{-1}w=0.
+```
+
+Koefisien baru tetap tidak semua nol karena M dapat dibalik; dengan demikian garis berpeta ke garis. Hubungan titik-pada-garis terpelihara.
+
+Garis paralel di bidang biasa berpotongan di satu titik arah pada perluasan proyektif: misalnya y=1 dan y=3 mempunyai persamaan homogen Y=Z dan Y=3Z. Kedua persamaan bersama-sama memaksa Z=Y=0. Triple taknol yang sah adalah [1:0:0], arah mendatar.
+
+Transformasi proyektif tidak harus menjaga panjang, sudut, atau paralelisme dalam satu gambar afin. Inilah sebabnya kita tidak menyebutnya isometri atau pemetaan afin umum.
+
+##### 5.4 Contoh pemotongan domain di suatu garis
+
+Dengan F dari contoh §5.2, ambil garis y=2x+3. Pada x≠-1, titik hasil memenuhi
+
+```math
+v=\frac{2x+3}{1+x}
+=2u+3(1-u)=3-u.
+```
+
+Jadi citra real berada pada garis v=3-u. Namun u=1 hilang, sehingga titik (1,2) bukan bagian dari citra real tersebut. Dalam proyeksi yang diperluas, titik itu berkaitan dengan titik arah dari garis asal, bukan masukan real biasa.
+
+Transformasi ini mempertahankan insidensi tetapi analog dengan komposisi fungsi rasional: penyederhanaan persamaan tidak membenarkan pemulihan masukan atau keluaran yang terlarang.
+
+#### 6. Inversi lingkaran
+
+Inversi lingkaran adalah pemetaan geometri khusus. Istilah *inversi* mengacu pada pembalikan hubungan relatif jarak terhadap suatu radius.
+
+Tetapkan pusat asal O dan radius R>0. Untuk titik P≠O, definisikan P' pada sinar OP sehingga
+
+```math
+OP\cdot OP'=R^2.
+```
+
+Dalam koordinat vektor, untuk p taknol,
+
+```math
+I_R(p)=\frac{R^2p}{\|p\|^2}.
+```
+
+Titik asal tidak termasuk domain. Semua titik pada lingkaran radius R tetap, karena $\|p\|^2=R^2$ membuat faktor skala 1. Titik di luar lingkaran dipetakan ke bagian dalam (kecuali asal), dan sebaliknya.
+
+##### 6.1 Involusi, titik tetap, dan invers
+
+Magnitudo titik hasil ialah $R^2/\|p\|$. Jika kita menerapkan inversi lagi, magnitudo kembali ke $\|p\|$ dan arah tetap sama. Secara aljabar,
+
+```math
+I_R(I_R(p))
+=\frac{R^2(R^2p/\|p\|^2)}
+{R^4/\|p\|^2}=p.
+```
+
+Jadi inversi adalah involusi pada bidang tanpa asal. Ia merupakan bijeksi domain tersebut ke dirinya sendiri.
+
+Jika pusat C bukan asal, geser ke asal, lakukan inversi, lalu geser balik:
+
+```math
+I_{C,R}(P)
+=C+\frac{R^2(P-C)}{\|P-C\|^2},\qquad P\ne C.
+```
+
+Contoh R=2 dan P=(3,4). Jarak awal 5, sehingga jarak hasil 4/5. Koordinat hasil $(12/25,16/25)$. Penerapan ulang mengembalikan (3,4).
+
+##### 6.2 Garis melalui asal dan garis yang tidak melalui asal
+
+Garis melalui asal mempunyai parameter p=tv untuk v taknol dan t≠0. Maka inversinya adalah
+
+```math
+I_R(tv)=\frac{R^2}{t\|v\|^2}v.
+```
+
+Ketika t berjalan melalui semua real taknol, koefisien hasil juga demikian. Citra garis adalah garis yang sama tanpa asal.
+
+Sekarang ambil garis $ax+by=c$ dengan $(a,b)\ne(0,0)$ dan c≠0. Gunakan fakta inversi adalah inversnya sendiri. Untuk koordinat hasil (u,v)≠(0,0), koordinat awal
+
+```math
+(x,y)=\frac{R^2}{u^2+v^2}(u,v).
+```
+
+Substitusi ke persamaan garis menghasilkan
+
+```math
+c(u^2+v^2)=R^2(au+bv).
+```
+
+Lengkapi kuadrat:
+
+```math
+\left(u-\frac{R^2a}{2c}\right)^2+
+\left(v-\frac{R^2b}{2c}\right)^2
+=\frac{R^4(a^2+b^2)}{4c^2}.
+```
+
+Ini lingkaran melalui asal, tetapi asal harus dikeluarkan karena tidak mungkin menjadi hasil inversi dari titik berhingga. Setiap titik nonasal pada lingkaran memenuhi persamaan awal setelah diinvers, sehingga hubungan dua arah berlaku.
+
+Contoh R=2 dan garis x=2, persamaan hasil $u^2+v^2=2u$ atau $(u-1)^2+v^2=1$, tanpa titik asal. Titik (2,0) tetap karena jaraknya R.
+
+##### 6.3 Citra lingkaran
+
+Lingkaran dapat ditulis
+
+```math
+x^2+y^2+Dx+Ey+F=0.
+```
+
+Masukkan koordinat awal dari inversi titik hasil, kalikan dengan $u^2+v^2$ pada domain nonasal, dan sederhanakan:
+
+```math
+F(u^2+v^2)+R^2(Du+Ev)+R^4=0.
+```
+
+Jika F=0, lingkaran asal melewati asal, dan persamaan hasil berupa garis. Untuk lingkaran nondegenerat melalui asal, D dan E tidak sekaligus nol; garis hasil tidak melalui asal.
+
+Jika F≠0, persamaan dapat dilengkapi kuadrat menghasilkan lingkaran. Untuk lingkaran nondegenerat asal, radius hasil positif dan hasil tidak melalui asal. Asal bukan solusi karena ruas kiri menjadi $R^4>0$.
+
+Dalam semua kasus, kita harus mengecualikan pusat inversi dari domain, serta memeriksa apakah persamaan hasil menyertakan titik yang tidak dapat dicapai. Jika lingkaran semula merosot menjadi satu titik, hasilnya satu titik jika titik awal taknol; jika hanya asal, domain pembatas kosong. Kita tidak menyebut kasus merosot itu lingkaran nondegenerat.
+
+##### 6.4 Inversi bukan transformasi proyektif matriks sebelumnya
+
+Contoh garis x=2 berpeta menjadi sebuah lingkaran pada inversi radius 2. Transformasi proyektif nondegenerat memetakan garis ke garis pada bidang proyektif. Jadi inversi lingkaran secara umum bukan pemetaan proyektif 3×3 seperti §5.
+
+Keduanya sama-sama perubahan geometris dengan perhatian khusus pada domain. Namun, menjaga lingkaran atau garis dalam kelas tertentu tidak sama dengan menjaga semua sifat insidensi dari transformasi proyektif.
+
+R7 VI §1 memberikan konteks proyeksi, transformasi, inversi, dan pemetaan; kita memperkenalkan contoh matriks dan argumen aljabar yang dapat diverifikasi sebelum pembahasan linear algebra lebih lanjut.
+
+#### 7. Latihan bertahap
+
+##### A. Parameter dan jejak
+
+1. Parametrisasikan garis melalui P=(1,4) dengan arah (2,-3). Tentukan titik untuk t=2.
+2. Gunakan aturan pada soal 1 dengan $0\le t\le2$. Tentukan kedua ujung ruas dan persamaan Kartesius beserta batas x.
+3. Parametrisasikan ruas dari A=(-2,5) ke B=(4,-1) pada $[0,1]$. Tulis parameterisasi dengan arah terbalik.
+4. Tentukan jejak $\gamma(t)=(3\cos t,7\sin t)$, t real. Buktikan kedua arah.
+5. Pada soal 4, jika $t\in[\pi,3\pi/2]$, kuadran apa yang ditelusuri dan dari titik mana ke mana?
+6. Untuk $\gamma(t)=(t^2,t^3)$ dan $t\ge0$, tulis jejak tepat dalam bentuk persamaan dan syarat.
+7. Untuk $\rho(t)=(t^2,4t^4)$, t real, cari persamaan jejak dan pembatasan.
+8. Untuk $r(t)=(t,t^2)$ pada $[-2,3]$, tentukan jejak. Apakah titik (4,16) dicapai?
+9. Buktikan $\gamma(t)=(\cos2t,\sin2t)$ mempunyai periode positif terkecil $\pi$, meskipun jejaknya lingkaran radius 1 yang sama dengan $\rho(t)=(\cos t,\sin t)$.
+10. Bandingkan dua pemetaan $(t,3t)$ dan $(t^3,3t^3)$ pada [0,1]. Apakah jejak, arah, dan posisi pada t=1/2 sama?
+11. Untuk gerak satu dimensi pada bidang dengan posisi $(4t,20-5t^2)$, $0\le t\le2$, cari titik akhir dan vektor kecepatan rata-rata selama interval.
+12. Posisi $(6\cos t,6\sin t)$ bergerak satu putaran pada $[0,2\pi]$. Jika parameter waktu dalam detik, cari jarak total, perpindahan, kelajuan rata-rata dan magnitudo kecepatan rata-rata.
+13. Jika $\gamma(t)=(2t,9-t^2)$ dengan $0\le t\le3$, tentukan waktu ketika y=5 dan posisi saat itu.
+14. Cari seluruh t dalam $[-3,3]$ yang menghasilkan jarak 5 dari asal untuk $\gamma(t)=(3t,4t)$.
+
+##### B. Beberapa variabel dan citra bidang
+
+15. Tentukan domain dan citra $F(x,y)=\sqrt{16-x^2-y^2}$.
+16. Untuk soal 15, tentukan level 0,2,4, dan 5. Nyatakan bentuk grafik dalam ruang tiga dimensi beserta syarat z.
+17. Untuk $H(x,y)=x^2-4y^2$, cari level c=0 dan c=4. Apakah H memiliki keluaran negatif?
+18. Tentukan domain $J(x,y)=1/(x^2+y^2-1)$ dan level 1.
+19. Tentukan level c=3 dari $G(x,y,z)=x^2+y^2+z^2$. Bedakan dimensi ambient ruang grafik G dan ruang level.
+20. Evaluasi $F(x,y)=xy+2$ sepanjang garis $(t,2t)$, lalu sepanjang $(\cos t,\sin t)$. Apakah kedua komposisi fungsi parameter sama?
+21. Untuk P pada bagian 3.3, bandingkan lintasan y=2x dan y=x². Tunjukkan salah satu memberi hasil kecil dekat asal dan yang lain memberi konstanta.
+22. Tentukan citra $1\le r\le2,\ 0\le\theta\le\pi/2$ melalui peta polar. Apakah asal tercapai?
+23. Tentukan citra peta polar dari $r=3$, $\theta$ real, lalu $\theta=\pi/4$ tetap dengan r seluruh real.
+24. Dari domain $0\le r\le4,\ \theta\in[0,2\pi]$, sebutkan semua jenis ketakunikkan titik akibat radius nol atau ujung sudut.
+25. Untuk $T(x,y)=(x,y+2x^2)$, cari citra garis y=-3, invers, dan domain.
+26. Untuk $A(x,y)=(x+2y,3x-y)$, tentukan citra garis y=x dan buktikan A dapat dibalik.
+
+##### C. Pemetaan proyektif
+
+27. Normalisasikan titik $[6:-9:3]$ ke koordinat biasa. Apakah $[2:-3:0]$ mempunyai koordinat biasa?
+28. Buktikan bahwa $[2:1:3]=[-4:-2:-6]$. Apakah $[0:0:0]$ titik proyektif sah?
+29. Gunakan F dari bagian 5.2 untuk menghitung hasil (1,6) dan (2,-3).
+30. Tentukan domain dan invers pemetaan dari soal 29. Buktikan melalui perkalian bentuk sederhana bahwa komposisi invers sah.
+31. Dengan F itu, cari citra garis y=4x-1, termasuk titik yang hilang.
+32. Di koordinat homogen, tentukan titik arah yang merupakan perpotongan dua garis x=2 dan x=5.
+33. Analisis transformasi $G(x,y)=(x/(1+y),y/(1+y))$ pada bidang biasa. Tentukan domain/citra/invers.
+34. Carilah citra garis x=2 di bawah G lalu periksa apakah garis citra lengkap. Tentukan titik hilang.
+35. Berikan contoh matriks homogen yang mempertahankan bidang biasa dan bersifat translasi. Jelaskan aksi pada titik arah.
+36. Mengapa matriks singular tidak selalu mendefinisikan pemetaan seluruh bidang proyektif? Beri contoh nonnol yang dipetakan ke vektor nol.
+37. Jika M invertibel, buktikan bahwa titik-titik segaris berpeta ke titik-titik segaris. Jangan mengasumsikan panjang atau sudut terpelihara.
+
+##### D. Inversi lingkaran
+
+38. Hitung inversi radius 3 dari (0,6), lalu dari hasil yang didapat.
+39. Untuk R=5, tentukan titik tetap yang memiliki ordinat atau absis nol.
+40. Dengan pusat C=(1,2) dan R=2, hitung inversi P=(2,4).
+41. Tentukan citra garis y=4 oleh inversi radius 2. Nyatakan pusat, radius, titik yang dikeluarkan.
+42. Dengan inversi radius 3, tentukan citra garis $2x-y=6$.
+43. Tentukan citra lingkaran $x^2+y^2-4x=0$ oleh inversi radius 2.
+44. Tentukan citra lingkaran $x^2+y^2=16$ di bawah inversi radius 2.
+45. Untuk inversi radius 2, cari citra lingkaran $(x-3)^2+y^2=1$. Tentukan pusat dan radius hasil.
+46. Buktikan bahwa inversi adalah involusi, lalu jelaskan mengapa ia tidak bisa diperluas ke fungsi bidang real biasa dengan asal dipetakan ke titik yang konsisten dengan aturan produk jarak.
+47. Bandingkan inversi dengan proyeksi matriks 3×3 pada garis x=2. Mengapa bukan kelas transformasi yang sama?
+48. Hitung citra titik (1,1) oleh inversi radius 2 dan oleh F dari bagian 5.2. Jika hasil kedua transformasi berbeda, apakah ini kontradiksi? Jelaskan.
+
+#### 8. Evaluasi penguasaan
+
+1. Parametrisasikan ruas dari (-1,2) ke (5,8) dengan t dalam [0,1]. Berikan persamaan jejak dan parameter untuk titik (2,5).
+2. Untuk $\gamma(t)=(4\cos t,6\sin t)$ pada $t\in[\pi/2,3\pi/2]$, tentukan jejak tepat dan arah penelusuran.
+3. Tentukan jejak $\rho(t)=(t^2,-t^4)$, t real dan t terbatas pada [1,2]. Periksa arah sebaliknya.
+4. Model posisi $(2t,25-t^2)$, $0\le t\le5$. Cari waktu ketika y=9, posisi dan kecepatan rata-rata dari t=0 hingga waktu itu.
+5. Tentukan domain serta citra $\sqrt{25-x^2-y^2}$ dan himpunan level 4; bedakan level dari grafik.
+6. Untuk $W(x,y)=x^2y/(x^4+y^2)$, jelaskan mengapa pemeriksaan semua garis menuju asal tidak cukup untuk menetapkan nilai pendekatan. Berikan dua lintasan yang menghasilkan hasil berbeda.
+7. Tentukan citra persegi panjang parameter $2\le r\le5$ dan $\pi/2\le\theta\le\pi$ di bawah peta polar.
+8. Untuk pemetaan $H(x,y)=(x/(2+x),y/(2+x))$, cari domain, citra, invers dan citra garis y=3x+4.
+9. Dengan inversi radius 4, tentukan citra garis y=2 dan cantumkan titik hilang, serta buktikan semua titik lain pada lingkaran dicapai.
+10. Tentukan citra lingkaran $(x-2)^2+y^2=4$ oleh inversi radius 3; jelaskan hubungan garis hasil dengan pusat inversi.
+
+#### 9. Pembahasan latihan
+
+##### A. Parameter dan jejak
+
+1. $\gamma(t)=(1+2t,4-3t)$. Pada t=2 hasil (5,-2).
+2. Ujung (1,4) dan (5,-2). Hapus t: $y=4-\frac32(x-1)$, dengan $1\le x\le5$.
+3. $A+t(B-A)=(-2+6t,5-6t)$. Arah balik $(4-6t,-1+6t)$. Keduanya pada [0,1].
+4. Jejak $x^2/9+y^2/49=1$. Setiap titik hasil memenuhi via identitas trig. Sebaliknya, $(x/3,y/7)$ pada lingkaran satuan untuk semua titik yang memenuhi; pilih t sesuai arah.
+5. Sudut dari $\pi$ sampai $3\pi/2$ melewati kuadran III, termasuk sumbu pada ujung. Titik mula (-3,0), titik akhir (0,-7).
+6. $y^2=x^3$ dengan $x\ge0,y\ge0$. Untuk x>0, t=y/x nonnegatif dan memberi $t^2=x,t^3=y$; jika x=0, t=0.
+7. $y=4x^2$ dan $x\ge0$. Setiap x≥0 mempunyai t=√x, sehingga hasil itu tepat.
+8. Jejak $y=x^2$ dengan $-2\le x\le3$. (4,16) berada pada parabola tetapi tidak pada jejak terbatas.
+9. Jika p adalah periode positif, dari t=0 diperlukan $(\cos2p,\sin2p)=(1,0)$, sehingga $2p$ kelipatan positif $2\pi$. Nilai p terkecil adalah $\pi$; jelas $\pi$ memang periode. Citra tetap seluruh lingkaran.
+10. Kedua citra sama karena t³ mengambil semua nilai [0,1]; arah sama karena t³ naik. Pada t=1/2, posisi pertama $(1/2,3/2)$, kedua $(1/8,3/8)$.
+11. Awal (0,20), akhir (8,0). Perpindahan (8,-20) dan vektor rata-rata (4,-10) per satuan waktu.
+12. Satu putaran panjang $12\pi$, perpindahan nol. Durasi $2\pi$, kelajuan rata-rata 6, magnitudo vektor rata-rata 0.
+13. $9-t^2=5$ memberi t=2 pada domain. Posisi (4,5).
+14. Jarak $5|t|=5$, sehingga t=-1 atau 1, keduanya valid.
+
+##### B. Beberapa variabel dan citra bidang
+
+15. Domain cakram $x^2+y^2\le16$. Citra [0,4] karena nilai maksimum di asal dan setiap nilai antara 0–4 dicapai melalui titik $(\sqrt{16-c^2},0)$.
+16. Level 0 lingkaran radius 4, level 2 lingkaran radius $\sqrt{12}$, level 4 asal, level 5 kosong. Grafik $x^2+y^2+z^2=16$ dengan z≥0.
+17. Level 0 ialah dua garis y=±x/2. Level 4 ialah hiperbola $x^2/4-y^2=1$. Keluaran negatif, misalnya H(0,1)=-4.
+18. Domain bidang tanpa lingkaran radius 1. Level 1 menuntut $x^2+y^2-1=1$, yaitu lingkaran radius √2, yang berada pada domain.
+19. Level bola permukaan radius √3 dalam ruang input $\mathbb R^3$. Grafik G berada dalam $\mathbb R^4$, dengan koordinat keluaran tambahan.
+20. Sepanjang garis hasil $2t^2+2$. Sepanjang lingkaran hasil $2+\cos t\sin t=2+\frac12\sin2t$. Tidak sama, misalnya $t=\pi/2$.
+21. Pada y=2x, hasil $2x/(x^2+4)$, magnitudonya ≤|x|/2, menjadi kecil dekat asal. Pada y=x², hasil selalu 1/2 untuk x taknol.
+22. Potongan cincin kuadran I, radius 1 sampai 2 termasuk batas. Asal tidak tercapai karena r≥1.
+23. Untuk r=3, seluruh lingkaran radius 3. Sudut $\pi/4$ tetap dengan r real menghasilkan garis y=x, termasuk asal.
+24. Pada r>0, titik dengan sudut $\theta=0$ dan $\theta=2\pi$ sama; selain pasangan tepi itu, sudut di $[0,2\pi]$ memberi representasi unik. Pada r=0, semua $\theta$ memberi titik asal yang sama.
+25. Citra y=-3 adalah $Y=-3+2X^2$ dengan X real. Invers $(X,Y)\mapsto(X,Y-2X^2)$, domain penuh bidang.
+26. Pada y=x=t, keluaran (3t,2t), sehingga citra adalah garis $Y=2X/3$. Matriks koefisien $\begin{pmatrix}1&2\\3&-1\end{pmatrix}$ mempunyai determinan -7, taknol. Invers linear dapat diperoleh dengan menyelesaikan dua persamaan.
+
+##### C. Pemetaan proyektif
+
+27. Bagi tiga: $[2:-3:1]$, yaitu (2,-3). Titik dengan Z=0 tidak memiliki koordinat bidang biasa.
+28. Kalikan triple pertama dengan -2. Nol tiga komponen dilarang, karena bukan wakil arah maupun titik.
+29. F(1,6)=(1/2,3), F(2,-3)=(2/3,-1).
+30. Domain x≠-1, citra u≠1. Invers $(u/(1-u),v/(1-u))$. Pada citra, $1+u/(1-u)=1/(1-u)$ taknol, sehingga substitusi memberi (u,v). Pada domain asal $1-u=1/(1+x)$ taknol, sehingga komposisi arah lain juga sah.
+31. $v=(4x-1)/(1+x)=4u-(1-u)=5u-1$. Karena u≠1, titik hilang (1,4).
+32. Homogen X=2Z dan X=5Z, sehingga Z=0 dan X=0. Pilih Y=1, titik arah vertikal $[0:1:0]$.
+33. Domain y≠-1 dan citra v≠1. Selesaikan $v=y/(1+y)$, sehingga $y=v/(1-v)$ dan $x=u/(1-v)$. Verifikasi substitusi seperti bagian 5.
+34. Untuk x=2, $u=2/(1+y)=2(1-v)$, dengan v≠1. Garis hasil $u+2v=2$ tanpa titik (0,1).
+35. Matriks $\begin{pmatrix}1&0&a\\0&1&b\\0&0&1\end{pmatrix}$ memberi $(x+a,y+b)$. Pada triple dengan Z=0, komponen tambahan aZ,bZ nol, sehingga semua titik arah tetap.
+36. Contoh matriks diagonal dengan elemen (1,1,0) mengirim triple [0:0:1] ke nol tiga komponen, yang tidak sah. Karena singular, terdapat vektor taknol di kernel, sehingga tidak dapat menjadi bijeksi proyektif.
+37. Jika garis asal $l^{\mathsf T}v=0$ dan titik hasil w=Mv, maka $v=M^{-1}w$. Semua titik hasil memenuhi persamaan linear $l^{\mathsf T}M^{-1}w=0$. Koefisien tidak semua nol karena M invertibel. Jadi garis dipertahankan, dengan asumsi representasi homogen yang sah.
+
+##### D. Inversi lingkaran
+
+38. $I_3(0,6)=9(0,6)/36=(0,3/2)$. Inversi lagi $9(0,3/2)/(9/4)=(0,6)$.
+39. Titik tetap pada radius 5. Dengan satu koordinat nol, titiknya (±5,0) dan (0,±5).
+40. Selisih P-C=(1,2), kuadrat norma 5. Hasil $C+\frac45(1,2)=(9/5,18/5)$.
+41. Untuk y=4 dan R=2, persamaan $4(u^2+v^2)=4v$. Jadi $u^2+(v-1/2)^2=1/4$. Pusat (0,1/2), radius 1/2, asal dikeluarkan.
+42. $6(u^2+v^2)=9(2u-v)$. Bagi enam: $u^2+v^2=3u-\frac32v$. Lengkapi kuadrat: pusat $(3/2,-3/4)$, radius $\sqrt{(3/2)^2+(3/4)^2}=3\sqrt5/4$. Asal dikeluarkan.
+43. D=-4,E=0,F=0, R²=4. Rumus citra memberi $-16u+16=0$, yaitu garis u=1. Semua v real sah; garis tidak memuat asal.
+44. Jarak awal 4, hasil radius $4/4=1$. Arah tetap dan setiap arah pada lingkaran awal ada, sehingga citra seluruh lingkaran radius 1.
+45. Ekspansi awal $x^2+y^2-6x+8=0$. Hasil $8(u^2+v^2)-24u+16=0$, atau $u^2+v^2-3u+2=0$. Lengkapi kuadrat: $(u-3/2)^2+v^2=1/4$. Pusat (3/2,0), radius 1/2; asal tidak termasuk.
+46. Norma hasil inversi ialah $R^2/\|p\|$. Penerapan ulang memberi norma asli dan arah sama. Persamaan $OP\cdot OP'=R^2$ pada P=O tidak mungkin berlaku untuk jarak berhingga OP', karena ruas kiri nol sedangkan R² positif.
+47. Inversi radius 2 mengirim x=2 ke lingkaran $(u-1)^2+v^2=1$ tanpa asal. Matriks proyektif nondegenerat mengirim garis proyektif ke garis proyektif (dan bagian realnya tetap berada pada garis). Maka kelas transformasinya berbeda.
+48. Inversi menghasilkan $4(1,1)/2=(2,2)$. F menghasilkan $(1/2,1/2)$. Transformasi berbeda mempunyai aturan berbeda; tidak ada keharusan hasilnya sama.
+
+#### 10. Pembahasan evaluasi penguasaan
+
+1. $\gamma(t)=(-1+6t,2+6t)$, $0\le t\le1$. Jejak $y=x+3$ dengan $-1\le x\le5$. Pada titik (2,5), $t=(2+1)/6=1/2$.
+2. Jejak bagian kiri elips $x^2/16+y^2/36=1$, dengan x≤0; sebab cos nonpositif pada interval tersebut. Mulai (0,6), melewati (-4,0) dan berakhir (0,-6). Setiap titik pada bagian kiri memiliki arah normalisasi pada rentang yang dipilih.
+3. Pada semua t real, $y=-x^2$ dan x≥0. Bila $1\le t\le2$, x antara 1 dan 4. Sebaliknya, untuk setiap x di [1,4], t=√x di [1,2], sehingga $-t^4=-x^2$.
+4. $25-t^2=9$ memberi t=4 pada domain. Posisi (8,9). Posisi awal (0,25), perpindahan (8,-16), vektor kecepatan rata-rata $(2,-4)$.
+5. Domain cakram radius 5, citra [0,5]. Level 4 ialah $x^2+y^2=9$ (lingkaran radius 3 pada ruang input). Grafik setengah permukaan bola $x^2+y^2+z^2=25,z\ge0$ di ruang tiga dimensi.
+6. Sepanjang y=mx, nilai $mx/(x^2+m^2)$ mendekati nol jika m taknol, dan nol ketika m=0; vertikal x=0 juga nol. Sepanjang y=x², nilainya konstan 1/2 untuk x taknol. Jadi semua pemeriksaan garis gagal menyingkap penyangkal pada parabola.
+7. Citra sektor cincin kuadran II, radius dari 2 sampai 5, termasuk batas busur serta garis radial sumbu vertikal positif dan horizontal negatif. Asal tidak tercapai.
+8. Domain x≠-2. Persamaan $u=x/(2+x)$ memberi $x=2u/(1-u)$, maka $y=2v/(1-u)$ dan citra u≠1. Untuk y=3x+4, $v=3u+4/(2+x)=3u+2(1-u)=u+2$. Titik yang hilang (1,3).
+9. Persamaan citra dari y=2 adalah $2(u^2+v^2)=16v$, jadi $u^2+(v-4)^2=16$. Lingkaran pusat (0,4), radius 4, asal hilang. Jika titik nonasal memenuhi lingkaran ini, inversi memberi $y=16v/(u^2+v^2)=2$; dengan demikian setiap titik nonasal benar-benar berasal dari garis.
+10. Lingkaran awal $x^2+y^2-4x=0$. Dengan R²=9, hasil $-36u+81=0$, yaitu garis $u=9/4$. Garis ini tidak melalui asal, dan setiap titiknya dapat diinvers balik menjadi titik nonasal pada lingkaran awal.
+
+#### 11. Kredit sumber dan batas cakupan
+
+Serge Lang, *Basic Mathematics*, §14.1 hlm.345–351 (PDF361–367), dibaca ulang penuh. Pemetaan garis dan lingkaran, elips dilasi campuran, parametrik polinomial, jejak yang sebagian, parameter waktu, fungsi jarak, pemetaan polar atas persegi panjang/radial/lingkaran merupakan keluarga konsep dan latihan yang menjadi dasar Bagian 1–4. Semua angka, situasi, dan tugas ditulis baru. Pernyataan pada sumber tentang $t^2$ sebagai fungsi yang meningkat disertai pembatasan tanda t yang diperlukan; pada seluruh real ia tidak monoton.
+
+R3, *Calculus Made Easy*, Pendahuluan 1 hlm.10–17 (PDF17–24), dibaca ulang penuh untuk pengertian fungsi beberapa variabel dan pemetaan. Kita membedakan dimensi domain dari dimensi grafik; klaim historis tentang dimensi koordinat tidak dijadikan alasan menghapus koordinat keluaran.
+
+R7 Courant–Robbins, *What Is Mathematics?*, VI §1 hlm.273–289 (PDF298–314), telah dibaca dalam audit OCR/visual tim sebelumnya. Ini mendukung pemetaan, proyeksi, koordinat, fungsi beberapa variabel, inversi lingkaran dan hubungan insidensi. Bukti homogen, pemeriksaan domain/citra, contoh inversi garis/lingkaran, serta penyangkal lintasan garis adalah pengembangan orisinal. Topologi umum, transformasi proyektif secara sistematis, teori matriks 3×3, limit multivariabel formal dan analisis diferensial parametrik tidak diklaim tuntas; fondasinya terbuka ke Linear Algebra dan kalkulus.
+
+Bab ini memuat 48 latihan dan 10 evaluasi dengan pembahasan terpisah. Sebelum melanjutkan, pastikan Anda mampu menemukan citra tepat sebuah pemetaan, mempertahankan domain saat menghapus parameter, membedakan jejak dan gerak, menghubungkan level dengan fungsi banyak variabel, dan memeriksa transformasi proyektif serta inversi dua arah.
+
+[Kembali ke peta Precalculus](books/precalculus/README.md).
+
+### Bab PC 9.1 E — Ekstremum geometris dan evaluasi konik
+
+Kita telah mempelajari beberapa cara menggambarkan kurva: lokus dari kondisi jarak, persamaan Kartesius, konik hasil irisan bidang, koordinat polar, hingga lintasan parametrik.
+
+Pada bab penutup PC09 ini, kita akan memanfaatkan geometri untuk memecahkan masalah nilai terbesar dan terkecil tanpa kalkulus. Setelah itu, satu evaluasi menyeluruh akan menguji apakah pembaca dapat berpindah antara representasi tersebut sambil menjaga semua syaratnya.
+
+#### 1. Ekstremum dengan kendala geometris
+
+**Kredit sumber:** R7, Richard Courant dan Herbert Robbins, direvisi Ian Stewart, *What Is Mathematics?*, edisi kedua (1996), Bab VII §1 hlm. cetak 330–338 (PDF 355–363).
+
+Ekstremum (*extremum*) berarti nilai ekstrem, yakni nilai terbesar atau terkecil. Untuk mengetahui apakah persoalan ekstremum memiliki penyelesaian, kita terlebih dahulu harus mengetahui himpunan titik yang diizinkan dan besaran yang akan dibandingkan.
+
+Contoh: jika kita memilih titik $P$ pada garis yang melalui asal, jaraknya ke asal memiliki nilai minimum nol. Tetapi jika garis itu tidak dibatasi, jaraknya tidak memiliki nilai maksimum.
+
+Pada garis yang sama, jika titik asal dikeluarkan, nilai jarak dapat dibuat sedekat yang diinginkan dengan nol tetapi tidak pernah sama dengan nol. Dalam situasi itu, nol adalah batas bawah terbaik, bukan minimum yang diperoleh.
+
+Ini membedakan dua tugas: mencari batas dan membuktikan bahwa suatu titik yang diizinkan benar-benar mencapainya.
+
+##### 1.1 Maksimum luas segitiga dengan dua sisi tetap
+
+Ambil dua sisi segitiga dengan panjang $a,b>0$ dan sudut di antaranya $\theta$, dengan $0\le\theta\le\pi$ jika kita mengizinkan kasus degenerat.
+
+Jadikan sisi panjang $a$ sebagai alas. Tinggi segitiga adalah $b\sin\theta$, sehingga:
+
+```math
+L=\frac12 ab\sin\theta.
+```
+
+Karena $0\le\sin\theta\le1$, berlaku $L\le ab/2$. Kesamaan terjadi tepat ketika $\theta=\pi/2$.
+
+Jadi luas maksimum dicapai jika kedua sisi tersebut tegak lurus. Kita tidak perlu menghitung turunan fungsi sinus. Batas koordinat lingkaran satuan dan keberadaan sudut siku-siku sudah menyelesaikan persoalan.
+
+Jika dua sisi yang dipilih tidak boleh membentuk sudut siku-siku, misalnya sudut dibatasi $0<\theta<\pi/2$, luas dapat mendekati $ab/2$, tetapi tidak mencapainya. Mengubah domain dapat mengubah status maksimum.
+
+#### 2. Teorema Heron: jalan terpendek melalui sebuah garis
+
+**Kredit sumber:** R7 VII §1, hlm. 330–332. Nama Heron di sini merujuk pada persoalan jalan terpendek dengan pantulan, bukan rumus luas segitiga dari tiga panjang sisi yang juga dikenal dengan nama Heron. Bagian sumber ini membuktikan masalah pantulan; kita tidak mengatribusikan rumus luas Heron pada halaman yang tidak membahasnya.
+
+##### 2.1 Membuka lipatan jalur
+
+Diberikan dua titik $P,Q$ pada sisi yang sama dari sebuah garis $L$, dan keduanya tidak berada pada $L$. Kita ingin menemukan $R\in L$ yang meminimalkan:
+
+```math
+d(P,R)+d(R,Q).
+```
+
+Cerminkan titik $P$ terhadap $L$ dan namai hasilnya $P'$. Setiap titik $R\in L$ berjarak sama terhadap $P$ dan $P'$, karena garis $L$ merupakan sumbu tegak lurus ruas $PP'$.
+
+Oleh sebab itu:
+
+```math
+d(P,R)+d(R,Q)=d(P',R)+d(R,Q).
+```
+
+Ketaksamaan segitiga memberi:
+
+```math
+d(P',R)+d(R,Q)\ge d(P',Q).
+```
+
+Kesamaan berlaku tepat ketika $R$ berada pada ruas tertutup $P'Q$. Karena $P'$ dan $Q$ berada pada sisi berlawanan dari $L$, ruas itu memotong $L$ di tepat satu titik.
+
+Titik potong itulah kandidat yang benar-benar mencapai batas. Dengan demikian ia adalah penyelesaian minimum yang unik.
+
+##### 2.2 Contoh aljabar dengan garis mendatar
+
+Ambil $L$ sebagai garis $y=0$, $P=(1,3)$ dan $Q=(9,1)$. Cerminan $P$ adalah $P'=(1,-3)$.
+
+Parametrisasikan ruas $P'Q$:
+
+```math
+P'+t(Q-P')=(1+8t,-3+4t),
+\qquad 0\le t\le1.
+```
+
+Untuk mencapai garis $L$, komponen kedua harus nol:
+
+```math
+-3+4t=0\quad\Longrightarrow\quad t=\frac34.
+```
+
+Maka titik peminimum adalah $R=(7,0)$.
+
+Panjang minimum:
+
+```math
+d(P',Q)=\sqrt{8^2+4^2}=4\sqrt5.
+```
+
+Periksa menggunakan titik asli: jarak $P$ ke $R$ adalah $\sqrt{6^2+3^2}=3\sqrt5$, dan jarak $R$ ke $Q$ adalah $\sqrt{2^2+1^2}=\sqrt5$. Jumlahnya memang $4\sqrt5$.
+
+##### 2.3 Aturan sudut pantul
+
+Pada $R$ yang ditemukan, ruas dari $P'$ menuju $R$ dan dari $R$ menuju $Q$ berada pada satu garis lurus.
+
+Pencerminan terhadap $L$ membawa arah $RP'$ menjadi $RP$. Karena pencerminan menjaga besar sudut terhadap garis cermin, ruas $RP$ dan $RQ$ membentuk sudut yang sama terhadap $L$.
+
+Hasil ini sejalan dengan hukum pemantulan ideal dalam geometri optik. Pembuktian kita tentang panjang lintasan berlaku untuk model garis lurus dan pantulan ideal. Ia bukan klaim bahwa setiap proses fisik dalam medium sembarang harus meminimalkan panjang geometris atau waktu dengan rumus yang sama.
+
+##### 2.4 Jika permukaan yang boleh disentuh hanya sebuah segmen
+
+Misalkan pada contoh sebelumnya, titik pantul hanya diizinkan pada bagian $0\le x\le5$ dari garis $L$. Titik terbaik bebas $(7,0)$ tidak lagi sah.
+
+Kita perlu mengevaluasi titik yang benar-benar dapat dipilih.
+
+Tuliskan $R=(x,0)$ dan fungsi panjang:
+
+```math
+s(x)=\sqrt{(x-1)^2+9}+\sqrt{(x-9)^2+1}.
+```
+
+Fungsi jarak dari titik tetap bersifat konveks sepanjang suatu garis. Buktinya, untuk titik $R_t=(1-t)R_1+tR_2$, $0\le t\le1$, ketaksamaan segitiga memberi:
+
+```math
+d(P,R_t)\le (1-t)d(P,R_1)+t d(P,R_2).
+```
+
+Penjumlahan dua ketaksamaan serupa menunjukkan $s$ konveks.
+
+Jika minimum bebas terjadi pada $x_*=7$, maka untuk $x<y\le7$, titik $y$ merupakan kombinasi konveks dari $x$ dan $7$. Karena $s(7)\le s(x)$, konveksitas menjamin $s(y)\le s(x)$. Jadi fungsi tidak menurun ketika berjalan menjauhi minimum ke kiri, atau ekuivalen, tidak menaik ketika mendekati minimum dari kiri.
+
+Dengan demikian pada segmen $[0,5]$, nilai terkecil dicapai pada ujung kanan $x=5$. Panjangnya $\sqrt{16+9}+\sqrt{16+1}=5+\sqrt{17}$.
+
+Argumen ini juga menjelaskan aturan segmentasi umum: jika titik pantul bebas berada di dalam segmen, gunakan titik itu. Jika berada di luar segmen tertutup, gunakan ujung yang paling dekat ke posisinya sepanjang garis. Pada segmen terbuka, ujung tersebut mungkin dilarang dan nilai minimum dapat gagal dicapai.
+
+##### 2.5 Lebih dari satu pantulan
+
+Andaikan jalur diwajibkan dari $P$ menuju garis $L$, kemudian garis $M$, lalu menuju $Q$.
+
+Cerminkan $Q$ terhadap $M$ untuk memperoleh $Q'$, dan cerminkan $Q'$ terhadap $L$ untuk memperoleh $Q''$. Untuk setiap kandidat $R\in L,S\in M$:
+
+```math
+\begin{aligned}
+PR+RS+SQ
+&=PR+RS+SQ'\\
+&\ge PR+RQ'\\
+&=PR+RQ''\\
+&\ge PQ''.
+\end{aligned}
+```
+
+Notasi $PR$ di bagian ini berarti panjang ruas, bukan koordinat.
+
+Supaya mencapai batas, harus ada $R$ pada ruas $PQ''$ sekaligus pada $L$, dan $S$ pada ruas $RQ'$ sekaligus pada $M$. Selain itu urutan pantulan dan semua batasan segmen harus terpenuhi.
+
+Jika konstruksi pencerminan menghasilkan titik di luar segmen, atau urutan perpotongannya tidak cocok dengan jalur yang disyaratkan, batas tersebut belum tentu dapat dicapai. Jangan menyatakan jalur terpendek hanya karena berhasil menggambar garis hasil pencerminan.
+
+Mengganti urutan dua pantulan juga dapat mengubah hasil. Pencerminan terhadap garis yang berbeda umumnya tidak komutatif; tidak ada aturan umum bahwa kedua urutan mempunyai panjang sama.
+
+Kasus ketika $P$ dan $Q$ berada pada sisi berlawanan suatu garis mempunyai perlakuan berbeda: ruas langsung $PQ$ sudah memotong garis dan memberikan jarak minimum $PQ$. Pencerminan tidak selalu diperlukan.
+
+#### 3. Penerapan ekstremum pada segitiga
+
+**Kredit sumber:** R7 VII §1 hlm. 332–333.
+
+##### 3.1 Perimeter minimum untuk alas dan luas tetap
+
+Misalkan alas segitiga merupakan ruas dari $P=(-c/2,0)$ hingga $Q=(c/2,0)$, dengan $c>0$. Luas segitiga diberikan $A>0$.
+
+Tinggi segitiga terhadap alas harus:
+
+```math
+h=\frac{2A}{c}>0.
+```
+
+Pilih puncak $R$ di sisi atas alas; ia harus berada pada garis $y=h$. Masalah meminimalkan perimeter setara dengan meminimalkan $PR+RQ$, karena alas tetap.
+
+Pencerminan $P$ terhadap $y=h$ memberi $P'=(-c/2,2h)$. Ruas $P'Q$ memotong garis $y=h$ tepat pada titik tengahnya, yaitu $(0,h)$. Menurut teorema Heron, titik ini meminimalkan jumlah kedua sisi.
+
+Maka segitiga dengan alas dan luas tetap memiliki perimeter minimum pada bentuk sama kaki, dengan kedua kaki panjang $\sqrt{(c/2)^2+h^2}$.
+
+Jika puncak dapat berada di sisi bawah alas, pencerminan seluruh bangun memberi kandidat sama panjang di $(0,-h)$. Jadi pada gabungan dua sisi terdapat dua posisi optimal, bukan satu, walaupun bentuk segitiganya sama melalui refleksi.
+
+##### 3.2 Luas maksimum untuk alas dan jumlah kaki tetap
+
+Sekarang alas panjangnya $c$ dan jumlah sisi lainnya $s$. Agar ada segitiga nondegenerat, kita memerlukan $s>c$.
+
+Untuk segitiga dengan tinggi $h$, hasil bagian sebelumnya menunjukkan:
+
+```math
+s\ge2\sqrt{(c/2)^2+h^2}.
+```
+
+Kuadratkan dua ruas yang sama-sama tidak negatif, kemudian susun:
+
+```math
+h^2\le\frac{s^2-c^2}{4}.
+```
+
+Maka luasnya memenuhi:
+
+```math
+A=\frac{ch}{2}\le\frac c4\sqrt{s^2-c^2}.
+```
+
+Segitiga sama kaki dengan kedua kaki $s/2$ memang memiliki tinggi $\tfrac12\sqrt{s^2-c^2}$, sehingga mencapai batas ini.
+
+Contoh: alas enam, jumlah kedua kaki sepuluh. Tinggi maksimum $\sqrt{25-9}=4$; luas maksimum $6(4)/2=12$ satuan persegi.
+
+Jika $s=c$, hanya bentuk degenerat yang mungkin: puncaknya pada ruas alas dan luas nol. Jika $s<c$, tidak ada segitiga demikian, karena melanggar ketaksamaan segitiga.
+
+#### 4. Sifat pantulan elips dan hiperbola
+
+**Kredit sumber:** R7 VII §1, hlm. 333–336; R7 IV §8, hlm. 198–214 untuk konteks konik. Bukti di bawah menghubungkan konstruksi refleksi dengan persamaan tangen aljabar, sehingga tidak membutuhkan turunan.
+
+##### 4.1 Garis singgung elips dan normal bisektor
+
+Ambil elips standar:
+
+```math
+\frac{x^2}{a^2}+\frac{y^2}{b^2}=1,\qquad
+a>b>0,\qquad c^2=a^2-b^2.
+```
+
+Untuk titik $R=(x_0,y_0)$ pada elips, definisikan vektor:
+
+```math
+N=\left(\frac{x_0}{a^2},\frac{y_0}{b^2}\right).
+```
+
+Vektor $N$ bukan nol karena titik asal tidak berada pada elips.
+
+Pertimbangkan garis melalui $R$ dengan arah $w$ yang tegak lurus $N$. Masukkan titik $R+tw$ ke persamaan elips. Suku konstan memenuhi persamaan karena $R$ berada pada elips; koefisien $t$ adalah $2N\cdot w=0$. Sisa persamaan menjadi:
+
+```math
+t^2\left(\frac{w_1^2}{a^2}+\frac{w_2^2}{b^2}\right)=0.
+```
+
+Untuk $w\ne0$, koefisien dalam kurung positif. Maka hanya $t=0$ yang memberi perpotongan. Garis ini menyentuh elips dengan akar perpotongan ganda pada $R$. Persamaannya adalah:
+
+```math
+\frac{x_0x}{a^2}+\frac{y_0y}{b^2}=1.
+```
+
+Ini merupakan garis singgung aljabar, yang diperoleh tanpa menggunakan rumus turunan.
+
+Sekarang ambil kedua fokus $F_L=(-c,0)$ dan $F_R=(c,0)$. Tuliskan jarak $d_L,d_R$ dari $R$ ke fokus, serta dua vektor satuan yang menunjuk dari $R$ ke fokus:
+
+```math
+u=\frac{F_L-R}{d_L},\qquad v=\frac{F_R-R}{d_R}.
+```
+
+Kedua jarak positif karena fokus tidak berada pada elips nondegenerat. Dari bukti elips sebelumnya, $d_L+d_R=2a$ dan $d_L-d_R=2cx_0/a$.
+
+Hitung jumlah kedua vektor. Komponen mendatar:
+
+```math
+(u+v)_1=\frac{-c-x_0}{d_L}
++\frac{c-x_0}{d_R}
+=\frac{-2b^2x_0/a}{d_Ld_R}.
+```
+
+Komponen vertikal:
+
+```math
+(u+v)_2
+=-y_0\left(\frac1{d_L}+\frac1{d_R}\right)
+=\frac{-2ay_0}{d_Ld_R}.
+```
+
+Jadi:
+
+```math
+u+v=-\frac{2ab^2}{d_Ld_R}N.
+```
+
+Dengan demikian $u+v$ adalah normal garis singgung. Jumlah dua vektor satuan bukan nol mengarah pada bisektor internal sudut di antara keduanya. Buktinya, hasil kali titik masing-masing dengan $u+v$ sama, yaitu $1+u\cdot v$, dan kedua vektor memiliki panjang sama. Jika $u+v=0$, keduanya berlawanan arah; hal itu memerlukan $R$ berada di antara kedua fokus, yang tidak mungkin untuk elips dengan jumlah jarak $2a>2c$.
+
+Jadi normal elips membagi sudut internal dua arah menuju fokus. Garis singgung, yang tegak lurus normal, membuat besar sudut yang sama terhadap kedua garis fokus.
+
+##### 4.2 Mengapa pantulan dari satu fokus menuju fokus lain?
+
+Cerminkan arah satuan $u$ terhadap garis singgung. Karena normal sejajarnya $u+v$, formula pencerminan vektor pada garis dengan normal $N_0\ne0$ adalah:
+
+```math
+w'=w-2\frac{w\cdot N_0}{N_0\cdot N_0}N_0.
+```
+
+Ambil $w=u$ dan $N_0=u+v$. Karena kedua vektor panjang satu:
+
+```math
+2\frac{u\cdot(u+v)}{\|u+v\|^2}
+=\frac{2(1+u\cdot v)}{2+2u\cdot v}=1.
+```
+
+Pencerminan $u$ adalah $u-(u+v)=-v$.
+
+Arah sinar datang dari fokus kiri menuju titik $R$ adalah $-u$. Arah yang tercermin adalah pencerminan dari $-u$, yaitu $v$, yang tepat menunjuk menuju fokus kanan. Itulah sifat refleksi elips.
+
+Hasil ini berkaitan dengan teorema Heron: cerminkan fokus kiri terhadap garis singgung. Titik hasil pencerminan terletak pada perpanjangan sinar ke fokus kanan lewat $R$. Maka $R$ meminimalkan jumlah kedua jarak di sepanjang garis singgung, dan nilai minimumnya $2a$.
+
+##### 4.3 Garis singgung hiperbola dan bisektor yang berbeda
+
+Ambil hiperbola mendatar standar:
+
+```math
+\frac{x^2}{a^2}-\frac{y^2}{b^2}=1,\qquad
+c^2=a^2+b^2.
+```
+
+Untuk $R=(x_0,y_0)$ pada cabang kanan, gunakan:
+
+```math
+N=\left(\frac{x_0}{a^2},-\frac{y_0}{b^2}\right).
+```
+
+Garis melalui $R$ dengan arah tegak lurus $N$ mempunyai bentuk:
+
+```math
+\frac{x_0x}{a^2}-\frac{y_0y}{b^2}=1.
+```
+
+Buktikan sifat singgungnya dengan memilih $w=(y_0/b^2,x_0/a^2)$, yang tegak lurus $N$ dan tidak nol. Pada substitusi $R+tw$ ke persamaan hiperbola, suku linear hilang. Koefisien kuadratnya:
+
+```math
+\frac{w_1^2}{a^2}-\frac{w_2^2}{b^2}
+=\frac{a^2y_0^2-b^2x_0^2}{a^4b^4}
+=-\frac{1}{a^2b^2}\ne0.
+```
+
+Persamaan perpotongan memaksa $t=0$ dengan akar ganda. Syarat ini menghindari kesalahan menganggap setiap garis yang hanya memotong hiperbola di satu titik berhingga pasti merupakan tangen; garis sejajar asimtot dapat memiliki satu perpotongan berhingga tanpa menjadi tangen.
+
+Untuk titik cabang kanan, kita telah membuktikan $d_L-d_R=2a$ dan $d_L+d_R=2cx_0/a$. Definisikan arah menuju fokus:
+
+```math
+u=(F_L-R)/d_L,\qquad v=(F_R-R)/d_R.
+```
+
+Hitung berbeda dari kasus elips, yaitu **selisih** arah satuan:
+
+```math
+\begin{aligned}
+(u-v)_1&=\frac{-2b^2x_0/a}{d_Ld_R},\\
+(u-v)_2&=\frac{2ay_0}{d_Ld_R}.
+\end{aligned}
+```
+
+Karena itu $u-v=-2ab^2N/(d_Ld_R)$. Selisih arah satuan merupakan normal garis singgung.
+
+Jumlah $u+v$ tegak lurus $u-v$, karena $(u+v)\cdot(u-v)=\|u\|^2-\|v\|^2=0$. Jika $u+v\ne0$, ia sejajar garis singgung dan membagi sudut internal antara kedua arah menuju fokus.
+
+Pada puncak hiperbola, $u=-v$ sehingga jumlah dua arah nol. Di sini kedua sinar fokus berlawanan arah dan garis singgung tegak lurus garis fokus; ia tetap membagi sudut lurus menjadi dua siku-siku. Normal $u-v$ masih bukan nol.
+
+Dengan pencerminan vektor terhadap garis singgung (normal $u-v$), kita memperoleh:
+
+```math
+u'=u-2\frac{u\cdot(u-v)}{\|u-v\|^2}(u-v)
+=u-(u-v)=v.
+```
+
+Jadi pencerminan **arah datang** $-u$ adalah $-v$. Sinar hasil pantulan bergerak menjauh dari fokus lain sepanjang garis yang jika diperpanjang balik melalui fokus tersebut. Ini berbeda dari refleksi elips, yang mengarahkan sinar menuju fokus kedua.
+
+Untuk cabang kiri, gunakan pencerminan bentuk hiperbola melalui sumbu vertikal; peran fokus bertukar dan hukum yang sama berlaku.
+
+##### 4.4 Contoh hukum pantul pada titik puncak
+
+Untuk elips $x^2/25+y^2/9=1$ dan titik $(0,3)$, garis singgung adalah $y=3$. Fokus $(-4,0),(4,0)$. Arah menuju fokus kiri $u=(-4,-3)/5$, fokus kanan $v=(4,-3)/5$.
+
+Normal $u+v=(0,-6/5)$ vertikal. Sinar datang dari fokus kiri mempunyai arah $(4,3)/5$; cerminkan terhadap garis mendatar, diperoleh $(4,-3)/5=v$. Ia menuju fokus kanan.
+
+Untuk hiperbola $x^2/9-y^2/16=1$ pada puncak kanan $(3,0)$, fokus $(-5,0),(5,0)$. Arah ke fokus kiri $(-1,0)$ dan ke fokus kanan $(1,0)$. Garis singgung $x=3$ vertikal. Sinar datang dari fokus kiri menuju kanan; setelah dicerminkan bergerak ke kiri, yaitu menjauhi fokus kanan. Hukum kedua konik dapat diperiksa pada kasus konkret ini.
+
+#### 5. Ekstremum selisih jarak dan jarak ke kurva
+
+**Kredit sumber:** R7 VII §1 hlm. 334–338. Pernyataan umum pada sumber diberi syarat eksplisit tentang pencapaian, posisi titik, dan keberadaan garis singgung.
+
+##### 5.1 Selisih jarak dengan titik pada sisi yang berlawanan
+
+Misalkan $P,Q$ berada pada sisi berlawanan dari garis $L$, dan keduanya tidak berada pada $L$. Cerminkan $P$ terhadap $L$ menjadi $P'$. Sekarang $P',Q$ berada pada sisi yang sama.
+
+Untuk setiap $R\in L$:
+
+```math
+|d(P,R)-d(Q,R)|
+=|d(P',R)-d(Q,R)|
+\le d(P',Q).
+```
+
+Ketaksamaan terakhir adalah ketaksamaan segitiga terbalik.
+
+Jika $P'\ne Q$, dan garis melalui $P',Q$ tidak sejajar $L$, titik perpotongannya $R$ terletak di luar ruas $P'Q$ karena kedua ujung berada pada sisi sama dari $L$. Maka salah satu titik $P',Q$ berada di antara $R$ dan titik lainnya, dan kesamaan pada ketaksamaan segitiga terbalik tercapai.
+
+Jadi batas maksimum $d(P',Q)$ dicapai tepat pada perpotongan itu. Pada kasus tersebut, jumlah jarak biasanya tidak mempunyai batas atas di sepanjang garis tak berhingga; tetapi **besar selisih** jarak dapat mempunyai maksimum.
+
+Contoh: $L$ adalah $y=0$, $P=(0,2)$, $Q=(3,-5)$. Cerminan $P'=(0,-2)$. Garis melalui $P',Q$ dapat ditulis $(0,-2)+t(3,-3)$. Saat koordinat vertikal nol, $t=-2/3$, sehingga $R=(-2,0)$.
+
+Besar selisih maksimum adalah $d(P',Q)=3\sqrt2$.
+
+##### 5.2 Batas yang tidak dicapai dan kasus konstan
+
+Ada pengecualian penting.
+
+Jika $P'$ dan $Q$ berhimpit, dua jarak asli sama untuk setiap $R\in L$. Selisih bertanda dan besar selisih selalu nol. Semua titik memberikan maksimum dan minimum yang sama.
+
+Jika $P',Q$ berbeda namun garis penghubungnya sejajar $L$, perpotongan berhingga tidak ada. Misalkan, setelah mengambil $L$ sebagai $y=0$, kedua titik hasil pembandingan adalah $P'=(p,-h)$ dan $Q=(q,-h)$, dengan $h>0$, $p\ne q$.
+
+Batas dari ketaksamaan segitiga terbalik adalah $|p-q|$. Kesamaan tidak mungkin pada titik berhingga di $L$, karena $L$ sejajar garis $P'Q$ dan berbeda darinya.
+
+Apakah batas itu benar-benar batas atas terbaik? Ambil $R=(x,0)$. Rasionalisasi selisih jarak:
+
+```math
+\begin{aligned}
+d(P',R)-d(Q,R)
+=\frac{(x-p)^2-(x-q)^2}
+{\sqrt{(x-p)^2+h^2}+\sqrt{(x-q)^2+h^2}}.
+\end{aligned}
+```
+
+Pembilangnya $2(q-p)x+p^2-q^2$. Bagi pembilang dan penyebut dengan $|x|$ untuk $x\ne0$. Ketika $x$ semakin besar secara positif, penyebut hasil pembagian mendekati dua, dan pembilang hasil pembagian mendekati $2(q-p)$. Maka besar selisih mendekati $|q-p|$.
+
+Dengan demikian batas atas itu dapat didekati, tetapi tidak dicapai. Ia adalah supremum, bukan maksimum.
+
+Titik dengan selisih nol juga tidak selalu ada. Kondisi $d(P,R)=d(Q,R)$ mengharuskan $R$ berada pada garis sumbu tegak lurus $PQ$. Jika garis tersebut sejajar dan berbeda dari $L$, tidak ada titik nol. Contohnya $P=(0,2),Q=(0,-3)$ dan $L:y=0$. Pada $R=(x,0)$, jaraknya $\sqrt{x^2+4}$ serta $\sqrt{x^2+9}$, yang tidak pernah sama.
+
+##### 5.3 Selisih bertanda dan besar selisih
+
+Masalah memaksimumkan $|p-q|$ berbeda dari mencari maksimum dan minimum $p-q$.
+
+Jika pada suatu titik $p<q$, besar selisih ialah $q-p$, sedangkan selisih bertanda $p-q$ negatif. Titik ekstrem absolut dapat berupa titik minimum selisih bertanda, bukan maksimum.
+
+Titik tempat kedua jarak sama meminimalkan besar selisih menjadi nol, jika titik itu ada. Tetapi apabila tanda selisih berubah ketika berpindah melewati titik itu, ia bukan maksimum atau minimum selisih bertanda.
+
+Dalam R7 hlm. 335–336, kasus ini dianalisis dalam hubungan dengan posisi kedua titik terhadap garis. Kita mempertahankan syarat keberadaan perpotongan sumbu tegak lurus, karena tidak semua konfigurasi mempunyai titik selisih nol.
+
+##### 5.4 Jarak ekstrem ke kurva yang memiliki garis singgung
+
+Untuk sebuah kurva sederhana tertutup yang merupakan jejak fungsi kontinu pada interval tertutup berhingga, fungsi jarak kontinu akan memiliki nilai minimum dan maksimum. Pembuktian formal keberadaan melalui kekompakan akan dibahas pada materi limit dan kontinuitas.
+
+Misalkan sekarang titik ekstrem $R$ telah ada, $P\ne R$, dan kurva mempunyai garis singgung reguler di $R$. Lingkaran berpusat $P$ dengan jari-jari $PR$:
+
+- tidak mempunyai titik kurva di bagian dalam apabila $R$ adalah titik jarak minimum;
+- tidak mempunyai titik kurva di bagian luar apabila $R$ adalah titik jarak maksimum.
+
+Jika kontak tersebut mempunyai garis singgung bersama (yang perlu dijamin oleh regularitas kurva), garis $PR$ tegak lurus garis singgung lingkaran dan juga garis singgung kurva.
+
+Ini merupakan **kondisi perlu**, bukan jaminan bahwa setiap garis normal menghasilkan ekstrem global. Kurva dapat memiliki beberapa titik normal, yang tidak semuanya merupakan titik terdekat atau terjauh.
+
+Jika $P=R$, jarak minimum nol tetapi vektor $PR$ nol, sehingga arah normal tidak dapat ditentukan melalui ruas itu. Pada kurva dengan titik sudut atau singularitas, garis singgung tunggal mungkin juga tidak ada. Jangan memaksakan kondisi normal pada kasus tersebut.
+
+##### 5.5 Diameter dan jarak ekstrem antara dua kurva
+
+Jika dua ujung $R,S$ merupakan diameter (ruas terpanjang) dari kurva tertutup yang reguler, maka untuk titik $S$ tetap, titik $R$ harus memaksimumkan jarak ke $S$; jika tidak, mengganti $R$ akan menghasilkan ruas yang lebih panjang.
+
+Dengan alasan dari bagian sebelumnya, ruas diameter tegak lurus garis singgung pada $R$. Pertukarkan peran $R,S$ untuk memperoleh kondisi di ujung lain.
+
+Demikian pula, jika ruas menghubungkan dua kurva tertutup yang terpisah, dan pasangan ujungnya benar-benar mencapai jarak minimum atau maksimum, setiap ujung dapat dipandang sebagai titik ekstrem jarak ke ujung lainnya. Pada kontak yang reguler dan jarak bukan nol, ruas tersebut normal terhadap kedua kurva.
+
+Sifat ini tidak membuktikan bahwa setiap pasangan normal bersama mencapai nilai ekstrem. Ketika ada beberapa pasangan, bandingkan jarak aktual dan periksa kendala.
+
+##### 5.6 Jumlah dan selisih jarak pada kurva: konik sebagai kurva level
+
+Untuk dua fokus $P,Q$ tetap, fungsi $S(R)=PR+QR$ mempunyai kurva level berupa elips nondegenerat jika levelnya lebih besar dari $PQ$. Fungsi $D(R)=PR-QR$ mempunyai level berupa cabang hiperbola nondegenerat jika besar level berada ketat antara nol dan $PQ$.
+
+Jika $R$ mencapai ekstrem pada kurva kendala $C$, kurva kendala tidak menyeberang dari nilai yang lebih rendah ke lebih tinggi melalui titik tersebut. Bila kurva level nondegenerat dan keduanya reguler dengan garis singgung bersama, garis singgung konik di $R$ juga merupakan garis singgung $C$. Sifat refleksi konik kemudian memberi kesamaan besar sudut garis fokus terhadap tangen $C$.
+
+Ini menjelaskan metode geometris ekstremum dengan kurva level. Tetapi kita tidak mengklaim bahwa kondisi kontak selalu berlaku tanpa regularitas, tidak mengklaim semua kontak adalah ekstrem, dan tidak memaksakannya pada level degenerat.
+
+Contoh kegagalan kasus fokus berbeda sisi: ambil kurva lingkaran satuan, fokus $P=(0,0)$ di dalam dan $Q=(3,0)$ di luar. Titik $R=(1,0)$ pada lingkaran memberi $PR+RQ=1+2=3=PQ$, minimum yang mungkin menurut ketaksamaan segitiga. Level ini adalah ruas garis antara fokus, bukan elips nondegenerat. Maka pembuktian garis singgung elips sebelumnya tidak dapat dipakai begitu saja.
+
+Bagian ini menyiapkan cara berpikir optimasi dengan kendala; pembuktian umum tentang kontak melalui turunan dan regularitas tetap merupakan materi lanjutan.
+
+#### 6. Evaluasi menyeluruh PC09 (28 soal utama)
+
+Evaluasi berikut mencakup PC09.01–16. Kerjakan dengan representasi yang paling tepat, dan nyatakan syarat saat menggunakan kuadrat, pembagian, transformasi, atau invers.
+
+##### Kelompok A — konik metrik dan klasifikasi
+
+**1. Lingkaran melalui tiga titik.**  
+Tentukan persamaan lingkaran melalui $(-1,0),(5,0),(-1,8)$, serta pusat dan jari-jarinya. Jelaskan mengapa unik.
+
+**2. Degenerasi lingkaran.**  
+Klasifikasikan ketiga himpunan penyelesaian:
+
+```math
+x^2+y^2+4x-2y+4=0,\quad
+x^2+y^2+4x-2y+5=0,\quad
+x^2+y^2+4x-2y+6=0.
+```
+
+**3. Parabola fokus–direktriks miring.**  
+Temukan persamaan lokus yang berjarak sama dari $(1,1)$ dan garis $x+y=-2$. Gunakan jarak titik ke garis dan buktikan penguadratan sah. Tentukan puncak.
+
+**4. Elips dan fokus.**  
+Dua fokus ada di $(0,\pm3)$ dan jumlah jaraknya sepuluh. Tentukan persamaan elips, semisumbu utama dan minor, serta eksentrisitas. Buktikan arah balik bahwa titik yang memenuhi persamaan memang mempunyai jumlah jarak sepuluh.
+
+**5. Hiperbola dan asimtot.**  
+Untuk $x^2/16-y^2/25=1$, tentukan fokus, eksentrisitas, dan asimtot. Berikan ambang yang cukup agar beda ordinat terhadap garis asimtot yang cocok kurang dari $0.05$.
+
+**6. Klasifikasi dengan rotasi.**  
+Dengan transformasi $U=(x+y)/\sqrt2$, $V=(-x+y)/\sqrt2$, klasifikasikan $4x^2+4y^2-6xy=14$. Tentukan persamaan dalam koordinat baru dan jelaskan bahwa ukuran sumbu harus dibaca di koordinat setelah rotasi.
+
+**7. Klasifikasi degenerat.**  
+Klasifikasikan $x^2-y^2=0$, $x^2+y^2=0$, $x^2+y^2=-4$, dan $(x-2)^2=9$. Jelaskan mengapa semuanya bukan konik nondegenerat meskipun merupakan persamaan kuadrat.
+
+##### Kelompok B — kerucut dan bola Dandelin
+
+**8. Irisan kerucut dan bidang sederhana.**  
+Ambil kerucut ganda $z^2=4(x^2+y^2)$. Klasifikasikan irisan dengan $z=6$, $z=2x+4$, $z=3x+4$, dan $z=0$. Untuk kasus miring, sebutkan bahwa koordinat intrinsik pada bidang perlu memakai arah ortonormal, walaupun tanda kuadrat dapat dibaca dari eliminasi.
+
+**9. Fokus dari dua bola Dandelin.**  
+Jelaskan mengapa untuk bidang yang memotong hanya satu bagian kerucut ganda dan menghasilkan elips, jumlah jarak titik irisan ke kedua titik singgung bola Dandelin tetap. Sebutkan alasan ruas garis singgung dari satu titik ke satu bola sama panjang.
+
+**10. Hiperbola dan Dandelin.**  
+Untuk bidang yang memotong kedua bagian kerucut, jelaskan perbedaan hubungan panjang ruas generator yang menyebabkan selisih, bukan jumlah, jarak fokus menjadi tetap. Nyatakan mengapa selisih mutlak diperlukan untuk dua cabang.
+
+##### Kelompok C — polar dan parameter
+
+**11. Koordinat polar bertanda.**  
+Ubah $(r,\theta)=(-6,\pi/3)$ menjadi koordinat Kartesius. Berikan representasi dengan jari-jari positif dan sudut dalam $[0,2\pi)$. Apa yang terjadi pada sudut ketika $r=0$?
+
+**12. Jarak polar.**  
+Hitung jarak antara titik berkoordinat polar $(3,\pi/6)$ dan $(5,2\pi/3)$ menggunakan identitas kosinus selisih. Periksa syarat jika jari-jari bertanda dipakai.
+
+**13. Persamaan polar fokus–direktriks.**  
+Fokus di asal, direktriks $x=4$, dan eksentrisitas $e=1/2$. Turunkan bentuk $r(\theta)$ dengan $r\ge0$, lalu klasifikasikan koniknya.
+
+**14. Denominator kurva polar dan cabang hiperbola.**  
+Pertimbangkan $r=3/(1+2\cos\theta)$ dengan jari-jari bertanda. Tentukan sudut yang harus dilarang. Jelaskan mengapa negatifnya penyebut tidak selalu berarti tidak ada titik jika konvensi jari-jari bertanda dipakai. Apakah koniknya elips, parabola atau hiperbola?
+
+**15. Spiral dan jejak jari-jari bertanda.**  
+Untuk $r=\theta$, bandingkan titik pada $\theta=\pi/2$ dan $\theta=-\pi/2$. Apakah keduanya titik yang sama? Apakah kurva memiliki satu periode parameter berhingga? Berikan alasan.
+
+**16. Lingkaran polar dan arah balik.**  
+Buktikan $r=4\sin\theta$ ekuivalen sebagai jejak titik dengan lingkaran Kartesius $x^2+y^2=4y$, termasuk titik asal.
+
+**17. Mawar polar.**  
+Bandingkan jejak $r=\cos(3\theta)$ dengan $r=\cos(2\theta)$ pada konvensi jari-jari bertanda. Tentukan banyak kelopak masing-masing dan jelaskan bagaimana tanda $r$ memengaruhi pengulangan.
+
+**18. Cardioid dan limaçon.**  
+Untuk $r=2+2\cos\theta$ dan $r=1+2\cos\theta$, tentukan nilai minimum serta maksimum jari-jari bertanda, apakah kurva mencapai asal, dan apakah ada bagian dengan $r<0$.
+
+**19. Lemniscate dan Cassini.**  
+Untuk dua fokus $(-1,0),(1,0)$, kurva Cassini mensyaratkan hasil kali jarak ke dua fokus sama dengan $b^2$. Turunkan persamaan Kartesius untuk $b=1$ dan jelaskan mengapa penguadratan tidak menciptakan titik tambahan.
+
+**20. Jejak yang sama, traversal berbeda.**  
+Bandingkan $\gamma(t)=(\cos t,\sin t)$ pada $[0,2\pi]$ dan $\eta(t)=(\cos2t,\sin2t)$ pada $[0,2\pi]$. Apakah jejak sama? Apakah jumlah putaran, arah dan perubahan posisi terhadap parameter sama?
+
+**21. Menghilangkan parameter tanpa kehilangan batasan.**  
+Untuk $\gamma(t)=(t^2,t)$ dengan $-2\le t\le1$, hilangkan parameter dan deskripsikan jejak lengkap serta arah ketika $t$ membesar.
+
+##### Kelompok D — beberapa variabel, proyeksi, dan ekstremum
+
+**22. Permukaan dan kurva level.**  
+Untuk $f(x,y)=x^2+4y^2$, deskripsikan kurva level $f=0$, $f=4$, dan $f=-1$. Bedakan kurva level dari grafik $z=f(x,y)$.
+
+**23. Lintasan mendekati satu titik.**  
+Untuk:
+
+```math
+f(x,y)=\frac{xy}{x^2+y^2},\qquad (x,y)\ne(0,0),
+```
+
+bandingkan nilai sepanjang lintasan $(t,0)$ dan $(t,t)$ untuk $t\ne0$. Apa yang dapat disimpulkan tentang dugaan nilai pendekatan tunggal di asal?
+
+**24. Pemetaan proyektif 2D.**  
+Untuk pemetaan $(x,y)\mapsto(X,Y)$ dengan:
+
+```math
+X=\frac{x}{1+x},\qquad Y=\frac{y}{1+x},
+```
+
+tentukan domain, citra, dan invers. Beri contoh bahwa garis yang domainnya terputus dapat dipetakan menjadi bagian garis pada bidang tujuan, bukan seluruh garis.
+
+**25. Inversi lingkaran.**  
+Gunakan inversi terhadap lingkaran satuan $I(x,y)=(x,y)/(x^2+y^2)$. Buktikan bahwa garis $x=2$ dipetakan menjadi lingkaran berpusat $(1/4,0)$ berjari-jari $1/4$, dengan satu titik dikeluarkan. Periksa arah balik.
+
+**26. Refleksi dengan segmen terbatas.**  
+Ambil $P=(0,2)$, $Q=(6,4)$, serta garis pantul $y=0$. Temukan titik minimum bebas dan panjang minimumnya. Jika pantulan hanya diizinkan pada segmen $3\le x\le5$, tentukan titik terbaik dan panjang jalurnya.
+
+**27. Ekstremum luas dan perimeter.**  
+Sebuah segitiga mempunyai alas delapan dan jumlah dua kaki sepuluh. Tentukan tinggi dan luas maksimum, lalu perimeter minimum bila luas dipatok pada nilai maksimum itu dan alas tetap. Berikan alasan bentuk optimalnya.
+
+**28. Refleksi fokus dan ekstremum selisih.**  
+a. Untuk elips $x^2/16+y^2/7=1$ pada titik $(0,\sqrt7)$, tentukan fokus, garis singgung, dan verifikasi arah pantul dari fokus kiri menuju fokus kanan.  
+b. Dua titik $P=(0,1)$ dan $Q=(4,-1)$ berada pada sisi berbeda dari $L:y=0$. Tentukan batas atas terbaik bagi $|PR-QR|$ di sepanjang $L$ dan jelaskan apakah ada maksimum berhingga.
+
+#### 7. Empat tantangan opsional
+
+**T1. Irisan silinder dan bola Dandelin.**  
+Silinder $x^2+y^2=9$ dipotong bidang $z=x$. Gunakan basis ortonormal pada bidang untuk memperoleh persamaan elips intrinsik, dan jelaskan secara geometris mengapa dua bola dalam silinder yang menyinggung bidang menunjukkan sifat jumlah jarak yang tetap.
+
+**T2. Polar dan asal yang hilang setelah pembagian.**  
+Untuk $r=1+\cos\theta$, turunkan persamaan Kartesius berpangkat tanpa akar. Tunjukkan bahwa setiap penyelesaian Kartesius yang dihasilkan memang berada pada jejak polar, termasuk titik asal. Hindari menerima tanda akar yang salah.
+
+**T3. Proyeksi dan sifat metrik.**  
+Perlihatkan bahwa pemetaan proyektif yang sah dapat mengubah lingkaran satuan menjadi elips. Jelaskan mengapa sifat persamaan garis atau insidensi tidak cukup untuk menyatakan bahwa fokus, sudut, dan jarak tetap dipertahankan. Bedakan hasil ini dari pembuktian lengkap teorema projektif Pascal/Brianchon.
+
+**T4. Ekstremum jarak ke kurva.**  
+Untuk elips $x^2/25+y^2/9=1$, cari jarak minimum dan maksimum terhadap titik asal tanpa kalkulus. Tunjukkan ruas ekstrem normal terhadap elips di titik yang bersesuaian. Kemudian berikan satu contoh kendala yang tidak tertutup di mana batas jarak terdekat tidak tercapai.
+
+#### 8. Kunci Kelompok A
+
+##### 1. Lingkaran tiga titik
+
+Ruas antara dua titik pertama mendatar, sehingga garis sumbu tegak lurusnya $x=2$. Ruas antara titik pertama dan ketiga vertikal, sehingga garis sumbunya $y=4$. Pusat harus berada di $(2,4)$.
+
+Jari-jari kuadrat $(2-(-1))^2+(4-0)^2=9+16=25$. Jadi:
+
+```math
+(x-2)^2+(y-4)^2=25.
+```
+
+Ketiga jarak dari pusat sama, dan dua garis sumbu bertemu tepat pada satu titik karena titik awal tidak segaris. Lingkaran unik.
+
+##### 2. Tiga kondisi lingkaran
+
+Melengkapi kuadrat pada kedua koordinat memberi $(x+2)^2+(y-1)^2$ dengan ruas kanan satu, nol, dan negatif satu, berturut-turut.
+
+Maka persamaan pertama lingkaran berpusat $(-2,1)$ berjari-jari satu; persamaan kedua satu titik $(-2,1)$; persamaan ketiga lokus kosong.
+
+##### 3. Parabola miring
+
+Kesamaan jarak:
+
+```math
+\sqrt{(x-1)^2+(y-1)^2}
+=\frac{|x+y+2|}{\sqrt2}.
+```
+
+Kedua ruas tidak negatif, sehingga penguadratan setara dengan kesamaan awal:
+
+```math
+2\bigl((x-1)^2+(y-1)^2\bigr)=(x+y+2)^2.
+```
+
+Sederhanakan menjadi $(x-y)^2=8(x+y)$. Dengan membalik langkah aljabar dan mengambil akar utama, setiap penyelesaian ini memenuhi kesamaan jarak.
+
+Kaki fokus pada direktriks adalah $D=(-1,-1)$, sebab perpindahan dari $(1,1)$ menuju titik itu tegak lurus garis $x+y=-2$. Puncak adalah titik tengah $F,D$, yaitu $(0,0)$.
+
+##### 4. Elips vertikal
+
+$a=5$, $c=3$, sehingga $b=4$. Persamaan:
+
+```math
+\frac{x^2}{16}+\frac{y^2}{25}=1.
+```
+
+Sumbu utama vertikal, semisumbu utama lima, minor empat, eksentrisitas $3/5$.
+
+Dari persamaan $|y|\le5$. Hitungan balik jarak menghasilkan kuadrat masing-masing $(5+3y/5)^2$ dan $(5-3y/5)^2$. Kedua bagian sebelum dikuadratkan minimal $5-3=2>0$. Maka jarak sebenarnya adalah $5+3y/5$ dan $5-3y/5$, dengan jumlah sepuluh. Ini membuktikan arah balik tanpa mengambil tanda akar yang salah.
+
+##### 5. Hiperbola
+
+Parameter $a=4,b=5$, dan $c=\sqrt{41}$. Fokus $(\pm\sqrt{41},0)$ serta eksentrisitas $\sqrt{41}/4$. Asimtot $y=\pm(5/4)x$.
+
+Batas selisih besar ordinat $ab/|x|=20/|x|$. Supaya kurang dari $0.05$, cukup pilih $|x|>400$.
+
+##### 6. Rotasi konik
+
+Dari $x=(U-V)/\sqrt2$, $y=(U+V)/\sqrt2$, diperoleh $x^2+y^2=U^2+V^2$ dan $xy=(U^2-V^2)/2$.
+
+Substitusi:
+
+```math
+4(U^2+V^2)-3(U^2-V^2)=14
+\quad\Longrightarrow\quad U^2+7V^2=14.
+```
+
+Bentuk standarnya $U^2/14+V^2/2=1$. Ini elips, dengan semisumbu $\sqrt{14}$ dan $\sqrt2$ pada arah sumbu $U,V$. Kedua arah adalah koordinat ortonormal hasil rotasi; tidak boleh langsung membaca panjang sumbu dari koefisien $x^2,y^2$ semula yang masih bercampur suku $xy$.
+
+##### 7. Kasus degenerat
+
+- $x^2-y^2=0$ ekuivalen dengan $(x-y)(x+y)=0$, dua garis berpotongan $y=x$ dan $y=-x$.
+- $x^2+y^2=0$ hanya titik asal.
+- $x^2+y^2=-4$ tidak mempunyai titik real.
+- $(x-2)^2=9$ memberi $x=5$ atau $x=-1$, tanpa batasan pada $y$: dua garis vertikal sejajar.
+
+Mereka merupakan kasus degenerat dari persamaan kuadrat. Derajat aljabar dua tidak menjamin terbentuk konik mulus nondegenerat.
+
+#### 9. Kunci Kelompok B
+
+##### 8. Irisan bidang
+
+- $z=6$ memberi $x^2+y^2=9$ di bidang horizontal itu: lingkaran berjari-jari tiga.
+- $z=2x+4$ memberi $(2x+4)^2=4(x^2+y^2)$, sehingga $y^2=4x+4$. Suku kuadrat $x$ hilang, dan hasilnya parabola.
+- $z=3x+4$ memberi $5x^2+24x+16-4y^2=0$. Setelah melengkapi kuadrat, dua koefisien kuadrat berbeda tanda dan ruas konstan tidak nol, sehingga hiperbola.
+- $z=0$ memberi $x^2+y^2=0$, sehingga hanya puncak $(0,0,0)$.
+
+Pada bidang miring $z=mx+B$, parameter $x$ global tidak mengukur jarak sepanjang arah miring secara langsung. Koordinat intrinsik sepanjang arah tersebut dapat menggunakan $u=\sqrt{1+m^2}\,x$ relatif pada titik acuan $(0,0,B)$, sementara koordinat $y$ tetap. Perubahan skala positif itu tidak mengubah tanda koefisien kuadrat, tetapi diperlukan untuk mengukur panjang sumbu yang sesungguhnya.
+
+##### 9. Dandelin dan elips
+
+Bola Dandelin masing-masing menyinggung bidang irisan pada fokus $F_1,F_2$ dan permukaan kerucut sepanjang satu lingkaran. Generator melalui titik irisan $P$ menyinggung kedua bola pada titik $Q_1,Q_2$.
+
+Ruas $PF_1$ dan $PQ_1$ adalah dua garis singgung dari titik luar yang sama ke bola pertama. Jika pusat bola $C_1$ dan jari-jarinya $r_1$, kedua segitiga siku-siku dengan hipotenusa $PC_1$ memiliki sisi tegak $r_1$, sehingga panjang ruas tangennya sama. Begitu pula untuk bola kedua.
+
+Pada irisan elips, $P$ berada di antara titik singgung generator $Q_1,Q_2$. Maka:
+
+```math
+PF_1+PF_2=PQ_1+PQ_2=Q_1Q_2.
+```
+
+Dua lingkaran singgung terletak pada ketinggian tetap di kerucut; panjang antara keduanya di sepanjang generator tetap karena semua generator mempunyai sudut yang sama terhadap sumbu. Jadi jumlah jarak fokus konstan.
+
+##### 10. Dandelin dan hiperbola
+
+Untuk bidang yang memotong kedua bagian kerucut, satu bola ditempatkan pada tiap bagian. Pada generator melalui titik irisan di salah satu cabang, titik-titik kontak kedua bola terletak dengan susunan yang membuat $P$ berada di luar ruas penghubung kontak tersebut, bukan di dalam.
+
+Karena panjang dua ruas garis singgung dari $P$ ke satu bola tetap sama, jarak ke fokus setara dengan jarak dari $P$ menuju titik kontak generator yang bersangkutan.
+
+Selisih besar jarak itu menjadi panjang tetap antara kedua kontak generator:
+
+```math
+|PF_1-PF_2|=|PQ_1-PQ_2|=Q_1Q_2.
+```
+
+Panjang tersebut tidak bergantung pada generator karena ketinggian lingkaran kontak dan kemiringan generator tetap. Pada cabang lain, tanda selisih bertukar karena peran fokus yang lebih dekat bertukar. Nilai mutlak mencakup keduanya.
+
+#### 10. Kunci Kelompok C
+
+##### 11. Polar bertanda
+
+$x=-6\cos(\pi/3)=-3$ dan $y=-6\sin(\pi/3)=-3\sqrt3$. Untuk radius positif, ganti tanda radius dan tambah sudut $\pi$, sehingga representasi $(6,4\pi/3)$.
+
+Pada $r=0$, semua sudut memberikan titik asal. Maka tidak ada sudut tunggal yang ditentukan oleh titik tersebut.
+
+##### 12. Jarak dua titik
+
+Gunakan:
+
+```math
+d^2=r_1^2+r_2^2-2r_1r_2\cos(\theta_1-\theta_2).
+```
+
+Sudut selisih $\pi/6-2\pi/3=-\pi/2$, kosinus nol. Maka $d^2=9+25=34$ dan $d=\sqrt{34}$.
+
+Formula tetap berlaku untuk radius bertanda apabila $r_i,\theta_i$ benar-benar merupakan pasangan polar dalam konvensi tersebut. Bukti dari koordinat Kartesius menggunakan $x_i=r_i\cos\theta_i$ dan $y_i=r_i\sin\theta_i$ tanpa asumsi $r_i>0$.
+
+##### 13. Konik polar
+
+Dengan $r\ge0$, jarak ke fokus asal adalah $r$. Jarak ke garis $x=4$ adalah $|4-r\cos\theta|$. Maka:
+
+```math
+r=\frac12|4-r\cos\theta|.
+```
+
+Jika $r\cos\theta\ge4$, ruas kanan $(r\cos\theta-4)/2\le(r-4)/2<r$, mustahil. Jadi $4-r\cos\theta>0$. Hilangkan nilai mutlak dengan tanda yang telah diperiksa:
+
+```math
+2r=4-r\cos\theta,
+\qquad r=\frac{2}{1+\frac12\cos\theta}.
+```
+
+Penyebut selalu positif. Eksentrisitas $1/2<1$, sehingga koniknya elips. Arah balik sah karena hasil radius positif dan dengan rumus tersebut $4-r\cos\theta=2r>0$.
+
+##### 14. Cabang hiperbola
+
+Penyebut nol ketika $\cos\theta=-1/2$, yaitu $\theta=2\pi/3$ atau $4\pi/3$ modulo $2\pi$. Sudut tersebut dilarang.
+
+Jika penyebut negatif, nilai $r$ negatif. Dalam konvensi bertanda, pasangan itu tetap menunjukkan suatu titik, yaitu pada arah $\theta+\pi$ dengan jarak $|r|$. Menghapus seluruh radius negatif dapat menghapus satu cabang yang seharusnya ada.
+
+Parameter eksentrisitas dua lebih besar dari satu, sehingga bentuknya hiperbola. Untuk verifikasi bahwa kedua cabang benar, ambil $x=r\cos\theta$. Rumus memberi $r+2x=3$, yaitu $r=3-2x$. Karena jarak real ke asal adalah $|r|$, hubungan metriknya $|r|=2|x-3/2|$. Ini syarat fokus–direktriks hiperbola; penyebut nol hanya titik arah tanpa anggota berhingga, bukan bilangan real yang dapat digunakan pada rumus.
+
+##### 15. Spiral
+
+Pada $\theta=\pi/2$, $r=\pi/2$ dan koordinat $(0,\pi/2)$. Pada $\theta=-\pi/2$, nilai $r=-\pi/2$ dan sinus sudut negatif satu, sehingga koordinat juga $(0,\pi/2)$.
+
+Jadi dua parameter berbeda dapat menghasilkan titik sama.
+
+Tidak ada periode parameter positif $T$ yang mempertahankan seluruh pemetaan. Jika periodik, khususnya titik pada $\theta=0$ dan $\theta=T$ harus sama. Titik pertama asal, sedangkan jarak hasil pada $T>0$ adalah $|r|=T>0$. Kontradiksi.
+
+##### 16. Lingkaran polar
+
+Dari $r=4\sin\theta$, kalikan dengan $r$:
+
+```math
+r^2=4r\sin\theta.
+```
+
+Maka $x^2+y^2=4y$.
+
+Sebaliknya, ambil titik bukan asal yang memenuhi persamaan Kartesius. Gunakan radius positif $r=\sqrt{x^2+y^2}>0$ dan arah yang sesuai. Persamaan memberi $r^2=4r\sin\theta$; bagi dengan $r$ untuk memperoleh $r=4\sin\theta$.
+
+Pada titik asal, pembagian dengan $r$ tidak sah, tetapi titik itu dipetakan dari $r=0,\theta=0$ yang memenuhi persamaan polar. Jadi kesetaraan jejak lengkap.
+
+##### 17. Mawar polar
+
+Untuk $r=\cos3\theta$, radius bertukar tanda jika $\theta$ ditambah $\pi$, sebab $\cos(3\theta+3\pi)=-\cos3\theta$. Arah sinar juga terbalik, sehingga titik Kartesius yang dihasilkan sama. Pola tiga kelopak dapat ditelusuri dari parameter sepanjang interval $\pi$.
+
+Untuk $r=\cos2\theta$, penambahan $\pi$ mempertahankan radius, tetapi membalik arah sinar. Ini menghasilkan titik di kelopak berlawanan, bukan pengulangan titik yang sama secara umum. Empat kelopak diperlukan untuk jejak lengkap pada interval $2\pi$.
+
+Jumlah tiga dan empat juga dapat dilihat dari arah ketika besar radius mencapai satu. Radius negatif memetakan puncak ke arah yang berlawanan.
+
+##### 18. Cardioid dan limaçon
+
+Untuk $r=2+2\cos\theta$, nilai radius berada di antara nol dan empat. Nol dicapai saat $\theta=\pi$ modulo $2\pi$, dan tidak ada radius negatif. Ini cardioid dengan cusp pada asal.
+
+Untuk $r=1+2\cos\theta$, radius berada di antara negatif satu dan tiga. Radius nol saat $\cos\theta=-1/2$, dan negatif saat $\cos\theta<-1/2$. Ini limaçon yang memiliki loop dalam karena bagian radius negatif membentangkan titik ke arah berlawanan.
+
+##### 19. Lemniscate Cassini
+
+Misalkan $d_-,d_+$ jarak ke $(-1,0),(1,0)$. Kondisi $d_-d_+=1$. Kedua jarak tidak negatif, sehingga penguadratan sah dua arah.
+
+```math
+((x+1)^2+y^2)((x-1)^2+y^2)=1.
+```
+
+Dengan $s=x^2+y^2$, ruas kiri $(s+1+2x)(s+1-2x)=(s+1)^2-4x^2$.
+
+Maka:
+
+```math
+(x^2+y^2)^2=2(x^2-y^2).
+```
+
+Ini lemniscate pada kasus Cassini khusus. Untuk arah balik, persamaan terakhir ekuivalen dengan hasil kali kuadrat jarak sama dengan satu. Karena hasil kali jarak sendiri tidak negatif, akar utamanya satu, bukan negatif satu. Tidak ada titik tambahan.
+
+##### 20. Jejak dan traversal
+
+Kedua pemetaan mempunyai jejak lingkaran satuan. Pada interval tersebut, $\gamma$ mengelilinginya sekali berlawanan arah jarum jam. $\eta$ mempunyai sudut dari nol sampai $4\pi$, sehingga mengelilinginya dua kali dalam arah sama.
+
+Pada setiap peningkatan parameter yang sama, perubahan sudut $\eta$ dua kali perubahan sudut $\gamma$. Mereka bukan pemetaan identik sebagai fungsi parameter, walaupun jejaknya sama. Jika parameter menandai waktu, jadwal pergerakannya berbeda.
+
+##### 21. Eliminasi parameter
+
+Karena $y=t$, maka $x=t^2=y^2$. Batas parameter menjadi $-2\le y\le1$.
+
+Jejaknya hanyalah bagian parabola mendatar $x=y^2$ dengan pembatasan itu. Ketika $t$ meningkat dari $-2$ menuju nol, titik bergerak dari $(4,-2)$ ke asal. Ketika $t$ meningkat dari nol ke satu, titik bergerak ke $(1,1)$. Seluruh parabola tidak ditelusuri.
+
+#### 11. Kunci Kelompok D
+
+##### 22. Level versus permukaan
+
+Untuk level nol, $x^2+4y^2=0$ memaksa $(0,0)$. Level empat adalah elips $x^2/4+y^2=1$.
+
+Level negatif satu tidak mempunyai titik karena jumlah kuadrat tidak negatif.
+
+Grafik $z=x^2+4y^2$ adalah himpunan titik tiga dimensi dengan tinggi $z$ sesuai masukan $(x,y)$. Kurva level adalah himpunan pasangan masukan pada nilai keluaran tetap. Kurva level empat, misalnya, dapat dipandang sebagai proyeksi irisan grafik dengan bidang horizontal $z=4$.
+
+##### 23. Lintasan berbeda
+
+Pada $f(t,0)$, pembilang nol dan penyebut $t^2\ne0$, sehingga nilai nol.
+
+Pada $f(t,t)$, pembilang $t^2$ dan penyebut $2t^2$, sehingga nilai $1/2$.
+
+Kedua lintasan mendekati asal ketika $t$ mendekati nol, tetapi kedua nilai berbeda dan tetap. Karena itu tidak ada satu nilai pendekatan yang dapat memenuhi syarat untuk semua lintasan. Memeriksa hanya satu arah tidak membuktikan keberadaan nilai pendekatan unik dalam beberapa variabel.
+
+##### 24. Pemetaan proyektif 2D
+
+Domain adalah semua $(x,y)$ dengan $x\ne-1$. Dari $X=x/(1+x)$:
+
+```math
+x=\frac X{1-X}.
+```
+
+Penyebut invers harus tidak nol, sehingga $X\ne1$. Kemudian $1+x=1/(1-X)$ dan $Y=y(1-X)$, sehingga $y=Y/(1-X)$.
+
+Inversnya:
+
+```math
+(x,y)=\left(\frac X{1-X},\frac Y{1-X}\right),
+\qquad X\ne1.
+```
+
+Citra tepat seluruh bidang tujuan kecuali garis $X=1$, karena setiap pasangan dengan $X\ne1$ memberikan masukan sah.
+
+Pada garis asal $y=0$, domain mengeluarkan titik $(-1,0)$. Gambar garis tersebut berada pada $Y=0$, tetapi titik $(1,0)$ tidak termasuk citra. Jadi seluruh garis pada bidang tujuan tidak diperoleh dalam chart afin terbatas yang sedang dipakai.
+
+##### 25. Inversi lingkaran
+
+Inversi satuan adalah involusi pada bidang tanpa asal: jika $P=(x,y)\ne O$ dan $I(P)=(X,Y)$, maka:
+
+```math
+x=\frac X{X^2+Y^2},\qquad
+y=\frac Y{X^2+Y^2}.
+```
+
+Untuk garis $x=2$, kita mendapat $X=2(X^2+Y^2)$. Susun:
+
+```math
+(X-1/4)^2+Y^2=1/16.
+```
+
+Ini lingkaran pusat $(1/4,0)$ dan jari-jari $1/4$.
+
+Sebaliknya, setiap titik pada lingkaran yang bukan asal memenuhi $X/(X^2+Y^2)=2$. Inversinya sah dan berada pada garis awal. Titik asal memang terletak pada lingkaran hasil aljabar, tetapi tidak termasuk citra inversi karena tidak ada masukan real sah yang dipetakan ke asal.
+
+##### 26. Heron dengan segmen
+
+Refleksi $P$ memberi $P'=(0,-2)$. Ruas menuju $Q=(6,4)$ adalah $(6t,-2+6t)$. Pada garis pantul $y=0$, parameter $t=1/3$ sehingga titik minimum bebas $(2,0)$.
+
+Panjang minimumnya:
+
+```math
+d(P',Q)=\sqrt{36+36}=6\sqrt2.
+```
+
+Jika segmen hanya mengizinkan $3\le x\le5$, titik minimum bebas di sebelah kiri segmen. Dari konveksitas fungsi jumlah jarak, nilai terkecil pada segmen diperoleh di ujung terdekat, yakni $R=(3,0)$.
+
+Panjang jalur:
+
+```math
+PR+RQ=\sqrt{3^2+2^2}+\sqrt{3^2+4^2}
+=\sqrt{13}+5.
+```
+
+##### 27. Ekstremum segitiga
+
+Suku alas $c=8$ dan jumlah kaki $s=10$. Tinggi maksimum:
+
+```math
+h=\frac12\sqrt{10^2-8^2}=3.
+```
+
+Luas maksimum $A=8(3)/2=12$. Batas diperoleh dari ketaksamaan $s\ge2\sqrt{(c/2)^2+h^2}$, dan kesamaan dicapai segitiga sama kaki.
+
+Jika luas dipatok 12 dan alas delapan, tinggi tetap tiga. Perimeter terkecil diperoleh dengan puncak di sumbu alas, sehingga masing-masing kaki $\sqrt{4^2+3^2}=5$. Perimeter minimum $8+5+5=18$.
+
+##### 28. Refleksi fokus dan supremum
+
+a. Pada elips, $a=4,b=\sqrt7,c=3$. Fokus $(-3,0)$ dan $(3,0)$. Titik $R=(0,\sqrt7)$ mempunyai jarak empat ke setiap fokus.
+
+Garis singgung dari rumus aljabar $x_0x/a^2+y_0y/b^2=1$ adalah $y=\sqrt7$. Arah dari fokus kiri ke $R$ adalah $(3,\sqrt7)/4$. Pencerminan terhadap garis mendatar membalik komponen vertikal, memberi $(3,-\sqrt7)/4$, tepat arah dari $R$ menuju fokus kanan.
+
+b. Refleksi $P$ adalah $P'=(0,-1)$, sedangkan $Q=(4,-1)$. Jarak antara $P',Q$ empat. Ketaksamaan segitiga terbalik memberi $|PR-QR|\le4$.
+
+Garis melalui $P',Q$ sejajar dengan $L$ dan berbeda darinya, sehingga tidak ada titik berhingga yang mencapai kesamaan. Dengan rasionalisasi selisih jarak, atau dengan argumen pada bagian 5.2, besar selisih mendekati empat ketika $|x|$ membesar. Jadi supremum empat dan tidak ada maksimum berhingga.
+
+#### 12. Pembahasan tantangan
+
+##### T1. Elips intrinsik pada bidang
+
+Pada bidang $z=x$, pilih basis satuan $(1,0,1)/\sqrt2$ dan $(0,1,0)$. Titik memiliki bentuk $(u/\sqrt2,v,u/\sqrt2)$. Substitusi ke silinder $x^2+y^2=9$:
+
+```math
+\frac{u^2}{2}+v^2=9
+\quad\Longleftrightarrow\quad
+\frac{u^2}{18}+\frac{v^2}{9}=1.
+```
+
+Semisumbu utama $3\sqrt2$, semisumbu minor tiga; panjang diukur di bidang potongan, bukan pada proyeksi horizontal.
+
+Dua bola berjari-jari tiga dapat ditempatkan dalam silinder sehingga menyinggung bidang dari dua sisi. Pusat keduanya berada di sumbu silinder. Untuk titik potong $P$, generator vertikal yang melewati $P$ menyinggung masing-masing bola pada lingkaran horizontal tertentu. Ruas dari $P$ ke fokus pada bidang sama panjang dengan ruas dari $P$ ke titik kontak generator bola yang sama, berdasarkan kesamaan panjang tangen dari satu titik luar.
+
+Karena $P$ berada di antara kedua lingkaran singgung dalam generator tersebut, jumlah dua jarak fokus sama dengan jarak vertikal kedua lingkaran, yang tetap. Maka irisan memenuhi sifat metrik elips.
+
+##### T2. Cardioid dan pemeriksaan balik
+
+Untuk $r=1+\cos\theta$, radius tidak negatif. Pada $r>0$, gunakan $\cos\theta=x/r$ lalu kalikan dengan $r$:
+
+```math
+r^2=r+x.
+```
+
+Dengan $s=x^2+y^2=r^2$, diperoleh $s-x=r\ge0$. Kuadratkan:
+
+```math
+\boxed{(x^2+y^2-x)^2=x^2+y^2.}
+```
+
+Apakah ada titik yang muncul dari tanda salah?
+
+Ambil titik Kartesius yang memenuhi persamaan kuadrat itu. Jika titik asal, pilih $\theta=\pi$, sehingga $r=1+\cos\pi=0$; titik memang sah.
+
+Jika bukan asal, ambil $r=\sqrt{x^2+y^2}>0$. Persamaan hasil kuadrat memberi $r^2-x=\pm r$. Jika tandanya negatif, maka $x=r^2+r>r$. Ini mustahil karena $|x|\le r$. Jadi harus berlaku $r^2-x=r$.
+
+Bagi dengan $r>0$. Hasilnya $r=1+x/r=1+\cos\theta$, sehingga titik berasal dari kurva polar. Dengan memeriksa tanda, kita membuktikan arah balik lengkap.
+
+##### T3. Proyeksi, insidensi, dan jarak
+
+Pilih transformasi linear invertibel $(x,y)\mapsto(X,Y)=(2x,y)$. Ini kasus khusus transformasi proyektif dengan matriks homogen diagonal $(2,1,1)$ dan penyebut satu.
+
+Lingkaran satuan $x^2+y^2=1$ berubah menjadi:
+
+```math
+\frac{X^2}{4}+Y^2=1.
+```
+
+Bentuknya elips. Transformasi mempertahankan garis dan insidensi karena linear invertibel, tetapi tidak menjaga panjang: perpindahan mendatar sepanjang satu menjadi dua, sementara perpindahan vertikal satu tetap satu. Sudut juga dapat berubah akibat skala anisotropik.
+
+Lingkaran awal memiliki fokus yang berhimpit di pusat menurut interpretasi sebagai elips dengan eksentrisitas nol. Citra pusat tetap pusat, tetapi fokus elips hasil berada di $(\pm\sqrt3,0)$. Jadi sifat metrik fokus tidak dipertahankan secara umum.
+
+Teorema projektif Pascal/Brianchon dan dualitas merupakan sifat insidensi yang jauh lebih khusus daripada kesimpulan contoh ini. Kita tidak memperoleh pembuktiannya hanya dari satu contoh transformasi linear. R7 IV §8 hlm. 201–214 membahas teori tersebut sebagai perluasan projektif; kajian lengkapnya tetap terpisah dari penilaian Precalculus saat ini.
+
+##### T4. Jarak ekstrem
+
+Pada elips:
+
+```math
+y^2=9\left(1-\frac{x^2}{25}\right).
+```
+
+Jarak kuadrat titik ke asal adalah:
+
+```math
+x^2+y^2=9+\frac{16}{25}x^2.
+```
+
+Karena $0\le x^2\le25$, jarak kuadrat berada antara sembilan dan 25.
+
+Minimum jarak tiga dicapai pada $(0,\pm3)$; maksimum jarak lima dicapai pada $(\pm5,0)$.
+
+Garis singgung pada $(0,\pm3)$ adalah $y=\pm3$, mendatar, sedangkan ruas dari asal vertikal dan normal terhadap garis itu. Pada $(\pm5,0)$ garis singgungnya vertikal $x=\pm5$, sementara ruas dari asal mendatar. Kedua kondisi normal sesuai teori.
+
+Untuk contoh batas yang tidak tercapai, ambil kendala segmen terbuka $(x,0)$ dengan $0<x<1$. Jarak ke asal adalah $x$, yang dapat dibuat positif sekecil apa pun, tetapi tidak pernah nol. Infimumnya nol dan tidak ada minimum.
+
+#### 13. Penilaian dan pemulihan
+
+Setiap soal utama bernilai maksimal empat poin. Berikan masing-masing satu poin untuk:
+
+- Menyebut syarat domain, kendala titik, atau konfigurasi geometris secara benar.
+- Memilih metode atau representasi yang tepat.
+- Memberikan perhitungan atau konstruksi yang benar.
+- Memeriksa arah balik, menyatakan kondisi pencapaian, atau menjelaskan alasan geometris yang ditanyakan.
+
+Ada 28 soal utama, sehingga skor maksimal 112. Target penguasaan keseluruhan adalah sedikitnya 90/112 (sekitar 80 persen), disertai kemampuan yang memadai di setiap kelompok.
+
+| Kelompok | Rentang soal | Target minimum |
+| --- | --- | --- |
+| Konik metrik dan klasifikasi | 1–7 | 21/28 |
+| Kerucut dan Dandelin | 8–10 | 9/12 |
+| Polar dan parameter | 11–21 | 33/44 |
+| Beberapa variabel, proyeksi, ekstremum | 22–28 | 21/28 |
+
+Soal tantangan bukan bagian skor utama.
+
+Jika soal 1–7 masih sulit, ulangi persamaan lokus dua arah, pemeriksaan tanda akar, fokus, dan klasifikasi konik. Untuk soal 8–10, gambar kerucut dengan dua bagian yang jelas, serta ikuti posisi kontak generator sebelum menjumlahkan atau mengurangkan ruas.
+
+Jika soal 11–21 belum dikuasai, lakukan beberapa konversi radius negatif dan teliti asal sebelum membagi dengan $r$. Bedakan fungsi parameter dari jejak yang dihasilkan.
+
+Jika soal 22–28 masih lemah, ulangi batas domain pemetaan, perbedaan lintasan, dan konstruksi pantulan dengan kendala. Khusus ekstremum, jangan menyatakan suatu batas sebagai maksimum atau minimum sebelum menunjukkan titik sah yang mencapainya.
+
+Jangan melanjutkan hanya berdasarkan skor total apabila masih mengulangi kesalahan mendasar berikut:
+
+- mengkuadratkan persamaan tanpa memeriksa arah balik;
+- menghapus titik asal atau menambahkannya secara keliru ketika membagi radius;
+- memperlakukan semua representasi polar titik sebagai tunggal;
+- menyamakan jejak dengan urutan dan jumlah traversal;
+- memakai transformasi projektif seolah-olah menjaga metrik Euclidean;
+- menyebut supremum atau infimum yang tidak tercapai sebagai maksimum atau minimum;
+- menyatakan semua normal atau semua kontak sebagai ekstrem global.
+
+#### 14. Atribusi dan batas cakupan
+
+- **R7:** Richard Courant dan Herbert Robbins, direvisi Ian Stewart, *What Is Mathematics?*, edisi kedua, Oxford University Press, 1996. Bab VII §1 hlm. cetak 330–338 (PDF 355–363) telah dibaca melalui OCR dan pemeriksaan visual pada audit sumber, kemudian teks audit diperiksa kembali untuk paket ini. Seluruh keluarga soal maksimum luas dua sisi, refleksi Heron tunggal dan ganda, masalah perimeter/luas segitiga, refleksi fokus, selisih jarak dan kondisi ekstrem jarak pada kurva menjadi dasar bagian 1–5. Syarat pencapaian, segmen terbatas, kasus refleksi berhimpit, dan ketaktercapaian titik nol diberi keterangan eksplisit.
+- **R7 IV §8:** hlm. cetak 198–214 (PDF 223–239) telah diperiksa pada audit sumber termasuk Dandelin, konik projektif, dualitas, Pascal/Brianchon dan hiperboloid. Evaluasi ini memakai konsep metrik, irisan konik dan batas sifat metrik pemetaan projektif sesuai lingkup PC09. Materi projektif lanjut dan hiperboloid bergaris ganda **tidak** diklaim selesai oleh evaluasi ini; pendalaman khusus tetap diperlukan.
+- **R4:** Michael Spivak, *Calculus*, edisi keempat, Publish or Perish, 2008. Bab 4 Appendices 1–3 hlm. 75–89 (PDF 94–108), dibaca langsung; terutama vektor/determinan, irisan kerucut dan silinder, bola Dandelin, koordinat polar bertanda, persamaan konik polar dan kurva polar. Soal utama dan tantangan dikembangkan kembali dengan data dan pembuktian orisinal.
+- **R8:** Serge Lang dan Gene Murrow, *Geometry: A High School Course*, edisi kedua, Springer, 1988. Bab 1–12 telah diaudit lengkap di Basic Math. Ketaksamaan segitiga dengan kasus kesamaan, kongruensi, luas, lingkaran, refleksi, vektor, rotasi dan isometri menjadi prasyarat. Tidak ada klaim locator Basic Math baru.
+
+Istilah ekstremum, minimum, maksimum, refleksi, garis singgung, orientasi dan kurva level dijelaskan sesuai fungsi matematisnya. Definisi turunan, teorema nilai ekstrem formal, bukti regularitas garis singgung umum dan metode optimasi kalkulus tetap berada pada bagian yang relevan. Paket ini menutup evaluasi PC09 tanpa mengklaim penuntasan teori projektif atau diferensial yang lebih lanjut.
+
 ## Calculus I
 
 [Peta domain](books/calculus-1/README.md)

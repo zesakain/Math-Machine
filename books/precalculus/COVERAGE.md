@@ -1,6 +1,6 @@
 # Audit cakupan Precalculus
 
-**Kurikulum versi PC-v1: 148 unit unik dalam 11 bab, termasuk 11 evaluasi integratif. 101/148 unit memiliki naskah dan bukti yang tercatat.**
+**Kurikulum versi PC-v1: 148 unit unik dalam 11 bab, termasuk 11 evaluasi integratif. 117/148 unit memiliki naskah dan bukti yang tercatat.**
 
 Angka ini adalah penyebut **unit pedagogis yang dirancang khusus untuk Precalculus**, bukan jumlah seksi dari seluruh buku sumber, jumlah halaman, atau bukti penguasaan pembaca. Satu unit merupakan satu kelompok konsep, metode, pembuktian atau keluarga latihan yang dinilai sebagai satu sasaran. Tidak menghitung ulang 255 entri Basic Math ataupun materi Calculus I/II.
 
@@ -18,10 +18,10 @@ Unit terbit memiliki rujukan halaman, judul bagian naskah dan audit nyata dalam 
 | PC06 — Eksponensial, logaritma dan pertumbuhan | 9 | 9 | 0 |
 | PC07 — Trigonometri sebagai fungsi berkala | 9 | 9 | 0 |
 | PC08 — Identitas trig, cabang invers dan persamaan | 9 | 9 | 0 |
-| PC09 — Konik, polar, parametrik dan geometri fungsi | 16 | 0 | 16 |
+| PC09 — Konik, polar, parametrik dan geometri fungsi | 16 | 16 | 0 |
 | PC10 — Kompleks, barisan dan jumlah parsial | 17 | 0 | 17 |
 | PC11 — Gerbang menuju analisis dan kesiapan Calculus I | 14 | 0 | 14 |
-| **Total** | **148** | **101** | **47** |
+| **Total** | **148** | **117** | **31** |
 
 Kolom tingkat: **sintesis** menghubungkan keterampilan Basic Math, **pendalaman** menambah metode dan pembuktian, **asesmen** mengintegrasikan sasaran bab dengan soal baru dan pembahasan. Asesmen integratif tidak dihitung telah selesai hanya karena latihan bagian A/B tersedia.
 
@@ -172,22 +172,22 @@ Kolom tingkat: **sintesis** menghubungkan keterampilan Basic Math, **pendalaman*
 
 | ID | Sasaran | Tingkat | Sumber cetak | Status |
 |---|---|---|---|---|
-| PC09.01 | Lokus, persamaan umum lingkaran, tiga titik dan degenerasi | pendalaman | R7 II §3 hlm. 72–77; Appendix hlm. 526–532; R4 Ch4 hlm. 65–74 | Terbuka |
-| PC09.02 | Parabola fokus/direktriks dan jarak titik–garis | pendalaman | R4 Ch4 problem 21–22 hlm. 73–74; R7 Appendix hlm. 526–532 | Terbuka |
-| PC09.03 | Elips: jumlah jarak fokus, eksentrisitas dan bukti persamaan | pendalaman | R4 Ch4 hlm. 65–68; R7 II §3 hlm. 72–77; IV §8 hlm. 198–201 | Terbuka |
-| PC09.04 | Hiperbola: selisih mutlak fokus, asimtot dan rotasi xy=c | pendalaman | R4 Ch4 hlm. 65–74; R7 II §3 hlm. 72–77; IV §8 hlm. 198–201 | Terbuka |
-| PC09.05 | Klasifikasi konik dengan rotasi/translasi dan kasus degenerat | pendalaman | R4 Ch4 hlm. 65–74; R7 IV §8 hlm. 198–201 | Terbuka |
-| PC09.06 | Irisan kerucut dengan bidang, orientasi dan kasus puncak | pendalaman | R4 Ch4 Appendix 2 hlm. 80–83; R7 IV §8 hlm. 198–201 | Terbuka |
-| PC09.07 | Bola Dandelin dan pembuktian fokus elips/hiperbola | pendalaman | R4 Ch4 Appendix 2 hlm. 80–83; R7 IV §8 hlm. 198–201 | Terbuka |
-| PC09.08 | Koordinat polar bertanda, nonunik, origin dan konversi | pendalaman | R4 Ch4 Appendix 3 hlm. 84–89; R1 §14.1 hlm. 345–351 | Terbuka |
-| PC09.09 | Persamaan polar konik fokus, eksentrisitas dan klasifikasi | pendalaman | R4 Ch4 Appendix 3 hlm. 84–89 | Terbuka |
-| PC09.10 | Kurva polar spiral, lingkaran, mawar, simetri dan periode | pendalaman | R4 Ch4 Appendix 3 hlm. 84–89 | Terbuka |
-| PC09.11 | Cardioid, limaçon, lemniscate/Cassini dan pemeriksaan balik | pendalaman | R4 Ch4 Appendix 3 hlm. 84–89 | Terbuka |
-| PC09.12 | Parameter kurva; jejak, arah, kecepatan parametrik intuitif dan pengulangan | pendalaman | R1 §14.1 hlm. 345–351; R7 VI §1 hlm. 273–289 | Terbuka |
-| PC09.13 | Pemetaan beberapa variabel, permukaan level, perbedaan lintasan | pendalaman | R7 VI §1 hlm. 273–289; R3 Pendahuluan 1 hlm. 10–17 | Terbuka |
-| PC09.14 | Transformasi proyektif 2D, inversi lingkaran dan batas domain | pendalaman | R7 VI §1 hlm. 273–289 | Terbuka |
-| PC09.15 | Geometri ekstremum tanpa kalkulus: Heron, refleksi, elips/hiperbola | pendalaman | R7 VII §1 hlm. 330–338; R8 Bab 1–12 (prasyarat) | Terbuka |
-| PC09.16 | Evaluasi konik, polar, parameter dan geometri pembuktian | asesmen | R4 Ch4 Appendices hlm. 75–89; R7 IV §8 hlm. 198–214, VII §1 hlm. 330–338 | Terbuka |
+| PC09.01 | Lokus, persamaan umum lingkaran, tiga titik dan degenerasi | pendalaman | R7 II §3 hlm. 72–77; Appendix hlm. 526–532; R4 Ch4 hlm. 65–74 | Terbit: [PC9.1 A](ch09-01a-conic-loci.md) |
+| PC09.02 | Parabola fokus/direktriks dan jarak titik–garis | pendalaman | R4 Ch4 problem 21–22 hlm. 73–74; R7 Appendix hlm. 526–532 | Terbit: [PC9.1 A](ch09-01a-conic-loci.md) |
+| PC09.03 | Elips: jumlah jarak fokus, eksentrisitas dan bukti persamaan | pendalaman | R4 Ch4 hlm. 65–68; R7 II §3 hlm. 72–77; IV §8 hlm. 198–201 | Terbit: [PC9.1 A](ch09-01a-conic-loci.md) |
+| PC09.04 | Hiperbola: selisih mutlak fokus, asimtot dan rotasi xy=c | pendalaman | R4 Ch4 hlm. 65–74; R7 II §3 hlm. 72–77; IV §8 hlm. 198–201 | Terbit: [PC9.1 A](ch09-01a-conic-loci.md) |
+| PC09.05 | Klasifikasi konik dengan rotasi/translasi dan kasus degenerat | pendalaman | R4 Ch4 hlm. 65–74; R7 IV §8 hlm. 198–201 | Terbit: [PC9.1 B](ch09-01b-conic-classification.md) |
+| PC09.06 | Irisan kerucut dengan bidang, orientasi dan kasus puncak | pendalaman | R4 Ch4 Appendix 2 hlm. 80–83; R7 IV §8 hlm. 198–201 | Terbit: [PC9.1 B](ch09-01b-conic-classification.md) |
+| PC09.07 | Bola Dandelin dan pembuktian fokus elips/hiperbola | pendalaman | R4 Ch4 Appendix 2 hlm. 80–83; R7 IV §8 hlm. 198–201 | Terbit: [PC9.1 B](ch09-01b-conic-classification.md) |
+| PC09.08 | Koordinat polar bertanda, nonunik, origin dan konversi | pendalaman | R4 Ch4 Appendix 3 hlm. 84–89; R1 §14.1 hlm. 345–351 | Terbit: [PC9.1 C](ch09-01c-polar-curves.md) |
+| PC09.09 | Persamaan polar konik fokus, eksentrisitas dan klasifikasi | pendalaman | R4 Ch4 Appendix 3 hlm. 84–89 | Terbit: [PC9.1 C](ch09-01c-polar-curves.md) |
+| PC09.10 | Kurva polar spiral, lingkaran, mawar, simetri dan periode | pendalaman | R4 Ch4 Appendix 3 hlm. 84–89 | Terbit: [PC9.1 C](ch09-01c-polar-curves.md) |
+| PC09.11 | Cardioid, limaçon, lemniscate/Cassini dan pemeriksaan balik | pendalaman | R4 Ch4 Appendix 3 hlm. 84–89 | Terbit: [PC9.1 C](ch09-01c-polar-curves.md) |
+| PC09.12 | Parameter kurva; jejak, arah, kecepatan parametrik intuitif dan pengulangan | pendalaman | R1 §14.1 hlm. 345–351; R7 VI §1 hlm. 273–289 | Terbit: [PC9.1 D](ch09-01d-parametric-projective.md) |
+| PC09.13 | Pemetaan beberapa variabel, permukaan level, perbedaan lintasan | pendalaman | R7 VI §1 hlm. 273–289; R3 Pendahuluan 1 hlm. 10–17 | Terbit: [PC9.1 D](ch09-01d-parametric-projective.md) |
+| PC09.14 | Transformasi proyektif 2D, inversi lingkaran dan batas domain | pendalaman | R7 VI §1 hlm. 273–289 | Terbit: [PC9.1 D](ch09-01d-parametric-projective.md) |
+| PC09.15 | Geometri ekstremum tanpa kalkulus: Heron, refleksi, elips/hiperbola | pendalaman | R7 VII §1 hlm. 330–338; R8 Bab 1–12 (prasyarat) | Terbit: [PC9.1 E](ch09-01e-geometric-mastery.md) |
+| PC09.16 | Evaluasi konik, polar, parameter dan geometri pembuktian | asesmen | R4 Ch4 Appendices hlm. 75–89; R7 IV §8 hlm. 198–214, VII §1 hlm. 330–338 | Terbit: [PC9.1 E](ch09-01e-geometric-mastery.md) |
 
 ### PC10 — Kompleks, barisan dan jumlah parsial
 
