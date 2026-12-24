@@ -1,6 +1,6 @@
 # Bab 6.3 — Jarak banyak dimensi, lingkaran, dan titik rasional
 
-**Sumber:** R8 Bab 4 §§1–3 hlm. 110–122 dan R1 Bab 8 §§2–4 hlm. 197–210. R1 §8.4 ditulis saat Teorema Terakhir Fermat belum terbukti; pembaruan sejarah dipisahkan dari pembuktian elementer. Semua contoh dan latihan merupakan uraian baru.
+**Sumber:** R8 Bab 4 §§1–3 hlm. 110–122 dan R1 Bab 8 §§2–4 hlm. 197–211 (latihan hlm.211 diselesaikan pada Bab 8.3 A). R1 §8.4 ditulis saat Teorema Terakhir Fermat belum terbukti; pembaruan sejarah dipisahkan dari pembuktian elementer. Semua contoh dan latihan merupakan uraian baru.
 
 ## 1. Dari koordinat ke jarak
 
@@ -670,3 +670,5 @@ Gunakan bentuk akar atau pecahan eksak jika tidak diminta desimal.
 ## 10. Gerbang penguasaan
 
 Target 20/25 evaluasi, semua soal prasyarat dan parametrisasi balik benar. Jika belum, kembali ke §2.1 (persamaan), §4 (kuadrat dan lokus), atau §5 (pembagian x+1 dan penambahan pengecualian). Kredit R8 Bab 4 §§1–3 hlm. 110–122 dan R1 Bab 8 §§2–4 hlm. 197–210; sumber Fermat historis dibarui dengan karya primer 1995 sebagaimana tercantum. Selanjutnya aplikasi garis sumbu, segitiga sama kaki dan teorema lingkaran R8 Bab 5.
+
+**Pemutakhiran audit:** halaman terakhir latihan R1 §8.4 ialah hlm.211. Seluruh keluarga tambahan halaman itu kini tercakup dalam [Bab 8.3 A, §6](ch08-03a-dilation-area-length.md), termasuk monotonicity x(t), evaluasi parameter, perilaku limit kedua tanda dan triple primitif baru. Bukti locator diperbarui, tidak dihitung dua kali.

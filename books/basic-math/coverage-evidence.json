@@ -7884,7 +7884,7 @@
     "audit": "R8 §§4.1–4.3 hlm. 110–122 (PDF 122–134), R1 §§8.2–8.4 hlm. 197–210 (PDF 213–226) dibaca utuh; visual R8 113–114,120,122 dan R1 203,205,209–210. Formula jarak bidang dari kaki koordinat termasuk nol/identik/arah/tanda, simetri dan identitas, semua keluarga titik dan model: sisi berhadapan jajargenjang, triangle kaki horizontal/vertikal dan sisi miring, ekuidistan, jarak parameter akar dua/satu/nihil, persegi diagonal origin dan luas persegi/tiga vertex, titik sumbu x/y dengan persamaan jarak dan rasio 2, dilatasi. Converse Pythagoras analitik lengkap tanpa SSS. 3D proyeksi xy/xz/yz, origin, formula dari dua Pythagoras, jarak dan dilatasi, tuple 4/n dimensi, waktu, kecepatan, data hipotetis keuntungan/loss dan kutipan historis d'Alembert dirangkum tanpa reproduksi; satuan/model dibatasi. Ketaksamaan segitiga analitik nD dari jumlah kuadrat merupakan pendalaman. Persamaan lingkaran pusat/radius dua arah, tanda, irasional/rational radius, origin, irisan sumbu/garis, bentuk cakram/titik/kosong, melengkapi kuadrat semua keluarga R1, sphere pusat/asalan/radius dan irisan. Salah cetak x kedua pada R1 203 dan R8 120 dikoreksi y. Titik rasional iff tripel dengan clearing denominators, derivasi garis slope melalui (−1,0), identitas, semua t rasional, injektivitas, inverse map, satu pengecualian, tanda/nondegenerat/FPB dan tak hingga; klaim Fermat belum terbukti pada R1 210 dikoreksi dengan publikasi primer Wiles/Taylor–Wiles 1995; tidak mengulang komentar bakat yang tidak pedagogis. Seluruh keluarga latihan R8/R1 termuat. 115 latihan,25 evaluasi,140 pembahasan,198 perhitungan eksak jarak/koordinat/parameter dan identitas, konsep/bukti ditinjau, dua SVG orisinal valid XML."
   },
   "R1 8.4": {
-    "source_pages": "206–210",
+    "source_pages": "206–211 (latihan penutup hlm.211, hlm.212 kosong)",
     "manuscript": [
       {
         "path": "books/basic-math/geometry/ch06-03-distance-circles.md",
@@ -7925,9 +7925,21 @@
       {
         "path": "books/basic-math/geometry/ch06-03-distance-circles.md",
         "heading": "10. Gerbang penguasaan"
+      },
+      {
+        "path": "books/basic-math/geometry/ch08-03a-dilation-area-length.md",
+        "heading": "6. Koreksi audit R1 §8.4: latihan penutup hlm.211"
+      },
+      {
+        "path": "books/basic-math/geometry/ch08-03a-dilation-area-length.md",
+        "heading": "7. Latihan"
+      },
+      {
+        "path": "books/basic-math/geometry/ch08-03a-dilation-area-length.md",
+        "heading": "9. Pembahasan latihan"
       }
     ],
-    "audit": "R8 §§4.1–4.3 hlm. 110–122 (PDF 122–134), R1 §§8.2–8.4 hlm. 197–210 (PDF 213–226) dibaca utuh; visual R8 113–114,120,122 dan R1 203,205,209–210. Formula jarak bidang dari kaki koordinat termasuk nol/identik/arah/tanda, simetri dan identitas, semua keluarga titik dan model: sisi berhadapan jajargenjang, triangle kaki horizontal/vertikal dan sisi miring, ekuidistan, jarak parameter akar dua/satu/nihil, persegi diagonal origin dan luas persegi/tiga vertex, titik sumbu x/y dengan persamaan jarak dan rasio 2, dilatasi. Converse Pythagoras analitik lengkap tanpa SSS. 3D proyeksi xy/xz/yz, origin, formula dari dua Pythagoras, jarak dan dilatasi, tuple 4/n dimensi, waktu, kecepatan, data hipotetis keuntungan/loss dan kutipan historis d'Alembert dirangkum tanpa reproduksi; satuan/model dibatasi. Ketaksamaan segitiga analitik nD dari jumlah kuadrat merupakan pendalaman. Persamaan lingkaran pusat/radius dua arah, tanda, irasional/rational radius, origin, irisan sumbu/garis, bentuk cakram/titik/kosong, melengkapi kuadrat semua keluarga R1, sphere pusat/asalan/radius dan irisan. Salah cetak x kedua pada R1 203 dan R8 120 dikoreksi y. Titik rasional iff tripel dengan clearing denominators, derivasi garis slope melalui (−1,0), identitas, semua t rasional, injektivitas, inverse map, satu pengecualian, tanda/nondegenerat/FPB dan tak hingga; klaim Fermat belum terbukti pada R1 210 dikoreksi dengan publikasi primer Wiles/Taylor–Wiles 1995; tidak mengulang komentar bakat yang tidak pedagogis. Seluruh keluarga latihan R8/R1 termuat. 115 latihan,25 evaluasi,140 pembahasan,198 perhitungan eksak jarak/koordinat/parameter dan identitas, konsep/bukti ditinjau, dua SVG orisinal valid XML."
+    "audit": "R8 §§4.1–4.3 hlm. 110–122 (PDF 122–134), R1 §§8.2–8.4 hlm. 197–210 (PDF 213–226) dibaca utuh; visual R8 113–114,120,122 dan R1 203,205,209–210. Formula jarak bidang dari kaki koordinat termasuk nol/identik/arah/tanda, simetri dan identitas, semua keluarga titik dan model: sisi berhadapan jajargenjang, triangle kaki horizontal/vertikal dan sisi miring, ekuidistan, jarak parameter akar dua/satu/nihil, persegi diagonal origin dan luas persegi/tiga vertex, titik sumbu x/y dengan persamaan jarak dan rasio 2, dilatasi. Converse Pythagoras analitik lengkap tanpa SSS. 3D proyeksi xy/xz/yz, origin, formula dari dua Pythagoras, jarak dan dilatasi, tuple 4/n dimensi, waktu, kecepatan, data hipotetis keuntungan/loss dan kutipan historis d'Alembert dirangkum tanpa reproduksi; satuan/model dibatasi. Ketaksamaan segitiga analitik nD dari jumlah kuadrat merupakan pendalaman. Persamaan lingkaran pusat/radius dua arah, tanda, irasional/rational radius, origin, irisan sumbu/garis, bentuk cakram/titik/kosong, melengkapi kuadrat semua keluarga R1, sphere pusat/asalan/radius dan irisan. Salah cetak x kedua pada R1 203 dan R8 120 dikoreksi y. Titik rasional iff tripel dengan clearing denominators, derivasi garis slope melalui (−1,0), identitas, semua t rasional, injektivitas, inverse map, satu pengecualian, tanda/nondegenerat/FPB dan tak hingga; klaim Fermat belum terbukti pada R1 210 dikoreksi dengan publikasi primer Wiles/Taylor–Wiles 1995; tidak mengulang komentar bakat yang tidak pedagogis. Seluruh keluarga latihan R8/R1 termuat. 115 latihan,25 evaluasi,140 pembahasan,198 perhitungan eksak jarak/koordinat/parameter dan identitas, konsep/bukti ditinjau, dua SVG orisinal valid XML. Koreksi audit R1 8.4: eksposisi hlm.206–210 telah tersedia pada 6.3; latihan penutup hlm. 211 (PDF 227; visual penuh dan crop, hlm.212 kosong) kini dibaca utuh. Bab 8.3 A §6 dan latihan menutup semua lima keluarga: lima triple primitif nonkelipatan, monotonicity f(s)>f(t) jika 0≤s<t melalui selisih rasional positif, f(-t)=f(t) vs pair injective, empat parameter rasional baru, contoh ±1000 dan limit x→−1, y→0 dengan arah tanda. Locator R1 8.4 diperbaiki tanpa penambahan jumlah. R1 7.2 tetap terbuka."
   },
   "R8 5.1": {
     "source_pages": "123–136 hingga heading §5.2",
@@ -8374,5 +8386,255 @@
       }
     ],
     "audit": "R8 Bab 7 §§1–3 hlm. 177–209 (PDF 189–221 hingga Bab 8) dibaca utuh; visual 188,190–191,193,198,206–209 serta crop 198/206–209. Kongruensi vs identik/sebangun, urutan correspondence dan enam relasi, eksperimen SSS/ASA/SAS dan counterexample SSA/AAA/sisi tidak correspond, AAS, kasus right leg/angle/hypotenuse dan data dua sisi ambiguous, bukti triangle congruence melalui common side, vertical angles, midpoint, bisector, converse isosceles/equiangular, seluruh keluarga §7.1 termasuk survey pantulan titik, dua cara Thales, engsel papan/alat rahang parallel, model diskret area sentral Newton–Feynman dengan batas kontinu. Sisi berhadapan parallelogram ASA, area dua proof, diagonal bisect langsung/converse, converse kedua pasangan sisi atau satu parallel+equal, rhombus angle/perp dan converse, bisektor sudut-distance iff termasuk kasus proyeksi untuk angle tumpul, tiga bisektor/incenter posisi interior dan kaki pada segment, keberadaan/keunikan incircle vs excircle, medial triangle, dua tahap kongruensi/mediatriks dan parallelogram dengan extensions (urutan corresponding diperjelas), copy angle SSS. Seluruh keluarga §7.2. Segitiga 45–45–90 dari converse dan Pythagoras, 30–60–90 via refleksi SAS dan equilateral, rasio dengan urutan, inverse/perimeter/area, model layang/atap/dinding/trapesium, radius 120, triangle gabungan, equilateral pada hypotenuse, parallelogram miring dan extension. Seluruh keluarga §7.3, bukti postulat formal menunggu isometri R8 Bab 12. 108 latihan,25 evaluasi,133 pembahasan,139 pemeriksaan eksak aritmetika/rumus, konsep, bukti dan model ditinjau; tiga SVG valid XML."
+  },
+  "R8 8.1": {
+    "source_pages": "210–218",
+    "manuscript": [
+      {
+        "path": "books/basic-math/geometry/ch08-03a-dilation-area-length.md",
+        "heading": "1. Skala sebagai pemetaan"
+      },
+      {
+        "path": "books/basic-math/geometry/ch08-03a-dilation-area-length.md",
+        "heading": "2. Jarak, garis, sudut, luas"
+      },
+      {
+        "path": "books/basic-math/geometry/ch08-03a-dilation-area-length.md",
+        "heading": "3. Luas daerah umum dengan grid"
+      },
+      {
+        "path": "books/basic-math/geometry/ch08-03a-dilation-area-length.md",
+        "heading": "4. Aplikasi cakram dan sektor"
+      },
+      {
+        "path": "books/basic-math/geometry/ch08-03a-dilation-area-length.md",
+        "heading": "5. Mixed scaling dan volume (pelengkap R1 §7.1)"
+      },
+      {
+        "path": "books/basic-math/geometry/ch08-03a-dilation-area-length.md",
+        "heading": "6. Koreksi audit R1 §8.4: latihan penutup hlm.211"
+      },
+      {
+        "path": "books/basic-math/geometry/ch08-03a-dilation-area-length.md",
+        "heading": "7. Latihan"
+      },
+      {
+        "path": "books/basic-math/geometry/ch08-03a-dilation-area-length.md",
+        "heading": "8. Evaluasi mandiri"
+      },
+      {
+        "path": "books/basic-math/geometry/ch08-03a-dilation-area-length.md",
+        "heading": "9. Pembahasan latihan"
+      },
+      {
+        "path": "books/basic-math/geometry/ch08-03a-dilation-area-length.md",
+        "heading": "10. Pembahasan evaluasi"
+      },
+      {
+        "path": "books/basic-math/geometry/ch08-03a-dilation-area-length.md",
+        "heading": "11. Gerbang penguasaan"
+      }
+    ],
+    "audit": "R8 §§8.1–8.3 hlm. 210–235 hingga heading §8.4 (PDF 222–247), R1 §7.1 hlm. 173–180 (PDF 189–196), R1 §9.1 hlm. 213–218 (PDF 229–234) dibaca lengkap termasuk latihan pada akhir seksi; visual R8 215–216,228–231 serta R1 178–180 dan crop rumus. Definisi pemetaan pusat/faktor/sinar dan O tetap, semua tanda koordinat, c=0 kolaps, negative reflection origin dan interpretasi 3D, pembatalan skalar A≠O, d(cA,cB)=|c|d(A,B) dengan koordinat dan perluasan nD, citra ruas/garis/sinar, angle preserve dengan rasio sektor dan koordinat, pusat luar/dalam dan kongruensi dua citra, eksperimen plot/rectangle/right triangle, skala area r²/length r dan perimeter/ratio; rectifiable length via supremum, area measurable melalui grid lower-upper dan batas annulus c√2 tanpa circular reasoning, π area unit dan kesamaan circumference nanti, estimasi grid/peta danau/lot price per area, seluruh keluarga annulus/sektor/busur antara dua angle/segment/disk-inscribed/lens/semicircle/washer/octagon, inverse radius/angle, semua keluarga §8.1–8.3. R1 mixed-scale axis-aligned F_a,b area ab dan inverse ellipse, semua bentuk denominator/coefficients; 3D/hyperdim volume r^n dan mixed products, sphere equation, ellipsoid volume dengan hipotesis unit ball dan pemisahan pembuktian R8 Bab9; koreksi 'volume' 2D menjadi area. 140 latihan,25 evaluasi,165 pembahasan,206 perhitungan eksak; 2 SVG orisinal valid XML, konsep/model/bukti ditinjau."
+  },
+  "R8 8.2": {
+    "source_pages": "218–232",
+    "manuscript": [
+      {
+        "path": "books/basic-math/geometry/ch08-03a-dilation-area-length.md",
+        "heading": "1. Skala sebagai pemetaan"
+      },
+      {
+        "path": "books/basic-math/geometry/ch08-03a-dilation-area-length.md",
+        "heading": "2. Jarak, garis, sudut, luas"
+      },
+      {
+        "path": "books/basic-math/geometry/ch08-03a-dilation-area-length.md",
+        "heading": "3. Luas daerah umum dengan grid"
+      },
+      {
+        "path": "books/basic-math/geometry/ch08-03a-dilation-area-length.md",
+        "heading": "4. Aplikasi cakram dan sektor"
+      },
+      {
+        "path": "books/basic-math/geometry/ch08-03a-dilation-area-length.md",
+        "heading": "5. Mixed scaling dan volume (pelengkap R1 §7.1)"
+      },
+      {
+        "path": "books/basic-math/geometry/ch08-03a-dilation-area-length.md",
+        "heading": "6. Koreksi audit R1 §8.4: latihan penutup hlm.211"
+      },
+      {
+        "path": "books/basic-math/geometry/ch08-03a-dilation-area-length.md",
+        "heading": "7. Latihan"
+      },
+      {
+        "path": "books/basic-math/geometry/ch08-03a-dilation-area-length.md",
+        "heading": "8. Evaluasi mandiri"
+      },
+      {
+        "path": "books/basic-math/geometry/ch08-03a-dilation-area-length.md",
+        "heading": "9. Pembahasan latihan"
+      },
+      {
+        "path": "books/basic-math/geometry/ch08-03a-dilation-area-length.md",
+        "heading": "10. Pembahasan evaluasi"
+      },
+      {
+        "path": "books/basic-math/geometry/ch08-03a-dilation-area-length.md",
+        "heading": "11. Gerbang penguasaan"
+      }
+    ],
+    "audit": "R8 §§8.1–8.3 hlm. 210–235 hingga heading §8.4 (PDF 222–247), R1 §7.1 hlm. 173–180 (PDF 189–196), R1 §9.1 hlm. 213–218 (PDF 229–234) dibaca lengkap termasuk latihan pada akhir seksi; visual R8 215–216,228–231 serta R1 178–180 dan crop rumus. Definisi pemetaan pusat/faktor/sinar dan O tetap, semua tanda koordinat, c=0 kolaps, negative reflection origin dan interpretasi 3D, pembatalan skalar A≠O, d(cA,cB)=|c|d(A,B) dengan koordinat dan perluasan nD, citra ruas/garis/sinar, angle preserve dengan rasio sektor dan koordinat, pusat luar/dalam dan kongruensi dua citra, eksperimen plot/rectangle/right triangle, skala area r²/length r dan perimeter/ratio; rectifiable length via supremum, area measurable melalui grid lower-upper dan batas annulus c√2 tanpa circular reasoning, π area unit dan kesamaan circumference nanti, estimasi grid/peta danau/lot price per area, seluruh keluarga annulus/sektor/busur antara dua angle/segment/disk-inscribed/lens/semicircle/washer/octagon, inverse radius/angle, semua keluarga §8.1–8.3. R1 mixed-scale axis-aligned F_a,b area ab dan inverse ellipse, semua bentuk denominator/coefficients; 3D/hyperdim volume r^n dan mixed products, sphere equation, ellipsoid volume dengan hipotesis unit ball dan pemisahan pembuktian R8 Bab9; koreksi 'volume' 2D menjadi area. 140 latihan,25 evaluasi,165 pembahasan,206 perhitungan eksak; 2 SVG orisinal valid XML, konsep/model/bukti ditinjau."
+  },
+  "R8 8.3": {
+    "source_pages": "232–235",
+    "manuscript": [
+      {
+        "path": "books/basic-math/geometry/ch08-03a-dilation-area-length.md",
+        "heading": "1. Skala sebagai pemetaan"
+      },
+      {
+        "path": "books/basic-math/geometry/ch08-03a-dilation-area-length.md",
+        "heading": "2. Jarak, garis, sudut, luas"
+      },
+      {
+        "path": "books/basic-math/geometry/ch08-03a-dilation-area-length.md",
+        "heading": "3. Luas daerah umum dengan grid"
+      },
+      {
+        "path": "books/basic-math/geometry/ch08-03a-dilation-area-length.md",
+        "heading": "4. Aplikasi cakram dan sektor"
+      },
+      {
+        "path": "books/basic-math/geometry/ch08-03a-dilation-area-length.md",
+        "heading": "5. Mixed scaling dan volume (pelengkap R1 §7.1)"
+      },
+      {
+        "path": "books/basic-math/geometry/ch08-03a-dilation-area-length.md",
+        "heading": "6. Koreksi audit R1 §8.4: latihan penutup hlm.211"
+      },
+      {
+        "path": "books/basic-math/geometry/ch08-03a-dilation-area-length.md",
+        "heading": "7. Latihan"
+      },
+      {
+        "path": "books/basic-math/geometry/ch08-03a-dilation-area-length.md",
+        "heading": "8. Evaluasi mandiri"
+      },
+      {
+        "path": "books/basic-math/geometry/ch08-03a-dilation-area-length.md",
+        "heading": "9. Pembahasan latihan"
+      },
+      {
+        "path": "books/basic-math/geometry/ch08-03a-dilation-area-length.md",
+        "heading": "10. Pembahasan evaluasi"
+      },
+      {
+        "path": "books/basic-math/geometry/ch08-03a-dilation-area-length.md",
+        "heading": "11. Gerbang penguasaan"
+      }
+    ],
+    "audit": "R8 §§8.1–8.3 hlm. 210–235 hingga heading §8.4 (PDF 222–247), R1 §7.1 hlm. 173–180 (PDF 189–196), R1 §9.1 hlm. 213–218 (PDF 229–234) dibaca lengkap termasuk latihan pada akhir seksi; visual R8 215–216,228–231 serta R1 178–180 dan crop rumus. Definisi pemetaan pusat/faktor/sinar dan O tetap, semua tanda koordinat, c=0 kolaps, negative reflection origin dan interpretasi 3D, pembatalan skalar A≠O, d(cA,cB)=|c|d(A,B) dengan koordinat dan perluasan nD, citra ruas/garis/sinar, angle preserve dengan rasio sektor dan koordinat, pusat luar/dalam dan kongruensi dua citra, eksperimen plot/rectangle/right triangle, skala area r²/length r dan perimeter/ratio; rectifiable length via supremum, area measurable melalui grid lower-upper dan batas annulus c√2 tanpa circular reasoning, π area unit dan kesamaan circumference nanti, estimasi grid/peta danau/lot price per area, seluruh keluarga annulus/sektor/busur antara dua angle/segment/disk-inscribed/lens/semicircle/washer/octagon, inverse radius/angle, semua keluarga §8.1–8.3. R1 mixed-scale axis-aligned F_a,b area ab dan inverse ellipse, semua bentuk denominator/coefficients; 3D/hyperdim volume r^n dan mixed products, sphere equation, ellipsoid volume dengan hipotesis unit ball dan pemisahan pembuktian R8 Bab9; koreksi 'volume' 2D menjadi area. 140 latihan,25 evaluasi,165 pembahasan,206 perhitungan eksak; 2 SVG orisinal valid XML, konsep/model/bukti ditinjau."
+  },
+  "R1 7.1": {
+    "source_pages": "173–180",
+    "manuscript": [
+      {
+        "path": "books/basic-math/geometry/ch08-03a-dilation-area-length.md",
+        "heading": "1. Skala sebagai pemetaan"
+      },
+      {
+        "path": "books/basic-math/geometry/ch08-03a-dilation-area-length.md",
+        "heading": "2. Jarak, garis, sudut, luas"
+      },
+      {
+        "path": "books/basic-math/geometry/ch08-03a-dilation-area-length.md",
+        "heading": "3. Luas daerah umum dengan grid"
+      },
+      {
+        "path": "books/basic-math/geometry/ch08-03a-dilation-area-length.md",
+        "heading": "4. Aplikasi cakram dan sektor"
+      },
+      {
+        "path": "books/basic-math/geometry/ch08-03a-dilation-area-length.md",
+        "heading": "5. Mixed scaling dan volume (pelengkap R1 §7.1)"
+      },
+      {
+        "path": "books/basic-math/geometry/ch08-03a-dilation-area-length.md",
+        "heading": "6. Koreksi audit R1 §8.4: latihan penutup hlm.211"
+      },
+      {
+        "path": "books/basic-math/geometry/ch08-03a-dilation-area-length.md",
+        "heading": "7. Latihan"
+      },
+      {
+        "path": "books/basic-math/geometry/ch08-03a-dilation-area-length.md",
+        "heading": "8. Evaluasi mandiri"
+      },
+      {
+        "path": "books/basic-math/geometry/ch08-03a-dilation-area-length.md",
+        "heading": "9. Pembahasan latihan"
+      },
+      {
+        "path": "books/basic-math/geometry/ch08-03a-dilation-area-length.md",
+        "heading": "10. Pembahasan evaluasi"
+      },
+      {
+        "path": "books/basic-math/geometry/ch08-03a-dilation-area-length.md",
+        "heading": "11. Gerbang penguasaan"
+      }
+    ],
+    "audit": "R8 §§8.1–8.3 hlm. 210–235 hingga heading §8.4 (PDF 222–247), R1 §7.1 hlm. 173–180 (PDF 189–196), R1 §9.1 hlm. 213–218 (PDF 229–234) dibaca lengkap termasuk latihan pada akhir seksi; visual R8 215–216,228–231 serta R1 178–180 dan crop rumus. Definisi pemetaan pusat/faktor/sinar dan O tetap, semua tanda koordinat, c=0 kolaps, negative reflection origin dan interpretasi 3D, pembatalan skalar A≠O, d(cA,cB)=|c|d(A,B) dengan koordinat dan perluasan nD, citra ruas/garis/sinar, angle preserve dengan rasio sektor dan koordinat, pusat luar/dalam dan kongruensi dua citra, eksperimen plot/rectangle/right triangle, skala area r²/length r dan perimeter/ratio; rectifiable length via supremum, area measurable melalui grid lower-upper dan batas annulus c√2 tanpa circular reasoning, π area unit dan kesamaan circumference nanti, estimasi grid/peta danau/lot price per area, seluruh keluarga annulus/sektor/busur antara dua angle/segment/disk-inscribed/lens/semicircle/washer/octagon, inverse radius/angle, semua keluarga §8.1–8.3. R1 mixed-scale axis-aligned F_a,b area ab dan inverse ellipse, semua bentuk denominator/coefficients; 3D/hyperdim volume r^n dan mixed products, sphere equation, ellipsoid volume dengan hipotesis unit ball dan pemisahan pembuktian R8 Bab9; koreksi 'volume' 2D menjadi area. 140 latihan,25 evaluasi,165 pembahasan,206 perhitungan eksak; 2 SVG orisinal valid XML, konsep/model/bukti ditinjau."
+  },
+  "R1 9.1": {
+    "source_pages": "213–218",
+    "manuscript": [
+      {
+        "path": "books/basic-math/geometry/ch08-03a-dilation-area-length.md",
+        "heading": "1. Skala sebagai pemetaan"
+      },
+      {
+        "path": "books/basic-math/geometry/ch08-03a-dilation-area-length.md",
+        "heading": "2. Jarak, garis, sudut, luas"
+      },
+      {
+        "path": "books/basic-math/geometry/ch08-03a-dilation-area-length.md",
+        "heading": "3. Luas daerah umum dengan grid"
+      },
+      {
+        "path": "books/basic-math/geometry/ch08-03a-dilation-area-length.md",
+        "heading": "4. Aplikasi cakram dan sektor"
+      },
+      {
+        "path": "books/basic-math/geometry/ch08-03a-dilation-area-length.md",
+        "heading": "5. Mixed scaling dan volume (pelengkap R1 §7.1)"
+      },
+      {
+        "path": "books/basic-math/geometry/ch08-03a-dilation-area-length.md",
+        "heading": "6. Koreksi audit R1 §8.4: latihan penutup hlm.211"
+      },
+      {
+        "path": "books/basic-math/geometry/ch08-03a-dilation-area-length.md",
+        "heading": "7. Latihan"
+      },
+      {
+        "path": "books/basic-math/geometry/ch08-03a-dilation-area-length.md",
+        "heading": "8. Evaluasi mandiri"
+      },
+      {
+        "path": "books/basic-math/geometry/ch08-03a-dilation-area-length.md",
+        "heading": "9. Pembahasan latihan"
+      },
+      {
+        "path": "books/basic-math/geometry/ch08-03a-dilation-area-length.md",
+        "heading": "10. Pembahasan evaluasi"
+      },
+      {
+        "path": "books/basic-math/geometry/ch08-03a-dilation-area-length.md",
+        "heading": "11. Gerbang penguasaan"
+      }
+    ],
+    "audit": "R8 §§8.1–8.3 hlm. 210–235 hingga heading §8.4 (PDF 222–247), R1 §7.1 hlm. 173–180 (PDF 189–196), R1 §9.1 hlm. 213–218 (PDF 229–234) dibaca lengkap termasuk latihan pada akhir seksi; visual R8 215–216,228–231 serta R1 178–180 dan crop rumus. Definisi pemetaan pusat/faktor/sinar dan O tetap, semua tanda koordinat, c=0 kolaps, negative reflection origin dan interpretasi 3D, pembatalan skalar A≠O, d(cA,cB)=|c|d(A,B) dengan koordinat dan perluasan nD, citra ruas/garis/sinar, angle preserve dengan rasio sektor dan koordinat, pusat luar/dalam dan kongruensi dua citra, eksperimen plot/rectangle/right triangle, skala area r²/length r dan perimeter/ratio; rectifiable length via supremum, area measurable melalui grid lower-upper dan batas annulus c√2 tanpa circular reasoning, π area unit dan kesamaan circumference nanti, estimasi grid/peta danau/lot price per area, seluruh keluarga annulus/sektor/busur antara dua angle/segment/disk-inscribed/lens/semicircle/washer/octagon, inverse radius/angle, semua keluarga §8.1–8.3. R1 mixed-scale axis-aligned F_a,b area ab dan inverse ellipse, semua bentuk denominator/coefficients; 3D/hyperdim volume r^n dan mixed products, sphere equation, ellipsoid volume dengan hipotesis unit ball dan pemisahan pembuktian R8 Bab9; koreksi 'volume' 2D menjadi area. 140 latihan,25 evaluasi,165 pembahasan,206 perhitungan eksak; 2 SVG orisinal valid XML, konsep/model/bukti ditinjau."
   }
 }
