@@ -3686,5 +3686,59 @@
       }
     ],
     "audit": "R2 §8.5 hlm. 568–581 (PDF 576–589 hingga heading §8.6) dibaca utuh, jawaban hlm. 642–645; visual hlm. 571,577,580. Seluruh keluarga perluasan numerator/denominator konstan/monomial/kelompok berpangkat/trinomial monik-nonmonik/selisih kuadrat/polinomial target tinggi/tanda terbalik, denominator target dari numerator dan polinomial asal, domain baru faktor pengali dan numerator nol, denominator target bukan kelipatan (8.249), alasan LCD, LCD koefisien integer/monomial/faktor kelompok/pangkat/kuadrat/kubik/dua atau tiga denominator, menyamakan denominator faktor berbeda/sama/tanda terbalik, lima review (FPB, trinomial, garis, reduksi, quotient). Contoh 8.63 mencetak numerator dan N akhir keliru; faktor x−4 dan denominator (x+3)(x−4) diverifikasi visual, titik numerator nol x=0 tetap sah. Kasus 8.249 tidak memiliki numerator polinomial untuk target, dijelaskan dengan bukti identitas dan alternatif rasional pada domain bersama. Bukti keterbagian dan konvensi LCD derajat minimum/koefisien serta preservasi domain merupakan pendalaman. 143 latihan,25 evaluasi,168 pembahasan;154 identitas,462 substitusi mentah sah,76 himpunan eksklusi,38 cek LCD; konsep/domain multipeubah/review ditinjau."
+  },
+  "R2 8.6": {
+    "source_pages": "R2 Ellis–Burzynski 2009/PDF 2010 §8.6 hlm. 581–591 (PDF 589–599), jawaban hlm. 645–648; visual 582,584,589,648",
+    "manuscript": [
+      {
+        "path": "books/basic-math/ch04-01d-rational-sums.md",
+        "heading": "1. Mengapa denominator disamakan?"
+      },
+      {
+        "path": "books/basic-math/ch04-01d-rational-sums.md",
+        "heading": "2. Denominator sama, tanda dan suku panjang"
+      },
+      {
+        "path": "books/basic-math/ch04-01d-rational-sums.md",
+        "heading": "3. Denominator monomial berbeda dan tanda terbalik"
+      },
+      {
+        "path": "books/basic-math/ch04-01d-rational-sums.md",
+        "heading": "4. Denominator linear berbeda, faktor berulang dan trinomial"
+      },
+      {
+        "path": "books/basic-math/ch04-01d-rational-sums.md",
+        "heading": "5. Tiga pecahan dan denominator pangkat tinggi"
+      },
+      {
+        "path": "books/basic-math/ch04-01d-rational-sums.md",
+        "heading": "6. Polinomial/konstanta bersama pecahan"
+      },
+      {
+        "path": "books/basic-math/ch04-01d-rational-sums.md",
+        "heading": "7. Lima review sumber, epistemologi dan koreksi editorial"
+      },
+      {
+        "path": "books/basic-math/ch04-01d-rational-sums.md",
+        "heading": "8. Latihan bertingkat (128 soal)"
+      },
+      {
+        "path": "books/basic-math/ch04-01d-rational-sums.md",
+        "heading": "9. Pembahasan latihan"
+      },
+      {
+        "path": "books/basic-math/ch04-01d-rational-sums.md",
+        "heading": "10. Evaluasi penguasaan (25 soal)"
+      },
+      {
+        "path": "books/basic-math/ch04-01d-rational-sums.md",
+        "heading": "11. Pembahasan evaluasi (buka sesudah selesai)"
+      },
+      {
+        "path": "books/basic-math/ch04-01d-rational-sums.md",
+        "heading": "12. Remediasi dan arah berikutnya"
+      }
+    ],
+    "audit": "R2 §8.6 hlm. 581–591 (PDF 589–599 hingga heading §8.7) dibaca utuh, jawaban hlm. 645–648; visual hlm. 582,584,589,648 (tanda, cakupan quotient dan grafik). Semua keluarga tambah/kurang denominator sama (juga bentuk faktor vs ekspansi), konstanta/monomial/multipeubah dan tiga pecahan, denominator berbeda monomial/pangkat, linear, satu faktor bagian denominator lain, dua trinomial berbagi faktor, kuadrat berulang, tiga denominator polinomial dan pangkat tinggi/koefisien, polinomial atau konstanta di kedua urutan, denominator beda tanda, reduksi dan numerator nol/domain, seluruh lima review termasuk grafik/produk/target numerator. Bukti distribusi dan bentuk silang, LCD versus produk denominator, preservasi domain merupakan pendalaman. Contoh 8.84 satu langkah salah tanda konstanta, 8.86 denominator akhir b−2 harus b+2, 8.87 prosa LCD kurang 4 menurut konvensi integer; diverifikasi visual, dikoreksi dari identitas. 128 latihan,25 evaluasi,153 pembahasan;104 identitas dan 104 domain eksak,312 substitusi mentah input sah,30 cek tambahan formula manual dengan SymPy, tinjauan konsep dan domain multipeubah; delapan bentuk berpembagi bersama diberi bentuk rendah."
   }
 }
