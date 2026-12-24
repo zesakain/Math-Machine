@@ -1,708 +1,1534 @@
 # Bab 11.1 B — Tangen, identitas penjumlahan dan matriks rotasi
 
-**Sumber:** R1 Bab 11 §§4–6 hlm. 266–280 (hingga Bab 12). Tangen, cot/sec/csc, aplikasi pengukuran dan pantulan biliar, identitas sum/difference, double/half/multiple-angle, product-to-sum, model optimisasi dan seluruh matriks rotasi/mixed dilation.
+**Sumber:** R1 Bab 11 §§4–6 hlm. 266–280 (hingga Bab 12). Tangen, cot/sec/csc, aplikasi pengukuran dan pantulan biliar, identitas penjumlahan/selisih, double/half/kelipatan sudut, hasil kali menjadi jumlah, model optimisasi dan seluruh matriks rotasi/dilatasi tak seragam.
 
 ## 1. Tangen dan fungsi reciprocal: definisi dengan domain
 
 | Istilah | Etimologi | Arti |
 |---|---|---|
-| Tangen | Latin *tangere*, menyentuh. | Secara trigonometri sin x/cos x, berkaitan slope garis yang memotong unit tangent line. |
-| Kotangen | *Complementary tangent*, tangen komplemen. | cos x/sin x; reciprocal tan ketika tan terdefinisi dan nonzero. |
+| Tangen | Latin *tangere*, menyentuh. | Secara trigonometri sin x/cos x, berkaitan kemiringan garis yang memotong garis singgung lingkaran satuan. |
+| Kotangen | *Complementary singgung*, tangen komplemen. | cos x/sin x; kebalikan tan ketika tan terdefinisi dan tak nol. |
 | Sekan | Latin *secare*, memotong. | 1/cos x, hanya ketika cos x≠0. |
 | Kosekan | *Complementary secant*. | 1/sin x, hanya ketika sin x≠0. |
 | Asimtot | Yunani *asymptōtos*, tidak berimpit. | Garis yang didekati grafik dalam suatu limit; asimtot vertikal terjadi saat nilai fungsi tidak terbatas dekat absis tertentu. |
-| Identitas | Latin *identitas*, kesamaan. | Persamaan yang benar untuk setiap input pada domain bersama. |
-| Matriks | Latin *matrix*, induk/wadah. | Susunan bilangan menurut baris dan kolom; tindakan pada vektor kolom melalui dot product baris. |
+| Identitas | Latin *identitas*, kesamaan. | Persamaan yang benar untuk setiap masukan pada domain bersama. |
+| Matriks | Latin *matriks*, induk/wadah. | Susunan bilangan menurut baris dan kolom; tindakan pada vektor kolom melalui hasil kali titik baris. |
 
-Dari unit circle, bila cos x≠0,
-$$\tan x=\frac{\sin x}{\cos x}.$$
-Bila ray melalui (a,b)≠O, sin=b/r dan cos=a/r, sehingga tan=b/a jika a≠0. Dalam triangle kanan acute, tan=opposite/adjacent: rasio dua kaki, bukan hypotenuse. Contoh ray (−3,4), tan=−4/3, meskipun radius5; ray parallel (6,−8) memberi sama karena ray opposite memiliki slope sama. Jika a=0, arah vertikal, tan tidak terdefinisi (b≠0). Null vector bukan ray. 
+Dari koordinat lingkaran satuan, definisikan tangen ketika $\cos x\ne0$:
 
-Domain tan: R kecuali x=π/2+kπ, k∈Z. Karena cos nol persis titik tersebut dan sin ±1, tidak ada pembatalan. Tanda QI+, QII−, QIII+, QIV−; pada horizontal rays tan0=tanπ=0. Tan negative angle odd: tan(−x)=−tan x. Dari sin(x+π)=−sin x dan cos(x+π)=−cos x, quotient tetap, jadi period π. Ini period terkecil positive: tan T=tan0=0 memaksa T∈πZ. 
-Tangen slope dari garis melalui origin y=mx ialah m=b/a. Untuk garis umum y=mx+c, pilih vektor arah (1,m) atau (−1,−m); kedua tan sama. Tidak memakai origin coordinate dari titik pada garis umum secara langsung. Sebagai contoh garis y=−2x+5 mempunyai slope−2 dari difference dua titik, sedangkan P=(1,3) pada garis memberi y/x=3 yang bukan slope. Vertical line tidak mempunyai slope finite. Jika dua garis nonvertical perpendicular, slopes m₁m₂=−1 (dot product (1,m1)·(1,m2)=0), atau horizontal dan vertikal sebagai kasus terpisah.
 
-Nilai tan special:
-- θ=π/6 →(1/2)/(√3/2)=1/√3=√3/3.
-- θ=π/4 →1.
-- θ=π/3 →√3.
-- θ=0 →0; θ=π/2 tak terdefinisi, bukan angka infinity yang bisa dipakai membagi.
- 
-Jika tan=t real, sin=t cos, maka identitas sin²+cos²=1 ⇒(1+t²)cos²=1. Jadi **semua pasangan** $(\cos,\sin)=(\varepsilon/\sqrt{1+t^2},\varepsilon t/\sqrt{1+t^2})$, ε=±1 (kedua terkait tanda). Misalnya t=−3/2, cos=±2/√13, sin=∓3/√13. Tanda bukan dua pilihan independen. t=0, sin0, cos±1 (arah 0 atau π). Jika interval acute, cos positive. Bila hanya ingin θ∈(−π/2,π/2), tan memiliki satu solusi tiap t karena monotonic dan unbounded, inverse tan diperkenalkan secara konseptual, fungsi inverse terperinci di bab fungsi. 
+```math
+\tan x=\frac{\sin x}{\cos x}.
+```
 
-Fungsi reciprocal:
-$$\cot x=\frac{\cos x}{\sin x}\quad(\sin x\ne0),\qquad \sec x=\frac1{\cos x},\quad \csc x=\frac1{\sin x}.$$
-R1 hlm.270 mendefinisikan cot x=1/tan x. Definisi literal ini hanya berlaku ketika tan ada dan bukan nol, yakni sin≠0 **dan** cos≠0; formula cos/sin memperluas domain pada cos=0 (cot=0), definisi standar kotangen. Kita bedakan keduanya dengan jelas, bukan menyamakan pembagian oleh fungsi tak terdefinisi. 
-Domain kotangen/cosecant: x≠kπ. Domain secant: x≠π/2+kπ. Tan dan cot periodπ (cot(−x)=−cot x); sec dan csc period2π, sec even, csc odd. Csc tidak pernah 0, sec juga tidak. Range cot/tan seluruh real; sec/csc $(-\infty,-1]\cup[1,\infty)$, karena |sin|,|cos|≤1. Identitas:
-$$1+\tan^2x=\sec^2x$$
-dari bagi sin²+cos²=1 dengan cos² (cos≠0);
-$$1+\cot^2x=\csc^2x$$
-dari bagi dengan sin² (sin≠0). Tidak memperluas identitas algebra ke titik yang salah satu fungsi tidak terdefinisi; domain bersama penting.
 
+Jika sinar melewati $(a,b)\ne O$, sinusnya $b/r$ dan kosinusnya $a/r$. Jadi $\tan x=b/a$ jika $a\ne0$. Untuk sudut lancip dalam segitiga siku-siku, ini adalah rasio kaki depan terhadap kaki samping, bukan sisi miring.
+
+Contoh: sinar melalui $(-3,4)$ mempunyai tangen $-4/3$. Sinar melalui $(6,-8)$ memberikan nilai yang sama karena kedua sinar berlawanan arah dan terletak pada garis yang sama. Sinar vertikal tidak mempunyai tangen yang terdefinisi, dan vektor nol bukan sinar.
+
+Domain tangen adalah semua x real kecuali $x=\pi/2+k\pi$ (k bilangan bulat). Pada titik tersebut kosinus nol tetapi sinus bernilai $\pm1$. Tidak ada faktor yang dapat dibatalkan untuk menghindari pembagian dengan nol.
+
+Tanda tangen positif di kuadran I dan III, negatif di II dan IV. Pada arah horizontal, $\tan0=\tan\pi=0$. Dari sifat sinus dan kosinus terhadap sudut negatif dan rotasi $\pi$, diperoleh
+
+
+```math
+\tan(-x)=-\tan x,\qquad \tan(x+\pi)=\tan x.
+```
+
+
+Periode positif terkecil adalah $\pi$, karena $\tan T=\tan0=0$ mengharuskan T kelipatan $\pi$.
+
+**Hubungan dengan kemiringan garis.** Pada garis $y=mx$ yang melalui titik asal, $m=b/a$ adalah tangen sudut arah. Untuk garis $y=mx+c$, gunakan vektor arah $(1,m)$, bukan rasio dari sembarang titik ke titik asal.
+
+Misalnya $y=-2x+5$ memiliki kemiringan -2. Titik $(1,3)$ memang berada di garis, tetapi rasio 3/1 bukan kemiringannya. Garis vertikal tidak memiliki kemiringan berhingga. Jika dua garis tidak vertikal saling tegak lurus, hasil kali kemiringannya -1, sebab $(1,m_1)\cdot(1,m_2)=1+m_1m_2=0$. Garis horizontal dan vertikal merupakan kasus terpisah.
+
+Nilai istimewa:
+
+- $\tan(\pi/6)=\sqrt3/3$.
+- $\tan(\pi/4)=1$.
+- $\tan(\pi/3)=\sqrt3$.
+- $\tan0=0$; $\tan(\pi/2)$ tidak terdefinisi, bukan bilangan tak hingga.
+
+Jika $\tan x=t$, maka $\sin x=t\cos x$. Substitusikan ke identitas Pythagoras:
+
+
+```math
+(1+t^2)\cos^2x=1.
+```
+
+
+Jadi semua pasangan yang mungkin adalah
+
+
+```math
+(\cos x,\sin x)=\left(\frac{\varepsilon}{\sqrt{1+t^2}},\frac{\varepsilon t}{\sqrt{1+t^2}}\right),\qquad \varepsilon\in\{-1,1\}.
+```
+
+
+Tanda kedua komponen bergantung satu sama lain. Contohnya jika $t=-3/2$, maka kosinus $\pm2/\sqrt{13}$ dan sinus $\mp3/\sqrt{13}$. Jika $t=0$, sinus nol dan kosinus $\pm1$. Jika sudutnya lancip, pilih kosinus positif.
+
+Di interval $(-\pi/2,\pi/2)$, setiap nilai t real memiliki satu sudut unik; sifat ini mempersiapkan definisi fungsi invers tangen.
+
+**Fungsi kebalikan.**
+
+
+```math
+\cot x=\frac{\cos x}{\sin x},\qquad \sec x=\frac1{\cos x},\qquad \csc x=\frac1{\sin x}.
+```
+
+
+Kotangen dan kosekan tidak terdefinisi pada $x=k\pi$. Sekan tidak terdefinisi pada $x=\pi/2+k\pi$.
+
+Perlu membedakan definisi standar kotangen dari $1/\tan x$ pada R1 hlm. 270. Bentuk $1/\tan x$ hanya sah ketika sinus dan kosinus sama-sama tak nol. Definisi standar $\cos x/\sin x$ juga sah ketika kosinus nol; misalnya $\cot(\pi/2)=0$.
+
+Tangen dan kotangen mempunyai periode $\pi$ dan daerah hasil seluruh real. Sekan dan kosekan mempunyai periode $2\pi$, dengan daerah hasil $(-\infty,-1]\cup[1,\infty)$. Sekan genap, kosekan ganjil, dan keduanya tidak pernah bernilai nol.
+
+Dari identitas $\sin^2x+\cos^2x=1$, bagi dengan $\cos^2x$ jika kosinus tak nol:
+
+
+```math
+1+\tan^2x=\sec^2x.
+```
+
+
+Jika sinus tak nol, bagi dengan $\sin^2x$:
+
+
+```math
+1+\cot^2x=\csc^2x.
+```
+
+
+Kedua identitas hanya berlaku pada domain bersama fungsi-fungsi terkait.
 
 ### Tabel reciprocal multiples π/6, signed
 
-| n | sudut rad | degree signed | tan | cot standar | sec | csc |
+| n | sudut rad | derajat bertanda | tan | kotangen standar | sec | csc |
 |---:|---|---:|---|---|---|---|
-| -12 | -2·π | -360° | 0 | — | 1 | — |
-| -11 | -11·π/6 | -330° | √3/3 | √3 | 2√3/3 | 2 |
-| -10 | -5·π/3 | -300° | √3 | √3/3 | 2 | 2√3/3 |
-| -9 | -3·π/2 | -270° | — | 0 | — | 1 |
-| -8 | -4·π/3 | -240° | −√3 | −√3/3 | −2 | 2√3/3 |
-| -7 | -7·π/6 | -210° | −√3/3 | −√3 | −2√3/3 | 2 |
-| -6 | −π | -180° | 0 | — | −1 | — |
-| -5 | -5·π/6 | -150° | √3/3 | √3 | −2√3/3 | −2 |
-| -4 | -2·π/3 | -120° | √3 | √3/3 | −2 | −2√3/3 |
-| -3 | −π/2 | -90° | — | 0 | — | −1 |
-| -2 | −π/3 | -60° | −√3 | −√3/3 | 2 | −2√3/3 |
-| -1 | −π/6 | -30° | −√3/3 | −√3 | 2√3/3 | −2 |
-| 0 | 0 | 0° | 0 | — | 1 | — |
-| 1 | π/6 | 30° | √3/3 | √3 | 2√3/3 | 2 |
-| 2 | π/3 | 60° | √3 | √3/3 | 2 | 2√3/3 |
-| 3 | π/2 | 90° | — | 0 | — | 1 |
-| 4 | 2·π/3 | 120° | −√3 | −√3/3 | −2 | 2√3/3 |
-| 5 | 5·π/6 | 150° | −√3/3 | −√3 | −2√3/3 | 2 |
-| 6 | π | 180° | 0 | — | −1 | — |
-| 7 | 7·π/6 | 210° | √3/3 | √3 | −2√3/3 | −2 |
-| 8 | 4·π/3 | 240° | √3 | √3/3 | −2 | −2√3/3 |
-| 9 | 3·π/2 | 270° | — | 0 | — | −1 |
-| 10 | 5·π/3 | 300° | −√3 | −√3/3 | 2 | −2√3/3 |
-| 11 | 11·π/6 | 330° | −√3/3 | −√3 | 2√3/3 | −2 |
-| 12 | 2·π | 360° | 0 | — | 1 | — |
+| $-12$ | $-2\cdot \pi$ | $-360^{\circ}$ | $0$ | — | $1$ | — |
+| $-11$ | $-11\cdot \pi /6$ | $-330^{\circ}$ | $\sqrt{3}/3$ | $\sqrt{3}$ | $2\sqrt{3}/3$ | $2$ |
+| $-10$ | $-5\cdot \pi /3$ | $-300^{\circ}$ | $\sqrt{3}$ | $\sqrt{3}/3$ | $2$ | $2\sqrt{3}/3$ |
+| $-9$ | $-3\cdot \pi /2$ | $-270^{\circ}$ | — | $0$ | — | $1$ |
+| $-8$ | $-4\cdot \pi /3$ | $-240^{\circ}$ | $-\sqrt{3}$ | $-\sqrt{3}/3$ | $-2$ | $2\sqrt{3}/3$ |
+| $-7$ | $-7\cdot \pi /6$ | $-210^{\circ}$ | $-\sqrt{3}/3$ | $-\sqrt{3}$ | $-2\sqrt{3}/3$ | $2$ |
+| $-6$ | $-\pi$ | $-180^{\circ}$ | $0$ | — | $-1$ | — |
+| $-5$ | $-5\cdot \pi /6$ | $-150^{\circ}$ | $\sqrt{3}/3$ | $\sqrt{3}$ | $-2\sqrt{3}/3$ | $-2$ |
+| $-4$ | $-2\cdot \pi /3$ | $-120^{\circ}$ | $\sqrt{3}$ | $\sqrt{3}/3$ | $-2$ | $-2\sqrt{3}/3$ |
+| $-3$ | $-\pi /2$ | $-90^{\circ}$ | — | $0$ | — | $-1$ |
+| $-2$ | $-\pi /3$ | $-60^{\circ}$ | $-\sqrt{3}$ | $-\sqrt{3}/3$ | $2$ | $-2\sqrt{3}/3$ |
+| $-1$ | $-\pi /6$ | $-30^{\circ}$ | $-\sqrt{3}/3$ | $-\sqrt{3}$ | $2\sqrt{3}/3$ | $-2$ |
+| $0$ | $0$ | $0^{\circ}$ | $0$ | — | $1$ | — |
+| $1$ | $\pi /6$ | $30^{\circ}$ | $\sqrt{3}/3$ | $\sqrt{3}$ | $2\sqrt{3}/3$ | $2$ |
+| $2$ | $\pi /3$ | $60^{\circ}$ | $\sqrt{3}$ | $\sqrt{3}/3$ | $2$ | $2\sqrt{3}/3$ |
+| $3$ | $\pi /2$ | $90^{\circ}$ | — | $0$ | — | $1$ |
+| $4$ | $2\cdot \pi /3$ | $120^{\circ}$ | $-\sqrt{3}$ | $-\sqrt{3}/3$ | $-2$ | $2\sqrt{3}/3$ |
+| $5$ | $5\cdot \pi /6$ | $150^{\circ}$ | $-\sqrt{3}/3$ | $-\sqrt{3}$ | $-2\sqrt{3}/3$ | $2$ |
+| $6$ | $\pi$ | $180^{\circ}$ | $0$ | — | $-1$ | — |
+| $7$ | $7\cdot \pi /6$ | $210^{\circ}$ | $\sqrt{3}/3$ | $\sqrt{3}$ | $-2\sqrt{3}/3$ | $-2$ |
+| $8$ | $4\cdot \pi /3$ | $240^{\circ}$ | $\sqrt{3}$ | $\sqrt{3}/3$ | $-2$ | $-2\sqrt{3}/3$ |
+| $9$ | $3\cdot \pi /2$ | $270^{\circ}$ | — | $0$ | — | $-1$ |
+| $10$ | $5\cdot \pi /3$ | $300^{\circ}$ | $-\sqrt{3}$ | $-\sqrt{3}/3$ | $2$ | $-2\sqrt{3}/3$ |
+| $11$ | $11\cdot \pi /6$ | $330^{\circ}$ | $-\sqrt{3}/3$ | $-\sqrt{3}$ | $2\sqrt{3}/3$ | $-2$ |
+| $12$ | $2\cdot \pi$ | $360^{\circ}$ | $0$ | — | $1$ | — |
 
 ### Tabel reciprocal multiples π/4, signed
 
-| n | sudut rad | degree signed | tan | cot standar | sec | csc |
+| n | sudut rad | derajat bertanda | tan | kotangen standar | sec | csc |
 |---:|---|---:|---|---|---|---|
-| -8 | -2·π | -360° | 0 | — | 1 | — |
-| -7 | -7·π/4 | -315° | 1 | 1 | √2 | √2 |
-| -6 | -3·π/2 | -270° | — | 0 | — | 1 |
-| -5 | -5·π/4 | -225° | −1 | −1 | −√2 | √2 |
-| -4 | −π | -180° | 0 | — | −1 | — |
-| -3 | -3·π/4 | -135° | 1 | 1 | −√2 | −√2 |
-| -2 | −π/2 | -90° | — | 0 | — | −1 |
-| -1 | −π/4 | -45° | −1 | −1 | √2 | −√2 |
-| 0 | 0 | 0° | 0 | — | 1 | — |
-| 1 | π/4 | 45° | 1 | 1 | √2 | √2 |
-| 2 | π/2 | 90° | — | 0 | — | 1 |
-| 3 | 3·π/4 | 135° | −1 | −1 | −√2 | √2 |
-| 4 | π | 180° | 0 | — | −1 | — |
-| 5 | 5·π/4 | 225° | 1 | 1 | −√2 | −√2 |
-| 6 | 3·π/2 | 270° | — | 0 | — | −1 |
-| 7 | 7·π/4 | 315° | −1 | −1 | √2 | −√2 |
-| 8 | 2·π | 360° | 0 | — | 1 | — |
+| $-8$ | $-2\cdot \pi$ | $-360^{\circ}$ | $0$ | — | $1$ | — |
+| $-7$ | $-7\cdot \pi /4$ | $-315^{\circ}$ | $1$ | $1$ | $\sqrt{2}$ | $\sqrt{2}$ |
+| $-6$ | $-3\cdot \pi /2$ | $-270^{\circ}$ | — | $0$ | — | $1$ |
+| $-5$ | $-5\cdot \pi /4$ | $-225^{\circ}$ | $-1$ | $-1$ | $-\sqrt{2}$ | $\sqrt{2}$ |
+| $-4$ | $-\pi$ | $-180^{\circ}$ | $0$ | — | $-1$ | — |
+| $-3$ | $-3\cdot \pi /4$ | $-135^{\circ}$ | $1$ | $1$ | $-\sqrt{2}$ | $-\sqrt{2}$ |
+| $-2$ | $-\pi /2$ | $-90^{\circ}$ | — | $0$ | — | $-1$ |
+| $-1$ | $-\pi /4$ | $-45^{\circ}$ | $-1$ | $-1$ | $\sqrt{2}$ | $-\sqrt{2}$ |
+| $0$ | $0$ | $0^{\circ}$ | $0$ | — | $1$ | — |
+| $1$ | $\pi /4$ | $45^{\circ}$ | $1$ | $1$ | $\sqrt{2}$ | $\sqrt{2}$ |
+| $2$ | $\pi /2$ | $90^{\circ}$ | — | $0$ | — | $1$ |
+| $3$ | $3\cdot \pi /4$ | $135^{\circ}$ | $-1$ | $-1$ | $-\sqrt{2}$ | $\sqrt{2}$ |
+| $4$ | $\pi$ | $180^{\circ}$ | $0$ | — | $-1$ | — |
+| $5$ | $5\cdot \pi /4$ | $225^{\circ}$ | $1$ | $1$ | $-\sqrt{2}$ | $-\sqrt{2}$ |
+| $6$ | $3\cdot \pi /2$ | $270^{\circ}$ | — | $0$ | — | $-1$ |
+| $7$ | $7\cdot \pi /4$ | $315^{\circ}$ | $-1$ | $-1$ | $\sqrt{2}$ | $-\sqrt{2}$ |
+| $8$ | $2\cdot \pi$ | $360^{\circ}$ | $0$ | — | $1$ | — |
 
 
 ## 2. Grafik dan limit intuitif
 
-Di 0≤x<π/2, sin naik 0→1, cos turun 1→0, maka reciprocal 1/cos positif naik, produk sin·1/cos naik. Dekat π/2 dari kiri, sin→1 dan cos→0⁺ sehingga tan→+∞. Pada −π/2<x≤0, tan odd memberi monotonic naik dari −∞ ke0; seluruh interval (−π/2,π/2) naik. Untuk interval (π/2,3π/2) dan (−3π/2,−π/2), gunakan period π. Di antara setiap dua asimtot vertikal x=π/2+kπ, tan continuous dan strictly increasing; di asimtot tidak ada titik grafik. Nilai dari kanan π/2 menuju −∞, bukan "melompat" dari finite ke finite. Bukti monotonic untuk seluruh branch dapat juga dari slope oriented direction, dan dengan rumus penjumlahan berikut sin difference/two positive cos in interval. Continuity unit circle digunakan secara geometris; formal limit akan dikembangkan dalam Calculus.
+Pada $0\le x<\pi/2$, sinus naik dari 0 menuju 1, sedangkan kosinus turun dari 1 menuju 0. Karena itu kebalikan kosinus naik, dan hasil kali $\sin x(1/\cos x)$ juga naik.
 
-Kotangen standard =tan(π/2−x), karena complementary identities; setiap branch (kπ,(k+1)π) turun dari +∞ ke−∞, nol di π/2+kπ, vertical asymptotes kπ. Bila memakai reciprocal literal 1/tan, muncul lubang tambahan pada zeros cot yang merupakan x dengan tan undefined; standard melengkapi dengan nilai0 yang limitnya 0. 
-Secant/cosecant: reciprocal cos/sin, masing-masing tak terdefinisi pada zero denominator. Pada bagian dengan cos positive, sec≥1 dengan minimum1 pada x=2kπ; dengan cos negative, sec≤−1 dengan maximum−1 pada π+2kπ. Csc analog shift quarter turn. Grafik memiliki cabang dari −∞ hingga−1 atau1 hingga+∞, bukan sin/cos yang dibalik secara vertical saja. 
-Buat sampel nilai θ=0,π/6,π/4,π/3,π/2,π,3π/2 dan lanjutkan modulo; titik tidak terdefinisi harus diberi tanda "—" dan asimtot putus-putus. Jangan menghubungkan polylines melewati asimtot. 
+Ketika x mendekati $\pi/2$ dari kiri, sinus mendekati 1 sementara kosinus positif mendekati nol. Tangen menuju $+\infty$. Sifat ganjil menunjukkan bahwa pada $(-\pi/2,0]$ tangen naik dari $-\infty$ menuju 0.
+
+Pada interval lain, gunakan periode $\pi$. Di antara dua asimtot vertikal $\pi/2+k\pi$, fungsi tangen kontinu dan naik ketat. Pada asimtotnya tidak ada titik grafik. Dari kanan $\pi/2$, tangen menuju $-\infty$, bukan melompat antara dua bilangan berhingga.
+
+Penjelasan ini memakai kekontinuan lingkaran satuan secara geometri. Bukti limit formal dikembangkan dalam kalkulus; dengan rumus penjumlahan nanti, kenaikan juga dapat dibuktikan dari tanda sinus selisih dua sudut.
+
+Kotangen standar memenuhi $\cot x=\tan(\pi/2-x)$. Setiap cabang $(k\pi,(k+1)\pi)$ turun dari $+\infty$ menuju $-\infty$ dan bernilai nol pada $\pi/2+k\pi$. Asimtot vertikalnya berada pada $k\pi$.
+
+Jika memakai bentuk literal $1/\tan x$, nilai nol kotangen menjadi lubang tambahan, sebab tangen tidak terdefinisi di sana. Definisi standar mengisi lubang itu dengan nilai nol.
+
+Sekan dan kosekan adalah kebalikan kosinus dan sinus. Sekan mempunyai cabang positif dengan minimum 1 pada $2k\pi$, serta cabang negatif dengan maksimum -1 pada $\pi+2k\pi$. Kosekan serupa, bergeser seperempat putaran.
+
+Untuk sketsa, gunakan sudut contoh $0,\pi/6,\pi/4,\pi/3,\pi/2,\pi,3\pi/2$. Beri tanda bahwa titik tertentu tidak terdefinisi, gambar asimtot sebagai garis putus-putus, dan jangan menghubungkan segmen melintasi asimtot.
 
 ![Tangen dan kotangen](assets/tan-cot-graphs.svg)
+
 ![Sekan dan kosekan](assets/sec-csc-graphs.svg)
 
 ## 3. Pengukuran, geometri lintasan dan pantulan ideal
 
-Model tinggi: jarak horizontal d ke basis menara, ray pengamatan ke puncak membentuk elevation θ terhadap **horizontal** setinggi mata. Jika mata berada h0 di atas basis, tinggi total h=h0+d tanθ. Jika observer ground-level dengan h0=0, h=d tanθ. Contoh d=70 m, h0=1.6 m, θ=π/4, h=71.6 m. Untuk puncak dengan sudut terhadap ray yang menunjuk ke **basis langsung**, bukan horizontal, angle yang terukur ialah jumlah sudut elevation dan depression; perlu h0 atau ukuran arah horizontal, tidak cukup langsung h=d tanθ tanpa asumsi. R1 exercise9 menyederhanakan dengan mata pada ground-level; kita nyatakan asumsi. 
-Model balloon: d=240 m, tanθ=√3 pada θ=π/3, tinggi=240√3 m. Triangle dengan observer di garis perpendicular terhadap lintasan dan travelled distance s: hypotenuse c=√(d²+s²), sin=s/c, cos=d/c, tan=s/d. Contoh d=3 km,s=4 km memberi sin4/5,cos3/5,tan4/3. Tidak memerlukan pengukuran langsung objek. Ini model hipotetis, bukan panduan pelacakan.
+**Contoh menara.** Misalkan d adalah jarak horizontal pengamat ke dasar menara dan sudut elevasi ke puncak adalah $\theta$. Jika tinggi mata pengamat dari dasar menara $h_0$, maka tinggi menara
 
-**Pantulan biliar (model ideal R1 p271).** Kita bentuk rectangle width W=8, height H=12 (berbeda dari source 7×10), origin O=(0,0), B=(W,0), C=(W,H), P=(0,p) dengan p=7. Benda kecil bergerak dari P menuju kanan-bawah membuat sudut acute θ terhadap **vertikal ke bawah**, bukan horizontal. t=tanθ>0. Law of reflection: komponen normal terhadap dinding berubah tanda, tangential tetap (model tanpa spin, friction, radius). Tujuan menghitung jarak untuk urutan hit bottom Q→right M→top N. 
-Perpindahan awal mesti Δy=−p, Δx=p t. Maka Q=(p t,0). Syarat 0<pt<W agar Q berada dalam sisi bawah (bukan corner). d(O,Q)=pt; d(P,Q)=p√(1+t²); d(Q,B)=W−pt. Setelah pantul bottom, Δy positif dan ratio Δx/Δy=t. Sampai vertical wall x=W:
-$$M=(W,m),\quad m=\frac{W-pt}{t}=\frac Wt-p.$$
-Syarat 0<m<H. d(B,M)=m; d(Q,M)=m√(1+t²)=(W−pt)√(1+t^{-2}); d(M,C)=H−m. Setelah pantul vertical wall, Δx negatif, Δy positif, mencapai top:
-$$N=(W-t(H-m), H)=(2W-t(H+p), H).$$
-d(M,N)=(H−m)√(1+t²). Syarat 0<x_N<W dan urutan sebelumnya ⇒
-$$\frac{W}{H+p}<t<\min(W/p,\;2W/(H+p)).$$
-Karena m>0 memberi t<W/p dan m<H memberi t>W/(H+p), x_N>0 memberi t<2W/(H+p), x_N<W ekuivalen t>W/(H+p). Jika equality, salah satu hit corner, model pantul corner perlu aturan tambahan. Untuk W=8,H=12,p=7, rentang 8/19<t<16/19 (W/p>16/19). 
-Contoh t=1/2: Q=(7/2,0), m=16−7=9, M=(8,9), N=(16−19/2,12)=(13/2,12). d(O,Q)=7/2, d(P,Q)=7√5/2, d(Q,B)=9/2, d(B,M)=9, d(Q,M)=9√5/2, d(M,C)=3, d(M,N)=3√5/2. Untuk θ=30° t=1/√3, periksa rentang, formula menghasilkan Qx=7/√3, m=8√3−7, N_x=16−19/√3, jarak masing-masing dari formula tersebut. 
-Jika diberikan s=sinθ, θ acute ⇒cosθ=√(1−s²), t=s/√(1−s²). Maka lima formula:
-$$d(O,Q)=\frac{ps}{\sqrt{1-s^2}},\quad d(P,Q)=\frac p{\sqrt{1-s^2}},\quad d(Q,B)=W-\frac{ps}{\sqrt{1-s^2}},$$
-$$d(B,M)=\frac{W\sqrt{1-s^2}}s-p,\quad d(Q,M)=\frac Ws-\frac p{\sqrt{1-s^2}}.$$
-Semua berlaku hanya 0<s<1 dan angular domain for intended sequence. Hubungan ini menyelesaikan keluarga source p271 tentang parameter tan dan sin, bukan sekadar plot. 
+
+```math
+h=h_0+d\tan\theta.
+```
+
+
+Misalnya $d=70$ m, $h_0=1{,}6$ m, dan $\theta=\pi/4$, sehingga $h=71{,}6$ m.
+
+Sudut elevasi harus diukur terhadap arah horizontal setinggi mata. Jika sudut yang diukur adalah sudut antara sinar menuju dasar dan puncak, kita juga memerlukan sudut depresi atau tinggi mata. Jangan langsung memakai $h=d\tan\theta$ kecuali asumsi tinggi mata nol tepat. R1 mengambil asumsi yang disederhanakan ini.
+
+**Contoh lintasan.** Pada model benda vertikal, $d=240$ m dan $\theta=\pi/3$ memberikan tinggi $240\sqrt3$ m. Untuk lintasan dengan jarak tegak lurus d dan jarak tempuh s, sisi miring $c=\sqrt{d^2+s^2}$. Rasio trigonometri masing-masing $s/c$, $d/c$, dan $s/d$. Jika $d=3$ km dan $s=4$ km, hasilnya $4/5$, $3/5$, dan $4/3$.
+
+Ini model geometri ideal, bukan informasi lokasi benda tertentu.
+
+**Pantulan biliar ideal.** Ambil persegi panjang dengan lebar W dan tinggi H. Beri nama titik $O=(0,0)$, $B=(W,0)$, $C=(W,H)$, dan titik berangkat $P=(0,p)$. Sudut lancip $\theta$ diukur dari arah vertikal ke bawah. Tetapkan $t=\tan\theta>0$.
+
+Dalam pembahasan ideal ini, komponen gerak yang normal terhadap dinding berbalik tanda, sedangkan komponen sejajar dinding tetap. Abaikan gesekan, putaran dan ukuran bola. Kita mempelajari urutan biliar memantul di bawah (Q), kanan (M), lalu atas (N).
+
+Langkah pertama: penurunan vertikal p menghasilkan perubahan horizontal pt. Maka $Q=(pt,0)$ dan diperlukan $0<pt<W$. Panjang segmen terkait:
+
+
+```math
+OQ=pt,\qquad PQ=p\sqrt{1+t^2},\qquad QB=W-pt.
+```
+
+
+Setelah memantul di bawah, gerak naik; perubahan horizontal hingga sisi kanan ialah $W-pt$. Ketinggian tumbukan M adalah
+
+
+```math
+M=(W,m),\qquad m=\frac{W-pt}{t}=\frac Wt-p.
+```
+
+
+Diperlukan $0<m<H$. Panjang BM adalah m, QM adalah $m\sqrt{1+t^2}$, dan MC adalah $H-m$.
+
+Setelah memantul di sisi kanan, komponen horizontal berubah menjadi negatif. Titik pertemuan dengan sisi atas ialah
+
+
+```math
+N=(W-t(H-m),H)=(2W-t(H+p),H).
+```
+
+
+Panjang MN adalah $(H-m)\sqrt{1+t^2}$. Agar N berada di tengah sisi atas, bukan sudut atau sisi lain, gabungkan syarat sebelumnya:
+
+
+```math
+\frac{W}{H+p}<t<\min\left(\frac Wp,\frac{2W}{H+p}\right).
+```
+
+
+Batas bawah berasal dari $m<H$ dan $x_N<W$; batas atas berasal dari $m>0$ serta $x_N>0$. Pada kesamaan, salah satu tumbukan terjadi di sudut meja, dan model pantulan biasa tidak lagi cukup.
+
+Contoh dengan $W=8,H=12,p=7$: rentangnya $8/19<t<16/19$. Jika $t=1/2$, diperoleh $Q=(7/2,0)$, $M=(8,9)$ dan $N=(13/2,12)$.
+
+Ketujuh panjang secara berurutan adalah
+
+
+```math
+OQ=\frac72,\quad PQ=\frac{7\sqrt5}2,\quad QB=\frac92,\quad BM=9,
+```
+
+
+```math
+QM=\frac{9\sqrt5}2,\quad MC=3,\quad MN=\frac{3\sqrt5}2.
+```
+
+
+Bila $\theta=\pi/6$, $t=1/\sqrt3$ berada di dalam rentang yang sama. Diperoleh $x_Q=7/\sqrt3$, $m=8\sqrt3-7$, serta $x_N=16-19/\sqrt3$.
+
+Jika masukan yang diketahui adalah $s=\sin\theta$, gunakan $\cos\theta=\sqrt{1-s^2}$ karena sudutnya lancip. Maka $t=s/\sqrt{1-s^2}$. Substitusi menghasilkan lima hubungan:
+
+
+```math
+OQ=\frac{ps}{\sqrt{1-s^2}},\qquad PQ=\frac p{\sqrt{1-s^2}},\qquad QB=W-\frac{ps}{\sqrt{1-s^2}},
+```
+
+
+```math
+BM=\frac{W\sqrt{1-s^2}}s-p,\qquad QM=\frac Ws-\frac p{\sqrt{1-s^2}}.
+```
+
+
+Rumus hanya berlaku ketika $0<s<1$ dan syarat urutan tumbukan terpenuhi. Ini mencakup kelompok latihan R1 hlm. 271 yang menggunakan parameter tangen maupun sinus.
 
 ![Pantulan pada tiga sisi](assets/billiard-trig.svg)
 
 ## 4. Rumus penjumlahan sinus dan kosinus
 
-Tujuan tidak hanya menghafal formula. Kita ingin memperoleh koordinat arah x+y dari arah x dan y, dengan operasi bilangan. R1 memberi pembuktian melalui dua coordinate systems dan squared distance. Gunakan unit circle dan isometri rotasi geometris yang telah dibuktikan (atau perubahan axes orthogonal yang mempertahankan jarak). Jangan menggunakan formula matriks rotasi trig yang sedang ingin dibuktikan, karena ia bergantung rumus penjumlahan.
+Tujuannya memperoleh koordinat arah $A+B$ dari koordinat arah A dan B. Pembuktian R1 menggunakan dua sistem koordinat serta jarak antar titik. Kita tidak boleh menggunakan matriks rotasi trigonometri yang baru akan diturunkan dari rumus ini.
 
-Ambil P=U_0=(1,0), Q=U_{A+B}=(cos(A+B),sin(A+B)). Dari squared Euclidean distance,
-$$d(P,Q)^2=(\cos(A+B)-1)^2+\sin^2(A+B)=2-2\cos(A+B).$$
-Sekarang ubah axes menjadi sumbu x' yang arah A dan sumbu y' yang arah A+π/2. Secara definisi radian dan angle orientation, relatif axes baru P berada pada sudut −A, Q pada sudut B; jarak tidak berubah (unit orthonormal axes; bisa dipahami memutar seluruh figur −A, tanpa menggunakan komponen matrix). Maka P'=(cos A,−sin A), Q'=(cos B,sin B). 
-$$d(P',Q')^2=(\cos B-\cos A)^2+(\sin B+\sin A)^2=2-2\cos A\cos B+2\sin A\sin B.$$
-Kedua jarak sama, sehingga 
-$$\boxed{\cos(A+B)=\cos A\cos B-\sin A\sin B}.$$
-Untuk sine, gunakan sin(A+B)=cos(A+B−π/2). Terapkan formula cos sum dengan A dan B−π/2. Dari quarter-turn identities cos(B−π/2)=sin B, sin(B−π/2)=−cos B. Maka
-$$\boxed{\sin(A+B)=\sin A\cos B+\cos A\sin B}.$$
-Formula berlaku semua real A,B karena modulo, tidak hanya acute. Contoh A=π/3,B=π/4, jumlah7π/12=105°. sin=√3/2·√2/2+1/2·√2/2=(√6+√2)/4, cos=(√2−√6)/4 negative QII. 
+Ambil titik $P=(1,0)$ dan $Q=(\cos(A+B),\sin(A+B))$ pada lingkaran satuan. Kuadrat jaraknya:
 
-Difference formula dari ganti B→−B dengan parity:
-$$\sin(A-B)=\sin A\cos B-\cos A\sin B,\quad
-\cos(A-B)=\cos A\cos B+\sin A\sin B.$$
-Contoh sin(π/12)=sin(π/3−π/4)=(√6−√2)/4, cos(π/12)=(√6+√2)/4. Periksa masing-masing nonnegative (15° in QI), jumlah kuadrat1. 
-Formula tan addition (pengembangan): jika cos A,cos B≠0 dan 1−tan A tan B≠0,
-$$\tan(A+B)=\frac{\tan A+\tan B}{1-\tan A\tan B}.$$
-Dari quotient dua rumus dan bagi numerator/denominator dengan cos A cos B. Syarat terakhir ekuivalen cos(A+B)≠0 under syarat awal. Jika cos A nol, formula quotient ini tidak berlaku meskipun tan(A+B) mungkin ada; gunakan rumus sin/cos asli, jangan memperluas secara simbolik. Misal tan(π/4+π/4) undefined (denominator0), sementara sin/cos formula valid. 
+
+```math
+d(P,Q)^2=(\cos(A+B)-1)^2+\sin^2(A+B)=2-2\cos(A+B).
+```
+
+
+Ganti sumbu koordinat: sumbu x baru mengarah pada sudut A, dan sumbu y baru pada $A+\pi/2$. Relatif terhadap sumbu baru, P berada pada sudut $-A$, Q pada sudut B. Pergantian ini mempertahankan jarak, karena sumbu saling tegak lurus dan bersatuan sama.
+
+Koordinatnya kini $P'=(\cos A,-\sin A)$ dan $Q'=(\cos B,\sin B)$. Oleh karena itu
+
+
+```math
+d(P',Q')^2=(\cos B-\cos A)^2+(\sin B+\sin A)^2.
+```
+
+
+Uraikan kuadrat dan gunakan identitas Pythagoras. Hasilnya
+
+
+```math
+d(P',Q')^2=2-2\cos A\cos B+2\sin A\sin B.
+```
+
+
+Kedua kuadrat jarak sama. Setelah menyederhanakan, diperoleh
+
+
+```math
+\boxed{\cos(A+B)=\cos A\cos B-\sin A\sin B}.
+```
+
+
+Untuk sinus, gunakan $\sin(A+B)=\cos(A+B-\pi/2)$. Terapkan rumus kosinus terhadap A dan $B-\pi/2$. Identitas rotasi seperempat putaran memberi $\cos(B-\pi/2)=\sin B$ dan $\sin(B-\pi/2)=-\cos B$. Maka
+
+
+```math
+\boxed{\sin(A+B)=\sin A\cos B+\cos A\sin B}.
+```
+
+
+Rumus berlaku bagi semua sudut real, tidak hanya sudut lancip.
+
+Contoh $A=\pi/3,B=\pi/4$ mempunyai jumlah $7\pi/12$. Substitusi memberi sinus $(\sqrt6+\sqrt2)/4$ dan kosinus $(\sqrt2-\sqrt6)/4$. Kosinus negatif sesuai posisi di kuadran II.
+
+Ganti B dengan $-B$ dan gunakan sifat genap/ganjil, maka
+
+
+```math
+\sin(A-B)=\sin A\cos B-\cos A\sin B,
+```
+
+
+```math
+\cos(A-B)=\cos A\cos B+\sin A\sin B.
+```
+
+
+Contoh $\pi/12=\pi/3-\pi/4$ menghasilkan sinus $(\sqrt6-\sqrt2)/4$ dan kosinus $(\sqrt6+\sqrt2)/4$. Keduanya positif karena sudut 15 derajat berada di kuadran I.
+
+Rumus tangen penjumlahan diperoleh dengan membagi rumus sinus oleh rumus kosinus, lalu membagi pembilang dan penyebut dengan $\cos A\cos B$:
+
+
+```math
+\tan(A+B)=\frac{\tan A+\tan B}{1-\tan A\tan B}.
+```
+
+
+Syaratnya $\cos A\ne0$, $\cos B\ne0$, dan $1-\tan A\tan B\ne0$. Jika salah satu kosinus nol, bentuk hasil bagi ini tidak sah meskipun tangen jumlah mungkin terdefinisi. Untuk $\pi/4+\pi/4$, penyebut nol karena hasil akhirnya $\pi/2$.
 
 ## 5. Identitas double-angle, half-angle dan multiple angles
 
-Set A=B=x:
-$$\sin2x=2\sin x\cos x,\quad \cos2x=\cos^2 x-\sin^2 x.$$
-Dengan Pythagorean identity, cos2x=2cos²x−1=1−2sin²x. Isolasi kuadrat:
-$$\cos^2 x=\frac{1+\cos2x}{2},\quad \sin^2 x=\frac{1-\cos2x}{2}.$$
-Ini empat formula SC6–SC9 R1. Semua untuk real x tanpa pembagi fungsi trig. Untuk half-angle ganti x→x/2:
-$$\cos(x/2)=\pm\sqrt{\frac{1+\cos x}{2}},\quad
-\sin(x/2)=\pm\sqrt{\frac{1-\cos x}{2}}.$$
-Tanda harus sesuai interval half angle. Jika 0≤x≤π/2, x/2∈[0,π/4], kedua nonnegative. Jika −π/2≤x≤0, x/2∈[−π/4,0], cos positive dan sin nonpositive. Data cos x saja tidak menentukan sign keduanya untuk arbitrary real x, karena x dan x+2π mempunyai cos sama tetapi half angles differ π dan signs flip. 
-Contoh cos(π/8)=√((1+√2/2)/2)=√(2+√2)/2, sin(π/8)=√(2−√2)/2. Nilai positif sebab π/8 QI. Contoh x=−3π/4, cos x=−√2/2, x/2=−3π/8 QIV, sin half=−√(2+√2)/2, cos half=√(2−√2)/2. 
-Jika sin x=3/5 dan x acute, cos x=4/5, sin2x=24/25, cos2x=1−2·9/25=7/25. Jika sin x=3/5 tanpa quadrant, cos=±4/5, sin2x=±24/25, cos2x=7/25 tetap. **Catatan source R1 p276 exercise5:** meminta satu nilai sin2x dari sin x saja tetapi tidak mencetak interval; dua tanda harus dipertimbangkan, atau jika mengadopsi interval acute dari contoh sebelumnya, sebut asumsi. Exercise6 cos2x memang unik dari sin²x. 
+Tetapkan $A=B=x$ dalam rumus penjumlahan. Kita memperoleh identitas sudut ganda:
 
-Multiple-angle derivasi: tulis s=sin x,c=cos x. 
-$$\sin3x=\sin(2x+x)=2sc\cdot c+(c^2-s^2)s=3sc^2-s^3=3s-4s^3.$$
-Cos3x=(c²−s²)c−2sc·s=c³−3cs²=4c³−3c. 
-$$\sin4x=2\sin2x\cos2x=4sc(c^2-s^2).$$
-$$\sin5x=\sin(4x+x)=\sin4x\,c+\cos4x\,s.$$
-Dari cos4x=(c²−s²)²−(2sc)²=c⁴−6s²c²+s⁴, maka sin5x=5sc⁴−10s³c²+s⁵=16s⁵−20s³+5s. 
-Satu metode berulang:
-sin((n+1)x)=sin(nx)c+cos(nx)s dan cos((n+1)x)=cos(nx)c−sin(nx)s, dimulai n=1. Tidak perlu menghafal polinom panjang. Pastikan rumus hanya exponent pada nilai sin/cos, bukan pada angle.
 
-Product-to-sum untuk m,n integer (nyatanya berlaku semua real):
-$$\sin(mx)\sin(nx)=\frac{\cos((m-n)x)-\cos((m+n)x)}2,$$
-$$\sin(mx)\cos(nx)=\frac{\sin((m+n)x)+\sin((m-n)x)}2,$$
-$$\cos(mx)\cos(nx)=\frac{\cos((m+n)x)+\cos((m-n)x)}2.$$
-Bukti: expand cos sum/diff; kurangkan dua persamaan menghasilkan 2 sin·sin, jumlahkan memberi 2 cos·cos. Expand sin sum/diff; jumlah memberi 2 sin·cos. Tanda penting pada perbedaan. Sebaliknya dapat mengurai sum dua fungsi melalui ganti A=(u+v)/2, B=(u−v)/2, misal sin u+sin v=2sin((u+v)/2)cos((u−v)/2). Ini pengembangan yang akan membantu kalkulus integrasi, bukan komposisi musik.
+```math
+\sin(2x)=2\sin x\cos x,\qquad \cos(2x)=\cos^2x-\sin^2x.
+```
 
-Optimisasi model matematis: panjang horizontal suatu aliran air ideal diberikan d(θ)=2K sinθ cosθ, K>0 tetap dan 0≤θ≤π/2. Gunakan sin2θ: d=K sin2θ≤K. Kesamaan jika 2θ=π/2, θ=π/4 (45°), karena 2θ∈[0,π]. Endpoint θ=0 atauπ/2 memberi d=0. Jika arah/level/nozzle berbeda atau efek tahanan lingkungan, model tidak otomatis berlaku. R1 memberi dua latihan serupa bentuk 2v²/g sinθ cosθ dan 2c sinθ cosθ; kita menganalisis **ekspresi fungsi** untuk v,g,c konstanta positif, bukan klaim akurasi dunia fisik. Batas maksimum masing-masing v²/g dan c diperoleh karena amplitude pengali. 
+
+Identitas Pythagoras memberi $\cos(2x)=2\cos^2x-1=1-2\sin^2x$. Susun ulang untuk memperoleh
+
+
+```math
+\cos^2x=\frac{1+\cos(2x)}{2},\qquad \sin^2x=\frac{1-\cos(2x)}{2}.
+```
+
+
+Keempat bentuk SC6–SC9 dalam R1 berlaku bagi semua real x. Untuk sudut setengah, ganti x dengan $x/2$:
+
+
+```math
+\cos(x/2)=\pm\sqrt{\frac{1+\cos x}{2}},\qquad \sin(x/2)=\pm\sqrt{\frac{1-\cos x}{2}}.
+```
+
+
+Pilih tanda berdasarkan kuadran sudut setengah. Jika $0\le x\le\pi/2$, kedua fungsi tidak negatif. Jika $-\pi/2\le x\le0$, kosinus positif dan sinus tidak positif. Tanpa batas sudut, $\cos x$ saja tidak menentukan tanda, karena mengganti x dengan $x+2\pi$ menambahkan $\pi$ ke sudut setengah.
+
+Contoh $\cos(\pi/8)=\sqrt{2+\sqrt2}/2$ dan $\sin(\pi/8)=\sqrt{2-\sqrt2}/2$. Kedua nilai positif. Jika $x=-3\pi/4$, sudut setengah berada di kuadran IV, sehingga sinusnya $-\sqrt{2+\sqrt2}/2$ dan kosinusnya $\sqrt{2-\sqrt2}/2$.
+
+Jika $\sin x=3/5$ dan x lancip, $\cos x=4/5$. Maka $\sin(2x)=24/25$ dan $\cos(2x)=7/25$. Tanpa informasi kuadran, $\sin(2x)$ memiliki dua kemungkinan $\pm24/25$, tetapi $\cos(2x)=7/25$ tetap unik. Ini memperjelas latihan 5–6 R1 hlm. 276 yang tidak selalu mencantumkan interval.
+
+**Kelipatan sudut.** Untuk mempersingkat penulisan, tetapkan $s=\sin x$ dan $c=\cos x$. Dari rumus penjumlahan dan sudut ganda:
+
+
+```math
+\sin(3x)=\sin(2x+x)=2sc\cdot c+(c^2-s^2)s.
+```
+
+
+Sederhanakan menggunakan $c^2=1-s^2$, sehingga $\sin(3x)=3s-4s^3$. Dengan cara serupa $\cos(3x)=c^3-3cs^2=4c^3-3c$.
+
+
+```math
+\sin(4x)=2\sin(2x)\cos(2x)=4sc(c^2-s^2).
+```
+
+
+Karena $\cos(4x)=(c^2-s^2)^2-(2sc)^2=c^4-6s^2c^2+s^4$, rumus $\sin(5x)=\sin(4x)c+\cos(4x)s$ memberi
+
+
+```math
+\sin(5x)=5sc^4-10s^3c^2+s^5=16s^5-20s^3+5s.
+```
+
+
+Langkah berulang untuk n berikutnya adalah
+
+
+```math
+\sin((n+1)x)=\sin(nx)c+\cos(nx)s,
+```
+
+
+```math
+\cos((n+1)x)=\cos(nx)c-\sin(nx)s.
+```
+
+
+Mulailah dari n=1; tidak perlu menghafal polinom panjang.
+
+**Hasil kali menjadi jumlah.** Kurangi dua rumus kosinus penjumlahan dan selisih untuk memperoleh hasil kali dua sinus. Jumlahkan untuk memperoleh hasil kali dua kosinus. Jumlahkan rumus sinus penjumlahan dan selisih untuk memperoleh hasil kali sinus dan kosinus:
+
+
+```math
+\sin(mx)\sin(nx)=\frac{\cos((m-n)x)-\cos((m+n)x)}2,
+```
+
+
+```math
+\sin(mx)\cos(nx)=\frac{\sin((m+n)x)+\sin((m-n)x)}2,
+```
+
+
+```math
+\cos(mx)\cos(nx)=\frac{\cos((m+n)x)+\cos((m-n)x)}2.
+```
+
+
+Rumus berlaku juga untuk m dan n real. Sebaliknya, dengan mengganti $A=(u+v)/2$ dan $B=(u-v)/2$, diperoleh misalnya $\sin u+\sin v=2\sin((u+v)/2)\cos((u-v)/2)$. Bentuk ini berguna untuk integrasi di kalkulus.
+
+**Optimisasi model matematis.** Misalkan panjang horizontal suatu aliran air ideal diberikan oleh $d(\theta)=2K\sin\theta\cos\theta$ untuk $K>0$ tetap dan $0\le\theta\le\pi/2$. Maka $d=K\sin(2\theta)\le K$.
+
+Kesamaan tercapai saat $2\theta=\pi/2$, yaitu $\theta=\pi/4$ (45 derajat). Kedua ujung interval memberi d=0. Latihan R1 menggunakan bentuk serupa dengan $K=v^2/g$ atau $K=c$, sehingga maksimum masing-masing adalah konstanta tersebut. Ini analisis ekspresi matematika berdasarkan asumsi model, bukan klaim akurasi fisika di semua kondisi.
 
 ## 6. Dari polar rotation ke matriks
 
-R1 Bab 11 §6 kini membuktikan formula coordinate rotation yang sebelumnya hanya preview Geometri. Jika P=(x,y) ditulis polar (r,θ), rotasi origin φ mengirim P' ke (r,θ+φ). Gunakan rumus penjumlahan:
-$$
+Sekarang kita dapat membuktikan rumus koordinat rotasi yang telah diperkenalkan pada geometri. Tulis $P=(x,y)=(r\cos\theta,r\sin\theta)$. Rotasi sebesar $\phi$ terhadap titik asal memberi arah $\theta+\phi$ dan mempertahankan r.
+
+
+```math
 \begin{aligned}
-x'&=r\cos(\theta+\phi)=r\cos\theta\cos\phi-r\sin\theta\sin\phi\\
+x'&=r\cos(\theta+\phi)\\
+&=r\cos\theta\cos\phi-r\sin\theta\sin\phi\\
 &=x\cos\phi-y\sin\phi,\\
-y'&=r\sin(\theta+\phi)=r\sin\theta\cos\phi+r\cos\theta\sin\phi\\
+y'&=r\sin(\theta+\phi)\\
+&=r\sin\theta\cos\phi+r\cos\theta\sin\phi\\
 &=x\sin\phi+y\cos\phi.
 \end{aligned}
-$$
-Kasus r=0 langsung P=P'=origin, sehingga berlaku semua titik. Notasi vektor kolom:
-$$
-R_\phi=\begin{pmatrix}\cos\phi&-\sin\phi\\\sin\phi&\cos\phi\end{pmatrix},\qquad
-R_\phi\begin{pmatrix}x\\y\end{pmatrix}
-=\begin{pmatrix}x'\\y'\end{pmatrix}.
-$$
-Definisi multiplication matrix-vector 2×2: untuk M=((a,b),(c,d)), hasil (ax+by,cx+dy). Ini dot tiap baris dengan kolom, bukan operasi komponen satu-satu atau penjumlahan diagonal. Contoh M=((4,−2),(3,1)), P=(2,5), hasil (8−10,6+5)=(−2,11). Ukuran vektor column2×1 cocok karena matrix punya 2 kolom. 
-Kolom pertama R ialah image e1=(1,0), kolom kedua image e2=(0,1). Keduanya orthonormal (norm1 dan dot0). Dengan ekspansi (cx−sy)²+(sx+cy)²=x²+y², norm terpelihara. Bukti ini dapat digunakan **setelah** rumus addition sudah terbukti; jika memakai sebagai premis pembuktian addition, circular. Determinan c²+s²=1 sehingga orientasi tetap. 
+```
+
+
+Jika $r=0$, kedua koordinat tetap nol. Rumus berlaku bagi semua titik.
+
+Dengan vektor kolom, tulis
+
+
+```math
+R_\phi=
+\begin{pmatrix}
+\cos\phi&-\sin\phi\\
+\sin\phi&\cos\phi
+\end{pmatrix},\qquad
+R_\phi\begin{pmatrix}x\\y\end{pmatrix}=\begin{pmatrix}x'\\y'\end{pmatrix}.
+```
+
+
+Perkalian matriks berukuran 2 × 2 dengan vektor kolom $(x,y)$ mengalikan setiap baris dengan kolom, lalu menjumlahkan hasilnya. Misalnya
+
+
+```math
+\begin{pmatrix}4&-2\\3&1\end{pmatrix}
+\begin{pmatrix}2\\5\end{pmatrix}
+=\begin{pmatrix}8-10\\6+5\end{pmatrix}
+=\begin{pmatrix}-2\\11\end{pmatrix}.
+```
+
+
+Kolom pertama matriks rotasi adalah citra $(1,0)$, kolom kedua adalah citra $(0,1)$. Norma keduanya 1 dan hasil kali titiknya nol: kedua kolom ortonormal.
+
+Jika $c=\cos\phi$ dan $s=\sin\phi$, maka $(cx-sy)^2+(sx+cy)^2=x^2+y^2$. Jadi rotasi mempertahankan norma. Determinannya $c^2+s^2=1$, sehingga orientasi tetap. Bukti ini menggunakan rumus penjumlahan yang telah terbukti, tidak menjadi premis yang melingkar.
 
 ![Rotasi matriks dan basis](assets/trig-rotation-matrix.svg)
 
-φ=π/2: matrix ((0,−1),(1,0)), image (−y,x); φ=π: ((−1,0),(0,−1)), image (−x,−y); φ=−π/2: ((0,1),(−1,0)), image (y,−x). φ=π/4: matrix √2/2·((1,−1),(1,1)), image ((x−y)√2/2,(x+y)√2/2). φ=π/3: matrix ((1/2,−√3/2),(√3/2,1/2)). φ=−π/3: matrix ((1/2,√3/2),(−√3/2,1/2)). Nilai yang sama dengan formula unit-circle previous. Example P=(2,−4), θ=π/6: x'=2·√3/2−(−4)·1/2=√3+2, y'=2·1/2+(−4)√3/2=1−2√3. Squared norms =20 both. 
-Rotasi arbitrary center C=(a,b) bukan linear terhadap origin kecuali C=O atau φ=0; formula P'=C+Rφ(P−C), yaitu translate origin first, rotate, translate back. Contoh C=(1,2),P=(4,3), φ=π/2, shifted (3,1), rotated (−1,3), add C→(0,5). 
+Contoh matriks khusus:
 
-Dilation relative origin factor r ialah matrix diag(r,r), image (rx,ry). Mixed dilation F_{a,b} dari Bab 8.3 diagonal (a,b) (x,y)→(ax,by). Jika a,b nonzero, inverses diag(1/a,1/b); jika salah satu nol, tidak injective di plane. Norm faktor sama jika |a|=|b|, tetapi isometri hanya |a|=|b|=1. Reflection in x-axis represented diag(1,−1). Tidak semua 2×2 matrices rotation: M=((2,0),(0,1)) stretches x, M=((1,1),(0,1)) shears (1,1)→(2,1) changing length. 
 
-Komposisi matriks rotation (preview): Rφ setelah Rψ ⇒ R_{φ+ψ}. Perhatikan urutan multiplication matrix ditentukan action pada vector: Rφ Rψ P. Kita dapat menguji entri dengan addition identities, misalnya (1,1)=cosφ cosψ−sinφ sinψ=cos(φ+ψ); (1,2)=−cosφ sinψ−sinφ cosψ=−sin(...); baris kedua analog. Secara object matrix relation RφRψ=R_{φ+ψ}=RψRφ **untuk rotation center origin**. Inverse R_{−φ}, transpose Rφ^T=R_{−φ}. Teori general matrix multiplication, rank, basis, determinant, dan linear transformations menjadi target Linear Algebra; bab ini cukup interpretasi konkret.
+```math
+R_{\pi/2}=\begin{pmatrix}0&-1\\1&0\end{pmatrix},
+\qquad R_\pi=\begin{pmatrix}-1&0\\0&-1\end{pmatrix},
+\qquad R_{-\pi/2}=\begin{pmatrix}0&1\\-1&0\end{pmatrix}.
+```
+
+
+Ketiganya menghasilkan $(-y,x)$, $(-x,-y)$, dan $(y,-x)$ secara berurutan. Untuk $\pi/4$, matriksnya
+
+
+```math
+R_{\pi/4}=\frac{\sqrt2}{2}\begin{pmatrix}1&-1\\1&1\end{pmatrix}.
+```
+
+
+Untuk $\pi/3$, baris pertama $(1/2,-\sqrt3/2)$ dan baris kedua $(\sqrt3/2,1/2)$. Untuk $-\pi/3$, tanda sinus dibalik.
+
+Contoh rotasi $P=(2,-4)$ sebesar $\pi/6$:
+
+
+```math
+x'=\sqrt3+2,\qquad y'=1-2\sqrt3.
+```
+
+
+Jumlah kuadrat koordinat sebelum dan sesudahnya sama, yakni 20.
+
+Untuk rotasi berpusat di $C=(a,b)$, kurangkan dahulu C, rotasikan terhadap titik asal, lalu tambahkan kembali C:
+
+
+```math
+P'=C+R_\phi(P-C).
+```
+
+
+Contoh $C=(1,2)$, $P=(4,3)$, $\phi=\pi/2$. Vektor yang digeser adalah $(3,1)$, setelah rotasi menjadi $(-1,3)$, sehingga $P'=(0,5)$.
+
+Dilatasi seragam relatif terhadap titik asal dengan faktor r memiliki matriks diagonal $\operatorname{diag}(r,r)$. Dilatasi tak seragam memiliki matriks $\operatorname{diag}(a,b)$ dan memetakan $(x,y)$ ke $(ax,by)$. Jika a dan b tak nol, inversnya $\operatorname{diag}(1/a,1/b)$; jika salah satu nol, pemetaan tidak injektif.
+
+Norma berubah dengan faktor yang sama ke segala arah jika $|a|=|b|$. Pemetaan tersebut adalah isometri hanya jika keduanya 1 dalam nilai mutlak. Refleksi terhadap sumbu x menggunakan $\operatorname{diag}(1,-1)$.
+
+Tidak semua matriks adalah rotasi. Contohnya, $\operatorname{diag}(2,1)$ meregangkan arah horizontal, sedangkan matriks dengan baris $(1,1)$ dan $(0,1)$ mengubah $(1,1)$ menjadi $(2,1)$, sehingga panjang berubah.
+
+**Komposisi rotasi.** Terapkan rotasi $\psi$ terlebih dahulu, kemudian $\phi$. Dilihat dari penjumlahan arah atau dari perkalian entri matriks, kita memperoleh
+
+
+```math
+R_\phi R_\psi=R_{\phi+\psi}=R_\psi R_\phi.
+```
+
+
+Contoh entri kiri atas adalah $\cos\phi\cos\psi-\sin\phi\sin\psi=\cos(\phi+\psi)$. Entri kiri bawah berasal dari rumus sinus penjumlahan. Kesamaan ini khusus untuk rotasi dengan pusat yang sama (di sini titik asal), bukan izin menukar matriks sembarang.
+
+Invers rotasi ialah $R_{-\phi}$, yang juga sama dengan transpos $R_\phi^T$. Teori umum perkalian matriks, basis, determinan, pangkat matriks dan transformasi linear akan dibahas di domain Aljabar Linear.
 
 ## 7. Latihan bertingkat
 
-1. Ray (2,3), hitung tan dan cot standar.
-2. Ray (-4,3), hitung tan dan cot standar.
-3. Ray (-3,-7), hitung tan dan cot standar.
-4. Ray (8,-2), hitung tan dan cot standar.
-5. Ray (0,5), hitung tan dan cot standar.
-6. Ray (-5,0), hitung tan dan cot standar.
-7. Ray (9,12), hitung tan dan cot standar.
-8. Ray (11,-5), hitung tan dan cot standar.
-9. Ray (-7,0), hitung tan dan cot standar.
-10. Ray (0,-3), hitung tan dan cot standar.
-11. Jika tan θ=1, semua possible cos/sin?
-12. Jika tan θ=-1, semua possible cos/sin?
-13. Jika tan θ=2/3, semua possible cos/sin?
-14. Jika tan θ=-3/2, semua possible cos/sin?
-15. Jika tan θ=0, semua possible cos/sin?
-16. Jika tan θ=3/4, semua possible cos/sin?
-17. Jika tan θ=5/12, semua possible cos/sin?
-18. Jika tan θ=-5/12, semua possible cos/sin?
-19. Jika tan θ=7/24, semua possible cos/sin?
-20. Jika tan θ=-2/5, semua possible cos/sin?
-21. Observer horizontal 25m dari basis, height mata 1.5m, elevation π/6; tinggi total?
-22. Observer horizontal 35m dari basis, height mata 1.5m, elevation π/3; tinggi total?
-23. Observer horizontal 45m dari basis, height mata 1.5m, elevation π/4; tinggi total?
-24. Observer horizontal 55m dari basis, height mata 1.5m, elevation π/6; tinggi total?
-25. Observer horizontal 65m dari basis, height mata 1.5m, elevation π/3; tinggi total?
-26. Observer horizontal 75m dari basis, height mata 1.5m, elevation π/4; tinggi total?
-27. Observer horizontal 85m dari basis, height mata 1.5m, elevation π/6; tinggi total?
-28. Observer horizontal 95m dari basis, height mata 1.5m, elevation π/3; tinggi total?
-29. Observer horizontal 105m dari basis, height mata 1.5m, elevation π/4; tinggi total?
-30. Observer horizontal 115m dari basis, height mata 1.5m, elevation π/6; tinggi total?
-31. Radius lintasan observer ideal d=2, travel 5. Cari sin,cos,tan angle observer.
-32. Radius lintasan observer ideal d=3, travel 6. Cari sin,cos,tan angle observer.
-33. Radius lintasan observer ideal d=4, travel 7. Cari sin,cos,tan angle observer.
-34. Radius lintasan observer ideal d=5, travel 8. Cari sin,cos,tan angle observer.
-35. Radius lintasan observer ideal d=6, travel 9. Cari sin,cos,tan angle observer.
-36. Radius lintasan observer ideal d=7, travel 10. Cari sin,cos,tan angle observer.
-37. Radius lintasan observer ideal d=8, travel 11. Cari sin,cos,tan angle observer.
-38. Radius lintasan observer ideal d=9, travel 12. Cari sin,cos,tan angle observer.
-39. Biliar ideal W=8,H=12,p=7, tanθ=1/2. Cari hit Q,M,N dan tujuh jarak source family.
-40. Biliar ideal W=9,H=13,p=8, tanθ=1/2. Cari hit Q,M,N dan tujuh jarak source family.
-41. Biliar ideal W=10,H=14,p=9, tanθ=1/2. Cari hit Q,M,N dan tujuh jarak source family.
-42. Biliar ideal W=11,H=15,p=10, tanθ=1/2. Cari hit Q,M,N dan tujuh jarak source family.
-43. Biliar ideal W=12,H=16,p=11, tanθ=1/2. Cari hit Q,M,N dan tujuh jarak source family.
-44. Biliar ideal W=13,H=17,p=12, tanθ=1/2. Cari hit Q,M,N dan tujuh jarak source family.
-45. Biliar ideal W=14,H=18,p=13, tanθ=1/2. Cari hit Q,M,N dan tujuh jarak source family.
-46. Biliar ideal W=15,H=19,p=14, tanθ=1/2. Cari hit Q,M,N dan tujuh jarak source family.
-47. sin x=1/11 tanpa quadrant. Tentukan sin2x,cos2x.
-48. sin x=2/11 tanpa quadrant. Tentukan sin2x,cos2x.
-49. sin x=3/11 tanpa quadrant. Tentukan sin2x,cos2x.
-50. sin x=4/11 tanpa quadrant. Tentukan sin2x,cos2x.
-51. sin x=5/11 tanpa quadrant. Tentukan sin2x,cos2x.
-52. sin x=6/11 tanpa quadrant. Tentukan sin2x,cos2x.
-53. sin x=7/11 tanpa quadrant. Tentukan sin2x,cos2x.
-54. sin x=8/11 tanpa quadrant. Tentukan sin2x,cos2x.
-55. sin x=9/11 tanpa quadrant. Tentukan sin2x,cos2x.
-56. sin x=10/11 tanpa quadrant. Tentukan sin2x,cos2x.
-57. cos x=1/11, x∈[0,π/2]. Cari sin(x/2),cos(x/2); ulangi x∈[−π/2,0].
-58. cos x=2/11, x∈[0,π/2]. Cari sin(x/2),cos(x/2); ulangi x∈[−π/2,0].
-59. cos x=3/11, x∈[0,π/2]. Cari sin(x/2),cos(x/2); ulangi x∈[−π/2,0].
-60. cos x=4/11, x∈[0,π/2]. Cari sin(x/2),cos(x/2); ulangi x∈[−π/2,0].
-61. cos x=5/11, x∈[0,π/2]. Cari sin(x/2),cos(x/2); ulangi x∈[−π/2,0].
-62. cos x=6/11, x∈[0,π/2]. Cari sin(x/2),cos(x/2); ulangi x∈[−π/2,0].
-63. cos x=7/11, x∈[0,π/2]. Cari sin(x/2),cos(x/2); ulangi x∈[−π/2,0].
-64. cos x=8/11, x∈[0,π/2]. Cari sin(x/2),cos(x/2); ulangi x∈[−π/2,0].
-65. cos x=9/11, x∈[0,π/2]. Cari sin(x/2),cos(x/2); ulangi x∈[−π/2,0].
-66. cos x=10/11, x∈[0,π/2]. Cari sin(x/2),cos(x/2); ulangi x∈[−π/2,0].
-67. Rotation π/2: tulis matriks dan x',y'.
-68. Rotasi π/2 pada (4,2), beri coordinates exact dan plot.
-69. Rotasi π/2 pada (5,-3), beri coordinates exact dan plot.
-70. Rotasi π/2 pada (-3,4), beri coordinates exact dan plot.
-71. Rotasi π/2 pada (1,-2), beri coordinates exact dan plot.
-72. Rotasi π/2 pada (0,4), beri coordinates exact dan plot.
-73. Rotasi π/2 pada (2,0), beri coordinates exact dan plot.
-74. Rotasi π/2 pada (-2,2), beri coordinates exact dan plot.
-75. Rotasi π/2 pada (-3,-1), beri coordinates exact dan plot.
-76. Rotasi π/2 pada (3,1), beri coordinates exact dan plot.
-77. Rotasi π/2 pada (-4,-2), beri coordinates exact dan plot.
-78. Rotation π/4: tulis matriks dan x',y'.
-79. Rotasi π/4 pada (4,2), beri coordinates exact dan plot.
-80. Rotasi π/4 pada (5,-3), beri coordinates exact dan plot.
-81. Rotasi π/4 pada (-3,4), beri coordinates exact dan plot.
-82. Rotasi π/4 pada (1,-2), beri coordinates exact dan plot.
-83. Rotasi π/4 pada (0,4), beri coordinates exact dan plot.
-84. Rotasi π/4 pada (2,0), beri coordinates exact dan plot.
-85. Rotasi π/4 pada (-2,2), beri coordinates exact dan plot.
-86. Rotasi π/4 pada (-3,-1), beri coordinates exact dan plot.
-87. Rotasi π/4 pada (3,1), beri coordinates exact dan plot.
-88. Rotasi π/4 pada (-4,-2), beri coordinates exact dan plot.
-89. Rotation π/3: tulis matriks dan x',y'.
-90. Rotasi π/3 pada (4,2), beri coordinates exact dan plot.
-91. Rotasi π/3 pada (5,-3), beri coordinates exact dan plot.
-92. Rotasi π/3 pada (-3,4), beri coordinates exact dan plot.
-93. Rotasi π/3 pada (1,-2), beri coordinates exact dan plot.
-94. Rotasi π/3 pada (0,4), beri coordinates exact dan plot.
-95. Rotasi π/3 pada (2,0), beri coordinates exact dan plot.
-96. Rotasi π/3 pada (-2,2), beri coordinates exact dan plot.
-97. Rotasi π/3 pada (-3,-1), beri coordinates exact dan plot.
-98. Rotasi π/3 pada (3,1), beri coordinates exact dan plot.
-99. Rotasi π/3 pada (-4,-2), beri coordinates exact dan plot.
-100. Rotation π/6: tulis matriks dan x',y'.
-101. Rotasi π/6 pada (4,2), beri coordinates exact dan plot.
-102. Rotasi π/6 pada (5,-3), beri coordinates exact dan plot.
-103. Rotasi π/6 pada (-3,4), beri coordinates exact dan plot.
-104. Rotasi π/6 pada (1,-2), beri coordinates exact dan plot.
-105. Rotasi π/6 pada (0,4), beri coordinates exact dan plot.
-106. Rotasi π/6 pada (2,0), beri coordinates exact dan plot.
-107. Rotasi π/6 pada (-2,2), beri coordinates exact dan plot.
-108. Rotasi π/6 pada (-3,-1), beri coordinates exact dan plot.
-109. Rotasi π/6 pada (3,1), beri coordinates exact dan plot.
-110. Rotasi π/6 pada (-4,-2), beri coordinates exact dan plot.
-111. Rotation 3·π/4: tulis matriks dan x',y'.
-112. Rotasi 3·π/4 pada (4,2), beri coordinates exact dan plot.
-113. Rotasi 3·π/4 pada (5,-3), beri coordinates exact dan plot.
-114. Rotasi 3·π/4 pada (-3,4), beri coordinates exact dan plot.
-115. Rotasi 3·π/4 pada (1,-2), beri coordinates exact dan plot.
-116. Rotasi 3·π/4 pada (0,4), beri coordinates exact dan plot.
-117. Rotasi 3·π/4 pada (2,0), beri coordinates exact dan plot.
-118. Rotasi 3·π/4 pada (-2,2), beri coordinates exact dan plot.
-119. Rotasi 3·π/4 pada (-3,-1), beri coordinates exact dan plot.
-120. Rotasi 3·π/4 pada (3,1), beri coordinates exact dan plot.
-121. Rotasi 3·π/4 pada (-4,-2), beri coordinates exact dan plot.
-122. Rotation 3·π/2: tulis matriks dan x',y'.
-123. Rotasi 3·π/2 pada (4,2), beri coordinates exact dan plot.
-124. Rotasi 3·π/2 pada (5,-3), beri coordinates exact dan plot.
-125. Rotasi 3·π/2 pada (-3,4), beri coordinates exact dan plot.
-126. Rotasi 3·π/2 pada (1,-2), beri coordinates exact dan plot.
-127. Rotasi 3·π/2 pada (0,4), beri coordinates exact dan plot.
-128. Rotasi 3·π/2 pada (2,0), beri coordinates exact dan plot.
-129. Rotasi 3·π/2 pada (-2,2), beri coordinates exact dan plot.
-130. Rotasi 3·π/2 pada (-3,-1), beri coordinates exact dan plot.
-131. Rotasi 3·π/2 pada (3,1), beri coordinates exact dan plot.
-132. Rotasi 3·π/2 pada (-4,-2), beri coordinates exact dan plot.
-133. Rotation −π/2: tulis matriks dan x',y'.
-134. Rotasi −π/2 pada (4,2), beri coordinates exact dan plot.
-135. Rotasi −π/2 pada (5,-3), beri coordinates exact dan plot.
-136. Rotasi −π/2 pada (-3,4), beri coordinates exact dan plot.
-137. Rotasi −π/2 pada (1,-2), beri coordinates exact dan plot.
-138. Rotasi −π/2 pada (0,4), beri coordinates exact dan plot.
-139. Rotasi −π/2 pada (2,0), beri coordinates exact dan plot.
-140. Rotasi −π/2 pada (-2,2), beri coordinates exact dan plot.
-141. Rotasi −π/2 pada (-3,-1), beri coordinates exact dan plot.
-142. Rotasi −π/2 pada (3,1), beri coordinates exact dan plot.
-143. Rotasi −π/2 pada (-4,-2), beri coordinates exact dan plot.
-144. Rotation −π/3: tulis matriks dan x',y'.
-145. Rotasi −π/3 pada (4,2), beri coordinates exact dan plot.
-146. Rotasi −π/3 pada (5,-3), beri coordinates exact dan plot.
-147. Rotasi −π/3 pada (-3,4), beri coordinates exact dan plot.
-148. Rotasi −π/3 pada (1,-2), beri coordinates exact dan plot.
-149. Rotasi −π/3 pada (0,4), beri coordinates exact dan plot.
-150. Rotasi −π/3 pada (2,0), beri coordinates exact dan plot.
-151. Rotasi −π/3 pada (-2,2), beri coordinates exact dan plot.
-152. Rotasi −π/3 pada (-3,-1), beri coordinates exact dan plot.
-153. Rotasi −π/3 pada (3,1), beri coordinates exact dan plot.
-154. Rotasi −π/3 pada (-4,-2), beri coordinates exact dan plot.
-155. Rotation −π/4: tulis matriks dan x',y'.
-156. Rotasi −π/4 pada (4,2), beri coordinates exact dan plot.
-157. Rotasi −π/4 pada (5,-3), beri coordinates exact dan plot.
-158. Rotasi −π/4 pada (-3,4), beri coordinates exact dan plot.
-159. Rotasi −π/4 pada (1,-2), beri coordinates exact dan plot.
-160. Rotasi −π/4 pada (0,4), beri coordinates exact dan plot.
-161. Rotasi −π/4 pada (2,0), beri coordinates exact dan plot.
-162. Rotasi −π/4 pada (-2,2), beri coordinates exact dan plot.
-163. Rotasi −π/4 pada (-3,-1), beri coordinates exact dan plot.
-164. Rotasi −π/4 pada (3,1), beri coordinates exact dan plot.
-165. Rotasi −π/4 pada (-4,-2), beri coordinates exact dan plot.
-166. Rotation 5·π/4: tulis matriks dan x',y'.
-167. Rotasi 5·π/4 pada (4,2), beri coordinates exact dan plot.
-168. Rotasi 5·π/4 pada (5,-3), beri coordinates exact dan plot.
-169. Rotasi 5·π/4 pada (-3,4), beri coordinates exact dan plot.
-170. Rotasi 5·π/4 pada (1,-2), beri coordinates exact dan plot.
-171. Rotasi 5·π/4 pada (0,4), beri coordinates exact dan plot.
-172. Rotasi 5·π/4 pada (2,0), beri coordinates exact dan plot.
-173. Rotasi 5·π/4 pada (-2,2), beri coordinates exact dan plot.
-174. Rotasi 5·π/4 pada (-3,-1), beri coordinates exact dan plot.
-175. Rotasi 5·π/4 pada (3,1), beri coordinates exact dan plot.
-176. Rotasi 5·π/4 pada (-4,-2), beri coordinates exact dan plot.
-177. Hitung sin,cos(π/12) dari π/3−π/4.
-178. Hitung sin,cos(5π/12) dari π/4+π/6.
-179. Hitung sin,cos(7π/12) dari π/3+π/4.
-180. Hitung sin,cos(11π/12).
-181. Hitung sin,cos(−π/12).
-182. Hitung sin,cos(17π/12).
-183. Hitung sin,cos(23π/12).
-184. Buktikan cos(A+B) dengan dua sistem coordinate.
-185. Turunkan sin(A+B) dari formula cos.
-186. Turunkan sin(A−B), cos(A−B).
-187. Bukti sin2x formula, cos2x formula.
-188. Buktikan cos²x=(1+cos2x)/2 dan sin²x=(1−cos2x)/2.
-189. Jika sinx=0.7 dan x tidak diketahui quadrant, sin2x unik?
-190. Mengapa tanda half-angle tidak boleh selalu plus?
-191. Buktikan sin3x=3sinx−4sin³x.
-192. Buktikan sin4x=4sc(c²−s²).
-193. Buktikan sin5x=16s⁵−20s³+5s.
-194. Product-to-sum sin(3x)sin(5x).
-195. Product-to-sum sin(4x)cos(7x).
-196. Product-to-sum cos(3x)cos(8x).
-197. Buktikan tiga product-to-sum identities untuk m,n integer.
-198. Maksimalkan Ksin2θ, K>0, θ∈[0,π/2].
-199. Model d=2c sinθ cosθ dengan c=8, maksimum θ dan d?
-200. tan domain dan period minimum.
-201. Cot reciprocal literal domain dan standard domain?
-202. Buktikan 1+tan²=sec² dan 1+cot²=csc².
-203. Sketsa tan pada −π/2<x≤0, π/2<x<3π/2, −3π/2<x<−π/2.
-204. Sketsa cot standard dan sebut holes literal reciprocal.
-205. Sketsa sec dan csc, beri domain/range.
-206. Hubungan slope garis nonvertical y=mx+c dan tan direction.
-207. Biliar W,H,p dan t=tanθ; beri formula semua 7 distances dan syarat sequence.
-208. Biliar dengan input sinθ=s, turunkan 5 formula.
-209. Biliar W=8,H=12,p=7, θ=π/6. Hitung Q,M,N dan distances.
-210. Matrix [[2,−1],[3,4]] dikalikan vector (−2,3).
-211. Dilation r=−2 dan mixed a=3,b=−4, matriks?
-212. Matriks rotation φ,ψ,φ+ψ, buktikan product.
-213. Buktikan rotation matrix preservation norma.
-214. Mengapa formula matriks rotasi diturunkan dari polar, bukan dipakai langsung untuk proof addition?
-215. Rotasi pusat (2,−1), P=(3,2), −90°.
-216. Jika tan A dan tan B finite, kapan tan(A+B) formula quotient tidak berlaku?
-217. Tower elevated angle from horizontal 30°, d=40, eye height1.6; tinggi?
-218. Jika A=π/2, B=π/4, tan A undefined tetapi tan(A+B)?
+1. Sinar $(2,3)$, hitung $\tan$ dan kotangen standar.
+
+2. Sinar $(-4,3)$, hitung $\tan$ dan kotangen standar.
+
+3. Sinar $(-3,-7)$, hitung $\tan$ dan kotangen standar.
+
+4. Sinar $(8,-2)$, hitung $\tan$ dan kotangen standar.
+
+5. Sinar $(0,5)$, hitung $\tan$ dan kotangen standar.
+
+6. Sinar $(-5,0)$, hitung $\tan$ dan kotangen standar.
+
+7. Sinar $(9,12)$, hitung $\tan$ dan kotangen standar.
+
+8. Sinar $(11,-5)$, hitung $\tan$ dan kotangen standar.
+
+9. Sinar $(-7,0)$, hitung $\tan$ dan kotangen standar.
+
+10. Sinar $(0,-3)$, hitung $\tan$ dan kotangen standar.
+
+11. Jika $\tan  \theta =1$, semua semua kemungkinan kosinus dan sinus?
+
+12. Jika $\tan  \theta =-1$, semua semua kemungkinan kosinus dan sinus?
+
+13. Jika $\tan  \theta =2/3$, semua semua kemungkinan kosinus dan sinus?
+
+14. Jika $\tan  \theta =-3/2$, semua semua kemungkinan kosinus dan sinus?
+
+15. Jika $\tan  \theta =0$, semua semua kemungkinan kosinus dan sinus?
+
+16. Jika $\tan  \theta =3/4$, semua semua kemungkinan kosinus dan sinus?
+
+17. Jika $\tan  \theta =5/12$, semua semua kemungkinan kosinus dan sinus?
+
+18. Jika $\tan  \theta =-5/12$, semua semua kemungkinan kosinus dan sinus?
+
+19. Jika $\tan  \theta =7/24$, semua semua kemungkinan kosinus dan sinus?
+
+20. Jika $\tan  \theta =-2/5$, semua semua kemungkinan kosinus dan sinus?
+
+21. Pengamat horizontal 25m dari dasar, tinggi mata 1.5m, elevasi $\pi /6$; tinggi total?
+
+22. Pengamat horizontal 35m dari dasar, tinggi mata 1.5m, elevasi $\pi /3$; tinggi total?
+
+23. Pengamat horizontal 45m dari dasar, tinggi mata 1.5m, elevasi $\pi /4$; tinggi total?
+
+24. Pengamat horizontal 55m dari dasar, tinggi mata 1.5m, elevasi $\pi /6$; tinggi total?
+
+25. Pengamat horizontal 65m dari dasar, tinggi mata 1.5m, elevasi $\pi /3$; tinggi total?
+
+26. Pengamat horizontal 75m dari dasar, tinggi mata 1.5m, elevasi $\pi /4$; tinggi total?
+
+27. Pengamat horizontal 85m dari dasar, tinggi mata 1.5m, elevasi $\pi /6$; tinggi total?
+
+28. Pengamat horizontal 95m dari dasar, tinggi mata 1.5m, elevasi $\pi /3$; tinggi total?
+
+29. Pengamat horizontal 105m dari dasar, tinggi mata 1.5m, elevasi $\pi /4$; tinggi total?
+
+30. Pengamat horizontal 115m dari dasar, tinggi mata 1.5m, elevasi $\pi /6$; tinggi total?
+
+31. Pada model lintasan ideal, jarak tegak lurus pengamat $d=2$, jarak tempuh 5. Cari sinus, kosinus, dan tangen sudut pengamat.
+
+32. Pada model lintasan ideal, jarak tegak lurus pengamat $d=3$, jarak tempuh 6. Cari sinus, kosinus, dan tangen sudut pengamat.
+
+33. Pada model lintasan ideal, jarak tegak lurus pengamat $d=4$, jarak tempuh 7. Cari sinus, kosinus, dan tangen sudut pengamat.
+
+34. Pada model lintasan ideal, jarak tegak lurus pengamat $d=5$, jarak tempuh 8. Cari sinus, kosinus, dan tangen sudut pengamat.
+
+35. Pada model lintasan ideal, jarak tegak lurus pengamat $d=6$, jarak tempuh 9. Cari sinus, kosinus, dan tangen sudut pengamat.
+
+36. Pada model lintasan ideal, jarak tegak lurus pengamat $d=7$, jarak tempuh 10. Cari sinus, kosinus, dan tangen sudut pengamat.
+
+37. Pada model lintasan ideal, jarak tegak lurus pengamat $d=8$, jarak tempuh 11. Cari sinus, kosinus, dan tangen sudut pengamat.
+
+38. Pada model lintasan ideal, jarak tegak lurus pengamat $d=9$, jarak tempuh 12. Cari sinus, kosinus, dan tangen sudut pengamat.
+
+39. Biliar ideal $W=8,H=12,p=7, \tan \theta =1/2$. Cari titik tumbuk Q,M,N dan ketujuh jarak dalam model.
+
+40. Biliar ideal $W=9,H=13,p=8, \tan \theta =1/2$. Cari titik tumbuk Q,M,N dan ketujuh jarak dalam model.
+
+41. Biliar ideal $W=10,H=14,p=9, \tan \theta =1/2$. Cari titik tumbuk Q,M,N dan ketujuh jarak dalam model.
+
+42. Biliar ideal $W=11,H=15,p=10, \tan \theta =1/2$. Cari titik tumbuk Q,M,N dan ketujuh jarak dalam model.
+
+43. Biliar ideal $W=12,H=16,p=11, \tan \theta =1/2$. Cari titik tumbuk Q,M,N dan ketujuh jarak dalam model.
+
+44. Biliar ideal $W=13,H=17,p=12, \tan \theta =1/2$. Cari titik tumbuk Q,M,N dan ketujuh jarak dalam model.
+
+45. Biliar ideal $W=14,H=18,p=13, \tan \theta =1/2$. Cari titik tumbuk Q,M,N dan ketujuh jarak dalam model.
+
+46. Biliar ideal $W=15,H=19,p=14, \tan \theta =1/2$. Cari titik tumbuk Q,M,N dan ketujuh jarak dalam model.
+
+47. $\sin  x=1/11$ tanpa informasi kuadran. Tentukan sin2x,cos2x.
+
+48. $\sin  x=2/11$ tanpa informasi kuadran. Tentukan sin2x,cos2x.
+
+49. $\sin  x=3/11$ tanpa informasi kuadran. Tentukan sin2x,cos2x.
+
+50. $\sin  x=4/11$ tanpa informasi kuadran. Tentukan sin2x,cos2x.
+
+51. $\sin  x=5/11$ tanpa informasi kuadran. Tentukan sin2x,cos2x.
+
+52. $\sin  x=6/11$ tanpa informasi kuadran. Tentukan sin2x,cos2x.
+
+53. $\sin  x=7/11$ tanpa informasi kuadran. Tentukan sin2x,cos2x.
+
+54. $\sin  x=8/11$ tanpa informasi kuadran. Tentukan sin2x,cos2x.
+
+55. $\sin  x=9/11$ tanpa informasi kuadran. Tentukan sin2x,cos2x.
+
+56. $\sin  x=10/11$ tanpa informasi kuadran. Tentukan sin2x,cos2x.
+
+57. $\cos  x=1/11, x\in [0,\pi /2]$. Cari $\sin (x/2),\cos (x/2)$; ulangi $x\in [-\pi /2,0]$.
+
+58. $\cos  x=2/11, x\in [0,\pi /2]$. Cari $\sin (x/2),\cos (x/2)$; ulangi $x\in [-\pi /2,0]$.
+
+59. $\cos  x=3/11, x\in [0,\pi /2]$. Cari $\sin (x/2),\cos (x/2)$; ulangi $x\in [-\pi /2,0]$.
+
+60. $\cos  x=4/11, x\in [0,\pi /2]$. Cari $\sin (x/2),\cos (x/2)$; ulangi $x\in [-\pi /2,0]$.
+
+61. $\cos  x=5/11, x\in [0,\pi /2]$. Cari $\sin (x/2),\cos (x/2)$; ulangi $x\in [-\pi /2,0]$.
+
+62. $\cos  x=6/11, x\in [0,\pi /2]$. Cari $\sin (x/2),\cos (x/2)$; ulangi $x\in [-\pi /2,0]$.
+
+63. $\cos  x=7/11, x\in [0,\pi /2]$. Cari $\sin (x/2),\cos (x/2)$; ulangi $x\in [-\pi /2,0]$.
+
+64. $\cos  x=8/11, x\in [0,\pi /2]$. Cari $\sin (x/2),\cos (x/2)$; ulangi $x\in [-\pi /2,0]$.
+
+65. $\cos  x=9/11, x\in [0,\pi /2]$. Cari $\sin (x/2),\cos (x/2)$; ulangi $x\in [-\pi /2,0]$.
+
+66. $\cos  x=10/11, x\in [0,\pi /2]$. Cari $\sin (x/2),\cos (x/2)$; ulangi $x\in [-\pi /2,0]$.
+
+67. Rotasi $\pi /2$: tulis matriks dan x',y'.
+
+68. Rotasi $\pi /2$ pada $(4,2)$, berikan koordinat eksak dan gambarkan titiknya.
+
+69. Rotasi $\pi /2$ pada $(5,-3)$, berikan koordinat eksak dan gambarkan titiknya.
+
+70. Rotasi $\pi /2$ pada $(-3,4)$, berikan koordinat eksak dan gambarkan titiknya.
+
+71. Rotasi $\pi /2$ pada $(1,-2)$, berikan koordinat eksak dan gambarkan titiknya.
+
+72. Rotasi $\pi /2$ pada $(0,4)$, berikan koordinat eksak dan gambarkan titiknya.
+
+73. Rotasi $\pi /2$ pada $(2,0)$, berikan koordinat eksak dan gambarkan titiknya.
+
+74. Rotasi $\pi /2$ pada $(-2,2)$, berikan koordinat eksak dan gambarkan titiknya.
+
+75. Rotasi $\pi /2$ pada $(-3,-1)$, berikan koordinat eksak dan gambarkan titiknya.
+
+76. Rotasi $\pi /2$ pada $(3,1)$, berikan koordinat eksak dan gambarkan titiknya.
+
+77. Rotasi $\pi /2$ pada $(-4,-2)$, berikan koordinat eksak dan gambarkan titiknya.
+
+78. Rotasi $\pi /4$: tulis matriks dan x',y'.
+
+79. Rotasi $\pi /4$ pada $(4,2)$, berikan koordinat eksak dan gambarkan titiknya.
+
+80. Rotasi $\pi /4$ pada $(5,-3)$, berikan koordinat eksak dan gambarkan titiknya.
+
+81. Rotasi $\pi /4$ pada $(-3,4)$, berikan koordinat eksak dan gambarkan titiknya.
+
+82. Rotasi $\pi /4$ pada $(1,-2)$, berikan koordinat eksak dan gambarkan titiknya.
+
+83. Rotasi $\pi /4$ pada $(0,4)$, berikan koordinat eksak dan gambarkan titiknya.
+
+84. Rotasi $\pi /4$ pada $(2,0)$, berikan koordinat eksak dan gambarkan titiknya.
+
+85. Rotasi $\pi /4$ pada $(-2,2)$, berikan koordinat eksak dan gambarkan titiknya.
+
+86. Rotasi $\pi /4$ pada $(-3,-1)$, berikan koordinat eksak dan gambarkan titiknya.
+
+87. Rotasi $\pi /4$ pada $(3,1)$, berikan koordinat eksak dan gambarkan titiknya.
+
+88. Rotasi $\pi /4$ pada $(-4,-2)$, berikan koordinat eksak dan gambarkan titiknya.
+
+89. Rotasi $\pi /3$: tulis matriks dan x',y'.
+
+90. Rotasi $\pi /3$ pada $(4,2)$, berikan koordinat eksak dan gambarkan titiknya.
+
+91. Rotasi $\pi /3$ pada $(5,-3)$, berikan koordinat eksak dan gambarkan titiknya.
+
+92. Rotasi $\pi /3$ pada $(-3,4)$, berikan koordinat eksak dan gambarkan titiknya.
+
+93. Rotasi $\pi /3$ pada $(1,-2)$, berikan koordinat eksak dan gambarkan titiknya.
+
+94. Rotasi $\pi /3$ pada $(0,4)$, berikan koordinat eksak dan gambarkan titiknya.
+
+95. Rotasi $\pi /3$ pada $(2,0)$, berikan koordinat eksak dan gambarkan titiknya.
+
+96. Rotasi $\pi /3$ pada $(-2,2)$, berikan koordinat eksak dan gambarkan titiknya.
+
+97. Rotasi $\pi /3$ pada $(-3,-1)$, berikan koordinat eksak dan gambarkan titiknya.
+
+98. Rotasi $\pi /3$ pada $(3,1)$, berikan koordinat eksak dan gambarkan titiknya.
+
+99. Rotasi $\pi /3$ pada $(-4,-2)$, berikan koordinat eksak dan gambarkan titiknya.
+
+100. Rotasi $\pi /6$: tulis matriks dan x',y'.
+
+101. Rotasi $\pi /6$ pada $(4,2)$, berikan koordinat eksak dan gambarkan titiknya.
+
+102. Rotasi $\pi /6$ pada $(5,-3)$, berikan koordinat eksak dan gambarkan titiknya.
+
+103. Rotasi $\pi /6$ pada $(-3,4)$, berikan koordinat eksak dan gambarkan titiknya.
+
+104. Rotasi $\pi /6$ pada $(1,-2)$, berikan koordinat eksak dan gambarkan titiknya.
+
+105. Rotasi $\pi /6$ pada $(0,4)$, berikan koordinat eksak dan gambarkan titiknya.
+
+106. Rotasi $\pi /6$ pada $(2,0)$, berikan koordinat eksak dan gambarkan titiknya.
+
+107. Rotasi $\pi /6$ pada $(-2,2)$, berikan koordinat eksak dan gambarkan titiknya.
+
+108. Rotasi $\pi /6$ pada $(-3,-1)$, berikan koordinat eksak dan gambarkan titiknya.
+
+109. Rotasi $\pi /6$ pada $(3,1)$, berikan koordinat eksak dan gambarkan titiknya.
+
+110. Rotasi $\pi /6$ pada $(-4,-2)$, berikan koordinat eksak dan gambarkan titiknya.
+
+111. Rotasi $3\cdot \pi /4$: tulis matriks dan x',y'.
+
+112. Rotasi $3\cdot \pi /4$ pada $(4,2)$, berikan koordinat eksak dan gambarkan titiknya.
+
+113. Rotasi $3\cdot \pi /4$ pada $(5,-3)$, berikan koordinat eksak dan gambarkan titiknya.
+
+114. Rotasi $3\cdot \pi /4$ pada $(-3,4)$, berikan koordinat eksak dan gambarkan titiknya.
+
+115. Rotasi $3\cdot \pi /4$ pada $(1,-2)$, berikan koordinat eksak dan gambarkan titiknya.
+
+116. Rotasi $3\cdot \pi /4$ pada $(0,4)$, berikan koordinat eksak dan gambarkan titiknya.
+
+117. Rotasi $3\cdot \pi /4$ pada $(2,0)$, berikan koordinat eksak dan gambarkan titiknya.
+
+118. Rotasi $3\cdot \pi /4$ pada $(-2,2)$, berikan koordinat eksak dan gambarkan titiknya.
+
+119. Rotasi $3\cdot \pi /4$ pada $(-3,-1)$, berikan koordinat eksak dan gambarkan titiknya.
+
+120. Rotasi $3\cdot \pi /4$ pada $(3,1)$, berikan koordinat eksak dan gambarkan titiknya.
+
+121. Rotasi $3\cdot \pi /4$ pada $(-4,-2)$, berikan koordinat eksak dan gambarkan titiknya.
+
+122. Rotasi $3\cdot \pi /2$: tulis matriks dan x',y'.
+
+123. Rotasi $3\cdot \pi /2$ pada $(4,2)$, berikan koordinat eksak dan gambarkan titiknya.
+
+124. Rotasi $3\cdot \pi /2$ pada $(5,-3)$, berikan koordinat eksak dan gambarkan titiknya.
+
+125. Rotasi $3\cdot \pi /2$ pada $(-3,4)$, berikan koordinat eksak dan gambarkan titiknya.
+
+126. Rotasi $3\cdot \pi /2$ pada $(1,-2)$, berikan koordinat eksak dan gambarkan titiknya.
+
+127. Rotasi $3\cdot \pi /2$ pada $(0,4)$, berikan koordinat eksak dan gambarkan titiknya.
+
+128. Rotasi $3\cdot \pi /2$ pada $(2,0)$, berikan koordinat eksak dan gambarkan titiknya.
+
+129. Rotasi $3\cdot \pi /2$ pada $(-2,2)$, berikan koordinat eksak dan gambarkan titiknya.
+
+130. Rotasi $3\cdot \pi /2$ pada $(-3,-1)$, berikan koordinat eksak dan gambarkan titiknya.
+
+131. Rotasi $3\cdot \pi /2$ pada $(3,1)$, berikan koordinat eksak dan gambarkan titiknya.
+
+132. Rotasi $3\cdot \pi /2$ pada $(-4,-2)$, berikan koordinat eksak dan gambarkan titiknya.
+
+133. Rotasi $-\pi /2$: tulis matriks dan x',y'.
+
+134. Rotasi $-\pi /2$ pada $(4,2)$, berikan koordinat eksak dan gambarkan titiknya.
+
+135. Rotasi $-\pi /2$ pada $(5,-3)$, berikan koordinat eksak dan gambarkan titiknya.
+
+136. Rotasi $-\pi /2$ pada $(-3,4)$, berikan koordinat eksak dan gambarkan titiknya.
+
+137. Rotasi $-\pi /2$ pada $(1,-2)$, berikan koordinat eksak dan gambarkan titiknya.
+
+138. Rotasi $-\pi /2$ pada $(0,4)$, berikan koordinat eksak dan gambarkan titiknya.
+
+139. Rotasi $-\pi /2$ pada $(2,0)$, berikan koordinat eksak dan gambarkan titiknya.
+
+140. Rotasi $-\pi /2$ pada $(-2,2)$, berikan koordinat eksak dan gambarkan titiknya.
+
+141. Rotasi $-\pi /2$ pada $(-3,-1)$, berikan koordinat eksak dan gambarkan titiknya.
+
+142. Rotasi $-\pi /2$ pada $(3,1)$, berikan koordinat eksak dan gambarkan titiknya.
+
+143. Rotasi $-\pi /2$ pada $(-4,-2)$, berikan koordinat eksak dan gambarkan titiknya.
+
+144. Rotasi $-\pi /3$: tulis matriks dan x',y'.
+
+145. Rotasi $-\pi /3$ pada $(4,2)$, berikan koordinat eksak dan gambarkan titiknya.
+
+146. Rotasi $-\pi /3$ pada $(5,-3)$, berikan koordinat eksak dan gambarkan titiknya.
+
+147. Rotasi $-\pi /3$ pada $(-3,4)$, berikan koordinat eksak dan gambarkan titiknya.
+
+148. Rotasi $-\pi /3$ pada $(1,-2)$, berikan koordinat eksak dan gambarkan titiknya.
+
+149. Rotasi $-\pi /3$ pada $(0,4)$, berikan koordinat eksak dan gambarkan titiknya.
+
+150. Rotasi $-\pi /3$ pada $(2,0)$, berikan koordinat eksak dan gambarkan titiknya.
+
+151. Rotasi $-\pi /3$ pada $(-2,2)$, berikan koordinat eksak dan gambarkan titiknya.
+
+152. Rotasi $-\pi /3$ pada $(-3,-1)$, berikan koordinat eksak dan gambarkan titiknya.
+
+153. Rotasi $-\pi /3$ pada $(3,1)$, berikan koordinat eksak dan gambarkan titiknya.
+
+154. Rotasi $-\pi /3$ pada $(-4,-2)$, berikan koordinat eksak dan gambarkan titiknya.
+
+155. Rotasi $-\pi /4$: tulis matriks dan x',y'.
+
+156. Rotasi $-\pi /4$ pada $(4,2)$, berikan koordinat eksak dan gambarkan titiknya.
+
+157. Rotasi $-\pi /4$ pada $(5,-3)$, berikan koordinat eksak dan gambarkan titiknya.
+
+158. Rotasi $-\pi /4$ pada $(-3,4)$, berikan koordinat eksak dan gambarkan titiknya.
+
+159. Rotasi $-\pi /4$ pada $(1,-2)$, berikan koordinat eksak dan gambarkan titiknya.
+
+160. Rotasi $-\pi /4$ pada $(0,4)$, berikan koordinat eksak dan gambarkan titiknya.
+
+161. Rotasi $-\pi /4$ pada $(2,0)$, berikan koordinat eksak dan gambarkan titiknya.
+
+162. Rotasi $-\pi /4$ pada $(-2,2)$, berikan koordinat eksak dan gambarkan titiknya.
+
+163. Rotasi $-\pi /4$ pada $(-3,-1)$, berikan koordinat eksak dan gambarkan titiknya.
+
+164. Rotasi $-\pi /4$ pada $(3,1)$, berikan koordinat eksak dan gambarkan titiknya.
+
+165. Rotasi $-\pi /4$ pada $(-4,-2)$, berikan koordinat eksak dan gambarkan titiknya.
+
+166. Rotasi $5\cdot \pi /4$: tulis matriks dan x',y'.
+
+167. Rotasi $5\cdot \pi /4$ pada $(4,2)$, berikan koordinat eksak dan gambarkan titiknya.
+
+168. Rotasi $5\cdot \pi /4$ pada $(5,-3)$, berikan koordinat eksak dan gambarkan titiknya.
+
+169. Rotasi $5\cdot \pi /4$ pada $(-3,4)$, berikan koordinat eksak dan gambarkan titiknya.
+
+170. Rotasi $5\cdot \pi /4$ pada $(1,-2)$, berikan koordinat eksak dan gambarkan titiknya.
+
+171. Rotasi $5\cdot \pi /4$ pada $(0,4)$, berikan koordinat eksak dan gambarkan titiknya.
+
+172. Rotasi $5\cdot \pi /4$ pada $(2,0)$, berikan koordinat eksak dan gambarkan titiknya.
+
+173. Rotasi $5\cdot \pi /4$ pada $(-2,2)$, berikan koordinat eksak dan gambarkan titiknya.
+
+174. Rotasi $5\cdot \pi /4$ pada $(-3,-1)$, berikan koordinat eksak dan gambarkan titiknya.
+
+175. Rotasi $5\cdot \pi /4$ pada $(3,1)$, berikan koordinat eksak dan gambarkan titiknya.
+
+176. Rotasi $5\cdot \pi /4$ pada $(-4,-2)$, berikan koordinat eksak dan gambarkan titiknya.
+
+177. Hitung sinus dan kosinus(π/12) dari $\pi /3-\pi /4$.
+
+178. Hitung sinus dan kosinus(5π/12) dari $\pi /4+\pi /6$.
+
+179. Hitung sinus dan kosinus(7π/12) dari $\pi /3+\pi /4$.
+
+180. Hitung sinus dan kosinus(11π/12).
+
+181. Hitung sinus dan kosinus(−π/12).
+
+182. Hitung sinus dan kosinus(17π/12).
+
+183. Hitung sinus dan kosinus(23π/12).
+
+184. Buktikan $\cos (A+B)$ dengan dua sistem koordinat.
+
+185. Turunkan $\sin (A+B)$ dari rumus $\cos$.
+
+186. Turunkan $\sin (A-B), \cos (A-B)$.
+
+187. Bukti sin2x rumus, cos2x rumus.
+
+188. Buktikan $\cos ^2x=(1+\cos 2x)/2$ dan $\sin ^2x=(1-\cos 2x)/2$.
+
+189. Jika $\sin x=0.7$ dan x tidak diketahui kuadran, sin2x unik?
+
+190. Mengapa tanda sudut setengah tidak boleh selalu plus?
+
+191. Buktikan $\sin 3x=3\sin x-4\sin ^3x$.
+
+192. Buktikan $\sin 4x=4sc(c^2-s^2)$.
+
+193. Buktikan $\sin 5x=16s^5-20s^3+5s$.
+
+194. Hasil kali menjadi jumlah $\sin (3x)\sin (5x)$.
+
+195. Hasil kali menjadi jumlah $\sin (4x)\cos (7x)$.
+
+196. Hasil kali menjadi jumlah $\cos (3x)\cos (8x)$.
+
+197. Buktikan tiga hasil kali menjadi jumlah identities untuk m,n bilangan bulat.
+
+198. Maksimalkan Ksin2θ, $K>0, \theta \in [0,\pi /2]$.
+
+199. Model $d=2c \sin \theta  \cos \theta$ dengan $c=8$, maksimum $\theta$ dan d?
+
+200. domain tangen dan periode positif terkecil.
+
+201. Kotangen kebalikan literal domain dan domain standar?
+
+202. Buktikan $1+\tan ^2=\sec ^2$ dan $1+\cot ^2=\csc ^2$.
+
+203. Sketsa $\tan$ pada $-\pi /2<x\le 0, \pi /2<x<3\pi /2, -3\pi /2<x<-\pi /2$.
+
+204. Sketsa kotangen standar dan sebut lubang literal kebalikan.
+
+205. Sketsa $\sec$ dan $\csc$, beri domain/daerah hasil.
+
+206. Hubungan kemiringan garis nonvertical $y=mx+c$ dan $\tan$ arah.
+
+207. Biliar W,H,p dan $t=\tan \theta$; beri rumus semua 7 jarak dan syarat urutan.
+
+208. Biliar dengan masukan $\sin \theta =s$, turunkan 5 rumus.
+
+209. Biliar $W=8,H=12,p=7, \theta =\pi /6$. Hitung Q,M,N dan jarak.
+
+210. Matriks $\begin{pmatrix}2&-1\\3&4\end{pmatrix}$ dikalikan vektor $(-2,3)$.
+
+211. Dilatasi $r=-2$ dan tak seragam $a=3,b=-4$, matriks?
+
+212. Matriks rotasi $\phi ,\psi ,\phi +\psi$, buktikan hasil kali.
+
+213. Buktikan rotasi matriks pelestarian norma.
+
+214. Mengapa rumus matriks rotasi diturunkan dari polar, bukan dipakai langsung untuk bukti penjumlahan?
+
+215. Rotasi pusat $(2,-1), P=(3,2), -90^{\circ}$.
+
+216. Jika $\tan  A$ dan $\tan  B$ berhingga, kapan $\tan (A+B)$ rumus hasil bagi tidak berlaku?
+
+217. Menara elevated sudut terhadap horizontal $30^{\circ}, d=40$, tinggi mata1.6; tinggi?
+
+218. Jika $A=\pi /2, B=\pi /4, \tan  A$ tak terdefinisi tetapi $\tan (A+B)$?
+
 
 ## 8. Pembahasan latihan
 
-1. tan=3/2; cot=2/3.
-2. tan=-3/4; cot=-4/3.
-3. tan=7/3; cot=3/7.
-4. tan=-1/4; cot=-4.
-5. tan=tidak terdefinisi; cot=0.
-6. tan=0; cot=tidak terdefinisi.
-7. tan=4/3; cot=3/4.
-8. tan=-5/11; cot=-11/5.
-9. tan=0; cot=tidak terdefinisi.
-10. tan=tidak terdefinisi; cot=0.
-11. cos=ε·1/√2, sin=ε·(1)/√2, ε=±1 bersama.
-12. cos=ε·1/√2, sin=ε·(-1)/√2, ε=±1 bersama.
-13. cos=ε·3/√13, sin=ε·(2)/√13, ε=±1 bersama.
-14. cos=ε·2/√13, sin=ε·(-3)/√13, ε=±1 bersama.
-15. cos=ε·1/√1, sin=ε·(0)/√1, ε=±1 bersama.
-16. cos=ε·4/√25, sin=ε·(3)/√25, ε=±1 bersama.
-17. cos=ε·12/√169, sin=ε·(5)/√169, ε=±1 bersama.
-18. cos=ε·12/√169, sin=ε·(-5)/√169, ε=±1 bersama.
-19. cos=ε·24/√625, sin=ε·(7)/√625, ε=±1 bersama.
-20. cos=ε·5/√29, sin=ε·(-2)/√29, ε=±1 bersama.
-21. 25√3/3+1.5 m.
-22. 35√3+1.5 m.
-23. 45+1.5 m.
-24. 55√3/3+1.5 m.
-25. 65√3+1.5 m.
-26. 75+1.5 m.
-27. 85√3/3+1.5 m.
-28. 95√3+1.5 m.
-29. 105+1.5 m.
-30. 115√3/3+1.5 m.
-31. c=√29, sin=5/c, cos=2/c, tan=5/2.
-32. c=√45, sin=6/c, cos=3/c, tan=2.
-33. c=√65, sin=7/c, cos=4/c, tan=7/4.
-34. c=√89, sin=8/c, cos=5/c, tan=8/5.
-35. c=√117, sin=9/c, cos=6/c, tan=3/2.
-36. c=√149, sin=10/c, cos=7/c, tan=10/7.
-37. c=√185, sin=11/c, cos=8/c, tan=11/8.
-38. c=√225, sin=12/c, cos=9/c, tan=4/3.
-39. Q=(3.5,0), M=(8,9), N=(6.5,12); OQ=3.5, PQ=7√5/2, QB=4.5, BM=9, QM=9√5/2, MC=3, MN=3√5/2.
-40. Q=(4,0), M=(9,10), N=(7.5,13); OQ=4, PQ=8√5/2, QB=5, BM=10, QM=10√5/2, MC=3, MN=3√5/2.
-41. Q=(4.5,0), M=(10,11), N=(8.5,14); OQ=4.5, PQ=9√5/2, QB=5.5, BM=11, QM=11√5/2, MC=3, MN=3√5/2.
-42. Q=(5,0), M=(11,12), N=(9.5,15); OQ=5, PQ=10√5/2, QB=6, BM=12, QM=12√5/2, MC=3, MN=3√5/2.
-43. Q=(5.5,0), M=(12,13), N=(10.5,16); OQ=5.5, PQ=11√5/2, QB=6.5, BM=13, QM=13√5/2, MC=3, MN=3√5/2.
-44. Q=(6,0), M=(13,14), N=(11.5,17); OQ=6, PQ=12√5/2, QB=7, BM=14, QM=14√5/2, MC=3, MN=3√5/2.
-45. Q=(6.5,0), M=(14,15), N=(12.5,18); OQ=6.5, PQ=13√5/2, QB=7.5, BM=15, QM=15√5/2, MC=3, MN=3√5/2.
-46. Q=(7,0), M=(15,16), N=(13.5,19); OQ=7, PQ=14√5/2, QB=8, BM=16, QM=16√5/2, MC=3, MN=3√5/2.
-47. sin2x=±2√120/121; cos2x=119/121.
-48. sin2x=±4√117/121; cos2x=113/121.
-49. sin2x=±6√112/121; cos2x=103/121.
-50. sin2x=±8√105/121; cos2x=89/121.
-51. sin2x=±10√96/121; cos2x=71/121.
-52. sin2x=±12√85/121; cos2x=49/121.
-53. sin2x=±14√72/121; cos2x=23/121.
-54. sin2x=±16√57/121; cos2x=-7/121.
-55. sin2x=±18√40/121; cos2x=-41/121.
-56. sin2x=±20√21/121; cos2x=-79/121.
-57. sin half=√(5/11), cos half=√(6/11); pada interval negatif hanya sin half berubah tanda (atau nol jika endpoint).
-58. sin half=√(9/22), cos half=√(13/22); pada interval negatif hanya sin half berubah tanda (atau nol jika endpoint).
-59. sin half=√(4/11), cos half=√(7/11); pada interval negatif hanya sin half berubah tanda (atau nol jika endpoint).
-60. sin half=√(7/22), cos half=√(15/22); pada interval negatif hanya sin half berubah tanda (atau nol jika endpoint).
-61. sin half=√(3/11), cos half=√(8/11); pada interval negatif hanya sin half berubah tanda (atau nol jika endpoint).
-62. sin half=√(5/22), cos half=√(17/22); pada interval negatif hanya sin half berubah tanda (atau nol jika endpoint).
-63. sin half=√(2/11), cos half=√(9/11); pada interval negatif hanya sin half berubah tanda (atau nol jika endpoint).
-64. sin half=√(3/22), cos half=√(19/22); pada interval negatif hanya sin half berubah tanda (atau nol jika endpoint).
-65. sin half=√(1/11), cos half=√(10/11); pada interval negatif hanya sin half berubah tanda (atau nol jika endpoint).
-66. sin half=√(1/22), cos half=√(21/22); pada interval negatif hanya sin half berubah tanda (atau nol jika endpoint).
-67. matrix [[0,−1],[1,0]]; x'=0·x+(−1)·y, y'=1·x+(0)·y.
-68. (−2, 4); norm²=20.
-69. (3, 5); norm²=34.
-70. (−4, −3); norm²=25.
-71. (2, 1); norm²=5.
-72. (−4, 0); norm²=16.
-73. (0, 2); norm²=4.
-74. (−2, −2); norm²=8.
-75. (1, −3); norm²=10.
-76. (−1, 3); norm²=10.
-77. (2, −4); norm²=20.
-78. matrix [[(√2)/2,(−√2)/2],[(√2)/2,(√2)/2]]; x'=(√2)/2·x+((−√2)/2)·y, y'=(√2)/2·x+((√2)/2)·y.
-79. (√2, 3√2); norm²=20.
-80. (4√2, √2); norm²=34.
-81. ((−7√2)/2, (√2)/2); norm²=25.
-82. ((3√2)/2, (−√2)/2); norm²=5.
-83. (−2√2, 2√2); norm²=16.
-84. (√2, √2); norm²=4.
-85. (−2√2, 0); norm²=8.
-86. (−√2, −2√2); norm²=10.
-87. (√2, 2√2); norm²=10.
-88. (−√2, −3√2); norm²=20.
-89. matrix [[(1)/2,(−√3)/2],[(√3)/2,(1)/2]]; x'=(1)/2·x+((−√3)/2)·y, y'=(√3)/2·x+((1)/2)·y.
-90. (2−√3, 1+2√3); norm²=20.
-91. ((5+3√3)/2, (−3+5√3)/2); norm²=34.
-92. ((−3−4√3)/2, (4−3√3)/2); norm²=25.
-93. ((1+2√3)/2, (−2+√3)/2); norm²=5.
-94. (−2√3, 2); norm²=16.
-95. (1, √3); norm²=4.
-96. (−1−√3, 1−√3); norm²=8.
-97. ((−3+√3)/2, (−1−3√3)/2); norm²=10.
-98. ((3−√3)/2, (1+3√3)/2); norm²=10.
-99. (−2+√3, −1−2√3); norm²=20.
-100. matrix [[(√3)/2,(−1)/2],[(1)/2,(√3)/2]]; x'=(√3)/2·x+((−1)/2)·y, y'=(1)/2·x+((√3)/2)·y.
-101. (−1+2√3, 2+√3); norm²=20.
-102. ((3+5√3)/2, (5−3√3)/2); norm²=34.
-103. ((−4−3√3)/2, (−3+4√3)/2); norm²=25.
-104. ((2+√3)/2, (1−2√3)/2); norm²=5.
-105. (−2, 2√3); norm²=16.
-106. (√3, 1); norm²=4.
-107. (−1−√3, −1+√3); norm²=8.
-108. ((1−3√3)/2, (−3−√3)/2); norm²=10.
-109. ((−1+3√3)/2, (3+√3)/2); norm²=10.
-110. (1−2√3, −2−√3); norm²=20.
-111. matrix [[(−√2)/2,(−√2)/2],[(√2)/2,(−√2)/2]]; x'=(−√2)/2·x+((−√2)/2)·y, y'=(√2)/2·x+((−√2)/2)·y.
-112. (−3√2, √2); norm²=20.
-113. (−√2, 4√2); norm²=34.
-114. ((−√2)/2, (−7√2)/2); norm²=25.
-115. ((√2)/2, (3√2)/2); norm²=5.
-116. (−2√2, −2√2); norm²=16.
-117. (−√2, √2); norm²=4.
-118. (0, −2√2); norm²=8.
-119. (2√2, −√2); norm²=10.
-120. (−2√2, √2); norm²=10.
-121. (3√2, −√2); norm²=20.
-122. matrix [[0,1],[−1,0]]; x'=0·x+(1)·y, y'=−1·x+(0)·y.
-123. (2, −4); norm²=20.
-124. (−3, −5); norm²=34.
-125. (4, 3); norm²=25.
-126. (−2, −1); norm²=5.
-127. (4, 0); norm²=16.
-128. (0, −2); norm²=4.
-129. (2, 2); norm²=8.
-130. (−1, 3); norm²=10.
-131. (1, −3); norm²=10.
-132. (−2, 4); norm²=20.
-133. matrix [[0,1],[−1,0]]; x'=0·x+(1)·y, y'=−1·x+(0)·y.
-134. (2, −4); norm²=20.
-135. (−3, −5); norm²=34.
-136. (4, 3); norm²=25.
-137. (−2, −1); norm²=5.
-138. (4, 0); norm²=16.
-139. (0, −2); norm²=4.
-140. (2, 2); norm²=8.
-141. (−1, 3); norm²=10.
-142. (1, −3); norm²=10.
-143. (−2, 4); norm²=20.
-144. matrix [[(1)/2,(√3)/2],[(−√3)/2,(1)/2]]; x'=(1)/2·x+((√3)/2)·y, y'=(−√3)/2·x+((1)/2)·y.
-145. (2+√3, 1−2√3); norm²=20.
-146. ((5−3√3)/2, (−3−5√3)/2); norm²=34.
-147. ((−3+4√3)/2, (4+3√3)/2); norm²=25.
-148. ((1−2√3)/2, (−2−√3)/2); norm²=5.
-149. (2√3, 2); norm²=16.
-150. (1, −√3); norm²=4.
-151. (−1+√3, 1+√3); norm²=8.
-152. ((−3−√3)/2, (−1+3√3)/2); norm²=10.
-153. ((3+√3)/2, (1−3√3)/2); norm²=10.
-154. (−2−√3, −1+2√3); norm²=20.
-155. matrix [[(√2)/2,(√2)/2],[(−√2)/2,(√2)/2]]; x'=(√2)/2·x+((√2)/2)·y, y'=(−√2)/2·x+((√2)/2)·y.
-156. (3√2, −√2); norm²=20.
-157. (√2, −4√2); norm²=34.
-158. ((√2)/2, (7√2)/2); norm²=25.
-159. ((−√2)/2, (−3√2)/2); norm²=5.
-160. (2√2, 2√2); norm²=16.
-161. (√2, −√2); norm²=4.
-162. (0, 2√2); norm²=8.
-163. (−2√2, √2); norm²=10.
-164. (2√2, −√2); norm²=10.
-165. (−3√2, √2); norm²=20.
-166. matrix [[(−√2)/2,(√2)/2],[(−√2)/2,(−√2)/2]]; x'=(−√2)/2·x+((√2)/2)·y, y'=(−√2)/2·x+((−√2)/2)·y.
-167. (−√2, −3√2); norm²=20.
-168. (−4√2, −√2); norm²=34.
-169. ((7√2)/2, (−√2)/2); norm²=25.
-170. ((−3√2)/2, (√2)/2); norm²=5.
-171. (2√2, −2√2); norm²=16.
-172. (−√2, −√2); norm²=4.
-173. (2√2, 0); norm²=8.
-174. (√2, 2√2); norm²=10.
-175. (−√2, −2√2); norm²=10.
-176. (√2, 3√2); norm²=20.
-177. sin=(√6−√2)/4, cos=(√6+√2)/4.
-178. sin=(√6+√2)/4, cos=(√6−√2)/4.
-179. sin=(√6+√2)/4, cos=(√2−√6)/4.
-180. Reference π/12 QII: sin=(√6−√2)/4, cos=−(√6+√2)/4.
-181. sin=−(√6−√2)/4, cos=(√6+√2)/4.
-182. Reference 5π/12 QIII: sin=−(√6+√2)/4, cos=−(√6−√2)/4.
-183. Reference π/12 QIV: sin=−(√6−√2)/4, cos=(√6+√2)/4.
-184. d²(U0,U_{A+B})=2−2cos(A+B). Rotate axes by A, coordinates (cosA,−sinA),(cosB,sinB); d²=2−2cosAcosB+2sinAsinB; equate.
-185. sin(A+B)=cos(A+B−π/2); cos(B−π/2)=sinB, sin(B−π/2)=−cosB; expand.
-186. Ganti B→−B, cos even/sin odd; sinAcosB−cosAsinB, cosAcosB+sinAsinB.
-187. Set A=B=x pada sum identities.
-188. Tambah/kurang cos2x=cos²−sin² dan identitas cos²+sin²=1; bagi2.
-189. Tidak, cosx=±√0.51; sin2x=±1.4√0.51, cos2x=0.02 unik.
-190. sin half negative untuk x negative dalam interval −π/2..0; cos/sin sign arbitrary domain ditentukan oleh x/2, x dan x+2π punya cos sama tapi half angles differ π.
-191. sin(2x+x)=(2sc)c+(c²−s²)s=3s(1−s²)−s³.
-192. sin(2·2x)=2sin2xcos2x, pakai double angle.
-193. sin(4x+x)=4sc(c²−s²)c+(c⁴−6s²c²+s⁴)s=5sc⁴−10s³c²+s⁵; substitute c²=1−s².
-194. (cos(−2x)−cos8x)/2=(cos2x−cos8x)/2.
-195. (sin11x+sin(−3x))/2=(sin11x−sin3x)/2.
-196. (cos11x+cos(−5x))/2=(cos11x+cos5x)/2.
-197. Perluas sum/diff cos dan sin. Kurangi pasangan cos untuk sin·sin; jumlah cos untuk cos·cos; jumlah sin untuk sin·cos; bagi2.
-198. Maximum K pada θ=π/4, karena sin2θ≤1 dan equality at 2θ=π/2.
-199. d=8sin2θ≤8, pada θ=45° dalam domain acute.
-200. x≠π/2+kπ, T=π; any period must map tan0=0 to zero so multiple π.
-201. 1/tan x perlu sin≠0 sekaligus cos≠0; cos/sin standard hanya sin≠0, termasuk cot(π/2)=0.
-202. Bagi sin²+cos²=1 dengan cos² atau sin² pada domain respective.
-203. Setiap branch strictly increasing, periodπ, vertical asymptotes ujung; tan0=0, tanda di branch mengikuti x−kπ.
-204. Branch decreasing, asymptotes kπ, zeros π/2+kπ; reciprocal literal mempunyai holes at zeros karena tan undefined.
-205. Sec asymptote cos zeros; csc asymptote sin zeros; range (−∞,−1]∪[1,∞). Sec even,csc odd.
-206. Direction (1,m), tan angle =m; titik absolute ratio y/x mungkin tidak sama bila c≠0.
-207. OQ=pt; PQ=p√(1+t²); QB=W−pt; BM=W/t−p=m; QM=m√(1+t²); MC=H−m; MN=(H−m)√(1+t²). W/(H+p)<t<min(W/p,2W/(H+p)).
-208. t=s/√(1−s²); OQ=ps/√(1−s²), PQ=p/√(1−s²), QB=W−OQ, BM=W√(1−s²)/s−p, QM=W/s−p/√(1−s²), syarat sequence sebelumnya.
-209. t=1/√3; Qx=7/√3,m=8√3−7,Nx=16−19/√3. OQ=7/√3, PQ=14/√3, QB=8−7/√3, BM=m, QM=2m/√3, MC=19−8√3, MN=2(19−8√3)/√3.
-210. (−7,6).
-211. diag(−2,−2), diag(3,−4).
-212. Rφ=[[cφ,−sφ],[sφ,cφ]] analog ψ; row-column product identities memberi Rφ+ψ.
-213. Expand (cx−sy)²+(sx+cy)²=(c²+s²)(x²+y²)=x²+y².
-214. Jika addition diperlukan untuk menetapkan matriks, memakai matriks saat membuktikan addition melingkar; proof dua axes independen.
-215. u=(1,3)→(3,−1)→(5,−2).
-216. Denominator1−tan A tan B=0 ⇒ cos(A+B)=0, tan undefined; juga jika cos A/B=0 formula tidak dapat dibentuk.
-217. 40√3/3+1.6. Jika measured angle antara rays basis dan top, perlu depression/horizontal info.
-218. Tan3π/4=−1; gunakan sin/cos langsung, bukan tangent addition quotient.
+1. $\tan =3/2; \cot =2/3$.
+
+2. $\tan =-3/4; \cot =-4/3$.
+
+3. $\tan =7/3; \cot =3/7$.
+
+4. $\tan =-1/4; \cot =-4$.
+
+5. tan=tidak terdefinisi; $\cot =0$.
+
+6. $\tan =0$; cot=tidak terdefinisi.
+
+7. $\tan =4/3; \cot =3/4$.
+
+8. $\tan =-5/11; \cot =-11/5$.
+
+9. $\tan =0$; cot=tidak terdefinisi.
+
+10. tan=tidak terdefinisi; $\cot =0$.
+
+11. $\cos =\varepsilon \cdot 1/\sqrt{2}, \sin =\varepsilon \cdot (1)/\sqrt{2}$, tanda $\varepsilon$ yang sama pada kedua rasio, $\varepsilon =\pm 1$.
+
+12. $\cos =\varepsilon \cdot 1/\sqrt{2}, \sin =\varepsilon \cdot (-1)/\sqrt{2}$, tanda $\varepsilon$ yang sama pada kedua rasio, $\varepsilon =\pm 1$.
+
+13. $\cos =\varepsilon \cdot 3/\sqrt{13}, \sin =\varepsilon \cdot (2)/\sqrt{13}$, tanda $\varepsilon$ yang sama pada kedua rasio, $\varepsilon =\pm 1$.
+
+14. $\cos =\varepsilon \cdot 2/\sqrt{13}, \sin =\varepsilon \cdot (-3)/\sqrt{13}$, tanda $\varepsilon$ yang sama pada kedua rasio, $\varepsilon =\pm 1$.
+
+15. $\cos =\varepsilon \cdot 1/\sqrt{1}, \sin =\varepsilon \cdot (0)/\sqrt{1}$, tanda $\varepsilon$ yang sama pada kedua rasio, $\varepsilon =\pm 1$.
+
+16. $\cos =\varepsilon \cdot 4/\sqrt{25}, \sin =\varepsilon \cdot (3)/\sqrt{25}$, tanda $\varepsilon$ yang sama pada kedua rasio, $\varepsilon =\pm 1$.
+
+17. $\cos =\varepsilon \cdot 12/\sqrt{169}, \sin =\varepsilon \cdot (5)/\sqrt{169}$, tanda $\varepsilon$ yang sama pada kedua rasio, $\varepsilon =\pm 1$.
+
+18. $\cos =\varepsilon \cdot 12/\sqrt{169}, \sin =\varepsilon \cdot (-5)/\sqrt{169}$, tanda $\varepsilon$ yang sama pada kedua rasio, $\varepsilon =\pm 1$.
+
+19. $\cos =\varepsilon \cdot 24/\sqrt{625}, \sin =\varepsilon \cdot (7)/\sqrt{625}$, tanda $\varepsilon$ yang sama pada kedua rasio, $\varepsilon =\pm 1$.
+
+20. $\cos =\varepsilon \cdot 5/\sqrt{29}, \sin =\varepsilon \cdot (-2)/\sqrt{29}$, tanda $\varepsilon$ yang sama pada kedua rasio, $\varepsilon =\pm 1$.
+
+21. $25\sqrt{3}/3+1.5$ m.
+
+22. $35\sqrt{3}+1.5$ m.
+
+23. $45+1.5$ m.
+
+24. $55\sqrt{3}/3+1.5$ m.
+
+25. $65\sqrt{3}+1.5$ m.
+
+26. $75+1.5$ m.
+
+27. $85\sqrt{3}/3+1.5$ m.
+
+28. $95\sqrt{3}+1.5$ m.
+
+29. $105+1.5$ m.
+
+30. $115\sqrt{3}/3+1.5$ m.
+
+31. $c=\sqrt{29}, \sin =5/c, \cos =2/c, \tan =5/2$.
+
+32. $c=\sqrt{45}, \sin =6/c, \cos =3/c, \tan =2$.
+
+33. $c=\sqrt{65}, \sin =7/c, \cos =4/c, \tan =7/4$.
+
+34. $c=\sqrt{89}, \sin =8/c, \cos =5/c, \tan =8/5$.
+
+35. $c=\sqrt{117}, \sin =9/c, \cos =6/c, \tan =3/2$.
+
+36. $c=\sqrt{149}, \sin =10/c, \cos =7/c, \tan =10/7$.
+
+37. $c=\sqrt{185}, \sin =11/c, \cos =8/c, \tan =11/8$.
+
+38. $c=\sqrt{225}, \sin =12/c, \cos =9/c, \tan =4/3$.
+
+39. $Q=(3.5,0), M=(8,9), N=(6.5,12); OQ=3.5, PQ=7\sqrt{5}/2, QB=4.5, BM=9, QM=9\sqrt{5}/2, MC=3, MN=3\sqrt{5}/2$.
+
+40. $Q=(4,0), M=(9,10), N=(7.5,13); OQ=4, PQ=8\sqrt{5}/2, QB=5, BM=10, QM=10\sqrt{5}/2, MC=3, MN=3\sqrt{5}/2$.
+
+41. $Q=(4.5,0), M=(10,11), N=(8.5,14); OQ=4.5, PQ=9\sqrt{5}/2, QB=5.5, BM=11, QM=11\sqrt{5}/2, MC=3, MN=3\sqrt{5}/2$.
+
+42. $Q=(5,0), M=(11,12), N=(9.5,15); OQ=5, PQ=10\sqrt{5}/2, QB=6, BM=12, QM=12\sqrt{5}/2, MC=3, MN=3\sqrt{5}/2$.
+
+43. $Q=(5.5,0), M=(12,13), N=(10.5,16); OQ=5.5, PQ=11\sqrt{5}/2, QB=6.5, BM=13, QM=13\sqrt{5}/2, MC=3, MN=3\sqrt{5}/2$.
+
+44. $Q=(6,0), M=(13,14), N=(11.5,17); OQ=6, PQ=12\sqrt{5}/2, QB=7, BM=14, QM=14\sqrt{5}/2, MC=3, MN=3\sqrt{5}/2$.
+
+45. $Q=(6.5,0), M=(14,15), N=(12.5,18); OQ=6.5, PQ=13\sqrt{5}/2, QB=7.5, BM=15, QM=15\sqrt{5}/2, MC=3, MN=3\sqrt{5}/2$.
+
+46. $Q=(7,0), M=(15,16), N=(13.5,19); OQ=7, PQ=14\sqrt{5}/2, QB=8, BM=16, QM=16\sqrt{5}/2, MC=3, MN=3\sqrt{5}/2$.
+
+47. $\sin 2x=\pm 2\sqrt{120}/121; \cos 2x=119/121$.
+
+48. $\sin 2x=\pm 4\sqrt{117}/121; \cos 2x=113/121$.
+
+49. $\sin 2x=\pm 6\sqrt{112}/121; \cos 2x=103/121$.
+
+50. $\sin 2x=\pm 8\sqrt{105}/121; \cos 2x=89/121$.
+
+51. $\sin 2x=\pm 10\sqrt{96}/121; \cos 2x=71/121$.
+
+52. $\sin 2x=\pm 12\sqrt{85}/121; \cos 2x=49/121$.
+
+53. $\sin 2x=\pm 14\sqrt{72}/121; \cos 2x=23/121$.
+
+54. $\sin 2x=\pm 16\sqrt{57}/121; \cos 2x=-7/121$.
+
+55. $\sin 2x=\pm 18\sqrt{40}/121; \cos 2x=-41/121$.
+
+56. $\sin 2x=\pm 20\sqrt{21}/121; \cos 2x=-79/121$.
+
+57. sinus sudut setengah=√(5/11), kosinus sudut setengah=√(6/11); pada interval negatif hanya sinus sudut setengah berubah tanda (atau nol jika titik ujung).
+
+58. sinus sudut setengah=√(9/22), kosinus sudut setengah=√(13/22); pada interval negatif hanya sinus sudut setengah berubah tanda (atau nol jika titik ujung).
+
+59. sinus sudut setengah=√(4/11), kosinus sudut setengah=√(7/11); pada interval negatif hanya sinus sudut setengah berubah tanda (atau nol jika titik ujung).
+
+60. sinus sudut setengah=√(7/22), kosinus sudut setengah=√(15/22); pada interval negatif hanya sinus sudut setengah berubah tanda (atau nol jika titik ujung).
+
+61. sinus sudut setengah=√(3/11), kosinus sudut setengah=√(8/11); pada interval negatif hanya sinus sudut setengah berubah tanda (atau nol jika titik ujung).
+
+62. sinus sudut setengah=√(5/22), kosinus sudut setengah=√(17/22); pada interval negatif hanya sinus sudut setengah berubah tanda (atau nol jika titik ujung).
+
+63. sinus sudut setengah=√(2/11), kosinus sudut setengah=√(9/11); pada interval negatif hanya sinus sudut setengah berubah tanda (atau nol jika titik ujung).
+
+64. sinus sudut setengah=√(3/22), kosinus sudut setengah=√(19/22); pada interval negatif hanya sinus sudut setengah berubah tanda (atau nol jika titik ujung).
+
+65. sinus sudut setengah=√(1/11), kosinus sudut setengah=√(10/11); pada interval negatif hanya sinus sudut setengah berubah tanda (atau nol jika titik ujung).
+
+66. sinus sudut setengah=√(1/22), kosinus sudut setengah=√(21/22); pada interval negatif hanya sinus sudut setengah berubah tanda (atau nol jika titik ujung).
+
+67. matriks $[[0,-1],[1,0]]; x'=0\cdot x+(-1)\cdot y, y'=1\cdot x+(0)\cdot y$.
+
+68. $(-2, 4)$; kuadrat norma=20.
+
+69. $(3, 5)$; kuadrat norma=34.
+
+70. $(-4, -3)$; kuadrat norma=25.
+
+71. $(2, 1)$; kuadrat norma=5.
+
+72. $(-4, 0)$; kuadrat norma=16.
+
+73. $(0, 2)$; kuadrat norma=4.
+
+74. $(-2, -2)$; kuadrat norma=8.
+
+75. $(1, -3)$; kuadrat norma=10.
+
+76. $(-1, 3)$; kuadrat norma=10.
+
+77. $(2, -4)$; kuadrat norma=20.
+
+78. matriks $[[(\sqrt{2})/2,(-\sqrt{2})/2],[(\sqrt{2})/2,(\sqrt{2})/2]]; x'=(\sqrt{2})/2\cdot x+((-\sqrt{2})/2)\cdot y, y'=(\sqrt{2})/2\cdot x+((\sqrt{2})/2)\cdot y$.
+
+79. $(\sqrt{2}, 3\sqrt{2})$; kuadrat norma=20.
+
+80. $(4\sqrt{2}, \sqrt{2})$; kuadrat norma=34.
+
+81. $((-7\sqrt{2})/2, (\sqrt{2})/2)$; kuadrat norma=25.
+
+82. $((3\sqrt{2})/2, (-\sqrt{2})/2)$; kuadrat norma=5.
+
+83. $(-2\sqrt{2}, 2\sqrt{2})$; kuadrat norma=16.
+
+84. $(\sqrt{2}, \sqrt{2})$; kuadrat norma=4.
+
+85. $(-2\sqrt{2}, 0)$; kuadrat norma=8.
+
+86. $(-\sqrt{2}, -2\sqrt{2})$; kuadrat norma=10.
+
+87. $(\sqrt{2}, 2\sqrt{2})$; kuadrat norma=10.
+
+88. $(-\sqrt{2}, -3\sqrt{2})$; kuadrat norma=20.
+
+89. matriks $[[(1)/2,(-\sqrt{3})/2],[(\sqrt{3})/2,(1)/2]]; x'=(1)/2\cdot x+((-\sqrt{3})/2)\cdot y, y'=(\sqrt{3})/2\cdot x+((1)/2)\cdot y$.
+
+90. $(2-\sqrt{3}, 1+2\sqrt{3})$; kuadrat norma=20.
+
+91. $((5+3\sqrt{3})/2, (-3+5\sqrt{3})/2)$; kuadrat norma=34.
+
+92. $((-3-4\sqrt{3})/2, (4-3\sqrt{3})/2)$; kuadrat norma=25.
+
+93. $((1+2\sqrt{3})/2, (-2+\sqrt{3})/2)$; kuadrat norma=5.
+
+94. $(-2\sqrt{3}, 2)$; kuadrat norma=16.
+
+95. $(1, \sqrt{3})$; kuadrat norma=4.
+
+96. $(-1-\sqrt{3}, 1-\sqrt{3})$; kuadrat norma=8.
+
+97. $((-3+\sqrt{3})/2, (-1-3\sqrt{3})/2)$; kuadrat norma=10.
+
+98. $((3-\sqrt{3})/2, (1+3\sqrt{3})/2)$; kuadrat norma=10.
+
+99. $(-2+\sqrt{3}, -1-2\sqrt{3})$; kuadrat norma=20.
+
+100. matriks $[[(\sqrt{3})/2,(-1)/2],[(1)/2,(\sqrt{3})/2]]; x'=(\sqrt{3})/2\cdot x+((-1)/2)\cdot y, y'=(1)/2\cdot x+((\sqrt{3})/2)\cdot y$.
+
+101. $(-1+2\sqrt{3}, 2+\sqrt{3})$; kuadrat norma=20.
+
+102. $((3+5\sqrt{3})/2, (5-3\sqrt{3})/2)$; kuadrat norma=34.
+
+103. $((-4-3\sqrt{3})/2, (-3+4\sqrt{3})/2)$; kuadrat norma=25.
+
+104. $((2+\sqrt{3})/2, (1-2\sqrt{3})/2)$; kuadrat norma=5.
+
+105. $(-2, 2\sqrt{3})$; kuadrat norma=16.
+
+106. $(\sqrt{3}, 1)$; kuadrat norma=4.
+
+107. $(-1-\sqrt{3}, -1+\sqrt{3})$; kuadrat norma=8.
+
+108. $((1-3\sqrt{3})/2, (-3-\sqrt{3})/2)$; kuadrat norma=10.
+
+109. $((-1+3\sqrt{3})/2, (3+\sqrt{3})/2)$; kuadrat norma=10.
+
+110. $(1-2\sqrt{3}, -2-\sqrt{3})$; kuadrat norma=20.
+
+111. matriks $[[(-\sqrt{2})/2,(-\sqrt{2})/2],[(\sqrt{2})/2,(-\sqrt{2})/2]]; x'=(-\sqrt{2})/2\cdot x+((-\sqrt{2})/2)\cdot y, y'=(\sqrt{2})/2\cdot x+((-\sqrt{2})/2)\cdot y$.
+
+112. $(-3\sqrt{2}, \sqrt{2})$; kuadrat norma=20.
+
+113. $(-\sqrt{2}, 4\sqrt{2})$; kuadrat norma=34.
+
+114. $((-\sqrt{2})/2, (-7\sqrt{2})/2)$; kuadrat norma=25.
+
+115. $((\sqrt{2})/2, (3\sqrt{2})/2)$; kuadrat norma=5.
+
+116. $(-2\sqrt{2}, -2\sqrt{2})$; kuadrat norma=16.
+
+117. $(-\sqrt{2}, \sqrt{2})$; kuadrat norma=4.
+
+118. $(0, -2\sqrt{2})$; kuadrat norma=8.
+
+119. $(2\sqrt{2}, -\sqrt{2})$; kuadrat norma=10.
+
+120. $(-2\sqrt{2}, \sqrt{2})$; kuadrat norma=10.
+
+121. $(3\sqrt{2}, -\sqrt{2})$; kuadrat norma=20.
+
+122. matriks $[[0,1],[-1,0]]; x'=0\cdot x+(1)\cdot y, y'=-1\cdot x+(0)\cdot y$.
+
+123. $(2, -4)$; kuadrat norma=20.
+
+124. $(-3, -5)$; kuadrat norma=34.
+
+125. $(4, 3)$; kuadrat norma=25.
+
+126. $(-2, -1)$; kuadrat norma=5.
+
+127. $(4, 0)$; kuadrat norma=16.
+
+128. $(0, -2)$; kuadrat norma=4.
+
+129. $(2, 2)$; kuadrat norma=8.
+
+130. $(-1, 3)$; kuadrat norma=10.
+
+131. $(1, -3)$; kuadrat norma=10.
+
+132. $(-2, 4)$; kuadrat norma=20.
+
+133. matriks $[[0,1],[-1,0]]; x'=0\cdot x+(1)\cdot y, y'=-1\cdot x+(0)\cdot y$.
+
+134. $(2, -4)$; kuadrat norma=20.
+
+135. $(-3, -5)$; kuadrat norma=34.
+
+136. $(4, 3)$; kuadrat norma=25.
+
+137. $(-2, -1)$; kuadrat norma=5.
+
+138. $(4, 0)$; kuadrat norma=16.
+
+139. $(0, -2)$; kuadrat norma=4.
+
+140. $(2, 2)$; kuadrat norma=8.
+
+141. $(-1, 3)$; kuadrat norma=10.
+
+142. $(1, -3)$; kuadrat norma=10.
+
+143. $(-2, 4)$; kuadrat norma=20.
+
+144. matriks $[[(1)/2,(\sqrt{3})/2],[(-\sqrt{3})/2,(1)/2]]; x'=(1)/2\cdot x+((\sqrt{3})/2)\cdot y, y'=(-\sqrt{3})/2\cdot x+((1)/2)\cdot y$.
+
+145. $(2+\sqrt{3}, 1-2\sqrt{3})$; kuadrat norma=20.
+
+146. $((5-3\sqrt{3})/2, (-3-5\sqrt{3})/2)$; kuadrat norma=34.
+
+147. $((-3+4\sqrt{3})/2, (4+3\sqrt{3})/2)$; kuadrat norma=25.
+
+148. $((1-2\sqrt{3})/2, (-2-\sqrt{3})/2)$; kuadrat norma=5.
+
+149. $(2\sqrt{3}, 2)$; kuadrat norma=16.
+
+150. $(1, -\sqrt{3})$; kuadrat norma=4.
+
+151. $(-1+\sqrt{3}, 1+\sqrt{3})$; kuadrat norma=8.
+
+152. $((-3-\sqrt{3})/2, (-1+3\sqrt{3})/2)$; kuadrat norma=10.
+
+153. $((3+\sqrt{3})/2, (1-3\sqrt{3})/2)$; kuadrat norma=10.
+
+154. $(-2-\sqrt{3}, -1+2\sqrt{3})$; kuadrat norma=20.
+
+155. matriks $[[(\sqrt{2})/2,(\sqrt{2})/2],[(-\sqrt{2})/2,(\sqrt{2})/2]]; x'=(\sqrt{2})/2\cdot x+((\sqrt{2})/2)\cdot y, y'=(-\sqrt{2})/2\cdot x+((\sqrt{2})/2)\cdot y$.
+
+156. $(3\sqrt{2}, -\sqrt{2})$; kuadrat norma=20.
+
+157. $(\sqrt{2}, -4\sqrt{2})$; kuadrat norma=34.
+
+158. $((\sqrt{2})/2, (7\sqrt{2})/2)$; kuadrat norma=25.
+
+159. $((-\sqrt{2})/2, (-3\sqrt{2})/2)$; kuadrat norma=5.
+
+160. $(2\sqrt{2}, 2\sqrt{2})$; kuadrat norma=16.
+
+161. $(\sqrt{2}, -\sqrt{2})$; kuadrat norma=4.
+
+162. $(0, 2\sqrt{2})$; kuadrat norma=8.
+
+163. $(-2\sqrt{2}, \sqrt{2})$; kuadrat norma=10.
+
+164. $(2\sqrt{2}, -\sqrt{2})$; kuadrat norma=10.
+
+165. $(-3\sqrt{2}, \sqrt{2})$; kuadrat norma=20.
+
+166. matriks $[[(-\sqrt{2})/2,(\sqrt{2})/2],[(-\sqrt{2})/2,(-\sqrt{2})/2]]; x'=(-\sqrt{2})/2\cdot x+((\sqrt{2})/2)\cdot y, y'=(-\sqrt{2})/2\cdot x+((-\sqrt{2})/2)\cdot y$.
+
+167. $(-\sqrt{2}, -3\sqrt{2})$; kuadrat norma=20.
+
+168. $(-4\sqrt{2}, -\sqrt{2})$; kuadrat norma=34.
+
+169. $((7\sqrt{2})/2, (-\sqrt{2})/2)$; kuadrat norma=25.
+
+170. $((-3\sqrt{2})/2, (\sqrt{2})/2)$; kuadrat norma=5.
+
+171. $(2\sqrt{2}, -2\sqrt{2})$; kuadrat norma=16.
+
+172. $(-\sqrt{2}, -\sqrt{2})$; kuadrat norma=4.
+
+173. $(2\sqrt{2}, 0)$; kuadrat norma=8.
+
+174. $(\sqrt{2}, 2\sqrt{2})$; kuadrat norma=10.
+
+175. $(-\sqrt{2}, -2\sqrt{2})$; kuadrat norma=10.
+
+176. $(\sqrt{2}, 3\sqrt{2})$; kuadrat norma=20.
+
+177. $\sin =(\sqrt{6}-\sqrt{2})/4, \cos =(\sqrt{6}+\sqrt{2})/4$.
+
+178. $\sin =(\sqrt{6}+\sqrt{2})/4, \cos =(\sqrt{6}-\sqrt{2})/4$.
+
+179. $\sin =(\sqrt{6}+\sqrt{2})/4, \cos =(\sqrt{2}-\sqrt{6})/4$.
+
+180. Reference $\pi /12$ QII: $\sin =(\sqrt{6}-\sqrt{2})/4, \cos =-(\sqrt{6}+\sqrt{2})/4$.
+
+181. $\sin =-(\sqrt{6}-\sqrt{2})/4, \cos =(\sqrt{6}+\sqrt{2})/4$.
+
+182. Reference $5\pi /12$ QIII: $\sin =-(\sqrt{6}+\sqrt{2})/4, \cos =-(\sqrt{6}-\sqrt{2})/4$.
+
+183. Reference $\pi /12$ QIV: $\sin =-(\sqrt{6}-\sqrt{2})/4, \cos =(\sqrt{6}+\sqrt{2})/4$.
+
+184. $d^2(U_0,U_{A+B})=2-2\cos(A+B)$. Rotasikan sumbu dengan A. Koordinat baru $(\cos A,-\sin A)$ dan $(\cos B,\sin B)$ menghasilkan $d^2=2-2\cos A\cos B+2\sin A\sin B$. Samakan kedua hasil.
+
+185. $\sin (A+B)=\cos (A+B-\pi /2); \cos (B-\pi /2)=\sin B, \sin (B-\pi /2)=-\cos B$; uraikan.
+
+186. Ganti $B\to -B$, kosinus genap/sinus ganjil; sinAcosB−cosAsinB, cosAcosB+sinAsinB.
+
+187. Tetapkan $A=B=x$ dalam identitas penjumlahan.
+
+188. Tambah/kurang $\cos 2x=\cos ^2-\sin ^2$ dan identitas $\cos ^2+\sin ^2=1$; bagi2.
+
+189. Tidak, $\cos x=\pm \sqrt{0.51}; \sin 2x=\pm 1.4\sqrt{0.51}, \cos 2x=0.02$ unik.
+
+190. sinus sudut setengah negatif untuk x negatif dalam interval $-\pi /2..0$; kosinus dan sinus tanda sembarang domain ditentukan oleh $x/2, x$ dan $x+2\pi$ punya $\cos$ sama tapi half sudut djika dan hanya jikaer $\pi$.
+
+191. $\sin (2x+x)=(2sc)c+(c^2-s^2)s=3s(1-s^2)-s^3$.
+
+192. sin(2·2x)=2sin2xcos2x, pakai double sudut.
+
+193. $\sin (4x+x)=4sc(c^2-s^2)c+(c^4-6s^2c^2+s^4)s=5sc^4-10s^3c^2+s^5$; substitute $c^2=1-s^2$.
+
+194. $(\cos (-2x)-\cos 8x)/2=(\cos 2x-\cos 8x)/2$.
+
+195. $(\sin 11x+\sin (-3x))/2=(\sin 11x-\sin 3x)/2$.
+
+196. $(\cos 11x+\cos (-5x))/2=(\cos 11x+\cos 5x)/2$.
+
+197. Perluas jumlah/djika dan hanya jika $\cos$ dan $\sin$. Kurangi pasangan $\cos$ untuk sin·sin; jumlah $\cos$ untuk cos·cos; jumlah $\sin$ untuk sin·cos; bagi2.
+
+198. Maximum K pada $\theta =\pi /4$, karena $\sin 2\theta \le 1$ dan equality pada $2\theta =\pi /2$.
+
+199. $d=8\sin 2\theta \le 8$, pada $\theta =45^{\circ}$ dalam domain lancip.
+
+200. $x\ne \pi /2+k\pi , T=\pi$; setiap periode harus memetakan $\tan 0=0$ ke titik nol sehingga T merupakan kelipatan $\pi$.
+
+201. $1/\tan  x$ perlu $\sin \ne 0$ sekaligus $\cos \ne 0$; kosinus dan sinus standar hanya $\sin \ne 0$, termasuk $\cot (\pi /2)=0$.
+
+202. Bagi $\sin ^2+\cos ^2=1$ dengan $\cos ^2$ atau $\sin ^2$ pada domain masing-masing.
+
+203. Setiap cabang naik ketat, periode $\pi$, vertikal asimtot ujung; $\tan 0=0$, tanda di cabang mengikuti $x-k\pi$.
+
+204. Branch menurun, asimtot $k\pi$, titik nol $\pi /2+k\pi$; kebalikan literal mempunyai lubang pada titik nol karena $\tan$ tak terdefinisi.
+
+205. Sekan asimtot $\cos$ titik nol; $\csc$ asimtot $\sin$ titik nol; daerah hasil $(-\infty ,-1]\cup [1,\infty )$. Sekan genap,kosekan ganjil.
+
+206. Arah $(1,m), \tan$ sudut $=m$; titik rasio terhadap titik asal $y/x$ mungkin tidak sama bila $c\ne 0$.
+
+207. $OQ=pt; PQ=p\sqrt{1+t^2}; QB=W-pt; BM=W/t-p=m; QM=m\sqrt{1+t^2}; MC=H-m; MN=(H-m)\sqrt{1+t^2}$. W/(H+p)<t<min(W/p,2W/(H+p)).
+
+208. $t=s/\sqrt{1-s^2}; OQ=ps/\sqrt{1-s^2}, PQ=p/\sqrt{1-s^2}, QB=W-OQ, BM=W\sqrt{1-s^2}/s-p, QM=W/s-p/\sqrt{1-s^2}$, syarat urutan sebelumnya.
+
+209. $t=1/\sqrt{3}; Qx=7/\sqrt{3},m=8\sqrt{3}-7,Nx=16-19/\sqrt{3}. OQ=7/\sqrt{3}, PQ=14/\sqrt{3}, QB=8-7/\sqrt{3}, BM=m, QM=2m/\sqrt{3}, MC=19-8\sqrt{3}, MN=2(19-8\sqrt{3})/\sqrt{3}$.
+
+210. $(-7,6)$.
+
+211. $\operatorname{diag}(-2,-2), \operatorname{diag}(3,-4)$.
+
+212. $R\phi =[[c\phi ,-s\phi ],[s\phi ,c\phi ]]$ analog $\psi$; hasil kali baris-kolom identities memberi $R\phi +\psi$.
+
+213. Uraikan $(cx-sy)^2+(sx+cy)^2=(c^2+s^2)(x^2+y^2)=x^2+y^2$.
+
+214. Jika penjumlahan diperlukan untuk menetapkan matriks, memakai matriks saat membuktikan penjumlahan melingkar; bukti dua sumbu independen.
+
+215. $u=(1,3)\to (3,-1)\to (5,-2)$.
+
+216. Denominator1−tan $A \tan  B=0 \Rightarrow  \cos (A+B)=0, \tan$ tak terdefinisi; juga jika kosinus A atau $B=0$ rumus tidak dapat dibentuk.
+
+217. $40\sqrt{3}/3+1.6$. Jika measured sudut antara sinar dasar dan atas, perlu depression/horizontal info.
+
+218. Tan3π/4=−1; gunakan sinus dan kosinus langsung, bukan singgung penjumlahan hasil bagi.
+
 
 ## 9. Evaluasi mandiri
 
-Target 20/25. Periksa domain dan tanda; buktikan identitas, jangan sekadar tulis ekspresi akhir; gambar rotasi/graph memakai skala dan axis.
+Target 20/25. Periksa domain dan tanda; buktikan identitas, jangan sekadar tulis ekspresi akhir; gambar rotasi/grafik memakai skala dan sumbu.
 
-1. tan π/6, cot π/6, sec π/6, csc π/6.
-2. tan π/2, cot π/2 standard, sec π/2, csc π/2.
-3. Ray through (−4,3), tan and cot.
-4. tan θ=−2, give all sin and cos possibilities.
-5. Domain tan and min period.
-6. Domain sec/csc and range.
-7. Proof 1+tan²x=sec²x.
-8. Angle from horizontal π/3, adjacent 50, eye height1.7. Tower height?
-9. Biliar W=8,H=12,p=7,t=1/2. Hit M,N?
-10. For billiards t too large so pt≥W, expected Q bottom?
-11. cos(A+B) identity and sin(A+B) identity.
-12. Compute sin(π/12),cos(π/12).
-13. Compute sin(−π/12).
-14. sin x=4/5 and x QII. sin2x,cos2x?
-15. If cos x=3/5, x∈[0,π/2], exact sin(x/2),cos(x/2)?
-16. Same cos x=3/5, x∈[−π/2,0], signs and roots?
-17. sin3x in terms s=sin x.
-18. Product-to-sum sin(2x)cos(5x).
-19. Maximum 2Ksinθcosθ on [0,π/2], K>0.
-20. Rotation matrix π/4.
-21. Rotation π/2 of (−2,5).
-22. Rotation −π/3 of (2,0).
-23. Matrix [[3,−1],[2,4]] times column (2,−3).
-24. Mixed dilation (x,y)→(2x,−3y), matrix and isometry?
-25. Show Rφ Rψ=Rφ+ψ without assuming entry multiplication commutes for arbitrary matrices.
+1. $\tan  \pi /6, \cot  \pi /6, \sec  \pi /6, \csc  \pi /6$.
+
+2. $\tan  \pi /2, \cot  \pi /2$ standar, $\sec  \pi /2, \csc  \pi /2$.
+
+3. Sinar melalui $(-4,3), \tan$ dan $\cot$.
+
+4. $\tan  \theta =-2$, give semua $\sin$ dan $\cos$ possibilities.
+
+5. Domain $\tan$ dan min periode.
+
+6. Domain $sec/\csc$ dan daerah hasil.
+
+7. Buktikan $1+\tan ^2x=\sec ^2x$.
+
+8. Sudut terhadap horizontal $\pi /3$, kaki samping 50, tinggi mata1.7. Berapa tinggi menara?
+
+9. Biliar $W=8,H=12,p=7,t=1/2$. Hit M,N?
+
+10. Untuk billiards t too large sehingga $pt\ge W$, diperkirakan Q bawah?
+
+11. $\cos (A+B)$ identity dan $\sin (A+B)$ identity.
+
+12. Hitung $\sin (\pi /12),\cos (\pi /12)$.
+
+13. Hitung $\sin (-\pi /12)$.
+
+14. $\sin  x=4/5$ dan x QII. sin2x,cos2x?
+
+15. Jika $\cos  x=3/5, x\in [0,\pi /2]$, eksak $\sin (x/2),\cos (x/2)$?
+
+16. Sama $\cos  x=3/5, x\in [-\pi /2,0]$, tanda dan bentuk akar?
+
+17. Nyatakan $\sin(3x)$ dalam bentuk $s=\sin x$.
+
+18. Hasil kali menjadi jumlah $\sin (2x)\cos (5x)$.
+
+19. Maximum 2Ksinθcosθ pada $[0,\pi /2], K>0$.
+
+20. Rotasi matriks $\pi /4$.
+
+21. Rotasi $\pi /2$ dari $(-2,5)$.
+
+22. Rotasi $-\pi /3$ dari $(2,0)$.
+
+23. Matriks $\begin{pmatrix}3&-1\\2&4\end{pmatrix}$ times kolom $(2,-3)$.
+
+24. Dilatasi tak seragam $(x,y)\to (2x,-3y)$, matriks dan isometri?
+
+25. Buktikan $R\phi  R\psi =R\phi +\psi$ tanpa assuming entri perkalian komutatif untuk matriks sembarang.
+
 
 ## 10. Pembahasan evaluasi dan audit
 
-1. √3/3,√3,2√3/3,2.
-2. Undefined,0,undefined,1.
-3. −3/4,−4/3.
-4. cos=ε/√5, sin=−2ε/√5, ε=±1.
-5. x≠π/2+kπ; π.
-6. sec excludes cos0, csc excludes sin0; both (−∞,−1]∪[1,∞).
-7. Divide sin²+cos²=1 by cos² when cos nonzero.
-8. 50√3+1.7.
-9. M=(8,9), N=(13/2,12).
-10. No, ray hits wall right or corner first; formulas for specified order no longer applicable.
-11. cosAcosB−sinAsinB; sinAcosB+cosAsinB.
-12. (√6−√2)/4,(√6+√2)/4.
-13. −(√6−√2)/4.
-14. −24/25,−7/25.
-15. √(1/5),√(4/5), both positive.
-16. sin half −√(1/5), cos half +√(4/5).
-17. 3s−4s³.
-18. (sin7x−sin3x)/2.
-19. K at θ=π/4.
-20. [[√2/2,−√2/2],[√2/2,√2/2]].
-21. (−5,−2).
-22. (1,−√3).
-23. (9,−8).
-24. diag(2,−3), not isometry because norms generally change.
-25. Apply addition identities to four entries (or action on polar θ→θ+ψ+φ); for same origin rotations commute, not general matrices.
+1. $\sqrt{3}/3,\sqrt{3},2\sqrt{3}/3,2$.
 
-**Audit:** seluruh R1 §§11.4–11.6 hlm.266–280 dan keluarga akhir telah dicakup: tan/cot/sec/csc domain, table all signed multiples, graph branches, slope, tan-known sign pairs, model height/distance/balloon and billiards 7 distances plus general t and sin with feasibility; sum/difference proof two axes, double/half/multiple-angle sign and SC formulas, exact π/12 multiples, all product-to-sum, bounded optimization, matrix coordinate proof via polar, all 10 rotations ×10 new points plus dilation and matrix composition. P270 cot reciprocal domain and p276 missing quadrant clarified; Fig.11-28 p271 and p280 exercised visually. All source families covered with original examples. Next Bab 11.2 analytic geometry; R1 chapter 11 coverage fully complete.
+2. Tak terdefinisi,0,tak terdefinisi,1.
+
+3. $-3/4,-4/3$.
+
+4. $\cos =\varepsilon /\sqrt{5}, \sin =-2\varepsilon /\sqrt{5}, \varepsilon =\pm 1$.
+
+5. $x\ne \pi /2+k\pi ; \pi$.
+
+6. $\sec$ mengecualikan $\cos 0, \csc$ mengecualikan sin0; keduanya $(-\infty ,-1]\cup [1,\infty )$.
+
+7. Divide $\sin ^2+\cos ^2=1$ dengan $\cos ^2$ ketika $\cos$ tak nol.
+
+8. $50\sqrt{3}+1.7$.
+
+9. $M=(8,9), N=(13/2,12)$.
+
+10. Tidak, sinar menumbuk dinding kanan atau sudut meja terlebih dahulu; rumus untuk urutan yang ditentukan tidak berlaku lagi.
+
+11. $\cos(A+B)=\cos A\cos B-\sin A\sin B$; $\sin(A+B)=\sin A\cos B+\cos A\sin B$.
+
+12. $(\sqrt{6}-\sqrt{2})/4,(\sqrt{6}+\sqrt{2})/4$.
+
+13. $-(\sqrt{6}-\sqrt{2})/4$.
+
+14. $-24/25,-7/25$.
+
+15. $\sqrt{1/5},\sqrt{4/5}$, keduanya positif.
+
+16. sinus sudut setengah $-\sqrt{1/5}$, kosinus sudut setengah $+\sqrt{4/5}$.
+
+17. $3s-4s^3$.
+
+18. $(\sin 7x-\sin 3x)/2$.
+
+19. K pada $\theta =\pi /4$.
+
+20. $\begin{pmatrix}\sqrt{2}/2&-\sqrt{2}/2\\\sqrt{2}/2&\sqrt{2}/2\end{pmatrix}$.
+
+21. $(-5,-2)$.
+
+22. $(1,-\sqrt{3})$.
+
+23. $(9,-8)$.
+
+24. $\operatorname{diag}(2,-3)$, bukan isometri karena norma umumnya berubah.
+
+25. Terapkan identitas penjumlahan pada keempat entri, atau gunakan perubahan sudut polar $\theta\to\theta+\psi+\phi$. Rotasi dengan pusat yang sama komutatif, tetapi matriks umum belum tentu.
+
+
+**Audit:** seluruh R1 §§11.4–11.6 hlm.266–280 dan keluarga akhir telah dicakup: tan/cot/sec/csc domain, table semua bertanda kelipatan, grafik cabang, kemiringan, tan-known tanda pairs, model tinggi/jarak/balloon dan billiards 7 jarak plus general t dan sin dengan feasibility; penjumlahan/selisih bukti two sumbu, double/half/kelipatan sudut tanda dan SC formulas, eksak π/12 kelipatan, semua hasil kali menjadi jumlah, bounded optimization, matriks koordinat bukti via polar, semua 10 rotations ×10 new titik plus dilatasi dan matriks composition. P270 cot kebalikan domain dan p276 missing kuadran clarified; Fig.11-28 p271 dan p280 exercised visually. All sumber families covered dengan original examples. Next Bab 11.2 analytic geometry; R1 chapter 11 coverage fully lengkapi.
