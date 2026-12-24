@@ -9286,5 +9286,235 @@
       }
     ],
     "audit": "R8 §§10.1–10.4 hlm. 295–312 hingga heading §10.5 (PDF 307–324), R1 §9.2 hlm. 218–228 (PDF 234–244 hingga akhir) dibaca utuh termasuk seluruh latihan dan proyek 3D. Vektor terletak displacement vs point relative origin, operasi komponen add/sub/scalar dan hukum bilangan, parallelogram law addition/subtraction urutan benar dan collinear degenerate, parameter garis A+tB, model velocity wind vs force dikoreksi, semua keluarga plot/operasi R8 §10.1 dan R1 §9.2. R1 translation/isometry/inverse/composition, image circle/disc/sphere/ball dua arah, reflection through origin/center arbitrary/axes, fixed points, conjugation scale/reflection of translation, dilation center, unit basis, square/rectangle coordinates and scaling, normalize, nD and integrated previous mixed volume exercise. Dot product scalar SP1–4 proofs all dimensions, expansions, type error triple dot, norm/distance, perpendicular iff equal norms and dot0, zero vector algebraic vs geometric, all perpendiculars ±rotation same length located vectors, closure scalar/add, noncancellation and construction, Pythagoras analytic, parallelogram squared, orthogonal linear independence. Projection coefficient unique with positive norm denominator, signed length vs nonunit multiplier, residual, basis/unit case, 4 source exercises each family; nearest/scale invariance and constrained projection developed. R8 §§10.5–10.7 remain open. 141 latihan,25 evaluasi,166 pembahasan,282 perhitungan koordinat/norm/dot eksak, konsep dan bukti ditinjau; tiga SVG valid XML."
+  },
+  "R8 10.5": {
+    "source_pages": "312–316",
+    "manuscript": [
+      {
+        "path": "books/basic-math/geometry/ch09-02b-lines-planes.md",
+        "heading": "1. Satu garis, dua representasi"
+      },
+      {
+        "path": "books/basic-math/geometry/ch09-02b-lines-planes.md",
+        "heading": "2. Intersep dan perpotongan"
+      },
+      {
+        "path": "books/basic-math/geometry/ch09-02b-lines-planes.md",
+        "heading": "3. Garis dan circle"
+      },
+      {
+        "path": "books/basic-math/geometry/ch09-02b-lines-planes.md",
+        "heading": "4. Ordinary equation untuk garis"
+      },
+      {
+        "path": "books/basic-math/geometry/ch09-02b-lines-planes.md",
+        "heading": "5. 3D dan nD: dot, norm, proyeksi"
+      },
+      {
+        "path": "books/basic-math/geometry/ch09-02b-lines-planes.md",
+        "heading": "6. Plane as one normal equation in R³"
+      },
+      {
+        "path": "books/basic-math/geometry/ch09-02b-lines-planes.md",
+        "heading": "7. Latihan"
+      },
+      {
+        "path": "books/basic-math/geometry/ch09-02b-lines-planes.md",
+        "heading": "8. Kunci latihan dan pembahasan"
+      },
+      {
+        "path": "books/basic-math/geometry/ch09-02b-lines-planes.md",
+        "heading": "9. Evaluasi mandiri"
+      },
+      {
+        "path": "books/basic-math/geometry/ch09-02b-lines-planes.md",
+        "heading": "10. Kunci evaluasi dan audit sumber"
+      }
+    ],
+    "audit": "R8 §§10.5–10.7 hlm. 312–320 (PDF 324–332 hingga Bab 11), R1 §§10.3–10.4 hlm. 236–247 (PDF 252–263, hlm. 248 kosong), dibaca utuh termasuk keluarga akhir. Garis parametrik, arah nonzero, determinant iff parallel dan proof unique intersection, reparametrization, intersep sumbu dan degenerasi, seluruh keluarga lintasan/perpotongan parameter terpisah dan 16 kombinasi empat garis dan empat lingkaran dengan pusat sembarang, diskriminan dan bukti cakram. Persamaan normal dua arah, titik dan segmen, slope dan kasus horizontal/vertikal, perpendicularity normal, 3D/nD dot SP1–4, proyeksi residual, norma/jarak, orthogonal independence, basis unit, persamaan bidang dan pasangan bidang. Perbaikan R1 p238 dan p242 berdasarkan substitusi; R8 p313 koefisien 7 diperiksa visual. 137 latihan,25 evaluasi,162 pembahasan,133 cek eksak formula dan identitas; tiga SVG orisinal."
+  },
+  "R8 10.6": {
+    "source_pages": "316–319",
+    "manuscript": [
+      {
+        "path": "books/basic-math/geometry/ch09-02b-lines-planes.md",
+        "heading": "1. Satu garis, dua representasi"
+      },
+      {
+        "path": "books/basic-math/geometry/ch09-02b-lines-planes.md",
+        "heading": "2. Intersep dan perpotongan"
+      },
+      {
+        "path": "books/basic-math/geometry/ch09-02b-lines-planes.md",
+        "heading": "3. Garis dan circle"
+      },
+      {
+        "path": "books/basic-math/geometry/ch09-02b-lines-planes.md",
+        "heading": "4. Ordinary equation untuk garis"
+      },
+      {
+        "path": "books/basic-math/geometry/ch09-02b-lines-planes.md",
+        "heading": "5. 3D dan nD: dot, norm, proyeksi"
+      },
+      {
+        "path": "books/basic-math/geometry/ch09-02b-lines-planes.md",
+        "heading": "6. Plane as one normal equation in R³"
+      },
+      {
+        "path": "books/basic-math/geometry/ch09-02b-lines-planes.md",
+        "heading": "7. Latihan"
+      },
+      {
+        "path": "books/basic-math/geometry/ch09-02b-lines-planes.md",
+        "heading": "8. Kunci latihan dan pembahasan"
+      },
+      {
+        "path": "books/basic-math/geometry/ch09-02b-lines-planes.md",
+        "heading": "9. Evaluasi mandiri"
+      },
+      {
+        "path": "books/basic-math/geometry/ch09-02b-lines-planes.md",
+        "heading": "10. Kunci evaluasi dan audit sumber"
+      }
+    ],
+    "audit": "R8 §§10.5–10.7 hlm. 312–320 (PDF 324–332 hingga Bab 11), R1 §§10.3–10.4 hlm. 236–247 (PDF 252–263, hlm. 248 kosong), dibaca utuh termasuk keluarga akhir. Garis parametrik, arah nonzero, determinant iff parallel dan proof unique intersection, reparametrization, intersep sumbu dan degenerasi, seluruh keluarga lintasan/perpotongan parameter terpisah dan 16 kombinasi empat garis dan empat lingkaran dengan pusat sembarang, diskriminan dan bukti cakram. Persamaan normal dua arah, titik dan segmen, slope dan kasus horizontal/vertikal, perpendicularity normal, 3D/nD dot SP1–4, proyeksi residual, norma/jarak, orthogonal independence, basis unit, persamaan bidang dan pasangan bidang. Perbaikan R1 p238 dan p242 berdasarkan substitusi; R8 p313 koefisien 7 diperiksa visual. 137 latihan,25 evaluasi,162 pembahasan,133 cek eksak formula dan identitas; tiga SVG orisinal."
+  },
+  "R8 10.7": {
+    "source_pages": "319–320",
+    "manuscript": [
+      {
+        "path": "books/basic-math/geometry/ch09-02b-lines-planes.md",
+        "heading": "1. Satu garis, dua representasi"
+      },
+      {
+        "path": "books/basic-math/geometry/ch09-02b-lines-planes.md",
+        "heading": "2. Intersep dan perpotongan"
+      },
+      {
+        "path": "books/basic-math/geometry/ch09-02b-lines-planes.md",
+        "heading": "3. Garis dan circle"
+      },
+      {
+        "path": "books/basic-math/geometry/ch09-02b-lines-planes.md",
+        "heading": "4. Ordinary equation untuk garis"
+      },
+      {
+        "path": "books/basic-math/geometry/ch09-02b-lines-planes.md",
+        "heading": "5. 3D dan nD: dot, norm, proyeksi"
+      },
+      {
+        "path": "books/basic-math/geometry/ch09-02b-lines-planes.md",
+        "heading": "6. Plane as one normal equation in R³"
+      },
+      {
+        "path": "books/basic-math/geometry/ch09-02b-lines-planes.md",
+        "heading": "7. Latihan"
+      },
+      {
+        "path": "books/basic-math/geometry/ch09-02b-lines-planes.md",
+        "heading": "8. Kunci latihan dan pembahasan"
+      },
+      {
+        "path": "books/basic-math/geometry/ch09-02b-lines-planes.md",
+        "heading": "9. Evaluasi mandiri"
+      },
+      {
+        "path": "books/basic-math/geometry/ch09-02b-lines-planes.md",
+        "heading": "10. Kunci evaluasi dan audit sumber"
+      }
+    ],
+    "audit": "R8 §§10.5–10.7 hlm. 312–320 (PDF 324–332 hingga Bab 11), R1 §§10.3–10.4 hlm. 236–247 (PDF 252–263, hlm. 248 kosong), dibaca utuh termasuk keluarga akhir. Garis parametrik, arah nonzero, determinant iff parallel dan proof unique intersection, reparametrization, intersep sumbu dan degenerasi, seluruh keluarga lintasan/perpotongan parameter terpisah dan 16 kombinasi empat garis dan empat lingkaran dengan pusat sembarang, diskriminan dan bukti cakram. Persamaan normal dua arah, titik dan segmen, slope dan kasus horizontal/vertikal, perpendicularity normal, 3D/nD dot SP1–4, proyeksi residual, norma/jarak, orthogonal independence, basis unit, persamaan bidang dan pasangan bidang. Perbaikan R1 p238 dan p242 berdasarkan substitusi; R8 p313 koefisien 7 diperiksa visual. 137 latihan,25 evaluasi,162 pembahasan,133 cek eksak formula dan identitas; tiga SVG orisinal."
+  },
+  "R1 10.3": {
+    "source_pages": "236–246",
+    "manuscript": [
+      {
+        "path": "books/basic-math/geometry/ch09-02b-lines-planes.md",
+        "heading": "1. Satu garis, dua representasi"
+      },
+      {
+        "path": "books/basic-math/geometry/ch09-02b-lines-planes.md",
+        "heading": "2. Intersep dan perpotongan"
+      },
+      {
+        "path": "books/basic-math/geometry/ch09-02b-lines-planes.md",
+        "heading": "3. Garis dan circle"
+      },
+      {
+        "path": "books/basic-math/geometry/ch09-02b-lines-planes.md",
+        "heading": "4. Ordinary equation untuk garis"
+      },
+      {
+        "path": "books/basic-math/geometry/ch09-02b-lines-planes.md",
+        "heading": "5. 3D dan nD: dot, norm, proyeksi"
+      },
+      {
+        "path": "books/basic-math/geometry/ch09-02b-lines-planes.md",
+        "heading": "6. Plane as one normal equation in R³"
+      },
+      {
+        "path": "books/basic-math/geometry/ch09-02b-lines-planes.md",
+        "heading": "7. Latihan"
+      },
+      {
+        "path": "books/basic-math/geometry/ch09-02b-lines-planes.md",
+        "heading": "8. Kunci latihan dan pembahasan"
+      },
+      {
+        "path": "books/basic-math/geometry/ch09-02b-lines-planes.md",
+        "heading": "9. Evaluasi mandiri"
+      },
+      {
+        "path": "books/basic-math/geometry/ch09-02b-lines-planes.md",
+        "heading": "10. Kunci evaluasi dan audit sumber"
+      }
+    ],
+    "audit": "R8 §§10.5–10.7 hlm. 312–320 (PDF 324–332 hingga Bab 11), R1 §§10.3–10.4 hlm. 236–247 (PDF 252–263, hlm. 248 kosong), dibaca utuh termasuk keluarga akhir. Garis parametrik, arah nonzero, determinant iff parallel dan proof unique intersection, reparametrization, intersep sumbu dan degenerasi, seluruh keluarga lintasan/perpotongan parameter terpisah dan 16 kombinasi empat garis dan empat lingkaran dengan pusat sembarang, diskriminan dan bukti cakram. Persamaan normal dua arah, titik dan segmen, slope dan kasus horizontal/vertikal, perpendicularity normal, 3D/nD dot SP1–4, proyeksi residual, norma/jarak, orthogonal independence, basis unit, persamaan bidang dan pasangan bidang. Perbaikan R1 p238 dan p242 berdasarkan substitusi; R8 p313 koefisien 7 diperiksa visual. 137 latihan,25 evaluasi,162 pembahasan,133 cek eksak formula dan identitas; tiga SVG orisinal."
+  },
+  "R1 10.4": {
+    "source_pages": "246–247",
+    "manuscript": [
+      {
+        "path": "books/basic-math/geometry/ch09-02b-lines-planes.md",
+        "heading": "1. Satu garis, dua representasi"
+      },
+      {
+        "path": "books/basic-math/geometry/ch09-02b-lines-planes.md",
+        "heading": "2. Intersep dan perpotongan"
+      },
+      {
+        "path": "books/basic-math/geometry/ch09-02b-lines-planes.md",
+        "heading": "3. Garis dan circle"
+      },
+      {
+        "path": "books/basic-math/geometry/ch09-02b-lines-planes.md",
+        "heading": "4. Ordinary equation untuk garis"
+      },
+      {
+        "path": "books/basic-math/geometry/ch09-02b-lines-planes.md",
+        "heading": "5. 3D dan nD: dot, norm, proyeksi"
+      },
+      {
+        "path": "books/basic-math/geometry/ch09-02b-lines-planes.md",
+        "heading": "6. Plane as one normal equation in R³"
+      },
+      {
+        "path": "books/basic-math/geometry/ch09-02b-lines-planes.md",
+        "heading": "7. Latihan"
+      },
+      {
+        "path": "books/basic-math/geometry/ch09-02b-lines-planes.md",
+        "heading": "8. Kunci latihan dan pembahasan"
+      },
+      {
+        "path": "books/basic-math/geometry/ch09-02b-lines-planes.md",
+        "heading": "9. Evaluasi mandiri"
+      },
+      {
+        "path": "books/basic-math/geometry/ch09-02b-lines-planes.md",
+        "heading": "10. Kunci evaluasi dan audit sumber"
+      }
+    ],
+    "audit": "R8 §§10.5–10.7 hlm. 312–320 (PDF 324–332 hingga Bab 11), R1 §§10.3–10.4 hlm. 236–247 (PDF 252–263, hlm. 248 kosong), dibaca utuh termasuk keluarga akhir. Garis parametrik, arah nonzero, determinant iff parallel dan proof unique intersection, reparametrization, intersep sumbu dan degenerasi, seluruh keluarga lintasan/perpotongan parameter terpisah dan 16 kombinasi empat garis dan empat lingkaran dengan pusat sembarang, diskriminan dan bukti cakram. Persamaan normal dua arah, titik dan segmen, slope dan kasus horizontal/vertikal, perpendicularity normal, 3D/nD dot SP1–4, proyeksi residual, norma/jarak, orthogonal independence, basis unit, persamaan bidang dan pasangan bidang. Perbaikan R1 p238 dan p242 berdasarkan substitusi; R8 p313 koefisien 7 diperiksa visual. 137 latihan,25 evaluasi,162 pembahasan,133 cek eksak formula dan identitas; tiga SVG orisinal."
   }
 }
