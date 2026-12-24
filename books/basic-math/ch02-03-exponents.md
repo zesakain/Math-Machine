@@ -614,4 +614,4 @@ Simbol $\triangle,\square,\star,\circ$ pada soal adalah indeks integer positif; 
 
 Target 17/20 dan nomor 9, 12, 15, 16 benar secara alasan. Jika dua kesalahan atau lebih berasal dari cakupan basis, kerjakan ulang §3 dan seluruh latihan ekspansi sebelum lanjut. Jika kesulitan menghitung pecahan campuran, ulangi §4 dan Bab 0.3. Jangan memulai hukum pangkat negatif sebelum bisa menjelaskan domain hasil bagi.
 
-**Cakupan:** R2 §2.5 dan §2.6 tercakup hingga jenis latihan review. Hukum pangkat dari pangkat/hasil kali/hasil bagi (R2 §2.7), perluasan integer negatif (R2 §3.7), notasi ilmiah (§3.8), seluruh akar/pangkat rasional dan persamaan pangkat (R1 Bab 3 §3) tetap terbuka pada installment berikut, meskipun beberapa sifat sudah diperkenalkan untuk alasan konseptual.
+**Cakupan:** R2 §2.5 dan §2.6 tercakup hingga jenis latihan review. Hukum pangkat dari pangkat/hasil kali/hasil bagi (R2 §2.7) dan perluasan integer negatif (R2 §3.7) dituntaskan pada [Bagian B](ch02-03b-integer-powers.md); notasi ilmiah (§3.8) serta seluruh akar/pangkat rasional dan persamaan pangkat (R1 Bab 3 §3) tetap terbuka pada installment berikut.

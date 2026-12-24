@@ -1210,5 +1210,77 @@
       }
     ],
     "audit": "Definisi ulang/pembuktian produk basis sama, koefisien dan multi-basis, beberapa faktor dan kelompok, simbol arbitrer sebagai indeks, hasil bagi eksponen pembilang lebih besar, semua tiga kasus selisih (negatif sebagai invers awal, aturan integer negatif dilanjutkan), definisi nol dan konsistensi, 0^0 tak didefinisikan, penyebut/basis nonnol dan domain bahkan faktor pembilang pangkat nol, hasil bagi produk majemuk basis kompleks, simbolis, review asli/distribusi, notasi dan operasi pecahan berpangkat. Latihan 33–72 dan evaluasi."
+  },
+  "R2 2.7": {
+    "source_pages": "R2 revisi 2009/PDF 2010, hlm. 88–96 (hingga sebelum §2.8, simbol arbitrer hlm. 95 diperiksa visual)",
+    "manuscript": [
+      {
+        "path": "books/basic-math/ch02-03b-integer-powers.md",
+        "heading": "2. Tiga hukum pangkat majemuk"
+      },
+      {
+        "path": "books/basic-math/ch02-03b-integer-powers.md",
+        "heading": "3. Memilih rute penyederhanaan yang sah"
+      },
+      {
+        "path": "books/basic-math/ch02-03b-integer-powers.md",
+        "heading": "5. Mengapa semua hukum integer tetap benar?"
+      },
+      {
+        "path": "books/basic-math/ch02-03b-integer-powers.md",
+        "heading": "8. Checklist metode"
+      },
+      {
+        "path": "books/basic-math/ch02-03b-integer-powers.md",
+        "heading": "9. Latihan bertingkat"
+      },
+      {
+        "path": "books/basic-math/ch02-03b-integer-powers.md",
+        "heading": "10. Pembahasan"
+      },
+      {
+        "path": "books/basic-math/ch02-03b-integer-powers.md",
+        "heading": "11. Evaluasi penguasaan tanpa kunci"
+      }
+    ],
+    "audit": "Seluruh tiga hukum pangkat majemuk untuk positif, perluasan nol dan negatif dengan syarat, pangkat dari pangkat, produk multi-basis, koefisien bulat/pecahan, kelompok dan basis polinomial, hasil bagi, dua rute penyederhanaan, pangkat luar nol termasuk basis pecahan, kombinasi hasil kali/hasil bagi berpangkat, format indeks simbolis/arbitrer, review tidak ada integer terkecil, distribusi, prioritas/pecahan, produk dan hasil bagi dengan nol. Latihan 1–4, 13–36, 94–97, evaluasi."
+  },
+  "R2 3.7": {
+    "source_pages": "R2 revisi 2009/PDF 2010, hlm. 153–162 (hlm. 163 awal §3.8; rumus hlm. 158–162 diperiksa visual)",
+    "manuscript": [
+      {
+        "path": "books/basic-math/ch02-03b-integer-powers.md",
+        "heading": "4. Eksponen negatif: kebalikan yang unik"
+      },
+      {
+        "path": "books/basic-math/ch02-03b-integer-powers.md",
+        "heading": "5. Mengapa semua hukum integer tetap benar?"
+      },
+      {
+        "path": "books/basic-math/ch02-03b-integer-powers.md",
+        "heading": "6. Memindahkan faktor tanpa mengubah nilai"
+      },
+      {
+        "path": "books/basic-math/ch02-03b-integer-powers.md",
+        "heading": "7. Evaluasi numerik berpangkat negatif"
+      },
+      {
+        "path": "books/basic-math/ch02-03b-integer-powers.md",
+        "heading": "8. Checklist metode"
+      },
+      {
+        "path": "books/basic-math/ch02-03b-integer-powers.md",
+        "heading": "9. Latihan bertingkat"
+      },
+      {
+        "path": "books/basic-math/ch02-03b-integer-powers.md",
+        "heading": "10. Pembahasan"
+      },
+      {
+        "path": "books/basic-math/ch02-03b-integer-powers.md",
+        "heading": "11. Evaluasi penguasaan tanpa kunci"
+      }
+    ],
+    "audit": "Invers unik untuk variabel/pangkat, larangan nol, derivasi definisi negatif, tanda basis vs indeks vs tanda luar dan negasi ganda, bukti lima hukum pangkat untuk integer, perpindahan faktor dua arah, format hanya positif dan tanpa penyebut, koefisien numerik dan berpangkat, basis kelompok polinomial, semua tanda pada produk/hasil bagi serta pangkat bersarang, pangkat luar nol termasuk invers pangkat nol, evaluasi numerik basis berbeda/negatif dan pecahan jumlah/selisih, review operasi tanda dan substitusi formula dua peubah. Latihan 5–12, 37–98, evaluasi."
   }
 }
