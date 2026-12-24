@@ -54,3 +54,11 @@ Bab 14.2 ditambahkan setelah perbaikan kualitas: 126 latihan, 25 evaluasi, 151 j
 Ditemukan masalah navigasi nyata pada HTML beranda lama: tautan menuju halaman situs telah diubah menjadi URL repo yang tidak ada (web/basic-math/index.md, web/curriculum.md, dst). Tautan beranda yang sudah berformat relatif situs dipertahankan, dengan regresi tautan seluruh lima domain, geometri, cakupan, kurikulum, referensi dan monolit.
 
 Catatan historis status yang sangat panjang dipindahkan tanpa menghapus teks ke `books/basic-math/AUDIT-HISTORY.md`. Ringkasan situs, peta dan halaman cakupan kini menunjukkan status terkini secara singkat; ledger per locator tetap menjadi bukti utama. Pemeriksaan build dan publikasi berikutnya diperlukan sebelum menyebut baseline final tervalidasi.
+
+## Verifikasi akhir naskah dan situs
+
+Commit 9fbfd710532c2bbca414984a45748f0fe9bacbab, workflow 51633810167: build/deploy PASS; perintah aktual `python tools/check_coverage.py --require-complete` mencatat 255/255 dan tidak gagal. Seluruh lima domain dan 90 bab terbukti dapat dibangun. 54.168 formula cocok pada sumber, chapter HTML dan monolit; 36.995 input TeX unik dikompilasi MathJax tanpa galat. Pemeriksaan live 90/90 HTTP 200, tepat 54.168 wrapper, nol TeX mentah dan nol dolar literal; monolit juga 54.168 wrapper tanpa cacat tersebut. Beranda publik memiliki tautan relatif yang benar ke seluruh domain, geometri, ledger, kurikulum, referensi dan monolit. Halaman cakupan menampilkan status 255.
+
+Verifikasi runtime nyata di Chrome publik Bab 14.2: 557 wrapper matematika, 557 container MathJax telah dirender, nol galat dan nol belum dirender. Namun tampilan Markdown mereset nomor daftar latihan tambahan 111–126 menjadi 1–16. Ekstensi sane_lists diaktifkan agar mulai daftar sesuai nomor naskah, dengan regresi dua daftar pertanyaan/pembahasan yang wajib mulai 111. Isi naskah dan locator tidak berubah.
+
+Penulisan Precalculus ditahan hingga pemilik meninjau hasil Basic Math. Ini merupakan kelengkapan bukti cakupan penulisan, bukan sertifikasi bahwa penguasaan pembaca atau setiap interpretasi matematis sempurna.

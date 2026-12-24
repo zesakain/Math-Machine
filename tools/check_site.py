@@ -86,3 +86,7 @@ home = (site / 'index.html').read_text(encoding='utf-8')
 for href in ('basic-math/', 'basic-math/geometry/', 'basic-math/coverage/', 'precalculus/', 'calculus-1/', 'linear-algebra/', 'calculus-2/', 'curriculum/', 'references/', 'book/'):
     assert f'href="{href}"' in home, f'Homepage link missing: {href}'
 assert 'github.com/zesakain/Math-Machine/blob/main/web/' not in home, 'Homepage link incorrectly rebased to repository web path'
+
+# Split exercise sections must preserve authored numbering, e.g. 111–126.
+determinants = (site / 'basic-math' / 'ch14-02-matrices-determinants' / 'index.html').read_text(encoding='utf-8')
+assert determinants.count('<ol start="111">') == 2, 'Question and solution lists must both start at 111'
