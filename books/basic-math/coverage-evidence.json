@@ -3740,5 +3740,55 @@
       }
     ],
     "audit": "R2 §8.6 hlm. 581–591 (PDF 589–599 hingga heading §8.7) dibaca utuh, jawaban hlm. 645–648; visual hlm. 582,584,589,648 (tanda, cakupan quotient dan grafik). Semua keluarga tambah/kurang denominator sama (juga bentuk faktor vs ekspansi), konstanta/monomial/multipeubah dan tiga pecahan, denominator berbeda monomial/pangkat, linear, satu faktor bagian denominator lain, dua trinomial berbagi faktor, kuadrat berulang, tiga denominator polinomial dan pangkat tinggi/koefisien, polinomial atau konstanta di kedua urutan, denominator beda tanda, reduksi dan numerator nol/domain, seluruh lima review termasuk grafik/produk/target numerator. Bukti distribusi dan bentuk silang, LCD versus produk denominator, preservasi domain merupakan pendalaman. Contoh 8.84 satu langkah salah tanda konstanta, 8.86 denominator akhir b−2 harus b+2, 8.87 prosa LCD kurang 4 menurut konvensi integer; diverifikasi visual, dikoreksi dari identitas. 128 latihan,25 evaluasi,153 pembahasan;104 identitas dan 104 domain eksak,312 substitusi mentah input sah,30 cek tambahan formula manual dengan SymPy, tinjauan konsep dan domain multipeubah; delapan bentuk berpembagi bersama diberi bentuk rendah."
+  },
+  "R2 8.9": {
+    "source_pages": "R2 Ellis–Burzynski 2009/PDF 2010 §8.9 hlm. 610–618 (PDF 618–626), jawaban hlm. 650–652; visual 613,616–617",
+    "manuscript": [
+      {
+        "path": "books/basic-math/ch04-01e-complex-fractions.md",
+        "heading": "1. Pecahan sederhana versus pecahan bertingkat"
+      },
+      {
+        "path": "books/basic-math/ch04-01e-complex-fractions.md",
+        "heading": "2. Metode gabungkan–bagi (combine-divide)"
+      },
+      {
+        "path": "books/basic-math/ch04-01e-complex-fractions.md",
+        "heading": "3. Metode LCD–kali–reduksi"
+      },
+      {
+        "path": "books/basic-math/ch04-01e-complex-fractions.md",
+        "heading": "4. Pecahan bertingkat, invers dan faktor yang tampak sama"
+      },
+      {
+        "path": "books/basic-math/ch04-01e-complex-fractions.md",
+        "heading": "5. Dua model sumber: listrik dan relativitas"
+      },
+      {
+        "path": "books/basic-math/ch04-01e-complex-fractions.md",
+        "heading": "6. Lima review dan audit editorial"
+      },
+      {
+        "path": "books/basic-math/ch04-01e-complex-fractions.md",
+        "heading": "7. Latihan bertingkat (90 soal)"
+      },
+      {
+        "path": "books/basic-math/ch04-01e-complex-fractions.md",
+        "heading": "8. Pembahasan latihan"
+      },
+      {
+        "path": "books/basic-math/ch04-01e-complex-fractions.md",
+        "heading": "9. Evaluasi penguasaan (20 soal)"
+      },
+      {
+        "path": "books/basic-math/ch04-01e-complex-fractions.md",
+        "heading": "10. Pembahasan evaluasi (buka sesudah selesai)"
+      },
+      {
+        "path": "books/basic-math/ch04-01e-complex-fractions.md",
+        "heading": "11. Remediasi dan arah berikutnya"
+      }
+    ],
+    "audit": "R2 §8.9 hlm. 610–618 (PDF 618–626 hingga heading §8.10) dibaca utuh, jawaban hlm. 650–652; visual hlm. 613,616–617 (cakupan quotient ganda/nested dan model). Definisi pecahan sederhana vs kompleks, dua metode gabungkan–bagi dan LCD–kali–reduksi dengan bukti ekuivalensi serta latihan kedua metode pada persoalan sama, semua keluarga angka/monomial/multipeubah/jumlah/selisih/denominator linier/kuadrat dan kelompok berbeda, satu bagian sudah quotient, dua atau tiga suku tiap bagian, nested reciprocal dalam pecahan tingkat tiga, domain rekursif dan pembagi utama nonnol, dua model resistor paralel dan komposisi kecepatan relativistik kolinear dengan domain fisik, lima review termasuk persamaan rasional/laju sebagai jembatan. Contoh 8.111 pada langkah pembagian mencetak denominator −1 alih-alih +1; benar dari gabungan. Pernyataan relativitas sumber yang hanya berlaku dekat c diperjelas: model valid kolinear subluminal, penjumlahan biasa pendekatan saat kecil dibanding c. 90 latihan,20 evaluasi,110 pembahasan;109 identitas eksak,327 substitusi mentah pada input sah,83 himpunan domain real eksak; konsep, dua metode, domain multipeubah dan unit diperiksa."
   }
 }
