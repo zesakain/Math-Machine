@@ -6,7 +6,9 @@
 
 Persamaan $ax^2+bx+c=0$ meminta nilai $x$. Persamaan dua peubah 
 
-$$y=ax^2+bx+c,\quad a\ne0,$$
+```math
+y=ax^2+bx+c,\quad a\ne0,
+```
 
 menetapkan seluruh pasangan $(x,y)$ yang memenuhi relasi. **Graph** (grafik) terkait Yunani *graphein*, menulis atau menggambar. Grafik matematis adalah kumpulan titik, bukan hanya kurva yang tinta atau pikselnya terlihat. **Parabola** dari Yunani *parabolē*, pembandingan atau penerapan; sekarang nama kurva keluarga kuadrat ini. Definisi geometri fokus dan direktriks menyusul di geometri analitik. **Vertex** (titik puncak), dari Latin *vertex*, puncak atau putaran; titik minimum untuk bukaan atas atau maksimum untuk bukaan bawah. **Axis** (sumbu), dari Latin *axis*, poros.
 
@@ -48,12 +50,16 @@ Pergeseran fraksi juga sama, misal $x^2+3/2$ memberi puncak $(0,3/2)$, bukan $x=
 
 Dari identitas melengkapkan kuadrat:
 
-$$ax^2+bx+c=a\left(x+\frac b{2a}\right)^2+c-\frac{b^2}{4a}
-=a(x-h)^2+k,$$
+```math
+ax^2+bx+c=a\left(x+\frac b{2a}\right)^2+c-\frac{b^2}{4a}
+=a(x-h)^2+k,
+```
 
 dengan
 
-$$h=-\frac b{2a},\qquad k=c-\frac{b^2}{4a}=-\frac{\Delta}{4a}.$$
+```math
+h=-\frac b{2a},\qquad k=c-\frac{b^2}{4a}=-\frac{\Delta}{4a}.
+```
 
 Bukti: perluas $a(x-h)^2+k=ax^2-2ahx+ah^2+k$, cocokkan $-2ah=b$ dan $ah^2+k=c$.
 

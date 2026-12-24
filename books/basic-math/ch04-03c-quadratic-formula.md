@@ -20,23 +20,33 @@ Jika setelah penggabungan $a=0$, bukan persamaan kuadrat; gunakan metode linear 
 
 Mulai $ax^2+bx+c=0$; kurangi $c$, lalu bagi $a\ne0$:
 
-$$x^2+\frac ba x=-\frac ca.$$
+```math
+x^2+\frac ba x=-\frac ca.
+```
 
 Setengah koefisien linear adalah $b/(2a)$; kuadratkan dan tambahkan ke **kedua** ruas.
 
-$$x^2+\frac ba x+\frac{b^2}{4a^2}=-\frac ca+\frac{b^2}{4a^2}.$$
+```math
+x^2+\frac ba x+\frac{b^2}{4a^2}=-\frac ca+\frac{b^2}{4a^2}.
+```
 
 Maka
 
-$$\left(x+\frac b{2a}\right)^2=\frac{b^2-4ac}{4a^2}.$$
+```math
+\left(x+\frac b{2a}\right)^2=\frac{b^2-4ac}{4a^2}.
+```
 
 Setiap langkah ekuivalen. Denominator $4a^2>0$. Jika pembilang negatif, ruas kanan negatif dan tidak ada real yang memenuhi. Jika pembilang nonnegatif, kita boleh mengambil kedua cabang. Hati-hati: $\sqrt{4a^2}=2|a|$, bukan $2a$ ketika $a<0$, dan bukan akar utama dengan dua tanda. Karena tanda $\pm$ luar menghasilkan satu himpunan dua cabang, mengganti $2|a|$ oleh $2a$ hanya menukar label cabang jika $a<0$; himpunannya sama. Untuk menghindari kebingungan, kalikan persamaan kuadrat di atas oleh $4a^2$ sebelum mengekstrak:
 
-$$ (2ax+b)^2=b^2-4ac.$$
+```math
+(2ax+b)^2=b^2-4ac.
+```
 
 Jika kanan nonnegatif, $2ax+b=\pm\sqrt{b^2-4ac}$, sehingga
 
-$$\boxed{x=\frac{-b\pm\sqrt{b^2-4ac}}{2a}.}$$
+```math
+\boxed{x=\frac{-b\pm\sqrt{b^2-4ac}}{2a}.}
+```
 
 Ini **quadratic formula** (rumus umum kuadrat). Kata *formula* dari Latin *formula*, bentuk kecil atau aturan bentuk. Formula bukan mantra; keluar dari sebuah rantai kesetaraan, sehingga tidak hanya menghasilkan kandidat tetapi membuktikan semua solusi.
 
@@ -48,7 +58,9 @@ Sumber R1 hlm. 86 menuliskan denominator $2a$ saat mengekstrak; syarat $a<0$ dit
 
 Definisikan
 
-$$\Delta=b^2-4ac.$$
+```math
+\Delta=b^2-4ac.
+```
 
 **Discriminant** (diskriminan) dari Latin *discriminare*, membedakan; ia membedakan kasus banyaknya akar. **Delta** adalah huruf Yunani $\Delta$; di sini ia simbol untuk besaran tertentu, bukan perubahan waktu atau selisih otomatis.
 
@@ -72,7 +84,9 @@ $6x^2+7x-3=0$: $a=6,b=7,c=-3$. Hitung $\Delta=49+72=121$; $\sqrt{121}=11$. Maka 
 
 $10x^2-4x-1=0$. $\Delta=(-4)^2-4(10)(-1)=56$. Maka
 
-$$x=\frac{4\pm\sqrt{56}}{20}=\frac{4\pm2\sqrt{14}}{20}=\frac{2\pm\sqrt{14}}{10}.$$
+```math
+x=\frac{4\pm\sqrt{56}}{20}=\frac{4\pm2\sqrt{14}}{20}=\frac{2\pm\sqrt{14}}{10}.
+```
 
 Boleh membagi 2 karena **seluruh numerator** mempunyai faktor 2. Tidak boleh membagi hanya suku 4 dan denominator lalu membiarkan radikal tetap. Untuk cek eksak, $2ax+b=20x-4=\pm2\sqrt{14}$, kuadratnya 56, sehingga polinomial nol sesuai identitas §2.
 
@@ -113,8 +127,13 @@ Tujuan R1 Bab 4 juga meminta nilai akar dalam sistem yang lebih besar ketika dis
 
 Definisikan bilangan kompleks (*complex*, dari Latin *complexus*, terjalin) sebagai pasangan real $(u,v)$, biasa ditulis $u+vi$. Di sini $i=(0,1)$, real $u=(u,0)$; operasi disepakati:
 
-$$(u+vi)+(s+ti)=(u+s)+(v+t)i,$$
-$$(u+vi)(s+ti)=(us-vt)+(ut+vs)i.$$
+```math
+(u+vi)+(s+ti)=(u+s)+(v+t)i,
+```
+
+```math
+(u+vi)(s+ti)=(us-vt)+(ut+vs)i.
+```
 
 Dengan definisi tersebut, $i^2=-1$. Ini sistem formal yang konsisten; bukan klaim ada bilangan real dengan kuadrat negatif. Untuk bilangan kompleks nonnol, $(u+vi)(u-vi)=u^2+v^2>0$, sehingga invers ada: $(u-vi)/(u^2+v^2)$. Karena invers nonnol ada, sifat faktor nol tetap berlaku. 
 
@@ -122,7 +141,9 @@ Dengan definisi tersebut, $i^2=-1$. Ini sistem formal yang konsisten; bukan klai
 
 Jika $\Delta<0$, persamaan $(2ax+b)^2=\Delta$ memberi $2ax+b=\pm i\sqrt{-\Delta}$, maka
 
-$$x=\frac{-b\pm i\sqrt{-\Delta}}{2a}.$$
+```math
+x=\frac{-b\pm i\sqrt{-\Delta}}{2a}.
+```
 
 Contoh $x^2-6x+13=0$: $\Delta=36-52=-16$, solusi kompleks $(6\pm4i)/2=3\pm2i$. Cek $(3+2i)^2-6(3+2i)+13=(5+12i)-(18+12i)+13=0$; konjugat sama. **Conjugate** (konjugat) dari Latin *conjugare*, memasangkan, di kompleks berarti $u-vi$ untuk $u+vi$. Jika koefisien real, dua akar kompleks nonreal selalu berpasangan konjugat karena bentuk formula.
 

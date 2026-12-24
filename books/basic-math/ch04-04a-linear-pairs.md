@@ -22,7 +22,9 @@ Contoh $3x-5y+4=0$, diberi $x=-2$. Substitusi $-6-5y+4=0$, jadi $-5y=2$, $y=-2/5
 
 ### 2.1 Kelompok, pecahan, dan simbol arbitrer
 
-$$\frac34y+\frac25x=1,\quad x=-5.$$
+```math
+\frac34y+\frac25x=1,\quad x=-5.
+```
 
 Maka $\frac34y-2=1$, $\frac34y=3$, $y=4$. Cek $3-2=1$. 
 
@@ -40,13 +42,17 @@ Contoh didaktik soal tanpa nilai yang disediakan: „$y-x=2$, jika $x=$ ...” t
 
 Bentuk umum
 
-$$Ax+By=C,$$
+```math
+Ax+By=C,
+```
 
 dengan $A,B,C$ real dan $A,B$ tidak keduanya nol untuk sebuah persamaan linear dua peubah efektif.
 
 Jika $B\ne0$, setiap $r\in\mathbb R$ menghasilkan pasangan
 
-$$(x,y)=\left(r,\frac{C-Ar}{B}\right).$$
+```math
+(x,y)=\left(r,\frac{C-Ar}{B}\right).
+```
 
 Substitusi memberi $Ar+B(C-Ar)/B=C$; sebaliknya setiap solusi memiliki $y$ seperti itu dari operasi ekuivalen. Ini bukti seluruh solusi, bukan sekadar contoh. Jika $A\ne0$, kita juga dapat memakai $y=s$ bebas dan $x=(C-Bs)/A$.
 

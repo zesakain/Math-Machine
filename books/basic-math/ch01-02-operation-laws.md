@@ -222,11 +222,13 @@ Perbedaannya dengan komutativitas penting. Komutativitas menukar urutan. Asosiat
 Ambil angka 2, 3, dan 8.
 
 Pengelompokan pertama:
+
 ```math
 (2+3)+8=5+8=13.
 ```
 
 Pengelompokan kedua:
+
 ```math
 2+(3+8)=2+11=13.
 ```
@@ -1139,18 +1141,69 @@ Mulai aksioma addition: closure, associativity (a+b)+c=a+(b+c), commutativity a+
 N3. Jika a+b=0, maka tambahkan (−a) di kedua ruas: (−a)+(a+b)=(−a)+0 ⇒ ((−a)+a)+b=−a ⇒ b=−a. Dengan menukar a,b, diperoleh a=−b. Jadi additive inverse tunggal. N4: dari a+(−a)=0, N3 memberi a=−(−a) untuk setiap a, tidak mengharuskan a positive. Jika unary minus diterapkan k kali, N4 pasangan berurutan saling membatalkan; k genap hasil a, k ganjil −a (k nonnegative integer).
 
 Subtraction didefinisikan a−b=a+(−b). Maka
-$$(a+b)+((-a)+(-b))=(a+(-a))+(b+(-b))=0+0=0.$$
+
+```math
+(a+b)+((-a)+(-b))=(a+(-a))+(b+(-b))=0+0=0.
+```
+
 N3 applied to a+b dan (−a)+(−b) memberi N5:
-$$-(a+b)=(-a)+(-b)=-a-b.$$
+
+```math
+-(a+b)=(-a)+(-b)=-a-b.
+```
+
 Perluasan ke tiga: −(a+b+c)=−((a+b)+c)=−(a+b)−c=−a−b−c. Untuk minus:
-$$-(a-b)=-(a+(-b))=-a+(-(-b))=-a+b=b-a.$$
-Demikian −(a−b−c)=−a+b+c. Penurunan ini hanya menggunakan N1–N5 dan aturan addition, tidak memakai distributif atau multiplication by −1.
 
-Jika a,b negatif, ada m,n positif dengan a=−m,b=−n; maka a+b=−(m+n) via N5; karena m+n positif, lawannya negatif. Bukti bahwa a+b positif ketika a,b positive diambil sebagai aksioma positivity integer/urutan, bukan dari contoh semata. Untuk campur tanda belum ada klaim selalu positive/negative; bandingkan magnitude: 8+(−10)=−2, 10+(−8)=2, 8+(−8)=0.
+```math
+-(a-b)=-(a+(-b))=-a+(-(-b))=-a+b=b-a.
+```
 
-Rearrange signed terms: (a−b)+(c−d)=a+(−b)+c+(−d). Setelah diubah menjadi penjumlahan empat suku, boleh rebracket / swap dengan assoc/comm; misalnya (a+c)−(b+d); (a−d)+(c−b); −(b+d)+(a+c); −(b+d)−(−a−c). Untuk nested differences, (x−y)−(z−w) = x−y−z+w = (x+w)−y−z = (x−z)+(w−y). Source p13 exercise9 sebenarnya x+w (verified visual; OCR may misread z). Ini bukan komutatif pengurangan; tanda negative melekat pada setiap operand converted into addition. R1 menuliskan aturan solve a+b=c ⇒ a=c−b dan b=c−a; subtract the same term both sides via adding opposite. Dari a−b=c ⇒ a=c+b,b=a−c. 
+Demikian pula, $-(a-b-c)=-a+b+c$. Penurunan ini hanya menggunakan N1–N5 dan aturan penjumlahan, bukan sifat distributif terhadap perkalian atau perkalian dengan $-1$.
 
-Cancellation: a+b=a+c ⇒ (−a)+(a+b)=(−a)+(a+c) ⇒ b=c. Jika a+b=a, rewrite a=a+0, cancellation ⇒ b=0. Ini tidak membutuhkan a≠0, berbeda dari multiplicative cancellation. 
+Jika $a,b$ negatif, ada bilangan positif $m,n$ sehingga $a=-m$ dan $b=-n$.
+
+Menurut N5,
+
+$a+b=-m-n=-(m+n).$
+
+Jumlah $m+n$ positif, sehingga lawannya negatif. Kepositifan jumlah dua bilangan bulat positif adalah dasar dari aturan urutan, bukan kesimpulan yang diperoleh hanya dari beberapa contoh.
+
+Jika tandanya berbeda, hasil tidak selalu positif atau negatif. Bandingkan nilai mutlaknya:
+
+- $8+(-10)=-2$.
+- $10+(-8)=2$.
+- $8+(-8)=0$.
+
+Susun ulang suku bertanda dengan mengubah pengurangan menjadi penjumlahan lawan.
+
+$(a-b)+(c-d)=a+(-b)+c+(-d).$
+
+Kini kita boleh menukar dan mengelompokkan keempat suku melalui sifat asosiatif dan komutatif penjumlahan. Beberapa bentuk ekuivalennya ialah:
+
+- $(a+c)-(b+d)$
+- $(a-d)+(c-b)$
+- $-(b+d)+(a+c)$
+- $-(b+d)-(-a-c)$
+
+Untuk pengurangan bertingkat, ubah tanda setiap suku yang ada di dalam kurung kedua, lalu susun ulang.
+
+$(x-y)-(z-w)=x-y-z+w$
+
+$=(x+w)-y-z=(x-z)+(w-y).$
+
+Tanda negatif melekat pada setiap operand yang telah diubah menjadi suku penjumlahan. Ini bukan sifat komutatif pengurangan. Pada R1 hlm. 13 latihan 9, hasil pengelompokan menggunakan $x+w$, sesuai pemeriksaan visual.
+
+Untuk menyelesaikan $a+b=c$, tambahkan lawan $b$ pada kedua ruas untuk memperoleh $a=c-b$. Jika kita menambah lawan $a$, kita memperoleh $b=c-a$.
+
+Dengan cara serupa, dari $a-b=c$ diperoleh $a=c+b$ dan $b=a-c$.
+
+**Pencoretan pada penjumlahan.** Jika $a+b=a+c$, tambahkan lawan $a$ pada kedua ruas.
+
+$(-a)+(a+b)=(-a)+(a+c)$
+
+$b=c.$
+
+Jika $a+b=a$, tulis $a=a+0$. Dengan pencoretan, diperoleh $b=0$. Pencoretan penjumlahan ini tidak memerlukan $a\ne0$, berbeda dari pencoretan perkalian.
 
 ### Latihan derivasi tambahan (orisinal)
 

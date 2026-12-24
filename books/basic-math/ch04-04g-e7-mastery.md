@@ -18,27 +18,27 @@ Kompetensi berarti kemampuan melakukan secara mandiri, bukan hanya mengingat kat
 
 ## 2. Ringkasan terintegrasi: dari simbol ke objek geometris
 
-Grafik adalah representasi geometris seluruh solusi dalam **ruang acuan yang disebutkan**. Pada garis bilangan, solusi \(3x=6\) adalah titik 2; pada bidang dengan peubah \(x,y\), persamaan \(3x=6\) memberi \(\{(2,t):t\in\mathbb R\}\), garis. Jangan mengacaukan dimensi ruang koordinat dengan dimensi himpunan solusi. Dalam \(\mathbb R^n\), ada \(n\) komponen koordinat; sumbu tegak lurus biasa merupakan pilihan sistem Kartesius, bukan satu-satunya sistem. Dalam tiga koordinat, \(x+y+z=1\) adalah bidang, bukan garis. Dalam empat koordinat, \(x+2y-3z+4w=5\) memakai empat bilangan bebas sebelum syarat diterapkan; tidak perlu menganggap gambar empat-dimensi atau spekulasi fisika sebagai fakta.
+Grafik adalah representasi geometris seluruh solusi dalam **ruang acuan yang disebutkan**. Pada garis bilangan, solusi $3x=6$ adalah titik 2; pada bidang dengan peubah $x,y$, persamaan $3x=6$ memberi $\{(2,t):t\in\mathbb R\}$, garis. Jangan mengacaukan dimensi ruang koordinat dengan dimensi himpunan solusi. Dalam $\mathbb R^n$, ada $n$ komponen koordinat; sumbu tegak lurus biasa merupakan pilihan sistem Kartesius, bukan satu-satunya sistem. Dalam tiga koordinat, $x+y+z=1$ adalah bidang, bukan garis. Dalam empat koordinat, $x+2y-3z+4w=5$ memakai empat bilangan bebas sebelum syarat diterapkan; tidak perlu menganggap gambar empat-dimensi atau spekulasi fisika sebagai fakta.
 
 | Pertanyaan | Data | Alat yang sesuai | Syarat |
 |---|---|---|---|
 | Grafik satu peubah? | Persamaan/pertidaksamaan | Isolasi peubah dan garis bilangan | balik tanda saat bagi negatif |
 | Koordinat? | Titik, skala | absis lalu ordinat | tanda arah dan sumbu |
-| Garis dua peubah? | \(Ax+By=C\) | Dua titik berbeda | \((A,B)\ne(0,0)\) |
-| Intersep? | Bentuk umum | set \(y=0\), set \(x=0\) | hati-hati bila asal sama |
-| Slope? | Dua titik | \(\Delta y/\Delta x\) | \(\Delta x\ne0\) |
-| Grafik slope-intercept? | \(y=mx+b\) | titik \((0,b)\) dan langkah | hanya nonvertikal |
-| Persamaan? | \(m,P\) | \(y-y_0=m(x-x_0)\) | \(m\) real |
+| Garis dua peubah? | $Ax+By=C$ | Dua titik berbeda | $(A,B)\ne(0,0)$ |
+| Intersep? | Bentuk umum | set $y=0$, set $x=0$ | hati-hati bila asal sama |
+| Slope? | Dua titik | $\Delta y/\Delta x$ | $\Delta x\ne0$ |
+| Grafik slope-intercept? | $y=mx+b$ | titik $(0,b)$ dan langkah | hanya nonvertikal |
+| Persamaan? | $m,P$ | $y-y_0=m(x-x_0)$ | $m$ real |
 | Persamaan? | Dua titik berbeda | slope atau bentuk tanpa pembagian | cek vertikal |
 | Pertidaksamaan bidang? | empat tanda | batas dan titik uji | titik uji di luar batas |
 
 ### Jalur alasan, bukan hafalan
 
-Ambil \(4x-3y=12\). Isolasi \(y=4x/3-4\). Intersep-\(x\) \((3,0)\), intersep-\(y\) \((0,-4)\), slope \(4/3\). Berangkat dari \((0,-4)\), naik 4 dan ke kanan 3 untuk sampai \((3,0)\). Dari dua titik, slope \([0-(-4)]/(3-0)=4/3\). Bentuk titik-slope dengan \((3,0)\) memberi \(y=4(x-3)/3=4x/3-4\), kembali ke awal. Ubah tanda \(=\) menjadi \(\le\): \(4x-3y\le12\) berarti \(y\ge4x/3-4\), sebab bagi negatif membalik tanda; batas solid dan sisi atas. Asal lulus karena \(0\le12\). Titik \((0,-5)\) gagal. Tiga representasi (simbol, titik, gambar) saling memeriksa.
+Ambil $4x-3y=12$. Isolasi $y=4x/3-4$. Intersep-$x$ $(3,0)$, intersep-$y$ $(0,-4)$, slope $4/3$. Berangkat dari $(0,-4)$, naik 4 dan ke kanan 3 untuk sampai $(3,0)$. Dari dua titik, slope $[0-(-4)]/(3-0)=4/3$. Bentuk titik-slope dengan $(3,0)$ memberi $y=4(x-3)/3=4x/3-4$, kembali ke awal. Ubah tanda $=$ menjadi $\le$: $4x-3y\le12$ berarti $y\ge4x/3-4$, sebab bagi negatif membalik tanda; batas solid dan sisi atas. Asal lulus karena $0\le12$. Titik $(0,-5)$ gagal. Tiga representasi (simbol, titik, gambar) saling memeriksa.
 
 ### Ujung interval dan kasus degenerat
 
-\(-5\le2x+1<7\) memberi \(-3\le x<3\), ujung kiri tertutup dan kanan terbuka. Jika tanda pertidaksamaan ganda tidak searah setelah membagi negatif, tulis ulang secara berurutan. Misalnya \(-4<-2y\le6\) memberi \(2>y\ge-3\), ditulis \(-3\le y<2\). Garis mendatar \(y=5\) punya slope 0 dan garis vertikal \(x=5\) tidak mempunyai slope real. Garis berbeda sejajar nonvertikal memiliki slope sama tetapi intersep berbeda. Grafik \(0x+0y=0\) seluruh bidang; \(0x+0y=1\) kosong. Dengan pertidaksamaan, cukup periksa perbandingan bilangan konstan. Titik identik tidak menentukan satu garis.
+$-5\le2x+1<7$ memberi $-3\le x<3$, ujung kiri tertutup dan kanan terbuka. Jika tanda pertidaksamaan ganda tidak searah setelah membagi negatif, tulis ulang secara berurutan. Misalnya $-4<-2y\le6$ memberi $2>y\ge-3$, ditulis $-3\le y<2$. Garis mendatar $y=5$ punya slope 0 dan garis vertikal $x=5$ tidak mempunyai slope real. Garis berbeda sejajar nonvertikal memiliki slope sama tetapi intersep berbeda. Grafik $0x+0y=0$ seluruh bidang; $0x+0y=1$ kosong. Dengan pertidaksamaan, cukup periksa perbandingan bilangan konstan. Titik identik tidak menentukan satu garis.
 
 ### Uji gambar balik
 
@@ -207,14 +207,14 @@ Latihan dibagi dari satu peubah hingga daerah dua peubah. Persamaan satu peubah 
 14. **L14.** Isolasi: $y>5$. Ujung terbuka, sinar kanan.
 15. **L15.** Isolasi: $a\ge-5$. Ujung tertutup, sinar kanan.
 16. **L16.** Isolasi: $c\ge\frac{5}{2}$. Ujung tertutup, sinar kanan.
-17. **L17.** $-5\lex<6$; kiri tertutup, kanan terbuka.
-18. **L18.** $-3\ley<\frac{5}{2}$; kiri tertutup, kanan terbuka.
-19. **L19.** $\frac{-5}{3}\lex<2$; kiri tertutup, kanan terbuka.
-20. **L20.** $\frac{-3}{2}\ley<\frac{5}{4}$; kiri tertutup, kanan terbuka.
-21. **L21.** $-5\lex<6$; kiri tertutup, kanan terbuka.
-22. **L22.** $-3\ley<\frac{5}{2}$; kiri tertutup, kanan terbuka.
-23. **L23.** $\frac{-5}{3}\lex<2$; kiri tertutup, kanan terbuka.
-24. **L24.** $\frac{-3}{2}\ley<\frac{5}{4}$; kiri tertutup, kanan terbuka.
+17. **L17.** $-5\le x<6$; kiri tertutup, kanan terbuka.
+18. **L18.** $-3\le y<\frac{5}{2}$; kiri tertutup, kanan terbuka.
+19. **L19.** $\frac{-5}{3}\le x<2$; kiri tertutup, kanan terbuka.
+20. **L20.** $\frac{-3}{2}\le y<\frac{5}{4}$; kiri tertutup, kanan terbuka.
+21. **L21.** $-5\le x<6$; kiri tertutup, kanan terbuka.
+22. **L22.** $-3\le y<\frac{5}{2}$; kiri tertutup, kanan terbuka.
+23. **L23.** $\frac{-5}{3}\le x<2$; kiri tertutup, kanan terbuka.
+24. **L24.** $\frac{-3}{2}\le y<\frac{5}{4}$; kiri tertutup, kanan terbuka.
 25. **L25.** I, III, sumbu-y positif, sumbu-x positif, IV; titik pecahan 3/4 satuan di bawah sumbu-x.
 26. **L26.** (2,1); (-3,4); (0,-2); (-2,-3); (4,0); (1,-2/3)
 27. **L27.** $y=0$; Tiga titik cek $(0,0)$, $(1,0)$, $(-1,0)$.
@@ -359,7 +359,7 @@ Latihan dibagi dari satu peubah hingga daerah dua peubah. Persamaan satu peubah 
 ## 7. Pembahasan evaluasi (buka sesudah selesai)
 
 1. **U1.** Isolasi: $x<2$. Ujung terbuka, sinar kiri.
-2. **U2.** $-1\lex<6$; kiri tertutup, kanan terbuka.
+2. **U2.** $-1\le x<6$; kiri tertutup, kanan terbuka.
 3. **U3.** II, IV, sumbu-y positif, III.
 4. **U4.** (-3,4), (-2,-3), (1,-2/3)
 5. **U5.** Garis miring.

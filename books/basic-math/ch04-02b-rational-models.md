@@ -32,7 +32,9 @@ Untuk target umum $c/d$ ($d\ne0$), $(a+k)/(b+k)=c/d$ mengarah ke $(d-c)k=bc-da$.
 
 Setengah bilangan ditambah tiga kali kebalikannya sama dengan $7/2$. Definisikan $x\ne0$:
 
-$$\frac x2+\frac3x=\frac72.$$
+```math
+\frac x2+\frac3x=\frac72.
+```
 
 Kalikan $2x$: $x^2+6=7x$, $(x-1)(x-6)=0$. Cek $1/2+3=7/2$ dan $6/2+3/6=7/2$. Dua jawaban. Jika model bilangan negatif juga diizinkan, jangan menolak berdasarkan tanda saja. Contoh $\frac{x}{3}+\frac3x=-2$ memberi $(x+3)^2=0$, hanya $-3$. Sebaliknya $x+1/x=0$ tak punya solusi real. Kesalahan umum adalah mengganti kata „kali kebalikan” menjadi $1/(3x)$ alih-alih $3/x$.
 
@@ -59,7 +61,9 @@ Tangki mulai kosong dengan volume akhir 1 tangki. Inlet mampu mengisi sendiri da
 
 Untuk $a,b>0$ dengan inlet waktu $a$, outlet $b$, waktu pengisian bersih
 
-$$t=\frac{ab}{b-a}\quad\text{hanya jika }b>a.$$
+```math
+t=\frac{ab}{b-a}\quad\text{hanya jika }b>a.
+```
 
 Jika $b=a$ laju nol. Jika $b<a$ laju negatif. Pembatas ini berasal dari arah aliran dan domain fisik, bukan hanya dari larangan denominator nol. Untuk dua outlet dan satu inlet, jumlahkan semua laju dengan tanda. Misal inlet 8 jam dan dua outlet 24 serta 48 jam: $1/8-1/24-1/48=1/16$, jadi 16 jam. Jika inlet 6 jam dan dua outlet masing-masing 10 jam, bersih $-1/30$, tak bisa terisi. Tiga outlet juga sama: inlet 3 jam, outlet 12,15,20 jam, bersih $1/3-1/12-1/15-1/20=2/15$, waktu $15/2$ jam.
 
@@ -71,7 +75,9 @@ Catatan fisik: laju aliran asli bisa berubah dengan tinggi air dan tekanan. Ini 
 
 A memerlukan 5 jam lebih lama daripada B; bersama pekerjaan selesai dalam 6 jam. Tetapkan waktu B $x>0$; A $x+5>0$. 
 
-$$\frac1x+\frac1{x+5}=\frac16.$$
+```math
+\frac1x+\frac1{x+5}=\frac16.
+```
 
 Domain aljabar $x\ne0,-5$, domain model $x>0$. Kalikan $6x(x+5)$:
 $6(x+5)+6x=x(x+5)$, jadi $x^2-7x-30=(x-10)(x+3)=0$. Kandidat 10 dan −3. Keduanya memenuhi aljabar, tetapi −3 tidak bermakna sebagai waktu positif. Jawaban B 10 jam, A 15 jam; cek $1/10+1/15=1/6$.
@@ -98,7 +104,9 @@ Misal $T=0.03$ N/m dan $r=0.02$ m, gelembung ideal memberi $4(0.03)/0.02=6$ Pa. 
 
 **Focal** (fokal) dari Latin *focus*, perapian/titik tempat cahaya berkumpul; **focal length** panjang fokus. Model ideal lensa tipis dalam konvensi tanda yang kita batasi ke objek nyata, bayangan nyata dan lensa konvergen:
 
-$$\frac1p+\frac1q=\frac1f,\quad p,q,f>0.$$
+```math
+\frac1p+\frac1q=\frac1f,\quad p,q,f>0.
+```
 
 Diagram skematis: objek — jarak $p$ — lensa — jarak $q$ — bayangan. Hubungan ini tidak menyatakan jarak optis lengkap untuk setiap lensa; pilihan tanda lain diperlukan untuk bayangan maya.
 

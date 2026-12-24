@@ -8,7 +8,7 @@
 |---|---|---|
 | Pemetaan | Kiasan peta. | f:S→T, setiap x∈S memiliki tepat satu nilai f(x)∈T. |
 | Parametrisasi | Yunani para/metron. | Pemetaan parameter ke titik/objek; image adalah kurva atau region. |
-| Prapeta (*preimage*) | *Pre-* sebelum + image. | \(f^{-1}(B)=\{x∈S:f(x)∈B\}\) untuk subset target; tidak harus inverse map. |
+| Prapeta (*preimage*) | *Pre-* sebelum + image. | $f^{-1}(B)=\{x\in S:f(x)\in B\}$ untuk subset target; tidak harus inverse map. |
 | Bijeksi | Latin *bi*, dua + akar *jacere*, melempar. | Injektif sekaligus surjektif. |
 | Orbit | Latin *orbita*, lintasan. | Set titik yang diperoleh melalui iterasi invertible motion, untuk permutation finite berupa cycle. |
 | Siklus | Yunani *kyklos*, lingkaran. | Urutan titik orbit dengan mapping dari setiap titik ke berikutnya, terakhir ke pertama. |
@@ -25,7 +25,7 @@ Other curves: t↦(t²,t³), x=t²≥0,y=t³, relation y²=x³. Conversely for x
     
 ![Parametric curve and polar regions](assets/mapping-parameters.svg)
    
-Model coordinate trajectory hypothetical animation: x(t)=ct, y(t)=h−at², h,a,c>0, define t∈[0,√(h/a)] until y=0. Height at t known, solve y=q≥0: t=√((h−q)/a), q≤h. At ground t0=√(h/a); horizontal displacement and distance from origin (x0,0) = c√(h/a) positive. Eliminating t=x/c yields y=h−(a/c²)x² over 0≤x≤c√(h/a), part of parabola. Example c=4,h=18,a=2, t0=3, x0=12, t at height10 equals2; height0 at t3. Source p347 uses half g and units ft/sec; as model \(a=g/2\) if gravity acceleration constant, no drag, horizontal initial velocity. We use hypothetical numerical positions/trajectory to learn parametrization rather than target any object. 
+Model coordinate trajectory hypothetical animation: x(t)=ct, y(t)=h−at², h,a,c>0, define t∈[0,√(h/a)] until y=0. Height at t known, solve y=q≥0: t=√((h−q)/a), q≤h. At ground t0=√(h/a); horizontal displacement and distance from origin (x0,0) = c√(h/a) positive. Eliminating t=x/c yields y=h−(a/c²)x² over 0≤x≤c√(h/a), part of parabola. Example c=4,h=18,a=2, t0=3, x0=12, t at height10 equals2; height0 at t3. Source p347 uses half g and units ft/sec; as model $a=g/2$ if gravity acceleration constant, no drag, horizontal initial velocity. We use hypothetical numerical positions/trajectory to learn parametrization rather than target any object. 
 Other source family path x=ct,y=h−at³ with t≥0. Example c=2,h=16,a=2; x≥0, y=16−x³/4. t at x-axis =∛8=2, position(4,0). For d units below axis, y=−d ⇒t=∛((h+d)/a), not negative root. At 2 units below, t=∛9; at5 below ∛(21/2); at7 below ∛(23/2). Distance from origin at hit=4; at below axis actual Euclidean distance √(x²+d²), not horizontal coordinate alone. Source p349 uses particle with specified formula; model law assumed, not derived from physical magnets.
    
 Polar map F:R²→R², F(r,θ)=(r cosθ,r sinθ). If r allowed all real, negative radius same as positive −r and θ+π; for r≥0,θ∈[0,2π) unique for nonzero points. Origin all θ images. Rectangle in parameter plane r1≤r≤r2, θ1≤θ≤θ2 with 0≤r1<r2,0≤θ1<θ2≤2π: image annular sector between circles radii r1,r2 and the two radial rays, inclusive boundaries. If r1=0, solid sector. If θ range0..π/2, first-quadrant sector; if θ full0..2π and r1>0, full annulus; angle endpoints represent same ray. Example r1=2,r2=4, θ1=π/6,θ2=2π/3: annular sector crossing y-axis, exact area=(r2²−r1²)(θ2−θ1)/2=12·π/2/2=3π. 
@@ -37,7 +37,7 @@ Distance function d_P:R²→[0,∞), X↦d(X,P), range all nonnegative. Circle r
 
 If f:S→T, g:U→V, T⊆U ensures (g∘f):S→V well-defined. More generally enough f(S)⊆U even if declared T not subset U. If this fails, can restrict S'={x∈S:f(x)∈U}, do **not** claim entire original domain; source p352 sec example reflects restriction. Example f:R→R,x↦3x−2, g(u)=1/cos u with domain u≠π/2+kπ. Composite g∘f(x)=1/cos(3x−2), domain x≠(2+π/2+kπ)/3. Composition sin(x²) from f square and g sin; f∘g=sin²x, generally different. For f:S→T and identity I_S,I_T, f∘I_S=f=I_T∘f (identity on correct set). Composition associative: h∘(g∘f)=(h∘g)∘f because h(g(f(x))) every x. Works arbitrary sets with compatible types.
    
-Inverse g:T→S is two identities \(g∘f=I_S,\ f∘g=I_T\). If inverse exists, injective and surjective: f(x)=f(y) ⇒g values x=y; every z∈T reached by f(g(z)). Conversely if both, unique preimage defines g; then both identities. Inverse uniqueness if g,h both: g=g∘I_T=g∘(f∘h)=(g∘f)∘h=h. Example square f:(0,∞)→(0,∞) bijective, inverse positive sqrt; [0,∞) variant also bijective; on R square not injective. Exp a^x:R→(0,∞),a>0≠1, inverse log; if declare codomain R, not onto, so inverse as map R→R unavailable. Translation/rotation inverse earlier. 
+Inverse g:T→S is two identities $g∘f=I_S,\ f∘g=I_T$. If inverse exists, injective and surjective: f(x)=f(y) ⇒g values x=y; every z∈T reached by f(g(z)). Conversely if both, unique preimage defines g; then both identities. Inverse uniqueness if g,h both: g=g∘I_T=g∘(f∘h)=(g∘f)∘h=h. Example square f:(0,∞)→(0,∞) bijective, inverse positive sqrt; [0,∞) variant also bijective; on R square not injective. Exp a^x:R→(0,∞),a>0≠1, inverse log; if declare codomain R, not onto, so inverse as map R→R unavailable. Translation/rotation inverse earlier. 
    
 Mixed dilation F_{a,b}(x,y)=(ax,by), a,b nonzero. Inverse (u,v)→(u/a,v/b); both directions verified. If either coefficient zero no injectivity. Another f(x,y)=(2x+y,x−3y), solve u=2x+y,v=x−3y. Multiply v by2, subtract from u: u−2v=7y (check 2x+y−(2x−6y)=7y), y=(u−2v)/7, x=(3u+v)/7. Substitute both identities. In general M=[[a,b],[c,d]], determinant D=ad−bc. If D≠0, inverse (u,v)→((du−bv)/D,(−cu+av)/D). Derive elimination by multiplication and subtraction, no matrix general theory needed. If D=0, either zero matrix or two columns dependent; nonzero kernel vector (b,−a) when first row nonzero, second dot cb−da=−D=0; if first row zero pick perpendicular to second. Then noninjective, no inverse. 
    
@@ -79,8 +79,12 @@ Let τ=(a b) and multiply on left τσ. This changes only arrows whose targets a
 - a,b belong to **different** cycles (a,u1,…,ur) and (b,v1,…,vs). Swap the two arrows closing them; first cycle goes at predecessor a onward to b then traverses second, predecessor b returns a. Merged cycle (a,u1,…,ur,b,v1,…,vs), count decreases1. Works fixed singleton (empty lists). Example σ=(1 2)(3 4 5), τ=(1 3): product cycle(1 2 3 4 5).
    
 Thus left multiplication by any transposition changes orbit count by ±1, regardless which labels and current σ. Start identity with n cycles (all singleton). If σ=τ1…τm, apply τm first, then ...,τ1. After m operations, count c satisfies c−n≡m mod2 because each ±1≡1 mod2. Hence
-$$m\equiv n-c\pmod2.$$
-m may differ between decompositions but parity fixed. Define sign \(\operatorname{sgn}σ=(-1)^m=(-1)^{n-c}\). Even iff sign+1, odd iff−1. Identity sign+1. Transposition sign−1. Product sign multiplicative: concatenate transposition factorizations, number sums, parity exponent adds; sign inverse same because reverse factors same count. 
+
+```math
+m\equiv n-c\pmod2.
+```
+
+m may differ between decompositions but parity fixed. Define sign $\operatorname{sgn}σ=(-1)^m=(-1)^{n-c}$. Even iff sign+1, odd iff−1. Identity sign+1. Transposition sign−1. Product sign multiplicative: concatenate transposition factorizations, number sums, parity exponent adds; sign inverse same because reverse factors same count. 
    
 Example σ=(1 5 2)(3 4)(6) on J6 has c=3, n−c=3 odd, sign−1; transposition representation (1 2)(1 5)(3 4) length3. Counting cycles faster than explicitly forming transpositions for sign, though both can verify.
    

@@ -6,35 +6,54 @@
 
 Kata *sistem* berasal dari Yunani *systēma*, sesuatu yang disusun bersama. *Simultan*, dari Latin *simul*, bersamaan. Dalam matematika, kurung kurawal menandakan kondisi yang berlaku bersama, bukan pilihan "salah satu":
 
-\[
+```math
 \begin{cases}x+2y=8\\2x-y=1.\end{cases}
-\]
+```
 
-Pasangan \((2,3)\) memenuhi ruas kiri pertama \(2+2(3)=8\), kedua \(2(2)-3=1\); maka ia solusi sistem. Pasangan \((8,0)\) hanya memenuhi persamaan pertama dan gagal pada kedua, jadi bukan solusi sistem. Secara himpunan, solusi sistem adalah **irisan** (bagian yang sama-sama termasuk) himpunan solusi setiap persamaan.
+Uji pasangan $(2,3)$ dengan memasukkan $x=2$ dan $y=3$ pada masing-masing persamaan:
 
-Grafik masing-masing persamaan nondegenerat adalah garis. Ada tepat tiga kemungkinan untuk dua garis di bidang: bertemu di satu titik, sejajar berbeda tanpa titik pertemuan, atau berimpit seluruhnya. Sumber menyebut sistem bertemu satu titik *independent* (independen; kondisi memberi informasi berbeda yang cukup), kosong *inconsistent* (tidak konsisten; tidak mungkin dipenuhi bersama), dan berimpit *dependent* (dependen; kondisi kedua tidak menambah syarat). Dua terakhir berbeda jauh: kontradiksi tidak punya solusi, sedangkan syarat berulang punya tak hingga solusi pada garis.
+- Pertama: $2+2(3)=8$.
+- Kedua: $2(2)-3=1$.
 
-Secara epistemologis, jumlah persamaan sama dengan jumlah peubah bukan jaminan solusi unik. Yang menentukan adalah hubungan antar-kondisi, bukan jumlah baris. Misalnya dua persamaan sama dapat ditulis seribu kali; informasi tetap satu syarat. Sebaliknya \(x+y=2\) dan \(x+y=3\) tidak bisa benar bersamaan. Perlu juga membedakan batas domain: suatu model dapat tidak punya solusi integer walaupun persamaan real konsisten. Contoh dua bilangan genap dengan jumlah 10 dan selisih 0 memaksa masing-masing 5, sehingga mustahil dalam bilangan genap, tetapi solusi real \((5,5)\) ada. Syarat tambahan domain tidak mengubah grafik dua garis di ruang real. Persamaan produk \(xy=K\) bukan linear; analisis sistem linear tidak boleh diterapkan begitu saja.
+Jadi $(2,3)$ adalah solusi sistem. Sebaliknya, $(8,0)$ hanya memenuhi persamaan pertama. Ia bukan solusi sistem.
+
+Secara himpunan, solusi sistem ialah **irisan** himpunan solusi masing-masing persamaan, yaitu pasangan yang termasuk di keduanya.
+
+Setiap persamaan linear dua peubah yang koefisien peubahnya tidak keduanya nol mempunyai grafik berupa garis. Dua garis di bidang mempunyai tiga kemungkinan:
+
+- **Independen:** bertemu di satu titik. Kondisi memberi informasi berbeda yang cukup untuk menentukan satu pasangan.
+- **Inkonsisten:** sejajar dan berbeda; tidak ada titik pertemuan. Kondisi tidak mungkin dipenuhi bersama.
+- **Dependen:** berimpit. Kondisi kedua tidak menambah syarat, sehingga setiap titik pada garis itu merupakan solusi.
+
+Kontradiksi tidak memiliki solusi. Syarat yang berulang, sebaliknya, dapat memiliki tak hingga banyak solusi. Kedua situasi itu tidak boleh disamakan.
+
+Jumlah persamaan yang sama dengan jumlah peubah tidak menjamin solusi tunggal. Yang menentukan ialah hubungan antarkondisi: dua persamaan identik dapat ditulis seribu kali, tetapi tetap hanya menyampaikan satu kondisi.
+
+Sebaliknya, $x+y=2$ dan $x+y=3$ tidak mungkin benar secara bersamaan.
+
+**Domain juga menentukan kelayakan jawaban.** Contoh: dua bilangan genap memiliki jumlah 10 dan selisih 0. Secara real jawabannya $(5,5)$. Karena 5 bukan bilangan genap, masalah awal tidak memiliki solusi yang memenuhi domain. Syarat tambahan itu tidak mengubah grafik dua garis di ruang real.
+
+Persamaan $xy=K$ bukan linear. Karena itu metode sistem linear tidak dapat langsung diterapkan.
 
 ## 2. Menyelesaikan lewat grafik
 
-Contoh \(\{x+y=5,\ 2x-y=1\}\). Garis pertama \(y=5-x\) melalui \((0,5),(5,0)\); kedua \(y=2x-1\) melalui \((0,-1),(1,1)\). Plot pada **kisi yang sama**; pertemuan terlihat \((2,3)\). Cek \(2+3=5\), \(2(2)-3=1\). Bentuk slope berbeda membuktikan hanya ada satu pertemuan.
+Contoh $\{x+y=5,\ 2x-y=1\}$. Garis pertama $y=5-x$ melalui $(0,5),(5,0)$; kedua $y=2x-1$ melalui $(0,-1),(1,1)$. Plot pada **kisi yang sama**; pertemuan terlihat $(2,3)$. Cek $2+3=5$, $2(2)-3=1$. Bentuk slope berbeda membuktikan hanya ada satu pertemuan.
 
-Contoh sejajar: \(\{2x-y=1,\ 4x-2y=10\}\). Garis pertama \(y=2x-1\), kedua \(y=2x-5\). Slope sama dan intersep berbeda; tidak ada solusi. Contoh berimpit: \(\{3x+2y=6,\ -6x-4y=-12\}\), kedua ekuivalen; seluruh garis memenuhi, contoh \((0,3)\) dan \((2,0)\). Bentuk parameternya \((t,(6-3t)/2)\), setiap real \(t\).
+Contoh sejajar: $\{2x-y=1,\ 4x-2y=10\}$. Garis pertama $y=2x-1$, kedua $y=2x-5$. Slope sama dan intersep berbeda; tidak ada solusi. Contoh berimpit: $\{3x+2y=6,\ -6x-4y=-12\}$, kedua ekuivalen; seluruh garis memenuhi, contoh $(0,3)$ dan $(2,0)$. Bentuk parameternya $(t,(6-3t)/2)$, setiap real $t$.
 
-Garis horizontal dan vertikal juga mudah: \(\{y=-2,\ x=3\}\) bertemu \((3,-2)\). Dua garis vertikal berbeda tidak bertemu. Bila titik pertemuan tidak tepat pada kisi, misalnya
+Garis horizontal dan vertikal juga mudah: $\{y=-2,\ x=3\}$ bertemu $(3,-2)$. Dua garis vertikal berbeda tidak bertemu. Bila titik pertemuan tidak tepat pada kisi, misalnya
 
-\[
+```math
 \begin{cases}3x+2y=1\\x-4y=5,\end{cases}
-\]
+```
 
-hasil sebenarnya \(x=1,y=-1\), masih bulat; jika konstanta kedua berubah menjadi 4, titik pertemuan \((6/7,-11/14)\) (cek kedua persamaan). Pada skala biasa, titik itu sulit dibaca persis. Bahkan dua garis berpotongan jauh di luar jendela bisa tampak sejajar; gunakan metode eksak sebelum menyimpulkan. Grafik berguna untuk intuisi dan pemeriksaan, bukan pengganti bukti aljabar.
+hasil sebenarnya $x=1,y=-1$, masih bulat; jika konstanta kedua berubah menjadi 4, titik pertemuan $(6/7,-11/14)$ (cek kedua persamaan). Pada skala biasa, titik itu sulit dibaca persis. Bahkan dua garis berpotongan jauh di luar jendela bisa tampak sejajar; gunakan metode eksak sebelum menyimpulkan. Grafik berguna untuk intuisi dan pemeriksaan, bukan pengganti bukti aljabar.
 
 ![Tiga kemungkinan dua garis dan kasus tegak–mendatar.](assets/system-graphs.svg)
 
 ## 3. Eliminasi dengan substitusi
 
-*Eliminasi* berakar dari Latin *eliminare*, mengeluarkan atau menyingkirkan; *substitusi* dari *substituere*, mengganti. Kita menyingkirkan peubah dari satu persamaan dengan menggantinya oleh bentuk ekuivalen, sambil mempertahankan hubungan awal. Jika \(y=E(x)\), mengganti \(y\) pada persamaan kedua dengan \(E(x)\) benar untuk semua pasangan yang memenuhi pertama. Sebaliknya, bila \(x\) memenuhi persamaan hasil, dan kita tetapkan \(y=E(x)\), kedua persamaan asli benar. Itu bukti dua arah, bukan trik.
+*Eliminasi* berakar dari Latin *eliminare*, mengeluarkan atau menyingkirkan; *substitusi* dari *substituere*, mengganti. Kita menyingkirkan peubah dari satu persamaan dengan menggantinya oleh bentuk ekuivalen, sambil mempertahankan hubungan awal. Jika $y=E(x)$, mengganti $y$ pada persamaan kedua dengan $E(x)$ benar untuk semua pasangan yang memenuhi pertama. Sebaliknya, bila $x$ memenuhi persamaan hasil, dan kita tetapkan $y=E(x)$, kedua persamaan asli benar. Itu bukti dua arah, bukan trik.
 
 Metode nyaman bila ada koefisien 1 atau -1, atau satu baris dapat dibagi faktor sekutu tanpa pecahan. Langkah:
 
@@ -45,108 +64,197 @@ Metode nyaman bila ada koefisien 1 atau -1, atau satu baris dapat dibagi faktor 
 5. Periksa **kedua** persamaan asli.
 6. Nyatakan pasangan dalam urutan yang diminta atau klasifikasi sistem.
 
-**Contoh koefisien bulat.** \(2x+3y=16,\ y=5-2x\). Substitusi: \(2x+3(5-2x)=16\), \(-4x+15=16\), \(x=-1/4\), \(y=11/2\). Cek \(2(-1/4)+3(11/2)=16\), dan \(5-2(-1/4)=11/2\). Contoh ini menunjukkan koefisien bulat tidak menjamin jawaban bulat. Untuk hasil bulat, ganti konstanta 16 menjadi 7: \(x=2,y=1\).
+**Contoh koefisien bulat.** $2x+3y=16,\ y=5-2x$. Substitusi: $2x+3(5-2x)=16$, $-4x+15=16$, $x=-1/4$, $y=11/2$. Cek $2(-1/4)+3(11/2)=16$, dan $5-2(-1/4)=11/2$. Contoh ini menunjukkan koefisien bulat tidak menjamin jawaban bulat. Untuk hasil bulat, ganti konstanta 16 menjadi 7: $x=2,y=1$.
 
-**Contoh isolasi \(x\).** \(4x+8y=12,\ 2x-3y=4\). Baris pertama dibagi 4: \(x=3-2y\). Substitusi ke kedua, \(6-4y-3y=4\Rightarrow -7y=-2\Rightarrow y=2/7\). \(x=3-4/7=17/7\). Cek \(4(17/7)+8(2/7)=84/7=12\), \(2(17/7)-3(2/7)=28/7=4\).
+**Contoh isolasi $x$.** $4x+8y=12,\ 2x-3y=4$. Baris pertama dibagi 4: $x=3-2y$. Substitusi ke kedua, $6-4y-3y=4\Rightarrow -7y=-2\Rightarrow y=2/7$. $x=3-4/7=17/7$. Cek $4(17/7)+8(2/7)=84/7=12$, $2(17/7)-3(2/7)=28/7=4$.
 
-**Contoh pecahan tidak perlu dihindari.** \(4x+3y=2,\ 5x-2y=1\). Dari pertama \(y=(2-4x)/3\). Kedua menjadi \(5x-2(2-4x)/3=1\), kalikan seluruh ruas dengan 3: \(15x-4+8x=3\), sehingga \(x=7/23\), lalu \(y=(46-28)/69=6/23\). Langkah pecahan sah, hanya lebih panjang daripada beberapa pilihan eliminasi.
+**Contoh pecahan tidak perlu dihindari.** $4x+3y=2,\ 5x-2y=1$. Dari pertama $y=(2-4x)/3$. Kedua menjadi $5x-2(2-4x)/3=1$, kalikan seluruh ruas dengan 3: $15x-4+8x=3$, sehingga $x=7/23$, lalu $y=(46-28)/69=6/23$. Langkah pecahan sah, hanya lebih panjang daripada beberapa pilihan eliminasi.
 
-**Kontradiksi dan identitas.** \(y=2x+3,\ 4x-2y=1\) memberi \(4x-2(2x+3)=1\Rightarrow-6=1\), mustahil. Sistem kosong. Jika konstanta kedua -6, hasil \(-6=-6\), benar untuk semua \(x\), tetapi tidak berarti semua pasangan \((x,y)\) memenuhi: masih harus tepat \(y=2x+3\). Ini sistem dependen dengan satu parameter bebas. 
+**Kontradiksi dan identitas.** $y=2x+3,\ 4x-2y=1$ memberi $4x-2(2x+3)=1\Rightarrow-6=1$, mustahil. Sistem kosong. Jika konstanta kedua -6, hasil $-6=-6$, benar untuk semua $x$, tetapi tidak berarti semua pasangan $(x,y)$ memenuhi: masih harus tepat $y=2x+3$. Ini sistem dependen dengan satu parameter bebas. 
 
 ## 4. Eliminasi dengan penjumlahan atau pengurangan
 
-Jika \(A=B\) dan \(C=D\), maka \(A+C=B+D\). Selain itu \(ax+(-ax)=0\). Kita dapat mengalikan seluruh persamaan dengan bilangan tak nol, menjumlahkan atau mengurangkan persamaan, lalu memilih satu persamaan asal ditambah persamaan hasil agar informasi tidak hilang.
+Jika $A=B$ dan $C=D$, maka $A+C=B+D$. Selain itu $ax+(-ax)=0$. Kita dapat mengalikan seluruh persamaan dengan bilangan tak nol, menjumlahkan atau mengurangkan persamaan, lalu memilih satu persamaan asal ditambah persamaan hasil agar informasi tidak hilang.
 
-**Invarian** (Latin *in-* negasi, *variare*, berubah) adalah sesuatu yang dipertahankan sepanjang proses: di sini himpunan solusi. Mengganti baris kedua dengan baris kedua ditambah \(k\) kali baris pertama dapat dibalik dengan mengurangi \(k\) kali baris pertama. Mengganti baris dengan kelipatan nonnol juga dapat dibalik. Menyimpan hanya persamaan jumlah dan membuang kedua baris asal tidak ekuivalen, sebab satu persamaan mungkin mempunyai terlalu banyak solusi.
+**Invarian** (Latin *in-* negasi, *variare*, berubah) adalah sesuatu yang dipertahankan sepanjang proses: di sini himpunan solusi. Mengganti baris kedua dengan baris kedua ditambah $k$ kali baris pertama dapat dibalik dengan mengurangi $k$ kali baris pertama. Mengganti baris dengan kelipatan nonnol juga dapat dibalik. Menyimpan hanya persamaan jumlah dan membuang kedua baris asal tidak ekuivalen, sebab satu persamaan mungkin mempunyai terlalu banyak solusi.
 
-Contoh koefisien berlawanan: \(x-y=3,\ 2x+y=9\). Tambah: \(3x=12\Rightarrow x=4\), lalu \(y=1\). Cek \(4-1=3,8+1=9\).
+Contoh koefisien berlawanan: $x-y=3,\ 2x+y=9$. Tambah: $3x=12\Rightarrow x=4$, lalu $y=1$. Cek $4-1=3,8+1=9$.
 
-Contoh kalikan satu baris: \(4a-3b=11,\ 2a+b=3\). Kalikan kedua dengan -2: \(-4a-2b=-6\). Tambah pertama, \(-5b=5\Rightarrow b=-1\), kemudian \(2a-1=3\Rightarrow a=2\). Periksa \(8+3=11\).
+Contoh kalikan satu baris: $4a-3b=11,\ 2a+b=3$. Kalikan kedua dengan -2: $-4a-2b=-6$. Tambah pertama, $-5b=5\Rightarrow b=-1$, kemudian $2a-1=3\Rightarrow a=2$. Periksa $8+3=11$.
 
-Contoh kalikan kedua baris: \(3x+4y=7,\ 5x-6y=1\). Kalikan pertama dengan 3, kedua dengan 2 untuk memperoleh \(9x+12y=21,\ 10x-12y=2\). Tambah \(19x=23\Rightarrow x=23/19\); lalu \(4y=7-69/19=64/19\Rightarrow y=16/19\). Alternatif eliminasi \(x\): \(5\) kali baris pertama dikurangi \(3\) kali baris kedua menghasilkan \(38y=32\Rightarrow y=16/19\). Kedua arah konsisten.
+**Contoh mengalikan kedua persamaan.** Mulai dari sistem
 
-Contoh tersamar dan pecahan: \(x/2+y/3=2,\ 3x/4=y/2+1\). Bersihkan denominator dengan 6 dan 4: \(3x+2y=12,\ 3x-2y=4\). Tambah \(6x=16\Rightarrow x=8/3\). Substitusi pertama memberi \(y=2\). Cek pecahan **asli**: \(4/3+2/3=2\); \(2=1+1\).
+$3x+4y=7,\qquad 5x-6y=1.$
 
-Jika hasil eliminasi \(0=8\), sistem mustahil. Jika hasil \(0=0\), satu persamaan tersisa; sajikan seluruh solusinya. Contoh \(2x-3y=7,\ -4x+6y=-14\) memberi identitas, garis parameter \(x=(7+3t)/2,y=t\). Jika ruas kanan kedua -12, hasil \(0=2\), tidak ada solusi.
+Kalikan persamaan pertama dengan 3 dan kedua dengan 2 agar koefisien $y$ berlawanan.
+
+$9x+12y=21,\qquad 10x-12y=2.$
+
+Jumlahkan. Suku $y$ lenyap.
+
+$19x=23,\qquad x=\frac{23}{19}.$
+
+Substitusi ke persamaan pertama:
+
+$4y=7-\frac{69}{19}=\frac{64}{19},\qquad y=\frac{16}{19}.$
+
+Kita juga dapat mengeliminasi $x$ lebih dahulu: lima kali persamaan pertama dikurangi tiga kali persamaan kedua menghasilkan $38y=32$, sehingga $y=16/19$ lagi. Kedua cara konsisten.
+
+Contoh tersamar dan pecahan: $x/2+y/3=2,\ 3x/4=y/2+1$. Bersihkan denominator dengan 6 dan 4: $3x+2y=12,\ 3x-2y=4$. Tambah $6x=16\Rightarrow x=8/3$. Substitusi pertama memberi $y=2$. Cek pecahan **asli**: $4/3+2/3=2$; $2=1+1$.
+
+Jika hasil eliminasi $0=8$, sistem mustahil. Jika hasil $0=0$, satu persamaan tersisa; sajikan seluruh solusinya. Contoh $2x-3y=7,\ -4x+6y=-14$ memberi identitas, garis parameter $x=(7+3t)/2,y=t$. Jika ruas kanan kedua -12, hasil $0=2$, tidak ada solusi.
 
 ## 5. Kriteria umum dua peubah: mengapa rumus bekerja
 
 Untuk sistem
 
-\[
+```math
 ax+by=u,\qquad cx+dy=v,
-\]
+```
 
-definisikan \(\Delta=ad-bc\). *Determinan*, dari Latin *determinare*, menetapkan batas atau menentukan; dalam ukuran dua, \(\Delta\) menentukan apakah kedua arah koefisien bebas. Kalikan pertama dengan \(d\), kedua dengan \(b\), kurangkan:
+definisikan $\Delta=ad-bc$. *Determinan*, dari Latin *determinare*, menetapkan batas atau menentukan; dalam ukuran dua, $\Delta$ menentukan apakah kedua arah koefisien bebas. Kalikan pertama dengan $d$, kedua dengan $b$, kurangkan:
 
-\[
+```math
 (ad-bc)x=du-bv.
-\]
+```
 
-Kalikan kedua dengan \(a\), pertama dengan \(c\), kurangkan:
+Kalikan kedua dengan $a$, pertama dengan $c$, kurangkan:
 
-\[
+```math
 (ad-bc)y=av-cu.
-\]
+```
 
-Jadi bila \(\Delta\ne0\),
+Jadi bila $\Delta\ne0$,
 
-\[
+```math
 \boxed{x=\frac{du-bv}{\Delta},\quad y=\frac{av-cu}{\Delta}}.
-\]
+```
 
 Untuk membuktikan **eksistensi**, bukan hanya keharusan, substitusi:
 
-\[
+```math
 ax+by=\frac{adu-abv+abv-bcu}{\Delta}=u,
 \qquad
 cx+dy=\frac{cdu-bcv+adv-cdu}{\Delta}=v.
-\]
+```
 
-Keunikan: setiap solusi harus memenuhi dua persamaan hasil eliminasi dengan koefisien nonnol, sehingga hanya satu pasangan. Sistem homogen (ruas kanan keduanya 0; *homogen* dari Yunani *homos*, sama, dan *genos*, jenis) dengan \(\Delta\ne0\) hanya solusi \((0,0)\).
+Keunikan: setiap solusi harus memenuhi dua persamaan hasil eliminasi dengan koefisien nonnol, sehingga hanya satu pasangan. Sistem homogen (ruas kanan keduanya 0; *homogen* dari Yunani *homos*, sama, dan *genos*, jenis) dengan $\Delta\ne0$ hanya solusi $(0,0)$.
 
-Ketika \(\Delta=0\), jangan membagi! Bila kedua baris koefisien tak nol, keduanya proporsional: pilih komponen pertama yang nonnol; rasio menentukan baris kedua karena \(ad=bc\). Jika konstanta dalam rasio sama, dependen; jika tidak, inkonsisten. Jika salah satu baris koefisien semua nol, periksa konstanta: \(0=K\ne0\) langsung kosong, \(0=0\) tidak menambah syarat. Jika semua koefisien dan konstanta nol, seluruh bidang solusi. Ini perluasan dari dua garis nondegenerat.
+Jika $\Delta=0$, jangan membagi. Periksa bentuk sistemnya.
 
-Contoh parameter: \(\{kx+y=2,\ x+ky=3\}\). \(\Delta=k^2-1\); bila \(k\ne\pm1\), \(x=(2k-3)/(k^2-1)\), \(y=(3k-2)/(k^2-1)\). Bila \(k=1\), jumlah \(x+y\) harus 2 dan 3 sekaligus, mustahil. Bila \(k=-1\), \(-x+y=2\) dan \(x-y=3\) menuntut nol sama dengan 5, mustahil. Parameter dengan konstanta \(2,2\) pada \(k=1\) akan dependen.
+- Bila kedua baris koefisien tidak nol, keduanya proporsional. Pilih komponen yang tidak nol; rasionya menentukan baris kedua karena $ad=bc$. Jika konstanta mengikuti rasio yang sama, sistem dependen. Jika tidak, sistem inkonsisten.
+- Bila satu baris koefisien semua nol, periksa konstantanya. Jika $0=K\ne0$, tidak ada solusi. Jika $0=0$, baris itu tidak menambah kondisi.
+- Jika semua koefisien dan konstanta nol, seluruh bidang merupakan himpunan solusi.
+
+Kasus terakhir memperluas pembahasan dua garis nondegenerat.
+
+Contoh parameter: $\{kx+y=2,\ x+ky=3\}$. $\Delta=k^2-1$; bila $k\ne\pm1$, $x=(2k-3)/(k^2-1)$, $y=(3k-2)/(k^2-1)$. Bila $k=1$, jumlah $x+y$ harus 2 dan 3 sekaligus, mustahil. Bila $k=-1$, $-x+y=2$ dan $x-y=3$ menuntut nol sama dengan 5, mustahil. Parameter dengan konstanta $2,2$ pada $k=1$ akan dependen.
 
 ## 6. Tiga peubah: kurangi dimensi secara bertahap
 
 R1 memperluas eliminasi ke tiga peubah. Setiap persamaan nondegenerat menggambarkan sebuah bidang dalam ruang tiga dimensi; solusi adalah irisan ketiganya. Jangan bergantung pada visualisasi 3D untuk hitungan eksak.
 
-\[
+```math
 \begin{aligned}
 x+2y-z&=3 &(1)\\
 -x+y+2z&=4 &(2)\\
 2x-y+z&=0 &(3)
 \end{aligned}
-\]
+```
 
-Tambah (1)+(2): \(3y+z=7\). Kurangi (3)-2(1): \(-5y+3z=-6\). Kedua persamaan baru tidak lagi memuat \(x\), namun simpan (1). Dari \(z=7-3y\), substitusi \(-5y+3(7-3y)=-6\Rightarrow -14y=-27\Rightarrow y=27/14\). \(z=17/14\). Kembali ke (1): \(x=3-54/14+17/14=5/14\). Cek asli: \(5/14+54/14-17/14=42/14\), \(-5/14+27/14+34/14=56/14\), \(10/14-27/14+17/14=0\).
+**Langkah 1: hilangkan $x$ dari dua persamaan.** Jumlahkan (1) dan (2), lalu kurangi dua kali (1) dari (3).
 
-Bila baris awal tidak mempunyai koefisien yang nyaman, tukar urutan, lalu pilih peubah lain. *Pivot* (istilah Prancis untuk poros) adalah koefisien tak nol yang kita gunakan sebagai dasar menghilangkan komponen. Tidak membagi pivot nol; pilih baris atau peubah lain. Pada tiga peubah dengan pecahan, kalikan tiap baris dengan KPK denominator sebelum eliminasi. Contoh
+$3y+z=7,\qquad -5y+3z=-6.$
 
-\[
+Kedua persamaan baru tidak lagi memuat $x$, tetapi simpan (1) agar informasi tentang $x$ tidak hilang.
+
+**Langkah 2: selesaikan sistem dua peubah.** Dari $z=7-3y$, substitusikan ke persamaan kedua.
+
+$-5y+3(7-3y)=-6$
+
+$-14y=-27,\qquad y=\frac{27}{14}.$
+
+$z=7-3\left(\frac{27}{14}\right)=\frac{17}{14}.$
+
+**Langkah 3: kembalikan $x$.** Gunakan persamaan (1).
+
+$x=3-\frac{54}{14}+\frac{17}{14}=\frac{5}{14}.$
+
+Periksa ketiga persamaan asli, bukan hanya baris hasil eliminasi.
+
+$\frac5{14}+\frac{54}{14}-\frac{17}{14}=\frac{42}{14}=3$
+
+$-\frac5{14}+\frac{27}{14}+\frac{34}{14}=\frac{56}{14}=4$
+
+$\frac{10}{14}-\frac{27}{14}+\frac{17}{14}=0.$
+
+Jadi solusi tunggalnya adalah $(5/14,27/14,17/14)$.
+
+Bila baris awal tidak mempunyai koefisien yang nyaman, tukar urutan, lalu pilih peubah lain. *Pivot* (istilah Prancis untuk poros) adalah koefisien tak nol yang kita gunakan sebagai dasar menghilangkan komponen. Tidak membagi pivot nol; pilih baris atau peubah lain.
+
+Pada tiga peubah dengan pecahan, kalikan tiap baris dengan KPK denominator sebelum eliminasi. Contoh
+
+```math
 x/2+y+z=2,\quad x-y/3+z=1,\quad x+y-z/2=1.
-\]
+```
 
-Multiplikasi baris dengan \(2,3,2\) memberi \(x+2y+2z=4,\ 3x-y+3z=3,\ 2x+2y-z=2\). Kurangi \(3\) kali baris pertama dari kedua: \(-7y-3z=-9\). Kurangi \(2\) kali pertama dari ketiga: \(-2y-5z=-6\). Dari \(7y+3z=9,\ 2y+5z=6\), eliminasi \(y\): \(5(7y+3z)-\) bukan pilihan karena 35 dan 2 tidak sama; gunakan \(2(7y+3z)-7(2y+5z)\Rightarrow -29z=-24\Rightarrow z=24/29\), \(y=(9-72/29)/7=27/29\), \(x=4-54/29-48/29=14/29\). Substitusi asli pertama \(7/29+27/29+24/29=2\), kedua \(14/29-9/29+24/29=1\), ketiga \(14/29+27/29-12/29=1\).
+Kalikan persamaan pertama dengan 2, kedua dengan 3, dan ketiga dengan 2 untuk menghilangkan penyebut.
 
-Sistem tiga peubah juga dapat memiliki solusi tak hingga: \(x+y+z=3,\ 2x+2y+2z=6,\ x-y=1\). Setelah eliminasi, pilih \(y=t\), \(x=t+1\), \(z=2-2t\). Jika ruas kanan kedua 7, sistem kosong. Sistem \(0=0\) semua baris memberi seluruh ruang. Prinsip sama: setiap operasi harus dapat dibalik sambil menyimpan baris pivot. Algoritme matriks lengkap menyusul, bukan diperlukan untuk memahami tiga persamaan ini.
+```math
+\begin{aligned}
+x+2y+2z&=4\\
+3x-y+3z&=3\\
+2x+2y-z&=2
+\end{aligned}
+```
+
+Kurangi tiga kali baris pertama dari baris kedua. Kurangi dua kali baris pertama dari baris ketiga.
+
+$-7y-3z=-9,\qquad -2y-5z=-6.$
+
+Kalikan kedua persamaan dengan $-1$, sehingga diperoleh
+
+$7y+3z=9,\qquad 2y+5z=6.$
+
+Untuk menghilangkan $y$, kalikan persamaan pertama dengan 2 dan persamaan kedua dengan 7. Koefisien $y$ pada keduanya menjadi 14. Kurangkan persamaan kedua dari yang pertama:
+
+$-29z=-24,\qquad z=\frac{24}{29}.$
+
+Substitusikan nilai ini ke $7y+3z=9$.
+
+$y=\frac{9-72/29}{7}=\frac{27}{29}.$
+
+Dari baris pertama, peroleh
+
+$x=4-\frac{54}{29}-\frac{48}{29}=\frac{14}{29}.$
+
+Pemeriksaan pada tiga persamaan asli:
+
+$\frac7{29}+\frac{27}{29}+\frac{24}{29}=2$
+
+$\frac{14}{29}-\frac9{29}+\frac{24}{29}=1$
+
+$\frac{14}{29}+\frac{27}{29}-\frac{12}{29}=1.$
+
+
+Sistem tiga peubah juga dapat memiliki solusi tak hingga: $x+y+z=3,\ 2x+2y+2z=6,\ x-y=1$. Setelah eliminasi, pilih $y=t$, $x=t+1$, $z=2-2t$. Jika ruas kanan kedua 7, sistem kosong. Sistem $0=0$ semua baris memberi seluruh ruang.
+
+Prinsip sama: setiap operasi harus dapat dibalik sambil menyimpan baris pivot. Algoritme matriks lengkap menyusul, bukan diperlukan untuk memahami tiga persamaan ini.
 
 ## 7. Review kumulatif dan pemeriksaan pelajar
 
-- Notasi ilmiah \(0.000381=3.81\times10^{-4}\).
-- \((5x-2)^2=25x^2-20x+4\).
-- Slope mengukur arah dan besarnya perubahan per satuan \(x\).
-- \(ax^2+bx+c=0\) dengan \(a\ne0\) adalah persamaan kuadrat; \(y=x^2-2\) memiliki puncak \((0,-2)\), titik simetris \((\pm1,-1)\), \((\pm2,2)\).
-- Quotient rasional: \(\frac{x^2-9}{x^2-4}\div\frac{x-3}{x+2}=\frac{x+3}{x-2}\), domain \(x\ne-2,2,3\).
-- Selisih rasional: \(1/(x+1)-1/(x+3)=2/((x+1)(x+3))\), domain \(x\ne-1,-3\).
-- Untuk \(-\sqrt{16x^4y^3z^2}\), jika \(y\ge0\), hasil \(-4x^2y|z|\sqrt y\). Pada \(y<0\) radikan hanya dapat nol bila \(x=0\) atau \(z=0\), sehingga hasil 0 pada titik tersebut; bentuk sederhana dengan \(\sqrt y\) tidak mencakup cabang itu.
-- Kuadrat \(3x^2+x-2=0\) dengan rumus memberi \((-1\pm5)/6\), yakni \(2/3,-1\).
-- Pangkat \((3x^{-2}y)^2(3xy^{-1})^{-2}=x^{-6}y^4=y^4/x^6\), domain \(xy\ne0\).
-- \(\sqrt{18}+2\sqrt{32}=3\sqrt2+8\sqrt2=11\sqrt2\).
-- \(\sqrt{3x+4}+2=6\Rightarrow3x+4=16\Rightarrow x=4\), cek \(\sqrt{16}+2=6\).
-- Selesaikan sistem \(x+y=7,\ 2x-y=2\) lewat grafik atau substitusi: \((3,4)\).
+- Notasi ilmiah $0.000381=3.81\times10^{-4}$.
+- $(5x-2)^2=25x^2-20x+4$.
+- Slope mengukur arah dan besarnya perubahan per satuan $x$.
+- $ax^2+bx+c=0$ dengan $a\ne0$ adalah persamaan kuadrat; $y=x^2-2$ memiliki puncak $(0,-2)$, titik simetris $(\pm1,-1)$, $(\pm2,2)$.
+- Quotient rasional: $\frac{x^2-9}{x^2-4}\div\frac{x-3}{x+2}=\frac{x+3}{x-2}$, domain $x\ne-2,2,3$.
+- Selisih rasional: $1/(x+1)-1/(x+3)=2/((x+1)(x+3))$, domain $x\ne-1,-3$.
+- Untuk $-\sqrt{16x^4y^3z^2}$, jika $y\ge0$, hasil $-4x^2y|z|\sqrt y$. Pada $y<0$ radikan hanya dapat nol bila $x=0$ atau $z=0$, sehingga hasil 0 pada titik tersebut; bentuk sederhana dengan $\sqrt y$ tidak mencakup cabang itu.
+- Kuadrat $3x^2+x-2=0$ dengan rumus memberi $(-1\pm5)/6$, yakni $2/3,-1$.
+- Pangkat $(3x^{-2}y)^2(3xy^{-1})^{-2}=x^{-6}y^4=y^4/x^6$, domain $xy\ne0$.
+- $\sqrt{18}+2\sqrt{32}=3\sqrt2+8\sqrt2=11\sqrt2$.
+- $\sqrt{3x+4}+2=6\Rightarrow3x+4=16\Rightarrow x=4$, cek $\sqrt{16}+2=6$.
+- Selesaikan sistem $x+y=7,\ 2x-y=2$ lewat grafik atau substitusi: $(3,4)$.
 
 ## 8. Latihan bertingkat (145 soal)
 

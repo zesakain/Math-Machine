@@ -5,9 +5,11 @@
 ## 1. Pecahan sederhana versus pecahan bertingkat
 
 Pada $\frac{x+2}{x-5}$, numerator dan denominator polinomial. Pada
-$$
+
+```math
 \frac{1+\frac2x}{3-\frac1{x-2}},
-$$
+```
+
 numerator dan denominator berisi pecahan lagi. Garis pecahan terluar berarti membagi seluruh bagian atas oleh seluruh bagian bawah. Jika tidak memperhatikan panjang garis pecahan, kita bisa membaca struktur yang berbeda.
 
 Ekspresi $\frac{a/b}{c/d}$ dibaca $(a/b)\div(c/d)$, tidak sama dengan $a/(bc/d)$ secara umum. Struktur kelompok menentukan operasi. Untuk pecahan bertingkat, syarat domain berasal dari semua simpul: setiap denominator kecil harus nonnol, lalu hasil denominator terluar juga harus nonnol. Jika ada pecahan di dalam pecahan lagi, cek dari lapisan paling dalam.
@@ -27,61 +29,71 @@ Untuk $Q,S,R\ne0$, metode ini dibuktikan oleh invers quotient dan distribusi: se
 
 ### Dua pecahan langsung
 
-$$
+```math
 \frac{21x^2/10}{14x^3/15}
 =\frac{21x^2}{10}\cdot\frac{15}{14x^3}
 =\frac9{4x},\quad x\ne0.
-$$
+```
 
 ### Numerator dan denominator berupa jumlah
 
-$$
+```math
 \frac{1-\frac3x}{1-\frac9{x^2}}.
-$$
+```
+
 Domain awal $x\ne0$ dan $1-9/x^2\ne0$, yakni $x\ne\pm3$. Gabungkan:
-$$
+
+```math
 \frac{(x-3)/x}{(x^2-9)/x^2}=\frac{x-3}{x}\frac{x^2}{(x-3)(x+3)}=\frac{x}{x+3}.
-$$
+```
+
 Domain tetap $x\ne0,3,-3$. Nilai pecahan pada x=3 bukan 1/2 karena pembagi awal nol. Ini kasus klasik titik hilang karena pencoretan.
 
 ### Dua peubah
 
-$$
+```math
 \frac{1+\frac {2u}v}{2u-\frac{v^2}{2u}}
 =\frac{(2u+v)/v}{(4u^2-v^2)/(2u)}
 =\frac{2u}{v(2u-v)}.
-$$
+```
+
 Syarat $u,v\ne0$ serta $4u^2-v^2\ne0$, yaitu $2u\ne v$ dan $2u\ne-v$. Pembatalan faktor $2u+v$ tidak membolehkan $2u=-v$.
 
 ### Tiga suku di setiap sisi
 
-$$
+```math
 \frac{3-\frac{17}{t}-\frac6{t^2}}
      {3+\frac5t+\frac2{t^2}}.
-$$
+```
+
 Gabungkan numerator $(3t^2-17t-6)/t^2=(3t+1)(t-6)/t^2$. Denominator $(3t^2+5t+2)/t^2=(3t+2)(t+1)/t^2$. Bagi dan hasil $\frac{(3t+1)(t-6)}{(3t+2)(t+1)}$, $t\ne0,-2/3,-1$. Tidak setiap contoh perlu pencoretan selain $t^2$. Jika denominator polinomial tidak punya pasangan integer, cari akar real atau laporkan larangan sebagai persamaan denominator nonnol; jangan menganggap tidak ada akar tanpa bukti.
 
 ## 3. Metode LCD–kali–reduksi
 
 Metode kedua memilih satu LCD $L$ untuk semua denominator kecil dari numerator **dan** denominator utama. Kalikan numerator utama dan denominator utama dengan $L$:
-$$
+
+```math
 \frac{U}{V}\cdot\frac LL=\frac{LU}{LV}
-$$
+```
+
 pada domain $V,L\ne0$. Karena $L$ merupakan kelipatan denominator kecil, tiap quotient di dalam $LU$ dan $LV$ berubah menjadi polinomial. Distribusikan $L$ ke setiap suku, jangan hanya yang pertama. Reduksi hasil dengan faktor bersama dan pertahankan domain awal.
 
 Untuk contoh $1-3/x$ dibagi $1-9/x^2$ tadi, $L=x^2$. Jadi
-$$
+
+```math
 \frac{x^2-3x}{x^2-9}=\frac{x(x-3)}{(x-3)(x+3)}=\frac{x}{x+3}
-$$
+```
+
 pada domain sama $x\ne0,\pm3$.
 
 Dua metode memberi hasil nilai identik sebab keduanya transformasi ekuivalen yang dibuktikan. Pilih berdasarkan panjang perhitungan. Gabungkan–bagi berguna jika kedua bagian sudah satu pecahan; LCD–kali berguna jika banyak suku kecil dengan denominator berbeda.
 
 ### Contoh perbandingan kedua metode
 
-$$
+```math
 E=\frac{2+\frac3u-\frac5{u^2}}{1+\frac4u+\frac3{u^2}}.
-$$
+```
+
 Metode gabungkan–bagi: numerator $(2u^2+3u-5)/u^2$, denominator $(u^2+4u+3)/u^2$. Jadi $E=(2u^2+3u-5)/(u^2+4u+3)$.
 Metode LCD–kali: $L=u^2$, langsung numerator $2u^2+3u-5$ dan denominator $u^2+4u+3$. Faktor $(2u+5)(u-1)$ dan $(u+1)(u+3)$. Hasil $\frac{(2u+5)(u-1)}{(u+1)(u+3)}$ pada $u\ne0,-1,-3$.
 
@@ -92,35 +104,45 @@ Untuk $\frac{3+\frac2x}{\frac{3x+2}{x^2}}$, denominator gabung bukan nol jika $x
 Untuk $\frac{\frac2{x+4}-\frac2{x-4}}{\frac2{x+4}+\frac2{x-4}}$, gunakan LCD $(x+4)(x-4)$. Numerator $2(x-4)-2(x+4)=-16$; denominator $2(x-4)+2(x+4)=4x$. Hasil $-4/x$, $x\ne-4,4,0$. Akar sebuah jumlah pembagi ($x=0$) bukan berasal dari denominator kecil semata.
 
 Dengan denominator terluar mengandung quotient yang juga berselisih:
-$$
+
+```math
 R=4-\frac{3}{1-\frac1{m+2}}.
-$$
+```
+
 Mula-mula $m\ne-2$. Denominator quotient di tengah $1-1/(m+2)=(m+1)/(m+2)$ harus nonnol, jadi $m\ne-1$. Sederhanakan dari dalam: $R=4-3(m+2)/(m+1)=(m-2)/(m+1)$ pada $m\ne-2,-1$. Bukan semua operasi harus dibawa ke satu LCD global bila struktur bersarang; sederhanakan lapisan secara berurutan, teruskan daftar syarat.
 
 Contoh tingkat tiga:
-$$
+
+```math
 \frac{x-\frac2{1-\frac2x}}{x+\frac2{1+\frac2x}}.
-$$
+```
+
 Pertama $x\ne0$. Denominator di dalam $1-2/x$ dan $1+2/x$ harus nonnol, jadi $x\ne2,-2$. Lalu bagian atas $x-2x/(x-2)=x(x-4)/(x-2)$. Bagian bawah $x+2x/(x+2)=x(x+4)/(x+2)$, sehingga $x\ne-4$ juga. Bagi:
-$$
+
+```math
 \frac{(x-4)(x+2)}{(x-2)(x+4)},\qquad x\ne0,2,-2,-4.
-$$
+```
+
 Hanya domain penuh yang menjamin formula hasil terhubung ke ekspresi asli.
 
 ## 5. Dua model sumber: listrik dan relativitas
 
 Untuk dua resistor ideal pasif dengan resistansi $R_1,R_2>0$ ohm dalam paralel, model rangkaian memberi
-$$
+
+```math
 R=\frac1{\frac1{R_1}+\frac1{R_2}}
 =\frac{R_1R_2}{R_1+R_2}.
-$$
+```
+
 Pembuktian aljabar: LCD $R_1R_2$, penyebut $(R_1+R_2)/(R_1R_2)$ positif, sehingga dapat dibalik. Contoh $R_1=9\Omega,R_2=18\Omega$ memberi $R=162/27=6\Omega$, lebih kecil dari kedua resistor seperti yang dapat dicek dari model. Ini latihan model ideal, bukan petunjuk membuat perangkat listrik.
 
 Untuk komposisi kecepatan satu dimensi relativitas khusus, dengan $c>0$ kelajuan cahaya,
-$$
+
+```math
 v=\frac{v_1+v_2}{1+v_1v_2/c^2}
 =\frac{c^2(v_1+v_2)}{c^2+v_1v_2}.
-$$
+```
+
 Model untuk pasangan kecepatan kolinear subluminal $|v_1|,|v_2|<c$; denominator positif karena $|v_1v_2|<c^2$. Untuk $v_1=c/3,v_2=c/4$ hasil $v=(7/12)c/(1+1/12)=7c/13<c$. Jika kedua kecepatan jauh lebih kecil dari $c$, suku $v_1v_2/c^2$ sangat kecil dan penjumlahan biasa menjadi pendekatan sangat baik. Formulanya tidak hanya berlaku “dekat kelajuan cahaya”; relativitas khusus berlaku juga pada kecepatan rendah, di mana perbedaannya kecil. Gunakan satuan yang konsisten.
 
 ## 6. Lima review dan audit editorial

@@ -29,7 +29,7 @@ Definisi volume menggunakan unit cube, additivity region yang interiornya disjoi
 
 ![Prisma tegak, miring, dan potongan tinggi](assets/prism-shear.svg)
 
-Ambil daerah S di plane z=0, height H>0. Right cylinder adalah $\{(x,y,z):(x,y)\in S,0\le z\le H\}$. Alas area B, volume $BH$. Untuk rectangle base a,b: area ab, volume abh. Untuk disk radius r: B=πr², volumeπr²h. Untuk polygon, disebut prisma right. Jika triangle base sisi s sama sisi, area $s²\sqrt3/4$; prisma length h volume $hs²\sqrt3/4$. 
+Ambil daerah S di plane z=0, height H>0. Right cylinder adalah $\{(x,y,z):(x,y)\in S,0\le z\le H\}$. Alas area B, volume $BH$. Untuk rectangle base a,b: area ab, volume abh. Untuk disk radius r: B=πr², volumeπr²h. Untuk polygon, disebut prisma right. Jika triangle base sisi s sama sisi, area $s^{2}\sqrt3/4$; prisma length h volume $hs^{2}\sqrt3/4$. 
      
 Alasan BH: bagi base menjadi kotak-kotak di grid. Extrude inner/outer union masing-masing, setiap kotak kecil area a mempunyai volume ah (box). Jadi lower dan upper volumes berbeda sebesar h kali gap area, yang dapat dibuat sewenang-wenang kecil bila S Jordan measurable. Maka volume base apa saja yang dapat diaproksimasi demikian adalah Bh. Ini adalah dasar yang lebih jelas daripada menganggap semua bentuk extruded sama rumus karena tampak serupa.
 
@@ -68,34 +68,38 @@ Untuk S pada plane z=0 dan P=(p_x,p_y,H) dengan H>0, generalized cone ialah gabu
      
 **Theorem 9-8** $V=\frac13BH$.
      
-Bukti pertama (cube berpusat): cube side a. Hubungkan center P dengan semua points pada enam faces, membagi cube menjadi enam pyramids yang congruent via cubic symmetry. Interior mereka tidak overlap (setiap ray dari center sampai boundary memilih satu face kecuali edge/corner batas). Volume tiap pyramid $a³/6$. Base a², height a/2, sehingga $a³/6=(a²)(a/2)/3=BH/3$. Dengan partial dilation only perpendicular direction, ubah height a/2 ke H sambil base tetap; volume berubah faktor yang sama 2H/a, formula $a²H/3$. Dengan shear, geser apex horizontal sebesar shift sambil base tetap; volume unchanged, formula berlaku untuk square-base pyramid arbitrary apex projection. 
+Bukti pertama (cube berpusat): cube side a. Hubungkan center P dengan semua points pada enam faces, membagi cube menjadi enam pyramids yang congruent via cubic symmetry. Interior mereka tidak overlap (setiap ray dari center sampai boundary memilih satu face kecuali edge/corner batas). Volume tiap pyramid $a^{3}/6$. Base a², height a/2, sehingga $a^{3}/6=(a^{2})(a/2)/3=BH/3$. Dengan partial dilation only perpendicular direction, ubah height a/2 ke H sambil base tetap; volume berubah faktor yang sama 2H/a, formula $a^{2}H/3$. Dengan shear, geser apex horizontal sebesar shift sambil base tetap; volume unchanged, formula berlaku untuk square-base pyramid arbitrary apex projection. 
      
 Bukti kedua (cube dari corner): cube [0,a]³, vertex P=(0,0,0). Tiga pyramid beralas faces x=a, y=a, z=a. Setiap point nonzero berada di salah satu pyramid berdasarkan koordinat maksimum (jika tie, di boundary bersama). Permutasi x,y,z rigid symmetry membuat volume ketiganya sama. Jadi masing-masing volume a³/3, base a², height a. Partial dilation dan shear seperti sebelumnya, memperoleh semua square-base pyramids.
      
 Kedua metode punya keuntungan pedagogis: pertama menghasilkan right pyramid langsung lalu shear; kedua memperlihatkan angka 1/3 langsung. Dari square base arbitrary regions, grid inner/outer decomposition base; bergabung semua pyramids kecil dengan shared apex P, interiors disjoint karena ray dari P memotong base sekali. Volume bounds hasil dari formula square pyramids, $\frac13 H B_{\rm in}\le V\le\frac13 H B_{\rm out}$. Gap→0 bila base Jordan measurable. Jadi $V=BH/3$ untuk cone umum. Atau jika memakai cross-section integral, $V=\int_0^H B(h/H)^2dh=BH/3$, namun integral belum digunakan sebagai dasar pembuktian di tahap ini.
      
-Contoh circular cone radius5, height9: V=75π. Square pyramid sisi6, height8: V=96. Jika r base double dengan H fixed, volume ×4; jika seluruh lengths ×2, volume×8. Jika cone slant height s diketahui untuk right circular cone, H=$\sqrt{s²-r²}$ (syarat s>r); slant s bukan height. Volume skew cone dengan height H dan area base B tetap BH/3. 
+Contoh circular cone radius5, height9: V=75π. Square pyramid sisi6, height8: V=96. Jika r base double dengan H fixed, volume ×4; jika seluruh lengths ×2, volume×8. Jika cone slant height s diketahui untuk right circular cone, H=$\sqrt{s^{2}-r^{2}}$ (syarat s>r); slant s bukan height. Volume skew cone dengan height H dan area base B tetap BH/3. 
 
 ### 4.1 Surface area pyramid dan model slicing
 
-Right regular hexagonal pyramid sisi alas s, height H, apex projection center. Base apothem $a=s\sqrt3/2$, slant height of lateral triangular face $\ell=\sqrt{H²+a²}$, not lateral edge from apex to corner. Base area $3sa$, lateral total $6(s\ell/2)=3s\ell$, total surface $3s(a+\ell)$, volume $saH$. Contoh s=6,H=8, a=3√3, $\ell=\sqrt{91}$, total $18(3\sqrt3+\sqrt{91})$, volume $144\sqrt3$. Jika apex tidak di atas center, side faces slant heights bisa berbeda; H dan base saja tidak cukup untuk SA. 
+Right regular hexagonal pyramid sisi alas s, height H, apex projection center. Base apothem $a=s\sqrt3/2$, slant height of lateral triangular face $\ell=\sqrt{H^{2}+a^{2}}$, not lateral edge from apex to corner. Base area $3sa$, lateral total $6(s\ell/2)=3s\ell$, total surface $3s(a+\ell)$, volume $saH$. Contoh s=6,H=8, a=3√3, $\ell=\sqrt{91}$, total $18(3\sqrt3+\sqrt{91})$, volume $144\sqrt3$. Jika apex tidak di atas center, side faces slant heights bisa berbeda; H dan base saja tidak cukup untuk SA. 
      
-Square pyramid dengan base side s dan empat lateral triangles sama sisi side s. Semua lateral edges s membuat apex projection center O (sama jarak ke empat vertices; proyeksi equidistant). Jarak center ke corner $s/\sqrt2$, maka height $s/\sqrt2$ dari $H²+(s/\sqrt2)^2=s²$. Volume $s³/(3\sqrt2)$. Surface area base s² ditambah 4 equilateral face masing-masing $s²\sqrt3/4$, total $s²(1+\sqrt3)$.
+Square pyramid dengan base side s dan empat lateral triangles sama sisi side s. Semua lateral edges s membuat apex projection center O (sama jarak ke empat vertices; proyeksi equidistant). Jarak center ke corner $s/\sqrt2$, maka height $s/\sqrt2$ dari $H^{2}+(s/\sqrt2)^2=s^{2}$. Volume $s^{3}/(3\sqrt2)$. Surface area base s² ditambah 4 equilateral face masing-masing $s^{2}\sqrt3/4$, total $s^{2}(1+\sqrt3)$.
      
-Data ukuran pyramid sejarah R8 hlm.280 menyebut “220 m² at base” dan height146.59m; wording area vs side ambigu. Sebagai **soal model**: jika base area benar 220 m², volume $\frac13(220)(146.59)$≈10,750 m³; jika base square dengan side220m, volume $\frac13(220²)(146.59)$≈2,365,000 m³. Dua interpretasi sangat berbeda, jadi jangan diam-diam mengubah satuan atau mengklaim ukuran sejarah. Jumlah blocks unit cube ≈ volume dalam m³ bila fully filled dan block unit, tetapi susunan, mortar, ruang kosong dan pemotongan menentukan jumlah sebenarnya.
+Data ukuran pyramid sejarah R8 hlm.280 menyebut “220 m² at base” dan height146.59m; wording area vs side ambigu. Sebagai **soal model**: jika base area benar 220 m², volume $\frac13(220)(146.59)$≈10,750 m³; jika base square dengan side220m, volume $\frac13(220^{2})(146.59)$≈2,365,000 m³. Dua interpretasi sangat berbeda, jadi jangan diam-diam mengubah satuan atau mengklaim ukuran sejarah. Jumlah blocks unit cube ≈ volume dalam m³ bila fully filled dan block unit, tetapi susunan, mortar, ruang kosong dan pemotongan menentukan jumlah sebenarnya.
      
-Slice parallel base: setiap ray apex memotong pada parameter sama h/H; in base triangular pyramid, each cross-section triangle similar base dengan scale h/H (SSS ratios, atau dilation). Area ratio $(h/H)²$, volume small top to whole $(h/H)^3$. Frustum cut dengan top height h from apex: volume total minus top. Jika H=12,h=3,B=48, total192, top ratio1/64 gives3, frustum189. Jangan mengurangi \((H-h)^3\) secara langsung, frustum bukan pyramid dari apex yang sama. 
+Slice parallel base: setiap ray apex memotong pada parameter sama h/H; in base triangular pyramid, each cross-section triangle similar base dengan scale h/H (SSS ratios, atau dilation). Area ratio $(h/H)^{2}$, volume small top to whole $(h/H)^3$. Frustum cut dengan top height h from apex: volume total minus top. Jika H=12,h=3,B=48, total192, top ratio1/64 gives3, frustum189. Jangan mengurangi $(H-h)^3$ secara langsung, frustum bukan pyramid dari apex yang sama. 
      
-Contoh right circular cone base r=6, height10, potong top dengan plane 4 dari apex. Radius top=2.4, V_whole=120π, V_top=(4/10)^3 120π=7.68π, remaining112.32π. Jika diketahui radius kedua ends dan height frustum, formula general \(V=\pi H_f(R²+Rr+r²)/3\) dapat diturunkan dengan subtraction similar cones; bukan asumsi bahwa volume average radii times height.
+Contoh right circular cone base r=6, height10, potong top dengan plane 4 dari apex. Radius top=2.4, V_whole=120π, V_top=(4/10)^3 120π=7.68π, remaining112.32π. Jika diketahui radius kedua ends dan height frustum, formula general $V=\pi H_f(R^{2}+Rr+r^{2})/3$ dapat diturunkan dengan subtraction similar cones; bukan asumsi bahwa volume average radii times height.
 
 ## 5. Volume bola: bukti melalui tumpukan silinder
 
 ![Silinder dalam dan luar mendekati setengah bola](assets/ball-slices.svg)
 
-Ball unit radius1 center origin: $x²+y²+z²\le1$. Symmetry upper half z≥0 and lower half sama volume, cukup hitung hemisphere. Potong plane pada level $z=k/n$ untuk k=0,...,n; height tiap layer 1/n. Cross-section pada z adalah disk radius $\sqrt{1-z²}$, area $\pi(1-z²)$. Karena z≥0, fungsi area menurun. Cylinder dengan radius upper endpoint \(\sqrt{1-(k/n)^2}\) berada di dalam layer; radius lower endpoint \(\sqrt{1-((k-1)/n)^2}\) meliputi layer dari luar. Maka volume hemisphere H memenuhi lower/upper sums
-$$L_n=\frac{\pi}{n}\sum_{k=1}^{n}\left(1-\frac{k²}{n²}\right)
+Ball unit radius1 center origin: $x^{2}+y^{2}+z^{2}\le1$. Symmetry upper half z≥0 and lower half sama volume, cukup hitung hemisphere. Potong plane pada level $z=k/n$ untuk k=0,...,n; height tiap layer 1/n. Cross-section pada z adalah disk radius $\sqrt{1-z^{2}}$, area $\pi(1-z^{2})$. Karena z≥0, fungsi area menurun. Cylinder dengan radius upper endpoint $\sqrt{1-(k/n)^2}$ berada di dalam layer; radius lower endpoint $\sqrt{1-((k-1)/n)^2}$ meliputi layer dari luar. Maka volume hemisphere H memenuhi lower/upper sums
+
+```math
+L_n=\frac{\pi}{n}\sum_{k=1}^{n}\left(1-\frac{k^{2}}{n^{2}}\right)
 \le H\le
-U_n=\frac{\pi}{n}\sum_{k=0}^{n-1}\left(1-\frac{k²}{n²}\right).$$
+U_n=\frac{\pi}{n}\sum_{k=0}^{n-1}\left(1-\frac{k^{2}}{n^{2}}\right).
+```
+
 Gap telescopes: $U_n-L_n=\pi/n$. Misal n=4, squared radii lower values 15/16,12/16,7/16,0; L₄=34π/64=17π/32, U₄=L₄+π/4=25π/32. Kedua bounds mengapit volume aktual. n=6 seperti sumber: squared radii 35/36,32/36,27/36,20/36,11/36,0; sum125/36; L₆=125π/216, U₆=161π/216. Jangan menyebutnya exact volume hemisphere.
 
 ### 5.1 Mengapa sum kuadrat menuju sepertiga?
@@ -104,15 +108,27 @@ Mulai dari lebih sederhana: $\sum_{k=1}^n (k/n)(1/n)$ adalah area tangga pada un
      
 Untuk squared sum $\frac1n\sum_{k=1}^n(k/n)^2$, tangga 3D terdiri dari box height1/n dan square base side k/n. Bayangkan pyramid square base unit dan vertex pada corner cube lainnya: horizontal cross-section pada fraction t dari apex merupakan square side t. Pada slice k−1 hingga k, inner/outer cross-sections side (k−1)/n,k/n. Upper sum dan lower sum berbeda1/n, telescopes. Karena pyramid volume tepat1/3 dari §4, kedua bounds converge ke1/3. Ini bukti yang sesuai dengan intuisi sumber staircase, tidak mengasumsikan volume ball. 
      
-Bukti aljabar tambahan: $\sum_{k=1}^n k²=n(n+1)(2n+1)/6$, dapat diturunkan dari telescoping $(k+1)^3-k^3=3k²+3k+1$ dan sum k. Maka 
-$$\frac1{n³}\sum k²=\frac{(n+1)(2n+1)}{6n²}
-=\frac13+\frac{1}{2n}+\frac1{6n²}\to\frac13.$$
+Bukti aljabar tambahan: $\sum_{k=1}^n k^{2}=n(n+1)(2n+1)/6$, dapat diturunkan dari telescoping $(k+1)^3-k^3=3k^{2}+3k+1$ dan sum k. Maka 
+
+```math
+\frac1{n^{3}}\sum k^{2}=\frac{(n+1)(2n+1)}{6n^{2}}
+=\frac13+\frac{1}{2n}+\frac1{6n^{2}}\to\frac13.
+```
+
 Kesetaraan sum finite eksak; limit menuju1/3. Induksi dan sum dibahas lebih formal di R1 Bab16 nanti.
      
 Substitusi:
-$$L_n=\pi\left(1-\frac1{n³}\sum k²\right)\to\pi(1-1/3)=\frac{2\pi}3.$$
+
+```math
+L_n=\pi\left(1-\frac1{n^{3}}\sum k^{2}\right)\to\pi(1-1/3)=\frac{2\pi}3.
+```
+
 Karena U_n−L_n→0, squeeze memaksa hemisphere volume $2\pi/3$, ball unit $4\pi/3$. Dilation 3D oleh r memberi
-$$V_{\rm ball}=\frac43\pi r³.$$
+
+```math
+V_{\rm ball}=\frac43\pi r^{3}.
+```
+
 Sekarang hipotesis yang sebelumnya dipakai untuk ellipsoid terbukti melalui prinsip approximation pada solid biasa. Sphere adalah permukaan; jika ditanya volume bola, yang diukur adalah interior plus boundary, bukan surface saja. Contoh r=3, V=36π; jika diameter8, radius4, V=256π/3. 
      
 ## 6. Luas sphere: argumen lapisan tipis
@@ -120,32 +136,62 @@ Sekarang hipotesis yang sebelumnya dipakai untuk ellipsoid terbukti melalui prin
 ![Annulus dan shell: selisih, dibagi tebal](assets/thin-shell.svg)
 
 Sumber R8 9.5 memberi argument kedua untuk circle circumference: jika outer radius r+h, h>0, annulus area
-$$B_h=\pi[(r+h)²-r²]=2\pi rh+\pi h².$$
+
+```math
+B_h=\pi[(r+h)^{2}-r^{2}]=2\pi rh+\pi h^{2}.
+```
+
 Pikirkan rectangle length C(r),width h dibungkus di sisi dalam; area underestimate, sisi luar C(r+h) memberi overestimate. Secara geometris pada annulus halus, bounds
-$$C(r)h < B_h < C(r+h)h.$$
+
+```math
+C(r)h < B_h < C(r+h)h.
+```
+
 Perlu prinsip tidak memotong dan tidak menyusut area ketika membentangkan shell secara radial, yang pada sumber intuitif; bisa didukung melalui sectors kecil dan estimasi polygon di Bab 8.3 B. Bagi h>0, C(r)<2πr+πh<C(r+h). Karena C(r+h)=(r+h)/r C(r) dari uniform dilation length (r>0), limit h→0 memberi C(r)=2πr. Jadi ini alternative proof memakai area saja dan scaling panjang, bukan mengambil rumus C sejak awal. Untuk circle, ketaksamaan akhirnya juga dapat diverifikasi dengan formula yang sudah kita buktikan sebelumnya.
      
 Sekarang sphere area s(r). Volume shell antara radii r,r+h:
-$$V_h=\frac43\pi[(r+h)^3-r^3]
-=\frac43\pi(3r²+3rh+h²)h.$$
+
+```math
+V_h=\frac43\pi[(r+h)^3-r^3]
+=\frac43\pi(3r^{2}+3rh+h^{2})h.
+```
+
 Untuk surface sphere smooth, radial thickness h sama. R8 memakai bounds $s(r)h<V_h<s(r+h)h$ dengan analogi inner/outer surface: saat melebarkan radial, patch surface area meningkat. Sebagai justifikasi yang lebih eksplisit, ambil polyhedral patches kecil pada sphere, buat truncated pyramids dengan apex center dan patch inner/outer corresponding; sepanjang radial thickness, patch area antara inner dan outer karena scaling. Refinement memberi bounds pada sphere; membutuhkan surface-area approximation yang benar (patches tidak ganda, angular diameters mengecil). Ini prinsip geometric limit, bukan bukti untuk arbitrary rough/fractal surfaces. Kita nyatakan asumsi smooth sphere dan ordinary surface area tepat. 
      
 Bagi h dan gunakan s(r+h)=((r+h)/r)^2s(r) (surface area under uniform dilation), sehingga upper/lower converge ke s(r). Tengah converge ke
-$$\frac43\pi\cdot3r²=4\pi r².$$
+
+```math
+\frac43\pi\cdot3r^{2}=4\pi r^{2}.
+```
+
 Maka formula area sphere:
-$$S=4\pi r².$$
-Ini juga hubungan geometris bahwa derivative vol terhadap radius adalah surface area, tetapi formal derivative definition menyusul Calculus I. Contoh sphere radius4 area64π, ball volume256π/3; berbeda satuan. Jika sphere area16π, radius2, volume32π/3. Gap shell radius3 to3.1 volume $\frac43\pi(3.1³-27)$, pendekatan tipis s(3)·0.1=3.6π, tetapi exact slightly larger.
+
+```math
+S=4\pi r^{2}.
+```
+
+Ini juga hubungan geometris bahwa derivative vol terhadap radius adalah surface area, tetapi formal derivative definition menyusul Calculus I. Contoh sphere radius4 area64π, ball volume256π/3; berbeda satuan. Jika sphere area16π, radius2, volume32π/3. Gap shell radius3 to3.1 volume $\frac43\pi(3.1^{3}-27)$, pendekatan tipis s(3)·0.1=3.6π, tetapi exact slightly larger.
      
 ### 6.1 Binomial powers yang dipakai
 
 R8 9.5 mengakhiri Bab 9 dengan latihan algebra untuk powers. 
-$$
-(a+b)^2=a²+2ab+b²,\qquad (a+b)^3=(a+b)(a²+2ab+b²)=a³+3a²b+3ab²+b³.
-$$
+
+```math
+(a+b)^2=a^{2}+2ab+b^{2},\qquad (a+b)^3=(a+b)(a^{2}+2ab+b^{2})=a^{3}+3a^{2}b+3ab^{2}+b^{3}.
+```
+
 Kali dengan (a+b):
-$$(a+b)^4=a^4+4a³b+6a²b²+4ab³+b^4.$$
+
+```math
+(a+b)^4=a^4+4a^{3}b+6a^{2}b^{2}+4ab^{3}+b^4.
+```
+
 Kembali kali (a+b):
-$$(a+b)^5=a^5+5a^4b+10a³b²+10a²b³+5ab^4+b^5.$$
+
+```math
+(a+b)^5=a^5+5a^4b+10a^{3}b^{2}+10a^{2}b^{3}+5ab^4+b^5.
+```
+
 Periksa coefficient melalui penjumlahan dua term adjacent (Pascal). Contoh a=2,b=1: 16+32+24+8+1=81=3⁴; power5 32+80+80+40+10+1=243=3⁵. Untuk h→0 dengan r fixed, membagi selisih cubic oleh h menyisakan 3r² + suku yang menuju nol; inilah mekanisme shell. Tidak memerlukan pembuktian binomial theorem untuk semua n sekarang.
      
 ## 7. Latihan

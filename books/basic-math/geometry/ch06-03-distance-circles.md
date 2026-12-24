@@ -5,7 +5,11 @@
 ## 1. Dari koordinat ke jarak
 
 Titik P=(2,−3) dan Q=(−4,5) memiliki perpindahan bertanda (−6,8). Komponen pertama negatif tidak berarti jarak negatif. Bayangkan dua ruas tegak lurus: satu mendatar dari P ke R=(−4,−3), satu vertikal dari R ke Q. Panjangnya masing-masing 6 dan 8; hipotenusa adalah PQ, panjangnya 10. Pythagoras yang sudah dibuktikan dapat diterapkan karena R adalah siku. Dalam definisi analitik dengan origin dan sumbu ortogonal berunit sama,
-$$d(P,Q)=\sqrt{(x_2-x_1)^2+(y_2-y_1)^2}.$$
+
+```math
+d(P,Q)=\sqrt{(x_2-x_1)^2+(y_2-y_1)^2}.
+```
+
 Bukti: jika kedua koordinat berbeda, konstruksi R=(x₂,y₁) memberikan dua kaki $|x_2-x_1|, |y_2-y_1|$. Jika satu selisih nol, kedua titik pada satu garis koordinat, rumus mengurangi menjadi nilai mutlak. Jika dua selisih nol, jaraknya nol. Dengan demikian tak perlu memaksakan segitiga kanan degenerat. Rumus ini diturunkan dalam geometri bidang dan dapat dipakai sebagai **definisi analitik** dari jarak di $\mathbb R^2$.
 
 | Istilah | Asal | Definisi dan status |
@@ -35,27 +39,47 @@ Untuk segitiga A=(2,5), B=(2,−1), C=(−6,−1), BC mendatar panjang 8, AB ver
 ### 2.1 Titik ekuidistan dan akar
 
 P=(1,2), A=(−2,6), B=(5,−1). $PA^2=(-3)^2+4^2=25$, $PB^2=4^2+(-3)^2=25$. Jadi P ekuidistan dari A,B. Untuk mencari titik pada y-axis yang berjarak sama dari A=(−2,1), B=(4,3), tulis K=(0,k):
-$$4+(k-1)^2=16+(k-3)^2.$$
+
+```math
+4+(k-1)^2=16+(k-3)^2.
+```
+
 Ekspansi $k^2-2k+5=k^2-6k+25$ sehingga $4k=20$, k=5. Cek jarak kuadrat 20 di kedua sisi. K berada pada garis sumbu AB; telah dibuktikan secara sintetik di 6.2. Dengan titik pada garis horizontal y=c, ganti komponen pertama dengan parameter. Jika koefisien parameter hilang, dapat terjadi tak ada solusi atau seluruh garis jika pusat simetris terhadap garis tersebut. 
 
 Cari k agar jarak dari A=(1,2) ke B=(4,k) adalah 5: $9+(k-2)^2=25$, $k=2\pm4=-2,6$. Untuk r yang lebih kecil dari selisih horizontal 3, tidak ada solusi; jika r=3 hanya k=2. Jangan membagi dengan k atau memilih hanya akar utama ketika menyelesaikan persamaan kuadrat. Rujuk radikal dasar.
 
 **Jarak dengan rasio.** K=(0,y), A=(3,1), B=(−6,4). Cari K dengan $d(B,K)=2d(A,K)$. Karena kedua nonnegatif, ekuivalen kuadrat:
-$$36+(y-4)^2=4[9+(y-1)^2].$$
+
+```math
+36+(y-4)^2=4[9+(y-1)^2].
+```
+
 Kembangkan $y^2-8y+52=4y^2-8y+40$, jadi $3y^2=12$, $y=\pm2$. Untuk y=2, B²=40, A²=10; y=−2, B²=72, A²=18. Keduanya sah. Rasio negatif tidak masuk model panjang kecuali kedua nol; kuadratkan hanya sesudah memeriksa syarat. 
 
 ### 2.2 Converse Pythagoras lengkap tanpa SSS
 
 Untuk segitiga sembarang, pilih sistem dengan satu vertex C sebagai origin, CA arah positif x, A=(a,0), B=(u,v), a>0, v≠0. Definisikan b=CB dan c=AB. 
-$$c^2=(u-a)^2+v^2=a^2+[u^2+v^2]-2au=a^2+b^2-2au.$$
+
+```math
+c^2=(u-a)^2+v^2=a^2+[u^2+v^2]-2au=a^2+b^2-2au.
+```
+
 Jika c²=a²+b², maka $2au=0$, dan a>0 memberi u=0. Jadi B pada sumbu y, CA tegak lurus CB. Sebaliknya telah dibuktikan di Bab 6.2. Sekarang tidak perlu menunggu SSS, karena formula jarak terbukti tanpa converse. 
 
 ## 3. Jarak 3D dan n dimensi
 
 P=(3,−2,4), proyeksi pada bidang xy adalah pasangan (3,−2), atau triple (3,−2,0) jika dipandang sebagai titik dalam ruang semula. Pada xz: (3,4) atau (3,0,4); pada yz: (−2,4) atau (0,−2,4). Proyeksi bukan sekadar mengganti tanda; komponen yang tegak lurus bidang dihapus. Jarak dari origin menuju proyeksi xy adalah $\sqrt{13}$; dari proyeksi ke P, 4. Dua ruas itu siku karena sumbu z tegak lurus bidang xy. Pythagoras dua kali menghasilkan $d(O,P)=\sqrt{13+16}=\sqrt{29}$. Untuk P=(a,b,c), Q=(d,e,f), translasi oleh −P memindahkan P ke origin dan Q ke (d−a,e−b,f−c) dengan koordinat perubahan sama, sehingga
-$$d(P,Q)=\sqrt{(d-a)^2+(e-b)^2+(f-c)^2}.$$
+
+```math
+d(P,Q)=\sqrt{(d-a)^2+(e-b)^2+(f-c)^2}.
+```
+
 Secara analitik rumus itu juga definisi. Dua titik sama satu atau dua koordinat masih sah. Dalam $\mathbb R^n$, n integer positif, titik berupa tuple $X=(x_1,\ldots,x_n)$, dan
-$$d(X,Y)=\sqrt{\sum_{i=1}^n(y_i-x_i)^2}.$$
+
+```math
+d(X,Y)=\sqrt{\sum_{i=1}^n(y_i-x_i)^2}.
+```
+
 Simetri, nonnegatif dan nol hanya jika seluruh komponen sama mengikuti aljabar seperti 2D. Untuk r>0, $d(rX,rY)^2=r^2d(X,Y)^2$, sehingga $d(rX,rY)=r\,d(X,Y)$; jika r real sembarang nilainya $|r|d(X,Y)$. Translasi oleh A: $(Y+A)-(X+A)=Y-X$, jarak tetap. 
 
 **Perluasan metrik.** Untuk membuktikan ketaksamaan segitiga nD, misalkan $u=Y-X,v=Z-Y$; $\|u\|^2=\sum u_i^2$. Jika $\|v\|=0$, relasi trivial. Jika tidak, $0\le\sum(u_i-tv_i)^2$ untuk $t=\sum u_iv_i/\sum v_i^2$. Substitusi memberi $\left(\sum u_iv_i\right)^2\le\|u\|^2\|v\|^2$. Jadi $\sum u_iv_i\le\|u\|\|v\|$. Kembangkan $\|u+v\|^2=\|u\|^2+2\sum u_iv_i+\|v\|^2\le(\|u\|+\|v\|)^2$. Kedua ruas nonnegatif sehingga $\|u+v\|\le\|u\|+\|v\|$, yaitu d(X,Z)≤d(X,Y)+d(Y,Z). Inilah bentuk awal Cauchy–Schwarz (dua nama matematikawan; teori dot product formal nanti). Bukti aljabar tidak memerlukan visualisasi 4D. 
@@ -67,11 +91,19 @@ Tidak semua tuple menggambarkan posisi fisik. Suatu event dapat ditulis (x,y,z,t
 ![Lingkaran sebagai lokus dan garis melalui titik tetap](assets/circle-rational.svg)
 
 Lingkaran pusat C=(h,k) radius r>0 ialah himpunan P=(x,y) dengan d(C,P)=r. Karena r positif, kedua ruas nonnegatif; kuadrat dan akar utama memberikan kesetaraan dua arah:
-$$(x-h)^2+(y-k)^2=r^2.$$
+
+```math
+(x-h)^2+(y-k)^2=r^2.
+```
+
 Contoh pusat (−3,2), r=4 memberi $(x+3)^2+(y-2)^2=16$. Persamaan $(x-4)^2+(y+5)^2=6$ berarti pusat (4,−5), r=√6. Pusat origin memberi $x^2+y^2=r^2$. R8 hlm. 120 dan R1 hlm. 203 mempunyai contoh salah tulis dua ekspresi x; variabel kedua seharusnya y agar membentuk lingkaran. Jangan meniru salah cetak: $(x+2)^2+(x+3)^2=7$ tidak membatasi y sehingga bukan lingkaran biasa. 
 
 Untuk r>0: $d<r$ daerah interior terbuka; $d\le r$ cakram tertutup; $d>r$ eksterior. Persamaan kuadrat jumlah =0 memberi satu titik pusat; = negatif tidak mempunyai solusi real, bukan radius negatif. Bentuk umum $x^2+y^2+Ax+By+C=0$ dapat melengkapkan kuadrat:
-$$(x+A/2)^2+(y+B/2)^2=A^2/4+B^2/4-C.$$
+
+```math
+(x+A/2)^2+(y+B/2)^2=A^2/4+B^2/4-C.
+```
+
 Misal $x^2+y^2-6x+4y+4=0$ menjadi $(x-3)^2+(y+2)^2=9$; pusat (3,−2), radius 3. Syarat ruas kanan positif untuk lingkaran proper. Jika koefisien kuadrat tidak sama atau muncul xy, formula ini bukan otomatis lingkaran.
 
 ### 4.1 Potongan dengan garis
@@ -79,7 +111,11 @@ Misal $x^2+y^2-6x+4y+4=0$ menjadi $(x-3)^2+(y+2)^2=9$; pusat (3,−2), radius 3.
 Pusat (2,3) dan lingkaran melalui (0,1): r²=(−2)²+(−2)²=8. Persamaan $(x-2)^2+(y-3)^2=8$. Pada sumbu y, x=0 memberi $(y-3)^2=4$, y=1,5. Pada sumbu x, y=0 memberi $(x-2)^2=-1$, tidak ada. Pada garis x=3, y=3±√7. Umumnya garis x=a memotong jika $r^2-(a-h)^2\ge0$: dua titik bila positif, satu bila nol (tangen), nihil bila negatif. Pada y=b serupa. Jika hanya satu potongan, jangan menyebut dua titik berimpit tanpa menjelaskan kasus akar nol.
 
 **Bola permukaan 3D.** Pusat (h,k,l), radius r>0:
-$$(x-h)^2+(y-k)^2+(z-l)^2=r^2.$$
+
+```math
+(x-h)^2+(y-k)^2+(z-l)^2=r^2.
+```
+
 Jika z=0, irisan dengan bidang xy menjadi $(x-h)^2+(y-k)^2=r^2-l^2$, lingkaran bila positif, titik bila nol, kosong bila negatif. Isi bola memakai $\le$, bukan persamaan. Contoh pusat (−2,3,1), radius 4, persamaan $(x+2)^2+(y-3)^2+(z-1)^2=16$; irisan z=0 radius √15. Rumus volume dan luas permukaan sphere dipelajari kemudian dan tidak diturunkan dari persamaan ini saja.
 
 ## 5. Titik rasional dan semua tripel Pythagoras
@@ -87,9 +123,17 @@ Jika z=0, irisan dengan bidang xy menjadi $(x-h)^2+(y-k)^2=r^2-l^2$, lingkaran b
 Tripel positif a²+b²=c² memberi titik rasional (a/c,b/c) pada lingkaran satuan. Sebaliknya jika x,y rasional dan x²+y²=1, pilih penyebut bersama c>0 dan integer a=cx,b=cy; kalikan persamaan dengan c² memberi a²+b²=c². Untuk segitiga proper, x,y bukan nol dan ambil panjang absolut; tanda mengatur posisi titik di kuadran. Jika a,b,c punya faktor bersama, pembagian dengan FPB memberi tripel primitif, tetapi argumen tidak mengklaim semua nilai parameter menghasilkan tripel primitif.
 
 Buat garis melalui titik khusus S=(−1,0) dengan slope t, $y=t(x+1)$. Substitusikan ke lingkaran:
-$$t^2(x+1)^2=1-x^2=(1+x)(1-x).$$
+
+```math
+t^2(x+1)^2=1-x^2=(1+x)(1-x).
+```
+
 S selalu merupakan satu solusi. Jika x≠−1, bagi tepat dengan x+1, lalu $t^2(x+1)=1-x$, sehingga
-$$x=\frac{1-t^2}{1+t^2}, \qquad y=t(x+1)=\frac{2t}{1+t^2}.$$
+
+```math
+x=\frac{1-t^2}{1+t^2}, \qquad y=t(x+1)=\frac{2t}{1+t^2}.
+```
+
 Penyebut 1+t²>0 untuk semua t real. Identitas $(1-t^2)^2+4t^2=(1+t^2)^2$ membuktikan hasil memenuhi lingkaran. Jika t rasional, x,y rasional. Sebaliknya untuk titik rasional (x,y) dengan x≠−1, t=y/(x+1) rasional, perhitungan di atas memulihkan titik tersebut. Jadi **semua** titik rasional kecuali (−1,0) terparametrisasi. Titik khusus itu harus ditambahkan; garis vertikal melalui S menjelaskan mengapa tak ada slope real berhingga yang mewakilinya. Jika dua t berbeda memberi titik sama, rumus balik t=y/(x+1) memberi nilai sama, kontradiksi. Jadi injektif. Ada tak hingga bilangan rasional t, sehingga tak hingga titik rasional, dan setelah mengabaikan sumbu serta tanda, masih tak hingga tripel tak serupa.
 
 Contoh t=−2: x=−3/5,y=−4/5, panjang 3,4,5; t=3/2: x=−5/13,y=12/13; t=2/7: x=45/53,y=28/53. Untuk t=n/m rasional dengan integer m≠0, clearing denominators memberikan $(m^2-n^2,2mn,m^2+n^2)$. Ambil absolut bagian kaki; m=±n atau n=0 menghasilkan satu kaki nol dan tidak memberi segitiga proper. Semua tripel positif dapat diperoleh dari titik rasional dengan penyebut bersama, lalu pengalian apabila diperlukan; tidak harus setiap tripel mentah dari formula primitif. Contoh t=−3/4 memberi (7/25,−24/25); tripel (7,24,25). 
@@ -595,7 +639,7 @@ Gunakan bentuk akar atau pecahan eksak jika tidak diminta desimal.
 
 105. Ekspansi tiap komponen mengeluarkan r²; akar utama |r|=r. Sama dalam n dimensi.
 
-106. $(x+2)^2+(y−3)^2=4/25$ dan $x^2+(y−2)^2+(z+1)^2=7$.
+106. $(x+2)^2+(y-3)^2=4/25$ dan $x^2+(y-2)^2+(z+1)^2=7$.
 
 107. r²=5; y-axis kedua (0,0); x-axis x=−1±1, yaitu (0,0),(−2,0); x=1 memberi y=2±1, (1,1),(1,3).
 

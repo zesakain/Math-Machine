@@ -27,16 +27,17 @@ Operasi biner adalah aturan mengenai pasangan input. Pada bilangan real, tambah,
 
 **Pangkat.** Untuk $n\ge1$ integer, $a^n$ mengalikan $n$ faktor $a$. $-a^2=-(a^2)$ tetapi $(-a)^2=a^2$. $3x^2$ berarti 3 mengalikan $x^2$, bukan $(3x)^2$. Aturan:
 
-$$
+```math
 a^m a^n=a^{m+n},\quad
 \frac{a^m}{a^n}=a^{m-n}\ (a\ne0),\quad
 (a^m)^n=a^{mn},
-$$
-$$
+```
+
+```math
 (ab)^n=a^nb^n,\qquad
 (a/b)^n=a^n/b^n\ (b\ne0),\qquad
 a^0=1\ (a\ne0).
-$$
+```
 
 Untuk indeks positif, bukti berasal dari mengelompokkan deretan faktor. Indeks negatif memakai invers (Bab 2.3 B) dan membutuhkan basis nonnol. $0^0$ tidak ditetapkan sebagai 1 di dalam hukum aljabar dasar ini. Jangan mengambil denominator yang berubah nol setelah pembatalan. Jika sebuah kelompok berpangkat nol, kelompok itu sendiri harus nonnol; misalnya $(x+2)^0/(x-5)^0=1$ hanya untuk $x\ne-2,5$.
 
@@ -69,10 +70,12 @@ $(a+b)^2=a^2+b^2$ hanya bila $ab=0$ pada real karena suku tengah $2ab=0$. Misal 
 ### Indeks simbolik dan basis kelompok
 
 Untuk integer $n,m\ge0$, $4a^{2n+3}\cdot 3a^{m+1}=12a^{2n+m+4}$. Untuk $x\ne-2,3$,
-$$
+
+```math
 \frac{(x+2)^{n+6}(x-3)^5}{(x+2)^{n+1}(x-3)}
 =(x+2)^5(x-3)^4.
-$$
+```
+
 Domain asli tetap berlaku, karena denominator bisa nol. Simbol indeks dari huruf lain atau simbol arbitrer mengikuti hukum yang sama jika bilangan indeks memenuhi syarat. Dalam $x^{p}x^{r}/x^q$, untuk $x\ne0$ serta indeks integer, hasil $x^{p+r-q}$. Bila selisih negatif, bentuk invers boleh ditulis.
 
 **Catatan sumber:** §2.8 mendeskripsikan operasi biner secara singkat, di sini dipertegas sebagai aturan dari pasangan terurut ke nilai. Hlm. 98 butir 2.460/461 menguji perbedaan simbol negasi/relasi; visual memastikan simbol tidak hilang dalam ekstraksi. Butir 2.533 hlm. 102 dan kuncinya hlm. 119 diperiksa visual: kelompok ketiga tidak berpangkat tiga; angka 3 adalah pangkat kelompok kedua. Prinsip yang digunakan adalah setiap basis berpangkat $n$ diulang tepat $n$ kali. Kunci 2.590 (hlm. 120) memberi 1 namun syarat basis pembilang dan penyebut tidak nol harus dipertahankan. Pembahasan 2.487/488 tentang “dua digit” diperjelas dengan definisi himpunan. Paket baru mengajarkan keluarga keterampilan dan memperbaiki syarat, bukan menyalin kunci.

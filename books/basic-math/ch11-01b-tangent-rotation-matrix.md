@@ -15,7 +15,11 @@
 | Matriks | Latin *matrix*, induk/wadah. | Susunan bilangan menurut baris dan kolom; tindakan pada vektor kolom melalui dot product baris. |
 
 Dari unit circle, bila cos x≠0,
-$$\tan x=\frac{\sin x}{\cos x}.$$
+
+```math
+\tan x=\frac{\sin x}{\cos x}.
+```
+
 Bila ray melalui (a,b)≠O, sin=b/r dan cos=a/r, sehingga tan=b/a jika a≠0. Dalam triangle kanan acute, tan=opposite/adjacent: rasio dua kaki, bukan hypotenuse. Contoh ray (−3,4), tan=−4/3, meskipun radius5; ray parallel (6,−8) memberi sama karena ray opposite memiliki slope sama. Jika a=0, arah vertikal, tan tidak terdefinisi (b≠0). Null vector bukan ray. 
 
 Domain tan: R kecuali x=π/2+kπ, k∈Z. Karena cos nol persis titik tersebut dan sin ±1, tidak ada pembatalan. Tanda QI+, QII−, QIII+, QIV−; pada horizontal rays tan0=tanπ=0. Tan negative angle odd: tan(−x)=−tan x. Dari sin(x+π)=−sin x dan cos(x+π)=−cos x, quotient tetap, jadi period π. Ini period terkecil positive: tan T=tan0=0 memaksa T∈πZ. 
@@ -30,12 +34,24 @@ Nilai tan special:
 Jika tan=t real, sin=t cos, maka identitas sin²+cos²=1 ⇒(1+t²)cos²=1. Jadi **semua pasangan** $(\cos,\sin)=(\varepsilon/\sqrt{1+t^2},\varepsilon t/\sqrt{1+t^2})$, ε=±1 (kedua terkait tanda). Misalnya t=−3/2, cos=±2/√13, sin=∓3/√13. Tanda bukan dua pilihan independen. t=0, sin0, cos±1 (arah 0 atau π). Jika interval acute, cos positive. Bila hanya ingin θ∈(−π/2,π/2), tan memiliki satu solusi tiap t karena monotonic dan unbounded, inverse tan diperkenalkan secara konseptual, fungsi inverse terperinci di bab fungsi. 
 
 Fungsi reciprocal:
-$$\cot x=\frac{\cos x}{\sin x}\quad(\sin x\ne0),\qquad \sec x=\frac1{\cos x},\quad \csc x=\frac1{\sin x}.$$
+
+```math
+\cot x=\frac{\cos x}{\sin x}\quad(\sin x\ne0),\qquad \sec x=\frac1{\cos x},\quad \csc x=\frac1{\sin x}.
+```
+
 R1 hlm.270 mendefinisikan cot x=1/tan x. Definisi literal ini hanya berlaku ketika tan ada dan bukan nol, yakni sin≠0 **dan** cos≠0; formula cos/sin memperluas domain pada cos=0 (cot=0), definisi standar kotangen. Kita bedakan keduanya dengan jelas, bukan menyamakan pembagian oleh fungsi tak terdefinisi. 
 Domain kotangen/cosecant: x≠kπ. Domain secant: x≠π/2+kπ. Tan dan cot periodπ (cot(−x)=−cot x); sec dan csc period2π, sec even, csc odd. Csc tidak pernah 0, sec juga tidak. Range cot/tan seluruh real; sec/csc $(-\infty,-1]\cup[1,\infty)$, karena |sin|,|cos|≤1. Identitas:
-$$1+\tan^2x=\sec^2x$$
+
+```math
+1+\tan^2x=\sec^2x
+```
+
 dari bagi sin²+cos²=1 dengan cos² (cos≠0);
-$$1+\cot^2x=\csc^2x$$
+
+```math
+1+\cot^2x=\csc^2x
+```
+
 dari bagi dengan sin² (sin≠0). Tidak memperluas identitas algebra ke titik yang salah satu fungsi tidak terdefinisi; domain bersama penting.
 
 
@@ -110,16 +126,35 @@ Model balloon: d=240 m, tanθ=√3 pada θ=π/3, tinggi=240√3 m. Triangle deng
 
 **Pantulan biliar (model ideal R1 p271).** Kita bentuk rectangle width W=8, height H=12 (berbeda dari source 7×10), origin O=(0,0), B=(W,0), C=(W,H), P=(0,p) dengan p=7. Benda kecil bergerak dari P menuju kanan-bawah membuat sudut acute θ terhadap **vertikal ke bawah**, bukan horizontal. t=tanθ>0. Law of reflection: komponen normal terhadap dinding berubah tanda, tangential tetap (model tanpa spin, friction, radius). Tujuan menghitung jarak untuk urutan hit bottom Q→right M→top N. 
 Perpindahan awal mesti Δy=−p, Δx=p t. Maka Q=(p t,0). Syarat 0<pt<W agar Q berada dalam sisi bawah (bukan corner). d(O,Q)=pt; d(P,Q)=p√(1+t²); d(Q,B)=W−pt. Setelah pantul bottom, Δy positif dan ratio Δx/Δy=t. Sampai vertical wall x=W:
-$$M=(W,m),\quad m=\frac{W-pt}{t}=\frac Wt-p.$$
+
+```math
+M=(W,m),\quad m=\frac{W-pt}{t}=\frac Wt-p.
+```
+
 Syarat 0<m<H. d(B,M)=m; d(Q,M)=m√(1+t²)=(W−pt)√(1+t^{-2}); d(M,C)=H−m. Setelah pantul vertical wall, Δx negatif, Δy positif, mencapai top:
-$$N=(W-t(H-m), H)=(2W-t(H+p), H).$$
+
+```math
+N=(W-t(H-m), H)=(2W-t(H+p), H).
+```
+
 d(M,N)=(H−m)√(1+t²). Syarat 0<x_N<W dan urutan sebelumnya ⇒
-$$\frac{W}{H+p}<t<\min(W/p,\;2W/(H+p)).$$
+
+```math
+\frac{W}{H+p}<t<\min(W/p,\;2W/(H+p)).
+```
+
 Karena m>0 memberi t<W/p dan m<H memberi t>W/(H+p), x_N>0 memberi t<2W/(H+p), x_N<W ekuivalen t>W/(H+p). Jika equality, salah satu hit corner, model pantul corner perlu aturan tambahan. Untuk W=8,H=12,p=7, rentang 8/19<t<16/19 (W/p>16/19). 
 Contoh t=1/2: Q=(7/2,0), m=16−7=9, M=(8,9), N=(16−19/2,12)=(13/2,12). d(O,Q)=7/2, d(P,Q)=7√5/2, d(Q,B)=9/2, d(B,M)=9, d(Q,M)=9√5/2, d(M,C)=3, d(M,N)=3√5/2. Untuk θ=30° t=1/√3, periksa rentang, formula menghasilkan Qx=7/√3, m=8√3−7, N_x=16−19/√3, jarak masing-masing dari formula tersebut. 
 Jika diberikan s=sinθ, θ acute ⇒cosθ=√(1−s²), t=s/√(1−s²). Maka lima formula:
-$$d(O,Q)=\frac{ps}{\sqrt{1-s^2}},\quad d(P,Q)=\frac p{\sqrt{1-s^2}},\quad d(Q,B)=W-\frac{ps}{\sqrt{1-s^2}},$$
-$$d(B,M)=\frac{W\sqrt{1-s^2}}s-p,\quad d(Q,M)=\frac Ws-\frac p{\sqrt{1-s^2}}.$$
+
+```math
+d(O,Q)=\frac{ps}{\sqrt{1-s^2}},\quad d(P,Q)=\frac p{\sqrt{1-s^2}},\quad d(Q,B)=W-\frac{ps}{\sqrt{1-s^2}},
+```
+
+```math
+d(B,M)=\frac{W\sqrt{1-s^2}}s-p,\quad d(Q,M)=\frac Ws-\frac p{\sqrt{1-s^2}}.
+```
+
 Semua berlaku hanya 0<s<1 dan angular domain for intended sequence. Hubungan ini menyelesaikan keluarga source p271 tentang parameter tan dan sin, bukan sekadar plot. 
 
 ![Pantulan pada tiga sisi](assets/billiard-trig.svg)
@@ -129,49 +164,106 @@ Semua berlaku hanya 0<s<1 dan angular domain for intended sequence. Hubungan ini
 Tujuan tidak hanya menghafal formula. Kita ingin memperoleh koordinat arah x+y dari arah x dan y, dengan operasi bilangan. R1 memberi pembuktian melalui dua coordinate systems dan squared distance. Gunakan unit circle dan isometri rotasi geometris yang telah dibuktikan (atau perubahan axes orthogonal yang mempertahankan jarak). Jangan menggunakan formula matriks rotasi trig yang sedang ingin dibuktikan, karena ia bergantung rumus penjumlahan.
 
 Ambil P=U_0=(1,0), Q=U_{A+B}=(cos(A+B),sin(A+B)). Dari squared Euclidean distance,
-$$d(P,Q)^2=(\cos(A+B)-1)^2+\sin^2(A+B)=2-2\cos(A+B).$$
+
+```math
+d(P,Q)^2=(\cos(A+B)-1)^2+\sin^2(A+B)=2-2\cos(A+B).
+```
+
 Sekarang ubah axes menjadi sumbu x' yang arah A dan sumbu y' yang arah A+π/2. Secara definisi radian dan angle orientation, relatif axes baru P berada pada sudut −A, Q pada sudut B; jarak tidak berubah (unit orthonormal axes; bisa dipahami memutar seluruh figur −A, tanpa menggunakan komponen matrix). Maka P'=(cos A,−sin A), Q'=(cos B,sin B). 
-$$d(P',Q')^2=(\cos B-\cos A)^2+(\sin B+\sin A)^2=2-2\cos A\cos B+2\sin A\sin B.$$
+
+```math
+d(P',Q')^2=(\cos B-\cos A)^2+(\sin B+\sin A)^2=2-2\cos A\cos B+2\sin A\sin B.
+```
+
 Kedua jarak sama, sehingga 
-$$\boxed{\cos(A+B)=\cos A\cos B-\sin A\sin B}.$$
+
+```math
+\boxed{\cos(A+B)=\cos A\cos B-\sin A\sin B}.
+```
+
 Untuk sine, gunakan sin(A+B)=cos(A+B−π/2). Terapkan formula cos sum dengan A dan B−π/2. Dari quarter-turn identities cos(B−π/2)=sin B, sin(B−π/2)=−cos B. Maka
-$$\boxed{\sin(A+B)=\sin A\cos B+\cos A\sin B}.$$
+
+```math
+\boxed{\sin(A+B)=\sin A\cos B+\cos A\sin B}.
+```
+
 Formula berlaku semua real A,B karena modulo, tidak hanya acute. Contoh A=π/3,B=π/4, jumlah7π/12=105°. sin=√3/2·√2/2+1/2·√2/2=(√6+√2)/4, cos=(√2−√6)/4 negative QII. 
 
 Difference formula dari ganti B→−B dengan parity:
-$$\sin(A-B)=\sin A\cos B-\cos A\sin B,\quad
-\cos(A-B)=\cos A\cos B+\sin A\sin B.$$
+
+```math
+\sin(A-B)=\sin A\cos B-\cos A\sin B,\quad
+\cos(A-B)=\cos A\cos B+\sin A\sin B.
+```
+
 Contoh sin(π/12)=sin(π/3−π/4)=(√6−√2)/4, cos(π/12)=(√6+√2)/4. Periksa masing-masing nonnegative (15° in QI), jumlah kuadrat1. 
 Formula tan addition (pengembangan): jika cos A,cos B≠0 dan 1−tan A tan B≠0,
-$$\tan(A+B)=\frac{\tan A+\tan B}{1-\tan A\tan B}.$$
+
+```math
+\tan(A+B)=\frac{\tan A+\tan B}{1-\tan A\tan B}.
+```
+
 Dari quotient dua rumus dan bagi numerator/denominator dengan cos A cos B. Syarat terakhir ekuivalen cos(A+B)≠0 under syarat awal. Jika cos A nol, formula quotient ini tidak berlaku meskipun tan(A+B) mungkin ada; gunakan rumus sin/cos asli, jangan memperluas secara simbolik. Misal tan(π/4+π/4) undefined (denominator0), sementara sin/cos formula valid. 
 
 ## 5. Identitas double-angle, half-angle dan multiple angles
 
 Set A=B=x:
-$$\sin2x=2\sin x\cos x,\quad \cos2x=\cos^2 x-\sin^2 x.$$
+
+```math
+\sin2x=2\sin x\cos x,\quad \cos2x=\cos^2 x-\sin^2 x.
+```
+
 Dengan Pythagorean identity, cos2x=2cos²x−1=1−2sin²x. Isolasi kuadrat:
-$$\cos^2 x=\frac{1+\cos2x}{2},\quad \sin^2 x=\frac{1-\cos2x}{2}.$$
+
+```math
+\cos^2 x=\frac{1+\cos2x}{2},\quad \sin^2 x=\frac{1-\cos2x}{2}.
+```
+
 Ini empat formula SC6–SC9 R1. Semua untuk real x tanpa pembagi fungsi trig. Untuk half-angle ganti x→x/2:
-$$\cos(x/2)=\pm\sqrt{\frac{1+\cos x}{2}},\quad
-\sin(x/2)=\pm\sqrt{\frac{1-\cos x}{2}}.$$
+
+```math
+\cos(x/2)=\pm\sqrt{\frac{1+\cos x}{2}},\quad
+\sin(x/2)=\pm\sqrt{\frac{1-\cos x}{2}}.
+```
+
 Tanda harus sesuai interval half angle. Jika 0≤x≤π/2, x/2∈[0,π/4], kedua nonnegative. Jika −π/2≤x≤0, x/2∈[−π/4,0], cos positive dan sin nonpositive. Data cos x saja tidak menentukan sign keduanya untuk arbitrary real x, karena x dan x+2π mempunyai cos sama tetapi half angles differ π dan signs flip. 
 Contoh cos(π/8)=√((1+√2/2)/2)=√(2+√2)/2, sin(π/8)=√(2−√2)/2. Nilai positif sebab π/8 QI. Contoh x=−3π/4, cos x=−√2/2, x/2=−3π/8 QIV, sin half=−√(2+√2)/2, cos half=√(2−√2)/2. 
 Jika sin x=3/5 dan x acute, cos x=4/5, sin2x=24/25, cos2x=1−2·9/25=7/25. Jika sin x=3/5 tanpa quadrant, cos=±4/5, sin2x=±24/25, cos2x=7/25 tetap. **Catatan source R1 p276 exercise5:** meminta satu nilai sin2x dari sin x saja tetapi tidak mencetak interval; dua tanda harus dipertimbangkan, atau jika mengadopsi interval acute dari contoh sebelumnya, sebut asumsi. Exercise6 cos2x memang unik dari sin²x. 
 
 Multiple-angle derivasi: tulis s=sin x,c=cos x. 
-$$\sin3x=\sin(2x+x)=2sc\cdot c+(c^2-s^2)s=3sc^2-s^3=3s-4s^3.$$
+
+```math
+\sin3x=\sin(2x+x)=2sc\cdot c+(c^2-s^2)s=3sc^2-s^3=3s-4s^3.
+```
+
 Cos3x=(c²−s²)c−2sc·s=c³−3cs²=4c³−3c. 
-$$\sin4x=2\sin2x\cos2x=4sc(c^2-s^2).$$
-$$\sin5x=\sin(4x+x)=\sin4x\,c+\cos4x\,s.$$
+
+```math
+\sin4x=2\sin2x\cos2x=4sc(c^2-s^2).
+```
+
+```math
+\sin5x=\sin(4x+x)=\sin4x\,c+\cos4x\,s.
+```
+
 Dari cos4x=(c²−s²)²−(2sc)²=c⁴−6s²c²+s⁴, maka sin5x=5sc⁴−10s³c²+s⁵=16s⁵−20s³+5s. 
 Satu metode berulang:
 sin((n+1)x)=sin(nx)c+cos(nx)s dan cos((n+1)x)=cos(nx)c−sin(nx)s, dimulai n=1. Tidak perlu menghafal polinom panjang. Pastikan rumus hanya exponent pada nilai sin/cos, bukan pada angle.
 
 Product-to-sum untuk m,n integer (nyatanya berlaku semua real):
-$$\sin(mx)\sin(nx)=\frac{\cos((m-n)x)-\cos((m+n)x)}2,$$
-$$\sin(mx)\cos(nx)=\frac{\sin((m+n)x)+\sin((m-n)x)}2,$$
-$$\cos(mx)\cos(nx)=\frac{\cos((m+n)x)+\cos((m-n)x)}2.$$
+
+```math
+\sin(mx)\sin(nx)=\frac{\cos((m-n)x)-\cos((m+n)x)}2,
+```
+
+```math
+\sin(mx)\cos(nx)=\frac{\sin((m+n)x)+\sin((m-n)x)}2,
+```
+
+```math
+\cos(mx)\cos(nx)=\frac{\cos((m+n)x)+\cos((m-n)x)}2.
+```
+
 Bukti: expand cos sum/diff; kurangkan dua persamaan menghasilkan 2 sin·sin, jumlahkan memberi 2 cos·cos. Expand sin sum/diff; jumlah memberi 2 sin·cos. Tanda penting pada perbedaan. Sebaliknya dapat mengurai sum dua fungsi melalui ganti A=(u+v)/2, B=(u−v)/2, misal sin u+sin v=2sin((u+v)/2)cos((u−v)/2). Ini pengembangan yang akan membantu kalkulus integrasi, bukan komposisi musik.
 
 Optimisasi model matematis: panjang horizontal suatu aliran air ideal diberikan d(θ)=2K sinθ cosθ, K>0 tetap dan 0≤θ≤π/2. Gunakan sin2θ: d=K sin2θ≤K. Kesamaan jika 2θ=π/2, θ=π/4 (45°), karena 2θ∈[0,π]. Endpoint θ=0 atauπ/2 memberi d=0. Jika arah/level/nozzle berbeda atau efek tahanan lingkungan, model tidak otomatis berlaku. R1 memberi dua latihan serupa bentuk 2v²/g sinθ cosθ dan 2c sinθ cosθ; kita menganalisis **ekspresi fungsi** untuk v,g,c konstanta positif, bukan klaim akurasi dunia fisik. Batas maksimum masing-masing v²/g dan c diperoleh karena amplitude pengali. 
@@ -179,20 +271,24 @@ Optimisasi model matematis: panjang horizontal suatu aliran air ideal diberikan 
 ## 6. Dari polar rotation ke matriks
 
 R1 Bab 11 §6 kini membuktikan formula coordinate rotation yang sebelumnya hanya preview Geometri. Jika P=(x,y) ditulis polar (r,θ), rotasi origin φ mengirim P' ke (r,θ+φ). Gunakan rumus penjumlahan:
-$$
+
+```math
 \begin{aligned}
 x'&=r\cos(\theta+\phi)=r\cos\theta\cos\phi-r\sin\theta\sin\phi\\
 &=x\cos\phi-y\sin\phi,\\
 y'&=r\sin(\theta+\phi)=r\sin\theta\cos\phi+r\cos\theta\sin\phi\\
 &=x\sin\phi+y\cos\phi.
 \end{aligned}
-$$
+```
+
 Kasus r=0 langsung P=P'=origin, sehingga berlaku semua titik. Notasi vektor kolom:
-$$
+
+```math
 R_\phi=\begin{pmatrix}\cos\phi&-\sin\phi\\\sin\phi&\cos\phi\end{pmatrix},\qquad
 R_\phi\begin{pmatrix}x\\y\end{pmatrix}
 =\begin{pmatrix}x'\\y'\end{pmatrix}.
-$$
+```
+
 Definisi multiplication matrix-vector 2×2: untuk M=((a,b),(c,d)), hasil (ax+by,cx+dy). Ini dot tiap baris dengan kolom, bukan operasi komponen satu-satu atau penjumlahan diagonal. Contoh M=((4,−2),(3,1)), P=(2,5), hasil (8−10,6+5)=(−2,11). Ukuran vektor column2×1 cocok karena matrix punya 2 kolom. 
 Kolom pertama R ialah image e1=(1,0), kolom kedua image e2=(0,1). Keduanya orthonormal (norm1 dan dot0). Dengan ekspansi (cx−sy)²+(sx+cy)²=x²+y², norm terpelihara. Bukti ini dapat digunakan **setelah** rumus addition sudah terbukti; jika memakai sebagai premis pembuktian addition, circular. Determinan c²+s²=1 sehingga orientasi tetap. 
 

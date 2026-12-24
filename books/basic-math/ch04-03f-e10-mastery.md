@@ -47,7 +47,9 @@ Ringkasan sumber §10.9 menuliskan Parabola sebagai label §10.7; isi yang sesua
 
 Misal $a^4b^6=x^4y^2$. Diminta $a^2$ dengan semua huruf real. Tetapkan $u=a^2\ge0$, maka $u^2b^6=x^4y^2$. Jika $b\ne0$, 
 
-$$u=\sqrt{\frac{x^4y^2}{b^6}}=\frac{x^2|y|}{|b|^3}.$$
+```math
+u=\sqrt{\frac{x^4y^2}{b^6}}=\frac{x^2|y|}{|b|^3}.
+```
 
 Cabang negatif tidak sah sebagai $u=a^2$ kecuali nol. Jika $b=0$, ruas kiri selalu nol; jika $x=0$ atau $y=0$, semua $u\ge0$ sah; selain itu tidak ada. Jika yang diminta $a$, baru selesaikan $a^2=u$ dengan dua tanda atau nol. Ini keluarga latihan sumber 10.450, dengan nilai berbeda dan cabang eksplisit.
 

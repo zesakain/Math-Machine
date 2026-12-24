@@ -5,9 +5,11 @@
 ## 1. Produk pecahan: mengapa numerator dengan numerator?
 
 Untuk bilangan real $A,B,C,D$ dengan $B,D\ne0$,
-$$
+
+```math
 \frac AB\cdot\frac CD=(AB^{-1})(CD^{-1})=AC(BD)^{-1}=\frac{AC}{BD}.
-$$
+```
+
 Langkah tengah memakai asosiatif dan komutatif; $B^{-1}D^{-1}=(BD)^{-1}$ karena $(BD)(B^{-1}D^{-1})=1$ dan invers unik. Ini bukti, bukan aturan yang muncul karena kebiasaan susunan simbol.
 
 Ketika $A,B,C,D$ adalah ekspresi polinomial, mereka bernilai real pada input yang diberikan. Maka identitas sama berlaku **pada domain kedua pecahan**. Tidak ada aturan bahwa denominator dapat nol asal pembilang dari pecahan lain juga nol. Produk tidak pernah mendefinisikan nilai yang tidak dimiliki faktor.
@@ -15,10 +17,12 @@ Ketika $A,B,C,D$ adalah ekspresi polinomial, mereka bernilai real pada input yan
 Contoh bilangan: $14/15\cdot9/28=(1/2)(3/5)=3/10$ setelah mencoret faktor bersama lintas pecahan. Cara cepat: sebelum mengalikan 14×9 dan 15×28, bagi 14 dan 28 dengan 14, bagi 9 dan 15 dengan 3.
 
 Contoh polinomial:
-$$
+
+```math
 \frac{3x}{7y}\cdot\frac{14y^2}{9x^2}
 =\frac{2y}{3x},\quad x,y\ne0.
-$$
+```
+
 Kita boleh mencoret $x$ lintas pecahan karena faktor denominator asal $x^2$ nonnol. Kita tidak boleh menyatakan $y=0$ sekarang sah, karena denominator asal $7y$ memerlukan $y\ne0$.
 
 Prosedur:
@@ -31,14 +35,16 @@ Prosedur:
 
 ## 2. Produk berbagai bentuk: kelompok, trinomial, tanda, tiga faktor
 
-$$
+```math
 \frac{x+6}{x-4}\cdot\frac{x-2}{x+6}
 =\frac{x-2}{x-4},\qquad x\ne4,-6.
-$$
+```
+
 Faktor $x+6$ berada atas pecahan pertama dan bawah kedua.
 
 Untuk dua quotient kuadrat,
-$$
+
+```math
 \begin{aligned}
 \frac{x^2+x-20}{x^2-7x+12}\cdot
 \frac{x^2-2x-15}{x^2+3x-4}
@@ -46,37 +52,46 @@ $$
 \frac{(x-5)(x+3)}{(x+4)(x-1)}\\
 &=\frac{(x+5)(x-5)(x+3)}{(x-3)(x+4)(x-1)},
 \end{aligned}
-$$
+```
+
 domain $x\ne4,3,-4,1$. Tidak semua kelompok yang tampak serupa adalah faktor sama. Dalam soal ini hanya $x-4$ yang hilang.
 
 Contoh dengan faktor silang dan tanda:
-$$
+
+```math
 \frac{-x^2-5x-6}{x^2+7x+10}\cdot\frac{6x+30}{x^2+3x}
 =\frac{-(x+2)(x+3)}{(x+2)(x+5)}
 \frac{6(x+5)}{x(x+3)}
 =-\frac6x,
-$$
+```
+
 domain $x\ne-2,-5,0,-3$. Hasil akhir pendek, tetapi semua empat larangan tetap diperlukan.
 
 Satu polinomial dapat ditulis dengan denominator 1:
-$$
+
+```math
 (2x+5)\frac{x-3}{(2x+5)^2}
 =\frac{x-3}{2x+5},\quad x\ne-5/2.
-$$
+```
+
 Atau $4x^3\cdot\frac{3ab}{x}=12abx^2$ dengan $x\ne0$.
 
 Untuk tiga pecahan,
-$$
+
+```math
 \frac{x+4}{x-5}\cdot\frac{x-5}{x+2}\cdot\frac{x-3}{x+4}
 =\frac{x-3}{x+2},\quad x\ne5,-2,-4.
-$$
+```
+
 Asosiatif mengizinkan dua hasil kali dahulu atau semua faktor dianalisis bersama. Domain mencakup denominator dari ketiga faktor.
 
 **Kelompok berpeubah banyak:**
-$$
+
+```math
 \frac{u-2v}{u+v}\cdot\frac{u+3v}{u-4v}\cdot\frac{u-4v}{u-2v}
 =\frac{u+3v}{u+v},
-$$
+```
+
 dengan $u+v\ne0$, $u-4v\ne0$, $u-2v\ne0$. Kumpulan input terlarang bukan angka tunggal, melainkan tiga garis pada bidang.
 
 **Faktor yang tidak dapat difaktorkan rasional.** Untuk $(u^2+u-3)/(u-2)\cdot(u-2)/(u+5)$, hasil $(u^2+u-3)/(u+5)$, domain $u\ne2,-5$. Tidak perlu memaksa faktorisasi kuadrat ke koefisien integer; hanya faktor bersama yang diperlukan. Jika denominator memuat kuadrat tanpa pasangan integer, cari akar real (lengkapi kuadrat dari 4.1 A), bukan menganggap semua nilai sah.
@@ -84,69 +99,85 @@ dengan $u+v\ne0$, $u-4v\ne0$, $u-2v\ne0$. Kumpulan input terlarang bukan angka t
 ## 3. Pembagian: invert **pembagi**, lalu kalikan
 
 Untuk $A/B\div C/D$, tiga syarat:
-$$
+
+```math
 B\ne0,\quad D\ne0,\quad C\ne0.
-$$
+```
+
 Syarat pertama dan kedua memastikan kedua quotient awal ada. Ketiga memastikan pembagi $C/D\ne0$. Dengan itu:
-$$
+
+```math
 \frac AB\div\frac CD=\frac AB\cdot\frac DC=\frac{AD}{BC}.
-$$
+```
+
 Bukti: hasil kali dengan $C/D$ harus kembali $A/B$; $D/C$ adalah invers pembagi karena $(C/D)(D/C)=1$. Jangan membalik quotient pertama; jangan membalik kedua quotient.
 
 Contoh angka $8/9\div 4/15=8/9\cdot15/4=10/3$. Jika pembagi 0/15, tidak ada hasil. Jika pembagi 4/0, quotient pembagi sendiri tidak ada. Dua kesalahan berbeda, keduanya dilarang.
 
 Contoh aljabar:
-$$
+
+```math
 \frac{6x^2}{5a}\div\frac{3x}{10a^3}
 =\frac{6x^2}{5a}\frac{10a^3}{3x}=4a^2x.
-$$
+```
+
 Domain $a,x\ne0$: $a\ne0$ karena dua denominator awal, $x\ne0$ karena numerator pembagi. Bentuk akhir adalah polinomial yang hidup pada 0, tetapi **ekspresi awal** tidak.
 
-$$
+```math
 \frac{x^2-16}{x^2+2x-8}\div
 \frac{x^2+x-6}{x^2+7x+12}
 =\frac{(x-4)(x+4)}{(x+4)(x-2)}
 \frac{(x+3)(x+4)}{(x+3)(x-2)}
 =\frac{(x-4)(x+4)}{(x-2)^2}.
-$$
+```
+
 Domain: denominator pertama $x\ne-4,2$; denominator pembagi $x\ne-3,-4$; numerator pembagi $x\ne-3,2$. Gabung $x\ne-4,-3,2$. Perhatikan faktor $x+4$ yang semula dilarang tetapi muncul lagi di numerator akhir.
 
 Pembagi polinomial $x-7$ berarti $(x-7)/1$. Contoh $\frac{(x-7)(x+1)}{(x-4)(x+2)}\div(x-7)=\frac{x+1}{(x-4)(x+2)}$, dengan $x\ne7,4,-2$. Syarat $x\ne7$ tidak datang dari denominator 1, melainkan dari pembagi nonnol.
 
 Jika quotient dibagi konstanta nonnol, tinggal kalikan invers. Jika polinomial dibagi quotient:
-$$
+
+```math
 (4x+3)\div\frac{3(4x+3)}{x-2}
 =\frac{x-2}{3},\qquad x\ne2,-3/4.
-$$
+```
+
 Saat $x=-3/4$, pembagi nol; saat $x=2$, pembagi tak terdefinisi. Bentuk akhir tidak membatalkan kedua larangan itu.
 
 ## 4. Bentuk bertingkat dan tanda
 
 Pangkat memberi banyak peluang mencoret faktor, tetapi juga banyak kemungkinan lupa domain.
-$$
+
+```math
 (x+3)^4\cdot\frac{(x-7)^2}{(x+3)^3}
 =(x+3)(x-7)^2,\quad x\ne-3.
-$$
+```
+
 Untuk
-$$
+
+```math
 (x^2+4)^3\cdot\frac{(x-5)^2}{(x^2+4)^2}
 =(x^2+4)(x-5)^2
-$$
+```
+
 domain semua real karena $x^2+4>0$. Bentuk kelompok yang tampak rumit bukan otomatis denominator dapat nol.
 
-$$
+```math
 (u-3v)^5\div\frac{(u-3v)^2}{u+2v}
 =(u-3v)^3(u+2v),
-$$
+```
+
 tetapi syarat $u+2v\ne0$ dan $u-3v\ne0$. Tanda pada pangkat tidak mengubah aturan nonnol.
 
 Contoh tanda: $\frac{-15a^2b^3}{6c}\div\frac{5ab}{-4c^2}=2ab^2c$, dengan $a,b,c\ne0$. Dua negatif saling meniadakan. Pencoretan tanda -1 dapat dilakukan dengan faktor bersama seperti koefisien lain.
 
 Contoh faktor beda tanda:
-$$
+
+```math
 \frac{6(x+2)}{x-8}\cdot\frac{8-x}{3(x+5)}
 =-\frac{2(x+2)}{x+5},\quad x\ne8,-5.
-$$
+```
+
 Karena $(8-x)=-(x-8)$, satu negatif tertinggal.
 
 ### Pembagi nol versus hasil nol

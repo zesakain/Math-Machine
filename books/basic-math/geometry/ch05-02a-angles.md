@@ -14,37 +14,37 @@ Dengan lingkaran berpusat di P, gambarkan busur dalam daerah yang dimaksud. Busu
 
 ## 2. Notasi dan orientasi: dua konvensi yang harus dibedakan
 
-Menurut R8, \(\angle QPM\) menunjuk daerah yang dipilih menurut konteks (busur/gambar, atau sudut internal segitiga), vertex selalu huruf tengah P. Tanpa keterangan dan untuk dua sinar berbeda nonberlawanan, lazimnya yang dimaksud sudut lebih kecil dari \(180^\circ\). \(\angle P\) boleh jika hanya satu sudut relevan pada P. Jika terdapat banyak sinar, nama tunggal ambigu. 
+Menurut R8, $\angle QPM$ menunjuk daerah yang dipilih menurut konteks (busur/gambar, atau sudut internal segitiga), vertex selalu huruf tengah P. Tanpa keterangan dan untuk dua sinar berbeda nonberlawanan, lazimnya yang dimaksud sudut lebih kecil dari $180^\circ$. $\angle P$ boleh jika hanya satu sudut relevan pada P. Jika terdapat banyak sinar, nama tunggal ambigu. 
 
-Menurut R1, urutan eksplisit mengatasi ambiguitas: sinar pertama \(\overrightarrow{PQ}\), sinar kedua \(\overrightarrow{PM}\), lalu putar **berlawanan jarum jam** dari pertama ke kedua. Sudut berorientasi itu \(\angle QPM\); \(\angle MPQ\) menggunakan arah balik urutan dengan putaran tetap berlawanan jarum jam, sehingga umumnya daerah lainnya. Tanda panah busur menegaskan konvensi. Kita tulis kata **CCW** (*counterclockwise*) saat memakai konvensi R1. Tanpa penanda itu, ikuti konteks R8. Contoh: dari kanan ke atas secara CCW \(90^\circ\), dari atas ke kanan CCW \(270^\circ\). Dalam konteks R8 tanpa busur dan dua sinar yang sama, sudut kecil keduanya \(90^\circ\). Ini tidak kontradiktif; definisi notasi berbeda.
+Menurut R1, urutan eksplisit mengatasi ambiguitas: sinar pertama $\overrightarrow{PQ}$, sinar kedua $\overrightarrow{PM}$, lalu putar **berlawanan jarum jam** dari pertama ke kedua. Sudut berorientasi itu $\angle QPM$; $\angle MPQ$ menggunakan arah balik urutan dengan putaran tetap berlawanan jarum jam, sehingga umumnya daerah lainnya. Tanda panah busur menegaskan konvensi. Kita tulis kata **CCW** (*counterclockwise*) saat memakai konvensi R1. Tanpa penanda itu, ikuti konteks R8. Contoh: dari kanan ke atas secara CCW $90^\circ$, dari atas ke kanan CCW $270^\circ$. Dalam konteks R8 tanpa busur dan dua sinar yang sama, sudut kecil keduanya $90^\circ$. Ini tidak kontradiktif; definisi notasi berbeda.
 
 Jika kedua sinar berimpit, kita membedakan sudut nol (sinar itu saja sebagai batas, tanpa interior) dan sudut penuh (seluruh bidang). R1 menyimpan notasi berurutan biasa untuk sudut nol pada dua sinar berimpit; sudut penuh ditunjuk dengan busur mengelilingi satu putaran. Jika sinar berlawanan dengan P di antara Q dan M, kedua daerah terpilih menjadi dua sudut lurus yang berbeda sebagai himpunan titik namun sama ukuran.
 
 ## 3. Derajat, ukuran, dan perbandingan
 
-*Derajat*, Latin *gradus*, langkah atau tingkat. Satu putaran penuh diberi nilai \(360^\circ\). Setengah putaran \(180^\circ\) (lurus), seperempat \(90^\circ\) (siku-siku). Tanda ° adalah simbol satuan sudut, bukan pangkat nol. Ukuran sudut dinotasikan \(m(A)\), atau \(m(\angle QPM)\). Angka \(50^\circ\) adalah ukuran, bukan sudut sebagai daerah.
+*Derajat*, Latin *gradus*, langkah atau tingkat. Satu putaran penuh diberi nilai $360^\circ$. Setengah putaran $180^\circ$ (lurus), seperempat $90^\circ$ (siku-siku). Tanda ° adalah simbol satuan sudut, bukan pangkat nol. Ukuran sudut dinotasikan $m(A)$, atau $m(\angle QPM)$. Angka $50^\circ$ adalah ukuran, bukan sudut sebagai daerah.
 
 | Ukuran | Nama |
 |---|---|
-| \(0^\circ\) | nol, sinar berimpit tanpa putaran |
-| \(0^\circ<\theta<90^\circ\) | lancip (*acute*, dari Latin *acutus*, tajam) |
-| \(\theta=90^\circ\) | siku-siku |
-| \(90^\circ<\theta<180^\circ\) | tumpul (*obtuse*, dari Latin *obtusus*, tumpul) |
-| \(180^\circ\) | lurus |
-| \(180^\circ<\theta<360^\circ\) | refleks (*reflex*, dari Latin *reflectere*, membengkok kembali) |
-| \(360^\circ\) | penuh |
+| $0^\circ$ | nol, sinar berimpit tanpa putaran |
+| $0^\circ<\theta<90^\circ$ | lancip (*acute*, dari Latin *acutus*, tajam) |
+| $\theta=90^\circ$ | siku-siku |
+| $90^\circ<\theta<180^\circ$ | tumpul (*obtuse*, dari Latin *obtusus*, tumpul) |
+| $180^\circ$ | lurus |
+| $180^\circ<\theta<360^\circ$ | refleks (*reflex*, dari Latin *reflectere*, membengkok kembali) |
+| $360^\circ$ | penuh |
 
-Untuk dua daerah dari sinar berbeda, ukuran menjumlah \(360^\circ\). Jika ukuran kecil \(72^\circ\), yang lain \(288^\circ\). Jika keduanya lurus, masing-masing \(180^\circ\). Bila \(\theta=0^\circ\) dan penuh, hubungan 0+360 tetap benar. Mengatakan sudut A lebih kecil dari B berarti \(m(A)<m(B)\), bukan A harus merupakan subset B dalam bidang. 
+Untuk dua daerah dari sinar berbeda, ukuran menjumlah $360^\circ$. Jika ukuran kecil $72^\circ$, yang lain $288^\circ$. Jika keduanya lurus, masing-masing $180^\circ$. Bila $\theta=0^\circ$ dan penuh, hubungan 0+360 tetap benar. Mengatakan sudut A lebih kecil dari B berarti $m(A)<m(B)$, bukan A harus merupakan subset B dalam bidang. 
 
 ### Definisi sektor dan pilihan satuan luas (R1)
 
 *Sektor/juring* dari Latin *sector*, pemotong: irisan sudut terpilih dengan cakram berpusat pada vertex. Jika seluruh cakram D dan juring S, Lang mendefinisikan ukuran derajat melalui bagian luas:
 
-\[
+```math
 \frac{\operatorname{luas}(S)}{\operatorname{luas}(D)}=\frac{\theta}{360}.
-\]
+```
 
-Ambil luas cakram positif. Setengah dan seperempat cakram menghasilkan \(180^\circ\) dan \(90^\circ\); setengah dari siku-siku \(45^\circ\), sepertiga \(30^\circ\). Kita mengasumsikan bahwa mengganti radius dengan faktor skala yang sama mengalikan luas kedua daerah dengan faktor kuadrat yang sama, sehingga rasio tetap. Pembuktian skala luas dan luas lingkaran akan dipelajari di bagian dilasi. Saat ini \(A_D=\pi r^2\) adalah fakta yang diasumsikan untuk latihan, bukan hasil yang baru dibuktikan.
+Ambil luas cakram positif. Setengah dan seperempat cakram menghasilkan $180^\circ$ dan $90^\circ$; setengah dari siku-siku $45^\circ$, sepertiga $30^\circ$. Kita mengasumsikan bahwa mengganti radius dengan faktor skala yang sama mengalikan luas kedua daerah dengan faktor kuadrat yang sama, sehingga rasio tetap. Pembuktian skala luas dan luas lingkaran akan dipelajari di bagian dilasi. Saat ini $A_D=\pi r^2$ adalah fakta yang diasumsikan untuk latihan, bukan hasil yang baru dibuktikan.
 
 Satuan panjang menentukan satuan luas: jika panjang diukur cm, area diukur cm². Sisi persegi 3 cm menghasilkan luas 9 cm², bukan 9 cm. Jika 3 cm ditulis 30 mm, luas 900 mm²; angka 9 berubah tetapi besaran tetap. Bila satuan tetap disepakati kita dapat menyebut angka luas saja; jangan membandingkan angka dari unit berbeda. Ini melengkapi konvensi satuan R1 Bab 5 §1.
 
@@ -52,44 +52,44 @@ Satuan panjang menentukan satuan luas: jika panjang diukur cm, area diukur cm².
 
 *Adjacent* terkait Latin *adjacere*, berdekatan. Dalam penggunaan R8 dua sudut bersebelahan memiliki sinar bersama; untuk menggunakan aturan penjumlahan luas/ukuran, kita juga harus memastikan kedua interior tidak bertumpang tindih dan gabungannya merupakan daerah sudut yang dimaksud. Jika satu sudut 30° sepenuhnya di dalam sudut 50° dengan satu sinar sama, menjumlah keduanya akan menghitung daerah 30° dua kali. Jika sinar kedua berada di antara dua batas luar pada daerah terpilih, diperoleh
 
-\[
+```math
 m(\angle QPR)+m(\angle RPM)=m(\angle QPM).
-\]
+```
 
-*Suplementer* (Latin *supplementum*, tambahan penyempurna) berarti jumlah \(180^\circ\); *komplementer* (Latin *complere*, melengkapi) berarti jumlah \(90^\circ\). Tidak harus berdekatan secara posisi untuk memenuhi definisi angka. Jika dua sudut membentuk sepasang linear dengan sinar luar berlawanan dan satu sinar dalam bersama, otomatis suplementer. Contoh \(m(A)=4x+10^\circ,m(B)=2x-10^\circ\) (angka koefisien dalam derajat) dan pasangan linear: \(6x=180\) → \(x=30\), ukuran \(130^\circ,50^\circ\). Pemeriksaan jumlah 180 dan keduanya nonnegatif.
+*Suplementer* (Latin *supplementum*, tambahan penyempurna) berarti jumlah $180^\circ$; *komplementer* (Latin *complere*, melengkapi) berarti jumlah $90^\circ$. Tidak harus berdekatan secara posisi untuk memenuhi definisi angka. Jika dua sudut membentuk sepasang linear dengan sinar luar berlawanan dan satu sinar dalam bersama, otomatis suplementer. Contoh $m(A)=4x+10^\circ,m(B)=2x-10^\circ$ (angka koefisien dalam derajat) dan pasangan linear: $6x=180$ → $x=30$, ukuran $130^\circ,50^\circ$. Pemeriksaan jumlah 180 dan keduanya nonnegatif.
 
-*Bisektor* dari Latin *bis* (dua kali), *secare* (memotong). Sinar pembagi sudut membelah daerah yang dipilih menjadi dua sudut bersebelahan sama ukuran. Jika sudut \(76^\circ\), masing-masing \(38^\circ\); jika sudut refleks \(250^\circ\), pembaginya berada dalam daerah besar, menghasilkan dua sudut \(125^\circ\), bukan \(55^\circ\) dari sudut kecil. Pemilihan daerah penting.
+*Bisektor* dari Latin *bis* (dua kali), *secare* (memotong). Sinar pembagi sudut membelah daerah yang dipilih menjadi dua sudut bersebelahan sama ukuran. Jika sudut $76^\circ$, masing-masing $38^\circ$; jika sudut refleks $250^\circ$, pembaginya berada dalam daerah besar, menghasilkan dua sudut $125^\circ$, bukan $55^\circ$ dari sudut kecil. Pemilihan daerah penting.
 
 ### Preview sifat tegak lurus yang dinyatakan di R1 §5.1
 
-Dua garis yang membentuk sudut siku-siku disebut tegak lurus (\(\perp\)); *perpendicular* berakar dari Latin *perpendiculum*, alat pemberat ukur tegak. Sebagai fakta dasar bidang Euclidean yang digunakan Lang, melalui titik P ada tepat satu garis tegak lurus pada garis L; jika \(K\perp L\) dan \(L\parallel M\), maka \(K\perp M\); jika \(K\perp L\) dan \(L\perp M\), maka \(K\parallel M\) (konvensi paralel juga mengizinkan identik). Kita belum membuktikannya; bagian 5.2 C/R8 §1.5 akan menelaah tegak lurus, pembuktian dan konstruksi. Jarak/garis/sinar, ketaksamaan, SEG 1–2, satuan luas dan aksioma paralel/perp dari R1 §5.1 kini seluruhnya tercatat.
+Dua garis yang membentuk sudut siku-siku disebut tegak lurus ($\perp$); *perpendicular* berakar dari Latin *perpendiculum*, alat pemberat ukur tegak. Sebagai fakta dasar bidang Euclidean yang digunakan Lang, melalui titik P ada tepat satu garis tegak lurus pada garis L; jika $K\perp L$ dan $L\parallel M$, maka $K\perp M$; jika $K\perp L$ dan $L\perp M$, maka $K\parallel M$ (konvensi paralel juga mengizinkan identik). Kita belum membuktikannya; bagian 5.2 C/R8 §1.5 akan menelaah tegak lurus, pembuktian dan konstruksi. Jarak/garis/sinar, ketaksamaan, SEG 1–2, satuan luas dan aksioma paralel/perp dari R1 §5.1 kini seluruhnya tercatat.
 
 ## 5. Panjang busur dan luas juring
 
-Sudut pusat \(\theta\) memotong bagian \(\theta/360\) dari seluruh keliling lingkaran \(C\). Dengan distribusi panjang busur sebanding dengan ukurannya pada lingkaran beradius tetap:
+Sudut pusat $\theta$ memotong bagian $\theta/360$ dari seluruh keliling lingkaran $C$. Dengan distribusi panjang busur sebanding dengan ukurannya pada lingkaran beradius tetap:
 
-\[
+```math
 s=\frac{\theta}{360}C,\qquad
 A_S=\frac{\theta}{360}A_D.
-\]
+```
 
-\(s\) panjang (cm, m), \(A_S\) luas (cm², m²). Jika \(C=48\) cm, \(\theta=75^\circ\), maka \(s=75/360\cdot48=10\) cm. Jika \(\theta=x^\circ\), maka \(s=48x/360=2x/15\) cm untuk \(0\le x\le360\). Jika seluruh cakram luas 60 cm², sudut \(135^\circ\) memotong \(135/360\cdot60=22.5\) cm². Jika radius 4 cm, \(A_D=16\pi\) cm² (diasumsikan sementara), sudut \(75^\circ\) memotong \(10\pi/3\) cm². Pakai bentuk eksak \(\pi\) bila diminta, bukan mengganti dengan 3.14 persis.
+$s$ panjang (cm, m), $A_S$ luas (cm², m²). Jika $C=48$ cm, $\theta=75^\circ$, maka $s=75/360\cdot48=10$ cm. Jika $\theta=x^\circ$, maka $s=48x/360=2x/15$ cm untuk $0\le x\le360$. Jika seluruh cakram luas 60 cm², sudut $135^\circ$ memotong $135/360\cdot60=22.5$ cm². Jika radius 4 cm, $A_D=16\pi$ cm² (diasumsikan sementara), sudut $75^\circ$ memotong $10\pi/3$ cm². Pakai bentuk eksak $\pi$ bila diminta, bukan mengganti dengan 3.14 persis.
 
 ### Juring di antara dua sudut dan cincin
 
-*Anulus* (annulus) dari Latin *annulus*, cincin kecil; daerah di antara dua lingkaran sepusat. Jika \(0\le r_1<r_2\), luas cincin \(\pi(r_2^2-r_1^2)\), karena mengurangi luas cakram kecil dari cakram besar. Jika dibatasi dua arah berurutan \(\theta_1\le\theta_2\) (tanpa melintasi batas 0 derajat), bagian juring cincin ialah
+*Anulus* (annulus) dari Latin *annulus*, cincin kecil; daerah di antara dua lingkaran sepusat. Jika $0\le r_1<r_2$, luas cincin $\pi(r_2^2-r_1^2)$, karena mengurangi luas cakram kecil dari cakram besar. Jika dibatasi dua arah berurutan $\theta_1\le\theta_2$ (tanpa melintasi batas 0 derajat), bagian juring cincin ialah
 
-\[
+```math
 \frac{\theta_2-\theta_1}{360}\pi(r_2^2-r_1^2).
-\]
+```
 
-Jika sudut melintas nol, ukur putaran CCW yang dipilih, misalnya dari \(330^\circ\) ke \(20^\circ\) adalah \(50^\circ\), bukan \(-310^\circ\). Untuk satu juring biasa ambil \(r_1=0\). Contoh radius 2 dan 6 cm, sudut dari \(20^\circ\) ke \(110^\circ\), luas \(90/360\cdot\pi(36-4)=8\pi\) cm². Pada radius 3, sektor di antara \(35^\circ\) dan \(95^\circ\) mempunyai luas \(60/360\cdot9\pi=3\pi/2\) cm². Hasil ini belum membuktikan formula area disk, hanya menggunakan definisi perbandingan.
+Jika sudut melintas nol, ukur putaran CCW yang dipilih, misalnya dari $330^\circ$ ke $20^\circ$ adalah $50^\circ$, bukan $-310^\circ$. Untuk satu juring biasa ambil $r_1=0$. Contoh radius 2 dan 6 cm, sudut dari $20^\circ$ ke $110^\circ$, luas $90/360\cdot\pi(36-4)=8\pi$ cm². Pada radius 3, sektor di antara $35^\circ$ dan $95^\circ$ mempunyai luas $60/360\cdot9\pi=3\pi/2$ cm². Hasil ini belum membuktikan formula area disk, hanya menggunakan definisi perbandingan.
 
 ![Juring, busur, cincin, dan bagian juring cincin.](assets/sector-annulus.svg)
 
 ### Model bumi: lintang, bujur dan jarak meridian
 
-Dalam model bumi bola, lingkaran besar (great circle) merupakan perpotongan bola dengan bidang melalui pusat. *Lintang* (latitude, Latin *latitudo*, lebar) adalah sudut dari bidang ekuator ke arah lokasi; *bujur* (longitude, Latin *longitudo*, panjang) adalah beda arah meridian. Untuk model keliling lingkaran besar \(40.000\) km, satu derajat sepanjang ekuator atau meridian memberi \(40.000/360=1000/9\) km. Kota hipotetis di \(27^\circ\) lintang utara, sepanjang meridian ke ekuator \(27/360\cdot40000=3000\) km, ke Kutub Utara \((90-27)/360\cdot40000=7000\) km. Kota hipotetis di \(12^\circ\) selatan ke Kutub Utara \(102^\circ\), atau \(34000/3\) km menurut model. Jarak itu busur permukaan, bukan tali lurus di dalam bola. Satu derajat bujur pada lintang lain tidak otomatis memiliki panjang sama dengan di ekuator. Untuk latihan atlas, pilih lokasi yang Anda ketahui, baca lintang dan tandanya, lalu hitung \( (90-\varphi)/360\cdot C\); jangan menyimpulkan rute aktual mengikuti busur sempurna. Gambar bola pada kertas dapat menonjolkan ekuator dan kutub sekaligus secara skematis, bukan proyeksi perspektif eksak.
+Dalam model bumi bola, lingkaran besar (great circle) merupakan perpotongan bola dengan bidang melalui pusat. *Lintang* (latitude, Latin *latitudo*, lebar) adalah sudut dari bidang ekuator ke arah lokasi; *bujur* (longitude, Latin *longitudo*, panjang) adalah beda arah meridian. Untuk model keliling lingkaran besar $40.000$ km, satu derajat sepanjang ekuator atau meridian memberi $40.000/360=1000/9$ km. Kota hipotetis di $27^\circ$ lintang utara, sepanjang meridian ke ekuator $27/360\cdot40000=3000$ km, ke Kutub Utara $(90-27)/360\cdot40000=7000$ km. Kota hipotetis di $12^\circ$ selatan ke Kutub Utara $102^\circ$, atau $34000/3$ km menurut model. Jarak itu busur permukaan, bukan tali lurus di dalam bola. Satu derajat bujur pada lintang lain tidak otomatis memiliki panjang sama dengan di ekuator. Untuk latihan atlas, pilih lokasi yang Anda ketahui, baca lintang dan tandanya, lalu hitung $(90-\varphi)/360\cdot C$; jangan menyimpulkan rute aktual mengikuti busur sempurna. Gambar bola pada kertas dapat menonjolkan ekuator dan kutub sekaligus secara skematis, bukan proyeksi perspektif eksak.
 
 ## 6. Busur derajat: mengukur dan menggambar
 
@@ -103,17 +103,17 @@ Untuk menggambar 125°, tarik satu sinar, tempatkan pusat alat di vertex, beri t
 
 ### Pembagi sudut
 
-Untuk sudut kecil nondegenerat dari sinar OA dan OB: pilih radius tetap, gambar busur dari O memotong OA dan OB di P,Q. Pilih radius kedua yang sama untuk kedua pusat P,Q dan cukup besar sehingga dua busur berpotongan di dalam sudut yang dipilih; ambil titik M yang bukan O. Tarik sinar OM. Karena \(OP=OQ\), \(PM=QM\), dan OM sama, dua segitiga OPM dan OQM punya panjang sisi bersesuaian sama. Berdasarkan kriteria SSS (dibahas kemudian), ukuran sudut pada O sama. Jadi prosedur menghasilkan pembagi sudut kecil. Untuk sudut refleks, ambil sinar berlawanan dengan pembagi sudut kecil; kedua daerah besar menjadi setara. Sudut lurus dapat dibagi dengan garis tegak lurus ke sisi terpilih; nol/penuh memerlukan konvensi khusus. Uji dengan busur derajat, tetapi bukti SSS bukan hasil ukur.
+Untuk sudut kecil nondegenerat dari sinar OA dan OB: pilih radius tetap, gambar busur dari O memotong OA dan OB di P,Q. Pilih radius kedua yang sama untuk kedua pusat P,Q dan cukup besar sehingga dua busur berpotongan di dalam sudut yang dipilih; ambil titik M yang bukan O. Tarik sinar OM. Karena $OP=OQ$, $PM=QM$, dan OM sama, dua segitiga OPM dan OQM punya panjang sisi bersesuaian sama. Berdasarkan kriteria SSS (dibahas kemudian), ukuran sudut pada O sama. Jadi prosedur menghasilkan pembagi sudut kecil. Untuk sudut refleks, ambil sinar berlawanan dengan pembagi sudut kecil; kedua daerah besar menjadi setara. Sudut lurus dapat dibagi dengan garis tegak lurus ke sisi terpilih; nol/penuh memerlukan konvensi khusus. Uji dengan busur derajat, tetapi bukti SSS bukan hasil ukur.
 
 ### Menyalin sudut ke pangkal lain
 
-Diberikan sudut dengan vertex O dan sinar pertama, serta sinar awal baru dari O'. Ambil radius r>0, potong kedua sinar lama di P,Q, dan sinar awal baru di P'. Pertahankan \(O'P'=OP=OQ=r\). Ukur panjang tali busur \(PQ\) dengan jangka, gambar busur berpusat di P' sejauh \(PQ\). Potong dengan lingkaran beradius r dari O'; pilih Q' pada sisi sesuai orientasi. Tarik sinar O'Q'. Segitiga \(OPQ\), \(O'P'Q'\) sama panjang sisi \(r,r,PQ\). SSS menjamin ukuran sudut kecil sama; jika sudut awal refleks, tandai daerah refleks yang sama. Jika sudut nol, sinar akhir berimpit; jika lurus, arah berlawanan. Pemilihan sisi menentukan orientasi, bukan ukuran kecil.
+Diberikan sudut dengan vertex O dan sinar pertama, serta sinar awal baru dari O'. Ambil radius r>0, potong kedua sinar lama di P,Q, dan sinar awal baru di P'. Pertahankan $O'P'=OP=OQ=r$. Ukur panjang tali busur $PQ$ dengan jangka, gambar busur berpusat di P' sejauh $PQ$. Potong dengan lingkaran beradius r dari O'; pilih Q' pada sisi sesuai orientasi. Tarik sinar O'Q'. Segitiga $OPQ$, $O'P'Q'$ sama panjang sisi $r,r,PQ$. SSS menjamin ukuran sudut kecil sama; jika sudut awal refleks, tandai daerah refleks yang sama. Jika sudut nol, sinar akhir berimpit; jika lurus, arah berlawanan. Pemilihan sisi menentukan orientasi, bukan ukuran kecil.
 
 ## 8. Laboratorium sudut bertolak belakang dan busur keliling
 
-Dua garis berbeda yang berpotongan membentuk empat sudut. Ukur pasangan yang berhadapan pada dua atau tiga konfigurasi. Prediksi: sudut bertolak belakang (*vertical angles*, dari *vertex*) sama ukuran. Bukti sederhana: jika sudut berhadapan A,A' dan sudut tetangga B, keduanya membentuk pasangan linear dengan B. Maka \(m(A)+m(B)=180\) dan \(m(A')+m(B)=180\). Kurangkan \(m(B)\), diperoleh \(m(A)=m(A')\). Pasangan lainnya sama dengan alasan identik. 
+Dua garis berbeda yang berpotongan membentuk empat sudut. Ukur pasangan yang berhadapan pada dua atau tiga konfigurasi. Prediksi: sudut bertolak belakang (*vertical angles*, dari *vertex*) sama ukuran. Bukti sederhana: jika sudut berhadapan A,A' dan sudut tetangga B, keduanya membentuk pasangan linear dengan B. Maka $m(A)+m(B)=180$ dan $m(A')+m(B)=180$. Kurangkan $m(B)$, diperoleh $m(A)=m(A')$. Pasangan lainnya sama dengan alasan identik. 
 
-Bagi dua sudut bersebelahan yang bersama-sama membentuk lurus. Misal ukurannya \(\alpha\) dan \(180^\circ-\alpha\). Jumlah separuh masing-masing \(\alpha/2+(180-\alpha)/2=90^\circ\). Jadi sudut di antara kedua bisektor dalam setengah bidang adalah siku-siku; eksperimen ulang menguji gambar, bukti berlaku umum. Bagian pembuktian formal dilanjutkan ke §1.4 R8.
+Bagi dua sudut bersebelahan yang bersama-sama membentuk lurus. Misal ukurannya $\alpha$ dan $180^\circ-\alpha$. Jumlah separuh masing-masing $\alpha/2+(180-\alpha)/2=90^\circ$. Jadi sudut di antara kedua bisektor dalam setengah bidang adalah siku-siku; eksperimen ulang menguji gambar, bukti berlaku umum. Bagian pembuktian formal dilanjutkan ke §1.4 R8.
 
 Eksperimen lain: buat lingkaran besar dengan jangka, tandai A,B dan pilih satu busur AB. Pilih titik X pada busur komplemennya, gambar XA dan XB, ukur sudut AXB. Pindahkan X beberapa kali tetapi tetap di busur komplemen (hindari A dan B). Dugaan yang diuji: sudut-sudut keliling yang menghadap busur tetap itu mempunyai ukuran sama. Jangan memilih X pada busur tetap lalu mengharapkan ukuran sama. Bukti umum menunggu teorema lingkaran pada R8 Bab 5. Catat hasil ukur sebagai observasi, bukan pembuktian.
 

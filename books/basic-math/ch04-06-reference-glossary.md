@@ -4,24 +4,26 @@
 
 ## 1. Membaca simbol sebagai janji makna
 
-*Simbol*, dari Yunani *symbolon*, tanda pengenal atau bagian yang dipadankan; *notasi*, dari Latin *notare*, menandai. Notasi adalah kesepakatan representasi, bukan objek itu sendiri. Huruf \(x\) dapat berarti peubah, konstanta, atau label sesuai konteks. Jangan membaca simbol tanpa mengetahui domain dan pernyataan yang menaunginya.
+*Simbol*, dari Yunani *symbolon*, tanda pengenal atau bagian yang dipadankan; *notasi*, dari Latin *notare*, menandai. Notasi adalah kesepakatan representasi, bukan objek itu sendiri. Huruf $x$ dapat berarti peubah, konstanta, atau label sesuai konteks. Jangan membaca simbol tanpa mengetahui domain dan pernyataan yang menaunginya.
 
 | Simbol | Cara baca dan makna | Contoh atau kondisi |
 |---|---|---|
-| \((\,)\), \([\,]\), \(\{\,\}\) | tanda pengelompokan | \(2[3+(4-1)]\); kurawal dapat pula menandai himpunan atau sistem |
-| \(=\), \(\ne\) | sama, tidak sama | \(2+3=5,\ 2+3\ne6\) |
-| \(\approx\) | mendekati, bukan persis sama | \(\sqrt2\approx1.414\) |
-| \(>,<,\ge,\le\) | lebih besar/kecil, dengan atau tanpa kesamaan | \(3<5,\ 5\le5\) |
-| \(x\) | bilangan yang ditetapkan atau berubah | \(x+2=7\) berarti cari \(x\) dalam domain |
-| \(-x\) | invers penjumlahan \(x\) | jika \(x=-3\), \(-x=3\) |
-| \(|x|\) | nilai mutlak, jarak ke nol untuk real | \(|-3|=3\) |
-| \(1/x\) | invers perkalian atau resiprokal | \(x\ne0\) |
-| \((a,b)\) | pasangan terurut; urutan penting | \((1,2)\ne(2,1)\) |
-| \(\pi\) | konstanta irasional rasio keliling terhadap diameter dalam geometri Euclid | \(\pi\approx3.14159\), bukan 3.14 persis |
-| \(\sqrt a\) | akar kuadrat utama (nonnegatif) | \(a\ge0\) dalam real |
-| \(-\sqrt a\) | lawan akar utama, sering disebut akar sekunder | jika \(a>0\), negatif; jika \(a=0\), sama-sama nol |
+| $(\,)$, $[\,]$, $\{\,\}$ | tanda pengelompokan | $2[3+(4-1)]$; kurawal dapat pula menandai himpunan atau sistem |
+| $=$, $\ne$ | sama, tidak sama | $2+3=5,\ 2+3\ne6$ |
+| $\approx$ | mendekati, bukan persis sama | $\sqrt2\approx1.414$ |
+| $>,<,\ge,\le$ | lebih besar/kecil, dengan atau tanpa kesamaan | $3<5,\ 5\le5$ |
+| $x$ | bilangan yang ditetapkan atau berubah | $x+2=7$ berarti cari $x$ dalam domain |
+| $-x$ | invers penjumlahan $x$ | jika $x=-3$, $-x=3$ |
+| $\lvert x\rvert$ | nilai mutlak, jarak ke nol untuk real | $\lvert -3\rvert=3$ |
+| $1/x$ | invers perkalian atau resiprokal | $x\ne0$ |
+| $(a,b)$ | pasangan terurut; urutan penting | $(1,2)\ne(2,1)$ |
+| $\pi$ | konstanta irasional rasio keliling terhadap diameter dalam geometri Euclid | $\pi\approx3.14159$, bukan 3.14 persis |
+| $\sqrt a$ | akar kuadrat utama (nonnegatif) | $a\ge0$ dalam real |
+| $-\sqrt a$ | lawan akar utama, sering disebut akar sekunder | jika $a>0$, negatif; jika $a=0$, sama-sama nol |
 
-Istilah *parenthesis* berkaitan dengan Yunani *parenthesis*, penyisipan; *bracket* ialah kurung siku; *brace* ialah kurung kurawal. Bentuk yang sama dapat punya fungsi berlainan: \((2,3)\) pasangan jika sedang membahas koordinat, interval terbuka jika sedang membahas himpunan bilangan real. Notasi dikendalikan oleh jenis objek. Contoh \(\sqrt9=3\), bukan \(\pm3\), sedangkan persamaan \(x^2=9\) memiliki dua solusi \(\pm3\). 
+Istilah *parenthesis* berkaitan dengan Yunani *parenthesis*, penyisipan; *bracket* ialah kurung siku; *brace* ialah kurung kurawal. Bentuk yang sama dapat punya fungsi berlainan: $(2,3)$ pasangan jika sedang membahas koordinat, interval terbuka jika sedang membahas himpunan bilangan real.
+
+Notasi dikendalikan oleh jenis objek. Contoh $\sqrt9=3$, bukan $\pm3$, sedangkan persamaan $x^2=9$ memiliki dua solusi $\pm3$.
 
 ## 2. Sifat dasar bilangan real dan bukti nol
 
@@ -29,34 +31,56 @@ Istilah *parenthesis* berkaitan dengan Yunani *parenthesis*, penyisipan; *bracke
 
 | Hukum | Berlaku untuk real | Uji dan batas |
 |---|---|---|
-| Komutatif | \(a+b=b+a,\ ab=ba\) | \(7+3=3+7,\ 7\cdot3=3\cdot7\); tidak untuk pengurangan/pembagian |
-| Asosiatif | \((a+b)+c=a+(b+c),\ (ab)c=a(bc)\) | \(2(3\cdot4)=(2\cdot3)4\) |
-| Distributif kiri dan kanan | \(a(b+c)=ab+ac,\ (b+c)a=ba+ca\) | \(-4(x-3)=-4x+12\) |
-| Identitas | \(a+0=a,\ a\cdot1=a\) | bukan berarti nol boleh menjadi pembagi |
-| Invers | \(a+(-a)=0,\ a(1/a)=1\) jika \(a\ne0\) | invers unik |
-| Nol | \(a0=0a=0,\ 0/a=0\) bila \(a\ne0\) | \(a/0\) tak terdefinisi termasuk \(0/0\) |
-| Negasi ganda | \(-(-a)=a\) | \(a\) dapat negatif sendiri |
+| Komutatif | $a+b=b+a,\ ab=ba$ | $7+3=3+7,\ 7\cdot3=3\cdot7$; tidak untuk pengurangan/pembagian |
+| Asosiatif | $(a+b)+c=a+(b+c),\ (ab)c=a(bc)$ | $2(3\cdot4)=(2\cdot3)4$ |
+| Distributif kiri dan kanan | $a(b+c)=ab+ac,\ (b+c)a=ba+ca$ | $-4(x-3)=-4x+12$ |
+| Identitas | $a+0=a,\ a\cdot1=a$ | bukan berarti nol boleh menjadi pembagi |
+| Invers | $a+(-a)=0,\ a(1/a)=1$ jika $a\ne0$ | invers unik |
+| Nol | $a0=0a=0,\ 0/a=0$ bila $a\ne0$ | $a/0$ tak terdefinisi termasuk $0/0$ |
+| Negasi ganda | $-(-a)=a$ | $a$ dapat negatif sendiri |
 
-Alasan \(a\cdot0=0\): karena \(0+0=0\), distribusi memberi \(a\cdot0=a(0+0)=a\cdot0+a\cdot0\). Tambahkan invers dari \(a\cdot0\) pada kedua ruas: \(0=a\cdot0\). Komutatif memberi \(0a=0\). Bila \(0/a\) berarti bilangan \(q\) dengan \(aq=0\) dan \(a\ne0\), kalikan invers \(1/a\), sehingga \(q=0\). Ketika \(a=0\), setiap real \(q\) memenuhi \(0q=0\); tidak ada hasil bagi unik, sehingga \(0/0\) tidak didefinisikan. Jika pembilang bukan nol, persamaan \(0q=c\ne0\) mustahil. Sumber pada hlm. 869 mengulang \(0/a=0\) sebelum frasa tak terdefinisi; pernyataan kedua yang benar harus tentang pembagian oleh nol.
+**Mengapa perkalian dengan nol menghasilkan nol?** Karena $0+0=0$, sifat distributif memberi
 
-Identitas dan invers bukan sinonim; identitas adalah unsur yang tidak mengubah objek di bawah operasi tertentu, invers adalah pasangan yang menghasilkan identitas. Negasi ganda mengikuti keunikan invers penjumlahan: \(a+(-a)=0\), maka \(a\) adalah invers dari \(-a\).
+$a\cdot0=a(0+0)=a\cdot0+a\cdot0.$
+
+Tambahkan lawan dari $a\cdot0$ pada kedua ruas. Hasilnya $0=a\cdot0$. Sifat komutatif juga memberi $0a=0$.
+
+**Mengapa pembagian dengan nol tidak didefinisikan?** Jika $a\ne0$, hasil bagi $0/a$ adalah bilangan $q$ yang memenuhi $aq=0$. Kalikan dengan invers $1/a$; hasilnya $q=0$.
+
+Jika $a=0$, setiap real $q$ memenuhi $0q=0$. Tidak ada satu hasil bagi unik, sehingga $0/0$ tidak didefinisikan. Jika pembilang bukan nol, persamaan $0q=c\ne0$ mustahil.
+
+Catatan sumber: hlm. 869 mengulang $0/a=0$ sebelum frasa tak terdefinisi. Pernyataan kedua yang benar harus tentang pembagian oleh nol.
+
+Identitas dan invers bukan sinonim; identitas adalah unsur yang tidak mengubah objek di bawah operasi tertentu, invers adalah pasangan yang menghasilkan identitas. Negasi ganda mengikuti keunikan invers penjumlahan: $a+(-a)=0$, maka $a$ adalah invers dari $-a$.
 
 ## 3. Katalog pangkat dan bentuk pangkat yang sah
 
 *Eksponen* dari Latin *exponere*, meletakkan atau menyatakan; *basis* dari Yunani *basis*, dasar. Untuk eksponen integer, perkalian berulang memberi aturan berikut dengan kondisi bahwa semua bentuk awal terdefinisi:
 
-\[
+```math
 \begin{aligned}
 a^na^m&=a^{n+m},& a^n/a^m&=a^{n-m},\\
 (a^n)^m&=a^{nm},& (ab)^n&=a^nb^n,\\
 a^{-1}&=1/a,&a^{-n}&=1/a^n,\\
 a^0&=1,&(a/b)^n&=a^n/b^n.
 \end{aligned}
-\]
+```
 
-Untuk pembagian, pangkat negatif dan nol, syarat dasar nonnol harus dipatuhi; khusus \((a/b)^n\), \(b\ne0\), dan jika \(n\le0\), juga \(a\ne0\). Dalam perkalian dengan \(n,m>0\), dasar nol masih boleh. Pangkat rasional memerlukan pembahasan domain real yang sudah dikerjakan pada 2.3 D; aturan akar genap dan basis negatif tidak boleh diterapkan tanpa syarat. Misalnya \(((-2)^2)^{1/2}=2\), tetapi \((-2)^{2(1/2)}=-2\). Jadi aturan pangkat bertingkat versi eksponen real perlu pembatasan basis positif atau kasus domain yang telah dibuktikan.
+Perhatikan syarat dasar nonnol pada pembagian, pangkat negatif, dan pangkat nol. Khusus $(a/b)^n$, harus $b\ne0$; jika $n\le0$, juga $a\ne0$.
 
-Contoh \(x^{-2}x^5=x^3\) pada domain \(x\ne0\), meski \(x^3\) sendiri terdefinisi pada nol. \(a^0=1\) untuk \(a\ne0\), bukan \(0^0=1\) sebagai penetapan umum dalam buku ini. \((2x/y)^3=8x^3/y^3\) untuk \(y\ne0\). Menulis ulang bentuk tidak boleh memperluas domain asal tanpa pemberitahuan.
+Dalam perkalian pangkat dengan $n,m>0$, dasar nol masih boleh. Pangkat rasional memiliki syarat domain real tambahan, seperti dibahas pada 2.3 D.
+
+Aturan akar genap dan basis negatif tidak boleh diterapkan tanpa syarat. Sebagai contoh,
+
+$((-2)^2)^{1/2}=2,$
+
+tetapi
+
+$(-2)^{2(1/2)}=-2.$
+
+Jadi hukum pangkat bertingkat untuk eksponen real memerlukan basis positif atau kasus domain yang telah dibuktikan.
+
+Contoh $x^{-2}x^5=x^3$ pada domain $x\ne0$, meski $x^3$ sendiri terdefinisi pada nol. $a^0=1$ untuk $a\ne0$, bukan $0^0=1$ sebagai penetapan umum dalam buku ini. $(2x/y)^3=8x^3/y^3$ untuk $y\ne0$. Menulis ulang bentuk tidak boleh memperluas domain asal tanpa pemberitahuan.
 
 ## 4. Empat identitas faktorisasi dan produk
 
@@ -64,23 +88,25 @@ Contoh \(x^{-2}x^5=x^3\) pada domain \(x\ne0\), meski \(x^3\) sendiri terdefinis
 
 | Bentuk penjumlahan/pengurangan | Bentuk produk |
 |---|---|
-| \(ab+ac\) | \(a(b+c)\) |
-| \(a^2+2ab+b^2\) | \((a+b)^2\) |
-| \(a^2-b^2\) | \((a+b)(a-b)\) |
-| \(a^2-2ab+b^2\) | \((a-b)^2\) |
+| $ab+ac$ | $a(b+c)$ |
+| $a^2+2ab+b^2$ | $(a+b)^2$ |
+| $a^2-b^2$ | $(a+b)(a-b)$ |
+| $a^2-2ab+b^2$ | $(a-b)^2$ |
 
-Buktikan masing-masing lewat distribusi dari kanan ke kiri; misalnya \((a+b)(a-b)=a^2-ab+ab-b^2=a^2-b^2\). Cocokkan tanda dan suku tengah. \(a^2+b^2\) bukan pola selisih kuadrat, dan \((a+b)^2\ne a^2+b^2\) kecuali \(2ab=0\). Saat membuat faktor gunakan bentuk produk; saat mengekspansi gunakan bentuk jumlah. Konsep lebih dalam tentang faktor nol: \(uv=0\) pada real berarti \(u=0\) atau \(v=0\), sebab jika \(u\ne0\), kalikan inversnya untuk memperoleh \(v=0\).
+Buktikan masing-masing lewat distribusi dari kanan ke kiri; misalnya $(a+b)(a-b)=a^2-ab+ab-b^2=a^2-b^2$. Cocokkan tanda dan suku tengah. $a^2+b^2$ bukan pola selisih kuadrat, dan $(a+b)^2\ne a^2+b^2$ kecuali $2ab=0$.
+
+Saat membuat faktor gunakan bentuk produk; saat mengekspansi gunakan bentuk jumlah. Konsep lebih dalam tentang faktor nol: $uv=0$ pada real berarti $u=0$ atau $v=0$, sebab jika $u\ne0$, kalikan inversnya untuk memperoleh $v=0$.
 
 ## 5. Register rumus dan kondisi
 
 | Objek | Rumus | Kondisi |
 |---|---|---|
-| Persamaan kuadrat | \(x=(-b\pm\sqrt{b^2-4ac})/(2a)\) | \(a\ne0\); real jika diskriminan nonnegatif |
-| Garis nonvertikal | \(y=mx+b\) | \(m,b\in\mathbb R\); intersep \(y\) adalah \((0,b)\) |
-| Garis dari titik dan slope | \(y-y_1=m(x-x_1)\) | satu titik dan slope real |
-| Slope dari dua titik | \(m=(y_2-y_1)/(x_2-x_1)\) | titik \((x_1,y_1),(x_2,y_2)\), \(x_1\ne x_2\) |
+| Persamaan kuadrat | $x=(-b\pm\sqrt{b^2-4ac})/(2a)$ | $a\ne0$; real jika diskriminan nonnegatif |
+| Garis nonvertikal | $y=mx+b$ | $m,b\in\mathbb R$; intersep $y$ adalah $(0,b)$ |
+| Garis dari titik dan slope | $y-y_1=m(x-x_1)$ | satu titik dan slope real |
+| Slope dari dua titik | $m=(y_2-y_1)/(x_2-x_1)$ | titik $(x_1,y_1),(x_2,y_2)$, $x_1\ne x_2$ |
 
-Sumber hlm. 869 mencantumkan pasangan \((x_1,x_2),(y_1,y_2)\) dalam prosa slope; label yang benar sebagaimana Bab 7 ialah \((x_1,y_1),(x_2,y_2)\). Jangan mencari slope vertikal dengan pembagian nol. Formula kuadrat diperoleh dengan melengkapkan kuadrat: \(ax^2+bx+c=0\Rightarrow(2ax+b)^2=b^2-4ac\), kemudian ekstraksi akar dan pembagian dengan \(2a\). Jika diskriminan negatif, tidak ada solusi real (Bab 4.3 membahas juga solusi kompleks).
+Sumber hlm. 869 mencantumkan pasangan $(x_1,x_2),(y_1,y_2)$ dalam prosa slope; label yang benar sebagaimana Bab 7 ialah $(x_1,y_1),(x_2,y_2)$. Jangan mencari slope vertikal dengan pembagian nol. Formula kuadrat diperoleh dengan melengkapkan kuadrat: $ax^2+bx+c=0\Rightarrow(2ax+b)^2=b^2-4ac$, kemudian ekstraksi akar dan pembagian dengan $2a$. Jika diskriminan negatif, tidak ada solusi real (Bab 4.3 membahas juga solusi kompleks).
 
 ## 6. Metode lima tahap pemodelan
 
@@ -90,23 +116,23 @@ Sumber hlm. 869 mencantumkan pasangan \((x_1,x_2),(y_1,y_2)\) dalam prosa slope;
 4. Periksa hasil terhadap kondisi asal, termasuk konteks.
 5. Simpulkan dengan satuan dan jelaskan bila data kurang atau tidak layak.
 
-Contoh: wadah 9 L memuat 40% komponen; model menambah pelarut sebanyak \(x\) L agar target 30%. Asumsikan volume aditif. \(0.30(9+x)=0.40(9)\), sehingga \(9+x=12\), \(x=3\) L. Pemeriksaan: \(3.6/12=0.30\), \(x\ge0\), dan jika kapasitas wadah kurang dari 12 L hasil tidak layak. Jangan berhenti pada persamaan terakhir.
+Contoh: wadah 9 L memuat 40% komponen; model menambah pelarut sebanyak $x$ L agar target 30%. Asumsikan volume aditif. $0.30(9+x)=0.40(9)$, sehingga $9+x=12$, $x=3$ L. Pemeriksaan: $3.6/12=0.30$, $x\ge0$, dan jika kapasitas wadah kurang dari 12 L hasil tidak layak. Jangan berhenti pada persamaan terakhir.
 
 ## 7. Glosarium kerja: dua metode perkalian rasional
 
-**Bilangan rasional** (rasio, Latin *ratio*, perhitungan) ialah bilangan yang dapat dinyatakan \(p/q\) dengan \(p,q\) integer dan \(q\ne0\). **Ekspresi rasional** ialah hasil bagi dua polinomial dengan penyebut nonnol pada domain yang dipakai. Karena dua konsep memiliki struktur pecahan, perkaliannya mengikuti aturan setara dengan kondisi berbeda.
+**Bilangan rasional** (rasio, Latin *ratio*, perhitungan) ialah bilangan yang dapat dinyatakan $p/q$ dengan $p,q$ integer dan $q\ne0$. **Ekspresi rasional** ialah hasil bagi dua polinomial dengan penyebut nonnol pada domain yang dipakai. Karena dua konsep memiliki struktur pecahan, perkaliannya mengikuti aturan setara dengan kondisi berbeda.
 
-Bilangan: sederhanakan setiap faktor atau faktorkan pembilang dan penyebut secara silang. Contoh \((14/15)(25/21)=(2/3)(5/3)=10/9\) setelah pencoretan faktor 7 dan 5. Alasan: \((a/b)(c/d)=ac/(bd)\) dengan \(b,d\ne0\). Membagi pembilang dan penyebut oleh faktor sama tak nol mempertahankan nilai.
+Bilangan: sederhanakan setiap faktor atau faktorkan pembilang dan penyebut secara silang. Contoh $(14/15)(25/21)=(2/3)(5/3)=10/9$ setelah pencoretan faktor 7 dan 5. Alasan: $(a/b)(c/d)=ac/(bd)$ dengan $b,d\ne0$. Membagi pembilang dan penyebut oleh faktor sama tak nol mempertahankan nilai.
 
 Ekspresi: catat semua titik yang menolkan penyebut asal; faktorkan setiap pembilang dan penyebut; hapus faktor identik (boleh melintasi dua pecahan) hanya sebagai pembagian faktor tak nol di domain asal; kalikan faktor tersisa di pembilang, lalu di penyebut. Contoh
 
-\[
+```math
 \frac{x^2-4}{x^2-9}\frac{x+3}{x+2}
 =\frac{(x-2)(x+2)(x+3)}{(x-3)(x+3)(x+2)}
 =\frac{x-2}{x-3},\quad x\ne-3,3,-2.
-\]
+```
 
-Tidak boleh "mencoret \(x\)" dari \((x+2)/(x+3)\), karena \(x\) bukan faktor dari seluruh pembilang. Hasil akhir boleh dalam bentuk faktor, asalkan ekuivalen dan domain disebut. Jika penyebut atau pembilang mengandung nol sebagai faktor konstan, periksa apakah pecahan asal terdefinisi; pembilang nol sah jika penyebut tidak nol.
+Tidak boleh "mencoret $x$" dari $(x+2)/(x+3)$, karena $x$ bukan faktor dari seluruh pembilang. Hasil akhir boleh dalam bentuk faktor, asalkan ekuivalen dan domain disebut. Jika penyebut atau pembilang mengandung nol sebagai faktor konstan, periksa apakah pecahan asal terdefinisi; pembilang nol sah jika penyebut tidak nol.
 
 ### Indeks istilah orisinal (peta untuk membaca kembali)
 

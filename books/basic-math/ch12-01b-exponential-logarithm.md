@@ -14,10 +14,14 @@
 | Waktu paruh | *Half-life*. | Interval yang membuat model amount berkurang menjadi setengah, jika rate fractional constant. |
 | Parameter | Yunani *para* dan *metron*, ukuran. | Konstanta yang memilih anggota keluarga fungsi, bukan selalu input bebas. |
 
-Dalam Bab 2.3 D, untuk a>0 dan x=m/n rasional (n>0), \(a^{m/n}=(\sqrt[n]{a})^m\) dengan akar positif dan inverse jika m negative. Tidak cukup menulis formula ini saat x irasional karena tidak ada pasangan integer m,n yang tepat. R1 secara jujur **mengasumsikan keberadaan** perluasan pangkat real a^x, dengan sifat EXP1–4, tanpa membuktikan analisis/kelengkapan real. Kita mengikuti status tersebut; calculus akan mengembangkan exp dari limit/series/integral. Jangan mendefinisikan a^π melalui sekadar decimal truncation tanpa membuktikan limit exists and independent approximation.
+Dalam Bab 2.3 D, untuk a>0 dan x=m/n rasional (n>0), $a^{m/n}=(\sqrt[n]{a})^m$ dengan akar positif dan inverse jika m negative. Tidak cukup menulis formula ini saat x irasional karena tidak ada pasangan integer m,n yang tepat. R1 secara jujur **mengasumsikan keberadaan** perluasan pangkat real a^x, dengan sifat EXP1–4, tanpa membuktikan analisis/kelengkapan real. Kita mengikuti status tersebut; calculus akan mengembangkan exp dari limit/series/integral. Jangan mendefinisikan a^π melalui sekadar decimal truncation tanpa membuktikan limit exists and independent approximation.
 
 Asumsi untuk setiap a,b>0 dan x,y real:
-$$a^{x+y}=a^x a^y,\quad (a^x)^y=a^{xy},\quad (ab)^x=a^x b^x,\quad a>1,\ x<y\Rightarrow a^x<a^y.$$
+
+```math
+a^{x+y}=a^x a^y,\quad (a^x)^y=a^{xy},\quad (ab)^x=a^x b^x,\quad a>1,\ x<y\Rightarrow a^x<a^y.
+```
+
 Nilai a^x positive (as part of exponential function extension). Dari a^0=a^{0+0}=(a^0)² dan a^0≠0 ⇒a^0=1. Lalu a^x a^{−x}=a^0=1⇒a^{−x}=1/a^x. Quotient a^x/a^y=a^{x−y}. 
    
 Jika a>1, x>0⇒a^x>1, x<0⇒0<a^x<1. Jika 0<a<1, b=1/a>1 dan a^x=b^{−x} dari power/product identities, sehingga x<y ⇒−x>−y⇒a^x>a^y: strictly decreasing, positive all. Jika a=1, exponent extension gives 1^x=1 (1^x=(1·1)^x=(1^x)^2 and positive), constant. a=0 tidak bisa mendefinisikan all real x karena negative powers; a<0 tidak real untuk arbitrary rational/irrational x. 
@@ -31,7 +35,11 @@ Sample a=3, x=−2,−1,−1/2,0,1/2,1,2 gives 1/9,1/3,1/√3,1,√3,3,9. a=1/3 
 ## 2. Model exponential: unit waktu dan konstanta
 
 Jika quantity P(t) multiplied by fixed positive ratio r each interval τ>0, P(t+τ)=r P(t). For integer multiples nτ, P(nτ)=P(0)r^n (successive multiplication). Continuous extension model
-$$P(t)=C r^{t/\tau}$$
+
+```math
+P(t)=C r^{t/\tau}
+```
+
 if t real, C=P(0); this interpolation is additional modeling assumption, not implied by discrete data alone. For counting organisms, real-valued model approximates expectation/trend; counts physically integer, no claim exact fractional organism. 
    
 Contoh hypothetical inventory doubles every 4 days, C=75. P(t)=75·2^{t/4}; t=0 75,4 150,8 300,12 600. At t=2 model gives75√2, noninteger acceptable as modeled expectation. Triples every 30 years starting 20,000, formula 20000·3^{t/30}, after 60 years180000,90 years540000. Doubling every 5 min starting 2,000, model 2000·2^{t/5}, after 20 min32000. Note exponent t/τ dimensionless, if t minutes τ minutes, convert hours before substitution. 
@@ -47,7 +55,11 @@ A simple check: if C>0 and a>1, expected decreasing data require k<0 in exponent
 Pilih a>0,a≠1. For y>0 define x=log_a y iff a^x=y. Existence across all y positive assumed by R1 (range of exponential) and uniqueness from strict monotonicity (a>1 or a<1). Not defined real for y≤0, or base0/negative/1. Base1: output1 for every exponent, inverse not single-valued for y=1 and no output other y. 
    
 Example log_2 32=5 because 2^5=32, log_3(1/27)=−3, log_5√5=1/2, log_{1/2}8=−3, log_{1/2}(1/8)=3. log_a 1=0, log_a a=1. 
-$$a^{\log_a y}=y\ (y>0),\qquad\log_a(a^x)=x\ (x\in R).$$
+
+```math
+a^{\log_a y}=y\ (y>0),\qquad\log_a(a^x)=x\ (x\in R).
+```
+
 First formula requires y>0; second all real x. Do not use log_a(a x) as x; multiplication a·x not exponent. 
    
 Graph log inverse a^x: switch x,y, reflection on line y=x. Domain (0,∞), range R; passes (1,0),(a,1),(1/a,−1). Vertical asymptote x=0. For a>1 increasing strictly, a<1 decreasing. Example base3 table y inputs 1/9,1/3,1,3,9; outputs−2,−1,0,1,2. Graph axes draw only positive x; log approaches −∞ near0+ for a>1, +∞ for a<1. Log never crosses y-axis x=0. 
@@ -55,26 +67,38 @@ Graph log inverse a^x: switch x,y, reflection on line y=x. Domain (0,∞), range
 Proof LOG1: x,y>0, let u=log_a x,v=log_a y. Then xy=a^u a^v=a^{u+v}, so log_a(xy)=u+v by uniqueness.
 LOG2: log_a1=0 since a^0=1.
 LOG3: if a>1 and 0<x<y, suppose u≥v; exponential monotone implies x≥y, contradiction, so log x<log y. For 0<a<1 inequality reverses. 
-Quotient log_a(x/y)=log_a x−log_a y, since x/y=a^{u−v}; x,y positive. Power log_a(x^r)=r log_a x, x>0 and r real: x=a^u ⇒x^r=a^{ur}. If x<0 and power even yields positive, log(x²) may exist but 2log x undefined; use \(\log_a(x^2)=2\log_a|x|\) for x≠0. Do not claim log(x+y)=log x+log y. Counterexample base2, log2(2+2)=2, sum1+1=2 coincidentally same; choose x=y=1: log2 2=1 but sum0. Likewise log of a product of two negative numbers may exist (product positive) but splitting each log invalid. All identities preserve their domain. 
+Quotient log_a(x/y)=log_a x−log_a y, since x/y=a^{u−v}; x,y positive. Power log_a(x^r)=r log_a x, x>0 and r real: x=a^u ⇒x^r=a^{ur}. If x<0 and power even yields positive, log(x²) may exist but 2log x undefined; use $\log_a(x^2)=2\log_a|x|$ for x≠0. Do not claim log(x+y)=log x+log y. Counterexample base2, log2(2+2)=2, sum1+1=2 coincidentally same; choose x=y=1: log2 2=1 but sum0. Likewise log of a product of two negative numbers may exist (product positive) but splitting each log invalid. All identities preserve their domain. 
    
 Change of base with b>0,b≠1: let z=log_a y, so y=a^z. Apply log_b: log_b y=z log_b a. Denominator nonzero because a≠1. Therefore
-$$\log_a y=\frac{\log_b y}{\log_b a}.$$
-R1 uses symbol e for an arbitrary fixed base>1 when discussing formalism, and mentions there is one especially useful base in calculus. Modern standard \(e\approx2.71828\) Euler number, \(\ln=\log_e\) natural logarithm. R1 exercise p341 supposes base chosen so log2=0.6; that hypothetical base \(b=2^{1/0.6}=2^{5/3}\) is **not** standard Euler e. In that exercise, log denotes fixed hypothetical base b; e used as arbitrary letter. Use notation log_b to avoid confusion. E.g. if log_b2=0.6 then log_b(2^{3/5})=0.36, log_b(2^{5/2})=1.5, log_b(2^{1/6})=0.1, log_b8=1.8, log_b(1/2)=−0.6, log_b(1/16)=−2.4. If a arbitrary positive, log_b(a^x)=x log_b a by property power; valid even base a<1. Euler e definition and calculus reasons will be developed later; for now ln properties apply given same base assumptions.
+
+```math
+\log_a y=\frac{\log_b y}{\log_b a}.
+```
+
+R1 uses symbol e for an arbitrary fixed base>1 when discussing formalism, and mentions there is one especially useful base in calculus. Modern standard $e\approx2.71828$ Euler number, $\ln=\log_e$ natural logarithm. R1 exercise p341 supposes base chosen so log2=0.6; that hypothetical base $b=2^{1/0.6}=2^{5/3}$ is **not** standard Euler e. In that exercise, log denotes fixed hypothetical base b; e used as arbitrary letter. Use notation log_b to avoid confusion. E.g. if log_b2=0.6 then log_b(2^{3/5})=0.36, log_b(2^{5/2})=1.5, log_b(2^{1/6})=0.1, log_b8=1.8, log_b(1/2)=−0.6, log_b(1/16)=−2.4. If a arbitrary positive, log_b(a^x)=x log_b a by property power; valid even base a<1. Euler e definition and calculus reasons will be developed later; for now ln properties apply given same base assumptions.
 
 ## 4. Solving equations and calibrating models
 
-If \(C a^{kt}=Y\) with C>0,Y>0,a>0≠1:
+If $C a^{kt}=Y$ with C>0,Y>0,a>0≠1:
 divide C, take log_a of positive quantity, kt=log_a(Y/C); if t unknown and k≠0,
-$$t=\frac{\log_a(Y/C)}k.$$
-If k unknown and t≠0, \(k=\log_a(Y/C)/t\). If k=0, model constant C; every t solution when Y=C, otherwise none. If t=0 in calibration, gives C only, cannot identify k. If Y≤0 and C>0, no solution in positive model. Check sign of t and physically allowed interval. 
+
+```math
+t=\frac{\log_a(Y/C)}k.
+```
+
+If k unknown and t≠0, $k=\log_a(Y/C)/t$. If k=0, model constant C; every t solution when Y=C, otherwise none. If t=0 in calibration, gives C only, cannot identify k. If Y≤0 and C>0, no solution in positive model. Check sign of t and physically allowed interval. 
    
 Example starting 120 units, observed 45 at t=2 hours, model C2^{kt}: k=(1/2)log_2(45/120)=(1/2)log_2(3/8)<0. If use natural exp C e^{kt}, then k=ln(3/8)/2 reciprocal hours. These are different numeric parameters but same family when base change (k_e=k_2 ln2). 
    
 Time to fraction f∈(0,1) of initial amount C under A(t)=Ce^{-kt},k>0: solve Ce^{-kt}=f C, cancel C because C≠0; −kt=ln f, t=−ln f/k. Half-life T=ln2/k, one-third time ln3/k. Example d(t)=C3^{-4t}: one-third ratio (1/3)=3^{-1}⇒t=1/4, no C dependence when C positive. If C=0, all amounts0 and time to fraction undefined as meaningful proportion; equation 0=0 all times. 
    
 If growth ratio over observation time τ>0 is R=P(τ)/C, with R>0, model general:
-$$P(t)=C e^{(\ln R/\tau)t}=C R^{t/\tau}.$$
-For target Y, \(t=\tau \ln(Y/C)/\ln R\) if R≠1. This ratio formula avoids computing k separately. 
+
+```math
+P(t)=C e^{(\ln R/\tau)t}=C R^{t/\tau}.
+```
+
+For target Y, $t=\tau \ln(Y/C)/\ln R$ if R≠1. This ratio formula avoids computing k separately. 
    
 **Worked model families (original):**
 - Count grows from 2,000 to 4,000 in 15 min, target 20,000: ratio R=2, t=15 ln10/ln2 ≈49.83 min. Check unit and monotonic. 
@@ -87,7 +111,7 @@ For target Y, \(t=\tau \ln(Y/C)/\ln R\) if R≠1. This ratio formula avoids comp
 - Initial amount unknown C, f(t)=Ce^{3t}, given f(2)=12 ⇒C=12e^{−6}. Positive remains. 
 - Given C3^{-2t}, one-half time log_3 2 /2, one-third time1/2. Exact logs acceptable. 
    
-In a log-linear representation, \(y=\ln P(t)\) ⇒ y=ln C+kt. Slope k from two positive observations, intercept ln C. Plot log of amount vs t, not amount vs log time (different model). Data fitting from two points fixes parameters but not proof that model valid at future times; need model assumptions and empirical verification. 
+In a log-linear representation, $y=\ln P(t)$ ⇒ y=ln C+kt. Slope k from two positive observations, intercept ln C. Plot log of amount vs t, not amount vs log time (different model). Data fitting from two points fixes parameters but not proof that model valid at future times; need model assumptions and empirical verification. 
    
 ![Model growth and decay with fixed ratios](assets/exponential-models.svg)
 

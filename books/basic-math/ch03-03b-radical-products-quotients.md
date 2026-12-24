@@ -6,11 +6,15 @@
 
 Pada Bab 3.3 A telah terbukti, untuk $a,b\ge0$,
 
-$$\sqrt a\sqrt b=\sqrt{ab};$$
+```math
+\sqrt a\sqrt b=\sqrt{ab};
+```
 
 dan untuk $a\ge0,b>0$,
 
-$$\frac{\sqrt a}{\sqrt b}=\sqrt{\frac ab}.$$
+```math
+\frac{\sqrt a}{\sqrt b}=\sqrt{\frac ab}.
+```
 
 Sekarang kita memanfaatkan **dua arah** persamaan itu. Kadang dua radikal digabung sebelum simplifikasi; kadang masing-masing disederhanakan agar perhitungan lebih kecil. Karena keduanya identitas real pada domain yang sesuai, kedua urutan menghasilkan nilai sama.
 
@@ -23,17 +27,31 @@ Tujuan bab: mengalikan dan membagi akar dengan koefisien, peubah, kelompok/pangk
 Hitung $\sqrt{45}\sqrt{80}$.
 
 **Urutan 1: sederhanakan dulu.**
-$$\sqrt{45}=3\sqrt5,\quad \sqrt{80}=4\sqrt5.$$
+
+```math
+\sqrt{45}=3\sqrt5,\quad \sqrt{80}=4\sqrt5.
+```
+
 Kalikan:
-$$(3\sqrt5)(4\sqrt5)=12(\sqrt5)^2=60.$$
+
+```math
+(3\sqrt5)(4\sqrt5)=12(\sqrt5)^2=60.
+```
 
 **Urutan 2: kalikan dulu.**
-$$\sqrt{45}\sqrt{80}=\sqrt{3600}=60.$$
+
+```math
+\sqrt{45}\sqrt{80}=\sqrt{3600}=60.
+```
 
 Dua urutan sama sah karena semua radikan nonnegatif. Pada contoh tertentu, mengalikan dahulu memberi kuadrat sempurna yang jelas. Pada contoh lain, angka besar membutuhkan faktorisasi prima lebih panjang sehingga lebih cepat menyederhanakan dahulu. Ini pilihan strategi, bukan perbedaan makna.
 
 Untuk koefisien luar, $(p\sqrt a)(q\sqrt b)=pq\sqrt{ab}$. Misalnya
-$$(-3\sqrt{28})(5\sqrt{18})=-15\sqrt{504}=-90\sqrt{14}.$$
+
+```math
+(-3\sqrt{28})(5\sqrt{18})=-15\sqrt{504}=-90\sqrt{14}.
+```
+
 Kuadratkan faktor radikal yang positif untuk memeriksa: $6^2\cdot14=504$. Tanda negatif berasal dari koefisien −3, bukan radikan negatif.
 
 Untuk tiga faktor $\sqrt{2}\sqrt7\sqrt{14}=\sqrt{196}=14$. Menggabungkan produk radikan sama dengan menerapkan aturan dua faktor dua kali. Dalam domain semua radikan nonnegatif, aturan juga mencakup nol. Jika salah satu radikan negatif, produk boleh kebetulan memiliki produk radikan nonnegatif, tetapi bentuk asal tidak real; identitas tidak membenarkan perpanjangan domain.
@@ -41,51 +59,74 @@ Untuk tiga faktor $\sqrt{2}\sqrt7\sqrt{14}=\sqrt{196}=14$. Menggabungkan produk 
 ## 3. Banyak peubah, kelompok dan pangkat simbolik
 
 Dengan peubah nonnegatif,
-$$
+
+```math
 \begin{aligned}
 \sqrt{12a^5b^7}\sqrt{18a^3b^2}
  &=\sqrt{216a^8b^9}\\
  &=6a^4b^4\sqrt{6b}.
 \end{aligned}
-$$
+```
+
 Sederhanakan menggabungkan pangkat $5+3=8$, $7+2=9$, dan $216=36\cdot6$. Jika menyederhanakan masing-masing dulu, $2a^2b^3\sqrt{3ab}$ dikali $3ab\sqrt{2a}$ memberi $6a^3b^4\sqrt{6a^2b}=6a^4b^4\sqrt{6b}$ pada a≥0. Faktor luar $a$ muncul lagi saat menyederhanakan hasil akhir.
 
 Kelompok yang berpangkat merupakan basis juga. Pertimbangkan $\sqrt{(p+4)^7}\sqrt{p-2}$. Domain asal p≥2 (radikan pertama sendiri p≥−4, kedua p≥2). Maka
-$$
+
+```math
 (p+4)^3\sqrt{(p+4)(p-2)}=(p+4)^3\sqrt{p^2+2p-8}.
-$$
+```
+
 Bentuk pertama memperlihatkan faktor; bentuk kedua hasil kali yang diperluas. Keduanya sah pada p≥2. Jika Anda memperluas radikan menjadi kuadrat, jangan mengganti domain asal dengan domain kuadrat radikan hasil kali bila lebih luas. Pada contoh tersebut, daerah p≤−4 dapat memenuhi produk radikan nonnegatif padahal setidaknya akar kedua mempunyai radikan negatif di sisi itu.
 
 Contoh dengan kelompok $U=p-q$:
-$$\sqrt{20U^5}\sqrt{5U^3}=10 U^4 \quad(U\ge0).$$
+
+```math
+\sqrt{20U^5}\sqrt{5U^3}=10 U^4 \quad(U\ge0).
+```
+
 Sumber latihan 9.243 memuat pangkat ganjil dari selisih kelompok; asumsi p,q≥0 saja tidak cukup untuk p−q≥0. Syarat ini perlu dinyatakan, meskipun akhir $10U^4$ terdefinisi pada U negatif. Ekspresi yang disederhanakan tidak otomatis memperluas domain awal.
 
 ### Indeks bilangan bulat simbolik
 
 Untuk n integer nonnegatif dan a>0,
-$$\sqrt{a^{2n+5}}\sqrt{a^3}=\sqrt{a^{2n+8}}=a^{n+4}.$$
+
+```math
+\sqrt{a^{2n+5}}\sqrt{a^3}=\sqrt{a^{2n+8}}=a^{n+4}.
+```
+
 Koefisien dari bentuk $\sqrt{3m^{3n+1}}\sqrt{12m^{n+3}}$ adalah $\sqrt{36}=6$, pangkat total $4n+4$; sehingga $6m^{2n+2}$ jika m>0. n tidak perlu diberi nilai khusus untuk membuktikan hasil: gunakan aturan eksponen lalu bagi pangkat genap dua. Jika n=0 memperkenalkan $0^0$ pada contoh tertentu, kita gunakan basis positif atau menyebut kondisi n≥1 ketika mengizinkan basis nol.
 
 ## 4. Distribusi ketika salah satu faktor berupa jumlah atau selisih
 
 R2 hlm. 679 memuat beberapa contoh sebagai gambar distribusi yang harus diperiksa visual. Aturannya sudah dikenal:
 
-$$\sqrt a(\sqrt b+\sqrt c)=\sqrt{ab}+\sqrt{ac}\quad(a,b,c\ge0).$$
+```math
+\sqrt a(\sqrt b+\sqrt c)=\sqrt{ab}+\sqrt{ac}\quad(a,b,c\ge0).
+```
 
 Perhatikan dua langkah yang berbeda: **distribusikan perkalian** ke dua suku, kemudian gabungkan radikan pada setiap produk. Jangan menggabungkan akar jumlah seolah-olah $\sqrt b+\sqrt c=\sqrt{b+c}$.
 
 Contoh:
-$$\sqrt7(3+\sqrt{14})=3\sqrt7+\sqrt{98}=3\sqrt7+7\sqrt2.$$
+
+```math
+\sqrt7(3+\sqrt{14})=3\sqrt7+\sqrt{98}=3\sqrt7+7\sqrt2.
+```
+
 Radikan 7 dan 2 berbeda, sehingga tidak digabung menjadi satu suku sejenis.
 
 Dengan minus:
-$$\sqrt{10}(\sqrt6-\sqrt{15})=\sqrt{60}-\sqrt{150}=2\sqrt{15}-5\sqrt6.$$
+
+```math
+\sqrt{10}(\sqrt6-\sqrt{15})=\sqrt{60}-\sqrt{150}=2\sqrt{15}-5\sqrt6.
+```
 
 Contoh variabel:
-$$
+
+```math
 \sqrt{8x^5y^2}(\sqrt{2x} - 3\sqrt{6x^3y^2})
 =4x^3y-12x^4y^2\sqrt3
-$$
+```
+
 untuk x,y≥0. Cara cek: produk pertama radikannya $16x^6y^2$; produk kedua $48x^8y^4$ dengan koefisien luar −3. Akar kedua $4x^4y^2\sqrt3$, sehingga akhir benar.
 
 Kadang setelah distribusi dua radikan menjadi sejenis: $\sqrt3(\sqrt{12}+2\sqrt{27})=6+18=24$. Kita boleh menjumlahkan bilangan itu karena keduanya sudah sederhana. Operasi penjumlahan radikal umum akan diperdalam pada §9.6; sekarang hanya distribusi yang sudah kita buktikan.
@@ -94,51 +135,88 @@ Kadang setelah distribusi dua radikan menjadi sejenis: $\sqrt3(\sqrt{12}+2\sqrt{
 
 Untuk a≥0,b>0, hasil bagi akar mengembalikan akar hasil bagi. Jika radikan menyederhana sebagai kuadrat sempurna, membagi dulu lebih efisien:
 
-$$\frac{\sqrt{176}}{\sqrt{11}}=\sqrt{16}=4.$$
+```math
+\frac{\sqrt{176}}{\sqrt{11}}=\sqrt{16}=4.
+```
 
 Jika pecahan tetap di radikan, rasionalkan seperti Bab sebelumnya:
-$$\frac{\sqrt{14}}{\sqrt3}=\frac{\sqrt{14}\sqrt3}{3}=\frac{\sqrt{42}}3.$$
+
+```math
+\frac{\sqrt{14}}{\sqrt3}=\frac{\sqrt{14}\sqrt3}{3}=\frac{\sqrt{42}}3.
+```
 
 Bila koefisien luar tidak sama, misalnya
-$$\frac{-6\sqrt{10}}{4\sqrt3}=-\frac32\frac{\sqrt{30}}3=-\frac{\sqrt{30}}2.$$
+
+```math
+\frac{-6\sqrt{10}}{4\sqrt3}=-\frac32\frac{\sqrt{30}}3=-\frac{\sqrt{30}}2.
+```
+
 Lakukan pembagian rasional pada angka di luar akar, jangan memasukkan tanda luar ke dalam radikan.
 
 Variabel dengan domain:
-$$\frac{\sqrt{98m^{11}n^8}}{\sqrt{2m^3n^2}}=\sqrt{49m^8n^6}=7m^4n^3\quad (m,n>0).$$
+
+```math
+\frac{\sqrt{98m^{11}n^8}}{\sqrt{2m^3n^2}}=\sqrt{49m^8n^6}=7m^4n^3\quad (m,n>0).
+```
+
 Meskipun hasil akhir terdefinisi n=0 atau m=0, ekspresi asal mempunyai penyebut nol di sana. Domain yang dinyatakan tetap positif pada m, n menurut pertanyaan. Untuk tanda bebas, numerator dan denominator harus terbukti bermakna; nilai mutlak mungkin diperlukan dan bentuk sederhana bisa memiliki cabang lain.
 
 Jika pembilang merupakan rasional yang mengandung kelompok:
-$$\frac{\sqrt{50(p-4)^8}}{\sqrt{2(p-4)^3}}=\sqrt{25(p-4)^5}=5(p-4)^2\sqrt{p-4},\quad p>4.$$
+
+```math
+\frac{\sqrt{50(p-4)^8}}{\sqrt{2(p-4)^3}}=\sqrt{25(p-4)^5}=5(p-4)^2\sqrt{p-4},\quad p>4.
+```
+
 Syarat awal: pembilang selalu nonnegatif, penyebut radikan pangkat ganjil harus positif, jadi p>4. Hasil akhir memiliki nilai pada p=4 tetapi bentuk asal tidak. Jangan mengabaikan batas yang hilang karena penyederhanaan.
 
 Jika polinomial di bawah akar dapat difaktorkan, gunakan hasil kali dan pembagian dengan syarat:
-$$\frac{\sqrt{x^2+x-12}}{\sqrt{x+4}}=\sqrt{x-3},\quad x\ge3.$$
+
+```math
+\frac{\sqrt{x^2+x-12}}{\sqrt{x+4}}=\sqrt{x-3},\quad x\ge3.
+```
+
 Asal memerlukan x+4>0 dan $(x+4)(x-3)\ge0$, jadi x≥3. Menghapus faktor x+4 sah karena positif pada domain. Untuk
-$$\frac{\sqrt{m(m-5)-m^2+5m}}{\sqrt{2m-3}}=\frac{\sqrt0}{\sqrt{2m-3}}=0,$$
+
+```math
+\frac{\sqrt{m(m-5)-m^2+5m}}{\sqrt{2m-3}}=\frac{\sqrt0}{\sqrt{2m-3}}=0,
+```
+
 domain tetap m>3/2. Nol pada pembilang bukan izin untuk membagi dengan nol atau mengambil akar denominator negatif. Sumber memuat contoh serupa dengan identitas pembilang nol.
 
 ## 6. Konjugat: mengapa dua pilihan tanda menghilangkan radikal denominator
 
 Dari faktorisasi polinomial, $(A+B)(A-B)=A^2-B^2$. Jika denominator berbentuk jumlah dua akar atau bilangan dan akar, hasil kuadrat menghilangkan masing-masing tanda akar. Misalnya:
-$$\frac4{7+\sqrt3}\cdot\frac{7-\sqrt3}{7-\sqrt3}
-=\frac{28-4\sqrt3}{49-3}=\frac{14-2\sqrt3}{23}.$$
+
+```math
+\frac4{7+\sqrt3}\cdot\frac{7-\sqrt3}{7-\sqrt3}
+=\frac{28-4\sqrt3}{49-3}=\frac{14-2\sqrt3}{23}.
+```
+
 Kita membagi faktor rasional bersama 2 setelahnya, bukan membuang akar atau tanda.
 
 Jika kedua bagian berakar:
-$$
+
+```math
 \frac5{\sqrt{11}-\sqrt2}
 =\frac{5(\sqrt{11}+\sqrt2)}{11-2}
 =\frac{5\sqrt{11}+5\sqrt2}{9}.
-$$
+```
+
 Penyebut bukan hasil penjumlahan 11+2: tanda konjugat menyisakan selisih kuadrat. Jika selisih kuadrat negatif, pindahkan tanda dengan benar:
-$$\frac2{\sqrt5+\sqrt7}=\frac{2(\sqrt5-\sqrt7)}{5-7}=\sqrt7-\sqrt5.$$
+
+```math
+\frac2{\sqrt5+\sqrt7}=\frac{2(\sqrt5-\sqrt7)}{5-7}=\sqrt7-\sqrt5.
+```
+
 Nilai asal positif; hasil ternyata positif karena $\sqrt7>\sqrt5$. Pemeriksaan tanda membantu menangkap kesalahan.
 
 Rasionalisasi dengan pembilang berakar juga memakai distribusi:
-$$
+
+```math
 \frac{\sqrt{3x}}{\sqrt5+\sqrt{2x}}
 =\frac{\sqrt{15x}-x\sqrt6}{5-2x}
-$$
+```
+
 pada x≥0 dan x≠5/2. Akar numerator dan denominator masing-masing real; konjugat tidak boleh nol. Di x=5/2, denominator asal positif, sehingga bentuk rasionalisasi yang diperoleh tidak mencakup titik itu. Nilai asal pada x=5/2 adalah $\sqrt{15/2}/(2\sqrt5)=\sqrt6/4$, dihitung langsung. Kita bisa menuliskan cabang terpisah.
 
 ## 7. Konjugat nol: syarat yang sering terlupakan
@@ -146,46 +224,62 @@ pada x≥0 dan x≠5/2. Akar numerator dan denominator masing-masing real; konju
 Konjugat A−B dari A+B dapat bernilai nol, meskipun A+B nonnol. Mengalikan dengan $(A-B)/(A-B)$ hanya sah jika $A-B\ne0$. Ini perbedaan antara identitas hasil kali dan operasi pembagian.
 
 Contoh $\frac{\sqrt a}{\sqrt a+\sqrt b}$ pada a,b≥0 dan a+b>0. Untuk a≠b:
-$$\frac{\sqrt a}{\sqrt a+\sqrt b}=\frac{a-\sqrt{ab}}{a-b}.$$
+
+```math
+\frac{\sqrt a}{\sqrt a+\sqrt b}=\frac{a-\sqrt{ab}}{a-b}.
+```
+
 Di a=b>0, nilai asal tepat 1/2. Rumus kanan memberi 0/0 dan tidak terdefinisi. Jangan menyatakan domain hasil adalah semua a,b≥0 setelah rasionalisasi. Tuliskan:
-$$
+
+```math
 \begin{cases}
 \dfrac{a-\sqrt{ab}}{a-b},&a,b\ge0,\ a\ne b,\\
 \tfrac12,&a=b>0.
 \end{cases}
-$$
+```
+
 Sumber jawaban 9.340 hlm. 721 memberi bentuk pertama; cabang kesamaan a=b perlu dinyatakan agar seluruh domain asal terjaga. Batas ini juga mengena pada soal 9.338, ketika denominator berupa $1+\sqrt{3y}$ dan konjugat bisa nol pada y=1/3; bentuk asal tetap bermakna.
 
 Untuk denominator **selisih** A−B pada A,B nonnegatif, denominator asal nonnol berarti A≠B. Konjugat A+B otomatis positif kecuali A=B=0, yang sudah dilarang. Jadi tidak perlu menambahkan cabang konjugat nol di luar domain asal untuk kasus itu. Tetapi bila A,B tidak selalu nonnegatif, jangan memakai alasan ini tanpa memeriksa.
 
 Kadang lebih sederhana menarik faktor bersama daripada konjugat. Misal
-$$\frac{\sqrt{18x}}{\sqrt{8x}+\sqrt{2x}}=\frac{3\sqrt{2x}}{2\sqrt{2x}+\sqrt{2x}}=1,\quad x>0.$$
+
+```math
+\frac{\sqrt{18x}}{\sqrt{8x}+\sqrt{2x}}=\frac{3\sqrt{2x}}{2\sqrt{2x}+\sqrt{2x}}=1,\quad x>0.
+```
+
 Menggunakan konjugat dapat menghasilkan pecahan yang kemudian menyederhana 1, namun domain tetap. Di x=0 kedua akar denominator nol, sehingga bentuk asal tidak sah meskipun hasil akhir 1.
 
 Dengan radikal numerator banyak peubah:
-$$
+
+```math
 \frac{\sqrt{18a^3b^5}}{5-\sqrt{2ab}}
 =\frac{15ab^2\sqrt{2ab}+6a^2b^3}{25-2ab}
-$$
+```
+
 untuk a,b≥0 dan 2ab≠25. Kuadrat numerator $\sqrt{18a^3b^5}$ menyederhanakan $3ab^2\sqrt{2ab}$, produk dengan konjugat $5+\sqrt{2ab}$ memberi $15ab^2\sqrt{2ab}+6a^2b^3$. Karena denominator selisih, konjugat 5+akar selalu positif.
 
 ## 8. R1: rasionalisasi pembilang juga sah
 
 R1 hlm. 67–68 memperlihatkan dua arah: hilangkan radikal pada denominator atau pada numerator. Alasan pemilihan tergantung masalah. Contoh pembilang yang memuat selisih:
-$$
+
+```math
 \frac{\sqrt{x+h}-\sqrt x}{h}
 \cdot\frac{\sqrt{x+h}+\sqrt x}{\sqrt{x+h}+\sqrt x}
 =\frac{(x+h)-x}{h(\sqrt{x+h}+\sqrt x)}
 =\frac1{\sqrt{x+h}+\sqrt x}.
-$$
+```
+
 Syarat x≥0, x+h≥0, h≠0; kedua akar tidak dapat sama-sama nol bila h≠0, jadi konjugat jumlah positif. Pencoretan h sah karena h≠0. Bentuk terakhir mungkin punya makna di h=0 untuk x>0, tetapi bentuk asal tidak; bila kelak menghitung limit, perbedaan domain itu penting. Kita tidak sedang mendefinisikan limit di sini.
 
 Untuk pembilang jumlah, gunakan konjugat selisih hanya bila nonnol:
-$$
+
+```math
 \frac{\sqrt{x+5}+2}{x+1}
 =\frac{x+1}{(x+1)(\sqrt{x+5}-2)}
 =\frac1{\sqrt{x+5}-2},
-$$
+```
+
 dengan x≥−5 dan x≠−1. Konjugat pembilang nol tepat saat x=-1, sudah dikecualikan oleh denominator asal. Jika denominator awal berbeda, titik konjugat nol mungkin masih merupakan cabang yang harus dipisahkan. Ini latihan dari jenis R1, bukan transkripsi latihan aslinya.
 
 Kita akan kembali ke semua bentuk R1 termasuk invers $a+b\sqrt d$, bentuk dua radikal pada pembilang dan denominator, produk bentuk aljabar dan domain simbolik, pada bab 3.3 C dan persamaan akar 3.4. Menutup satu bagian yang mirip tidak sama dengan menutup seluruh seksi R1.
@@ -197,9 +291,17 @@ Kita akan kembali ke semua bentuk R1 termasuk invers $a+b\sqrt d$, bentuk dua ra
 **Kemiringan horizontal:** dari titik (-7,3) ke (-2,3), perubahan y=0 dan perubahan x=5, maka kemiringan 0. Jika perubahan x nol, tidak ada kemiringan real terhingga.
 
 **Produk/pembagian rasional campuran:** 
-$$\frac{6x^2-24x}{x^2-x-12}\cdot\frac{x+3}{x^2-4}\div\frac{3x}{x-2}.$$
+
+```math
+\frac{6x^2-24x}{x^2-x-12}\cdot\frac{x+3}{x^2-4}\div\frac{3x}{x-2}.
+```
+
 Domain awal x≠4,-3,±2,0 (denominator awal dan pembagi tak boleh nol). Faktorkan:
-$$\frac{6x(x-4)}{(x-4)(x+3)}\cdot\frac{x+3}{(x-2)(x+2)}\cdot\frac{x-2}{3x}=\frac2{x+2}.$$
+
+```math
+\frac{6x(x-4)}{(x-4)(x+3)}\cdot\frac{x+3}{(x-2)(x+2)}\cdot\frac{x-2}{3x}=\frac2{x+2}.
+```
+
 Simpan semua pengecualian asal.
 
 **Akar monomial genap:** $\sqrt{a^4b^6c^{10}}=a^2|b|^3|c|^5$ pada real bebas; bila semua nonnegatif hilangkan nilai mutlak. **Akar monomial ganjil:** $\sqrt{20x^5y^7z^8}=2x^2y^3z^4\sqrt{5xy}$ pada peubah nonnegatif.

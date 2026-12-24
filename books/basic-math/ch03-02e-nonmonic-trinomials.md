@@ -6,13 +6,15 @@
 
 Pada Bab 3.2 D, kita dapat menulis kuadrat monik sebagai $(x+r)(x+s)$ dengan $r+s=b$ dan $rs=c$. Kini coba $15x^2+19x-10$. Angka 15 di depan $x^2$ memaksa kita mengubah bentuk calon faktor. Jika menulis dua kurung dengan $x$ pada awalnya, hasil kali suku awal hanya $x^2$, bukan $15x^2$. Maka kita harus mencari empat bilangan, bukan hanya dua:
 
-$$15x^2+19x-10=(\Box x+\Box)(\Box x+\Box).$$
+```math
+15x^2+19x-10=(\Box x+\Box)(\Box x+\Box).
+```
 
 Misalkan calon $(px+q)(rx+s)$. Ekspansi menghasilkan
 
-$$
+```math
 (pr)x^2+(ps+qr)x+qs.
-$$
+```
 
 Untuk contoh tadi, perlu $pr=15$ dan $qs=-10$, tetapi masih ada syarat $ps+qr=19$. Pilih $p=3,r=5$; jika $q=5,s=-2$, hasil silang $-6+25=19$. Jadi $(3x+5)(5x-2)$ benar. Tiga syarat itu adalah alasan, bukan hafalan.
 
@@ -33,13 +35,15 @@ Tuliskan kuadrat tak nol $P=aX^2+bX+c$ dengan $a,b,c$ integer, $a\ne0$. Pertama 
 
 Distribusi memberi
 
-$$
+```math
 (pX+qY)(rX+sY)=prX^2+(ps+qr)XY+qsY^2.
-$$
+```
 
 Bila $X,Y$ adalah peubah formal bebas, persamaan dua polinomial ini dengan $Q$ setara tepat dengan
 
-$$pr=a,\qquad qs=c,\qquad ps+qr=b.$$
+```math
+pr=a,\qquad qs=c,\qquad ps+qr=b.
+```
 
 Syarat tersebut perlu karena setiap koefisien harus sama, cukup karena ekspansi menghasilkan koefisien yang sama. Jika $X,Y$ diganti ekspresi, tiga syarat tetap cukup menghasilkan identitas; kegagalan pola ini tidak selalu membuktikan ekspresi hasil substitusi tidak dapat diuraikan dengan cara lain.
 
@@ -88,30 +92,32 @@ Contoh kegagalan: $5x^2+3x+7$ mempunyai $p=1,r=5$, $q,s$ positif karena $c,b>0$.
 
 Dari tiga syarat pada §3, sebut dua kontribusi silang $m=ps$ dan $n=qr$. Maka
 
-$$m+n=ps+qr=b,\qquad mn=(ps)(qr)=(pr)(qs)=ac.$$
+```math
+m+n=ps+qr=b,\qquad mn=(ps)(qr)=(pr)(qs)=ac.
+```
 
 Sekarang kita cukup mencari dua bilangan dengan jumlah $b$ dan produk $ac$, bukan produk $c$ saja. Inilah metode AC (*a times c*). Huruf $m,n$ bukan koefisien konstan faktor akhir; mereka adalah koefisien kontribusi silang. Kesalahan sering terjadi bila kita langsung menulis $(x+m)(x+n)$; hasil utama 1 dan konstanta $ac$, bukan $a,c$.
 
 Contoh baru: $14x^2+17x-6$. Hitung $ac=-84$. Pasangan $21,-4$ berjumlah 17 dan berproduk -84. Pecah tengah menjadi $21x-4x$, kemudian kelompokkan:
 
-$$
+```math
 \begin{aligned}
 14x^2+17x-6&=14x^2+21x-4x-6\\
 &=7x(2x+3)-2(2x+3)\\
 &=(7x-2)(2x+3).
 \end{aligned}
-$$
+```
 
 Mengapa pengelompokan selalu berhasil jika pasangan integer cocok? Misal $a>0,m+n=b,mn=ac$, ambil $d=\operatorname{FPB}(a,m)>0$ dan tulis $a=dA,m=dM$ dengan $\operatorname{FPB}(A,M)=1$. Dari $mn=ac$ diperoleh $Mn=Ac$. Karena $A$ dan $M$ koprima, $A$ membagi $n$. Tetapkan $n=AN$. Maka $c=MN$ (bagi persamaan dengan $A\ne0$). Sehingga
 
-$$
+```math
 \begin{aligned}
 aX^2+(m+n)XY+cY^2
  &=dAX^2+dMXY+ANXY+MNY^2\\
  &=dX(AX+MY)+NY(AX+MY)\\
  &=(AX+MY)(dX+NY).
 \end{aligned}
-$$
+```
 
 Di sini $X,Y$ adalah simbol bebas atau substitusi polinomial yang sah. Semua koefisien baru integer. Jadi adanya pasangan AC bukan sekadar petunjuk; ia cukup untuk membangun faktor integer. Sebaliknya, jika faktor integer ada, pasangan AC berasal dari silang. Dengan demikian kondisi ini perlu dan cukup bagi produk dua faktor linear pada bentuk kuadrat satu peubah integer. Untuk $c=0$, lebih praktis keluarkan monomial bersama langsung.
 
@@ -119,13 +125,15 @@ Di sini $X,Y$ adalah simbol bebas atau substitusi polinomial yang sah. Semua koe
 
 Sumber R2 menawarkan metode kedua. Kita akan menuliskannya dengan persamaan yang **selalu benar**. Untuk $Q=aX^2+bXY+cY^2$ dan $m+n=b,mn=ac$, hitung:
 
-$$
+```math
 (aX+mY)(aX+nY)=a^2X^2+a(m+n)XY+mnY^2=aQ.
-$$
+```
 
 Produk sementara adalah $aQ$, **bukan $Q$**. Oleh karena itu
 
-$$Q=\frac1a(aX+mY)(aX+nY).$$
+```math
+Q=\frac1a(aX+mY)(aX+nY).
+```
 
 Angka $a$ nonnol. Kita tidak membagi dengan peubah, sehingga tidak muncul larangan ketika $X$ atau $Y$ bernilai nol. Inilah dasar kata *discard*.
 
@@ -133,15 +141,17 @@ Sekarang uraikan contoh $21x^2-16x-5$. Hitung $ac=-105$, pasangan $-21,5$ berjum
 
 Contoh yang lebih seimbang: $30x^2+23x-14$. Di sini $ac=-420$, pasangan $35,-12$ berjumlah 23. Produk sementara
 
-$$
+```math
 (30x+35)(30x-12)=5(6x+7)\cdot6(5x-2)=30Q.
-$$
+```
 
 Lepaskan pengali 30 dengan membagi, bukan dengan menghapus suku. Hasil $(6x+7)(5x-2)$.
 
 **Mengapa GCF awal penting?** Misal $Q$ adalah bentuk integer dengan FPB koefisien 1 (primitif) dan $a>0$. Dalam bukti §5, $a=dA,m=dM,n=AN,c=MN$. Maka
 
-$$aX+mY=d(AX+MY),\quad aX+nY=A(dX+NY).$$
+```math
+aX+mY=d(AX+MY),\quad aX+nY=A(dX+NY).
+```
 
 Kelompok dalam pertama sudah mempunyai FPB koefisien 1 karena $A,M$ koprima. Jika kelompok dalam kedua mempunyai pembagi integer $h>1$, maka $h$ membagi semua koefisien $Q=(AX+MY)(dX+NY)$, bertentangan dengan FPB 1. Maka kelompok kedua juga mempunyai FPB 1, dan pengali yang dikeluarkan dari dua kelompok tepat $d$ dan $A$ dengan produk $a$. Ini membuktikan metode sumber dengan syarat yang tepat.
 
@@ -153,27 +163,35 @@ Dua perbaikan pembacaan sumber: contoh 6.40 hlm. 389 menyebut koefisien konstan 
 
 Untuk kuadrat satu peubah integer, jika suatu faktorisasi linear rasional ada, maka ada pula faktorisasi linear integer (boleh menyertakan pengali integer). Ini dapat dibuktikan tanpa memperkenalkan teori lanjut. Misalkan akar rasional $u/v$ dalam bentuk sederhana, $v>0$, $u\ne0$. Dari
 
-$$a u^2+buv+cv^2=0$$
+```math
+a u^2+buv+cv^2=0
+```
 
 kita memperoleh $v\mid au^2$ dan $u\mid cv^2$; karena FPB $u,v=1$, $v\mid a$ dan $u\mid c$. Tulis $a=vA,c=-uC$. Substitusi menjadi $uv(Au+b-Cv)=0$, sehingga $b=Cv-Au$. Jadi
 
-$$aX^2+bX+c=(vX-u)(AX+C).$$
+```math
+aX^2+bX+c=(vX-u)(AX+C).
+```
 
 Jika $u=0$, $c=0$ dan ekstraksi monomial langsung berlaku. Setiap faktor linear rasional mempunyai akar rasional; maka pembuktian di atas menunjukkan bahwa tidak adanya pasangan AC integer berarti tidak ada faktor linear rasional. Jangan menyimpulkan hal yang sama untuk koefisien real.
 
 Contoh $3x^2+2x-2$: produk AC -6, jumlah yang mungkin dari pasangan integer bertanda adalah ±5 dan ±1, bukan 2, maka tidak ada faktor linear rasional. Dalam real,
-$$3x^2+2x-2=\frac{(3x+1)^2-7}{3}=\frac{(3x+1+\sqrt7)(3x+1-\sqrt7)}3.$$
+
+```math
+3x^2+2x-2=\frac{(3x+1)^2-7}{3}=\frac{(3x+1+\sqrt7)(3x+1-\sqrt7)}3.
+```
 
 Contoh $5x^2+3x+7$ yang gagal tadi juga tidak mempunyai faktor linear real sebab $20Q=(10x+3)^2+131>0$. Dengan sifat derajat hasil kali, dua faktor real nonkonstan dari kuadrat harus linear dan salah satunya mempunyai akar real, suatu kontradiksi. Kita membuktikan hal ini dengan kelengkapan kuadrat, tidak hanya dengan kegagalan enumerasi.
 
 ## 8. Banyak peubah, pangkat tinggi dan bentuk di luar pola
 
 Jika $X=x$, $Y=y$, faktorkan $15x^2-19xy+6y^2$. Produk AC 90, pasangan -9 dan -10 berjumlah -19. Gunakan collect–discard:
-$$
+
+```math
 \frac{(15x-9y)(15x-10y)}{15}
 =\frac{3(5x-3y)\cdot5(3x-2y)}{15}
 =(5x-3y)(3x-2y).
-$$
+```
 
 Perhatikan bahwa konstanta relatif $c=6$ mengalikan $Y^2$, bukan menggantikan seluruh suku terakhir dengan angka 6 saja. Untuk pangkat tinggi, $28a^6+23a^3b^2-15b^4$ dapat dipandang dengan $X=a^3,Y=b^2$. Cari $ac=-420$, pasangan $35,-12$ berjumlah 23. Maka metode AC memberi $(7a^3-3b^2)(4a^3+5b^2)$; cek silang $35a^3b^2-12a^3b^2=23a^3b^2$.
 
@@ -181,7 +199,9 @@ Dengan GCF bertanda, $-24m^2n^4+22mn^5+10n^6=-2n^4(12m^2-11mn-5n^2)=-2n^4(3m+n)(
 
 Tidak setiap tiga suku yang tampak mempunyai bentuk $aX^2+bXY+cY^2$ dengan $X,Y$ monomial dan koefisien scalar. Jika ujung dibaca sebagai $X=p^2q^2$ dan $Y=r$, maka tengah seharusnya sebanding dengan $p^2q^2r$. Pada
 
-$$18p^4q^4-6p^2q^2-12r^2=6(3p^4q^4-p^2q^2-2r^2)$$
+```math
+18p^4q^4-6p^2q^2-12r^2=6(3p^4q^4-p^2q^2-2r^2)
+```
 
 tengah tidak mengandung $r$. Jadi pola homogen AC yang dipilih tidak cocok. Serupa, pada $30a^2b^2+6abc^3-42a^2c^6$, GCF $6a$ memberi $5ab^2+bc^3-7ac^6$. Sebelum mengeluarkan GCF, calon ujung $X=ab,Y=ac^3$ memerlukan tengah $a^2bc^3$, tetapi tengah nyata hanya $abc^3$. Kita boleh terus mengkaji sebagai polinomial dengan koefisien bergantung peubah, namun metode pasangan angka bab ini tidak memberikan keputusan lengkap.
 

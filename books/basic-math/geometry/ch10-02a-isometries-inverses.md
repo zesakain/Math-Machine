@@ -27,7 +27,11 @@ Sumber R8 menerima refleksi, rotasi, translasi, sudut dan pemetaan ruas/garis se
 ## 2. Norma dan jarak; contoh isometri dibuktikan
 
 Dalam koordinat |A|=√(a₁²+a₂²), |A|=|−A|. Maka 
-$$d(A,B)=|A-B|=|B-A|.$$
+
+```math
+d(A,B)=|A-B|=|B-A|.
+```
+
 Contoh A=(−2,4), B=(1,−3); A−B=(−3,7), d=√58. Contoh titik irasional (√2,√3) norm √5. Untuk vektor U, d(A,A+U)=|(A+U)−A|=|U|, aturan komutatif dan asosiatif komponen memperjelas perpindahan bebas. Pada R³,nD gunakan jumlah kuadrat seluruh komponen.
 
 Definisi isometri setara dengan |F(P)−F(Q)|=|P−Q|.
@@ -35,7 +39,11 @@ Definisi isometri setara dengan |F(P)−F(Q)|=|P−Q|.
 2. Refleksi origin S_O: beda citra −(P−Q), norm sama. Refleksi pusat lain juga demikian (konstanta 2C membatalkan).
 3. Refleksi x-axis: P=(x,y),Q=(u,v), beda citra (x−u,−(y−v)); kuadrat norma sama. Refleksi terhadap L sembarang memakai dekomposisi normal dan komponen paralel yang telah dibuktikan pada Bab 10.1.
 4. Rotasi pusat O: dengan c=cosθ,s=sinθ dari unit circle, Qθ(x,y)=(cx−sy,sx+cy). Untuk perpindahan (u,v),
-$$ (cu-sv)^2+(su+cv)^2=(c^2+s^2)(u^2+v^2)=u^2+v^2.$$
+
+```math
+(cu-sv)^2+(su+cv)^2=(c^2+s^2)(u^2+v^2)=u^2+v^2.
+```
+
 Karena (c,s) pada unit circle, c²+s²=1. Rumus rotasi koordinat memakai dasar representasi orthogonal dan arah positif Bab 10.1; teori trig lanjutan akan mengembangkannya. Ini bukti algebraic jarak setelah representasi tersebut diketahui, bukan memohon SAS. Pusat lain hanya menambah dan mengurangi C. Invers menggunakan θ berlawanan, valid untuk semua θ.
     
 Untuk F isometri, bila P≠Q, d(P,Q)>0; d(F(P),F(Q))>0 sehingga F(P)≠F(Q). Jadi injektif. Tidak boleh menyimpulkan surjektif hanya dari injektif; pemetaan R→R contoh x↦e^x injektif tetapi tidak surjektif. Untuk isometri seluruh Euclidean space, surjektivitas benar namun membutuhkan pembuktian. Bab 10.2 B akan membuktikan melalui karakterisasi, bukan asumsi diam-diam.
@@ -51,7 +59,11 @@ Garis melalui P,Q terdiri atas [P,Q], sinar dari P menjauhi Q, dan sinar dari Q 
 Bila M=P+t(Q−P) dengan real t, rasio jarak dan arah sinar/ruas memastikan F(M)=P'+t(Q'−P') untuk t apa pun. Ini bukan pernyataan semua fungsi affine; ini akibat langsung isometri dan garis. Dengan mengatur P=origin, F dilanjutkan pada seluruh bidang di bab berikut.
 
 Untuk dua sinar dari B melalui A,C, keduanya nonzero, dot product dapat dihitung dari tiga jarak:
-$$(A-B)\cdot(C-B)=\frac{d(A,B)^2+d(C,B)^2-d(A,C)^2}{2}.$$
+
+```math
+(A-B)\cdot(C-B)=\frac{d(A,B)^2+d(C,B)^2-d(A,C)^2}{2}.
+```
+
 Jika isometri, pembilang dan norma kedua sisi tetap; rasio cosinus sudut tetap. Pada setengah lingkaran atas unit, tiap absis x menentukan ordinat unik y=√(1−x²), sehingga dua titik arah berbeda untuk θ∈[0,180°] tidak dapat mempunyai x yang sama; cosinus injektif di interval tersebut. Maka ukuran sudut sama. Untuk sudut siku, cukup dot0 atau converse Pythagoras dari tiga kuadrat jarak. Citra sinar telah pasti. Orientasi tanda sudut rotasi tidak selalu tetap karena refleksi dapat membalik.
 
 Garis paralel L,K yang berbeda tidak bersilangan. Andaikan F(L),F(K) berpotongan di X. Karena definisi image, X=F(P)=F(Q) untuk P∈L,Q∈K. Injektivitas memberi P=Q, kontradiksi. Citra keduanya garis, sehingga paralel; jika asli berimpit maka citra berimpit. Perpendicular: pilih titik potong B, A∈L,C∈K berbeda B. d(A,C)²=d(A,B)²+d(B,C)²; jarak citra sama, converse Pythagoras membuat sudut citra siku. Maka dua pasangan sisi rectangle tetap paralel dan empat sudut tetap siku; panjang sisi tetap, luas panjang×lebar sama. Untuk region rectangle, tunjukkan interior via ruas yang menghubungkan sisi berhadapan; hasil mencakup rectangle penuh. Triangle juga dipetakan ke triangle sebagai union ruas dari satu vertex ke sisi opposite, area sama melalui tinggi dan alas.
@@ -85,9 +97,17 @@ Aplikasi:
 ## 5. Komposisi, urutan, identitas, asosiatif
 
 Dua pemetaan F,G dapat dikomposisikan jika output G berada dalam domain F. Di sini semua bidang→bidang. Definisi
-$$(F\circ G)(P)=F(G(P)).$$
+
+```math
+(F\circ G)(P)=F(G(P)).
+```
+
 G dikerjakan lebih dulu. Ini posisi penulisan fungsi bersarang, bukan pilihan "kiri ke kanan". Eksperimen: R refleksi y-axis, G rotasi +90° sekitar origin. P=(3,1): R(P)=(−3,1), G(R(P))=(−1,−3). Tetapi G(P)=(−1,3), R(G(P))=(1,3). Jadi G∘R≠R∘G. Keduanya mewarisi isometri: untuk tiap P,Q,
-$$d(F(G(P)),F(G(Q)))=d(G(P),G(Q))=d(P,Q).$$
+
+```math
+d(F(G(P)),F(G(Q)))=d(G(P),G(Q))=d(P,Q).
+```
+
 Sangat penting: ketertutupan komposisi isometri tidak menyiratkan komutatif.
 
 ![Urutan pemetaan dan hasil berbeda](assets/isometry-composition.svg)
@@ -113,13 +133,21 @@ Contoh komposisi rotasi dan refleksi: pada sumbu H(x,y)=(x,−y), V(x,y)=(−x,y
 F^0=I, F^1=F, F^2=F∘F, F^n komposisi n kali untuk n natural. Hukum F^m∘F^n=F^{m+n} untuk m,n≥0 mengikuti penggabungan urutan n+m. Bukan perkalian nilai koordinat! Contoh T_v^3(P)=P+3v, bukan (P+v)^3. Jika G rotasi 90°, G^k=rotasi 90k°, urutan G,G²,G³,I berulang. Orde (order, Latin *ordo*, urutan) adalah bilangan bulat positif terkecil k dengan F^k=I jika ada. Refleksi garis/pusat nonidentity orde2. Rotasi 90° orde4, 60° orde6, 45° orde8, 30° orde12, 15° orde24. Untuk sudut θ/360 rasional a/b bentuk tereduksi, orde b; jika θ/360 irasional tidak ada orde hingga (kθ/360 integer bertentangan irasional). Translasi v≠0 tidak memiliki orde hingga sebab nv=0 tidak mungkin n positif. Identitas orde 1.
 
 Invers F^{-1} dari F memenuhi F^{-1}∘F=F∘F^{-1}=I. Diperlukan dua sisi. Untuk pemetaan umum, proyeksi dan konstan tidak memiliki invers karena tidak injektif; jika inverse ada, F(P)=F(Q) ⇒ terapkan inverse memberi P=Q; setiap Y=F(F^{-1}(Y)) ⇒ surjektif. Sebaliknya jika F injektif dan surjektif, definisikan F^{-1}(Y) sebagai satu-satunya X dengan F(X)=Y; persamaan dua sisi langsung. Jika F isometri dan inverse ada, inverse juga isometri:
-$$d(F^{-1}(Y),F^{-1}(Z))=d(F(F^{-1}(Y)),F(F^{-1}(Z)))=d(Y,Z).$$
+
+```math
+d(F^{-1}(Y),F^{-1}(Z))=d(F(F^{-1}(Y)),F(F^{-1}(Z)))=d(Y,Z).
+```
+
 Bab ini belum memakai klaim bahwa semua isometri bidang inversibel tanpa bukti; bab berikut menunjukkan itu.
 
 Uniqueness: jika U,V dua inverse F, U=U∘I=U∘(F∘V)=(U∘F)∘V=I∘V=V. Relasi Y=F(X) iff X=F^{-1}(Y). "Prapeta" bisa himpunan lebih dari satu input untuk fungsi umum; inverse image titik dari isometri invertibel tepat satu titik. 
 
 Contoh inverse: R_L^{-1}=R_L, S_C^{-1}=S_C, G_{C,θ}^{-1}=G_{C,−θ}, T_v^{-1}=T_{−v}, T_AB^{-1}=T_BA. Untuk F,G invertibel,
-$$(F\circ G)^{-1}=G^{-1}\circ F^{-1}.$$
+
+```math
+(F\circ G)^{-1}=G^{-1}\circ F^{-1}.
+```
+
 Cek kedua komposisi F∘G∘G^{-1}∘F^{-1}=I dan G^{-1}∘F^{-1}∘F∘G=I. Dengan 3 atau n fungsi, urutan semua dibalik. Khusus F=R1∘R2∘R3, F^{-1}=R3∘R2∘R1. 
 
 Definisikan F^{−k}=(F^{-1})^k untuk k>0. Hukum F^m∘F^n=F^{m+n} untuk integer semua tanda: jika tanda sama, gabungkan iterasi F atau inverse; jika berbeda, setiap pasangan F∘F^{-1}=I menghapus satu iterasi dari masing-masing. Sisa adalah jumlah bertanda; jika m+n=0, I. Tidak memakai komutatif global; F dan inverse memang saling membatalkan kedua arah. Contoh G_90^{-5}=G_{−450}=G_270, T_{(2,−1)}^{-3} adalah T_{(−6,3)}. 
@@ -139,18 +167,24 @@ Uji T=T^{-1}: T_{v}=T_{−v} ⇒ v=−v ⇒ v=0, harus identitas. Untuk rotasi G
 Bagian ini menyiapkan aljabar simetri R1 hlm.158–162. Operasi dalam tabel bukan kali panjang. Entri baris A, kolom B berarti A∘B, yaitu B dikerjakan dahulu. Kita ingin menghitung semua isometri simetri suatu poligon beraturan, bukan mengira semua isometri bidang mempertahankan poligonnya.
 
 Label vertex regular n-gon dengan i=0,1,…,n−1 berurutan CCW. Itulah notasi indeks (sumber memakai 1 sampai n; penomoran tidak mengubah komposisi). G=rotasi 360/n derajat, sehingga G(i)=i+1 mod n. S=refleksi pada garis melalui pusat dan vertex 0, sehingga S(i)=−i mod n. Untuk n ganjil, vertex 0 terletak di sumbu vertikal agar S=V. Untuk n genap, vertex 0 dapat terletak pada sumbu horizontal agar S=H. Maka
-$$G^n=I,\quad S^2=I,\quad SG^k(i)=-(i+k)\pmod n.$$
+
+```math
+G^n=I,\quad S^2=I,\quad SG^k(i)=-(i+k)\pmod n.
+```
+
 Coba S G S(i)=−(−i+1)=i−1, sehingga SGS=G^{-1}; argumen kesetaraan: kedua isometri sama pada setiap vertex, lebih dari tiga noncollinear. Akibat SG^k=G^{-k}S; inilah cara mengganti posisi refleksi tanpa menganggap komutatif (k=1: G dan S biasanya tidak komutatif).
     
 Semua komposisi di tabel dapat disederhanakan ke G^k atau SG^k (k=0,…,n−1), karena dua S membatalkan, G powers ditambahkan, dan SGS=G^{-1}. Rumus baris×kolom:
-$$
+
+```math
 \begin{aligned}
 G^aG^b&=G^{a+b},\\
 G^a(SG^b)&=SG^{b-a},\\
 (SG^a)G^b&=SG^{a+b},\\
 (SG^a)(SG^b)&=G^{b-a}.
 \end{aligned}
-$$
+```
+
 Semua eksponen direduksi modulo n. Contoh n=5: (SG^4)G^3=SG^7=SG²; G^4(SG²)=SG^{-2}=SG³. (SG³)(SG¹)=G^{−2}=G³. Invers setiap SG^k ialah dirinya, karena kuadrat I. Invers G^k=G^{n-k} untuk k bukan nol. Himpunan 2n aksi berbeda untuk n≥3 karena G^k menggeser urutan label dan SG^k membalik; jika keduanya sama untuk seluruh label, i+u=−i−v untuk semua i ⇒2≡0 mod n, mustahil n≥3. Setiap aksi simetri isometri poligon harus mengirim vertex ke vertex, tetangga vertex 0 ke salah satu dua tetangga vertex citra. Ini paling banyak 2n kemungkinan, dan yang terdaftar semuanya memenuhi, maka lengkap. Dalam argumen terakhir, isometri mempertahankan boundary dan jarak, dan vertex mesti dikenali sebagai titik dengan perubahan arah di boundary; dari tiga vertex yang berurutan/constraint tetangga, seluruh urutan ditentukan. Tidak mengklaim semua isometri bidang hanya 2n.
 
 Untuk bujur sangkar pusat O, H refleksi horizontal, V vertikal. H,V commute dan HV=G² (rotasi180). Subgrup empat elemen:

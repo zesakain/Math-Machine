@@ -6,13 +6,13 @@
 
 Pada Bab 3.1 C kita mempelajari tiga produk yang mempunyai bentuk istimewa:
 
-$$
+```math
 \begin{aligned}
 (A+B)(A-B)&=A^2-B^2,\\
 (A+B)^2&=A^2+2AB+B^2,\\
 (A-B)^2&=A^2-2AB+B^2.
 \end{aligned}
-$$
+```
 
 Ketiganya merupakan identitas. Bukan tiga persamaan dengan syarat seperti “sah hanya jika $A$ positif”. Huruf $A$ dan $B$ dapat mewakili bilangan real atau ekspresi polinomial. Perkalian polinomial komutatif; itulah yang memungkinkan $AB=BA$. Sifat komutatif diperlukan pada penyederhanaan suku tengah. Jika nanti kita mempelajari objek seperti matriks yang tidak selalu komutatif, rumus yang menggunakan $2AB$ tidak boleh dipindahkan secara otomatis tanpa memeriksa syarat tersebut.
 
@@ -20,7 +20,9 @@ Sekarang kita memulai dari ruas kanan. Bayangkan Anda menemukan $25x^2-81y^2$ da
 
 Kenali tiap bagian: $25x^2=(5x)^2$ dan $81y^2=(9y)^2$. Karena berada pada sisi yang berbeda dari tanda minus, kita memperoleh
 
-$$25x^2-81y^2=(5x+9y)(5x-9y).$$
+```math
+25x^2-81y^2=(5x+9y)(5x-9y).
+```
 
 Jangan mencampurkannya dengan $(5x-9y)^2$. Yang terakhir mempunyai kontribusi tengah $-90xy$ dan suku terakhir positif $81y^2$. Menukar konsep antara kuadrat selisih dan selisih kuadrat adalah kesalahan yang sangat mudah terjadi jika Anda hanya membaca kata “selisih”.
 
@@ -40,7 +42,9 @@ Jangan mencampurkannya dengan $(5x-9y)^2$. Yang terakhir mempunyai kontribusi te
 
 Misalkan $M=c\,x_1^{e_1}\cdots x_k^{e_k}$ adalah monomial tidak nol dengan pangkat integer tak negatif. Untuk menjadi kuadrat suatu monomial $U=d\,x_1^{f_1}\cdots x_k^{f_k}$, kita harus mempunyai
 
-$$U^2=d^2 x_1^{2f_1}\cdots x_k^{2f_k}=M.$$
+```math
+U^2=d^2 x_1^{2f_1}\cdots x_k^{2f_k}=M.
+```
 
 Karena bentuk baku dari monomial menentukan koefisien dan setiap pangkat, syarat perlu adalah $d^2=c$ dan $2f_i=e_i$ pada semua $i$. Syarat tersebut juga cukup: bila Anda temukan $d$ dan $f_i$, cukup kuadratkan $U$ untuk memperoleh $M$.
 
@@ -71,9 +75,9 @@ Waspadai perbedaan antara akar utama yang merupakan fungsi nilai dan basis forma
 
 Misalkan $P=A^2-B^2$. Distribusi membuktikan
 
-$$
+```math
 (A+B)(A-B)=A^2-AB+BA-B^2=A^2-B^2.
-$$
+```
 
 Suku silang saling meniadakan, sebab $AB=BA$. Ini bukti untuk semua substitusi dalam kelas yang memenuhi syarat, bukan hanya untuk contoh numerik tertentu. Membaca identitas dari arah sebaliknya memberi faktorisasi.
 
@@ -82,13 +86,15 @@ Suku silang saling meniadakan, sebab $AB=BA$. Ini bukti untuk semua substitusi d
 - $36=6^2$ dan $n^6=(n^3)^2$.
 - Pilih $A=13m^2$, $B=6n^3$.
 
-$$169m^4-36n^6=(13m^2+6n^3)(13m^2-6n^3).$$
+```math
+169m^4-36n^6=(13m^2+6n^3)(13m^2-6n^3).
+```
 
 Verifikasikan dengan mengembangkan:
 
-$$
+```math
 169m^4-78m^2n^3+78m^2n^3-36n^6=169m^4-36n^6.
-$$
+```
 
 Perhatikan tanda hasil bila urutan tertukar: $81-25t^4=(9+5t^2)(9-5t^2)$. Jika Anda menulis $(5t^2+9)(5t^2-9)$, produk tersebut adalah $25t^4-81$, kebalikan dari yang diminta. Anda boleh menukar **faktor**, tetapi menukar urutan pengurangan dalam suatu faktor membutuhkan tanda minus tambahan.
 
@@ -106,19 +112,21 @@ Ambil $75p^4q-147q^3$.
 
 Jadi
 
-$$75p^4q-147q^3=3q(5p^2+7q)(5p^2-7q).$$
+```math
+75p^4q-147q^3=3q(5p^2+7q)(5p^2-7q).
+```
 
 Kembalikan faktor $3q$ ketika menulis jawaban akhir. Produk dua binomial terakhir hanya menghasilkan bagian dalam kurung; menghilangkan faktor tersebut mengubah identitas.
 
 Untuk tanda negatif, misalnya $-28w^4+252$, dua bentuk yang sah adalah
 
-$$
+```math
 \begin{aligned}
 -28w^4+252&=28(9-w^4)\\
  &=28(3+w^2)(3-w^2)\\
  &=-28(w^2+3)(w^2-3).
 \end{aligned}
-$$
+```
 
 Kedua tanda luar terkait dengan perubahan urutan selisih. Tidak perlu menjumlahkan atau mengambil akar dari koefisien negatif; pindahkan tanda secara sah. Catatan: $w^2-3$ masih memiliki faktor linear real dengan koefisien $\sqrt3$, tetapi tidak terurai lagi menggunakan basis monomial rasional. Dalam latihan standar bab ini, kita memakai koefisien bulat/rasional setelah GCF, kecuali diminta eksplisit real.
 
@@ -128,14 +136,14 @@ Kedua tanda luar terkait dengan perubahan urutan selisih. Tidak perlu menjumlahk
 
 Contoh $p^{16}-q^8$ analog dengan bentuk eksponen tinggi pada sumber. Kita melihat satu selisih kuadrat; setelah dipecah, faktor selisih muncul lagi:
 
-$$
+```math
 \begin{aligned}
 p^{16}-q^8
 &=(p^8+q^4)(p^8-q^4)\\
 &=(p^8+q^4)(p^4+q^2)(p^4-q^2)\\
 &=(p^8+q^4)(p^4+q^2)(p^2+q)(p^2-q).
 \end{aligned}
-$$
+```
 
 Mengapa $p^2-q$ tidak kita pecah dengan selisih kuadrat monomial? Eksponen $q$ adalah satu. Untuk membentuk $q=(q^{1/2})^2$ kita akan meninggalkan kelas polinomial tersebut. Jangan pula menyimpulkan faktor jumlah tidak dapat terurai dalam real dengan koefisien lain. Saat ini kita hanya menyatakan bahwa **pola selisih kuadrat** pada monomial rasional sudah tidak tersedia pada faktor itu.
 
@@ -155,9 +163,9 @@ Proses rekursif berarti memeriksa bagian baru dengan cara yang sama. Untuk pasan
 
 Contoh lain dengan dua pangkat tinggi: $u^{12}-v^{12}$ menjadi
 
-$$
+```math
 (u^6+v^6)(u^6-v^6)=(u^6+v^6)(u^3+v^3)(u^3-v^3).
-$$
+```
 
 Kunci sumber §6.6 untuk soal 6.239 (hlm. 405) mencetak peubah pertama dua kali dalam faktor jumlah pangkat enam. Halaman visual menyatakan demikian, tetapi pengembangan balik memperlihatkan bahwa faktor jumlah harus memakai kedua peubah asli. Ini alasan kita tidak sekadar menyalin kunci. Pada contoh sendiri, $u^6+v^6$ dikalikan $u^6-v^6$ harus menghasilkan $u^{12}-v^{12}$; bila yang pertama diganti $2u^6$, produk tidak lagi mempunyai suku $-v^{12}$.
 
@@ -169,19 +177,23 @@ Demikian pula, $t^2+9$ tidak mempunyai faktor linear real karena nilainya positi
 
 Tetapi bila $A$ dan $B$ adalah ekspresi, kesimpulan tersebut **tidak selalu diwariskan**. Misalnya
 
-$$x^2+x^2y^2=x^2(1+y^2).$$
+```math
+x^2+x^2y^2=x^2(1+y^2).
+```
 
 Itu jelas jumlah dua kuadrat $x^2+(xy)^2$, dan tetap memiliki faktor $x^2$. GCF keluar terlebih dulu. Bahkan tanpa GCF, pertimbangkan
 
-$$
+```math
 x^4+4=(x^2+2)^2-(2x)^2=(x^2+2x+2)(x^2-2x+2).
-$$
+```
 
 Semua koefisien bulat. Ekspansi memverifikasi bahwa $+4x^2$ dari kuadrat pertama dikurangi $4x^2$ sehingga suku tengah hilang. Contoh ini membantah klaim universal “jumlah dua kuadrat polinomial tidak bisa difaktorkan”. Identitas baru pada contoh ditemukan dengan menambah dan mengurangi kontribusi yang sama; bukan dengan mengubah tanda plus sesuka hati.
 
 Contoh $4t^4+1=(2t^2+1)^2-(2t)^2=(2t^2+2t+1)(2t^2-2t+1)$ menunjukkan bahwa jumlah yang muncul sesudah langkah rekursif pun dapat mempunyai faktorisasi lain. Dan $u^6+v^6$ dalam §6 adalah jumlah kubik dari $u^2$ dan $v^2$:
 
-$$u^6+v^6=(u^2+v^2)(u^4-u^2v^2+v^4).$$
+```math
+u^6+v^6=(u^2+v^2)(u^4-u^2v^2+v^4).
+```
 
 Buktikan dengan distribusi: suku silang $-u^4v^2+u^4v^2$ dan $u^2v^4-u^2v^4$ saling meniadakan. Tidak dibutuhkan teori baru untuk memverifikasi hasil tersebut. Kita belum menjanjikan algoritme lengkap pemfaktoran semua pangkat. 
 
@@ -191,13 +203,13 @@ Buktikan dengan distribusi: suku silang $-u^4v^2+u^4v^2$ dan $u^2v^4-u^2v^4$ sal
 
 Gunakan distribusi untuk kuadrat sebuah binomial:
 
-$$
+```math
 \begin{aligned}
 (A+B)^2&=(A+B)(A+B)\\
  &=A^2+AB+BA+B^2\\
  &=A^2+2AB+B^2.
 \end{aligned}
-$$
+```
 
 Jika tanda tengah negatif, $(A-B)^2=A^2-2AB+B^2$. Ujungnya adalah kuadrat; tengahnya harus **persis** dua kali produk basis ujung, dengan tanda yang sesuai. Dua kuadrat di ujung dan koefisien tengah genap saja tidak cukup.
 
@@ -216,12 +228,14 @@ Cocok. Maka $49x^4+112x^2y^3+64y^6=(7x^2+8y^3)^2$. Kita tidak mengambil akar lit
 Untuk $81m^6-108m^3n^2+36n^4$, $A=9m^3$ dan $B=6n^2$. Hitung $2AB=108m^3n^2$. Suku tengah adalah $-2AB$, sehingga hasil $(9m^3-6n^2)^2$. Tetapi ada GCF angka 9; bentuk yang menuntaskan GCF adalah $9(3m^3-2n^2)^2$. Keduanya benar, bentuk kedua mengikuti aturan mengeluarkan GCF. Jangan mengubah tanda suku terakhir menjadi negatif: kuadrat selisih selalu menghasilkan $B^2$ positif.
 
 **GCF menyembunyikan bentuk.** $12u^5+120u^4v+300u^3v^2$:
-$$
+
+```math
 \begin{aligned}
  &=12u^3(u^2+10uv+25v^2)\\
  &=12u^3(u+5v)^2.
 \end{aligned}
-$$
+```
+
 Polinomial asal bisa bernilai negatif jika $u<0$ dan faktor kuadrat tidak nol, karena $12u^3$ dapat negatif. Karena itu kita mengatakan sisa setelah GCF adalah kuadrat sempurna, bukan seluruh polinomial otomatis nonnegatif.
 
 Tanda negatif juga bisa keluar: $-18x^2+84xy-98y^2=-2(9x^2-42xy+49y^2)=-2(3x-7y)^2$. Bentuk asli bukan kuadrat polinomial real (nilai pada titik tertentu negatif), tetapi GCF bertanda meninggalkan trinomial kuadrat sempurna. Ini alasan pilihan tanda Bab 3.2 B berguna.
@@ -240,12 +254,14 @@ Untuk rasional, $(\frac34 a-\frac25 b)^2=\frac9{16}a^2-\frac35 ab+\frac4{25}b^2$
 Tidak cocok sebagai kuadrat bukan berarti tidak dapat difaktorkan: $t^2+8t+7=(t+1)(t+7)$, dapat diperiksa lewat perkalian. Cara sistematis memilih dua faktor ini akan dipelajari pada Bab 3.2 D setelah §6.7.
 
 Review R2 mengaitkan faktorisasi khusus dengan materi GCF dan pengelompokan. Coba $(u+8)a-(u+8)b$: faktor yang sama adalah $u+8$, jadi $(u+8)(a-b)$. Tidak ada kebutuhan untuk membagi dengan $u+8$; identitas tetap berlaku jika $u=-8$. Untuk $15mx+25my-6nx-10ny$, kelompokkan:
-$$
+
+```math
 \begin{aligned}
 &=5m(3x+5y)-2n(3x+5y)\\
 &=(5m-2n)(3x+5y).
 \end{aligned}
-$$
+```
+
 Prinsip dasar selalu sama: kita mencari struktur yang memungkinkan distribusi dibalik, kemudian memverifikasi dengan distribusi maju.
 
 **Prosedur mental untuk soal campuran.** Tuliskan bentuk baku, identifikasi kelas koefisien, cari GCF, cek jumlah dan tanda suku. Bila dua suku bertanda berlawanan masing-masing kuadrat, gunakan konjugat. Bila tiga suku, cek kedua basis dan tengah persis. Bila empat suku, pertimbangkan pengelompokan. Periksa setiap faktor baru. Bila pola gagal, katakan metode yang gagal. Yang membuktikan hasil adalah perkalian balik, bukan urutan tersebut yang dipakai sebagai teorema lengkap.

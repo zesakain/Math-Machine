@@ -59,18 +59,28 @@ Refleksi pada sumbu: R_x(x,y)=(x,−y), R_y(x,y)=(−x,y). Dari midpoints dan ga
 
 **Rumus garis sembarang.** Misalkan L: N·X=k, N=(a,b)≠0. Kaki proyeksi H=P−sN dengan s=(N·P−k)/(N·N). Periksa N·H=k; P−H=sN perpendicular L. Maka
 
-$$R_L(P)=P-2\frac{N\cdot P-k}{N\cdot N}N.$$
+```math
+R_L(P)=P-2\frac{N\cdot P-k}{N\cdot N}N.
+```
 
 Contoh L:x+2y=5, P=(4,3). N·P=10, k=5, N·N=5. s=1, H=(3,1), P'=(2,−1). Midpoint P,P'=(3,1), benar memenuhi x+2y=5. Vektor P−P'=(2,4) sejajar N; jarak HP=HP'=√5. Coba titik P=(1,2) yang sudah pada L: s=0, P' tetap.
 
 Titik tetap persis L: dari R_L(P)=P berarti sN=0, N≠0 sehingga s=0, N·P=k; sebaliknya langsung. Refleksi dua kali memberi P kembali, karena s berubah tanda setelah refleksi. Untuk setiap Q∈L, PHQ dan P'HQ sama kaki dan siku-siku, sehingga d(P,Q)=d(P',Q); jika Q=H atau P∈L kesamaan langsung.
 
 Bukti untuk dua titik bebas P,Q: tulis W=P−Q. Selisih citra =W−2cN, c=(W·N)/(N·N). Kuadrat normanya
-$$|W-2cN|^2=|W|^2-4c(W\cdot N)+4c^2|N|^2=|W|^2.$$
+
+```math
+|W-2cN|^2=|W|^2-4c(W\cdot N)+4c^2|N|^2=|W|^2.
+```
+
 Akar nonnegatif keduanya sama. Alternatif: pisahkan komponen W paralel L dan normal, refleksi hanya membalik komponen normal. Ketegaklurusan dan Pythagoras menjamin norma tetap. Ini bukti jarak, bukan asumsi gambar.
 
 Untuk ruas P+t(Q−P), 0≤t≤1, substitusi rumus:
-$$R_L(P+t(Q-P))=R_L(P)+t(R_L(Q)-R_L(P)).$$
+
+```math
+R_L(P+t(Q-P))=R_L(P)+t(R_L(Q)-R_L(P)).
+```
+
 Rentang t tetap; karena refleksi invers sendiri, citra seluruh ruas tepat ruas antara citra ujung. Demikian pula sinar dan garis, menggunakan domain t sesuai.
 
 Misal garis x=5, refleksi pada x-axis tetap (5,−y) semua y; pada y-axis menjadi x=−5. Perhatikan perbedaan transformasi himpunan/individual point. Pada R³ titik (2,−3,4) dipantulkan pada yz menjadi (−2,−3,4), tidak mengubah y,z.
@@ -81,20 +91,30 @@ Misal garis x=5, refleksi pada x-axis tetap (5,−y) semua y; pada y-axis menjad
 
 Misalkan A dan B ada pada sisi yang sama dari garis L; tujuan mencari X∈L sehingga d(A,X)+d(X,B) minimum. Bentuk A'=R_L(A). Untuk setiap X∈L, d(A,X)=d(A',X). Maka
 
-$$d(A,X)+d(X,B)=d(A',X)+d(X,B)\ge d(A',B).$$
+```math
+d(A,X)+d(X,B)=d(A',X)+d(X,B)\ge d(A',B).
+```
 
 Ketaksamaan segitiga memberi batas bawah. Karena A',B berada di sisi berlawanan, ruas A'B memotong L tepat sekali, di X*. Di sana kesamaan berlaku. Untuk X lain ketaksamaan ketat karena titik X tidak di ruas A'B. Jika satu titik di L, optimum dapat di titik itu; jika keduanya di L, setiap titik di ruas AB optimum. Jika A dan B berlawanan sisi sejak awal, gunakan ruas AB, bukan pencerminan artifisial.
 
 Contoh L:y=0, A=(1,3), B=(9,5). A'=(1,−3). Ruas A'+t(B−A')=(1+8t,−3+8t). y=0 pada t=3/8, maka X*=(4,0). Panjang minimum √(8²+8²)=8√2. Ukur AX*=√18=3√2, X*B=√50=5√2. Untuk titik alternatif Y=(5,0), AY=5, BY=√41; jumlah >8√2 (tanpa perlu mengandalkan desimal). Pada model saluran/terminal atau dua rumah dengan sambungan bersama di satu garis, asumsi panjang lurus sama dengan biaya per satuan panjang dan tidak ada rintangan; bila biaya/tanah berbeda atau garis dibatasi interval, optimum dapat berbeda.
 
 Dua garis L1,L2 dan titik A,B dengan jalur A→X∈L1→Y∈L2→B. Pantulkan A terhadap L1 menjadi A' dan B terhadap L2 menjadi B'. Untuk setiap X,Y:
-$$d(A,X)+d(X,Y)+d(Y,B)=d(A',X)+d(X,Y)+d(Y,B')\ge d(A',B').$$
+
+```math
+d(A,X)+d(X,Y)+d(Y,B)=d(A',X)+d(X,Y)+d(Y,B')\ge d(A',B').
+```
+
 Jika ruas A'B' memotong L1 lalu L2 dalam urutan yang tepat, titik potong X*,Y* mencapai batas bawah. Jika tidak, resep garis-potong tidak memberi lintasan feasible; perlu optimisasi dengan kendala sebenarnya. Contoh L1:y=−2, L2:y=4, A=(0,1), B=(12,2). A'=(0,−5), B'=(12,6). Ruas parameter t memotong L1 pada 3/11, L2 pada 9/11, X*=(36/11,−2), Y*=(108/11,4). Minimum √(12²+11²)=√265. Ini bukti model dua pantulan; bukan sekadar “ambil jalan yang terlihat lurus”.
 
 ## 5. Refleksi melalui titik, dilatasi dan titik tetap
 
 Untuk pusat C, refleksi titik S_C mengasosiasikan P' pada garis CP di arah berlawanan dengan CP dan jarak sama. Dengan vektor perpindahan, C menjadi midpoint:
-$$C=(P+P')/2,\quad S_C(P)=2C-P.$$
+
+```math
+C=(P+P')/2,\quad S_C(P)=2C-P.
+```
+
 P=C tetap. Koordinat origin: S_O(x,y)=(−x,−y), di R³ semua tiga tanda berbalik. Rangkaian contoh C=(2,−1), P=(5,3): P'=(−1,−5), midpoint (2,−1). Pemetaan ini invers sendiri; S_C(P)−S_C(Q)=−(P−Q) →jarak tetap. Satu titik tetap C; bukan setiap titik garis melalui C.
 
 Untuk rectangle dengan verteks A=(0,0),B=(6,0),C=(6,2),D=(0,2), pusat M=(3,1): S_M(A)=C, S_M(B)=D, jadi himpunan rectangle tetap. Refleksi melalui A sendiri: (0,0),(−6,0),(−6,−2),(0,−2), hanya verteks A sama lokasi. Melalui pusat luar O=(−2,1): verteks berubah lagi dengan 2O−P. Sisi AB menjadi CD (urutan bisa terbalik) karena parameter ruas dipertahankan; tidak perlu mengasumsikan gambar. Citra garis x=4 melalui origin adalah x=−4, setiap y berubah tanda.
@@ -110,7 +130,11 @@ Pembedaan penting: sudut geometris tak berorientasi antara dua sinar biasanya 0�
 Untuk setiap real θ, pembagian oleh 360 memberi n∈Z dan w∈[0,360) dengan θ=360n+w. Cara mencari n ialah mengambil floor θ/360 (bilangan bulat terbesar ≤θ/360), lalu w=θ−360n. Bukti batas 0≤w<360: n≤θ/360<n+1, kalikan 360 dan kurangi 360n. Keunikan: jika θ=360m+v dengan 0≤v<360, maka w−v=360(m−n); karena |w−v|<360, satu-satunya kelipatan 360 mungkin 0, sehingga w=v, m=n.
 
 Contoh θ=−810: n=−3, w=270. Maka G_{−810}=G_{270}. θ=925: n=2,w=205; θ=−9.5: n=−1,w=350.5. G_{360}=G_0=I, G_{−180}=G_180=S_C. Perlu dipahami: pemetaan akhir rotasi 360° sama dengan identitas, **proses fisik selama putaran** mungkin berbeda. Fungsi akhir tidak menyimpan lintasan waktu. Untuk pusat yang sama:
-$$G_{C,\theta}=G_{C,\phi}\iff\theta-\phi\in360\mathbb Z.$$
+
+```math
+G_{C,\theta}=G_{C,\phi}\iff\theta-\phi\in360\mathbb Z.
+```
+
 Arah maju mengikuti modulo; arah balik, pilih P≠C, jika pencitraan radial sama maka selisih sudut berorientasi satu kelipatan putaran penuh.
 
 Titik tetap selain pusat hanya ada bila rotasi identitas: untuk P≠C dan sudut sisa nonzero, arah radial berubah. Rotasi pusat lain pada sudut sama belum tentu sama, pusat merupakan bagian dari definisi.
@@ -118,7 +142,11 @@ Titik tetap selain pusat hanya ada bila rotasi identitas: untuk P≠C dan sudut 
 ![Rotasi arah positif dan negatif](assets/rotation-modulo.svg)
 
 Untuk sudut 90°, gunakan simetri koordinat: v=(x,y), v'=(−y,x), dot 0, norma sama dan orientasi positif; 270° atau −90° memberi (y,−x), 180°⇒(−x,−y). Untuk pusat C, kurangi C dulu, putar perpindahan, tambah C. Sebagai jembatan, rotasi umum menggunakan kosinus dan sinus:
-$$Q_\theta(x,y)=(x\cos\theta-y\sin\theta,\;x\sin\theta+y\cos\theta).$$
+
+```math
+Q_\theta(x,y)=(x\cos\theta-y\sin\theta,\;x\sin\theta+y\cos\theta).
+```
+
 Di sini cosθ,sinθ adalah koordinat titik pada lingkaran unit dari arah positif x dengan sudut θ; teori fungsi trigonometri akan dibangun kemudian. Kolom pertama adalah citra (1,0), kolom kedua adalah citra (0,1) setelah 90° tambahan. Linearitas rumus dapat dipahami melalui dekomposisi arah tegak lurus dan kesamaan proyeksi; bukti formal identitas trig dan representasi matriks disimpan di bab terkait. Untuk 45° dan 135°, gunakan √2/2 dari segitiga siku-siku sama kaki; untuk 30°,60°, gunakan rasio 30–60–90. Tidak perlu menghafal tabel sebelum memahami unit circle.
 
 Contoh P=(3,−5) melalui O: G_90=(5,3), G_180=(−3,5), G_270=(−5,−3), G_0=P. Melalui C=(2,1), perpindahan P−C=(1,−6): G_{C,90}(P)=C+(6,1)=(8,2). Untuk P=(4,0), G_135(P)=(−2√2,2√2) dengan radius 4 dan kuadran II.
@@ -132,7 +160,11 @@ Regular n-gon: pusat O, sudut putaran untuk vertex j→k berurutan berlawanan ja
 ## 7. Translasi: dari vektor bebas ke aturan koordinat
 
 Diberikan pasangan titik berurutan A,B, vektor terletak AB dengan komponen B−A menunjukkan jarak dan arah. Translasi T_AB mengirim P ke P' sehingga P'−P=B−A. Jika A≠B, PP' sejajar AB, arah dan panjangnya sama. Jika A=B, vektor nol tidak punya arah geometris, tetapi aturan menghasilkan identitas. Jelas:
-$$T_{AB}(P)=P+(B-A).$$
+
+```math
+T_{AB}(P)=P+(B-A).
+```
+
 Pada gambar, AP P'B membentuk jajargenjang bila A,B,P noncollinear; jika collinear, bentuk degenerat tetapi persamaan tetap. Translasi T_BA memakai perpindahan kebalikan. T_AB(A)=B; T_BA(B)=A; T_AA=I. Untuk A=(1,−3),B=(4,2),P=(−2,5), v=(3,5), P'=(1,10). Jika T_v shorthand untuk translasi O→v, T_v(P)=P+v. Ini tidak menjumlahkan dua lokasi fisik tanpa arti; P dipandang sebagai koordinat relatif origin, v sebagai perpindahan.
 
 ![Translasi empat titik dan pola periodik](assets/translation-parallelogram.svg)

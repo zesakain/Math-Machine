@@ -8,9 +8,9 @@ Persamaan akar (*radical equation*) adalah persamaan yang memuat peubah di dalam
 
 Tanda akar kuadrat tanpa minus adalah akar utama. Jadi $\sqrt{3x+1}\ge0$ selama terdefinisi. **Dua syarat** muncul sebelum melakukan operasi: $3x+1\ge0$ dan sisi kanan $4\ge0$. Dengan mengkuadratkan:
 
-$$
+```math
 3x+1=16,\quad 3x=15,\quad x=5.
-$$
+```
 
 Cek persamaan asli: $\sqrt{16}=4$. Karena domain memenuhi, himpunan solusi $\{5\}$.
 
@@ -24,11 +24,11 @@ Jika diketahui $A\ge0,B\ge0$, maka dari $A^2=B^2$ boleh kembali ke $A=B$. Bukti:
 
 Untuk fungsi sembarang $F,G$,
 
-$$
+```math
 \sqrt{F(x)}=G(x)
 \quad\Longleftrightarrow\quad
 F(x)=G(x)^2,\quad G(x)\ge0
-$$
+```
 
 di titik ketika $F,G$ terdefinisi dan real. Bukti kiri ke kanan: kuadrat dan nonnegativitas akar utama. Dari kanan: $F=G^2\ge0$ dan $\sqrt F=\sqrt{G^2}=|G|=G$.
 
@@ -48,10 +48,10 @@ Cek tidak dapat dilewati walaupun proses kuadrat biasa berhasil pada banyak cont
 
 ### Isolasi sebelum kuadrat
 
-$$
+```math
 2\sqrt{5x-4}-8=0
 \Longleftrightarrow \sqrt{5x-4}=4.
-$$
+```
 
 Domain $x\ge4/5$. Kuadrat memberi $5x-4=16$, $x=4$. Cek asli: $2(4)-8=0$.
 
@@ -88,20 +88,21 @@ Jika $\sqrt{x-3}=4+\sqrt x$, domain $x\ge3$. Kiri lebih kecil daripada $\sqrt x$
 
 Jika $\sqrt{x-3}=3-\sqrt x$, domain $x\ge3$ dan $3-\sqrt x\ge0$ yakni $x\le9$. Kuadrat:
 
-$$
+```math
 x-3=9-6\sqrt x+x,\qquad 6\sqrt x=12.
-$$
+```
 
 Maka $\sqrt x=2$ dan $x=4$. Cek $\sqrt1=3-2=1$.
 
 Jika $\sqrt{x-3}=4+2\sqrt x$, lagi tidak ada solusi karena kiri kurang dari $\sqrt x$, kanan lebih besar. Tetapi bila tanda berubah menjadi $\sqrt{x-3}=5-2\sqrt x$, perhitungan juga berubah. Letakkan $t=\sqrt x$; ini substitusi, dengan syarat $\sqrt3\le t\le5/2$. Kuadrat:
 
-$$
+```math
 t^2-3=(5-2t)^2=25-20t+4t^2,
-$$
-$$
+```
+
+```math
 3t^2-20t+28=(t-2)(3t-14)=0.
-$$
+```
 
 $t=2$ atau $14/3$. Yang kedua melanggar batas $5/2$. Untuk $t=2$, $x=4$, cek asli 1 = 5−4. Dengan substitusi $t$ yang terikat nonnegatif, kita tidak kehilangan arti akar utama.
 
@@ -113,10 +114,10 @@ Variasi dengan solusi rasional bukan integer: $\sqrt{x-5}=4-\sqrt x$ memerlukan 
 
 Selesaikan $\sqrt{x+5}+\sqrt{x-2}=7$. Domain $x\ge2$. Isolasi: $\sqrt{x+5}=7-\sqrt{x-2}$ dengan $x\le51$. Kuadrat:
 
-$$
+```math
 x+5=49-14\sqrt{x-2}+x-2
 \quad\Rightarrow\quad14\sqrt{x-2}=42.
-$$
+```
 
 Akar yang tersisa 3; kuadrat lagi memberi $x-2=9$, $x=11$. Cek $\sqrt{16}+\sqrt9=4+3=7$. Selisih dua radikan tetap adalah 7; proses tidak harus selalu menghasilkan kuadrat tingkat tinggi. Jika persamaan yang lebih panjang muncul, pecah langkah, simpan batas tanda dan kerjakan sampai calon dapat dicek.
 
@@ -136,10 +137,10 @@ $S=80+8\sqrt{E+9}$ adalah model taksiran jumlah transaksi harian dengan $E$ kary
 
 Dalam model rangkaian LC ideal, $f=1/(2\pi\sqrt{LC})$ untuk induktansi $L>0$ (henry), kapasitansi $C>0$ (farad) dan frekuensi $f>0$ (hertz). Untuk $L=1/4$ H, $C=1/100$ F, $\sqrt{LC}=1/20$, jadi $f=10/\pi\approx3.18$ Hz. Sebaliknya jika $f=5/\pi$ Hz dan $C=1/100$ F, isolasi akar:
 
-$$
+```math
 \sqrt{LC}=\frac1{2\pi f}=\frac1{10},\quad
 LC=\frac1{100},\quad L=1\text{ H}.
-$$
+```
 
 Ini contoh matematika dari model ideal, tanpa memperkirakan rugi-rugi, parasitik atau pengukuran aktual.
 

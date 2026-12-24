@@ -7,15 +7,19 @@
 Pecahan $2/3$ biasanya dipertahankan karena sudah rendah. Tetapi untuk menjumlahkannya dengan $5/8$, penyebut 3 dan 8 berbeda. Kita dapat menulis $2/3=16/24$ dan $5/8=15/24$ karena masing-masing dikali 1, masing-masing oleh $8/8$ dan $3/3$. Sekarang subbagian sama ukuran 1/24 sehingga numerator dapat dijumlah.
 
 Dalam pecahan polinomial, ide yang sama berlaku. Namun faktor pengali dapat nol untuk beberapa nilai peubah. Karena itu memperluas ekspresi rasional bisa mempersempit domain jika dilakukan tanpa memelihara kondisi. Contoh:
-$$
+
+```math
 \frac25=\frac{2x}{5x}\quad (x\ne0).
-$$
+```
+
 Di $x=0$ kiri 2/5, kanan 0/0. Jadi bentuk kanan bukan ekspresi yang identik sebagai fungsi pada seluruh real kecuali ditambahkan penanganan khusus.
 
 Untuk polinomial $P,Q,K$ dan input yang membuat $Q,K\ne0$:
-$$
+
+```math
 \frac PQ\cdot\frac KK=\frac{PK}{QK}.
-$$
+```
+
 Bukti sah karena $K/K=1$. Syarat $K$ bukan cukup “bukan polinomial nol”; pada titik tertentu nilainya harus nonnol. Perluasan dan reduksi adalah proses kebalikan hanya pada domain yang sama-sama sah.
 
 ## 2. Menentukan pembilang baru dari denominator target
@@ -23,23 +27,29 @@ Bukti sah karena $K/K=1$. Syarat $K$ bukan cukup “bukan polinomial nol”; pad
 Jika diketahui $\frac PQ=\frac N T$ dan $T=QK$, maka $N=PK$. Cara menemukan $K$ adalah membagi denominator target dengan denominator asal (secara aljabar, bukan selalu evaluasi numerik). Jika $K$ polinomial, kedua bentuk memiliki struktur denominator yang sesuai. Cek dengan mengalikan kembali $QK=T$. Ini tidak sama dengan menebak koefisien baru.
 
 Contoh angka: ubah $-7/9$ ke denominator 63. Faktor $K=63/9=7$, sehingga $N=-49$. Cek $-49/63=-7/9$. Contoh denominator monomial:
-$$
+
+```math
 \frac{3a}{4xy^2}=\frac{N}{20x^3y^5z}.
-$$
+```
+
 $K=5x^2y^3z$, maka $N=15ax^2y^3z$. Domain awal $x,y\ne0$; target menggunakan juga $z\ne0$. Jika $z=0$, bentuk target tidak ada dan asal tetap mungkin hidup. Laporkan kesetaraan pada $x,y,z\ne0$.
 
 Berikut target yang tidak terlihat langsung:
-$$
+
+```math
 \frac{-4t+3}{t-5}=\frac{N}{t^2-3t-10}.
-$$
+```
+
 Faktorkan denominator target $(t-5)(t+2)$, maka $K=t+2$, $N=(-4t+3)(t+2)=-4t^2-5t+6$ pada $t\ne5,-2$.
 
 Jika numerator polinomial $(2u+5)$ yang belum dikembangkan dan denominator target $6u^2+19u+10=(3u+2)(2u+5)$, dari $\frac{u-2}{3u+2}$ diperoleh $N=(u-2)(2u+5)=2u^2+u-10$. Domain $u\ne-2/3,-5/2$. Faktorisasi nonmonik Bab 3.2 E dipakai untuk membaca faktor $K$.
 
 Jika target membalik tanda denominator, faktor $K=-1$:
-$$
+
+```math
 \frac{3x-2}{7-x}=\frac{-3x+2}{x-7},\quad x\ne7.
-$$
+```
+
 Tidak perlu memperluas dengan faktor variabel. Tanda berubah pada seluruh numerator. Memfaktorkan −1 dari denominator tidak mengubah nilainya; setelah itu, pindahkan minus dengan teorema tanda quotient.
 
 Jika asal berupa polinomial, $5u=5u/1$. Untuk target denominator $6u^2(u+3)$, pembilang $30u^3(u+3)$, target sah pada $u\ne0,-3$. Bentuk asal semua real. Jangan mengklaim target menggantikan asal tanpa batas.
@@ -47,9 +57,11 @@ Jika asal berupa polinomial, $5u=5u/1$. Untuk target denominator $6u^2(u+3)$, pe
 ## 3. Denominator baru dari numerator target dan kasus yang tidak dapat diperluas
 
 Misal
-$$
+
+```math
 \frac{3x}{x+2}=\frac{3x^2-15x}{N}.
-$$
+```
+
 Faktor numerator baru $3x(x-5)$; faktor pengali $K=x-5$ dan denominator baru $N=(x+2)(x-5)$. Domain kesetaraan $x\ne-2,5$. Pada $x=0$ kedua numerator nol dan denominator tidak nol, sehingga 0 sah. Ketika mencari faktor secara simbolik dari identitas polinomial $3xK=3x(x-5)$, jangan menambahkan $x\ne0$ sebagai larangan akhir; syarat hanya dari denominator aktual. Identifikasi $K$ berlaku sebagai identitas polinomial, bukan pembagian numerik pada $x=0$.
 
 Jika numerator asal polinomial nol, numerator target juga harus polinomial nol agar setara; dalam kasus itu, banyak denominator nonnol berbeda mungkin cocok. Tidak ada informasi untuk menentukan satu denominator unik dari numerator nol saja.
@@ -57,9 +69,11 @@ Jika numerator asal polinomial nol, numerator target juga harus polinomial nol a
 ### Target denominator bukan kelipatan polinomial
 
 Untuk
-$$
+
+```math
 \frac{3a}{b^2}=\frac{N}{b^3-4b}
-$$
+```
+
 denominator target $b(b-2)(b+2)$ tidak memiliki faktor $b^2$. Jika ingin pecahan dengan numerator **polinomial**, tidak ada $N(a,b)$ yang memenuhi identitas, karena perkalian silang memberi $b^2N=3ab(b^2-4)$, sehingga $bN=3a(b^2-4)$ sebagai identitas; substitusi $b=0$ memberi $0=-12a$ untuk semua $a$, mustahil. Pada domain $b\ne0,\pm2$, numerator ekuivalen dapat ditulis sebagai ekspresi rasional $N=3a(b^2-4)/b$, tetapi itu bukan polinomial. Ini bukan prosedur perluasan sederhana yang diminta.
 
 Pada kasus umum, bila numerator asal memiliki faktor yang dapat dibagi, mungkin target bukan kelipatan denominator asal tetapi tetap dapat dibangun dari **bentuk tereduksi**. Contoh $(x+3)/(x+3)=1$ dengan $x\ne-3$ dapat ditulis $(x-2)/(x-2)$ pada domain irisan $x\ne-3,2$. Ini tidak membuat denominator target kelipatan denominator asal; reduksi dulu lalu perluasan berbeda dari membangun langsung melalui satu polinomial $K$.
@@ -75,10 +89,12 @@ Dalam aritmetika, LCD adalah KPK positif dari denominator integer. Contoh denomi
 Dalam aljabar, LCD adalah kelipatan bersama polinomial nonnol dengan derajat minimum. Pada polinomial satu peubah dengan koefisien rasional atau real, faktor tak terurai menentukan kelipatan. Untuk contoh dasar ini kita memakai faktorisasi yang sudah tersedia dan, agar koefisien integer nyaman, memilih KPK positif dari koefisien numerik. Dalam medan rasional, faktor konstan nonnol adalah unit; misalnya 6x dan x berbeda faktor konstan tapi sama derajat dan kelipatan secara rasional. Tidak ada “nilai numerik terkecil” LCD pada semua $x$. Pilihan normalisasi koefisien positif/integer adalah konvensi yang sesuai buku sumber; derajat minimum dan faktor pangkat adalah hal utama.
 
 Apabila factorization tersedia sebagai
-$$
+
+```math
 Q_1=c_1 F_1^{a_1}F_2^{b_1}\cdots,\quad
 Q_2=c_2 F_1^{a_2}F_2^{b_2}\cdots,
-$$
+```
+
 setiap kelipatan bersama membutuhkan setidaknya $\max(a_1,a_2)$ untuk faktor $F_1$, dst. Mengambil maksimum tiap faktor cukup karena setiap denominator membagi produk itu. Maka produk tersebut dengan KPK koefisien integer adalah LCD menurut konvensi. Bukti keunikan faktorisasi polinomial lengkap berada di aljabar lanjutan; untuk keluarga faktor yang kita pakai, dapat memeriksa keterbagian secara langsung. Jangan mengambil minimum (itu FPB) atau mengalikan semua denominator tanpa menghapus duplikasi faktor.
 
 ### Menemukan LCD menurut keluarga
@@ -93,42 +109,55 @@ setiap kelipatan bersama membutuhkan setidaknya $\max(a_1,a_2)$ untuk faktor $F_
 ## 5. Mengubah dua atau tiga pecahan menjadi denominator sama
 
 Contoh dengan monomial:
-$$
+
+```math
 \frac{3}{x^2},\quad\frac{-5}{4x^4}.
-$$
+```
+
 LCD $4x^4$, maka $K_1=4x^2,K_2=1$. Bentuk baru $12x^2/(4x^4)$ dan $-5/(4x^4)$, $x\ne0$.
 
 Contoh dua faktor linear:
-$$
+
+```math
 \frac{2t+3}{t-4},\quad \frac{-5}{t+6}.
-$$
+```
+
 LCD $(t-4)(t+6)$, $K_1=t+6,K_2=t-4$. Bentuk baru:
-$$
+
+```math
 \frac{(2t+3)(t+6)}{(t-4)(t+6)},\quad
 \frac{-5(t-4)}{(t-4)(t+6)}.
-$$
+```
+
 Domain bersama $t\ne4,-6$. Bentuk numerator boleh dikembangkan menjadi $2t^2+15t+18$ dan $-5t+20$ jika perlu.
 
 Jika ada faktor sama dan satu pangkat lebih besar:
-$$
+
+```math
 \frac{3u}{u^2-7u+10},\quad\frac{2}{u^2-10u+25}.
-$$
+```
+
 Denominator $(u-2)(u-5)$ dan $(u-5)^2$. LCD $(u-2)(u-5)^2$. Faktor pertama perlu $(u-5)$, kedua perlu $(u-2)$. Hasil:
-$$
+
+```math
 \frac{3u(u-5)}{(u-2)(u-5)^2},\quad
 \frac{2(u-2)}{(u-2)(u-5)^2},\quad u\ne2,5.
-$$
+```
 
 Tiga pecahan:
-$$
+
+```math
 \frac{x+2}{x^3+4x^2},\quad
 \frac{3x}{x^3-9x},\quad
 \frac{x-1}{(x-3)^2}.
-$$
+```
+
 Faktor lengkap:
-$$
+
+```math
 D_1=x^2(x+4),\quad D_2=x(x-3)(x+3),\quad D_3=(x-3)^2.
-$$
+```
+
 LCD $L=x^2(x+4)(x+3)(x-3)^2$ dan domain $x\ne0,-4,-3,3$. Pembilang baru berturut-turut $(x+2)(x+3)(x-3)^2$, $3x^2(x+4)(x-3)$, $(x-1)x^2(x+4)(x+3)$. Cek setiap $N_i$ berasal dari $P_i(L/D_i)$. Ini bentuk denominator sama, bukan penjumlahan dahulu; operasi tambah/kurang berikutnya hanya menggabungkan numerators.
 
 ## 6. Lima review sumber, termasuk jembatan garis

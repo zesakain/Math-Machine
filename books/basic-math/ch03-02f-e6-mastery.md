@@ -36,13 +36,17 @@ Untuk bentuk baku $P$ berkoefisien integer, faktor monomial bersama maksimal dip
 
 Empat suku $c_1+c_2+c_3+c_4$ mungkin lebih berguna sebagai dua kelompok. Coba ketiga pemasangan; setelah mengeluarkan GCF masing-masing, periksa apakah faktor kurung sama (atau berbeda tanda). Misal
 
-$$6a^2+15ab-4ac-10bc=3a(2a+5b)-2c(2a+5b)=(3a-2c)(2a+5b).$$
+```math
+6a^2+15ab-4ac-10bc=3a(2a+5b)-2c(2a+5b)=(3a-2c)(2a+5b).
+```
 
 Empat suku dan ketiadaan faktor bersama global hanyalah petunjuk. Tidak ada pasangan yang berhasil tidak membuktikan tidak ada faktorisasi umum. Jika dua suku sejenis, gabungkan dahulu, meskipun daftar tertulis awal memiliki empat suku.
 
 ### C. Produk khusus
 
-$$A^2-B^2=(A+B)(A-B),\quad A^2\pm2AB+B^2=(A\pm B)^2.$$
+```math
+A^2-B^2=(A+B)(A-B),\quad A^2\pm2AB+B^2=(A\pm B)^2.
+```
 
 Yang pertama adalah selisih dua kuadrat, yang kedua kuadrat jumlah atau selisih. Jangan mencampurkan bentuk. Untuk menentukan basis formal monomial, semua pangkat harus genap dan koefisien harus merupakan kuadrat dalam kelas yang kita tetapkan. Akar utama sebagai fungsi nilai berbeda dari basis formal. Untuk trinomial kuadrat sempurna, koefisien tengah genap saja tidak cukup: harus persis $\pm2AB$ dengan peubah dan eksponen yang sama.
 
@@ -53,7 +57,11 @@ Keluarkan semua faktor monomial bersama dahulu, kemudian ulangi pemfaktoran pada
 Untuk $X^2+bX+c$, cari $r+s=b,rs=c$, kemudian bentuk $(X+r)(X+s)$. Bila $c=0$, langsung keluarkan $X$. Jika $b=0$ dan $c>0$, tidak ada pasangan real. Jika $c<0$ dan $b=0$, pasangan harus lawan tanda dan sama magnitudo. Enumerasi integer tak nol dengan pembagi positif hingga akar $|c|$ dan semua tanda sah.
 
 Untuk $aX^2+bXY+cY^2$, tiga syarat ujung dan silang adalah $pr=a$, $qs=c$, $ps+qr=b$. Alternatifnya cari pasangan $m+n=b,mn=ac$, pecah tengah dan kelompokkan. Metode collect–discard:
-$$(aX+mY)(aX+nY)=aQ,\qquad Q=\frac{(aX+mY)(aX+nY)}a.$$
+
+```math
+(aX+mY)(aX+nY)=aQ,\qquad Q=\frac{(aX+mY)(aX+nY)}a.
+```
+
 Angka a tidak boleh hilang tanpa pembagian yang sah. Jika GCF koefisien 1 dan $a>0$, FPB kedua kurung tepat memiliki produk a; bila tidak, ganda faktor luar dapat lebih besar. Simpan faktor awal. Kegagalan enumerasi AC lengkap pada kuadrat integer satu peubah menolak faktor rasional linear; kelas real dan bentuk substitusi memerlukan bukti lain.
 
 ## 4. Strategi memilih metode secara mandiri
@@ -81,7 +89,9 @@ Bentuk baku dan kelas koefisien
 
 Misal bentuk $12p^6-156p^4+480p^2$. Apakah trinomial derajat enam bukan kuadrat? Setelah GCF $12p^2$ sisa $p^4-13p^2+40$. Gunakan basis $X=p^2$. Pasangan −5 dan −8 memberi
 
-$$12p^2(p^2-5)(p^2-8).$$
+```math
+12p^2(p^2-5)(p^2-8).
+```
 
 Dalam koefisien integer kita berhenti dengan pola yang dipelajari. Dalam real, faktor selisih kuadrat berakar $\sqrt5$ dan $\sqrt8$ dapat dipecah lagi. Dari ekspansi produk, koefisien tengah -13 benar dan konstanta 40 benar. Jika pembaca hanya menghafal rangkaian langkah, mungkin akan mengatakan “bukan kuadrat sebab derajat empat”; pembacaan basis menunjukkan jalan yang sah.
 

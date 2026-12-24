@@ -8,7 +8,9 @@ Persamaan linear mengandung satu peubah berderajat satu setelah disederhanakan. 
 
 Bentuk baku:
 
-$$ax^2+bx+c=0,\quad a,b,c\in\mathbb R,\quad a\ne0.$$
+```math
+ax^2+bx+c=0,\quad a,b,c\in\mathbb R,\quad a\ne0.
+```
 
 $a$ adalah koefisien suku kuadrat, $b$ suku linear dan $c$ konstanta; huruf ini hanya nama peran. Jika $a=0$, bentuk turun menjadi linear, identitas atau kontradiksi; $b$ dan $c$ boleh nol. **Root** (akar), dari kata Inggris kuno *rōt*, akar tumbuhan, dalam aljabar berarti nilai yang menghasilkan nol pada polinomial. Akar persamaan bukan selalu operasi mengambil akar kuadrat. 
 
@@ -33,7 +35,9 @@ Dalam bentuk $0=P(x)$, kita boleh menukar ruas berdasarkan simetri kesetaraan. J
 
 Misalkan $uv=0$ dalam real. Jika $u=0$, selesai. Jika $u\ne0$, kalikan kedua ruas dengan $1/u$, mendapatkan $v=0$. Sebaliknya, jika salah satu nol, hasil kali nol. 
 
-$$uv=0\ \Longleftrightarrow\ (u=0\ \text{atau}\ v=0).$$
+```math
+uv=0\ \Longleftrightarrow\ (u=0\ \text{atau}\ v=0).
+```
 
 Kata „atau” inklusif: keduanya dapat nol. Bukan „dan” karena $2\cdot0=0$ walau 2 bukan nol. Untuk banyak faktor, ulangi aturan secara induksi: $uvw=0$ berarti minimal satu faktor nol. Di sistem dengan pembagi nol, aturan ini bisa gagal; misalnya bilangan modulo 6, $2\cdot3$ bersesuaian dengan 0 walau 2 dan 3 bukan nol di sistem itu. Di sini kita bekerja pada real, tempat invers nonnol tersedia.
 
@@ -56,23 +60,31 @@ Faktor nol berlaku **jika produk sama dengan nol**. Dari $(x-3)(x+2)=7$ kita tid
 
 ### 3.1 Trinomial monik
 
-$$x^2-9x+20=0.$$
+```math
+x^2-9x+20=0.
+```
 
 Pasangan dengan hasil kali 20 dan jumlah −9 adalah −4 dan −5. Maka $(x-4)(x-5)=0$. Jadi $x=4,5$. Cek $16-36+20=0$, $25-45+20=0$. Karena identitas faktor nol dua arah, tidak ada akar lain.
 
 ### 3.2 Kedua ruas, faktor bersama dan nol
 
-$$3x^2=15x.$$
+```math
+3x^2=15x.
+```
 
 Kurangi $15x$: $3x(x-5)=0$. Akar $0,5$. Mengapa tidak membagi langsung dengan $x$? Karena $x=0$ memenuhi persamaan asli, dan pembagian akan membuang solusi itu. Boleh membagi dengan 3 yang pasti nonnol, atau membagi dengan $x$ setelah memisahkan kasus $x=0$.
 
-$$4x^2-12x=-9.$$
+```math
+4x^2-12x=-9.
+```
 
 Tambahkan 9: $4x^2-12x+9=(2x-3)^2=0$, jadi $x=3/2$. Periksa ruas kiri $9-18=-9$. Ini akar ulang (multiplicity/multiplisitas, dari keluarga Latin *multiplex*, banyak lipatan), faktor linear diulang dua kali. Himpunan solusi hanya memiliki satu anggota.
 
 ### 3.3 Selisih kuadrat dan tanda
 
-$$-3x^2=-48.$$
+```math
+-3x^2=-48.
+```
 
 Bagi −3: $x^2=16$. Kurangi 16: $(x-4)(x+4)=0$. Solusi $-4,4$. Jika $x^2+16=0$, tidak ada solusi real, karena kuadrat tidak negatif. Ini bukan sekadar gagal menemukan faktor integer: ia mustahil pada seluruh real.
 
@@ -80,7 +92,9 @@ Untuk $x^2=11$, tidak ada faktor linear **rasional**, tetapi kita tahu akar utam
 
 ### 3.4 Trinomial nonmonik dan mengapa pasangan AC bekerja
 
-$$12x^2+7x-10=0.$$
+```math
+12x^2+7x-10=0.
+```
 
 Perkalian ujung $12(-10)=-120$. Cari dua bilangan berjumlah 7 dan berproduk −120: 15 dan −8. Tulis $12x^2+15x-8x-10=3x(4x+5)-2(4x+5)=(3x-2)(4x+5)$. Maka $x=2/3,-5/4$. Cek hasil kali faktor dan substitusi. 
 
@@ -96,7 +110,9 @@ Contoh $(7x+5)(-3x+8)=0$ memberi $x=-5/7$ dan $x=8/3$. Tanda minus koefisien pad
 
 Pertimbangkan $x^2-4x+1=0$. Tidak ada pasangan integer berjumlah −4 dan berproduk 1. Tetapi dengan melengkapkan kuadrat singkat:
 
-$$x^2-4x+1=0 \Longleftrightarrow (x-2)^2=3 \Longleftrightarrow x=2\pm\sqrt3.$$
+```math
+x^2-4x+1=0 \Longleftrightarrow (x-2)^2=3 \Longleftrightarrow x=2\pm\sqrt3.
+```
 
 Kedua akar irasional real. Faktor real $(x-2-\sqrt3)(x-2+\sqrt3)$ memang ada. Sebaliknya $x^2-4x+5=0$ memberi $(x-2)^2=-1$, tak ada akar real. Membedakan dua kasus tadi merupakan alasan perlunya metode extraction dan completing square berikutnya. Kunci sumber latihan 10.127 menyatakan tidak ada solusi untuk bentuk $x^2-2x-1$; karena $(x-1)^2=2$, justru ada dua akar real irasional. Kita tidak menyalin soal itu; periksa logika dengan contoh orisinal di atas. 
 
@@ -108,7 +124,9 @@ $3x^3-27x=0$ menjadi $3x(x-3)(x+3)=0$: $x=0,\pm3$. Jangan menamai persamaan ini 
 
 Pertimbangkan persamaan dua peubah
 
-$$5m n^2-40mn+30m=0.$$
+```math
+5m n^2-40mn+30m=0.
+```
 
 Faktorkan $5m(n^2-8n+6)=0$. Jika $m=0$, setiap $n$ real sah; jika $m\ne0$, harus $n^2-8n+6=0$. Melengkapkan kuadrat menghasilkan $(n-4)^2=10$, sehingga $n=4\pm\sqrt{10}$. Jika keduanya dianggap peubah, himpunan pasangan adalah seluruh garis $m=0$ dan dua garis $n=4\pm\sqrt{10}$. Jika $m$ parameter tetap, ada kasus koefisien kuadrat nol vs nonnol. Sumber 10.134 memuat bentuk dua-peubah sejenis, jadi jangan diam-diam membagi oleh $m$.
 

@@ -45,13 +45,21 @@ Segiempat siklik sederhana ABCD dalam urutan mengelilingi lingkaran: sudut A men
 ### 2.1 Dua chord berpotongan di dalam
 
 P,Q,R,S empat titik berbeda mengelilingi lingkaran dengan chord PQ dan RS benar-benar berpotongan di X. Sudut $\angle RXP$ menjadi sudut luar segitiga PXS pada X, karena XR dan XS sinar berlawanan. Maka $\angle RXP=\angle XPS+\angle PSX$. Karena XP mengarah ke Q dan XS mengarah ke R dari S, $\angle XPS=\angle QPS$, $\angle PSX=\angle PSR$. Kedua sudut keliling masing-masing setengah busur QS dan PR yang sesuai. Jadi
-$$m(\angle RXP)=\frac12(m(\widehat{RP})+m(\widehat{QS})).$$ 
+
+```math
+m(\angle RXP)=\frac12(m(\widehat{RP})+m(\widehat{QS})).
+```
+
 Busur tersebut tidak memuat vertex masing-masing, dan pasangan sudut bertolak belakang memotong pasangan busur yang sama. Pasangan sudut tetangga memakai dua busur sisa sehingga jumlahnya 180. Jika X adalah pusat pun formula berlaku dan menyesuaikan busur yang diperlukan. Contoh arcnya 84° dan 46°, sudut 65°.
 
 ### 2.2 Dua sekan dari satu titik luar
 
 A di luar lingkaran. Ray pertama memotong di B (dekat), D (jauh), ray kedua di C (dekat), E (jauh). Tarik DC. Sudut luar segitiga ACD pada C adalah ∠DCE (karena CA dan CE berlawanan), sehingga ∠DAE=∠DCE−∠ADC. Di D, ray DA menuju B, jadi ∠ADC=∠BDC. Kedua sudut keliling menghadap DE (busur jauh yang tidak memuat C) dan BC (busur dekat yang tidak memuat D). Maka 
-$$m(\angle A)=\frac12(m(\widehat{DE})-m(\widehat{BC})).$$
+
+```math
+m(\angle A)=\frac12(m(\widehat{DE})-m(\widehat{BC})).
+```
+
 Gunakan busur jauh dan dekat yang tepat dalam susunan sekan, bukan sembarang busur minor. Contoh 130° dan 36° memberi 47°. Jika kedua ray sama, sudut nol (degenerat); jika tangen, perlu limit atau argumen terpisah, tidak langsung memakai dua titik potong berbeda.
 
 ## 3. Chord dan tangen
@@ -65,7 +73,11 @@ Dari titik M di luar lingkaran, tangen MT memberi kanan OTM, sehingga $MT^2=OM^2
 Untuk segiempat cembung yang seluruh sisi menyinggung lingkaran di interior sisi, setiap vertex mengirim dua ruas tangen yang panjangnya sama. Namai panjang tangen dari empat vertex a,b,c,d. Sisi-sisinya a+b, b+c, c+d, d+a. Jadi jumlah sisi berhadapan masing-masing a+b+c+d. Ini perlu, bukan klaim converse otomatis untuk semua segiempat.
 
 Segitiga dengan lingkar luar-tangen pada tiga garis sisi (*excircle*): R vertex luar, dua ray dari R menyangga lingkaran di P,T. Garis ketiga memotong dua ray di Q,S sebelum titik singgung P,T dan tangent di E antara Q,S. Karena QP=QE dan ST=SE, berlaku
-$$RQ+RS+QS=(RP-QP)+(RT-ST)+(QE+ES)=RP+RT=2RP.$$
+
+```math
+RQ+RS+QS=(RP-QP)+(RT-ST)+(QE+ES)=RP+RT=2RP.
+```
+
 Jadi bila RP=8 cm, keliling segitiga RQS=16 cm, walau tidak tahu panjang tiap sisi. Susunan titik wajib sebagaimana dinyatakan; jika garis ketiga bersinggungan di luar ruas QS, hubungan penjumlahan/selisih harus disesuaikan.
 
 **Tangen dan sekan pusat.** M di luar, OM=d>r, sekan sepanjang garis MO memotong lingkaran di Q dekat dan R jauh. MQ=d−r, MR=d+r. Tangen MP memenuhi $MP^2=d^2-r^2=(d-r)(d+r)=MQ\cdot MR$. Ini membuktikan kasus garis sekan melalui pusat. Teorema kuasa titik umum untuk sekan tak melalui pusat bukan sesuatu yang telah dibuktikan di sini. 
@@ -89,7 +101,11 @@ Eksperimen ukur sudut rectangle sembarang, pentagon, hexagon. Dengan busur deraj
 ![Triangulasi kipas dan poligon beraturan](assets/polygon-fan.svg)
 
 Dalam poligon cembung nondegenerat, semua diagonal dari P₁ ke P₃,...,Pₙ₋₁ berada di dalam daerah. Membagi poligon menjadi $n-2$ segitiga $P_1P_iP_{i+1}$ untuk i=2..n−1 dengan interior tak bertumpang tindih. Karena tiap diagonal berada dalam daerah (cembung), urutan vertex di batas memisahkan semua sektor di P₁, dan gabungan segitiga menutup poligon. Setiap sudut polygon terurai menjadi jumlah sudut segitiga pada vertex yang sama; maka
-$$S_n=(n-2)180^\circ.$$
+
+```math
+S_n=(n-2)180^\circ.
+```
+
 Khusus n=3:180; n=4:360; n=5:540; n=6:720; n=7:900; n=13:1980. Jumlah diagonal dari satu vertex n−3, jumlah *seluruh* diagonal n(n−3)/2 karena setiap vertex punya n−3 kandidat nonbertetangga, setiap diagonal dihitung dua kali. Jika $S$ diberikan, $n=S/180+2$ harus integer≥3. Tidak setiap angka S sah. Bentuk cekung tidak selalu bisa dipotong kipas dari satu vertex; rumus jumlah sudut juga berlaku untuk poligon sederhana melalui triangulasi yang sah, pembuktian konstruksi umum tidak diperlukan di sini. Bentuk silang tidak termasuk.
 
 Perhatikan dua jenis sudut luar:
@@ -103,7 +119,11 @@ Contoh quadrilateral interior 90,90,90,90: sudut putar masing-masing90, jumlah36
 Beraturan iff semua sisi sama **dan** semua sudut sama. Rectangle 2×5 punya empat sudut sama tetapi sisi tidak semua sama; belah ketupat miring punya empat sisi sama tetapi sudut tidak semua sama; persegi memenuhi keduanya. Segitiga sama sisi memenuhi sifat sudut 60 dari Bab 7.1. Keliling poligon adalah jumlah panjang sisi; beraturan dengan panjang sisi s memiliki P=ns. 
      
 Setiap sudut regular n-gon
-$$\alpha=(n-2)180/n=180-360/n,\qquad n=360/(180-\alpha).$$
+
+```math
+\alpha=(n-2)180/n=180-360/n,\qquad n=360/(180-\alpha).
+```
+
 Jika α=156°, n=360/24=15 sah. Jika α=154°, n=360/26=180/13 bukan integer, mustahil untuk poligon beraturan cembung. Jika α≥180 atau <60, n tak sah. Jika S=1440°, n=10; S=1800° n=12.
      
 Perimeter dan area tidak sama: regular pentagon sisi4 keliling20, area tidak otomatis 80. Segitiga dan hexagon formula area tersedia dari dekomposisi.
@@ -783,7 +803,7 @@ Nyatakan busur yang dicegat, tipe sudut luar, dan kondisi bangun.
 
 13. 30.
 
-14. Bukan integer; n=\frac{90}{7}.
+14. Bukan integer; $n=\frac{90}{7}$.
 
 15. Pisahkan dengan diameter, masing-masing setengah busur; tambahkan yang tidak memuat vertex.
 

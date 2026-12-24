@@ -194,7 +194,7 @@ def prepare_site(book: str) -> None:
         content = book if source == "BOOK.md" else read(source)
         content = rewrite_links(content, source, targets)
         # GitHub-native math fences become MathJax display equations via Arithmatex.
-        content = MATH.sub(lambda m: "$$\n" + m[1].strip() + "\n$$", content)
+        content = MATH.sub(lambda m: "\n\n$\n" + m[1].strip() + "\n$\n\n", content)
         write(DOCS / target, content)
     shutil.copytree(ROOT / "web" / "assets", DOCS / "assets")
     write(ROOT / "mkdocs.generated.yml",

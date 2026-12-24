@@ -6,9 +6,9 @@
 
 Pada pecahan $5/7$, pembilang dan penyebut adalah bilangan bulat, denominator 7 bukan nol. Pada
 
-$$
+```math
 \frac{2x+7}{x^2-4}
-$$
+```
 
 yang berada atas dan bawah sekarang polinomial (bentuk jumlah suku dengan pangkat peubah integer nonnegatif). Nilai pecahan bergantung pada $x$. Ini **ekspresi**, bukan persamaan: belum ada dua ruas yang harus dibandingkan.
 
@@ -45,9 +45,11 @@ Jika real $A,B$ memenuhi $AB=0$, maka setidaknya satu nol. Bukti: bila $A=0$, se
 Induksi sederhana secara berulang menunjukkan produk berhingga nol iff setidaknya satu faktor nol. Ini berlaku di real; tidak dapat diasumsikan di setiap sistem abstrak (contoh sistem modulo komposit dapat mempunyai pembagi nol). Pada unit ini kita bekerja di real.
 
 Contoh domain:
-$$
+
+```math
 \frac{7x-3}{x(x+4)(3x-2)(x-8)}.
-$$
+```
+
 Produk denominator nol jika $x=0,-4,2/3,8$. Seluruhnya dilarang. Jangan hanya mengambil nilai 0 karena melihat faktor $x$.
 
 Untuk $\frac{3x+1}{x^2-x-12}$ denominator belum terfaktor. Cari pasangan dengan hasil kali −12 dan jumlah −1: −4 dan 3. Maka $(x-4)(x+3)$ dan domain $x\ne4,-3$.
@@ -59,46 +61,58 @@ Pangkat faktor tidak menciptakan akar baru: $(x-2)^4=0$ iff $x=2$. Jika denomina
 ### Bila tidak bisa difaktorkan menjadi faktor integer
 
 Jangan menyatakan tidak punya akar real hanya karena tidak menemukan pasangan integer. Misal $t^2-5t+2=0$. Lengkapi kuadrat:
-$$
+
+```math
 t^2-5t=-2,\quad (t-5/2)^2=25/4-2=17/4.
-$$
+```
+
 Ambil dua akar dari Bab 3.3: $t=(5\pm\sqrt{17})/2$. Kedua nilai real harus dilarang. Ini contoh lokal yang cukup untuk menemukan domain, metode lengkap kuadrat akan dibahas di 4.3. Jika setelah melengkapkan kuadrat sisi kanan negatif, tidak ada akar real.
 
 ## 4. Kesamaan pecahan dan tanda: bukti dua arah
 
 Untuk real $A,B,C,D$ dengan $B,D\ne0$,
-$$
+
+```math
 \frac AB=\frac CD\quad\Longleftrightarrow\quad AD=BC.
-$$
+```
+
 Arah maju: kalikan kedua ruas dengan $BD$. Arah balik: bagi kedua ruas $AD=BC$ dengan $BD$ dan gunakan invers faktor. Jika $B=0$ atau $D=0$, perkalian silang mungkin menghasilkan kesamaan benar namun pecahan asal tidak ada; kondisi wajib, bukan hiasan.
 
 Contoh $\frac{2u}{3}=\frac{8u^2}{12u}$ pada $u\ne0$ karena produk silang keduanya $24u^2$. Untuk $u=0$, bentuk kiri 0 tetapi kanan tidak terdefinisi, sehingga kedua ekspresi tidak memiliki domain sama bila batas tidak dibawa.
 
 Untuk $B\ne0$:
-$$
+
+```math
 -\frac AB=\frac{-A}{B}=\frac A{-B}.
-$$
+```
+
 Bukti: $-A=(-1)A$ dan $(-B)^{-1}=-B^{-1}$; ketiganya $-AB^{-1}$. Memindahkan minus ke seluruh pembilang atau denominator memakai distribusi pada semua suku: $-(x-6)=-x+6$, bukan $-x-6$.
 
 Contoh $-\frac{3u-5}{2u+7}=\frac{-3u+5}{2u+7}$ untuk $u\ne-7/2$. Jika denominator $4-v$, maka
-$$
+
+```math
 -\frac{7}{4-v}=\frac{7}{v-4},\quad v\ne4.
-$$
+```
+
 Karena $4-v=-(v-4)$ dan ada dua negatif, keduanya hilang. Contoh dua perbedaan tanda $-\frac{4+w}{-w-9}=\frac{w+4}{w+9}$, $w\ne-9$. Tuliskan faktor -1 secara eksplisit jika bingung.
 
 ## 5. Mengapa mencoret faktor sah dan tidak sah mencoret suku
 
 *Reduksi* berarti menulis bentuk quotient yang lebih sederhana tanpa mengubah nilai pada domain asal. *Cancel/cancelling* berarti mencoret faktor bersama; bukan menghapus simbol karena tampak sama posisi kiri/kanan. Jika $U,V,K$ real, $V,K\ne0$,
-$$
+
+```math
 \frac{UK}{VK}=\frac UV\cdot\frac KK=\frac UV,
-$$
+```
+
 karena $K/K=1$. Untuk polinomial faktor $K(x)$, identitas berlaku saat $K(x)\ne0$. Itulah alasan mencatat domain sebelum mencoret.
 
 Bandingkan:
-$$
+
+```math
 \frac{3x(x+4)}{6x(x-2)}
 =\frac{x+4}{2(x-2)},\qquad x\ne0,2.
-$$
+```
+
 Pada $x=0$, bentuk baru tampak bernilai -1, tetapi asal $0/0$ tidak bermakna. Jika memakai bentuk baru untuk mengevaluasi ekspresi asal, tetap tolak 0.
 
 Tidak sah: $(x+4)/(x+6)$ “coret x” menjadi 4/6. Ambil $x=2$; asal 6/8=3/4, hasil salah 2/3. Karena $x$ merupakan suku, bukan faktor dari seluruh numerator/denominator. Satu counterexample menyangkal aturan tak sah.
@@ -106,53 +120,67 @@ Tidak sah: $(x+4)/(x+6)$ “coret x” menjadi 4/6. Ambil $x=2$; asal 6/8=3/4, h
 ## 6. Reduksi menurut keluarga
 
 **Konstanta dan monomial.**
-$$
+
+```math
 \frac{14a^4b^5}{21a^2b^2c}
 =\frac{2a^2b^3}{3c},\qquad a,b,c\ne0.
-$$
+```
+
 Koefisien dibagi FPB 7, eksponen basis sama dikurangkan. Syarat semua basis di denominator asal harus nonnol. Untuk $\frac{6}{9x-18}$, keluarkan 9 dari denominator, kurangi faktor integer 3: $\frac2{3(x-2)}$, domain $x\ne2$.
 
 **Kelompok berulang dan faktor invers tanda.**
-$$
+
+```math
 \frac{(x-4)^3(x+5)^2}{(x-4)(x+5)^5}
 =\frac{(x-4)^2}{(x+5)^3},\quad x\ne4,-5.
-$$
+```
+
 Untuk $\frac{3u-2v}{2v-3u}$, denominator $=-(3u-2v)$, hasil -1 dengan syarat $3u\ne2v$. Konstanta -1 bukan berlaku pada semua pasangan.
 
 **Trinomial monik/nonmonik.** 
-$$
+
+```math
 \frac{x^2+4x-12}{x^2-5x+6}
 =\frac{(x+6)(x-2)}{(x-2)(x-3)}
 =\frac{x+6}{x-3},\quad x\ne2,3.
-$$
+```
+
 Untuk
-$$
+
+```math
 \frac{6u^2+5u-4}{6u^2-7u+2}
 =\frac{(3u+4)(2u-1)}{(3u-2)(2u-1)}
 =\frac{3u+4}{3u-2},\quad u\ne1/2,2/3.
-$$
+```
+
 Pastikan faktor diekspansi kembali; memilih sebarang faktor yang tampak sama tidak cukup.
 
 **Faktor global dan kuadrat.**
-$$
+
+```math
 \frac{-12x^3a(x^2-25)}{3x^3-9x^2-30x}
 =\frac{-12x^3a(x-5)(x+5)}{3x(x-5)(x+2)}
 =-\frac{4x^2a(x+5)}{x+2},\quad x\ne0,5,-2.
-$$
+```
+
 Cek denominator $3x(x^2-3x-10)$ benar. Pada $x=0$ atau 5, bentuk tereduksi memiliki nilai, namun tidak sah untuk asal.
 
 **Homogen dua peubah.**
-$$
+
+```math
 \frac{15x^2+23xy+4y^2}{9x^2+6xy+y^2}
 =\frac{(3x+4y)(5x+y)}{(3x+y)^2}.
-$$
+```
+
 Di sini tidak ada faktor bersama secara umum. Saat pembilang dirancang $(3x+y)(5x+4y)=15x^2+17xy+4y^2$, maka quotient dapat direduksi menjadi $(5x+4y)/(3x+y)$ dengan syarat $3x+y\ne0$. Memeriksa bentuk faktor menghindari pencoretan yang salah.
 
 **Konstanta sebagai denominator dan suku panjang.**
-$$
+
+```math
 \frac{8x-12}{-4}=-2x+3,\qquad
 \frac{x^5-x^3}{x^2}=x^3-x,\quad x\ne0.
-$$
+```
+
 Pada kedua contoh, pembilang dapat difaktorkan dahulu, atau bagi setiap suku dengan denominator (distribusi perkalian invers). Untuk $\frac{x}{x^3+4x}$, denominator $x(x^2+4)$, hasil $1/(x^2+4)$ dengan $x\ne0$. Jika denominator $x^2+4$ tidak punya akar, bentuk tereduksi berlaku pada semua real sebagai ekspresi baru, namun bukan domain asal.
 
 ### Bentuk paling sederhana dan kelas koefisien

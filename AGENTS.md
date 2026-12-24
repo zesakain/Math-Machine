@@ -21,3 +21,10 @@
 - Kredit sumber nyata di subbagian yang menggunakannya dengan edisi dan halaman yang telah diperiksa, kemudian perbarui `REFERENCES.md`. Jangan mengklaim membaca full text jika hanya daftar isi. Jangan memalsukan halaman atau etimologi.
 - Seluruh bahan ajar, latihan dan ilustrasi ditulis orisinal dengan penalaran langkah demi langkah. Jangan menyalin PDF, isi buku berhak cipta, data privat atau kredensial. Periksa kekonsistenan definisi dan hitung semua kunci latihan secara independen.
 - Commit scoped `docs:`, no force-push, jangan menghapus perubahan pengguna. Hasil verifikasi harus jujur.
+
+## Keterbacaan dan pengujian rumus
+
+- Bahasa pengantar Indonesia utuh dan natural. Padanan Inggris hanya ketika diperkenalkan atau membantu pencarian; hindari fragmen campuran, singkatan telegrafik, dan istilah tanpa definisi.
+- Satu gagasan utama per paragraf (idealnya 2–4 kalimat). Pisahkan definisi, alasan, langkah hitung, contoh dan noncontoh. Gunakan rumus display untuk derivasi; jangan menumpuk banyak kesetaraan dalam satu paragraf.
+- Sumber matematika: inline `$...$`, display fenced `math` dengan baris kosong sebelum/sesudah. Gunakan `\lvert`/`\rvert` atau `\vert` dalam sel tabel, bukan pipe literal. Jangan menggandakan backslash perintah TeX; `\\` hanya untuk baris lingkungan matematika. Pisahkan nama perintah dari variabel dengan spasi/braces. Gunakan superskrip TeX `^{...}`, bukan glyph superskrip di dalam rumus.
+- Setelah MkDocs, `tools/check_math_markup.py` mencocokkan formula sumber dengan wrapper HTML dan mendeteksi perintah TeX mentah. `tools/check_mathjax.cjs` mengompilasi formula aktual dengan versi MathJax situs. Semua harus lulus sebelum pelaporan. Audit otomatis bukan pengganti pembacaan halaman dan verifikasi matematis/pedagogis.

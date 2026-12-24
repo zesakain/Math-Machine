@@ -20,9 +20,17 @@
 Derajat adalah pembagian satu putaran menjadi 360 bagian; nyaman historis dan ukur sudut, tetapi konstanta 360 bukan panjang alami pada lingkaran. Pada Bab 8.3 kita mendefinisikan π sebagai luas unit disk dan membuktikan keliling unit circle =2π, dan perubahan skala area r², panjang r. Radian memanfaatkan ukuran itu.
 
 Untuk sektor S dari unit disk D berpusat C, definisikan θ∈[0,2π] sebagai bilangan dengan
-$$\frac{\operatorname{area}(S)}{\operatorname{area}(D)}=\frac{\theta}{2\pi}.$$
+
+```math
+\frac{\operatorname{area}(S)}{\operatorname{area}(D)}=\frac{\theta}{2\pi}.
+```
+
 Karena area(D)=π, area(S)=θ/2. Definisi ini mengikuti R1 hlm.249–250. Dari hubungan rasio luas sektor dan busur pada Bab 8.3, 
-$$\frac{s}{2\pi}=\frac{\theta}{2\pi},\quad s=\theta$$
+
+```math
+\frac{s}{2\pi}=\frac{\theta}{2\pi},\quad s=\theta
+```
+
 untuk radius1. Jika radius r>0, panjang busur = rθ, area sektor = r²θ/2 untuk θ∈[0,2π]. Bentuk yang familiar θ=s/r. Jika θ berorientasi negatif, panjang fisik lintasan |rθ| untuk satu gerak tanpa berbalik; nilai θ signed bukan panjang negatif. Jika |θ|>2π, lintasan dapat memutar berulang, tetapi sektor sebagai himpunan dibatasi oleh satu lingkaran; rumus θr²/2 untuk total sweep menghitung multiplicity dan bukan lagi luas himpunan region sederhana. Sudut 1 radian menghadap busur sepanjang radius, kira-kira 57.2958°. Ini ukuran dari rasio dua panjang (dimensionless), bukan panjang satuan meter.
 
 ![Sektor unit dan panjang busur](assets/radian-sector.svg)
@@ -36,9 +44,17 @@ R1 menyebut faktor 2 sebelum π sering membuat notasi sirkular lebih panjang. Be
 ## 2. Dari arah ray ke sinus dan kosinus
 
 Diberikan ray dari origin O dengan arah sudut θ dari sumbu x positif. Pilih P=(a,b)≠O pada ray. r=√(a²+b²)>0. Definisikan
-$$\sin\theta=b/r,\quad \cos\theta=a/r.$$
+
+```math
+\sin\theta=b/r,\quad \cos\theta=a/r.
+```
+
 Independensi dari pemilihan titik: bila Q=cP pada ray yang sama dengan c>0, jarak normanya √(c²(a²+b²))=c r, sehingga b'/r'=cb/(cr)=b/r. Demikian cos. Jika c<0, arah ray lawan; pembatalan tanda bukan pembuktian yang sama, karena √(c²)=|c|. Jika c=0 origin, pembagian tidak sah. Dengan c=1/r, titik unit U=(a/r,b/r) tepat satu pada ray; sehingga 
-$$U_\theta=(\cos\theta,\sin\theta).$$
+
+```math
+U_\theta=(\cos\theta,\sin\theta).
+```
+
 Urutan ini penting: x adalah kosinus, y sinus. Definition unit circle mencakup semua arah tanpa mengasumsikan sisi segitiga selalu positif. Contoh P=(−3,4),r=5; cos=−3/5,sin=4/5, QII. P=(6,−8),r=10; cos3/5,sin−4/5,QIV.
 
 ![Unit circle dan tanda kuadran](assets/trig-unit-circle.svg)
@@ -58,11 +74,19 @@ Urutan ini penting: x adalah kosinus, y sinus. Definition unit circle mencakup s
 Untuk sudut akut dalam triangle kanan, panjang hypotenuse r, adjacent a (kaki yang bersinggungan dengan sudut), opposite b (kaki di seberang). sin=b/r, cos=a/r. Ini **khusus rasio sisi positif** karena θ acute. Di QII-QIV, gunakan coordinate ray bertanda. "Adjacent" bukan dua sisi mana pun: hypotenuse juga menyentuh sudut, tetapi definisi adjacent memilih **kaki** non-hypotenuse. R1 p263 exercise9 secara tekstual menyebut angle antara dua legs, tetapi Fig.11-20 (diperiksa visual) menempatkan θ antara kaki a dan hypotenuse c; bila sudut legs satu sama lain, itu π/2 dan cos0, tidak sesuai data soal. Kita memakai figur yang benar, cosθ=a/c, sinθ=b/c.
 
 Fungsi real: untuk sembarang x, ambil w∈[0,2π) searah akhir x. Definisikan sin x=sin w, cos x=cos w. Maka periodik:
-$$\sin(x+2k\pi)=\sin x,\quad\cos(x+2k\pi)=\cos x$$
+
+```math
+\sin(x+2k\pi)=\sin x,\quad\cos(x+2k\pi)=\cos x
+```
+
 untuk k integer. "Function" kini input bilangan real dalam radian kecuali ditandai degree; sin(30) berarti 30 radian, bukan 30°. Kalkulator mesin mode DEG vs RAD harus diperiksa. 
 
 Identitas dasar:
-$$\sin^2x+\cos^2x=1.$$
+
+```math
+\sin^2x+\cos^2x=1.
+```
+
 Bukti: U=(cos x,sin x) pada unit circle, jadi x-coordinate²+y-coordinate²=1. Notasi sin²x=(sin x)² **bukan** sin(x²); sin 2x berarti sin(2x), berbeda dari 2 sin x. Misal x=π/2: sin(2x)=0,2sin x=2. Karena jumlah kuadrat1, |sin|,|cos|≤1; bila mengetahui satu nilai saja, yang lain ±√(1−known²), pilih tanda berdasarkan quadrant. Contoh sin x=3/5, x QII ⇒cos=−4/5; tanpa quadrant keduanya ± mungkin. sin x=1.2 mustahil real.
 
 ## 3. Nilai istimewa dari segitiga, refleksi dan rotasi
@@ -128,10 +152,18 @@ Untuk menentukan semua tanda dan nilai multiples π/6 dan π/4, gambar ray refer
 ## 4. Identitas perubahan sudut dari geometri
 
 Refleksi terhadap x-axis membawa U_x=(cos x,sin x) ke (cos x,−sin x), yaitu U_{−x}. Maka
-$$\cos(-x)=\cos x,\quad\sin(-x)=-\sin x.$$
+
+```math
+\cos(-x)=\cos x,\quad\sin(-x)=-\sin x.
+```
+
 Kosinus fungsi genap (even: f(−x)=f(x)), sinus fungsi ganjil (odd: f(−x)=−f(x)). Hubungan tersebut berlakusemua real x dari modulo dan refleksi, bukan hanya x acute. 
 Rotasi +π/2 memetakan (a,b)→(−b,a), sehingga U_{x+π/2}=(-sin x,cos x). Karena itu
-$$\sin(x+\pi/2)=\cos x,\quad \cos(x+\pi/2)=-\sin x.$$
+
+```math
+\sin(x+\pi/2)=\cos x,\quad \cos(x+\pi/2)=-\sin x.
+```
+
 Rotasi −π/2 memberi U_{x−π/2}=(sin x,−cos x), jadi cos(x−π/2)=sin x dan sin(x−π/2)=−cos x. Khusus x∈[0,π/2], sin(π/2−x)=cos x; secara identitas fungsi berlaku semua real (substitusi −x dan parity). Itulah makna "complementary sine". 
 Rotasi π: U_{x+π}=−U_x ⇒sin(x+π)=−sin x,cos(x+π)=−cos x. Refleksi y-axis: U_{π−x}=(-cos x,sin x), sin(π−x)=sin x,cos(π−x)=−cos x. Identitas ini diperoleh dari transformasi, bukan rumus penjumlahan umum yang belum dipelajari.
 
@@ -146,7 +178,11 @@ Model ascension vertikal: titik P di tanah, balloon naik tepat vertikal, observe
 Ukuran sudut dengan alat ukur dapat mengurangi kebutuhan mengukur jarak langsung; hasil tetap bergantung keakuratan pengukuran d dan θ serta asumsi level/geometri ideal.
 
 **Koordinat polar.** Titik Cartesian (x,y), r=√(x²+y²)≥0. Bila r>0, direction unit (x/r,y/r), pilih θ sehingga cosθ=x/r,sinθ=y/r. Maka
-$$x=r\cos\theta,\quad y=r\sin\theta.$$
+
+```math
+x=r\cos\theta,\quad y=r\sin\theta.
+```
+
 Bentuk inverse r=norm dan sudut dari direction. Selalu pilih θ lewat kedua tanda, bukan cos saja. Jika r=0, semua θ memberi (0,0); arah tidak unik, tidak boleh hitung x/r. Konvensi standar r≥0 dan 0≤θ<2π memberi unik bagi r>0; alternatif θ+2kπ sama titik. Sistem dengan radius signed mengizinkan (−r,θ)=(r,θ+π), tapi bukan konvensi r=norm. Cartesian berasal dari nama René Descartes (Latin Cartesius) dalam nomenklatur koordinat; sistem rectangular memakai axes perpendicular seperti di Bab 6.1.
 
 Contoh polar (4,−π/6) → (2√3,−2), QIV; (3,5π/4) →(−3√2/2,−3√2/2). Dari Cartesian (−3,3√3), r=6, cos=−1/2,sin=√3/2 ⇒θ=2π/3. Dari (−5,0), r=5,θ=π. Dari (√5,−√5), r=√10, θ=7π/4 atau −π/4. 

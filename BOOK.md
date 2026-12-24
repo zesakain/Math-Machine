@@ -563,7 +563,7 @@ Lang, *Basic Mathematics*, Bab 1 §1 hlm.5–8 sampai heading §2 (PDF 21–24),
 
 ##### Unit dan referensi berbeda
 
-Garis bilangan memakai unit konsisten; dari 0 ke 1 jarak satu unit, dari 1 ke 2 juga satu. Hubungan \(5+(-3)=2\) abstrak, tetapi saat mengukur panjang, unit meter dan cm tidak boleh dijumlahkan tanpa konversi. Nol di meja referensi tidak selalu berarti tidak adanya benda. Pada termometer Celsius, 0°C bukan tidak ada energi panas; itu referensi skala. Jika pembacaan mula −8°C dan naik 12°C, pembacaan akhir 4°C. Perubahan 12, bukan temperature 12. Jika turun 15°C dari 6°C, pembacaan −9°C. Penurunan bergerak ke kiri pada garis horizontal atau turun pada termometer vertikal. Pada skala Fahrenheit model operasi kenaikan/penurunan sama setelah memilih unit; jangan menambahkan perubahan dalam unit berbeda sebelum menyamakan.
+Garis bilangan memakai unit konsisten; dari 0 ke 1 jarak satu unit, dari 1 ke 2 juga satu. Hubungan $5+(-3)=2$ abstrak, tetapi saat mengukur panjang, unit meter dan cm tidak boleh dijumlahkan tanpa konversi. Nol di meja referensi tidak selalu berarti tidak adanya benda. Pada termometer Celsius, 0°C bukan tidak ada energi panas; itu referensi skala. Jika pembacaan mula −8°C dan naik 12°C, pembacaan akhir 4°C. Perubahan 12, bukan temperature 12. Jika turun 15°C dari 6°C, pembacaan −9°C. Penurunan bergerak ke kiri pada garis horizontal atau turun pada termometer vertikal. Pada skala Fahrenheit model operasi kenaikan/penurunan sama setelah memilih unit; jangan menambahkan perubahan dalam unit berbeda sebelum menyamakan.
 
 Waktu juga dapat memakai origin kejadian yang disepakati. Misalnya t=0 saat eksperimen dimulai; t=−5 hari berarti lima hari sebelum, bukan durasi negatif. R1 memberi model penomoran tahun relatif ke suatu kejadian historis. Ini **konvensi koordinat abstrak**, bukan klaim bahwa penanggalan SM/M tradisional mempunyai tahun 0. Dalam penomoran tahun astronomis, tahun 0 sesuai 1 SM, −1 sesuai 2 SM; dalam sistem tradisional setelah 1 SM langsung 1 M. Dengan mendefinisikan origin sendiri, penomoran signed dapat dibuat konsisten. Misal kejadian pada t=−7 dan t=5 selisih waktunya 12 unit. Pastikan pembacaan referensi jelas.
 
@@ -3115,11 +3115,13 @@ Perbedaannya dengan komutativitas penting. Komutativitas menukar urutan. Asosiat
 Ambil angka 2, 3, dan 8.
 
 Pengelompokan pertama:
+
 ```math
 (2+3)+8=5+8=13.
 ```
 
 Pengelompokan kedua:
+
 ```math
 2+(3+8)=2+11=13.
 ```
@@ -4032,18 +4034,69 @@ Mulai aksioma addition: closure, associativity (a+b)+c=a+(b+c), commutativity a+
 N3. Jika a+b=0, maka tambahkan (−a) di kedua ruas: (−a)+(a+b)=(−a)+0 ⇒ ((−a)+a)+b=−a ⇒ b=−a. Dengan menukar a,b, diperoleh a=−b. Jadi additive inverse tunggal. N4: dari a+(−a)=0, N3 memberi a=−(−a) untuk setiap a, tidak mengharuskan a positive. Jika unary minus diterapkan k kali, N4 pasangan berurutan saling membatalkan; k genap hasil a, k ganjil −a (k nonnegative integer).
 
 Subtraction didefinisikan a−b=a+(−b). Maka
-$$(a+b)+((-a)+(-b))=(a+(-a))+(b+(-b))=0+0=0.$$
+
+```math
+(a+b)+((-a)+(-b))=(a+(-a))+(b+(-b))=0+0=0.
+```
+
 N3 applied to a+b dan (−a)+(−b) memberi N5:
-$$-(a+b)=(-a)+(-b)=-a-b.$$
+
+```math
+-(a+b)=(-a)+(-b)=-a-b.
+```
+
 Perluasan ke tiga: −(a+b+c)=−((a+b)+c)=−(a+b)−c=−a−b−c. Untuk minus:
-$$-(a-b)=-(a+(-b))=-a+(-(-b))=-a+b=b-a.$$
-Demikian −(a−b−c)=−a+b+c. Penurunan ini hanya menggunakan N1–N5 dan aturan addition, tidak memakai distributif atau multiplication by −1.
 
-Jika a,b negatif, ada m,n positif dengan a=−m,b=−n; maka a+b=−(m+n) via N5; karena m+n positif, lawannya negatif. Bukti bahwa a+b positif ketika a,b positive diambil sebagai aksioma positivity integer/urutan, bukan dari contoh semata. Untuk campur tanda belum ada klaim selalu positive/negative; bandingkan magnitude: 8+(−10)=−2, 10+(−8)=2, 8+(−8)=0.
+```math
+-(a-b)=-(a+(-b))=-a+(-(-b))=-a+b=b-a.
+```
 
-Rearrange signed terms: (a−b)+(c−d)=a+(−b)+c+(−d). Setelah diubah menjadi penjumlahan empat suku, boleh rebracket / swap dengan assoc/comm; misalnya (a+c)−(b+d); (a−d)+(c−b); −(b+d)+(a+c); −(b+d)−(−a−c). Untuk nested differences, (x−y)−(z−w) = x−y−z+w = (x+w)−y−z = (x−z)+(w−y). Source p13 exercise9 sebenarnya x+w (verified visual; OCR may misread z). Ini bukan komutatif pengurangan; tanda negative melekat pada setiap operand converted into addition. R1 menuliskan aturan solve a+b=c ⇒ a=c−b dan b=c−a; subtract the same term both sides via adding opposite. Dari a−b=c ⇒ a=c+b,b=a−c. 
+Demikian pula, $-(a-b-c)=-a+b+c$. Penurunan ini hanya menggunakan N1–N5 dan aturan penjumlahan, bukan sifat distributif terhadap perkalian atau perkalian dengan $-1$.
 
-Cancellation: a+b=a+c ⇒ (−a)+(a+b)=(−a)+(a+c) ⇒ b=c. Jika a+b=a, rewrite a=a+0, cancellation ⇒ b=0. Ini tidak membutuhkan a≠0, berbeda dari multiplicative cancellation. 
+Jika $a,b$ negatif, ada bilangan positif $m,n$ sehingga $a=-m$ dan $b=-n$.
+
+Menurut N5,
+
+$a+b=-m-n=-(m+n).$
+
+Jumlah $m+n$ positif, sehingga lawannya negatif. Kepositifan jumlah dua bilangan bulat positif adalah dasar dari aturan urutan, bukan kesimpulan yang diperoleh hanya dari beberapa contoh.
+
+Jika tandanya berbeda, hasil tidak selalu positif atau negatif. Bandingkan nilai mutlaknya:
+
+- $8+(-10)=-2$.
+- $10+(-8)=2$.
+- $8+(-8)=0$.
+
+Susun ulang suku bertanda dengan mengubah pengurangan menjadi penjumlahan lawan.
+
+$(a-b)+(c-d)=a+(-b)+c+(-d).$
+
+Kini kita boleh menukar dan mengelompokkan keempat suku melalui sifat asosiatif dan komutatif penjumlahan. Beberapa bentuk ekuivalennya ialah:
+
+- $(a+c)-(b+d)$
+- $(a-d)+(c-b)$
+- $-(b+d)+(a+c)$
+- $-(b+d)-(-a-c)$
+
+Untuk pengurangan bertingkat, ubah tanda setiap suku yang ada di dalam kurung kedua, lalu susun ulang.
+
+$(x-y)-(z-w)=x-y-z+w$
+
+$=(x+w)-y-z=(x-z)+(w-y).$
+
+Tanda negatif melekat pada setiap operand yang telah diubah menjadi suku penjumlahan. Ini bukan sifat komutatif pengurangan. Pada R1 hlm. 13 latihan 9, hasil pengelompokan menggunakan $x+w$, sesuai pemeriksaan visual.
+
+Untuk menyelesaikan $a+b=c$, tambahkan lawan $b$ pada kedua ruas untuk memperoleh $a=c-b$. Jika kita menambah lawan $a$, kita memperoleh $b=c-a$.
+
+Dengan cara serupa, dari $a-b=c$ diperoleh $a=c+b$ dan $b=a-c$.
+
+**Pencoretan pada penjumlahan.** Jika $a+b=a+c$, tambahkan lawan $a$ pada kedua ruas.
+
+$(-a)+(a+b)=(-a)+(a+c)$
+
+$b=c.$
+
+Jika $a+b=a$, tulis $a=a+0$. Dengan pencoretan, diperoleh $b=0$. Pencoretan penjumlahan ini tidak memerlukan $a\ne0$, berbeda dari pencoretan perkalian.
 
 ##### Latihan derivasi tambahan (orisinal)
 
@@ -5282,7 +5335,9 @@ Bagian berikutnya Bab 1.4: bagaimana membaca pernyataan matematika, hipotesis, k
 
 ### Bab 1.4 — Logika, pembuktian, himpunan dan notasi
 
-Kamu telah belajar bahwa suatu persamaan dapat diubah tanpa mengubah himpunan solusinya, asalkan perubahan itu sah dan syaratnya dipertahankan. Sekarang kita akan belajar membaca alasan matematis itu sendiri. Mengapa sebuah contoh tidak membuktikan hukum umum? Apa perbedaan antara membuktikan sebuah implikasi dan membuktikan kebalikannya? Mengapa dua koleksi yang tampak berbeda bisa merupakan himpunan yang sama? Ini bukan bab tambahan tentang hafalan simbol. Ini adalah alat membaca semua bab berikutnya.
+Kamu telah belajar bahwa suatu persamaan dapat diubah tanpa mengubah himpunan solusinya, asalkan perubahan itu sah dan syaratnya dipertahankan. Sekarang kita akan belajar membaca alasan matematis itu sendiri. Mengapa sebuah contoh tidak membuktikan hukum umum?
+
+Apa perbedaan antara membuktikan sebuah implikasi dan membuktikan kebalikannya? Mengapa dua koleksi yang tampak berbeda bisa merupakan himpunan yang sama? Ini bukan bab tambahan tentang hafalan simbol. Ini adalah alat membaca semua bab berikutnya.
 
 **Prasyarat:** [Bab 0.2](books/basic-math/ch00-02-arithmetic.md) (faktor dan paritas), [0.3](books/basic-math/ch00-03-rational.md) (pecahan dan irasionalitas), [1.1](books/basic-math/ch01-01-language.md) (objek dan simbol), [1.2](books/basic-math/ch01-02-operation-laws.md) (hukum operasi), serta [1.3 A](books/basic-math/ch01-03-equations.md) (persamaan dan domain). Tidak perlu mengenal kalkulus, logika simbolik lanjut atau pemrograman.
 
@@ -5290,7 +5345,9 @@ Kamu telah belajar bahwa suatu persamaan dapat diubah tanpa mengubah himpunan so
 
 #### 1. Membaca matematika bukan perlombaan menyelesaikan halaman
 
-Bayangkan kamu mulai membaca suatu pembuktian. Di tengahnya tertulis bahwa jumlah dua bilangan ganjil adalah genap. Kamu paham kalimat itu, tetapi belum yakin alasannya. Tidak perlu membaca seluruh buku dari awal lagi. Kembali ke definisi ganjil pada Bab 0.2. Misalkan kedua bilangan adalah $2r+1$ dan $2s+1$. Jumlahnya $2(r+s+1)$, sehingga merupakan kelipatan 2. Sekarang kamu bisa melanjutkan paragraf semula dengan satu kewajiban yang sudah dipenuhi.
+Bayangkan kamu mulai membaca suatu pembuktian. Di tengahnya tertulis bahwa jumlah dua bilangan ganjil adalah genap. Kamu paham kalimat itu, tetapi belum yakin alasannya. Tidak perlu membaca seluruh buku dari awal lagi. Kembali ke definisi ganjil pada Bab 0.2.
+
+Misalkan kedua bilangan adalah $2r+1$ dan $2s+1$. Jumlahnya $2(r+s+1)$, sehingga merupakan kelipatan 2. Sekarang kamu bisa melanjutkan paragraf semula dengan satu kewajiban yang sudah dipenuhi.
 
 Sebuah buku harus diurutkan berdasarkan halaman, tetapi hubungan antarkonsep tidak harus berbentuk satu garis. Gunakan tiga putaran:
 
@@ -5298,7 +5355,9 @@ Sebuah buku harus diurutkan berdasarkan halaman, tetapi hubungan antarkonsep tid
 2. **Pembacaan aktif:** ikuti setiap pernyataan; tandai kata yang belum didefinisikan; cari bab prasyarat ketika diperlukan. Berhenti jika sebuah langkah penting tidak mempunyai alasan. Kerjakan contoh tanpa melihat baris berikutnya. Jika terlalu sulit, baca bentuk yang lebih sederhana dahulu.
 3. **Konsolidasi:** tulis dengan bahasamu sendiri, lakukan latihan baru, dan jelaskan mengapa kondisi tertentu diperlukan. Kembali lagi ke bagian yang gagal, bukan hanya soal yang salah.
 
-Urutan buku adalah rute aman untuk membangun bukti secara sistematis, tetapi tidak menghalangi penjelajahan. Sebagai latihan, lihat [geometri 5.1](books/basic-math/geometry/ch05-01-points-lines-distance.md) dan amati istilah jarak; kemudian kembali pada operasi bilangan yang menjadi alat ukurnya. Kamu boleh membaca hasil geometri sebelum dapat membuktikannya. Beri tanda **belum dibuktikan** apabila kamu masih menggunakannya sebagai motivasi. Tidak semua paragraf perlu dibaca dengan kecepatan sama: ulasan yang sudah dapat kamu jelaskan boleh dilewati; pernyataan baru perlu ditelaah.
+Urutan buku adalah rute aman untuk membangun bukti secara sistematis, tetapi tidak menghalangi penjelajahan. Sebagai latihan, lihat [geometri 5.1](books/basic-math/geometry/ch05-01-points-lines-distance.md) dan amati istilah jarak; kemudian kembali pada operasi bilangan yang menjadi alat ukurnya.
+
+Kamu boleh membaca hasil geometri sebelum dapat membuktikannya. Beri tanda **belum dibuktikan** apabila kamu masih menggunakannya sebagai motivasi. Tidak semua paragraf perlu dibaca dengan kecepatan sama: ulasan yang sudah dapat kamu jelaskan boleh dilewati; pernyataan baru perlu ditelaah.
 
 Buat catatan dua kolom: di kiri langkah yang kamu baca, di kanan alasan dan prasyaratnya. Contoh: dari $3x=12$ ke $x=4$, alasannya membagi kedua ruas dengan 3, yang bukan nol. Jangan menulis "dipindah" saja jika itu menyembunyikan operasi. Catatan ini juga membantu menemukan kesalahan penulis, bukan hanya kesalahan pembaca.
 
@@ -5345,7 +5404,9 @@ a+b=5r+5s=5(r+s).
 
 Karena jumlah dua bilangan bulat masih bulat, definisi kelipatan berlaku pada $a+b$. Pembuktian memakai aturan yang sudah disediakan. Tidak ada kebutuhan mengukur benda untuk menetapkan hasil itu.
 
-Kita menggunakan logika klasik di buku ini: pada setiap penilaian lengkap, suatu proposisi bernilai benar atau salah, dan tidak keduanya. Ini adalah kerangka penalaran yang kita pilih; bukan klaim bahwa setiap pertanyaan dunia nyata mudah dijawab. Sebuah proposisi matematis bermakna bisa belum kita ketahui kebenarannya. Tidak mengetahui apakah $P$ benar berbeda dengan mengetahui $\neg P$ benar. Kebenaran suatu kalimat, bukti yang sudah dimiliki, dan tingkat keyakinan pribadi adalah hal berbeda.
+Kita menggunakan logika klasik di buku ini: pada setiap penilaian lengkap, suatu proposisi bernilai benar atau salah, dan tidak keduanya. Ini adalah kerangka penalaran yang kita pilih; bukan klaim bahwa setiap pertanyaan dunia nyata mudah dijawab.
+
+Sebuah proposisi matematis bermakna bisa belum kita ketahui kebenarannya. Tidak mengetahui apakah $P$ benar berbeda dengan mengetahui $\neg P$ benar. Kebenaran suatu kalimat, bukti yang sudah dimiliki, dan tingkat keyakinan pribadi adalah hal berbeda.
 
 #### 3. Kuantor: kapan sebuah kondisi menjadi klaim?
 
@@ -5367,7 +5428,11 @@ $\forall$ dibaca "untuk setiap"; $\exists$ dibaca "ada setidaknya satu". Tanda $
 
 **Kuantor universal** mengikat semua anggota domain; universal berarti mencakup keseluruhan (keluarga kata *universe*). **Kuantor eksistensial** memastikan keberadaan minimal satu anggota yang memenuhi syarat (keluarga kata *exist*, Latin *exsistere*). "Ada" tidak berarti "tepat satu". Untuk membuktikan keberadaan, memberi satu contoh sah cukup. Untuk menyatakan keunikan, perlu alasan bahwa tidak ada kandidat lain yang memenuhi. Misalnya $x^2=16$ mempunyai dua solusi real, $4$ dan $-4$; klaim keberadaan benar tetapi klaim tepat satu salah.
 
-Variabel yang sudah diikat oleh kuantor disebut **terikat**; variabel yang masih bergantung pada konteks luar disebut **bebas**. Misalkan $\exists x\in\mathbb R:\ x+y=3$. $x$ terikat, sedangkan $y$ bebas sampai dideklarasikan. Jika $y$ real tertentu, memilih $x=3-y$ selalu bekerja. Kita dapat menulis klaim lengkap: $\forall y\in\mathbb R,\exists x\in\mathbb R:\ x+y=3$. Perhatikan urutan kuantor. Jika ditukar menjadi $\exists x\in\mathbb R,\forall y\in\mathbb R:\ x+y=3$, klaim salah: $y=0$ memaksa $x=3$, sementara $y=1$ memaksa $x=2$. Tidak mungkin memilih satu $x$ yang sekaligus keduanya. Perbedaan ini kelak penting untuk definisi limit.
+Variabel yang sudah diikat oleh kuantor disebut **terikat**; variabel yang masih bergantung pada konteks luar disebut **bebas**. Misalkan $\exists x\in\mathbb R:\ x+y=3$. $x$ terikat, sedangkan $y$ bebas sampai dideklarasikan.
+
+Jika $y$ real tertentu, memilih $x=3-y$ selalu bekerja. Kita dapat menulis klaim lengkap: $\forall y\in\mathbb R,\exists x\in\mathbb R:\ x+y=3$. Perhatikan urutan kuantor. Jika ditukar menjadi $\exists x\in\mathbb R,\forall y\in\mathbb R:\ x+y=3$, klaim salah: $y=0$ memaksa $x=3$, sementara $y=1$ memaksa $x=2$.
+
+Tidak mungkin memilih satu $x$ yang sekaligus keduanya. Perbedaan ini kelak penting untuk definisi limit.
 
 ##### Menegasikan tanpa membuang kasus batas
 
@@ -5394,7 +5459,9 @@ Apa negasi "semua anggota memenuhi $P$"? Bukan "semua gagal". Cukup ada satu yan
 
 **Alasan:** jika tidak ada satu pun objek yang gagal, semua objek memenuhi. Jika tidak ada satu pun objek yang memenuhi, setiap objek gagal. Kedua formulasi juga berlaku pada domain kosong: "semua memenuhi" tidak mempunyai penyangkal, sedangkan "ada yang memenuhi" salah karena tidak mempunyai saksi. Istilah **saksi** di sini adalah contoh konkret yang menegakkan klaim eksistensial; bukan kesaksian orang.
 
-Contoh: negasi "untuk setiap bilangan bulat $n$, $n^2>0$" ialah "ada bilangan bulat $n$ sehingga $n^2\le0$". Saksi $n=0$. Satu saksi ini membatalkan klaim universal asli. Kita menyebutnya **kontra-contoh** (*counterexample*): objek yang memenuhi domain tetapi melanggar kesimpulan klaim umum. Kata *counter-* bermakna melawan; contoh bukan penyangkal jika melanggar hipotesis sejak awal. Kredit etimologi [H12](REFERENCES.md#h12); untuk negasi relasi, R2 §2.2, hlm. 49.
+Contoh: negasi "untuk setiap bilangan bulat $n$, $n^2>0$" ialah "ada bilangan bulat $n$ sehingga $n^2\le0$". Saksi $n=0$. Satu saksi ini membatalkan klaim universal asli. Kita menyebutnya **kontra-contoh** (*counterexample*): objek yang memenuhi domain tetapi melanggar kesimpulan klaim umum.
+
+Kata *counter-* bermakna melawan; contoh bukan penyangkal jika melanggar hipotesis sejak awal. Kredit etimologi [H12](REFERENCES.md#h12); untuk negasi relasi, R2 §2.2, hlm. 49.
 
 #### 4. Implikasi: panah yang tidak boleh dibaca terbalik
 
@@ -5409,7 +5476,9 @@ Contoh: negasi "untuk setiap bilangan bulat $n$, $n^2>0$" ialah "ada bilangan bu
 | Salah | Benar | Benar |
 | Salah | Salah | Benar |
 
-Tabel ini adalah **konvensi makna** implikasi material, bukan hasil eksperimen. Mengapa dua baris terakhir benar? Implikasi hanya memasang tuntutan pada keadaan yang memenuhi hipotesis. Bila hipotesis gagal, keadaan tersebut tidak melanggar tuntutan. Tidak berarti kesimpulan itu telah terbukti. Misalkan semua kotak berisi tepat 12 benda jika tertutup rapat. Kotak yang terbuka dan berisi nol benda tidak menyangkal pernyataan tersebut; kotak tertutup yang berisi satu benda akan menyangkalnya. Contoh kotak hanya menggambarkan makna logis, bukan aturan fisika.
+Tabel ini adalah **konvensi makna** implikasi material, bukan hasil eksperimen. Mengapa dua baris terakhir benar? Implikasi hanya memasang tuntutan pada keadaan yang memenuhi hipotesis. Bila hipotesis gagal, keadaan tersebut tidak melanggar tuntutan.
+
+Tidak berarti kesimpulan itu telah terbukti. Misalkan semua kotak berisi tepat 12 benda jika tertutup rapat. Kotak yang terbuka dan berisi nol benda tidak menyangkal pernyataan tersebut; kotak tertutup yang berisi satu benda akan menyangkalnya. Contoh kotak hanya menggambarkan makna logis, bukan aturan fisika.
 
 ##### Arah utama dan kebalikannya
 
@@ -5424,7 +5493,9 @@ Misalkan $n$ bulat, $P$: "$6\mid n$"; $Q$: "$3\mid n$". Notasi $d\mid n$ berarti
 
 Bukan hanya dua kalimat yang terdengar mirip. Kontraposisi ekuivalen dengan implikasi awal: kedua klaim salah persis ketika $P$ benar dan $Q$ salah. Konvers ekuivalen dengan invers, bukan otomatis dengan arah awal. Dalam bukti kamu boleh membuktikan kontraposisi daripada arah asli, tetapi tidak boleh membuktikan konvers saja dan menyatakan masalah selesai.
 
-Contoh geometri: setiap persegi mempunyai empat sudut siku-siku; tidak setiap bangun dengan empat sudut siku-siku merupakan persegi. Persegi panjang berukuran sisi 3 dan 7 adalah penyangkal arah balik. Kita memakai definisi intuitif persegi dan persegi panjang di sini; pembahasan konstruksi geometri akan dilakukan dalam domain yang sama. Jangan menggunakan gambar yang tampak persegi sebagai bukti bahwa sisi-sisinya sama panjang.
+Contoh geometri: setiap persegi mempunyai empat sudut siku-siku; tidak setiap bangun dengan empat sudut siku-siku merupakan persegi. Persegi panjang berukuran sisi 3 dan 7 adalah penyangkal arah balik. Kita memakai definisi intuitif persegi dan persegi panjang di sini; pembahasan konstruksi geometri akan dilakukan dalam domain yang sama.
+
+Jangan menggunakan gambar yang tampak persegi sebagai bukti bahwa sisi-sisinya sama panjang.
 
 ##### Syarat perlu, syarat cukup, dan ekuivalensi
 
@@ -5476,7 +5547,9 @@ Bagian dalam kurung adalah bulat; hasilnya ganjil, jadi tidak genap. Kontraposis
 
 Tujuan: tidak ada bilangan bulat terbesar. Misalkan kebalikannya benar: ada bulat terbesar $M$. Karena $M$ bulat, $M+1$ juga bulat. Karena $1>0$, $M+1>M$. Ini berlawanan dengan hipotesis bahwa setiap bulat paling besar $M$. Jadi asumsi keberadaan bilangan bulat terbesar harus ditolak.
 
-Bentuk umum: untuk membuktikan $A$, andaikan $\neg A$. Gunakan asumsi itu, hasil terdahulu dan aturan deduksi hingga memperoleh dua klaim yang tidak dapat sama-sama benar. Dalam logika klasik, kita menyimpulkan $A$. Jika kontradiksi sebenarnya berasal dari premis palsu yang lain, bukti tidak sah. Jelaskan mana premis yang akan dilepas. Dalam [Bab 0.3](books/basic-math/ch00-03-rational.md), bukti irasionalitas $\sqrt2$ memakai asumsi pecahan paling sederhana; hasil paritas menunjukkan kedua komponennya masih dapat dibagi 2, berlawanan dengan pemilihan bentuk paling sederhana.
+Bentuk umum: untuk membuktikan $A$, andaikan $\neg A$. Gunakan asumsi itu, hasil terdahulu dan aturan deduksi hingga memperoleh dua klaim yang tidak dapat sama-sama benar. Dalam logika klasik, kita menyimpulkan $A$. Jika kontradiksi sebenarnya berasal dari premis palsu yang lain, bukti tidak sah.
+
+Jelaskan mana premis yang akan dilepas. Dalam [Bab 0.3](books/basic-math/ch00-03-rational.md), bukti irasionalitas $\sqrt2$ memakai asumsi pecahan paling sederhana; hasil paritas menunjukkan kedua komponennya masih dapat dibagi 2, berlawanan dengan pemilihan bentuk paling sederhana.
 
 ##### Memilih metode dan membaca status suatu klaim
 
@@ -5496,11 +5569,21 @@ Jika ingin membuktikan "semua $x$ real dengan $x^2>4$ memenuhi $x>2$", jangan me
 
 Tanda $=$ untuk objek matematis dipakai ketika kedua sisi menunjukkan objek yang sama, meskipun bentuk penulisannya berbeda. $2/3$ dan $4/6$ adalah representasi bilangan rasional yang sama melalui definisi kesetaraan pecahan. Tetapi dua ruas garis di tempat berbeda tidak menjadi ruas garis yang sama hanya karena panjangnya sama.
 
-Contoh: ruas dari titik koordinat $(0,0)$ ke $(2,0)$ dan ruas dari $(0,3)$ ke $(2,3)$ memiliki panjang 2 dalam geometri Euclid. Ruas pertama memuat $(1,0)$; ruas kedua tidak. Jadi himpunan titiknya berbeda. Yang sama adalah panjang keduanya. Kedua ruas **kongruen** (*congruent*, Latin *congruere*, bersesuaian): salah satu dapat dipindahkan ke yang lain dengan transformasi pelestari jarak. Di sini perpindahannya adalah translasi tiga satuan pada arah vertikal; teori formal isometri dan kongruensi pada unit geometri berikutnya.
+Contoh: ruas dari titik koordinat $(0,0)$ ke $(2,0)$ dan ruas dari $(0,3)$ ke $(2,3)$ memiliki panjang 2 dalam geometri Euclid. Ruas pertama memuat $(1,0)$; ruas kedua tidak. Jadi himpunan titiknya berbeda. Yang sama adalah panjang keduanya.
 
-Serupa dengan dua segitiga yang bergeser: ukuran sisi dan luasnya bisa sama, bangunnya kongruen, tetapi lokasinya tidak sama. Dua lingkaran dengan jari-jari 4 dan pusat berbeda kongruen; bila pusatnya berbeda, lingkaran bukan himpunan titik yang sama. Lebih umum, dalam geometri Euclid dua lingkaran kongruen jika dan hanya jika jari-jarinya sama: translasi pusat menyelaraskan dua lingkaran berjari-jari sama; sebaliknya transformasi pelestari jarak mempertahankan jari-jari (setengah diameter). Ini sketsa dengan hasil geometri yang akan diformalkan pada unit transformasi. Ekuivalensi pernyataan juga lain: "$2x=8$" dan "$x=4$" mempunyai kondisi kebenaran yang sama untuk $x$ real, bukan rangkaian simbol yang sama.
+Kedua ruas **kongruen** (*congruent*, Latin *congruere*, bersesuaian): salah satu dapat dipindahkan ke yang lain dengan transformasi pelestari jarak. Di sini perpindahannya adalah translasi tiga satuan pada arah vertikal; teori formal isometri dan kongruensi pada unit geometri berikutnya.
 
-Kita perlu membedakan benda yang direpresentasikan dari objek representasinya. Sebuah ubin panjang 30 cm tidak identik dengan bilangan 30. Angka 30, satuan cm, definisi panjang serta prosedur pengukuran bersama-sama membentuk deskripsi fisik. Bila model mengasumsikan panjang tepat 30 cm, itu asumsi model. Meteran yang menunjukkan 30 cm adalah observasi dengan toleransi. Dari model dapat dideduksi keliling persegi dengan sisi 30 cm ialah 120 cm menggunakan aturan matematika; bukan jaminan pengukuran fisik akan persis 120 cm. Intuisi gambar sangat berguna untuk menemukan konjektur (*conjecture*, dari Latin *conicere*, menyatukan atau melempar bersama; dugaan yang hendak diuji); hasil deduktif ditetapkan dengan alasan selain penampilan gambar.
+Serupa dengan dua segitiga yang bergeser: ukuran sisi dan luasnya bisa sama, bangunnya kongruen, tetapi lokasinya tidak sama. Dua lingkaran dengan jari-jari 4 dan pusat berbeda kongruen; bila pusatnya berbeda, lingkaran bukan himpunan titik yang sama.
+
+Lebih umum, dalam geometri Euclid dua lingkaran kongruen jika dan hanya jika jari-jarinya sama: translasi pusat menyelaraskan dua lingkaran berjari-jari sama; sebaliknya transformasi pelestari jarak mempertahankan jari-jari (setengah diameter).
+
+Ini sketsa dengan hasil geometri yang akan diformalkan pada unit transformasi. Ekuivalensi pernyataan juga lain: "$2x=8$" dan "$x=4$" mempunyai kondisi kebenaran yang sama untuk $x$ real, bukan rangkaian simbol yang sama.
+
+Kita perlu membedakan benda yang direpresentasikan dari objek representasinya. Sebuah ubin panjang 30 cm tidak identik dengan bilangan 30. Angka 30, satuan cm, definisi panjang serta prosedur pengukuran bersama-sama membentuk deskripsi fisik.
+
+Bila model mengasumsikan panjang tepat 30 cm, itu asumsi model. Meteran yang menunjukkan 30 cm adalah observasi dengan toleransi. Dari model dapat dideduksi keliling persegi dengan sisi 30 cm ialah 120 cm menggunakan aturan matematika; bukan jaminan pengukuran fisik akan persis 120 cm.
+
+Intuisi gambar sangat berguna untuk menemukan konjektur (*conjecture*, dari Latin *conicere*, menyatukan atau melempar bersama; dugaan yang hendak diuji); hasil deduktif ditetapkan dengan alasan selain penampilan gambar.
 
 #### 7. Himpunan: dari kondisi ke kumpulan objek
 
@@ -5508,7 +5591,9 @@ Kita perlu membedakan benda yang direpresentasikan dari objek representasinya. S
 
 **Himpunan** (*set*) dipahami sebagai koleksi objek yang ditentukan melalui anggotanya. Kata Inggris *set* memiliki sejarah makna kelompok/kumpulan; tidak perlu menafsirkan setiap makna biasa sebagai definisi matematis. **Elemen/anggota** (*element*, Latin *elementum*) ialah objek yang termasuk. **Subset** atau himpunan bagian terdiri atas *sub-* (di bawah) dan *set*: semua anggota koleksi pertama merupakan anggota koleksi kedua.
 
-Kita memakai pengertian awal himpunan, tidak sedang membangun seluruh teori himpunan aksiomatik. Untuk koleksi yang didefinisikan di sini, domain dan syarat keanggotaan jelas. Notasi $\{2,4,6\}$ mendaftarkan tiga anggota. Tulis $2\in S$ bila 2 anggota $S$, $5\notin S$ bila bukan. Urutan dan pengulangan dalam daftar anggota tidak menentukan anggota baru; $\{2,4,6\}=\{6,2,4,4\}$.
+Kita memakai pengertian awal himpunan, tidak sedang membangun seluruh teori himpunan aksiomatik. Untuk koleksi yang didefinisikan di sini, domain dan syarat keanggotaan jelas. Notasi $\{2,4,6\}$ mendaftarkan tiga anggota.
+
+Tulis $2\in S$ bila 2 anggota $S$, $5\notin S$ bila bukan. Urutan dan pengulangan dalam daftar anggota tidak menentukan anggota baru; $\{2,4,6\}=\{6,2,4,4\}$.
 
 Perhatikan pembedaan:
 
@@ -5524,13 +5609,19 @@ A\subseteq B\quad\Longleftrightarrow\quad
 \forall x,\ (x\in A\Rightarrow x\in B).
 ```
 
-Kita mengizinkan $A=B$, sehingga selalu $A\subseteq A$. Himpunan bagian sejati memerlukan $A\subseteq B$ dan $A\ne B$, yang kita tulis $A\subsetneq B$. Jangan mencampurkan dua notasi; beberapa buku menggunakan $\subset$ dengan konvensi berbeda. Rantai $\mathbb Z\subseteq\mathbb Q\subseteq\mathbb R$ mengikuti bahwa $n=n/1$ rasional untuk setiap bulat $n$ dan bilangan rasional termasuk real. Penyimpulan subset berantai: jika $x$ anggota koleksi pertama, maka ia anggota kedua, lalu ketiga. Ini adalah pembuktian, bukan gambar diagram saja.
+Kita mengizinkan $A=B$, sehingga selalu $A\subseteq A$. Himpunan bagian sejati memerlukan $A\subseteq B$ dan $A\ne B$, yang kita tulis $A\subsetneq B$. Jangan mencampurkan dua notasi; beberapa buku menggunakan $\subset$ dengan konvensi berbeda.
+
+Rantai $\mathbb Z\subseteq\mathbb Q\subseteq\mathbb R$ mengikuti bahwa $n=n/1$ rasional untuk setiap bulat $n$ dan bilangan rasional termasuk real. Penyimpulan subset berantai: jika $x$ anggota koleksi pertama, maka ia anggota kedua, lalu ketiga. Ini adalah pembuktian, bukan gambar diagram saja.
 
 ##### Himpunan dengan syarat
 
 Tulis $\{x\in D:P(x)\}$ untuk semua anggota domain $D$ yang memenuhi kondisi $P(x)$. Contoh, $\{n\in\mathbb Z: 1<n<5\}=\{2,3,4\}$. Bila domain diganti menjadi real, kumpulan tersebut tidak sama: misalnya $2.5$ sekarang merupakan anggota. Deklarasikan domain walaupun ekspresi syaratnya sama.
 
-Himpunan kosong, ditulis $\varnothing$, tidak memiliki anggota. $\{x\in\mathbb R:x>2\text{ dan }x\le2\}=\varnothing$ karena kondisi bertentangan. Contoh lain $\{x\in\mathbb Q:x^2=2\}=\varnothing$ berdasarkan teorema irasionalitas. Pada real himpunan dengan persamaan sama tidak kosong. Contoh lain dengan pembatasan yang tersembunyi: $\{x\in\mathbb R:0<x<1,\ x/(x+1)=3/4\}$ kosong, sebab penyebut positif, sehingga $4x=3x+3$, memberi $x=3$ yang berada di luar interval. Berbeda dari klaim bahwa persamaan itu mustahil di semua real. $\varnothing\ne\{0\}$ karena himpunan kanan mempunyai satu anggota. $\varnothing\subseteq A$ untuk setiap himpunan $A$ karena tidak ada anggota kosong yang dapat melanggar syarat subset. Jangan menyimpulkan $\varnothing\in A$ dari fakta ini.
+Himpunan kosong, ditulis $\varnothing$, tidak memiliki anggota. $\{x\in\mathbb R:x>2\text{ dan }x\le2\}=\varnothing$ karena kondisi bertentangan. Contoh lain $\{x\in\mathbb Q:x^2=2\}=\varnothing$ berdasarkan teorema irasionalitas.
+
+Pada real himpunan dengan persamaan sama tidak kosong. Contoh lain dengan pembatasan yang tersembunyi: $\{x\in\mathbb R:0<x<1,\ x/(x+1)=3/4\}$ kosong, sebab penyebut positif, sehingga $4x=3x+3$, memberi $x=3$ yang berada di luar interval.
+
+Berbeda dari klaim bahwa persamaan itu mustahil di semua real. $\varnothing\ne\{0\}$ karena himpunan kanan mempunyai satu anggota. $\varnothing\subseteq A$ untuk setiap himpunan $A$ karena tidak ada anggota kosong yang dapat melanggar syarat subset. Jangan menyimpulkan $\varnothing\in A$ dari fakta ini.
 
 ##### Kesamaan melalui dua inklusi
 
@@ -5549,7 +5640,9 @@ Arah pertama: ambil sembarang $u\in U$. Menurut definisi, $u=3x+2$ dengan $0\le 
 
 Arah kedua: ambil sembarang $v\in V$. Kita perlu **membuat** suatu $x$ yang sah dan memenuhi $3x+2=v$, bukan hanya berkata jelas. Pilih $x=(v-2)/3$. Dari $2\le v\le8$ didapat $0\le v-2\le6$, lalu $0\le x\le2$. Karena $3x+2=v$, objek $v$ berada di $U$. Ini membuktikan $V\subseteq U$, jadi $U=V$.
 
-Mengapa satu inklusi tidak cukup? $\{2,5\}\subseteq\{2,5,8\}$, tetapi 8 tidak berada di kiri. Bahkan jika nilai terbesar dan terkecil cocok, dua himpunan belum tentu sama. Pada contoh $U,V$ di atas, bila $x$ dibatasi bulat, hanya 2, 5 dan 8 yang dihasilkan, sedangkan $V$ tetap mencakup 3. Alasan arah balik gagal tepat saat kita membagi dan hasilnya tidak memenuhi domain bulat. Pemeriksaan ini menghubungkan bukti himpunan dengan pemodelan dan persamaan.
+Mengapa satu inklusi tidak cukup? $\{2,5\}\subseteq\{2,5,8\}$, tetapi 8 tidak berada di kiri. Bahkan jika nilai terbesar dan terkecil cocok, dua himpunan belum tentu sama. Pada contoh $U,V$ di atas, bila $x$ dibatasi bulat, hanya 2, 5 dan 8 yang dihasilkan, sedangkan $V$ tetap mencakup 3.
+
+Alasan arah balik gagal tepat saat kita membagi dan hasilnya tidak memenuhi domain bulat. Pemeriksaan ini menghubungkan bukti himpunan dengan pemodelan dan persamaan.
 
 #### 8. Indeks, posisi dan barisan berhingga
 
@@ -5561,31 +5654,49 @@ Nama yang berbeda tidak memaksa objek berbeda. Kalimat "ambil $a,b$ real" mengiz
 
 **Barisan** (*sequence*, Latin *sequi*, mengikuti) adalah objek berurutan. Secara tepat, sebuah barisan berhingga $x_1,\ldots,x_n$ memberikan satu nilai pada setiap posisi bulat dari 1 sampai $n$. Notasikan dengan tanda kurung $(x_1,\ldots,x_n)$ atau nyatakan jelas aturan indeksnya; berbeda dengan notasi himpunan yang mengabaikan posisi. Kadang indeks dimulai dari 0, sehingga $x_0,\ldots,x_n$ memiliki $n+1$ posisi, bukan $n$.
 
-Contoh aturan $a_j=3-(-1)^j$ untuk $j=0,1,2,3,4$. Dari $(-1)^0=1$, didapat $a_0=2$; pangkat ganjil memberi $a_1=4$; selanjutnya $(2,4,2,4,2)$. Indeks 0 dan 2 berbeda tetapi $a_0=a_2$. Himpunan nilainya hanya $\{2,4\}$; barisannya mempunyai lima posisi. Noncontoh sebuah barisan lengkap: hanya mengatakan "anggota 2 dan 4" tanpa urutan, panjang atau aturan posisi.
+Contoh aturan $a_j=3-(-1)^j$ untuk $j=0,1,2,3,4$. Dari $(-1)^0=1$, didapat $a_0=2$; pangkat ganjil memberi $a_1=4$; selanjutnya $(2,4,2,4,2)$. Indeks 0 dan 2 berbeda tetapi $a_0=a_2$. Himpunan nilainya hanya $\{2,4\}$; barisannya mempunyai lima posisi.
 
-Dalam polinomial, indeks menyimpan posisi koefisien. Tulis $p(t)=6t^4-3t^2+6t+8$. Bentuk lengkapnya $a_4t^4+a_3t^3+a_2t^2+a_1t+a_0$. Dengan membandingkan suku, $a_4=6$, $a_3=0$, $a_2=-3$, $a_1=6$, $a_0=8$. Barisan koefisien dalam urutan pangkat naik adalah $(8,6,-3,0,6)$. Suku pangkat tiga tidak tertulis bukan berarti posisinya tidak ada: koefisiennya nol. Jangan menghapus posisi nol jika barisan digunakan untuk merekonstruksi polinomial. Definisi derajat dan operasi polinomial akan diperdalam di Bab 3.1.
+Noncontoh sebuah barisan lengkap: hanya mengatakan "anggota 2 dan 4" tanpa urutan, panjang atau aturan posisi.
+
+Dalam polinomial, indeks menyimpan posisi koefisien. Tulis $p(t)=6t^4-3t^2+6t+8$. Bentuk lengkapnya $a_4t^4+a_3t^3+a_2t^2+a_1t+a_0$. Dengan membandingkan suku, $a_4=6$, $a_3=0$, $a_2=-3$, $a_1=6$, $a_0=8$. Barisan koefisien dalam urutan pangkat naik adalah $(8,6,-3,0,6)$.
+
+Suku pangkat tiga tidak tertulis bukan berarti posisinya tidak ada: koefisiennya nol. Jangan menghapus posisi nol jika barisan digunakan untuk merekonstruksi polinomial. Definisi derajat dan operasi polinomial akan diperdalam di Bab 3.1.
 
 #### 9. Notasi sebagai alat komunikasi, bukan dekorasi
 
 *Kredit:* R1, Interlude §5, hlm. 102. **Catatan edisi:** daftar isi cetak hlm. xiii mencantumkan §4 sebagai Notation, sedangkan tubuh edisi 1971 memiliki §4 Indices dan §5 Notation. Keduanya wajib dicakup; lihat [audit sumber](books/basic-math/COVERAGE.md).
 
-Notasi (*notation*, Latin *notatio* dari *notare*, mencatat) adalah kesepakatan tanda untuk mewakili makna. Pemilihan bentuk adalah konvensi dan desain komunikasi; akibat matematis mengikuti definisi dan aturan, bukan penampilan hurufnya. Umumnya gunakan huruf kecil $x,y,a,b$ untuk bilangan, kapital $P,Q$ untuk titik, $m,n$ untuk bulat, $f,g$ untuk fungsi (aturan penetapan keluaran; dibangun lengkap di unit 12). Dalam teks logika saya juga memakai $P,Q$ untuk proposisi. Ini boleh pada paragraf yang berbeda dengan deklarasi jelas, tetapi tidak boleh membingungkan dengan titik pada argumen yang sama.
+Notasi (*notation*, Latin *notatio* dari *notare*, mencatat) adalah kesepakatan tanda untuk mewakili makna. Pemilihan bentuk adalah konvensi dan desain komunikasi; akibat matematis mengikuti definisi dan aturan, bukan penampilan hurufnya.
+
+Umumnya gunakan huruf kecil $x,y,a,b$ untuk bilangan, kapital $P,Q$ untuk titik, $m,n$ untuk bulat, $f,g$ untuk fungsi (aturan penetapan keluaran; dibangun lengkap di unit 12). Dalam teks logika saya juga memakai $P,Q$ untuk proposisi.
+
+Ini boleh pada paragraf yang berbeda dengan deklarasi jelas, tetapi tidak boleh membingungkan dengan titik pada argumen yang sama.
 
 Contoh buruk: "Ambil $P$ salah satu titik pada segitiga, $P$ benar jika $m$ genap, dan $m(P)=m$." Kita tidak tahu apakah $P$ terakhir titik, sudut, atau proposisi; $m$ dipakai sebagai bilangan dan sebagai operasi ukur.
 
-Perbaikan: "Ambil titik $T$ pada segitiga, sudut $\alpha$ di sudut tertentu segitiga, dan bulat $n$. Misalkan $E(n)$ berarti $n$ genap. Nyatakan ukuran sudut $\alpha$ dengan $\mu(\alpha)$ dalam derajat." Jika yang dimaksud ukuran numerik sudut sama dengan $n$, nyatakan $\mu(\alpha)=n$. Sekarang label tidak tumpang tindih. Tidak ada keharusan semua penulis memilih huruf Yunani yang sama; yang wajib ialah konsistensi lokal, deklarasi yang jelas, dan kesepahaman pembaca.
+Perbaikan: "Ambil titik $T$ pada segitiga, sudut $\alpha$ di sudut tertentu segitiga, dan bulat $n$. Misalkan $E(n)$ berarti $n$ genap. Nyatakan ukuran sudut $\alpha$ dengan $\mu(\alpha)$ dalam derajat." Jika yang dimaksud ukuran numerik sudut sama dengan $n$, nyatakan $\mu(\alpha)=n$.
 
-Tata letak juga mempunyai fungsi. Pisahkan definisi, hipotesis, langkah dan hasil. Gunakan kelompok persamaan yang memperlihatkan operasi, bukan deretan simbol yang sukar ditelusuri. Jangan meringkas sehingga kehilangan domain atau lingkup kuantor. Bila notasi buku terlalu padat atau ambigu, tulis ulang dengan legenda sendiri; uji apakah maknanya tetap sama. Menemukan dan memperbaiki kesalahan adalah bagian belajar. Kamu bukan diwajibkan mempercayai simbol hanya karena tercetak.
+Sekarang label tidak tumpang tindih. Tidak ada keharusan semua penulis memilih huruf Yunani yang sama; yang wajib ialah konsistensi lokal, deklarasi yang jelas, dan kesepahaman pembaca.
+
+Tata letak juga mempunyai fungsi. Pisahkan definisi, hipotesis, langkah dan hasil. Gunakan kelompok persamaan yang memperlihatkan operasi, bukan deretan simbol yang sukar ditelusuri. Jangan meringkas sehingga kehilangan domain atau lingkup kuantor.
+
+Bila notasi buku terlalu padat atau ambigu, tulis ulang dengan legenda sendiri; uji apakah maknanya tetap sama. Menemukan dan memperbaiki kesalahan adalah bagian belajar. Kamu bukan diwajibkan mempercayai simbol hanya karena tercetak.
 
 #### 10. Konsolidasi simbol operasi dan relasi
 
 *Kredit utama:* [R2](REFERENCES.md#r2), §2.2 hlm. 48–55 (sebelum §2.3), bersama kredit definisi di [Bab 1.1](books/basic-math/ch01-01-language.md) dan prosedur [Bab 1.3 A–B](books/basic-math/ch01-03-equations.md). Bagian ini memenuhi jenis latihan notasi dan operasi R2 yang perlu dituntaskan sebelum bab real.
 
-Variabel dapat berubah nilainya dalam domain peninjauan; konstanta adalah suatu nilai tertentu yang dipertahankan tetap pada konteks. Sebuah kotak memiliki massa tetap $M$ yang belum diketahui. Mencari $M$ tidak membuat massa berubah; ia konstanta tak diketahui pada pengukuran itu. Sebaliknya $t$ yang mencatat beberapa waktu mungkin variabel. Nama huruf saja tidak menentukan peran. Istilah *binary operation* (biner, Latin *bini*, dua-dua) menunjuk operasi yang menggunakan dua masukan. Penjumlahan adalah operasi biner pada real; pembagian memerlukan pengecualian penyebut nol, sehingga tidak terdefinisi pada seluruh pasangan real.
+Variabel dapat berubah nilainya dalam domain peninjauan; konstanta adalah suatu nilai tertentu yang dipertahankan tetap pada konteks. Sebuah kotak memiliki massa tetap $M$ yang belum diketahui. Mencari $M$ tidak membuat massa berubah; ia konstanta tak diketahui pada pengukuran itu.
 
-Perkalian $7x$, $7\cdot x$, $7(x)$, $(7)(x)$, $x\cdot7$ menyatakan nilai sama pada real; bentuk terakhir memakai komutativitas. Bisa juga ditulis $7\times x$, meski dalam aljabar tanda $\times$ mudah tertukar dengan huruf $x$. Jumlah $a+b$ dan $b+a$ sama karena komutativitas. Selisih $a-b$ umumnya tidak sama dengan $b-a$. Pembagian $a/b$, $a\div b$, $\frac ab$ mempunyai syarat $b\ne0$; pada penulisan pembagian bersusun, pembagi di kiri, yang dibagi di kanan tanda pembagian. Jangan mengubah posisi tanpa alasan.
+Sebaliknya $t$ yang mencatat beberapa waktu mungkin variabel. Nama huruf saja tidak menentukan peran. Istilah *binary operation* (biner, Latin *bini*, dua-dua) menunjuk operasi yang menggunakan dua masukan. Penjumlahan adalah operasi biner pada real; pembagian memerlukan pengecualian penyebut nol, sehingga tidak terdefinisi pada seluruh pasangan real.
 
-Aturan prioritas membakukan cara membaca, bukan teorema bahwa semua operasi bebas ditukar. Kelompok paling dalam diselesaikan dahulu, garis pecahan mengelompokkan pembilang dan penyebut secara terpisah, kemudian pemangkatan (detail lanjut Bab 2.3), kali dan bagi pada tingkat sama dari kiri ke kanan, lalu tambah dan kurang dari kiri ke kanan. Tanda kurung biasa, siku, dan kurawal dapat digunakan untuk pengelompokan ekspresi jika konteksnya jelas; kurawal pada notasi himpunan berbeda perannya.
+Perkalian $7x$, $7\cdot x$, $7(x)$, $(7)(x)$, $x\cdot7$ menyatakan nilai sama pada real; bentuk terakhir memakai komutativitas. Bisa juga ditulis $7\times x$, meski dalam aljabar tanda $\times$ mudah tertukar dengan huruf $x$.
+
+Jumlah $a+b$ dan $b+a$ sama karena komutativitas. Selisih $a-b$ umumnya tidak sama dengan $b-a$. Pembagian $a/b$, $a\div b$, $\frac ab$ mempunyai syarat $b\ne0$; pada penulisan pembagian bersusun, pembagi di kiri, yang dibagi di kanan tanda pembagian. Jangan mengubah posisi tanpa alasan.
+
+Aturan prioritas membakukan cara membaca, bukan teorema bahwa semua operasi bebas ditukar. Kelompok paling dalam diselesaikan dahulu, garis pecahan mengelompokkan pembilang dan penyebut secara terpisah, kemudian pemangkatan (detail lanjut Bab 2.3), kali dan bagi pada tingkat sama dari kiri ke kanan, lalu tambah dan kurang dari kiri ke kanan.
+
+Tanda kurung biasa, siku, dan kurawal dapat digunakan untuk pengelompokan ekspresi jika konteksnya jelas; kurawal pada notasi himpunan berbeda perannya.
 
 Contoh lengkap:
 
@@ -5600,7 +5711,9 @@ Contoh lengkap:
 
 Penyebut akhir 6 bukan nol. Contoh lain, $48\div4\cdot3=(48\div4)\cdot3=36$; membaca $48\div(4\cdot3)$ memberi 4, tetapi ini ekspresi lain. $19-8+2=13$, bukan 9. Untuk desimal, $2.4(1.5+0.5)=4.8$; untuk pecahan, $2(3/4-1/6)+1/3=2(7/12)+1/3=3/2$. Nol pada faktor legal seperti $0(2+3)=0$, tetapi $0/0$ tidak didefinisikan.
 
-Jika diberikan formula hitungan, tugas evaluasi aritmetis tidak sama dengan membuktikan formula. Contoh: sebuah soal mengatakan banyak urutan tiga benda berbeda adalah $3\cdot2\cdot1$. Evaluasi menghasilkan 6. Soal lain memberikan model peluang $1-\frac{4\cdot3\cdot2}{4\cdot4\cdot4} = 1-\frac{24}{64}=\frac58$. Di sini formula diberikan, bukan diturunkan sebagai teori peluang. Peluang adalah ukuran numerik kejadian pada model acak, kata *probability* dari keluarga *probable/probare* (lihat *proof*); pengetahuan tentang formula sebenarnya membutuhkan asumsi model. Jangan mengira setiap pecahan dari hitungan adalah peluang yang sah tanpa model.
+Jika diberikan formula hitungan, tugas evaluasi aritmetis tidak sama dengan membuktikan formula. Contoh: sebuah soal mengatakan banyak urutan tiga benda berbeda adalah $3\cdot2\cdot1$. Evaluasi menghasilkan 6. Soal lain memberikan model peluang $1-\frac{4\cdot3\cdot2}{4\cdot4\cdot4} = 1-\frac{24}{64}=\frac58$.
+
+Di sini formula diberikan, bukan diturunkan sebagai teori peluang. Peluang adalah ukuran numerik kejadian pada model acak, kata *probability* dari keluarga *probable/probare* (lihat *proof*); pengetahuan tentang formula sebenarnya membutuhkan asumsi model. Jangan mengira setiap pecahan dari hitungan adalah peluang yang sah tanpa model.
 
 #### 11. Latihan bertingkat
 
@@ -5745,7 +5858,9 @@ Nilai latihan evaluasi: setiap nomor dua poin (1 untuk konsep, 1 untuk alasan at
 
 #### 14. Ringkasan dan jejak sumber
 
-Bab ini mencakup lima bagian Interlude R1 (cara membaca; logika; himpunan; indeks; notasi), dan melengkapi R2 §2.2 bersama Bab 1.1 serta 1.3 A–B. Kamu kini bisa menyatakan kapan pernyataan lengkap, memberi alasan umum, membuat penyangkal, memisahkan objek dari ukurannya, mempertahankan domain, membuktikan dua inklusi, dan membaca data berindeks. Kita tidak mengklaim telah membangun fondasi aksiomatik teori himpunan, teori urutan real atau kalkulus. Sesudah memahami arti syarat dan bukti, berikutnya kita belajar sistem bilangan real secara lebih terstruktur.
+Bab ini mencakup lima bagian Interlude R1 (cara membaca; logika; himpunan; indeks; notasi), dan melengkapi R2 §2.2 bersama Bab 1.1 serta 1.3 A–B. Kamu kini bisa menyatakan kapan pernyataan lengkap, memberi alasan umum, membuat penyangkal, memisahkan objek dari ukurannya, mempertahankan domain, membuktikan dua inklusi, dan membaca data berindeks.
+
+Kita tidak mengklaim telah membangun fondasi aksiomatik teori himpunan, teori urutan real atau kalkulus. Sesudah memahami arti syarat dan bukti, berikutnya kita belajar sistem bilangan real secara lebih terstruktur.
 
 - [R1](REFERENCES.md#r1), Serge Lang, *Basic Mathematics*, Addison-Wesley, 1971. Seluruh Interlude §§1–5: hlm. 93–102, dengan batas §1 hlm. 94 sebelum §2, §3 hlm. 99–100 sebelum §4, §4 hlm. 100–101 dan §5 hlm. 102. Materi diperiksa dari teks, bukan hanya TOC.
 - [R2](REFERENCES.md#r2), Ellis–Burzynski, *Elementary Algebra*, Connexions revisi 2009 (PDF 2010), §2.2 hlm. 48–55 sampai sebelum §2.3. Kredit teknik dan cakupan aritmetika serta notasi. Semua latihan bab ini disusun baru.
@@ -5753,7 +5868,9 @@ Bab ini mencakup lima bagian Interlude R1 (cara membaca; logika; himpunan; indek
 
 ### Bab 2.1 A — Bilangan real, garis bilangan, urutan dan nilai mutlak
 
-Pada tahap awal kita menghitung benda. Setelah itu kita mengenal nol, utang, pecahan, dan panjang yang tidak dapat dinyatakan sebagai hasil bagi dua bilangan bulat. Sekarang kita satukan semua bilangan tersebut ke dalam satu sistem: bilangan real. Kita akan belajar membedakan posisi dari jarak, tanda dari operasi, serta pengertian "lebih besar" dari pengertian "lebih besar magnitudonya".
+Pada tahap awal kita menghitung benda. Setelah itu kita mengenal nol, utang, pecahan, dan panjang yang tidak dapat dinyatakan sebagai hasil bagi dua bilangan bulat. Sekarang kita satukan semua bilangan tersebut ke dalam satu sistem: bilangan real.
+
+Kita akan belajar membedakan posisi dari jarak, tanda dari operasi, serta pengertian "lebih besar" dari pengertian "lebih besar magnitudonya".
 
 Ini bagian A dari Bab 2.1. Bagian B nanti menata sifat operasi real secara sistematis, membuktikan aturan aritmetika bertanda, dan mempraktikkannya. Jangan melompat ke pertidaksamaan sampai dapat membaca arah dan syarat pada bab ini.
 
@@ -5763,11 +5880,17 @@ Ini bagian A dari Bab 2.1. Bagian B nanti menata sifat operasi real secara siste
 
 #### 1. Dari hitungan diskret menuju garis kontinu
 
-Ambil sebuah batang ideal, dan bayangkan kamu dapat meletakkan tanda pada sembarang tempat sepanjang batang. Kita memilih satu titik sebagai 0. Di sebelah kanan, pilih titik lain sebagai 1. Kini jarak antara 0 dan 1 menjadi satu satuan. Perpanjang garis ke kiri dan kanan tanpa batas. Seluruh bilangan bulat mempunyai posisi, tetapi antara 0 dan 1 juga ada $1/2$, $1/3$, $3/4$, dan banyak posisi lain. Apakah pecahan sudah cukup untuk mengisi semuanya?
+Ambil sebuah batang ideal, dan bayangkan kamu dapat meletakkan tanda pada sembarang tempat sepanjang batang. Kita memilih satu titik sebagai 0. Di sebelah kanan, pilih titik lain sebagai 1. Kini jarak antara 0 dan 1 menjadi satu satuan.
 
-Buat secara matematis sebuah persegi dengan panjang sisi 1. Diagonalnya menurut Pythagoras memiliki panjang $\sqrt2$. Kita telah membuktikan pada Bab 0.3 bahwa tidak ada pasangan bilangan bulat $m,n$ dengan $n\ne0$ sehingga $(m/n)^2=2$. Dengan menerima keberadaan akar kuadrat positif dari 2 di sistem real, kita menemukan bahwa garis bilangan memerlukan lebih dari bilangan rasional. Pythagoras dibuktikan lengkap nanti di unit geometri; contoh ini hanya motivasi geometri untuk sistem bilangan.
+Perpanjang garis ke kiri dan kanan tanpa batas. Seluruh bilangan bulat mempunyai posisi, tetapi antara 0 dan 1 juga ada $1/2$, $1/3$, $3/4$, dan banyak posisi lain. Apakah pecahan sudah cukup untuk mengisi semuanya?
 
-Kata **real** berasal dari Latin *realis*, terkait *res*, sesuatu atau benda. Nama ini tidak menyatakan bahwa jenis bilangan lain palsu atau bahwa bilangan real sama dengan benda fisik. Kelak ada pula bilangan kompleks, yang juga objek matematis sah. Dalam bab ini "real" adalah nama sistem bilangan dengan representasi pada garis, operasi, urutan dan sifat kelengkapan. Secara pedagogis kita menerima sistem tersebut dahulu, lalu menelaah sifatnya. Konstruksi rigor melalui kelas aproksimasi atau potongan rasional dan pembuktian kelengkapan tidak dilakukan di bagian ini; pada tahap kalkulus kita akan memakai properti kelengkapan secara eksplisit.
+Buat secara matematis sebuah persegi dengan panjang sisi 1. Diagonalnya menurut Pythagoras memiliki panjang $\sqrt2$. Kita telah membuktikan pada Bab 0.3 bahwa tidak ada pasangan bilangan bulat $m,n$ dengan $n\ne0$ sehingga $(m/n)^2=2$.
+
+Dengan menerima keberadaan akar kuadrat positif dari 2 di sistem real, kita menemukan bahwa garis bilangan memerlukan lebih dari bilangan rasional. Pythagoras dibuktikan lengkap nanti di unit geometri; contoh ini hanya motivasi geometri untuk sistem bilangan.
+
+Kata **real** berasal dari Latin *realis*, terkait *res*, sesuatu atau benda. Nama ini tidak menyatakan bahwa jenis bilangan lain palsu atau bahwa bilangan real sama dengan benda fisik. Kelak ada pula bilangan kompleks, yang juga objek matematis sah.
+
+Dalam bab ini "real" adalah nama sistem bilangan dengan representasi pada garis, operasi, urutan dan sifat kelengkapan. Secara pedagogis kita menerima sistem tersebut dahulu, lalu menelaah sifatnya. Konstruksi rigor melalui kelas aproksimasi atau potongan rasional dan pembuktian kelengkapan tidak dilakukan di bagian ini; pada tahap kalkulus kita akan memakai properti kelengkapan secara eksplisit.
 
 Ada dua cara berintuisi tentang $\mathbb R$:
 
@@ -5790,7 +5913,9 @@ Kedua model itu perlu teori lanjut untuk membuktikan ekuivalensinya. Pada tahap 
 | Satuan (unit) | Lihat pembahasan satuan Bab 1.3 B | Panjang acuan positif yang menyatakan satu langkah. |
 | Interval | Latin *intervallum*, ruang di antara | Kumpulan real yang mencakup seluruh bilangan di antara batas yang ditentukan. |
 
-Sediakan kertas atau buku catatan. Buat garis mendatar panjang dengan panah di kedua ujung. Panah tidak merupakan titik terakhir; itu penanda bahwa garis dapat diteruskan. Pilih satu titik relatif di tengah kertas dan beri label 0. Pilih panjang satu unit (misalnya 2 cm pada kertas). Mulai dari 0, beri tanda pada jarak sama ke kanan, lalu ke kiri. Jangan mengubah skala ketika menggambar bilangan negatif.
+Sediakan kertas atau buku catatan. Buat garis mendatar panjang dengan panah di kedua ujung. Panah tidak merupakan titik terakhir; itu penanda bahwa garis dapat diteruskan. Pilih satu titik relatif di tengah kertas dan beri label 0.
+
+Pilih panjang satu unit (misalnya 2 cm pada kertas). Mulai dari 0, beri tanda pada jarak sama ke kanan, lalu ke kiri. Jangan mengubah skala ketika menggambar bilangan negatif.
 
 ```text
 ←───┬────┬────┬────┬────┬────┬────┬───→
@@ -5801,7 +5926,9 @@ Sediakan kertas atau buku catatan. Buat garis mendatar panjang dengan panah di k
 
 Garis gambar di kertas bukan garis matematis lengkap. Ketebalan pensil, ujung halaman, dan ketepatan penggaris adalah keterbatasan representasi. Garis ideal memiliki titik untuk semua bilangan real, bukan hanya tanda pada bilangan bulat. Ketelitian gambar memberi perkiraan posisi; angka koordinat memberi makna tepat jika dinyatakan.
 
-Misalnya letakkan $7/4=1.75$ di tiga perempat langkah dari 1 menuju 2. $-5/4=-1.25$ berada seperempat langkah ke kiri dari $-1$. Untuk $\sqrt2$ kita tahu $1^2<2<2^2$; karena kuadrat bilangan nonnegatif meningkat terhadap urutan (bukti diberikan di bawah), $\sqrt2$ berada antara 1 dan 2, sekitar 1.414. Pada gambar kasar ia diletakkan di sekitar 1.4, tetapi koordinatnya tetap $\sqrt2$, bukan 1.4 tepat.
+Misalnya letakkan $7/4=1.75$ di tiga perempat langkah dari 1 menuju 2. $-5/4=-1.25$ berada seperempat langkah ke kiri dari $-1$. Untuk $\sqrt2$ kita tahu $1^2<2<2^2$; karena kuadrat bilangan nonnegatif meningkat terhadap urutan (bukti diberikan di bawah), $\sqrt2$ berada antara 1 dan 2, sekitar 1.414.
+
+Pada gambar kasar ia diletakkan di sekitar 1.4, tetapi koordinatnya tetap $\sqrt2$, bukan 1.4 tepat.
 
 **Koordinat dan titik berbeda:** garis pada kertas dapat digeser atau diperbesar; kita masih menggunakan bilangan koordinat yang sama selama titik asal, orientasi dan satuan pada representasi ditransformasikan bersama. Bila hanya satuan acuan yang diganti, nilai koordinat suatu titik fisik bisa berubah. Jadi koordinat mengandung pilihan sistem. Contoh: posisi 3 meter dari titik asal juga 300 cm bila satuan acuannya sentimeter. Benda tidak berpindah ketika satuan diganti.
 
@@ -5820,7 +5947,9 @@ Kita sudah belajar bahwa himpunan adalah koleksi yang ditentukan oleh anggotanya
 | $\mathbb R\setminus\mathbb Q$ | Bilangan irasional (irrational, awalan penyangkalan pada rational) | Real yang tidak rasional |
 | $\mathbb R$ | Bilangan real | Semua koordinat real pada garis bilangan ideal |
 
-Lang dan Ellis memakai konvensi yang berbeda untuk 0 pada bilangan asli. Pada bagian latihan ini gunakan $\mathbb N_+$ secara eksplisit jika mulai dari 1 dan $\mathbb N_0$ jika memasukkan 0. Dalam pola Ellis, $\mathbb N=\mathbb N_+$ dan $W=\mathbb N_0$. Bab 0.1 telah menjelaskan bahwa konvensi Lang memasukkan 0. Ketika membaca sumber lain, periksa deklarasi penulisnya. Tidak ada perselisihan tentang bilangan 0 itu sendiri, hanya nama kumpulannya.
+Lang dan Ellis memakai konvensi yang berbeda untuk 0 pada bilangan asli. Pada bagian latihan ini gunakan $\mathbb N_+$ secara eksplisit jika mulai dari 1 dan $\mathbb N_0$ jika memasukkan 0. Dalam pola Ellis, $\mathbb N=\mathbb N_+$ dan $W=\mathbb N_0$.
+
+Bab 0.1 telah menjelaskan bahwa konvensi Lang memasukkan 0. Ketika membaca sumber lain, periksa deklarasi penulisnya. Tidak ada perselisihan tentang bilangan 0 itu sendiri, hanya nama kumpulannya.
 
 Notasi $\mathbb Z$ adalah konvensi bilangan bulat, $\mathbb Q$ konvensi bilangan rasional. Garis miring terbalik dalam $\mathbb R\setminus\mathbb Q$ berarti selisih himpunan: semua yang ada di kiri tetapi tidak di kanan, bukan pembagian aritmetis. Sebagian buku menggunakan $Ir$ untuk irasional. Maka hierarkinya:
 
@@ -5843,15 +5972,23 @@ Klasifikasikan beberapa nilai:
 | $\sqrt2$ | akar positif dari 2 | Irasional, real |
 | $7/0$ | tidak terdefinisi | Tidak satu pun; penulisan ini bukan nilai real. |
 
-Perhatikan bahwa "pecahan" juga dapat dipakai untuk menyebut ekspresi $m/n$. Bilangan bulat tidak berhenti menjadi bulat jika ditulis sebagai pecahan. Semua bulat adalah rasional karena untuk setiap $n\in\mathbb Z$, kita punya $n=n/1$ dengan penyebut nonnol. Konversnya salah: $5/3$ tidak bulat. Bisa dua rasional bukan bulat menghasilkan bulat? Tentu, $2/7+5/7=1$. Tidak ada bilangan yang sekaligus rasional dan irasional, sebab irasional didefinisikan sebagai real bukan rasional. Setiap real masuk tepat salah satu dari dua kategori ini. Noncontoh irasional: $0.123123123\ldots$ mempunyai blok berulang, sehingga rasional meskipun tidak berhenti.
+Perhatikan bahwa "pecahan" juga dapat dipakai untuk menyebut ekspresi $m/n$. Bilangan bulat tidak berhenti menjadi bulat jika ditulis sebagai pecahan. Semua bulat adalah rasional karena untuk setiap $n\in\mathbb Z$, kita punya $n=n/1$ dengan penyebut nonnol.
+
+Konversnya salah: $5/3$ tidak bulat. Bisa dua rasional bukan bulat menghasilkan bulat? Tentu, $2/7+5/7=1$. Tidak ada bilangan yang sekaligus rasional dan irasional, sebab irasional didefinisikan sebagai real bukan rasional.
+
+Setiap real masuk tepat salah satu dari dua kategori ini. Noncontoh irasional: $0.123123123\ldots$ mempunyai blok berulang, sehingga rasional meskipun tidak berhenti.
 
 ##### Mengapa pembagian nol bukan bilangan kategori lain?
 
-Definisi hasil bagi $a/b$ mencari satu bilangan $q$ sehingga $bq=a$, dengan $b\ne0$. Jika $b=0$ dan $a\ne0$, persamaan $0q=a$ tidak memiliki solusi karena $0q=0$. Jika $a=0$ juga, setiap real memenuhi $0q=0$, sehingga tidak menentukan satu hasil bagi tertentu. Dalam kedua kasus $a/0$ tidak terdefinisi sebagai operasi real. $0/0$ bukan simbol untuk bilangan tak hingga, bukan bilangan irasional, dan tidak mempunyai nilai sah. Ungkapan bentuk tak tentu dalam kalkulus akan dibedakan dari evaluasi literal $0/0$.
+Definisi hasil bagi $a/b$ mencari satu bilangan $q$ sehingga $bq=a$, dengan $b\ne0$. Jika $b=0$ dan $a\ne0$, persamaan $0q=a$ tidak memiliki solusi karena $0q=0$. Jika $a=0$ juga, setiap real memenuhi $0q=0$, sehingga tidak menentukan satu hasil bagi tertentu.
+
+Dalam kedua kasus $a/0$ tidak terdefinisi sebagai operasi real. $0/0$ bukan simbol untuk bilangan tak hingga, bukan bilangan irasional, dan tidak mempunyai nilai sah. Ungkapan bentuk tak tentu dalam kalkulus akan dibedakan dari evaluasi literal $0/0$.
 
 ##### Desimal dan kelas rasional
 
-Bab 0.3 membuktikan bahwa pecahan tereduksi mempunyai desimal berhenti tepat ketika penyebutnya hanya mempunyai faktor prima 2 dan 5. Untuk desimal tak berhenti, pembagian bersusun pada pecahan rasional hanya memiliki sejumlah sisa yang terbatas; jika tidak berakhir, sisa berulang dan digit setelahnya juga berulang periodik. Sebaliknya, bila desimal akhirnya berulang, penggeseran dengan pangkat 10 mengurangi ekor yang sama dan menghasilkan persamaan yang mengungkapkannya sebagai pecahan.
+Bab 0.3 membuktikan bahwa pecahan tereduksi mempunyai desimal berhenti tepat ketika penyebutnya hanya mempunyai faktor prima 2 dan 5. Untuk desimal tak berhenti, pembagian bersusun pada pecahan rasional hanya memiliki sejumlah sisa yang terbatas; jika tidak berakhir, sisa berulang dan digit setelahnya juga berulang periodik.
+
+Sebaliknya, bila desimal akhirnya berulang, penggeseran dengan pangkat 10 mengurangi ekor yang sama dan menghasilkan persamaan yang mengungkapkannya sebagai pecahan.
 
 Contoh baru, $u=0.1\overline{36}=0.1363636\ldots$. Kalikan 10 untuk membawa blok berulang ke depan, lalu 100 lagi untuk menyelaraskan ekor:
 
@@ -5863,7 +6000,11 @@ Contoh baru, $u=0.1\overline{36}=0.1363636\ldots$. Kalikan 10 untuk membawa blok
 \end{aligned}
 ```
 
-Kita memakai manipulasi desimal berulang yang dibenarkan Bab 0.3. Desimal tak berhenti dan tidak akhirnya periodik menyatakan irasional. Sebagai contoh konstruksi, tulis $0.101001000100001\ldots$ dengan satu angka 1 dipisahkan deret nol yang panjangnya makin besar. Jika ada periode digit dengan panjang tetap yang berlaku akhirnya, dan blok itu mengandung 1, maka tak mungkin muncul ruas nol yang makin panjang tanpa batas. Jika blok tidak mengandung 1, sesudah suatu posisi semua digit nol, berlawanan dengan konstruksi. Jadi tidak akhirnya periodik. Akar 2 adalah irasional dengan alasan yang berbeda (bukti paritas); $\pi$ juga irasional, tetapi teorema irasionalitas $\pi$ tidak dibuktikan di bab ini. Jangan memakai beberapa angka desimal pertama untuk membuktikannya.
+Kita memakai manipulasi desimal berulang yang dibenarkan Bab 0.3. Desimal tak berhenti dan tidak akhirnya periodik menyatakan irasional. Sebagai contoh konstruksi, tulis $0.101001000100001\ldots$ dengan satu angka 1 dipisahkan deret nol yang panjangnya makin besar.
+
+Jika ada periode digit dengan panjang tetap yang berlaku akhirnya, dan blok itu mengandung 1, maka tak mungkin muncul ruas nol yang makin panjang tanpa batas. Jika blok tidak mengandung 1, sesudah suatu posisi semua digit nol, berlawanan dengan konstruksi.
+
+Jadi tidak akhirnya periodik. Akar 2 adalah irasional dengan alasan yang berbeda (bukti paritas); $\pi$ juga irasional, tetapi teorema irasionalitas $\pi$ tidak dibuktikan di bab ini. Jangan memakai beberapa angka desimal pertama untuk membuktikannya.
 
 #### 4. Urutan, tanda, dan sifat kepositifan
 
@@ -5876,7 +6017,9 @@ Dalam representasi standar, bilangan di kanan nol positif, di kiri nol negatif. 
 - Jika $a,b$ positif, maka $a+b$ dan $ab$ positif.
 - Untuk setiap real $a$, tepat satu berlaku: $a=0$, $a$ positif, atau $-a$ positif.
 
-Ini adalah sifat dasar (diasumsikan pada tahap ini), dipadukan dengan hukum operasi real yang diperkenalkan pada Bab 1.2. Kita akan menyusun kembali hukum operasi dalam 2.1 B. Definisikan $a>b$ jika $a-b$ positif. Simetrisnya $a<b$ berarti $b>a$. $a\ge b$ berarti $a>b$ atau $a=b$. Secara geometris, $a>b$ berarti posisi $a$ lebih ke kanan daripada $b$. Tanda $>$ bukan berarti jarak lebih jauh dari nol: $-1>-6$ meskipun $-6$ lebih jauh dari nol.
+Ini adalah sifat dasar (diasumsikan pada tahap ini), dipadukan dengan hukum operasi real yang diperkenalkan pada Bab 1.2. Kita akan menyusun kembali hukum operasi dalam 2.1 B. Definisikan $a>b$ jika $a-b$ positif. Simetrisnya $a<b$ berarti $b>a$. $a\ge b$ berarti $a>b$ atau $a=b$.
+
+Secara geometris, $a>b$ berarti posisi $a$ lebih ke kanan daripada $b$. Tanda $>$ bukan berarti jarak lebih jauh dari nol: $-1>-6$ meskipun $-6$ lebih jauh dari nol.
 
 ##### Apa yang dapat kita turunkan dari sifat tersebut?
 
@@ -5900,15 +6043,23 @@ Jika $a>b$, maka selisih tetap positif, jadi $a+k>b+k$. Arah terbalik juga berla
 
 ##### Tidak ada real terbesar atau terkecil
 
-Untuk setiap $x\in\mathbb R$, $x+1>x$ karena $(x+1)-x=1>0$. Demikian pula $x-1<x$. Jadi real tidak memiliki anggota terbesar maupun terkecil. Bilangan bulat juga demikian, karena $x\pm1$ tetap bulat. Positif tidak memiliki maksimum; negatif tidak memiliki minimum. Bilangan cacah mempunyai minimum 0; bilangan asli positif minimum 1. Berbeda dengan koleksi tak terbatas, kumpulan bulat dua digit memiliki maksimum 99. Selalu sebut domain sebelum mengklaim maksimum atau minimum (Latin *maximus* terbesar dan *minimus* terkecil).
+Untuk setiap $x\in\mathbb R$, $x+1>x$ karena $(x+1)-x=1>0$. Demikian pula $x-1<x$. Jadi real tidak memiliki anggota terbesar maupun terkecil. Bilangan bulat juga demikian, karena $x\pm1$ tetap bulat. Positif tidak memiliki maksimum; negatif tidak memiliki minimum.
 
-Antara dua bilangan real $a<b$ juga selalu ada satu real $m=(a+b)/2$: $m-a=(b-a)/2>0$ dan $b-m=(b-a)/2>0$ karena penyebut 2 positif, inversnya positif (jika $1/2$ negatif, $-1/2$ positif dan $2(-1/2)=-1>0$, kontradiksi). Dengan mengulangi pemilihan titik tengah, kita mendapat tak berhingga banyak titik antara $a$ dan $b$. Khusus antara 0 dan 1, misalnya $1/2,1/4,1/8,\ldots$ berbeda satu sama lain dan semua berada di dalam. Ini menjelaskan kerapatan posisi, bukan bukti bahwa real memiliki kardinalitas tertentu. Teori ukuran himpunan tak berhingga yang berbeda dengan bilangan bulat tidak diperlukan untuk memahami garis ini.
+Bilangan cacah mempunyai minimum 0; bilangan asli positif minimum 1. Berbeda dengan koleksi tak terbatas, kumpulan bulat dua digit memiliki maksimum 99. Selalu sebut domain sebelum mengklaim maksimum atau minimum (Latin *maximus* terbesar dan *minimus* terkecil).
+
+Antara dua bilangan real $a<b$ juga selalu ada satu real $m=(a+b)/2$: $m-a=(b-a)/2>0$ dan $b-m=(b-a)/2>0$ karena penyebut 2 positif, inversnya positif (jika $1/2$ negatif, $-1/2$ positif dan $2(-1/2)=-1>0$, kontradiksi).
+
+Dengan mengulangi pemilihan titik tengah, kita mendapat tak berhingga banyak titik antara $a$ dan $b$. Khusus antara 0 dan 1, misalnya $1/2,1/4,1/8,\ldots$ berbeda satu sama lain dan semua berada di dalam. Ini menjelaskan kerapatan posisi, bukan bukti bahwa real memiliki kardinalitas tertentu.
+
+Teori ukuran himpunan tak berhingga yang berbeda dengan bilangan bulat tidak diperlukan untuk memahami garis ini.
 
 #### 5. Menggambar himpunan bilangan: diskret versus interval
 
 *Kredit:* R2 §2.3.9–2.3.12, hlm. 59–63. Terminologi interval diperkenalkan pada bagian 2 dan akan diterapkan untuk solusi pertidaksamaan Bab 2.2.
 
-Diskret (*discrete*, keluarga Latin *discretus*, terpisah) dalam pembahasan garis berarti titik-titik tertentu tanpa mengikutsertakan seluruh posisi di antaranya. Kontinu (*continuous*, Latin *continuus*, berkesinambungan) menggambarkan bagian garis tanpa lompatan di dalam interval. Ini gambaran intuitif, bukan definisi formal kontinuitas fungsi yang akan dipelajari di Calculus I.
+Diskret (*discrete*, keluarga Latin *discretus*, terpisah) dalam pembahasan garis berarti titik-titik tertentu tanpa mengikutsertakan seluruh posisi di antaranya. Kontinu (*continuous*, Latin *continuus*, berkesinambungan) menggambarkan bagian garis tanpa lompatan di dalam interval.
+
+Ini gambaran intuitif, bukan definisi formal kontinuitas fungsi yang akan dipelajari di Calculus I.
 
 Pertimbangkan kondisi $-2\le x<3$. Ini disebut pertidaksamaan majemuk (compound inequality), sebab menyatakan dua syarat sekaligus: $x\ge-2$ dan $x<3$. Jika domain bulat, objek yang memenuhi adalah $-2,-1,0,1,2$. Jika domain cacah, $0,1,2$. Jika domain asli positif, $1,2$. Jika domain real, ada tak berhingga titik; gunakan interval.
 
@@ -5930,7 +6081,11 @@ Domain R:   ●═════════════════════�
            -2   -1    0    1    2    3
 ```
 
-Dua gambar mewakili kondisi yang sama pada domain berbeda. Grafik pertama tidak mengarsir ruang di antara titik karena misalnya $-1.5$ bukan bulat. Dalam gambar kedua batas kanan 3 kosong, bukan berarti 3 dihapus dari seluruh garis real, hanya tidak anggota subset tertentu. Untuk kondisi $x<3$ tanpa batas kiri, gunakan $(-\infty,3)$; tanda $\infty$ (infinity, Latin *infinitas*, tanpa batas) melukiskan tak berbatas, bukan suatu bilangan real yang dapat dimasukkan sebagai titik. Pada $a=b$ interval $[a,a]=\{a\}$; $(a,a)$ kosong. Bila $a>b$, syarat maju $a\le x\le b$ mustahil, jadi koleksi kosong, bukan interval negatif. Panjang interval tidak sama dengan nilai batas.
+Dua gambar mewakili kondisi yang sama pada domain berbeda. Grafik pertama tidak mengarsir ruang di antara titik karena misalnya $-1.5$ bukan bulat. Dalam gambar kedua batas kanan 3 kosong, bukan berarti 3 dihapus dari seluruh garis real, hanya tidak anggota subset tertentu.
+
+Untuk kondisi $x<3$ tanpa batas kiri, gunakan $(-\infty,3)$; tanda $\infty$ (infinity, Latin *infinitas*, tanpa batas) melukiskan tak berbatas, bukan suatu bilangan real yang dapat dimasukkan sebagai titik. Pada $a=b$ interval $[a,a]=\{a\}$; $(a,a)$ kosong.
+
+Bila $a>b$, syarat maju $a\le x\le b$ mustahil, jadi koleksi kosong, bukan interval negatif. Panjang interval tidak sama dengan nilai batas.
 
 Untuk pernyataan $x>2$ dan $x<-3$, tidak ada anggota real. Jika keduanya benar, transitivitas memaksa $2<-3$, yang salah. Bila kondisi yang sama disambungkan dengan "atau", ada banyak solusi di kedua sisi. Perhatikan bahasa logika, tidak sekadar garis.
 
@@ -5943,7 +6098,9 @@ Simbol plus dan minus sering membuat bingung karena masing-masing memiliki dua p
 - Di depan satu bilangan atau ekspresi, tanda mempunyai satu operand (*unary*, satu masukan; keluarga Latin *unus* satu). $+5$ berarti 5, sedangkan $-(a)$ menunjuk lawan dari nilai $a$.
 - Di antara dua ekspresi, plus atau minus adalah operasi dua operand (biner). $u+v$ berarti jumlah dan $u-v$ berarti selisih.
 
-Untuk bilangan numerik dengan besar positif seperti 5, $-5$ dibaca “negatif lima”, $+5$ “positif lima”; tanda plus dapat ditinggalkan sehingga $5$ berarti angka positif. Pada $9-5$, bacakan “sembilan dikurangi lima”. Pada $9-(-5)$, bacakan “sembilan dikurangi negatif lima”. Pada $-3+(-8)$, bacakan “negatif tiga ditambah negatif delapan”. Pembacaan ini menolong membedakan operasi dari penanda nilai.
+Untuk bilangan numerik dengan besar positif seperti 5, $-5$ dibaca “negatif lima”, $+5$ “positif lima”; tanda plus dapat ditinggalkan sehingga $5$ berarti angka positif. Pada $9-5$, bacakan “sembilan dikurangi lima”. Pada $9-(-5)$, bacakan “sembilan dikurangi negatif lima”.
+
+Pada $-3+(-8)$, bacakan “negatif tiga ditambah negatif delapan”. Pembacaan ini menolong membedakan operasi dari penanda nilai.
 
 Khusus simbol $-a$ dengan $a$ variabel, jangan menyebutnya pasti bilangan negatif. Kita belum mengetahui tanda $a$. Jika $a=4$, maka $-a=-4$ negatif. Jika $a=-4$, maka $-a=4$ positif. Jika $a=0$, $-a=0$. Tanda unary minus adalah operasi mengambil lawan, bukan instruksi menjadikan semua nilai negatif.
 
@@ -5959,9 +6116,13 @@ Mengapa $-(-a)=a$ bukan sekadar aturan "minus ketemu minus jadi plus"? Invers ad
 
 Khusus $-a$, karena $(-a)+a=0$, maka $a$ adalah invers aditifnya yang unik. Di sisi lain menurut definisi invers dari $-a$ adalah $-(-a)$. Jadi $-(-a)=a$. Bukan aturan perkalian tanda, melainkan penerapan invers dua kali.
 
-Contoh bentuk bertingkat: $-\{-[-(-12)]\}$. Mulai terdalam: $-(-12)=12$, lalu $-[12]=-12$, kemudian $-\{-12\}=12$. Empat tanda unary di depan 12 menghasilkan 12. Namun jika tanda-tandanya bukan semua unary, kamu harus mengikuti struktur operasi. Misalnya $7-(-5)-(-4)$ adalah dua pengurangan, yang dapat ditulis $7+5+4=16$, sebab setiap pengurangan didefinisikan sebagai penjumlahan lawan: $a-b=a+(-b)$. Jangan "mencoret" dua tanda yang berjauhan tanpa memeriksa struktur.
+Contoh bentuk bertingkat: $-\{-[-(-12)]\}$. Mulai terdalam: $-(-12)=12$, lalu $-[12]=-12$, kemudian $-\{-12\}=12$. Empat tanda unary di depan 12 menghasilkan 12. Namun jika tanda-tandanya bukan semua unary, kamu harus mengikuti struktur operasi.
 
-Pada konteks fisik, tanda merupakan pilihan model. Pilih permukaan air sebagai nol dan arah atas positif. Posisi penyelam 3 meter di bawah air adalah $-3$ m; posisi 3 meter di atas permukaan adalah $+3$ m. Kedua magnitudo (magnitude, dari Latin *magnitudo*, kebesaran) sama, posisi berbeda. Bila arah acuan dibalik, koordinat berubah tanda tetapi jaraknya tetap. Tidak semua angka fisik dapat negatif; panjang yang didefinisikan sebagai jarak tidak negatif, tetapi koordinat bertanda atau perubahan panjang bisa negatif.
+Misalnya $7-(-5)-(-4)$ adalah dua pengurangan, yang dapat ditulis $7+5+4=16$, sebab setiap pengurangan didefinisikan sebagai penjumlahan lawan: $a-b=a+(-b)$. Jangan "mencoret" dua tanda yang berjauhan tanpa memeriksa struktur.
+
+Pada konteks fisik, tanda merupakan pilihan model. Pilih permukaan air sebagai nol dan arah atas positif. Posisi penyelam 3 meter di bawah air adalah $-3$ m; posisi 3 meter di atas permukaan adalah $+3$ m. Kedua magnitudo (magnitude, dari Latin *magnitudo*, kebesaran) sama, posisi berbeda.
+
+Bila arah acuan dibalik, koordinat berubah tanda tetapi jaraknya tetap. Tidak semua angka fisik dapat negatif; panjang yang didefinisikan sebagai jarak tidak negatif, tetapi koordinat bertanda atau perubahan panjang bisa negatif.
 
 #### 7. Nilai mutlak: jarak tanpa arah
 
@@ -5996,13 +6157,17 @@ Pertama $|a|=0$ jika dan hanya jika $a=0$. Jika $a=0$, definisi memberi 0. Jika 
 
 Kedua $|-a|=|a|$. Untuk $a>0$, $-a<0$, sehingga $|-a|=-(-a)=a=|a|$. Untuk $a<0$, $-a>0$, sehingga $|-a|=-a=|a|$. Jika nol, kedua sisi nol. Maka $|a-b|=|b-a|$ karena $b-a=-(a-b)$ dan sifat tadi berlaku pada seluruh real.
 
-Ketiga $|ab|=|a||b|$. Jika salah satu nol, kedua sisi nol. Jika keduanya positif, hasil kali positif dan $|ab|=ab=|a||b|$. Jika keduanya negatif, $( -a)(-b)=ab$ positif, jadi $|ab|=ab=(-a)(-b)$. Jika $a>0,b<0$, hasil kali negatif: $a(-b)>0$ dan $ab=-a(-b)<0$, sehingga $|ab|=a(-b)=|a||b|$. Kasus $a<0,b>0$ diperoleh dengan menukar faktor karena komutatif. Ini demonstrasi yang meliputi semua kemungkinan, tidak hanya contoh angka.
+Ketiga $|ab|=|a||b|$. Jika salah satu nol, kedua sisi nol. Jika keduanya positif, hasil kali positif dan $|ab|=ab=|a||b|$. Jika keduanya negatif, $( -a)(-b)=ab$ positif, jadi $|ab|=ab=(-a)(-b)$. Jika $a>0,b<0$, hasil kali negatif: $a(-b)>0$ dan $ab=-a(-b)<0$, sehingga $|ab|=a(-b)=|a||b|$.
+
+Kasus $a<0,b>0$ diperoleh dengan menukar faktor karena komutatif. Ini demonstrasi yang meliputi semua kemungkinan, tidak hanya contoh angka.
 
 Sebaliknya $|a+b|=|a|+|b|$ **tidak selalu** benar: untuk $a=-3,b=5$, kiri 2, kanan 8. Untuk tanda sejenis berlaku kesamaan; pertidaksamaan yang selalu benar ialah $|a+b|\le |a|+|b|$, akan dibuktikan pada pembahasan urutan dan operasi berikutnya. Ini penting saat menggabungkan kesalahan pengukuran atau jarak.
 
 ##### Hubungan dengan akar kuadrat utama
 
-Kita menerima sifat real bahwa setiap bilangan positif memiliki akar kuadrat (R1 §2 hlm. 64–65). Selanjutnya, jika $r^2=k>0$, setiap solusi lain $t$ memenuhi $(t-r)(t+r)=0$ dari selisih kuadrat, jadi $t=r$ atau $t=-r$. Karena $k>0$, $r\ne0$ dan tepat satu dari $r,-r$ positif. Definisikan $\sqrt k$ sebagai akar nonnegatif yang unik; khusus $\sqrt0=0$. Untuk semua $a$ real, $|a|$ nonnegatif dan kuadratnya $a^2$ baik saat $a\ge0$ maupun saat $a<0$. Oleh keunikan akar nonnegatif,
+Kita menerima sifat real bahwa setiap bilangan positif memiliki akar kuadrat (R1 §2 hlm. 64–65). Selanjutnya, jika $r^2=k>0$, setiap solusi lain $t$ memenuhi $(t-r)(t+r)=0$ dari selisih kuadrat, jadi $t=r$ atau $t=-r$. Karena $k>0$, $r\ne0$ dan tepat satu dari $r,-r$ positif.
+
+Definisikan $\sqrt k$ sebagai akar nonnegatif yang unik; khusus $\sqrt0=0$. Untuk semua $a$ real, $|a|$ nonnegatif dan kuadratnya $a^2$ baik saat $a\ge0$ maupun saat $a<0$. Oleh keunikan akar nonnegatif,
 
 ```math
 \sqrt{a^2}=|a|.
@@ -6026,7 +6191,9 @@ Jarak dan perpindahan berbeda. Dari posisi $-2$ ke 4, perpindahan $4-(-2)=6$, ja
 
 ##### Persamaan nilai mutlak
 
-Misalkan $c$ real tetap dan $u$ real. Bila $c>0$, persamaan $|u|=c$ ekuivalen dengan $u=c$ atau $u=-c$. Untuk membuktikan, apabila $u\ge0$, definisi memberi $u=c$. Jika $u<0$, definisi memberi $-u=c$, sehingga $u=-c$. Sebaliknya kedua nilai memenuhi. Jika $c=0$ hanya $u=0$, jika $c<0$ tidak ada solusi. Inilah alasan bentuk kasus, bukan mantra "langsung tambah ±".
+Misalkan $c$ real tetap dan $u$ real. Bila $c>0$, persamaan $|u|=c$ ekuivalen dengan $u=c$ atau $u=-c$. Untuk membuktikan, apabila $u\ge0$, definisi memberi $u=c$. Jika $u<0$, definisi memberi $-u=c$, sehingga $u=-c$. Sebaliknya kedua nilai memenuhi.
+
+Jika $c=0$ hanya $u=0$, jika $c<0$ tidak ada solusi. Inilah alasan bentuk kasus, bukan mantra "langsung tambah ±".
 
 Tentukan semua real dengan $|x-4|=6$. Secara geometri, kita mencari posisi berjarak 6 dari titik 4, yaitu kiri $4-6=-2$, kanan $4+6=10$. Secara aljabar:
 
@@ -6040,7 +6207,9 @@ Tentukan semua real dengan $|x-4|=6$. Secara geometri, kita mencari posisi berja
 
 Substitusi kedua: $|10-4|=6$, $|-2-4|=6$. Tidak ada solusi lain menurut pembuktian di atas.
 
-Contoh dengan koefisien, $|3x+2|=7$. Arah pertama $3x+2=7$ memberi $x=5/3$, arah kedua $3x+2=-7$ memberi $x=-3$. Cek: $|3(5/3)+2|=7$; $|3(-3)+2|=|-7|=7$. Jika tertulis $|0x+2|=2$, semua $x$ real memenuhi; jika $|0x+2|=3$, tidak ada solusi. Jika $|2x-6|=0$, hanya satu solusi $x=3$; jika $|2x-6|=-1$, tidak ada solusi karena sisi kiri nonnegatif. Ketika nanti kita menyelesaikan pertidaksamaan nilai mutlak, jangan memakai rumus persamaan begitu saja.
+Contoh dengan koefisien, $|3x+2|=7$. Arah pertama $3x+2=7$ memberi $x=5/3$, arah kedua $3x+2=-7$ memberi $x=-3$. Cek: $|3(5/3)+2|=7$; $|3(-3)+2|=|-7|=7$. Jika tertulis $|0x+2|=2$, semua $x$ real memenuhi; jika $|0x+2|=3$, tidak ada solusi.
+
+Jika $|2x-6|=0$, hanya satu solusi $x=3$; jika $|2x-6|=-1$, tidak ada solusi karena sisi kiri nonnegatif. Ketika nanti kita menyelesaikan pertidaksamaan nilai mutlak, jangan memakai rumus persamaan begitu saja.
 
 ##### Tiga situasi konkret
 
@@ -6197,7 +6366,9 @@ Target minimal 28 dari 34 poin (2 per soal). Jika tidak bisa membedakan kasus no
 
 #### 12. Ringkasan dan jejak sumber
 
-Kita kini mempunyai garis sebagai representasi real, klasifikasi bilangan, dasar kepositifan, definisi urutan, notasi interval, lawan bilangan, dan nilai mutlak yang ditentukan tanda. Semua jenis contoh dan latihan inti R2 §2.3, §3.2 dan §3.3, termasuk review di batas seksi, tercakup di bagian ini dan bab fondasi sebelumnya. Pembahasan hukum operasi lengkap dan aritmetika real bertanda menyusul pada Bab 2.1 B. Seluruh R1 Bab 3 §§1–2 dibaca, tetapi sifat operasi, sistem dua objek berbasis paritas, rasionalisasi (termasuk pembilang), bentuk $c+d\sqrt a$ dan persamaan akar harus dituntaskan pada bagian B atau Bab 3.3–3.4 sebelum seksi sumber ditutup. Jangan salah memahami status membaca sebagai penyelesaian naskah.
+Kita kini mempunyai garis sebagai representasi real, klasifikasi bilangan, dasar kepositifan, definisi urutan, notasi interval, lawan bilangan, dan nilai mutlak yang ditentukan tanda. Semua jenis contoh dan latihan inti R2 §2.3, §3.2 dan §3.3, termasuk review di batas seksi, tercakup di bagian ini dan bab fondasi sebelumnya.
+
+Pembahasan hukum operasi lengkap dan aritmetika real bertanda menyusul pada Bab 2.1 B. Seluruh R1 Bab 3 §§1–2 dibaca, tetapi sifat operasi, sistem dua objek berbasis paritas, rasionalisasi (termasuk pembilang), bentuk $c+d\sqrt a$ dan persamaan akar harus dituntaskan pada bagian B atau Bab 3.3–3.4 sebelum seksi sumber ditutup. Jangan salah memahami status membaca sebagai penyelesaian naskah.
 
 - [R1](REFERENCES.md#r1), Serge Lang, *Basic Mathematics*, 1971, Bab 3 §1 hlm. 61–63 dan §2 hlm. 64–70 sampai sebelum heading §3. Kredit definisi real, positivitas, akar utama, nilai mutlak, metode penjelasan dan latihan.
 - [R2](REFERENCES.md#r2), Ellis–Burzynski, *Elementary Algebra*, revisi 2009/PDF 2010, §2.3 hlm. 55–63 (hingga §2.4), §3.2 hlm. 122–126, §3.3 hlm. 127–131. Kredit representasi, klasifikasi, urutan, keterampilan membaca tanda, nilai mutlak dan aplikasi. Latihan disusun baru.
@@ -11127,16 +11298,17 @@ Operasi biner adalah aturan mengenai pasangan input. Pada bilangan real, tambah,
 
 **Pangkat.** Untuk $n\ge1$ integer, $a^n$ mengalikan $n$ faktor $a$. $-a^2=-(a^2)$ tetapi $(-a)^2=a^2$. $3x^2$ berarti 3 mengalikan $x^2$, bukan $(3x)^2$. Aturan:
 
-$$
+```math
 a^m a^n=a^{m+n},\quad
 \frac{a^m}{a^n}=a^{m-n}\ (a\ne0),\quad
 (a^m)^n=a^{mn},
-$$
-$$
+```
+
+```math
 (ab)^n=a^nb^n,\qquad
 (a/b)^n=a^n/b^n\ (b\ne0),\qquad
 a^0=1\ (a\ne0).
-$$
+```
 
 Untuk indeks positif, bukti berasal dari mengelompokkan deretan faktor. Indeks negatif memakai invers (Bab 2.3 B) dan membutuhkan basis nonnol. $0^0$ tidak ditetapkan sebagai 1 di dalam hukum aljabar dasar ini. Jangan mengambil denominator yang berubah nol setelah pembatalan. Jika sebuah kelompok berpangkat nol, kelompok itu sendiri harus nonnol; misalnya $(x+2)^0/(x-5)^0=1$ hanya untuk $x\ne-2,5$.
 
@@ -11169,10 +11341,12 @@ $(a+b)^2=a^2+b^2$ hanya bila $ab=0$ pada real karena suku tengah $2ab=0$. Misal 
 ##### Indeks simbolik dan basis kelompok
 
 Untuk integer $n,m\ge0$, $4a^{2n+3}\cdot 3a^{m+1}=12a^{2n+m+4}$. Untuk $x\ne-2,3$,
-$$
+
+```math
 \frac{(x+2)^{n+6}(x-3)^5}{(x+2)^{n+1}(x-3)}
 =(x+2)^5(x-3)^4.
-$$
+```
+
 Domain asli tetap berlaku, karena denominator bisa nol. Simbol indeks dari huruf lain atau simbol arbitrer mengikuti hukum yang sama jika bilangan indeks memenuhi syarat. Dalam $x^{p}x^{r}/x^q$, untuk $x\ne0$ serta indeks integer, hasil $x^{p+r-q}$. Bila selisih negatif, bentuk invers boleh ditulis.
 
 **Catatan sumber:** §2.8 mendeskripsikan operasi biner secara singkat, di sini dipertegas sebagai aturan dari pasangan terurut ke nilai. Hlm. 98 butir 2.460/461 menguji perbedaan simbol negasi/relasi; visual memastikan simbol tidak hilang dalam ekstraksi. Butir 2.533 hlm. 102 dan kuncinya hlm. 119 diperiksa visual: kelompok ketiga tidak berpangkat tiga; angka 3 adalah pangkat kelompok kedua. Prinsip yang digunakan adalah setiap basis berpangkat $n$ diulang tepat $n$ kali. Kunci 2.590 (hlm. 120) memberi 1 namun syarat basis pembilang dan penyebut tidak nol harus dipertahankan. Pembahasan 2.487/488 tentang “dua digit” diperjelas dengan definisi himpunan. Paket baru mengajarkan keluarga keterampilan dan memperbaiki syarat, bukan menyalin kunci.
@@ -11583,9 +11757,10 @@ Notasi ilmiah untuk $a\ne0$ menulis $a=c\times10^k$, $1\le|c|<10$, $k$ integer, 
 
 ##### Tanda, pagar, kuadrat
 
-$$
+```math
 -\bigl[|-13|-8\bigr]^2=-(13-8)^2=-25,
-$$
+```
+
 sedangkan $(-[|-13|-8])^2=(-5)^2=25$. Tanda pertama berada di luar pengkuadratan; yang kedua ikut basis. Cek dengan menulis operasi dalam urutan prioritas.
 
 ##### Kalkulasi rumus bertanda
@@ -11594,14 +11769,17 @@ Untuk $P=R-C$ dengan $R=1250,C=1475$, hasil $P=-225$. Jika $P$ didefinisikan lab
 
 ##### Eksponen negatif pada dua sisi
 
-$$
+```math
 \frac{4a^{-3}b^5}{2a^2b^{-4}}=2a^{-5}b^9=\frac{2b^9}{a^5}
-$$
+```
+
 untuk $a,b\ne0$. Meskipun bentuk akhir tampak mengizinkan $b=0$, bentuk asal memiliki $b^{-4}$ dalam denominator, jadi tetap dilarang. Contoh kelompok:
-$$
+
+```math
 \left[\frac{3m^{-2}n^4}{p^3q^{-1}}\right]^{-2}
 =\frac{m^4p^6}{9n^8q^2}
-$$
+```
+
 untuk $m,n,p,q\ne0$. Pangkat negatif luar membalik pecahan; distribusi pangkat dalam membalik setiap faktor sesuai hukum. Semua syarat asal perlu dibawa.
 
 ##### Normalisasi notasi ilmiah dan kuadrat
@@ -12158,6 +12336,7 @@ Ini bukan tebakan. Sifat distributif perkalian terhadap penjumlahan sudah dikena
 - Suku konstan $-6$ tetap berdiri sendiri.
 - Gunakan komutativitas dan asosiativitas untuk memindahkan dan mengelompokkan, tanpa kehilangan tanda:
   
+
 ```math
 \begin{aligned}
 &7x^3+2x^3-x^3-4y^2+3y^2-6\\
@@ -14439,7 +14618,9 @@ Selanjutnya kita audit penuh pembahasan awal tentang bahasa ekspresi dan persama
 
 > **Tujuan:** membaca sebuah ekspresi pada tingkat struktur yang tepat, mengenali faktor bersama bahkan ketika tersembunyi dalam kurung, membedakan koefisien numerik dari koefisien relatif, serta mengevaluasi rumus yang berasal dari berbagai bidang sambil memelihara domain, satuan, asumsi, dan ketepatan hasil.
 
-Prasyarat: [Bab 1.1](books/basic-math/ch01-01-language.md) tentang bahasa aljabar, [Bab 1.3 A](books/basic-math/ch01-03-equations.md) tentang persamaan, [Bab 1.3 B](books/basic-math/ch01-03b-models.md) tentang model, serta [Bab 3.1 A–C](books/basic-math/ch03-01-polynomials.md) tentang polinomial dan identitas. Kita kembali ke beberapa konsep awal dengan soal yang lebih kaya; kita belum memasuki faktorisasi lengkap atau kalkulus.
+Prasyarat: [Bab 1.1](books/basic-math/ch01-01-language.md) tentang bahasa aljabar, [Bab 1.3 A](books/basic-math/ch01-03-equations.md) tentang persamaan, [Bab 1.3 B](books/basic-math/ch01-03b-models.md) tentang model, serta [Bab 3.1 A–C](books/basic-math/ch03-01-polynomials.md) tentang polinomial dan identitas.
+
+Kita kembali ke beberapa konsep awal dengan soal yang lebih kaya; kita belum memasuki faktorisasi lengkap atau kalkulus.
 
 **Sumber utama:** R2, Wade Ellis dan Denny Burzynski, *Elementary Algebra*, revisi koleksi 2009/PDF 2010, §4.2 hlm. 198–206 (sebelum §4.3) dan §4.3 hlm. 206–214 (sebelum §4.4). Seluruh teks, latihan dan review diperiksa; halaman cetak 202, 204–206, 210–214 diperiksa visual. Jawaban sumber hlm. 259–262 diperiksa sebagai rujukan batas konvensi; tidak berarti paket penguasaan E4 sudah selesai. Contoh, perhitungan, keterampilan dan soal di sini dikembangkan sendiri, bukan terjemahan kumpulan soal. [Register rujukan](REFERENCES.md).
 
@@ -14456,7 +14637,9 @@ Dari luar ke dalam:
 | Faktor kedua | Jumlah $x$ dan $4$. |
 | Suku kedua | $y$; suatu ekspresi tunggal. |
 
-Kita dapat menghitung banyak benda sekaligus sebagai $2x+8+y$, tetapi bentuk baru itu mempunyai tiga suku terluar. Kesamaan nilai tidak mewajibkan kesamaan susunan tulisan. Sebuah ekspresi boleh berbentuk simbol tunggal: $11$, $z$, $-5$; tidak ada syarat harus mempunyai dua operand. $11+0$ dan $11\cdot1$ memperlihatkan bagaimana nilai yang sama dapat disebut melalui operasi. $\frac{x+2}{y-1}$ juga ekspresi, dengan syarat $y\ne1$. Sebaliknya $9/0$ tidak memberi bilangan real; tulisan tersebut dapat dibicarakan sebagai bentuk sintaksis, namun tidak terdefinisi sebagai nilai. $u+3=9$ adalah **persamaan**, bukan ekspresi tunggal: ia menghubungkan dua ekspresi dan menyatakan klaim kesamaan.
+Kita dapat menghitung banyak benda sekaligus sebagai $2x+8+y$, tetapi bentuk baru itu mempunyai tiga suku terluar. Kesamaan nilai tidak mewajibkan kesamaan susunan tulisan. Sebuah ekspresi boleh berbentuk simbol tunggal: $11$, $z$, $-5$; tidak ada syarat harus mempunyai dua operand. $11+0$ dan $11\cdot1$ memperlihatkan bagaimana nilai yang sama dapat disebut melalui operasi. $\frac{x+2}{y-1}$ juga ekspresi, dengan syarat $y\ne1$.
+
+Sebaliknya $9/0$ tidak memberi bilangan real; tulisan tersebut dapat dibicarakan sebagai bentuk sintaksis, namun tidak terdefinisi sebagai nilai. $u+3=9$ adalah **persamaan**, bukan ekspresi tunggal: ia menghubungkan dua ekspresi dan menyatakan klaim kesamaan.
 
 Kata **ekspresi**, **evaluasi**, **operand**, **notasi**, **variabel**, **konstanta**, **persamaan**, serta **domain** telah diberi riwayat kata dan definisi di Bab 1.1; rujuk kartunya. Istilah **struktur** di sini berarti susunan yang menunjukkan operasi dan hubungan bagian-bagian; kata *structure* telah digunakan di pembahasan bahasa aljabar. Ini bukan nama operasi baru.
 
@@ -14478,13 +14661,33 @@ Ada tiga suku terluar: $7m^2$, $4(m-2)^3$, dan $-5mn(n+1)$. Pada suku kedua, fak
 
 ##### Kurung tunggal dan pengelompokan
 
-Kita harus mengatakan **tingkat** yang sedang dibaca. $w+6$ berisi dua suku, sedangkan $(w+6)$ menunjuk satu kelompok yang di dalamnya terdapat dua suku. Bila tidak ada operasi di luar kurung, kedua tulisan itu setara dan setelah menghilangkan kurung redundan keduanya memiliki dua suku. Bila tugas menghendaki unit kelompok yang ditulis, kita laporkan satu kelompok; itu bukan klaim $(w+6)$ telah menjadi monomial. Untuk $(w+6)+(v-2)$ ada dua kelompok aditif terluar dan masing-masing berisi dua suku; sesudah distribusi tanda hasilnya $w+v+4$, tiga suku setelah konstanta digabungkan. Untuk $4+(w+6)$, dua kelompok terluar, tiga kontribusi jika kurung dibuka, dua suku setelah digabungkan ($w+10$). Menyatakan level menghindarkan konflik antara jumlah kelompok, jumlah suku sebelum penggabungan, dan jumlah suku bentuk baku.
+Kita harus menyatakan **tingkat struktur** yang sedang dibaca.
+
+$w+6$ memiliki dua suku. Tulisan $(w+6)$ menunjuk satu kelompok yang di dalamnya terdapat dua suku. Jika kurung tidak memiliki operasi di luarnya, kurung dapat dihilangkan; kedua tulisan tetap memiliki dua suku. Menghitung satu kelompok yang ditulis bukan berarti kelompok tersebut adalah monomial.
+
+Contoh pertama:
+
+$(w+6)+(v-2)=w+v+4.$
+
+- Sebelum membuka kurung, ada dua kelompok aditif terluar.
+- Di dalam setiap kelompok ada dua suku.
+- Sesudah kurung dibuka dan konstanta digabungkan, ada tiga suku dalam bentuk baku.
+
+Contoh kedua:
+
+$4+(w+6)=w+10.$
+
+Sebelum membuka kurung ada dua kelompok. Setelah membuka kurung ada tiga kontribusi $4,w,6$, kemudian dua suku setelah konstanta digabungkan.
+
+Menyatakan tingkat struktur menghindarkan kebingungan antara jumlah kelompok, jumlah suku sebelum penggabungan, dan jumlah suku bentuk baku.
 
 **Epistemologi:** pengelompokan adalah konvensi pembacaan tulisan; pemeliharaan nilai saat membuka kurung berasal dari hukum asosiasi/distribusi. Kita tidak membuktikan asosiasi dengan menghitung satu contoh. Kredit: R2 §4.2.2–4.2.7 hlm. 198–200 dan latihan hlm. 203–204; sumber juga menyajikan latihan kurung tunggal. Pembahasan tingkat eksplisit adalah perluasan orisinal.
 
 #### 2. Faktor: satu nilai, banyak pemecahan
 
-Sebuah suku $-18a^3b$ dapat ditulis sebagai $(-18)a^3b$, $(-3)(6)a\cdot a\cdot b\cdot a$, atau $(-6a)(3a^2b)$. Semua benar karena perkalian asosiatif dan komutatif. Kita memilih pemecahan yang membantu tugas. Pada suku $-14$ pun terdapat pilihan $(-14)\cdot1$, $(-7)\cdot2$, atau $14\cdot(-1)$. Tidak ada daftar terbatas semua pemecahan real; misalnya $-14=\frac{-14}{r}\cdot r$ bagi setiap real $r\ne0$. Saat mencari faktor bulat atau polinomial, kita menentukan jenis faktor yang diizinkan terlebih dahulu.
+Sebuah suku $-18a^3b$ dapat ditulis sebagai $(-18)a^3b$, $(-3)(6)a\cdot a\cdot b\cdot a$, atau $(-6a)(3a^2b)$. Semua benar karena perkalian asosiatif dan komutatif. Kita memilih pemecahan yang membantu tugas. Pada suku $-14$ pun terdapat pilihan $(-14)\cdot1$, $(-7)\cdot2$, atau $14\cdot(-1)$.
+
+Tidak ada daftar terbatas semua pemecahan real; misalnya $-14=\frac{-14}{r}\cdot r$ bagi setiap real $r\ne0$. Saat mencari faktor bulat atau polinomial, kita menentukan jenis faktor yang diizinkan terlebih dahulu.
 
 Perhatikan $6(x-4)^2(y+1)$. Salah satu daftar faktor adalah $6$, $(x-4)$, $(x-4)$, $(y+1)$. Daftar lain $2,3,(x-4)^2,(y+1)$. Suku ini mempunyai faktor yang sendiri merupakan ekspresi tidak sederhana. “Faktor” tidak berarti “huruf tunggal”.
 
@@ -14541,7 +14744,9 @@ Karena $v^2-u^2=-(u^2-v^2)$, bentuk kedua memiliki faktor $(u^2-v^2)$ dengan koe
 \end{aligned}
 ```
 
-Koefisien rasional dapat disepakati menurut kisi penyebut, misalnya FPB pembilang setelah disamakan penyebut. Dalam aljabar polinomial berkoefisien real, setiap konstanta tak nol dapat dikeluarkan, sehingga tidak ada “faktor konstanta terbesar” dalam arti urutan bilangan real. Untuk keperluan aritmetika sekolah kita mencari koefisien rasional sederhana yang biasa dipakai. Demikian pula untuk $0{,}24c^3-0{,}18c$, tulis $0.24=12/50$, $0.18=9/50$ dan ambil $3/50=0.06$. Hasil $0.06c(4c^2-3)$. Tidak ada pembulatan di sini: desimal berhingga diperlakukan sebagai rasional eksak.
+Koefisien rasional dapat disepakati menurut kisi penyebut, misalnya FPB pembilang setelah disamakan penyebut. Dalam aljabar polinomial berkoefisien real, setiap konstanta tak nol dapat dikeluarkan, sehingga tidak ada “faktor konstanta terbesar” dalam arti urutan bilangan real.
+
+Untuk keperluan aritmetika sekolah kita mencari koefisien rasional sederhana yang biasa dipakai. Demikian pula untuk $0{,}24c^3-0{,}18c$, tulis $0.24=12/50$, $0.18=9/50$ dan ambil $3/50=0.06$. Hasil $0.06c(4c^2-3)$. Tidak ada pembulatan di sini: desimal berhingga diperlakukan sebagai rasional eksak.
 
 ##### Apa arti “tidak ada faktor bersama”?
 
@@ -14563,7 +14768,23 @@ Istilah **koefisien** dari Latin *coefficient-* terkait tindakan bersama (lihat 
 | $18$ | $x^3y^2$ |
 | $-3x^2$ | $-6xy^2$ |
 
-Cek baris terakhir: $(-3x^2)(-6xy^2)=18x^3y^2$. Pembaca pemula sering menganggap koefisien harus berupa bilangan. Ini benar bila kita menetapkan monomial variabel lengkap sebagai fokus dan menggunakan koefisien dari real. Tetapi dalam pertanyaan “koefisien dari $y^2$” kita dapat menganggap $x$ sebagai parameter, sehingga $18x^3$ adalah koefisien relatif. Pada $18x^3y^2+7x^2y^2-y$, bila seluruhnya dipandang sebagai polinomial dalam $y$, koefisien $y^2$ adalah $18x^3+7x^2$, bukan 18. Koefisien dari $y$ adalah $-1$, dan suku konstanta dalam $y$ nol. Ini dua cara menyusun polinomial yang konsisten dengan definisi, bukan dua nilai berbeda.
+Cek hasil kali pada baris terakhir:
+
+$(-3x^2)(-6xy^2)=18x^3y^2.$
+
+Koefisien tidak selalu harus dituliskan sebagai bilangan tunggal. Bila kita menetapkan monomial lengkap sebagai fokus dan koefisien dari bilangan real, koefisien $x^3y^2$ memang 18.
+
+Dalam pertanyaan "koefisien dari $y^2$", kita boleh menganggap $x$ sebagai parameter. Dengan demikian $18x^3$ adalah koefisien relatif terhadap $y$.
+
+Untuk $18x^3y^2+7x^2y^2-y$, kumpulkan suku berdasarkan pangkat $y$:
+
+$(18x^3+7x^2)y^2-y+0.$
+
+- Koefisien $y^2$: $18x^3+7x^2$, bukan 18.
+- Koefisien $y$: $-1$.
+- Suku konstanta dalam $y$: 0.
+
+Ini dua cara menyusun polinomial yang konsisten dengan definisi, bukan dua nilai yang berbeda.
 
 ##### Koefisien kelompok berpangkat
 
@@ -14576,7 +14797,9 @@ Dalam $-20a^2(a+5)^4(b-1)$, berapa koefisien dari $5a(a+5)^2$? Kita selesaikan m
 
 Jadi jawabannya $-4a(a+5)^2(b-1)$. Dari fokus $(a+5)$ saja, koefisien adalah $-20a^2(a+5)^3(b-1)$. Dari fokus bilangan $-20$ saja, koefisien adalah $a^2(a+5)^4(b-1)$.
 
-Jika pembaca memakai hasil bagi $T/G$, ia harus ingat syarat $G\ne0$ untuk menghitung hasil bagi nilai. Identitas faktor $T=FG$ dapat dibuktikan tanpa pembagian dan tetap valid saat $G=0$. Sebaliknya bila fokus $G=0$ sebagai polinomial nol, tidak ada koefisien unik untuk $T=0$ ($0=F\cdot0$ untuk setiap $F$); jika $T\ne0$, tidak ada faktor sisa yang memenuhi identitas. Bila $G$ bukan faktor dalam kelas yang diminta, misalkan $T=x+1$ dan $G=x$ dalam polinomial real, kita tidak boleh menyebut $1+1/x$ sebagai koefisien polinomial. Bentuk tersebut hanya rasional dan domainnya kurang.
+Jika pembaca memakai hasil bagi $T/G$, ia harus ingat syarat $G\ne0$ untuk menghitung hasil bagi nilai. Identitas faktor $T=FG$ dapat dibuktikan tanpa pembagian dan tetap valid saat $G=0$. Sebaliknya bila fokus $G=0$ sebagai polinomial nol, tidak ada koefisien unik untuk $T=0$ ($0=F\cdot0$ untuk setiap $F$); jika $T\ne0$, tidak ada faktor sisa yang memenuhi identitas.
+
+Bila $G$ bukan faktor dalam kelas yang diminta, misalkan $T=x+1$ dan $G=x$ dalam polinomial real, kita tidak boleh menyebut $1+1/x$ sebagai koefisien polinomial. Bentuk tersebut hanya rasional dan domainnya kurang.
 
 **Epistemologi:** koefisien relatif adalah definisi struktur. Kesamaan $T=FG$ harus dapat diperiksa dengan perkalian, bukan dengan “banyak benda” bila $F$ negatif atau pecahan. Untuk contoh $T=12x$ pada $x=0$, semua $F$ mungkin memenuhi persamaan nilai $0=F\cdot0$; tetapi sebagai identitas polinomial $T=12G$ dengan $G=x$, satu koefisien formal tetap 12. Bab 3.2 akan membahas arti pembagian formal lebih lanjut.
 
@@ -14584,7 +14807,9 @@ Kredit: R2 §4.2.11–4.2.16 hlm. 201–206 (koefisien bilangan, kelompok faktor
 
 #### 4. Persamaan dan rumus: menerjemahkan sebelum mengevaluasi
 
-Persamaan memiliki ruas kiri, tanda kesamaan, dan ruas kanan. Pada $3h=2k+7$, pernyataannya: tiga kali $h$ sama dengan dua kali $k$ ditambah tujuh. Kita tidak mengucapkan “$h$ selalu tiga kali $k$” atau mengabaikan faktor 3. Bila salah satu nilai diketahui, kita boleh mencari nilai yang lain menggunakan operasi ekuivalen yang telah dipelajari. $3h=2k+7$ sendiri tidak menetapkan satu pasangan tertentu tanpa kondisi tambahan.
+Persamaan memiliki ruas kiri, tanda kesamaan, dan ruas kanan. Pada $3h=2k+7$, pernyataannya: tiga kali $h$ sama dengan dua kali $k$ ditambah tujuh. Kita tidak mengucapkan “$h$ selalu tiga kali $k$” atau mengabaikan faktor 3.
+
+Bila salah satu nilai diketahui, kita boleh mencari nilai yang lain menggunakan operasi ekuivalen yang telah dipelajari. $3h=2k+7$ sendiri tidak menetapkan satu pasangan tertentu tanpa kondisi tambahan.
 
 **Rumus** (*formula*) berasal dari Latin *formula*, bentuk kecil dari *forma* (H27). Dalam matematika terapan, rumus adalah persamaan yang dipakai untuk menghubungkan besaran atau menghitung suatu nilai di bawah asumsi tertentu. Misalnya $Y=7X-5$ menghubungkan $Y$ dengan $X$ dalam model yang dipilih. Persamaan $X^2=16$ juga persamaan tetapi tidak berupa petunjuk deterministik untuk satu nilai real $X$. Rumus bisa memuat ruas kiri berpangkat, misalnya $U^2=3V^3+2W$. Ingat target: bila diminta $U^2$, hitung ruas kanan; jika diminta $U$ secara real, barulah periksa akar dan tanda. Tidak boleh mengambil satu akar positif tanpa dasar domain.
 
@@ -14608,13 +14833,17 @@ Langkah yang dapat diulang:
 4. Simpan rasional eksak bila memungkinkan; bulatkan di langkah terakhir ketika diminta.
 5. Periksa skala, tanda, satuan, dan apakah hasil betul-betul menjawab target. Evaluasi kedua ruas bila perlu.
 
-Kalkulator adalah alat, bukan pembuktian. Untuk $z=(-8)/(2.5)$, masukkan `(-8)/(2.5)` sebagai dua kelompok. Untuk $3(-2)^3-2(-2)^2-2-4$, masukkan kurung, gunakan operator pangkat yang didukung kalkulator dan periksa kuadrat/kubik secara terpisah. Tidak semua kalkulator mengikuti format input yang sama; jika layar menunjukkan notasi `3.2E-4`, tafsirkan sebagai $3.2\cdot10^{-4}$, bukan perkalian dengan huruf $E$. Lihat Bab 2.3 C untuk notasi ilmiah.
+Kalkulator adalah alat, bukan pembuktian. Untuk $z=(-8)/(2.5)$, masukkan `(-8)/(2.5)` sebagai dua kelompok. Untuk $3(-2)^3-2(-2)^2-2-4$, masukkan kurung, gunakan operator pangkat yang didukung kalkulator dan periksa kuadrat/kubik secara terpisah.
+
+Tidak semua kalkulator mengikuti format input yang sama; jika layar menunjukkan notasi `3.2E-4`, tafsirkan sebagai $3.2\cdot10^{-4}$, bukan perkalian dengan huruf $E$. Lihat Bab 2.3 C untuk notasi ilmiah.
 
 Kredit: R2 §4.3.2–4.3.5 hlm. 207–209 dan latihan relasi hlm. 209–210. Bentuk multi-peubah, target berpangkat dan prosedur cek domain orisinal dari fondasi sebelumnya.
 
 #### 5. Rumus dalam model sederhana: tabel besaran
 
-Rumus yang digunakan oleh ilmu pengetahuan tidak memperoleh kebenaran fisiknya hanya karena perhitungan aritmetika benar. **Empiris** (*empirical*, akar Yunani *empeirikos*, berkaitan dengan pengalaman/observasi; H27) berarti berlandaskan pengamatan. Suatu rumus empiris dicocokkan terhadap data dan dapat gagal di luar rentang. Rumus matematis yang dibuktikan dari definisi berbeda dari model empiris. Bagian ini memberikan formula sebagai asumsi belajar, bukan klaim bahwa setiap benda nyata persis mengikuti formula tersebut. Kita belum membuktikan hasil geometri secara lengkap; Bab geometri akan menurunkannya.
+Rumus yang digunakan oleh ilmu pengetahuan tidak memperoleh kebenaran fisiknya hanya karena perhitungan aritmetika benar. **Empiris** (*empirical*, akar Yunani *empeirikos*, berkaitan dengan pengalaman/observasi; H27) berarti berlandaskan pengamatan.
+
+Suatu rumus empiris dicocokkan terhadap data dan dapat gagal di luar rentang. Rumus matematis yang dibuktikan dari definisi berbeda dari model empiris. Bagian ini memberikan formula sebagai asumsi belajar, bukan klaim bahwa setiap benda nyata persis mengikuti formula tersebut. Kita belum membuktikan hasil geometri secara lengkap; Bab geometri akan menurunkannya.
 
 ##### 5.1 Geometri, ukuran yang berbeda
 
@@ -14625,21 +14854,45 @@ K\approx2(3.14)(7.5)=47.1\,\mathrm{cm},\quad
 L\approx3.14(7.5)^2=176.625\,\mathrm{cm}^2.
 ```
 
-Luas bukan hasil menguadratkan keliling. Kedua jawaban menggunakan pendekatan $\pi$, jadi keduanya pendekatan terhadap luas/keliling sejati meskipun operasi dengan 3.14 eksak. Persegi panjang panjang $5\frac34$ m dan lebar $2\frac25$ m memiliki keliling $2(23/4+12/5)=163/10=16.3$ m dan luas $(23/4)(12/5)=69/5=13.8$ m persegi. Jika jajar genjang memiliki alas $9.2$ cm dan tinggi tegak $4$ cm, luas $36.8$ cm persegi; segitiga dengan alas dan tinggi sama memiliki luas $18.4$ cm persegi. *Parallelogram* berasal dari Yunani terkait garis-garis sejajar (H27), bangun empat sisi dengan dua pasangan sisi berhadapan sejajar. Tinggi ialah jarak tegak lurus terhadap alas, bukan otomatis panjang sisi miring. Definisi dan pembuktiannya menunggu geometri; di sini formula diberikan sebagai asumsi.
+Luas bukan hasil menguadratkan keliling. Kedua jawaban menggunakan pendekatan $\pi$, jadi keduanya merupakan pendekatan terhadap luas dan keliling sejati, meskipun perhitungan dengan 3.14 dilakukan secara eksak.
+
+**Persegi panjang.** Panjangnya $5\frac34=\frac{23}{4}$ m dan lebarnya $2\frac25=\frac{12}{5}$ m. Kelilingnya:
+
+$2\left(\frac{23}{4}+\frac{12}{5}\right)=\frac{163}{10}=16.3\ \mathrm{m}.$
+
+Luasnya:
+
+$\frac{23}{4}\cdot\frac{12}{5}=\frac{69}{5}=13.8\ \mathrm{m^2}.$
+
+**Jajar genjang dan segitiga.** Jika alas 9.2 cm dan tinggi tegak 4 cm, luas jajar genjang ialah $9.2(4)=36.8\ \mathrm{cm^2}$. Segitiga dengan alas dan tinggi yang sama memiliki luas $18.4\ \mathrm{cm^2}$.
+
+Istilah *parallelogram* berasal dari Yunani terkait garis-garis sejajar (H27). Jajar genjang adalah bangun empat sisi dengan dua pasangan sisi berhadapan sejajar. Tinggi adalah jarak tegak lurus terhadap alas, bukan otomatis panjang sisi miring.
+
+Definisi dan pembuktian rumus luas menunggu geometri. Di sini formula luas dipakai sebagai landasan latihan substitusi.
 
 ##### 5.2 Laju, gaya, momentum, energi dan arus
 
-Kita memerlukan unit yang konsisten sebelum memasukkan angka. Diberikan model sederhana $F=ma$ dalam SI, gaya $F$ newton, massa $m$ kilogram, percepatan $a$ meter per detik kuadrat. Jika $a=6$ dan $m=1.25$, $F=7.5$ N. Bilamana percepatan ditetapkan tetap, misalnya $a=9$, maka $F=9m$ adalah proporsi; ini bukan rumus gaya universal tanpa syarat. Istilah *force* berasal dari Latin *fortis* (kuat; H27), namun pada fisika gaya bukan sekadar “kekuatan” subjektif.
+Kita memerlukan unit yang konsisten sebelum memasukkan angka. Diberikan model sederhana $F=ma$ dalam SI, gaya $F$ newton, massa $m$ kilogram, percepatan $a$ meter per detik kuadrat. Jika $a=6$ dan $m=1.25$, $F=7.5$ N. Bilamana percepatan ditetapkan tetap, misalnya $a=9$, maka $F=9m$ adalah proporsi; ini bukan rumus gaya universal tanpa syarat.
 
-Momentum pada gerak satu dimensi diberikan oleh $p=mv$, dengan kecepatan bertanda $v$. Jika $m=4.2$ kg dan $v=-3$ m/s, $p=-12.6$ kg m/s. Tanda memberi arah relatif terhadap sumbu yang telah dipilih. *Momentum* dari Latin mengenai gerak; *energy* dari Yunani *energeia*, aktivitas, dan *kinetic* dari kata Yunani terkait bergerak (H27). Energi kinetik nonrelativistik pada model ini $E_k=\frac12mv^2$, besaran tidak negatif untuk $m\ge0$. Dengan data yang sama $E_k=\frac12(4.2)(9)=18.9$ J; tidak ada tanda minus pada hasil energi meskipun arah gerak negatif. Keduanya contoh bagaimana operasi aljabar berbeda memberi karakter keluaran berbeda.
+Istilah *force* berasal dari Latin *fortis* (kuat; H27), namun pada fisika gaya bukan sekadar “kekuatan” subjektif.
 
-Rangkaian sederhana dengan hambatan tetap $R>0$ ohm dan beda potensial $U$ volt mempunyai arus $I=U/R$ ampere dalam model Ohm. Jika $U=13$ V dan $R=4$ ohm, $I=3.25$ A. *Circuit* dari Latin *circuitus*, perjalanan mengelilingi, yakni jalur rangkaian (H27). “Arus” ialah laju aliran muatan; “hambatan” parameter yang menghubungkan beda potensial dengan arus pada model ini. Jangan menafsirkan rumus sederhana sebagai panduan merakit perangkat listrik. Jika $R=0$, pembagian tidak terdefinisi; bukan berarti kalkulator dapat memilih angka sangat besar yang benar.
+Momentum pada gerak satu dimensi diberikan oleh $p=mv$, dengan kecepatan bertanda $v$. Jika $m=4.2$ kg dan $v=-3$ m/s, $p=-12.6$ kg m/s. Tanda memberi arah relatif terhadap sumbu yang telah dipilih. *Momentum* dari Latin mengenai gerak; *energy* dari Yunani *energeia*, aktivitas, dan *kinetic* dari kata Yunani terkait bergerak (H27).
 
-Model gas ideal pada temperatur dan jumlah gas tetap menggunakan hubungan invers $p=C/V$ dengan $V>0$. *Pressure* dari akar Latin yang berkaitan dengan menekan (H27); tekanan ialah gaya normal per satuan luas dalam konteks mekanika. Ambil konstanta hipotetis $C=840$ kPa·L, $V=14$ L, maka $p=60$ kPa. Bila volume menjadi 28 L, tekanan model menjadi 30 kPa. Ini evaluasi hasil bagi berpeubah, bukan rekomendasi operasi tabung gas.
+Energi kinetik nonrelativistik pada model ini $E_k=\frac12mv^2$, besaran tidak negatif untuk $m\ge0$. Dengan data yang sama $E_k=\frac12(4.2)(9)=18.9$ J; tidak ada tanda minus pada hasil energi meskipun arah gerak negatif. Keduanya contoh bagaimana operasi aljabar berbeda memberi karakter keluaran berbeda.
+
+Rangkaian sederhana dengan hambatan tetap $R>0$ ohm dan beda potensial $U$ volt mempunyai arus $I=U/R$ ampere dalam model Ohm. Jika $U=13$ V dan $R=4$ ohm, $I=3.25$ A. *Circuit* dari Latin *circuitus*, perjalanan mengelilingi, yakni jalur rangkaian (H27). “Arus” ialah laju aliran muatan; “hambatan” parameter yang menghubungkan beda potensial dengan arus pada model ini.
+
+Jangan menafsirkan rumus sederhana sebagai panduan merakit perangkat listrik. Jika $R=0$, pembagian tidak terdefinisi; bukan berarti kalkulator dapat memilih angka sangat besar yang benar.
+
+Model gas ideal pada temperatur dan jumlah gas tetap menggunakan hubungan invers $p=C/V$ dengan $V>0$. *Pressure* dari akar Latin yang berkaitan dengan menekan (H27); tekanan ialah gaya normal per satuan luas dalam konteks mekanika.
+
+Ambil konstanta hipotetis $C=840$ kPa·L, $V=14$ L, maka $p=60$ kPa. Bila volume menjadi 28 L, tekanan model menjadi 30 kPa. Ini evaluasi hasil bagi berpeubah, bukan rekomendasi operasi tabung gas.
 
 ##### 5.3 Statistik dan keuangan: arti angka keluaran
 
-Jika suatu nilai $x$ dibandingkan dengan pusat $\mu$ dan skala positif $s$, bentuk $z=(x-\mu)/s$ melaporkan berapa satuan skala perbedaan itu. Saat $s$ merupakan simpangan baku, bentuk ini dikenal sebagai skor baku (*standard score*); *standard* telah dijelaskan di Bab 2.3 C, dan *deviation* berhubungan dengan Latin *deviare*, menyimpang dari jalan (H27). Simpangan baku mengukur sebaran, belum kita hitung dalam bab aljabar ini; gunakan sebagai data yang diberikan. Dengan $x=27,\mu=32,s=1.7$:
+Jika suatu nilai $x$ dibandingkan dengan pusat $\mu$ dan skala positif $s$, bentuk $z=(x-\mu)/s$ melaporkan berapa satuan skala perbedaan itu. Saat $s$ merupakan simpangan baku, bentuk ini dikenal sebagai skor baku (*standard score*); *standard* telah dijelaskan di Bab 2.3 C, dan *deviation* berhubungan dengan Latin *deviare*, menyimpang dari jalan (H27).
+
+Simpangan baku mengukur sebaran, belum kita hitung dalam bab aljabar ini; gunakan sebagai data yang diberikan. Dengan $x=27,\mu=32,s=1.7$:
 
 ```math
 z=\frac{27-32}{1.7}=-\frac{50}{17}\approx-2.94.
@@ -14647,11 +14900,17 @@ z=\frac{27-32}{1.7}=-\frac{50}{17}\approx-2.94.
 
 Tanda negatif menyatakan nilai berada di bawah pusat. Skor ini tidak mempunyai satuan bila pembilang dan penyebut bersatuan sama. Pembulatan dua desimal hanya dilakukan pada keluaran terakhir. Jika $s=0$, tidak ada nilai skor melalui rumus itu.
 
-Dalam model bunga sederhana $I=Prt$, $P$ pokok, $r$ laju bunga per satuan waktu sebagai bilangan desimal, $t$ banyak satuan waktu. *Interest* melalui Latin *interesse*, mempunyai kepentingan, adalah istilah umum bunga dalam keuangan (H27); rumus ini khusus bunga sederhana, tidak memuat biaya atau bunga majemuk. Dengan pokok hipotetis Rp480.000, $r=0.05$ per tahun, dan $t=3$ tahun, hasil bunga Rp72.000; total pokok dan bunga Rp552.000. Ini latihan angka, bukan nasihat investasi. Jika waktu enam bulan dan laju tahunan, $t=1/2$ tahun. Laba model $P=R-C$ berasal dari penerimaan dikurangi biaya, yang mungkin negatif. Bila $R=3500$ satuan uang dan $C=4120$, $P=-620$ berarti kerugian, tidak boleh mengubahnya menjadi $620$ tanpa menyebut nilai mutlak.
+Dalam model bunga sederhana $I=Prt$, $P$ pokok, $r$ laju bunga per satuan waktu sebagai bilangan desimal, $t$ banyak satuan waktu. *Interest* melalui Latin *interesse*, mempunyai kepentingan, adalah istilah umum bunga dalam keuangan (H27); rumus ini khusus bunga sederhana, tidak memuat biaya atau bunga majemuk.
+
+Dengan pokok hipotetis Rp480.000, $r=0.05$ per tahun, dan $t=3$ tahun, hasil bunga Rp72.000; total pokok dan bunga Rp552.000. Ini latihan angka, bukan nasihat investasi. Jika waktu enam bulan dan laju tahunan, $t=1/2$ tahun.
+
+Laba model $P=R-C$ berasal dari penerimaan dikurangi biaya, yang mungkin negatif. Bila $R=3500$ satuan uang dan $C=4120$, $P=-620$ berarti kerugian, tidak boleh mengubahnya menjadi $620$ tanpa menyebut nilai mutlak.
 
 ##### 5.4 Target kuadrat dan skala ilmiah
 
-Pada model hubungan periode orbit dan ukuran orbit $T^2=ka^3$, $k$ positif dengan satuan yang konsisten, $a$ panjang skala orbit, $T$ periode (waktu satu siklus). Ini bentuk hubungan Kepler yang digunakan oleh sumber; model fisik mempunyai kondisi, misalnya gerak orbit ideal dengan parameter yang sesuai. Bila soal memberikan $k=2.5$ dan $a=4$, hitung *kuadrat periode*: $T^2=2.5(64)=160$ dalam satuan waktu kuadrat. Jika ditanya periode positifnya, $T=\sqrt{160}=4\sqrt{10}$ dalam satuan waktu, bukan 160. Kita tidak mengambil akar ketika targetnya $T^2$.
+Pada model hubungan periode orbit dan ukuran orbit $T^2=ka^3$, $k$ positif dengan satuan yang konsisten, $a$ panjang skala orbit, $T$ periode (waktu satu siklus). Ini bentuk hubungan Kepler yang digunakan oleh sumber; model fisik mempunyai kondisi, misalnya gerak orbit ideal dengan parameter yang sesuai.
+
+Bila soal memberikan $k=2.5$ dan $a=4$, hitung *kuadrat periode*: $T^2=2.5(64)=160$ dalam satuan waktu kuadrat. Jika ditanya periode positifnya, $T=\sqrt{160}=4\sqrt{10}$ dalam satuan waktu, bukan 160. Kita tidak mengambil akar ketika targetnya $T^2$.
 
 Rumus kesetaraan massa-energi $E=mc^2$ dapat dipakai sebagai latihan notasi ilmiah dengan satuan SI. Dalam contoh hipotetis $m=0.003$ kg dan $c\approx3\cdot10^8$ m/s,
 
@@ -14670,9 +14929,13 @@ Satu jenis soal lebih menuntut karena beberapa operasi berinteraksi dalam satu f
 
 ##### 6.1 Waktu kuadrat dan model yang hanya berlaku pada rentang tertentu
 
-Diberikan posisi suatu objek di garis selama $0\le t\le8$ detik, $x=3t^2-6t+12$ meter. Nilainya pada $t=5$ ialah $3(25)-30+12=57$ m. Jika ditanyakan perubahan posisi dari awal, $x(0)=12$, jadi $57-12=45$ m. Nilai koordinat dan jarak yang sungguh ditempuh adalah konsep berbeda; posisi dapat berkurang dulu, sehingga jarak tempuh tidak selalu selisih posisi. Polinomial dapat dievaluasi untuk setiap real, tetapi model ini hanya diberikan pada interval tertentu. $t=-1$ tidak masuk konteks. Sumber menggunakan contoh jarak polynomial; kita memakai koordinat sebagai model aman agar tidak mencampur koordinat dengan jarak tempuh.
+Diberikan posisi suatu objek di garis selama $0\le t\le8$ detik, $x=3t^2-6t+12$ meter. Nilainya pada $t=5$ ialah $3(25)-30+12=57$ m. Jika ditanyakan perubahan posisi dari awal, $x(0)=12$, jadi $57-12=45$ m. Nilai koordinat dan jarak yang sungguh ditempuh adalah konsep berbeda; posisi dapat berkurang dulu, sehingga jarak tempuh tidak selalu selisih posisi.
 
-Contoh formula empiris: suatu penyusun model mainan menerima perkiraan keluaran $Y=2.8L-72$ pada $25\le L\le60$ dalam unit yang telah ditentukan. Jika $L=48$, $Y=134.4-72=62.4$. Pada $L=10$, rumus aritmetis menghasilkan $-44$, tetapi tidak sah sebagai prediksi model yang diberikan. Ini tidak memberi bukti bahwa seluruh data dunia mengikuti model linear. Rumus yang hanya berlaku dalam rentang tertentu tidak menjadi universal semata karena ekspresinya polinomial.
+Polinomial dapat dievaluasi untuk setiap real, tetapi model ini hanya diberikan pada interval tertentu. $t=-1$ tidak masuk konteks. Sumber menggunakan contoh jarak polynomial; kita memakai koordinat sebagai model aman agar tidak mencampur koordinat dengan jarak tempuh.
+
+Contoh formula empiris: suatu penyusun model mainan menerima perkiraan keluaran $Y=2.8L-72$ pada $25\le L\le60$ dalam unit yang telah ditentukan. Jika $L=48$, $Y=134.4-72=62.4$. Pada $L=10$, rumus aritmetis menghasilkan $-44$, tetapi tidak sah sebagai prediksi model yang diberikan.
+
+Ini tidak memberi bukti bahwa seluruh data dunia mengikuti model linear. Rumus yang hanya berlaku dalam rentang tertentu tidak menjadi universal semata karena ekspresinya polinomial.
 
 ##### 6.2 Skala rasional
 
@@ -16849,21 +17112,21 @@ Gunakan bukti perkalian kembali untuk memperbaiki kesalahan. Untuk persoalan for
 
 Pada Bab 3.2 A kita sudah mampu melengkapi lubang dalam persamaan bentuk perkalian, misalnya $7x\cdot\Box=21x^3-14x^2$. Sekarang lubangnya ada di kedua tempat:
 
-$$
+```math
 21x^3-14x^2=\Box\cdot\Box.
-$$
+```
 
 Pertanyaan pertama bukan “rumus apa yang perlu dihafal?” tetapi “apa yang dimiliki kedua suku itu secara bersamaan?”
 
 Bayangkan terdapat 21 kelompok potongan yang masing-masing berjumlah $x^3$ dan 14 kelompok yang masing-masing berjumlah $x^2$ dengan tanda pengurangan. Kita tidak perlu menyatakan bahwa $x$ adalah panjang atau bahwa potongan negatif adalah objek fisik. Analogi tersebut hanya untuk mengenali struktur. Secara eksak, karena $21=7\cdot3$, $14=7\cdot2$, $x^3=x^2x$, maka
 
-$$
+```math
 \begin{aligned}
 21x^3-14x^2
  &= (7x^2)(3x)-(7x^2)(2)\\
  &=7x^2(3x-2).
 \end{aligned}
-$$
+```
 
 Ada banyak bentuk benar: $7x(3x^2-2x)$, $x^2(21x-14)$, bahkan $(-7x^2)(-3x+2)$. Kita mencari suatu faktor monomial yang memuat seluruh pembagian bersama atas koefisien bulat dan pangkat peubah. Bentuk pertama meninggalkan faktor $x$ yang sebenarnya masih bisa keluar. Bentuk kedua masih memiliki pembagi $7$ pada setiap koefisien. Bentuk ketiga menggunakan tanda minus pada faktor luar tetapi memenuhi tujuan yang sama.
 
@@ -16888,9 +17151,9 @@ Perhatikan bahwa di polinomial berkoefisien real, angka nonnol berapa pun dapat 
 
 Untuk bentuk baku yang bukan nol, tulis setiap suku sebagai koefisien nonnol dikali peubah berpangkat bilangan bulat tak negatif. Misalnya:
 
-$$
+```math
 P=36a^5b^2c-24a^3b^4c^3+60a^4bc^2.
-$$
+```
 
 Buat tabel pembagian informasi, jangan tebak dari suku pertama saja.
 
@@ -16905,27 +17168,33 @@ Angka koefisien di bagian bersama adalah FPB (gunakan faktor prima atau algoritm
 
 Dari tabel, $D=12a^3bc$. Bagi setiap suku secara formal dengan monomial itu, dengan menuliskan sisa melalui perhitungan koefisien dan pengurangan pangkat:
 
-$$
+```math
 \begin{aligned}
 36a^5b^2c&=D(3a^2b),\\
 -24a^3b^4c^3&=D(-2b^3c^2),\\
 60a^4bc^2&=D(5ac).
 \end{aligned}
-$$
+```
 
 Tambahkan ketiganya melalui distribusi balik:
 
-$$P=12a^3bc(3a^2b-2b^3c^2+5ac).$$
+```math
+P=12a^3bc(3a^2b-2b^3c^2+5ac).
+```
 
 Suku terakhir dalam kelompok kembali menghasilkan $60a^4bc^2$, bukan $60a^5bc^2$. Tuliskan hasil perkalian balik satu per satu bila Anda belum yakin.
 
 **Bukti untuk banyak suku dan banyak peubah.** Misalkan $t_i=c_i x_1^{e_{i1}}\cdots x_k^{e_{ik}}$, dengan $c_i$ bulat nonnol dan seluruh $e_{ij}\ge0$ integer. Tetapkan $g=\operatorname{FPB}(|c_1|,\ldots,|c_r|)$ dan $m_j=\min_i e_{ij}$. Definisikan
 
-$$D=g x_1^{m_1}\cdots x_k^{m_k}.$$
+```math
+D=g x_1^{m_1}\cdots x_k^{m_k}.
+```
 
 Karena $g$ membagi setiap $c_i$ dan $m_j\le e_{ij}$, bentuk
 
-$$Q_i=(c_i/g)x_1^{e_{i1}-m_1}\cdots x_k^{e_{ik}-m_k}$$
+```math
+Q_i=(c_i/g)x_1^{e_{i1}-m_1}\cdots x_k^{e_{ik}-m_k}
+```
 
 adalah monomial dengan koefisien bulat. Dengan perkalian, $DQ_i=t_i$. Distributivitas memberi $D\sum_i Q_i=\sum_i t_i=P$. Itu membuktikan $D$ benar-benar membagi semua suku. Sekarang anggap $E=d x_1^{n_1}\cdots x_k^{n_k}$ dengan $d\ne0$ bulat adalah faktor monomial lain yang membagi semua suku. Dari kriteria faktor monomial pada 3.2 A, $|d|$ membagi semua $|c_i|$, sehingga membagi $g$ menurut sifat FPB; $n_j\le e_{ij}$ untuk semua $i$, sehingga $n_j\le m_j$. Karenanya $E$ membagi $D$. Ini membuktikan “terbesar” dalam arti keterbagian. Sisa mempunyai FPB koefisien 1 dan minimum pangkat 0 pada setiap peubah: sebab setiap pangkat minimum dicapai setidaknya satu suku, dan pembagian dengan seluruh FPB menghilangkan pembagi numerik bersama selain 1 (dan −1).
 
@@ -16939,11 +17208,15 @@ adalah monomial dengan koefisien bulat. Dengan perkalian, $DQ_i=t_i$. Distributi
 
 Pertimbangkan $-45u^5+30u^3-15u^2$. GCF positif $15u^2$ menghasilkan
 
-$$15u^2(-3u^3+2u-1).$$
+```math
+15u^2(-3u^3+2u-1).
+```
 
 Keluarkan $-15u^2$ jika ingin suku pertama di dalam kurung positif:
 
-$$-15u^2(3u^3-2u+1).$$
+```math
+-15u^2(3u^3-2u+1).
+```
 
 Kedua jawaban setara karena perkalian dengan $-1$ dua kali tidak mengubah produk. R2 memakai pilihan bertanda negatif ketika bermanfaat; kita bedakan pilihan tanda dari definisi kanonis positif. Jangan hanya mengubah tanda suku pertama di kurung. Minus luar harus mengenai semua suku.
 
@@ -16953,12 +17226,16 @@ Contoh lain, $-6x^2-15x+9=-3(2x^2+5x-3)$. Coba ekspansikan $-3(-2x^2+5x-3)$. Has
 
 Cari faktor rasional dengan cara yang terdefinisi: kalikan semua koefisien dengan penyebut positif bersama $L$, hitung FPB bulat $h$ dari bilangan-bilangan hasilnya, lalu pakai $h/L$. Misalnya
 
-$$\frac{7}{12}x^4+\frac{35}{18}x^2.$$
+```math
+\frac{7}{12}x^4+\frac{35}{18}x^2.
+```
 
 Ambil $L=36$: hasil koefisien $21,70$ mempunyai FPB 7. Pangkat terendah 2, sehingga
 
-$$\frac{7}{12}x^4+\frac{35}{18}x^2
-=\frac{7}{36}x^2(3x^2+10).$$
+```math
+\frac{7}{12}x^4+\frac{35}{18}x^2
+=\frac{7}{36}x^2(3x^2+10).
+```
 
 Mengapa pemilihan $L$ tidak mengubah hasil ini? Untuk dua penyebut bersama $L_1,L_2$, ambil KPK $M$ keduanya. Mengalikan semua bilangan bulat dari $L_i$ dengan $M/L_i$ mengalikan FPB dengan konstanta positif itu. Membagi FPB baru dengan $M$ mengembalikan nilai $h_i/L_i$ pada kedua kasus. Jadi konvensi koefisien rasional ini konsisten. Artinya, sisa koefisien bulat saling tidak mempunyai pembagi bersama lebih besar dari 1. Bukan klaim bahwa ia adalah koefisien terbesar dari seluruh bilangan rasional.
 
@@ -16976,25 +17253,29 @@ Distribusi tidak mengatakan bahwa $A$ harus berupa satu huruf. Ia menyatakan $UA
 
 Ambil $7r(p+3)+11s(p+3)$. Dengan $A=p+3$,
 
-$$7rA+11sA=(7r+11s)A.$$
+```math
+7rA+11sA=(7r+11s)A.
+```
 
 Substitusikan kembali: $(p+3)(7r+11s)$. Huruf sementara hanya penamaan (bukan peubah bebas baru untuk sistem persamaan); pada seluruh langkah $A$ merepresentasikan ekspresi yang sama.
 
 Contoh dengan dua lapis faktor: $18x^3(y-8)-24x^2(y-8)$. Kedua suku mengandung $y-8$ dan $6x^2$,
 
-$$
+```math
 \begin{aligned}
 18x^3(y-8)-24x^2(y-8)
  &=(y-8)(18x^3-24x^2)\\
  &=6x^2(y-8)(3x-4).
 \end{aligned}
-$$
+```
 
 Kita dapat melakukan urutan sebaliknya: keluarkan $6x^2$ dahulu hingga $6x^2[3x(y-8)-4(y-8)]$, kemudian $y-8$. Hasil setara karena distribusi, asosiativitas dan komutativitas perkalian real.
 
 Perhatikan tanda kelompok. $u-v$ bukan $v-u$, tetapi $v-u=-(u-v)$. Untuk $5a(u-v)+9b(v-u)$, gantilah suku kedua dengan $-9b(u-v)$, lalu
 
-$$5a(u-v)+9b(v-u)=(u-v)(5a-9b).$$
+```math
+5a(u-v)+9b(v-u)=(u-v)(5a-9b).
+```
 
 Bila $u=v$, setiap kelompok bernilai nol. Identitas perkalian tetap sah. Jangan berpikir bahwa kita telah membagi dengan nol: konstruksi faktor dilakukan dari distribusi, bukan pembagian angka yang dihitung pada titik tersebut.
 
@@ -17006,32 +17287,34 @@ Semua contoh mengeluarkan faktor yang nyata dalam bentuk tertulis. Ini bukan alg
 
 Lihat $6ax+10ay-9bx-15by$. GCF monomial dari seluruh empat suku adalah 1. Namun mengelompokkan suku menghasilkan dua suku baru yang berbagi faktor:
 
-$$
+```math
 \begin{aligned}
 6ax+10ay-9bx-15by
 &=(6ax+10ay)+(-9bx-15by)\\
 &=2a(3x+5y)-3b(3x+5y)\\
 &=(2a-3b)(3x+5y).
 \end{aligned}
-$$
+```
 
 Bagaimana kita tahu itu bukan kebetulan? Karena faktor $3x+5y$ tampak persis sama setelah setiap pasangan difaktorkan. Langkah terakhir benar oleh distribusi balik. Terlebih dahulu tanda minus di depan pasangan kedua harus diterapkan merata. Bentuk $-3b(3x-5y)$ akan menghasilkan suku terakhir positif, bukan negatif.
 
 Ada pemasangan lain. Susun suku ke-1 bersama ke-3 dan ke-2 bersama ke-4:
 
-$$
+```math
 \begin{aligned}
 (6ax-9bx)+(10ay-15by)
 &=3x(2a-3b)+5y(2a-3b)\\
 &=(3x+5y)(2a-3b).
 \end{aligned}
-$$
+```
 
 Produk ini sama dengan sebelumnya. Komutativitas menjaga kesetaraan meski urutan faktor berubah.
 
 Coba $12x^2-8x-15xy+10y$. Bila pasangan awal tampak tidak menjanjikan, kumpulkan $12x^2-8x$ dan $-15xy+10y$. Tarik $4x$ dari yang pertama dan $-5y$ dari yang kedua:
 
-$$4x(3x-2)-5y(3x-2)=(4x-5y)(3x-2).$$
+```math
+4x(3x-2)-5y(3x-2)=(4x-5y)(3x-2).
+```
 
 Jika memilih $5y$ positif pada pasangan kedua, sisanya $-3x+2$ yakni negatif dari kelompok pertama. Menyamakan tanda dahulu adalah keputusan yang sah. Heuristik “ambil tanda suku pertama” sering membantu, tetapi pilihan tanda sebaliknya tetap menghasilkan identitas bila ditangani konsisten.
 
@@ -17060,13 +17343,13 @@ Sumber R2 memberikan tanda untuk mencoba pengelompokan: tidak ada faktor semua s
 
 Tidak adanya faktor bersama global juga bukan syarat mutlak. Untuk $30z^2a+18za-20z^2b-12zb$,
 
-$$
+```math
 \begin{aligned}
 &=2z(15za+9a-10zb-6b)\\
 &=2z[3a(5z+3)-2b(5z+3)]\\
 &=2z(3a-2b)(5z+3).
 \end{aligned}
-$$
+```
 
 GCF global dan pengelompokan justru bekerja sama. Selain itu pengelompokan tidak harus dua pasang jika suku lebih banyak: 
 $4au+4av+4aw-7bu-7bv-7bw=4a(u+v+w)-7b(u+v+w)=(4a-7b)(u+v+w)$. Prinsip dasarnya tetap distribusi.
@@ -17292,7 +17575,7 @@ Perhatikan hubungan faktor dengan sisa. Angka 1 boleh tidak ditulis di depan kur
 91. Suku pertama mempunyai pangkat $x=4<6$; hasil bagi memuat $x^{-2}y^6$. Minimum pangkat $y$ ialah 3, sehingga GCF adalah $x^4y^3$, sedangkan faktor yang diminta tidak membagi suku pertama.
 92. Tidak. Semua $c>0$ dapat dikeluarkan: $c[(5/c)x+10/c]$. Pemilihan $5$ adalah konvensi FPB koefisien bulat.
 93. $10a^2(p+q)^2[2(p+q)^2-3a]$. Pangkat bersama 2; distribusi balik memverifikasi.
-94. $ (v+w+z)(3u-5t+7)$. Kelompok berulang berlaku walaupun bernilai nol.
+94. $(v+w+z)(3u-5t+7)$. Kelompok berulang berlaku walaupun bernilai nol.
 95. $(35ax-15ay)+(14bx-6by)=5a(7x-3y)+2b(7x-3y)=(5a+2b)(7x-3y)$. Atau $(35ax+14bx)+(-15ay-6by)=7x(5a+2b)-3y(5a+2b)$, hasil sama.
 96. $a^2+4ab+4ab+16b^2=a(a+4b)+4b(a+4b)=(a+4b)^2$.
 97. $6a(x+y+z)-11b(x+y+z)=(6a-11b)(x+y+z)$.
@@ -17373,13 +17656,13 @@ Berikutnya: Bab 3.2 C membaca R2 §6.6 secara utuh (selisih dua kuadrat, aturan 
 
 Pada Bab 3.1 C kita mempelajari tiga produk yang mempunyai bentuk istimewa:
 
-$$
+```math
 \begin{aligned}
 (A+B)(A-B)&=A^2-B^2,\\
 (A+B)^2&=A^2+2AB+B^2,\\
 (A-B)^2&=A^2-2AB+B^2.
 \end{aligned}
-$$
+```
 
 Ketiganya merupakan identitas. Bukan tiga persamaan dengan syarat seperti “sah hanya jika $A$ positif”. Huruf $A$ dan $B$ dapat mewakili bilangan real atau ekspresi polinomial. Perkalian polinomial komutatif; itulah yang memungkinkan $AB=BA$. Sifat komutatif diperlukan pada penyederhanaan suku tengah. Jika nanti kita mempelajari objek seperti matriks yang tidak selalu komutatif, rumus yang menggunakan $2AB$ tidak boleh dipindahkan secara otomatis tanpa memeriksa syarat tersebut.
 
@@ -17387,7 +17670,9 @@ Sekarang kita memulai dari ruas kanan. Bayangkan Anda menemukan $25x^2-81y^2$ da
 
 Kenali tiap bagian: $25x^2=(5x)^2$ dan $81y^2=(9y)^2$. Karena berada pada sisi yang berbeda dari tanda minus, kita memperoleh
 
-$$25x^2-81y^2=(5x+9y)(5x-9y).$$
+```math
+25x^2-81y^2=(5x+9y)(5x-9y).
+```
 
 Jangan mencampurkannya dengan $(5x-9y)^2$. Yang terakhir mempunyai kontribusi tengah $-90xy$ dan suku terakhir positif $81y^2$. Menukar konsep antara kuadrat selisih dan selisih kuadrat adalah kesalahan yang sangat mudah terjadi jika Anda hanya membaca kata “selisih”.
 
@@ -17407,7 +17692,9 @@ Jangan mencampurkannya dengan $(5x-9y)^2$. Yang terakhir mempunyai kontribusi te
 
 Misalkan $M=c\,x_1^{e_1}\cdots x_k^{e_k}$ adalah monomial tidak nol dengan pangkat integer tak negatif. Untuk menjadi kuadrat suatu monomial $U=d\,x_1^{f_1}\cdots x_k^{f_k}$, kita harus mempunyai
 
-$$U^2=d^2 x_1^{2f_1}\cdots x_k^{2f_k}=M.$$
+```math
+U^2=d^2 x_1^{2f_1}\cdots x_k^{2f_k}=M.
+```
 
 Karena bentuk baku dari monomial menentukan koefisien dan setiap pangkat, syarat perlu adalah $d^2=c$ dan $2f_i=e_i$ pada semua $i$. Syarat tersebut juga cukup: bila Anda temukan $d$ dan $f_i$, cukup kuadratkan $U$ untuk memperoleh $M$.
 
@@ -17438,9 +17725,9 @@ Waspadai perbedaan antara akar utama yang merupakan fungsi nilai dan basis forma
 
 Misalkan $P=A^2-B^2$. Distribusi membuktikan
 
-$$
+```math
 (A+B)(A-B)=A^2-AB+BA-B^2=A^2-B^2.
-$$
+```
 
 Suku silang saling meniadakan, sebab $AB=BA$. Ini bukti untuk semua substitusi dalam kelas yang memenuhi syarat, bukan hanya untuk contoh numerik tertentu. Membaca identitas dari arah sebaliknya memberi faktorisasi.
 
@@ -17449,13 +17736,15 @@ Suku silang saling meniadakan, sebab $AB=BA$. Ini bukti untuk semua substitusi d
 - $36=6^2$ dan $n^6=(n^3)^2$.
 - Pilih $A=13m^2$, $B=6n^3$.
 
-$$169m^4-36n^6=(13m^2+6n^3)(13m^2-6n^3).$$
+```math
+169m^4-36n^6=(13m^2+6n^3)(13m^2-6n^3).
+```
 
 Verifikasikan dengan mengembangkan:
 
-$$
+```math
 169m^4-78m^2n^3+78m^2n^3-36n^6=169m^4-36n^6.
-$$
+```
 
 Perhatikan tanda hasil bila urutan tertukar: $81-25t^4=(9+5t^2)(9-5t^2)$. Jika Anda menulis $(5t^2+9)(5t^2-9)$, produk tersebut adalah $25t^4-81$, kebalikan dari yang diminta. Anda boleh menukar **faktor**, tetapi menukar urutan pengurangan dalam suatu faktor membutuhkan tanda minus tambahan.
 
@@ -17473,19 +17762,21 @@ Ambil $75p^4q-147q^3$.
 
 Jadi
 
-$$75p^4q-147q^3=3q(5p^2+7q)(5p^2-7q).$$
+```math
+75p^4q-147q^3=3q(5p^2+7q)(5p^2-7q).
+```
 
 Kembalikan faktor $3q$ ketika menulis jawaban akhir. Produk dua binomial terakhir hanya menghasilkan bagian dalam kurung; menghilangkan faktor tersebut mengubah identitas.
 
 Untuk tanda negatif, misalnya $-28w^4+252$, dua bentuk yang sah adalah
 
-$$
+```math
 \begin{aligned}
 -28w^4+252&=28(9-w^4)\\
  &=28(3+w^2)(3-w^2)\\
  &=-28(w^2+3)(w^2-3).
 \end{aligned}
-$$
+```
 
 Kedua tanda luar terkait dengan perubahan urutan selisih. Tidak perlu menjumlahkan atau mengambil akar dari koefisien negatif; pindahkan tanda secara sah. Catatan: $w^2-3$ masih memiliki faktor linear real dengan koefisien $\sqrt3$, tetapi tidak terurai lagi menggunakan basis monomial rasional. Dalam latihan standar bab ini, kita memakai koefisien bulat/rasional setelah GCF, kecuali diminta eksplisit real.
 
@@ -17495,14 +17786,14 @@ Kedua tanda luar terkait dengan perubahan urutan selisih. Tidak perlu menjumlahk
 
 Contoh $p^{16}-q^8$ analog dengan bentuk eksponen tinggi pada sumber. Kita melihat satu selisih kuadrat; setelah dipecah, faktor selisih muncul lagi:
 
-$$
+```math
 \begin{aligned}
 p^{16}-q^8
 &=(p^8+q^4)(p^8-q^4)\\
 &=(p^8+q^4)(p^4+q^2)(p^4-q^2)\\
 &=(p^8+q^4)(p^4+q^2)(p^2+q)(p^2-q).
 \end{aligned}
-$$
+```
 
 Mengapa $p^2-q$ tidak kita pecah dengan selisih kuadrat monomial? Eksponen $q$ adalah satu. Untuk membentuk $q=(q^{1/2})^2$ kita akan meninggalkan kelas polinomial tersebut. Jangan pula menyimpulkan faktor jumlah tidak dapat terurai dalam real dengan koefisien lain. Saat ini kita hanya menyatakan bahwa **pola selisih kuadrat** pada monomial rasional sudah tidak tersedia pada faktor itu.
 
@@ -17522,9 +17813,9 @@ Proses rekursif berarti memeriksa bagian baru dengan cara yang sama. Untuk pasan
 
 Contoh lain dengan dua pangkat tinggi: $u^{12}-v^{12}$ menjadi
 
-$$
+```math
 (u^6+v^6)(u^6-v^6)=(u^6+v^6)(u^3+v^3)(u^3-v^3).
-$$
+```
 
 Kunci sumber §6.6 untuk soal 6.239 (hlm. 405) mencetak peubah pertama dua kali dalam faktor jumlah pangkat enam. Halaman visual menyatakan demikian, tetapi pengembangan balik memperlihatkan bahwa faktor jumlah harus memakai kedua peubah asli. Ini alasan kita tidak sekadar menyalin kunci. Pada contoh sendiri, $u^6+v^6$ dikalikan $u^6-v^6$ harus menghasilkan $u^{12}-v^{12}$; bila yang pertama diganti $2u^6$, produk tidak lagi mempunyai suku $-v^{12}$.
 
@@ -17536,19 +17827,23 @@ Demikian pula, $t^2+9$ tidak mempunyai faktor linear real karena nilainya positi
 
 Tetapi bila $A$ dan $B$ adalah ekspresi, kesimpulan tersebut **tidak selalu diwariskan**. Misalnya
 
-$$x^2+x^2y^2=x^2(1+y^2).$$
+```math
+x^2+x^2y^2=x^2(1+y^2).
+```
 
 Itu jelas jumlah dua kuadrat $x^2+(xy)^2$, dan tetap memiliki faktor $x^2$. GCF keluar terlebih dulu. Bahkan tanpa GCF, pertimbangkan
 
-$$
+```math
 x^4+4=(x^2+2)^2-(2x)^2=(x^2+2x+2)(x^2-2x+2).
-$$
+```
 
 Semua koefisien bulat. Ekspansi memverifikasi bahwa $+4x^2$ dari kuadrat pertama dikurangi $4x^2$ sehingga suku tengah hilang. Contoh ini membantah klaim universal “jumlah dua kuadrat polinomial tidak bisa difaktorkan”. Identitas baru pada contoh ditemukan dengan menambah dan mengurangi kontribusi yang sama; bukan dengan mengubah tanda plus sesuka hati.
 
 Contoh $4t^4+1=(2t^2+1)^2-(2t)^2=(2t^2+2t+1)(2t^2-2t+1)$ menunjukkan bahwa jumlah yang muncul sesudah langkah rekursif pun dapat mempunyai faktorisasi lain. Dan $u^6+v^6$ dalam §6 adalah jumlah kubik dari $u^2$ dan $v^2$:
 
-$$u^6+v^6=(u^2+v^2)(u^4-u^2v^2+v^4).$$
+```math
+u^6+v^6=(u^2+v^2)(u^4-u^2v^2+v^4).
+```
 
 Buktikan dengan distribusi: suku silang $-u^4v^2+u^4v^2$ dan $u^2v^4-u^2v^4$ saling meniadakan. Tidak dibutuhkan teori baru untuk memverifikasi hasil tersebut. Kita belum menjanjikan algoritme lengkap pemfaktoran semua pangkat. 
 
@@ -17558,13 +17853,13 @@ Buktikan dengan distribusi: suku silang $-u^4v^2+u^4v^2$ dan $u^2v^4-u^2v^4$ sal
 
 Gunakan distribusi untuk kuadrat sebuah binomial:
 
-$$
+```math
 \begin{aligned}
 (A+B)^2&=(A+B)(A+B)\\
  &=A^2+AB+BA+B^2\\
  &=A^2+2AB+B^2.
 \end{aligned}
-$$
+```
 
 Jika tanda tengah negatif, $(A-B)^2=A^2-2AB+B^2$. Ujungnya adalah kuadrat; tengahnya harus **persis** dua kali produk basis ujung, dengan tanda yang sesuai. Dua kuadrat di ujung dan koefisien tengah genap saja tidak cukup.
 
@@ -17583,12 +17878,14 @@ Cocok. Maka $49x^4+112x^2y^3+64y^6=(7x^2+8y^3)^2$. Kita tidak mengambil akar lit
 Untuk $81m^6-108m^3n^2+36n^4$, $A=9m^3$ dan $B=6n^2$. Hitung $2AB=108m^3n^2$. Suku tengah adalah $-2AB$, sehingga hasil $(9m^3-6n^2)^2$. Tetapi ada GCF angka 9; bentuk yang menuntaskan GCF adalah $9(3m^3-2n^2)^2$. Keduanya benar, bentuk kedua mengikuti aturan mengeluarkan GCF. Jangan mengubah tanda suku terakhir menjadi negatif: kuadrat selisih selalu menghasilkan $B^2$ positif.
 
 **GCF menyembunyikan bentuk.** $12u^5+120u^4v+300u^3v^2$:
-$$
+
+```math
 \begin{aligned}
  &=12u^3(u^2+10uv+25v^2)\\
  &=12u^3(u+5v)^2.
 \end{aligned}
-$$
+```
+
 Polinomial asal bisa bernilai negatif jika $u<0$ dan faktor kuadrat tidak nol, karena $12u^3$ dapat negatif. Karena itu kita mengatakan sisa setelah GCF adalah kuadrat sempurna, bukan seluruh polinomial otomatis nonnegatif.
 
 Tanda negatif juga bisa keluar: $-18x^2+84xy-98y^2=-2(9x^2-42xy+49y^2)=-2(3x-7y)^2$. Bentuk asli bukan kuadrat polinomial real (nilai pada titik tertentu negatif), tetapi GCF bertanda meninggalkan trinomial kuadrat sempurna. Ini alasan pilihan tanda Bab 3.2 B berguna.
@@ -17607,12 +17904,14 @@ Untuk rasional, $(\frac34 a-\frac25 b)^2=\frac9{16}a^2-\frac35 ab+\frac4{25}b^2$
 Tidak cocok sebagai kuadrat bukan berarti tidak dapat difaktorkan: $t^2+8t+7=(t+1)(t+7)$, dapat diperiksa lewat perkalian. Cara sistematis memilih dua faktor ini akan dipelajari pada Bab 3.2 D setelah §6.7.
 
 Review R2 mengaitkan faktorisasi khusus dengan materi GCF dan pengelompokan. Coba $(u+8)a-(u+8)b$: faktor yang sama adalah $u+8$, jadi $(u+8)(a-b)$. Tidak ada kebutuhan untuk membagi dengan $u+8$; identitas tetap berlaku jika $u=-8$. Untuk $15mx+25my-6nx-10ny$, kelompokkan:
-$$
+
+```math
 \begin{aligned}
 &=5m(3x+5y)-2n(3x+5y)\\
 &=(5m-2n)(3x+5y).
 \end{aligned}
-$$
+```
+
 Prinsip dasar selalu sama: kita mencari struktur yang memungkinkan distribusi dibalik, kemudian memverifikasi dengan distribusi maju.
 
 **Prosedur mental untuk soal campuran.** Tuliskan bentuk baku, identifikasi kelas koefisien, cari GCF, cek jumlah dan tanda suku. Bila dua suku bertanda berlawanan masing-masing kuadrat, gunakan konjugat. Bila tiga suku, cek kedua basis dan tengah persis. Bila empat suku, pertimbangkan pengelompokan. Periksa setiap faktor baru. Bila pola gagal, katakan metode yang gagal. Yang membuktikan hasil adalah perkalian balik, bukan urutan tersebut yang dipakai sebagai teorema lengkap.
@@ -17942,15 +18241,21 @@ Di bagian sebelumnya kita telah membuktikan bahwa $x^2+12x+36$ merupakan kuadrat
 
 Apakah kita harus menyerah? Tidak. Kita justru dapat menanyakan bentuk yang lebih umum:
 
-$$P(x)=x^2+13x+36=(x+\Box)(x+\Box).$$
+```math
+P(x)=x^2+13x+36=(x+\Box)(x+\Box).
+```
 
 Mari isi lubang dengan dua bilangan $r$ dan $s$. Jika kita mengalikan $(x+r)(x+s)$, bagian $x^2$ berasal dari $x\cdot x$, bagian konstan dari $rs$, dan bagian tengah dari $xs+rx=(r+s)x$. Karena itu dua lubang harus memenuhi
 
-$$r+s=13,\qquad rs=36.$$
+```math
+r+s=13,\qquad rs=36.
+```
 
 Pasangan 4 dan 9 memenuhi keduanya. Jadi
 
-$$x^2+13x+36=(x+4)(x+9).$$
+```math
+x^2+13x+36=(x+4)(x+9).
+```
 
 Kita **tidak** harus menggunakan angka 6 hanya karena $36=6^2$. Kita harus memenuhi dua syarat sekaligus. Keduanya diturunkan dari perkalian, bukan dari hubungan yang kebetulan berlaku pada contoh tertentu.
 
@@ -17970,28 +18275,34 @@ Kita **tidak** harus menggunakan angka 6 hanya karena $36=6^2$. Kita harus memen
 
 Ambil tiga bilangan real atau rasional $b,c,r$ sesuai kelas yang dibahas, serta $s$ dari kelas yang sama. Bentuk kuadrat monik satu peubah
 
-$$P(X)=X^2+bX+c.$$
+```math
+P(X)=X^2+bX+c.
+```
 
 Kita ingin produk dua faktor monik berderajat satu $(X+r)(X+s)$. Distribusi memberikan
 
-$$
+```math
 \begin{aligned}
 (X+r)(X+s)
  &=X^2+Xs+rX+rs\\
  &=X^2+(r+s)X+rs.
 \end{aligned}
-$$
+```
 
 Dua polinomial sama secara formal bila koefisien untuk setiap pangkat sama. Maka identitas tepat terjadi jika dan hanya jika
 
-$$\boxed{r+s=b,\qquad rs=c.}$$
+```math
+\boxed{r+s=b,\qquad rs=c.}
+```
 
 - **Perlu:** bila hasil produk identik dengan $P$, koefisien $X$ dan konstanta harus memenuhi persamaan.
 - **Cukup:** bila kedua persamaan dipenuhi, ekspansi langsung memberi $P$.
 
 Tidak ada pilihan angka lain yang tersembunyi dalam metode ini. Catatan: produk dua faktor linear yang awalnya tidak monik juga dapat dinormalisasi menjadi bentuk tersebut dalam bilangan rasional/real, karena jika $(uX+v)(wX+z)$ mempunyai koefisien utama 1, $uw=1$ dengan $u,w\ne0$. Maka
 
-$$(uX+v)(wX+z)=uw(X+v/u)(X+z/w)=(X+v/u)(X+z/w).$$
+```math
+(uX+v)(wX+z)=uw(X+v/u)(X+z/w)=(X+v/u)(X+z/w).
+```
 
 Dalam koefisien bulat, $uw=1$ berarti keduanya $1$ atau keduanya $-1$; tanda terakhir dapat diserap tanpa merubah produk. Kita tidak perlu menebak koefisien pangkat satu pada masing-masing faktor, sebab monik memungkinkan normalisasi menjadi 1.
 
@@ -18053,36 +18364,42 @@ Contoh tanda berlawanan: $y^2-5y-84$. Pasangan magnitudo 7 dan 12 mempunyai seli
 
 Soal $18x^2-198x+504$ tidak monik. Cari GCF koefisien: $\operatorname{FPB}(18,198,504)=18$. Maka
 
-$$
+```math
 \begin{aligned}
 18x^2-198x+504&=18(x^2-11x+28)\\
 &=18(x-7)(x-4).
 \end{aligned}
-$$
+```
 
 Pasangan $(-7,-4)$ mempunyai jumlah -11, produk 28. Faktor 18 harus tetap muncul di produk akhir; jika hilang, koefisien semuanya berubah.
 
 Kadang GCF memasukkan pangkat peubah. $15u^5+120u^4-180u^3$ memiliki GCF $15u^3$:
 
-$$15u^3(u^2+8u-12).$$
+```math
+15u^3(u^2+8u-12).
+```
 
 Sekarang apakah pasangan dengan produk -12 dan jumlah 8 tersedia? Nilai mutlak pasangan $1,12$, $2,6$, $3,4$ mempunyai selisih 11, 4 dan 1. Tidak ada yang selisihnya 8. Artinya faktor monomial telah keluar, tetapi sisa tidak dapat diuraikan dengan pasangan integer. Jangan menciptakan $(u+6)(u-2)$: jumlahnya 4, bukan 8. Dalam real ada kemungkinan faktor dengan konstanta irasional; bagian berikut menjelaskan buktinya.
 
 Contoh yang berhasil dengan GCF variabel: $14a^6-154a^5+420a^4$:
 
-$$
+```math
 =14a^4(a^2-11a+30)=14a^4(a-5)(a-6).
-$$
+```
 
 Pada kasus bertanda negatif, $-12x^5+48x^4+252x^3$:
 
-$$-12x^3(x^2-4x-21)=-12x^3(x-7)(x+3).$$
+```math
+-12x^3(x^2-4x-21)=-12x^3(x-7)(x+3).
+```
 
 Tanda negatif di luar mengubah tanda semua suku dalam kelompok. Bila Anda menggunakan GCF positif $12x^3$, sisa berkoefisien utama $-1$; keluarkan $-1$ supaya menjadi monik. Kedua cara benar asalkan tanda dijaga.
 
 Kadang sisa sesudah FPB bulat tidak monik. Untuk $6x^4-15x^3+36x^2$, keluarkan $3x^2$:
 
-$$6x^4-15x^3+36x^2=3x^2(2x^2-5x+12).$$
+```math
+6x^4-15x^3+36x^2=3x^2(2x^2-5x+12).
+```
 
 Koefisien utama sisa 2, bukan 1. Jangan memakai syarat $r+s=-5,rs=12$ langsung; asumsi metode belum dipenuhi. Jika membagi semua koefisien dengan 2 dalam rasional, akan muncul $-5/2$ dan 6, bukan dua angka sebelumnya. Pada §9 kita bahkan membuktikan secara langsung bahwa sisa contoh ini tidak mempunyai faktor linear real. Tipe serupa berada pada latihan sumber §6.7 nomor 6.324; batas monik harus diperhatikan walaupun sumber memasukkannya di sini. Pembahasan metode sistematis nonmonik menyusul §6.8.
 
@@ -18090,24 +18407,28 @@ Koefisien utama sisa 2, bukan 1. Jangan memakai syarat $r+s=-5,rs=12$ langsung; 
 
 Pada $x^2+11xy+18y^2$, pandang $A=x$ dan $B=y$. Pola umum
 
-$$
+```math
 \begin{aligned}
 (A+rB)(A+sB)
  &=A^2+(r+s)AB+rsB^2.
 \end{aligned}
-$$
+```
 
 Koefisien bagian tengah adalah 11 dan bagian akhir relatif terhadap $B^2$ adalah 18. Pasangan $(2,9)$ memberi $(x+2y)(x+9y)$. Tidak boleh menulis $(x+2)(x+9)y$, sebab pangkat $y$ berbeda.
 
 Lebih tinggi: $p^6-5p^3q^2-24q^4$. Pilih $A=p^3,B=q^2$ sehingga $A^2=p^6$ dan $B^2=q^4$, $AB=p^3q^2$. Pasangan yang jumlahnya -5 dan produknya -24 adalah $3,-8$:
 
-$$p^6-5p^3q^2-24q^4=(p^3+3q^2)(p^3-8q^2).$$
+```math
+p^6-5p^3q^2-24q^4=(p^3+3q^2)(p^3-8q^2).
+```
 
 Identitas tetap benar untuk seluruh nilai peubah. Jangan mengambil akar utama $p^6$ secara numerik; basis formal $p^3$ sudah benar setelah kuadrat.
 
 Dengan GCF dan multi peubah: $-8a^5b^2+24a^4b^3+80a^3b^4=-8a^3b^2(a^2-3ab-10b^2)$. Ambil $A=a$, $B=b$, $r=2,s=-5$. Maka
 
-$$-8a^3b^2(a+2b)(a-5b).$$
+```math
+-8a^3b^2(a+2b)(a-5b).
+```
 
 Bahkan bila $A$ bukan monomial, produk sah: jika $A=u+v$, kita dapat mengubah $(u+v)^2+3(u+v)-40$ menjadi $[A+8][A-5]=(u+v+8)(u+v-5)$. Ini memerlukan pemahaman struktur dari Bab 3.1 D. Bila sudah diekspansi, usahakan membaca kelompok kembali: $u^2+2uv+v^2=(u+v)^2$.
 
@@ -18119,28 +18440,34 @@ Misalkan $X^2+3X-7$. Kandidat produk -7 hanya pasangan $(1,-7)$ atau $(-1,7)$, j
 
 Apakah mungkin terdapat pasangan rasional bukan integer? Untuk polinomial **monik dengan $b,c$ integer**, jawabannya tidak. Buktinya: bila $r=p/q$ adalah nilai rasional dalam bentuk paling sederhana dengan $q>0$, dan $(X+r)(X+s)=X^2+bX+c$, maka $X=-r$ akar. Substitusi:
 
-$$\frac{p^2}{q^2}-b\frac pq+c=0
+```math
+\frac{p^2}{q^2}-b\frac pq+c=0
 \quad\Longrightarrow\quad
-p^2-bpq+cq^2=0.$$
+p^2-bpq+cq^2=0.
+```
 
 Sehingga $q$ membagi $p^2$. Karena FPB $p,q=1$, setiap faktor prima $q$ tidak membagi $p$ dan tidak mungkin membagi $p^2$; maka $q=1$. Jadi $r$ integer. Dari $s=b-r$ juga integer. Ini menjelaskan mengapa enumerasi semua pasangan integer sudah cukup untuk memutuskan keberadaan faktor linear rasional pada kasus monik integer. Bukti menggunakan keterbagian dan sifat prima; contoh saja tidak akan cukup.
 
 Untuk koefisien rasional **yang sejak awal bukan integer**, pasangan juga dapat rasional. Contoh
 
-$$X^2+\frac{19}{12}X+\frac12
-=(X+\frac13)(X+\frac32)?$$
+```math
+X^2+\frac{19}{12}X+\frac12
+=(X+\frac13)(X+\frac32)?
+```
 
 Periksa sebelum menerima: $1/3+3/2=11/6$, bukan $19/12$. Pasangan itu salah, meskipun produk $1/2$. Pasangan $\frac43,\frac14$ juga memberi produk $1/3$, salah. Mari konstruksi contoh yang benar dan sederhana dari pasangan $3/4$ dan $5/6$:
 
-$$X^2+\frac{19}{12}X+\frac58=(X+\frac34)(X+\frac56).$$
+```math
+X^2+\frac{19}{12}X+\frac58=(X+\frac34)(X+\frac56).
+```
 
 Jumlahnya $9/12+10/12=19/12$, produknya $15/24=5/8$. Jika Anda mengalikan dua ruas dengan 24, diperoleh $24X^2+38X+15$ dengan faktor integer $(4X+3)(6X+5)$; ini menjembatani metode nonmonik. Soal koefisien rasional tidak boleh diuji hanya dengan daftar pembagi integer dari konstanta pecahan. Salah satu cara sah ialah membersihkan penyebut dan memeriksa kelas integer lewat metode nonmonik yang akan dipelajari.
 
 Dalam real, tidak ada pasangan integer/rasional **belum tentu** tidak dapat difaktorkan. Perhatikan $X^2-2$: pasangan integer produk -2 memiliki jumlah $\pm1$, tidak 0, tetapi $(X+\sqrt2)(X-\sqrt2)$ sah dalam real. Untuk kuadrat monik umum, lengkapi kuadrat:
 
-$$
+```math
 X^2+bX+c=\left(X+\frac b2\right)^2+\left(c-\frac{b^2}{4}\right).
-$$
+```
 
 Identitas ini terbukti dengan ekspansi, dan $b,c$ diasumsikan real. Bila $c-b^2/4>0$, polinomial bernilai positif untuk semua real; setiap faktor linear real tak konstan mesti mempunyai akar, sehingga tidak mungkin terurai menjadi dua faktor berderajat positif dalam real. Bila $c-b^2/4=0$, ia merupakan kuadrat sempurna. Bila $c-b^2/4<0$, tulis sebagai selisih kuadrat dengan basis $X+b/2$ dan $\sqrt{b^2/4-c}$; keduanya real. Pembuktian ini sebagai pendalaman dari identitas Bab 3.2 C, bukan kewajiban menghafal rumus akar umum sekarang.
 
@@ -18150,26 +18477,30 @@ Misalnya $X^2-8X+23=(X-4)^2+7$; selalu positif. Sisa dari GCF pada $5X^2-40X+115
 
 **Review pengelompokan:** faktorkan $21ax-14ay+15bx-10by$.
 
-$$7a(3x-2y)+5b(3x-2y)=(7a+5b)(3x-2y).$$
+```math
+7a(3x-2y)+5b(3x-2y)=(7a+5b)(3x-2y).
+```
 
 **Review selisih dua kuadrat:** $18p^2-98=2(9p^2-49)=2(3p+7)(3p-7)$. Mengeluarkan GCF dahulu memperlihatkan pola kuadrat.
 
 **Review yang mendahului metode berikutnya.** R2 latihan 6.329 mencantumkan referensi §6.6, namun ekspresi berupa trinomial nonmonik yang bukan kuadrat sempurna. Jawaban sumber berbentuk dua binomial berbeda. Kita tidak memaksakan rumus monik maupun konjugat. Gunakan contoh sendiri $6x^2+13x-5$; pecah tengah menjadi $15x-2x$ (jumlah 13):
 
-$$
+```math
 \begin{aligned}
 6x^2+13x-5
  &=6x^2+15x-2x-5\\
  &=3x(2x+5)-1(2x+5)\\
  &=(3x-1)(2x+5).
 \end{aligned}
-$$
+```
 
 Perkalian $6x^2+15x-2x-5$ memverifikasi jawaban. Bagaimana menemukan pembagian 15 dan -2 secara sistematis? Karena $15(-2)=-30=6(-5)$, ada pola baru; Bab 3.2 E membahas metode umum §6.8. Di sini kita hanya menunjukkan jembatan pengelompokan agar review tidak terlewat.
 
 Sisa nonmonik yang tidak terurai tadi:
 
-$$2x^2-5x+12=\frac{(4x-5)^2+71}{8}>0.$$
+```math
+2x^2-5x+12=\frac{(4x-5)^2+71}{8}>0.
+```
 
 Bukti dengan mengembangkan: pembilang $16x^2-40x+25+71=16x^2-40x+96$. Setelah dibagi 8, hasilnya benar. Karena tidak pernah nol, tidak memiliki faktor linear real. Artinya pada $3x^2(2x^2-5x+12)$, setelah mengeluarkan faktor monomial, sisa tidak bisa lagi menjadi produk dua faktor real nonkonstan, bukan sekadar karena metode monik tidak cocok.
 
@@ -18485,13 +18816,15 @@ Berikutnya: Bab 3.2 E, R2 §6.8 dimulai hlm. 383, trinomial dengan koefisien uta
 
 Pada Bab 3.2 D, kita dapat menulis kuadrat monik sebagai $(x+r)(x+s)$ dengan $r+s=b$ dan $rs=c$. Kini coba $15x^2+19x-10$. Angka 15 di depan $x^2$ memaksa kita mengubah bentuk calon faktor. Jika menulis dua kurung dengan $x$ pada awalnya, hasil kali suku awal hanya $x^2$, bukan $15x^2$. Maka kita harus mencari empat bilangan, bukan hanya dua:
 
-$$15x^2+19x-10=(\Box x+\Box)(\Box x+\Box).$$
+```math
+15x^2+19x-10=(\Box x+\Box)(\Box x+\Box).
+```
 
 Misalkan calon $(px+q)(rx+s)$. Ekspansi menghasilkan
 
-$$
+```math
 (pr)x^2+(ps+qr)x+qs.
-$$
+```
 
 Untuk contoh tadi, perlu $pr=15$ dan $qs=-10$, tetapi masih ada syarat $ps+qr=19$. Pilih $p=3,r=5$; jika $q=5,s=-2$, hasil silang $-6+25=19$. Jadi $(3x+5)(5x-2)$ benar. Tiga syarat itu adalah alasan, bukan hafalan.
 
@@ -18512,13 +18845,15 @@ Tuliskan kuadrat tak nol $P=aX^2+bX+c$ dengan $a,b,c$ integer, $a\ne0$. Pertama 
 
 Distribusi memberi
 
-$$
+```math
 (pX+qY)(rX+sY)=prX^2+(ps+qr)XY+qsY^2.
-$$
+```
 
 Bila $X,Y$ adalah peubah formal bebas, persamaan dua polinomial ini dengan $Q$ setara tepat dengan
 
-$$pr=a,\qquad qs=c,\qquad ps+qr=b.$$
+```math
+pr=a,\qquad qs=c,\qquad ps+qr=b.
+```
 
 Syarat tersebut perlu karena setiap koefisien harus sama, cukup karena ekspansi menghasilkan koefisien yang sama. Jika $X,Y$ diganti ekspresi, tiga syarat tetap cukup menghasilkan identitas; kegagalan pola ini tidak selalu membuktikan ekspresi hasil substitusi tidak dapat diuraikan dengan cara lain.
 
@@ -18567,30 +18902,32 @@ Contoh kegagalan: $5x^2+3x+7$ mempunyai $p=1,r=5$, $q,s$ positif karena $c,b>0$.
 
 Dari tiga syarat pada §3, sebut dua kontribusi silang $m=ps$ dan $n=qr$. Maka
 
-$$m+n=ps+qr=b,\qquad mn=(ps)(qr)=(pr)(qs)=ac.$$
+```math
+m+n=ps+qr=b,\qquad mn=(ps)(qr)=(pr)(qs)=ac.
+```
 
 Sekarang kita cukup mencari dua bilangan dengan jumlah $b$ dan produk $ac$, bukan produk $c$ saja. Inilah metode AC (*a times c*). Huruf $m,n$ bukan koefisien konstan faktor akhir; mereka adalah koefisien kontribusi silang. Kesalahan sering terjadi bila kita langsung menulis $(x+m)(x+n)$; hasil utama 1 dan konstanta $ac$, bukan $a,c$.
 
 Contoh baru: $14x^2+17x-6$. Hitung $ac=-84$. Pasangan $21,-4$ berjumlah 17 dan berproduk -84. Pecah tengah menjadi $21x-4x$, kemudian kelompokkan:
 
-$$
+```math
 \begin{aligned}
 14x^2+17x-6&=14x^2+21x-4x-6\\
 &=7x(2x+3)-2(2x+3)\\
 &=(7x-2)(2x+3).
 \end{aligned}
-$$
+```
 
 Mengapa pengelompokan selalu berhasil jika pasangan integer cocok? Misal $a>0,m+n=b,mn=ac$, ambil $d=\operatorname{FPB}(a,m)>0$ dan tulis $a=dA,m=dM$ dengan $\operatorname{FPB}(A,M)=1$. Dari $mn=ac$ diperoleh $Mn=Ac$. Karena $A$ dan $M$ koprima, $A$ membagi $n$. Tetapkan $n=AN$. Maka $c=MN$ (bagi persamaan dengan $A\ne0$). Sehingga
 
-$$
+```math
 \begin{aligned}
 aX^2+(m+n)XY+cY^2
  &=dAX^2+dMXY+ANXY+MNY^2\\
  &=dX(AX+MY)+NY(AX+MY)\\
  &=(AX+MY)(dX+NY).
 \end{aligned}
-$$
+```
 
 Di sini $X,Y$ adalah simbol bebas atau substitusi polinomial yang sah. Semua koefisien baru integer. Jadi adanya pasangan AC bukan sekadar petunjuk; ia cukup untuk membangun faktor integer. Sebaliknya, jika faktor integer ada, pasangan AC berasal dari silang. Dengan demikian kondisi ini perlu dan cukup bagi produk dua faktor linear pada bentuk kuadrat satu peubah integer. Untuk $c=0$, lebih praktis keluarkan monomial bersama langsung.
 
@@ -18598,13 +18935,15 @@ Di sini $X,Y$ adalah simbol bebas atau substitusi polinomial yang sah. Semua koe
 
 Sumber R2 menawarkan metode kedua. Kita akan menuliskannya dengan persamaan yang **selalu benar**. Untuk $Q=aX^2+bXY+cY^2$ dan $m+n=b,mn=ac$, hitung:
 
-$$
+```math
 (aX+mY)(aX+nY)=a^2X^2+a(m+n)XY+mnY^2=aQ.
-$$
+```
 
 Produk sementara adalah $aQ$, **bukan $Q$**. Oleh karena itu
 
-$$Q=\frac1a(aX+mY)(aX+nY).$$
+```math
+Q=\frac1a(aX+mY)(aX+nY).
+```
 
 Angka $a$ nonnol. Kita tidak membagi dengan peubah, sehingga tidak muncul larangan ketika $X$ atau $Y$ bernilai nol. Inilah dasar kata *discard*.
 
@@ -18612,15 +18951,17 @@ Sekarang uraikan contoh $21x^2-16x-5$. Hitung $ac=-105$, pasangan $-21,5$ berjum
 
 Contoh yang lebih seimbang: $30x^2+23x-14$. Di sini $ac=-420$, pasangan $35,-12$ berjumlah 23. Produk sementara
 
-$$
+```math
 (30x+35)(30x-12)=5(6x+7)\cdot6(5x-2)=30Q.
-$$
+```
 
 Lepaskan pengali 30 dengan membagi, bukan dengan menghapus suku. Hasil $(6x+7)(5x-2)$.
 
 **Mengapa GCF awal penting?** Misal $Q$ adalah bentuk integer dengan FPB koefisien 1 (primitif) dan $a>0$. Dalam bukti §5, $a=dA,m=dM,n=AN,c=MN$. Maka
 
-$$aX+mY=d(AX+MY),\quad aX+nY=A(dX+NY).$$
+```math
+aX+mY=d(AX+MY),\quad aX+nY=A(dX+NY).
+```
 
 Kelompok dalam pertama sudah mempunyai FPB koefisien 1 karena $A,M$ koprima. Jika kelompok dalam kedua mempunyai pembagi integer $h>1$, maka $h$ membagi semua koefisien $Q=(AX+MY)(dX+NY)$, bertentangan dengan FPB 1. Maka kelompok kedua juga mempunyai FPB 1, dan pengali yang dikeluarkan dari dua kelompok tepat $d$ dan $A$ dengan produk $a$. Ini membuktikan metode sumber dengan syarat yang tepat.
 
@@ -18632,27 +18973,35 @@ Dua perbaikan pembacaan sumber: contoh 6.40 hlm. 389 menyebut koefisien konstan 
 
 Untuk kuadrat satu peubah integer, jika suatu faktorisasi linear rasional ada, maka ada pula faktorisasi linear integer (boleh menyertakan pengali integer). Ini dapat dibuktikan tanpa memperkenalkan teori lanjut. Misalkan akar rasional $u/v$ dalam bentuk sederhana, $v>0$, $u\ne0$. Dari
 
-$$a u^2+buv+cv^2=0$$
+```math
+a u^2+buv+cv^2=0
+```
 
 kita memperoleh $v\mid au^2$ dan $u\mid cv^2$; karena FPB $u,v=1$, $v\mid a$ dan $u\mid c$. Tulis $a=vA,c=-uC$. Substitusi menjadi $uv(Au+b-Cv)=0$, sehingga $b=Cv-Au$. Jadi
 
-$$aX^2+bX+c=(vX-u)(AX+C).$$
+```math
+aX^2+bX+c=(vX-u)(AX+C).
+```
 
 Jika $u=0$, $c=0$ dan ekstraksi monomial langsung berlaku. Setiap faktor linear rasional mempunyai akar rasional; maka pembuktian di atas menunjukkan bahwa tidak adanya pasangan AC integer berarti tidak ada faktor linear rasional. Jangan menyimpulkan hal yang sama untuk koefisien real.
 
 Contoh $3x^2+2x-2$: produk AC -6, jumlah yang mungkin dari pasangan integer bertanda adalah ±5 dan ±1, bukan 2, maka tidak ada faktor linear rasional. Dalam real,
-$$3x^2+2x-2=\frac{(3x+1)^2-7}{3}=\frac{(3x+1+\sqrt7)(3x+1-\sqrt7)}3.$$
+
+```math
+3x^2+2x-2=\frac{(3x+1)^2-7}{3}=\frac{(3x+1+\sqrt7)(3x+1-\sqrt7)}3.
+```
 
 Contoh $5x^2+3x+7$ yang gagal tadi juga tidak mempunyai faktor linear real sebab $20Q=(10x+3)^2+131>0$. Dengan sifat derajat hasil kali, dua faktor real nonkonstan dari kuadrat harus linear dan salah satunya mempunyai akar real, suatu kontradiksi. Kita membuktikan hal ini dengan kelengkapan kuadrat, tidak hanya dengan kegagalan enumerasi.
 
 #### 8. Banyak peubah, pangkat tinggi dan bentuk di luar pola
 
 Jika $X=x$, $Y=y$, faktorkan $15x^2-19xy+6y^2$. Produk AC 90, pasangan -9 dan -10 berjumlah -19. Gunakan collect–discard:
-$$
+
+```math
 \frac{(15x-9y)(15x-10y)}{15}
 =\frac{3(5x-3y)\cdot5(3x-2y)}{15}
 =(5x-3y)(3x-2y).
-$$
+```
 
 Perhatikan bahwa konstanta relatif $c=6$ mengalikan $Y^2$, bukan menggantikan seluruh suku terakhir dengan angka 6 saja. Untuk pangkat tinggi, $28a^6+23a^3b^2-15b^4$ dapat dipandang dengan $X=a^3,Y=b^2$. Cari $ac=-420$, pasangan $35,-12$ berjumlah 23. Maka metode AC memberi $(7a^3-3b^2)(4a^3+5b^2)$; cek silang $35a^3b^2-12a^3b^2=23a^3b^2$.
 
@@ -18660,7 +19009,9 @@ Dengan GCF bertanda, $-24m^2n^4+22mn^5+10n^6=-2n^4(12m^2-11mn-5n^2)=-2n^4(3m+n)(
 
 Tidak setiap tiga suku yang tampak mempunyai bentuk $aX^2+bXY+cY^2$ dengan $X,Y$ monomial dan koefisien scalar. Jika ujung dibaca sebagai $X=p^2q^2$ dan $Y=r$, maka tengah seharusnya sebanding dengan $p^2q^2r$. Pada
 
-$$18p^4q^4-6p^2q^2-12r^2=6(3p^4q^4-p^2q^2-2r^2)$$
+```math
+18p^4q^4-6p^2q^2-12r^2=6(3p^4q^4-p^2q^2-2r^2)
+```
 
 tengah tidak mengandung $r$. Jadi pola homogen AC yang dipilih tidak cocok. Serupa, pada $30a^2b^2+6abc^3-42a^2c^6$, GCF $6a$ memberi $5ab^2+bc^3-7ac^6$. Sebelum mengeluarkan GCF, calon ujung $X=ab,Y=ac^3$ memerlukan tengah $a^2bc^3$, tetapi tengah nyata hanya $abc^3$. Kita boleh terus mengkaji sebagai polinomial dengan koefisien bergantung peubah, namun metode pasangan angka bab ini tidak memberikan keputusan lengkap.
 
@@ -19034,13 +19385,17 @@ Untuk bentuk baku $P$ berkoefisien integer, faktor monomial bersama maksimal dip
 
 Empat suku $c_1+c_2+c_3+c_4$ mungkin lebih berguna sebagai dua kelompok. Coba ketiga pemasangan; setelah mengeluarkan GCF masing-masing, periksa apakah faktor kurung sama (atau berbeda tanda). Misal
 
-$$6a^2+15ab-4ac-10bc=3a(2a+5b)-2c(2a+5b)=(3a-2c)(2a+5b).$$
+```math
+6a^2+15ab-4ac-10bc=3a(2a+5b)-2c(2a+5b)=(3a-2c)(2a+5b).
+```
 
 Empat suku dan ketiadaan faktor bersama global hanyalah petunjuk. Tidak ada pasangan yang berhasil tidak membuktikan tidak ada faktorisasi umum. Jika dua suku sejenis, gabungkan dahulu, meskipun daftar tertulis awal memiliki empat suku.
 
 ##### C. Produk khusus
 
-$$A^2-B^2=(A+B)(A-B),\quad A^2\pm2AB+B^2=(A\pm B)^2.$$
+```math
+A^2-B^2=(A+B)(A-B),\quad A^2\pm2AB+B^2=(A\pm B)^2.
+```
 
 Yang pertama adalah selisih dua kuadrat, yang kedua kuadrat jumlah atau selisih. Jangan mencampurkan bentuk. Untuk menentukan basis formal monomial, semua pangkat harus genap dan koefisien harus merupakan kuadrat dalam kelas yang kita tetapkan. Akar utama sebagai fungsi nilai berbeda dari basis formal. Untuk trinomial kuadrat sempurna, koefisien tengah genap saja tidak cukup: harus persis $\pm2AB$ dengan peubah dan eksponen yang sama.
 
@@ -19051,7 +19406,11 @@ Keluarkan semua faktor monomial bersama dahulu, kemudian ulangi pemfaktoran pada
 Untuk $X^2+bX+c$, cari $r+s=b,rs=c$, kemudian bentuk $(X+r)(X+s)$. Bila $c=0$, langsung keluarkan $X$. Jika $b=0$ dan $c>0$, tidak ada pasangan real. Jika $c<0$ dan $b=0$, pasangan harus lawan tanda dan sama magnitudo. Enumerasi integer tak nol dengan pembagi positif hingga akar $|c|$ dan semua tanda sah.
 
 Untuk $aX^2+bXY+cY^2$, tiga syarat ujung dan silang adalah $pr=a$, $qs=c$, $ps+qr=b$. Alternatifnya cari pasangan $m+n=b,mn=ac$, pecah tengah dan kelompokkan. Metode collect–discard:
-$$(aX+mY)(aX+nY)=aQ,\qquad Q=\frac{(aX+mY)(aX+nY)}a.$$
+
+```math
+(aX+mY)(aX+nY)=aQ,\qquad Q=\frac{(aX+mY)(aX+nY)}a.
+```
+
 Angka a tidak boleh hilang tanpa pembagian yang sah. Jika GCF koefisien 1 dan $a>0$, FPB kedua kurung tepat memiliki produk a; bila tidak, ganda faktor luar dapat lebih besar. Simpan faktor awal. Kegagalan enumerasi AC lengkap pada kuadrat integer satu peubah menolak faktor rasional linear; kelas real dan bentuk substitusi memerlukan bukti lain.
 
 #### 4. Strategi memilih metode secara mandiri
@@ -19079,7 +19438,9 @@ Bentuk baku dan kelas koefisien
 
 Misal bentuk $12p^6-156p^4+480p^2$. Apakah trinomial derajat enam bukan kuadrat? Setelah GCF $12p^2$ sisa $p^4-13p^2+40$. Gunakan basis $X=p^2$. Pasangan −5 dan −8 memberi
 
-$$12p^2(p^2-5)(p^2-8).$$
+```math
+12p^2(p^2-5)(p^2-8).
+```
 
 Dalam koefisien integer kita berhenti dengan pola yang dipelajari. Dalam real, faktor selisih kuadrat berakar $\sqrt5$ dan $\sqrt8$ dapat dipecah lagi. Dari ekspansi produk, koefisien tengah -13 benar dan konstanta 40 benar. Jika pembaca hanya menghafal rangkaian langkah, mungkin akan mengatakan “bukan kuadrat sebab derajat empat”; pembacaan basis menunjukkan jalan yang sah.
 
@@ -19431,13 +19792,17 @@ Kredit sejarah kata H34; definisi dan pembuktian bukan hasil dari sejarah istila
 
 Untuk $a>0$ diasumsikan akar positif $r$ ada, dengan $r^2=a$. Misalkan bilangan real $t$ juga memenuhi $t^2=a$. Maka
 
-$$t^2-r^2=(t-r)(t+r)=0.$$
+```math
+t^2-r^2=(t-r)(t+r)=0.
+```
 
 Hukum hasil kali nol memberi $t=r$ atau $t=-r$. Kedua nilai berbeda karena $r>0$. Ini membuktikan hanya ada dua akar real pada $a>0$. Jika $a=0$, $t^2=0$ mengharuskan $t=0$, sehingga satu akar saja. Jika $a<0$, tidak ada akar real karena $t^2\ge0$ untuk seluruh real.
 
 Kita definisikan $\sqrt a$ sebagai satu-satunya akar **nonnegatif** untuk $a\ge0$. Maka $(\sqrt a)^2=a$. Sebaliknya, $\sqrt{t^2}$ tidak selalu $t$, sebab bila $t<0$ kita perlu $-t$. Aturannya adalah
 
-$$\sqrt{t^2}=|t|=\begin{cases}t&t\ge0,\\-t&t<0.\end{cases}$$
+```math
+\sqrt{t^2}=|t|=\begin{cases}t&t\ge0,\\-t&t<0.\end{cases}
+```
 
 Contoh $x=-5$: $\sqrt{x^2}=\sqrt{25}=5=-x$. Jangan menghapus kuadrat dan akar tanpa memeriksa tanda. Pernyataan ini juga mengikuti dari bukti akar unik: $|t|\ge0$ dan $|t|^2=t^2$.
 
@@ -19479,19 +19844,23 @@ Sumber R2 secara pedagogis sering memakai asumsi peubah nonnegatif dan radikan b
 
 Monomial $169a^6b^{10}$ merupakan kuadrat dari $13a^3b^5$. Akar utamanya adalah
 
-$$\sqrt{169a^6b^{10}}=13|a|^3|b|^5.$$
+```math
+\sqrt{169a^6b^{10}}=13|a|^3|b|^5.
+```
 
 Jika $a,b$ diketahui nonnegatif, cukup $13a^3b^5$. Bila pangkat di dalam akar $2k$ dengan k integer nonnegatif, $\sqrt{x^{2k}}=|x|^k$. Apabila k genap, $x^k$ sudah nonnegatif, sehingga nilai mutlak boleh hilang. Untuk $k=0$, jangan memperkenalkan konvensi $0^0$ secara sembarangan; bila x=0 dan pangkat nol tidak didefinisikan, nyatakan batas domain.
 
 Kelompok berpangkat berlaku dengan aturan yang sama. $\sqrt{(m-10)^2}=|m-10|$, $\sqrt{(m-10)^4}=(m-10)^2$. Bahkan jika m nonnegatif, mengambil $m-10$ tanpa absolut salah saat m<10. Contoh lebih kompleks:
 
-$$
+```math
 -\sqrt{225u^8(v-4)^2}=-15u^4|v-4|.
-$$
+```
 
 Tanda minus di luar tidak masuk ke radikan; pangkat $u^4$ selalu nonnegatif. Untuk pecahan kuadrat dengan denominator nonnol,
 
-$$\sqrt{\frac{49a^6(b-3)^2}{64x^4y^6}}=\frac{7|a|^3|b-3|}{8x^2|y|^3},\quad x\ne0,\ y\ne0.$$
+```math
+\sqrt{\frac{49a^6(b-3)^2}{64x^4y^6}}=\frac{7|a|^3|b-3|}{8x^2|y|^3},\quad x\ne0,\ y\ne0.
+```
 
 Sumber kunci p713 soal 9.23 menghilangkan nilai mutlak dari kelompok $z^2-1$, walaupun z nonnegatif belum menjamin tanda kelompok. Secara umum $\sqrt{(z^2-1)^2}=|z^2-1|$. Serupa contoh 9.26 hlm. 673 menulis $x-4$ untuk akar kuadrat sempurna, tetapi harus $|x-4|$ tanpa syarat tambahan x≥4. Dua koreksi ini bukan sekadar pilihan notasi; keduanya menjaga definisi akar utama.
 
@@ -19501,15 +19870,21 @@ Sumber kunci p713 soal 9.23 menghilangkan nilai mutlak dari kelompok $z^2-1$, wa
 
 Jika $a,b\ge0$, maka $\sqrt a\sqrt b\ge0$. Kuadratnya:
 
-$$(\sqrt a\sqrt b)^2=ab.$$
+```math
+(\sqrt a\sqrt b)^2=ab.
+```
 
 Dengan eksistensi dan keunikan akar nonnegatif, hasilnya harus $\sqrt{ab}$. Maka
 
-$$\boxed{\sqrt{ab}=\sqrt a\sqrt b \quad (a,b\ge0).}$$
+```math
+\boxed{\sqrt{ab}=\sqrt a\sqrt b \quad (a,b\ge0).}
+```
 
 Untuk hasil bagi, bila $a\ge0,b>0$, calon $\sqrt a/\sqrt b$ nonnegatif dan kuadratnya $a/b$. Maka
 
-$$\boxed{\sqrt{a/b}=\frac{\sqrt a}{\sqrt b} \quad (a\ge0,b>0).}$$
+```math
+\boxed{\sqrt{a/b}=\frac{\sqrt a}{\sqrt b} \quad (a\ge0,b>0).}
+```
 
 Syarat meliputi a=0, dan b nonnol. Bila kedua angka negatif tetapi ab positif, sisi kiri produk dapat real namun kanan tidak. Misal $\sqrt{(-4)(-9)}=6$, sedangkan akar -4 dan -9 masing-masing bukan real. Demikian pula hasil bagi negatif dengan negatif boleh bernilai positif; akar terpisah tidak sah sebelum menulis ulang pembilang/penyebut dengan tanda positif.
 
@@ -19520,16 +19895,25 @@ Tidak ada sifat serupa untuk penjumlahan/pengurangan. $\sqrt{9+16}=5$, sedangkan
 #### 7. Menyederhanakan tanpa pecahan: pemisahan pangkat ganjil
 
 Contoh $\sqrt{72x^7y^{10}}$ untuk x,y nonnegatif. Pisahkan bagian kuadrat:
-$$
+
+```math
 72x^7y^{10}=36\cdot2\cdot x^6x\cdot y^{10}=(6x^3y^5)^2(2x).
-$$
+```
+
 Maka
-$$\sqrt{72x^7y^{10}}=6x^3y^5\sqrt{2x}.$$
+
+```math
+\sqrt{72x^7y^{10}}=6x^3y^5\sqrt{2x}.
+```
 
 Bagaimana memperoleh angka 36? Faktorisasi prima $72=2^3\cdot3^2=(2\cdot3)^2\cdot2$. Pasangkan faktor prima dua-dua; tiap pasangan pindah sebagai satu faktor di luar akar. Untuk peubah pangkat e, tulis e=2k+r dengan r=0 atau 1; $x^e=(x^k)^2x^r$. Sisa r adalah pangkat di dalam akar setelah mengeluarkan bagian genap. Jika semua peubah nonnegatif, faktor yang keluar tidak negatif. Koefisien luar yang sudah ada tetap dikalikan: $-4\sqrt{75p^5}= -4(5p^2\sqrt{3p})=-20p^2\sqrt{3p}$ pada p≥0.
 
 Contoh multi-peubah tinggi:
-$$\sqrt{192a^{21}b^7c^{12}}=8a^{10}b^3c^6\sqrt{3ab}\quad(a,b,c\ge0).$$
+
+```math
+\sqrt{192a^{21}b^7c^{12}}=8a^{10}b^3c^6\sqrt{3ab}\quad(a,b,c\ge0).
+```
+
 Karena $192=64\cdot3$, $21=2\cdot10+1$, $7=2\cdot3+1$, $12=2\cdot6$. Kuadrat hasil utama yang nonnegatif mengembalikan radikan, sehingga bukan tebak bentuk.
 
 Untuk kelompok nonnegatif, $U=t-5\ge0$, $\sqrt{48x^6U^9}=4x^3U^4\sqrt{3U}$ bagi x≥0. Bila tanda kelompok bebas dan seluruh pangkatnya genap, gunakan nilai mutlak seperti sebelumnya.
@@ -19544,26 +19928,32 @@ Dalam konvensi bentuk sederhana R2, kita mengeluarkan faktor kuadrat dari radika
 
 Untuk $a\ge0,b>0$:
 
-$$
+```math
 \sqrt{\frac ab}=\frac{\sqrt a}{\sqrt b}
 =\frac{\sqrt a\sqrt b}{\sqrt b\sqrt b}
 =\frac{\sqrt{ab}}b.
-$$
+```
 
 Langkah kedua mengalikan dengan 1 dalam bentuk $\sqrt b/\sqrt b$, sah karena b>0; tidak ada pencoretan arbitrer. Setelah itu keluarkan faktor kuadrat dari akar pembilang.
 
 Contoh $\sqrt{11/6}=\sqrt{66}/6$. Contoh pembilang kuadrat: $\sqrt{25/12}=5/\sqrt{12}=5/(2\sqrt3)=5\sqrt3/6$. Jika penyebut sudah kuadrat sempurna, $\sqrt{49/81}=7/9$, tidak ada radikal tersisa.
 
 Contoh dengan pangkat: $\sqrt{\frac{18a^5}{7b^7}}$ pada a≥0,b>0. Tulis radikan sebagai $\frac{a^4}{b^6}\frac{18a}{7b}$. Maka
-$$
+
+```math
 \sqrt{\frac{18a^5}{7b^7}}
 =\frac{a^2}{b^3}\frac{\sqrt{126ab}}{7b}
 =\frac{3a^2\sqrt{14ab}}{7b^4}.
-$$
+```
+
 Cek: kuadrat pembilang $9a^4(14ab)=126a^5b$, kuadrat penyebut $49b^8$, hasil $(18a^5)/(7b^7)$. Pada domain asumsi, kedua sisi nonnegatif. Untuk real bebas, perlu memeriksa tanda radikan dan domain sebelum memecah.
 
 Rasionalisasi akar di denominator juga berlaku pada pecahan yang sudah memuat akar terpisah:
-$$-\frac{3\sqrt{28}}{\sqrt5}=-\frac{3\sqrt{140}}5=-\frac{6\sqrt{35}}5.$$
+
+```math
+-\frac{3\sqrt{28}}{\sqrt5}=-\frac{3\sqrt{140}}5=-\frac{6\sqrt{35}}5.
+```
+
 Jangan lupa tanda luar. Kita tidak menyatakan seluruh bentuk penyebut dua suku $A+\sqrt B$ telah dituntaskan; konjugat pembilang/penyebut akan dibahas dalam bab selanjutnya agar semua R1 §2 dan R2 §9.5 terpenuhi.
 
 #### 9. Dua pemeriksaan independen: kuadrat dan domain
@@ -19999,11 +20389,15 @@ Berikutnya Bab 3.3 B membaca R2 §§9.4–9.5 (hlm. 677 dst.) untuk perkalian da
 
 Pada Bab 3.3 A telah terbukti, untuk $a,b\ge0$,
 
-$$\sqrt a\sqrt b=\sqrt{ab};$$
+```math
+\sqrt a\sqrt b=\sqrt{ab};
+```
 
 dan untuk $a\ge0,b>0$,
 
-$$\frac{\sqrt a}{\sqrt b}=\sqrt{\frac ab}.$$
+```math
+\frac{\sqrt a}{\sqrt b}=\sqrt{\frac ab}.
+```
 
 Sekarang kita memanfaatkan **dua arah** persamaan itu. Kadang dua radikal digabung sebelum simplifikasi; kadang masing-masing disederhanakan agar perhitungan lebih kecil. Karena keduanya identitas real pada domain yang sesuai, kedua urutan menghasilkan nilai sama.
 
@@ -20016,17 +20410,31 @@ Tujuan bab: mengalikan dan membagi akar dengan koefisien, peubah, kelompok/pangk
 Hitung $\sqrt{45}\sqrt{80}$.
 
 **Urutan 1: sederhanakan dulu.**
-$$\sqrt{45}=3\sqrt5,\quad \sqrt{80}=4\sqrt5.$$
+
+```math
+\sqrt{45}=3\sqrt5,\quad \sqrt{80}=4\sqrt5.
+```
+
 Kalikan:
-$$(3\sqrt5)(4\sqrt5)=12(\sqrt5)^2=60.$$
+
+```math
+(3\sqrt5)(4\sqrt5)=12(\sqrt5)^2=60.
+```
 
 **Urutan 2: kalikan dulu.**
-$$\sqrt{45}\sqrt{80}=\sqrt{3600}=60.$$
+
+```math
+\sqrt{45}\sqrt{80}=\sqrt{3600}=60.
+```
 
 Dua urutan sama sah karena semua radikan nonnegatif. Pada contoh tertentu, mengalikan dahulu memberi kuadrat sempurna yang jelas. Pada contoh lain, angka besar membutuhkan faktorisasi prima lebih panjang sehingga lebih cepat menyederhanakan dahulu. Ini pilihan strategi, bukan perbedaan makna.
 
 Untuk koefisien luar, $(p\sqrt a)(q\sqrt b)=pq\sqrt{ab}$. Misalnya
-$$(-3\sqrt{28})(5\sqrt{18})=-15\sqrt{504}=-90\sqrt{14}.$$
+
+```math
+(-3\sqrt{28})(5\sqrt{18})=-15\sqrt{504}=-90\sqrt{14}.
+```
+
 Kuadratkan faktor radikal yang positif untuk memeriksa: $6^2\cdot14=504$. Tanda negatif berasal dari koefisien −3, bukan radikan negatif.
 
 Untuk tiga faktor $\sqrt{2}\sqrt7\sqrt{14}=\sqrt{196}=14$. Menggabungkan produk radikan sama dengan menerapkan aturan dua faktor dua kali. Dalam domain semua radikan nonnegatif, aturan juga mencakup nol. Jika salah satu radikan negatif, produk boleh kebetulan memiliki produk radikan nonnegatif, tetapi bentuk asal tidak real; identitas tidak membenarkan perpanjangan domain.
@@ -20034,51 +20442,74 @@ Untuk tiga faktor $\sqrt{2}\sqrt7\sqrt{14}=\sqrt{196}=14$. Menggabungkan produk 
 #### 3. Banyak peubah, kelompok dan pangkat simbolik
 
 Dengan peubah nonnegatif,
-$$
+
+```math
 \begin{aligned}
 \sqrt{12a^5b^7}\sqrt{18a^3b^2}
  &=\sqrt{216a^8b^9}\\
  &=6a^4b^4\sqrt{6b}.
 \end{aligned}
-$$
+```
+
 Sederhanakan menggabungkan pangkat $5+3=8$, $7+2=9$, dan $216=36\cdot6$. Jika menyederhanakan masing-masing dulu, $2a^2b^3\sqrt{3ab}$ dikali $3ab\sqrt{2a}$ memberi $6a^3b^4\sqrt{6a^2b}=6a^4b^4\sqrt{6b}$ pada a≥0. Faktor luar $a$ muncul lagi saat menyederhanakan hasil akhir.
 
 Kelompok yang berpangkat merupakan basis juga. Pertimbangkan $\sqrt{(p+4)^7}\sqrt{p-2}$. Domain asal p≥2 (radikan pertama sendiri p≥−4, kedua p≥2). Maka
-$$
+
+```math
 (p+4)^3\sqrt{(p+4)(p-2)}=(p+4)^3\sqrt{p^2+2p-8}.
-$$
+```
+
 Bentuk pertama memperlihatkan faktor; bentuk kedua hasil kali yang diperluas. Keduanya sah pada p≥2. Jika Anda memperluas radikan menjadi kuadrat, jangan mengganti domain asal dengan domain kuadrat radikan hasil kali bila lebih luas. Pada contoh tersebut, daerah p≤−4 dapat memenuhi produk radikan nonnegatif padahal setidaknya akar kedua mempunyai radikan negatif di sisi itu.
 
 Contoh dengan kelompok $U=p-q$:
-$$\sqrt{20U^5}\sqrt{5U^3}=10 U^4 \quad(U\ge0).$$
+
+```math
+\sqrt{20U^5}\sqrt{5U^3}=10 U^4 \quad(U\ge0).
+```
+
 Sumber latihan 9.243 memuat pangkat ganjil dari selisih kelompok; asumsi p,q≥0 saja tidak cukup untuk p−q≥0. Syarat ini perlu dinyatakan, meskipun akhir $10U^4$ terdefinisi pada U negatif. Ekspresi yang disederhanakan tidak otomatis memperluas domain awal.
 
 ##### Indeks bilangan bulat simbolik
 
 Untuk n integer nonnegatif dan a>0,
-$$\sqrt{a^{2n+5}}\sqrt{a^3}=\sqrt{a^{2n+8}}=a^{n+4}.$$
+
+```math
+\sqrt{a^{2n+5}}\sqrt{a^3}=\sqrt{a^{2n+8}}=a^{n+4}.
+```
+
 Koefisien dari bentuk $\sqrt{3m^{3n+1}}\sqrt{12m^{n+3}}$ adalah $\sqrt{36}=6$, pangkat total $4n+4$; sehingga $6m^{2n+2}$ jika m>0. n tidak perlu diberi nilai khusus untuk membuktikan hasil: gunakan aturan eksponen lalu bagi pangkat genap dua. Jika n=0 memperkenalkan $0^0$ pada contoh tertentu, kita gunakan basis positif atau menyebut kondisi n≥1 ketika mengizinkan basis nol.
 
 #### 4. Distribusi ketika salah satu faktor berupa jumlah atau selisih
 
 R2 hlm. 679 memuat beberapa contoh sebagai gambar distribusi yang harus diperiksa visual. Aturannya sudah dikenal:
 
-$$\sqrt a(\sqrt b+\sqrt c)=\sqrt{ab}+\sqrt{ac}\quad(a,b,c\ge0).$$
+```math
+\sqrt a(\sqrt b+\sqrt c)=\sqrt{ab}+\sqrt{ac}\quad(a,b,c\ge0).
+```
 
 Perhatikan dua langkah yang berbeda: **distribusikan perkalian** ke dua suku, kemudian gabungkan radikan pada setiap produk. Jangan menggabungkan akar jumlah seolah-olah $\sqrt b+\sqrt c=\sqrt{b+c}$.
 
 Contoh:
-$$\sqrt7(3+\sqrt{14})=3\sqrt7+\sqrt{98}=3\sqrt7+7\sqrt2.$$
+
+```math
+\sqrt7(3+\sqrt{14})=3\sqrt7+\sqrt{98}=3\sqrt7+7\sqrt2.
+```
+
 Radikan 7 dan 2 berbeda, sehingga tidak digabung menjadi satu suku sejenis.
 
 Dengan minus:
-$$\sqrt{10}(\sqrt6-\sqrt{15})=\sqrt{60}-\sqrt{150}=2\sqrt{15}-5\sqrt6.$$
+
+```math
+\sqrt{10}(\sqrt6-\sqrt{15})=\sqrt{60}-\sqrt{150}=2\sqrt{15}-5\sqrt6.
+```
 
 Contoh variabel:
-$$
+
+```math
 \sqrt{8x^5y^2}(\sqrt{2x} - 3\sqrt{6x^3y^2})
 =4x^3y-12x^4y^2\sqrt3
-$$
+```
+
 untuk x,y≥0. Cara cek: produk pertama radikannya $16x^6y^2$; produk kedua $48x^8y^4$ dengan koefisien luar −3. Akar kedua $4x^4y^2\sqrt3$, sehingga akhir benar.
 
 Kadang setelah distribusi dua radikan menjadi sejenis: $\sqrt3(\sqrt{12}+2\sqrt{27})=6+18=24$. Kita boleh menjumlahkan bilangan itu karena keduanya sudah sederhana. Operasi penjumlahan radikal umum akan diperdalam pada §9.6; sekarang hanya distribusi yang sudah kita buktikan.
@@ -20087,51 +20518,88 @@ Kadang setelah distribusi dua radikan menjadi sejenis: $\sqrt3(\sqrt{12}+2\sqrt{
 
 Untuk a≥0,b>0, hasil bagi akar mengembalikan akar hasil bagi. Jika radikan menyederhana sebagai kuadrat sempurna, membagi dulu lebih efisien:
 
-$$\frac{\sqrt{176}}{\sqrt{11}}=\sqrt{16}=4.$$
+```math
+\frac{\sqrt{176}}{\sqrt{11}}=\sqrt{16}=4.
+```
 
 Jika pecahan tetap di radikan, rasionalkan seperti Bab sebelumnya:
-$$\frac{\sqrt{14}}{\sqrt3}=\frac{\sqrt{14}\sqrt3}{3}=\frac{\sqrt{42}}3.$$
+
+```math
+\frac{\sqrt{14}}{\sqrt3}=\frac{\sqrt{14}\sqrt3}{3}=\frac{\sqrt{42}}3.
+```
 
 Bila koefisien luar tidak sama, misalnya
-$$\frac{-6\sqrt{10}}{4\sqrt3}=-\frac32\frac{\sqrt{30}}3=-\frac{\sqrt{30}}2.$$
+
+```math
+\frac{-6\sqrt{10}}{4\sqrt3}=-\frac32\frac{\sqrt{30}}3=-\frac{\sqrt{30}}2.
+```
+
 Lakukan pembagian rasional pada angka di luar akar, jangan memasukkan tanda luar ke dalam radikan.
 
 Variabel dengan domain:
-$$\frac{\sqrt{98m^{11}n^8}}{\sqrt{2m^3n^2}}=\sqrt{49m^8n^6}=7m^4n^3\quad (m,n>0).$$
+
+```math
+\frac{\sqrt{98m^{11}n^8}}{\sqrt{2m^3n^2}}=\sqrt{49m^8n^6}=7m^4n^3\quad (m,n>0).
+```
+
 Meskipun hasil akhir terdefinisi n=0 atau m=0, ekspresi asal mempunyai penyebut nol di sana. Domain yang dinyatakan tetap positif pada m, n menurut pertanyaan. Untuk tanda bebas, numerator dan denominator harus terbukti bermakna; nilai mutlak mungkin diperlukan dan bentuk sederhana bisa memiliki cabang lain.
 
 Jika pembilang merupakan rasional yang mengandung kelompok:
-$$\frac{\sqrt{50(p-4)^8}}{\sqrt{2(p-4)^3}}=\sqrt{25(p-4)^5}=5(p-4)^2\sqrt{p-4},\quad p>4.$$
+
+```math
+\frac{\sqrt{50(p-4)^8}}{\sqrt{2(p-4)^3}}=\sqrt{25(p-4)^5}=5(p-4)^2\sqrt{p-4},\quad p>4.
+```
+
 Syarat awal: pembilang selalu nonnegatif, penyebut radikan pangkat ganjil harus positif, jadi p>4. Hasil akhir memiliki nilai pada p=4 tetapi bentuk asal tidak. Jangan mengabaikan batas yang hilang karena penyederhanaan.
 
 Jika polinomial di bawah akar dapat difaktorkan, gunakan hasil kali dan pembagian dengan syarat:
-$$\frac{\sqrt{x^2+x-12}}{\sqrt{x+4}}=\sqrt{x-3},\quad x\ge3.$$
+
+```math
+\frac{\sqrt{x^2+x-12}}{\sqrt{x+4}}=\sqrt{x-3},\quad x\ge3.
+```
+
 Asal memerlukan x+4>0 dan $(x+4)(x-3)\ge0$, jadi x≥3. Menghapus faktor x+4 sah karena positif pada domain. Untuk
-$$\frac{\sqrt{m(m-5)-m^2+5m}}{\sqrt{2m-3}}=\frac{\sqrt0}{\sqrt{2m-3}}=0,$$
+
+```math
+\frac{\sqrt{m(m-5)-m^2+5m}}{\sqrt{2m-3}}=\frac{\sqrt0}{\sqrt{2m-3}}=0,
+```
+
 domain tetap m>3/2. Nol pada pembilang bukan izin untuk membagi dengan nol atau mengambil akar denominator negatif. Sumber memuat contoh serupa dengan identitas pembilang nol.
 
 #### 6. Konjugat: mengapa dua pilihan tanda menghilangkan radikal denominator
 
 Dari faktorisasi polinomial, $(A+B)(A-B)=A^2-B^2$. Jika denominator berbentuk jumlah dua akar atau bilangan dan akar, hasil kuadrat menghilangkan masing-masing tanda akar. Misalnya:
-$$\frac4{7+\sqrt3}\cdot\frac{7-\sqrt3}{7-\sqrt3}
-=\frac{28-4\sqrt3}{49-3}=\frac{14-2\sqrt3}{23}.$$
+
+```math
+\frac4{7+\sqrt3}\cdot\frac{7-\sqrt3}{7-\sqrt3}
+=\frac{28-4\sqrt3}{49-3}=\frac{14-2\sqrt3}{23}.
+```
+
 Kita membagi faktor rasional bersama 2 setelahnya, bukan membuang akar atau tanda.
 
 Jika kedua bagian berakar:
-$$
+
+```math
 \frac5{\sqrt{11}-\sqrt2}
 =\frac{5(\sqrt{11}+\sqrt2)}{11-2}
 =\frac{5\sqrt{11}+5\sqrt2}{9}.
-$$
+```
+
 Penyebut bukan hasil penjumlahan 11+2: tanda konjugat menyisakan selisih kuadrat. Jika selisih kuadrat negatif, pindahkan tanda dengan benar:
-$$\frac2{\sqrt5+\sqrt7}=\frac{2(\sqrt5-\sqrt7)}{5-7}=\sqrt7-\sqrt5.$$
+
+```math
+\frac2{\sqrt5+\sqrt7}=\frac{2(\sqrt5-\sqrt7)}{5-7}=\sqrt7-\sqrt5.
+```
+
 Nilai asal positif; hasil ternyata positif karena $\sqrt7>\sqrt5$. Pemeriksaan tanda membantu menangkap kesalahan.
 
 Rasionalisasi dengan pembilang berakar juga memakai distribusi:
-$$
+
+```math
 \frac{\sqrt{3x}}{\sqrt5+\sqrt{2x}}
 =\frac{\sqrt{15x}-x\sqrt6}{5-2x}
-$$
+```
+
 pada x≥0 dan x≠5/2. Akar numerator dan denominator masing-masing real; konjugat tidak boleh nol. Di x=5/2, denominator asal positif, sehingga bentuk rasionalisasi yang diperoleh tidak mencakup titik itu. Nilai asal pada x=5/2 adalah $\sqrt{15/2}/(2\sqrt5)=\sqrt6/4$, dihitung langsung. Kita bisa menuliskan cabang terpisah.
 
 #### 7. Konjugat nol: syarat yang sering terlupakan
@@ -20139,46 +20607,62 @@ pada x≥0 dan x≠5/2. Akar numerator dan denominator masing-masing real; konju
 Konjugat A−B dari A+B dapat bernilai nol, meskipun A+B nonnol. Mengalikan dengan $(A-B)/(A-B)$ hanya sah jika $A-B\ne0$. Ini perbedaan antara identitas hasil kali dan operasi pembagian.
 
 Contoh $\frac{\sqrt a}{\sqrt a+\sqrt b}$ pada a,b≥0 dan a+b>0. Untuk a≠b:
-$$\frac{\sqrt a}{\sqrt a+\sqrt b}=\frac{a-\sqrt{ab}}{a-b}.$$
+
+```math
+\frac{\sqrt a}{\sqrt a+\sqrt b}=\frac{a-\sqrt{ab}}{a-b}.
+```
+
 Di a=b>0, nilai asal tepat 1/2. Rumus kanan memberi 0/0 dan tidak terdefinisi. Jangan menyatakan domain hasil adalah semua a,b≥0 setelah rasionalisasi. Tuliskan:
-$$
+
+```math
 \begin{cases}
 \dfrac{a-\sqrt{ab}}{a-b},&a,b\ge0,\ a\ne b,\\
 \tfrac12,&a=b>0.
 \end{cases}
-$$
+```
+
 Sumber jawaban 9.340 hlm. 721 memberi bentuk pertama; cabang kesamaan a=b perlu dinyatakan agar seluruh domain asal terjaga. Batas ini juga mengena pada soal 9.338, ketika denominator berupa $1+\sqrt{3y}$ dan konjugat bisa nol pada y=1/3; bentuk asal tetap bermakna.
 
 Untuk denominator **selisih** A−B pada A,B nonnegatif, denominator asal nonnol berarti A≠B. Konjugat A+B otomatis positif kecuali A=B=0, yang sudah dilarang. Jadi tidak perlu menambahkan cabang konjugat nol di luar domain asal untuk kasus itu. Tetapi bila A,B tidak selalu nonnegatif, jangan memakai alasan ini tanpa memeriksa.
 
 Kadang lebih sederhana menarik faktor bersama daripada konjugat. Misal
-$$\frac{\sqrt{18x}}{\sqrt{8x}+\sqrt{2x}}=\frac{3\sqrt{2x}}{2\sqrt{2x}+\sqrt{2x}}=1,\quad x>0.$$
+
+```math
+\frac{\sqrt{18x}}{\sqrt{8x}+\sqrt{2x}}=\frac{3\sqrt{2x}}{2\sqrt{2x}+\sqrt{2x}}=1,\quad x>0.
+```
+
 Menggunakan konjugat dapat menghasilkan pecahan yang kemudian menyederhana 1, namun domain tetap. Di x=0 kedua akar denominator nol, sehingga bentuk asal tidak sah meskipun hasil akhir 1.
 
 Dengan radikal numerator banyak peubah:
-$$
+
+```math
 \frac{\sqrt{18a^3b^5}}{5-\sqrt{2ab}}
 =\frac{15ab^2\sqrt{2ab}+6a^2b^3}{25-2ab}
-$$
+```
+
 untuk a,b≥0 dan 2ab≠25. Kuadrat numerator $\sqrt{18a^3b^5}$ menyederhanakan $3ab^2\sqrt{2ab}$, produk dengan konjugat $5+\sqrt{2ab}$ memberi $15ab^2\sqrt{2ab}+6a^2b^3$. Karena denominator selisih, konjugat 5+akar selalu positif.
 
 #### 8. R1: rasionalisasi pembilang juga sah
 
 R1 hlm. 67–68 memperlihatkan dua arah: hilangkan radikal pada denominator atau pada numerator. Alasan pemilihan tergantung masalah. Contoh pembilang yang memuat selisih:
-$$
+
+```math
 \frac{\sqrt{x+h}-\sqrt x}{h}
 \cdot\frac{\sqrt{x+h}+\sqrt x}{\sqrt{x+h}+\sqrt x}
 =\frac{(x+h)-x}{h(\sqrt{x+h}+\sqrt x)}
 =\frac1{\sqrt{x+h}+\sqrt x}.
-$$
+```
+
 Syarat x≥0, x+h≥0, h≠0; kedua akar tidak dapat sama-sama nol bila h≠0, jadi konjugat jumlah positif. Pencoretan h sah karena h≠0. Bentuk terakhir mungkin punya makna di h=0 untuk x>0, tetapi bentuk asal tidak; bila kelak menghitung limit, perbedaan domain itu penting. Kita tidak sedang mendefinisikan limit di sini.
 
 Untuk pembilang jumlah, gunakan konjugat selisih hanya bila nonnol:
-$$
+
+```math
 \frac{\sqrt{x+5}+2}{x+1}
 =\frac{x+1}{(x+1)(\sqrt{x+5}-2)}
 =\frac1{\sqrt{x+5}-2},
-$$
+```
+
 dengan x≥−5 dan x≠−1. Konjugat pembilang nol tepat saat x=-1, sudah dikecualikan oleh denominator asal. Jika denominator awal berbeda, titik konjugat nol mungkin masih merupakan cabang yang harus dipisahkan. Ini latihan dari jenis R1, bukan transkripsi latihan aslinya.
 
 Kita akan kembali ke semua bentuk R1 termasuk invers $a+b\sqrt d$, bentuk dua radikal pada pembilang dan denominator, produk bentuk aljabar dan domain simbolik, pada bab 3.3 C dan persamaan akar 3.4. Menutup satu bagian yang mirip tidak sama dengan menutup seluruh seksi R1.
@@ -20190,9 +20674,17 @@ Kita akan kembali ke semua bentuk R1 termasuk invers $a+b\sqrt d$, bentuk dua ra
 **Kemiringan horizontal:** dari titik (-7,3) ke (-2,3), perubahan y=0 dan perubahan x=5, maka kemiringan 0. Jika perubahan x nol, tidak ada kemiringan real terhingga.
 
 **Produk/pembagian rasional campuran:** 
-$$\frac{6x^2-24x}{x^2-x-12}\cdot\frac{x+3}{x^2-4}\div\frac{3x}{x-2}.$$
+
+```math
+\frac{6x^2-24x}{x^2-x-12}\cdot\frac{x+3}{x^2-4}\div\frac{3x}{x-2}.
+```
+
 Domain awal x≠4,-3,±2,0 (denominator awal dan pembagi tak boleh nol). Faktorkan:
-$$\frac{6x(x-4)}{(x-4)(x+3)}\cdot\frac{x+3}{(x-2)(x+2)}\cdot\frac{x-2}{3x}=\frac2{x+2}.$$
+
+```math
+\frac{6x(x-4)}{(x-4)(x+3)}\cdot\frac{x+3}{(x-2)(x+2)}\cdot\frac{x-2}{3x}=\frac2{x+2}.
+```
+
 Simpan semua pengecualian asal.
 
 **Akar monomial genap:** $\sqrt{a^4b^6c^{10}}=a^2|b|^3|c|^5$ pada real bebas; bila semua nonnegatif hilangkan nilai mutlak. **Akar monomial ganjil:** $\sqrt{20x^5y^7z^8}=2x^2y^3z^4\sqrt{5xy}$ pada peubah nonnegatif.
@@ -20625,10 +21117,10 @@ Bayangkan dua pita dengan panjang masing-masing $\sqrt{13}$ meter. Panjang bersa
 
 Sebuah *suku* adalah bagian yang dihubungkan dengan penjumlahan; koefisien ialah faktor yang mengalikan bentuk yang sedang dibicarakan. Dalam $7\sqrt{13}$, 7 koefisien, 13 radikan. Koefisien bisa berupa bentuk aljabar, misalnya $u^2$. Dengan distributivitas,
 
-$$
+```math
 a\sqrt d+b\sqrt d=(a+b)\sqrt d,\qquad
 a\sqrt d-b\sqrt d=(a-b)\sqrt d
-$$
+```
 
 untuk $d\ge0$. Hukum ini bukan hukum khusus akar. Ganti $\sqrt d$ dengan huruf $t$; yang terjadi hanyalah $at+bt=(a+b)t$. Kembali ganti huruf $t$ dengan akarnya.
 
@@ -20646,31 +21138,31 @@ Tulis faktor kuadrat sempurna di dalam radikan. Dengan radikan nonnegatif dan fa
 
 Contoh:
 
-$$
+```math
 \begin{aligned}
 3\sqrt{63}-2\sqrt{28}+\sqrt{175}
 &=3(3\sqrt7)-2(2\sqrt7)+5\sqrt7\\
 &=(9-4+5)\sqrt7=10\sqrt7.
 \end{aligned}
-$$
+```
 
 Jika $\sqrt{63}$ langsung ditandai tidak sejenis dengan $\sqrt{28}$, peluang pengumpulan tertutup. Kedua radikan ternyata memuat faktor bebas kuadrat 7 yang sama.
 
 Untuk $t\ge0$, $\sqrt{18t^3}=3t\sqrt{2t}$. Jadi
 
-$$
+```math
 5\sqrt{18t^3}+2t\sqrt{8t}
 =15t\sqrt{2t}+4t\sqrt{2t}=19t\sqrt{2t}.
-$$
+```
 
 Di sini $t^3\ge0$ memaksa $t\ge0$. Bila suatu peubah berdiri hanya pada pangkat genap, jangan menambahkan pembatas yang tidak perlu: $\sqrt{20s^2}=2|s|\sqrt5$ untuk semua real $s$. Sehingga $\sqrt{45s^2}-\sqrt{20s^2}=|s|\sqrt5$. Bila $s<0$, mengganti $|s|$ dengan $s$ akan memberi tanda salah.
 
 Contoh polinomial koefisien, $v\ge0$:
 
-$$
+```math
 4u^2\sqrt{75v}-3u\sqrt{12v}+u\sqrt{3v}
 =(20u^2-5u)\sqrt{3v}=5u(4u-1)\sqrt{3v}.
-$$
+```
 
 Bentuk penjumlahan maupun bentuk faktor benar; pilih sesuai tujuan. Bila mencari kapan ekspresi nol, bentuk faktor lebih berguna. Untuk mengevaluasi pada $u=2$, bentuk koefisien tunggal lebih mudah. Nilai mutlak tetap diperlukan untuk akar pangkat genap yang tidak dibatasi tanda.
 
@@ -20686,30 +21178,30 @@ Cara kerja yang dapat digunakan tanpa menebak:
 
 Pada Bab 3.1 kita telah membuktikan $a(b+c)=ab+ac$. Akar real adalah bilangan, sehingga distribusi berlaku juga padanya. Satu faktor mesti mengalikan **semua** suku dalam kelompok.
 
-$$
+```math
 \sqrt{11}(2\sqrt{22}-5)
 =2\sqrt{242}-5\sqrt{11}
 =22\sqrt2-5\sqrt{11}.
-$$
+```
 
 Untuk dua binomial, tulis empat kontribusi, termasuk tanda:
 
-$$
+```math
 (\sqrt3+2\sqrt5)(\sqrt7-\sqrt{12})
 =\sqrt{21}-6+2\sqrt{35}-4\sqrt{15}.
-$$
+```
 
 Perhatikan langkah: $\sqrt3\sqrt{12}=\sqrt{36}=6$, dan $2\sqrt5\sqrt{12}=2\sqrt{60}=4\sqrt{15}$. Tidak semua empat hasil dapat digabungkan.
 
 Contoh lain dengan dua basis sama:
 
-$$
+```math
 \begin{aligned}
 (3\sqrt2-4\sqrt7)(5\sqrt2+2\sqrt7)
 &=30+6\sqrt{14}-20\sqrt{14}-56\\
 &=-26-14\sqrt{14}.
 \end{aligned}
-$$
+```
 
 Diagram matriks berikut memeriksa empat kontribusi:
 
@@ -20724,18 +21216,18 @@ Dengan menjumlah semua sel, kita memperoleh hasil sama. Setiap sel punya alasan:
 
 Identitas $(A+B)^2=A^2+2AB+B^2$ berlaku untuk real $A,B$. Untuk selisih, $(A-B)^2=A^2-2AB+B^2$. Contoh:
 
-$$
+```math
 (4-\sqrt{19})^2=16-8\sqrt{19}+19=35-8\sqrt{19}.
-$$
+```
 
 Untuk $x\ge0$, $(3x+\sqrt{7x})^2=9x^2+6x\sqrt{7x}+7x$. Suku tengah menyimpan interaksi kedua bagian; tidak boleh dihapus.
 
 Berbeda dengan kuadrat, pasangan konjugat mempunyai tanda tengah berlawanan:
 
-$$
+```math
 (3\sqrt{10}+2\sqrt7)(3\sqrt{10}-2\sqrt7)
 =90-28=62.
-$$
+```
 
 Bila $x,y\ge0$, $(\sqrt{3x}+\sqrt{2y})(\sqrt{3x}-\sqrt{2y})=3x-2y$. Nilainya dapat positif, negatif atau nol. Konjugat bukan jaminan hasil positif; ia hanya menghilangkan suku silang dari identitas selisih kuadrat.
 
@@ -20743,33 +21235,33 @@ Bila $x,y\ge0$, $(\sqrt{3x}+\sqrt{2y})(\sqrt{3x}-\sqrt{2y})=3x-2y$. Nilainya dap
 
 Untuk membagi, ingat bab sebelumnya: mengalikan pecahan dengan $C/C$ sah hanya bila $C\ne0$. Dalam contoh angka berikut, $3-\sqrt2\ne0$, karena kuadrat keduanya 9 dan 2 berbeda.
 
-$$
+```math
 \frac{2+\sqrt7}{3-\sqrt2}
 =\frac{(2+\sqrt7)(3+\sqrt2)}{9-2}
 =\frac{6+2\sqrt2+3\sqrt7+\sqrt{14}}7.
-$$
+```
 
 Meskipun penyebut hilang radikalnya, pembilang justru mungkin punya lebih banyak jenis radikal. Ini bukan kesalahan. Rasionalisasi penyebut berarti memperoleh penyebut tanpa akar pada bentuk, bukan mengubah nilai ekspresi menjadi bilangan rasional.
 
 Kasus radikan sama:
 
-$$
+```math
 \frac{4-\sqrt{11}}{5+\sqrt{11}}
 =\frac{(4-\sqrt{11})(5-\sqrt{11})}{14}
 =\frac{31-9\sqrt{11}}{14}.
-$$
+```
 
 Kasus pembilang monomial: $\sqrt6/(\sqrt{10}-\sqrt3)=(\sqrt{60}+\sqrt{18})/7=(2\sqrt{15}+3\sqrt2)/7$.
 
 Kasus penyebut sum dengan konjugat nol:
 
-$$
+```math
 \frac{1}{4+\sqrt{x}}=
 \begin{cases}
 \dfrac{4-\sqrt{x}}{16-x},&x\ge0,\ x\ne16,\\[4pt]
 \dfrac18,&x=16.
 \end{cases}
-$$
+```
 
 Pecahan asli sah untuk semua $x\ge0$. Pecahan hasil rasionalisasi tidak sah saat $x=16$. Sebab pada titik itu faktor pengali $4-\sqrt{x}=0$. Satu formula tidak harus mencakup seluruh domain asal bila kita menyediakan cabang yang hilang. Untuk penyebut selisih, misalnya $4-\sqrt x$, titik $x=16$ sejak awal dilarang. Jangan memberi nilai pada titik yang awalnya tidak terdefinisi.
 
@@ -20777,9 +21269,9 @@ Pecahan asli sah untuk semua $x\ge0$. Pecahan hasil rasionalisasi tidak sah saat
 
 Ambil bilangan rasional $a,b,c,e$, integer positif $d$. Dengan $(\sqrt d)^2=d$,
 
-$$
+```math
 (a+b\sqrt d)(c+e\sqrt d)=ac+dbe+(ae+bc)\sqrt d.
-$$
+```
 
 Jadi bentuk ini tertutup terhadap penjumlahan, pengurangan, dan perkalian. *Tertutup* berarti setelah melakukan operasi yang disebut, hasil tetap dapat ditulis dalam keluarga bentuk yang sama, bukan berarti semua bilangan real berada dalam keluarga tersebut.
 
@@ -20791,17 +21283,17 @@ Konsekuensi keunikan: jika $a+b\sqrt d=c+e\sqrt d$, maka $a-c=(e-b)\sqrt d$. Jik
 
 Invers suatu bentuk nonnol adalah bilangan yang bila dikalikan menghasilkan 1. Tulis
 
-$$
+```math
 \frac1{a+b\sqrt d}=\frac{a-b\sqrt d}{a^2-db^2}.
-$$
+```
 
 Mengapa penyebut kanan tidak nol saat $d$ nonsquare dan bentuk kiri nonnol? Jika $b=0$, $a\ne0$ sehingga $a^2>0$. Jika $b\ne0$ dan $a^2-db^2=0$, maka $\sqrt d=|a/b|$ rasional, bertentangan dengan bukti sebelumnya. Jadi formula memang selalu berlaku untuk elemen nonnol keluarga itu. Bila $d$ kuadrat, bentuk tersebut rasional; invers dihitung langsung jika nilai tidak nol. Jangan menggunakan formula konjugat dengan penyebut nol.
 
 Contoh:
 
-$$
+```math
 \frac1{6-2\sqrt5}=\frac{6+2\sqrt5}{36-20}=\frac{3+\sqrt5}8,
-$$
+```
 
 dan $(6-2\sqrt5)(3+\sqrt5)/8=1$.
 
@@ -20813,30 +21305,30 @@ Klaim $a+b\sqrt d$ dengan $b\ne0$ irasional berlaku saat $a,b$ rasional dan $d$ 
 
 R1 meminta latihan kedua arah. Untuk pembilang akar dikurangi konstanta, gunakan konjugat pembilang dan kalikan pembilang serta penyebut:
 
-$$
+```math
 \frac{\sqrt{5u+9}-3}{4}
 =\frac{5u}{4(\sqrt{5u+9}+3)},\qquad u\ge-9/5.
-$$
+```
 
 Konjugat selalu positif. Untuk pembilang sum, konjugat bisa nol:
 
-$$
+```math
 \frac{\sqrt{4u+9}+3}{2}
 =\frac{4u}{2(\sqrt{4u+9}-3)}\quad(u\ge-9/4,\ u\ne0).
-$$
+```
 
 Pada $u=0$, ekspresi asli 3; rumus kanan menjadi $0/0$. Laporkan cabang 3. Inilah alasan syarat perlu dicatat ketika rasionalisasi pembilang.
 
 Jika $h\ne0$, radikan $x+kh$ dan $x$ berbeda untuk $k\ne0$; domain keduanya tetap nonnegatif. Contoh empat varian:
 
-$$
+```math
 \begin{aligned}
 \frac{\sqrt{x+3h}-\sqrt x}{h}&=\frac3{\sqrt{x+3h}+\sqrt x},\\
 \frac{\sqrt{x-2h}-\sqrt x}{h}&=\frac{-2}{\sqrt{x-2h}+\sqrt x},\\
 \frac{\sqrt{x+4h}+\sqrt x}{h}&=\frac4{\sqrt{x+4h}-\sqrt x},\\
 \frac{\sqrt{x-5h}+\sqrt x}{h}&=\frac{-5}{\sqrt{x-5h}-\sqrt x}.
 \end{aligned}
-$$
+```
 
 Untuk tiap baris, radikan $x$ dan radikan yang digeser wajib nonnegatif; $h\ne0$ menjamin konjugat tak nol. Pada baris pertama, $(x+3h)-x=3h$ membatalkan $h$ yang diketahui nonnol. Ini bukan penghapusan sembarang. Empat bentuk ini akan berguna ketika mempelajari perubahan suatu fungsi, tetapi di sini hanya identitas aljabar.
 
@@ -21231,9 +21723,9 @@ Persamaan akar (*radical equation*) adalah persamaan yang memuat peubah di dalam
 
 Tanda akar kuadrat tanpa minus adalah akar utama. Jadi $\sqrt{3x+1}\ge0$ selama terdefinisi. **Dua syarat** muncul sebelum melakukan operasi: $3x+1\ge0$ dan sisi kanan $4\ge0$. Dengan mengkuadratkan:
 
-$$
+```math
 3x+1=16,\quad 3x=15,\quad x=5.
-$$
+```
 
 Cek persamaan asli: $\sqrt{16}=4$. Karena domain memenuhi, himpunan solusi $\{5\}$.
 
@@ -21247,11 +21739,11 @@ Jika diketahui $A\ge0,B\ge0$, maka dari $A^2=B^2$ boleh kembali ke $A=B$. Bukti:
 
 Untuk fungsi sembarang $F,G$,
 
-$$
+```math
 \sqrt{F(x)}=G(x)
 \quad\Longleftrightarrow\quad
 F(x)=G(x)^2,\quad G(x)\ge0
-$$
+```
 
 di titik ketika $F,G$ terdefinisi dan real. Bukti kiri ke kanan: kuadrat dan nonnegativitas akar utama. Dari kanan: $F=G^2\ge0$ dan $\sqrt F=\sqrt{G^2}=|G|=G$.
 
@@ -21271,10 +21763,10 @@ Cek tidak dapat dilewati walaupun proses kuadrat biasa berhasil pada banyak cont
 
 ##### Isolasi sebelum kuadrat
 
-$$
+```math
 2\sqrt{5x-4}-8=0
 \Longleftrightarrow \sqrt{5x-4}=4.
-$$
+```
 
 Domain $x\ge4/5$. Kuadrat memberi $5x-4=16$, $x=4$. Cek asli: $2(4)-8=0$.
 
@@ -21311,20 +21803,21 @@ Jika $\sqrt{x-3}=4+\sqrt x$, domain $x\ge3$. Kiri lebih kecil daripada $\sqrt x$
 
 Jika $\sqrt{x-3}=3-\sqrt x$, domain $x\ge3$ dan $3-\sqrt x\ge0$ yakni $x\le9$. Kuadrat:
 
-$$
+```math
 x-3=9-6\sqrt x+x,\qquad 6\sqrt x=12.
-$$
+```
 
 Maka $\sqrt x=2$ dan $x=4$. Cek $\sqrt1=3-2=1$.
 
 Jika $\sqrt{x-3}=4+2\sqrt x$, lagi tidak ada solusi karena kiri kurang dari $\sqrt x$, kanan lebih besar. Tetapi bila tanda berubah menjadi $\sqrt{x-3}=5-2\sqrt x$, perhitungan juga berubah. Letakkan $t=\sqrt x$; ini substitusi, dengan syarat $\sqrt3\le t\le5/2$. Kuadrat:
 
-$$
+```math
 t^2-3=(5-2t)^2=25-20t+4t^2,
-$$
-$$
+```
+
+```math
 3t^2-20t+28=(t-2)(3t-14)=0.
-$$
+```
 
 $t=2$ atau $14/3$. Yang kedua melanggar batas $5/2$. Untuk $t=2$, $x=4$, cek asli 1 = 5−4. Dengan substitusi $t$ yang terikat nonnegatif, kita tidak kehilangan arti akar utama.
 
@@ -21336,10 +21829,10 @@ Variasi dengan solusi rasional bukan integer: $\sqrt{x-5}=4-\sqrt x$ memerlukan 
 
 Selesaikan $\sqrt{x+5}+\sqrt{x-2}=7$. Domain $x\ge2$. Isolasi: $\sqrt{x+5}=7-\sqrt{x-2}$ dengan $x\le51$. Kuadrat:
 
-$$
+```math
 x+5=49-14\sqrt{x-2}+x-2
 \quad\Rightarrow\quad14\sqrt{x-2}=42.
-$$
+```
 
 Akar yang tersisa 3; kuadrat lagi memberi $x-2=9$, $x=11$. Cek $\sqrt{16}+\sqrt9=4+3=7$. Selisih dua radikan tetap adalah 7; proses tidak harus selalu menghasilkan kuadrat tingkat tinggi. Jika persamaan yang lebih panjang muncul, pecah langkah, simpan batas tanda dan kerjakan sampai calon dapat dicek.
 
@@ -21359,10 +21852,10 @@ $S=80+8\sqrt{E+9}$ adalah model taksiran jumlah transaksi harian dengan $E$ kary
 
 Dalam model rangkaian LC ideal, $f=1/(2\pi\sqrt{LC})$ untuk induktansi $L>0$ (henry), kapasitansi $C>0$ (farad) dan frekuensi $f>0$ (hertz). Untuk $L=1/4$ H, $C=1/100$ F, $\sqrt{LC}=1/20$, jadi $f=10/\pi\approx3.18$ Hz. Sebaliknya jika $f=5/\pi$ Hz dan $C=1/100$ F, isolasi akar:
 
-$$
+```math
 \sqrt{LC}=\frac1{2\pi f}=\frac1{10},\quad
 LC=\frac1{100},\quad L=1\text{ H}.
-$$
+```
 
 Ini contoh matematika dari model ideal, tanpa memperkirakan rugi-rugi, parasitik atau pengukuran aktual.
 
@@ -21761,17 +22254,20 @@ Pembilang $\sqrt{(3t+5)^2}=|3t+5|$. Penyebut membutuhkan $3t+5>0$, jadi $t>-5/3$
 ##### B. Kelompok multipangkat dengan cabang
 
 Misal $P=2u-v,\ Q=u+4v,\ R=3u-v$. Sederhanakan $\sqrt{P^{12}Q^{10}R^7}$. Radikan asli nonnegatif jika $R\ge0$ atau $P=0$ atau $Q=0$. Pada $R\ge0$:
-$$
+
+```math
 \sqrt{P^{12}Q^{10}R^7}=P^6|Q|^5R^3\sqrt R.
-$$
+```
+
 Pada $R<0$ dan $PQ=0$, akar asal nol; bentuk terpisah $\sqrt R$ tidak didefinisikan di real. Dengan menyatakan cabang eksplisit kita tidak menghilangkan input sah. Ini contoh alasan domain harus ditemukan sebelum pemisahan faktor.
 
 ##### C. Konjugat dan faktor yang dapat dicoret
 
-$$
+```math
 \frac{\sqrt{3u}+\sqrt{5u}}{\sqrt{7u}-\sqrt{2u}}=\frac{\sqrt3+\sqrt5}{\sqrt7-\sqrt2}
 =\frac{\sqrt{21}+\sqrt6+\sqrt{35}+\sqrt{10}}5
-$$
+```
+
 pada $u>0$. Langkah pertama menggunakan $\sqrt u$ sebagai faktor yang dapat dibagi karena nonnol. Pada $u=0$ bentuk asal $0/0$ sehingga tidak boleh disertakan. Tidak ada keperluan menambah $u$ pada denominator akhir.
 
 ##### D. Dua calon dan tidak ada calon
@@ -22140,9 +22636,9 @@ Audit paket: sumber dibaca sampai akhir Bab 9 termasuk seluruh paket jawaban, 13
 
 Pada pecahan $5/7$, pembilang dan penyebut adalah bilangan bulat, denominator 7 bukan nol. Pada
 
-$$
+```math
 \frac{2x+7}{x^2-4}
-$$
+```
 
 yang berada atas dan bawah sekarang polinomial (bentuk jumlah suku dengan pangkat peubah integer nonnegatif). Nilai pecahan bergantung pada $x$. Ini **ekspresi**, bukan persamaan: belum ada dua ruas yang harus dibandingkan.
 
@@ -22179,9 +22675,11 @@ Jika real $A,B$ memenuhi $AB=0$, maka setidaknya satu nol. Bukti: bila $A=0$, se
 Induksi sederhana secara berulang menunjukkan produk berhingga nol iff setidaknya satu faktor nol. Ini berlaku di real; tidak dapat diasumsikan di setiap sistem abstrak (contoh sistem modulo komposit dapat mempunyai pembagi nol). Pada unit ini kita bekerja di real.
 
 Contoh domain:
-$$
+
+```math
 \frac{7x-3}{x(x+4)(3x-2)(x-8)}.
-$$
+```
+
 Produk denominator nol jika $x=0,-4,2/3,8$. Seluruhnya dilarang. Jangan hanya mengambil nilai 0 karena melihat faktor $x$.
 
 Untuk $\frac{3x+1}{x^2-x-12}$ denominator belum terfaktor. Cari pasangan dengan hasil kali −12 dan jumlah −1: −4 dan 3. Maka $(x-4)(x+3)$ dan domain $x\ne4,-3$.
@@ -22193,46 +22691,58 @@ Pangkat faktor tidak menciptakan akar baru: $(x-2)^4=0$ iff $x=2$. Jika denomina
 ##### Bila tidak bisa difaktorkan menjadi faktor integer
 
 Jangan menyatakan tidak punya akar real hanya karena tidak menemukan pasangan integer. Misal $t^2-5t+2=0$. Lengkapi kuadrat:
-$$
+
+```math
 t^2-5t=-2,\quad (t-5/2)^2=25/4-2=17/4.
-$$
+```
+
 Ambil dua akar dari Bab 3.3: $t=(5\pm\sqrt{17})/2$. Kedua nilai real harus dilarang. Ini contoh lokal yang cukup untuk menemukan domain, metode lengkap kuadrat akan dibahas di 4.3. Jika setelah melengkapkan kuadrat sisi kanan negatif, tidak ada akar real.
 
 #### 4. Kesamaan pecahan dan tanda: bukti dua arah
 
 Untuk real $A,B,C,D$ dengan $B,D\ne0$,
-$$
+
+```math
 \frac AB=\frac CD\quad\Longleftrightarrow\quad AD=BC.
-$$
+```
+
 Arah maju: kalikan kedua ruas dengan $BD$. Arah balik: bagi kedua ruas $AD=BC$ dengan $BD$ dan gunakan invers faktor. Jika $B=0$ atau $D=0$, perkalian silang mungkin menghasilkan kesamaan benar namun pecahan asal tidak ada; kondisi wajib, bukan hiasan.
 
 Contoh $\frac{2u}{3}=\frac{8u^2}{12u}$ pada $u\ne0$ karena produk silang keduanya $24u^2$. Untuk $u=0$, bentuk kiri 0 tetapi kanan tidak terdefinisi, sehingga kedua ekspresi tidak memiliki domain sama bila batas tidak dibawa.
 
 Untuk $B\ne0$:
-$$
+
+```math
 -\frac AB=\frac{-A}{B}=\frac A{-B}.
-$$
+```
+
 Bukti: $-A=(-1)A$ dan $(-B)^{-1}=-B^{-1}$; ketiganya $-AB^{-1}$. Memindahkan minus ke seluruh pembilang atau denominator memakai distribusi pada semua suku: $-(x-6)=-x+6$, bukan $-x-6$.
 
 Contoh $-\frac{3u-5}{2u+7}=\frac{-3u+5}{2u+7}$ untuk $u\ne-7/2$. Jika denominator $4-v$, maka
-$$
+
+```math
 -\frac{7}{4-v}=\frac{7}{v-4},\quad v\ne4.
-$$
+```
+
 Karena $4-v=-(v-4)$ dan ada dua negatif, keduanya hilang. Contoh dua perbedaan tanda $-\frac{4+w}{-w-9}=\frac{w+4}{w+9}$, $w\ne-9$. Tuliskan faktor -1 secara eksplisit jika bingung.
 
 #### 5. Mengapa mencoret faktor sah dan tidak sah mencoret suku
 
 *Reduksi* berarti menulis bentuk quotient yang lebih sederhana tanpa mengubah nilai pada domain asal. *Cancel/cancelling* berarti mencoret faktor bersama; bukan menghapus simbol karena tampak sama posisi kiri/kanan. Jika $U,V,K$ real, $V,K\ne0$,
-$$
+
+```math
 \frac{UK}{VK}=\frac UV\cdot\frac KK=\frac UV,
-$$
+```
+
 karena $K/K=1$. Untuk polinomial faktor $K(x)$, identitas berlaku saat $K(x)\ne0$. Itulah alasan mencatat domain sebelum mencoret.
 
 Bandingkan:
-$$
+
+```math
 \frac{3x(x+4)}{6x(x-2)}
 =\frac{x+4}{2(x-2)},\qquad x\ne0,2.
-$$
+```
+
 Pada $x=0$, bentuk baru tampak bernilai -1, tetapi asal $0/0$ tidak bermakna. Jika memakai bentuk baru untuk mengevaluasi ekspresi asal, tetap tolak 0.
 
 Tidak sah: $(x+4)/(x+6)$ “coret x” menjadi 4/6. Ambil $x=2$; asal 6/8=3/4, hasil salah 2/3. Karena $x$ merupakan suku, bukan faktor dari seluruh numerator/denominator. Satu counterexample menyangkal aturan tak sah.
@@ -22240,53 +22750,67 @@ Tidak sah: $(x+4)/(x+6)$ “coret x” menjadi 4/6. Ambil $x=2$; asal 6/8=3/4, h
 #### 6. Reduksi menurut keluarga
 
 **Konstanta dan monomial.**
-$$
+
+```math
 \frac{14a^4b^5}{21a^2b^2c}
 =\frac{2a^2b^3}{3c},\qquad a,b,c\ne0.
-$$
+```
+
 Koefisien dibagi FPB 7, eksponen basis sama dikurangkan. Syarat semua basis di denominator asal harus nonnol. Untuk $\frac{6}{9x-18}$, keluarkan 9 dari denominator, kurangi faktor integer 3: $\frac2{3(x-2)}$, domain $x\ne2$.
 
 **Kelompok berulang dan faktor invers tanda.**
-$$
+
+```math
 \frac{(x-4)^3(x+5)^2}{(x-4)(x+5)^5}
 =\frac{(x-4)^2}{(x+5)^3},\quad x\ne4,-5.
-$$
+```
+
 Untuk $\frac{3u-2v}{2v-3u}$, denominator $=-(3u-2v)$, hasil -1 dengan syarat $3u\ne2v$. Konstanta -1 bukan berlaku pada semua pasangan.
 
 **Trinomial monik/nonmonik.** 
-$$
+
+```math
 \frac{x^2+4x-12}{x^2-5x+6}
 =\frac{(x+6)(x-2)}{(x-2)(x-3)}
 =\frac{x+6}{x-3},\quad x\ne2,3.
-$$
+```
+
 Untuk
-$$
+
+```math
 \frac{6u^2+5u-4}{6u^2-7u+2}
 =\frac{(3u+4)(2u-1)}{(3u-2)(2u-1)}
 =\frac{3u+4}{3u-2},\quad u\ne1/2,2/3.
-$$
+```
+
 Pastikan faktor diekspansi kembali; memilih sebarang faktor yang tampak sama tidak cukup.
 
 **Faktor global dan kuadrat.**
-$$
+
+```math
 \frac{-12x^3a(x^2-25)}{3x^3-9x^2-30x}
 =\frac{-12x^3a(x-5)(x+5)}{3x(x-5)(x+2)}
 =-\frac{4x^2a(x+5)}{x+2},\quad x\ne0,5,-2.
-$$
+```
+
 Cek denominator $3x(x^2-3x-10)$ benar. Pada $x=0$ atau 5, bentuk tereduksi memiliki nilai, namun tidak sah untuk asal.
 
 **Homogen dua peubah.**
-$$
+
+```math
 \frac{15x^2+23xy+4y^2}{9x^2+6xy+y^2}
 =\frac{(3x+4y)(5x+y)}{(3x+y)^2}.
-$$
+```
+
 Di sini tidak ada faktor bersama secara umum. Saat pembilang dirancang $(3x+y)(5x+4y)=15x^2+17xy+4y^2$, maka quotient dapat direduksi menjadi $(5x+4y)/(3x+y)$ dengan syarat $3x+y\ne0$. Memeriksa bentuk faktor menghindari pencoretan yang salah.
 
 **Konstanta sebagai denominator dan suku panjang.**
-$$
+
+```math
 \frac{8x-12}{-4}=-2x+3,\qquad
 \frac{x^5-x^3}{x^2}=x^3-x,\quad x\ne0.
-$$
+```
+
 Pada kedua contoh, pembilang dapat difaktorkan dahulu, atau bagi setiap suku dengan denominator (distribusi perkalian invers). Untuk $\frac{x}{x^3+4x}$, denominator $x(x^2+4)$, hasil $1/(x^2+4)$ dengan $x\ne0$. Jika denominator $x^2+4$ tidak punya akar, bentuk tereduksi berlaku pada semua real sebagai ekspresi baru, namun bukan domain asal.
 
 ##### Bentuk paling sederhana dan kelas koefisien
@@ -22718,9 +23242,11 @@ Audit: 160 latihan,25 evaluasi,185 pembahasan; 134 pemeriksaan simbolik eksak,40
 #### 1. Produk pecahan: mengapa numerator dengan numerator?
 
 Untuk bilangan real $A,B,C,D$ dengan $B,D\ne0$,
-$$
+
+```math
 \frac AB\cdot\frac CD=(AB^{-1})(CD^{-1})=AC(BD)^{-1}=\frac{AC}{BD}.
-$$
+```
+
 Langkah tengah memakai asosiatif dan komutatif; $B^{-1}D^{-1}=(BD)^{-1}$ karena $(BD)(B^{-1}D^{-1})=1$ dan invers unik. Ini bukti, bukan aturan yang muncul karena kebiasaan susunan simbol.
 
 Ketika $A,B,C,D$ adalah ekspresi polinomial, mereka bernilai real pada input yang diberikan. Maka identitas sama berlaku **pada domain kedua pecahan**. Tidak ada aturan bahwa denominator dapat nol asal pembilang dari pecahan lain juga nol. Produk tidak pernah mendefinisikan nilai yang tidak dimiliki faktor.
@@ -22728,10 +23254,12 @@ Ketika $A,B,C,D$ adalah ekspresi polinomial, mereka bernilai real pada input yan
 Contoh bilangan: $14/15\cdot9/28=(1/2)(3/5)=3/10$ setelah mencoret faktor bersama lintas pecahan. Cara cepat: sebelum mengalikan 14×9 dan 15×28, bagi 14 dan 28 dengan 14, bagi 9 dan 15 dengan 3.
 
 Contoh polinomial:
-$$
+
+```math
 \frac{3x}{7y}\cdot\frac{14y^2}{9x^2}
 =\frac{2y}{3x},\quad x,y\ne0.
-$$
+```
+
 Kita boleh mencoret $x$ lintas pecahan karena faktor denominator asal $x^2$ nonnol. Kita tidak boleh menyatakan $y=0$ sekarang sah, karena denominator asal $7y$ memerlukan $y\ne0$.
 
 Prosedur:
@@ -22744,14 +23272,16 @@ Prosedur:
 
 #### 2. Produk berbagai bentuk: kelompok, trinomial, tanda, tiga faktor
 
-$$
+```math
 \frac{x+6}{x-4}\cdot\frac{x-2}{x+6}
 =\frac{x-2}{x-4},\qquad x\ne4,-6.
-$$
+```
+
 Faktor $x+6$ berada atas pecahan pertama dan bawah kedua.
 
 Untuk dua quotient kuadrat,
-$$
+
+```math
 \begin{aligned}
 \frac{x^2+x-20}{x^2-7x+12}\cdot
 \frac{x^2-2x-15}{x^2+3x-4}
@@ -22759,37 +23289,46 @@ $$
 \frac{(x-5)(x+3)}{(x+4)(x-1)}\\
 &=\frac{(x+5)(x-5)(x+3)}{(x-3)(x+4)(x-1)},
 \end{aligned}
-$$
+```
+
 domain $x\ne4,3,-4,1$. Tidak semua kelompok yang tampak serupa adalah faktor sama. Dalam soal ini hanya $x-4$ yang hilang.
 
 Contoh dengan faktor silang dan tanda:
-$$
+
+```math
 \frac{-x^2-5x-6}{x^2+7x+10}\cdot\frac{6x+30}{x^2+3x}
 =\frac{-(x+2)(x+3)}{(x+2)(x+5)}
 \frac{6(x+5)}{x(x+3)}
 =-\frac6x,
-$$
+```
+
 domain $x\ne-2,-5,0,-3$. Hasil akhir pendek, tetapi semua empat larangan tetap diperlukan.
 
 Satu polinomial dapat ditulis dengan denominator 1:
-$$
+
+```math
 (2x+5)\frac{x-3}{(2x+5)^2}
 =\frac{x-3}{2x+5},\quad x\ne-5/2.
-$$
+```
+
 Atau $4x^3\cdot\frac{3ab}{x}=12abx^2$ dengan $x\ne0$.
 
 Untuk tiga pecahan,
-$$
+
+```math
 \frac{x+4}{x-5}\cdot\frac{x-5}{x+2}\cdot\frac{x-3}{x+4}
 =\frac{x-3}{x+2},\quad x\ne5,-2,-4.
-$$
+```
+
 Asosiatif mengizinkan dua hasil kali dahulu atau semua faktor dianalisis bersama. Domain mencakup denominator dari ketiga faktor.
 
 **Kelompok berpeubah banyak:**
-$$
+
+```math
 \frac{u-2v}{u+v}\cdot\frac{u+3v}{u-4v}\cdot\frac{u-4v}{u-2v}
 =\frac{u+3v}{u+v},
-$$
+```
+
 dengan $u+v\ne0$, $u-4v\ne0$, $u-2v\ne0$. Kumpulan input terlarang bukan angka tunggal, melainkan tiga garis pada bidang.
 
 **Faktor yang tidak dapat difaktorkan rasional.** Untuk $(u^2+u-3)/(u-2)\cdot(u-2)/(u+5)$, hasil $(u^2+u-3)/(u+5)$, domain $u\ne2,-5$. Tidak perlu memaksa faktorisasi kuadrat ke koefisien integer; hanya faktor bersama yang diperlukan. Jika denominator memuat kuadrat tanpa pasangan integer, cari akar real (lengkapi kuadrat dari 4.1 A), bukan menganggap semua nilai sah.
@@ -22797,69 +23336,85 @@ dengan $u+v\ne0$, $u-4v\ne0$, $u-2v\ne0$. Kumpulan input terlarang bukan angka t
 #### 3. Pembagian: invert **pembagi**, lalu kalikan
 
 Untuk $A/B\div C/D$, tiga syarat:
-$$
+
+```math
 B\ne0,\quad D\ne0,\quad C\ne0.
-$$
+```
+
 Syarat pertama dan kedua memastikan kedua quotient awal ada. Ketiga memastikan pembagi $C/D\ne0$. Dengan itu:
-$$
+
+```math
 \frac AB\div\frac CD=\frac AB\cdot\frac DC=\frac{AD}{BC}.
-$$
+```
+
 Bukti: hasil kali dengan $C/D$ harus kembali $A/B$; $D/C$ adalah invers pembagi karena $(C/D)(D/C)=1$. Jangan membalik quotient pertama; jangan membalik kedua quotient.
 
 Contoh angka $8/9\div 4/15=8/9\cdot15/4=10/3$. Jika pembagi 0/15, tidak ada hasil. Jika pembagi 4/0, quotient pembagi sendiri tidak ada. Dua kesalahan berbeda, keduanya dilarang.
 
 Contoh aljabar:
-$$
+
+```math
 \frac{6x^2}{5a}\div\frac{3x}{10a^3}
 =\frac{6x^2}{5a}\frac{10a^3}{3x}=4a^2x.
-$$
+```
+
 Domain $a,x\ne0$: $a\ne0$ karena dua denominator awal, $x\ne0$ karena numerator pembagi. Bentuk akhir adalah polinomial yang hidup pada 0, tetapi **ekspresi awal** tidak.
 
-$$
+```math
 \frac{x^2-16}{x^2+2x-8}\div
 \frac{x^2+x-6}{x^2+7x+12}
 =\frac{(x-4)(x+4)}{(x+4)(x-2)}
 \frac{(x+3)(x+4)}{(x+3)(x-2)}
 =\frac{(x-4)(x+4)}{(x-2)^2}.
-$$
+```
+
 Domain: denominator pertama $x\ne-4,2$; denominator pembagi $x\ne-3,-4$; numerator pembagi $x\ne-3,2$. Gabung $x\ne-4,-3,2$. Perhatikan faktor $x+4$ yang semula dilarang tetapi muncul lagi di numerator akhir.
 
 Pembagi polinomial $x-7$ berarti $(x-7)/1$. Contoh $\frac{(x-7)(x+1)}{(x-4)(x+2)}\div(x-7)=\frac{x+1}{(x-4)(x+2)}$, dengan $x\ne7,4,-2$. Syarat $x\ne7$ tidak datang dari denominator 1, melainkan dari pembagi nonnol.
 
 Jika quotient dibagi konstanta nonnol, tinggal kalikan invers. Jika polinomial dibagi quotient:
-$$
+
+```math
 (4x+3)\div\frac{3(4x+3)}{x-2}
 =\frac{x-2}{3},\qquad x\ne2,-3/4.
-$$
+```
+
 Saat $x=-3/4$, pembagi nol; saat $x=2$, pembagi tak terdefinisi. Bentuk akhir tidak membatalkan kedua larangan itu.
 
 #### 4. Bentuk bertingkat dan tanda
 
 Pangkat memberi banyak peluang mencoret faktor, tetapi juga banyak kemungkinan lupa domain.
-$$
+
+```math
 (x+3)^4\cdot\frac{(x-7)^2}{(x+3)^3}
 =(x+3)(x-7)^2,\quad x\ne-3.
-$$
+```
+
 Untuk
-$$
+
+```math
 (x^2+4)^3\cdot\frac{(x-5)^2}{(x^2+4)^2}
 =(x^2+4)(x-5)^2
-$$
+```
+
 domain semua real karena $x^2+4>0$. Bentuk kelompok yang tampak rumit bukan otomatis denominator dapat nol.
 
-$$
+```math
 (u-3v)^5\div\frac{(u-3v)^2}{u+2v}
 =(u-3v)^3(u+2v),
-$$
+```
+
 tetapi syarat $u+2v\ne0$ dan $u-3v\ne0$. Tanda pada pangkat tidak mengubah aturan nonnol.
 
 Contoh tanda: $\frac{-15a^2b^3}{6c}\div\frac{5ab}{-4c^2}=2ab^2c$, dengan $a,b,c\ne0$. Dua negatif saling meniadakan. Pencoretan tanda -1 dapat dilakukan dengan faktor bersama seperti koefisien lain.
 
 Contoh faktor beda tanda:
-$$
+
+```math
 \frac{6(x+2)}{x-8}\cdot\frac{8-x}{3(x+5)}
 =-\frac{2(x+2)}{x+5},\quad x\ne8,-5.
-$$
+```
+
 Karena $(8-x)=-(x-8)$, satu negatif tertinggal.
 
 ##### Pembagi nol versus hasil nol
@@ -23213,15 +23768,19 @@ Audit: 124 latihan,25 evaluasi,149 pembahasan;155 pemeriksaan identitas eksak,46
 Pecahan $2/3$ biasanya dipertahankan karena sudah rendah. Tetapi untuk menjumlahkannya dengan $5/8$, penyebut 3 dan 8 berbeda. Kita dapat menulis $2/3=16/24$ dan $5/8=15/24$ karena masing-masing dikali 1, masing-masing oleh $8/8$ dan $3/3$. Sekarang subbagian sama ukuran 1/24 sehingga numerator dapat dijumlah.
 
 Dalam pecahan polinomial, ide yang sama berlaku. Namun faktor pengali dapat nol untuk beberapa nilai peubah. Karena itu memperluas ekspresi rasional bisa mempersempit domain jika dilakukan tanpa memelihara kondisi. Contoh:
-$$
+
+```math
 \frac25=\frac{2x}{5x}\quad (x\ne0).
-$$
+```
+
 Di $x=0$ kiri 2/5, kanan 0/0. Jadi bentuk kanan bukan ekspresi yang identik sebagai fungsi pada seluruh real kecuali ditambahkan penanganan khusus.
 
 Untuk polinomial $P,Q,K$ dan input yang membuat $Q,K\ne0$:
-$$
+
+```math
 \frac PQ\cdot\frac KK=\frac{PK}{QK}.
-$$
+```
+
 Bukti sah karena $K/K=1$. Syarat $K$ bukan cukup “bukan polinomial nol”; pada titik tertentu nilainya harus nonnol. Perluasan dan reduksi adalah proses kebalikan hanya pada domain yang sama-sama sah.
 
 #### 2. Menentukan pembilang baru dari denominator target
@@ -23229,23 +23788,29 @@ Bukti sah karena $K/K=1$. Syarat $K$ bukan cukup “bukan polinomial nol”; pad
 Jika diketahui $\frac PQ=\frac N T$ dan $T=QK$, maka $N=PK$. Cara menemukan $K$ adalah membagi denominator target dengan denominator asal (secara aljabar, bukan selalu evaluasi numerik). Jika $K$ polinomial, kedua bentuk memiliki struktur denominator yang sesuai. Cek dengan mengalikan kembali $QK=T$. Ini tidak sama dengan menebak koefisien baru.
 
 Contoh angka: ubah $-7/9$ ke denominator 63. Faktor $K=63/9=7$, sehingga $N=-49$. Cek $-49/63=-7/9$. Contoh denominator monomial:
-$$
+
+```math
 \frac{3a}{4xy^2}=\frac{N}{20x^3y^5z}.
-$$
+```
+
 $K=5x^2y^3z$, maka $N=15ax^2y^3z$. Domain awal $x,y\ne0$; target menggunakan juga $z\ne0$. Jika $z=0$, bentuk target tidak ada dan asal tetap mungkin hidup. Laporkan kesetaraan pada $x,y,z\ne0$.
 
 Berikut target yang tidak terlihat langsung:
-$$
+
+```math
 \frac{-4t+3}{t-5}=\frac{N}{t^2-3t-10}.
-$$
+```
+
 Faktorkan denominator target $(t-5)(t+2)$, maka $K=t+2$, $N=(-4t+3)(t+2)=-4t^2-5t+6$ pada $t\ne5,-2$.
 
 Jika numerator polinomial $(2u+5)$ yang belum dikembangkan dan denominator target $6u^2+19u+10=(3u+2)(2u+5)$, dari $\frac{u-2}{3u+2}$ diperoleh $N=(u-2)(2u+5)=2u^2+u-10$. Domain $u\ne-2/3,-5/2$. Faktorisasi nonmonik Bab 3.2 E dipakai untuk membaca faktor $K$.
 
 Jika target membalik tanda denominator, faktor $K=-1$:
-$$
+
+```math
 \frac{3x-2}{7-x}=\frac{-3x+2}{x-7},\quad x\ne7.
-$$
+```
+
 Tidak perlu memperluas dengan faktor variabel. Tanda berubah pada seluruh numerator. Memfaktorkan −1 dari denominator tidak mengubah nilainya; setelah itu, pindahkan minus dengan teorema tanda quotient.
 
 Jika asal berupa polinomial, $5u=5u/1$. Untuk target denominator $6u^2(u+3)$, pembilang $30u^3(u+3)$, target sah pada $u\ne0,-3$. Bentuk asal semua real. Jangan mengklaim target menggantikan asal tanpa batas.
@@ -23253,9 +23818,11 @@ Jika asal berupa polinomial, $5u=5u/1$. Untuk target denominator $6u^2(u+3)$, pe
 #### 3. Denominator baru dari numerator target dan kasus yang tidak dapat diperluas
 
 Misal
-$$
+
+```math
 \frac{3x}{x+2}=\frac{3x^2-15x}{N}.
-$$
+```
+
 Faktor numerator baru $3x(x-5)$; faktor pengali $K=x-5$ dan denominator baru $N=(x+2)(x-5)$. Domain kesetaraan $x\ne-2,5$. Pada $x=0$ kedua numerator nol dan denominator tidak nol, sehingga 0 sah. Ketika mencari faktor secara simbolik dari identitas polinomial $3xK=3x(x-5)$, jangan menambahkan $x\ne0$ sebagai larangan akhir; syarat hanya dari denominator aktual. Identifikasi $K$ berlaku sebagai identitas polinomial, bukan pembagian numerik pada $x=0$.
 
 Jika numerator asal polinomial nol, numerator target juga harus polinomial nol agar setara; dalam kasus itu, banyak denominator nonnol berbeda mungkin cocok. Tidak ada informasi untuk menentukan satu denominator unik dari numerator nol saja.
@@ -23263,9 +23830,11 @@ Jika numerator asal polinomial nol, numerator target juga harus polinomial nol a
 ##### Target denominator bukan kelipatan polinomial
 
 Untuk
-$$
+
+```math
 \frac{3a}{b^2}=\frac{N}{b^3-4b}
-$$
+```
+
 denominator target $b(b-2)(b+2)$ tidak memiliki faktor $b^2$. Jika ingin pecahan dengan numerator **polinomial**, tidak ada $N(a,b)$ yang memenuhi identitas, karena perkalian silang memberi $b^2N=3ab(b^2-4)$, sehingga $bN=3a(b^2-4)$ sebagai identitas; substitusi $b=0$ memberi $0=-12a$ untuk semua $a$, mustahil. Pada domain $b\ne0,\pm2$, numerator ekuivalen dapat ditulis sebagai ekspresi rasional $N=3a(b^2-4)/b$, tetapi itu bukan polinomial. Ini bukan prosedur perluasan sederhana yang diminta.
 
 Pada kasus umum, bila numerator asal memiliki faktor yang dapat dibagi, mungkin target bukan kelipatan denominator asal tetapi tetap dapat dibangun dari **bentuk tereduksi**. Contoh $(x+3)/(x+3)=1$ dengan $x\ne-3$ dapat ditulis $(x-2)/(x-2)$ pada domain irisan $x\ne-3,2$. Ini tidak membuat denominator target kelipatan denominator asal; reduksi dulu lalu perluasan berbeda dari membangun langsung melalui satu polinomial $K$.
@@ -23281,10 +23850,12 @@ Dalam aritmetika, LCD adalah KPK positif dari denominator integer. Contoh denomi
 Dalam aljabar, LCD adalah kelipatan bersama polinomial nonnol dengan derajat minimum. Pada polinomial satu peubah dengan koefisien rasional atau real, faktor tak terurai menentukan kelipatan. Untuk contoh dasar ini kita memakai faktorisasi yang sudah tersedia dan, agar koefisien integer nyaman, memilih KPK positif dari koefisien numerik. Dalam medan rasional, faktor konstan nonnol adalah unit; misalnya 6x dan x berbeda faktor konstan tapi sama derajat dan kelipatan secara rasional. Tidak ada “nilai numerik terkecil” LCD pada semua $x$. Pilihan normalisasi koefisien positif/integer adalah konvensi yang sesuai buku sumber; derajat minimum dan faktor pangkat adalah hal utama.
 
 Apabila factorization tersedia sebagai
-$$
+
+```math
 Q_1=c_1 F_1^{a_1}F_2^{b_1}\cdots,\quad
 Q_2=c_2 F_1^{a_2}F_2^{b_2}\cdots,
-$$
+```
+
 setiap kelipatan bersama membutuhkan setidaknya $\max(a_1,a_2)$ untuk faktor $F_1$, dst. Mengambil maksimum tiap faktor cukup karena setiap denominator membagi produk itu. Maka produk tersebut dengan KPK koefisien integer adalah LCD menurut konvensi. Bukti keunikan faktorisasi polinomial lengkap berada di aljabar lanjutan; untuk keluarga faktor yang kita pakai, dapat memeriksa keterbagian secara langsung. Jangan mengambil minimum (itu FPB) atau mengalikan semua denominator tanpa menghapus duplikasi faktor.
 
 ##### Menemukan LCD menurut keluarga
@@ -23299,42 +23870,55 @@ setiap kelipatan bersama membutuhkan setidaknya $\max(a_1,a_2)$ untuk faktor $F_
 #### 5. Mengubah dua atau tiga pecahan menjadi denominator sama
 
 Contoh dengan monomial:
-$$
+
+```math
 \frac{3}{x^2},\quad\frac{-5}{4x^4}.
-$$
+```
+
 LCD $4x^4$, maka $K_1=4x^2,K_2=1$. Bentuk baru $12x^2/(4x^4)$ dan $-5/(4x^4)$, $x\ne0$.
 
 Contoh dua faktor linear:
-$$
+
+```math
 \frac{2t+3}{t-4},\quad \frac{-5}{t+6}.
-$$
+```
+
 LCD $(t-4)(t+6)$, $K_1=t+6,K_2=t-4$. Bentuk baru:
-$$
+
+```math
 \frac{(2t+3)(t+6)}{(t-4)(t+6)},\quad
 \frac{-5(t-4)}{(t-4)(t+6)}.
-$$
+```
+
 Domain bersama $t\ne4,-6$. Bentuk numerator boleh dikembangkan menjadi $2t^2+15t+18$ dan $-5t+20$ jika perlu.
 
 Jika ada faktor sama dan satu pangkat lebih besar:
-$$
+
+```math
 \frac{3u}{u^2-7u+10},\quad\frac{2}{u^2-10u+25}.
-$$
+```
+
 Denominator $(u-2)(u-5)$ dan $(u-5)^2$. LCD $(u-2)(u-5)^2$. Faktor pertama perlu $(u-5)$, kedua perlu $(u-2)$. Hasil:
-$$
+
+```math
 \frac{3u(u-5)}{(u-2)(u-5)^2},\quad
 \frac{2(u-2)}{(u-2)(u-5)^2},\quad u\ne2,5.
-$$
+```
 
 Tiga pecahan:
-$$
+
+```math
 \frac{x+2}{x^3+4x^2},\quad
 \frac{3x}{x^3-9x},\quad
 \frac{x-1}{(x-3)^2}.
-$$
+```
+
 Faktor lengkap:
-$$
+
+```math
 D_1=x^2(x+4),\quad D_2=x(x-3)(x+3),\quad D_3=(x-3)^2.
-$$
+```
+
 LCD $L=x^2(x+4)(x+3)(x-3)^2$ dan domain $x\ne0,-4,-3,3$. Pembilang baru berturut-turut $(x+2)(x+3)(x-3)^2$, $3x^2(x+4)(x-3)$, $(x-1)x^2(x+4)(x+3)$. Cek setiap $N_i$ berasal dari $P_i(L/D_i)$. Ini bentuk denominator sama, bukan penjumlahan dahulu; operasi tambah/kurang berikutnya hanya menggabungkan numerators.
 
 #### 6. Lima review sumber, termasuk jembatan garis
@@ -23722,15 +24306,19 @@ Audit paket: 143 latihan,25 evaluasi,168 pembahasan;154 identitas eksak melalui 
 Jika kita memiliki tiga bagian seperlima dan satu bagian seperlima, jumlah adalah empat bagian seperlima, $3/5+1/5=4/5$. Bukan $4/10$. Denominator menyatakan ukuran unit tiap bagian, bukan banyak bagian yang akan dijumlahkan.
 
 Secara aljabar, untuk $C\ne0$,
-$$
+
+```math
 \frac AC+\frac BC=AC^{-1}+BC^{-1}=(A+B)C^{-1}=\frac{A+B}{C}.
-$$
+```
+
 Untuk pengurangan, $A-B=A+(-B)$, maka $\frac AC-\frac BC=\frac{A-B}C$. Bukti berasal dari distribusi dan invers. Syarat $C\ne0$ selalu berlaku.
 
 Pecahan denominator berbeda dapat langsung ditulis
-$$
+
+```math
 \frac AB\pm\frac CD=\frac{AD\pm BC}{BD}, \qquad B,D\ne0.
-$$
+```
+
 Ini sah karena perkalian pembilang/denominator dengan faktor nonnol. Jika denominator punya faktor bersama, $BD$ mungkin lebih besar dari yang dibutuhkan. LCD membantu menjaga algebra lebih pendek. Keduanya menghasilkan nilai sama pada domain awal; LCD bukan satu-satunya jalan.
 
 **Algoritme umum:**
@@ -23745,115 +24333,143 @@ Ini sah karena perkalian pembilang/denominator dengan faktor nonnol. Jika denomi
 
 #### 2. Denominator sama, tanda dan suku panjang
 
-$$
+```math
 \frac{7x+5}{3x-2}+\frac{2x-4}{3x-2}
 =\frac{9x+1}{3x-2},\quad x\ne2/3.
-$$
+```
 
 Pengurangan membutuhkan kurung:
-$$
+
+```math
 \frac{5u^2-3u+1}{u+4}-\frac{2u^2+6u-7}{u+4}
 =\frac{5u^2-3u+1-(2u^2+6u-7)}{u+4}
 =\frac{3u^2-9u+8}{u+4}.
-$$
+```
+
 Domain $u\ne-4$. Perhatikan konstanta $-(-7)=+7$; menjadi 8, bukan -6. Tanda minus beroperasi pada seluruh numerator kedua.
 
 Denominator dapat sama walaupun penulisannya berbeda:
-$$
+
+```math
 \frac{2x^2+4x-1}{(x+3)(x-5)}
 +\frac{x^2-2x+6}{x^2-2x-15}
 -\frac{x^2+3x-4}{x^2-2x-15}.
-$$
+```
+
 Faktorkan denominator kedua/ketiga menjadi $(x+3)(x-5)$; numerator gabung $2x^2-x+9$. Hasil $\frac{2x^2-x+9}{(x+3)(x-5)}$, $x\ne-3,5$. Tidak perlu memperbesar denominator karena sebenarnya sama.
 
 Contoh reduksi setelah penjumlahan:
-$$
+
+```math
 \frac{2x-6}{x-4}+\frac{x-6}{x-4}
 =\frac{3x-12}{x-4}=3,\quad x\ne4.
-$$
+```
+
 Kedua numerator bisa bernilai 0 di titik berbeda, tidak relevan bagi domain. Jika numerator total 0, misal $(x+1)/(x-9)-(x+1)/(x-9)=0$, hasil nol tetap hanya pada $x\ne9$.
 
 #### 3. Denominator monomial berbeda dan tanda terbalik
 
-$$
+```math
 \frac{5}{6u^2}-\frac{3}{10u^4}
 =\frac{25u^2-9}{30u^4},\quad u\ne0.
-$$
+```
+
 LCD 30u⁴; faktor 5u² dan 3. Jangan mencoret $u^2$ dari suku $25u^2-9$ karena ia tidak faktor seluruh numerator.
 
 Pada $\frac{3x}{8a^3}+\frac{5x}{12a^2}$, KPK koefisien 24, LCD $24a^3$; numerator baru $9x+10ax$, jadi $x(9+10a)/(24a^3)$, $a\ne0$. Faktor $x$ tidak perlu dilarang karena hanya numerator.
 
 Denominator terbalik tanda:
-$$
+
+```math
 \frac{4x+3}{6-x}-\frac{2x-7}{x-6}
 =\frac{-4x-3-(2x-7)}{x-6}
 =\frac{-6x+4}{x-6},\quad x\ne6.
-$$
+```
+
 Tanda awal quotient pertama berpindah ke seluruh numerator. Memilih denominator $6-x$ juga boleh, tetapi numerator akhir akan bertanda berlawanan; nilai sama.
 
 #### 4. Denominator linear berbeda, faktor berulang dan trinomial
 
-$$
+```math
 \frac{x+2}{x-5}+\frac{3x-1}{x+4}
 =\frac{(x+2)(x+4)+(3x-1)(x-5)}{(x-5)(x+4)}.
-$$
+```
+
 Ekspansi numerator pertama $x^2+6x+8$; kedua $3x^2-16x+5$; total $4x^2-10x+13$. Domain $x\ne5,-4$.
 
 Jika salah satu denominator adalah faktor denominator lain, gunakan yang lebih besar:
-$$
+
+```math
 \frac{2a+5}{(a+2)(a-7)}-\frac{3a-1}{a-7}
 =\frac{2a+5-(3a-1)(a+2)}{(a+2)(a-7)}
 =\frac{-3a^2-3a+7}{(a+2)(a-7)}.
-$$
+```
+
 LCD $(a+2)(a-7)$, denominator awal melarang $a=-2,7$. Perhitungannya tidak mengalikan denominator yang sama berulang.
 
 Faktor bersama pada dua trinomial:
-$$
+
+```math
 \frac{2t}{t^2-8t+15}-\frac{t+1}{t^2+t-12}.
-$$
+```
+
 Denominator $(t-3)(t-5)$ dan $(t-3)(t+4)$. LCD $(t-3)(t-5)(t+4)$. Numerator
-$$
+
+```math
 2t(t+4)-(t+1)(t-5)
 =2t^2+8t-(t^2-4t-5)=t^2+12t+5.
-$$
+```
+
 Domain $t\ne3,5,-4$.
 
 Pangkat berulang:
-$$
+
+```math
 \frac6{(b+4)^2}-\frac2{(b-3)^2}
 =\frac{6(b-3)^2-2(b+4)^2}{(b+4)^2(b-3)^2}
 =\frac{4b^2-52b+22}{(b+4)^2(b-3)^2},
-$$
+```
+
 $b\ne-4,3$. Gunakan rumus kuadrat binomial, bukan hanya mengkuadratkan suku akhir.
 
 #### 5. Tiga pecahan dan denominator pangkat tinggi
 
 Mulai dengan dua atau tiga pecahan sekaligus jika semua denominator dapat dijadikan LCD. Contoh:
-$$
+
+```math
 \frac{x+1}{(x-2)(x-5)}+\frac{2x}{(x-5)(x+3)}-\frac{3x-1}{(x+3)(x-2)}.
-$$
+```
+
 $L=(x-2)(x-5)(x+3)$. Numerator:
-$$
+
+```math
 (x+1)(x+3)+2x(x-2)-(3x-1)(x-5)
 =16x-2.
-$$
+```
+
 Jadi $\frac{16x-2}{L}$, $x\ne2,5,-3$.
 
 Untuk denominator tinggi, pecah terlebih dahulu:
-$$
+
+```math
 \frac4{3x^5-9x^4}-\frac2{6x^3+12x^2}
 =\frac4{3x^4(x-3)}-\frac2{6x^2(x+2)}.
-$$
+```
+
 LCD $6x^4(x-3)(x+2)$. Numerator $8(x+2)-2x^2(x-3)=-2x^3+6x^2+8x+16$. Setelah faktor 2 dicoret, hasil $(-x^3+3x^2+4x+8)/[3x^4(x-3)(x+2)]$, domain $x\ne0,3,-2$.
 
 Tiga denominator lebih rumit:
-$$
+
+```math
 \frac{x+3}{6x^3}+\frac{x-1}{3(x+2)(x-1)}-\frac{x+4}{4(x-1)^2}.
-$$
+```
+
 LCD $12x^3(x+2)(x-1)^2$. Numerator gabung
-$$
+
+```math
 2(x+3)(x+2)(x-1)^2+4x^3(x-1)^2-3x^3(x+2)(x+4).
-$$
+```
+
 Suku kedua muncul dari faktor $4x^3(x-1)$ dikalikan numerator $x-1$. Bentuk faktor ini sangat berguna untuk pemeriksaan; ekspansi bukan syarat nilai, tetapi jika ingin menyatakan bentuk polinomial hasil, ekspansi terkontrol demi koefisien. Domain $x\ne0,-2,1$. Memulai dengan reduksi pecahan kedua juga sah **jika** larangan $x=1$ tetap tercatat. Jangan menghapus titik domain karena LCD bentuk yang tereduksi berbeda.
 
 #### 6. Polinomial/konstanta bersama pecahan
@@ -23861,10 +24477,12 @@ Suku kedua muncul dari faktor $4x^3(x-1)$ dikalikan numerator $x-1$. Bentuk fakt
 Polinomial $P$ ialah $P/1$. Untuk $5+3/(u-2)$, ubah 5 menjadi $5(u-2)/(u-2)$, lalu hasil $(5u-7)/(u-2)$, $u\ne2$.
 
 Untuk $3u-5-(u^2+2u+4)/(u+3)$,
-$$
+
+```math
 \frac{(3u-5)(u+3)-(u^2+2u+4)}{u+3}
 =\frac{2u^2+2u-19}{u+3},\quad u\ne-3.
-$$
+```
+
 Kurung seluruh numerator pecahan yang dikurangkan, bukan hanya suku pertamanya.
 
 Untuk pecahan lebih dulu: $\frac{5x+2}{x+4}-7=\frac{5x+2-7(x+4)}{x+4}=\frac{-2x-26}{x+4}$, domain $x\ne-4$. Urutan pengurangan jangan ditukar.
@@ -24235,9 +24853,11 @@ Audit: 128 latihan,25 evaluasi,153 pembahasan;104 pemeriksaan identitas eksak da
 #### 1. Pecahan sederhana versus pecahan bertingkat
 
 Pada $\frac{x+2}{x-5}$, numerator dan denominator polinomial. Pada
-$$
+
+```math
 \frac{1+\frac2x}{3-\frac1{x-2}},
-$$
+```
+
 numerator dan denominator berisi pecahan lagi. Garis pecahan terluar berarti membagi seluruh bagian atas oleh seluruh bagian bawah. Jika tidak memperhatikan panjang garis pecahan, kita bisa membaca struktur yang berbeda.
 
 Ekspresi $\frac{a/b}{c/d}$ dibaca $(a/b)\div(c/d)$, tidak sama dengan $a/(bc/d)$ secara umum. Struktur kelompok menentukan operasi. Untuk pecahan bertingkat, syarat domain berasal dari semua simpul: setiap denominator kecil harus nonnol, lalu hasil denominator terluar juga harus nonnol. Jika ada pecahan di dalam pecahan lagi, cek dari lapisan paling dalam.
@@ -24257,61 +24877,71 @@ Untuk $Q,S,R\ne0$, metode ini dibuktikan oleh invers quotient dan distribusi: se
 
 ##### Dua pecahan langsung
 
-$$
+```math
 \frac{21x^2/10}{14x^3/15}
 =\frac{21x^2}{10}\cdot\frac{15}{14x^3}
 =\frac9{4x},\quad x\ne0.
-$$
+```
 
 ##### Numerator dan denominator berupa jumlah
 
-$$
+```math
 \frac{1-\frac3x}{1-\frac9{x^2}}.
-$$
+```
+
 Domain awal $x\ne0$ dan $1-9/x^2\ne0$, yakni $x\ne\pm3$. Gabungkan:
-$$
+
+```math
 \frac{(x-3)/x}{(x^2-9)/x^2}=\frac{x-3}{x}\frac{x^2}{(x-3)(x+3)}=\frac{x}{x+3}.
-$$
+```
+
 Domain tetap $x\ne0,3,-3$. Nilai pecahan pada x=3 bukan 1/2 karena pembagi awal nol. Ini kasus klasik titik hilang karena pencoretan.
 
 ##### Dua peubah
 
-$$
+```math
 \frac{1+\frac {2u}v}{2u-\frac{v^2}{2u}}
 =\frac{(2u+v)/v}{(4u^2-v^2)/(2u)}
 =\frac{2u}{v(2u-v)}.
-$$
+```
+
 Syarat $u,v\ne0$ serta $4u^2-v^2\ne0$, yaitu $2u\ne v$ dan $2u\ne-v$. Pembatalan faktor $2u+v$ tidak membolehkan $2u=-v$.
 
 ##### Tiga suku di setiap sisi
 
-$$
+```math
 \frac{3-\frac{17}{t}-\frac6{t^2}}
      {3+\frac5t+\frac2{t^2}}.
-$$
+```
+
 Gabungkan numerator $(3t^2-17t-6)/t^2=(3t+1)(t-6)/t^2$. Denominator $(3t^2+5t+2)/t^2=(3t+2)(t+1)/t^2$. Bagi dan hasil $\frac{(3t+1)(t-6)}{(3t+2)(t+1)}$, $t\ne0,-2/3,-1$. Tidak setiap contoh perlu pencoretan selain $t^2$. Jika denominator polinomial tidak punya pasangan integer, cari akar real atau laporkan larangan sebagai persamaan denominator nonnol; jangan menganggap tidak ada akar tanpa bukti.
 
 #### 3. Metode LCD–kali–reduksi
 
 Metode kedua memilih satu LCD $L$ untuk semua denominator kecil dari numerator **dan** denominator utama. Kalikan numerator utama dan denominator utama dengan $L$:
-$$
+
+```math
 \frac{U}{V}\cdot\frac LL=\frac{LU}{LV}
-$$
+```
+
 pada domain $V,L\ne0$. Karena $L$ merupakan kelipatan denominator kecil, tiap quotient di dalam $LU$ dan $LV$ berubah menjadi polinomial. Distribusikan $L$ ke setiap suku, jangan hanya yang pertama. Reduksi hasil dengan faktor bersama dan pertahankan domain awal.
 
 Untuk contoh $1-3/x$ dibagi $1-9/x^2$ tadi, $L=x^2$. Jadi
-$$
+
+```math
 \frac{x^2-3x}{x^2-9}=\frac{x(x-3)}{(x-3)(x+3)}=\frac{x}{x+3}
-$$
+```
+
 pada domain sama $x\ne0,\pm3$.
 
 Dua metode memberi hasil nilai identik sebab keduanya transformasi ekuivalen yang dibuktikan. Pilih berdasarkan panjang perhitungan. Gabungkan–bagi berguna jika kedua bagian sudah satu pecahan; LCD–kali berguna jika banyak suku kecil dengan denominator berbeda.
 
 ##### Contoh perbandingan kedua metode
 
-$$
+```math
 E=\frac{2+\frac3u-\frac5{u^2}}{1+\frac4u+\frac3{u^2}}.
-$$
+```
+
 Metode gabungkan–bagi: numerator $(2u^2+3u-5)/u^2$, denominator $(u^2+4u+3)/u^2$. Jadi $E=(2u^2+3u-5)/(u^2+4u+3)$.
 Metode LCD–kali: $L=u^2$, langsung numerator $2u^2+3u-5$ dan denominator $u^2+4u+3$. Faktor $(2u+5)(u-1)$ dan $(u+1)(u+3)$. Hasil $\frac{(2u+5)(u-1)}{(u+1)(u+3)}$ pada $u\ne0,-1,-3$.
 
@@ -24322,35 +24952,45 @@ Untuk $\frac{3+\frac2x}{\frac{3x+2}{x^2}}$, denominator gabung bukan nol jika $x
 Untuk $\frac{\frac2{x+4}-\frac2{x-4}}{\frac2{x+4}+\frac2{x-4}}$, gunakan LCD $(x+4)(x-4)$. Numerator $2(x-4)-2(x+4)=-16$; denominator $2(x-4)+2(x+4)=4x$. Hasil $-4/x$, $x\ne-4,4,0$. Akar sebuah jumlah pembagi ($x=0$) bukan berasal dari denominator kecil semata.
 
 Dengan denominator terluar mengandung quotient yang juga berselisih:
-$$
+
+```math
 R=4-\frac{3}{1-\frac1{m+2}}.
-$$
+```
+
 Mula-mula $m\ne-2$. Denominator quotient di tengah $1-1/(m+2)=(m+1)/(m+2)$ harus nonnol, jadi $m\ne-1$. Sederhanakan dari dalam: $R=4-3(m+2)/(m+1)=(m-2)/(m+1)$ pada $m\ne-2,-1$. Bukan semua operasi harus dibawa ke satu LCD global bila struktur bersarang; sederhanakan lapisan secara berurutan, teruskan daftar syarat.
 
 Contoh tingkat tiga:
-$$
+
+```math
 \frac{x-\frac2{1-\frac2x}}{x+\frac2{1+\frac2x}}.
-$$
+```
+
 Pertama $x\ne0$. Denominator di dalam $1-2/x$ dan $1+2/x$ harus nonnol, jadi $x\ne2,-2$. Lalu bagian atas $x-2x/(x-2)=x(x-4)/(x-2)$. Bagian bawah $x+2x/(x+2)=x(x+4)/(x+2)$, sehingga $x\ne-4$ juga. Bagi:
-$$
+
+```math
 \frac{(x-4)(x+2)}{(x-2)(x+4)},\qquad x\ne0,2,-2,-4.
-$$
+```
+
 Hanya domain penuh yang menjamin formula hasil terhubung ke ekspresi asli.
 
 #### 5. Dua model sumber: listrik dan relativitas
 
 Untuk dua resistor ideal pasif dengan resistansi $R_1,R_2>0$ ohm dalam paralel, model rangkaian memberi
-$$
+
+```math
 R=\frac1{\frac1{R_1}+\frac1{R_2}}
 =\frac{R_1R_2}{R_1+R_2}.
-$$
+```
+
 Pembuktian aljabar: LCD $R_1R_2$, penyebut $(R_1+R_2)/(R_1R_2)$ positif, sehingga dapat dibalik. Contoh $R_1=9\Omega,R_2=18\Omega$ memberi $R=162/27=6\Omega$, lebih kecil dari kedua resistor seperti yang dapat dicek dari model. Ini latihan model ideal, bukan petunjuk membuat perangkat listrik.
 
 Untuk komposisi kecepatan satu dimensi relativitas khusus, dengan $c>0$ kelajuan cahaya,
-$$
+
+```math
 v=\frac{v_1+v_2}{1+v_1v_2/c^2}
 =\frac{c^2(v_1+v_2)}{c^2+v_1v_2}.
-$$
+```
+
 Model untuk pasangan kecepatan kolinear subluminal $|v_1|,|v_2|<c$; denominator positif karena $|v_1v_2|<c^2$. Untuk $v_1=c/3,v_2=c/4$ hasil $v=(7/12)c/(1+1/12)=7c/13<c$. Jika kedua kecepatan jauh lebih kecil dari $c$, suku $v_1v_2/c^2$ sangat kecil dan penjumlahan biasa menjadi pendekatan sangat baik. Formulanya tidak hanya berlaku “dekat kelajuan cahaya”; relativitas khusus berlaku juga pada kecepatan rendah, di mana perbedaannya kecil. Gunakan satuan yang konsisten.
 
 #### 6. Lima review dan audit editorial
@@ -24631,19 +25271,27 @@ Epistemologi: untuk membuktikan pembagian tidak cukup menyebut bahwa proses seru
 
 Distribusi invers memberi, jika $M\ne0$,
 
-$$\frac{A+B-C}{M}=\frac A M+\frac B M-\frac C M.$$
+```math
+\frac{A+B-C}{M}=\frac A M+\frac B M-\frac C M.
+```
 
 Pembagi yang sama berlaku pada **semua** suku. Misal
 
-$$\frac{18x^5-12x^3+9x^2}{-6x^2}=-3x^3+2x-\frac32,\qquad x\ne0.$$
+```math
+\frac{18x^5-12x^3+9x^2}{-6x^2}=-3x^3+2x-\frac32,\qquad x\ne0.
+```
 
 Pangkat dikurangi dan koefisien dibagi. Tanda negatif di pembagi mengubah tanda setiap suku, bukan hanya yang pertama. Jika eksponen pembilang lebih kecil, hasil tidak otomatis polinomial:
 
-$$\frac{14x^3+7x-21}{7x^2}=2x+\frac1x-\frac3{x^2},\quad x\ne0.$$
+```math
+\frac{14x^3+7x-21}{7x^2}=2x+\frac1x-\frac3{x^2},\quad x\ne0.
+```
 
 Untuk beberapa peubah, contoh
 
-$$\frac{15a^4b^2-9a^2b^4+6ab}{3a^2b}=5a^2b-3b^3+\frac2a,\quad a,b\ne0.$$
+```math
+\frac{15a^4b^2-9a^2b^4+6ab}{3a^2b}=5a^2b-3b^3+\frac2a,\quad a,b\ne0.
+```
 
 Meskipun pembentuk akhir tak memiliki denominator $b$, larangan $b=0$ tidak hilang. Pembagi konstanta 4 tidak menimbulkan larangan peubah; contoh $(6x^2-3x+7)/4=(3/2)x^2-(3/4)x+7/4$. Pembagi nol tetap tidak diperbolehkan. 
 
@@ -24651,7 +25299,9 @@ Meskipun pembentuk akhir tak memiliki denominator $b$, larangan $b=0$ tidak hila
 
 Misalkan kita membagi $3x^3+2x-7$ dengan $x+2$. Susun $3x^3+0x^2+2x-7$. Nol di tengah bukan data tambahan; ia hanya penanda posisi. Jika mengurangkan $3x^3+6x^2$, kita harus mengurangkan semuanya, termasuk $+6x^2$:
 
-$$3x^3+0x^2+2x-7-(3x^3+6x^2)=-6x^2+2x-7.$$
+```math
+3x^3+0x^2+2x-7-(3x^3+6x^2)=-6x^2+2x-7.
+```
 
 Kesalahan umum: mengubah tanda suku pertama saja, atau mengurangkan suku yang berlainan derajat. Gunakan kolom pangkat yang sejajar.
 
@@ -24680,8 +25330,10 @@ x + 2 ) 3x^3 + 0x^2 + 2x - 7
 
 Karena derajat −35 adalah 0, kurang dari derajat $D$ yaitu 1, berhenti. Hasil:
 
-$$P=(x+2)(3x^2-6x+14)-35,\qquad
-\frac P{x+2}=3x^2-6x+14-\frac{35}{x+2},\quad x\ne-2.$$
+```math
+P=(x+2)(3x^2-6x+14)-35,\qquad
+\frac P{x+2}=3x^2-6x+14-\frac{35}{x+2},\quad x\ne-2.
+```
 
 Perkalian balik menghasilkan $3x^3+(6-6)x^2+(14-12)x+28-35$. Identitas polinomial berlaku juga ketika $x=-2$; pecahan tidak. Sisa bukan harus positif atau nilai absolutnya kecil. Justru derajat merupakan ukuran penghentian.
 
@@ -24695,7 +25347,9 @@ Untuk contoh tinggi dengan suku hilang, $(2x^6-3x^5+1)/(2x-3)$ memberi satu suku
 
 Bekerjalah pada polinomial satu peubah berkoefisien rasional atau real. Untuk setiap polinomial $P$ dan $D\ne0$ terdapat pasangan unik $Q,R$ sehingga
 
-$$P=DQ+R,\qquad R=0\ \text{atau}\ \deg R<\deg D.$$
+```math
+P=DQ+R,\qquad R=0\ \text{atau}\ \deg R<\deg D.
+```
 
 **Eksistensi.** Mulai $Q=0,R=P$. Jika $\deg R\ge\deg D$, tulis suku utama $R$ sebagai $a x^m$, dan suku utama $D$ sebagai $b x^n$. Tentukan $T=(a/b)x^{m-n}$. Karena $b\ne0$, ini polinomial. Ganti $Q$ oleh $Q+T$ dan $R$ oleh $R-DT$. Identitas tetap berlaku: $D(Q+T)+(R-DT)=DQ+R=P$. Suku tertinggi tepat hilang, sehingga sisa nol atau derajatnya turun. Derajat nonnol adalah bilangan bulat nonnegatif; penurunan tidak dapat berlangsung selamanya.
 
@@ -24719,7 +25373,9 @@ Dari perhitungan selisih kuadrat, $(u^2-v^2)/(u-v)=u+v$ untuk $u\ne v$. Untuk pa
 
 Untuk integer $n\ge1$, definisikan $S=u^{n-1}+u^{n-2}v+\cdots+v^{n-1}$. Kalikan $uS$ dan $vS$. Setiap suku selain awal $u^n$ pada $uS$ berpasangan identik dengan suku selain akhir $v^n$ pada $vS$. Ini **peniadaan teleskopik**: istilah yang mengacu pada bagian-bagian yang saling menutup seperti tabung teleskop; yang hilang adalah pasangan penjumlahan berlawanan, bukan pencoretan suku dalam pecahan.
 
-$$u^n-v^n=(u-v)\sum_{j=0}^{n-1}u^{n-1-j}v^j.$$
+```math
+u^n-v^n=(u-v)\sum_{j=0}^{n-1}u^{n-1-j}v^j.
+```
 
 Identitas berlaku untuk semua real. Setelah membagi, harus $u\ne v$. Pada $u=v$, polinomial hasil bernilai $nu^{n-1}$ (untuk $n=1$ langsung 1), namun pecahan asli tidak memiliki nilai. 
 
@@ -24729,21 +25385,31 @@ Ambil $u=r,v=1$. Jumlah **geometri berhingga** (masing-masing suku didapat menga
 
 Kombinasi denominator konjugat, misalnya
 
-$$\frac1{3u+2v}-\frac1{3u-2v}=\frac{-4v}{9u^2-4v^2},\qquad 3u\ne\pm2v.$$
+```math
+\frac1{3u+2v}-\frac1{3u-2v}=\frac{-4v}{9u^2-4v^2},\qquad 3u\ne\pm2v.
+```
 
 Dari penyamaan denominator, numerator adalah $(3u-2v)-(3u+2v)$. Untuk penjumlahan numerator berubah menjadi $6u$. Bentuk dengan koefisien atau peubah berbeda juga tunduk pada aturan yang sama:
 
-$$\frac{4u}{u+3}-\frac{2u+1}{3u-2}=\frac{10u^2-15u-3}{(u+3)(3u-2)},\quad u\ne-3,2/3.$$
+```math
+\frac{4u}{u+3}-\frac{2u+1}{3u-2}=\frac{10u^2-15u-3}{(u+3)(3u-2)},\quad u\ne-3,2/3.
+```
 
-$$\frac2{4u-v}+\frac{u}{u+2v}=\frac{4u^2-uv+2u+4v}{(4u-v)(u+2v)},\quad 4u\ne v,\ u\ne-2v.$$
+```math
+\frac2{4u-v}+\frac{u}{u+2v}=\frac{4u^2-uv+2u+4v}{(4u-v)(u+2v)},\quad 4u\ne v,\ u\ne-2v.
+```
 
 **Parameter** (besaran yang memilih anggota keluarga) di sini adalah bilangan real $t$. Definisikan pasangan
 
-$$X(t)=\frac{1-t^2}{1+t^2},\qquad Y(t)=\frac{2t}{1+t^2}.$$
+```math
+X(t)=\frac{1-t^2}{1+t^2},\qquad Y(t)=\frac{2t}{1+t^2}.
+```
 
 Penyebut $1+t^2\ge1$ tidak pernah nol untuk real. Kuadratkan dan jumlahkan:
 
-$$X^2+Y^2=\frac{1-2t^2+t^4+4t^2}{(1+t^2)^2}=1.$$
+```math
+X^2+Y^2=\frac{1-2t^2+t^4+4t^2}{(1+t^2)^2}=1.
+```
 
 Maka setiap pasangan ini berada di lingkaran satuan (persamaan jarak kuadrat akan diperluas di geometri). Jika $X\ne-1$, $t=Y/(1+X)$ dan substitusi kembali memberi pasangan tersebut. Titik $(-1,0)$ tidak dicapai oleh $t$ real berhingga karena $1+X=2/(1+t^2)>0$. Jadi ini cara memilih pasangan, bukan klaim semua titik terwakili tanpa pengecualian. Untuk $t=2$, hasil $(-3/5,4/5)$; kedua kuadrat berjumlah 1.
 
@@ -24761,213 +25427,213 @@ Kredit: R2 Ellis–Burzynski §8.10 hlm. 618–628, jawaban hlm. 652–653; R1 S
 
 Butir 1–36: bagilah setiap suku dengan monomial. Butir 37–104: temukan hasil bagi dan sisa menggunakan pembagian bersusun, tulis minimal satu langkah, cek identitas dan domain. Butir 105–125: identitas, persamaan, dan review.
 
-1. $\\dfrac{4 x^{2} - 3 x + 1}{- 3 x}$
+1. $\dfrac{4 x^{2} - 3 x + 1}{- 3 x}$
 
-2. $\\dfrac{5 x^{3} - 5 x^{2} + 2}{4 x^{2}}$
+2. $\dfrac{5 x^{3} - 5 x^{2} + 2}{4 x^{2}}$
 
-3. $\\dfrac{6 x^{4} - 4}{- 5 x^{3}}$
+3. $\dfrac{6 x^{4} - 4}{- 5 x^{3}}$
 
-4. $\\dfrac{7 x^{5} - 9 x + 4}{6}$
+4. $\dfrac{7 x^{5} - 9 x + 4}{6}$
 
-5. $\\dfrac{8 x^{6} - 11 x^{2} + 5}{- 2 x}$
+5. $\dfrac{8 x^{6} - 11 x^{2} + 5}{- 2 x}$
 
-6. $\\dfrac{9 x - 7}{3 x^{2}}$
+6. $\dfrac{9 x - 7}{3 x^{2}}$
 
-7. $\\dfrac{10 x^{2} - 15 x + 7}{- 4 x^{3}}$
+7. $\dfrac{10 x^{2} - 15 x + 7}{- 4 x^{3}}$
 
-8. $\\dfrac{11 x^{3} - 17 x^{2} + 8}{5}$
+8. $\dfrac{11 x^{3} - 17 x^{2} + 8}{5}$
 
-9. $\\dfrac{12 x^{4} - 10}{- 6 x}$
+9. $\dfrac{12 x^{4} - 10}{- 6 x}$
 
-10. $\\dfrac{13 x^{5} - 21 x + 10}{2 x^{2}}$
+10. $\dfrac{13 x^{5} - 21 x + 10}{2 x^{2}}$
 
-11. $\\dfrac{14 x^{6} - 23 x^{2} + 11}{- 3 x^{3}}$
+11. $\dfrac{14 x^{6} - 23 x^{2} + 11}{- 3 x^{3}}$
 
-12. $\\dfrac{15 x - 13}{4}$
+12. $\dfrac{15 x - 13}{4}$
 
-13. $\\dfrac{16 x^{2} - 27 x + 13}{- 5 x}$
+13. $\dfrac{16 x^{2} - 27 x + 13}{- 5 x}$
 
-14. $\\dfrac{17 x^{3} - 29 x^{2} + 14}{6 x^{2}}$
+14. $\dfrac{17 x^{3} - 29 x^{2} + 14}{6 x^{2}}$
 
-15. $\\dfrac{18 x^{4} - 16}{- 2 x^{3}}$
+15. $\dfrac{18 x^{4} - 16}{- 2 x^{3}}$
 
-16. $\\dfrac{19 x^{5} - 33 x + 16}{3}$
+16. $\dfrac{19 x^{5} - 33 x + 16}{3}$
 
-17. $\\dfrac{20 x^{6} - 35 x^{2} + 17}{- 4 x}$
+17. $\dfrac{20 x^{6} - 35 x^{2} + 17}{- 4 x}$
 
-18. $\\dfrac{21 x - 19}{5 x^{2}}$
+18. $\dfrac{21 x - 19}{5 x^{2}}$
 
-19. $\\dfrac{22 x^{2} - 39 x + 19}{- 6 x^{3}}$
+19. $\dfrac{22 x^{2} - 39 x + 19}{- 6 x^{3}}$
 
-20. $\\dfrac{23 x^{3} - 41 x^{2} + 20}{2}$
+20. $\dfrac{23 x^{3} - 41 x^{2} + 20}{2}$
 
-21. $\\dfrac{24 x^{4} - 22}{- 3 x}$
+21. $\dfrac{24 x^{4} - 22}{- 3 x}$
 
-22. $\\dfrac{25 x^{5} - 45 x + 22}{4 x^{2}}$
+22. $\dfrac{25 x^{5} - 45 x + 22}{4 x^{2}}$
 
-23. $\\dfrac{26 x^{6} - 47 x^{2} + 23}{- 5 x^{3}}$
+23. $\dfrac{26 x^{6} - 47 x^{2} + 23}{- 5 x^{3}}$
 
-24. $\\dfrac{27 x - 25}{6}$
+24. $\dfrac{27 x - 25}{6}$
 
-25. $\\dfrac{2 a^{3} b^{2} - 3 a b^{3} + 3 b}{- 3 a^{2} b^{2}}$
+25. $\dfrac{2 a^{3} b^{2} - 3 a b^{3} + 3 b}{- 3 a^{2} b^{2}}$
 
-26. $\\dfrac{3 a^{4} b^{2} - 4 a b^{4} + 3 b}{4 a^{3} b}$
+26. $\dfrac{3 a^{4} b^{2} - 4 a b^{4} + 3 b}{4 a^{3} b}$
 
-27. $\\dfrac{4 a^{5} b^{2} - 5 a b^{2} + 3 b}{- 5 a b^{2}}$
+27. $\dfrac{4 a^{5} b^{2} - 5 a b^{2} + 3 b}{- 5 a b^{2}}$
 
-28. $\\dfrac{5 a^{2} b^{2} - 6 a b^{3} + 3 b}{2 a^{2} b}$
+28. $\dfrac{5 a^{2} b^{2} - 6 a b^{3} + 3 b}{2 a^{2} b}$
 
-29. $\\dfrac{6 a^{3} b^{2} - 7 a b^{4} + 3 b}{- 3 a^{3} b^{2}}$
+29. $\dfrac{6 a^{3} b^{2} - 7 a b^{4} + 3 b}{- 3 a^{3} b^{2}}$
 
-30. $\\dfrac{7 a^{4} b^{2} - 8 a b^{2} + 3 b}{4 a b}$
+30. $\dfrac{7 a^{4} b^{2} - 8 a b^{2} + 3 b}{4 a b}$
 
-31. $\\dfrac{8 a^{5} b^{2} - 9 a b^{3} + 3 b}{- 5 a^{2} b^{2}}$
+31. $\dfrac{8 a^{5} b^{2} - 9 a b^{3} + 3 b}{- 5 a^{2} b^{2}}$
 
-32. $\\dfrac{9 a^{2} b^{2} - 10 a b^{4} + 3 b}{2 a^{3} b}$
+32. $\dfrac{9 a^{2} b^{2} - 10 a b^{4} + 3 b}{2 a^{3} b}$
 
-33. $\\dfrac{10 a^{3} b^{2} - 11 a b^{2} + 3 b}{- 3 a b^{2}}$
+33. $\dfrac{10 a^{3} b^{2} - 11 a b^{2} + 3 b}{- 3 a b^{2}}$
 
-34. $\\dfrac{11 a^{4} b^{2} - 12 a b^{3} + 3 b}{4 a^{2} b}$
+34. $\dfrac{11 a^{4} b^{2} - 12 a b^{3} + 3 b}{4 a^{2} b}$
 
-35. $\\dfrac{12 a^{5} b^{2} - 13 a b^{4} + 3 b}{- 5 a^{3} b^{2}}$
+35. $\dfrac{12 a^{5} b^{2} - 13 a b^{4} + 3 b}{- 5 a^{3} b^{2}}$
 
-36. $\\dfrac{13 a^{2} b^{2} - 14 a b^{2} + 3 b}{2 a b}$
+36. $\dfrac{13 a^{2} b^{2} - 14 a b^{2} + 3 b}{2 a b}$
 
-37. $\\dfrac{- 2 x^{4} - 2 x^{3} - x^{2} - 6 x - 3}{2 x^{2} - 2 x + 3}$
+37. $\dfrac{- 2 x^{4} - 2 x^{3} - x^{2} - 6 x - 3}{2 x^{2} - 2 x + 3}$
 
-38. $\\dfrac{3 x^{6} + 4 x^{3} - 4 x^{2} - 4 x + 1}{3 x^{3} + 3 x + 4}$
+38. $\dfrac{3 x^{6} + 4 x^{3} - 4 x^{2} - 4 x + 1}{3 x^{3} + 3 x + 4}$
 
-39. $\\dfrac{- 16 x^{5} + 16 x^{4} + 4 x - 2}{4 x - 4}$
+39. $\dfrac{- 16 x^{5} + 16 x^{4} + 4 x - 2}{4 x - 4}$
 
-40. $\\dfrac{\frac{5 x^{7}}{2} + \frac{25 x^{6}}{2} + 15 x^{5} + x^{3} + 7 x^{2} + 17 x + 11}{x^{2} + 5 x + 6}$
+40. $\dfrac{\frac{5 x^{7}}{2} + \frac{25 x^{6}}{2} + 15 x^{5} + x^{3} + 7 x^{2} + 17 x + 11}{x^{2} + 5 x + 6}$
 
-41. $\\dfrac{- 4 x^{3} + 12 x - 4}{2 x^{3} - 6 x + 2}$
+41. $\dfrac{- 4 x^{3} + 12 x - 4}{2 x^{3} - 6 x + 2}$
 
-42. $\\dfrac{21 x^{3} + 58 x^{2} + 18 x - 9}{3 x + 7}$
+42. $\dfrac{21 x^{3} + 58 x^{2} + 18 x - 9}{3 x + 7}$
 
-43. $\\dfrac{- 16 x^{5} + 4 x^{4} - 28 x^{3} + 3 x^{2} - 14 x + 2}{4 x^{2} - x + 4}$
+43. $\dfrac{- 16 x^{5} + 4 x^{4} - 28 x^{3} + 3 x^{2} - 14 x + 2}{4 x^{2} - x + 4}$
 
-44. $\\dfrac{\frac{x^{7}}{3} + \frac{2 x^{5}}{3} - \frac{x^{4}}{3} + x^{3} - 5 x^{2} - 8 x + 4}{x^{3} + 2 x + 5}$
+44. $\dfrac{\frac{x^{7}}{3} + \frac{2 x^{5}}{3} - \frac{x^{4}}{3} + x^{3} - 5 x^{2} - 8 x + 4}{x^{3} + 2 x + 5}$
 
-45. $\\dfrac{- 4 x^{6} + 6 x^{5} - 2 x^{2} + 7 x - 6}{2 x - 3}$
+45. $\dfrac{- 4 x^{6} + 6 x^{5} - 2 x^{2} + 7 x - 6}{2 x - 3}$
 
-46. $\\dfrac{\frac{9 x^{3}}{2} - 5 x - 4}{3 x^{2} + 4 x + 2}$
+46. $\dfrac{\frac{9 x^{3}}{2} - 5 x - 4}{3 x^{2} + 4 x + 2}$
 
-47. $\\dfrac{- \frac{16 x^{5}}{3} + 4 x^{4} + \frac{8 x^{3}}{3} - 7 x^{2} + 8 x - 1}{4 x^{3} - 5 x + 3}$
+47. $\dfrac{- \frac{16 x^{5}}{3} + 4 x^{4} + \frac{8 x^{3}}{3} - 7 x^{2} + 8 x - 1}{4 x^{3} - 5 x + 3}$
 
-48. $\\dfrac{5 x^{4} + 30 x^{3} + 2 x^{2} + 12 x - 4}{x + 6}$
+48. $\dfrac{5 x^{4} + 30 x^{3} + 2 x^{2} + 12 x - 4}{x + 6}$
 
-49. $\\dfrac{- 6 x^{6} + 21 x^{5} - 15 x^{4} + 6 x^{3} - 19 x^{2} + 6 x + 5}{2 x^{2} - 7 x + 5}$
+49. $\dfrac{- 6 x^{6} + 21 x^{5} - 15 x^{4} + 6 x^{3} - 19 x^{2} + 6 x + 5}{2 x^{2} - 7 x + 5}$
 
-50. $\\dfrac{7 x^{8} + \frac{7 x^{6}}{3} + 14 x^{5} - 9 x^{4} + 6 x^{3} - 4 x^{2} - 16 x + 13}{3 x^{3} + x + 6}$
+50. $\dfrac{7 x^{8} + \frac{7 x^{6}}{3} + 14 x^{5} - 9 x^{4} + 6 x^{3} - 4 x^{2} - 16 x + 13}{3 x^{3} + x + 6}$
 
-51. $\\dfrac{- 40 x^{2} + 12 x + 4}{4 x - 2}$
+51. $\dfrac{- 40 x^{2} + 12 x + 4}{4 x - 2}$
 
-52. $\\dfrac{\frac{x^{4}}{2} + \frac{x^{3}}{2} - \frac{5 x^{2}}{2} - 5 x - 4}{x^{2} + 3 x + 3}$
+52. $\dfrac{\frac{x^{4}}{2} + \frac{x^{3}}{2} - \frac{5 x^{2}}{2} - 5 x - 4}{x^{2} + 3 x + 3}$
 
-53. $\\dfrac{- \frac{4 x^{6}}{3} + \frac{8 x^{4}}{3} - \frac{8 x^{3}}{3} + 2 x^{2}}{2 x^{3} - 4 x + 4}$
+53. $\dfrac{- \frac{4 x^{6}}{3} + \frac{8 x^{4}}{3} - \frac{8 x^{3}}{3} + 2 x^{2}}{2 x^{3} - 4 x + 4}$
 
-54. $\\dfrac{9 x^{5} + 15 x^{4} + 3 x^{2} + 8 x + 3}{3 x + 5}$
+54. $\dfrac{9 x^{5} + 15 x^{4} + 3 x^{2} + 8 x + 3}{3 x + 5}$
 
-55. $\\dfrac{- 8 x^{7} + 12 x^{6} - 12 x^{5} + 8 x^{3} - 4 x^{2} - 2 x + 14}{4 x^{2} - 6 x + 6}$
+55. $\dfrac{- 8 x^{7} + 12 x^{6} - 12 x^{5} + 8 x^{3} - 4 x^{2} - 2 x + 14}{4 x^{2} - 6 x + 6}$
 
-56. $\\dfrac{\frac{14 x^{4}}{3} - 2 x^{3} + \frac{98 x^{2}}{3} - \frac{14 x}{3} - 4}{x^{3} + 7 x + 2}$
+56. $\dfrac{\frac{14 x^{4}}{3} - 2 x^{3} + \frac{98 x^{2}}{3} - \frac{14 x}{3} - 4}{x^{3} + 7 x + 2}$
 
-57. $\\dfrac{- 12 x^{3} + x + 1}{2 x - 1}$
+57. $\dfrac{- 12 x^{3} + x + 1}{2 x - 1}$
 
-58. $\\dfrac{\frac{21 x^{5}}{2} + 7 x^{4} + 8 x^{3} - 4 x^{2} - 7 x + 1}{3 x^{2} + 2 x + 4}$
+58. $\dfrac{\frac{21 x^{5}}{2} + 7 x^{4} + 8 x^{3} - 4 x^{2} - 7 x + 1}{3 x^{2} + 2 x + 4}$
 
-59. $\\dfrac{- \frac{32 x^{7}}{3} + 8 x^{5} - \frac{52 x^{4}}{3} + 4 x^{3} + 5 x^{2} - 8 x + 7}{4 x^{3} - 3 x + 5}$
+59. $\dfrac{- \frac{32 x^{7}}{3} + 8 x^{5} - \frac{52 x^{4}}{3} + 4 x^{3} + 5 x^{2} - 8 x + 7}{4 x^{3} - 3 x + 5}$
 
-60. $\\dfrac{x^{6} + 4 x^{5} + 2 x + 4}{x + 4}$
+60. $\dfrac{x^{6} + 4 x^{5} + 2 x + 4}{x + 4}$
 
-61. $\\dfrac{- 4 x^{2} + 10 x - 4}{2 x^{2} - 5 x + 2}$
+61. $\dfrac{- 4 x^{2} + 10 x - 4}{2 x^{2} - 5 x + 2}$
 
-62. $\\dfrac{3 x^{5} + 6 x^{4} + 3 x^{3} + 14 x^{2} - 2}{3 x^{3} + 6 x + 3}$
+62. $\dfrac{3 x^{5} + 6 x^{4} + 3 x^{3} + 14 x^{2} - 2}{3 x^{3} + 6 x + 3}$
 
-63. $\\dfrac{- 16 x^{4} + 28 x^{3} + 12 x^{2} - 21 x + 2}{4 x - 7}$
+63. $\dfrac{- 16 x^{4} + 28 x^{3} + 12 x^{2} - 21 x + 2}{4 x - 7}$
 
-64. $\\dfrac{\frac{5 x^{6}}{2} + \frac{5 x^{5}}{2} + \frac{25 x^{4}}{2} - 3 x^{3} - 2 x^{2} - 13 x + 4}{x^{2} + x + 5}$
+64. $\dfrac{\frac{5 x^{6}}{2} + \frac{5 x^{5}}{2} + \frac{25 x^{4}}{2} - 3 x^{3} - 2 x^{2} - 13 x + 4}{x^{2} + x + 5}$
 
-65. $\\dfrac{- 4 x^{8} + 4 x^{6} - 12 x^{5} - 4 x^{4} + 4 x^{3} + 6 x^{2} - 16 x + 12}{2 x^{3} - 2 x + 6}$
+65. $\dfrac{- 4 x^{8} + 4 x^{6} - 12 x^{5} - 4 x^{4} + 4 x^{3} + 6 x^{2} - 16 x + 12}{2 x^{3} - 2 x + 6}$
 
-66. $\\dfrac{18 x^{2} + 12 x - 6}{3 x + 3}$
+66. $\dfrac{18 x^{2} + 12 x - 6}{3 x + 3}$
 
-67. $\\dfrac{- 16 x^{4} + 16 x^{3} - 16 x^{2} + 2 x - 1}{4 x^{2} - 4 x + 3}$
+67. $\dfrac{- 16 x^{4} + 16 x^{3} - 16 x^{2} + 2 x - 1}{4 x^{2} - 4 x + 3}$
 
-68. $\\dfrac{\frac{x^{6}}{3} + \frac{8 x^{4}}{3} + \frac{4 x^{3}}{3} + 4 x^{2} + 4 x - 1}{x^{3} + 5 x + 4}$
+68. $\dfrac{\frac{x^{6}}{3} + \frac{8 x^{4}}{3} + \frac{4 x^{3}}{3} + 4 x^{2} + 4 x - 1}{x^{3} + 5 x + 4}$
 
-69. $\\dfrac{- 4 x^{5} + 12 x^{4} + 4 x^{2} - 10 x - 6}{2 x - 6}$
+69. $\dfrac{- 4 x^{5} + 12 x^{4} + 4 x^{2} - 10 x - 6}{2 x - 6}$
 
-70. $\\dfrac{\frac{9 x^{7}}{2} + \frac{21 x^{6}}{2} + 9 x^{5} + 9 x^{3} + 27 x^{2} + 33 x + 13}{3 x^{2} + 7 x + 6}$
+70. $\dfrac{\frac{9 x^{7}}{2} + \frac{21 x^{6}}{2} + 9 x^{5} + 9 x^{3} + 27 x^{2} + 33 x + 13}{3 x^{2} + 7 x + 6}$
 
-71. $\\dfrac{- \frac{52 x^{4}}{3} - 8 x^{3} + \frac{13 x^{2}}{3} - \frac{20 x}{3} - 4}{4 x^{3} - x + 2}$
+71. $\dfrac{- \frac{52 x^{4}}{3} - 8 x^{3} + \frac{13 x^{2}}{3} - \frac{20 x}{3} - 4}{4 x^{3} - x + 2}$
 
-72. $\\dfrac{5 x^{3} + 8 x^{2} - 5 x - 6}{x + 2}$
+72. $\dfrac{5 x^{3} + 8 x^{2} - 5 x - 6}{x + 2}$
 
-73. $\\dfrac{- 6 x^{5} + 9 x^{4} - 14 x^{3} + 3 x^{2} - 6 x}{2 x^{2} - 3 x + 4}$
+73. $\dfrac{- 6 x^{5} + 9 x^{4} - 14 x^{3} + 3 x^{2} - 6 x}{2 x^{2} - 3 x + 4}$
 
-74. $\\dfrac{7 x^{7} + \frac{28 x^{5}}{3} + \frac{35 x^{4}}{3} + 3 x^{3} - x^{2} + 4 x + 6}{3 x^{3} + 4 x + 5}$
+74. $\dfrac{7 x^{7} + \frac{28 x^{5}}{3} + \frac{35 x^{4}}{3} + 3 x^{3} - x^{2} + 4 x + 6}{3 x^{3} + 4 x + 5}$
 
-75. $\\dfrac{- 32 x^{6} + 40 x^{5} + 4 x^{2} + 3 x - 8}{4 x - 5}$
+75. $\dfrac{- 32 x^{6} + 40 x^{5} + 4 x^{2} + 3 x - 8}{4 x - 5}$
 
-76. $\\dfrac{\frac{5 x^{3}}{2} + 13 x^{2} - 7 x - 4}{x^{2} + 6 x + 2}$
+76. $\dfrac{\frac{5 x^{3}}{2} + 13 x^{2} - 7 x - 4}{x^{2} + 6 x + 2}$
 
-77. $\\dfrac{- \frac{4 x^{5}}{3} + 6 x^{4} + \frac{8 x^{3}}{3} - 21 x^{2} + 16 x - 3}{2 x^{3} - 7 x + 3}$
+77. $\dfrac{- \frac{4 x^{5}}{3} + 6 x^{4} + \frac{8 x^{3}}{3} - 21 x^{2} + 16 x - 3}{2 x^{3} - 7 x + 3}$
 
-78. $\\dfrac{9 x^{4} + 3 x^{3} - 9 x^{2} - 3 x - 2}{3 x + 1}$
+78. $\dfrac{9 x^{4} + 3 x^{3} - 9 x^{2} - 3 x - 2}{3 x + 1}$
 
-79. $\\dfrac{- 8 x^{6} + 4 x^{5} - 10 x^{4} - 8 x^{3} + 8 x^{2} - 14 x + 7}{4 x^{2} - 2 x + 5}$
+79. $\dfrac{- 8 x^{6} + 4 x^{5} - 10 x^{4} - 8 x^{3} + 8 x^{2} - 14 x + 7}{4 x^{2} - 2 x + 5}$
 
-80. $\\dfrac{\frac{5 x^{8}}{3} + 5 x^{6} + 10 x^{5} - x^{4} + 2 x^{3} - 4 x^{2} + 11}{x^{3} + 3 x + 6}$
+80. $\dfrac{\frac{5 x^{8}}{3} + 5 x^{6} + 10 x^{5} - x^{4} + 2 x^{3} - 4 x^{2} + 11}{x^{3} + 3 x + 6}$
 
-81. $\\dfrac{- 12 x^{2} + 20 x + 8}{2 x - 4}$
+81. $\dfrac{- 12 x^{2} + 20 x + 8}{2 x - 4}$
 
-82. $\\dfrac{\frac{21 x^{4}}{2} + \frac{41 x^{3}}{2} + \frac{25 x^{2}}{2} - x - 2}{3 x^{2} + 5 x + 3}$
+82. $\dfrac{\frac{21 x^{4}}{2} + \frac{41 x^{3}}{2} + \frac{25 x^{2}}{2} - x - 2}{3 x^{2} + 5 x + 3}$
 
-83. $\\dfrac{- \frac{32 x^{6}}{3} + 24 x^{4} - \frac{32 x^{3}}{3} - 10 x^{2} + 8 x + 2}{4 x^{3} - 6 x + 4}$
+83. $\dfrac{- \frac{32 x^{6}}{3} + 24 x^{4} - \frac{32 x^{3}}{3} - 10 x^{2} + 8 x + 2}{4 x^{3} - 6 x + 4}$
 
-84. $\\dfrac{x^{5} + 7 x^{4} + 3 x^{2} + 22 x + 3}{x + 7}$
+84. $\dfrac{x^{5} + 7 x^{4} + 3 x^{2} + 22 x + 3}{x + 7}$
 
-85. $\\dfrac{- 2 x^{7} + x^{6} - 6 x^{5} - 6 x^{3} + 7 x^{2} - 22 x + 12}{2 x^{2} - x + 6}$
+85. $\dfrac{- 2 x^{7} + x^{6} - 6 x^{5} - 6 x^{3} + 7 x^{2} - 22 x + 12}{2 x^{2} - x + 6}$
 
-86. $\\dfrac{- 3 x^{4} - 6 x^{3} - 2 x^{2} - 6 x - 4}{3 x^{3} + 2 x + 2}$
+86. $\dfrac{- 3 x^{4} - 6 x^{3} - 2 x^{2} - 6 x - 4}{3 x^{3} + 2 x + 2}$
 
-87. $\\dfrac{- 16 x^{3} + 8 x^{2} - x + 5}{4 x - 3}$
+87. $\dfrac{- 16 x^{3} + 8 x^{2} - x + 5}{4 x - 3}$
 
-88. $\\dfrac{\frac{5 x^{5}}{2} + 10 x^{4} + 10 x^{3} + x - 1}{x^{2} + 4 x + 4}$
+88. $\dfrac{\frac{5 x^{5}}{2} + 10 x^{4} + 10 x^{3} + x - 1}{x^{2} + 4 x + 4}$
 
-89. $\\dfrac{2 x - 2}{2 x^{3} + 2}$
+89. $\dfrac{2 x - 2}{2 x^{3} + 2}$
 
-90. $\\dfrac{- 6 x^{4} + 3 x - 5}{3 x^{4} + 2}$
+90. $\dfrac{- 6 x^{4} + 3 x - 5}{3 x^{4} + 2}$
 
-91. $\\dfrac{4 x}{4 x^{2} + 2}$
+91. $\dfrac{4 x}{4 x^{2} + 2}$
 
-92. $\\dfrac{- 20 x^{3} + 5 x - 7}{5 x^{3} + 2}$
+92. $\dfrac{- 20 x^{3} + 5 x - 7}{5 x^{3} + 2}$
 
-93. $\\dfrac{6 x + 2}{6 x^{4} + 2}$
+93. $\dfrac{6 x + 2}{6 x^{4} + 2}$
 
-94. $\\dfrac{- 42 x^{2} + 7 x - 9}{7 x^{2} + 2}$
+94. $\dfrac{- 42 x^{2} + 7 x - 9}{7 x^{2} + 2}$
 
-95. $\\dfrac{8 x + 4}{8 x^{3} + 2}$
+95. $\dfrac{8 x + 4}{8 x^{3} + 2}$
 
-96. $\\dfrac{- 72 x^{4} + 9 x - 11}{9 x^{4} + 2}$
+96. $\dfrac{- 72 x^{4} + 9 x - 11}{9 x^{4} + 2}$
 
-97. $\\dfrac{3 x^{7} - 2 x^{6} - 3}{3 x - 2}$
+97. $\dfrac{3 x^{7} - 2 x^{6} - 3}{3 x - 2}$
 
-98. $\\dfrac{4 x^{8} + 3 x^{7} - 2}{4 x + 3}$
+98. $\dfrac{4 x^{8} + 3 x^{7} - 2}{4 x + 3}$
 
-99. $\\dfrac{2 x^{6} - 4 x^{5} - 1}{2 x - 4}$
+99. $\dfrac{2 x^{6} - 4 x^{5} - 1}{2 x - 4}$
 
-100. $\\dfrac{3 x^{7} + 5 x^{6}}{3 x + 5}$
+100. $\dfrac{3 x^{7} + 5 x^{6}}{3 x + 5}$
 
-101. $\\dfrac{4 x^{8} - 6 x^{7} + 1}{4 x - 6}$
+101. $\dfrac{4 x^{8} - 6 x^{7} + 1}{4 x - 6}$
 
-102. $\\dfrac{2 x^{6} + 7 x^{5} + 2}{2 x + 7}$
+102. $\dfrac{2 x^{6} + 7 x^{5} + 2}{2 x + 7}$
 
-103. $\\dfrac{3 x^{7} - 8 x^{6} + 3}{3 x - 8}$
+103. $\dfrac{3 x^{7} - 8 x^{6} + 3}{3 x - 8}$
 
-104. $\\dfrac{4 x^{8} + 9 x^{7} + 4}{4 x + 9}$
+104. $\dfrac{4 x^{8} + 9 x^{7} + 4}{4 x + 9}$
 
 105. Selesaikan $(4x-3)/(2x+5)=3$.
 
@@ -25013,213 +25679,213 @@ Butir 1–36: bagilah setiap suku dengan monomial. Butir 37–104: temukan hasil
 
 #### 11. Pembahasan latihan
 
-1. $- \frac{4 x}{3} + 1 - \frac{1}{3 x}$, domain $- 3 x\\ne0$.
+1. $- \frac{4 x}{3} + 1 - \frac{1}{3 x}$, domain $- 3 x\ne0$.
 
-2. $\frac{5 x}{4} - \frac{5}{4} + \frac{1}{2 x^{2}}$, domain $4 x^{2}\\ne0$.
+2. $\frac{5 x}{4} - \frac{5}{4} + \frac{1}{2 x^{2}}$, domain $4 x^{2}\ne0$.
 
-3. $- \frac{6 x}{5} + \frac{4}{5 x^{3}}$, domain $- 5 x^{3}\\ne0$.
+3. $- \frac{6 x}{5} + \frac{4}{5 x^{3}}$, domain $- 5 x^{3}\ne0$.
 
-4. $\frac{7 x^{5}}{6} - \frac{3 x}{2} + \frac{2}{3}$, domain $6\\ne0$.
+4. $\frac{7 x^{5}}{6} - \frac{3 x}{2} + \frac{2}{3}$, domain $6\ne0$.
 
-5. $- 4 x^{5} + \frac{11 x}{2} - \frac{5}{2 x}$, domain $- 2 x\\ne0$.
+5. $- 4 x^{5} + \frac{11 x}{2} - \frac{5}{2 x}$, domain $- 2 x\ne0$.
 
-6. $\frac{3}{x} - \frac{7}{3 x^{2}}$, domain $3 x^{2}\\ne0$.
+6. $\frac{3}{x} - \frac{7}{3 x^{2}}$, domain $3 x^{2}\ne0$.
 
-7. $- \frac{5}{2 x} + \frac{15}{4 x^{2}} - \frac{7}{4 x^{3}}$, domain $- 4 x^{3}\\ne0$.
+7. $- \frac{5}{2 x} + \frac{15}{4 x^{2}} - \frac{7}{4 x^{3}}$, domain $- 4 x^{3}\ne0$.
 
-8. $\frac{11 x^{3}}{5} - \frac{17 x^{2}}{5} + \frac{8}{5}$, domain $5\\ne0$.
+8. $\frac{11 x^{3}}{5} - \frac{17 x^{2}}{5} + \frac{8}{5}$, domain $5\ne0$.
 
-9. $- 2 x^{3} + \frac{5}{3 x}$, domain $- 6 x\\ne0$.
+9. $- 2 x^{3} + \frac{5}{3 x}$, domain $- 6 x\ne0$.
 
-10. $\frac{13 x^{3}}{2} - \frac{21}{2 x} + \frac{5}{x^{2}}$, domain $2 x^{2}\\ne0$.
+10. $\frac{13 x^{3}}{2} - \frac{21}{2 x} + \frac{5}{x^{2}}$, domain $2 x^{2}\ne0$.
 
-11. $- \frac{14 x^{3}}{3} + \frac{23}{3 x} - \frac{11}{3 x^{3}}$, domain $- 3 x^{3}\\ne0$.
+11. $- \frac{14 x^{3}}{3} + \frac{23}{3 x} - \frac{11}{3 x^{3}}$, domain $- 3 x^{3}\ne0$.
 
-12. $\frac{15 x}{4} - \frac{13}{4}$, domain $4\\ne0$.
+12. $\frac{15 x}{4} - \frac{13}{4}$, domain $4\ne0$.
 
-13. $- \frac{16 x}{5} + \frac{27}{5} - \frac{13}{5 x}$, domain $- 5 x\\ne0$.
+13. $- \frac{16 x}{5} + \frac{27}{5} - \frac{13}{5 x}$, domain $- 5 x\ne0$.
 
-14. $\frac{17 x}{6} - \frac{29}{6} + \frac{7}{3 x^{2}}$, domain $6 x^{2}\\ne0$.
+14. $\frac{17 x}{6} - \frac{29}{6} + \frac{7}{3 x^{2}}$, domain $6 x^{2}\ne0$.
 
-15. $- 9 x + \frac{8}{x^{3}}$, domain $- 2 x^{3}\\ne0$.
+15. $- 9 x + \frac{8}{x^{3}}$, domain $- 2 x^{3}\ne0$.
 
-16. $\frac{19 x^{5}}{3} - 11 x + \frac{16}{3}$, domain $3\\ne0$.
+16. $\frac{19 x^{5}}{3} - 11 x + \frac{16}{3}$, domain $3\ne0$.
 
-17. $- 5 x^{5} + \frac{35 x}{4} - \frac{17}{4 x}$, domain $- 4 x\\ne0$.
+17. $- 5 x^{5} + \frac{35 x}{4} - \frac{17}{4 x}$, domain $- 4 x\ne0$.
 
-18. $\frac{21}{5 x} - \frac{19}{5 x^{2}}$, domain $5 x^{2}\\ne0$.
+18. $\frac{21}{5 x} - \frac{19}{5 x^{2}}$, domain $5 x^{2}\ne0$.
 
-19. $- \frac{11}{3 x} + \frac{13}{2 x^{2}} - \frac{19}{6 x^{3}}$, domain $- 6 x^{3}\\ne0$.
+19. $- \frac{11}{3 x} + \frac{13}{2 x^{2}} - \frac{19}{6 x^{3}}$, domain $- 6 x^{3}\ne0$.
 
-20. $\frac{23 x^{3}}{2} - \frac{41 x^{2}}{2} + 10$, domain $2\\ne0$.
+20. $\frac{23 x^{3}}{2} - \frac{41 x^{2}}{2} + 10$, domain $2\ne0$.
 
-21. $- 8 x^{3} + \frac{22}{3 x}$, domain $- 3 x\\ne0$.
+21. $- 8 x^{3} + \frac{22}{3 x}$, domain $- 3 x\ne0$.
 
-22. $\frac{25 x^{3}}{4} - \frac{45}{4 x} + \frac{11}{2 x^{2}}$, domain $4 x^{2}\\ne0$.
+22. $\frac{25 x^{3}}{4} - \frac{45}{4 x} + \frac{11}{2 x^{2}}$, domain $4 x^{2}\ne0$.
 
-23. $- \frac{26 x^{3}}{5} + \frac{47}{5 x} - \frac{23}{5 x^{3}}$, domain $- 5 x^{3}\\ne0$.
+23. $- \frac{26 x^{3}}{5} + \frac{47}{5 x} - \frac{23}{5 x^{3}}$, domain $- 5 x^{3}\ne0$.
 
-24. $\frac{9 x}{2} - \frac{25}{6}$, domain $6\\ne0$.
+24. $\frac{9 x}{2} - \frac{25}{6}$, domain $6\ne0$.
 
-25. $- \frac{2 a}{3} + \frac{b}{a} - \frac{1}{a^{2} b}$, domain $- 3 a^{2} b^{2}\\ne0$.
+25. $- \frac{2 a}{3} + \frac{b}{a} - \frac{1}{a^{2} b}$, domain $- 3 a^{2} b^{2}\ne0$.
 
-26. $\frac{3 a b}{4} - \frac{b^{3}}{a^{2}} + \frac{3}{4 a^{3}}$, domain $4 a^{3} b\\ne0$.
+26. $\frac{3 a b}{4} - \frac{b^{3}}{a^{2}} + \frac{3}{4 a^{3}}$, domain $4 a^{3} b\ne0$.
 
-27. $- \frac{4 a^{4}}{5} + 1 - \frac{3}{5 a b}$, domain $- 5 a b^{2}\\ne0$.
+27. $- \frac{4 a^{4}}{5} + 1 - \frac{3}{5 a b}$, domain $- 5 a b^{2}\ne0$.
 
-28. $\frac{5 b}{2} - \frac{3 b^{2}}{a} + \frac{3}{2 a^{2}}$, domain $2 a^{2} b\\ne0$.
+28. $\frac{5 b}{2} - \frac{3 b^{2}}{a} + \frac{3}{2 a^{2}}$, domain $2 a^{2} b\ne0$.
 
-29. $-2 + \frac{7 b^{2}}{3 a^{2}} - \frac{1}{a^{3} b}$, domain $- 3 a^{3} b^{2}\\ne0$.
+29. $-2 + \frac{7 b^{2}}{3 a^{2}} - \frac{1}{a^{3} b}$, domain $- 3 a^{3} b^{2}\ne0$.
 
-30. $\frac{7 a^{3} b}{4} - 2 b + \frac{3}{4 a}$, domain $4 a b\\ne0$.
+30. $\frac{7 a^{3} b}{4} - 2 b + \frac{3}{4 a}$, domain $4 a b\ne0$.
 
-31. $- \frac{8 a^{3}}{5} + \frac{9 b}{5 a} - \frac{3}{5 a^{2} b}$, domain $- 5 a^{2} b^{2}\\ne0$.
+31. $- \frac{8 a^{3}}{5} + \frac{9 b}{5 a} - \frac{3}{5 a^{2} b}$, domain $- 5 a^{2} b^{2}\ne0$.
 
-32. $\frac{9 b}{2 a} - \frac{5 b^{3}}{a^{2}} + \frac{3}{2 a^{3}}$, domain $2 a^{3} b\\ne0$.
+32. $\frac{9 b}{2 a} - \frac{5 b^{3}}{a^{2}} + \frac{3}{2 a^{3}}$, domain $2 a^{3} b\ne0$.
 
-33. $- \frac{10 a^{2}}{3} + \frac{11}{3} - \frac{1}{a b}$, domain $- 3 a b^{2}\\ne0$.
+33. $- \frac{10 a^{2}}{3} + \frac{11}{3} - \frac{1}{a b}$, domain $- 3 a b^{2}\ne0$.
 
-34. $\frac{11 a^{2} b}{4} - \frac{3 b^{2}}{a} + \frac{3}{4 a^{2}}$, domain $4 a^{2} b\\ne0$.
+34. $\frac{11 a^{2} b}{4} - \frac{3 b^{2}}{a} + \frac{3}{4 a^{2}}$, domain $4 a^{2} b\ne0$.
 
-35. $- \frac{12 a^{2}}{5} + \frac{13 b^{2}}{5 a^{2}} - \frac{3}{5 a^{3} b}$, domain $- 5 a^{3} b^{2}\\ne0$.
+35. $- \frac{12 a^{2}}{5} + \frac{13 b^{2}}{5 a^{2}} - \frac{3}{5 a^{3} b}$, domain $- 5 a^{3} b^{2}\ne0$.
 
-36. $\frac{13 a b}{2} - 7 b + \frac{3}{2 a}$, domain $2 a b\\ne0$.
+36. $\frac{13 a b}{2} - 7 b + \frac{3}{2 a}$, domain $2 a b\ne0$.
 
-37. $Q=- x^{2} - 2 x - 1,\ R=- 2 x$. Cek $P=DQ+R$; domain $2 x^{2} - 2 x + 3\\ne0$.
+37. $Q=- x^{2} - 2 x - 1,\ R=- 2 x$. Cek $P=DQ+R$; domain $2 x^{2} - 2 x + 3\ne0$.
 
-38. $Q=x^{3} - x,\ R=1 - x^{2}$. Cek $P=DQ+R$; domain $3 x^{3} + 3 x + 4\\ne0$.
+38. $Q=x^{3} - x,\ R=1 - x^{2}$. Cek $P=DQ+R$; domain $3 x^{3} + 3 x + 4\ne0$.
 
-39. $Q=1 - 4 x^{4},\ R=2$. Cek $P=DQ+R$; domain $4 x - 4\\ne0$.
+39. $Q=1 - 4 x^{4},\ R=2$. Cek $P=DQ+R$; domain $4 x - 4\ne0$.
 
-40. $Q=\frac{5 x^{5}}{2} + x + 2,\ R=x - 1$. Cek $P=DQ+R$; domain $x^{2} + 5 x + 6\\ne0$.
+40. $Q=\frac{5 x^{5}}{2} + x + 2,\ R=x - 1$. Cek $P=DQ+R$; domain $x^{2} + 5 x + 6\ne0$.
 
-41. $Q=-2,\ R=0$. Cek $P=DQ+R$; domain $2 x^{3} - 6 x + 2\\ne0$.
+41. $Q=-2,\ R=0$. Cek $P=DQ+R$; domain $2 x^{3} - 6 x + 2\ne0$.
 
-42. $Q=7 x^{2} + 3 x - 1,\ R=-2$. Cek $P=DQ+R$; domain $3 x + 7\\ne0$.
+42. $Q=7 x^{2} + 3 x - 1,\ R=-2$. Cek $P=DQ+R$; domain $3 x + 7\ne0$.
 
-43. $Q=- 4 x^{3} - 3 x,\ R=2 - 2 x$. Cek $P=DQ+R$; domain $4 x^{2} - x + 4\\ne0$.
+43. $Q=- 4 x^{3} - 3 x,\ R=2 - 2 x$. Cek $P=DQ+R$; domain $4 x^{2} - x + 4\ne0$.
 
-44. $Q=\frac{x^{4}}{3} - 2 x + 1,\ R=- x^{2} - 1$. Cek $P=DQ+R$; domain $x^{3} + 2 x + 5\\ne0$.
+44. $Q=\frac{x^{4}}{3} - 2 x + 1,\ R=- x^{2} - 1$. Cek $P=DQ+R$; domain $x^{3} + 2 x + 5\ne0$.
 
-45. $Q=- 2 x^{5} - x + 2,\ R=0$. Cek $P=DQ+R$; domain $2 x - 3\\ne0$.
+45. $Q=- 2 x^{5} - x + 2,\ R=0$. Cek $P=DQ+R$; domain $2 x - 3\ne0$.
 
-46. $Q=\frac{3 x}{2} - 2,\ R=0$. Cek $P=DQ+R$; domain $3 x^{2} + 4 x + 2\\ne0$.
+46. $Q=\frac{3 x}{2} - 2,\ R=0$. Cek $P=DQ+R$; domain $3 x^{2} + 4 x + 2\ne0$.
 
-47. $Q=- \frac{4 x^{2}}{3} + x - 1,\ R=2 x^{2} + 2$. Cek $P=DQ+R$; domain $4 x^{3} - 5 x + 3\\ne0$.
+47. $Q=- \frac{4 x^{2}}{3} + x - 1,\ R=2 x^{2} + 2$. Cek $P=DQ+R$; domain $4 x^{3} - 5 x + 3\ne0$.
 
-48. $Q=5 x^{3} + 2 x,\ R=-4$. Cek $P=DQ+R$; domain $x + 6\\ne0$.
+48. $Q=5 x^{3} + 2 x,\ R=-4$. Cek $P=DQ+R$; domain $x + 6\ne0$.
 
-49. $Q=- 3 x^{4} + 3 x + 1,\ R=- 2 x$. Cek $P=DQ+R$; domain $2 x^{2} - 7 x + 5\\ne0$.
+49. $Q=- 3 x^{4} + 3 x + 1,\ R=- 2 x$. Cek $P=DQ+R$; domain $2 x^{2} - 7 x + 5\ne0$.
 
-50. $Q=\frac{7 x^{5}}{3} - 3 x + 2,\ R=1 - x^{2}$. Cek $P=DQ+R$; domain $3 x^{3} + x + 6\\ne0$.
+50. $Q=\frac{7 x^{5}}{3} - 3 x + 2,\ R=1 - x^{2}$. Cek $P=DQ+R$; domain $3 x^{3} + x + 6\ne0$.
 
-51. $Q=- 10 x - 2,\ R=0$. Cek $P=DQ+R$; domain $4 x - 2\\ne0$.
+51. $Q=- 10 x - 2,\ R=0$. Cek $P=DQ+R$; domain $4 x - 2\ne0$.
 
-52. $Q=\frac{x^{2}}{2} - x - 1,\ R=x - 1$. Cek $P=DQ+R$; domain $x^{2} + 3 x + 3\\ne0$.
+52. $Q=\frac{x^{2}}{2} - x - 1,\ R=x - 1$. Cek $P=DQ+R$; domain $x^{2} + 3 x + 3\ne0$.
 
-53. $Q=- \frac{2 x^{3}}{3},\ R=2 x^{2}$. Cek $P=DQ+R$; domain $2 x^{3} - 4 x + 4\\ne0$.
+53. $Q=- \frac{2 x^{3}}{3},\ R=2 x^{2}$. Cek $P=DQ+R$; domain $2 x^{3} - 4 x + 4\ne0$.
 
-54. $Q=3 x^{4} + x + 1,\ R=-2$. Cek $P=DQ+R$; domain $3 x + 5\\ne0$.
+54. $Q=3 x^{4} + x + 1,\ R=-2$. Cek $P=DQ+R$; domain $3 x + 5\ne0$.
 
-55. $Q=- 2 x^{5} + 2 x + 2,\ R=2 - 2 x$. Cek $P=DQ+R$; domain $4 x^{2} - 6 x + 6\\ne0$.
+55. $Q=- 2 x^{5} + 2 x + 2,\ R=2 - 2 x$. Cek $P=DQ+R$; domain $4 x^{2} - 6 x + 6\ne0$.
 
-56. $Q=\frac{14 x}{3} - 2,\ R=0$. Cek $P=DQ+R$; domain $x^{3} + 7 x + 2\\ne0$.
+56. $Q=\frac{14 x}{3} - 2,\ R=0$. Cek $P=DQ+R$; domain $x^{3} + 7 x + 2\ne0$.
 
-57. $Q=- 6 x^{2} - 3 x - 1,\ R=0$. Cek $P=DQ+R$; domain $2 x - 1\\ne0$.
+57. $Q=- 6 x^{2} - 3 x - 1,\ R=0$. Cek $P=DQ+R$; domain $2 x - 1\ne0$.
 
-58. $Q=\frac{7 x^{3}}{2} - 2 x,\ R=x + 1$. Cek $P=DQ+R$; domain $3 x^{2} + 2 x + 4\\ne0$.
+58. $Q=\frac{7 x^{3}}{2} - 2 x,\ R=x + 1$. Cek $P=DQ+R$; domain $3 x^{2} + 2 x + 4\ne0$.
 
-59. $Q=- \frac{8 x^{4}}{3} - x + 1,\ R=2 x^{2} + 2$. Cek $P=DQ+R$; domain $4 x^{3} - 3 x + 5\\ne0$.
+59. $Q=- \frac{8 x^{4}}{3} - x + 1,\ R=2 x^{2} + 2$. Cek $P=DQ+R$; domain $4 x^{3} - 3 x + 5\ne0$.
 
-60. $Q=x^{5} + 2,\ R=-4$. Cek $P=DQ+R$; domain $x + 4\\ne0$.
+60. $Q=x^{5} + 2,\ R=-4$. Cek $P=DQ+R$; domain $x + 4\ne0$.
 
-61. $Q=-2,\ R=0$. Cek $P=DQ+R$; domain $2 x^{2} - 5 x + 2\\ne0$.
+61. $Q=-2,\ R=0$. Cek $P=DQ+R$; domain $2 x^{2} - 5 x + 2\ne0$.
 
-62. $Q=x^{2} + 2 x - 1,\ R=1 - x^{2}$. Cek $P=DQ+R$; domain $3 x^{3} + 6 x + 3\\ne0$.
+62. $Q=x^{2} + 2 x - 1,\ R=1 - x^{2}$. Cek $P=DQ+R$; domain $3 x^{3} + 6 x + 3\ne0$.
 
-63. $Q=- 4 x^{3} + 3 x,\ R=2$. Cek $P=DQ+R$; domain $4 x - 7\\ne0$.
+63. $Q=- 4 x^{3} + 3 x,\ R=2$. Cek $P=DQ+R$; domain $4 x - 7\ne0$.
 
-64. $Q=\frac{5 x^{4}}{2} - 3 x + 1,\ R=x - 1$. Cek $P=DQ+R$; domain $x^{2} + x + 5\\ne0$.
+64. $Q=\frac{5 x^{4}}{2} - 3 x + 1,\ R=x - 1$. Cek $P=DQ+R$; domain $x^{2} + x + 5\ne0$.
 
-65. $Q=- 2 x^{5} - 2 x + 2,\ R=2 x^{2}$. Cek $P=DQ+R$; domain $2 x^{3} - 2 x + 6\\ne0$.
+65. $Q=- 2 x^{5} - 2 x + 2,\ R=2 x^{2}$. Cek $P=DQ+R$; domain $2 x^{3} - 2 x + 6\ne0$.
 
-66. $Q=6 x - 2,\ R=0$. Cek $P=DQ+R$; domain $3 x + 3\\ne0$.
+66. $Q=6 x - 2,\ R=0$. Cek $P=DQ+R$; domain $3 x + 3\ne0$.
 
-67. $Q=- 4 x^{2} - 1,\ R=2 - 2 x$. Cek $P=DQ+R$; domain $4 x^{2} - 4 x + 3\\ne0$.
+67. $Q=- 4 x^{2} - 1,\ R=2 - 2 x$. Cek $P=DQ+R$; domain $4 x^{2} - 4 x + 3\ne0$.
 
-68. $Q=\frac{x^{3}}{3} + x,\ R=- x^{2} - 1$. Cek $P=DQ+R$; domain $x^{3} + 5 x + 4\\ne0$.
+68. $Q=\frac{x^{3}}{3} + x,\ R=- x^{2} - 1$. Cek $P=DQ+R$; domain $x^{3} + 5 x + 4\ne0$.
 
-69. $Q=- 2 x^{4} + 2 x + 1,\ R=0$. Cek $P=DQ+R$; domain $2 x - 6\\ne0$.
+69. $Q=- 2 x^{4} + 2 x + 1,\ R=0$. Cek $P=DQ+R$; domain $2 x - 6\ne0$.
 
-70. $Q=\frac{3 x^{5}}{2} + 3 x + 2,\ R=x + 1$. Cek $P=DQ+R$; domain $3 x^{2} + 7 x + 6\\ne0$.
+70. $Q=\frac{3 x^{5}}{2} + 3 x + 2,\ R=x + 1$. Cek $P=DQ+R$; domain $3 x^{2} + 7 x + 6\ne0$.
 
-71. $Q=- \frac{13 x}{3} - 2,\ R=0$. Cek $P=DQ+R$; domain $4 x^{3} - x + 2\\ne0$.
+71. $Q=- \frac{13 x}{3} - 2,\ R=0$. Cek $P=DQ+R$; domain $4 x^{3} - x + 2\ne0$.
 
-72. $Q=5 x^{2} - 2 x - 1,\ R=-4$. Cek $P=DQ+R$; domain $x + 2\\ne0$.
+72. $Q=5 x^{2} - 2 x - 1,\ R=-4$. Cek $P=DQ+R$; domain $x + 2\ne0$.
 
-73. $Q=- 3 x^{3} - x,\ R=- 2 x$. Cek $P=DQ+R$; domain $2 x^{2} - 3 x + 4\\ne0$.
+73. $Q=- 3 x^{3} - x,\ R=- 2 x$. Cek $P=DQ+R$; domain $2 x^{2} - 3 x + 4\ne0$.
 
-74. $Q=\frac{7 x^{4}}{3} + 1,\ R=1 - x^{2}$. Cek $P=DQ+R$; domain $3 x^{3} + 4 x + 5\\ne0$.
+74. $Q=\frac{7 x^{4}}{3} + 1,\ R=1 - x^{2}$. Cek $P=DQ+R$; domain $3 x^{3} + 4 x + 5\ne0$.
 
-75. $Q=- 8 x^{5} + x + 2,\ R=2$. Cek $P=DQ+R$; domain $4 x - 5\\ne0$.
+75. $Q=- 8 x^{5} + x + 2,\ R=2$. Cek $P=DQ+R$; domain $4 x - 5\ne0$.
 
-76. $Q=\frac{5 x}{2} - 2,\ R=0$. Cek $P=DQ+R$; domain $x^{2} + 6 x + 2\\ne0$.
+76. $Q=\frac{5 x}{2} - 2,\ R=0$. Cek $P=DQ+R$; domain $x^{2} + 6 x + 2\ne0$.
 
-77. $Q=- \frac{2 x^{2}}{3} + 3 x - 1,\ R=2 x^{2}$. Cek $P=DQ+R$; domain $2 x^{3} - 7 x + 3\\ne0$.
+77. $Q=- \frac{2 x^{2}}{3} + 3 x - 1,\ R=2 x^{2}$. Cek $P=DQ+R$; domain $2 x^{3} - 7 x + 3\ne0$.
 
-78. $Q=3 x^{3} - 3 x,\ R=-2$. Cek $P=DQ+R$; domain $3 x + 1\\ne0$.
+78. $Q=3 x^{3} - 3 x,\ R=-2$. Cek $P=DQ+R$; domain $3 x + 1\ne0$.
 
-79. $Q=- 2 x^{4} - 2 x + 1,\ R=2 - 2 x$. Cek $P=DQ+R$; domain $4 x^{2} - 2 x + 5\\ne0$.
+79. $Q=- 2 x^{4} - 2 x + 1,\ R=2 - 2 x$. Cek $P=DQ+R$; domain $4 x^{2} - 2 x + 5\ne0$.
 
-80. $Q=\frac{5 x^{5}}{3} - x + 2,\ R=- x^{2} - 1$. Cek $P=DQ+R$; domain $x^{3} + 3 x + 6\\ne0$.
+80. $Q=\frac{5 x^{5}}{3} - x + 2,\ R=- x^{2} - 1$. Cek $P=DQ+R$; domain $x^{3} + 3 x + 6\ne0$.
 
-81. $Q=- 6 x - 2,\ R=0$. Cek $P=DQ+R$; domain $2 x - 4\\ne0$.
+81. $Q=- 6 x - 2,\ R=0$. Cek $P=DQ+R$; domain $2 x - 4\ne0$.
 
-82. $Q=\frac{7 x^{2}}{2} + x - 1,\ R=x + 1$. Cek $P=DQ+R$; domain $3 x^{2} + 5 x + 3\\ne0$.
+82. $Q=\frac{7 x^{2}}{2} + x - 1,\ R=x + 1$. Cek $P=DQ+R$; domain $3 x^{2} + 5 x + 3\ne0$.
 
-83. $Q=- \frac{8 x^{3}}{3} + 2 x,\ R=2 x^{2} + 2$. Cek $P=DQ+R$; domain $4 x^{3} - 6 x + 4\\ne0$.
+83. $Q=- \frac{8 x^{3}}{3} + 2 x,\ R=2 x^{2} + 2$. Cek $P=DQ+R$; domain $4 x^{3} - 6 x + 4\ne0$.
 
-84. $Q=x^{4} + 3 x + 1,\ R=-4$. Cek $P=DQ+R$; domain $x + 7\\ne0$.
+84. $Q=x^{4} + 3 x + 1,\ R=-4$. Cek $P=DQ+R$; domain $x + 7\ne0$.
 
-85. $Q=- x^{5} - 3 x + 2,\ R=- 2 x$. Cek $P=DQ+R$; domain $2 x^{2} - x + 6\\ne0$.
+85. $Q=- x^{5} - 3 x + 2,\ R=- 2 x$. Cek $P=DQ+R$; domain $2 x^{2} - x + 6\ne0$.
 
-86. $Q=- x - 2,\ R=0$. Cek $P=DQ+R$; domain $3 x^{3} + 2 x + 2\\ne0$.
+86. $Q=- x - 2,\ R=0$. Cek $P=DQ+R$; domain $3 x^{3} + 2 x + 2\ne0$.
 
-87. $Q=- 4 x^{2} - x - 1,\ R=2$. Cek $P=DQ+R$; domain $4 x - 3\\ne0$.
+87. $Q=- 4 x^{2} - x - 1,\ R=2$. Cek $P=DQ+R$; domain $4 x - 3\ne0$.
 
-88. $Q=\frac{5 x^{3}}{2},\ R=x - 1$. Cek $P=DQ+R$; domain $x^{2} + 4 x + 4\\ne0$.
+88. $Q=\frac{5 x^{3}}{2},\ R=x - 1$. Cek $P=DQ+R$; domain $x^{2} + 4 x + 4\ne0$.
 
-89. $Q=0,\ R=2 x - 2$. Cek $P=DQ+R$; domain $2 x^{3} + 2\\ne0$.
+89. $Q=0,\ R=2 x - 2$. Cek $P=DQ+R$; domain $2 x^{3} + 2\ne0$.
 
-90. $Q=-2,\ R=3 x - 1$. Cek $P=DQ+R$; domain $3 x^{4} + 2\\ne0$.
+90. $Q=-2,\ R=3 x - 1$. Cek $P=DQ+R$; domain $3 x^{4} + 2\ne0$.
 
-91. $Q=0,\ R=4 x$. Cek $P=DQ+R$; domain $4 x^{2} + 2\\ne0$.
+91. $Q=0,\ R=4 x$. Cek $P=DQ+R$; domain $4 x^{2} + 2\ne0$.
 
-92. $Q=-4,\ R=5 x + 1$. Cek $P=DQ+R$; domain $5 x^{3} + 2\\ne0$.
+92. $Q=-4,\ R=5 x + 1$. Cek $P=DQ+R$; domain $5 x^{3} + 2\ne0$.
 
-93. $Q=0,\ R=6 x + 2$. Cek $P=DQ+R$; domain $6 x^{4} + 2\\ne0$.
+93. $Q=0,\ R=6 x + 2$. Cek $P=DQ+R$; domain $6 x^{4} + 2\ne0$.
 
-94. $Q=-6,\ R=7 x + 3$. Cek $P=DQ+R$; domain $7 x^{2} + 2\\ne0$.
+94. $Q=-6,\ R=7 x + 3$. Cek $P=DQ+R$; domain $7 x^{2} + 2\ne0$.
 
-95. $Q=0,\ R=8 x + 4$. Cek $P=DQ+R$; domain $8 x^{3} + 2\\ne0$.
+95. $Q=0,\ R=8 x + 4$. Cek $P=DQ+R$; domain $8 x^{3} + 2\ne0$.
 
-96. $Q=-8,\ R=9 x + 5$. Cek $P=DQ+R$; domain $9 x^{4} + 2\\ne0$.
+96. $Q=-8,\ R=9 x + 5$. Cek $P=DQ+R$; domain $9 x^{4} + 2\ne0$.
 
-97. $Q=x^{6},\ R=-3$. Cek $P=DQ+R$; domain $3 x - 2\\ne0$.
+97. $Q=x^{6},\ R=-3$. Cek $P=DQ+R$; domain $3 x - 2\ne0$.
 
-98. $Q=x^{7},\ R=-2$. Cek $P=DQ+R$; domain $4 x + 3\\ne0$.
+98. $Q=x^{7},\ R=-2$. Cek $P=DQ+R$; domain $4 x + 3\ne0$.
 
-99. $Q=x^{5},\ R=-1$. Cek $P=DQ+R$; domain $2 x - 4\\ne0$.
+99. $Q=x^{5},\ R=-1$. Cek $P=DQ+R$; domain $2 x - 4\ne0$.
 
-100. $Q=x^{6},\ R=0$. Cek $P=DQ+R$; domain $3 x + 5\\ne0$.
+100. $Q=x^{6},\ R=0$. Cek $P=DQ+R$; domain $3 x + 5\ne0$.
 
-101. $Q=x^{7},\ R=1$. Cek $P=DQ+R$; domain $4 x - 6\\ne0$.
+101. $Q=x^{7},\ R=1$. Cek $P=DQ+R$; domain $4 x - 6\ne0$.
 
-102. $Q=x^{5},\ R=2$. Cek $P=DQ+R$; domain $2 x + 7\\ne0$.
+102. $Q=x^{5},\ R=2$. Cek $P=DQ+R$; domain $2 x + 7\ne0$.
 
-103. $Q=x^{6},\ R=3$. Cek $P=DQ+R$; domain $3 x - 8\\ne0$.
+103. $Q=x^{6},\ R=3$. Cek $P=DQ+R$; domain $3 x - 8\ne0$.
 
-104. $Q=x^{7},\ R=4$. Cek $P=DQ+R$; domain $4 x + 9\\ne0$.
+104. $Q=x^{7},\ R=4$. Cek $P=DQ+R$; domain $4 x + 9\ne0$.
 
 105. $4x-3=6x+15$, $x=-9$, sah karena $2x+5=-13\ne0$.
 
@@ -25267,41 +25933,41 @@ Butir 1–36: bagilah setiap suku dengan monomial. Butir 37–104: temukan hasil
 
 Temukan hasil bagi, sisa dan domain untuk 1–18; sisanya sesuai instruksi. Kerjakan tanpa melihat kunci.
 
-1. $\\dfrac{2 x^{4} + x - 1}{2 x^{2} + 2}$
+1. $\dfrac{2 x^{4} + x - 1}{2 x^{2} + 2}$
 
-2. $\\dfrac{\frac{9 x^{6}}{2} - \frac{3 x^{3}}{2} + 2 x^{2} - 5}{3 x^{3} + 3}$
+2. $\dfrac{\frac{9 x^{6}}{2} - \frac{3 x^{3}}{2} + 2 x^{2} - 5}{3 x^{3} + 3}$
 
-3. $\\dfrac{8 x^{5} + 8 x^{4} - 12 x - 8}{4 x + 4}$
+3. $\dfrac{8 x^{5} + 8 x^{4} - 12 x - 8}{4 x + 4}$
 
-4. $\\dfrac{\frac{5 x^{3}}{2} - 4 x^{2} + \frac{25 x}{2} - 19}{x^{2} + 5}$
+4. $\dfrac{\frac{5 x^{3}}{2} - 4 x^{2} + \frac{25 x}{2} - 19}{x^{2} + 5}$
 
-5. $\\dfrac{6 x^{5} - 10 x^{3} + 19 x^{2} - 29}{2 x^{3} + 6}$
+5. $\dfrac{6 x^{5} - 10 x^{3} + 19 x^{2} - 29}{2 x^{3} + 6}$
 
-6. $\\dfrac{\frac{21 x^{4}}{2} + \frac{7 x^{3}}{2} - 18 x - 3}{3 x + 1}$
+6. $\dfrac{\frac{21 x^{4}}{2} + \frac{7 x^{3}}{2} - 18 x - 3}{3 x + 1}$
 
-7. $\\dfrac{16 x^{6} + 8 x^{4} - 28 x^{2} + 3 x - 13}{4 x^{2} + 2}$
+7. $\dfrac{16 x^{6} + 8 x^{4} - 28 x^{2} + 3 x - 13}{4 x^{2} + 2}$
 
-8. $\\dfrac{\frac{9 x^{4}}{2} - 8 x^{3} + \frac{27 x}{2} - 23}{x^{3} + 3}$
+8. $\dfrac{\frac{9 x^{4}}{2} - 8 x^{3} + \frac{27 x}{2} - 23}{x^{3} + 3}$
 
-9. $\\dfrac{10 x^{3} + 20 x^{2} - 18 x - 34}{2 x + 4}$
+9. $\dfrac{10 x^{3} + 20 x^{2} - 18 x - 34}{2 x + 4}$
 
-10. $\\dfrac{\frac{33 x^{5}}{2} + \frac{55 x^{3}}{2} - 30 x^{2} + 2 x - 49}{3 x^{2} + 5}$
+10. $\dfrac{\frac{33 x^{5}}{2} + \frac{55 x^{3}}{2} - 30 x^{2} + 2 x - 49}{3 x^{2} + 5}$
 
-11. $\\dfrac{24 x^{7} + 36 x^{4} - 44 x^{3} + 3 x^{2} - 65}{4 x^{3} + 6}$
+11. $\dfrac{24 x^{7} + 36 x^{4} - 44 x^{3} + 3 x^{2} - 65}{4 x^{3} + 6}$
 
-12. $\\dfrac{\frac{13 x^{2}}{2} - \frac{11 x}{2} - 11}{x + 1}$
+12. $\dfrac{\frac{13 x^{2}}{2} - \frac{11 x}{2} - 11}{x + 1}$
 
-13. $\\dfrac{14 x^{4} - 12 x^{2} + x - 25}{2 x^{2} + 2}$
+13. $\dfrac{14 x^{4} - 12 x^{2} + x - 25}{2 x^{2} + 2}$
 
-14. $\\dfrac{\frac{45 x^{6}}{2} - \frac{39 x^{3}}{2} + 2 x^{2} - 41}{3 x^{3} + 3}$
+14. $\dfrac{\frac{45 x^{6}}{2} - \frac{39 x^{3}}{2} + 2 x^{2} - 41}{3 x^{3} + 3}$
 
-15. $\\dfrac{32 x^{5} + 32 x^{4} - 60 x - 56}{4 x + 4}$
+15. $\dfrac{32 x^{5} + 32 x^{4} - 60 x - 56}{4 x + 4}$
 
-16. $\\dfrac{\frac{17 x^{3}}{2} - 16 x^{2} + \frac{85 x}{2} - 79}{x^{2} + 5}$
+16. $\dfrac{\frac{17 x^{3}}{2} - 16 x^{2} + \frac{85 x}{2} - 79}{x^{2} + 5}$
 
-17. $\\dfrac{18 x^{5} - 34 x^{3} + 55 x^{2} - 101}{2 x^{3} + 6}$
+17. $\dfrac{18 x^{5} - 34 x^{3} + 55 x^{2} - 101}{2 x^{3} + 6}$
 
-18. $\\dfrac{\frac{57 x^{4}}{2} + \frac{19 x^{3}}{2} - 54 x - 15}{3 x + 1}$
+18. $\dfrac{\frac{57 x^{4}}{2} + \frac{19 x^{3}}{2} - 54 x - 15}{3 x + 1}$
 
 19. Buktikan bila dua pembagian mempunyai sisa derajat lebih rendah, pasangan hasilnya sama.
 
@@ -25319,41 +25985,41 @@ Temukan hasil bagi, sisa dan domain untuk 1–18; sisanya sesuai instruksi. Kerj
 
 #### 13. Pembahasan evaluasi (buka sesudah selesai)
 
-1. $Q=x^{2} - 1,\ R=x + 1$. Cek $P=DQ+R$; domain $2 x^{2} + 2\\ne0$.
+1. $Q=x^{2} - 1,\ R=x + 1$. Cek $P=DQ+R$; domain $2 x^{2} + 2\ne0$.
 
-2. $Q=\frac{3 x^{3}}{2} - 2,\ R=2 x^{2} + 1$. Cek $P=DQ+R$; domain $3 x^{3} + 3\\ne0$.
+2. $Q=\frac{3 x^{3}}{2} - 2,\ R=2 x^{2} + 1$. Cek $P=DQ+R$; domain $3 x^{3} + 3\ne0$.
 
-3. $Q=2 x^{4} - 3,\ R=4$. Cek $P=DQ+R$; domain $4 x + 4\\ne0$.
+3. $Q=2 x^{4} - 3,\ R=4$. Cek $P=DQ+R$; domain $4 x + 4\ne0$.
 
-4. $Q=\frac{5 x}{2} - 4,\ R=1$. Cek $P=DQ+R$; domain $x^{2} + 5\\ne0$.
+4. $Q=\frac{5 x}{2} - 4,\ R=1$. Cek $P=DQ+R$; domain $x^{2} + 5\ne0$.
 
-5. $Q=3 x^{2} - 5,\ R=x^{2} + 1$. Cek $P=DQ+R$; domain $2 x^{3} + 6\\ne0$.
+5. $Q=3 x^{2} - 5,\ R=x^{2} + 1$. Cek $P=DQ+R$; domain $2 x^{3} + 6\ne0$.
 
-6. $Q=\frac{7 x^{3}}{2} - 6,\ R=3$. Cek $P=DQ+R$; domain $3 x + 1\\ne0$.
+6. $Q=\frac{7 x^{3}}{2} - 6,\ R=3$. Cek $P=DQ+R$; domain $3 x + 1\ne0$.
 
-7. $Q=4 x^{4} - 7,\ R=3 x + 1$. Cek $P=DQ+R$; domain $4 x^{2} + 2\\ne0$.
+7. $Q=4 x^{4} - 7,\ R=3 x + 1$. Cek $P=DQ+R$; domain $4 x^{2} + 2\ne0$.
 
-8. $Q=\frac{9 x}{2} - 8,\ R=1$. Cek $P=DQ+R$; domain $x^{3} + 3\\ne0$.
+8. $Q=\frac{9 x}{2} - 8,\ R=1$. Cek $P=DQ+R$; domain $x^{3} + 3\ne0$.
 
-9. $Q=5 x^{2} - 9,\ R=2$. Cek $P=DQ+R$; domain $2 x + 4\\ne0$.
+9. $Q=5 x^{2} - 9,\ R=2$. Cek $P=DQ+R$; domain $2 x + 4\ne0$.
 
-10. $Q=\frac{11 x^{3}}{2} - 10,\ R=2 x + 1$. Cek $P=DQ+R$; domain $3 x^{2} + 5\\ne0$.
+10. $Q=\frac{11 x^{3}}{2} - 10,\ R=2 x + 1$. Cek $P=DQ+R$; domain $3 x^{2} + 5\ne0$.
 
-11. $Q=6 x^{4} - 11,\ R=3 x^{2} + 1$. Cek $P=DQ+R$; domain $4 x^{3} + 6\\ne0$.
+11. $Q=6 x^{4} - 11,\ R=3 x^{2} + 1$. Cek $P=DQ+R$; domain $4 x^{3} + 6\ne0$.
 
-12. $Q=\frac{13 x}{2} - 12,\ R=1$. Cek $P=DQ+R$; domain $x + 1\\ne0$.
+12. $Q=\frac{13 x}{2} - 12,\ R=1$. Cek $P=DQ+R$; domain $x + 1\ne0$.
 
-13. $Q=7 x^{2} - 13,\ R=x + 1$. Cek $P=DQ+R$; domain $2 x^{2} + 2\\ne0$.
+13. $Q=7 x^{2} - 13,\ R=x + 1$. Cek $P=DQ+R$; domain $2 x^{2} + 2\ne0$.
 
-14. $Q=\frac{15 x^{3}}{2} - 14,\ R=2 x^{2} + 1$. Cek $P=DQ+R$; domain $3 x^{3} + 3\\ne0$.
+14. $Q=\frac{15 x^{3}}{2} - 14,\ R=2 x^{2} + 1$. Cek $P=DQ+R$; domain $3 x^{3} + 3\ne0$.
 
-15. $Q=8 x^{4} - 15,\ R=4$. Cek $P=DQ+R$; domain $4 x + 4\\ne0$.
+15. $Q=8 x^{4} - 15,\ R=4$. Cek $P=DQ+R$; domain $4 x + 4\ne0$.
 
-16. $Q=\frac{17 x}{2} - 16,\ R=1$. Cek $P=DQ+R$; domain $x^{2} + 5\\ne0$.
+16. $Q=\frac{17 x}{2} - 16,\ R=1$. Cek $P=DQ+R$; domain $x^{2} + 5\ne0$.
 
-17. $Q=9 x^{2} - 17,\ R=x^{2} + 1$. Cek $P=DQ+R$; domain $2 x^{3} + 6\\ne0$.
+17. $Q=9 x^{2} - 17,\ R=x^{2} + 1$. Cek $P=DQ+R$; domain $2 x^{3} + 6\ne0$.
 
-18. $Q=\frac{19 x^{3}}{2} - 18,\ R=3$. Cek $P=DQ+R$; domain $3 x + 1\\ne0$.
+18. $Q=\frac{19 x^{3}}{2} - 18,\ R=3$. Cek $P=DQ+R$; domain $3 x + 1\ne0$.
 
 19. Kurangkan identitas, $D(Q_1-Q_2)=R_2-R_1$. Jika hasil bagi berbeda, derajat kiri setidaknya $\deg D$ sedangkan kanan lebih kecil atau nol. Kontradiksi.
 
@@ -25394,7 +26060,9 @@ Ekspresi $3/(x-1)$ memiliki nilai untuk setiap $x\ne1$. Persamaan $3/(x-1)=2$ me
 
 Bukti: jika $L$ adalah kelipatan denominator dan $L(x)\ne0$ pada domain $\mathcal D$, maka untuk $x\in\mathcal D$,
 
-$$A(x)=B(x)\quad\Longleftrightarrow\quad L(x)A(x)=L(x)B(x).$$
+```math
+A(x)=B(x)\quad\Longleftrightarrow\quad L(x)A(x)=L(x)B(x).
+```
 
 Arah maju mengalikan; arah balik membagi oleh $L(x)$, sah menurut domain. Jika memakai kelipatan bersama tambahan dengan nol baru di dalam domain, arah balik hanya sah pada bagian nonnol. Contoh $(x-2)(x+1)=0$ diperoleh dengan mengalikan persamaan $x-2=0$ dengan $x+1$. Kandidat $-1$ tidak sah. Pilihan LCD yang tepat menghindari tambahan itu. Kita tidak „menghapus pecahan” secara ajaib, melainkan memanfaatkan ekuivalensi.
 
@@ -25402,19 +26070,25 @@ Arah maju mengalikan; arah balik membagi oleh $L(x)$, sah menurut domain. Jika m
 
 ##### 3.1 Konstanta
 
-$$\frac{x+3}{5}+\frac{2x-1}{6}=\frac{11}{15}.$$
+```math
+\frac{x+3}{5}+\frac{2x-1}{6}=\frac{11}{15}.
+```
 
 Semua real boleh. LCD 30. Diperoleh $6(x+3)+5(2x-1)=22$, jadi $16x+13=22$, $x=9/16$. Cek kiri $57/80+1/48=11/15$ tepat. Kelipatan 60 juga bisa, tetapi hitungan lebih panjang.
 
 ##### 3.2 Peubah pada penyebut
 
-$$\frac{5}{x-2}=\frac{3}{x+4}.$$
+```math
+\frac{5}{x-2}=\frac{3}{x+4}.
+```
 
 Domain $\mathbb R\setminus\{2,-4\}$. LCD $(x-2)(x+4)$. Maka $5(x+4)=3(x-2)$, $2x=-26$, $x=-13$. Cek $5/(-15)=3/(-9)=-1/3$. Bentuk $5/(x-2)=3$ juga dikerjakan sama; jangan langsung menyangka $x-2$ merupakan pembilang.
 
 ##### 3.3 Semua calon terlarang atau hanya sebagian
 
-$$\frac{7x}{x-3}=2+\frac{21}{x-3}.$$
+```math
+\frac{7x}{x-3}=2+\frac{21}{x-3}.
+```
 
 Setelah domain $x\ne3$, kalikan $x-3$: $7x=2x-6+21$, sehingga $x=3$. Namun persamaan asal tidak terdefinisi di 3. Tidak ada solusi. Bahwa kita dapat menyederhanakan ke $7(x-3)$ tidak membuat lubang terisi.
 
@@ -25424,7 +26098,9 @@ Identitas $\frac{x^2-4}{x-2}=x+2$ berlaku untuk seluruh real selain 2, bukan unt
 
 ##### 3.4 Faktor kuadrat
 
-$$\frac{2}{x}+\frac{3x}{x+2}=\frac{3x^2+x+8}{x^2+2x}.$$
+```math
+\frac{2}{x}+\frac{3x}{x+2}=\frac{3x^2+x+8}{x^2+2x}.
+```
 
 Denominator terakhir $x(x+2)$; larangan 0 dan −2. Kalikan LCD: $2(x+2)+3x^2=3x^2+x+8$ sehingga $x=4$. Cek kiri $1/2+2=5/2$, kanan $60/24=5/2$. 
 
@@ -25432,7 +26108,9 @@ Dalam $\frac{1}{x^2-9}+\frac{2}{x-3}=\frac{3}{x+3}$, pembagi perlu difaktorkan. 
 
 #### 4. Ketika persamaan hasilnya kuadrat
 
-$$\frac{12}{a^2}-\frac1a=1.$$
+```math
+\frac{12}{a^2}-\frac1a=1.
+```
 
 Larangan $a=0$. Kalikan $a^2$: $12-a=a^2$; $(a+4)(a-3)=0$, $a=-4$ atau 3. Cek $12/16+1/4=1$, $12/9-1/3=1$. Kedua solusi sah.
 
@@ -25460,15 +26138,21 @@ Persamaan literal memuat beberapa simbol; yang lain diperlakukan sebagai paramet
 
 ##### 5.2 Target di denominator
 
-$$I=\frac E{R+r},\qquad R+r\ne0.$$
+```math
+I=\frac E{R+r},\qquad R+r\ne0.
+```
 
 Jika $I\ne0$ dan $E\ne0$, $R=E/I-r$. Jika $I=E=0$, semua $R\ne-r$. Jika tepat salah satu nol, tak ada solusi. Model fisik dapat mempersempit $R$ menjadi nonnegatif; jangan mencampur aturan konteks dan definisi aljabar.
 
-$$\frac1R=\frac1E+\frac1F,\quad R,E,F\ne0.$$
+```math
+\frac1R=\frac1E+\frac1F,\quad R,E,F\ne0.
+```
 
 Kalikan $REF$: $EF=RF+RE$, sehingga $F(E-R)=RE$. Karena $RE\ne0$, jika $E=R$ tak ada solusi. Jika $E\ne R$, $F=RE/(E-R)$ nonnol. Ini kasus khusus ketika pembagi baru nol menandakan kontradiksi, bukan sekadar formula tak terdefinisi.
 
-$$Q=\frac{3mn}{s+t},\quad s+t\ne0.$$
+```math
+Q=\frac{3mn}{s+t},\quad s+t\ne0.
+```
 
 Jika $Q$ dan $mn$ nonnol, $s=3mn/Q-t$. Jika keduanya nol, semua $s\ne-t$; jika hanya satu nol, tidak ada. Formula target $D$ pada $V=kMm/D$ sama pola. 
 
@@ -25486,209 +26170,209 @@ Kredit: [R2 Ellis–Burzynski §§8.7 hlm. 591–600, jawaban 648–649](REFEREN
 
 Untuk 1–102 selesaikan persamaan rasional menggunakan LCD dan domain asli. Untuk 103–115, isolasi target literal dan uji kasus nol. Sisanya review.
 
-1. $\\frac{x + 1}{3}+\\frac{2 x - 1}{4}=\\frac{2}{3}$
+1. $\frac{x + 1}{3}+\frac{2 x - 1}{4}=\frac{2}{3}$
 
-2. $\\frac{x + 2}{4}+\\frac{2 x - 2}{5}=\\frac{3}{4}$
+2. $\frac{x + 2}{4}+\frac{2 x - 2}{5}=\frac{3}{4}$
 
-3. $\\frac{x + 3}{5}+\\frac{2 x - 3}{6}=\\frac{4}{5}$
+3. $\frac{x + 3}{5}+\frac{2 x - 3}{6}=\frac{4}{5}$
 
-4. $\\frac{x + 4}{6}+\\frac{2 x - 4}{7}=\\frac{5}{2}$
+4. $\frac{x + 4}{6}+\frac{2 x - 4}{7}=\frac{5}{2}$
 
-5. $\\frac{x + 5}{2}+\\frac{2 x - 5}{8}=\\frac{6}{3}$
+5. $\frac{x + 5}{2}+\frac{2 x - 5}{8}=\frac{6}{3}$
 
-6. $\\frac{x + 6}{3}+\\frac{2 x - 6}{9}=\\frac{7}{4}$
+6. $\frac{x + 6}{3}+\frac{2 x - 6}{9}=\frac{7}{4}$
 
-7. $\\frac{x + 7}{4}+\\frac{2 x - 7}{3}=\\frac{8}{5}$
+7. $\frac{x + 7}{4}+\frac{2 x - 7}{3}=\frac{8}{5}$
 
-8. $\\frac{x + 8}{5}+\\frac{2 x - 8}{4}=\\frac{9}{2}$
+8. $\frac{x + 8}{5}+\frac{2 x - 8}{4}=\frac{9}{2}$
 
-9. $\\frac{x + 9}{6}+\\frac{2 x - 9}{5}=\\frac{10}{3}$
+9. $\frac{x + 9}{6}+\frac{2 x - 9}{5}=\frac{10}{3}$
 
-10. $\\frac{x + 10}{2}+\\frac{2 x - 10}{6}=\\frac{11}{4}$
+10. $\frac{x + 10}{2}+\frac{2 x - 10}{6}=\frac{11}{4}$
 
-11. $\\frac{x + 11}{3}+\\frac{2 x - 11}{7}=\\frac{12}{5}$
+11. $\frac{x + 11}{3}+\frac{2 x - 11}{7}=\frac{12}{5}$
 
-12. $\\frac{x + 12}{4}+\\frac{2 x - 12}{8}=\\frac{13}{2}$
+12. $\frac{x + 12}{4}+\frac{2 x - 12}{8}=\frac{13}{2}$
 
-13. $\\frac{x + 13}{5}+\\frac{2 x - 13}{9}=\\frac{14}{3}$
+13. $\frac{x + 13}{5}+\frac{2 x - 13}{9}=\frac{14}{3}$
 
-14. $\\frac{x + 14}{6}+\\frac{2 x - 14}{3}=\\frac{15}{4}$
+14. $\frac{x + 14}{6}+\frac{2 x - 14}{3}=\frac{15}{4}$
 
-15. $\\frac{x + 15}{2}+\\frac{2 x - 15}{4}=\\frac{16}{5}$
+15. $\frac{x + 15}{2}+\frac{2 x - 15}{4}=\frac{16}{5}$
 
-16. $\\frac{x + 16}{3}+\\frac{2 x - 16}{5}=\\frac{17}{2}$
+16. $\frac{x + 16}{3}+\frac{2 x - 16}{5}=\frac{17}{2}$
 
-17. $\\frac{x + 17}{4}+\\frac{2 x - 17}{6}=\\frac{18}{3}$
+17. $\frac{x + 17}{4}+\frac{2 x - 17}{6}=\frac{18}{3}$
 
-18. $\\frac{x + 18}{5}+\\frac{2 x - 18}{7}=\\frac{19}{4}$
+18. $\frac{x + 18}{5}+\frac{2 x - 18}{7}=\frac{19}{4}$
 
-19. $\\frac{x + 19}{6}+\\frac{2 x - 19}{8}=\\frac{20}{5}$
+19. $\frac{x + 19}{6}+\frac{2 x - 19}{8}=\frac{20}{5}$
 
-20. $\\frac{x + 20}{2}+\\frac{2 x - 20}{9}=\\frac{21}{2}$
+20. $\frac{x + 20}{2}+\frac{2 x - 20}{9}=\frac{21}{2}$
 
-21. $\\frac{x + 21}{3}+\\frac{2 x - 21}{3}=\\frac{22}{3}$
+21. $\frac{x + 21}{3}+\frac{2 x - 21}{3}=\frac{22}{3}$
 
-22. $\\frac{x + 22}{4}+\\frac{2 x - 22}{4}=\\frac{23}{4}$
+22. $\frac{x + 22}{4}+\frac{2 x - 22}{4}=\frac{23}{4}$
 
-23. $\\frac{3}{x - 2}=\\frac{2}{x + 3}$
+23. $\frac{3}{x - 2}=\frac{2}{x + 3}$
 
-24. $\\frac{4}{x - 3}=\\frac{3}{x + 4}$
+24. $\frac{4}{x - 3}=\frac{3}{x + 4}$
 
-25. $\\frac{5}{x - 4}=\\frac{4}{x + 5}$
+25. $\frac{5}{x - 4}=\frac{4}{x + 5}$
 
-26. $\\frac{6}{x - 5}=\\frac{1}{x + 6}$
+26. $\frac{6}{x - 5}=\frac{1}{x + 6}$
 
-27. $\\frac{7}{x - 6}=\\frac{2}{x + 2}$
+27. $\frac{7}{x - 6}=\frac{2}{x + 2}$
 
-28. $\\frac{8}{x - 7}=\\frac{3}{x + 3}$
+28. $\frac{8}{x - 7}=\frac{3}{x + 3}$
 
-29. $\\frac{9}{x - 1}=\\frac{4}{x + 4}$
+29. $\frac{9}{x - 1}=\frac{4}{x + 4}$
 
-30. $\\frac{10}{x - 2}=\\frac{1}{x + 5}$
+30. $\frac{10}{x - 2}=\frac{1}{x + 5}$
 
-31. $\\frac{11}{x - 3}=\\frac{2}{x + 6}$
+31. $\frac{11}{x - 3}=\frac{2}{x + 6}$
 
-32. $\\frac{12}{x - 4}=\\frac{3}{x + 2}$
+32. $\frac{12}{x - 4}=\frac{3}{x + 2}$
 
-33. $\\frac{13}{x - 5}=\\frac{4}{x + 3}$
+33. $\frac{13}{x - 5}=\frac{4}{x + 3}$
 
-34. $\\frac{14}{x - 6}=\\frac{1}{x + 4}$
+34. $\frac{14}{x - 6}=\frac{1}{x + 4}$
 
-35. $\\frac{15}{x - 7}=\\frac{2}{x + 5}$
+35. $\frac{15}{x - 7}=\frac{2}{x + 5}$
 
-36. $\\frac{16}{x - 1}=\\frac{3}{x + 6}$
+36. $\frac{16}{x - 1}=\frac{3}{x + 6}$
 
-37. $\\frac{17}{x - 2}=\\frac{4}{x + 2}$
+37. $\frac{17}{x - 2}=\frac{4}{x + 2}$
 
-38. $\\frac{18}{x - 3}=\\frac{1}{x + 3}$
+38. $\frac{18}{x - 3}=\frac{1}{x + 3}$
 
-39. $\\frac{19}{x - 4}=\\frac{2}{x + 4}$
+39. $\frac{19}{x - 4}=\frac{2}{x + 4}$
 
-40. $\\frac{20}{x - 5}=\\frac{3}{x + 5}$
+40. $\frac{20}{x - 5}=\frac{3}{x + 5}$
 
-41. $\\frac{21}{x - 6}=\\frac{4}{x + 6}$
+41. $\frac{21}{x - 6}=\frac{4}{x + 6}$
 
-42. $\\frac{22}{x - 7}=\\frac{1}{x + 2}$
+42. $\frac{22}{x - 7}=\frac{1}{x + 2}$
 
-43. $\\frac{23}{x - 1}=\\frac{2}{x + 3}$
+43. $\frac{23}{x - 1}=\frac{2}{x + 3}$
 
-44. $\\frac{24}{x - 2}=\\frac{3}{x + 4}$
+44. $\frac{24}{x - 2}=\frac{3}{x + 4}$
 
-45. $\\frac{3}{x - 2}+\\frac{x + 1}{x + 4}=\\frac{x^{2} - x + 1}{x^{2} + 2 x - 8}$
+45. $\frac{3}{x - 2}+\frac{x + 1}{x + 4}=\frac{x^{2} - x + 1}{x^{2} + 2 x - 8}$
 
-46. $\\frac{4}{x - 3}+\\frac{x + 2}{x + 5}=\\frac{x^{2} + 2}{x^{2} + 2 x - 15}$
+46. $\frac{4}{x - 3}+\frac{x + 2}{x + 5}=\frac{x^{2} + 2}{x^{2} + 2 x - 15}$
 
-47. $\\frac{5}{x - 4}+\\frac{x + 3}{x + 6}=\\frac{x^{2} + x + 3}{x^{2} + 2 x - 24}$
+47. $\frac{5}{x - 4}+\frac{x + 3}{x + 6}=\frac{x^{2} + x + 3}{x^{2} + 2 x - 24}$
 
-48. $\\frac{6}{x - 5}+\\frac{x + 4}{x + 7}=\\frac{x^{2} - 2 x + 4}{x^{2} + 2 x - 35}$
+48. $\frac{6}{x - 5}+\frac{x + 4}{x + 7}=\frac{x^{2} - 2 x + 4}{x^{2} + 2 x - 35}$
 
-49. $\\frac{7}{x - 1}+\\frac{x + 5}{x + 8}=\\frac{x^{2} - x + 5}{x^{2} + 7 x - 8}$
+49. $\frac{7}{x - 1}+\frac{x + 5}{x + 8}=\frac{x^{2} - x + 5}{x^{2} + 7 x - 8}$
 
-50. $\\frac{8}{x - 2}+\\frac{x + 6}{x + 9}=\\frac{x^{2} + 6}{x^{2} + 7 x - 18}$
+50. $\frac{8}{x - 2}+\frac{x + 6}{x + 9}=\frac{x^{2} + 6}{x^{2} + 7 x - 18}$
 
-51. $\\frac{9}{x - 3}+\\frac{x + 7}{x + 3}=\\frac{x^{2} + x + 7}{x^{2} - 9}$
+51. $\frac{9}{x - 3}+\frac{x + 7}{x + 3}=\frac{x^{2} + x + 7}{x^{2} - 9}$
 
-52. $\\frac{10}{x - 4}+\\frac{x + 8}{x + 4}=\\frac{x^{2} - 2 x + 8}{x^{2} - 16}$
+52. $\frac{10}{x - 4}+\frac{x + 8}{x + 4}=\frac{x^{2} - 2 x + 8}{x^{2} - 16}$
 
-53. $\\frac{11}{x - 5}+\\frac{x + 9}{x + 5}=\\frac{x^{2} - x + 9}{x^{2} - 25}$
+53. $\frac{11}{x - 5}+\frac{x + 9}{x + 5}=\frac{x^{2} - x + 9}{x^{2} - 25}$
 
-54. $\\frac{12}{x - 1}+\\frac{x + 10}{x + 6}=\\frac{x^{2} + 10}{x^{2} + 5 x - 6}$
+54. $\frac{12}{x - 1}+\frac{x + 10}{x + 6}=\frac{x^{2} + 10}{x^{2} + 5 x - 6}$
 
-55. $\\frac{13}{x - 2}+\\frac{x + 11}{x + 7}=\\frac{x^{2} + x + 11}{x^{2} + 5 x - 14}$
+55. $\frac{13}{x - 2}+\frac{x + 11}{x + 7}=\frac{x^{2} + x + 11}{x^{2} + 5 x - 14}$
 
-56. $\\frac{14}{x - 3}+\\frac{x + 12}{x + 8}=\\frac{x^{2} - 2 x + 12}{x^{2} + 5 x - 24}$
+56. $\frac{14}{x - 3}+\frac{x + 12}{x + 8}=\frac{x^{2} - 2 x + 12}{x^{2} + 5 x - 24}$
 
-57. $\\frac{15}{x - 4}+\\frac{x + 13}{x + 9}=\\frac{x^{2} - x + 13}{x^{2} + 5 x - 36}$
+57. $\frac{15}{x - 4}+\frac{x + 13}{x + 9}=\frac{x^{2} - x + 13}{x^{2} + 5 x - 36}$
 
-58. $\\frac{16}{x - 5}+\\frac{x + 14}{x + 3}=\\frac{x^{2} + 14}{x^{2} - 2 x - 15}$
+58. $\frac{16}{x - 5}+\frac{x + 14}{x + 3}=\frac{x^{2} + 14}{x^{2} - 2 x - 15}$
 
-59. $\\frac{17}{x - 1}+\\frac{x + 15}{x + 4}=\\frac{x^{2} + x + 15}{x^{2} + 3 x - 4}$
+59. $\frac{17}{x - 1}+\frac{x + 15}{x + 4}=\frac{x^{2} + x + 15}{x^{2} + 3 x - 4}$
 
-60. $\\frac{18}{x - 2}+\\frac{x + 16}{x + 5}=\\frac{x^{2} - 2 x + 16}{x^{2} + 3 x - 10}$
+60. $\frac{18}{x - 2}+\frac{x + 16}{x + 5}=\frac{x^{2} - 2 x + 16}{x^{2} + 3 x - 10}$
 
-61. $\\frac{19}{x - 3}+\\frac{x + 17}{x + 6}=\\frac{x^{2} - x + 17}{x^{2} + 3 x - 18}$
+61. $\frac{19}{x - 3}+\frac{x + 17}{x + 6}=\frac{x^{2} - x + 17}{x^{2} + 3 x - 18}$
 
-62. $\\frac{20}{x - 4}+\\frac{x + 18}{x + 7}=\\frac{x^{2} + 18}{x^{2} + 3 x - 28}$
+62. $\frac{20}{x - 4}+\frac{x + 18}{x + 7}=\frac{x^{2} + 18}{x^{2} + 3 x - 28}$
 
-63. $\\frac{6}{x^{2}}+\\frac{-1}{x}=1$
+63. $\frac{6}{x^{2}}+\frac{-1}{x}=1$
 
-64. $\\frac{12}{x^{2}}+\\frac{-1}{x}=1$
+64. $\frac{12}{x^{2}}+\frac{-1}{x}=1$
 
-65. $\\frac{20}{x^{2}}+\\frac{-1}{x}=1$
+65. $\frac{20}{x^{2}}+\frac{-1}{x}=1$
 
-66. $\\frac{30}{x^{2}}+\\frac{-1}{x}=1$
+66. $\frac{30}{x^{2}}+\frac{-1}{x}=1$
 
-67. $\\frac{42}{x^{2}}+\\frac{-1}{x}=1$
+67. $\frac{42}{x^{2}}+\frac{-1}{x}=1$
 
-68. $\\frac{8}{x^{2}}+\\frac{-7}{x}=1$
+68. $\frac{8}{x^{2}}+\frac{-7}{x}=1$
 
-69. $\\frac{4}{x^{2}}+\\frac{0}{x}=1$
+69. $\frac{4}{x^{2}}+\frac{0}{x}=1$
 
-70. $\\frac{9}{x^{2}}+\\frac{0}{x}=1$
+70. $\frac{9}{x^{2}}+\frac{0}{x}=1$
 
-71. $\\frac{16}{x^{2}}+\\frac{0}{x}=1$
+71. $\frac{16}{x^{2}}+\frac{0}{x}=1$
 
-72. $\\frac{25}{x^{2}}+\\frac{0}{x}=1$
+72. $\frac{25}{x^{2}}+\frac{0}{x}=1$
 
-73. $\\frac{36}{x^{2}}+\\frac{0}{x}=1$
+73. $\frac{36}{x^{2}}+\frac{0}{x}=1$
 
-74. $\\frac{7}{x^{2}}+\\frac{-6}{x}=1$
+74. $\frac{7}{x^{2}}+\frac{-6}{x}=1$
 
-75. $\\frac{16}{x^{2}}+\\frac{-6}{x}=1$
+75. $\frac{16}{x^{2}}+\frac{-6}{x}=1$
 
-76. $\\frac{6}{x^{2}}+\\frac{1}{x}=1$
+76. $\frac{6}{x^{2}}+\frac{1}{x}=1$
 
-77. $\\frac{12}{x^{2}}+\\frac{1}{x}=1$
+77. $\frac{12}{x^{2}}+\frac{1}{x}=1$
 
-78. $\\frac{20}{x^{2}}+\\frac{1}{x}=1$
+78. $\frac{20}{x^{2}}+\frac{1}{x}=1$
 
-79. $\\frac{2 x}{x - 2}=1+\\frac{2}{x - 2}$
+79. $\frac{2 x}{x - 2}=1+\frac{2}{x - 2}$
 
-80. $\\frac{2}{x - 3}=\\frac{3}{x - 3}$
+80. $\frac{2}{x - 3}=\frac{3}{x - 3}$
 
-81. $\\frac{x^{2} - 16}{x - 4}=6$
+81. $\frac{x^{2} - 16}{x - 4}=6$
 
-82. $\\frac{x^{2} - 25}{x - 5}=x + 5$
+82. $\frac{x^{2} - 25}{x - 5}=x + 5$
 
-83. $\\frac{2 x}{x - 6}=1+\\frac{6}{x - 6}$
+83. $\frac{2 x}{x - 6}=1+\frac{6}{x - 6}$
 
-84. $\\frac{6}{x - 1}=\\frac{7}{x - 1}$
+84. $\frac{6}{x - 1}=\frac{7}{x - 1}$
 
-85. $\\frac{x^{2} - 4}{x - 2}=10$
+85. $\frac{x^{2} - 4}{x - 2}=10$
 
-86. $\\frac{x^{2} - 9}{x - 3}=x + 3$
+86. $\frac{x^{2} - 9}{x - 3}=x + 3$
 
-87. $\\frac{2 x}{x - 4}=1+\\frac{4}{x - 4}$
+87. $\frac{2 x}{x - 4}=1+\frac{4}{x - 4}$
 
-88. $\\frac{10}{x - 5}=\\frac{11}{x - 5}$
+88. $\frac{10}{x - 5}=\frac{11}{x - 5}$
 
-89. $\\frac{x^{2} - 36}{x - 6}=14$
+89. $\frac{x^{2} - 36}{x - 6}=14$
 
-90. $\\frac{x^{2} - 1}{x - 1}=x + 1$
+90. $\frac{x^{2} - 1}{x - 1}=x + 1$
 
-91. $\\frac{2}{x - 2}+\\frac{2}{x + 3}=\\frac{3}{2}$
+91. $\frac{2}{x - 2}+\frac{2}{x + 3}=\frac{3}{2}$
 
-92. $\\frac{3}{x - 3}+\\frac{3}{x + 4}=\\frac{4}{3}$
+92. $\frac{3}{x - 3}+\frac{3}{x + 4}=\frac{4}{3}$
 
-93. $\\frac{4}{x - 4}+\\frac{1}{x + 5}=\\frac{5}{4}$
+93. $\frac{4}{x - 4}+\frac{1}{x + 5}=\frac{5}{4}$
 
-94. $\\frac{5}{x - 5}+\\frac{2}{x + 2}=6$
+94. $\frac{5}{x - 5}+\frac{2}{x + 2}=6$
 
-95. $\\frac{6}{x - 1}+\\frac{3}{x + 3}=\\frac{7}{2}$
+95. $\frac{6}{x - 1}+\frac{3}{x + 3}=\frac{7}{2}$
 
-96. $\\frac{7}{x - 2}+\\frac{1}{x + 4}=\\frac{8}{3}$
+96. $\frac{7}{x - 2}+\frac{1}{x + 4}=\frac{8}{3}$
 
-97. $\\frac{8}{x - 3}+\\frac{2}{x + 5}=\\frac{2}{4}$
+97. $\frac{8}{x - 3}+\frac{2}{x + 5}=\frac{2}{4}$
 
-98. $\\frac{9}{x - 4}+\\frac{3}{x + 2}=3$
+98. $\frac{9}{x - 4}+\frac{3}{x + 2}=3$
 
-99. $\\frac{10}{x - 5}+\\frac{1}{x + 3}=\\frac{4}{2}$
+99. $\frac{10}{x - 5}+\frac{1}{x + 3}=\frac{4}{2}$
 
-100. $\\frac{11}{x - 1}+\\frac{2}{x + 4}=\\frac{5}{3}$
+100. $\frac{11}{x - 1}+\frac{2}{x + 4}=\frac{5}{3}$
 
-101. $\\frac{12}{x - 2}+\\frac{3}{x + 5}=\\frac{6}{4}$
+101. $\frac{12}{x - 2}+\frac{3}{x + 5}=\frac{6}{4}$
 
-102. $\\frac{13}{x - 3}+\\frac{1}{x + 2}=7$
+102. $\frac{13}{x - 3}+\frac{1}{x + 2}=7$
 
 103. $U=kAB/D$ untuk $D$.
 
@@ -25772,165 +26456,165 @@ Untuk 1–102 selesaikan persamaan rasional menggunakan LCD dan domain asli. Unt
 
 22. $\mathcal D=\mathbb R$. LCD $4$ memberi $3 x - 23=0$. Kandidat $\left\{\frac{23}{3}\right\}$, solusi $\left\{\frac{23}{3}\right\}$.
 
-23. $\mathcal D=\mathbb R\\setminus \left\{-3, 2\right\}$. LCD $x^{2} + x - 6$ memberi $x + 13=0$. Kandidat $\left\{-13\right\}$, solusi $\left\{-13\right\}$.
+23. $\mathcal D=\mathbb R\setminus \left\{-3, 2\right\}$. LCD $x^{2} + x - 6$ memberi $x + 13=0$. Kandidat $\left\{-13\right\}$, solusi $\left\{-13\right\}$.
 
-24. $\mathcal D=\mathbb R\\setminus \left\{-4, 3\right\}$. LCD $x^{2} + x - 12$ memberi $x + 25=0$. Kandidat $\left\{-25\right\}$, solusi $\left\{-25\right\}$.
+24. $\mathcal D=\mathbb R\setminus \left\{-4, 3\right\}$. LCD $x^{2} + x - 12$ memberi $x + 25=0$. Kandidat $\left\{-25\right\}$, solusi $\left\{-25\right\}$.
 
-25. $\mathcal D=\mathbb R\\setminus \left\{-5, 4\right\}$. LCD $x^{2} + x - 20$ memberi $x + 41=0$. Kandidat $\left\{-41\right\}$, solusi $\left\{-41\right\}$.
+25. $\mathcal D=\mathbb R\setminus \left\{-5, 4\right\}$. LCD $x^{2} + x - 20$ memberi $x + 41=0$. Kandidat $\left\{-41\right\}$, solusi $\left\{-41\right\}$.
 
-26. $\mathcal D=\mathbb R\\setminus \left\{-6, 5\right\}$. LCD $x^{2} + x - 30$ memberi $5 x + 41=0$. Kandidat $\left\{- \frac{41}{5}\right\}$, solusi $\left\{- \frac{41}{5}\right\}$.
+26. $\mathcal D=\mathbb R\setminus \left\{-6, 5\right\}$. LCD $x^{2} + x - 30$ memberi $5 x + 41=0$. Kandidat $\left\{- \frac{41}{5}\right\}$, solusi $\left\{- \frac{41}{5}\right\}$.
 
-27. $\mathcal D=\mathbb R\\setminus \left\{-2, 6\right\}$. LCD $x^{2} - 4 x - 12$ memberi $5 x + 26=0$. Kandidat $\left\{- \frac{26}{5}\right\}$, solusi $\left\{- \frac{26}{5}\right\}$.
+27. $\mathcal D=\mathbb R\setminus \left\{-2, 6\right\}$. LCD $x^{2} - 4 x - 12$ memberi $5 x + 26=0$. Kandidat $\left\{- \frac{26}{5}\right\}$, solusi $\left\{- \frac{26}{5}\right\}$.
 
-28. $\mathcal D=\mathbb R\\setminus \left\{-3, 7\right\}$. LCD $x^{2} - 4 x - 21$ memberi $5 x + 45=0$. Kandidat $\left\{-9\right\}$, solusi $\left\{-9\right\}$.
+28. $\mathcal D=\mathbb R\setminus \left\{-3, 7\right\}$. LCD $x^{2} - 4 x - 21$ memberi $5 x + 45=0$. Kandidat $\left\{-9\right\}$, solusi $\left\{-9\right\}$.
 
-29. $\mathcal D=\mathbb R\\setminus \left\{-4, 1\right\}$. LCD $x^{2} + 3 x - 4$ memberi $5 x + 40=0$. Kandidat $\left\{-8\right\}$, solusi $\left\{-8\right\}$.
+29. $\mathcal D=\mathbb R\setminus \left\{-4, 1\right\}$. LCD $x^{2} + 3 x - 4$ memberi $5 x + 40=0$. Kandidat $\left\{-8\right\}$, solusi $\left\{-8\right\}$.
 
-30. $\mathcal D=\mathbb R\\setminus \left\{-5, 2\right\}$. LCD $x^{2} + 3 x - 10$ memberi $9 x + 52=0$. Kandidat $\left\{- \frac{52}{9}\right\}$, solusi $\left\{- \frac{52}{9}\right\}$.
+30. $\mathcal D=\mathbb R\setminus \left\{-5, 2\right\}$. LCD $x^{2} + 3 x - 10$ memberi $9 x + 52=0$. Kandidat $\left\{- \frac{52}{9}\right\}$, solusi $\left\{- \frac{52}{9}\right\}$.
 
-31. $\mathcal D=\mathbb R\\setminus \left\{-6, 3\right\}$. LCD $x^{2} + 3 x - 18$ memberi $9 x + 72=0$. Kandidat $\left\{-8\right\}$, solusi $\left\{-8\right\}$.
+31. $\mathcal D=\mathbb R\setminus \left\{-6, 3\right\}$. LCD $x^{2} + 3 x - 18$ memberi $9 x + 72=0$. Kandidat $\left\{-8\right\}$, solusi $\left\{-8\right\}$.
 
-32. $\mathcal D=\mathbb R\\setminus \left\{-2, 4\right\}$. LCD $x^{2} - 2 x - 8$ memberi $9 x + 36=0$. Kandidat $\left\{-4\right\}$, solusi $\left\{-4\right\}$.
+32. $\mathcal D=\mathbb R\setminus \left\{-2, 4\right\}$. LCD $x^{2} - 2 x - 8$ memberi $9 x + 36=0$. Kandidat $\left\{-4\right\}$, solusi $\left\{-4\right\}$.
 
-33. $\mathcal D=\mathbb R\\setminus \left\{-3, 5\right\}$. LCD $x^{2} - 2 x - 15$ memberi $9 x + 59=0$. Kandidat $\left\{- \frac{59}{9}\right\}$, solusi $\left\{- \frac{59}{9}\right\}$.
+33. $\mathcal D=\mathbb R\setminus \left\{-3, 5\right\}$. LCD $x^{2} - 2 x - 15$ memberi $9 x + 59=0$. Kandidat $\left\{- \frac{59}{9}\right\}$, solusi $\left\{- \frac{59}{9}\right\}$.
 
-34. $\mathcal D=\mathbb R\\setminus \left\{-4, 6\right\}$. LCD $x^{2} - 2 x - 24$ memberi $13 x + 62=0$. Kandidat $\left\{- \frac{62}{13}\right\}$, solusi $\left\{- \frac{62}{13}\right\}$.
+34. $\mathcal D=\mathbb R\setminus \left\{-4, 6\right\}$. LCD $x^{2} - 2 x - 24$ memberi $13 x + 62=0$. Kandidat $\left\{- \frac{62}{13}\right\}$, solusi $\left\{- \frac{62}{13}\right\}$.
 
-35. $\mathcal D=\mathbb R\\setminus \left\{-5, 7\right\}$. LCD $x^{2} - 2 x - 35$ memberi $13 x + 89=0$. Kandidat $\left\{- \frac{89}{13}\right\}$, solusi $\left\{- \frac{89}{13}\right\}$.
+35. $\mathcal D=\mathbb R\setminus \left\{-5, 7\right\}$. LCD $x^{2} - 2 x - 35$ memberi $13 x + 89=0$. Kandidat $\left\{- \frac{89}{13}\right\}$, solusi $\left\{- \frac{89}{13}\right\}$.
 
-36. $\mathcal D=\mathbb R\\setminus \left\{-6, 1\right\}$. LCD $x^{2} + 5 x - 6$ memberi $13 x + 99=0$. Kandidat $\left\{- \frac{99}{13}\right\}$, solusi $\left\{- \frac{99}{13}\right\}$.
+36. $\mathcal D=\mathbb R\setminus \left\{-6, 1\right\}$. LCD $x^{2} + 5 x - 6$ memberi $13 x + 99=0$. Kandidat $\left\{- \frac{99}{13}\right\}$, solusi $\left\{- \frac{99}{13}\right\}$.
 
-37. $\mathcal D=\mathbb R\\setminus \left\{-2, 2\right\}$. LCD $x^{2} - 4$ memberi $13 x + 42=0$. Kandidat $\left\{- \frac{42}{13}\right\}$, solusi $\left\{- \frac{42}{13}\right\}$.
+37. $\mathcal D=\mathbb R\setminus \left\{-2, 2\right\}$. LCD $x^{2} - 4$ memberi $13 x + 42=0$. Kandidat $\left\{- \frac{42}{13}\right\}$, solusi $\left\{- \frac{42}{13}\right\}$.
 
-38. $\mathcal D=\mathbb R\\setminus \left\{-3, 3\right\}$. LCD $x^{2} - 9$ memberi $17 x + 57=0$. Kandidat $\left\{- \frac{57}{17}\right\}$, solusi $\left\{- \frac{57}{17}\right\}$.
+38. $\mathcal D=\mathbb R\setminus \left\{-3, 3\right\}$. LCD $x^{2} - 9$ memberi $17 x + 57=0$. Kandidat $\left\{- \frac{57}{17}\right\}$, solusi $\left\{- \frac{57}{17}\right\}$.
 
-39. $\mathcal D=\mathbb R\\setminus \left\{-4, 4\right\}$. LCD $x^{2} - 16$ memberi $17 x + 84=0$. Kandidat $\left\{- \frac{84}{17}\right\}$, solusi $\left\{- \frac{84}{17}\right\}$.
+39. $\mathcal D=\mathbb R\setminus \left\{-4, 4\right\}$. LCD $x^{2} - 16$ memberi $17 x + 84=0$. Kandidat $\left\{- \frac{84}{17}\right\}$, solusi $\left\{- \frac{84}{17}\right\}$.
 
-40. $\mathcal D=\mathbb R\\setminus \left\{-5, 5\right\}$. LCD $x^{2} - 25$ memberi $17 x + 115=0$. Kandidat $\left\{- \frac{115}{17}\right\}$, solusi $\left\{- \frac{115}{17}\right\}$.
+40. $\mathcal D=\mathbb R\setminus \left\{-5, 5\right\}$. LCD $x^{2} - 25$ memberi $17 x + 115=0$. Kandidat $\left\{- \frac{115}{17}\right\}$, solusi $\left\{- \frac{115}{17}\right\}$.
 
-41. $\mathcal D=\mathbb R\\setminus \left\{-6, 6\right\}$. LCD $x^{2} - 36$ memberi $17 x + 150=0$. Kandidat $\left\{- \frac{150}{17}\right\}$, solusi $\left\{- \frac{150}{17}\right\}$.
+41. $\mathcal D=\mathbb R\setminus \left\{-6, 6\right\}$. LCD $x^{2} - 36$ memberi $17 x + 150=0$. Kandidat $\left\{- \frac{150}{17}\right\}$, solusi $\left\{- \frac{150}{17}\right\}$.
 
-42. $\mathcal D=\mathbb R\\setminus \left\{-2, 7\right\}$. LCD $x^{2} - 5 x - 14$ memberi $21 x + 51=0$. Kandidat $\left\{- \frac{17}{7}\right\}$, solusi $\left\{- \frac{17}{7}\right\}$.
+42. $\mathcal D=\mathbb R\setminus \left\{-2, 7\right\}$. LCD $x^{2} - 5 x - 14$ memberi $21 x + 51=0$. Kandidat $\left\{- \frac{17}{7}\right\}$, solusi $\left\{- \frac{17}{7}\right\}$.
 
-43. $\mathcal D=\mathbb R\\setminus \left\{-3, 1\right\}$. LCD $x^{2} + 2 x - 3$ memberi $21 x + 71=0$. Kandidat $\left\{- \frac{71}{21}\right\}$, solusi $\left\{- \frac{71}{21}\right\}$.
+43. $\mathcal D=\mathbb R\setminus \left\{-3, 1\right\}$. LCD $x^{2} + 2 x - 3$ memberi $21 x + 71=0$. Kandidat $\left\{- \frac{71}{21}\right\}$, solusi $\left\{- \frac{71}{21}\right\}$.
 
-44. $\mathcal D=\mathbb R\\setminus \left\{-4, 2\right\}$. LCD $x^{2} + 2 x - 8$ memberi $21 x + 102=0$. Kandidat $\left\{- \frac{34}{7}\right\}$, solusi $\left\{- \frac{34}{7}\right\}$.
+44. $\mathcal D=\mathbb R\setminus \left\{-4, 2\right\}$. LCD $x^{2} + 2 x - 8$ memberi $21 x + 102=0$. Kandidat $\left\{- \frac{34}{7}\right\}$, solusi $\left\{- \frac{34}{7}\right\}$.
 
-45. $\mathcal D=\mathbb R\\setminus \left\{-4, 2\right\}$. LCD $x^{2} + 2 x - 8$ memberi $3 x + 9=0$. Kandidat $\left\{-3\right\}$, solusi $\left\{-3\right\}$.
+45. $\mathcal D=\mathbb R\setminus \left\{-4, 2\right\}$. LCD $x^{2} + 2 x - 8$ memberi $3 x + 9=0$. Kandidat $\left\{-3\right\}$, solusi $\left\{-3\right\}$.
 
-46. $\mathcal D=\mathbb R\\setminus \left\{-5, 3\right\}$. LCD $x^{2} + 2 x - 15$ memberi $3 x + 12=0$. Kandidat $\left\{-4\right\}$, solusi $\left\{-4\right\}$.
+46. $\mathcal D=\mathbb R\setminus \left\{-5, 3\right\}$. LCD $x^{2} + 2 x - 15$ memberi $3 x + 12=0$. Kandidat $\left\{-4\right\}$, solusi $\left\{-4\right\}$.
 
-47. $\mathcal D=\mathbb R\\setminus \left\{-6, 4\right\}$. LCD $x^{2} + 2 x - 24$ memberi $3 x + 15=0$. Kandidat $\left\{-5\right\}$, solusi $\left\{-5\right\}$.
+47. $\mathcal D=\mathbb R\setminus \left\{-6, 4\right\}$. LCD $x^{2} + 2 x - 24$ memberi $3 x + 15=0$. Kandidat $\left\{-5\right\}$, solusi $\left\{-5\right\}$.
 
-48. $\mathcal D=\mathbb R\\setminus \left\{-7, 5\right\}$. LCD $x^{2} + 2 x - 35$ memberi $7 x + 18=0$. Kandidat $\left\{- \frac{18}{7}\right\}$, solusi $\left\{- \frac{18}{7}\right\}$.
+48. $\mathcal D=\mathbb R\setminus \left\{-7, 5\right\}$. LCD $x^{2} + 2 x - 35$ memberi $7 x + 18=0$. Kandidat $\left\{- \frac{18}{7}\right\}$, solusi $\left\{- \frac{18}{7}\right\}$.
 
-49. $\mathcal D=\mathbb R\\setminus \left\{-8, 1\right\}$. LCD $x^{2} + 7 x - 8$ memberi $12 x + 46=0$. Kandidat $\left\{- \frac{23}{6}\right\}$, solusi $\left\{- \frac{23}{6}\right\}$.
+49. $\mathcal D=\mathbb R\setminus \left\{-8, 1\right\}$. LCD $x^{2} + 7 x - 8$ memberi $12 x + 46=0$. Kandidat $\left\{- \frac{23}{6}\right\}$, solusi $\left\{- \frac{23}{6}\right\}$.
 
-50. $\mathcal D=\mathbb R\\setminus \left\{-9, 2\right\}$. LCD $x^{2} + 7 x - 18$ memberi $12 x + 54=0$. Kandidat $\left\{- \frac{9}{2}\right\}$, solusi $\left\{- \frac{9}{2}\right\}$.
+50. $\mathcal D=\mathbb R\setminus \left\{-9, 2\right\}$. LCD $x^{2} + 7 x - 18$ memberi $12 x + 54=0$. Kandidat $\left\{- \frac{9}{2}\right\}$, solusi $\left\{- \frac{9}{2}\right\}$.
 
-51. $\mathcal D=\mathbb R\\setminus \left\{-3, 3\right\}$. LCD $x^{2} - 9$ memberi $12 x - 1=0$. Kandidat $\left\{\frac{1}{12}\right\}$, solusi $\left\{\frac{1}{12}\right\}$.
+51. $\mathcal D=\mathbb R\setminus \left\{-3, 3\right\}$. LCD $x^{2} - 9$ memberi $12 x - 1=0$. Kandidat $\left\{\frac{1}{12}\right\}$, solusi $\left\{\frac{1}{12}\right\}$.
 
-52. $\mathcal D=\mathbb R\\setminus \left\{-4, 4\right\}$. LCD $x^{2} - 16$ memberi $16 x=0$. Kandidat $\left\{0\right\}$, solusi $\left\{0\right\}$.
+52. $\mathcal D=\mathbb R\setminus \left\{-4, 4\right\}$. LCD $x^{2} - 16$ memberi $16 x=0$. Kandidat $\left\{0\right\}$, solusi $\left\{0\right\}$.
 
-53. $\mathcal D=\mathbb R\\setminus \left\{-5, 5\right\}$. LCD $x^{2} - 25$ memberi $16 x + 1=0$. Kandidat $\left\{- \frac{1}{16}\right\}$, solusi $\left\{- \frac{1}{16}\right\}$.
+53. $\mathcal D=\mathbb R\setminus \left\{-5, 5\right\}$. LCD $x^{2} - 25$ memberi $16 x + 1=0$. Kandidat $\left\{- \frac{1}{16}\right\}$, solusi $\left\{- \frac{1}{16}\right\}$.
 
-54. $\mathcal D=\mathbb R\\setminus \left\{-6, 1\right\}$. LCD $x^{2} + 5 x - 6$ memberi $21 x + 52=0$. Kandidat $\left\{- \frac{52}{21}\right\}$, solusi $\left\{- \frac{52}{21}\right\}$.
+54. $\mathcal D=\mathbb R\setminus \left\{-6, 1\right\}$. LCD $x^{2} + 5 x - 6$ memberi $21 x + 52=0$. Kandidat $\left\{- \frac{52}{21}\right\}$, solusi $\left\{- \frac{52}{21}\right\}$.
 
-55. $\mathcal D=\mathbb R\\setminus \left\{-7, 2\right\}$. LCD $x^{2} + 5 x - 14$ memberi $21 x + 58=0$. Kandidat $\left\{- \frac{58}{21}\right\}$, solusi $\left\{- \frac{58}{21}\right\}$.
+55. $\mathcal D=\mathbb R\setminus \left\{-7, 2\right\}$. LCD $x^{2} + 5 x - 14$ memberi $21 x + 58=0$. Kandidat $\left\{- \frac{58}{21}\right\}$, solusi $\left\{- \frac{58}{21}\right\}$.
 
-56. $\mathcal D=\mathbb R\\setminus \left\{-8, 3\right\}$. LCD $x^{2} + 5 x - 24$ memberi $25 x + 64=0$. Kandidat $\left\{- \frac{64}{25}\right\}$, solusi $\left\{- \frac{64}{25}\right\}$.
+56. $\mathcal D=\mathbb R\setminus \left\{-8, 3\right\}$. LCD $x^{2} + 5 x - 24$ memberi $25 x + 64=0$. Kandidat $\left\{- \frac{64}{25}\right\}$, solusi $\left\{- \frac{64}{25}\right\}$.
 
-57. $\mathcal D=\mathbb R\\setminus \left\{-9, 4\right\}$. LCD $x^{2} + 5 x - 36$ memberi $25 x + 70=0$. Kandidat $\left\{- \frac{14}{5}\right\}$, solusi $\left\{- \frac{14}{5}\right\}$.
+57. $\mathcal D=\mathbb R\setminus \left\{-9, 4\right\}$. LCD $x^{2} + 5 x - 36$ memberi $25 x + 70=0$. Kandidat $\left\{- \frac{14}{5}\right\}$, solusi $\left\{- \frac{14}{5}\right\}$.
 
-58. $\mathcal D=\mathbb R\\setminus \left\{-3, 5\right\}$. LCD $x^{2} - 2 x - 15$ memberi $25 x - 36=0$. Kandidat $\left\{\frac{36}{25}\right\}$, solusi $\left\{\frac{36}{25}\right\}$.
+58. $\mathcal D=\mathbb R\setminus \left\{-3, 5\right\}$. LCD $x^{2} - 2 x - 15$ memberi $25 x - 36=0$. Kandidat $\left\{\frac{36}{25}\right\}$, solusi $\left\{\frac{36}{25}\right\}$.
 
-59. $\mathcal D=\mathbb R\\setminus \left\{-4, 1\right\}$. LCD $x^{2} + 3 x - 4$ memberi $30 x + 38=0$. Kandidat $\left\{- \frac{19}{15}\right\}$, solusi $\left\{- \frac{19}{15}\right\}$.
+59. $\mathcal D=\mathbb R\setminus \left\{-4, 1\right\}$. LCD $x^{2} + 3 x - 4$ memberi $30 x + 38=0$. Kandidat $\left\{- \frac{19}{15}\right\}$, solusi $\left\{- \frac{19}{15}\right\}$.
 
-60. $\mathcal D=\mathbb R\\setminus \left\{-5, 2\right\}$. LCD $x^{2} + 3 x - 10$ memberi $34 x + 42=0$. Kandidat $\left\{- \frac{21}{17}\right\}$, solusi $\left\{- \frac{21}{17}\right\}$.
+60. $\mathcal D=\mathbb R\setminus \left\{-5, 2\right\}$. LCD $x^{2} + 3 x - 10$ memberi $34 x + 42=0$. Kandidat $\left\{- \frac{21}{17}\right\}$, solusi $\left\{- \frac{21}{17}\right\}$.
 
-61. $\mathcal D=\mathbb R\\setminus \left\{-6, 3\right\}$. LCD $x^{2} + 3 x - 18$ memberi $34 x + 46=0$. Kandidat $\left\{- \frac{23}{17}\right\}$, solusi $\left\{- \frac{23}{17}\right\}$.
+61. $\mathcal D=\mathbb R\setminus \left\{-6, 3\right\}$. LCD $x^{2} + 3 x - 18$ memberi $34 x + 46=0$. Kandidat $\left\{- \frac{23}{17}\right\}$, solusi $\left\{- \frac{23}{17}\right\}$.
 
-62. $\mathcal D=\mathbb R\\setminus \left\{-7, 4\right\}$. LCD $x^{2} + 3 x - 28$ memberi $34 x + 50=0$. Kandidat $\left\{- \frac{25}{17}\right\}$, solusi $\left\{- \frac{25}{17}\right\}$.
+62. $\mathcal D=\mathbb R\setminus \left\{-7, 4\right\}$. LCD $x^{2} + 3 x - 28$ memberi $34 x + 50=0$. Kandidat $\left\{- \frac{25}{17}\right\}$, solusi $\left\{- \frac{25}{17}\right\}$.
 
-63. $\mathcal D=\mathbb R\\setminus \left\{0\right\}$. LCD $x^{2}$ memberi $- x^{2} - x + 6=0$. Kandidat $\left\{-3, 2\right\}$, solusi $\left\{-3, 2\right\}$.
+63. $\mathcal D=\mathbb R\setminus \left\{0\right\}$. LCD $x^{2}$ memberi $- x^{2} - x + 6=0$. Kandidat $\left\{-3, 2\right\}$, solusi $\left\{-3, 2\right\}$.
 
-64. $\mathcal D=\mathbb R\\setminus \left\{0\right\}$. LCD $x^{2}$ memberi $- x^{2} - x + 12=0$. Kandidat $\left\{-4, 3\right\}$, solusi $\left\{-4, 3\right\}$.
+64. $\mathcal D=\mathbb R\setminus \left\{0\right\}$. LCD $x^{2}$ memberi $- x^{2} - x + 12=0$. Kandidat $\left\{-4, 3\right\}$, solusi $\left\{-4, 3\right\}$.
 
-65. $\mathcal D=\mathbb R\\setminus \left\{0\right\}$. LCD $x^{2}$ memberi $- x^{2} - x + 20=0$. Kandidat $\left\{-5, 4\right\}$, solusi $\left\{-5, 4\right\}$.
+65. $\mathcal D=\mathbb R\setminus \left\{0\right\}$. LCD $x^{2}$ memberi $- x^{2} - x + 20=0$. Kandidat $\left\{-5, 4\right\}$, solusi $\left\{-5, 4\right\}$.
 
-66. $\mathcal D=\mathbb R\\setminus \left\{0\right\}$. LCD $x^{2}$ memberi $- x^{2} - x + 30=0$. Kandidat $\left\{-6, 5\right\}$, solusi $\left\{-6, 5\right\}$.
+66. $\mathcal D=\mathbb R\setminus \left\{0\right\}$. LCD $x^{2}$ memberi $- x^{2} - x + 30=0$. Kandidat $\left\{-6, 5\right\}$, solusi $\left\{-6, 5\right\}$.
 
-67. $\mathcal D=\mathbb R\\setminus \left\{0\right\}$. LCD $x^{2}$ memberi $- x^{2} - x + 42=0$. Kandidat $\left\{-7, 6\right\}$, solusi $\left\{-7, 6\right\}$.
+67. $\mathcal D=\mathbb R\setminus \left\{0\right\}$. LCD $x^{2}$ memberi $- x^{2} - x + 42=0$. Kandidat $\left\{-7, 6\right\}$, solusi $\left\{-7, 6\right\}$.
 
-68. $\mathcal D=\mathbb R\\setminus \left\{0\right\}$. LCD $x^{2}$ memberi $- x^{2} - 7 x + 8=0$. Kandidat $\left\{-8, 1\right\}$, solusi $\left\{-8, 1\right\}$.
+68. $\mathcal D=\mathbb R\setminus \left\{0\right\}$. LCD $x^{2}$ memberi $- x^{2} - 7 x + 8=0$. Kandidat $\left\{-8, 1\right\}$, solusi $\left\{-8, 1\right\}$.
 
-69. $\mathcal D=\mathbb R\\setminus \left\{0\right\}$. LCD $x^{2}$ memberi $4 - x^{2}=0$. Kandidat $\left\{-2, 2\right\}$, solusi $\left\{-2, 2\right\}$.
+69. $\mathcal D=\mathbb R\setminus \left\{0\right\}$. LCD $x^{2}$ memberi $4 - x^{2}=0$. Kandidat $\left\{-2, 2\right\}$, solusi $\left\{-2, 2\right\}$.
 
-70. $\mathcal D=\mathbb R\\setminus \left\{0\right\}$. LCD $x^{2}$ memberi $9 - x^{2}=0$. Kandidat $\left\{-3, 3\right\}$, solusi $\left\{-3, 3\right\}$.
+70. $\mathcal D=\mathbb R\setminus \left\{0\right\}$. LCD $x^{2}$ memberi $9 - x^{2}=0$. Kandidat $\left\{-3, 3\right\}$, solusi $\left\{-3, 3\right\}$.
 
-71. $\mathcal D=\mathbb R\\setminus \left\{0\right\}$. LCD $x^{2}$ memberi $16 - x^{2}=0$. Kandidat $\left\{-4, 4\right\}$, solusi $\left\{-4, 4\right\}$.
+71. $\mathcal D=\mathbb R\setminus \left\{0\right\}$. LCD $x^{2}$ memberi $16 - x^{2}=0$. Kandidat $\left\{-4, 4\right\}$, solusi $\left\{-4, 4\right\}$.
 
-72. $\mathcal D=\mathbb R\\setminus \left\{0\right\}$. LCD $x^{2}$ memberi $25 - x^{2}=0$. Kandidat $\left\{-5, 5\right\}$, solusi $\left\{-5, 5\right\}$.
+72. $\mathcal D=\mathbb R\setminus \left\{0\right\}$. LCD $x^{2}$ memberi $25 - x^{2}=0$. Kandidat $\left\{-5, 5\right\}$, solusi $\left\{-5, 5\right\}$.
 
-73. $\mathcal D=\mathbb R\\setminus \left\{0\right\}$. LCD $x^{2}$ memberi $36 - x^{2}=0$. Kandidat $\left\{-6, 6\right\}$, solusi $\left\{-6, 6\right\}$.
+73. $\mathcal D=\mathbb R\setminus \left\{0\right\}$. LCD $x^{2}$ memberi $36 - x^{2}=0$. Kandidat $\left\{-6, 6\right\}$, solusi $\left\{-6, 6\right\}$.
 
-74. $\mathcal D=\mathbb R\\setminus \left\{0\right\}$. LCD $x^{2}$ memberi $- x^{2} - 6 x + 7=0$. Kandidat $\left\{-7, 1\right\}$, solusi $\left\{-7, 1\right\}$.
+74. $\mathcal D=\mathbb R\setminus \left\{0\right\}$. LCD $x^{2}$ memberi $- x^{2} - 6 x + 7=0$. Kandidat $\left\{-7, 1\right\}$, solusi $\left\{-7, 1\right\}$.
 
-75. $\mathcal D=\mathbb R\\setminus \left\{0\right\}$. LCD $x^{2}$ memberi $- x^{2} - 6 x + 16=0$. Kandidat $\left\{-8, 2\right\}$, solusi $\left\{-8, 2\right\}$.
+75. $\mathcal D=\mathbb R\setminus \left\{0\right\}$. LCD $x^{2}$ memberi $- x^{2} - 6 x + 16=0$. Kandidat $\left\{-8, 2\right\}$, solusi $\left\{-8, 2\right\}$.
 
-76. $\mathcal D=\mathbb R\\setminus \left\{0\right\}$. LCD $x^{2}$ memberi $- x^{2} + x + 6=0$. Kandidat $\left\{-2, 3\right\}$, solusi $\left\{-2, 3\right\}$.
+76. $\mathcal D=\mathbb R\setminus \left\{0\right\}$. LCD $x^{2}$ memberi $- x^{2} + x + 6=0$. Kandidat $\left\{-2, 3\right\}$, solusi $\left\{-2, 3\right\}$.
 
-77. $\mathcal D=\mathbb R\\setminus \left\{0\right\}$. LCD $x^{2}$ memberi $- x^{2} + x + 12=0$. Kandidat $\left\{-3, 4\right\}$, solusi $\left\{-3, 4\right\}$.
+77. $\mathcal D=\mathbb R\setminus \left\{0\right\}$. LCD $x^{2}$ memberi $- x^{2} + x + 12=0$. Kandidat $\left\{-3, 4\right\}$, solusi $\left\{-3, 4\right\}$.
 
-78. $\mathcal D=\mathbb R\\setminus \left\{0\right\}$. LCD $x^{2}$ memberi $- x^{2} + x + 20=0$. Kandidat $\left\{-4, 5\right\}$, solusi $\left\{-4, 5\right\}$.
+78. $\mathcal D=\mathbb R\setminus \left\{0\right\}$. LCD $x^{2}$ memberi $- x^{2} + x + 20=0$. Kandidat $\left\{-4, 5\right\}$, solusi $\left\{-4, 5\right\}$.
 
-79. $\mathcal D=\mathbb R\\setminus \left\{2\right\}$. LCD $x - 2$ memberi $x=0$. Kandidat $\left\{0\right\}$, solusi $\left\{0\right\}$.
+79. $\mathcal D=\mathbb R\setminus \left\{2\right\}$. LCD $x - 2$ memberi $x=0$. Kandidat $\left\{0\right\}$, solusi $\left\{0\right\}$.
 
-80. $\mathcal D=\mathbb R\\setminus \left\{3\right\}$. LCD $x - 3$ memberi $-1=0$. Kandidat $\\varnothing$, solusi $\\varnothing$.
+80. $\mathcal D=\mathbb R\setminus \left\{3\right\}$. LCD $x - 3$ memberi $-1=0$. Kandidat $\varnothing$, solusi $\varnothing$.
 
-81. $\mathcal D=\mathbb R\\setminus \left\{4\right\}$. LCD $x - 4$ memberi $x^{2} - 6 x + 8=0$. Kandidat $\left\{2, 4\right\}$, solusi $\left\{2\right\}$.
+81. $\mathcal D=\mathbb R\setminus \left\{4\right\}$. LCD $x - 4$ memberi $x^{2} - 6 x + 8=0$. Kandidat $\left\{2, 4\right\}$, solusi $\left\{2\right\}$.
 
-82. $\mathcal D=\mathbb R\\setminus \left\{5\right\}$. LCD $x - 5$ memberi $0=0$. Kandidat $\mathbb{R}$, solusi $\left(-\infty, 5\right) \cup \left(5, \infty\right)$.
+82. $\mathcal D=\mathbb R\setminus \left\{5\right\}$. LCD $x - 5$ memberi $0=0$. Kandidat $\mathbb{R}$, solusi $\left(-\infty, 5\right) \cup \left(5, \infty\right)$.
 
-83. $\mathcal D=\mathbb R\\setminus \left\{6\right\}$. LCD $x - 6$ memberi $x=0$. Kandidat $\left\{0\right\}$, solusi $\left\{0\right\}$.
+83. $\mathcal D=\mathbb R\setminus \left\{6\right\}$. LCD $x - 6$ memberi $x=0$. Kandidat $\left\{0\right\}$, solusi $\left\{0\right\}$.
 
-84. $\mathcal D=\mathbb R\\setminus \left\{1\right\}$. LCD $x - 1$ memberi $-1=0$. Kandidat $\\varnothing$, solusi $\\varnothing$.
+84. $\mathcal D=\mathbb R\setminus \left\{1\right\}$. LCD $x - 1$ memberi $-1=0$. Kandidat $\varnothing$, solusi $\varnothing$.
 
-85. $\mathcal D=\mathbb R\\setminus \left\{2\right\}$. LCD $x - 2$ memberi $x^{2} - 10 x + 16=0$. Kandidat $\left\{2, 8\right\}$, solusi $\left\{8\right\}$.
+85. $\mathcal D=\mathbb R\setminus \left\{2\right\}$. LCD $x - 2$ memberi $x^{2} - 10 x + 16=0$. Kandidat $\left\{2, 8\right\}$, solusi $\left\{8\right\}$.
 
-86. $\mathcal D=\mathbb R\\setminus \left\{3\right\}$. LCD $x - 3$ memberi $0=0$. Kandidat $\mathbb{R}$, solusi $\left(-\infty, 3\right) \cup \left(3, \infty\right)$.
+86. $\mathcal D=\mathbb R\setminus \left\{3\right\}$. LCD $x - 3$ memberi $0=0$. Kandidat $\mathbb{R}$, solusi $\left(-\infty, 3\right) \cup \left(3, \infty\right)$.
 
-87. $\mathcal D=\mathbb R\\setminus \left\{4\right\}$. LCD $x - 4$ memberi $x=0$. Kandidat $\left\{0\right\}$, solusi $\left\{0\right\}$.
+87. $\mathcal D=\mathbb R\setminus \left\{4\right\}$. LCD $x - 4$ memberi $x=0$. Kandidat $\left\{0\right\}$, solusi $\left\{0\right\}$.
 
-88. $\mathcal D=\mathbb R\\setminus \left\{5\right\}$. LCD $x - 5$ memberi $-1=0$. Kandidat $\\varnothing$, solusi $\\varnothing$.
+88. $\mathcal D=\mathbb R\setminus \left\{5\right\}$. LCD $x - 5$ memberi $-1=0$. Kandidat $\varnothing$, solusi $\varnothing$.
 
-89. $\mathcal D=\mathbb R\\setminus \left\{6\right\}$. LCD $x - 6$ memberi $x^{2} - 14 x + 48=0$. Kandidat $\left\{6, 8\right\}$, solusi $\left\{8\right\}$.
+89. $\mathcal D=\mathbb R\setminus \left\{6\right\}$. LCD $x - 6$ memberi $x^{2} - 14 x + 48=0$. Kandidat $\left\{6, 8\right\}$, solusi $\left\{8\right\}$.
 
-90. $\mathcal D=\mathbb R\\setminus \left\{1\right\}$. LCD $x - 1$ memberi $0=0$. Kandidat $\mathbb{R}$, solusi $\left(-\infty, 1\right) \cup \left(1, \infty\right)$.
+90. $\mathcal D=\mathbb R\setminus \left\{1\right\}$. LCD $x - 1$ memberi $0=0$. Kandidat $\mathbb{R}$, solusi $\left(-\infty, 1\right) \cup \left(1, \infty\right)$.
 
-91. $\mathcal D=\mathbb R\\setminus \left\{-3, 2\right\}$. LCD $2 x^{2} + 2 x - 12$ memberi $- 3 x^{2} + 5 x + 22=0$. Kandidat $\left\{-2, \frac{11}{3}\right\}$, solusi $\left\{-2, \frac{11}{3}\right\}$.
+91. $\mathcal D=\mathbb R\setminus \left\{-3, 2\right\}$. LCD $2 x^{2} + 2 x - 12$ memberi $- 3 x^{2} + 5 x + 22=0$. Kandidat $\left\{-2, \frac{11}{3}\right\}$, solusi $\left\{-2, \frac{11}{3}\right\}$.
 
-92. $\mathcal D=\mathbb R\\setminus \left\{-4, 3\right\}$. LCD $3 x^{2} + 3 x - 36$ memberi $- 4 x^{2} + 14 x + 57=0$. Kandidat $\left\{\frac{7}{4} - \frac{\sqrt{277}}{4}, \frac{7}{4} + \frac{\sqrt{277}}{4}\right\}$, solusi $\left\{\frac{7}{4} - \frac{\sqrt{277}}{4}, \frac{7}{4} + \frac{\sqrt{277}}{4}\right\}$.
+92. $\mathcal D=\mathbb R\setminus \left\{-4, 3\right\}$. LCD $3 x^{2} + 3 x - 36$ memberi $- 4 x^{2} + 14 x + 57=0$. Kandidat $\left\{\frac{7}{4} - \frac{\sqrt{277}}{4}, \frac{7}{4} + \frac{\sqrt{277}}{4}\right\}$, solusi $\left\{\frac{7}{4} - \frac{\sqrt{277}}{4}, \frac{7}{4} + \frac{\sqrt{277}}{4}\right\}$.
 
-93. $\mathcal D=\mathbb R\\setminus \left\{-5, 4\right\}$. LCD $4 x^{2} + 4 x - 80$ memberi $- 5 x^{2} + 15 x + 164=0$. Kandidat $\left\{\frac{3}{2} - \frac{\sqrt{3505}}{10}, \frac{3}{2} + \frac{\sqrt{3505}}{10}\right\}$, solusi $\left\{\frac{3}{2} - \frac{\sqrt{3505}}{10}, \frac{3}{2} + \frac{\sqrt{3505}}{10}\right\}$.
+93. $\mathcal D=\mathbb R\setminus \left\{-5, 4\right\}$. LCD $4 x^{2} + 4 x - 80$ memberi $- 5 x^{2} + 15 x + 164=0$. Kandidat $\left\{\frac{3}{2} - \frac{\sqrt{3505}}{10}, \frac{3}{2} + \frac{\sqrt{3505}}{10}\right\}$, solusi $\left\{\frac{3}{2} - \frac{\sqrt{3505}}{10}, \frac{3}{2} + \frac{\sqrt{3505}}{10}\right\}$.
 
-94. $\mathcal D=\mathbb R\\setminus \left\{-2, 5\right\}$. LCD $x^{2} - 3 x - 10$ memberi $- 6 x^{2} + 25 x + 60=0$. Kandidat $\left\{\frac{25}{12} - \frac{\sqrt{2065}}{12}, \frac{25}{12} + \frac{\sqrt{2065}}{12}\right\}$, solusi $\left\{\frac{25}{12} - \frac{\sqrt{2065}}{12}, \frac{25}{12} + \frac{\sqrt{2065}}{12}\right\}$.
+94. $\mathcal D=\mathbb R\setminus \left\{-2, 5\right\}$. LCD $x^{2} - 3 x - 10$ memberi $- 6 x^{2} + 25 x + 60=0$. Kandidat $\left\{\frac{25}{12} - \frac{\sqrt{2065}}{12}, \frac{25}{12} + \frac{\sqrt{2065}}{12}\right\}$, solusi $\left\{\frac{25}{12} - \frac{\sqrt{2065}}{12}, \frac{25}{12} + \frac{\sqrt{2065}}{12}\right\}$.
 
-95. $\mathcal D=\mathbb R\\setminus \left\{-3, 1\right\}$. LCD $2 x^{2} + 4 x - 6$ memberi $- 7 x^{2} + 4 x + 51=0$. Kandidat $\left\{- \frac{17}{7}, 3\right\}$, solusi $\left\{- \frac{17}{7}, 3\right\}$.
+95. $\mathcal D=\mathbb R\setminus \left\{-3, 1\right\}$. LCD $2 x^{2} + 4 x - 6$ memberi $- 7 x^{2} + 4 x + 51=0$. Kandidat $\left\{- \frac{17}{7}, 3\right\}$, solusi $\left\{- \frac{17}{7}, 3\right\}$.
 
-96. $\mathcal D=\mathbb R\\setminus \left\{-4, 2\right\}$. LCD $3 x^{2} + 6 x - 24$ memberi $- 8 x^{2} + 8 x + 142=0$. Kandidat $\left\{\frac{1}{2} - 3 \sqrt{2}, \frac{1}{2} + 3 \sqrt{2}\right\}$, solusi $\left\{\frac{1}{2} - 3 \sqrt{2}, \frac{1}{2} + 3 \sqrt{2}\right\}$.
+96. $\mathcal D=\mathbb R\setminus \left\{-4, 2\right\}$. LCD $3 x^{2} + 6 x - 24$ memberi $- 8 x^{2} + 8 x + 142=0$. Kandidat $\left\{\frac{1}{2} - 3 \sqrt{2}, \frac{1}{2} + 3 \sqrt{2}\right\}$, solusi $\left\{\frac{1}{2} - 3 \sqrt{2}, \frac{1}{2} + 3 \sqrt{2}\right\}$.
 
-97. $\mathcal D=\mathbb R\\setminus \left\{-5, 3\right\}$. LCD $4 x^{2} + 8 x - 60$ memberi $- 2 x^{2} + 36 x + 166=0$. Kandidat $\left\{9 - 2 \sqrt{41}, 9 + 2 \sqrt{41}\right\}$, solusi $\left\{9 - 2 \sqrt{41}, 9 + 2 \sqrt{41}\right\}$.
+97. $\mathcal D=\mathbb R\setminus \left\{-5, 3\right\}$. LCD $4 x^{2} + 8 x - 60$ memberi $- 2 x^{2} + 36 x + 166=0$. Kandidat $\left\{9 - 2 \sqrt{41}, 9 + 2 \sqrt{41}\right\}$, solusi $\left\{9 - 2 \sqrt{41}, 9 + 2 \sqrt{41}\right\}$.
 
-98. $\mathcal D=\mathbb R\\setminus \left\{-2, 4\right\}$. LCD $x^{2} - 2 x - 8$ memberi $- 3 x^{2} + 18 x + 30=0$. Kandidat $\left\{3 - \sqrt{19}, 3 + \sqrt{19}\right\}$, solusi $\left\{3 - \sqrt{19}, 3 + \sqrt{19}\right\}$.
+98. $\mathcal D=\mathbb R\setminus \left\{-2, 4\right\}$. LCD $x^{2} - 2 x - 8$ memberi $- 3 x^{2} + 18 x + 30=0$. Kandidat $\left\{3 - \sqrt{19}, 3 + \sqrt{19}\right\}$, solusi $\left\{3 - \sqrt{19}, 3 + \sqrt{19}\right\}$.
 
-99. $\mathcal D=\mathbb R\\setminus \left\{-3, 5\right\}$. LCD $2 x^{2} - 4 x - 30$ memberi $- 4 x^{2} + 30 x + 110=0$. Kandidat $\left\{\frac{15}{4} - \frac{\sqrt{665}}{4}, \frac{15}{4} + \frac{\sqrt{665}}{4}\right\}$, solusi $\left\{\frac{15}{4} - \frac{\sqrt{665}}{4}, \frac{15}{4} + \frac{\sqrt{665}}{4}\right\}$.
+99. $\mathcal D=\mathbb R\setminus \left\{-3, 5\right\}$. LCD $2 x^{2} - 4 x - 30$ memberi $- 4 x^{2} + 30 x + 110=0$. Kandidat $\left\{\frac{15}{4} - \frac{\sqrt{665}}{4}, \frac{15}{4} + \frac{\sqrt{665}}{4}\right\}$, solusi $\left\{\frac{15}{4} - \frac{\sqrt{665}}{4}, \frac{15}{4} + \frac{\sqrt{665}}{4}\right\}$.
 
-100. $\mathcal D=\mathbb R\\setminus \left\{-4, 1\right\}$. LCD $3 x^{2} + 9 x - 12$ memberi $- 5 x^{2} + 24 x + 146=0$. Kandidat $\left\{\frac{12}{5} - \frac{\sqrt{874}}{5}, \frac{12}{5} + \frac{\sqrt{874}}{5}\right\}$, solusi $\left\{\frac{12}{5} - \frac{\sqrt{874}}{5}, \frac{12}{5} + \frac{\sqrt{874}}{5}\right\}$.
+100. $\mathcal D=\mathbb R\setminus \left\{-4, 1\right\}$. LCD $3 x^{2} + 9 x - 12$ memberi $- 5 x^{2} + 24 x + 146=0$. Kandidat $\left\{\frac{12}{5} - \frac{\sqrt{874}}{5}, \frac{12}{5} + \frac{\sqrt{874}}{5}\right\}$, solusi $\left\{\frac{12}{5} - \frac{\sqrt{874}}{5}, \frac{12}{5} + \frac{\sqrt{874}}{5}\right\}$.
 
-101. $\mathcal D=\mathbb R\\setminus \left\{-5, 2\right\}$. LCD $4 x^{2} + 12 x - 40$ memberi $- 6 x^{2} + 42 x + 276=0$. Kandidat $\left\{\frac{7}{2} - \frac{\sqrt{233}}{2}, \frac{7}{2} + \frac{\sqrt{233}}{2}\right\}$, solusi $\left\{\frac{7}{2} - \frac{\sqrt{233}}{2}, \frac{7}{2} + \frac{\sqrt{233}}{2}\right\}$.
+101. $\mathcal D=\mathbb R\setminus \left\{-5, 2\right\}$. LCD $4 x^{2} + 12 x - 40$ memberi $- 6 x^{2} + 42 x + 276=0$. Kandidat $\left\{\frac{7}{2} - \frac{\sqrt{233}}{2}, \frac{7}{2} + \frac{\sqrt{233}}{2}\right\}$, solusi $\left\{\frac{7}{2} - \frac{\sqrt{233}}{2}, \frac{7}{2} + \frac{\sqrt{233}}{2}\right\}$.
 
-102. $\mathcal D=\mathbb R\\setminus \left\{-2, 3\right\}$. LCD $x^{2} - x - 6$ memberi $- 7 x^{2} + 21 x + 65=0$. Kandidat $\left\{\frac{3}{2} - \frac{\sqrt{2261}}{14}, \frac{3}{2} + \frac{\sqrt{2261}}{14}\right\}$, solusi $\left\{\frac{3}{2} - \frac{\sqrt{2261}}{14}, \frac{3}{2} + \frac{\sqrt{2261}}{14}\right\}$.
+102. $\mathcal D=\mathbb R\setminus \left\{-2, 3\right\}$. LCD $x^{2} - x - 6$ memberi $- 7 x^{2} + 21 x + 65=0$. Kandidat $\left\{\frac{3}{2} - \frac{\sqrt{2261}}{14}, \frac{3}{2} + \frac{\sqrt{2261}}{14}\right\}$, solusi $\left\{\frac{3}{2} - \frac{\sqrt{2261}}{14}, \frac{3}{2} + \frac{\sqrt{2261}}{14}\right\}$.
 
 103. $D\ne0$, $UD=kAB$. Jika $U,kAB$ nonnol, $D=kAB/U$; keduanya nol: semua $D\ne0$; tepat satu nol: kosong.
 
@@ -25972,41 +26656,41 @@ Untuk 1–102 selesaikan persamaan rasional menggunakan LCD dan domain asli. Unt
 
 Kerjakan sebelum membaca kunci; catat domain dan tunjukkan langkah.
 
-1. $\\frac{3}{x - 2}=\\frac{2}{x + 3}$
+1. $\frac{3}{x - 2}=\frac{2}{x + 3}$
 
-2. $\\frac{4}{x - 3}+\\frac{x + 2}{x + 4}=\\frac{x^{2} - 2}{x^{2} + x - 12}$
+2. $\frac{4}{x - 3}+\frac{x + 2}{x + 4}=\frac{x^{2} - 2}{x^{2} + x - 12}$
 
-3. $\\frac{20}{x^{2}}+\\frac{-1}{x}=1$
+3. $\frac{20}{x^{2}}+\frac{-1}{x}=1$
 
-4. $\\frac{6}{x - 5}=\\frac{5}{x + 6}$
+4. $\frac{6}{x - 5}=\frac{5}{x + 6}$
 
-5. $\\frac{7}{x - 6}+\\frac{x + 5}{x + 7}=\\frac{x^{2} - 5}{x^{2} + x - 42}$
+5. $\frac{7}{x - 6}+\frac{x + 5}{x + 7}=\frac{x^{2} - 5}{x^{2} + x - 42}$
 
-6. $\\frac{14}{x^{2}}+\\frac{5}{x}=1$
+6. $\frac{14}{x^{2}}+\frac{5}{x}=1$
 
-7. $\\frac{9}{x - 1}=\\frac{3}{x + 3}$
+7. $\frac{9}{x - 1}=\frac{3}{x + 3}$
 
-8. $\\frac{10}{x - 2}+\\frac{x + 8}{x + 4}=\\frac{x^{2} - 8}{x^{2} + 2 x - 8}$
+8. $\frac{10}{x - 2}+\frac{x + 8}{x + 4}=\frac{x^{2} - 8}{x^{2} + 2 x - 8}$
 
-9. $\\frac{15}{x^{2}}+\\frac{-2}{x}=1$
+9. $\frac{15}{x^{2}}+\frac{-2}{x}=1$
 
-10. $\\frac{12}{x - 4}=\\frac{1}{x + 6}$
+10. $\frac{12}{x - 4}=\frac{1}{x + 6}$
 
-11. $\\frac{13}{x - 5}+\\frac{x + 11}{x + 7}=\\frac{x^{2} - 11}{x^{2} + 2 x - 35}$
+11. $\frac{13}{x - 5}+\frac{x + 11}{x + 7}=\frac{x^{2} - 11}{x^{2} + 2 x - 35}$
 
-12. $\\frac{12}{x^{2}}+\\frac{4}{x}=1$
+12. $\frac{12}{x^{2}}+\frac{4}{x}=1$
 
-13. $\\frac{15}{x - 7}=\\frac{4}{x + 3}$
+13. $\frac{15}{x - 7}=\frac{4}{x + 3}$
 
-14. $\\frac{16}{x - 1}+\\frac{x + 14}{x + 4}=\\frac{x^{2} - 14}{x^{2} + 3 x - 4}$
+14. $\frac{16}{x - 1}+\frac{x + 14}{x + 4}=\frac{x^{2} - 14}{x^{2} + 3 x - 4}$
 
-15. $\\frac{10}{x^{2}}+\\frac{-3}{x}=1$
+15. $\frac{10}{x^{2}}+\frac{-3}{x}=1$
 
-16. $\\frac{18}{x - 3}=\\frac{2}{x + 6}$
+16. $\frac{18}{x - 3}=\frac{2}{x + 6}$
 
-17. $\\frac{19}{x - 4}+\\frac{x + 17}{x + 7}=\\frac{x^{2} - 17}{x^{2} + 3 x - 28}$
+17. $\frac{19}{x - 4}+\frac{x + 17}{x + 7}=\frac{x^{2} - 17}{x^{2} + 3 x - 28}$
 
-18. $\\frac{10}{x^{2}}+\\frac{3}{x}=1$
+18. $\frac{10}{x^{2}}+\frac{3}{x}=1$
 
 19. Mengapa mengalikan persamaan asli oleh faktor yang dapat nol perlu batas?
 
@@ -26024,41 +26708,41 @@ Kerjakan sebelum membaca kunci; catat domain dan tunjukkan langkah.
 
 #### 10. Pembahasan evaluasi (buka sesudah selesai)
 
-1. $\mathcal D=\mathbb R\\setminus \left\{-3, 2\right\}$. LCD $x^{2} + x - 6$ memberi $x + 13=0$. Kandidat $\left\{-13\right\}$, solusi $\left\{-13\right\}$.
+1. $\mathcal D=\mathbb R\setminus \left\{-3, 2\right\}$. LCD $x^{2} + x - 6$ memberi $x + 13=0$. Kandidat $\left\{-13\right\}$, solusi $\left\{-13\right\}$.
 
-2. $\mathcal D=\mathbb R\\setminus \left\{-4, 3\right\}$. LCD $x^{2} + x - 12$ memberi $3 x + 12=0$. Kandidat $\left\{-4\right\}$, solusi $\\varnothing$.
+2. $\mathcal D=\mathbb R\setminus \left\{-4, 3\right\}$. LCD $x^{2} + x - 12$ memberi $3 x + 12=0$. Kandidat $\left\{-4\right\}$, solusi $\varnothing$.
 
-3. $\mathcal D=\mathbb R\\setminus \left\{0\right\}$. LCD $x^{2}$ memberi $- x^{2} - x + 20=0$. Kandidat $\left\{-5, 4\right\}$, solusi $\left\{-5, 4\right\}$.
+3. $\mathcal D=\mathbb R\setminus \left\{0\right\}$. LCD $x^{2}$ memberi $- x^{2} - x + 20=0$. Kandidat $\left\{-5, 4\right\}$, solusi $\left\{-5, 4\right\}$.
 
-4. $\mathcal D=\mathbb R\\setminus \left\{-6, 5\right\}$. LCD $x^{2} + x - 30$ memberi $x + 61=0$. Kandidat $\left\{-61\right\}$, solusi $\left\{-61\right\}$.
+4. $\mathcal D=\mathbb R\setminus \left\{-6, 5\right\}$. LCD $x^{2} + x - 30$ memberi $x + 61=0$. Kandidat $\left\{-61\right\}$, solusi $\left\{-61\right\}$.
 
-5. $\mathcal D=\mathbb R\\setminus \left\{-7, 6\right\}$. LCD $x^{2} + x - 42$ memberi $6 x + 24=0$. Kandidat $\left\{-4\right\}$, solusi $\left\{-4\right\}$.
+5. $\mathcal D=\mathbb R\setminus \left\{-7, 6\right\}$. LCD $x^{2} + x - 42$ memberi $6 x + 24=0$. Kandidat $\left\{-4\right\}$, solusi $\left\{-4\right\}$.
 
-6. $\mathcal D=\mathbb R\\setminus \left\{0\right\}$. LCD $x^{2}$ memberi $- x^{2} + 5 x + 14=0$. Kandidat $\left\{-2, 7\right\}$, solusi $\left\{-2, 7\right\}$.
+6. $\mathcal D=\mathbb R\setminus \left\{0\right\}$. LCD $x^{2}$ memberi $- x^{2} + 5 x + 14=0$. Kandidat $\left\{-2, 7\right\}$, solusi $\left\{-2, 7\right\}$.
 
-7. $\mathcal D=\mathbb R\\setminus \left\{-3, 1\right\}$. LCD $x^{2} + 2 x - 3$ memberi $6 x + 30=0$. Kandidat $\left\{-5\right\}$, solusi $\left\{-5\right\}$.
+7. $\mathcal D=\mathbb R\setminus \left\{-3, 1\right\}$. LCD $x^{2} + 2 x - 3$ memberi $6 x + 30=0$. Kandidat $\left\{-5\right\}$, solusi $\left\{-5\right\}$.
 
-8. $\mathcal D=\mathbb R\\setminus \left\{-4, 2\right\}$. LCD $x^{2} + 2 x - 8$ memberi $16 x + 32=0$. Kandidat $\left\{-2\right\}$, solusi $\left\{-2\right\}$.
+8. $\mathcal D=\mathbb R\setminus \left\{-4, 2\right\}$. LCD $x^{2} + 2 x - 8$ memberi $16 x + 32=0$. Kandidat $\left\{-2\right\}$, solusi $\left\{-2\right\}$.
 
-9. $\mathcal D=\mathbb R\\setminus \left\{0\right\}$. LCD $x^{2}$ memberi $- x^{2} - 2 x + 15=0$. Kandidat $\left\{-5, 3\right\}$, solusi $\left\{-5, 3\right\}$.
+9. $\mathcal D=\mathbb R\setminus \left\{0\right\}$. LCD $x^{2}$ memberi $- x^{2} - 2 x + 15=0$. Kandidat $\left\{-5, 3\right\}$, solusi $\left\{-5, 3\right\}$.
 
-10. $\mathcal D=\mathbb R\\setminus \left\{-6, 4\right\}$. LCD $x^{2} + 2 x - 24$ memberi $11 x + 76=0$. Kandidat $\left\{- \frac{76}{11}\right\}$, solusi $\left\{- \frac{76}{11}\right\}$.
+10. $\mathcal D=\mathbb R\setminus \left\{-6, 4\right\}$. LCD $x^{2} + 2 x - 24$ memberi $11 x + 76=0$. Kandidat $\left\{- \frac{76}{11}\right\}$, solusi $\left\{- \frac{76}{11}\right\}$.
 
-11. $\mathcal D=\mathbb R\\setminus \left\{-7, 5\right\}$. LCD $x^{2} + 2 x - 35$ memberi $19 x + 47=0$. Kandidat $\left\{- \frac{47}{19}\right\}$, solusi $\left\{- \frac{47}{19}\right\}$.
+11. $\mathcal D=\mathbb R\setminus \left\{-7, 5\right\}$. LCD $x^{2} + 2 x - 35$ memberi $19 x + 47=0$. Kandidat $\left\{- \frac{47}{19}\right\}$, solusi $\left\{- \frac{47}{19}\right\}$.
 
-12. $\mathcal D=\mathbb R\\setminus \left\{0\right\}$. LCD $x^{2}$ memberi $- x^{2} + 4 x + 12=0$. Kandidat $\left\{-2, 6\right\}$, solusi $\left\{-2, 6\right\}$.
+12. $\mathcal D=\mathbb R\setminus \left\{0\right\}$. LCD $x^{2}$ memberi $- x^{2} + 4 x + 12=0$. Kandidat $\left\{-2, 6\right\}$, solusi $\left\{-2, 6\right\}$.
 
-13. $\mathcal D=\mathbb R\\setminus \left\{-3, 7\right\}$. LCD $x^{2} - 4 x - 21$ memberi $11 x + 73=0$. Kandidat $\left\{- \frac{73}{11}\right\}$, solusi $\left\{- \frac{73}{11}\right\}$.
+13. $\mathcal D=\mathbb R\setminus \left\{-3, 7\right\}$. LCD $x^{2} - 4 x - 21$ memberi $11 x + 73=0$. Kandidat $\left\{- \frac{73}{11}\right\}$, solusi $\left\{- \frac{73}{11}\right\}$.
 
-14. $\mathcal D=\mathbb R\\setminus \left\{-4, 1\right\}$. LCD $x^{2} + 3 x - 4$ memberi $29 x + 64=0$. Kandidat $\left\{- \frac{64}{29}\right\}$, solusi $\left\{- \frac{64}{29}\right\}$.
+14. $\mathcal D=\mathbb R\setminus \left\{-4, 1\right\}$. LCD $x^{2} + 3 x - 4$ memberi $29 x + 64=0$. Kandidat $\left\{- \frac{64}{29}\right\}$, solusi $\left\{- \frac{64}{29}\right\}$.
 
-15. $\mathcal D=\mathbb R\\setminus \left\{0\right\}$. LCD $x^{2}$ memberi $- x^{2} - 3 x + 10=0$. Kandidat $\left\{-5, 2\right\}$, solusi $\left\{-5, 2\right\}$.
+15. $\mathcal D=\mathbb R\setminus \left\{0\right\}$. LCD $x^{2}$ memberi $- x^{2} - 3 x + 10=0$. Kandidat $\left\{-5, 2\right\}$, solusi $\left\{-5, 2\right\}$.
 
-16. $\mathcal D=\mathbb R\\setminus \left\{-6, 3\right\}$. LCD $x^{2} + 3 x - 18$ memberi $16 x + 114=0$. Kandidat $\left\{- \frac{57}{8}\right\}$, solusi $\left\{- \frac{57}{8}\right\}$.
+16. $\mathcal D=\mathbb R\setminus \left\{-6, 3\right\}$. LCD $x^{2} + 3 x - 18$ memberi $16 x + 114=0$. Kandidat $\left\{- \frac{57}{8}\right\}$, solusi $\left\{- \frac{57}{8}\right\}$.
 
-17. $\mathcal D=\mathbb R\\setminus \left\{-7, 4\right\}$. LCD $x^{2} + 3 x - 28$ memberi $32 x + 82=0$. Kandidat $\left\{- \frac{41}{16}\right\}$, solusi $\left\{- \frac{41}{16}\right\}$.
+17. $\mathcal D=\mathbb R\setminus \left\{-7, 4\right\}$. LCD $x^{2} + 3 x - 28$ memberi $32 x + 82=0$. Kandidat $\left\{- \frac{41}{16}\right\}$, solusi $\left\{- \frac{41}{16}\right\}$.
 
-18. $\mathcal D=\mathbb R\\setminus \left\{0\right\}$. LCD $x^{2}$ memberi $- x^{2} + 3 x + 10=0$. Kandidat $\left\{-2, 5\right\}$, solusi $\left\{-2, 5\right\}$.
+18. $\mathcal D=\mathbb R\setminus \left\{0\right\}$. LCD $x^{2}$ memberi $- x^{2} + 3 x + 10=0$. Kandidat $\left\{-2, 5\right\}$, solusi $\left\{-2, 5\right\}$.
 
 19. Arah balik memerlukan pembagian faktor nonnol. Nol baru dapat menciptakan calon yang salah.
 
@@ -26112,7 +26796,9 @@ Untuk target umum $c/d$ ($d\ne0$), $(a+k)/(b+k)=c/d$ mengarah ke $(d-c)k=bc-da$.
 
 Setengah bilangan ditambah tiga kali kebalikannya sama dengan $7/2$. Definisikan $x\ne0$:
 
-$$\frac x2+\frac3x=\frac72.$$
+```math
+\frac x2+\frac3x=\frac72.
+```
 
 Kalikan $2x$: $x^2+6=7x$, $(x-1)(x-6)=0$. Cek $1/2+3=7/2$ dan $6/2+3/6=7/2$. Dua jawaban. Jika model bilangan negatif juga diizinkan, jangan menolak berdasarkan tanda saja. Contoh $\frac{x}{3}+\frac3x=-2$ memberi $(x+3)^2=0$, hanya $-3$. Sebaliknya $x+1/x=0$ tak punya solusi real. Kesalahan umum adalah mengganti kata „kali kebalikan” menjadi $1/(3x)$ alih-alih $3/x$.
 
@@ -26139,7 +26825,9 @@ Tangki mulai kosong dengan volume akhir 1 tangki. Inlet mampu mengisi sendiri da
 
 Untuk $a,b>0$ dengan inlet waktu $a$, outlet $b$, waktu pengisian bersih
 
-$$t=\frac{ab}{b-a}\quad\text{hanya jika }b>a.$$
+```math
+t=\frac{ab}{b-a}\quad\text{hanya jika }b>a.
+```
 
 Jika $b=a$ laju nol. Jika $b<a$ laju negatif. Pembatas ini berasal dari arah aliran dan domain fisik, bukan hanya dari larangan denominator nol. Untuk dua outlet dan satu inlet, jumlahkan semua laju dengan tanda. Misal inlet 8 jam dan dua outlet 24 serta 48 jam: $1/8-1/24-1/48=1/16$, jadi 16 jam. Jika inlet 6 jam dan dua outlet masing-masing 10 jam, bersih $-1/30$, tak bisa terisi. Tiga outlet juga sama: inlet 3 jam, outlet 12,15,20 jam, bersih $1/3-1/12-1/15-1/20=2/15$, waktu $15/2$ jam.
 
@@ -26151,7 +26839,9 @@ Catatan fisik: laju aliran asli bisa berubah dengan tinggi air dan tekanan. Ini 
 
 A memerlukan 5 jam lebih lama daripada B; bersama pekerjaan selesai dalam 6 jam. Tetapkan waktu B $x>0$; A $x+5>0$. 
 
-$$\frac1x+\frac1{x+5}=\frac16.$$
+```math
+\frac1x+\frac1{x+5}=\frac16.
+```
 
 Domain aljabar $x\ne0,-5$, domain model $x>0$. Kalikan $6x(x+5)$:
 $6(x+5)+6x=x(x+5)$, jadi $x^2-7x-30=(x-10)(x+3)=0$. Kandidat 10 dan −3. Keduanya memenuhi aljabar, tetapi −3 tidak bermakna sebagai waktu positif. Jawaban B 10 jam, A 15 jam; cek $1/10+1/15=1/6$.
@@ -26178,7 +26868,9 @@ Misal $T=0.03$ N/m dan $r=0.02$ m, gelembung ideal memberi $4(0.03)/0.02=6$ Pa. 
 
 **Focal** (fokal) dari Latin *focus*, perapian/titik tempat cahaya berkumpul; **focal length** panjang fokus. Model ideal lensa tipis dalam konvensi tanda yang kita batasi ke objek nyata, bayangan nyata dan lensa konvergen:
 
-$$\frac1p+\frac1q=\frac1f,\quad p,q,f>0.$$
+```math
+\frac1p+\frac1q=\frac1f,\quad p,q,f>0.
+```
 
 Diagram skematis: objek — jarak $p$ — lensa — jarak $q$ — bayangan. Hubungan ini tidak menyatakan jarak optis lengkap untuk setiap lensa; pilihan tanda lain diperlukan untuk bayangan maya.
 
@@ -27617,7 +28309,9 @@ Persamaan linear mengandung satu peubah berderajat satu setelah disederhanakan. 
 
 Bentuk baku:
 
-$$ax^2+bx+c=0,\quad a,b,c\in\mathbb R,\quad a\ne0.$$
+```math
+ax^2+bx+c=0,\quad a,b,c\in\mathbb R,\quad a\ne0.
+```
 
 $a$ adalah koefisien suku kuadrat, $b$ suku linear dan $c$ konstanta; huruf ini hanya nama peran. Jika $a=0$, bentuk turun menjadi linear, identitas atau kontradiksi; $b$ dan $c$ boleh nol. **Root** (akar), dari kata Inggris kuno *rōt*, akar tumbuhan, dalam aljabar berarti nilai yang menghasilkan nol pada polinomial. Akar persamaan bukan selalu operasi mengambil akar kuadrat. 
 
@@ -27642,7 +28336,9 @@ Dalam bentuk $0=P(x)$, kita boleh menukar ruas berdasarkan simetri kesetaraan. J
 
 Misalkan $uv=0$ dalam real. Jika $u=0$, selesai. Jika $u\ne0$, kalikan kedua ruas dengan $1/u$, mendapatkan $v=0$. Sebaliknya, jika salah satu nol, hasil kali nol. 
 
-$$uv=0\ \Longleftrightarrow\ (u=0\ \text{atau}\ v=0).$$
+```math
+uv=0\ \Longleftrightarrow\ (u=0\ \text{atau}\ v=0).
+```
 
 Kata „atau” inklusif: keduanya dapat nol. Bukan „dan” karena $2\cdot0=0$ walau 2 bukan nol. Untuk banyak faktor, ulangi aturan secara induksi: $uvw=0$ berarti minimal satu faktor nol. Di sistem dengan pembagi nol, aturan ini bisa gagal; misalnya bilangan modulo 6, $2\cdot3$ bersesuaian dengan 0 walau 2 dan 3 bukan nol di sistem itu. Di sini kita bekerja pada real, tempat invers nonnol tersedia.
 
@@ -27665,23 +28361,31 @@ Faktor nol berlaku **jika produk sama dengan nol**. Dari $(x-3)(x+2)=7$ kita tid
 
 ##### 3.1 Trinomial monik
 
-$$x^2-9x+20=0.$$
+```math
+x^2-9x+20=0.
+```
 
 Pasangan dengan hasil kali 20 dan jumlah −9 adalah −4 dan −5. Maka $(x-4)(x-5)=0$. Jadi $x=4,5$. Cek $16-36+20=0$, $25-45+20=0$. Karena identitas faktor nol dua arah, tidak ada akar lain.
 
 ##### 3.2 Kedua ruas, faktor bersama dan nol
 
-$$3x^2=15x.$$
+```math
+3x^2=15x.
+```
 
 Kurangi $15x$: $3x(x-5)=0$. Akar $0,5$. Mengapa tidak membagi langsung dengan $x$? Karena $x=0$ memenuhi persamaan asli, dan pembagian akan membuang solusi itu. Boleh membagi dengan 3 yang pasti nonnol, atau membagi dengan $x$ setelah memisahkan kasus $x=0$.
 
-$$4x^2-12x=-9.$$
+```math
+4x^2-12x=-9.
+```
 
 Tambahkan 9: $4x^2-12x+9=(2x-3)^2=0$, jadi $x=3/2$. Periksa ruas kiri $9-18=-9$. Ini akar ulang (multiplicity/multiplisitas, dari keluarga Latin *multiplex*, banyak lipatan), faktor linear diulang dua kali. Himpunan solusi hanya memiliki satu anggota.
 
 ##### 3.3 Selisih kuadrat dan tanda
 
-$$-3x^2=-48.$$
+```math
+-3x^2=-48.
+```
 
 Bagi −3: $x^2=16$. Kurangi 16: $(x-4)(x+4)=0$. Solusi $-4,4$. Jika $x^2+16=0$, tidak ada solusi real, karena kuadrat tidak negatif. Ini bukan sekadar gagal menemukan faktor integer: ia mustahil pada seluruh real.
 
@@ -27689,7 +28393,9 @@ Untuk $x^2=11$, tidak ada faktor linear **rasional**, tetapi kita tahu akar utam
 
 ##### 3.4 Trinomial nonmonik dan mengapa pasangan AC bekerja
 
-$$12x^2+7x-10=0.$$
+```math
+12x^2+7x-10=0.
+```
 
 Perkalian ujung $12(-10)=-120$. Cari dua bilangan berjumlah 7 dan berproduk −120: 15 dan −8. Tulis $12x^2+15x-8x-10=3x(4x+5)-2(4x+5)=(3x-2)(4x+5)$. Maka $x=2/3,-5/4$. Cek hasil kali faktor dan substitusi. 
 
@@ -27705,7 +28411,9 @@ Contoh $(7x+5)(-3x+8)=0$ memberi $x=-5/7$ dan $x=8/3$. Tanda minus koefisien pad
 
 Pertimbangkan $x^2-4x+1=0$. Tidak ada pasangan integer berjumlah −4 dan berproduk 1. Tetapi dengan melengkapkan kuadrat singkat:
 
-$$x^2-4x+1=0 \Longleftrightarrow (x-2)^2=3 \Longleftrightarrow x=2\pm\sqrt3.$$
+```math
+x^2-4x+1=0 \Longleftrightarrow (x-2)^2=3 \Longleftrightarrow x=2\pm\sqrt3.
+```
 
 Kedua akar irasional real. Faktor real $(x-2-\sqrt3)(x-2+\sqrt3)$ memang ada. Sebaliknya $x^2-4x+5=0$ memberi $(x-2)^2=-1$, tak ada akar real. Membedakan dua kasus tadi merupakan alasan perlunya metode extraction dan completing square berikutnya. Kunci sumber latihan 10.127 menyatakan tidak ada solusi untuk bentuk $x^2-2x-1$; karena $(x-1)^2=2$, justru ada dua akar real irasional. Kita tidak menyalin soal itu; periksa logika dengan contoh orisinal di atas. 
 
@@ -27717,7 +28425,9 @@ $3x^3-27x=0$ menjadi $3x(x-3)(x+3)=0$: $x=0,\pm3$. Jangan menamai persamaan ini 
 
 Pertimbangkan persamaan dua peubah
 
-$$5m n^2-40mn+30m=0.$$
+```math
+5m n^2-40mn+30m=0.
+```
 
 Faktorkan $5m(n^2-8n+6)=0$. Jika $m=0$, setiap $n$ real sah; jika $m\ne0$, harus $n^2-8n+6=0$. Melengkapkan kuadrat menghasilkan $(n-4)^2=10$, sehingga $n=4\pm\sqrt{10}$. Jika keduanya dianggap peubah, himpunan pasangan adalah seluruh garis $m=0$ dan dua garis $n=4\pm\sqrt{10}$. Jika $m$ parameter tetap, ada kasus koefisien kuadrat nol vs nonnol. Sumber 10.134 memuat bentuk dua-peubah sejenis, jadi jangan diam-diam membagi oleh $m$.
 
@@ -28477,11 +29187,15 @@ $x^2=64$ memberi $x=\pm8$; cek kedua kuadrat 64. $x^2=20$ memberi $x=\pm2\sqrt5$
 
 ##### 2.2 Koefisien bukan satu
 
-$$49a^2=81\Longleftrightarrow a^2=\frac{81}{49}\Longleftrightarrow a=\pm\frac97.$$
+```math
+49a^2=81\Longleftrightarrow a^2=\frac{81}{49}\Longleftrightarrow a=\pm\frac97.
+```
 
 Cek: $49(9/7)^2=49(81/49)=81$; dengan tanda minus hasil sama. Jangan menguadratkan ulang $81/49$ setelah itu. Pada contoh sumber serupa 10.19 satu baris perhitungan cek mencetak pecahan kuadrat lagi; operasi yang benar adalah $49$ kali hasil kuadrat, tanpa kuadrat kedua.
 
-$$-6x^2+42=0\Longleftrightarrow -6x^2=-42\Longleftrightarrow x^2=7,$$
+```math
+-6x^2+42=0\Longleftrightarrow -6x^2=-42\Longleftrightarrow x^2=7,
+```
 
 jadi $x=\pm\sqrt7$. Pembagian bilangan negatif tidak membalik tanda kesamaan; ini bukan pertidaksamaan.
 
@@ -28497,7 +29211,9 @@ $4p^2q^2=64p^2$ untuk $q$ menghasilkan dua kasus: $p=0$ memberi setiap real $q$,
 
 #### 3. Kuadrat suatu kelompok
 
-$$3(x-5)^2=42.$$
+```math
+3(x-5)^2=42.
+```
 
 Bagi 3: $(x-5)^2=14$. Maka $x-5=\pm\sqrt{14}$, $x=5\pm\sqrt{14}$. Perhatikan kita mengambil akar dari seluruh kelompok, bukan dari suku-suku terpisah. Jika $(x+7)^2=0$, $x=-7$. Jika $(x-1)^2=-3$, kosong.
 
@@ -28517,7 +29233,9 @@ $y^2+7y-2=0$ tidak langsung berbentuk $(\text{kelompok})^2=K$. Metode **completi
 
 Identitas $(x+h)^2=x^2+2hx+h^2$. Jika diberikan $x^2+Bx$, cocokkan koefisien tengah $2h=B$, sehingga $h=B/2$ dan satu-satunya konstanta pelengkap adalah $B^2/4$. 
 
-$$x^2+Bx+\left(\frac B2\right)^2=\left(x+\frac B2\right)^2.$$
+```math
+x^2+Bx+\left(\frac B2\right)^2=\left(x+\frac B2\right)^2.
+```
 
 Intuisi geometri untuk $x,h\ge0$: petak $x\times x$ ditambah dua petak $x\times h$ masih kurang satu petak kecil $h\times h$ agar menjadi persegi besar sisi $x+h$. Ilustrasi teks:
 
@@ -28555,17 +29273,23 @@ $(x+5)^2=36$, maka $x=1,-11$. Cek $1+10-11=0$, $121-110-11=0$.
 
 $x^2-7x+2=0$ memberi $x^2-7x=-2$. Tambahkan $(7/2)^2=49/4$. Maka $(x-7/2)^2=41/4$, sehingga
 
-$$x=\frac72\pm\frac{\sqrt{41}}2=\frac{7\pm\sqrt{41}}2.$$
+```math
+x=\frac72\pm\frac{\sqrt{41}}2=\frac{7\pm\sqrt{41}}2.
+```
 
 Tanda tengah negatif menghasilkan kelompok $x-7/2$, tetapi konstanta pelengkap tetap positif. Perkalian balik atau substitusi eksak dapat memeriksa akar. 
 
 ##### 6.2 Nonmonik
 
-$$5x^2-20x-15=0.$$
+```math
+5x^2-20x-15=0.
+```
 
 Pindahkan konstanta: $5x^2-20x=15$; bagi 5: $x^2-4x=3$. Setengah −4 adalah −2; tambahkan 4: $(x-2)^2=7$. Akar $2\pm\sqrt7$. 
 
-$$-4y^2+12y=-8.$$
+```math
+-4y^2+12y=-8.
+```
 
 Bagi −4: $y^2-3y=2$; tambah $9/4$: $(y-3/2)^2=17/4$. Maka $y=(3\pm\sqrt{17})/2$. Cek tanda saat membagi negatif, termasuk ruas kanan. 
 
@@ -29401,23 +30125,33 @@ Jika setelah penggabungan $a=0$, bukan persamaan kuadrat; gunakan metode linear 
 
 Mulai $ax^2+bx+c=0$; kurangi $c$, lalu bagi $a\ne0$:
 
-$$x^2+\frac ba x=-\frac ca.$$
+```math
+x^2+\frac ba x=-\frac ca.
+```
 
 Setengah koefisien linear adalah $b/(2a)$; kuadratkan dan tambahkan ke **kedua** ruas.
 
-$$x^2+\frac ba x+\frac{b^2}{4a^2}=-\frac ca+\frac{b^2}{4a^2}.$$
+```math
+x^2+\frac ba x+\frac{b^2}{4a^2}=-\frac ca+\frac{b^2}{4a^2}.
+```
 
 Maka
 
-$$\left(x+\frac b{2a}\right)^2=\frac{b^2-4ac}{4a^2}.$$
+```math
+\left(x+\frac b{2a}\right)^2=\frac{b^2-4ac}{4a^2}.
+```
 
 Setiap langkah ekuivalen. Denominator $4a^2>0$. Jika pembilang negatif, ruas kanan negatif dan tidak ada real yang memenuhi. Jika pembilang nonnegatif, kita boleh mengambil kedua cabang. Hati-hati: $\sqrt{4a^2}=2|a|$, bukan $2a$ ketika $a<0$, dan bukan akar utama dengan dua tanda. Karena tanda $\pm$ luar menghasilkan satu himpunan dua cabang, mengganti $2|a|$ oleh $2a$ hanya menukar label cabang jika $a<0$; himpunannya sama. Untuk menghindari kebingungan, kalikan persamaan kuadrat di atas oleh $4a^2$ sebelum mengekstrak:
 
-$$ (2ax+b)^2=b^2-4ac.$$
+```math
+(2ax+b)^2=b^2-4ac.
+```
 
 Jika kanan nonnegatif, $2ax+b=\pm\sqrt{b^2-4ac}$, sehingga
 
-$$\boxed{x=\frac{-b\pm\sqrt{b^2-4ac}}{2a}.}$$
+```math
+\boxed{x=\frac{-b\pm\sqrt{b^2-4ac}}{2a}.}
+```
 
 Ini **quadratic formula** (rumus umum kuadrat). Kata *formula* dari Latin *formula*, bentuk kecil atau aturan bentuk. Formula bukan mantra; keluar dari sebuah rantai kesetaraan, sehingga tidak hanya menghasilkan kandidat tetapi membuktikan semua solusi.
 
@@ -29429,7 +30163,9 @@ Sumber R1 hlm. 86 menuliskan denominator $2a$ saat mengekstrak; syarat $a<0$ dit
 
 Definisikan
 
-$$\Delta=b^2-4ac.$$
+```math
+\Delta=b^2-4ac.
+```
 
 **Discriminant** (diskriminan) dari Latin *discriminare*, membedakan; ia membedakan kasus banyaknya akar. **Delta** adalah huruf Yunani $\Delta$; di sini ia simbol untuk besaran tertentu, bukan perubahan waktu atau selisih otomatis.
 
@@ -29453,7 +30189,9 @@ $6x^2+7x-3=0$: $a=6,b=7,c=-3$. Hitung $\Delta=49+72=121$; $\sqrt{121}=11$. Maka 
 
 $10x^2-4x-1=0$. $\Delta=(-4)^2-4(10)(-1)=56$. Maka
 
-$$x=\frac{4\pm\sqrt{56}}{20}=\frac{4\pm2\sqrt{14}}{20}=\frac{2\pm\sqrt{14}}{10}.$$
+```math
+x=\frac{4\pm\sqrt{56}}{20}=\frac{4\pm2\sqrt{14}}{20}=\frac{2\pm\sqrt{14}}{10}.
+```
 
 Boleh membagi 2 karena **seluruh numerator** mempunyai faktor 2. Tidak boleh membagi hanya suku 4 dan denominator lalu membiarkan radikal tetap. Untuk cek eksak, $2ax+b=20x-4=\pm2\sqrt{14}$, kuadratnya 56, sehingga polinomial nol sesuai identitas §2.
 
@@ -29494,8 +30232,13 @@ Tujuan R1 Bab 4 juga meminta nilai akar dalam sistem yang lebih besar ketika dis
 
 Definisikan bilangan kompleks (*complex*, dari Latin *complexus*, terjalin) sebagai pasangan real $(u,v)$, biasa ditulis $u+vi$. Di sini $i=(0,1)$, real $u=(u,0)$; operasi disepakati:
 
-$$(u+vi)+(s+ti)=(u+s)+(v+t)i,$$
-$$(u+vi)(s+ti)=(us-vt)+(ut+vs)i.$$
+```math
+(u+vi)+(s+ti)=(u+s)+(v+t)i,
+```
+
+```math
+(u+vi)(s+ti)=(us-vt)+(ut+vs)i.
+```
 
 Dengan definisi tersebut, $i^2=-1$. Ini sistem formal yang konsisten; bukan klaim ada bilangan real dengan kuadrat negatif. Untuk bilangan kompleks nonnol, $(u+vi)(u-vi)=u^2+v^2>0$, sehingga invers ada: $(u-vi)/(u^2+v^2)$. Karena invers nonnol ada, sifat faktor nol tetap berlaku. 
 
@@ -29503,7 +30246,9 @@ Dengan definisi tersebut, $i^2=-1$. Ini sistem formal yang konsisten; bukan klai
 
 Jika $\Delta<0$, persamaan $(2ax+b)^2=\Delta$ memberi $2ax+b=\pm i\sqrt{-\Delta}$, maka
 
-$$x=\frac{-b\pm i\sqrt{-\Delta}}{2a}.$$
+```math
+x=\frac{-b\pm i\sqrt{-\Delta}}{2a}.
+```
 
 Contoh $x^2-6x+13=0$: $\Delta=36-52=-16$, solusi kompleks $(6\pm4i)/2=3\pm2i$. Cek $(3+2i)^2-6(3+2i)+13=(5+12i)-(18+12i)+13=0$; konjugat sama. **Conjugate** (konjugat) dari Latin *conjugare*, memasangkan, di kompleks berarti $u-vi$ untuk $u+vi$. Jika koefisien real, dua akar kompleks nonreal selalu berpasangan konjugat karena bentuk formula.
 
@@ -30219,7 +30964,9 @@ Sekarang ($t=0$), $P=5050$. Kapan $P=4975$? Persamaan $t^2-20t+75=0=(t-5)(t-15)$
 
 **Velocity** (kecepatan), dari Latin *velocitas*, laju cepat, di sini besaran bertanda. Model ideal tinggi dalam kaki, waktu detik, percepatan gravitasi mendekati $-32$ kaki/detik² dan tanpa hambatan udara:
 
-$$h(t)=h_0+v_0t-16t^2.$$
+```math
+h(t)=h_0+v_0t-16t^2.
+```
 
 Koefisien −16 adalah separuh percepatan dalam unit tersebut, bukan konstanta yang sama untuk meter. Model SI mendekati $-4.9t^2$ dalam meter. 
 
@@ -30267,7 +31014,9 @@ Ambil karton persegi sisi $s$. Potong persegi sisi $k$ dari setiap sudut dan lip
 
 Volume ideal $V=k(s-2k)^2$. Misalkan $k=3$ cm dan target $V=75$ cm³. 
 
-$$3(s-6)^2=75\Longleftrightarrow(s-6)^2=25.$$
+```math
+3(s-6)^2=75\Longleftrightarrow(s-6)^2=25.
+```
 
 Akar $s=6\pm5$, yaitu 11 atau 1. Karena $s>6$, hanya 11 cm. Cek alas $5\times5$, tinggi 3, volume 75. Target 20 cm³ dengan potongan 2 cm memberi $s=4+\sqrt{10}$ cm, menolak $4-\sqrt{10}$ karena alas negatif. Ketebalan material dan lipatan tidak diperhitungkan. Jika target volume 0, tidak ada kotak berukuran positif dengan $k>0,s>2k$.
 
@@ -30275,7 +31024,9 @@ Akar $s=6\pm5$, yaitu 11 atau 1. Karena $s>6$, hanya 11 cm. Cek alas $5\times5$,
 
 Misalkan sebuah model hipotetis konsentrasi suatu penanda inert di udara adalah $A(t)=0.4t^2+0.2t+2.0$ ppm (*parts per million*, bagian per sejuta), $t\ge0$ tahun. Saat ini $A(0)=2.0$ ppm. Untuk $A=5$:
 
-$$0.4t^2+0.2t-3=0,$$
+```math
+0.4t^2+0.2t-3=0,
+```
 
 kalikan 10: $4t^2+2t-30=0$, atau $2t^2+t-15=(2t-5)(t+3)=0$. Waktu positif 2.5 tahun, negatif −3 ditolak. Cek $0.4(6.25)+0.2(2.5)+2=5$. 
 
@@ -30285,7 +31036,9 @@ Untuk target 4, ambil rumus kuadrat pada $2t^2+t-10=0$ dengan akar $(-1+\sqrt{81
 
 Kolam panjang 18 m, lebar 10 m; jalur seragam lebar $w\ge0$ di luar semua sisi. Panjang total $18+2w$, lebar total $10+2w$. Luas jalur adalah luas total **dikurangi kolam**:
 
-$$J=(18+2w)(10+2w)-180=4w^2+56w.$$
+```math
+J=(18+2w)(10+2w)-180=4w^2+56w.
+```
 
 Jika jalur saja 192 m², persamaan $w^2+14w-48=0$, akar $(-14\pm\sqrt{388})/2=-7\pm\sqrt{97}$. Pilih $w=-7+\sqrt{97}\approx2.85$ m; cek luas dengan bentuk eksak. Jika yang diberi luas total 240 m², persamaan berbeda: $(18+2w)(10+2w)=240$, jadi $w^2+14w-15=(w-1)(w+15)=0$. Lebar 1 m; cek total $20\cdot12=240$, jalur 60 m². Jangan menambah 2w sekali saja; setiap dimensi bertambah pada dua ujungnya. 
 
@@ -30295,11 +31048,15 @@ Jika luas jalur negatif, tidak ada lebar nonnegatif yang memenuhi. Jika nol, $w=
 
 Sumber memuat persamaan untuk jarak pusat cakram dan radius kontak model gerhana. Mari turunkan bentuk aljabarnya secara umum tanpa mengklaim prediksi astronomi nyata:
 
-$$(a+bt)^2+(c+dt)^2=(e+ft)^2.$$
+```math
+(a+bt)^2+(c+dt)^2=(e+ft)^2.
+```
 
 Sisi kiri dapat menggambarkan kuadrat jarak relatif dua pusat pada bidang jika koordinatnya affine dalam waktu. Sisi kanan kuadrat jarak ambang; ambang fisik perlu $e+ft\ge0$. Ekspansi memberi
 
-$$(b^2+d^2-f^2)t^2+2(ab+cd-ef)t+(a^2+c^2-e^2)=0.$$
+```math
+(b^2+d^2-f^2)t^2+2(ab+cd-ef)t+(a^2+c^2-e^2)=0.
+```
 
 Bila koefisien utama nonnol, gunakan diskriminan. Jika terdapat dua waktu kontak sah $t_1\le t_2$, selang model $t_2-t_1$ memiliki unit waktu yang sama dengan parameter. Jika satu akar, kontak menyinggung dan selang nol di model sederhana; jika tidak ada akar, tidak ada kontak yang diprediksi. Bila koefisien utama nol, gunakan persamaan linear atau identitas; dua akar tidak dijamin. 
 
@@ -30383,17 +31140,17 @@ Untuk semua model tulis lima langkah, unit, domain dan asumsi. Kelompok latihan:
 
 32. Lebar $w>0$, panjang $4w+1$ cm, luas 410 cm². Cari dimensi.
 
-33. Panjang persegi panjang \frac{1}{3} kali lebar, luas 12 m². Cari panjang dan lebar.
+33. Panjang persegi panjang $\frac{1}{3}$ kali lebar, luas 12 m². Cari panjang dan lebar.
 
-34. Panjang persegi panjang \frac{3}{7} kali lebar, luas 17 m². Cari panjang dan lebar.
+34. Panjang persegi panjang $\frac{3}{7}$ kali lebar, luas 17 m². Cari panjang dan lebar.
 
-35. Panjang persegi panjang \frac{1}{2} kali lebar, luas 22 m². Cari panjang dan lebar.
+35. Panjang persegi panjang $\frac{1}{2}$ kali lebar, luas 22 m². Cari panjang dan lebar.
 
-36. Panjang persegi panjang \frac{1}{9} kali lebar, luas 27 m². Cari panjang dan lebar.
+36. Panjang persegi panjang $\frac{1}{9}$ kali lebar, luas 27 m². Cari panjang dan lebar.
 
-37. Panjang persegi panjang \frac{2}{5} kali lebar, luas 32 m². Cari panjang dan lebar.
+37. Panjang persegi panjang $\frac{2}{5}$ kali lebar, luas 32 m². Cari panjang dan lebar.
 
-38. Panjang persegi panjang \frac{1}{2} kali lebar, luas 37 m². Cari panjang dan lebar.
+38. Panjang persegi panjang $\frac{1}{2}$ kali lebar, luas 37 m². Cari panjang dan lebar.
 
 39. Alas segitiga $2h+3$ cm, luas $22$ cm². Cari tinggi $h$ dan alas.
 
@@ -30873,7 +31630,9 @@ Target 22 dari 25. Soal 2,12,13,14,21 dan 22 harus menjelaskan batas atau alasan
 
 Persamaan $ax^2+bx+c=0$ meminta nilai $x$. Persamaan dua peubah 
 
-$$y=ax^2+bx+c,\quad a\ne0,$$
+```math
+y=ax^2+bx+c,\quad a\ne0,
+```
 
 menetapkan seluruh pasangan $(x,y)$ yang memenuhi relasi. **Graph** (grafik) terkait Yunani *graphein*, menulis atau menggambar. Grafik matematis adalah kumpulan titik, bukan hanya kurva yang tinta atau pikselnya terlihat. **Parabola** dari Yunani *parabolē*, pembandingan atau penerapan; sekarang nama kurva keluarga kuadrat ini. Definisi geometri fokus dan direktriks menyusul di geometri analitik. **Vertex** (titik puncak), dari Latin *vertex*, puncak atau putaran; titik minimum untuk bukaan atas atau maksimum untuk bukaan bawah. **Axis** (sumbu), dari Latin *axis*, poros.
 
@@ -30915,12 +31674,16 @@ Pergeseran fraksi juga sama, misal $x^2+3/2$ memberi puncak $(0,3/2)$, bukan $x=
 
 Dari identitas melengkapkan kuadrat:
 
-$$ax^2+bx+c=a\left(x+\frac b{2a}\right)^2+c-\frac{b^2}{4a}
-=a(x-h)^2+k,$$
+```math
+ax^2+bx+c=a\left(x+\frac b{2a}\right)^2+c-\frac{b^2}{4a}
+=a(x-h)^2+k,
+```
 
 dengan
 
-$$h=-\frac b{2a},\qquad k=c-\frac{b^2}{4a}=-\frac{\Delta}{4a}.$$
+```math
+h=-\frac b{2a},\qquad k=c-\frac{b^2}{4a}=-\frac{\Delta}{4a}.
+```
 
 Bukti: perluas $a(x-h)^2+k=ax^2-2ahx+ah^2+k$, cocokkan $-2ah=b$ dan $ah^2+k=c$.
 
@@ -31364,7 +32127,9 @@ Ringkasan sumber §10.9 menuliskan Parabola sebagai label §10.7; isi yang sesua
 
 Misal $a^4b^6=x^4y^2$. Diminta $a^2$ dengan semua huruf real. Tetapkan $u=a^2\ge0$, maka $u^2b^6=x^4y^2$. Jika $b\ne0$, 
 
-$$u=\sqrt{\frac{x^4y^2}{b^6}}=\frac{x^2|y|}{|b|^3}.$$
+```math
+u=\sqrt{\frac{x^4y^2}{b^6}}=\frac{x^2|y|}{|b|^3}.
+```
 
 Cabang negatif tidak sah sebagai $u=a^2$ kecuali nol. Jika $b=0$, ruas kiri selalu nol; jika $x=0$ atau $y=0$, semua $u\ge0$ sah; selain itu tidak ada. Jika yang diminta $a$, baru selesaikan $a^2=u$ dengan dua tanda atau nol. Ini keluarga latihan sumber 10.450, dengan nilai berbeda dan cabang eksplisit.
 
@@ -32096,7 +32861,9 @@ Contoh $3x-5y+4=0$, diberi $x=-2$. Substitusi $-6-5y+4=0$, jadi $-5y=2$, $y=-2/5
 
 ##### 2.1 Kelompok, pecahan, dan simbol arbitrer
 
-$$\frac34y+\frac25x=1,\quad x=-5.$$
+```math
+\frac34y+\frac25x=1,\quad x=-5.
+```
 
 Maka $\frac34y-2=1$, $\frac34y=3$, $y=4$. Cek $3-2=1$. 
 
@@ -32114,13 +32881,17 @@ Contoh didaktik soal tanpa nilai yang disediakan: „$y-x=2$, jika $x=$ ...” t
 
 Bentuk umum
 
-$$Ax+By=C,$$
+```math
+Ax+By=C,
+```
 
 dengan $A,B,C$ real dan $A,B$ tidak keduanya nol untuk sebuah persamaan linear dua peubah efektif.
 
 Jika $B\ne0$, setiap $r\in\mathbb R$ menghasilkan pasangan
 
-$$(x,y)=\left(r,\frac{C-Ar}{B}\right).$$
+```math
+(x,y)=\left(r,\frac{C-Ar}{B}\right).
+```
 
 Substitusi memberi $Ar+B(C-Ar)/B=C$; sebaliknya setiap solusi memiliki $y$ seperti itu dari operasi ekuivalen. Ini bukti seluruh solusi, bukan sekadar contoh. Jika $A\ne0$, kita juga dapat memakai $y=s$ bebas dan $x=(C-Bs)/A$.
 
@@ -33956,138 +34727,138 @@ Target 22 dari 25, semua butir tentang sumbu, urutan, skala dan data harus benar
 
 #### 1. Dari persamaan menuju garis
 
-Misalkan sebuah kartu memiliki dua tempat kosong, untuk bilangan \(x\) dan \(y\). Aturannya \(2x+y=4\). Bila kita isi \(x=1\), maka \(2+y=4\), sehingga \(y=2\). Kartu \((1,2)\) lulus. Kartu \((1,3)\) gagal karena \(2+3=5\). Kini pindah ke bidang: setiap kartu adalah satu titik. **Grafik** persamaan adalah semua titik yang lulus, dan hanya titik yang lulus.
+Misalkan sebuah kartu memiliki dua tempat kosong, untuk bilangan $x$ dan $y$. Aturannya $2x+y=4$. Bila kita isi $x=1$, maka $2+y=4$, sehingga $y=2$. Kartu $(1,2)$ lulus. Kartu $(1,3)$ gagal karena $2+3=5$. Kini pindah ke bidang: setiap kartu adalah satu titik. **Grafik** persamaan adalah semua titik yang lulus, dan hanya titik yang lulus.
 
-| \(x\) | \(y=4-2x\) | titik |
+| $x$ | $y=4-2x$ | titik |
 |---:|---:|---|
-| -1 | 6 | \((-1,6)\) |
-| 0 | 4 | \((0,4)\) |
-| 1 | 2 | \((1,2)\) |
-| 2 | 0 | \((2,0)\) |
-| 3 | -2 | \((3,-2)\) |
-| 4 | -4 | \((4,-4)\) |
+| -1 | 6 | $(-1,6)$ |
+| 0 | 4 | $(0,4)$ |
+| 1 | 2 | $(1,2)$ |
+| 2 | 0 | $(2,0)$ |
+| 3 | -2 | $(3,-2)$ |
+| 4 | -4 | $(4,-4)$ |
 
-Menggambar enam titik membantu melihat pola. Namun keenam titik bukan seluruh solusi: \((1/2,3)\) juga lulus, demikian pula tak terhingga banyak yang lain. Kita menggambar garis kontinu untuk mewakili himpunan real itu, bukan karena enam titik sudah membuktikan bahwa seluruh titik lain terletak di sana.
+Menggambar enam titik membantu melihat pola. Namun keenam titik bukan seluruh solusi: $(1/2,3)$ juga lulus, demikian pula tak terhingga banyak yang lain. Kita menggambar garis kontinu untuk mewakili himpunan real itu, bukan karena enam titik sudah membuktikan bahwa seluruh titik lain terletak di sana.
 
 **Etimologi.** *Linear* berasal dari Latin *linearis* (berkenaan dengan garis), dari *linea*, garis. *Grafik* berakar pada Yunani *graphein*, menulis atau menggambar. *Koefisien* berkaitan dengan Latin *co-* (bersama) dan *efficere* (menghasilkan): bilangan yang mengalikan peubah. Istilah *general form*, bentuk umum, berarti satu pola penulisan yang menaungi banyak persamaan, bukan bentuk yang selalu paling praktis dihitung.
 
-**Epistemologi.** Menebak pola dari titik adalah pengamatan, sedangkan menyatakan semua solusi berada pada garis membutuhkan alasan umum. Kita memakai fakta geometri bahwa satu garis lurus melalui \(P_0\) dengan arah tetap tak nol dapat ditulis sebagai semua \(P_0+t v\), \(t\in\mathbb R\); geometri mendalam menyusul di Bagian C.
+**Epistemologi.** Menebak pola dari titik adalah pengamatan, sedangkan menyatakan semua solusi berada pada garis membutuhkan alasan umum. Kita memakai fakta geometri bahwa satu garis lurus melalui $P_0$ dengan arah tetap tak nol dapat ditulis sebagai semua $P_0+t v$, $t\in\mathbb R$; geometri mendalam menyusul di Bagian C.
 
 #### 2. Bentuk umum dan pembuktian dua arah
 
 Bentuk umum persamaan linear dua peubah ialah
 
-\[
+```math
 Ax+By=C,\qquad A,B,C\in\mathbb R,\quad (A,B)\ne(0,0).
-\]
+```
 
-Jika \(B\ne0\), pilih titik \(P_0=(0,C/B)\). Jika \(B=0\), tentu \(A\ne0\); pilih \(P_0=(C/A,0)\). Kedua konstruksi memenuhi persamaan. Tulis \(P_0=(x_0,y_0)\). Sekarang ambil setiap real \(t\) dan bentuk titik
+Jika $B\ne0$, pilih titik $P_0=(0,C/B)$. Jika $B=0$, tentu $A\ne0$; pilih $P_0=(C/A,0)$. Kedua konstruksi memenuhi persamaan. Tulis $P_0=(x_0,y_0)$. Sekarang ambil setiap real $t$ dan bentuk titik
 
-\[
+```math
 P(t)=(x_0+Bt,y_0-At).
-\]
+```
 
 Substitusi memberi
 
-\[
+```math
 A(x_0+Bt)+B(y_0-At)=Ax_0+By_0+ABt-BAt=C.
-\]
+```
 
-Jadi setiap titik pada garis dengan arah \((B,-A)\) lulus. Arah itu tak nol. Sebaliknya, jika \(P=(x,y)\) lulus, kurangkan persamaan titik dasar dari persamaannya:
+Jadi setiap titik pada garis dengan arah $(B,-A)$ lulus. Arah itu tak nol. Sebaliknya, jika $P=(x,y)$ lulus, kurangkan persamaan titik dasar dari persamaannya:
 
-\[
+```math
 A(x-x_0)+B(y-y_0)=0.
-\]
+```
 
-Apabila \(B\ne0\), pilih \(t=(x-x_0)/B\). Selisih ordinat harus \(-At\), sehingga \(P=P(t)\). Apabila \(B=0\), selisih absis nol karena \(A\ne0\); pilih \(t=-(y-y_0)/A\). Lagi-lagi \(P=P(t)\). Kedua arah terbukti: solusi → titik garis dan titik garis → solusi.
+Apabila $B\ne0$, pilih $t=(x-x_0)/B$. Selisih ordinat harus $-At$, sehingga $P=P(t)$. Apabila $B=0$, selisih absis nol karena $A\ne0$; pilih $t=-(y-y_0)/A$. Lagi-lagi $P=P(t)$. Kedua arah terbukti: solusi → titik garis dan titik garis → solusi.
 
-Apa yang terjadi jika \(A=B=0\)? Bila \(C=0\), semua pasangan memenuhi \(0=0\); grafiknya seluruh bidang. Bila \(C\ne0\), tidak ada titik yang memenuhi. Kedua benda itu bukan garis. Itulah alasan syarat bentuk umum penting.
+Apa yang terjadi jika $A=B=0$? Bila $C=0$, semua pasangan memenuhi $0=0$; grafiknya seluruh bidang. Bila $C\ne0$, tidak ada titik yang memenuhi. Kedua benda itu bukan garis. Itulah alasan syarat bentuk umum penting.
 
-Menulis \(3(x-2y)=9\) sebagai \(3x-6y=9\) atau membaginya menjadi \(x-2y=3\) tidak mengubah himpunan selama operasi dapat dibalik. Demikian juga \(3y-2x+7=0\) menjadi \(-2x+3y=-7\). Perhatikan tanda konstanta ketika pindah ruas.
+Menulis $3(x-2y)=9$ sebagai $3x-6y=9$ atau membaginya menjadi $x-2y=3$ tidak mengubah himpunan selama operasi dapat dibalik. Demikian juga $3y-2x+7=0$ menjadi $-2x+3y=-7$. Perhatikan tanda konstanta ketika pindah ruas.
 
 #### 3. Intersep dan cara menggambar dengan dua titik
 
-*Intersep* (Inggris *intercept*, dari Latin *intercipere*, memotong atau menyela) adalah titik tempat grafik bertemu sumbu. Intersep-\(x\) berbentuk \((p,0)\), sebab ordinat setiap titik sumbu-\(x\) adalah nol. Intersep-\(y\) berbentuk \((0,q)\).
+*Intersep* (Inggris *intercept*, dari Latin *intercipere*, memotong atau menyela) adalah titik tempat grafik bertemu sumbu. Intersep-$x$ berbentuk $(p,0)$, sebab ordinat setiap titik sumbu-$x$ adalah nol. Intersep-$y$ berbentuk $(0,q)$.
 
-Untuk \(Ax+By=C\), ketika \(A,B\ne0\):
+Untuk $Ax+By=C$, ketika $A,B\ne0$:
 
-\[
+```math
 p=C/A,\qquad q=C/B.
-\]
+```
 
-Rumus itu bukan tebakan. Pada sumbu-\(x\), tetapkan \(y=0\); persamaan menyusut menjadi \(Ax=C\). Pada sumbu-\(y\), tetapkan \(x=0\); persamaan menyusut menjadi \(By=C\). Bila \(C\ne0\), kedua titik berbeda dan menentukan garis.
+Rumus itu bukan tebakan. Pada sumbu-$x$, tetapkan $y=0$; persamaan menyusut menjadi $Ax=C$. Pada sumbu-$y$, tetapkan $x=0$; persamaan menyusut menjadi $By=C$. Bila $C\ne0$, kedua titik berbeda dan menentukan garis.
 
-**Contoh A.** Gambar \(-3x+2y=5\).
+**Contoh A.** Gambar $-3x+2y=5$.
 
-1. Tetapkan \(y=0\): \(-3x=5\), maka \(x=-5/3\).
-2. Tetapkan \(x=0\): \(2y=5\), maka \(y=5/2\).
-3. Plot \((-5/3,0)\) dan \((0,5/2)\). Garis melewati keduanya.
-4. Cek tambahan \(x=1\): \(-3+2y=5\), sehingga \(y=4\). Titik \((1,4)\) harus berada pada garis.
+1. Tetapkan $y=0$: $-3x=5$, maka $x=-5/3$.
+2. Tetapkan $x=0$: $2y=5$, maka $y=5/2$.
+3. Plot $(-5/3,0)$ dan $(0,5/2)$. Garis melewati keduanya.
+4. Cek tambahan $x=1$: $-3+2y=5$, sehingga $y=4$. Titik $(1,4)$ harus berada pada garis.
 
-**Contoh B.** \(5x-4y=10\). Intersep \((2,0)\) dan \((0,-5/2)\). Cek \(x=-2\) memberi \(-10-4y=10\Rightarrow y=-5\). Jangan menaruh titik potong negatif pada sisi kanan atau atas.
+**Contoh B.** $5x-4y=10$. Intersep $(2,0)$ dan $(0,-5/2)$. Cek $x=-2$ memberi $-10-4y=10\Rightarrow y=-5$. Jangan menaruh titik potong negatif pada sisi kanan atau atas.
 
-**Metode intersep gagal menyediakan dua titik berbeda** bila \(C=0\) dan \(A,B\ne0\). Contoh \(2x+3y=0\) memiliki kedua intersep \((0,0)\). Banyak garis melalui titik asal; untuk membedakannya kita perlu titik lain.
+**Metode intersep gagal menyediakan dua titik berbeda** bila $C=0$ dan $A,B\ne0$. Contoh $2x+3y=0$ memiliki kedua intersep $(0,0)$. Banyak garis melalui titik asal; untuk membedakannya kita perlu titik lain.
 
 #### 4. Tabel titik: bebas, tetapi pilih secara cerdas
 
-Untuk \(4x+3y=7\), selesaikan terhadap \(y\):
+Untuk $4x+3y=7$, selesaikan terhadap $y$:
 
-\[
+```math
 y=\frac{7-4x}{3}.
-\]
+```
 
-Kita dapat memilih \(x\) sembarang, misalnya \(0,1,2\). Diperoleh \(7/3,1,-1/3\). Tetapi jika ingin tiga titik berkoordinat bulat, pilih \(x=-2,1,4\): pembilang berturut-turut 15,3,-9 dan ordinat 5,1,-3. Dua titik cukup untuk menentukan garis; titik ketiga memeriksa kesalahan aritmetika atau plotting.
+Kita dapat memilih $x$ sembarang, misalnya $0,1,2$. Diperoleh $7/3,1,-1/3$. Tetapi jika ingin tiga titik berkoordinat bulat, pilih $x=-2,1,4$: pembilang berturut-turut 15,3,-9 dan ordinat 5,1,-3. Dua titik cukup untuk menentukan garis; titik ketiga memeriksa kesalahan aritmetika atau plotting.
 
-Jangan mengira pecahan dilarang. Untuk \(x+4y=9\), pilih \(x=-1,2,5\), sehingga \(y=5/2,7/4,1\). \(7/4=1+3/4\) adalah bilangan campuran \(1\frac34\); titik yang sama dapat ditulis dalam dua bentuk. Skala harus konsisten. Jangan membulatkan \(7/4\) menjadi 2 jika kertas memberi ruang untuk pecahan.
+Jangan mengira pecahan dilarang. Untuk $x+4y=9$, pilih $x=-1,2,5$, sehingga $y=5/2,7/4,1$. $7/4=1+3/4$ adalah bilangan campuran $1\frac34$; titik yang sama dapat ditulis dalam dua bentuk. Skala harus konsisten. Jangan membulatkan $7/4$ menjadi 2 jika kertas memberi ruang untuk pecahan.
 
-Garis \(2x+3y=0\) misalnya dapat digambar lewat \((0,0)\) dan \((3,-2)\); \((-3,2)\) menjadi pemeriksaan. Garis tidak berhenti pada titik yang kita pilih: perpanjang sesuai jendela grafik dengan tanda panah bila diperlukan.
+Garis $2x+3y=0$ misalnya dapat digambar lewat $(0,0)$ dan $(3,-2)$; $(-3,2)$ menjadi pemeriksaan. Garis tidak berhenti pada titik yang kita pilih: perpanjang sesuai jendela grafik dengan tanda panah bila diperlukan.
 
 #### 5. Garis mendatar, tegak, miring, dan yang berimpit dengan sumbu
 
-Jika \(A=0\) dan \(B\ne0\), \(By=C\) menjadi \(y=C/B\). Nilai \(x\) bebas, sehingga tinggi selalu sama. Semua titik ada pada garis **horizontal** (mendatar). Contoh \(-2y=6\) memberi \(y=-3\), dan \((-2,-3),(0,-3),(4,-3)\) lulus. Jika \(C=0\) garisnya tepat sumbu-\(x\), bukan garis yang tidak memiliki intersep-\(x\).
+Jika $A=0$ dan $B\ne0$, $By=C$ menjadi $y=C/B$. Nilai $x$ bebas, sehingga tinggi selalu sama. Semua titik ada pada garis **horizontal** (mendatar). Contoh $-2y=6$ memberi $y=-3$, dan $(-2,-3),(0,-3),(4,-3)$ lulus. Jika $C=0$ garisnya tepat sumbu-$x$, bukan garis yang tidak memiliki intersep-$x$.
 
-Jika \(B=0\) dan \(A\ne0\), \(x=C/A\). Nilai \(y\) bebas, sehingga posisi kiri-kanan tetap. Garis **vertikal**. Contoh \(5x=10\) memberi \(x=2\), dan \((2,-3),(2,0),(2,3)\) lulus. Jika \(C=0\) garisnya tepat sumbu-\(y\).
+Jika $B=0$ dan $A\ne0$, $x=C/A$. Nilai $y$ bebas, sehingga posisi kiri-kanan tetap. Garis **vertikal**. Contoh $5x=10$ memberi $x=2$, dan $(2,-3),(2,0),(2,3)$ lulus. Jika $C=0$ garisnya tepat sumbu-$y$.
 
 *Horizontal* terkait *horizon* (Yunani *horizōn*, pembatas pandangan); *vertikal* terkait Latin *vertex*, titik tertinggi atau arah tegak. Kata ini menjelaskan orientasi gambar, bukan nama peubah.
 
-| Bentuk | Orientasi | Pertemuan sumbu-\(x\) | Pertemuan sumbu-\(y\) |
+| Bentuk | Orientasi | Pertemuan sumbu-$x$ | Pertemuan sumbu-$y$ |
 |---|---|---|---|
-| \(A,B,C\ne0\) | miring | satu | satu berbeda |
-| \(A,B\ne0,C=0\) | miring | asal | asal |
-| \(y=k\ne0\) | mendatar | tidak ada | \((0,k)\) |
-| \(x=k\ne0\) | tegak | \((k,0)\) | tidak ada |
-| \(y=0\) | mendatar | seluruh sumbu-\(x\) | asal |
-| \(x=0\) | tegak | asal | seluruh sumbu-\(y\) |
+| $A,B,C\ne0$ | miring | satu | satu berbeda |
+| $A,B\ne0,C=0$ | miring | asal | asal |
+| $y=k\ne0$ | mendatar | tidak ada | $(0,k)$ |
+| $x=k\ne0$ | tegak | $(k,0)$ | tidak ada |
+| $y=0$ | mendatar | seluruh sumbu-$x$ | asal |
+| $x=0$ | tegak | asal | seluruh sumbu-$y$ |
 
 ![Empat grafik garis yang berbeda dengan intersep dan titik cek.](books/basic-math/assets/linear-graphs.svg)
 
-Gambar adalah ilustrasi dari persamaan di atas dan contoh di bawah. Sumbu horizontal selalu mewakili \(x\); fakta bahwa bentuk \(x=2\) menghasilkan garis vertikal sering terasa aneh. Coba baca persamaan sebagai aturan: semua titik harus berada dua satuan kanan dari sumbu-\(y\), tetapi boleh naik atau turun bebas.
+Gambar adalah ilustrasi dari persamaan di atas dan contoh di bawah. Sumbu horizontal selalu mewakili $x$; fakta bahwa bentuk $x=2$ menghasilkan garis vertikal sering terasa aneh. Coba baca persamaan sebagai aturan: semua titik harus berada dua satuan kanan dari sumbu-$y$, tetapi boleh naik atau turun bebas.
 
-Himpunan seluruh \((a,a)\), \(a\in\mathbb R\), ialah garis \(y=x\): setiap pasangan memiliki koordinat sama, dan setiap titik dengan \(y=x\) dapat ditulis \((x,x)\). Ini contoh membangun grafik dari deskripsi himpunan, bukan dari persamaan yang langsung diberikan.
+Himpunan seluruh $(a,a)$, $a\in\mathbb R$, ialah garis $y=x$: setiap pasangan memiliki koordinat sama, dan setiap titik dengan $y=x$ dapat ditulis $(x,x)$. Ini contoh membangun grafik dari deskripsi himpunan, bukan dari persamaan yang langsung diberikan.
 
 #### 6. Desimal, kalkulator dan pemilihan jendela
 
-Misalkan \(2.40x-3.60y=7.20\). Desimal berhingga ini persis pecahan, bukan otomatis pendekatan. Kalikan seluruh persamaan dengan 100 dan bagi 120: kita memperoleh \(2x-3y=6\). Intersep \((3,0),(0,-2)\).
+Misalkan $2.40x-3.60y=7.20$. Desimal berhingga ini persis pecahan, bukan otomatis pendekatan. Kalikan seluruh persamaan dengan 100 dan bagi 120: kita memperoleh $2x-3y=6$. Intersep $(3,0),(0,-2)$.
 
-Untuk \(4.37x+2.18y=8.61\), intersep eksaknya
+Untuk $4.37x+2.18y=8.61$, intersep eksaknya
 
-\[
+```math
 (861/437,0),\qquad(0,861/218).
-\]
+```
 
-Kalkulator membantu memperoleh \(861/437\approx1.97\) dan \(861/218\approx3.95\), dengan pembulatan perseratus. Gunakan nilai eksak dalam pemeriksaan dan beri simbol \(\approx\) pada nilai pendekatan. Jangan menganggap titik \((1.97,0)\) lulus persis: nilai kiri \(4.37(1.97)=8.6089\), bukan 8.61.
+Kalkulator membantu memperoleh $861/437\approx1.97$ dan $861/218\approx3.95$, dengan pembulatan perseratus. Gunakan nilai eksak dalam pemeriksaan dan beri simbol $\approx$ pada nilai pendekatan. Jangan menganggap titik $(1.97,0)$ lulus persis: nilai kiri $4.37(1.97)=8.6089$, bukan 8.61.
 
-Contoh koefisien lebih besar \(438.25x-721.50y=1931.75\) memberi intersep \(x=193175/43825=7727/1753\approx4.41\), \(y=-193175/72150=-7727/2886\approx-2.68\). Koefisien besar tidak otomatis memerlukan kertas berskala ratusan; lihat kisaran koordinat yang dihasilkan dulu. Jika dua intersep berdekatan, perbesar tampilan atau pilih titik lain. Dalam analisis eksak, titik-titik dari persamaan yang sama harus lulus substitusi; pada grafik fisik ada toleransi visual.
+Contoh koefisien lebih besar $438.25x-721.50y=1931.75$ memberi intersep $x=193175/43825=7727/1753\approx4.41$, $y=-193175/72150=-7727/2886\approx-2.68$. Koefisien besar tidak otomatis memerlukan kertas berskala ratusan; lihat kisaran koordinat yang dihasilkan dulu. Jika dua intersep berdekatan, perbesar tampilan atau pilih titik lain. Dalam analisis eksak, titik-titik dari persamaan yang sama harus lulus substitusi; pada grafik fisik ada toleransi visual.
 
 #### 7. Lima review dan kesalahan yang patut dihindari
 
-- Komutatif penjumlahan: \(8+t=t+8\), urutan operand boleh ditukar; pengurangan tidak memenuhi aturan itu.
-- Mutlak: \(|-7|=7\) karena jarak dari -7 ke nol adalah 7, bukan karena setiap tanda minus boleh dihapus.
-- Produk binomial: \((2x-5)(x+3)=2x^2+x-15\). Distribusikan empat produk.
-- Persamaan bertingkat: \(2[4(x-1)+x]-12=0\Rightarrow10x-20=0\Rightarrow x=2\). Semua operasi dibalik atau dicek.
-- Kuadran: \((-2,5)\) ada di II; titik \((0,5)\) berada pada sumbu, bukan pada kuadran.
+- Komutatif penjumlahan: $8+t=t+8$, urutan operand boleh ditukar; pengurangan tidak memenuhi aturan itu.
+- Mutlak: $|-7|=7$ karena jarak dari -7 ke nol adalah 7, bukan karena setiap tanda minus boleh dihapus.
+- Produk binomial: $(2x-5)(x+3)=2x^2+x-15$. Distribusikan empat produk.
+- Persamaan bertingkat: $2[4(x-1)+x]-12=0\Rightarrow10x-20=0\Rightarrow x=2$. Semua operasi dibalik atau dicek.
+- Kuadran: $(-2,5)$ ada di II; titik $(0,5)$ berada pada sumbu, bukan pada kuadran.
 
-Kesalahan utama: menggunakan dua titik yang sama, membalik peran \(x=0\) dan \(y=0\), menarik garis dari data yang tidak semuanya memenuhi, melupakan kasus koefisien nol, dan menyamakan persamaan garis dengan segmen berujung dua titik. Bila domain dibatasi oleh konteks, grafik dapat benar-benar berupa segmen; dalam bab ini persamaan tak dibatasi, sehingga seluruh garis di bidang real.
+Kesalahan utama: menggunakan dua titik yang sama, membalik peran $x=0$ dan $y=0$, menarik garis dari data yang tidak semuanya memenuhi, melupakan kasus koefisien nol, dan menyamakan persamaan garis dengan segmen berujung dua titik. Bila domain dibatasi oleh konteks, grafik dapat benar-benar berupa segmen; dalam bab ini persamaan tak dibatasi, sehingga seluruh garis di bidang real.
 
 #### 8. Latihan bertingkat (84 soal)
 
@@ -34333,120 +35104,120 @@ Jika grafik terbalik, baca kembali nomor sumbu dan kasus $x=k$ versus $y=k$. Bil
 
 #### 1. Dari bentuk umum ke bentuk kemiringan–intersep
 
-Mulai dari \(Ax+By=C\), dengan \(B\ne0\). Kurangkan \(Ax\) pada kedua ruas, lalu bagi seluruh ruas dengan \(B\).
+Mulai dari $Ax+By=C$, dengan $B\ne0$. Kurangkan $Ax$ pada kedua ruas, lalu bagi seluruh ruas dengan $B$.
 
-\[
+```math
 By=C-Ax,\qquad y=-\frac{A}{B}x+\frac CB.
-\]
+```
 
-Gunakan nama baru \(m=-A/B\), \(b=C/B\), sehingga bentuknya
+Gunakan nama baru $m=-A/B$, $b=C/B$, sehingga bentuknya
 
-\[
+```math
 \boxed{y=mx+b}.
-\]
+```
 
-Di sini \(B\) adalah koefisien persamaan umum, sedangkan \(b\) adalah posisi potong sumbu-\(y\); bukan huruf untuk kuantitas yang sama. Kita menggunakan kapital untuk menghindari kerancuan notasi dalam buku sumber. Bentuk \(y=mx+b\) disebut **slope-intercept form** (bentuk kemiringan–intersep). Jika \(B=0\), langkah membagi itu ilegal; grafik vertikal tetap dalam bentuk \(x=k\).
+Di sini $B$ adalah koefisien persamaan umum, sedangkan $b$ adalah posisi potong sumbu-$y$; bukan huruf untuk kuantitas yang sama. Kita menggunakan kapital untuk menghindari kerancuan notasi dalam buku sumber. Bentuk $y=mx+b$ disebut **slope-intercept form** (bentuk kemiringan–intersep). Jika $B=0$, langkah membagi itu ilegal; grafik vertikal tetap dalam bentuk $x=k$.
 
-Contoh \(5x+4y=12\): \(4y=-5x+12\), kemudian \(y=-5x/4+3\). Jadi \(m=-5/4,b=3\). Jangan membagi satu suku saja. Contoh \(-6x-2y=10\): \(-2y=6x+10\Rightarrow y=-3x-5\). Contoh \(3x-2y=0\): \(y=3x/2+0\). Contoh \(2y=7x-3\) belum dalam bentuk yang dimaksud sampai dibagi menjadi \(y=7x/2-3/2\). \(y+2=4x\) menjadi \(y=4x-2\). \(y=0.6x-1.25\) sudah sesuai; \(m=3/5,b=-5/4\).
+Contoh $5x+4y=12$: $4y=-5x+12$, kemudian $y=-5x/4+3$. Jadi $m=-5/4,b=3$. Jangan membagi satu suku saja. Contoh $-6x-2y=10$: $-2y=6x+10\Rightarrow y=-3x-5$. Contoh $3x-2y=0$: $y=3x/2+0$. Contoh $2y=7x-3$ belum dalam bentuk yang dimaksud sampai dibagi menjadi $y=7x/2-3/2$. $y+2=4x$ menjadi $y=4x-2$. $y=0.6x-1.25$ sudah sesuai; $m=3/5,b=-5/4$.
 
-**Etimologi dan epistemologi.** *Slope* berarti kemiringan atau lereng; berkaitan dengan kata Inggris *slope* yang menunjuk keadaan miring. *Gradien*, dari Latin *gradi* (melangkah), dalam bab ini sinonim kemiringan grafik satu peubah. Huruf \(m\) adalah konvensi; asal khusus penggunaannya tidak perlu diduga-duga. *Intersep* dari Latin *intercipere*, memotong. Pengetahuan tentang kemiringan tidak berasal dari kesan visual belaka; kita mendefinisikannya sebagai rasio selisih terarah, lalu membuktikan konsistensinya untuk setiap pasangan titik pada garis yang sama.
+**Etimologi dan epistemologi.** *Slope* berarti kemiringan atau lereng; berkaitan dengan kata Inggris *slope* yang menunjuk keadaan miring. *Gradien*, dari Latin *gradi* (melangkah), dalam bab ini sinonim kemiringan grafik satu peubah. Huruf $m$ adalah konvensi; asal khusus penggunaannya tidak perlu diduga-duga. *Intersep* dari Latin *intercipere*, memotong. Pengetahuan tentang kemiringan tidak berasal dari kesan visual belaka; kita mendefinisikannya sebagai rasio selisih terarah, lalu membuktikan konsistensinya untuk setiap pasangan titik pada garis yang sama.
 
 #### 2. Makna kedua bilangan: mulai dari titik, lalu bergerak
 
-Masukkan \(x=0\) ke \(y=mx+b\). Kita memperoleh \(y=b\); jadi **titik** intersep ialah \((0,b)\), sedangkan **nilai** intersep ialah \(b\). Keduanya sering disebut intersep tetapi tipe objeknya berbeda.
+Masukkan $x=0$ ke $y=mx+b$. Kita memperoleh $y=b$; jadi **titik** intersep ialah $(0,b)$, sedangkan **nilai** intersep ialah $b$. Keduanya sering disebut intersep tetapi tipe objeknya berbeda.
 
-Pilih \(x=t\), sehingga \(y=mt+b\). Jika \(x\) dinaikkan satu satuan, \(x'=t+1\), maka
+Pilih $x=t$, sehingga $y=mt+b$. Jika $x$ dinaikkan satu satuan, $x'=t+1$, maka
 
-\[
+```math
 y'=m(t+1)+b=mt+b+m=y+m.
-\]
+```
 
-Jadi \(m\) adalah perubahan pada \(y\) untuk satu kenaikan \(x\). Untuk langkah \(h\) berapa pun, \(y(t+h)-y(t)=mh\). Jika \(m=4\), pergi satu ke kanan berarti empat ke atas. Jika \(m=-2/3\), pergi tiga ke kanan berarti dua ke bawah. \(m=0\) berarti tidak berubah, bukan tidak memiliki slope. Satuan kemiringan adalah satuan \(y\) per satuan \(x\); untuk waktu dan jarak, misalnya meter per detik. Angka sebesar 2 tidak sendiri mengatakan bahwa lereng fisik curam sampai skala dan satuannya jelas.
+Jadi $m$ adalah perubahan pada $y$ untuk satu kenaikan $x$. Untuk langkah $h$ berapa pun, $y(t+h)-y(t)=mh$. Jika $m=4$, pergi satu ke kanan berarti empat ke atas. Jika $m=-2/3$, pergi tiga ke kanan berarti dua ke bawah. $m=0$ berarti tidak berubah, bukan tidak memiliki slope. Satuan kemiringan adalah satuan $y$ per satuan $x$; untuk waktu dan jarak, misalnya meter per detik. Angka sebesar 2 tidak sendiri mengatakan bahwa lereng fisik curam sampai skala dan satuannya jelas.
 
-Bandingkan \(y=x+1\) dan \(y=4x+1\). Sesudah bergerak satu unit ke kanan dari \((0,1)\), kita mencapai \((1,2)\) dan \((1,5)\); yang kedua berubah lebih besar. Bandingkan \(m=-3\) dengan \(m=1/2\): nilai pertama lebih kecil sebagai bilangan, tetapi \(|-3|> |1/2|\), sehingga lebih curam pada skala sumbu yang sama. Tanda menunjukkan arah, magnitudo menunjukkan besarnya perubahan. Bila skala layar diubah, kemiringan matematis tidak berubah meskipun tampak lebih landai.
+Bandingkan $y=x+1$ dan $y=4x+1$. Sesudah bergerak satu unit ke kanan dari $(0,1)$, kita mencapai $(1,2)$ dan $(1,5)$; yang kedua berubah lebih besar. Bandingkan $m=-3$ dengan $m=1/2$: nilai pertama lebih kecil sebagai bilangan, tetapi $|-3|> |1/2|$, sehingga lebih curam pada skala sumbu yang sama. Tanda menunjukkan arah, magnitudo menunjukkan besarnya perubahan. Bila skala layar diubah, kemiringan matematis tidak berubah meskipun tampak lebih landai.
 
-| \(x\) | \(y=2x-1\) | \(y=-2x+1\) | \(y=3\) |
+| $x$ | $y=2x-1$ | $y=-2x+1$ | $y=3$ |
 |---:|---:|---:|---:|
 | -1 | -3 | 3 | 3 |
 | 0 | -1 | 1 | 3 |
 | 1 | 1 | -1 | 3 |
 | 2 | 3 | -3 | 3 |
 
-Tidak semua fungsi berubah dengan rasio sama. Untuk \(y=x^2\), perubahan dari 0 ke 1 ialah 1, tetapi dari 1 ke 2 ialah 3. Kita tidak boleh menggunakan satu \(m\) permanen dari dua titik dan mengklaim kurva tersebut garis.
+Tidak semua fungsi berubah dengan rasio sama. Untuk $y=x^2$, perubahan dari 0 ke 1 ialah 1, tetapi dari 1 ke 2 ialah 3. Kita tidak boleh menggunakan satu $m$ permanen dari dua titik dan mengklaim kurva tersebut garis.
 
 #### 3. Rumus slope dari dua titik dan pembuktian
 
-**Subskrip** (Latin *sub*, di bawah, dan *scribere*, menulis) adalah indeks kecil, misalnya angka 1 dalam \(x_1\), untuk membedakan peubah atau objek; bukan perkalian. Pilih dua titik berbeda \(P=(x_1,y_1)\), \(Q=(x_2,y_2)\). Selisih \(\Delta x=x_2-x_1\), \(\Delta y=y_2-y_1\); huruf Yunani delta besar \(\Delta\) dipakai sebagai tanda perubahan. Perubahan itu terarah, dapat positif, negatif atau nol.
+**Subskrip** (Latin *sub*, di bawah, dan *scribere*, menulis) adalah indeks kecil, misalnya angka 1 dalam $x_1$, untuk membedakan peubah atau objek; bukan perkalian. Pilih dua titik berbeda $P=(x_1,y_1)$, $Q=(x_2,y_2)$. Selisih $\Delta x=x_2-x_1$, $\Delta y=y_2-y_1$; huruf Yunani delta besar $\Delta$ dipakai sebagai tanda perubahan. Perubahan itu terarah, dapat positif, negatif atau nol.
 
-Bila \(x_2\ne x_1\),
+Bila $x_2\ne x_1$,
 
-\[
+```math
 \boxed{m=\frac{y_2-y_1}{x_2-x_1}}.
-\]
+```
 
-Ini konsisten karena pada garis nonvertikal keduanya memenuhi \(y_1=mx_1+b\), \(y_2=mx_2+b\). Kurangkan: \(y_2-y_1=m(x_2-x_1)\). Bagi dengan selisih tak nol. Menukar urutan kedua titik mengalikan pembilang dan penyebut dengan -1; hasil sama. Menukar satu saja membalik tanda, kecuali hasil nol.
+Ini konsisten karena pada garis nonvertikal keduanya memenuhi $y_1=mx_1+b$, $y_2=mx_2+b$. Kurangkan: $y_2-y_1=m(x_2-x_1)$. Bagi dengan selisih tak nol. Menukar urutan kedua titik mengalikan pembilang dan penyebut dengan -1; hasil sama. Menukar satu saja membalik tanda, kecuali hasil nol.
 
-Contoh \(P=(-3,4), Q=(1,-2)\): \(\Delta x=1-(-3)=4\), \(\Delta y=-2-4=-6\). \(m=-6/4=-3/2\). Jika dibalik, \((4-(-2))/(-3-1)=6/(-4)=-3/2\). Contoh \(P=(2,5),Q=(-4,2)\): \(\Delta x=-6,\Delta y=-3\); keduanya turun saat bergerak ke kiri, namun slope positif \(1/2\). Contoh pecahan \(P=(1/2,3/4),Q=(5/2,-1/4)\): \(\Delta x=2\), \(\Delta y=-1\), \(m=-1/2\).
+Contoh $P=(-3,4), Q=(1,-2)$: $\Delta x=1-(-3)=4$, $\Delta y=-2-4=-6$. $m=-6/4=-3/2$. Jika dibalik, $(4-(-2))/(-3-1)=6/(-4)=-3/2$. Contoh $P=(2,5),Q=(-4,2)$: $\Delta x=-6,\Delta y=-3$; keduanya turun saat bergerak ke kiri, namun slope positif $1/2$. Contoh pecahan $P=(1/2,3/4),Q=(5/2,-1/4)$: $\Delta x=2$, $\Delta y=-1$, $m=-1/2$.
 
-Contoh \(P=(1,4),Q=(6,4)\): \(m=0/5=0\), garis horizontal. Contoh \(P=(-2,4),Q=(-2,-5)\): \(\Delta x=0,\Delta y=-9\); pembagian tak terdefinisi, garis vertikal. Dua titik yang identik menghasilkan \(0/0\); selain tak terdefinisi, informasi hanya satu titik sehingga tidak menentukan garis. Mengatakan slope garis vertikal "tak hingga" bukan nilai slope real. Tidak ada \(m\in\mathbb R\) yang cocok.
+Contoh $P=(1,4),Q=(6,4)$: $m=0/5=0$, garis horizontal. Contoh $P=(-2,4),Q=(-2,-5)$: $\Delta x=0,\Delta y=-9$; pembagian tak terdefinisi, garis vertikal. Dua titik yang identik menghasilkan $0/0$; selain tak terdefinisi, informasi hanya satu titik sehingga tidak menentukan garis. Mengatakan slope garis vertikal "tak hingga" bukan nilai slope real. Tidak ada $m\in\mathbb R$ yang cocok.
 
 #### 4. Garis sejajar, berimpit dan berpotongan
 
-*Paralel*, dari Yunani *parallēlos*, berada di samping satu sama lain. Garis sejajar yang berbeda tidak bertemu di bidang Euclid. Untuk garis nonvertikal \(y=m_1x+b_1\) dan \(y=m_2x+b_2\), titik pertemuan harus memiliki ordinat yang sama:
+*Paralel*, dari Yunani *parallēlos*, berada di samping satu sama lain. Garis sejajar yang berbeda tidak bertemu di bidang Euclid. Untuk garis nonvertikal $y=m_1x+b_1$ dan $y=m_2x+b_2$, titik pertemuan harus memiliki ordinat yang sama:
 
-\[
+```math
 (m_1-m_2)x=b_2-b_1.
-\]
+```
 
-- Jika \(m_1\ne m_2\), terdapat tepat satu \(x\) dan satu \(y\). Garis berpotongan.
-- Jika \(m_1=m_2\) tetapi \(b_1\ne b_2\), persamaan menghasilkan \(0=\) bilangan tak nol. Dua garis berbeda sejajar.
-- Jika \(m_1=m_2,b_1=b_2\), kedua persamaan menyatakan garis yang sama (berimpit); semua titiknya sama, bukan sejajar berbeda.
-- Dua garis vertikal \(x=k_1,x=k_2\) berbeda sejajar ketika konstanta berbeda; jika sama, berimpit. Garis vertikal dan nonvertikal selalu bertemu tepat di \((k,mk+b)\).
+- Jika $m_1\ne m_2$, terdapat tepat satu $x$ dan satu $y$. Garis berpotongan.
+- Jika $m_1=m_2$ tetapi $b_1\ne b_2$, persamaan menghasilkan $0=$ bilangan tak nol. Dua garis berbeda sejajar.
+- Jika $m_1=m_2,b_1=b_2$, kedua persamaan menyatakan garis yang sama (berimpit); semua titiknya sama, bukan sejajar berbeda.
+- Dua garis vertikal $x=k_1,x=k_2$ berbeda sejajar ketika konstanta berbeda; jika sama, berimpit. Garis vertikal dan nonvertikal selalu bertemu tepat di $(k,mk+b)$.
 
-Contoh \(y=3x+2\) dan \(y=3x-4\) berbeda sejajar. \(y=3x+2\) dan \(y=-x+6\) bertemu ketika \(4x=4\), yakni \((1,5)\). Sumber menyatakan garis sejajar mempunyai slope sama; di sini syarat nonvertikal dan garis berbeda dinyatakan eksplisit untuk menghindari salah klasifikasi.
+Contoh $y=3x+2$ dan $y=3x-4$ berbeda sejajar. $y=3x+2$ dan $y=-x+6$ bertemu ketika $4x=4$, yakni $(1,5)$. Sumber menyatakan garis sejajar mempunyai slope sama; di sini syarat nonvertikal dan garis berbeda dinyatakan eksplisit untuk menghindari salah klasifikasi.
 
 #### 5. Menggambar lewat intersep dan langkah
 
-Untuk \(y=mx+b\), jika \(m=p/q\) dengan \(q\ne0\), dari \((0,b)\) kita dapat langsung menuju \((q,b+p)\). Pembuktiannya: pada \(x=q\), \(y=(p/q)q+b=p+b\). Kita bisa juga menuju \((-q,b-p)\), karena rasio \((-p)/(-q)=p/q\). Tidak perlu menghitung intersep-\(x\) jika metode ini lebih praktis.
+Untuk $y=mx+b$, jika $m=p/q$ dengan $q\ne0$, dari $(0,b)$ kita dapat langsung menuju $(q,b+p)$. Pembuktiannya: pada $x=q$, $y=(p/q)q+b=p+b$. Kita bisa juga menuju $(-q,b-p)$, karena rasio $(-p)/(-q)=p/q$. Tidak perlu menghitung intersep-$x$ jika metode ini lebih praktis.
 
-1. Plot titik potong-\(y\), \((0,b)\).
-2. Tulis slope sebagai rasio terarah. Biasanya pilih \(q>0\).
-3. Bergerak \(p\) vertikal (negatif berarti turun) dan \(q\) horizontal (positif berarti kanan); urutan gerakan tidak berpengaruh terhadap posisi akhir. Titik siku dalam langkah adalah alat bantu, belum tentu di garis.
+1. Plot titik potong-$y$, $(0,b)$.
+2. Tulis slope sebagai rasio terarah. Biasanya pilih $q>0$.
+3. Bergerak $p$ vertikal (negatif berarti turun) dan $q$ horizontal (positif berarti kanan); urutan gerakan tidak berpengaruh terhadap posisi akhir. Titik siku dalam langkah adalah alat bantu, belum tentu di garis.
 4. Plot titik akhir, lalu tarik garis melalui kedua titik berbeda.
 5. Uji titik lain, misalnya gerak yang berlawanan. Tampilkan garis menerus.
 
 ![Empat contoh langkah vertikal dan horizontal dengan tanda dan intersep.](books/basic-math/assets/slope-steps.svg)
 
-**Contoh 1:** \(y=3x/5-2\). Mulai \((0,-2)\). Naik 3, kanan 5 → \((5,1)\). Sebaliknya turun 3 dan kiri 5 → \((-5,-5)\). Rasio tetap \(3/5\). Untuk satu langkah kanan, naik \(3/5\).
+**Contoh 1:** $y=3x/5-2$. Mulai $(0,-2)$. Naik 3, kanan 5 → $(5,1)$. Sebaliknya turun 3 dan kiri 5 → $(-5,-5)$. Rasio tetap $3/5$. Untuk satu langkah kanan, naik $3/5$.
 
-**Contoh 2:** \(y=-2x/3+5/2\). Mulai \((0,5/2)\), turun 2, kanan 3 → \((3,1/2)\). Atau naik 2, kiri 3 → \((-3,9/2)\). Intersep pecahan sah dan skala perlu memuat setengah satuan.
+**Contoh 2:** $y=-2x/3+5/2$. Mulai $(0,5/2)$, turun 2, kanan 3 → $(3,1/2)$. Atau naik 2, kiri 3 → $(-3,9/2)$. Intersep pecahan sah dan skala perlu memuat setengah satuan.
 
-**Contoh 3:** \(y=-4x\). Mulai di asal, tulis \(-4=-4/1\). Turun 4, kanan 1 → \((1,-4)\); atau naik 4, kiri 1 → \((-1,4)\). Garis \(y=x\) naik satu untuk satu ke kanan; \(y=-x\) turun satu untuk satu ke kanan.
+**Contoh 3:** $y=-4x$. Mulai di asal, tulis $-4=-4/1$. Turun 4, kanan 1 → $(1,-4)$; atau naik 4, kiri 1 → $(-1,4)$. Garis $y=x$ naik satu untuk satu ke kanan; $y=-x$ turun satu untuk satu ke kanan.
 
-**Contoh 4:** \(y=2\). Tulis \(m=0/1\). Dari \((0,2)\), gerak horizontal saja hingga \((1,2)\). Untuk \(x=2\) metode tidak berlaku; tarik garis tegak melalui \((2,0),(2,1)\).
+**Contoh 4:** $y=2$. Tulis $m=0/1$. Dari $(0,2)$, gerak horizontal saja hingga $(1,2)$. Untuk $x=2$ metode tidak berlaku; tarik garis tegak melalui $(2,0),(2,1)$.
 
-**Contoh 5:** \(4x+6y=-12\). Ubah ke \(y=-2x/3-2\). Mulai \((0,-2)\), turun 2 dan kanan 3 → \((3,-4)\). Cek \(4(3)+6(-4)=-12\). Jika garis tidak muat, gunakan \(\Delta x=-3,\Delta y=2\); titik ketiga \((-3,0)\). Hal yang sama dapat dikerjakan lewat dua intersep, tetapi pada garis melalui asal intersep saja tidak cukup.
+**Contoh 5:** $4x+6y=-12$. Ubah ke $y=-2x/3-2$. Mulai $(0,-2)$, turun 2 dan kanan 3 → $(3,-4)$. Cek $4(3)+6(-4)=-12$. Jika garis tidak muat, gunakan $\Delta x=-3,\Delta y=2$; titik ketiga $(-3,0)$. Hal yang sama dapat dikerjakan lewat dua intersep, tetapi pada garis melalui asal intersep saja tidak cukup.
 
-Jika \(m\) real irasional, prinsip \(y(t+h)-y(t)=mh\) masih berlaku. Ambil \(h=1\), misalnya \(y=\sqrt2x+1\): titik \((0,1),(1,1+\sqrt2)\). Gambarkan pendekatannya sambil menyimpan bentuk eksak dalam hitungan. Metode langkah bilangan bulat hanya nyaman bagi slope rasional.
+Jika $m$ real irasional, prinsip $y(t+h)-y(t)=mh$ masih berlaku. Ambil $h=1$, misalnya $y=\sqrt2x+1$: titik $(0,1),(1,1+\sqrt2)$. Gambarkan pendekatannya sambil menyimpan bentuk eksak dalam hitungan. Metode langkah bilangan bulat hanya nyaman bagi slope rasional.
 
 #### 6. Kalkulator: selisih kecil dan pembulatan
 
-Hitung \(m,b\) pada \(4.75x-12.40y=3.16\). \(m=475/1240=95/248\approx0.38\), \(b=-316/1240=-79/310\approx-0.25\). Jangan membulatkan koefisien sebelum pembagian karena dapat mengubah hasil.
+Hitung $m,b$ pada $4.75x-12.40y=3.16$. $m=475/1240=95/248\approx0.38$, $b=-316/1240=-79/310\approx-0.25$. Jangan membulatkan koefisien sebelum pembagian karena dapat mengubah hasil.
 
-Dua titik \((0.004,-0.008)\), \((-0.002,0.001)\) memiliki \(\Delta y=0.009\), \(\Delta x=-0.006\), \(m=-1.5\). Titik \((12.43,8.75)\), \((12.43,9.21)\) adalah contoh garis vertikal, bukan slope numerik hasil error kalkulator. Titik \((12.43,8.75)\), \((99.4,8.75)\) adalah contoh horizontal, slope 0. Selisih yang sangat kecil tetap bukan nol jika data eksak berbeda; dalam pengukuran nyata, keterbatasan presisi perlu dilaporkan.
+Dua titik $(0.004,-0.008)$, $(-0.002,0.001)$ memiliki $\Delta y=0.009$, $\Delta x=-0.006$, $m=-1.5$. Titik $(12.43,8.75)$, $(12.43,9.21)$ adalah contoh garis vertikal, bukan slope numerik hasil error kalkulator. Titik $(12.43,8.75)$, $(99.4,8.75)$ adalah contoh horizontal, slope 0. Selisih yang sangat kecil tetap bukan nol jika data eksak berbeda; dalam pengukuran nyata, keterbatasan presisi perlu dilaporkan.
 
 #### 7. Sepuluh review dan koreksi konsep
 
-- Pangkat nol \((x^2y^3)^0=1\) jika \(xy\ne0\); pada dasar nol tidak diberi nilai oleh aturan ini.
-- Persamaan \(4x-3(5-x)-2(x-1)+8=0\) memberi \(5x-5=0\Rightarrow x=1\).
-- Kalimat "tiga kali suatu bilangan, dibagi empat, lalu dikurangi enam, hasil nol" menjadi \(3n/4-6=0\), jadi \(n=8\).
-- Substitusi \(-2y+9=x+1\) ketika \(x=-4\): \(-2y+9=-3\Rightarrow y=6\).
-- Grafik \(2x+y=6\) lewat \((3,0),(0,6)\).
-- Pertidaksamaan \(3-5x\ge x-9\): \(12\ge6x\Rightarrow x\le2\). Titik 2 termasuk.
-- Grafik satu peubah \(y+4>1\) pada garis bilangan \(y>-3\), titik -3 terbuka, arsiran kanan; jika domain justru bidang dua peubah, arsiran berupa setengah bidang, pembahasan di §7.8.
-- Grafik \(y=-4\) adalah garis horizontal, bukan titik tunggal.
-- \(-5y-2x=15\Rightarrow y=-2x/5-3\), slope \(-2/5\), intersep \((0,-3)\).
-- Titik \((-2,3),(2,-5)\) memberi \(-8/4=-2\).
+- Pangkat nol $(x^2y^3)^0=1$ jika $xy\ne0$; pada dasar nol tidak diberi nilai oleh aturan ini.
+- Persamaan $4x-3(5-x)-2(x-1)+8=0$ memberi $5x-5=0\Rightarrow x=1$.
+- Kalimat "tiga kali suatu bilangan, dibagi empat, lalu dikurangi enam, hasil nol" menjadi $3n/4-6=0$, jadi $n=8$.
+- Substitusi $-2y+9=x+1$ ketika $x=-4$: $-2y+9=-3\Rightarrow y=6$.
+- Grafik $2x+y=6$ lewat $(3,0),(0,6)$.
+- Pertidaksamaan $3-5x\ge x-9$: $12\ge6x\Rightarrow x\le2$. Titik 2 termasuk.
+- Grafik satu peubah $y+4>1$ pada garis bilangan $y>-3$, titik -3 terbuka, arsiran kanan; jika domain justru bidang dua peubah, arsiran berupa setengah bidang, pembahasan di §7.8.
+- Grafik $y=-4$ adalah garis horizontal, bukan titik tunggal.
+- $-5y-2x=15\Rightarrow y=-2x/5-3$, slope $-2/5$, intersep $(0,-3)$.
+- Titik $(-2,3),(2,-5)$ memberi $-8/4=-2$.
 
 #### 8. Latihan bertingkat (123 soal)
 
@@ -34770,62 +35541,62 @@ Jika tertukar pembilang/penyebut, tulis Δy dan Δx terlebih dahulu. Jika salah 
 
 #### 1. Informasi apa yang menentukan garis?
 
-Satu titik saja tidak cukup. Melalui \((2,3)\), kita bisa menggambar mendatar \(y=3\), tegak \(x=2\), atau miring \(y=x+1\). Tetapi titik dan kemiringan real menentukan satu garis, demikian pula dua titik berbeda. Bila garis vertikal diketahui, satu koordinat \(x\) cukup.
+Satu titik saja tidak cukup. Melalui $(2,3)$, kita bisa menggambar mendatar $y=3$, tegak $x=2$, atau miring $y=x+1$. Tetapi titik dan kemiringan real menentukan satu garis, demikian pula dua titik berbeda. Bila garis vertikal diketahui, satu koordinat $x$ cukup.
 
-*Point-slope form* berarti bentuk titik–kemiringan: *point* adalah titik dan *slope* kemiringan. *Parameter* berakar dari Yunani *para* (di samping) dan *metron* (ukuran); di sini bilangan tetap yang menentukan anggota keluarga garis. Kita tidak harus menemukan persamaan lewat coba-coba. Dalam keluarga \(y=mx+b\), jika \(m\) dan titik \(P=(x_0,y_0)\) diketahui, substitusi memberi \(y_0=mx_0+b\). Isolasi \(b=y_0-mx_0\), sehingga
+*Point-slope form* berarti bentuk titik–kemiringan: *point* adalah titik dan *slope* kemiringan. *Parameter* berakar dari Yunani *para* (di samping) dan *metron* (ukuran); di sini bilangan tetap yang menentukan anggota keluarga garis. Kita tidak harus menemukan persamaan lewat coba-coba. Dalam keluarga $y=mx+b$, jika $m$ dan titik $P=(x_0,y_0)$ diketahui, substitusi memberi $y_0=mx_0+b$. Isolasi $b=y_0-mx_0$, sehingga
 
-\[
+```math
 y=mx+y_0-mx_0,\qquad
 \boxed{y-y_0=m(x-x_0)}.
-\]
+```
 
-Bukti alternatif: untuk titik lain dengan \(x\ne x_0\), rasio \((y-y_0)/(x-x_0)=m\); kalikan \(x-x_0\). Tetapi rasio itu sendiri tidak terdefinisi di \(x=x_0\). Persamaan hasil, dibuktikan oleh substitusi awal, tetap berlaku pada titik dasar, karena \(0=0\). Jangan memakai pembatalan dengan nol untuk membenarkan kasus ini.
+Bukti alternatif: untuk titik lain dengan $x\ne x_0$, rasio $(y-y_0)/(x-x_0)=m$; kalikan $x-x_0$. Tetapi rasio itu sendiri tidak terdefinisi di $x=x_0$. Persamaan hasil, dibuktikan oleh substitusi awal, tetap berlaku pada titik dasar, karena $0=0$. Jangan memakai pembatalan dengan nol untuk membenarkan kasus ini.
 
-Secara epistemologis, sebuah jawaban persamaan harus menjamin semua informasi awal, bukan hanya terlihat sesuai. Kita uji slope dan substitusi titik yang diketahui, kemudian memakai alasan keunikan: intersep \(b\) telah dipaksa oleh kondisi tersebut. Setiap kelipatan tak nol dari bentuk umum menyatakan garis sama, sehingga persamaan berbeda secara tulisan belum tentu objek berbeda.
+Secara epistemologis, sebuah jawaban persamaan harus menjamin semua informasi awal, bukan hanya terlihat sesuai. Kita uji slope dan substitusi titik yang diketahui, kemudian memakai alasan keunikan: intersep $b$ telah dipaksa oleh kondisi tersebut. Setiap kelipatan tak nol dari bentuk umum menyatakan garis sama, sehingga persamaan berbeda secara tulisan belum tentu objek berbeda.
 
 #### 2. Dari kemiringan dan satu titik
 
-**Intersep langsung.** \(m=7/3\), intersep \((0,-5)\) berarti \(y=7x/3-5\). Verifikasi \(x=0\) → \(-5\).
+**Intersep langsung.** $m=7/3$, intersep $(0,-5)$ berarti $y=7x/3-5$. Verifikasi $x=0$ → $-5$.
 
-**Titik biasa.** \(m=-3/2\), \(P=(4,1)\). Tulis \(y-1=-3(x-4)/2\), kalikan dan tambah 1:
+**Titik biasa.** $m=-3/2$, $P=(4,1)$. Tulis $y-1=-3(x-4)/2$, kalikan dan tambah 1:
 
-\[
+```math
 y=-3x/2+7.
-\]
+```
 
-Cek: \(-3(4)/2+7=-6+7=1\). Jika diinginkan bentuk umum dengan koefisien integer, \(3x+2y=14\).
+Cek: $-3(4)/2+7=-6+7=1$. Jika diinginkan bentuk umum dengan koefisien integer, $3x+2y=14$.
 
-**Tanda negatif di koordinat.** \(m=5\), \(P=(-2,-3)\). Tulis \(y-(-3)=5(x-(-2))\), sehingga \(y+3=5x+10\) dan \(y=5x+7\). Jangan mengubah dua tanda minus menjadi dua kali negatif; kurangi bilangan negatif sama dengan tambah.
+**Tanda negatif di koordinat.** $m=5$, $P=(-2,-3)$. Tulis $y-(-3)=5(x-(-2))$, sehingga $y+3=5x+10$ dan $y=5x+7$. Jangan mengubah dua tanda minus menjadi dua kali negatif; kurangi bilangan negatif sama dengan tambah.
 
-**Intersep yang tersembunyi.** \(m=-4\), titik \((0,6)\). Bentuk titik–kemiringan \(y-6=-4(x-0)\) memberi \(y=-4x+6\); langsung dari bentuk slope-intercept hasil sama.
+**Intersep yang tersembunyi.** $m=-4$, titik $(0,6)$. Bentuk titik–kemiringan $y-6=-4(x-0)$ memberi $y=-4x+6$; langsung dari bentuk slope-intercept hasil sama.
 
-**Horizontal dan vertikal.** \(m=0,P=(8,-2)\) menghasilkan \(y+2=0(x-8)\Rightarrow y=-2\). Garis vertikal melalui \((8,-2)\) justru \(x=8\), tidak memiliki slope real. Kedua garis berbeda dan berpotongan di titik tersebut.
+**Horizontal dan vertikal.** $m=0,P=(8,-2)$ menghasilkan $y+2=0(x-8)\Rightarrow y=-2$. Garis vertikal melalui $(8,-2)$ justru $x=8$, tidak memiliki slope real. Kedua garis berbeda dan berpotongan di titik tersebut.
 
 #### 3. Dua titik, dua cara, dan kasus khusus
 
-Ambil \(P=(-2,5)\), \(Q=(4,-1)\). Hitung
+Ambil $P=(-2,5)$, $Q=(4,-1)$. Hitung
 
-\[
+```math
 m=\frac{-1-5}{4-(-2)}=-1.
-\]
+```
 
-Dengan titik pertama, \(y-5=-(x+2)\Rightarrow y=-x+3\). Dengan titik kedua, \(y+1=-(x-4)\Rightarrow y=-x+3\). Mengapa sama? Karena kedua titik berada pada garis yang sama dan keduanya memberi intersep \(y_i-mx_i\) identik. Cek substitusi: \(5=2+3\), \(-1=-4+3\).
+Dengan titik pertama, $y-5=-(x+2)\Rightarrow y=-x+3$. Dengan titik kedua, $y+1=-(x-4)\Rightarrow y=-x+3$. Mengapa sama? Karena kedua titik berada pada garis yang sama dan keduanya memberi intersep $y_i-mx_i$ identik. Cek substitusi: $5=2+3$, $-1=-4+3$.
 
-Untuk \(P=(0,0)\), \(Q=(5,2)\), \(m=2/5,b=0\), maka \(y=2x/5\). Untuk \(P=(1,-4),Q=(3,2)\), \(m=3,b=-7\), maka \(y=3x-7\). Untuk \(P=(1/2,3/2),Q=(5/2,1/2)\), \(m=-1/2,b=7/4\), maka \(y=-x/2+7/4\).
+Untuk $P=(0,0)$, $Q=(5,2)$, $m=2/5,b=0$, maka $y=2x/5$. Untuk $P=(1,-4),Q=(3,2)$, $m=3,b=-7$, maka $y=3x-7$. Untuk $P=(1/2,3/2),Q=(5/2,1/2)$, $m=-1/2,b=7/4$, maka $y=-x/2+7/4$.
 
-Jika kedua ordinat sama, garis horizontal; jika kedua absis sama dan ordinat berbeda, garis vertikal; jika kedua koordinat sama, data tidak cukup. Contoh \((-3,1),(-3,8)\) menghasilkan \(x=-3\). Contoh \((5,-2),(-4,-2)\) menghasilkan \(y=-2\). Dua titik identik bukan dua informasi independen.
+Jika kedua ordinat sama, garis horizontal; jika kedua absis sama dan ordinat berbeda, garis vertikal; jika kedua koordinat sama, data tidak cukup. Contoh $(-3,1),(-3,8)$ menghasilkan $x=-3$. Contoh $(5,-2),(-4,-2)$ menghasilkan $y=-2$. Dua titik identik bukan dua informasi independen.
 
 Bentuk umum yang juga berlaku untuk garis vertikal diperoleh tanpa membagi:
 
-\[
+```math
 (y-y_1)(x_2-x_1)=(x-x_1)(y_2-y_1).
-\]
+```
 
-Jika \(\Delta x\ne0\), bagi untuk mendapatkan bentuk titik–slope; jika \(\Delta x=0,\Delta y\ne0\), hasil langsung \(x=x_1\). Jika dua titik identik, persamaan menjadi \(0=0\): bukan satu garis. Ini merupakan cara aman dalam implementasi yang harus menangani orientasi apa pun.
+Jika $\Delta x\ne0$, bagi untuk mendapatkan bentuk titik–slope; jika $\Delta x=0,\Delta y\ne0$, hasil langsung $x=x_1$. Jika dua titik identik, persamaan menjadi $0=0$: bukan satu garis. Ini merupakan cara aman dalam implementasi yang harus menangani orientasi apa pun.
 
 #### 4. Dari grafik membaca persamaan
 
-Grafik menyimpan informasi geometris. Cari intersep-\(y\) jika nonvertikal; pilih dua titik pada persilangan kisi yang benar-benar dilalui; hitung rasio; susun persamaan. Jika gambar buram, titik yang dibaca hanya estimasi; jangan mengklaim koefisien eksak tanpa informasi skala yang cukup.
+Grafik menyimpan informasi geometris. Cari intersep-$y$ jika nonvertikal; pilih dua titik pada persilangan kisi yang benar-benar dilalui; hitung rasio; susun persamaan. Jika gambar buram, titik yang dibaca hanya estimasi; jangan mengklaim koefisien eksak tanpa informasi skala yang cukup.
 
 ![Delapan grafik orisinal A–H, baca persamaan sebelum membuka pembahasan.](books/basic-math/assets/inverse-lines.svg)
 
@@ -34833,60 +35604,60 @@ Bacalah panel A–H secara mandiri. Dalam grafik mendatar atau tegak, jangan mem
 
 #### 5. Dari garis menjadi daerah: pertidaksamaan
 
-Persamaan \(2x+y=4\) mempunyai grafik berupa garis, sedangkan \(2x+y<4\) meminta seluruh pasangan dengan nilai ruas kiri lebih kecil dari 4. Misalnya \((0,0)\) lulus, \((3,0)\) gagal dan \((1,2)\) memiliki nilai tepat 4 sehingga juga gagal untuk tanda ketat. Untuk \(2x+y\le4\), titik terakhir kini lulus. Kata *inequality* berasal dari *in-* (negasi) dan *equality* (kesamaan; Latin *aequalis*, sama). *Half-plane* adalah setengah bidang; *boundary* adalah batas yang memisahkannya; *strict inequality* pertidaksamaan ketat, yaitu \(<\) atau \(>\).
+Persamaan $2x+y=4$ mempunyai grafik berupa garis, sedangkan $2x+y<4$ meminta seluruh pasangan dengan nilai ruas kiri lebih kecil dari 4. Misalnya $(0,0)$ lulus, $(3,0)$ gagal dan $(1,2)$ memiliki nilai tepat 4 sehingga juga gagal untuk tanda ketat. Untuk $2x+y\le4$, titik terakhir kini lulus. Kata *inequality* berasal dari *in-* (negasi) dan *equality* (kesamaan; Latin *aequalis*, sama). *Half-plane* adalah setengah bidang; *boundary* adalah batas yang memisahkannya; *strict inequality* pertidaksamaan ketat, yaitu $<$ atau $>$.
 
-Satu garis nondegenerat \(Ax+By=C\) membagi bidang menjadi dua wilayah terbuka. Definisikan \(L(x,y)=Ax+By-C\). Batasnya tepat \(L=0\). Satu sisi memiliki \(L>0\), lainnya \(L<0\). Jika \(B\ne0\), tulis
+Satu garis nondegenerat $Ax+By=C$ membagi bidang menjadi dua wilayah terbuka. Definisikan $L(x,y)=Ax+By-C$. Batasnya tepat $L=0$. Satu sisi memiliki $L>0$, lainnya $L<0$. Jika $B\ne0$, tulis
 
-\[
+```math
 L(x,y)=B\left(y-\frac{C-Ax}{B}\right).
-\]
+```
 
-Untuk setiap nilai \(x\), titik di atas garis mempunyai selisih positif; di bawah selisih negatif. Jika \(B<0\), tanda \(L\) dibalik. Jika \(B=0\) dan \(A\ne0\), tulis \(L=A(x-C/A)\); tanda bergantung pada kiri atau kanan. Jadi perubahan dari sisi yang satu ke sisi lain mesti melintasi garis \(L=0\), dan semua titik pada sisi tertentu punya tanda yang sama. Ini alasan matematis mengapa satu titik uji di luar batas cukup; bukan bukti berdasarkan warna arsiran.
+Untuk setiap nilai $x$, titik di atas garis mempunyai selisih positif; di bawah selisih negatif. Jika $B<0$, tanda $L$ dibalik. Jika $B=0$ dan $A\ne0$, tulis $L=A(x-C/A)$; tanda bergantung pada kiri atau kanan. Jadi perubahan dari sisi yang satu ke sisi lain mesti melintasi garis $L=0$, dan semua titik pada sisi tertentu punya tanda yang sama. Ini alasan matematis mengapa satu titik uji di luar batas cukup; bukan bukti berdasarkan warna arsiran.
 
-Batas untuk tanda \(\le,\ge\) termasuk solusi (garis solid); untuk \(<,>\) tidak (garis putus-putus). Arsiran melambangkan seluruh sisi tak berhingga, bukan hanya bagian gambar dalam jendela. Bila \(A=B=0\), pertidaksamaan menyusut menjadi perbandingan bilangan \(0\) dengan \(C\): seluruh bidang bila benar, kosong bila salah; tidak ada garis pembatas.
+Batas untuk tanda $\le,\ge$ termasuk solusi (garis solid); untuk $<,>$ tidak (garis putus-putus). Arsiran melambangkan seluruh sisi tak berhingga, bukan hanya bagian gambar dalam jendela. Bila $A=B=0$, pertidaksamaan menyusut menjadi perbandingan bilangan $0$ dengan $C$: seluruh bidang bila benar, kosong bila salah; tidak ada garis pembatas.
 
 #### 6. Prosedur grafik pertidaksamaan
 
-1. Ganti tanda pertidaksamaan dengan \(=\) untuk mencari garis batas; kasus degenerat diperiksa terlebih dahulu.
+1. Ganti tanda pertidaksamaan dengan $=$ untuk mencari garis batas; kasus degenerat diperiksa terlebih dahulu.
 2. Gambar garis batas dengan dua titik berbeda. Gunakan garis solid bila sama dengan diperbolehkan, putus-putus bila tidak.
-3. Pilih titik uji di luar garis, sering \((0,0)\). Masukkan ke **pertidaksamaan asli**, bukan hanya persamaan batas. Jika asal berada pada garis, gunakan titik lain.
+3. Pilih titik uji di luar garis, sering $(0,0)$. Masukkan ke **pertidaksamaan asli**, bukan hanya persamaan batas. Jika asal berada pada garis, gunakan titik lain.
 4. Bila benar, arsirlah sisi tempat titik uji; bila salah, arsirlah sisi seberang.
 5. Cek satu titik dari sisi arsiran, satu dari sisi seberang dan satu pada batas. Ketiganya membantu mendeteksi kesalahan tanda.
 
-**Contoh A:** \(4x-3y\ge-6\). Batas \(4x-3y=-6\), intersep \((-3/2,0),(0,2)\). Garis solid. Asal memberi \(0\ge-6\), benar. Jadi arsir sisi asal. Verifikasi orientasi:
+**Contoh A:** $4x-3y\ge-6$. Batas $4x-3y=-6$, intersep $(-3/2,0),(0,2)$. Garis solid. Asal memberi $0\ge-6$, benar. Jadi arsir sisi asal. Verifikasi orientasi:
 
-\[
+```math
 -3y\ge-6-4x\ \Rightarrow\ y\le 2+4x/3
-\]
+```
 
-karena dibagi \(-3\), simbol dibalik. Arsir di bawah. Titik \((0,3)\) gagal (\(-9\not\ge-6\)); \((0,2)\) lulus batas.
+karena dibagi $-3$, simbol dibalik. Arsir di bawah. Titik $(0,3)$ gagal ($-9\not\ge-6$); $(0,2)$ lulus batas.
 
-**Contoh B:** \(3x+y-5<0\). Garis \(y=5-3x\), putus-putus. Asal memberi \(-5<0\), benar, arsir bawah. Titik \((0,5)\) tidak termasuk. Mengganti garis putus dengan garis solid akan mengubah himpunan solusi.
+**Contoh B:** $3x+y-5<0$. Garis $y=5-3x$, putus-putus. Asal memberi $-5<0$, benar, arsir bawah. Titik $(0,5)$ tidak termasuk. Mengganti garis putus dengan garis solid akan mengubah himpunan solusi.
 
-**Contoh C:** \(y\le-2x\), melalui asal. Asal tidak dapat menunjukkan sisi, meskipun \(0\le0\) benar. Ambil \((0,1)\): \(1\le0\) salah, arsir sisi sebaliknya, yaitu di bawah garis. Titik \((0,-1)\) lulus. Untuk \(y>-2x\), uji yang sama lulus, sehingga arsir atas, dengan batas putus.
+**Contoh C:** $y\le-2x$, melalui asal. Asal tidak dapat menunjukkan sisi, meskipun $0\le0$ benar. Ambil $(0,1)$: $1\le0$ salah, arsir sisi sebaliknya, yaitu di bawah garis. Titik $(0,-1)$ lulus. Untuk $y>-2x$, uji yang sama lulus, sehingga arsir atas, dengan batas putus.
 
-**Contoh D:** \(y>3\). Garis horizontal putus pada \(y=3\), arsir atas. \(x\le-2\) memberi garis vertikal solid pada \(x=-2\), arsir kiri. \(x\ge0\) memuat sumbu-\(y\) dan semua titik kanan. Ingat bahwa persoalan \(x\ge0\) pada domain satu dimensi mempunyai grafik sinar pada garis bilangan; di sini domain adalah semua pasangan \((x,y)\), sehingga daerah dua dimensi.
+**Contoh D:** $y>3$. Garis horizontal putus pada $y=3$, arsir atas. $x\le-2$ memberi garis vertikal solid pada $x=-2$, arsir kiri. $x\ge0$ memuat sumbu-$y$ dan semua titik kanan. Ingat bahwa persoalan $x\ge0$ pada domain satu dimensi mempunyai grafik sinar pada garis bilangan; di sini domain adalah semua pasangan $(x,y)$, sehingga daerah dua dimensi.
 
 ![Empat contoh daerah: miring solid, miring putus dari asal, mendatar dan tegak.](books/basic-math/assets/halfplanes.svg)
 
 #### 7. Membandingkan metode uji titik dan isolasi peubah
 
-Metode uji titik cocok segala orientasi. Metode isolasi \(y\) sangat praktis saat koefisien \(B\ne0\); jika \(B<0\), balik tanda. Contoh \(-2x-5y<10\) memberi \(-5y<10+2x\Rightarrow y>-2-2x/5\); arsir atas, batas putus. Bila kita salah menulis \(y<-2-2x/5\), titik \((0,0)\), yang memenuhi pertidaksamaan asli, tidak berada pada arsiran; tes itu mendeteksi kesalahan. Untuk \(3x\le6\) tidak dapat mengisolasi \(y\); bagi 3 menjadi \(x\le2\), arsir kiri. 
+Metode uji titik cocok segala orientasi. Metode isolasi $y$ sangat praktis saat koefisien $B\ne0$; jika $B<0$, balik tanda. Contoh $-2x-5y<10$ memberi $-5y<10+2x\Rightarrow y>-2-2x/5$; arsir atas, batas putus. Bila kita salah menulis $y<-2-2x/5$, titik $(0,0)$, yang memenuhi pertidaksamaan asli, tidak berada pada arsiran; tes itu mendeteksi kesalahan. Untuk $3x\le6$ tidak dapat mengisolasi $y$; bagi 3 menjadi $x\le2$, arsir kiri. 
 
 Jangan menyimpulkan bahwa garis batas adalah seluruh solusi. Titik di dalam daerah lulus meskipun bukan pada batas. Jika grafik memenuhi dua pertidaksamaan sekaligus, daerah yang dibutuhkan adalah irisan kedua daerah; sistem semacam ini dipelajari nanti.
 
 #### 8. Sepuluh review
 
-- Pada garis bilangan, \(x-5=0\) memberi titik tunggal 5; pada bidang dua peubah, \(x=5\) memberi garis vertikal.
-- Titik potong-\(y\) memiliki absis nol.
-- Kemiringan adalah perubahan \(y\) per perubahan \(x\) (nonvertikal).
-- Untuk \((2,1),(-4,-8)\), slope \((-8-1)/(-4-2)=3/2\).
-- \(4y=3x-8\Rightarrow y=3x/4-2\), gambar melalui \((0,-2),(4,1)\).
-- \(-4x+6\ge-2\Rightarrow -4x\ge-8\Rightarrow x\le2\), titik ujung termasuk.
+- Pada garis bilangan, $x-5=0$ memberi titik tunggal 5; pada bidang dua peubah, $x=5$ memberi garis vertikal.
+- Titik potong-$y$ memiliki absis nol.
+- Kemiringan adalah perubahan $y$ per perubahan $x$ (nonvertikal).
+- Untuk $(2,1),(-4,-8)$, slope $(-8-1)/(-4-2)=3/2$.
+- $4y=3x-8\Rightarrow y=3x/4-2$, gambar melalui $(0,-2),(4,1)$.
+- $-4x+6\ge-2\Rightarrow -4x\ge-8\Rightarrow x\le2$, titik ujung termasuk.
 - Grafik adalah himpunan geometris seluruh solusi, bukan sekadar ilustrasi.
-- Penyebut rumus slope adalah \(x_2-x_1\), tak nol.
-- \(y=-2x+3\) melalui \((0,3),(1,1)\).
-- Slope 5 melalui \((-2,4)\) memberi \(y-4=5(x+2)\Rightarrow y=5x+14\).
+- Penyebut rumus slope adalah $x_2-x_1$, tak nol.
+- $y=-2x+3$ melalui $(0,3),(1,1)$.
+- Slope 5 melalui $(-2,4)$ memberi $y-4=5(x+2)\Rightarrow y=5x+14$.
 
 #### 9. Latihan bertingkat (127 soal)
 
@@ -35232,27 +36003,27 @@ Kompetensi berarti kemampuan melakukan secara mandiri, bukan hanya mengingat kat
 
 #### 2. Ringkasan terintegrasi: dari simbol ke objek geometris
 
-Grafik adalah representasi geometris seluruh solusi dalam **ruang acuan yang disebutkan**. Pada garis bilangan, solusi \(3x=6\) adalah titik 2; pada bidang dengan peubah \(x,y\), persamaan \(3x=6\) memberi \(\{(2,t):t\in\mathbb R\}\), garis. Jangan mengacaukan dimensi ruang koordinat dengan dimensi himpunan solusi. Dalam \(\mathbb R^n\), ada \(n\) komponen koordinat; sumbu tegak lurus biasa merupakan pilihan sistem Kartesius, bukan satu-satunya sistem. Dalam tiga koordinat, \(x+y+z=1\) adalah bidang, bukan garis. Dalam empat koordinat, \(x+2y-3z+4w=5\) memakai empat bilangan bebas sebelum syarat diterapkan; tidak perlu menganggap gambar empat-dimensi atau spekulasi fisika sebagai fakta.
+Grafik adalah representasi geometris seluruh solusi dalam **ruang acuan yang disebutkan**. Pada garis bilangan, solusi $3x=6$ adalah titik 2; pada bidang dengan peubah $x,y$, persamaan $3x=6$ memberi $\{(2,t):t\in\mathbb R\}$, garis. Jangan mengacaukan dimensi ruang koordinat dengan dimensi himpunan solusi. Dalam $\mathbb R^n$, ada $n$ komponen koordinat; sumbu tegak lurus biasa merupakan pilihan sistem Kartesius, bukan satu-satunya sistem. Dalam tiga koordinat, $x+y+z=1$ adalah bidang, bukan garis. Dalam empat koordinat, $x+2y-3z+4w=5$ memakai empat bilangan bebas sebelum syarat diterapkan; tidak perlu menganggap gambar empat-dimensi atau spekulasi fisika sebagai fakta.
 
 | Pertanyaan | Data | Alat yang sesuai | Syarat |
 |---|---|---|---|
 | Grafik satu peubah? | Persamaan/pertidaksamaan | Isolasi peubah dan garis bilangan | balik tanda saat bagi negatif |
 | Koordinat? | Titik, skala | absis lalu ordinat | tanda arah dan sumbu |
-| Garis dua peubah? | \(Ax+By=C\) | Dua titik berbeda | \((A,B)\ne(0,0)\) |
-| Intersep? | Bentuk umum | set \(y=0\), set \(x=0\) | hati-hati bila asal sama |
-| Slope? | Dua titik | \(\Delta y/\Delta x\) | \(\Delta x\ne0\) |
-| Grafik slope-intercept? | \(y=mx+b\) | titik \((0,b)\) dan langkah | hanya nonvertikal |
-| Persamaan? | \(m,P\) | \(y-y_0=m(x-x_0)\) | \(m\) real |
+| Garis dua peubah? | $Ax+By=C$ | Dua titik berbeda | $(A,B)\ne(0,0)$ |
+| Intersep? | Bentuk umum | set $y=0$, set $x=0$ | hati-hati bila asal sama |
+| Slope? | Dua titik | $\Delta y/\Delta x$ | $\Delta x\ne0$ |
+| Grafik slope-intercept? | $y=mx+b$ | titik $(0,b)$ dan langkah | hanya nonvertikal |
+| Persamaan? | $m,P$ | $y-y_0=m(x-x_0)$ | $m$ real |
 | Persamaan? | Dua titik berbeda | slope atau bentuk tanpa pembagian | cek vertikal |
 | Pertidaksamaan bidang? | empat tanda | batas dan titik uji | titik uji di luar batas |
 
 ##### Jalur alasan, bukan hafalan
 
-Ambil \(4x-3y=12\). Isolasi \(y=4x/3-4\). Intersep-\(x\) \((3,0)\), intersep-\(y\) \((0,-4)\), slope \(4/3\). Berangkat dari \((0,-4)\), naik 4 dan ke kanan 3 untuk sampai \((3,0)\). Dari dua titik, slope \([0-(-4)]/(3-0)=4/3\). Bentuk titik-slope dengan \((3,0)\) memberi \(y=4(x-3)/3=4x/3-4\), kembali ke awal. Ubah tanda \(=\) menjadi \(\le\): \(4x-3y\le12\) berarti \(y\ge4x/3-4\), sebab bagi negatif membalik tanda; batas solid dan sisi atas. Asal lulus karena \(0\le12\). Titik \((0,-5)\) gagal. Tiga representasi (simbol, titik, gambar) saling memeriksa.
+Ambil $4x-3y=12$. Isolasi $y=4x/3-4$. Intersep-$x$ $(3,0)$, intersep-$y$ $(0,-4)$, slope $4/3$. Berangkat dari $(0,-4)$, naik 4 dan ke kanan 3 untuk sampai $(3,0)$. Dari dua titik, slope $[0-(-4)]/(3-0)=4/3$. Bentuk titik-slope dengan $(3,0)$ memberi $y=4(x-3)/3=4x/3-4$, kembali ke awal. Ubah tanda $=$ menjadi $\le$: $4x-3y\le12$ berarti $y\ge4x/3-4$, sebab bagi negatif membalik tanda; batas solid dan sisi atas. Asal lulus karena $0\le12$. Titik $(0,-5)$ gagal. Tiga representasi (simbol, titik, gambar) saling memeriksa.
 
 ##### Ujung interval dan kasus degenerat
 
-\(-5\le2x+1<7\) memberi \(-3\le x<3\), ujung kiri tertutup dan kanan terbuka. Jika tanda pertidaksamaan ganda tidak searah setelah membagi negatif, tulis ulang secara berurutan. Misalnya \(-4<-2y\le6\) memberi \(2>y\ge-3\), ditulis \(-3\le y<2\). Garis mendatar \(y=5\) punya slope 0 dan garis vertikal \(x=5\) tidak mempunyai slope real. Garis berbeda sejajar nonvertikal memiliki slope sama tetapi intersep berbeda. Grafik \(0x+0y=0\) seluruh bidang; \(0x+0y=1\) kosong. Dengan pertidaksamaan, cukup periksa perbandingan bilangan konstan. Titik identik tidak menentukan satu garis.
+$-5\le2x+1<7$ memberi $-3\le x<3$, ujung kiri tertutup dan kanan terbuka. Jika tanda pertidaksamaan ganda tidak searah setelah membagi negatif, tulis ulang secara berurutan. Misalnya $-4<-2y\le6$ memberi $2>y\ge-3$, ditulis $-3\le y<2$. Garis mendatar $y=5$ punya slope 0 dan garis vertikal $x=5$ tidak mempunyai slope real. Garis berbeda sejajar nonvertikal memiliki slope sama tetapi intersep berbeda. Grafik $0x+0y=0$ seluruh bidang; $0x+0y=1$ kosong. Dengan pertidaksamaan, cukup periksa perbandingan bilangan konstan. Titik identik tidak menentukan satu garis.
 
 ##### Uji gambar balik
 
@@ -35421,14 +36192,14 @@ Latihan dibagi dari satu peubah hingga daerah dua peubah. Persamaan satu peubah 
 14. **L14.** Isolasi: $y>5$. Ujung terbuka, sinar kanan.
 15. **L15.** Isolasi: $a\ge-5$. Ujung tertutup, sinar kanan.
 16. **L16.** Isolasi: $c\ge\frac{5}{2}$. Ujung tertutup, sinar kanan.
-17. **L17.** $-5\lex<6$; kiri tertutup, kanan terbuka.
-18. **L18.** $-3\ley<\frac{5}{2}$; kiri tertutup, kanan terbuka.
-19. **L19.** $\frac{-5}{3}\lex<2$; kiri tertutup, kanan terbuka.
-20. **L20.** $\frac{-3}{2}\ley<\frac{5}{4}$; kiri tertutup, kanan terbuka.
-21. **L21.** $-5\lex<6$; kiri tertutup, kanan terbuka.
-22. **L22.** $-3\ley<\frac{5}{2}$; kiri tertutup, kanan terbuka.
-23. **L23.** $\frac{-5}{3}\lex<2$; kiri tertutup, kanan terbuka.
-24. **L24.** $\frac{-3}{2}\ley<\frac{5}{4}$; kiri tertutup, kanan terbuka.
+17. **L17.** $-5\le x<6$; kiri tertutup, kanan terbuka.
+18. **L18.** $-3\le y<\frac{5}{2}$; kiri tertutup, kanan terbuka.
+19. **L19.** $\frac{-5}{3}\le x<2$; kiri tertutup, kanan terbuka.
+20. **L20.** $\frac{-3}{2}\le y<\frac{5}{4}$; kiri tertutup, kanan terbuka.
+21. **L21.** $-5\le x<6$; kiri tertutup, kanan terbuka.
+22. **L22.** $-3\le y<\frac{5}{2}$; kiri tertutup, kanan terbuka.
+23. **L23.** $\frac{-5}{3}\le x<2$; kiri tertutup, kanan terbuka.
+24. **L24.** $\frac{-3}{2}\le y<\frac{5}{4}$; kiri tertutup, kanan terbuka.
 25. **L25.** I, III, sumbu-y positif, sumbu-x positif, IV; titik pecahan 3/4 satuan di bawah sumbu-x.
 26. **L26.** (2,1); (-3,4); (0,-2); (-2,-3); (4,0); (1,-2/3)
 27. **L27.** $y=0$; Tiga titik cek $(0,0)$, $(1,0)$, $(-1,0)$.
@@ -35573,7 +36344,7 @@ Latihan dibagi dari satu peubah hingga daerah dua peubah. Persamaan satu peubah 
 #### 7. Pembahasan evaluasi (buka sesudah selesai)
 
 1. **U1.** Isolasi: $x<2$. Ujung terbuka, sinar kiri.
-2. **U2.** $-1\lex<6$; kiri tertutup, kanan terbuka.
+2. **U2.** $-1\le x<6$; kiri tertutup, kanan terbuka.
 3. **U3.** II, IV, sumbu-y positif, III.
 4. **U4.** (-3,4), (-2,-3), (1,-2/3)
 5. **U5.** Garis miring.
@@ -35612,35 +36383,54 @@ Prioritaskan ketepatan domain (garis bilangan atau bidang), kesetaraan aljabar, 
 
 Kata *sistem* berasal dari Yunani *systēma*, sesuatu yang disusun bersama. *Simultan*, dari Latin *simul*, bersamaan. Dalam matematika, kurung kurawal menandakan kondisi yang berlaku bersama, bukan pilihan "salah satu":
 
-\[
+```math
 \begin{cases}x+2y=8\\2x-y=1.\end{cases}
-\]
+```
 
-Pasangan \((2,3)\) memenuhi ruas kiri pertama \(2+2(3)=8\), kedua \(2(2)-3=1\); maka ia solusi sistem. Pasangan \((8,0)\) hanya memenuhi persamaan pertama dan gagal pada kedua, jadi bukan solusi sistem. Secara himpunan, solusi sistem adalah **irisan** (bagian yang sama-sama termasuk) himpunan solusi setiap persamaan.
+Uji pasangan $(2,3)$ dengan memasukkan $x=2$ dan $y=3$ pada masing-masing persamaan:
 
-Grafik masing-masing persamaan nondegenerat adalah garis. Ada tepat tiga kemungkinan untuk dua garis di bidang: bertemu di satu titik, sejajar berbeda tanpa titik pertemuan, atau berimpit seluruhnya. Sumber menyebut sistem bertemu satu titik *independent* (independen; kondisi memberi informasi berbeda yang cukup), kosong *inconsistent* (tidak konsisten; tidak mungkin dipenuhi bersama), dan berimpit *dependent* (dependen; kondisi kedua tidak menambah syarat). Dua terakhir berbeda jauh: kontradiksi tidak punya solusi, sedangkan syarat berulang punya tak hingga solusi pada garis.
+- Pertama: $2+2(3)=8$.
+- Kedua: $2(2)-3=1$.
 
-Secara epistemologis, jumlah persamaan sama dengan jumlah peubah bukan jaminan solusi unik. Yang menentukan adalah hubungan antar-kondisi, bukan jumlah baris. Misalnya dua persamaan sama dapat ditulis seribu kali; informasi tetap satu syarat. Sebaliknya \(x+y=2\) dan \(x+y=3\) tidak bisa benar bersamaan. Perlu juga membedakan batas domain: suatu model dapat tidak punya solusi integer walaupun persamaan real konsisten. Contoh dua bilangan genap dengan jumlah 10 dan selisih 0 memaksa masing-masing 5, sehingga mustahil dalam bilangan genap, tetapi solusi real \((5,5)\) ada. Syarat tambahan domain tidak mengubah grafik dua garis di ruang real. Persamaan produk \(xy=K\) bukan linear; analisis sistem linear tidak boleh diterapkan begitu saja.
+Jadi $(2,3)$ adalah solusi sistem. Sebaliknya, $(8,0)$ hanya memenuhi persamaan pertama. Ia bukan solusi sistem.
+
+Secara himpunan, solusi sistem ialah **irisan** himpunan solusi masing-masing persamaan, yaitu pasangan yang termasuk di keduanya.
+
+Setiap persamaan linear dua peubah yang koefisien peubahnya tidak keduanya nol mempunyai grafik berupa garis. Dua garis di bidang mempunyai tiga kemungkinan:
+
+- **Independen:** bertemu di satu titik. Kondisi memberi informasi berbeda yang cukup untuk menentukan satu pasangan.
+- **Inkonsisten:** sejajar dan berbeda; tidak ada titik pertemuan. Kondisi tidak mungkin dipenuhi bersama.
+- **Dependen:** berimpit. Kondisi kedua tidak menambah syarat, sehingga setiap titik pada garis itu merupakan solusi.
+
+Kontradiksi tidak memiliki solusi. Syarat yang berulang, sebaliknya, dapat memiliki tak hingga banyak solusi. Kedua situasi itu tidak boleh disamakan.
+
+Jumlah persamaan yang sama dengan jumlah peubah tidak menjamin solusi tunggal. Yang menentukan ialah hubungan antarkondisi: dua persamaan identik dapat ditulis seribu kali, tetapi tetap hanya menyampaikan satu kondisi.
+
+Sebaliknya, $x+y=2$ dan $x+y=3$ tidak mungkin benar secara bersamaan.
+
+**Domain juga menentukan kelayakan jawaban.** Contoh: dua bilangan genap memiliki jumlah 10 dan selisih 0. Secara real jawabannya $(5,5)$. Karena 5 bukan bilangan genap, masalah awal tidak memiliki solusi yang memenuhi domain. Syarat tambahan itu tidak mengubah grafik dua garis di ruang real.
+
+Persamaan $xy=K$ bukan linear. Karena itu metode sistem linear tidak dapat langsung diterapkan.
 
 #### 2. Menyelesaikan lewat grafik
 
-Contoh \(\{x+y=5,\ 2x-y=1\}\). Garis pertama \(y=5-x\) melalui \((0,5),(5,0)\); kedua \(y=2x-1\) melalui \((0,-1),(1,1)\). Plot pada **kisi yang sama**; pertemuan terlihat \((2,3)\). Cek \(2+3=5\), \(2(2)-3=1\). Bentuk slope berbeda membuktikan hanya ada satu pertemuan.
+Contoh $\{x+y=5,\ 2x-y=1\}$. Garis pertama $y=5-x$ melalui $(0,5),(5,0)$; kedua $y=2x-1$ melalui $(0,-1),(1,1)$. Plot pada **kisi yang sama**; pertemuan terlihat $(2,3)$. Cek $2+3=5$, $2(2)-3=1$. Bentuk slope berbeda membuktikan hanya ada satu pertemuan.
 
-Contoh sejajar: \(\{2x-y=1,\ 4x-2y=10\}\). Garis pertama \(y=2x-1\), kedua \(y=2x-5\). Slope sama dan intersep berbeda; tidak ada solusi. Contoh berimpit: \(\{3x+2y=6,\ -6x-4y=-12\}\), kedua ekuivalen; seluruh garis memenuhi, contoh \((0,3)\) dan \((2,0)\). Bentuk parameternya \((t,(6-3t)/2)\), setiap real \(t\).
+Contoh sejajar: $\{2x-y=1,\ 4x-2y=10\}$. Garis pertama $y=2x-1$, kedua $y=2x-5$. Slope sama dan intersep berbeda; tidak ada solusi. Contoh berimpit: $\{3x+2y=6,\ -6x-4y=-12\}$, kedua ekuivalen; seluruh garis memenuhi, contoh $(0,3)$ dan $(2,0)$. Bentuk parameternya $(t,(6-3t)/2)$, setiap real $t$.
 
-Garis horizontal dan vertikal juga mudah: \(\{y=-2,\ x=3\}\) bertemu \((3,-2)\). Dua garis vertikal berbeda tidak bertemu. Bila titik pertemuan tidak tepat pada kisi, misalnya
+Garis horizontal dan vertikal juga mudah: $\{y=-2,\ x=3\}$ bertemu $(3,-2)$. Dua garis vertikal berbeda tidak bertemu. Bila titik pertemuan tidak tepat pada kisi, misalnya
 
-\[
+```math
 \begin{cases}3x+2y=1\\x-4y=5,\end{cases}
-\]
+```
 
-hasil sebenarnya \(x=1,y=-1\), masih bulat; jika konstanta kedua berubah menjadi 4, titik pertemuan \((6/7,-11/14)\) (cek kedua persamaan). Pada skala biasa, titik itu sulit dibaca persis. Bahkan dua garis berpotongan jauh di luar jendela bisa tampak sejajar; gunakan metode eksak sebelum menyimpulkan. Grafik berguna untuk intuisi dan pemeriksaan, bukan pengganti bukti aljabar.
+hasil sebenarnya $x=1,y=-1$, masih bulat; jika konstanta kedua berubah menjadi 4, titik pertemuan $(6/7,-11/14)$ (cek kedua persamaan). Pada skala biasa, titik itu sulit dibaca persis. Bahkan dua garis berpotongan jauh di luar jendela bisa tampak sejajar; gunakan metode eksak sebelum menyimpulkan. Grafik berguna untuk intuisi dan pemeriksaan, bukan pengganti bukti aljabar.
 
 ![Tiga kemungkinan dua garis dan kasus tegak–mendatar.](books/basic-math/assets/system-graphs.svg)
 
 #### 3. Eliminasi dengan substitusi
 
-*Eliminasi* berakar dari Latin *eliminare*, mengeluarkan atau menyingkirkan; *substitusi* dari *substituere*, mengganti. Kita menyingkirkan peubah dari satu persamaan dengan menggantinya oleh bentuk ekuivalen, sambil mempertahankan hubungan awal. Jika \(y=E(x)\), mengganti \(y\) pada persamaan kedua dengan \(E(x)\) benar untuk semua pasangan yang memenuhi pertama. Sebaliknya, bila \(x\) memenuhi persamaan hasil, dan kita tetapkan \(y=E(x)\), kedua persamaan asli benar. Itu bukti dua arah, bukan trik.
+*Eliminasi* berakar dari Latin *eliminare*, mengeluarkan atau menyingkirkan; *substitusi* dari *substituere*, mengganti. Kita menyingkirkan peubah dari satu persamaan dengan menggantinya oleh bentuk ekuivalen, sambil mempertahankan hubungan awal. Jika $y=E(x)$, mengganti $y$ pada persamaan kedua dengan $E(x)$ benar untuk semua pasangan yang memenuhi pertama. Sebaliknya, bila $x$ memenuhi persamaan hasil, dan kita tetapkan $y=E(x)$, kedua persamaan asli benar. Itu bukti dua arah, bukan trik.
 
 Metode nyaman bila ada koefisien 1 atau -1, atau satu baris dapat dibagi faktor sekutu tanpa pecahan. Langkah:
 
@@ -35651,108 +36441,197 @@ Metode nyaman bila ada koefisien 1 atau -1, atau satu baris dapat dibagi faktor 
 5. Periksa **kedua** persamaan asli.
 6. Nyatakan pasangan dalam urutan yang diminta atau klasifikasi sistem.
 
-**Contoh koefisien bulat.** \(2x+3y=16,\ y=5-2x\). Substitusi: \(2x+3(5-2x)=16\), \(-4x+15=16\), \(x=-1/4\), \(y=11/2\). Cek \(2(-1/4)+3(11/2)=16\), dan \(5-2(-1/4)=11/2\). Contoh ini menunjukkan koefisien bulat tidak menjamin jawaban bulat. Untuk hasil bulat, ganti konstanta 16 menjadi 7: \(x=2,y=1\).
+**Contoh koefisien bulat.** $2x+3y=16,\ y=5-2x$. Substitusi: $2x+3(5-2x)=16$, $-4x+15=16$, $x=-1/4$, $y=11/2$. Cek $2(-1/4)+3(11/2)=16$, dan $5-2(-1/4)=11/2$. Contoh ini menunjukkan koefisien bulat tidak menjamin jawaban bulat. Untuk hasil bulat, ganti konstanta 16 menjadi 7: $x=2,y=1$.
 
-**Contoh isolasi \(x\).** \(4x+8y=12,\ 2x-3y=4\). Baris pertama dibagi 4: \(x=3-2y\). Substitusi ke kedua, \(6-4y-3y=4\Rightarrow -7y=-2\Rightarrow y=2/7\). \(x=3-4/7=17/7\). Cek \(4(17/7)+8(2/7)=84/7=12\), \(2(17/7)-3(2/7)=28/7=4\).
+**Contoh isolasi $x$.** $4x+8y=12,\ 2x-3y=4$. Baris pertama dibagi 4: $x=3-2y$. Substitusi ke kedua, $6-4y-3y=4\Rightarrow -7y=-2\Rightarrow y=2/7$. $x=3-4/7=17/7$. Cek $4(17/7)+8(2/7)=84/7=12$, $2(17/7)-3(2/7)=28/7=4$.
 
-**Contoh pecahan tidak perlu dihindari.** \(4x+3y=2,\ 5x-2y=1\). Dari pertama \(y=(2-4x)/3\). Kedua menjadi \(5x-2(2-4x)/3=1\), kalikan seluruh ruas dengan 3: \(15x-4+8x=3\), sehingga \(x=7/23\), lalu \(y=(46-28)/69=6/23\). Langkah pecahan sah, hanya lebih panjang daripada beberapa pilihan eliminasi.
+**Contoh pecahan tidak perlu dihindari.** $4x+3y=2,\ 5x-2y=1$. Dari pertama $y=(2-4x)/3$. Kedua menjadi $5x-2(2-4x)/3=1$, kalikan seluruh ruas dengan 3: $15x-4+8x=3$, sehingga $x=7/23$, lalu $y=(46-28)/69=6/23$. Langkah pecahan sah, hanya lebih panjang daripada beberapa pilihan eliminasi.
 
-**Kontradiksi dan identitas.** \(y=2x+3,\ 4x-2y=1\) memberi \(4x-2(2x+3)=1\Rightarrow-6=1\), mustahil. Sistem kosong. Jika konstanta kedua -6, hasil \(-6=-6\), benar untuk semua \(x\), tetapi tidak berarti semua pasangan \((x,y)\) memenuhi: masih harus tepat \(y=2x+3\). Ini sistem dependen dengan satu parameter bebas. 
+**Kontradiksi dan identitas.** $y=2x+3,\ 4x-2y=1$ memberi $4x-2(2x+3)=1\Rightarrow-6=1$, mustahil. Sistem kosong. Jika konstanta kedua -6, hasil $-6=-6$, benar untuk semua $x$, tetapi tidak berarti semua pasangan $(x,y)$ memenuhi: masih harus tepat $y=2x+3$. Ini sistem dependen dengan satu parameter bebas. 
 
 #### 4. Eliminasi dengan penjumlahan atau pengurangan
 
-Jika \(A=B\) dan \(C=D\), maka \(A+C=B+D\). Selain itu \(ax+(-ax)=0\). Kita dapat mengalikan seluruh persamaan dengan bilangan tak nol, menjumlahkan atau mengurangkan persamaan, lalu memilih satu persamaan asal ditambah persamaan hasil agar informasi tidak hilang.
+Jika $A=B$ dan $C=D$, maka $A+C=B+D$. Selain itu $ax+(-ax)=0$. Kita dapat mengalikan seluruh persamaan dengan bilangan tak nol, menjumlahkan atau mengurangkan persamaan, lalu memilih satu persamaan asal ditambah persamaan hasil agar informasi tidak hilang.
 
-**Invarian** (Latin *in-* negasi, *variare*, berubah) adalah sesuatu yang dipertahankan sepanjang proses: di sini himpunan solusi. Mengganti baris kedua dengan baris kedua ditambah \(k\) kali baris pertama dapat dibalik dengan mengurangi \(k\) kali baris pertama. Mengganti baris dengan kelipatan nonnol juga dapat dibalik. Menyimpan hanya persamaan jumlah dan membuang kedua baris asal tidak ekuivalen, sebab satu persamaan mungkin mempunyai terlalu banyak solusi.
+**Invarian** (Latin *in-* negasi, *variare*, berubah) adalah sesuatu yang dipertahankan sepanjang proses: di sini himpunan solusi. Mengganti baris kedua dengan baris kedua ditambah $k$ kali baris pertama dapat dibalik dengan mengurangi $k$ kali baris pertama. Mengganti baris dengan kelipatan nonnol juga dapat dibalik. Menyimpan hanya persamaan jumlah dan membuang kedua baris asal tidak ekuivalen, sebab satu persamaan mungkin mempunyai terlalu banyak solusi.
 
-Contoh koefisien berlawanan: \(x-y=3,\ 2x+y=9\). Tambah: \(3x=12\Rightarrow x=4\), lalu \(y=1\). Cek \(4-1=3,8+1=9\).
+Contoh koefisien berlawanan: $x-y=3,\ 2x+y=9$. Tambah: $3x=12\Rightarrow x=4$, lalu $y=1$. Cek $4-1=3,8+1=9$.
 
-Contoh kalikan satu baris: \(4a-3b=11,\ 2a+b=3\). Kalikan kedua dengan -2: \(-4a-2b=-6\). Tambah pertama, \(-5b=5\Rightarrow b=-1\), kemudian \(2a-1=3\Rightarrow a=2\). Periksa \(8+3=11\).
+Contoh kalikan satu baris: $4a-3b=11,\ 2a+b=3$. Kalikan kedua dengan -2: $-4a-2b=-6$. Tambah pertama, $-5b=5\Rightarrow b=-1$, kemudian $2a-1=3\Rightarrow a=2$. Periksa $8+3=11$.
 
-Contoh kalikan kedua baris: \(3x+4y=7,\ 5x-6y=1\). Kalikan pertama dengan 3, kedua dengan 2 untuk memperoleh \(9x+12y=21,\ 10x-12y=2\). Tambah \(19x=23\Rightarrow x=23/19\); lalu \(4y=7-69/19=64/19\Rightarrow y=16/19\). Alternatif eliminasi \(x\): \(5\) kali baris pertama dikurangi \(3\) kali baris kedua menghasilkan \(38y=32\Rightarrow y=16/19\). Kedua arah konsisten.
+**Contoh mengalikan kedua persamaan.** Mulai dari sistem
 
-Contoh tersamar dan pecahan: \(x/2+y/3=2,\ 3x/4=y/2+1\). Bersihkan denominator dengan 6 dan 4: \(3x+2y=12,\ 3x-2y=4\). Tambah \(6x=16\Rightarrow x=8/3\). Substitusi pertama memberi \(y=2\). Cek pecahan **asli**: \(4/3+2/3=2\); \(2=1+1\).
+$3x+4y=7,\qquad 5x-6y=1.$
 
-Jika hasil eliminasi \(0=8\), sistem mustahil. Jika hasil \(0=0\), satu persamaan tersisa; sajikan seluruh solusinya. Contoh \(2x-3y=7,\ -4x+6y=-14\) memberi identitas, garis parameter \(x=(7+3t)/2,y=t\). Jika ruas kanan kedua -12, hasil \(0=2\), tidak ada solusi.
+Kalikan persamaan pertama dengan 3 dan kedua dengan 2 agar koefisien $y$ berlawanan.
+
+$9x+12y=21,\qquad 10x-12y=2.$
+
+Jumlahkan. Suku $y$ lenyap.
+
+$19x=23,\qquad x=\frac{23}{19}.$
+
+Substitusi ke persamaan pertama:
+
+$4y=7-\frac{69}{19}=\frac{64}{19},\qquad y=\frac{16}{19}.$
+
+Kita juga dapat mengeliminasi $x$ lebih dahulu: lima kali persamaan pertama dikurangi tiga kali persamaan kedua menghasilkan $38y=32$, sehingga $y=16/19$ lagi. Kedua cara konsisten.
+
+Contoh tersamar dan pecahan: $x/2+y/3=2,\ 3x/4=y/2+1$. Bersihkan denominator dengan 6 dan 4: $3x+2y=12,\ 3x-2y=4$. Tambah $6x=16\Rightarrow x=8/3$. Substitusi pertama memberi $y=2$. Cek pecahan **asli**: $4/3+2/3=2$; $2=1+1$.
+
+Jika hasil eliminasi $0=8$, sistem mustahil. Jika hasil $0=0$, satu persamaan tersisa; sajikan seluruh solusinya. Contoh $2x-3y=7,\ -4x+6y=-14$ memberi identitas, garis parameter $x=(7+3t)/2,y=t$. Jika ruas kanan kedua -12, hasil $0=2$, tidak ada solusi.
 
 #### 5. Kriteria umum dua peubah: mengapa rumus bekerja
 
 Untuk sistem
 
-\[
+```math
 ax+by=u,\qquad cx+dy=v,
-\]
+```
 
-definisikan \(\Delta=ad-bc\). *Determinan*, dari Latin *determinare*, menetapkan batas atau menentukan; dalam ukuran dua, \(\Delta\) menentukan apakah kedua arah koefisien bebas. Kalikan pertama dengan \(d\), kedua dengan \(b\), kurangkan:
+definisikan $\Delta=ad-bc$. *Determinan*, dari Latin *determinare*, menetapkan batas atau menentukan; dalam ukuran dua, $\Delta$ menentukan apakah kedua arah koefisien bebas. Kalikan pertama dengan $d$, kedua dengan $b$, kurangkan:
 
-\[
+```math
 (ad-bc)x=du-bv.
-\]
+```
 
-Kalikan kedua dengan \(a\), pertama dengan \(c\), kurangkan:
+Kalikan kedua dengan $a$, pertama dengan $c$, kurangkan:
 
-\[
+```math
 (ad-bc)y=av-cu.
-\]
+```
 
-Jadi bila \(\Delta\ne0\),
+Jadi bila $\Delta\ne0$,
 
-\[
+```math
 \boxed{x=\frac{du-bv}{\Delta},\quad y=\frac{av-cu}{\Delta}}.
-\]
+```
 
 Untuk membuktikan **eksistensi**, bukan hanya keharusan, substitusi:
 
-\[
+```math
 ax+by=\frac{adu-abv+abv-bcu}{\Delta}=u,
 \qquad
 cx+dy=\frac{cdu-bcv+adv-cdu}{\Delta}=v.
-\]
+```
 
-Keunikan: setiap solusi harus memenuhi dua persamaan hasil eliminasi dengan koefisien nonnol, sehingga hanya satu pasangan. Sistem homogen (ruas kanan keduanya 0; *homogen* dari Yunani *homos*, sama, dan *genos*, jenis) dengan \(\Delta\ne0\) hanya solusi \((0,0)\).
+Keunikan: setiap solusi harus memenuhi dua persamaan hasil eliminasi dengan koefisien nonnol, sehingga hanya satu pasangan. Sistem homogen (ruas kanan keduanya 0; *homogen* dari Yunani *homos*, sama, dan *genos*, jenis) dengan $\Delta\ne0$ hanya solusi $(0,0)$.
 
-Ketika \(\Delta=0\), jangan membagi! Bila kedua baris koefisien tak nol, keduanya proporsional: pilih komponen pertama yang nonnol; rasio menentukan baris kedua karena \(ad=bc\). Jika konstanta dalam rasio sama, dependen; jika tidak, inkonsisten. Jika salah satu baris koefisien semua nol, periksa konstanta: \(0=K\ne0\) langsung kosong, \(0=0\) tidak menambah syarat. Jika semua koefisien dan konstanta nol, seluruh bidang solusi. Ini perluasan dari dua garis nondegenerat.
+Jika $\Delta=0$, jangan membagi. Periksa bentuk sistemnya.
 
-Contoh parameter: \(\{kx+y=2,\ x+ky=3\}\). \(\Delta=k^2-1\); bila \(k\ne\pm1\), \(x=(2k-3)/(k^2-1)\), \(y=(3k-2)/(k^2-1)\). Bila \(k=1\), jumlah \(x+y\) harus 2 dan 3 sekaligus, mustahil. Bila \(k=-1\), \(-x+y=2\) dan \(x-y=3\) menuntut nol sama dengan 5, mustahil. Parameter dengan konstanta \(2,2\) pada \(k=1\) akan dependen.
+- Bila kedua baris koefisien tidak nol, keduanya proporsional. Pilih komponen yang tidak nol; rasionya menentukan baris kedua karena $ad=bc$. Jika konstanta mengikuti rasio yang sama, sistem dependen. Jika tidak, sistem inkonsisten.
+- Bila satu baris koefisien semua nol, periksa konstantanya. Jika $0=K\ne0$, tidak ada solusi. Jika $0=0$, baris itu tidak menambah kondisi.
+- Jika semua koefisien dan konstanta nol, seluruh bidang merupakan himpunan solusi.
+
+Kasus terakhir memperluas pembahasan dua garis nondegenerat.
+
+Contoh parameter: $\{kx+y=2,\ x+ky=3\}$. $\Delta=k^2-1$; bila $k\ne\pm1$, $x=(2k-3)/(k^2-1)$, $y=(3k-2)/(k^2-1)$. Bila $k=1$, jumlah $x+y$ harus 2 dan 3 sekaligus, mustahil. Bila $k=-1$, $-x+y=2$ dan $x-y=3$ menuntut nol sama dengan 5, mustahil. Parameter dengan konstanta $2,2$ pada $k=1$ akan dependen.
 
 #### 6. Tiga peubah: kurangi dimensi secara bertahap
 
 R1 memperluas eliminasi ke tiga peubah. Setiap persamaan nondegenerat menggambarkan sebuah bidang dalam ruang tiga dimensi; solusi adalah irisan ketiganya. Jangan bergantung pada visualisasi 3D untuk hitungan eksak.
 
-\[
+```math
 \begin{aligned}
 x+2y-z&=3 &(1)\\
 -x+y+2z&=4 &(2)\\
 2x-y+z&=0 &(3)
 \end{aligned}
-\]
+```
 
-Tambah (1)+(2): \(3y+z=7\). Kurangi (3)-2(1): \(-5y+3z=-6\). Kedua persamaan baru tidak lagi memuat \(x\), namun simpan (1). Dari \(z=7-3y\), substitusi \(-5y+3(7-3y)=-6\Rightarrow -14y=-27\Rightarrow y=27/14\). \(z=17/14\). Kembali ke (1): \(x=3-54/14+17/14=5/14\). Cek asli: \(5/14+54/14-17/14=42/14\), \(-5/14+27/14+34/14=56/14\), \(10/14-27/14+17/14=0\).
+**Langkah 1: hilangkan $x$ dari dua persamaan.** Jumlahkan (1) dan (2), lalu kurangi dua kali (1) dari (3).
 
-Bila baris awal tidak mempunyai koefisien yang nyaman, tukar urutan, lalu pilih peubah lain. *Pivot* (istilah Prancis untuk poros) adalah koefisien tak nol yang kita gunakan sebagai dasar menghilangkan komponen. Tidak membagi pivot nol; pilih baris atau peubah lain. Pada tiga peubah dengan pecahan, kalikan tiap baris dengan KPK denominator sebelum eliminasi. Contoh
+$3y+z=7,\qquad -5y+3z=-6.$
 
-\[
+Kedua persamaan baru tidak lagi memuat $x$, tetapi simpan (1) agar informasi tentang $x$ tidak hilang.
+
+**Langkah 2: selesaikan sistem dua peubah.** Dari $z=7-3y$, substitusikan ke persamaan kedua.
+
+$-5y+3(7-3y)=-6$
+
+$-14y=-27,\qquad y=\frac{27}{14}.$
+
+$z=7-3\left(\frac{27}{14}\right)=\frac{17}{14}.$
+
+**Langkah 3: kembalikan $x$.** Gunakan persamaan (1).
+
+$x=3-\frac{54}{14}+\frac{17}{14}=\frac{5}{14}.$
+
+Periksa ketiga persamaan asli, bukan hanya baris hasil eliminasi.
+
+$\frac5{14}+\frac{54}{14}-\frac{17}{14}=\frac{42}{14}=3$
+
+$-\frac5{14}+\frac{27}{14}+\frac{34}{14}=\frac{56}{14}=4$
+
+$\frac{10}{14}-\frac{27}{14}+\frac{17}{14}=0.$
+
+Jadi solusi tunggalnya adalah $(5/14,27/14,17/14)$.
+
+Bila baris awal tidak mempunyai koefisien yang nyaman, tukar urutan, lalu pilih peubah lain. *Pivot* (istilah Prancis untuk poros) adalah koefisien tak nol yang kita gunakan sebagai dasar menghilangkan komponen. Tidak membagi pivot nol; pilih baris atau peubah lain.
+
+Pada tiga peubah dengan pecahan, kalikan tiap baris dengan KPK denominator sebelum eliminasi. Contoh
+
+```math
 x/2+y+z=2,\quad x-y/3+z=1,\quad x+y-z/2=1.
-\]
+```
 
-Multiplikasi baris dengan \(2,3,2\) memberi \(x+2y+2z=4,\ 3x-y+3z=3,\ 2x+2y-z=2\). Kurangi \(3\) kali baris pertama dari kedua: \(-7y-3z=-9\). Kurangi \(2\) kali pertama dari ketiga: \(-2y-5z=-6\). Dari \(7y+3z=9,\ 2y+5z=6\), eliminasi \(y\): \(5(7y+3z)-\) bukan pilihan karena 35 dan 2 tidak sama; gunakan \(2(7y+3z)-7(2y+5z)\Rightarrow -29z=-24\Rightarrow z=24/29\), \(y=(9-72/29)/7=27/29\), \(x=4-54/29-48/29=14/29\). Substitusi asli pertama \(7/29+27/29+24/29=2\), kedua \(14/29-9/29+24/29=1\), ketiga \(14/29+27/29-12/29=1\).
+Kalikan persamaan pertama dengan 2, kedua dengan 3, dan ketiga dengan 2 untuk menghilangkan penyebut.
 
-Sistem tiga peubah juga dapat memiliki solusi tak hingga: \(x+y+z=3,\ 2x+2y+2z=6,\ x-y=1\). Setelah eliminasi, pilih \(y=t\), \(x=t+1\), \(z=2-2t\). Jika ruas kanan kedua 7, sistem kosong. Sistem \(0=0\) semua baris memberi seluruh ruang. Prinsip sama: setiap operasi harus dapat dibalik sambil menyimpan baris pivot. Algoritme matriks lengkap menyusul, bukan diperlukan untuk memahami tiga persamaan ini.
+```math
+\begin{aligned}
+x+2y+2z&=4\\
+3x-y+3z&=3\\
+2x+2y-z&=2
+\end{aligned}
+```
+
+Kurangi tiga kali baris pertama dari baris kedua. Kurangi dua kali baris pertama dari baris ketiga.
+
+$-7y-3z=-9,\qquad -2y-5z=-6.$
+
+Kalikan kedua persamaan dengan $-1$, sehingga diperoleh
+
+$7y+3z=9,\qquad 2y+5z=6.$
+
+Untuk menghilangkan $y$, kalikan persamaan pertama dengan 2 dan persamaan kedua dengan 7. Koefisien $y$ pada keduanya menjadi 14. Kurangkan persamaan kedua dari yang pertama:
+
+$-29z=-24,\qquad z=\frac{24}{29}.$
+
+Substitusikan nilai ini ke $7y+3z=9$.
+
+$y=\frac{9-72/29}{7}=\frac{27}{29}.$
+
+Dari baris pertama, peroleh
+
+$x=4-\frac{54}{29}-\frac{48}{29}=\frac{14}{29}.$
+
+Pemeriksaan pada tiga persamaan asli:
+
+$\frac7{29}+\frac{27}{29}+\frac{24}{29}=2$
+
+$\frac{14}{29}-\frac9{29}+\frac{24}{29}=1$
+
+$\frac{14}{29}+\frac{27}{29}-\frac{12}{29}=1.$
+
+
+Sistem tiga peubah juga dapat memiliki solusi tak hingga: $x+y+z=3,\ 2x+2y+2z=6,\ x-y=1$. Setelah eliminasi, pilih $y=t$, $x=t+1$, $z=2-2t$. Jika ruas kanan kedua 7, sistem kosong. Sistem $0=0$ semua baris memberi seluruh ruang.
+
+Prinsip sama: setiap operasi harus dapat dibalik sambil menyimpan baris pivot. Algoritme matriks lengkap menyusul, bukan diperlukan untuk memahami tiga persamaan ini.
 
 #### 7. Review kumulatif dan pemeriksaan pelajar
 
-- Notasi ilmiah \(0.000381=3.81\times10^{-4}\).
-- \((5x-2)^2=25x^2-20x+4\).
-- Slope mengukur arah dan besarnya perubahan per satuan \(x\).
-- \(ax^2+bx+c=0\) dengan \(a\ne0\) adalah persamaan kuadrat; \(y=x^2-2\) memiliki puncak \((0,-2)\), titik simetris \((\pm1,-1)\), \((\pm2,2)\).
-- Quotient rasional: \(\frac{x^2-9}{x^2-4}\div\frac{x-3}{x+2}=\frac{x+3}{x-2}\), domain \(x\ne-2,2,3\).
-- Selisih rasional: \(1/(x+1)-1/(x+3)=2/((x+1)(x+3))\), domain \(x\ne-1,-3\).
-- Untuk \(-\sqrt{16x^4y^3z^2}\), jika \(y\ge0\), hasil \(-4x^2y|z|\sqrt y\). Pada \(y<0\) radikan hanya dapat nol bila \(x=0\) atau \(z=0\), sehingga hasil 0 pada titik tersebut; bentuk sederhana dengan \(\sqrt y\) tidak mencakup cabang itu.
-- Kuadrat \(3x^2+x-2=0\) dengan rumus memberi \((-1\pm5)/6\), yakni \(2/3,-1\).
-- Pangkat \((3x^{-2}y)^2(3xy^{-1})^{-2}=x^{-6}y^4=y^4/x^6\), domain \(xy\ne0\).
-- \(\sqrt{18}+2\sqrt{32}=3\sqrt2+8\sqrt2=11\sqrt2\).
-- \(\sqrt{3x+4}+2=6\Rightarrow3x+4=16\Rightarrow x=4\), cek \(\sqrt{16}+2=6\).
-- Selesaikan sistem \(x+y=7,\ 2x-y=2\) lewat grafik atau substitusi: \((3,4)\).
+- Notasi ilmiah $0.000381=3.81\times10^{-4}$.
+- $(5x-2)^2=25x^2-20x+4$.
+- Slope mengukur arah dan besarnya perubahan per satuan $x$.
+- $ax^2+bx+c=0$ dengan $a\ne0$ adalah persamaan kuadrat; $y=x^2-2$ memiliki puncak $(0,-2)$, titik simetris $(\pm1,-1)$, $(\pm2,2)$.
+- Quotient rasional: $\frac{x^2-9}{x^2-4}\div\frac{x-3}{x+2}=\frac{x+3}{x-2}$, domain $x\ne-2,2,3$.
+- Selisih rasional: $1/(x+1)-1/(x+3)=2/((x+1)(x+3))$, domain $x\ne-1,-3$.
+- Untuk $-\sqrt{16x^4y^3z^2}$, jika $y\ge0$, hasil $-4x^2y|z|\sqrt y$. Pada $y<0$ radikan hanya dapat nol bila $x=0$ atau $z=0$, sehingga hasil 0 pada titik tersebut; bentuk sederhana dengan $\sqrt y$ tidak mencakup cabang itu.
+- Kuadrat $3x^2+x-2=0$ dengan rumus memberi $(-1\pm5)/6$, yakni $2/3,-1$.
+- Pangkat $(3x^{-2}y)^2(3xy^{-1})^{-2}=x^{-6}y^4=y^4/x^6$, domain $xy\ne0$.
+- $\sqrt{18}+2\sqrt{32}=3\sqrt2+8\sqrt2=11\sqrt2$.
+- $\sqrt{3x+4}+2=6\Rightarrow3x+4=16\Rightarrow x=4$, cek $\sqrt{16}+2=6$.
+- Selesaikan sistem $x+y=7,\ 2x-y=2$ lewat grafik atau substitusi: $(3,4)$.
 
 #### 8. Latihan bertingkat (145 soal)
 
@@ -36122,7 +37001,7 @@ Jika hanya satu persamaan teruji, uji yang lain. Jika mengganti dua baris dengan
 
 *Model* berakar dari Latin *modulus*, ukuran kecil atau pola. Model matematis mempertahankan aspek tertentu dari keadaan yang diteliti dan mengabaikan yang lain secara eksplisit. *Asumsi* dari Latin *assumere*, mengambil atau menganggap; *validasi* terkait *validus*, kuat atau sah. Pemecahan sistem membuktikan konsekuensi dari asumsi model, bukan membuktikan model itu menggambarkan realitas dengan sempurna.
 
-1. Definisikan dua peubah dengan satuan dan domain. Misalnya \(x\) dan \(y\) banyak tiket (integer tak negatif).
+1. Definisikan dua peubah dengan satuan dan domain. Misalnya $x$ dan $y$ banyak tiket (integer tak negatif).
 2. Temukan dua hubungan independen. Terjemahkan setiap hubungan menjadi persamaan; samakan satuan.
 3. Selesaikan dengan metode yang nyaman (substitusi, penjumlahan).
 4. Periksa persamaan **dan konteks**. Solusi negatif untuk volume atau setengah koin tidak dapat dipakai.
@@ -36132,101 +37011,178 @@ Dua peubah tidak selalu perlu. Jika satu dapat segera dinyatakan melalui yang la
 
 #### 2. Bilangan: jumlah, selisih, rasio, dan domain
 
-Jumlah dua bilangan 48, yang lebih besar 8 lebih banyak. Definisikan \(x\) kecil, \(y\) besar, keduanya real dan \(x\le y\):
+Jumlah dua bilangan 48, yang lebih besar 8 lebih banyak. Definisikan $x$ kecil, $y$ besar, keduanya real dan $x\le y$:
 
-\[
+```math
 x+y=48,\quad y-x=8.
-\]
+```
 
-Jumlahkan kedua baris setelah menulis kedua sebagai \(-x+y=8\): \(2y=56\Rightarrow y=28\), \(x=20\). Cek jumlah 48, selisih 8. 
+Jumlahkan kedua baris setelah menulis kedua sebagai $-x+y=8$: $2y=56\Rightarrow y=28$, $x=20$. Cek jumlah 48, selisih 8. 
 
-Jika selisih 15 dan satu tiga kali bilangan lain, pilih \(y=3x\) dan \(y-x=15\); \(2x=15\), \(x=15/2,y=45/2\). Jika soal menuntut integer, data justru tidak layak. Jangan mengubah angka menjadi 7 dan 22 karena keduanya melanggar rasio. Ungkapan "tiga kali lebih besar" dapat ambigu; gunakan "tiga kali bilangan lain" untuk \(y=3x\), bukan \(y=x+3x\). Bila konteks tidak mengatakan mana yang lebih besar, deklarasikan urutan yang Anda pakai.
+Jika selisih 15 dan satu tiga kali bilangan lain, pilih $y=3x$ dan $y-x=15$; $2x=15$, $x=15/2,y=45/2$. Jika soal menuntut integer, data justru tidak layak. Jangan mengubah angka menjadi 7 dan 22 karena keduanya melanggar rasio.
 
-Separuh jumlah 21, sepertiga selisih 2: \((x+y)/2=21,\ (y-x)/3=2\). Jadi \(x+y=42,\ y-x=6\); \(x=18,y=24\). Setengah jumlah bukan \(x+y/2\), sehingga kurung sangat penting.
+Ungkapan "tiga kali lebih besar" dapat ambigu; gunakan "tiga kali bilangan lain" untuk $y=3x$, bukan $y=x+3x$. Bila konteks tidak mengatakan mana yang lebih besar, deklarasikan urutan yang Anda pakai.
 
-Jumlah 10 dan selisih nol memberi \((5,5)\), tetapi tidak memenuhi permintaan "bilangan genap". Jumlah dan selisih menentukan angka dengan formula
+Separuh jumlah 21, sepertiga selisih 2: $(x+y)/2=21,\ (y-x)/3=2$. Jadi $x+y=42,\ y-x=6$; $x=18,y=24$. Setengah jumlah bukan $x+y/2$, sehingga kurung sangat penting.
 
-\[
+Jumlah 10 dan selisih nol memberi $(5,5)$, tetapi tidak memenuhi permintaan "bilangan genap". Jumlah dan selisih menentukan angka dengan formula
+
+```math
 x=(S-D)/2,\qquad y=(S+D)/2
-\]
+```
 
-untuk \(D=y-x\). Jika \(S,D\) integer, kedua hasil integer tepat ketika paritas \(S\) dan \(D\) sama.
+untuk $D=y-x$. Jika $S,D$ integer, kedua hasil integer tepat ketika paritas $S$ dan $D$ sama.
 
 #### 3. Banyak benda dan nilai total
 
-Satu lembar kupon jenis A berharga Rp2.000, jenis B Rp5.000. Total 27 kupon dan nilai Rp96.000. Definisikan \(x,y\in\mathbb Z_{\ge0}\) sebagai jumlah masing-masing. Satuan semua harga rupiah.
+Satu lembar kupon jenis A berharga Rp2.000, jenis B Rp5.000. Total 27 kupon dan nilai Rp96.000. Definisikan $x,y\in\mathbb Z_{\ge0}$ sebagai jumlah masing-masing. Satuan semua harga rupiah.
 
-\[
+```math
 x+y=27,\qquad2000x+5000y=96000.
-\]
+```
 
-Bagi baris kedua dengan 1000 untuk kemudahan: \(2x+5y=96\). Kurangi \(2(x+y=27)\): \(3y=42\Rightarrow y=14\), \(x=13\). Cek \(13+14=27\), \(26.000+70.000=96.000\). Kesalahan umum adalah menjumlahkan harga satu kupon dengan jumlah kupon; satuan \(2000x\) adalah rupiah, sedangkan \(x\) saja benda.
+Bagi baris kedua dengan 1000 untuk kemudahan: $2x+5y=96$. Kurangi $2(x+y=27)$: $3y=42\Rightarrow y=14$, $x=13$. Cek $13+14=27$, $26.000+70.000=96.000$. Kesalahan umum adalah menjumlahkan harga satu kupon dengan jumlah kupon; satuan $2000x$ adalah rupiah, sedangkan $x$ saja benda.
 
-Formula umum untuk harga \(p,q\) dan jumlah \(N\), nilai total \(V\):
+Formula umum untuk harga $p,q$ dan jumlah $N$, nilai total $V$:
 
-\[
+```math
 x+y=N,\quad px+qy=V,\quad y=\frac{V-pN}{q-p},\quad x=N-y
-\]
+```
 
-dengan \(q\ne p\). Jika \(q>p\), harus \(pN\le V\le qN\) agar hitungan nonnegatif, tetapi itu belum menjamin integer. Misal \(N=10,p=2,q=5,V=24\), \(y=4/3\), tidak layak untuk jumlah benda. Bila \(p=q\), nilai \(V=pN\) berulang dari data pertama sehingga tak menentukan komposisi; bila tidak sama, data kontradiktif.
+dengan $q\ne p$. Jika $q>p$, harus $pN\le V\le qN$ agar hitungan nonnegatif, tetapi itu belum menjamin integer. Misal $N=10,p=2,q=5,V=24$, $y=4/3$, tidak layak untuk jumlah benda. Bila $p=q$, nilai $V=pN$ berulang dari data pertama sehingga tak menentukan komposisi; bila tidak sama, data kontradiktif.
 
-Tiket anak dan dewasa, koin denominasi berbeda, paket langganan dengan dua tarif tetap berlaku sama. Contoh 50 tiket, tarif 8 dan 12 ribu, penerimaan 496 ribu: \(x+y=50,8x+12y=496\). Kurangi 8 kali pertama: \(4y=96\Rightarrow y=24,x=26\). Jika hanya jumlah orang dan kedua tarif diketahui, tanpa penerimaan total, \(x+y=50\) saja tidak cukup. R2 latihan 11.116 memberi jumlah dan dua harga tanpa penerimaan; di sini kita sengaja menunjukkan kekurangan data, bukan mengarang nilai.
+Model nilai total berlaku pula untuk tiket anak dan dewasa, koin bernilai berbeda, atau dua paket langganan dengan tarif tetap.
+
+**Contoh:** terjual 50 tiket dengan tarif 8 ribu dan 12 ribu rupiah. Penerimaan total 496 ribu rupiah.
+
+$x+y=50,\qquad 8x+12y=496.$
+
+Kurangi delapan kali persamaan jumlah dari persamaan nilai untuk menghilangkan $x$.
+
+$4y=96,\qquad y=24,\quad x=26.$
+
+Jika hanya jumlah tiket dan kedua tarif diketahui tanpa penerimaan total, satu persamaan $x+y=50$ tidak cukup untuk menentukan kedua jumlah. R2 latihan 11.116 memberikan jumlah dan dua harga tanpa penerimaan. Kita tidak boleh mengarang data yang hilang.
 
 #### 4. Nilai berdasarkan massa/volume, dan laju perjalanan
 
-Untuk campuran dua jenis buah 20 kg, harga Rp18.000/kg dan Rp30.000/kg, nilai total Rp480.000. \(x,y\) kg tak negatif; massa boleh pecahan. \(x+y=20,\ 18x+30y=480\) dalam ribuan rupiah. \(12y=120\Rightarrow y=10,x=10\). Model mengasumsikan harga proporsional ke massa, tanpa biaya lain.
+Untuk campuran dua jenis buah 20 kg, harga Rp18.000/kg dan Rp30.000/kg, nilai total Rp480.000. $x,y$ kg tak negatif; massa boleh pecahan. $x+y=20,\ 18x+30y=480$ dalam ribuan rupiah. $12y=120\Rightarrow y=10,x=10$. Model mengasumsikan harga proporsional ke massa, tanpa biaya lain.
 
-Model serupa pada dua laju perjalanan. Kendaraan berkendara selama 5 jam, jarak 260 km. Pada ruas pertama rata-rata 80 km/jam, ruas kedua 40 km/jam. \(x,y\) jam di masing-masing ruas; total waktu \(x+y=5\), total jarak \(80x+40y=260\). Kurangi 40 kali pertama: \(40x=60\Rightarrow x=1.5\) jam, \(y=3.5\) jam. Cek \(120+140=260\). Metode satu peubah \(y=5-x\) menghasilkan \(80x+40(5-x)=260\), sama.
+**Contoh perjalanan.** Seseorang berkendara selama 5 jam dengan jarak total 260 km. Pada ruas pertama laju rata-ratanya 80 km/jam; pada ruas kedua 40 km/jam.
 
-**Epistemologi laju.** Rumus \(d=vt\) berlaku untuk laju rata-rata pada bagian yang dimaksud, bukan bahwa setiap detik kecepatannya konstan. Laju 80 km/jam dikali jam memberi km. Jika dua bagian berlawanan arah, bedakan jarak total dengan perpindahan; soal ini menjumlahkan jarak. Angin atau arus dapat memengaruhi laju efektif; jika laju efektif sudah diketahui, metode sama. Tidak perlu menganggap data angin, arus, suhu, listrik, atau densitas sebagai pengukuran nyata; ini skenario matematika.
+Misalkan $x$ dan $y$ adalah lama perjalanan pada masing-masing ruas (dalam jam). Jumlahkan waktu dan jarak secara terpisah.
 
-Pesawat dalam model hipotetis memiliki laju 720 dan 480 km/jam pada dua kondisi angin, waktu total 4 jam, jarak 2400 km. \(x+y=4,\ 720x+480y=2400\Rightarrow x=2,y=2\). Perahu mengalami laju efektif 18 dan 6 km/jam, total 7 jam, jarak 78 km; \(x+y=7,18x+6y=78\Rightarrow12x=36\Rightarrow x=3,y=4\). R1 mencakup dua keluarga ini; jangan mengartikan laju sebagai selalu sama terhadap air atau udara.
+$x+y=5$
 
-Formula satu hubungan dengan dua peubah memerlukan data tambahan: jika laju \(v=12\) m/detik diketahui dan jarak 48 m, \(d=vt\) memberi \(t=4\) detik. Untuk densitas tetap \(\rho=3\) kg/liter dan massa 9 kg, \(m=\rho V\) memberi \(V=3\) liter. Relasi suhu \(C=(5/9)(F-32)\) dan nilai \(C=20\) menentukan \(F=68\); relasi listrik ideal \(E=IR\) dengan \(I=2\) A dan \(E=12\) V menentukan \(R=6\) ohm (jika \(I\ne0\)). Ini dua peubah linear ketika koefisien yang lain sudah diketahui; jika kedua faktor seperti \(I,R\) tak diketahui, produk \(IR\) nonlinear dan perlu metode lain. Latihan R1 1.6 telah dibahas penuh di 4.1; di sini jalur sistem diterapkan pada keluarga praktis yang memiliki dua hubungan.
+$80x+40y=260.$
+
+Kurangi 40 kali persamaan waktu dari persamaan jarak.
+
+$40x=60,\qquad x=1.5.$
+
+$y=5-1.5=3.5.$
+
+Pemeriksaan jaraknya: $80(1.5)+40(3.5)=120+140=260$ km. Kedua waktu tidak negatif.
+
+Metode satu peubah menghasilkan persamaan yang sama: substitusikan $y=5-x$ ke persamaan jarak untuk memperoleh $80x+40(5-x)=260$.
+
+**Epistemologi laju.** Rumus $d=vt$ berlaku untuk laju rata-rata pada bagian yang dimaksud, bukan bahwa setiap detik kecepatannya konstan. Laju 80 km/jam dikali jam memberi km. Jika dua bagian berlawanan arah, bedakan jarak total dengan perpindahan; soal ini menjumlahkan jarak. Angin atau arus dapat memengaruhi laju efektif; jika laju efektif sudah diketahui, metode sama. Tidak perlu menganggap data angin, arus, suhu, listrik, atau densitas sebagai pengukuran nyata; ini skenario matematika.
+
+**Contoh pesawat.** Dalam model hipotetis, laju 720 dan 480 km/jam pada dua kondisi angin, waktu total 4 jam, jarak 2400 km. Misalkan $x,y$ masing-masing waktu dalam jam.
+
+$x+y=4,\qquad 720x+480y=2400.$
+
+Eliminasi $y$:
+
+$240x=480,\qquad x=2,\quad y=2.$
+
+**Contoh perahu.** Laju efektif 18 dan 6 km/jam, waktu total 7 jam, jarak 78 km.
+
+$x+y=7,\qquad 18x+6y=78.$
+
+$12x=36,\qquad x=3,\quad y=4.$
+
+Dalam kedua contoh, yang dipakai adalah laju efektif yang sudah diketahui. Laju terhadap air atau udara tidak selalu sama dengan laju terhadap daratan. Kedua keluarga model dibahas pula dalam R1.
+
+Satu hubungan yang memuat dua peubah memerlukan data tambahan. Perhatikan empat contoh ketika salah satu peubah diketahui:
+
+- **Laju:** $v=12$ m/detik dan jarak 48 m. Dari $d=vt$, diperoleh $t=4$ detik.
+- **Densitas:** $\rho=3$ kg/liter dan massa 9 kg. Dari $m=\rho V$, diperoleh $V=3$ liter.
+- **Suhu:** $C=\frac59(F-32)$ dan $C=20$. Tambahkan 32 setelah mengalikan 20 dengan $9/5$, sehingga $F=68$.
+- **Listrik ideal:** $E=IR$, $I=2$ A dan $E=12$ V. Karena $I\ne0$, diperoleh $R=6$ ohm.
+
+Masing-masing menjadi hubungan linear dalam dua peubah jika pengali atau koefisien lainnya sudah diketahui. Jika kedua faktor seperti $I$ dan $R$ tidak diketahui, produknya tidak linear dan memerlukan metode lain.
+
+Latihan R1 1.6 telah dibahas penuh di 4.1; di sini jalur sistem diterapkan pada keluarga masalah praktis dengan dua hubungan.
 
 #### 5. Campuran: jumlah dan kuantitas komponen
 
 *Concentration* (konsentrasi) terkait Latin *con-* (bersama), *centrum* (pusat); di sini proporsi komponen yang dimaksud. *Dilusi* dari Latin *diluere*, mengencerkan. Gunakan model abstrak larutan ideal dengan kuantitas aditif dan proporsi diukur dalam basis sama, bukan instruksi mencampur bahan nyata. Jika memakai massa, semua variabel massa dan proporsi massa; jika volume, diasumsikan volume aditif.
 
-Misalkan 80 mL campuran dengan kadar pewarna 25% dibuat dari larutan 10% dan 40%. \(x,y\) mL dari kedua larutan:
+Misalkan 80 mL campuran dengan kadar pewarna 25% dibuat dari larutan 10% dan 40%. $x,y$ mL dari kedua larutan:
 
-\[
+```math
 x+y=80,\quad 0.10x+0.40y=0.25(80).
-\]
+```
 
-Kalikan 100, \(10x+40y=2000\). Kurangkan 10 kali persamaan jumlah: \(30y=1200\Rightarrow y=40,x=40\). Cek kuantitas pewarna \(4+16=20\) mL pada model, 25% dari 80 mL.
+Kalikan 100, $10x+40y=2000$. Kurangkan 10 kali persamaan jumlah: $30y=1200\Rightarrow y=40,x=40$. Cek kuantitas pewarna $4+16=20$ mL pada model, 25% dari 80 mL.
 
 ![Diagram skematis konservasi komponen, volume dan kadar dua bagian (tidak berskala).](books/basic-math/assets/mixture-model.svg)
 
-Secara umum \(p,q,r\) kadar sebagai bilangan antara 0 dan 1, target total \(T>0\):
+Secara umum $p,q,r$ kadar sebagai bilangan antara 0 dan 1, target total $T>0$:
 
-\[
+```math
 x+y=T,\quad px+qy=rT.
-\]
+```
 
-Jika \(p\ne q\), \(y=T(r-p)/(q-p)\), \(x=T(q-r)/(q-p)\). Bila \(p<q\), kedua volume tidak negatif tepat ketika \(p\le r\le q\). Bukti lain: \(r=(x/T)p+(y/T)q\) adalah rata-rata berbobot; bobot tak negatif dan berjumlah 1. Karena itu kadar akhir tidak mungkin di luar kedua kadar awal. Jika kadar sama, hanya target sama dapat dicapai dan komposisinya tidak unik.
+Jika $p\ne q$, $y=T(r-p)/(q-p)$, $x=T(q-r)/(q-p)$. Bila $p<q$, kedua volume tidak negatif tepat ketika $p\le r\le q$. Bukti lain: $r=(x/T)p+(y/T)q$ adalah rata-rata berbobot; bobot tak negatif dan berjumlah 1.
 
-Contoh ketidaklayakan: butuh 10 L kadar 35% dari larutan 10% dan 20%. \(10x+20y=350,\ x+y=10\Rightarrow10y=250\Rightarrow y=25,x=-15\). Solusi real ada tetapi negatif, jadi model tidak layak. Jika sumber 20% diganti 50%, \(y=10(35-10)/(50-10)=25/4\) dan \(x=15/4\). Contoh target 5% dari 12% dan 18% juga gagal; bila sumber 18% diganti 2%, jumlah 5 L membutuhkan \(5(5-2)/(12-2)=1.5\) L sumber 12%, sisanya 3.5 L sumber 2%. Periksa dengan \(0.12(1.5)+0.02(3.5)=0.25\), yakni 5% dari 5 L.
+Karena itu kadar akhir tidak mungkin di luar kedua kadar awal. Jika kadar sama, hanya target sama dapat dicapai dan komposisinya tidak unik.
+
+**Contoh yang tidak layak.** Kita membutuhkan 10 L dengan kadar 35%, tetapi sumber hanya berkadar 10% dan 20%.
+
+$x+y=10,\qquad10x+20y=350.$
+
+Kurangi sepuluh kali persamaan jumlah.
+
+$10y=250,\qquad y=25,\quad x=-15.$
+
+Solusi real ada, tetapi $x<0$, sehingga tidak memenuhi syarat model campuran. Secara intuitif, mencampur kedua sumber itu tidak mungkin menghasilkan kadar di atas 20%.
+
+Jika sumber 20% diganti dengan 50%, gunakan rumus sebelumnya:
+
+$y=\frac{10(35-10)}{50-10}=\frac{25}{4},\qquad x=\frac{15}{4}.$
+
+Kedua volume kini tidak negatif.
+
+Contoh lain: target 5% dari sumber 12% dan 18% gagal karena target terlalu rendah. Jika sumber 18% diganti dengan 2%, untuk membuat 5 L dibutuhkan sumber 12% sebanyak
+
+$\frac{5(5-2)}{12-2}=1.5\ \mathrm{L}.$
+
+Sisanya 3.5 L berasal dari sumber 2%. Periksa kuantitas komponen:
+
+$0.12(1.5)+0.02(3.5)=0.25,$
+
+yaitu tepat 5% dari 5 L.
 
 #### 6. Air murni, penggantian sebagian cairan, kapasitas, penguapan
 
-**Dilusi ke target total.** Butuh 250 mL kadar 12% dari larutan 30% dan pelarut murni (kadar 0%). \(x+y=250,\ 0.30x=0.12(250)=30\Rightarrow x=100,y=150\). Ini model matematika, bukan petunjuk eksperimen.
+**Dilusi ke target total.** Butuh 250 mL kadar 12% dari larutan 30% dan pelarut murni (kadar 0%). $x+y=250,\ 0.30x=0.12(250)=30\Rightarrow x=100,y=150$. Ini model matematika, bukan petunjuk eksperimen.
 
-**Dilusi dari jumlah awal tetap.** Awalnya 120 g campuran 25% komponen; tambah pelarut murni \(x\), total baru \(y\). \(y=120+x,\ 0.15y=0.25(120)\Rightarrow y=200,x=80\) g. Model volume juga mengikuti pola bila aditif. Kadar akhir 0 tidak dapat dicapai dengan penambahan pelarut berhingga jika komponen awal positif.
+**Dilusi dari jumlah awal tetap.** Awalnya 120 g campuran 25% komponen; tambah pelarut murni $x$, total baru $y$. $y=120+x,\ 0.15y=0.25(120)\Rightarrow y=200,x=80$ g. Model volume juga mengikuti pola bila aditif. Kadar akhir 0 tidak dapat dicapai dengan penambahan pelarut berhingga jika komponen awal positif.
 
-**Penggantian dengan volume tetap.** Tangki abstrak 12 L berisi larutan merata 30%. Keluarkan \(x\) L dan ganti dengan komponen murni \(x\) L; sisa awal \(y\) L, \(x+y=12\). Target 65% memberi \(1x+0.30y=0.65(12)=7.8\). Kurangi \(0.30(x+y=12)\): \(0.70x=4.2\Rightarrow x=6,y=6\). Cek \(6+1.8=7.8\); syarat \(0\le x\le12\). Ini mengasumsikan campuran awal homogen sebelum pengeluaran; tidak mengklaim dinamika proses.
+**Penggantian dengan volume tetap.** Tangki abstrak 12 L berisi larutan merata 30%. Keluarkan $x$ L dan ganti dengan komponen murni $x$ L; sisa awal $y$ L, $x+y=12$. Target 65% memberi $1x+0.30y=0.65(12)=7.8$. Kurangi $0.30(x+y=12)$: $0.70x=4.2\Rightarrow x=6,y=6$. Cek $6+1.8=7.8$; syarat $0\le x\le12$. Ini mengasumsikan campuran awal homogen sebelum pengeluaran; tidak mengklaim dinamika proses.
 
-**Kapasitas.** Wadah maksimum 10 L, awal 4 L kadar 60%; tambah pelarut \(x\) agar kadar 30% pada total \(y\): \(y=4+x,0.30y=2.4\Rightarrow y=8,x=4\), muat. Target 15% memberi \(y=16,x=12\), tidak muat. Kendala kapasitas bukan bagian dari dua persamaan, melainkan syarat solusi fisik model.
+**Kapasitas.** Wadah maksimum 10 L, awal 4 L kadar 60%; tambah pelarut $x$ agar kadar 30% pada total $y$: $y=4+x,0.30y=2.4\Rightarrow y=8,x=4$, muat. Target 15% memberi $y=16,x=12$, tidak muat. Kendala kapasitas bukan bagian dari dua persamaan, melainkan syarat solusi fisik model.
 
-**Penguapan ideal.** Campuran 200 g, komponen tak menguap 20% (40 g). Andaikan hanya pelarut hilang, sisa \(y\), kehilangan \(x\): \(x+y=200,0.50y=40\Rightarrow y=80,x=120\). Syarat target setidaknya kadar awal dan sisa massa tidak kurang dari massa komponen. Target 10% memberi \(y=400\), \(x=-200\), tidak sesuai penguapan. Ketika target 100%, model mengatakan semua pelarut hilang; perhitungan ini bukan jaminan proses fisik benar-benar demikian.
+**Penguapan ideal.** Campuran 200 g, komponen tak menguap 20% (40 g). Andaikan hanya pelarut hilang, sisa $y$, kehilangan $x$: $x+y=200,0.50y=40\Rightarrow y=80,x=120$. Syarat target setidaknya kadar awal dan sisa massa tidak kurang dari massa komponen. Target 10% memberi $y=400$, $x=-200$, tidak sesuai penguapan. Ketika target 100%, model mengatakan semua pelarut hilang; perhitungan ini bukan jaminan proses fisik benar-benar demikian.
 
 #### 7. Review dan audit data
 
-- \(x^{n+5}/x^2=x^{n+3}\) bila \(x\ne0\), \(n\) integer dalam aturan ini.
-- \((4x+3)^2=16x^2+24x+9\).
-- \(\frac{2x-1}{(x-1)(x+2)}-\frac1{x+2}=\frac{x}{(x-1)(x+2)}\), domain \(x\ne1,-2\).
-- Substitusi \(y=3x-2,\ 2x+y=8\) memberi \(5x=10\Rightarrow(2,4)\).
-- Eliminasi \(\{3x+2y=8,4x-2y=6\}\) memberi \(7x=14,\ y=1\), pasangan \((2,1)\).
+- $x^{n+5}/x^2=x^{n+3}$ bila $x\ne0$, $n$ integer dalam aturan ini.
+- $(4x+3)^2=16x^2+24x+9$.
+- $\frac{2x-1}{(x-1)(x+2)}-\frac1{x+2}=\frac{x}{(x-1)(x+2)}$, domain $x\ne1,-2$.
+- Substitusi $y=3x-2,\ 2x+y=8$ memberi $5x=10\Rightarrow(2,4)$.
+- Eliminasi $\{3x+2y=8,4x-2y=6\}$ memberi $7x=14,\ y=1$, pasangan $(2,1)$.
 
 Untuk setiap model tulis persamaan serta domain. Solusi matematis boleh tidak layak, data kurang tidak boleh diisi dengan tebakan, satuan harus konsisten dan pernyataan akhir harus menjawab objek yang ditanya. Pada aplikasi perjalanan dan nilai R1, metode satu peubah yang lama ekuivalen dengan mengeliminasi satu baris sistem. Ini menutup jembatan dua peubah dari R1, bukan mengklaim semua model dunia linear.
 
@@ -36578,15 +37534,45 @@ Perluasan yang kita tambahkan dari Lang: kondisi determinan nonnol dan tiga peub
 | Dua garis | Grafik pada sumbu sama | Titik potong bisa merupakan pendekatan |
 | Satu peubah mudah diisolasi | Substitusi | Kembali untuk peubah lain |
 | Koefisien dapat dilawankan | Eliminasi | Simpan baris awal atau pivot |
-| Baris hasil \(0=K\ne0\) | Kontradiksi | Himpunan kosong |
-| Baris hasil \(0=0\) | Identitas | Kondisi asal tetap berlaku |
-| Dua persamaan umum | Determinan \(\Delta=ad-bc\) | Bagi hanya jika \(\Delta\ne0\) |
+| Baris hasil $0=K\ne0$ | Kontradiksi | Himpunan kosong |
+| Baris hasil $0=0$ | Identitas | Kondisi asal tetap berlaku |
+| Dua persamaan umum | Determinan $\Delta=ad-bc$ | Bagi hanya jika $\Delta\ne0$ |
 | Tiga peubah | Eliminasi dua tahap | Pengecekan ke ketiga baris |
 | Situasi verbal | Lima tahap | Satuan, domain, kelayakan |
 
-Misal sistem \(4x-y=9,\ 2x+3y=1\). Dari pertama \(y=4x-9\); substitusi ke kedua \(2x+12x-27=1\Rightarrow14x=28\Rightarrow x=2,y=-1\). Dengan eliminasi, kalikan pertama 3 dan tambah kedua, hasil \(14x=28\) sama. Pemeriksaan \(8-(-1)=9,\ 4+3(-1)=1\). Grafik \(y=4x-9\) dan \(y=(1-2x)/3\) memiliki slope berbeda sehingga tepat satu pertemuan, \((2,-1)\).
+Misalkan sistemnya
 
-Pada \(\{3x+2y=6,\ -6x-4y=-12\}\), tambah dua kali pertama ke kedua memberi \(0=0\); masih ada garis \(3x+2y=6\), bukan seluruh bidang. Pada \(\{3x+2y=6,\ -6x-4y=-10\}\), tambah memberi \(0=2\), tidak mungkin. Pada dua baris seluruhnya nol, periksa konstanta dan bedakan seluruh bidang dari kosong. Dua garis vertikal berbeda juga inkonsisten. 
+$4x-y=9,\qquad 2x+3y=1.$
+
+**Substitusi.** Isolasi $y=4x-9$ dari persamaan pertama. Masukkan seluruh bentuk itu ke persamaan kedua.
+
+$2x+3(4x-9)=1$
+
+$14x=28,\qquad x=2.$
+
+$y=4(2)-9=-1.$
+
+**Eliminasi.** Kalikan persamaan pertama dengan 3, lalu jumlahkan dengan persamaan kedua. Hasilnya $14x=28$, sehingga nilai $x$ dan $y$ sama.
+
+**Pemeriksaan.** Pada persamaan pertama, $8-(-1)=9$. Pada persamaan kedua, $4+3(-1)=1$.
+
+Grafik $y=4x-9$ dan $y=(1-2x)/3$ mempunyai kemiringan berbeda. Keduanya bertemu tepat di $(2,-1)$.
+
+Perhatikan dua sistem yang hampir serupa.
+
+**Dependen:**
+
+$3x+2y=6,\qquad -6x-4y=-12.$
+
+Tambahkan dua kali persamaan pertama ke persamaan kedua. Hasilnya $0=0$, tetapi kondisi pertama masih berlaku. Jadi solusi adalah seluruh garis $3x+2y=6$, bukan seluruh bidang.
+
+**Inkonsisten:**
+
+$3x+2y=6,\qquad -6x-4y=-10.$
+
+Operasi yang sama menghasilkan $0=2$. Ini kontradiksi; tidak ada pasangan yang memenuhi keduanya.
+
+Jika kedua baris koefisien seluruhnya nol, periksa konstanta pada masing-masing baris. Himpunan solusi dapat berupa seluruh bidang atau himpunan kosong. Dua garis vertikal yang berbeda juga membentuk sistem inkonsisten.
 
 Dalam data praktis, independen dalam arti solusi unik tidak berarti data benar secara empiris. Contoh dua tarif menghasilkan jumlah barang negatif jika nilai total tidak mungkin; solusi aljabar masih ada, tetapi tidak memenuhi batas model. Ini sebabnya pemeriksaan konteks merupakan langkah tersendiri.
 
@@ -36594,27 +37580,39 @@ Dalam data praktis, independen dalam arti solusi unik tidak berarti data benar s
 
 ##### Sudut berkomplemen
 
-*Komplemen* dari Latin *complere*, melengkapi. Dua sudut berkomplemen jika jumlah ukurannya \(90^\circ\). Misalnya satu sudut \(6^\circ\) lebih dari tiga kali sudut lain. Dengan \(x\) sudut kecil dan \(y\) besar,
+*Komplemen* dari Latin *complere*, melengkapi. Dua sudut berkomplemen jika jumlah ukurannya $90^\circ$. Misalnya satu sudut $6^\circ$ lebih dari tiga kali sudut lain. Dengan $x$ sudut kecil dan $y$ besar,
 
-\[
+```math
 x+y=90,\quad y=3x+6.
-\]
+```
 
-Substitusi memberi \(4x=84\Rightarrow x=21^\circ\) dan \(y=69^\circ\). Keduanya nonnegatif, jumlah 90, dan \(69=3(21)+6\). Jika relasi menghasilkan ukuran negatif, model sudut nonnegatif tidak layak. Ini pengantar pemodelan; geometri sudut akan diaudit lebih lanjut pada domain Basic Math bagian geometri.
+Substitusi memberi $4x=84\Rightarrow x=21^\circ$ dan $y=69^\circ$. Keduanya nonnegatif, jumlah 90, dan $69=3(21)+6$. Jika relasi menghasilkan ukuran negatif, model sudut nonnegatif tidak layak. Ini pengantar pemodelan; geometri sudut akan diaudit lebih lanjut pada domain Basic Math bagian geometri.
 
 ##### Pembobotan dua laju dalam model uang hipotetis
 
 Contoh aritmetika murni: total 20.000 unit uang terbagi antara dua kuantitas, dengan laju tetap masing-masing 4% dan 8% dalam satu periode. Mencari jumlah agar hasil total sama dengan laju 5% pada keseluruhan. Ini **bukan** saran keuangan; diasumsikan kedua laju tetap dan tanpa biaya, pajak, waktu berbeda, penggandaan atau risiko. 
 
-\[
+```math
 x+y=20000,\quad 0.04x+0.08y=0.05(20000).
-\]
+```
 
-Kalikan persamaan nilai dengan 100; kurangi \(4\) kali pertama: \(4y=20000\Rightarrow y=5000,x=15000\). Pemeriksaan \(0.04(15000)+0.08(5000)=600+400=1000\). Laju efektif adalah rata-rata berbobot; jika target di luar interval 4–8%, tidak ada pembagian nonnegatif. Struktur sama dengan campuran ideal. Satuan konsisten: hasil per periode adalah unit uang, bukan angka persentase.
+Kalikan persamaan nilai dengan 100, sehingga $4x+8y=100000$. Kurangi empat kali persamaan jumlah.
+
+$4y=20000,\qquad y=5000,\quad x=15000.$
+
+Periksa hasil per periode:
+
+$0.04(15000)+0.08(5000)=600+400=1000.$
+
+Laju efektif adalah rata-rata berbobot. Karena itu, jika target berada di luar interval 4–8%, tidak ada pembagian dengan kedua jumlah tidak negatif.
+
+Struktur ini sama seperti model campuran ideal. Satuan hasil per periode adalah unit uang, bukan angka persentase.
 
 #### 4. Petunjuk latihan
 
-Seluruh keluarga suplementasi sumber terdiri dari sistem numerik dua peubah, kadang nama peubah bukan \(x,y\), salah satu baris satu peubah saja, koefisien lebih besar, bentuk eksplisit atau implisit, homogen, dependen dan inkonsisten; aplikasi bilangan, harga, massa, kadar, dilusi dan sudut. Evaluasi juga mencakup laju pembobotan uang. Buat perhitungan eksak, tulis urutan pasangan sesuai nama peubah, dan gunakan grafik ketika diperintahkan.
+Seluruh keluarga suplementasi sumber terdiri dari sistem numerik dua peubah, kadang nama peubah bukan $x,y$, salah satu baris satu peubah saja, koefisien lebih besar, bentuk eksplisit atau implisit, homogen, dependen dan inkonsisten; aplikasi bilangan, harga, massa, kadar, dilusi dan sudut.
+
+Evaluasi juga mencakup laju pembobotan uang. Buat perhitungan eksak, tulis urutan pasangan sesuai nama peubah, dan gunakan grafik ketika diperintahkan.
 
 #### 5. Latihan tambahan (119 soal)
 
@@ -36908,24 +37906,26 @@ Sebelum melanjutkan, pembaca harus dapat mengerjakan tiga bentuk sistem (unik, d
 
 #### 1. Membaca simbol sebagai janji makna
 
-*Simbol*, dari Yunani *symbolon*, tanda pengenal atau bagian yang dipadankan; *notasi*, dari Latin *notare*, menandai. Notasi adalah kesepakatan representasi, bukan objek itu sendiri. Huruf \(x\) dapat berarti peubah, konstanta, atau label sesuai konteks. Jangan membaca simbol tanpa mengetahui domain dan pernyataan yang menaunginya.
+*Simbol*, dari Yunani *symbolon*, tanda pengenal atau bagian yang dipadankan; *notasi*, dari Latin *notare*, menandai. Notasi adalah kesepakatan representasi, bukan objek itu sendiri. Huruf $x$ dapat berarti peubah, konstanta, atau label sesuai konteks. Jangan membaca simbol tanpa mengetahui domain dan pernyataan yang menaunginya.
 
 | Simbol | Cara baca dan makna | Contoh atau kondisi |
 |---|---|---|
-| \((\,)\), \([\,]\), \(\{\,\}\) | tanda pengelompokan | \(2[3+(4-1)]\); kurawal dapat pula menandai himpunan atau sistem |
-| \(=\), \(\ne\) | sama, tidak sama | \(2+3=5,\ 2+3\ne6\) |
-| \(\approx\) | mendekati, bukan persis sama | \(\sqrt2\approx1.414\) |
-| \(>,<,\ge,\le\) | lebih besar/kecil, dengan atau tanpa kesamaan | \(3<5,\ 5\le5\) |
-| \(x\) | bilangan yang ditetapkan atau berubah | \(x+2=7\) berarti cari \(x\) dalam domain |
-| \(-x\) | invers penjumlahan \(x\) | jika \(x=-3\), \(-x=3\) |
-| \(|x|\) | nilai mutlak, jarak ke nol untuk real | \(|-3|=3\) |
-| \(1/x\) | invers perkalian atau resiprokal | \(x\ne0\) |
-| \((a,b)\) | pasangan terurut; urutan penting | \((1,2)\ne(2,1)\) |
-| \(\pi\) | konstanta irasional rasio keliling terhadap diameter dalam geometri Euclid | \(\pi\approx3.14159\), bukan 3.14 persis |
-| \(\sqrt a\) | akar kuadrat utama (nonnegatif) | \(a\ge0\) dalam real |
-| \(-\sqrt a\) | lawan akar utama, sering disebut akar sekunder | jika \(a>0\), negatif; jika \(a=0\), sama-sama nol |
+| $(\,)$, $[\,]$, $\{\,\}$ | tanda pengelompokan | $2[3+(4-1)]$; kurawal dapat pula menandai himpunan atau sistem |
+| $=$, $\ne$ | sama, tidak sama | $2+3=5,\ 2+3\ne6$ |
+| $\approx$ | mendekati, bukan persis sama | $\sqrt2\approx1.414$ |
+| $>,<,\ge,\le$ | lebih besar/kecil, dengan atau tanpa kesamaan | $3<5,\ 5\le5$ |
+| $x$ | bilangan yang ditetapkan atau berubah | $x+2=7$ berarti cari $x$ dalam domain |
+| $-x$ | invers penjumlahan $x$ | jika $x=-3$, $-x=3$ |
+| $\lvert x\rvert$ | nilai mutlak, jarak ke nol untuk real | $\lvert -3\rvert=3$ |
+| $1/x$ | invers perkalian atau resiprokal | $x\ne0$ |
+| $(a,b)$ | pasangan terurut; urutan penting | $(1,2)\ne(2,1)$ |
+| $\pi$ | konstanta irasional rasio keliling terhadap diameter dalam geometri Euclid | $\pi\approx3.14159$, bukan 3.14 persis |
+| $\sqrt a$ | akar kuadrat utama (nonnegatif) | $a\ge0$ dalam real |
+| $-\sqrt a$ | lawan akar utama, sering disebut akar sekunder | jika $a>0$, negatif; jika $a=0$, sama-sama nol |
 
-Istilah *parenthesis* berkaitan dengan Yunani *parenthesis*, penyisipan; *bracket* ialah kurung siku; *brace* ialah kurung kurawal. Bentuk yang sama dapat punya fungsi berlainan: \((2,3)\) pasangan jika sedang membahas koordinat, interval terbuka jika sedang membahas himpunan bilangan real. Notasi dikendalikan oleh jenis objek. Contoh \(\sqrt9=3\), bukan \(\pm3\), sedangkan persamaan \(x^2=9\) memiliki dua solusi \(\pm3\). 
+Istilah *parenthesis* berkaitan dengan Yunani *parenthesis*, penyisipan; *bracket* ialah kurung siku; *brace* ialah kurung kurawal. Bentuk yang sama dapat punya fungsi berlainan: $(2,3)$ pasangan jika sedang membahas koordinat, interval terbuka jika sedang membahas himpunan bilangan real.
+
+Notasi dikendalikan oleh jenis objek. Contoh $\sqrt9=3$, bukan $\pm3$, sedangkan persamaan $x^2=9$ memiliki dua solusi $\pm3$.
 
 #### 2. Sifat dasar bilangan real dan bukti nol
 
@@ -36933,34 +37933,56 @@ Istilah *parenthesis* berkaitan dengan Yunani *parenthesis*, penyisipan; *bracke
 
 | Hukum | Berlaku untuk real | Uji dan batas |
 |---|---|---|
-| Komutatif | \(a+b=b+a,\ ab=ba\) | \(7+3=3+7,\ 7\cdot3=3\cdot7\); tidak untuk pengurangan/pembagian |
-| Asosiatif | \((a+b)+c=a+(b+c),\ (ab)c=a(bc)\) | \(2(3\cdot4)=(2\cdot3)4\) |
-| Distributif kiri dan kanan | \(a(b+c)=ab+ac,\ (b+c)a=ba+ca\) | \(-4(x-3)=-4x+12\) |
-| Identitas | \(a+0=a,\ a\cdot1=a\) | bukan berarti nol boleh menjadi pembagi |
-| Invers | \(a+(-a)=0,\ a(1/a)=1\) jika \(a\ne0\) | invers unik |
-| Nol | \(a0=0a=0,\ 0/a=0\) bila \(a\ne0\) | \(a/0\) tak terdefinisi termasuk \(0/0\) |
-| Negasi ganda | \(-(-a)=a\) | \(a\) dapat negatif sendiri |
+| Komutatif | $a+b=b+a,\ ab=ba$ | $7+3=3+7,\ 7\cdot3=3\cdot7$; tidak untuk pengurangan/pembagian |
+| Asosiatif | $(a+b)+c=a+(b+c),\ (ab)c=a(bc)$ | $2(3\cdot4)=(2\cdot3)4$ |
+| Distributif kiri dan kanan | $a(b+c)=ab+ac,\ (b+c)a=ba+ca$ | $-4(x-3)=-4x+12$ |
+| Identitas | $a+0=a,\ a\cdot1=a$ | bukan berarti nol boleh menjadi pembagi |
+| Invers | $a+(-a)=0,\ a(1/a)=1$ jika $a\ne0$ | invers unik |
+| Nol | $a0=0a=0,\ 0/a=0$ bila $a\ne0$ | $a/0$ tak terdefinisi termasuk $0/0$ |
+| Negasi ganda | $-(-a)=a$ | $a$ dapat negatif sendiri |
 
-Alasan \(a\cdot0=0\): karena \(0+0=0\), distribusi memberi \(a\cdot0=a(0+0)=a\cdot0+a\cdot0\). Tambahkan invers dari \(a\cdot0\) pada kedua ruas: \(0=a\cdot0\). Komutatif memberi \(0a=0\). Bila \(0/a\) berarti bilangan \(q\) dengan \(aq=0\) dan \(a\ne0\), kalikan invers \(1/a\), sehingga \(q=0\). Ketika \(a=0\), setiap real \(q\) memenuhi \(0q=0\); tidak ada hasil bagi unik, sehingga \(0/0\) tidak didefinisikan. Jika pembilang bukan nol, persamaan \(0q=c\ne0\) mustahil. Sumber pada hlm. 869 mengulang \(0/a=0\) sebelum frasa tak terdefinisi; pernyataan kedua yang benar harus tentang pembagian oleh nol.
+**Mengapa perkalian dengan nol menghasilkan nol?** Karena $0+0=0$, sifat distributif memberi
 
-Identitas dan invers bukan sinonim; identitas adalah unsur yang tidak mengubah objek di bawah operasi tertentu, invers adalah pasangan yang menghasilkan identitas. Negasi ganda mengikuti keunikan invers penjumlahan: \(a+(-a)=0\), maka \(a\) adalah invers dari \(-a\).
+$a\cdot0=a(0+0)=a\cdot0+a\cdot0.$
+
+Tambahkan lawan dari $a\cdot0$ pada kedua ruas. Hasilnya $0=a\cdot0$. Sifat komutatif juga memberi $0a=0$.
+
+**Mengapa pembagian dengan nol tidak didefinisikan?** Jika $a\ne0$, hasil bagi $0/a$ adalah bilangan $q$ yang memenuhi $aq=0$. Kalikan dengan invers $1/a$; hasilnya $q=0$.
+
+Jika $a=0$, setiap real $q$ memenuhi $0q=0$. Tidak ada satu hasil bagi unik, sehingga $0/0$ tidak didefinisikan. Jika pembilang bukan nol, persamaan $0q=c\ne0$ mustahil.
+
+Catatan sumber: hlm. 869 mengulang $0/a=0$ sebelum frasa tak terdefinisi. Pernyataan kedua yang benar harus tentang pembagian oleh nol.
+
+Identitas dan invers bukan sinonim; identitas adalah unsur yang tidak mengubah objek di bawah operasi tertentu, invers adalah pasangan yang menghasilkan identitas. Negasi ganda mengikuti keunikan invers penjumlahan: $a+(-a)=0$, maka $a$ adalah invers dari $-a$.
 
 #### 3. Katalog pangkat dan bentuk pangkat yang sah
 
 *Eksponen* dari Latin *exponere*, meletakkan atau menyatakan; *basis* dari Yunani *basis*, dasar. Untuk eksponen integer, perkalian berulang memberi aturan berikut dengan kondisi bahwa semua bentuk awal terdefinisi:
 
-\[
+```math
 \begin{aligned}
 a^na^m&=a^{n+m},& a^n/a^m&=a^{n-m},\\
 (a^n)^m&=a^{nm},& (ab)^n&=a^nb^n,\\
 a^{-1}&=1/a,&a^{-n}&=1/a^n,\\
 a^0&=1,&(a/b)^n&=a^n/b^n.
 \end{aligned}
-\]
+```
 
-Untuk pembagian, pangkat negatif dan nol, syarat dasar nonnol harus dipatuhi; khusus \((a/b)^n\), \(b\ne0\), dan jika \(n\le0\), juga \(a\ne0\). Dalam perkalian dengan \(n,m>0\), dasar nol masih boleh. Pangkat rasional memerlukan pembahasan domain real yang sudah dikerjakan pada 2.3 D; aturan akar genap dan basis negatif tidak boleh diterapkan tanpa syarat. Misalnya \(((-2)^2)^{1/2}=2\), tetapi \((-2)^{2(1/2)}=-2\). Jadi aturan pangkat bertingkat versi eksponen real perlu pembatasan basis positif atau kasus domain yang telah dibuktikan.
+Perhatikan syarat dasar nonnol pada pembagian, pangkat negatif, dan pangkat nol. Khusus $(a/b)^n$, harus $b\ne0$; jika $n\le0$, juga $a\ne0$.
 
-Contoh \(x^{-2}x^5=x^3\) pada domain \(x\ne0\), meski \(x^3\) sendiri terdefinisi pada nol. \(a^0=1\) untuk \(a\ne0\), bukan \(0^0=1\) sebagai penetapan umum dalam buku ini. \((2x/y)^3=8x^3/y^3\) untuk \(y\ne0\). Menulis ulang bentuk tidak boleh memperluas domain asal tanpa pemberitahuan.
+Dalam perkalian pangkat dengan $n,m>0$, dasar nol masih boleh. Pangkat rasional memiliki syarat domain real tambahan, seperti dibahas pada 2.3 D.
+
+Aturan akar genap dan basis negatif tidak boleh diterapkan tanpa syarat. Sebagai contoh,
+
+$((-2)^2)^{1/2}=2,$
+
+tetapi
+
+$(-2)^{2(1/2)}=-2.$
+
+Jadi hukum pangkat bertingkat untuk eksponen real memerlukan basis positif atau kasus domain yang telah dibuktikan.
+
+Contoh $x^{-2}x^5=x^3$ pada domain $x\ne0$, meski $x^3$ sendiri terdefinisi pada nol. $a^0=1$ untuk $a\ne0$, bukan $0^0=1$ sebagai penetapan umum dalam buku ini. $(2x/y)^3=8x^3/y^3$ untuk $y\ne0$. Menulis ulang bentuk tidak boleh memperluas domain asal tanpa pemberitahuan.
 
 #### 4. Empat identitas faktorisasi dan produk
 
@@ -36968,23 +37990,25 @@ Contoh \(x^{-2}x^5=x^3\) pada domain \(x\ne0\), meski \(x^3\) sendiri terdefinis
 
 | Bentuk penjumlahan/pengurangan | Bentuk produk |
 |---|---|
-| \(ab+ac\) | \(a(b+c)\) |
-| \(a^2+2ab+b^2\) | \((a+b)^2\) |
-| \(a^2-b^2\) | \((a+b)(a-b)\) |
-| \(a^2-2ab+b^2\) | \((a-b)^2\) |
+| $ab+ac$ | $a(b+c)$ |
+| $a^2+2ab+b^2$ | $(a+b)^2$ |
+| $a^2-b^2$ | $(a+b)(a-b)$ |
+| $a^2-2ab+b^2$ | $(a-b)^2$ |
 
-Buktikan masing-masing lewat distribusi dari kanan ke kiri; misalnya \((a+b)(a-b)=a^2-ab+ab-b^2=a^2-b^2\). Cocokkan tanda dan suku tengah. \(a^2+b^2\) bukan pola selisih kuadrat, dan \((a+b)^2\ne a^2+b^2\) kecuali \(2ab=0\). Saat membuat faktor gunakan bentuk produk; saat mengekspansi gunakan bentuk jumlah. Konsep lebih dalam tentang faktor nol: \(uv=0\) pada real berarti \(u=0\) atau \(v=0\), sebab jika \(u\ne0\), kalikan inversnya untuk memperoleh \(v=0\).
+Buktikan masing-masing lewat distribusi dari kanan ke kiri; misalnya $(a+b)(a-b)=a^2-ab+ab-b^2=a^2-b^2$. Cocokkan tanda dan suku tengah. $a^2+b^2$ bukan pola selisih kuadrat, dan $(a+b)^2\ne a^2+b^2$ kecuali $2ab=0$.
+
+Saat membuat faktor gunakan bentuk produk; saat mengekspansi gunakan bentuk jumlah. Konsep lebih dalam tentang faktor nol: $uv=0$ pada real berarti $u=0$ atau $v=0$, sebab jika $u\ne0$, kalikan inversnya untuk memperoleh $v=0$.
 
 #### 5. Register rumus dan kondisi
 
 | Objek | Rumus | Kondisi |
 |---|---|---|
-| Persamaan kuadrat | \(x=(-b\pm\sqrt{b^2-4ac})/(2a)\) | \(a\ne0\); real jika diskriminan nonnegatif |
-| Garis nonvertikal | \(y=mx+b\) | \(m,b\in\mathbb R\); intersep \(y\) adalah \((0,b)\) |
-| Garis dari titik dan slope | \(y-y_1=m(x-x_1)\) | satu titik dan slope real |
-| Slope dari dua titik | \(m=(y_2-y_1)/(x_2-x_1)\) | titik \((x_1,y_1),(x_2,y_2)\), \(x_1\ne x_2\) |
+| Persamaan kuadrat | $x=(-b\pm\sqrt{b^2-4ac})/(2a)$ | $a\ne0$; real jika diskriminan nonnegatif |
+| Garis nonvertikal | $y=mx+b$ | $m,b\in\mathbb R$; intersep $y$ adalah $(0,b)$ |
+| Garis dari titik dan slope | $y-y_1=m(x-x_1)$ | satu titik dan slope real |
+| Slope dari dua titik | $m=(y_2-y_1)/(x_2-x_1)$ | titik $(x_1,y_1),(x_2,y_2)$, $x_1\ne x_2$ |
 
-Sumber hlm. 869 mencantumkan pasangan \((x_1,x_2),(y_1,y_2)\) dalam prosa slope; label yang benar sebagaimana Bab 7 ialah \((x_1,y_1),(x_2,y_2)\). Jangan mencari slope vertikal dengan pembagian nol. Formula kuadrat diperoleh dengan melengkapkan kuadrat: \(ax^2+bx+c=0\Rightarrow(2ax+b)^2=b^2-4ac\), kemudian ekstraksi akar dan pembagian dengan \(2a\). Jika diskriminan negatif, tidak ada solusi real (Bab 4.3 membahas juga solusi kompleks).
+Sumber hlm. 869 mencantumkan pasangan $(x_1,x_2),(y_1,y_2)$ dalam prosa slope; label yang benar sebagaimana Bab 7 ialah $(x_1,y_1),(x_2,y_2)$. Jangan mencari slope vertikal dengan pembagian nol. Formula kuadrat diperoleh dengan melengkapkan kuadrat: $ax^2+bx+c=0\Rightarrow(2ax+b)^2=b^2-4ac$, kemudian ekstraksi akar dan pembagian dengan $2a$. Jika diskriminan negatif, tidak ada solusi real (Bab 4.3 membahas juga solusi kompleks).
 
 #### 6. Metode lima tahap pemodelan
 
@@ -36994,23 +38018,23 @@ Sumber hlm. 869 mencantumkan pasangan \((x_1,x_2),(y_1,y_2)\) dalam prosa slope;
 4. Periksa hasil terhadap kondisi asal, termasuk konteks.
 5. Simpulkan dengan satuan dan jelaskan bila data kurang atau tidak layak.
 
-Contoh: wadah 9 L memuat 40% komponen; model menambah pelarut sebanyak \(x\) L agar target 30%. Asumsikan volume aditif. \(0.30(9+x)=0.40(9)\), sehingga \(9+x=12\), \(x=3\) L. Pemeriksaan: \(3.6/12=0.30\), \(x\ge0\), dan jika kapasitas wadah kurang dari 12 L hasil tidak layak. Jangan berhenti pada persamaan terakhir.
+Contoh: wadah 9 L memuat 40% komponen; model menambah pelarut sebanyak $x$ L agar target 30%. Asumsikan volume aditif. $0.30(9+x)=0.40(9)$, sehingga $9+x=12$, $x=3$ L. Pemeriksaan: $3.6/12=0.30$, $x\ge0$, dan jika kapasitas wadah kurang dari 12 L hasil tidak layak. Jangan berhenti pada persamaan terakhir.
 
 #### 7. Glosarium kerja: dua metode perkalian rasional
 
-**Bilangan rasional** (rasio, Latin *ratio*, perhitungan) ialah bilangan yang dapat dinyatakan \(p/q\) dengan \(p,q\) integer dan \(q\ne0\). **Ekspresi rasional** ialah hasil bagi dua polinomial dengan penyebut nonnol pada domain yang dipakai. Karena dua konsep memiliki struktur pecahan, perkaliannya mengikuti aturan setara dengan kondisi berbeda.
+**Bilangan rasional** (rasio, Latin *ratio*, perhitungan) ialah bilangan yang dapat dinyatakan $p/q$ dengan $p,q$ integer dan $q\ne0$. **Ekspresi rasional** ialah hasil bagi dua polinomial dengan penyebut nonnol pada domain yang dipakai. Karena dua konsep memiliki struktur pecahan, perkaliannya mengikuti aturan setara dengan kondisi berbeda.
 
-Bilangan: sederhanakan setiap faktor atau faktorkan pembilang dan penyebut secara silang. Contoh \((14/15)(25/21)=(2/3)(5/3)=10/9\) setelah pencoretan faktor 7 dan 5. Alasan: \((a/b)(c/d)=ac/(bd)\) dengan \(b,d\ne0\). Membagi pembilang dan penyebut oleh faktor sama tak nol mempertahankan nilai.
+Bilangan: sederhanakan setiap faktor atau faktorkan pembilang dan penyebut secara silang. Contoh $(14/15)(25/21)=(2/3)(5/3)=10/9$ setelah pencoretan faktor 7 dan 5. Alasan: $(a/b)(c/d)=ac/(bd)$ dengan $b,d\ne0$. Membagi pembilang dan penyebut oleh faktor sama tak nol mempertahankan nilai.
 
 Ekspresi: catat semua titik yang menolkan penyebut asal; faktorkan setiap pembilang dan penyebut; hapus faktor identik (boleh melintasi dua pecahan) hanya sebagai pembagian faktor tak nol di domain asal; kalikan faktor tersisa di pembilang, lalu di penyebut. Contoh
 
-\[
+```math
 \frac{x^2-4}{x^2-9}\frac{x+3}{x+2}
 =\frac{(x-2)(x+2)(x+3)}{(x-3)(x+3)(x+2)}
 =\frac{x-2}{x-3},\quad x\ne-3,3,-2.
-\]
+```
 
-Tidak boleh "mencoret \(x\)" dari \((x+2)/(x+3)\), karena \(x\) bukan faktor dari seluruh pembilang. Hasil akhir boleh dalam bentuk faktor, asalkan ekuivalen dan domain disebut. Jika penyebut atau pembilang mengandung nol sebagai faktor konstan, periksa apakah pecahan asal terdefinisi; pembilang nol sah jika penyebut tidak nol.
+Tidak boleh "mencoret $x$" dari $(x+2)/(x+3)$, karena $x$ bukan faktor dari seluruh pembilang. Hasil akhir boleh dalam bentuk faktor, asalkan ekuivalen dan domain disebut. Jika penyebut atau pembilang mengandung nol sebagai faktor konstan, periksa apakah pecahan asal terdefinisi; pembilang nol sah jika penyebut tidak nol.
 
 ##### Indeks istilah orisinal (peta untuk membaca kembali)
 
@@ -37853,60 +38877,60 @@ Seluruh penjelasan naratif, gambar SVG, contoh numerik, lab pengamatan, soal dan
 
 ##### 1. Sinar: titik pangkal memegang peran khusus
 
-Sinar \(\overrightarrow{PQ}\) ditentukan oleh titik pangkal \(P\) dan satu titik lain \(Q\ne P\) yang menunjukkan arah. Jika \(M\ne P\) berada pada sinar tersebut, maka \(\overrightarrow{PM}=\overrightarrow{PQ}\). Alasan: keduanya berada pada garis yang sama dan di sisi \(P\) yang sama, sehingga seluruh himpunan titiknya sama. Ini berbeda dari dua sinar dengan pangkal berlainan, yang tidak otomatis sama meskipun searah. Dalam istilah sumber, pangkal sinar juga disebut vertex.
+Sinar $\overrightarrow{PQ}$ ditentukan oleh titik pangkal $P$ dan satu titik lain $Q\ne P$ yang menunjukkan arah. Jika $M\ne P$ berada pada sinar tersebut, maka $\overrightarrow{PM}=\overrightarrow{PQ}$. Alasan: keduanya berada pada garis yang sama dan di sisi $P$ yang sama, sehingga seluruh himpunan titiknya sama. Ini berbeda dari dua sinar dengan pangkal berlainan, yang tidak otomatis sama meskipun searah. Dalam istilah sumber, pangkal sinar juga disebut vertex.
 
-Kapan gabungan dua sinar dengan pangkal sama membentuk seluruh garis? Misalkan \(M,P,Q\) tiga titik berbeda. Jika keduanya berada pada satu garis dan \(P\) berada **di antara** \(M,Q\), sinar \(\overrightarrow{PM}\) dan \(\overrightarrow{PQ}\) mengisi masing-masing sisi \(P\), sehingga gabungannya satu garis dan irisannya hanya \(P\). Jika \(M,Q\) berada di sisi yang sama, kedua sinar berimpit; gabungannya hanya setengah garis. Jika tidak kollinear, terbentuk dua cabang dengan arah berbeda, bukan satu garis lurus.
+Kapan gabungan dua sinar dengan pangkal sama membentuk seluruh garis? Misalkan $M,P,Q$ tiga titik berbeda. Jika keduanya berada pada satu garis dan $P$ berada **di antara** $M,Q$, sinar $\overrightarrow{PM}$ dan $\overrightarrow{PQ}$ mengisi masing-masing sisi $P$, sehingga gabungannya satu garis dan irisannya hanya $P$. Jika $M,Q$ berada di sisi yang sama, kedua sinar berimpit; gabungannya hanya setengah garis. Jika tidak kollinear, terbentuk dua cabang dengan arah berbeda, bukan satu garis lurus.
 
-Contoh pada garis bilangan: \(P=3,M=1,Q=8\). Sinar pertama memuat semua koordinat \(\le3\), kedua semua \(\ge3\). Sebaliknya \(M=1,Q=-2\) dari \(P=3\) menghasilkan sinar sama ke arah kiri. Pada \((0,0),(1,0),(0,1)\) dua sinar tegak lurus, gabungannya seperti huruf L.
+Contoh pada garis bilangan: $P=3,M=1,Q=8$. Sinar pertama memuat semua koordinat $\le3$, kedua semua $\ge3$. Sebaliknya $M=1,Q=-2$ dari $P=3$ menghasilkan sinar sama ke arah kiri. Pada $(0,0),(1,0),(0,1)$ dua sinar tegak lurus, gabungannya seperti huruf L.
 
 ##### 2. Paralel untuk ruas dan sinar, bukan hanya garis
 
 *Garis penyangga* (supporting line) sebuah ruas nondegenerat atau sinar adalah garis utuh pada yang memuatnya. Dalam konvensi inklusif Lang–Murrow, dua ruas atau sinar disebut paralel ketika garis penyangganya paralel, termasuk jika kedua garis sama. Dengan demikian dua ruas yang terpisah pada satu garis tetap paralel menurut definisi itu. Dua sinar pada garis sama yang menghadap arah berlawanan juga paralel sebagai objek geometri, meskipun vektor arahnya berlawanan. Kata paralel di sini tidak menyatakan orientasi atau panjang sama.
 
-Contoh: ruas dari \((0,0)\) ke \((2,0)\), dan ruas dari \((4,0)\) ke \((7,0)\) mempunyai garis penyangga \(y=0\), sehingga paralel. Ruas dari \((0,1)\) ke \((2,2)\) dan ruas dari \((2,4)\) ke \((4,2)\) tidak bersentuhan sebagai ruas, tetapi garis penyangganya berpotongan, sehingga tidak paralel. Jangan memakai ketidakbersentuhan ruas saja sebagai uji paralel.
+Contoh: ruas dari $(0,0)$ ke $(2,0)$, dan ruas dari $(4,0)$ ke $(7,0)$ mempunyai garis penyangga $y=0$, sehingga paralel. Ruas dari $(0,1)$ ke $(2,2)$ dan ruas dari $(2,4)$ ke $(4,2)$ tidak bersentuhan sebagai ruas, tetapi garis penyangganya berpotongan, sehingga tidak paralel. Jangan memakai ketidakbersentuhan ruas saja sebagai uji paralel.
 
-Bila satu ruas runtuh menjadi satu titik, garis penyangga tidak unik, sehingga definisi ini tidak diterapkan tanpa informasi tambahan. Notasi sumber \(L_{PQ},R_{PQ}\), dan \(PQ\) untuk garis, sinar, ruas adalah padanan notasi panah dan garis atas yang telah kita gunakan. Ketika membaca dua buku, perbedaan simbol tidak mengubah objek.
+Bila satu ruas runtuh menjadi satu titik, garis penyangga tidak unik, sehingga definisi ini tidak diterapkan tanpa informasi tambahan. Notasi sumber $L_{PQ},R_{PQ}$, dan $PQ$ untuk garis, sinar, ruas adalah padanan notasi panah dan garis atas yang telah kita gunakan. Ketika membaca dua buku, perbedaan simbol tidak mengubah objek.
 
 ##### 3. Ruas sebagai interval: jarak unik dari titik awal
 
-Misalkan \(P\ne M\) dan \(D=d(P,M)>0\). Lang–Murrow menerima fakta bahwa untuk setiap \(c\) pada interval \(0\le c\le D\) ada tepat satu titik \(Q\) pada ruas \(PM\) dengan \(d(P,Q)=c\). Dengan orientasi P ke M kita dapat mengidentifikasi ruas dengan interval tertutup \([0,D]\); \(P\) berada pada 0 dan \(M\) pada D. Ini analog penggaris ideal.
+Misalkan $P\ne M$ dan $D=d(P,M)>0$. Lang–Murrow menerima fakta bahwa untuk setiap $c$ pada interval $0\le c\le D$ ada tepat satu titik $Q$ pada ruas $PM$ dengan $d(P,Q)=c$. Dengan orientasi P ke M kita dapat mengidentifikasi ruas dengan interval tertutup $[0,D]$; $P$ berada pada 0 dan $M$ pada D. Ini analog penggaris ideal.
 
-*Parameterisasi* adalah penggunaan satu bilangan (parameter) untuk menunjuk objek. Bila kita memilih \(c=0\), titik \(P\); bila \(c=D\), titik \(M\); bila \(c=D/2\), satu titik tengah unik. Jika \(c>D\), titik seperti itu tidak berada pada ruas, meskipun pada sinar menuju \(M\) mungkin ada. Bila \(P=M\), interval \([0,0]\) hanya satu titik. Jangan mengasumsikan dua titik pada lingkaran berjarak \(c\) dari \(P\) sama; keunikan hanya berlaku **pada ruas orientasi ini**.
+*Parameterisasi* adalah penggunaan satu bilangan (parameter) untuk menunjuk objek. Bila kita memilih $c=0$, titik $P$; bila $c=D$, titik $M$; bila $c=D/2$, satu titik tengah unik. Jika $c>D$, titik seperti itu tidak berada pada ruas, meskipun pada sinar menuju $M$ mungkin ada. Bila $P=M$, interval $[0,0]$ hanya satu titik. Jangan mengasumsikan dua titik pada lingkaran berjarak $c$ dari $P$ sama; keunikan hanya berlaku **pada ruas orientasi ini**.
 
-Contoh \(D=12\) cm. Titik \(Q\) dengan \(d(P,Q)=7.25\) cm berada 4.75 cm dari \(M\), karena \(Q\) pada ruas dan SEG memberi \(d(Q,M)=D-c\). Titik \(R\) yang berjarak \(3/2\) cm dari \(P\) berada pada interval pertama 1–2 cm; dengan skala 1 cm per unit, letakkan di setengah antara 1 dan 2. Jarak \(QR\) adalah \(7.25-1.5=5.75\) cm sebab R di antara P dan Q.
+Contoh $D=12$ cm. Titik $Q$ dengan $d(P,Q)=7.25$ cm berada 4.75 cm dari $M$, karena $Q$ pada ruas dan SEG memberi $d(Q,M)=D-c$. Titik $R$ yang berjarak $3/2$ cm dari $P$ berada pada interval pertama 1–2 cm; dengan skala 1 cm per unit, letakkan di setengah antara 1 dan 2. Jarak $QR$ adalah $7.25-1.5=5.75$ cm sebab R di antara P dan Q.
 
 ##### 4. Konstruksi segitiga dengan penggaris dan jangka
 
-*Konstruksi* (Latin *construere*, menyusun) berarti prosedur menghasilkan bangun yang memenuhi syarat. Jangka menyalin jarak, bukan mengukur sudut. Untuk panjang positif \(a,b,c\):
+*Konstruksi* (Latin *construere*, menyusun) berarti prosedur menghasilkan bangun yang memenuhi syarat. Jangka menyalin jarak, bukan mengukur sudut. Untuk panjang positif $a,b,c$:
 
-1. Buat garis bantu. Pilih P dan dengan jangka terbuka sepanjang \(a\), potong garis pada Q sehingga \(d(P,Q)=a\).
-2. Buka jangka sepanjang \(b\); pusatkan di P, gambar busur.
-3. Buka sepanjang \(c\); pusatkan di Q, gambar busur sehingga memotong busur pertama bila mungkin.
-4. Setiap titik R bersama kedua busur memenuhi \(d(P,R)=b,d(Q,R)=c\). Tarik ruas PR dan QR.
+1. Buat garis bantu. Pilih P dan dengan jangka terbuka sepanjang $a$, potong garis pada Q sehingga $d(P,Q)=a$.
+2. Buka jangka sepanjang $b$; pusatkan di P, gambar busur.
+3. Buka sepanjang $c$; pusatkan di Q, gambar busur sehingga memotong busur pertama bila mungkin.
+4. Setiap titik R bersama kedua busur memenuhi $d(P,R)=b,d(Q,R)=c$. Tarik ruas PR dan QR.
 5. Jika R pada garis PQ, bangunnya degenerat; jika tidak ada perpotongan, data tidak memberi konstruksi yang diminta.
 
 ![Konstruksi dari dua lingkaran dengan pusat P dan Q.](books/basic-math/geometry/assets/compass-construction.svg)
 
 **Praktik orisinal:** dasar 6 cm, radius 5 dan 7 cm memberi dua calon puncak di sisi berlawanan garis PQ. Pilih salah satu. Untuk segitiga sama sisi, dasar 4 cm, kedua radius 4 cm. Untuk sama kaki, dasar 6 cm, radius sama 5 cm. Untuk panjang 5,6,11 cm, kedua radius bersentuhan di titik pada garis (jumlah = dasar); tidak menghasilkan segitiga nondegenerat. Untuk panjang 4,5,12 cm, busur tidak bertemu.
 
-Kriteria dua lingkaran dengan pusat berbeda, radius positif \(b,c\), dan jarak pusat \(a\): jika berpotongan di dua titik, mesti berlaku \(|b-c|<a<b+c\). Mengapa ketat? Bila \(a=b+c\), SEG memaksa setiap titik bersama berada pada ruas pusat; keunikan titik pada ruas menunjukkan paling banyak satu. Bila \(a=|b-c|\), gunakan SEG pada urutan lain, sehingga titik bersama pada garis pusat di luar ruas; dengan posisi dan panjang tetap, paling banyak satu. Jika \(a>b+c\) atau \(a<|b-c|\), ketaksamaan segitiga dan batas bawah menolak titik bersama. Untuk dua titik bersama nonkollinear, ketiga ketaksamaan ketat.
+Kriteria dua lingkaran dengan pusat berbeda, radius positif $b,c$, dan jarak pusat $a$: jika berpotongan di dua titik, mesti berlaku $|b-c|<a<b+c$. Mengapa ketat? Bila $a=b+c$, SEG memaksa setiap titik bersama berada pada ruas pusat; keunikan titik pada ruas menunjukkan paling banyak satu. Bila $a=|b-c|$, gunakan SEG pada urutan lain, sehingga titik bersama pada garis pusat di luar ruas; dengan posisi dan panjang tetap, paling banyak satu. Jika $a>b+c$ atau $a<|b-c|$, ketaksamaan segitiga dan batas bawah menolak titik bersama. Untuk dua titik bersama nonkollinear, ketiga ketaksamaan ketat.
 
-Pernyataan arah balik bahwa setiap tiga panjang positif yang memenuhi ketaksamaan ketat menghasilkan dua perpotongan memerlukan keberadaan yang lebih kuat dari sifat jarak dasar. Kita dapat memakai konstruksi sebagai intuisi, tetapi pembuktian analitik lengkap setelah rumus koordinat dan lingkaran. Jika pusat sama, \(b=c\) memberi lingkaran identik dan \(b\ne c\) memberi lingkaran tanpa titik bersama; kasus ini dikecualikan dari kriteria dua pusat berbeda.
+Pernyataan arah balik bahwa setiap tiga panjang positif yang memenuhi ketaksamaan ketat menghasilkan dua perpotongan memerlukan keberadaan yang lebih kuat dari sifat jarak dasar. Kita dapat memakai konstruksi sebagai intuisi, tetapi pembuktian analitik lengkap setelah rumus koordinat dan lingkaran. Jika pusat sama, $b=c$ memberi lingkaran identik dan $b\ne c$ memberi lingkaran tanpa titik bersama; kasus ini dikecualikan dari kriteria dua pusat berbeda.
 
 ##### 5. Aplikasi batas jarak dan iff
 
-Dalam model jangkauan berbentuk cakram, dua penerima berjarak paling banyak 12 km dari pusat antena (model ideal, bukan klaim jangkauan perangkat). Maka lintasan lewat pusat paling panjang 24 km, dan jarak lurus \(\le24\) km. Batas tercapai saat dua penerima di ujung diameter. Jika satu penerima berjarak 8 km dan yang lain 11 km, jarak lurus antara keduanya ada pada interval 3–19 km; arah tambahan diperlukan untuk nilai pasti. Jika data arah barat laut dan barat daya diketahui, ketaksamaan tetap berlaku; nilai eksak memerlukan makna arah dan sudut, bukan sekadar menambah jarak.
+Dalam model jangkauan berbentuk cakram, dua penerima berjarak paling banyak 12 km dari pusat antena (model ideal, bukan klaim jangkauan perangkat). Maka lintasan lewat pusat paling panjang 24 km, dan jarak lurus $\le24$ km. Batas tercapai saat dua penerima di ujung diameter. Jika satu penerima berjarak 8 km dan yang lain 11 km, jarak lurus antara keduanya ada pada interval 3–19 km; arah tambahan diperlukan untuk nilai pasti. Jika data arah barat laut dan barat daya diketahui, ketaksamaan tetap berlaku; nilai eksak memerlukan makna arah dan sudut, bukan sekadar menambah jarak.
 
 **Jika dan hanya jika** (iff, *if and only if*) menyatakan dua implikasi. *Konvers* dari Latin *convertere*, membalik, adalah menukar hipotesis dan kesimpulan. Kebenaran "jika A maka B" tidak memaksa konvers benar.
 
 - "Bilangan bulat genap iff habis dibagi 2" benar menurut definisi.
-- "Bilangan real memenuhi \(5x=20\) iff \(x=4\)" benar karena kedua arah operasi dapat dibalik.
+- "Bilangan real memenuhi $5x=20$ iff $x=4$" benar karena kedua arah operasi dapat dibalik.
 - "Bilangan bulat habis dibagi 6 iff habis dibagi 3" salah: arah habis 6 → habis 3 benar; arah balik gagal pada 9.
-- "\(x^2=16\) iff \(x=4\)" salah: \(x=-4\) memenuhi kiri.
-- "\(a=b\) iff \(a^2=b^2\)" salah untuk real: \(a=3,b=-3\) menyangkal arah balik. Bila \(a,b\ge0\), arah balik menjadi benar.
-- "Titik berada dalam cakram radius 4 iff jarak ke pusat \(\le4\)" benar dari definisi.
+- "$x^2=16$ iff $x=4$" salah: $x=-4$ memenuhi kiri.
+- "$a=b$ iff $a^2=b^2$" salah untuk real: $a=3,b=-3$ menyangkal arah balik. Bila $a,b\ge0$, arah balik menjadi benar.
+- "Titik berada dalam cakram radius 4 iff jarak ke pusat $\le4$" benar dari definisi.
 - "Dua garis berbeda paralel iff tidak berpotongan" benar dari konvensi dan syarat berbeda.
-- "Tiga integer berurutan \(x,y,z\) dengan urutan meningkat iff \(x+y+z=3y\)" salah: \((1,4,7)\) memenuhi jumlah tetapi bukan berturut-turut. Dari urutan berturut-turut, tulis \(x=y-1,z=y+1\), jumlah \(3y\).
+- "Tiga integer berurutan $x,y,z$ dengan urutan meningkat iff $x+y+z=3y$" salah: $(1,4,7)$ memenuhi jumlah tetapi bukan berturut-turut. Dari urutan berturut-turut, tulis $x=y-1,z=y+1$, jumlah $3y$.
 - "Dua sudut segitiga sama ukurannya iff sisi di hadapannya sama panjang" adalah teorema yang akan dibuktikan (jangan menganggap benar hanya dari maksud kata iff). Kita akan membedakan definisi dari teorema.
 - "Sebuah kendaraan mempunyai tanda tertentu iff terdaftar di suatu wilayah" bergantung pada aturan fakta yang ditetapkan dan tidak dapat dianggap aksioma matematika. Pengganti orisinal: dalam model kelas, setiap anggota diberi kartu biru dan hanya anggota menerimanya, maka kartu biru iff anggota; kondisi kedua tidak dapat dihapus.
 
@@ -37917,12 +38941,12 @@ Kerjakan dengan alat dan alasan. Untuk konstruksi, jelaskan apakah kesimpulan be
 1. Pada garis bilangan P=2, Q=7, M=9. Apakah sinar PQ=PM?
 2. P=0, Q=2, M=-3. Jelaskan gabungan dan irisan sinar PQ dan PM.
 3. P=0, Q=2, M=4. Jelaskan gabungannya.
-4. Tiga titik \((0,0),(1,0),(1,1)\) dengan pangkal pertama. Apakah gabungan dua sinar satu garis?
+4. Tiga titik $(0,0),(1,0),(1,1)$ dengan pangkal pertama. Apakah gabungan dua sinar satu garis?
 5. Ruas (0,1)–(3,1) dan (0,2)–(5,2) paralel?
 6. Ruas (0,0)–(1,1) dan (2,0)–(3,-1) tidak bersentuhan. Paralel?
-7. Dua sinar pada sumbu-\(x\), satu menghadap kiri, lain kanan. Paralel menurut Lang–Murrow?
+7. Dua sinar pada sumbu-$x$, satu menghadap kiri, lain kanan. Paralel menurut Lang–Murrow?
 8. Apakah ruas degenerat memiliki garis penyangga unik?
-9. \(d(P,M)=14\). Q pada PM berjarak 5 dari P, berapa QM?
+9. $d(P,M)=14$. Q pada PM berjarak 5 dari P, berapa QM?
 10. Q pada PM berjarak 6, R berjarak 2 dari P. Berapa QR?
 11. D=9, c=0 dan c=D. Sebut titiknya.
 12. D=9, c=10. Ada titik pada ruas?
@@ -37940,43 +38964,43 @@ Kerjakan dengan alat dan alasan. Untuk konstruksi, jelaskan apakah kesimpulan be
 24. Tiga panjang 2½, 3½, 6 cm. Uji.
 25. Jika dua sisi panjang 17 dan 9, batas ketat sisi ketiga?
 26. Pernyataan "habis dibagi 12 iff habis dibagi 4" benar?
-27. Pernyataan "\(a^2=25\) iff \(a=5\)" benar pada real?
-28. Pernyataan "\(a=b\) iff \(a^2=b^2\)" benar pada nonnegatif?
+27. Pernyataan "$a^2=25$ iff $a=5$" benar pada real?
+28. Pernyataan "$a=b$ iff $a^2=b^2$" benar pada nonnegatif?
 29. Jika tiga integer berurutan, buktikan jumlahnya tiga kali yang tengah. Apakah konvers benar?
 30. Buat lima pernyataan if–then, tentukan yang benar dan uji masing-masing konversnya.
 
 ##### 7. Pembahasan latihan tambahan
 
 1. Ya; Q dan M berada di sisi kanan P.
-2. Gabungan seluruh garis, irisan tepat \(\{P\}\).
+2. Gabungan seluruh garis, irisan tepat $\{P\}$.
 3. Satu sinar sama ke kanan, bukan seluruh garis.
 4. Tidak; arah tidak kollinear.
-5. Ya; garis penyangga \(y=1,y=2\) paralel berbeda.
+5. Ya; garis penyangga $y=1,y=2$ paralel berbeda.
 6. Tidak; slope penyangga +1 dan -1.
 7. Ya, karena garis penyangga sama, arah tidak relevan untuk definisi ini.
 8. Tidak; banyak garis melalui satu titik.
-9. \(14-5=9\).
-10. \(6-2=4\).
+9. $14-5=9$.
+10. $6-2=4$.
 11. P dan M.
-12. Tidak, 10 di luar interval \([0,9]\).
+12. Tidak, 10 di luar interval $[0,9]$.
 13. Buat dasar 6, busur beradius 7 dan 8 dari masing-masing ujung; hubungkan titik perpotongan ke kedua ujung. Ketaksamaan perlu terpenuhi.
 14. Dasar 3, kedua busur radius 3.
 15. Dasar 5, kedua busur radius 4.
-16. Busur bersentuhan pada garis pusat karena \(3+7=10\); degenerat.
-17. Tidak bertemu, \(4+5<11\).
-18. Tidak dua titik karena \(4=7-3\); tangensi internal dalam gambar ideal.
-19. Tidak karena \(11>7+3\).
-20. \(|4-5|=1<7<9\); kriteria perlu terpenuhi, konstruksi dapat dicoba.
+16. Busur bersentuhan pada garis pusat karena $3+7=10$; degenerat.
+17. Tidak bertemu, $4+5<11$.
+18. Tidak dua titik karena $4=7-3$; tangensi internal dalam gambar ideal.
+19. Tidak karena $11>7+3$.
+20. $|4-5|=1<7<9$; kriteria perlu terpenuhi, konstruksi dapat dicoba.
 21. 30 km, melalui ketaksamaan segitiga dan batas jari-jari.
-22. \(12\le d\le28\) km.
-23. \(2.5+3.5=6>5\), sisi terpanjang 5; syarat ketat semua terpenuhi.
+22. $12\le d\le28$ km.
+23. $2.5+3.5=6>5$, sisi terpanjang 5; syarat ketat semua terpenuhi.
 24. Jumlah dua pendek sama dengan panjang terbesar, degenerat.
-25. \(8<c<26\).
+25. $8<c<26$.
 26. Salah, 8 habis 4 tetapi tidak habis 12.
-27. Salah, \(a=-5\) menyangkal.
-28. Ya, akar utama dari kedua kuadrat sama memberi \(a=b\); arah maju lewat kuadrat.
-29. \(y-1+y+y+1=3y\); konvers salah misalnya \((0,3,6)\).
-30. Contoh: genap→habis 2 (konvers benar); habis 4→genap (konvers salah pada 6); \(x=2\to x^2=4\) (konvers gagal pada -2); titik dalam cakram → jarak ≤ radius (konvers benar); dua ruas sama → panjang sama (konvers gagal untuk dua ruas terpisah).
+27. Salah, $a=-5$ menyangkal.
+28. Ya, akar utama dari kedua kuadrat sama memberi $a=b$; arah maju lewat kuadrat.
+29. $y-1+y+y+1=3y$; konvers salah misalnya $(0,3,6)$.
+30. Contoh: genap→habis 2 (konvers benar); habis 4→genap (konvers salah pada 6); $x=2\to x^2=4$ (konvers gagal pada -2); titik dalam cakram → jarak ≤ radius (konvers benar); dua ruas sama → panjang sama (konvers gagal untuk dua ruas terpisah).
 
 ##### 8. Kunci evaluasi Bab 5.1 (buka sesudah kerjakan)
 
@@ -37984,11 +39008,11 @@ Kerjakan dengan alat dan alasan. Untuk konstruksi, jelaskan apakah kesimpulan be
 2. Untuk dua titik berbeda, ada tepat satu garis; satu titik tidak menentukan arah.
 3. Dua ruas horizontal terpisah panjang 3 cm memiliki himpunan titik berbeda.
 4. Konvensi inklusif mengizinkan garis sama; konvensi ketat mensyaratkan dua garis berbeda tidak bertemu.
-5. \(AB=4,BC=5,AC=9\); untuk B=6, \(AB=11,BC=2\), jumlah 13>9.
-6. Tidak, \(8+11=19<20\).
-7. \(d(A,C)\le9+14=23\); \(14\le9+d(A,C)\Rightarrow d(A,C)\ge5\).
-8. B berada di luar ruas AC, misalnya A=0,C=3,B=5; \(5+2>3\).
-9. \(d(M,N)\le d(M,O)+d(O,N)\le2r\); hanya pasangan antipodal pada batas mencapai maksimum.
+5. $AB=4,BC=5,AC=9$; untuk B=6, $AB=11,BC=2$, jumlah 13>9.
+6. Tidak, $8+11=19<20$.
+7. $d(A,C)\le9+14=23$; $14\le9+d(A,C)\Rightarrow d(A,C)\ge5$.
+8. B berada di luar ruas AC, misalnya A=0,C=3,B=5; $5+2>3$.
+9. $d(M,N)\le d(M,O)+d(O,N)\le2r$; hanya pasangan antipodal pada batas mencapai maksimum.
 10. Contoh: definisi cakram menentukan maknanya; LIN merupakan aksioma; batas 2r adalah konsekuensi ketaksamaan segitiga. Pilihan lain yang beralasan sah.
 
 ##### 9. Evaluasi tambahan
@@ -38035,37 +39059,37 @@ Dengan lingkaran berpusat di P, gambarkan busur dalam daerah yang dimaksud. Busu
 
 ##### 2. Notasi dan orientasi: dua konvensi yang harus dibedakan
 
-Menurut R8, \(\angle QPM\) menunjuk daerah yang dipilih menurut konteks (busur/gambar, atau sudut internal segitiga), vertex selalu huruf tengah P. Tanpa keterangan dan untuk dua sinar berbeda nonberlawanan, lazimnya yang dimaksud sudut lebih kecil dari \(180^\circ\). \(\angle P\) boleh jika hanya satu sudut relevan pada P. Jika terdapat banyak sinar, nama tunggal ambigu. 
+Menurut R8, $\angle QPM$ menunjuk daerah yang dipilih menurut konteks (busur/gambar, atau sudut internal segitiga), vertex selalu huruf tengah P. Tanpa keterangan dan untuk dua sinar berbeda nonberlawanan, lazimnya yang dimaksud sudut lebih kecil dari $180^\circ$. $\angle P$ boleh jika hanya satu sudut relevan pada P. Jika terdapat banyak sinar, nama tunggal ambigu. 
 
-Menurut R1, urutan eksplisit mengatasi ambiguitas: sinar pertama \(\overrightarrow{PQ}\), sinar kedua \(\overrightarrow{PM}\), lalu putar **berlawanan jarum jam** dari pertama ke kedua. Sudut berorientasi itu \(\angle QPM\); \(\angle MPQ\) menggunakan arah balik urutan dengan putaran tetap berlawanan jarum jam, sehingga umumnya daerah lainnya. Tanda panah busur menegaskan konvensi. Kita tulis kata **CCW** (*counterclockwise*) saat memakai konvensi R1. Tanpa penanda itu, ikuti konteks R8. Contoh: dari kanan ke atas secara CCW \(90^\circ\), dari atas ke kanan CCW \(270^\circ\). Dalam konteks R8 tanpa busur dan dua sinar yang sama, sudut kecil keduanya \(90^\circ\). Ini tidak kontradiktif; definisi notasi berbeda.
+Menurut R1, urutan eksplisit mengatasi ambiguitas: sinar pertama $\overrightarrow{PQ}$, sinar kedua $\overrightarrow{PM}$, lalu putar **berlawanan jarum jam** dari pertama ke kedua. Sudut berorientasi itu $\angle QPM$; $\angle MPQ$ menggunakan arah balik urutan dengan putaran tetap berlawanan jarum jam, sehingga umumnya daerah lainnya. Tanda panah busur menegaskan konvensi. Kita tulis kata **CCW** (*counterclockwise*) saat memakai konvensi R1. Tanpa penanda itu, ikuti konteks R8. Contoh: dari kanan ke atas secara CCW $90^\circ$, dari atas ke kanan CCW $270^\circ$. Dalam konteks R8 tanpa busur dan dua sinar yang sama, sudut kecil keduanya $90^\circ$. Ini tidak kontradiktif; definisi notasi berbeda.
 
 Jika kedua sinar berimpit, kita membedakan sudut nol (sinar itu saja sebagai batas, tanpa interior) dan sudut penuh (seluruh bidang). R1 menyimpan notasi berurutan biasa untuk sudut nol pada dua sinar berimpit; sudut penuh ditunjuk dengan busur mengelilingi satu putaran. Jika sinar berlawanan dengan P di antara Q dan M, kedua daerah terpilih menjadi dua sudut lurus yang berbeda sebagai himpunan titik namun sama ukuran.
 
 ##### 3. Derajat, ukuran, dan perbandingan
 
-*Derajat*, Latin *gradus*, langkah atau tingkat. Satu putaran penuh diberi nilai \(360^\circ\). Setengah putaran \(180^\circ\) (lurus), seperempat \(90^\circ\) (siku-siku). Tanda ° adalah simbol satuan sudut, bukan pangkat nol. Ukuran sudut dinotasikan \(m(A)\), atau \(m(\angle QPM)\). Angka \(50^\circ\) adalah ukuran, bukan sudut sebagai daerah.
+*Derajat*, Latin *gradus*, langkah atau tingkat. Satu putaran penuh diberi nilai $360^\circ$. Setengah putaran $180^\circ$ (lurus), seperempat $90^\circ$ (siku-siku). Tanda ° adalah simbol satuan sudut, bukan pangkat nol. Ukuran sudut dinotasikan $m(A)$, atau $m(\angle QPM)$. Angka $50^\circ$ adalah ukuran, bukan sudut sebagai daerah.
 
 | Ukuran | Nama |
 |---|---|
-| \(0^\circ\) | nol, sinar berimpit tanpa putaran |
-| \(0^\circ<\theta<90^\circ\) | lancip (*acute*, dari Latin *acutus*, tajam) |
-| \(\theta=90^\circ\) | siku-siku |
-| \(90^\circ<\theta<180^\circ\) | tumpul (*obtuse*, dari Latin *obtusus*, tumpul) |
-| \(180^\circ\) | lurus |
-| \(180^\circ<\theta<360^\circ\) | refleks (*reflex*, dari Latin *reflectere*, membengkok kembali) |
-| \(360^\circ\) | penuh |
+| $0^\circ$ | nol, sinar berimpit tanpa putaran |
+| $0^\circ<\theta<90^\circ$ | lancip (*acute*, dari Latin *acutus*, tajam) |
+| $\theta=90^\circ$ | siku-siku |
+| $90^\circ<\theta<180^\circ$ | tumpul (*obtuse*, dari Latin *obtusus*, tumpul) |
+| $180^\circ$ | lurus |
+| $180^\circ<\theta<360^\circ$ | refleks (*reflex*, dari Latin *reflectere*, membengkok kembali) |
+| $360^\circ$ | penuh |
 
-Untuk dua daerah dari sinar berbeda, ukuran menjumlah \(360^\circ\). Jika ukuran kecil \(72^\circ\), yang lain \(288^\circ\). Jika keduanya lurus, masing-masing \(180^\circ\). Bila \(\theta=0^\circ\) dan penuh, hubungan 0+360 tetap benar. Mengatakan sudut A lebih kecil dari B berarti \(m(A)<m(B)\), bukan A harus merupakan subset B dalam bidang. 
+Untuk dua daerah dari sinar berbeda, ukuran menjumlah $360^\circ$. Jika ukuran kecil $72^\circ$, yang lain $288^\circ$. Jika keduanya lurus, masing-masing $180^\circ$. Bila $\theta=0^\circ$ dan penuh, hubungan 0+360 tetap benar. Mengatakan sudut A lebih kecil dari B berarti $m(A)<m(B)$, bukan A harus merupakan subset B dalam bidang. 
 
 ###### Definisi sektor dan pilihan satuan luas (R1)
 
 *Sektor/juring* dari Latin *sector*, pemotong: irisan sudut terpilih dengan cakram berpusat pada vertex. Jika seluruh cakram D dan juring S, Lang mendefinisikan ukuran derajat melalui bagian luas:
 
-\[
+```math
 \frac{\operatorname{luas}(S)}{\operatorname{luas}(D)}=\frac{\theta}{360}.
-\]
+```
 
-Ambil luas cakram positif. Setengah dan seperempat cakram menghasilkan \(180^\circ\) dan \(90^\circ\); setengah dari siku-siku \(45^\circ\), sepertiga \(30^\circ\). Kita mengasumsikan bahwa mengganti radius dengan faktor skala yang sama mengalikan luas kedua daerah dengan faktor kuadrat yang sama, sehingga rasio tetap. Pembuktian skala luas dan luas lingkaran akan dipelajari di bagian dilasi. Saat ini \(A_D=\pi r^2\) adalah fakta yang diasumsikan untuk latihan, bukan hasil yang baru dibuktikan.
+Ambil luas cakram positif. Setengah dan seperempat cakram menghasilkan $180^\circ$ dan $90^\circ$; setengah dari siku-siku $45^\circ$, sepertiga $30^\circ$. Kita mengasumsikan bahwa mengganti radius dengan faktor skala yang sama mengalikan luas kedua daerah dengan faktor kuadrat yang sama, sehingga rasio tetap. Pembuktian skala luas dan luas lingkaran akan dipelajari di bagian dilasi. Saat ini $A_D=\pi r^2$ adalah fakta yang diasumsikan untuk latihan, bukan hasil yang baru dibuktikan.
 
 Satuan panjang menentukan satuan luas: jika panjang diukur cm, area diukur cm². Sisi persegi 3 cm menghasilkan luas 9 cm², bukan 9 cm. Jika 3 cm ditulis 30 mm, luas 900 mm²; angka 9 berubah tetapi besaran tetap. Bila satuan tetap disepakati kita dapat menyebut angka luas saja; jangan membandingkan angka dari unit berbeda. Ini melengkapi konvensi satuan R1 Bab 5 §1.
 
@@ -38073,44 +39097,44 @@ Satuan panjang menentukan satuan luas: jika panjang diukur cm, area diukur cm².
 
 *Adjacent* terkait Latin *adjacere*, berdekatan. Dalam penggunaan R8 dua sudut bersebelahan memiliki sinar bersama; untuk menggunakan aturan penjumlahan luas/ukuran, kita juga harus memastikan kedua interior tidak bertumpang tindih dan gabungannya merupakan daerah sudut yang dimaksud. Jika satu sudut 30° sepenuhnya di dalam sudut 50° dengan satu sinar sama, menjumlah keduanya akan menghitung daerah 30° dua kali. Jika sinar kedua berada di antara dua batas luar pada daerah terpilih, diperoleh
 
-\[
+```math
 m(\angle QPR)+m(\angle RPM)=m(\angle QPM).
-\]
+```
 
-*Suplementer* (Latin *supplementum*, tambahan penyempurna) berarti jumlah \(180^\circ\); *komplementer* (Latin *complere*, melengkapi) berarti jumlah \(90^\circ\). Tidak harus berdekatan secara posisi untuk memenuhi definisi angka. Jika dua sudut membentuk sepasang linear dengan sinar luar berlawanan dan satu sinar dalam bersama, otomatis suplementer. Contoh \(m(A)=4x+10^\circ,m(B)=2x-10^\circ\) (angka koefisien dalam derajat) dan pasangan linear: \(6x=180\) → \(x=30\), ukuran \(130^\circ,50^\circ\). Pemeriksaan jumlah 180 dan keduanya nonnegatif.
+*Suplementer* (Latin *supplementum*, tambahan penyempurna) berarti jumlah $180^\circ$; *komplementer* (Latin *complere*, melengkapi) berarti jumlah $90^\circ$. Tidak harus berdekatan secara posisi untuk memenuhi definisi angka. Jika dua sudut membentuk sepasang linear dengan sinar luar berlawanan dan satu sinar dalam bersama, otomatis suplementer. Contoh $m(A)=4x+10^\circ,m(B)=2x-10^\circ$ (angka koefisien dalam derajat) dan pasangan linear: $6x=180$ → $x=30$, ukuran $130^\circ,50^\circ$. Pemeriksaan jumlah 180 dan keduanya nonnegatif.
 
-*Bisektor* dari Latin *bis* (dua kali), *secare* (memotong). Sinar pembagi sudut membelah daerah yang dipilih menjadi dua sudut bersebelahan sama ukuran. Jika sudut \(76^\circ\), masing-masing \(38^\circ\); jika sudut refleks \(250^\circ\), pembaginya berada dalam daerah besar, menghasilkan dua sudut \(125^\circ\), bukan \(55^\circ\) dari sudut kecil. Pemilihan daerah penting.
+*Bisektor* dari Latin *bis* (dua kali), *secare* (memotong). Sinar pembagi sudut membelah daerah yang dipilih menjadi dua sudut bersebelahan sama ukuran. Jika sudut $76^\circ$, masing-masing $38^\circ$; jika sudut refleks $250^\circ$, pembaginya berada dalam daerah besar, menghasilkan dua sudut $125^\circ$, bukan $55^\circ$ dari sudut kecil. Pemilihan daerah penting.
 
 ###### Preview sifat tegak lurus yang dinyatakan di R1 §5.1
 
-Dua garis yang membentuk sudut siku-siku disebut tegak lurus (\(\perp\)); *perpendicular* berakar dari Latin *perpendiculum*, alat pemberat ukur tegak. Sebagai fakta dasar bidang Euclidean yang digunakan Lang, melalui titik P ada tepat satu garis tegak lurus pada garis L; jika \(K\perp L\) dan \(L\parallel M\), maka \(K\perp M\); jika \(K\perp L\) dan \(L\perp M\), maka \(K\parallel M\) (konvensi paralel juga mengizinkan identik). Kita belum membuktikannya; bagian 5.2 C/R8 §1.5 akan menelaah tegak lurus, pembuktian dan konstruksi. Jarak/garis/sinar, ketaksamaan, SEG 1–2, satuan luas dan aksioma paralel/perp dari R1 §5.1 kini seluruhnya tercatat.
+Dua garis yang membentuk sudut siku-siku disebut tegak lurus ($\perp$); *perpendicular* berakar dari Latin *perpendiculum*, alat pemberat ukur tegak. Sebagai fakta dasar bidang Euclidean yang digunakan Lang, melalui titik P ada tepat satu garis tegak lurus pada garis L; jika $K\perp L$ dan $L\parallel M$, maka $K\perp M$; jika $K\perp L$ dan $L\perp M$, maka $K\parallel M$ (konvensi paralel juga mengizinkan identik). Kita belum membuktikannya; bagian 5.2 C/R8 §1.5 akan menelaah tegak lurus, pembuktian dan konstruksi. Jarak/garis/sinar, ketaksamaan, SEG 1–2, satuan luas dan aksioma paralel/perp dari R1 §5.1 kini seluruhnya tercatat.
 
 ##### 5. Panjang busur dan luas juring
 
-Sudut pusat \(\theta\) memotong bagian \(\theta/360\) dari seluruh keliling lingkaran \(C\). Dengan distribusi panjang busur sebanding dengan ukurannya pada lingkaran beradius tetap:
+Sudut pusat $\theta$ memotong bagian $\theta/360$ dari seluruh keliling lingkaran $C$. Dengan distribusi panjang busur sebanding dengan ukurannya pada lingkaran beradius tetap:
 
-\[
+```math
 s=\frac{\theta}{360}C,\qquad
 A_S=\frac{\theta}{360}A_D.
-\]
+```
 
-\(s\) panjang (cm, m), \(A_S\) luas (cm², m²). Jika \(C=48\) cm, \(\theta=75^\circ\), maka \(s=75/360\cdot48=10\) cm. Jika \(\theta=x^\circ\), maka \(s=48x/360=2x/15\) cm untuk \(0\le x\le360\). Jika seluruh cakram luas 60 cm², sudut \(135^\circ\) memotong \(135/360\cdot60=22.5\) cm². Jika radius 4 cm, \(A_D=16\pi\) cm² (diasumsikan sementara), sudut \(75^\circ\) memotong \(10\pi/3\) cm². Pakai bentuk eksak \(\pi\) bila diminta, bukan mengganti dengan 3.14 persis.
+$s$ panjang (cm, m), $A_S$ luas (cm², m²). Jika $C=48$ cm, $\theta=75^\circ$, maka $s=75/360\cdot48=10$ cm. Jika $\theta=x^\circ$, maka $s=48x/360=2x/15$ cm untuk $0\le x\le360$. Jika seluruh cakram luas 60 cm², sudut $135^\circ$ memotong $135/360\cdot60=22.5$ cm². Jika radius 4 cm, $A_D=16\pi$ cm² (diasumsikan sementara), sudut $75^\circ$ memotong $10\pi/3$ cm². Pakai bentuk eksak $\pi$ bila diminta, bukan mengganti dengan 3.14 persis.
 
 ###### Juring di antara dua sudut dan cincin
 
-*Anulus* (annulus) dari Latin *annulus*, cincin kecil; daerah di antara dua lingkaran sepusat. Jika \(0\le r_1<r_2\), luas cincin \(\pi(r_2^2-r_1^2)\), karena mengurangi luas cakram kecil dari cakram besar. Jika dibatasi dua arah berurutan \(\theta_1\le\theta_2\) (tanpa melintasi batas 0 derajat), bagian juring cincin ialah
+*Anulus* (annulus) dari Latin *annulus*, cincin kecil; daerah di antara dua lingkaran sepusat. Jika $0\le r_1<r_2$, luas cincin $\pi(r_2^2-r_1^2)$, karena mengurangi luas cakram kecil dari cakram besar. Jika dibatasi dua arah berurutan $\theta_1\le\theta_2$ (tanpa melintasi batas 0 derajat), bagian juring cincin ialah
 
-\[
+```math
 \frac{\theta_2-\theta_1}{360}\pi(r_2^2-r_1^2).
-\]
+```
 
-Jika sudut melintas nol, ukur putaran CCW yang dipilih, misalnya dari \(330^\circ\) ke \(20^\circ\) adalah \(50^\circ\), bukan \(-310^\circ\). Untuk satu juring biasa ambil \(r_1=0\). Contoh radius 2 dan 6 cm, sudut dari \(20^\circ\) ke \(110^\circ\), luas \(90/360\cdot\pi(36-4)=8\pi\) cm². Pada radius 3, sektor di antara \(35^\circ\) dan \(95^\circ\) mempunyai luas \(60/360\cdot9\pi=3\pi/2\) cm². Hasil ini belum membuktikan formula area disk, hanya menggunakan definisi perbandingan.
+Jika sudut melintas nol, ukur putaran CCW yang dipilih, misalnya dari $330^\circ$ ke $20^\circ$ adalah $50^\circ$, bukan $-310^\circ$. Untuk satu juring biasa ambil $r_1=0$. Contoh radius 2 dan 6 cm, sudut dari $20^\circ$ ke $110^\circ$, luas $90/360\cdot\pi(36-4)=8\pi$ cm². Pada radius 3, sektor di antara $35^\circ$ dan $95^\circ$ mempunyai luas $60/360\cdot9\pi=3\pi/2$ cm². Hasil ini belum membuktikan formula area disk, hanya menggunakan definisi perbandingan.
 
 ![Juring, busur, cincin, dan bagian juring cincin.](books/basic-math/geometry/assets/sector-annulus.svg)
 
 ###### Model bumi: lintang, bujur dan jarak meridian
 
-Dalam model bumi bola, lingkaran besar (great circle) merupakan perpotongan bola dengan bidang melalui pusat. *Lintang* (latitude, Latin *latitudo*, lebar) adalah sudut dari bidang ekuator ke arah lokasi; *bujur* (longitude, Latin *longitudo*, panjang) adalah beda arah meridian. Untuk model keliling lingkaran besar \(40.000\) km, satu derajat sepanjang ekuator atau meridian memberi \(40.000/360=1000/9\) km. Kota hipotetis di \(27^\circ\) lintang utara, sepanjang meridian ke ekuator \(27/360\cdot40000=3000\) km, ke Kutub Utara \((90-27)/360\cdot40000=7000\) km. Kota hipotetis di \(12^\circ\) selatan ke Kutub Utara \(102^\circ\), atau \(34000/3\) km menurut model. Jarak itu busur permukaan, bukan tali lurus di dalam bola. Satu derajat bujur pada lintang lain tidak otomatis memiliki panjang sama dengan di ekuator. Untuk latihan atlas, pilih lokasi yang Anda ketahui, baca lintang dan tandanya, lalu hitung \( (90-\varphi)/360\cdot C\); jangan menyimpulkan rute aktual mengikuti busur sempurna. Gambar bola pada kertas dapat menonjolkan ekuator dan kutub sekaligus secara skematis, bukan proyeksi perspektif eksak.
+Dalam model bumi bola, lingkaran besar (great circle) merupakan perpotongan bola dengan bidang melalui pusat. *Lintang* (latitude, Latin *latitudo*, lebar) adalah sudut dari bidang ekuator ke arah lokasi; *bujur* (longitude, Latin *longitudo*, panjang) adalah beda arah meridian. Untuk model keliling lingkaran besar $40.000$ km, satu derajat sepanjang ekuator atau meridian memberi $40.000/360=1000/9$ km. Kota hipotetis di $27^\circ$ lintang utara, sepanjang meridian ke ekuator $27/360\cdot40000=3000$ km, ke Kutub Utara $(90-27)/360\cdot40000=7000$ km. Kota hipotetis di $12^\circ$ selatan ke Kutub Utara $102^\circ$, atau $34000/3$ km menurut model. Jarak itu busur permukaan, bukan tali lurus di dalam bola. Satu derajat bujur pada lintang lain tidak otomatis memiliki panjang sama dengan di ekuator. Untuk latihan atlas, pilih lokasi yang Anda ketahui, baca lintang dan tandanya, lalu hitung $(90-\varphi)/360\cdot C$; jangan menyimpulkan rute aktual mengikuti busur sempurna. Gambar bola pada kertas dapat menonjolkan ekuator dan kutub sekaligus secara skematis, bukan proyeksi perspektif eksak.
 
 ##### 6. Busur derajat: mengukur dan menggambar
 
@@ -38124,17 +39148,17 @@ Untuk menggambar 125°, tarik satu sinar, tempatkan pusat alat di vertex, beri t
 
 ###### Pembagi sudut
 
-Untuk sudut kecil nondegenerat dari sinar OA dan OB: pilih radius tetap, gambar busur dari O memotong OA dan OB di P,Q. Pilih radius kedua yang sama untuk kedua pusat P,Q dan cukup besar sehingga dua busur berpotongan di dalam sudut yang dipilih; ambil titik M yang bukan O. Tarik sinar OM. Karena \(OP=OQ\), \(PM=QM\), dan OM sama, dua segitiga OPM dan OQM punya panjang sisi bersesuaian sama. Berdasarkan kriteria SSS (dibahas kemudian), ukuran sudut pada O sama. Jadi prosedur menghasilkan pembagi sudut kecil. Untuk sudut refleks, ambil sinar berlawanan dengan pembagi sudut kecil; kedua daerah besar menjadi setara. Sudut lurus dapat dibagi dengan garis tegak lurus ke sisi terpilih; nol/penuh memerlukan konvensi khusus. Uji dengan busur derajat, tetapi bukti SSS bukan hasil ukur.
+Untuk sudut kecil nondegenerat dari sinar OA dan OB: pilih radius tetap, gambar busur dari O memotong OA dan OB di P,Q. Pilih radius kedua yang sama untuk kedua pusat P,Q dan cukup besar sehingga dua busur berpotongan di dalam sudut yang dipilih; ambil titik M yang bukan O. Tarik sinar OM. Karena $OP=OQ$, $PM=QM$, dan OM sama, dua segitiga OPM dan OQM punya panjang sisi bersesuaian sama. Berdasarkan kriteria SSS (dibahas kemudian), ukuran sudut pada O sama. Jadi prosedur menghasilkan pembagi sudut kecil. Untuk sudut refleks, ambil sinar berlawanan dengan pembagi sudut kecil; kedua daerah besar menjadi setara. Sudut lurus dapat dibagi dengan garis tegak lurus ke sisi terpilih; nol/penuh memerlukan konvensi khusus. Uji dengan busur derajat, tetapi bukti SSS bukan hasil ukur.
 
 ###### Menyalin sudut ke pangkal lain
 
-Diberikan sudut dengan vertex O dan sinar pertama, serta sinar awal baru dari O'. Ambil radius r>0, potong kedua sinar lama di P,Q, dan sinar awal baru di P'. Pertahankan \(O'P'=OP=OQ=r\). Ukur panjang tali busur \(PQ\) dengan jangka, gambar busur berpusat di P' sejauh \(PQ\). Potong dengan lingkaran beradius r dari O'; pilih Q' pada sisi sesuai orientasi. Tarik sinar O'Q'. Segitiga \(OPQ\), \(O'P'Q'\) sama panjang sisi \(r,r,PQ\). SSS menjamin ukuran sudut kecil sama; jika sudut awal refleks, tandai daerah refleks yang sama. Jika sudut nol, sinar akhir berimpit; jika lurus, arah berlawanan. Pemilihan sisi menentukan orientasi, bukan ukuran kecil.
+Diberikan sudut dengan vertex O dan sinar pertama, serta sinar awal baru dari O'. Ambil radius r>0, potong kedua sinar lama di P,Q, dan sinar awal baru di P'. Pertahankan $O'P'=OP=OQ=r$. Ukur panjang tali busur $PQ$ dengan jangka, gambar busur berpusat di P' sejauh $PQ$. Potong dengan lingkaran beradius r dari O'; pilih Q' pada sisi sesuai orientasi. Tarik sinar O'Q'. Segitiga $OPQ$, $O'P'Q'$ sama panjang sisi $r,r,PQ$. SSS menjamin ukuran sudut kecil sama; jika sudut awal refleks, tandai daerah refleks yang sama. Jika sudut nol, sinar akhir berimpit; jika lurus, arah berlawanan. Pemilihan sisi menentukan orientasi, bukan ukuran kecil.
 
 ##### 8. Laboratorium sudut bertolak belakang dan busur keliling
 
-Dua garis berbeda yang berpotongan membentuk empat sudut. Ukur pasangan yang berhadapan pada dua atau tiga konfigurasi. Prediksi: sudut bertolak belakang (*vertical angles*, dari *vertex*) sama ukuran. Bukti sederhana: jika sudut berhadapan A,A' dan sudut tetangga B, keduanya membentuk pasangan linear dengan B. Maka \(m(A)+m(B)=180\) dan \(m(A')+m(B)=180\). Kurangkan \(m(B)\), diperoleh \(m(A)=m(A')\). Pasangan lainnya sama dengan alasan identik. 
+Dua garis berbeda yang berpotongan membentuk empat sudut. Ukur pasangan yang berhadapan pada dua atau tiga konfigurasi. Prediksi: sudut bertolak belakang (*vertical angles*, dari *vertex*) sama ukuran. Bukti sederhana: jika sudut berhadapan A,A' dan sudut tetangga B, keduanya membentuk pasangan linear dengan B. Maka $m(A)+m(B)=180$ dan $m(A')+m(B)=180$. Kurangkan $m(B)$, diperoleh $m(A)=m(A')$. Pasangan lainnya sama dengan alasan identik. 
 
-Bagi dua sudut bersebelahan yang bersama-sama membentuk lurus. Misal ukurannya \(\alpha\) dan \(180^\circ-\alpha\). Jumlah separuh masing-masing \(\alpha/2+(180-\alpha)/2=90^\circ\). Jadi sudut di antara kedua bisektor dalam setengah bidang adalah siku-siku; eksperimen ulang menguji gambar, bukti berlaku umum. Bagian pembuktian formal dilanjutkan ke §1.4 R8.
+Bagi dua sudut bersebelahan yang bersama-sama membentuk lurus. Misal ukurannya $\alpha$ dan $180^\circ-\alpha$. Jumlah separuh masing-masing $\alpha/2+(180-\alpha)/2=90^\circ$. Jadi sudut di antara kedua bisektor dalam setengah bidang adalah siku-siku; eksperimen ulang menguji gambar, bukti berlaku umum. Bagian pembuktian formal dilanjutkan ke §1.4 R8.
 
 Eksperimen lain: buat lingkaran besar dengan jangka, tandai A,B dan pilih satu busur AB. Pilih titik X pada busur komplemennya, gambar XA dan XB, ukur sudut AXB. Pindahkan X beberapa kali tetapi tetap di busur komplemen (hindari A dan B). Dugaan yang diuji: sudut-sudut keliling yang menghadap busur tetap itu mempunyai ukuran sama. Jangan memilih X pada busur tetap lalu mengharapkan ukuran sama. Bukti umum menunggu teorema lingkaran pada R8 Bab 5. Catat hasil ukur sebagai observasi, bukan pembuktian.
 
@@ -38413,55 +39437,55 @@ Contoh teorema bersyarat: bila dua garis berbeda memiliki dua titik bersama yang
 
 Tiga bentuk dasar yang sering dipakai:
 
-- Kesamaan transitif: jika \(a=c\) dan \(b=c\), maka \(a=b\).
-- Substitusi: jika \(a=b\), mengganti salah satu dengan yang lain tidak mengubah nilai.
-- Pengurangan: jika \(a+c=b+c\), kurangi \(c\) pada dua ruas dan hasil \(a=b\).
+- Kesamaan transitif: jika $a=c$ dan $b=c$, maka $a=b$.
+- Substitusi: jika $a=b$, mengganti salah satu dengan yang lain tidak mengubah nilai.
+- Pengurangan: jika $a+c=b+c$, kurangi $c$ pada dua ruas dan hasil $a=b$.
 
 Jangan berkata "jelas sama" ketika pembaca belum dapat melihat langkah yang dibutuhkan. Gunakan kata "karena", "dari hipotesis", "menurut definisi", "dengan mengurangkan", dan "maka". Tidak perlu mengutip aksioma untuk setiap penjumlahan kecil yang pembaca telah menguasai, tetapi alasan geometris harus jelas.
 
 **Contoh teorema (sudut berhadapan).** Dua garis berbeda berpotongan di O. Beri nama sudut berurutan A,B,C,D yang semuanya merupakan daerah kecil di antara sinar bertetangga. A dan C berhadapan, B dan D berhadapan.
 
-\[
+```math
 m(A)+m(B)=180^\circ,\quad m(C)+m(B)=180^\circ.
-\]
+```
 
-Kedua jumlah adalah ukuran sudut lurus, karena sinar luar masing-masing berlawanan. Karena ruas kanan sama, \(m(A)+m(B)=m(C)+m(B)\). Kurangi \(m(B)\), sehingga \(m(A)=m(C)\). Alasan yang sama pada pasangan lain memberi \(m(B)=m(D)\). Terbukti. Jangan menulis A=C sebagai objek daerah; yang sama adalah ukuran.
+Kedua jumlah adalah ukuran sudut lurus, karena sinar luar masing-masing berlawanan. Karena ruas kanan sama, $m(A)+m(B)=m(C)+m(B)$. Kurangi $m(B)$, sehingga $m(A)=m(C)$. Alasan yang sama pada pasangan lain memberi $m(B)=m(D)$. Terbukti. Jangan menulis A=C sebagai objek daerah; yang sama adalah ukuran.
 
 ![Sudut berhadapan dan penjumlahan atau pengurangan bagian sudut.](books/basic-math/geometry/assets/proof-angle-parts.svg)
 
 ##### 3. Penjumlahan bagian sama dan pengurangan bagian sama
 
-Misal dari O empat sinar OA, OB, OC, OD berurutan CCW dalam suatu daerah dengan ukuran total di bawah 180°. Diketahui \(m(AOB)=m(COD)\). Buktikan \(m(AOC)=m(BOD)\). 
-Karena \(\angle AOC\) terbagi menjadi AOB dan BOC, \(m(AOC)=m(AOB)+m(BOC)\). Karena \(\angle BOD\) terbagi menjadi BOC dan COD, \(m(BOD)=m(BOC)+m(COD)\). Dari hipotesis AOB=COD sebagai ukuran, kedua jumlah sama. Tidak perlu mengukur berapa derajat masing-masing. 
+Misal dari O empat sinar OA, OB, OC, OD berurutan CCW dalam suatu daerah dengan ukuran total di bawah 180°. Diketahui $m(AOB)=m(COD)$. Buktikan $m(AOC)=m(BOD)$. 
+Karena $\angle AOC$ terbagi menjadi AOB dan BOC, $m(AOC)=m(AOB)+m(BOC)$. Karena $\angle BOD$ terbagi menjadi BOC dan COD, $m(BOD)=m(BOC)+m(COD)$. Dari hipotesis AOB=COD sebagai ukuran, kedua jumlah sama. Tidak perlu mengukur berapa derajat masing-masing. 
 
-Metode kedua: \(\angle AOD\) dibagi sebagai AOC+COD, atau sebagai AOB+BOD. Karena kedua jumlah sama dan \(m(AOB)=m(COD)\), kurangi bagian yang ukurannya sama. Hasil \(m(AOC)=m(BOD)\). Ini menunjukkan satu teorema dapat memiliki lebih dari satu bukti. 
+Metode kedua: $\angle AOD$ dibagi sebagai AOC+COD, atau sebagai AOB+BOD. Karena kedua jumlah sama dan $m(AOB)=m(COD)$, kurangi bagian yang ukurannya sama. Hasil $m(AOC)=m(BOD)$. Ini menunjukkan satu teorema dapat memiliki lebih dari satu bukti. 
 
-Untuk konfigurasi lain, bila sinar OB dan OC sama-sama membagi sudut yang tumpang tindih: OB membagi AOC, OC membagi BOD, masing-masing sudut yang dipilih kecil dan urutan A,B,C,D. Maka \(m(AOB)=m(BOC)\) dan \(m(BOC)=m(COD)\); transitivitas memberi \(m(AOB)=m(COD)\). Jangan menganggap dua bisektor pada sudut lain selalu menghasilkan kesamaan tanpa kondisi keterurutan.
+Untuk konfigurasi lain, bila sinar OB dan OC sama-sama membagi sudut yang tumpang tindih: OB membagi AOC, OC membagi BOD, masing-masing sudut yang dipilih kecil dan urutan A,B,C,D. Maka $m(AOB)=m(BOC)$ dan $m(BOC)=m(COD)$; transitivitas memberi $m(AOB)=m(COD)$. Jangan menganggap dua bisektor pada sudut lain selalu menghasilkan kesamaan tanpa kondisi keterurutan.
 
 ###### Dua segitiga berbagi alas
 
-Ambil dua segitiga \(ABX\) dan \(ABY\) dengan puncak di sisi yang sama dari AB. Asumsikan sinar AY terletak dalam XAB dan BY dalam XBA. Diketahui \(m(XAB)=m(XBA)\) dan \(m(YAB)=m(YBA)\). Karena
-\(m(XAY)=m(XAB)-m(YAB)\) dan \(m(XBY)=m(XBA)-m(YBA)\), pengurangan ukuran sama di masing-masing ujung menghasilkan \(m(XAY)=m(XBY)\). Tanpa informasi susunan sinar, ekspresi selisih ukuran mungkin perlu dibalik; sebab itu konfigurasi harus dinyatakan.
+Ambil dua segitiga $ABX$ dan $ABY$ dengan puncak di sisi yang sama dari AB. Asumsikan sinar AY terletak dalam XAB dan BY dalam XBA. Diketahui $m(XAB)=m(XBA)$ dan $m(YAB)=m(YBA)$. Karena
+$m(XAY)=m(XAB)-m(YAB)$ dan $m(XBY)=m(XBA)-m(YBA)$, pengurangan ukuran sama di masing-masing ujung menghasilkan $m(XAY)=m(XBY)$. Tanpa informasi susunan sinar, ekspresi selisih ukuran mungkin perlu dibalik; sebab itu konfigurasi harus dinyatakan.
 
 ##### 4. Pasangan sudut dari tiga garis, bisektor, dan garis potong
 
-Tiga garis melalui O menghasilkan enam sinar; pilih urutan CCW A,B,C,D,E,F dengan OA berlawanan OD, OB berlawanan OE, OC berlawanan OF. Ukuran sektor kecil AOB=35°, BOC=55°, COD=90°. Jumlah tiga 180°. Karena vertikal, DOE=35°, EOF=55°, FOA=90°. Dengan ini pembaca dapat menentukan berbagai sudut tanpa mengukur. Jika AOB=x, BOC=2x, COD=3x dalam setengah putaran, \(6x=180\Rightarrow x=30\). Sebut pasangan vertikal dari BOC: EOF. 
+Tiga garis melalui O menghasilkan enam sinar; pilih urutan CCW A,B,C,D,E,F dengan OA berlawanan OD, OB berlawanan OE, OC berlawanan OF. Ukuran sektor kecil AOB=35°, BOC=55°, COD=90°. Jumlah tiga 180°. Karena vertikal, DOE=35°, EOF=55°, FOA=90°. Dengan ini pembaca dapat menentukan berbagai sudut tanpa mengukur. Jika AOB=x, BOC=2x, COD=3x dalam setengah putaran, $6x=180\Rightarrow x=30$. Sebut pasangan vertikal dari BOC: EOF. 
 
-Jika garis OB–OE membagi sudut kecil AOC, \(m(AOB)=m(BOC)\). Sudut berhadapan dengan kedua bagian itu ialah DOE dan EOF, sehingga ukuran keduanya sama. Sinar OE membagi sudut berhadapan DOF. Membuktikan bisektor sudut berhadapan menggunakan teorema vertikal, bukan gambar bahwa kedua sinar "terlihat tepat".
+Jika garis OB–OE membagi sudut kecil AOC, $m(AOB)=m(BOC)$. Sudut berhadapan dengan kedua bagian itu ialah DOE dan EOF, sehingga ukuran keduanya sama. Sinar OE membagi sudut berhadapan DOF. Membuktikan bisektor sudut berhadapan menggunakan teorema vertikal, bukan gambar bahwa kedua sinar "terlihat tepat".
 
-Jika satu garis potong melalui dua garis lain, dua pasang lokal yang suplementer tidak memerlukan bahwa dua garis yang dipotong paralel. Misalkan pada titik potong U, sudut a,b bertetangga linear. Pada titik V, sudut c,d juga linear. Jika \(m(b)=m(c)\), maka \(m(a)=180-m(b)=180-m(c)=m(d)\). Jika \(m(a)+m(c)=180\), dari \(m(a)+m(b)=180\) didapat \(m(b)=m(c)\); setiap pasangan vertikal dari b,c juga sama. Ini bentuk logis penalaran pada garis potong. Hubungan paralel dengan sudut potong dibuktikan/dinyatakan kemudian; jangan menyimpulkan semuanya dari kemiripan gambar.
+Jika satu garis potong melalui dua garis lain, dua pasang lokal yang suplementer tidak memerlukan bahwa dua garis yang dipotong paralel. Misalkan pada titik potong U, sudut a,b bertetangga linear. Pada titik V, sudut c,d juga linear. Jika $m(b)=m(c)$, maka $m(a)=180-m(b)=180-m(c)=m(d)$. Jika $m(a)+m(c)=180$, dari $m(a)+m(b)=180$ didapat $m(b)=m(c)$; setiap pasangan vertikal dari b,c juga sama. Ini bentuk logis penalaran pada garis potong. Hubungan paralel dengan sudut potong dibuktikan/dinyatakan kemudian; jangan menyimpulkan semuanya dari kemiripan gambar.
 
 ##### 5. Bukti jarak, cakram, dan dua sudut luar
 
-Empat titik A,B,C,D pada satu garis dalam urutan tersebut. Diketahui \(d(A,B)=d(C,D)\). Karena B pada ruas AC, \(d(A,C)=d(A,B)+d(B,C)\); karena C pada ruas BD, \(d(B,D)=d(B,C)+d(C,D)\). Dengan kesamaan dua bagian, hasil \(d(A,C)=d(B,D)\). Urutan titik merupakan bagian hipotesis. Jika posisi diubah, SEG yang dipakai mungkin tidak berlaku.
+Empat titik A,B,C,D pada satu garis dalam urutan tersebut. Diketahui $d(A,B)=d(C,D)$. Karena B pada ruas AC, $d(A,C)=d(A,B)+d(B,C)$; karena C pada ruas BD, $d(B,D)=d(B,C)+d(C,D)$. Dengan kesamaan dua bagian, hasil $d(A,C)=d(B,D)$. Urutan titik merupakan bagian hipotesis. Jika posisi diubah, SEG yang dipakai mungkin tidak berlaku.
 
-Titik X,Y berada pada cakram beradius r dengan pusat O. Maka \(d(X,O)\le r,d(O,Y)\le r\) dari definisi. Ketaksamaan segitiga memberi \(d(X,Y)\le d(X,O)+d(O,Y)\le2r\). Kesamaan dapat dicapai dengan titik antipodal di batas. Teorema berlaku terlepas dari posisi relatif X dan Y.
+Titik X,Y berada pada cakram beradius r dengan pusat O. Maka $d(X,O)\le r,d(O,Y)\le r$ dari definisi. Ketaksamaan segitiga memberi $d(X,Y)\le d(X,O)+d(O,Y)\le2r$. Kesamaan dapat dicapai dengan titik antipodal di batas. Teorema berlaku terlepas dari posisi relatif X dan Y.
 
-Sekarang segitiga ABC dengan alas BC diperpanjang melewati B dan C. Misalkan ukuran sudut luar berdampingan dengan ABC dan ACB sama. Karena masing-masing suplementer terhadap sudut dalam di pangkalnya, ukuran sudut dalam itu sama. Jika BX membagi ABC dan CY membagi ACB, maka \(m(XBC)=m(YCB)\) karena masing-masing adalah separuh dari sudut dalam yang sama. Jika X dan Y ternyata titik yang sama K, kesimpulan tetap benar; kita tidak membutuhkan sifat segitiga kongruen.
+Sekarang segitiga ABC dengan alas BC diperpanjang melewati B dan C. Misalkan ukuran sudut luar berdampingan dengan ABC dan ACB sama. Karena masing-masing suplementer terhadap sudut dalam di pangkalnya, ukuran sudut dalam itu sama. Jika BX membagi ABC dan CY membagi ACB, maka $m(XBC)=m(YCB)$ karena masing-masing adalah separuh dari sudut dalam yang sama. Jika X dan Y ternyata titik yang sama K, kesimpulan tetap benar; kita tidak membutuhkan sifat segitiga kongruen.
 
 ##### 6. Tegak lurus dan aksioma yang membuatnya dapat digunakan
 
-Dua garis tegak lurus jika berpotongan dan salah satu sudut antar-sinarnya siku-siku. Dengan teorema sudut berhadapan dan pasangan linear, ketiga sudut lain juga \(90^\circ\). Kita tulis \(K\perp L\). Pada gambar, simbol siku-siku kecil berbentuk sudut persegi dipakai sebagai pengganti busur; simbol ini menyatakan hipotesis atau hasil yang kita ketahui, bukan dibuat hanya karena gambar terlihat tegak. Ruas atau sinar nondegenerat tegak lurus jika garis penyangganya tegak lurus; keduanya tidak harus bersentuhan sebagai ruas.
+Dua garis tegak lurus jika berpotongan dan salah satu sudut antar-sinarnya siku-siku. Dengan teorema sudut berhadapan dan pasangan linear, ketiga sudut lain juga $90^\circ$. Kita tulis $K\perp L$. Pada gambar, simbol siku-siku kecil berbentuk sudut persegi dipakai sebagai pengganti busur; simbol ini menyatakan hipotesis atau hasil yang kita ketahui, bukan dibuat hanya karena gambar terlihat tegak. Ruas atau sinar nondegenerat tegak lurus jika garis penyangganya tegak lurus; keduanya tidak harus bersentuhan sebagai ruas.
 
 **PERP 1:** Untuk garis L dan titik P sembarang (pada atau di luar L), ada tepat satu garis melalui P dan tegak lurus pada L. Bandingkan PAR 2: untuk setiap P, tepat satu garis melalui P paralel dengan L. Jika P berada pada L, garis paralel itu L sendiri (konvensi inklusif), sedangkan garis tegak lurus berbeda dari L.
 
@@ -38471,11 +39495,11 @@ Dua garis tegak lurus jika berpotongan dan salah satu sudut antar-sinarnya siku-
 
 ###### PAR 3 sebagai konsekuensi
 
-Pada awal Bab 5.1 kita memperlakukan PAR 3 (transitivitas kesejajaran) sebagai fakta dasar. Sekarang buktikan dari PAR 1 dan PAR 2. Jika \(L_1\parallel L_2\), \(L_2\parallel L_3\), tetapi \(L_1\) tidak paralel \(L_3\), PAR 1 memberi titik P perpotongan. \(L_1,L_3\) adalah dua garis berbeda melalui P yang keduanya paralel dengan \(L_2\); ini melanggar PAR 2. Jadi \(L_1\parallel L_3\). Dalam pengembangan yang ekonomis, PAR 3 dapat diperlakukan sebagai teorema. Ini menunjukkan pilihan antara postulat dan teorema tidak sewenang-wenang setelah dasar dipilih: jika konsekuensi dapat dibuktikan dari asumsi lain, kita tidak perlu menambahnya sebagai asumsi independen.
+Pada awal Bab 5.1 kita memperlakukan PAR 3 (transitivitas kesejajaran) sebagai fakta dasar. Sekarang buktikan dari PAR 1 dan PAR 2. Jika $L_1\parallel L_2$, $L_2\parallel L_3$, tetapi $L_1$ tidak paralel $L_3$, PAR 1 memberi titik P perpotongan. $L_1,L_3$ adalah dua garis berbeda melalui P yang keduanya paralel dengan $L_2$; ini melanggar PAR 2. Jadi $L_1\parallel L_3$. Dalam pengembangan yang ekonomis, PAR 3 dapat diperlakukan sebagai teorema. Ini menunjukkan pilihan antara postulat dan teorema tidak sewenang-wenang setelah dasar dipilih: jika konsekuensi dapat dibuktikan dari asumsi lain, kita tidak perlu menambahnya sebagai asumsi independen.
 
 ##### 7. Jarak titik ke garis, jarak antar garis, segiempat dan persegi panjang
 
-Untuk P dan garis L, gunakan PERP 1 memilih garis tegak lurus unik K melalui P. K berpotongan L di titik M. *Kaki tegak lurus* (foot of perpendicular) ialah M; jarak dari P ke L didefinisikan \(d(P,M)\). Ini bukan sembarang panjang ruas dari P ke suatu titik di L. Bila P berada pada L, M=P dan jarak nol. Pada bab Pythagoras kita membuktikan bahwa jarak ini minimum terhadap semua titik pada L; sekarang cukup definisi dan keunikan.
+Untuk P dan garis L, gunakan PERP 1 memilih garis tegak lurus unik K melalui P. K berpotongan L di titik M. *Kaki tegak lurus* (foot of perpendicular) ialah M; jarak dari P ke L didefinisikan $d(P,M)$. Ini bukan sembarang panjang ruas dari P ke suatu titik di L. Bila P berada pada L, M=P dan jarak nol. Pada bab Pythagoras kita membuktikan bahwa jarak ini minimum terhadap semua titik pada L; sekarang cukup definisi dan keunikan.
 
 **PD (parallel distance):** Jika g,h paralel, jarak dari setiap titik P pada g ke h sama dengan jarak setiap titik lain Q pada g ke h (diukur pada tegak lurus). Jika g=h, jarak nol. Untuk g,h berbeda, ukuran tetap positif. Kita menerima fakta PD pada tahap ini. Jangan menyatakan jarak antargaris melalui ruas miring yang ujungnya sembarang.
 
@@ -38485,27 +39509,27 @@ Untuk P dan garis L, gunakan PERP 1 memilih garis tegak lurus unik K melalui P. 
 
 **Sifat 1:** Sisi berhadapan persegi panjang paralel. Bukti: pada ABCD empat sudut siku-siku. AB dan CD masing-masing tegak lurus BC, sehingga paralel berdasarkan Teorema 1-2. BC dan AD masing-masing tegak lurus AB, juga paralel. Jadi persegi panjang termasuk paralelogram.
 
-**Sifat 2:** Panjang sisi berhadapannya sama. Karena AB dan CD paralel, ruas AD dan BC keduanya tegak lurus AB dan menghubungkan dua garis tersebut. PD memberi \(d(A,D)=d(B,C)\). Karena AD dan BC paralel, AB dan DC merupakan ruas tegak lurus yang menghubungkan keduanya; PD memberi \(d(A,B)=d(D,C)\). 
+**Sifat 2:** Panjang sisi berhadapannya sama. Karena AB dan CD paralel, ruas AD dan BC keduanya tegak lurus AB dan menghubungkan dua garis tersebut. PD memberi $d(A,D)=d(B,C)$. Karena AD dan BC paralel, AB dan DC merupakan ruas tegak lurus yang menghubungkan keduanya; PD memberi $d(A,B)=d(D,C)$. 
 
-Kebalikannya yang berguna: paralelogram ABCD dengan satu sudut siku-siku adalah persegi panjang. Jika \(AB\perp AD\), karena \(AD\parallel BC\), PERP 2 memberi \(AB\perp BC\); karena \(AB\parallel CD\), dari \(BC\perp AB\) dan PERP 2 didapat \(BC\perp CD\); dari \(AD\perp AB\) dan paralel AB–CD, didapat \(AD\perp CD\). Semua sudut siku-siku. Maka definisi alternatif ini ekuivalen. Jangan memperluas kesamaan panjang sisi berhadapan untuk paralelogram umum hanya lewat PD (sisi miring bukan jarak tegak lurus); pembuktian memakai fakta kongruensi menyusul.
+Kebalikannya yang berguna: paralelogram ABCD dengan satu sudut siku-siku adalah persegi panjang. Jika $AB\perp AD$, karena $AD\parallel BC$, PERP 2 memberi $AB\perp BC$; karena $AB\parallel CD$, dari $BC\perp AB$ dan PERP 2 didapat $BC\perp CD$; dari $AD\perp AB$ dan paralel AB–CD, didapat $AD\perp CD$. Semua sudut siku-siku. Maka definisi alternatif ini ekuivalen. Jangan memperluas kesamaan panjang sisi berhadapan untuk paralelogram umum hanya lewat PD (sisi miring bukan jarak tegak lurus); pembuktian memakai fakta kongruensi menyusul.
 
 ##### 8. Sudut dalam konfigurasi tegak lurus
 
-Misalkan empat sinar berurutan OA, OB, OC, OD terletak dalam sektor dengan interior disjoint dan \(\angle AOC=\angle BOD=90^\circ\). Maka \(m(AOB)+m(BOC)=90\) dan \(m(BOC)+m(COD)=90\); kurangi bagian bersama, \(m(AOB)=m(COD)\). Ini bentuk pembuktian kesamaan sisa sudut dari dua sudut siku.
+Misalkan empat sinar berurutan OA, OB, OC, OD terletak dalam sektor dengan interior disjoint dan $\angle AOC=\angle BOD=90^\circ$. Maka $m(AOB)+m(BOC)=90$ dan $m(BOC)+m(COD)=90$; kurangi bagian bersama, $m(AOB)=m(COD)$. Ini bentuk pembuktian kesamaan sisa sudut dari dua sudut siku.
 
 Contoh numerik: sumbu horizontal dan vertikal berpotongan di O. Sinar OE di arah timur, ON utara, OW barat, OS selatan. Sinar OR berada di antara OE–ON dan sinar OT di antara ON–OW. Namai a=EOR,b=RON,c=NOT,d=TOW (ukuran sudut kecil).
-- \(a+b=90^\circ\), \(c+d=90^\circ\), seluruh empat sudut menjumlah \(180^\circ\).
-- Jika \(c=42^\circ\), \(d=48^\circ\).
-- EOT dan TOW suplementer (sinar luar OE dan OW berlawanan); \(m(EOT)=a+b+c=90+c\).
-- Jika \(a=28^\circ\), \(b=62^\circ\).
+- $a+b=90^\circ$, $c+d=90^\circ$, seluruh empat sudut menjumlah $180^\circ$.
+- Jika $c=42^\circ$, $d=48^\circ$.
+- EOT dan TOW suplementer (sinar luar OE dan OW berlawanan); $m(EOT)=a+b+c=90+c$.
+- Jika $a=28^\circ$, $b=62^\circ$.
 - Sudut b bertetangga dengan a dan c di sekitar O (interior disjoint).
-- Dari \(a+d=90^\circ\) diperoleh \(c=90-d=a\), lalu sudut antara OR dan OT melalui ON adalah \(b+c=90-a+a=90^\circ\), jadi garis penyangga OR dan OT tegak lurus. Jika data hanya \(a+d=90^\circ\) tanpa susunan sinar, kesimpulan tidak otomatis.
+- Dari $a+d=90^\circ$ diperoleh $c=90-d=a$, lalu sudut antara OR dan OT melalui ON adalah $b+c=90-a+a=90^\circ$, jadi garis penyangga OR dan OT tegak lurus. Jika data hanya $a+d=90^\circ$ tanpa susunan sinar, kesimpulan tidak otomatis.
 
-Segiempat dengan siku-siku pada dua vertex B,C: jika sudut dalam tambahan x,y masing-masing membagi sudut siku dengan cara yang sama dan \(m(x)=m(y)\), bagian komplemen sama. Jika sinar luar merupakan perpanjangan sisi yang membuat pasangan linear, sudut luar juga sama setelah mengurangkan dari 180°. Contoh eksplisit: \(m(PBQ)=m(PCQ)=90^\circ\), sinar BT dalam PBQ dan CU dalam PCQ, \(m(PBT)=m(PCU)\). Maka \(m(TBQ)=m(UCQ)\); bila BA berlawanan BT dan CD berlawanan CU, \(m(ABQ)=m(DCQ)\). Semua penjumlahan didasarkan pada urutan dan sinar bersama, bukan sudut pada segiempat secara kebetulan berukuran sama.
+Segiempat dengan siku-siku pada dua vertex B,C: jika sudut dalam tambahan x,y masing-masing membagi sudut siku dengan cara yang sama dan $m(x)=m(y)$, bagian komplemen sama. Jika sinar luar merupakan perpanjangan sisi yang membuat pasangan linear, sudut luar juga sama setelah mengurangkan dari 180°. Contoh eksplisit: $m(PBQ)=m(PCQ)=90^\circ$, sinar BT dalam PBQ dan CU dalam PCQ, $m(PBT)=m(PCU)$. Maka $m(TBQ)=m(UCQ)$; bila BA berlawanan BT dan CD berlawanan CU, $m(ABQ)=m(DCQ)$. Semua penjumlahan didasarkan pada urutan dan sinar bersama, bukan sudut pada segiempat secara kebetulan berukuran sama.
 
 ##### 9. Konstruksi tegak lurus dan segitiga siku-siku
 
-Diberikan garis L dan titik P pada L. Pilih radius r>0, buat dua titik M,Q di kedua sisi P pada L, sama jauh dari P. Dengan radius lebih besar dari r, gambar dua busur berpusat M dan Q. Pilih titik perpotongan T pada salah satu sisi L. Tarik garis PT. Karena \(PM=PQ\), \(TM=TQ\), dan PT sisi bersama, dua segitiga MPT dan QPT mempunyai tiga sisi bersesuaian sama. SSS yang akan dibuktikan di Bab 7 menjamin kedua sudut di P sama; keduanya bersama-sama membentuk lurus, maka masing-masing 90°. Prosedur sama dengan membelah sudut lurus. SSS dipakai sebagai hasil yang dinyatakan sumber untuk konstruksi dan akan dibuktikan kemudian, bukan diklaim telah dibuktikan di sini.
+Diberikan garis L dan titik P pada L. Pilih radius r>0, buat dua titik M,Q di kedua sisi P pada L, sama jauh dari P. Dengan radius lebih besar dari r, gambar dua busur berpusat M dan Q. Pilih titik perpotongan T pada salah satu sisi L. Tarik garis PT. Karena $PM=PQ$, $TM=TQ$, dan PT sisi bersama, dua segitiga MPT dan QPT mempunyai tiga sisi bersesuaian sama. SSS yang akan dibuktikan di Bab 7 menjamin kedua sudut di P sama; keduanya bersama-sama membentuk lurus, maka masing-masing 90°. Prosedur sama dengan membelah sudut lurus. SSS dipakai sebagai hasil yang dinyatakan sumber untuk konstruksi dan akan dibuktikan kemudian, bukan diklaim telah dibuktikan di sini.
 
 Untuk membuat segitiga siku-siku dengan kaki 5 dan 9 cm, buat ruas dasar PB sepanjang 5 cm. Di P, konstruksi garis tegak lurus ke PB. Pilih A sepanjang 9 cm dari P pada garis itu. Hubungkan A dan B. Vertex P siku-siku. *Kaki* (leg) ialah sisi yang membentuk sudut siku-siku, sedangkan *hipotenusa* dari Yunani *hypoteinousa* (yang membentang di bawah) adalah sisi di depan sudut siku-siku. Ukur sudut lancip dengan busur derajat. Ulangi kaki 3 dan 7 serta 6 dan 10. Prediksi jumlah kedua sudut lancip 90°. Jangan mengklaim dari tiga pengukuran saja; dasar penguat adalah teorema jumlah sudut segitiga di §1.6.
 
@@ -38755,7 +39779,11 @@ Pada segitiga siku-siku $ABC$ dengan siku di $C$, kaki-kakinya $AC$ dan $BC$, hi
 **Teorema.** Dua sudut selain siku dalam segitiga kanan berjumlah $90^\circ$.
 
 Bukti. Buat persegi panjang $PQRS$ dengan urutan vertex mengelilingi kelilingnya, $PS=AC$ dan $SR=BC$. Tarik diagonal $PR$. Di segitiga $PSR$, sudut $PSR$ siku-siku; RT membuat sudut $SPR$ sama dengan sudut $CAB$. Di sisi lain, $PQ=SR$ dan $QR=PS$ dari sifat persegi panjang, sehingga segitiga $PQR$ juga kanan dengan kaki yang sama pasangan. RT memberikan $\angle QPR=\angle CBA$. Kedua sudut di $P$ membagi siku persegi panjang. Maka
-$$m(\angle CAB)+m(\angle CBA)=m(\angle SPR)+m(\angle QPR)=90^\circ.$$
+
+```math
+m(\angle CAB)+m(\angle CBA)=m(\angle SPR)+m(\angle QPR)=90^\circ.
+```
+
 Karena segitiga tidak degenerat, tiap sudut itu positif; karenanya keduanya lebih kecil dari $90^\circ$.
 
 Jika satu sudut $37^\circ$, sudut lainnya $90-37=53^\circ$. Nilai $95^\circ$ untuk salah satu sudut bukan data sah bagi segitiga kanan.
@@ -38785,7 +39813,11 @@ Alternat dalam sama juga cukup, lewat sudut bertolak belakang. Sepihak dalam ber
 ##### 4. Seluruh segitiga
 
 **Teorema.** Untuk segitiga nondegenerat $ABC$ dalam bidang Euclidean,
-$$m(\angle A)+m(\angle B)+m(\angle C)=180^\circ.$$
+
+```math
+m(\angle A)+m(\angle B)+m(\angle C)=180^\circ.
+```
+
 Bukti. Tarik garis $XY$ melalui $B$ sejajar $AC$, letakkan $X$ di sisi kiri gambar dan $Y$ di kanan. Untuk konfigurasi pada ilustrasi, $A$ berada di bawah kiri $B$, $C$ di bawah kanan. Putar atau cerminkan seluruh gambar bila diperlukan. Karena $AB$ transversal, $\angle XBA=\angle BAC$ (alternat dalam); karena $BC$ transversal, $\angle CBY=\angle BCA$. Ketiga sektor $XBA,ABC,CBY$ mengisi sudut lurus tanpa saling tumpang tindih interior. Jumlahnya $180^\circ$. Substitusi menghasilkan klaim.
 
 Ini fakta deduktif dalam geometri Euclidean: pada permukaan bola lintasan lingkaran besar dapat memiliki tiga sudut siku. Jangan memperlakukan bukti paralel bidang sebagai hukum semua permukaan.
@@ -38795,7 +39827,11 @@ Contoh: $A=56^\circ,B=83^\circ$ memberi $C=41^\circ$. Jika sudut-sudut $2x,3x,4x
 ###### 4.1 Sudut luar dan diagonal
 
 Perpanjang $AC$ melewati $C$ ke $D$. Sudut dalam $\angle ACB$ dan sudut luar $\angle BCD$ membentuk sudut lurus. Maka
-$$m(\angle BCD)=180^\circ-C=A+B.$$
+
+```math
+m(\angle BCD)=180^\circ-C=A+B.
+```
+
 Ini tidak berarti sudut luar sama dengan salah satu sudut jauh. Jika $A=49,B=72$, sudut luar $121^\circ$.
 
 Untuk segiempat cembung, satu diagonal membagi interior menjadi dua segitiga; jumlah empat sudutnya $360^\circ$. Untuk segiempat sederhana cekung, gunakan diagonal yang berada di interior dari vertex refleks ke vertex nonbertetangga; sudut refleks adalah jumlah dua bagian sudut. Jadi jumlahnya tetap $360^\circ$. Bangun bersilangan sendiri tidak mengikuti konsep interior sederhana ini. Persegi dan persegi panjang adalah kasus khusus $4(90^\circ)=360^\circ$.
@@ -38809,7 +39845,11 @@ Misalkan dua garis mendatar sejajar. Titik $P$ di antara keduanya; sinar $PU$ me
 ###### 4.3 Bisektor, tinggi, dan pasangan sudut
 
 Dalam segitiga $ABC$, bisektor dalam dari $A$ dan $B$ bertemu di titik interior $P$. $\angle PAB=A/2$ serta $\angle PBA=B/2$. Jadi
-$$\angle APB=180^\circ-(A+B)/2=90^\circ+C/2.$$
+
+```math
+\angle APB=180^\circ-(A+B)/2=90^\circ+C/2.
+```
+
 Coba konstruksi tiga bisektor dengan jangka: biasanya berpotongan di satu titik. Kejadian ini menjadi dugaan yang akan dibuktikan melalui jarak ke sisi pada bab terkait; satu gambar tidak membuktikan konkruensi. 
 
 Dalam segitiga $ABC$ siku di $C$, tinggi dari $C$ pada hipotenusa $AB$ bertemu di $H$. Maka $\angle AHC=\angle CHB=90^\circ$, $\angle CAH=\angle CAB=A$, dan $\angle CBH=B$. Pada segitiga $AHC$, $\angle ACH=90-A=B$; pada $CHB$, $\angle HCB=90-B=A$. Jadi kedua segitiga kecil dan segitiga besar memiliki tiga sudut yang bersesuaian sama; panjang mungkin berbeda dan teorema kesebangunan menyusul. Titik $H$ berada di antara $A$ dan $B$: jika $H$ di luar atau berimpit ujung, segitiga besar akan memiliki sudut di $A$ atau $B$ setidaknya $90^\circ$, bertentangan dengan hasil §2.
@@ -39374,7 +40414,11 @@ Untuk ruang tiga dimensi, gunakan tiga arah saling tegak lurus dan origin $(0,0,
 ##### 2. Jarak pada satu garis
 
 Dari $u= -4$ menuju $v=3$, perpindahan bertanda $v-u=7$. Arah berbalik memberi $u-v=-7$, namun panjang tetap 7. Definisikan nilai mutlak sebagai $\lvert z\rvert=z$ bila $z\ge0$, dan $-z$ bila $z<0$. Karena $\sqrt{z^2}=\lvert z\rvert$ (akar utama), berlaku
-$$d(u,v)=|v-u|=\sqrt{(v-u)^2}.$$
+
+```math
+d(u,v)=|v-u|=\sqrt{(v-u)^2}.
+```
+
 Jika $v\ge u$ dan kedua titik berada pada garis berunit, additivitas panjang SEG memberi $v-u$ (pakai origin atau titik terluar sebagai referensi). Jika $v<u$, tukar urutan oleh DIST2. Jarak kuadrat adalah $(v-u)^2$; satuannya unit kuadrat, bukan jarak. Nol sah tepat ketika titik berimpit, jadi jarak tidak selalu *strictly positive* sebagaimana frasa informal sumber. 
 
 Contoh: $d(-3.5,1.25)=4.75$. $d(a,b)=d(b,a)$ karena membalik tanda di dalam nilai mutlak. Cari titik berjarak 6 dari −2: $|x+2|=6$ sehingga $x+2=6$ atau $-6$, yaitu $4,-8$. Secara umum $d(x,p)=h$ menghasilkan $x=p\pm h$ jika $h>0$, hanya $p$ jika $h=0$, tidak ada solusi bila $h<0$. Sebagai perluasan, $|x-p|\le h$ untuk $h\ge0$ menyatakan interval tertutup $[p-h,p+h]$; jangan keliru menafsirkan tanda negatif dalam pusat.
@@ -39390,12 +40434,20 @@ Untuk $y=mx$, semua titik $(t,mt)$; kemiringan positif garis naik ke kanan, nega
 **Contoh grafik:** $y=-3x+6$ memotong sumbu $y$ di $(0,6)$, sumbu $x$ di $(2,0)$, karena $0=-3x+6$. Titik ketiga $(1,3)$ memeriksa arah. Dua titik yang berbeda cukup bagi garis; tiga titik digunakan untuk menguji aritmetika. Bila $b=0$, kedua intersep dapat berimpit pada origin, sehingga pilih $x=1$ untuk titik kedua. Bila $m=0,b\ne0$, tidak ada intersep x; grafik mendatar.
 
 Dari dua titik berbeda $P=(x_1,y_1),Q=(x_2,y_2)$ pada garis tak vertikal, $y_2-y_1=m(x_2-x_1)$ dengan mengurangkan dua persamaan. Karena $x_1\ne x_2$, 
-$$m=\frac{y_2-y_1}{x_2-x_1}.$$
+
+```math
+m=\frac{y_2-y_1}{x_2-x_1}.
+```
+
 Membalik urutan membalik tanda pembilang dan penyebut, hasil tetap. Geometris, pembilang adalah perubahan vertikal bertanda dan penyebut perubahan horizontal bertanda, bukan selalu panjang positif kaki segitiga. Untuk $P=(-2,1),Q=(4,-2)$, $m=(-2-1)/(4+2)=-1/2$; $y-1=-\frac12(x+2)$, jadi $y=-x/2$. Dengan satu titik $P$ dan kemiringan $m$ diberikan, bentuk titik-kemiringan $y-y_1=m(x-x_1)$; penyebut tidak diperlukan. Jika menulis $(y-y_1)/(x-x_1)=m$, bentuk ini hanya berlaku untuk $x\ne x_1$; jangan membuang titik $P$ dari garis aslinya. Bentuk dua titik tanpa pembagian
-$$(x_2-x_1)(y-y_1)=(y_2-y_1)(x-x_1)$$
+
+```math
+(x_2-x_1)(y-y_1)=(y_2-y_1)(x-x_1)
+```
+
 meliputi kasus vertikal juga. Bila $x_1=x_2$ tetapi $y_1\ne y_2$, hasil $x=x_1$, kemiringan tidak terdefinisi (bukan nol atau bilangan tak terhingga). Jika kedua titik sama, informasi tidak cukup untuk memutuskan satu garis.
 
-Contoh irasional: $P=(\sqrt2,1),Q=(\sqrt2,5)$ membentuk garis vertikal $x=\sqrt2$. $P=(0,-2),Q=(\sqrt3,4)$ membentuk $m=6/\sqrt3=2\sqrt3$, $y=2\sqrt3 x-2$. Untuk $P=(\pi,2),Q=(1,5)$ bentuk $y-2=3(x-\pi)/(1-\pi)$ sah, karena $\pi\ne1$. Mengganti \(\pi\) dengan desimal di tengah proses menghasilkan garis pendekatan lain.
+Contoh irasional: $P=(\sqrt2,1),Q=(\sqrt2,5)$ membentuk garis vertikal $x=\sqrt2$. $P=(0,-2),Q=(\sqrt3,4)$ membentuk $m=6/\sqrt3=2\sqrt3$, $y=2\sqrt3 x-2$. Untuk $P=(\pi,2),Q=(1,5)$ bentuk $y-2=3(x-\pi)/(1-\pi)$ sah, karena $\pi\ne1$. Mengganti $\pi$ dengan desimal di tengah proses menghasilkan garis pendekatan lain.
 
 Bentuk umum $Ax+By=C$ dengan $A,B$ tidak keduanya nol. Jika $B\ne0$, dapatkan $m=-A/B,b=C/B$; jika $B=0,A\ne0$, vertikal $x=C/A$. Bila A=B=0, $C=0$ menghasilkan seluruh bidang dan $C\ne0$ himpunan kosong, bukan garis. 
 
@@ -39419,7 +40471,11 @@ Dua arah bukan nol $D,E$ sama arah iff $E=cD,c>0$; berlawanan iff $c<0$. Untuk v
 ###### 4.1 Citra ruas dan sinar
 
 Untuk translasi $T(X)=X+B$:
-$$T(P+tD)=P+B+tD.$$
+
+```math
+T(P+tD)=P+B+tD.
+```
+
 Jadi citra ruas adalah ruas antara $T(P)$ dan $T(Q)$; parameter tetap $[0,1]$. Citra sinar berawal di $T(P)$, arah D, parameter $\ge0$. Citra garis juga garis untuk semua real. Untuk refleksi origin $F(x,y)=(-x,-y)$, refleksi sumbu x $F(x,y)=(x,-y)$, refleksi sumbu y $F(x,y)=(-x,y)$, dan dilatasi $F(X)=rX$ ($r>0$), tiap aturan komponen memenuhi $F(P+tD)=F(P)+tF(D)$. Karena $D\ne0$, semuanya mempertahankan arah baru bukan nol. Interval parameter tidak diganti, sehingga masing-masing dari empat jenis transformasi membawa ruas, sinar dan garis ke tipe yang sama. Bersama translasi, ini membuktikan seluruh sepuluh kasus ruas/sinar, plus lima kasus garis. Bukti dua arah: setiap titik citra mempunyai parameter dari domain semula, dan setiap parameter di domain menghasilkan titik semula yang memiliki citra tersebut. Ini tidak menyatakan dilatasi mempertahankan panjang; hanya tipe himpunan.
 
 Di ruang tiga dimensi, semua operasi dilakukan pada tiga komponen, misal P=(1,−2,5), Q=(7,4,−1), D=(6,6,−6). Titik sepertiga $(3,0,3)$, tengah $(4,1,2)$, dua pertiga $(5,2,1)$. Bukti pertukaran parameter dan kelipatan positif sama persis; arah tiga komponen nol tetap tidak sah. Di visualisasi fisika, vektor terletak di titik dapat mewakili gaya dengan besar dan arah, dan resultan ideal adalah penjumlahan vektor gaya. Jangan menyimpulkan bahwa kecepatan langsung menunjuk resultan gaya: dalam model Newtonian resultan menentukan percepatan (pembagian massa), sedangkan kecepatan juga tergantung keadaan awal. Ini memperbaiki ambiguitas uraian fisik R1, bukan fakta yang diturunkan dari aljabar koordinat.
@@ -39927,7 +40983,7 @@ Kerjakan dengan kertas kisi berunit sama, dan gunakan bentuk eksak kecuali dimin
 
 8. $x=2$; vertikal.
 
-9. $y-(-2)=\frac{1}{4}(x-(-1))$; slope \frac{1}{4}.
+9. $y-(-2)=\frac{1}{4}(x-(-1))$; slope $\frac{1}{4}$.
 
 10. x=-7 atau -1
 
@@ -39997,7 +41053,11 @@ Saat menyebut luas segitiga, yang diukur ialah daerah yang dibatasi tiga ruas. R
 RT menyatakan dua segitiga kanan dengan kaki-kaki yang sama panjang memiliki luas, sudut bersesuaian dan hipotenusa sama. PD menyatakan jarak tegak lurus antara dua garis sejajar berbeda tetap di titik mana saja; karena itu sisi berhadapan persegi panjang sama panjang. Definisi alternatif R1: segiempat dengan dua pasang sisi berhadapan sejajar dan sisi berdekatan membentuk siku di dua vertex yang dimaksud. Dari PERP2, siku di vertex lainnya juga. R1 menjelaskan alasan memilih asumsi: terlalu banyak membuat deduksi menjadi kosong, terlalu sedikit membuat langkah intuitif sulit ditangani. RT/PD digunakan eksplisit, kongruensi umum dibuktikan nanti.
 
 Buat persegi panjang dengan sisi $a,b>0$. Diagonal membaginya menjadi dua segitiga kanan. Kaki-kaki bersesuaian sama, sehingga luas kedua segitiga sama menurut RT. Luas persegi panjang $ab$, jadi masing-masing
-$$A_{\rm kanan}=\frac{ab}{2}.$$
+
+```math
+A_{\rm kanan}=\frac{ab}{2}.
+```
+
 Sebarang segitiga kanan dengan kaki sama mempunyai luas tersebut oleh RT. Misalnya kaki 7 dan 8 cm, luas 28 cm²; kaki $3x,2x$ dengan $x>0$ memberi $3x^2$.
 
 ##### 3. Luas segitiga sembarang
@@ -40021,7 +41081,11 @@ R1 meminta bukti kedua jumlah sudut, selain paralel pada 5.3. Untuk N interior B
 ###### 3.2 Trapesium, jajargenjang dan diagonal
 
 Trapesium mempunyai sisi sejajar panjang $b_1,b_2>0$ dan tinggi $h$ jarak antar garis. Tarik satu diagonal interior; luas dua segitiga masing-masing $b_1h/2,b_2h/2$ (mungkin salah satu tinggi jatuh di luar). Maka
-$$A_{\rm trapesium}=\frac{(b_1+b_2)h}{2}.$$
+
+```math
+A_{\rm trapesium}=\frac{(b_1+b_2)h}{2}.
+```
+
 Rata-rata dua alas dikali tinggi, bukan rata-rata seluruh sisi. Jajargenjang merupakan kasus $b_1=b_2=b$, luas $bh$. Bila satu alas 9, tinggi 4, luas 42, $b_2=2(42)/4-9=12$. Jika hasil panjang tidak positif, data mustahil untuk trapesium proper.
 
 Segiempat dengan diagonal tegak lurus panjang $d_1,d_2$: untuk cembung, bagi melalui diagonal pertama; tinggi dari dua vertex lain adalah dua bagian diagonal kedua, jumlahnya $d_2$. Maka luas $d_1d_2/2$. Untuk segiempat sederhana cekung, pilih diagonal interior sebagai alas pembagi, dan perhatikan bahwa kedua vertex lain pada sisi berbeda dari garis alas; jika memilih diagonal lain, luas dinyatakan sebagai selisih, nilai mutlak selisih tinggi adalah panjang diagonal kedua. Ini juga memberi hasil sama. Secara khusus jika titik potong jatuh di luar ruas diagonal pertama, kedua segitiga bertumpu pada garis yang sama dengan tinggi yang tepat. Jangan gunakan pada bangun bersilangan sendiri tanpa definisi luas baru.
@@ -40045,9 +41109,17 @@ Segiempat dengan diagonal tegak lurus panjang $d_1,d_2$: untuk cembung, bagi mel
 Buat segitiga kanan dengan kaki $a,b>0$ dan hipotenusa $c$. Bentuk persegi besar sisi $a+b$. Pada tiap sisi tandai titik yang berjarak a dari vertex sebelumnya (bergerak mengelilingi persegi dengan orientasi tetap), sehingga bagian lain b. Hubungkan empat titik tanda. Empat daerah sudut adalah segitiga kanan dengan kaki a,b, RT menyamakan hipotenusa semuanya c dan luas semuanya ab/2. Bangun dalam mempunyai empat sisi c, tetapi belum cukup untuk menyebut persegi (jajargenjang dengan semua sisi sama belum tentu siku). Di setiap titik tanda, sudut dalam bangun bersama dua sudut lancip tetangganya membentuk garis lurus. Kedua sudut lancip itu sesuai dengan dua sudut selain siku segitiga awal oleh RT, jumlah 90. Maka sudut bangun $180-90=90$. Ulang pada keempat vertex; bangun dalam benar-benar persegi.
 
 Additivitas luas memberi persamaan:
-$$(a+b)^2=4\frac{ab}{2}+c^2=2ab+c^2.$$
+
+```math
+(a+b)^2=4\frac{ab}{2}+c^2=2ab+c^2.
+```
+
 Ekspansi ruas kiri, kurangi $2ab$ dari dua ruas:
-$$a^2+b^2=c^2.$$
+
+```math
+a^2+b^2=c^2.
+```
+
 Bukti hanya menggunakan RT, rumus luas dan teorema sudut kanan. Bukan dari pengukuran empat segitiga atau aturan yang diasumsikan untuk c sejak awal.
 
 **Kebalikan.** Jika segitiga dengan panjang positif a,b,c memenuhi $a^2+b^2=c^2$, bentuk satu segitiga kanan dengan kaki a,b dan hipotenusa d (konstruksi tegak lurus). Pythagoras memberi $d^2=a^2+b^2=c^2$, jadi d=c. Untuk menyimpulkan segitiga awal kanan, diperlukan kesamaan bentuk dari ketiga sisi (SSS, akan dibuktikan pada Bab kongruensi). Dengan teorema SSS, keduanya kongruen dan sudut di hadapan c siku. Tanpa SSS, relasi ini sudah cukup membangun contoh segitiga kanan tetapi belum memberikan bukti lengkap converse untuk setiap segitiga. Jangan menyembunyikan prasyarat. Sebagai pembuktian alternatif setelah rumus jarak dan koordinat: taruh C di origin, A=(a,0), B=(x,y), b²=x²+y², c²=(x−a)²+y². Maka c²=a²+b²−2ax; kesamaan memaksa x=0, jadi CA dan CB tegak lurus. Cara ini akan sah setelah Bab 6.3 tanpa SSS.
@@ -40065,7 +41137,11 @@ Dua persegi: yang kecil dibentuk menyambung titik tengah empat sisi persegi besa
 Jika kaki-kaki berbanding $p:q$, tulis $pa,qa$ dengan $a>0$. Dari luas $A=pqa^2/2$, $a^2=2A/(pq)$. Hipotenusa kuadrat $(p^2+q^2)a^2=(p^2+q^2)2A/(pq)$. Misal rasio 5:7, luas 70, $a^2=4$, kaki 10,14 dan hipotenusa $2\sqrt{74}$. Jika diagonal TV hipotetis mempunyai rasio 16:9, $d^2=(16^2+9^2)a^2=337a^2$, luas $144d^2/337$. Menggandakan diagonal menggandakan dua panjang, luas menjadi empat kali. R8 memakai rasio historis 4:3; bukan klaim aturan regulator saat ini.
 
 Untuk bilangan bulat m>n>0, gunakan identitas
-$$(m^2-n^2)^2+(2mn)^2=(m^2+n^2)^2.$$
+
+```math
+(m^2-n^2)^2+(2mn)^2=(m^2+n^2)^2.
+```
+
 Ekspansi kiri menghasilkan $m^4+2m^2n^2+n^4$, sama dengan kanan. Jadi $m^2-n^2,2mn,m^2+n^2$ tripel, misal m=4,n=1 memberi 15,8,17; m=5,n=2 memberi 21,20,29. Cara terkait titik rasional: ambil $t=n/m$ dengan $0<t<1$, $x=(1-t^2)/(1+t^2),y=2t/(1+t^2)$; $x^2+y^2=1$. Kalikan pembilang dan penyebut oleh $m^2$, memperoleh tripel. Bila t>1, komponen x negatif; gunakan panjang absolut. Ini menghasilkan banyak tripel, bukan bukti semua tripel primitif hingga Bab 6.3.
 
 Spiral akar: mulai QA₀ panjang 1 dan buat QA₁ dari segitiga kanan berkaki QA₀ dan 1. Maka QA₁=$\sqrt2$. Buat lagi kaki unit tegak lurus QA₁ pada A₁, memperoleh QA₂=$\sqrt3$. Secara umum QA_n²=QA_{n−1}²+1, sehingga QA_n=$\sqrt{n+1}$ bila indeks awal n=0, bukan $\sqrt n$; jika indeks awal A₁ adalah hasil pertama, rumus tetap $\sqrt{n+1}$. 
@@ -40081,9 +41157,17 @@ Pada segitiga sama kaki, CA=CB, tarik CN perpendicular ke AB. Dari teorema media
 ###### 6.1 Relasi tinggi ke hipotenusa
 
 ABC kanan di C, H kaki tinggi ke AB. Misalkan $AH=p,HB=q,CH=h$; p,q>0. Tiga penerapan:
-$$AC^2=p^2+h^2,\quad BC^2=q^2+h^2,\quad AC^2+BC^2=(p+q)^2.$$
+
+```math
+AC^2=p^2+h^2,\quad BC^2=q^2+h^2,\quad AC^2+BC^2=(p+q)^2.
+```
+
 Substitusi: $p^2+q^2+2h^2=p^2+2pq+q^2$, maka
-$$h^2=pq,\qquad AC^2=p^2+pq=p(p+q),\quad BC^2=q(p+q).$$
+
+```math
+h^2=pq,\qquad AC^2=p^2+pq=p(p+q),\quad BC^2=q(p+q).
+```
+
 Tidak memakai kesebangunan. Jika p=4,q=9, h=6, AC=$2\sqrt{13}$, BC=$3\sqrt{13}$. 
 Contoh lain: A,D ujung sisi bawah persegi panjang, B,C ujung atas, Q di antara B,C. Tinggi $AB=a$, $BQ=b,QC=c$; $AD=b+c$. Jika AQD kanan di Q, $AQ^2=a^2+b^2$, $DQ^2=a^2+c^2$, $AD^2=2a^2+b^2+c^2$ (melalui Pythagoras). Bandingkan dengan $(b+c)^2$ untuk memperoleh $a^2=bc$. 
 Untuk dua ruas sejajar berpusat pada satu garis sumbu yang sama, tempatkan pusat pertama di (0,0), pusat kedua di (0,h), ujung-ujung P=(−a,0),Q=(a,0), X=(−b,h),Y=(b,h). Dengan kaki horizontal dan vertikal, $PX^2=QY^2=(a-b)^2+h^2$, dan $PY^2=QX^2=(a+b)^2+h^2$. Jadi refleksi kiri/kanan mempertahankan dua pasangan jarak ini. Transformasi umum dibuktikan lagi di Bab 10.
@@ -40769,7 +41853,11 @@ Target 20/25 evaluasi, benar seluruh butir bukti dan kecukupan. Jika salah model
 ##### 1. Dari koordinat ke jarak
 
 Titik P=(2,−3) dan Q=(−4,5) memiliki perpindahan bertanda (−6,8). Komponen pertama negatif tidak berarti jarak negatif. Bayangkan dua ruas tegak lurus: satu mendatar dari P ke R=(−4,−3), satu vertikal dari R ke Q. Panjangnya masing-masing 6 dan 8; hipotenusa adalah PQ, panjangnya 10. Pythagoras yang sudah dibuktikan dapat diterapkan karena R adalah siku. Dalam definisi analitik dengan origin dan sumbu ortogonal berunit sama,
-$$d(P,Q)=\sqrt{(x_2-x_1)^2+(y_2-y_1)^2}.$$
+
+```math
+d(P,Q)=\sqrt{(x_2-x_1)^2+(y_2-y_1)^2}.
+```
+
 Bukti: jika kedua koordinat berbeda, konstruksi R=(x₂,y₁) memberikan dua kaki $|x_2-x_1|, |y_2-y_1|$. Jika satu selisih nol, kedua titik pada satu garis koordinat, rumus mengurangi menjadi nilai mutlak. Jika dua selisih nol, jaraknya nol. Dengan demikian tak perlu memaksakan segitiga kanan degenerat. Rumus ini diturunkan dalam geometri bidang dan dapat dipakai sebagai **definisi analitik** dari jarak di $\mathbb R^2$.
 
 | Istilah | Asal | Definisi dan status |
@@ -40799,27 +41887,47 @@ Untuk segitiga A=(2,5), B=(2,−1), C=(−6,−1), BC mendatar panjang 8, AB ver
 ###### 2.1 Titik ekuidistan dan akar
 
 P=(1,2), A=(−2,6), B=(5,−1). $PA^2=(-3)^2+4^2=25$, $PB^2=4^2+(-3)^2=25$. Jadi P ekuidistan dari A,B. Untuk mencari titik pada y-axis yang berjarak sama dari A=(−2,1), B=(4,3), tulis K=(0,k):
-$$4+(k-1)^2=16+(k-3)^2.$$
+
+```math
+4+(k-1)^2=16+(k-3)^2.
+```
+
 Ekspansi $k^2-2k+5=k^2-6k+25$ sehingga $4k=20$, k=5. Cek jarak kuadrat 20 di kedua sisi. K berada pada garis sumbu AB; telah dibuktikan secara sintetik di 6.2. Dengan titik pada garis horizontal y=c, ganti komponen pertama dengan parameter. Jika koefisien parameter hilang, dapat terjadi tak ada solusi atau seluruh garis jika pusat simetris terhadap garis tersebut. 
 
 Cari k agar jarak dari A=(1,2) ke B=(4,k) adalah 5: $9+(k-2)^2=25$, $k=2\pm4=-2,6$. Untuk r yang lebih kecil dari selisih horizontal 3, tidak ada solusi; jika r=3 hanya k=2. Jangan membagi dengan k atau memilih hanya akar utama ketika menyelesaikan persamaan kuadrat. Rujuk radikal dasar.
 
 **Jarak dengan rasio.** K=(0,y), A=(3,1), B=(−6,4). Cari K dengan $d(B,K)=2d(A,K)$. Karena kedua nonnegatif, ekuivalen kuadrat:
-$$36+(y-4)^2=4[9+(y-1)^2].$$
+
+```math
+36+(y-4)^2=4[9+(y-1)^2].
+```
+
 Kembangkan $y^2-8y+52=4y^2-8y+40$, jadi $3y^2=12$, $y=\pm2$. Untuk y=2, B²=40, A²=10; y=−2, B²=72, A²=18. Keduanya sah. Rasio negatif tidak masuk model panjang kecuali kedua nol; kuadratkan hanya sesudah memeriksa syarat. 
 
 ###### 2.2 Converse Pythagoras lengkap tanpa SSS
 
 Untuk segitiga sembarang, pilih sistem dengan satu vertex C sebagai origin, CA arah positif x, A=(a,0), B=(u,v), a>0, v≠0. Definisikan b=CB dan c=AB. 
-$$c^2=(u-a)^2+v^2=a^2+[u^2+v^2]-2au=a^2+b^2-2au.$$
+
+```math
+c^2=(u-a)^2+v^2=a^2+[u^2+v^2]-2au=a^2+b^2-2au.
+```
+
 Jika c²=a²+b², maka $2au=0$, dan a>0 memberi u=0. Jadi B pada sumbu y, CA tegak lurus CB. Sebaliknya telah dibuktikan di Bab 6.2. Sekarang tidak perlu menunggu SSS, karena formula jarak terbukti tanpa converse. 
 
 ##### 3. Jarak 3D dan n dimensi
 
 P=(3,−2,4), proyeksi pada bidang xy adalah pasangan (3,−2), atau triple (3,−2,0) jika dipandang sebagai titik dalam ruang semula. Pada xz: (3,4) atau (3,0,4); pada yz: (−2,4) atau (0,−2,4). Proyeksi bukan sekadar mengganti tanda; komponen yang tegak lurus bidang dihapus. Jarak dari origin menuju proyeksi xy adalah $\sqrt{13}$; dari proyeksi ke P, 4. Dua ruas itu siku karena sumbu z tegak lurus bidang xy. Pythagoras dua kali menghasilkan $d(O,P)=\sqrt{13+16}=\sqrt{29}$. Untuk P=(a,b,c), Q=(d,e,f), translasi oleh −P memindahkan P ke origin dan Q ke (d−a,e−b,f−c) dengan koordinat perubahan sama, sehingga
-$$d(P,Q)=\sqrt{(d-a)^2+(e-b)^2+(f-c)^2}.$$
+
+```math
+d(P,Q)=\sqrt{(d-a)^2+(e-b)^2+(f-c)^2}.
+```
+
 Secara analitik rumus itu juga definisi. Dua titik sama satu atau dua koordinat masih sah. Dalam $\mathbb R^n$, n integer positif, titik berupa tuple $X=(x_1,\ldots,x_n)$, dan
-$$d(X,Y)=\sqrt{\sum_{i=1}^n(y_i-x_i)^2}.$$
+
+```math
+d(X,Y)=\sqrt{\sum_{i=1}^n(y_i-x_i)^2}.
+```
+
 Simetri, nonnegatif dan nol hanya jika seluruh komponen sama mengikuti aljabar seperti 2D. Untuk r>0, $d(rX,rY)^2=r^2d(X,Y)^2$, sehingga $d(rX,rY)=r\,d(X,Y)$; jika r real sembarang nilainya $|r|d(X,Y)$. Translasi oleh A: $(Y+A)-(X+A)=Y-X$, jarak tetap. 
 
 **Perluasan metrik.** Untuk membuktikan ketaksamaan segitiga nD, misalkan $u=Y-X,v=Z-Y$; $\|u\|^2=\sum u_i^2$. Jika $\|v\|=0$, relasi trivial. Jika tidak, $0\le\sum(u_i-tv_i)^2$ untuk $t=\sum u_iv_i/\sum v_i^2$. Substitusi memberi $\left(\sum u_iv_i\right)^2\le\|u\|^2\|v\|^2$. Jadi $\sum u_iv_i\le\|u\|\|v\|$. Kembangkan $\|u+v\|^2=\|u\|^2+2\sum u_iv_i+\|v\|^2\le(\|u\|+\|v\|)^2$. Kedua ruas nonnegatif sehingga $\|u+v\|\le\|u\|+\|v\|$, yaitu d(X,Z)≤d(X,Y)+d(Y,Z). Inilah bentuk awal Cauchy–Schwarz (dua nama matematikawan; teori dot product formal nanti). Bukti aljabar tidak memerlukan visualisasi 4D. 
@@ -40831,11 +41939,19 @@ Tidak semua tuple menggambarkan posisi fisik. Suatu event dapat ditulis (x,y,z,t
 ![Lingkaran sebagai lokus dan garis melalui titik tetap](books/basic-math/geometry/assets/circle-rational.svg)
 
 Lingkaran pusat C=(h,k) radius r>0 ialah himpunan P=(x,y) dengan d(C,P)=r. Karena r positif, kedua ruas nonnegatif; kuadrat dan akar utama memberikan kesetaraan dua arah:
-$$(x-h)^2+(y-k)^2=r^2.$$
+
+```math
+(x-h)^2+(y-k)^2=r^2.
+```
+
 Contoh pusat (−3,2), r=4 memberi $(x+3)^2+(y-2)^2=16$. Persamaan $(x-4)^2+(y+5)^2=6$ berarti pusat (4,−5), r=√6. Pusat origin memberi $x^2+y^2=r^2$. R8 hlm. 120 dan R1 hlm. 203 mempunyai contoh salah tulis dua ekspresi x; variabel kedua seharusnya y agar membentuk lingkaran. Jangan meniru salah cetak: $(x+2)^2+(x+3)^2=7$ tidak membatasi y sehingga bukan lingkaran biasa. 
 
 Untuk r>0: $d<r$ daerah interior terbuka; $d\le r$ cakram tertutup; $d>r$ eksterior. Persamaan kuadrat jumlah =0 memberi satu titik pusat; = negatif tidak mempunyai solusi real, bukan radius negatif. Bentuk umum $x^2+y^2+Ax+By+C=0$ dapat melengkapkan kuadrat:
-$$(x+A/2)^2+(y+B/2)^2=A^2/4+B^2/4-C.$$
+
+```math
+(x+A/2)^2+(y+B/2)^2=A^2/4+B^2/4-C.
+```
+
 Misal $x^2+y^2-6x+4y+4=0$ menjadi $(x-3)^2+(y+2)^2=9$; pusat (3,−2), radius 3. Syarat ruas kanan positif untuk lingkaran proper. Jika koefisien kuadrat tidak sama atau muncul xy, formula ini bukan otomatis lingkaran.
 
 ###### 4.1 Potongan dengan garis
@@ -40843,7 +41959,11 @@ Misal $x^2+y^2-6x+4y+4=0$ menjadi $(x-3)^2+(y+2)^2=9$; pusat (3,−2), radius 3.
 Pusat (2,3) dan lingkaran melalui (0,1): r²=(−2)²+(−2)²=8. Persamaan $(x-2)^2+(y-3)^2=8$. Pada sumbu y, x=0 memberi $(y-3)^2=4$, y=1,5. Pada sumbu x, y=0 memberi $(x-2)^2=-1$, tidak ada. Pada garis x=3, y=3±√7. Umumnya garis x=a memotong jika $r^2-(a-h)^2\ge0$: dua titik bila positif, satu bila nol (tangen), nihil bila negatif. Pada y=b serupa. Jika hanya satu potongan, jangan menyebut dua titik berimpit tanpa menjelaskan kasus akar nol.
 
 **Bola permukaan 3D.** Pusat (h,k,l), radius r>0:
-$$(x-h)^2+(y-k)^2+(z-l)^2=r^2.$$
+
+```math
+(x-h)^2+(y-k)^2+(z-l)^2=r^2.
+```
+
 Jika z=0, irisan dengan bidang xy menjadi $(x-h)^2+(y-k)^2=r^2-l^2$, lingkaran bila positif, titik bila nol, kosong bila negatif. Isi bola memakai $\le$, bukan persamaan. Contoh pusat (−2,3,1), radius 4, persamaan $(x+2)^2+(y-3)^2+(z-1)^2=16$; irisan z=0 radius √15. Rumus volume dan luas permukaan sphere dipelajari kemudian dan tidak diturunkan dari persamaan ini saja.
 
 ##### 5. Titik rasional dan semua tripel Pythagoras
@@ -40851,9 +41971,17 @@ Jika z=0, irisan dengan bidang xy menjadi $(x-h)^2+(y-k)^2=r^2-l^2$, lingkaran b
 Tripel positif a²+b²=c² memberi titik rasional (a/c,b/c) pada lingkaran satuan. Sebaliknya jika x,y rasional dan x²+y²=1, pilih penyebut bersama c>0 dan integer a=cx,b=cy; kalikan persamaan dengan c² memberi a²+b²=c². Untuk segitiga proper, x,y bukan nol dan ambil panjang absolut; tanda mengatur posisi titik di kuadran. Jika a,b,c punya faktor bersama, pembagian dengan FPB memberi tripel primitif, tetapi argumen tidak mengklaim semua nilai parameter menghasilkan tripel primitif.
 
 Buat garis melalui titik khusus S=(−1,0) dengan slope t, $y=t(x+1)$. Substitusikan ke lingkaran:
-$$t^2(x+1)^2=1-x^2=(1+x)(1-x).$$
+
+```math
+t^2(x+1)^2=1-x^2=(1+x)(1-x).
+```
+
 S selalu merupakan satu solusi. Jika x≠−1, bagi tepat dengan x+1, lalu $t^2(x+1)=1-x$, sehingga
-$$x=\frac{1-t^2}{1+t^2}, \qquad y=t(x+1)=\frac{2t}{1+t^2}.$$
+
+```math
+x=\frac{1-t^2}{1+t^2}, \qquad y=t(x+1)=\frac{2t}{1+t^2}.
+```
+
 Penyebut 1+t²>0 untuk semua t real. Identitas $(1-t^2)^2+4t^2=(1+t^2)^2$ membuktikan hasil memenuhi lingkaran. Jika t rasional, x,y rasional. Sebaliknya untuk titik rasional (x,y) dengan x≠−1, t=y/(x+1) rasional, perhitungan di atas memulihkan titik tersebut. Jadi **semua** titik rasional kecuali (−1,0) terparametrisasi. Titik khusus itu harus ditambahkan; garis vertikal melalui S menjelaskan mengapa tak ada slope real berhingga yang mewakilinya. Jika dua t berbeda memberi titik sama, rumus balik t=y/(x+1) memberi nilai sama, kontradiksi. Jadi injektif. Ada tak hingga bilangan rasional t, sehingga tak hingga titik rasional, dan setelah mengabaikan sumbu serta tanda, masih tak hingga tripel tak serupa.
 
 Contoh t=−2: x=−3/5,y=−4/5, panjang 3,4,5; t=3/2: x=−5/13,y=12/13; t=2/7: x=45/53,y=28/53. Untuk t=n/m rasional dengan integer m≠0, clearing denominators memberikan $(m^2-n^2,2mn,m^2+n^2)$. Ambil absolut bagian kaki; m=±n atau n=0 menghasilkan satu kaki nol dan tidak memberi segitiga proper. Semua tripel positif dapat diperoleh dari titik rasional dengan penyebut bersama, lalu pengalian apabila diperlukan; tidak harus setiap tripel mentah dari formula primitif. Contoh t=−3/4 memberi (7/25,−24/25); tripel (7,24,25). 
@@ -41359,7 +42487,7 @@ Gunakan bentuk akar atau pecahan eksak jika tidak diminta desimal.
 
 105. Ekspansi tiap komponen mengeluarkan r²; akar utama |r|=r. Sama dalam n dimensi.
 
-106. $(x+2)^2+(y−3)^2=4/25$ dan $x^2+(y−2)^2+(z+1)^2=7$.
+106. $(x+2)^2+(y-3)^2=4/25$ dan $x^2+(y-2)^2+(z+1)^2=7$.
 
 107. r²=5; y-axis kedua (0,0); x-axis x=−1±1, yaitu (0,0),(−2,0); x=1 memberi y=2±1, (1,1),(1,3).
 
@@ -41534,7 +42662,7 @@ Rumah: fasad persegi panjang lebar 12 m, tinggi tembok 8 m; atap segitiga sama k
      
 Kabin alas rectangle W×L, tinggi dinding H, atap dua persegi panjang miring dengan panjang miring s, dua gable segitiga sama kaki di muka dan belakang. Tinggi gable $h=\sqrt{s^2-(W/2)^2}$. Luas tanpa lantai: dua dinding panjang $2LH$, dua dinding ujung $2WH$, dua gable $Wh$, dua bidang atap $2Ls$. Contoh W=6,L=9,H=4,s=5: h=4, total 72+48+24+90=234 m². 
      
-Dua segitiga kanan berturut: O=(0,0), M=(0,1), P=(1,0), Q=(1+\sqrt2,0), sehingga MO=OP=1 dan MP=PQ=√2. Untuk MQ, gunakan kanan OMQ dengan kaki 1 dan $1+\sqrt2$: $MQ=\sqrt{4+2\sqrt2}$. Pada segitiga MPQ sama kaki dengan MP=PQ, sudut di P adalah suplementer sudut 45° dari MOP, yaitu 135°. Sudut M dan Q masing-masing 22.5°. Sudut QMO pada M adalah 45+22.5=67.5°. Ini menguji kombinasi akar dan sudut, bukan sekadar menghafal 45.
+Dua segitiga kanan berturut: O=(0,0), M=(0,1), P=(1,0), $Q=(1+\sqrt{2},0)$, sehingga MO=OP=1 dan MP=PQ=√2. Untuk MQ, gunakan kanan OMQ dengan kaki 1 dan $1+\sqrt2$: $MQ=\sqrt{4+2\sqrt2}$. Pada segitiga MPQ sama kaki dengan MP=PQ, sudut di P adalah suplementer sudut 45° dari MOP, yaitu 135°. Sudut M dan Q masing-masing 22.5°. Sudut QMO pada M adalah 45+22.5=67.5°. Ini menguji kombinasi akar dan sudut, bukan sekadar menghafal 45.
 
 ##### 8. Latihan
 
@@ -42144,13 +43272,21 @@ Segiempat siklik sederhana ABCD dalam urutan mengelilingi lingkaran: sudut A men
 ###### 2.1 Dua chord berpotongan di dalam
 
 P,Q,R,S empat titik berbeda mengelilingi lingkaran dengan chord PQ dan RS benar-benar berpotongan di X. Sudut $\angle RXP$ menjadi sudut luar segitiga PXS pada X, karena XR dan XS sinar berlawanan. Maka $\angle RXP=\angle XPS+\angle PSX$. Karena XP mengarah ke Q dan XS mengarah ke R dari S, $\angle XPS=\angle QPS$, $\angle PSX=\angle PSR$. Kedua sudut keliling masing-masing setengah busur QS dan PR yang sesuai. Jadi
-$$m(\angle RXP)=\frac12(m(\widehat{RP})+m(\widehat{QS})).$$ 
+
+```math
+m(\angle RXP)=\frac12(m(\widehat{RP})+m(\widehat{QS})).
+```
+
 Busur tersebut tidak memuat vertex masing-masing, dan pasangan sudut bertolak belakang memotong pasangan busur yang sama. Pasangan sudut tetangga memakai dua busur sisa sehingga jumlahnya 180. Jika X adalah pusat pun formula berlaku dan menyesuaikan busur yang diperlukan. Contoh arcnya 84° dan 46°, sudut 65°.
 
 ###### 2.2 Dua sekan dari satu titik luar
 
 A di luar lingkaran. Ray pertama memotong di B (dekat), D (jauh), ray kedua di C (dekat), E (jauh). Tarik DC. Sudut luar segitiga ACD pada C adalah ∠DCE (karena CA dan CE berlawanan), sehingga ∠DAE=∠DCE−∠ADC. Di D, ray DA menuju B, jadi ∠ADC=∠BDC. Kedua sudut keliling menghadap DE (busur jauh yang tidak memuat C) dan BC (busur dekat yang tidak memuat D). Maka 
-$$m(\angle A)=\frac12(m(\widehat{DE})-m(\widehat{BC})).$$
+
+```math
+m(\angle A)=\frac12(m(\widehat{DE})-m(\widehat{BC})).
+```
+
 Gunakan busur jauh dan dekat yang tepat dalam susunan sekan, bukan sembarang busur minor. Contoh 130° dan 36° memberi 47°. Jika kedua ray sama, sudut nol (degenerat); jika tangen, perlu limit atau argumen terpisah, tidak langsung memakai dua titik potong berbeda.
 
 ##### 3. Chord dan tangen
@@ -42164,7 +43300,11 @@ Dari titik M di luar lingkaran, tangen MT memberi kanan OTM, sehingga $MT^2=OM^2
 Untuk segiempat cembung yang seluruh sisi menyinggung lingkaran di interior sisi, setiap vertex mengirim dua ruas tangen yang panjangnya sama. Namai panjang tangen dari empat vertex a,b,c,d. Sisi-sisinya a+b, b+c, c+d, d+a. Jadi jumlah sisi berhadapan masing-masing a+b+c+d. Ini perlu, bukan klaim converse otomatis untuk semua segiempat.
 
 Segitiga dengan lingkar luar-tangen pada tiga garis sisi (*excircle*): R vertex luar, dua ray dari R menyangga lingkaran di P,T. Garis ketiga memotong dua ray di Q,S sebelum titik singgung P,T dan tangent di E antara Q,S. Karena QP=QE dan ST=SE, berlaku
-$$RQ+RS+QS=(RP-QP)+(RT-ST)+(QE+ES)=RP+RT=2RP.$$
+
+```math
+RQ+RS+QS=(RP-QP)+(RT-ST)+(QE+ES)=RP+RT=2RP.
+```
+
 Jadi bila RP=8 cm, keliling segitiga RQS=16 cm, walau tidak tahu panjang tiap sisi. Susunan titik wajib sebagaimana dinyatakan; jika garis ketiga bersinggungan di luar ruas QS, hubungan penjumlahan/selisih harus disesuaikan.
 
 **Tangen dan sekan pusat.** M di luar, OM=d>r, sekan sepanjang garis MO memotong lingkaran di Q dekat dan R jauh. MQ=d−r, MR=d+r. Tangen MP memenuhi $MP^2=d^2-r^2=(d-r)(d+r)=MQ\cdot MR$. Ini membuktikan kasus garis sekan melalui pusat. Teorema kuasa titik umum untuk sekan tak melalui pusat bukan sesuatu yang telah dibuktikan di sini. 
@@ -42188,7 +43328,11 @@ Eksperimen ukur sudut rectangle sembarang, pentagon, hexagon. Dengan busur deraj
 ![Triangulasi kipas dan poligon beraturan](books/basic-math/geometry/assets/polygon-fan.svg)
 
 Dalam poligon cembung nondegenerat, semua diagonal dari P₁ ke P₃,...,Pₙ₋₁ berada di dalam daerah. Membagi poligon menjadi $n-2$ segitiga $P_1P_iP_{i+1}$ untuk i=2..n−1 dengan interior tak bertumpang tindih. Karena tiap diagonal berada dalam daerah (cembung), urutan vertex di batas memisahkan semua sektor di P₁, dan gabungan segitiga menutup poligon. Setiap sudut polygon terurai menjadi jumlah sudut segitiga pada vertex yang sama; maka
-$$S_n=(n-2)180^\circ.$$
+
+```math
+S_n=(n-2)180^\circ.
+```
+
 Khusus n=3:180; n=4:360; n=5:540; n=6:720; n=7:900; n=13:1980. Jumlah diagonal dari satu vertex n−3, jumlah *seluruh* diagonal n(n−3)/2 karena setiap vertex punya n−3 kandidat nonbertetangga, setiap diagonal dihitung dua kali. Jika $S$ diberikan, $n=S/180+2$ harus integer≥3. Tidak setiap angka S sah. Bentuk cekung tidak selalu bisa dipotong kipas dari satu vertex; rumus jumlah sudut juga berlaku untuk poligon sederhana melalui triangulasi yang sah, pembuktian konstruksi umum tidak diperlukan di sini. Bentuk silang tidak termasuk.
 
 Perhatikan dua jenis sudut luar:
@@ -42202,7 +43346,11 @@ Contoh quadrilateral interior 90,90,90,90: sudut putar masing-masing90, jumlah36
 Beraturan iff semua sisi sama **dan** semua sudut sama. Rectangle 2×5 punya empat sudut sama tetapi sisi tidak semua sama; belah ketupat miring punya empat sisi sama tetapi sudut tidak semua sama; persegi memenuhi keduanya. Segitiga sama sisi memenuhi sifat sudut 60 dari Bab 7.1. Keliling poligon adalah jumlah panjang sisi; beraturan dengan panjang sisi s memiliki P=ns. 
      
 Setiap sudut regular n-gon
-$$\alpha=(n-2)180/n=180-360/n,\qquad n=360/(180-\alpha).$$
+
+```math
+\alpha=(n-2)180/n=180-360/n,\qquad n=360/(180-\alpha).
+```
+
 Jika α=156°, n=360/24=15 sah. Jika α=154°, n=360/26=180/13 bukan integer, mustahil untuk poligon beraturan cembung. Jika α≥180 atau <60, n tak sah. Jika S=1440°, n=10; S=1800° n=12.
      
 Perimeter dan area tidak sama: regular pentagon sisi4 keliling20, area tidak otomatis 80. Segitiga dan hexagon formula area tersedia dari dekomposisi.
@@ -42882,7 +44030,7 @@ Nyatakan busur yang dicegat, tipe sudut luar, dan kondisi bangun.
 
 13. 30.
 
-14. Bukan integer; n=\frac{90}{7}.
+14. Bukan integer; $n=\frac{90}{7}$.
 
 15. Pisahkan dengan diameter, masing-masing setengah busur; tambahkan yang tidak memuat vertex.
 
@@ -43582,21 +44730,33 @@ Gambarlah titik O, titik P selain O. Letakkan P' pada sinar OP dua kali sejauh P
 | Ellipsoid | Ellipse + Yunani *eidos*, bentuk. | Citra bola oleh skala positif berbeda di tiga sumbu. |
 
 Pemetaan berarti setiap titik domain diberi tepat satu citra. Notasi $D_{r,O}:P\mapsto P'$. Bila pusat origin dalam koordinat $(0,0)$, $P'=rP=(rx,ry)$. Karena r>0, P' pada sinar OP dan rumus jarak memberi
-$$d(O,rP)=\sqrt{r^2x^2+r^2y^2}=r\,d(O,P).$$
+
+```math
+d(O,rP)=\sqrt{r^2x^2+r^2y^2}=r\,d(O,P).
+```
+
 Untuk pusat umum $O=(h,k)$, dari perpindahan P−O, 
-$$D_{r,O}(P)=O+r(P-O)=(h+r(x-h), k+r(y-k)).$$
+
+```math
+D_{r,O}(P)=O+r(P-O)=(h+r(x-h), k+r(y-k)).
+```
+
 Jika O=(2,1),P=(5,3),r=2, maka P'=(8,5), bukan (10,6). Jika r=1, identitas semua titik; untuk r≠1, hanya pusat tetap. Jika O berada di tengah bangun, pembesaran menyebar keluar dari O; jika O di luar, bangun bergeser sekaligus membesar. Dua hasil dengan pusat berbeda tetapi faktor sama kongruen karena $D_{r,O_2}(P)-D_{r,O_1}(P)=(1-r)(O_2-O_1)$, sebuah perpindahan konstan. Jika P=O, definisikan langsung citra O (sinar OP tidak terdefinisi saat P=O). 
 
 ![Dilatasi pada pusat berbeda, dan skala bertanda](books/basic-math/geometry/assets/dilation-centers.svg)
 
 R1 Bab 9 §1 memperluas perkalian koordinat untuk semua c real. Untuk c=0, semua titik menjadi origin (atau pusat O bila formula pusat umum); bangun kolaps dan bukan dilatasi positif/invertibel. Jika c<0, tulis c=−r dengan r>0; $cP=-(rP)$ adalah dilatasi r kemudian refleksi titik melalui origin, yaitu $P\mapsto-P$. Refleksi ini rotasi 180° pada bidang, bukan refleksi terhadap sumbu x. Jika P=(−2,5), c=−3, citra (6,−15), berada pada sinar lawan dan jarak origin tiga kali. Dalam ruang 3D, $-P=(-x,-y,-z)$ adalah simetri pusat, bukan rotasi bidang tertentu. 
 
-Penting: jika $bP=cP$ dan $P\ne O$, salah satu komponen P bukan nol; dari $bp_i=cp_i$ bagi pada komponen itu mendapatkan b=c. Bila P=O semua hasil 0, tidak bisa menyimpulkan b=c. Ini versi pembatalan skalar pada titik. Dalam 3D, aturan perkalian tiap komponen sama; untuk $(2,-3,4)$, faktor −1/2 menghasilkan $(−1,3/2,−2)$.
+Penting: jika $bP=cP$ dan $P\ne O$, salah satu komponen P bukan nol; dari $bp_i=cp_i$ bagi pada komponen itu mendapatkan b=c. Bila P=O semua hasil 0, tidak bisa menyimpulkan b=c. Ini versi pembatalan skalar pada titik. Dalam 3D, aturan perkalian tiap komponen sama; untuk $(2,-3,4)$, faktor −1/2 menghasilkan $(-1,3/2,-2)$.
 
 ##### 2. Jarak, garis, sudut, luas
 
 Dari P,Q dengan pusat sembarang, selisih citra
-$$D_{c,O}(Q)-D_{c,O}(P)=c(Q-P).$$
+
+```math
+D_{c,O}(Q)-D_{c,O}(P)=c(Q-P).
+```
+
 Kuadrat jarak $c^2[(q_x-p_x)^2+(q_y-p_y)^2]$; akar utama memberi $d(P',Q')=|c|\,d(P,Q)$. Untuk c>0 hilangkan nilai mutlak; c<0 faktor tetap positif; c=0 semua jarak nol. Lakukan di 3D, tambahkan komponen ketiga, hasil identik; untuk nD jumlah kuadrat semua n komponen. Refleksi pusat c=−1 mempertahankan jarak. 
      
 Karena formula berlaku pada parameter ruas, $D_{r,O}(P+t(Q-P))=D_{r,O}(P)+tr(Q-P)$, citra ruas adalah ruas, sinar dan garis masing-masing tetap tipe sama bila r≠0. Garis melalui pusat berimpit citra; garis yang tidak melalui pusat parallel dengan citra karena perpindahan kelipatan nonnol. Arah ray untuk r>0 tidak berubah; untuk c<0 dua ray pembentuk sudut sama-sama dibalik. Jadi ukuran sudut biasa terpelihara. Dari sudut 0,180,360, kasus lurus/refleks tetap sesuai sektor. Salah satu bukti alternatif nondegenerat: pilih dua titik pada ray dengan jarak tertentu dari puncak, pertimbangkan triangle, ketiga sisi citra dikali r; dari konstruksi SSS setelah menormalisasi skala (atau arah ray yang tetap) sudut sama. 
@@ -43624,11 +44784,11 @@ Penawaran tanah hipotetis: bidang 40×80 m harga 20 juta; versi disebut “seten
 - Annulus pusat sama radius R>r≥0: area $\pi(R^2-r^2)$. Washer diameter luar 18 dan dalam 10 cm memberi r luar9, dalam5, area56π cm². Diameter bukan radius.
 - Lingkaran inscribed square luas64: sisi8, radius4, cakram area16π. Square inscribed circle radius6: diagonal12, sisi6√2, area72.
 - Sektor radius r, sudut 0≤θ≤360, area $\frac{\theta}{360}\pi r^2$. Karena measure angle dari rasio area sektor terhadap disk, formula ini kompatibel, bukan mengasumsikan panjang arc dulu. Jika sektor area S dan disk A>0, $\theta=360 S/A$; jika S>0 dan θ>0 diberikan, $r=\sqrt{360S/(\pi\theta)}$. S=0, θ=0 tidak menentukan radius. S>A tidak konsisten untuk satu sektor penuh atau sebagian. 
-- Sudut antara dua arah θ₁,θ₂ dengan orientasi ditentukan, θ=θ₂−θ₁ dalam [0,360] setelah normalisasi. Jika melintasi 0°, misal dari 340 ke40 CCW, gunakan θ=60, bukan |40−340|=300. Annular sector area $\theta\pi(R²-r²)/360$. 
-- Segmen lingkaran di dalam sektor siku radius6 di luar triangle dua radius: area $90/360\cdot36\pi-36/2=9\pi-18$; untuk angle 60, segitiga sama sisi area $r²\sqrt3/4$; untuk 120, tinggi r/2 dan chord r√3 memberi area $r²\sqrt3/4$. Sektor minus triangle berlaku untuk sektor minor dan posisi triangle dalam; untuk mayor area = seluruh disk minus segmen minor.
-- Dua circle sama radius r dengan chord intersection mencegat sudut pusat 90° pada kedua pusat. Lens overlap terdiri dari dua segmen masing-masing $\pi r²/4-r²/2$. Total $\pi r²/2-r²$. Untuk r=8, area32π−64. Jarak pusat $\sqrt2 r$ karena dua triangle right ke endpoint chord. Jangan menjumlah dua sektor utuh karena triangle yang bukan overlap harus dikurangi.
+- Sudut antara dua arah θ₁,θ₂ dengan orientasi ditentukan, θ=θ₂−θ₁ dalam [0,360] setelah normalisasi. Jika melintasi 0°, misal dari 340 ke40 CCW, gunakan θ=60, bukan |40−340|=300. Annular sector area $\theta\pi(R^{2}-r^{2})/360$. 
+- Segmen lingkaran di dalam sektor siku radius6 di luar triangle dua radius: area $90/360\cdot36\pi-36/2=9\pi-18$; untuk angle 60, segitiga sama sisi area $r^{2}\sqrt3/4$; untuk 120, tinggi r/2 dan chord r√3 memberi area $r^{2}\sqrt3/4$. Sektor minus triangle berlaku untuk sektor minor dan posisi triangle dalam; untuk mayor area = seluruh disk minus segmen minor.
+- Dua circle sama radius r dengan chord intersection mencegat sudut pusat 90° pada kedua pusat. Lens overlap terdiri dari dua segmen masing-masing $\pi r^{2}/4-r^{2}/2$. Total $\pi r^{2}/2-r^{2}$. Untuk r=8, area32π−64. Jarak pusat $\sqrt2 r$ karena dua triangle right ke endpoint chord. Jangan menjumlah dua sektor utuh karena triangle yang bukan overlap harus dikurangi.
 - Susunan semicircle: dalam rectangle 12×8, satu semicircle radius4 di salah satu sisi 8 dan satu semicircle radius2 pada sisi lain yang tidak overlap; jika cutout keduanya berada di dalam rectangle, area tersisa $96-\frac12\pi(16+4)=96-10\pi$. Jika cutout berpotongan, gunakan inclusion–exclusion dan luas overlap, tidak mengurangi ganda.
-- Regular octagon inscribed radius r: delapan central triangles angle45. Tinggi dari satu endpoint ke ray radius lainnya adalah r/√2; gunakan satu ray sebagai base panjang r dan tinggi r/√2, area tiap triangle $r²/(2\sqrt2)$; total $2\sqrt2 r²$. Ini bukan quarter disk ×8.
+- Regular octagon inscribed radius r: delapan central triangles angle45. Tinggi dari satu endpoint ke ray radius lainnya adalah r/√2; gunakan satu ray sebagai base panjang r dan tinggi r/√2, area tiap triangle $r^{2}/(2\sqrt2)$; total $2\sqrt2 r^{2}$. Ini bukan quarter disk ×8.
      
 Angle measure tetap di bawah skala karena sektor dan disk di pusat angle sama-sama dikali r² (r>0), rasio tak berubah. Ini bukti R8 8-2; untuk r=0 rasio menjadi 0/0 dan angle citra tidak terdefinisi.
 
@@ -43636,24 +44796,40 @@ Angle measure tetap di bawah skala karena sektor dan disk di pusat angle sama-sa
 
 Skala seragam mengalikan kedua komponen sama. Untuk $F_{a,b}(x,y)=(ax,by)$ dengan a,b>0, skala anisotropik: rectangle sumbu-paralel lebar w, tinggi h menjadi aw,bh, area abwh, sedangkan angle/perpendicular umum tidak selalu terpelihara (contoh arah (1,1) dan (−1,1) perpendicular, setelah a=2,b=1 menjadi (2,1),(−2,1), bukan perpendicular, jarak kuadrat antara ujung 16 vs jumlah norma 10). Untuk arbitrary daerah yang dapat diaproksimasi oleh axis-parallel rectangles, scaling grid memberi batas area ab kali. Sumber R1 hlm.178 menyebut *volume* pada daerah bidang; di sini tepat disebut area 2D, bukan volume. Untuk rectangle miring, citra bukan niscaya rectangle; property area tetap ab jika area Jordan measurable.
      
-Unit circle $(x,y)$ dengan $x²+y²=1$ dipetakan ke $(u,v)=(ax,by)$; secara dua arah
-$$(u/a)^2+(v/b)^2=1.$$
-Bila syarat a,b>0, inverse $(x,y)=(u/a,v/b)$ ada dan pernyataan iff. Kurva ini ellipse dengan titik potong $(\pm a,0),(0,\pm b)$; area interior $ab\pi$. Contoh $u²/9+v²/4=1$ memberi a=3,b=2, area6π. Jika persamaan $Au²+Bv²=1$, A,B>0, a=1/√A,b=1/√B, area $\pi/\sqrt{AB}$. Jika $u²/p+v²/q=1$, p,q>0, a=√p,b=√q, area $\pi\sqrt{pq}$. Jangan menganggap p,q langsung semi-axis.
+Unit circle $(x,y)$ dengan $x^{2}+y^{2}=1$ dipetakan ke $(u,v)=(ax,by)$; secara dua arah
+
+```math
+(u/a)^2+(v/b)^2=1.
+```
+
+Bila syarat a,b>0, inverse $(x,y)=(u/a,v/b)$ ada dan pernyataan iff. Kurva ini ellipse dengan titik potong $(\pm a,0),(0,\pm b)$; area interior $ab\pi$. Contoh $u^{2}/9+v^{2}/4=1$ memberi a=3,b=2, area6π. Jika persamaan $Au^{2}+Bv^{2}=1$, A,B>0, a=1/√A,b=1/√B, area $\pi/\sqrt{AB}$. Jika $u^{2}/p+v^{2}/q=1$, p,q>0, a=√p,b=√q, area $\pi\sqrt{pq}$. Jangan menganggap p,q langsung semi-axis.
      
-Dalam $\mathbb R^3$, dilatasi r>0 mengalikan x,y,z. Untuk cube sisi s, volume $s^3$ (unit cube sebagai satuan volume), citra volume $r^3s^3$. Rectangular box w,h,l menjadi rw,rh,rl, volume $r^3whl$. Untuk solid yang bisa diaproksimasi kotak, argumen lower/upper grid yang sama memberi v' = r³v. Ini asumsi definisi volume plus additivitas; pembuktian volume bola dan kerucut diselesaikan pada R8 Bab 9. Jika volume unit solid ball **diasumsikan** $4\pi/3$ sebagaimana soal R1, ball radius r mempunyai $4\pi r^3/3$. Surface sphere saja bukan solid ball. Sphere boundary radius r: $x²+y²+z²=r²$; filled ball: ≤.
+Dalam $\mathbb R^3$, dilatasi r>0 mengalikan x,y,z. Untuk cube sisi s, volume $s^3$ (unit cube sebagai satuan volume), citra volume $r^3s^3$. Rectangular box w,h,l menjadi rw,rh,rl, volume $r^3whl$. Untuk solid yang bisa diaproksimasi kotak, argumen lower/upper grid yang sama memberi v' = r³v. Ini asumsi definisi volume plus additivitas; pembuktian volume bola dan kerucut diselesaikan pada R8 Bab 9. Jika volume unit solid ball **diasumsikan** $4\pi/3$ sebagaimana soal R1, ball radius r mempunyai $4\pi r^3/3$. Surface sphere saja bukan solid ball. Sphere boundary radius r: $x^{2}+y^{2}+z^{2}=r^{2}$; filled ball: ≤.
      
-Mixed 3D $G_{a,b,c}(x,y,z)=(ax,by,cz)$, a,b,c>0. Unit cube image rectangle box side a,b,c; box w,h,l image aw,bh,cl, volume factor abc; untuk volume \(V\) yang dapat diaproksimasi oleh boxes, \(V'=abcV\). Interior ellipsoid
-$$(x/a)^2+(y/b)^2+(z/c)^2\le1$$
-is image unit ball, volume $\frac43\pi abc$ memakai unit ball volume dari asumsi R1. Misal $x²/4+y²/9+z²/16\le1$, semi-axis2,3,4, volume32π. Jika bentuk $5x²+3y²+2z²\le1$, axes $1/\sqrt5,1/\sqrt3,1/\sqrt2$, volume $4\pi/(3\sqrt{30})$. Dalam $\mathbb R^n$, pada hiperrectangular grid, faktor skala seragam $r^n$, mixed $\prod_i a_i$; tidak perlu menebak rumus volume unit n-ball, jika nilai unit diketahui V_n maka radius r memberi r^n V_n. Contoh n=4, unit box image dengan faktor2,3,1/2,4 memberi volume12; dilatasi seragam 2 memberi 16 kali. 
+Mixed 3D $G_{a,b,c}(x,y,z)=(ax,by,cz)$, a,b,c>0. Unit cube image rectangle box side a,b,c; box w,h,l image aw,bh,cl, volume factor abc; untuk volume $V$ yang dapat diaproksimasi oleh boxes, $V'=abcV$. Interior ellipsoid
+
+```math
+(x/a)^2+(y/b)^2+(z/c)^2\le1
+```
+
+is image unit ball, volume $\frac43\pi abc$ memakai unit ball volume dari asumsi R1. Misal $x^{2}/4+y^{2}/9+z^{2}/16\le1$, semi-axis2,3,4, volume32π. Jika bentuk $5x^{2}+3y^{2}+2z^{2}\le1$, axes $1/\sqrt5,1/\sqrt3,1/\sqrt2$, volume $4\pi/(3\sqrt{30})$. Dalam $\mathbb R^n$, pada hiperrectangular grid, faktor skala seragam $r^n$, mixed $\prod_i a_i$; tidak perlu menebak rumus volume unit n-ball, jika nilai unit diketahui V_n maka radius r memberi r^n V_n. Contoh n=4, unit box image dengan faktor2,3,1/2,4 memberi volume12; dilatasi seragam 2 memberi 16 kali. 
 
 ##### 6. Koreksi audit R1 §8.4: latihan penutup hlm.211
 
 Pada pembacaan terdahulu fokus eksposisi dan latihan parameter di Bab 6.3, tetapi daftar latihan sumber sebenarnya berada di halaman 211 sebelum halaman kosong 212 (PDF 227–228). Sekarang halaman 211 dibaca visual dan teks; berikut tiga keluarga yang memperinci hasil sebelumnya. 
      
-Untuk $f(t)=\frac{1-t²}{1+t²}$, jika $0\le s<t$, $s²<t²$ dan
-$$f(s)-f(t)=\frac{(1-s²)(1+t²)-(1-t²)(1+s²)}{(1+s²)(1+t²)}=\frac{2(t²-s²)}{(1+s²)(1+t²)}>0.$$
-Jadi x menurun ketat saat t naik nonnegatif; pada t negatif berlaku $f(-t)=f(t)$, sehingga injektivitas parameter **pasangan (x,y)**, bukan masing-masing koordinat pada seluruh real. $g(t)=2t/(1+t²)$ memiliki tanda t; jika t=0, g=0. Untuk |t| besar,
-$$f(t)=-1+\frac{2}{1+t²}\to -1,\quad g(t)=\frac{2/t}{1+1/t²}\to0.$$
+Untuk $f(t)=\frac{1-t^{2}}{1+t^{2}}$, jika $0\le s<t$, $s^{2}<t^{2}$ dan
+
+```math
+f(s)-f(t)=\frac{(1-s^{2})(1+t^{2})-(1-t^{2})(1+s^{2})}{(1+s^{2})(1+t^{2})}=\frac{2(t^{2}-s^{2})}{(1+s^{2})(1+t^{2})}>0.
+```
+
+Jadi x menurun ketat saat t naik nonnegatif; pada t negatif berlaku $f(-t)=f(t)$, sehingga injektivitas parameter **pasangan (x,y)**, bukan masing-masing koordinat pada seluruh real. $g(t)=2t/(1+t^{2})$ memiliki tanda t; jika t=0, g=0. Untuk |t| besar,
+
+```math
+f(t)=-1+\frac{2}{1+t^{2}}\to -1,\quad g(t)=\frac{2/t}{1+1/t^{2}}\to0.
+```
+
 Jika t→+∞, g mendekati nol dari positif; jika t→−∞, dari negatif. T memakai angka hipotetis ±1000, x=−999999/1000001 pada keduanya, y=±2000/1000001. Titik tidak pernah persis (−1,0) untuk t berhingga; ini pengecualian dari parametrisasi, bukan kekurangan teorema. Keluarga latihan p211 juga meminta lima triple baru yang bukan kelipatan contoh sebelumnya, dan empat evaluasi parameter rasional. Latihan di bawah memberikan beberapa triple dengan gcd kaki, hypotenuse=1 (primitif) yang berbeda dari contoh terdahulu: (9,40,41), (11,60,61), (13,84,85), (16,63,65), (33,56,65). Bukti verifikasi, FPB1, dan contoh parameter diberikan. 
 
 ##### 7. Latihan
@@ -43665,11 +44841,11 @@ Nyatakan syarat faktor, satuan, dan status hasil (eksak/approx/model).
 
 3. Plot A=(-5,-8), c=2. Cari cA dan jarak relatif origin.
 
-4. Plot A=(2,9), c=\frac{1}{2}. Cari cA dan jarak relatif origin.
+4. Plot A=(2,9), $c=\frac{1}{2}$. Cari cA dan jarak relatif origin.
 
-5. Plot A=(4,6), c=\frac{3}{2}. Cari cA dan jarak relatif origin.
+5. Plot A=(4,6), $c=\frac{3}{2}$. Cari cA dan jarak relatif origin.
 
-6. Plot A=(5,-3), c=\frac{2}{3}. Cari cA dan jarak relatif origin.
+6. Plot A=(5,-3), $c=\frac{2}{3}$. Cari cA dan jarak relatif origin.
 
 7. Plot A=(1,7), c=-4. Cari cA dan jarak relatif origin.
 
@@ -43677,9 +44853,9 @@ Nyatakan syarat faktor, satuan, dan status hasil (eksak/approx/model).
 
 9. Plot A=(-3,-5), c=-1. Cari cA dan jarak relatif origin.
 
-10. Plot A=(4,-2), c=\frac{-1}{2}. Cari cA dan jarak relatif origin.
+10. Plot A=(4,-2), $c=\frac{-1}{2}$. Cari cA dan jarak relatif origin.
 
-11. Plot A=(3,7), c=\frac{-5}{3}. Cari cA dan jarak relatif origin.
+11. Plot A=(3,7), $c=\frac{-5}{3}$. Cari cA dan jarak relatif origin.
 
 12. Plot A=(0,4), c=0. Cari cA dan jarak relatif origin.
 
@@ -43697,15 +44873,15 @@ Nyatakan syarat faktor, satuan, dan status hasil (eksak/approx/model).
 
 19. Rectangle 2×5 dilatasi 2. Sisi baru, area, perimeter?
 
-20. Rectangle 3×4 dilatasi \frac{1}{2}. Sisi baru, area, perimeter?
+20. Rectangle 3×4 dilatasi $\frac{1}{2}$. Sisi baru, area, perimeter?
 
-21. Rectangle 4×8 dilatasi \frac{1}{5}. Sisi baru, area, perimeter?
+21. Rectangle 4×8 dilatasi $\frac{1}{5}$. Sisi baru, area, perimeter?
 
-22. Rectangle 6×9 dilatasi \frac{3}{2}. Sisi baru, area, perimeter?
+22. Rectangle 6×9 dilatasi $\frac{3}{2}$. Sisi baru, area, perimeter?
 
 23. Rectangle 1.5×4 dilatasi 2. Sisi baru, area, perimeter?
 
-24. Rectangle 5×12 dilatasi \frac{5}{2}. Sisi baru, area, perimeter?
+24. Rectangle 5×12 dilatasi $\frac{5}{2}$. Sisi baru, area, perimeter?
 
 25. Square luas 25, dilatasi r=3. Luas dan perimeter baru?
 
@@ -43807,43 +44983,43 @@ Nyatakan syarat faktor, satuan, dan status hasil (eksak/approx/model).
 
 74. Ellipse semi-axis 6,5. Persamaan dan area?
 
-75. Ellipse persamaan $x²/4+y²/9=1$. Cari area.
+75. Ellipse persamaan $x^{2}/4+y^{2}/9=1$. Cari area.
 
-76. Ellipse persamaan $x²/3+y²/7=1$. Cari area.
+76. Ellipse persamaan $x^{2}/3+y^{2}/7=1$. Cari area.
 
-77. Ellipse persamaan $x²/2+y²/5=1$. Cari area.
+77. Ellipse persamaan $x^{2}/2+y^{2}/5=1$. Cari area.
 
-78. Ellipse persamaan $x²/1+y²/16=1$. Cari area.
+78. Ellipse persamaan $x^{2}/1+y^{2}/16=1$. Cari area.
 
-79. Ellipse persamaan $x²/6+y²/11=1$. Cari area.
+79. Ellipse persamaan $x^{2}/6+y^{2}/11=1$. Cari area.
 
-80. Ellipse persamaan $3x²+4y²=1$. Area?
+80. Ellipse persamaan $3x^{2}+4y^{2}=1$. Area?
 
-81. Ellipse persamaan $2x²+5y²=1$. Area?
+81. Ellipse persamaan $2x^{2}+5y^{2}=1$. Area?
 
-82. Ellipse persamaan $6x²+9y²=1$. Area?
+82. Ellipse persamaan $6x^{2}+9y^{2}=1$. Area?
 
-83. Ellipse persamaan $4x²+25y²=1$. Area?
+83. Ellipse persamaan $4x^{2}+25y^{2}=1$. Area?
 
-84. Filled ellipsoid $(x/2)²+(y/3)²+(z/4)²\le1$. Volume dengan asumsi unit ball?
+84. Filled ellipsoid $(x/2)^{2}+(y/3)^{2}+(z/4)^{2}\le1$. Volume dengan asumsi unit ball?
 
-85. Filled ellipsoid $(x/1)²+(y/5)²+(z/6)²\le1$. Volume dengan asumsi unit ball?
+85. Filled ellipsoid $(x/1)^{2}+(y/5)^{2}+(z/6)^{2}\le1$. Volume dengan asumsi unit ball?
 
-86. Filled ellipsoid $(x/3)²+(y/3)²+(z/2)²\le1$. Volume dengan asumsi unit ball?
+86. Filled ellipsoid $(x/3)^{2}+(y/3)^{2}+(z/2)^{2}\le1$. Volume dengan asumsi unit ball?
 
-87. Filled ellipsoid $(x/2)²+(y/4)²+(z/5)²\le1$. Volume dengan asumsi unit ball?
+87. Filled ellipsoid $(x/2)^{2}+(y/4)^{2}+(z/5)^{2}\le1$. Volume dengan asumsi unit ball?
 
-88. Filled ellipsoid $x²/4+y²/9+z²/25\le1$. Volume?
+88. Filled ellipsoid $x^{2}/4+y^{2}/9+z^{2}/25\le1$. Volume?
 
-89. Filled ellipsoid $x²/5+y²/7+z²/11\le1$. Volume?
+89. Filled ellipsoid $x^{2}/5+y^{2}/7+z^{2}/11\le1$. Volume?
 
-90. Filled ellipsoid $x²/3+y²/4+z²/12\le1$. Volume?
+90. Filled ellipsoid $x^{2}/3+y^{2}/4+z^{2}/12\le1$. Volume?
 
-91. Solid $2x²+3y²+5z²\le1$. Volume?
+91. Solid $2x^{2}+3y^{2}+5z^{2}\le1$. Volume?
 
-92. Solid $5x²+2y²+7z²\le1$. Volume?
+92. Solid $5x^{2}+2y^{2}+7z^{2}\le1$. Volume?
 
-93. Solid $1x²+4y²+9z²\le1$. Volume?
+93. Solid $1x^{2}+4y^{2}+9z^{2}\le1$. Volume?
 
 94. Box 2×3×4 dilate 2. Volume?
 
@@ -43979,7 +45155,7 @@ Nyatakan syarat faktor, satuan, dan status hasil (eksak/approx/model).
 
 19. Peta 1 cm=4km, estimated area 2.5cm². Real?
 
-20. Mixed-scale ellipse $4x²+9y²=1$. Area?
+20. Mixed-scale ellipse $4x^{2}+9y^{2}=1$. Area?
 
 21. Ellipsoid $(x/2)^2+(y/3)^2+(z/5)^2\le1$. Volume unit ball assumed?
 
@@ -44123,23 +45299,23 @@ Nyatakan syarat faktor, satuan, dan status hasil (eksak/approx/model).
 
 65. $24\pi$.
 
-66. $360S/(\pi r²)=90^\circ$.
+66. $360S/(\pi r^{2})=90^\circ$.
 
-67. $360S/(\pi r²)=45^\circ$.
+67. $360S/(\pi r^{2})=45^\circ$.
 
-68. $360S/(\pi r²)=60^\circ$.
+68. $360S/(\pi r^{2})=60^\circ$.
 
-69. $360S/(\pi r²)=120^\circ$.
+69. $360S/(\pi r^{2})=120^\circ$.
 
-70. $x²/9+y²/4=1$, $A=6\pi$.
+70. $x^{2}/9+y^{2}/4=1$, $A=6\pi$.
 
-71. $x²/16+y²/25=1$, $A=20\pi$.
+71. $x^{2}/16+y^{2}/25=1$, $A=20\pi$.
 
-72. $x²/1+y²/49=1$, $A=7\pi$.
+72. $x^{2}/1+y^{2}/49=1$, $A=7\pi$.
 
-73. $x²/4+y²/9=1$, $A=6\pi$.
+73. $x^{2}/4+y^{2}/9=1$, $A=6\pi$.
 
-74. $x²/36+y²/25=1$, $A=30\pi$.
+74. $x^{2}/36+y^{2}/25=1$, $A=30\pi$.
 
 75. $\pi\sqrt{36}$.
 
@@ -44352,19 +45528,31 @@ Kita sudah mendefinisikan π sebagai area cakram unit dan mendapatkan $A_r=\pi r
 ![Poligon inscribed dan circumscribed yang semakin rapat](books/basic-math/geometry/assets/circle-limit.svg)
 
 Bagi circle radius r>0 menjadi n sektor sama, sudut pusat 360/n, sambungkan endpoint menjadi regular n-gon. Dari tiap segitiga pusat, sisi alas b_n dan tinggi h_n. Rectangle? Tidak: triangle, jadi area setengah base×height. Perimeter polygon $P_n=nb_n$, area $A_n=n b_nh_n/2$, tepat sehingga
-$$A_n=\frac12P_nh_n.$$
-Jika n=4, $b_4=r\sqrt2, h_4=r/\sqrt2, P_4=4r\sqrt2, A_4=2r²$. Jika n=6, b₆=r, h₆=r√3/2, area $3r²\sqrt3/2$, perimeter6r. Jika n=8, area $2\sqrt2r²$, b₈=$r\sqrt{2-\sqrt2}$ (derivasi nanti). 
+
+```math
+A_n=\frac12P_nh_n.
+```
+
+Jika n=4, $b_4=r\sqrt2, h_4=r/\sqrt2, P_4=4r\sqrt2, A_4=2r^{2}$. Jika n=6, b₆=r, h₆=r√3/2, area $3r^{2}\sqrt3/2$, perimeter6r. Jika n=8, area $2\sqrt2r^{2}$, b₈=$r\sqrt{2-\sqrt2}$ (derivasi nanti). 
      
-Saat n mengganda, b_n mengecil, dan $h_n=\sqrt{r²-b_n²/4}$ mendekati r. Untuk area, disc mengandung inscribed polygon dan termuat dalam circumscribed regular polygon tangent pada titik tengah busur tiap sisi. Bentuk tangent polygon dapat dipandang sebagai dilatasi inscribed polygon dengan faktor r/h_n (dengan orientasi yang sama, sisi garis digeser radial). Area bounds $A_n\le \pi r²\le (r/h_n)^2A_n$. Ketika h_n→r, faktor→1 sehingga A_n→πr². Untuk panjang, definisi panjang kurva rectifiable sebagai supremum polygonal sums: polygon inscribed yang diperhalus menghasilkan panjang P_n meningkat oleh ketaksamaan segitiga. Circumference ditaksir dari atas oleh polygon tangent, dengan perimeter $(r/h_n)P_n$. Kesimpulan batas atas length bergantung pada fakta convexity bahwa perimeter convex inscribed polygon tidak melebihi perimeter convex polygon circumscribed; pembuktian melalui proyeksi atau definisi panjang kurva akan diperdalam kelak. Di tahap ini gunakan asumsi limit geometris yang dijelaskan R8/R1: P_n→C. Kita dapat menghindari klaim semua urutan polygonal arbitrary pasti konvergen; regular subdivisions pada circle terkontrol. 
+Saat n mengganda, b_n mengecil, dan $h_n=\sqrt{r^{2}-b_n^{2}/4}$ mendekati r. Untuk area, disc mengandung inscribed polygon dan termuat dalam circumscribed regular polygon tangent pada titik tengah busur tiap sisi. Bentuk tangent polygon dapat dipandang sebagai dilatasi inscribed polygon dengan faktor r/h_n (dengan orientasi yang sama, sisi garis digeser radial). Area bounds $A_n\le \pi r^{2}\le (r/h_n)^2A_n$. Ketika h_n→r, faktor→1 sehingga A_n→πr². Untuk panjang, definisi panjang kurva rectifiable sebagai supremum polygonal sums: polygon inscribed yang diperhalus menghasilkan panjang P_n meningkat oleh ketaksamaan segitiga. Circumference ditaksir dari atas oleh polygon tangent, dengan perimeter $(r/h_n)P_n$. Kesimpulan batas atas length bergantung pada fakta convexity bahwa perimeter convex inscribed polygon tidak melebihi perimeter convex polygon circumscribed; pembuktian melalui proyeksi atau definisi panjang kurva akan diperdalam kelak. Di tahap ini gunakan asumsi limit geometris yang dijelaskan R8/R1: P_n→C. Kita dapat menghindari klaim semua urutan polygonal arbitrary pasti konvergen; regular subdivisions pada circle terkontrol. 
      
-Karena A_n=1/2 P_n h_n dan dua faktor mempunyai limit berhingga, aturan produk limit memberi $\pi r²=\frac12 C r$. Bagi r>0:
-$$C=2\pi r.$$
+Karena A_n=1/2 P_n h_n dan dua faktor mempunyai limit berhingga, aturan produk limit memberi $\pi r^{2}=\frac12 C r$. Bagi r>0:
+
+```math
+C=2\pi r.
+```
+
 Maka rasio C/d dengan diameter d=2r adalah π yang sama dengan area unit disk. Untuk r=0, batas titik dan C=0 secara degenerat; tidak boleh membagi r=0. Ini bukti geometris bersandar pada convergence assumptions, bukan definisi epsilon-delta; kalkulus memberi landasan lebih formal. Bukti lain pada luas sphere akan menggunakan pendekatan cincin. R1 §7.2 juga mengarahkan ke induksi dan penjumlahan (Bab 16) untuk fondasi perhitungan lebih lanjut; jangan mengklaim materi sum/induction sudah selesai.
 
 **Ukuran arc** θ derajat pada radius r: $\ell=\theta C/360=\theta\pi r/180$. Sudut derajat berbeda dari panjang arc; dengan radius berbeda, sudut sama berarti panjang diskalakan. Jika $\ell$ diberikan, $\theta=180\ell/(\pi r)$; jika θ>0 dan $\ell$ diberikan, $r=180\ell/(\pi\theta)$. Jika θ=0 dan $\ell=0$, r tidak ditentukan. 
      
 Invers area/keliling:
-$$r=\frac{C}{2\pi},\quad A=\frac{C^2}{4\pi},\quad C=2\sqrt{\pi A}.$$
+
+```math
+r=\frac{C}{2\pi},\quad A=\frac{C^2}{4\pi},\quad C=2\sqrt{\pi A}.
+```
+
 Contoh area $50\pi$ cm² memberi r=√50 dan keliling10√2π cm. Keliling 18π m memberi r=9 dan area81π m². Satuan harus konsisten.
 
 ###### 1.1 Eksperimen poligon dan pita
@@ -44375,27 +45563,35 @@ Ambil dua benda bundar, ukur diameter dan keliling dengan pita tidak melar. Rasi
 
 ##### 2. Aplikasi keliling dan diameter
 
-**Silinder dan half-cylinder.** Buka permukaan lateral silinder radius r, tinggi h menjadi rectangle lebar2πr dan tinggi h; luas lateral $2\pi rh$. Jika kedua tutup ada, tambahkan $2\pi r²$; satu tutup tambah satu. Half-cylinder adalah setengah permukaan lateral, area πrh; kalau bahan juga menutup bidang diameter dan endcaps, tambahkan 2rh dan πr², sesuai objek. Contoh silinder r=4,h=7 lateral56π, dua tutup88π. Roof pondok berbentuk half-cylinder radius3, panjang10, di atas dinding tinggi4 dengan width6: curved roof30π; dua gable semicircle bersama9π; dua dinding panjang2(10)(4)=80 dan dua ujung2(6)(4)=48; total tanpa lantai128+39π. Jika "roof" termasuk kedua ujung bulat, definisikan pembagian area sebelum menghitung.
+**Silinder dan half-cylinder.** Buka permukaan lateral silinder radius r, tinggi h menjadi rectangle lebar2πr dan tinggi h; luas lateral $2\pi rh$. Jika kedua tutup ada, tambahkan $2\pi r^{2}$; satu tutup tambah satu. Half-cylinder adalah setengah permukaan lateral, area πrh; kalau bahan juga menutup bidang diameter dan endcaps, tambahkan 2rh dan πr², sesuai objek. Contoh silinder r=4,h=7 lateral56π, dua tutup88π. Roof pondok berbentuk half-cylinder radius3, panjang10, di atas dinding tinggi4 dengan width6: curved roof30π; dua gable semicircle bersama9π; dua dinding panjang2(10)(4)=80 dan dua ujung2(6)(4)=48; total tanpa lantai128+39π. Jika "roof" termasuk kedua ujung bulat, definisikan pembagian area sebelum menghitung.
      
-**Pita kaleng.** Empat disk sama radius r disusun 2×2 rapat. Pusat membentuk square sisi2r. Pita ketat di sekelilingnya terdiri dari empat tangents lurus total8r dan empat arc quarter dengan total satu putaran2πr; panjang $8r+2\pi r$. Untuk enam disk 3×2 rapat, centers rectangle sisi4r dan2r, segmen lurus total12r, curve 2πr, total12r+2πr. Jika r=4 cm, 48+8π cm. Box square yang memuat empat disk r rapat memiliki sisi4r, area16r²; wasted area $16r²-4\pi r²$. Untuk jari-jari3, waste144−36π. Pita tidak melar dan ketebalan disk diabaikan. 
+**Pita kaleng.** Empat disk sama radius r disusun 2×2 rapat. Pusat membentuk square sisi2r. Pita ketat di sekelilingnya terdiri dari empat tangents lurus total8r dan empat arc quarter dengan total satu putaran2πr; panjang $8r+2\pi r$. Untuk enam disk 3×2 rapat, centers rectangle sisi4r dan2r, segmen lurus total12r, curve 2πr, total12r+2πr. Jika r=4 cm, 48+8π cm. Box square yang memuat empat disk r rapat memiliki sisi4r, area16r²; wasted area $16r^{2}-4\pi r^{2}$. Untuk jari-jari3, waste144−36π. Pita tidak melar dan ketebalan disk diabaikan. 
      
 **Roda tanpa slip.** Dalam satu putaran roda radius r, jarak melalui ground adalah C. Jika kecepatan v panjang/jam, jumlah putaran per jam N=v/C, asalkan unit sama dan tidak slip. Contoh sepeda 18 km/jam radius0.3 m: N=$18000/(0.6\pi)=30000/\pi$ putaran/jam. Jika wheel diameter0.5 m dan 240 rpm, speed120π m/menit. Kecepatan angular dalam rad/s dan energi roll dipelajari terpisah. 
      
 **Belt mengelilingi sphere ideal.** Great circle radius r. Tambah pita panjang Δ m, atur kembali konsentris dengan radius r+h, maka $2\pi(r+h)-2\pi r=\Delta$, sehingga $h=\Delta/(2\pi)$. Tambah1 m memberi gap≈0.159 m (15.9 cm), tak tergantung radius awal. Jika belt tidak konsentris atau tidak ditahan, bentuknya tidak mesti circular; ketinggian gap tidak seragam.
      
-**Torus (preview).** Penampang disk radius b bergerak satu putaran dengan pusat lintasan radius a>b>0. Secara heuristik menggunakan pusat penampang, volume $2\pi a\cdot \pi b²=2\pi²ab²$ dan surface area $2\pi a\cdot2\pi b=4\pi²ab$. Ini teorema Pappus jika kondisi sesuai; derivasi integral belum diberikan, bukan sekadar mengalikan dua panjang sebagai bukti. R8 meminta dugaan volume dan area, jadi statusnya preview. b≥a membuat self-intersection atau horn torus, formula perlu konteks lain.
+**Torus (preview).** Penampang disk radius b bergerak satu putaran dengan pusat lintasan radius a>b>0. Secara heuristik menggunakan pusat penampang, volume $2\pi a\cdot \pi b^{2}=2\pi^{2}ab^{2}$ dan surface area $2\pi a\cdot2\pi b=4\pi^{2}ab$. Ini teorema Pappus jika kondisi sesuai; derivasi integral belum diberikan, bukan sekadar mengalikan dua panjang sebagai bukti. R8 meminta dugaan volume dan area, jadi statusnya preview. b≥a membuat self-intersection atau horn torus, formula perlu konteks lain.
 
 ##### 3. Lingkaran dan bangun kompleks
 
 Regular octagon inscribed radius x. Central angle45. Ambil dua vertex berdekatan O=(0,0), A=(x,0), B=(x/√2,x/√2) karena triangle 45–45. Jarak chord
-$$AB^2=(x-x/\sqrt2)^2+(x/\sqrt2)^2=x^2(2-\sqrt2),$$
+
+```math
+AB^2=(x-x/\sqrt2)^2+(x/\sqrt2)^2=x^2(2-\sqrt2),
+```
+
 maka AB=$x\sqrt{2-\sqrt2}$. R8 memberi panjang sisi regular decagon radius1 sebagai $(\sqrt5-1)/2$. Untuk **mengonstruksi panjang** ini, buat triangle kanan kaki1 dan2 sehingga hypotenuse√5, kurangi ruas1 pada garis, bagi dua dengan mediatriks. Ini tidak membuktikan identity panjang decagon tanpa bukti tambahan; sumber menyajikannya sebagai data untuk konstruksi panjang.
      
 Dua circle externally tangent dengan radius R,r, common external tangent menyentuh B,C. Pusat terpisah R+r; kedua radius perpendicular tangent parallel. Perpindahan relatif tegak lurus tangent |R−r|, segmen BC adalah komponen searah tangent. Pythagoras:
-$$BC^2=(R+r)^2-(R-r)^2=4Rr,$$
+
+```math
+BC^2=(R+r)^2-(R-r)^2=4Rr,
+```
+
 jadi $BC=2\sqrt{Rr}$. Jika R=16,r=9, BC=24. Untuk internally tangent, jarak pusat |R−r| dan panjang common external tangent terdegenarasi 0 pada titik sentuh bersama; jangan pakai formula kasus external ke internal.
      
-Dua segitiga sama sisi circumscribed dengan orientasi berlawanan terhadap lingkaran radius r sedemikian rupa intersection regular hexagon, outline union membentuk bintang enam ujung. Hexagon memiliki apotema r, maka s=2r/√3. Luas hex $3sr=2\sqrt3r²$; perimeter6s=$4\sqrt3r$. Daerah union terdiri dari hexagon (enam equilateral triangles sisi s) plus enam triangle luar sisi s dengan syarat konfigurasi simetris, jadi area dua kali hex $4\sqrt3r²$, perimeter 12s=$8\sqrt3r$. Untuk r=6, hex area72√3, union144√3. 
+Dua segitiga sama sisi circumscribed dengan orientasi berlawanan terhadap lingkaran radius r sedemikian rupa intersection regular hexagon, outline union membentuk bintang enam ujung. Hexagon memiliki apotema r, maka s=2r/√3. Luas hex $3sr=2\sqrt3r^{2}$; perimeter6s=$4\sqrt3r$. Daerah union terdiri dari hexagon (enam equilateral triangles sisi s) plus enam triangle luar sisi s dengan syarat konfigurasi simetris, jadi area dua kali hex $4\sqrt3r^{2}$, perimeter 12s=$8\sqrt3r$. Untuk r=6, hex area72√3, union144√3. 
      
 Circle C=14π, radius7; inscribed hexagon perimeter42, inscribed square sisi7√2; circumscribed square sisi14, perimeter56. Rectangle 6×8 inscribed, diagonal10 diameter, radius5, area25π. Circle A radius R, circle B internally tangent A dan lewat pusat A: jarak pusat =r_B (karena O_A pada B), juga R−r_B, jadi r_B=R/2 dan area B seperempat A. 
      
@@ -44408,7 +45604,11 @@ Quadrilateral PQRS cyclic radius 10 dengan angle PQR=140° mencegat arc PR yang 
 Bangun S dan T disebut sebangun jika ada dilation r>0 pada S sehingga citranya kongruen dengan T. Ini membolehkan posisi/rotasi/refleksi berbeda, asalkan bentuk sama. Semua circle proper sebangun melalui skala radius dan translasi pusat; circle radius sama kongruen. Rectangle dengan panjang dan lebar berasio sama (setelah memilih orientation yang sesuai) sebangun; contoh 2×3 dan4×6. Rectangle 2×4 dan3×5 tidak sebangun karena rasio berbeda, meski sama-sama empat right angles. 
 
 Jika dua triangles similar, corresponding sides $a',b',c'$ memenuhi
-$$\frac{a'}a=\frac{b'}b=\frac{c'}c=r>0,$$
+
+```math
+\frac{a'}a=\frac{b'}b=\frac{c'}c=r>0,
+```
+
 angles corresponding equal karena dilation dan congruence preserve angles. Perimeter ratio r, area ratio r²; height yang bersesuaian ratio r karena distance dan perpendicular preserved. 
      
 **SSS similarity converse:** jika ketiga pasangan sides proporsional dengan faktor sama r>0, dilate T dengan r; sisi hasil sama dengan sides T', SSS memberi congruent. Maka similar. 
@@ -44422,7 +45622,11 @@ Contoh T sisi 4,6,9, T' sisi corresponding 10 pada a=4. r=2.5; lainnya 15,22.5. 
 ##### 5. Paralel dan perbandingan ruas
 
 Pada triangle ABC, P∈AB dan Q∈AC interior, PQ∥BC. Alternate/corresponding ∠APQ=∠ABC dan ∠AQP=∠ACB; AA membuat ΔAPQ~ΔABC. Maka
-$$\frac{AP}{AB}=\frac{AQ}{AC}=\frac{PQ}{BC}.$$
+
+```math
+\frac{AP}{AB}=\frac{AQ}{AC}=\frac{PQ}{BC}.
+```
+
 Jika AP=x,PB=y,AQ=u,QC=v semuanya positif, $x/(x+y)=u/(u+v)$; kali silang memberi $xu+xv=xu+yu$; sehingga $x/y=u/v$. Ini **hasil tambahan** dari proporsi whole, bukan mengganti denominator sesuka hati. PQ/BC sama AP/AB, bukan AP/PB. 
      
 Contoh AP=4, PB=6, QC=9. $AQ=u$: $4/10=u/(u+9)$ ⇒ 4u+36=10u ⇒ u=6. Jika PQ=7, BC=7·10/4=17.5. Jika P,Q midpoint, r=1/2 dari ABC ke APQ; PQ=BC/2 dan parallel karena dilation dari A dengan faktor1/2 maps B→P,C→Q. Jika P,Q pada 1/3 posisi dari A, PQ=BC/3. Sebaliknya jika AP/AB=AQ/AC=t>0, gambar dilation pusat A, faktor t; PQ citra BC paralel. Di luar ruas (pada ray yang sama), t>1 masih bekerja, tetapi formula AP/PB partition memakai signed lengths atau konfigurasi interior; jangan memakai y=PB seolah dapat dikurangi pada urutan terbalik. Jika t=1, PQ=BC dan coincide; jika t=0 dilatasi kolaps bukan triangle similar proper.
@@ -44442,9 +45646,13 @@ Survey dengan skala: baseline AB melintasi celah. Pilih C di tanah yang memungki
 ##### 6. Tinggi right triangle, midsegment dan trapezoid
 
 Right triangle ABC, siku di A, D proyeksi A ke hypotenuse BC. ∠BAC=∠ADC=90, sudut C sama, third angle follows. Dengan korespondensi $\triangle ABC\sim\triangle DAC$ (A→D,B→A,C→C); juga $\triangle ABC\sim\triangle DBA$ (A→D,B→B,C→A). Kedua small triangles similar secara transitive. Misal BD=p,DC=q, BC=c=p+q, AD=h, AB=u,AC=v. Dari pasangan sesuai:
-$$\frac{u}{c}=\frac{p}{u}\Rightarrow u²=cp,\quad
-\frac{v}{c}=\frac{q}{v}\Rightarrow v²=cq,\quad
-\frac{p}{h}=\frac{h}{q}\Rightarrow h²=pq.$$
+
+```math
+\frac{u}{c}=\frac{p}{u}\Rightarrow u^{2}=cp,\quad
+\frac{v}{c}=\frac{q}{v}\Rightarrow v^{2}=cq,\quad
+\frac{p}{h}=\frac{h}{q}\Rightarrow h^{2}=pq.
+```
+
 Untuk rumus terakhir, correspondence D siku, B↔A di small triangle lain, maka side BD berhadapan angle A kecil di ADC? Rasio dapat diturunkan eksplisit dari $\triangle DBA\sim\triangle DAC$: D↔D, B↔A, A↔C, sehingga DB/DA=DA/DC. Jadi tepat. Ini memberi bukti alternatif Pythagoras: u²+v²=c(p+q)=c².
      
 Contoh q=9,h=6, p=h²/q=4, c=13,u=2√13,v=3√13. Perimeter $13+5\sqrt{13}$. Jika h=10,p=5, q=20, c=25, u=5√5,v=10√5. Dome semicircle diameter8 m, wall vertikal di titik pembagi diameter pada jarak2 dari tepi, proyeksi membagi p=2,q=6; triangle dalam semicircle kanan di puncak, tinggi wall $h=\sqrt{12}=2\sqrt3$ m. Model penampang ideal. 
@@ -44900,11 +46108,11 @@ Pisahkan perhitungan yang eksak dari pengukuran dan nyatakan pasangan sisi yang 
 
 54. $N=30000/(0.5\pi)=60000/\pi$.
 
-55. $V=8\pi²$, $S=16\pi²$; teorema Pappus sebagai preview, belum bukti integral.
+55. $V=8\pi^{2}$, $S=16\pi^{2}$; teorema Pappus sebagai preview, belum bukti integral.
 
-56. $V=48\pi²$, $S=48\pi²$; teorema Pappus sebagai preview, belum bukti integral.
+56. $V=48\pi^{2}$, $S=48\pi^{2}$; teorema Pappus sebagai preview, belum bukti integral.
 
-57. $V=180\pi²$, $S=120\pi²$; teorema Pappus sebagai preview, belum bukti integral.
+57. $V=180\pi^{2}$, $S=120\pi^{2}$; teorema Pappus sebagai preview, belum bukti integral.
 
 58. $2\sqrt{400}=2(20)$.
 
@@ -45157,7 +46365,7 @@ Definisi volume menggunakan unit cube, additivity region yang interiornya disjoi
 
 ![Prisma tegak, miring, dan potongan tinggi](books/basic-math/geometry/assets/prism-shear.svg)
 
-Ambil daerah S di plane z=0, height H>0. Right cylinder adalah $\{(x,y,z):(x,y)\in S,0\le z\le H\}$. Alas area B, volume $BH$. Untuk rectangle base a,b: area ab, volume abh. Untuk disk radius r: B=πr², volumeπr²h. Untuk polygon, disebut prisma right. Jika triangle base sisi s sama sisi, area $s²\sqrt3/4$; prisma length h volume $hs²\sqrt3/4$. 
+Ambil daerah S di plane z=0, height H>0. Right cylinder adalah $\{(x,y,z):(x,y)\in S,0\le z\le H\}$. Alas area B, volume $BH$. Untuk rectangle base a,b: area ab, volume abh. Untuk disk radius r: B=πr², volumeπr²h. Untuk polygon, disebut prisma right. Jika triangle base sisi s sama sisi, area $s^{2}\sqrt3/4$; prisma length h volume $hs^{2}\sqrt3/4$. 
      
 Alasan BH: bagi base menjadi kotak-kotak di grid. Extrude inner/outer union masing-masing, setiap kotak kecil area a mempunyai volume ah (box). Jadi lower dan upper volumes berbeda sebesar h kali gap area, yang dapat dibuat sewenang-wenang kecil bila S Jordan measurable. Maka volume base apa saja yang dapat diaproksimasi demikian adalah Bh. Ini adalah dasar yang lebih jelas daripada menganggap semua bentuk extruded sama rumus karena tampak serupa.
 
@@ -45196,34 +46404,38 @@ Untuk S pada plane z=0 dan P=(p_x,p_y,H) dengan H>0, generalized cone ialah gabu
      
 **Theorem 9-8** $V=\frac13BH$.
      
-Bukti pertama (cube berpusat): cube side a. Hubungkan center P dengan semua points pada enam faces, membagi cube menjadi enam pyramids yang congruent via cubic symmetry. Interior mereka tidak overlap (setiap ray dari center sampai boundary memilih satu face kecuali edge/corner batas). Volume tiap pyramid $a³/6$. Base a², height a/2, sehingga $a³/6=(a²)(a/2)/3=BH/3$. Dengan partial dilation only perpendicular direction, ubah height a/2 ke H sambil base tetap; volume berubah faktor yang sama 2H/a, formula $a²H/3$. Dengan shear, geser apex horizontal sebesar shift sambil base tetap; volume unchanged, formula berlaku untuk square-base pyramid arbitrary apex projection. 
+Bukti pertama (cube berpusat): cube side a. Hubungkan center P dengan semua points pada enam faces, membagi cube menjadi enam pyramids yang congruent via cubic symmetry. Interior mereka tidak overlap (setiap ray dari center sampai boundary memilih satu face kecuali edge/corner batas). Volume tiap pyramid $a^{3}/6$. Base a², height a/2, sehingga $a^{3}/6=(a^{2})(a/2)/3=BH/3$. Dengan partial dilation only perpendicular direction, ubah height a/2 ke H sambil base tetap; volume berubah faktor yang sama 2H/a, formula $a^{2}H/3$. Dengan shear, geser apex horizontal sebesar shift sambil base tetap; volume unchanged, formula berlaku untuk square-base pyramid arbitrary apex projection. 
      
 Bukti kedua (cube dari corner): cube [0,a]³, vertex P=(0,0,0). Tiga pyramid beralas faces x=a, y=a, z=a. Setiap point nonzero berada di salah satu pyramid berdasarkan koordinat maksimum (jika tie, di boundary bersama). Permutasi x,y,z rigid symmetry membuat volume ketiganya sama. Jadi masing-masing volume a³/3, base a², height a. Partial dilation dan shear seperti sebelumnya, memperoleh semua square-base pyramids.
      
 Kedua metode punya keuntungan pedagogis: pertama menghasilkan right pyramid langsung lalu shear; kedua memperlihatkan angka 1/3 langsung. Dari square base arbitrary regions, grid inner/outer decomposition base; bergabung semua pyramids kecil dengan shared apex P, interiors disjoint karena ray dari P memotong base sekali. Volume bounds hasil dari formula square pyramids, $\frac13 H B_{\rm in}\le V\le\frac13 H B_{\rm out}$. Gap→0 bila base Jordan measurable. Jadi $V=BH/3$ untuk cone umum. Atau jika memakai cross-section integral, $V=\int_0^H B(h/H)^2dh=BH/3$, namun integral belum digunakan sebagai dasar pembuktian di tahap ini.
      
-Contoh circular cone radius5, height9: V=75π. Square pyramid sisi6, height8: V=96. Jika r base double dengan H fixed, volume ×4; jika seluruh lengths ×2, volume×8. Jika cone slant height s diketahui untuk right circular cone, H=$\sqrt{s²-r²}$ (syarat s>r); slant s bukan height. Volume skew cone dengan height H dan area base B tetap BH/3. 
+Contoh circular cone radius5, height9: V=75π. Square pyramid sisi6, height8: V=96. Jika r base double dengan H fixed, volume ×4; jika seluruh lengths ×2, volume×8. Jika cone slant height s diketahui untuk right circular cone, H=$\sqrt{s^{2}-r^{2}}$ (syarat s>r); slant s bukan height. Volume skew cone dengan height H dan area base B tetap BH/3. 
 
 ###### 4.1 Surface area pyramid dan model slicing
 
-Right regular hexagonal pyramid sisi alas s, height H, apex projection center. Base apothem $a=s\sqrt3/2$, slant height of lateral triangular face $\ell=\sqrt{H²+a²}$, not lateral edge from apex to corner. Base area $3sa$, lateral total $6(s\ell/2)=3s\ell$, total surface $3s(a+\ell)$, volume $saH$. Contoh s=6,H=8, a=3√3, $\ell=\sqrt{91}$, total $18(3\sqrt3+\sqrt{91})$, volume $144\sqrt3$. Jika apex tidak di atas center, side faces slant heights bisa berbeda; H dan base saja tidak cukup untuk SA. 
+Right regular hexagonal pyramid sisi alas s, height H, apex projection center. Base apothem $a=s\sqrt3/2$, slant height of lateral triangular face $\ell=\sqrt{H^{2}+a^{2}}$, not lateral edge from apex to corner. Base area $3sa$, lateral total $6(s\ell/2)=3s\ell$, total surface $3s(a+\ell)$, volume $saH$. Contoh s=6,H=8, a=3√3, $\ell=\sqrt{91}$, total $18(3\sqrt3+\sqrt{91})$, volume $144\sqrt3$. Jika apex tidak di atas center, side faces slant heights bisa berbeda; H dan base saja tidak cukup untuk SA. 
      
-Square pyramid dengan base side s dan empat lateral triangles sama sisi side s. Semua lateral edges s membuat apex projection center O (sama jarak ke empat vertices; proyeksi equidistant). Jarak center ke corner $s/\sqrt2$, maka height $s/\sqrt2$ dari $H²+(s/\sqrt2)^2=s²$. Volume $s³/(3\sqrt2)$. Surface area base s² ditambah 4 equilateral face masing-masing $s²\sqrt3/4$, total $s²(1+\sqrt3)$.
+Square pyramid dengan base side s dan empat lateral triangles sama sisi side s. Semua lateral edges s membuat apex projection center O (sama jarak ke empat vertices; proyeksi equidistant). Jarak center ke corner $s/\sqrt2$, maka height $s/\sqrt2$ dari $H^{2}+(s/\sqrt2)^2=s^{2}$. Volume $s^{3}/(3\sqrt2)$. Surface area base s² ditambah 4 equilateral face masing-masing $s^{2}\sqrt3/4$, total $s^{2}(1+\sqrt3)$.
      
-Data ukuran pyramid sejarah R8 hlm.280 menyebut “220 m² at base” dan height146.59m; wording area vs side ambigu. Sebagai **soal model**: jika base area benar 220 m², volume $\frac13(220)(146.59)$≈10,750 m³; jika base square dengan side220m, volume $\frac13(220²)(146.59)$≈2,365,000 m³. Dua interpretasi sangat berbeda, jadi jangan diam-diam mengubah satuan atau mengklaim ukuran sejarah. Jumlah blocks unit cube ≈ volume dalam m³ bila fully filled dan block unit, tetapi susunan, mortar, ruang kosong dan pemotongan menentukan jumlah sebenarnya.
+Data ukuran pyramid sejarah R8 hlm.280 menyebut “220 m² at base” dan height146.59m; wording area vs side ambigu. Sebagai **soal model**: jika base area benar 220 m², volume $\frac13(220)(146.59)$≈10,750 m³; jika base square dengan side220m, volume $\frac13(220^{2})(146.59)$≈2,365,000 m³. Dua interpretasi sangat berbeda, jadi jangan diam-diam mengubah satuan atau mengklaim ukuran sejarah. Jumlah blocks unit cube ≈ volume dalam m³ bila fully filled dan block unit, tetapi susunan, mortar, ruang kosong dan pemotongan menentukan jumlah sebenarnya.
      
-Slice parallel base: setiap ray apex memotong pada parameter sama h/H; in base triangular pyramid, each cross-section triangle similar base dengan scale h/H (SSS ratios, atau dilation). Area ratio $(h/H)²$, volume small top to whole $(h/H)^3$. Frustum cut dengan top height h from apex: volume total minus top. Jika H=12,h=3,B=48, total192, top ratio1/64 gives3, frustum189. Jangan mengurangi \((H-h)^3\) secara langsung, frustum bukan pyramid dari apex yang sama. 
+Slice parallel base: setiap ray apex memotong pada parameter sama h/H; in base triangular pyramid, each cross-section triangle similar base dengan scale h/H (SSS ratios, atau dilation). Area ratio $(h/H)^{2}$, volume small top to whole $(h/H)^3$. Frustum cut dengan top height h from apex: volume total minus top. Jika H=12,h=3,B=48, total192, top ratio1/64 gives3, frustum189. Jangan mengurangi $(H-h)^3$ secara langsung, frustum bukan pyramid dari apex yang sama. 
      
-Contoh right circular cone base r=6, height10, potong top dengan plane 4 dari apex. Radius top=2.4, V_whole=120π, V_top=(4/10)^3 120π=7.68π, remaining112.32π. Jika diketahui radius kedua ends dan height frustum, formula general \(V=\pi H_f(R²+Rr+r²)/3\) dapat diturunkan dengan subtraction similar cones; bukan asumsi bahwa volume average radii times height.
+Contoh right circular cone base r=6, height10, potong top dengan plane 4 dari apex. Radius top=2.4, V_whole=120π, V_top=(4/10)^3 120π=7.68π, remaining112.32π. Jika diketahui radius kedua ends dan height frustum, formula general $V=\pi H_f(R^{2}+Rr+r^{2})/3$ dapat diturunkan dengan subtraction similar cones; bukan asumsi bahwa volume average radii times height.
 
 ##### 5. Volume bola: bukti melalui tumpukan silinder
 
 ![Silinder dalam dan luar mendekati setengah bola](books/basic-math/geometry/assets/ball-slices.svg)
 
-Ball unit radius1 center origin: $x²+y²+z²\le1$. Symmetry upper half z≥0 and lower half sama volume, cukup hitung hemisphere. Potong plane pada level $z=k/n$ untuk k=0,...,n; height tiap layer 1/n. Cross-section pada z adalah disk radius $\sqrt{1-z²}$, area $\pi(1-z²)$. Karena z≥0, fungsi area menurun. Cylinder dengan radius upper endpoint \(\sqrt{1-(k/n)^2}\) berada di dalam layer; radius lower endpoint \(\sqrt{1-((k-1)/n)^2}\) meliputi layer dari luar. Maka volume hemisphere H memenuhi lower/upper sums
-$$L_n=\frac{\pi}{n}\sum_{k=1}^{n}\left(1-\frac{k²}{n²}\right)
+Ball unit radius1 center origin: $x^{2}+y^{2}+z^{2}\le1$. Symmetry upper half z≥0 and lower half sama volume, cukup hitung hemisphere. Potong plane pada level $z=k/n$ untuk k=0,...,n; height tiap layer 1/n. Cross-section pada z adalah disk radius $\sqrt{1-z^{2}}$, area $\pi(1-z^{2})$. Karena z≥0, fungsi area menurun. Cylinder dengan radius upper endpoint $\sqrt{1-(k/n)^2}$ berada di dalam layer; radius lower endpoint $\sqrt{1-((k-1)/n)^2}$ meliputi layer dari luar. Maka volume hemisphere H memenuhi lower/upper sums
+
+```math
+L_n=\frac{\pi}{n}\sum_{k=1}^{n}\left(1-\frac{k^{2}}{n^{2}}\right)
 \le H\le
-U_n=\frac{\pi}{n}\sum_{k=0}^{n-1}\left(1-\frac{k²}{n²}\right).$$
+U_n=\frac{\pi}{n}\sum_{k=0}^{n-1}\left(1-\frac{k^{2}}{n^{2}}\right).
+```
+
 Gap telescopes: $U_n-L_n=\pi/n$. Misal n=4, squared radii lower values 15/16,12/16,7/16,0; L₄=34π/64=17π/32, U₄=L₄+π/4=25π/32. Kedua bounds mengapit volume aktual. n=6 seperti sumber: squared radii 35/36,32/36,27/36,20/36,11/36,0; sum125/36; L₆=125π/216, U₆=161π/216. Jangan menyebutnya exact volume hemisphere.
 
 ###### 5.1 Mengapa sum kuadrat menuju sepertiga?
@@ -45232,15 +46444,27 @@ Mulai dari lebih sederhana: $\sum_{k=1}^n (k/n)(1/n)$ adalah area tangga pada un
      
 Untuk squared sum $\frac1n\sum_{k=1}^n(k/n)^2$, tangga 3D terdiri dari box height1/n dan square base side k/n. Bayangkan pyramid square base unit dan vertex pada corner cube lainnya: horizontal cross-section pada fraction t dari apex merupakan square side t. Pada slice k−1 hingga k, inner/outer cross-sections side (k−1)/n,k/n. Upper sum dan lower sum berbeda1/n, telescopes. Karena pyramid volume tepat1/3 dari §4, kedua bounds converge ke1/3. Ini bukti yang sesuai dengan intuisi sumber staircase, tidak mengasumsikan volume ball. 
      
-Bukti aljabar tambahan: $\sum_{k=1}^n k²=n(n+1)(2n+1)/6$, dapat diturunkan dari telescoping $(k+1)^3-k^3=3k²+3k+1$ dan sum k. Maka 
-$$\frac1{n³}\sum k²=\frac{(n+1)(2n+1)}{6n²}
-=\frac13+\frac{1}{2n}+\frac1{6n²}\to\frac13.$$
+Bukti aljabar tambahan: $\sum_{k=1}^n k^{2}=n(n+1)(2n+1)/6$, dapat diturunkan dari telescoping $(k+1)^3-k^3=3k^{2}+3k+1$ dan sum k. Maka 
+
+```math
+\frac1{n^{3}}\sum k^{2}=\frac{(n+1)(2n+1)}{6n^{2}}
+=\frac13+\frac{1}{2n}+\frac1{6n^{2}}\to\frac13.
+```
+
 Kesetaraan sum finite eksak; limit menuju1/3. Induksi dan sum dibahas lebih formal di R1 Bab16 nanti.
      
 Substitusi:
-$$L_n=\pi\left(1-\frac1{n³}\sum k²\right)\to\pi(1-1/3)=\frac{2\pi}3.$$
+
+```math
+L_n=\pi\left(1-\frac1{n^{3}}\sum k^{2}\right)\to\pi(1-1/3)=\frac{2\pi}3.
+```
+
 Karena U_n−L_n→0, squeeze memaksa hemisphere volume $2\pi/3$, ball unit $4\pi/3$. Dilation 3D oleh r memberi
-$$V_{\rm ball}=\frac43\pi r³.$$
+
+```math
+V_{\rm ball}=\frac43\pi r^{3}.
+```
+
 Sekarang hipotesis yang sebelumnya dipakai untuk ellipsoid terbukti melalui prinsip approximation pada solid biasa. Sphere adalah permukaan; jika ditanya volume bola, yang diukur adalah interior plus boundary, bukan surface saja. Contoh r=3, V=36π; jika diameter8, radius4, V=256π/3. 
      
 ##### 6. Luas sphere: argumen lapisan tipis
@@ -45248,32 +46472,62 @@ Sekarang hipotesis yang sebelumnya dipakai untuk ellipsoid terbukti melalui prin
 ![Annulus dan shell: selisih, dibagi tebal](books/basic-math/geometry/assets/thin-shell.svg)
 
 Sumber R8 9.5 memberi argument kedua untuk circle circumference: jika outer radius r+h, h>0, annulus area
-$$B_h=\pi[(r+h)²-r²]=2\pi rh+\pi h².$$
+
+```math
+B_h=\pi[(r+h)^{2}-r^{2}]=2\pi rh+\pi h^{2}.
+```
+
 Pikirkan rectangle length C(r),width h dibungkus di sisi dalam; area underestimate, sisi luar C(r+h) memberi overestimate. Secara geometris pada annulus halus, bounds
-$$C(r)h < B_h < C(r+h)h.$$
+
+```math
+C(r)h < B_h < C(r+h)h.
+```
+
 Perlu prinsip tidak memotong dan tidak menyusut area ketika membentangkan shell secara radial, yang pada sumber intuitif; bisa didukung melalui sectors kecil dan estimasi polygon di Bab 8.3 B. Bagi h>0, C(r)<2πr+πh<C(r+h). Karena C(r+h)=(r+h)/r C(r) dari uniform dilation length (r>0), limit h→0 memberi C(r)=2πr. Jadi ini alternative proof memakai area saja dan scaling panjang, bukan mengambil rumus C sejak awal. Untuk circle, ketaksamaan akhirnya juga dapat diverifikasi dengan formula yang sudah kita buktikan sebelumnya.
      
 Sekarang sphere area s(r). Volume shell antara radii r,r+h:
-$$V_h=\frac43\pi[(r+h)^3-r^3]
-=\frac43\pi(3r²+3rh+h²)h.$$
+
+```math
+V_h=\frac43\pi[(r+h)^3-r^3]
+=\frac43\pi(3r^{2}+3rh+h^{2})h.
+```
+
 Untuk surface sphere smooth, radial thickness h sama. R8 memakai bounds $s(r)h<V_h<s(r+h)h$ dengan analogi inner/outer surface: saat melebarkan radial, patch surface area meningkat. Sebagai justifikasi yang lebih eksplisit, ambil polyhedral patches kecil pada sphere, buat truncated pyramids dengan apex center dan patch inner/outer corresponding; sepanjang radial thickness, patch area antara inner dan outer karena scaling. Refinement memberi bounds pada sphere; membutuhkan surface-area approximation yang benar (patches tidak ganda, angular diameters mengecil). Ini prinsip geometric limit, bukan bukti untuk arbitrary rough/fractal surfaces. Kita nyatakan asumsi smooth sphere dan ordinary surface area tepat. 
      
 Bagi h dan gunakan s(r+h)=((r+h)/r)^2s(r) (surface area under uniform dilation), sehingga upper/lower converge ke s(r). Tengah converge ke
-$$\frac43\pi\cdot3r²=4\pi r².$$
+
+```math
+\frac43\pi\cdot3r^{2}=4\pi r^{2}.
+```
+
 Maka formula area sphere:
-$$S=4\pi r².$$
-Ini juga hubungan geometris bahwa derivative vol terhadap radius adalah surface area, tetapi formal derivative definition menyusul Calculus I. Contoh sphere radius4 area64π, ball volume256π/3; berbeda satuan. Jika sphere area16π, radius2, volume32π/3. Gap shell radius3 to3.1 volume $\frac43\pi(3.1³-27)$, pendekatan tipis s(3)·0.1=3.6π, tetapi exact slightly larger.
+
+```math
+S=4\pi r^{2}.
+```
+
+Ini juga hubungan geometris bahwa derivative vol terhadap radius adalah surface area, tetapi formal derivative definition menyusul Calculus I. Contoh sphere radius4 area64π, ball volume256π/3; berbeda satuan. Jika sphere area16π, radius2, volume32π/3. Gap shell radius3 to3.1 volume $\frac43\pi(3.1^{3}-27)$, pendekatan tipis s(3)·0.1=3.6π, tetapi exact slightly larger.
      
 ###### 6.1 Binomial powers yang dipakai
 
 R8 9.5 mengakhiri Bab 9 dengan latihan algebra untuk powers. 
-$$
-(a+b)^2=a²+2ab+b²,\qquad (a+b)^3=(a+b)(a²+2ab+b²)=a³+3a²b+3ab²+b³.
-$$
+
+```math
+(a+b)^2=a^{2}+2ab+b^{2},\qquad (a+b)^3=(a+b)(a^{2}+2ab+b^{2})=a^{3}+3a^{2}b+3ab^{2}+b^{3}.
+```
+
 Kali dengan (a+b):
-$$(a+b)^4=a^4+4a³b+6a²b²+4ab³+b^4.$$
+
+```math
+(a+b)^4=a^4+4a^{3}b+6a^{2}b^{2}+4ab^{3}+b^4.
+```
+
 Kembali kali (a+b):
-$$(a+b)^5=a^5+5a^4b+10a³b²+10a²b³+5ab^4+b^5.$$
+
+```math
+(a+b)^5=a^5+5a^4b+10a^{3}b^{2}+10a^{2}b^{3}+5ab^4+b^5.
+```
+
 Periksa coefficient melalui penjumlahan dua term adjacent (Pascal). Contoh a=2,b=1: 16+32+24+8+1=81=3⁴; power5 32+80+80+40+10+1=243=3⁵. Untuk h→0 dengan r fixed, membagi selisih cubic oleh h menyisakan 3r² + suku yang menuju nol; inilah mekanisme shell. Tidak memerlukan pembuktian binomial theorem untuk semua n sekarang.
      
 ##### 7. Latihan
@@ -45967,7 +47221,7 @@ Target 20/25, benar seluruh faktor dimension, height/slant, proof pyramid and sp
 
 ##### 1. Titik, arah, dan vektor
 
-Titik P adalah posisi pada suatu sistem koordinat. Vektor terletak $\overrightarrow{PQ}$ mempunyai pangkal P dan ujung Q, dengan perpindahan bebas Q−P. Jika P=(2,1),Q=(5,3), perpindahan (3,2); jika M=(−1,7),N=(2,9), perpindahan juga (3,2). Dua panah terletak berbeda tetapi vektor bebas sama. Panjang adalah jarak endpoint $\sqrt{3²+2²}=\sqrt{13}$. Dalam pembahasan R1/R8, titik yang direpresentasikan oleh koordinat sering disebut vektor dari origin; kita mengikuti notasi komponen tetapi tidak menganggap penjumlahan dua posisi sebagai operasi bebas dari pilihan origin. 
+Titik P adalah posisi pada suatu sistem koordinat. Vektor terletak $\overrightarrow{PQ}$ mempunyai pangkal P dan ujung Q, dengan perpindahan bebas Q−P. Jika P=(2,1),Q=(5,3), perpindahan (3,2); jika M=(−1,7),N=(2,9), perpindahan juga (3,2). Dua panah terletak berbeda tetapi vektor bebas sama. Panjang adalah jarak endpoint $\sqrt{3^{2}+2^{2}}=\sqrt{13}$. Dalam pembahasan R1/R8, titik yang direpresentasikan oleh koordinat sering disebut vektor dari origin; kita mengikuti notasi komponen tetapi tidak menganggap penjumlahan dua posisi sebagai operasi bebas dari pilihan origin. 
      
 | Istilah | Asal | Makna/status |
 |---|---|---|
@@ -45989,7 +47243,11 @@ Titik P adalah posisi pada suatu sistem koordinat. Vektor terletak $\overrightar
 ![Jumlah, selisih, serta parallelogram yang sesuai](books/basic-math/geometry/assets/vector-sums.svg)
 
 Untuk A=(a₁,a₂), B=(b₁,b₂):
-$$A+B=(a_1+b_1,a_2+b_2),\quad -A=(-a_1,-a_2),\quad A-B=(a_1-b_1,a_2-b_2),\quad cA=(ca_1,ca_2).$$
+
+```math
+A+B=(a_1+b_1,a_2+b_2),\quad -A=(-a_1,-a_2),\quad A-B=(a_1-b_1,a_2-b_2),\quad cA=(ca_1,ca_2).
+```
+
 Semua operasi menghasilkan vektor, kecuali dot product nanti. Misal A=(3,−1), B=(−2,5), A+B=(1,4), A−B=(5,−6). Untuk tuple n dimensi operasi sama per komponen. 3D: (1,4,−2)+(3,−1,5)=(4,3,3), selisih (−2,5,−7).
      
 Hukum: commutativity A+B=B+A, associativity A+(B+C)=(A+B)+C, identitas O=(0,0), additive inverse A+(−A)=O. Buktikan tiap komponen memakai hukum bilangan: komponen i dari A+(B+C) adalah $a_i+(b_i+c_i)=(a_i+b_i)+c_i$. Demikian lainnya. Perkalian scalar: $b(cA)=(bc)A$, $(b+c)A=bA+cA$, $c(A+B)=cA+cB$, $1A=A$, $0A=O$. Bukti misal komponen i dari kiri distributivity terakhir $c(a_i+b_i)=ca_i+cb_i$. Juga $cA-cB=c(A-B)$ dari distributivity dan invers. 
@@ -46006,14 +47264,18 @@ Contoh orientasi heading30° timur utara dengan speed100 dan angin timur15: P=(5
 
 $T_A(P)=P+A$, dengan A displacement tetap. Selisih citra $T_A(P)-T_A(Q)=P-Q$, jadi distance tetap; isometry. Invers $T_A^{-1}=T_{-A}$, karena apply both orders menghasilkan P. Komposisi $T_A\circ T_B(P)=(P+B)+A=P+(A+B)$, jadi $T_{A+B}$. Dalam koordinat, translation by zero identity semua titik; jika A≠O, fixed point P tidak ada (P+A=P gives A=0).
      
-Norm \(\|A\|=d(O,A)=\sqrt{\sum a_i²}\), \(\|cA\|=|c|\|A\|\), \(\|-A\|=\|A\|\), \(d(A,B)=\|A-B\|=\|B-A\|\). Unit vector dari A≠0 yaitu $\widehat A=A/\|A\|$; norm1 dari scaling theorem. Notasi dua garis vertikal A di sumber ditulis \(\|A\|\) untuk membedakan nilai mutlak scalar. 
+Norm $\|A\|=d(O,A)=\sqrt{\sum a_i^{2}}$, $\|cA\|=|c|\|A\|$, $\|-A\|=\|A\|$, $d(A,B)=\|A-B\|=\|B-A\|$. Unit vector dari A≠0 yaitu $\widehat A=A/\|A\|$; norm1 dari scaling theorem. Notasi dua garis vertikal A di sumber ditulis $\|A\|$ untuk membedakan nilai mutlak scalar. 
 
-Circle radius r center A adalah citra circle center O under T_A: jika \(\|X\|=r\), citra \(Y=X+A\) memenuhi \(\|Y-A\|=r\); sebaliknya letakkan X=Y−A. Untuk disc, ganti = dengan ≤; dalam R³, sphere dan ball analog. Tidak hanya inclusion, sudah terbukti equality of sets melalui kedua arah. 
+Circle radius r center A adalah citra circle center O under T_A: jika $\|X\|=r$, citra $Y=X+A$ memenuhi $\|Y-A\|=r$; sebaliknya letakkan X=Y−A. Untuk disc, ganti = dengan ≤; dalam R³, sphere dan ball analog. Tidak hanya inclusion, sudah terbukti equality of sets melalui kedua arah. 
 
 Refleksi pusat R_Q(P)=Q−(P−Q)=2Q−P. Jika melalui origin, R_O(P)=−P. Q midpoint antara P dan image, dan displacement from Q berbalik. Selisih citra negative original, norm tetap, sehingga isometry; $R_Q^2(P)=2Q-(2Q-P)=P$, invers sendiri. Fixed point exactly Q: 2Q−P=P gives P=Q. Komposisi translation after reflection: $T_A\circ R_O(P)=A-P=R_{A/2}(P)$. Demikian $R_Q=T_{2Q}\circ R_O$. 
      
 Dilation positif pusat Q: $F_{r,Q}(P)=Q+r(P-Q)=rP+(1-r)Q$; yaitu $T_{(1-r)Q}\circ F_{r,O}$. Invers $F_{r,O}^{-1}=F_{1/r,O}$ (r>0). Konjugasi (menerapkan pemetaan, operasi, lalu inverse dengan urutan yang dinyatakan) 
-$$F_{r,O}\circ T_A\circ F_{r,O}^{-1}(P)=r(P/r+A)=P+rA=T_{rA}(P).$$
+
+```math
+F_{r,O}\circ T_A\circ F_{r,O}^{-1}(P)=r(P/r+A)=P+rA=T_{rA}(P).
+```
+
 Juga $R_O\circ T_A\circ R_O^{-1}(P)=-(-P+A)=P-A=T_{-A}(P)$. Faktor r=0 excluded dari inverse. Reflection through x-axis $S_x(x,y)=(x,-y)$ preserves squared distance karena hanya beda sign y; fixed points y=0. Reflection through y-axis $S_y(x,y)=(-x,y)$, fixed points x=0; masing-masing involution. Untuk circle center P, image under R_Q has center $2Q-P$ same radius: norm of translated displacement preserved. Untuk disc same inequality; proof converse from inverse. 
      
 3D: semua operasi di atas T_A,R_Q,F_r dan compositions sama componentwise. Definisikan $S_{xy}(x,y,z)=(x,y,-z)$ reflection through plane xy; fixed z=0; analogous planes xz,yz. Isometry of R³ iff all pair distances preserved; proof translation and reflection center unchanged, operations dot-free. Circle in 3D belongs to plane; sphere image by translation r,A as above. Aksioma abstrak transformasi/isometri lebih lengkap di Bab 10; di sini operasi coordinate yang diminta R1 §9.2 diselesaikan.
@@ -46025,21 +47287,46 @@ Basic unit vectors $E_1=(1,0),E_2=(0,1)$; setiap A $a_1E_1+a_2E_2$. Scalar multi
 ##### 4. Dot product
 
 For A,B same dimension:
-$$A\cdot B=\sum_i a_i b_i.$$
+
+```math
+A\cdot B=\sum_i a_i b_i.
+```
+
 In 2D A=(3,−2),B=(4,5), dot=12−10=2. Dot product yields one scalar, not (12,−10), not a point. Positive, zero, negative possible; when A nonzero, self-dot positive. SP1 commutative; SP2 bilinear distribution over addition in both arguments; SP3 scalar factoring; SP4 positive definite ($A\cdot A\ge0$ with equality iff A=0). Buktikan dari real:
-$$A\cdot(B+C)=\sum a_i(b_i+c_i)=\sum a_ib_i+\sum a_ic_i,$$
-$$ (tA)\cdot B=\sum(ta_i)b_i=t\sum a_ib_i=A\cdot(tB).$$
+
+```math
+A\cdot(B+C)=\sum a_i(b_i+c_i)=\sum a_ib_i+\sum a_ic_i,
+```
+
+```math
+(tA)\cdot B=\sum(ta_i)b_i=t\sum a_ib_i=A\cdot(tB).
+```
+
 SP1 follows commutative component-wise, SP4 sum squares nonnegative and if all zero then vector zero. This works in 2D, 3D, nD. Not claiming a full abstract inner product theory covered now.
      
-Rumus \(\|A\|²=A\cdot A\); write \(A²\) as shorthand only if defined, not \(A³\) or \(A\cdot B\cdot C\), which are type errors because A·B scalar, dot expects two vectors. However \((A\cdot B)C\) is scalar multiplication of C and valid. 
+Rumus $\|A\|^{2}=A\cdot A$; write $A^{2}$ as shorthand only if defined, not $A^{3}$ or $A\cdot B\cdot C$, which are type errors because A·B scalar, dot expects two vectors. However $(A\cdot B)C$ is scalar multiplication of C and valid. 
      
 Using SP1–SP3:
-$$(A+B)\cdot(A+B)=\|A\|²+2A\cdot B+\|B\|²,$$
-$$(A-B)\cdot(A-B)=\|A\|²-2A\cdot B+\|B\|²,$$
-$$(A+B)\cdot(A-B)=\|A\|²-\|B\|².$$
+
+```math
+(A+B)\cdot(A+B)=\|A\|^{2}+2A\cdot B+\|B\|^{2},
+```
+
+```math
+(A-B)\cdot(A-B)=\|A\|^{2}-2A\cdot B+\|B\|^{2},
+```
+
+```math
+(A+B)\cdot(A-B)=\|A\|^{2}-\|B\|^{2}.
+```
+
 Derivation first: distribute A over two terms and B over two terms; cross terms equal by commutativity. Second cross terms negative; third cancel. Therefore
-$$\|A+B\|²+\|A-B\|²=2\|A\|²+2\|B\|².$$
-This is parallelogram law for squared lengths: two diagonals are A+B and A−B (taking O as a corner), side lengths each duplicated. Also difference $\|A+B\|²-\|A-B\|²=4A\cdot B$. 
+
+```math
+\|A+B\|^{2}+\|A-B\|^{2}=2\|A\|^{2}+2\|B\|^{2}.
+```
+
+This is parallelogram law for squared lengths: two diagonals are A+B and A−B (taking O as a corner), side lengths each duplicated. Also difference $\|A+B\|^{2}-\|A-B\|^{2}=4A\cdot B$. 
      
 Caution cancellation: A·B=A·C need not imply B=C. A=(1,0), B=(3,2), C=(3,−5), dot both3. If X⊥A algebraically, A·(B+X)=A·B, so infinitely many examples for nonzero A in 2D.
 
@@ -46047,24 +47334,32 @@ Caution cancellation: A·B=A·C need not imply B=C. A=(1,0), B=(3,2), C=(3,−5)
 
 ![Dot product zero, equal diagonals and perpendicular directions](books/basic-math/geometry/assets/vector-orthogonal.svg)
 
-For two nonzero vectors A,B, rays OA and OB perpendicular iff A is on perpendicular bisector of endpoints B and −B, which is line through O perpendicular B (B≠0). By midpoint/sphere theorem, \(d(A,B)=d(A,-B)\), i.e. \(\|A-B\|=\|A+B\|\). Square both (nonnegative), expansion difference shows iff 4A·B=0 iff A·B=0. Conversely follows same steps. This does not assert zero vector defines a geometric ray; in algebra, 0 is orthogonal to every vector (0·A=0), but no direction, hence not a proper geometric perpendicular. 
+For two nonzero vectors A,B, rays OA and OB perpendicular iff A is on perpendicular bisector of endpoints B and −B, which is line through O perpendicular B (B≠0). By midpoint/sphere theorem, $d(A,B)=d(A,-B)$, i.e. $\|A-B\|=\|A+B\|$. Square both (nonnegative), expansion difference shows iff 4A·B=0 iff A·B=0. Conversely follows same steps. This does not assert zero vector defines a geometric ray; in algebra, 0 is orthogonal to every vector (0·A=0), but no direction, hence not a proper geometric perpendicular. 
      
-Given A=(a,b)≠0, B₀=(-b,a) perpendicular because dot −ab+ba=0 and \(\|B_0\|=\|A\|\). All perpendiculars $tB_0$ real; if t=0 zero algebraic, t≠0 geometrical. To show completeness: if a≠0, condition au+bv=0 gives u=−bv/a, t=v/a; if a=0,b≠0 then v=0 and t=−u/b. 
+Given A=(a,b)≠0, B₀=(-b,a) perpendicular because dot −ab+ba=0 and $\|B_0\|=\|A\|$. All perpendiculars $tB_0$ real; if t=0 zero algebraic, t≠0 geometrical. To show completeness: if a≠0, condition au+bv=0 gives u=−bv/a, t=v/a; if a=0,b≠0 then v=0 and t=−u/b. 
      
 For located vectors PQ and MN, perpendicular direction iff nonzero displacements dot0. Reversing endpoint order changes signs, doesn't affect dot-zero. Example P=(1,2),Q=(4,6), M=(−2,0),N=(2,−3), Q−P=(3,4),N−M=(4,−3), dot12−12=0; both norm5. To find all N at fixed M same-length and perpendicular PQ, use M±(-d_y,d_x) (two solutions if D≠0). For D=(3,4), M=(2,3), endpoints (−2,6) and (6,0). For different lengths k>0, multiply perpendicular unit direction by k. 
      
-Algebraic closure: if A·B=A·C=0, then A·(B+C)=0. If A·B=0, A·(tB)=0 for every t; geometric ray issue if t=0 or B+C=0. Analytic Pythagoras: if A·B=0 then \(\|A+B\|²=\|A\|²+\|B\|²\), and converse by expansion. Orthogonal nonzero A,B linearly independent: if xA+yB=0, dot with A gives x‖A‖²=0 ⇒ x=0, dot with B gives y=0. This extends to finite mutually orthogonal nonzero vectors in any dimension. Definition independent means no nontrivial linear combo zero; full theory later. 
+Algebraic closure: if A·B=A·C=0, then A·(B+C)=0. If A·B=0, A·(tB)=0 for every t; geometric ray issue if t=0 or B+C=0. Analytic Pythagoras: if A·B=0 then $\|A+B\|^{2}=\|A\|^{2}+\|B\|^{2}$, and converse by expansion. Orthogonal nonzero A,B linearly independent: if xA+yB=0, dot with A gives x‖A‖²=0 ⇒ x=0, dot with B gives y=0. This extends to finite mutually orthogonal nonzero vectors in any dimension. Definition independent means no nontrivial linear combo zero; full theory later. 
 
 ##### 6. Projection onto direction
 
 ![Projection along line and residual](books/basic-math/geometry/assets/vector-projection.svg)
 
-Given A, B≠0, seek P=cB on line through origin with direction B such that A−P perpendicular B. Condition \((A-cB)\cdot B=0\) yields \(A\cdot B=c(B\cdot B)\). SP4 implies denominator positive, hence unique
-$$c=\frac{A\cdot B}{B\cdot B},\qquad \operatorname{proj}_B A=cB.$$
-Check converse: chosen c satisfies dot-zero by substitution. Residual \(E=A-cB\) orthogonal; decomposition A=P+E. For B=(2,1) and A=(3,4), dot10, B·B=5, c=2, P=(4,2), E=(−1,2), dot E·B=−2+2=0. c may negative if A projects toward opposite ray; e.g A=(−3,1), B=(2,0), c=−3/2, P=(−3,0), residual (0,1). c is coordinate **multiplier** relative B, source calls component; signed projected length = c‖B‖ = A·B/‖B‖, not always c. Projection vector direction is along line, signed. Actual magnitude \(|c|\|B\|\). If B unit, coefficient equals signed length and dot A·B. If B zero, denominator0, no reference direction; projection onto zero subspace could define zero separately but formula not valid. 
+Given A, B≠0, seek P=cB on line through origin with direction B such that A−P perpendicular B. Condition $(A-cB)\cdot B=0$ yields $A\cdot B=c(B\cdot B)$. SP4 implies denominator positive, hence unique
+
+```math
+c=\frac{A\cdot B}{B\cdot B},\qquad \operatorname{proj}_B A=cB.
+```
+
+Check converse: chosen c satisfies dot-zero by substitution. Residual $E=A-cB$ orthogonal; decomposition A=P+E. For B=(2,1) and A=(3,4), dot10, B·B=5, c=2, P=(4,2), E=(−1,2), dot E·B=−2+2=0. c may negative if A projects toward opposite ray; e.g A=(−3,1), B=(2,0), c=−3/2, P=(−3,0), residual (0,1). c is coordinate **multiplier** relative B, source calls component; signed projected length = c‖B‖ = A·B/‖B‖, not always c. Projection vector direction is along line, signed. Actual magnitude $|c|\|B\|$. If B unit, coefficient equals signed length and dot A·B. If B zero, denominator0, no reference direction; projection onto zero subspace could define zero separately but formula not valid. 
      
 Basic axes E1,E2 unit, A·E1=a₁,A·E2=a₂, projections a₁E1,a₂E2. For 3D unit basis E₁,E₂,E₃ similarly. For A=(−2,5,1),B=(1,2,−1), dot=7, B²=6, c=7/6, P=(7/6,7/3,−7/6), E=(−19/6,8/3,13/6), dot E·B=−19/6+16/3−13/6=0. Norm and nearest point: for any other tB,
-$$A-tB=E+(c-t)B,\quad \|A-tB\|²=\|E\|²+(c-t)^2\|B\|².$$
+
+```math
+A-tB=E+(c-t)B,\quad \|A-tB\|^{2}=\|E\|^{2}+(c-t)^2\|B\|^{2}.
+```
+
 Thus P unique closest point to A on entire line. If projecting onto ray t≥0 and c<0, nearest point ray origin, not negative P; onto segment t∈[0,1], clamp c to interval. (Extension; distinguish geometric projection line vs closest constrained.) 
      
 Scale B by any k≠0: projection vector unchanged because coefficient relative kB becomes c/k. Signed projected length relative orientation flips when k<0, magnitudes same. A navigator or physical model can decompose wind velocity W along chosen nonzero course direction B and crosswind residual orthogonal; longitudinal component might oppose travel, do not assume it always pushes forward as in source drawing. Example W=(−3,4), desired direction B=(1,0), W_parallel=(−3,0), W_perp=(0,4). Headwind magnitude3, perpendicular magnitude4. This is vector decomposition, not physical proof about thrust.
@@ -46122,11 +47417,11 @@ Tuliskan tiap komponen dan periksa denominator; jika istilah "tegak lurus" digun
 
 25. A=(2,3),B=(-1,5), c=3. Hitung cA−cB dan c(A−B).
 
-26. A=(4,-2),B=(2,7), c=\frac{1}{2}. Hitung cA−cB dan c(A−B).
+26. A=(4,-2),B=(2,7), $c=\frac{1}{2}$. Hitung cA−cB dan c(A−B).
 
 27. A=(-3,4),B=(1,-2), c=-2. Hitung cA−cB dan c(A−B).
 
-28. A=(3,4,5),B=(1,2,3), c=\frac{2}{3}. Hitung cA−cB dan c(A−B).
+28. A=(3,4,5),B=(1,2,3), $c=\frac{2}{3}$. Hitung cA−cB dan c(A−B).
 
 29. A=(-2,-5),B=(1,1), c=0. Hitung cA−cB dan c(A−B).
 
@@ -46706,9 +48001,9 @@ Tuliskan tiap komponen dan periksa denominator; jika istilah "tegak lurus" digun
 
 7. $(-4,0)$.
 
-8. c=\frac{11}{10}, $P=(\frac{33}{10},\frac{11}{10})$.
+8. $c=\frac{11}{10}$, $P=(\frac{33}{10},\frac{11}{10})$.
 
-9. c=\frac{-2}{3}, $P=(0,-2)$.
+9. $c=\frac{-2}{3}$, $P=(0,-2)$.
 
 10. Undefined, B=0.
 
@@ -46765,19 +48060,23 @@ Target 20/25, benar soal arah, zero vector, cancellation, inverse dan projection
 
 Dua displacement nonzero A,B sejajar iff A=cB untuk scalar c≠0; c>0 sama arah, c<0 berlawanan. Jika A=cB maka B=A/c, relasi symmetric. Jika B=dC, A=cdC, sehingga transitive. Untuk located vectors PQ,MN, bandingkan Q−P dan N−M. Definisi tidak berubah jika endpoint dibalik, sebab hanya mengganti tanda faktor. Jika salah satu displacement nol, tidak memiliki arah; relasi sejajar geometris bukan didefinisikan melalui “0 selalu kelipatan”. 
 
-Untuk A=(a,b), B=(c,d) nonzero, $A\parallel B$ iff $ad-bc=0$. A=λB langsung memberi $λcd-λdc=0$. Converse: jika c≠0, λ=a/c, dari ad=bc diperoleh b=λd; jika c=0 dan d≠0, ad=0 memaksa a=0, λ=b/d. Karena A≠0, λ≠0. Jangan gunakan pembagian c ketika c=0. Determinant zero condition ini tepat untuk arah nonzero, bukan klaim sudut 0 dalam segala kasus. Di R³, perlu cek semua minor pairs atau scalar multiple komponen, tidak hanya satu ad−bc.
+Untuk A=(a,b), B=(c,d) nonzero, $A\parallel B$ iff $ad-bc=0$. A=λB langsung memberi $\lambda cd-\lambda dc=0$. Converse: jika c≠0, λ=a/c, dari ad=bc diperoleh b=λd; jika c=0 dan d≠0, ad=0 memaksa a=0, λ=b/d. Karena A≠0, λ≠0. Jangan gunakan pembagian c ketika c=0. Determinant zero condition ini tepat untuk arah nonzero, bukan klaim sudut 0 dalam segala kasus. Di R³, perlu cek semua minor pairs atau scalar multiple komponen, tidak hanya satu ad−bc.
 
 ![Parameter garis dan normal](books/basic-math/geometry/assets/parametric-normal.svg)
 
 Garis analitik melalui P dengan arah A≠0:
-$$L(P,A)=\{P+tA:t\in\mathbb R\}.$$
-Jika P=(p,q),A=(a,b), koordinat \(x(t)=p+ta,y(t)=q+tb\). Pada origin, P=O; garis melalui titik lain ialah translation dari garis origin. t boleh negatif, nol positif; untuk ray t≥0, untuk segment menuju P+A, t∈[0,1]. Jika diberikan P,Q berbeda, pilih A=Q−P. 
+
+```math
+L(P,A)=\{P+tA:t\in\mathbb R\}.
+```
+
+Jika P=(p,q),A=(a,b), koordinat $x(t)=p+ta,y(t)=q+tb$. Pada origin, P=O; garis melalui titik lain ialah translation dari garis origin. t boleh negatif, nol positif; untuk ray t≥0, untuk segment menuju P+A, t∈[0,1]. Jika diberikan P,Q berbeda, pilih A=Q−P. 
      
 Ganti A dengan cA (c≠0) menghasilkan garis sama karena s=ct memetakan seluruh real bijektif, tetapi parameter berbeda. Jika pangkal P' berada pada garis, P'=P+t₀A, maka $P'+sA=P+(s+t₀)A$, garis sama. Jika arah berbeda yang bukan scalar multiple, dua garis tidak parallel. Di 2D, dua garis dengan arah parallel bisa berimpit jika titik salah satu berada di lainnya, atau tidak berpotongan. Di 3D, dua garis tak parallel belum tentu berpotongan (skew), jadi theorem bidang jangan diterapkan blindly.
      
-Contoh A=(1,−5),P=(−3,4), parameter \(x=-3+t,y=4-5t\); t=1 gives (−2,−1). R1 hlm.238 salah konsistensi arah (1,−5) dan (1,−1); jika dipilih (1,−1) modelnya garis lain. Tetapkan arah pertama dan hitung sesuai definisi. 
+Contoh A=(1,−5),P=(−3,4), parameter $x=-3+t,y=4-5t$; t=1 gives (−2,−1). R1 hlm.238 salah konsistensi arah (1,−5) dan (1,−1); jika dipilih (1,−1) modelnya garis lain. Tetapkan arah pertama dan hitung sesuai definisi. 
 
-Jika model partikel velocity A (unit panjang/waktu) mulai di P at time0, posisi \(P+tA\). Speed \(\|A\|\) unit panjang/waktu. cA>0 memperbesar speed faktor c, menelusuri global line yang sama; arah berlawanan bila c<0. Tetapi jika hanya waktu masa depan t≥0, jalur fisik hanya ray dan c<0 menghasilkan ray lain. c=0 benda diam, bukan garis. Untuk time-varying velocity, linear parameter model tidak berlaku.
+Jika model partikel velocity A (unit panjang/waktu) mulai di P at time0, posisi $P+tA$. Speed $\|A\|$ unit panjang/waktu. cA>0 memperbesar speed faktor c, menelusuri global line yang sama; arah berlawanan bila c<0. Tetapi jika hanya waktu masa depan t≥0, jalur fisik hanya ray dan c<0 menghasilkan ray lain. c=0 benda diam, bukan garis. Untuk time-varying velocity, linear parameter model tidak berlaku.
 
 ##### 2. Intersep dan perpotongan
 
@@ -46785,9 +48084,13 @@ Untuk garis P+tA, x-axis y=0. Jika b≠0, t=−q/b dan x=p−aq/b. Jika b=0,q=0,
      
 Contoh P=(2,1),Q=(−1,5), A=(−3,4). At y=0: t=−1/4, x=11/4. At x=0: t=2/3, y=11/3. Dua intersep berbeda cukup untuk sketsa garis. Jika origin menjadi satu-satunya intersep kedua sumbu pada garis nonaxis, pilih t berbeda untuk titik kedua. 
      
-Dua garis \(P+tA\) dan \(Q+sB\) berpotongan iff ada t,s real memenuhi
-$$ta-sc=q_x-p_x,\quad tb-sd=q_y-p_y$$
-where A=(a,b),B=(c,d); koefisien matriks determinant \(bc-ad\). Jika A dan B tidak parallel, ad−bc≠0, sistem punya solusi unik (Bab 4.5 tentang eliminasi); jadi intersection exactly one in plane. Jika determinant nol: either none or same line; uji apakah Q−P kelipatan A. Bukti korespondensi: setiap solusi parameter menghasilkan titik bersama; setiap titik bersama punya parameter di masing-masing garis. 
+Dua garis $P+tA$ dan $Q+sB$ berpotongan iff ada t,s real memenuhi
+
+```math
+ta-sc=q_x-p_x,\quad tb-sd=q_y-p_y
+```
+
+where A=(a,b),B=(c,d); koefisien matriks determinant $bc-ad$. Jika A dan B tidak parallel, ad−bc≠0, sistem punya solusi unik (Bab 4.5 tentang eliminasi); jadi intersection exactly one in plane. Jika determinant nol: either none or same line; uji apakah Q−P kelipatan A. Bukti korespondensi: setiap solusi parameter menghasilkan titik bersama; setiap titik bersama punya parameter di masing-masing garis. 
      
 Contoh L₁=(0,2)+t(2,1), L₂=(5,0)+s(−1,2). Persamaan 2t+s=5, t−2s=−2. Dari s=5−2t, substitusi t−10+4t=−2, 5t=8 sehingga t=8/5, s=9/5. Titik (16/5,18/5) pada kedua garis. Untuk model dua partikel yang mulai pada t=s=0 dan velocity A,B, intersection path belum menjamin encounter: perlu t=s≥0 (dan unit waktu sama), sementara contoh ini t≠s. Jika parameter salah satu negatif, intersection berada pada extension sebelum waktu awal. Gunakan istilah "potensial perpotongan lintasan", bukan collision pasti; soal sumber 7–10 diadaptasi menjadi particle geometry abstrak.
 
@@ -46795,37 +48098,61 @@ Contoh L₁=(0,2)+t(2,1), L₂=(5,0)+s(−1,2). Persamaan 2t+s=5, t−2s=−2. D
 
 ![Sekan, tangent dan external line](books/basic-math/geometry/assets/line-circle-intersections.svg)
 
-Untuk circle center C, radius r>0, line P+tA, A≠0. Substitute into \(d(P+tA,C)^2=r²\). Definisikan \(U=P-C\). Expand dot product:
-$$\|A\|²t²+2(U\cdot A)t+\|U\|²-r²=0.$$
+Untuk circle center C, radius r>0, line P+tA, A≠0. Substitute into $d(P+tA,C)^2=r^{2}$. Definisikan $U=P-C$. Expand dot product:
+
+```math
+\|A\|^{2}t^{2}+2(U\cdot A)t+\|U\|^{2}-r^{2}=0.
+```
+
 Leading coefficient positive. Discriminant 
-$$\Delta=4[(U\cdot A)^2-\|A\|²(\|U\|²-r²)].$$
+
+```math
+\Delta=4[(U\cdot A)^2-\|A\|^{2}(\|U\|^{2}-r^{2})].
+```
+
 Jika positif ada dua real t distinct ⇒ dua titik; nol satu t ⇒ tangent; negatif tidak ada intersection. Parameter formula:
-$$t=\frac{-U\cdot A\pm\sqrt{(U\cdot A)^2+\|A\|²(r²-\|U\|²)}}{\|A\|²}.$$
-Setelah mendapatkan t, substitute back untuk titik. Jangan menukar akar t dengan koordinat x hanya jika a=1,p=0. Jika P di dalam disk, \(\|U\|≤r\), radicand nonnegative, jadi setidaknya satu intersection. P interior strict ⇒ radicand>0 ⇒ dua. P on boundary gives one known t=0; jika U·A=0 juga t=0 double, tangent, jika not0 second point. Ini bukti R1 soal18, termasuk semua boundary branches dan center arbitrary. 
+
+```math
+t=\frac{-U\cdot A\pm\sqrt{(U\cdot A)^2+\|A\|^{2}(r^{2}-\|U\|^{2})}}{\|A\|^{2}}.
+```
+
+Setelah mendapatkan t, substitute back untuk titik. Jangan menukar akar t dengan koordinat x hanya jika a=1,p=0. Jika P di dalam disk, $\|U\|\le r$, radicand nonnegative, jadi setidaknya satu intersection. P interior strict ⇒ radicand>0 ⇒ dua. P on boundary gives one known t=0; jika U·A=0 juga t=0 double, tangent, jika not0 second point. Ini bukti R1 soal18, termasuk semua boundary branches dan center arbitrary. 
      
 Jarak minimum dari C ke garis (norm residual projection U onto A) juga mengklasifikasi: 
-$$d_\perp^2=\|U\|²-(U\cdot A)^2/\|A\|²,$$
-karena dari P closest parameter −(U·A)/‖A‖². Radicand \(=\|A\|²(r²-d_\perp²)\). Jika d_\perp>r no intersect, =r tangent, <r two. Dua cara: equation algebraic quadratic dan bukti geometric nearest point; konsisten. 
+
+```math
+d_\perp^2=\|U\|^{2}-(U\cdot A)^2/\|A\|^{2},
+```
+
+karena dari P closest parameter −(U·A)/‖A‖². Radicand $=\|A\|^{2}(r^{2}-d_\perp^{2})$. Jika $d_\perp>r$, garis tidak memotong lingkaran. Jika $d_\perp=r$, garis menyinggung lingkaran. Jika $d_\perp<r$, ada dua titik potong. Dua cara: equation algebraic quadratic dan bukti geometric nearest point; konsisten. 
 
 **Contoh 1.** Circle origin r=5, line (−4,3)+t(2,0). Substitute (−4+2t)²+9=25 ⇒ (−4+2t)²=16 ⇒ t=0,4; points (−4,3),(4,3). 
      
 **Contoh 2.** Circle center (2,−1), r=1, line (0,0)+t(1,0). Substitute (t−2)²+1=1⇒t=2, tangent (2,0).
      
-**Contoh 3.** Circle origin r=2, line (−5,0)+t(1,1), expanded \(2t²-10t+21=0\), discriminant100−168=−68, no real t. 
+**Contoh 3.** Circle origin r=2, line (−5,0)+t(1,1), expanded $2t^{2}-10t+21=0$, discriminant100−168=−68, no real t. 
      
-**Koreksi R1 p242.** Untuk line (−1,2)+t(3,−4), circle r=2 center O, expansion \(25t²-22t+1=0\) memang benar; roots \(\frac{22\pm\sqrt{384}}{50}=\frac{11\pm4\sqrt6}{25}\). Sumber lanjut salah mengganti 22 menjadi14 dan constant11 menjadi7. Cek dengan formula quadratic atau product roots=1/25 dan sum=22/25. Points \(( -1+3t,2-4t)\) evaluated on correct roots; not reconstruct wrong example.
+**Koreksi R1 p242.** Untuk line (−1,2)+t(3,−4), circle r=2 center O, expansion $25t^{2}-22t+1=0$ memang benar; roots $\frac{22\pm\sqrt{384}}{50}=\frac{11\pm4\sqrt6}{25}$. Sumber lanjut salah mengganti 22 menjadi14 dan constant11 menjadi7. Cek dengan formula quadratic atau product roots=1/25 dan sum=22/25. Points $( -1+3t,2-4t)$ evaluated on correct roots; not reconstruct wrong example.
      
 ##### 4. Ordinary equation untuk garis
 
-Normal vector N=(a,b)≠0, titik base P=(p,q). Himpunan X=(x,y) yang memenuhi \( (X-P)\cdot N=0\)
-$$ax+by=ap+bq=c.$$
+Normal vector N=(a,b)≠0, titik base P=(p,q). Himpunan X=(x,y) yang memenuhi $(X-P)\cdot N=0$
+
+```math
+ax+by=ap+bq=c.
+```
+
 Jika X=P, displacement zero (kesetaraan aljabar sah), titik base termasuk garis; jika X≠P, displacement geometric perpendicular. Direction untuk garis adalah D=(-b,a) (atau negative) karena dot=0. **Bukti dua arah**: semua P+tD memenuhi persamaan, sebab dot(D,N)=0. Sebaliknya jika (X-P)·N=0, general solution perpendicular dari 9.2 A memberi X-P=tD. Jadi equality of sets, bukan hanya satu implication. 
      
-Dari parametric \(P=(p,q),D=(u,v)\ne0\), pilih normal \(N=(v,-u)\), ordinary equation:
-$$v x-u y=vp-uq.$$
+Dari parametric $P=(p,q),D=(u,v)\ne0$, pilih normal $N=(v,-u)$, ordinary equation:
+
+```math
+v x-u y=vp-uq.
+```
+
 Ini sama dengan menghilangkan parameter dari x=p+tu,y=q+tv melalui multiplikasi v dan −u. Jika salah satu komponen direction zero, metode tetap sah. Sebaliknya dari ax+by=c dengan (a,b)≠(0,0), jika b≠0 ambil P=(0,c/b), jika b=0 ambil P=(c/a,0), direction (-b,a). Jika a=b=0, persamaan 0=c memberi seluruh plane jika c=0 atau empty jika c≠0, bukan garis. R1 p247 menuliskan bentuk umum tanpa syarat ini; syarat perlu. 
      
-Contoh P=(1,−2),D=(3,4). N=(4,−3), c=4+6=10, line \(4x-3y=10\). Dari equation to slope: y=(4/3)x−10/3, direction ratio 4/3. Beda direction dan normal: direction sejajar line, normal perpendicular line; tidak interchangeable. 
+Contoh P=(1,−2),D=(3,4). N=(4,−3), c=4+6=10, line $4x-3y=10$. Dari equation to slope: y=(4/3)x−10/3, direction ratio 4/3. Beda direction dan normal: direction sejajar line, normal perpendicular line; tidak interchangeable. 
      
 Contoh P=(2,5), N=(−3,7), equation −3x+7y=29. R8 p313 menulis koefisien 7; pemeriksaan visual dan substitusi P memberi −6+35=29. Contoh equation 5x−7y=9: jika x=2, −7y=−1 ⇒ y=1/7 (positive), verify 10−1=9. R8 p314 penulisan sign harus dihasilkan oleh aljabar ini.
 
@@ -46833,37 +48160,45 @@ Contoh P=(2,5), N=(−3,7), equation −3x+7y=29. R8 p313 menulis koefisien 7; p
 
 Garis N·X=c and M·X=d ordinary equations nondegenerate. Direction masing-masing (-n_y,n_x), (-m_y,m_x). Dot directions equal N·M (expand components), maka lines perpendicular iff N·M=0. Parallel iff normals parallel nonzero; if ratios all terms including c match then coincide. Example L1 normal(2,3), L2 normal(−3,2), dot0, perpendicular. Normal(2,3),(4,6), parallel.
      
-Untuk kedua garis bentuk y=m₁x+b₁, y=m₂x+b₂, normal \((m_1,-1),(m_2,-1)\), dot \(m_1m_2+1\). Jadi perpendicular iff \(m_1m_2=-1\). Vertical lines tidak punya slope finite, sehingga jangan mengalikan "∞" dengan zero. Garis x=a vertical dengan normal(1,0) perpendicular horizontal y=b dengan normal(0,1). Dua vertical parallel, dan dua horizontal parallel. 
+Untuk kedua garis bentuk y=m₁x+b₁, y=m₂x+b₂, normal $(m_1,-1),(m_2,-1)$, dot $m_1m_2+1$. Jadi perpendicular iff $m_1m_2=-1$. Vertical lines tidak punya slope finite, sehingga jangan mengalikan "∞" dengan zero. Garis x=a vertical dengan normal(1,0) perpendicular horizontal y=b dengan normal(0,1). Dua vertical parallel, dan dua horizontal parallel. 
      
-Menemukan garis melalui P perpendicular segment QR: ambil N=R−Q (if Q≠R), equation N·X=N·P. Untuk garis melalui P sejajar segment QR, direction D=R−Q, normal rotation D. Example Q=(−1,2), R=(4,0), P=(3,2); perpendicular line normal(5,−2) gives \(5x-2y=11\), parallel line normal(−2,−5) gives \(2x+5y=16\).
+Menemukan garis melalui P perpendicular segment QR: ambil N=R−Q (if Q≠R), equation N·X=N·P. Untuk garis melalui P sejajar segment QR, direction D=R−Q, normal rotation D. Example Q=(−1,2), R=(4,0), P=(3,2); perpendicular line normal(5,−2) gives $5x-2y=11$, parallel line normal(−2,−5) gives $2x+5y=16$.
      
 ##### 5. 3D dan nD: dot, norm, proyeksi
 
-R8 §10.6 meminta mengulangi semua SP1–SP4 dan identitas di dimensi lebih tinggi. Untuk A=(a₁,a₂,a₃), B=(b₁,b₂,b₃), dot \(\sum_{i=1}^3a_ib_i\), addition, scalar multiply per component; norm √(A·A), d(A,B)=‖A−B‖. Perkalian skalar commute distributive: \((tA)\cdot B=t(A\cdot B)\), karena setiap term linear. Contoh A=(3,−1,4), B=(−2,5,3), dot=1. \(\|A\|=\sqrt{26}\), d²=25+36+1=62, distance√62. Projection coefficient A·B/B·B=1/38, projection=(−2/38,5/38,3/38).
+R8 §10.6 meminta mengulangi semua SP1–SP4 dan identitas di dimensi lebih tinggi. Untuk A=(a₁,a₂,a₃), B=(b₁,b₂,b₃), dot $\sum_{i=1}^3a_ib_i$, addition, scalar multiply per component; norm √(A·A), d(A,B)=‖A−B‖. Perkalian skalar commute distributive: $(tA)\cdot B=t(A\cdot B)$, karena setiap term linear. Contoh A=(3,−1,4), B=(−2,5,3), dot=1. $\|A\|=\sqrt{26}$, d²=25+36+1=62, distance√62. Projection coefficient A·B/B·B=1/38, projection=(−2/38,5/38,3/38).
      
 Orthogonality algebraic A·B=0; for nonzero vectors located with same origin, geometric right angle in their spanning plane, even though ambient space 3D. Equal norms sum/diff theorem, Pythagoras, parallelogram, bilinearity, noncancellation and closure on perpendiculars all follow from SP properties that do not depend on dimensions. Example noncancellation in 3D A=(1,0,0),B=(3,2,1),C=(3,7,4), dots same despite difference. Three nonzero mutually orthogonal A,B,C independent: if xA+yB+zC=0, dot each gives x‖A‖²=0, y‖B‖²=0, z‖C‖²=0. For basis units E1,E2,E3, A·Ei=aᵢ. In R⁴ example A=(1,−2,3,4), B=(2,1,−4,5), dot2−2−12+20=8. For n, formulas exactly sum n terms, proofs SP1–4 same. 
      
-Projection onto nonzero B: \(c=(A\cdot B)/(B\cdot B), cB\) and residual dot0. In R³, perpendicular subspace to B is a plane through origin, rather than a line as 2D. Example A=(4,−2,1), B=(2,1,−1), dot=5, B²=6, projection=(5/3,5/6,−5/6), residual=(7/3,−17/6,11/6); dot=14/3−17/6−11/6=0. Norm A=√21, distance A−B=(2,−3,2), norm√17. Normalized A/√21 length1. 
+Projection onto nonzero B: $c=(A\cdot B)/(B\cdot B), cB$ and residual dot0. In R³, perpendicular subspace to B is a plane through origin, rather than a line as 2D. Example A=(4,−2,1), B=(2,1,−1), dot=5, B²=6, projection=(5/3,5/6,−5/6), residual=(7/3,−17/6,11/6); dot=14/3−17/6−11/6=0. Norm A=√21, distance A−B=(2,−3,2), norm√17. Normalized A/√21 length1. 
 
 ##### 6. Plane as one normal equation in R³
 
 ![Line direction and 3D plane normal](books/basic-math/geometry/assets/plane-normal.svg)
 
 Plane through P=(p,q,r) with nonzero normal N=(a,b,c):
-$$\Pi=\{X:(X-P)\cdot N=0\},\quad ax+by+cz=ap+bq+cr.$$
-By geometric interpretation, every displacement P→X in plane is perpendicular N. Algebraically this is one linear constraint and two free coordinates: if c≠0, \(z=(K-ax-by)/c\) with K=N·P. Parameter form
-$$X=(0,0,K/c)+u(1,0,-a/c)+v(0,1,-b/c).$$
-Both direction vectors perpendicular N and independent (first coordinate identifies u, second v), so every solution belongs to this plane. If c=0, pick a or b nonzero instead; no division by zero. If N=0, \(0=K\) gives entire space if K=0, else empty, not a plane. 
+
+```math
+\Pi=\{X:(X-P)\cdot N=0\},\quad ax+by+cz=ap+bq+cr.
+```
+
+By geometric interpretation, every displacement P→X in plane is perpendicular N. Algebraically this is one linear constraint and two free coordinates: if c≠0, $z=(K-ax-by)/c$ with K=N·P. Parameter form
+
+```math
+X=(0,0,K/c)+u(1,0,-a/c)+v(0,1,-b/c).
+```
+
+Both direction vectors perpendicular N and independent (first coordinate identifies u, second v), so every solution belongs to this plane. If c=0, pick a or b nonzero instead; no division by zero. If N=0, $0=K$ gives entire space if K=0, else empty, not a plane. 
      
 Example P=(−2,1,4), N=(3,−1,2), K=−6−1+8=1, equation 3x−y+2z=1. Test P:1. Another solution (0,−1,0), and (1,2,0). 
      
-Two planes (nonzero normals) perpendicular iff normals dot0 (angle dihedral as angle between normals up to supplement). Example N=(2,3,1), M=(1,−2,4), dot2−6+4=0, hence planes perpendicular regardless constants. To see geometry, pick direction intersection \(D\ne0\) both perpendicular normals (when normals not parallel); in a plane normal to D, normals N,M lie in that plane and lines representing cross sections perpendicular those normals. Angle cross sections equals normal angle. In the perpendicular case both 90. Existence of D follows from solving two homogeneous equations in three components with independent rows (or cross product in later vector theory), no cross product formula required here. If normals parallel, planes parallel or coincide (test constants). 
+Two planes (nonzero normals) perpendicular iff normals dot0 (angle dihedral as angle between normals up to supplement). Example N=(2,3,1), M=(1,−2,4), dot2−6+4=0, hence planes perpendicular regardless constants. To see geometry, pick direction intersection $D\ne0$ both perpendicular normals (when normals not parallel); in a plane normal to D, normals N,M lie in that plane and lines representing cross sections perpendicular those normals. Angle cross sections equals normal angle. In the perpendicular case both 90. Existence of D follows from solving two homogeneous equations in three components with independent rows (or cross product in later vector theory), no cross product formula required here. If normals parallel, planes parallel or coincide (test constants). 
      
-Geometric line in R³ cannot be defined by one normal equation (unless additional constraints); one equation defines plane. Line defined parametrically P+tD with D≠0. A pair of nonparallel planes intersects along line, subject to linear-system consistency (nonparallel normals give rank2 and solution). For illustration consider x+y+z=3 and x−y=1. Set y=t, then x=t+1,z=2−2t. Line \(X=(1,0,2)+t(1,1,-2)\). 
+Geometric line in R³ cannot be defined by one normal equation (unless additional constraints); one equation defines plane. Line defined parametrically P+tD with D≠0. A pair of nonparallel planes intersects along line, subject to linear-system consistency (nonparallel normals give rank2 and solution). For illustration consider x+y+z=3 and x−y=1. Set y=t, then x=t+1,z=2−2t. Line $X=(1,0,2)+t(1,1,-2)$. 
      
-Line-plane intersection extension: plug P+tD into plane N·X=K, \(t(N·D)=K-N·P\). If N·D≠0 unique t; if N·D=0 and K=N·P all t (line in plane); if N·D=0 but K≠N·P no intersection. Example P=(0,1,2),D=(1,2,-1), plane x+y+z=7, denominator2, initial sum3, t=2, point (2,5,0). 
+Line-plane intersection extension: plug P+tD into plane N·X=K, $t(N\cdot D)=K-N\cdot P$. If N·D≠0 unique t; if N·D=0 and K=N·P all t (line in plane); if N·D=0 but K≠N·P no intersection. Example P=(0,1,2),D=(1,2,-1), plane x+y+z=7, denominator2, initial sum3, t=2, point (2,5,0). 
      
-Distance from point X to plane (extension): project displacement X−P onto N (normal), magnitude \( |(X-P)\cdot N|/\|N\|=|N\cdot X-K|/\|N\|\). Orthogonal residual lies in plane by dot0; minimum via Pythagoras as for line projection. Similarly distance from point to ordinary line in R² \(|ax+by-c|/\sqrt{a²+b²}\). Do not use where N=0. 
+Distance from point X to plane (extension): project displacement X−P onto N (normal), magnitude $|(X-P)\cdot N|/\|N\|=|N\cdot X-K|/\|N\|$. Orthogonal residual lies in plane by dot0; minimum via Pythagoras as for line projection. Similarly distance from point to ordinary line in R² $|ax+by-c|/\sqrt{a^{2}+b^{2}}$. Do not use where N=0. 
 
 ##### 7. Latihan
 
@@ -47268,18 +48603,28 @@ Refleksi pada sumbu: R_x(x,y)=(x,−y), R_y(x,y)=(−x,y). Dari midpoints dan ga
 
 **Rumus garis sembarang.** Misalkan L: N·X=k, N=(a,b)≠0. Kaki proyeksi H=P−sN dengan s=(N·P−k)/(N·N). Periksa N·H=k; P−H=sN perpendicular L. Maka
 
-$$R_L(P)=P-2\frac{N\cdot P-k}{N\cdot N}N.$$
+```math
+R_L(P)=P-2\frac{N\cdot P-k}{N\cdot N}N.
+```
 
 Contoh L:x+2y=5, P=(4,3). N·P=10, k=5, N·N=5. s=1, H=(3,1), P'=(2,−1). Midpoint P,P'=(3,1), benar memenuhi x+2y=5. Vektor P−P'=(2,4) sejajar N; jarak HP=HP'=√5. Coba titik P=(1,2) yang sudah pada L: s=0, P' tetap.
 
 Titik tetap persis L: dari R_L(P)=P berarti sN=0, N≠0 sehingga s=0, N·P=k; sebaliknya langsung. Refleksi dua kali memberi P kembali, karena s berubah tanda setelah refleksi. Untuk setiap Q∈L, PHQ dan P'HQ sama kaki dan siku-siku, sehingga d(P,Q)=d(P',Q); jika Q=H atau P∈L kesamaan langsung.
 
 Bukti untuk dua titik bebas P,Q: tulis W=P−Q. Selisih citra =W−2cN, c=(W·N)/(N·N). Kuadrat normanya
-$$|W-2cN|^2=|W|^2-4c(W\cdot N)+4c^2|N|^2=|W|^2.$$
+
+```math
+|W-2cN|^2=|W|^2-4c(W\cdot N)+4c^2|N|^2=|W|^2.
+```
+
 Akar nonnegatif keduanya sama. Alternatif: pisahkan komponen W paralel L dan normal, refleksi hanya membalik komponen normal. Ketegaklurusan dan Pythagoras menjamin norma tetap. Ini bukti jarak, bukan asumsi gambar.
 
 Untuk ruas P+t(Q−P), 0≤t≤1, substitusi rumus:
-$$R_L(P+t(Q-P))=R_L(P)+t(R_L(Q)-R_L(P)).$$
+
+```math
+R_L(P+t(Q-P))=R_L(P)+t(R_L(Q)-R_L(P)).
+```
+
 Rentang t tetap; karena refleksi invers sendiri, citra seluruh ruas tepat ruas antara citra ujung. Demikian pula sinar dan garis, menggunakan domain t sesuai.
 
 Misal garis x=5, refleksi pada x-axis tetap (5,−y) semua y; pada y-axis menjadi x=−5. Perhatikan perbedaan transformasi himpunan/individual point. Pada R³ titik (2,−3,4) dipantulkan pada yz menjadi (−2,−3,4), tidak mengubah y,z.
@@ -47290,20 +48635,30 @@ Misal garis x=5, refleksi pada x-axis tetap (5,−y) semua y; pada y-axis menjad
 
 Misalkan A dan B ada pada sisi yang sama dari garis L; tujuan mencari X∈L sehingga d(A,X)+d(X,B) minimum. Bentuk A'=R_L(A). Untuk setiap X∈L, d(A,X)=d(A',X). Maka
 
-$$d(A,X)+d(X,B)=d(A',X)+d(X,B)\ge d(A',B).$$
+```math
+d(A,X)+d(X,B)=d(A',X)+d(X,B)\ge d(A',B).
+```
 
 Ketaksamaan segitiga memberi batas bawah. Karena A',B berada di sisi berlawanan, ruas A'B memotong L tepat sekali, di X*. Di sana kesamaan berlaku. Untuk X lain ketaksamaan ketat karena titik X tidak di ruas A'B. Jika satu titik di L, optimum dapat di titik itu; jika keduanya di L, setiap titik di ruas AB optimum. Jika A dan B berlawanan sisi sejak awal, gunakan ruas AB, bukan pencerminan artifisial.
 
 Contoh L:y=0, A=(1,3), B=(9,5). A'=(1,−3). Ruas A'+t(B−A')=(1+8t,−3+8t). y=0 pada t=3/8, maka X*=(4,0). Panjang minimum √(8²+8²)=8√2. Ukur AX*=√18=3√2, X*B=√50=5√2. Untuk titik alternatif Y=(5,0), AY=5, BY=√41; jumlah >8√2 (tanpa perlu mengandalkan desimal). Pada model saluran/terminal atau dua rumah dengan sambungan bersama di satu garis, asumsi panjang lurus sama dengan biaya per satuan panjang dan tidak ada rintangan; bila biaya/tanah berbeda atau garis dibatasi interval, optimum dapat berbeda.
 
 Dua garis L1,L2 dan titik A,B dengan jalur A→X∈L1→Y∈L2→B. Pantulkan A terhadap L1 menjadi A' dan B terhadap L2 menjadi B'. Untuk setiap X,Y:
-$$d(A,X)+d(X,Y)+d(Y,B)=d(A',X)+d(X,Y)+d(Y,B')\ge d(A',B').$$
+
+```math
+d(A,X)+d(X,Y)+d(Y,B)=d(A',X)+d(X,Y)+d(Y,B')\ge d(A',B').
+```
+
 Jika ruas A'B' memotong L1 lalu L2 dalam urutan yang tepat, titik potong X*,Y* mencapai batas bawah. Jika tidak, resep garis-potong tidak memberi lintasan feasible; perlu optimisasi dengan kendala sebenarnya. Contoh L1:y=−2, L2:y=4, A=(0,1), B=(12,2). A'=(0,−5), B'=(12,6). Ruas parameter t memotong L1 pada 3/11, L2 pada 9/11, X*=(36/11,−2), Y*=(108/11,4). Minimum √(12²+11²)=√265. Ini bukti model dua pantulan; bukan sekadar “ambil jalan yang terlihat lurus”.
 
 ##### 5. Refleksi melalui titik, dilatasi dan titik tetap
 
 Untuk pusat C, refleksi titik S_C mengasosiasikan P' pada garis CP di arah berlawanan dengan CP dan jarak sama. Dengan vektor perpindahan, C menjadi midpoint:
-$$C=(P+P')/2,\quad S_C(P)=2C-P.$$
+
+```math
+C=(P+P')/2,\quad S_C(P)=2C-P.
+```
+
 P=C tetap. Koordinat origin: S_O(x,y)=(−x,−y), di R³ semua tiga tanda berbalik. Rangkaian contoh C=(2,−1), P=(5,3): P'=(−1,−5), midpoint (2,−1). Pemetaan ini invers sendiri; S_C(P)−S_C(Q)=−(P−Q) →jarak tetap. Satu titik tetap C; bukan setiap titik garis melalui C.
 
 Untuk rectangle dengan verteks A=(0,0),B=(6,0),C=(6,2),D=(0,2), pusat M=(3,1): S_M(A)=C, S_M(B)=D, jadi himpunan rectangle tetap. Refleksi melalui A sendiri: (0,0),(−6,0),(−6,−2),(0,−2), hanya verteks A sama lokasi. Melalui pusat luar O=(−2,1): verteks berubah lagi dengan 2O−P. Sisi AB menjadi CD (urutan bisa terbalik) karena parameter ruas dipertahankan; tidak perlu mengasumsikan gambar. Citra garis x=4 melalui origin adalah x=−4, setiap y berubah tanda.
@@ -47319,7 +48674,11 @@ Pembedaan penting: sudut geometris tak berorientasi antara dua sinar biasanya 0�
 Untuk setiap real θ, pembagian oleh 360 memberi n∈Z dan w∈[0,360) dengan θ=360n+w. Cara mencari n ialah mengambil floor θ/360 (bilangan bulat terbesar ≤θ/360), lalu w=θ−360n. Bukti batas 0≤w<360: n≤θ/360<n+1, kalikan 360 dan kurangi 360n. Keunikan: jika θ=360m+v dengan 0≤v<360, maka w−v=360(m−n); karena |w−v|<360, satu-satunya kelipatan 360 mungkin 0, sehingga w=v, m=n.
 
 Contoh θ=−810: n=−3, w=270. Maka G_{−810}=G_{270}. θ=925: n=2,w=205; θ=−9.5: n=−1,w=350.5. G_{360}=G_0=I, G_{−180}=G_180=S_C. Perlu dipahami: pemetaan akhir rotasi 360° sama dengan identitas, **proses fisik selama putaran** mungkin berbeda. Fungsi akhir tidak menyimpan lintasan waktu. Untuk pusat yang sama:
-$$G_{C,\theta}=G_{C,\phi}\iff\theta-\phi\in360\mathbb Z.$$
+
+```math
+G_{C,\theta}=G_{C,\phi}\iff\theta-\phi\in360\mathbb Z.
+```
+
 Arah maju mengikuti modulo; arah balik, pilih P≠C, jika pencitraan radial sama maka selisih sudut berorientasi satu kelipatan putaran penuh.
 
 Titik tetap selain pusat hanya ada bila rotasi identitas: untuk P≠C dan sudut sisa nonzero, arah radial berubah. Rotasi pusat lain pada sudut sama belum tentu sama, pusat merupakan bagian dari definisi.
@@ -47327,7 +48686,11 @@ Titik tetap selain pusat hanya ada bila rotasi identitas: untuk P≠C dan sudut 
 ![Rotasi arah positif dan negatif](books/basic-math/geometry/assets/rotation-modulo.svg)
 
 Untuk sudut 90°, gunakan simetri koordinat: v=(x,y), v'=(−y,x), dot 0, norma sama dan orientasi positif; 270° atau −90° memberi (y,−x), 180°⇒(−x,−y). Untuk pusat C, kurangi C dulu, putar perpindahan, tambah C. Sebagai jembatan, rotasi umum menggunakan kosinus dan sinus:
-$$Q_\theta(x,y)=(x\cos\theta-y\sin\theta,\;x\sin\theta+y\cos\theta).$$
+
+```math
+Q_\theta(x,y)=(x\cos\theta-y\sin\theta,\;x\sin\theta+y\cos\theta).
+```
+
 Di sini cosθ,sinθ adalah koordinat titik pada lingkaran unit dari arah positif x dengan sudut θ; teori fungsi trigonometri akan dibangun kemudian. Kolom pertama adalah citra (1,0), kolom kedua adalah citra (0,1) setelah 90° tambahan. Linearitas rumus dapat dipahami melalui dekomposisi arah tegak lurus dan kesamaan proyeksi; bukti formal identitas trig dan representasi matriks disimpan di bab terkait. Untuk 45° dan 135°, gunakan √2/2 dari segitiga siku-siku sama kaki; untuk 30°,60°, gunakan rasio 30–60–90. Tidak perlu menghafal tabel sebelum memahami unit circle.
 
 Contoh P=(3,−5) melalui O: G_90=(5,3), G_180=(−3,5), G_270=(−5,−3), G_0=P. Melalui C=(2,1), perpindahan P−C=(1,−6): G_{C,90}(P)=C+(6,1)=(8,2). Untuk P=(4,0), G_135(P)=(−2√2,2√2) dengan radius 4 dan kuadran II.
@@ -47341,7 +48704,11 @@ Regular n-gon: pusat O, sudut putaran untuk vertex j→k berurutan berlawanan ja
 ##### 7. Translasi: dari vektor bebas ke aturan koordinat
 
 Diberikan pasangan titik berurutan A,B, vektor terletak AB dengan komponen B−A menunjukkan jarak dan arah. Translasi T_AB mengirim P ke P' sehingga P'−P=B−A. Jika A≠B, PP' sejajar AB, arah dan panjangnya sama. Jika A=B, vektor nol tidak punya arah geometris, tetapi aturan menghasilkan identitas. Jelas:
-$$T_{AB}(P)=P+(B-A).$$
+
+```math
+T_{AB}(P)=P+(B-A).
+```
+
 Pada gambar, AP P'B membentuk jajargenjang bila A,B,P noncollinear; jika collinear, bentuk degenerat tetapi persamaan tetap. Translasi T_BA memakai perpindahan kebalikan. T_AB(A)=B; T_BA(B)=A; T_AA=I. Untuk A=(1,−3),B=(4,2),P=(−2,5), v=(3,5), P'=(1,10). Jika T_v shorthand untuk translasi O→v, T_v(P)=P+v. Ini tidak menjumlahkan dua lokasi fisik tanpa arti; P dipandang sebagai koordinat relatif origin, v sebagai perpindahan.
 
 ![Translasi empat titik dan pola periodik](books/basic-math/geometry/assets/translation-parallelogram.svg)
@@ -47773,7 +49140,11 @@ Sumber R8 menerima refleksi, rotasi, translasi, sudut dan pemetaan ruas/garis se
 ##### 2. Norma dan jarak; contoh isometri dibuktikan
 
 Dalam koordinat |A|=√(a₁²+a₂²), |A|=|−A|. Maka 
-$$d(A,B)=|A-B|=|B-A|.$$
+
+```math
+d(A,B)=|A-B|=|B-A|.
+```
+
 Contoh A=(−2,4), B=(1,−3); A−B=(−3,7), d=√58. Contoh titik irasional (√2,√3) norm √5. Untuk vektor U, d(A,A+U)=|(A+U)−A|=|U|, aturan komutatif dan asosiatif komponen memperjelas perpindahan bebas. Pada R³,nD gunakan jumlah kuadrat seluruh komponen.
 
 Definisi isometri setara dengan |F(P)−F(Q)|=|P−Q|.
@@ -47781,7 +49152,11 @@ Definisi isometri setara dengan |F(P)−F(Q)|=|P−Q|.
 2. Refleksi origin S_O: beda citra −(P−Q), norm sama. Refleksi pusat lain juga demikian (konstanta 2C membatalkan).
 3. Refleksi x-axis: P=(x,y),Q=(u,v), beda citra (x−u,−(y−v)); kuadrat norma sama. Refleksi terhadap L sembarang memakai dekomposisi normal dan komponen paralel yang telah dibuktikan pada Bab 10.1.
 4. Rotasi pusat O: dengan c=cosθ,s=sinθ dari unit circle, Qθ(x,y)=(cx−sy,sx+cy). Untuk perpindahan (u,v),
-$$ (cu-sv)^2+(su+cv)^2=(c^2+s^2)(u^2+v^2)=u^2+v^2.$$
+
+```math
+(cu-sv)^2+(su+cv)^2=(c^2+s^2)(u^2+v^2)=u^2+v^2.
+```
+
 Karena (c,s) pada unit circle, c²+s²=1. Rumus rotasi koordinat memakai dasar representasi orthogonal dan arah positif Bab 10.1; teori trig lanjutan akan mengembangkannya. Ini bukti algebraic jarak setelah representasi tersebut diketahui, bukan memohon SAS. Pusat lain hanya menambah dan mengurangi C. Invers menggunakan θ berlawanan, valid untuk semua θ.
     
 Untuk F isometri, bila P≠Q, d(P,Q)>0; d(F(P),F(Q))>0 sehingga F(P)≠F(Q). Jadi injektif. Tidak boleh menyimpulkan surjektif hanya dari injektif; pemetaan R→R contoh x↦e^x injektif tetapi tidak surjektif. Untuk isometri seluruh Euclidean space, surjektivitas benar namun membutuhkan pembuktian. Bab 10.2 B akan membuktikan melalui karakterisasi, bukan asumsi diam-diam.
@@ -47797,7 +49172,11 @@ Garis melalui P,Q terdiri atas [P,Q], sinar dari P menjauhi Q, dan sinar dari Q 
 Bila M=P+t(Q−P) dengan real t, rasio jarak dan arah sinar/ruas memastikan F(M)=P'+t(Q'−P') untuk t apa pun. Ini bukan pernyataan semua fungsi affine; ini akibat langsung isometri dan garis. Dengan mengatur P=origin, F dilanjutkan pada seluruh bidang di bab berikut.
 
 Untuk dua sinar dari B melalui A,C, keduanya nonzero, dot product dapat dihitung dari tiga jarak:
-$$(A-B)\cdot(C-B)=\frac{d(A,B)^2+d(C,B)^2-d(A,C)^2}{2}.$$
+
+```math
+(A-B)\cdot(C-B)=\frac{d(A,B)^2+d(C,B)^2-d(A,C)^2}{2}.
+```
+
 Jika isometri, pembilang dan norma kedua sisi tetap; rasio cosinus sudut tetap. Pada setengah lingkaran atas unit, tiap absis x menentukan ordinat unik y=√(1−x²), sehingga dua titik arah berbeda untuk θ∈[0,180°] tidak dapat mempunyai x yang sama; cosinus injektif di interval tersebut. Maka ukuran sudut sama. Untuk sudut siku, cukup dot0 atau converse Pythagoras dari tiga kuadrat jarak. Citra sinar telah pasti. Orientasi tanda sudut rotasi tidak selalu tetap karena refleksi dapat membalik.
 
 Garis paralel L,K yang berbeda tidak bersilangan. Andaikan F(L),F(K) berpotongan di X. Karena definisi image, X=F(P)=F(Q) untuk P∈L,Q∈K. Injektivitas memberi P=Q, kontradiksi. Citra keduanya garis, sehingga paralel; jika asli berimpit maka citra berimpit. Perpendicular: pilih titik potong B, A∈L,C∈K berbeda B. d(A,C)²=d(A,B)²+d(B,C)²; jarak citra sama, converse Pythagoras membuat sudut citra siku. Maka dua pasangan sisi rectangle tetap paralel dan empat sudut tetap siku; panjang sisi tetap, luas panjang×lebar sama. Untuk region rectangle, tunjukkan interior via ruas yang menghubungkan sisi berhadapan; hasil mencakup rectangle penuh. Triangle juga dipetakan ke triangle sebagai union ruas dari satu vertex ke sisi opposite, area sama melalui tinggi dan alas.
@@ -47831,9 +49210,17 @@ Aplikasi:
 ##### 5. Komposisi, urutan, identitas, asosiatif
 
 Dua pemetaan F,G dapat dikomposisikan jika output G berada dalam domain F. Di sini semua bidang→bidang. Definisi
-$$(F\circ G)(P)=F(G(P)).$$
+
+```math
+(F\circ G)(P)=F(G(P)).
+```
+
 G dikerjakan lebih dulu. Ini posisi penulisan fungsi bersarang, bukan pilihan "kiri ke kanan". Eksperimen: R refleksi y-axis, G rotasi +90° sekitar origin. P=(3,1): R(P)=(−3,1), G(R(P))=(−1,−3). Tetapi G(P)=(−1,3), R(G(P))=(1,3). Jadi G∘R≠R∘G. Keduanya mewarisi isometri: untuk tiap P,Q,
-$$d(F(G(P)),F(G(Q)))=d(G(P),G(Q))=d(P,Q).$$
+
+```math
+d(F(G(P)),F(G(Q)))=d(G(P),G(Q))=d(P,Q).
+```
+
 Sangat penting: ketertutupan komposisi isometri tidak menyiratkan komutatif.
 
 ![Urutan pemetaan dan hasil berbeda](books/basic-math/geometry/assets/isometry-composition.svg)
@@ -47859,13 +49246,21 @@ Contoh komposisi rotasi dan refleksi: pada sumbu H(x,y)=(x,−y), V(x,y)=(−x,y
 F^0=I, F^1=F, F^2=F∘F, F^n komposisi n kali untuk n natural. Hukum F^m∘F^n=F^{m+n} untuk m,n≥0 mengikuti penggabungan urutan n+m. Bukan perkalian nilai koordinat! Contoh T_v^3(P)=P+3v, bukan (P+v)^3. Jika G rotasi 90°, G^k=rotasi 90k°, urutan G,G²,G³,I berulang. Orde (order, Latin *ordo*, urutan) adalah bilangan bulat positif terkecil k dengan F^k=I jika ada. Refleksi garis/pusat nonidentity orde2. Rotasi 90° orde4, 60° orde6, 45° orde8, 30° orde12, 15° orde24. Untuk sudut θ/360 rasional a/b bentuk tereduksi, orde b; jika θ/360 irasional tidak ada orde hingga (kθ/360 integer bertentangan irasional). Translasi v≠0 tidak memiliki orde hingga sebab nv=0 tidak mungkin n positif. Identitas orde 1.
 
 Invers F^{-1} dari F memenuhi F^{-1}∘F=F∘F^{-1}=I. Diperlukan dua sisi. Untuk pemetaan umum, proyeksi dan konstan tidak memiliki invers karena tidak injektif; jika inverse ada, F(P)=F(Q) ⇒ terapkan inverse memberi P=Q; setiap Y=F(F^{-1}(Y)) ⇒ surjektif. Sebaliknya jika F injektif dan surjektif, definisikan F^{-1}(Y) sebagai satu-satunya X dengan F(X)=Y; persamaan dua sisi langsung. Jika F isometri dan inverse ada, inverse juga isometri:
-$$d(F^{-1}(Y),F^{-1}(Z))=d(F(F^{-1}(Y)),F(F^{-1}(Z)))=d(Y,Z).$$
+
+```math
+d(F^{-1}(Y),F^{-1}(Z))=d(F(F^{-1}(Y)),F(F^{-1}(Z)))=d(Y,Z).
+```
+
 Bab ini belum memakai klaim bahwa semua isometri bidang inversibel tanpa bukti; bab berikut menunjukkan itu.
 
 Uniqueness: jika U,V dua inverse F, U=U∘I=U∘(F∘V)=(U∘F)∘V=I∘V=V. Relasi Y=F(X) iff X=F^{-1}(Y). "Prapeta" bisa himpunan lebih dari satu input untuk fungsi umum; inverse image titik dari isometri invertibel tepat satu titik. 
 
 Contoh inverse: R_L^{-1}=R_L, S_C^{-1}=S_C, G_{C,θ}^{-1}=G_{C,−θ}, T_v^{-1}=T_{−v}, T_AB^{-1}=T_BA. Untuk F,G invertibel,
-$$(F\circ G)^{-1}=G^{-1}\circ F^{-1}.$$
+
+```math
+(F\circ G)^{-1}=G^{-1}\circ F^{-1}.
+```
+
 Cek kedua komposisi F∘G∘G^{-1}∘F^{-1}=I dan G^{-1}∘F^{-1}∘F∘G=I. Dengan 3 atau n fungsi, urutan semua dibalik. Khusus F=R1∘R2∘R3, F^{-1}=R3∘R2∘R1. 
 
 Definisikan F^{−k}=(F^{-1})^k untuk k>0. Hukum F^m∘F^n=F^{m+n} untuk integer semua tanda: jika tanda sama, gabungkan iterasi F atau inverse; jika berbeda, setiap pasangan F∘F^{-1}=I menghapus satu iterasi dari masing-masing. Sisa adalah jumlah bertanda; jika m+n=0, I. Tidak memakai komutatif global; F dan inverse memang saling membatalkan kedua arah. Contoh G_90^{-5}=G_{−450}=G_270, T_{(2,−1)}^{-3} adalah T_{(−6,3)}. 
@@ -47885,18 +49280,24 @@ Uji T=T^{-1}: T_{v}=T_{−v} ⇒ v=−v ⇒ v=0, harus identitas. Untuk rotasi G
 Bagian ini menyiapkan aljabar simetri R1 hlm.158–162. Operasi dalam tabel bukan kali panjang. Entri baris A, kolom B berarti A∘B, yaitu B dikerjakan dahulu. Kita ingin menghitung semua isometri simetri suatu poligon beraturan, bukan mengira semua isometri bidang mempertahankan poligonnya.
 
 Label vertex regular n-gon dengan i=0,1,…,n−1 berurutan CCW. Itulah notasi indeks (sumber memakai 1 sampai n; penomoran tidak mengubah komposisi). G=rotasi 360/n derajat, sehingga G(i)=i+1 mod n. S=refleksi pada garis melalui pusat dan vertex 0, sehingga S(i)=−i mod n. Untuk n ganjil, vertex 0 terletak di sumbu vertikal agar S=V. Untuk n genap, vertex 0 dapat terletak pada sumbu horizontal agar S=H. Maka
-$$G^n=I,\quad S^2=I,\quad SG^k(i)=-(i+k)\pmod n.$$
+
+```math
+G^n=I,\quad S^2=I,\quad SG^k(i)=-(i+k)\pmod n.
+```
+
 Coba S G S(i)=−(−i+1)=i−1, sehingga SGS=G^{-1}; argumen kesetaraan: kedua isometri sama pada setiap vertex, lebih dari tiga noncollinear. Akibat SG^k=G^{-k}S; inilah cara mengganti posisi refleksi tanpa menganggap komutatif (k=1: G dan S biasanya tidak komutatif).
     
 Semua komposisi di tabel dapat disederhanakan ke G^k atau SG^k (k=0,…,n−1), karena dua S membatalkan, G powers ditambahkan, dan SGS=G^{-1}. Rumus baris×kolom:
-$$
+
+```math
 \begin{aligned}
 G^aG^b&=G^{a+b},\\
 G^a(SG^b)&=SG^{b-a},\\
 (SG^a)G^b&=SG^{a+b},\\
 (SG^a)(SG^b)&=G^{b-a}.
 \end{aligned}
-$$
+```
+
 Semua eksponen direduksi modulo n. Contoh n=5: (SG^4)G^3=SG^7=SG²; G^4(SG²)=SG^{-2}=SG³. (SG³)(SG¹)=G^{−2}=G³. Invers setiap SG^k ialah dirinya, karena kuadrat I. Invers G^k=G^{n-k} untuk k bukan nol. Himpunan 2n aksi berbeda untuk n≥3 karena G^k menggeser urutan label dan SG^k membalik; jika keduanya sama untuk seluruh label, i+u=−i−v untuk semua i ⇒2≡0 mod n, mustahil n≥3. Setiap aksi simetri isometri poligon harus mengirim vertex ke vertex, tetangga vertex 0 ke salah satu dua tetangga vertex citra. Ini paling banyak 2n kemungkinan, dan yang terdaftar semuanya memenuhi, maka lengkap. Dalam argumen terakhir, isometri mempertahankan boundary dan jarak, dan vertex mesti dikenali sebagai titik dengan perubahan arah di boundary; dari tiga vertex yang berurutan/constraint tetangga, seluruh urutan ditentukan. Tidak mengklaim semua isometri bidang hanya 2n.
 
 Untuk bujur sangkar pusat O, H refleksi horizontal, V vertikal. H,V commute dan HV=G² (rotasi180). Subgrup empat elemen:
@@ -48570,7 +49971,11 @@ R1 membangun alternatif berikut, dan soal akhir R8 juga memintanya.
 Jika F menetapkan O, pilih P≠O. Karena d(O,F(P))=d(O,P), ada rotasi G pusat O yang membawa P→F(P). Jika F(P)=P, gunakan G=I. Maka H=G^{-1}∘F menetapkan O,P, sehingga menurut Lemma5 H=I atau R_L_OP. Jadi F=G atau F=G∘R. Ini membuktikan kasus fixed point setidaknya satu, tanpa asumsi F inversibel.
 
 Jika F tidak diketahui mempunyai fixed point, pilih O sembarang, O'=F(O); translasi T_v dengan v=O'−O membawa O→O'. H=T_v^{-1}∘F menetapkan O, sebab T_v^{-1}(F(O))=O. H=G atau G∘R menurut kasus pertama. Maka
-$$F=T_v\circ G \quad\text{atau}\quad F=T_v\circ G\circ R.$$
+
+```math
+F=T_v\circ G \quad\text{atau}\quad F=T_v\circ G\circ R.
+```
+
 Jika G atau T_v identity, bentuk lebih singkat; refleksi murni adalah kasus G=I,T=I, rotasi murni kasus T=I, translation murni G=I, identity keduanya I. Bentuk R1 §6.5 (T, G, T∘G, T∘G∘R) tidak mengklaim semua parameterisasi unik atau bahwa T∘G selalu tidak punya fixed point; parameter dapat redundan. Pilih O=origin untuk koordinat.
 
 Aplikasi numeric: F(x,y)=(−y+4,x−2) dari formula sudah jelas T_{(4,−2)}∘G_{90}. Jika ingin fixed point, selesaikan x=−y+4,y=x−2 ⇒ x=3,y=1. Jadi F adalah rotasi 90° tentang (3,1), karena substitusi pusat C memberi F(P)=C+G_{90}(P−C). Meskipun ditulis translasi sesudah rotasi, hasilnya bukan translasi murni. Contoh F(x,y)=(x+3,−y+4)=T_{(3,4)}∘R_x. Fixed equations x=x+3 tidak mungkin; komponen normal (+4) menggeser sumbu refleksi ke y=2, komponen sejajar (+3) memberi glide. Jadi F=T_{(3,0)}∘R_{y=2}. Ini bukan rotasi ataupun refleksi tunggal.
@@ -48578,12 +49983,20 @@ Aplikasi numeric: F(x,y)=(−y+4,x−2) dari formula sudah jelas T_{(4,−2)}∘
 ##### 4. Dua refleksi, rotasi, translasi dan glide reflection
 
 Ini pendalaman dari teorema klasifikasi. Dua garis L,K berpotongan di C. Definisikan sudut berarah α dari L ke K, modulo180° (garis tak berorientasi memiliki dua arah opposite). Dalam koordinat polar relatif C, arah θ dipantulkan ke 2ℓ−θ oleh refleksi pada garis bersudut ℓ, lalu pada K bersudut k menjadi 2k−(2ℓ−θ)=θ+2(k−ℓ). Radius tetap. Jadi
-$$R_K\circ R_L=G_{C,2\alpha}.$$
+
+```math
+R_K\circ R_L=G_{C,2\alpha}.
+```
+
 Urutan terbalik menghasilkan −2α. Untuk L=K, α=0 ⇒identity. Untuk perpendicular, 2α=180 mod360, refleksi pusat. Ini bukti dari definisi sudut arah, tidak bergantung gambar. 
 
 Jika L,K paralel, gunakan koordinat dengan normal unit N dan L:N·X=a, K:N·X=b. Refleksi R_L(X)=X−2(N·X−a)N. Komposisi:
 N·R_L(X)=2a−N·X, 
-$$R_K(R_L(X))=X+2(b-a)N.$$
+
+```math
+R_K(R_L(X))=X+2(b-a)N.
+```
+
 Translasi dua kali jarak signed antara garis, perpendicular. Contoh y=1 kemudian y=4 memberi T_{(0,6)}, urutan terbalik T_{(0,−6)}. Translasi setiap v bisa ditulis dua refleksi paralel dengan normal searah v dan selisih |v|/2 (v=0 ambil garis sama). Rotasi θ bisa ditulis dua refleksi garis berpotongan di pusat dengan sudut θ/2.
 
 ![Komposisi refleksi paralel dan berpotongan](books/basic-math/geometry/assets/reflection-products.svg)
@@ -48619,7 +50032,11 @@ Misal dua triangle noncollinear ABC dan XYZ dengan correspondence A↔X,B↔Y,C�
 ###### SSS
 
 AB=XY, AC=XZ, BC=YZ. Setelah align base, d(X,C')=d(X,Z) dan d(Y,C')=d(Y,Z). Jika C'≠Z, X,Y berada pada mediatriks C'Z sehingga mediatriks =XY. Maka R_XY(C')=Z. Jika C'=Z, tak perlu refleksi. Dengan komposisi T,G dan mungkin R, tiga vertex sesuai. Pelestarian ruas menjamin boundary tepat. Untuk triangle region, 
-$$\operatorname{Tri}(A,B,C)=\bigcup_{W\in[B,C]}[A,W].$$
+
+```math
+\operatorname{Tri}(A,B,C)=\bigcup_{W\in[B,C]}[A,W].
+```
+
 Karena F(B,C) mencakup seluruh target side dan F([A,W])=[F(A),F(W)], kedua inklusi langsung, jadi region kongruen. Ini tidak menggunakan SSS untuk membuktikan underlying mediatriks; bukti mediatriks berasal dari squared distance/converse Pythagoras.  
 
 ###### SAS
@@ -49053,9 +50470,17 @@ Target 20/25; bukti harus menyebut syarat, langkah, kesimpulan. Jika sebuah stat
 Derajat adalah pembagian satu putaran menjadi 360 bagian; nyaman historis dan ukur sudut, tetapi konstanta 360 bukan panjang alami pada lingkaran. Pada Bab 8.3 kita mendefinisikan π sebagai luas unit disk dan membuktikan keliling unit circle =2π, dan perubahan skala area r², panjang r. Radian memanfaatkan ukuran itu.
 
 Untuk sektor S dari unit disk D berpusat C, definisikan θ∈[0,2π] sebagai bilangan dengan
-$$\frac{\operatorname{area}(S)}{\operatorname{area}(D)}=\frac{\theta}{2\pi}.$$
+
+```math
+\frac{\operatorname{area}(S)}{\operatorname{area}(D)}=\frac{\theta}{2\pi}.
+```
+
 Karena area(D)=π, area(S)=θ/2. Definisi ini mengikuti R1 hlm.249–250. Dari hubungan rasio luas sektor dan busur pada Bab 8.3, 
-$$\frac{s}{2\pi}=\frac{\theta}{2\pi},\quad s=\theta$$
+
+```math
+\frac{s}{2\pi}=\frac{\theta}{2\pi},\quad s=\theta
+```
+
 untuk radius1. Jika radius r>0, panjang busur = rθ, area sektor = r²θ/2 untuk θ∈[0,2π]. Bentuk yang familiar θ=s/r. Jika θ berorientasi negatif, panjang fisik lintasan |rθ| untuk satu gerak tanpa berbalik; nilai θ signed bukan panjang negatif. Jika |θ|>2π, lintasan dapat memutar berulang, tetapi sektor sebagai himpunan dibatasi oleh satu lingkaran; rumus θr²/2 untuk total sweep menghitung multiplicity dan bukan lagi luas himpunan region sederhana. Sudut 1 radian menghadap busur sepanjang radius, kira-kira 57.2958°. Ini ukuran dari rasio dua panjang (dimensionless), bukan panjang satuan meter.
 
 ![Sektor unit dan panjang busur](books/basic-math/assets/radian-sector.svg)
@@ -49069,9 +50494,17 @@ R1 menyebut faktor 2 sebelum π sering membuat notasi sirkular lebih panjang. Be
 ##### 2. Dari arah ray ke sinus dan kosinus
 
 Diberikan ray dari origin O dengan arah sudut θ dari sumbu x positif. Pilih P=(a,b)≠O pada ray. r=√(a²+b²)>0. Definisikan
-$$\sin\theta=b/r,\quad \cos\theta=a/r.$$
+
+```math
+\sin\theta=b/r,\quad \cos\theta=a/r.
+```
+
 Independensi dari pemilihan titik: bila Q=cP pada ray yang sama dengan c>0, jarak normanya √(c²(a²+b²))=c r, sehingga b'/r'=cb/(cr)=b/r. Demikian cos. Jika c<0, arah ray lawan; pembatalan tanda bukan pembuktian yang sama, karena √(c²)=|c|. Jika c=0 origin, pembagian tidak sah. Dengan c=1/r, titik unit U=(a/r,b/r) tepat satu pada ray; sehingga 
-$$U_\theta=(\cos\theta,\sin\theta).$$
+
+```math
+U_\theta=(\cos\theta,\sin\theta).
+```
+
 Urutan ini penting: x adalah kosinus, y sinus. Definition unit circle mencakup semua arah tanpa mengasumsikan sisi segitiga selalu positif. Contoh P=(−3,4),r=5; cos=−3/5,sin=4/5, QII. P=(6,−8),r=10; cos3/5,sin−4/5,QIV.
 
 ![Unit circle dan tanda kuadran](books/basic-math/assets/trig-unit-circle.svg)
@@ -49091,11 +50524,19 @@ Urutan ini penting: x adalah kosinus, y sinus. Definition unit circle mencakup s
 Untuk sudut akut dalam triangle kanan, panjang hypotenuse r, adjacent a (kaki yang bersinggungan dengan sudut), opposite b (kaki di seberang). sin=b/r, cos=a/r. Ini **khusus rasio sisi positif** karena θ acute. Di QII-QIV, gunakan coordinate ray bertanda. "Adjacent" bukan dua sisi mana pun: hypotenuse juga menyentuh sudut, tetapi definisi adjacent memilih **kaki** non-hypotenuse. R1 p263 exercise9 secara tekstual menyebut angle antara dua legs, tetapi Fig.11-20 (diperiksa visual) menempatkan θ antara kaki a dan hypotenuse c; bila sudut legs satu sama lain, itu π/2 dan cos0, tidak sesuai data soal. Kita memakai figur yang benar, cosθ=a/c, sinθ=b/c.
 
 Fungsi real: untuk sembarang x, ambil w∈[0,2π) searah akhir x. Definisikan sin x=sin w, cos x=cos w. Maka periodik:
-$$\sin(x+2k\pi)=\sin x,\quad\cos(x+2k\pi)=\cos x$$
+
+```math
+\sin(x+2k\pi)=\sin x,\quad\cos(x+2k\pi)=\cos x
+```
+
 untuk k integer. "Function" kini input bilangan real dalam radian kecuali ditandai degree; sin(30) berarti 30 radian, bukan 30°. Kalkulator mesin mode DEG vs RAD harus diperiksa. 
 
 Identitas dasar:
-$$\sin^2x+\cos^2x=1.$$
+
+```math
+\sin^2x+\cos^2x=1.
+```
+
 Bukti: U=(cos x,sin x) pada unit circle, jadi x-coordinate²+y-coordinate²=1. Notasi sin²x=(sin x)² **bukan** sin(x²); sin 2x berarti sin(2x), berbeda dari 2 sin x. Misal x=π/2: sin(2x)=0,2sin x=2. Karena jumlah kuadrat1, |sin|,|cos|≤1; bila mengetahui satu nilai saja, yang lain ±√(1−known²), pilih tanda berdasarkan quadrant. Contoh sin x=3/5, x QII ⇒cos=−4/5; tanpa quadrant keduanya ± mungkin. sin x=1.2 mustahil real.
 
 ##### 3. Nilai istimewa dari segitiga, refleksi dan rotasi
@@ -49161,10 +50602,18 @@ Untuk menentukan semua tanda dan nilai multiples π/6 dan π/4, gambar ray refer
 ##### 4. Identitas perubahan sudut dari geometri
 
 Refleksi terhadap x-axis membawa U_x=(cos x,sin x) ke (cos x,−sin x), yaitu U_{−x}. Maka
-$$\cos(-x)=\cos x,\quad\sin(-x)=-\sin x.$$
+
+```math
+\cos(-x)=\cos x,\quad\sin(-x)=-\sin x.
+```
+
 Kosinus fungsi genap (even: f(−x)=f(x)), sinus fungsi ganjil (odd: f(−x)=−f(x)). Hubungan tersebut berlakusemua real x dari modulo dan refleksi, bukan hanya x acute. 
 Rotasi +π/2 memetakan (a,b)→(−b,a), sehingga U_{x+π/2}=(-sin x,cos x). Karena itu
-$$\sin(x+\pi/2)=\cos x,\quad \cos(x+\pi/2)=-\sin x.$$
+
+```math
+\sin(x+\pi/2)=\cos x,\quad \cos(x+\pi/2)=-\sin x.
+```
+
 Rotasi −π/2 memberi U_{x−π/2}=(sin x,−cos x), jadi cos(x−π/2)=sin x dan sin(x−π/2)=−cos x. Khusus x∈[0,π/2], sin(π/2−x)=cos x; secara identitas fungsi berlaku semua real (substitusi −x dan parity). Itulah makna "complementary sine". 
 Rotasi π: U_{x+π}=−U_x ⇒sin(x+π)=−sin x,cos(x+π)=−cos x. Refleksi y-axis: U_{π−x}=(-cos x,sin x), sin(π−x)=sin x,cos(π−x)=−cos x. Identitas ini diperoleh dari transformasi, bukan rumus penjumlahan umum yang belum dipelajari.
 
@@ -49179,7 +50628,11 @@ Model ascension vertikal: titik P di tanah, balloon naik tepat vertikal, observe
 Ukuran sudut dengan alat ukur dapat mengurangi kebutuhan mengukur jarak langsung; hasil tetap bergantung keakuratan pengukuran d dan θ serta asumsi level/geometri ideal.
 
 **Koordinat polar.** Titik Cartesian (x,y), r=√(x²+y²)≥0. Bila r>0, direction unit (x/r,y/r), pilih θ sehingga cosθ=x/r,sinθ=y/r. Maka
-$$x=r\cos\theta,\quad y=r\sin\theta.$$
+
+```math
+x=r\cos\theta,\quad y=r\sin\theta.
+```
+
 Bentuk inverse r=norm dan sudut dari direction. Selalu pilih θ lewat kedua tanda, bukan cos saja. Jika r=0, semua θ memberi (0,0); arah tidak unik, tidak boleh hitung x/r. Konvensi standar r≥0 dan 0≤θ<2π memberi unik bagi r>0; alternatif θ+2kπ sama titik. Sistem dengan radius signed mengizinkan (−r,θ)=(r,θ+π), tapi bukan konvensi r=norm. Cartesian berasal dari nama René Descartes (Latin Cartesius) dalam nomenklatur koordinat; sistem rectangular memakai axes perpendicular seperti di Bab 6.1.
 
 Contoh polar (4,−π/6) → (2√3,−2), QIV; (3,5π/4) →(−3√2/2,−3√2/2). Dari Cartesian (−3,3√3), r=6, cos=−1/2,sin=√3/2 ⇒θ=2π/3. Dari (−5,0), r=5,θ=π. Dari (√5,−√5), r=√10, θ=7π/4 atau −π/4. 
@@ -49667,7 +51120,11 @@ Target 20/25. Nyatakan domain, interval sudut, unit, exact radicals sebelum desi
 | Matriks | Latin *matrix*, induk/wadah. | Susunan bilangan menurut baris dan kolom; tindakan pada vektor kolom melalui dot product baris. |
 
 Dari unit circle, bila cos x≠0,
-$$\tan x=\frac{\sin x}{\cos x}.$$
+
+```math
+\tan x=\frac{\sin x}{\cos x}.
+```
+
 Bila ray melalui (a,b)≠O, sin=b/r dan cos=a/r, sehingga tan=b/a jika a≠0. Dalam triangle kanan acute, tan=opposite/adjacent: rasio dua kaki, bukan hypotenuse. Contoh ray (−3,4), tan=−4/3, meskipun radius5; ray parallel (6,−8) memberi sama karena ray opposite memiliki slope sama. Jika a=0, arah vertikal, tan tidak terdefinisi (b≠0). Null vector bukan ray. 
 
 Domain tan: R kecuali x=π/2+kπ, k∈Z. Karena cos nol persis titik tersebut dan sin ±1, tidak ada pembatalan. Tanda QI+, QII−, QIII+, QIV−; pada horizontal rays tan0=tanπ=0. Tan negative angle odd: tan(−x)=−tan x. Dari sin(x+π)=−sin x dan cos(x+π)=−cos x, quotient tetap, jadi period π. Ini period terkecil positive: tan T=tan0=0 memaksa T∈πZ. 
@@ -49682,12 +51139,24 @@ Nilai tan special:
 Jika tan=t real, sin=t cos, maka identitas sin²+cos²=1 ⇒(1+t²)cos²=1. Jadi **semua pasangan** $(\cos,\sin)=(\varepsilon/\sqrt{1+t^2},\varepsilon t/\sqrt{1+t^2})$, ε=±1 (kedua terkait tanda). Misalnya t=−3/2, cos=±2/√13, sin=∓3/√13. Tanda bukan dua pilihan independen. t=0, sin0, cos±1 (arah 0 atau π). Jika interval acute, cos positive. Bila hanya ingin θ∈(−π/2,π/2), tan memiliki satu solusi tiap t karena monotonic dan unbounded, inverse tan diperkenalkan secara konseptual, fungsi inverse terperinci di bab fungsi. 
 
 Fungsi reciprocal:
-$$\cot x=\frac{\cos x}{\sin x}\quad(\sin x\ne0),\qquad \sec x=\frac1{\cos x},\quad \csc x=\frac1{\sin x}.$$
+
+```math
+\cot x=\frac{\cos x}{\sin x}\quad(\sin x\ne0),\qquad \sec x=\frac1{\cos x},\quad \csc x=\frac1{\sin x}.
+```
+
 R1 hlm.270 mendefinisikan cot x=1/tan x. Definisi literal ini hanya berlaku ketika tan ada dan bukan nol, yakni sin≠0 **dan** cos≠0; formula cos/sin memperluas domain pada cos=0 (cot=0), definisi standar kotangen. Kita bedakan keduanya dengan jelas, bukan menyamakan pembagian oleh fungsi tak terdefinisi. 
 Domain kotangen/cosecant: x≠kπ. Domain secant: x≠π/2+kπ. Tan dan cot periodπ (cot(−x)=−cot x); sec dan csc period2π, sec even, csc odd. Csc tidak pernah 0, sec juga tidak. Range cot/tan seluruh real; sec/csc $(-\infty,-1]\cup[1,\infty)$, karena |sin|,|cos|≤1. Identitas:
-$$1+\tan^2x=\sec^2x$$
+
+```math
+1+\tan^2x=\sec^2x
+```
+
 dari bagi sin²+cos²=1 dengan cos² (cos≠0);
-$$1+\cot^2x=\csc^2x$$
+
+```math
+1+\cot^2x=\csc^2x
+```
+
 dari bagi dengan sin² (sin≠0). Tidak memperluas identitas algebra ke titik yang salah satu fungsi tidak terdefinisi; domain bersama penting.
 
 
@@ -49762,16 +51231,35 @@ Model balloon: d=240 m, tanθ=√3 pada θ=π/3, tinggi=240√3 m. Triangle deng
 
 **Pantulan biliar (model ideal R1 p271).** Kita bentuk rectangle width W=8, height H=12 (berbeda dari source 7×10), origin O=(0,0), B=(W,0), C=(W,H), P=(0,p) dengan p=7. Benda kecil bergerak dari P menuju kanan-bawah membuat sudut acute θ terhadap **vertikal ke bawah**, bukan horizontal. t=tanθ>0. Law of reflection: komponen normal terhadap dinding berubah tanda, tangential tetap (model tanpa spin, friction, radius). Tujuan menghitung jarak untuk urutan hit bottom Q→right M→top N. 
 Perpindahan awal mesti Δy=−p, Δx=p t. Maka Q=(p t,0). Syarat 0<pt<W agar Q berada dalam sisi bawah (bukan corner). d(O,Q)=pt; d(P,Q)=p√(1+t²); d(Q,B)=W−pt. Setelah pantul bottom, Δy positif dan ratio Δx/Δy=t. Sampai vertical wall x=W:
-$$M=(W,m),\quad m=\frac{W-pt}{t}=\frac Wt-p.$$
+
+```math
+M=(W,m),\quad m=\frac{W-pt}{t}=\frac Wt-p.
+```
+
 Syarat 0<m<H. d(B,M)=m; d(Q,M)=m√(1+t²)=(W−pt)√(1+t^{-2}); d(M,C)=H−m. Setelah pantul vertical wall, Δx negatif, Δy positif, mencapai top:
-$$N=(W-t(H-m), H)=(2W-t(H+p), H).$$
+
+```math
+N=(W-t(H-m), H)=(2W-t(H+p), H).
+```
+
 d(M,N)=(H−m)√(1+t²). Syarat 0<x_N<W dan urutan sebelumnya ⇒
-$$\frac{W}{H+p}<t<\min(W/p,\;2W/(H+p)).$$
+
+```math
+\frac{W}{H+p}<t<\min(W/p,\;2W/(H+p)).
+```
+
 Karena m>0 memberi t<W/p dan m<H memberi t>W/(H+p), x_N>0 memberi t<2W/(H+p), x_N<W ekuivalen t>W/(H+p). Jika equality, salah satu hit corner, model pantul corner perlu aturan tambahan. Untuk W=8,H=12,p=7, rentang 8/19<t<16/19 (W/p>16/19). 
 Contoh t=1/2: Q=(7/2,0), m=16−7=9, M=(8,9), N=(16−19/2,12)=(13/2,12). d(O,Q)=7/2, d(P,Q)=7√5/2, d(Q,B)=9/2, d(B,M)=9, d(Q,M)=9√5/2, d(M,C)=3, d(M,N)=3√5/2. Untuk θ=30° t=1/√3, periksa rentang, formula menghasilkan Qx=7/√3, m=8√3−7, N_x=16−19/√3, jarak masing-masing dari formula tersebut. 
 Jika diberikan s=sinθ, θ acute ⇒cosθ=√(1−s²), t=s/√(1−s²). Maka lima formula:
-$$d(O,Q)=\frac{ps}{\sqrt{1-s^2}},\quad d(P,Q)=\frac p{\sqrt{1-s^2}},\quad d(Q,B)=W-\frac{ps}{\sqrt{1-s^2}},$$
-$$d(B,M)=\frac{W\sqrt{1-s^2}}s-p,\quad d(Q,M)=\frac Ws-\frac p{\sqrt{1-s^2}}.$$
+
+```math
+d(O,Q)=\frac{ps}{\sqrt{1-s^2}},\quad d(P,Q)=\frac p{\sqrt{1-s^2}},\quad d(Q,B)=W-\frac{ps}{\sqrt{1-s^2}},
+```
+
+```math
+d(B,M)=\frac{W\sqrt{1-s^2}}s-p,\quad d(Q,M)=\frac Ws-\frac p{\sqrt{1-s^2}}.
+```
+
 Semua berlaku hanya 0<s<1 dan angular domain for intended sequence. Hubungan ini menyelesaikan keluarga source p271 tentang parameter tan dan sin, bukan sekadar plot. 
 
 ![Pantulan pada tiga sisi](books/basic-math/assets/billiard-trig.svg)
@@ -49781,49 +51269,106 @@ Semua berlaku hanya 0<s<1 dan angular domain for intended sequence. Hubungan ini
 Tujuan tidak hanya menghafal formula. Kita ingin memperoleh koordinat arah x+y dari arah x dan y, dengan operasi bilangan. R1 memberi pembuktian melalui dua coordinate systems dan squared distance. Gunakan unit circle dan isometri rotasi geometris yang telah dibuktikan (atau perubahan axes orthogonal yang mempertahankan jarak). Jangan menggunakan formula matriks rotasi trig yang sedang ingin dibuktikan, karena ia bergantung rumus penjumlahan.
 
 Ambil P=U_0=(1,0), Q=U_{A+B}=(cos(A+B),sin(A+B)). Dari squared Euclidean distance,
-$$d(P,Q)^2=(\cos(A+B)-1)^2+\sin^2(A+B)=2-2\cos(A+B).$$
+
+```math
+d(P,Q)^2=(\cos(A+B)-1)^2+\sin^2(A+B)=2-2\cos(A+B).
+```
+
 Sekarang ubah axes menjadi sumbu x' yang arah A dan sumbu y' yang arah A+π/2. Secara definisi radian dan angle orientation, relatif axes baru P berada pada sudut −A, Q pada sudut B; jarak tidak berubah (unit orthonormal axes; bisa dipahami memutar seluruh figur −A, tanpa menggunakan komponen matrix). Maka P'=(cos A,−sin A), Q'=(cos B,sin B). 
-$$d(P',Q')^2=(\cos B-\cos A)^2+(\sin B+\sin A)^2=2-2\cos A\cos B+2\sin A\sin B.$$
+
+```math
+d(P',Q')^2=(\cos B-\cos A)^2+(\sin B+\sin A)^2=2-2\cos A\cos B+2\sin A\sin B.
+```
+
 Kedua jarak sama, sehingga 
-$$\boxed{\cos(A+B)=\cos A\cos B-\sin A\sin B}.$$
+
+```math
+\boxed{\cos(A+B)=\cos A\cos B-\sin A\sin B}.
+```
+
 Untuk sine, gunakan sin(A+B)=cos(A+B−π/2). Terapkan formula cos sum dengan A dan B−π/2. Dari quarter-turn identities cos(B−π/2)=sin B, sin(B−π/2)=−cos B. Maka
-$$\boxed{\sin(A+B)=\sin A\cos B+\cos A\sin B}.$$
+
+```math
+\boxed{\sin(A+B)=\sin A\cos B+\cos A\sin B}.
+```
+
 Formula berlaku semua real A,B karena modulo, tidak hanya acute. Contoh A=π/3,B=π/4, jumlah7π/12=105°. sin=√3/2·√2/2+1/2·√2/2=(√6+√2)/4, cos=(√2−√6)/4 negative QII. 
 
 Difference formula dari ganti B→−B dengan parity:
-$$\sin(A-B)=\sin A\cos B-\cos A\sin B,\quad
-\cos(A-B)=\cos A\cos B+\sin A\sin B.$$
+
+```math
+\sin(A-B)=\sin A\cos B-\cos A\sin B,\quad
+\cos(A-B)=\cos A\cos B+\sin A\sin B.
+```
+
 Contoh sin(π/12)=sin(π/3−π/4)=(√6−√2)/4, cos(π/12)=(√6+√2)/4. Periksa masing-masing nonnegative (15° in QI), jumlah kuadrat1. 
 Formula tan addition (pengembangan): jika cos A,cos B≠0 dan 1−tan A tan B≠0,
-$$\tan(A+B)=\frac{\tan A+\tan B}{1-\tan A\tan B}.$$
+
+```math
+\tan(A+B)=\frac{\tan A+\tan B}{1-\tan A\tan B}.
+```
+
 Dari quotient dua rumus dan bagi numerator/denominator dengan cos A cos B. Syarat terakhir ekuivalen cos(A+B)≠0 under syarat awal. Jika cos A nol, formula quotient ini tidak berlaku meskipun tan(A+B) mungkin ada; gunakan rumus sin/cos asli, jangan memperluas secara simbolik. Misal tan(π/4+π/4) undefined (denominator0), sementara sin/cos formula valid. 
 
 ##### 5. Identitas double-angle, half-angle dan multiple angles
 
 Set A=B=x:
-$$\sin2x=2\sin x\cos x,\quad \cos2x=\cos^2 x-\sin^2 x.$$
+
+```math
+\sin2x=2\sin x\cos x,\quad \cos2x=\cos^2 x-\sin^2 x.
+```
+
 Dengan Pythagorean identity, cos2x=2cos²x−1=1−2sin²x. Isolasi kuadrat:
-$$\cos^2 x=\frac{1+\cos2x}{2},\quad \sin^2 x=\frac{1-\cos2x}{2}.$$
+
+```math
+\cos^2 x=\frac{1+\cos2x}{2},\quad \sin^2 x=\frac{1-\cos2x}{2}.
+```
+
 Ini empat formula SC6–SC9 R1. Semua untuk real x tanpa pembagi fungsi trig. Untuk half-angle ganti x→x/2:
-$$\cos(x/2)=\pm\sqrt{\frac{1+\cos x}{2}},\quad
-\sin(x/2)=\pm\sqrt{\frac{1-\cos x}{2}}.$$
+
+```math
+\cos(x/2)=\pm\sqrt{\frac{1+\cos x}{2}},\quad
+\sin(x/2)=\pm\sqrt{\frac{1-\cos x}{2}}.
+```
+
 Tanda harus sesuai interval half angle. Jika 0≤x≤π/2, x/2∈[0,π/4], kedua nonnegative. Jika −π/2≤x≤0, x/2∈[−π/4,0], cos positive dan sin nonpositive. Data cos x saja tidak menentukan sign keduanya untuk arbitrary real x, karena x dan x+2π mempunyai cos sama tetapi half angles differ π dan signs flip. 
 Contoh cos(π/8)=√((1+√2/2)/2)=√(2+√2)/2, sin(π/8)=√(2−√2)/2. Nilai positif sebab π/8 QI. Contoh x=−3π/4, cos x=−√2/2, x/2=−3π/8 QIV, sin half=−√(2+√2)/2, cos half=√(2−√2)/2. 
 Jika sin x=3/5 dan x acute, cos x=4/5, sin2x=24/25, cos2x=1−2·9/25=7/25. Jika sin x=3/5 tanpa quadrant, cos=±4/5, sin2x=±24/25, cos2x=7/25 tetap. **Catatan source R1 p276 exercise5:** meminta satu nilai sin2x dari sin x saja tetapi tidak mencetak interval; dua tanda harus dipertimbangkan, atau jika mengadopsi interval acute dari contoh sebelumnya, sebut asumsi. Exercise6 cos2x memang unik dari sin²x. 
 
 Multiple-angle derivasi: tulis s=sin x,c=cos x. 
-$$\sin3x=\sin(2x+x)=2sc\cdot c+(c^2-s^2)s=3sc^2-s^3=3s-4s^3.$$
+
+```math
+\sin3x=\sin(2x+x)=2sc\cdot c+(c^2-s^2)s=3sc^2-s^3=3s-4s^3.
+```
+
 Cos3x=(c²−s²)c−2sc·s=c³−3cs²=4c³−3c. 
-$$\sin4x=2\sin2x\cos2x=4sc(c^2-s^2).$$
-$$\sin5x=\sin(4x+x)=\sin4x\,c+\cos4x\,s.$$
+
+```math
+\sin4x=2\sin2x\cos2x=4sc(c^2-s^2).
+```
+
+```math
+\sin5x=\sin(4x+x)=\sin4x\,c+\cos4x\,s.
+```
+
 Dari cos4x=(c²−s²)²−(2sc)²=c⁴−6s²c²+s⁴, maka sin5x=5sc⁴−10s³c²+s⁵=16s⁵−20s³+5s. 
 Satu metode berulang:
 sin((n+1)x)=sin(nx)c+cos(nx)s dan cos((n+1)x)=cos(nx)c−sin(nx)s, dimulai n=1. Tidak perlu menghafal polinom panjang. Pastikan rumus hanya exponent pada nilai sin/cos, bukan pada angle.
 
 Product-to-sum untuk m,n integer (nyatanya berlaku semua real):
-$$\sin(mx)\sin(nx)=\frac{\cos((m-n)x)-\cos((m+n)x)}2,$$
-$$\sin(mx)\cos(nx)=\frac{\sin((m+n)x)+\sin((m-n)x)}2,$$
-$$\cos(mx)\cos(nx)=\frac{\cos((m+n)x)+\cos((m-n)x)}2.$$
+
+```math
+\sin(mx)\sin(nx)=\frac{\cos((m-n)x)-\cos((m+n)x)}2,
+```
+
+```math
+\sin(mx)\cos(nx)=\frac{\sin((m+n)x)+\sin((m-n)x)}2,
+```
+
+```math
+\cos(mx)\cos(nx)=\frac{\cos((m+n)x)+\cos((m-n)x)}2.
+```
+
 Bukti: expand cos sum/diff; kurangkan dua persamaan menghasilkan 2 sin·sin, jumlahkan memberi 2 cos·cos. Expand sin sum/diff; jumlah memberi 2 sin·cos. Tanda penting pada perbedaan. Sebaliknya dapat mengurai sum dua fungsi melalui ganti A=(u+v)/2, B=(u−v)/2, misal sin u+sin v=2sin((u+v)/2)cos((u−v)/2). Ini pengembangan yang akan membantu kalkulus integrasi, bukan komposisi musik.
 
 Optimisasi model matematis: panjang horizontal suatu aliran air ideal diberikan d(θ)=2K sinθ cosθ, K>0 tetap dan 0≤θ≤π/2. Gunakan sin2θ: d=K sin2θ≤K. Kesamaan jika 2θ=π/2, θ=π/4 (45°), karena 2θ∈[0,π]. Endpoint θ=0 atauπ/2 memberi d=0. Jika arah/level/nozzle berbeda atau efek tahanan lingkungan, model tidak otomatis berlaku. R1 memberi dua latihan serupa bentuk 2v²/g sinθ cosθ dan 2c sinθ cosθ; kita menganalisis **ekspresi fungsi** untuk v,g,c konstanta positif, bukan klaim akurasi dunia fisik. Batas maksimum masing-masing v²/g dan c diperoleh karena amplitude pengali. 
@@ -49831,20 +51376,24 @@ Optimisasi model matematis: panjang horizontal suatu aliran air ideal diberikan 
 ##### 6. Dari polar rotation ke matriks
 
 R1 Bab 11 §6 kini membuktikan formula coordinate rotation yang sebelumnya hanya preview Geometri. Jika P=(x,y) ditulis polar (r,θ), rotasi origin φ mengirim P' ke (r,θ+φ). Gunakan rumus penjumlahan:
-$$
+
+```math
 \begin{aligned}
 x'&=r\cos(\theta+\phi)=r\cos\theta\cos\phi-r\sin\theta\sin\phi\\
 &=x\cos\phi-y\sin\phi,\\
 y'&=r\sin(\theta+\phi)=r\sin\theta\cos\phi+r\cos\theta\sin\phi\\
 &=x\sin\phi+y\cos\phi.
 \end{aligned}
-$$
+```
+
 Kasus r=0 langsung P=P'=origin, sehingga berlaku semua titik. Notasi vektor kolom:
-$$
+
+```math
 R_\phi=\begin{pmatrix}\cos\phi&-\sin\phi\\\sin\phi&\cos\phi\end{pmatrix},\qquad
 R_\phi\begin{pmatrix}x\\y\end{pmatrix}
 =\begin{pmatrix}x'\\y'\end{pmatrix}.
-$$
+```
+
 Definisi multiplication matrix-vector 2×2: untuk M=((a,b),(c,d)), hasil (ax+by,cx+dy). Ini dot tiap baris dengan kolom, bukan operasi komponen satu-satu atau penjumlahan diagonal. Contoh M=((4,−2),(3,1)), P=(2,5), hasil (8−10,6+5)=(−2,11). Ukuran vektor column2×1 cocok karena matrix punya 2 kolom. 
 Kolom pertama R ialah image e1=(1,0), kolom kedua image e2=(0,1). Keduanya orthonormal (norm1 dan dot0). Dengan ekspansi (cx−sy)²+(sx+cy)²=x²+y², norm terpelihara. Bukti ini dapat digunakan **setelah** rumus addition sudah terbukti; jika memakai sebagai premis pembuktian addition, circular. Determinan c²+s²=1 sehingga orientasi tetap. 
 
@@ -50379,16 +51928,20 @@ Target 20/25. Periksa domain dan tanda; buktikan identitas, jangan sekadar tulis
 | Sumbu mayor/minor | Latin *major* (lebih besar), *minor* (lebih kecil). | Dua diameter tegak lurus elips sepanjang axes utama; semi-axis panjang setengah diameternya. |
 | Asimtot | Yunani *asymptōtos*, tidak berimpit. | Garis yang selisih jaraknya menuju nol pada bagian ekstrem kurva tertentu. |
 
-Untuk expression F(x,y) dan konstanta c, grafik adalah \(\{(x,y):F(x,y)=c\}\) di domain yang sah. Jika F berpenyebut x−2, domain mengeluarkan x=2; mengalikan equation dengan x−2 tidak memberi izin menambahkan titik terlarang. 
+Untuk expression F(x,y) dan konstanta c, grafik adalah $\{(x,y):F(x,y)=c\}$ di domain yang sah. Jika F berpenyebut x−2, domain mengeluarkan x=2; mengalikan equation dengan x−2 tidak memberi izin menambahkan titik terlarang. 
 Grafik equation bisa bukan grafik fungsi y=f(x): vertical line x=2, circle x²+y²=r², parabola sideways x=y² punya beberapa y bagi x tertentu. Itu bukan kegagalan grafik, hanya berbeda kategori. Untuk memverifikasi bentuk perlu dua arah: semua titik dari parameter memenuhi persamaan, dan setiap solusi dapat direpresentasikan pada bentuk yang diberikan. Plot sampel hanya pemeriksaan/ilustrasi, bukan bukti penuh.
 
 ##### 2. Garis: sintesis aljabar dan koordinat
 
 y=ax adalah {(x,ax)=x(1,a):x∈R}. Arah (1,a) nonzero, x semua real, maka garis melalui origin. Jika a>0, ketika bergerak ke kanan y bertambah (garis naik); jika a<0, y turun; a=0 horizontal. Untuk y=ax+b, ubah coordinate y'=y−b. Maka y'=ax; dalam coordinate asli image dari garis y=ax oleh T_(0,b), sehingga parallel (coincide jika b=0). Di y=−x, legs proyeksi horizontal/vertical sama panjang |x|, bukan kedua leg signed identik. 
 
-Slope \(m=(y_2-y_1)/(x_2-x_1)\) bila x2≠x1. Derivasi dari yi=mxi+b, kurangi. Jika order dibalik numerator dan denominator sama-sama berubah tanda, quotient tetap. Ini signed ratio, bukan sekadar panjang legs. Slope terkait tangent direction atan: vektor arah (1,m), jadi tanθ=m. Bentuk point-slope
-$$y-y_1=m(x-x_1)$$
-berlaku untuk semua x, termasuk x=x1. Bentuk quotient \((y-y_1)/(x-x_1)=m\) tidak mencakup anchor x=x1 kecuali dikembalikan ke cross-multiply form; jangan menghapus anchor dari line yang valid. Jika dua distinct points memiliki x sama, line vertical x=x1; slope tidak terdefinisi. Jika keduanya identik, tak cukup data line unik.
+Slope $m=(y_2-y_1)/(x_2-x_1)$ bila x2≠x1. Derivasi dari yi=mxi+b, kurangi. Jika order dibalik numerator dan denominator sama-sama berubah tanda, quotient tetap. Ini signed ratio, bukan sekadar panjang legs. Slope terkait tangent direction atan: vektor arah (1,m), jadi tanθ=m. Bentuk point-slope
+
+```math
+y-y_1=m(x-x_1)
+```
+
+berlaku untuk semua x, termasuk x=x1. Bentuk quotient $(y-y_1)/(x-x_1)=m$ tidak mencakup anchor x=x1 kecuali dikembalikan ke cross-multiply form; jangan menghapus anchor dari line yang valid. Jika dua distinct points memiliki x sama, line vertical x=x1; slope tidak terdefinisi. Jika keduanya identik, tak cukup data line unik.
 
 Contoh garis melalui (−2,5) dan (4,−1): m=−6/6=−1. Substitusi anchor y−5=−(x+2) ⇒y=−x+3. Uji (4,−1). Jika x=0, intercept y=3; jika y=0, x=3. Untuk line y=mx+b dan m=0, intercept x tidak ada jika b≠0, seluruh line coincide x-axis bila b=0. Axis y always intercept (0,b). Vertical x=c, intercept x=(c,0), y-intercept none if c≠0, seluruh line if c=0.
 
@@ -50399,9 +51952,17 @@ Parallel equality m1=m2; jika intercept berbeda, tiada solusi karena mx+b=mx+d m
 Contoh y=3x−2 dan y=−x+6: x=2,y=4. Contoh 2x−3y=1 dan x+y=4: dari x=4−y, 8−2y−3y=1 ⇒y=7/5,x=13/5. Uji kedua original equations. Jika 2x+4y=6 dan x+2y=3, sama line; jika second x+2y=4, parallel berbeda. 
    
 Line–circle: untuk circle pusat (h,k),r>0 dan line y=mx+b, substitusi
-$$(x-h)^2+(mx+b-k)^2=r^2.$$
+
+```math
+(x-h)^2+(mx+b-k)^2=r^2.
+```
+
 Expanded:
-$$(1+m^2)x^2+[-2h+2m(b-k)]x+h^2+(b-k)^2-r^2=0.$$
+
+```math
+(1+m^2)x^2+[-2h+2m(b-k)]x+h^2+(b-k)^2-r^2=0.
+```
+
 Leading coefficient >0. Jika discriminant Δ<0 tidak ada real points; Δ=0 satu (tangen); Δ>0 dua x distinct each yields y. Vertical line x=c substitusi (y−k)²=r²−(c−h)². 
 Contoh circle x²+y²=9, y=x+1 ⇒2x²+2x−8=0 ⇒x=(-1±√17)/2,y=(1±√17)/2 dengan tanda terkait. Circle radius2, line y=2 horizontal gives x=0 tangent. Line y=3 gives x²=−5, none. Untuk center (1,−2),r=3 dan line y=−2x+1, set X=x−1, Y=y+2; Y=−2X+1, X²+(−2X+1)²=9 ⇒5X²−4X−8=0, Δ176, X=(2±2√11)/5, x=1+X, y=−2x+1. Ini juga dapat diperoleh dari parametric intersection (9.2 B). 
    
@@ -50412,13 +51973,21 @@ Contoh circle x²+y²=9, y=x+1 ⇒2x²+2x−8=0 ⇒x=(-1±√17)/2,y=(1±√17)/
 Grafik y=x², x real, y≥0, minimum (0,0), symmetric through y-axis karena (−x)²=x². **Bukan** y>0 untuk semua x; y=0 pada x=0 (R1 p292 perlu dibatasi). Untuk x≥0, square naik; untuk x≤0, turun menuju0 (jika x meningkat dari -4 ke -1, x² turun). Tabel −3,−2,−1,0,1,2,3 memberi 9,4,1,0,1,4,9.
     
 Shift origin to (h,k), X=x−h,Y=y−k. Bentuk canonical Y=aX² dengan a≠0 berarti
-$$y=k+a(x-h)^2.$$
+
+```math
+y=k+a(x-h)^2.
+```
+
 Vertex (h,k), axis x=h; a>0 opens upward, range y≥k; a<0 opens downward, range y≤k. Semakin besar |a|, untuk fixed horizontal offset, |y−k| lebih besar (lebih curam/sempit relatif axes). a=0 adalah horizontal line y=k, bukan parabola. Menukar x,y menghasilkan sideways form x=h+a(y−k)², membuka kanan/kiri tergantung a, axis y=k. Tidak selalu fungsi y(x); untuk (x−h)/a≥0 ada ± roots. 
     
 Contoh y=−3(x+2)²+5, vertex (−2,5), symmetric vertical axis x=−2, opens down, points x=−3,−1 yield y=2. Input x=−2 minimum? bukan, maximum 5. Contoh x=1+2(y+3)², vertex (1,−3), opens right, axis y=−3, points y=−4/−2 give x=3. 
    
 Melengkapi kuadrat: y=Ax²+Bx+C, A≠0. Faktor A:
-$$y=A\left(x+\frac{B}{2A}\right)^2+C-\frac{B^2}{4A}.$$
+
+```math
+y=A\left(x+\frac{B}{2A}\right)^2+C-\frac{B^2}{4A}.
+```
+
 h=−B/(2A),k=C−B²/(4A). Misal 3y−2x²+8x−5=0 ⇒3y=2(x−2)²−8+5=2(x−2)²−3 ⇒y+1=(2/3)(x−2)². Vertex(2,−1). Untuk x−2y²+6y−4=0 ⇒x=2(y−3/2)²−9/2+4=2(y−3/2)²−1/2, vertex (−1/2,3/2), horizontal. 
    
 Circle completing square recap from 6.3: x²+y²+Dx+Ey+F=0 ⇒(x+D/2)²+(y+E/2)²=(D²+E²)/4−F. RHS>0 circle,=0 singleton,<0 empty. Exercises R1 §12.2 mix circle and parabola; identify type via squared terms, not guess from numbers. Example x²+y²+6x−4y−3=0 ⇒(x+3)²+(y−2)²=16; center(−3,2),r4. Example x²+y²−2y+2=0 ⇒x²+(y−1)²=−1: empty.
@@ -50427,60 +51996,96 @@ Intersection parabola–line for y=f(x) quadratic and y=mx+b: solve f(x)−mx−
 
 ###### Lokus fokus dan directrix (pendalaman)
 
-Untuk \(y=k+(x-h)^2/(4p)\), p≠0, focus (h,k+p), directrix y=k−p. Set X=x−h,Y=y−k. Ekuasi jarak squared ke focus dan line:
-$$X^2+(Y-p)^2=(Y+p)^2\iff X^2=4pY.$$
+Untuk $y=k+(x-h)^2/(4p)$, p≠0, focus (h,k+p), directrix y=k−p. Set X=x−h,Y=y−k. Ekuasi jarak squared ke focus dan line:
+
+```math
+X^2+(Y-p)^2=(Y+p)^2\iff X^2=4pY.
+```
+
 Kedua jarak nonnegative, square equality equivalent asli. Jadi lokus exactly parabola dengan a=1/(4p). Jika p<0, opens down. Sideways X=Y²/(4p) focus(h+p,k),directrix x=h−p. Contoh y=2x²: p=1/8, focus (0,1/8), directrix y=−1/8. Source p296 menyebut optical focus tanpa derivasi; kita tambahkan pembuktian jarak dan model di bawah.
 
-Model pantulan ideal: parabola horizontal Y²=4pX,p>0; parameter point P=(pt²,2pt), focus F=(p,0). Tangent direction D=(t,1) from algebraic tangent line \(X=pt²+t(Y-2pt)\) (substitusi yields \((Y-2pt)^2=0\) sebagai intersection tunggal), normal N=(1,−t). Ray incoming horizontal from positive x toward mirror has direction I=(−1,0). Reflect direction across tangent line \(I'=I-2(I\cdot N)/(N\cdot N)N\), giving \(I'=((1-t²)/(1+t²),-2t/(1+t²))\). F−P=p(1−t²,−2t)=p(1+t²)I', positive scalar. Maka outgoing ray menuju focus. Ini hukum ideal geometric reflection, tanpa wave/material optics; parabola mirror can focus rays parallel axis, not every incoming horizontal ray regardless direction/side. 
+Model pantulan ideal: parabola horizontal Y²=4pX,p>0; parameter point P=(pt²,2pt), focus F=(p,0). Tangent direction D=(t,1) from algebraic tangent line $X=pt^{2}+t(Y-2pt)$ (substitusi yields $(Y-2pt)^2=0$ sebagai intersection tunggal), normal N=(1,−t). Ray incoming horizontal from positive x toward mirror has direction I=(−1,0). Reflect direction across tangent line $I'=I-2(I\cdot N)/(N\cdot N)N$, giving $I'=((1-t^{2})/(1+t^{2}),-2t/(1+t^{2}))$. F−P=p(1−t²,−2t)=p(1+t²)I', positive scalar. Maka outgoing ray menuju focus. Ini hukum ideal geometric reflection, tanpa wave/material optics; parabola mirror can focus rays parallel axis, not every incoming horizontal ray regardless direction/side. 
    
 ![Parabola dan lokasi fokus](books/basic-math/assets/analytic-parabola.svg)
 
 ##### 4. Elips: mixed dilation dan persamaan kanonik
 
 Mixed stretch F_ab(x,y)=(ax,by), a,b>0. Unit circle x²+y²=1 gives image (u,v) satisfying
-$$\frac{u^2}{a^2}+\frac{v^2}{b^2}=1.$$
+
+```math
+\frac{u^2}{a^2}+\frac{v^2}{b^2}=1.
+```
+
 Converse: if (u,v) satisfies, choose x=u/a,y=v/b; then norm1 and F_ab(x,y)=(u,v). **Perbaikan cetak R1 p298:** pembuktian arah balik tercetak y=u/b (diverifikasi visual); benar y=v/b, karena v=by. Jika mengambil u/b, F_ab yields (u,u), salah kecuali u=v. Dua inklusi menjaga equality kurva. Jika a atau b=0, mixed image menjadi segment/point (bukan ellipse nondegenerate), karena inverse division by zero unavailable. Untuk a,b nonzero bertanda, shape uses absolute values, tetapi R1 memilih positive. 
    
 Translation center (h,k):
-$$\frac{(x-h)^2}{a^2}+\frac{(y-k)^2}{b^2}=1.$$
+
+```math
+\frac{(x-h)^2}{a^2}+\frac{(y-k)^2}{b^2}=1.
+```
+
 Extremities (h±a,k),(h,k±b), karena jika Y=0, X²/a²=1; jika X=0, Y²/b²=1. Dari sum nonnegative, |X|≤a,|Y|≤b; these extrema attained, center h,k is midpoint symmetry not point on boundary (sum0). If a=b circle radius a; if a>b major horizontal, if b>a major vertical. Full axis lengths2a,2b; denominator adalah kuadrat semi-axis, jangan membaca denom25 sebagai length25: a5. Parameter x=h+a cosθ,y=k+b sinθ; conversely normalize unit circle then choose θ, all points included.
 
-Contoh \(9(x+2)^2+4(y-1)^2=36\) ⇒\((x+2)^2/4+(y-1)^2/9=1\), center(−2,1), semi axes2,3; major vertical, endpoints (−4,1),(0,1),(−2,−2),(−2,4). Example \(16x²+25(y+1)²=1\), a=1/4,b=1/5, center(0,−1); axis lengths1/2,2/5. 
-If general \(Ax²+By²+Dx+Ey+F=0\) with A,B>0, complete squares separately; normalized RHS K>0 gives denominators K/A,K/B. K=0 singleton, K<0 empty. If A/B opposite signs hyperbola or pair lines; see later. 
+Contoh $9(x+2)^2+4(y-1)^2=36$ ⇒$(x+2)^2/4+(y-1)^2/9=1$, center(−2,1), semi axes2,3; major vertical, endpoints (−4,1),(0,1),(−2,−2),(−2,4). Example $16x^{2}+25(y+1)^{2}=1$, a=1/4,b=1/5, center(0,−1); axis lengths1/2,2/5. 
+If general $Ax^{2}+By^{2}+Dx+Ey+F=0$ with A,B>0, complete squares separately; normalized RHS K>0 gives denominators K/A,K/B. K=0 singleton, K<0 empty. If A/B opposite signs hyperbola or pair lines; see later. 
    
 Line intersection: y=mx+d, set X=x−h, Y=mX+(mh+d−k)=mX+e. Substitute
-$$(1/a^2+m^2/b^2)X^2+(2me/b^2)X+(e^2/b^2-1)=0.$$
+
+```math
+(1/a^2+m^2/b^2)X^2+(2me/b^2)X+(e^2/b^2-1)=0.
+```
+
 Use Δ classify and X→x=h+X,y=mx+d. Vertical line x=c yields 0/1/2 y depending normalized coordinate. Example ellipse x²/9+y²/4=1, line y=x. Then (1/9+1/4)x²=1 ⇒x²=36/13⇒x=y=±6/√13, same sign. Line x=3 yields y=0 tangent; line x=4 gives no solution. 
    
 Focus property (extension): if a>b, let c=√(a²−b²) and F±=(±c,0). For P=(a cosθ,b sinθ), 
-$$d(P,F_+)^2=(a\cos\theta-c)^2+b^2\sin^2\theta
-=a^2-2ac\cos\theta+c^2\cos^2\theta=(a-c\cos\theta)^2.$$
+
+```math
+d(P,F_+)^2=(a\cos\theta-c)^2+b^2\sin^2\theta
+=a^2-2ac\cos\theta+c^2\cos^2\theta=(a-c\cos\theta)^2.
+```
+
 Because a>c, sqrt= a−c cosθ. Other distance a+c cosθ. Sum=2a. Conversely if d_++d_-=2a, subtract squared distances to find d_-−d_+=2cx/a, hence d_+=a−cx/a, use squared equality d_+²=(a−cx/a)² and d_+²=(x−c)²+y². Equate and cancel −2cx: x²+c²+y²=a²+c²x²/a² ⇒ y²=(a²−c²)(1−x²/a²)=b²(1−x²/a²). Thus x²/a²+y²/b²=1 (for a>b>0; if c=0 circle). No sign ambiguity because distances known nonnegative. Translate/rotate if center/major axis different. 
    
 ![Elips dari mixed dilation](books/basic-math/assets/analytic-ellipse.svg)
 
 ##### 5. Hiperbola rectangular: reciprocal, domain dan asimtot
 
-Untuk \(xy=c\), c≠0, x dan y tidak boleh nol, sehingga ekuivalen y=c/x dengan domain x∈R\{0}. Jika c>0, sign x,y sama ⇒ branches QI,QIII. Jika c<0, signs opposite ⇒ QII,QIV. Fungsi odd: f(−x)=−f(x), symmetry origin. Karena xy symmetric under swap x,y, graph juga symmetric pada y=x; dengan central reflection, juga y=−x. Jika c=0, equation xy=0 berarti union axes x=0 atau y=0, bukan hyperbola nondegenerate, dan tidak ekuivalen y=0/x tanpa menjaga vertical branch. R1 menyatakan bentuk c number, kita tambahkan syarat yang perlu. 
+Untuk $xy=c$, c≠0, x dan y tidak boleh nol, sehingga ekuivalen y=c/x dengan domain x∈R\{0}. Jika c>0, sign x,y sama ⇒ branches QI,QIII. Jika c<0, signs opposite ⇒ QII,QIV. Fungsi odd: f(−x)=−f(x), symmetry origin. Karena xy symmetric under swap x,y, graph juga symmetric pada y=x; dengan central reflection, juga y=−x. Jika c=0, equation xy=0 berarti union axes x=0 atau y=0, bukan hyperbola nondegenerate, dan tidak ekuivalen y=0/x tanpa menjaga vertical branch. R1 menyatakan bentuk c number, kita tambahkan syarat yang perlu. 
 
 Behavior: c>0, pada x>0, jika x bertambah maka c/x berkurang; pada x<0, untuk x1<x2<0, 1/x1 >1/x2 (misal −4<−2 ⇒−1/4>−1/2), juga strictly decreasing. Pada c<0 kebalikannya increasing setiap branch. Dekat x=0 dari kanan, magnitude c/x arbitrarily large; dari kiri sign opposite. Saat x→±∞, y→0 karena |c|/|x|→0. Jadi asimtot vertical x=0, horizontal y=0. Tidak menyatakan curve menyentuh axis di x infinity yang bukan titik real; kedua axes tidak pernah dicapai untuk c≠0.
 
 Translation center (h,k):
-$$(x-h)(y-k)=c,\quad y=k+\frac{c}{x-h},\quad x\ne h.$$
+
+```math
+(x-h)(y-k)=c,\quad y=k+\frac{c}{x-h},\quad x\ne h.
+```
+
 Asymptotes x=h,y=k. Relative quadrants same sign properties. Center is intersection asymptotes, not on curve. Table example c=−6,h=2,k=−1: offsets X=−3,−2,−1,1,2,3; Y=c/X=2,3,6,−6,−3,−2; add center. Curve branches in relative II,IV. 
 General bilinear equation axy+bx+dy+e=0,a≠0:
-divide by a; \(xy+(b/a)x+(d/a)y=-e/a\).
+divide by a; $xy+(b/a)x+(d/a)y=-e/a$.
 Complete the rectangular product
-$$(x+d/a)(y+b/a)=bd/a^2-e/a.$$
-Thus h=−d/a,k=−b/a,c=bd/a²−e/a. Example \(2xy-6x+4y-10=0\): \((x+2)(y-3)=5-6=-1\). Center (−2,3), c negative, asymptotes x=−2,y=3. If c=0, pair lines. 
+
+```math
+(x+d/a)(y+b/a)=bd/a^2-e/a.
+```
+
+Thus h=−d/a,k=−b/a,c=bd/a²−e/a. Example $2xy-6x+4y-10=0$: $(x+2)(y-3)=5-6=-1$. Center (−2,3), c negative, asymptotes x=−2,y=3. If c=0, pair lines. 
    
-For rational form \(y=(ax+b)/(cx+d), c\ne0\), domain cx+d≠0; perform division:
-$$y=\frac a c+\frac{bc-ad}{c^2}\frac1{x+d/c}.$$
-Check expansion: a/c + [(bc−ad)/c²]/(x+d/c) = [a(cx+d)+(bc−ad)]/[c(cx+d)] = (ax+b)/(cx+d). Center h=−d/c,k=a/c, product constant C=(bc−ad)/c². If C=0, constant y=k with hole x=h, not entire line, because original rational excludes h. If C≠0, curve rectangular hyperbola. Example \(y=(3x+7)/(x-2)=3+13/(x-2)\); h=2,k=3,C=13. Another \(y=(-2x+1)/(x+4)=-2+9/(x+4)\), C=9. If denominator linear coefficient c=0 but d≠0, rational expression reduces line, not hyperbola. If c=d=0 undefined all inputs. 
+For rational form $y=(ax+b)/(cx+d), c\ne0$, domain cx+d≠0; perform division:
+
+```math
+y=\frac a c+\frac{bc-ad}{c^2}\frac1{x+d/c}.
+```
+
+Check expansion: a/c + [(bc−ad)/c²]/(x+d/c) = [a(cx+d)+(bc−ad)]/[c(cx+d)] = (ax+b)/(cx+d). Center h=−d/c,k=a/c, product constant C=(bc−ad)/c². If C=0, constant y=k with hole x=h, not entire line, because original rational excludes h. If C≠0, curve rectangular hyperbola. Example $y=(3x+7)/(x-2)=3+13/(x-2)$; h=2,k=3,C=13. Another $y=(-2x+1)/(x+4)=-2+9/(x+4)$, C=9. If denominator linear coefficient c=0 but d≠0, rational expression reduces line, not hyperbola. If c=d=0 undefined all inputs. 
    
 Line intersection with y=mx+b:
-$$(x-h)(mx+b-k)=c.$$
-Set X=x−h, e=mh+b−k: \(mX²+eX-c=0\). If m≠0, quadratic classify Δ=e²+4mc; since c≠0, root X=0 impossible. If m=0, equation eX=c: when e≠0 unique X, when e=0 no solution (horizontal asymptote). Vertical x=r similarly one point if r≠h, none if r=h. Example \((x-1)(y+2)=3,y=x+1\), X=x−1,Y=x+3=X+4; X²+4X−3=0 ⇒X=−2±√7, x=−1±√7, y=±√7, same sign. Example y=1/x with line y=−x gives x²=−1 no real. Line y=−x+2 gives x²−2x+1=0 tangent (1,1). 
+
+```math
+(x-h)(mx+b-k)=c.
+```
+
+Set X=x−h, e=mh+b−k: $mX^{2}+eX-c=0$. If m≠0, quadratic classify Δ=e²+4mc; since c≠0, root X=0 impossible. If m=0, equation eX=c: when e≠0 unique X, when e=0 no solution (horizontal asymptote). Vertical x=r similarly one point if r≠h, none if r=h. Example $(x-1)(y+2)=3,y=x+1$, X=x−1,Y=x+3=X+4; X²+4X−3=0 ⇒X=−2±√7, x=−1±√7, y=±√7, same sign. Example y=1/x with line y=−x gives x²=−1 no real. Line y=−x+2 gives x²−2x+1=0 tangent (1,1). 
    
 Physical illustrative inverse relationship in R1 p303: magnitude scales like k/x on positive distance axis. Distance is nonnegative; if referring to both sides of origin x coordinate real but x≠0, distance is |x|, hence magnitude f=k/|x| for k>0, not negative force magnitude on left. A signed component with direction can instead be k/x for repulsive along x-axis (positive for x>0, negative for x<0). This distinction model quantity versus signed coordinate avoids interpreting a negative number as negative magnitude. No claim this inverse-distance physical law universally holds; source assumes a particular hypothetical model. 
    
@@ -50489,21 +52094,33 @@ Physical illustrative inverse relationship in R1 p303: magnitude scales like k/x
 ##### 6. Rotasi hiperbola, selisih kuadrat, dan dilatasi
 
 Ambil H={(x,y):xy=c}, c≠0. Rotasi CCW π/4 around origin:
-$$u=(x-y)/\sqrt2,\qquad v=(x+y)/\sqrt2.$$
-Then \(v²-u²=((x+y)²-(x-y)²)/2=2xy=2c\). This gives inclusion image⊆{v²−u²=2c}. Converse: given (u,v) satisfying v²−u²=2c, inverse rotation θ=−π/4 gives \(x=(u+v)/\sqrt2,\ y=(v-u)/\sqrt2\); then xy=(v²−u²)/2=c. Substitution into forward matrix returns (u,v) exactly. Hence equality, not just one inclusion. 
+
+```math
+u=(x-y)/\sqrt2,\qquad v=(x+y)/\sqrt2.
+```
+
+Then $v^{2}-u^{2}=((x+y)^{2}-(x-y)^{2})/2=2xy=2c$. This gives inclusion image⊆{v²−u²=2c}. Converse: given (u,v) satisfying v²−u²=2c, inverse rotation θ=−π/4 gives $x=(u+v)/\sqrt2,\ y=(v-u)/\sqrt2$; then xy=(v²−u²)/2=c. Substitution into forward matrix returns (u,v) exactly. Hence equality, not just one inclusion. 
    
-Clockwise −π/4 gives u=(x+y)/√2,v=(−x+y)/√2, so \(u²-v²=2c\). Rotasi 3π/4 gives same orientation sign as −π/4 (anggular separation π gives central reflection, original hyperbola centrally symmetric); equation u²−v²=2c. Rotasi −3π/4 gives same as +π/4: v²−u²=2c. Check via sin/cos signs or central reflection. 
+Clockwise −π/4 gives u=(x+y)/√2,v=(−x+y)/√2, so $u^{2}-v^{2}=2c$. Rotasi 3π/4 gives same orientation sign as −π/4 (anggular separation π gives central reflection, original hyperbola centrally symmetric); equation u²−v²=2c. Rotasi −3π/4 gives same as +π/4: v²−u²=2c. Check via sin/cos signs or central reflection. 
    
-If c>0, CCW gives vertical branches v=±√(u²+2c), vertices (0,±√(2c)), no u-axis intersection. If c<0, rewrite u²−v²=−2c>0, horizontal branches u=±√(v²−2c), vertices (±√(-2c),0). Asymptotes after rotation are u=v, u=−v, because x-axis maps to u=v and y-axis maps to u=−v. Can also derive \(|\sqrt{u^2+K}-|u||=K/(\sqrt{u^2+K}+|u|)\to0\), proof actual gap. 
+If c>0, CCW gives vertical branches v=±√(u²+2c), vertices (0,±√(2c)), no u-axis intersection. If c<0, rewrite u²−v²=−2c>0, horizontal branches u=±√(v²−2c), vertices (±√(-2c),0). Asymptotes after rotation are u=v, u=−v, because x-axis maps to u=v and y-axis maps to u=−v. Can also derive $|\sqrt{u^2+K}-|u||=K/(\sqrt{u^2+K}+|u|)\to0$, proof actual gap. 
    
 Example xy=7→v²−u²=14 (CCW), vertical vertices ±√14; xy=−5→v²−u²=−10 ⇔u²−v²=10 horizontal ±√10. Clockwise rotate xy=−5→u²−v²=−10 ⇔v²−u²=10 vertical. This handles all signs. If c=0, rotated pair axes become pair lines u=±v, not hyperbola.
 
 Relation with uniform dilation r>0: if original xy=1, scaling coordinates (r x,r y) gives their product r²; conversely divide by r. Thus xy=c>0 is dilation by √c. For c<0 use xy=−1 then scale √|c|, or reflect one axis first. Rotation commutes with dilation about **same origin**:
-$$R_\theta(rP)=rR_\theta(P),$$
+
+```math
+R_\theta(rP)=rR_\theta(P),
+```
+
 because matrix action linear, factor r each component. Geometrically radius scaled and angle unchanged. If distinct centers, generally not commute. R1 theorem therefore rotating dilation r of xy=1 gives v²−u²=2r². To produce v²−u²=18, original xy=9; r=3. Factor2 is important. 
    
-General axis-aligned hyperbola canonical \((u-h)^2/a^2-(v-k)^2/b^2=1\) with a,b>0 horizontal; vertical swap. Mixed dilation of rectangular diagonal difference curve yields different slopes asymptotes \((v-k)=\pm(b/a)(u-h)\). For horizontal branches vertices(h±a,k), no v-axis intersection through center. Focus property (extra): c=√(a²+b²); foci(h±c,k); difference of distances **absolute value**=2a. Show for right branch relative X≥a, \(Y²=b²(X²/a²-1)\). Then
-$$d((X,Y),(c,0))^2=(cX/a-a)^2,\quad d((X,Y),(-c,0))^2=(cX/a+a)^2.$$
+General axis-aligned hyperbola canonical $(u-h)^2/a^2-(v-k)^2/b^2=1$ with a,b>0 horizontal; vertical swap. Mixed dilation of rectangular diagonal difference curve yields different slopes asymptotes $(v-k)=\pm(b/a)(u-h)$. For horizontal branches vertices(h±a,k), no v-axis intersection through center. Focus property (extra): c=√(a²+b²); foci(h±c,k); difference of distances **absolute value**=2a. Show for right branch relative X≥a, $Y^{2}=b^{2}(X^{2}/a^{2}-1)$. Then
+
+```math
+d((X,Y),(c,0))^2=(cX/a-a)^2,\quad d((X,Y),(-c,0))^2=(cX/a+a)^2.
+```
+
 Since cX/a≥c>a, distances positive expressions, difference2a. Left branch swaps. Conversely, on the branch where d_-−d_+=2a, the difference of squares is 4cX, so (d_-+d_+)·2a=4cX ⇒ sum=2cX/a. Thus d_+=cX/a−a. Squaring and expanding (X−c)²+Y²=(cX/a−a)² cancels −2cX: Y²=(c²/a²−1)X²+a²−c²=b²(X²/a²−1). Therefore X²/a²−Y²/b²=1; since sum is nonnegative, X≥a. Other branch swaps foci/sign X. No confuse c focus distance with reciprocal constant c; denote f when needed. 
    
 ![Rotated reciprocal hyperbolas](books/basic-math/assets/analytic-rotated-hyperbola.svg)
@@ -51103,7 +52720,11 @@ Dua fungsi sama bila domain sama (dan codomain yang disepakati) dan setiap input
 ##### 2. Operasi fungsi dan paritas
 
 Jika f,g:D→R, definisikan
-$$(f+g)(x)=f(x)+g(x),\ (fg)(x)=f(x)g(x),\ (-f)(x)=-f(x).$$
+
+```math
+(f+g)(x)=f(x)+g(x),\ (fg)(x)=f(x)g(x),\ (-f)(x)=-f(x).
+```
+
 Jika domain berbeda, pakai intersection D_f∩D_g; quotient f/g additionally require g(x)≠0. 
 Contoh f=x²,g=sin x: (f+g)(π)=π². (fg)(π)=0. Ini berbeda dari composition f∘g(π)=f(sinπ)=0, g∘f(π)=sin(π²) generally not0. Bab 14 membahas composition; jangan baca fg sebagai composition. (−f)(x) adalah −f(x), beda dari f(−x) (untuk f=x², −x² versus x²).
    
@@ -51116,18 +52737,26 @@ Fungsi genap apabila domain symmetric (x∈D ⇒−x∈D) dan f(−x)=f(x); grap
 Sin odd, cos even, tan odd on its domain, cot odd; sin², cos², tan² even on respective domains. Sum of two evens is even; sum of odds odd; mixed generally neither but can be even/odd if one zero. Product parity: odd·odd even (two minus cancel); even·odd odd; even·even even. Proof for each at −x. 
    
 Every real-valued function on symmetric D uniquely decomposes into even and odd:
-$$f_e(x)=\frac{f(x)+f(-x)}2,\quad f_o(x)=\frac{f(x)-f(-x)}2.$$
+
+```math
+f_e(x)=\frac{f(x)+f(-x)}2,\quad f_o(x)=\frac{f(x)-f(-x)}2.
+```
+
 At −x, f_e same, f_o changes sign; sum=f(x). Uniqueness: if f=e+o where e even,o odd, f(-x)=e(x)−o(x); sum/diff determines e,o. Example f(x)=3x³−2x²+x+4 has even part −2x²+4 and odd part3x³+x. For arbitrary non-symmetric D formula may call f(-x) undefined, do not apply.
 
 ##### 3. Polinomial sebagai fungsi: akar dan keunikan representasi
 
-A polynomial function f:R→R has expression \(f(x)=\sum_{k=0}^n a_k x^k\) with finite n≥0, coefficients real; term x^0=1 for constant polynomial convention even x=0. A formal polynomial and its function of real inputs can be distinguished conceptually; over R they correspond uniquely, as proved below. Polynomial f not identically zero can be written with leading coefficient a_n≠0; degree n. Missing powers coefficient0 (not absent from system of representation). Example f=−4x⁵+2x³−x−7 has coefficients [−4,0,2,0,−1,−7] descending. R1 p322 example polynomial has −7x³ but listed coefficient +7; signed coefficient must −7 (visual confirmed). Zero polynomial corresponds all coefficients0, has every real number root and no highest nonzero coefficient; degree undefined (sometimes −∞ convention in abstract algebra). Nonzero constant degree0 and no root. Root c if f(c)=0; one zero value not same as zero function. 
+A polynomial function f:R→R has expression $f(x)=\sum_{k=0}^n a_k x^k$ with finite n≥0, coefficients real; term x^0=1 for constant polynomial convention even x=0. A formal polynomial and its function of real inputs can be distinguished conceptually; over R they correspond uniquely, as proved below. Polynomial f not identically zero can be written with leading coefficient a_n≠0; degree n. Missing powers coefficient0 (not absent from system of representation). Example f=−4x⁵+2x³−x−7 has coefficients [−4,0,2,0,−1,−7] descending. R1 p322 example polynomial has −7x³ but listed coefficient +7; signed coefficient must −7 (visual confirmed). Zero polynomial corresponds all coefficients0, has every real number root and no highest nonzero coefficient; degree undefined (sometimes −∞ convention in abstract algebra). Nonzero constant degree0 and no root. Root c if f(c)=0; one zero value not same as zero function. 
    
 Quadratic roots formula from Bab 4.3: a≠0, discriminant Δ. Δ<0 no real roots, Δ=0 one distinct potentially repeated, Δ>0 two distinct. If roots c1,c2 real (including equal), factor a(x−c1)(x−c2). If Δ<0, irreducible into real linear factors (but not complex, later). Higher degree no general easy factoring; theorem Abel–Ruffini states general polynomial of degree≥5 cannot be solved **in radicals** by one universal formula, not that each quintic has no roots/formulas/numerical methods. Source p322 describes this result without proving; we record status historical theorem, not require proof here. 
 
 **Factor theorem using shifted powers (R1 proof).** For polynomial f of degree at most n and root c:
 write x=(x−c)+c. Expand each x^k=((x−c)+c)^k using repeated multiplication/distribution (binomial theorem generalized later); gives f(x)=b_0+b_1(x−c)+...+b_n(x−c)^n. At x=c all shifted powers k>0 vanish, hence b_0=f(c)=0. Factor:
-$$f(x)=(x-c)[b_1+b_2(x-c)+\dots+b_n(x-c)^{n-1}].$$
+
+```math
+f(x)=(x-c)[b_1+b_2(x-c)+\dots+b_n(x-c)^{n-1}].
+```
+
 Bracket polynomial g degree≤n−1. If f≠0, degree n≥1 and leading coefficient a_n nonzero, highest shifted power (x−c)^n comes only from a_n x^n and coefficient b_n=a_n, so g degree exactly n−1, leading coefficient a_n. Zero f can factor (x−c)*0 trivially, degree caveat. Converse if f=(x−c)g then f(c)=0, because 0 times g(c). Example f(x)=2x³−3x²−8x+12, c=2: f(2)=16−12−16+12=0, shift x=z+2: f=2(z³+6z²+12z+8)−3(z²+4z+4)−8z−16+12 =2z³+9z²+4z, factor z(2z²+9z+4) ⇒ (x−2)(2x²+x−6). Check by multiplication. 
    
 **Root bound.** Nonzero polynomial degree n has at most n distinct real roots. For n=0 constant nonzero no roots. For n≥1, if there is root c1, factor f=(x−c1)g degree n−1. If c2≠c1 also root, evaluate 0=(c2−c1)g(c2) ⇒g(c2)=0 because nonzero factor. Repeat for distinct roots. After at most n factors, remaining polynomial constant nonzero (leading coefficient unchanged). Any new root not among factors gives product nonzero. Thus at most n distinct. Repeated roots might permit multiplicity, e.g. x² has root0 with multiplicity2 but one distinct. This proof is iterative decreasing degree, can cast as induction later. It doesn't say all degree n polynomials attain n real roots; f=x²+1 none, g=(x²+1)x one, h=x⁴+1 none. 
@@ -51138,7 +52767,7 @@ deg(fg)=deg f+deg g for both nonzero: highest term a_n b_m x^{n+m} unique pair o
 
 Monic integer polynomial f(x)=x^n+a_{n-1}x^{n-1}+...+a_0. If integer c≠0 root, 0=f(c) implies a_0=−c(c^{n−1}+...+a_1) ⇒c divides constant term. c=0 root iff a_0=0; no finite divisor search on zero. General rational root theorem preview: p/q reduced and nonzero lead a_n, constant a0; cleared q^n, divisibility p|a0,q|a_n. No claim all candidates roots, evaluate. Example x³−2x²−5x+6 possible integer divisors ±1,±2,±3,±6; f(1)=0,f(−2)=0,f(3)=0; factor (x−1)(x+2)(x−3). 
    
-For n≥1, roots x^n−1: n odd only x=1 (strictly increasing odd power real); n even x=±1 (absolute value^n=1). x^n+1: n odd only −1; n even none. Geometric factor identity \(x^n-1=(x-1)(1+x+\cdots+x^{n-1})\) by telescoping multiplication, even x=1 (identity true, quotient separately undefined). For x^n+1 odd n, factor x+1 and alternating series; check by multiplying. If n=0, x^0−1 zero polynomial, x^0+1=2, different case. 
+For n≥1, roots x^n−1: n odd only x=1 (strictly increasing odd power real); n even x=±1 (absolute value^n=1). x^n+1: n odd only −1; n even none. Geometric factor identity $x^n-1=(x-1)(1+x+\cdots+x^{n-1})$ by telescoping multiplication, even x=1 (identity true, quotient separately undefined). For x^n+1 odd n, factor x+1 and alternating series; check by multiplying. If n=0, x^0−1 zero polynomial, x^0+1=2, different case. 
    
 ##### 4. Long division, remainder theorem, dan fungsi rasional
 
@@ -51152,9 +52781,9 @@ Worked source-family example original f=5x³−2x²+4x−7, g=x²+2. First 5x, p
    
 Remainder theorem: divide f by x−c ⇒ f=q(x)(x−c)+r, where deg r<1 ⇒ r constant or0. Evaluate at x=c ⇒r=f(c). Thus root iff remainder0 ⇒ factor theorem alternate. Example f=2x³+x−4 and c=−1 gives r=−7; divide by x+1, q=2x²−2x+3; verify (x+1)q−7=f. 
    
-For nonzero divisor polynomial, rational function f/g natural domain excludes roots of g. Division f=qg+r gives \(f/g=q+r/g\) only on original domain. If cancellation removes roots, simplified polynomial/quotient may have larger natural domain, but original remains excluded. Example (x²−4)/(x−2)=x+2 on x≠2, not same as x+2 all real. 
+For nonzero divisor polynomial, rational function f/g natural domain excludes roots of g. Division f=qg+r gives $f/g=q+r/g$ only on original domain. If cancellation removes roots, simplified polynomial/quotient may have larger natural domain, but original remains excluded. Example (x²−4)/(x−2)=x+2 on x≠2, not same as x+2 all real. 
    
-Common denominator method: R=f/g,S=u/v, domain g≠0,v≠0. Sum (fv+ug)/(gv). Can use polynomial LCD when factor common, but full product also valid; preserve restrictions. Example \(R=(x^2+1)/(x-3)\), S=(2x−1)/(x+2) ⇒ numerator (x²+1)(x+2)+(2x−1)(x−3)=x³+2x²+x+2+2x²−7x+3=x³+4x²−6x+5, denominator (x−3)(x+2), domain x≠3,−2. If denominators x²+1, no real exclusions; coefficients real, complex roots irrelevant to real domain. Mixed higher-degree numerator, x² denominator, nonmonic 3x+... all handled by same formula. 
+Common denominator method: R=f/g,S=u/v, domain g≠0,v≠0. Sum (fv+ug)/(gv). Can use polynomial LCD when factor common, but full product also valid; preserve restrictions. Example $R=(x^2+1)/(x-3)$, S=(2x−1)/(x+2) ⇒ numerator (x²+1)(x+2)+(2x−1)(x−3)=x³+2x²+x+2+2x²−7x+3=x³+4x²−6x+5, denominator (x−3)(x+2), domain x≠3,−2. If denominators x²+1, no real exclusions; coefficients real, complex roots irrelevant to real domain. Mixed higher-degree numerator, x² denominator, nonmonic 3x+... all handled by same formula. 
 
 ##### 5. Grafik fungsi dan sign chart
 
@@ -51685,10 +53314,14 @@ Target 20/25. Nyatakan domain dan codomain, prove with actual rules, verify qg+r
 | Waktu paruh | *Half-life*. | Interval yang membuat model amount berkurang menjadi setengah, jika rate fractional constant. |
 | Parameter | Yunani *para* dan *metron*, ukuran. | Konstanta yang memilih anggota keluarga fungsi, bukan selalu input bebas. |
 
-Dalam Bab 2.3 D, untuk a>0 dan x=m/n rasional (n>0), \(a^{m/n}=(\sqrt[n]{a})^m\) dengan akar positif dan inverse jika m negative. Tidak cukup menulis formula ini saat x irasional karena tidak ada pasangan integer m,n yang tepat. R1 secara jujur **mengasumsikan keberadaan** perluasan pangkat real a^x, dengan sifat EXP1–4, tanpa membuktikan analisis/kelengkapan real. Kita mengikuti status tersebut; calculus akan mengembangkan exp dari limit/series/integral. Jangan mendefinisikan a^π melalui sekadar decimal truncation tanpa membuktikan limit exists and independent approximation.
+Dalam Bab 2.3 D, untuk a>0 dan x=m/n rasional (n>0), $a^{m/n}=(\sqrt[n]{a})^m$ dengan akar positif dan inverse jika m negative. Tidak cukup menulis formula ini saat x irasional karena tidak ada pasangan integer m,n yang tepat. R1 secara jujur **mengasumsikan keberadaan** perluasan pangkat real a^x, dengan sifat EXP1–4, tanpa membuktikan analisis/kelengkapan real. Kita mengikuti status tersebut; calculus akan mengembangkan exp dari limit/series/integral. Jangan mendefinisikan a^π melalui sekadar decimal truncation tanpa membuktikan limit exists and independent approximation.
 
 Asumsi untuk setiap a,b>0 dan x,y real:
-$$a^{x+y}=a^x a^y,\quad (a^x)^y=a^{xy},\quad (ab)^x=a^x b^x,\quad a>1,\ x<y\Rightarrow a^x<a^y.$$
+
+```math
+a^{x+y}=a^x a^y,\quad (a^x)^y=a^{xy},\quad (ab)^x=a^x b^x,\quad a>1,\ x<y\Rightarrow a^x<a^y.
+```
+
 Nilai a^x positive (as part of exponential function extension). Dari a^0=a^{0+0}=(a^0)² dan a^0≠0 ⇒a^0=1. Lalu a^x a^{−x}=a^0=1⇒a^{−x}=1/a^x. Quotient a^x/a^y=a^{x−y}. 
    
 Jika a>1, x>0⇒a^x>1, x<0⇒0<a^x<1. Jika 0<a<1, b=1/a>1 dan a^x=b^{−x} dari power/product identities, sehingga x<y ⇒−x>−y⇒a^x>a^y: strictly decreasing, positive all. Jika a=1, exponent extension gives 1^x=1 (1^x=(1·1)^x=(1^x)^2 and positive), constant. a=0 tidak bisa mendefinisikan all real x karena negative powers; a<0 tidak real untuk arbitrary rational/irrational x. 
@@ -51702,7 +53335,11 @@ Sample a=3, x=−2,−1,−1/2,0,1/2,1,2 gives 1/9,1/3,1/√3,1,√3,3,9. a=1/3 
 ##### 2. Model exponential: unit waktu dan konstanta
 
 Jika quantity P(t) multiplied by fixed positive ratio r each interval τ>0, P(t+τ)=r P(t). For integer multiples nτ, P(nτ)=P(0)r^n (successive multiplication). Continuous extension model
-$$P(t)=C r^{t/\tau}$$
+
+```math
+P(t)=C r^{t/\tau}
+```
+
 if t real, C=P(0); this interpolation is additional modeling assumption, not implied by discrete data alone. For counting organisms, real-valued model approximates expectation/trend; counts physically integer, no claim exact fractional organism. 
    
 Contoh hypothetical inventory doubles every 4 days, C=75. P(t)=75·2^{t/4}; t=0 75,4 150,8 300,12 600. At t=2 model gives75√2, noninteger acceptable as modeled expectation. Triples every 30 years starting 20,000, formula 20000·3^{t/30}, after 60 years180000,90 years540000. Doubling every 5 min starting 2,000, model 2000·2^{t/5}, after 20 min32000. Note exponent t/τ dimensionless, if t minutes τ minutes, convert hours before substitution. 
@@ -51718,7 +53355,11 @@ A simple check: if C>0 and a>1, expected decreasing data require k<0 in exponent
 Pilih a>0,a≠1. For y>0 define x=log_a y iff a^x=y. Existence across all y positive assumed by R1 (range of exponential) and uniqueness from strict monotonicity (a>1 or a<1). Not defined real for y≤0, or base0/negative/1. Base1: output1 for every exponent, inverse not single-valued for y=1 and no output other y. 
    
 Example log_2 32=5 because 2^5=32, log_3(1/27)=−3, log_5√5=1/2, log_{1/2}8=−3, log_{1/2}(1/8)=3. log_a 1=0, log_a a=1. 
-$$a^{\log_a y}=y\ (y>0),\qquad\log_a(a^x)=x\ (x\in R).$$
+
+```math
+a^{\log_a y}=y\ (y>0),\qquad\log_a(a^x)=x\ (x\in R).
+```
+
 First formula requires y>0; second all real x. Do not use log_a(a x) as x; multiplication a·x not exponent. 
    
 Graph log inverse a^x: switch x,y, reflection on line y=x. Domain (0,∞), range R; passes (1,0),(a,1),(1/a,−1). Vertical asymptote x=0. For a>1 increasing strictly, a<1 decreasing. Example base3 table y inputs 1/9,1/3,1,3,9; outputs−2,−1,0,1,2. Graph axes draw only positive x; log approaches −∞ near0+ for a>1, +∞ for a<1. Log never crosses y-axis x=0. 
@@ -51726,26 +53367,38 @@ Graph log inverse a^x: switch x,y, reflection on line y=x. Domain (0,∞), range
 Proof LOG1: x,y>0, let u=log_a x,v=log_a y. Then xy=a^u a^v=a^{u+v}, so log_a(xy)=u+v by uniqueness.
 LOG2: log_a1=0 since a^0=1.
 LOG3: if a>1 and 0<x<y, suppose u≥v; exponential monotone implies x≥y, contradiction, so log x<log y. For 0<a<1 inequality reverses. 
-Quotient log_a(x/y)=log_a x−log_a y, since x/y=a^{u−v}; x,y positive. Power log_a(x^r)=r log_a x, x>0 and r real: x=a^u ⇒x^r=a^{ur}. If x<0 and power even yields positive, log(x²) may exist but 2log x undefined; use \(\log_a(x^2)=2\log_a|x|\) for x≠0. Do not claim log(x+y)=log x+log y. Counterexample base2, log2(2+2)=2, sum1+1=2 coincidentally same; choose x=y=1: log2 2=1 but sum0. Likewise log of a product of two negative numbers may exist (product positive) but splitting each log invalid. All identities preserve their domain. 
+Quotient log_a(x/y)=log_a x−log_a y, since x/y=a^{u−v}; x,y positive. Power log_a(x^r)=r log_a x, x>0 and r real: x=a^u ⇒x^r=a^{ur}. If x<0 and power even yields positive, log(x²) may exist but 2log x undefined; use $\log_a(x^2)=2\log_a|x|$ for x≠0. Do not claim log(x+y)=log x+log y. Counterexample base2, log2(2+2)=2, sum1+1=2 coincidentally same; choose x=y=1: log2 2=1 but sum0. Likewise log of a product of two negative numbers may exist (product positive) but splitting each log invalid. All identities preserve their domain. 
    
 Change of base with b>0,b≠1: let z=log_a y, so y=a^z. Apply log_b: log_b y=z log_b a. Denominator nonzero because a≠1. Therefore
-$$\log_a y=\frac{\log_b y}{\log_b a}.$$
-R1 uses symbol e for an arbitrary fixed base>1 when discussing formalism, and mentions there is one especially useful base in calculus. Modern standard \(e\approx2.71828\) Euler number, \(\ln=\log_e\) natural logarithm. R1 exercise p341 supposes base chosen so log2=0.6; that hypothetical base \(b=2^{1/0.6}=2^{5/3}\) is **not** standard Euler e. In that exercise, log denotes fixed hypothetical base b; e used as arbitrary letter. Use notation log_b to avoid confusion. E.g. if log_b2=0.6 then log_b(2^{3/5})=0.36, log_b(2^{5/2})=1.5, log_b(2^{1/6})=0.1, log_b8=1.8, log_b(1/2)=−0.6, log_b(1/16)=−2.4. If a arbitrary positive, log_b(a^x)=x log_b a by property power; valid even base a<1. Euler e definition and calculus reasons will be developed later; for now ln properties apply given same base assumptions.
+
+```math
+\log_a y=\frac{\log_b y}{\log_b a}.
+```
+
+R1 uses symbol e for an arbitrary fixed base>1 when discussing formalism, and mentions there is one especially useful base in calculus. Modern standard $e\approx2.71828$ Euler number, $\ln=\log_e$ natural logarithm. R1 exercise p341 supposes base chosen so log2=0.6; that hypothetical base $b=2^{1/0.6}=2^{5/3}$ is **not** standard Euler e. In that exercise, log denotes fixed hypothetical base b; e used as arbitrary letter. Use notation log_b to avoid confusion. E.g. if log_b2=0.6 then log_b(2^{3/5})=0.36, log_b(2^{5/2})=1.5, log_b(2^{1/6})=0.1, log_b8=1.8, log_b(1/2)=−0.6, log_b(1/16)=−2.4. If a arbitrary positive, log_b(a^x)=x log_b a by property power; valid even base a<1. Euler e definition and calculus reasons will be developed later; for now ln properties apply given same base assumptions.
 
 ##### 4. Solving equations and calibrating models
 
-If \(C a^{kt}=Y\) with C>0,Y>0,a>0≠1:
+If $C a^{kt}=Y$ with C>0,Y>0,a>0≠1:
 divide C, take log_a of positive quantity, kt=log_a(Y/C); if t unknown and k≠0,
-$$t=\frac{\log_a(Y/C)}k.$$
-If k unknown and t≠0, \(k=\log_a(Y/C)/t\). If k=0, model constant C; every t solution when Y=C, otherwise none. If t=0 in calibration, gives C only, cannot identify k. If Y≤0 and C>0, no solution in positive model. Check sign of t and physically allowed interval. 
+
+```math
+t=\frac{\log_a(Y/C)}k.
+```
+
+If k unknown and t≠0, $k=\log_a(Y/C)/t$. If k=0, model constant C; every t solution when Y=C, otherwise none. If t=0 in calibration, gives C only, cannot identify k. If Y≤0 and C>0, no solution in positive model. Check sign of t and physically allowed interval. 
    
 Example starting 120 units, observed 45 at t=2 hours, model C2^{kt}: k=(1/2)log_2(45/120)=(1/2)log_2(3/8)<0. If use natural exp C e^{kt}, then k=ln(3/8)/2 reciprocal hours. These are different numeric parameters but same family when base change (k_e=k_2 ln2). 
    
 Time to fraction f∈(0,1) of initial amount C under A(t)=Ce^{-kt},k>0: solve Ce^{-kt}=f C, cancel C because C≠0; −kt=ln f, t=−ln f/k. Half-life T=ln2/k, one-third time ln3/k. Example d(t)=C3^{-4t}: one-third ratio (1/3)=3^{-1}⇒t=1/4, no C dependence when C positive. If C=0, all amounts0 and time to fraction undefined as meaningful proportion; equation 0=0 all times. 
    
 If growth ratio over observation time τ>0 is R=P(τ)/C, with R>0, model general:
-$$P(t)=C e^{(\ln R/\tau)t}=C R^{t/\tau}.$$
-For target Y, \(t=\tau \ln(Y/C)/\ln R\) if R≠1. This ratio formula avoids computing k separately. 
+
+```math
+P(t)=C e^{(\ln R/\tau)t}=C R^{t/\tau}.
+```
+
+For target Y, $t=\tau \ln(Y/C)/\ln R$ if R≠1. This ratio formula avoids computing k separately. 
    
 **Worked model families (original):**
 - Count grows from 2,000 to 4,000 in 15 min, target 20,000: ratio R=2, t=15 ln10/ln2 ≈49.83 min. Check unit and monotonic. 
@@ -51758,7 +53411,7 @@ For target Y, \(t=\tau \ln(Y/C)/\ln R\) if R≠1. This ratio formula avoids comp
 - Initial amount unknown C, f(t)=Ce^{3t}, given f(2)=12 ⇒C=12e^{−6}. Positive remains. 
 - Given C3^{-2t}, one-half time log_3 2 /2, one-third time1/2. Exact logs acceptable. 
    
-In a log-linear representation, \(y=\ln P(t)\) ⇒ y=ln C+kt. Slope k from two positive observations, intercept ln C. Plot log of amount vs t, not amount vs log time (different model). Data fitting from two points fixes parameters but not proof that model valid at future times; need model assumptions and empirical verification. 
+In a log-linear representation, $y=\ln P(t)$ ⇒ y=ln C+kt. Slope k from two positive observations, intercept ln C. Plot log of amount vs t, not amount vs log time (different model). Data fitting from two points fixes parameters but not proof that model valid at future times; need model assumptions and empirical verification. 
    
 ![Model growth and decay with fixed ratios](books/basic-math/assets/exponential-models.svg)
 
@@ -52218,7 +53871,7 @@ Target 20/25; setiap model nyatakan unit, domain, ratio remaining vs loss, posit
 |---|---|---|
 | Pemetaan | Kiasan peta. | f:S→T, setiap x∈S memiliki tepat satu nilai f(x)∈T. |
 | Parametrisasi | Yunani para/metron. | Pemetaan parameter ke titik/objek; image adalah kurva atau region. |
-| Prapeta (*preimage*) | *Pre-* sebelum + image. | \(f^{-1}(B)=\{x∈S:f(x)∈B\}\) untuk subset target; tidak harus inverse map. |
+| Prapeta (*preimage*) | *Pre-* sebelum + image. | $f^{-1}(B)=\{x\in S:f(x)\in B\}$ untuk subset target; tidak harus inverse map. |
 | Bijeksi | Latin *bi*, dua + akar *jacere*, melempar. | Injektif sekaligus surjektif. |
 | Orbit | Latin *orbita*, lintasan. | Set titik yang diperoleh melalui iterasi invertible motion, untuk permutation finite berupa cycle. |
 | Siklus | Yunani *kyklos*, lingkaran. | Urutan titik orbit dengan mapping dari setiap titik ke berikutnya, terakhir ke pertama. |
@@ -52235,7 +53888,7 @@ Other curves: t↦(t²,t³), x=t²≥0,y=t³, relation y²=x³. Conversely for x
     
 ![Parametric curve and polar regions](books/basic-math/assets/mapping-parameters.svg)
    
-Model coordinate trajectory hypothetical animation: x(t)=ct, y(t)=h−at², h,a,c>0, define t∈[0,√(h/a)] until y=0. Height at t known, solve y=q≥0: t=√((h−q)/a), q≤h. At ground t0=√(h/a); horizontal displacement and distance from origin (x0,0) = c√(h/a) positive. Eliminating t=x/c yields y=h−(a/c²)x² over 0≤x≤c√(h/a), part of parabola. Example c=4,h=18,a=2, t0=3, x0=12, t at height10 equals2; height0 at t3. Source p347 uses half g and units ft/sec; as model \(a=g/2\) if gravity acceleration constant, no drag, horizontal initial velocity. We use hypothetical numerical positions/trajectory to learn parametrization rather than target any object. 
+Model coordinate trajectory hypothetical animation: x(t)=ct, y(t)=h−at², h,a,c>0, define t∈[0,√(h/a)] until y=0. Height at t known, solve y=q≥0: t=√((h−q)/a), q≤h. At ground t0=√(h/a); horizontal displacement and distance from origin (x0,0) = c√(h/a) positive. Eliminating t=x/c yields y=h−(a/c²)x² over 0≤x≤c√(h/a), part of parabola. Example c=4,h=18,a=2, t0=3, x0=12, t at height10 equals2; height0 at t3. Source p347 uses half g and units ft/sec; as model $a=g/2$ if gravity acceleration constant, no drag, horizontal initial velocity. We use hypothetical numerical positions/trajectory to learn parametrization rather than target any object. 
 Other source family path x=ct,y=h−at³ with t≥0. Example c=2,h=16,a=2; x≥0, y=16−x³/4. t at x-axis =∛8=2, position(4,0). For d units below axis, y=−d ⇒t=∛((h+d)/a), not negative root. At 2 units below, t=∛9; at5 below ∛(21/2); at7 below ∛(23/2). Distance from origin at hit=4; at below axis actual Euclidean distance √(x²+d²), not horizontal coordinate alone. Source p349 uses particle with specified formula; model law assumed, not derived from physical magnets.
    
 Polar map F:R²→R², F(r,θ)=(r cosθ,r sinθ). If r allowed all real, negative radius same as positive −r and θ+π; for r≥0,θ∈[0,2π) unique for nonzero points. Origin all θ images. Rectangle in parameter plane r1≤r≤r2, θ1≤θ≤θ2 with 0≤r1<r2,0≤θ1<θ2≤2π: image annular sector between circles radii r1,r2 and the two radial rays, inclusive boundaries. If r1=0, solid sector. If θ range0..π/2, first-quadrant sector; if θ full0..2π and r1>0, full annulus; angle endpoints represent same ray. Example r1=2,r2=4, θ1=π/6,θ2=2π/3: annular sector crossing y-axis, exact area=(r2²−r1²)(θ2−θ1)/2=12·π/2/2=3π. 
@@ -52247,7 +53900,7 @@ Distance function d_P:R²→[0,∞), X↦d(X,P), range all nonnegative. Circle r
 
 If f:S→T, g:U→V, T⊆U ensures (g∘f):S→V well-defined. More generally enough f(S)⊆U even if declared T not subset U. If this fails, can restrict S'={x∈S:f(x)∈U}, do **not** claim entire original domain; source p352 sec example reflects restriction. Example f:R→R,x↦3x−2, g(u)=1/cos u with domain u≠π/2+kπ. Composite g∘f(x)=1/cos(3x−2), domain x≠(2+π/2+kπ)/3. Composition sin(x²) from f square and g sin; f∘g=sin²x, generally different. For f:S→T and identity I_S,I_T, f∘I_S=f=I_T∘f (identity on correct set). Composition associative: h∘(g∘f)=(h∘g)∘f because h(g(f(x))) every x. Works arbitrary sets with compatible types.
    
-Inverse g:T→S is two identities \(g∘f=I_S,\ f∘g=I_T\). If inverse exists, injective and surjective: f(x)=f(y) ⇒g values x=y; every z∈T reached by f(g(z)). Conversely if both, unique preimage defines g; then both identities. Inverse uniqueness if g,h both: g=g∘I_T=g∘(f∘h)=(g∘f)∘h=h. Example square f:(0,∞)→(0,∞) bijective, inverse positive sqrt; [0,∞) variant also bijective; on R square not injective. Exp a^x:R→(0,∞),a>0≠1, inverse log; if declare codomain R, not onto, so inverse as map R→R unavailable. Translation/rotation inverse earlier. 
+Inverse g:T→S is two identities $g∘f=I_S,\ f∘g=I_T$. If inverse exists, injective and surjective: f(x)=f(y) ⇒g values x=y; every z∈T reached by f(g(z)). Conversely if both, unique preimage defines g; then both identities. Inverse uniqueness if g,h both: g=g∘I_T=g∘(f∘h)=(g∘f)∘h=h. Example square f:(0,∞)→(0,∞) bijective, inverse positive sqrt; [0,∞) variant also bijective; on R square not injective. Exp a^x:R→(0,∞),a>0≠1, inverse log; if declare codomain R, not onto, so inverse as map R→R unavailable. Translation/rotation inverse earlier. 
    
 Mixed dilation F_{a,b}(x,y)=(ax,by), a,b nonzero. Inverse (u,v)→(u/a,v/b); both directions verified. If either coefficient zero no injectivity. Another f(x,y)=(2x+y,x−3y), solve u=2x+y,v=x−3y. Multiply v by2, subtract from u: u−2v=7y (check 2x+y−(2x−6y)=7y), y=(u−2v)/7, x=(3u+v)/7. Substitute both identities. In general M=[[a,b],[c,d]], determinant D=ad−bc. If D≠0, inverse (u,v)→((du−bv)/D,(−cu+av)/D). Derive elimination by multiplication and subtraction, no matrix general theory needed. If D=0, either zero matrix or two columns dependent; nonzero kernel vector (b,−a) when first row nonzero, second dot cb−da=−D=0; if first row zero pick perpendicular to second. Then noninjective, no inverse. 
    
@@ -52289,8 +53942,12 @@ Let τ=(a b) and multiply on left τσ. This changes only arrows whose targets a
 - a,b belong to **different** cycles (a,u1,…,ur) and (b,v1,…,vs). Swap the two arrows closing them; first cycle goes at predecessor a onward to b then traverses second, predecessor b returns a. Merged cycle (a,u1,…,ur,b,v1,…,vs), count decreases1. Works fixed singleton (empty lists). Example σ=(1 2)(3 4 5), τ=(1 3): product cycle(1 2 3 4 5).
    
 Thus left multiplication by any transposition changes orbit count by ±1, regardless which labels and current σ. Start identity with n cycles (all singleton). If σ=τ1…τm, apply τm first, then ...,τ1. After m operations, count c satisfies c−n≡m mod2 because each ±1≡1 mod2. Hence
-$$m\equiv n-c\pmod2.$$
-m may differ between decompositions but parity fixed. Define sign \(\operatorname{sgn}σ=(-1)^m=(-1)^{n-c}\). Even iff sign+1, odd iff−1. Identity sign+1. Transposition sign−1. Product sign multiplicative: concatenate transposition factorizations, number sums, parity exponent adds; sign inverse same because reverse factors same count. 
+
+```math
+m\equiv n-c\pmod2.
+```
+
+m may differ between decompositions but parity fixed. Define sign $\operatorname{sgn}σ=(-1)^m=(-1)^{n-c}$. Even iff sign+1, odd iff−1. Identity sign+1. Transposition sign−1. Product sign multiplicative: concatenate transposition factorizations, number sums, parity exponent adds; sign inverse same because reverse factors same count. 
    
 Example σ=(1 5 2)(3 4)(6) on J6 has c=3, n−c=3 odd, sign−1; transposition representation (1 2)(1 5)(3 4) length3. Counting cycles faster than explicitly forming transpositions for sign, though both can verify.
    
@@ -52698,446 +54355,1122 @@ Target20/25. Tuliskan domain dan output sets; komposisi right-first, invers type
 
 #### Bab 13.1 — Bilangan kompleks, konjugat, modulus dan akar polar
 
-**Sumber:** R1 Bab 15 §§1–2 hlm.375–382 sampai Bab16, semua keluarga latihan. Tujuan: memperluas real secara konsisten, membuktikan aturan kompleks dari pasangan real, memahami rotasi/polar, dan memperoleh tepat n akar nonzero tanpa menganggap setiap polynomial otomatis punya akar (teorema fundamental aljabar lebih lanjut).
+**Sumber:** Serge Lang, *Basic Mathematics* (R1), Bab 15 §§1–2, hlm. 375–382. Semua kelompok latihan akhir telah diperiksa. Penjelasan dan soal disusun secara mandiri.
+
+**Tujuan:** memahami mengapa perluasan bilangan real diperlukan, membuktikan aturan hitungnya, menghubungkan bilangan kompleks dengan gambar rotasi, dan menghitung semua akar suatu bilangan kompleks. Kita belum membuktikan teorema fundamental aljabar.
 
 ##### 1. Mengapa memperluas bilangan real?
 
-| Istilah | Etimologi | Definisi |
-|---|---|---|
-| Kompleks | Latin *complexus*, terjalin/terlipat bersama. | Pasangan real (x,y) dengan operasi khusus, ditulis x+iy. |
-| Imajiner | Latin *imaginari*, membayangkan. | Nama historis bagi satuan i dengan i²=−1 dan bagian koefisiennya; bukan berarti tidak bermakna matematis. |
-| Konjugat | Latin *conjugare*, memasangkan. | \(\bar z=x-iy\) untuk z=x+iy. |
-| Modulus | Latin *modulus*, ukuran kecil. | \(|z|=\sqrt{x^2+y^2}\), jarak ke origin. |
-| Argumen | Latin *argumentum*, penjelasan/tanda bukti. | Sudut radial θ modulo2π untuk z≠0. |
-| Bentuk polar | Akar *polus*, poros. | z=r(cosθ+i sinθ), r=|z|≥0. |
-| Akar kesatuan | *Root of unity*. | Bilangan w dengan w^n=1 untuk n positive integer. |
+Untuk setiap bilangan real x, kuadratnya tidak negatif. Oleh karena itu persamaan
 
-Dalam real, square x²≥0, jadi x²=−1 tak mempunyai solusi. Pertanyaan: dapatkah membuat sistem bilangan baru yang memuat real, mempertahankan aturan arithmetic, tetapi mempunyai i²=−1? R1 menyatakan keberadaan sistem dan aksioma, menunjukkan pair model lalu mengasumsikan properties. Kita ambil **definisi konstruktif**: C=R² sebagai set, dengan addition dan product:
-$$(x,y)+(u,v)=(x+u,y+v),\quad (x,y)(u,v)=(xu-yv,xv+yu).$$
-Embed real a→(a,0); 0=(0,0),1=(1,0),i=(0,1). Maka i²=(−1,0)=−1. Every z=(x,y) can write z=(x,0)+(y,0)(0,1)=x+iy. Representation unique karena pasangan coordinates unique. Equality z=w iff x=u,y=v. Tidak menafsirkan i sebagai real value atau koordinat y sebagai bilangan imajiner sendiri: y adalah real coefficient, term iy pure imaginary. Real axis y=0; imaginary axis x=0.
-   
-Addition closure/comm/assoc dari real componentwise; additive identity0 dan inverse (−x,−y). Product closure karena semua komponen real. Product commutative: xu−yv=ux−vy; xv+yu=uy+vx. Multiplicative identity (1,0)z=z, zero times z=0, product real × real cocok. Distribusi langsung:
-\((x,y)((u,v)+(a,b))=(x(u+a)-y(v+b),x(v+b)+y(u+a))\)
-sama dengan jumlah dua product setelah expand. Associativity: untuk z=(x,y),w=(u,v),h=(a,b),
-\[
-(zw)h=( (xu-yv)a-(xv+yu)b,\ (xu-yv)b+(xv+yu)a).
-\]
-z(wh)=(x(ua−vb)−y(ub+va),x(ub+va)+y(ua−vb)); expand masing-masing:
-real xua−yva−xvb−yub, imaginary xub−yvb+xva+yua; kedua sisi sama karena arithmetic real. Ini memverifikasi aturan tanpa menganggap aksioma yang akan dibuktikan. 
-   
-Dengan i²=−1, product symbolic biasa:
-\((x+iy)(u+iv)=(xu-yv)+i(xv+yu)\). Example (3−2i)(−1+4i)=−3+12i+2i−8i²=5+14i. i³=−i,i⁴=1, powers repeat modulo4; i^0=1, i^{-1}=−i (product1), i^k untuk negative reduce modulo4. 
-Solve z²=−1: z=x+iy ⇒real x²−y²=−1, imaginary2xy=0. If y=0 then x²=−1 impossible; if x=0, −y²=−1 gives y=±1. Jadi i dan −i precisely. Notation √−1 ambiguous if not selecting branch; we choose i as specified positive imaginary unit. 
-   
-![Complex plane and conjugation](books/basic-math/assets/complex-plane.svg)
+```math
+x^2=-1
+```
 
-##### 2. Konjugat, bagian real/imajiner, modulus, inverse
+tidak memiliki solusi real. Namun kita dapat membangun sistem bilangan yang lebih luas dengan aturan hitung yang tetap konsisten.
 
-\(\bar z=x-iy\) reflection in real axis, \(\overline{\bar z}=z\). Product \(z\bar z=x^2+y^2\), a nonnegative real; zero iff x=y=0. 
-$$\operatorname{Re}z=\frac{z+\bar z}{2}=x,\qquad
-\operatorname{Im}z=\frac{z-\bar z}{2i}=y.$$
-**R1 p378** prints \(z-\bar z=2y=2\operatorname{Im}z\); missing i, verified visual. Correct z−barz=2iy. For z=3+4i, difference8i, Im=4. Use factor2i, not divide by2 alone. 
-   
-Theorem conjugate:
-- \(\overline{z+w}=\bar z+\bar w\) by changing sign sum imaginary coordinates.
-- \(\overline{zw}=\bar z\bar w\): left real xu−yv, imaginary−(xv+yu); right product (x−iy)(u−iv) gives same.
-- double conjugate z. 
-Thus conjugation preserves addition/product and fixes real coefficients, maps i↔−i.
-   
-For z≠0, x²+y²>0; inverse
-$$z^{-1}=\frac{\bar z}{x^2+y^2}=\frac{\bar z}{|z|^2}.$$
-Product z z^{-1}=1, both directions from commutativity. Unique: if wz=1 and vz=1, w=w(zv)=(wz)v=v. If z=0 no inverse; multiplication by0 always0. Division by nonzero w: z/w=z\bar w/|w|². Example 1/(2−3i)=(2+3i)/13. Example (3+2i)/(1−4i) multiply conjugate (1+4i):
-numerator (3+2i)(1+4i)=3−8+14i=−5+14i, denominator17, answer−5/17+14i/17. Verify multiply back original. Example i denominator: (2−i)/i=(2−i)(−i)=−1−2i (no division by0). 
-   
-No zero divisors: zw=0 and z≠0 ⇒multiply z^{-1}, w=0. Hence polynomial factor theorem and distinct root bound from Bab12.1 A transfer to coefficients in C, because proof used algebra laws and nonzero factors, not real order. Quadratic formula valid algebraically over C when roots of discriminant exist; negative real Δ gives ±i√|Δ|. Example x²−2x+5=(x−1)²+4=0 ⇒x=1±2i.
-   
-Modulus \(|z|=\sqrt{x²+y²}\). \(|\bar z|=|z|\), \(|−z|=|z|\), real z agrees absolute value. Distance d(z,w)=|z−w|. \(|zw|²=zw\overline{zw}=zw\bar z\bar w=(z\bar z)(w\bar w)=|z|²|w|²\), both nonnegative ⇒|zw|=|z||w|. If w≠0, |1/w|=1/|w|, |z/w|=|z|/|w|. Hence \(|z/\bar z|=1\) when z≠0 (exercise p379), since |\bar z|=|z|. 
-   
-Triangle inequality \(|z+w|\le |z|+|w|\): in pair model sum parallelogram and Euclidean triangle inequality. Algebraically expand |z+w|²=(x+u)²+(y+v)²=|z|²+|w|²+2(xu+yv). Dot product bound xu+yv≤|z||w| (proved 9.2 A via projection, includes zero). Thus ≤(|z|+|w|)², roots nonnegative preserve inequality. Reverse triangle \(\big||z|-|w|\big|\le|z-w|\): z=(z−w)+w gives |z|−|w|≤|z−w| and exchange z,w. Also \( \operatorname{Im}z\le |\operatorname{Im}z|\le|z|\) as source p379 last exercise; y≤|y| and y²≤x²+y², same for Re. Do not compare complex numbers using >/< natural real order; imaginary coefficients and modulus are real. A field order compatible with multiplication can't have i²=−1 because square of nonzero ordered element positive, contradiction with −1<0. Complex plane is not ordered like real line. 
-   
+**Istilah kompleks** berasal dari Latin *complexus*, yang berarti terjalin. Kita akan menyusun bilangan dari dua komponen real. **Imajiner** berasal dari Latin *imaginari*, membayangkan. Nama historis tersebut tidak berarti bilangan ini tanpa makna matematis.
+
+###### 1.1 Membangun bilangan kompleks dari pasangan real
+
+Ambil dua bilangan real x dan y. Nyatakan pasangan terurutnya sebagai $(x,y)$. Himpunan semua pasangan real kita sebut $\mathbb C$. Untuk menjadikannya sistem bilangan, kita harus mendefinisikan operasinya terlebih dahulu.
+
+Definisikan penjumlahan:
+
+```math
+(x,y)+(u,v)=(x+u,y+v).
+```
+
+Definisikan perkalian:
+
+```math
+(x,y)(u,v)=(xu-yv,xv+yu).
+```
+
+Perhatikan bahwa kedua hasil tersebut masih merupakan pasangan real. Artinya, kedua operasi tertutup pada himpunan yang sedang kita bangun.
+
+Bilangan real a ditanamkan sebagai pasangan $(a,0)$. Secara khusus, $0=(0,0)$ dan $1=(1,0)$.
+
+Definisikan satuan imajiner $i=(0,1)$. Dengan aturan perkalian di atas:
+
+```math
+i^2=(0,1)(0,1)=(-1,0)=-1.
+```
+
+Jadi kita memperoleh sifat yang diinginkan dari **definisi**, bukan mengasumsikannya sebagai aturan misterius.
+
+Setiap pasangan $(x,y)$ dapat ditulis:
+
+```math
+(x,y)=(x,0)+(y,0)(0,1)=x+iy.
+```
+
+Penulisan ini unik karena dua pasangan sama tepat ketika komponen bersesuaian sama. Jika $x+iy=u+iv$, maka $x=u$ dan $y=v$.
+
+x disebut bagian real, sedangkan y adalah koefisien imajiner. Suku $iy$ disebut bagian imajiner murni bila x=0. Koefisien y sendiri tetap bilangan real.
+
+###### 1.2 Apakah aturan hitung biasa masih berlaku?
+
+Penjumlahan dua pasangan mewarisi sifat komutatif dan asosiatif dari penjumlahan real. Unsur nol adalah $(0,0)$, dan lawan pasangan $(x,y)$ adalah $(-x,-y)$.
+
+Untuk perkalian, kita periksa lebih teliti. Tukarkan urutan dua pasangan:
+
+```math
+(u,v)(x,y)=(ux-vy,uy+vx).
+```
+
+Karena perkalian real komutatif, komponen ini sama dengan $(xu-yv,xv+yu)$. Jadi perkalian kompleks komutatif.
+
+Unsur identitas perkalian adalah $(1,0)$, sebab
+
+```math
+(1,0)(x,y)=(x,y).
+```
+
+Perkalian dengan $(0,0)$ selalu menghasilkan $(0,0)$. Jika kedua komponen imajiner nol, perkalian kita bertepatan dengan perkalian real biasa.
+
+Untuk sifat distributif, misalkan kita mengalikan satu pasangan dengan jumlah dua pasangan. Komponennya adalah:
+
+```math
+(x,y)((u,v)+(a,b))
+=(x(u+a)-y(v+b),x(v+b)+y(u+a)).
+```
+
+Buka kurung menggunakan distributivitas real. Komponen pertama menjadi $xu-yv+xa-yb$, dan komponen kedua $xv+yu+xb+ya$. Itu persis jumlah $(x,y)(u,v)+(x,y)(a,b)$.
+
+Sifat asosiatif memerlukan pengecekan tiga faktor. Ambil $z=(x,y), w=(u,v), h=(a,b)$. Untuk $(zw)h$ diperoleh:
+
+```math
+((xu-yv)a-(xv+yu)b,\ (xu-yv)b+(xv+yu)a).
+```
+
+Untuk $z(wh)$ diperoleh:
+
+```math
+(x(ua-vb)-y(ub+va),\ x(ub+va)+y(ua-vb)).
+```
+
+Buka kurung di kedua bentuk. Komponen real masing-masing adalah $xua-yva-xvb-yub$, dan komponen imajiner masing-masing $xub-yvb+xva+yua$. Keduanya sama setelah mengurutkan kembali hasil kali real.
+
+Dengan demikian asosiativitas benar. Kita tidak menggunakan asosiativitas kompleks untuk membuktikan dirinya sendiri.
+
+###### 1.3 Menghitung dengan bentuk x+iy
+
+Setelah aturan di atas terbukti, kita boleh menghitung seperti aljabar biasa dengan mengganti $i^2=-1$.
+
+```math
+(x+iy)(u+iv)=(xu-yv)+i(xv+yu).
+```
+
+**Contoh:** hitung $(3-2i)(-1+4i)$.
+
+```math
+\begin{aligned}
+(3-2i)(-1+4i)&=-3+12i+2i-8i^2\\
+&=-3+14i+8\\
+&=5+14i.
+\end{aligned}
+```
+
+Pangkat i berulang setiap empat langkah:
+
+```math
+i^0=1,\quad i^1=i,\quad i^2=-1,\quad i^3=-i,\quad i^4=1.
+```
+
+Karena $i(-i)=1$, invers i adalah $-i$. Pangkat negatifnya juga dapat dikurangi modulo 4. Contoh $i^{-7}=i$ sebab $-7=4(-2)+1$.
+
+Untuk memecahkan $z^2=-1$, tulis $z=x+iy$ lalu samakan bagian real dan imajiner:
+
+```math
+x^2-y^2=-1,\qquad 2xy=0.
+```
+
+Persamaan kedua memaksa x=0 atau y=0. Jika y=0, persamaan pertama menuntut $x^2=-1$, mustahil untuk x real. Jadi x=0 dan $y^2=1$.
+
+Ada tepat dua solusi, $i$ dan $-i$. Kita mendefinisikan i secara eksplisit sebagai $(0,1)$; penulisan akar kompleks tanpa konvensi cabang dapat ambigu.
+
+![Bidang kompleks dan konjugasi](books/basic-math/assets/complex-plane.svg)
+
+##### 2. Konjugat, bagian real/imajiner, modulus dan invers
+
+###### 2.1 Konjugat dan bagian bilangan
+
+Kata **konjugat** berasal dari Latin *conjugare*, memasangkan. Konjugat bilangan kompleks mengganti tanda koefisien imajiner:
+
+```math
+z=x+iy,\qquad \bar z=x-iy.
+```
+
+Dalam gambar, tindakan ini mencerminkan titik terhadap sumbu real. Konjugasi dua kali mengembalikan z.
+
+Jumlah z dan konjugatnya adalah $2x$, sedangkan selisihnya adalah $2iy$. Maka:
+
+```math
+\operatorname{Re}z=\frac{z+\bar z}{2},\qquad
+\operatorname{Im}z=\frac{z-\bar z}{2i}.
+```
+
+Misalnya $z=3+4i$. Konjugatnya $3-4i$. Selisih kedua bilangan adalah $8i$, sehingga bagian imajinernya $8i/(2i)=4$.
+
+Catatan sumber: pada R1 hlm. 378, cetakan yang menyatakan selisih z dan konjugatnya tanpa faktor i perlu dikoreksi. Faktor i tidak dapat dihilangkan.
+
+Konjugat menjaga penjumlahan dan perkalian:
+
+```math
+\overline{z+w}=\bar z+\bar w,\qquad
+\overline{zw}=\bar z\bar w.
+```
+
+Untuk jumlah, cukup perhatikan tanda jumlah koefisien imajiner. Untuk perkalian, tulis $z=x+iy,w=u+iv$. Konjugat hasil kali ialah $(xu-yv)-i(xv+yu)$. Mengalikan $(x-iy)(u-iv)$ memberi hasil sama.
+
+###### 2.2 Modulus dan invers
+
+**Modulus**, dari Latin *modulus*, ukuran kecil, adalah jarak titik ke titik asal pada bidang kompleks. Menurut teorema Pythagoras:
+
+```math
+|z|=\sqrt{x^2+y^2}.
+```
+
+Karena
+
+```math
+z\bar z=(x+iy)(x-iy)=x^2+y^2=|z|^2,
+```
+
+hasil kali tersebut merupakan bilangan real nonnegatif, dan nol hanya jika z=0.
+
+**Invers** (Latin *invertere*, membalik) perkalian adalah bilangan yang jika dikalikan dengan z memberi 1. Untuk $z\ne0$, kita dapat membagi dengan $|z|^2$:
+
+```math
+z^{-1}=\frac{\bar z}{|z|^2}.
+```
+
+Periksa $zz^{-1}=z\bar z/|z|^2=1$. Jika w dan v sama-sama invers, $w=w(zv)=(wz)v=v$. Jadi invers unik.
+
+Tidak ada invers perkalian untuk nol, sebab hasil kali dengan nol selalu nol.
+
+**Contoh:** hitung $1/(2-3i)$.
+
+```math
+\frac1{2-3i}=\frac{2+3i}{2^2+3^2}=\frac{2+3i}{13}.
+```
+
+Untuk membagi bilangan kompleks z dengan w nonnol, kalikan pembilang dan penyebut dengan konjugat w:
+
+```math
+\frac zw=\frac{z\bar w}{|w|^2}.
+```
+
+Contoh:
+
+```math
+\begin{aligned}
+\frac{3+2i}{1-4i}
+&=\frac{(3+2i)(1+4i)}{1^2+4^2}\\
+&=\frac{-5+14i}{17}\\
+&=-\frac5{17}+\frac{14}{17}i.
+\end{aligned}
+```
+
+Cara lain, pembagian oleh i dapat langsung dikalikan dengan $i^{-1}=-i$. Misalnya $(2-i)/i=-1-2i$.
+
+Jika $zw=0$ dan $z\ne0$, kalikan kedua ruas dengan $z^{-1}$ untuk memperoleh w=0. Maka sistem kompleks tidak memiliki pembagi nol nonnol.
+
+Hal ini penting untuk polinomial: bukti teorema faktor dan batas jumlah akar berbeda yang telah dipelajari tidak memerlukan urutan pada real. Bukti itu juga berlaku bagi koefisien kompleks. Contoh $z^2-2z+5=(z-1)^2+4=0$ mempunyai solusi $1\pm2i$.
+
+###### 2.3 Sifat modulus dan ketaksamaan
+
+Jarak dua titik kompleks z dan w adalah $|z-w|$. Konjugasi dan penggantian tanda mempertahankan modulus: $|\bar z|=|-z|=|z|$.
+
+Modulus hasil kali sama dengan hasil kali modulus. Buktinya:
+
+```math
+|zw|^2=zw\overline{zw}=zw\bar z\bar w
+=(z\bar z)(w\bar w)=|z|^2|w|^2.
+```
+
+Kedua ruas berasal dari kuadrat bilangan nonnegatif. Ambil akar utama:
+
+```math
+|zw|=|z||w|.
+```
+
+Untuk $w\ne0$, sifat ini memberi $|1/w|=1/|w|$, sehingga $|z/w|=|z|/|w|$. Khususnya, $|z/\bar z|=1$ jika $z\ne0$.
+
+Ketaksamaan segitiga:
+
+```math
+|z+w|\le |z|+|w|.
+```
+
+Secara geometri, jumlah vektor membentuk lintasan dua segmen. Jarak langsung tidak lebih besar dari panjang lintasan tersebut.
+
+Secara aljabar, tulis z dan w sebagai pasangan komponen. Buka kuadrat modulus:
+
+```math
+|z+w|^2=|z|^2+|w|^2+2(xu+yv).
+```
+
+Dari batas hasil kali titik yang sudah dibuktikan di Bab 9.2 A, $xu+yv\le|z||w|$. Karena itu $|z+w|^2\le(|z|+|w|)^2$. Kedua sisi nonnegatif; mengambil akar memberi hasil yang diinginkan.
+
+Ketaksamaan segitiga terbalik diperoleh dengan menulis $z=(z-w)+w$, kemudian menukar peran z dan w:
+
+```math
+\bigl||z|-|w|\bigr|\le|z-w|.
+```
+
+Komponen imajiner memenuhi
+
+```math
+\operatorname{Im}z\le|\operatorname{Im}z|\le|z|.
+```
+
+Sebab $\operatorname{Im}z=y$, dan $y^2\le x^2+y^2$. Argumen sama berlaku bagi bagian real.
+
+Jangan menggunakan tanda lebih besar atau lebih kecil untuk membandingkan dua bilangan kompleks seolah-olah keduanya terletak pada satu garis real. Urutan yang kompatibel dengan perkalian real akan membuat kuadrat unsur nonnol positif, tetapi $i^2=-1$. Yang dapat dibandingkan dengan urutan real adalah modulus dan masing-masing komponen real.
+
 ##### 3. Bentuk polar dan notasi Euler sebagai definisi
 
-For z≠0, r=|z|>0, normalized z/r has modulus1 and coordinates (x/r,y/r). From unit circle, exists θ∈R with cosθ=x/r and sinθ=y/r. Thus z=r(cosθ+i sinθ), θ unique modulo2π; principal arg can be [0,2π) or (−π,π] depending convention (here [0,2π)). z=0 special: r=0, any θ gives0, no uniquely defined argument, cannot normalize 0/r. Source p380 division by r must state r≠0.
-   
-Example z=−2+2√3 i, r=4, cos=−1/2,sin=√3/2 ⇒θ=2π/3. z=−3−3i, r=3√2,θ=5π/4. z=−5 real, r5,θπ; z=−2i, r2,θ3π/2. Conjugate flips θ→−θ; negative z addsπ, |same|. Mixed stretch not same complex multiplication except uniform rotation/scale. 
-   
-Define symbol \(e^{i\theta}:=\cos\theta+i\sin\theta\) as **definition for purely imaginary exponent** in R1, not yet deriving general complex exponential from Taylor series or analytic calculus. This notation appropriate because multiplication works:
-\[
-e^{i\theta}e^{i\phi}=(\cos\theta+i\sin\theta)(\cos\phi+i\sin\phi)
-=\cos(\theta+\phi)+i\sin(\theta+\phi)=e^{i(\theta+\phi)}.
-\]
-Uses trig sum formulas from 11.1 B. Thus \(e^{i0}=1, e^{i\pi}=-1, e^{2\pi i}=1\). The identity often written \(e^{i\pi}+1=0\) follows. No need invoke complex logarithm (multi-valued phase) or general a^{complex} now. \(\overline{e^{i\theta}}=e^{-i\theta}=(e^{i\theta})^{-1}\). 
-   
-If z=r e^{iθ}, w=s e^{iφ}, then zw=rs e^{i(θ+φ)}: multiply lengths and add angles modulo2π. If w≠0, z/w=(r/s)e^{i(θ−φ)}. Multiplication by fixed complex c=s e^{iφ} rotates every point around origin by φ and scales by s (if c=0, collapse to origin); proof from polar identity. Multiplication by i rotates +π/2: i(x+iy)=−y+ix. Example (2e^{iπ/3})(3e^{iπ/6})=6e^{iπ/2}=6i.
-   
-Powers: by repeated product, De Moivre identity \((r e^{iθ})^n=r^n e^{inθ}\) for n positive integer, valid n=0 when z≠0 (zero to zero exponent convention separately), negative n when z≠0 via inverse. Formula real/imag parts:
-$$\cos\theta=\frac{e^{i\theta}+e^{-i\theta}}2,\quad \sin\theta=\frac{e^{i\theta}-e^{-i\theta}}{2i}.$$
-Prove by adding/subtracting two definitions. Notice factor i again.
+###### 3.1 Radius dan sudut
 
-![Polar product rotates and scales](books/basic-math/assets/complex-polar-product.svg)
+**Polar** berasal dari kata *polus*, poros. Bentuk polar menyatakan titik menggunakan jarak ke asal dan sudut arah. **Argumen**, dari Latin *argumentum*, adalah nama sudut tersebut.
 
-##### 4. Exactly n distinct nth roots
+Untuk $z=x+iy\ne0$, tetapkan $r=|z|>0$. Pasangan $(x/r,y/r)$ terletak pada lingkaran satuan. Maka ada sudut θ yang memenuhi:
 
-For z≠0, write z=r e^{iθ},r>0. Seek w=ρe^{iφ},ρ>0. w^n=z iff 
-\(ρ^n=r\) (modulus) and \(e^{inφ}=e^{iθ}\) (unit circle point equality). Unique positive radius ρ=r^{1/n}. Angle congruence nφ=θ+2kπ, k any integer.
-$$\boxed{w_k=r^{1/n}e^{i(\theta+2k\pi)/n},\quad k=0,\dots,n-1.}$$
-Proof existence direct substitution yields w_k^n=r e^{iθ}e^{2kπi}=z. Distinct for k,l in range with k≠l: angle difference2π(k−l)/n not multiple2π since 0<|k−l|<n. All other integer k differ by multiples of n, yield same points; thus precisely n. Alternative root bound degree n of f(w)=w^n−z over C guarantees no others, after n distinct shown. For z=0, w^n=0 ⇒|w|^n=0 ⇒w=0, only one distinct root (multiplicity n). n positive, not n=0. 
-   
-Square roots z example z=−12+16i, r=20, angle with cos−3/5,sin4/5; roots ±√20 e^{iθ/2}. In rectangular form half-angle cos positive, sin positive because θ∈QII and θ/2∈QI. cos half=√((1−3/5)/2)=1/√5, sin half=√((1+3/5)/2)=2/√5; roots ±(2+4i). Verify (2+4i)²=−12+16i. z=4e^{iπ/2}, n=2: roots 2e^{iπ/4}=√2+√2 i and 2e^{i5π/4}=−√2−√2 i. Exactly two distinct for any z≠0, not two branches simultaneously returned by a single-valued principal square root unless defined as solution set. 
-   
-Cube roots of \(8e^{i\pi/3}\): radius2, angles π/9,7π/9,13π/9. Fourth roots of −16: r16, θπ, fourth roots radius2, angles π/4,3π/4,5π/4,7π/4. 
-   
-Roots of unity z=1, radius1, θ=0. w_k=e^{2πik/n}; vertices regular n-gon if n≥3, n=2 antipodal, n=1 only1. n=2: 1,−1. n=3:1,−1/2+i√3/2,−1/2−i√3/2. n=4:1,i,−1,−i. n=5:1 and directions2π/5,4π/5,6π/5,8π/5 (exact polar acceptable). All n roots same modulus1, equally spaced angle2π/n. For any n, multiply two roots unity gives another (angles add modulo n); inverse equals conjugate. 
-   
-![Roots of unity n=2,3,4,5](books/basic-math/assets/roots-unity.svg)
+```math
+\cos\theta=\frac xr,\qquad \sin\theta=\frac yr.
+```
+
+Dengan demikian:
+
+```math
+z=r(\cos\theta+i\sin\theta).
+```
+
+Sudut tidak unik sebagai bilangan real: menambahkan kelipatan $2\pi$ tidak mengubah titik. Dalam bab ini kita dapat memilih argumen utama pada interval $[0,2\pi)$.
+
+Untuk z=0, radius nol, dan semua sudut akan memberi titik yang sama. Argumen nol tidak terdefinisi secara unik. Pembagian dengan r pada derivasi juga tidak sah untuk r=0.
+
+**Contoh:** $z=-2+2\sqrt3i$. Hitung radius:
+
+```math
+r=\sqrt{(-2)^2+(2\sqrt3)^2}=4.
+```
+
+Maka $\cos\theta=-1/2$ dan $\sin\theta=\sqrt3/2$. Titik berada di kuadran II, sehingga $\theta=2\pi/3$.
+
+Untuk $z=-3-3i$, radius $3\sqrt2$ dan sudut $5\pi/4$. Untuk $z=-5$, radius 5 dan sudut $\pi$. Untuk $z=-2i$, radius 2 dan sudut $3\pi/2$.
+
+Konjugasi mengganti θ dengan −θ tanpa mengubah r. Mengganti tanda z menambahkan π pada sudut. Perubahan ukuran mendatar dan tegak yang berbeda tidak sama dengan perkalian kompleks oleh satu skalar polar.
+
+###### 3.2 Notasi eksponensial
+
+R1 memperkenalkan simbol berikut sebagai definisi dalam konteks ini:
+
+```math
+e^{i\theta}:=\cos\theta+i\sin\theta.
+```
+
+Ini belum merupakan pembuktian rumus eksponensial kompleks analitik melalui deret Taylor. Kita menggunakan definisi trigonometri yang konsisten dengan sifat perkalian.
+
+Dengan rumus penjumlahan sudut Bab 11.1 B:
+
+```math
+\begin{aligned}
+e^{i\theta}e^{i\phi}
+&=(\cos\theta+i\sin\theta)(\cos\phi+i\sin\phi)\\
+&=\cos(\theta+\phi)+i\sin(\theta+\phi)\\
+&=e^{i(\theta+\phi)}.
+\end{aligned}
+```
+
+Inilah alasan notasi pangkat nyaman digunakan. Secara khusus $e^{i0}=1$, $e^{i\pi}=-1$, dan $e^{2\pi i}=1$. Identitas Euler $e^{i\pi}+1=0$ mengikuti langsung.
+
+Konjugat bilangan pada lingkaran satuan adalah inversnya:
+
+```math
+\overline{e^{i\theta}}=e^{-i\theta}=(e^{i\theta})^{-1}.
+```
+
+Dengan z dan w dalam bentuk polar, perkalian mengalikan radius dan menjumlahkan sudut:
+
+```math
+(re^{i\theta})(se^{i\phi})=rs e^{i(\theta+\phi)}.
+```
+
+Jika $s>0$, pembagian membagi radius dan mengurangkan sudut:
+
+```math
+\frac{re^{i\theta}}{se^{i\phi}}=\frac rs e^{i(\theta-\phi)}.
+```
+
+Contoh $(2e^{i\pi/3})(3e^{i\pi/6})=6e^{i\pi/2}=6i$.
+
+Secara geometri, mengalikan dengan bilangan tetap $se^{i\phi}$ (s positif) memperbesar atau memperkecil jarak dari asal dengan faktor s, lalu merotasi titik sebesar φ. Jika bilangan tetap nol, semua titik runtuh ke asal.
+
+Khususnya, mengalikan dengan i mengubah $(x,y)$ menjadi $(-y,x)$, yaitu rotasi 90° berlawanan arah jarum jam.
+
+Untuk pangkat bulat positif n, perkalian berulang memberi rumus De Moivre:
+
+```math
+(re^{i\theta})^n=r^n e^{in\theta}.
+```
+
+Bila z nonnol, rumus juga berlaku untuk n=0 dan pangkat bulat negatif melalui invers. Jangan memakai pangkat nol atau invers nol tanpa menyatakan konvensi/domainnya.
+
+Dari definisi eksponensial dan konjugatnya, jumlah dan selisih menghasilkan:
+
+```math
+\cos\theta=\frac{e^{i\theta}+e^{-i\theta}}2,\qquad
+\sin\theta=\frac{e^{i\theta}-e^{-i\theta}}{2i}.
+```
+
+Perhatikan lagi faktor i pada penyebut sinus.
+
+![Perkalian polar sebagai rotasi dan perubahan ukuran](books/basic-math/assets/complex-polar-product.svg)
+
+##### 4. Tepat n akar pangkat n yang berbeda
+
+Kita akan membuktikan pernyataan tersebut untuk bilangan kompleks nonnol, dengan n bilangan bulat positif.
+
+Tulis $z=re^{i\theta}$, $r>0$. Carilah $w=\rho e^{i\phi}$ sehingga $w^n=z$.
+
+Dari rumus De Moivre, ada dua kondisi:
+
+1. Modulus harus sama, sehingga $\rho^n=r$.
+2. Titik pada lingkaran satuan harus sama, sehingga $n\phi=\theta+2k\pi$, dengan k bilangan bulat.
+
+Kondisi pertama memberi satu radius positif, $\rho=r^{1/n}$. Kondisi kedua memberi semua sudut yang mungkin. Maka
+
+```math
+\boxed{w_k=r^{1/n}e^{i(\theta+2k\pi)/n}},\qquad k=0,1,\ldots,n-1.
+```
+
+**Keberadaan:** substitusi setiap $w_k$ memberi $w_k^n=re^{i\theta}e^{2k\pi i}=z$.
+
+**Perbedaan:** jika $k\ne l$ berada pada rentang 0 sampai n−1, beda sudutnya $2\pi(k-l)/n$ bukan kelipatan $2\pi$. Jadi kedua titik berbeda.
+
+**Kelengkapan:** setiap bilangan bulat k memiliki sisa unik pada pembagian oleh n. Menambah k dengan kelipatan n hanya menambahkan putaran penuh pada sudut w, sehingga tidak memperoleh akar baru.
+
+Jika z=0, kondisi $w^n=0$ memaksa $|w|^n=0$, jadi w=0. Nol hanya mempunyai satu akar yang berbeda, walaupun memiliki multiplisitas n sebagai akar polinomial $w^n$.
+
+###### 4.1 Contoh akar kuadrat dan akar berorde lebih tinggi
+
+Carilah akar kuadrat $z=-12+16i$. Modulus z adalah 20. Sudutnya berada di kuadran II dengan $\cos\theta=-3/5$ dan $\sin\theta=4/5$.
+
+Radius akar adalah $\sqrt{20}$. Sudut akar pertama θ/2 berada di kuadran I. Gunakan identitas setengah sudut:
+
+```math
+\cos\frac\theta2=\frac1{\sqrt5},\qquad
+\sin\frac\theta2=\frac2{\sqrt5}.
+```
+
+Maka akar pertama $2+4i$, akar kedua lawannya $-2-4i$. Periksa $(2+4i)^2=-12+16i$.
+
+Untuk $z=4e^{i\pi/2}$, radius kedua akar adalah 2. Sudutnya $\pi/4$ dan $5\pi/4$, sehingga bentuk kartesiusnya $\sqrt2+\sqrt2i$ dan lawannya.
+
+Akar pangkat tiga dari $8e^{i\pi/3}$ memiliki radius 2 dan sudut $\pi/9,7\pi/9,13\pi/9$. Akar pangkat empat dari −16 memiliki radius 2 dan sudut $\pi/4,3\pi/4,5\pi/4,7\pi/4$.
+
+###### 4.2 Akar kesatuan
+
+Akar kesatuan (*root of unity*) adalah solusi $w^n=1$. Dengan r=1 dan θ=0, rumus umum menjadi:
+
+```math
+w_k=e^{2\pi ik/n},\qquad k=0,1,\ldots,n-1.
+```
+
+Semua terletak pada lingkaran satuan, dengan selisih sudut berurutan $2\pi/n$. Jika $n\ge3$, titik-titiknya membentuk poligon beraturan.
+
+Untuk n=1 hanya 1. Untuk n=2 akar-akar adalah 1 dan −1. Untuk n=3:
+
+```math
+1,\quad -\frac12+\frac{\sqrt3}{2}i,\quad -\frac12-\frac{\sqrt3}{2}i.
+```
+
+Untuk n=4: $1,i,-1,-i$. Untuk n=5: sudut 0, $2\pi/5,4\pi/5,6\pi/5,8\pi/5$.
+
+Perkalian dua akar kesatuan menggabungkan indeks sudut modulo n, sehingga hasilnya tetap akar kesatuan. Invers suatu akar kesatuan juga sama dengan konjugatnya.
+
+![Akar kesatuan untuk n=2,3,4,5](books/basic-math/assets/roots-unity.svg)
 
 ##### 5. Latihan bertingkat
 
-1. For z=-7 + (-2)i,w=-3 + (3)i, find sum,difference,product.
-2. For z=-6 + (-1)i,w=-2 + (2)i, find sum,difference,product.
-3. For z=-5 + (0)i,w=-1 + (1)i, find sum,difference,product.
-4. For z=-4 + (1)i,w=0 + (0)i, find sum,difference,product.
-5. For z=-3 + (2)i,w=1 + (-1)i, find sum,difference,product.
-6. For z=-2 + (-2)i,w=2 + (-2)i, find sum,difference,product.
-7. For z=-1 + (-1)i,w=3 + (3)i, find sum,difference,product.
-8. For z=0 + (0)i,w=-3 + (2)i, find sum,difference,product.
-9. For z=1 + (1)i,w=-2 + (1)i, find sum,difference,product.
-10. For z=2 + (2)i,w=-1 + (0)i, find sum,difference,product.
-11. For z=3 + (-2)i,w=0 + (-1)i, find sum,difference,product.
-12. For z=4 + (-1)i,w=1 + (-2)i, find sum,difference,product.
-13. For z=5 + (0)i,w=2 + (3)i, find sum,difference,product.
-14. For z=6 + (1)i,w=3 + (2)i, find sum,difference,product.
-15. For z=7 + (2)i,w=-3 + (1)i, find sum,difference,product.
-16. For z=8 + (-2)i,w=-2 + (0)i, find sum,difference,product.
-17. Divide z=-6 + (-2)i by w=1 + (-3)i; inverse w.
-18. Divide z=-5 + (-1)i by w=2 + (-2)i; inverse w.
-19. Divide z=-4 + (0)i by w=3 + (-1)i; inverse w.
-20. Divide z=-3 + (1)i by w=4 + (0)i; inverse w.
-21. Divide z=-2 + (2)i by w=1 + (1)i; inverse w.
-22. Divide z=-1 + (-2)i by w=2 + (2)i; inverse w.
-23. Divide z=0 + (-1)i by w=3 + (3)i; inverse w.
-24. Divide z=1 + (0)i by w=4 + (-3)i; inverse w.
-25. Divide z=2 + (1)i by w=1 + (-2)i; inverse w.
-26. Divide z=3 + (2)i by w=2 + (-1)i; inverse w.
-27. Divide z=4 + (-2)i by w=3 + (0)i; inverse w.
-28. Divide z=5 + (-1)i by w=4 + (1)i; inverse w.
-29. Divide z=6 + (0)i by w=1 + (2)i; inverse w.
-30. Divide z=7 + (1)i by w=2 + (3)i; inverse w.
-31. Divide z=8 + (2)i by w=3 + (-3)i; inverse w.
-32. Divide z=9 + (-2)i by w=4 + (-2)i; inverse w.
-33. Divide z=10 + (-1)i by w=1 + (-1)i; inverse w.
-34. Divide z=11 + (0)i by w=2 + (0)i; inverse w.
-35. z=-6 + (-3)i; conjugate, Re, Im, mod, zbarz.
-36. z=-5 + (-2)i; conjugate, Re, Im, mod, zbarz.
-37. z=-4 + (-1)i; conjugate, Re, Im, mod, zbarz.
-38. z=-3 + (0)i; conjugate, Re, Im, mod, zbarz.
-39. z=-2 + (1)i; conjugate, Re, Im, mod, zbarz.
-40. z=-1 + (2)i; conjugate, Re, Im, mod, zbarz.
-41. z=0 + (3)i; conjugate, Re, Im, mod, zbarz.
-42. z=1 + (-3)i; conjugate, Re, Im, mod, zbarz.
-43. z=2 + (-2)i; conjugate, Re, Im, mod, zbarz.
-44. z=3 + (-1)i; conjugate, Re, Im, mod, zbarz.
-45. z=4 + (0)i; conjugate, Re, Im, mod, zbarz.
-46. z=5 + (1)i; conjugate, Re, Im, mod, zbarz.
-47. Simplify i^-101.
-48. Simplify i^-12.
-49. Simplify i^-7.
-50. Simplify i^-4.
-51. Simplify i^-1.
-52. Simplify i^0.
-53. Simplify i^1.
-54. Simplify i^2.
-55. Simplify i^3.
-56. Simplify i^4.
-57. Simplify i^5.
-58. Simplify i^17.
-59. Simplify i^28.
-60. Simplify i^63.
-61. Simplify i^80.
-62. Simplify i^103.
-63. Find both square roots of z=7 + (24)i.
-64. Find both square roots of z=5 + (12)i.
-65. Find both square roots of z=3 + (4)i.
-66. Find both square roots of z=1 + (0)i.
-67. Find both square roots of z=-1 + (0)i.
-68. Find both square roots of z=-3 + (4)i.
-69. Find both square roots of z=-5 + (-12)i.
-70. Find both square roots of z=5 + (-12)i.
-71. Find both square roots of z=15 + (-8)i.
-72. Find both square roots of z=25 + (0)i.
-73. Polar form of 2+2i.
-74. Polar form of −3+3i.
-75. Polar form of −4−4i.
-76. Polar form of 5−5i.
-77. Polar form of 3+3√3 i.
-78. Polar form of −2+2√3 i.
-79. Polar form of −1−√3 i.
-80. Polar form of 4−4√3 i.
-81. Polar form of 7.
-82. Polar form of −8.
-83. Polar form of 6i.
-84. Polar form of −9i.
-85. Rectangular form and plot 2e^{iπ/6}.
-86. Rectangular form and plot 4e^{iπ/3}.
-87. Rectangular form and plot 3e^{iπ/4}.
-88. Rectangular form and plot e^{3πi}.
-89. Rectangular form and plot 5e^{−iπ/2}.
-90. Rectangular form and plot 2e^{−iπ/3}.
-91. Rectangular form and plot e^{−5πi/4}.
-92. Rectangular form and plot 3e^{2πi/3}.
-93. Rectangular form and plot e^{−iπ}.
-94. Rectangular form and plot 2 e^{−iπ/6}.
-95. Find all 2th roots of z=4e^{i-3π/6}.
-96. Find all 3th roots of z=27e^{i-2π/6}.
-97. Find all 4th roots of z=256e^{i-1π/6}.
-98. Find all 5th roots of z=32e^{i0π/6}.
-99. Find all 2th roots of z=9e^{i1π/6}.
-100. Find all 3th roots of z=64e^{i2π/6}.
-101. Find all 4th roots of z=16e^{i3π/6}.
-102. Find all 5th roots of z=243e^{i-3π/6}.
-103. Find all 2th roots of z=16e^{i-2π/6}.
-104. Find all 3th roots of z=8e^{i-1π/6}.
-105. Find all 4th roots of z=81e^{i0π/6}.
-106. Find all 5th roots of z=1024e^{i1π/6}.
-107. Plot all nth roots unity n=2, give polar list.
-108. Plot all nth roots unity n=3, give polar list.
-109. Plot all nth roots unity n=4, give polar list.
-110. Plot all nth roots unity n=5, give polar list.
-111. Plot all nth roots unity n=6, give polar list.
-112. Plot all nth roots unity n=7, give polar list.
-113. Plot all nth roots unity n=8, give polar list.
-114. Plot all nth roots unity n=9, give polar list.
-115. Expand (2+πi)(π−3i).
-116. Expand (2√2 i)(π−4i).
-117. Expand (i+2)(i−3)(i+4).
-118. Compute (1−2i)πi.
-119. Compute (2+i)/i.
-120. Prove addition and multiplication commutative in pair model.
-121. Prove multiplication associative.
-122. Prove only ±i square to −1.
-123. Prove conjugate sum/product/double identities.
-124. Correct z−barz=2Im(z)?
-125. Prove inverse exists unique for z≠0.
-126. Show no zero divisors.
-127. Proof |zw|=|z||w|.
-128. Proof triangle inequality.
-129. Proof Im(z)≤|Im(z)|≤|z|.
-130. |z/barz| for z≠0?
-131. Why arg(0) not unique?
-132. Prove complex product polar angle adds.
-133. Derive cosθ and sinθ in e^{±iθ}.
-134. Prove exactly n distinct nth roots of z≠0.
-135. How many distinct nth roots of zero for n≥1?
-136. Why general polynomial root bound transfers to C?
-137. Solve z²−6z+13=0.
-138. If z=2e^{iπ/4},w=3e^{iπ/6}, product and quotient.
-139. What is i multiplication geometrically?
-140. Why e^{iθ} definition not proof of analytic exp series?
-141. How roots unity combine under multiplication and inverse?
+Mulai dengan operasi dasar (1–62), lanjutkan ke bentuk polar dan akar (63–114), lalu latihan pembuktian (115–141). Tuliskan langkah hitung sebelum melihat pembahasan.
+
+1. Diketahui $z=-7-2i$ dan $w=-3+3i$. Hitung $z+w$, $z-w$ dan $zw$.
+
+2. Diketahui $z=-6-i$ dan $w=-2+2i$. Hitung $z+w$, $z-w$ dan $zw$.
+
+3. Diketahui $z=-5$ dan $w=-1+i$. Hitung $z+w$, $z-w$ dan $zw$.
+
+4. Diketahui $z=-4+i$ dan $w=0$. Hitung $z+w$, $z-w$ dan $zw$.
+
+5. Diketahui $z=-3+2i$ dan $w=1-i$. Hitung $z+w$, $z-w$ dan $zw$.
+
+6. Diketahui $z=-2-2i$ dan $w=2-2i$. Hitung $z+w$, $z-w$ dan $zw$.
+
+7. Diketahui $z=-1-i$ dan $w=3+3i$. Hitung $z+w$, $z-w$ dan $zw$.
+
+8. Diketahui $z=0$ dan $w=-3+2i$. Hitung $z+w$, $z-w$ dan $zw$.
+
+9. Diketahui $z=1+i$ dan $w=-2+i$. Hitung $z+w$, $z-w$ dan $zw$.
+
+10. Diketahui $z=2+2i$ dan $w=-1$. Hitung $z+w$, $z-w$ dan $zw$.
+
+11. Diketahui $z=3-2i$ dan $w=-i$. Hitung $z+w$, $z-w$ dan $zw$.
+
+12. Diketahui $z=4-i$ dan $w=1-2i$. Hitung $z+w$, $z-w$ dan $zw$.
+
+13. Diketahui $z=5$ dan $w=2+3i$. Hitung $z+w$, $z-w$ dan $zw$.
+
+14. Diketahui $z=6+i$ dan $w=3+2i$. Hitung $z+w$, $z-w$ dan $zw$.
+
+15. Diketahui $z=7+2i$ dan $w=-3+i$. Hitung $z+w$, $z-w$ dan $zw$.
+
+16. Diketahui $z=8-2i$ dan $w=-2$. Hitung $z+w$, $z-w$ dan $zw$.
+
+17. Diketahui $z=-6-2i$ dan $w=1-3i$. Hitung $z/w$ dan invers w.
+
+18. Diketahui $z=-5-i$ dan $w=2-2i$. Hitung $z/w$ dan invers w.
+
+19. Diketahui $z=-4$ dan $w=3-i$. Hitung $z/w$ dan invers w.
+
+20. Diketahui $z=-3+i$ dan $w=4$. Hitung $z/w$ dan invers w.
+
+21. Diketahui $z=-2+2i$ dan $w=1+i$. Hitung $z/w$ dan invers w.
+
+22. Diketahui $z=-1-2i$ dan $w=2+2i$. Hitung $z/w$ dan invers w.
+
+23. Diketahui $z=-i$ dan $w=3+3i$. Hitung $z/w$ dan invers w.
+
+24. Diketahui $z=1$ dan $w=4-3i$. Hitung $z/w$ dan invers w.
+
+25. Diketahui $z=2+i$ dan $w=1-2i$. Hitung $z/w$ dan invers w.
+
+26. Diketahui $z=3+2i$ dan $w=2-i$. Hitung $z/w$ dan invers w.
+
+27. Diketahui $z=4-2i$ dan $w=3$. Hitung $z/w$ dan invers w.
+
+28. Diketahui $z=5-i$ dan $w=4+i$. Hitung $z/w$ dan invers w.
+
+29. Diketahui $z=6$ dan $w=1+2i$. Hitung $z/w$ dan invers w.
+
+30. Diketahui $z=7+i$ dan $w=2+3i$. Hitung $z/w$ dan invers w.
+
+31. Diketahui $z=8+2i$ dan $w=3-3i$. Hitung $z/w$ dan invers w.
+
+32. Diketahui $z=9-2i$ dan $w=4-2i$. Hitung $z/w$ dan invers w.
+
+33. Diketahui $z=10-i$ dan $w=1-i$. Hitung $z/w$ dan invers w.
+
+34. Diketahui $z=11$ dan $w=2$. Hitung $z/w$ dan invers w.
+
+35. Diketahui $z=-6-3i$. Cari konjugat, bagian real, bagian imajiner, modulus, dan $z\bar z$.
+
+36. Diketahui $z=-5-2i$. Cari konjugat, bagian real, bagian imajiner, modulus, dan $z\bar z$.
+
+37. Diketahui $z=-4-i$. Cari konjugat, bagian real, bagian imajiner, modulus, dan $z\bar z$.
+
+38. Diketahui $z=-3$. Cari konjugat, bagian real, bagian imajiner, modulus, dan $z\bar z$.
+
+39. Diketahui $z=-2+i$. Cari konjugat, bagian real, bagian imajiner, modulus, dan $z\bar z$.
+
+40. Diketahui $z=-1+2i$. Cari konjugat, bagian real, bagian imajiner, modulus, dan $z\bar z$.
+
+41. Diketahui $z=3i$. Cari konjugat, bagian real, bagian imajiner, modulus, dan $z\bar z$.
+
+42. Diketahui $z=1-3i$. Cari konjugat, bagian real, bagian imajiner, modulus, dan $z\bar z$.
+
+43. Diketahui $z=2-2i$. Cari konjugat, bagian real, bagian imajiner, modulus, dan $z\bar z$.
+
+44. Diketahui $z=3-i$. Cari konjugat, bagian real, bagian imajiner, modulus, dan $z\bar z$.
+
+45. Diketahui $z=4$. Cari konjugat, bagian real, bagian imajiner, modulus, dan $z\bar z$.
+
+46. Diketahui $z=5+i$. Cari konjugat, bagian real, bagian imajiner, modulus, dan $z\bar z$.
+
+47. Sederhanakan $i^{-101}$.
+
+48. Sederhanakan $i^{-12}$.
+
+49. Sederhanakan $i^{-7}$.
+
+50. Sederhanakan $i^{-4}$.
+
+51. Sederhanakan $i^{-1}$.
+
+52. Sederhanakan $i^{0}$.
+
+53. Sederhanakan $i^{1}$.
+
+54. Sederhanakan $i^{2}$.
+
+55. Sederhanakan $i^{3}$.
+
+56. Sederhanakan $i^{4}$.
+
+57. Sederhanakan $i^{5}$.
+
+58. Sederhanakan $i^{17}$.
+
+59. Sederhanakan $i^{28}$.
+
+60. Sederhanakan $i^{63}$.
+
+61. Sederhanakan $i^{80}$.
+
+62. Sederhanakan $i^{103}$.
+
+63. Temukan kedua akar kuadrat dari $7+24i$.
+
+64. Temukan kedua akar kuadrat dari $5+12i$.
+
+65. Temukan kedua akar kuadrat dari $3+4i$.
+
+66. Temukan kedua akar kuadrat dari $1$.
+
+67. Temukan kedua akar kuadrat dari $-1$.
+
+68. Temukan kedua akar kuadrat dari $-3+4i$.
+
+69. Temukan kedua akar kuadrat dari $-5-12i$.
+
+70. Temukan kedua akar kuadrat dari $5-12i$.
+
+71. Temukan kedua akar kuadrat dari $15-8i$.
+
+72. Temukan kedua akar kuadrat dari $25$.
+
+73. Ubah $2+2i$ ke bentuk polar.
+
+74. Ubah $-3+3i$ ke bentuk polar.
+
+75. Ubah $-4-4i$ ke bentuk polar.
+
+76. Ubah $5-5i$ ke bentuk polar.
+
+77. Ubah $3+3\sqrt3i$ ke bentuk polar.
+
+78. Ubah $-2+2\sqrt3i$ ke bentuk polar.
+
+79. Ubah $-1-\sqrt3i$ ke bentuk polar.
+
+80. Ubah $4-4\sqrt3i$ ke bentuk polar.
+
+81. Ubah $7$ ke bentuk polar.
+
+82. Ubah $-8$ ke bentuk polar.
+
+83. Ubah $6i$ ke bentuk polar.
+
+84. Ubah $-9i$ ke bentuk polar.
+
+85. Ubah $2e^{i\pi/6}$ ke bentuk kartesius dan gambarkan posisinya.
+
+86. Ubah $4e^{i\pi/3}$ ke bentuk kartesius dan gambarkan posisinya.
+
+87. Ubah $3e^{i\pi/4}$ ke bentuk kartesius dan gambarkan posisinya.
+
+88. Ubah $e^{3\pi i}$ ke bentuk kartesius dan gambarkan posisinya.
+
+89. Ubah $5e^{-i\pi/2}$ ke bentuk kartesius dan gambarkan posisinya.
+
+90. Ubah $2e^{-i\pi/3}$ ke bentuk kartesius dan gambarkan posisinya.
+
+91. Ubah $e^{-5\pi i/4}$ ke bentuk kartesius dan gambarkan posisinya.
+
+92. Ubah $3e^{2\pi i/3}$ ke bentuk kartesius dan gambarkan posisinya.
+
+93. Ubah $e^{-i\pi}$ ke bentuk kartesius dan gambarkan posisinya.
+
+94. Ubah $2e^{-i\pi/6}$ ke bentuk kartesius dan gambarkan posisinya.
+
+95. Cari semua akar pangkat 2 dari $4e^{i(-3\pi/6)}$.
+
+96. Cari semua akar pangkat 3 dari $27e^{i(-2\pi/6)}$.
+
+97. Cari semua akar pangkat 4 dari $256e^{i(-1\pi/6)}$.
+
+98. Cari semua akar pangkat 5 dari $32e^{i(0\pi/6)}$.
+
+99. Cari semua akar pangkat 2 dari $9e^{i(1\pi/6)}$.
+
+100. Cari semua akar pangkat 3 dari $64e^{i(2\pi/6)}$.
+
+101. Cari semua akar pangkat 4 dari $16e^{i(3\pi/6)}$.
+
+102. Cari semua akar pangkat 5 dari $243e^{i(-3\pi/6)}$.
+
+103. Cari semua akar pangkat 2 dari $16e^{i(-2\pi/6)}$.
+
+104. Cari semua akar pangkat 3 dari $8e^{i(-1\pi/6)}$.
+
+105. Cari semua akar pangkat 4 dari $81e^{i(0\pi/6)}$.
+
+106. Cari semua akar pangkat 5 dari $1024e^{i(1\pi/6)}$.
+
+107. Gambarkan semua akar kesatuan berorde 2, lalu tulis bentuk polarnya.
+
+108. Gambarkan semua akar kesatuan berorde 3, lalu tulis bentuk polarnya.
+
+109. Gambarkan semua akar kesatuan berorde 4, lalu tulis bentuk polarnya.
+
+110. Gambarkan semua akar kesatuan berorde 5, lalu tulis bentuk polarnya.
+
+111. Gambarkan semua akar kesatuan berorde 6, lalu tulis bentuk polarnya.
+
+112. Gambarkan semua akar kesatuan berorde 7, lalu tulis bentuk polarnya.
+
+113. Gambarkan semua akar kesatuan berorde 8, lalu tulis bentuk polarnya.
+
+114. Gambarkan semua akar kesatuan berorde 9, lalu tulis bentuk polarnya.
+
+115. Uraikan $(2+\pi i)(\pi-3i)$.
+
+116. Uraikan $(2\sqrt2i)(\pi-4i)$.
+
+117. Uraikan $(i+2)(i-3)(i+4)$.
+
+118. Hitung $(1-2i)\pi i$.
+
+119. Hitung $(2+i)/i$.
+
+120. Buktikan komutativitas penjumlahan dan perkalian dalam model pasangan.
+
+121. Buktikan asosiativitas perkalian.
+
+122. Buktikan hanya $i$ dan $-i$ yang kuadratnya −1.
+
+123. Buktikan identitas konjugat jumlah, hasil kali dan konjugasi ganda.
+
+124. Apakah $z-\bar z=2\operatorname{Im}z$ benar?
+
+125. Buktikan invers z nonnol ada dan unik.
+
+126. Buktikan tidak ada pembagi nol nonnol.
+
+127. Buktikan $|zw|=|z||w|$.
+
+128. Buktikan ketaksamaan segitiga.
+
+129. Buktikan $\operatorname{Im}z\le|\operatorname{Im}z|\le|z|$.
+
+130. Hitung $|z/\bar z|$ untuk z nonnol.
+
+131. Mengapa argumen nol tidak unik?
+
+132. Buktikan sudut hasil kali polar dijumlahkan.
+
+133. Turunkan rumus kosinus dan sinus dari $e^{i\theta}$ dan $e^{-i\theta}$.
+
+134. Buktikan tepat n akar berbeda dari z nonnol.
+
+135. Ada berapa akar berbeda dari $w^n=0$ untuk n positif?
+
+136. Mengapa batas jumlah akar polinomial berbeda berlaku juga di kompleks?
+
+137. Selesaikan $z^2-6z+13=0$.
+
+138. Diketahui $z=2e^{i\pi/4},w=3e^{i\pi/6}$. Hitung hasil kali dan hasil bagi.
+
+139. Apa makna geometri perkalian dengan i?
+
+140. Mengapa definisi $e^{i\theta}$ di sini belum membuktikan deret eksponensial?
+
+141. Bagaimana akar kesatuan berperilaku terhadap perkalian dan invers?
 
 ##### 6. Pembahasan latihan
 
-1. Sum -10 + (1)i; diff -4 + (-5)i; prod 27 + (-15)i.
-2. Sum -8 + (1)i; diff -4 + (-3)i; prod 14 + (-10)i.
-3. Sum -6 + (1)i; diff -4 + (-1)i; prod 5 + (-5)i.
-4. Sum -4 + (1)i; diff -4 + (1)i; prod 0 + (0)i.
-5. Sum -2 + (1)i; diff -4 + (3)i; prod -1 + (5)i.
-6. Sum 0 + (-4)i; diff -4 + (0)i; prod -8 + (0)i.
-7. Sum 2 + (2)i; diff -4 + (-4)i; prod 0 + (-6)i.
-8. Sum -3 + (2)i; diff 3 + (-2)i; prod 0 + (0)i.
-9. Sum -1 + (2)i; diff 3 + (0)i; prod -3 + (-1)i.
-10. Sum 1 + (2)i; diff 3 + (2)i; prod -2 + (-2)i.
-11. Sum 3 + (-3)i; diff 3 + (-1)i; prod -2 + (-3)i.
-12. Sum 5 + (-3)i; diff 3 + (1)i; prod 2 + (-9)i.
-13. Sum 7 + (3)i; diff 3 + (-3)i; prod 10 + (15)i.
-14. Sum 9 + (3)i; diff 3 + (-1)i; prod 16 + (15)i.
-15. Sum 4 + (3)i; diff 10 + (1)i; prod -23 + (1)i.
-16. Sum 6 + (-2)i; diff 10 + (-2)i; prod -16 + (4)i.
-17. z/w=0 + (-2)i; inverse 1/10 + (3/10)i; denom 10.
-18. z/w=-1 + (-3/2)i; inverse 1/4 + (1/4)i; denom 8.
-19. z/w=-6/5 + (-2/5)i; inverse 3/10 + (1/10)i; denom 10.
-20. z/w=-3/4 + (1/4)i; inverse 1/4 + (0)i; denom 16.
-21. z/w=0 + (2)i; inverse 1/2 + (-1/2)i; denom 2.
-22. z/w=-3/4 + (-1/4)i; inverse 1/4 + (-1/4)i; denom 8.
-23. z/w=-1/6 + (-1/6)i; inverse 1/6 + (-1/6)i; denom 18.
-24. z/w=4/25 + (3/25)i; inverse 4/25 + (3/25)i; denom 25.
-25. z/w=0 + (1)i; inverse 1/5 + (2/5)i; denom 5.
-26. z/w=4/5 + (7/5)i; inverse 2/5 + (1/5)i; denom 5.
-27. z/w=4/3 + (-2/3)i; inverse 1/3 + (0)i; denom 9.
-28. z/w=19/17 + (-9/17)i; inverse 4/17 + (-1/17)i; denom 17.
-29. z/w=6/5 + (-12/5)i; inverse 1/5 + (-2/5)i; denom 5.
-30. z/w=17/13 + (-19/13)i; inverse 2/13 + (-3/13)i; denom 13.
-31. z/w=1 + (5/3)i; inverse 1/6 + (1/6)i; denom 18.
-32. z/w=2 + (1/2)i; inverse 1/5 + (1/10)i; denom 20.
-33. z/w=11/2 + (9/2)i; inverse 1/2 + (1/2)i; denom 2.
-34. z/w=11/2 + (0)i; inverse 1/2 + (0)i; denom 4.
-35. bar z=-6 + (3)i, Re=-6, Im=-3, |z|=√45, zbarz=45.
-36. bar z=-5 + (2)i, Re=-5, Im=-2, |z|=√29, zbarz=29.
-37. bar z=-4 + (1)i, Re=-4, Im=-1, |z|=√17, zbarz=17.
-38. bar z=-3 + (0)i, Re=-3, Im=0, |z|=√9, zbarz=9.
-39. bar z=-2 + (-1)i, Re=-2, Im=1, |z|=√5, zbarz=5.
-40. bar z=-1 + (-2)i, Re=-1, Im=2, |z|=√5, zbarz=5.
-41. bar z=0 + (-3)i, Re=0, Im=3, |z|=√9, zbarz=9.
-42. bar z=1 + (3)i, Re=1, Im=-3, |z|=√10, zbarz=10.
-43. bar z=2 + (2)i, Re=2, Im=-2, |z|=√8, zbarz=8.
-44. bar z=3 + (1)i, Re=3, Im=-1, |z|=√10, zbarz=10.
-45. bar z=4 + (0)i, Re=4, Im=0, |z|=√16, zbarz=16.
-46. bar z=5 + (-1)i, Re=5, Im=1, |z|=√26, zbarz=26.
-47. −i
-48. 1
-49. i
-50. 1
-51. −i
-52. 1
-53. i
-54. −1
-55. −i
-56. 1
-57. i
-58. i
-59. 1
-60. −i
-61. 1
-62. −i
-63. ±(-4 + (-3)i), verify squares.
-64. ±(-3 + (-2)i), verify squares.
-65. ±(-2 + (-1)i), verify squares.
-66. ±(-1 + (0)i), verify squares.
-67. ±(0 + (1)i), verify squares.
-68. ±(1 + (2)i), verify squares.
-69. ±(2 + (-3)i), verify squares.
-70. ±(3 + (-2)i), verify squares.
-71. ±(4 + (-1)i), verify squares.
-72. ±(5 + (0)i), verify squares.
-73. (r,θ)=(2√2, π/4), z=r e^{iθ}.
-74. (r,θ)=(3√2,3π/4), z=r e^{iθ}.
-75. (r,θ)=(4√2,5π/4), z=r e^{iθ}.
-76. (r,θ)=(5√2,7π/4), z=r e^{iθ}.
-77. (r,θ)=(6,π/3), z=r e^{iθ}.
-78. (r,θ)=(4,2π/3), z=r e^{iθ}.
-79. (r,θ)=(2,4π/3), z=r e^{iθ}.
-80. (r,θ)=(8,5π/3), z=r e^{iθ}.
-81. (r,θ)=(7,0), z=r e^{iθ}.
-82. (r,θ)=(8,π), z=r e^{iθ}.
-83. (r,θ)=(6,π/2), z=r e^{iθ}.
-84. (r,θ)=(9,3π/2), z=r e^{iθ}.
-85. √3+i
-86. 2+2√3 i
-87. 3√2/2+3√2 i/2
-88. −1
-89. −5i
-90. 1−√3 i
-91. −√2/2+√2 i/2
-92. −3/2+3√3 i/2
-93. −1
-94. √3−i
-95. w_k=2 e^{i((-3π/6+2kπ)/2)}, k=0,...,1; distinct by phase.
-96. w_k=3 e^{i((-2π/6+2kπ)/3)}, k=0,...,2; distinct by phase.
-97. w_k=4 e^{i((-1π/6+2kπ)/4)}, k=0,...,3; distinct by phase.
-98. w_k=2 e^{i((0π/6+2kπ)/5)}, k=0,...,4; distinct by phase.
-99. w_k=3 e^{i((1π/6+2kπ)/2)}, k=0,...,1; distinct by phase.
-100. w_k=4 e^{i((2π/6+2kπ)/3)}, k=0,...,2; distinct by phase.
-101. w_k=2 e^{i((3π/6+2kπ)/4)}, k=0,...,3; distinct by phase.
-102. w_k=3 e^{i((-3π/6+2kπ)/5)}, k=0,...,4; distinct by phase.
-103. w_k=4 e^{i((-2π/6+2kπ)/2)}, k=0,...,1; distinct by phase.
-104. w_k=2 e^{i((-1π/6+2kπ)/3)}, k=0,...,2; distinct by phase.
-105. w_k=3 e^{i((0π/6+2kπ)/4)}, k=0,...,3; distinct by phase.
-106. w_k=4 e^{i((1π/6+2kπ)/5)}, k=0,...,4; distinct by phase.
-107. e^{2πik/2} for k=0,...,1; equally spaced, norm1.
-108. e^{2πik/3} for k=0,...,2; equally spaced, norm1.
-109. e^{2πik/4} for k=0,...,3; equally spaced, norm1.
-110. e^{2πik/5} for k=0,...,4; equally spaced, norm1.
-111. e^{2πik/6} for k=0,...,5; equally spaced, norm1.
-112. e^{2πik/7} for k=0,...,6; equally spaced, norm1.
-113. e^{2πik/8} for k=0,...,7; equally spaced, norm1.
-114. e^{2πik/9} for k=0,...,8; equally spaced, norm1.
-115. Real 2π+3π=5π, imaginary π²−6, result5π+(π²−6)i.
-116. 8√2+2π√2 i.
-117. First −7−i; times 4+i gives −27−11i.
-118. 2π+πi.
-119. 1−2i.
-120. Swap components; real commutativity makes both formulas same.
-121. Expand (zw)h and z(wh) in pairs; components same by distributivity.
-122. x²−y²=−1,2xy=0; y=0 impossible ⇒x=0,y=±1.
-123. Expand pair arithmetic; imaginary sign flipped, product conjugation both signs.
-124. No, z−barz=2i Im(z), so divide2i.
-125. barz/(x²+y²) multiplies to1; any two inverses cancel.
-126. zw=0 and z≠0 multiply inverse ⇒w=0.
-127. Square norms via zbarz and conjugate product, take nonnegative roots.
-128. Dot cross term ≤|z||w|; square bound.
-129. y≤|y| and y²≤x²+y².
-130. 1 because equal moduli.
-131. r=0, any angle yields origin; cannot normalize.
-132. Expand unit factors and use sine/cos sum.
-133. Sum definitions /(2), difference /(2i).
-134. ρ^n=r positive unique; nφ=θ+2kπ. Representatives k=0..n−1 distinct and cover modulo n.
-135. One, w=0, since |w|^n=0.
-136. Proof uses factorization and no zero divisors; both hold in C.
-137. (z−3)²=−4 ⇒3±2i.
-138. 6e^{i5π/12}, (2/3)e^{iπ/12}.
-139. CCW90° rotation, modulus1.
-140. We define by trig; relation to exp extension of calculus is later.
-141. Add phase index modulo n, inverse index−k, stays root.
+1. Jumlah $-10+i$; selisih $-4-5i$; hasil kali $27-15i$. Jumlahkan komponen, lalu gunakan aturan perkalian dengan $i^2=-1$.
+
+2. Jumlah $-8+i$; selisih $-4-3i$; hasil kali $14-10i$. Jumlahkan komponen, lalu gunakan aturan perkalian dengan $i^2=-1$.
+
+3. Jumlah $-6+i$; selisih $-4-i$; hasil kali $5-5i$. Jumlahkan komponen, lalu gunakan aturan perkalian dengan $i^2=-1$.
+
+4. Jumlah $-4+i$; selisih $-4+i$; hasil kali $0$. Jumlahkan komponen, lalu gunakan aturan perkalian dengan $i^2=-1$.
+
+5. Jumlah $-2+i$; selisih $-4+3i$; hasil kali $-1+5i$. Jumlahkan komponen, lalu gunakan aturan perkalian dengan $i^2=-1$.
+
+6. Jumlah $-4i$; selisih $-4$; hasil kali $-8$. Jumlahkan komponen, lalu gunakan aturan perkalian dengan $i^2=-1$.
+
+7. Jumlah $2+2i$; selisih $-4-4i$; hasil kali $-6i$. Jumlahkan komponen, lalu gunakan aturan perkalian dengan $i^2=-1$.
+
+8. Jumlah $-3+2i$; selisih $3-2i$; hasil kali $0$. Jumlahkan komponen, lalu gunakan aturan perkalian dengan $i^2=-1$.
+
+9. Jumlah $-1+2i$; selisih $3$; hasil kali $-3-i$. Jumlahkan komponen, lalu gunakan aturan perkalian dengan $i^2=-1$.
+
+10. Jumlah $1+2i$; selisih $3+2i$; hasil kali $-2-2i$. Jumlahkan komponen, lalu gunakan aturan perkalian dengan $i^2=-1$.
+
+11. Jumlah $3-3i$; selisih $3-i$; hasil kali $-2-3i$. Jumlahkan komponen, lalu gunakan aturan perkalian dengan $i^2=-1$.
+
+12. Jumlah $5-3i$; selisih $3+i$; hasil kali $2-9i$. Jumlahkan komponen, lalu gunakan aturan perkalian dengan $i^2=-1$.
+
+13. Jumlah $7+3i$; selisih $3-3i$; hasil kali $10+15i$. Jumlahkan komponen, lalu gunakan aturan perkalian dengan $i^2=-1$.
+
+14. Jumlah $9+3i$; selisih $3-i$; hasil kali $16+15i$. Jumlahkan komponen, lalu gunakan aturan perkalian dengan $i^2=-1$.
+
+15. Jumlah $4+3i$; selisih $10+i$; hasil kali $-23+i$. Jumlahkan komponen, lalu gunakan aturan perkalian dengan $i^2=-1$.
+
+16. Jumlah $6-2i$; selisih $10-2i$; hasil kali $-16+4i$. Jumlahkan komponen, lalu gunakan aturan perkalian dengan $i^2=-1$.
+
+17. Penyebut modulus kuadrat adalah $|w|^2=10$. Kalikan dengan konjugat w: $z/w=-2i$; $w^{-1}=\frac{1}{10}+\frac{3}{10}i$.
+
+18. Penyebut modulus kuadrat adalah $|w|^2=8$. Kalikan dengan konjugat w: $z/w=-1-\frac{3}{2}i$; $w^{-1}=\frac{1}{4}+\frac{1}{4}i$.
+
+19. Penyebut modulus kuadrat adalah $|w|^2=10$. Kalikan dengan konjugat w: $z/w=-\frac{6}{5}-\frac{2}{5}i$; $w^{-1}=\frac{3}{10}+\frac{1}{10}i$.
+
+20. Penyebut modulus kuadrat adalah $|w|^2=16$. Kalikan dengan konjugat w: $z/w=-\frac{3}{4}+\frac{1}{4}i$; $w^{-1}=\frac{1}{4}$.
+
+21. Penyebut modulus kuadrat adalah $|w|^2=2$. Kalikan dengan konjugat w: $z/w=2i$; $w^{-1}=\frac{1}{2}-\frac{1}{2}i$.
+
+22. Penyebut modulus kuadrat adalah $|w|^2=8$. Kalikan dengan konjugat w: $z/w=-\frac{3}{4}-\frac{1}{4}i$; $w^{-1}=\frac{1}{4}-\frac{1}{4}i$.
+
+23. Penyebut modulus kuadrat adalah $|w|^2=18$. Kalikan dengan konjugat w: $z/w=-\frac{1}{6}-\frac{1}{6}i$; $w^{-1}=\frac{1}{6}-\frac{1}{6}i$.
+
+24. Penyebut modulus kuadrat adalah $|w|^2=25$. Kalikan dengan konjugat w: $z/w=\frac{4}{25}+\frac{3}{25}i$; $w^{-1}=\frac{4}{25}+\frac{3}{25}i$.
+
+25. Penyebut modulus kuadrat adalah $|w|^2=5$. Kalikan dengan konjugat w: $z/w=i$; $w^{-1}=\frac{1}{5}+\frac{2}{5}i$.
+
+26. Penyebut modulus kuadrat adalah $|w|^2=5$. Kalikan dengan konjugat w: $z/w=\frac{4}{5}+\frac{7}{5}i$; $w^{-1}=\frac{2}{5}+\frac{1}{5}i$.
+
+27. Penyebut modulus kuadrat adalah $|w|^2=9$. Kalikan dengan konjugat w: $z/w=\frac{4}{3}-\frac{2}{3}i$; $w^{-1}=\frac{1}{3}$.
+
+28. Penyebut modulus kuadrat adalah $|w|^2=17$. Kalikan dengan konjugat w: $z/w=\frac{19}{17}-\frac{9}{17}i$; $w^{-1}=\frac{4}{17}-\frac{1}{17}i$.
+
+29. Penyebut modulus kuadrat adalah $|w|^2=5$. Kalikan dengan konjugat w: $z/w=\frac{6}{5}-\frac{12}{5}i$; $w^{-1}=\frac{1}{5}-\frac{2}{5}i$.
+
+30. Penyebut modulus kuadrat adalah $|w|^2=13$. Kalikan dengan konjugat w: $z/w=\frac{17}{13}-\frac{19}{13}i$; $w^{-1}=\frac{2}{13}-\frac{3}{13}i$.
+
+31. Penyebut modulus kuadrat adalah $|w|^2=18$. Kalikan dengan konjugat w: $z/w=1+\frac{5}{3}i$; $w^{-1}=\frac{1}{6}+\frac{1}{6}i$.
+
+32. Penyebut modulus kuadrat adalah $|w|^2=20$. Kalikan dengan konjugat w: $z/w=2+\frac{1}{2}i$; $w^{-1}=\frac{1}{5}+\frac{1}{10}i$.
+
+33. Penyebut modulus kuadrat adalah $|w|^2=2$. Kalikan dengan konjugat w: $z/w=\frac{11}{2}+\frac{9}{2}i$; $w^{-1}=\frac{1}{2}+\frac{1}{2}i$.
+
+34. Penyebut modulus kuadrat adalah $|w|^2=4$. Kalikan dengan konjugat w: $z/w=\frac{11}{2}$; $w^{-1}=\frac{1}{2}$.
+
+35. Konjugat $-6+3i$; bagian real -6, bagian imajiner -3; modulus $\sqrt{45}$; $z\bar z=45$.
+
+36. Konjugat $-5+2i$; bagian real -5, bagian imajiner -2; modulus $\sqrt{29}$; $z\bar z=29$.
+
+37. Konjugat $-4+i$; bagian real -4, bagian imajiner -1; modulus $\sqrt{17}$; $z\bar z=17$.
+
+38. Konjugat $-3$; bagian real -3, bagian imajiner 0; modulus $\sqrt{9}$; $z\bar z=9$.
+
+39. Konjugat $-2-i$; bagian real -2, bagian imajiner 1; modulus $\sqrt{5}$; $z\bar z=5$.
+
+40. Konjugat $-1-2i$; bagian real -1, bagian imajiner 2; modulus $\sqrt{5}$; $z\bar z=5$.
+
+41. Konjugat $-3i$; bagian real 0, bagian imajiner 3; modulus $\sqrt{9}$; $z\bar z=9$.
+
+42. Konjugat $1+3i$; bagian real 1, bagian imajiner -3; modulus $\sqrt{10}$; $z\bar z=10$.
+
+43. Konjugat $2+2i$; bagian real 2, bagian imajiner -2; modulus $\sqrt{8}$; $z\bar z=8$.
+
+44. Konjugat $3+i$; bagian real 3, bagian imajiner -1; modulus $\sqrt{10}$; $z\bar z=10$.
+
+45. Konjugat $4$; bagian real 4, bagian imajiner 0; modulus $\sqrt{16}$; $z\bar z=16$.
+
+46. Konjugat $5-i$; bagian real 5, bagian imajiner 1; modulus $\sqrt{26}$; $z\bar z=26$.
+
+47. Sisa -101 modulo 4 adalah 3; jadi $-i$.
+
+48. Sisa -12 modulo 4 adalah 0; jadi $1$.
+
+49. Sisa -7 modulo 4 adalah 1; jadi $i$.
+
+50. Sisa -4 modulo 4 adalah 0; jadi $1$.
+
+51. Sisa -1 modulo 4 adalah 3; jadi $-i$.
+
+52. Sisa 0 modulo 4 adalah 0; jadi $1$.
+
+53. Sisa 1 modulo 4 adalah 1; jadi $i$.
+
+54. Sisa 2 modulo 4 adalah 2; jadi $-1$.
+
+55. Sisa 3 modulo 4 adalah 3; jadi $-i$.
+
+56. Sisa 4 modulo 4 adalah 0; jadi $1$.
+
+57. Sisa 5 modulo 4 adalah 1; jadi $i$.
+
+58. Sisa 17 modulo 4 adalah 1; jadi $i$.
+
+59. Sisa 28 modulo 4 adalah 0; jadi $1$.
+
+60. Sisa 63 modulo 4 adalah 3; jadi $-i$.
+
+61. Sisa 80 modulo 4 adalah 0; jadi $1$.
+
+62. Sisa 103 modulo 4 adalah 3; jadi $-i$.
+
+63. Modulus 25. Akar $\pm(4+3i)$; kuadrat salah satu akar kembali menjadi $7+24i$.
+
+64. Modulus 13. Akar $\pm(3+2i)$; kuadrat salah satu akar kembali menjadi $5+12i$.
+
+65. Modulus 5. Akar $\pm(2+i)$; kuadrat salah satu akar kembali menjadi $3+4i$.
+
+66. Modulus 1. Akar $\pm(1)$; kuadrat salah satu akar kembali menjadi $1$.
+
+67. Modulus 1. Akar $\pm(i)$; kuadrat salah satu akar kembali menjadi $-1$.
+
+68. Modulus 5. Akar $\pm(1+2i)$; kuadrat salah satu akar kembali menjadi $-3+4i$.
+
+69. Modulus 13. Akar $\pm(2-3i)$; kuadrat salah satu akar kembali menjadi $-5-12i$.
+
+70. Modulus 13. Akar $\pm(3-2i)$; kuadrat salah satu akar kembali menjadi $5-12i$.
+
+71. Modulus 17. Akar $\pm(4-i)$; kuadrat salah satu akar kembali menjadi $15-8i$.
+
+72. Modulus 25. Akar $\pm(5)$; kuadrat salah satu akar kembali menjadi $25$.
+
+73. Modulus $2\sqrt2$ dan sudut utama $\pi/4$. Jadi $z=2\sqrt2e^{i(\pi/4)}$.
+
+74. Modulus $3\sqrt2$ dan sudut utama $3\pi/4$. Jadi $z=3\sqrt2e^{i(3\pi/4)}$.
+
+75. Modulus $4\sqrt2$ dan sudut utama $5\pi/4$. Jadi $z=4\sqrt2e^{i(5\pi/4)}$.
+
+76. Modulus $5\sqrt2$ dan sudut utama $7\pi/4$. Jadi $z=5\sqrt2e^{i(7\pi/4)}$.
+
+77. Modulus $6$ dan sudut utama $\pi/3$. Jadi $z=6e^{i(\pi/3)}$.
+
+78. Modulus $4$ dan sudut utama $2\pi/3$. Jadi $z=4e^{i(2\pi/3)}$.
+
+79. Modulus $2$ dan sudut utama $4\pi/3$. Jadi $z=2e^{i(4\pi/3)}$.
+
+80. Modulus $8$ dan sudut utama $5\pi/3$. Jadi $z=8e^{i(5\pi/3)}$.
+
+81. Modulus $7$ dan sudut utama $0$. Jadi $z=7e^{i(0)}$.
+
+82. Modulus $8$ dan sudut utama $\pi$. Jadi $z=8e^{i(\pi)}$.
+
+83. Modulus $6$ dan sudut utama $\pi/2$. Jadi $z=6e^{i(\pi/2)}$.
+
+84. Modulus $9$ dan sudut utama $3\pi/2$. Jadi $z=9e^{i(3\pi/2)}$.
+
+85. Gunakan kosinus dan sinus sudut: $\sqrt3+i$. Bagian real adalah koordinat mendatar, koefisien imajiner koordinat tegak.
+
+86. Gunakan kosinus dan sinus sudut: $2+2\sqrt3i$. Bagian real adalah koordinat mendatar, koefisien imajiner koordinat tegak.
+
+87. Gunakan kosinus dan sinus sudut: $\frac{3\sqrt2}2+\frac{3\sqrt2}2i$. Bagian real adalah koordinat mendatar, koefisien imajiner koordinat tegak.
+
+88. Gunakan kosinus dan sinus sudut: $-1$. Bagian real adalah koordinat mendatar, koefisien imajiner koordinat tegak.
+
+89. Gunakan kosinus dan sinus sudut: $-5i$. Bagian real adalah koordinat mendatar, koefisien imajiner koordinat tegak.
+
+90. Gunakan kosinus dan sinus sudut: $1-\sqrt3i$. Bagian real adalah koordinat mendatar, koefisien imajiner koordinat tegak.
+
+91. Gunakan kosinus dan sinus sudut: $-\frac{\sqrt2}2+\frac{\sqrt2}2i$. Bagian real adalah koordinat mendatar, koefisien imajiner koordinat tegak.
+
+92. Gunakan kosinus dan sinus sudut: $-\frac32+\frac{3\sqrt3}2i$. Bagian real adalah koordinat mendatar, koefisien imajiner koordinat tegak.
+
+93. Gunakan kosinus dan sinus sudut: $-1$. Bagian real adalah koordinat mendatar, koefisien imajiner koordinat tegak.
+
+94. Gunakan kosinus dan sinus sudut: $\sqrt3-i$. Bagian real adalah koordinat mendatar, koefisien imajiner koordinat tegak.
+
+95. Radius 2; seluruh akar $w_k=2e^{i((-3\pi/6+2k\pi)/2)}$, dengan $k=0,\ldots,1$. Sudut-sudutnya berbeda modulo $2\pi$.
+
+96. Radius 3; seluruh akar $w_k=3e^{i((-2\pi/6+2k\pi)/3)}$, dengan $k=0,\ldots,2$. Sudut-sudutnya berbeda modulo $2\pi$.
+
+97. Radius 4; seluruh akar $w_k=4e^{i((-1\pi/6+2k\pi)/4)}$, dengan $k=0,\ldots,3$. Sudut-sudutnya berbeda modulo $2\pi$.
+
+98. Radius 2; seluruh akar $w_k=2e^{i((0\pi/6+2k\pi)/5)}$, dengan $k=0,\ldots,4$. Sudut-sudutnya berbeda modulo $2\pi$.
+
+99. Radius 3; seluruh akar $w_k=3e^{i((1\pi/6+2k\pi)/2)}$, dengan $k=0,\ldots,1$. Sudut-sudutnya berbeda modulo $2\pi$.
+
+100. Radius 4; seluruh akar $w_k=4e^{i((2\pi/6+2k\pi)/3)}$, dengan $k=0,\ldots,2$. Sudut-sudutnya berbeda modulo $2\pi$.
+
+101. Radius 2; seluruh akar $w_k=2e^{i((3\pi/6+2k\pi)/4)}$, dengan $k=0,\ldots,3$. Sudut-sudutnya berbeda modulo $2\pi$.
+
+102. Radius 3; seluruh akar $w_k=3e^{i((-3\pi/6+2k\pi)/5)}$, dengan $k=0,\ldots,4$. Sudut-sudutnya berbeda modulo $2\pi$.
+
+103. Radius 4; seluruh akar $w_k=4e^{i((-2\pi/6+2k\pi)/2)}$, dengan $k=0,\ldots,1$. Sudut-sudutnya berbeda modulo $2\pi$.
+
+104. Radius 2; seluruh akar $w_k=2e^{i((-1\pi/6+2k\pi)/3)}$, dengan $k=0,\ldots,2$. Sudut-sudutnya berbeda modulo $2\pi$.
+
+105. Radius 3; seluruh akar $w_k=3e^{i((0\pi/6+2k\pi)/4)}$, dengan $k=0,\ldots,3$. Sudut-sudutnya berbeda modulo $2\pi$.
+
+106. Radius 4; seluruh akar $w_k=4e^{i((1\pi/6+2k\pi)/5)}$, dengan $k=0,\ldots,4$. Sudut-sudutnya berbeda modulo $2\pi$.
+
+107. Akar $e^{2\pi ik/2}$ untuk $k=0,\ldots,1$; jarak sudut berurutan $2\pi/2$ dan modulus masing-masing 1.
+
+108. Akar $e^{2\pi ik/3}$ untuk $k=0,\ldots,2$; jarak sudut berurutan $2\pi/3$ dan modulus masing-masing 1.
+
+109. Akar $e^{2\pi ik/4}$ untuk $k=0,\ldots,3$; jarak sudut berurutan $2\pi/4$ dan modulus masing-masing 1.
+
+110. Akar $e^{2\pi ik/5}$ untuk $k=0,\ldots,4$; jarak sudut berurutan $2\pi/5$ dan modulus masing-masing 1.
+
+111. Akar $e^{2\pi ik/6}$ untuk $k=0,\ldots,5$; jarak sudut berurutan $2\pi/6$ dan modulus masing-masing 1.
+
+112. Akar $e^{2\pi ik/7}$ untuk $k=0,\ldots,6$; jarak sudut berurutan $2\pi/7$ dan modulus masing-masing 1.
+
+113. Akar $e^{2\pi ik/8}$ untuk $k=0,\ldots,7$; jarak sudut berurutan $2\pi/8$ dan modulus masing-masing 1.
+
+114. Akar $e^{2\pi ik/9}$ untuk $k=0,\ldots,8$; jarak sudut berurutan $2\pi/9$ dan modulus masing-masing 1.
+
+115. Bagian real $2\pi+3\pi=5\pi$; bagian imajiner $\pi^2-6$. Hasil $5\pi+(\pi^2-6)i$.
+
+116. Gunakan $i^2=-1$: hasil $8\sqrt2+2\pi\sqrt2i$.
+
+117. Dua faktor pertama memberi $-7-i$. Kalikan dengan $4+i$ untuk mendapat $-27-11i$.
+
+118. Hasil $2\pi+\pi i$ setelah mengganti $i^2=-1$.
+
+119. Kalikan dengan $i^{-1}=-i$, hasil $1-2i$.
+
+120. Tukar dua pasangan dalam kedua definisi; komponen hasil sama oleh komutativitas operasi real.
+
+121. Tuliskan $(zw)h$ dan $z(wh)$ dengan model pasangan; buka kurung seperti pada §1.2 dan cocokkan komponen.
+
+122. Dari $x^2-y^2=-1$ dan $2xy=0$, y=0 mustahil, jadi x=0 dan $y=\pm1$.
+
+123. Gunakan komponen real dan imajiner. Konjugasi membalik tanda koefisien imajiner; ekspansi hasil kali memberi identitas.
+
+124. Tidak. Rumus benar $z-\bar z=2i\operatorname{Im}z$.
+
+125. Bentuk $\bar z/|z|^2$ menghasilkan 1 bila dikali z. Jika $wz=vz=1$, maka $w=w(zv)=v$.
+
+126. Jika $zw=0$ dan $z\ne0$, kalikan dengan invers z untuk menghasilkan w=0.
+
+127. Kuadratkan kedua sisi, gunakan $z\bar z=|z|^2$ dan konjugat hasil kali, lalu ambil akar nonnegatif.
+
+128. Buka kuadrat $|z+w|^2$, gunakan batas hasil kali titik, lalu ambil akar.
+
+129. Koefisien y real memenuhi $y\le|y|$ dan $y^2\le x^2+y^2$.
+
+130. 1, sebab z dan konjugatnya memiliki modulus sama.
+
+131. Radius nol membuat setiap sudut menghasilkan titik asal; pembagian dengan radius tidak sah.
+
+132. Buka hasil kali faktor lingkaran satuan dengan rumus sinus dan kosinus penjumlahan sudut.
+
+133. Jumlah kedua definisi dibagi 2 memberi kosinus; selisih dibagi 2i memberi sinus.
+
+134. Radius unik $r^{1/n}$; sudut $\phi=(\theta+2k\pi)/n$. Sisa k modulo n menghasilkan n titik berbeda dan mencakup semuanya.
+
+135. Satu, w=0, sebab $|w|^n=0$.
+
+136. Bukti teorema faktor hanya memakai aturan aljabar dan ketiadaan pembagi nol, keduanya berlaku.
+
+137. Lengkapi kuadrat $(z-3)^2=-4$, jadi $z=3\pm2i$.
+
+138. Kalikan/bagi radius dan jumlahkan/kurangkan sudut: $6e^{5\pi i/12}$ dan $(2/3)e^{i\pi/12}$.
+
+139. Rotasi +90° terhadap asal, dengan jarak tetap.
+
+140. Kita mendefinisikannya melalui trigonometri; hubungan terhadap deret Taylor adalah teorema kalkulus lanjut.
+
+141. Tambah indeks sudut modulo n untuk hasil kali; ganti k menjadi −k untuk invers. Keduanya tetap akar kesatuan.
 
 ##### 7. Evaluasi mandiri
 
-Target20/25. Tulis rectangular/polar form, sign, principal argument modulo, nonzero denominator and exact roots; verify using product.
+Kerjakan tanpa melihat solusi. Target 20 dari 25; jika keliru pada domain, invers nol, atau jumlah akar, ulangi bagian konsep terkait meskipun nilai total sudah tinggi.
 
-1. Compute (3+2i)+(−5+4i), product.
-2. Compute (2−i)(2+i).
-3. Find inverse 3+4i.
-4. Divide (3+i)/(2−i).
-5. i^37, i^(−9).
-6. For z=−4+7i, Re,Im,barz,modulus.
-7. Correct formula z−barz.
-8. Proof zbarz=|z|².
-9. Show |zw| multiplicative.
-10. Compute |z/barz| when z≠0.
-11. Triangle inequality complex?
-12. Solve z²=−1.
-13. Polar form −3−3i.
-14. Polar form −2√3+2i.
-15. Rectangular form 4e^{−iπ/3}.
-16. Rectangular form e^{iπ}.
-17. Multiply 3e^{iπ/6}·2e^{iπ/3}.
-18. Divide 8e^{iπ/2} by2e^{iπ/4}.
-19. Proof e^{iθ}e^{iφ}=e^{i(θ+φ)}.
-20. Find square roots 8i.
-21. Find all cube roots −8.
-22. Find all fourth roots unity.
-23. Why n roots distinct when z≠0?
-24. How many distinct roots of z^5=0?
-25. Express sinθ via e^{±iθ}.
+1. Hitung $(3+2i)+(-5+4i)$ dan hasil kali kedua bilangan.
+
+2. Hitung $(2-i)(2+i)$.
+
+3. Cari invers $3+4i$.
+
+4. Hitung $(3+i)/(2-i)$.
+
+5. Hitung $i^{37}$ dan $i^{-9}$.
+
+6. Untuk $z=-4+7i$, tentukan bagian real, imajiner, konjugat dan modulus.
+
+7. Tuliskan rumus yang benar bagi $z-\bar z$.
+
+8. Buktikan $z\bar z=|z|^2$.
+
+9. Buktikan sifat perkalian modulus.
+
+10. Hitung $|z/\bar z|$ jika z nonnol.
+
+11. Nyatakan ketaksamaan segitiga kompleks.
+
+12. Selesaikan $z^2=-1$.
+
+13. Ubah $-3-3i$ ke polar.
+
+14. Ubah $-2\sqrt3+2i$ ke polar.
+
+15. Ubah $4e^{-i\pi/3}$ ke bentuk kartesius.
+
+16. Ubah $e^{i\pi}$ ke bentuk kartesius.
+
+17. Hitung $3e^{i\pi/6}\cdot2e^{i\pi/3}$.
+
+18. Bagi $8e^{i\pi/2}$ dengan $2e^{i\pi/4}$.
+
+19. Buktikan $e^{i\theta}e^{i\phi}=e^{i(\theta+\phi)}$.
+
+20. Carilah akar kuadrat 8i.
+
+21. Carilah akar pangkat tiga −8.
+
+22. Carilah semua akar kesatuan pangkat empat.
+
+23. Mengapa n akar dari z nonnol berbeda?
+
+24. Ada berapa akar berbeda dari $z^5=0$?
+
+25. Nyatakan sinus θ menggunakan $e^{i\theta}$ dan $e^{-i\theta}$.
 
 ##### 8. Pembahasan evaluasi dan audit
 
-1. Sum−2+6i; product−23+2i.
-2. 5.
-3. (3−4i)/25.
-4. (3+i)(2+i)/5=(5+5i)/5=1+i.
-5. i,−i.
-6. −4,7,−4−7i,√65.
-7. 2i Im(z).
-8. (x+iy)(x−iy)=x²+y².
-9. Square norm and conjugate product; take positive roots.
-10. 1.
-11. |z+w|≤|z|+|w| from Euclidean/dot.
-12. ±i.
-13. 3√2 e^{i5π/4}.
-14. 4e^{i5π/6}.
-15. 2−2√3 i.
-16. −1.
-17. 6e^{iπ/2}=6i.
-18. 4e^{iπ/4}.
-19. Expand with trig addition identities.
-20. 2√2 e^{iπ/4} and2√2 e^{i5π/4} ⇒±(2+2i).
-21. 2e^{i(π+2kπ)/3}, k=0,1,2.
-22. 1,i,−1,−i.
-23. Different k in0..n−1 yield angle diff not multiple2π.
-24. One, z=0.
-25. (e^{iθ}−e^{-iθ})/(2i).
+1. Jumlah $-2+6i$; hasil kali $-23+2i$.
 
-**Audit:** seluruh R1 Bab15 §§1–2 pp375–382, termasuk full end exercises. Pair model and all arithmetic properties, inverse uniqueness, conjugation, missing i in p378 corrected per visual, modulus inequalities and z/barz, pure imaginary and ±i, rectangular including irrational/π/triple products, polar all quadrants/zero, Euler symbol as definition, theorem addition/product, inverse/quotient/powers, square and nth roots distinct/exhaustive, roots unity n2–5, cos/sin expressions. Original exercise variants and explanations, not copies. Next induction and sums.
+2. Konjugat: $4+1=5$.
+
+3. Konjugat dibagi kuadrat modulus: $(3-4i)/25$.
+
+4. Kalikan pembilang dan penyebut dengan $2+i$; hasil $(5+5i)/5=1+i$.
+
+5. Masing-masing i dan −i; sisa modulo 4 ialah 1 dan 3.
+
+6. −4, 7, $-4-7i$, $\sqrt{65}$.
+
+7. $2i\operatorname{Im}z$.
+
+8. Buka perkalian $(x+iy)(x-iy)=x^2+y^2$.
+
+9. Gunakan kuadrat modulus dan konjugasi hasil kali, kemudian ambil akar nonnegatif.
+
+10. 1, modulus z dan konjugat sama.
+
+11. $|z+w|\le|z|+|w|$, dari batas hasil kali titik atau ketaksamaan segitiga geometri.
+
+12. $\pm i$.
+
+13. $3\sqrt2e^{5\pi i/4}$.
+
+14. $4e^{5\pi i/6}$.
+
+15. $2-2\sqrt3i$.
+
+16. −1, dari kosinus dan sinus π.
+
+17. $6e^{i\pi/2}=6i$.
+
+18. $4e^{i\pi/4}$.
+
+19. Gunakan definisi trigonometri dan rumus penjumlahan sudut.
+
+20. Radius $2\sqrt2$; sudut $\pi/4$ dan $5\pi/4$. Hasil $\pm(2+2i)$.
+
+21. $2e^{i(\pi+2k\pi)/3}$ untuk k=0,1,2.
+
+22. $1,i,-1,-i$.
+
+23. Beda sudut untuk indeks berbeda dalam rentang 0 sampai n−1 bukan kelipatan $2\pi$.
+
+24. Satu, z=0.
+
+25. $(e^{i\theta}-e^{-i\theta})/(2i)$.
+
+**Audit:** R1 Bab 15 §§1–2 hlm. 375–382 telah dibaca seluruhnya, termasuk kelompok latihan. Materi mencakup model pasangan, aturan operasi, konjugat, koreksi faktor i, invers dan pembagi nol, modulus serta ketaksamaan, bentuk kartesius dan polar, definisi Euler dan rumus sudut, akar kuadrat dan akar pangkat n, akar kesatuan, serta bentuk eksponensial kosinus/sinus. Semua soal dan pembahasan disusun orisinal.
 
 #### Bab 14.1 — Induksi, penjumlahan dan deret geometri
 
@@ -53147,196 +55480,214 @@ Kita bergerak dari satu perhitungan ke pernyataan tentang semua bilangan asli. K
 
 ##### A. Induksi: bagaimana mengetahui sesuatu untuk seluruh bilangan asli?
 
-Induksi (*induction*, dari Latin *inducere*, membimbing ke dalam) matematika adalah aturan pembuktian, bukan menebak pola dari beberapa contoh. Nyatakan proposisi \(P(n)\) untuk setiap bilangan asli \(n\ge1\). Prinsip induksi:
+Induksi (*induction*, dari Latin *inducere*, membimbing ke dalam) matematika adalah aturan pembuktian, bukan menebak pola dari beberapa contoh. Nyatakan proposisi $P(n)$ untuk setiap bilangan asli $n\ge1$. Prinsip induksi:
 
-1. Buktikan \(P(1)\).
-2. Untuk **sembarang** \(n\ge1\), dengan asumsi \(P(1),\ldots,P(n)\), buktikan \(P(n+1)\).
+1. Buktikan $P(1)$.
+2. Untuk **sembarang** $n\ge1$, dengan asumsi $P(1),\ldots,P(n)$, buktikan $P(n+1)$.
 
-Dengan demikian setiap anggota rantai tercapai. Induksi biasa hanya memakai \(P(n)\) pada langkah 2; induksi kuat mengizinkan semua anggota sebelumnya. Ini prinsip dasar tentang bilangan asli, bukan akibat dari beberapa contoh numerik. Bentuk ekuivalen: jika ada kegagalan, pilih indeks kegagalan terkecil; ia bukan 1, maka semua indeks sebelumnya benar dan langkah 2 membuatnya benar pula, kontradiksi. Ini menggunakan prinsip keterurutan baik bilangan asli.
+Dengan demikian setiap anggota rantai tercapai. Induksi biasa hanya memakai $P(n)$ pada langkah 2; induksi kuat mengizinkan semua anggota sebelumnya. Ini prinsip dasar tentang bilangan asli, bukan akibat dari beberapa contoh numerik. Bentuk ekuivalen: jika ada kegagalan, pilih indeks kegagalan terkecil; ia bukan 1, maka semua indeks sebelumnya benar dan langkah 2 membuatnya benar pula, kontradiksi. Ini menggunakan prinsip keterurutan baik bilangan asli.
 
-Jika mulai \(n=0\), sesuaikan basis. Jika langkah hanya \(n\to n+2\), perlu dua kasus dasar untuk menjangkau genap maupun ganjil. Jangan memakai kesimpulan \(P(n+1)\) sebagai asumsi.
+Jika mulai $n=0$, sesuaikan basis. Jika langkah hanya $n\to n+2$, perlu dua kasus dasar untuk menjangkau genap maupun ganjil. Jangan memakai kesimpulan $P(n+1)$ sebagai asumsi.
 
-**Contoh:** \(1+\cdots+n=n(n+1)/2\). Basis \(n=1\) memberi 1. Andaikan rumus berlaku pada \(n\), maka
-\[
+**Contoh:** $1+\cdots+n=n(n+1)/2$. Basis $n=1$ memberi 1. Andaikan rumus berlaku pada $n$, maka
+
+```math
 S_{n+1}=S_n+n+1=\frac{n(n+1)+2(n+1)}2
 =\frac{(n+1)(n+2)}2.
-\]
-Langkah ini benar untuk setiap \(n\ge1\). Jadi formula berlaku untuk semua \(n\ge1\); kita tidak sekadar memeriksa 1, 2, 3.
+```
 
-**Induksi palsu.** Klaim semua kelereng dalam kelompok berwarna sama. Untuk \(n+1\) kelereng, kelompok pertama \(n\) dan terakhir \(n\) mempunyai \(n-1\) anggota bersama. Jika \(n\ge2\), warna anggota bersama memang menghubungkan keduanya. Tetapi langkah pertama \(n=1\to2\) tidak punya anggota bersama! Satu kelereng merah dan satu biru membantah. Uji kasus batas adalah bagian pembuktian, bukan kosmetik.
+Langkah ini benar untuk setiap $n\ge1$. Jadi formula berlaku untuk semua $n\ge1$; kita tidak sekadar memeriksa 1, 2, 3.
+
+**Induksi palsu.** Klaim semua kelereng dalam kelompok berwarna sama. Untuk $n+1$ kelereng, kelompok pertama $n$ dan terakhir $n$ mempunyai $n-1$ anggota bersama. Jika $n\ge2$, warna anggota bersama memang menghubungkan keduanya. Tetapi langkah pertama $n=1\to2$ tidak punya anggota bersama! Satu kelereng merah dan satu biru membantah. Uji kasus batas adalah bagian pembuktian, bukan kosmetik.
 
 ##### B. Sigma, identitas jumlah, produk dan fungsi
 
-Sigma \(\Sigma\) adalah huruf Yunani yang dipakai untuk penjumlahan. Indeks \(k\) adalah variabel lokal: \(\sum_{k=1}^{4} k^2=1+4+9+16=30\). Indeks dummy berarti boleh diganti menjadi \(j\) selama batas dan ekspresi ikut diganti. Secara umum \(\sum_{k=a}^b f(k)=\sum_{j=0}^{b-a}f(j+a)\); jumlah kosong bernilai nol. Contoh \(\sum_{k=1}^{3}\sin k=\sin1+\sin2+\sin3\) (satuan radian bila tidak disebutkan); \(\sum_{k=0}^{3}2^k=1+2+4+8=15\).
+Sigma $\Sigma$ adalah huruf Yunani yang dipakai untuk penjumlahan. Indeks $k$ adalah variabel lokal: $\sum_{k=1}^{4} k^2=1+4+9+16=30$. Indeks dummy berarti boleh diganti menjadi $j$ selama batas dan ekspresi ikut diganti. Secara umum $\sum_{k=a}^b f(k)=\sum_{j=0}^{b-a}f(j+a)$; jumlah kosong bernilai nol. Contoh $\sum_{k=1}^{3}\sin k=\sin1+\sin2+\sin3$ (satuan radian bila tidak disebutkan); $\sum_{k=0}^{3}2^k=1+2+4+8=15$.
 
-Distributivitas memberi \(\sum_k(cf(k)+dg(k))=c\sum_k f(k)+d\sum_k g(k)\) untuk batas yang sama. Tidak boleh menyimpulkan \(\sum f(k)g(k)=(\sum f(k))(\sum g(k))\): untuk \(f=g=1\) dan 2 suku sisi kiri 2, kanan 4.
+Distributivitas memberi $\sum_k(cf(k)+dg(k))=c\sum_k f(k)+d\sum_k g(k)$ untuk batas yang sama. Tidak boleh menyimpulkan $\sum f(k)g(k)=(\sum f(k))(\sum g(k))$: untuk $f=g=1$ dan 2 suku sisi kiri 2, kanan 4.
 
-Tuliskan \(S_j(n)=\sum_{k=1}^n k^j\). Selain \(S_1=n(n+1)/2\), kita perlu
-\[
+Tuliskan $S_j(n)=\sum_{k=1}^n k^j$. Selain $S_1=n(n+1)/2$, kita perlu
+
+```math
 S_2(n)=\frac{n(n+1)(2n+1)}6,\quad S_3(n)=\left[\frac{n(n+1)}2\right]^2.
-\]
-Bukti induksi: basis 1 benar; selisih kandidat \(S_2\) pada \(n+1\) dan \(n\) ialah \((n+1)[(n+2)(2n+3)-n(2n+1)]/6=(n+1)^2\). Selisih kandidat \(S_3\) adalah \((n+1)^2[(n+2)^2-n^2]/4=(n+1)^3\). Jadi penambahan suku tepat.
+```
 
-Jumlah ganjil: \(\sum_{k=1}^n(2k-1)=2S_1-n=n^2\). Jumlah kuadrat ganjil: \(4S_2-4S_1+n=(4n^3-n)/3\). Masing-masing juga dapat dibuktikan melalui selisih kandidat, misal \([(4(n+1)^3-(n+1))-(4n^3-n)]/3=(2n+1)^2\). Batas \(2n,m-1,m\) tinggal substitusi ke rumus, bukan mengubah indeks diam-diam: \(S_2(2n)=2n(2n+1)(4n+1)/6\), \(S_3(m-1)=[(m-1)m/2]^2\), dan jumlah \(m\) ganjil pertama \(m^2\).
+Bukti induksi: basis 1 benar; selisih kandidat $S_2$ pada $n+1$ dan $n$ ialah $(n+1)[(n+2)(2n+3)-n(2n+1)]/6=(n+1)^2$. Selisih kandidat $S_3$ adalah $(n+1)^2[(n+2)^2-n^2]/4=(n+1)^3$. Jadi penambahan suku tepat.
 
-Keterbagian: \(P(n):6\mid n(n^2+5)\). Basis 1 memberikan 6. Selisih \(f(n+1)-f(n)=3n(n+1)+6\), habis dibagi 6 karena satu dari \(n,n+1\) genap. Cara kedua \(n(n^2+5)=(n-1)n(n+1)+6n\), produk tiga bilangan berurutan memiliki faktor 2 dan 3.
+Jumlah ganjil: $\sum_{k=1}^n(2k-1)=2S_1-n=n^2$. Jumlah kuadrat ganjil: $4S_2-4S_1+n=(4n^3-n)/3$. Masing-masing juga dapat dibuktikan melalui selisih kandidat, misal $[(4(n+1)^3-(n+1))-(4n^3-n)]/3=(2n+1)^2$. Batas $2n,m-1,m$ tinggal substitusi ke rumus, bukan mengubah indeks diam-diam: $S_2(2n)=2n(2n+1)(4n+1)/6$, $S_3(m-1)=[(m-1)m/2]^2$, dan jumlah $m$ ganjil pertama $m^2$.
+
+Keterbagian: $P(n):6\mid n(n^2+5)$. Basis 1 memberikan 6. Selisih $f(n+1)-f(n)=3n(n+1)+6$, habis dibagi 6 karena satu dari $n,n+1$ genap. Cara kedua $n(n^2+5)=(n-1)n(n+1)+6n$, produk tiga bilangan berurutan memiliki faktor 2 dan 3.
 
 Produk bertingkat:
-\[
-(1+x)(1+x^2)\cdots(1+x^{2^n}) = \frac{1-x^{2^{n+1}}}{1-x}\quad(x\ne1).
-\]
-Kalikan dengan \(1-x\): faktor pertama menghasilkan \(1-x^2\), berikutnya \(1-x^4\), terus \(1-x^{2^{n+1}}\). Induksi atau teleskop (dari Yunani *tele*, jauh dan *skopein*, melihat; pembatalan berturut-turut) menjelaskan identitas. Pada \(x=1\) produk bernilai \(2^{n+1}\); hasil bagi tertulis tidak terdefinisi, meski identitas polinomial setelah dikali tetap benar.
 
-Fungsi \(f(x+y)=f(x)f(y)\) memberi \(f(n)=f(1)^n\) untuk \(n\ge1\): ganti \(x=n,y=1\). Jika \(f\equiv0\) jangan memaksakan \(f(0)=1\). Jika \(f(xy)=f(x)+f(y)\), induksi untuk \(n\ge1\) memberi \(f(x^n)=nf(x)\); jika domain seluruh real termasuk nol, substitusi \(x=0\) bahkan memaksa \(f(y)=0\). Fungsi logaritma yang menarik membutuhkan domain positif. Jika \(g(xy)=g(x)g(y)\), \(g(x^{n+1})=g(x^n)g(x)=g(x)^{n+1}\), tanpa harus membagi dengan \(g(x)\); nol tidak dikecualikan.
+```math
+(1+x)(1+x^2)\cdots(1+x^{2^n}) = \frac{1-x^{2^{n+1}}}{1-x}\quad(x\ne1).
+```
+
+Kalikan dengan $1-x$: faktor pertama menghasilkan $1-x^2$, berikutnya $1-x^4$, terus $1-x^{2^{n+1}}$. Induksi atau teleskop (dari Yunani *tele*, jauh dan *skopein*, melihat; pembatalan berturut-turut) menjelaskan identitas. Pada $x=1$ produk bernilai $2^{n+1}$; hasil bagi tertulis tidak terdefinisi, meski identitas polinomial setelah dikali tetap benar.
+
+Fungsi $f(x+y)=f(x)f(y)$ memberi $f(n)=f(1)^n$ untuk $n\ge1$: ganti $x=n,y=1$. Jika $f\equiv0$ jangan memaksakan $f(0)=1$. Jika $f(xy)=f(x)+f(y)$, induksi untuk $n\ge1$ memberi $f(x^n)=nf(x)$; jika domain seluruh real termasuk nol, substitusi $x=0$ bahkan memaksa $f(y)=0$. Fungsi logaritma yang menarik membutuhkan domain positif. Jika $g(xy)=g(x)g(y)$, $g(x^{n+1})=g(x^n)g(x)=g(x)^{n+1}$, tanpa harus membagi dengan $g(x)$; nol tidak dikecualikan.
 
 ##### C. Pilihan, koefisien binomial dan penghitung peta
 
-Binomial (Latin *bi*, dua dan *nomen*, nama/suku) berarti dua suku. Faktorial \(n!=1\cdot2\cdots n\) menghitung urutan seluruh \(n\) objek berbeda; \(0!=1\) karena ada satu urutan kosong. Koefisien \(\binom nk\) menghitung himpunan bagian berukuran \(k\) dari \(n\) objek, tanpa memperhatikan urutan:
-\[
+Binomial (Latin *bi*, dua dan *nomen*, nama/suku) berarti dua suku. Faktorial $n!=1\cdot2\cdots n$ menghitung urutan seluruh $n$ objek berbeda; $0!=1$ karena ada satu urutan kosong. Koefisien $\binom nk$ menghitung himpunan bagian berukuran $k$ dari $n$ objek, tanpa memperhatikan urutan:
+
+```math
 \binom nk=\frac{n!}{k!(n-k)!},\qquad 0\le k\le n.
-\]
-Bukti: memilih \(k\) secara berurutan ada \(n(n-1)\cdots(n-k+1)\) cara; setiap himpunan bagian muncul \(k!\) kali. Dengan mengambil komplemen, \(\binom nk=\binom n{n-k}\). Tetapkan nol bila \(k<0\) atau \(k>n\). Dengan memilih apakah objek terakhir masuk atau tidak,
-\[
+```
+
+Bukti: memilih $k$ secara berurutan ada $n(n-1)\cdots(n-k+1)$ cara; setiap himpunan bagian muncul $k!$ kali. Dengan mengambil komplemen, $\binom nk=\binom n{n-k}$. Tetapkan nol bila $k<0$ atau $k>n$. Dengan memilih apakah objek terakhir masuk atau tidak,
+
+```math
 \binom {n+1}k=\binom nk+\binom n{k-1}.
-\]
-Ini aturan Pascal dan berlaku juga di tepi tabel memakai konvensi nol. Secara aljabar, gabungkan penyebut \(k!(n+1-k)!\); pembilang \(n![(n+1-k)+k]=(n+1)!\).
+```
 
-Dalam produk \(n\) faktor \((x+y)\), memilih \(x\) dari \(k\) faktor memberi \(x^ky^{n-k}\) dan ada \(\binom nk\) pilihan. Maka
-\[
+Ini aturan Pascal dan berlaku juga di tepi tabel memakai konvensi nol. Secara aljabar, gabungkan penyebut $k!(n+1-k)!$; pembilang $n![(n+1-k)+k]=(n+1)!$.
+
+Dalam produk $n$ faktor $(x+y)$, memilih $x$ dari $k$ faktor memberi $x^ky^{n-k}$ dan ada $\binom nk$ pilihan. Maka
+
+```math
 (x+y)^n=\sum_{k=0}^n\binom nk x^k y^{n-k}.
-\]
-Ini juga dibuktikan induksi: kalikan ekspansi \(n\) dengan \(x+y\), gabungkan koefisien berdasarkan Pascal, dan basis \(n=0\) bernilai 1. Misalnya koefisien untuk pangkat 3 adalah \(1,3,3,1\); pangkat 4: \(1,4,6,4,1\); pangkat 5: \(1,5,10,10,5,1\). Jadi \((2t-u)^4=16t^4-32t^3u+24t^2u^2-8tu^3+u^4\). Selalu hitung tanda sebagai bagian suku.
+```
 
-Jika himpunan \(E\) punya \(n\) anggota dan \(F\) punya \(m\), ada \(m^n\) fungsi dari \(E\) ke \(F\): tiap anggota E mempunyai m pilihan independen. Untuk induksi, satu anggota memberi m; anggota baru memperbanyak jumlah m kali. Bila E kosong ada satu fungsi kosong, bahkan jika F kosong (konvensi kombinatorial \(0^0=1\)); bila E tidak kosong dan F kosong, tidak ada fungsi. Ini bukan hitungan injeksi: fungsi boleh memakai target yang sama.
+Ini juga dibuktikan induksi: kalikan ekspansi $n$ dengan $x+y$, gabungkan koefisien berdasarkan Pascal, dan basis $n=0$ bernilai 1. Misalnya koefisien untuk pangkat 3 adalah $1,3,3,1$; pangkat 4: $1,4,6,4,1$; pangkat 5: $1,5,10,10,5,1$. Jadi $(2t-u)^4=16t^4-32t^3u+24t^2u^2-8tu^3+u^4$. Selalu hitung tanda sebagai bagian suku.
+
+Jika himpunan $E$ punya $n$ anggota dan $F$ punya $m$, ada $m^n$ fungsi dari $E$ ke $F$: tiap anggota E mempunyai m pilihan independen. Untuk induksi, satu anggota memberi m; anggota baru memperbanyak jumlah m kali. Bila E kosong ada satu fungsi kosong, bahkan jika F kosong (konvensi kombinatorial $0^0=1$); bila E tidak kosong dan F kosong, tidak ada fungsi. Ini bukan hitungan injeksi: fungsi boleh memakai target yang sama.
 
 ##### D. Penjumlahan sebagai pengukuran: kerucut
 
-Volume (Latin *volumen*, gulungan; kini ukuran ruang) tidak dihitung dengan mengambil setengah tinggi rata-rata bila penampang berbentuk lingkaran yang luasnya kuadrat radius. Gunakan pendekatan Archimedes: bentuk diapit oleh silinder kecil. Pada kerucut tinggi 1, radius dasar 1, gunakan sumbu x dan putar \(y=x\) pada \(0\le x\le1\).
+Volume (Latin *volumen*, gulungan; kini ukuran ruang) tidak dihitung dengan mengambil setengah tinggi rata-rata bila penampang berbentuk lingkaran yang luasnya kuadrat radius. Gunakan pendekatan Archimedes: bentuk diapit oleh silinder kecil. Pada kerucut tinggi 1, radius dasar 1, gunakan sumbu x dan putar $y=x$ pada $0\le x\le1$.
 
 ![Penampang kerucut dan dua tingkat pendekatan](books/basic-math/assets/ch14-01-cone.svg)
 
-Partisi (Latin *partitio*, pembagian) menjadi **tepat \(n\)** interval \([(k-1)/n,k/n]\), \(k=1,\ldots,n\), tiap panjang \(1/n\). Luas cakram di ujung kiri \(\pi((k-1)/n)^2\), ujung kanan \(\pi(k/n)^2\). Karena radius naik, jumlah volume dalam dan luar memenuhi
-\[
+Partisi (Latin *partitio*, pembagian) menjadi **tepat $n$** interval $[(k-1)/n,k/n]$, $k=1,\ldots,n$, tiap panjang $1/n$. Luas cakram di ujung kiri $\pi((k-1)/n)^2$, ujung kanan $\pi(k/n)^2$. Karena radius naik, jumlah volume dalam dan luar memenuhi
+
+```math
 L_n=\frac{\pi}{n^3}\sum_{k=0}^{n-1}k^2\le V\le
 U_n=\frac{\pi}{n^3}\sum_{k=1}^{n}k^2
 =\frac\pi6(1+1/n)(2+1/n).
-\]
-Selisih \(U_n-L_n=\pi/n\to0\). Karena \(U_n\to\pi/3\), \(L_n\to\pi/3\) juga; prinsip apit memberi \(V=\pi/3\). Ini menggunakan luas/volume yang monoton dan aditif untuk irisan tanpa interior bersama. Kita belum mengklaim teori integral untuk semua fungsi.
+```
 
-Untuk tinggi \(h>0\) dan radius \(r>0\), radius pada x adalah \(rx/h\). Dengan \(\Delta x=h/n\), radius titik kanan \(rk/n\) dan volume luar \(\pi r^2h S_2(n)/n^3\); selisih batas \(\pi r^2h/n\). Maka \(V=\pi r^2h/3\).
+Selisih $U_n-L_n=\pi/n\to0$. Karena $U_n\to\pi/3$, $L_n\to\pi/3$ juga; prinsip apit memberi $V=\pi/3$. Ini menggunakan luas/volume yang monoton dan aditif untuk irisan tanpa interior bersama. Kita belum mengklaim teori integral untuk semua fungsi.
 
-Bukti lain melalui dilatasi campuran \(F_{a,b,c}(x,y,z)=(ax,by,cz)\) dengan faktor positif. Kotak berukuran \(t,u,v\) berubah menjadi \(at,bu,cv\), volume dikali \(abc\). Pengapitan oleh jumlah kotak dalam/luar meneruskan faktor ini ke benda yang dapat diaproksimasi dengan kotak (misalnya benda mulus yang kita pakai). Bukan klaim tentang himpunan sembarang tanpa definisi volume.
+Untuk tinggi $h>0$ dan radius $r>0$, radius pada x adalah $rx/h$. Dengan $\Delta x=h/n$, radius titik kanan $rk/n$ dan volume luar $\pi r^2h S_2(n)/n^3$; selisih batas $\pi r^2h/n$. Maka $V=\pi r^2h/3$.
 
-Secara koordinat kerucut \(C(r,h)\) memenuhi \(0\le x\le h,\ y^2+z^2\le (rx/h)^2\). Transformasi balik \(x'=x/h,y'=y/r,z'=z/r\) memberi \(0\le x'\le1,\ y'^2+z'^2\le x'^2\). Syarat **x' nonnegatif** penting; hanya \(x'^2\le1\) akan memasukkan kerucut kedua. Kebalikannya substitusi menghasilkan syarat semula, sehingga himpunan tepat sama setelah F. Faktor \(hr^2\) memberi volume yang sama. R1 hlm. 394 mencetak \(0\le x'^2\le1\); batas nonnegatif dipulihkan dari definisi hlm. 393.
+Bukti lain melalui dilatasi campuran $F_{a,b,c}(x,y,z)=(ax,by,cz)$ dengan faktor positif. Kotak berukuran $t,u,v$ berubah menjadi $at,bu,cv$, volume dikali $abc$. Pengapitan oleh jumlah kotak dalam/luar meneruskan faktor ini ke benda yang dapat diaproksimasi dengan kotak (misalnya benda mulus yang kita pakai). Bukan klaim tentang himpunan sembarang tanpa definisi volume.
+
+Secara koordinat kerucut $C(r,h)$ memenuhi $0\le x\le h,\ y^2+z^2\le (rx/h)^2$. Transformasi balik $x'=x/h,y'=y/r,z'=z/r$ memberi $0\le x'\le1,\ y'^2+z'^2\le x'^2$. Syarat **x' nonnegatif** penting; hanya $x'^2\le1$ akan memasukkan kerucut kedua. Kebalikannya substitusi menghasilkan syarat semula, sehingga himpunan tepat sama setelah F. Faktor $hr^2$ memberi volume yang sama. R1 hlm. 394 mencetak $0\le x'^2\le1$; batas nonnegatif dipulihkan dari definisi hlm. 393.
 
 ##### E. Luas dan benda putar lain dengan metode apit
 
-Untuk \(y=x^p\) pada \([0,h]\), \(p=2,3\), jumlah persegi panjang kanan adalah \(h^{p+1}S_p(n)/n^{p+1}\); jumlah kiri memakai \(0,\ldots,n-1\). Selisih \(h^{p+1}/n\to0\). Dengan rumus S2 dan S3, luas masing-masing \(h^3/3\) dan \(h^4/4\). Misalnya \(y=2x^2\) sampai \(h=3\) luas \(2\cdot27/3=18\). Transformasi \((x,y)\mapsto(x,cy)\), \(c>0\), mengalikan luas dengan c: untuk \(y=cx^2\) sampai \(h\), luas \(ch^3/3\). Ini dapat diturunkan langsung dari jumlah.
+Untuk $y=x^p$ pada $[0,h]$, $p=2,3$, jumlah persegi panjang kanan adalah $h^{p+1}S_p(n)/n^{p+1}$; jumlah kiri memakai $0,\ldots,n-1$. Selisih $h^{p+1}/n\to0$. Dengan rumus S2 dan S3, luas masing-masing $h^3/3$ dan $h^4/4$. Misalnya $y=2x^2$ sampai $h=3$ luas $2\cdot27/3=18$. Transformasi $(x,y)\mapsto(x,cy)$, $c>0$, mengalikan luas dengan c: untuk $y=cx^2$ sampai $h$, luas $ch^3/3$. Ini dapat diturunkan langsung dari jumlah.
 
 ![Persegi panjang bawah dan atas](books/basic-math/assets/ch14-01-rectangles.svg)
 
-Benda putar \(y=ax\), \(a>0\), pada \([0,h]\) adalah kerucut radius ah. Volumenya \(\pi a^2h^3/3\). Untuk \(y=\sqrt{x}\), kuadrat radius x, sehingga volume kanan \(\pi h^2 S_1(n)/n^2\to\pi h^2/2\), selisih \(\pi h^2/n\). Untuk \(y=\sqrt{r^2-x^2}\), x dari 0 sampai r, radius turun; sekarang kanan merupakan **batas bawah**, kiri batas atas. Volume kanan
-\[
+Benda putar $y=ax$, $a>0$, pada $[0,h]$ adalah kerucut radius ah. Volumenya $\pi a^2h^3/3$. Untuk $y=\sqrt{x}$, kuadrat radius x, sehingga volume kanan $\pi h^2 S_1(n)/n^2\to\pi h^2/2$, selisih $\pi h^2/n$. Untuk $y=\sqrt{r^2-x^2}$, x dari 0 sampai r, radius turun; sekarang kanan merupakan **batas bawah**, kiri batas atas. Volume kanan
+
+```math
 \frac{\pi r}{n}\sum_{k=1}^n\left(r^2-r^2k^2/n^2\right)=\pi r^3[1-S_2(n)/n^3]\to 2\pi r^3/3.
-\]
-Selisih apit \(\pi r^3/n\); ini setengah bola. Dua hemisfer identik memberi \(4\pi r^3/3\). Perhatikan benda setengah bola, bukan permukaan bola. Hasil konsisten dengan geometri Bab 9.2.
+```
+
+Selisih apit $\pi r^3/n$; ini setengah bola. Dua hemisfer identik memberi $4\pi r^3/3$. Perhatikan benda setengah bola, bukan permukaan bola. Hasil konsisten dengan geometri Bab 9.2.
 
 ##### F. Deret geometri terbatas, tak terbatas dan bilangan kompleks
 
-Deret (*series*, Latin *series*, rangkaian) adalah jumlah suku; barisan (*sequence*) adalah daftar suku. Rasio konstan \(c\) pada barisan geometri membuat jumlah parsial \(G_n=1+c+\cdots+c^n\). Kalikan \(1-c\); suku antara habis, sehingga \(G_n=(1-c^{n+1})/(1-c)\) untuk \(c\ne1\). Untuk c=1 ada n+1 suku, untuk c=0 hanya 1 (suku konstanta 1). Mulai indeks 1 tanpa suku konstanta memberi \(cG_{n-1}\).
+Deret (*series*, Latin *series*, rangkaian) adalah jumlah suku; barisan (*sequence*) adalah daftar suku. Rasio konstan $c$ pada barisan geometri membuat jumlah parsial $G_n=1+c+\cdots+c^n$. Kalikan $1-c$; suku antara habis, sehingga $G_n=(1-c^{n+1})/(1-c)$ untuk $c\ne1$. Untuk c=1 ada n+1 suku, untuk c=0 hanya 1 (suku konstanta 1). Mulai indeks 1 tanpa suku konstanta memberi $cG_{n-1}$.
 
-Konvergensi (Latin *convergere*, menuju bersama) berarti jumlah parsial mendekati satu nilai, bukan menambahkan simbol tak berhingga sebagai bilangan. Untuk \(|c|<1\), \(c^{n+1}\to0\). Buktinya untuk \(0<|c|<1\), tulis \(1/|c|=1+d, d>0\); binomial memberi \((1+d)^n\ge1+nd\), jadi \(|c|^n\le1/(1+nd)\to0\). Berlaku pada bilangan kompleks juga sebab \(|c^n|=|c|^n\). Maka
-\[
+Konvergensi (Latin *convergere*, menuju bersama) berarti jumlah parsial mendekati satu nilai, bukan menambahkan simbol tak berhingga sebagai bilangan. Untuk $|c|<1$, $c^{n+1}\to0$. Buktinya untuk $0<|c|<1$, tulis $1/|c|=1+d, d>0$; binomial memberi $(1+d)^n\ge1+nd$, jadi $|c|^n\le1/(1+nd)\to0$. Berlaku pada bilangan kompleks juga sebab $|c^n|=|c|^n$. Maka
+
+```math
 \sum_{k=0}^{\infty}c^k=\frac1{1-c},\qquad \sum_{k=1}^{\infty}c^k=\frac c{1-c}.
-\]
-Catatan sumber: R1 p397 mencetak indeks mulai 1 pada formula bernilai \(1/(1-c)\), tetapi ekspansi berawal 1. Kami membedakan kedua indeks secara eksplisit.
+```
 
-Jika \(c=-2/5\), jumlah berawal 1 bernilai \(5/7\) dan jumlah berawal c bernilai \(-2/7\). Jika \(c=re^{i\theta}\), \(0\le r<1\), jumlah parsial \((1-r^{n+1}e^{i(n+1)\theta})/(1-re^{i\theta})\) dan limit \(1/(1-re^{i\theta})\); r=0 memberi 1. Contoh c=i/3, limit \(1/(1-i/3)=(9+3i)/10\).
+Catatan sumber: R1 p397 mencetak indeks mulai 1 pada formula bernilai $1/(1-c)$, tetapi ekspansi berawal 1. Kami membedakan kedua indeks secara eksplisit.
 
-Bila \(|c|\ge1\) tidak ada limit jumlah parsial: jika limit ada, beda jumlah parsial berturut-turut harus menuju 0, padahal modulus \(c^n\ge1\). Contoh c=-1 berosilasi antara 1 dan 0; c=1 tumbuh. Divergensi berarti tidak konvergen; bukan selalu menuju \(+\infty\).
+Jika $c=-2/5$, jumlah berawal 1 bernilai $5/7$ dan jumlah berawal c bernilai $-2/7$. Jika $c=re^{i\theta}$, $0\le r<1$, jumlah parsial $(1-r^{n+1}e^{i(n+1)\theta})/(1-re^{i\theta})$ dan limit $1/(1-re^{i\theta})$; r=0 memberi 1. Contoh c=i/3, limit $1/(1-i/3)=(9+3i)/10$.
 
-Jika \(c^m=1\) dan \(c\ne1\), \(\sum_{k=0}^{m-1}c^k=0\) dari rumus jumlah **terbatas**. Untuk \(c=e^{2\pi i/m}\), berlaku m≥2; m=1 memberi c=1 dan jumlah 1. Ini menjelaskan simetri akar satuan tanpa menyamakan jumlah terbatas dengan deret tak berhingga.
+Bila $|c|\ge1$ tidak ada limit jumlah parsial: jika limit ada, beda jumlah parsial berturut-turut harus menuju 0, padahal modulus $c^n\ge1$. Contoh c=-1 berosilasi antara 1 dan 0; c=1 tumbuh. Divergensi berarti tidak konvergen; bukan selalu menuju $+\infty$.
+
+Jika $c^m=1$ dan $c\ne1$, $\sum_{k=0}^{m-1}c^k=0$ dari rumus jumlah **terbatas**. Untuk $c=e^{2\pi i/m}$, berlaku m≥2; m=1 memberi c=1 dan jumlah 1. Ini menjelaskan simetri akar satuan tanpa menyamakan jumlah terbatas dengan deret tak berhingga.
 
 ##### G. Kelompok suku: harmonik, kuadrat terbalik dan perjalanan memantul
 
-Deret harmonik \(\sum_{k=1}^\infty 1/k\) divergen meski suku menuju nol. Kelompokkan setelah suku pertama: \(1/2;\ 1/3+1/4;\ 1/5+\cdots+1/8\); tiap kelompok dari \(2^{d-1}+1\) sampai \(2^d\) punya \(2^{d-1}\) suku, masing-masing ≥\(1/2^d\), jumlah ≥1/2. Setelah D kelompok jumlah ≥ \(1+D/2\). Varian pengelompokan pertama dua suku, lalu empat, delapan, dst, berakhir pada \(2^{d+1}-2\); tiap kelompok \(2^d\) suku bernilai setidaknya \(2^d/(2^{d+1}-2)>1/2\). Kedua cara menjamin pertumbuhan tak terbatas.
+Deret harmonik $\sum_{k=1}^\infty 1/k$ divergen meski suku menuju nol. Kelompokkan setelah suku pertama: $1/2;\ 1/3+1/4;\ 1/5+\cdots+1/8$; tiap kelompok dari $2^{d-1}+1$ sampai $2^d$ punya $2^{d-1}$ suku, masing-masing ≥$1/2^d$, jumlah ≥1/2. Setelah D kelompok jumlah ≥ $1+D/2$. Varian pengelompokan pertama dua suku, lalu empat, delapan, dst, berakhir pada $2^{d+1}-2$; tiap kelompok $2^d$ suku bernilai setidaknya $2^d/(2^{d+1}-2)>1/2$. Kedua cara menjamin pertumbuhan tak terbatas.
 
-Sebaliknya \(\sum 1/k^2\) positif dan meningkat, tetapi kelompok \(k=2^d,\ldots,2^{d+1}-1\) berisi \(2^d\) suku, tiap suku ≤\(1/2^{2d}\). Dengan suku pertama, jumlah ≤ \(1+\sum_{d=1}^\infty(1/2)^d=2\). Barisan meningkat dan berbatas atas konvergen (sifat kelengkapan real); kita belum menghitung nilai tepatnya. Suku menuju nol perlu untuk konvergen, tetapi tidak cukup.
+Sebaliknya $\sum 1/k^2$ positif dan meningkat, tetapi kelompok $k=2^d,\ldots,2^{d+1}-1$ berisi $2^d$ suku, tiap suku ≤$1/2^{2d}$. Dengan suku pertama, jumlah ≤ $1+\sum_{d=1}^\infty(1/2)^d=2$. Barisan meningkat dan berbatas atas konvergen (sifat kelengkapan real); kita belum menghitung nilai tepatnya. Suku menuju nol perlu untuk konvergen, tetapi tidak cukup.
 
 ![Kelompok dyadik](books/basic-math/assets/ch14-01-dyadic.svg)
 
-Model pantulan: benda dilempar dari tanah ke tinggi h lalu jatuh; sentuhan pertama terjadi setelah jarak 2h. Tinggi setiap pantulan berikutnya dikalikan \(q\in[0,1)\). Untuk sentuhan ke-m, jarak \(2h(1+q+\cdots+q^{m-1})=2h(1-q^m)/(1-q)\). Jika mula-mula dijatuhkan dari ketinggian h, sentuhan pertama hanya h; jarak sampai sentuhan ke-m \(h+2h\sum_{j=1}^{m-1}q^j\). Limit masing-masing \(2h/(1-q)\) dan \(h(1+q)/(1-q)\). Contoh h=8, q=1/2, sentuhan ke-3 setelah lemparan \(16(1+1/2+1/4)=28\); jika dijatuhkan 20. Limit 32 dan 24. q=0 tidak ada pantulan fisik berikutnya, walau suku model nol; q=1 tanpa peluruhan memberi jarak tanpa batas. Waktu pantulan dan gesekan tidak dimodelkan oleh formula jarak ini.
+Model pantulan: benda dilempar dari tanah ke tinggi h lalu jatuh; sentuhan pertama terjadi setelah jarak 2h. Tinggi setiap pantulan berikutnya dikalikan $q\in[0,1)$. Untuk sentuhan ke-m, jarak $2h(1+q+\cdots+q^{m-1})=2h(1-q^m)/(1-q)$. Jika mula-mula dijatuhkan dari ketinggian h, sentuhan pertama hanya h; jarak sampai sentuhan ke-m $h+2h\sum_{j=1}^{m-1}q^j$. Limit masing-masing $2h/(1-q)$ dan $h(1+q)/(1-q)$. Contoh h=8, q=1/2, sentuhan ke-3 setelah lemparan $16(1+1/2+1/4)=28$; jika dijatuhkan 20. Limit 32 dan 24. q=0 tidak ada pantulan fisik berikutnya, walau suku model nol; q=1 tanpa peluruhan memberi jarak tanpa batas. Waktu pantulan dan gesekan tidak dimodelkan oleh formula jarak ini.
 
 ##### H. Latihan bertahap
 
 Kerjakan dengan menuliskan batas indeks, rumus, substitusi dan hasil. Untuk soal volume, nyatakan satuan kubik; untuk luas, satuan persegi.
 
-1. Hitung \(\sum_{k=1}^{4} k\).
-2. Hitung \(\sum_{k=1}^{4} k^2\).
-3. Hitung \(\sum_{k=1}^{4} k^3\).
-4. Hitung \(\sum_{k=1}^{4} (2k-1)\).
-5. Hitung \(\sum_{k=1}^{4} (2k-1)^2\).
-6. Hitung \(\sum_{k=1}^{7} k\).
-7. Hitung \(\sum_{k=1}^{7} k^2\).
-8. Hitung \(\sum_{k=1}^{7} k^3\).
-9. Hitung \(\sum_{k=1}^{7} (2k-1)\).
-10. Hitung \(\sum_{k=1}^{7} (2k-1)^2\).
-11. Hitung \(\sum_{k=1}^{9} k\).
-12. Hitung \(\sum_{k=1}^{9} k^2\).
-13. Hitung \(\sum_{k=1}^{9} k^3\).
-14. Hitung \(\sum_{k=1}^{9} (2k-1)\).
-15. Hitung \(\sum_{k=1}^{9} (2k-1)^2\).
-16. Hitung \(\sum_{k=1}^{12} k\).
-17. Hitung \(\sum_{k=1}^{12} k^2\).
-18. Hitung \(\sum_{k=1}^{12} k^3\).
-19. Hitung \(\sum_{k=1}^{12} (2k-1)\).
-20. Hitung \(\sum_{k=1}^{12} (2k-1)^2\).
-21. Hitung \(\sum_{k=1}^{14} k\).
-22. Hitung \(\sum_{k=1}^{14} k^2\).
-23. Hitung \(\sum_{k=1}^{14} k^3\).
-24. Hitung \(\sum_{k=1}^{14} (2k-1)\).
-25. Hitung \(\sum_{k=1}^{14} (2k-1)^2\).
-26. Hitung \(\sum_{k=1}^{18} k\).
-27. Hitung \(\sum_{k=1}^{18} k^2\).
-28. Hitung \(\sum_{k=1}^{18} k^3\).
-29. Hitung \(\sum_{k=1}^{18} (2k-1)\).
-30. Hitung \(\sum_{k=1}^{18} (2k-1)^2\).
-31. Hitung \(\sum_{k=1}^{21} k\).
-32. Hitung \(\sum_{k=1}^{21} k^2\).
-33. Hitung \(\sum_{k=1}^{21} k^3\).
-34. Hitung \(\sum_{k=1}^{21} (2k-1)\).
-35. Hitung \(\sum_{k=1}^{21} (2k-1)^2\).
-36. Hitung \(\sum_{k=1}^{25} k\).
-37. Hitung \(\sum_{k=1}^{25} k^2\).
-38. Hitung \(\sum_{k=1}^{25} k^3\).
-39. Hitung \(\sum_{k=1}^{25} (2k-1)\).
-40. Hitung \(\sum_{k=1}^{25} (2k-1)^2\).
-41. Hitung \(\sum_{k=1}^{30} k\).
-42. Hitung \(\sum_{k=1}^{30} k^2\).
-43. Hitung \(\sum_{k=1}^{30} k^3\).
-44. Hitung \(\sum_{k=1}^{30} (2k-1)\).
-45. Hitung \(\sum_{k=1}^{30} (2k-1)^2\).
-46. Hitung \(\sum_{k=1}^{35} k\).
-47. Hitung \(\sum_{k=1}^{35} k^2\).
-48. Hitung \(\sum_{k=1}^{35} k^3\).
-49. Hitung \(\sum_{k=1}^{35} (2k-1)\).
-50. Hitung \(\sum_{k=1}^{35} (2k-1)^2\).
-51. Hitung \(\binom{5}{2}\).
-52. Hitung \(\binom{6}{4}\).
-53. Hitung \(\binom{7}{3}\).
-54. Hitung \(\binom{8}{2}\).
-55. Hitung \(\binom{9}{4}\).
-56. Hitung \(\binom{10}{5}\).
-57. Hitung \(\binom{11}{2}\).
-58. Hitung \(\binom{12}{6}\).
-59. Hitung \(\binom{13}{4}\).
-60. Hitung \(\binom{14}{5}\).
-61. Hitung \(\binom{15}{7}\).
-62. Hitung \(\binom{16}{4}\).
-63. Hitung \(\binom{7}{0}\).
-64. Hitung \(\binom{8}{8}\).
-65. Hitung \(\binom{5}{-1}\).
-66. Hitung \(\binom{6}{7}\).
+1. Hitung $\sum_{k=1}^{4} k$.
+2. Hitung $\sum_{k=1}^{4} k^2$.
+3. Hitung $\sum_{k=1}^{4} k^3$.
+4. Hitung $\sum_{k=1}^{4} (2k-1)$.
+5. Hitung $\sum_{k=1}^{4} (2k-1)^2$.
+6. Hitung $\sum_{k=1}^{7} k$.
+7. Hitung $\sum_{k=1}^{7} k^2$.
+8. Hitung $\sum_{k=1}^{7} k^3$.
+9. Hitung $\sum_{k=1}^{7} (2k-1)$.
+10. Hitung $\sum_{k=1}^{7} (2k-1)^2$.
+11. Hitung $\sum_{k=1}^{9} k$.
+12. Hitung $\sum_{k=1}^{9} k^2$.
+13. Hitung $\sum_{k=1}^{9} k^3$.
+14. Hitung $\sum_{k=1}^{9} (2k-1)$.
+15. Hitung $\sum_{k=1}^{9} (2k-1)^2$.
+16. Hitung $\sum_{k=1}^{12} k$.
+17. Hitung $\sum_{k=1}^{12} k^2$.
+18. Hitung $\sum_{k=1}^{12} k^3$.
+19. Hitung $\sum_{k=1}^{12} (2k-1)$.
+20. Hitung $\sum_{k=1}^{12} (2k-1)^2$.
+21. Hitung $\sum_{k=1}^{14} k$.
+22. Hitung $\sum_{k=1}^{14} k^2$.
+23. Hitung $\sum_{k=1}^{14} k^3$.
+24. Hitung $\sum_{k=1}^{14} (2k-1)$.
+25. Hitung $\sum_{k=1}^{14} (2k-1)^2$.
+26. Hitung $\sum_{k=1}^{18} k$.
+27. Hitung $\sum_{k=1}^{18} k^2$.
+28. Hitung $\sum_{k=1}^{18} k^3$.
+29. Hitung $\sum_{k=1}^{18} (2k-1)$.
+30. Hitung $\sum_{k=1}^{18} (2k-1)^2$.
+31. Hitung $\sum_{k=1}^{21} k$.
+32. Hitung $\sum_{k=1}^{21} k^2$.
+33. Hitung $\sum_{k=1}^{21} k^3$.
+34. Hitung $\sum_{k=1}^{21} (2k-1)$.
+35. Hitung $\sum_{k=1}^{21} (2k-1)^2$.
+36. Hitung $\sum_{k=1}^{25} k$.
+37. Hitung $\sum_{k=1}^{25} k^2$.
+38. Hitung $\sum_{k=1}^{25} k^3$.
+39. Hitung $\sum_{k=1}^{25} (2k-1)$.
+40. Hitung $\sum_{k=1}^{25} (2k-1)^2$.
+41. Hitung $\sum_{k=1}^{30} k$.
+42. Hitung $\sum_{k=1}^{30} k^2$.
+43. Hitung $\sum_{k=1}^{30} k^3$.
+44. Hitung $\sum_{k=1}^{30} (2k-1)$.
+45. Hitung $\sum_{k=1}^{30} (2k-1)^2$.
+46. Hitung $\sum_{k=1}^{35} k$.
+47. Hitung $\sum_{k=1}^{35} k^2$.
+48. Hitung $\sum_{k=1}^{35} k^3$.
+49. Hitung $\sum_{k=1}^{35} (2k-1)$.
+50. Hitung $\sum_{k=1}^{35} (2k-1)^2$.
+51. Hitung $\binom{5}{2}$.
+52. Hitung $\binom{6}{4}$.
+53. Hitung $\binom{7}{3}$.
+54. Hitung $\binom{8}{2}$.
+55. Hitung $\binom{9}{4}$.
+56. Hitung $\binom{10}{5}$.
+57. Hitung $\binom{11}{2}$.
+58. Hitung $\binom{12}{6}$.
+59. Hitung $\binom{13}{4}$.
+60. Hitung $\binom{14}{5}$.
+61. Hitung $\binom{15}{7}$.
+62. Hitung $\binom{16}{4}$.
+63. Hitung $\binom{7}{0}$.
+64. Hitung $\binom{8}{8}$.
+65. Hitung $\binom{5}{-1}$.
+66. Hitung $\binom{6}{7}$.
 67. Berapa banyak fungsi dari himpunan 7 anggota ke himpunan 2 anggota?
 68. Berapa banyak fungsi dari himpunan 4 anggota ke himpunan 3 anggota?
 69. Berapa banyak fungsi dari himpunan 5 anggota ke himpunan 4 anggota?
@@ -53345,35 +55696,35 @@ Kerjakan dengan menuliskan batas indeks, rumus, substitusi dan hasil. Untuk soal
 72. Berapa banyak fungsi dari himpunan 3 anggota ke himpunan 0 anggota?
 73. Berapa banyak fungsi dari himpunan 0 anggota ke himpunan 7 anggota?
 74. Berapa banyak fungsi dari himpunan 0 anggota ke himpunan 0 anggota?
-75. Tuliskan koefisien berurutan \((x+y)^{3}\) mulai dari pangkat x terbesar.
-76. Tuliskan koefisien berurutan \((x+y)^{4}\) mulai dari pangkat x terbesar.
-77. Tuliskan koefisien berurutan \((x+y)^{5}\) mulai dari pangkat x terbesar.
-78. Tuliskan koefisien berurutan \((x+y)^{6}\) mulai dari pangkat x terbesar.
-79. Tuliskan koefisien berurutan \((x+y)^{7}\) mulai dari pangkat x terbesar.
-80. Tuliskan koefisien berurutan \((x+y)^{8}\) mulai dari pangkat x terbesar.
-81. Luas bawah \(y=x^2\) sampai x=3?
-82. Luas bawah \(y=x^3\) sampai x=3?
+75. Tuliskan koefisien berurutan $(x+y)^{3}$ mulai dari pangkat x terbesar.
+76. Tuliskan koefisien berurutan $(x+y)^{4}$ mulai dari pangkat x terbesar.
+77. Tuliskan koefisien berurutan $(x+y)^{5}$ mulai dari pangkat x terbesar.
+78. Tuliskan koefisien berurutan $(x+y)^{6}$ mulai dari pangkat x terbesar.
+79. Tuliskan koefisien berurutan $(x+y)^{7}$ mulai dari pangkat x terbesar.
+80. Tuliskan koefisien berurutan $(x+y)^{8}$ mulai dari pangkat x terbesar.
+81. Luas bawah $y=x^2$ sampai x=3?
+82. Luas bawah $y=x^3$ sampai x=3?
 83. Volume kerucut tinggi 3 dan radius 2?
-84. Luas bawah \(y=x^2\) sampai x=4?
-85. Luas bawah \(y=x^3\) sampai x=4?
+84. Luas bawah $y=x^2$ sampai x=4?
+85. Luas bawah $y=x^3$ sampai x=4?
 86. Volume kerucut tinggi 4 dan radius 3?
-87. Luas bawah \(y=x^2\) sampai x=6?
-88. Luas bawah \(y=x^3\) sampai x=6?
+87. Luas bawah $y=x^2$ sampai x=6?
+88. Luas bawah $y=x^3$ sampai x=6?
 89. Volume kerucut tinggi 6 dan radius 4?
-90. Luas bawah \(y=x^2\) sampai x=2?
-91. Luas bawah \(y=x^3\) sampai x=2?
+90. Luas bawah $y=x^2$ sampai x=2?
+91. Luas bawah $y=x^3$ sampai x=2?
 92. Volume kerucut tinggi 2 dan radius 5?
-93. Luas bawah \(y=x^2\) sampai x=7?
-94. Luas bawah \(y=x^3\) sampai x=7?
+93. Luas bawah $y=x^2$ sampai x=7?
+94. Luas bawah $y=x^3$ sampai x=7?
 95. Volume kerucut tinggi 7 dan radius 3?
-96. Luas bawah \(y=x^2\) sampai x=8?
-97. Luas bawah \(y=x^3\) sampai x=8?
+96. Luas bawah $y=x^2$ sampai x=8?
+97. Luas bawah $y=x^3$ sampai x=8?
 98. Volume kerucut tinggi 8 dan radius 2?
-99. Luas bawah \(y=x^2\) sampai x=9?
-100. Luas bawah \(y=x^3\) sampai x=9?
+99. Luas bawah $y=x^2$ sampai x=9?
+100. Luas bawah $y=x^3$ sampai x=9?
 101. Volume kerucut tinggi 9 dan radius 6?
-102. Luas bawah \(y=x^2\) sampai x=5?
-103. Luas bawah \(y=x^3\) sampai x=5?
+102. Luas bawah $y=x^2$ sampai x=5?
+103. Luas bawah $y=x^3$ sampai x=5?
 104. Volume kerucut tinggi 5 dan radius 7?
 105. Putar y=4x pada [0,2] terhadap x. Volume?
 106. Putar y=√x pada [0,2]. Volume?

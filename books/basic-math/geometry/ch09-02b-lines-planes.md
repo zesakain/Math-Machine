@@ -17,19 +17,23 @@
 
 Dua displacement nonzero A,B sejajar iff A=cB untuk scalar c≠0; c>0 sama arah, c<0 berlawanan. Jika A=cB maka B=A/c, relasi symmetric. Jika B=dC, A=cdC, sehingga transitive. Untuk located vectors PQ,MN, bandingkan Q−P dan N−M. Definisi tidak berubah jika endpoint dibalik, sebab hanya mengganti tanda faktor. Jika salah satu displacement nol, tidak memiliki arah; relasi sejajar geometris bukan didefinisikan melalui “0 selalu kelipatan”. 
 
-Untuk A=(a,b), B=(c,d) nonzero, $A\parallel B$ iff $ad-bc=0$. A=λB langsung memberi $λcd-λdc=0$. Converse: jika c≠0, λ=a/c, dari ad=bc diperoleh b=λd; jika c=0 dan d≠0, ad=0 memaksa a=0, λ=b/d. Karena A≠0, λ≠0. Jangan gunakan pembagian c ketika c=0. Determinant zero condition ini tepat untuk arah nonzero, bukan klaim sudut 0 dalam segala kasus. Di R³, perlu cek semua minor pairs atau scalar multiple komponen, tidak hanya satu ad−bc.
+Untuk A=(a,b), B=(c,d) nonzero, $A\parallel B$ iff $ad-bc=0$. A=λB langsung memberi $\lambda cd-\lambda dc=0$. Converse: jika c≠0, λ=a/c, dari ad=bc diperoleh b=λd; jika c=0 dan d≠0, ad=0 memaksa a=0, λ=b/d. Karena A≠0, λ≠0. Jangan gunakan pembagian c ketika c=0. Determinant zero condition ini tepat untuk arah nonzero, bukan klaim sudut 0 dalam segala kasus. Di R³, perlu cek semua minor pairs atau scalar multiple komponen, tidak hanya satu ad−bc.
 
 ![Parameter garis dan normal](assets/parametric-normal.svg)
 
 Garis analitik melalui P dengan arah A≠0:
-$$L(P,A)=\{P+tA:t\in\mathbb R\}.$$
-Jika P=(p,q),A=(a,b), koordinat \(x(t)=p+ta,y(t)=q+tb\). Pada origin, P=O; garis melalui titik lain ialah translation dari garis origin. t boleh negatif, nol positif; untuk ray t≥0, untuk segment menuju P+A, t∈[0,1]. Jika diberikan P,Q berbeda, pilih A=Q−P. 
+
+```math
+L(P,A)=\{P+tA:t\in\mathbb R\}.
+```
+
+Jika P=(p,q),A=(a,b), koordinat $x(t)=p+ta,y(t)=q+tb$. Pada origin, P=O; garis melalui titik lain ialah translation dari garis origin. t boleh negatif, nol positif; untuk ray t≥0, untuk segment menuju P+A, t∈[0,1]. Jika diberikan P,Q berbeda, pilih A=Q−P. 
      
 Ganti A dengan cA (c≠0) menghasilkan garis sama karena s=ct memetakan seluruh real bijektif, tetapi parameter berbeda. Jika pangkal P' berada pada garis, P'=P+t₀A, maka $P'+sA=P+(s+t₀)A$, garis sama. Jika arah berbeda yang bukan scalar multiple, dua garis tidak parallel. Di 2D, dua garis dengan arah parallel bisa berimpit jika titik salah satu berada di lainnya, atau tidak berpotongan. Di 3D, dua garis tak parallel belum tentu berpotongan (skew), jadi theorem bidang jangan diterapkan blindly.
      
-Contoh A=(1,−5),P=(−3,4), parameter \(x=-3+t,y=4-5t\); t=1 gives (−2,−1). R1 hlm.238 salah konsistensi arah (1,−5) dan (1,−1); jika dipilih (1,−1) modelnya garis lain. Tetapkan arah pertama dan hitung sesuai definisi. 
+Contoh A=(1,−5),P=(−3,4), parameter $x=-3+t,y=4-5t$; t=1 gives (−2,−1). R1 hlm.238 salah konsistensi arah (1,−5) dan (1,−1); jika dipilih (1,−1) modelnya garis lain. Tetapkan arah pertama dan hitung sesuai definisi. 
 
-Jika model partikel velocity A (unit panjang/waktu) mulai di P at time0, posisi \(P+tA\). Speed \(\|A\|\) unit panjang/waktu. cA>0 memperbesar speed faktor c, menelusuri global line yang sama; arah berlawanan bila c<0. Tetapi jika hanya waktu masa depan t≥0, jalur fisik hanya ray dan c<0 menghasilkan ray lain. c=0 benda diam, bukan garis. Untuk time-varying velocity, linear parameter model tidak berlaku.
+Jika model partikel velocity A (unit panjang/waktu) mulai di P at time0, posisi $P+tA$. Speed $\|A\|$ unit panjang/waktu. cA>0 memperbesar speed faktor c, menelusuri global line yang sama; arah berlawanan bila c<0. Tetapi jika hanya waktu masa depan t≥0, jalur fisik hanya ray dan c<0 menghasilkan ray lain. c=0 benda diam, bukan garis. Untuk time-varying velocity, linear parameter model tidak berlaku.
 
 ## 2. Intersep dan perpotongan
 
@@ -37,9 +41,13 @@ Untuk garis P+tA, x-axis y=0. Jika b≠0, t=−q/b dan x=p−aq/b. Jika b=0,q=0,
      
 Contoh P=(2,1),Q=(−1,5), A=(−3,4). At y=0: t=−1/4, x=11/4. At x=0: t=2/3, y=11/3. Dua intersep berbeda cukup untuk sketsa garis. Jika origin menjadi satu-satunya intersep kedua sumbu pada garis nonaxis, pilih t berbeda untuk titik kedua. 
      
-Dua garis \(P+tA\) dan \(Q+sB\) berpotongan iff ada t,s real memenuhi
-$$ta-sc=q_x-p_x,\quad tb-sd=q_y-p_y$$
-where A=(a,b),B=(c,d); koefisien matriks determinant \(bc-ad\). Jika A dan B tidak parallel, ad−bc≠0, sistem punya solusi unik (Bab 4.5 tentang eliminasi); jadi intersection exactly one in plane. Jika determinant nol: either none or same line; uji apakah Q−P kelipatan A. Bukti korespondensi: setiap solusi parameter menghasilkan titik bersama; setiap titik bersama punya parameter di masing-masing garis. 
+Dua garis $P+tA$ dan $Q+sB$ berpotongan iff ada t,s real memenuhi
+
+```math
+ta-sc=q_x-p_x,\quad tb-sd=q_y-p_y
+```
+
+where A=(a,b),B=(c,d); koefisien matriks determinant $bc-ad$. Jika A dan B tidak parallel, ad−bc≠0, sistem punya solusi unik (Bab 4.5 tentang eliminasi); jadi intersection exactly one in plane. Jika determinant nol: either none or same line; uji apakah Q−P kelipatan A. Bukti korespondensi: setiap solusi parameter menghasilkan titik bersama; setiap titik bersama punya parameter di masing-masing garis. 
      
 Contoh L₁=(0,2)+t(2,1), L₂=(5,0)+s(−1,2). Persamaan 2t+s=5, t−2s=−2. Dari s=5−2t, substitusi t−10+4t=−2, 5t=8 sehingga t=8/5, s=9/5. Titik (16/5,18/5) pada kedua garis. Untuk model dua partikel yang mulai pada t=s=0 dan velocity A,B, intersection path belum menjamin encounter: perlu t=s≥0 (dan unit waktu sama), sementara contoh ini t≠s. Jika parameter salah satu negatif, intersection berada pada extension sebelum waktu awal. Gunakan istilah "potensial perpotongan lintasan", bukan collision pasti; soal sumber 7–10 diadaptasi menjadi particle geometry abstrak.
 
@@ -47,37 +55,61 @@ Contoh L₁=(0,2)+t(2,1), L₂=(5,0)+s(−1,2). Persamaan 2t+s=5, t−2s=−2. D
 
 ![Sekan, tangent dan external line](assets/line-circle-intersections.svg)
 
-Untuk circle center C, radius r>0, line P+tA, A≠0. Substitute into \(d(P+tA,C)^2=r²\). Definisikan \(U=P-C\). Expand dot product:
-$$\|A\|²t²+2(U\cdot A)t+\|U\|²-r²=0.$$
+Untuk circle center C, radius r>0, line P+tA, A≠0. Substitute into $d(P+tA,C)^2=r^{2}$. Definisikan $U=P-C$. Expand dot product:
+
+```math
+\|A\|^{2}t^{2}+2(U\cdot A)t+\|U\|^{2}-r^{2}=0.
+```
+
 Leading coefficient positive. Discriminant 
-$$\Delta=4[(U\cdot A)^2-\|A\|²(\|U\|²-r²)].$$
+
+```math
+\Delta=4[(U\cdot A)^2-\|A\|^{2}(\|U\|^{2}-r^{2})].
+```
+
 Jika positif ada dua real t distinct ⇒ dua titik; nol satu t ⇒ tangent; negatif tidak ada intersection. Parameter formula:
-$$t=\frac{-U\cdot A\pm\sqrt{(U\cdot A)^2+\|A\|²(r²-\|U\|²)}}{\|A\|²}.$$
-Setelah mendapatkan t, substitute back untuk titik. Jangan menukar akar t dengan koordinat x hanya jika a=1,p=0. Jika P di dalam disk, \(\|U\|≤r\), radicand nonnegative, jadi setidaknya satu intersection. P interior strict ⇒ radicand>0 ⇒ dua. P on boundary gives one known t=0; jika U·A=0 juga t=0 double, tangent, jika not0 second point. Ini bukti R1 soal18, termasuk semua boundary branches dan center arbitrary. 
+
+```math
+t=\frac{-U\cdot A\pm\sqrt{(U\cdot A)^2+\|A\|^{2}(r^{2}-\|U\|^{2})}}{\|A\|^{2}}.
+```
+
+Setelah mendapatkan t, substitute back untuk titik. Jangan menukar akar t dengan koordinat x hanya jika a=1,p=0. Jika P di dalam disk, $\|U\|\le r$, radicand nonnegative, jadi setidaknya satu intersection. P interior strict ⇒ radicand>0 ⇒ dua. P on boundary gives one known t=0; jika U·A=0 juga t=0 double, tangent, jika not0 second point. Ini bukti R1 soal18, termasuk semua boundary branches dan center arbitrary. 
      
 Jarak minimum dari C ke garis (norm residual projection U onto A) juga mengklasifikasi: 
-$$d_\perp^2=\|U\|²-(U\cdot A)^2/\|A\|²,$$
-karena dari P closest parameter −(U·A)/‖A‖². Radicand \(=\|A\|²(r²-d_\perp²)\). Jika d_\perp>r no intersect, =r tangent, <r two. Dua cara: equation algebraic quadratic dan bukti geometric nearest point; konsisten. 
+
+```math
+d_\perp^2=\|U\|^{2}-(U\cdot A)^2/\|A\|^{2},
+```
+
+karena dari P closest parameter −(U·A)/‖A‖². Radicand $=\|A\|^{2}(r^{2}-d_\perp^{2})$. Jika $d_\perp>r$, garis tidak memotong lingkaran. Jika $d_\perp=r$, garis menyinggung lingkaran. Jika $d_\perp<r$, ada dua titik potong. Dua cara: equation algebraic quadratic dan bukti geometric nearest point; konsisten. 
 
 **Contoh 1.** Circle origin r=5, line (−4,3)+t(2,0). Substitute (−4+2t)²+9=25 ⇒ (−4+2t)²=16 ⇒ t=0,4; points (−4,3),(4,3). 
      
 **Contoh 2.** Circle center (2,−1), r=1, line (0,0)+t(1,0). Substitute (t−2)²+1=1⇒t=2, tangent (2,0).
      
-**Contoh 3.** Circle origin r=2, line (−5,0)+t(1,1), expanded \(2t²-10t+21=0\), discriminant100−168=−68, no real t. 
+**Contoh 3.** Circle origin r=2, line (−5,0)+t(1,1), expanded $2t^{2}-10t+21=0$, discriminant100−168=−68, no real t. 
      
-**Koreksi R1 p242.** Untuk line (−1,2)+t(3,−4), circle r=2 center O, expansion \(25t²-22t+1=0\) memang benar; roots \(\frac{22\pm\sqrt{384}}{50}=\frac{11\pm4\sqrt6}{25}\). Sumber lanjut salah mengganti 22 menjadi14 dan constant11 menjadi7. Cek dengan formula quadratic atau product roots=1/25 dan sum=22/25. Points \(( -1+3t,2-4t)\) evaluated on correct roots; not reconstruct wrong example.
+**Koreksi R1 p242.** Untuk line (−1,2)+t(3,−4), circle r=2 center O, expansion $25t^{2}-22t+1=0$ memang benar; roots $\frac{22\pm\sqrt{384}}{50}=\frac{11\pm4\sqrt6}{25}$. Sumber lanjut salah mengganti 22 menjadi14 dan constant11 menjadi7. Cek dengan formula quadratic atau product roots=1/25 dan sum=22/25. Points $( -1+3t,2-4t)$ evaluated on correct roots; not reconstruct wrong example.
      
 ## 4. Ordinary equation untuk garis
 
-Normal vector N=(a,b)≠0, titik base P=(p,q). Himpunan X=(x,y) yang memenuhi \( (X-P)\cdot N=0\)
-$$ax+by=ap+bq=c.$$
+Normal vector N=(a,b)≠0, titik base P=(p,q). Himpunan X=(x,y) yang memenuhi $(X-P)\cdot N=0$
+
+```math
+ax+by=ap+bq=c.
+```
+
 Jika X=P, displacement zero (kesetaraan aljabar sah), titik base termasuk garis; jika X≠P, displacement geometric perpendicular. Direction untuk garis adalah D=(-b,a) (atau negative) karena dot=0. **Bukti dua arah**: semua P+tD memenuhi persamaan, sebab dot(D,N)=0. Sebaliknya jika (X-P)·N=0, general solution perpendicular dari 9.2 A memberi X-P=tD. Jadi equality of sets, bukan hanya satu implication. 
      
-Dari parametric \(P=(p,q),D=(u,v)\ne0\), pilih normal \(N=(v,-u)\), ordinary equation:
-$$v x-u y=vp-uq.$$
+Dari parametric $P=(p,q),D=(u,v)\ne0$, pilih normal $N=(v,-u)$, ordinary equation:
+
+```math
+v x-u y=vp-uq.
+```
+
 Ini sama dengan menghilangkan parameter dari x=p+tu,y=q+tv melalui multiplikasi v dan −u. Jika salah satu komponen direction zero, metode tetap sah. Sebaliknya dari ax+by=c dengan (a,b)≠(0,0), jika b≠0 ambil P=(0,c/b), jika b=0 ambil P=(c/a,0), direction (-b,a). Jika a=b=0, persamaan 0=c memberi seluruh plane jika c=0 atau empty jika c≠0, bukan garis. R1 p247 menuliskan bentuk umum tanpa syarat ini; syarat perlu. 
      
-Contoh P=(1,−2),D=(3,4). N=(4,−3), c=4+6=10, line \(4x-3y=10\). Dari equation to slope: y=(4/3)x−10/3, direction ratio 4/3. Beda direction dan normal: direction sejajar line, normal perpendicular line; tidak interchangeable. 
+Contoh P=(1,−2),D=(3,4). N=(4,−3), c=4+6=10, line $4x-3y=10$. Dari equation to slope: y=(4/3)x−10/3, direction ratio 4/3. Beda direction dan normal: direction sejajar line, normal perpendicular line; tidak interchangeable. 
      
 Contoh P=(2,5), N=(−3,7), equation −3x+7y=29. R8 p313 menulis koefisien 7; pemeriksaan visual dan substitusi P memberi −6+35=29. Contoh equation 5x−7y=9: jika x=2, −7y=−1 ⇒ y=1/7 (positive), verify 10−1=9. R8 p314 penulisan sign harus dihasilkan oleh aljabar ini.
 
@@ -85,37 +117,45 @@ Contoh P=(2,5), N=(−3,7), equation −3x+7y=29. R8 p313 menulis koefisien 7; p
 
 Garis N·X=c and M·X=d ordinary equations nondegenerate. Direction masing-masing (-n_y,n_x), (-m_y,m_x). Dot directions equal N·M (expand components), maka lines perpendicular iff N·M=0. Parallel iff normals parallel nonzero; if ratios all terms including c match then coincide. Example L1 normal(2,3), L2 normal(−3,2), dot0, perpendicular. Normal(2,3),(4,6), parallel.
      
-Untuk kedua garis bentuk y=m₁x+b₁, y=m₂x+b₂, normal \((m_1,-1),(m_2,-1)\), dot \(m_1m_2+1\). Jadi perpendicular iff \(m_1m_2=-1\). Vertical lines tidak punya slope finite, sehingga jangan mengalikan "∞" dengan zero. Garis x=a vertical dengan normal(1,0) perpendicular horizontal y=b dengan normal(0,1). Dua vertical parallel, dan dua horizontal parallel. 
+Untuk kedua garis bentuk y=m₁x+b₁, y=m₂x+b₂, normal $(m_1,-1),(m_2,-1)$, dot $m_1m_2+1$. Jadi perpendicular iff $m_1m_2=-1$. Vertical lines tidak punya slope finite, sehingga jangan mengalikan "∞" dengan zero. Garis x=a vertical dengan normal(1,0) perpendicular horizontal y=b dengan normal(0,1). Dua vertical parallel, dan dua horizontal parallel. 
      
-Menemukan garis melalui P perpendicular segment QR: ambil N=R−Q (if Q≠R), equation N·X=N·P. Untuk garis melalui P sejajar segment QR, direction D=R−Q, normal rotation D. Example Q=(−1,2), R=(4,0), P=(3,2); perpendicular line normal(5,−2) gives \(5x-2y=11\), parallel line normal(−2,−5) gives \(2x+5y=16\).
+Menemukan garis melalui P perpendicular segment QR: ambil N=R−Q (if Q≠R), equation N·X=N·P. Untuk garis melalui P sejajar segment QR, direction D=R−Q, normal rotation D. Example Q=(−1,2), R=(4,0), P=(3,2); perpendicular line normal(5,−2) gives $5x-2y=11$, parallel line normal(−2,−5) gives $2x+5y=16$.
      
 ## 5. 3D dan nD: dot, norm, proyeksi
 
-R8 §10.6 meminta mengulangi semua SP1–SP4 dan identitas di dimensi lebih tinggi. Untuk A=(a₁,a₂,a₃), B=(b₁,b₂,b₃), dot \(\sum_{i=1}^3a_ib_i\), addition, scalar multiply per component; norm √(A·A), d(A,B)=‖A−B‖. Perkalian skalar commute distributive: \((tA)\cdot B=t(A\cdot B)\), karena setiap term linear. Contoh A=(3,−1,4), B=(−2,5,3), dot=1. \(\|A\|=\sqrt{26}\), d²=25+36+1=62, distance√62. Projection coefficient A·B/B·B=1/38, projection=(−2/38,5/38,3/38).
+R8 §10.6 meminta mengulangi semua SP1–SP4 dan identitas di dimensi lebih tinggi. Untuk A=(a₁,a₂,a₃), B=(b₁,b₂,b₃), dot $\sum_{i=1}^3a_ib_i$, addition, scalar multiply per component; norm √(A·A), d(A,B)=‖A−B‖. Perkalian skalar commute distributive: $(tA)\cdot B=t(A\cdot B)$, karena setiap term linear. Contoh A=(3,−1,4), B=(−2,5,3), dot=1. $\|A\|=\sqrt{26}$, d²=25+36+1=62, distance√62. Projection coefficient A·B/B·B=1/38, projection=(−2/38,5/38,3/38).
      
 Orthogonality algebraic A·B=0; for nonzero vectors located with same origin, geometric right angle in their spanning plane, even though ambient space 3D. Equal norms sum/diff theorem, Pythagoras, parallelogram, bilinearity, noncancellation and closure on perpendiculars all follow from SP properties that do not depend on dimensions. Example noncancellation in 3D A=(1,0,0),B=(3,2,1),C=(3,7,4), dots same despite difference. Three nonzero mutually orthogonal A,B,C independent: if xA+yB+zC=0, dot each gives x‖A‖²=0, y‖B‖²=0, z‖C‖²=0. For basis units E1,E2,E3, A·Ei=aᵢ. In R⁴ example A=(1,−2,3,4), B=(2,1,−4,5), dot2−2−12+20=8. For n, formulas exactly sum n terms, proofs SP1–4 same. 
      
-Projection onto nonzero B: \(c=(A\cdot B)/(B\cdot B), cB\) and residual dot0. In R³, perpendicular subspace to B is a plane through origin, rather than a line as 2D. Example A=(4,−2,1), B=(2,1,−1), dot=5, B²=6, projection=(5/3,5/6,−5/6), residual=(7/3,−17/6,11/6); dot=14/3−17/6−11/6=0. Norm A=√21, distance A−B=(2,−3,2), norm√17. Normalized A/√21 length1. 
+Projection onto nonzero B: $c=(A\cdot B)/(B\cdot B), cB$ and residual dot0. In R³, perpendicular subspace to B is a plane through origin, rather than a line as 2D. Example A=(4,−2,1), B=(2,1,−1), dot=5, B²=6, projection=(5/3,5/6,−5/6), residual=(7/3,−17/6,11/6); dot=14/3−17/6−11/6=0. Norm A=√21, distance A−B=(2,−3,2), norm√17. Normalized A/√21 length1. 
 
 ## 6. Plane as one normal equation in R³
 
 ![Line direction and 3D plane normal](assets/plane-normal.svg)
 
 Plane through P=(p,q,r) with nonzero normal N=(a,b,c):
-$$\Pi=\{X:(X-P)\cdot N=0\},\quad ax+by+cz=ap+bq+cr.$$
-By geometric interpretation, every displacement P→X in plane is perpendicular N. Algebraically this is one linear constraint and two free coordinates: if c≠0, \(z=(K-ax-by)/c\) with K=N·P. Parameter form
-$$X=(0,0,K/c)+u(1,0,-a/c)+v(0,1,-b/c).$$
-Both direction vectors perpendicular N and independent (first coordinate identifies u, second v), so every solution belongs to this plane. If c=0, pick a or b nonzero instead; no division by zero. If N=0, \(0=K\) gives entire space if K=0, else empty, not a plane. 
+
+```math
+\Pi=\{X:(X-P)\cdot N=0\},\quad ax+by+cz=ap+bq+cr.
+```
+
+By geometric interpretation, every displacement P→X in plane is perpendicular N. Algebraically this is one linear constraint and two free coordinates: if c≠0, $z=(K-ax-by)/c$ with K=N·P. Parameter form
+
+```math
+X=(0,0,K/c)+u(1,0,-a/c)+v(0,1,-b/c).
+```
+
+Both direction vectors perpendicular N and independent (first coordinate identifies u, second v), so every solution belongs to this plane. If c=0, pick a or b nonzero instead; no division by zero. If N=0, $0=K$ gives entire space if K=0, else empty, not a plane. 
      
 Example P=(−2,1,4), N=(3,−1,2), K=−6−1+8=1, equation 3x−y+2z=1. Test P:1. Another solution (0,−1,0), and (1,2,0). 
      
-Two planes (nonzero normals) perpendicular iff normals dot0 (angle dihedral as angle between normals up to supplement). Example N=(2,3,1), M=(1,−2,4), dot2−6+4=0, hence planes perpendicular regardless constants. To see geometry, pick direction intersection \(D\ne0\) both perpendicular normals (when normals not parallel); in a plane normal to D, normals N,M lie in that plane and lines representing cross sections perpendicular those normals. Angle cross sections equals normal angle. In the perpendicular case both 90. Existence of D follows from solving two homogeneous equations in three components with independent rows (or cross product in later vector theory), no cross product formula required here. If normals parallel, planes parallel or coincide (test constants). 
+Two planes (nonzero normals) perpendicular iff normals dot0 (angle dihedral as angle between normals up to supplement). Example N=(2,3,1), M=(1,−2,4), dot2−6+4=0, hence planes perpendicular regardless constants. To see geometry, pick direction intersection $D\ne0$ both perpendicular normals (when normals not parallel); in a plane normal to D, normals N,M lie in that plane and lines representing cross sections perpendicular those normals. Angle cross sections equals normal angle. In the perpendicular case both 90. Existence of D follows from solving two homogeneous equations in three components with independent rows (or cross product in later vector theory), no cross product formula required here. If normals parallel, planes parallel or coincide (test constants). 
      
-Geometric line in R³ cannot be defined by one normal equation (unless additional constraints); one equation defines plane. Line defined parametrically P+tD with D≠0. A pair of nonparallel planes intersects along line, subject to linear-system consistency (nonparallel normals give rank2 and solution). For illustration consider x+y+z=3 and x−y=1. Set y=t, then x=t+1,z=2−2t. Line \(X=(1,0,2)+t(1,1,-2)\). 
+Geometric line in R³ cannot be defined by one normal equation (unless additional constraints); one equation defines plane. Line defined parametrically P+tD with D≠0. A pair of nonparallel planes intersects along line, subject to linear-system consistency (nonparallel normals give rank2 and solution). For illustration consider x+y+z=3 and x−y=1. Set y=t, then x=t+1,z=2−2t. Line $X=(1,0,2)+t(1,1,-2)$. 
      
-Line-plane intersection extension: plug P+tD into plane N·X=K, \(t(N·D)=K-N·P\). If N·D≠0 unique t; if N·D=0 and K=N·P all t (line in plane); if N·D=0 but K≠N·P no intersection. Example P=(0,1,2),D=(1,2,-1), plane x+y+z=7, denominator2, initial sum3, t=2, point (2,5,0). 
+Line-plane intersection extension: plug P+tD into plane N·X=K, $t(N\cdot D)=K-N\cdot P$. If N·D≠0 unique t; if N·D=0 and K=N·P all t (line in plane); if N·D=0 but K≠N·P no intersection. Example P=(0,1,2),D=(1,2,-1), plane x+y+z=7, denominator2, initial sum3, t=2, point (2,5,0). 
      
-Distance from point X to plane (extension): project displacement X−P onto N (normal), magnitude \( |(X-P)\cdot N|/\|N\|=|N\cdot X-K|/\|N\|\). Orthogonal residual lies in plane by dot0; minimum via Pythagoras as for line projection. Similarly distance from point to ordinary line in R² \(|ax+by-c|/\sqrt{a²+b²}\). Do not use where N=0. 
+Distance from point X to plane (extension): project displacement X−P onto N (normal), magnitude $|(X-P)\cdot N|/\|N\|=|N\cdot X-K|/\|N\|$. Orthogonal residual lies in plane by dot0; minimum via Pythagoras as for line projection. Similarly distance from point to ordinary line in R² $|ax+by-c|/\sqrt{a^{2}+b^{2}}$. Do not use where N=0. 
 
 ## 7. Latihan
 

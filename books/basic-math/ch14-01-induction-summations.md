@@ -6,196 +6,214 @@ Kita bergerak dari satu perhitungan ke pernyataan tentang semua bilangan asli. K
 
 ## A. Induksi: bagaimana mengetahui sesuatu untuk seluruh bilangan asli?
 
-Induksi (*induction*, dari Latin *inducere*, membimbing ke dalam) matematika adalah aturan pembuktian, bukan menebak pola dari beberapa contoh. Nyatakan proposisi \(P(n)\) untuk setiap bilangan asli \(n\ge1\). Prinsip induksi:
+Induksi (*induction*, dari Latin *inducere*, membimbing ke dalam) matematika adalah aturan pembuktian, bukan menebak pola dari beberapa contoh. Nyatakan proposisi $P(n)$ untuk setiap bilangan asli $n\ge1$. Prinsip induksi:
 
-1. Buktikan \(P(1)\).
-2. Untuk **sembarang** \(n\ge1\), dengan asumsi \(P(1),\ldots,P(n)\), buktikan \(P(n+1)\).
+1. Buktikan $P(1)$.
+2. Untuk **sembarang** $n\ge1$, dengan asumsi $P(1),\ldots,P(n)$, buktikan $P(n+1)$.
 
-Dengan demikian setiap anggota rantai tercapai. Induksi biasa hanya memakai \(P(n)\) pada langkah 2; induksi kuat mengizinkan semua anggota sebelumnya. Ini prinsip dasar tentang bilangan asli, bukan akibat dari beberapa contoh numerik. Bentuk ekuivalen: jika ada kegagalan, pilih indeks kegagalan terkecil; ia bukan 1, maka semua indeks sebelumnya benar dan langkah 2 membuatnya benar pula, kontradiksi. Ini menggunakan prinsip keterurutan baik bilangan asli.
+Dengan demikian setiap anggota rantai tercapai. Induksi biasa hanya memakai $P(n)$ pada langkah 2; induksi kuat mengizinkan semua anggota sebelumnya. Ini prinsip dasar tentang bilangan asli, bukan akibat dari beberapa contoh numerik. Bentuk ekuivalen: jika ada kegagalan, pilih indeks kegagalan terkecil; ia bukan 1, maka semua indeks sebelumnya benar dan langkah 2 membuatnya benar pula, kontradiksi. Ini menggunakan prinsip keterurutan baik bilangan asli.
 
-Jika mulai \(n=0\), sesuaikan basis. Jika langkah hanya \(n\to n+2\), perlu dua kasus dasar untuk menjangkau genap maupun ganjil. Jangan memakai kesimpulan \(P(n+1)\) sebagai asumsi.
+Jika mulai $n=0$, sesuaikan basis. Jika langkah hanya $n\to n+2$, perlu dua kasus dasar untuk menjangkau genap maupun ganjil. Jangan memakai kesimpulan $P(n+1)$ sebagai asumsi.
 
-**Contoh:** \(1+\cdots+n=n(n+1)/2\). Basis \(n=1\) memberi 1. Andaikan rumus berlaku pada \(n\), maka
-\[
+**Contoh:** $1+\cdots+n=n(n+1)/2$. Basis $n=1$ memberi 1. Andaikan rumus berlaku pada $n$, maka
+
+```math
 S_{n+1}=S_n+n+1=\frac{n(n+1)+2(n+1)}2
 =\frac{(n+1)(n+2)}2.
-\]
-Langkah ini benar untuk setiap \(n\ge1\). Jadi formula berlaku untuk semua \(n\ge1\); kita tidak sekadar memeriksa 1, 2, 3.
+```
 
-**Induksi palsu.** Klaim semua kelereng dalam kelompok berwarna sama. Untuk \(n+1\) kelereng, kelompok pertama \(n\) dan terakhir \(n\) mempunyai \(n-1\) anggota bersama. Jika \(n\ge2\), warna anggota bersama memang menghubungkan keduanya. Tetapi langkah pertama \(n=1\to2\) tidak punya anggota bersama! Satu kelereng merah dan satu biru membantah. Uji kasus batas adalah bagian pembuktian, bukan kosmetik.
+Langkah ini benar untuk setiap $n\ge1$. Jadi formula berlaku untuk semua $n\ge1$; kita tidak sekadar memeriksa 1, 2, 3.
+
+**Induksi palsu.** Klaim semua kelereng dalam kelompok berwarna sama. Untuk $n+1$ kelereng, kelompok pertama $n$ dan terakhir $n$ mempunyai $n-1$ anggota bersama. Jika $n\ge2$, warna anggota bersama memang menghubungkan keduanya. Tetapi langkah pertama $n=1\to2$ tidak punya anggota bersama! Satu kelereng merah dan satu biru membantah. Uji kasus batas adalah bagian pembuktian, bukan kosmetik.
 
 ## B. Sigma, identitas jumlah, produk dan fungsi
 
-Sigma \(\Sigma\) adalah huruf Yunani yang dipakai untuk penjumlahan. Indeks \(k\) adalah variabel lokal: \(\sum_{k=1}^{4} k^2=1+4+9+16=30\). Indeks dummy berarti boleh diganti menjadi \(j\) selama batas dan ekspresi ikut diganti. Secara umum \(\sum_{k=a}^b f(k)=\sum_{j=0}^{b-a}f(j+a)\); jumlah kosong bernilai nol. Contoh \(\sum_{k=1}^{3}\sin k=\sin1+\sin2+\sin3\) (satuan radian bila tidak disebutkan); \(\sum_{k=0}^{3}2^k=1+2+4+8=15\).
+Sigma $\Sigma$ adalah huruf Yunani yang dipakai untuk penjumlahan. Indeks $k$ adalah variabel lokal: $\sum_{k=1}^{4} k^2=1+4+9+16=30$. Indeks dummy berarti boleh diganti menjadi $j$ selama batas dan ekspresi ikut diganti. Secara umum $\sum_{k=a}^b f(k)=\sum_{j=0}^{b-a}f(j+a)$; jumlah kosong bernilai nol. Contoh $\sum_{k=1}^{3}\sin k=\sin1+\sin2+\sin3$ (satuan radian bila tidak disebutkan); $\sum_{k=0}^{3}2^k=1+2+4+8=15$.
 
-Distributivitas memberi \(\sum_k(cf(k)+dg(k))=c\sum_k f(k)+d\sum_k g(k)\) untuk batas yang sama. Tidak boleh menyimpulkan \(\sum f(k)g(k)=(\sum f(k))(\sum g(k))\): untuk \(f=g=1\) dan 2 suku sisi kiri 2, kanan 4.
+Distributivitas memberi $\sum_k(cf(k)+dg(k))=c\sum_k f(k)+d\sum_k g(k)$ untuk batas yang sama. Tidak boleh menyimpulkan $\sum f(k)g(k)=(\sum f(k))(\sum g(k))$: untuk $f=g=1$ dan 2 suku sisi kiri 2, kanan 4.
 
-Tuliskan \(S_j(n)=\sum_{k=1}^n k^j\). Selain \(S_1=n(n+1)/2\), kita perlu
-\[
+Tuliskan $S_j(n)=\sum_{k=1}^n k^j$. Selain $S_1=n(n+1)/2$, kita perlu
+
+```math
 S_2(n)=\frac{n(n+1)(2n+1)}6,\quad S_3(n)=\left[\frac{n(n+1)}2\right]^2.
-\]
-Bukti induksi: basis 1 benar; selisih kandidat \(S_2\) pada \(n+1\) dan \(n\) ialah \((n+1)[(n+2)(2n+3)-n(2n+1)]/6=(n+1)^2\). Selisih kandidat \(S_3\) adalah \((n+1)^2[(n+2)^2-n^2]/4=(n+1)^3\). Jadi penambahan suku tepat.
+```
 
-Jumlah ganjil: \(\sum_{k=1}^n(2k-1)=2S_1-n=n^2\). Jumlah kuadrat ganjil: \(4S_2-4S_1+n=(4n^3-n)/3\). Masing-masing juga dapat dibuktikan melalui selisih kandidat, misal \([(4(n+1)^3-(n+1))-(4n^3-n)]/3=(2n+1)^2\). Batas \(2n,m-1,m\) tinggal substitusi ke rumus, bukan mengubah indeks diam-diam: \(S_2(2n)=2n(2n+1)(4n+1)/6\), \(S_3(m-1)=[(m-1)m/2]^2\), dan jumlah \(m\) ganjil pertama \(m^2\).
+Bukti induksi: basis 1 benar; selisih kandidat $S_2$ pada $n+1$ dan $n$ ialah $(n+1)[(n+2)(2n+3)-n(2n+1)]/6=(n+1)^2$. Selisih kandidat $S_3$ adalah $(n+1)^2[(n+2)^2-n^2]/4=(n+1)^3$. Jadi penambahan suku tepat.
 
-Keterbagian: \(P(n):6\mid n(n^2+5)\). Basis 1 memberikan 6. Selisih \(f(n+1)-f(n)=3n(n+1)+6\), habis dibagi 6 karena satu dari \(n,n+1\) genap. Cara kedua \(n(n^2+5)=(n-1)n(n+1)+6n\), produk tiga bilangan berurutan memiliki faktor 2 dan 3.
+Jumlah ganjil: $\sum_{k=1}^n(2k-1)=2S_1-n=n^2$. Jumlah kuadrat ganjil: $4S_2-4S_1+n=(4n^3-n)/3$. Masing-masing juga dapat dibuktikan melalui selisih kandidat, misal $[(4(n+1)^3-(n+1))-(4n^3-n)]/3=(2n+1)^2$. Batas $2n,m-1,m$ tinggal substitusi ke rumus, bukan mengubah indeks diam-diam: $S_2(2n)=2n(2n+1)(4n+1)/6$, $S_3(m-1)=[(m-1)m/2]^2$, dan jumlah $m$ ganjil pertama $m^2$.
+
+Keterbagian: $P(n):6\mid n(n^2+5)$. Basis 1 memberikan 6. Selisih $f(n+1)-f(n)=3n(n+1)+6$, habis dibagi 6 karena satu dari $n,n+1$ genap. Cara kedua $n(n^2+5)=(n-1)n(n+1)+6n$, produk tiga bilangan berurutan memiliki faktor 2 dan 3.
 
 Produk bertingkat:
-\[
-(1+x)(1+x^2)\cdots(1+x^{2^n}) = \frac{1-x^{2^{n+1}}}{1-x}\quad(x\ne1).
-\]
-Kalikan dengan \(1-x\): faktor pertama menghasilkan \(1-x^2\), berikutnya \(1-x^4\), terus \(1-x^{2^{n+1}}\). Induksi atau teleskop (dari Yunani *tele*, jauh dan *skopein*, melihat; pembatalan berturut-turut) menjelaskan identitas. Pada \(x=1\) produk bernilai \(2^{n+1}\); hasil bagi tertulis tidak terdefinisi, meski identitas polinomial setelah dikali tetap benar.
 
-Fungsi \(f(x+y)=f(x)f(y)\) memberi \(f(n)=f(1)^n\) untuk \(n\ge1\): ganti \(x=n,y=1\). Jika \(f\equiv0\) jangan memaksakan \(f(0)=1\). Jika \(f(xy)=f(x)+f(y)\), induksi untuk \(n\ge1\) memberi \(f(x^n)=nf(x)\); jika domain seluruh real termasuk nol, substitusi \(x=0\) bahkan memaksa \(f(y)=0\). Fungsi logaritma yang menarik membutuhkan domain positif. Jika \(g(xy)=g(x)g(y)\), \(g(x^{n+1})=g(x^n)g(x)=g(x)^{n+1}\), tanpa harus membagi dengan \(g(x)\); nol tidak dikecualikan.
+```math
+(1+x)(1+x^2)\cdots(1+x^{2^n}) = \frac{1-x^{2^{n+1}}}{1-x}\quad(x\ne1).
+```
+
+Kalikan dengan $1-x$: faktor pertama menghasilkan $1-x^2$, berikutnya $1-x^4$, terus $1-x^{2^{n+1}}$. Induksi atau teleskop (dari Yunani *tele*, jauh dan *skopein*, melihat; pembatalan berturut-turut) menjelaskan identitas. Pada $x=1$ produk bernilai $2^{n+1}$; hasil bagi tertulis tidak terdefinisi, meski identitas polinomial setelah dikali tetap benar.
+
+Fungsi $f(x+y)=f(x)f(y)$ memberi $f(n)=f(1)^n$ untuk $n\ge1$: ganti $x=n,y=1$. Jika $f\equiv0$ jangan memaksakan $f(0)=1$. Jika $f(xy)=f(x)+f(y)$, induksi untuk $n\ge1$ memberi $f(x^n)=nf(x)$; jika domain seluruh real termasuk nol, substitusi $x=0$ bahkan memaksa $f(y)=0$. Fungsi logaritma yang menarik membutuhkan domain positif. Jika $g(xy)=g(x)g(y)$, $g(x^{n+1})=g(x^n)g(x)=g(x)^{n+1}$, tanpa harus membagi dengan $g(x)$; nol tidak dikecualikan.
 
 ## C. Pilihan, koefisien binomial dan penghitung peta
 
-Binomial (Latin *bi*, dua dan *nomen*, nama/suku) berarti dua suku. Faktorial \(n!=1\cdot2\cdots n\) menghitung urutan seluruh \(n\) objek berbeda; \(0!=1\) karena ada satu urutan kosong. Koefisien \(\binom nk\) menghitung himpunan bagian berukuran \(k\) dari \(n\) objek, tanpa memperhatikan urutan:
-\[
+Binomial (Latin *bi*, dua dan *nomen*, nama/suku) berarti dua suku. Faktorial $n!=1\cdot2\cdots n$ menghitung urutan seluruh $n$ objek berbeda; $0!=1$ karena ada satu urutan kosong. Koefisien $\binom nk$ menghitung himpunan bagian berukuran $k$ dari $n$ objek, tanpa memperhatikan urutan:
+
+```math
 \binom nk=\frac{n!}{k!(n-k)!},\qquad 0\le k\le n.
-\]
-Bukti: memilih \(k\) secara berurutan ada \(n(n-1)\cdots(n-k+1)\) cara; setiap himpunan bagian muncul \(k!\) kali. Dengan mengambil komplemen, \(\binom nk=\binom n{n-k}\). Tetapkan nol bila \(k<0\) atau \(k>n\). Dengan memilih apakah objek terakhir masuk atau tidak,
-\[
+```
+
+Bukti: memilih $k$ secara berurutan ada $n(n-1)\cdots(n-k+1)$ cara; setiap himpunan bagian muncul $k!$ kali. Dengan mengambil komplemen, $\binom nk=\binom n{n-k}$. Tetapkan nol bila $k<0$ atau $k>n$. Dengan memilih apakah objek terakhir masuk atau tidak,
+
+```math
 \binom {n+1}k=\binom nk+\binom n{k-1}.
-\]
-Ini aturan Pascal dan berlaku juga di tepi tabel memakai konvensi nol. Secara aljabar, gabungkan penyebut \(k!(n+1-k)!\); pembilang \(n![(n+1-k)+k]=(n+1)!\).
+```
 
-Dalam produk \(n\) faktor \((x+y)\), memilih \(x\) dari \(k\) faktor memberi \(x^ky^{n-k}\) dan ada \(\binom nk\) pilihan. Maka
-\[
+Ini aturan Pascal dan berlaku juga di tepi tabel memakai konvensi nol. Secara aljabar, gabungkan penyebut $k!(n+1-k)!$; pembilang $n![(n+1-k)+k]=(n+1)!$.
+
+Dalam produk $n$ faktor $(x+y)$, memilih $x$ dari $k$ faktor memberi $x^ky^{n-k}$ dan ada $\binom nk$ pilihan. Maka
+
+```math
 (x+y)^n=\sum_{k=0}^n\binom nk x^k y^{n-k}.
-\]
-Ini juga dibuktikan induksi: kalikan ekspansi \(n\) dengan \(x+y\), gabungkan koefisien berdasarkan Pascal, dan basis \(n=0\) bernilai 1. Misalnya koefisien untuk pangkat 3 adalah \(1,3,3,1\); pangkat 4: \(1,4,6,4,1\); pangkat 5: \(1,5,10,10,5,1\). Jadi \((2t-u)^4=16t^4-32t^3u+24t^2u^2-8tu^3+u^4\). Selalu hitung tanda sebagai bagian suku.
+```
 
-Jika himpunan \(E\) punya \(n\) anggota dan \(F\) punya \(m\), ada \(m^n\) fungsi dari \(E\) ke \(F\): tiap anggota E mempunyai m pilihan independen. Untuk induksi, satu anggota memberi m; anggota baru memperbanyak jumlah m kali. Bila E kosong ada satu fungsi kosong, bahkan jika F kosong (konvensi kombinatorial \(0^0=1\)); bila E tidak kosong dan F kosong, tidak ada fungsi. Ini bukan hitungan injeksi: fungsi boleh memakai target yang sama.
+Ini juga dibuktikan induksi: kalikan ekspansi $n$ dengan $x+y$, gabungkan koefisien berdasarkan Pascal, dan basis $n=0$ bernilai 1. Misalnya koefisien untuk pangkat 3 adalah $1,3,3,1$; pangkat 4: $1,4,6,4,1$; pangkat 5: $1,5,10,10,5,1$. Jadi $(2t-u)^4=16t^4-32t^3u+24t^2u^2-8tu^3+u^4$. Selalu hitung tanda sebagai bagian suku.
+
+Jika himpunan $E$ punya $n$ anggota dan $F$ punya $m$, ada $m^n$ fungsi dari $E$ ke $F$: tiap anggota E mempunyai m pilihan independen. Untuk induksi, satu anggota memberi m; anggota baru memperbanyak jumlah m kali. Bila E kosong ada satu fungsi kosong, bahkan jika F kosong (konvensi kombinatorial $0^0=1$); bila E tidak kosong dan F kosong, tidak ada fungsi. Ini bukan hitungan injeksi: fungsi boleh memakai target yang sama.
 
 ## D. Penjumlahan sebagai pengukuran: kerucut
 
-Volume (Latin *volumen*, gulungan; kini ukuran ruang) tidak dihitung dengan mengambil setengah tinggi rata-rata bila penampang berbentuk lingkaran yang luasnya kuadrat radius. Gunakan pendekatan Archimedes: bentuk diapit oleh silinder kecil. Pada kerucut tinggi 1, radius dasar 1, gunakan sumbu x dan putar \(y=x\) pada \(0\le x\le1\).
+Volume (Latin *volumen*, gulungan; kini ukuran ruang) tidak dihitung dengan mengambil setengah tinggi rata-rata bila penampang berbentuk lingkaran yang luasnya kuadrat radius. Gunakan pendekatan Archimedes: bentuk diapit oleh silinder kecil. Pada kerucut tinggi 1, radius dasar 1, gunakan sumbu x dan putar $y=x$ pada $0\le x\le1$.
 
 ![Penampang kerucut dan dua tingkat pendekatan](assets/ch14-01-cone.svg)
 
-Partisi (Latin *partitio*, pembagian) menjadi **tepat \(n\)** interval \([(k-1)/n,k/n]\), \(k=1,\ldots,n\), tiap panjang \(1/n\). Luas cakram di ujung kiri \(\pi((k-1)/n)^2\), ujung kanan \(\pi(k/n)^2\). Karena radius naik, jumlah volume dalam dan luar memenuhi
-\[
+Partisi (Latin *partitio*, pembagian) menjadi **tepat $n$** interval $[(k-1)/n,k/n]$, $k=1,\ldots,n$, tiap panjang $1/n$. Luas cakram di ujung kiri $\pi((k-1)/n)^2$, ujung kanan $\pi(k/n)^2$. Karena radius naik, jumlah volume dalam dan luar memenuhi
+
+```math
 L_n=\frac{\pi}{n^3}\sum_{k=0}^{n-1}k^2\le V\le
 U_n=\frac{\pi}{n^3}\sum_{k=1}^{n}k^2
 =\frac\pi6(1+1/n)(2+1/n).
-\]
-Selisih \(U_n-L_n=\pi/n\to0\). Karena \(U_n\to\pi/3\), \(L_n\to\pi/3\) juga; prinsip apit memberi \(V=\pi/3\). Ini menggunakan luas/volume yang monoton dan aditif untuk irisan tanpa interior bersama. Kita belum mengklaim teori integral untuk semua fungsi.
+```
 
-Untuk tinggi \(h>0\) dan radius \(r>0\), radius pada x adalah \(rx/h\). Dengan \(\Delta x=h/n\), radius titik kanan \(rk/n\) dan volume luar \(\pi r^2h S_2(n)/n^3\); selisih batas \(\pi r^2h/n\). Maka \(V=\pi r^2h/3\).
+Selisih $U_n-L_n=\pi/n\to0$. Karena $U_n\to\pi/3$, $L_n\to\pi/3$ juga; prinsip apit memberi $V=\pi/3$. Ini menggunakan luas/volume yang monoton dan aditif untuk irisan tanpa interior bersama. Kita belum mengklaim teori integral untuk semua fungsi.
 
-Bukti lain melalui dilatasi campuran \(F_{a,b,c}(x,y,z)=(ax,by,cz)\) dengan faktor positif. Kotak berukuran \(t,u,v\) berubah menjadi \(at,bu,cv\), volume dikali \(abc\). Pengapitan oleh jumlah kotak dalam/luar meneruskan faktor ini ke benda yang dapat diaproksimasi dengan kotak (misalnya benda mulus yang kita pakai). Bukan klaim tentang himpunan sembarang tanpa definisi volume.
+Untuk tinggi $h>0$ dan radius $r>0$, radius pada x adalah $rx/h$. Dengan $\Delta x=h/n$, radius titik kanan $rk/n$ dan volume luar $\pi r^2h S_2(n)/n^3$; selisih batas $\pi r^2h/n$. Maka $V=\pi r^2h/3$.
 
-Secara koordinat kerucut \(C(r,h)\) memenuhi \(0\le x\le h,\ y^2+z^2\le (rx/h)^2\). Transformasi balik \(x'=x/h,y'=y/r,z'=z/r\) memberi \(0\le x'\le1,\ y'^2+z'^2\le x'^2\). Syarat **x' nonnegatif** penting; hanya \(x'^2\le1\) akan memasukkan kerucut kedua. Kebalikannya substitusi menghasilkan syarat semula, sehingga himpunan tepat sama setelah F. Faktor \(hr^2\) memberi volume yang sama. R1 hlm. 394 mencetak \(0\le x'^2\le1\); batas nonnegatif dipulihkan dari definisi hlm. 393.
+Bukti lain melalui dilatasi campuran $F_{a,b,c}(x,y,z)=(ax,by,cz)$ dengan faktor positif. Kotak berukuran $t,u,v$ berubah menjadi $at,bu,cv$, volume dikali $abc$. Pengapitan oleh jumlah kotak dalam/luar meneruskan faktor ini ke benda yang dapat diaproksimasi dengan kotak (misalnya benda mulus yang kita pakai). Bukan klaim tentang himpunan sembarang tanpa definisi volume.
+
+Secara koordinat kerucut $C(r,h)$ memenuhi $0\le x\le h,\ y^2+z^2\le (rx/h)^2$. Transformasi balik $x'=x/h,y'=y/r,z'=z/r$ memberi $0\le x'\le1,\ y'^2+z'^2\le x'^2$. Syarat **x' nonnegatif** penting; hanya $x'^2\le1$ akan memasukkan kerucut kedua. Kebalikannya substitusi menghasilkan syarat semula, sehingga himpunan tepat sama setelah F. Faktor $hr^2$ memberi volume yang sama. R1 hlm. 394 mencetak $0\le x'^2\le1$; batas nonnegatif dipulihkan dari definisi hlm. 393.
 
 ## E. Luas dan benda putar lain dengan metode apit
 
-Untuk \(y=x^p\) pada \([0,h]\), \(p=2,3\), jumlah persegi panjang kanan adalah \(h^{p+1}S_p(n)/n^{p+1}\); jumlah kiri memakai \(0,\ldots,n-1\). Selisih \(h^{p+1}/n\to0\). Dengan rumus S2 dan S3, luas masing-masing \(h^3/3\) dan \(h^4/4\). Misalnya \(y=2x^2\) sampai \(h=3\) luas \(2\cdot27/3=18\). Transformasi \((x,y)\mapsto(x,cy)\), \(c>0\), mengalikan luas dengan c: untuk \(y=cx^2\) sampai \(h\), luas \(ch^3/3\). Ini dapat diturunkan langsung dari jumlah.
+Untuk $y=x^p$ pada $[0,h]$, $p=2,3$, jumlah persegi panjang kanan adalah $h^{p+1}S_p(n)/n^{p+1}$; jumlah kiri memakai $0,\ldots,n-1$. Selisih $h^{p+1}/n\to0$. Dengan rumus S2 dan S3, luas masing-masing $h^3/3$ dan $h^4/4$. Misalnya $y=2x^2$ sampai $h=3$ luas $2\cdot27/3=18$. Transformasi $(x,y)\mapsto(x,cy)$, $c>0$, mengalikan luas dengan c: untuk $y=cx^2$ sampai $h$, luas $ch^3/3$. Ini dapat diturunkan langsung dari jumlah.
 
 ![Persegi panjang bawah dan atas](assets/ch14-01-rectangles.svg)
 
-Benda putar \(y=ax\), \(a>0\), pada \([0,h]\) adalah kerucut radius ah. Volumenya \(\pi a^2h^3/3\). Untuk \(y=\sqrt{x}\), kuadrat radius x, sehingga volume kanan \(\pi h^2 S_1(n)/n^2\to\pi h^2/2\), selisih \(\pi h^2/n\). Untuk \(y=\sqrt{r^2-x^2}\), x dari 0 sampai r, radius turun; sekarang kanan merupakan **batas bawah**, kiri batas atas. Volume kanan
-\[
+Benda putar $y=ax$, $a>0$, pada $[0,h]$ adalah kerucut radius ah. Volumenya $\pi a^2h^3/3$. Untuk $y=\sqrt{x}$, kuadrat radius x, sehingga volume kanan $\pi h^2 S_1(n)/n^2\to\pi h^2/2$, selisih $\pi h^2/n$. Untuk $y=\sqrt{r^2-x^2}$, x dari 0 sampai r, radius turun; sekarang kanan merupakan **batas bawah**, kiri batas atas. Volume kanan
+
+```math
 \frac{\pi r}{n}\sum_{k=1}^n\left(r^2-r^2k^2/n^2\right)=\pi r^3[1-S_2(n)/n^3]\to 2\pi r^3/3.
-\]
-Selisih apit \(\pi r^3/n\); ini setengah bola. Dua hemisfer identik memberi \(4\pi r^3/3\). Perhatikan benda setengah bola, bukan permukaan bola. Hasil konsisten dengan geometri Bab 9.2.
+```
+
+Selisih apit $\pi r^3/n$; ini setengah bola. Dua hemisfer identik memberi $4\pi r^3/3$. Perhatikan benda setengah bola, bukan permukaan bola. Hasil konsisten dengan geometri Bab 9.2.
 
 ## F. Deret geometri terbatas, tak terbatas dan bilangan kompleks
 
-Deret (*series*, Latin *series*, rangkaian) adalah jumlah suku; barisan (*sequence*) adalah daftar suku. Rasio konstan \(c\) pada barisan geometri membuat jumlah parsial \(G_n=1+c+\cdots+c^n\). Kalikan \(1-c\); suku antara habis, sehingga \(G_n=(1-c^{n+1})/(1-c)\) untuk \(c\ne1\). Untuk c=1 ada n+1 suku, untuk c=0 hanya 1 (suku konstanta 1). Mulai indeks 1 tanpa suku konstanta memberi \(cG_{n-1}\).
+Deret (*series*, Latin *series*, rangkaian) adalah jumlah suku; barisan (*sequence*) adalah daftar suku. Rasio konstan $c$ pada barisan geometri membuat jumlah parsial $G_n=1+c+\cdots+c^n$. Kalikan $1-c$; suku antara habis, sehingga $G_n=(1-c^{n+1})/(1-c)$ untuk $c\ne1$. Untuk c=1 ada n+1 suku, untuk c=0 hanya 1 (suku konstanta 1). Mulai indeks 1 tanpa suku konstanta memberi $cG_{n-1}$.
 
-Konvergensi (Latin *convergere*, menuju bersama) berarti jumlah parsial mendekati satu nilai, bukan menambahkan simbol tak berhingga sebagai bilangan. Untuk \(|c|<1\), \(c^{n+1}\to0\). Buktinya untuk \(0<|c|<1\), tulis \(1/|c|=1+d, d>0\); binomial memberi \((1+d)^n\ge1+nd\), jadi \(|c|^n\le1/(1+nd)\to0\). Berlaku pada bilangan kompleks juga sebab \(|c^n|=|c|^n\). Maka
-\[
+Konvergensi (Latin *convergere*, menuju bersama) berarti jumlah parsial mendekati satu nilai, bukan menambahkan simbol tak berhingga sebagai bilangan. Untuk $|c|<1$, $c^{n+1}\to0$. Buktinya untuk $0<|c|<1$, tulis $1/|c|=1+d, d>0$; binomial memberi $(1+d)^n\ge1+nd$, jadi $|c|^n\le1/(1+nd)\to0$. Berlaku pada bilangan kompleks juga sebab $|c^n|=|c|^n$. Maka
+
+```math
 \sum_{k=0}^{\infty}c^k=\frac1{1-c},\qquad \sum_{k=1}^{\infty}c^k=\frac c{1-c}.
-\]
-Catatan sumber: R1 p397 mencetak indeks mulai 1 pada formula bernilai \(1/(1-c)\), tetapi ekspansi berawal 1. Kami membedakan kedua indeks secara eksplisit.
+```
 
-Jika \(c=-2/5\), jumlah berawal 1 bernilai \(5/7\) dan jumlah berawal c bernilai \(-2/7\). Jika \(c=re^{i\theta}\), \(0\le r<1\), jumlah parsial \((1-r^{n+1}e^{i(n+1)\theta})/(1-re^{i\theta})\) dan limit \(1/(1-re^{i\theta})\); r=0 memberi 1. Contoh c=i/3, limit \(1/(1-i/3)=(9+3i)/10\).
+Catatan sumber: R1 p397 mencetak indeks mulai 1 pada formula bernilai $1/(1-c)$, tetapi ekspansi berawal 1. Kami membedakan kedua indeks secara eksplisit.
 
-Bila \(|c|\ge1\) tidak ada limit jumlah parsial: jika limit ada, beda jumlah parsial berturut-turut harus menuju 0, padahal modulus \(c^n\ge1\). Contoh c=-1 berosilasi antara 1 dan 0; c=1 tumbuh. Divergensi berarti tidak konvergen; bukan selalu menuju \(+\infty\).
+Jika $c=-2/5$, jumlah berawal 1 bernilai $5/7$ dan jumlah berawal c bernilai $-2/7$. Jika $c=re^{i\theta}$, $0\le r<1$, jumlah parsial $(1-r^{n+1}e^{i(n+1)\theta})/(1-re^{i\theta})$ dan limit $1/(1-re^{i\theta})$; r=0 memberi 1. Contoh c=i/3, limit $1/(1-i/3)=(9+3i)/10$.
 
-Jika \(c^m=1\) dan \(c\ne1\), \(\sum_{k=0}^{m-1}c^k=0\) dari rumus jumlah **terbatas**. Untuk \(c=e^{2\pi i/m}\), berlaku m≥2; m=1 memberi c=1 dan jumlah 1. Ini menjelaskan simetri akar satuan tanpa menyamakan jumlah terbatas dengan deret tak berhingga.
+Bila $|c|\ge1$ tidak ada limit jumlah parsial: jika limit ada, beda jumlah parsial berturut-turut harus menuju 0, padahal modulus $c^n\ge1$. Contoh c=-1 berosilasi antara 1 dan 0; c=1 tumbuh. Divergensi berarti tidak konvergen; bukan selalu menuju $+\infty$.
+
+Jika $c^m=1$ dan $c\ne1$, $\sum_{k=0}^{m-1}c^k=0$ dari rumus jumlah **terbatas**. Untuk $c=e^{2\pi i/m}$, berlaku m≥2; m=1 memberi c=1 dan jumlah 1. Ini menjelaskan simetri akar satuan tanpa menyamakan jumlah terbatas dengan deret tak berhingga.
 
 ## G. Kelompok suku: harmonik, kuadrat terbalik dan perjalanan memantul
 
-Deret harmonik \(\sum_{k=1}^\infty 1/k\) divergen meski suku menuju nol. Kelompokkan setelah suku pertama: \(1/2;\ 1/3+1/4;\ 1/5+\cdots+1/8\); tiap kelompok dari \(2^{d-1}+1\) sampai \(2^d\) punya \(2^{d-1}\) suku, masing-masing ≥\(1/2^d\), jumlah ≥1/2. Setelah D kelompok jumlah ≥ \(1+D/2\). Varian pengelompokan pertama dua suku, lalu empat, delapan, dst, berakhir pada \(2^{d+1}-2\); tiap kelompok \(2^d\) suku bernilai setidaknya \(2^d/(2^{d+1}-2)>1/2\). Kedua cara menjamin pertumbuhan tak terbatas.
+Deret harmonik $\sum_{k=1}^\infty 1/k$ divergen meski suku menuju nol. Kelompokkan setelah suku pertama: $1/2;\ 1/3+1/4;\ 1/5+\cdots+1/8$; tiap kelompok dari $2^{d-1}+1$ sampai $2^d$ punya $2^{d-1}$ suku, masing-masing ≥$1/2^d$, jumlah ≥1/2. Setelah D kelompok jumlah ≥ $1+D/2$. Varian pengelompokan pertama dua suku, lalu empat, delapan, dst, berakhir pada $2^{d+1}-2$; tiap kelompok $2^d$ suku bernilai setidaknya $2^d/(2^{d+1}-2)>1/2$. Kedua cara menjamin pertumbuhan tak terbatas.
 
-Sebaliknya \(\sum 1/k^2\) positif dan meningkat, tetapi kelompok \(k=2^d,\ldots,2^{d+1}-1\) berisi \(2^d\) suku, tiap suku ≤\(1/2^{2d}\). Dengan suku pertama, jumlah ≤ \(1+\sum_{d=1}^\infty(1/2)^d=2\). Barisan meningkat dan berbatas atas konvergen (sifat kelengkapan real); kita belum menghitung nilai tepatnya. Suku menuju nol perlu untuk konvergen, tetapi tidak cukup.
+Sebaliknya $\sum 1/k^2$ positif dan meningkat, tetapi kelompok $k=2^d,\ldots,2^{d+1}-1$ berisi $2^d$ suku, tiap suku ≤$1/2^{2d}$. Dengan suku pertama, jumlah ≤ $1+\sum_{d=1}^\infty(1/2)^d=2$. Barisan meningkat dan berbatas atas konvergen (sifat kelengkapan real); kita belum menghitung nilai tepatnya. Suku menuju nol perlu untuk konvergen, tetapi tidak cukup.
 
 ![Kelompok dyadik](assets/ch14-01-dyadic.svg)
 
-Model pantulan: benda dilempar dari tanah ke tinggi h lalu jatuh; sentuhan pertama terjadi setelah jarak 2h. Tinggi setiap pantulan berikutnya dikalikan \(q\in[0,1)\). Untuk sentuhan ke-m, jarak \(2h(1+q+\cdots+q^{m-1})=2h(1-q^m)/(1-q)\). Jika mula-mula dijatuhkan dari ketinggian h, sentuhan pertama hanya h; jarak sampai sentuhan ke-m \(h+2h\sum_{j=1}^{m-1}q^j\). Limit masing-masing \(2h/(1-q)\) dan \(h(1+q)/(1-q)\). Contoh h=8, q=1/2, sentuhan ke-3 setelah lemparan \(16(1+1/2+1/4)=28\); jika dijatuhkan 20. Limit 32 dan 24. q=0 tidak ada pantulan fisik berikutnya, walau suku model nol; q=1 tanpa peluruhan memberi jarak tanpa batas. Waktu pantulan dan gesekan tidak dimodelkan oleh formula jarak ini.
+Model pantulan: benda dilempar dari tanah ke tinggi h lalu jatuh; sentuhan pertama terjadi setelah jarak 2h. Tinggi setiap pantulan berikutnya dikalikan $q\in[0,1)$. Untuk sentuhan ke-m, jarak $2h(1+q+\cdots+q^{m-1})=2h(1-q^m)/(1-q)$. Jika mula-mula dijatuhkan dari ketinggian h, sentuhan pertama hanya h; jarak sampai sentuhan ke-m $h+2h\sum_{j=1}^{m-1}q^j$. Limit masing-masing $2h/(1-q)$ dan $h(1+q)/(1-q)$. Contoh h=8, q=1/2, sentuhan ke-3 setelah lemparan $16(1+1/2+1/4)=28$; jika dijatuhkan 20. Limit 32 dan 24. q=0 tidak ada pantulan fisik berikutnya, walau suku model nol; q=1 tanpa peluruhan memberi jarak tanpa batas. Waktu pantulan dan gesekan tidak dimodelkan oleh formula jarak ini.
 
 ## H. Latihan bertahap
 
 Kerjakan dengan menuliskan batas indeks, rumus, substitusi dan hasil. Untuk soal volume, nyatakan satuan kubik; untuk luas, satuan persegi.
 
-1. Hitung \(\sum_{k=1}^{4} k\).
-2. Hitung \(\sum_{k=1}^{4} k^2\).
-3. Hitung \(\sum_{k=1}^{4} k^3\).
-4. Hitung \(\sum_{k=1}^{4} (2k-1)\).
-5. Hitung \(\sum_{k=1}^{4} (2k-1)^2\).
-6. Hitung \(\sum_{k=1}^{7} k\).
-7. Hitung \(\sum_{k=1}^{7} k^2\).
-8. Hitung \(\sum_{k=1}^{7} k^3\).
-9. Hitung \(\sum_{k=1}^{7} (2k-1)\).
-10. Hitung \(\sum_{k=1}^{7} (2k-1)^2\).
-11. Hitung \(\sum_{k=1}^{9} k\).
-12. Hitung \(\sum_{k=1}^{9} k^2\).
-13. Hitung \(\sum_{k=1}^{9} k^3\).
-14. Hitung \(\sum_{k=1}^{9} (2k-1)\).
-15. Hitung \(\sum_{k=1}^{9} (2k-1)^2\).
-16. Hitung \(\sum_{k=1}^{12} k\).
-17. Hitung \(\sum_{k=1}^{12} k^2\).
-18. Hitung \(\sum_{k=1}^{12} k^3\).
-19. Hitung \(\sum_{k=1}^{12} (2k-1)\).
-20. Hitung \(\sum_{k=1}^{12} (2k-1)^2\).
-21. Hitung \(\sum_{k=1}^{14} k\).
-22. Hitung \(\sum_{k=1}^{14} k^2\).
-23. Hitung \(\sum_{k=1}^{14} k^3\).
-24. Hitung \(\sum_{k=1}^{14} (2k-1)\).
-25. Hitung \(\sum_{k=1}^{14} (2k-1)^2\).
-26. Hitung \(\sum_{k=1}^{18} k\).
-27. Hitung \(\sum_{k=1}^{18} k^2\).
-28. Hitung \(\sum_{k=1}^{18} k^3\).
-29. Hitung \(\sum_{k=1}^{18} (2k-1)\).
-30. Hitung \(\sum_{k=1}^{18} (2k-1)^2\).
-31. Hitung \(\sum_{k=1}^{21} k\).
-32. Hitung \(\sum_{k=1}^{21} k^2\).
-33. Hitung \(\sum_{k=1}^{21} k^3\).
-34. Hitung \(\sum_{k=1}^{21} (2k-1)\).
-35. Hitung \(\sum_{k=1}^{21} (2k-1)^2\).
-36. Hitung \(\sum_{k=1}^{25} k\).
-37. Hitung \(\sum_{k=1}^{25} k^2\).
-38. Hitung \(\sum_{k=1}^{25} k^3\).
-39. Hitung \(\sum_{k=1}^{25} (2k-1)\).
-40. Hitung \(\sum_{k=1}^{25} (2k-1)^2\).
-41. Hitung \(\sum_{k=1}^{30} k\).
-42. Hitung \(\sum_{k=1}^{30} k^2\).
-43. Hitung \(\sum_{k=1}^{30} k^3\).
-44. Hitung \(\sum_{k=1}^{30} (2k-1)\).
-45. Hitung \(\sum_{k=1}^{30} (2k-1)^2\).
-46. Hitung \(\sum_{k=1}^{35} k\).
-47. Hitung \(\sum_{k=1}^{35} k^2\).
-48. Hitung \(\sum_{k=1}^{35} k^3\).
-49. Hitung \(\sum_{k=1}^{35} (2k-1)\).
-50. Hitung \(\sum_{k=1}^{35} (2k-1)^2\).
-51. Hitung \(\binom{5}{2}\).
-52. Hitung \(\binom{6}{4}\).
-53. Hitung \(\binom{7}{3}\).
-54. Hitung \(\binom{8}{2}\).
-55. Hitung \(\binom{9}{4}\).
-56. Hitung \(\binom{10}{5}\).
-57. Hitung \(\binom{11}{2}\).
-58. Hitung \(\binom{12}{6}\).
-59. Hitung \(\binom{13}{4}\).
-60. Hitung \(\binom{14}{5}\).
-61. Hitung \(\binom{15}{7}\).
-62. Hitung \(\binom{16}{4}\).
-63. Hitung \(\binom{7}{0}\).
-64. Hitung \(\binom{8}{8}\).
-65. Hitung \(\binom{5}{-1}\).
-66. Hitung \(\binom{6}{7}\).
+1. Hitung $\sum_{k=1}^{4} k$.
+2. Hitung $\sum_{k=1}^{4} k^2$.
+3. Hitung $\sum_{k=1}^{4} k^3$.
+4. Hitung $\sum_{k=1}^{4} (2k-1)$.
+5. Hitung $\sum_{k=1}^{4} (2k-1)^2$.
+6. Hitung $\sum_{k=1}^{7} k$.
+7. Hitung $\sum_{k=1}^{7} k^2$.
+8. Hitung $\sum_{k=1}^{7} k^3$.
+9. Hitung $\sum_{k=1}^{7} (2k-1)$.
+10. Hitung $\sum_{k=1}^{7} (2k-1)^2$.
+11. Hitung $\sum_{k=1}^{9} k$.
+12. Hitung $\sum_{k=1}^{9} k^2$.
+13. Hitung $\sum_{k=1}^{9} k^3$.
+14. Hitung $\sum_{k=1}^{9} (2k-1)$.
+15. Hitung $\sum_{k=1}^{9} (2k-1)^2$.
+16. Hitung $\sum_{k=1}^{12} k$.
+17. Hitung $\sum_{k=1}^{12} k^2$.
+18. Hitung $\sum_{k=1}^{12} k^3$.
+19. Hitung $\sum_{k=1}^{12} (2k-1)$.
+20. Hitung $\sum_{k=1}^{12} (2k-1)^2$.
+21. Hitung $\sum_{k=1}^{14} k$.
+22. Hitung $\sum_{k=1}^{14} k^2$.
+23. Hitung $\sum_{k=1}^{14} k^3$.
+24. Hitung $\sum_{k=1}^{14} (2k-1)$.
+25. Hitung $\sum_{k=1}^{14} (2k-1)^2$.
+26. Hitung $\sum_{k=1}^{18} k$.
+27. Hitung $\sum_{k=1}^{18} k^2$.
+28. Hitung $\sum_{k=1}^{18} k^3$.
+29. Hitung $\sum_{k=1}^{18} (2k-1)$.
+30. Hitung $\sum_{k=1}^{18} (2k-1)^2$.
+31. Hitung $\sum_{k=1}^{21} k$.
+32. Hitung $\sum_{k=1}^{21} k^2$.
+33. Hitung $\sum_{k=1}^{21} k^3$.
+34. Hitung $\sum_{k=1}^{21} (2k-1)$.
+35. Hitung $\sum_{k=1}^{21} (2k-1)^2$.
+36. Hitung $\sum_{k=1}^{25} k$.
+37. Hitung $\sum_{k=1}^{25} k^2$.
+38. Hitung $\sum_{k=1}^{25} k^3$.
+39. Hitung $\sum_{k=1}^{25} (2k-1)$.
+40. Hitung $\sum_{k=1}^{25} (2k-1)^2$.
+41. Hitung $\sum_{k=1}^{30} k$.
+42. Hitung $\sum_{k=1}^{30} k^2$.
+43. Hitung $\sum_{k=1}^{30} k^3$.
+44. Hitung $\sum_{k=1}^{30} (2k-1)$.
+45. Hitung $\sum_{k=1}^{30} (2k-1)^2$.
+46. Hitung $\sum_{k=1}^{35} k$.
+47. Hitung $\sum_{k=1}^{35} k^2$.
+48. Hitung $\sum_{k=1}^{35} k^3$.
+49. Hitung $\sum_{k=1}^{35} (2k-1)$.
+50. Hitung $\sum_{k=1}^{35} (2k-1)^2$.
+51. Hitung $\binom{5}{2}$.
+52. Hitung $\binom{6}{4}$.
+53. Hitung $\binom{7}{3}$.
+54. Hitung $\binom{8}{2}$.
+55. Hitung $\binom{9}{4}$.
+56. Hitung $\binom{10}{5}$.
+57. Hitung $\binom{11}{2}$.
+58. Hitung $\binom{12}{6}$.
+59. Hitung $\binom{13}{4}$.
+60. Hitung $\binom{14}{5}$.
+61. Hitung $\binom{15}{7}$.
+62. Hitung $\binom{16}{4}$.
+63. Hitung $\binom{7}{0}$.
+64. Hitung $\binom{8}{8}$.
+65. Hitung $\binom{5}{-1}$.
+66. Hitung $\binom{6}{7}$.
 67. Berapa banyak fungsi dari himpunan 7 anggota ke himpunan 2 anggota?
 68. Berapa banyak fungsi dari himpunan 4 anggota ke himpunan 3 anggota?
 69. Berapa banyak fungsi dari himpunan 5 anggota ke himpunan 4 anggota?
@@ -204,35 +222,35 @@ Kerjakan dengan menuliskan batas indeks, rumus, substitusi dan hasil. Untuk soal
 72. Berapa banyak fungsi dari himpunan 3 anggota ke himpunan 0 anggota?
 73. Berapa banyak fungsi dari himpunan 0 anggota ke himpunan 7 anggota?
 74. Berapa banyak fungsi dari himpunan 0 anggota ke himpunan 0 anggota?
-75. Tuliskan koefisien berurutan \((x+y)^{3}\) mulai dari pangkat x terbesar.
-76. Tuliskan koefisien berurutan \((x+y)^{4}\) mulai dari pangkat x terbesar.
-77. Tuliskan koefisien berurutan \((x+y)^{5}\) mulai dari pangkat x terbesar.
-78. Tuliskan koefisien berurutan \((x+y)^{6}\) mulai dari pangkat x terbesar.
-79. Tuliskan koefisien berurutan \((x+y)^{7}\) mulai dari pangkat x terbesar.
-80. Tuliskan koefisien berurutan \((x+y)^{8}\) mulai dari pangkat x terbesar.
-81. Luas bawah \(y=x^2\) sampai x=3?
-82. Luas bawah \(y=x^3\) sampai x=3?
+75. Tuliskan koefisien berurutan $(x+y)^{3}$ mulai dari pangkat x terbesar.
+76. Tuliskan koefisien berurutan $(x+y)^{4}$ mulai dari pangkat x terbesar.
+77. Tuliskan koefisien berurutan $(x+y)^{5}$ mulai dari pangkat x terbesar.
+78. Tuliskan koefisien berurutan $(x+y)^{6}$ mulai dari pangkat x terbesar.
+79. Tuliskan koefisien berurutan $(x+y)^{7}$ mulai dari pangkat x terbesar.
+80. Tuliskan koefisien berurutan $(x+y)^{8}$ mulai dari pangkat x terbesar.
+81. Luas bawah $y=x^2$ sampai x=3?
+82. Luas bawah $y=x^3$ sampai x=3?
 83. Volume kerucut tinggi 3 dan radius 2?
-84. Luas bawah \(y=x^2\) sampai x=4?
-85. Luas bawah \(y=x^3\) sampai x=4?
+84. Luas bawah $y=x^2$ sampai x=4?
+85. Luas bawah $y=x^3$ sampai x=4?
 86. Volume kerucut tinggi 4 dan radius 3?
-87. Luas bawah \(y=x^2\) sampai x=6?
-88. Luas bawah \(y=x^3\) sampai x=6?
+87. Luas bawah $y=x^2$ sampai x=6?
+88. Luas bawah $y=x^3$ sampai x=6?
 89. Volume kerucut tinggi 6 dan radius 4?
-90. Luas bawah \(y=x^2\) sampai x=2?
-91. Luas bawah \(y=x^3\) sampai x=2?
+90. Luas bawah $y=x^2$ sampai x=2?
+91. Luas bawah $y=x^3$ sampai x=2?
 92. Volume kerucut tinggi 2 dan radius 5?
-93. Luas bawah \(y=x^2\) sampai x=7?
-94. Luas bawah \(y=x^3\) sampai x=7?
+93. Luas bawah $y=x^2$ sampai x=7?
+94. Luas bawah $y=x^3$ sampai x=7?
 95. Volume kerucut tinggi 7 dan radius 3?
-96. Luas bawah \(y=x^2\) sampai x=8?
-97. Luas bawah \(y=x^3\) sampai x=8?
+96. Luas bawah $y=x^2$ sampai x=8?
+97. Luas bawah $y=x^3$ sampai x=8?
 98. Volume kerucut tinggi 8 dan radius 2?
-99. Luas bawah \(y=x^2\) sampai x=9?
-100. Luas bawah \(y=x^3\) sampai x=9?
+99. Luas bawah $y=x^2$ sampai x=9?
+100. Luas bawah $y=x^3$ sampai x=9?
 101. Volume kerucut tinggi 9 dan radius 6?
-102. Luas bawah \(y=x^2\) sampai x=5?
-103. Luas bawah \(y=x^3\) sampai x=5?
+102. Luas bawah $y=x^2$ sampai x=5?
+103. Luas bawah $y=x^3$ sampai x=5?
 104. Volume kerucut tinggi 5 dan radius 7?
 105. Putar y=4x pada [0,2] terhadap x. Volume?
 106. Putar y=√x pada [0,2]. Volume?

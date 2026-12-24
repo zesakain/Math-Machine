@@ -18,55 +18,55 @@ Contoh teorema bersyarat: bila dua garis berbeda memiliki dua titik bersama yang
 
 Tiga bentuk dasar yang sering dipakai:
 
-- Kesamaan transitif: jika \(a=c\) dan \(b=c\), maka \(a=b\).
-- Substitusi: jika \(a=b\), mengganti salah satu dengan yang lain tidak mengubah nilai.
-- Pengurangan: jika \(a+c=b+c\), kurangi \(c\) pada dua ruas dan hasil \(a=b\).
+- Kesamaan transitif: jika $a=c$ dan $b=c$, maka $a=b$.
+- Substitusi: jika $a=b$, mengganti salah satu dengan yang lain tidak mengubah nilai.
+- Pengurangan: jika $a+c=b+c$, kurangi $c$ pada dua ruas dan hasil $a=b$.
 
 Jangan berkata "jelas sama" ketika pembaca belum dapat melihat langkah yang dibutuhkan. Gunakan kata "karena", "dari hipotesis", "menurut definisi", "dengan mengurangkan", dan "maka". Tidak perlu mengutip aksioma untuk setiap penjumlahan kecil yang pembaca telah menguasai, tetapi alasan geometris harus jelas.
 
 **Contoh teorema (sudut berhadapan).** Dua garis berbeda berpotongan di O. Beri nama sudut berurutan A,B,C,D yang semuanya merupakan daerah kecil di antara sinar bertetangga. A dan C berhadapan, B dan D berhadapan.
 
-\[
+```math
 m(A)+m(B)=180^\circ,\quad m(C)+m(B)=180^\circ.
-\]
+```
 
-Kedua jumlah adalah ukuran sudut lurus, karena sinar luar masing-masing berlawanan. Karena ruas kanan sama, \(m(A)+m(B)=m(C)+m(B)\). Kurangi \(m(B)\), sehingga \(m(A)=m(C)\). Alasan yang sama pada pasangan lain memberi \(m(B)=m(D)\). Terbukti. Jangan menulis A=C sebagai objek daerah; yang sama adalah ukuran.
+Kedua jumlah adalah ukuran sudut lurus, karena sinar luar masing-masing berlawanan. Karena ruas kanan sama, $m(A)+m(B)=m(C)+m(B)$. Kurangi $m(B)$, sehingga $m(A)=m(C)$. Alasan yang sama pada pasangan lain memberi $m(B)=m(D)$. Terbukti. Jangan menulis A=C sebagai objek daerah; yang sama adalah ukuran.
 
 ![Sudut berhadapan dan penjumlahan atau pengurangan bagian sudut.](assets/proof-angle-parts.svg)
 
 ## 3. Penjumlahan bagian sama dan pengurangan bagian sama
 
-Misal dari O empat sinar OA, OB, OC, OD berurutan CCW dalam suatu daerah dengan ukuran total di bawah 180°. Diketahui \(m(AOB)=m(COD)\). Buktikan \(m(AOC)=m(BOD)\). 
-Karena \(\angle AOC\) terbagi menjadi AOB dan BOC, \(m(AOC)=m(AOB)+m(BOC)\). Karena \(\angle BOD\) terbagi menjadi BOC dan COD, \(m(BOD)=m(BOC)+m(COD)\). Dari hipotesis AOB=COD sebagai ukuran, kedua jumlah sama. Tidak perlu mengukur berapa derajat masing-masing. 
+Misal dari O empat sinar OA, OB, OC, OD berurutan CCW dalam suatu daerah dengan ukuran total di bawah 180°. Diketahui $m(AOB)=m(COD)$. Buktikan $m(AOC)=m(BOD)$. 
+Karena $\angle AOC$ terbagi menjadi AOB dan BOC, $m(AOC)=m(AOB)+m(BOC)$. Karena $\angle BOD$ terbagi menjadi BOC dan COD, $m(BOD)=m(BOC)+m(COD)$. Dari hipotesis AOB=COD sebagai ukuran, kedua jumlah sama. Tidak perlu mengukur berapa derajat masing-masing. 
 
-Metode kedua: \(\angle AOD\) dibagi sebagai AOC+COD, atau sebagai AOB+BOD. Karena kedua jumlah sama dan \(m(AOB)=m(COD)\), kurangi bagian yang ukurannya sama. Hasil \(m(AOC)=m(BOD)\). Ini menunjukkan satu teorema dapat memiliki lebih dari satu bukti. 
+Metode kedua: $\angle AOD$ dibagi sebagai AOC+COD, atau sebagai AOB+BOD. Karena kedua jumlah sama dan $m(AOB)=m(COD)$, kurangi bagian yang ukurannya sama. Hasil $m(AOC)=m(BOD)$. Ini menunjukkan satu teorema dapat memiliki lebih dari satu bukti. 
 
-Untuk konfigurasi lain, bila sinar OB dan OC sama-sama membagi sudut yang tumpang tindih: OB membagi AOC, OC membagi BOD, masing-masing sudut yang dipilih kecil dan urutan A,B,C,D. Maka \(m(AOB)=m(BOC)\) dan \(m(BOC)=m(COD)\); transitivitas memberi \(m(AOB)=m(COD)\). Jangan menganggap dua bisektor pada sudut lain selalu menghasilkan kesamaan tanpa kondisi keterurutan.
+Untuk konfigurasi lain, bila sinar OB dan OC sama-sama membagi sudut yang tumpang tindih: OB membagi AOC, OC membagi BOD, masing-masing sudut yang dipilih kecil dan urutan A,B,C,D. Maka $m(AOB)=m(BOC)$ dan $m(BOC)=m(COD)$; transitivitas memberi $m(AOB)=m(COD)$. Jangan menganggap dua bisektor pada sudut lain selalu menghasilkan kesamaan tanpa kondisi keterurutan.
 
 ### Dua segitiga berbagi alas
 
-Ambil dua segitiga \(ABX\) dan \(ABY\) dengan puncak di sisi yang sama dari AB. Asumsikan sinar AY terletak dalam XAB dan BY dalam XBA. Diketahui \(m(XAB)=m(XBA)\) dan \(m(YAB)=m(YBA)\). Karena
-\(m(XAY)=m(XAB)-m(YAB)\) dan \(m(XBY)=m(XBA)-m(YBA)\), pengurangan ukuran sama di masing-masing ujung menghasilkan \(m(XAY)=m(XBY)\). Tanpa informasi susunan sinar, ekspresi selisih ukuran mungkin perlu dibalik; sebab itu konfigurasi harus dinyatakan.
+Ambil dua segitiga $ABX$ dan $ABY$ dengan puncak di sisi yang sama dari AB. Asumsikan sinar AY terletak dalam XAB dan BY dalam XBA. Diketahui $m(XAB)=m(XBA)$ dan $m(YAB)=m(YBA)$. Karena
+$m(XAY)=m(XAB)-m(YAB)$ dan $m(XBY)=m(XBA)-m(YBA)$, pengurangan ukuran sama di masing-masing ujung menghasilkan $m(XAY)=m(XBY)$. Tanpa informasi susunan sinar, ekspresi selisih ukuran mungkin perlu dibalik; sebab itu konfigurasi harus dinyatakan.
 
 ## 4. Pasangan sudut dari tiga garis, bisektor, dan garis potong
 
-Tiga garis melalui O menghasilkan enam sinar; pilih urutan CCW A,B,C,D,E,F dengan OA berlawanan OD, OB berlawanan OE, OC berlawanan OF. Ukuran sektor kecil AOB=35°, BOC=55°, COD=90°. Jumlah tiga 180°. Karena vertikal, DOE=35°, EOF=55°, FOA=90°. Dengan ini pembaca dapat menentukan berbagai sudut tanpa mengukur. Jika AOB=x, BOC=2x, COD=3x dalam setengah putaran, \(6x=180\Rightarrow x=30\). Sebut pasangan vertikal dari BOC: EOF. 
+Tiga garis melalui O menghasilkan enam sinar; pilih urutan CCW A,B,C,D,E,F dengan OA berlawanan OD, OB berlawanan OE, OC berlawanan OF. Ukuran sektor kecil AOB=35°, BOC=55°, COD=90°. Jumlah tiga 180°. Karena vertikal, DOE=35°, EOF=55°, FOA=90°. Dengan ini pembaca dapat menentukan berbagai sudut tanpa mengukur. Jika AOB=x, BOC=2x, COD=3x dalam setengah putaran, $6x=180\Rightarrow x=30$. Sebut pasangan vertikal dari BOC: EOF. 
 
-Jika garis OB–OE membagi sudut kecil AOC, \(m(AOB)=m(BOC)\). Sudut berhadapan dengan kedua bagian itu ialah DOE dan EOF, sehingga ukuran keduanya sama. Sinar OE membagi sudut berhadapan DOF. Membuktikan bisektor sudut berhadapan menggunakan teorema vertikal, bukan gambar bahwa kedua sinar "terlihat tepat".
+Jika garis OB–OE membagi sudut kecil AOC, $m(AOB)=m(BOC)$. Sudut berhadapan dengan kedua bagian itu ialah DOE dan EOF, sehingga ukuran keduanya sama. Sinar OE membagi sudut berhadapan DOF. Membuktikan bisektor sudut berhadapan menggunakan teorema vertikal, bukan gambar bahwa kedua sinar "terlihat tepat".
 
-Jika satu garis potong melalui dua garis lain, dua pasang lokal yang suplementer tidak memerlukan bahwa dua garis yang dipotong paralel. Misalkan pada titik potong U, sudut a,b bertetangga linear. Pada titik V, sudut c,d juga linear. Jika \(m(b)=m(c)\), maka \(m(a)=180-m(b)=180-m(c)=m(d)\). Jika \(m(a)+m(c)=180\), dari \(m(a)+m(b)=180\) didapat \(m(b)=m(c)\); setiap pasangan vertikal dari b,c juga sama. Ini bentuk logis penalaran pada garis potong. Hubungan paralel dengan sudut potong dibuktikan/dinyatakan kemudian; jangan menyimpulkan semuanya dari kemiripan gambar.
+Jika satu garis potong melalui dua garis lain, dua pasang lokal yang suplementer tidak memerlukan bahwa dua garis yang dipotong paralel. Misalkan pada titik potong U, sudut a,b bertetangga linear. Pada titik V, sudut c,d juga linear. Jika $m(b)=m(c)$, maka $m(a)=180-m(b)=180-m(c)=m(d)$. Jika $m(a)+m(c)=180$, dari $m(a)+m(b)=180$ didapat $m(b)=m(c)$; setiap pasangan vertikal dari b,c juga sama. Ini bentuk logis penalaran pada garis potong. Hubungan paralel dengan sudut potong dibuktikan/dinyatakan kemudian; jangan menyimpulkan semuanya dari kemiripan gambar.
 
 ## 5. Bukti jarak, cakram, dan dua sudut luar
 
-Empat titik A,B,C,D pada satu garis dalam urutan tersebut. Diketahui \(d(A,B)=d(C,D)\). Karena B pada ruas AC, \(d(A,C)=d(A,B)+d(B,C)\); karena C pada ruas BD, \(d(B,D)=d(B,C)+d(C,D)\). Dengan kesamaan dua bagian, hasil \(d(A,C)=d(B,D)\). Urutan titik merupakan bagian hipotesis. Jika posisi diubah, SEG yang dipakai mungkin tidak berlaku.
+Empat titik A,B,C,D pada satu garis dalam urutan tersebut. Diketahui $d(A,B)=d(C,D)$. Karena B pada ruas AC, $d(A,C)=d(A,B)+d(B,C)$; karena C pada ruas BD, $d(B,D)=d(B,C)+d(C,D)$. Dengan kesamaan dua bagian, hasil $d(A,C)=d(B,D)$. Urutan titik merupakan bagian hipotesis. Jika posisi diubah, SEG yang dipakai mungkin tidak berlaku.
 
-Titik X,Y berada pada cakram beradius r dengan pusat O. Maka \(d(X,O)\le r,d(O,Y)\le r\) dari definisi. Ketaksamaan segitiga memberi \(d(X,Y)\le d(X,O)+d(O,Y)\le2r\). Kesamaan dapat dicapai dengan titik antipodal di batas. Teorema berlaku terlepas dari posisi relatif X dan Y.
+Titik X,Y berada pada cakram beradius r dengan pusat O. Maka $d(X,O)\le r,d(O,Y)\le r$ dari definisi. Ketaksamaan segitiga memberi $d(X,Y)\le d(X,O)+d(O,Y)\le2r$. Kesamaan dapat dicapai dengan titik antipodal di batas. Teorema berlaku terlepas dari posisi relatif X dan Y.
 
-Sekarang segitiga ABC dengan alas BC diperpanjang melewati B dan C. Misalkan ukuran sudut luar berdampingan dengan ABC dan ACB sama. Karena masing-masing suplementer terhadap sudut dalam di pangkalnya, ukuran sudut dalam itu sama. Jika BX membagi ABC dan CY membagi ACB, maka \(m(XBC)=m(YCB)\) karena masing-masing adalah separuh dari sudut dalam yang sama. Jika X dan Y ternyata titik yang sama K, kesimpulan tetap benar; kita tidak membutuhkan sifat segitiga kongruen.
+Sekarang segitiga ABC dengan alas BC diperpanjang melewati B dan C. Misalkan ukuran sudut luar berdampingan dengan ABC dan ACB sama. Karena masing-masing suplementer terhadap sudut dalam di pangkalnya, ukuran sudut dalam itu sama. Jika BX membagi ABC dan CY membagi ACB, maka $m(XBC)=m(YCB)$ karena masing-masing adalah separuh dari sudut dalam yang sama. Jika X dan Y ternyata titik yang sama K, kesimpulan tetap benar; kita tidak membutuhkan sifat segitiga kongruen.
 
 ## 6. Tegak lurus dan aksioma yang membuatnya dapat digunakan
 
-Dua garis tegak lurus jika berpotongan dan salah satu sudut antar-sinarnya siku-siku. Dengan teorema sudut berhadapan dan pasangan linear, ketiga sudut lain juga \(90^\circ\). Kita tulis \(K\perp L\). Pada gambar, simbol siku-siku kecil berbentuk sudut persegi dipakai sebagai pengganti busur; simbol ini menyatakan hipotesis atau hasil yang kita ketahui, bukan dibuat hanya karena gambar terlihat tegak. Ruas atau sinar nondegenerat tegak lurus jika garis penyangganya tegak lurus; keduanya tidak harus bersentuhan sebagai ruas.
+Dua garis tegak lurus jika berpotongan dan salah satu sudut antar-sinarnya siku-siku. Dengan teorema sudut berhadapan dan pasangan linear, ketiga sudut lain juga $90^\circ$. Kita tulis $K\perp L$. Pada gambar, simbol siku-siku kecil berbentuk sudut persegi dipakai sebagai pengganti busur; simbol ini menyatakan hipotesis atau hasil yang kita ketahui, bukan dibuat hanya karena gambar terlihat tegak. Ruas atau sinar nondegenerat tegak lurus jika garis penyangganya tegak lurus; keduanya tidak harus bersentuhan sebagai ruas.
 
 **PERP 1:** Untuk garis L dan titik P sembarang (pada atau di luar L), ada tepat satu garis melalui P dan tegak lurus pada L. Bandingkan PAR 2: untuk setiap P, tepat satu garis melalui P paralel dengan L. Jika P berada pada L, garis paralel itu L sendiri (konvensi inklusif), sedangkan garis tegak lurus berbeda dari L.
 
@@ -76,11 +76,11 @@ Dua garis tegak lurus jika berpotongan dan salah satu sudut antar-sinarnya siku-
 
 ### PAR 3 sebagai konsekuensi
 
-Pada awal Bab 5.1 kita memperlakukan PAR 3 (transitivitas kesejajaran) sebagai fakta dasar. Sekarang buktikan dari PAR 1 dan PAR 2. Jika \(L_1\parallel L_2\), \(L_2\parallel L_3\), tetapi \(L_1\) tidak paralel \(L_3\), PAR 1 memberi titik P perpotongan. \(L_1,L_3\) adalah dua garis berbeda melalui P yang keduanya paralel dengan \(L_2\); ini melanggar PAR 2. Jadi \(L_1\parallel L_3\). Dalam pengembangan yang ekonomis, PAR 3 dapat diperlakukan sebagai teorema. Ini menunjukkan pilihan antara postulat dan teorema tidak sewenang-wenang setelah dasar dipilih: jika konsekuensi dapat dibuktikan dari asumsi lain, kita tidak perlu menambahnya sebagai asumsi independen.
+Pada awal Bab 5.1 kita memperlakukan PAR 3 (transitivitas kesejajaran) sebagai fakta dasar. Sekarang buktikan dari PAR 1 dan PAR 2. Jika $L_1\parallel L_2$, $L_2\parallel L_3$, tetapi $L_1$ tidak paralel $L_3$, PAR 1 memberi titik P perpotongan. $L_1,L_3$ adalah dua garis berbeda melalui P yang keduanya paralel dengan $L_2$; ini melanggar PAR 2. Jadi $L_1\parallel L_3$. Dalam pengembangan yang ekonomis, PAR 3 dapat diperlakukan sebagai teorema. Ini menunjukkan pilihan antara postulat dan teorema tidak sewenang-wenang setelah dasar dipilih: jika konsekuensi dapat dibuktikan dari asumsi lain, kita tidak perlu menambahnya sebagai asumsi independen.
 
 ## 7. Jarak titik ke garis, jarak antar garis, segiempat dan persegi panjang
 
-Untuk P dan garis L, gunakan PERP 1 memilih garis tegak lurus unik K melalui P. K berpotongan L di titik M. *Kaki tegak lurus* (foot of perpendicular) ialah M; jarak dari P ke L didefinisikan \(d(P,M)\). Ini bukan sembarang panjang ruas dari P ke suatu titik di L. Bila P berada pada L, M=P dan jarak nol. Pada bab Pythagoras kita membuktikan bahwa jarak ini minimum terhadap semua titik pada L; sekarang cukup definisi dan keunikan.
+Untuk P dan garis L, gunakan PERP 1 memilih garis tegak lurus unik K melalui P. K berpotongan L di titik M. *Kaki tegak lurus* (foot of perpendicular) ialah M; jarak dari P ke L didefinisikan $d(P,M)$. Ini bukan sembarang panjang ruas dari P ke suatu titik di L. Bila P berada pada L, M=P dan jarak nol. Pada bab Pythagoras kita membuktikan bahwa jarak ini minimum terhadap semua titik pada L; sekarang cukup definisi dan keunikan.
 
 **PD (parallel distance):** Jika g,h paralel, jarak dari setiap titik P pada g ke h sama dengan jarak setiap titik lain Q pada g ke h (diukur pada tegak lurus). Jika g=h, jarak nol. Untuk g,h berbeda, ukuran tetap positif. Kita menerima fakta PD pada tahap ini. Jangan menyatakan jarak antargaris melalui ruas miring yang ujungnya sembarang.
 
@@ -90,27 +90,27 @@ Untuk P dan garis L, gunakan PERP 1 memilih garis tegak lurus unik K melalui P. 
 
 **Sifat 1:** Sisi berhadapan persegi panjang paralel. Bukti: pada ABCD empat sudut siku-siku. AB dan CD masing-masing tegak lurus BC, sehingga paralel berdasarkan Teorema 1-2. BC dan AD masing-masing tegak lurus AB, juga paralel. Jadi persegi panjang termasuk paralelogram.
 
-**Sifat 2:** Panjang sisi berhadapannya sama. Karena AB dan CD paralel, ruas AD dan BC keduanya tegak lurus AB dan menghubungkan dua garis tersebut. PD memberi \(d(A,D)=d(B,C)\). Karena AD dan BC paralel, AB dan DC merupakan ruas tegak lurus yang menghubungkan keduanya; PD memberi \(d(A,B)=d(D,C)\). 
+**Sifat 2:** Panjang sisi berhadapannya sama. Karena AB dan CD paralel, ruas AD dan BC keduanya tegak lurus AB dan menghubungkan dua garis tersebut. PD memberi $d(A,D)=d(B,C)$. Karena AD dan BC paralel, AB dan DC merupakan ruas tegak lurus yang menghubungkan keduanya; PD memberi $d(A,B)=d(D,C)$. 
 
-Kebalikannya yang berguna: paralelogram ABCD dengan satu sudut siku-siku adalah persegi panjang. Jika \(AB\perp AD\), karena \(AD\parallel BC\), PERP 2 memberi \(AB\perp BC\); karena \(AB\parallel CD\), dari \(BC\perp AB\) dan PERP 2 didapat \(BC\perp CD\); dari \(AD\perp AB\) dan paralel AB–CD, didapat \(AD\perp CD\). Semua sudut siku-siku. Maka definisi alternatif ini ekuivalen. Jangan memperluas kesamaan panjang sisi berhadapan untuk paralelogram umum hanya lewat PD (sisi miring bukan jarak tegak lurus); pembuktian memakai fakta kongruensi menyusul.
+Kebalikannya yang berguna: paralelogram ABCD dengan satu sudut siku-siku adalah persegi panjang. Jika $AB\perp AD$, karena $AD\parallel BC$, PERP 2 memberi $AB\perp BC$; karena $AB\parallel CD$, dari $BC\perp AB$ dan PERP 2 didapat $BC\perp CD$; dari $AD\perp AB$ dan paralel AB–CD, didapat $AD\perp CD$. Semua sudut siku-siku. Maka definisi alternatif ini ekuivalen. Jangan memperluas kesamaan panjang sisi berhadapan untuk paralelogram umum hanya lewat PD (sisi miring bukan jarak tegak lurus); pembuktian memakai fakta kongruensi menyusul.
 
 ## 8. Sudut dalam konfigurasi tegak lurus
 
-Misalkan empat sinar berurutan OA, OB, OC, OD terletak dalam sektor dengan interior disjoint dan \(\angle AOC=\angle BOD=90^\circ\). Maka \(m(AOB)+m(BOC)=90\) dan \(m(BOC)+m(COD)=90\); kurangi bagian bersama, \(m(AOB)=m(COD)\). Ini bentuk pembuktian kesamaan sisa sudut dari dua sudut siku.
+Misalkan empat sinar berurutan OA, OB, OC, OD terletak dalam sektor dengan interior disjoint dan $\angle AOC=\angle BOD=90^\circ$. Maka $m(AOB)+m(BOC)=90$ dan $m(BOC)+m(COD)=90$; kurangi bagian bersama, $m(AOB)=m(COD)$. Ini bentuk pembuktian kesamaan sisa sudut dari dua sudut siku.
 
 Contoh numerik: sumbu horizontal dan vertikal berpotongan di O. Sinar OE di arah timur, ON utara, OW barat, OS selatan. Sinar OR berada di antara OE–ON dan sinar OT di antara ON–OW. Namai a=EOR,b=RON,c=NOT,d=TOW (ukuran sudut kecil).
-- \(a+b=90^\circ\), \(c+d=90^\circ\), seluruh empat sudut menjumlah \(180^\circ\).
-- Jika \(c=42^\circ\), \(d=48^\circ\).
-- EOT dan TOW suplementer (sinar luar OE dan OW berlawanan); \(m(EOT)=a+b+c=90+c\).
-- Jika \(a=28^\circ\), \(b=62^\circ\).
+- $a+b=90^\circ$, $c+d=90^\circ$, seluruh empat sudut menjumlah $180^\circ$.
+- Jika $c=42^\circ$, $d=48^\circ$.
+- EOT dan TOW suplementer (sinar luar OE dan OW berlawanan); $m(EOT)=a+b+c=90+c$.
+- Jika $a=28^\circ$, $b=62^\circ$.
 - Sudut b bertetangga dengan a dan c di sekitar O (interior disjoint).
-- Dari \(a+d=90^\circ\) diperoleh \(c=90-d=a\), lalu sudut antara OR dan OT melalui ON adalah \(b+c=90-a+a=90^\circ\), jadi garis penyangga OR dan OT tegak lurus. Jika data hanya \(a+d=90^\circ\) tanpa susunan sinar, kesimpulan tidak otomatis.
+- Dari $a+d=90^\circ$ diperoleh $c=90-d=a$, lalu sudut antara OR dan OT melalui ON adalah $b+c=90-a+a=90^\circ$, jadi garis penyangga OR dan OT tegak lurus. Jika data hanya $a+d=90^\circ$ tanpa susunan sinar, kesimpulan tidak otomatis.
 
-Segiempat dengan siku-siku pada dua vertex B,C: jika sudut dalam tambahan x,y masing-masing membagi sudut siku dengan cara yang sama dan \(m(x)=m(y)\), bagian komplemen sama. Jika sinar luar merupakan perpanjangan sisi yang membuat pasangan linear, sudut luar juga sama setelah mengurangkan dari 180°. Contoh eksplisit: \(m(PBQ)=m(PCQ)=90^\circ\), sinar BT dalam PBQ dan CU dalam PCQ, \(m(PBT)=m(PCU)\). Maka \(m(TBQ)=m(UCQ)\); bila BA berlawanan BT dan CD berlawanan CU, \(m(ABQ)=m(DCQ)\). Semua penjumlahan didasarkan pada urutan dan sinar bersama, bukan sudut pada segiempat secara kebetulan berukuran sama.
+Segiempat dengan siku-siku pada dua vertex B,C: jika sudut dalam tambahan x,y masing-masing membagi sudut siku dengan cara yang sama dan $m(x)=m(y)$, bagian komplemen sama. Jika sinar luar merupakan perpanjangan sisi yang membuat pasangan linear, sudut luar juga sama setelah mengurangkan dari 180°. Contoh eksplisit: $m(PBQ)=m(PCQ)=90^\circ$, sinar BT dalam PBQ dan CU dalam PCQ, $m(PBT)=m(PCU)$. Maka $m(TBQ)=m(UCQ)$; bila BA berlawanan BT dan CD berlawanan CU, $m(ABQ)=m(DCQ)$. Semua penjumlahan didasarkan pada urutan dan sinar bersama, bukan sudut pada segiempat secara kebetulan berukuran sama.
 
 ## 9. Konstruksi tegak lurus dan segitiga siku-siku
 
-Diberikan garis L dan titik P pada L. Pilih radius r>0, buat dua titik M,Q di kedua sisi P pada L, sama jauh dari P. Dengan radius lebih besar dari r, gambar dua busur berpusat M dan Q. Pilih titik perpotongan T pada salah satu sisi L. Tarik garis PT. Karena \(PM=PQ\), \(TM=TQ\), dan PT sisi bersama, dua segitiga MPT dan QPT mempunyai tiga sisi bersesuaian sama. SSS yang akan dibuktikan di Bab 7 menjamin kedua sudut di P sama; keduanya bersama-sama membentuk lurus, maka masing-masing 90°. Prosedur sama dengan membelah sudut lurus. SSS dipakai sebagai hasil yang dinyatakan sumber untuk konstruksi dan akan dibuktikan kemudian, bukan diklaim telah dibuktikan di sini.
+Diberikan garis L dan titik P pada L. Pilih radius r>0, buat dua titik M,Q di kedua sisi P pada L, sama jauh dari P. Dengan radius lebih besar dari r, gambar dua busur berpusat M dan Q. Pilih titik perpotongan T pada salah satu sisi L. Tarik garis PT. Karena $PM=PQ$, $TM=TQ$, dan PT sisi bersama, dua segitiga MPT dan QPT mempunyai tiga sisi bersesuaian sama. SSS yang akan dibuktikan di Bab 7 menjamin kedua sudut di P sama; keduanya bersama-sama membentuk lurus, maka masing-masing 90°. Prosedur sama dengan membelah sudut lurus. SSS dipakai sebagai hasil yang dinyatakan sumber untuk konstruksi dan akan dibuktikan kemudian, bukan diklaim telah dibuktikan di sini.
 
 Untuk membuat segitiga siku-siku dengan kaki 5 dan 9 cm, buat ruas dasar PB sepanjang 5 cm. Di P, konstruksi garis tegak lurus ke PB. Pilih A sepanjang 9 cm dari P pada garis itu. Hubungkan A dan B. Vertex P siku-siku. *Kaki* (leg) ialah sisi yang membentuk sudut siku-siku, sedangkan *hipotenusa* dari Yunani *hypoteinousa* (yang membentang di bawah) adalah sisi di depan sudut siku-siku. Ukur sudut lancip dengan busur derajat. Ulangi kaki 3 dan 7 serta 6 dan 10. Prediksi jumlah kedua sudut lancip 90°. Jangan mengklaim dari tiga pengukuran saja; dasar penguat adalah teorema jumlah sudut segitiga di §1.6.
 

@@ -185,6 +185,7 @@ Ini bukan tebakan. Sifat distributif perkalian terhadap penjumlahan sudah dikena
 - Suku konstan $-6$ tetap berdiri sendiri.
 - Gunakan komutativitas dan asosiativitas untuk memindahkan dan mengelompokkan, tanpa kehilangan tanda:
   
+
 ```math
 \begin{aligned}
 &7x^3+2x^3-x^3-4y^2+3y^2-6\\

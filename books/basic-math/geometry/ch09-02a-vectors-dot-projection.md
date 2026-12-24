@@ -4,7 +4,7 @@
 
 ## 1. Titik, arah, dan vektor
 
-Titik P adalah posisi pada suatu sistem koordinat. Vektor terletak $\overrightarrow{PQ}$ mempunyai pangkal P dan ujung Q, dengan perpindahan bebas Q−P. Jika P=(2,1),Q=(5,3), perpindahan (3,2); jika M=(−1,7),N=(2,9), perpindahan juga (3,2). Dua panah terletak berbeda tetapi vektor bebas sama. Panjang adalah jarak endpoint $\sqrt{3²+2²}=\sqrt{13}$. Dalam pembahasan R1/R8, titik yang direpresentasikan oleh koordinat sering disebut vektor dari origin; kita mengikuti notasi komponen tetapi tidak menganggap penjumlahan dua posisi sebagai operasi bebas dari pilihan origin. 
+Titik P adalah posisi pada suatu sistem koordinat. Vektor terletak $\overrightarrow{PQ}$ mempunyai pangkal P dan ujung Q, dengan perpindahan bebas Q−P. Jika P=(2,1),Q=(5,3), perpindahan (3,2); jika M=(−1,7),N=(2,9), perpindahan juga (3,2). Dua panah terletak berbeda tetapi vektor bebas sama. Panjang adalah jarak endpoint $\sqrt{3^{2}+2^{2}}=\sqrt{13}$. Dalam pembahasan R1/R8, titik yang direpresentasikan oleh koordinat sering disebut vektor dari origin; kita mengikuti notasi komponen tetapi tidak menganggap penjumlahan dua posisi sebagai operasi bebas dari pilihan origin. 
      
 | Istilah | Asal | Makna/status |
 |---|---|---|
@@ -26,7 +26,11 @@ Titik P adalah posisi pada suatu sistem koordinat. Vektor terletak $\overrightar
 ![Jumlah, selisih, serta parallelogram yang sesuai](assets/vector-sums.svg)
 
 Untuk A=(a₁,a₂), B=(b₁,b₂):
-$$A+B=(a_1+b_1,a_2+b_2),\quad -A=(-a_1,-a_2),\quad A-B=(a_1-b_1,a_2-b_2),\quad cA=(ca_1,ca_2).$$
+
+```math
+A+B=(a_1+b_1,a_2+b_2),\quad -A=(-a_1,-a_2),\quad A-B=(a_1-b_1,a_2-b_2),\quad cA=(ca_1,ca_2).
+```
+
 Semua operasi menghasilkan vektor, kecuali dot product nanti. Misal A=(3,−1), B=(−2,5), A+B=(1,4), A−B=(5,−6). Untuk tuple n dimensi operasi sama per komponen. 3D: (1,4,−2)+(3,−1,5)=(4,3,3), selisih (−2,5,−7).
      
 Hukum: commutativity A+B=B+A, associativity A+(B+C)=(A+B)+C, identitas O=(0,0), additive inverse A+(−A)=O. Buktikan tiap komponen memakai hukum bilangan: komponen i dari A+(B+C) adalah $a_i+(b_i+c_i)=(a_i+b_i)+c_i$. Demikian lainnya. Perkalian scalar: $b(cA)=(bc)A$, $(b+c)A=bA+cA$, $c(A+B)=cA+cB$, $1A=A$, $0A=O$. Bukti misal komponen i dari kiri distributivity terakhir $c(a_i+b_i)=ca_i+cb_i$. Juga $cA-cB=c(A-B)$ dari distributivity dan invers. 
@@ -43,14 +47,18 @@ Contoh orientasi heading30° timur utara dengan speed100 dan angin timur15: P=(5
 
 $T_A(P)=P+A$, dengan A displacement tetap. Selisih citra $T_A(P)-T_A(Q)=P-Q$, jadi distance tetap; isometry. Invers $T_A^{-1}=T_{-A}$, karena apply both orders menghasilkan P. Komposisi $T_A\circ T_B(P)=(P+B)+A=P+(A+B)$, jadi $T_{A+B}$. Dalam koordinat, translation by zero identity semua titik; jika A≠O, fixed point P tidak ada (P+A=P gives A=0).
      
-Norm \(\|A\|=d(O,A)=\sqrt{\sum a_i²}\), \(\|cA\|=|c|\|A\|\), \(\|-A\|=\|A\|\), \(d(A,B)=\|A-B\|=\|B-A\|\). Unit vector dari A≠0 yaitu $\widehat A=A/\|A\|$; norm1 dari scaling theorem. Notasi dua garis vertikal A di sumber ditulis \(\|A\|\) untuk membedakan nilai mutlak scalar. 
+Norm $\|A\|=d(O,A)=\sqrt{\sum a_i^{2}}$, $\|cA\|=|c|\|A\|$, $\|-A\|=\|A\|$, $d(A,B)=\|A-B\|=\|B-A\|$. Unit vector dari A≠0 yaitu $\widehat A=A/\|A\|$; norm1 dari scaling theorem. Notasi dua garis vertikal A di sumber ditulis $\|A\|$ untuk membedakan nilai mutlak scalar. 
 
-Circle radius r center A adalah citra circle center O under T_A: jika \(\|X\|=r\), citra \(Y=X+A\) memenuhi \(\|Y-A\|=r\); sebaliknya letakkan X=Y−A. Untuk disc, ganti = dengan ≤; dalam R³, sphere dan ball analog. Tidak hanya inclusion, sudah terbukti equality of sets melalui kedua arah. 
+Circle radius r center A adalah citra circle center O under T_A: jika $\|X\|=r$, citra $Y=X+A$ memenuhi $\|Y-A\|=r$; sebaliknya letakkan X=Y−A. Untuk disc, ganti = dengan ≤; dalam R³, sphere dan ball analog. Tidak hanya inclusion, sudah terbukti equality of sets melalui kedua arah. 
 
 Refleksi pusat R_Q(P)=Q−(P−Q)=2Q−P. Jika melalui origin, R_O(P)=−P. Q midpoint antara P dan image, dan displacement from Q berbalik. Selisih citra negative original, norm tetap, sehingga isometry; $R_Q^2(P)=2Q-(2Q-P)=P$, invers sendiri. Fixed point exactly Q: 2Q−P=P gives P=Q. Komposisi translation after reflection: $T_A\circ R_O(P)=A-P=R_{A/2}(P)$. Demikian $R_Q=T_{2Q}\circ R_O$. 
      
 Dilation positif pusat Q: $F_{r,Q}(P)=Q+r(P-Q)=rP+(1-r)Q$; yaitu $T_{(1-r)Q}\circ F_{r,O}$. Invers $F_{r,O}^{-1}=F_{1/r,O}$ (r>0). Konjugasi (menerapkan pemetaan, operasi, lalu inverse dengan urutan yang dinyatakan) 
-$$F_{r,O}\circ T_A\circ F_{r,O}^{-1}(P)=r(P/r+A)=P+rA=T_{rA}(P).$$
+
+```math
+F_{r,O}\circ T_A\circ F_{r,O}^{-1}(P)=r(P/r+A)=P+rA=T_{rA}(P).
+```
+
 Juga $R_O\circ T_A\circ R_O^{-1}(P)=-(-P+A)=P-A=T_{-A}(P)$. Faktor r=0 excluded dari inverse. Reflection through x-axis $S_x(x,y)=(x,-y)$ preserves squared distance karena hanya beda sign y; fixed points y=0. Reflection through y-axis $S_y(x,y)=(-x,y)$, fixed points x=0; masing-masing involution. Untuk circle center P, image under R_Q has center $2Q-P$ same radius: norm of translated displacement preserved. Untuk disc same inequality; proof converse from inverse. 
      
 3D: semua operasi di atas T_A,R_Q,F_r dan compositions sama componentwise. Definisikan $S_{xy}(x,y,z)=(x,y,-z)$ reflection through plane xy; fixed z=0; analogous planes xz,yz. Isometry of R³ iff all pair distances preserved; proof translation and reflection center unchanged, operations dot-free. Circle in 3D belongs to plane; sphere image by translation r,A as above. Aksioma abstrak transformasi/isometri lebih lengkap di Bab 10; di sini operasi coordinate yang diminta R1 §9.2 diselesaikan.
@@ -62,21 +70,46 @@ Basic unit vectors $E_1=(1,0),E_2=(0,1)$; setiap A $a_1E_1+a_2E_2$. Scalar multi
 ## 4. Dot product
 
 For A,B same dimension:
-$$A\cdot B=\sum_i a_i b_i.$$
+
+```math
+A\cdot B=\sum_i a_i b_i.
+```
+
 In 2D A=(3,−2),B=(4,5), dot=12−10=2. Dot product yields one scalar, not (12,−10), not a point. Positive, zero, negative possible; when A nonzero, self-dot positive. SP1 commutative; SP2 bilinear distribution over addition in both arguments; SP3 scalar factoring; SP4 positive definite ($A\cdot A\ge0$ with equality iff A=0). Buktikan dari real:
-$$A\cdot(B+C)=\sum a_i(b_i+c_i)=\sum a_ib_i+\sum a_ic_i,$$
-$$ (tA)\cdot B=\sum(ta_i)b_i=t\sum a_ib_i=A\cdot(tB).$$
+
+```math
+A\cdot(B+C)=\sum a_i(b_i+c_i)=\sum a_ib_i+\sum a_ic_i,
+```
+
+```math
+(tA)\cdot B=\sum(ta_i)b_i=t\sum a_ib_i=A\cdot(tB).
+```
+
 SP1 follows commutative component-wise, SP4 sum squares nonnegative and if all zero then vector zero. This works in 2D, 3D, nD. Not claiming a full abstract inner product theory covered now.
      
-Rumus \(\|A\|²=A\cdot A\); write \(A²\) as shorthand only if defined, not \(A³\) or \(A\cdot B\cdot C\), which are type errors because A·B scalar, dot expects two vectors. However \((A\cdot B)C\) is scalar multiplication of C and valid. 
+Rumus $\|A\|^{2}=A\cdot A$; write $A^{2}$ as shorthand only if defined, not $A^{3}$ or $A\cdot B\cdot C$, which are type errors because A·B scalar, dot expects two vectors. However $(A\cdot B)C$ is scalar multiplication of C and valid. 
      
 Using SP1–SP3:
-$$(A+B)\cdot(A+B)=\|A\|²+2A\cdot B+\|B\|²,$$
-$$(A-B)\cdot(A-B)=\|A\|²-2A\cdot B+\|B\|²,$$
-$$(A+B)\cdot(A-B)=\|A\|²-\|B\|².$$
+
+```math
+(A+B)\cdot(A+B)=\|A\|^{2}+2A\cdot B+\|B\|^{2},
+```
+
+```math
+(A-B)\cdot(A-B)=\|A\|^{2}-2A\cdot B+\|B\|^{2},
+```
+
+```math
+(A+B)\cdot(A-B)=\|A\|^{2}-\|B\|^{2}.
+```
+
 Derivation first: distribute A over two terms and B over two terms; cross terms equal by commutativity. Second cross terms negative; third cancel. Therefore
-$$\|A+B\|²+\|A-B\|²=2\|A\|²+2\|B\|².$$
-This is parallelogram law for squared lengths: two diagonals are A+B and A−B (taking O as a corner), side lengths each duplicated. Also difference $\|A+B\|²-\|A-B\|²=4A\cdot B$. 
+
+```math
+\|A+B\|^{2}+\|A-B\|^{2}=2\|A\|^{2}+2\|B\|^{2}.
+```
+
+This is parallelogram law for squared lengths: two diagonals are A+B and A−B (taking O as a corner), side lengths each duplicated. Also difference $\|A+B\|^{2}-\|A-B\|^{2}=4A\cdot B$. 
      
 Caution cancellation: A·B=A·C need not imply B=C. A=(1,0), B=(3,2), C=(3,−5), dot both3. If X⊥A algebraically, A·(B+X)=A·B, so infinitely many examples for nonzero A in 2D.
 
@@ -84,24 +117,32 @@ Caution cancellation: A·B=A·C need not imply B=C. A=(1,0), B=(3,2), C=(3,−5)
 
 ![Dot product zero, equal diagonals and perpendicular directions](assets/vector-orthogonal.svg)
 
-For two nonzero vectors A,B, rays OA and OB perpendicular iff A is on perpendicular bisector of endpoints B and −B, which is line through O perpendicular B (B≠0). By midpoint/sphere theorem, \(d(A,B)=d(A,-B)\), i.e. \(\|A-B\|=\|A+B\|\). Square both (nonnegative), expansion difference shows iff 4A·B=0 iff A·B=0. Conversely follows same steps. This does not assert zero vector defines a geometric ray; in algebra, 0 is orthogonal to every vector (0·A=0), but no direction, hence not a proper geometric perpendicular. 
+For two nonzero vectors A,B, rays OA and OB perpendicular iff A is on perpendicular bisector of endpoints B and −B, which is line through O perpendicular B (B≠0). By midpoint/sphere theorem, $d(A,B)=d(A,-B)$, i.e. $\|A-B\|=\|A+B\|$. Square both (nonnegative), expansion difference shows iff 4A·B=0 iff A·B=0. Conversely follows same steps. This does not assert zero vector defines a geometric ray; in algebra, 0 is orthogonal to every vector (0·A=0), but no direction, hence not a proper geometric perpendicular. 
      
-Given A=(a,b)≠0, B₀=(-b,a) perpendicular because dot −ab+ba=0 and \(\|B_0\|=\|A\|\). All perpendiculars $tB_0$ real; if t=0 zero algebraic, t≠0 geometrical. To show completeness: if a≠0, condition au+bv=0 gives u=−bv/a, t=v/a; if a=0,b≠0 then v=0 and t=−u/b. 
+Given A=(a,b)≠0, B₀=(-b,a) perpendicular because dot −ab+ba=0 and $\|B_0\|=\|A\|$. All perpendiculars $tB_0$ real; if t=0 zero algebraic, t≠0 geometrical. To show completeness: if a≠0, condition au+bv=0 gives u=−bv/a, t=v/a; if a=0,b≠0 then v=0 and t=−u/b. 
      
 For located vectors PQ and MN, perpendicular direction iff nonzero displacements dot0. Reversing endpoint order changes signs, doesn't affect dot-zero. Example P=(1,2),Q=(4,6), M=(−2,0),N=(2,−3), Q−P=(3,4),N−M=(4,−3), dot12−12=0; both norm5. To find all N at fixed M same-length and perpendicular PQ, use M±(-d_y,d_x) (two solutions if D≠0). For D=(3,4), M=(2,3), endpoints (−2,6) and (6,0). For different lengths k>0, multiply perpendicular unit direction by k. 
      
-Algebraic closure: if A·B=A·C=0, then A·(B+C)=0. If A·B=0, A·(tB)=0 for every t; geometric ray issue if t=0 or B+C=0. Analytic Pythagoras: if A·B=0 then \(\|A+B\|²=\|A\|²+\|B\|²\), and converse by expansion. Orthogonal nonzero A,B linearly independent: if xA+yB=0, dot with A gives x‖A‖²=0 ⇒ x=0, dot with B gives y=0. This extends to finite mutually orthogonal nonzero vectors in any dimension. Definition independent means no nontrivial linear combo zero; full theory later. 
+Algebraic closure: if A·B=A·C=0, then A·(B+C)=0. If A·B=0, A·(tB)=0 for every t; geometric ray issue if t=0 or B+C=0. Analytic Pythagoras: if A·B=0 then $\|A+B\|^{2}=\|A\|^{2}+\|B\|^{2}$, and converse by expansion. Orthogonal nonzero A,B linearly independent: if xA+yB=0, dot with A gives x‖A‖²=0 ⇒ x=0, dot with B gives y=0. This extends to finite mutually orthogonal nonzero vectors in any dimension. Definition independent means no nontrivial linear combo zero; full theory later. 
 
 ## 6. Projection onto direction
 
 ![Projection along line and residual](assets/vector-projection.svg)
 
-Given A, B≠0, seek P=cB on line through origin with direction B such that A−P perpendicular B. Condition \((A-cB)\cdot B=0\) yields \(A\cdot B=c(B\cdot B)\). SP4 implies denominator positive, hence unique
-$$c=\frac{A\cdot B}{B\cdot B},\qquad \operatorname{proj}_B A=cB.$$
-Check converse: chosen c satisfies dot-zero by substitution. Residual \(E=A-cB\) orthogonal; decomposition A=P+E. For B=(2,1) and A=(3,4), dot10, B·B=5, c=2, P=(4,2), E=(−1,2), dot E·B=−2+2=0. c may negative if A projects toward opposite ray; e.g A=(−3,1), B=(2,0), c=−3/2, P=(−3,0), residual (0,1). c is coordinate **multiplier** relative B, source calls component; signed projected length = c‖B‖ = A·B/‖B‖, not always c. Projection vector direction is along line, signed. Actual magnitude \(|c|\|B\|\). If B unit, coefficient equals signed length and dot A·B. If B zero, denominator0, no reference direction; projection onto zero subspace could define zero separately but formula not valid. 
+Given A, B≠0, seek P=cB on line through origin with direction B such that A−P perpendicular B. Condition $(A-cB)\cdot B=0$ yields $A\cdot B=c(B\cdot B)$. SP4 implies denominator positive, hence unique
+
+```math
+c=\frac{A\cdot B}{B\cdot B},\qquad \operatorname{proj}_B A=cB.
+```
+
+Check converse: chosen c satisfies dot-zero by substitution. Residual $E=A-cB$ orthogonal; decomposition A=P+E. For B=(2,1) and A=(3,4), dot10, B·B=5, c=2, P=(4,2), E=(−1,2), dot E·B=−2+2=0. c may negative if A projects toward opposite ray; e.g A=(−3,1), B=(2,0), c=−3/2, P=(−3,0), residual (0,1). c is coordinate **multiplier** relative B, source calls component; signed projected length = c‖B‖ = A·B/‖B‖, not always c. Projection vector direction is along line, signed. Actual magnitude $|c|\|B\|$. If B unit, coefficient equals signed length and dot A·B. If B zero, denominator0, no reference direction; projection onto zero subspace could define zero separately but formula not valid. 
      
 Basic axes E1,E2 unit, A·E1=a₁,A·E2=a₂, projections a₁E1,a₂E2. For 3D unit basis E₁,E₂,E₃ similarly. For A=(−2,5,1),B=(1,2,−1), dot=7, B²=6, c=7/6, P=(7/6,7/3,−7/6), E=(−19/6,8/3,13/6), dot E·B=−19/6+16/3−13/6=0. Norm and nearest point: for any other tB,
-$$A-tB=E+(c-t)B,\quad \|A-tB\|²=\|E\|²+(c-t)^2\|B\|².$$
+
+```math
+A-tB=E+(c-t)B,\quad \|A-tB\|^{2}=\|E\|^{2}+(c-t)^2\|B\|^{2}.
+```
+
 Thus P unique closest point to A on entire line. If projecting onto ray t≥0 and c<0, nearest point ray origin, not negative P; onto segment t∈[0,1], clamp c to interval. (Extension; distinguish geometric projection line vs closest constrained.) 
      
 Scale B by any k≠0: projection vector unchanged because coefficient relative kB becomes c/k. Signed projected length relative orientation flips when k<0, magnitudes same. A navigator or physical model can decompose wind velocity W along chosen nonzero course direction B and crosswind residual orthogonal; longitudinal component might oppose travel, do not assume it always pushes forward as in source drawing. Example W=(−3,4), desired direction B=(1,0), W_parallel=(−3,0), W_perp=(0,4). Headwind magnitude3, perpendicular magnitude4. This is vector decomposition, not physical proof about thrust.
@@ -159,11 +200,11 @@ Tuliskan tiap komponen dan periksa denominator; jika istilah "tegak lurus" digun
 
 25. A=(2,3),B=(-1,5), c=3. Hitung cA−cB dan c(A−B).
 
-26. A=(4,-2),B=(2,7), c=\frac{1}{2}. Hitung cA−cB dan c(A−B).
+26. A=(4,-2),B=(2,7), $c=\frac{1}{2}$. Hitung cA−cB dan c(A−B).
 
 27. A=(-3,4),B=(1,-2), c=-2. Hitung cA−cB dan c(A−B).
 
-28. A=(3,4,5),B=(1,2,3), c=\frac{2}{3}. Hitung cA−cB dan c(A−B).
+28. A=(3,4,5),B=(1,2,3), $c=\frac{2}{3}$. Hitung cA−cB dan c(A−B).
 
 29. A=(-2,-5),B=(1,1), c=0. Hitung cA−cB dan c(A−B).
 
@@ -743,9 +784,9 @@ Tuliskan tiap komponen dan periksa denominator; jika istilah "tegak lurus" digun
 
 7. $(-4,0)$.
 
-8. c=\frac{11}{10}, $P=(\frac{33}{10},\frac{11}{10})$.
+8. $c=\frac{11}{10}$, $P=(\frac{33}{10},\frac{11}{10})$.
 
-9. c=\frac{-2}{3}, $P=(0,-2)$.
+9. $c=\frac{-2}{3}$, $P=(0,-2)$.
 
 10. Undefined, B=0.
 

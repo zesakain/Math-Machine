@@ -43,17 +43,20 @@ Pembilang $\sqrt{(3t+5)^2}=|3t+5|$. Penyebut membutuhkan $3t+5>0$, jadi $t>-5/3$
 ### B. Kelompok multipangkat dengan cabang
 
 Misal $P=2u-v,\ Q=u+4v,\ R=3u-v$. Sederhanakan $\sqrt{P^{12}Q^{10}R^7}$. Radikan asli nonnegatif jika $R\ge0$ atau $P=0$ atau $Q=0$. Pada $R\ge0$:
-$$
+
+```math
 \sqrt{P^{12}Q^{10}R^7}=P^6|Q|^5R^3\sqrt R.
-$$
+```
+
 Pada $R<0$ dan $PQ=0$, akar asal nol; bentuk terpisah $\sqrt R$ tidak didefinisikan di real. Dengan menyatakan cabang eksplisit kita tidak menghilangkan input sah. Ini contoh alasan domain harus ditemukan sebelum pemisahan faktor.
 
 ### C. Konjugat dan faktor yang dapat dicoret
 
-$$
+```math
 \frac{\sqrt{3u}+\sqrt{5u}}{\sqrt{7u}-\sqrt{2u}}=\frac{\sqrt3+\sqrt5}{\sqrt7-\sqrt2}
 =\frac{\sqrt{21}+\sqrt6+\sqrt{35}+\sqrt{10}}5
-$$
+```
+
 pada $u>0$. Langkah pertama menggunakan $\sqrt u$ sebagai faktor yang dapat dibagi karena nonnol. Pada $u=0$ bentuk asal $0/0$ sehingga tidak boleh disertakan. Tidak ada keperluan menambah $u$ pada denominator akhir.
 
 ### D. Dua calon dan tidak ada calon

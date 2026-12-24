@@ -30,7 +30,11 @@ Saat menyebut luas segitiga, yang diukur ialah daerah yang dibatasi tiga ruas. R
 RT menyatakan dua segitiga kanan dengan kaki-kaki yang sama panjang memiliki luas, sudut bersesuaian dan hipotenusa sama. PD menyatakan jarak tegak lurus antara dua garis sejajar berbeda tetap di titik mana saja; karena itu sisi berhadapan persegi panjang sama panjang. Definisi alternatif R1: segiempat dengan dua pasang sisi berhadapan sejajar dan sisi berdekatan membentuk siku di dua vertex yang dimaksud. Dari PERP2, siku di vertex lainnya juga. R1 menjelaskan alasan memilih asumsi: terlalu banyak membuat deduksi menjadi kosong, terlalu sedikit membuat langkah intuitif sulit ditangani. RT/PD digunakan eksplisit, kongruensi umum dibuktikan nanti.
 
 Buat persegi panjang dengan sisi $a,b>0$. Diagonal membaginya menjadi dua segitiga kanan. Kaki-kaki bersesuaian sama, sehingga luas kedua segitiga sama menurut RT. Luas persegi panjang $ab$, jadi masing-masing
-$$A_{\rm kanan}=\frac{ab}{2}.$$
+
+```math
+A_{\rm kanan}=\frac{ab}{2}.
+```
+
 Sebarang segitiga kanan dengan kaki sama mempunyai luas tersebut oleh RT. Misalnya kaki 7 dan 8 cm, luas 28 cm²; kaki $3x,2x$ dengan $x>0$ memberi $3x^2$.
 
 ## 3. Luas segitiga sembarang
@@ -54,7 +58,11 @@ R1 meminta bukti kedua jumlah sudut, selain paralel pada 5.3. Untuk N interior B
 ### 3.2 Trapesium, jajargenjang dan diagonal
 
 Trapesium mempunyai sisi sejajar panjang $b_1,b_2>0$ dan tinggi $h$ jarak antar garis. Tarik satu diagonal interior; luas dua segitiga masing-masing $b_1h/2,b_2h/2$ (mungkin salah satu tinggi jatuh di luar). Maka
-$$A_{\rm trapesium}=\frac{(b_1+b_2)h}{2}.$$
+
+```math
+A_{\rm trapesium}=\frac{(b_1+b_2)h}{2}.
+```
+
 Rata-rata dua alas dikali tinggi, bukan rata-rata seluruh sisi. Jajargenjang merupakan kasus $b_1=b_2=b$, luas $bh$. Bila satu alas 9, tinggi 4, luas 42, $b_2=2(42)/4-9=12$. Jika hasil panjang tidak positif, data mustahil untuk trapesium proper.
 
 Segiempat dengan diagonal tegak lurus panjang $d_1,d_2$: untuk cembung, bagi melalui diagonal pertama; tinggi dari dua vertex lain adalah dua bagian diagonal kedua, jumlahnya $d_2$. Maka luas $d_1d_2/2$. Untuk segiempat sederhana cekung, pilih diagonal interior sebagai alas pembagi, dan perhatikan bahwa kedua vertex lain pada sisi berbeda dari garis alas; jika memilih diagonal lain, luas dinyatakan sebagai selisih, nilai mutlak selisih tinggi adalah panjang diagonal kedua. Ini juga memberi hasil sama. Secara khusus jika titik potong jatuh di luar ruas diagonal pertama, kedua segitiga bertumpu pada garis yang sama dengan tinggi yang tepat. Jangan gunakan pada bangun bersilangan sendiri tanpa definisi luas baru.
@@ -78,9 +86,17 @@ Segiempat dengan diagonal tegak lurus panjang $d_1,d_2$: untuk cembung, bagi mel
 Buat segitiga kanan dengan kaki $a,b>0$ dan hipotenusa $c$. Bentuk persegi besar sisi $a+b$. Pada tiap sisi tandai titik yang berjarak a dari vertex sebelumnya (bergerak mengelilingi persegi dengan orientasi tetap), sehingga bagian lain b. Hubungkan empat titik tanda. Empat daerah sudut adalah segitiga kanan dengan kaki a,b, RT menyamakan hipotenusa semuanya c dan luas semuanya ab/2. Bangun dalam mempunyai empat sisi c, tetapi belum cukup untuk menyebut persegi (jajargenjang dengan semua sisi sama belum tentu siku). Di setiap titik tanda, sudut dalam bangun bersama dua sudut lancip tetangganya membentuk garis lurus. Kedua sudut lancip itu sesuai dengan dua sudut selain siku segitiga awal oleh RT, jumlah 90. Maka sudut bangun $180-90=90$. Ulang pada keempat vertex; bangun dalam benar-benar persegi.
 
 Additivitas luas memberi persamaan:
-$$(a+b)^2=4\frac{ab}{2}+c^2=2ab+c^2.$$
+
+```math
+(a+b)^2=4\frac{ab}{2}+c^2=2ab+c^2.
+```
+
 Ekspansi ruas kiri, kurangi $2ab$ dari dua ruas:
-$$a^2+b^2=c^2.$$
+
+```math
+a^2+b^2=c^2.
+```
+
 Bukti hanya menggunakan RT, rumus luas dan teorema sudut kanan. Bukan dari pengukuran empat segitiga atau aturan yang diasumsikan untuk c sejak awal.
 
 **Kebalikan.** Jika segitiga dengan panjang positif a,b,c memenuhi $a^2+b^2=c^2$, bentuk satu segitiga kanan dengan kaki a,b dan hipotenusa d (konstruksi tegak lurus). Pythagoras memberi $d^2=a^2+b^2=c^2$, jadi d=c. Untuk menyimpulkan segitiga awal kanan, diperlukan kesamaan bentuk dari ketiga sisi (SSS, akan dibuktikan pada Bab kongruensi). Dengan teorema SSS, keduanya kongruen dan sudut di hadapan c siku. Tanpa SSS, relasi ini sudah cukup membangun contoh segitiga kanan tetapi belum memberikan bukti lengkap converse untuk setiap segitiga. Jangan menyembunyikan prasyarat. Sebagai pembuktian alternatif setelah rumus jarak dan koordinat: taruh C di origin, A=(a,0), B=(x,y), b²=x²+y², c²=(x−a)²+y². Maka c²=a²+b²−2ax; kesamaan memaksa x=0, jadi CA dan CB tegak lurus. Cara ini akan sah setelah Bab 6.3 tanpa SSS.
@@ -98,7 +114,11 @@ Dua persegi: yang kecil dibentuk menyambung titik tengah empat sisi persegi besa
 Jika kaki-kaki berbanding $p:q$, tulis $pa,qa$ dengan $a>0$. Dari luas $A=pqa^2/2$, $a^2=2A/(pq)$. Hipotenusa kuadrat $(p^2+q^2)a^2=(p^2+q^2)2A/(pq)$. Misal rasio 5:7, luas 70, $a^2=4$, kaki 10,14 dan hipotenusa $2\sqrt{74}$. Jika diagonal TV hipotetis mempunyai rasio 16:9, $d^2=(16^2+9^2)a^2=337a^2$, luas $144d^2/337$. Menggandakan diagonal menggandakan dua panjang, luas menjadi empat kali. R8 memakai rasio historis 4:3; bukan klaim aturan regulator saat ini.
 
 Untuk bilangan bulat m>n>0, gunakan identitas
-$$(m^2-n^2)^2+(2mn)^2=(m^2+n^2)^2.$$
+
+```math
+(m^2-n^2)^2+(2mn)^2=(m^2+n^2)^2.
+```
+
 Ekspansi kiri menghasilkan $m^4+2m^2n^2+n^4$, sama dengan kanan. Jadi $m^2-n^2,2mn,m^2+n^2$ tripel, misal m=4,n=1 memberi 15,8,17; m=5,n=2 memberi 21,20,29. Cara terkait titik rasional: ambil $t=n/m$ dengan $0<t<1$, $x=(1-t^2)/(1+t^2),y=2t/(1+t^2)$; $x^2+y^2=1$. Kalikan pembilang dan penyebut oleh $m^2$, memperoleh tripel. Bila t>1, komponen x negatif; gunakan panjang absolut. Ini menghasilkan banyak tripel, bukan bukti semua tripel primitif hingga Bab 6.3.
 
 Spiral akar: mulai QA₀ panjang 1 dan buat QA₁ dari segitiga kanan berkaki QA₀ dan 1. Maka QA₁=$\sqrt2$. Buat lagi kaki unit tegak lurus QA₁ pada A₁, memperoleh QA₂=$\sqrt3$. Secara umum QA_n²=QA_{n−1}²+1, sehingga QA_n=$\sqrt{n+1}$ bila indeks awal n=0, bukan $\sqrt n$; jika indeks awal A₁ adalah hasil pertama, rumus tetap $\sqrt{n+1}$. 
@@ -114,9 +134,17 @@ Pada segitiga sama kaki, CA=CB, tarik CN perpendicular ke AB. Dari teorema media
 ### 6.1 Relasi tinggi ke hipotenusa
 
 ABC kanan di C, H kaki tinggi ke AB. Misalkan $AH=p,HB=q,CH=h$; p,q>0. Tiga penerapan:
-$$AC^2=p^2+h^2,\quad BC^2=q^2+h^2,\quad AC^2+BC^2=(p+q)^2.$$
+
+```math
+AC^2=p^2+h^2,\quad BC^2=q^2+h^2,\quad AC^2+BC^2=(p+q)^2.
+```
+
 Substitusi: $p^2+q^2+2h^2=p^2+2pq+q^2$, maka
-$$h^2=pq,\qquad AC^2=p^2+pq=p(p+q),\quad BC^2=q(p+q).$$
+
+```math
+h^2=pq,\qquad AC^2=p^2+pq=p(p+q),\quad BC^2=q(p+q).
+```
+
 Tidak memakai kesebangunan. Jika p=4,q=9, h=6, AC=$2\sqrt{13}$, BC=$3\sqrt{13}$. 
 Contoh lain: A,D ujung sisi bawah persegi panjang, B,C ujung atas, Q di antara B,C. Tinggi $AB=a$, $BQ=b,QC=c$; $AD=b+c$. Jika AQD kanan di Q, $AQ^2=a^2+b^2$, $DQ^2=a^2+c^2$, $AD^2=2a^2+b^2+c^2$ (melalui Pythagoras). Bandingkan dengan $(b+c)^2$ untuk memperoleh $a^2=bc$. 
 Untuk dua ruas sejajar berpusat pada satu garis sumbu yang sama, tempatkan pusat pertama di (0,0), pusat kedua di (0,h), ujung-ujung P=(−a,0),Q=(a,0), X=(−b,h),Y=(b,h). Dengan kaki horizontal dan vertikal, $PX^2=QY^2=(a-b)^2+h^2$, dan $PY^2=QX^2=(a+b)^2+h^2$. Jadi refleksi kiri/kanan mempertahankan dua pasangan jarak ini. Transformasi umum dibuktikan lagi di Bab 10.

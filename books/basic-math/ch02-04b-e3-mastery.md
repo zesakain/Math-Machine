@@ -34,9 +34,10 @@ Notasi ilmiah untuk $a\ne0$ menulis $a=c\times10^k$, $1\le|c|<10$, $k$ integer, 
 
 ### Tanda, pagar, kuadrat
 
-$$
+```math
 -\bigl[|-13|-8\bigr]^2=-(13-8)^2=-25,
-$$
+```
+
 sedangkan $(-[|-13|-8])^2=(-5)^2=25$. Tanda pertama berada di luar pengkuadratan; yang kedua ikut basis. Cek dengan menulis operasi dalam urutan prioritas.
 
 ### Kalkulasi rumus bertanda
@@ -45,14 +46,17 @@ Untuk $P=R-C$ dengan $R=1250,C=1475$, hasil $P=-225$. Jika $P$ didefinisikan lab
 
 ### Eksponen negatif pada dua sisi
 
-$$
+```math
 \frac{4a^{-3}b^5}{2a^2b^{-4}}=2a^{-5}b^9=\frac{2b^9}{a^5}
-$$
+```
+
 untuk $a,b\ne0$. Meskipun bentuk akhir tampak mengizinkan $b=0$, bentuk asal memiliki $b^{-4}$ dalam denominator, jadi tetap dilarang. Contoh kelompok:
-$$
+
+```math
 \left[\frac{3m^{-2}n^4}{p^3q^{-1}}\right]^{-2}
 =\frac{m^4p^6}{9n^8q^2}
-$$
+```
+
 untuk $m,n,p,q\ne0$. Pangkat negatif luar membalik pecahan; distribusi pangkat dalam membalik setiap faktor sesuai hukum. Semua syarat asal perlu dibawa.
 
 ### Normalisasi notasi ilmiah dan kuadrat

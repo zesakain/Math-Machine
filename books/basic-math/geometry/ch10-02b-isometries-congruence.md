@@ -53,7 +53,11 @@ R1 membangun alternatif berikut, dan soal akhir R8 juga memintanya.
 Jika F menetapkan O, pilih P≠O. Karena d(O,F(P))=d(O,P), ada rotasi G pusat O yang membawa P→F(P). Jika F(P)=P, gunakan G=I. Maka H=G^{-1}∘F menetapkan O,P, sehingga menurut Lemma5 H=I atau R_L_OP. Jadi F=G atau F=G∘R. Ini membuktikan kasus fixed point setidaknya satu, tanpa asumsi F inversibel.
 
 Jika F tidak diketahui mempunyai fixed point, pilih O sembarang, O'=F(O); translasi T_v dengan v=O'−O membawa O→O'. H=T_v^{-1}∘F menetapkan O, sebab T_v^{-1}(F(O))=O. H=G atau G∘R menurut kasus pertama. Maka
-$$F=T_v\circ G \quad\text{atau}\quad F=T_v\circ G\circ R.$$
+
+```math
+F=T_v\circ G \quad\text{atau}\quad F=T_v\circ G\circ R.
+```
+
 Jika G atau T_v identity, bentuk lebih singkat; refleksi murni adalah kasus G=I,T=I, rotasi murni kasus T=I, translation murni G=I, identity keduanya I. Bentuk R1 §6.5 (T, G, T∘G, T∘G∘R) tidak mengklaim semua parameterisasi unik atau bahwa T∘G selalu tidak punya fixed point; parameter dapat redundan. Pilih O=origin untuk koordinat.
 
 Aplikasi numeric: F(x,y)=(−y+4,x−2) dari formula sudah jelas T_{(4,−2)}∘G_{90}. Jika ingin fixed point, selesaikan x=−y+4,y=x−2 ⇒ x=3,y=1. Jadi F adalah rotasi 90° tentang (3,1), karena substitusi pusat C memberi F(P)=C+G_{90}(P−C). Meskipun ditulis translasi sesudah rotasi, hasilnya bukan translasi murni. Contoh F(x,y)=(x+3,−y+4)=T_{(3,4)}∘R_x. Fixed equations x=x+3 tidak mungkin; komponen normal (+4) menggeser sumbu refleksi ke y=2, komponen sejajar (+3) memberi glide. Jadi F=T_{(3,0)}∘R_{y=2}. Ini bukan rotasi ataupun refleksi tunggal.
@@ -61,12 +65,20 @@ Aplikasi numeric: F(x,y)=(−y+4,x−2) dari formula sudah jelas T_{(4,−2)}∘
 ## 4. Dua refleksi, rotasi, translasi dan glide reflection
 
 Ini pendalaman dari teorema klasifikasi. Dua garis L,K berpotongan di C. Definisikan sudut berarah α dari L ke K, modulo180° (garis tak berorientasi memiliki dua arah opposite). Dalam koordinat polar relatif C, arah θ dipantulkan ke 2ℓ−θ oleh refleksi pada garis bersudut ℓ, lalu pada K bersudut k menjadi 2k−(2ℓ−θ)=θ+2(k−ℓ). Radius tetap. Jadi
-$$R_K\circ R_L=G_{C,2\alpha}.$$
+
+```math
+R_K\circ R_L=G_{C,2\alpha}.
+```
+
 Urutan terbalik menghasilkan −2α. Untuk L=K, α=0 ⇒identity. Untuk perpendicular, 2α=180 mod360, refleksi pusat. Ini bukti dari definisi sudut arah, tidak bergantung gambar. 
 
 Jika L,K paralel, gunakan koordinat dengan normal unit N dan L:N·X=a, K:N·X=b. Refleksi R_L(X)=X−2(N·X−a)N. Komposisi:
 N·R_L(X)=2a−N·X, 
-$$R_K(R_L(X))=X+2(b-a)N.$$
+
+```math
+R_K(R_L(X))=X+2(b-a)N.
+```
+
 Translasi dua kali jarak signed antara garis, perpendicular. Contoh y=1 kemudian y=4 memberi T_{(0,6)}, urutan terbalik T_{(0,−6)}. Translasi setiap v bisa ditulis dua refleksi paralel dengan normal searah v dan selisih |v|/2 (v=0 ambil garis sama). Rotasi θ bisa ditulis dua refleksi garis berpotongan di pusat dengan sudut θ/2.
 
 ![Komposisi refleksi paralel dan berpotongan](assets/reflection-products.svg)
@@ -102,7 +114,11 @@ Misal dua triangle noncollinear ABC dan XYZ dengan correspondence A↔X,B↔Y,C�
 ### SSS
 
 AB=XY, AC=XZ, BC=YZ. Setelah align base, d(X,C')=d(X,Z) dan d(Y,C')=d(Y,Z). Jika C'≠Z, X,Y berada pada mediatriks C'Z sehingga mediatriks =XY. Maka R_XY(C')=Z. Jika C'=Z, tak perlu refleksi. Dengan komposisi T,G dan mungkin R, tiga vertex sesuai. Pelestarian ruas menjamin boundary tepat. Untuk triangle region, 
-$$\operatorname{Tri}(A,B,C)=\bigcup_{W\in[B,C]}[A,W].$$
+
+```math
+\operatorname{Tri}(A,B,C)=\bigcup_{W\in[B,C]}[A,W].
+```
+
 Karena F(B,C) mencakup seluruh target side dan F([A,W])=[F(A),F(W)], kedua inklusi langsung, jadi region kongruen. Ini tidak menggunakan SSS untuk membuktikan underlying mediatriks; bukti mediatriks berasal dari squared distance/converse Pythagoras.  
 
 ### SAS

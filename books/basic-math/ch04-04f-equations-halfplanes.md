@@ -4,62 +4,62 @@
 
 ## 1. Informasi apa yang menentukan garis?
 
-Satu titik saja tidak cukup. Melalui \((2,3)\), kita bisa menggambar mendatar \(y=3\), tegak \(x=2\), atau miring \(y=x+1\). Tetapi titik dan kemiringan real menentukan satu garis, demikian pula dua titik berbeda. Bila garis vertikal diketahui, satu koordinat \(x\) cukup.
+Satu titik saja tidak cukup. Melalui $(2,3)$, kita bisa menggambar mendatar $y=3$, tegak $x=2$, atau miring $y=x+1$. Tetapi titik dan kemiringan real menentukan satu garis, demikian pula dua titik berbeda. Bila garis vertikal diketahui, satu koordinat $x$ cukup.
 
-*Point-slope form* berarti bentuk titik–kemiringan: *point* adalah titik dan *slope* kemiringan. *Parameter* berakar dari Yunani *para* (di samping) dan *metron* (ukuran); di sini bilangan tetap yang menentukan anggota keluarga garis. Kita tidak harus menemukan persamaan lewat coba-coba. Dalam keluarga \(y=mx+b\), jika \(m\) dan titik \(P=(x_0,y_0)\) diketahui, substitusi memberi \(y_0=mx_0+b\). Isolasi \(b=y_0-mx_0\), sehingga
+*Point-slope form* berarti bentuk titik–kemiringan: *point* adalah titik dan *slope* kemiringan. *Parameter* berakar dari Yunani *para* (di samping) dan *metron* (ukuran); di sini bilangan tetap yang menentukan anggota keluarga garis. Kita tidak harus menemukan persamaan lewat coba-coba. Dalam keluarga $y=mx+b$, jika $m$ dan titik $P=(x_0,y_0)$ diketahui, substitusi memberi $y_0=mx_0+b$. Isolasi $b=y_0-mx_0$, sehingga
 
-\[
+```math
 y=mx+y_0-mx_0,\qquad
 \boxed{y-y_0=m(x-x_0)}.
-\]
+```
 
-Bukti alternatif: untuk titik lain dengan \(x\ne x_0\), rasio \((y-y_0)/(x-x_0)=m\); kalikan \(x-x_0\). Tetapi rasio itu sendiri tidak terdefinisi di \(x=x_0\). Persamaan hasil, dibuktikan oleh substitusi awal, tetap berlaku pada titik dasar, karena \(0=0\). Jangan memakai pembatalan dengan nol untuk membenarkan kasus ini.
+Bukti alternatif: untuk titik lain dengan $x\ne x_0$, rasio $(y-y_0)/(x-x_0)=m$; kalikan $x-x_0$. Tetapi rasio itu sendiri tidak terdefinisi di $x=x_0$. Persamaan hasil, dibuktikan oleh substitusi awal, tetap berlaku pada titik dasar, karena $0=0$. Jangan memakai pembatalan dengan nol untuk membenarkan kasus ini.
 
-Secara epistemologis, sebuah jawaban persamaan harus menjamin semua informasi awal, bukan hanya terlihat sesuai. Kita uji slope dan substitusi titik yang diketahui, kemudian memakai alasan keunikan: intersep \(b\) telah dipaksa oleh kondisi tersebut. Setiap kelipatan tak nol dari bentuk umum menyatakan garis sama, sehingga persamaan berbeda secara tulisan belum tentu objek berbeda.
+Secara epistemologis, sebuah jawaban persamaan harus menjamin semua informasi awal, bukan hanya terlihat sesuai. Kita uji slope dan substitusi titik yang diketahui, kemudian memakai alasan keunikan: intersep $b$ telah dipaksa oleh kondisi tersebut. Setiap kelipatan tak nol dari bentuk umum menyatakan garis sama, sehingga persamaan berbeda secara tulisan belum tentu objek berbeda.
 
 ## 2. Dari kemiringan dan satu titik
 
-**Intersep langsung.** \(m=7/3\), intersep \((0,-5)\) berarti \(y=7x/3-5\). Verifikasi \(x=0\) → \(-5\).
+**Intersep langsung.** $m=7/3$, intersep $(0,-5)$ berarti $y=7x/3-5$. Verifikasi $x=0$ → $-5$.
 
-**Titik biasa.** \(m=-3/2\), \(P=(4,1)\). Tulis \(y-1=-3(x-4)/2\), kalikan dan tambah 1:
+**Titik biasa.** $m=-3/2$, $P=(4,1)$. Tulis $y-1=-3(x-4)/2$, kalikan dan tambah 1:
 
-\[
+```math
 y=-3x/2+7.
-\]
+```
 
-Cek: \(-3(4)/2+7=-6+7=1\). Jika diinginkan bentuk umum dengan koefisien integer, \(3x+2y=14\).
+Cek: $-3(4)/2+7=-6+7=1$. Jika diinginkan bentuk umum dengan koefisien integer, $3x+2y=14$.
 
-**Tanda negatif di koordinat.** \(m=5\), \(P=(-2,-3)\). Tulis \(y-(-3)=5(x-(-2))\), sehingga \(y+3=5x+10\) dan \(y=5x+7\). Jangan mengubah dua tanda minus menjadi dua kali negatif; kurangi bilangan negatif sama dengan tambah.
+**Tanda negatif di koordinat.** $m=5$, $P=(-2,-3)$. Tulis $y-(-3)=5(x-(-2))$, sehingga $y+3=5x+10$ dan $y=5x+7$. Jangan mengubah dua tanda minus menjadi dua kali negatif; kurangi bilangan negatif sama dengan tambah.
 
-**Intersep yang tersembunyi.** \(m=-4\), titik \((0,6)\). Bentuk titik–kemiringan \(y-6=-4(x-0)\) memberi \(y=-4x+6\); langsung dari bentuk slope-intercept hasil sama.
+**Intersep yang tersembunyi.** $m=-4$, titik $(0,6)$. Bentuk titik–kemiringan $y-6=-4(x-0)$ memberi $y=-4x+6$; langsung dari bentuk slope-intercept hasil sama.
 
-**Horizontal dan vertikal.** \(m=0,P=(8,-2)\) menghasilkan \(y+2=0(x-8)\Rightarrow y=-2\). Garis vertikal melalui \((8,-2)\) justru \(x=8\), tidak memiliki slope real. Kedua garis berbeda dan berpotongan di titik tersebut.
+**Horizontal dan vertikal.** $m=0,P=(8,-2)$ menghasilkan $y+2=0(x-8)\Rightarrow y=-2$. Garis vertikal melalui $(8,-2)$ justru $x=8$, tidak memiliki slope real. Kedua garis berbeda dan berpotongan di titik tersebut.
 
 ## 3. Dua titik, dua cara, dan kasus khusus
 
-Ambil \(P=(-2,5)\), \(Q=(4,-1)\). Hitung
+Ambil $P=(-2,5)$, $Q=(4,-1)$. Hitung
 
-\[
+```math
 m=\frac{-1-5}{4-(-2)}=-1.
-\]
+```
 
-Dengan titik pertama, \(y-5=-(x+2)\Rightarrow y=-x+3\). Dengan titik kedua, \(y+1=-(x-4)\Rightarrow y=-x+3\). Mengapa sama? Karena kedua titik berada pada garis yang sama dan keduanya memberi intersep \(y_i-mx_i\) identik. Cek substitusi: \(5=2+3\), \(-1=-4+3\).
+Dengan titik pertama, $y-5=-(x+2)\Rightarrow y=-x+3$. Dengan titik kedua, $y+1=-(x-4)\Rightarrow y=-x+3$. Mengapa sama? Karena kedua titik berada pada garis yang sama dan keduanya memberi intersep $y_i-mx_i$ identik. Cek substitusi: $5=2+3$, $-1=-4+3$.
 
-Untuk \(P=(0,0)\), \(Q=(5,2)\), \(m=2/5,b=0\), maka \(y=2x/5\). Untuk \(P=(1,-4),Q=(3,2)\), \(m=3,b=-7\), maka \(y=3x-7\). Untuk \(P=(1/2,3/2),Q=(5/2,1/2)\), \(m=-1/2,b=7/4\), maka \(y=-x/2+7/4\).
+Untuk $P=(0,0)$, $Q=(5,2)$, $m=2/5,b=0$, maka $y=2x/5$. Untuk $P=(1,-4),Q=(3,2)$, $m=3,b=-7$, maka $y=3x-7$. Untuk $P=(1/2,3/2),Q=(5/2,1/2)$, $m=-1/2,b=7/4$, maka $y=-x/2+7/4$.
 
-Jika kedua ordinat sama, garis horizontal; jika kedua absis sama dan ordinat berbeda, garis vertikal; jika kedua koordinat sama, data tidak cukup. Contoh \((-3,1),(-3,8)\) menghasilkan \(x=-3\). Contoh \((5,-2),(-4,-2)\) menghasilkan \(y=-2\). Dua titik identik bukan dua informasi independen.
+Jika kedua ordinat sama, garis horizontal; jika kedua absis sama dan ordinat berbeda, garis vertikal; jika kedua koordinat sama, data tidak cukup. Contoh $(-3,1),(-3,8)$ menghasilkan $x=-3$. Contoh $(5,-2),(-4,-2)$ menghasilkan $y=-2$. Dua titik identik bukan dua informasi independen.
 
 Bentuk umum yang juga berlaku untuk garis vertikal diperoleh tanpa membagi:
 
-\[
+```math
 (y-y_1)(x_2-x_1)=(x-x_1)(y_2-y_1).
-\]
+```
 
-Jika \(\Delta x\ne0\), bagi untuk mendapatkan bentuk titik–slope; jika \(\Delta x=0,\Delta y\ne0\), hasil langsung \(x=x_1\). Jika dua titik identik, persamaan menjadi \(0=0\): bukan satu garis. Ini merupakan cara aman dalam implementasi yang harus menangani orientasi apa pun.
+Jika $\Delta x\ne0$, bagi untuk mendapatkan bentuk titik–slope; jika $\Delta x=0,\Delta y\ne0$, hasil langsung $x=x_1$. Jika dua titik identik, persamaan menjadi $0=0$: bukan satu garis. Ini merupakan cara aman dalam implementasi yang harus menangani orientasi apa pun.
 
 ## 4. Dari grafik membaca persamaan
 
-Grafik menyimpan informasi geometris. Cari intersep-\(y\) jika nonvertikal; pilih dua titik pada persilangan kisi yang benar-benar dilalui; hitung rasio; susun persamaan. Jika gambar buram, titik yang dibaca hanya estimasi; jangan mengklaim koefisien eksak tanpa informasi skala yang cukup.
+Grafik menyimpan informasi geometris. Cari intersep-$y$ jika nonvertikal; pilih dua titik pada persilangan kisi yang benar-benar dilalui; hitung rasio; susun persamaan. Jika gambar buram, titik yang dibaca hanya estimasi; jangan mengklaim koefisien eksak tanpa informasi skala yang cukup.
 
 ![Delapan grafik orisinal A–H, baca persamaan sebelum membuka pembahasan.](assets/inverse-lines.svg)
 
@@ -67,60 +67,60 @@ Bacalah panel A–H secara mandiri. Dalam grafik mendatar atau tegak, jangan mem
 
 ## 5. Dari garis menjadi daerah: pertidaksamaan
 
-Persamaan \(2x+y=4\) mempunyai grafik berupa garis, sedangkan \(2x+y<4\) meminta seluruh pasangan dengan nilai ruas kiri lebih kecil dari 4. Misalnya \((0,0)\) lulus, \((3,0)\) gagal dan \((1,2)\) memiliki nilai tepat 4 sehingga juga gagal untuk tanda ketat. Untuk \(2x+y\le4\), titik terakhir kini lulus. Kata *inequality* berasal dari *in-* (negasi) dan *equality* (kesamaan; Latin *aequalis*, sama). *Half-plane* adalah setengah bidang; *boundary* adalah batas yang memisahkannya; *strict inequality* pertidaksamaan ketat, yaitu \(<\) atau \(>\).
+Persamaan $2x+y=4$ mempunyai grafik berupa garis, sedangkan $2x+y<4$ meminta seluruh pasangan dengan nilai ruas kiri lebih kecil dari 4. Misalnya $(0,0)$ lulus, $(3,0)$ gagal dan $(1,2)$ memiliki nilai tepat 4 sehingga juga gagal untuk tanda ketat. Untuk $2x+y\le4$, titik terakhir kini lulus. Kata *inequality* berasal dari *in-* (negasi) dan *equality* (kesamaan; Latin *aequalis*, sama). *Half-plane* adalah setengah bidang; *boundary* adalah batas yang memisahkannya; *strict inequality* pertidaksamaan ketat, yaitu $<$ atau $>$.
 
-Satu garis nondegenerat \(Ax+By=C\) membagi bidang menjadi dua wilayah terbuka. Definisikan \(L(x,y)=Ax+By-C\). Batasnya tepat \(L=0\). Satu sisi memiliki \(L>0\), lainnya \(L<0\). Jika \(B\ne0\), tulis
+Satu garis nondegenerat $Ax+By=C$ membagi bidang menjadi dua wilayah terbuka. Definisikan $L(x,y)=Ax+By-C$. Batasnya tepat $L=0$. Satu sisi memiliki $L>0$, lainnya $L<0$. Jika $B\ne0$, tulis
 
-\[
+```math
 L(x,y)=B\left(y-\frac{C-Ax}{B}\right).
-\]
+```
 
-Untuk setiap nilai \(x\), titik di atas garis mempunyai selisih positif; di bawah selisih negatif. Jika \(B<0\), tanda \(L\) dibalik. Jika \(B=0\) dan \(A\ne0\), tulis \(L=A(x-C/A)\); tanda bergantung pada kiri atau kanan. Jadi perubahan dari sisi yang satu ke sisi lain mesti melintasi garis \(L=0\), dan semua titik pada sisi tertentu punya tanda yang sama. Ini alasan matematis mengapa satu titik uji di luar batas cukup; bukan bukti berdasarkan warna arsiran.
+Untuk setiap nilai $x$, titik di atas garis mempunyai selisih positif; di bawah selisih negatif. Jika $B<0$, tanda $L$ dibalik. Jika $B=0$ dan $A\ne0$, tulis $L=A(x-C/A)$; tanda bergantung pada kiri atau kanan. Jadi perubahan dari sisi yang satu ke sisi lain mesti melintasi garis $L=0$, dan semua titik pada sisi tertentu punya tanda yang sama. Ini alasan matematis mengapa satu titik uji di luar batas cukup; bukan bukti berdasarkan warna arsiran.
 
-Batas untuk tanda \(\le,\ge\) termasuk solusi (garis solid); untuk \(<,>\) tidak (garis putus-putus). Arsiran melambangkan seluruh sisi tak berhingga, bukan hanya bagian gambar dalam jendela. Bila \(A=B=0\), pertidaksamaan menyusut menjadi perbandingan bilangan \(0\) dengan \(C\): seluruh bidang bila benar, kosong bila salah; tidak ada garis pembatas.
+Batas untuk tanda $\le,\ge$ termasuk solusi (garis solid); untuk $<,>$ tidak (garis putus-putus). Arsiran melambangkan seluruh sisi tak berhingga, bukan hanya bagian gambar dalam jendela. Bila $A=B=0$, pertidaksamaan menyusut menjadi perbandingan bilangan $0$ dengan $C$: seluruh bidang bila benar, kosong bila salah; tidak ada garis pembatas.
 
 ## 6. Prosedur grafik pertidaksamaan
 
-1. Ganti tanda pertidaksamaan dengan \(=\) untuk mencari garis batas; kasus degenerat diperiksa terlebih dahulu.
+1. Ganti tanda pertidaksamaan dengan $=$ untuk mencari garis batas; kasus degenerat diperiksa terlebih dahulu.
 2. Gambar garis batas dengan dua titik berbeda. Gunakan garis solid bila sama dengan diperbolehkan, putus-putus bila tidak.
-3. Pilih titik uji di luar garis, sering \((0,0)\). Masukkan ke **pertidaksamaan asli**, bukan hanya persamaan batas. Jika asal berada pada garis, gunakan titik lain.
+3. Pilih titik uji di luar garis, sering $(0,0)$. Masukkan ke **pertidaksamaan asli**, bukan hanya persamaan batas. Jika asal berada pada garis, gunakan titik lain.
 4. Bila benar, arsirlah sisi tempat titik uji; bila salah, arsirlah sisi seberang.
 5. Cek satu titik dari sisi arsiran, satu dari sisi seberang dan satu pada batas. Ketiganya membantu mendeteksi kesalahan tanda.
 
-**Contoh A:** \(4x-3y\ge-6\). Batas \(4x-3y=-6\), intersep \((-3/2,0),(0,2)\). Garis solid. Asal memberi \(0\ge-6\), benar. Jadi arsir sisi asal. Verifikasi orientasi:
+**Contoh A:** $4x-3y\ge-6$. Batas $4x-3y=-6$, intersep $(-3/2,0),(0,2)$. Garis solid. Asal memberi $0\ge-6$, benar. Jadi arsir sisi asal. Verifikasi orientasi:
 
-\[
+```math
 -3y\ge-6-4x\ \Rightarrow\ y\le 2+4x/3
-\]
+```
 
-karena dibagi \(-3\), simbol dibalik. Arsir di bawah. Titik \((0,3)\) gagal (\(-9\not\ge-6\)); \((0,2)\) lulus batas.
+karena dibagi $-3$, simbol dibalik. Arsir di bawah. Titik $(0,3)$ gagal ($-9\not\ge-6$); $(0,2)$ lulus batas.
 
-**Contoh B:** \(3x+y-5<0\). Garis \(y=5-3x\), putus-putus. Asal memberi \(-5<0\), benar, arsir bawah. Titik \((0,5)\) tidak termasuk. Mengganti garis putus dengan garis solid akan mengubah himpunan solusi.
+**Contoh B:** $3x+y-5<0$. Garis $y=5-3x$, putus-putus. Asal memberi $-5<0$, benar, arsir bawah. Titik $(0,5)$ tidak termasuk. Mengganti garis putus dengan garis solid akan mengubah himpunan solusi.
 
-**Contoh C:** \(y\le-2x\), melalui asal. Asal tidak dapat menunjukkan sisi, meskipun \(0\le0\) benar. Ambil \((0,1)\): \(1\le0\) salah, arsir sisi sebaliknya, yaitu di bawah garis. Titik \((0,-1)\) lulus. Untuk \(y>-2x\), uji yang sama lulus, sehingga arsir atas, dengan batas putus.
+**Contoh C:** $y\le-2x$, melalui asal. Asal tidak dapat menunjukkan sisi, meskipun $0\le0$ benar. Ambil $(0,1)$: $1\le0$ salah, arsir sisi sebaliknya, yaitu di bawah garis. Titik $(0,-1)$ lulus. Untuk $y>-2x$, uji yang sama lulus, sehingga arsir atas, dengan batas putus.
 
-**Contoh D:** \(y>3\). Garis horizontal putus pada \(y=3\), arsir atas. \(x\le-2\) memberi garis vertikal solid pada \(x=-2\), arsir kiri. \(x\ge0\) memuat sumbu-\(y\) dan semua titik kanan. Ingat bahwa persoalan \(x\ge0\) pada domain satu dimensi mempunyai grafik sinar pada garis bilangan; di sini domain adalah semua pasangan \((x,y)\), sehingga daerah dua dimensi.
+**Contoh D:** $y>3$. Garis horizontal putus pada $y=3$, arsir atas. $x\le-2$ memberi garis vertikal solid pada $x=-2$, arsir kiri. $x\ge0$ memuat sumbu-$y$ dan semua titik kanan. Ingat bahwa persoalan $x\ge0$ pada domain satu dimensi mempunyai grafik sinar pada garis bilangan; di sini domain adalah semua pasangan $(x,y)$, sehingga daerah dua dimensi.
 
 ![Empat contoh daerah: miring solid, miring putus dari asal, mendatar dan tegak.](assets/halfplanes.svg)
 
 ## 7. Membandingkan metode uji titik dan isolasi peubah
 
-Metode uji titik cocok segala orientasi. Metode isolasi \(y\) sangat praktis saat koefisien \(B\ne0\); jika \(B<0\), balik tanda. Contoh \(-2x-5y<10\) memberi \(-5y<10+2x\Rightarrow y>-2-2x/5\); arsir atas, batas putus. Bila kita salah menulis \(y<-2-2x/5\), titik \((0,0)\), yang memenuhi pertidaksamaan asli, tidak berada pada arsiran; tes itu mendeteksi kesalahan. Untuk \(3x\le6\) tidak dapat mengisolasi \(y\); bagi 3 menjadi \(x\le2\), arsir kiri. 
+Metode uji titik cocok segala orientasi. Metode isolasi $y$ sangat praktis saat koefisien $B\ne0$; jika $B<0$, balik tanda. Contoh $-2x-5y<10$ memberi $-5y<10+2x\Rightarrow y>-2-2x/5$; arsir atas, batas putus. Bila kita salah menulis $y<-2-2x/5$, titik $(0,0)$, yang memenuhi pertidaksamaan asli, tidak berada pada arsiran; tes itu mendeteksi kesalahan. Untuk $3x\le6$ tidak dapat mengisolasi $y$; bagi 3 menjadi $x\le2$, arsir kiri. 
 
 Jangan menyimpulkan bahwa garis batas adalah seluruh solusi. Titik di dalam daerah lulus meskipun bukan pada batas. Jika grafik memenuhi dua pertidaksamaan sekaligus, daerah yang dibutuhkan adalah irisan kedua daerah; sistem semacam ini dipelajari nanti.
 
 ## 8. Sepuluh review
 
-- Pada garis bilangan, \(x-5=0\) memberi titik tunggal 5; pada bidang dua peubah, \(x=5\) memberi garis vertikal.
-- Titik potong-\(y\) memiliki absis nol.
-- Kemiringan adalah perubahan \(y\) per perubahan \(x\) (nonvertikal).
-- Untuk \((2,1),(-4,-8)\), slope \((-8-1)/(-4-2)=3/2\).
-- \(4y=3x-8\Rightarrow y=3x/4-2\), gambar melalui \((0,-2),(4,1)\).
-- \(-4x+6\ge-2\Rightarrow -4x\ge-8\Rightarrow x\le2\), titik ujung termasuk.
+- Pada garis bilangan, $x-5=0$ memberi titik tunggal 5; pada bidang dua peubah, $x=5$ memberi garis vertikal.
+- Titik potong-$y$ memiliki absis nol.
+- Kemiringan adalah perubahan $y$ per perubahan $x$ (nonvertikal).
+- Untuk $(2,1),(-4,-8)$, slope $(-8-1)/(-4-2)=3/2$.
+- $4y=3x-8\Rightarrow y=3x/4-2$, gambar melalui $(0,-2),(4,1)$.
+- $-4x+6\ge-2\Rightarrow -4x\ge-8\Rightarrow x\le2$, titik ujung termasuk.
 - Grafik adalah himpunan geometris seluruh solusi, bukan sekadar ilustrasi.
-- Penyebut rumus slope adalah \(x_2-x_1\), tak nol.
-- \(y=-2x+3\) melalui \((0,3),(1,1)\).
-- Slope 5 melalui \((-2,4)\) memberi \(y-4=5(x+2)\Rightarrow y=5x+14\).
+- Penyebut rumus slope adalah $x_2-x_1$, tak nol.
+- $y=-2x+3$ melalui $(0,3),(1,1)$.
+- Slope 5 melalui $(-2,4)$ memberi $y-4=5(x+2)\Rightarrow y=5x+14$.
 
 ## 9. Latihan bertingkat (127 soal)
 

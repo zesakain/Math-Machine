@@ -29,7 +29,11 @@ Pada segitiga siku-siku $ABC$ dengan siku di $C$, kaki-kakinya $AC$ dan $BC$, hi
 **Teorema.** Dua sudut selain siku dalam segitiga kanan berjumlah $90^\circ$.
 
 Bukti. Buat persegi panjang $PQRS$ dengan urutan vertex mengelilingi kelilingnya, $PS=AC$ dan $SR=BC$. Tarik diagonal $PR$. Di segitiga $PSR$, sudut $PSR$ siku-siku; RT membuat sudut $SPR$ sama dengan sudut $CAB$. Di sisi lain, $PQ=SR$ dan $QR=PS$ dari sifat persegi panjang, sehingga segitiga $PQR$ juga kanan dengan kaki yang sama pasangan. RT memberikan $\angle QPR=\angle CBA$. Kedua sudut di $P$ membagi siku persegi panjang. Maka
-$$m(\angle CAB)+m(\angle CBA)=m(\angle SPR)+m(\angle QPR)=90^\circ.$$
+
+```math
+m(\angle CAB)+m(\angle CBA)=m(\angle SPR)+m(\angle QPR)=90^\circ.
+```
+
 Karena segitiga tidak degenerat, tiap sudut itu positif; karenanya keduanya lebih kecil dari $90^\circ$.
 
 Jika satu sudut $37^\circ$, sudut lainnya $90-37=53^\circ$. Nilai $95^\circ$ untuk salah satu sudut bukan data sah bagi segitiga kanan.
@@ -59,7 +63,11 @@ Alternat dalam sama juga cukup, lewat sudut bertolak belakang. Sepihak dalam ber
 ## 4. Seluruh segitiga
 
 **Teorema.** Untuk segitiga nondegenerat $ABC$ dalam bidang Euclidean,
-$$m(\angle A)+m(\angle B)+m(\angle C)=180^\circ.$$
+
+```math
+m(\angle A)+m(\angle B)+m(\angle C)=180^\circ.
+```
+
 Bukti. Tarik garis $XY$ melalui $B$ sejajar $AC$, letakkan $X$ di sisi kiri gambar dan $Y$ di kanan. Untuk konfigurasi pada ilustrasi, $A$ berada di bawah kiri $B$, $C$ di bawah kanan. Putar atau cerminkan seluruh gambar bila diperlukan. Karena $AB$ transversal, $\angle XBA=\angle BAC$ (alternat dalam); karena $BC$ transversal, $\angle CBY=\angle BCA$. Ketiga sektor $XBA,ABC,CBY$ mengisi sudut lurus tanpa saling tumpang tindih interior. Jumlahnya $180^\circ$. Substitusi menghasilkan klaim.
 
 Ini fakta deduktif dalam geometri Euclidean: pada permukaan bola lintasan lingkaran besar dapat memiliki tiga sudut siku. Jangan memperlakukan bukti paralel bidang sebagai hukum semua permukaan.
@@ -69,7 +77,11 @@ Contoh: $A=56^\circ,B=83^\circ$ memberi $C=41^\circ$. Jika sudut-sudut $2x,3x,4x
 ### 4.1 Sudut luar dan diagonal
 
 Perpanjang $AC$ melewati $C$ ke $D$. Sudut dalam $\angle ACB$ dan sudut luar $\angle BCD$ membentuk sudut lurus. Maka
-$$m(\angle BCD)=180^\circ-C=A+B.$$
+
+```math
+m(\angle BCD)=180^\circ-C=A+B.
+```
+
 Ini tidak berarti sudut luar sama dengan salah satu sudut jauh. Jika $A=49,B=72$, sudut luar $121^\circ$.
 
 Untuk segiempat cembung, satu diagonal membagi interior menjadi dua segitiga; jumlah empat sudutnya $360^\circ$. Untuk segiempat sederhana cekung, gunakan diagonal yang berada di interior dari vertex refleks ke vertex nonbertetangga; sudut refleks adalah jumlah dua bagian sudut. Jadi jumlahnya tetap $360^\circ$. Bangun bersilangan sendiri tidak mengikuti konsep interior sederhana ini. Persegi dan persegi panjang adalah kasus khusus $4(90^\circ)=360^\circ$.
@@ -83,7 +95,11 @@ Misalkan dua garis mendatar sejajar. Titik $P$ di antara keduanya; sinar $PU$ me
 ### 4.3 Bisektor, tinggi, dan pasangan sudut
 
 Dalam segitiga $ABC$, bisektor dalam dari $A$ dan $B$ bertemu di titik interior $P$. $\angle PAB=A/2$ serta $\angle PBA=B/2$. Jadi
-$$\angle APB=180^\circ-(A+B)/2=90^\circ+C/2.$$
+
+```math
+\angle APB=180^\circ-(A+B)/2=90^\circ+C/2.
+```
+
 Coba konstruksi tiga bisektor dengan jangka: biasanya berpotongan di satu titik. Kejadian ini menjadi dugaan yang akan dibuktikan melalui jarak ke sisi pada bab terkait; satu gambar tidak membuktikan konkruensi. 
 
 Dalam segitiga $ABC$ siku di $C$, tinggi dari $C$ pada hipotenusa $AB$ bertemu di $H$. Maka $\angle AHC=\angle CHB=90^\circ$, $\angle CAH=\angle CAB=A$, dan $\angle CBH=B$. Pada segitiga $AHC$, $\angle ACH=90-A=B$; pada $CHB$, $\angle HCB=90-B=A$. Jadi kedua segitiga kecil dan segitiga besar memiliki tiga sudut yang bersesuaian sama; panjang mungkin berbeda dan teorema kesebangunan menyusul. Titik $H$ berada di antara $A$ dan $B$: jika $H$ di luar atau berimpit ujung, segitiga besar akan memiliki sudut di $A$ atau $B$ setidaknya $90^\circ$, bertentangan dengan hasil §2.

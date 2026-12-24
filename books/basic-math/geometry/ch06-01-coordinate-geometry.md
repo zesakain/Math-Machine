@@ -33,7 +33,11 @@ Untuk ruang tiga dimensi, gunakan tiga arah saling tegak lurus dan origin $(0,0,
 ## 2. Jarak pada satu garis
 
 Dari $u= -4$ menuju $v=3$, perpindahan bertanda $v-u=7$. Arah berbalik memberi $u-v=-7$, namun panjang tetap 7. Definisikan nilai mutlak sebagai $\lvert z\rvert=z$ bila $z\ge0$, dan $-z$ bila $z<0$. Karena $\sqrt{z^2}=\lvert z\rvert$ (akar utama), berlaku
-$$d(u,v)=|v-u|=\sqrt{(v-u)^2}.$$
+
+```math
+d(u,v)=|v-u|=\sqrt{(v-u)^2}.
+```
+
 Jika $v\ge u$ dan kedua titik berada pada garis berunit, additivitas panjang SEG memberi $v-u$ (pakai origin atau titik terluar sebagai referensi). Jika $v<u$, tukar urutan oleh DIST2. Jarak kuadrat adalah $(v-u)^2$; satuannya unit kuadrat, bukan jarak. Nol sah tepat ketika titik berimpit, jadi jarak tidak selalu *strictly positive* sebagaimana frasa informal sumber. 
 
 Contoh: $d(-3.5,1.25)=4.75$. $d(a,b)=d(b,a)$ karena membalik tanda di dalam nilai mutlak. Cari titik berjarak 6 dari −2: $|x+2|=6$ sehingga $x+2=6$ atau $-6$, yaitu $4,-8$. Secara umum $d(x,p)=h$ menghasilkan $x=p\pm h$ jika $h>0$, hanya $p$ jika $h=0$, tidak ada solusi bila $h<0$. Sebagai perluasan, $|x-p|\le h$ untuk $h\ge0$ menyatakan interval tertutup $[p-h,p+h]$; jangan keliru menafsirkan tanda negatif dalam pusat.
@@ -49,12 +53,20 @@ Untuk $y=mx$, semua titik $(t,mt)$; kemiringan positif garis naik ke kanan, nega
 **Contoh grafik:** $y=-3x+6$ memotong sumbu $y$ di $(0,6)$, sumbu $x$ di $(2,0)$, karena $0=-3x+6$. Titik ketiga $(1,3)$ memeriksa arah. Dua titik yang berbeda cukup bagi garis; tiga titik digunakan untuk menguji aritmetika. Bila $b=0$, kedua intersep dapat berimpit pada origin, sehingga pilih $x=1$ untuk titik kedua. Bila $m=0,b\ne0$, tidak ada intersep x; grafik mendatar.
 
 Dari dua titik berbeda $P=(x_1,y_1),Q=(x_2,y_2)$ pada garis tak vertikal, $y_2-y_1=m(x_2-x_1)$ dengan mengurangkan dua persamaan. Karena $x_1\ne x_2$, 
-$$m=\frac{y_2-y_1}{x_2-x_1}.$$
+
+```math
+m=\frac{y_2-y_1}{x_2-x_1}.
+```
+
 Membalik urutan membalik tanda pembilang dan penyebut, hasil tetap. Geometris, pembilang adalah perubahan vertikal bertanda dan penyebut perubahan horizontal bertanda, bukan selalu panjang positif kaki segitiga. Untuk $P=(-2,1),Q=(4,-2)$, $m=(-2-1)/(4+2)=-1/2$; $y-1=-\frac12(x+2)$, jadi $y=-x/2$. Dengan satu titik $P$ dan kemiringan $m$ diberikan, bentuk titik-kemiringan $y-y_1=m(x-x_1)$; penyebut tidak diperlukan. Jika menulis $(y-y_1)/(x-x_1)=m$, bentuk ini hanya berlaku untuk $x\ne x_1$; jangan membuang titik $P$ dari garis aslinya. Bentuk dua titik tanpa pembagian
-$$(x_2-x_1)(y-y_1)=(y_2-y_1)(x-x_1)$$
+
+```math
+(x_2-x_1)(y-y_1)=(y_2-y_1)(x-x_1)
+```
+
 meliputi kasus vertikal juga. Bila $x_1=x_2$ tetapi $y_1\ne y_2$, hasil $x=x_1$, kemiringan tidak terdefinisi (bukan nol atau bilangan tak terhingga). Jika kedua titik sama, informasi tidak cukup untuk memutuskan satu garis.
 
-Contoh irasional: $P=(\sqrt2,1),Q=(\sqrt2,5)$ membentuk garis vertikal $x=\sqrt2$. $P=(0,-2),Q=(\sqrt3,4)$ membentuk $m=6/\sqrt3=2\sqrt3$, $y=2\sqrt3 x-2$. Untuk $P=(\pi,2),Q=(1,5)$ bentuk $y-2=3(x-\pi)/(1-\pi)$ sah, karena $\pi\ne1$. Mengganti \(\pi\) dengan desimal di tengah proses menghasilkan garis pendekatan lain.
+Contoh irasional: $P=(\sqrt2,1),Q=(\sqrt2,5)$ membentuk garis vertikal $x=\sqrt2$. $P=(0,-2),Q=(\sqrt3,4)$ membentuk $m=6/\sqrt3=2\sqrt3$, $y=2\sqrt3 x-2$. Untuk $P=(\pi,2),Q=(1,5)$ bentuk $y-2=3(x-\pi)/(1-\pi)$ sah, karena $\pi\ne1$. Mengganti $\pi$ dengan desimal di tengah proses menghasilkan garis pendekatan lain.
 
 Bentuk umum $Ax+By=C$ dengan $A,B$ tidak keduanya nol. Jika $B\ne0$, dapatkan $m=-A/B,b=C/B$; jika $B=0,A\ne0$, vertikal $x=C/A$. Bila A=B=0, $C=0$ menghasilkan seluruh bidang dan $C\ne0$ himpunan kosong, bukan garis. 
 
@@ -78,7 +90,11 @@ Dua arah bukan nol $D,E$ sama arah iff $E=cD,c>0$; berlawanan iff $c<0$. Untuk v
 ### 4.1 Citra ruas dan sinar
 
 Untuk translasi $T(X)=X+B$:
-$$T(P+tD)=P+B+tD.$$
+
+```math
+T(P+tD)=P+B+tD.
+```
+
 Jadi citra ruas adalah ruas antara $T(P)$ dan $T(Q)$; parameter tetap $[0,1]$. Citra sinar berawal di $T(P)$, arah D, parameter $\ge0$. Citra garis juga garis untuk semua real. Untuk refleksi origin $F(x,y)=(-x,-y)$, refleksi sumbu x $F(x,y)=(x,-y)$, refleksi sumbu y $F(x,y)=(-x,y)$, dan dilatasi $F(X)=rX$ ($r>0$), tiap aturan komponen memenuhi $F(P+tD)=F(P)+tF(D)$. Karena $D\ne0$, semuanya mempertahankan arah baru bukan nol. Interval parameter tidak diganti, sehingga masing-masing dari empat jenis transformasi membawa ruas, sinar dan garis ke tipe yang sama. Bersama translasi, ini membuktikan seluruh sepuluh kasus ruas/sinar, plus lima kasus garis. Bukti dua arah: setiap titik citra mempunyai parameter dari domain semula, dan setiap parameter di domain menghasilkan titik semula yang memiliki citra tersebut. Ini tidak menyatakan dilatasi mempertahankan panjang; hanya tipe himpunan.
 
 Di ruang tiga dimensi, semua operasi dilakukan pada tiga komponen, misal P=(1,−2,5), Q=(7,4,−1), D=(6,6,−6). Titik sepertiga $(3,0,3)$, tengah $(4,1,2)$, dua pertiga $(5,2,1)$. Bukti pertukaran parameter dan kelipatan positif sama persis; arah tiga komponen nol tetap tidak sah. Di visualisasi fisika, vektor terletak di titik dapat mewakili gaya dengan besar dan arah, dan resultan ideal adalah penjumlahan vektor gaya. Jangan menyimpulkan bahwa kecepatan langsung menunjuk resultan gaya: dalam model Newtonian resultan menentukan percepatan (pembagian massa), sedangkan kecepatan juga tergantung keadaan awal. Ini memperbaiki ambiguitas uraian fisik R1, bukan fakta yang diturunkan dari aljabar koordinat.
@@ -586,7 +602,7 @@ Kerjakan dengan kertas kisi berunit sama, dan gunakan bentuk eksak kecuali dimin
 
 8. $x=2$; vertikal.
 
-9. $y-(-2)=\frac{1}{4}(x-(-1))$; slope \frac{1}{4}.
+9. $y-(-2)=\frac{1}{4}(x-(-1))$; slope $\frac{1}{4}$.
 
 10. x=-7 atau -1
 

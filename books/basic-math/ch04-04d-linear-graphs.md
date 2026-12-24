@@ -4,138 +4,138 @@
 
 ## 1. Dari persamaan menuju garis
 
-Misalkan sebuah kartu memiliki dua tempat kosong, untuk bilangan \(x\) dan \(y\). Aturannya \(2x+y=4\). Bila kita isi \(x=1\), maka \(2+y=4\), sehingga \(y=2\). Kartu \((1,2)\) lulus. Kartu \((1,3)\) gagal karena \(2+3=5\). Kini pindah ke bidang: setiap kartu adalah satu titik. **Grafik** persamaan adalah semua titik yang lulus, dan hanya titik yang lulus.
+Misalkan sebuah kartu memiliki dua tempat kosong, untuk bilangan $x$ dan $y$. Aturannya $2x+y=4$. Bila kita isi $x=1$, maka $2+y=4$, sehingga $y=2$. Kartu $(1,2)$ lulus. Kartu $(1,3)$ gagal karena $2+3=5$. Kini pindah ke bidang: setiap kartu adalah satu titik. **Grafik** persamaan adalah semua titik yang lulus, dan hanya titik yang lulus.
 
-| \(x\) | \(y=4-2x\) | titik |
+| $x$ | $y=4-2x$ | titik |
 |---:|---:|---|
-| -1 | 6 | \((-1,6)\) |
-| 0 | 4 | \((0,4)\) |
-| 1 | 2 | \((1,2)\) |
-| 2 | 0 | \((2,0)\) |
-| 3 | -2 | \((3,-2)\) |
-| 4 | -4 | \((4,-4)\) |
+| -1 | 6 | $(-1,6)$ |
+| 0 | 4 | $(0,4)$ |
+| 1 | 2 | $(1,2)$ |
+| 2 | 0 | $(2,0)$ |
+| 3 | -2 | $(3,-2)$ |
+| 4 | -4 | $(4,-4)$ |
 
-Menggambar enam titik membantu melihat pola. Namun keenam titik bukan seluruh solusi: \((1/2,3)\) juga lulus, demikian pula tak terhingga banyak yang lain. Kita menggambar garis kontinu untuk mewakili himpunan real itu, bukan karena enam titik sudah membuktikan bahwa seluruh titik lain terletak di sana.
+Menggambar enam titik membantu melihat pola. Namun keenam titik bukan seluruh solusi: $(1/2,3)$ juga lulus, demikian pula tak terhingga banyak yang lain. Kita menggambar garis kontinu untuk mewakili himpunan real itu, bukan karena enam titik sudah membuktikan bahwa seluruh titik lain terletak di sana.
 
 **Etimologi.** *Linear* berasal dari Latin *linearis* (berkenaan dengan garis), dari *linea*, garis. *Grafik* berakar pada Yunani *graphein*, menulis atau menggambar. *Koefisien* berkaitan dengan Latin *co-* (bersama) dan *efficere* (menghasilkan): bilangan yang mengalikan peubah. Istilah *general form*, bentuk umum, berarti satu pola penulisan yang menaungi banyak persamaan, bukan bentuk yang selalu paling praktis dihitung.
 
-**Epistemologi.** Menebak pola dari titik adalah pengamatan, sedangkan menyatakan semua solusi berada pada garis membutuhkan alasan umum. Kita memakai fakta geometri bahwa satu garis lurus melalui \(P_0\) dengan arah tetap tak nol dapat ditulis sebagai semua \(P_0+t v\), \(t\in\mathbb R\); geometri mendalam menyusul di Bagian C.
+**Epistemologi.** Menebak pola dari titik adalah pengamatan, sedangkan menyatakan semua solusi berada pada garis membutuhkan alasan umum. Kita memakai fakta geometri bahwa satu garis lurus melalui $P_0$ dengan arah tetap tak nol dapat ditulis sebagai semua $P_0+t v$, $t\in\mathbb R$; geometri mendalam menyusul di Bagian C.
 
 ## 2. Bentuk umum dan pembuktian dua arah
 
 Bentuk umum persamaan linear dua peubah ialah
 
-\[
+```math
 Ax+By=C,\qquad A,B,C\in\mathbb R,\quad (A,B)\ne(0,0).
-\]
+```
 
-Jika \(B\ne0\), pilih titik \(P_0=(0,C/B)\). Jika \(B=0\), tentu \(A\ne0\); pilih \(P_0=(C/A,0)\). Kedua konstruksi memenuhi persamaan. Tulis \(P_0=(x_0,y_0)\). Sekarang ambil setiap real \(t\) dan bentuk titik
+Jika $B\ne0$, pilih titik $P_0=(0,C/B)$. Jika $B=0$, tentu $A\ne0$; pilih $P_0=(C/A,0)$. Kedua konstruksi memenuhi persamaan. Tulis $P_0=(x_0,y_0)$. Sekarang ambil setiap real $t$ dan bentuk titik
 
-\[
+```math
 P(t)=(x_0+Bt,y_0-At).
-\]
+```
 
 Substitusi memberi
 
-\[
+```math
 A(x_0+Bt)+B(y_0-At)=Ax_0+By_0+ABt-BAt=C.
-\]
+```
 
-Jadi setiap titik pada garis dengan arah \((B,-A)\) lulus. Arah itu tak nol. Sebaliknya, jika \(P=(x,y)\) lulus, kurangkan persamaan titik dasar dari persamaannya:
+Jadi setiap titik pada garis dengan arah $(B,-A)$ lulus. Arah itu tak nol. Sebaliknya, jika $P=(x,y)$ lulus, kurangkan persamaan titik dasar dari persamaannya:
 
-\[
+```math
 A(x-x_0)+B(y-y_0)=0.
-\]
+```
 
-Apabila \(B\ne0\), pilih \(t=(x-x_0)/B\). Selisih ordinat harus \(-At\), sehingga \(P=P(t)\). Apabila \(B=0\), selisih absis nol karena \(A\ne0\); pilih \(t=-(y-y_0)/A\). Lagi-lagi \(P=P(t)\). Kedua arah terbukti: solusi → titik garis dan titik garis → solusi.
+Apabila $B\ne0$, pilih $t=(x-x_0)/B$. Selisih ordinat harus $-At$, sehingga $P=P(t)$. Apabila $B=0$, selisih absis nol karena $A\ne0$; pilih $t=-(y-y_0)/A$. Lagi-lagi $P=P(t)$. Kedua arah terbukti: solusi → titik garis dan titik garis → solusi.
 
-Apa yang terjadi jika \(A=B=0\)? Bila \(C=0\), semua pasangan memenuhi \(0=0\); grafiknya seluruh bidang. Bila \(C\ne0\), tidak ada titik yang memenuhi. Kedua benda itu bukan garis. Itulah alasan syarat bentuk umum penting.
+Apa yang terjadi jika $A=B=0$? Bila $C=0$, semua pasangan memenuhi $0=0$; grafiknya seluruh bidang. Bila $C\ne0$, tidak ada titik yang memenuhi. Kedua benda itu bukan garis. Itulah alasan syarat bentuk umum penting.
 
-Menulis \(3(x-2y)=9\) sebagai \(3x-6y=9\) atau membaginya menjadi \(x-2y=3\) tidak mengubah himpunan selama operasi dapat dibalik. Demikian juga \(3y-2x+7=0\) menjadi \(-2x+3y=-7\). Perhatikan tanda konstanta ketika pindah ruas.
+Menulis $3(x-2y)=9$ sebagai $3x-6y=9$ atau membaginya menjadi $x-2y=3$ tidak mengubah himpunan selama operasi dapat dibalik. Demikian juga $3y-2x+7=0$ menjadi $-2x+3y=-7$. Perhatikan tanda konstanta ketika pindah ruas.
 
 ## 3. Intersep dan cara menggambar dengan dua titik
 
-*Intersep* (Inggris *intercept*, dari Latin *intercipere*, memotong atau menyela) adalah titik tempat grafik bertemu sumbu. Intersep-\(x\) berbentuk \((p,0)\), sebab ordinat setiap titik sumbu-\(x\) adalah nol. Intersep-\(y\) berbentuk \((0,q)\).
+*Intersep* (Inggris *intercept*, dari Latin *intercipere*, memotong atau menyela) adalah titik tempat grafik bertemu sumbu. Intersep-$x$ berbentuk $(p,0)$, sebab ordinat setiap titik sumbu-$x$ adalah nol. Intersep-$y$ berbentuk $(0,q)$.
 
-Untuk \(Ax+By=C\), ketika \(A,B\ne0\):
+Untuk $Ax+By=C$, ketika $A,B\ne0$:
 
-\[
+```math
 p=C/A,\qquad q=C/B.
-\]
+```
 
-Rumus itu bukan tebakan. Pada sumbu-\(x\), tetapkan \(y=0\); persamaan menyusut menjadi \(Ax=C\). Pada sumbu-\(y\), tetapkan \(x=0\); persamaan menyusut menjadi \(By=C\). Bila \(C\ne0\), kedua titik berbeda dan menentukan garis.
+Rumus itu bukan tebakan. Pada sumbu-$x$, tetapkan $y=0$; persamaan menyusut menjadi $Ax=C$. Pada sumbu-$y$, tetapkan $x=0$; persamaan menyusut menjadi $By=C$. Bila $C\ne0$, kedua titik berbeda dan menentukan garis.
 
-**Contoh A.** Gambar \(-3x+2y=5\).
+**Contoh A.** Gambar $-3x+2y=5$.
 
-1. Tetapkan \(y=0\): \(-3x=5\), maka \(x=-5/3\).
-2. Tetapkan \(x=0\): \(2y=5\), maka \(y=5/2\).
-3. Plot \((-5/3,0)\) dan \((0,5/2)\). Garis melewati keduanya.
-4. Cek tambahan \(x=1\): \(-3+2y=5\), sehingga \(y=4\). Titik \((1,4)\) harus berada pada garis.
+1. Tetapkan $y=0$: $-3x=5$, maka $x=-5/3$.
+2. Tetapkan $x=0$: $2y=5$, maka $y=5/2$.
+3. Plot $(-5/3,0)$ dan $(0,5/2)$. Garis melewati keduanya.
+4. Cek tambahan $x=1$: $-3+2y=5$, sehingga $y=4$. Titik $(1,4)$ harus berada pada garis.
 
-**Contoh B.** \(5x-4y=10\). Intersep \((2,0)\) dan \((0,-5/2)\). Cek \(x=-2\) memberi \(-10-4y=10\Rightarrow y=-5\). Jangan menaruh titik potong negatif pada sisi kanan atau atas.
+**Contoh B.** $5x-4y=10$. Intersep $(2,0)$ dan $(0,-5/2)$. Cek $x=-2$ memberi $-10-4y=10\Rightarrow y=-5$. Jangan menaruh titik potong negatif pada sisi kanan atau atas.
 
-**Metode intersep gagal menyediakan dua titik berbeda** bila \(C=0\) dan \(A,B\ne0\). Contoh \(2x+3y=0\) memiliki kedua intersep \((0,0)\). Banyak garis melalui titik asal; untuk membedakannya kita perlu titik lain.
+**Metode intersep gagal menyediakan dua titik berbeda** bila $C=0$ dan $A,B\ne0$. Contoh $2x+3y=0$ memiliki kedua intersep $(0,0)$. Banyak garis melalui titik asal; untuk membedakannya kita perlu titik lain.
 
 ## 4. Tabel titik: bebas, tetapi pilih secara cerdas
 
-Untuk \(4x+3y=7\), selesaikan terhadap \(y\):
+Untuk $4x+3y=7$, selesaikan terhadap $y$:
 
-\[
+```math
 y=\frac{7-4x}{3}.
-\]
+```
 
-Kita dapat memilih \(x\) sembarang, misalnya \(0,1,2\). Diperoleh \(7/3,1,-1/3\). Tetapi jika ingin tiga titik berkoordinat bulat, pilih \(x=-2,1,4\): pembilang berturut-turut 15,3,-9 dan ordinat 5,1,-3. Dua titik cukup untuk menentukan garis; titik ketiga memeriksa kesalahan aritmetika atau plotting.
+Kita dapat memilih $x$ sembarang, misalnya $0,1,2$. Diperoleh $7/3,1,-1/3$. Tetapi jika ingin tiga titik berkoordinat bulat, pilih $x=-2,1,4$: pembilang berturut-turut 15,3,-9 dan ordinat 5,1,-3. Dua titik cukup untuk menentukan garis; titik ketiga memeriksa kesalahan aritmetika atau plotting.
 
-Jangan mengira pecahan dilarang. Untuk \(x+4y=9\), pilih \(x=-1,2,5\), sehingga \(y=5/2,7/4,1\). \(7/4=1+3/4\) adalah bilangan campuran \(1\frac34\); titik yang sama dapat ditulis dalam dua bentuk. Skala harus konsisten. Jangan membulatkan \(7/4\) menjadi 2 jika kertas memberi ruang untuk pecahan.
+Jangan mengira pecahan dilarang. Untuk $x+4y=9$, pilih $x=-1,2,5$, sehingga $y=5/2,7/4,1$. $7/4=1+3/4$ adalah bilangan campuran $1\frac34$; titik yang sama dapat ditulis dalam dua bentuk. Skala harus konsisten. Jangan membulatkan $7/4$ menjadi 2 jika kertas memberi ruang untuk pecahan.
 
-Garis \(2x+3y=0\) misalnya dapat digambar lewat \((0,0)\) dan \((3,-2)\); \((-3,2)\) menjadi pemeriksaan. Garis tidak berhenti pada titik yang kita pilih: perpanjang sesuai jendela grafik dengan tanda panah bila diperlukan.
+Garis $2x+3y=0$ misalnya dapat digambar lewat $(0,0)$ dan $(3,-2)$; $(-3,2)$ menjadi pemeriksaan. Garis tidak berhenti pada titik yang kita pilih: perpanjang sesuai jendela grafik dengan tanda panah bila diperlukan.
 
 ## 5. Garis mendatar, tegak, miring, dan yang berimpit dengan sumbu
 
-Jika \(A=0\) dan \(B\ne0\), \(By=C\) menjadi \(y=C/B\). Nilai \(x\) bebas, sehingga tinggi selalu sama. Semua titik ada pada garis **horizontal** (mendatar). Contoh \(-2y=6\) memberi \(y=-3\), dan \((-2,-3),(0,-3),(4,-3)\) lulus. Jika \(C=0\) garisnya tepat sumbu-\(x\), bukan garis yang tidak memiliki intersep-\(x\).
+Jika $A=0$ dan $B\ne0$, $By=C$ menjadi $y=C/B$. Nilai $x$ bebas, sehingga tinggi selalu sama. Semua titik ada pada garis **horizontal** (mendatar). Contoh $-2y=6$ memberi $y=-3$, dan $(-2,-3),(0,-3),(4,-3)$ lulus. Jika $C=0$ garisnya tepat sumbu-$x$, bukan garis yang tidak memiliki intersep-$x$.
 
-Jika \(B=0\) dan \(A\ne0\), \(x=C/A\). Nilai \(y\) bebas, sehingga posisi kiri-kanan tetap. Garis **vertikal**. Contoh \(5x=10\) memberi \(x=2\), dan \((2,-3),(2,0),(2,3)\) lulus. Jika \(C=0\) garisnya tepat sumbu-\(y\).
+Jika $B=0$ dan $A\ne0$, $x=C/A$. Nilai $y$ bebas, sehingga posisi kiri-kanan tetap. Garis **vertikal**. Contoh $5x=10$ memberi $x=2$, dan $(2,-3),(2,0),(2,3)$ lulus. Jika $C=0$ garisnya tepat sumbu-$y$.
 
 *Horizontal* terkait *horizon* (Yunani *horizōn*, pembatas pandangan); *vertikal* terkait Latin *vertex*, titik tertinggi atau arah tegak. Kata ini menjelaskan orientasi gambar, bukan nama peubah.
 
-| Bentuk | Orientasi | Pertemuan sumbu-\(x\) | Pertemuan sumbu-\(y\) |
+| Bentuk | Orientasi | Pertemuan sumbu-$x$ | Pertemuan sumbu-$y$ |
 |---|---|---|---|
-| \(A,B,C\ne0\) | miring | satu | satu berbeda |
-| \(A,B\ne0,C=0\) | miring | asal | asal |
-| \(y=k\ne0\) | mendatar | tidak ada | \((0,k)\) |
-| \(x=k\ne0\) | tegak | \((k,0)\) | tidak ada |
-| \(y=0\) | mendatar | seluruh sumbu-\(x\) | asal |
-| \(x=0\) | tegak | asal | seluruh sumbu-\(y\) |
+| $A,B,C\ne0$ | miring | satu | satu berbeda |
+| $A,B\ne0,C=0$ | miring | asal | asal |
+| $y=k\ne0$ | mendatar | tidak ada | $(0,k)$ |
+| $x=k\ne0$ | tegak | $(k,0)$ | tidak ada |
+| $y=0$ | mendatar | seluruh sumbu-$x$ | asal |
+| $x=0$ | tegak | asal | seluruh sumbu-$y$ |
 
 ![Empat grafik garis yang berbeda dengan intersep dan titik cek.](assets/linear-graphs.svg)
 
-Gambar adalah ilustrasi dari persamaan di atas dan contoh di bawah. Sumbu horizontal selalu mewakili \(x\); fakta bahwa bentuk \(x=2\) menghasilkan garis vertikal sering terasa aneh. Coba baca persamaan sebagai aturan: semua titik harus berada dua satuan kanan dari sumbu-\(y\), tetapi boleh naik atau turun bebas.
+Gambar adalah ilustrasi dari persamaan di atas dan contoh di bawah. Sumbu horizontal selalu mewakili $x$; fakta bahwa bentuk $x=2$ menghasilkan garis vertikal sering terasa aneh. Coba baca persamaan sebagai aturan: semua titik harus berada dua satuan kanan dari sumbu-$y$, tetapi boleh naik atau turun bebas.
 
-Himpunan seluruh \((a,a)\), \(a\in\mathbb R\), ialah garis \(y=x\): setiap pasangan memiliki koordinat sama, dan setiap titik dengan \(y=x\) dapat ditulis \((x,x)\). Ini contoh membangun grafik dari deskripsi himpunan, bukan dari persamaan yang langsung diberikan.
+Himpunan seluruh $(a,a)$, $a\in\mathbb R$, ialah garis $y=x$: setiap pasangan memiliki koordinat sama, dan setiap titik dengan $y=x$ dapat ditulis $(x,x)$. Ini contoh membangun grafik dari deskripsi himpunan, bukan dari persamaan yang langsung diberikan.
 
 ## 6. Desimal, kalkulator dan pemilihan jendela
 
-Misalkan \(2.40x-3.60y=7.20\). Desimal berhingga ini persis pecahan, bukan otomatis pendekatan. Kalikan seluruh persamaan dengan 100 dan bagi 120: kita memperoleh \(2x-3y=6\). Intersep \((3,0),(0,-2)\).
+Misalkan $2.40x-3.60y=7.20$. Desimal berhingga ini persis pecahan, bukan otomatis pendekatan. Kalikan seluruh persamaan dengan 100 dan bagi 120: kita memperoleh $2x-3y=6$. Intersep $(3,0),(0,-2)$.
 
-Untuk \(4.37x+2.18y=8.61\), intersep eksaknya
+Untuk $4.37x+2.18y=8.61$, intersep eksaknya
 
-\[
+```math
 (861/437,0),\qquad(0,861/218).
-\]
+```
 
-Kalkulator membantu memperoleh \(861/437\approx1.97\) dan \(861/218\approx3.95\), dengan pembulatan perseratus. Gunakan nilai eksak dalam pemeriksaan dan beri simbol \(\approx\) pada nilai pendekatan. Jangan menganggap titik \((1.97,0)\) lulus persis: nilai kiri \(4.37(1.97)=8.6089\), bukan 8.61.
+Kalkulator membantu memperoleh $861/437\approx1.97$ dan $861/218\approx3.95$, dengan pembulatan perseratus. Gunakan nilai eksak dalam pemeriksaan dan beri simbol $\approx$ pada nilai pendekatan. Jangan menganggap titik $(1.97,0)$ lulus persis: nilai kiri $4.37(1.97)=8.6089$, bukan 8.61.
 
-Contoh koefisien lebih besar \(438.25x-721.50y=1931.75\) memberi intersep \(x=193175/43825=7727/1753\approx4.41\), \(y=-193175/72150=-7727/2886\approx-2.68\). Koefisien besar tidak otomatis memerlukan kertas berskala ratusan; lihat kisaran koordinat yang dihasilkan dulu. Jika dua intersep berdekatan, perbesar tampilan atau pilih titik lain. Dalam analisis eksak, titik-titik dari persamaan yang sama harus lulus substitusi; pada grafik fisik ada toleransi visual.
+Contoh koefisien lebih besar $438.25x-721.50y=1931.75$ memberi intersep $x=193175/43825=7727/1753\approx4.41$, $y=-193175/72150=-7727/2886\approx-2.68$. Koefisien besar tidak otomatis memerlukan kertas berskala ratusan; lihat kisaran koordinat yang dihasilkan dulu. Jika dua intersep berdekatan, perbesar tampilan atau pilih titik lain. Dalam analisis eksak, titik-titik dari persamaan yang sama harus lulus substitusi; pada grafik fisik ada toleransi visual.
 
 ## 7. Lima review dan kesalahan yang patut dihindari
 
-- Komutatif penjumlahan: \(8+t=t+8\), urutan operand boleh ditukar; pengurangan tidak memenuhi aturan itu.
-- Mutlak: \(|-7|=7\) karena jarak dari -7 ke nol adalah 7, bukan karena setiap tanda minus boleh dihapus.
-- Produk binomial: \((2x-5)(x+3)=2x^2+x-15\). Distribusikan empat produk.
-- Persamaan bertingkat: \(2[4(x-1)+x]-12=0\Rightarrow10x-20=0\Rightarrow x=2\). Semua operasi dibalik atau dicek.
-- Kuadran: \((-2,5)\) ada di II; titik \((0,5)\) berada pada sumbu, bukan pada kuadran.
+- Komutatif penjumlahan: $8+t=t+8$, urutan operand boleh ditukar; pengurangan tidak memenuhi aturan itu.
+- Mutlak: $|-7|=7$ karena jarak dari -7 ke nol adalah 7, bukan karena setiap tanda minus boleh dihapus.
+- Produk binomial: $(2x-5)(x+3)=2x^2+x-15$. Distribusikan empat produk.
+- Persamaan bertingkat: $2[4(x-1)+x]-12=0\Rightarrow10x-20=0\Rightarrow x=2$. Semua operasi dibalik atau dicek.
+- Kuadran: $(-2,5)$ ada di II; titik $(0,5)$ berada pada sumbu, bukan pada kuadran.
 
-Kesalahan utama: menggunakan dua titik yang sama, membalik peran \(x=0\) dan \(y=0\), menarik garis dari data yang tidak semuanya memenuhi, melupakan kasus koefisien nol, dan menyamakan persamaan garis dengan segmen berujung dua titik. Bila domain dibatasi oleh konteks, grafik dapat benar-benar berupa segmen; dalam bab ini persamaan tak dibatasi, sehingga seluruh garis di bidang real.
+Kesalahan utama: menggunakan dua titik yang sama, membalik peran $x=0$ dan $y=0$, menarik garis dari data yang tidak semuanya memenuhi, melupakan kasus koefisien nol, dan menyamakan persamaan garis dengan segmen berujung dua titik. Bila domain dibatasi oleh konteks, grafik dapat benar-benar berupa segmen; dalam bab ini persamaan tak dibatasi, sehingga seluruh garis di bidang real.
 
 ## 8. Latihan bertingkat (84 soal)
 

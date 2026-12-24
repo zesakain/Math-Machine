@@ -10,10 +10,10 @@ Bayangkan dua pita dengan panjang masing-masing $\sqrt{13}$ meter. Panjang bersa
 
 Sebuah *suku* adalah bagian yang dihubungkan dengan penjumlahan; koefisien ialah faktor yang mengalikan bentuk yang sedang dibicarakan. Dalam $7\sqrt{13}$, 7 koefisien, 13 radikan. Koefisien bisa berupa bentuk aljabar, misalnya $u^2$. Dengan distributivitas,
 
-$$
+```math
 a\sqrt d+b\sqrt d=(a+b)\sqrt d,\qquad
 a\sqrt d-b\sqrt d=(a-b)\sqrt d
-$$
+```
 
 untuk $d\ge0$. Hukum ini bukan hukum khusus akar. Ganti $\sqrt d$ dengan huruf $t$; yang terjadi hanyalah $at+bt=(a+b)t$. Kembali ganti huruf $t$ dengan akarnya.
 
@@ -31,31 +31,31 @@ Tulis faktor kuadrat sempurna di dalam radikan. Dengan radikan nonnegatif dan fa
 
 Contoh:
 
-$$
+```math
 \begin{aligned}
 3\sqrt{63}-2\sqrt{28}+\sqrt{175}
 &=3(3\sqrt7)-2(2\sqrt7)+5\sqrt7\\
 &=(9-4+5)\sqrt7=10\sqrt7.
 \end{aligned}
-$$
+```
 
 Jika $\sqrt{63}$ langsung ditandai tidak sejenis dengan $\sqrt{28}$, peluang pengumpulan tertutup. Kedua radikan ternyata memuat faktor bebas kuadrat 7 yang sama.
 
 Untuk $t\ge0$, $\sqrt{18t^3}=3t\sqrt{2t}$. Jadi
 
-$$
+```math
 5\sqrt{18t^3}+2t\sqrt{8t}
 =15t\sqrt{2t}+4t\sqrt{2t}=19t\sqrt{2t}.
-$$
+```
 
 Di sini $t^3\ge0$ memaksa $t\ge0$. Bila suatu peubah berdiri hanya pada pangkat genap, jangan menambahkan pembatas yang tidak perlu: $\sqrt{20s^2}=2|s|\sqrt5$ untuk semua real $s$. Sehingga $\sqrt{45s^2}-\sqrt{20s^2}=|s|\sqrt5$. Bila $s<0$, mengganti $|s|$ dengan $s$ akan memberi tanda salah.
 
 Contoh polinomial koefisien, $v\ge0$:
 
-$$
+```math
 4u^2\sqrt{75v}-3u\sqrt{12v}+u\sqrt{3v}
 =(20u^2-5u)\sqrt{3v}=5u(4u-1)\sqrt{3v}.
-$$
+```
 
 Bentuk penjumlahan maupun bentuk faktor benar; pilih sesuai tujuan. Bila mencari kapan ekspresi nol, bentuk faktor lebih berguna. Untuk mengevaluasi pada $u=2$, bentuk koefisien tunggal lebih mudah. Nilai mutlak tetap diperlukan untuk akar pangkat genap yang tidak dibatasi tanda.
 
@@ -71,30 +71,30 @@ Cara kerja yang dapat digunakan tanpa menebak:
 
 Pada Bab 3.1 kita telah membuktikan $a(b+c)=ab+ac$. Akar real adalah bilangan, sehingga distribusi berlaku juga padanya. Satu faktor mesti mengalikan **semua** suku dalam kelompok.
 
-$$
+```math
 \sqrt{11}(2\sqrt{22}-5)
 =2\sqrt{242}-5\sqrt{11}
 =22\sqrt2-5\sqrt{11}.
-$$
+```
 
 Untuk dua binomial, tulis empat kontribusi, termasuk tanda:
 
-$$
+```math
 (\sqrt3+2\sqrt5)(\sqrt7-\sqrt{12})
 =\sqrt{21}-6+2\sqrt{35}-4\sqrt{15}.
-$$
+```
 
 Perhatikan langkah: $\sqrt3\sqrt{12}=\sqrt{36}=6$, dan $2\sqrt5\sqrt{12}=2\sqrt{60}=4\sqrt{15}$. Tidak semua empat hasil dapat digabungkan.
 
 Contoh lain dengan dua basis sama:
 
-$$
+```math
 \begin{aligned}
 (3\sqrt2-4\sqrt7)(5\sqrt2+2\sqrt7)
 &=30+6\sqrt{14}-20\sqrt{14}-56\\
 &=-26-14\sqrt{14}.
 \end{aligned}
-$$
+```
 
 Diagram matriks berikut memeriksa empat kontribusi:
 
@@ -109,18 +109,18 @@ Dengan menjumlah semua sel, kita memperoleh hasil sama. Setiap sel punya alasan:
 
 Identitas $(A+B)^2=A^2+2AB+B^2$ berlaku untuk real $A,B$. Untuk selisih, $(A-B)^2=A^2-2AB+B^2$. Contoh:
 
-$$
+```math
 (4-\sqrt{19})^2=16-8\sqrt{19}+19=35-8\sqrt{19}.
-$$
+```
 
 Untuk $x\ge0$, $(3x+\sqrt{7x})^2=9x^2+6x\sqrt{7x}+7x$. Suku tengah menyimpan interaksi kedua bagian; tidak boleh dihapus.
 
 Berbeda dengan kuadrat, pasangan konjugat mempunyai tanda tengah berlawanan:
 
-$$
+```math
 (3\sqrt{10}+2\sqrt7)(3\sqrt{10}-2\sqrt7)
 =90-28=62.
-$$
+```
 
 Bila $x,y\ge0$, $(\sqrt{3x}+\sqrt{2y})(\sqrt{3x}-\sqrt{2y})=3x-2y$. Nilainya dapat positif, negatif atau nol. Konjugat bukan jaminan hasil positif; ia hanya menghilangkan suku silang dari identitas selisih kuadrat.
 
@@ -128,33 +128,33 @@ Bila $x,y\ge0$, $(\sqrt{3x}+\sqrt{2y})(\sqrt{3x}-\sqrt{2y})=3x-2y$. Nilainya dap
 
 Untuk membagi, ingat bab sebelumnya: mengalikan pecahan dengan $C/C$ sah hanya bila $C\ne0$. Dalam contoh angka berikut, $3-\sqrt2\ne0$, karena kuadrat keduanya 9 dan 2 berbeda.
 
-$$
+```math
 \frac{2+\sqrt7}{3-\sqrt2}
 =\frac{(2+\sqrt7)(3+\sqrt2)}{9-2}
 =\frac{6+2\sqrt2+3\sqrt7+\sqrt{14}}7.
-$$
+```
 
 Meskipun penyebut hilang radikalnya, pembilang justru mungkin punya lebih banyak jenis radikal. Ini bukan kesalahan. Rasionalisasi penyebut berarti memperoleh penyebut tanpa akar pada bentuk, bukan mengubah nilai ekspresi menjadi bilangan rasional.
 
 Kasus radikan sama:
 
-$$
+```math
 \frac{4-\sqrt{11}}{5+\sqrt{11}}
 =\frac{(4-\sqrt{11})(5-\sqrt{11})}{14}
 =\frac{31-9\sqrt{11}}{14}.
-$$
+```
 
 Kasus pembilang monomial: $\sqrt6/(\sqrt{10}-\sqrt3)=(\sqrt{60}+\sqrt{18})/7=(2\sqrt{15}+3\sqrt2)/7$.
 
 Kasus penyebut sum dengan konjugat nol:
 
-$$
+```math
 \frac{1}{4+\sqrt{x}}=
 \begin{cases}
 \dfrac{4-\sqrt{x}}{16-x},&x\ge0,\ x\ne16,\\[4pt]
 \dfrac18,&x=16.
 \end{cases}
-$$
+```
 
 Pecahan asli sah untuk semua $x\ge0$. Pecahan hasil rasionalisasi tidak sah saat $x=16$. Sebab pada titik itu faktor pengali $4-\sqrt{x}=0$. Satu formula tidak harus mencakup seluruh domain asal bila kita menyediakan cabang yang hilang. Untuk penyebut selisih, misalnya $4-\sqrt x$, titik $x=16$ sejak awal dilarang. Jangan memberi nilai pada titik yang awalnya tidak terdefinisi.
 
@@ -162,9 +162,9 @@ Pecahan asli sah untuk semua $x\ge0$. Pecahan hasil rasionalisasi tidak sah saat
 
 Ambil bilangan rasional $a,b,c,e$, integer positif $d$. Dengan $(\sqrt d)^2=d$,
 
-$$
+```math
 (a+b\sqrt d)(c+e\sqrt d)=ac+dbe+(ae+bc)\sqrt d.
-$$
+```
 
 Jadi bentuk ini tertutup terhadap penjumlahan, pengurangan, dan perkalian. *Tertutup* berarti setelah melakukan operasi yang disebut, hasil tetap dapat ditulis dalam keluarga bentuk yang sama, bukan berarti semua bilangan real berada dalam keluarga tersebut.
 
@@ -176,17 +176,17 @@ Konsekuensi keunikan: jika $a+b\sqrt d=c+e\sqrt d$, maka $a-c=(e-b)\sqrt d$. Jik
 
 Invers suatu bentuk nonnol adalah bilangan yang bila dikalikan menghasilkan 1. Tulis
 
-$$
+```math
 \frac1{a+b\sqrt d}=\frac{a-b\sqrt d}{a^2-db^2}.
-$$
+```
 
 Mengapa penyebut kanan tidak nol saat $d$ nonsquare dan bentuk kiri nonnol? Jika $b=0$, $a\ne0$ sehingga $a^2>0$. Jika $b\ne0$ dan $a^2-db^2=0$, maka $\sqrt d=|a/b|$ rasional, bertentangan dengan bukti sebelumnya. Jadi formula memang selalu berlaku untuk elemen nonnol keluarga itu. Bila $d$ kuadrat, bentuk tersebut rasional; invers dihitung langsung jika nilai tidak nol. Jangan menggunakan formula konjugat dengan penyebut nol.
 
 Contoh:
 
-$$
+```math
 \frac1{6-2\sqrt5}=\frac{6+2\sqrt5}{36-20}=\frac{3+\sqrt5}8,
-$$
+```
 
 dan $(6-2\sqrt5)(3+\sqrt5)/8=1$.
 
@@ -198,30 +198,30 @@ Klaim $a+b\sqrt d$ dengan $b\ne0$ irasional berlaku saat $a,b$ rasional dan $d$ 
 
 R1 meminta latihan kedua arah. Untuk pembilang akar dikurangi konstanta, gunakan konjugat pembilang dan kalikan pembilang serta penyebut:
 
-$$
+```math
 \frac{\sqrt{5u+9}-3}{4}
 =\frac{5u}{4(\sqrt{5u+9}+3)},\qquad u\ge-9/5.
-$$
+```
 
 Konjugat selalu positif. Untuk pembilang sum, konjugat bisa nol:
 
-$$
+```math
 \frac{\sqrt{4u+9}+3}{2}
 =\frac{4u}{2(\sqrt{4u+9}-3)}\quad(u\ge-9/4,\ u\ne0).
-$$
+```
 
 Pada $u=0$, ekspresi asli 3; rumus kanan menjadi $0/0$. Laporkan cabang 3. Inilah alasan syarat perlu dicatat ketika rasionalisasi pembilang.
 
 Jika $h\ne0$, radikan $x+kh$ dan $x$ berbeda untuk $k\ne0$; domain keduanya tetap nonnegatif. Contoh empat varian:
 
-$$
+```math
 \begin{aligned}
 \frac{\sqrt{x+3h}-\sqrt x}{h}&=\frac3{\sqrt{x+3h}+\sqrt x},\\
 \frac{\sqrt{x-2h}-\sqrt x}{h}&=\frac{-2}{\sqrt{x-2h}+\sqrt x},\\
 \frac{\sqrt{x+4h}+\sqrt x}{h}&=\frac4{\sqrt{x+4h}-\sqrt x},\\
 \frac{\sqrt{x-5h}+\sqrt x}{h}&=\frac{-5}{\sqrt{x-5h}-\sqrt x}.
 \end{aligned}
-$$
+```
 
 Untuk tiap baris, radikan $x$ dan radikan yang digeser wajib nonnegatif; $h\ne0$ menjamin konjugat tak nol. Pada baris pertama, $(x+3h)-x=3h$ membatalkan $h$ yang diketahui nonnol. Ini bukan penghapusan sembarang. Empat bentuk ini akan berguna ketika mempelajari perubahan suatu fungsi, tetapi di sini hanya identitas aljabar.
 

@@ -4,120 +4,120 @@
 
 ## 1. Dari bentuk umum ke bentuk kemiringan–intersep
 
-Mulai dari \(Ax+By=C\), dengan \(B\ne0\). Kurangkan \(Ax\) pada kedua ruas, lalu bagi seluruh ruas dengan \(B\).
+Mulai dari $Ax+By=C$, dengan $B\ne0$. Kurangkan $Ax$ pada kedua ruas, lalu bagi seluruh ruas dengan $B$.
 
-\[
+```math
 By=C-Ax,\qquad y=-\frac{A}{B}x+\frac CB.
-\]
+```
 
-Gunakan nama baru \(m=-A/B\), \(b=C/B\), sehingga bentuknya
+Gunakan nama baru $m=-A/B$, $b=C/B$, sehingga bentuknya
 
-\[
+```math
 \boxed{y=mx+b}.
-\]
+```
 
-Di sini \(B\) adalah koefisien persamaan umum, sedangkan \(b\) adalah posisi potong sumbu-\(y\); bukan huruf untuk kuantitas yang sama. Kita menggunakan kapital untuk menghindari kerancuan notasi dalam buku sumber. Bentuk \(y=mx+b\) disebut **slope-intercept form** (bentuk kemiringan–intersep). Jika \(B=0\), langkah membagi itu ilegal; grafik vertikal tetap dalam bentuk \(x=k\).
+Di sini $B$ adalah koefisien persamaan umum, sedangkan $b$ adalah posisi potong sumbu-$y$; bukan huruf untuk kuantitas yang sama. Kita menggunakan kapital untuk menghindari kerancuan notasi dalam buku sumber. Bentuk $y=mx+b$ disebut **slope-intercept form** (bentuk kemiringan–intersep). Jika $B=0$, langkah membagi itu ilegal; grafik vertikal tetap dalam bentuk $x=k$.
 
-Contoh \(5x+4y=12\): \(4y=-5x+12\), kemudian \(y=-5x/4+3\). Jadi \(m=-5/4,b=3\). Jangan membagi satu suku saja. Contoh \(-6x-2y=10\): \(-2y=6x+10\Rightarrow y=-3x-5\). Contoh \(3x-2y=0\): \(y=3x/2+0\). Contoh \(2y=7x-3\) belum dalam bentuk yang dimaksud sampai dibagi menjadi \(y=7x/2-3/2\). \(y+2=4x\) menjadi \(y=4x-2\). \(y=0.6x-1.25\) sudah sesuai; \(m=3/5,b=-5/4\).
+Contoh $5x+4y=12$: $4y=-5x+12$, kemudian $y=-5x/4+3$. Jadi $m=-5/4,b=3$. Jangan membagi satu suku saja. Contoh $-6x-2y=10$: $-2y=6x+10\Rightarrow y=-3x-5$. Contoh $3x-2y=0$: $y=3x/2+0$. Contoh $2y=7x-3$ belum dalam bentuk yang dimaksud sampai dibagi menjadi $y=7x/2-3/2$. $y+2=4x$ menjadi $y=4x-2$. $y=0.6x-1.25$ sudah sesuai; $m=3/5,b=-5/4$.
 
-**Etimologi dan epistemologi.** *Slope* berarti kemiringan atau lereng; berkaitan dengan kata Inggris *slope* yang menunjuk keadaan miring. *Gradien*, dari Latin *gradi* (melangkah), dalam bab ini sinonim kemiringan grafik satu peubah. Huruf \(m\) adalah konvensi; asal khusus penggunaannya tidak perlu diduga-duga. *Intersep* dari Latin *intercipere*, memotong. Pengetahuan tentang kemiringan tidak berasal dari kesan visual belaka; kita mendefinisikannya sebagai rasio selisih terarah, lalu membuktikan konsistensinya untuk setiap pasangan titik pada garis yang sama.
+**Etimologi dan epistemologi.** *Slope* berarti kemiringan atau lereng; berkaitan dengan kata Inggris *slope* yang menunjuk keadaan miring. *Gradien*, dari Latin *gradi* (melangkah), dalam bab ini sinonim kemiringan grafik satu peubah. Huruf $m$ adalah konvensi; asal khusus penggunaannya tidak perlu diduga-duga. *Intersep* dari Latin *intercipere*, memotong. Pengetahuan tentang kemiringan tidak berasal dari kesan visual belaka; kita mendefinisikannya sebagai rasio selisih terarah, lalu membuktikan konsistensinya untuk setiap pasangan titik pada garis yang sama.
 
 ## 2. Makna kedua bilangan: mulai dari titik, lalu bergerak
 
-Masukkan \(x=0\) ke \(y=mx+b\). Kita memperoleh \(y=b\); jadi **titik** intersep ialah \((0,b)\), sedangkan **nilai** intersep ialah \(b\). Keduanya sering disebut intersep tetapi tipe objeknya berbeda.
+Masukkan $x=0$ ke $y=mx+b$. Kita memperoleh $y=b$; jadi **titik** intersep ialah $(0,b)$, sedangkan **nilai** intersep ialah $b$. Keduanya sering disebut intersep tetapi tipe objeknya berbeda.
 
-Pilih \(x=t\), sehingga \(y=mt+b\). Jika \(x\) dinaikkan satu satuan, \(x'=t+1\), maka
+Pilih $x=t$, sehingga $y=mt+b$. Jika $x$ dinaikkan satu satuan, $x'=t+1$, maka
 
-\[
+```math
 y'=m(t+1)+b=mt+b+m=y+m.
-\]
+```
 
-Jadi \(m\) adalah perubahan pada \(y\) untuk satu kenaikan \(x\). Untuk langkah \(h\) berapa pun, \(y(t+h)-y(t)=mh\). Jika \(m=4\), pergi satu ke kanan berarti empat ke atas. Jika \(m=-2/3\), pergi tiga ke kanan berarti dua ke bawah. \(m=0\) berarti tidak berubah, bukan tidak memiliki slope. Satuan kemiringan adalah satuan \(y\) per satuan \(x\); untuk waktu dan jarak, misalnya meter per detik. Angka sebesar 2 tidak sendiri mengatakan bahwa lereng fisik curam sampai skala dan satuannya jelas.
+Jadi $m$ adalah perubahan pada $y$ untuk satu kenaikan $x$. Untuk langkah $h$ berapa pun, $y(t+h)-y(t)=mh$. Jika $m=4$, pergi satu ke kanan berarti empat ke atas. Jika $m=-2/3$, pergi tiga ke kanan berarti dua ke bawah. $m=0$ berarti tidak berubah, bukan tidak memiliki slope. Satuan kemiringan adalah satuan $y$ per satuan $x$; untuk waktu dan jarak, misalnya meter per detik. Angka sebesar 2 tidak sendiri mengatakan bahwa lereng fisik curam sampai skala dan satuannya jelas.
 
-Bandingkan \(y=x+1\) dan \(y=4x+1\). Sesudah bergerak satu unit ke kanan dari \((0,1)\), kita mencapai \((1,2)\) dan \((1,5)\); yang kedua berubah lebih besar. Bandingkan \(m=-3\) dengan \(m=1/2\): nilai pertama lebih kecil sebagai bilangan, tetapi \(|-3|> |1/2|\), sehingga lebih curam pada skala sumbu yang sama. Tanda menunjukkan arah, magnitudo menunjukkan besarnya perubahan. Bila skala layar diubah, kemiringan matematis tidak berubah meskipun tampak lebih landai.
+Bandingkan $y=x+1$ dan $y=4x+1$. Sesudah bergerak satu unit ke kanan dari $(0,1)$, kita mencapai $(1,2)$ dan $(1,5)$; yang kedua berubah lebih besar. Bandingkan $m=-3$ dengan $m=1/2$: nilai pertama lebih kecil sebagai bilangan, tetapi $|-3|> |1/2|$, sehingga lebih curam pada skala sumbu yang sama. Tanda menunjukkan arah, magnitudo menunjukkan besarnya perubahan. Bila skala layar diubah, kemiringan matematis tidak berubah meskipun tampak lebih landai.
 
-| \(x\) | \(y=2x-1\) | \(y=-2x+1\) | \(y=3\) |
+| $x$ | $y=2x-1$ | $y=-2x+1$ | $y=3$ |
 |---:|---:|---:|---:|
 | -1 | -3 | 3 | 3 |
 | 0 | -1 | 1 | 3 |
 | 1 | 1 | -1 | 3 |
 | 2 | 3 | -3 | 3 |
 
-Tidak semua fungsi berubah dengan rasio sama. Untuk \(y=x^2\), perubahan dari 0 ke 1 ialah 1, tetapi dari 1 ke 2 ialah 3. Kita tidak boleh menggunakan satu \(m\) permanen dari dua titik dan mengklaim kurva tersebut garis.
+Tidak semua fungsi berubah dengan rasio sama. Untuk $y=x^2$, perubahan dari 0 ke 1 ialah 1, tetapi dari 1 ke 2 ialah 3. Kita tidak boleh menggunakan satu $m$ permanen dari dua titik dan mengklaim kurva tersebut garis.
 
 ## 3. Rumus slope dari dua titik dan pembuktian
 
-**Subskrip** (Latin *sub*, di bawah, dan *scribere*, menulis) adalah indeks kecil, misalnya angka 1 dalam \(x_1\), untuk membedakan peubah atau objek; bukan perkalian. Pilih dua titik berbeda \(P=(x_1,y_1)\), \(Q=(x_2,y_2)\). Selisih \(\Delta x=x_2-x_1\), \(\Delta y=y_2-y_1\); huruf Yunani delta besar \(\Delta\) dipakai sebagai tanda perubahan. Perubahan itu terarah, dapat positif, negatif atau nol.
+**Subskrip** (Latin *sub*, di bawah, dan *scribere*, menulis) adalah indeks kecil, misalnya angka 1 dalam $x_1$, untuk membedakan peubah atau objek; bukan perkalian. Pilih dua titik berbeda $P=(x_1,y_1)$, $Q=(x_2,y_2)$. Selisih $\Delta x=x_2-x_1$, $\Delta y=y_2-y_1$; huruf Yunani delta besar $\Delta$ dipakai sebagai tanda perubahan. Perubahan itu terarah, dapat positif, negatif atau nol.
 
-Bila \(x_2\ne x_1\),
+Bila $x_2\ne x_1$,
 
-\[
+```math
 \boxed{m=\frac{y_2-y_1}{x_2-x_1}}.
-\]
+```
 
-Ini konsisten karena pada garis nonvertikal keduanya memenuhi \(y_1=mx_1+b\), \(y_2=mx_2+b\). Kurangkan: \(y_2-y_1=m(x_2-x_1)\). Bagi dengan selisih tak nol. Menukar urutan kedua titik mengalikan pembilang dan penyebut dengan -1; hasil sama. Menukar satu saja membalik tanda, kecuali hasil nol.
+Ini konsisten karena pada garis nonvertikal keduanya memenuhi $y_1=mx_1+b$, $y_2=mx_2+b$. Kurangkan: $y_2-y_1=m(x_2-x_1)$. Bagi dengan selisih tak nol. Menukar urutan kedua titik mengalikan pembilang dan penyebut dengan -1; hasil sama. Menukar satu saja membalik tanda, kecuali hasil nol.
 
-Contoh \(P=(-3,4), Q=(1,-2)\): \(\Delta x=1-(-3)=4\), \(\Delta y=-2-4=-6\). \(m=-6/4=-3/2\). Jika dibalik, \((4-(-2))/(-3-1)=6/(-4)=-3/2\). Contoh \(P=(2,5),Q=(-4,2)\): \(\Delta x=-6,\Delta y=-3\); keduanya turun saat bergerak ke kiri, namun slope positif \(1/2\). Contoh pecahan \(P=(1/2,3/4),Q=(5/2,-1/4)\): \(\Delta x=2\), \(\Delta y=-1\), \(m=-1/2\).
+Contoh $P=(-3,4), Q=(1,-2)$: $\Delta x=1-(-3)=4$, $\Delta y=-2-4=-6$. $m=-6/4=-3/2$. Jika dibalik, $(4-(-2))/(-3-1)=6/(-4)=-3/2$. Contoh $P=(2,5),Q=(-4,2)$: $\Delta x=-6,\Delta y=-3$; keduanya turun saat bergerak ke kiri, namun slope positif $1/2$. Contoh pecahan $P=(1/2,3/4),Q=(5/2,-1/4)$: $\Delta x=2$, $\Delta y=-1$, $m=-1/2$.
 
-Contoh \(P=(1,4),Q=(6,4)\): \(m=0/5=0\), garis horizontal. Contoh \(P=(-2,4),Q=(-2,-5)\): \(\Delta x=0,\Delta y=-9\); pembagian tak terdefinisi, garis vertikal. Dua titik yang identik menghasilkan \(0/0\); selain tak terdefinisi, informasi hanya satu titik sehingga tidak menentukan garis. Mengatakan slope garis vertikal "tak hingga" bukan nilai slope real. Tidak ada \(m\in\mathbb R\) yang cocok.
+Contoh $P=(1,4),Q=(6,4)$: $m=0/5=0$, garis horizontal. Contoh $P=(-2,4),Q=(-2,-5)$: $\Delta x=0,\Delta y=-9$; pembagian tak terdefinisi, garis vertikal. Dua titik yang identik menghasilkan $0/0$; selain tak terdefinisi, informasi hanya satu titik sehingga tidak menentukan garis. Mengatakan slope garis vertikal "tak hingga" bukan nilai slope real. Tidak ada $m\in\mathbb R$ yang cocok.
 
 ## 4. Garis sejajar, berimpit dan berpotongan
 
-*Paralel*, dari Yunani *parallēlos*, berada di samping satu sama lain. Garis sejajar yang berbeda tidak bertemu di bidang Euclid. Untuk garis nonvertikal \(y=m_1x+b_1\) dan \(y=m_2x+b_2\), titik pertemuan harus memiliki ordinat yang sama:
+*Paralel*, dari Yunani *parallēlos*, berada di samping satu sama lain. Garis sejajar yang berbeda tidak bertemu di bidang Euclid. Untuk garis nonvertikal $y=m_1x+b_1$ dan $y=m_2x+b_2$, titik pertemuan harus memiliki ordinat yang sama:
 
-\[
+```math
 (m_1-m_2)x=b_2-b_1.
-\]
+```
 
-- Jika \(m_1\ne m_2\), terdapat tepat satu \(x\) dan satu \(y\). Garis berpotongan.
-- Jika \(m_1=m_2\) tetapi \(b_1\ne b_2\), persamaan menghasilkan \(0=\) bilangan tak nol. Dua garis berbeda sejajar.
-- Jika \(m_1=m_2,b_1=b_2\), kedua persamaan menyatakan garis yang sama (berimpit); semua titiknya sama, bukan sejajar berbeda.
-- Dua garis vertikal \(x=k_1,x=k_2\) berbeda sejajar ketika konstanta berbeda; jika sama, berimpit. Garis vertikal dan nonvertikal selalu bertemu tepat di \((k,mk+b)\).
+- Jika $m_1\ne m_2$, terdapat tepat satu $x$ dan satu $y$. Garis berpotongan.
+- Jika $m_1=m_2$ tetapi $b_1\ne b_2$, persamaan menghasilkan $0=$ bilangan tak nol. Dua garis berbeda sejajar.
+- Jika $m_1=m_2,b_1=b_2$, kedua persamaan menyatakan garis yang sama (berimpit); semua titiknya sama, bukan sejajar berbeda.
+- Dua garis vertikal $x=k_1,x=k_2$ berbeda sejajar ketika konstanta berbeda; jika sama, berimpit. Garis vertikal dan nonvertikal selalu bertemu tepat di $(k,mk+b)$.
 
-Contoh \(y=3x+2\) dan \(y=3x-4\) berbeda sejajar. \(y=3x+2\) dan \(y=-x+6\) bertemu ketika \(4x=4\), yakni \((1,5)\). Sumber menyatakan garis sejajar mempunyai slope sama; di sini syarat nonvertikal dan garis berbeda dinyatakan eksplisit untuk menghindari salah klasifikasi.
+Contoh $y=3x+2$ dan $y=3x-4$ berbeda sejajar. $y=3x+2$ dan $y=-x+6$ bertemu ketika $4x=4$, yakni $(1,5)$. Sumber menyatakan garis sejajar mempunyai slope sama; di sini syarat nonvertikal dan garis berbeda dinyatakan eksplisit untuk menghindari salah klasifikasi.
 
 ## 5. Menggambar lewat intersep dan langkah
 
-Untuk \(y=mx+b\), jika \(m=p/q\) dengan \(q\ne0\), dari \((0,b)\) kita dapat langsung menuju \((q,b+p)\). Pembuktiannya: pada \(x=q\), \(y=(p/q)q+b=p+b\). Kita bisa juga menuju \((-q,b-p)\), karena rasio \((-p)/(-q)=p/q\). Tidak perlu menghitung intersep-\(x\) jika metode ini lebih praktis.
+Untuk $y=mx+b$, jika $m=p/q$ dengan $q\ne0$, dari $(0,b)$ kita dapat langsung menuju $(q,b+p)$. Pembuktiannya: pada $x=q$, $y=(p/q)q+b=p+b$. Kita bisa juga menuju $(-q,b-p)$, karena rasio $(-p)/(-q)=p/q$. Tidak perlu menghitung intersep-$x$ jika metode ini lebih praktis.
 
-1. Plot titik potong-\(y\), \((0,b)\).
-2. Tulis slope sebagai rasio terarah. Biasanya pilih \(q>0\).
-3. Bergerak \(p\) vertikal (negatif berarti turun) dan \(q\) horizontal (positif berarti kanan); urutan gerakan tidak berpengaruh terhadap posisi akhir. Titik siku dalam langkah adalah alat bantu, belum tentu di garis.
+1. Plot titik potong-$y$, $(0,b)$.
+2. Tulis slope sebagai rasio terarah. Biasanya pilih $q>0$.
+3. Bergerak $p$ vertikal (negatif berarti turun) dan $q$ horizontal (positif berarti kanan); urutan gerakan tidak berpengaruh terhadap posisi akhir. Titik siku dalam langkah adalah alat bantu, belum tentu di garis.
 4. Plot titik akhir, lalu tarik garis melalui kedua titik berbeda.
 5. Uji titik lain, misalnya gerak yang berlawanan. Tampilkan garis menerus.
 
 ![Empat contoh langkah vertikal dan horizontal dengan tanda dan intersep.](assets/slope-steps.svg)
 
-**Contoh 1:** \(y=3x/5-2\). Mulai \((0,-2)\). Naik 3, kanan 5 → \((5,1)\). Sebaliknya turun 3 dan kiri 5 → \((-5,-5)\). Rasio tetap \(3/5\). Untuk satu langkah kanan, naik \(3/5\).
+**Contoh 1:** $y=3x/5-2$. Mulai $(0,-2)$. Naik 3, kanan 5 → $(5,1)$. Sebaliknya turun 3 dan kiri 5 → $(-5,-5)$. Rasio tetap $3/5$. Untuk satu langkah kanan, naik $3/5$.
 
-**Contoh 2:** \(y=-2x/3+5/2\). Mulai \((0,5/2)\), turun 2, kanan 3 → \((3,1/2)\). Atau naik 2, kiri 3 → \((-3,9/2)\). Intersep pecahan sah dan skala perlu memuat setengah satuan.
+**Contoh 2:** $y=-2x/3+5/2$. Mulai $(0,5/2)$, turun 2, kanan 3 → $(3,1/2)$. Atau naik 2, kiri 3 → $(-3,9/2)$. Intersep pecahan sah dan skala perlu memuat setengah satuan.
 
-**Contoh 3:** \(y=-4x\). Mulai di asal, tulis \(-4=-4/1\). Turun 4, kanan 1 → \((1,-4)\); atau naik 4, kiri 1 → \((-1,4)\). Garis \(y=x\) naik satu untuk satu ke kanan; \(y=-x\) turun satu untuk satu ke kanan.
+**Contoh 3:** $y=-4x$. Mulai di asal, tulis $-4=-4/1$. Turun 4, kanan 1 → $(1,-4)$; atau naik 4, kiri 1 → $(-1,4)$. Garis $y=x$ naik satu untuk satu ke kanan; $y=-x$ turun satu untuk satu ke kanan.
 
-**Contoh 4:** \(y=2\). Tulis \(m=0/1\). Dari \((0,2)\), gerak horizontal saja hingga \((1,2)\). Untuk \(x=2\) metode tidak berlaku; tarik garis tegak melalui \((2,0),(2,1)\).
+**Contoh 4:** $y=2$. Tulis $m=0/1$. Dari $(0,2)$, gerak horizontal saja hingga $(1,2)$. Untuk $x=2$ metode tidak berlaku; tarik garis tegak melalui $(2,0),(2,1)$.
 
-**Contoh 5:** \(4x+6y=-12\). Ubah ke \(y=-2x/3-2\). Mulai \((0,-2)\), turun 2 dan kanan 3 → \((3,-4)\). Cek \(4(3)+6(-4)=-12\). Jika garis tidak muat, gunakan \(\Delta x=-3,\Delta y=2\); titik ketiga \((-3,0)\). Hal yang sama dapat dikerjakan lewat dua intersep, tetapi pada garis melalui asal intersep saja tidak cukup.
+**Contoh 5:** $4x+6y=-12$. Ubah ke $y=-2x/3-2$. Mulai $(0,-2)$, turun 2 dan kanan 3 → $(3,-4)$. Cek $4(3)+6(-4)=-12$. Jika garis tidak muat, gunakan $\Delta x=-3,\Delta y=2$; titik ketiga $(-3,0)$. Hal yang sama dapat dikerjakan lewat dua intersep, tetapi pada garis melalui asal intersep saja tidak cukup.
 
-Jika \(m\) real irasional, prinsip \(y(t+h)-y(t)=mh\) masih berlaku. Ambil \(h=1\), misalnya \(y=\sqrt2x+1\): titik \((0,1),(1,1+\sqrt2)\). Gambarkan pendekatannya sambil menyimpan bentuk eksak dalam hitungan. Metode langkah bilangan bulat hanya nyaman bagi slope rasional.
+Jika $m$ real irasional, prinsip $y(t+h)-y(t)=mh$ masih berlaku. Ambil $h=1$, misalnya $y=\sqrt2x+1$: titik $(0,1),(1,1+\sqrt2)$. Gambarkan pendekatannya sambil menyimpan bentuk eksak dalam hitungan. Metode langkah bilangan bulat hanya nyaman bagi slope rasional.
 
 ## 6. Kalkulator: selisih kecil dan pembulatan
 
-Hitung \(m,b\) pada \(4.75x-12.40y=3.16\). \(m=475/1240=95/248\approx0.38\), \(b=-316/1240=-79/310\approx-0.25\). Jangan membulatkan koefisien sebelum pembagian karena dapat mengubah hasil.
+Hitung $m,b$ pada $4.75x-12.40y=3.16$. $m=475/1240=95/248\approx0.38$, $b=-316/1240=-79/310\approx-0.25$. Jangan membulatkan koefisien sebelum pembagian karena dapat mengubah hasil.
 
-Dua titik \((0.004,-0.008)\), \((-0.002,0.001)\) memiliki \(\Delta y=0.009\), \(\Delta x=-0.006\), \(m=-1.5\). Titik \((12.43,8.75)\), \((12.43,9.21)\) adalah contoh garis vertikal, bukan slope numerik hasil error kalkulator. Titik \((12.43,8.75)\), \((99.4,8.75)\) adalah contoh horizontal, slope 0. Selisih yang sangat kecil tetap bukan nol jika data eksak berbeda; dalam pengukuran nyata, keterbatasan presisi perlu dilaporkan.
+Dua titik $(0.004,-0.008)$, $(-0.002,0.001)$ memiliki $\Delta y=0.009$, $\Delta x=-0.006$, $m=-1.5$. Titik $(12.43,8.75)$, $(12.43,9.21)$ adalah contoh garis vertikal, bukan slope numerik hasil error kalkulator. Titik $(12.43,8.75)$, $(99.4,8.75)$ adalah contoh horizontal, slope 0. Selisih yang sangat kecil tetap bukan nol jika data eksak berbeda; dalam pengukuran nyata, keterbatasan presisi perlu dilaporkan.
 
 ## 7. Sepuluh review dan koreksi konsep
 
-- Pangkat nol \((x^2y^3)^0=1\) jika \(xy\ne0\); pada dasar nol tidak diberi nilai oleh aturan ini.
-- Persamaan \(4x-3(5-x)-2(x-1)+8=0\) memberi \(5x-5=0\Rightarrow x=1\).
-- Kalimat "tiga kali suatu bilangan, dibagi empat, lalu dikurangi enam, hasil nol" menjadi \(3n/4-6=0\), jadi \(n=8\).
-- Substitusi \(-2y+9=x+1\) ketika \(x=-4\): \(-2y+9=-3\Rightarrow y=6\).
-- Grafik \(2x+y=6\) lewat \((3,0),(0,6)\).
-- Pertidaksamaan \(3-5x\ge x-9\): \(12\ge6x\Rightarrow x\le2\). Titik 2 termasuk.
-- Grafik satu peubah \(y+4>1\) pada garis bilangan \(y>-3\), titik -3 terbuka, arsiran kanan; jika domain justru bidang dua peubah, arsiran berupa setengah bidang, pembahasan di §7.8.
-- Grafik \(y=-4\) adalah garis horizontal, bukan titik tunggal.
-- \(-5y-2x=15\Rightarrow y=-2x/5-3\), slope \(-2/5\), intersep \((0,-3)\).
-- Titik \((-2,3),(2,-5)\) memberi \(-8/4=-2\).
+- Pangkat nol $(x^2y^3)^0=1$ jika $xy\ne0$; pada dasar nol tidak diberi nilai oleh aturan ini.
+- Persamaan $4x-3(5-x)-2(x-1)+8=0$ memberi $5x-5=0\Rightarrow x=1$.
+- Kalimat "tiga kali suatu bilangan, dibagi empat, lalu dikurangi enam, hasil nol" menjadi $3n/4-6=0$, jadi $n=8$.
+- Substitusi $-2y+9=x+1$ ketika $x=-4$: $-2y+9=-3\Rightarrow y=6$.
+- Grafik $2x+y=6$ lewat $(3,0),(0,6)$.
+- Pertidaksamaan $3-5x\ge x-9$: $12\ge6x\Rightarrow x\le2$. Titik 2 termasuk.
+- Grafik satu peubah $y+4>1$ pada garis bilangan $y>-3$, titik -3 terbuka, arsiran kanan; jika domain justru bidang dua peubah, arsiran berupa setengah bidang, pembahasan di §7.8.
+- Grafik $y=-4$ adalah garis horizontal, bukan titik tunggal.
+- $-5y-2x=15\Rightarrow y=-2x/5-3$, slope $-2/5$, intersep $(0,-3)$.
+- Titik $(-2,3),(2,-5)$ memberi $-8/4=-2$.
 
 ## 8. Latihan bertingkat (123 soal)
 

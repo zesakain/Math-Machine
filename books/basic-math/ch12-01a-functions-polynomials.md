@@ -38,7 +38,11 @@ Dua fungsi sama bila domain sama (dan codomain yang disepakati) dan setiap input
 ## 2. Operasi fungsi dan paritas
 
 Jika f,g:D→R, definisikan
-$$(f+g)(x)=f(x)+g(x),\ (fg)(x)=f(x)g(x),\ (-f)(x)=-f(x).$$
+
+```math
+(f+g)(x)=f(x)+g(x),\ (fg)(x)=f(x)g(x),\ (-f)(x)=-f(x).
+```
+
 Jika domain berbeda, pakai intersection D_f∩D_g; quotient f/g additionally require g(x)≠0. 
 Contoh f=x²,g=sin x: (f+g)(π)=π². (fg)(π)=0. Ini berbeda dari composition f∘g(π)=f(sinπ)=0, g∘f(π)=sin(π²) generally not0. Bab 14 membahas composition; jangan baca fg sebagai composition. (−f)(x) adalah −f(x), beda dari f(−x) (untuk f=x², −x² versus x²).
    
@@ -51,18 +55,26 @@ Fungsi genap apabila domain symmetric (x∈D ⇒−x∈D) dan f(−x)=f(x); grap
 Sin odd, cos even, tan odd on its domain, cot odd; sin², cos², tan² even on respective domains. Sum of two evens is even; sum of odds odd; mixed generally neither but can be even/odd if one zero. Product parity: odd·odd even (two minus cancel); even·odd odd; even·even even. Proof for each at −x. 
    
 Every real-valued function on symmetric D uniquely decomposes into even and odd:
-$$f_e(x)=\frac{f(x)+f(-x)}2,\quad f_o(x)=\frac{f(x)-f(-x)}2.$$
+
+```math
+f_e(x)=\frac{f(x)+f(-x)}2,\quad f_o(x)=\frac{f(x)-f(-x)}2.
+```
+
 At −x, f_e same, f_o changes sign; sum=f(x). Uniqueness: if f=e+o where e even,o odd, f(-x)=e(x)−o(x); sum/diff determines e,o. Example f(x)=3x³−2x²+x+4 has even part −2x²+4 and odd part3x³+x. For arbitrary non-symmetric D formula may call f(-x) undefined, do not apply.
 
 ## 3. Polinomial sebagai fungsi: akar dan keunikan representasi
 
-A polynomial function f:R→R has expression \(f(x)=\sum_{k=0}^n a_k x^k\) with finite n≥0, coefficients real; term x^0=1 for constant polynomial convention even x=0. A formal polynomial and its function of real inputs can be distinguished conceptually; over R they correspond uniquely, as proved below. Polynomial f not identically zero can be written with leading coefficient a_n≠0; degree n. Missing powers coefficient0 (not absent from system of representation). Example f=−4x⁵+2x³−x−7 has coefficients [−4,0,2,0,−1,−7] descending. R1 p322 example polynomial has −7x³ but listed coefficient +7; signed coefficient must −7 (visual confirmed). Zero polynomial corresponds all coefficients0, has every real number root and no highest nonzero coefficient; degree undefined (sometimes −∞ convention in abstract algebra). Nonzero constant degree0 and no root. Root c if f(c)=0; one zero value not same as zero function. 
+A polynomial function f:R→R has expression $f(x)=\sum_{k=0}^n a_k x^k$ with finite n≥0, coefficients real; term x^0=1 for constant polynomial convention even x=0. A formal polynomial and its function of real inputs can be distinguished conceptually; over R they correspond uniquely, as proved below. Polynomial f not identically zero can be written with leading coefficient a_n≠0; degree n. Missing powers coefficient0 (not absent from system of representation). Example f=−4x⁵+2x³−x−7 has coefficients [−4,0,2,0,−1,−7] descending. R1 p322 example polynomial has −7x³ but listed coefficient +7; signed coefficient must −7 (visual confirmed). Zero polynomial corresponds all coefficients0, has every real number root and no highest nonzero coefficient; degree undefined (sometimes −∞ convention in abstract algebra). Nonzero constant degree0 and no root. Root c if f(c)=0; one zero value not same as zero function. 
    
 Quadratic roots formula from Bab 4.3: a≠0, discriminant Δ. Δ<0 no real roots, Δ=0 one distinct potentially repeated, Δ>0 two distinct. If roots c1,c2 real (including equal), factor a(x−c1)(x−c2). If Δ<0, irreducible into real linear factors (but not complex, later). Higher degree no general easy factoring; theorem Abel–Ruffini states general polynomial of degree≥5 cannot be solved **in radicals** by one universal formula, not that each quintic has no roots/formulas/numerical methods. Source p322 describes this result without proving; we record status historical theorem, not require proof here. 
 
 **Factor theorem using shifted powers (R1 proof).** For polynomial f of degree at most n and root c:
 write x=(x−c)+c. Expand each x^k=((x−c)+c)^k using repeated multiplication/distribution (binomial theorem generalized later); gives f(x)=b_0+b_1(x−c)+...+b_n(x−c)^n. At x=c all shifted powers k>0 vanish, hence b_0=f(c)=0. Factor:
-$$f(x)=(x-c)[b_1+b_2(x-c)+\dots+b_n(x-c)^{n-1}].$$
+
+```math
+f(x)=(x-c)[b_1+b_2(x-c)+\dots+b_n(x-c)^{n-1}].
+```
+
 Bracket polynomial g degree≤n−1. If f≠0, degree n≥1 and leading coefficient a_n nonzero, highest shifted power (x−c)^n comes only from a_n x^n and coefficient b_n=a_n, so g degree exactly n−1, leading coefficient a_n. Zero f can factor (x−c)*0 trivially, degree caveat. Converse if f=(x−c)g then f(c)=0, because 0 times g(c). Example f(x)=2x³−3x²−8x+12, c=2: f(2)=16−12−16+12=0, shift x=z+2: f=2(z³+6z²+12z+8)−3(z²+4z+4)−8z−16+12 =2z³+9z²+4z, factor z(2z²+9z+4) ⇒ (x−2)(2x²+x−6). Check by multiplication. 
    
 **Root bound.** Nonzero polynomial degree n has at most n distinct real roots. For n=0 constant nonzero no roots. For n≥1, if there is root c1, factor f=(x−c1)g degree n−1. If c2≠c1 also root, evaluate 0=(c2−c1)g(c2) ⇒g(c2)=0 because nonzero factor. Repeat for distinct roots. After at most n factors, remaining polynomial constant nonzero (leading coefficient unchanged). Any new root not among factors gives product nonzero. Thus at most n distinct. Repeated roots might permit multiplicity, e.g. x² has root0 with multiplicity2 but one distinct. This proof is iterative decreasing degree, can cast as induction later. It doesn't say all degree n polynomials attain n real roots; f=x²+1 none, g=(x²+1)x one, h=x⁴+1 none. 
@@ -73,7 +85,7 @@ deg(fg)=deg f+deg g for both nonzero: highest term a_n b_m x^{n+m} unique pair o
 
 Monic integer polynomial f(x)=x^n+a_{n-1}x^{n-1}+...+a_0. If integer c≠0 root, 0=f(c) implies a_0=−c(c^{n−1}+...+a_1) ⇒c divides constant term. c=0 root iff a_0=0; no finite divisor search on zero. General rational root theorem preview: p/q reduced and nonzero lead a_n, constant a0; cleared q^n, divisibility p|a0,q|a_n. No claim all candidates roots, evaluate. Example x³−2x²−5x+6 possible integer divisors ±1,±2,±3,±6; f(1)=0,f(−2)=0,f(3)=0; factor (x−1)(x+2)(x−3). 
    
-For n≥1, roots x^n−1: n odd only x=1 (strictly increasing odd power real); n even x=±1 (absolute value^n=1). x^n+1: n odd only −1; n even none. Geometric factor identity \(x^n-1=(x-1)(1+x+\cdots+x^{n-1})\) by telescoping multiplication, even x=1 (identity true, quotient separately undefined). For x^n+1 odd n, factor x+1 and alternating series; check by multiplying. If n=0, x^0−1 zero polynomial, x^0+1=2, different case. 
+For n≥1, roots x^n−1: n odd only x=1 (strictly increasing odd power real); n even x=±1 (absolute value^n=1). x^n+1: n odd only −1; n even none. Geometric factor identity $x^n-1=(x-1)(1+x+\cdots+x^{n-1})$ by telescoping multiplication, even x=1 (identity true, quotient separately undefined). For x^n+1 odd n, factor x+1 and alternating series; check by multiplying. If n=0, x^0−1 zero polynomial, x^0+1=2, different case. 
    
 ## 4. Long division, remainder theorem, dan fungsi rasional
 
@@ -87,9 +99,9 @@ Worked source-family example original f=5x³−2x²+4x−7, g=x²+2. First 5x, p
    
 Remainder theorem: divide f by x−c ⇒ f=q(x)(x−c)+r, where deg r<1 ⇒ r constant or0. Evaluate at x=c ⇒r=f(c). Thus root iff remainder0 ⇒ factor theorem alternate. Example f=2x³+x−4 and c=−1 gives r=−7; divide by x+1, q=2x²−2x+3; verify (x+1)q−7=f. 
    
-For nonzero divisor polynomial, rational function f/g natural domain excludes roots of g. Division f=qg+r gives \(f/g=q+r/g\) only on original domain. If cancellation removes roots, simplified polynomial/quotient may have larger natural domain, but original remains excluded. Example (x²−4)/(x−2)=x+2 on x≠2, not same as x+2 all real. 
+For nonzero divisor polynomial, rational function f/g natural domain excludes roots of g. Division f=qg+r gives $f/g=q+r/g$ only on original domain. If cancellation removes roots, simplified polynomial/quotient may have larger natural domain, but original remains excluded. Example (x²−4)/(x−2)=x+2 on x≠2, not same as x+2 all real. 
    
-Common denominator method: R=f/g,S=u/v, domain g≠0,v≠0. Sum (fv+ug)/(gv). Can use polynomial LCD when factor common, but full product also valid; preserve restrictions. Example \(R=(x^2+1)/(x-3)\), S=(2x−1)/(x+2) ⇒ numerator (x²+1)(x+2)+(2x−1)(x−3)=x³+2x²+x+2+2x²−7x+3=x³+4x²−6x+5, denominator (x−3)(x+2), domain x≠3,−2. If denominators x²+1, no real exclusions; coefficients real, complex roots irrelevant to real domain. Mixed higher-degree numerator, x² denominator, nonmonic 3x+... all handled by same formula. 
+Common denominator method: R=f/g,S=u/v, domain g≠0,v≠0. Sum (fv+ug)/(gv). Can use polynomial LCD when factor common, but full product also valid; preserve restrictions. Example $R=(x^2+1)/(x-3)$, S=(2x−1)/(x+2) ⇒ numerator (x²+1)(x+2)+(2x−1)(x−3)=x³+2x²+x+2+2x²−7x+3=x³+4x²−6x+5, denominator (x−3)(x+2), domain x≠3,−2. If denominators x²+1, no real exclusions; coefficients real, complex roots irrelevant to real domain. Mixed higher-degree numerator, x² denominator, nonmonic 3x+... all handled by same formula. 
 
 ## 5. Grafik fungsi dan sign chart
 

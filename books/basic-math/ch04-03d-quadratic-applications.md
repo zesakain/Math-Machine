@@ -32,7 +32,9 @@ Sekarang ($t=0$), $P=5050$. Kapan $P=4975$? Persamaan $t^2-20t+75=0=(t-5)(t-15)$
 
 **Velocity** (kecepatan), dari Latin *velocitas*, laju cepat, di sini besaran bertanda. Model ideal tinggi dalam kaki, waktu detik, percepatan gravitasi mendekati $-32$ kaki/detik² dan tanpa hambatan udara:
 
-$$h(t)=h_0+v_0t-16t^2.$$
+```math
+h(t)=h_0+v_0t-16t^2.
+```
 
 Koefisien −16 adalah separuh percepatan dalam unit tersebut, bukan konstanta yang sama untuk meter. Model SI mendekati $-4.9t^2$ dalam meter. 
 
@@ -80,7 +82,9 @@ Ambil karton persegi sisi $s$. Potong persegi sisi $k$ dari setiap sudut dan lip
 
 Volume ideal $V=k(s-2k)^2$. Misalkan $k=3$ cm dan target $V=75$ cm³. 
 
-$$3(s-6)^2=75\Longleftrightarrow(s-6)^2=25.$$
+```math
+3(s-6)^2=75\Longleftrightarrow(s-6)^2=25.
+```
 
 Akar $s=6\pm5$, yaitu 11 atau 1. Karena $s>6$, hanya 11 cm. Cek alas $5\times5$, tinggi 3, volume 75. Target 20 cm³ dengan potongan 2 cm memberi $s=4+\sqrt{10}$ cm, menolak $4-\sqrt{10}$ karena alas negatif. Ketebalan material dan lipatan tidak diperhitungkan. Jika target volume 0, tidak ada kotak berukuran positif dengan $k>0,s>2k$.
 
@@ -88,7 +92,9 @@ Akar $s=6\pm5$, yaitu 11 atau 1. Karena $s>6$, hanya 11 cm. Cek alas $5\times5$,
 
 Misalkan sebuah model hipotetis konsentrasi suatu penanda inert di udara adalah $A(t)=0.4t^2+0.2t+2.0$ ppm (*parts per million*, bagian per sejuta), $t\ge0$ tahun. Saat ini $A(0)=2.0$ ppm. Untuk $A=5$:
 
-$$0.4t^2+0.2t-3=0,$$
+```math
+0.4t^2+0.2t-3=0,
+```
 
 kalikan 10: $4t^2+2t-30=0$, atau $2t^2+t-15=(2t-5)(t+3)=0$. Waktu positif 2.5 tahun, negatif −3 ditolak. Cek $0.4(6.25)+0.2(2.5)+2=5$. 
 
@@ -98,7 +104,9 @@ Untuk target 4, ambil rumus kuadrat pada $2t^2+t-10=0$ dengan akar $(-1+\sqrt{81
 
 Kolam panjang 18 m, lebar 10 m; jalur seragam lebar $w\ge0$ di luar semua sisi. Panjang total $18+2w$, lebar total $10+2w$. Luas jalur adalah luas total **dikurangi kolam**:
 
-$$J=(18+2w)(10+2w)-180=4w^2+56w.$$
+```math
+J=(18+2w)(10+2w)-180=4w^2+56w.
+```
 
 Jika jalur saja 192 m², persamaan $w^2+14w-48=0$, akar $(-14\pm\sqrt{388})/2=-7\pm\sqrt{97}$. Pilih $w=-7+\sqrt{97}\approx2.85$ m; cek luas dengan bentuk eksak. Jika yang diberi luas total 240 m², persamaan berbeda: $(18+2w)(10+2w)=240$, jadi $w^2+14w-15=(w-1)(w+15)=0$. Lebar 1 m; cek total $20\cdot12=240$, jalur 60 m². Jangan menambah 2w sekali saja; setiap dimensi bertambah pada dua ujungnya. 
 
@@ -108,11 +116,15 @@ Jika luas jalur negatif, tidak ada lebar nonnegatif yang memenuhi. Jika nol, $w=
 
 Sumber memuat persamaan untuk jarak pusat cakram dan radius kontak model gerhana. Mari turunkan bentuk aljabarnya secara umum tanpa mengklaim prediksi astronomi nyata:
 
-$$(a+bt)^2+(c+dt)^2=(e+ft)^2.$$
+```math
+(a+bt)^2+(c+dt)^2=(e+ft)^2.
+```
 
 Sisi kiri dapat menggambarkan kuadrat jarak relatif dua pusat pada bidang jika koordinatnya affine dalam waktu. Sisi kanan kuadrat jarak ambang; ambang fisik perlu $e+ft\ge0$. Ekspansi memberi
 
-$$(b^2+d^2-f^2)t^2+2(ab+cd-ef)t+(a^2+c^2-e^2)=0.$$
+```math
+(b^2+d^2-f^2)t^2+2(ab+cd-ef)t+(a^2+c^2-e^2)=0.
+```
 
 Bila koefisien utama nonnol, gunakan diskriminan. Jika terdapat dua waktu kontak sah $t_1\le t_2$, selang model $t_2-t_1$ memiliki unit waktu yang sama dengan parameter. Jika satu akar, kontak menyinggung dan selang nol di model sederhana; jika tidak ada akar, tidak ada kontak yang diprediksi. Bila koefisien utama nol, gunakan persamaan linear atau identitas; dua akar tidak dijamin. 
 
@@ -196,17 +208,17 @@ Untuk semua model tulis lima langkah, unit, domain dan asumsi. Kelompok latihan:
 
 32. Lebar $w>0$, panjang $4w+1$ cm, luas 410 cm². Cari dimensi.
 
-33. Panjang persegi panjang \frac{1}{3} kali lebar, luas 12 m². Cari panjang dan lebar.
+33. Panjang persegi panjang $\frac{1}{3}$ kali lebar, luas 12 m². Cari panjang dan lebar.
 
-34. Panjang persegi panjang \frac{3}{7} kali lebar, luas 17 m². Cari panjang dan lebar.
+34. Panjang persegi panjang $\frac{3}{7}$ kali lebar, luas 17 m². Cari panjang dan lebar.
 
-35. Panjang persegi panjang \frac{1}{2} kali lebar, luas 22 m². Cari panjang dan lebar.
+35. Panjang persegi panjang $\frac{1}{2}$ kali lebar, luas 22 m². Cari panjang dan lebar.
 
-36. Panjang persegi panjang \frac{1}{9} kali lebar, luas 27 m². Cari panjang dan lebar.
+36. Panjang persegi panjang $\frac{1}{9}$ kali lebar, luas 27 m². Cari panjang dan lebar.
 
-37. Panjang persegi panjang \frac{2}{5} kali lebar, luas 32 m². Cari panjang dan lebar.
+37. Panjang persegi panjang $\frac{2}{5}$ kali lebar, luas 32 m². Cari panjang dan lebar.
 
-38. Panjang persegi panjang \frac{1}{2} kali lebar, luas 37 m². Cari panjang dan lebar.
+38. Panjang persegi panjang $\frac{1}{2}$ kali lebar, luas 37 m². Cari panjang dan lebar.
 
 39. Alas segitiga $2h+3$ cm, luas $22$ cm². Cari tinggi $h$ dan alas.
 

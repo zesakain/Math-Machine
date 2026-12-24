@@ -1,6 +1,8 @@
 # Bab 2.1 A — Bilangan real, garis bilangan, urutan dan nilai mutlak
 
-Pada tahap awal kita menghitung benda. Setelah itu kita mengenal nol, utang, pecahan, dan panjang yang tidak dapat dinyatakan sebagai hasil bagi dua bilangan bulat. Sekarang kita satukan semua bilangan tersebut ke dalam satu sistem: bilangan real. Kita akan belajar membedakan posisi dari jarak, tanda dari operasi, serta pengertian "lebih besar" dari pengertian "lebih besar magnitudonya".
+Pada tahap awal kita menghitung benda. Setelah itu kita mengenal nol, utang, pecahan, dan panjang yang tidak dapat dinyatakan sebagai hasil bagi dua bilangan bulat. Sekarang kita satukan semua bilangan tersebut ke dalam satu sistem: bilangan real.
+
+Kita akan belajar membedakan posisi dari jarak, tanda dari operasi, serta pengertian "lebih besar" dari pengertian "lebih besar magnitudonya".
 
 Ini bagian A dari Bab 2.1. Bagian B nanti menata sifat operasi real secara sistematis, membuktikan aturan aritmetika bertanda, dan mempraktikkannya. Jangan melompat ke pertidaksamaan sampai dapat membaca arah dan syarat pada bab ini.
 
@@ -10,11 +12,17 @@ Ini bagian A dari Bab 2.1. Bagian B nanti menata sifat operasi real secara siste
 
 ## 1. Dari hitungan diskret menuju garis kontinu
 
-Ambil sebuah batang ideal, dan bayangkan kamu dapat meletakkan tanda pada sembarang tempat sepanjang batang. Kita memilih satu titik sebagai 0. Di sebelah kanan, pilih titik lain sebagai 1. Kini jarak antara 0 dan 1 menjadi satu satuan. Perpanjang garis ke kiri dan kanan tanpa batas. Seluruh bilangan bulat mempunyai posisi, tetapi antara 0 dan 1 juga ada $1/2$, $1/3$, $3/4$, dan banyak posisi lain. Apakah pecahan sudah cukup untuk mengisi semuanya?
+Ambil sebuah batang ideal, dan bayangkan kamu dapat meletakkan tanda pada sembarang tempat sepanjang batang. Kita memilih satu titik sebagai 0. Di sebelah kanan, pilih titik lain sebagai 1. Kini jarak antara 0 dan 1 menjadi satu satuan.
 
-Buat secara matematis sebuah persegi dengan panjang sisi 1. Diagonalnya menurut Pythagoras memiliki panjang $\sqrt2$. Kita telah membuktikan pada Bab 0.3 bahwa tidak ada pasangan bilangan bulat $m,n$ dengan $n\ne0$ sehingga $(m/n)^2=2$. Dengan menerima keberadaan akar kuadrat positif dari 2 di sistem real, kita menemukan bahwa garis bilangan memerlukan lebih dari bilangan rasional. Pythagoras dibuktikan lengkap nanti di unit geometri; contoh ini hanya motivasi geometri untuk sistem bilangan.
+Perpanjang garis ke kiri dan kanan tanpa batas. Seluruh bilangan bulat mempunyai posisi, tetapi antara 0 dan 1 juga ada $1/2$, $1/3$, $3/4$, dan banyak posisi lain. Apakah pecahan sudah cukup untuk mengisi semuanya?
 
-Kata **real** berasal dari Latin *realis*, terkait *res*, sesuatu atau benda. Nama ini tidak menyatakan bahwa jenis bilangan lain palsu atau bahwa bilangan real sama dengan benda fisik. Kelak ada pula bilangan kompleks, yang juga objek matematis sah. Dalam bab ini "real" adalah nama sistem bilangan dengan representasi pada garis, operasi, urutan dan sifat kelengkapan. Secara pedagogis kita menerima sistem tersebut dahulu, lalu menelaah sifatnya. Konstruksi rigor melalui kelas aproksimasi atau potongan rasional dan pembuktian kelengkapan tidak dilakukan di bagian ini; pada tahap kalkulus kita akan memakai properti kelengkapan secara eksplisit.
+Buat secara matematis sebuah persegi dengan panjang sisi 1. Diagonalnya menurut Pythagoras memiliki panjang $\sqrt2$. Kita telah membuktikan pada Bab 0.3 bahwa tidak ada pasangan bilangan bulat $m,n$ dengan $n\ne0$ sehingga $(m/n)^2=2$.
+
+Dengan menerima keberadaan akar kuadrat positif dari 2 di sistem real, kita menemukan bahwa garis bilangan memerlukan lebih dari bilangan rasional. Pythagoras dibuktikan lengkap nanti di unit geometri; contoh ini hanya motivasi geometri untuk sistem bilangan.
+
+Kata **real** berasal dari Latin *realis*, terkait *res*, sesuatu atau benda. Nama ini tidak menyatakan bahwa jenis bilangan lain palsu atau bahwa bilangan real sama dengan benda fisik. Kelak ada pula bilangan kompleks, yang juga objek matematis sah.
+
+Dalam bab ini "real" adalah nama sistem bilangan dengan representasi pada garis, operasi, urutan dan sifat kelengkapan. Secara pedagogis kita menerima sistem tersebut dahulu, lalu menelaah sifatnya. Konstruksi rigor melalui kelas aproksimasi atau potongan rasional dan pembuktian kelengkapan tidak dilakukan di bagian ini; pada tahap kalkulus kita akan memakai properti kelengkapan secara eksplisit.
 
 Ada dua cara berintuisi tentang $\mathbb R$:
 
@@ -37,7 +45,9 @@ Kedua model itu perlu teori lanjut untuk membuktikan ekuivalensinya. Pada tahap 
 | Satuan (unit) | Lihat pembahasan satuan Bab 1.3 B | Panjang acuan positif yang menyatakan satu langkah. |
 | Interval | Latin *intervallum*, ruang di antara | Kumpulan real yang mencakup seluruh bilangan di antara batas yang ditentukan. |
 
-Sediakan kertas atau buku catatan. Buat garis mendatar panjang dengan panah di kedua ujung. Panah tidak merupakan titik terakhir; itu penanda bahwa garis dapat diteruskan. Pilih satu titik relatif di tengah kertas dan beri label 0. Pilih panjang satu unit (misalnya 2 cm pada kertas). Mulai dari 0, beri tanda pada jarak sama ke kanan, lalu ke kiri. Jangan mengubah skala ketika menggambar bilangan negatif.
+Sediakan kertas atau buku catatan. Buat garis mendatar panjang dengan panah di kedua ujung. Panah tidak merupakan titik terakhir; itu penanda bahwa garis dapat diteruskan. Pilih satu titik relatif di tengah kertas dan beri label 0.
+
+Pilih panjang satu unit (misalnya 2 cm pada kertas). Mulai dari 0, beri tanda pada jarak sama ke kanan, lalu ke kiri. Jangan mengubah skala ketika menggambar bilangan negatif.
 
 ```text
 ←───┬────┬────┬────┬────┬────┬────┬───→
@@ -48,7 +58,9 @@ Sediakan kertas atau buku catatan. Buat garis mendatar panjang dengan panah di k
 
 Garis gambar di kertas bukan garis matematis lengkap. Ketebalan pensil, ujung halaman, dan ketepatan penggaris adalah keterbatasan representasi. Garis ideal memiliki titik untuk semua bilangan real, bukan hanya tanda pada bilangan bulat. Ketelitian gambar memberi perkiraan posisi; angka koordinat memberi makna tepat jika dinyatakan.
 
-Misalnya letakkan $7/4=1.75$ di tiga perempat langkah dari 1 menuju 2. $-5/4=-1.25$ berada seperempat langkah ke kiri dari $-1$. Untuk $\sqrt2$ kita tahu $1^2<2<2^2$; karena kuadrat bilangan nonnegatif meningkat terhadap urutan (bukti diberikan di bawah), $\sqrt2$ berada antara 1 dan 2, sekitar 1.414. Pada gambar kasar ia diletakkan di sekitar 1.4, tetapi koordinatnya tetap $\sqrt2$, bukan 1.4 tepat.
+Misalnya letakkan $7/4=1.75$ di tiga perempat langkah dari 1 menuju 2. $-5/4=-1.25$ berada seperempat langkah ke kiri dari $-1$. Untuk $\sqrt2$ kita tahu $1^2<2<2^2$; karena kuadrat bilangan nonnegatif meningkat terhadap urutan (bukti diberikan di bawah), $\sqrt2$ berada antara 1 dan 2, sekitar 1.414.
+
+Pada gambar kasar ia diletakkan di sekitar 1.4, tetapi koordinatnya tetap $\sqrt2$, bukan 1.4 tepat.
 
 **Koordinat dan titik berbeda:** garis pada kertas dapat digeser atau diperbesar; kita masih menggunakan bilangan koordinat yang sama selama titik asal, orientasi dan satuan pada representasi ditransformasikan bersama. Bila hanya satuan acuan yang diganti, nilai koordinat suatu titik fisik bisa berubah. Jadi koordinat mengandung pilihan sistem. Contoh: posisi 3 meter dari titik asal juga 300 cm bila satuan acuannya sentimeter. Benda tidak berpindah ketika satuan diganti.
 
@@ -67,7 +79,9 @@ Kita sudah belajar bahwa himpunan adalah koleksi yang ditentukan oleh anggotanya
 | $\mathbb R\setminus\mathbb Q$ | Bilangan irasional (irrational, awalan penyangkalan pada rational) | Real yang tidak rasional |
 | $\mathbb R$ | Bilangan real | Semua koordinat real pada garis bilangan ideal |
 
-Lang dan Ellis memakai konvensi yang berbeda untuk 0 pada bilangan asli. Pada bagian latihan ini gunakan $\mathbb N_+$ secara eksplisit jika mulai dari 1 dan $\mathbb N_0$ jika memasukkan 0. Dalam pola Ellis, $\mathbb N=\mathbb N_+$ dan $W=\mathbb N_0$. Bab 0.1 telah menjelaskan bahwa konvensi Lang memasukkan 0. Ketika membaca sumber lain, periksa deklarasi penulisnya. Tidak ada perselisihan tentang bilangan 0 itu sendiri, hanya nama kumpulannya.
+Lang dan Ellis memakai konvensi yang berbeda untuk 0 pada bilangan asli. Pada bagian latihan ini gunakan $\mathbb N_+$ secara eksplisit jika mulai dari 1 dan $\mathbb N_0$ jika memasukkan 0. Dalam pola Ellis, $\mathbb N=\mathbb N_+$ dan $W=\mathbb N_0$.
+
+Bab 0.1 telah menjelaskan bahwa konvensi Lang memasukkan 0. Ketika membaca sumber lain, periksa deklarasi penulisnya. Tidak ada perselisihan tentang bilangan 0 itu sendiri, hanya nama kumpulannya.
 
 Notasi $\mathbb Z$ adalah konvensi bilangan bulat, $\mathbb Q$ konvensi bilangan rasional. Garis miring terbalik dalam $\mathbb R\setminus\mathbb Q$ berarti selisih himpunan: semua yang ada di kiri tetapi tidak di kanan, bukan pembagian aritmetis. Sebagian buku menggunakan $Ir$ untuk irasional. Maka hierarkinya:
 
@@ -90,15 +104,23 @@ Klasifikasikan beberapa nilai:
 | $\sqrt2$ | akar positif dari 2 | Irasional, real |
 | $7/0$ | tidak terdefinisi | Tidak satu pun; penulisan ini bukan nilai real. |
 
-Perhatikan bahwa "pecahan" juga dapat dipakai untuk menyebut ekspresi $m/n$. Bilangan bulat tidak berhenti menjadi bulat jika ditulis sebagai pecahan. Semua bulat adalah rasional karena untuk setiap $n\in\mathbb Z$, kita punya $n=n/1$ dengan penyebut nonnol. Konversnya salah: $5/3$ tidak bulat. Bisa dua rasional bukan bulat menghasilkan bulat? Tentu, $2/7+5/7=1$. Tidak ada bilangan yang sekaligus rasional dan irasional, sebab irasional didefinisikan sebagai real bukan rasional. Setiap real masuk tepat salah satu dari dua kategori ini. Noncontoh irasional: $0.123123123\ldots$ mempunyai blok berulang, sehingga rasional meskipun tidak berhenti.
+Perhatikan bahwa "pecahan" juga dapat dipakai untuk menyebut ekspresi $m/n$. Bilangan bulat tidak berhenti menjadi bulat jika ditulis sebagai pecahan. Semua bulat adalah rasional karena untuk setiap $n\in\mathbb Z$, kita punya $n=n/1$ dengan penyebut nonnol.
+
+Konversnya salah: $5/3$ tidak bulat. Bisa dua rasional bukan bulat menghasilkan bulat? Tentu, $2/7+5/7=1$. Tidak ada bilangan yang sekaligus rasional dan irasional, sebab irasional didefinisikan sebagai real bukan rasional.
+
+Setiap real masuk tepat salah satu dari dua kategori ini. Noncontoh irasional: $0.123123123\ldots$ mempunyai blok berulang, sehingga rasional meskipun tidak berhenti.
 
 ### Mengapa pembagian nol bukan bilangan kategori lain?
 
-Definisi hasil bagi $a/b$ mencari satu bilangan $q$ sehingga $bq=a$, dengan $b\ne0$. Jika $b=0$ dan $a\ne0$, persamaan $0q=a$ tidak memiliki solusi karena $0q=0$. Jika $a=0$ juga, setiap real memenuhi $0q=0$, sehingga tidak menentukan satu hasil bagi tertentu. Dalam kedua kasus $a/0$ tidak terdefinisi sebagai operasi real. $0/0$ bukan simbol untuk bilangan tak hingga, bukan bilangan irasional, dan tidak mempunyai nilai sah. Ungkapan bentuk tak tentu dalam kalkulus akan dibedakan dari evaluasi literal $0/0$.
+Definisi hasil bagi $a/b$ mencari satu bilangan $q$ sehingga $bq=a$, dengan $b\ne0$. Jika $b=0$ dan $a\ne0$, persamaan $0q=a$ tidak memiliki solusi karena $0q=0$. Jika $a=0$ juga, setiap real memenuhi $0q=0$, sehingga tidak menentukan satu hasil bagi tertentu.
+
+Dalam kedua kasus $a/0$ tidak terdefinisi sebagai operasi real. $0/0$ bukan simbol untuk bilangan tak hingga, bukan bilangan irasional, dan tidak mempunyai nilai sah. Ungkapan bentuk tak tentu dalam kalkulus akan dibedakan dari evaluasi literal $0/0$.
 
 ### Desimal dan kelas rasional
 
-Bab 0.3 membuktikan bahwa pecahan tereduksi mempunyai desimal berhenti tepat ketika penyebutnya hanya mempunyai faktor prima 2 dan 5. Untuk desimal tak berhenti, pembagian bersusun pada pecahan rasional hanya memiliki sejumlah sisa yang terbatas; jika tidak berakhir, sisa berulang dan digit setelahnya juga berulang periodik. Sebaliknya, bila desimal akhirnya berulang, penggeseran dengan pangkat 10 mengurangi ekor yang sama dan menghasilkan persamaan yang mengungkapkannya sebagai pecahan.
+Bab 0.3 membuktikan bahwa pecahan tereduksi mempunyai desimal berhenti tepat ketika penyebutnya hanya mempunyai faktor prima 2 dan 5. Untuk desimal tak berhenti, pembagian bersusun pada pecahan rasional hanya memiliki sejumlah sisa yang terbatas; jika tidak berakhir, sisa berulang dan digit setelahnya juga berulang periodik.
+
+Sebaliknya, bila desimal akhirnya berulang, penggeseran dengan pangkat 10 mengurangi ekor yang sama dan menghasilkan persamaan yang mengungkapkannya sebagai pecahan.
 
 Contoh baru, $u=0.1\overline{36}=0.1363636\ldots$. Kalikan 10 untuk membawa blok berulang ke depan, lalu 100 lagi untuk menyelaraskan ekor:
 
@@ -110,7 +132,11 @@ Contoh baru, $u=0.1\overline{36}=0.1363636\ldots$. Kalikan 10 untuk membawa blok
 \end{aligned}
 ```
 
-Kita memakai manipulasi desimal berulang yang dibenarkan Bab 0.3. Desimal tak berhenti dan tidak akhirnya periodik menyatakan irasional. Sebagai contoh konstruksi, tulis $0.101001000100001\ldots$ dengan satu angka 1 dipisahkan deret nol yang panjangnya makin besar. Jika ada periode digit dengan panjang tetap yang berlaku akhirnya, dan blok itu mengandung 1, maka tak mungkin muncul ruas nol yang makin panjang tanpa batas. Jika blok tidak mengandung 1, sesudah suatu posisi semua digit nol, berlawanan dengan konstruksi. Jadi tidak akhirnya periodik. Akar 2 adalah irasional dengan alasan yang berbeda (bukti paritas); $\pi$ juga irasional, tetapi teorema irasionalitas $\pi$ tidak dibuktikan di bab ini. Jangan memakai beberapa angka desimal pertama untuk membuktikannya.
+Kita memakai manipulasi desimal berulang yang dibenarkan Bab 0.3. Desimal tak berhenti dan tidak akhirnya periodik menyatakan irasional. Sebagai contoh konstruksi, tulis $0.101001000100001\ldots$ dengan satu angka 1 dipisahkan deret nol yang panjangnya makin besar.
+
+Jika ada periode digit dengan panjang tetap yang berlaku akhirnya, dan blok itu mengandung 1, maka tak mungkin muncul ruas nol yang makin panjang tanpa batas. Jika blok tidak mengandung 1, sesudah suatu posisi semua digit nol, berlawanan dengan konstruksi.
+
+Jadi tidak akhirnya periodik. Akar 2 adalah irasional dengan alasan yang berbeda (bukti paritas); $\pi$ juga irasional, tetapi teorema irasionalitas $\pi$ tidak dibuktikan di bab ini. Jangan memakai beberapa angka desimal pertama untuk membuktikannya.
 
 ## 4. Urutan, tanda, dan sifat kepositifan
 
@@ -123,7 +149,9 @@ Dalam representasi standar, bilangan di kanan nol positif, di kiri nol negatif. 
 - Jika $a,b$ positif, maka $a+b$ dan $ab$ positif.
 - Untuk setiap real $a$, tepat satu berlaku: $a=0$, $a$ positif, atau $-a$ positif.
 
-Ini adalah sifat dasar (diasumsikan pada tahap ini), dipadukan dengan hukum operasi real yang diperkenalkan pada Bab 1.2. Kita akan menyusun kembali hukum operasi dalam 2.1 B. Definisikan $a>b$ jika $a-b$ positif. Simetrisnya $a<b$ berarti $b>a$. $a\ge b$ berarti $a>b$ atau $a=b$. Secara geometris, $a>b$ berarti posisi $a$ lebih ke kanan daripada $b$. Tanda $>$ bukan berarti jarak lebih jauh dari nol: $-1>-6$ meskipun $-6$ lebih jauh dari nol.
+Ini adalah sifat dasar (diasumsikan pada tahap ini), dipadukan dengan hukum operasi real yang diperkenalkan pada Bab 1.2. Kita akan menyusun kembali hukum operasi dalam 2.1 B. Definisikan $a>b$ jika $a-b$ positif. Simetrisnya $a<b$ berarti $b>a$. $a\ge b$ berarti $a>b$ atau $a=b$.
+
+Secara geometris, $a>b$ berarti posisi $a$ lebih ke kanan daripada $b$. Tanda $>$ bukan berarti jarak lebih jauh dari nol: $-1>-6$ meskipun $-6$ lebih jauh dari nol.
 
 ### Apa yang dapat kita turunkan dari sifat tersebut?
 
@@ -147,15 +175,23 @@ Jika $a>b$, maka selisih tetap positif, jadi $a+k>b+k$. Arah terbalik juga berla
 
 ### Tidak ada real terbesar atau terkecil
 
-Untuk setiap $x\in\mathbb R$, $x+1>x$ karena $(x+1)-x=1>0$. Demikian pula $x-1<x$. Jadi real tidak memiliki anggota terbesar maupun terkecil. Bilangan bulat juga demikian, karena $x\pm1$ tetap bulat. Positif tidak memiliki maksimum; negatif tidak memiliki minimum. Bilangan cacah mempunyai minimum 0; bilangan asli positif minimum 1. Berbeda dengan koleksi tak terbatas, kumpulan bulat dua digit memiliki maksimum 99. Selalu sebut domain sebelum mengklaim maksimum atau minimum (Latin *maximus* terbesar dan *minimus* terkecil).
+Untuk setiap $x\in\mathbb R$, $x+1>x$ karena $(x+1)-x=1>0$. Demikian pula $x-1<x$. Jadi real tidak memiliki anggota terbesar maupun terkecil. Bilangan bulat juga demikian, karena $x\pm1$ tetap bulat. Positif tidak memiliki maksimum; negatif tidak memiliki minimum.
 
-Antara dua bilangan real $a<b$ juga selalu ada satu real $m=(a+b)/2$: $m-a=(b-a)/2>0$ dan $b-m=(b-a)/2>0$ karena penyebut 2 positif, inversnya positif (jika $1/2$ negatif, $-1/2$ positif dan $2(-1/2)=-1>0$, kontradiksi). Dengan mengulangi pemilihan titik tengah, kita mendapat tak berhingga banyak titik antara $a$ dan $b$. Khusus antara 0 dan 1, misalnya $1/2,1/4,1/8,\ldots$ berbeda satu sama lain dan semua berada di dalam. Ini menjelaskan kerapatan posisi, bukan bukti bahwa real memiliki kardinalitas tertentu. Teori ukuran himpunan tak berhingga yang berbeda dengan bilangan bulat tidak diperlukan untuk memahami garis ini.
+Bilangan cacah mempunyai minimum 0; bilangan asli positif minimum 1. Berbeda dengan koleksi tak terbatas, kumpulan bulat dua digit memiliki maksimum 99. Selalu sebut domain sebelum mengklaim maksimum atau minimum (Latin *maximus* terbesar dan *minimus* terkecil).
+
+Antara dua bilangan real $a<b$ juga selalu ada satu real $m=(a+b)/2$: $m-a=(b-a)/2>0$ dan $b-m=(b-a)/2>0$ karena penyebut 2 positif, inversnya positif (jika $1/2$ negatif, $-1/2$ positif dan $2(-1/2)=-1>0$, kontradiksi).
+
+Dengan mengulangi pemilihan titik tengah, kita mendapat tak berhingga banyak titik antara $a$ dan $b$. Khusus antara 0 dan 1, misalnya $1/2,1/4,1/8,\ldots$ berbeda satu sama lain dan semua berada di dalam. Ini menjelaskan kerapatan posisi, bukan bukti bahwa real memiliki kardinalitas tertentu.
+
+Teori ukuran himpunan tak berhingga yang berbeda dengan bilangan bulat tidak diperlukan untuk memahami garis ini.
 
 ## 5. Menggambar himpunan bilangan: diskret versus interval
 
 *Kredit:* R2 §2.3.9–2.3.12, hlm. 59–63. Terminologi interval diperkenalkan pada bagian 2 dan akan diterapkan untuk solusi pertidaksamaan Bab 2.2.
 
-Diskret (*discrete*, keluarga Latin *discretus*, terpisah) dalam pembahasan garis berarti titik-titik tertentu tanpa mengikutsertakan seluruh posisi di antaranya. Kontinu (*continuous*, Latin *continuus*, berkesinambungan) menggambarkan bagian garis tanpa lompatan di dalam interval. Ini gambaran intuitif, bukan definisi formal kontinuitas fungsi yang akan dipelajari di Calculus I.
+Diskret (*discrete*, keluarga Latin *discretus*, terpisah) dalam pembahasan garis berarti titik-titik tertentu tanpa mengikutsertakan seluruh posisi di antaranya. Kontinu (*continuous*, Latin *continuus*, berkesinambungan) menggambarkan bagian garis tanpa lompatan di dalam interval.
+
+Ini gambaran intuitif, bukan definisi formal kontinuitas fungsi yang akan dipelajari di Calculus I.
 
 Pertimbangkan kondisi $-2\le x<3$. Ini disebut pertidaksamaan majemuk (compound inequality), sebab menyatakan dua syarat sekaligus: $x\ge-2$ dan $x<3$. Jika domain bulat, objek yang memenuhi adalah $-2,-1,0,1,2$. Jika domain cacah, $0,1,2$. Jika domain asli positif, $1,2$. Jika domain real, ada tak berhingga titik; gunakan interval.
 
@@ -177,7 +213,11 @@ Domain R:   ●═════════════════════�
            -2   -1    0    1    2    3
 ```
 
-Dua gambar mewakili kondisi yang sama pada domain berbeda. Grafik pertama tidak mengarsir ruang di antara titik karena misalnya $-1.5$ bukan bulat. Dalam gambar kedua batas kanan 3 kosong, bukan berarti 3 dihapus dari seluruh garis real, hanya tidak anggota subset tertentu. Untuk kondisi $x<3$ tanpa batas kiri, gunakan $(-\infty,3)$; tanda $\infty$ (infinity, Latin *infinitas*, tanpa batas) melukiskan tak berbatas, bukan suatu bilangan real yang dapat dimasukkan sebagai titik. Pada $a=b$ interval $[a,a]=\{a\}$; $(a,a)$ kosong. Bila $a>b$, syarat maju $a\le x\le b$ mustahil, jadi koleksi kosong, bukan interval negatif. Panjang interval tidak sama dengan nilai batas.
+Dua gambar mewakili kondisi yang sama pada domain berbeda. Grafik pertama tidak mengarsir ruang di antara titik karena misalnya $-1.5$ bukan bulat. Dalam gambar kedua batas kanan 3 kosong, bukan berarti 3 dihapus dari seluruh garis real, hanya tidak anggota subset tertentu.
+
+Untuk kondisi $x<3$ tanpa batas kiri, gunakan $(-\infty,3)$; tanda $\infty$ (infinity, Latin *infinitas*, tanpa batas) melukiskan tak berbatas, bukan suatu bilangan real yang dapat dimasukkan sebagai titik. Pada $a=b$ interval $[a,a]=\{a\}$; $(a,a)$ kosong.
+
+Bila $a>b$, syarat maju $a\le x\le b$ mustahil, jadi koleksi kosong, bukan interval negatif. Panjang interval tidak sama dengan nilai batas.
 
 Untuk pernyataan $x>2$ dan $x<-3$, tidak ada anggota real. Jika keduanya benar, transitivitas memaksa $2<-3$, yang salah. Bila kondisi yang sama disambungkan dengan "atau", ada banyak solusi di kedua sisi. Perhatikan bahasa logika, tidak sekadar garis.
 
@@ -190,7 +230,9 @@ Simbol plus dan minus sering membuat bingung karena masing-masing memiliki dua p
 - Di depan satu bilangan atau ekspresi, tanda mempunyai satu operand (*unary*, satu masukan; keluarga Latin *unus* satu). $+5$ berarti 5, sedangkan $-(a)$ menunjuk lawan dari nilai $a$.
 - Di antara dua ekspresi, plus atau minus adalah operasi dua operand (biner). $u+v$ berarti jumlah dan $u-v$ berarti selisih.
 
-Untuk bilangan numerik dengan besar positif seperti 5, $-5$ dibaca “negatif lima”, $+5$ “positif lima”; tanda plus dapat ditinggalkan sehingga $5$ berarti angka positif. Pada $9-5$, bacakan “sembilan dikurangi lima”. Pada $9-(-5)$, bacakan “sembilan dikurangi negatif lima”. Pada $-3+(-8)$, bacakan “negatif tiga ditambah negatif delapan”. Pembacaan ini menolong membedakan operasi dari penanda nilai.
+Untuk bilangan numerik dengan besar positif seperti 5, $-5$ dibaca “negatif lima”, $+5$ “positif lima”; tanda plus dapat ditinggalkan sehingga $5$ berarti angka positif. Pada $9-5$, bacakan “sembilan dikurangi lima”. Pada $9-(-5)$, bacakan “sembilan dikurangi negatif lima”.
+
+Pada $-3+(-8)$, bacakan “negatif tiga ditambah negatif delapan”. Pembacaan ini menolong membedakan operasi dari penanda nilai.
 
 Khusus simbol $-a$ dengan $a$ variabel, jangan menyebutnya pasti bilangan negatif. Kita belum mengetahui tanda $a$. Jika $a=4$, maka $-a=-4$ negatif. Jika $a=-4$, maka $-a=4$ positif. Jika $a=0$, $-a=0$. Tanda unary minus adalah operasi mengambil lawan, bukan instruksi menjadikan semua nilai negatif.
 
@@ -206,9 +248,13 @@ Mengapa $-(-a)=a$ bukan sekadar aturan "minus ketemu minus jadi plus"? Invers ad
 
 Khusus $-a$, karena $(-a)+a=0$, maka $a$ adalah invers aditifnya yang unik. Di sisi lain menurut definisi invers dari $-a$ adalah $-(-a)$. Jadi $-(-a)=a$. Bukan aturan perkalian tanda, melainkan penerapan invers dua kali.
 
-Contoh bentuk bertingkat: $-\{-[-(-12)]\}$. Mulai terdalam: $-(-12)=12$, lalu $-[12]=-12$, kemudian $-\{-12\}=12$. Empat tanda unary di depan 12 menghasilkan 12. Namun jika tanda-tandanya bukan semua unary, kamu harus mengikuti struktur operasi. Misalnya $7-(-5)-(-4)$ adalah dua pengurangan, yang dapat ditulis $7+5+4=16$, sebab setiap pengurangan didefinisikan sebagai penjumlahan lawan: $a-b=a+(-b)$. Jangan "mencoret" dua tanda yang berjauhan tanpa memeriksa struktur.
+Contoh bentuk bertingkat: $-\{-[-(-12)]\}$. Mulai terdalam: $-(-12)=12$, lalu $-[12]=-12$, kemudian $-\{-12\}=12$. Empat tanda unary di depan 12 menghasilkan 12. Namun jika tanda-tandanya bukan semua unary, kamu harus mengikuti struktur operasi.
 
-Pada konteks fisik, tanda merupakan pilihan model. Pilih permukaan air sebagai nol dan arah atas positif. Posisi penyelam 3 meter di bawah air adalah $-3$ m; posisi 3 meter di atas permukaan adalah $+3$ m. Kedua magnitudo (magnitude, dari Latin *magnitudo*, kebesaran) sama, posisi berbeda. Bila arah acuan dibalik, koordinat berubah tanda tetapi jaraknya tetap. Tidak semua angka fisik dapat negatif; panjang yang didefinisikan sebagai jarak tidak negatif, tetapi koordinat bertanda atau perubahan panjang bisa negatif.
+Misalnya $7-(-5)-(-4)$ adalah dua pengurangan, yang dapat ditulis $7+5+4=16$, sebab setiap pengurangan didefinisikan sebagai penjumlahan lawan: $a-b=a+(-b)$. Jangan "mencoret" dua tanda yang berjauhan tanpa memeriksa struktur.
+
+Pada konteks fisik, tanda merupakan pilihan model. Pilih permukaan air sebagai nol dan arah atas positif. Posisi penyelam 3 meter di bawah air adalah $-3$ m; posisi 3 meter di atas permukaan adalah $+3$ m. Kedua magnitudo (magnitude, dari Latin *magnitudo*, kebesaran) sama, posisi berbeda.
+
+Bila arah acuan dibalik, koordinat berubah tanda tetapi jaraknya tetap. Tidak semua angka fisik dapat negatif; panjang yang didefinisikan sebagai jarak tidak negatif, tetapi koordinat bertanda atau perubahan panjang bisa negatif.
 
 ## 7. Nilai mutlak: jarak tanpa arah
 
@@ -243,13 +289,17 @@ Pertama $|a|=0$ jika dan hanya jika $a=0$. Jika $a=0$, definisi memberi 0. Jika 
 
 Kedua $|-a|=|a|$. Untuk $a>0$, $-a<0$, sehingga $|-a|=-(-a)=a=|a|$. Untuk $a<0$, $-a>0$, sehingga $|-a|=-a=|a|$. Jika nol, kedua sisi nol. Maka $|a-b|=|b-a|$ karena $b-a=-(a-b)$ dan sifat tadi berlaku pada seluruh real.
 
-Ketiga $|ab|=|a||b|$. Jika salah satu nol, kedua sisi nol. Jika keduanya positif, hasil kali positif dan $|ab|=ab=|a||b|$. Jika keduanya negatif, $( -a)(-b)=ab$ positif, jadi $|ab|=ab=(-a)(-b)$. Jika $a>0,b<0$, hasil kali negatif: $a(-b)>0$ dan $ab=-a(-b)<0$, sehingga $|ab|=a(-b)=|a||b|$. Kasus $a<0,b>0$ diperoleh dengan menukar faktor karena komutatif. Ini demonstrasi yang meliputi semua kemungkinan, tidak hanya contoh angka.
+Ketiga $|ab|=|a||b|$. Jika salah satu nol, kedua sisi nol. Jika keduanya positif, hasil kali positif dan $|ab|=ab=|a||b|$. Jika keduanya negatif, $( -a)(-b)=ab$ positif, jadi $|ab|=ab=(-a)(-b)$. Jika $a>0,b<0$, hasil kali negatif: $a(-b)>0$ dan $ab=-a(-b)<0$, sehingga $|ab|=a(-b)=|a||b|$.
+
+Kasus $a<0,b>0$ diperoleh dengan menukar faktor karena komutatif. Ini demonstrasi yang meliputi semua kemungkinan, tidak hanya contoh angka.
 
 Sebaliknya $|a+b|=|a|+|b|$ **tidak selalu** benar: untuk $a=-3,b=5$, kiri 2, kanan 8. Untuk tanda sejenis berlaku kesamaan; pertidaksamaan yang selalu benar ialah $|a+b|\le |a|+|b|$, akan dibuktikan pada pembahasan urutan dan operasi berikutnya. Ini penting saat menggabungkan kesalahan pengukuran atau jarak.
 
 ### Hubungan dengan akar kuadrat utama
 
-Kita menerima sifat real bahwa setiap bilangan positif memiliki akar kuadrat (R1 §2 hlm. 64–65). Selanjutnya, jika $r^2=k>0$, setiap solusi lain $t$ memenuhi $(t-r)(t+r)=0$ dari selisih kuadrat, jadi $t=r$ atau $t=-r$. Karena $k>0$, $r\ne0$ dan tepat satu dari $r,-r$ positif. Definisikan $\sqrt k$ sebagai akar nonnegatif yang unik; khusus $\sqrt0=0$. Untuk semua $a$ real, $|a|$ nonnegatif dan kuadratnya $a^2$ baik saat $a\ge0$ maupun saat $a<0$. Oleh keunikan akar nonnegatif,
+Kita menerima sifat real bahwa setiap bilangan positif memiliki akar kuadrat (R1 §2 hlm. 64–65). Selanjutnya, jika $r^2=k>0$, setiap solusi lain $t$ memenuhi $(t-r)(t+r)=0$ dari selisih kuadrat, jadi $t=r$ atau $t=-r$. Karena $k>0$, $r\ne0$ dan tepat satu dari $r,-r$ positif.
+
+Definisikan $\sqrt k$ sebagai akar nonnegatif yang unik; khusus $\sqrt0=0$. Untuk semua $a$ real, $|a|$ nonnegatif dan kuadratnya $a^2$ baik saat $a\ge0$ maupun saat $a<0$. Oleh keunikan akar nonnegatif,
 
 ```math
 \sqrt{a^2}=|a|.
@@ -273,7 +323,9 @@ Jarak dan perpindahan berbeda. Dari posisi $-2$ ke 4, perpindahan $4-(-2)=6$, ja
 
 ### Persamaan nilai mutlak
 
-Misalkan $c$ real tetap dan $u$ real. Bila $c>0$, persamaan $|u|=c$ ekuivalen dengan $u=c$ atau $u=-c$. Untuk membuktikan, apabila $u\ge0$, definisi memberi $u=c$. Jika $u<0$, definisi memberi $-u=c$, sehingga $u=-c$. Sebaliknya kedua nilai memenuhi. Jika $c=0$ hanya $u=0$, jika $c<0$ tidak ada solusi. Inilah alasan bentuk kasus, bukan mantra "langsung tambah ±".
+Misalkan $c$ real tetap dan $u$ real. Bila $c>0$, persamaan $|u|=c$ ekuivalen dengan $u=c$ atau $u=-c$. Untuk membuktikan, apabila $u\ge0$, definisi memberi $u=c$. Jika $u<0$, definisi memberi $-u=c$, sehingga $u=-c$. Sebaliknya kedua nilai memenuhi.
+
+Jika $c=0$ hanya $u=0$, jika $c<0$ tidak ada solusi. Inilah alasan bentuk kasus, bukan mantra "langsung tambah ±".
 
 Tentukan semua real dengan $|x-4|=6$. Secara geometri, kita mencari posisi berjarak 6 dari titik 4, yaitu kiri $4-6=-2$, kanan $4+6=10$. Secara aljabar:
 
@@ -287,7 +339,9 @@ Tentukan semua real dengan $|x-4|=6$. Secara geometri, kita mencari posisi berja
 
 Substitusi kedua: $|10-4|=6$, $|-2-4|=6$. Tidak ada solusi lain menurut pembuktian di atas.
 
-Contoh dengan koefisien, $|3x+2|=7$. Arah pertama $3x+2=7$ memberi $x=5/3$, arah kedua $3x+2=-7$ memberi $x=-3$. Cek: $|3(5/3)+2|=7$; $|3(-3)+2|=|-7|=7$. Jika tertulis $|0x+2|=2$, semua $x$ real memenuhi; jika $|0x+2|=3$, tidak ada solusi. Jika $|2x-6|=0$, hanya satu solusi $x=3$; jika $|2x-6|=-1$, tidak ada solusi karena sisi kiri nonnegatif. Ketika nanti kita menyelesaikan pertidaksamaan nilai mutlak, jangan memakai rumus persamaan begitu saja.
+Contoh dengan koefisien, $|3x+2|=7$. Arah pertama $3x+2=7$ memberi $x=5/3$, arah kedua $3x+2=-7$ memberi $x=-3$. Cek: $|3(5/3)+2|=7$; $|3(-3)+2|=|-7|=7$. Jika tertulis $|0x+2|=2$, semua $x$ real memenuhi; jika $|0x+2|=3$, tidak ada solusi.
+
+Jika $|2x-6|=0$, hanya satu solusi $x=3$; jika $|2x-6|=-1$, tidak ada solusi karena sisi kiri nonnegatif. Ketika nanti kita menyelesaikan pertidaksamaan nilai mutlak, jangan memakai rumus persamaan begitu saja.
 
 ### Tiga situasi konkret
 
@@ -444,7 +498,9 @@ Target minimal 28 dari 34 poin (2 per soal). Jika tidak bisa membedakan kasus no
 
 ## 12. Ringkasan dan jejak sumber
 
-Kita kini mempunyai garis sebagai representasi real, klasifikasi bilangan, dasar kepositifan, definisi urutan, notasi interval, lawan bilangan, dan nilai mutlak yang ditentukan tanda. Semua jenis contoh dan latihan inti R2 §2.3, §3.2 dan §3.3, termasuk review di batas seksi, tercakup di bagian ini dan bab fondasi sebelumnya. Pembahasan hukum operasi lengkap dan aritmetika real bertanda menyusul pada Bab 2.1 B. Seluruh R1 Bab 3 §§1–2 dibaca, tetapi sifat operasi, sistem dua objek berbasis paritas, rasionalisasi (termasuk pembilang), bentuk $c+d\sqrt a$ dan persamaan akar harus dituntaskan pada bagian B atau Bab 3.3–3.4 sebelum seksi sumber ditutup. Jangan salah memahami status membaca sebagai penyelesaian naskah.
+Kita kini mempunyai garis sebagai representasi real, klasifikasi bilangan, dasar kepositifan, definisi urutan, notasi interval, lawan bilangan, dan nilai mutlak yang ditentukan tanda. Semua jenis contoh dan latihan inti R2 §2.3, §3.2 dan §3.3, termasuk review di batas seksi, tercakup di bagian ini dan bab fondasi sebelumnya.
+
+Pembahasan hukum operasi lengkap dan aritmetika real bertanda menyusul pada Bab 2.1 B. Seluruh R1 Bab 3 §§1–2 dibaca, tetapi sifat operasi, sistem dua objek berbasis paritas, rasionalisasi (termasuk pembilang), bentuk $c+d\sqrt a$ dan persamaan akar harus dituntaskan pada bagian B atau Bab 3.3–3.4 sebelum seksi sumber ditutup. Jangan salah memahami status membaca sebagai penyelesaian naskah.
 
 - [R1](../../REFERENCES.md#r1), Serge Lang, *Basic Mathematics*, 1971, Bab 3 §1 hlm. 61–63 dan §2 hlm. 64–70 sampai sebelum heading §3. Kredit definisi real, positivitas, akar utama, nilai mutlak, metode penjelasan dan latihan.
 - [R2](../../REFERENCES.md#r2), Ellis–Burzynski, *Elementary Algebra*, revisi 2009/PDF 2010, §2.3 hlm. 55–63 (hingga §2.4), §3.2 hlm. 122–126, §3.3 hlm. 127–131. Kredit representasi, klasifikasi, urutan, keterampilan membaca tanda, nilai mutlak dan aplikasi. Latihan disusun baru.

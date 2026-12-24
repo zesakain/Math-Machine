@@ -6,21 +6,21 @@
 
 Pada Bab 3.2 A kita sudah mampu melengkapi lubang dalam persamaan bentuk perkalian, misalnya $7x\cdot\Box=21x^3-14x^2$. Sekarang lubangnya ada di kedua tempat:
 
-$$
+```math
 21x^3-14x^2=\Box\cdot\Box.
-$$
+```
 
 Pertanyaan pertama bukan “rumus apa yang perlu dihafal?” tetapi “apa yang dimiliki kedua suku itu secara bersamaan?”
 
 Bayangkan terdapat 21 kelompok potongan yang masing-masing berjumlah $x^3$ dan 14 kelompok yang masing-masing berjumlah $x^2$ dengan tanda pengurangan. Kita tidak perlu menyatakan bahwa $x$ adalah panjang atau bahwa potongan negatif adalah objek fisik. Analogi tersebut hanya untuk mengenali struktur. Secara eksak, karena $21=7\cdot3$, $14=7\cdot2$, $x^3=x^2x$, maka
 
-$$
+```math
 \begin{aligned}
 21x^3-14x^2
  &= (7x^2)(3x)-(7x^2)(2)\\
  &=7x^2(3x-2).
 \end{aligned}
-$$
+```
 
 Ada banyak bentuk benar: $7x(3x^2-2x)$, $x^2(21x-14)$, bahkan $(-7x^2)(-3x+2)$. Kita mencari suatu faktor monomial yang memuat seluruh pembagian bersama atas koefisien bulat dan pangkat peubah. Bentuk pertama meninggalkan faktor $x$ yang sebenarnya masih bisa keluar. Bentuk kedua masih memiliki pembagi $7$ pada setiap koefisien. Bentuk ketiga menggunakan tanda minus pada faktor luar tetapi memenuhi tujuan yang sama.
 
@@ -45,9 +45,9 @@ Perhatikan bahwa di polinomial berkoefisien real, angka nonnol berapa pun dapat 
 
 Untuk bentuk baku yang bukan nol, tulis setiap suku sebagai koefisien nonnol dikali peubah berpangkat bilangan bulat tak negatif. Misalnya:
 
-$$
+```math
 P=36a^5b^2c-24a^3b^4c^3+60a^4bc^2.
-$$
+```
 
 Buat tabel pembagian informasi, jangan tebak dari suku pertama saja.
 
@@ -62,27 +62,33 @@ Angka koefisien di bagian bersama adalah FPB (gunakan faktor prima atau algoritm
 
 Dari tabel, $D=12a^3bc$. Bagi setiap suku secara formal dengan monomial itu, dengan menuliskan sisa melalui perhitungan koefisien dan pengurangan pangkat:
 
-$$
+```math
 \begin{aligned}
 36a^5b^2c&=D(3a^2b),\\
 -24a^3b^4c^3&=D(-2b^3c^2),\\
 60a^4bc^2&=D(5ac).
 \end{aligned}
-$$
+```
 
 Tambahkan ketiganya melalui distribusi balik:
 
-$$P=12a^3bc(3a^2b-2b^3c^2+5ac).$$
+```math
+P=12a^3bc(3a^2b-2b^3c^2+5ac).
+```
 
 Suku terakhir dalam kelompok kembali menghasilkan $60a^4bc^2$, bukan $60a^5bc^2$. Tuliskan hasil perkalian balik satu per satu bila Anda belum yakin.
 
 **Bukti untuk banyak suku dan banyak peubah.** Misalkan $t_i=c_i x_1^{e_{i1}}\cdots x_k^{e_{ik}}$, dengan $c_i$ bulat nonnol dan seluruh $e_{ij}\ge0$ integer. Tetapkan $g=\operatorname{FPB}(|c_1|,\ldots,|c_r|)$ dan $m_j=\min_i e_{ij}$. Definisikan
 
-$$D=g x_1^{m_1}\cdots x_k^{m_k}.$$
+```math
+D=g x_1^{m_1}\cdots x_k^{m_k}.
+```
 
 Karena $g$ membagi setiap $c_i$ dan $m_j\le e_{ij}$, bentuk
 
-$$Q_i=(c_i/g)x_1^{e_{i1}-m_1}\cdots x_k^{e_{ik}-m_k}$$
+```math
+Q_i=(c_i/g)x_1^{e_{i1}-m_1}\cdots x_k^{e_{ik}-m_k}
+```
 
 adalah monomial dengan koefisien bulat. Dengan perkalian, $DQ_i=t_i$. Distributivitas memberi $D\sum_i Q_i=\sum_i t_i=P$. Itu membuktikan $D$ benar-benar membagi semua suku. Sekarang anggap $E=d x_1^{n_1}\cdots x_k^{n_k}$ dengan $d\ne0$ bulat adalah faktor monomial lain yang membagi semua suku. Dari kriteria faktor monomial pada 3.2 A, $|d|$ membagi semua $|c_i|$, sehingga membagi $g$ menurut sifat FPB; $n_j\le e_{ij}$ untuk semua $i$, sehingga $n_j\le m_j$. Karenanya $E$ membagi $D$. Ini membuktikan “terbesar” dalam arti keterbagian. Sisa mempunyai FPB koefisien 1 dan minimum pangkat 0 pada setiap peubah: sebab setiap pangkat minimum dicapai setidaknya satu suku, dan pembagian dengan seluruh FPB menghilangkan pembagi numerik bersama selain 1 (dan −1).
 
@@ -96,11 +102,15 @@ adalah monomial dengan koefisien bulat. Dengan perkalian, $DQ_i=t_i$. Distributi
 
 Pertimbangkan $-45u^5+30u^3-15u^2$. GCF positif $15u^2$ menghasilkan
 
-$$15u^2(-3u^3+2u-1).$$
+```math
+15u^2(-3u^3+2u-1).
+```
 
 Keluarkan $-15u^2$ jika ingin suku pertama di dalam kurung positif:
 
-$$-15u^2(3u^3-2u+1).$$
+```math
+-15u^2(3u^3-2u+1).
+```
 
 Kedua jawaban setara karena perkalian dengan $-1$ dua kali tidak mengubah produk. R2 memakai pilihan bertanda negatif ketika bermanfaat; kita bedakan pilihan tanda dari definisi kanonis positif. Jangan hanya mengubah tanda suku pertama di kurung. Minus luar harus mengenai semua suku.
 
@@ -110,12 +120,16 @@ Contoh lain, $-6x^2-15x+9=-3(2x^2+5x-3)$. Coba ekspansikan $-3(-2x^2+5x-3)$. Has
 
 Cari faktor rasional dengan cara yang terdefinisi: kalikan semua koefisien dengan penyebut positif bersama $L$, hitung FPB bulat $h$ dari bilangan-bilangan hasilnya, lalu pakai $h/L$. Misalnya
 
-$$\frac{7}{12}x^4+\frac{35}{18}x^2.$$
+```math
+\frac{7}{12}x^4+\frac{35}{18}x^2.
+```
 
 Ambil $L=36$: hasil koefisien $21,70$ mempunyai FPB 7. Pangkat terendah 2, sehingga
 
-$$\frac{7}{12}x^4+\frac{35}{18}x^2
-=\frac{7}{36}x^2(3x^2+10).$$
+```math
+\frac{7}{12}x^4+\frac{35}{18}x^2
+=\frac{7}{36}x^2(3x^2+10).
+```
 
 Mengapa pemilihan $L$ tidak mengubah hasil ini? Untuk dua penyebut bersama $L_1,L_2$, ambil KPK $M$ keduanya. Mengalikan semua bilangan bulat dari $L_i$ dengan $M/L_i$ mengalikan FPB dengan konstanta positif itu. Membagi FPB baru dengan $M$ mengembalikan nilai $h_i/L_i$ pada kedua kasus. Jadi konvensi koefisien rasional ini konsisten. Artinya, sisa koefisien bulat saling tidak mempunyai pembagi bersama lebih besar dari 1. Bukan klaim bahwa ia adalah koefisien terbesar dari seluruh bilangan rasional.
 
@@ -133,25 +147,29 @@ Distribusi tidak mengatakan bahwa $A$ harus berupa satu huruf. Ia menyatakan $UA
 
 Ambil $7r(p+3)+11s(p+3)$. Dengan $A=p+3$,
 
-$$7rA+11sA=(7r+11s)A.$$
+```math
+7rA+11sA=(7r+11s)A.
+```
 
 Substitusikan kembali: $(p+3)(7r+11s)$. Huruf sementara hanya penamaan (bukan peubah bebas baru untuk sistem persamaan); pada seluruh langkah $A$ merepresentasikan ekspresi yang sama.
 
 Contoh dengan dua lapis faktor: $18x^3(y-8)-24x^2(y-8)$. Kedua suku mengandung $y-8$ dan $6x^2$,
 
-$$
+```math
 \begin{aligned}
 18x^3(y-8)-24x^2(y-8)
  &=(y-8)(18x^3-24x^2)\\
  &=6x^2(y-8)(3x-4).
 \end{aligned}
-$$
+```
 
 Kita dapat melakukan urutan sebaliknya: keluarkan $6x^2$ dahulu hingga $6x^2[3x(y-8)-4(y-8)]$, kemudian $y-8$. Hasil setara karena distribusi, asosiativitas dan komutativitas perkalian real.
 
 Perhatikan tanda kelompok. $u-v$ bukan $v-u$, tetapi $v-u=-(u-v)$. Untuk $5a(u-v)+9b(v-u)$, gantilah suku kedua dengan $-9b(u-v)$, lalu
 
-$$5a(u-v)+9b(v-u)=(u-v)(5a-9b).$$
+```math
+5a(u-v)+9b(v-u)=(u-v)(5a-9b).
+```
 
 Bila $u=v$, setiap kelompok bernilai nol. Identitas perkalian tetap sah. Jangan berpikir bahwa kita telah membagi dengan nol: konstruksi faktor dilakukan dari distribusi, bukan pembagian angka yang dihitung pada titik tersebut.
 
@@ -163,32 +181,34 @@ Semua contoh mengeluarkan faktor yang nyata dalam bentuk tertulis. Ini bukan alg
 
 Lihat $6ax+10ay-9bx-15by$. GCF monomial dari seluruh empat suku adalah 1. Namun mengelompokkan suku menghasilkan dua suku baru yang berbagi faktor:
 
-$$
+```math
 \begin{aligned}
 6ax+10ay-9bx-15by
 &=(6ax+10ay)+(-9bx-15by)\\
 &=2a(3x+5y)-3b(3x+5y)\\
 &=(2a-3b)(3x+5y).
 \end{aligned}
-$$
+```
 
 Bagaimana kita tahu itu bukan kebetulan? Karena faktor $3x+5y$ tampak persis sama setelah setiap pasangan difaktorkan. Langkah terakhir benar oleh distribusi balik. Terlebih dahulu tanda minus di depan pasangan kedua harus diterapkan merata. Bentuk $-3b(3x-5y)$ akan menghasilkan suku terakhir positif, bukan negatif.
 
 Ada pemasangan lain. Susun suku ke-1 bersama ke-3 dan ke-2 bersama ke-4:
 
-$$
+```math
 \begin{aligned}
 (6ax-9bx)+(10ay-15by)
 &=3x(2a-3b)+5y(2a-3b)\\
 &=(3x+5y)(2a-3b).
 \end{aligned}
-$$
+```
 
 Produk ini sama dengan sebelumnya. Komutativitas menjaga kesetaraan meski urutan faktor berubah.
 
 Coba $12x^2-8x-15xy+10y$. Bila pasangan awal tampak tidak menjanjikan, kumpulkan $12x^2-8x$ dan $-15xy+10y$. Tarik $4x$ dari yang pertama dan $-5y$ dari yang kedua:
 
-$$4x(3x-2)-5y(3x-2)=(4x-5y)(3x-2).$$
+```math
+4x(3x-2)-5y(3x-2)=(4x-5y)(3x-2).
+```
 
 Jika memilih $5y$ positif pada pasangan kedua, sisanya $-3x+2$ yakni negatif dari kelompok pertama. Menyamakan tanda dahulu adalah keputusan yang sah. Heuristik “ambil tanda suku pertama” sering membantu, tetapi pilihan tanda sebaliknya tetap menghasilkan identitas bila ditangani konsisten.
 
@@ -217,13 +237,13 @@ Sumber R2 memberikan tanda untuk mencoba pengelompokan: tidak ada faktor semua s
 
 Tidak adanya faktor bersama global juga bukan syarat mutlak. Untuk $30z^2a+18za-20z^2b-12zb$,
 
-$$
+```math
 \begin{aligned}
 &=2z(15za+9a-10zb-6b)\\
 &=2z[3a(5z+3)-2b(5z+3)]\\
 &=2z(3a-2b)(5z+3).
 \end{aligned}
-$$
+```
 
 GCF global dan pengelompokan justru bekerja sama. Selain itu pengelompokan tidak harus dua pasang jika suku lebih banyak: 
 $4au+4av+4aw-7bu-7bv-7bw=4a(u+v+w)-7b(u+v+w)=(4a-7b)(u+v+w)$. Prinsip dasarnya tetap distribusi.
@@ -449,7 +469,7 @@ Perhatikan hubungan faktor dengan sisa. Angka 1 boleh tidak ditulis di depan kur
 91. Suku pertama mempunyai pangkat $x=4<6$; hasil bagi memuat $x^{-2}y^6$. Minimum pangkat $y$ ialah 3, sehingga GCF adalah $x^4y^3$, sedangkan faktor yang diminta tidak membagi suku pertama.
 92. Tidak. Semua $c>0$ dapat dikeluarkan: $c[(5/c)x+10/c]$. Pemilihan $5$ adalah konvensi FPB koefisien bulat.
 93. $10a^2(p+q)^2[2(p+q)^2-3a]$. Pangkat bersama 2; distribusi balik memverifikasi.
-94. $ (v+w+z)(3u-5t+7)$. Kelompok berulang berlaku walaupun bernilai nol.
+94. $(v+w+z)(3u-5t+7)$. Kelompok berulang berlaku walaupun bernilai nol.
 95. $(35ax-15ay)+(14bx-6by)=5a(7x-3y)+2b(7x-3y)=(5a+2b)(7x-3y)$. Atau $(35ax+14bx)+(-15ay-6by)=7x(5a+2b)-3y(5a+2b)$, hasil sama.
 96. $a^2+4ab+4ab+16b^2=a(a+4b)+4b(a+4b)=(a+4b)^2$.
 97. $6a(x+y+z)-11b(x+y+z)=(6a-11b)(x+y+z)$.

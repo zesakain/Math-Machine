@@ -18,15 +18,45 @@ Perluasan yang kita tambahkan dari Lang: kondisi determinan nonnol dan tiga peub
 | Dua garis | Grafik pada sumbu sama | Titik potong bisa merupakan pendekatan |
 | Satu peubah mudah diisolasi | Substitusi | Kembali untuk peubah lain |
 | Koefisien dapat dilawankan | Eliminasi | Simpan baris awal atau pivot |
-| Baris hasil \(0=K\ne0\) | Kontradiksi | Himpunan kosong |
-| Baris hasil \(0=0\) | Identitas | Kondisi asal tetap berlaku |
-| Dua persamaan umum | Determinan \(\Delta=ad-bc\) | Bagi hanya jika \(\Delta\ne0\) |
+| Baris hasil $0=K\ne0$ | Kontradiksi | Himpunan kosong |
+| Baris hasil $0=0$ | Identitas | Kondisi asal tetap berlaku |
+| Dua persamaan umum | Determinan $\Delta=ad-bc$ | Bagi hanya jika $\Delta\ne0$ |
 | Tiga peubah | Eliminasi dua tahap | Pengecekan ke ketiga baris |
 | Situasi verbal | Lima tahap | Satuan, domain, kelayakan |
 
-Misal sistem \(4x-y=9,\ 2x+3y=1\). Dari pertama \(y=4x-9\); substitusi ke kedua \(2x+12x-27=1\Rightarrow14x=28\Rightarrow x=2,y=-1\). Dengan eliminasi, kalikan pertama 3 dan tambah kedua, hasil \(14x=28\) sama. Pemeriksaan \(8-(-1)=9,\ 4+3(-1)=1\). Grafik \(y=4x-9\) dan \(y=(1-2x)/3\) memiliki slope berbeda sehingga tepat satu pertemuan, \((2,-1)\).
+Misalkan sistemnya
 
-Pada \(\{3x+2y=6,\ -6x-4y=-12\}\), tambah dua kali pertama ke kedua memberi \(0=0\); masih ada garis \(3x+2y=6\), bukan seluruh bidang. Pada \(\{3x+2y=6,\ -6x-4y=-10\}\), tambah memberi \(0=2\), tidak mungkin. Pada dua baris seluruhnya nol, periksa konstanta dan bedakan seluruh bidang dari kosong. Dua garis vertikal berbeda juga inkonsisten. 
+$4x-y=9,\qquad 2x+3y=1.$
+
+**Substitusi.** Isolasi $y=4x-9$ dari persamaan pertama. Masukkan seluruh bentuk itu ke persamaan kedua.
+
+$2x+3(4x-9)=1$
+
+$14x=28,\qquad x=2.$
+
+$y=4(2)-9=-1.$
+
+**Eliminasi.** Kalikan persamaan pertama dengan 3, lalu jumlahkan dengan persamaan kedua. Hasilnya $14x=28$, sehingga nilai $x$ dan $y$ sama.
+
+**Pemeriksaan.** Pada persamaan pertama, $8-(-1)=9$. Pada persamaan kedua, $4+3(-1)=1$.
+
+Grafik $y=4x-9$ dan $y=(1-2x)/3$ mempunyai kemiringan berbeda. Keduanya bertemu tepat di $(2,-1)$.
+
+Perhatikan dua sistem yang hampir serupa.
+
+**Dependen:**
+
+$3x+2y=6,\qquad -6x-4y=-12.$
+
+Tambahkan dua kali persamaan pertama ke persamaan kedua. Hasilnya $0=0$, tetapi kondisi pertama masih berlaku. Jadi solusi adalah seluruh garis $3x+2y=6$, bukan seluruh bidang.
+
+**Inkonsisten:**
+
+$3x+2y=6,\qquad -6x-4y=-10.$
+
+Operasi yang sama menghasilkan $0=2$. Ini kontradiksi; tidak ada pasangan yang memenuhi keduanya.
+
+Jika kedua baris koefisien seluruhnya nol, periksa konstanta pada masing-masing baris. Himpunan solusi dapat berupa seluruh bidang atau himpunan kosong. Dua garis vertikal yang berbeda juga membentuk sistem inkonsisten.
 
 Dalam data praktis, independen dalam arti solusi unik tidak berarti data benar secara empiris. Contoh dua tarif menghasilkan jumlah barang negatif jika nilai total tidak mungkin; solusi aljabar masih ada, tetapi tidak memenuhi batas model. Ini sebabnya pemeriksaan konteks merupakan langkah tersendiri.
 
@@ -34,27 +64,39 @@ Dalam data praktis, independen dalam arti solusi unik tidak berarti data benar s
 
 ### Sudut berkomplemen
 
-*Komplemen* dari Latin *complere*, melengkapi. Dua sudut berkomplemen jika jumlah ukurannya \(90^\circ\). Misalnya satu sudut \(6^\circ\) lebih dari tiga kali sudut lain. Dengan \(x\) sudut kecil dan \(y\) besar,
+*Komplemen* dari Latin *complere*, melengkapi. Dua sudut berkomplemen jika jumlah ukurannya $90^\circ$. Misalnya satu sudut $6^\circ$ lebih dari tiga kali sudut lain. Dengan $x$ sudut kecil dan $y$ besar,
 
-\[
+```math
 x+y=90,\quad y=3x+6.
-\]
+```
 
-Substitusi memberi \(4x=84\Rightarrow x=21^\circ\) dan \(y=69^\circ\). Keduanya nonnegatif, jumlah 90, dan \(69=3(21)+6\). Jika relasi menghasilkan ukuran negatif, model sudut nonnegatif tidak layak. Ini pengantar pemodelan; geometri sudut akan diaudit lebih lanjut pada domain Basic Math bagian geometri.
+Substitusi memberi $4x=84\Rightarrow x=21^\circ$ dan $y=69^\circ$. Keduanya nonnegatif, jumlah 90, dan $69=3(21)+6$. Jika relasi menghasilkan ukuran negatif, model sudut nonnegatif tidak layak. Ini pengantar pemodelan; geometri sudut akan diaudit lebih lanjut pada domain Basic Math bagian geometri.
 
 ### Pembobotan dua laju dalam model uang hipotetis
 
 Contoh aritmetika murni: total 20.000 unit uang terbagi antara dua kuantitas, dengan laju tetap masing-masing 4% dan 8% dalam satu periode. Mencari jumlah agar hasil total sama dengan laju 5% pada keseluruhan. Ini **bukan** saran keuangan; diasumsikan kedua laju tetap dan tanpa biaya, pajak, waktu berbeda, penggandaan atau risiko. 
 
-\[
+```math
 x+y=20000,\quad 0.04x+0.08y=0.05(20000).
-\]
+```
 
-Kalikan persamaan nilai dengan 100; kurangi \(4\) kali pertama: \(4y=20000\Rightarrow y=5000,x=15000\). Pemeriksaan \(0.04(15000)+0.08(5000)=600+400=1000\). Laju efektif adalah rata-rata berbobot; jika target di luar interval 4–8%, tidak ada pembagian nonnegatif. Struktur sama dengan campuran ideal. Satuan konsisten: hasil per periode adalah unit uang, bukan angka persentase.
+Kalikan persamaan nilai dengan 100, sehingga $4x+8y=100000$. Kurangi empat kali persamaan jumlah.
+
+$4y=20000,\qquad y=5000,\quad x=15000.$
+
+Periksa hasil per periode:
+
+$0.04(15000)+0.08(5000)=600+400=1000.$
+
+Laju efektif adalah rata-rata berbobot. Karena itu, jika target berada di luar interval 4–8%, tidak ada pembagian dengan kedua jumlah tidak negatif.
+
+Struktur ini sama seperti model campuran ideal. Satuan hasil per periode adalah unit uang, bukan angka persentase.
 
 ## 4. Petunjuk latihan
 
-Seluruh keluarga suplementasi sumber terdiri dari sistem numerik dua peubah, kadang nama peubah bukan \(x,y\), salah satu baris satu peubah saja, koefisien lebih besar, bentuk eksplisit atau implisit, homogen, dependen dan inkonsisten; aplikasi bilangan, harga, massa, kadar, dilusi dan sudut. Evaluasi juga mencakup laju pembobotan uang. Buat perhitungan eksak, tulis urutan pasangan sesuai nama peubah, dan gunakan grafik ketika diperintahkan.
+Seluruh keluarga suplementasi sumber terdiri dari sistem numerik dua peubah, kadang nama peubah bukan $x,y$, salah satu baris satu peubah saja, koefisien lebih besar, bentuk eksplisit atau implisit, homogen, dependen dan inkonsisten; aplikasi bilangan, harga, massa, kadar, dilusi dan sudut.
+
+Evaluasi juga mencakup laju pembobotan uang. Buat perhitungan eksak, tulis urutan pasangan sesuai nama peubah, dan gunakan grafik ketika diperintahkan.
 
 ## 5. Latihan tambahan (119 soal)
 

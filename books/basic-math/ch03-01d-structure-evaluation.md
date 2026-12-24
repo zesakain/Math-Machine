@@ -2,7 +2,9 @@
 
 > **Tujuan:** membaca sebuah ekspresi pada tingkat struktur yang tepat, mengenali faktor bersama bahkan ketika tersembunyi dalam kurung, membedakan koefisien numerik dari koefisien relatif, serta mengevaluasi rumus yang berasal dari berbagai bidang sambil memelihara domain, satuan, asumsi, dan ketepatan hasil.
 
-Prasyarat: [Bab 1.1](ch01-01-language.md) tentang bahasa aljabar, [Bab 1.3 A](ch01-03-equations.md) tentang persamaan, [Bab 1.3 B](ch01-03b-models.md) tentang model, serta [Bab 3.1 A–C](ch03-01-polynomials.md) tentang polinomial dan identitas. Kita kembali ke beberapa konsep awal dengan soal yang lebih kaya; kita belum memasuki faktorisasi lengkap atau kalkulus.
+Prasyarat: [Bab 1.1](ch01-01-language.md) tentang bahasa aljabar, [Bab 1.3 A](ch01-03-equations.md) tentang persamaan, [Bab 1.3 B](ch01-03b-models.md) tentang model, serta [Bab 3.1 A–C](ch03-01-polynomials.md) tentang polinomial dan identitas.
+
+Kita kembali ke beberapa konsep awal dengan soal yang lebih kaya; kita belum memasuki faktorisasi lengkap atau kalkulus.
 
 **Sumber utama:** R2, Wade Ellis dan Denny Burzynski, *Elementary Algebra*, revisi koleksi 2009/PDF 2010, §4.2 hlm. 198–206 (sebelum §4.3) dan §4.3 hlm. 206–214 (sebelum §4.4). Seluruh teks, latihan dan review diperiksa; halaman cetak 202, 204–206, 210–214 diperiksa visual. Jawaban sumber hlm. 259–262 diperiksa sebagai rujukan batas konvensi; tidak berarti paket penguasaan E4 sudah selesai. Contoh, perhitungan, keterampilan dan soal di sini dikembangkan sendiri, bukan terjemahan kumpulan soal. [Register rujukan](../../REFERENCES.md).
 
@@ -19,7 +21,9 @@ Dari luar ke dalam:
 | Faktor kedua | Jumlah $x$ dan $4$. |
 | Suku kedua | $y$; suatu ekspresi tunggal. |
 
-Kita dapat menghitung banyak benda sekaligus sebagai $2x+8+y$, tetapi bentuk baru itu mempunyai tiga suku terluar. Kesamaan nilai tidak mewajibkan kesamaan susunan tulisan. Sebuah ekspresi boleh berbentuk simbol tunggal: $11$, $z$, $-5$; tidak ada syarat harus mempunyai dua operand. $11+0$ dan $11\cdot1$ memperlihatkan bagaimana nilai yang sama dapat disebut melalui operasi. $\frac{x+2}{y-1}$ juga ekspresi, dengan syarat $y\ne1$. Sebaliknya $9/0$ tidak memberi bilangan real; tulisan tersebut dapat dibicarakan sebagai bentuk sintaksis, namun tidak terdefinisi sebagai nilai. $u+3=9$ adalah **persamaan**, bukan ekspresi tunggal: ia menghubungkan dua ekspresi dan menyatakan klaim kesamaan.
+Kita dapat menghitung banyak benda sekaligus sebagai $2x+8+y$, tetapi bentuk baru itu mempunyai tiga suku terluar. Kesamaan nilai tidak mewajibkan kesamaan susunan tulisan. Sebuah ekspresi boleh berbentuk simbol tunggal: $11$, $z$, $-5$; tidak ada syarat harus mempunyai dua operand. $11+0$ dan $11\cdot1$ memperlihatkan bagaimana nilai yang sama dapat disebut melalui operasi. $\frac{x+2}{y-1}$ juga ekspresi, dengan syarat $y\ne1$.
+
+Sebaliknya $9/0$ tidak memberi bilangan real; tulisan tersebut dapat dibicarakan sebagai bentuk sintaksis, namun tidak terdefinisi sebagai nilai. $u+3=9$ adalah **persamaan**, bukan ekspresi tunggal: ia menghubungkan dua ekspresi dan menyatakan klaim kesamaan.
 
 Kata **ekspresi**, **evaluasi**, **operand**, **notasi**, **variabel**, **konstanta**, **persamaan**, serta **domain** telah diberi riwayat kata dan definisi di Bab 1.1; rujuk kartunya. Istilah **struktur** di sini berarti susunan yang menunjukkan operasi dan hubungan bagian-bagian; kata *structure* telah digunakan di pembahasan bahasa aljabar. Ini bukan nama operasi baru.
 
@@ -41,13 +45,33 @@ Ada tiga suku terluar: $7m^2$, $4(m-2)^3$, dan $-5mn(n+1)$. Pada suku kedua, fak
 
 ### Kurung tunggal dan pengelompokan
 
-Kita harus mengatakan **tingkat** yang sedang dibaca. $w+6$ berisi dua suku, sedangkan $(w+6)$ menunjuk satu kelompok yang di dalamnya terdapat dua suku. Bila tidak ada operasi di luar kurung, kedua tulisan itu setara dan setelah menghilangkan kurung redundan keduanya memiliki dua suku. Bila tugas menghendaki unit kelompok yang ditulis, kita laporkan satu kelompok; itu bukan klaim $(w+6)$ telah menjadi monomial. Untuk $(w+6)+(v-2)$ ada dua kelompok aditif terluar dan masing-masing berisi dua suku; sesudah distribusi tanda hasilnya $w+v+4$, tiga suku setelah konstanta digabungkan. Untuk $4+(w+6)$, dua kelompok terluar, tiga kontribusi jika kurung dibuka, dua suku setelah digabungkan ($w+10$). Menyatakan level menghindarkan konflik antara jumlah kelompok, jumlah suku sebelum penggabungan, dan jumlah suku bentuk baku.
+Kita harus menyatakan **tingkat struktur** yang sedang dibaca.
+
+$w+6$ memiliki dua suku. Tulisan $(w+6)$ menunjuk satu kelompok yang di dalamnya terdapat dua suku. Jika kurung tidak memiliki operasi di luarnya, kurung dapat dihilangkan; kedua tulisan tetap memiliki dua suku. Menghitung satu kelompok yang ditulis bukan berarti kelompok tersebut adalah monomial.
+
+Contoh pertama:
+
+$(w+6)+(v-2)=w+v+4.$
+
+- Sebelum membuka kurung, ada dua kelompok aditif terluar.
+- Di dalam setiap kelompok ada dua suku.
+- Sesudah kurung dibuka dan konstanta digabungkan, ada tiga suku dalam bentuk baku.
+
+Contoh kedua:
+
+$4+(w+6)=w+10.$
+
+Sebelum membuka kurung ada dua kelompok. Setelah membuka kurung ada tiga kontribusi $4,w,6$, kemudian dua suku setelah konstanta digabungkan.
+
+Menyatakan tingkat struktur menghindarkan kebingungan antara jumlah kelompok, jumlah suku sebelum penggabungan, dan jumlah suku bentuk baku.
 
 **Epistemologi:** pengelompokan adalah konvensi pembacaan tulisan; pemeliharaan nilai saat membuka kurung berasal dari hukum asosiasi/distribusi. Kita tidak membuktikan asosiasi dengan menghitung satu contoh. Kredit: R2 §4.2.2–4.2.7 hlm. 198–200 dan latihan hlm. 203–204; sumber juga menyajikan latihan kurung tunggal. Pembahasan tingkat eksplisit adalah perluasan orisinal.
 
 ## 2. Faktor: satu nilai, banyak pemecahan
 
-Sebuah suku $-18a^3b$ dapat ditulis sebagai $(-18)a^3b$, $(-3)(6)a\cdot a\cdot b\cdot a$, atau $(-6a)(3a^2b)$. Semua benar karena perkalian asosiatif dan komutatif. Kita memilih pemecahan yang membantu tugas. Pada suku $-14$ pun terdapat pilihan $(-14)\cdot1$, $(-7)\cdot2$, atau $14\cdot(-1)$. Tidak ada daftar terbatas semua pemecahan real; misalnya $-14=\frac{-14}{r}\cdot r$ bagi setiap real $r\ne0$. Saat mencari faktor bulat atau polinomial, kita menentukan jenis faktor yang diizinkan terlebih dahulu.
+Sebuah suku $-18a^3b$ dapat ditulis sebagai $(-18)a^3b$, $(-3)(6)a\cdot a\cdot b\cdot a$, atau $(-6a)(3a^2b)$. Semua benar karena perkalian asosiatif dan komutatif. Kita memilih pemecahan yang membantu tugas. Pada suku $-14$ pun terdapat pilihan $(-14)\cdot1$, $(-7)\cdot2$, atau $14\cdot(-1)$.
+
+Tidak ada daftar terbatas semua pemecahan real; misalnya $-14=\frac{-14}{r}\cdot r$ bagi setiap real $r\ne0$. Saat mencari faktor bulat atau polinomial, kita menentukan jenis faktor yang diizinkan terlebih dahulu.
 
 Perhatikan $6(x-4)^2(y+1)$. Salah satu daftar faktor adalah $6$, $(x-4)$, $(x-4)$, $(y+1)$. Daftar lain $2,3,(x-4)^2,(y+1)$. Suku ini mempunyai faktor yang sendiri merupakan ekspresi tidak sederhana. “Faktor” tidak berarti “huruf tunggal”.
 
@@ -104,7 +128,9 @@ Karena $v^2-u^2=-(u^2-v^2)$, bentuk kedua memiliki faktor $(u^2-v^2)$ dengan koe
 \end{aligned}
 ```
 
-Koefisien rasional dapat disepakati menurut kisi penyebut, misalnya FPB pembilang setelah disamakan penyebut. Dalam aljabar polinomial berkoefisien real, setiap konstanta tak nol dapat dikeluarkan, sehingga tidak ada “faktor konstanta terbesar” dalam arti urutan bilangan real. Untuk keperluan aritmetika sekolah kita mencari koefisien rasional sederhana yang biasa dipakai. Demikian pula untuk $0{,}24c^3-0{,}18c$, tulis $0.24=12/50$, $0.18=9/50$ dan ambil $3/50=0.06$. Hasil $0.06c(4c^2-3)$. Tidak ada pembulatan di sini: desimal berhingga diperlakukan sebagai rasional eksak.
+Koefisien rasional dapat disepakati menurut kisi penyebut, misalnya FPB pembilang setelah disamakan penyebut. Dalam aljabar polinomial berkoefisien real, setiap konstanta tak nol dapat dikeluarkan, sehingga tidak ada “faktor konstanta terbesar” dalam arti urutan bilangan real.
+
+Untuk keperluan aritmetika sekolah kita mencari koefisien rasional sederhana yang biasa dipakai. Demikian pula untuk $0{,}24c^3-0{,}18c$, tulis $0.24=12/50$, $0.18=9/50$ dan ambil $3/50=0.06$. Hasil $0.06c(4c^2-3)$. Tidak ada pembulatan di sini: desimal berhingga diperlakukan sebagai rasional eksak.
 
 ### Apa arti “tidak ada faktor bersama”?
 
@@ -126,7 +152,23 @@ Istilah **koefisien** dari Latin *coefficient-* terkait tindakan bersama (lihat 
 | $18$ | $x^3y^2$ |
 | $-3x^2$ | $-6xy^2$ |
 
-Cek baris terakhir: $(-3x^2)(-6xy^2)=18x^3y^2$. Pembaca pemula sering menganggap koefisien harus berupa bilangan. Ini benar bila kita menetapkan monomial variabel lengkap sebagai fokus dan menggunakan koefisien dari real. Tetapi dalam pertanyaan “koefisien dari $y^2$” kita dapat menganggap $x$ sebagai parameter, sehingga $18x^3$ adalah koefisien relatif. Pada $18x^3y^2+7x^2y^2-y$, bila seluruhnya dipandang sebagai polinomial dalam $y$, koefisien $y^2$ adalah $18x^3+7x^2$, bukan 18. Koefisien dari $y$ adalah $-1$, dan suku konstanta dalam $y$ nol. Ini dua cara menyusun polinomial yang konsisten dengan definisi, bukan dua nilai berbeda.
+Cek hasil kali pada baris terakhir:
+
+$(-3x^2)(-6xy^2)=18x^3y^2.$
+
+Koefisien tidak selalu harus dituliskan sebagai bilangan tunggal. Bila kita menetapkan monomial lengkap sebagai fokus dan koefisien dari bilangan real, koefisien $x^3y^2$ memang 18.
+
+Dalam pertanyaan "koefisien dari $y^2$", kita boleh menganggap $x$ sebagai parameter. Dengan demikian $18x^3$ adalah koefisien relatif terhadap $y$.
+
+Untuk $18x^3y^2+7x^2y^2-y$, kumpulkan suku berdasarkan pangkat $y$:
+
+$(18x^3+7x^2)y^2-y+0.$
+
+- Koefisien $y^2$: $18x^3+7x^2$, bukan 18.
+- Koefisien $y$: $-1$.
+- Suku konstanta dalam $y$: 0.
+
+Ini dua cara menyusun polinomial yang konsisten dengan definisi, bukan dua nilai yang berbeda.
 
 ### Koefisien kelompok berpangkat
 
@@ -139,7 +181,9 @@ Dalam $-20a^2(a+5)^4(b-1)$, berapa koefisien dari $5a(a+5)^2$? Kita selesaikan m
 
 Jadi jawabannya $-4a(a+5)^2(b-1)$. Dari fokus $(a+5)$ saja, koefisien adalah $-20a^2(a+5)^3(b-1)$. Dari fokus bilangan $-20$ saja, koefisien adalah $a^2(a+5)^4(b-1)$.
 
-Jika pembaca memakai hasil bagi $T/G$, ia harus ingat syarat $G\ne0$ untuk menghitung hasil bagi nilai. Identitas faktor $T=FG$ dapat dibuktikan tanpa pembagian dan tetap valid saat $G=0$. Sebaliknya bila fokus $G=0$ sebagai polinomial nol, tidak ada koefisien unik untuk $T=0$ ($0=F\cdot0$ untuk setiap $F$); jika $T\ne0$, tidak ada faktor sisa yang memenuhi identitas. Bila $G$ bukan faktor dalam kelas yang diminta, misalkan $T=x+1$ dan $G=x$ dalam polinomial real, kita tidak boleh menyebut $1+1/x$ sebagai koefisien polinomial. Bentuk tersebut hanya rasional dan domainnya kurang.
+Jika pembaca memakai hasil bagi $T/G$, ia harus ingat syarat $G\ne0$ untuk menghitung hasil bagi nilai. Identitas faktor $T=FG$ dapat dibuktikan tanpa pembagian dan tetap valid saat $G=0$. Sebaliknya bila fokus $G=0$ sebagai polinomial nol, tidak ada koefisien unik untuk $T=0$ ($0=F\cdot0$ untuk setiap $F$); jika $T\ne0$, tidak ada faktor sisa yang memenuhi identitas.
+
+Bila $G$ bukan faktor dalam kelas yang diminta, misalkan $T=x+1$ dan $G=x$ dalam polinomial real, kita tidak boleh menyebut $1+1/x$ sebagai koefisien polinomial. Bentuk tersebut hanya rasional dan domainnya kurang.
 
 **Epistemologi:** koefisien relatif adalah definisi struktur. Kesamaan $T=FG$ harus dapat diperiksa dengan perkalian, bukan dengan “banyak benda” bila $F$ negatif atau pecahan. Untuk contoh $T=12x$ pada $x=0$, semua $F$ mungkin memenuhi persamaan nilai $0=F\cdot0$; tetapi sebagai identitas polinomial $T=12G$ dengan $G=x$, satu koefisien formal tetap 12. Bab 3.2 akan membahas arti pembagian formal lebih lanjut.
 
@@ -147,7 +191,9 @@ Kredit: R2 §4.2.11–4.2.16 hlm. 201–206 (koefisien bilangan, kelompok faktor
 
 ## 4. Persamaan dan rumus: menerjemahkan sebelum mengevaluasi
 
-Persamaan memiliki ruas kiri, tanda kesamaan, dan ruas kanan. Pada $3h=2k+7$, pernyataannya: tiga kali $h$ sama dengan dua kali $k$ ditambah tujuh. Kita tidak mengucapkan “$h$ selalu tiga kali $k$” atau mengabaikan faktor 3. Bila salah satu nilai diketahui, kita boleh mencari nilai yang lain menggunakan operasi ekuivalen yang telah dipelajari. $3h=2k+7$ sendiri tidak menetapkan satu pasangan tertentu tanpa kondisi tambahan.
+Persamaan memiliki ruas kiri, tanda kesamaan, dan ruas kanan. Pada $3h=2k+7$, pernyataannya: tiga kali $h$ sama dengan dua kali $k$ ditambah tujuh. Kita tidak mengucapkan “$h$ selalu tiga kali $k$” atau mengabaikan faktor 3.
+
+Bila salah satu nilai diketahui, kita boleh mencari nilai yang lain menggunakan operasi ekuivalen yang telah dipelajari. $3h=2k+7$ sendiri tidak menetapkan satu pasangan tertentu tanpa kondisi tambahan.
 
 **Rumus** (*formula*) berasal dari Latin *formula*, bentuk kecil dari *forma* (H27). Dalam matematika terapan, rumus adalah persamaan yang dipakai untuk menghubungkan besaran atau menghitung suatu nilai di bawah asumsi tertentu. Misalnya $Y=7X-5$ menghubungkan $Y$ dengan $X$ dalam model yang dipilih. Persamaan $X^2=16$ juga persamaan tetapi tidak berupa petunjuk deterministik untuk satu nilai real $X$. Rumus bisa memuat ruas kiri berpangkat, misalnya $U^2=3V^3+2W$. Ingat target: bila diminta $U^2$, hitung ruas kanan; jika diminta $U$ secara real, barulah periksa akar dan tanda. Tidak boleh mengambil satu akar positif tanpa dasar domain.
 
@@ -171,13 +217,17 @@ Langkah yang dapat diulang:
 4. Simpan rasional eksak bila memungkinkan; bulatkan di langkah terakhir ketika diminta.
 5. Periksa skala, tanda, satuan, dan apakah hasil betul-betul menjawab target. Evaluasi kedua ruas bila perlu.
 
-Kalkulator adalah alat, bukan pembuktian. Untuk $z=(-8)/(2.5)$, masukkan `(-8)/(2.5)` sebagai dua kelompok. Untuk $3(-2)^3-2(-2)^2-2-4$, masukkan kurung, gunakan operator pangkat yang didukung kalkulator dan periksa kuadrat/kubik secara terpisah. Tidak semua kalkulator mengikuti format input yang sama; jika layar menunjukkan notasi `3.2E-4`, tafsirkan sebagai $3.2\cdot10^{-4}$, bukan perkalian dengan huruf $E$. Lihat Bab 2.3 C untuk notasi ilmiah.
+Kalkulator adalah alat, bukan pembuktian. Untuk $z=(-8)/(2.5)$, masukkan `(-8)/(2.5)` sebagai dua kelompok. Untuk $3(-2)^3-2(-2)^2-2-4$, masukkan kurung, gunakan operator pangkat yang didukung kalkulator dan periksa kuadrat/kubik secara terpisah.
+
+Tidak semua kalkulator mengikuti format input yang sama; jika layar menunjukkan notasi `3.2E-4`, tafsirkan sebagai $3.2\cdot10^{-4}$, bukan perkalian dengan huruf $E$. Lihat Bab 2.3 C untuk notasi ilmiah.
 
 Kredit: R2 §4.3.2–4.3.5 hlm. 207–209 dan latihan relasi hlm. 209–210. Bentuk multi-peubah, target berpangkat dan prosedur cek domain orisinal dari fondasi sebelumnya.
 
 ## 5. Rumus dalam model sederhana: tabel besaran
 
-Rumus yang digunakan oleh ilmu pengetahuan tidak memperoleh kebenaran fisiknya hanya karena perhitungan aritmetika benar. **Empiris** (*empirical*, akar Yunani *empeirikos*, berkaitan dengan pengalaman/observasi; H27) berarti berlandaskan pengamatan. Suatu rumus empiris dicocokkan terhadap data dan dapat gagal di luar rentang. Rumus matematis yang dibuktikan dari definisi berbeda dari model empiris. Bagian ini memberikan formula sebagai asumsi belajar, bukan klaim bahwa setiap benda nyata persis mengikuti formula tersebut. Kita belum membuktikan hasil geometri secara lengkap; Bab geometri akan menurunkannya.
+Rumus yang digunakan oleh ilmu pengetahuan tidak memperoleh kebenaran fisiknya hanya karena perhitungan aritmetika benar. **Empiris** (*empirical*, akar Yunani *empeirikos*, berkaitan dengan pengalaman/observasi; H27) berarti berlandaskan pengamatan.
+
+Suatu rumus empiris dicocokkan terhadap data dan dapat gagal di luar rentang. Rumus matematis yang dibuktikan dari definisi berbeda dari model empiris. Bagian ini memberikan formula sebagai asumsi belajar, bukan klaim bahwa setiap benda nyata persis mengikuti formula tersebut. Kita belum membuktikan hasil geometri secara lengkap; Bab geometri akan menurunkannya.
 
 ### 5.1 Geometri, ukuran yang berbeda
 
@@ -188,21 +238,45 @@ K\approx2(3.14)(7.5)=47.1\,\mathrm{cm},\quad
 L\approx3.14(7.5)^2=176.625\,\mathrm{cm}^2.
 ```
 
-Luas bukan hasil menguadratkan keliling. Kedua jawaban menggunakan pendekatan $\pi$, jadi keduanya pendekatan terhadap luas/keliling sejati meskipun operasi dengan 3.14 eksak. Persegi panjang panjang $5\frac34$ m dan lebar $2\frac25$ m memiliki keliling $2(23/4+12/5)=163/10=16.3$ m dan luas $(23/4)(12/5)=69/5=13.8$ m persegi. Jika jajar genjang memiliki alas $9.2$ cm dan tinggi tegak $4$ cm, luas $36.8$ cm persegi; segitiga dengan alas dan tinggi sama memiliki luas $18.4$ cm persegi. *Parallelogram* berasal dari Yunani terkait garis-garis sejajar (H27), bangun empat sisi dengan dua pasangan sisi berhadapan sejajar. Tinggi ialah jarak tegak lurus terhadap alas, bukan otomatis panjang sisi miring. Definisi dan pembuktiannya menunggu geometri; di sini formula diberikan sebagai asumsi.
+Luas bukan hasil menguadratkan keliling. Kedua jawaban menggunakan pendekatan $\pi$, jadi keduanya merupakan pendekatan terhadap luas dan keliling sejati, meskipun perhitungan dengan 3.14 dilakukan secara eksak.
+
+**Persegi panjang.** Panjangnya $5\frac34=\frac{23}{4}$ m dan lebarnya $2\frac25=\frac{12}{5}$ m. Kelilingnya:
+
+$2\left(\frac{23}{4}+\frac{12}{5}\right)=\frac{163}{10}=16.3\ \mathrm{m}.$
+
+Luasnya:
+
+$\frac{23}{4}\cdot\frac{12}{5}=\frac{69}{5}=13.8\ \mathrm{m^2}.$
+
+**Jajar genjang dan segitiga.** Jika alas 9.2 cm dan tinggi tegak 4 cm, luas jajar genjang ialah $9.2(4)=36.8\ \mathrm{cm^2}$. Segitiga dengan alas dan tinggi yang sama memiliki luas $18.4\ \mathrm{cm^2}$.
+
+Istilah *parallelogram* berasal dari Yunani terkait garis-garis sejajar (H27). Jajar genjang adalah bangun empat sisi dengan dua pasangan sisi berhadapan sejajar. Tinggi adalah jarak tegak lurus terhadap alas, bukan otomatis panjang sisi miring.
+
+Definisi dan pembuktian rumus luas menunggu geometri. Di sini formula luas dipakai sebagai landasan latihan substitusi.
 
 ### 5.2 Laju, gaya, momentum, energi dan arus
 
-Kita memerlukan unit yang konsisten sebelum memasukkan angka. Diberikan model sederhana $F=ma$ dalam SI, gaya $F$ newton, massa $m$ kilogram, percepatan $a$ meter per detik kuadrat. Jika $a=6$ dan $m=1.25$, $F=7.5$ N. Bilamana percepatan ditetapkan tetap, misalnya $a=9$, maka $F=9m$ adalah proporsi; ini bukan rumus gaya universal tanpa syarat. Istilah *force* berasal dari Latin *fortis* (kuat; H27), namun pada fisika gaya bukan sekadar “kekuatan” subjektif.
+Kita memerlukan unit yang konsisten sebelum memasukkan angka. Diberikan model sederhana $F=ma$ dalam SI, gaya $F$ newton, massa $m$ kilogram, percepatan $a$ meter per detik kuadrat. Jika $a=6$ dan $m=1.25$, $F=7.5$ N. Bilamana percepatan ditetapkan tetap, misalnya $a=9$, maka $F=9m$ adalah proporsi; ini bukan rumus gaya universal tanpa syarat.
 
-Momentum pada gerak satu dimensi diberikan oleh $p=mv$, dengan kecepatan bertanda $v$. Jika $m=4.2$ kg dan $v=-3$ m/s, $p=-12.6$ kg m/s. Tanda memberi arah relatif terhadap sumbu yang telah dipilih. *Momentum* dari Latin mengenai gerak; *energy* dari Yunani *energeia*, aktivitas, dan *kinetic* dari kata Yunani terkait bergerak (H27). Energi kinetik nonrelativistik pada model ini $E_k=\frac12mv^2$, besaran tidak negatif untuk $m\ge0$. Dengan data yang sama $E_k=\frac12(4.2)(9)=18.9$ J; tidak ada tanda minus pada hasil energi meskipun arah gerak negatif. Keduanya contoh bagaimana operasi aljabar berbeda memberi karakter keluaran berbeda.
+Istilah *force* berasal dari Latin *fortis* (kuat; H27), namun pada fisika gaya bukan sekadar “kekuatan” subjektif.
 
-Rangkaian sederhana dengan hambatan tetap $R>0$ ohm dan beda potensial $U$ volt mempunyai arus $I=U/R$ ampere dalam model Ohm. Jika $U=13$ V dan $R=4$ ohm, $I=3.25$ A. *Circuit* dari Latin *circuitus*, perjalanan mengelilingi, yakni jalur rangkaian (H27). “Arus” ialah laju aliran muatan; “hambatan” parameter yang menghubungkan beda potensial dengan arus pada model ini. Jangan menafsirkan rumus sederhana sebagai panduan merakit perangkat listrik. Jika $R=0$, pembagian tidak terdefinisi; bukan berarti kalkulator dapat memilih angka sangat besar yang benar.
+Momentum pada gerak satu dimensi diberikan oleh $p=mv$, dengan kecepatan bertanda $v$. Jika $m=4.2$ kg dan $v=-3$ m/s, $p=-12.6$ kg m/s. Tanda memberi arah relatif terhadap sumbu yang telah dipilih. *Momentum* dari Latin mengenai gerak; *energy* dari Yunani *energeia*, aktivitas, dan *kinetic* dari kata Yunani terkait bergerak (H27).
 
-Model gas ideal pada temperatur dan jumlah gas tetap menggunakan hubungan invers $p=C/V$ dengan $V>0$. *Pressure* dari akar Latin yang berkaitan dengan menekan (H27); tekanan ialah gaya normal per satuan luas dalam konteks mekanika. Ambil konstanta hipotetis $C=840$ kPa·L, $V=14$ L, maka $p=60$ kPa. Bila volume menjadi 28 L, tekanan model menjadi 30 kPa. Ini evaluasi hasil bagi berpeubah, bukan rekomendasi operasi tabung gas.
+Energi kinetik nonrelativistik pada model ini $E_k=\frac12mv^2$, besaran tidak negatif untuk $m\ge0$. Dengan data yang sama $E_k=\frac12(4.2)(9)=18.9$ J; tidak ada tanda minus pada hasil energi meskipun arah gerak negatif. Keduanya contoh bagaimana operasi aljabar berbeda memberi karakter keluaran berbeda.
+
+Rangkaian sederhana dengan hambatan tetap $R>0$ ohm dan beda potensial $U$ volt mempunyai arus $I=U/R$ ampere dalam model Ohm. Jika $U=13$ V dan $R=4$ ohm, $I=3.25$ A. *Circuit* dari Latin *circuitus*, perjalanan mengelilingi, yakni jalur rangkaian (H27). “Arus” ialah laju aliran muatan; “hambatan” parameter yang menghubungkan beda potensial dengan arus pada model ini.
+
+Jangan menafsirkan rumus sederhana sebagai panduan merakit perangkat listrik. Jika $R=0$, pembagian tidak terdefinisi; bukan berarti kalkulator dapat memilih angka sangat besar yang benar.
+
+Model gas ideal pada temperatur dan jumlah gas tetap menggunakan hubungan invers $p=C/V$ dengan $V>0$. *Pressure* dari akar Latin yang berkaitan dengan menekan (H27); tekanan ialah gaya normal per satuan luas dalam konteks mekanika.
+
+Ambil konstanta hipotetis $C=840$ kPa·L, $V=14$ L, maka $p=60$ kPa. Bila volume menjadi 28 L, tekanan model menjadi 30 kPa. Ini evaluasi hasil bagi berpeubah, bukan rekomendasi operasi tabung gas.
 
 ### 5.3 Statistik dan keuangan: arti angka keluaran
 
-Jika suatu nilai $x$ dibandingkan dengan pusat $\mu$ dan skala positif $s$, bentuk $z=(x-\mu)/s$ melaporkan berapa satuan skala perbedaan itu. Saat $s$ merupakan simpangan baku, bentuk ini dikenal sebagai skor baku (*standard score*); *standard* telah dijelaskan di Bab 2.3 C, dan *deviation* berhubungan dengan Latin *deviare*, menyimpang dari jalan (H27). Simpangan baku mengukur sebaran, belum kita hitung dalam bab aljabar ini; gunakan sebagai data yang diberikan. Dengan $x=27,\mu=32,s=1.7$:
+Jika suatu nilai $x$ dibandingkan dengan pusat $\mu$ dan skala positif $s$, bentuk $z=(x-\mu)/s$ melaporkan berapa satuan skala perbedaan itu. Saat $s$ merupakan simpangan baku, bentuk ini dikenal sebagai skor baku (*standard score*); *standard* telah dijelaskan di Bab 2.3 C, dan *deviation* berhubungan dengan Latin *deviare*, menyimpang dari jalan (H27).
+
+Simpangan baku mengukur sebaran, belum kita hitung dalam bab aljabar ini; gunakan sebagai data yang diberikan. Dengan $x=27,\mu=32,s=1.7$:
 
 ```math
 z=\frac{27-32}{1.7}=-\frac{50}{17}\approx-2.94.
@@ -210,11 +284,17 @@ z=\frac{27-32}{1.7}=-\frac{50}{17}\approx-2.94.
 
 Tanda negatif menyatakan nilai berada di bawah pusat. Skor ini tidak mempunyai satuan bila pembilang dan penyebut bersatuan sama. Pembulatan dua desimal hanya dilakukan pada keluaran terakhir. Jika $s=0$, tidak ada nilai skor melalui rumus itu.
 
-Dalam model bunga sederhana $I=Prt$, $P$ pokok, $r$ laju bunga per satuan waktu sebagai bilangan desimal, $t$ banyak satuan waktu. *Interest* melalui Latin *interesse*, mempunyai kepentingan, adalah istilah umum bunga dalam keuangan (H27); rumus ini khusus bunga sederhana, tidak memuat biaya atau bunga majemuk. Dengan pokok hipotetis Rp480.000, $r=0.05$ per tahun, dan $t=3$ tahun, hasil bunga Rp72.000; total pokok dan bunga Rp552.000. Ini latihan angka, bukan nasihat investasi. Jika waktu enam bulan dan laju tahunan, $t=1/2$ tahun. Laba model $P=R-C$ berasal dari penerimaan dikurangi biaya, yang mungkin negatif. Bila $R=3500$ satuan uang dan $C=4120$, $P=-620$ berarti kerugian, tidak boleh mengubahnya menjadi $620$ tanpa menyebut nilai mutlak.
+Dalam model bunga sederhana $I=Prt$, $P$ pokok, $r$ laju bunga per satuan waktu sebagai bilangan desimal, $t$ banyak satuan waktu. *Interest* melalui Latin *interesse*, mempunyai kepentingan, adalah istilah umum bunga dalam keuangan (H27); rumus ini khusus bunga sederhana, tidak memuat biaya atau bunga majemuk.
+
+Dengan pokok hipotetis Rp480.000, $r=0.05$ per tahun, dan $t=3$ tahun, hasil bunga Rp72.000; total pokok dan bunga Rp552.000. Ini latihan angka, bukan nasihat investasi. Jika waktu enam bulan dan laju tahunan, $t=1/2$ tahun.
+
+Laba model $P=R-C$ berasal dari penerimaan dikurangi biaya, yang mungkin negatif. Bila $R=3500$ satuan uang dan $C=4120$, $P=-620$ berarti kerugian, tidak boleh mengubahnya menjadi $620$ tanpa menyebut nilai mutlak.
 
 ### 5.4 Target kuadrat dan skala ilmiah
 
-Pada model hubungan periode orbit dan ukuran orbit $T^2=ka^3$, $k$ positif dengan satuan yang konsisten, $a$ panjang skala orbit, $T$ periode (waktu satu siklus). Ini bentuk hubungan Kepler yang digunakan oleh sumber; model fisik mempunyai kondisi, misalnya gerak orbit ideal dengan parameter yang sesuai. Bila soal memberikan $k=2.5$ dan $a=4$, hitung *kuadrat periode*: $T^2=2.5(64)=160$ dalam satuan waktu kuadrat. Jika ditanya periode positifnya, $T=\sqrt{160}=4\sqrt{10}$ dalam satuan waktu, bukan 160. Kita tidak mengambil akar ketika targetnya $T^2$.
+Pada model hubungan periode orbit dan ukuran orbit $T^2=ka^3$, $k$ positif dengan satuan yang konsisten, $a$ panjang skala orbit, $T$ periode (waktu satu siklus). Ini bentuk hubungan Kepler yang digunakan oleh sumber; model fisik mempunyai kondisi, misalnya gerak orbit ideal dengan parameter yang sesuai.
+
+Bila soal memberikan $k=2.5$ dan $a=4$, hitung *kuadrat periode*: $T^2=2.5(64)=160$ dalam satuan waktu kuadrat. Jika ditanya periode positifnya, $T=\sqrt{160}=4\sqrt{10}$ dalam satuan waktu, bukan 160. Kita tidak mengambil akar ketika targetnya $T^2$.
 
 Rumus kesetaraan massa-energi $E=mc^2$ dapat dipakai sebagai latihan notasi ilmiah dengan satuan SI. Dalam contoh hipotetis $m=0.003$ kg dan $c\approx3\cdot10^8$ m/s,
 
@@ -233,9 +313,13 @@ Satu jenis soal lebih menuntut karena beberapa operasi berinteraksi dalam satu f
 
 ### 6.1 Waktu kuadrat dan model yang hanya berlaku pada rentang tertentu
 
-Diberikan posisi suatu objek di garis selama $0\le t\le8$ detik, $x=3t^2-6t+12$ meter. Nilainya pada $t=5$ ialah $3(25)-30+12=57$ m. Jika ditanyakan perubahan posisi dari awal, $x(0)=12$, jadi $57-12=45$ m. Nilai koordinat dan jarak yang sungguh ditempuh adalah konsep berbeda; posisi dapat berkurang dulu, sehingga jarak tempuh tidak selalu selisih posisi. Polinomial dapat dievaluasi untuk setiap real, tetapi model ini hanya diberikan pada interval tertentu. $t=-1$ tidak masuk konteks. Sumber menggunakan contoh jarak polynomial; kita memakai koordinat sebagai model aman agar tidak mencampur koordinat dengan jarak tempuh.
+Diberikan posisi suatu objek di garis selama $0\le t\le8$ detik, $x=3t^2-6t+12$ meter. Nilainya pada $t=5$ ialah $3(25)-30+12=57$ m. Jika ditanyakan perubahan posisi dari awal, $x(0)=12$, jadi $57-12=45$ m. Nilai koordinat dan jarak yang sungguh ditempuh adalah konsep berbeda; posisi dapat berkurang dulu, sehingga jarak tempuh tidak selalu selisih posisi.
 
-Contoh formula empiris: suatu penyusun model mainan menerima perkiraan keluaran $Y=2.8L-72$ pada $25\le L\le60$ dalam unit yang telah ditentukan. Jika $L=48$, $Y=134.4-72=62.4$. Pada $L=10$, rumus aritmetis menghasilkan $-44$, tetapi tidak sah sebagai prediksi model yang diberikan. Ini tidak memberi bukti bahwa seluruh data dunia mengikuti model linear. Rumus yang hanya berlaku dalam rentang tertentu tidak menjadi universal semata karena ekspresinya polinomial.
+Polinomial dapat dievaluasi untuk setiap real, tetapi model ini hanya diberikan pada interval tertentu. $t=-1$ tidak masuk konteks. Sumber menggunakan contoh jarak polynomial; kita memakai koordinat sebagai model aman agar tidak mencampur koordinat dengan jarak tempuh.
+
+Contoh formula empiris: suatu penyusun model mainan menerima perkiraan keluaran $Y=2.8L-72$ pada $25\le L\le60$ dalam unit yang telah ditentukan. Jika $L=48$, $Y=134.4-72=62.4$. Pada $L=10$, rumus aritmetis menghasilkan $-44$, tetapi tidak sah sebagai prediksi model yang diberikan.
+
+Ini tidak memberi bukti bahwa seluruh data dunia mengikuti model linear. Rumus yang hanya berlaku dalam rentang tertentu tidak menjadi universal semata karena ekspresinya polinomial.
 
 ### 6.2 Skala rasional
 

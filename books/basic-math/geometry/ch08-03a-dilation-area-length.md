@@ -19,21 +19,33 @@ Gambarlah titik O, titik P selain O. Letakkan P' pada sinar OP dua kali sejauh P
 | Ellipsoid | Ellipse + Yunani *eidos*, bentuk. | Citra bola oleh skala positif berbeda di tiga sumbu. |
 
 Pemetaan berarti setiap titik domain diberi tepat satu citra. Notasi $D_{r,O}:P\mapsto P'$. Bila pusat origin dalam koordinat $(0,0)$, $P'=rP=(rx,ry)$. Karena r>0, P' pada sinar OP dan rumus jarak memberi
-$$d(O,rP)=\sqrt{r^2x^2+r^2y^2}=r\,d(O,P).$$
+
+```math
+d(O,rP)=\sqrt{r^2x^2+r^2y^2}=r\,d(O,P).
+```
+
 Untuk pusat umum $O=(h,k)$, dari perpindahan P−O, 
-$$D_{r,O}(P)=O+r(P-O)=(h+r(x-h), k+r(y-k)).$$
+
+```math
+D_{r,O}(P)=O+r(P-O)=(h+r(x-h), k+r(y-k)).
+```
+
 Jika O=(2,1),P=(5,3),r=2, maka P'=(8,5), bukan (10,6). Jika r=1, identitas semua titik; untuk r≠1, hanya pusat tetap. Jika O berada di tengah bangun, pembesaran menyebar keluar dari O; jika O di luar, bangun bergeser sekaligus membesar. Dua hasil dengan pusat berbeda tetapi faktor sama kongruen karena $D_{r,O_2}(P)-D_{r,O_1}(P)=(1-r)(O_2-O_1)$, sebuah perpindahan konstan. Jika P=O, definisikan langsung citra O (sinar OP tidak terdefinisi saat P=O). 
 
 ![Dilatasi pada pusat berbeda, dan skala bertanda](assets/dilation-centers.svg)
 
 R1 Bab 9 §1 memperluas perkalian koordinat untuk semua c real. Untuk c=0, semua titik menjadi origin (atau pusat O bila formula pusat umum); bangun kolaps dan bukan dilatasi positif/invertibel. Jika c<0, tulis c=−r dengan r>0; $cP=-(rP)$ adalah dilatasi r kemudian refleksi titik melalui origin, yaitu $P\mapsto-P$. Refleksi ini rotasi 180° pada bidang, bukan refleksi terhadap sumbu x. Jika P=(−2,5), c=−3, citra (6,−15), berada pada sinar lawan dan jarak origin tiga kali. Dalam ruang 3D, $-P=(-x,-y,-z)$ adalah simetri pusat, bukan rotasi bidang tertentu. 
 
-Penting: jika $bP=cP$ dan $P\ne O$, salah satu komponen P bukan nol; dari $bp_i=cp_i$ bagi pada komponen itu mendapatkan b=c. Bila P=O semua hasil 0, tidak bisa menyimpulkan b=c. Ini versi pembatalan skalar pada titik. Dalam 3D, aturan perkalian tiap komponen sama; untuk $(2,-3,4)$, faktor −1/2 menghasilkan $(−1,3/2,−2)$.
+Penting: jika $bP=cP$ dan $P\ne O$, salah satu komponen P bukan nol; dari $bp_i=cp_i$ bagi pada komponen itu mendapatkan b=c. Bila P=O semua hasil 0, tidak bisa menyimpulkan b=c. Ini versi pembatalan skalar pada titik. Dalam 3D, aturan perkalian tiap komponen sama; untuk $(2,-3,4)$, faktor −1/2 menghasilkan $(-1,3/2,-2)$.
 
 ## 2. Jarak, garis, sudut, luas
 
 Dari P,Q dengan pusat sembarang, selisih citra
-$$D_{c,O}(Q)-D_{c,O}(P)=c(Q-P).$$
+
+```math
+D_{c,O}(Q)-D_{c,O}(P)=c(Q-P).
+```
+
 Kuadrat jarak $c^2[(q_x-p_x)^2+(q_y-p_y)^2]$; akar utama memberi $d(P',Q')=|c|\,d(P,Q)$. Untuk c>0 hilangkan nilai mutlak; c<0 faktor tetap positif; c=0 semua jarak nol. Lakukan di 3D, tambahkan komponen ketiga, hasil identik; untuk nD jumlah kuadrat semua n komponen. Refleksi pusat c=−1 mempertahankan jarak. 
      
 Karena formula berlaku pada parameter ruas, $D_{r,O}(P+t(Q-P))=D_{r,O}(P)+tr(Q-P)$, citra ruas adalah ruas, sinar dan garis masing-masing tetap tipe sama bila r≠0. Garis melalui pusat berimpit citra; garis yang tidak melalui pusat parallel dengan citra karena perpindahan kelipatan nonnol. Arah ray untuk r>0 tidak berubah; untuk c<0 dua ray pembentuk sudut sama-sama dibalik. Jadi ukuran sudut biasa terpelihara. Dari sudut 0,180,360, kasus lurus/refleks tetap sesuai sektor. Salah satu bukti alternatif nondegenerat: pilih dua titik pada ray dengan jarak tertentu dari puncak, pertimbangkan triangle, ketiga sisi citra dikali r; dari konstruksi SSS setelah menormalisasi skala (atau arah ray yang tetap) sudut sama. 
@@ -61,11 +73,11 @@ Penawaran tanah hipotetis: bidang 40×80 m harga 20 juta; versi disebut “seten
 - Annulus pusat sama radius R>r≥0: area $\pi(R^2-r^2)$. Washer diameter luar 18 dan dalam 10 cm memberi r luar9, dalam5, area56π cm². Diameter bukan radius.
 - Lingkaran inscribed square luas64: sisi8, radius4, cakram area16π. Square inscribed circle radius6: diagonal12, sisi6√2, area72.
 - Sektor radius r, sudut 0≤θ≤360, area $\frac{\theta}{360}\pi r^2$. Karena measure angle dari rasio area sektor terhadap disk, formula ini kompatibel, bukan mengasumsikan panjang arc dulu. Jika sektor area S dan disk A>0, $\theta=360 S/A$; jika S>0 dan θ>0 diberikan, $r=\sqrt{360S/(\pi\theta)}$. S=0, θ=0 tidak menentukan radius. S>A tidak konsisten untuk satu sektor penuh atau sebagian. 
-- Sudut antara dua arah θ₁,θ₂ dengan orientasi ditentukan, θ=θ₂−θ₁ dalam [0,360] setelah normalisasi. Jika melintasi 0°, misal dari 340 ke40 CCW, gunakan θ=60, bukan |40−340|=300. Annular sector area $\theta\pi(R²-r²)/360$. 
-- Segmen lingkaran di dalam sektor siku radius6 di luar triangle dua radius: area $90/360\cdot36\pi-36/2=9\pi-18$; untuk angle 60, segitiga sama sisi area $r²\sqrt3/4$; untuk 120, tinggi r/2 dan chord r√3 memberi area $r²\sqrt3/4$. Sektor minus triangle berlaku untuk sektor minor dan posisi triangle dalam; untuk mayor area = seluruh disk minus segmen minor.
-- Dua circle sama radius r dengan chord intersection mencegat sudut pusat 90° pada kedua pusat. Lens overlap terdiri dari dua segmen masing-masing $\pi r²/4-r²/2$. Total $\pi r²/2-r²$. Untuk r=8, area32π−64. Jarak pusat $\sqrt2 r$ karena dua triangle right ke endpoint chord. Jangan menjumlah dua sektor utuh karena triangle yang bukan overlap harus dikurangi.
+- Sudut antara dua arah θ₁,θ₂ dengan orientasi ditentukan, θ=θ₂−θ₁ dalam [0,360] setelah normalisasi. Jika melintasi 0°, misal dari 340 ke40 CCW, gunakan θ=60, bukan |40−340|=300. Annular sector area $\theta\pi(R^{2}-r^{2})/360$. 
+- Segmen lingkaran di dalam sektor siku radius6 di luar triangle dua radius: area $90/360\cdot36\pi-36/2=9\pi-18$; untuk angle 60, segitiga sama sisi area $r^{2}\sqrt3/4$; untuk 120, tinggi r/2 dan chord r√3 memberi area $r^{2}\sqrt3/4$. Sektor minus triangle berlaku untuk sektor minor dan posisi triangle dalam; untuk mayor area = seluruh disk minus segmen minor.
+- Dua circle sama radius r dengan chord intersection mencegat sudut pusat 90° pada kedua pusat. Lens overlap terdiri dari dua segmen masing-masing $\pi r^{2}/4-r^{2}/2$. Total $\pi r^{2}/2-r^{2}$. Untuk r=8, area32π−64. Jarak pusat $\sqrt2 r$ karena dua triangle right ke endpoint chord. Jangan menjumlah dua sektor utuh karena triangle yang bukan overlap harus dikurangi.
 - Susunan semicircle: dalam rectangle 12×8, satu semicircle radius4 di salah satu sisi 8 dan satu semicircle radius2 pada sisi lain yang tidak overlap; jika cutout keduanya berada di dalam rectangle, area tersisa $96-\frac12\pi(16+4)=96-10\pi$. Jika cutout berpotongan, gunakan inclusion–exclusion dan luas overlap, tidak mengurangi ganda.
-- Regular octagon inscribed radius r: delapan central triangles angle45. Tinggi dari satu endpoint ke ray radius lainnya adalah r/√2; gunakan satu ray sebagai base panjang r dan tinggi r/√2, area tiap triangle $r²/(2\sqrt2)$; total $2\sqrt2 r²$. Ini bukan quarter disk ×8.
+- Regular octagon inscribed radius r: delapan central triangles angle45. Tinggi dari satu endpoint ke ray radius lainnya adalah r/√2; gunakan satu ray sebagai base panjang r dan tinggi r/√2, area tiap triangle $r^{2}/(2\sqrt2)$; total $2\sqrt2 r^{2}$. Ini bukan quarter disk ×8.
      
 Angle measure tetap di bawah skala karena sektor dan disk di pusat angle sama-sama dikali r² (r>0), rasio tak berubah. Ini bukti R8 8-2; untuk r=0 rasio menjadi 0/0 dan angle citra tidak terdefinisi.
 
@@ -73,24 +85,40 @@ Angle measure tetap di bawah skala karena sektor dan disk di pusat angle sama-sa
 
 Skala seragam mengalikan kedua komponen sama. Untuk $F_{a,b}(x,y)=(ax,by)$ dengan a,b>0, skala anisotropik: rectangle sumbu-paralel lebar w, tinggi h menjadi aw,bh, area abwh, sedangkan angle/perpendicular umum tidak selalu terpelihara (contoh arah (1,1) dan (−1,1) perpendicular, setelah a=2,b=1 menjadi (2,1),(−2,1), bukan perpendicular, jarak kuadrat antara ujung 16 vs jumlah norma 10). Untuk arbitrary daerah yang dapat diaproksimasi oleh axis-parallel rectangles, scaling grid memberi batas area ab kali. Sumber R1 hlm.178 menyebut *volume* pada daerah bidang; di sini tepat disebut area 2D, bukan volume. Untuk rectangle miring, citra bukan niscaya rectangle; property area tetap ab jika area Jordan measurable.
      
-Unit circle $(x,y)$ dengan $x²+y²=1$ dipetakan ke $(u,v)=(ax,by)$; secara dua arah
-$$(u/a)^2+(v/b)^2=1.$$
-Bila syarat a,b>0, inverse $(x,y)=(u/a,v/b)$ ada dan pernyataan iff. Kurva ini ellipse dengan titik potong $(\pm a,0),(0,\pm b)$; area interior $ab\pi$. Contoh $u²/9+v²/4=1$ memberi a=3,b=2, area6π. Jika persamaan $Au²+Bv²=1$, A,B>0, a=1/√A,b=1/√B, area $\pi/\sqrt{AB}$. Jika $u²/p+v²/q=1$, p,q>0, a=√p,b=√q, area $\pi\sqrt{pq}$. Jangan menganggap p,q langsung semi-axis.
+Unit circle $(x,y)$ dengan $x^{2}+y^{2}=1$ dipetakan ke $(u,v)=(ax,by)$; secara dua arah
+
+```math
+(u/a)^2+(v/b)^2=1.
+```
+
+Bila syarat a,b>0, inverse $(x,y)=(u/a,v/b)$ ada dan pernyataan iff. Kurva ini ellipse dengan titik potong $(\pm a,0),(0,\pm b)$; area interior $ab\pi$. Contoh $u^{2}/9+v^{2}/4=1$ memberi a=3,b=2, area6π. Jika persamaan $Au^{2}+Bv^{2}=1$, A,B>0, a=1/√A,b=1/√B, area $\pi/\sqrt{AB}$. Jika $u^{2}/p+v^{2}/q=1$, p,q>0, a=√p,b=√q, area $\pi\sqrt{pq}$. Jangan menganggap p,q langsung semi-axis.
      
-Dalam $\mathbb R^3$, dilatasi r>0 mengalikan x,y,z. Untuk cube sisi s, volume $s^3$ (unit cube sebagai satuan volume), citra volume $r^3s^3$. Rectangular box w,h,l menjadi rw,rh,rl, volume $r^3whl$. Untuk solid yang bisa diaproksimasi kotak, argumen lower/upper grid yang sama memberi v' = r³v. Ini asumsi definisi volume plus additivitas; pembuktian volume bola dan kerucut diselesaikan pada R8 Bab 9. Jika volume unit solid ball **diasumsikan** $4\pi/3$ sebagaimana soal R1, ball radius r mempunyai $4\pi r^3/3$. Surface sphere saja bukan solid ball. Sphere boundary radius r: $x²+y²+z²=r²$; filled ball: ≤.
+Dalam $\mathbb R^3$, dilatasi r>0 mengalikan x,y,z. Untuk cube sisi s, volume $s^3$ (unit cube sebagai satuan volume), citra volume $r^3s^3$. Rectangular box w,h,l menjadi rw,rh,rl, volume $r^3whl$. Untuk solid yang bisa diaproksimasi kotak, argumen lower/upper grid yang sama memberi v' = r³v. Ini asumsi definisi volume plus additivitas; pembuktian volume bola dan kerucut diselesaikan pada R8 Bab 9. Jika volume unit solid ball **diasumsikan** $4\pi/3$ sebagaimana soal R1, ball radius r mempunyai $4\pi r^3/3$. Surface sphere saja bukan solid ball. Sphere boundary radius r: $x^{2}+y^{2}+z^{2}=r^{2}$; filled ball: ≤.
      
-Mixed 3D $G_{a,b,c}(x,y,z)=(ax,by,cz)$, a,b,c>0. Unit cube image rectangle box side a,b,c; box w,h,l image aw,bh,cl, volume factor abc; untuk volume \(V\) yang dapat diaproksimasi oleh boxes, \(V'=abcV\). Interior ellipsoid
-$$(x/a)^2+(y/b)^2+(z/c)^2\le1$$
-is image unit ball, volume $\frac43\pi abc$ memakai unit ball volume dari asumsi R1. Misal $x²/4+y²/9+z²/16\le1$, semi-axis2,3,4, volume32π. Jika bentuk $5x²+3y²+2z²\le1$, axes $1/\sqrt5,1/\sqrt3,1/\sqrt2$, volume $4\pi/(3\sqrt{30})$. Dalam $\mathbb R^n$, pada hiperrectangular grid, faktor skala seragam $r^n$, mixed $\prod_i a_i$; tidak perlu menebak rumus volume unit n-ball, jika nilai unit diketahui V_n maka radius r memberi r^n V_n. Contoh n=4, unit box image dengan faktor2,3,1/2,4 memberi volume12; dilatasi seragam 2 memberi 16 kali. 
+Mixed 3D $G_{a,b,c}(x,y,z)=(ax,by,cz)$, a,b,c>0. Unit cube image rectangle box side a,b,c; box w,h,l image aw,bh,cl, volume factor abc; untuk volume $V$ yang dapat diaproksimasi oleh boxes, $V'=abcV$. Interior ellipsoid
+
+```math
+(x/a)^2+(y/b)^2+(z/c)^2\le1
+```
+
+is image unit ball, volume $\frac43\pi abc$ memakai unit ball volume dari asumsi R1. Misal $x^{2}/4+y^{2}/9+z^{2}/16\le1$, semi-axis2,3,4, volume32π. Jika bentuk $5x^{2}+3y^{2}+2z^{2}\le1$, axes $1/\sqrt5,1/\sqrt3,1/\sqrt2$, volume $4\pi/(3\sqrt{30})$. Dalam $\mathbb R^n$, pada hiperrectangular grid, faktor skala seragam $r^n$, mixed $\prod_i a_i$; tidak perlu menebak rumus volume unit n-ball, jika nilai unit diketahui V_n maka radius r memberi r^n V_n. Contoh n=4, unit box image dengan faktor2,3,1/2,4 memberi volume12; dilatasi seragam 2 memberi 16 kali. 
 
 ## 6. Koreksi audit R1 §8.4: latihan penutup hlm.211
 
 Pada pembacaan terdahulu fokus eksposisi dan latihan parameter di Bab 6.3, tetapi daftar latihan sumber sebenarnya berada di halaman 211 sebelum halaman kosong 212 (PDF 227–228). Sekarang halaman 211 dibaca visual dan teks; berikut tiga keluarga yang memperinci hasil sebelumnya. 
      
-Untuk $f(t)=\frac{1-t²}{1+t²}$, jika $0\le s<t$, $s²<t²$ dan
-$$f(s)-f(t)=\frac{(1-s²)(1+t²)-(1-t²)(1+s²)}{(1+s²)(1+t²)}=\frac{2(t²-s²)}{(1+s²)(1+t²)}>0.$$
-Jadi x menurun ketat saat t naik nonnegatif; pada t negatif berlaku $f(-t)=f(t)$, sehingga injektivitas parameter **pasangan (x,y)**, bukan masing-masing koordinat pada seluruh real. $g(t)=2t/(1+t²)$ memiliki tanda t; jika t=0, g=0. Untuk |t| besar,
-$$f(t)=-1+\frac{2}{1+t²}\to -1,\quad g(t)=\frac{2/t}{1+1/t²}\to0.$$
+Untuk $f(t)=\frac{1-t^{2}}{1+t^{2}}$, jika $0\le s<t$, $s^{2}<t^{2}$ dan
+
+```math
+f(s)-f(t)=\frac{(1-s^{2})(1+t^{2})-(1-t^{2})(1+s^{2})}{(1+s^{2})(1+t^{2})}=\frac{2(t^{2}-s^{2})}{(1+s^{2})(1+t^{2})}>0.
+```
+
+Jadi x menurun ketat saat t naik nonnegatif; pada t negatif berlaku $f(-t)=f(t)$, sehingga injektivitas parameter **pasangan (x,y)**, bukan masing-masing koordinat pada seluruh real. $g(t)=2t/(1+t^{2})$ memiliki tanda t; jika t=0, g=0. Untuk |t| besar,
+
+```math
+f(t)=-1+\frac{2}{1+t^{2}}\to -1,\quad g(t)=\frac{2/t}{1+1/t^{2}}\to0.
+```
+
 Jika t→+∞, g mendekati nol dari positif; jika t→−∞, dari negatif. T memakai angka hipotetis ±1000, x=−999999/1000001 pada keduanya, y=±2000/1000001. Titik tidak pernah persis (−1,0) untuk t berhingga; ini pengecualian dari parametrisasi, bukan kekurangan teorema. Keluarga latihan p211 juga meminta lima triple baru yang bukan kelipatan contoh sebelumnya, dan empat evaluasi parameter rasional. Latihan di bawah memberikan beberapa triple dengan gcd kaki, hypotenuse=1 (primitif) yang berbeda dari contoh terdahulu: (9,40,41), (11,60,61), (13,84,85), (16,63,65), (33,56,65). Bukti verifikasi, FPB1, dan contoh parameter diberikan. 
 
 ## 7. Latihan
@@ -102,11 +130,11 @@ Nyatakan syarat faktor, satuan, dan status hasil (eksak/approx/model).
 
 3. Plot A=(-5,-8), c=2. Cari cA dan jarak relatif origin.
 
-4. Plot A=(2,9), c=\frac{1}{2}. Cari cA dan jarak relatif origin.
+4. Plot A=(2,9), $c=\frac{1}{2}$. Cari cA dan jarak relatif origin.
 
-5. Plot A=(4,6), c=\frac{3}{2}. Cari cA dan jarak relatif origin.
+5. Plot A=(4,6), $c=\frac{3}{2}$. Cari cA dan jarak relatif origin.
 
-6. Plot A=(5,-3), c=\frac{2}{3}. Cari cA dan jarak relatif origin.
+6. Plot A=(5,-3), $c=\frac{2}{3}$. Cari cA dan jarak relatif origin.
 
 7. Plot A=(1,7), c=-4. Cari cA dan jarak relatif origin.
 
@@ -114,9 +142,9 @@ Nyatakan syarat faktor, satuan, dan status hasil (eksak/approx/model).
 
 9. Plot A=(-3,-5), c=-1. Cari cA dan jarak relatif origin.
 
-10. Plot A=(4,-2), c=\frac{-1}{2}. Cari cA dan jarak relatif origin.
+10. Plot A=(4,-2), $c=\frac{-1}{2}$. Cari cA dan jarak relatif origin.
 
-11. Plot A=(3,7), c=\frac{-5}{3}. Cari cA dan jarak relatif origin.
+11. Plot A=(3,7), $c=\frac{-5}{3}$. Cari cA dan jarak relatif origin.
 
 12. Plot A=(0,4), c=0. Cari cA dan jarak relatif origin.
 
@@ -134,15 +162,15 @@ Nyatakan syarat faktor, satuan, dan status hasil (eksak/approx/model).
 
 19. Rectangle 2×5 dilatasi 2. Sisi baru, area, perimeter?
 
-20. Rectangle 3×4 dilatasi \frac{1}{2}. Sisi baru, area, perimeter?
+20. Rectangle 3×4 dilatasi $\frac{1}{2}$. Sisi baru, area, perimeter?
 
-21. Rectangle 4×8 dilatasi \frac{1}{5}. Sisi baru, area, perimeter?
+21. Rectangle 4×8 dilatasi $\frac{1}{5}$. Sisi baru, area, perimeter?
 
-22. Rectangle 6×9 dilatasi \frac{3}{2}. Sisi baru, area, perimeter?
+22. Rectangle 6×9 dilatasi $\frac{3}{2}$. Sisi baru, area, perimeter?
 
 23. Rectangle 1.5×4 dilatasi 2. Sisi baru, area, perimeter?
 
-24. Rectangle 5×12 dilatasi \frac{5}{2}. Sisi baru, area, perimeter?
+24. Rectangle 5×12 dilatasi $\frac{5}{2}$. Sisi baru, area, perimeter?
 
 25. Square luas 25, dilatasi r=3. Luas dan perimeter baru?
 
@@ -244,43 +272,43 @@ Nyatakan syarat faktor, satuan, dan status hasil (eksak/approx/model).
 
 74. Ellipse semi-axis 6,5. Persamaan dan area?
 
-75. Ellipse persamaan $x²/4+y²/9=1$. Cari area.
+75. Ellipse persamaan $x^{2}/4+y^{2}/9=1$. Cari area.
 
-76. Ellipse persamaan $x²/3+y²/7=1$. Cari area.
+76. Ellipse persamaan $x^{2}/3+y^{2}/7=1$. Cari area.
 
-77. Ellipse persamaan $x²/2+y²/5=1$. Cari area.
+77. Ellipse persamaan $x^{2}/2+y^{2}/5=1$. Cari area.
 
-78. Ellipse persamaan $x²/1+y²/16=1$. Cari area.
+78. Ellipse persamaan $x^{2}/1+y^{2}/16=1$. Cari area.
 
-79. Ellipse persamaan $x²/6+y²/11=1$. Cari area.
+79. Ellipse persamaan $x^{2}/6+y^{2}/11=1$. Cari area.
 
-80. Ellipse persamaan $3x²+4y²=1$. Area?
+80. Ellipse persamaan $3x^{2}+4y^{2}=1$. Area?
 
-81. Ellipse persamaan $2x²+5y²=1$. Area?
+81. Ellipse persamaan $2x^{2}+5y^{2}=1$. Area?
 
-82. Ellipse persamaan $6x²+9y²=1$. Area?
+82. Ellipse persamaan $6x^{2}+9y^{2}=1$. Area?
 
-83. Ellipse persamaan $4x²+25y²=1$. Area?
+83. Ellipse persamaan $4x^{2}+25y^{2}=1$. Area?
 
-84. Filled ellipsoid $(x/2)²+(y/3)²+(z/4)²\le1$. Volume dengan asumsi unit ball?
+84. Filled ellipsoid $(x/2)^{2}+(y/3)^{2}+(z/4)^{2}\le1$. Volume dengan asumsi unit ball?
 
-85. Filled ellipsoid $(x/1)²+(y/5)²+(z/6)²\le1$. Volume dengan asumsi unit ball?
+85. Filled ellipsoid $(x/1)^{2}+(y/5)^{2}+(z/6)^{2}\le1$. Volume dengan asumsi unit ball?
 
-86. Filled ellipsoid $(x/3)²+(y/3)²+(z/2)²\le1$. Volume dengan asumsi unit ball?
+86. Filled ellipsoid $(x/3)^{2}+(y/3)^{2}+(z/2)^{2}\le1$. Volume dengan asumsi unit ball?
 
-87. Filled ellipsoid $(x/2)²+(y/4)²+(z/5)²\le1$. Volume dengan asumsi unit ball?
+87. Filled ellipsoid $(x/2)^{2}+(y/4)^{2}+(z/5)^{2}\le1$. Volume dengan asumsi unit ball?
 
-88. Filled ellipsoid $x²/4+y²/9+z²/25\le1$. Volume?
+88. Filled ellipsoid $x^{2}/4+y^{2}/9+z^{2}/25\le1$. Volume?
 
-89. Filled ellipsoid $x²/5+y²/7+z²/11\le1$. Volume?
+89. Filled ellipsoid $x^{2}/5+y^{2}/7+z^{2}/11\le1$. Volume?
 
-90. Filled ellipsoid $x²/3+y²/4+z²/12\le1$. Volume?
+90. Filled ellipsoid $x^{2}/3+y^{2}/4+z^{2}/12\le1$. Volume?
 
-91. Solid $2x²+3y²+5z²\le1$. Volume?
+91. Solid $2x^{2}+3y^{2}+5z^{2}\le1$. Volume?
 
-92. Solid $5x²+2y²+7z²\le1$. Volume?
+92. Solid $5x^{2}+2y^{2}+7z^{2}\le1$. Volume?
 
-93. Solid $1x²+4y²+9z²\le1$. Volume?
+93. Solid $1x^{2}+4y^{2}+9z^{2}\le1$. Volume?
 
 94. Box 2×3×4 dilate 2. Volume?
 
@@ -416,7 +444,7 @@ Nyatakan syarat faktor, satuan, dan status hasil (eksak/approx/model).
 
 19. Peta 1 cm=4km, estimated area 2.5cm². Real?
 
-20. Mixed-scale ellipse $4x²+9y²=1$. Area?
+20. Mixed-scale ellipse $4x^{2}+9y^{2}=1$. Area?
 
 21. Ellipsoid $(x/2)^2+(y/3)^2+(z/5)^2\le1$. Volume unit ball assumed?
 
@@ -560,23 +588,23 @@ Nyatakan syarat faktor, satuan, dan status hasil (eksak/approx/model).
 
 65. $24\pi$.
 
-66. $360S/(\pi r²)=90^\circ$.
+66. $360S/(\pi r^{2})=90^\circ$.
 
-67. $360S/(\pi r²)=45^\circ$.
+67. $360S/(\pi r^{2})=45^\circ$.
 
-68. $360S/(\pi r²)=60^\circ$.
+68. $360S/(\pi r^{2})=60^\circ$.
 
-69. $360S/(\pi r²)=120^\circ$.
+69. $360S/(\pi r^{2})=120^\circ$.
 
-70. $x²/9+y²/4=1$, $A=6\pi$.
+70. $x^{2}/9+y^{2}/4=1$, $A=6\pi$.
 
-71. $x²/16+y²/25=1$, $A=20\pi$.
+71. $x^{2}/16+y^{2}/25=1$, $A=20\pi$.
 
-72. $x²/1+y²/49=1$, $A=7\pi$.
+72. $x^{2}/1+y^{2}/49=1$, $A=7\pi$.
 
-73. $x²/4+y²/9=1$, $A=6\pi$.
+73. $x^{2}/4+y^{2}/9=1$, $A=6\pi$.
 
-74. $x²/36+y²/25=1$, $A=30\pi$.
+74. $x^{2}/36+y^{2}/25=1$, $A=30\pi$.
 
 75. $\pi\sqrt{36}$.
 

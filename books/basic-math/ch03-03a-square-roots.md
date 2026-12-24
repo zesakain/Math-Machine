@@ -33,13 +33,17 @@ Kredit sejarah kata H34; definisi dan pembuktian bukan hasil dari sejarah istila
 
 Untuk $a>0$ diasumsikan akar positif $r$ ada, dengan $r^2=a$. Misalkan bilangan real $t$ juga memenuhi $t^2=a$. Maka
 
-$$t^2-r^2=(t-r)(t+r)=0.$$
+```math
+t^2-r^2=(t-r)(t+r)=0.
+```
 
 Hukum hasil kali nol memberi $t=r$ atau $t=-r$. Kedua nilai berbeda karena $r>0$. Ini membuktikan hanya ada dua akar real pada $a>0$. Jika $a=0$, $t^2=0$ mengharuskan $t=0$, sehingga satu akar saja. Jika $a<0$, tidak ada akar real karena $t^2\ge0$ untuk seluruh real.
 
 Kita definisikan $\sqrt a$ sebagai satu-satunya akar **nonnegatif** untuk $a\ge0$. Maka $(\sqrt a)^2=a$. Sebaliknya, $\sqrt{t^2}$ tidak selalu $t$, sebab bila $t<0$ kita perlu $-t$. Aturannya adalah
 
-$$\sqrt{t^2}=|t|=\begin{cases}t&t\ge0,\\-t&t<0.\end{cases}$$
+```math
+\sqrt{t^2}=|t|=\begin{cases}t&t\ge0,\\-t&t<0.\end{cases}
+```
 
 Contoh $x=-5$: $\sqrt{x^2}=\sqrt{25}=5=-x$. Jangan menghapus kuadrat dan akar tanpa memeriksa tanda. Pernyataan ini juga mengikuti dari bukti akar unik: $|t|\ge0$ dan $|t|^2=t^2$.
 
@@ -81,19 +85,23 @@ Sumber R2 secara pedagogis sering memakai asumsi peubah nonnegatif dan radikan b
 
 Monomial $169a^6b^{10}$ merupakan kuadrat dari $13a^3b^5$. Akar utamanya adalah
 
-$$\sqrt{169a^6b^{10}}=13|a|^3|b|^5.$$
+```math
+\sqrt{169a^6b^{10}}=13|a|^3|b|^5.
+```
 
 Jika $a,b$ diketahui nonnegatif, cukup $13a^3b^5$. Bila pangkat di dalam akar $2k$ dengan k integer nonnegatif, $\sqrt{x^{2k}}=|x|^k$. Apabila k genap, $x^k$ sudah nonnegatif, sehingga nilai mutlak boleh hilang. Untuk $k=0$, jangan memperkenalkan konvensi $0^0$ secara sembarangan; bila x=0 dan pangkat nol tidak didefinisikan, nyatakan batas domain.
 
 Kelompok berpangkat berlaku dengan aturan yang sama. $\sqrt{(m-10)^2}=|m-10|$, $\sqrt{(m-10)^4}=(m-10)^2$. Bahkan jika m nonnegatif, mengambil $m-10$ tanpa absolut salah saat m<10. Contoh lebih kompleks:
 
-$$
+```math
 -\sqrt{225u^8(v-4)^2}=-15u^4|v-4|.
-$$
+```
 
 Tanda minus di luar tidak masuk ke radikan; pangkat $u^4$ selalu nonnegatif. Untuk pecahan kuadrat dengan denominator nonnol,
 
-$$\sqrt{\frac{49a^6(b-3)^2}{64x^4y^6}}=\frac{7|a|^3|b-3|}{8x^2|y|^3},\quad x\ne0,\ y\ne0.$$
+```math
+\sqrt{\frac{49a^6(b-3)^2}{64x^4y^6}}=\frac{7|a|^3|b-3|}{8x^2|y|^3},\quad x\ne0,\ y\ne0.
+```
 
 Sumber kunci p713 soal 9.23 menghilangkan nilai mutlak dari kelompok $z^2-1$, walaupun z nonnegatif belum menjamin tanda kelompok. Secara umum $\sqrt{(z^2-1)^2}=|z^2-1|$. Serupa contoh 9.26 hlm. 673 menulis $x-4$ untuk akar kuadrat sempurna, tetapi harus $|x-4|$ tanpa syarat tambahan x≥4. Dua koreksi ini bukan sekadar pilihan notasi; keduanya menjaga definisi akar utama.
 
@@ -103,15 +111,21 @@ Sumber kunci p713 soal 9.23 menghilangkan nilai mutlak dari kelompok $z^2-1$, wa
 
 Jika $a,b\ge0$, maka $\sqrt a\sqrt b\ge0$. Kuadratnya:
 
-$$(\sqrt a\sqrt b)^2=ab.$$
+```math
+(\sqrt a\sqrt b)^2=ab.
+```
 
 Dengan eksistensi dan keunikan akar nonnegatif, hasilnya harus $\sqrt{ab}$. Maka
 
-$$\boxed{\sqrt{ab}=\sqrt a\sqrt b \quad (a,b\ge0).}$$
+```math
+\boxed{\sqrt{ab}=\sqrt a\sqrt b \quad (a,b\ge0).}
+```
 
 Untuk hasil bagi, bila $a\ge0,b>0$, calon $\sqrt a/\sqrt b$ nonnegatif dan kuadratnya $a/b$. Maka
 
-$$\boxed{\sqrt{a/b}=\frac{\sqrt a}{\sqrt b} \quad (a\ge0,b>0).}$$
+```math
+\boxed{\sqrt{a/b}=\frac{\sqrt a}{\sqrt b} \quad (a\ge0,b>0).}
+```
 
 Syarat meliputi a=0, dan b nonnol. Bila kedua angka negatif tetapi ab positif, sisi kiri produk dapat real namun kanan tidak. Misal $\sqrt{(-4)(-9)}=6$, sedangkan akar -4 dan -9 masing-masing bukan real. Demikian pula hasil bagi negatif dengan negatif boleh bernilai positif; akar terpisah tidak sah sebelum menulis ulang pembilang/penyebut dengan tanda positif.
 
@@ -122,16 +136,25 @@ Tidak ada sifat serupa untuk penjumlahan/pengurangan. $\sqrt{9+16}=5$, sedangkan
 ## 7. Menyederhanakan tanpa pecahan: pemisahan pangkat ganjil
 
 Contoh $\sqrt{72x^7y^{10}}$ untuk x,y nonnegatif. Pisahkan bagian kuadrat:
-$$
+
+```math
 72x^7y^{10}=36\cdot2\cdot x^6x\cdot y^{10}=(6x^3y^5)^2(2x).
-$$
+```
+
 Maka
-$$\sqrt{72x^7y^{10}}=6x^3y^5\sqrt{2x}.$$
+
+```math
+\sqrt{72x^7y^{10}}=6x^3y^5\sqrt{2x}.
+```
 
 Bagaimana memperoleh angka 36? Faktorisasi prima $72=2^3\cdot3^2=(2\cdot3)^2\cdot2$. Pasangkan faktor prima dua-dua; tiap pasangan pindah sebagai satu faktor di luar akar. Untuk peubah pangkat e, tulis e=2k+r dengan r=0 atau 1; $x^e=(x^k)^2x^r$. Sisa r adalah pangkat di dalam akar setelah mengeluarkan bagian genap. Jika semua peubah nonnegatif, faktor yang keluar tidak negatif. Koefisien luar yang sudah ada tetap dikalikan: $-4\sqrt{75p^5}= -4(5p^2\sqrt{3p})=-20p^2\sqrt{3p}$ pada p≥0.
 
 Contoh multi-peubah tinggi:
-$$\sqrt{192a^{21}b^7c^{12}}=8a^{10}b^3c^6\sqrt{3ab}\quad(a,b,c\ge0).$$
+
+```math
+\sqrt{192a^{21}b^7c^{12}}=8a^{10}b^3c^6\sqrt{3ab}\quad(a,b,c\ge0).
+```
+
 Karena $192=64\cdot3$, $21=2\cdot10+1$, $7=2\cdot3+1$, $12=2\cdot6$. Kuadrat hasil utama yang nonnegatif mengembalikan radikan, sehingga bukan tebak bentuk.
 
 Untuk kelompok nonnegatif, $U=t-5\ge0$, $\sqrt{48x^6U^9}=4x^3U^4\sqrt{3U}$ bagi x≥0. Bila tanda kelompok bebas dan seluruh pangkatnya genap, gunakan nilai mutlak seperti sebelumnya.
@@ -146,26 +169,32 @@ Dalam konvensi bentuk sederhana R2, kita mengeluarkan faktor kuadrat dari radika
 
 Untuk $a\ge0,b>0$:
 
-$$
+```math
 \sqrt{\frac ab}=\frac{\sqrt a}{\sqrt b}
 =\frac{\sqrt a\sqrt b}{\sqrt b\sqrt b}
 =\frac{\sqrt{ab}}b.
-$$
+```
 
 Langkah kedua mengalikan dengan 1 dalam bentuk $\sqrt b/\sqrt b$, sah karena b>0; tidak ada pencoretan arbitrer. Setelah itu keluarkan faktor kuadrat dari akar pembilang.
 
 Contoh $\sqrt{11/6}=\sqrt{66}/6$. Contoh pembilang kuadrat: $\sqrt{25/12}=5/\sqrt{12}=5/(2\sqrt3)=5\sqrt3/6$. Jika penyebut sudah kuadrat sempurna, $\sqrt{49/81}=7/9$, tidak ada radikal tersisa.
 
 Contoh dengan pangkat: $\sqrt{\frac{18a^5}{7b^7}}$ pada a≥0,b>0. Tulis radikan sebagai $\frac{a^4}{b^6}\frac{18a}{7b}$. Maka
-$$
+
+```math
 \sqrt{\frac{18a^5}{7b^7}}
 =\frac{a^2}{b^3}\frac{\sqrt{126ab}}{7b}
 =\frac{3a^2\sqrt{14ab}}{7b^4}.
-$$
+```
+
 Cek: kuadrat pembilang $9a^4(14ab)=126a^5b$, kuadrat penyebut $49b^8$, hasil $(18a^5)/(7b^7)$. Pada domain asumsi, kedua sisi nonnegatif. Untuk real bebas, perlu memeriksa tanda radikan dan domain sebelum memecah.
 
 Rasionalisasi akar di denominator juga berlaku pada pecahan yang sudah memuat akar terpisah:
-$$-\frac{3\sqrt{28}}{\sqrt5}=-\frac{3\sqrt{140}}5=-\frac{6\sqrt{35}}5.$$
+
+```math
+-\frac{3\sqrt{28}}{\sqrt5}=-\frac{3\sqrt{140}}5=-\frac{6\sqrt{35}}5.
+```
+
 Jangan lupa tanda luar. Kita tidak menyatakan seluruh bentuk penyebut dua suku $A+\sqrt B$ telah dituntaskan; konjugat pembilang/penyebut akan dibahas dalam bab selanjutnya agar semua R1 §2 dan R2 §9.5 terpenuhi.
 
 ## 9. Dua pemeriksaan independen: kuadrat dan domain

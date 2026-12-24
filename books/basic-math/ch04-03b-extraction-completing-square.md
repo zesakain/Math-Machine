@@ -24,11 +24,15 @@ $x^2=64$ memberi $x=\pm8$; cek kedua kuadrat 64. $x^2=20$ memberi $x=\pm2\sqrt5$
 
 ### 2.2 Koefisien bukan satu
 
-$$49a^2=81\Longleftrightarrow a^2=\frac{81}{49}\Longleftrightarrow a=\pm\frac97.$$
+```math
+49a^2=81\Longleftrightarrow a^2=\frac{81}{49}\Longleftrightarrow a=\pm\frac97.
+```
 
 Cek: $49(9/7)^2=49(81/49)=81$; dengan tanda minus hasil sama. Jangan menguadratkan ulang $81/49$ setelah itu. Pada contoh sumber serupa 10.19 satu baris perhitungan cek mencetak pecahan kuadrat lagi; operasi yang benar adalah $49$ kali hasil kuadrat, tanpa kuadrat kedua.
 
-$$-6x^2+42=0\Longleftrightarrow -6x^2=-42\Longleftrightarrow x^2=7,$$
+```math
+-6x^2+42=0\Longleftrightarrow -6x^2=-42\Longleftrightarrow x^2=7,
+```
 
 jadi $x=\pm\sqrt7$. Pembagian bilangan negatif tidak membalik tanda kesamaan; ini bukan pertidaksamaan.
 
@@ -44,7 +48,9 @@ $4p^2q^2=64p^2$ untuk $q$ menghasilkan dua kasus: $p=0$ memberi setiap real $q$,
 
 ## 3. Kuadrat suatu kelompok
 
-$$3(x-5)^2=42.$$
+```math
+3(x-5)^2=42.
+```
 
 Bagi 3: $(x-5)^2=14$. Maka $x-5=\pm\sqrt{14}$, $x=5\pm\sqrt{14}$. Perhatikan kita mengambil akar dari seluruh kelompok, bukan dari suku-suku terpisah. Jika $(x+7)^2=0$, $x=-7$. Jika $(x-1)^2=-3$, kosong.
 
@@ -64,7 +70,9 @@ $y^2+7y-2=0$ tidak langsung berbentuk $(\text{kelompok})^2=K$. Metode **completi
 
 Identitas $(x+h)^2=x^2+2hx+h^2$. Jika diberikan $x^2+Bx$, cocokkan koefisien tengah $2h=B$, sehingga $h=B/2$ dan satu-satunya konstanta pelengkap adalah $B^2/4$. 
 
-$$x^2+Bx+\left(\frac B2\right)^2=\left(x+\frac B2\right)^2.$$
+```math
+x^2+Bx+\left(\frac B2\right)^2=\left(x+\frac B2\right)^2.
+```
 
 Intuisi geometri untuk $x,h\ge0$: petak $x\times x$ ditambah dua petak $x\times h$ masih kurang satu petak kecil $h\times h$ agar menjadi persegi besar sisi $x+h$. Ilustrasi teks:
 
@@ -102,17 +110,23 @@ $(x+5)^2=36$, maka $x=1,-11$. Cek $1+10-11=0$, $121-110-11=0$.
 
 $x^2-7x+2=0$ memberi $x^2-7x=-2$. Tambahkan $(7/2)^2=49/4$. Maka $(x-7/2)^2=41/4$, sehingga
 
-$$x=\frac72\pm\frac{\sqrt{41}}2=\frac{7\pm\sqrt{41}}2.$$
+```math
+x=\frac72\pm\frac{\sqrt{41}}2=\frac{7\pm\sqrt{41}}2.
+```
 
 Tanda tengah negatif menghasilkan kelompok $x-7/2$, tetapi konstanta pelengkap tetap positif. Perkalian balik atau substitusi eksak dapat memeriksa akar. 
 
 ### 6.2 Nonmonik
 
-$$5x^2-20x-15=0.$$
+```math
+5x^2-20x-15=0.
+```
 
 Pindahkan konstanta: $5x^2-20x=15$; bagi 5: $x^2-4x=3$. Setengah −4 adalah −2; tambahkan 4: $(x-2)^2=7$. Akar $2\pm\sqrt7$. 
 
-$$-4y^2+12y=-8.$$
+```math
+-4y^2+12y=-8.
+```
 
 Bagi −4: $y^2-3y=2$; tambah $9/4$: $(y-3/2)^2=17/4$. Maka $y=(3\pm\sqrt{17})/2$. Cek tanda saat membagi negatif, termasuk ruas kanan. 
 

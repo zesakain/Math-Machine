@@ -8,15 +8,21 @@ Di bagian sebelumnya kita telah membuktikan bahwa $x^2+12x+36$ merupakan kuadrat
 
 Apakah kita harus menyerah? Tidak. Kita justru dapat menanyakan bentuk yang lebih umum:
 
-$$P(x)=x^2+13x+36=(x+\Box)(x+\Box).$$
+```math
+P(x)=x^2+13x+36=(x+\Box)(x+\Box).
+```
 
 Mari isi lubang dengan dua bilangan $r$ dan $s$. Jika kita mengalikan $(x+r)(x+s)$, bagian $x^2$ berasal dari $x\cdot x$, bagian konstan dari $rs$, dan bagian tengah dari $xs+rx=(r+s)x$. Karena itu dua lubang harus memenuhi
 
-$$r+s=13,\qquad rs=36.$$
+```math
+r+s=13,\qquad rs=36.
+```
 
 Pasangan 4 dan 9 memenuhi keduanya. Jadi
 
-$$x^2+13x+36=(x+4)(x+9).$$
+```math
+x^2+13x+36=(x+4)(x+9).
+```
 
 Kita **tidak** harus menggunakan angka 6 hanya karena $36=6^2$. Kita harus memenuhi dua syarat sekaligus. Keduanya diturunkan dari perkalian, bukan dari hubungan yang kebetulan berlaku pada contoh tertentu.
 
@@ -36,28 +42,34 @@ Kita **tidak** harus menggunakan angka 6 hanya karena $36=6^2$. Kita harus memen
 
 Ambil tiga bilangan real atau rasional $b,c,r$ sesuai kelas yang dibahas, serta $s$ dari kelas yang sama. Bentuk kuadrat monik satu peubah
 
-$$P(X)=X^2+bX+c.$$
+```math
+P(X)=X^2+bX+c.
+```
 
 Kita ingin produk dua faktor monik berderajat satu $(X+r)(X+s)$. Distribusi memberikan
 
-$$
+```math
 \begin{aligned}
 (X+r)(X+s)
  &=X^2+Xs+rX+rs\\
  &=X^2+(r+s)X+rs.
 \end{aligned}
-$$
+```
 
 Dua polinomial sama secara formal bila koefisien untuk setiap pangkat sama. Maka identitas tepat terjadi jika dan hanya jika
 
-$$\boxed{r+s=b,\qquad rs=c.}$$
+```math
+\boxed{r+s=b,\qquad rs=c.}
+```
 
 - **Perlu:** bila hasil produk identik dengan $P$, koefisien $X$ dan konstanta harus memenuhi persamaan.
 - **Cukup:** bila kedua persamaan dipenuhi, ekspansi langsung memberi $P$.
 
 Tidak ada pilihan angka lain yang tersembunyi dalam metode ini. Catatan: produk dua faktor linear yang awalnya tidak monik juga dapat dinormalisasi menjadi bentuk tersebut dalam bilangan rasional/real, karena jika $(uX+v)(wX+z)$ mempunyai koefisien utama 1, $uw=1$ dengan $u,w\ne0$. Maka
 
-$$(uX+v)(wX+z)=uw(X+v/u)(X+z/w)=(X+v/u)(X+z/w).$$
+```math
+(uX+v)(wX+z)=uw(X+v/u)(X+z/w)=(X+v/u)(X+z/w).
+```
 
 Dalam koefisien bulat, $uw=1$ berarti keduanya $1$ atau keduanya $-1$; tanda terakhir dapat diserap tanpa merubah produk. Kita tidak perlu menebak koefisien pangkat satu pada masing-masing faktor, sebab monik memungkinkan normalisasi menjadi 1.
 
@@ -119,36 +131,42 @@ Contoh tanda berlawanan: $y^2-5y-84$. Pasangan magnitudo 7 dan 12 mempunyai seli
 
 Soal $18x^2-198x+504$ tidak monik. Cari GCF koefisien: $\operatorname{FPB}(18,198,504)=18$. Maka
 
-$$
+```math
 \begin{aligned}
 18x^2-198x+504&=18(x^2-11x+28)\\
 &=18(x-7)(x-4).
 \end{aligned}
-$$
+```
 
 Pasangan $(-7,-4)$ mempunyai jumlah -11, produk 28. Faktor 18 harus tetap muncul di produk akhir; jika hilang, koefisien semuanya berubah.
 
 Kadang GCF memasukkan pangkat peubah. $15u^5+120u^4-180u^3$ memiliki GCF $15u^3$:
 
-$$15u^3(u^2+8u-12).$$
+```math
+15u^3(u^2+8u-12).
+```
 
 Sekarang apakah pasangan dengan produk -12 dan jumlah 8 tersedia? Nilai mutlak pasangan $1,12$, $2,6$, $3,4$ mempunyai selisih 11, 4 dan 1. Tidak ada yang selisihnya 8. Artinya faktor monomial telah keluar, tetapi sisa tidak dapat diuraikan dengan pasangan integer. Jangan menciptakan $(u+6)(u-2)$: jumlahnya 4, bukan 8. Dalam real ada kemungkinan faktor dengan konstanta irasional; bagian berikut menjelaskan buktinya.
 
 Contoh yang berhasil dengan GCF variabel: $14a^6-154a^5+420a^4$:
 
-$$
+```math
 =14a^4(a^2-11a+30)=14a^4(a-5)(a-6).
-$$
+```
 
 Pada kasus bertanda negatif, $-12x^5+48x^4+252x^3$:
 
-$$-12x^3(x^2-4x-21)=-12x^3(x-7)(x+3).$$
+```math
+-12x^3(x^2-4x-21)=-12x^3(x-7)(x+3).
+```
 
 Tanda negatif di luar mengubah tanda semua suku dalam kelompok. Bila Anda menggunakan GCF positif $12x^3$, sisa berkoefisien utama $-1$; keluarkan $-1$ supaya menjadi monik. Kedua cara benar asalkan tanda dijaga.
 
 Kadang sisa sesudah FPB bulat tidak monik. Untuk $6x^4-15x^3+36x^2$, keluarkan $3x^2$:
 
-$$6x^4-15x^3+36x^2=3x^2(2x^2-5x+12).$$
+```math
+6x^4-15x^3+36x^2=3x^2(2x^2-5x+12).
+```
 
 Koefisien utama sisa 2, bukan 1. Jangan memakai syarat $r+s=-5,rs=12$ langsung; asumsi metode belum dipenuhi. Jika membagi semua koefisien dengan 2 dalam rasional, akan muncul $-5/2$ dan 6, bukan dua angka sebelumnya. Pada §9 kita bahkan membuktikan secara langsung bahwa sisa contoh ini tidak mempunyai faktor linear real. Tipe serupa berada pada latihan sumber §6.7 nomor 6.324; batas monik harus diperhatikan walaupun sumber memasukkannya di sini. Pembahasan metode sistematis nonmonik menyusul §6.8.
 
@@ -156,24 +174,28 @@ Koefisien utama sisa 2, bukan 1. Jangan memakai syarat $r+s=-5,rs=12$ langsung; 
 
 Pada $x^2+11xy+18y^2$, pandang $A=x$ dan $B=y$. Pola umum
 
-$$
+```math
 \begin{aligned}
 (A+rB)(A+sB)
  &=A^2+(r+s)AB+rsB^2.
 \end{aligned}
-$$
+```
 
 Koefisien bagian tengah adalah 11 dan bagian akhir relatif terhadap $B^2$ adalah 18. Pasangan $(2,9)$ memberi $(x+2y)(x+9y)$. Tidak boleh menulis $(x+2)(x+9)y$, sebab pangkat $y$ berbeda.
 
 Lebih tinggi: $p^6-5p^3q^2-24q^4$. Pilih $A=p^3,B=q^2$ sehingga $A^2=p^6$ dan $B^2=q^4$, $AB=p^3q^2$. Pasangan yang jumlahnya -5 dan produknya -24 adalah $3,-8$:
 
-$$p^6-5p^3q^2-24q^4=(p^3+3q^2)(p^3-8q^2).$$
+```math
+p^6-5p^3q^2-24q^4=(p^3+3q^2)(p^3-8q^2).
+```
 
 Identitas tetap benar untuk seluruh nilai peubah. Jangan mengambil akar utama $p^6$ secara numerik; basis formal $p^3$ sudah benar setelah kuadrat.
 
 Dengan GCF dan multi peubah: $-8a^5b^2+24a^4b^3+80a^3b^4=-8a^3b^2(a^2-3ab-10b^2)$. Ambil $A=a$, $B=b$, $r=2,s=-5$. Maka
 
-$$-8a^3b^2(a+2b)(a-5b).$$
+```math
+-8a^3b^2(a+2b)(a-5b).
+```
 
 Bahkan bila $A$ bukan monomial, produk sah: jika $A=u+v$, kita dapat mengubah $(u+v)^2+3(u+v)-40$ menjadi $[A+8][A-5]=(u+v+8)(u+v-5)$. Ini memerlukan pemahaman struktur dari Bab 3.1 D. Bila sudah diekspansi, usahakan membaca kelompok kembali: $u^2+2uv+v^2=(u+v)^2$.
 
@@ -185,28 +207,34 @@ Misalkan $X^2+3X-7$. Kandidat produk -7 hanya pasangan $(1,-7)$ atau $(-1,7)$, j
 
 Apakah mungkin terdapat pasangan rasional bukan integer? Untuk polinomial **monik dengan $b,c$ integer**, jawabannya tidak. Buktinya: bila $r=p/q$ adalah nilai rasional dalam bentuk paling sederhana dengan $q>0$, dan $(X+r)(X+s)=X^2+bX+c$, maka $X=-r$ akar. Substitusi:
 
-$$\frac{p^2}{q^2}-b\frac pq+c=0
+```math
+\frac{p^2}{q^2}-b\frac pq+c=0
 \quad\Longrightarrow\quad
-p^2-bpq+cq^2=0.$$
+p^2-bpq+cq^2=0.
+```
 
 Sehingga $q$ membagi $p^2$. Karena FPB $p,q=1$, setiap faktor prima $q$ tidak membagi $p$ dan tidak mungkin membagi $p^2$; maka $q=1$. Jadi $r$ integer. Dari $s=b-r$ juga integer. Ini menjelaskan mengapa enumerasi semua pasangan integer sudah cukup untuk memutuskan keberadaan faktor linear rasional pada kasus monik integer. Bukti menggunakan keterbagian dan sifat prima; contoh saja tidak akan cukup.
 
 Untuk koefisien rasional **yang sejak awal bukan integer**, pasangan juga dapat rasional. Contoh
 
-$$X^2+\frac{19}{12}X+\frac12
-=(X+\frac13)(X+\frac32)?$$
+```math
+X^2+\frac{19}{12}X+\frac12
+=(X+\frac13)(X+\frac32)?
+```
 
 Periksa sebelum menerima: $1/3+3/2=11/6$, bukan $19/12$. Pasangan itu salah, meskipun produk $1/2$. Pasangan $\frac43,\frac14$ juga memberi produk $1/3$, salah. Mari konstruksi contoh yang benar dan sederhana dari pasangan $3/4$ dan $5/6$:
 
-$$X^2+\frac{19}{12}X+\frac58=(X+\frac34)(X+\frac56).$$
+```math
+X^2+\frac{19}{12}X+\frac58=(X+\frac34)(X+\frac56).
+```
 
 Jumlahnya $9/12+10/12=19/12$, produknya $15/24=5/8$. Jika Anda mengalikan dua ruas dengan 24, diperoleh $24X^2+38X+15$ dengan faktor integer $(4X+3)(6X+5)$; ini menjembatani metode nonmonik. Soal koefisien rasional tidak boleh diuji hanya dengan daftar pembagi integer dari konstanta pecahan. Salah satu cara sah ialah membersihkan penyebut dan memeriksa kelas integer lewat metode nonmonik yang akan dipelajari.
 
 Dalam real, tidak ada pasangan integer/rasional **belum tentu** tidak dapat difaktorkan. Perhatikan $X^2-2$: pasangan integer produk -2 memiliki jumlah $\pm1$, tidak 0, tetapi $(X+\sqrt2)(X-\sqrt2)$ sah dalam real. Untuk kuadrat monik umum, lengkapi kuadrat:
 
-$$
+```math
 X^2+bX+c=\left(X+\frac b2\right)^2+\left(c-\frac{b^2}{4}\right).
-$$
+```
 
 Identitas ini terbukti dengan ekspansi, dan $b,c$ diasumsikan real. Bila $c-b^2/4>0$, polinomial bernilai positif untuk semua real; setiap faktor linear real tak konstan mesti mempunyai akar, sehingga tidak mungkin terurai menjadi dua faktor berderajat positif dalam real. Bila $c-b^2/4=0$, ia merupakan kuadrat sempurna. Bila $c-b^2/4<0$, tulis sebagai selisih kuadrat dengan basis $X+b/2$ dan $\sqrt{b^2/4-c}$; keduanya real. Pembuktian ini sebagai pendalaman dari identitas Bab 3.2 C, bukan kewajiban menghafal rumus akar umum sekarang.
 
@@ -216,26 +244,30 @@ Misalnya $X^2-8X+23=(X-4)^2+7$; selalu positif. Sisa dari GCF pada $5X^2-40X+115
 
 **Review pengelompokan:** faktorkan $21ax-14ay+15bx-10by$.
 
-$$7a(3x-2y)+5b(3x-2y)=(7a+5b)(3x-2y).$$
+```math
+7a(3x-2y)+5b(3x-2y)=(7a+5b)(3x-2y).
+```
 
 **Review selisih dua kuadrat:** $18p^2-98=2(9p^2-49)=2(3p+7)(3p-7)$. Mengeluarkan GCF dahulu memperlihatkan pola kuadrat.
 
 **Review yang mendahului metode berikutnya.** R2 latihan 6.329 mencantumkan referensi §6.6, namun ekspresi berupa trinomial nonmonik yang bukan kuadrat sempurna. Jawaban sumber berbentuk dua binomial berbeda. Kita tidak memaksakan rumus monik maupun konjugat. Gunakan contoh sendiri $6x^2+13x-5$; pecah tengah menjadi $15x-2x$ (jumlah 13):
 
-$$
+```math
 \begin{aligned}
 6x^2+13x-5
  &=6x^2+15x-2x-5\\
  &=3x(2x+5)-1(2x+5)\\
  &=(3x-1)(2x+5).
 \end{aligned}
-$$
+```
 
 Perkalian $6x^2+15x-2x-5$ memverifikasi jawaban. Bagaimana menemukan pembagian 15 dan -2 secara sistematis? Karena $15(-2)=-30=6(-5)$, ada pola baru; Bab 3.2 E membahas metode umum §6.8. Di sini kita hanya menunjukkan jembatan pengelompokan agar review tidak terlewat.
 
 Sisa nonmonik yang tidak terurai tadi:
 
-$$2x^2-5x+12=\frac{(4x-5)^2+71}{8}>0.$$
+```math
+2x^2-5x+12=\frac{(4x-5)^2+71}{8}>0.
+```
 
 Bukti dengan mengembangkan: pembilang $16x^2-40x+25+71=16x^2-40x+96$. Setelah dibagi 8, hasilnya benar. Karena tidak pernah nol, tidak memiliki faktor linear real. Artinya pada $3x^2(2x^2-5x+12)$, setelah mengeluarkan faktor monomial, sisa tidak bisa lagi menjadi produk dua faktor real nonkonstan, bukan sekadar karena metode monik tidak cocok.
 

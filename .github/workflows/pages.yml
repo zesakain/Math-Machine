@@ -33,6 +33,12 @@ jobs:
         run: python -m mkdocs build --strict -f mkdocs.generated.yml
       - name: Check rendered math and domain pages
         run: python tools/check_site.py
+      - name: Verify every rendered math wrapper against source
+        run: python tools/check_math_markup.py
+      - name: Compile emitted formulas with MathJax 3.2.2
+        run: |
+          npm install --prefix "$RUNNER_TEMP/math-machine-mathjax" --ignore-scripts --no-audit --no-fund mathjax-full@3.2.2
+          NODE_PATH="$RUNNER_TEMP/math-machine-mathjax/node_modules" node --max-old-space-size=4096 tools/check_mathjax.cjs
       - name: Configure Pages
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         uses: actions/configure-pages@v5

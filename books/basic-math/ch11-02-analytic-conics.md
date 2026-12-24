@@ -18,16 +18,20 @@
 | Sumbu mayor/minor | Latin *major* (lebih besar), *minor* (lebih kecil). | Dua diameter tegak lurus elips sepanjang axes utama; semi-axis panjang setengah diameternya. |
 | Asimtot | Yunani *asymptōtos*, tidak berimpit. | Garis yang selisih jaraknya menuju nol pada bagian ekstrem kurva tertentu. |
 
-Untuk expression F(x,y) dan konstanta c, grafik adalah \(\{(x,y):F(x,y)=c\}\) di domain yang sah. Jika F berpenyebut x−2, domain mengeluarkan x=2; mengalikan equation dengan x−2 tidak memberi izin menambahkan titik terlarang. 
+Untuk expression F(x,y) dan konstanta c, grafik adalah $\{(x,y):F(x,y)=c\}$ di domain yang sah. Jika F berpenyebut x−2, domain mengeluarkan x=2; mengalikan equation dengan x−2 tidak memberi izin menambahkan titik terlarang. 
 Grafik equation bisa bukan grafik fungsi y=f(x): vertical line x=2, circle x²+y²=r², parabola sideways x=y² punya beberapa y bagi x tertentu. Itu bukan kegagalan grafik, hanya berbeda kategori. Untuk memverifikasi bentuk perlu dua arah: semua titik dari parameter memenuhi persamaan, dan setiap solusi dapat direpresentasikan pada bentuk yang diberikan. Plot sampel hanya pemeriksaan/ilustrasi, bukan bukti penuh.
 
 ## 2. Garis: sintesis aljabar dan koordinat
 
 y=ax adalah {(x,ax)=x(1,a):x∈R}. Arah (1,a) nonzero, x semua real, maka garis melalui origin. Jika a>0, ketika bergerak ke kanan y bertambah (garis naik); jika a<0, y turun; a=0 horizontal. Untuk y=ax+b, ubah coordinate y'=y−b. Maka y'=ax; dalam coordinate asli image dari garis y=ax oleh T_(0,b), sehingga parallel (coincide jika b=0). Di y=−x, legs proyeksi horizontal/vertical sama panjang |x|, bukan kedua leg signed identik. 
 
-Slope \(m=(y_2-y_1)/(x_2-x_1)\) bila x2≠x1. Derivasi dari yi=mxi+b, kurangi. Jika order dibalik numerator dan denominator sama-sama berubah tanda, quotient tetap. Ini signed ratio, bukan sekadar panjang legs. Slope terkait tangent direction atan: vektor arah (1,m), jadi tanθ=m. Bentuk point-slope
-$$y-y_1=m(x-x_1)$$
-berlaku untuk semua x, termasuk x=x1. Bentuk quotient \((y-y_1)/(x-x_1)=m\) tidak mencakup anchor x=x1 kecuali dikembalikan ke cross-multiply form; jangan menghapus anchor dari line yang valid. Jika dua distinct points memiliki x sama, line vertical x=x1; slope tidak terdefinisi. Jika keduanya identik, tak cukup data line unik.
+Slope $m=(y_2-y_1)/(x_2-x_1)$ bila x2≠x1. Derivasi dari yi=mxi+b, kurangi. Jika order dibalik numerator dan denominator sama-sama berubah tanda, quotient tetap. Ini signed ratio, bukan sekadar panjang legs. Slope terkait tangent direction atan: vektor arah (1,m), jadi tanθ=m. Bentuk point-slope
+
+```math
+y-y_1=m(x-x_1)
+```
+
+berlaku untuk semua x, termasuk x=x1. Bentuk quotient $(y-y_1)/(x-x_1)=m$ tidak mencakup anchor x=x1 kecuali dikembalikan ke cross-multiply form; jangan menghapus anchor dari line yang valid. Jika dua distinct points memiliki x sama, line vertical x=x1; slope tidak terdefinisi. Jika keduanya identik, tak cukup data line unik.
 
 Contoh garis melalui (−2,5) dan (4,−1): m=−6/6=−1. Substitusi anchor y−5=−(x+2) ⇒y=−x+3. Uji (4,−1). Jika x=0, intercept y=3; jika y=0, x=3. Untuk line y=mx+b dan m=0, intercept x tidak ada jika b≠0, seluruh line coincide x-axis bila b=0. Axis y always intercept (0,b). Vertical x=c, intercept x=(c,0), y-intercept none if c≠0, seluruh line if c=0.
 
@@ -38,9 +42,17 @@ Parallel equality m1=m2; jika intercept berbeda, tiada solusi karena mx+b=mx+d m
 Contoh y=3x−2 dan y=−x+6: x=2,y=4. Contoh 2x−3y=1 dan x+y=4: dari x=4−y, 8−2y−3y=1 ⇒y=7/5,x=13/5. Uji kedua original equations. Jika 2x+4y=6 dan x+2y=3, sama line; jika second x+2y=4, parallel berbeda. 
    
 Line–circle: untuk circle pusat (h,k),r>0 dan line y=mx+b, substitusi
-$$(x-h)^2+(mx+b-k)^2=r^2.$$
+
+```math
+(x-h)^2+(mx+b-k)^2=r^2.
+```
+
 Expanded:
-$$(1+m^2)x^2+[-2h+2m(b-k)]x+h^2+(b-k)^2-r^2=0.$$
+
+```math
+(1+m^2)x^2+[-2h+2m(b-k)]x+h^2+(b-k)^2-r^2=0.
+```
+
 Leading coefficient >0. Jika discriminant Δ<0 tidak ada real points; Δ=0 satu (tangen); Δ>0 dua x distinct each yields y. Vertical line x=c substitusi (y−k)²=r²−(c−h)². 
 Contoh circle x²+y²=9, y=x+1 ⇒2x²+2x−8=0 ⇒x=(-1±√17)/2,y=(1±√17)/2 dengan tanda terkait. Circle radius2, line y=2 horizontal gives x=0 tangent. Line y=3 gives x²=−5, none. Untuk center (1,−2),r=3 dan line y=−2x+1, set X=x−1, Y=y+2; Y=−2X+1, X²+(−2X+1)²=9 ⇒5X²−4X−8=0, Δ176, X=(2±2√11)/5, x=1+X, y=−2x+1. Ini juga dapat diperoleh dari parametric intersection (9.2 B). 
    
@@ -51,13 +63,21 @@ Contoh circle x²+y²=9, y=x+1 ⇒2x²+2x−8=0 ⇒x=(-1±√17)/2,y=(1±√17)/
 Grafik y=x², x real, y≥0, minimum (0,0), symmetric through y-axis karena (−x)²=x². **Bukan** y>0 untuk semua x; y=0 pada x=0 (R1 p292 perlu dibatasi). Untuk x≥0, square naik; untuk x≤0, turun menuju0 (jika x meningkat dari -4 ke -1, x² turun). Tabel −3,−2,−1,0,1,2,3 memberi 9,4,1,0,1,4,9.
     
 Shift origin to (h,k), X=x−h,Y=y−k. Bentuk canonical Y=aX² dengan a≠0 berarti
-$$y=k+a(x-h)^2.$$
+
+```math
+y=k+a(x-h)^2.
+```
+
 Vertex (h,k), axis x=h; a>0 opens upward, range y≥k; a<0 opens downward, range y≤k. Semakin besar |a|, untuk fixed horizontal offset, |y−k| lebih besar (lebih curam/sempit relatif axes). a=0 adalah horizontal line y=k, bukan parabola. Menukar x,y menghasilkan sideways form x=h+a(y−k)², membuka kanan/kiri tergantung a, axis y=k. Tidak selalu fungsi y(x); untuk (x−h)/a≥0 ada ± roots. 
     
 Contoh y=−3(x+2)²+5, vertex (−2,5), symmetric vertical axis x=−2, opens down, points x=−3,−1 yield y=2. Input x=−2 minimum? bukan, maximum 5. Contoh x=1+2(y+3)², vertex (1,−3), opens right, axis y=−3, points y=−4/−2 give x=3. 
    
 Melengkapi kuadrat: y=Ax²+Bx+C, A≠0. Faktor A:
-$$y=A\left(x+\frac{B}{2A}\right)^2+C-\frac{B^2}{4A}.$$
+
+```math
+y=A\left(x+\frac{B}{2A}\right)^2+C-\frac{B^2}{4A}.
+```
+
 h=−B/(2A),k=C−B²/(4A). Misal 3y−2x²+8x−5=0 ⇒3y=2(x−2)²−8+5=2(x−2)²−3 ⇒y+1=(2/3)(x−2)². Vertex(2,−1). Untuk x−2y²+6y−4=0 ⇒x=2(y−3/2)²−9/2+4=2(y−3/2)²−1/2, vertex (−1/2,3/2), horizontal. 
    
 Circle completing square recap from 6.3: x²+y²+Dx+Ey+F=0 ⇒(x+D/2)²+(y+E/2)²=(D²+E²)/4−F. RHS>0 circle,=0 singleton,<0 empty. Exercises R1 §12.2 mix circle and parabola; identify type via squared terms, not guess from numbers. Example x²+y²+6x−4y−3=0 ⇒(x+3)²+(y−2)²=16; center(−3,2),r4. Example x²+y²−2y+2=0 ⇒x²+(y−1)²=−1: empty.
@@ -66,60 +86,96 @@ Intersection parabola–line for y=f(x) quadratic and y=mx+b: solve f(x)−mx−
 
 ### Lokus fokus dan directrix (pendalaman)
 
-Untuk \(y=k+(x-h)^2/(4p)\), p≠0, focus (h,k+p), directrix y=k−p. Set X=x−h,Y=y−k. Ekuasi jarak squared ke focus dan line:
-$$X^2+(Y-p)^2=(Y+p)^2\iff X^2=4pY.$$
+Untuk $y=k+(x-h)^2/(4p)$, p≠0, focus (h,k+p), directrix y=k−p. Set X=x−h,Y=y−k. Ekuasi jarak squared ke focus dan line:
+
+```math
+X^2+(Y-p)^2=(Y+p)^2\iff X^2=4pY.
+```
+
 Kedua jarak nonnegative, square equality equivalent asli. Jadi lokus exactly parabola dengan a=1/(4p). Jika p<0, opens down. Sideways X=Y²/(4p) focus(h+p,k),directrix x=h−p. Contoh y=2x²: p=1/8, focus (0,1/8), directrix y=−1/8. Source p296 menyebut optical focus tanpa derivasi; kita tambahkan pembuktian jarak dan model di bawah.
 
-Model pantulan ideal: parabola horizontal Y²=4pX,p>0; parameter point P=(pt²,2pt), focus F=(p,0). Tangent direction D=(t,1) from algebraic tangent line \(X=pt²+t(Y-2pt)\) (substitusi yields \((Y-2pt)^2=0\) sebagai intersection tunggal), normal N=(1,−t). Ray incoming horizontal from positive x toward mirror has direction I=(−1,0). Reflect direction across tangent line \(I'=I-2(I\cdot N)/(N\cdot N)N\), giving \(I'=((1-t²)/(1+t²),-2t/(1+t²))\). F−P=p(1−t²,−2t)=p(1+t²)I', positive scalar. Maka outgoing ray menuju focus. Ini hukum ideal geometric reflection, tanpa wave/material optics; parabola mirror can focus rays parallel axis, not every incoming horizontal ray regardless direction/side. 
+Model pantulan ideal: parabola horizontal Y²=4pX,p>0; parameter point P=(pt²,2pt), focus F=(p,0). Tangent direction D=(t,1) from algebraic tangent line $X=pt^{2}+t(Y-2pt)$ (substitusi yields $(Y-2pt)^2=0$ sebagai intersection tunggal), normal N=(1,−t). Ray incoming horizontal from positive x toward mirror has direction I=(−1,0). Reflect direction across tangent line $I'=I-2(I\cdot N)/(N\cdot N)N$, giving $I'=((1-t^{2})/(1+t^{2}),-2t/(1+t^{2}))$. F−P=p(1−t²,−2t)=p(1+t²)I', positive scalar. Maka outgoing ray menuju focus. Ini hukum ideal geometric reflection, tanpa wave/material optics; parabola mirror can focus rays parallel axis, not every incoming horizontal ray regardless direction/side. 
    
 ![Parabola dan lokasi fokus](assets/analytic-parabola.svg)
 
 ## 4. Elips: mixed dilation dan persamaan kanonik
 
 Mixed stretch F_ab(x,y)=(ax,by), a,b>0. Unit circle x²+y²=1 gives image (u,v) satisfying
-$$\frac{u^2}{a^2}+\frac{v^2}{b^2}=1.$$
+
+```math
+\frac{u^2}{a^2}+\frac{v^2}{b^2}=1.
+```
+
 Converse: if (u,v) satisfies, choose x=u/a,y=v/b; then norm1 and F_ab(x,y)=(u,v). **Perbaikan cetak R1 p298:** pembuktian arah balik tercetak y=u/b (diverifikasi visual); benar y=v/b, karena v=by. Jika mengambil u/b, F_ab yields (u,u), salah kecuali u=v. Dua inklusi menjaga equality kurva. Jika a atau b=0, mixed image menjadi segment/point (bukan ellipse nondegenerate), karena inverse division by zero unavailable. Untuk a,b nonzero bertanda, shape uses absolute values, tetapi R1 memilih positive. 
    
 Translation center (h,k):
-$$\frac{(x-h)^2}{a^2}+\frac{(y-k)^2}{b^2}=1.$$
+
+```math
+\frac{(x-h)^2}{a^2}+\frac{(y-k)^2}{b^2}=1.
+```
+
 Extremities (h±a,k),(h,k±b), karena jika Y=0, X²/a²=1; jika X=0, Y²/b²=1. Dari sum nonnegative, |X|≤a,|Y|≤b; these extrema attained, center h,k is midpoint symmetry not point on boundary (sum0). If a=b circle radius a; if a>b major horizontal, if b>a major vertical. Full axis lengths2a,2b; denominator adalah kuadrat semi-axis, jangan membaca denom25 sebagai length25: a5. Parameter x=h+a cosθ,y=k+b sinθ; conversely normalize unit circle then choose θ, all points included.
 
-Contoh \(9(x+2)^2+4(y-1)^2=36\) ⇒\((x+2)^2/4+(y-1)^2/9=1\), center(−2,1), semi axes2,3; major vertical, endpoints (−4,1),(0,1),(−2,−2),(−2,4). Example \(16x²+25(y+1)²=1\), a=1/4,b=1/5, center(0,−1); axis lengths1/2,2/5. 
-If general \(Ax²+By²+Dx+Ey+F=0\) with A,B>0, complete squares separately; normalized RHS K>0 gives denominators K/A,K/B. K=0 singleton, K<0 empty. If A/B opposite signs hyperbola or pair lines; see later. 
+Contoh $9(x+2)^2+4(y-1)^2=36$ ⇒$(x+2)^2/4+(y-1)^2/9=1$, center(−2,1), semi axes2,3; major vertical, endpoints (−4,1),(0,1),(−2,−2),(−2,4). Example $16x^{2}+25(y+1)^{2}=1$, a=1/4,b=1/5, center(0,−1); axis lengths1/2,2/5. 
+If general $Ax^{2}+By^{2}+Dx+Ey+F=0$ with A,B>0, complete squares separately; normalized RHS K>0 gives denominators K/A,K/B. K=0 singleton, K<0 empty. If A/B opposite signs hyperbola or pair lines; see later. 
    
 Line intersection: y=mx+d, set X=x−h, Y=mX+(mh+d−k)=mX+e. Substitute
-$$(1/a^2+m^2/b^2)X^2+(2me/b^2)X+(e^2/b^2-1)=0.$$
+
+```math
+(1/a^2+m^2/b^2)X^2+(2me/b^2)X+(e^2/b^2-1)=0.
+```
+
 Use Δ classify and X→x=h+X,y=mx+d. Vertical line x=c yields 0/1/2 y depending normalized coordinate. Example ellipse x²/9+y²/4=1, line y=x. Then (1/9+1/4)x²=1 ⇒x²=36/13⇒x=y=±6/√13, same sign. Line x=3 yields y=0 tangent; line x=4 gives no solution. 
    
 Focus property (extension): if a>b, let c=√(a²−b²) and F±=(±c,0). For P=(a cosθ,b sinθ), 
-$$d(P,F_+)^2=(a\cos\theta-c)^2+b^2\sin^2\theta
-=a^2-2ac\cos\theta+c^2\cos^2\theta=(a-c\cos\theta)^2.$$
+
+```math
+d(P,F_+)^2=(a\cos\theta-c)^2+b^2\sin^2\theta
+=a^2-2ac\cos\theta+c^2\cos^2\theta=(a-c\cos\theta)^2.
+```
+
 Because a>c, sqrt= a−c cosθ. Other distance a+c cosθ. Sum=2a. Conversely if d_++d_-=2a, subtract squared distances to find d_-−d_+=2cx/a, hence d_+=a−cx/a, use squared equality d_+²=(a−cx/a)² and d_+²=(x−c)²+y². Equate and cancel −2cx: x²+c²+y²=a²+c²x²/a² ⇒ y²=(a²−c²)(1−x²/a²)=b²(1−x²/a²). Thus x²/a²+y²/b²=1 (for a>b>0; if c=0 circle). No sign ambiguity because distances known nonnegative. Translate/rotate if center/major axis different. 
    
 ![Elips dari mixed dilation](assets/analytic-ellipse.svg)
 
 ## 5. Hiperbola rectangular: reciprocal, domain dan asimtot
 
-Untuk \(xy=c\), c≠0, x dan y tidak boleh nol, sehingga ekuivalen y=c/x dengan domain x∈R\{0}. Jika c>0, sign x,y sama ⇒ branches QI,QIII. Jika c<0, signs opposite ⇒ QII,QIV. Fungsi odd: f(−x)=−f(x), symmetry origin. Karena xy symmetric under swap x,y, graph juga symmetric pada y=x; dengan central reflection, juga y=−x. Jika c=0, equation xy=0 berarti union axes x=0 atau y=0, bukan hyperbola nondegenerate, dan tidak ekuivalen y=0/x tanpa menjaga vertical branch. R1 menyatakan bentuk c number, kita tambahkan syarat yang perlu. 
+Untuk $xy=c$, c≠0, x dan y tidak boleh nol, sehingga ekuivalen y=c/x dengan domain x∈R\{0}. Jika c>0, sign x,y sama ⇒ branches QI,QIII. Jika c<0, signs opposite ⇒ QII,QIV. Fungsi odd: f(−x)=−f(x), symmetry origin. Karena xy symmetric under swap x,y, graph juga symmetric pada y=x; dengan central reflection, juga y=−x. Jika c=0, equation xy=0 berarti union axes x=0 atau y=0, bukan hyperbola nondegenerate, dan tidak ekuivalen y=0/x tanpa menjaga vertical branch. R1 menyatakan bentuk c number, kita tambahkan syarat yang perlu. 
 
 Behavior: c>0, pada x>0, jika x bertambah maka c/x berkurang; pada x<0, untuk x1<x2<0, 1/x1 >1/x2 (misal −4<−2 ⇒−1/4>−1/2), juga strictly decreasing. Pada c<0 kebalikannya increasing setiap branch. Dekat x=0 dari kanan, magnitude c/x arbitrarily large; dari kiri sign opposite. Saat x→±∞, y→0 karena |c|/|x|→0. Jadi asimtot vertical x=0, horizontal y=0. Tidak menyatakan curve menyentuh axis di x infinity yang bukan titik real; kedua axes tidak pernah dicapai untuk c≠0.
 
 Translation center (h,k):
-$$(x-h)(y-k)=c,\quad y=k+\frac{c}{x-h},\quad x\ne h.$$
+
+```math
+(x-h)(y-k)=c,\quad y=k+\frac{c}{x-h},\quad x\ne h.
+```
+
 Asymptotes x=h,y=k. Relative quadrants same sign properties. Center is intersection asymptotes, not on curve. Table example c=−6,h=2,k=−1: offsets X=−3,−2,−1,1,2,3; Y=c/X=2,3,6,−6,−3,−2; add center. Curve branches in relative II,IV. 
 General bilinear equation axy+bx+dy+e=0,a≠0:
-divide by a; \(xy+(b/a)x+(d/a)y=-e/a\).
+divide by a; $xy+(b/a)x+(d/a)y=-e/a$.
 Complete the rectangular product
-$$(x+d/a)(y+b/a)=bd/a^2-e/a.$$
-Thus h=−d/a,k=−b/a,c=bd/a²−e/a. Example \(2xy-6x+4y-10=0\): \((x+2)(y-3)=5-6=-1\). Center (−2,3), c negative, asymptotes x=−2,y=3. If c=0, pair lines. 
+
+```math
+(x+d/a)(y+b/a)=bd/a^2-e/a.
+```
+
+Thus h=−d/a,k=−b/a,c=bd/a²−e/a. Example $2xy-6x+4y-10=0$: $(x+2)(y-3)=5-6=-1$. Center (−2,3), c negative, asymptotes x=−2,y=3. If c=0, pair lines. 
    
-For rational form \(y=(ax+b)/(cx+d), c\ne0\), domain cx+d≠0; perform division:
-$$y=\frac a c+\frac{bc-ad}{c^2}\frac1{x+d/c}.$$
-Check expansion: a/c + [(bc−ad)/c²]/(x+d/c) = [a(cx+d)+(bc−ad)]/[c(cx+d)] = (ax+b)/(cx+d). Center h=−d/c,k=a/c, product constant C=(bc−ad)/c². If C=0, constant y=k with hole x=h, not entire line, because original rational excludes h. If C≠0, curve rectangular hyperbola. Example \(y=(3x+7)/(x-2)=3+13/(x-2)\); h=2,k=3,C=13. Another \(y=(-2x+1)/(x+4)=-2+9/(x+4)\), C=9. If denominator linear coefficient c=0 but d≠0, rational expression reduces line, not hyperbola. If c=d=0 undefined all inputs. 
+For rational form $y=(ax+b)/(cx+d), c\ne0$, domain cx+d≠0; perform division:
+
+```math
+y=\frac a c+\frac{bc-ad}{c^2}\frac1{x+d/c}.
+```
+
+Check expansion: a/c + [(bc−ad)/c²]/(x+d/c) = [a(cx+d)+(bc−ad)]/[c(cx+d)] = (ax+b)/(cx+d). Center h=−d/c,k=a/c, product constant C=(bc−ad)/c². If C=0, constant y=k with hole x=h, not entire line, because original rational excludes h. If C≠0, curve rectangular hyperbola. Example $y=(3x+7)/(x-2)=3+13/(x-2)$; h=2,k=3,C=13. Another $y=(-2x+1)/(x+4)=-2+9/(x+4)$, C=9. If denominator linear coefficient c=0 but d≠0, rational expression reduces line, not hyperbola. If c=d=0 undefined all inputs. 
    
 Line intersection with y=mx+b:
-$$(x-h)(mx+b-k)=c.$$
-Set X=x−h, e=mh+b−k: \(mX²+eX-c=0\). If m≠0, quadratic classify Δ=e²+4mc; since c≠0, root X=0 impossible. If m=0, equation eX=c: when e≠0 unique X, when e=0 no solution (horizontal asymptote). Vertical x=r similarly one point if r≠h, none if r=h. Example \((x-1)(y+2)=3,y=x+1\), X=x−1,Y=x+3=X+4; X²+4X−3=0 ⇒X=−2±√7, x=−1±√7, y=±√7, same sign. Example y=1/x with line y=−x gives x²=−1 no real. Line y=−x+2 gives x²−2x+1=0 tangent (1,1). 
+
+```math
+(x-h)(mx+b-k)=c.
+```
+
+Set X=x−h, e=mh+b−k: $mX^{2}+eX-c=0$. If m≠0, quadratic classify Δ=e²+4mc; since c≠0, root X=0 impossible. If m=0, equation eX=c: when e≠0 unique X, when e=0 no solution (horizontal asymptote). Vertical x=r similarly one point if r≠h, none if r=h. Example $(x-1)(y+2)=3,y=x+1$, X=x−1,Y=x+3=X+4; X²+4X−3=0 ⇒X=−2±√7, x=−1±√7, y=±√7, same sign. Example y=1/x with line y=−x gives x²=−1 no real. Line y=−x+2 gives x²−2x+1=0 tangent (1,1). 
    
 Physical illustrative inverse relationship in R1 p303: magnitude scales like k/x on positive distance axis. Distance is nonnegative; if referring to both sides of origin x coordinate real but x≠0, distance is |x|, hence magnitude f=k/|x| for k>0, not negative force magnitude on left. A signed component with direction can instead be k/x for repulsive along x-axis (positive for x>0, negative for x<0). This distinction model quantity versus signed coordinate avoids interpreting a negative number as negative magnitude. No claim this inverse-distance physical law universally holds; source assumes a particular hypothetical model. 
    
@@ -128,21 +184,33 @@ Physical illustrative inverse relationship in R1 p303: magnitude scales like k/x
 ## 6. Rotasi hiperbola, selisih kuadrat, dan dilatasi
 
 Ambil H={(x,y):xy=c}, c≠0. Rotasi CCW π/4 around origin:
-$$u=(x-y)/\sqrt2,\qquad v=(x+y)/\sqrt2.$$
-Then \(v²-u²=((x+y)²-(x-y)²)/2=2xy=2c\). This gives inclusion image⊆{v²−u²=2c}. Converse: given (u,v) satisfying v²−u²=2c, inverse rotation θ=−π/4 gives \(x=(u+v)/\sqrt2,\ y=(v-u)/\sqrt2\); then xy=(v²−u²)/2=c. Substitution into forward matrix returns (u,v) exactly. Hence equality, not just one inclusion. 
+
+```math
+u=(x-y)/\sqrt2,\qquad v=(x+y)/\sqrt2.
+```
+
+Then $v^{2}-u^{2}=((x+y)^{2}-(x-y)^{2})/2=2xy=2c$. This gives inclusion image⊆{v²−u²=2c}. Converse: given (u,v) satisfying v²−u²=2c, inverse rotation θ=−π/4 gives $x=(u+v)/\sqrt2,\ y=(v-u)/\sqrt2$; then xy=(v²−u²)/2=c. Substitution into forward matrix returns (u,v) exactly. Hence equality, not just one inclusion. 
    
-Clockwise −π/4 gives u=(x+y)/√2,v=(−x+y)/√2, so \(u²-v²=2c\). Rotasi 3π/4 gives same orientation sign as −π/4 (anggular separation π gives central reflection, original hyperbola centrally symmetric); equation u²−v²=2c. Rotasi −3π/4 gives same as +π/4: v²−u²=2c. Check via sin/cos signs or central reflection. 
+Clockwise −π/4 gives u=(x+y)/√2,v=(−x+y)/√2, so $u^{2}-v^{2}=2c$. Rotasi 3π/4 gives same orientation sign as −π/4 (anggular separation π gives central reflection, original hyperbola centrally symmetric); equation u²−v²=2c. Rotasi −3π/4 gives same as +π/4: v²−u²=2c. Check via sin/cos signs or central reflection. 
    
-If c>0, CCW gives vertical branches v=±√(u²+2c), vertices (0,±√(2c)), no u-axis intersection. If c<0, rewrite u²−v²=−2c>0, horizontal branches u=±√(v²−2c), vertices (±√(-2c),0). Asymptotes after rotation are u=v, u=−v, because x-axis maps to u=v and y-axis maps to u=−v. Can also derive \(|\sqrt{u^2+K}-|u||=K/(\sqrt{u^2+K}+|u|)\to0\), proof actual gap. 
+If c>0, CCW gives vertical branches v=±√(u²+2c), vertices (0,±√(2c)), no u-axis intersection. If c<0, rewrite u²−v²=−2c>0, horizontal branches u=±√(v²−2c), vertices (±√(-2c),0). Asymptotes after rotation are u=v, u=−v, because x-axis maps to u=v and y-axis maps to u=−v. Can also derive $|\sqrt{u^2+K}-|u||=K/(\sqrt{u^2+K}+|u|)\to0$, proof actual gap. 
    
 Example xy=7→v²−u²=14 (CCW), vertical vertices ±√14; xy=−5→v²−u²=−10 ⇔u²−v²=10 horizontal ±√10. Clockwise rotate xy=−5→u²−v²=−10 ⇔v²−u²=10 vertical. This handles all signs. If c=0, rotated pair axes become pair lines u=±v, not hyperbola.
 
 Relation with uniform dilation r>0: if original xy=1, scaling coordinates (r x,r y) gives their product r²; conversely divide by r. Thus xy=c>0 is dilation by √c. For c<0 use xy=−1 then scale √|c|, or reflect one axis first. Rotation commutes with dilation about **same origin**:
-$$R_\theta(rP)=rR_\theta(P),$$
+
+```math
+R_\theta(rP)=rR_\theta(P),
+```
+
 because matrix action linear, factor r each component. Geometrically radius scaled and angle unchanged. If distinct centers, generally not commute. R1 theorem therefore rotating dilation r of xy=1 gives v²−u²=2r². To produce v²−u²=18, original xy=9; r=3. Factor2 is important. 
    
-General axis-aligned hyperbola canonical \((u-h)^2/a^2-(v-k)^2/b^2=1\) with a,b>0 horizontal; vertical swap. Mixed dilation of rectangular diagonal difference curve yields different slopes asymptotes \((v-k)=\pm(b/a)(u-h)\). For horizontal branches vertices(h±a,k), no v-axis intersection through center. Focus property (extra): c=√(a²+b²); foci(h±c,k); difference of distances **absolute value**=2a. Show for right branch relative X≥a, \(Y²=b²(X²/a²-1)\). Then
-$$d((X,Y),(c,0))^2=(cX/a-a)^2,\quad d((X,Y),(-c,0))^2=(cX/a+a)^2.$$
+General axis-aligned hyperbola canonical $(u-h)^2/a^2-(v-k)^2/b^2=1$ with a,b>0 horizontal; vertical swap. Mixed dilation of rectangular diagonal difference curve yields different slopes asymptotes $(v-k)=\pm(b/a)(u-h)$. For horizontal branches vertices(h±a,k), no v-axis intersection through center. Focus property (extra): c=√(a²+b²); foci(h±c,k); difference of distances **absolute value**=2a. Show for right branch relative X≥a, $Y^{2}=b^{2}(X^{2}/a^{2}-1)$. Then
+
+```math
+d((X,Y),(c,0))^2=(cX/a-a)^2,\quad d((X,Y),(-c,0))^2=(cX/a+a)^2.
+```
+
 Since cX/a≥c>a, distances positive expressions, difference2a. Left branch swaps. Conversely, on the branch where d_-−d_+=2a, the difference of squares is 4cX, so (d_-+d_+)·2a=4cX ⇒ sum=2cX/a. Thus d_+=cX/a−a. Squaring and expanding (X−c)²+Y²=(cX/a−a)² cancels −2cX: Y²=(c²/a²−1)X²+a²−c²=b²(X²/a²−1). Therefore X²/a²−Y²/b²=1; since sum is nonnegative, X≥a. Other branch swaps foci/sign X. No confuse c focus distance with reciprocal constant c; denote f when needed. 
    
 ![Rotated reciprocal hyperbolas](assets/analytic-rotated-hyperbola.svg)

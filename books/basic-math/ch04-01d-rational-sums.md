@@ -7,15 +7,19 @@
 Jika kita memiliki tiga bagian seperlima dan satu bagian seperlima, jumlah adalah empat bagian seperlima, $3/5+1/5=4/5$. Bukan $4/10$. Denominator menyatakan ukuran unit tiap bagian, bukan banyak bagian yang akan dijumlahkan.
 
 Secara aljabar, untuk $C\ne0$,
-$$
+
+```math
 \frac AC+\frac BC=AC^{-1}+BC^{-1}=(A+B)C^{-1}=\frac{A+B}{C}.
-$$
+```
+
 Untuk pengurangan, $A-B=A+(-B)$, maka $\frac AC-\frac BC=\frac{A-B}C$. Bukti berasal dari distribusi dan invers. Syarat $C\ne0$ selalu berlaku.
 
 Pecahan denominator berbeda dapat langsung ditulis
-$$
+
+```math
 \frac AB\pm\frac CD=\frac{AD\pm BC}{BD}, \qquad B,D\ne0.
-$$
+```
+
 Ini sah karena perkalian pembilang/denominator dengan faktor nonnol. Jika denominator punya faktor bersama, $BD$ mungkin lebih besar dari yang dibutuhkan. LCD membantu menjaga algebra lebih pendek. Keduanya menghasilkan nilai sama pada domain awal; LCD bukan satu-satunya jalan.
 
 **Algoritme umum:**
@@ -30,115 +34,143 @@ Ini sah karena perkalian pembilang/denominator dengan faktor nonnol. Jika denomi
 
 ## 2. Denominator sama, tanda dan suku panjang
 
-$$
+```math
 \frac{7x+5}{3x-2}+\frac{2x-4}{3x-2}
 =\frac{9x+1}{3x-2},\quad x\ne2/3.
-$$
+```
 
 Pengurangan membutuhkan kurung:
-$$
+
+```math
 \frac{5u^2-3u+1}{u+4}-\frac{2u^2+6u-7}{u+4}
 =\frac{5u^2-3u+1-(2u^2+6u-7)}{u+4}
 =\frac{3u^2-9u+8}{u+4}.
-$$
+```
+
 Domain $u\ne-4$. Perhatikan konstanta $-(-7)=+7$; menjadi 8, bukan -6. Tanda minus beroperasi pada seluruh numerator kedua.
 
 Denominator dapat sama walaupun penulisannya berbeda:
-$$
+
+```math
 \frac{2x^2+4x-1}{(x+3)(x-5)}
 +\frac{x^2-2x+6}{x^2-2x-15}
 -\frac{x^2+3x-4}{x^2-2x-15}.
-$$
+```
+
 Faktorkan denominator kedua/ketiga menjadi $(x+3)(x-5)$; numerator gabung $2x^2-x+9$. Hasil $\frac{2x^2-x+9}{(x+3)(x-5)}$, $x\ne-3,5$. Tidak perlu memperbesar denominator karena sebenarnya sama.
 
 Contoh reduksi setelah penjumlahan:
-$$
+
+```math
 \frac{2x-6}{x-4}+\frac{x-6}{x-4}
 =\frac{3x-12}{x-4}=3,\quad x\ne4.
-$$
+```
+
 Kedua numerator bisa bernilai 0 di titik berbeda, tidak relevan bagi domain. Jika numerator total 0, misal $(x+1)/(x-9)-(x+1)/(x-9)=0$, hasil nol tetap hanya pada $x\ne9$.
 
 ## 3. Denominator monomial berbeda dan tanda terbalik
 
-$$
+```math
 \frac{5}{6u^2}-\frac{3}{10u^4}
 =\frac{25u^2-9}{30u^4},\quad u\ne0.
-$$
+```
+
 LCD 30u⁴; faktor 5u² dan 3. Jangan mencoret $u^2$ dari suku $25u^2-9$ karena ia tidak faktor seluruh numerator.
 
 Pada $\frac{3x}{8a^3}+\frac{5x}{12a^2}$, KPK koefisien 24, LCD $24a^3$; numerator baru $9x+10ax$, jadi $x(9+10a)/(24a^3)$, $a\ne0$. Faktor $x$ tidak perlu dilarang karena hanya numerator.
 
 Denominator terbalik tanda:
-$$
+
+```math
 \frac{4x+3}{6-x}-\frac{2x-7}{x-6}
 =\frac{-4x-3-(2x-7)}{x-6}
 =\frac{-6x+4}{x-6},\quad x\ne6.
-$$
+```
+
 Tanda awal quotient pertama berpindah ke seluruh numerator. Memilih denominator $6-x$ juga boleh, tetapi numerator akhir akan bertanda berlawanan; nilai sama.
 
 ## 4. Denominator linear berbeda, faktor berulang dan trinomial
 
-$$
+```math
 \frac{x+2}{x-5}+\frac{3x-1}{x+4}
 =\frac{(x+2)(x+4)+(3x-1)(x-5)}{(x-5)(x+4)}.
-$$
+```
+
 Ekspansi numerator pertama $x^2+6x+8$; kedua $3x^2-16x+5$; total $4x^2-10x+13$. Domain $x\ne5,-4$.
 
 Jika salah satu denominator adalah faktor denominator lain, gunakan yang lebih besar:
-$$
+
+```math
 \frac{2a+5}{(a+2)(a-7)}-\frac{3a-1}{a-7}
 =\frac{2a+5-(3a-1)(a+2)}{(a+2)(a-7)}
 =\frac{-3a^2-3a+7}{(a+2)(a-7)}.
-$$
+```
+
 LCD $(a+2)(a-7)$, denominator awal melarang $a=-2,7$. Perhitungannya tidak mengalikan denominator yang sama berulang.
 
 Faktor bersama pada dua trinomial:
-$$
+
+```math
 \frac{2t}{t^2-8t+15}-\frac{t+1}{t^2+t-12}.
-$$
+```
+
 Denominator $(t-3)(t-5)$ dan $(t-3)(t+4)$. LCD $(t-3)(t-5)(t+4)$. Numerator
-$$
+
+```math
 2t(t+4)-(t+1)(t-5)
 =2t^2+8t-(t^2-4t-5)=t^2+12t+5.
-$$
+```
+
 Domain $t\ne3,5,-4$.
 
 Pangkat berulang:
-$$
+
+```math
 \frac6{(b+4)^2}-\frac2{(b-3)^2}
 =\frac{6(b-3)^2-2(b+4)^2}{(b+4)^2(b-3)^2}
 =\frac{4b^2-52b+22}{(b+4)^2(b-3)^2},
-$$
+```
+
 $b\ne-4,3$. Gunakan rumus kuadrat binomial, bukan hanya mengkuadratkan suku akhir.
 
 ## 5. Tiga pecahan dan denominator pangkat tinggi
 
 Mulai dengan dua atau tiga pecahan sekaligus jika semua denominator dapat dijadikan LCD. Contoh:
-$$
+
+```math
 \frac{x+1}{(x-2)(x-5)}+\frac{2x}{(x-5)(x+3)}-\frac{3x-1}{(x+3)(x-2)}.
-$$
+```
+
 $L=(x-2)(x-5)(x+3)$. Numerator:
-$$
+
+```math
 (x+1)(x+3)+2x(x-2)-(3x-1)(x-5)
 =16x-2.
-$$
+```
+
 Jadi $\frac{16x-2}{L}$, $x\ne2,5,-3$.
 
 Untuk denominator tinggi, pecah terlebih dahulu:
-$$
+
+```math
 \frac4{3x^5-9x^4}-\frac2{6x^3+12x^2}
 =\frac4{3x^4(x-3)}-\frac2{6x^2(x+2)}.
-$$
+```
+
 LCD $6x^4(x-3)(x+2)$. Numerator $8(x+2)-2x^2(x-3)=-2x^3+6x^2+8x+16$. Setelah faktor 2 dicoret, hasil $(-x^3+3x^2+4x+8)/[3x^4(x-3)(x+2)]$, domain $x\ne0,3,-2$.
 
 Tiga denominator lebih rumit:
-$$
+
+```math
 \frac{x+3}{6x^3}+\frac{x-1}{3(x+2)(x-1)}-\frac{x+4}{4(x-1)^2}.
-$$
+```
+
 LCD $12x^3(x+2)(x-1)^2$. Numerator gabung
-$$
+
+```math
 2(x+3)(x+2)(x-1)^2+4x^3(x-1)^2-3x^3(x+2)(x+4).
-$$
+```
+
 Suku kedua muncul dari faktor $4x^3(x-1)$ dikalikan numerator $x-1$. Bentuk faktor ini sangat berguna untuk pemeriksaan; ekspansi bukan syarat nilai, tetapi jika ingin menyatakan bentuk polinomial hasil, ekspansi terkontrol demi koefisien. Domain $x\ne0,-2,1$. Memulai dengan reduksi pecahan kedua juga sah **jika** larangan $x=1$ tetap tercatat. Jangan menghapus titik domain karena LCD bentuk yang tereduksi berbeda.
 
 ## 6. Polinomial/konstanta bersama pecahan
@@ -146,10 +178,12 @@ Suku kedua muncul dari faktor $4x^3(x-1)$ dikalikan numerator $x-1$. Bentuk fakt
 Polinomial $P$ ialah $P/1$. Untuk $5+3/(u-2)$, ubah 5 menjadi $5(u-2)/(u-2)$, lalu hasil $(5u-7)/(u-2)$, $u\ne2$.
 
 Untuk $3u-5-(u^2+2u+4)/(u+3)$,
-$$
+
+```math
 \frac{(3u-5)(u+3)-(u^2+2u+4)}{u+3}
 =\frac{2u^2+2u-19}{u+3},\quad u\ne-3.
-$$
+```
+
 Kurung seluruh numerator pecahan yang dikurangkan, bukan hanya suku pertamanya.
 
 Untuk pecahan lebih dulu: $\frac{5x+2}{x+4}-7=\frac{5x+2-7(x+4)}{x+4}=\frac{-2x-26}{x+4}$, domain $x\ne-4$. Urutan pengurangan jangan ditukar.

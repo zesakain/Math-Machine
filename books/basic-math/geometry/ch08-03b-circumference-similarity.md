@@ -21,19 +21,31 @@ Kita sudah mendefinisikan π sebagai area cakram unit dan mendapatkan $A_r=\pi r
 ![Poligon inscribed dan circumscribed yang semakin rapat](assets/circle-limit.svg)
 
 Bagi circle radius r>0 menjadi n sektor sama, sudut pusat 360/n, sambungkan endpoint menjadi regular n-gon. Dari tiap segitiga pusat, sisi alas b_n dan tinggi h_n. Rectangle? Tidak: triangle, jadi area setengah base×height. Perimeter polygon $P_n=nb_n$, area $A_n=n b_nh_n/2$, tepat sehingga
-$$A_n=\frac12P_nh_n.$$
-Jika n=4, $b_4=r\sqrt2, h_4=r/\sqrt2, P_4=4r\sqrt2, A_4=2r²$. Jika n=6, b₆=r, h₆=r√3/2, area $3r²\sqrt3/2$, perimeter6r. Jika n=8, area $2\sqrt2r²$, b₈=$r\sqrt{2-\sqrt2}$ (derivasi nanti). 
+
+```math
+A_n=\frac12P_nh_n.
+```
+
+Jika n=4, $b_4=r\sqrt2, h_4=r/\sqrt2, P_4=4r\sqrt2, A_4=2r^{2}$. Jika n=6, b₆=r, h₆=r√3/2, area $3r^{2}\sqrt3/2$, perimeter6r. Jika n=8, area $2\sqrt2r^{2}$, b₈=$r\sqrt{2-\sqrt2}$ (derivasi nanti). 
      
-Saat n mengganda, b_n mengecil, dan $h_n=\sqrt{r²-b_n²/4}$ mendekati r. Untuk area, disc mengandung inscribed polygon dan termuat dalam circumscribed regular polygon tangent pada titik tengah busur tiap sisi. Bentuk tangent polygon dapat dipandang sebagai dilatasi inscribed polygon dengan faktor r/h_n (dengan orientasi yang sama, sisi garis digeser radial). Area bounds $A_n\le \pi r²\le (r/h_n)^2A_n$. Ketika h_n→r, faktor→1 sehingga A_n→πr². Untuk panjang, definisi panjang kurva rectifiable sebagai supremum polygonal sums: polygon inscribed yang diperhalus menghasilkan panjang P_n meningkat oleh ketaksamaan segitiga. Circumference ditaksir dari atas oleh polygon tangent, dengan perimeter $(r/h_n)P_n$. Kesimpulan batas atas length bergantung pada fakta convexity bahwa perimeter convex inscribed polygon tidak melebihi perimeter convex polygon circumscribed; pembuktian melalui proyeksi atau definisi panjang kurva akan diperdalam kelak. Di tahap ini gunakan asumsi limit geometris yang dijelaskan R8/R1: P_n→C. Kita dapat menghindari klaim semua urutan polygonal arbitrary pasti konvergen; regular subdivisions pada circle terkontrol. 
+Saat n mengganda, b_n mengecil, dan $h_n=\sqrt{r^{2}-b_n^{2}/4}$ mendekati r. Untuk area, disc mengandung inscribed polygon dan termuat dalam circumscribed regular polygon tangent pada titik tengah busur tiap sisi. Bentuk tangent polygon dapat dipandang sebagai dilatasi inscribed polygon dengan faktor r/h_n (dengan orientasi yang sama, sisi garis digeser radial). Area bounds $A_n\le \pi r^{2}\le (r/h_n)^2A_n$. Ketika h_n→r, faktor→1 sehingga A_n→πr². Untuk panjang, definisi panjang kurva rectifiable sebagai supremum polygonal sums: polygon inscribed yang diperhalus menghasilkan panjang P_n meningkat oleh ketaksamaan segitiga. Circumference ditaksir dari atas oleh polygon tangent, dengan perimeter $(r/h_n)P_n$. Kesimpulan batas atas length bergantung pada fakta convexity bahwa perimeter convex inscribed polygon tidak melebihi perimeter convex polygon circumscribed; pembuktian melalui proyeksi atau definisi panjang kurva akan diperdalam kelak. Di tahap ini gunakan asumsi limit geometris yang dijelaskan R8/R1: P_n→C. Kita dapat menghindari klaim semua urutan polygonal arbitrary pasti konvergen; regular subdivisions pada circle terkontrol. 
      
-Karena A_n=1/2 P_n h_n dan dua faktor mempunyai limit berhingga, aturan produk limit memberi $\pi r²=\frac12 C r$. Bagi r>0:
-$$C=2\pi r.$$
+Karena A_n=1/2 P_n h_n dan dua faktor mempunyai limit berhingga, aturan produk limit memberi $\pi r^{2}=\frac12 C r$. Bagi r>0:
+
+```math
+C=2\pi r.
+```
+
 Maka rasio C/d dengan diameter d=2r adalah π yang sama dengan area unit disk. Untuk r=0, batas titik dan C=0 secara degenerat; tidak boleh membagi r=0. Ini bukti geometris bersandar pada convergence assumptions, bukan definisi epsilon-delta; kalkulus memberi landasan lebih formal. Bukti lain pada luas sphere akan menggunakan pendekatan cincin. R1 §7.2 juga mengarahkan ke induksi dan penjumlahan (Bab 16) untuk fondasi perhitungan lebih lanjut; jangan mengklaim materi sum/induction sudah selesai.
 
 **Ukuran arc** θ derajat pada radius r: $\ell=\theta C/360=\theta\pi r/180$. Sudut derajat berbeda dari panjang arc; dengan radius berbeda, sudut sama berarti panjang diskalakan. Jika $\ell$ diberikan, $\theta=180\ell/(\pi r)$; jika θ>0 dan $\ell$ diberikan, $r=180\ell/(\pi\theta)$. Jika θ=0 dan $\ell=0$, r tidak ditentukan. 
      
 Invers area/keliling:
-$$r=\frac{C}{2\pi},\quad A=\frac{C^2}{4\pi},\quad C=2\sqrt{\pi A}.$$
+
+```math
+r=\frac{C}{2\pi},\quad A=\frac{C^2}{4\pi},\quad C=2\sqrt{\pi A}.
+```
+
 Contoh area $50\pi$ cm² memberi r=√50 dan keliling10√2π cm. Keliling 18π m memberi r=9 dan area81π m². Satuan harus konsisten.
 
 ### 1.1 Eksperimen poligon dan pita
@@ -44,27 +56,35 @@ Ambil dua benda bundar, ukur diameter dan keliling dengan pita tidak melar. Rasi
 
 ## 2. Aplikasi keliling dan diameter
 
-**Silinder dan half-cylinder.** Buka permukaan lateral silinder radius r, tinggi h menjadi rectangle lebar2πr dan tinggi h; luas lateral $2\pi rh$. Jika kedua tutup ada, tambahkan $2\pi r²$; satu tutup tambah satu. Half-cylinder adalah setengah permukaan lateral, area πrh; kalau bahan juga menutup bidang diameter dan endcaps, tambahkan 2rh dan πr², sesuai objek. Contoh silinder r=4,h=7 lateral56π, dua tutup88π. Roof pondok berbentuk half-cylinder radius3, panjang10, di atas dinding tinggi4 dengan width6: curved roof30π; dua gable semicircle bersama9π; dua dinding panjang2(10)(4)=80 dan dua ujung2(6)(4)=48; total tanpa lantai128+39π. Jika "roof" termasuk kedua ujung bulat, definisikan pembagian area sebelum menghitung.
+**Silinder dan half-cylinder.** Buka permukaan lateral silinder radius r, tinggi h menjadi rectangle lebar2πr dan tinggi h; luas lateral $2\pi rh$. Jika kedua tutup ada, tambahkan $2\pi r^{2}$; satu tutup tambah satu. Half-cylinder adalah setengah permukaan lateral, area πrh; kalau bahan juga menutup bidang diameter dan endcaps, tambahkan 2rh dan πr², sesuai objek. Contoh silinder r=4,h=7 lateral56π, dua tutup88π. Roof pondok berbentuk half-cylinder radius3, panjang10, di atas dinding tinggi4 dengan width6: curved roof30π; dua gable semicircle bersama9π; dua dinding panjang2(10)(4)=80 dan dua ujung2(6)(4)=48; total tanpa lantai128+39π. Jika "roof" termasuk kedua ujung bulat, definisikan pembagian area sebelum menghitung.
      
-**Pita kaleng.** Empat disk sama radius r disusun 2×2 rapat. Pusat membentuk square sisi2r. Pita ketat di sekelilingnya terdiri dari empat tangents lurus total8r dan empat arc quarter dengan total satu putaran2πr; panjang $8r+2\pi r$. Untuk enam disk 3×2 rapat, centers rectangle sisi4r dan2r, segmen lurus total12r, curve 2πr, total12r+2πr. Jika r=4 cm, 48+8π cm. Box square yang memuat empat disk r rapat memiliki sisi4r, area16r²; wasted area $16r²-4\pi r²$. Untuk jari-jari3, waste144−36π. Pita tidak melar dan ketebalan disk diabaikan. 
+**Pita kaleng.** Empat disk sama radius r disusun 2×2 rapat. Pusat membentuk square sisi2r. Pita ketat di sekelilingnya terdiri dari empat tangents lurus total8r dan empat arc quarter dengan total satu putaran2πr; panjang $8r+2\pi r$. Untuk enam disk 3×2 rapat, centers rectangle sisi4r dan2r, segmen lurus total12r, curve 2πr, total12r+2πr. Jika r=4 cm, 48+8π cm. Box square yang memuat empat disk r rapat memiliki sisi4r, area16r²; wasted area $16r^{2}-4\pi r^{2}$. Untuk jari-jari3, waste144−36π. Pita tidak melar dan ketebalan disk diabaikan. 
      
 **Roda tanpa slip.** Dalam satu putaran roda radius r, jarak melalui ground adalah C. Jika kecepatan v panjang/jam, jumlah putaran per jam N=v/C, asalkan unit sama dan tidak slip. Contoh sepeda 18 km/jam radius0.3 m: N=$18000/(0.6\pi)=30000/\pi$ putaran/jam. Jika wheel diameter0.5 m dan 240 rpm, speed120π m/menit. Kecepatan angular dalam rad/s dan energi roll dipelajari terpisah. 
      
 **Belt mengelilingi sphere ideal.** Great circle radius r. Tambah pita panjang Δ m, atur kembali konsentris dengan radius r+h, maka $2\pi(r+h)-2\pi r=\Delta$, sehingga $h=\Delta/(2\pi)$. Tambah1 m memberi gap≈0.159 m (15.9 cm), tak tergantung radius awal. Jika belt tidak konsentris atau tidak ditahan, bentuknya tidak mesti circular; ketinggian gap tidak seragam.
      
-**Torus (preview).** Penampang disk radius b bergerak satu putaran dengan pusat lintasan radius a>b>0. Secara heuristik menggunakan pusat penampang, volume $2\pi a\cdot \pi b²=2\pi²ab²$ dan surface area $2\pi a\cdot2\pi b=4\pi²ab$. Ini teorema Pappus jika kondisi sesuai; derivasi integral belum diberikan, bukan sekadar mengalikan dua panjang sebagai bukti. R8 meminta dugaan volume dan area, jadi statusnya preview. b≥a membuat self-intersection atau horn torus, formula perlu konteks lain.
+**Torus (preview).** Penampang disk radius b bergerak satu putaran dengan pusat lintasan radius a>b>0. Secara heuristik menggunakan pusat penampang, volume $2\pi a\cdot \pi b^{2}=2\pi^{2}ab^{2}$ dan surface area $2\pi a\cdot2\pi b=4\pi^{2}ab$. Ini teorema Pappus jika kondisi sesuai; derivasi integral belum diberikan, bukan sekadar mengalikan dua panjang sebagai bukti. R8 meminta dugaan volume dan area, jadi statusnya preview. b≥a membuat self-intersection atau horn torus, formula perlu konteks lain.
 
 ## 3. Lingkaran dan bangun kompleks
 
 Regular octagon inscribed radius x. Central angle45. Ambil dua vertex berdekatan O=(0,0), A=(x,0), B=(x/√2,x/√2) karena triangle 45–45. Jarak chord
-$$AB^2=(x-x/\sqrt2)^2+(x/\sqrt2)^2=x^2(2-\sqrt2),$$
+
+```math
+AB^2=(x-x/\sqrt2)^2+(x/\sqrt2)^2=x^2(2-\sqrt2),
+```
+
 maka AB=$x\sqrt{2-\sqrt2}$. R8 memberi panjang sisi regular decagon radius1 sebagai $(\sqrt5-1)/2$. Untuk **mengonstruksi panjang** ini, buat triangle kanan kaki1 dan2 sehingga hypotenuse√5, kurangi ruas1 pada garis, bagi dua dengan mediatriks. Ini tidak membuktikan identity panjang decagon tanpa bukti tambahan; sumber menyajikannya sebagai data untuk konstruksi panjang.
      
 Dua circle externally tangent dengan radius R,r, common external tangent menyentuh B,C. Pusat terpisah R+r; kedua radius perpendicular tangent parallel. Perpindahan relatif tegak lurus tangent |R−r|, segmen BC adalah komponen searah tangent. Pythagoras:
-$$BC^2=(R+r)^2-(R-r)^2=4Rr,$$
+
+```math
+BC^2=(R+r)^2-(R-r)^2=4Rr,
+```
+
 jadi $BC=2\sqrt{Rr}$. Jika R=16,r=9, BC=24. Untuk internally tangent, jarak pusat |R−r| dan panjang common external tangent terdegenarasi 0 pada titik sentuh bersama; jangan pakai formula kasus external ke internal.
      
-Dua segitiga sama sisi circumscribed dengan orientasi berlawanan terhadap lingkaran radius r sedemikian rupa intersection regular hexagon, outline union membentuk bintang enam ujung. Hexagon memiliki apotema r, maka s=2r/√3. Luas hex $3sr=2\sqrt3r²$; perimeter6s=$4\sqrt3r$. Daerah union terdiri dari hexagon (enam equilateral triangles sisi s) plus enam triangle luar sisi s dengan syarat konfigurasi simetris, jadi area dua kali hex $4\sqrt3r²$, perimeter 12s=$8\sqrt3r$. Untuk r=6, hex area72√3, union144√3. 
+Dua segitiga sama sisi circumscribed dengan orientasi berlawanan terhadap lingkaran radius r sedemikian rupa intersection regular hexagon, outline union membentuk bintang enam ujung. Hexagon memiliki apotema r, maka s=2r/√3. Luas hex $3sr=2\sqrt3r^{2}$; perimeter6s=$4\sqrt3r$. Daerah union terdiri dari hexagon (enam equilateral triangles sisi s) plus enam triangle luar sisi s dengan syarat konfigurasi simetris, jadi area dua kali hex $4\sqrt3r^{2}$, perimeter 12s=$8\sqrt3r$. Untuk r=6, hex area72√3, union144√3. 
      
 Circle C=14π, radius7; inscribed hexagon perimeter42, inscribed square sisi7√2; circumscribed square sisi14, perimeter56. Rectangle 6×8 inscribed, diagonal10 diameter, radius5, area25π. Circle A radius R, circle B internally tangent A dan lewat pusat A: jarak pusat =r_B (karena O_A pada B), juga R−r_B, jadi r_B=R/2 dan area B seperempat A. 
      
@@ -77,7 +97,11 @@ Quadrilateral PQRS cyclic radius 10 dengan angle PQR=140° mencegat arc PR yang 
 Bangun S dan T disebut sebangun jika ada dilation r>0 pada S sehingga citranya kongruen dengan T. Ini membolehkan posisi/rotasi/refleksi berbeda, asalkan bentuk sama. Semua circle proper sebangun melalui skala radius dan translasi pusat; circle radius sama kongruen. Rectangle dengan panjang dan lebar berasio sama (setelah memilih orientation yang sesuai) sebangun; contoh 2×3 dan4×6. Rectangle 2×4 dan3×5 tidak sebangun karena rasio berbeda, meski sama-sama empat right angles. 
 
 Jika dua triangles similar, corresponding sides $a',b',c'$ memenuhi
-$$\frac{a'}a=\frac{b'}b=\frac{c'}c=r>0,$$
+
+```math
+\frac{a'}a=\frac{b'}b=\frac{c'}c=r>0,
+```
+
 angles corresponding equal karena dilation dan congruence preserve angles. Perimeter ratio r, area ratio r²; height yang bersesuaian ratio r karena distance dan perpendicular preserved. 
      
 **SSS similarity converse:** jika ketiga pasangan sides proporsional dengan faktor sama r>0, dilate T dengan r; sisi hasil sama dengan sides T', SSS memberi congruent. Maka similar. 
@@ -91,7 +115,11 @@ Contoh T sisi 4,6,9, T' sisi corresponding 10 pada a=4. r=2.5; lainnya 15,22.5. 
 ## 5. Paralel dan perbandingan ruas
 
 Pada triangle ABC, P∈AB dan Q∈AC interior, PQ∥BC. Alternate/corresponding ∠APQ=∠ABC dan ∠AQP=∠ACB; AA membuat ΔAPQ~ΔABC. Maka
-$$\frac{AP}{AB}=\frac{AQ}{AC}=\frac{PQ}{BC}.$$
+
+```math
+\frac{AP}{AB}=\frac{AQ}{AC}=\frac{PQ}{BC}.
+```
+
 Jika AP=x,PB=y,AQ=u,QC=v semuanya positif, $x/(x+y)=u/(u+v)$; kali silang memberi $xu+xv=xu+yu$; sehingga $x/y=u/v$. Ini **hasil tambahan** dari proporsi whole, bukan mengganti denominator sesuka hati. PQ/BC sama AP/AB, bukan AP/PB. 
      
 Contoh AP=4, PB=6, QC=9. $AQ=u$: $4/10=u/(u+9)$ ⇒ 4u+36=10u ⇒ u=6. Jika PQ=7, BC=7·10/4=17.5. Jika P,Q midpoint, r=1/2 dari ABC ke APQ; PQ=BC/2 dan parallel karena dilation dari A dengan faktor1/2 maps B→P,C→Q. Jika P,Q pada 1/3 posisi dari A, PQ=BC/3. Sebaliknya jika AP/AB=AQ/AC=t>0, gambar dilation pusat A, faktor t; PQ citra BC paralel. Di luar ruas (pada ray yang sama), t>1 masih bekerja, tetapi formula AP/PB partition memakai signed lengths atau konfigurasi interior; jangan memakai y=PB seolah dapat dikurangi pada urutan terbalik. Jika t=1, PQ=BC dan coincide; jika t=0 dilatasi kolaps bukan triangle similar proper.
@@ -111,9 +139,13 @@ Survey dengan skala: baseline AB melintasi celah. Pilih C di tanah yang memungki
 ## 6. Tinggi right triangle, midsegment dan trapezoid
 
 Right triangle ABC, siku di A, D proyeksi A ke hypotenuse BC. ∠BAC=∠ADC=90, sudut C sama, third angle follows. Dengan korespondensi $\triangle ABC\sim\triangle DAC$ (A→D,B→A,C→C); juga $\triangle ABC\sim\triangle DBA$ (A→D,B→B,C→A). Kedua small triangles similar secara transitive. Misal BD=p,DC=q, BC=c=p+q, AD=h, AB=u,AC=v. Dari pasangan sesuai:
-$$\frac{u}{c}=\frac{p}{u}\Rightarrow u²=cp,\quad
-\frac{v}{c}=\frac{q}{v}\Rightarrow v²=cq,\quad
-\frac{p}{h}=\frac{h}{q}\Rightarrow h²=pq.$$
+
+```math
+\frac{u}{c}=\frac{p}{u}\Rightarrow u^{2}=cp,\quad
+\frac{v}{c}=\frac{q}{v}\Rightarrow v^{2}=cq,\quad
+\frac{p}{h}=\frac{h}{q}\Rightarrow h^{2}=pq.
+```
+
 Untuk rumus terakhir, correspondence D siku, B↔A di small triangle lain, maka side BD berhadapan angle A kecil di ADC? Rasio dapat diturunkan eksplisit dari $\triangle DBA\sim\triangle DAC$: D↔D, B↔A, A↔C, sehingga DB/DA=DA/DC. Jadi tepat. Ini memberi bukti alternatif Pythagoras: u²+v²=c(p+q)=c².
      
 Contoh q=9,h=6, p=h²/q=4, c=13,u=2√13,v=3√13. Perimeter $13+5\sqrt{13}$. Jika h=10,p=5, q=20, c=25, u=5√5,v=10√5. Dome semicircle diameter8 m, wall vertikal di titik pembagi diameter pada jarak2 dari tepi, proyeksi membagi p=2,q=6; triangle dalam semicircle kanan di puncak, tinggi wall $h=\sqrt{12}=2\sqrt3$ m. Model penampang ideal. 
@@ -569,11 +601,11 @@ Pisahkan perhitungan yang eksak dari pengukuran dan nyatakan pasangan sisi yang 
 
 54. $N=30000/(0.5\pi)=60000/\pi$.
 
-55. $V=8\pi²$, $S=16\pi²$; teorema Pappus sebagai preview, belum bukti integral.
+55. $V=8\pi^{2}$, $S=16\pi^{2}$; teorema Pappus sebagai preview, belum bukti integral.
 
-56. $V=48\pi²$, $S=48\pi²$; teorema Pappus sebagai preview, belum bukti integral.
+56. $V=48\pi^{2}$, $S=48\pi^{2}$; teorema Pappus sebagai preview, belum bukti integral.
 
-57. $V=180\pi²$, $S=120\pi²$; teorema Pappus sebagai preview, belum bukti integral.
+57. $V=180\pi^{2}$, $S=120\pi^{2}$; teorema Pappus sebagai preview, belum bukti integral.
 
 58. $2\sqrt{400}=2(20)$.
 
