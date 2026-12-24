@@ -34,8 +34,8 @@ Kredit peta: daftar isi R1 hlm. xiii–xv, daftar isi R2 (bab dan nomor seksi te
 | [2.2 B](ch02-02b-order-proofs.md) | Bukti perkalian batas tak negatif/negatif/campuran, invers, perbandingan silang dua arah, monotonisitas pangkat/akar, mediant berbobot dan arah perubahan, rasional dengan domain/tanda, kuadrat sederhana dan ambang nol/negatif. **Tersedia.** | R1 3 §4 (lengkap bersama A) |
 | [2.3 A](ch02-03-exponents.md) | Definisi pangkat positif, cakupan basis, notasi dan ekspansi, prioritas nested/pecahan, produk dan hasil bagi, eksponen nol dan domain, review. **Tersedia.** | R1 3 §3 (sebagian); R2 2.5–2.6 |
 | [2.3 B](ch02-03b-integer-powers.md) | Pangkat majemuk, invers dan eksponen negatif, bukti lima hukum integer dengan domain, penyederhanaan campuran dan format positif/tanpa penyebut, review. **Tersedia.** | R1 3 §3 (lanjutan); R2 2.7, 3.7 |
-| 2.3 C | **Berikutnya.** Notasi ilmiah, konversi dua arah, operasi, pembulatan dan ketelitian. | R2 3.8 |
-| 2.3 D | Akar dan pangkat rasional, hukum/asumsi eksistensi pada real, rasionalitas dan persamaan berpangkat dengan tanda. | R1 3 §3 |
+| [2.3 C](ch02-03c-scientific-notation.md) | Notasi ilmiah, nilai tempat, keberadaan dan keunikan pasangan baku, tanda/nol, konversi dua arah, perkalian, kuadrat dan operasi lain, model besaran, satuan dan pembulatan/angka penting. **Tersedia.** | R2 3.8 |
+| 2.3 D | **Berikutnya.** Akar dan pangkat rasional, hukum/asumsi eksistensi pada real, rasionalitas dan persamaan berpangkat dengan tanda. | R1 3 §3 |
 | 3.1 | Klasifikasi polinomial dan persamaan, derajat dan koefisien utama; penjumlahan, pengurangan, perkalian; kuadrat binomial dan selisih kuadrat. | R2 4.4–4.8 |
 | 3.2 | Faktor monomial, keluarkan faktor bersama, faktor terbesar, pengelompokan, bentuk khusus, trinomial dengan koefisien utama satu dan selain satu; verifikasi dengan ekspansi. | R2 6.2–6.8 |
 | 3.3 | Akar utama dan radikal; bentuk ekuivalen, simplifikasi, operasi perkalian/pembagian/penjumlahan/pengurangan, rasionalisasi pembilang/penyebut, bentuk aljabar a+b√d dengan koefisien rasional, produk/invers serta domain; hubungan kuadrat dengan nilai mutlak. | R1 3 §2–3; R2 9.2–9.6 |
@@ -86,6 +86,6 @@ Setelah geometri, selesaikan materi R1 yang belum tercakup. Bagian ini memberi p
 - **R2:** bab 1 → A; bab 2–3 → A/B; bab 4 → A/B; bab 5 → A/B; bab 6–11 → B; lampiran bab 12 → B. Setiap bab memiliki tujuan, ringkasan, latihan orisinal, pembahasan dan pengujian penguasaan.
 - **R8:** Bab 1–12 → C, semua 55 seksi, termasuk ruang berdimensi lebih tinggi, bola, proyeksi, bidang, dan dekomposisi isometri. Lihat [peta rinci](geometry/README.md).
 
-Satu unit dapat dipecah menjadi banyak installment yang substantif. Jangan menandai unit selesai hanya karena pernah disebut atau dibuatkan kerangka. Urutan next umum: 2.3 C → sisa B → C (lanjut dari 5.2) → D; kemajuan 1.1–1.2 dan 5.1 yang sudah tersedia dipertahankan. Tidak beralih ke domain Precalculus sampai gerbang ini dipenuhi.
+Satu unit dapat dipecah menjadi banyak installment yang substantif. Jangan menandai unit selesai hanya karena pernah disebut atau dibuatkan kerangka. Urutan next umum: 2.3 D → sisa B → C (lanjut dari 5.2) → D; kemajuan 1.1–1.2 dan 5.1 yang sudah tersedia dipertahankan. Tidak beralih ke domain Precalculus sampai gerbang ini dipenuhi.
 
 **Gerbang penguasaan akhir Basic Math:** dapat menjelaskan definisi dan asal istilah, mengerjakan soal baru, membuktikan identitas, membedakan pembuktian dari pengukuran, menggunakan garis/lingkaran dan koordinat, menguasai aljabar kuadrat serta sistem sederhana, menyusun bukti geometri/transformasi, menjelaskan induksi dan pemetaan dasar. Lakukan evaluasi orisinal terpadu dan remediasi apabila ada konsep kritis yang belum dikuasai.
