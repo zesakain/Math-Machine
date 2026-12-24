@@ -75,7 +75,8 @@ Kredit peta: daftar isi R1 hlm. xiii–xv, daftar isi R2 (bab dan nomor seksi te
 | [4.4 C](ch04-04c-coordinate-plane.md) | Bidang koordinat, kuadran, plot dan diagram pencar. **Tersedia.** | R2 7.3 |
 | [4.4 D](ch04-04d-linear-graphs.md) | Grafik garis dua peubah, intersep dan dua titik. **Tersedia.** | R2 7.4 |
 | [4.4 E](ch04-04e-slope-intercept.md) | Kemiringan, bentuk slope-intercept, grafik dengan langkah. **Tersedia.** | R2 7.5–7.6 |
-| 4.4 F–G | **Berikutnya:** Persamaan garis dan pertidaksamaan bidang. | R2 7.7–7.8 |
+| [4.4 F](ch04-04f-equations-halfplanes.md) | Persamaan garis dan pertidaksamaan bidang. **Tersedia.** | R2 7.7–7.8 |
+| 4.4 G/E7 | **Berikutnya:** Paket penguasaan grafik linear. | R2 7.1,7.9–7.11,E7/S7 |
 | 4.5 | Sistem linear dua/tiga variabel: grafik, substitusi, eliminasi penjumlahan, konsistensi, nol/satu/tak hingga solusi, model dan cek hasil. | R1 2 §1–2; R2 11.2–11.5 |
 | 4.6 | Konsolidasi: tabel simbol, hukum real, rumus dengan domain valid, cara menerjemahkan dan memeriksa masalah terapan, kamus istilah. | R2 12.1–12.4 dan glosarium |
 

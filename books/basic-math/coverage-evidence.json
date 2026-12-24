@@ -5370,5 +5370,121 @@
       }
     ],
     "audit": "R2 §7.5 hlm. 448–464, §7.6 hlm. 464–476 (PDF 456–484 hingga heading §7.7), jawaban 523–530 dibaca utuh; visual 456,460,466–467,526–530. Seluruh keluarga bentuk eksplisit/umum/tersamar, tanda/pecahan/desimal, makna m,b dan perubahan tiap unit, dua titik dalam segala orientasi/urutan/kuadran/pecahan termasuk koordinat sangat kecil, slope 0/tak terdefinisi, garis sejajar dan perbandingan kecuraman, pembulatan, langkah naik-turun kiri-kanan termasuk slope negatif/positif/integer/pecahan dan intersep positif/negatif/pecahan/asal, konversi bentuk umum dan seluruh sepuluh review. Pembuktian slope konstan, pertukaran titik, pembedaan paralel berimpit/vertikal, titik identik, skala, satuan, slope irasional adalah perluasan. 123 latihan,25 evaluasi,148 pembahasan;464 pemeriksaan eksak koefisien, substitusi titik dan rasio (dua arah), 8 titik SVG, konsep dan review diperiksa. SVG orisinal divalidasi XML."
+  },
+  "R2 7.7": {
+    "source_pages": "476–485; jawaban 530–531",
+    "manuscript": [
+      {
+        "path": "books/basic-math/ch04-04f-equations-halfplanes.md",
+        "heading": "1. Informasi apa yang menentukan garis?"
+      },
+      {
+        "path": "books/basic-math/ch04-04f-equations-halfplanes.md",
+        "heading": "2. Dari kemiringan dan satu titik"
+      },
+      {
+        "path": "books/basic-math/ch04-04f-equations-halfplanes.md",
+        "heading": "3. Dua titik, dua cara, dan kasus khusus"
+      },
+      {
+        "path": "books/basic-math/ch04-04f-equations-halfplanes.md",
+        "heading": "4. Dari grafik membaca persamaan"
+      },
+      {
+        "path": "books/basic-math/ch04-04f-equations-halfplanes.md",
+        "heading": "5. Dari garis menjadi daerah: pertidaksamaan"
+      },
+      {
+        "path": "books/basic-math/ch04-04f-equations-halfplanes.md",
+        "heading": "6. Prosedur grafik pertidaksamaan"
+      },
+      {
+        "path": "books/basic-math/ch04-04f-equations-halfplanes.md",
+        "heading": "7. Membandingkan metode uji titik dan isolasi peubah"
+      },
+      {
+        "path": "books/basic-math/ch04-04f-equations-halfplanes.md",
+        "heading": "8. Sepuluh review"
+      },
+      {
+        "path": "books/basic-math/ch04-04f-equations-halfplanes.md",
+        "heading": "9. Latihan bertingkat (127 soal)"
+      },
+      {
+        "path": "books/basic-math/ch04-04f-equations-halfplanes.md",
+        "heading": "10. Pembahasan latihan"
+      },
+      {
+        "path": "books/basic-math/ch04-04f-equations-halfplanes.md",
+        "heading": "11. Evaluasi penguasaan (25 soal)"
+      },
+      {
+        "path": "books/basic-math/ch04-04f-equations-halfplanes.md",
+        "heading": "12. Pembahasan evaluasi (buka sesudah selesai)"
+      },
+      {
+        "path": "books/basic-math/ch04-04f-equations-halfplanes.md",
+        "heading": "13. Remediasi dan arah berikutnya"
+      }
+    ],
+    "audit": "R2 §7.7 hlm. 476–485, §7.8 hlm. 485–496 (PDF 484–504 hingga heading §7.9 hlm. 497), jawaban 530–534 dibaca utuh; visual 480,482–484,486,489–490,531–534. Semua keluarga persamaan dari m/intersep, satu titik dan slope termasuk tanda/pecahan/asal/horizontal/vertikal, dua titik termasuk horizontal/vertikal, baca balik semua orientasi grafik, pertidaksamaan empat tanda dengan batas solid/putus, miring/asal/horizontal/vertikal/koefisien negatif dan nol, uji titik benar/salah dan asal di batas, seluruh sepuluh review. Pembuktian keunikan, bentuk dua titik tanpa pembagian, kasus dua titik identik, koefisien degenerat, kesetaraan metode uji titik dan isolasi serta pembuktian tanda seluruh sisi merupakan pendalaman. 127 latihan,25 evaluasi,152 pembahasan;394 pemeriksaan eksak titik dan tanda batas/sisi; dua SVG orisinal divalidasi XML dan titik grafik dibangkitkan dari persamaan. R1/R8 tetap terpisah."
+  },
+  "R2 7.8": {
+    "source_pages": "485–496; jawaban 531–534",
+    "manuscript": [
+      {
+        "path": "books/basic-math/ch04-04f-equations-halfplanes.md",
+        "heading": "1. Informasi apa yang menentukan garis?"
+      },
+      {
+        "path": "books/basic-math/ch04-04f-equations-halfplanes.md",
+        "heading": "2. Dari kemiringan dan satu titik"
+      },
+      {
+        "path": "books/basic-math/ch04-04f-equations-halfplanes.md",
+        "heading": "3. Dua titik, dua cara, dan kasus khusus"
+      },
+      {
+        "path": "books/basic-math/ch04-04f-equations-halfplanes.md",
+        "heading": "4. Dari grafik membaca persamaan"
+      },
+      {
+        "path": "books/basic-math/ch04-04f-equations-halfplanes.md",
+        "heading": "5. Dari garis menjadi daerah: pertidaksamaan"
+      },
+      {
+        "path": "books/basic-math/ch04-04f-equations-halfplanes.md",
+        "heading": "6. Prosedur grafik pertidaksamaan"
+      },
+      {
+        "path": "books/basic-math/ch04-04f-equations-halfplanes.md",
+        "heading": "7. Membandingkan metode uji titik dan isolasi peubah"
+      },
+      {
+        "path": "books/basic-math/ch04-04f-equations-halfplanes.md",
+        "heading": "8. Sepuluh review"
+      },
+      {
+        "path": "books/basic-math/ch04-04f-equations-halfplanes.md",
+        "heading": "9. Latihan bertingkat (127 soal)"
+      },
+      {
+        "path": "books/basic-math/ch04-04f-equations-halfplanes.md",
+        "heading": "10. Pembahasan latihan"
+      },
+      {
+        "path": "books/basic-math/ch04-04f-equations-halfplanes.md",
+        "heading": "11. Evaluasi penguasaan (25 soal)"
+      },
+      {
+        "path": "books/basic-math/ch04-04f-equations-halfplanes.md",
+        "heading": "12. Pembahasan evaluasi (buka sesudah selesai)"
+      },
+      {
+        "path": "books/basic-math/ch04-04f-equations-halfplanes.md",
+        "heading": "13. Remediasi dan arah berikutnya"
+      }
+    ],
+    "audit": "R2 §7.7 hlm. 476–485, §7.8 hlm. 485–496 (PDF 484–504 hingga heading §7.9 hlm. 497), jawaban 530–534 dibaca utuh; visual 480,482–484,486,489–490,531–534. Semua keluarga persamaan dari m/intersep, satu titik dan slope termasuk tanda/pecahan/asal/horizontal/vertikal, dua titik termasuk horizontal/vertikal, baca balik semua orientasi grafik, pertidaksamaan empat tanda dengan batas solid/putus, miring/asal/horizontal/vertikal/koefisien negatif dan nol, uji titik benar/salah dan asal di batas, seluruh sepuluh review. Pembuktian keunikan, bentuk dua titik tanpa pembagian, kasus dua titik identik, koefisien degenerat, kesetaraan metode uji titik dan isolasi serta pembuktian tanda seluruh sisi merupakan pendalaman. 127 latihan,25 evaluasi,152 pembahasan;394 pemeriksaan eksak titik dan tanda batas/sisi; dua SVG orisinal divalidasi XML dan titik grafik dibangkitkan dari persamaan. R1/R8 tetap terpisah."
   }
 }
