@@ -1536,5 +1536,89 @@
       }
     ],
     "audit": "Seluruh definisi, konsep dan tipe latihan: distribusi monomial positif/negatif, koefisien desimal/pecahan, kiri/kanan, peubah majemuk, pangkat tinggi dan nol/domain, plus/minus kelompok implisit/eksplisit; distribusi ganda dan FOIL dengan tanda, kuadrat/kubik, faktor binomial × binomial/trinomial/lebih panjang, beberapa peubah, distribusi faktor majemuk, negatif di luar kuadrat; penjumlahan dan pengurangan termasuk hasil kali beberapa kelompok serta seluruh tipe perintah verbal dengan faktor bertanda dan urutan pengurangan. Lima review hasil bagi dipangkatkan, notasi ilmiah, koefisien relatif, derajat/koefisien dan penyederhanaan. Perluasan orisinal: kisi, formula koefisien, bukti teorema derajat satu/multi peubah, produk nol dan batas uji substitusi. 151 latihan dengan pembahasan, 20 evaluasi, 139 verifikasi simbolik dan 417 substitusi independen serta review manual."
+  },
+  "R2 4.7": {
+    "source_pages": "R2 Ellis–Burzynski revisi 2009/PDF 2010, §4.7 hlm. 239–246 (PDF 247–254; sebelum heading §4.8), visual hlm. 243–246 untuk pecahan, desimal, pelabelan dan simbol review",
+    "manuscript": [
+      {
+        "path": "books/basic-math/ch03-01c-special-products.md",
+        "heading": "1. Perhitungan yang panjang dan pola yang dapat dibuktikan"
+      },
+      {
+        "path": "books/basic-math/ch03-01c-special-products.md",
+        "heading": "2. Kuadrat penjumlahan: mengapa suku tengah wajib ada?"
+      },
+      {
+        "path": "books/basic-math/ch03-01c-special-products.md",
+        "heading": "3. Kuadrat selisih: mengapa suku terakhir tetap positif?"
+      },
+      {
+        "path": "books/basic-math/ch03-01c-special-products.md",
+        "heading": "4. Hasil kali jumlah dan selisih: dua interaksi saling meniadakan"
+      },
+      {
+        "path": "books/basic-math/ch03-01c-special-products.md",
+        "heading": "5. Memilih pola, memperiksa balik dan membaca dua arah"
+      },
+      {
+        "path": "books/basic-math/ch03-01c-special-products.md",
+        "heading": "8. Epistemologi, kesalahan umum dan pemeriksaan"
+      },
+      {
+        "path": "books/basic-math/ch03-01c-special-products.md",
+        "heading": "9. Latihan bertingkat"
+      },
+      {
+        "path": "books/basic-math/ch03-01c-special-products.md",
+        "heading": "10. Pembahasan latihan"
+      },
+      {
+        "path": "books/basic-math/ch03-01c-special-products.md",
+        "heading": "11. Evaluasi penguasaan tanpa kunci"
+      },
+      {
+        "path": "books/basic-math/ch03-01c-special-products.md",
+        "heading": "12. Ringkasan dan arah selanjutnya"
+      }
+    ],
+    "audit": "Tiga identitas dibuktikan dengan distribusi ganda dan substitusi bagian bertanda; kuadrat dua kontribusi luar/interaksi dua kali, tanda kuadrat selisih dan kasus nol, konjugat serta pembalikan urutan faktor, seluruh keluarga latihan koefisien integer 1/non-1, pecahan/desimal, multi-peubah, pangkat tinggi, penyangkal, tiga pelabelan ekspansi, bukti ketiga identitas dan kelima review (pangkat nol dalam kelompok, nilai pangkat negatif, binomial umum dengan dua variasi dan binomial × trinomial). Pengembangan orisinal: interpretasi luas, syarat benar dari bentuk yang umumnya salah, koefisien hilang, pembacaan balik, dua identitas gabungan dan domain. 122 latihan, 20 evaluasi, 111 cek exact simbolik/domain dengan SymPy dan 189 substitusi eksak bersama §4.8 dan audit manual."
+  },
+  "R2 4.8": {
+    "source_pages": "R2 Ellis–Burzynski revisi 2009/PDF 2010, §4.8 hlm. 246–249 (PDF 254–257; sebelum heading §4.9), hlm. 246–248 diperiksa visual (pecahan seperti 2/x pada hlm. 247 bukan x²)",
+    "manuscript": [
+      {
+        "path": "books/basic-math/ch03-01c-special-products.md",
+        "heading": "5. Memilih pola, memperiksa balik dan membaca dua arah"
+      },
+      {
+        "path": "books/basic-math/ch03-01c-special-products.md",
+        "heading": "6. Peubah yang bebas dan peubah yang ditentukan"
+      },
+      {
+        "path": "books/basic-math/ch03-01c-special-products.md",
+        "heading": "7. Domain persamaan: apa yang boleh diganti dengan bilangan?"
+      },
+      {
+        "path": "books/basic-math/ch03-01c-special-products.md",
+        "heading": "8. Epistemologi, kesalahan umum dan pemeriksaan"
+      },
+      {
+        "path": "books/basic-math/ch03-01c-special-products.md",
+        "heading": "9. Latihan bertingkat"
+      },
+      {
+        "path": "books/basic-math/ch03-01c-special-products.md",
+        "heading": "10. Pembahasan latihan"
+      },
+      {
+        "path": "books/basic-math/ch03-01c-special-products.md",
+        "heading": "11. Evaluasi penguasaan tanpa kunci"
+      },
+      {
+        "path": "books/basic-math/ch03-01c-special-products.md",
+        "heading": "12. Ringkasan dan arah selanjutnya"
+      }
+    ],
+    "audit": "Peran peubah bebas/bergantung satu dan dua masukan; evaluasi numerik, himpunan domain, alasan komputabilitas/model, polinomial linear/kuadrat/kubik dan monomial, penyebut tetap nonnol, pembagian dengan peubah/linear, pecahan pembilang/penyebut, pembatasan waktu/jarak serta review komutativitas perkalian, hasil bagi berpangkat indeks simbolik, makna nilai mutlak sebagai jarak, kuadrat selisih dan hasil kali konjugat. Perluasan orisinal: perubahan arah masukan, non-keunikan nilai keluaran, perbedaan makna peubah bebas pada logika, irisan syarat model/aljabar, domain diskret dan pembatalan faktor serta akar. 122 latihan, 20 evaluasi, 111 cek exact simbolik/domain dengan SymPy dan 189 substitusi eksak bersama §4.7, termasuk semua tipe review dan cek pembahasan manual."
   }
 }
