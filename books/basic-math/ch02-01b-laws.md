@@ -6,13 +6,17 @@ Di Bab 1.2 kita telah menurunkan beberapa hukum aljabar menggunakan aturan opera
 
 **Prasyarat:** [Bab 0.2](ch00-02-arithmetic.md), [0.3](ch00-03-rational.md), [1.2](ch01-02-operation-laws.md), [1.4](ch01-04-logic.md) dan [2.1 A](ch02-01-real.md).
 
-**Sasaran penguasaan:** kamu mampu menyebut dan menggunakan sifat operasi real, memeriksa apakah koleksi tertutup terhadap suatu operasi, membuktikan keunikan identitas dan invers, menjelaskan mengapa pembagian nol tidak diizinkan, menurunkan aturan tanda dan invers, membuktikan kesetaraan pecahan secara dua arah, mengatur dan mengembangkan faktor tanpa menukar struktur secara sembarangan, serta memeriksa seluruh aksioma pada sistem paritas dengan dua objek. Sesudah bagian ini, Bab 2.1 C mengkonsolidasikan algoritme operasi bertanda, pecahan/desimal dan soal penerapan.
+**Sasaran penguasaan:** kamu mampu menyebut dan menggunakan sifat operasi real, memeriksa apakah koleksi tertutup terhadap suatu operasi, membuktikan keunikan identitas dan invers, menjelaskan mengapa pembagian nol tidak diizinkan, menurunkan aturan tanda dan invers, membuktikan kesetaraan pecahan secara dua arah, mengatur dan mengembangkan faktor tanpa menukar struktur secara sembarangan, serta memeriksa seluruh aksioma pada sistem paritas dengan dua objek.
+
+Sesudah bagian ini, Bab 2.1 C mengkonsolidasikan algoritme operasi bertanda, pecahan/desimal dan soal penerapan.
 
 ## 1. Hukum operasi adalah pernyataan tentang suatu sistem
 
 *Kredit akademik:* [R1](../../REFERENCES.md#r1), Bab 3 §1 hlm. 61–63; [R2](../../REFERENCES.md#r2), §2.4.1–2.4.3 hlm. 63–64. Sudut pandang transfer bukti dibangun menggunakan [Bab 1.2](ch01-02-operation-laws.md).
 
-Ambil bilangan $\sqrt2$ yang bukan rasional. Kemudian ambil suatu bilangan rasional $3/5$. Saat menambahkan keduanya, hasilnya bilangan real meskipun kita tidak dapat menuliskan hasil tepat dengan desimal berhenti. Bahkan kita tahu hasil itu irasional: jika $\sqrt2+3/5$ rasional, mengurangi $3/5$ akan memberi bilangan rasional $\sqrt2$, bertentangan dengan hasil Bab 0.3. Kesimpulan kita berasal dari sifat himpunan rasional dan operasi real, bukan menghitung angka sampai jutaan digit.
+Ambil bilangan $\sqrt2$ yang bukan rasional. Kemudian ambil suatu bilangan rasional $3/5$. Saat menambahkan keduanya, hasilnya bilangan real meskipun kita tidak dapat menuliskan hasil tepat dengan desimal berhenti.
+
+Bahkan kita tahu hasil itu irasional: jika $\sqrt2+3/5$ rasional, mengurangi $3/5$ akan memberi bilangan rasional $\sqrt2$, bertentangan dengan hasil Bab 0.3. Kesimpulan kita berasal dari sifat himpunan rasional dan operasi real, bukan menghitung angka sampai jutaan digit.
 
 **Sifat** (*property*) berasal dari Latin *proprietas*, ciri khas sesuatu. Dalam matematika, sifat adalah kondisi atau pernyataan yang dapat kita uji pada objek atau koleksi. Misalnya "tertutup terhadap penjumlahan" adalah sifat koleksi bersama sebuah operasi, bukan sifat dari simbol plus semata. Himpunan dengan aturan operasinya membentuk sistem; bila kita mengganti kumpulan, aturan, atau makna simbol, kita harus kembali memeriksa sifat.
 
@@ -51,7 +55,9 @@ a(b+c)=ab+ac,\qquad (a+b)c=ac+bc.
 
 Dengan komutativitas, kedua bentuk distributivitas sebenarnya saling mengikuti. Kita akan membuktikan bahwa $a0=0$, inversnya unik, dan aturan lain merupakan konsekuensi, bukan menambahkannya semua sebagai aksioma independen.
 
-Nama yang akan sering kita temui adalah **field** (lapangan), dari Inggris Kuno *feld*, ruang terbuka atau bidang. Dalam arti aljabar, sebuah field adalah himpunan dengan dua operasi yang memenuhi semua sifat pada tabel serta $0\ne1$ dan distributivitas. Istilah ini tidak berarti bidang geometri atau medan gaya fisik. $\mathbb R$ dan $\mathbb Q$ adalah contoh field; $\mathbb Z$ bukan karena 2 tidak memiliki invers perkalian dalam bulat. Sebagai contoh, tidak ada bilangan bulat $x$ yang memenuhi $2x=1$. Kita menggunakan kata field untuk merangkum aksioma, belum mempelajari teori field tingkat lanjut.
+Nama yang akan sering kita temui adalah **field** (lapangan), dari Inggris Kuno *feld*, ruang terbuka atau bidang. Dalam arti aljabar, sebuah field adalah himpunan dengan dua operasi yang memenuhi semua sifat pada tabel serta $0\ne1$ dan distributivitas.
+
+Istilah ini tidak berarti bidang geometri atau medan gaya fisik. $\mathbb R$ dan $\mathbb Q$ adalah contoh field; $\mathbb Z$ bukan karena 2 tidak memiliki invers perkalian dalam bulat. Sebagai contoh, tidak ada bilangan bulat $x$ yang memenuhi $2x=1$. Kita menggunakan kata field untuk merangkum aksioma, belum mempelajari teori field tingkat lanjut.
 
 Sistem real memiliki lebih dari aksioma lapangan. Pada Bab 2.1 A kita menerima sifat kepositifan. Untuk kalkulus, kelengkapan real juga diperlukan. Dua sistem dapat memenuhi aksioma lapangan yang sama tetapi berbeda dalam himpunan anggota, urutan, atau kelengkapan. Jangan mencampurkan ketertutupan terhadap perkalian dengan kelengkapan terhadap batas.
 
@@ -89,7 +95,9 @@ Anggap $u,v$ adalah dua ekspresi real yang terdefinisi. Hukum komutatif $uv=vu$ 
 (2a+3)(b-4)=(b-4)(2a+3).
 ```
 
-Yang ditukar adalah dua faktor utuh. Kita tidak memperluas tanda kurung dan tidak perlu mengetahui nilai $a,b$. Sama halnya $(x+2)+(y-1)=(y-1)+(x+2)$. Jangan menukar isi salah satu faktor; itu operasi lain. Jika simbol yang digunakan adalah gambar seperti $\triangle,\square$ untuk bilangan real, kita tetap punya $\triangle\cdot\square=\square\cdot\triangle$ karena simbol menamai nilai. Gambar tidak mengubah sifat operasi. Bila gambar itu benar-benar berarti objek geometri tanpa definisi perkalian, kesamaan ini belum bermakna.
+Yang ditukar adalah dua faktor utuh. Kita tidak memperluas tanda kurung dan tidak perlu mengetahui nilai $a,b$. Sama halnya $(x+2)+(y-1)=(y-1)+(x+2)$. Jangan menukar isi salah satu faktor; itu operasi lain. Jika simbol yang digunakan adalah gambar seperti $\triangle,\square$ untuk bilangan real, kita tetap punya $\triangle\cdot\square=\square\cdot\triangle$ karena simbol menamai nilai.
+
+Gambar tidak mengubah sifat operasi. Bila gambar itu benar-benar berarti objek geometri tanpa definisi perkalian, kesamaan ini belum bermakna.
 
 Hukum asosiatif berlaku pada tiga operand yang memakai **operasi yang sama**. Pada $(4a)(3b)\cdot2$, kita dapat mengumpulkan faktor numerik dan faktor huruf melalui beberapa langkah sah. Misalnya
 
@@ -106,13 +114,19 @@ Hukum asosiatif berlaku pada tiga operand yang memakai **operasi yang sama**. Pa
 
 Contoh lain: $3p\cdot5q\cdot 2(a+b) =30pq(a+b)$. Himpunan faktor adalah 3, $p$, 5, $q$, 2, dan kelompok $(a+b)$. Kita menghitung faktor angka 30, mengurutkan huruf secara alfabet, tetapi **tidak** mengalikan $p$ dengan satu suku dalam $(a+b)$ saja. Urutan alfabet adalah konvensi penulisan yang nyaman, bukan aksioma.
 
-Dengan koefisien pecahan, $\frac34 d \cdot \frac25 a \cdot \frac12 c =\frac{3}{20}acd$. Dengan desimal, $(0.4x)(2.5y)=1xy=xy$ karena $0.4\cdot2.5=1$ dan 1 identitas perkalian. Dengan tanda negatif, $(3p)(-2q)(5r)=-30pqr$ menurut aturan tanda perkalian yang diturunkan pada bagian 5. Jika faktor kelompok tidak perlu diperluas, tetap pertahankan. Misalnya $2(a-1)\cdot5(b+3)\cdot7c=70c(a-1)(b+3)$. Tidak ada operasi distribusi sehingga tidak terjadi pertumbuhan jumlah suku yang tidak diperlukan.
+Dengan koefisien pecahan, $\frac34 d \cdot \frac25 a \cdot \frac12 c =\frac{3}{20}acd$. Dengan desimal, $(0.4x)(2.5y)=1xy=xy$ karena $0.4\cdot2.5=1$ dan 1 identitas perkalian. Dengan tanda negatif, $(3p)(-2q)(5r)=-30pqr$ menurut aturan tanda perkalian yang diturunkan pada bagian 5.
+
+Jika faktor kelompok tidak perlu diperluas, tetap pertahankan. Misalnya $2(a-1)\cdot5(b+3)\cdot7c=70c(a-1)(b+3)$. Tidak ada operasi distribusi sehingga tidak terjadi pertumbuhan jumlah suku yang tidak diperlukan.
 
 Perbedaan penting: $(8-3)-2=3$, tetapi $8-(3-2)=7$. Pengurangan tidak asosiatif. $(24/6)/2=2$, namun $24/(6/2)=8$, jadi pembagian juga tidak asosiatif. Di sisi lain, kita boleh menulis $8-3-2=8+(-3)+(-2)=8+((-3)+(-2))$ karena setelah berubah menjadi penjumlahan, operasi yang dikumpulkan benar-benar penjumlahan. Ini berbeda dari $8-(3-2)$.
 
 ### Distributivitas sebagai jembatan dua operasi
 
-Sebagai pemeriksaan numerik, $3(4+6)=3(10)=30$ dan $3\cdot4+3\cdot6=12+18=30$. Kedua prosedur memberi hasil sama, tetapi kesamaan satu contoh ini tidak membuktikan hukum universal. Pada $4(a+b)$, apabila 4 adalah hitungan pengulangan, kita dapat menggambarkan empat kelompok yang masing-masing berisi $a+b$. Setelah menata ulang penjumlahan, ada empat $a$ dan empat $b$, sehingga memberi $4a+4b$. Intuisi ini berlaku untuk jumlah pengulangan nonnegatif bulat, tetapi bukan pembuktian lengkap untuk pengali negatif atau irasional. Untuk real umum kita memakai sifat dasar distributif; setelah itu hasil turunannya berlaku untuk semua real.
+Sebagai pemeriksaan numerik, $3(4+6)=3(10)=30$ dan $3\cdot4+3\cdot6=12+18=30$. Kedua prosedur memberi hasil sama, tetapi kesamaan satu contoh ini tidak membuktikan hukum universal. Pada $4(a+b)$, apabila 4 adalah hitungan pengulangan, kita dapat menggambarkan empat kelompok yang masing-masing berisi $a+b$.
+
+Setelah menata ulang penjumlahan, ada empat $a$ dan empat $b$, sehingga memberi $4a+4b$. Intuisi ini berlaku untuk jumlah pengulangan nonnegatif bulat, tetapi bukan pembuktian lengkap untuk pengali negatif atau irasional.
+
+Untuk real umum kita memakai sifat dasar distributif; setelah itu hasil turunannya berlaku untuk semua real.
 
 Ekspansi (*expansion*, keluarga Latin *expandere*, membentangkan) mengubah bentuk terkelompok menjadi bentuk penjumlahan atau selisih; faktorisasi adalah arah sebaliknya. Misalnya $6(2x-3)$ menjadi $12x-18$. Faktor 6 dibagikan pada **kedua** suku. Dari kanan juga sah: $(8+3y)z=8z+3yz$. Jika $a=0$ atau 1, aturan masih berlaku: $1(x+y)=x+y$, $0(x+y)=0$. Untuk lebih banyak suku:
 
@@ -185,7 +199,11 @@ Maka $a/b$ merupakan satu-satunya real $q$ dengan $bq=a$. Keberadaan: ambil $q=a
 
 Pencoretan perkalian bersyarat: jika $c\ne0$, $ac=bc$ ekuivalen dengan $a=b$ karena dapat dikali $c^{-1}$. Jika $c=0$, sisi kiri dan kanan selalu 0 untuk sembarang $a,b$; tidak ada alasan menyimpulkan $a=b$. Sebagai contoh, $2\cdot0=9\cdot0$ tidak berarti 2=9.
 
-Sifat hasil kali nol: jika $ab=0$, maka $a=0$ atau $b=0$. Buktikan dengan membagi kasus. Jika $a=0$, klaim terpenuhi. Jika $a\ne0$, kalikan dengan $a^{-1}$ sehingga $b=a^{-1}0=0$. Sebaliknya jika salah satu nol, perkalian menyerap. Ini ekuivalensi yang akan dipakai dalam persamaan faktorisasi. Noncontoh berlaku universal: dalam aritmetika sisa modulo 6, kelas 2 dikali kelas 3 menghasilkan kelas 0 meskipun keduanya bukan nol; kelas 2 dan 3 tidak memiliki invers perkalian di sistem itu. Artinya pembuktian mengandalkan **keberadaan invers**; jangan menerapkan sifat pada semua struktur yang memakai nama perkalian.
+Sifat hasil kali nol: jika $ab=0$, maka $a=0$ atau $b=0$. Buktikan dengan membagi kasus. Jika $a=0$, klaim terpenuhi. Jika $a\ne0$, kalikan dengan $a^{-1}$ sehingga $b=a^{-1}0=0$. Sebaliknya jika salah satu nol, perkalian menyerap.
+
+Ini ekuivalensi yang akan dipakai dalam persamaan faktorisasi. Noncontoh berlaku universal: dalam aritmetika sisa modulo 6, kelas 2 dikali kelas 3 menghasilkan kelas 0 meskipun keduanya bukan nol; kelas 2 dan 3 tidak memiliki invers perkalian di sistem itu.
+
+Artinya pembuktian mengandalkan **keberadaan invers**; jangan menerapkan sifat pada semua struktur yang memakai nama perkalian.
 
 ## 5. Menurunkan aturan tanda dan urutan tanpa menghafal
 
@@ -223,7 +241,9 @@ Untuk $b\ne0$, $a/b=ab^{-1}$; tanda hasil bagi mengikuti tanda hasil kali karena
 
 Karena pembahasan pertidaksamaan akan segera datang, perhatikan konsekuensi awal: jika $a>b$ dan $k>0$, $k(a-b)>0$, sehingga $ka-kb>0$. Jika $k<0$, $k(a-b)<0$ maka $ka<kb$. Bila $k=0$, kedua sisi menjadi nol sama. Ketiga kasus penting; tidak boleh membagi kesamaan atau pertidaksamaan dengan $k$ sebelum memastikan bukan nol. Ekuivalensi dan latihan pertidaksamaan lengkap dibahas di 2.2.
 
-**Jembatan dengan nilai mutlak.** Bab 2.1 A menjanjikan penjelasan mengapa $|a+b|\le |a|+|b|$. Definisi nilai mutlak memberi $-|a|\le a\le |a|$, serta $-|b|\le b\le |b|$. Dari sifat penjumlahan mempertahankan urutan, jumlahkan dua batas bawah dan dua batas atas: $-(|a|+|b|)\le a+b\le |a|+|b|$. Tulis $M=|a|+|b|\ge0$. Jika $a+b\ge0$, maka $|a+b|=a+b\le M$. Jika $a+b<0$, negasikan batas bawah (negasi membalik urutan) untuk mendapat $-(a+b)\le M$, juga berarti $|a+b|\le M$. Ini pertidaksamaan segitiga untuk real; nama segitiga berkaitan dengan hubungan jarak langsung dan jalur perantara yang akan diperdalam di geometri. Tidak semua pasangan memberi kesamaan.
+**Jembatan dengan nilai mutlak.** Bab 2.1 A menjanjikan penjelasan mengapa $|a+b|\le |a|+|b|$. Definisi nilai mutlak memberi $-|a|\le a\le |a|$, serta $-|b|\le b\le |b|$. Dari sifat penjumlahan mempertahankan urutan, jumlahkan dua batas bawah dan dua batas atas: $-(|a|+|b|)\le a+b\le |a|+|b|$.
+
+Tulis $M=|a|+|b|\ge0$. Jika $a+b\ge0$, maka $|a+b|=a+b\le M$. Jika $a+b<0$, negasikan batas bawah (negasi membalik urutan) untuk mendapat $-(a+b)\le M$, juga berarti $|a+b|\le M$. Ini pertidaksamaan segitiga untuk real; nama segitiga berkaitan dengan hubungan jarak langsung dan jalur perantara yang akan diperdalam di geometri. Tidak semua pasangan memberi kesamaan.
 
 ## 6. Transfer identitas dan operasi pecahan ke bilangan real
 
@@ -297,7 +317,9 @@ Karena $u^2-9=(u+3)(u-3)$, kita membatalkan faktor $u-3$ yang nonnol. Hasil kana
 
 *Kredit utama:* R1 Bab 3 §1 hlm. 63 (latihan seluruh hukum untuk sistem dua objek). Konsep paritas dan kongruensi modulo telah diajarkan di Bab 0.2. Berikut pengembangan penuh, bukan sekadar mencantumkan bahwa tabel itu ada.
 
-Ketika bekerja dengan bilangan bulat, kita dapat mengelompokkan setiap bilangan menjadi genap atau ganjil. **Paritas** (*parity*, Latin *paritas*, terkait *par*, setara) adalah klasifikasi berdasarkan sisa bagi 2: genap memiliki sisa 0, ganjil sisa 1. Kita akan membangun sistem yang tidak mencatat angka asalnya. Ia hanya mengingat dua jenis, $E$ (even, genap) dan $O$ (odd, ganjil). Misalnya 12, 4, 0, -8 semuanya memiliki tipe $E$; 9, -3, 1 tipe $O$. Ini merupakan dua kelas bilangan, bukan dua bilangan bulat tertentu.
+Ketika bekerja dengan bilangan bulat, kita dapat mengelompokkan setiap bilangan menjadi genap atau ganjil. **Paritas** (*parity*, Latin *paritas*, terkait *par*, setara) adalah klasifikasi berdasarkan sisa bagi 2: genap memiliki sisa 0, ganjil sisa 1.
+
+Kita akan membangun sistem yang tidak mencatat angka asalnya. Ia hanya mengingat dua jenis, $E$ (even, genap) dan $O$ (odd, ganjil). Misalnya 12, 4, 0, -8 semuanya memiliki tipe $E$; 9, -3, 1 tipe $O$. Ini merupakan dua kelas bilangan, bukan dua bilangan bulat tertentu.
 
 Definisikan $X\oplus Y$ sebagai paritas jumlah sembarang wakil bulat dari kelas $X,Y$, dan $X\odot Y$ sebagai paritas hasil kali. Lambang $\oplus$ dan $\odot$ di sini berarti dua operasi baru. Kita memakai huruf berbeda dari real untuk menghindari salah baca. Khusus $E,O$ kita boleh juga menulis $0_2,1_2$ untuk elemen yang berperan sebagai identitas; subscript mengingatkan sistem dua elemen.
 
@@ -316,7 +338,9 @@ berbeda dari jumlah lama dengan kelipatan 2, maka paritas sama. Produk baru
 =mn+2(kn+\ell m+2k\ell)
 ```
 
-juga berbeda dengan kelipatan 2. Jadi hasil didefinisikan secara tunggal tanpa memedulikan contoh wakil. Ini disebut **well-defined** (terdefinisi dengan baik): jika nama atau representasi yang berbeda menunjuk objek setara, hasil operasi tetap sama. Noncontoh: ingin mengartikan hasil penjumlahan kelas paritas sebagai angka bulat tertentu; $2+4=6$ dan $2+6=8$ memberi angka berbeda meskipun paritas sama, jadi bukan operasi yang terdefinisi pada dua kelas dengan keluaran angka asli.
+juga berbeda dengan kelipatan 2. Jadi hasil didefinisikan secara tunggal tanpa memedulikan contoh wakil. Ini disebut **well-defined** (terdefinisi dengan baik): jika nama atau representasi yang berbeda menunjuk objek setara, hasil operasi tetap sama.
+
+Noncontoh: ingin mengartikan hasil penjumlahan kelas paritas sebagai angka bulat tertentu; $2+4=6$ dan $2+6=8$ memberi angka berbeda meskipun paritas sama, jadi bukan operasi yang terdefinisi pada dua kelas dengan keluaran angka asli.
 
 Dari Bab 0.2 kita memperoleh tabel:
 
@@ -366,15 +390,21 @@ Distributivitas kiri $X\odot(Y\oplus Z)=(X\odot Y)\oplus(X\odot Z)$. Daripada de
 
 Tidak ada kasus ketiga; distributivitas kiri terbukti. Distributivitas kanan dari komutativitas kali: $(Y\oplus Z)\odot X=X\odot(Y\oplus Z)$, kemudian distribusi kiri, kemudian komutatif kembali.
 
-Kini seluruh daftar sifat field telah diperiksa. Sistem ini disebut **field dua elemen** (sering ditulis $\mathbb F_2$) atau bilangan sisa modulo 2. Kita tidak perlu mempelajari teori field berhingga sekaligus; yang penting melihat pola aksiomanya. Ada perbedaan mendasar dari real: $1_2+1_2=0_2$. Itu tidak salah karena simbol merepresentasikan kelas sisa: ganjil + ganjil genap. Dalam $\mathbb R$, $1+1=2\ne0$. Menukar sistem diam-diam membuat identitas yang benar tampak salah.
+Kini seluruh daftar sifat field telah diperiksa. Sistem ini disebut **field dua elemen** (sering ditulis $\mathbb F_2$) atau bilangan sisa modulo 2. Kita tidak perlu mempelajari teori field berhingga sekaligus; yang penting melihat pola aksiomanya.
+
+Ada perbedaan mendasar dari real: $1_2+1_2=0_2$. Itu tidak salah karena simbol merepresentasikan kelas sisa: ganjil + ganjil genap. Dalam $\mathbb R$, $1+1=2\ne0$. Menukar sistem diam-diam membuat identitas yang benar tampak salah.
 
 ### Langkah keempat: menguji transfer teorema
 
 Karena sistem dua objek memenuhi semua aturan aljabar lapangan, bukti yang **hanya memakai aturan tersebut** berlaku juga di sana. Misal hasil kali nol, invers unik, ekspansi $(X\oplus Y)^2$ dan selisih kuadrat dalam notasi sistemnya. Kita tidak dapat mengambil hasil yang memerlukan urutan positif real tanpa pemeriksaan tambahan.
 
-Coba andaikan pada sistem ini ada urutan yang memenuhi dua aksioma kepositifan real. Teorema 1 positif yang kita buktikan di Bab 2.1 A memakai aksioma aljabar dan kepositifan, jadi akan memberi $O>0$. Jumlah dua positif harus positif, maka $O\oplus O=E>0$. Tetapi $E$ adalah nol, dan nol menurut aksioma bukan positif. Kontradiksi. Maka sistem paritas tidak dapat diberi urutan yang memenuhi aksioma kepositifan real. Ini menunjukkan perbedaan antara field dan field yang terurut.
+Coba andaikan pada sistem ini ada urutan yang memenuhi dua aksioma kepositifan real. Teorema 1 positif yang kita buktikan di Bab 2.1 A memakai aksioma aljabar dan kepositifan, jadi akan memberi $O>0$. Jumlah dua positif harus positif, maka $O\oplus O=E>0$.
 
-Contoh nyata transfer: dalam real $2ab$ pada identitas kuadrat merupakan penjumlahan $ab+ab$. Pada sistem dua elemen, setiap elemen ditambah dirinya menghasilkan $E$. Jadi komponen silang pada ekspansi kuadrat bernilai $E$ di sistem itu. Untuk $X,Y$ dalam sistem paritas, $(X\oplus Y)\odot(X\oplus Y)=(X\odot X)\oplus(Y\odot Y)$, karena dua produk silang membatalkan diri. Pada real formula $(a+b)^2=a^2+b^2$ biasanya salah; contoh $1+1$ memberi kuadrat 4, bukan 2. Jangan mengambil hasil dari sistem khusus dan menerapkannya kembali pada real tanpa alasan.
+Tetapi $E$ adalah nol, dan nol menurut aksioma bukan positif. Kontradiksi. Maka sistem paritas tidak dapat diberi urutan yang memenuhi aksioma kepositifan real. Ini menunjukkan perbedaan antara field dan field yang terurut.
+
+Contoh nyata transfer: dalam real $2ab$ pada identitas kuadrat merupakan penjumlahan $ab+ab$. Pada sistem dua elemen, setiap elemen ditambah dirinya menghasilkan $E$. Jadi komponen silang pada ekspansi kuadrat bernilai $E$ di sistem itu.
+
+Untuk $X,Y$ dalam sistem paritas, $(X\oplus Y)\odot(X\oplus Y)=(X\odot X)\oplus(Y\odot Y)$, karena dua produk silang membatalkan diri. Pada real formula $(a+b)^2=a^2+b^2$ biasanya salah; contoh $1+1$ memberi kuadrat 4, bukan 2. Jangan mengambil hasil dari sistem khusus dan menerapkannya kembali pada real tanpa alasan.
 
 ## 8. Latihan bertingkat
 

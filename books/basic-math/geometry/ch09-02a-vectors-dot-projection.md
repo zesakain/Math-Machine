@@ -4,7 +4,9 @@
 
 ## 1. Titik, arah, dan vektor
 
-Titik P adalah posisi pada suatu sistem koordinat. Vektor terletak $\overrightarrow{PQ}$ mempunyai pangkal P dan ujung Q, dengan perpindahan bebas Q−P. Jika P=(2,1),Q=(5,3), perpindahan (3,2); jika M=(−1,7),N=(2,9), perpindahan juga (3,2). Dua panah terletak berbeda tetapi vektor bebas sama. Panjang adalah jarak titik ujung $\sqrt{3^{2}+2^{2}}=\sqrt{13}$. Dalam pembahasan R1/R8, titik yang direpresentasikan oleh koordinat sering disebut vektor dari titik asal; kita mengikuti notasi komponen tetapi tidak menganggap penjumlahan dua posisi sebagai operasi bebas dari pilihan titik asal. 
+Titik P adalah posisi pada suatu sistem koordinat. Vektor terletak $\overrightarrow{PQ}$ mempunyai pangkal P dan ujung Q, dengan perpindahan bebas Q−P. Jika P=(2,1),Q=(5,3), perpindahan (3,2); jika M=(−1,7),N=(2,9), perpindahan juga (3,2).
+
+Dua panah terletak berbeda tetapi vektor bebas sama. Panjang adalah jarak titik ujung $\sqrt{3^{2}+2^{2}}=\sqrt{13}$. Dalam pembahasan R1/R8, titik yang direpresentasikan oleh koordinat sering disebut vektor dari titik asal; kita mengikuti notasi komponen tetapi tidak menganggap penjumlahan dua posisi sebagai operasi bebas dari pilihan titik asal.
      
 | Istilah | Asal | Makna/status |
 |---|---|---|
@@ -35,11 +37,17 @@ Semua operasi menghasilkan vektor, kecuali hasil kali titik nanti. Misal A=(3,�
      
 Hukum: komutativitas A+B=B+A, associativity A+(B+C)=(A+B)+C, identitas O=(0,0), additive invers A+(−A)=O. Buktikan tiap komponen memakai hukum bilangan: komponen i dari A+(B+C) adalah $a_i+(b_i+c_i)=(a_i+b_i)+c_i$. Demikian lainnya. Perkalian scalar: $b(cA)=(bc)A$, $(b+c)A=bA+cA$, $c(A+B)=cA+cB$, $1A=A$, $0A=O$. Bukti misal komponen i dari kiri distributivity terakhir $c(a_i+b_i)=ca_i+cb_i$. Juga $cA-cB=c(A-B)$ dari distributivity dan invers. 
      
-Secara geometris, dari O ke A, lalu dari A berjalan displacement B, mencapai A+B. Dari O ke B kemudian A juga sama. Jika A,B nonkollinear, empat titik O,A,A+B,B membentuk jajargenjang. Jika one zero atau segaris, konstruksi menjadi degenerat tetapi identitas aljabar masih sah. Untuk A−B, dari O ke −B, lalu A; jajargenjang O,A,A−B,−B. Atau karena $(A-B)+B=A$, jajargenjang O,B,A,A−B juga sah (jika not segaris). R1 hlm.220–221 dan R8 latihan p300 menyebut O,A,B,A−B tanpa konsisten urutan: empat titik itu memang dapat jadi jajargenjang dalam urutan O,B,A,A−B; O,A,B,A−B bukan urutan keliling dalam umum. Vektor bebas A−B juga merupakan translasi panah dari B ke A. Misal A=(1,4),B=(3,2), A−B=(−2,2), bukan perubahan dari A ke B (itu B−A). 
+Secara geometris, dari O ke A, lalu dari A berjalan displacement B, mencapai A+B. Dari O ke B kemudian A juga sama. Jika A,B nonkollinear, empat titik O,A,A+B,B membentuk jajargenjang. Jika one zero atau segaris, konstruksi menjadi degenerat tetapi identitas aljabar masih sah.
+
+Untuk A−B, dari O ke −B, lalu A; jajargenjang O,A,A−B,−B. Atau karena $(A-B)+B=A$, jajargenjang O,B,A,A−B juga sah (jika not segaris). R1 hlm.220–221 dan R8 latihan p300 menyebut O,A,B,A−B tanpa konsisten urutan: empat titik itu memang dapat jadi jajargenjang dalam urutan O,B,A,A−B; O,A,B,A−B bukan urutan keliling dalam umum.
+
+Vektor bebas A−B juga merupakan translasi panah dari B ke A. Misal A=(1,4),B=(3,2), A−B=(−2,2), bukan perubahan dari A ke B (itu B−A).
      
 Dengan B≠0, $A+tB$ untuk semua t real adalah garis melalui A dengan arah B. Pilihan t=1,2,3,...,−1,−2,±1/2 hanya sebagian titik di garis. Jika B=0, semua A+tB=A, bukan garis. 
      
-**Model angin.** Sumbu x Timur, y Utara. Kecepatan pesawat relatif udara $P=(60,80)$ km/jam, angin velocity relatif ground $W=(20,0)$ km/jam. Model Galilean kecepatan relatif udara + kecepatan medium terhadap ground = velocity ground $P+W=(80,80)$, speed $80\sqrt2$ km/jam dan arah45° timur dari utara. R8 hlm.299 menyebut resultan “gaya” dari besaran speed; jelas kita menggunakan *kecepatan* dengan satuan km/jam, bukan force yang satuannya newton. Bila force digabung, resultan menentukan acceleration, bukan langsung ground velocity. Jika P relatif ground sudah diketahui, jangan menambahkan wind lagi. Vektor wind “westerly” pada konvensi biasanya datang dari barat, menuju timur; nyatakan tanda komponen. 
+**Model angin.** Sumbu x Timur, y Utara. Kecepatan pesawat relatif udara $P=(60,80)$ km/jam, angin velocity relatif ground $W=(20,0)$ km/jam. Model Galilean kecepatan relatif udara + kecepatan medium terhadap ground = velocity ground $P+W=(80,80)$, speed $80\sqrt2$ km/jam dan arah45° timur dari utara. R8 hlm.299 menyebut resultan “gaya” dari besaran speed; jelas kita menggunakan *kecepatan* dengan satuan km/jam, bukan force yang satuannya newton.
+
+Bila force digabung, resultan menentukan acceleration, bukan langsung ground velocity. Jika P relatif ground sudah diketahui, jangan menambahkan wind lagi. Vektor wind “westerly” pada konvensi biasanya datang dari barat, menuju timur; nyatakan tanda komponen.
      
 Contoh orientasi heading30° timur utara dengan speed100 dan angin timur15: P=(50,50√3), W=(15,0), ground=(65,50√3); speed $\sqrt{4225+7500}=5\sqrt{469}$ km/jam. Sudut tidak perlu ditebak dari visual; dapat dicari lewat arah dan trigonometri kelak. Ini contoh pedagogis operasi vektor, bukan navigasi empiris. 
 
@@ -61,9 +69,13 @@ F_{r,O}\circ T_A\circ F_{r,O}^{-1}(P)=r(P/r+A)=P+rA=T_{rA}(P).
 
 Juga $R_O\circ T_A\circ R_O^{-1}(P)=-(-P+A)=P-A=T_{-A}(P)$. Faktor r=0 dikecualikan dari invers. Refleksi melalui x-axis $S_x(x,y)=(x,-y)$ preserves kuadrat jarak karena hanya beda tanda y; titik-titik tetap y=0. Refleksi melalui y-axis $S_y(x,y)=(-x,y)$, titik-titik tetap x=0; masing-masing involution. Untuk lingkaran pusat P, citra under R_Q has pusat $2Q-P$ sama radius: norm of translated displacement preserved. Untuk cakram sama inequality; bukti kebalikan from invers. 
      
-3D: semua operasi di atas T_A,R_Q,F_r dan komposisi sama per komponen. Definisikan $S_{xy}(x,y,z)=(x,y,-z)$ refleksi melalui bidang xy; fixed z=0; analogous planes xz,yz. Isometry of R³ jika dan hanya jika semua pair distances preserved; bukti translasi and refleksi pusat unchanged, operations dot-free. Lingkaran in 3D belongs to bidang; permukaan bola citra by translasi r,A as above. Aksioma abstrak transformasi/isometri lebih lengkap di Bab 10; di sini operasi coordinate yang diminta R1 §9.2 diselesaikan.
+3D: semua operasi di atas T_A,R_Q,F_r dan komposisi sama per komponen. Definisikan $S_{xy}(x,y,z)=(x,y,-z)$ refleksi melalui bidang xy; fixed z=0; analogous planes xz,yz. Isometry of R³ jika dan hanya jika semua pair distances preserved; bukti translasi and refleksi pusat unchanged, operations dot-free.
 
-Basic vektor-vektor satuan $E_1=(1,0),E_2=(0,1)$; setiap A $a_1E_1+a_2E_2$. Scalar multiples cE1=(c,0), cE2=(0,c). Persegi axis-terselaraskan bawah left A and sisi s>0 titik-titik sudut A,A+sE1,A+sE1+sE2,A+sE2. Under faktor r>0, new bawah left rA and sisi rs; luas r²s². Persegi panjang lebar w and tinggi h similarly wE1,hE2, luas scaled r²wh. If r negative, pojok order changes, still size |r| and "bawah-left" may no longer be citra of A; no false ordering claim. For 3D unit triple E1,E2,E3 and box rumus sebangun. 
+Lingkaran in 3D belongs to bidang; permukaan bola citra by translasi r,A as above. Aksioma abstrak transformasi/isometri lebih lengkap di Bab 10; di sini operasi coordinate yang diminta R1 §9.2 diselesaikan.
+
+Basic vektor-vektor satuan $E_1=(1,0),E_2=(0,1)$; setiap A $a_1E_1+a_2E_2$. Scalar multiples cE1=(c,0), cE2=(0,c). Persegi axis-terselaraskan bawah left A and sisi s>0 titik-titik sudut A,A+sE1,A+sE1+sE2,A+sE2.
+
+Under faktor r>0, new bawah left rA and sisi rs; luas r²s². Persegi panjang lebar w and tinggi h similarly wE1,hE2, luas scaled r²wh. If r negative, pojok order changes, still size |r| and "bawah-left" may no longer be citra of A; no false ordering claim. For 3D unit triple E1,E2,E3 and box rumus sebangun.
      
 **Project writing exercise R1:** write full sentences on operations, permukaan bola/bola translations, titik refleksi, invers/komposisi and nD per komponen generalization. R1 exercise 34 refers to volume/mixed dilations in R1 §7.1, already audited in 8.3 A and permukaan bola bukti completed in 9.1; exercises below integrate them. 
 
@@ -117,7 +129,9 @@ Caution hukum pembatalan: A·B=A·C need not imply B=C. A=(1,0), B=(3,2), C=(3,�
 
 ![Dot product zero, equal diagonals and perpendicular directions](assets/vector-orthogonal.svg)
 
-For two tak nol vectors A,B, sinar-sinar OA and OB tegak lurus jika dan hanya jika A is on mediatriks of titik-titik ujung B and −B, which is garis through O tegak lurus B (B≠0). By titik tengah/permukaan bola teorema, $d(A,B)=d(A,-B)$, i.e. $\|A-B\|=\|A+B\|$. Persegi both (tak negatif), expansion selisih shows jika dan hanya jika 4A·B=0 jika dan hanya jika A·B=0. Conversely follows sama steps. This does not assert zero vector defines a geometris sinar; in algebra, 0 is ortogonal to every vector (0·A=0), but no arah, hence not a proper geometris tegak lurus. 
+For two tak nol vectors A,B, sinar-sinar OA and OB tegak lurus jika dan hanya jika A is on mediatriks of titik-titik ujung B and −B, which is garis through O tegak lurus B (B≠0). By titik tengah/permukaan bola teorema, $d(A,B)=d(A,-B)$, i.e. $\|A-B\|=\|A+B\|$.
+
+Persegi both (tak negatif), expansion selisih shows jika dan hanya jika 4A·B=0 jika dan hanya jika A·B=0. Conversely follows sama steps. This does not assert zero vector defines a geometris sinar; in algebra, 0 is ortogonal to every vector (0·A=0), but no arah, hence not a proper geometris tegak lurus.
      
 Given A=(a,b)≠0, B₀=(-b,a) tegak lurus because dot −ab+ba=0 and $\|B_0\|=\|A\|$. Semua perpendiculars $tB_0$ real; if t=0 zero aljabar, t≠0 geometrical. To show completeness: if a≠0, condition au+bv=0 gives u=−bv/a, t=v/a; if a=0,b≠0 then v=0 and t=−u/b. 
      
@@ -161,7 +175,9 @@ Given A, B≠0, seek P=cB on garis through titik asal with arah B such that A−
 c=\frac{A\cdot B}{B\cdot B},\qquad \operatorname{proj}_B A=cB.
 ```
 
-Check kebalikan: chosen c satisfies dot-zero by substitusi. Residual $E=A-cB$ ortogonal; decomposition A=P+E. For B=(2,1) and A=(3,4), dot10, B·B=5, c=2, P=(4,2), E=(−1,2), dot E·B=−2+2=0. c may negative if A projects toward berhadapan sinar; e.g A=(−3,1), B=(2,0), c=−3/2, P=(−3,0), residual (0,1). c is coordinate **multiplier** relatif B, source calls komponen; bertanda projected panjang = c‖B‖ = A·B/‖B‖, not selalu c. Projection vector arah is along garis, bertanda. Actual magnitude $|c|\|B\|$. If B unit, coefficient equals bertanda panjang and dot A·B. If B zero, denominator0, no reference arah; projection onto zero subspace could define zero separately but rumus not sah. 
+Check kebalikan: chosen c satisfies dot-zero by substitusi. Residual $E=A-cB$ ortogonal; decomposition A=P+E. For B=(2,1) and A=(3,4), dot10, B·B=5, c=2, P=(4,2), E=(−1,2), dot E·B=−2+2=0. c may negative if A projects toward berhadapan sinar; e.g A=(−3,1), B=(2,0), c=−3/2, P=(−3,0), residual (0,1). c is coordinate **multiplier** relatif B, source calls komponen; bertanda projected panjang = c‖B‖ = A·B/‖B‖, not selalu c.
+
+Projection vector arah is along garis, bertanda. Actual magnitude $|c|\|B\|$. If B unit, coefficient equals bertanda panjang and dot A·B. If B zero, denominator0, no reference arah; projection onto zero subspace could define zero separately but rumus not sah.
      
 Basic axes E1,E2 unit, A·E1=a₁,A·E2=a₂, projections a₁E1,a₂E2. For 3D unit basis E₁,E₂,E₃ similarly. For A=(−2,5,1),B=(1,2,−1), dot=7, B²=6, c=7/6, P=(7/6,7/3,−7/6), E=(−19/6,8/3,13/6), dot E·B=−19/6+16/3−13/6=0. Norm and titik terdekat: for any other tB,
 
@@ -171,7 +187,9 @@ A-tB=E+(c-t)B,\quad \|A-tB\|^{2}=\|E\|^{2}+(c-t)^2\|B\|^{2}.
 
 Thus P unique closest titik to A on entire garis. If projecting onto sinar t≥0 and c<0, titik terdekat sinar titik asal, not negative P; onto segment t∈[0,1], clamp c to interval. (Extension; distinguish geometris projection garis vs closest constrained.) 
      
-Skala B by any k≠0: projection vector unchanged because coefficient relatif kB becomes c/k. Bertanda projected panjang relatif orientation flips when k<0, magnitudes sama. A navigator or physical model can decompose wind velocity W along chosen tak nol course arah B and crosswind residual ortogonal; longitudinal komponen might oppose travel, do not assume it selalu pushes forward as in source drawing. Contoh W=(−3,4), desired arah B=(1,0), W_parallel=(−3,0), W_perp=(0,4). Headwind magnitude3, tegak lurus magnitude4. This is vector decomposition, not physical bukti about thrust.
+Skala B by any k≠0: projection vector unchanged because coefficient relatif kB becomes c/k. Bertanda projected panjang relatif orientation flips when k<0, magnitudes sama. A navigator or physical model can decompose wind velocity W along chosen tak nol course arah B and crosswind residual ortogonal; longitudinal komponen might oppose travel, do not assume it selalu pushes forward as in source drawing.
+
+Contoh W=(−3,4), desired arah B=(1,0), W_parallel=(−3,0), W_perp=(0,4). Headwind magnitude3, tegak lurus magnitude4. This is vector decomposition, not physical bukti about thrust.
 
 ## 7. Latihan
 

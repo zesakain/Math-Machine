@@ -22,7 +22,9 @@ Pilih sebuah unit dengan ukuran 1. Bagi secara sama besar menjadi $b$ bagian, de
 - **Pembilang** (*numerator*). Kata Latin *numerare* berarti menghitung. Pembilang mengatakan berapa kali unit bagian tersebut diambil. Pembilang 11 dibolehkan meskipun penyebutnya hanya 8: boleh ada lebih dari satu unit utuh.
 - **Penyebut** (*denominator*). Berkaitan dengan *denominate*, memberi nama. Penyebut 8 menentukan unit yang diberi nama seperdelapan. Penyebut bukan jumlah benda yang pasti terlihat dalam gambar.
 
-Contoh $11/8$ adalah satu unit penuh dan tiga kedelapan unit. Bentuk demikian biasa disebut pecahan tak wajar (*improper fraction*, *improper* dari Latin *improprius*, tidak sesuai bentuk biasa), yaitu pecahan nonnegatif dengan pembilang tidak lebih kecil dari penyebut positif. Nilainya tetap sah. Sebaliknya pecahan wajar (*proper fraction*) memiliki pembilang nonnegatif yang lebih kecil dari penyebut positif. Bentuk $1\frac38$ disebut bilangan campuran (*mixed number*): konvensi penulisan jumlah bilangan bulat dan pecahan. Dalam konteks campuran, $1\frac38$ berarti $1+3/8$, bukan $1\cdot3/8$.
+Contoh $11/8$ adalah satu unit penuh dan tiga kedelapan unit. Bentuk demikian biasa disebut pecahan tak wajar (*improper fraction*, *improper* dari Latin *improprius*, tidak sesuai bentuk biasa), yaitu pecahan nonnegatif dengan pembilang tidak lebih kecil dari penyebut positif.
+
+Nilainya tetap sah. Sebaliknya pecahan wajar (*proper fraction*) memiliki pembilang nonnegatif yang lebih kecil dari penyebut positif. Bentuk $1\frac38$ disebut bilangan campuran (*mixed number*): konvensi penulisan jumlah bilangan bulat dan pecahan. Dalam konteks campuran, $1\frac38$ berarti $1+3/8$, bukan $1\cdot3/8$.
 
 Perhatikan tanda: $-1\frac38$ menurut konvensi bilangan campuran berarti $-(1+3/8)=-11/8$. Agar tidak ambigu, tuliskan tanda kurung dalam ekspresi aljabar.
 
@@ -318,7 +320,11 @@ Untuk $11/32$, pembagian bulat awal memberi 0 dengan sisa 11. Pada setiap digit 
 
 Hasil $0.34375$. Ketika sisa nol, semua digit berikutnya nol. Cek $0.34375=34375/100000=11/32$.
 
-Untuk $5/12$, $50=4\cdot12+2$, kemudian $20=1\cdot12+8$, lalu $80=6\cdot12+8$. Sisa 8 muncul lagi, sehingga setelah itu digit 6 terus berulang. Kita gunakan notasi $0.41\overline6$: garis di atas angka 6 menunjukkan bagian yang berulang. Karena sisa setelah pembagian dengan penyebut positif hanya mungkin $0,1,\ldots,b-1$, proses pada akhirnya mencapai nol atau mengulang sisa. Begitu sisa ulang, langkah-langkah berikutnya sama, karena prosedur tidak mempunyai pilihan baru. Jadi rasional memiliki desimal berhenti atau berulang setelah sejumlah digit awal. Ini adalah argumen dari keterbatasan jumlah sisa, tidak bergantung pada kalkulator.
+Untuk $5/12$, $50=4\cdot12+2$, kemudian $20=1\cdot12+8$, lalu $80=6\cdot12+8$. Sisa 8 muncul lagi, sehingga setelah itu digit 6 terus berulang. Kita gunakan notasi $0.41\overline6$: garis di atas angka 6 menunjukkan bagian yang berulang.
+
+Karena sisa setelah pembagian dengan penyebut positif hanya mungkin $0,1,\ldots,b-1$, proses pada akhirnya mencapai nol atau mengulang sisa. Begitu sisa ulang, langkah-langkah berikutnya sama, karena prosedur tidak mempunyai pilihan baru.
+
+Jadi rasional memiliki desimal berhenti atau berulang setelah sejumlah digit awal. Ini adalah argumen dari keterbatasan jumlah sisa, tidak bergantung pada kalkulator.
 
 Desimal berhenti dapat diuji tanpa pembagian panjang. Jika $a/b$ sudah baku, $b>0$, ia mempunyai representasi berhenti jika dan hanya jika $b=2^u5^v$ dengan $u,v$ bilangan bulat nonnegatif.
 
@@ -328,11 +334,17 @@ Contoh $15/42$ perlu diringkas dulu menjadi $5/14$. Penyebut baku memuat 7, sehi
 
 ### 6.3 Desimal berulang, kecermatan, dan pembulatan
 
-Notasi periodik menyingkat digit yang berulang; *period* berasal dari Yunani *periodos*, lintasan yang kembali, dan menyatakan pola yang berulang. Untuk $x=0.\overline{27}$, $100x=27.\overline{27}$. Maka $100x-x=27$ dan $x=27/99=3/11$. Penggeseran menghapus ekor yang identik. Langkah ini menggunakan aritmetika real; legitimasi formal representasi desimal tak hingga akan dijelaskan lagi di 2.1 dan kalkulus saat mempelajari limit. Pemaknaan sekolahnya: pola 27 yang tidak pernah berhenti merepresentasikan hasil bagi 3/11, bukan angka hasil potong dua tempat.
+Notasi periodik menyingkat digit yang berulang; *period* berasal dari Yunani *periodos*, lintasan yang kembali, dan menyatakan pola yang berulang. Untuk $x=0.\overline{27}$, $100x=27.\overline{27}$. Maka $100x-x=27$ dan $x=27/99=3/11$.
 
-Jika hanya membutuhkan tiga posisi desimal, $3/11\simeq0.273$, tidak sama persis. *Approximation* (aproksimasi) berkaitan dengan Latin *approximare*, mendekat. Untuk membulatkan ke tiga tempat, bandingkan dua kelipatan seperseribu yang mengapit bilangan. Di sini $0.272<3/11<0.273$ dan selisihnya dibandingkan dengan setengah dari 0.001. Karena $3/11=0.272727\ldots$, angka keempat 7 memberi pembulatan naik. Kita pilih aturan separuh menjauh dari nol jika tepat di tengah; untuk negatif bulatkan magnitudonya lalu pasang kembali minus. Aturan ikatan lain bisa dipakai, tetapi harus dinyatakan konsisten.
+Penggeseran menghapus ekor yang identik. Langkah ini menggunakan aritmetika real; legitimasi formal representasi desimal tak hingga akan dijelaskan lagi di 2.1 dan kalkulus saat mempelajari limit. Pemaknaan sekolahnya: pola 27 yang tidak pernah berhenti merepresentasikan hasil bagi 3/11, bukan angka hasil potong dua tempat.
 
-Memotong desimal pada tiga tempat memberi $0.272$, berbeda dari pembulatan. Jika ketelitian yang diminta hanya dua posisi, $3/11\simeq0.27$ (digit ketiga 2); jumlah tempat yang diminta menentukan skala pembulatan. Jangan mengulangi pembulatan terlalu dini di perhitungan lanjutan; simpan pecahan eksak jika memungkinkan lalu bulatkan hanya hasil akhir. Jika nilai dibulatkan pada $n$ tempat desimal ke kelipatan terdekat $10^{-n}$, galat mutlak tidak lebih dari setengah $1/10^n$. Ini dapat dilihat dari pembagian interval sama besar ke titik terdekat.
+Jika hanya membutuhkan tiga posisi desimal, $3/11\simeq0.273$, tidak sama persis. *Approximation* (aproksimasi) berkaitan dengan Latin *approximare*, mendekat. Untuk membulatkan ke tiga tempat, bandingkan dua kelipatan seperseribu yang mengapit bilangan. Di sini $0.272<3/11<0.273$ dan selisihnya dibandingkan dengan setengah dari 0.001.
+
+Karena $3/11=0.272727\ldots$, angka keempat 7 memberi pembulatan naik. Kita pilih aturan separuh menjauh dari nol jika tepat di tengah; untuk negatif bulatkan magnitudonya lalu pasang kembali minus. Aturan ikatan lain bisa dipakai, tetapi harus dinyatakan konsisten.
+
+Memotong desimal pada tiga tempat memberi $0.272$, berbeda dari pembulatan. Jika ketelitian yang diminta hanya dua posisi, $3/11\simeq0.27$ (digit ketiga 2); jumlah tempat yang diminta menentukan skala pembulatan.
+
+Jangan mengulangi pembulatan terlalu dini di perhitungan lanjutan; simpan pecahan eksak jika memungkinkan lalu bulatkan hanya hasil akhir. Jika nilai dibulatkan pada $n$ tempat desimal ke kelipatan terdekat $10^{-n}$, galat mutlak tidak lebih dari setengah $1/10^n$. Ini dapat dilihat dari pembagian interval sama besar ke titik terdekat.
 
 ### 6.4 Bentuk campuran desimal
 
@@ -380,7 +392,9 @@ Persentase yang semula 20% lalu menjadi 30% berubah 10 **poin persentase**, seda
 
 Setiap ronde suatu model mempertahankan 80% dari jumlah semula pada ronde itu. Dari 1250 unit, setelah satu ronde tersisa $1250(4/5)=1000$. Setelah dua ronde $1250(4/5)^2=800$, bukan $1250(1-2/5)=750$, karena yang hilang pada ronde kedua adalah 20% dari **1000**, bukan 20% dari 1250.
 
-Setelah $n$ ronde tersisa $1250(4/5)^n$. Dengan tiga ronde 640, empat 512. Untuk pertama kali kurang atau sama dengan separuh awal ($625$), bandingkan $640>625$ dan $512<625$; jawaban empat ronde. Karena faktor antara 0 dan 1, jumlah positif terus berkurang; untuk menemukan batas pertama kita tidak perlu menguji semua ronde yang lebih besar. Jika faktor tetap $6/5$ (naik 20% tiap ronde), jumlah meningkat; dari $100$, empat ronde menjadi $207.36$, sedangkan tiga $172.8$, maka pertama kali lebih dari dua kali lipat ialah ronde keempat.
+Setelah $n$ ronde tersisa $1250(4/5)^n$. Dengan tiga ronde 640, empat 512. Untuk pertama kali kurang atau sama dengan separuh awal ($625$), bandingkan $640>625$ dan $512<625$; jawaban empat ronde. Karena faktor antara 0 dan 1, jumlah positif terus berkurang; untuk menemukan batas pertama kita tidak perlu menguji semua ronde yang lebih besar.
+
+Jika faktor tetap $6/5$ (naik 20% tiap ronde), jumlah meningkat; dari $100$, empat ronde menjadi $207.36$, sedangkan tiga $172.8$, maka pertama kali lebih dari dua kali lipat ialah ronde keempat.
 
 **Epistemologi model:** persamaan jumlah berulang mengikuti asumsi bahwa tiap periode memiliki rasio yang sama; bukan jaminan mengenai objek nyata. Bila kuantitas berupa jumlah barang diskret, hasil perhitungan pecahan mungkin perlu interpretasi pembulatan atau asumsi model jumlah rata-rata. Jika model ukuran kontinu, misalnya ukuran cairan, bilangan pecahan tetap masuk akal.
 
@@ -394,7 +408,9 @@ Bagaimana bila persamaan yang kita hadapi adalah $x^2=2$? Tidak ada bulat positi
 
 Untuk bilangan positif, $u<v$ menyebabkan $u^2<v^2$ sebab $v^2-u^2=(v-u)(v+u)>0$. Jadi, jika ada akar positif dari 2, ia berada di antara 1 dan 2. Coba calon berjarak sepersepuluh; $1.4^2=1.96<2<2.25=1.5^2$. Persempit satu digit: $1.41^2=1.9881<2<2.0164=1.42^2$. Kemudian $1.414^2=1.999396<2<2.002225=1.415^2$. Setiap saat kita mempunyai selang yang mengapit kandidat akar.
 
-Kecermatan akar tidak sama dengan kecermatan kuadrat. Jika diminta bilangan $t$ sehingga $|t^2-2|<0.0001$, kandidat $1.414$ belum cukup karena selisih $0.000604$. $1.4142^2=1.99996164$, yang memenuhi toleransi. Dengan menyebutkan toleransi, kita tidak menyamarkan pendekatan sebagai kesetaraan. Untuk pangkat tiga positif, monotonitas juga benar karena $v^3-u^3=(v-u)(v^2+uv+u^2)>0$. Cari aproksimasi kubik dengan cara sama: $1.442^3=2.998442888<3<3.004685307=1.443^3$; untuk selisih kuadrat/kubik yang lebih kecil, tambah digit.
+Kecermatan akar tidak sama dengan kecermatan kuadrat. Jika diminta bilangan $t$ sehingga $|t^2-2|<0.0001$, kandidat $1.414$ belum cukup karena selisih $0.000604$. $1.4142^2=1.99996164$, yang memenuhi toleransi.
+
+Dengan menyebutkan toleransi, kita tidak menyamarkan pendekatan sebagai kesetaraan. Untuk pangkat tiga positif, monotonitas juga benar karena $v^3-u^3=(v-u)(v^2+uv+u^2)>0$. Cari aproksimasi kubik dengan cara sama: $1.442^3=2.998442888<3<3.004685307=1.443^3$; untuk selisih kuadrat/kubik yang lebih kecil, tambah digit.
 
 Kita belum membuktikan akar itu ada di sistem real, tetapi prosedur selang memberi deskripsi yang akan memperoleh dasar eksistensi dari sifat kelengkapan real. Banyak angka desimal berhingga mendekati suatu nilai tidak membuktikan bahwa targetnya rasional.
 
@@ -418,7 +434,9 @@ Bagaimana dengan $\sqrt3$? Jika $(m/n)^2=3$, faktorisasi prima 3 juga bertentang
 
 Bilangan **irasional** (*irrational*) adalah bilangan real yang tidak rasional; awalan *ir-* meniadakan sifat rasional. Akar kuadrat positif 2 dan 3 merupakan contoh; kita telah membuktikan bahwa tidak mungkin berbentuk hasil bagi dua bulat, sedangkan keberadaannya dalam real akan dibahas pada 2.1 dan 3.3. Bukan setiap ekspresi “akar” irasional: $\sqrt{49}=7$ rasional, dan $\sqrt{9/16}=3/4$ rasional.
 
-Bilangan real mencakup semua bilangan yang mewakili titik pada garis bilangan ideal. Kata *real* berakar pada Latin *res* (benda atau fakta), bukan berarti angka lain palsu; nama historis itu dibedakan dari bilangan kompleks yang akan muncul jauh kemudian. Kita menulis $\mathbb Z\subset\mathbb Q\subset\mathbb R$, artinya setiap bulat rasional, setiap rasional real, tetapi ada rasional bukan bulat dan real bukan rasional. Real menuntut pembahasan lebih jauh: kepastian bahwa proses pengapitan memiliki nilai dalam sistem, dan bagaimana operasi serta urutan real dibenarkan. Di bab ini kita tidak mengklaim sudah membangun seluruh teori real dari pecahan.
+Bilangan real mencakup semua bilangan yang mewakili titik pada garis bilangan ideal. Kata *real* berakar pada Latin *res* (benda atau fakta), bukan berarti angka lain palsu; nama historis itu dibedakan dari bilangan kompleks yang akan muncul jauh kemudian.
+
+Kita menulis $\mathbb Z\subset\mathbb Q\subset\mathbb R$, artinya setiap bulat rasional, setiap rasional real, tetapi ada rasional bukan bulat dan real bukan rasional. Real menuntut pembahasan lebih jauh: kepastian bahwa proses pengapitan memiliki nilai dalam sistem, dan bagaimana operasi serta urutan real dibenarkan. Di bab ini kita tidak mengklaim sudah membangun seluruh teori real dari pecahan.
 
 *Kredit: [R1 §5, hlm. 35–37, 39–41](../../REFERENCES.md#r1), pendekatan digit untuk akar, bukti irasionalitas dan latihan pangkat/akar; [H8](../../REFERENCES.md#h8), akar leksikal rasional dan aproksimasi.*
 
@@ -448,7 +466,9 @@ Dua hukum penting:
 \quad(1\le k\le n).
 ```
 
-Yang pertama dari simetri faktor penyebut; memilih $k$ objek ekuivalen dengan memilih komplemen $n-k$. Yang kedua dari memilih $k$ objek ketika ada satu objek khusus di antara $n+1$: jika tidak dipilih gunakan $\binom nk$, jika dipilih tinggal memilih $k-1$ dari $n$ sisanya. Kedua kasus tidak tumpang tindih. Secara aljabar, samakan penyebut $k!(n+1-k)!$: pembilang pertama menjadi $n!(n+1-k)$, kedua $n!k$. Jumlah $(n+1)n!=(n+1)!$. Jadi kedua interpretasi memberi hukum yang sama. Kelak kita akan menyusun bukti identitas binomial dan induksi di 14.1.
+Yang pertama dari simetri faktor penyebut; memilih $k$ objek ekuivalen dengan memilih komplemen $n-k$. Yang kedua dari memilih $k$ objek ketika ada satu objek khusus di antara $n+1$: jika tidak dipilih gunakan $\binom nk$, jika dipilih tinggal memilih $k-1$ dari $n$ sisanya.
+
+Kedua kasus tidak tumpang tindih. Secara aljabar, samakan penyebut $k!(n+1-k)!$: pembilang pertama menjadi $n!(n+1-k)$, kedua $n!k$. Jumlah $(n+1)n!=(n+1)!$. Jadi kedua interpretasi memberi hukum yang sama. Kelak kita akan menyusun bukti identitas binomial dan induksi di 14.1.
 
 *Kredit: [R1 §5, latihan bertopik faktorial dan koefisien binomial, hlm. 39–40](../../REFERENCES.md#r1); [H9](../../REFERENCES.md#h9). Latihan memilih kartu dan pembuktian kombinatorial di sini disusun sebagai pengantar tersendiri.*
 
@@ -626,6 +646,8 @@ Gerbang penguasaan: minimal 12 dari 14 benar; butir 2, 6, 7 dan 13 harus diserta
 | Akar dalam real | Keberadaan memerlukan sifat real yang dipelajari lebih lanjut |
 | Faktorial dan koefisien binomial | Produk, konvensi produk kosong, dan argumen menghitung pilihan |
 
-Bab 0.3 menutup seluruh materi aritmetika pecahan, desimal dan persen R2 §1.5–1.8. Ia juga mengajarkan sebagian besar konsep R1 §5–6. Setelah membaca seluruh kedua seksi R1 termasuk latihan, masih terdapat kewajiban cakupan yang secara sengaja akan diteruskan dalam Basic Math: kasus persamaan linear dan persamaan kuadrat sederhana dari R1 §5 hlm. 38–39 (Bab 1.3 dan 4.3), variasi model ambang penyusutan/pertumbuhan R1 §5 hlm. 41 (diperiksa lagi pada 1.3), dan identitas hasil bagi polinomial, pengurangan/penjumlahan ekspresi rasional, parametrik lingkaran serta model satuan, perjalanan, tiket, campuran pengenceran/penggantian/penguapan dan batas kapasitas pada R1 §6 hlm. 46–51 (1.3, 4.1–4.2, 6.3d dan 14.1). Karena latihan itu merupakan bagian kontrak, status lengkap R1 §5–6 pada ledger baru diberikan setelah unit terkait selesai. R2 §2.5 dan §3.6 tetap terbuka sampai review ekspresi dan sistem real selesai.
+Bab 0.3 menutup seluruh materi aritmetika pecahan, desimal dan persen R2 §1.5–1.8. Ia juga mengajarkan sebagian besar konsep R1 §5–6. Setelah membaca seluruh kedua seksi R1 termasuk latihan, masih terdapat kewajiban cakupan yang secara sengaja akan diteruskan dalam Basic Math: kasus persamaan linear dan persamaan kuadrat sederhana dari R1 §5 hlm. 38–39 (Bab 1.3 dan 4.3), variasi model ambang penyusutan/pertumbuhan R1 §5 hlm. 41 (diperiksa lagi pada 1.3), dan identitas hasil bagi polinomial, pengurangan/penjumlahan ekspresi rasional, parametrik lingkaran serta model satuan, perjalanan, tiket, campuran pengenceran/penggantian/penguapan dan batas kapasitas pada R1 §6 hlm. 46–51 (1.3, 4.1–4.2, 6.3d dan 14.1).
+
+Karena latihan itu merupakan bagian kontrak, status lengkap R1 §5–6 pada ledger baru diberikan setelah unit terkait selesai. R2 §2.5 dan §3.6 tetap terbuka sampai review ekspresi dan sistem real selesai.
 
 Kredit keseluruhan: [R1 Lang, Basic Mathematics, 1971, Bab 1 §5–6 hlm. 26–51](../../REFERENCES.md#r1), dengan batas §5 pada hlm. 26 sesudah latihan §4 dan akhir §6 hlm. 51 (hlm. 52 kosong); [R2 Ellis–Burzynski, Elementary Algebra, koleksi revisi 2009/PDF 2010, §1.5–1.8, hlm. 18–40](../../REFERENCES.md#r2); [H8 dan H9](../../REFERENCES.md) untuk terminologi. Penjelasan, data angka, derivasi tambahan, tabel dan latihan orisinal.

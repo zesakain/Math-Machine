@@ -6,7 +6,9 @@
 
 Ekspresi $3/(x-1)$ memiliki nilai untuk setiap $x\ne1$. Persamaan $3/(x-1)=2$ meminta nilai tertentu. Domain adalah kumpulan semua masukan yang membuat **kedua ruas asli** bermakna; himpunan solusi adalah bagian domain yang membuat kesetaraan benar. 
 
-**Rational equation** (persamaan rasional) ialah persamaan yang kedua ruasnya merupakan ekspresi rasional atau jumlah dari ekspresi tersebut. Nama *rational* berasal dari Latin *ratio*, berkaitan dengan perbandingan/perhitungan, bukan penilaian bahwa persamaan lebih masuk akal. **Candidate** (kandidat) adalah nilai yang diperoleh dari persamaan hasil transformasi, istilah melalui Latin *candidatus*, calon. **Extraneous** (asing/semu), dari Latin *extraneus*, dari luar. Kandidat semu adalah nilai yang bukan solusi persamaan asli, walau menjadi solusi bentuk perantara. Di sini pengalian oleh LCD tidak menciptakan solusi palsu **di dalam domain**; jika muncul, biasanya kita meninggalkan domain atau salah menghitung.
+**Rational equation** (persamaan rasional) ialah persamaan yang kedua ruasnya merupakan ekspresi rasional atau jumlah dari ekspresi tersebut. Nama *rational* berasal dari Latin *ratio*, berkaitan dengan perbandingan/perhitungan, bukan penilaian bahwa persamaan lebih masuk akal.
+
+**Candidate** (kandidat) adalah nilai yang diperoleh dari persamaan hasil transformasi, istilah melalui Latin *candidatus*, calon. **Extraneous** (asing/semu), dari Latin *extraneus*, dari luar. Kandidat semu adalah nilai yang bukan solusi persamaan asli, walau menjadi solusi bentuk perantara. Di sini pengalian oleh LCD tidak menciptakan solusi palsu **di dalam domain**; jika muncul, biasanya kita meninggalkan domain atau salah menghitung.
 
 ## 2. Empat langkah yang tidak boleh dipertukarkan
 

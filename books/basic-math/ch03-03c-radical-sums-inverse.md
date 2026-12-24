@@ -250,7 +250,9 @@ R2 §9.6 meninjau lima keterampilan yang diperlukan kembali. Contoh orisinal:
 4. $\sqrt{98u^7v^4}=7u^3v^2\sqrt{2u}$ bila $u\ge0$, tetapi domain asal juga membolehkan $u<0,v=0$; pada cabang itu nilai 0. Jika tidak ingin membatasi lebih dari asal, tulis cabang. Kasus $v=0$ membuat radikan nol, tidak berarti akar dari faktor negatif terpisah sah.
 5. Penyebut $4+\sqrt x$ perlu perlakuan cabang $x=16$, seperti §5.
 
-R1 menekankan positif, kuadrat, dan jarak. Untuk $a\ne0$, $a^2>0$ (tanda positif atau hasil kali dua negatif). Untuk $a=0$, $a^2=0$; klaim selalu positif untuk semua real salah. Dari definisi nilai mutlak berdasarkan tanda, $|-t|=|t|$, sehingga $|a-b|=|b-a|$: jarak tidak bergantung arah. Dalam persamaan $|ax+b|=c$, $c<0$ mustahil; $c=0,a\ne0$ memberi satu solusi, $c>0,a\ne0$ memberi dua solusi $x=(c-b)/a$ dan $x=(-c-b)/a$. Jika $a=0$, semua real adalah solusi bila $|b|=c$ dan kosong bila tidak.
+R1 menekankan positif, kuadrat, dan jarak. Untuk $a\ne0$, $a^2>0$ (tanda positif atau hasil kali dua negatif). Untuk $a=0$, $a^2=0$; klaim selalu positif untuk semua real salah. Dari definisi nilai mutlak berdasarkan tanda, $|-t|=|t|$, sehingga $|a-b|=|b-a|$: jarak tidak bergantung arah.
+
+Dalam persamaan $|ax+b|=c$, $c<0$ mustahil; $c=0,a\ne0$ memberi satu solusi, $c>0,a\ne0$ memberi dua solusi $x=(c-b)/a$ dan $x=(-c-b)/a$. Jika $a=0$, semua real adalah solusi bila $|b|=c$ dan kosong bila tidak.
 
 **Epistemologi:** penyederhanaan hanya mengubah bentuk berdasarkan identitas yang terbukti dan domain. Contoh numerik bukan bukti umum. Rasionalisasi adalah representasi alternatif, bukan perubahan bilangan. Saat sebuah langkah mempunyai prasyarat, pemeriksaan domain harus dibawa bersama ekspresi.
 

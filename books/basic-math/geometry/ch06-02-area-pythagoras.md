@@ -4,7 +4,9 @@
 
 ## 1. Ukuran dua dimensi
 
-Bayangkan menutup lantai dengan ubin sisi 1 cm. Satu persegi unit itu luasnya 1 cm², bukan 1 cm. Ukuran luas bersifat aditif untuk daerah yang interiornya tidak bertumpang tindih; garis batas mempunyai luas nol dalam model biasa. Ketika dua daerah berimpit melalui pemindahan kaku, luasnya sama. Kita menerima sifat pengukuran ini dan rumus luas persegi panjang, sesuai R8 dan R1. Jika ingin menurunkannya dari teori ukuran, diperlukan landasan tambahan; mengisi persegi dengan bilangan bulat atau rasional memberi intuisi, bukan pembuktian lengkap untuk panjang irasional.
+Bayangkan menutup lantai dengan ubin sisi 1 cm. Satu persegi unit itu luasnya 1 cm², bukan 1 cm. Ukuran luas bersifat aditif untuk daerah yang interiornya tidak bertumpang tindih; garis batas mempunyai luas nol dalam model biasa.
+
+Ketika dua daerah berimpit melalui pemindahan kaku, luasnya sama. Kita menerima sifat pengukuran ini dan rumus luas persegi panjang, sesuai R8 dan R1. Jika ingin menurunkannya dari teori ukuran, diperlukan landasan tambahan; mengisi persegi dengan bilangan bulat atau rasional memberi intuisi, bukan pembuktian lengkap untuk panjang irasional.
 
 | Istilah | Asal | Definisi/status |
 |---|---|---|
@@ -21,13 +23,19 @@ Bayangkan menutup lantai dengan ubin sisi 1 cm. Satu persegi unit itu luasnya 1 
 
 ### 1.1 Dari ubin ke aljabar
 
-Persegi sisi 4 mempunyai $4\cdot4=16$ unit persegi. Jika sisi $2\frac34$, bagi tiap arah menjadi 2 dan 3/4. Daerah terdiri dari 4 unit penuh, dua strip dengan luas masing-masing $2(3/4)=1.5$, serta sudut kecil luas $(3/4)^2=9/16$. Total $4+3+9/16=121/16=(11/4)^2$. Ini distributivitas polinomial yang sekarang terlihat sebagai dekomposisi bidang. Persegi panjang dengan sisi $3.5$ dan $5.25$ memberi $18.375$ unit persegi; atau $(3+1/2)(5+1/4)=15+3/4+5/2+1/8$. Untuk panjang $\sqrt5$ dan $\sqrt3$ positif, luas $\sqrt{15}$ unit persegi. Jangan mengkuadratkan satuan dua kali atau menambah sisi alih-alih mengalikan.
+Persegi sisi 4 mempunyai $4\cdot4=16$ unit persegi. Jika sisi $2\frac34$, bagi tiap arah menjadi 2 dan 3/4. Daerah terdiri dari 4 unit penuh, dua strip dengan luas masing-masing $2(3/4)=1.5$, serta sudut kecil luas $(3/4)^2=9/16$.
+
+Total $4+3+9/16=121/16=(11/4)^2$. Ini distributivitas polinomial yang sekarang terlihat sebagai dekomposisi bidang. Persegi panjang dengan sisi $3.5$ dan $5.25$ memberi $18.375$ unit persegi; atau $(3+1/2)(5+1/4)=15+3/4+5/2+1/8$.
+
+Untuk panjang $\sqrt5$ dan $\sqrt3$ positif, luas $\sqrt{15}$ unit persegi. Jangan mengkuadratkan satuan dua kali atau menambah sisi alih-alih mengalikan.
 
 Saat menyebut luas segitiga, yang diukur ialah daerah yang dibatasi tiga ruas. Ruas, sinar dan garis adalah objek 1D; bukan daerah 2D itu sendiri. Demikian pula segiempat, persegi panjang, dan persegi dapat dipakai sebagai nama batas atau daerah dalam bahasa sehari-hari; konteks menjelaskan.
 
 ## 2. Luas segitiga dengan kaki tegak lurus
 
-RT menyatakan dua segitiga kanan dengan kaki-kaki yang sama panjang memiliki luas, sudut bersesuaian dan hipotenusa sama. PD menyatakan jarak tegak lurus antara dua garis sejajar berbeda tetap di titik mana saja; karena itu sisi berhadapan persegi panjang sama panjang. Definisi alternatif R1: segiempat dengan dua pasang sisi berhadapan sejajar dan sisi berdekatan membentuk siku di dua vertex yang dimaksud. Dari PERP2, siku di vertex lainnya juga. R1 menjelaskan alasan memilih asumsi: terlalu banyak membuat deduksi menjadi kosong, terlalu sedikit membuat langkah intuitif sulit ditangani. RT/PD digunakan eksplisit, kongruensi umum dibuktikan nanti.
+RT menyatakan dua segitiga kanan dengan kaki-kaki yang sama panjang memiliki luas, sudut bersesuaian dan hipotenusa sama. PD menyatakan jarak tegak lurus antara dua garis sejajar berbeda tetap di titik mana saja; karena itu sisi berhadapan persegi panjang sama panjang.
+
+Definisi alternatif R1: segiempat dengan dua pasang sisi berhadapan sejajar dan sisi berdekatan membentuk siku di dua vertex yang dimaksud. Dari PERP2, siku di vertex lainnya juga. R1 menjelaskan alasan memilih asumsi: terlalu banyak membuat deduksi menjadi kosong, terlalu sedikit membuat langkah intuitif sulit ditangani. RT/PD digunakan eksplisit, kongruensi umum dibuktikan nanti.
 
 Buat persegi panjang dengan sisi $a,b>0$. Diagonal membaginya menjadi dua segitiga kanan. Kaki-kaki bersesuaian sama, sehingga luas kedua segitiga sama menurut RT. Luas persegi panjang $ab$, jadi masing-masing
 
@@ -47,13 +55,19 @@ Pilih alas BC panjang b, vertex A, tarik perpendicular AN pada garis BC (PERP1).
 2. N di luar, misal di sisi C: $BN=b+v, CN=v$. Segitiga ABC adalah daerah besar ABN dikurangi daerah ACN, jadi $\frac12 (b+v)h-\frac12 vh=\frac12 bh$. Bila N di sisi B, tukar label B,C. 
 3. N berimpit dengan B atau C: segitiga asal sendiri kanan, formula langsung berlaku.
    
-Kesimpulan setiap pilihan alas memberi $A=bh/2$. Tinggi selalu jarak tegak lurus ke *garis* alas, tidak selalu panjang sisi atau ruas di interior. Jika dua segitiga memiliki alas di garis yang sama dan vertex yang sama, tinggi mereka sama; rasio luas adalah rasio panjang alas. Akibatnya median dari vertex membagi luas dua sama. Jika alas dibagi oleh N menjadi 1:3, luasnya 1:3, bukan 1:9; yang satu berubah hanya alas, tinggi tetap. Untuk dua titik N dan N' pada 1/3 dan 2/3 ruas, tiga segitiga kecil yang berbagi puncak memiliki luas sama.
+Kesimpulan setiap pilihan alas memberi $A=bh/2$. Tinggi selalu jarak tegak lurus ke *garis* alas, tidak selalu panjang sisi atau ruas di interior. Jika dua segitiga memiliki alas di garis yang sama dan vertex yang sama, tinggi mereka sama; rasio luas adalah rasio panjang alas.
+
+Akibatnya median dari vertex membagi luas dua sama. Jika alas dibagi oleh N menjadi 1:3, luasnya 1:3, bukan 1:9; yang satu berubah hanya alas, tinggi tetap. Untuk dua titik N dan N' pada 1/3 dan 2/3 ruas, tiga segitiga kecil yang berbagi puncak memiliki luas sama.
 
 Contoh terbalik: luas 35 cm² dan tinggi 7 cm; $35=7b/2$ memberi $b=10$. Jika tinggi seperempat alas dan luas 32, $32=b^2/8$, $b=16,h=4$ (pilih akar positif). Jika $b=0$, bangun degenerat, bukan segitiga.
 
 ### 3.1 Bukti sudut melalui tinggi
 
-R1 meminta bukti kedua jumlah sudut, selain paralel pada 5.3. Untuk N interior BC, kedua segitiga kanan memberikan $\angle BAN+B=90$ dan $\angle NAC+C=90$. Tambah dan gunakan $\angle BAN+\angle NAC=A$, sehingga $A+B+C=180$. Jika N di luar BC di sisi C, $\angle BAN=\angle BAC+\angle CAN$ dan $\angle ACN=180-C$ (sepasang sudut lurus). Dari ABN, $\angle BAN+B=90$; dari ACN, $\angle CAN+(180-C)=90$. Substitusi menghasilkan $A+B+C=180$. Bila N di sisi B, tukar label; jika di ujung B/C gunakan teorema segitiga kanan. Ini bukti independen dari teorema transversal umum yang telah diajarkan.
+R1 meminta bukti kedua jumlah sudut, selain paralel pada 5.3. Untuk N interior BC, kedua segitiga kanan memberikan $\angle BAN+B=90$ dan $\angle NAC+C=90$. Tambah dan gunakan $\angle BAN+\angle NAC=A$, sehingga $A+B+C=180$.
+
+Jika N di luar BC di sisi C, $\angle BAN=\angle BAC+\angle CAN$ dan $\angle ACN=180-C$ (sepasang sudut lurus). Dari ABN, $\angle BAN+B=90$; dari ACN, $\angle CAN+(180-C)=90$. Substitusi menghasilkan $A+B+C=180$.
+
+Bila N di sisi B, tukar label; jika di ujung B/C gunakan teorema segitiga kanan. Ini bukti independen dari teorema transversal umum yang telah diajarkan.
 
 ### 3.2 Trapesium, jajargenjang dan diagonal
 
@@ -65,7 +79,9 @@ A_{\rm trapesium}=\frac{(b_1+b_2)h}{2}.
 
 Rata-rata dua alas dikali tinggi, bukan rata-rata seluruh sisi. Jajargenjang merupakan kasus $b_1=b_2=b$, luas $bh$. Bila satu alas 9, tinggi 4, luas 42, $b_2=2(42)/4-9=12$. Jika hasil panjang tidak positif, data mustahil untuk trapesium proper.
 
-Segiempat dengan diagonal tegak lurus panjang $d_1,d_2$: untuk cembung, bagi melalui diagonal pertama; tinggi dari dua vertex lain adalah dua bagian diagonal kedua, jumlahnya $d_2$. Maka luas $d_1d_2/2$. Untuk segiempat sederhana cekung, pilih diagonal interior sebagai alas pembagi, dan perhatikan bahwa kedua vertex lain pada sisi berbeda dari garis alas; jika memilih diagonal lain, luas dinyatakan sebagai selisih, nilai mutlak selisih tinggi adalah panjang diagonal kedua. Ini juga memberi hasil sama. Secara khusus jika titik potong jatuh di luar ruas diagonal pertama, kedua segitiga bertumpu pada garis yang sama dengan tinggi yang tepat. Jangan gunakan pada bangun bersilangan sendiri tanpa definisi luas baru.
+Segiempat dengan diagonal tegak lurus panjang $d_1,d_2$: untuk cembung, bagi melalui diagonal pertama; tinggi dari dua vertex lain adalah dua bagian diagonal kedua, jumlahnya $d_2$. Maka luas $d_1d_2/2$. Untuk segiempat sederhana cekung, pilih diagonal interior sebagai alas pembagi, dan perhatikan bahwa kedua vertex lain pada sisi berbeda dari garis alas; jika memilih diagonal lain, luas dinyatakan sebagai selisih, nilai mutlak selisih tinggi adalah panjang diagonal kedua.
+
+Ini juga memberi hasil sama. Secara khusus jika titik potong jatuh di luar ruas diagonal pertama, kedua segitiga bertumpu pada garis yang sama dengan tinggi yang tepat. Jangan gunakan pada bangun bersilangan sendiri tanpa definisi luas baru.
 
 ## 4. Luas dalam model
 
@@ -83,7 +99,11 @@ Segiempat dengan diagonal tegak lurus panjang $d_1,d_2$: untuk cembung, bagi mel
 
 ![Empat segitiga kanan di dalam persegi](assets/pythagoras-dissection.svg)
 
-Buat segitiga kanan dengan kaki $a,b>0$ dan hipotenusa $c$. Bentuk persegi besar sisi $a+b$. Pada tiap sisi tandai titik yang berjarak a dari vertex sebelumnya (bergerak mengelilingi persegi dengan orientasi tetap), sehingga bagian lain b. Hubungkan empat titik tanda. Empat daerah sudut adalah segitiga kanan dengan kaki a,b, RT menyamakan hipotenusa semuanya c dan luas semuanya ab/2. Bangun dalam mempunyai empat sisi c, tetapi belum cukup untuk menyebut persegi (jajargenjang dengan semua sisi sama belum tentu siku). Di setiap titik tanda, sudut dalam bangun bersama dua sudut lancip tetangganya membentuk garis lurus. Kedua sudut lancip itu sesuai dengan dua sudut selain siku segitiga awal oleh RT, jumlah 90. Maka sudut bangun $180-90=90$. Ulang pada keempat vertex; bangun dalam benar-benar persegi.
+Buat segitiga kanan dengan kaki $a,b>0$ dan hipotenusa $c$. Bentuk persegi besar sisi $a+b$. Pada tiap sisi tandai titik yang berjarak a dari vertex sebelumnya (bergerak mengelilingi persegi dengan orientasi tetap), sehingga bagian lain b.
+
+Hubungkan empat titik tanda. Empat daerah sudut adalah segitiga kanan dengan kaki a,b, RT menyamakan hipotenusa semuanya c dan luas semuanya ab/2. Bangun dalam mempunyai empat sisi c, tetapi belum cukup untuk menyebut persegi (jajargenjang dengan semua sisi sama belum tentu siku). Di setiap titik tanda, sudut dalam bangun bersama dua sudut lancip tetangganya membentuk garis lurus.
+
+Kedua sudut lancip itu sesuai dengan dua sudut selain siku segitiga awal oleh RT, jumlah 90. Maka sudut bangun $180-90=90$. Ulang pada keempat vertex; bangun dalam benar-benar persegi.
 
 Additivitas luas memberi persamaan:
 
@@ -99,13 +119,19 @@ a^2+b^2=c^2.
 
 Bukti hanya menggunakan RT, rumus luas dan teorema sudut kanan. Bukan dari pengukuran empat segitiga atau aturan yang diasumsikan untuk c sejak awal.
 
-**Kebalikan.** Jika segitiga dengan panjang positif a,b,c memenuhi $a^2+b^2=c^2$, bentuk satu segitiga kanan dengan kaki a,b dan hipotenusa d (konstruksi tegak lurus). Pythagoras memberi $d^2=a^2+b^2=c^2$, jadi d=c. Untuk menyimpulkan segitiga awal kanan, diperlukan kesamaan bentuk dari ketiga sisi (SSS, akan dibuktikan pada Bab kongruensi). Dengan teorema SSS, keduanya kongruen dan sudut di hadapan c siku. Tanpa SSS, relasi ini sudah cukup membangun contoh segitiga kanan tetapi belum memberikan bukti lengkap converse untuk setiap segitiga. Jangan menyembunyikan prasyarat. Sebagai pembuktian alternatif setelah rumus jarak dan koordinat: taruh C di origin, A=(a,0), B=(x,y), b²=x²+y², c²=(x−a)²+y². Maka c²=a²+b²−2ax; kesamaan memaksa x=0, jadi CA dan CB tegak lurus. Cara ini akan sah setelah Bab 6.3 tanpa SSS.
+**Kebalikan.** Jika segitiga dengan panjang positif a,b,c memenuhi $a^2+b^2=c^2$, bentuk satu segitiga kanan dengan kaki a,b dan hipotenusa d (konstruksi tegak lurus). Pythagoras memberi $d^2=a^2+b^2=c^2$, jadi d=c.
+
+Untuk menyimpulkan segitiga awal kanan, diperlukan kesamaan bentuk dari ketiga sisi (SSS, akan dibuktikan pada Bab kongruensi). Dengan teorema SSS, keduanya kongruen dan sudut di hadapan c siku. Tanpa SSS, relasi ini sudah cukup membangun contoh segitiga kanan tetapi belum memberikan bukti lengkap converse untuk setiap segitiga.
+
+Jangan menyembunyikan prasyarat. Sebagai pembuktian alternatif setelah rumus jarak dan koordinat: taruh C di origin, A=(a,0), B=(x,y), b²=x²+y², c²=(x−a)²+y². Maka c²=a²+b²−2ax; kesamaan memaksa x=0, jadi CA dan CB tegak lurus. Cara ini akan sah setelah Bab 6.3 tanpa SSS.
 
 Karena b>0, c²>a² sehingga c>a; simetris c>b. Untuk kaki degenerat nol, relasi kesamaan mungkin tetapi bukan segitiga proper. Untuk a=8,b=15, c=17. Untuk c=13,a=5, b=$\sqrt{169-25}=12$. Data c≤a tidak mungkin pada segitiga kanan nondegenerat. Jika kaki 6,7, c=$\sqrt{85}$ bukan 13. Lakukan satu pengukuran dengan kaki 7 dan 9, lalu bandingkan dengan $\sqrt{130}$; selisih alat tidak menentukan validitas bukti.
 
 ### 5.1 Diagonal bidang dan ruang
 
-Persegi sisi s memiliki diagonal $s\sqrt2$; area $s^2=d^2/2$. Persegi panjang sisi a,b memiliki diagonal $\sqrt{a^2+b^2}$. Balok sisi a,b,c positif: diagonal alas $e=\sqrt{a^2+b^2}$, lalu diagonal ruang $d=\sqrt{e^2+c^2}=\sqrt{a^2+b^2+c^2}$. Alas berada pada satu bidang, tinggi tegak lurus alas; perlu asumsi struktur balok, bukan sembarang parallelepiped. Kubus sisi s memberi $s\sqrt3$. Jika semua panjang dikali r>0, kuadrat panjang diagonal dikali $r^2$, sehingga diagonal dikali r. Untuk r<0 faktor panjang $|r|$ secara aljabar, tetapi sisi bangun tetap nonnegatif.
+Persegi sisi s memiliki diagonal $s\sqrt2$; area $s^2=d^2/2$. Persegi panjang sisi a,b memiliki diagonal $\sqrt{a^2+b^2}$. Balok sisi a,b,c positif: diagonal alas $e=\sqrt{a^2+b^2}$, lalu diagonal ruang $d=\sqrt{e^2+c^2}=\sqrt{a^2+b^2+c^2}$.
+
+Alas berada pada satu bidang, tinggi tegak lurus alas; perlu asumsi struktur balok, bukan sembarang parallelepiped. Kubus sisi s memberi $s\sqrt3$. Jika semua panjang dikali r>0, kuadrat panjang diagonal dikali $r^2$, sehingga diagonal dikali r. Untuk r<0 faktor panjang $|r|$ secara aljabar, tetapi sisi bangun tetap nonnegatif.
 
 Dua persegi: yang kecil dibentuk menyambung titik tengah empat sisi persegi besar sisi s. Masing-masing segitiga sudut mempunyai dua kaki $s/2$ dan luas $s^2/8$. Empat sudut total $s^2/2$. Daerah tengah persegi karena RT menyamakan sisi dan sudut lancip 45°, sehingga luas s²/2, rasio kecil:besar 1:2.
 
@@ -127,7 +153,13 @@ Spiral akar: mulai QA₀ panjang 1 dan buat QA₁ dari segitiga kanan berkaki QA
 
 P di luar garis L, N proyeksi perpendicular. Untuk X≠N pada L, segitiga PNX kanan sehingga $PX^2=PN^2+NX^2>PN^2$. Karena jarak positif, $PX>PN$. N unik oleh PERP1. Jika P di L, jarak minimum 0 pada P. Ini menjelaskan mengapa tinggi adalah jarak terpendek, bukan jarak ke endpoint yang tampak dekat.
 
-Untuk ruas PQ, P≠Q, mediatriks melalui titik tengah O dan tegak lurus PQ. Klaim $MP=MQ$ iff M di mediatriks. Jika M di garis sumbu dan M≠O, segitiga MOP dan MOQ kanan, kaki bersama MO dan OP=OQ; Pythagoras memberi MP²=MQ² sehingga sama. Jika M=O langsung. Sebaliknya proyeksikan M ke garis PQ pada H. Jika M di luar garis, Pythagoras memberi $MP^2=MH^2+HP^2$ dan $MQ^2=MH^2+HQ^2$ (jika H berimpit P atau Q, persamaan menjadi trivial dengan nol). Dari MP=MQ, HP=HQ. Di garis PQ, jika H di luar ruas, SEG akan memberi jarak yang lebih jauh sebesar PQ>0; kontradiksi. Jadi H di ruas dan HP=HQ, H=O. Jika M sendiri di garis PQ, kesamaan langsung memaksa M=O. Ini membuktikan kedua arah dengan cabang batas. Implikasi: bila dua mediatriks sisi segitiga nondegenerat bertemu di O, d(O,P)=d(O,Q) dan d(O,Q)=d(O,R) memberi d(O,P)=d(O,R), jadi O juga pada mediatriks ketiga. Kedua mediatriks awal pasti berpotongan: jika sejajar, tegak lurus masing-masing sisi yang tidak sejajar akan memaksa sisi sejajar lewat PERP2, bertentangan dengan nonkollinear. 
+Untuk ruas PQ, P≠Q, mediatriks melalui titik tengah O dan tegak lurus PQ. Klaim $MP=MQ$ iff M di mediatriks. Jika M di garis sumbu dan M≠O, segitiga MOP dan MOQ kanan, kaki bersama MO dan OP=OQ; Pythagoras memberi MP²=MQ² sehingga sama.
+
+Jika M=O langsung. Sebaliknya proyeksikan M ke garis PQ pada H. Jika M di luar garis, Pythagoras memberi $MP^2=MH^2+HP^2$ dan $MQ^2=MH^2+HQ^2$ (jika H berimpit P atau Q, persamaan menjadi trivial dengan nol). Dari MP=MQ, HP=HQ. Di garis PQ, jika H di luar ruas, SEG akan memberi jarak yang lebih jauh sebesar PQ>0; kontradiksi.
+
+Jadi H di ruas dan HP=HQ, H=O. Jika M sendiri di garis PQ, kesamaan langsung memaksa M=O. Ini membuktikan kedua arah dengan cabang batas. Implikasi: bila dua mediatriks sisi segitiga nondegenerat bertemu di O, d(O,P)=d(O,Q) dan d(O,Q)=d(O,R) memberi d(O,P)=d(O,R), jadi O juga pada mediatriks ketiga.
+
+Kedua mediatriks awal pasti berpotongan: jika sejajar, tegak lurus masing-masing sisi yang tidak sejajar akan memaksa sisi sejajar lewat PERP2, bertentangan dengan nonkollinear.
 
 Pada segitiga sama kaki, CA=CB, tarik CN perpendicular ke AB. Dari teorema mediatriks N titik tengah, atau kurangkan persamaan CA²=CN²+NA² dan CB²=CN²+NB², sehingga NA=NB. Sama juga untuk dua segitiga kanan dengan satu kaki dan hipotenusa yang sama: kaki sisa positif diberikan secara unik oleh akar $\sqrt{c^2-a^2}$. RT lalu memberi kesamaan sudut dan luas.
 
@@ -151,15 +183,25 @@ Untuk dua ruas sejajar berpusat pada satu garis sumbu yang sama, tempatkan pusat
 
 ## 7. Model jarak dan kecukupan data
 
-Tiang 12 m pada tanah datar, patok 5 m dari pangkal, kabel ideal lurus dari puncak: $\sqrt{12^2+5^2}=13$ m. Diagonal kawat dari puncak tiang 9 m pada sudut lapangan 12×16 m ke sudut lawan ialah $\sqrt{9^2+12^2+16^2}=\sqrt{481}$ m. Ketinggian layang-layang dengan tali lurus 25 m, jarak horizontal 7 m adalah $\sqrt{625-49}=24$ m *di atas ketinggian tangan* bila tangan dijadikan pangkal; angin dan tali melengkung melanggar model. Menara tinggi 8 m, pengamat 15 m horizontal dari pangkal pada tanah datar dengan tinggi mata diabaikan, jarak garis pandang 17 m. Lapangan persegi sisi 14 m, jarak sudut lawan $14\sqrt2$; titik pada perpanjangan salah satu sisi sejauh 6 m dari sudutnya, jarak ke vertex di sisi seberang pangkal perpanjangan dapat dihitung dari komponen horizontal 20 dan vertikal 14 (tentukan diagram!), $\sqrt{596}$. Bukan panjang lintasan berkelok.
+Tiang 12 m pada tanah datar, patok 5 m dari pangkal, kabel ideal lurus dari puncak: $\sqrt{12^2+5^2}=13$ m. Diagonal kawat dari puncak tiang 9 m pada sudut lapangan 12×16 m ke sudut lawan ialah $\sqrt{9^2+12^2+16^2}=\sqrt{481}$ m.
+
+Ketinggian layang-layang dengan tali lurus 25 m, jarak horizontal 7 m adalah $\sqrt{625-49}=24$ m *di atas ketinggian tangan* bila tangan dijadikan pangkal; angin dan tali melengkung melanggar model. Menara tinggi 8 m, pengamat 15 m horizontal dari pangkal pada tanah datar dengan tinggi mata diabaikan, jarak garis pandang 17 m.
+
+Lapangan persegi sisi 14 m, jarak sudut lawan $14\sqrt2$; titik pada perpanjangan salah satu sisi sejauh 6 m dari sudutnya, jarak ke vertex di sisi seberang pangkal perpanjangan dapat dihitung dari komponen horizontal 20 dan vertikal 14 (tentukan diagram!), $\sqrt{596}$. Bukan panjang lintasan berkelok.
 
 Bergerak Selatan 4 km, Timur 7 km, Selatan 3 km pada peta lokal bidang: perpindahan (7,−7), jarak langsung $7\sqrt2$ km, lintasan 14 km. Bila mulai di kutub utara pada idealisasi bola, perjalanan selatan mengubah jarak sepanjang meridian dari kutub, timur sepanjang paralel tidak mengubah lintang. Jarak permukaan akhir dari kutub 4+3=7 km, tidak sama chord ruang; jika permukaan bumi sesungguhnya atau arah tidak mengikuti paralel diperlukan model lain.
 
 Eksperimen koordinat: P=(−2,4), Q=(5,4), R=(−2,−1) membentuk siku di P; PQ=7, PR=5, QR=$\sqrt{74}$. Untuk A=(a,b), X=(x,y), gunakan segitiga kanan dengan kaki $|x-a|,|y-b|$ (jika salah satu nol, kasus garis). Maka $d^2=(x-a)^2+(y-b)^2$. Bab 6.3 akan membangun pengertian metrik dan generalisasi secara eksplisit.
 
-**Kecukupan data.** Gambarkan tiga persegi yang dibangun keluar pada sisi-sisi segitiga kanan, luasnya u,v,w dengan w=u+v. Jika ditanya luas daerah segitiga, $A=\sqrt{uv}/2$. Jika hanya w=25, data belum cukup: pasangan u=9,v=16 memberi luas 6; u=12,v=13 memberi luas $\sqrt{156}/2$. Jika u=9 dan w=25, v=16 dan A=6. Jika u=v dan w=32, u=v=16, A=8. Jika diketahui u+v=36 saja, tidak cukup; jika diketahui luas persegi sisi kaki u=4 dan v=9, A=3. Jika daerah yang ditanya luas persegi hipotenusa, cukup mengetahui total dua luas kaki; kebutuhan informasi bergantung sasaran. Latihan kecukupan ini sengaja baru, bukan rekonstruksi gambar R8.
+**Kecukupan data.** Gambarkan tiga persegi yang dibangun keluar pada sisi-sisi segitiga kanan, luasnya u,v,w dengan w=u+v. Jika ditanya luas daerah segitiga, $A=\sqrt{uv}/2$. Jika hanya w=25, data belum cukup: pasangan u=9,v=16 memberi luas 6; u=12,v=13 memberi luas $\sqrt{156}/2$.
 
-Untuk contoh kecukupan berbasis perpotongan persegi (keluarga latihan R8 3.2 nomor 31), buat persegi bawah berlebar $s$, sisi atasnya horizontal, titik tengahnya H. Titik U terletak sejauh $s/2$ secara vertikal di atas H; V sama jauh di bawah H. Kedua ujung sisi atas bersama U,V membentuk persegi miring dengan diagonal $s$. Di sisi kanan atas ada persegi kecil dengan sisi $s/2$. Luas segitiga dengan alas sisi atas dan puncak V adalah $s^2/4$. Lima data alternatif independen: panjang satu sisi bawah L memberi $s=L$; diagonal persegi miring D memberi $s=D$; jarak vertikal total dari dasar persegi bawah ke U J memberi $s=2J/3$; luas persegi kecil K memberi $s^2=4K$; luas bagian persegi bawah selain segitiga yang diminta E memberi $3s^2/4=E$ dan luas dicari $E/3$. Jika yang diberikan jumlah luas dua daerah yang tidak berhubungan dan tidak memiliki relasi ukuran tetap, itu belum tentu cukup. Periksa syarat konstruksi, bukan hanya nama bangun.
+Jika u=9 dan w=25, v=16 dan A=6. Jika u=v dan w=32, u=v=16, A=8. Jika diketahui u+v=36 saja, tidak cukup; jika diketahui luas persegi sisi kaki u=4 dan v=9, A=3. Jika daerah yang ditanya luas persegi hipotenusa, cukup mengetahui total dua luas kaki; kebutuhan informasi bergantung sasaran. Latihan kecukupan ini sengaja baru, bukan rekonstruksi gambar R8.
+
+Untuk contoh kecukupan berbasis perpotongan persegi (keluarga latihan R8 3.2 nomor 31), buat persegi bawah berlebar $s$, sisi atasnya horizontal, titik tengahnya H. Titik U terletak sejauh $s/2$ secara vertikal di atas H; V sama jauh di bawah H.
+
+Kedua ujung sisi atas bersama U,V membentuk persegi miring dengan diagonal $s$. Di sisi kanan atas ada persegi kecil dengan sisi $s/2$. Luas segitiga dengan alas sisi atas dan puncak V adalah $s^2/4$. Lima data alternatif independen: panjang satu sisi bawah L memberi $s=L$; diagonal persegi miring D memberi $s=D$; jarak vertikal total dari dasar persegi bawah ke U J memberi $s=2J/3$; luas persegi kecil K memberi $s^2=4K$; luas bagian persegi bawah selain segitiga yang diminta E memberi $3s^2/4=E$ dan luas dicari $E/3$.
+
+Jika yang diberikan jumlah luas dua daerah yang tidak berhubungan dan tidak memiliki relasi ukuran tetap, itu belum tentu cukup. Periksa syarat konstruksi, bukan hanya nama bangun.
 
 ## 8. Latihan
 
@@ -821,4 +863,6 @@ Sertakan satuan, asumsi siku-siku, panjang positif, dan alasan formula.
 
 ## 12. Gerbang penguasaan dan kredit
 
-Target 20/25 evaluasi, benar seluruh butir bukti dan kecukupan. Jika salah model, gambar ulang; jika salah akar, kembali ke Bab 3.3. R8 §§3.1–3.2 dan R1 §5.3 dibaca lengkap; audit silang Bab 5 melengkapi RT, PD, sudut dan transversal. Aksioma pengukuran, teorema dan model fisik dipisahkan. Bukti converse analitik dan pengembangan distance metric dilanjutkan pada Bab 6.3; kesamaan tiga sisi menyusul pada kongruensi. Materi R1 §8.2 dan R8 Bab 4 tidak ditandai selesai sebelum seluruh konsep dan latihan khususnya ditulis.
+Target 20/25 evaluasi, benar seluruh butir bukti dan kecukupan. Jika salah model, gambar ulang; jika salah akar, kembali ke Bab 3.3. R8 §§3.1–3.2 dan R1 §5.3 dibaca lengkap; audit silang Bab 5 melengkapi RT, PD, sudut dan transversal.
+
+Aksioma pengukuran, teorema dan model fisik dipisahkan. Bukti converse analitik dan pengembangan distance metric dilanjutkan pada Bab 6.3; kesamaan tiga sisi menyusul pada kongruensi. Materi R1 §8.2 dan R8 Bab 4 tidak ditandai selesai sebelum seluruh konsep dan latihan khususnya ditulis.

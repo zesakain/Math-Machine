@@ -35,7 +35,9 @@ Sebelum melangkah, pastikan Anda bisa menjawab: bila $7x^2$ dikeluarkan, dari ma
 - *Heuristik* (*heuristic*) berakar pada Yunani *heuriskein*, menemukan, melalui Latin Baru dan Jerman (H29). Artinya petunjuk untuk menemukan solusi, bukan teorema yang menjamin selalu berhasil. “Coba kelompokkan empat suku menjadi dua pasang” adalah heuristik.
 - *Koefisien*, *monomial*, *polinomial*, *faktorisasi*, *hasil bagi*, *identitas* telah dikembangkan pada Bab 1–3.2 A. Kita gunakan arti yang sama. Ungkapan “bentuk baku” berarti suku sejenis sudah digabung dan suku nol dihilangkan. 
 
-Kata terbesar dapat menyesatkan. Untuk faktor positif bilangan bulat, 6 memang lebih besar dari 3. Tetapi $6x$ dan $3x$ sebagai fungsi tidak selalu tunduk pada urutan itu: jika $x=-1$, nilainya $-6< -3$. Sifat yang kita pakai adalah *keterbagian*, bukan nilai setelah substitusi. Untuk polinomial tak nol berkoefisien bulat, GCF **monomial** kanonis dipilih dengan koefisien bulat positif. Setiap monomial bulat yang membagi semua suku juga membagi GCF tersebut. Ini tujuan lebih tepat daripada “faktornya kelihatan besar”.
+Kata terbesar dapat menyesatkan. Untuk faktor positif bilangan bulat, 6 memang lebih besar dari 3. Tetapi $6x$ dan $3x$ sebagai fungsi tidak selalu tunduk pada urutan itu: jika $x=-1$, nilainya $-6< -3$. Sifat yang kita pakai adalah *keterbagian*, bukan nilai setelah substitusi.
+
+Untuk polinomial tak nol berkoefisien bulat, GCF **monomial** kanonis dipilih dengan koefisien bulat positif. Setiap monomial bulat yang membagi semua suku juga membagi GCF tersebut. Ini tujuan lebih tepat daripada “faktornya kelihatan besar”.
 
 Perhatikan bahwa di polinomial berkoefisien real, angka nonnol berapa pun dapat keluar sebagai pengali karena sisanya masih real. Maka tidak ada koefisien real positif terbesar menurut urutan biasa. Kita sengaja menggunakan konvensi bulat bila semua koefisien bulat; untuk rasional bisa memakai metode penyebut bersama pada §4. Pangkat peubah yang boleh keluar ditentukan tetap dengan syarat bahwa sisa adalah polinomial.
 
@@ -90,11 +92,17 @@ Karena $g$ membagi setiap $c_i$ dan $m_j\le e_{ij}$, bentuk
 Q_i=(c_i/g)x_1^{e_{i1}-m_1}\cdots x_k^{e_{ik}-m_k}
 ```
 
-adalah monomial dengan koefisien bulat. Dengan perkalian, $DQ_i=t_i$. Distributivitas memberi $D\sum_i Q_i=\sum_i t_i=P$. Itu membuktikan $D$ benar-benar membagi semua suku. Sekarang anggap $E=d x_1^{n_1}\cdots x_k^{n_k}$ dengan $d\ne0$ bulat adalah faktor monomial lain yang membagi semua suku. Dari kriteria faktor monomial pada 3.2 A, $|d|$ membagi semua $|c_i|$, sehingga membagi $g$ menurut sifat FPB; $n_j\le e_{ij}$ untuk semua $i$, sehingga $n_j\le m_j$. Karenanya $E$ membagi $D$. Ini membuktikan “terbesar” dalam arti keterbagian. Sisa mempunyai FPB koefisien 1 dan minimum pangkat 0 pada setiap peubah: sebab setiap pangkat minimum dicapai setidaknya satu suku, dan pembagian dengan seluruh FPB menghilangkan pembagi numerik bersama selain 1 (dan −1).
+adalah monomial dengan koefisien bulat. Dengan perkalian, $DQ_i=t_i$. Distributivitas memberi $D\sum_i Q_i=\sum_i t_i=P$. Itu membuktikan $D$ benar-benar membagi semua suku. Sekarang anggap $E=d x_1^{n_1}\cdots x_k^{n_k}$ dengan $d\ne0$ bulat adalah faktor monomial lain yang membagi semua suku.
+
+Dari kriteria faktor monomial pada 3.2 A, $|d|$ membagi semua $|c_i|$, sehingga membagi $g$ menurut sifat FPB; $n_j\le e_{ij}$ untuk semua $i$, sehingga $n_j\le m_j$. Karenanya $E$ membagi $D$. Ini membuktikan “terbesar” dalam arti keterbagian.
+
+Sisa mempunyai FPB koefisien 1 dan minimum pangkat 0 pada setiap peubah: sebab setiap pangkat minimum dicapai setidaknya satu suku, dan pembagian dengan seluruh FPB menghilangkan pembagi numerik bersama selain 1 (dan −1).
 
 **Pangkat hilang adalah nol, bukan tidak diketahui.** Pada $14p^4q^2+21p^2+35q^3$ pangkat $p$ pada suku terakhir adalah 0 secara formal; pangkat $q$ pada suku kedua juga 0. Faktor monomial bersama hanya $7$; hasilnya $7(2p^4q^2+3p^2+5q^3)$. Memilih $7pq$ salah, meskipun $p$ dan $q$ muncul di beberapa suku.
 
-**Bentuk baku lebih dulu.** $8x^3-2x^3+12x^2=6x^3+12x^2=6x^2(x+2)$. Jika kita hanya melihat tiga suku yang tertulis, GCF-nya $2x^2$. Itu adalah faktor yang benar pada daftar awal, tetapi belum mencapai GCF suku-suku bentuk baku. Contoh ekstrem $9z^4+3z^4=12z^4$: bentuk baku adalah satu suku, dan seluruh $12z^4$ dapat dikalikan 1. Bila seluruh suku hilang, misalnya $2y-2y=0$, setiap monomial nonnol membagi nol di kelas ini, termasuk pangkat yang tak terbatas; tidak ada satu GCF monomial nonnol terbesar yang bisa dibaca seperti biasa. Laporkan polinomial nol sebagai kasus khusus.
+**Bentuk baku lebih dulu.** $8x^3-2x^3+12x^2=6x^3+12x^2=6x^2(x+2)$. Jika kita hanya melihat tiga suku yang tertulis, GCF-nya $2x^2$. Itu adalah faktor yang benar pada daftar awal, tetapi belum mencapai GCF suku-suku bentuk baku.
+
+Contoh ekstrem $9z^4+3z^4=12z^4$: bentuk baku adalah satu suku, dan seluruh $12z^4$ dapat dikalikan 1. Bila seluruh suku hilang, misalnya $2y-2y=0$, setiap monomial nonnol membagi nol di kelas ini, termasuk pangkat yang tak terbatas; tidak ada satu GCF monomial nonnol terbesar yang bisa dibaca seperti biasa. Laporkan polinomial nol sebagai kasus khusus.
 
 ## 4. Tanda, rasional, dan batas faktorisasi monomial
 
@@ -131,13 +139,17 @@ Ambil $L=36$: hasil koefisien $21,70$ mempunyai FPB 7. Pangkat terendah 2, sehin
 =\frac{7}{36}x^2(3x^2+10).
 ```
 
-Mengapa pemilihan $L$ tidak mengubah hasil ini? Untuk dua penyebut bersama $L_1,L_2$, ambil KPK $M$ keduanya. Mengalikan semua bilangan bulat dari $L_i$ dengan $M/L_i$ mengalikan FPB dengan konstanta positif itu. Membagi FPB baru dengan $M$ mengembalikan nilai $h_i/L_i$ pada kedua kasus. Jadi konvensi koefisien rasional ini konsisten. Artinya, sisa koefisien bulat saling tidak mempunyai pembagi bersama lebih besar dari 1. Bukan klaim bahwa ia adalah koefisien terbesar dari seluruh bilangan rasional.
+Mengapa pemilihan $L$ tidak mengubah hasil ini? Untuk dua penyebut bersama $L_1,L_2$, ambil KPK $M$ keduanya. Mengalikan semua bilangan bulat dari $L_i$ dengan $M/L_i$ mengalikan FPB dengan konstanta positif itu.
+
+Membagi FPB baru dengan $M$ mengembalikan nilai $h_i/L_i$ pada kedua kasus. Jadi konvensi koefisien rasional ini konsisten. Artinya, sisa koefisien bulat saling tidak mempunyai pembagi bersama lebih besar dari 1. Bukan klaim bahwa ia adalah koefisien terbesar dari seluruh bilangan rasional.
 
 ### Faktor monomial vs hasil bagi yang hanya ada sebagian domain
 
 Identitas $18t^3-12t^2=6t^2(3t-2)$ berlaku pada semua $t\in\mathbb R$, termasuk $t=0$. Namun hasil bagi numerik langsung $(18t^3-12t^2)/(6t^2)$ hanya terdefinisi bila $t\ne0$. Faktorisasi formal tidak dilarang oleh hal tersebut.
 
-Bagaimana jika kita meminta faktor $6t^3$? Pada $t\ne0$ hasil baginya $3-2/t$, tetapi bukan polinomial. Jadi $6t^3$ **bukan** faktor polinomial dari bentuk itu. Di R2 latihan review 6.150 hlm. 367, faktor yang disebut memiliki pangkat $a^3$ padahal salah satu suku memuat $a^2$. Secara visual sumber memang menyatakan itu sebagai faktor; dalam konteks polinomial klaim itu tidak valid. Hasil bagi rasional mempunyai pembatasan $a\ne0$; jangan menciptakan jawaban polinomial. Kekeliruan jenis ini menjadi latihan membedakan klaim yang perlu dibuktikan dari kalimat perintah.
+Bagaimana jika kita meminta faktor $6t^3$? Pada $t\ne0$ hasil baginya $3-2/t$, tetapi bukan polinomial. Jadi $6t^3$ **bukan** faktor polinomial dari bentuk itu. Di R2 latihan review 6.150 hlm. 367, faktor yang disebut memiliki pangkat $a^3$ padahal salah satu suku memuat $a^2$.
+
+Secara visual sumber memang menyatakan itu sebagai faktor; dalam konteks polinomial klaim itu tidak valid. Hasil bagi rasional mempunyai pembatasan $a\ne0$; jangan menciptakan jawaban polinomial. Kekeliruan jenis ini menjadi latihan membedakan klaim yang perlu dibuktikan dari kalimat perintah.
 
 Mengeluarkan GCF bukan selalu menyelesaikan faktorisasi. Misalnya $15w^3-15w=15w(w^2-1)$. Sisa tidak memiliki faktor monomial bersama, tetapi sebagai produk $(w-1)(w+1)$ masih dapat diurai. Arah pembelajaran berikutnya akan membahas produk khusus. Kitab ini tidak menggunakan “tidak menemukan monomial bersama” untuk menyimpulkan bahwa tidak ada faktor lain.
 
@@ -233,7 +245,9 @@ Tidak ada sisa yang identik setelah normalisasi monomial. Faktor konstan lain ti
 
 ## 7. Heuristik, batas metode, dan review lintas materi
 
-Sumber R2 memberikan tanda untuk mencoba pengelompokan: tidak ada faktor semua suku (selain unit), atau jumlah suku genap. Bedakan *petunjuk* dengan kondisi perlu dan cukup. Banyaknya suku genap tidak menjamin pola berulang setelah pengelompokan, seperti tabel tadi. Banyaknya suku ganjil pun tidak melarang faktorisasi: $x^2+2xy+y^2$ dapat ditulis $x^2+xy+xy+y^2=x(x+y)+y(x+y)=(x+y)^2$. Ini memakai pemisahan suku tengah terlebih dahulu, bukan memilih pasangan dari tiga suku asli.
+Sumber R2 memberikan tanda untuk mencoba pengelompokan: tidak ada faktor semua suku (selain unit), atau jumlah suku genap. Bedakan *petunjuk* dengan kondisi perlu dan cukup. Banyaknya suku genap tidak menjamin pola berulang setelah pengelompokan, seperti tabel tadi.
+
+Banyaknya suku ganjil pun tidak melarang faktorisasi: $x^2+2xy+y^2$ dapat ditulis $x^2+xy+xy+y^2=x(x+y)+y(x+y)=(x+y)^2$. Ini memakai pemisahan suku tengah terlebih dahulu, bukan memilih pasangan dari tiga suku asli.
 
 Tidak adanya faktor bersama global juga bukan syarat mutlak. Untuk $30z^2a+18za-20z^2b-12zb$,
 
@@ -264,7 +278,9 @@ Solusi interval $[-4,\infty)$; titik −4 termasuk. Notasi ilmiah juga bergantun
 
 ## 8. Latihan bertingkat
 
-Jangan membaca pembahasan sebelum mencoba. Nomor 1–38 melatih faktor monomial bersama; 39–50 kelompok berulang; 51–85 pengelompokan dengan pemasangan yang berubah-ubah, termasuk kegagalan metode; 86–97 latihan konsep dan variasi lanjut; 98–105 review kumulatif. Kerjakan 1–20 dulu, kemudian pilih beberapa dari setiap kelompok. Bila sebuah soal meminta faktor monomial terbesar, tidak perlu menguraikan sisa menjadi produk khusus; bila meminta pengelompokan, periksa sisa dua pasangan.
+Jangan membaca pembahasan sebelum mencoba. Nomor 1–38 melatih faktor monomial bersama; 39–50 kelompok berulang; 51–85 pengelompokan dengan pemasangan yang berubah-ubah, termasuk kegagalan metode; 86–97 latihan konsep dan variasi lanjut; 98–105 review kumulatif.
+
+Kerjakan 1–20 dulu, kemudian pilih beberapa dari setiap kelompok. Bila sebuah soal meminta faktor monomial terbesar, tidak perlu menguraikan sisa menjadi produk khusus; bila meminta pengelompokan, periksa sisa dua pasangan.
 
 1. Keluarkan faktor monomial bersama terbesar: $18 x + 30 y$.
 2. Keluarkan faktor monomial bersama terbesar: $35 x - 14$.
@@ -538,6 +554,10 @@ Kerjakan tanpa membuka pembahasan: 1–6 faktor monomial, 7–8 kelompok berulan
 - Pada pengelompokan empat suku, uji pemasangan, faktorkan setiap pasangan, samakan sisa, lalu verifikasi ekspansi. Jika GCF global ada, keluarkan terlebih dahulu. Kegagalan tiga pemasangan bukan bukti ketakterfaktoran.
 - Hasil bagi rasional terbatas domain tidak otomatis merupakan faktor polinomial. Model, contoh, definisi, konvensi, heuristik, bukti dan uji substitusi mempunyai peran berbeda.
 
-**Jejak sumber.** R2 §6.4: pengantar dan distribusi balik, faktor terbesar, pilihan tanda, kelompok berulang, seluruh keluarga latihan dan tiga review (termasuk koreksi klaim faktor yang tidak polinomial). R2 §6.5: dua pasang, pemilihan tanda/urutan, pemasangan alternatif, polinomial dengan dan tanpa GCF global, kegagalan metode, pangkat tinggi dan multipeubah, serta kelima jenis review. Semua cakupan ini diperiksa terhadap teks penuh kedua seksi. R2 §6.1 dan S6 tetap terbuka menunggu kelengkapan paket E6. Pendalaman konvensi rasional/real, bukti maksimalitas, kasus nol, pengelompokan jumlah suku ganjil, uji tiga pemasangan dan batas kesimpulan disusun sendiri. Seluruh soal orisinal; 429 cek eksak simbolik melalui aritmetika koefisien/eksponen dan ekspansi SymPy, 1.035 substitusi eksak untuk cek produk antara, 40 pemeriksaan formula narasi dan jawaban manual; soal konsep/domain diteliti terpisah.
+**Jejak sumber.** R2 §6.4: pengantar dan distribusi balik, faktor terbesar, pilihan tanda, kelompok berulang, seluruh keluarga latihan dan tiga review (termasuk koreksi klaim faktor yang tidak polinomial). R2 §6.5: dua pasang, pemilihan tanda/urutan, pemasangan alternatif, polinomial dengan dan tanpa GCF global, kegagalan metode, pangkat tinggi dan multipeubah, serta kelima jenis review.
+
+Semua cakupan ini diperiksa terhadap teks penuh kedua seksi. R2 §6.1 dan S6 tetap terbuka menunggu kelengkapan paket E6. Pendalaman konvensi rasional/real, bukti maksimalitas, kasus nol, pengelompokan jumlah suku ganjil, uji tiga pemasangan dan batas kesimpulan disusun sendiri.
+
+Seluruh soal orisinal; 429 cek eksak simbolik melalui aritmetika koefisien/eksponen dan ekspansi SymPy, 1.035 substitusi eksak untuk cek produk antara, 40 pemeriksaan formula narasi dan jawaban manual; soal konsep/domain diteliti terpisah.
 
 Berikutnya: Bab 3.2 C membaca R2 §6.6 secara utuh (selisih dua kuadrat, aturan faktor, trinomial kuadrat sempurna, dan batas domain koefisien), lalu §§6.7–6.8 dan E6. Bab ini belum mengklaim bahwa seluruh teknik faktorisasi selesai.

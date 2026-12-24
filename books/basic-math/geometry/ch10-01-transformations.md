@@ -35,13 +35,19 @@ Pemetaan bidang ke bidang ditulis F:R²→R². Setiap P di bidang harus mempunya
 - Aturan “beri titik mana pun dengan jarak 1 dari P” bukan pemetaan tanpa aturan pemilihan yang unik. Banyak keluaran mungkin.
 - R(x,y)=(1/x,y) hanya fungsi pada x≠0; bukan pemetaan seluruh bidang ke bidang kecuali nilai untuk x=0 ditentukan.
 
-Untuk himpunan S, citra F(S)={F(P):P∈S}. Titik tetap F(P)=P berbeda dari himpunan invarian F(S)=S. Misalnya rotasi seperempat putaran bujur sangkar tentang pusatnya mengirim sudut-sudut ke sudut lain; himpunan bujur sangkar invarian, tetapi titik sudut tidak tetap. Definisi pemetaan tidak mewajibkan semua titik kodomain tercapai (surjektif) atau citra titik berbeda berbeda (injektif); kedua kata ini akan dipelajari sistematis dalam teori fungsi. Konstan bukan injektif, identitas memenuhi kedua properti.
+Untuk himpunan S, citra F(S)={F(P):P∈S}. Titik tetap F(P)=P berbeda dari himpunan invarian F(S)=S. Misalnya rotasi seperempat putaran bujur sangkar tentang pusatnya mengirim sudut-sudut ke sudut lain; himpunan bujur sangkar invarian, tetapi titik sudut tidak tetap.
+
+Definisi pemetaan tidak mewajibkan semua titik kodomain tercapai (surjektif) atau citra titik berbeda berbeda (injektif); kedua kata ini akan dipelajari sistematis dalam teori fungsi. Konstan bukan injektif, identitas memenuhi kedua properti.
 
 Dua pemetaan F,G dengan domain dan kodomain sama disebut **sama jika dan hanya jika** F(P)=G(P) untuk setiap P. Ini kesetaraan nilai, bukan kemiripan simbol; deskripsi berlainan dapat memberi fungsi sama. Untuk menolak kesamaan cukup satu titik saksi; membuktikan kesamaan memerlukan argumen semua titik.
 
 Sumbu simetri L untuk S ialah garis sehingga R_L(S)=S. Artinya setiap titik dari S mempunyai citra refleksi di S, dan karena R_L merupakan invers sendiri, syarat itu juga memastikan cakupan tepat seluruh S. Tidak semua titik dalam S berada di L; yang harus sama ialah himpunan.
 
-Eksperimen dengan huruf harus menyebut model font: buat huruf balok tanpa serif, lebar goresan konsisten. H mempunyai sumbu vertikal dan horizontal; E horizontal bila ruas atas/bawah sama panjang, M vertikal, O ideal berbentuk elips mempunyai dua, jika lingkaran mempunyai tak terhingga. Tulisan dengan urutan simbol terbalik sama disebut palindrom; tetapi untuk pencerminan pada sumbu vertikal, urutan **dan setiap bentuk simbol** harus cocok. Contoh ideal “OTTO” simetri vertikal (O dan T sendiri simetri vertikal), “RADAR” palindrom tetapi R,D tidak simetri vertikal dalam font biasa; “TOO” huruf simetris tetapi urutan berbeda. Huruf ideal O berbentuk lingkaran memiliki sumbu melalui semua diameter, sedangkan logo font tidak harus demikian.
+Eksperimen dengan huruf harus menyebut model font: buat huruf balok tanpa serif, lebar goresan konsisten. H mempunyai sumbu vertikal dan horizontal; E horizontal bila ruas atas/bawah sama panjang, M vertikal, O ideal berbentuk elips mempunyai dua, jika lingkaran mempunyai tak terhingga.
+
+Tulisan dengan urutan simbol terbalik sama disebut palindrom; tetapi untuk pencerminan pada sumbu vertikal, urutan **dan setiap bentuk simbol** harus cocok. Contoh ideal “OTTO” simetri vertikal (O dan T sendiri simetri vertikal), “RADAR” palindrom tetapi R,D tidak simetri vertikal dalam font biasa; “TOO” huruf simetris tetapi urutan berbeda.
+
+Huruf ideal O berbentuk lingkaran memiliki sumbu melalui semua diameter, sedangkan logo font tidak harus demikian.
 
 **Simetri poligon beraturan.** Segitiga sama sisi mempunyai tiga sumbu simetri, persegi mempunyai empat, segi lima beraturan mempunyai lima, dan segi enam beraturan mempunyai enam. Secara umum, poligon beraturan dengan $n$ sisi mempunyai $n$ sumbu simetri.
 
@@ -56,7 +62,9 @@ Persegi mempunyai dua sumbu diagonal dan dua sumbu melalui titik-titik tengah si
 
 Jajargenjang miring yang bukan belah ketupat atau persegi panjang umumnya tidak memiliki sumbu refleksi. Contoh: $(0,0),(4,0),(5,2),(1,2)$. Panjang kedua jenis sisi berbeda, yaitu $4$ dan $\sqrt5$. Sumbu refleksi yang mempertahankan bangun harus sejajar atau tegak lurus terhadap sisi panjang, tetapi kedua kemungkinan gagal karena pergeseran mendatar sisi atas sebesar 1.
 
-**Eksperimen simetri.** Ambil bentuk setengah segiempat yang dibatasi titik (0,0),(2,1),(3,3),(0,4); lengkapi terhadap x=0 dengan (−2,1),(−3,3). Buat pola tinta abstrak dari dua set titik yang dipasangkan demikian. Sumber R8 menghubungkan pola simetris dengan historis inkblot psikologi; simetri adalah ciri geometri, **bukan bukti validitas diagnosis**. R8 juga mengusulkan bacaan George Gamow *One, Two, Three... Infinity* untuk pertanyaan simetri ruang; dalam bab ini kita batasi pada model terdefinisi dan tidak mengklaim membaca buku tambahan tersebut.
+**Eksperimen simetri.** Ambil bentuk setengah segiempat yang dibatasi titik (0,0),(2,1),(3,3),(0,4); lengkapi terhadap x=0 dengan (−2,1),(−3,3). Buat pola tinta abstrak dari dua set titik yang dipasangkan demikian.
+
+Sumber R8 menghubungkan pola simetris dengan historis inkblot psikologi; simetri adalah ciri geometri, **bukan bukti validitas diagnosis**. R8 juga mengusulkan bacaan George Gamow *One, Two, Three... Infinity* untuk pertanyaan simetri ruang; dalam bab ini kita batasi pada model terdefinisi dan tidak mengklaim membaca buku tambahan tersebut.
 
 ## 3. Refleksi melalui garis: konstruksi dan aljabar
 
@@ -66,7 +74,9 @@ Definisikan $P'$ sebagai titik pada $K$ di sisi berlawanan dari $H$, dengan $d(H
 
 Tuliskan $R_L(P)=P'$. Jika $P\ne P'$, garis $L$ merupakan mediatriks ruas $PP'$. Jika $P=P'$, jangan mengatakan bahwa ruas nol mempunyai mediatriks unik; yang benar adalah $P\in L$.
 
-**Konstruksi jangka-penggaris.** Gunakan konstruksi Bab 7.1 untuk garis K tegak lurus; pusat jangka H dengan radius HP; ambil perpotongan lingkaran dengan K yang bukan P. Refleksi seluruh figur dilakukan dengan memetakan setiap titik, bukan hanya titik sudut tanpa alasan. Mengapa memetakan titik sudut cukup untuk sebuah poligon? Rumus koordinat di bawah bersifat afin: citra parameter ruas adalah parameter ruas antara citra ujung. Bukti ini menutup pertanyaan klasik “mungkinkah citra ruas menjadi lengkung?”
+**Konstruksi jangka-penggaris.** Gunakan konstruksi Bab 7.1 untuk garis K tegak lurus; pusat jangka H dengan radius HP; ambil perpotongan lingkaran dengan K yang bukan P. Refleksi seluruh figur dilakukan dengan memetakan setiap titik, bukan hanya titik sudut tanpa alasan.
+
+Mengapa memetakan titik sudut cukup untuk sebuah poligon? Rumus koordinat di bawah bersifat afin: citra parameter ruas adalah parameter ruas antara citra ujung. Bukti ini menutup pertanyaan klasik “mungkinkah citra ruas menjadi lengkung?”
 
 Untuk refleksi terhadap kedua sumbu koordinat, hanya satu tanda komponen yang berubah:
 
@@ -184,7 +194,9 @@ C=(P+P')/2,\quad S_C(P)=2C-P.
 
 P=C tetap. Koordinat titik asal: S_O(x,y)=(−x,−y), di R³ semua tiga tanda berbalik. Rangkaian contoh C=(2,−1), P=(5,3): P'=(−1,−5), titik tengah (2,−1). Pemetaan ini invers sendiri; S_C(P)−S_C(Q)=−(P−Q) →jarak tetap. Satu titik tetap C; bukan setiap titik garis melalui C.
 
-Untuk persegi panjang dengan titik sudut A=(0,0),B=(6,0),C=(6,2),D=(0,2), pusat M=(3,1): S_M(A)=C, S_M(B)=D, jadi himpunan persegi panjang tetap. Refleksi melalui A sendiri: (0,0),(−6,0),(−6,−2),(0,−2), hanya titik sudut A sama lokasi. Melalui pusat luar O=(−2,1): titik sudut berubah lagi dengan 2O−P. Sisi AB menjadi CD (urutan bisa terbalik) karena parameter ruas dipertahankan; tidak perlu mengasumsikan gambar. Citra garis x=4 melalui titik asal adalah x=−4, setiap y berubah tanda.
+Untuk persegi panjang dengan titik sudut A=(0,0),B=(6,0),C=(6,2),D=(0,2), pusat M=(3,1): S_M(A)=C, S_M(B)=D, jadi himpunan persegi panjang tetap. Refleksi melalui A sendiri: (0,0),(−6,0),(−6,−2),(0,−2), hanya titik sudut A sama lokasi.
+
+Melalui pusat luar O=(−2,1): titik sudut berubah lagi dengan 2O−P. Sisi AB menjadi CD (urutan bisa terbalik) karena parameter ruas dipertahankan; tidak perlu mengasumsikan gambar. Citra garis x=4 melalui titik asal adalah x=−4, setiap y berubah tanda.
 
 Dilatasi relatif C dengan faktor r>0, D_{C,r}(P)=C+r(P−C). P'=P jika dan hanya jika (r−1)(P−C)=0; jika r=1 semua, selain itu hanya C. R1 §6.1 memakai faktor positif, Bab 8.3 telah memperluas r=0 (konstan C) dan r<0 (refleksi pusat dikombinasikan skala). Titik P=C didefinisikan langsung, karena sinar CP tidak unik. Contoh C=(1,2),P=(5,−1): r=2 memberi (9,−4), r=1/2 memberi (3,1/2), r=0 memberi C. Ukuran panjang faktor |r|; luas r². Tidak semua transformasi isometri. 
 
@@ -256,7 +268,11 @@ Rotasi $180^\circ$ berpusat di titik asal juga menghasilkan tiga titik yang sama
 
 Jika diminta korespondensi $A\mapsto A'$, $B\mapsto B'$, dan $C\mapsto C'$, rotasi tidak mencukupi untuk ketiga titik tak segaris itu. Refleksi membalik orientasi sedangkan rotasi mempertahankannya. Penjelasan orientasi dengan determinan akan dikembangkan pada bab akhir jembatan.
 
-Poligon beraturan bersisi n: pusat O, sudut putaran untuk titik sudut j→k berurutan berlawanan jarum jam ialah 360(k−j)/n modulo 360. Contoh segi delapan, titik sudut 1→4 memerlukan 135°; segi enam titik sudut 1→3 ialah 120°. Putaran sekitar titik sudut, bukan pusat, menggunakan sudut di titik sudut itu. Segi enam beraturan berjajar berlawanan arah jarum jam: ∠P1P2P3 interior=120°, dari arah P2→P1 ke P2→P3 adalah searah jarum jam 120° (−120°≡240°). Sebaliknya label searah jarum jam mengubah tanda. Radius P2P1=P2P3, sehingga rotasi ini memetakan titik sudut yang diminta. Tidak mengasumsikan pusat poligon sama dengan P2.
+Poligon beraturan bersisi n: pusat O, sudut putaran untuk titik sudut j→k berurutan berlawanan jarum jam ialah 360(k−j)/n modulo 360. Contoh segi delapan, titik sudut 1→4 memerlukan 135°; segi enam titik sudut 1→3 ialah 120°.
+
+Putaran sekitar titik sudut, bukan pusat, menggunakan sudut di titik sudut itu. Segi enam beraturan berjajar berlawanan arah jarum jam: ∠P1P2P3 interior=120°, dari arah P2→P1 ke P2→P3 adalah searah jarum jam 120° (−120°≡240°).
+
+Sebaliknya label searah jarum jam mengubah tanda. Radius P2P1=P2P3, sehingga rotasi ini memetakan titik sudut yang diminta. Tidak mengasumsikan pusat poligon sama dengan P2.
 
 ## 7. Translasi: dari vektor bebas ke aturan koordinat
 
@@ -272,15 +288,27 @@ Pada gambar, AP P'B membentuk jajargenjang bila A,B,P tidak segaris; jika segari
 
 Eksperimen untuk memahami B−A: gambar O=(0,0),A=(2,−1),B=(5,3),D=B−A=(3,4). Urutkan O,A,B,D. Selisih D−O=B−A dan B−D=A−O, jadi sisi berhadapan paralel dan sama. Jika A,B segaris dengan O, jajargenjang degenerat. Di sini AB dapat digeser ke OD tanpa mengubah vektor bebas; karena itu T_AB=T_{OD}. Ini memberikan koordinat translasi dengan asal mana pun.
 
-Dua translasi sama jika dan hanya jika B−A=D−C. Bukti: jika sama pada semua P, khusus P=O berikan kedua perpindahan sama. Jika perpindahan sama, rumus memberi keluaran sama untuk setiap P. Contoh A=(1,2),B=(4,1),C=(−2,5),D=(1,4), kedua perpindahan (3,−1) →sama. T_BA tidak sama kecuali A=B, karena v=−v jika dan hanya jika v=0. T_AB dapat sama dengan T_BC bila B titik tengah AC. Komposisi pemetaan G∘F berarti kerjakan F dulu, G kemudian. Untuk translasi, T_w∘T_v(P)=P+v+w=T_{v+w}(P), sehingga urutan dua translasi bebas dan inversnya T_{−v}. Secara umum urutan transformasi tidak boleh diasumsikan bisa dipertukarkan. Invers F^{-1}, bila ada, mengembalikan tiap keluaran ke masukan unik; syarat dan teori isometri umum berikutnya.
+Dua translasi sama jika dan hanya jika B−A=D−C. Bukti: jika sama pada semua P, khusus P=O berikan kedua perpindahan sama. Jika perpindahan sama, rumus memberi keluaran sama untuk setiap P. Contoh A=(1,2),B=(4,1),C=(−2,5),D=(1,4), kedua perpindahan (3,−1) →sama. T_BA tidak sama kecuali A=B, karena v=−v jika dan hanya jika v=0. T_AB dapat sama dengan T_BC bila B titik tengah AC.
+
+Komposisi pemetaan G∘F berarti kerjakan F dulu, G kemudian. Untuk translasi, T_w∘T_v(P)=P+v+w=T_{v+w}(P), sehingga urutan dua translasi bebas dan inversnya T_{−v}. Secara umum urutan transformasi tidak boleh diasumsikan bisa dipertukarkan.
+
+Invers F^{-1}, bila ada, mengembalikan tiap keluaran ke masukan unik; syarat dan teori isometri umum berikutnya.
 
 Bukti pelestarian jarak: T(P)−T(Q)=P+v−(Q+v)=P−Q; semua komponen beda sama. Bukti geometris: PP' dan QQ' parallellogram, panjang sama arah, sehingga PQ P'Q' yang diurutkan benar P,Q,Q',P' ialah jajargenjang; sisi PQ dan P'Q' sama. Jika segaris, gunakan ukuran koordinat satu dimensi. 
 
 Contoh gambar segitiga (1,2),(−3,5),(4,−1) ditranslasi v=(−2,3): citra (−1,5),(−5,8),(2,2). Garis x=7 menjadi x=5, garis y=−4 menjadi y=−1. Lingkaran pusat (3,1),r=4 menjadi pusat (1,4),r=4 karena jarak tetap dan transformasi invers T_{−v}. Cakram pun demikian. Titik tetap: P+v=P jika dan hanya jika v=0; translasi bukan identitas tidak memiliki titik tetap. Translasi nol semua titik tetap.
 
-Pola berulang tak terbatas, misalnya F={(x,y): y=sin(2πx/3)} memiliki simetri translasi (3,0). Tanpa trig: motif segitiga di interval [0,2] diulang untuk setiap kelipatan 4, himpunan semua salinan tetap jika ditranslasi v=(4,0). Batas pola yang berhingga **tidak** tetap di bawah translasi tak nol: titik dengan proyeksi maksimal di arah v akan berpindah keluar jika maksimum tersedia; jika bounded tapi maksimum tidak dicapai, supremum pun bergeser. Jadi gambar border berhingga hanya representasi motif tak berhingga, bukan invarian global. Dapat membuat dua pola: deretan berlian diselingi lingkaran berulang setiap 5 unit, dan gelombang zigzag berulang setiap 4 unit.
+Pola berulang tak terbatas, misalnya F={(x,y): y=sin(2πx/3)} memiliki simetri translasi (3,0). Tanpa trig: motif segitiga di interval [0,2] diulang untuk setiap kelipatan 4, himpunan semua salinan tetap jika ditranslasi v=(4,0).
 
-Simetri hukum fisika dibandingkan objek: R8 hlm. 351–352 merujuk Feynman, *The Character of Physical Law*, Bab 4, dan mengilustrasikan simetri translasi ruang/waktu serta rotasi. Inti konsep: jika model gaya dua objek hanya bergantung pada beda posisi, menggeser **keduanya dan semua kondisi relevan** dengan vektor sama tidak mengubah jarak dan persamaan model. Mengubah satu objek saja bukan transformasi konfigurasi lengkap. Rotasi harus mencakup lingkungan relevan, seperti arah gravitasi dalam model ayunan. Simetri hukum merupakan klaim tentang model/dunia yang diuji secara empiris, bukan akibat otomatis setiap figur tampak simetris. Kutipan buku tidak direproduksi, pembahasan ini adalah derivasi dari persamaan geometri dan interpretasi yang dibatasi model.
+Batas pola yang berhingga **tidak** tetap di bawah translasi tak nol: titik dengan proyeksi maksimal di arah v akan berpindah keluar jika maksimum tersedia; jika bounded tapi maksimum tidak dicapai, supremum pun bergeser.
+
+Jadi gambar border berhingga hanya representasi motif tak berhingga, bukan invarian global. Dapat membuat dua pola: deretan berlian diselingi lingkaran berulang setiap 5 unit, dan gelombang zigzag berulang setiap 4 unit.
+
+Simetri hukum fisika dibandingkan objek: R8 hlm. 351–352 merujuk Feynman, *The Character of Physical Law*, Bab 4, dan mengilustrasikan simetri translasi ruang/waktu serta rotasi. Inti konsep: jika model gaya dua objek hanya bergantung pada beda posisi, menggeser **keduanya dan semua kondisi relevan** dengan vektor sama tidak mengubah jarak dan persamaan model.
+
+Mengubah satu objek saja bukan transformasi konfigurasi lengkap. Rotasi harus mencakup lingkungan relevan, seperti arah gravitasi dalam model ayunan. Simetri hukum merupakan klaim tentang model/dunia yang diuji secara empiris, bukan akibat otomatis setiap figur tampak simetris.
+
+Kutipan buku tidak direproduksi, pembahasan ini adalah derivasi dari persamaan geometri dan interpretasi yang dibatasi model.
 
 ## 8. Rangkuman titik tetap dan latihan gabungan
 
@@ -298,7 +326,9 @@ Simetri hukum fisika dibandingkan objek: R8 hlm. 351–352 merujuk Feynman, *The
 | D_{C,1} | seluruh bidang |
 | Proyeksi ke L | persis L |
 
-Tiga pemetaan orisinal: F(x,y)=(x+1,y), tidak tetap; G(x,y)=(x²,y), titik tetap x²=x ⇒ x∈{0,1}, yaitu dua garis; H(x,y)=(x,2y+1), titik tetap y=−1. Ketiganya memetakan setiap titik secara tunggal. G bukan injektif, misal x=±2 bercitra x'=4. Uji bersama segitiga P=(0,0),Q=(2,1),R=(−1,2): citra F=(1,0),(3,1),(0,2); G=(0,0),(4,1),(1,2); H=(0,1),(2,3),(−1,5). Ingat bahwa untuk G, menghubungkan tiga citra sudut dengan garis tidak otomatis memberi citra seluruh sisi, karena G non-afin (x²); misalnya titik tengah PR berubah menjadi titik yang bukan titik tengah citra P,R. Itu bukan kesalahan fungsi, hanya tidak memelihara parameter ruas.
+Tiga pemetaan orisinal: F(x,y)=(x+1,y), tidak tetap; G(x,y)=(x²,y), titik tetap x²=x ⇒ x∈{0,1}, yaitu dua garis; H(x,y)=(x,2y+1), titik tetap y=−1. Ketiganya memetakan setiap titik secara tunggal. G bukan injektif, misal x=±2 bercitra x'=4.
+
+Uji bersama segitiga P=(0,0),Q=(2,1),R=(−1,2): citra F=(1,0),(3,1),(0,2); G=(0,0),(4,1),(1,2); H=(0,1),(2,3),(−1,5). Ingat bahwa untuk G, menghubungkan tiga citra sudut dengan garis tidak otomatis memberi citra seluruh sisi, karena G non-afin (x²); misalnya titik tengah PR berubah menjadi titik yang bukan titik tengah citra P,R. Itu bukan kesalahan fungsi, hanya tidak memelihara parameter ruas.
 
 Latihan campuran representatif: A=(2,3),B=(7,3); A'=R_x(A)=(2,−3); B'=T_AB(B)=(12,3); B''=G_{B,90}(B')=(7,8). d(A',B'')=√(5²+11²)=√146. Luas segitiga AB''B' dari determinan (B''−A)=(5,5), (B'−A)=(10,0): |−50|/2=25. Sudut di B'' antara A−B''=(−5,−5) dan B'−B''=(5,−5): dot=−25+25=0, jadi 90°. Ini memperlihatkan bagaimana transformasi memberi titik, sementara jarak, luas dan sudut diuji dengan alat bab sebelumnya.
 
@@ -666,4 +696,6 @@ Sasaran 20/25. Untuk soal bukti, jawaban akhir tidak cukup: tulis definisi, alas
 24. Beda P−Q = W_parallel+W_normal; refleksi membalik W_normal, norma kuadrat jumlah dua kuadrat sama.
 25. F(x,y)=(x,y²), fixed y²=y⇔y=0 atau 1. Keluaran tepat satu tiap masukan, misalnya F(2,−3)=(2,9).
 
-**Audit:** R8 Bab 11 dan R1 Bab 6 §1 dibaca lengkap. Pemetaan dan kesamaan, semua transformasi, himpunan titik tetap dan refleksi konstruksi, model jarak minimum satu/dua garis, eksperimen simetri dan translasi, sudut modulo, citra figur, hingga keluarga tambahan termasuk urutan transformasi, jarak, luas dan sudut. Semua soal orisinal; kesalahan konvensi seperti sudut tak berorientasi vs putaran >180°, pola terbatas vs periodik, dan kondisi minimum dua batas dijelaskan. Bab berikutnya membuktikan karakterisasi umum isometri dan dasar formal kongruensi.
+**Audit:** R8 Bab 11 dan R1 Bab 6 §1 dibaca lengkap. Pemetaan dan kesamaan, semua transformasi, himpunan titik tetap dan refleksi konstruksi, model jarak minimum satu/dua garis, eksperimen simetri dan translasi, sudut modulo, citra figur, hingga keluarga tambahan termasuk urutan transformasi, jarak, luas dan sudut.
+
+Semua soal orisinal; kesalahan konvensi seperti sudut tak berorientasi vs putaran >180°, pola terbatas vs periodik, dan kondisi minimum dua batas dijelaskan. Bab berikutnya membuktikan karakterisasi umum isometri dan dasar formal kongruensi.

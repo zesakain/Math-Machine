@@ -6,7 +6,9 @@ Prasyarat: [Bab 1.1](ch01-01-language.md) tentang bahasa aljabar, [Bab 1.3 A](ch
 
 Kita kembali ke beberapa konsep awal dengan soal yang lebih kaya; kita belum memasuki faktorisasi lengkap atau kalkulus.
 
-**Sumber utama:** R2, Wade Ellis dan Denny Burzynski, *Elementary Algebra*, revisi koleksi 2009/PDF 2010, §4.2 hlm. 198–206 (sebelum §4.3) dan §4.3 hlm. 206–214 (sebelum §4.4). Seluruh teks, latihan dan review diperiksa; halaman cetak 202, 204–206, 210–214 diperiksa visual. Jawaban sumber hlm. 259–262 diperiksa sebagai rujukan batas konvensi; tidak berarti paket penguasaan E4 sudah selesai. Contoh, perhitungan, keterampilan dan soal di sini dikembangkan sendiri, bukan terjemahan kumpulan soal. [Register rujukan](../../REFERENCES.md).
+**Sumber utama:** R2, Wade Ellis dan Denny Burzynski, *Elementary Algebra*, revisi koleksi 2009/PDF 2010, §4.2 hlm. 198–206 (sebelum §4.3) dan §4.3 hlm. 206–214 (sebelum §4.4). Seluruh teks, latihan dan review diperiksa; halaman cetak 202, 204–206, 210–214 diperiksa visual.
+
+Jawaban sumber hlm. 259–262 diperiksa sebagai rujukan batas konvensi; tidak berarti paket penguasaan E4 sudah selesai. Contoh, perhitungan, keterampilan dan soal di sini dikembangkan sendiri, bukan terjemahan kumpulan soal. [Register rujukan](../../REFERENCES.md).
 
 ## 1. Membaca struktur: operasi yang terluar
 
@@ -134,7 +136,11 @@ Untuk keperluan aritmetika sekolah kita mencari koefisien rasional sederhana yan
 
 ### Apa arti “tidak ada faktor bersama”?
 
-$4p^2+7q$ tidak mempunyai faktor monomial bersama nontrivial di antara $p,q$ dan bilangan bulat lebih dari 1, sebab tidak ada peubah yang hadir pada semua suku dan $\gcd(4,7)=1$. Faktor $1$ selalu ada (serta $-1$). Bila $q=0$ terjadi pembatalan sebagai nilai, tetapi hal itu bukan bukti bahwa $p$ membagi suku $7q$ sebagai polinomial dua peubah. Kita harus menentukan apakah tugas membandingkan bentuk formal atau mengevaluasi pada nilai tertentu. Untuk polinomial real, konstanta tak nol disebut faktor yang dapat dibalik; pada bab faktorisasi pembahasan “faktor nontrivial” merujuk faktor yang bukan sekadar konstanta yang dapat dibalik.
+$4p^2+7q$ tidak mempunyai faktor monomial bersama nontrivial di antara $p,q$ dan bilangan bulat lebih dari 1, sebab tidak ada peubah yang hadir pada semua suku dan $\gcd(4,7)=1$. Faktor $1$ selalu ada (serta $-1$).
+
+Bila $q=0$ terjadi pembatalan sebagai nilai, tetapi hal itu bukan bukti bahwa $p$ membagi suku $7q$ sebagai polinomial dua peubah. Kita harus menentukan apakah tugas membandingkan bentuk formal atau mengevaluasi pada nilai tertentu.
+
+Untuk polinomial real, konstanta tak nol disebut faktor yang dapat dibalik; pada bab faktorisasi pembahasan “faktor nontrivial” merujuk faktor yang bukan sekadar konstanta yang dapat dibalik.
 
 Kredit: R2 §4.2.8–4.2.10 hlm. 200–201, latihan hlm. 204–205; konteks FPB polinomial, pembalikan tanda, koefisien rasional dan domain dibuat lebih eksplisit di naskah ini.
 
@@ -187,7 +193,9 @@ Bila $G$ bukan faktor dalam kelas yang diminta, misalkan $T=x+1$ dan $G=x$ dalam
 
 **Epistemologi:** koefisien relatif adalah definisi struktur. Kesamaan $T=FG$ harus dapat diperiksa dengan perkalian, bukan dengan “banyak benda” bila $F$ negatif atau pecahan. Untuk contoh $T=12x$ pada $x=0$, semua $F$ mungkin memenuhi persamaan nilai $0=F\cdot0$; tetapi sebagai identitas polinomial $T=12G$ dengan $G=x$, satu koefisien formal tetap 12. Bab 3.2 akan membahas arti pembagian formal lebih lanjut.
 
-Kredit: R2 §4.2.11–4.2.16 hlm. 201–206 (koefisien bilangan, kelompok faktor, bilangan itu sendiri, perbedaan dari indeks, tanda dan faktor berpangkat); perluasan koefisien relatif polinomial, nol, dan domain orisinal. Pada hlm. 202 contoh 4.25 terjadi pertukaran huruf pada kalimat penjelas, sehingga kita jaga huruf yang sama ketika memeriksa hasil kali; pada kunci hlm. 260 contoh label 4.35 juga terdapat ketidakcocokan huruf. Pembuktian aljabar, bukan kunci cetak, menentukan kebenaran.
+Kredit: R2 §4.2.11–4.2.16 hlm. 201–206 (koefisien bilangan, kelompok faktor, bilangan itu sendiri, perbedaan dari indeks, tanda dan faktor berpangkat); perluasan koefisien relatif polinomial, nol, dan domain orisinal.
+
+Pada hlm. 202 contoh 4.25 terjadi pertukaran huruf pada kalimat penjelas, sehingga kita jaga huruf yang sama ketika memeriksa hasil kali; pada kunci hlm. 260 contoh label 4.35 juga terdapat ketidakcocokan huruf. Pembuktian aljabar, bukan kunci cetak, menentukan kebenaran.
 
 ## 4. Persamaan dan rumus: menerjemahkan sebelum mengevaluasi
 
@@ -195,7 +203,11 @@ Persamaan memiliki ruas kiri, tanda kesamaan, dan ruas kanan. Pada $3h=2k+7$, pe
 
 Bila salah satu nilai diketahui, kita boleh mencari nilai yang lain menggunakan operasi ekuivalen yang telah dipelajari. $3h=2k+7$ sendiri tidak menetapkan satu pasangan tertentu tanpa kondisi tambahan.
 
-**Rumus** (*formula*) berasal dari Latin *formula*, bentuk kecil dari *forma* (H27). Dalam matematika terapan, rumus adalah persamaan yang dipakai untuk menghubungkan besaran atau menghitung suatu nilai di bawah asumsi tertentu. Misalnya $Y=7X-5$ menghubungkan $Y$ dengan $X$ dalam model yang dipilih. Persamaan $X^2=16$ juga persamaan tetapi tidak berupa petunjuk deterministik untuk satu nilai real $X$. Rumus bisa memuat ruas kiri berpangkat, misalnya $U^2=3V^3+2W$. Ingat target: bila diminta $U^2$, hitung ruas kanan; jika diminta $U$ secara real, barulah periksa akar dan tanda. Tidak boleh mengambil satu akar positif tanpa dasar domain.
+**Rumus** (*formula*) berasal dari Latin *formula*, bentuk kecil dari *forma* (H27). Dalam matematika terapan, rumus adalah persamaan yang dipakai untuk menghubungkan besaran atau menghitung suatu nilai di bawah asumsi tertentu.
+
+Misalnya $Y=7X-5$ menghubungkan $Y$ dengan $X$ dalam model yang dipilih. Persamaan $X^2=16$ juga persamaan tetapi tidak berupa petunjuk deterministik untuk satu nilai real $X$. Rumus bisa memuat ruas kiri berpangkat, misalnya $U^2=3V^3+2W$.
+
+Ingat target: bila diminta $U^2$, hitung ruas kanan; jika diminta $U$ secara real, barulah periksa akar dan tanda. Tidak boleh mengambil satu akar positif tanpa dasar domain.
 
 **Evaluasi numerik** (*numerical evaluation*) telah diperkenalkan pada Bab 1.1 dan 2.1 C; mengganti setiap peubah dengan nilai yang diberikan dan menghitung ekspresi tersebut. Ia berbeda dari menyelesaikan persamaan untuk peubah yang belum diketahui, serta berbeda dari penyederhanaan formal. Misalnya $P=3q^3-2q^2+q-4$, $q=-2$:
 
@@ -371,7 +383,9 @@ C&=60+\frac{8(36)}{180}-\frac{32(1296)}{5(216000)}\\
 \end{aligned}
 ```
 
-Ini nilai formula pendekatan yang diberikan, bukan panjang sebuah jembatan nyata yang dijamin tepat. $d=0$ tidak diperbolehkan. Bila $s=0$ model kembali $C=d$; dimensi dapat digunakan sebagai pengecekan kesalahan. Tidak boleh memakai $5d$ sebagai penyebut suku terakhir, karena pangkat tiga bukan pengali 3. **Epistemologi:** hasil perhitungan dari masukan dan formula yang diasumsikan adalah deduktif; status formula sebagai deskripsi kondisi fisik berbeda, memerlukan penurunan/fakta dan validasi. Pembaca tidak boleh memperoleh keputusan rekayasa hanya dari latihan ini.
+Ini nilai formula pendekatan yang diberikan, bukan panjang sebuah jembatan nyata yang dijamin tepat. $d=0$ tidak diperbolehkan. Bila $s=0$ model kembali $C=d$; dimensi dapat digunakan sebagai pengecekan kesalahan.
+
+Tidak boleh memakai $5d$ sebagai penyebut suku terakhir, karena pangkat tiga bukan pengali 3. **Epistemologi:** hasil perhitungan dari masukan dan formula yang diasumsikan adalah deduktif; status formula sebagai deskripsi kondisi fisik berbeda, memerlukan penurunan/fakta dan validasi. Pembaca tidak boleh memperoleh keputusan rekayasa hanya dari latihan ini.
 
 Kredit: R2 §4.3.6 hlm. 212–214 mencakup formula kuadrat waktu, rasio, volume, model linear berjangkauan, penyimpangan bentuk polinomial dan panjang kurva rasional; konteks model, domain, contoh dan peringatan interpretasi di sini dibuat orisinal.
 

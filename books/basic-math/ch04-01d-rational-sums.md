@@ -209,7 +209,9 @@ Tarik satu garis lurus melalui keempat titik, bukan menghubungkan sebagai tangga
 - Produk: $\frac{x^2-6x+8}{x^2+7x+12}\cdot\frac{x^2+5x+6}{x^2-6x+8}=\frac{(x+2)(x+3)}{(x+3)(x+4)}=\frac{x+2}{x+4}$, domain $x\ne2,4,-3,-4$.
 - Target numerator: $(x+4)/(x-3)=N/(x^2-5x+6)$, denominator target $(x-3)(x-2)$, maka $N=(x+4)(x-2)$ pada $x\ne3,2$.
 
-Contoh 8.84 hlm. 582 menuliskan tanda konstanta berbeda pada satu langkah kurung numerator terakhir; gunakan tanda dari soal asli. Contoh 8.86 hlm. 584 mencetak denominator akhir $(b-3)(b-2)$ yang tidak konsisten dengan LCD $(b-3)(b+2)$; bentuk yang benar mempertahankan LCD. Contoh 8.87 di halaman sama menyebut LCD tanpa koefisien 4, tetapi perhitungan integer memakainya; konvensi koefisien perlu jelas. Soal 8.390–392 diperiksa visual untuk cakupan denominator dan tanda. Seperti bab sebelumnya, setiap kesetaraan di sini berlaku pada domain irisan asal, bukan klaim bahwa ekspresi yang berbeda mempunyai domain sama secara otomatis.
+Contoh 8.84 hlm. 582 menuliskan tanda konstanta berbeda pada satu langkah kurung numerator terakhir; gunakan tanda dari soal asli. Contoh 8.86 hlm. 584 mencetak denominator akhir $(b-3)(b-2)$ yang tidak konsisten dengan LCD $(b-3)(b+2)$; bentuk yang benar mempertahankan LCD.
+
+Contoh 8.87 di halaman sama menyebut LCD tanpa koefisien 4, tetapi perhitungan integer memakainya; konvensi koefisien perlu jelas. Soal 8.390–392 diperiksa visual untuk cakupan denominator dan tanda. Seperti bab sebelumnya, setiap kesetaraan di sini berlaku pada domain irisan asal, bukan klaim bahwa ekspresi yang berbeda mempunyai domain sama secara otomatis.
 
 ## 8. Latihan bertingkat (128 soal)
 

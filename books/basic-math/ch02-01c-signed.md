@@ -1,6 +1,8 @@
 # Bab 2.1 C — Empat operasi bilangan bertanda dan penerapannya
 
-Pada Bab 2.1 A kita memahami bahwa tanda menunjukkan arah terhadap nol, dan nilai mutlak menunjukkan jarak tanpa arah. Pada Bab 2.1 B kita membuktikan hukum operasi real, termasuk bahwa negatif dikali negatif menghasilkan positif dan mengapa invers perkalian harus mempunyai tanda yang sama dengan bilangan asal. Sekarang kita melatih keterampilan operasional: menggunakan hasil tersebut secara teratur dalam hitungan baru, memilih bentuk yang mudah dievaluasi, dan menafsirkan tanda pada model nyata.
+Pada Bab 2.1 A kita memahami bahwa tanda menunjukkan arah terhadap nol, dan nilai mutlak menunjukkan jarak tanpa arah. Pada Bab 2.1 B kita membuktikan hukum operasi real, termasuk bahwa negatif dikali negatif menghasilkan positif dan mengapa invers perkalian harus mempunyai tanda yang sama dengan bilangan asal.
+
+Sekarang kita melatih keterampilan operasional: menggunakan hasil tersebut secara teratur dalam hitungan baru, memilih bentuk yang mudah dievaluasi, dan menafsirkan tanda pada model nyata.
 
 Jika membaca $-3-(-8)$ masih terasa memusingkan, tidak masalah. Kita akan berhenti pada setiap perubahan yang penting. Tujuannya bukan menghitung cepat sebelum tahu alasannya, melainkan tahu persis apa yang kau hitung sehingga kecepatan akan datang bersama latihan.
 
@@ -20,7 +22,9 @@ Jika membaca $-3-(-8)$ masih terasa memusingkan, tidak masalah. Kita akan berhen
 | Pembagian (division) | Latin *dividere*, memisahkan | Membalik perkalian dengan faktor pembagi bukan nol. |
 | Evaluasi (evaluation) | Melalui Prancis *évaluation*, menilai | Menentukan nilai suatu ekspresi dengan masukan dan aturan yang telah ditentukan. |
 
-Kata-kata itu membantu mengingat, tetapi tidak menggantikan definisi. Penjumlahan bilangan bertanda tidak selalu memperbesar nilai, pengurangan bilangan negatif tidak selalu memperkecil nilai, perkalian real bukan selalu berulang dalam jumlah bulat, dan hasil bagi tidak berarti bahwa segala bilangan dapat dibagi dengan 0. Misalnya $5+(-7)=-2<5$, $5-(-7)=12>5$, $(1/2)3=1.5$ bukan tiga diulang setengah kali dalam makna hitungan benda, dan $3/0$ tidak memiliki makna sebagai hasil bagi real.
+Kata-kata itu membantu mengingat, tetapi tidak menggantikan definisi. Penjumlahan bilangan bertanda tidak selalu memperbesar nilai, pengurangan bilangan negatif tidak selalu memperkecil nilai, perkalian real bukan selalu berulang dalam jumlah bulat, dan hasil bagi tidak berarti bahwa segala bilangan dapat dibagi dengan 0.
+
+Misalnya $5+(-7)=-2<5$, $5-(-7)=12>5$, $(1/2)3=1.5$ bukan tiga diulang setengah kali dalam makna hitungan benda, dan $3/0$ tidak memiliki makna sebagai hasil bagi real.
 
 Sebelum menghitung, tanyakan:
 
@@ -140,7 +144,9 @@ Misalnya hitung $-286+139$. Dengan kalkulator yang mempunyai tombol $\pm$:
 | Masukkan 139 | 139 |
 | Tombol sama dengan | -147 |
 
-Cek dengan tangan: magnitudo 286 lebih besar, $286-139=147$, tanda negatif. Untuk kalkulator berbasis ekspresi masukkan $(-286)+139$. Cek terlebih dahulu bahwa tombol minus unary, tombol kurang dan tanda kurung dibaca benar. Jika kalkulator membulatkan desimal, hasil dapat berbeda sedikit dari nilai eksak; pada soal yang meminta pecahan tepat, simpan bentuk pecahan. Jangan menerima angka dari layar jika kontrol sederhana menghasilkan tanda atau jumlah digit yang tidak masuk akal.
+Cek dengan tangan: magnitudo 286 lebih besar, $286-139=147$, tanda negatif. Untuk kalkulator berbasis ekspresi masukkan $(-286)+139$. Cek terlebih dahulu bahwa tombol minus unary, tombol kurang dan tanda kurung dibaca benar.
+
+Jika kalkulator membulatkan desimal, hasil dapat berbeda sedikit dari nilai eksak; pada soal yang meminta pecahan tepat, simpan bentuk pecahan. Jangan menerima angka dari layar jika kontrol sederhana menghasilkan tanda atau jumlah digit yang tidak masuk akal.
 
 ## 4. Pengurangan bukan aturan tabel penjumlahan baru
 
@@ -224,7 +230,9 @@ Prosedur perkalian dua real:
 
 Contoh $\left(-\frac{3}{7}\right)\left(-\frac{14}{9}\right)$: dua negatif, hasil positif. Magnitudo $(3\cdot14)/(7\cdot9)$; sederhanakan faktor 14 dan 7, 3 dan 9, memberi $2/3$. Jadi $2/3$. Contoh $(-1.25)(0.4)$: magnitudo $1.25(4/10)=0.5$, tanda negatif, $-0.5$. Faktor desimal eksak karena desimal berhenti merepresentasikan rasional.
 
-Untuk lebih banyak faktor nonnol, kumpulkan faktor negatif berpasangan memakai komutativitas dan asosiativitas. Setiap pasangan memberi tanda positif. Jika jumlah faktor negatif genap, tidak ada sisa tanda negatif, hasil positif; jika ganjil, tersisa satu tanda negatif, hasil negatif. Lebih tepat: yang dihitung adalah **jumlah faktor yang bertanda negatif**, bukan jumlah seluruh faktor. Misal $(-2)(3)(-5)(-1)$ memiliki tiga faktor negatif, hasil $-30$. $(-2)(-5)(3)$ mempunyai dua negatif, hasil 30. Jika terdapat nol, hasil nol, sehingga genap/ganjil tidak menentukan tanda positif atau negatif.
+Untuk lebih banyak faktor nonnol, kumpulkan faktor negatif berpasangan memakai komutativitas dan asosiativitas. Setiap pasangan memberi tanda positif. Jika jumlah faktor negatif genap, tidak ada sisa tanda negatif, hasil positif; jika ganjil, tersisa satu tanda negatif, hasil negatif.
+
+Lebih tepat: yang dihitung adalah **jumlah faktor yang bertanda negatif**, bukan jumlah seluruh faktor. Misal $(-2)(3)(-5)(-1)$ memiliki tiga faktor negatif, hasil $-30$. $(-2)(-5)(3)$ mempunyai dua negatif, hasil 30. Jika terdapat nol, hasil nol, sehingga genap/ganjil tidak menentukan tanda positif atau negatif.
 
 ### Pembagian: cari bilangan yang memulihkan pembilang
 
@@ -333,7 +341,9 @@ Jika $n=-2$, $Q=\frac{(-2)(-4)(-6)}{-6}=8$. Alternatif batalkan faktor $n$ karen
 
 ### Kenaikan suhu, penurunan suhu, dan selisih suhu
 
-Temperatur (*temperature*, Latin *temperatura*, berkait dengan penyesuaian atau keseimbangan) adalah besaran fisik dengan skala yang ditentukan. Kita memakai derajat Celsius untuk seluruh contoh suhu dalam subbagian ini. Nol adalah acuan skala; nilai negatif pada skala ini tidak berarti temperatur mutlak negatif. Perubahan suhu didefinisikan sebagai $\Delta T=T_{\rm akhir}-T_{\rm awal}$; lambang $\Delta$ (delta, huruf Yunani) digunakan di sini untuk perubahan. Tanda $\Delta T$ memberi arah perubahan, bukan suhu akhir.
+Temperatur (*temperature*, Latin *temperatura*, berkait dengan penyesuaian atau keseimbangan) adalah besaran fisik dengan skala yang ditentukan. Kita memakai derajat Celsius untuk seluruh contoh suhu dalam subbagian ini.
+
+Nol adalah acuan skala; nilai negatif pada skala ini tidak berarti temperatur mutlak negatif. Perubahan suhu didefinisikan sebagai $\Delta T=T_{\rm akhir}-T_{\rm awal}$; lambang $\Delta$ (delta, huruf Yunani) digunakan di sini untuk perubahan. Tanda $\Delta T$ memberi arah perubahan, bukan suhu akhir.
 
 Suhu pagi $-9^\circ$C naik $14^\circ$C. Suhu akhir $-9+14=5^\circ$C. "Naik" menunjuk perubahan positif, bukan perintah membuat angka akhir positif secara paksa. Jika hanya naik $4^\circ$C, akhirnya masih $-5^\circ$C.
 
@@ -351,11 +361,19 @@ Misalkan saldo awal dalam unit uang sederhana adalah 62.50. Ada setoran 80.00 da
 
 Sekarang asumsikan sistem pencatatan gagal mencatat setoran 80.00 tetapi berhasil mencatat pengeluaran. Saldo yang ditampilkan $62.50-91.75=-29.25$. Selisih saldo benar dan tampilan adalah $50.75-(-29.25)=80.00$, tepat jumlah setoran yang tidak tercatat. Nilai negatif di tampilan tidak membuktikan uang fisik benar-benar hilang; hasilnya bergantung pada asumsi pencatatan.
 
-Contoh pinjaman: seseorang meminjam 12 unit hari pertama dan 7 unit hari kedua, lalu membayar kembali 8 unit. Jika kita definisikan saldo bersih peminjam terhadap utang sebagai negatif, perubahan bertanda $-12-7+8=-11$. Besar utang 11 unit. Jika kita hanya mencatat jumlah kewajiban positif, rumusnya $12+7-8=11$. Dua cara memberi besar yang sama; jangan mencampur konvensi di tengah perhitungan. "Meminjam uang" dapat meningkatkan uang tunai sekaligus meningkatkan utang. Model sederhana ini hanya memeriksa posisi terhadap kewajiban utang, bukan kondisi finansial keseluruhan.
+Contoh pinjaman: seseorang meminjam 12 unit hari pertama dan 7 unit hari kedua, lalu membayar kembali 8 unit. Jika kita definisikan saldo bersih peminjam terhadap utang sebagai negatif, perubahan bertanda $-12-7+8=-11$.
+
+Besar utang 11 unit. Jika kita hanya mencatat jumlah kewajiban positif, rumusnya $12+7-8=11$. Dua cara memberi besar yang sama; jangan mencampur konvensi di tengah perhitungan. "Meminjam uang" dapat meningkatkan uang tunai sekaligus meningkatkan utang.
+
+Model sederhana ini hanya memeriksa posisi terhadap kewajiban utang, bukan kondisi finansial keseluruhan.
 
 ### Pendapatan, biaya, laba dan titik impas
 
-**Revenue** (pendapatan), dari Latin *revenire* melalui bentuk Prancis, berkaitan dengan sesuatu yang datang kembali. **Cost** (biaya), dari Latin *constare*, besaran pengeluaran pada konteks ini. **Profit** (laba), terkait Latin *profectus*, kemajuan atau hasil lebih. **Deficit** (kekurangan), Latin *deficit*, tidak mencukupi. Gunakan besaran pendapatan $R$, biaya $C$ (keduanya pada contoh ini tidak negatif), dan laba bertanda $P=R-C$. Jika $P>0$ penerimaan lebih dari biaya, jika $P<0$ kekurangan, jika $P=0$ impas dalam model ini. Impas (*break-even*) berarti tepat menutup biaya. Ini asumsi model yang menyederhanakan biaya dan penerimaan, tidak menghitung pajak, bunga atau komponen lain.
+**Revenue** (pendapatan), dari Latin *revenire* melalui bentuk Prancis, berkaitan dengan sesuatu yang datang kembali. **Cost** (biaya), dari Latin *constare*, besaran pengeluaran pada konteks ini. **Profit** (laba), terkait Latin *profectus*, kemajuan atau hasil lebih.
+
+**Deficit** (kekurangan), Latin *deficit*, tidak mencukupi. Gunakan besaran pendapatan $R$, biaya $C$ (keduanya pada contoh ini tidak negatif), dan laba bertanda $P=R-C$. Jika $P>0$ penerimaan lebih dari biaya, jika $P<0$ kekurangan, jika $P=0$ impas dalam model ini.
+
+Impas (*break-even*) berarti tepat menutup biaya. Ini asumsi model yang menyederhanakan biaya dan penerimaan, tidak menghitung pajak, bunga atau komponen lain.
 
 Proyek hipotetis memerlukan penerimaan 24.000 unit agar impas dan hanya menerima 18.500 unit. Selisih bertanda $R-C=18{,}500-24{,}000=-5{,}500$, sehingga **besar kekurangan** 5.500 unit. Koma pada persamaan berarti pemisah ribuan mengikuti notasi yang ditulis; dalam teks Indonesia kita menggunakan titik ribuan. Bedakan pertanyaan "berapa laba bertanda" dengan "berapa kekurangan". Nilai negatif adalah informasi tentang arah terhadap impas, bukan ukuran kekurangan negatif.
 
@@ -363,13 +381,17 @@ Proyek hipotetis memerlukan penerimaan 24.000 unit agar impas dan hanya menerima
 
 Alat ideal memiliki bacaan acuan 28 unit. Gangguan membuat bacaan turun sebesar 41. Bacaan akhir $28-41=-13$. Itu koordinat pada skala yang diizinkan negatif, bukan jumlah komponen fisik negatif. Jika alat sebenarnya tidak mengizinkan bacaan di bawah nol, model linier sederhana tidak cocok atau bacaan akan terbatasi; soal hipotetis harus menyatakan domain. Kita tidak menganggap semua sensor berperilaku sama.
 
-Sebuah benda berada pada koordinat 11 m pada awal interval dan 3 m pada akhir interval 4 detik kemudian. Perpindahan bersih $3-11=-8$ m. Rata-rata laju perpindahan bertanda $(-8)/4=-2$ m/s. Jika gerak memang lurus tanpa kembali arah, besar kecepatan rata-rata 2 m/s juga merupakan kelajuan rata-rata. Jika lintasan berbelok atau kembali, kelajuan rata-rata dihitung dari total panjang lintasan, tidak otomatis 2 m/s. Kita membedakan antara perubahan posisi, besar perubahan, dan besaran yang dibagi waktu. Lihat model kelajuan Bab 1.3 B. Tidak perlu menetapkan hukum dinamika untuk mengevaluasi pembagian ini.
+Sebuah benda berada pada koordinat 11 m pada awal interval dan 3 m pada akhir interval 4 detik kemudian. Perpindahan bersih $3-11=-8$ m. Rata-rata laju perpindahan bertanda $(-8)/4=-2$ m/s. Jika gerak memang lurus tanpa kembali arah, besar kecepatan rata-rata 2 m/s juga merupakan kelajuan rata-rata.
+
+Jika lintasan berbelok atau kembali, kelajuan rata-rata dihitung dari total panjang lintasan, tidak otomatis 2 m/s. Kita membedakan antara perubahan posisi, besar perubahan, dan besaran yang dibagi waktu. Lihat model kelajuan Bab 1.3 B. Tidak perlu menetapkan hukum dinamika untuk mengevaluasi pembagian ini.
 
 ## 9. Review eksponen dan prioritas yang relevan
 
 *Kredit akademik:* R2 §3.4.10 hlm. 139, §3.5.7 hlm. 144, §3.6.11 hlm. 152. Bagian ini mempertahankan jenis latihan kumulatif sumber tanpa mengklaim seluruh seksi eksponen sudah selesai.
 
-Kita telah mengenal $x^n$ sebagai perkalian berulang untuk eksponen bulat positif. Sifat $x^m x^n=x^{m+n}$, $(x^m)^n=x^{mn}$ dan $x^m/x^n=x^{m-n}$ (dengan basis nonnol pada pembagian) berasal dari penggabungan atau pencoretan faktor. Untuk eksponen nol pada basis nonnol, $x^0=1$ adalah ekstensi konsisten: $x^r/x^r=1$, sedangkan formula pangkat memberi $x^{r-r}=x^0$. Jangan memperluas pembahasan ini menjadi hukum $0^0=1$ di aljabar elementer; bentuk itu memerlukan konteks khusus.
+Kita telah mengenal $x^n$ sebagai perkalian berulang untuk eksponen bulat positif. Sifat $x^m x^n=x^{m+n}$, $(x^m)^n=x^{mn}$ dan $x^m/x^n=x^{m-n}$ (dengan basis nonnol pada pembagian) berasal dari penggabungan atau pencoretan faktor.
+
+Untuk eksponen nol pada basis nonnol, $x^0=1$ adalah ekstensi konsisten: $x^r/x^r=1$, sedangkan formula pangkat memberi $x^{r-r}=x^0$. Jangan memperluas pembahasan ini menjadi hukum $0^0=1$ di aljabar elementer; bentuk itu memerlukan konteks khusus.
 
 Contoh review dengan pangkat dan prioritas:
 
@@ -391,7 +413,9 @@ Contoh review pangkat, variabel dan domain, dengan $x,y\ne0$:
 \end{aligned}
 ```
 
-Untuk baris terakhir, syarat asal $x+3y\ne0$ dan $2x-1\ne0$ tidak hilang akibat pencoretan. Pengelompokan faktor berlaku untuk ekspresi berkurung sebagaimana bilangan. Jika $x^r$ dengan $r$ bukan eksponen bulat yang sudah dipelajari, jangan meminjam aturan tanpa mengecek syarat. Semua teknik pangkat di sini merupakan review dari bagian yang sudah dikenalkan. Bab 2.3 akan menata pangkat dan akar secara lebih sistematis, mencakup seluruh seksi sumber terkait termasuk batas dan bentuk ilmiah.
+Untuk baris terakhir, syarat asal $x+3y\ne0$ dan $2x-1\ne0$ tidak hilang akibat pencoretan. Pengelompokan faktor berlaku untuk ekspresi berkurung sebagaimana bilangan. Jika $x^r$ dengan $r$ bukan eksponen bulat yang sudah dipelajari, jangan meminjam aturan tanpa mengecek syarat.
+
+Semua teknik pangkat di sini merupakan review dari bagian yang sudah dikenalkan. Bab 2.3 akan menata pangkat dan akar secara lebih sistematis, mencakup seluruh seksi sumber terkait termasuk batas dan bentuk ilmiah.
 
 ## 10. Latihan bertingkat
 
@@ -596,7 +620,11 @@ Target 32 dari 40 poin (2 per soal). Kegagalan pada tanda, domain pembagian atau
 
 ## 13. Ringkasan dan jejak sumber
 
-Bab 2.1 kini membangun real, garis dan urutan, tanda, nilai mutlak, aksioma operasi serta sistem dua elemen, kemudian menuntun keterampilan penjumlahan/pengurangan/perkalian/pembagian, substitusi dan penerapan. Kita tidak sekadar memakai kaidah tanda: kita membuktikannya di bagian 2.1 B, memilih prosedur yang sah di 2.1 C, dan menghubungkannya dengan arah serta domain dari bagian A. Review pangkat mempertahankan jenis latihan kumulatif Ellis. Bab 2.2 selanjutnya mengembangkan pertidaksamaan satu variabel, bukti aturan urutan dan penggambaran solusi. Bab 2.3 menata eksponen lebih lengkap. Materi radikal pada R1 Bab 3 §2 tetap belum ditutup sampai 3.3–3.4.
+Bab 2.1 kini membangun real, garis dan urutan, tanda, nilai mutlak, aksioma operasi serta sistem dua elemen, kemudian menuntun keterampilan penjumlahan/pengurangan/perkalian/pembagian, substitusi dan penerapan.
+
+Kita tidak sekadar memakai kaidah tanda: kita membuktikannya di bagian 2.1 B, memilih prosedur yang sah di 2.1 C, dan menghubungkannya dengan arah serta domain dari bagian A. Review pangkat mempertahankan jenis latihan kumulatif Ellis.
+
+Bab 2.2 selanjutnya mengembangkan pertidaksamaan satu variabel, bukti aturan urutan dan penggambaran solusi. Bab 2.3 menata eksponen lebih lengkap. Materi radikal pada R1 Bab 3 §2 tetap belum ditutup sampai 3.3–3.4.
 
 - [R2](../../REFERENCES.md#r2), Ellis–Burzynski, *Elementary Algebra*, edisi koleksi revisi 2009/PDF 2010. §3.4 hlm. 132–139 (hingga sebelum §3.5), §3.5 hlm. 139–144 (hingga sebelum §3.6), §3.6 hlm. 144–152. Kredit metode menggunakan nilai mutlak, angka bertanda, kalkulator, garis bilangan, pengelompokan, substitusi, aplikasi dan review kumulatif. Semua latihan bab ini baru.
 - [R1](../../REFERENCES.md#r1), Lang, *Basic Mathematics*, 1971, Bab 3 §§1–2 hlm. 61–70. Kredit hukum real dan sifat kepositifan yang telah diajarkan pada 2.1 A–B dan digunakan di sini. Sisa pembahasan akar tetap dipetakan.

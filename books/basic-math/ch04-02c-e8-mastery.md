@@ -821,4 +821,6 @@ Usahakan tanpa catatan. Untuk tiap hasil quotient, cantumkan domain semula. Untu
 
 ## 8. Matriks remediasi
 
-Target 22 benar dari 25, dengan semua butir domain dan kandidat terlarang tepat (1,4,7,14,17,18,22,23). Jika salah 1–6: kembali ke 4.1 A. Salah 7–8: 4.1 C. Salah 9–16: 4.1 B dan D. Salah 17–18: 4.2 A. Salah 19–21: 4.2 B (bukan sekadar aljabar, tulis satuan dan kelayakan). Salah 22–23: 4.1 E. Salah 24–25: 4.1 F. Ulangi paket dengan mengubah bilangan sambil mempertahankan struktur; verifikasi bentuk asli. Setelah itu lanjut ke persamaan kuadrat, bukan melompat ke kalkulus. Kelengkapan paket ini adalah audit materi sumber, bukan bukti seorang pembaca sudah lulus.
+Target 22 benar dari 25, dengan semua butir domain dan kandidat terlarang tepat (1,4,7,14,17,18,22,23). Jika salah 1–6: kembali ke 4.1 A. Salah 7–8: 4.1 C. Salah 9–16: 4.1 B dan D. Salah 17–18: 4.2 A. Salah 19–21: 4.2 B (bukan sekadar aljabar, tulis satuan dan kelayakan).
+
+Salah 22–23: 4.1 E. Salah 24–25: 4.1 F. Ulangi paket dengan mengubah bilangan sambil mempertahankan struktur; verifikasi bentuk asli. Setelah itu lanjut ke persamaan kuadrat, bukan melompat ke kalkulus. Kelengkapan paket ini adalah audit materi sumber, bukan bukti seorang pembaca sudah lulus.

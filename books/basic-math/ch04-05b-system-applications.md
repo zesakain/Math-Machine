@@ -90,7 +90,9 @@ Pemeriksaan jaraknya: $80(1.5)+40(3.5)=120+140=260$ km. Kedua waktu tidak negati
 
 Metode satu peubah menghasilkan persamaan yang sama: substitusikan $y=5-x$ ke persamaan jarak untuk memperoleh $80x+40(5-x)=260$.
 
-**Epistemologi laju.** Rumus $d=vt$ berlaku untuk laju rata-rata pada bagian yang dimaksud, bukan bahwa setiap detik kecepatannya konstan. Laju 80 km/jam dikali jam memberi km. Jika dua bagian berlawanan arah, bedakan jarak total dengan perpindahan; soal ini menjumlahkan jarak. Angin atau arus dapat memengaruhi laju efektif; jika laju efektif sudah diketahui, metode sama. Tidak perlu menganggap data angin, arus, suhu, listrik, atau densitas sebagai pengukuran nyata; ini skenario matematika.
+**Epistemologi laju.** Rumus $d=vt$ berlaku untuk laju rata-rata pada bagian yang dimaksud, bukan bahwa setiap detik kecepatannya konstan. Laju 80 km/jam dikali jam memberi km. Jika dua bagian berlawanan arah, bedakan jarak total dengan perpindahan; soal ini menjumlahkan jarak.
+
+Angin atau arus dapat memengaruhi laju efektif; jika laju efektif sudah diketahui, metode sama. Tidak perlu menganggap data angin, arus, suhu, listrik, atau densitas sebagai pengukuran nyata; ini skenario matematika.
 
 **Contoh pesawat.** Dalam model hipotetis, laju 720 dan 480 km/jam pada dua kondisi angin, waktu total 4 jam, jarak 2400 km. Misalkan $x,y$ masing-masing waktu dalam jam.
 

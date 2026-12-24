@@ -27,7 +27,9 @@ $a$ adalah koefisien suku kuadrat, $b$ suku linear dan $c$ konstanta; huruf ini 
 | $1/x+x^2=2$ | bukan persamaan polinomial asli | domain $x\ne0$ |
 | $x^2+x+1=x^2+x+1$ | $0=0$ | identitas |
 
-Dalam bentuk $0=P(x)$, kita boleh menukar ruas berdasarkan simetri kesetaraan. Jika memilih memindahkan semua suku ke ruas lain, ketiga koefisien bisa berubah tanda sekaligus. Bentuk baku tidak intrinsik unik sampai pilihan normalisasi (misalnya koefisien utama 1). Yang tidak berubah adalah himpunan solusi. Persamaan dengan denominator peubah dapat menghasilkan persamaan kuadrat sesudah LCD, tetapi domain asal tetap harus dicatat dan klasifikasi bentuk tertulis tidak sama dengan polinomial hasil.
+Dalam bentuk $0=P(x)$, kita boleh menukar ruas berdasarkan simetri kesetaraan. Jika memilih memindahkan semua suku ke ruas lain, ketiga koefisien bisa berubah tanda sekaligus. Bentuk baku tidak intrinsik unik sampai pilihan normalisasi (misalnya koefisien utama 1).
+
+Yang tidak berubah adalah himpunan solusi. Persamaan dengan denominator peubah dapat menghasilkan persamaan kuadrat sesudah LCD, tetapi domain asal tetap harus dicatat dan klasifikasi bentuk tertulis tidak sama dengan polinomial hasil.
 
 **Epistemologi:** aturan klasifikasi adalah definisi; sifat jumlah akar adalah teorema. Polinomial berderajat dua belum tentu punya dua akar real; ia bisa punya nol, satu atau dua, dan tidak lebih dari dua (Bab 4.1 F). Kita perlu metode yang membuktikan semua solusi.
 

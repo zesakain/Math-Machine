@@ -1,6 +1,8 @@
 # Bab 2.4 B / E3 — Penguasaan operasi bertanda, eksponen negatif dan notasi ilmiah
 
-**Sumber akademik:** R2 Ellis–Burzynski *Elementary Algebra* (2009/PDF 2010), §3.1 hlm. 121, §§3.9–3.11 hlm. 170–178, S3 hlm. 179–196 (PDF 129,178–204, Bab 4 mulai hlm. 197). Semua 90 butir suplementasi dan 25 ujian, serta 433 entri jawaban unik (45 suplementasi, semua 25 ujian) diperiksa menurut keluarga. Referensi isi utama sudah diberikan pada 2.1 A–C dan 2.3 A–C; H33 untuk suplementasi/kompetensi, H6 dan kredit istilah bilangan bertanda, magnitudo, invers, pangkat/eksponen dan notasi ilmiah pada bab tersebut. Penjelasan, soal dan kunci di paket ini baru.
+**Sumber akademik:** R2 Ellis–Burzynski *Elementary Algebra* (2009/PDF 2010), §3.1 hlm. 121, §§3.9–3.11 hlm. 170–178, S3 hlm. 179–196 (PDF 129,178–204, Bab 4 mulai hlm. 197). Semua 90 butir suplementasi dan 25 ujian, serta 433 entri jawaban unik (45 suplementasi, semua 25 ujian) diperiksa menurut keluarga.
+
+Referensi isi utama sudah diberikan pada 2.1 A–C dan 2.3 A–C; H33 untuk suplementasi/kompetensi, H6 dan kredit istilah bilangan bertanda, magnitudo, invers, pangkat/eksponen dan notasi ilmiah pada bab tersebut. Penjelasan, soal dan kunci di paket ini baru.
 
 ## 1. Tujuh sasaran untuk bisa bekerja mandiri
 
@@ -28,7 +30,9 @@ Tanda hasil kali/pembagian nonnol: tanda sama positif, tanda berbeda negatif. Bu
 
 Eksponen negatif $a^{-n}=1/a^n$ jika $a\ne0$, $n$ integer positif. Jadi $(-2)^{-3}=-1/8$, tetapi $-2^{-2}=-1/4$. Pangkat kelompok memakai $(ab)^n=a^nb^n$ pada domain, $(a^m)^n=a^{mn}$, quotient basis sama mengurangkan eksponen. Dalam hasil akhir boleh menulis pangkat positif saja, dengan memindah faktor melalui garis pecahan **sebagai invers perkalian**, bukan karena tanda eksponen berarti tanda negatif pada nilai.
 
-Notasi ilmiah untuk $a\ne0$ menulis $a=c\times10^k$, $1\le|c|<10$, $k$ integer, menyimpan tanda pada $c$. Bilangan kecil positif punya $k$ negatif, bukan koefisien negatif; bilangan besar dapat memiliki tanda negatif pula. Nol ditulis sebagai nol, karena tidak ada $c$ nonnol yang memberi nol. Eksponen positif menggeser titik desimal ke kanan saat kembali ke standar, eksponen negatif ke kiri. Dalam perkalian, kalikan koefisien, jumlah pangkat 10, lalu normalisasi; dalam kuadrat, kuadratkan koefisien dan gandakan eksponen. Satuan fisik tidak berpindah hanya karena notasi berubah.
+Notasi ilmiah untuk $a\ne0$ menulis $a=c\times10^k$, $1\le|c|<10$, $k$ integer, menyimpan tanda pada $c$. Bilangan kecil positif punya $k$ negatif, bukan koefisien negatif; bilangan besar dapat memiliki tanda negatif pula.
+
+Nol ditulis sebagai nol, karena tidak ada $c$ nonnol yang memberi nol. Eksponen positif menggeser titik desimal ke kanan saat kembali ke standar, eksponen negatif ke kiri. Dalam perkalian, kalikan koefisien, jumlah pangkat 10, lalu normalisasi; dalam kuadrat, kuadratkan koefisien dan gandakan eksponen. Satuan fisik tidak berpindah hanya karena notasi berubah.
 
 ## 3. Empat audit bentuk yang mirip
 
@@ -65,7 +69,9 @@ $(8.2\times10^{-12})(3\times10^5)=24.6\times10^{-7}=2.46\times10^{-6}$. Menggese
 
 ## 4. Menyiapkan evaluasi
 
-Tingkat awal menekankan lawan dan pagar; tingkat operasi menggabungkan tanda, pembagi serta rumus. Pangkat memerlukan salinan domain sebelum penyederhanaan. Notasi ilmiah membutuhkan dua cek: koefisien sudah normal dan besar relatif masuk akal. Misalnya hasil kali dua bilangan lebih kecil dari 1 tidak mungkin mencapai orde $10^{+80}$. Beri tanda $\approx$ hanya saat membulatkan; mempertahankan angka semua digit dari model eksak tidak boleh disalahartikan sebagai presisi alat ukur.
+Tingkat awal menekankan lawan dan pagar; tingkat operasi menggabungkan tanda, pembagi serta rumus. Pangkat memerlukan salinan domain sebelum penyederhanaan. Notasi ilmiah membutuhkan dua cek: koefisien sudah normal dan besar relatif masuk akal.
+
+Misalnya hasil kali dua bilangan lebih kecil dari 1 tidak mungkin mencapai orde $10^{+80}$. Beri tanda $\approx$ hanya saat membulatkan; mempertahankan angka semua digit dari model eksak tidak boleh disalahartikan sebagai presisi alat ukur.
 
 ## 5. Latihan tambahan (138 soal)
 

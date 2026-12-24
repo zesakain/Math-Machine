@@ -157,7 +157,9 @@ Catatan: teorema volume bola akan memakai penskalaan seragam r³, **bukan** teor
 
 ![Dua dekomposisi kubus menjadi piramida](assets/pyramid-decomposition.svg)
 
-Untuk S pada bidang z=0 dan P=(p_x,p_y,H) dengan H>0, generalized kerucut ialah gabungan ruas dari P ke tiap X∈S. Semua titik-titik dapat ditulis $P+t(X-P)$, 0≤t≤1. Bidang yang sejajar alas pada jarak h dari puncak memotong kerucut pada t=h/H, sehingga penampang adalah dilatasi alas dengan faktor h/H relatif P (ditambah posisi bidang). Luas penampang $B(h/H)^2$. Jika alas poligon, piramida; jika alas lingkaran dan P di atas pusat, kerucut lingkaran tegak. Jika puncak horizontally bergeser dari pusat, kerucut miring. Tinggi H selalu jarak tegak lurus puncak ke alas bidang. 
+Untuk S pada bidang z=0 dan P=(p_x,p_y,H) dengan H>0, generalized kerucut ialah gabungan ruas dari P ke tiap X∈S. Semua titik-titik dapat ditulis $P+t(X-P)$, 0≤t≤1. Bidang yang sejajar alas pada jarak h dari puncak memotong kerucut pada t=h/H, sehingga penampang adalah dilatasi alas dengan faktor h/H relatif P (ditambah posisi bidang).
+
+Luas penampang $B(h/H)^2$. Jika alas poligon, piramida; jika alas lingkaran dan P di atas pusat, kerucut lingkaran tegak. Jika puncak horizontally bergeser dari pusat, kerucut miring. Tinggi H selalu jarak tegak lurus puncak ke alas bidang.
      
 **Teorema 9-8** $V=\frac13BH$.
      
@@ -197,7 +199,9 @@ Contoh circular kerucut radius5, height9: V=75π. Piramida beralas persegi sisi6
 
 ### 4.1 Surface area pyramid dan model slicing
 
-Piramida tegak beralas segi enam beraturan sisi alas s, tinggi H, puncak projection pusat. Alas apothem $a=s\sqrt3/2$, tinggi miring of lateral triangular bidang sisi $\ell=\sqrt{H^{2}+a^{2}}$, not rusuk lateral from puncak to pojok. Alas luas $3sa$, lateral total $6(s\ell/2)=3s\ell$, total surface $3s(a+\ell)$, volume $saH$. Contoh s=6,H=8, a=3√3, $\ell=\sqrt{91}$, total $18(3\sqrt3+\sqrt{91})$, volume $144\sqrt3$. Jika puncak tidak di atas pusat, sisi-sisi lateral miring heights bisa berbeda; H dan alas saja tidak cukup untuk SA. 
+Piramida tegak beralas segi enam beraturan sisi alas s, tinggi H, puncak projection pusat. Alas apothem $a=s\sqrt3/2$, tinggi miring of lateral triangular bidang sisi $\ell=\sqrt{H^{2}+a^{2}}$, not rusuk lateral from puncak to pojok.
+
+Alas luas $3sa$, lateral total $6(s\ell/2)=3s\ell$, total surface $3s(a+\ell)$, volume $saH$. Contoh s=6,H=8, a=3√3, $\ell=\sqrt{91}$, total $18(3\sqrt3+\sqrt{91})$, volume $144\sqrt3$. Jika puncak tidak di atas pusat, sisi-sisi lateral miring heights bisa berbeda; H dan alas saja tidak cukup untuk SA.
      
 Piramida beralas persegi dengan alas sisi s dan empat lateral segitiga sama sisi sisi s. Semua lateral rusuk s membuat puncak projection pusat O (sama jarak ke empat titik-titik sudut; proyeksi berjarak sama). Jarak pusat ke pojok $s/\sqrt2$, maka tinggi $s/\sqrt2$ dari $H^{2}+(s/\sqrt2)^2=s^{2}$. Volume $s^{3}/(3\sqrt2)$. Luas permukaan alas s² ditambah 4 equilateral bidang sisi masing-masing $s^{2}\sqrt3/4$, total $s^{2}(1+\sqrt3)$.
      
@@ -210,7 +214,9 @@ Sebagai **soal model**, mari hitung kedua kemungkinan:
 
 Kedua interpretasi sangat berbeda. Jangan diam-diam mengubah satuan atau mengklaim hasil sebagai ukuran sejarah yang pasti. Jika bangunan terisi penuh oleh kubus satuan, jumlah kubus secara ideal sama dengan volume dalam meter kubik. Pada kenyataannya susunan, mortar, ruang kosong, dan pemotongan turut menentukan jumlah bahan.
      
-Irisan sejajar alas: setiap sinar puncak memotong pada parameter sama h/H; in alas triangular piramida, setiap penampang segitiga sebangun alas dengan skala h/H (SSS ratios, atau dilatasi). Luas rasio $(h/H)^{2}$, volume small top to whole $(h/H)^3$. Bangun terpancung cut dengan top tinggi h from puncak: volume total minus top. Jika H=12,h=3,B=48, total192, top ratio1/64 gives3, frustum189. Jangan mengurangi $(H-h)^3$ secara langsung, bangun terpancung bukan piramida dari puncak yang sama. 
+Irisan sejajar alas: setiap sinar puncak memotong pada parameter sama h/H; in alas triangular piramida, setiap penampang segitiga sebangun alas dengan skala h/H (SSS ratios, atau dilatasi). Luas rasio $(h/H)^{2}$, volume small top to whole $(h/H)^3$.
+
+Bangun terpancung cut dengan top tinggi h from puncak: volume total minus top. Jika H=12,h=3,B=48, total192, top ratio1/64 gives3, frustum189. Jangan mengurangi $(H-h)^3$ secara langsung, bangun terpancung bukan piramida dari puncak yang sama.
      
 Contoh kerucut lingkaran tegak alas r=6, height10, potong top dengan bidang 4 dari puncak. Radius top=2.4, V_whole=120π, V_top=(4/10)^3 120π=7.68π, remaining112.32π. Jika diketahui radius kedua ends dan tinggi bangun terpancung, rumus general $V=\pi H_f(R^{2}+Rr+r^{2})/3$ dapat diturunkan dengan subtraction sebangun cones; bukan asumsi bahwa volume average radii times tinggi.
 

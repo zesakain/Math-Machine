@@ -2,7 +2,9 @@
 
 ## 1. Sebuah bilangan dapat mempunyai banyak tulisan
 
-Bayangkan sebuah gudang benda-benda kecil. Satu benda memiliki massa $0.0000047$ kilogram, sedangkan jumlah benda adalah $12\,000\,000$. Untuk mengetahui massa seluruh isi gudang, kita harus mengalikan dua angka yang tampak sangat berbeda. Jika ada satu nol yang tertukar pada kedua angka tersebut, jawaban bisa menjadi sepuluh kali lebih besar atau sepuluh kali lebih kecil. Daripada meminta mata kita menghitung semua nol, aljabar menawarkan cara memisahkan ukuran kasar dari detail angka yang penting.
+Bayangkan sebuah gudang benda-benda kecil. Satu benda memiliki massa $0.0000047$ kilogram, sedangkan jumlah benda adalah $12\,000\,000$. Untuk mengetahui massa seluruh isi gudang, kita harus mengalikan dua angka yang tampak sangat berbeda.
+
+Jika ada satu nol yang tertukar pada kedua angka tersebut, jawaban bisa menjadi sepuluh kali lebih besar atau sepuluh kali lebih kecil. Daripada meminta mata kita menghitung semua nol, aljabar menawarkan cara memisahkan ukuran kasar dari detail angka yang penting.
 
 Tuliskan
 
@@ -11,7 +13,9 @@ Tuliskan
 0.0000047=4.7\cdot 10^{-6}.
 ```
 
-Kedua tanda sama dengan merupakan **kesamaan eksak**. Bentuk di kanan tidak dibulatkan. Kita dapat membuktikan nilai yang sama dengan mengalikan menurut definisi pangkat. Ketika dua angka dikalikan, bagian kecil $1.2$ dan $4.7$ dapat dikalikan terpisah dari pangkat sepuluh. Hukum yang telah kita pelajari pada [Bab 2.3 A](ch02-03-exponents.md) dan [Bab 2.3 B](ch02-03b-integer-powers.md) akan memberi hasil $5.64\cdot10^1=56.4$ kilogram. Kita belum menyatakan bahwa gudang tersebut nyata: ini sebuah model hipotetis dengan angka masukan yang diberikan, bukan hasil pengukuran.
+Kedua tanda sama dengan merupakan **kesamaan eksak**. Bentuk di kanan tidak dibulatkan. Kita dapat membuktikan nilai yang sama dengan mengalikan menurut definisi pangkat. Ketika dua angka dikalikan, bagian kecil $1.2$ dan $4.7$ dapat dikalikan terpisah dari pangkat sepuluh.
+
+Hukum yang telah kita pelajari pada [Bab 2.3 A](ch02-03-exponents.md) dan [Bab 2.3 B](ch02-03b-integer-powers.md) akan memberi hasil $5.64\cdot10^1=56.4$ kilogram. Kita belum menyatakan bahwa gudang tersebut nyata: ini sebuah model hipotetis dengan angka masukan yang diberikan, bukan hasil pengukuran.
 
 Sebelum memulai, uji tiga kemampuan. Berapakah $10^3$, $10^{-3}$, dan $10^0$? Menurut definisi pangkat, jawabannya $1000$, $1/1000=0.001$, dan $1$. Apakah $-10^3=10^{-3}$? Tidak: yang pertama adalah lawan dari seribu, yang kedua adalah kebalikan dari seribu. Satu tanda negatif memiliki makna berbeda tergantung letaknya. Perbedaan ini akan menentukan hampir seluruh metode bab ini.
 
@@ -107,7 +111,11 @@ Bilangan 0 tidak mempunyai bentuk yang memenuhi $1\le |a|<10$ karena $10^n>0$ da
 
 Untuk desimal berhingga nonnol adanya bentuk baku mudah ditunjukkan: cari digit nonnol pertama, lihat nilai tempatnya $10^n$, faktor $10^n$ keluar dari **seluruh** nilai, lalu koefisien mutlak memiliki satu digit nonnol di depan titik. Misalnya $0.00007019$ memiliki digit 7 di tempat $10^{-5}$; maka $n=-5$ dan $a=7.019$.
 
-Bagi bilangan real nonnol secara umum, kita menggunakan sifat sistem real bahwa pangkat 10 positif bisa melampaui setiap batas positif yang berhingga dan kebalikannya bisa lebih kecil daripada setiap batas positif. Ini mengikuti sifat Archimedes real (dinamai dari matematikawan Yunani Archimedes; pembahasan lengkap eksistensi/kelengkapan ditunda); bahkan $10^k\ge k+1$ untuk $k\ge0$ dapat ditunjukkan dengan induksi sederhana. Untuk saat ini, nyatakan sifat real itu sebagai landasan, bukan sebagai bukti berdasarkan beberapa desimal saja.
+Bagi bilangan real nonnol secara umum, kita menggunakan sifat sistem real bahwa pangkat 10 positif bisa melampaui setiap batas positif yang berhingga dan kebalikannya bisa lebih kecil daripada setiap batas positif.
+
+Ini mengikuti sifat Archimedes real (dinamai dari matematikawan Yunani Archimedes; pembahasan lengkap eksistensi/kelengkapan ditunda); bahkan $10^k\ge k+1$ untuk $k\ge0$ dapat ditunjukkan dengan induksi sederhana.
+
+Untuk saat ini, nyatakan sifat real itu sebagai landasan, bukan sebagai bukti berdasarkan beberapa desimal saja.
 
 Jika $|x|\ge1$, mulai dari $10^0$ lalu naik satu pangkat hingga $10^{n+1}>|x|$, sehingga $10^n\le|x|<10^{n+1}$. Jika $0<|x|<1$, turunkan pangkat dari $10^0$ hingga mencapai pangkat pertama yang tidak melebihi $|x|$. Proses berhenti karena sifat real tadi. Definisikan $a=x/10^n$. Pembagian dengan $10^n>0$ memberi $1\le |a|<10$. Produk kembali bernilai $x$.
 
@@ -301,7 +309,9 @@ Model massa serupa, tapi jangan mencampur satuan. Misalnya $9\cdot10^{14}$ butir
 
 ### 7.2 Memperbesar atau memperkecil sebuah besaran
 
-Sebuah jarak model $6.9\cdot10^2$ m diperbesar $2.5\cdot10^5$ kali, jadi $17.25\cdot10^7=1.725\cdot10^8$ m. Sebuah luas $4.25\cdot10^{13}$ meter persegi diambil hanya sebesar $0.000000004$ dari keseluruhan, yaitu proporsi $4\cdot10^{-9}$. Hasil luas $17\cdot10^4=1.7\cdot10^5$ meter persegi. Jangan menguadratkan proporsinya jika masalah langsung mengalikan luas. Jika yang diskalakan justru panjang setiap sisi persegi, barulah luas berubah dengan kuadrat skala panjang (geometri nanti membuktikan analog untuk bentuk lebih umum).
+Sebuah jarak model $6.9\cdot10^2$ m diperbesar $2.5\cdot10^5$ kali, jadi $17.25\cdot10^7=1.725\cdot10^8$ m. Sebuah luas $4.25\cdot10^{13}$ meter persegi diambil hanya sebesar $0.000000004$ dari keseluruhan, yaitu proporsi $4\cdot10^{-9}$.
+
+Hasil luas $17\cdot10^4=1.7\cdot10^5$ meter persegi. Jangan menguadratkan proporsinya jika masalah langsung mengalikan luas. Jika yang diskalakan justru panjang setiap sisi persegi, barulah luas berubah dengan kuadrat skala panjang (geometri nanti membuktikan analog untuk bentuk lebih umum).
 
 Sebuah kotak kubus dengan sisi $2.3\cdot10^{-2}$ m mempunyai volume $(2.3\cdot10^{-2})^3\,\mathrm m^3=1.2167\cdot10^{-5}\,\mathrm m^3$. Mengapa kubus? Volume kotak sisi sama dihitung panjang $\times$ lebar $\times$ tinggi. Pangkat tiga tidak berasal dari notasi ilmiah, melainkan dari model geometri.
 
@@ -309,7 +319,11 @@ Sebuah kotak kubus dengan sisi $2.3\cdot10^{-2}$ m mempunyai volume $(2.3\cdot10
 
 Jika sensor menghitung $4.8\cdot10^5$ peristiwa selama $1.5\cdot10^{-2}$ detik, laju rata-rata adalah $3.2\cdot10^7$ peristiwa per detik. Rata-rata rasio total terhadap lama waktu tidak menetapkan bahwa jarak antarkejadian seragam.
 
-Bila $1$ mikrometer didefinisikan sebagai $10^{-6}$ m dan $1$ nanometer sebagai $10^{-9}$ m, maka panjang $450$ nanometer sama dengan $4.5\cdot10^{-7}$ m atau $0.45$ mikrometer. Awalan *micro* berasal dari Yunani *mikros* (kecil) dan *nano* dari Yunani *nanos* (kerdil); keduanya memiliki faktor desimal yang pasti dalam Sistem Internasional satuan (SI). Konversi ini menggunakan definisi, bukan perkiraan. Kredit: [H21](../../REFERENCES.md#h21) dan [H22, tabel awalan SI BIPM](../../REFERENCES.md#h22). Jika memakai luas, $(10^{-6}\,\mathrm m)^2=10^{-12}\,\mathrm m^2$, bukan $10^{-6}\,\mathrm m^2$. Sebagai kontrol: $1\,\mathrm{cm}^3=(10^{-2}\,\mathrm m)^3=10^{-6}\,\mathrm m^3$. Konversi satuan adalah perkalian dengan rasio bernilai satu dalam satuan yang berbeda.
+Bila $1$ mikrometer didefinisikan sebagai $10^{-6}$ m dan $1$ nanometer sebagai $10^{-9}$ m, maka panjang $450$ nanometer sama dengan $4.5\cdot10^{-7}$ m atau $0.45$ mikrometer. Awalan *micro* berasal dari Yunani *mikros* (kecil) dan *nano* dari Yunani *nanos* (kerdil); keduanya memiliki faktor desimal yang pasti dalam Sistem Internasional satuan (SI).
+
+Konversi ini menggunakan definisi, bukan perkiraan. Kredit: [H21](../../REFERENCES.md#h21) dan [H22, tabel awalan SI BIPM](../../REFERENCES.md#h22). Jika memakai luas, $(10^{-6}\,\mathrm m)^2=10^{-12}\,\mathrm m^2$, bukan $10^{-6}\,\mathrm m^2$.
+
+Sebagai kontrol: $1\,\mathrm{cm}^3=(10^{-2}\,\mathrm m)^3=10^{-6}\,\mathrm m^3$. Konversi satuan adalah perkalian dengan rasio bernilai satu dalam satuan yang berbeda.
 
 ## 8. Kesamaan, aproksimasi, dan pelaporan angka penting
 
@@ -648,6 +662,8 @@ Tulis langkah dan alasan, bukan hanya angka jawaban. Gunakan desimal eksak kecua
 
 **Gerbang penguasaan:** target 17/20 dengan butir 1–3, 7, 11, 16 dan 18 benar dari sisi alasan. Jika konversi gagal, kembali ke tabel nilai tempat; jika tanda/indeks tertukar, ulangi hukum Bab 2.3 A–B; jika hasil akhir benar tetapi melanggar rentang baku, audit §3 dan §5; jika pembulatan memakai sama dengan untuk angka yang berubah nilainya, ulangi §8.
 
-**Audit sumber R2 §3.8 (hlm. 163–170).** Seluruh §3.8.1–3.8.12 termasuk contoh, latihan aplikasi, kuadrat dan review sampai sebelum heading §3.9 telah diperiksa. Naskah ini menutup kedua konversi (positif besar, desimal sangat kecil, nol di tengah, pangkat sepuluh murni), normalisasi hasil kali, variasi kombinasi indeks positif/negatif, pangkat dua, penerapan panjang/luas/volume/massa/waktu/laju serta hitungan unit dan faktor proporsi, dan lima jenis review (integer pada pertidaksamaan terbuka, produk monomial, nilai mutlak bertanda berlapis, hasil bagi pangkat negatif, produk kelompok berpangkat dengan syarat). Perluasan mengenai tanda, nol, keunikan, pembagian, jumlah/selisih, pembulatan serta angka penting merupakan bahan tambahan asli, bukan materi yang diklaim berasal dari R2 §3.8.
+**Audit sumber R2 §3.8 (hlm. 163–170).** Seluruh §3.8.1–3.8.12 termasuk contoh, latihan aplikasi, kuadrat dan review sampai sebelum heading §3.9 telah diperiksa. Naskah ini menutup kedua konversi (positif besar, desimal sangat kecil, nol di tengah, pangkat sepuluh murni), normalisasi hasil kali, variasi kombinasi indeks positif/negatif, pangkat dua, penerapan panjang/luas/volume/massa/waktu/laju serta hitungan unit dan faktor proporsi, dan lima jenis review (integer pada pertidaksamaan terbuka, produk monomial, nilai mutlak bertanda berlapis, hasil bagi pangkat negatif, produk kelompok berpangkat dengan syarat).
+
+Perluasan mengenai tanda, nol, keunikan, pembagian, jumlah/selisih, pembulatan serta angka penting merupakan bahan tambahan asli, bukan materi yang diklaim berasal dari R2 §3.8.
 
 Berikutnya: Bab 2.3 D — akar positif dan eksponen rasional, dengan R1 Bab 3 §3.

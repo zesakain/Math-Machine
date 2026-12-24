@@ -26,7 +26,9 @@ x^2+13x+36=(x+4)(x+9).
 
 Kita **tidak** harus menggunakan angka 6 hanya karena $36=6^2$. Kita harus memenuhi dua syarat sekaligus. Keduanya diturunkan dari perkalian, bukan dari hubungan yang kebetulan berlaku pada contoh tertentu.
 
-**Tujuan:** mengenali koefisien utama satu; menurunkan syarat pasangan jumlah/produk; mencari pasangan secara terbatas dan sistematis; menangani semua kombinasi tanda dan nilai nol; mengeluarkan GCF, termasuk yang negatif dan sejenis; menerapkannya pada banyak peubah, pangkat lebih tinggi, atau ekspresi pengganti; serta jujur melaporkan batas faktorisasi integer dan rasional. Kita juga akan menghubungkan ke review model nonmonik yang memerlukan pengelompokan, tanpa mendahului seluruh teori bagian berikutnya.
+**Tujuan:** mengenali koefisien utama satu; menurunkan syarat pasangan jumlah/produk; mencari pasangan secara terbatas dan sistematis; menangani semua kombinasi tanda dan nilai nol; mengeluarkan GCF, termasuk yang negatif dan sejenis; menerapkannya pada banyak peubah, pangkat lebih tinggi, atau ekspresi pengganti; serta jujur melaporkan batas faktorisasi integer dan rasional.
+
+Kita juga akan menghubungkan ke review model nonmonik yang memerlukan pengelompokan, tanpa mendahului seluruh teori bagian berikutnya.
 
 ## 2. Bahasa: monik, koefisien utama, dan enumerasi
 
@@ -99,7 +101,9 @@ Contoh $t^2+17t+60$: cukup periksa pembagi positif sampai 7; $1,2,3,4,5,6$ memba
 
 $(t+5)(t+12)$ benar. Daftar faktor berdasarkan bilangan prima juga dapat digunakan, tetapi batas akar memudahkan memastikan seluruh pasangan tercatat sekali. Untuk contoh dengan $c=1$ hanya $d=1$, sehingga pasangan $(1,1)$ atau $(-1,-1)$ tergantung tanda. Bila $N$ prima, pasangan nilai mutlak satu-satunya $(1,N)$.
 
-Bila pasangan cocok, ia tunggal sebagai pasangan tak berurutan. Untuk membuktikannya dari teorema, asumsikan $(r,s)$ dan $(u,v)$ memenuhi jumlah/produk yang sama. Kedua faktor menghasilkan polinomial identik. Substitusikan $X=-r$ sehingga sisi pertama nol dan sisi kedua $(-r+u)(-r+v)=0$. Hukum hasil kali nol pada real/rasional memberi $u=r$ atau $v=r$. Dari jumlah yang sama elemen lain harus $s$. Ini bukti tanpa menciptakan semua kandidat; pada kasus ulang $r=s$ kedua elemen sama.
+Bila pasangan cocok, ia tunggal sebagai pasangan tak berurutan. Untuk membuktikannya dari teorema, asumsikan $(r,s)$ dan $(u,v)$ memenuhi jumlah/produk yang sama. Kedua faktor menghasilkan polinomial identik. Substitusikan $X=-r$ sehingga sisi pertama nol dan sisi kedua $(-r+u)(-r+v)=0$.
+
+Hukum hasil kali nol pada real/rasional memberi $u=r$ atau $v=r$. Dari jumlah yang sama elemen lain harus $s$. Ini bukti tanpa menciptakan semua kandidat; pada kasus ulang $r=s$ kedua elemen sama.
 
 ## 5. Tanda: empat kasus dan kasus nol
 
@@ -123,7 +127,9 @@ Contoh tanda negatif bersama: $m^2-15m+54$. Nilai mutlak pasangan $6,9$ memberi 
 
 Contoh tanda berlawanan: $y^2-5y-84$. Pasangan magnitudo 7 dan 12 mempunyai selisih 5. Yang negatif harus lebih besar magnitudonya agar jumlah -5, sehingga $r=7$, $s=-12$. Hasil $(y+7)(y-12)$. Periksa perkalian: $y^2-12y+7y-84=y^2-5y-84$.
 
-**Suku hilang.** Bila $c=0$, tidak perlu enumerasi pembagi nol (yang tak terbatas). Hukum hasil kali nol memberi langsung $r=0$ atau $s=0$, lainnya $b$. Misalnya $x^2-19x=x(x-19)$. Bila $b=c=0$, hasil $x\cdot x=x^2$. Ini bukan trinomial tiga suku dalam bentuk baku, tetapi merupakan kasus batas rumus umum. Bila $b=0$ dan $c=-169$, pasangan harus $13,-13$ sehingga $u^2-169=(u+13)(u-13)$, konsisten dengan selisih kuadrat. Bila $c=+169$, tidak ada pasangan real yang berjumlah nol.
+**Suku hilang.** Bila $c=0$, tidak perlu enumerasi pembagi nol (yang tak terbatas). Hukum hasil kali nol memberi langsung $r=0$ atau $s=0$, lainnya $b$. Misalnya $x^2-19x=x(x-19)$. Bila $b=c=0$, hasil $x\cdot x=x^2$.
+
+Ini bukan trinomial tiga suku dalam bentuk baku, tetapi merupakan kasus batas rumus umum. Bila $b=0$ dan $c=-169$, pasangan harus $13,-13$ sehingga $u^2-169=(u+13)(u-13)$, konsisten dengan selisih kuadrat. Bila $c=+169$, tidak ada pasangan real yang berjumlah nol.
 
 **Pasangan kembar.** $p^2-22p+121$ mempunyai $r=s=-11$: $(p-11)^2$. Pola kuadrat sempurna pada Bab 3.2 C adalah kasus khusus aturan pasangan, bukan metode terpisah tak terkait.
 
@@ -168,7 +174,9 @@ Kadang sisa sesudah FPB bulat tidak monik. Untuk $6x^4-15x^3+36x^2$, keluarkan $
 6x^4-15x^3+36x^2=3x^2(2x^2-5x+12).
 ```
 
-Koefisien utama sisa 2, bukan 1. Jangan memakai syarat $r+s=-5,rs=12$ langsung; asumsi metode belum dipenuhi. Jika membagi semua koefisien dengan 2 dalam rasional, akan muncul $-5/2$ dan 6, bukan dua angka sebelumnya. Pada §9 kita bahkan membuktikan secara langsung bahwa sisa contoh ini tidak mempunyai faktor linear real. Tipe serupa berada pada latihan sumber §6.7 nomor 6.324; batas monik harus diperhatikan walaupun sumber memasukkannya di sini. Pembahasan metode sistematis nonmonik menyusul §6.8.
+Koefisien utama sisa 2, bukan 1. Jangan memakai syarat $r+s=-5,rs=12$ langsung; asumsi metode belum dipenuhi. Jika membagi semua koefisien dengan 2 dalam rasional, akan muncul $-5/2$ dan 6, bukan dua angka sebelumnya.
+
+Pada §9 kita bahkan membuktikan secara langsung bahwa sisa contoh ini tidak mempunyai faktor linear real. Tipe serupa berada pada latihan sumber §6.7 nomor 6.324; batas monik harus diperhatikan walaupun sumber memasukkannya di sini. Pembahasan metode sistematis nonmonik menyusul §6.8.
 
 ## 7. Banyak peubah, pangkat tinggi, dan ekspresi pengganti
 
@@ -199,7 +207,9 @@ Dengan GCF dan multi peubah: $-8a^5b^2+24a^4b^3+80a^3b^4=-8a^3b^2(a^2-3ab-10b^2)
 
 Bahkan bila $A$ bukan monomial, produk sah: jika $A=u+v$, kita dapat mengubah $(u+v)^2+3(u+v)-40$ menjadi $[A+8][A-5]=(u+v+8)(u+v-5)$. Ini memerlukan pemahaman struktur dari Bab 3.1 D. Bila sudah diekspansi, usahakan membaca kelompok kembali: $u^2+2uv+v^2=(u+v)^2$.
 
-**Penting.** Aturan pasangan untuk $A^2+bAB+cB^2$ memberikan identitas jika ditemukan pasangan. Bila tidak ditemukan pasangan bulat, itu membuktikan tidak ada faktor dalam bentuk khusus $(A+rB)(A+sB)$ dengan pasangan tersebut. Bila $A,B$ ekspresi saling tergantung, mungkin ada bentuk lain. Contoh $A=w^2, B=1$, $A^2+4=w^4+4$ tidak memiliki pasangan real untuk $r+s=0$, $rs=4$, tetapi dapat diuraikan lewat identitas Bab 3.2 C. Jangan memindahkan klaim monoton/ketakteruraian dari simbol bebas ke ekspresi pengganti tanpa memeriksa syarat.
+**Penting.** Aturan pasangan untuk $A^2+bAB+cB^2$ memberikan identitas jika ditemukan pasangan. Bila tidak ditemukan pasangan bulat, itu membuktikan tidak ada faktor dalam bentuk khusus $(A+rB)(A+sB)$ dengan pasangan tersebut.
+
+Bila $A,B$ ekspresi saling tergantung, mungkin ada bentuk lain. Contoh $A=w^2, B=1$, $A^2+4=w^4+4$ tidak memiliki pasangan real untuk $r+s=0$, $rs=4$, tetapi dapat diuraikan lewat identitas Bab 3.2 C. Jangan memindahkan klaim monoton/ketakteruraian dari simbol bebas ke ekspresi pengganti tanpa memeriksa syarat.
 
 ## 8. Jika enumerasi integer gagal: rasional dan real
 
@@ -236,7 +246,9 @@ Dalam real, tidak ada pasangan integer/rasional **belum tentu** tidak dapat difa
 X^2+bX+c=\left(X+\frac b2\right)^2+\left(c-\frac{b^2}{4}\right).
 ```
 
-Identitas ini terbukti dengan ekspansi, dan $b,c$ diasumsikan real. Bila $c-b^2/4>0$, polinomial bernilai positif untuk semua real; setiap faktor linear real tak konstan mesti mempunyai akar, sehingga tidak mungkin terurai menjadi dua faktor berderajat positif dalam real. Bila $c-b^2/4=0$, ia merupakan kuadrat sempurna. Bila $c-b^2/4<0$, tulis sebagai selisih kuadrat dengan basis $X+b/2$ dan $\sqrt{b^2/4-c}$; keduanya real. Pembuktian ini sebagai pendalaman dari identitas Bab 3.2 C, bukan kewajiban menghafal rumus akar umum sekarang.
+Identitas ini terbukti dengan ekspansi, dan $b,c$ diasumsikan real. Bila $c-b^2/4>0$, polinomial bernilai positif untuk semua real; setiap faktor linear real tak konstan mesti mempunyai akar, sehingga tidak mungkin terurai menjadi dua faktor berderajat positif dalam real.
+
+Bila $c-b^2/4=0$, ia merupakan kuadrat sempurna. Bila $c-b^2/4<0$, tulis sebagai selisih kuadrat dengan basis $X+b/2$ dan $\sqrt{b^2/4-c}$; keduanya real. Pembuktian ini sebagai pendalaman dari identitas Bab 3.2 C, bukan kewajiban menghafal rumus akar umum sekarang.
 
 Misalnya $X^2-8X+23=(X-4)^2+7$; selalu positif. Sisa dari GCF pada $5X^2-40X+115$ adalah polinomial itu. Karena itu $5(X^2-8X+23)$ sudah tidak terurai lebih lanjut menjadi faktor real nonkonstan. Sumber latihan 6.315 memberikan contoh dengan GCF serta sisa monik yang tidak mempunyai pasangan; jawaban berhenti setelah GCF. Kita dapat membedakan hal yang telah terbukti dari bentuk faktor yang kebetulan terlihat.
 
@@ -271,11 +283,15 @@ Sisa nonmonik yang tidak terurai tadi:
 
 Bukti dengan mengembangkan: pembilang $16x^2-40x+25+71=16x^2-40x+96$. Setelah dibagi 8, hasilnya benar. Karena tidak pernah nol, tidak memiliki faktor linear real. Artinya pada $3x^2(2x^2-5x+12)$, setelah mengeluarkan faktor monomial, sisa tidak bisa lagi menjadi produk dua faktor real nonkonstan, bukan sekadar karena metode monik tidak cocok.
 
-**Peta keputusan.** Pertama bentuk baku; kedua klasifikasi koefisien dan GCF; ketiga periksa bentuk sisa. Bila monik integer, enumerasi pasangan melalui produk dan jumlah. Bila sisa tidak monik, gunakan pengelompokan yang sah jika tersedia dan tunggu metode umum. Bila faktor ditemukan, ekspansi kembali; bila tidak ada pasangan, sebut kelas dan batas kesimpulan. Bila diperlukan bukti real, gunakan kelengkapan kuadrat. Ini membedakan strategi pencarian, justifikasi, dan cakupan metode.
+**Peta keputusan.** Pertama bentuk baku; kedua klasifikasi koefisien dan GCF; ketiga periksa bentuk sisa. Bila monik integer, enumerasi pasangan melalui produk dan jumlah. Bila sisa tidak monik, gunakan pengelompokan yang sah jika tersedia dan tunggu metode umum.
+
+Bila faktor ditemukan, ekspansi kembali; bila tidak ada pasangan, sebut kelas dan batas kesimpulan. Bila diperlukan bukti real, gunakan kelengkapan kuadrat. Ini membedakan strategi pencarian, justifikasi, dan cakupan metode.
 
 ## 10. Latihan bertingkat
 
-Kerjakan dengan menunjukkan GCF bila ada, kelas koefisien, hasil kali dan jumlah yang diminta, pasangan angka atau bukti kegagalan, serta produk yang diperiksa melalui ekspansi. Nomor 1–40 variasi tanda dan kasus batas, 41–76 GCF, banyak peubah dan substitusi bentuk, 77–90 kegagalan pasangan integer, 91–94 pasangan rasional, 95–112 konsep, bukti dan review lintas materi. Untuk tiap keluarga, coba sedikitnya tiga soal sebelum membuka pembahasan; latihan lengkap tersedia jika ingin melatih kecepatan setelah menguasai alasan.
+Kerjakan dengan menunjukkan GCF bila ada, kelas koefisien, hasil kali dan jumlah yang diminta, pasangan angka atau bukti kegagalan, serta produk yang diperiksa melalui ekspansi. Nomor 1–40 variasi tanda dan kasus batas, 41–76 GCF, banyak peubah dan substitusi bentuk, 77–90 kegagalan pasangan integer, 91–94 pasangan rasional, 95–112 konsep, bukti dan review lintas materi.
+
+Untuk tiap keluarga, coba sedikitnya tiga soal sebelum membuka pembahasan; latihan lengkap tersedia jika ingin melatih kecepatan setelah menguasai alasan.
 
 1. Faktorkan dengan mencari pasangan yang cocok (keluarkan GCF dahulu bila perlu): $x^{2} + 11 x + 18$.
 2. Faktorkan dengan mencari pasangan yang cocok (keluarkan GCF dahulu bila perlu): $y^{2} + 14 y + 33$.
@@ -571,6 +587,8 @@ Kerjakan 24 soal secara mandiri. Nomor 1–12 menguji pasangan tanda, GCF, bentu
 - Monik berkoefisien integer yang tidak mempunyai pasangan integer juga tidak mempunyai faktor linear rasional (bukti keterbagian pembilang/penyebut). Namun faktor real dapat muncul melalui penyelesaian kuadrat. Bentuk substitusi $A,B$ dapat memiliki faktor lain di luar pola ini.
 - GCF dan pengelompokan tetap berlaku pada identitas tanpa membagi numerik oleh peubah. Review nonmonik telah diselesaikan dengan pemisahan tengah dan pengelompokan; metode lengkap §6.8 belum diklaim selesai.
 
-**Jejak cakupan.** R2 §6.7.1–6.7.4: pengantar, asal koefisien dari ekspansi, syarat pasangan dan tiga jenis tanda, GCF awal, seluruh latihan set A; §6.7.5–6.7.7: petunjuk tanda, kedua tanda sama/berlawanan, GCF monomial, dua peubah dan GCF bertanda; §6.7.8: semua keluarga latihan, termasuk tidak ada pasangan, pangkat tinggi, GCF banyak peubah, sisa ternyata nonmonik dan batas metode; §6.7.9: ketiga review (pengelompokan, selisih kuadrat setelah GCF, dan trinomial nonmonik yang sumber rujuk ke §6.6 tetapi membutuhkan metode lain). Semua konsep diperiksa terhadap teks penuh dan jawaban terkait. Bukti perlu/cukup, keunikan pasangan, enumerasi lengkap/batas akar, kasus nol, rasional, perbedaan kelas, kelengkapan kuadrat dan batas substitusi merupakan elaborasi orisinal. 112 latihan dan 24 evaluasi, 136 pembahasan terpisah, 198 verifikasi simbolik melalui aritmetika koefisien Fraction/vektor eksponen dan ekspansi SymPy, 594 substitusi eksak, 105 pemeriksaan enumerasi pasangan dengan daftar pembagi dan pembanding pencarian menyeluruh, 42 pemeriksaan formula manual, serta tinjauan jawaban konseptual.
+**Jejak cakupan.** R2 §6.7.1–6.7.4: pengantar, asal koefisien dari ekspansi, syarat pasangan dan tiga jenis tanda, GCF awal, seluruh latihan set A; §6.7.5–6.7.7: petunjuk tanda, kedua tanda sama/berlawanan, GCF monomial, dua peubah dan GCF bertanda; §6.7.8: semua keluarga latihan, termasuk tidak ada pasangan, pangkat tinggi, GCF banyak peubah, sisa ternyata nonmonik dan batas metode; §6.7.9: ketiga review (pengelompokan, selisih kuadrat setelah GCF, dan trinomial nonmonik yang sumber rujuk ke §6.6 tetapi membutuhkan metode lain).
+
+Semua konsep diperiksa terhadap teks penuh dan jawaban terkait. Bukti perlu/cukup, keunikan pasangan, enumerasi lengkap/batas akar, kasus nol, rasional, perbedaan kelas, kelengkapan kuadrat dan batas substitusi merupakan elaborasi orisinal. 112 latihan dan 24 evaluasi, 136 pembahasan terpisah, 198 verifikasi simbolik melalui aritmetika koefisien Fraction/vektor eksponen dan ekspansi SymPy, 594 substitusi eksak, 105 pemeriksaan enumerasi pasangan dengan daftar pembagi dan pembanding pencarian menyeluruh, 42 pemeriksaan formula manual, serta tinjauan jawaban konseptual.
 
 Berikutnya: Bab 3.2 E, R2 §6.8 dimulai hlm. 383, trinomial dengan koefisien utama selain satu; setelah itu tujuan/ringkasan dan paket jawaban E6/S6. Pendalaman persamaan kuadrat akan menyusul sesuai peta Basic Math. Kita belum menutup §6.1, §6.8 atau S6.

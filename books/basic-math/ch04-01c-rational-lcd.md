@@ -1,6 +1,8 @@
 # Bab 4.1 C — Perluasan ekspresi rasional dan penyebut bersama terkecil
 
-**Sumber akademik:** R2 Ellis–Burzynski (2009/PDF 2010), §8.5 hlm. 568–581 (PDF 576–589 hingga heading §8.6), jawaban hlm. 642–645. Visual hlm. 571,577,580 memeriksa contoh pembilang/penyebut target, faktor yang tidak membagi dan review. LCD (*least common denominator*, penyebut bersama terkecil) terkait kelipatan bersama terkecil di Bab 0.2–0.3; kredit kata *least*, *common*, *denominator* telah dibahas pada 0.3. Perluasan di sini adalah kebalikan reduksi Bab 4.1 A, dan akan dipakai pada penjumlahan. Penjelasan dan latihan dibuat baru.
+**Sumber akademik:** R2 Ellis–Burzynski (2009/PDF 2010), §8.5 hlm. 568–581 (PDF 576–589 hingga heading §8.6), jawaban hlm. 642–645. Visual hlm. 571,577,580 memeriksa contoh pembilang/penyebut target, faktor yang tidak membagi dan review. LCD (*least common denominator*, penyebut bersama terkecil) terkait kelipatan bersama terkecil di Bab 0.2–0.3; kredit kata *least*, *common*, *denominator* telah dibahas pada 0.3.
+
+Perluasan di sini adalah kebalikan reduksi Bab 4.1 A, dan akan dipakai pada penjumlahan. Penjelasan dan latihan dibuat baru.
 
 ## 1. Mengapa perlu memperbesar pecahan yang sudah sederhana?
 
@@ -74,7 +76,9 @@ Untuk
 \frac{3a}{b^2}=\frac{N}{b^3-4b}
 ```
 
-denominator target $b(b-2)(b+2)$ tidak memiliki faktor $b^2$. Jika ingin pecahan dengan numerator **polinomial**, tidak ada $N(a,b)$ yang memenuhi identitas, karena perkalian silang memberi $b^2N=3ab(b^2-4)$, sehingga $bN=3a(b^2-4)$ sebagai identitas; substitusi $b=0$ memberi $0=-12a$ untuk semua $a$, mustahil. Pada domain $b\ne0,\pm2$, numerator ekuivalen dapat ditulis sebagai ekspresi rasional $N=3a(b^2-4)/b$, tetapi itu bukan polinomial. Ini bukan prosedur perluasan sederhana yang diminta.
+denominator target $b(b-2)(b+2)$ tidak memiliki faktor $b^2$. Jika ingin pecahan dengan numerator **polinomial**, tidak ada $N(a,b)$ yang memenuhi identitas, karena perkalian silang memberi $b^2N=3ab(b^2-4)$, sehingga $bN=3a(b^2-4)$ sebagai identitas; substitusi $b=0$ memberi $0=-12a$ untuk semua $a$, mustahil.
+
+Pada domain $b\ne0,\pm2$, numerator ekuivalen dapat ditulis sebagai ekspresi rasional $N=3a(b^2-4)/b$, tetapi itu bukan polinomial. Ini bukan prosedur perluasan sederhana yang diminta.
 
 Pada kasus umum, bila numerator asal memiliki faktor yang dapat dibagi, mungkin target bukan kelipatan denominator asal tetapi tetap dapat dibangun dari **bentuk tereduksi**. Contoh $(x+3)/(x+3)=1$ dengan $x\ne-3$ dapat ditulis $(x-2)/(x-2)$ pada domain irisan $x\ne-3,2$. Ini tidak membuat denominator target kelipatan denominator asal; reduksi dulu lalu perluasan berbeda dari membangun langsung melalui satu polinomial $K$.
 
@@ -86,7 +90,9 @@ Untuk beberapa pecahan $P_i/Q_i$, penyebut bersama adalah polinomial $L$ yang da
 
 Dalam aritmetika, LCD adalah KPK positif dari denominator integer. Contoh denominator 14,21,30 mempunyai prima $14=2\cdot7$, $21=3\cdot7$, $30=2\cdot3\cdot5$. Ambil pangkat maksimum, $2\cdot3\cdot5\cdot7=210$.
 
-Dalam aljabar, LCD adalah kelipatan bersama polinomial nonnol dengan derajat minimum. Pada polinomial satu peubah dengan koefisien rasional atau real, faktor tak terurai menentukan kelipatan. Untuk contoh dasar ini kita memakai faktorisasi yang sudah tersedia dan, agar koefisien integer nyaman, memilih KPK positif dari koefisien numerik. Dalam medan rasional, faktor konstan nonnol adalah unit; misalnya 6x dan x berbeda faktor konstan tapi sama derajat dan kelipatan secara rasional. Tidak ada “nilai numerik terkecil” LCD pada semua $x$. Pilihan normalisasi koefisien positif/integer adalah konvensi yang sesuai buku sumber; derajat minimum dan faktor pangkat adalah hal utama.
+Dalam aljabar, LCD adalah kelipatan bersama polinomial nonnol dengan derajat minimum. Pada polinomial satu peubah dengan koefisien rasional atau real, faktor tak terurai menentukan kelipatan. Untuk contoh dasar ini kita memakai faktorisasi yang sudah tersedia dan, agar koefisien integer nyaman, memilih KPK positif dari koefisien numerik.
+
+Dalam medan rasional, faktor konstan nonnol adalah unit; misalnya 6x dan x berbeda faktor konstan tapi sama derajat dan kelipatan secara rasional. Tidak ada “nilai numerik terkecil” LCD pada semua $x$. Pilihan normalisasi koefisien positif/integer adalah konvensi yang sesuai buku sumber; derajat minimum dan faktor pangkat adalah hal utama.
 
 Apabila factorization tersedia sebagai
 
@@ -95,7 +101,9 @@ Q_1=c_1 F_1^{a_1}F_2^{b_1}\cdots,\quad
 Q_2=c_2 F_1^{a_2}F_2^{b_2}\cdots,
 ```
 
-setiap kelipatan bersama membutuhkan setidaknya $\max(a_1,a_2)$ untuk faktor $F_1$, dst. Mengambil maksimum tiap faktor cukup karena setiap denominator membagi produk itu. Maka produk tersebut dengan KPK koefisien integer adalah LCD menurut konvensi. Bukti keunikan faktorisasi polinomial lengkap berada di aljabar lanjutan; untuk keluarga faktor yang kita pakai, dapat memeriksa keterbagian secara langsung. Jangan mengambil minimum (itu FPB) atau mengalikan semua denominator tanpa menghapus duplikasi faktor.
+setiap kelipatan bersama membutuhkan setidaknya $\max(a_1,a_2)$ untuk faktor $F_1$, dst. Mengambil maksimum tiap faktor cukup karena setiap denominator membagi produk itu. Maka produk tersebut dengan KPK koefisien integer adalah LCD menurut konvensi.
+
+Bukti keunikan faktorisasi polinomial lengkap berada di aljabar lanjutan; untuk keluarga faktor yang kita pakai, dapat memeriksa keterbagian secara langsung. Jangan mengambil minimum (itu FPB) atau mengalikan semua denominator tanpa menghapus duplikasi faktor.
 
 ### Menemukan LCD menurut keluarga
 
@@ -168,7 +176,9 @@ LCD $L=x^2(x+4)(x+3)(x-3)^2$ dan domain $x\ne0,-4,-3,3$. Pembilang baru berturut
 4. $(y^2-4y-12)/(y-6)=(y-6)(y+2)/(y-6)=y+2$, $y\ne6$.
 5. $\frac{x^2-8x+16}{x^2-2x-8}\div\frac{x^2+x-12}{x^2+3x}=\frac{(x-4)^2}{(x-4)(x+2)}\frac{x(x+3)}{(x+4)(x-3)}=\frac{x(x+3)(x-4)}{(x+2)(x+4)(x-3)}$, domain $x\ne4,-2,0,-3,-4,3$.
 
-**Audit editorial:** contoh 8.63 hlm. 571 menyebut target numerator $5x^2-20x$, namun baris akhir mencetak $5x^2-20$ dan $N=5x^2-20$. Proses faktor $x-4$ yang benar menentukan denominator $N=(x+3)(x-4)$, domain $x\ne-3,4$; titik $x=0$ masih sah. Soal 8.249 hlm. 577 memberi denominator target $b^3-b$ dari denominator asal $b^2$; bukan kelipatan polinomial dan numerator $2a$ tidak membatalkan kekurangan faktor $b$. Tidak ada numerator polinomial yang cocok secara umum; kita ajarkan keluarga ini melalui contoh baru dengan batasnya. Seluruh perluasan dan LCD membawa domain dan memperjelas pilihan koefisien.
+**Audit editorial:** contoh 8.63 hlm. 571 menyebut target numerator $5x^2-20x$, namun baris akhir mencetak $5x^2-20$ dan $N=5x^2-20$. Proses faktor $x-4$ yang benar menentukan denominator $N=(x+3)(x-4)$, domain $x\ne-3,4$; titik $x=0$ masih sah.
+
+Soal 8.249 hlm. 577 memberi denominator target $b^3-b$ dari denominator asal $b^2$; bukan kelipatan polinomial dan numerator $2a$ tidak membatalkan kekurangan faktor $b$. Tidak ada numerator polinomial yang cocok secara umum; kita ajarkan keluarga ini melalui contoh baru dengan batasnya. Seluruh perluasan dan LCD membawa domain dan memperjelas pilihan koefisien.
 
 ## 7. Latihan bertingkat (143 soal)
 

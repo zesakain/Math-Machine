@@ -67,7 +67,24 @@ def rewrite_links(text: str, source: str, targets: dict[str, str] | None = None)
             destination = (posixpath.relpath(mapped, posixpath.dirname(targets[source]) or ".")
                            if mapped is not None else REPO + resolved)
         return match[1] + destination + (marker + fragment if marker else "") + match[3]
-    return LINK.sub(replace, text)
+    # Do not interpret multiplication such as [(a+b)](c+d) as a link.
+    # Protect all fenced blocks, inline code and supported inline math.
+    protected = re.compile(
+        r"^\x60{3}[^\n]*\n.*?^\x60{3}[ \t]*$"
+        r"|\x60[^\x60\n]*\x60"
+        r"|(?<!\\)\$(?!\$)[^$\n]+?(?<!\\)\$"
+        r"|\\\([^\n]*?\\\)"
+        r"|(?m:^\$\$[ \t]*\n.*?^\$\$[ \t]*$)",
+        re.M | re.S,
+    )
+    result = []
+    last = 0
+    for match in protected.finditer(text):
+        result.append(LINK.sub(replace, text[last:match.start()]))
+        result.append(match[0])
+        last = match.end()
+    result.append(LINK.sub(replace, text[last:]))
+    return "".join(result)
 
 
 def normalize_headings(text: str, slug: str, name: str, depth: int = 2) -> str:

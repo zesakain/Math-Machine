@@ -68,7 +68,9 @@ Definisi yang kita gunakan: pertidaksamaan linear satu variabel mempunyai bentuk
 
 Contohnya $-2(3x+1)>7-x$ dan $(4t-3)/5\le t+2$. Noncontoh: $x^2<9$ (kuadrat), $x<2y+1$ (dua peubah), $x\ne2$ (relasi tidak sama, bukan bentuk yang sedang kita klasifikasikan) dan $3/(x-1)>0$ (rasional, domain berlubang).
 
-Kita sebut $S=\{x\in D:P(x)\}$ himpunan solusi dari proposisi $P(x)$ pada domain $D$. Tidak semua soal memberi domain secara eksplisit; untuk latihan aljabar linear, asumsi standar kita ialah $D=\mathbb R$. Persamaan linear dengan koefisien bersih nonnol hanya mempunyai satu solusi real; pertidaksamaan linear dengan koefisien bersih nonnol memiliki satu sinar real, jadi tak hingga banyak solusi. Kasus degenerat (koefisien peubah habis setelah penyederhanaan) dapat memiliki semua real atau tidak ada solusi.
+Kita sebut $S=\{x\in D:P(x)\}$ himpunan solusi dari proposisi $P(x)$ pada domain $D$. Tidak semua soal memberi domain secara eksplisit; untuk latihan aljabar linear, asumsi standar kita ialah $D=\mathbb R$. Persamaan linear dengan koefisien bersih nonnol hanya mempunyai satu solusi real; pertidaksamaan linear dengan koefisien bersih nonnol memiliki satu sinar real, jadi tak hingga banyak solusi.
+
+Kasus degenerat (koefisien peubah habis setelah penyederhanaan) dapat memiliki semua real atau tidak ada solusi.
 
 Pertanyaan diagnostik: apakah bilangan $0$ memenuhi $-3x+1\ge1$? Ya, substitusi memberi $1\ge1$. Apakah ia memenuhi $-3x+1>1$? Tidak. Satu perubahan kecil pada simbol mengubah keanggotaan titik batas. Bila domain hanya bilangan bulat dalam suatu rentang terbatas, himpunan solusi dapat juga berhingga; pernyataan "tak hingga atau kosong" tadi berlaku untuk satu pertidaksamaan linear pada seluruh real, bukan sembarang domain atau majemuk.
 
@@ -94,7 +96,9 @@ Untuk bilangan real sembarang $t$, perhatikan perbedaan dua posisi setelah ditam
 
 Selisih tidak berubah. Jadi $a<b$ jika dan hanya jika $a+t<b+t$. Mengambil $t=-u$ membuktikan aturan pengurangan untuk sembarang $u$.
 
-Dua langkah sekaligus benar: jika $a\le b$, $c\le d$, maka $a+c\le b+d$. Penjelasannya $(b+d)-(a+c)=(b-a)+(d-c)\ge0$. Jika sedikitnya satu relasi asal ketat, jumlah selisih positif sehingga relasi hasil juga ketat. Noncontoh untuk pengurangan per pasangan: dari $1<3$ dan $2<10$, kita **tidak** dapat menyimpulkan $1-2<3-10$; faktanya $-1>-7$. Kalau hendak memperoleh batas selisih, gunakan $a\le b$ dan $c\le d$ untuk mendapatkan $a-d\le b-c$. Sebab $c\le d$ mengakibatkan $-d\le-c$.
+Dua langkah sekaligus benar: jika $a\le b$, $c\le d$, maka $a+c\le b+d$. Penjelasannya $(b+d)-(a+c)=(b-a)+(d-c)\ge0$. Jika sedikitnya satu relasi asal ketat, jumlah selisih positif sehingga relasi hasil juga ketat.
+
+Noncontoh untuk pengurangan per pasangan: dari $1<3$ dan $2<10$, kita **tidak** dapat menyimpulkan $1-2<3-10$; faktanya $-1>-7$. Kalau hendak memperoleh batas selisih, gunakan $a\le b$ dan $c\le d$ untuk mendapatkan $a-d\le b-c$. Sebab $c\le d$ mengakibatkan $-d\le-c$.
 
 ### 3.2 Perkalian oleh faktor positif
 
@@ -234,7 +238,11 @@ Sebuah grafik persamaan atau pertidaksamaan adalah representasi geometris semua 
 
 Untuk satu koordinat, kita menggambar satu sumbu, melabeli dengan huruf variabel (misalnya $x$), menandai nol bila berada di area gambar, dan memilih satuan skala seragam. Jika nilai yang relevan $-80$ dan $-60$, jarak per tanda bisa 20, bukan harus satu. Yang penting beda nilai sebanding jarak pada gambar.
 
-Untuk dua koordinat real bebas, ruang acuan biasanya $\mathbb R^2$ dengan dua sumbu saling tegak lurus; asal $(0,0)$ adalah perpotongan. Dalam tiga koordinat, $\mathbb R^3$ memakai tiga sumbu yang saling tegak lurus dalam ruang. Pada gambar datar sumbu ketiga dapat tampak miring karena proyeksi, bukan karena benar-benar kehilangan sifat tegak lurus. Lebih dari tiga koordinat dapat didefinisikan sebagai tupel berurutan $(x_1,\ldots,x_n)$; kita tidak perlu menggambar empat sumbu ortogonal di kertas. Sumbu horizontal $x$ biasanya variabel bebas dan sumbu vertikal $y$ variabel terikat jika persamaan diberikan sebagai $y=f(x)$. Ini konvensi, bukan keharusan untuk setiap relasi.
+Untuk dua koordinat real bebas, ruang acuan biasanya $\mathbb R^2$ dengan dua sumbu saling tegak lurus; asal $(0,0)$ adalah perpotongan. Dalam tiga koordinat, $\mathbb R^3$ memakai tiga sumbu yang saling tegak lurus dalam ruang.
+
+Pada gambar datar sumbu ketiga dapat tampak miring karena proyeksi, bukan karena benar-benar kehilangan sifat tegak lurus. Lebih dari tiga koordinat dapat didefinisikan sebagai tupel berurutan $(x_1,\ldots,x_n)$; kita tidak perlu menggambar empat sumbu ortogonal di kertas.
+
+Sumbu horizontal $x$ biasanya variabel bebas dan sumbu vertikal $y$ variabel terikat jika persamaan diberikan sebagai $y=f(x)$. Ini konvensi, bukan keharusan untuk setiap relasi.
 
 Contoh dimensi yang lebih tinggi: persamaan $3u-2v+5w-z=7$ memakai empat koordinat lingkungan; himpunan solusinya sendiri tidak otomatis berdimensi empat, karena menentukan $u,v,w$ sudah menentukan $z$. Pembuktian umum dimensi intrinsik dilanjutkan dalam geometri dan Linear Algebra. Tidak perlu berspekulasi tentang alam semesta fisik untuk memahami definisi ruang koordinat.
 
@@ -367,11 +375,15 @@ Karena $172/15=11+7/15$, batas bulat terbesar 11. Himpunan jawaban tepat $\{0,1,
 
 ### 7.2 Ukuran persegi panjang dan pertanyaan tentang maksimum
 
-Sebuah bidang persegi panjang mempunyai panjang tetap 7 meter. Lebar $w$ positif, luas harus kurang dari 42 meter persegi. Maka $0<w<6$ setelah membagi 7. Apakah lebar terbesar ada? Tidak jika lebar real, menggunakan pembuktian titik tengah tadi. Jika lebar dibatasi bilangan bulat positif dalam meter, himpunannya $\{1,2,3,4,5\}$ dan terbesar 5. Batas luas yang sama mempunyai jawaban berbeda karena domain berbeda. Pengukuran fisik dengan resolusi alat tertentu dapat pula mengubah domain; model harus mengatakannya, bukan menebak.
+Sebuah bidang persegi panjang mempunyai panjang tetap 7 meter. Lebar $w$ positif, luas harus kurang dari 42 meter persegi. Maka $0<w<6$ setelah membagi 7. Apakah lebar terbesar ada? Tidak jika lebar real, menggunakan pembuktian titik tengah tadi.
+
+Jika lebar dibatasi bilangan bulat positif dalam meter, himpunannya $\{1,2,3,4,5\}$ dan terbesar 5. Batas luas yang sama mempunyai jawaban berbeda karena domain berbeda. Pengukuran fisik dengan resolusi alat tertentu dapat pula mengubah domain; model harus mengatakannya, bukan menebak.
 
 ### 7.3 Dua kuantitas berbanding, batas belum tentu tercapai
 
-Dua besaran positif $p,q$ memenuhi $p=4q$ dan selisih yang lebih besar dikurangi yang kecil kurang dari 21. Substitusi $4q-q<21$ memberi $0<q<7$, dan $0<p<28$ dengan $p=4q$. Tidak ada besaran terbesar maupun terkecil dalam domain real positif: setiap solusi memiliki tetangga lebih besar dan lebih kecil yang masih memenuhi. Jika membolehkan $q=0$, pasangan $(0,0)$ menjadi minimum, jika domain integer positif minimum $(4,1)$ dan maksimum $(24,6)$. Pertanyaannya tidak boleh hanya dijawab "$q=7$": itu melanggar batas ketat. Seluruh pasangan, bukan dua interval bebas, harus tetap dihubungkan oleh persamaan $p=4q$.
+Dua besaran positif $p,q$ memenuhi $p=4q$ dan selisih yang lebih besar dikurangi yang kecil kurang dari 21. Substitusi $4q-q<21$ memberi $0<q<7$, dan $0<p<28$ dengan $p=4q$. Tidak ada besaran terbesar maupun terkecil dalam domain real positif: setiap solusi memiliki tetangga lebih besar dan lebih kecil yang masih memenuhi.
+
+Jika membolehkan $q=0$, pasangan $(0,0)$ menjadi minimum, jika domain integer positif minimum $(4,1)$ dan maksimum $(24,6)$. Pertanyaannya tidak boleh hanya dijawab "$q=7$": itu melanggar batas ketat. Seluruh pasangan, bukan dua interval bebas, harus tetap dihubungkan oleh persamaan $p=4q$.
 
 ### 7.4 Ambang dan model dua pilihan
 
@@ -397,7 +409,9 @@ Saat jawaban berbeda dari buku atau kalkulator, jangan menyalin hasil yang kelih
 6. Apakah domain mengizinkan pecahan, nol, atau negatif? Irisan hasil aljabar dengan domain awal selalu diperlukan.
 7. Apakah setiap perubahan ekuivalen? Satu contoh benar saja belum membuktikan tidak ada solusi lain.
 
-Review R2 di akhir §5.7 dan §7.2 menghubungkan bab ini dengan materi sebelumnya dan persamaan dua peubah. Kerjakan review berikut setelah latihan utama, bukan sebelum memahami metode. Untuk dua peubah, substitusi satu koordinat yang diberikan menurunkan persoalan ke satu variabel. Misalnya $2y=3(2x-1)$ dan $x=4$ memberi $2y=21$, $y=21/2$; pasangan yang memenuhi adalah $(4,21/2)$, bukan hanya satu nilai tanpa koordinat yang diberikan. Kita akan merinci grafik dua peubah pada 4.4.
+Review R2 di akhir §5.7 dan §7.2 menghubungkan bab ini dengan materi sebelumnya dan persamaan dua peubah. Kerjakan review berikut setelah latihan utama, bukan sebelum memahami metode. Untuk dua peubah, substitusi satu koordinat yang diberikan menurunkan persoalan ke satu variabel.
+
+Misalnya $2y=3(2x-1)$ dan $x=4$ memberi $2y=21$, $y=21/2$; pasangan yang memenuhi adalah $(4,21/2)$, bukan hanya satu nilai tanpa koordinat yang diberikan. Kita akan merinci grafik dua peubah pada 4.4.
 
 Kredit R2 hlm. 321 dan 419 untuk tipe review pendahulu/penerus, termasuk ekspansi, pangkat hasil kali, tanda bertingkat, faktor bersama, persen, keliling, dan substitusi dua peubah.
 

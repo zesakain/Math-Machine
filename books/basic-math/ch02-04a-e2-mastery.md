@@ -19,9 +19,15 @@ Sasaran bukan daftar yang selesai karena dibaca. Setiap sasaran memerlukan soal 
 
 **Variabel dan konstanta.** Variabel adalah simbol yang dapat mengambil beberapa nilai dari suatu himpunan. Konstanta melambangkan satu nilai tetap, meski kita belum mengetahui nilainya. Misalnya $h$ panjang sebuah meja tetap yang belum diukur; ia konstanta tak diketahui dalam model itu. Simbol $t$ untuk waktu pengukuran berulang adalah variabel dalam model. Huruf itu sendiri tidak menentukan peran; konteks menentukan.
 
-Operasi biner adalah aturan mengenai pasangan input. Pada bilangan real, tambah, kurang dan kali terdefinisi untuk semua pasangan; bagi terdefinisi jika pembagi nonnol. Relasi $=$ simetris; $a<b$ berarti posisi $a$ di kiri $b$. Negasi $a\not<b$ berarti $a\ge b$, termasuk sama, sehingga berbeda dari $a>b$. Kurung biasa, siku, kurawal sebagai kelompok serta garis pecahan menjaga cakupan; setelah kelompok, kerjakan pangkat, kali/bagi setingkat dari kiri ke kanan, tambah/kurang setingkat dari kiri ke kanan.
+Operasi biner adalah aturan mengenai pasangan input. Pada bilangan real, tambah, kurang dan kali terdefinisi untuk semua pasangan; bagi terdefinisi jika pembagi nonnol. Relasi $=$ simetris; $a<b$ berarti posisi $a$ di kiri $b$.
 
-**Garis bilangan.** Satu titik terkait satu koordinat; grafik bilangan pada garis adalah titiknya. Konvensi buku ini natural $\{1,2,\ldots\}$, cacah $\{0,1,2,\ldots\}$, integer mencakup negatif, rasional $a/b$ ($a,b$ integer dan $b\ne0$), irasional real yang tidak rasional (desimal tak berakhir dan tidak akhirnya berulang). Natural ⊂ cacah ⊂ integer ⊂ rasional ⊂ real, irasional juga bagian real tetapi tidak beririsan dengan rasional. Nol tak positif dan tak negatif. Batas $<,\le$ membedakan titik terbuka dari tertutup; jarak dua titik $|a-b|$ selalu nonnegatif. Bilangan real “dua digit” perlu definisi: jika berarti integer dengan dua digit magnitudo, minimum -99; jika berarti real dengan bagian integer dua digit dalam magnitudo, rentang negatif bisa mendekati -100 tanpa mencapai. Jangan menjawab istilah tak jelas seakan definisi tunggal.
+Negasi $a\not<b$ berarti $a\ge b$, termasuk sama, sehingga berbeda dari $a>b$. Kurung biasa, siku, kurawal sebagai kelompok serta garis pecahan menjaga cakupan; setelah kelompok, kerjakan pangkat, kali/bagi setingkat dari kiri ke kanan, tambah/kurang setingkat dari kiri ke kanan.
+
+**Garis bilangan.** Satu titik terkait satu koordinat; grafik bilangan pada garis adalah titiknya. Konvensi buku ini natural $\{1,2,\ldots\}$, cacah $\{0,1,2,\ldots\}$, integer mencakup negatif, rasional $a/b$ ($a,b$ integer dan $b\ne0$), irasional real yang tidak rasional (desimal tak berakhir dan tidak akhirnya berulang).
+
+Natural ⊂ cacah ⊂ integer ⊂ rasional ⊂ real, irasional juga bagian real tetapi tidak beririsan dengan rasional. Nol tak positif dan tak negatif. Batas $<,\le$ membedakan titik terbuka dari tertutup; jarak dua titik $|a-b|$ selalu nonnegatif.
+
+Bilangan real “dua digit” perlu definisi: jika berarti integer dengan dua digit magnitudo, minimum -99; jika berarti real dengan bagian integer dua digit dalam magnitudo, rentang negatif bisa mendekati -100 tanpa mencapai. Jangan menjawab istilah tak jelas seakan definisi tunggal.
 
 **Sifat operasi.** Ketertutupan: hasil operasi tetap dalam himpunan dan operasi berlaku pada domain yang diklaim. Komutatif menukar urutan, asosiatif mengubah pengelompokan, distributif mengalikan terhadap setiap suku. $0$ identitas penjumlahan, $1$ identitas perkalian. Lawan $-a$ adalah invers aditif; $1/a$ invers perkalian untuk $a\ne0$. Unik: jika $a+b=1$ tidak berarti $b$ invers perkalian; operasi yang diminta harus benar. Faktor nol membuat seluruh produk nol.
 
@@ -78,7 +84,11 @@ Untuk integer $n,m\ge0$, $4a^{2n+3}\cdot 3a^{m+1}=12a^{2n+m+4}$. Untuk $x\ne-2,3
 
 Domain asli tetap berlaku, karena denominator bisa nol. Simbol indeks dari huruf lain atau simbol arbitrer mengikuti hukum yang sama jika bilangan indeks memenuhi syarat. Dalam $x^{p}x^{r}/x^q$, untuk $x\ne0$ serta indeks integer, hasil $x^{p+r-q}$. Bila selisih negatif, bentuk invers boleh ditulis.
 
-**Catatan sumber:** §2.8 mendeskripsikan operasi biner secara singkat, di sini dipertegas sebagai aturan dari pasangan terurut ke nilai. Hlm. 98 butir 2.460/461 menguji perbedaan simbol negasi/relasi; visual memastikan simbol tidak hilang dalam ekstraksi. Butir 2.533 hlm. 102 dan kuncinya hlm. 119 diperiksa visual: kelompok ketiga tidak berpangkat tiga; angka 3 adalah pangkat kelompok kedua. Prinsip yang digunakan adalah setiap basis berpangkat $n$ diulang tepat $n$ kali. Kunci 2.590 (hlm. 120) memberi 1 namun syarat basis pembilang dan penyebut tidak nol harus dipertahankan. Pembahasan 2.487/488 tentang “dua digit” diperjelas dengan definisi himpunan. Paket baru mengajarkan keluarga keterampilan dan memperbaiki syarat, bukan menyalin kunci.
+**Catatan sumber:** §2.8 mendeskripsikan operasi biner secara singkat, di sini dipertegas sebagai aturan dari pasangan terurut ke nilai. Hlm. 98 butir 2.460/461 menguji perbedaan simbol negasi/relasi; visual memastikan simbol tidak hilang dalam ekstraksi.
+
+Butir 2.533 hlm. 102 dan kuncinya hlm. 119 diperiksa visual: kelompok ketiga tidak berpangkat tiga; angka 3 adalah pangkat kelompok kedua. Prinsip yang digunakan adalah setiap basis berpangkat $n$ diulang tepat $n$ kali.
+
+Kunci 2.590 (hlm. 120) memberi 1 namun syarat basis pembilang dan penyebut tidak nol harus dipertahankan. Pembahasan 2.487/488 tentang “dua digit” diperjelas dengan definisi himpunan. Paket baru mengajarkan keluarga keterampilan dan memperbaiki syarat, bukan menyalin kunci.
 
 ## 4. Latihan tambahan (143 soal)
 

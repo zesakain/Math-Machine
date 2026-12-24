@@ -14,7 +14,9 @@
 | Waktu paruh | *Half-life*. | Interval yang membuat model amount berkurang menjadi setengah, jika rate fractional constant. |
 | Parameter | Yunani *para* dan *metron*, ukuran. | Konstanta yang memilih anggota keluarga fungsi, bukan selalu input bebas. |
 
-Dalam Bab 2.3 D, untuk a>0 dan x=m/n rasional (n>0), $a^{m/n}=(\sqrt[n]{a})^m$ dengan akar positif dan inverse jika m negative. Tidak cukup menulis formula ini saat x irasional karena tidak ada pasangan integer m,n yang tepat. R1 secara jujur **mengasumsikan keberadaan** perluasan pangkat real a^x, dengan sifat EXP1–4, tanpa membuktikan analisis/kelengkapan real. Kita mengikuti status tersebut; calculus akan mengembangkan exp dari limit/series/integral. Jangan mendefinisikan a^π melalui sekadar decimal truncation tanpa membuktikan limit exists and independent approximation.
+Dalam Bab 2.3 D, untuk a>0 dan x=m/n rasional (n>0), $a^{m/n}=(\sqrt[n]{a})^m$ dengan akar positif dan inverse jika m negative. Tidak cukup menulis formula ini saat x irasional karena tidak ada pasangan integer m,n yang tepat. R1 secara jujur **mengasumsikan keberadaan** perluasan pangkat real a^x, dengan sifat EXP1–4, tanpa membuktikan analisis/kelengkapan real.
+
+Kita mengikuti status tersebut; calculus akan mengembangkan exp dari limit/series/integral. Jangan mendefinisikan a^π melalui sekadar decimal truncation tanpa membuktikan limit exists and independent approximation.
 
 Asumsi untuk setiap a,b>0 dan x,y real:
 
@@ -26,9 +28,15 @@ Nilai a^x positive (as part of exponential function extension). Dari a^0=a^{0+0}
    
 Jika a>1, x>0⇒a^x>1, x<0⇒0<a^x<1. Jika 0<a<1, b=1/a>1 dan a^x=b^{−x} dari power/product identities, sehingga x<y ⇒−x>−y⇒a^x>a^y: strictly decreasing, positive all. Jika a=1, exponent extension gives 1^x=1 (1^x=(1·1)^x=(1^x)^2 and positive), constant. a=0 tidak bisa mendefinisikan all real x karena negative powers; a<0 tidak real untuk arbitrary rational/irrational x. 
    
-Exponential graph domain R, range (0,∞) untuk a≠1 (surjectivity ke positive R diasumsikan seperti R1 §5); y-intercept1; no x-intercept; horizontal asymptote y=0 ketika x→−∞ bagi a>1, x→+∞ bagi a<1. Untuk integer n≥0, a^n grows unbounded as a>1 (write a=1+δ, δ>0; (1+δ)^n≥1+nδ from induction or binomial positivity; proof induction later); inverse tends0 opposite. Monotonic extends bounds to real x via adjacent integers. Continuity assumed as part of standard extension, not established from sample tables; can be derived from inequalities/power laws and completeness in Precalculus. 
+Exponential graph domain R, range (0,∞) untuk a≠1 (surjectivity ke positive R diasumsikan seperti R1 §5); y-intercept1; no x-intercept; horizontal asymptote y=0 ketika x→−∞ bagi a>1, x→+∞ bagi a<1. Untuk integer n≥0, a^n grows unbounded as a>1 (write a=1+δ, δ>0; (1+δ)^n≥1+nδ from induction or binomial positivity; proof induction later); inverse tends0 opposite.
+
+Monotonic extends bounds to real x via adjacent integers. Continuity assumed as part of standard extension, not established from sample tables; can be derived from inequalities/power laws and completeness in Precalculus.
    
-Sample a=3, x=−2,−1,−1/2,0,1/2,1,2 gives 1/9,1/3,1/√3,1,√3,3,9. a=1/3 gives reciprocal order, graph reflection in y-axis since (1/3)^x=3^{−x}. For 1<a<b, at x>0, b^x>a^x (ratio (b/a)^x>1); at x<0, b^x<a^x; x=0 equal. Source "which steeper" graph comparison means growth higher for x>0 and lower for x<0, not formal derivative steepness at every negative x. Derivative later: slope as local rate not identical to height comparison. Graph f(x)=C a^{kx}, C>0, y-intercept C. For a>1, k>0 growth, k<0 decay, k=0 constant. If 0<a<1 signs reverse; express as base>1 and signed exponent for consistent convention.
+Sample a=3, x=−2,−1,−1/2,0,1/2,1,2 gives 1/9,1/3,1/√3,1,√3,3,9. a=1/3 gives reciprocal order, graph reflection in y-axis since (1/3)^x=3^{−x}. For 1<a<b, at x>0, b^x>a^x (ratio (b/a)^x>1); at x<0, b^x<a^x; x=0 equal.
+
+Source "which steeper" graph comparison means growth higher for x>0 and lower for x<0, not formal derivative steepness at every negative x. Derivative later: slope as local rate not identical to height comparison.
+
+Graph f(x)=C a^{kx}, C>0, y-intercept C. For a>1, k>0 growth, k<0 decay, k=0 constant. If 0<a<1 signs reverse; express as base>1 and signed exponent for consistent convention.
 
 ![Exponential and inverse log graph](assets/exp-log-graphs.svg)
 
@@ -44,7 +52,9 @@ if t real, C=P(0); this interpolation is additional modeling assumption, not imp
    
 Contoh hypothetical inventory doubles every 4 days, C=75. P(t)=75·2^{t/4}; t=0 75,4 150,8 300,12 600. At t=2 model gives75√2, noninteger acceptable as modeled expectation. Triples every 30 years starting 20,000, formula 20000·3^{t/30}, after 60 years180000,90 years540000. Doubling every 5 min starting 2,000, model 2000·2^{t/5}, after 20 min32000. Note exponent t/τ dimensionless, if t minutes τ minutes, convert hours before substitution. 
    
-General function C a^{kt}: C initial. If k has unit reciprocal time, exponent dimensionless. Decay e.g. A(t)=48·2^{-t/6}; time unit years, A(6)=24, A(12)=12, A(−6)=96 mathematically, negative time may outside physical model domain t≥0. In R1 §13.4 radiation/decay models express decreasing quantity; we treat abstract decay constant, not instructions for handling any substance. R1 p337 exercise4 states initial 4 g but formula coefficient5; both can't be true, verified visual. Formula f(t)=5a^{-3t} yields f(0)=5; if initial amount 4 intended, use 4a^{-3t}. Any answer must declare which data assumed. Our examples consistent. 
+General function C a^{kt}: C initial. If k has unit reciprocal time, exponent dimensionless. Decay e.g. A(t)=48·2^{-t/6}; time unit years, A(6)=24, A(12)=12, A(−6)=96 mathematically, negative time may outside physical model domain t≥0. In R1 §13.4 radiation/decay models express decreasing quantity; we treat abstract decay constant, not instructions for handling any substance. R1 p337 exercise4 states initial 4 g but formula coefficient5; both can't be true, verified visual.
+
+Formula f(t)=5a^{-3t} yields f(0)=5; if initial amount 4 intended, use 4a^{-3t}. Any answer must declare which data assumed. Our examples consistent.
    
 If a=16, C=3, exponent t in hours, f(1/4)=3·16^{1/4}=6, f(1/2)=12, f(1)=48. Distinguish t=quarter,half from 5 hours. For decay C=80, base2, exponent−0.01t with t years, t=100 gives40,500 gives80/32=2.5,1000 gives80/1024. Exact ratio even if tiny, not zero; under model no finite t with quantity exactly zero. 
    
@@ -67,7 +77,9 @@ Graph log inverse a^x: switch x,y, reflection on line y=x. Domain (0,∞), range
 Proof LOG1: x,y>0, let u=log_a x,v=log_a y. Then xy=a^u a^v=a^{u+v}, so log_a(xy)=u+v by uniqueness.
 LOG2: log_a1=0 since a^0=1.
 LOG3: if a>1 and 0<x<y, suppose u≥v; exponential monotone implies x≥y, contradiction, so log x<log y. For 0<a<1 inequality reverses. 
-Quotient log_a(x/y)=log_a x−log_a y, since x/y=a^{u−v}; x,y positive. Power log_a(x^r)=r log_a x, x>0 and r real: x=a^u ⇒x^r=a^{ur}. If x<0 and power even yields positive, log(x²) may exist but 2log x undefined; use $\log_a(x^2)=2\log_a|x|$ for x≠0. Do not claim log(x+y)=log x+log y. Counterexample base2, log2(2+2)=2, sum1+1=2 coincidentally same; choose x=y=1: log2 2=1 but sum0. Likewise log of a product of two negative numbers may exist (product positive) but splitting each log invalid. All identities preserve their domain. 
+Quotient log_a(x/y)=log_a x−log_a y, since x/y=a^{u−v}; x,y positive. Power log_a(x^r)=r log_a x, x>0 and r real: x=a^u ⇒x^r=a^{ur}. If x<0 and power even yields positive, log(x²) may exist but 2log x undefined; use $\log_a(x^2)=2\log_a|x|$ for x≠0. Do not claim log(x+y)=log x+log y.
+
+Counterexample base2, log2(2+2)=2, sum1+1=2 coincidentally same; choose x=y=1: log2 2=1 but sum0. Likewise log of a product of two negative numbers may exist (product positive) but splitting each log invalid. All identities preserve their domain.
    
 Change of base with b>0,b≠1: let z=log_a y, so y=a^z. Apply log_b: log_b y=z log_b a. Denominator nonzero because a≠1. Therefore
 
@@ -75,7 +87,11 @@ Change of base with b>0,b≠1: let z=log_a y, so y=a^z. Apply log_b: log_b y=z l
 \log_a y=\frac{\log_b y}{\log_b a}.
 ```
 
-R1 uses symbol e for an arbitrary fixed base>1 when discussing formalism, and mentions there is one especially useful base in calculus. Modern standard $e\approx2.71828$ Euler number, $\ln=\log_e$ natural logarithm. R1 exercise p341 supposes base chosen so log2=0.6; that hypothetical base $b=2^{1/0.6}=2^{5/3}$ is **not** standard Euler e. In that exercise, log denotes fixed hypothetical base b; e used as arbitrary letter. Use notation log_b to avoid confusion. E.g. if log_b2=0.6 then log_b(2^{3/5})=0.36, log_b(2^{5/2})=1.5, log_b(2^{1/6})=0.1, log_b8=1.8, log_b(1/2)=−0.6, log_b(1/16)=−2.4. If a arbitrary positive, log_b(a^x)=x log_b a by property power; valid even base a<1. Euler e definition and calculus reasons will be developed later; for now ln properties apply given same base assumptions.
+R1 uses symbol e for an arbitrary fixed base>1 when discussing formalism, and mentions there is one especially useful base in calculus. Modern standard $e\approx2.71828$ Euler number, $\ln=\log_e$ natural logarithm. R1 exercise p341 supposes base chosen so log2=0.6; that hypothetical base $b=2^{1/0.6}=2^{5/3}$ is **not** standard Euler e. In that exercise, log denotes fixed hypothetical base b; e used as arbitrary letter.
+
+Use notation log_b to avoid confusion. E.g. if log_b2=0.6 then log_b(2^{3/5})=0.36, log_b(2^{5/2})=1.5, log_b(2^{1/6})=0.1, log_b8=1.8, log_b(1/2)=−0.6, log_b(1/16)=−2.4. If a arbitrary positive, log_b(a^x)=x log_b a by property power; valid even base a<1.
+
+Euler e definition and calculus reasons will be developed later; for now ln properties apply given same base assumptions.
 
 ## 4. Solving equations and calibrating models
 

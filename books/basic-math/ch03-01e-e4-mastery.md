@@ -4,7 +4,11 @@ Ini bukan bab yang memperkenalkan jenis operasi baru. Kita akan **mengintegrasik
 
 **Prasyarat:** [1.1](ch01-01-language.md), [1.2](ch01-02-operation-laws.md), [1.3 A](ch01-03-equations.md), [2.3 A–B](ch02-03-exponents.md), [3.1 A](ch03-01-polynomials.md), [3.1 B](ch03-01b-polynomial-products.md), [3.1 C](ch03-01c-special-products.md), dan [3.1 D](ch03-01d-structure-evaluation.md).
 
-**Kredit dan batas:** R2 Wade Ellis dan Denny Burzynski, *Elementary Algebra*, revisi koleksi 2009/PDF 2010: tujuan §4.1 hlm. 197–198 hingga heading berikutnya, ringkasan §4.9 hlm. 249–250, suplementasi §4.10 hlm. 250–257, ujian §4.11 hlm. 257–258 dan bagian jawaban S4 hlm. 259–275 (hlm. 276 kosong dari materi ajar, Bab 5 mulai hlm. 277). Semua dibaca sampai batas heading. Gambar halaman 197, 249–250, 252–258, 272–275 diperiksa untuk notasi, termasuk rumus rasional majemuk dan bentuk berpangkat nol. Paket ini menyusun tujuan terukur, ringkasan, latihan, ujian, kunci dan remediasi **orisinal**, tidak mereproduksi kumpulan soal sumber. Kredit rincian isi §§4.2–4.8 tetap diberikan di Bab 3.1 A–D dan [register akademik](../../REFERENCES.md#r2).
+**Kredit dan batas:** R2 Wade Ellis dan Denny Burzynski, *Elementary Algebra*, revisi koleksi 2009/PDF 2010: tujuan §4.1 hlm. 197–198 hingga heading berikutnya, ringkasan §4.9 hlm. 249–250, suplementasi §4.10 hlm. 250–257, ujian §4.11 hlm. 257–258 dan bagian jawaban S4 hlm. 259–275 (hlm. 276 kosong dari materi ajar, Bab 5 mulai hlm. 277).
+
+Semua dibaca sampai batas heading. Gambar halaman 197, 249–250, 252–258, 272–275 diperiksa untuk notasi, termasuk rumus rasional majemuk dan bentuk berpangkat nol. Paket ini menyusun tujuan terukur, ringkasan, latihan, ujian, kunci dan remediasi **orisinal**, tidak mereproduksi kumpulan soal sumber.
+
+Kredit rincian isi §§4.2–4.8 tetap diberikan di Bab 3.1 A–D dan [register akademik](../../REFERENCES.md#r2).
 
 ## 1. Tujuan penguasaan terukur
 
@@ -52,7 +56,9 @@ Misalkan sebuah alat menghasilkan skor tak berdimensi dari tiga masukan, dengan 
 J=\frac{18U}{V(k+2)}.
 ```
 
-Jika $U=7$, $V=21$, $k=4$, maka $18U=126$, penyebut $21(6)=126$, sehingga $J=1$. Menghitung $126/21+2$ atau $126/21\cdot6$ tidak sama dengan membagi pembilang oleh **seluruh** penyebut. Untuk pilihan bebas $(U,V,k)$ real, domain menuntut $V\ne0$ dan $k\ne-2$. Kedua kondisi itu harus terpenuhi secara bersamaan. Domain bukan satu himpunan nilai untuk $J$, tetapi himpunan tiga masukan. Notasi $\mathbb R^2$ (dipakai pada latihan) berarti himpunan seluruh pasangan terurut bilangan real, dan $\mathbb R^3$ seluruh kelompok terurut tiga bilangan real. Dalam kasus indeks ini, domain ialah himpunan $\{(U,V,k)\in\mathbb R^3:V\ne0,\ k\ne-2\}$.
+Jika $U=7$, $V=21$, $k=4$, maka $18U=126$, penyebut $21(6)=126$, sehingga $J=1$. Menghitung $126/21+2$ atau $126/21\cdot6$ tidak sama dengan membagi pembilang oleh **seluruh** penyebut. Untuk pilihan bebas $(U,V,k)$ real, domain menuntut $V\ne0$ dan $k\ne-2$.
+
+Kedua kondisi itu harus terpenuhi secara bersamaan. Domain bukan satu himpunan nilai untuk $J$, tetapi himpunan tiga masukan. Notasi $\mathbb R^2$ (dipakai pada latihan) berarti himpunan seluruh pasangan terurut bilangan real, dan $\mathbb R^3$ seluruh kelompok terurut tiga bilangan real. Dalam kasus indeks ini, domain ialah himpunan $\{(U,V,k)\in\mathbb R^3:V\ne0,\ k\ne-2\}$.
 
 ### C. Polinomial dan derajat
 
@@ -130,7 +136,9 @@ faktor $m-3$ boleh dicoret hanya untuk $m\ne3$. Hasil $-2m^2(m+3)$ tidak dengan 
 
 Diberikan $Z^2=14a^3$ saat $a=2$. Pertanyaan "tentukan $Z^2$" memiliki jawaban $14(2^3)=112$. Pertanyaan "tentukan $Z$" adalah pertanyaan berbeda; jika $Z$ real tanpa syarat tanda maka $Z=\pm\sqrt{112}$. Dalam soal evaluasi, perhatikan persis objek apa yang harus dicari sebelum menarik akar atau memanipulasi persamaan.
 
-**Epistemologi:** apabila sebuah jawaban cocok dengan kunci, itu merupakan bukti tambahan bahwa prosedur mungkin benar, bukan definisi kebenaran. Bukti formal mengandalkan hukum; evaluasi numerik mengandalkan substitusi sah; hasil untuk model mengandalkan asumsi dan satuan. Kunci di bawah tidak boleh digunakan untuk menutupi langkah yang tidak terdefinisi. Sumber S4 menggunakan pembahasan beragam panjang: jawaban singkat untuk perhitungan rutin, label/penjelasan untuk pengenalan, dan langkah aljabar untuk bukti. Kita memberikan alasan orisinal sesuai tingkat keterampilan.
+**Epistemologi:** apabila sebuah jawaban cocok dengan kunci, itu merupakan bukti tambahan bahwa prosedur mungkin benar, bukan definisi kebenaran. Bukti formal mengandalkan hukum; evaluasi numerik mengandalkan substitusi sah; hasil untuk model mengandalkan asumsi dan satuan.
+
+Kunci di bawah tidak boleh digunakan untuk menutupi langkah yang tidak terdefinisi. Sumber S4 menggunakan pembahasan beragam panjang: jawaban singkat untuk perhitungan rutin, label/penjelasan untuk pengenalan, dan langkah aljabar untuk bukti. Kita memberikan alasan orisinal sesuai tingkat keterampilan.
 
 
 ## 4. Latihan tambahan E4 (125 soal)

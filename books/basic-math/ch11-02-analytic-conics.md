@@ -94,7 +94,11 @@ X^2+(Y-p)^2=(Y+p)^2\iff X^2=4pY.
 
 Kedua jarak nonnegative, square equality equivalent asli. Jadi lokus exactly parabola dengan a=1/(4p). Jika p<0, opens down. Sideways X=Y²/(4p) focus(h+p,k),directrix x=h−p. Contoh y=2x²: p=1/8, focus (0,1/8), directrix y=−1/8. Source p296 menyebut optical focus tanpa derivasi; kita tambahkan pembuktian jarak dan model di bawah.
 
-Model pantulan ideal: parabola horizontal Y²=4pX,p>0; parameter point P=(pt²,2pt), focus F=(p,0). Tangent direction D=(t,1) from algebraic tangent line $X=pt^{2}+t(Y-2pt)$ (substitusi yields $(Y-2pt)^2=0$ sebagai intersection tunggal), normal N=(1,−t). Ray incoming horizontal from positive x toward mirror has direction I=(−1,0). Reflect direction across tangent line $I'=I-2(I\cdot N)/(N\cdot N)N$, giving $I'=((1-t^{2})/(1+t^{2}),-2t/(1+t^{2}))$. F−P=p(1−t²,−2t)=p(1+t²)I', positive scalar. Maka outgoing ray menuju focus. Ini hukum ideal geometric reflection, tanpa wave/material optics; parabola mirror can focus rays parallel axis, not every incoming horizontal ray regardless direction/side. 
+Model pantulan ideal: parabola horizontal Y²=4pX,p>0; parameter point P=(pt²,2pt), focus F=(p,0). Tangent direction D=(t,1) from algebraic tangent line $X=pt^{2}+t(Y-2pt)$ (substitusi yields $(Y-2pt)^2=0$ sebagai intersection tunggal), normal N=(1,−t).
+
+Ray incoming horizontal from positive x toward mirror has direction I=(−1,0). Reflect direction across tangent line $I'=I-2(I\cdot N)/(N\cdot N)N$, giving $I'=((1-t^{2})/(1+t^{2}),-2t/(1+t^{2}))$. F−P=p(1−t²,−2t)=p(1+t²)I', positive scalar.
+
+Maka outgoing ray menuju focus. Ini hukum ideal geometric reflection, tanpa wave/material optics; parabola mirror can focus rays parallel axis, not every incoming horizontal ray regardless direction/side.
    
 ![Parabola dan lokasi fokus](assets/analytic-parabola.svg)
 
@@ -106,7 +110,9 @@ Mixed stretch F_ab(x,y)=(ax,by), a,b>0. Unit circle x²+y²=1 gives image (u,v) 
 \frac{u^2}{a^2}+\frac{v^2}{b^2}=1.
 ```
 
-Converse: if (u,v) satisfies, choose x=u/a,y=v/b; then norm1 and F_ab(x,y)=(u,v). **Perbaikan cetak R1 p298:** pembuktian arah balik tercetak y=u/b (diverifikasi visual); benar y=v/b, karena v=by. Jika mengambil u/b, F_ab yields (u,u), salah kecuali u=v. Dua inklusi menjaga equality kurva. Jika a atau b=0, mixed image menjadi segment/point (bukan ellipse nondegenerate), karena inverse division by zero unavailable. Untuk a,b nonzero bertanda, shape uses absolute values, tetapi R1 memilih positive. 
+Converse: if (u,v) satisfies, choose x=u/a,y=v/b; then norm1 and F_ab(x,y)=(u,v). **Perbaikan cetak R1 p298:** pembuktian arah balik tercetak y=u/b (diverifikasi visual); benar y=v/b, karena v=by. Jika mengambil u/b, F_ab yields (u,u), salah kecuali u=v.
+
+Dua inklusi menjaga equality kurva. Jika a atau b=0, mixed image menjadi segment/point (bukan ellipse nondegenerate), karena inverse division by zero unavailable. Untuk a,b nonzero bertanda, shape uses absolute values, tetapi R1 memilih positive.
    
 Translation center (h,k):
 
@@ -140,7 +146,9 @@ Because a>c, sqrt= a−c cosθ. Other distance a+c cosθ. Sum=2a. Conversely if 
 
 ## 5. Hiperbola rectangular: reciprocal, domain dan asimtot
 
-Untuk $xy=c$, c≠0, x dan y tidak boleh nol, sehingga ekuivalen y=c/x dengan domain x∈R\{0}. Jika c>0, sign x,y sama ⇒ branches QI,QIII. Jika c<0, signs opposite ⇒ QII,QIV. Fungsi odd: f(−x)=−f(x), symmetry origin. Karena xy symmetric under swap x,y, graph juga symmetric pada y=x; dengan central reflection, juga y=−x. Jika c=0, equation xy=0 berarti union axes x=0 atau y=0, bukan hyperbola nondegenerate, dan tidak ekuivalen y=0/x tanpa menjaga vertical branch. R1 menyatakan bentuk c number, kita tambahkan syarat yang perlu. 
+Untuk $xy=c$, c≠0, x dan y tidak boleh nol, sehingga ekuivalen y=c/x dengan domain x∈R\{0}. Jika c>0, sign x,y sama ⇒ branches QI,QIII. Jika c<0, signs opposite ⇒ QII,QIV. Fungsi odd: f(−x)=−f(x), symmetry origin.
+
+Karena xy symmetric under swap x,y, graph juga symmetric pada y=x; dengan central reflection, juga y=−x. Jika c=0, equation xy=0 berarti union axes x=0 atau y=0, bukan hyperbola nondegenerate, dan tidak ekuivalen y=0/x tanpa menjaga vertical branch. R1 menyatakan bentuk c number, kita tambahkan syarat yang perlu.
 
 Behavior: c>0, pada x>0, jika x bertambah maka c/x berkurang; pada x<0, untuk x1<x2<0, 1/x1 >1/x2 (misal −4<−2 ⇒−1/4>−1/2), juga strictly decreasing. Pada c<0 kebalikannya increasing setiap branch. Dekat x=0 dari kanan, magnitude c/x arbitrarily large; dari kiri sign opposite. Saat x→±∞, y→0 karena |c|/|x|→0. Jadi asimtot vertical x=0, horizontal y=0. Tidak menyatakan curve menyentuh axis di x infinity yang bukan titik real; kedua axes tidak pernah dicapai untuk c≠0.
 
@@ -167,7 +175,9 @@ For rational form $y=(ax+b)/(cx+d), c\ne0$, domain cx+d≠0; perform division:
 y=\frac a c+\frac{bc-ad}{c^2}\frac1{x+d/c}.
 ```
 
-Check expansion: a/c + [(bc−ad)/c²]/(x+d/c) = [a(cx+d)+(bc−ad)]/[c(cx+d)] = (ax+b)/(cx+d). Center h=−d/c,k=a/c, product constant C=(bc−ad)/c². If C=0, constant y=k with hole x=h, not entire line, because original rational excludes h. If C≠0, curve rectangular hyperbola. Example $y=(3x+7)/(x-2)=3+13/(x-2)$; h=2,k=3,C=13. Another $y=(-2x+1)/(x+4)=-2+9/(x+4)$, C=9. If denominator linear coefficient c=0 but d≠0, rational expression reduces line, not hyperbola. If c=d=0 undefined all inputs. 
+Check expansion: a/c + [(bc−ad)/c²]/(x+d/c) = [a(cx+d)+(bc−ad)]/[c(cx+d)] = (ax+b)/(cx+d). Center h=−d/c,k=a/c, product constant C=(bc−ad)/c². If C=0, constant y=k with hole x=h, not entire line, because original rational excludes h. If C≠0, curve rectangular hyperbola.
+
+Example $y=(3x+7)/(x-2)=3+13/(x-2)$; h=2,k=3,C=13. Another $y=(-2x+1)/(x+4)=-2+9/(x+4)$, C=9. If denominator linear coefficient c=0 but d≠0, rational expression reduces line, not hyperbola. If c=d=0 undefined all inputs.
    
 Line intersection with y=mx+b:
 
@@ -177,7 +187,9 @@ Line intersection with y=mx+b:
 
 Set X=x−h, e=mh+b−k: $mX^{2}+eX-c=0$. If m≠0, quadratic classify Δ=e²+4mc; since c≠0, root X=0 impossible. If m=0, equation eX=c: when e≠0 unique X, when e=0 no solution (horizontal asymptote). Vertical x=r similarly one point if r≠h, none if r=h. Example $(x-1)(y+2)=3,y=x+1$, X=x−1,Y=x+3=X+4; X²+4X−3=0 ⇒X=−2±√7, x=−1±√7, y=±√7, same sign. Example y=1/x with line y=−x gives x²=−1 no real. Line y=−x+2 gives x²−2x+1=0 tangent (1,1). 
    
-Physical illustrative inverse relationship in R1 p303: magnitude scales like k/x on positive distance axis. Distance is nonnegative; if referring to both sides of origin x coordinate real but x≠0, distance is |x|, hence magnitude f=k/|x| for k>0, not negative force magnitude on left. A signed component with direction can instead be k/x for repulsive along x-axis (positive for x>0, negative for x<0). This distinction model quantity versus signed coordinate avoids interpreting a negative number as negative magnitude. No claim this inverse-distance physical law universally holds; source assumes a particular hypothetical model. 
+Physical illustrative inverse relationship in R1 p303: magnitude scales like k/x on positive distance axis. Distance is nonnegative; if referring to both sides of origin x coordinate real but x≠0, distance is |x|, hence magnitude f=k/|x| for k>0, not negative force magnitude on left. A signed component with direction can instead be k/x for repulsive along x-axis (positive for x>0, negative for x<0).
+
+This distinction model quantity versus signed coordinate avoids interpreting a negative number as negative magnitude. No claim this inverse-distance physical law universally holds; source assumes a particular hypothetical model.
    
 ![Hiperbola reciprocal dan asimtot](assets/analytic-reciprocal.svg)
 
@@ -768,4 +780,8 @@ Target 20/25. Tuliskan bentuk canonical, domain, center/vertex, axes/asymptotes,
 24. pair lines x=±2y.
 25. Division by zero not defined; one-sided limits diverge, no graph point at x=0.
 
-**Audit:** R1 Bab 12 §§1–5 hlm.281–310 dibaca utuh hingga Part Four. R1 p298 inverse ellipse y=u/b diperiksa visual dan diperbaiki v/b, p292 positive squared value dibatasi x≠0, c=0 reciprocal degenerates, p303 signed magnitude dibedakan domain. Semua keluarga line including irrational/fractions/slope/parametric/parallel/intersections, parabola circle square completion (both directions/signs/vertical), ellipse normalization and line intersection, 26 families hyperbola rational/shift/factor plus line intersections, all rotation signs, proof forward/inverse and positive dilation commute. Lokus fokus/directrix, optical ideal, general conic degeneracy and focal properties are original depth extensions. All exercises original. R1 Bab12 selesai.
+**Audit:** R1 Bab 12 §§1–5 hlm.281–310 dibaca utuh hingga Part Four. R1 p298 inverse ellipse y=u/b diperiksa visual dan diperbaiki v/b, p292 positive squared value dibatasi x≠0, c=0 reciprocal degenerates, p303 signed magnitude dibedakan domain.
+
+Semua keluarga line including irrational/fractions/slope/parametric/parallel/intersections, parabola circle square completion (both directions/signs/vertical), ellipse normalization and line intersection, 26 families hyperbola rational/shift/factor plus line intersections, all rotation signs, proof forward/inverse and positive dilation commute.
+
+Lokus fokus/directrix, optical ideal, general conic degeneracy and focal properties are original depth extensions. All exercises original. R1 Bab12 selesai.

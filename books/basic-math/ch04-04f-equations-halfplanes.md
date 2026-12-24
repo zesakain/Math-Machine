@@ -67,7 +67,9 @@ Bacalah panel A–H secara mandiri. Dalam grafik mendatar atau tegak, jangan mem
 
 ## 5. Dari garis menjadi daerah: pertidaksamaan
 
-Persamaan $2x+y=4$ mempunyai grafik berupa garis, sedangkan $2x+y<4$ meminta seluruh pasangan dengan nilai ruas kiri lebih kecil dari 4. Misalnya $(0,0)$ lulus, $(3,0)$ gagal dan $(1,2)$ memiliki nilai tepat 4 sehingga juga gagal untuk tanda ketat. Untuk $2x+y\le4$, titik terakhir kini lulus. Kata *inequality* berasal dari *in-* (negasi) dan *equality* (kesamaan; Latin *aequalis*, sama). *Half-plane* adalah setengah bidang; *boundary* adalah batas yang memisahkannya; *strict inequality* pertidaksamaan ketat, yaitu $<$ atau $>$.
+Persamaan $2x+y=4$ mempunyai grafik berupa garis, sedangkan $2x+y<4$ meminta seluruh pasangan dengan nilai ruas kiri lebih kecil dari 4. Misalnya $(0,0)$ lulus, $(3,0)$ gagal dan $(1,2)$ memiliki nilai tepat 4 sehingga juga gagal untuk tanda ketat.
+
+Untuk $2x+y\le4$, titik terakhir kini lulus. Kata *inequality* berasal dari *in-* (negasi) dan *equality* (kesamaan; Latin *aequalis*, sama). *Half-plane* adalah setengah bidang; *boundary* adalah batas yang memisahkannya; *strict inequality* pertidaksamaan ketat, yaitu $<$ atau $>$.
 
 Satu garis nondegenerat $Ax+By=C$ membagi bidang menjadi dua wilayah terbuka. Definisikan $L(x,y)=Ax+By-C$. Batasnya tepat $L=0$. Satu sisi memiliki $L>0$, lainnya $L<0$. Jika $B\ne0$, tulis
 

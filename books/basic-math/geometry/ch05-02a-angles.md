@@ -4,7 +4,9 @@
 
 ## 1. Satu pasangan sinar dapat menentukan dua daerah
 
-Tarik dua sinar dari P; satu melalui Q, satu melalui M. Jika sinarnya berbeda, kedua sinar memisahkan bidang menjadi dua daerah. Contoh: sinar pertama mengarah ke kanan, sinar kedua ke atas. Satu daerah seperempat bidang, lainnya tiga perempat. Dalam pendekatan Lang–Murrow, **sudut** adalah daerah yang dipilih beserta kedua sinar pembatas. Definisi alternatif yang umum adalah hanya gabungan dua sinar; jika memakai definisi itu, diperlukan informasi tambahan untuk membedakan daerah di antara atau di luar keduanya.
+Tarik dua sinar dari P; satu melalui Q, satu melalui M. Jika sinarnya berbeda, kedua sinar memisahkan bidang menjadi dua daerah. Contoh: sinar pertama mengarah ke kanan, sinar kedua ke atas. Satu daerah seperempat bidang, lainnya tiga perempat.
+
+Dalam pendekatan Lang–Murrow, **sudut** adalah daerah yang dipilih beserta kedua sinar pembatas. Definisi alternatif yang umum adalah hanya gabungan dua sinar; jika memakai definisi itu, diperlukan informasi tambahan untuk membedakan daerah di antara atau di luar keduanya.
 
 *Sudut* (angle), Latin *angulus*, pojok; Yunani *gōnia* juga berarti sudut. *Vertex*, Latin untuk titik puncak atau belokan, di sini pangkal bersama kedua sinar. *Busur* (arc), Latin *arcus*, lengkung; potongan lingkaran yang kedua ujungnya berada pada sinar. *Interior* dari Latin *interior*, bagian dalam; untuk sudut terpilih, interior mengecualikan sinar batas.
 
@@ -16,7 +18,11 @@ Dengan lingkaran berpusat di P, gambarkan busur dalam daerah yang dimaksud. Busu
 
 Menurut R8, $\angle QPM$ menunjuk daerah yang dipilih menurut konteks (busur/gambar, atau sudut internal segitiga), vertex selalu huruf tengah P. Tanpa keterangan dan untuk dua sinar berbeda nonberlawanan, lazimnya yang dimaksud sudut lebih kecil dari $180^\circ$. $\angle P$ boleh jika hanya satu sudut relevan pada P. Jika terdapat banyak sinar, nama tunggal ambigu. 
 
-Menurut R1, urutan eksplisit mengatasi ambiguitas: sinar pertama $\overrightarrow{PQ}$, sinar kedua $\overrightarrow{PM}$, lalu putar **berlawanan jarum jam** dari pertama ke kedua. Sudut berorientasi itu $\angle QPM$; $\angle MPQ$ menggunakan arah balik urutan dengan putaran tetap berlawanan jarum jam, sehingga umumnya daerah lainnya. Tanda panah busur menegaskan konvensi. Kita tulis kata **CCW** (*counterclockwise*) saat memakai konvensi R1. Tanpa penanda itu, ikuti konteks R8. Contoh: dari kanan ke atas secara CCW $90^\circ$, dari atas ke kanan CCW $270^\circ$. Dalam konteks R8 tanpa busur dan dua sinar yang sama, sudut kecil keduanya $90^\circ$. Ini tidak kontradiktif; definisi notasi berbeda.
+Menurut R1, urutan eksplisit mengatasi ambiguitas: sinar pertama $\overrightarrow{PQ}$, sinar kedua $\overrightarrow{PM}$, lalu putar **berlawanan jarum jam** dari pertama ke kedua. Sudut berorientasi itu $\angle QPM$; $\angle MPQ$ menggunakan arah balik urutan dengan putaran tetap berlawanan jarum jam, sehingga umumnya daerah lainnya.
+
+Tanda panah busur menegaskan konvensi. Kita tulis kata **CCW** (*counterclockwise*) saat memakai konvensi R1. Tanpa penanda itu, ikuti konteks R8. Contoh: dari kanan ke atas secara CCW $90^\circ$, dari atas ke kanan CCW $270^\circ$.
+
+Dalam konteks R8 tanpa busur dan dua sinar yang sama, sudut kecil keduanya $90^\circ$. Ini tidak kontradiktif; definisi notasi berbeda.
 
 Jika kedua sinar berimpit, kita membedakan sudut nol (sinar itu saja sebagai batas, tanpa interior) dan sudut penuh (seluruh bidang). R1 menyimpan notasi berurutan biasa untuk sudut nol pada dua sinar berimpit; sudut penuh ditunjuk dengan busur mengelilingi satu putaran. Jika sinar berlawanan dengan P di antara Q dan M, kedua daerah terpilih menjadi dua sudut lurus yang berbeda sebagai himpunan titik namun sama ukuran.
 
@@ -44,25 +50,33 @@ Untuk dua daerah dari sinar berbeda, ukuran menjumlah $360^\circ$. Jika ukuran k
 \frac{\operatorname{luas}(S)}{\operatorname{luas}(D)}=\frac{\theta}{360}.
 ```
 
-Ambil luas cakram positif. Setengah dan seperempat cakram menghasilkan $180^\circ$ dan $90^\circ$; setengah dari siku-siku $45^\circ$, sepertiga $30^\circ$. Kita mengasumsikan bahwa mengganti radius dengan faktor skala yang sama mengalikan luas kedua daerah dengan faktor kuadrat yang sama, sehingga rasio tetap. Pembuktian skala luas dan luas lingkaran akan dipelajari di bagian dilasi. Saat ini $A_D=\pi r^2$ adalah fakta yang diasumsikan untuk latihan, bukan hasil yang baru dibuktikan.
+Ambil luas cakram positif. Setengah dan seperempat cakram menghasilkan $180^\circ$ dan $90^\circ$; setengah dari siku-siku $45^\circ$, sepertiga $30^\circ$. Kita mengasumsikan bahwa mengganti radius dengan faktor skala yang sama mengalikan luas kedua daerah dengan faktor kuadrat yang sama, sehingga rasio tetap.
+
+Pembuktian skala luas dan luas lingkaran akan dipelajari di bagian dilasi. Saat ini $A_D=\pi r^2$ adalah fakta yang diasumsikan untuk latihan, bukan hasil yang baru dibuktikan.
 
 Satuan panjang menentukan satuan luas: jika panjang diukur cm, area diukur cm². Sisi persegi 3 cm menghasilkan luas 9 cm², bukan 9 cm. Jika 3 cm ditulis 30 mm, luas 900 mm²; angka 9 berubah tetapi besaran tetap. Bila satuan tetap disepakati kita dapat menyebut angka luas saja; jangan membandingkan angka dari unit berbeda. Ini melengkapi konvensi satuan R1 Bab 5 §1.
 
 ## 4. Penjumlahan, sudut pelengkap, dan pembagi sudut
 
-*Adjacent* terkait Latin *adjacere*, berdekatan. Dalam penggunaan R8 dua sudut bersebelahan memiliki sinar bersama; untuk menggunakan aturan penjumlahan luas/ukuran, kita juga harus memastikan kedua interior tidak bertumpang tindih dan gabungannya merupakan daerah sudut yang dimaksud. Jika satu sudut 30° sepenuhnya di dalam sudut 50° dengan satu sinar sama, menjumlah keduanya akan menghitung daerah 30° dua kali. Jika sinar kedua berada di antara dua batas luar pada daerah terpilih, diperoleh
+*Adjacent* terkait Latin *adjacere*, berdekatan. Dalam penggunaan R8 dua sudut bersebelahan memiliki sinar bersama; untuk menggunakan aturan penjumlahan luas/ukuran, kita juga harus memastikan kedua interior tidak bertumpang tindih dan gabungannya merupakan daerah sudut yang dimaksud.
+
+Jika satu sudut 30° sepenuhnya di dalam sudut 50° dengan satu sinar sama, menjumlah keduanya akan menghitung daerah 30° dua kali. Jika sinar kedua berada di antara dua batas luar pada daerah terpilih, diperoleh
 
 ```math
 m(\angle QPR)+m(\angle RPM)=m(\angle QPM).
 ```
 
-*Suplementer* (Latin *supplementum*, tambahan penyempurna) berarti jumlah $180^\circ$; *komplementer* (Latin *complere*, melengkapi) berarti jumlah $90^\circ$. Tidak harus berdekatan secara posisi untuk memenuhi definisi angka. Jika dua sudut membentuk sepasang linear dengan sinar luar berlawanan dan satu sinar dalam bersama, otomatis suplementer. Contoh $m(A)=4x+10^\circ,m(B)=2x-10^\circ$ (angka koefisien dalam derajat) dan pasangan linear: $6x=180$ → $x=30$, ukuran $130^\circ,50^\circ$. Pemeriksaan jumlah 180 dan keduanya nonnegatif.
+*Suplementer* (Latin *supplementum*, tambahan penyempurna) berarti jumlah $180^\circ$; *komplementer* (Latin *complere*, melengkapi) berarti jumlah $90^\circ$. Tidak harus berdekatan secara posisi untuk memenuhi definisi angka.
+
+Jika dua sudut membentuk sepasang linear dengan sinar luar berlawanan dan satu sinar dalam bersama, otomatis suplementer. Contoh $m(A)=4x+10^\circ,m(B)=2x-10^\circ$ (angka koefisien dalam derajat) dan pasangan linear: $6x=180$ → $x=30$, ukuran $130^\circ,50^\circ$. Pemeriksaan jumlah 180 dan keduanya nonnegatif.
 
 *Bisektor* dari Latin *bis* (dua kali), *secare* (memotong). Sinar pembagi sudut membelah daerah yang dipilih menjadi dua sudut bersebelahan sama ukuran. Jika sudut $76^\circ$, masing-masing $38^\circ$; jika sudut refleks $250^\circ$, pembaginya berada dalam daerah besar, menghasilkan dua sudut $125^\circ$, bukan $55^\circ$ dari sudut kecil. Pemilihan daerah penting.
 
 ### Preview sifat tegak lurus yang dinyatakan di R1 §5.1
 
-Dua garis yang membentuk sudut siku-siku disebut tegak lurus ($\perp$); *perpendicular* berakar dari Latin *perpendiculum*, alat pemberat ukur tegak. Sebagai fakta dasar bidang Euclidean yang digunakan Lang, melalui titik P ada tepat satu garis tegak lurus pada garis L; jika $K\perp L$ dan $L\parallel M$, maka $K\perp M$; jika $K\perp L$ dan $L\perp M$, maka $K\parallel M$ (konvensi paralel juga mengizinkan identik). Kita belum membuktikannya; bagian 5.2 C/R8 §1.5 akan menelaah tegak lurus, pembuktian dan konstruksi. Jarak/garis/sinar, ketaksamaan, SEG 1–2, satuan luas dan aksioma paralel/perp dari R1 §5.1 kini seluruhnya tercatat.
+Dua garis yang membentuk sudut siku-siku disebut tegak lurus ($\perp$); *perpendicular* berakar dari Latin *perpendiculum*, alat pemberat ukur tegak. Sebagai fakta dasar bidang Euclidean yang digunakan Lang, melalui titik P ada tepat satu garis tegak lurus pada garis L; jika $K\perp L$ dan $L\parallel M$, maka $K\perp M$; jika $K\perp L$ dan $L\perp M$, maka $K\parallel M$ (konvensi paralel juga mengizinkan identik).
+
+Kita belum membuktikannya; bagian 5.2 C/R8 §1.5 akan menelaah tegak lurus, pembuktian dan konstruksi. Jarak/garis/sinar, ketaksamaan, SEG 1–2, satuan luas dan aksioma paralel/perp dari R1 §5.1 kini seluruhnya tercatat.
 
 ## 5. Panjang busur dan luas juring
 
@@ -89,13 +103,21 @@ Jika sudut melintas nol, ukur putaran CCW yang dipilih, misalnya dari $330^\circ
 
 ### Model bumi: lintang, bujur dan jarak meridian
 
-Dalam model bumi bola, lingkaran besar (great circle) merupakan perpotongan bola dengan bidang melalui pusat. *Lintang* (latitude, Latin *latitudo*, lebar) adalah sudut dari bidang ekuator ke arah lokasi; *bujur* (longitude, Latin *longitudo*, panjang) adalah beda arah meridian. Untuk model keliling lingkaran besar $40.000$ km, satu derajat sepanjang ekuator atau meridian memberi $40.000/360=1000/9$ km. Kota hipotetis di $27^\circ$ lintang utara, sepanjang meridian ke ekuator $27/360\cdot40000=3000$ km, ke Kutub Utara $(90-27)/360\cdot40000=7000$ km. Kota hipotetis di $12^\circ$ selatan ke Kutub Utara $102^\circ$, atau $34000/3$ km menurut model. Jarak itu busur permukaan, bukan tali lurus di dalam bola. Satu derajat bujur pada lintang lain tidak otomatis memiliki panjang sama dengan di ekuator. Untuk latihan atlas, pilih lokasi yang Anda ketahui, baca lintang dan tandanya, lalu hitung $(90-\varphi)/360\cdot C$; jangan menyimpulkan rute aktual mengikuti busur sempurna. Gambar bola pada kertas dapat menonjolkan ekuator dan kutub sekaligus secara skematis, bukan proyeksi perspektif eksak.
+Dalam model bumi bola, lingkaran besar (great circle) merupakan perpotongan bola dengan bidang melalui pusat. *Lintang* (latitude, Latin *latitudo*, lebar) adalah sudut dari bidang ekuator ke arah lokasi; *bujur* (longitude, Latin *longitudo*, panjang) adalah beda arah meridian.
+
+Untuk model keliling lingkaran besar $40.000$ km, satu derajat sepanjang ekuator atau meridian memberi $40.000/360=1000/9$ km. Kota hipotetis di $27^\circ$ lintang utara, sepanjang meridian ke ekuator $27/360\cdot40000=3000$ km, ke Kutub Utara $(90-27)/360\cdot40000=7000$ km.
+
+Kota hipotetis di $12^\circ$ selatan ke Kutub Utara $102^\circ$, atau $34000/3$ km menurut model. Jarak itu busur permukaan, bukan tali lurus di dalam bola. Satu derajat bujur pada lintang lain tidak otomatis memiliki panjang sama dengan di ekuator.
+
+Untuk latihan atlas, pilih lokasi yang Anda ketahui, baca lintang dan tandanya, lalu hitung $(90-\varphi)/360\cdot C$; jangan menyimpulkan rute aktual mengikuti busur sempurna. Gambar bola pada kertas dapat menonjolkan ekuator dan kutub sekaligus secara skematis, bukan proyeksi perspektif eksak.
 
 ## 6. Busur derajat: mengukur dan menggambar
 
 *Protractor* (busur derajat) terkait Latin *protrahere*, menarik ke depan. Pusat alat tepat pada vertex, garis nol sejajar sinar pertama. Baca skala yang mulai dari nol pada sinar itu, bukan skala berlawanan. Estimasi awal: apakah sudut lancip, tumpul, atau mendekati 180? Jika skala memberi 125° untuk sudut yang jelas lancip, periksa apakah Anda membaca skala salah. Untuk sudut refleks, ukur sudut kecil lalu kurangi dari 360; atau gunakan alat lingkaran penuh.
 
-Untuk menggambar 125°, tarik satu sinar, tempatkan pusat alat di vertex, beri tanda pada 125° pada skala yang benar, dan tarik sinar kedua melewati tanda. Untuk sudut CCW 215° dari sinar horizontal kanan, gambar arah 145° searah jarum jam (ke bagian bawah kiri), kemudian tandai busur besar yang ditentukan. Untuk 270° CCW, arah akhir ke bawah. Kesalahan lazim ialah menggambar sudut kecil yang sinarnya benar tetapi menandai daerah yang salah. Lakukan pengukuran ulang sebagai pemeriksaan.
+Untuk menggambar 125°, tarik satu sinar, tempatkan pusat alat di vertex, beri tanda pada 125° pada skala yang benar, dan tarik sinar kedua melewati tanda. Untuk sudut CCW 215° dari sinar horizontal kanan, gambar arah 145° searah jarum jam (ke bagian bawah kiri), kemudian tandai busur besar yang ditentukan.
+
+Untuk 270° CCW, arah akhir ke bawah. Kesalahan lazim ialah menggambar sudut kecil yang sinarnya benar tetapi menandai daerah yang salah. Lakukan pengukuran ulang sebagai pemeriksaan.
 
 ## 7. Dua konstruksi jangka
 
@@ -103,11 +125,19 @@ Untuk menggambar 125°, tarik satu sinar, tempatkan pusat alat di vertex, beri t
 
 ### Pembagi sudut
 
-Untuk sudut kecil nondegenerat dari sinar OA dan OB: pilih radius tetap, gambar busur dari O memotong OA dan OB di P,Q. Pilih radius kedua yang sama untuk kedua pusat P,Q dan cukup besar sehingga dua busur berpotongan di dalam sudut yang dipilih; ambil titik M yang bukan O. Tarik sinar OM. Karena $OP=OQ$, $PM=QM$, dan OM sama, dua segitiga OPM dan OQM punya panjang sisi bersesuaian sama. Berdasarkan kriteria SSS (dibahas kemudian), ukuran sudut pada O sama. Jadi prosedur menghasilkan pembagi sudut kecil. Untuk sudut refleks, ambil sinar berlawanan dengan pembagi sudut kecil; kedua daerah besar menjadi setara. Sudut lurus dapat dibagi dengan garis tegak lurus ke sisi terpilih; nol/penuh memerlukan konvensi khusus. Uji dengan busur derajat, tetapi bukti SSS bukan hasil ukur.
+Untuk sudut kecil nondegenerat dari sinar OA dan OB: pilih radius tetap, gambar busur dari O memotong OA dan OB di P,Q. Pilih radius kedua yang sama untuk kedua pusat P,Q dan cukup besar sehingga dua busur berpotongan di dalam sudut yang dipilih; ambil titik M yang bukan O.
+
+Tarik sinar OM. Karena $OP=OQ$, $PM=QM$, dan OM sama, dua segitiga OPM dan OQM punya panjang sisi bersesuaian sama. Berdasarkan kriteria SSS (dibahas kemudian), ukuran sudut pada O sama. Jadi prosedur menghasilkan pembagi sudut kecil.
+
+Untuk sudut refleks, ambil sinar berlawanan dengan pembagi sudut kecil; kedua daerah besar menjadi setara. Sudut lurus dapat dibagi dengan garis tegak lurus ke sisi terpilih; nol/penuh memerlukan konvensi khusus. Uji dengan busur derajat, tetapi bukti SSS bukan hasil ukur.
 
 ### Menyalin sudut ke pangkal lain
 
-Diberikan sudut dengan vertex O dan sinar pertama, serta sinar awal baru dari O'. Ambil radius r>0, potong kedua sinar lama di P,Q, dan sinar awal baru di P'. Pertahankan $O'P'=OP=OQ=r$. Ukur panjang tali busur $PQ$ dengan jangka, gambar busur berpusat di P' sejauh $PQ$. Potong dengan lingkaran beradius r dari O'; pilih Q' pada sisi sesuai orientasi. Tarik sinar O'Q'. Segitiga $OPQ$, $O'P'Q'$ sama panjang sisi $r,r,PQ$. SSS menjamin ukuran sudut kecil sama; jika sudut awal refleks, tandai daerah refleks yang sama. Jika sudut nol, sinar akhir berimpit; jika lurus, arah berlawanan. Pemilihan sisi menentukan orientasi, bukan ukuran kecil.
+Diberikan sudut dengan vertex O dan sinar pertama, serta sinar awal baru dari O'. Ambil radius r>0, potong kedua sinar lama di P,Q, dan sinar awal baru di P'. Pertahankan $O'P'=OP=OQ=r$. Ukur panjang tali busur $PQ$ dengan jangka, gambar busur berpusat di P' sejauh $PQ$.
+
+Potong dengan lingkaran beradius r dari O'; pilih Q' pada sisi sesuai orientasi. Tarik sinar O'Q'. Segitiga $OPQ$, $O'P'Q'$ sama panjang sisi $r,r,PQ$. SSS menjamin ukuran sudut kecil sama; jika sudut awal refleks, tandai daerah refleks yang sama.
+
+Jika sudut nol, sinar akhir berimpit; jika lurus, arah berlawanan. Pemilihan sisi menentukan orientasi, bukan ukuran kecil.
 
 ## 8. Laboratorium sudut bertolak belakang dan busur keliling
 
@@ -115,11 +145,15 @@ Dua garis berbeda yang berpotongan membentuk empat sudut. Ukur pasangan yang ber
 
 Bagi dua sudut bersebelahan yang bersama-sama membentuk lurus. Misal ukurannya $\alpha$ dan $180^\circ-\alpha$. Jumlah separuh masing-masing $\alpha/2+(180-\alpha)/2=90^\circ$. Jadi sudut di antara kedua bisektor dalam setengah bidang adalah siku-siku; eksperimen ulang menguji gambar, bukti berlaku umum. Bagian pembuktian formal dilanjutkan ke §1.4 R8.
 
-Eksperimen lain: buat lingkaran besar dengan jangka, tandai A,B dan pilih satu busur AB. Pilih titik X pada busur komplemennya, gambar XA dan XB, ukur sudut AXB. Pindahkan X beberapa kali tetapi tetap di busur komplemen (hindari A dan B). Dugaan yang diuji: sudut-sudut keliling yang menghadap busur tetap itu mempunyai ukuran sama. Jangan memilih X pada busur tetap lalu mengharapkan ukuran sama. Bukti umum menunggu teorema lingkaran pada R8 Bab 5. Catat hasil ukur sebagai observasi, bukan pembuktian.
+Eksperimen lain: buat lingkaran besar dengan jangka, tandai A,B dan pilih satu busur AB. Pilih titik X pada busur komplemennya, gambar XA dan XB, ukur sudut AXB. Pindahkan X beberapa kali tetapi tetap di busur komplemen (hindari A dan B).
+
+Dugaan yang diuji: sudut-sudut keliling yang menghadap busur tetap itu mempunyai ukuran sama. Jangan memilih X pada busur tetap lalu mengharapkan ukuran sama. Bukti umum menunggu teorema lingkaran pada R8 Bab 5. Catat hasil ukur sebagai observasi, bukan pembuktian.
 
 ## 9. Latihan visual dan latihan hitung
 
-Untuk latihan penamaan multipel, bayangkan empat sinar berawal di P: PQ ke kanan, PR ke atas-kanan membentuk 40°, PS ke atas, dan PT ke kiri. Sudut internal QPR dinamai dari Q melalui vertex P ke R, ukuran 40°. RPS adalah 50°; QPS adalah 90°; QPT lurus. Jika busur memutar dari S ke Q secara CCW, namanya SPQ dan ukurannya 270°. Nama ∠P saja ambigu karena empat sinar memberi banyak daerah. Jika diperlukan, gambar dua sinar tambahan dan namai tiga sudut dengan huruf vertex di tengah.
+Untuk latihan penamaan multipel, bayangkan empat sinar berawal di P: PQ ke kanan, PR ke atas-kanan membentuk 40°, PS ke atas, dan PT ke kiri. Sudut internal QPR dinamai dari Q melalui vertex P ke R, ukuran 40°. RPS adalah 50°; QPS adalah 90°; QPT lurus.
+
+Jika busur memutar dari S ke Q secara CCW, namanya SPQ dan ukurannya 270°. Nama ∠P saja ambigu karena empat sinar memberi banyak daerah. Jika diperlukan, gambar dua sinar tambahan dan namai tiga sudut dengan huruf vertex di tengah.
 
 
 ![Delapan diagram untuk estimasi sudut dan pembacaan busur.](assets/angle-reading.svg)
@@ -370,4 +404,6 @@ Untuk latihan penamaan multipel, bayangkan empat sinar berawal di P: PQ ke kanan
 
 Jika sudut refleks tertukar dengan sudut kecil, tandai busur dahulu. Jika penjumlahan sudut gagal, periksa interior dan sinar bersama. Jika busur/juring tertukar, lihat satuan. Gunakan eksperimen jangka sebagai intuisi dan alasan SSS sebagai prasyarat yang akan dibuktikan, bukan klaim telah dibuktikan di sini. Selanjutnya R8 §1.4 pembuktian.
 
-**Kredit:** Lang–Murrow, *Geometry: A High School Course*, R8 Bab 1 §3 hlm. 13–29 hingga heading §4. Serge Lang, *Basic Mathematics*, R1 Bab 5 §§1–2 hlm. 107–120 hingga heading §3. Definisi sudut daerah dalam dua sumber dan konvensi CCW R1 vs kontekstual R8 diperjelas; penjumlahan mensyaratkan interior tidak bertumpang tindih, kasus nol/penuh, model bumi, juring dan annulus, eksperimen serta konstruksi ditulis secara orisinal. Fakta luas lingkaran dan skala, SSS, geometri lingkaran dan tegak lurus dinyatakan sebagai asumsi/jembatan sejauh belum dibuktikan di bagian khusus.
+**Kredit:** Lang–Murrow, *Geometry: A High School Course*, R8 Bab 1 §3 hlm. 13–29 hingga heading §4. Serge Lang, *Basic Mathematics*, R1 Bab 5 §§1–2 hlm. 107–120 hingga heading §3. Definisi sudut daerah dalam dua sumber dan konvensi CCW R1 vs kontekstual R8 diperjelas; penjumlahan mensyaratkan interior tidak bertumpang tindih, kasus nol/penuh, model bumi, juring dan annulus, eksperimen serta konstruksi ditulis secara orisinal.
+
+Fakta luas lingkaran dan skala, SSS, geometri lingkaran dan tegak lurus dinyatakan sebagai asumsi/jembatan sejauh belum dibuktikan di bagian khusus.

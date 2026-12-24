@@ -18,7 +18,9 @@ Untuk kasus pertama kita menulis $42^2$; untuk kedua kita menulis $42^3$. Sketsa
 
 Pangkat bukan sekadar cara menyingkat tulisan, sebab kita dapat menalar terhadap **berapa kali** sejumlah faktor muncul sebelum menghitung nilai numeriknya. Ini menjadi dasar faktorisasi aljabar, pengembangan polinomial dan metode untuk menuliskan bilangan yang sangat besar atau kecil.
 
-Bayangkan suatu kotak berisi tiga kotak kecil, masing-masing berisi tiga kotak lagi, sampai empat lapis. Kita tidak perlu membuat daftar seluruh objek. Jika setiap kotak pada lapisan tertentu memuat tepat tiga anak pada lapisan berikut dan kita menghitung hanya lapisan terdalam, maka jumlah objek adalah $3\cdot3\cdot3\cdot3=3^4=81$. Jika kita ingin menghitung semua kotak sepanjang hierarki, hasilnya berbeda. Jadi model mengatur apa yang dimaksud pengulangan, dan notasi hanya menyatakan hasil perkalian yang sudah diputuskan.
+Bayangkan suatu kotak berisi tiga kotak kecil, masing-masing berisi tiga kotak lagi, sampai empat lapis. Kita tidak perlu membuat daftar seluruh objek. Jika setiap kotak pada lapisan tertentu memuat tepat tiga anak pada lapisan berikut dan kita menghitung hanya lapisan terdalam, maka jumlah objek adalah $3\cdot3\cdot3\cdot3=3^4=81$.
+
+Jika kita ingin menghitung semua kotak sepanjang hierarki, hasilnya berbeda. Jadi model mengatur apa yang dimaksud pengulangan, dan notasi hanya menyatakan hasil perkalian yang sudah diputuskan.
 
 **Status epistemologis:** banyaknya kotak pada setiap tingkat dan ukuran ubin adalah asumsi contoh hipotetis. Rumus luas dan volume konkret yang memotivasi pangkat akan dijelaskan dengan bukti geometri. Hukum pangkat yang akan kita buktikan sekarang tidak bergantung pada pengukuran: ia berasal dari definisi perkalian berulang dan hukum operasi bilangan real.
 
@@ -33,7 +35,11 @@ Tujuan:
 
 Prasyarat utama: [Bab 0.2](ch00-02-arithmetic.md), [1.1](ch01-01-language.md), [1.2](ch01-02-operation-laws.md), [2.1 B](ch02-01b-laws.md), [2.1 C](ch02-01c-signed.md), [2.2 B](ch02-02b-order-proofs.md). Bila masih sulit membedakan faktor dari suku, ulangi Bab 1.1.
 
-Kredit: [R2 Ellis–Burzynski, Elementary Algebra, §2.5 hlm. 71–79 (hingga sebelum §2.6), §2.6 hlm. 79–88 (hingga sebelum §2.7)](../../REFERENCES.md#r2), seluruh definisi, contoh, latihan dan review. [R1 Serge Lang, Basic Mathematics, Bab 3 §3 hlm. 70–74](../../REFERENCES.md#r1) dibaca utuh. Bagian ini membahas definisi pangkat integer positif dan mulai menurunkan kondisi eksponen nol/negatif; bagian lanjutan akan menuntaskan aturan pangkat majemuk, eksponen negatif, akar, pangkat rasional dan notasi ilmiah. Materi eksponen irasional pada taraf R1 akan diterangkan sebagai perluasan yang tidak dibangun dari perkalian berulang secara langsung. Semua ilustrasi dan latihan dibuat sendiri.
+Kredit: [R2 Ellis–Burzynski, Elementary Algebra, §2.5 hlm. 71–79 (hingga sebelum §2.6), §2.6 hlm. 79–88 (hingga sebelum §2.7)](../../REFERENCES.md#r2), seluruh definisi, contoh, latihan dan review. [R1 Serge Lang, Basic Mathematics, Bab 3 §3 hlm. 70–74](../../REFERENCES.md#r1) dibaca utuh.
+
+Bagian ini membahas definisi pangkat integer positif dan mulai menurunkan kondisi eksponen nol/negatif; bagian lanjutan akan menuntaskan aturan pangkat majemuk, eksponen negatif, akar, pangkat rasional dan notasi ilmiah.
+
+Materi eksponen irasional pada taraf R1 akan diterangkan sebagai perluasan yang tidak dibangun dari perkalian berulang secara langsung. Semua ilustrasi dan latihan dibuat sendiri.
 
 ## 2. Kartu istilah dan definisi pangkat positif
 
@@ -63,7 +69,11 @@ a^n=\underbrace{a\cdot a\cdots a}_{n\text{ faktor}},
 \qquad n=1,2,3,\ldots.
 ```
 
-Definisi rekursif yang ekuivalen: $a^1=a$ dan $a^{n+1}=a^n a$ untuk setiap $n\ge1$. Dengan kata lain, ketika eksponen bertambah 1, kita menyisipkan tepat satu faktor $a$ lagi ke hasil kali yang telah diketahui. Istilah rekursif (*recursive*, dari Latin *recurrere*, kembali/berlari balik; H19) menunjuk aturan yang menentukan nilai tahap berikut dari tahap sebelumnya; ini berbeda dari menduga pola hanya dari beberapa contoh. Definisi konsisten dengan sifat asosiatif perkalian, sehingga letak kurung selama seluruh operasi adalah perkalian tidak mengubah nilai.
+Definisi rekursif yang ekuivalen: $a^1=a$ dan $a^{n+1}=a^n a$ untuk setiap $n\ge1$. Dengan kata lain, ketika eksponen bertambah 1, kita menyisipkan tepat satu faktor $a$ lagi ke hasil kali yang telah diketahui.
+
+Istilah rekursif (*recursive*, dari Latin *recurrere*, kembali/berlari balik; H19) menunjuk aturan yang menentukan nilai tahap berikut dari tahap sebelumnya; ini berbeda dari menduga pola hanya dari beberapa contoh.
+
+Definisi konsisten dengan sifat asosiatif perkalian, sehingga letak kurung selama seluruh operasi adalah perkalian tidak mengubah nilai.
 
 Dalam R2 konvensi *natural number* untuk eksponen di tahap awal berarti 1, 2, 3, dan seterusnya. Karena dalam buku ini kita juga memakai konvensi nol sebagai bilangan asli di beberapa konteks, agar tidak membingungkan syarat di sini ditulis eksplisit $n\in\mathbb Z_{>0}$. Nol sebagai eksponen akan menjadi perluasan definisi tersendiri, bukan menghitung sejumlah faktor dengan cara yang belum didefinisikan.
 
@@ -71,7 +81,9 @@ Contoh $6^4=6\cdot6\cdot6\cdot6=1296$. Bukan $6\cdot4=24$ atau $6+6+6+6=24$. Per
 
 Jika tiga faktor semuanya $u-5$, produk $(u-5)(u-5)(u-5)=(u-5)^3$. Faktor tidak harus angka yang kecil. Ekspresi dalam kurung, misalnya $u-5$, menjadi **satu** faktor untuk setiap pengulangan.
 
-Suatu hasil kali dapat memuat beberapa macam faktor yang masing-masing berulang, atau faktor yang hanya muncul satu kali. Misal $2\cdot2\cdot3\cdot q\cdot q\cdot q\cdot(s+1)(s+1)=2^2\cdot3\cdot q^3(s+1)^2$. Faktor $3$ muncul sekali, jadi $3^1$ boleh tetapi biasanya tidak perlu ditulis. Tidak benar bahwa hasil kali yang bukan pengulangan satu basis harus berisi semua faktor berbeda. Contoh tersebut memiliki campuran faktor berbeda dan berulang. Kita mengelompokkan tiap jenis faktor sesuai hukum komutatif dan asosiatif pada real.
+Suatu hasil kali dapat memuat beberapa macam faktor yang masing-masing berulang, atau faktor yang hanya muncul satu kali. Misal $2\cdot2\cdot3\cdot q\cdot q\cdot q\cdot(s+1)(s+1)=2^2\cdot3\cdot q^3(s+1)^2$. Faktor $3$ muncul sekali, jadi $3^1$ boleh tetapi biasanya tidak perlu ditulis.
+
+Tidak benar bahwa hasil kali yang bukan pengulangan satu basis harus berisi semua faktor berbeda. Contoh tersebut memiliki campuran faktor berbeda dan berulang. Kita mengelompokkan tiap jenis faktor sesuai hukum komutatif dan asosiatif pada real.
 
 ### 2.2 Membaca pangkat dalam kalimat
 
@@ -158,7 +170,9 @@ Dalam [Bab 1.4](ch01-04-logic.md) dan [Bab 2.1 C](ch02-01c-signed.md), kita suda
 3. Lakukan perkalian dan pembagian yang berada pada tingkat pengelompokan yang sama dari kiri ke kanan.
 4. Lakukan penjumlahan dan pengurangan yang berada pada tingkat sama dari kiri ke kanan.
 
-Untuk pangkat terpisah seperti $2^3+4^2$, kita boleh menghitung pangkat dari kiri ke kanan, tetapi tidak wajib jika keduanya independen. Untuk pangkat tersusun tanpa kurung, buku ini mengikuti konvensi pengelompokan ke kanan, $a^{b^c}=a^{(b^c)}$, bukan $(a^b)^c$. Ini berbeda dari rantai pembagian biasa yang dikaitkan ke kiri. Jika perangkat lunak menggunakan konvensi berbeda, tulis kurung eksplisit. Kita tidak perlu menghafal akronim untuk menebak prioritas: cari operasi yang argumennya sudah diketahui.
+Untuk pangkat terpisah seperti $2^3+4^2$, kita boleh menghitung pangkat dari kiri ke kanan, tetapi tidak wajib jika keduanya independen. Untuk pangkat tersusun tanpa kurung, buku ini mengikuti konvensi pengelompokan ke kanan, $a^{b^c}=a^{(b^c)}$, bukan $(a^b)^c$.
+
+Ini berbeda dari rantai pembagian biasa yang dikaitkan ke kiri. Jika perangkat lunak menggunakan konvensi berbeda, tulis kurung eksplisit. Kita tidak perlu menghafal akronim untuk menebak prioritas: cari operasi yang argumennya sudah diketahui.
 
 ### 4.1 Contoh operasi campuran
 
@@ -240,7 +254,9 @@ x^{(n+1)+(m+2)}=x^{n+m+3}.
 
 Ini masih sah walaupun $m,n$ tidak diketahui tepat. Jika ditulis $x^{n+m}+3$, angka 3 keluar sebagai suku tambahan, yang bukan hasil operasi tadi.
 
-Dalam sumber juga ada latihan yang memakai bentuk simbol arbitrer sebagai basis atau eksponen. Misalnya saya nyatakan $\square$ dan $\triangle$ melambangkan integer positif (bukan operasi). Maka $a^{\square}a^{\triangle}=a^{\square+\triangle}$. Jika yang dipakai sebagai basis adalah objek simbolis yang nilainya suatu real $B$, tetap berlaku $B^3B^4=B^7$. Simbol hanya nama; pembuktian tidak mengandalkan bentuk huruf. Jika tanda itu belum memiliki domain integer positif, aturan yang telah dibuktikan tidak otomatis berlaku.
+Dalam sumber juga ada latihan yang memakai bentuk simbol arbitrer sebagai basis atau eksponen. Misalnya saya nyatakan $\square$ dan $\triangle$ melambangkan integer positif (bukan operasi). Maka $a^{\square}a^{\triangle}=a^{\square+\triangle}$.
+
+Jika yang dipakai sebagai basis adalah objek simbolis yang nilainya suatu real $B$, tetap berlaku $B^3B^4=B^7$. Simbol hanya nama; pembuktian tidak mengandalkan bentuk huruf. Jika tanda itu belum memiliki domain integer positif, aturan yang telah dibuktikan tidak otomatis berlaku.
 
 ### 5.2 Banyak basis dan koefisien
 
@@ -341,7 +357,9 @@ Ini menggabungkan hukum produk dan hasil bagi setelah mengatasi tanda pecahan. C
 
 ### 6.3 Eksponen simbolis dan tiga kemungkinan selisih
 
-Untuk $\frac{a^p}{a^q}$ dengan $p,q\in\mathbb Z_{>0}$, ada tiga kemungkinan: $p>q$, $p=q$, $p<q$. Kasus pertama sudah dibuktikan. Kasus kedua memberi $a^p/a^p=1$ jika $a\ne0$, tetapi notasi $a^{p-p}=a^0$ belum didefinisikan. Kasus terakhir memberi hasil bagi yang dapat ditulis kebalikan $1/a^{q-p}$, karena $a^q=a^p a^{q-p}$ dan $a^p\ne0$. Contoh $\frac{2^2}{2^5}=1/2^3=1/8$. Kita belum mendefinisikan pangkat negatif secara keseluruhan di tahap ini; kasus itu dikerjakan lengkap pada Bagian B.
+Untuk $\frac{a^p}{a^q}$ dengan $p,q\in\mathbb Z_{>0}$, ada tiga kemungkinan: $p>q$, $p=q$, $p<q$. Kasus pertama sudah dibuktikan. Kasus kedua memberi $a^p/a^p=1$ jika $a\ne0$, tetapi notasi $a^{p-p}=a^0$ belum didefinisikan.
+
+Kasus terakhir memberi hasil bagi yang dapat ditulis kebalikan $1/a^{q-p}$, karena $a^q=a^p a^{q-p}$ dan $a^p\ne0$. Contoh $\frac{2^2}{2^5}=1/2^3=1/8$. Kita belum mendefinisikan pangkat negatif secara keseluruhan di tahap ini; kasus itu dikerjakan lengkap pada Bagian B.
 
 Jika $p,q$ belum diketahui dan kita tidak ingin memecah kasus, notasi $a^{p-q}$ akan nyaman **setelah** eksponen integer nol dan negatif didefinisikan. Pada tahap sekarang sebutkan kasus atau tuliskan ekspresi asli jika belum dapat menerapkan syarat. Untuk $x^{r+5}/x^{r+2}$ dengan $r$ integer positif, perbedaan pasti 3, maka $x^3$ pada $x\ne0$. Untuk $x^r/x^7$, kita belum tahu tanda $r-7$. Rumus simbolis tidak membebaskan kita dari syarat.
 

@@ -20,7 +20,9 @@
 
 R1 memakai istilah *function* ketika input/output adalah bilangan; untuk *mapping* yang lebih umum Bab 14. Konvensi modern fungsi mencakup himpunan arbitrary; dalam bagian ini domain D⊆R, kodomain R, kecuali dinyatakan lain. Tulis f:D→R, x↦f(x). f adalah keseluruhan aturan, f(x) satu nilai. Ungkapan "misalkan f(x) sebuah fungsi" informal menghilangkan quantifier; secara tepat "definisikan f pada D dengan f(x)=... untuk setiap x∈D". 
    
-Contoh f(x)=x², domain seluruh R, range [0,∞). f(−3)=9, f(3)=9; fungsi boleh dua input memberi output sama. g(x)=x+2, domain/range R. h(x)=7 konstan, range{7}. Fungsi akar kuadrat √x domain [0,∞), value principal nonnegative; fungsi akar kubik ∛x domain R, value ∛(−8)=−2. Akar pangkat4 real domain [0,∞), ∜81=3. Reciprocals 1/x domain R\{0}; f(2/3)=3/2,f(−2/5)=−5/2. Untuk f(x)=1/(x²−3), domain excludes ±√3; f(2)=1. f(x)=√(x+2)/(x−1) domain x≥−2 dan x≠1, irisan dua conditions. 
+Contoh f(x)=x², domain seluruh R, range [0,∞). f(−3)=9, f(3)=9; fungsi boleh dua input memberi output sama. g(x)=x+2, domain/range R. h(x)=7 konstan, range{7}. Fungsi akar kuadrat √x domain [0,∞), value principal nonnegative; fungsi akar kubik ∛x domain R, value ∛(−8)=−2.
+
+Akar pangkat4 real domain [0,∞), ∜81=3. Reciprocals 1/x domain R\{0}; f(2/3)=3/2,f(−2/5)=−5/2. Untuk f(x)=1/(x²−3), domain excludes ±√3; f(2)=1. f(x)=√(x+2)/(x−1) domain x≥−2 dan x≠1, irisan dua conditions.
    
 Aturan tidak harus formula continuous: d(x)=0 jika x rasional,1 jika irasional. Unique output karena setiap real either rational atau irasional exclusive. d(3/5)=0,d(−2)=0,d(√2)=1. Tidak perlu algorithm decimal finite untuk memutuskan semua input; definisi matematis jelas. Data tabel hypothetical:
    
@@ -50,7 +52,9 @@ Pada domain bersama, zero function 0(x)=0, one function1(x)=1. Hukum closure, co
 $((f+g)h)(x)=(f(x)+g(x))h(x)=f(x)h(x)+g(x)h(x)=(fh+gh)(x).$
 Karena x arbitrary, (f+g)h=fh+gh. **R1 p316 baris terakhir pembuktian tercetak (fh+fg)(x)** (visual verified), tidak konsisten; bentuk benar fh+gh dari dua suku yang dikalikan h. Jangan menjiplak typo. 
    
-Fungsi genap apabila domain symmetric (x∈D ⇒−x∈D) dan f(−x)=f(x); graph symmetric y-axis. Fungsi ganjil iff f(−x)=−f(x); graph symmetric origin. Definisi R1 menyebut semua real, tetapi exercises tan/cot (domain bukan seluruh real) tetap dinilai dengan domain symmetric alami. Contoh x² dan |x| genap; x³ dan 1/x on nonzero ganjil; function defined piecewise f(x)=1/x if x≠0, f(0)=0 juga ganjil, tetapi berbeda dari reciprocal dengan natural domain. Constant nonzero genap not odd; zero function both. f(x)=x²+x neither (check f(1)=2,f(−1)=0). Jika odd domain contains0, f(0)=−f(0) ⇒f(0)=0; tidak menjamin odd hanya karena f(0)=0.
+Fungsi genap apabila domain symmetric (x∈D ⇒−x∈D) dan f(−x)=f(x); graph symmetric y-axis. Fungsi ganjil iff f(−x)=−f(x); graph symmetric origin. Definisi R1 menyebut semua real, tetapi exercises tan/cot (domain bukan seluruh real) tetap dinilai dengan domain symmetric alami.
+
+Contoh x² dan |x| genap; x³ dan 1/x on nonzero ganjil; function defined piecewise f(x)=1/x if x≠0, f(0)=0 juga ganjil, tetapi berbeda dari reciprocal dengan natural domain. Constant nonzero genap not odd; zero function both. f(x)=x²+x neither (check f(1)=2,f(−1)=0). Jika odd domain contains0, f(0)=−f(0) ⇒f(0)=0; tidak menjamin odd hanya karena f(0)=0.
    
 Sin odd, cos even, tan odd on its domain, cot odd; sin², cos², tan² even on respective domains. Sum of two evens is even; sum of odds odd; mixed generally neither but can be even/odd if one zero. Product parity: odd·odd even (two minus cancel); even·odd odd; even·even even. Proof for each at −x. 
    
@@ -64,9 +68,17 @@ At −x, f_e same, f_o changes sign; sum=f(x). Uniqueness: if f=e+o where e even
 
 ## 3. Polinomial sebagai fungsi: akar dan keunikan representasi
 
-A polynomial function f:R→R has expression $f(x)=\sum_{k=0}^n a_k x^k$ with finite n≥0, coefficients real; term x^0=1 for constant polynomial convention even x=0. A formal polynomial and its function of real inputs can be distinguished conceptually; over R they correspond uniquely, as proved below. Polynomial f not identically zero can be written with leading coefficient a_n≠0; degree n. Missing powers coefficient0 (not absent from system of representation). Example f=−4x⁵+2x³−x−7 has coefficients [−4,0,2,0,−1,−7] descending. R1 p322 example polynomial has −7x³ but listed coefficient +7; signed coefficient must −7 (visual confirmed). Zero polynomial corresponds all coefficients0, has every real number root and no highest nonzero coefficient; degree undefined (sometimes −∞ convention in abstract algebra). Nonzero constant degree0 and no root. Root c if f(c)=0; one zero value not same as zero function. 
+A polynomial function f:R→R has expression $f(x)=\sum_{k=0}^n a_k x^k$ with finite n≥0, coefficients real; term x^0=1 for constant polynomial convention even x=0. A formal polynomial and its function of real inputs can be distinguished conceptually; over R they correspond uniquely, as proved below.
+
+Polynomial f not identically zero can be written with leading coefficient a_n≠0; degree n. Missing powers coefficient0 (not absent from system of representation). Example f=−4x⁵+2x³−x−7 has coefficients [−4,0,2,0,−1,−7] descending. R1 p322 example polynomial has −7x³ but listed coefficient +7; signed coefficient must −7 (visual confirmed).
+
+Zero polynomial corresponds all coefficients0, has every real number root and no highest nonzero coefficient; degree undefined (sometimes −∞ convention in abstract algebra). Nonzero constant degree0 and no root. Root c if f(c)=0; one zero value not same as zero function.
    
-Quadratic roots formula from Bab 4.3: a≠0, discriminant Δ. Δ<0 no real roots, Δ=0 one distinct potentially repeated, Δ>0 two distinct. If roots c1,c2 real (including equal), factor a(x−c1)(x−c2). If Δ<0, irreducible into real linear factors (but not complex, later). Higher degree no general easy factoring; theorem Abel–Ruffini states general polynomial of degree≥5 cannot be solved **in radicals** by one universal formula, not that each quintic has no roots/formulas/numerical methods. Source p322 describes this result without proving; we record status historical theorem, not require proof here. 
+Quadratic roots formula from Bab 4.3: a≠0, discriminant Δ. Δ<0 no real roots, Δ=0 one distinct potentially repeated, Δ>0 two distinct. If roots c1,c2 real (including equal), factor a(x−c1)(x−c2). If Δ<0, irreducible into real linear factors (but not complex, later).
+
+Higher degree no general easy factoring; theorem Abel–Ruffini states general polynomial of degree≥5 cannot be solved **in radicals** by one universal formula, not that each quintic has no roots/formulas/numerical methods.
+
+Source p322 describes this result without proving; we record status historical theorem, not require proof here.
 
 **Factor theorem using shifted powers (R1 proof).** For polynomial f of degree at most n and root c:
 write x=(x−c)+c. Expand each x^k=((x−c)+c)^k using repeated multiplication/distribution (binomial theorem generalized later); gives f(x)=b_0+b_1(x−c)+...+b_n(x−c)^n. At x=c all shifted powers k>0 vanish, hence b_0=f(c)=0. Factor:
@@ -75,13 +87,25 @@ write x=(x−c)+c. Expand each x^k=((x−c)+c)^k using repeated multiplication/d
 f(x)=(x-c)[b_1+b_2(x-c)+\dots+b_n(x-c)^{n-1}].
 ```
 
-Bracket polynomial g degree≤n−1. If f≠0, degree n≥1 and leading coefficient a_n nonzero, highest shifted power (x−c)^n comes only from a_n x^n and coefficient b_n=a_n, so g degree exactly n−1, leading coefficient a_n. Zero f can factor (x−c)*0 trivially, degree caveat. Converse if f=(x−c)g then f(c)=0, because 0 times g(c). Example f(x)=2x³−3x²−8x+12, c=2: f(2)=16−12−16+12=0, shift x=z+2: f=2(z³+6z²+12z+8)−3(z²+4z+4)−8z−16+12 =2z³+9z²+4z, factor z(2z²+9z+4) ⇒ (x−2)(2x²+x−6). Check by multiplication. 
-   
-**Root bound.** Nonzero polynomial degree n has at most n distinct real roots. For n=0 constant nonzero no roots. For n≥1, if there is root c1, factor f=(x−c1)g degree n−1. If c2≠c1 also root, evaluate 0=(c2−c1)g(c2) ⇒g(c2)=0 because nonzero factor. Repeat for distinct roots. After at most n factors, remaining polynomial constant nonzero (leading coefficient unchanged). Any new root not among factors gives product nonzero. Thus at most n distinct. Repeated roots might permit multiplicity, e.g. x² has root0 with multiplicity2 but one distinct. This proof is iterative decreasing degree, can cast as induction later. It doesn't say all degree n polynomials attain n real roots; f=x²+1 none, g=(x²+1)x one, h=x⁴+1 none. 
-   
-**Uniqueness.** Suppose two expressions equal for every real x, pad lower degree with zeros and subtract. Difference polynomial vanishes for all real x (infinitely many roots). If any difference coefficient nonzero, choose highest nonzero degree m; root bound says at most m, contradiction. Therefore coefficients equal all, leading degree uniquely determined. This explains why comparing coefficients is legitimate, not mere pattern matching. Test finitely many inputs only enough if known degree bound: at least n+1 distinct inputs for two polys degree≤n. Example x(x−1)(x−2) and zero agree at 0,1,2 but different elsewhere, three tests not sufficient for degree3. This fact relies on infinite field R, not universal over arbitrary finite sets of inputs. 
+Bracket polynomial g degree≤n−1. If f≠0, degree n≥1 and leading coefficient a_n nonzero, highest shifted power (x−c)^n comes only from a_n x^n and coefficient b_n=a_n, so g degree exactly n−1, leading coefficient a_n.
 
-deg(fg)=deg f+deg g for both nonzero: highest term a_n b_m x^{n+m} unique pair of leading terms, coefficient nonzero in R, all other exponent lower. Sum degree≤max; can cancel top term causing lower degree or zero. If degree3 polynomial factors f=gh with deg g,deg h≥1, sum degrees3 ⇒one degree1 and other2; real linear factor has real root, hence f has root. Even if cubic irreducible over Q, it has real root by other continuity argument (later), but this exercise is conditional on factorization. 
+Zero f can factor (x−c)*0 trivially, degree caveat. Converse if f=(x−c)g then f(c)=0, because 0 times g(c). Example f(x)=2x³−3x²−8x+12, c=2: f(2)=16−12−16+12=0, shift x=z+2: f=2(z³+6z²+12z+8)−3(z²+4z+4)−8z−16+12 =2z³+9z²+4z, factor z(2z²+9z+4) ⇒ (x−2)(2x²+x−6). Check by multiplication.
+   
+**Root bound.** Nonzero polynomial degree n has at most n distinct real roots. For n=0 constant nonzero no roots. For n≥1, if there is root c1, factor f=(x−c1)g degree n−1. If c2≠c1 also root, evaluate 0=(c2−c1)g(c2) ⇒g(c2)=0 because nonzero factor.
+
+Repeat for distinct roots. After at most n factors, remaining polynomial constant nonzero (leading coefficient unchanged). Any new root not among factors gives product nonzero. Thus at most n distinct. Repeated roots might permit multiplicity, e.g. x² has root0 with multiplicity2 but one distinct.
+
+This proof is iterative decreasing degree, can cast as induction later. It doesn't say all degree n polynomials attain n real roots; f=x²+1 none, g=(x²+1)x one, h=x⁴+1 none.
+   
+**Uniqueness.** Suppose two expressions equal for every real x, pad lower degree with zeros and subtract. Difference polynomial vanishes for all real x (infinitely many roots). If any difference coefficient nonzero, choose highest nonzero degree m; root bound says at most m, contradiction.
+
+Therefore coefficients equal all, leading degree uniquely determined. This explains why comparing coefficients is legitimate, not mere pattern matching. Test finitely many inputs only enough if known degree bound: at least n+1 distinct inputs for two polys degree≤n.
+
+Example x(x−1)(x−2) and zero agree at 0,1,2 but different elsewhere, three tests not sufficient for degree3. This fact relies on infinite field R, not universal over arbitrary finite sets of inputs.
+
+deg(fg)=deg f+deg g for both nonzero: highest term a_n b_m x^{n+m} unique pair of leading terms, coefficient nonzero in R, all other exponent lower. Sum degree≤max; can cancel top term causing lower degree or zero. If degree3 polynomial factors f=gh with deg g,deg h≥1, sum degrees3 ⇒one degree1 and other2; real linear factor has real root, hence f has root.
+
+Even if cubic irreducible over Q, it has real root by other continuity argument (later), but this exercise is conditional on factorization.
 
 Monic integer polynomial f(x)=x^n+a_{n-1}x^{n-1}+...+a_0. If integer c≠0 root, 0=f(c) implies a_0=−c(c^{n−1}+...+a_1) ⇒c divides constant term. c=0 root iff a_0=0; no finite divisor search on zero. General rational root theorem preview: p/q reduced and nonzero lead a_n, constant a0; cleared q^n, divisibility p|a0,q|a_n. No claim all candidates roots, evaluate. Example x³−2x²−5x+6 possible integer divisors ±1,±2,±3,±6; f(1)=0,f(−2)=0,f(3)=0; factor (x−1)(x+2)(x−3). 
    
@@ -93,7 +117,9 @@ Analog integer division: n,d positive, find q,r with n=qd+r, 0≤r<d. Example 45
    
 Division theorem over R[x]: for f polynomial, nonzero g, exist unique q,r with f=qg+r, r=0 or deg r<deg g. Source calls this Euclidean algorithm/division; distinction: *division with remainder* one stage, Euclidean algorithm repeated divisions finds GCD (future progression). 
    
-If deg f<deg g or f=0, q=0,r=f. Else choose lead term t=(a_n/b_m)x^{n-m} (g leading nonzero), subtract t g to cancel highest degree; remainder new degree lower or zero. Add t to quotient accumulator q. Repeat with degree strictly decreasing natural number, so terminate at r=0 or less than m. Invariant f=qg+current remainder at every step; initial q=0. This proves existence for any real coefficients (division by leading possible). If g constant nonzero, finish r=0. Uniqueness: if qg+r=q'g+r', then (q−q')g=r'−r. If q−q'≠0, left degree≥m, right zero or degree<m; contradiction. Therefore q=q',r=r'. 
+If deg f<deg g or f=0, q=0,r=f. Else choose lead term t=(a_n/b_m)x^{n-m} (g leading nonzero), subtract t g to cancel highest degree; remainder new degree lower or zero. Add t to quotient accumulator q. Repeat with degree strictly decreasing natural number, so terminate at r=0 or less than m.
+
+Invariant f=qg+current remainder at every step; initial q=0. This proves existence for any real coefficients (division by leading possible). If g constant nonzero, finish r=0. Uniqueness: if qg+r=q'g+r', then (q−q')g=r'−r. If q−q'≠0, left degree≥m, right zero or degree<m; contradiction. Therefore q=q',r=r'.
    
 Worked source-family example original f=5x³−2x²+4x−7, g=x²+2. First 5x, product5x³+10x, subtract:−2x²−6x−7. Next −2, product −2x²−4, subtract:−6x−3. Thus q=5x−2,r=−6x−3. Verification f=(5x−2)(x²+2)−6x−3; expand 5x³−2x²+10x−4−6x−3=f. R1 p325 example actual r=−3x+5 and g=x²+1, but equation (1) prints +3x+5; a later sentence calls g=x²+2. Correct by expansion: (4x−3)(x²+1)+(−3x+5)=4x³−3x²+x+2. This is a source correction, not reproduction of problem set. 
    
@@ -107,13 +133,19 @@ Common denominator method: R=f/g,S=u/v, domain g≠0,v≠0. Sum (fv+ug)/(gv). Ca
 
 Graph f:D→R = set of (x,f(x)) for x∈D. Every vertical line crosses at most one graph point. Restricted domain means graph no values outside. Parabola, trig, reciprocal from earlier chapters. 
    
-For f(x)=k/x² with k>0, x>0, decreasing; as x approaches0 positive large, as x→∞ tends0. If full domain nonzero, even, both positive branches. Model inverse-square magnitude uses distance d>0: units of coefficient depend quantity*d², no claim all physical laws share formula. f=1/x³ odd, signs same x; decreasing on each branch, asymptotes x=0,y=0. For −1/x³ signs reversed, increasing on branch. f=−1/(x−h)² nonpositive (strict negative domain x≠h), vertical asymptote h, horizontal0, both branches below. 
+For f(x)=k/x² with k>0, x>0, decreasing; as x approaches0 positive large, as x→∞ tends0. If full domain nonzero, even, both positive branches. Model inverse-square magnitude uses distance d>0: units of coefficient depend quantity*d², no claim all physical laws share formula. f=1/x³ odd, signs same x; decreasing on each branch, asymptotes x=0,y=0.
+
+For −1/x³ signs reversed, increasing on branch. f=−1/(x−h)² nonpositive (strict negative domain x≠h), vertical asymptote h, horizontal0, both branches below.
    
 Shift trig: f(x)=sin(x−a) translates graph to right by a. Why? Let X=x−a, y=sin X ⇒x=X+a. Negative a shifts left. Cos analogous. sin(x−π)=−sinx, cos(x−π)=−cosx; sin(x−π/4) phase shift, same period and amplitude. Do not confuse right shift with multiplying frequency. 
    
 Absolute value graph f=|x−h|+k is V-shape vertex(h,k), slopes −1 left,+1 right. f=−|x| opens down. Mixed f=x+|x| equals 0 if x≤0,2x if x≥0; piecewise branches meet at0. x−|x| equals2x if x≤0,0 if x≥0; |x|−x equals−2x if x≤0,0 if x≥0. −x+|x| same latter. Const shift k sign; f=−2+|x| vertex(0,−2); x→x+h moves left h. Use definitions, not drawing guessing. 
    
-For f=(x−r)(x−s), r<s, roots r,s. Sign chart: x<r two negatives product+, r<x<s positive*negative−, x>s ++. At roots0. For leading coefficient negative reverse signs; if repeated root r=s, (x−r)²≥0 and touches x-axis no crossing. Vertex((r+s)/2,−(s−r)²/4) for leading1 (complete square). y-intercept rs. Example (x+3)(x−2): roots −3,2, vertex(−1/2,−25/4), f(0)=−6, signs +/−/+. This gives quick shape before exact sample. With repeated root e.g. (x+4)² no sign change. Higher-degree repeated root parity decides sign change (odd crosses, even touches in generic isolated root). 
+For f=(x−r)(x−s), r<s, roots r,s. Sign chart: x<r two negatives product+, r<x<s positive*negative−, x>s ++. At roots0. For leading coefficient negative reverse signs; if repeated root r=s, (x−r)²≥0 and touches x-axis no crossing.
+
+Vertex((r+s)/2,−(s−r)²/4) for leading1 (complete square). y-intercept rs. Example (x+3)(x−2): roots −3,2, vertex(−1/2,−25/4), f(0)=−6, signs +/−/+. This gives quick shape before exact sample. With repeated root e.g. (x+4)² no sign change.
+
+Higher-degree repeated root parity decides sign change (odd crosses, even touches in generic isolated root).
    
 Floor ⌊x⌋ greatest integer ≤x (not trunc toward0). For x∈[n,n+1), floor=n. Examples floor 2.8=2, floor−2.1=−3, floor−2=−2; graph staircase horizontal segments left endpoint closed right endpoint open. ⌊x⌋+1 shifts up1; ⌊x+1⌋ shifts left1 and identity ⌊x+1⌋=⌊x⌋+1 for integer shift; prove via n≤x<n+1. Similarly ⌊x+2⌋=⌊x⌋+2. 
 Fractional part frac(x)=x−⌊x⌋∈[0,1), period1: x=n+t, t∈[0,1). Graph sawtooth slope+1 each branch, jumps to0 at integer; for x negative frac positive (e.g. −2.1−(−3)=0.9). ⌊x⌋−x=−frac(x) range(−1,0], slope−1 branches. ⌊x⌋+x =2n+t on branch x∈[n,n+1), slope1 with jumps of size1 at integers, not period1 (f(x+1)=f(x)+2). Graph endpoint open/closed important.
@@ -614,4 +646,6 @@ Target 20/25. Nyatakan domain dan codomain, prove with actual rules, verify qg+r
 24. Shift rightπ/4, period/amplitude unchanged.
 25. Difference vanishes infinitely, nonzero root bound contradicts.
 
-**Audit:** R1 §§13.1–13.3 (pp313–333) full. Function definitions, arbitrary/data/domain, pointwise laws and parity proofs; polynomial degree, shifted-power factor theorem, root bound and uniqueness, leading coefficient, rational roots, quadratics real-irrational/repeated/no real, nth ±1, Euclidean division with exact rational coefficients and identity/remainder, rational sums all eight families; graph all reciprocal/trig/abs/factored/floor variants. Printed typos distributivity fh+fg p316, coefficient −7 p322 and remainder +3x p325 resolved. Original examples and exercises, not reproducing source sets. Exponential/log reserved next chapter.
+**Audit:** R1 §§13.1–13.3 (pp313–333) full. Function definitions, arbitrary/data/domain, pointwise laws and parity proofs; polynomial degree, shifted-power factor theorem, root bound and uniqueness, leading coefficient, rational roots, quadratics real-irrational/repeated/no real, nth ±1, Euclidean division with exact rational coefficients and identity/remainder, rational sums all eight families; graph all reciprocal/trig/abs/factored/floor variants.
+
+Printed typos distributivity fh+fg p316, coefficient −7 p322 and remainder +3x p325 resolved. Original examples and exercises, not reproducing source sets. Exponential/log reserved next chapter.

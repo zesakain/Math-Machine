@@ -31,7 +31,9 @@ Karena area(D)=π, area(S)=θ/2. Definisi ini mengikuti R1 hlm.249–250. Dari h
 \frac{s}{2\pi}=\frac{\theta}{2\pi},\quad s=\theta
 ```
 
-untuk radius1. Jika radius r>0, panjang busur = rθ, area sektor = r²θ/2 untuk θ∈[0,2π]. Bentuk yang familiar θ=s/r. Jika θ berorientasi negatif, panjang fisik lintasan |rθ| untuk satu gerak tanpa berbalik; nilai θ signed bukan panjang negatif. Jika |θ|>2π, lintasan dapat memutar berulang, tetapi sektor sebagai himpunan dibatasi oleh satu lingkaran; rumus θr²/2 untuk total sweep menghitung multiplicity dan bukan lagi luas himpunan region sederhana. Sudut 1 radian menghadap busur sepanjang radius, kira-kira 57.2958°. Ini ukuran dari rasio dua panjang (dimensionless), bukan panjang satuan meter.
+untuk radius1. Jika radius r>0, panjang busur = rθ, area sektor = r²θ/2 untuk θ∈[0,2π]. Bentuk yang familiar θ=s/r. Jika θ berorientasi negatif, panjang fisik lintasan |rθ| untuk satu gerak tanpa berbalik; nilai θ signed bukan panjang negatif.
+
+Jika |θ|>2π, lintasan dapat memutar berulang, tetapi sektor sebagai himpunan dibatasi oleh satu lingkaran; rumus θr²/2 untuk total sweep menghitung multiplicity dan bukan lagi luas himpunan region sederhana. Sudut 1 radian menghadap busur sepanjang radius, kira-kira 57.2958°. Ini ukuran dari rasio dua panjang (dimensionless), bukan panjang satuan meter.
 
 ![Sektor unit dan panjang busur](assets/radian-sector.svg)
 
@@ -167,14 +169,18 @@ Rotasi +π/2 memetakan (a,b)→(−b,a), sehingga U_{x+π/2}=(-sin x,cos x). Kar
 Rotasi −π/2 memberi U_{x−π/2}=(sin x,−cos x), jadi cos(x−π/2)=sin x dan sin(x−π/2)=−cos x. Khusus x∈[0,π/2], sin(π/2−x)=cos x; secara identitas fungsi berlaku semua real (substitusi −x dan parity). Itulah makna "complementary sine". 
 Rotasi π: U_{x+π}=−U_x ⇒sin(x+π)=−sin x,cos(x+π)=−cos x. Refleksi y-axis: U_{π−x}=(-cos x,sin x), sin(π−x)=sin x,cos(π−x)=−cos x. Identitas ini diperoleh dari transformasi, bukan rumus penjumlahan umum yang belum dipelajari.
 
-Ketika memilih x dari nilai sin/cos, tentukan interval terlebih dahulu. Di [0,π/2], sin naik 0→1 dan cos turun 1→0, sehingga setiap nilai di [0,1] memberi satu sudut unik. Sine pada [−π/2,π/2] naik −1→1, jadi sin x=−√3/2 memiliki x=−π/3 di interval ini. Cos restricted [0,π] menurun 1→−1; jika interval hanya [0,π/2], cos negative tidak ada solusi. Contoh cos x=√2/2 dan 0≤x≤π/2 ⇒x=π/4; jika 0≤x<2π, juga x=7π/4. Sin x=1/2 pada 0≤x<2π memberi π/6 dan 5π/6. Solusi semua real menambahkan 2kπ. Ini persiapan inverse trig; belum menggunakan arcsin sebagai fungsi tanpa menetapkan domain/range.
+Ketika memilih x dari nilai sin/cos, tentukan interval terlebih dahulu. Di [0,π/2], sin naik 0→1 dan cos turun 1→0, sehingga setiap nilai di [0,1] memberi satu sudut unik. Sine pada [−π/2,π/2] naik −1→1, jadi sin x=−√3/2 memiliki x=−π/3 di interval ini.
+
+Cos restricted [0,π] menurun 1→−1; jika interval hanya [0,π/2], cos negative tidak ada solusi. Contoh cos x=√2/2 dan 0≤x≤π/2 ⇒x=π/4; jika 0≤x<2π, juga x=7π/4. Sin x=1/2 pada 0≤x<2π memberi π/6 dan 5π/6. Solusi semua real menambahkan 2kπ. Ini persiapan inverse trig; belum menggunakan arcsin sebagai fungsi tanpa menetapkan domain/range.
 
 ## 5. Aplikasi segitiga siku dan koordinat polar
 
 Model jarak: sebuah benda bergerak sepanjang garis lurus dari P, observer O berjarak d tegak lurus terhadap lintasan di P. Pada suatu saat observer membentuk sudut θ antara ray OP dan OB. Triangle siku OPB, OB=c hypotenuse, BP=b opposite. cosθ=d/c, sinθ=b/c.
 Contoh d=900 m dan cosθ=0.6=3/5. c=d/cos=1500 m; b=√(1500²−900²)=1200 m. Jika elapsed 5 menit, rata-rata speed sepanjang lintasan bila mulai P dan bergerak searah =240 m/menit, bukan c dibagi waktu (c jarak ke observer). Untuk target di arah belakang lintasan, jarak tetap positif; geometri ray memberi orientasi tersendiri. Model sumber tentang observasi perahu atau balloon diperlakukan sebagai model geometri hipotetis, bukan panduan real-time lokasi benda.
 
-Model ascension vertikal: titik P di tanah, balloon naik tepat vertikal, observer O pada garis horizontal d=0.8 km dari P. Jika θ=π/3, cosθ=1/2, c=1.6 km, tinggi b=√(1.6²−0.8²)=0.8√3 km. Jika sinθ=0.6 dan c=500 m, opposite b=300 m; adjacent a=400 m dari cos=0.8. Jika adjacent a=3 dan cosθ=0.2, c=15 dan opposite√216=6√6. Jika opposite b=4 dan sinθ=0.8, c=5, adjacent3. Domain umum: θ acute, sin/cos positive ≤1; denominator zero tidak dapat dipakai, sudut 0 atau π/2 menandakan degenerasi triangle. Tidak membulatkan hasil sebelum formula exact. 
+Model ascension vertikal: titik P di tanah, balloon naik tepat vertikal, observer O pada garis horizontal d=0.8 km dari P. Jika θ=π/3, cosθ=1/2, c=1.6 km, tinggi b=√(1.6²−0.8²)=0.8√3 km. Jika sinθ=0.6 dan c=500 m, opposite b=300 m; adjacent a=400 m dari cos=0.8.
+
+Jika adjacent a=3 dan cosθ=0.2, c=15 dan opposite√216=6√6. Jika opposite b=4 dan sinθ=0.8, c=5, adjacent3. Domain umum: θ acute, sin/cos positive ≤1; denominator zero tidak dapat dipakai, sudut 0 atau π/2 menandakan degenerasi triangle. Tidak membulatkan hasil sebelum formula exact.
 Ukuran sudut dengan alat ukur dapat mengurangi kebutuhan mengukur jarak langsung; hasil tetap bergantung keakuratan pengukuran d dan θ serta asumsi level/geometri ideal.
 
 **Koordinat polar.** Titik Cartesian (x,y), r=√(x²+y²)≥0. Bila r>0, direction unit (x/r,y/r), pilih θ sehingga cosθ=x/r,sinθ=y/r. Maka
@@ -183,10 +189,14 @@ Ukuran sudut dengan alat ukur dapat mengurangi kebutuhan mengukur jarak langsung
 x=r\cos\theta,\quad y=r\sin\theta.
 ```
 
-Bentuk inverse r=norm dan sudut dari direction. Selalu pilih θ lewat kedua tanda, bukan cos saja. Jika r=0, semua θ memberi (0,0); arah tidak unik, tidak boleh hitung x/r. Konvensi standar r≥0 dan 0≤θ<2π memberi unik bagi r>0; alternatif θ+2kπ sama titik. Sistem dengan radius signed mengizinkan (−r,θ)=(r,θ+π), tapi bukan konvensi r=norm. Cartesian berasal dari nama René Descartes (Latin Cartesius) dalam nomenklatur koordinat; sistem rectangular memakai axes perpendicular seperti di Bab 6.1.
+Bentuk inverse r=norm dan sudut dari direction. Selalu pilih θ lewat kedua tanda, bukan cos saja. Jika r=0, semua θ memberi (0,0); arah tidak unik, tidak boleh hitung x/r. Konvensi standar r≥0 dan 0≤θ<2π memberi unik bagi r>0; alternatif θ+2kπ sama titik.
+
+Sistem dengan radius signed mengizinkan (−r,θ)=(r,θ+π), tapi bukan konvensi r=norm. Cartesian berasal dari nama René Descartes (Latin Cartesius) dalam nomenklatur koordinat; sistem rectangular memakai axes perpendicular seperti di Bab 6.1.
 
 Contoh polar (4,−π/6) → (2√3,−2), QIV; (3,5π/4) →(−3√2/2,−3√2/2). Dari Cartesian (−3,3√3), r=6, cos=−1/2,sin=√3/2 ⇒θ=2π/3. Dari (−5,0), r=5,θ=π. Dari (√5,−√5), r=√10, θ=7π/4 atau −π/4. 
-Jika a²+b²=1 maka (a,b) ada di unit circle; ray menuju titik menentukan θ, unique modulo2π. Jika a>0, pilih θ∈(−π/2,π/2) (representasi signed) dengan tanda b; jika b=0, θ=0. Jika a<0, QII atau QIII, atau negative x-axis bila b=0. Jika a=0, b=±1, arah π/2 atau 3π/2. R1 memakai bentuk signed angle ketika a positive; untuk w principal [0,2π) ubah sudut negative dengan tambah2π. Untuk nilai arbitrary seperti (a,b)=(2,3), dapat menentukan quadrant dan normalized pair tanpa menghitung sudut desimal; penulisan atan2(y,x) adalah fungsi komputasional yang akan dijelaskan setelah tangent dan inverse trig, bukan syarat pembelajaran sekarang.
+Jika a²+b²=1 maka (a,b) ada di unit circle; ray menuju titik menentukan θ, unique modulo2π. Jika a>0, pilih θ∈(−π/2,π/2) (representasi signed) dengan tanda b; jika b=0, θ=0. Jika a<0, QII atau QIII, atau negative x-axis bila b=0.
+
+Jika a=0, b=±1, arah π/2 atau 3π/2. R1 memakai bentuk signed angle ketika a positive; untuk w principal [0,2π) ubah sudut negative dengan tambah2π. Untuk nilai arbitrary seperti (a,b)=(2,3), dapat menentukan quadrant dan normalized pair tanpa menghitung sudut desimal; penulisan atan2(y,x) adalah fungsi komputasional yang akan dijelaskan setelah tangent dan inverse trig, bukan syarat pembelajaran sekarang.
 
 ## 6. Grafik sin dan cos
 
@@ -651,4 +661,6 @@ Target 20/25. Nyatakan domain, interval sudut, unit, exact radicals sebelum desi
 24. x=3π/2, nilai −1.
 25. Tidak, unit circle memberi |coordinate|≤1.
 
-**Audit:** R1 §§11.1–11.3 dibaca penuh hlm.249–266, termasuk semua keluarga latihan akhir. Pengukuran sudut melalui ratio area dan busur, konversi rational multiple π, arah arbitrary signed/periodic, unit circle dan independence ray, tanda empat quadrant, triangle special, identitas π/2/parity, seluruh tabel positive/negative multiples π/6 dan π/4, model jarak/ketinggian, polar dua arah dan origin, solusi restricted, grafik sin/cos, n=2…5 dan parity. Kekeliruan tekstual p263 angle di antara kedua kaki diperjelas sesuai gambar aslinya. Elaborasi period minimum dan skala grafik orisinal. Tangen belum ditutup dalam bagian ini.
+**Audit:** R1 §§11.1–11.3 dibaca penuh hlm.249–266, termasuk semua keluarga latihan akhir. Pengukuran sudut melalui ratio area dan busur, konversi rational multiple π, arah arbitrary signed/periodic, unit circle dan independence ray, tanda empat quadrant, triangle special, identitas π/2/parity, seluruh tabel positive/negative multiples π/6 dan π/4, model jarak/ketinggian, polar dua arah dan origin, solusi restricted, grafik sin/cos, n=2…5 dan parity.
+
+Kekeliruan tekstual p263 angle di antara kedua kaki diperjelas sesuai gambar aslinya. Elaborasi period minimum dan skala grafik orisinal. Tangen belum ditutup dalam bagian ini.

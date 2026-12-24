@@ -21,3 +21,9 @@ Pemilik meminta perbaikan keterbacaan dan rumus, bukan penambahan cakupan. Basel
 - CI tahap pertama menghentikan deploy: pengubah fenced math keliru menghasilkan dolar tunggal. Diperbaiki dan pengujian selanjutnya dilakukan tanpa mem-bypass gerbang.
 - Integrasi cabang geometry 63287029d4699075cd28187396b747f4bb14222b: 11 bab, koreksi tiga kekeliruan matematika/notasi dan pembuktian, perbaikan bahasa dan langkah terstruktur. Revisi utama Bab 10.1, 10.2 A/B, 9.1, serta 8.3 A. Peninjauan tiap jawaban numerik secara menyeluruh masih diperlukan.
 - Bab 14.1: penjelasan induksi, sigma, perhitungan jumlah, fungsi dan model pantulan diurai langkah demi langkah, tidak menambah locator baru.
+
+## Pemeriksaan ritme membaca
+
+Pemeriksaan seluruh 89 bab mengidentifikasi paragraf panjang. Sebanyak 571 pemisah paragraf ditambahkan di 81 berkas pada batas kalimat yang tidak berada di dalam rumus, kode, tautan, heading, tabel atau daftar. Perubahan tahap ini hanya whitespace dan diverifikasi ekuivalen jika whitespace diabaikan; bukan klaim bahwa semua gaya bahasa telah ditulis ulang. Lebar paragraf dan ruang sebelum/sesudah display math diperbaiki untuk layar desktop dan ponsel.
+
+- Strict source/HTML comparison identified another real defect: link rebasing parsed `[(2a+1)(b-3)](c+6)` in TeX as a link; now excludes math and code from rebasing. Monolithic canonical and HTML formula multiset checks added, as well as standalone link-rewrite regression.

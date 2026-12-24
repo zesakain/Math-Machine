@@ -551,13 +551,25 @@ Lang, *Basic Mathematics*, Bab 1 §1 hlm.5–8 sampai heading §2 (PDF 21–24),
 
 ### Unit dan referensi berbeda
 
-Garis bilangan memakai unit konsisten; dari 0 ke 1 jarak satu unit, dari 1 ke 2 juga satu. Hubungan $5+(-3)=2$ abstrak, tetapi saat mengukur panjang, unit meter dan cm tidak boleh dijumlahkan tanpa konversi. Nol di meja referensi tidak selalu berarti tidak adanya benda. Pada termometer Celsius, 0°C bukan tidak ada energi panas; itu referensi skala. Jika pembacaan mula −8°C dan naik 12°C, pembacaan akhir 4°C. Perubahan 12, bukan temperature 12. Jika turun 15°C dari 6°C, pembacaan −9°C. Penurunan bergerak ke kiri pada garis horizontal atau turun pada termometer vertikal. Pada skala Fahrenheit model operasi kenaikan/penurunan sama setelah memilih unit; jangan menambahkan perubahan dalam unit berbeda sebelum menyamakan.
+Garis bilangan memakai unit konsisten; dari 0 ke 1 jarak satu unit, dari 1 ke 2 juga satu. Hubungan $5+(-3)=2$ abstrak, tetapi saat mengukur panjang, unit meter dan cm tidak boleh dijumlahkan tanpa konversi. Nol di meja referensi tidak selalu berarti tidak adanya benda.
 
-Waktu juga dapat memakai origin kejadian yang disepakati. Misalnya t=0 saat eksperimen dimulai; t=−5 hari berarti lima hari sebelum, bukan durasi negatif. R1 memberi model penomoran tahun relatif ke suatu kejadian historis. Ini **konvensi koordinat abstrak**, bukan klaim bahwa penanggalan SM/M tradisional mempunyai tahun 0. Dalam penomoran tahun astronomis, tahun 0 sesuai 1 SM, −1 sesuai 2 SM; dalam sistem tradisional setelah 1 SM langsung 1 M. Dengan mendefinisikan origin sendiri, penomoran signed dapat dibuat konsisten. Misal kejadian pada t=−7 dan t=5 selisih waktunya 12 unit. Pastikan pembacaan referensi jelas.
+Pada termometer Celsius, 0°C bukan tidak ada energi panas; itu referensi skala. Jika pembacaan mula −8°C dan naik 12°C, pembacaan akhir 4°C. Perubahan 12, bukan temperature 12. Jika turun 15°C dari 6°C, pembacaan −9°C.
+
+Penurunan bergerak ke kiri pada garis horizontal atau turun pada termometer vertikal. Pada skala Fahrenheit model operasi kenaikan/penurunan sama setelah memilih unit; jangan menambahkan perubahan dalam unit berbeda sebelum menyamakan.
+
+Waktu juga dapat memakai origin kejadian yang disepakati. Misalnya t=0 saat eksperimen dimulai; t=−5 hari berarti lima hari sebelum, bukan durasi negatif. R1 memberi model penomoran tahun relatif ke suatu kejadian historis.
+
+Ini **konvensi koordinat abstrak**, bukan klaim bahwa penanggalan SM/M tradisional mempunyai tahun 0. Dalam penomoran tahun astronomis, tahun 0 sesuai 1 SM, −1 sesuai 2 SM; dalam sistem tradisional setelah 1 SM langsung 1 M.
+
+Dengan mendefinisikan origin sendiri, penomoran signed dapat dibuat konsisten. Misal kejadian pada t=−7 dan t=5 selisih waktunya 12 unit. Pastikan pembacaan referensi jelas.
 
 ### N1, N2 dan unary minus
 
-R1 menyatakan N1: a+0=a, berlaku setiap integer. Dari komutatif, 0+a=a. N2: a+(−a)=0=(−a)+a. Jika a=0, opposite nol juga nol. Unary minus adalah operator **lawan**, bukan label hasil negatif. Bila a=−4, −a=4; bila a=7, −a=−7; bila a=0, −a=0. Dalam garis bilangan, a dan −a berada pada sisi opposite pada jarak sama dari origin, kecuali a=0 (satu titik yang sama). Pengulangan unary minus membalik arah setiap kali; −(−a)=a. Bukti formal dari aturan penjumlahan dicatat di Bab 1.2, not just intuition geometric. Sum dan product integers merupakan integers; closure merupakan pernyataan tentang kumpulan, bukan nilai tertentu. Pengurangan sebagai a+(−b) juga integer. Division tidak selalu integer (1/2). 
+R1 menyatakan N1: a+0=a, berlaku setiap integer. Dari komutatif, 0+a=a. N2: a+(−a)=0=(−a)+a. Jika a=0, opposite nol juga nol. Unary minus adalah operator **lawan**, bukan label hasil negatif. Bila a=−4, −a=4; bila a=7, −a=−7; bila a=0, −a=0.
+
+Dalam garis bilangan, a dan −a berada pada sisi opposite pada jarak sama dari origin, kecuali a=0 (satu titik yang sama). Pengulangan unary minus membalik arah setiap kali; −(−a)=a. Bukti formal dari aturan penjumlahan dicatat di Bab 1.2, not just intuition geometric.
+
+Sum dan product integers merupakan integers; closure merupakan pernyataan tentang kumpulan, bukan nilai tertentu. Pengurangan sebagai a+(−b) juga integer. Division tidak selalu integer (1/2).
 
 ### Latihan sumber tambahan (orisinal)
 

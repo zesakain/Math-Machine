@@ -2,7 +2,9 @@
 
 ## 1. Mengapa batas lebih dari sekadar angka di garis?
 
-Dalam [Bab 2.2 A](ch02-02-inequalities.md) kita membuktikan bahwa menambah bilangan yang sama mempertahankan urutan, pengali positif mempertahankan urutan, dan pengali negatif membalik urutan. Kita juga belajar menyelesaikan semua bentuk linear dan menggambar solusi menggunakan interval. Sekarang kita akan melakukan sesuatu yang lebih sulit: mengetahui kapan urutan tetap berlaku setelah **dua** besaran berubah, kapan kebalikan membalik urutan, dan bagaimana berlaku ketika suatu pengali bergantung pada variabel.
+Dalam [Bab 2.2 A](ch02-02-inequalities.md) kita membuktikan bahwa menambah bilangan yang sama mempertahankan urutan, pengali positif mempertahankan urutan, dan pengali negatif membalik urutan. Kita juga belajar menyelesaikan semua bentuk linear dan menggambar solusi menggunakan interval.
+
+Sekarang kita akan melakukan sesuatu yang lebih sulit: mengetahui kapan urutan tetap berlaku setelah **dua** besaran berubah, kapan kebalikan membalik urutan, dan bagaimana berlaku ketika suatu pengali bergantung pada variabel.
 
 Ambil dua pertanyaan.
 
@@ -18,7 +20,9 @@ Tujuan bab ini bukan mengumpulkan resep kasus-kasus acak. Kita akan memakai sedi
 4. operasi yang bukan ekuivalensi membutuhkan penanganan terpisah; dan
 5. tiap kasus harus dibuktikan meliputi semua kemungkinan.
 
-Kredit utama: [R1 Serge Lang, Basic Mathematics, Bab 3 §4, hlm. 75–82](../../REFERENCES.md#r1). Hlm. 75–79 mendasari bukti urutan dan interval pada Bagian A; bagian ini melengkapi seluruh metode dan keluarga latihan pada hlm. 77–81: perkalian keterbatasan bertanda, invers, perbandingan silang dua arah, pangkat dan akar, pecahan gabungan berbobot, serta pertidaksamaan berpenyebut linear dan kuadrat. Hlm. 82 tidak memuat materi tambahan; Bab 4 mulai hlm. 83. [R2 Ellis–Burzynski §5.7 dan §7.2](../../REFERENCES.md#r2) digunakan dalam Bagian A sebagai prasyarat pertidaksamaan linear dan grafik. Semua penjelasan, contoh dan latihan di sini dibuat baru. Pendalaman aturan pangkat akan diteruskan di 2.3 dan persamaan kuadrat umum di 4.3.
+Kredit utama: [R1 Serge Lang, Basic Mathematics, Bab 3 §4, hlm. 75–82](../../REFERENCES.md#r1). Hlm. 75–79 mendasari bukti urutan dan interval pada Bagian A; bagian ini melengkapi seluruh metode dan keluarga latihan pada hlm. 77–81: perkalian keterbatasan bertanda, invers, perbandingan silang dua arah, pangkat dan akar, pecahan gabungan berbobot, serta pertidaksamaan berpenyebut linear dan kuadrat.
+
+Hlm. 82 tidak memuat materi tambahan; Bab 4 mulai hlm. 83. [R2 Ellis–Burzynski §5.7 dan §7.2](../../REFERENCES.md#r2) digunakan dalam Bagian A sebagai prasyarat pertidaksamaan linear dan grafik. Semua penjelasan, contoh dan latihan di sini dibuat baru. Pendalaman aturan pangkat akan diteruskan di 2.3 dan persamaan kuadrat umum di 4.3.
 
 ### 1.1 Kartu istilah lanjutan
 
@@ -35,7 +39,9 @@ Kredit utama: [R1 Serge Lang, Basic Mathematics, Bab 3 §4, hlm. 75–82](../../
 | *Quadratic*, kuadrat | Latin *quadratum*, dari *quadratus*, persegi. | Ekspresi derajat dua, misalnya $3x^2-7$. Bentuk $3x^2-3x^2+7$ menyederhana menjadi konstanta, bukan kuadrat. |
 | *Rational expression*, ekspresi rasional | Kata rational dari akar yang berhubungan dengan *ratio* (H8/H14). | Hasil bagi dua polinomial pada masukan yang penyebutnya tidak nol. Contoh $(x+3)/(2x-1)$, bukan $1/\sqrt{x}$ sebagai bentuk polinomial dalam $x$. |
 
-Kredit asal kata: [H18](../../REFERENCES.md#h18) untuk monotone, weight, parameter, root, induction, quadratic, cross, chart dan akar kata mediant; [H15](../../REFERENCES.md#h15) untuk reciprocal; [H8](../../REFERENCES.md#h8), [H14](../../REFERENCES.md#h14) untuk rational. Entri kamus *mediant* yang dipakai untuk akar kata adalah pengertian musik; di sini kita hanya meminjam informasi leksikal, sedangkan definisi matematis diberikan dengan rumus dan teorema dari perkembangan R1 hlm. 80–81. Jangan mengira nama teknis itu membuktikan sifat "di antara".
+Kredit asal kata: [H18](../../REFERENCES.md#h18) untuk monotone, weight, parameter, root, induction, quadratic, cross, chart dan akar kata mediant; [H15](../../REFERENCES.md#h15) untuk reciprocal; [H8](../../REFERENCES.md#h8), [H14](../../REFERENCES.md#h14) untuk rational.
+
+Entri kamus *mediant* yang dipakai untuk akar kata adalah pengertian musik; di sini kita hanya meminjam informasi leksikal, sedangkan definisi matematis diberikan dengan rumus dan teorema dari perkembangan R1 hlm. 80–81. Jangan mengira nama teknis itu membuktikan sifat "di antara".
 
 ## 2. Bukti perkalian dua pasang batas
 
@@ -170,15 +176,21 @@ Perhatikan syarat. $-6<-2$ tetapi $(-6)^2=36>4=(-2)^2$. Jika satu negatif dan sa
 
 Kita melihat operasi yang sama dapat diulang. Tetapi menguji pangkat 1 sampai 5 **belum** merupakan bukti untuk semua $n$. Prinsip induksi matematis menyatakan: jika $P(1)$ benar dan untuk setiap bilangan bulat positif $k$, $P(k)\implies P(k+1)$, maka $P(n)$ benar untuk setiap bilangan bulat positif $n$.
 
-Dalam teorema ini $P(k)$ adalah proposisi $a^k<b^k$ untuk $a,b$ tetap yang memenuhi $0\le a<b$. Kasus dasar $P(1)$ benar dari asumsi. Andaikan $P(k)$ benar. Oleh $a\ge0$, pengali $a$ memberi $a^{k+1}\le a b^k$. Oleh $b^k>0$ (hasil kali berhingga bilangan positif), kalikan $a<b$ dengan $b^k$ untuk mendapat $a b^k<b^{k+1}$. Transitif memberi $a^{k+1}<b^{k+1}$. Dengan prinsip induksi seluruh proposisi benar. Prinsip tersebut dipakai di sini sebagai sifat dasar bilangan asli; kajian formal induksi dan penjumlahan berada di Bab 14.1.
+Dalam teorema ini $P(k)$ adalah proposisi $a^k<b^k$ untuk $a,b$ tetap yang memenuhi $0\le a<b$. Kasus dasar $P(1)$ benar dari asumsi. Andaikan $P(k)$ benar. Oleh $a\ge0$, pengali $a$ memberi $a^{k+1}\le a b^k$.
+
+Oleh $b^k>0$ (hasil kali berhingga bilangan positif), kalikan $a<b$ dengan $b^k$ untuk mendapat $a b^k<b^{k+1}$. Transitif memberi $a^{k+1}<b^{k+1}$. Dengan prinsip induksi seluruh proposisi benar. Prinsip tersebut dipakai di sini sebagai sifat dasar bilangan asli; kajian formal induksi dan penjumlahan berada di Bab 14.1.
 
 Untuk relasi tak ketat $0\le a\le b$, kasus $a=b$ menghasilkan kesamaan untuk semua $n$, dan kasus $a<b$ menghasilkan ketat. Jadi pangkat berurutan ketat pada real nonnegatif. Pangkat nol dan pangkat negatif berbeda; kita tidak menyatakan teorema ini berlaku bagi $n=0$ atau semua eksponen real. Misalnya $2<5$ tetapi $2^0=5^0=1$, selama basis nonnol; kebalikan pangkat positif malah turun pada basis positif.
 
-Pada domain real keseluruhan, pangkat ganjil bulat positif tetap naik ketat. Kita dapat membuktikan dengan tiga kasus: kedua bilangan nonnegatif sudah dibuktikan; bila kedua nonpositif, ambil lawan $-a>-b\ge0$, kemudian pangkat ganjil memberi $-a^n>-b^n$, setara $a^n<b^n$; bila $a<0<b$, tanda hasil pangkat ganjil berbeda. Bila salah satu melewati nol tetapi tepat sama nol, kasus nonnegatif/nonpositif telah meliputnya. Untuk pangkat genap, negatif dari basis menghasilkan pangkat yang sama, sehingga pada domain nonpositif urutan justru turun ketat. Ini perluasan menggunakan aturan tanda, bukan asumsi tambahan.
+Pada domain real keseluruhan, pangkat ganjil bulat positif tetap naik ketat. Kita dapat membuktikan dengan tiga kasus: kedua bilangan nonnegatif sudah dibuktikan; bila kedua nonpositif, ambil lawan $-a>-b\ge0$, kemudian pangkat ganjil memberi $-a^n>-b^n$, setara $a^n<b^n$; bila $a<0<b$, tanda hasil pangkat ganjil berbeda.
+
+Bila salah satu melewati nol tetapi tepat sama nol, kasus nonnegatif/nonpositif telah meliputnya. Untuk pangkat genap, negatif dari basis menghasilkan pangkat yang sama, sehingga pada domain nonpositif urutan justru turun ketat. Ini perluasan menggunakan aturan tanda, bukan asumsi tambahan.
 
 ### 4.2 Akar mempertahankan urutan di nonnegatif
 
-Untuk $n$ integer positif dan $t\ge0$, kita gunakan akar utama $\sqrt[n]{t}$, juga ditulis $t^{1/n}$. Definisi: bilangan real nonnegatif $r$ dengan $r^n=t$. Keberadaan akar tersebut untuk bilangan real nonnegatif dipakai sebagai hasil dasar tentang bilangan real; pembuktian keberadaan lengkap memerlukan sifat kelengkapan atau teorema yang akan dipelajari lebih lanjut. Kita dapat membuktikan **keunikan** dengan teorema pangkat tadi: jika ada dua akar nonnegatif berbeda, pangkat masing-masing berbeda, bertentangan dengan $r^n=t$.
+Untuk $n$ integer positif dan $t\ge0$, kita gunakan akar utama $\sqrt[n]{t}$, juga ditulis $t^{1/n}$. Definisi: bilangan real nonnegatif $r$ dengan $r^n=t$. Keberadaan akar tersebut untuk bilangan real nonnegatif dipakai sebagai hasil dasar tentang bilangan real; pembuktian keberadaan lengkap memerlukan sifat kelengkapan atau teorema yang akan dipelajari lebih lanjut.
+
+Kita dapat membuktikan **keunikan** dengan teorema pangkat tadi: jika ada dua akar nonnegatif berbeda, pangkat masing-masing berbeda, bertentangan dengan $r^n=t$.
 
 Teorema: jika $0\le a<b$, maka $\sqrt[n]{a}<\sqrt[n]{b}$. Sebut $r=\sqrt[n]{a}$, $s=\sqrt[n]{b}$. Andaikan sebaliknya $r\ge s$. Jika $r=s$, $a=b$, salah. Jika $r>s$, teorema pangkat memberi $a=r^n>s^n=b$, juga salah. Trikotomi menyisakan $r<s$. Bukti ini tidak mengasumsikan terlebih dahulu bahwa fungsi akar monoton; ia diturunkan dari kekuatan pangkat yang telah dibuktikan.
 
@@ -360,7 +372,9 @@ Tanda pembilang berubah di $x=1/3$, tanda penyebut di $x=-4$. Untuk faktor linea
 | $x=1/3$ | 0 | + | 0 | Ya |
 | $(1/3,\infty)$ | − | + | − | Ya |
 
-Jadi $(-\infty,-4)\cup[1/3,\infty)$. Kita menyebut perangkat ini *tabel tanda* (*sign chart*): pembagian domain menjadi bagian dengan tanda faktor diketahui. *Chart* berasal dari Latin *charta*, lembar papirus/dokumen; di sini tabel/gambar bantu; pembuktiannya tetap hukum tanda dan solusi linear. Untuk polinomial lebih umum, menemukan semua titik perubahan tanda membutuhkan faktorisasi atau teorema lain; tidak boleh memakai satu titik uji tanpa membuktikan tanda konstan pada daerah itu. Materi ini diteruskan setelah 3.2.
+Jadi $(-\infty,-4)\cup[1/3,\infty)$. Kita menyebut perangkat ini *tabel tanda* (*sign chart*): pembagian domain menjadi bagian dengan tanda faktor diketahui. *Chart* berasal dari Latin *charta*, lembar papirus/dokumen; di sini tabel/gambar bantu; pembuktiannya tetap hukum tanda dan solusi linear.
+
+Untuk polinomial lebih umum, menemukan semua titik perubahan tanda membutuhkan faktorisasi atau teorema lain; tidak boleh memakai satu titik uji tanpa membuktikan tanda konstan pada daerah itu. Materi ini diteruskan setelah 3.2.
 
 Cara lain: setelah mengurangi ruas kanan, kalikan dengan $Q(x)^2>0$ pada domain. Hasil ekuivalen $(P(x)-kQ(x))Q(x)\mathrel{\square}0$. Ini menghilangkan pembagian tanpa membalik karena kuadrat positif. Namun larangan $Q(x)=0$ tetap wajib, dan sekarang kita harus menyelesaikan pertidaksamaan produk. Jangan menggunakan metode tersebut untuk mengabaikan domain.
 
@@ -594,4 +608,6 @@ Target 17/20; khusus nomor 1–4, 7–10, 12–14 dan 17 mesti dapat dijelaskan 
 
 ## 12. Ringkasan audit sumber
 
-Bersama [Bagian A](ch02-02-inequalities.md), kita sekarang mencakup R1 Bab 3 §4 secara lengkap pada taraf sumber: definisi urutan melalui kepositifan dan garis, tiga hukum urutan dan bukti, penambahan/pengurangan, produk pasangan positif/negatif, invers dan perbandingan silang dua arah, kuadrat/pangkat/akar, mediant dan dua versi pembobotan positif, seluruh bentuk interval, solusi pertidaksamaan linear/rasional melalui tanda penyebut, dan solusi kuadrat untuk ambang bilangan kuadrat maupun bukan kuadrat. Bukti dan variasi latihan dibuat ulang. Evaluasi memeriksa kemampuan menurunkan aturan dan menangani kasus batas. Tidak ada klaim bahwa persamaan kuadrat umum, faktorisasi atau seluruh teori akar telah diselesaikan; sesi berikutnya Bab 2.3 melengkapi pangkat dan notasi ilmiah.
+Bersama [Bagian A](ch02-02-inequalities.md), kita sekarang mencakup R1 Bab 3 §4 secara lengkap pada taraf sumber: definisi urutan melalui kepositifan dan garis, tiga hukum urutan dan bukti, penambahan/pengurangan, produk pasangan positif/negatif, invers dan perbandingan silang dua arah, kuadrat/pangkat/akar, mediant dan dua versi pembobotan positif, seluruh bentuk interval, solusi pertidaksamaan linear/rasional melalui tanda penyebut, dan solusi kuadrat untuk ambang bilangan kuadrat maupun bukan kuadrat.
+
+Bukti dan variasi latihan dibuat ulang. Evaluasi memeriksa kemampuan menurunkan aturan dan menangani kasus batas. Tidak ada klaim bahwa persamaan kuadrat umum, faktorisasi atau seluruh teori akar telah diselesaikan; sesi berikutnya Bab 2.3 melengkapi pangkat dan notasi ilmiah.

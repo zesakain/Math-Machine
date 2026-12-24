@@ -8,7 +8,11 @@ Persamaan satu peubah seperti $3x=12$ meminta satu nilai. Persamaan $y=4x-5$ mem
 
 **Ordered pair** (pasangan terurut) berarti objek dua komponen yang urutannya merupakan bagian dari identitasnya. Kata terurut tidak berarti bilangan harus menaik: $(5,-2)$ adalah pasangan terurut, tidak sama dengan $(-2,5)$. Dua pasangan sama tepat jika komponen pertama dan kedua masing-masing sama. Notasi $(a,b)$ juga dapat dipakai untuk interval terbuka dalam konteks lain; baca definisi yang sedang dipakai.
 
-**Independent variable** (peubah bebas), dari *independent* (tidak bergantung), ialah masukan yang dapat dipilih dalam domain model; **dependent variable** (peubah terikat/bergantung), dari Latin *dependere*, menggantung pada, ialah keluaran yang ditentukan relasi. Sumber menuliskan masukan di posisi pertama untuk tabel fungsi; itu konvensi yang sah jika dinyatakan. Untuk pasangan koordinat $(x,y)$, urutan tetap $x$ dahulu meskipun kita memilih $y$ sebagai data yang diberikan. Bila relasi $m=-2n+3$, kita bebas menetapkan urutan $(n,m)$ sebelum menuliskan pasangan. Jangan menukar urutan diam-diam.
+**Independent variable** (peubah bebas), dari *independent* (tidak bergantung), ialah masukan yang dapat dipilih dalam domain model; **dependent variable** (peubah terikat/bergantung), dari Latin *dependere*, menggantung pada, ialah keluaran yang ditentukan relasi.
+
+Sumber menuliskan masukan di posisi pertama untuk tabel fungsi; itu konvensi yang sah jika dinyatakan. Untuk pasangan koordinat $(x,y)$, urutan tetap $x$ dahulu meskipun kita memilih $y$ sebagai data yang diberikan.
+
+Bila relasi $m=-2n+3$, kita bebas menetapkan urutan $(n,m)$ sebelum menuliskan pasangan. Jangan menukar urutan diam-diam.
 
 Epistemologi: satu pasangan yang memenuhi tidak membuktikan semua pasangan yang memenuhi. Mendeskripsikan semua solusi memerlukan argumen dua arah. Nilai masukan yang belum dipilih tidak otomatis bernilai nol.
 
@@ -36,7 +40,9 @@ $b=7a-4$, diberi $a=r$ yang sembarang: pasangan $(r,7r-4)$ meliputi tak hingga s
 
 Koefisien besar tidak mengubah algoritme. $437x+213y=910$, $x=-200$. Maka $213y=910+87400=88310$, $y=88310/213$. Biarkan rasional eksak; kalkulator digunakan untuk pendekatan jika dibutuhkan.
 
-Contoh didaktik soal tanpa nilai yang disediakan: „$y-x=2$, jika $x=$ ...” tidak menentukan satu pasangan numerik tertentu. Kita tidak boleh mengisi nilai yang hilang secara sewenang-wenang dan mengklaim itu jawaban tunggal. Solusi umum $(r,r+2)$ jika $r$ bebas. Sumber 5.387 memakai simbol bintang sebagai nilai masukan (dikonfirmasi visual; ekstraksi teks mengosongkannya). Perlakukan simbol tersebut sebagai peubah arbitrer, bukan angka khusus; bentuk ini memperjelas cara memberi jawaban tanpa mengarang data.
+Contoh didaktik soal tanpa nilai yang disediakan: „$y-x=2$, jika $x=$ ...” tidak menentukan satu pasangan numerik tertentu. Kita tidak boleh mengisi nilai yang hilang secara sewenang-wenang dan mengklaim itu jawaban tunggal.
+
+Solusi umum $(r,r+2)$ jika $r$ bebas. Sumber 5.387 memakai simbol bintang sebagai nilai masukan (dikonfirmasi visual; ekstraksi teks mengosongkannya). Perlakukan simbol tersebut sebagai peubah arbitrer, bukan angka khusus; bentuk ini memperjelas cara memberi jawaban tanpa mengarang data.
 
 ## 3. Bentuk linear umum dan semua solusi
 

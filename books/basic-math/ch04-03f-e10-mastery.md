@@ -755,4 +755,6 @@ Soal 1–2 koefisien, 3–11 faktor dan faktor nol, 12–18 ekstraksi, 19–25 f
 
 ## 9. Remediasi
 
-Target 31 benar dari 35. Butir 1–2: ulangi 4.3 A jika salah koefisien; 3–11: 4.3 A jika kehilangan akar nol atau mengira produk selain nol bisa dipisahkan; 12–18: 4.3 B jika salah tanda, domain akar atau kelompok; 19–27: 4.3 B–C untuk derivasi formula, kelas diskriminan dan solusi; 28–30: 4.3 D bila lupa konversi satuan atau kelayakan; 31–35: 4.3 E bila salah skala, puncak atau translasi. Syarat penting: tidak membenarkan jawaban sumber bila bertentangan dengan definisi dan tidak mengklaim lulus hanya karena membaca solusi. Selanjutnya paket dan materi sistem persamaan linear serta jembatan aljabar yang masih terbuka sesuai peta Basic Math.
+Target 31 benar dari 35. Butir 1–2: ulangi 4.3 A jika salah koefisien; 3–11: 4.3 A jika kehilangan akar nol atau mengira produk selain nol bisa dipisahkan; 12–18: 4.3 B jika salah tanda, domain akar atau kelompok; 19–27: 4.3 B–C untuk derivasi formula, kelas diskriminan dan solusi; 28–30: 4.3 D bila lupa konversi satuan atau kelayakan; 31–35: 4.3 E bila salah skala, puncak atau translasi.
+
+Syarat penting: tidak membenarkan jawaban sumber bila bertentangan dengan definisi dan tidak mengklaim lulus hanya karena membaca solusi. Selanjutnya paket dan materi sistem persamaan linear serta jembatan aljabar yang masih terbuka sesuai peta Basic Math.

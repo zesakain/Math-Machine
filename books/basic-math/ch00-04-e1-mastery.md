@@ -1,6 +1,10 @@
 # Bab 0.4 / E1 — Penguasaan aritmetika sebelum aljabar
 
-**Sumber akademik:** R2 Ellis–Burzynski *Elementary Algebra* (2009/PDF 2010), §1.1 hlm. 7 dan S1 hlm. 41–45 (PDF 15,49–53; halaman 46 kosong dan Bab 2 mulai hlm. 47). Bab 1 sumber merupakan tinjauan, tanpa seksi ringkasan/suplementasi/ujian terpisah seperti bab selanjutnya. Paket ini menambahkan tujuan terukur, ringkasan, latihan dan evaluasi orisinal untuk melengkapi tujuh seksi isi yang telah diaudit pada Bab 0.1–0.3. 108 label jawaban unik dalam S1 dibaca untuk mengenali keluarga keterampilan; soal/jawaban sumber tidak direplikasi. Kredit bahasa faktor, prima, eksponen, pecahan, desimal dan persen sudah dibentangkan pada Bab 0.1–0.3; H33 menjelaskan suplementasi dan kompetensi.
+**Sumber akademik:** R2 Ellis–Burzynski *Elementary Algebra* (2009/PDF 2010), §1.1 hlm. 7 dan S1 hlm. 41–45 (PDF 15,49–53; halaman 46 kosong dan Bab 2 mulai hlm. 47). Bab 1 sumber merupakan tinjauan, tanpa seksi ringkasan/suplementasi/ujian terpisah seperti bab selanjutnya.
+
+Paket ini menambahkan tujuan terukur, ringkasan, latihan dan evaluasi orisinal untuk melengkapi tujuh seksi isi yang telah diaudit pada Bab 0.1–0.3. 108 label jawaban unik dalam S1 dibaca untuk mengenali keluarga keterampilan; soal/jawaban sumber tidak direplikasi.
+
+Kredit bahasa faktor, prima, eksponen, pecahan, desimal dan persen sudah dibentangkan pada Bab 0.1–0.3; H33 menjelaskan suplementasi dan kompetensi.
 
 ## 1. Mengapa mengetes aritmetika sebelum aljabar?
 
@@ -28,7 +32,11 @@ Pecahan $a/b$ memerlukan $b\ne0$. Perluasan $a/b=(ka)/(kb)$ hanya sah bila $k\ne
 
 Untuk penjumlahan, satuan bagian harus sama: $1/6+3/10=5/30+9/30=14/30=7/15$. Untuk perkalian, jumlah bagian berskala: $3/8\cdot10/9=30/72=5/12$. Boleh mencoret faktor nonnol yang sama antara pembilang/penyebut, bukan suku yang hanya terhubung tambah. Untuk pembagian, $3/8\div 5/12=3/8\cdot12/5=9/10$ karena mengalikan dengan invers pembagi mengembalikan produk. Pembagi nol tidak punya invers.
 
-Desimal $3.407=3+4/10+7/1000$. Untuk menjumlah atau mengurangkan desimal, sejajarkan nilai tempat (titik desimal), bukan jumlah digit. Untuk perkalian, gunakan integer dan jumlah digit pecahan yang sesuai: $0.24\cdot1.3=312/1000=0.312$. Untuk pembagian, kalikan pembilang dan penyebut dengan pangkat sepuluh yang sama agar pembagi integer: $2.34/0.06=234/6=39$. Konversi pecahan ke desimal ialah pembagian; untuk desimal berakhir, ubah ke pecahan integer per pangkat sepuluh. Pembulatan dinyatakan dengan tanda $\approx$; $2/7\approx0.286$ pada tiga tempat karena digit berikutnya 7.
+Desimal $3.407=3+4/10+7/1000$. Untuk menjumlah atau mengurangkan desimal, sejajarkan nilai tempat (titik desimal), bukan jumlah digit. Untuk perkalian, gunakan integer dan jumlah digit pecahan yang sesuai: $0.24\cdot1.3=312/1000=0.312$.
+
+Untuk pembagian, kalikan pembilang dan penyebut dengan pangkat sepuluh yang sama agar pembagi integer: $2.34/0.06=234/6=39$. Konversi pecahan ke desimal ialah pembagian; untuk desimal berakhir, ubah ke pecahan integer per pangkat sepuluh.
+
+Pembulatan dinyatakan dengan tanda $\approx$; $2/7\approx0.286$ pada tiga tempat karena digit berikutnya 7.
 
 Persen $p\%=p/100$. Karena ini definisi, $0.00035=0.035\%$, $3.8=380\%$, dan $12.5\%=0.125=1/8$. Nilai persen bergantung basis: 20% dari 30 adalah 6, 20% dari 90 adalah 18. Jika basis ada, hasil bisa ditafsirkan; jika basis berbeda, persentase sama tidak menjamin besaran sama.
 
@@ -42,7 +50,9 @@ Persen $p\%=p/100$. Karena ini definisi, $0.00035=0.035\%$, $3.8=380\%$, dan $12
 
 ## 4. Petunjuk latihan
 
-Setiap blok latihan bersesuaian dengan keluarga keterampilan sumber: representasi pengulangan dan produk, daftar faktor, primalitas, faktorisasi, KPK, penyederhanaan/perluasan pecahan, operasi pecahan termasuk lebih dari dua suku, desimal empat operasi/konversi/pembulatan, dan persen dua arah termasuk nilai ratusan serta pecahan persen. Gunakan FPB atau faktorisasi prima ketika memberi alasan; hitung secara eksak, lalu tulis desimal pembulatan hanya jika diminta. Ujian di akhir adalah tambahan orisinal, bukan ujian yang diklaim ada pada Bab 1 R2.
+Setiap blok latihan bersesuaian dengan keluarga keterampilan sumber: representasi pengulangan dan produk, daftar faktor, primalitas, faktorisasi, KPK, penyederhanaan/perluasan pecahan, operasi pecahan termasuk lebih dari dua suku, desimal empat operasi/konversi/pembulatan, dan persen dua arah termasuk nilai ratusan serta pecahan persen.
+
+Gunakan FPB atau faktorisasi prima ketika memberi alasan; hitung secara eksak, lalu tulis desimal pembulatan hanya jika diminta. Ujian di akhir adalah tambahan orisinal, bukan ujian yang diklaim ada pada Bab 1 R2.
 
 ## 5. Latihan bertingkat (102 soal)
 

@@ -138,7 +138,9 @@ Jadi $w=11$ dan $l=24$. Cek $2(11+24)=70$ dan $24=2\cdot11+2$. Dimensi keduanya 
 
 Sebuah segitiga sama kaki memiliki alas $a$ dan kedua kaki masing-masing $3a/2$. Jika keliling 48 cm, maka $a+2(3a/2)=4a=48$ sehingga $a=12$ dan kaki masing-masing 18 cm. Selain positif, ketiganya memenuhi batas segitiga: jumlah dua sisi terpendek $12+18=30$ lebih besar daripada sisi terpanjang 18.
 
-**Noncontoh penting.** Sebuah segitiga diklaim mempunyai sisi dalam rasio $1:3:5$ dan keliling 36 cm. Tetapkan sisi terpendek $x>0$. Persamaan memberi $9x=36$ dan calon sisi 4,12,20. Akan tetapi, $4+12=16<20$. Tiga panjang ini tidak dapat menutup sebuah segitiga. Jadi tidak ada segitiga dengan kondisi tersebut. Perhitungan aritmetika benar, tetapi model yang hanya memakai keliling belum memasukkan semua syarat geometri. Kita akan membuktikan pertidaksamaan segitiga di geometri (Bab 5.1 sudah memulai konsep jarak); di sini kita gunakan sebagai batas keberadaan bangun.
+**Noncontoh penting.** Sebuah segitiga diklaim mempunyai sisi dalam rasio $1:3:5$ dan keliling 36 cm. Tetapkan sisi terpendek $x>0$. Persamaan memberi $9x=36$ dan calon sisi 4,12,20. Akan tetapi, $4+12=16<20$. Tiga panjang ini tidak dapat menutup sebuah segitiga.
+
+Jadi tidak ada segitiga dengan kondisi tersebut. Perhitungan aritmetika benar, tetapi model yang hanya memakai keliling belum memasukkan semua syarat geometri. Kita akan membuktikan pertidaksamaan segitiga di geometri (Bab 5.1 sudah memulai konsep jarak); di sini kita gunakan sebagai batas keberadaan bangun.
 
 ### 4.2 Membagi panjang atau isi
 
@@ -240,7 +242,9 @@ Sebagai cek batas, untuk total 5 jam dengan kelajuan 45 atau 70, jarak harus ber
 
 ### 7.3 Arus, angin dan data tetap
 
-Model serupa berlaku pada perjalanan perahu di dua arus atau pesawat dengan dua kelajuan terhadap tanah yang berbeda. Tidak diperlukan model aerodinamika jika kedua kelajuan bagian telah diketahui. Misalnya perahu bergerak sepanjang dua bagian sungai dengan kelajuan rata-rata 18 km/jam dan 8 km/jam terhadap tepi. Total 96 km dalam 8 jam. Tetapkan $t$ untuk bagian 18; $18t+8(8-t)=96$ sehingga $10t=32$ dan $t=3.2$ jam; bagian lambat 4.8 jam. Cek $57.6+38.4=96$. Yang dihitung ialah waktu dengan kelajuan yang diberikan, bukan hukum fisika yang menghasilkan angka tersebut.
+Model serupa berlaku pada perjalanan perahu di dua arus atau pesawat dengan dua kelajuan terhadap tanah yang berbeda. Tidak diperlukan model aerodinamika jika kedua kelajuan bagian telah diketahui. Misalnya perahu bergerak sepanjang dua bagian sungai dengan kelajuan rata-rata 18 km/jam dan 8 km/jam terhadap tepi.
+
+Total 96 km dalam 8 jam. Tetapkan $t$ untuk bagian 18; $18t+8(8-t)=96$ sehingga $10t=32$ dan $t=3.2$ jam; bagian lambat 4.8 jam. Cek $57.6+38.4=96$. Yang dihitung ialah waktu dengan kelajuan yang diberikan, bukan hukum fisika yang menghasilkan angka tersebut.
 
 ### 7.4 Densitas, suhu dan hubungan listrik
 
@@ -259,9 +263,15 @@ Untuk hubungan listrik sederhana pada resistor ideal yang memenuhi hukum Ohm, pa
 
 ### 7.5 Rasio skala dan waktu model
 
-Jika sinyal dalam model bergerak dengan laju tetap, dua lintasan dengan jarak berasio $1:14$ membutuhkan waktu berasio sama. Jika lintasan pendek memerlukan 6 menit, lintasan panjang memerlukan 84 menit. Tetapi jika kelajuan lintasan kedua berbeda, rasio waktu tidak lagi sama. Jika diketahui panjang model benda A 720 unit dan itu 16 kali panjang benda B, $16b=720$ sehingga $b=45$ unit. Rasio antarbenda (massa partikel imajiner, ukuran objek astronomi, energi) memberi metode sama; angka hasil tetap bersifat perkiraan apabila perbandingan asal hanya perkiraan.
+Jika sinyal dalam model bergerak dengan laju tetap, dua lintasan dengan jarak berasio $1:14$ membutuhkan waktu berasio sama. Jika lintasan pendek memerlukan 6 menit, lintasan panjang memerlukan 84 menit. Tetapi jika kelajuan lintasan kedua berbeda, rasio waktu tidak lagi sama.
 
-Ada pula contoh laju waktu relatif dalam R2. Kata *dilation* terkait Latin *dilatare*, memperluas; **dilatasi waktu** dalam model ini berarti hubungan dua selang waktu melalui faktor yang diberikan. Kita tidak perlu menurunkan relativitas untuk latihan persamaan. Misalkan diberikan model $\tau=0.60T$, $\tau$ waktu yang terbaca pada jam A dan $T$ selang acuan pada jam B, keduanya dalam tahun. Jika $T=15$ tahun, $\tau=9$ tahun. Jika $\tau=12$ tahun, $T=20$ tahun. Bila jam B menunjukkan tahun 2100 saat mulai, dalam model kedua akan menunjukkan 2120 ketika 12 tahun tercatat pada jam A. Angka 0.60 ialah asumsi soal, bukan hukum umum untuk semua gerak. Relasi antara faktor waktu dan kelajuan, serta kemungkinan percepatan atau perubahan kerangka, memerlukan fisika yang tidak kita buktikan di sini.
+Jika diketahui panjang model benda A 720 unit dan itu 16 kali panjang benda B, $16b=720$ sehingga $b=45$ unit. Rasio antarbenda (massa partikel imajiner, ukuran objek astronomi, energi) memberi metode sama; angka hasil tetap bersifat perkiraan apabila perbandingan asal hanya perkiraan.
+
+Ada pula contoh laju waktu relatif dalam R2. Kata *dilation* terkait Latin *dilatare*, memperluas; **dilatasi waktu** dalam model ini berarti hubungan dua selang waktu melalui faktor yang diberikan. Kita tidak perlu menurunkan relativitas untuk latihan persamaan.
+
+Misalkan diberikan model $\tau=0.60T$, $\tau$ waktu yang terbaca pada jam A dan $T$ selang acuan pada jam B, keduanya dalam tahun. Jika $T=15$ tahun, $\tau=9$ tahun. Jika $\tau=12$ tahun, $T=20$ tahun. Bila jam B menunjukkan tahun 2100 saat mulai, dalam model kedua akan menunjukkan 2120 ketika 12 tahun tercatat pada jam A.
+
+Angka 0.60 ialah asumsi soal, bukan hukum umum untuk semua gerak. Relasi antara faktor waktu dan kelajuan, serta kemungkinan percepatan atau perubahan kerangka, memerlukan fisika yang tidak kita buktikan di sini.
 
 *Kredit: [R1 §6 hlm. 46–51](../../REFERENCES.md#r1), hubungan d=st, waktu dua kecepatan, densitas, konversi Fahrenheit–Celsius, persamaan listrik; [R2 §5.6 hlm. 307, 309–310, 312–313](../../REFERENCES.md#r2), rasio skala serta latihan laju waktu yang diberikan.*
 
@@ -269,7 +279,9 @@ Ada pula contoh laju waktu relatif dalam R2. Kata *dilation* terkait Latin *dila
 
 Dalam soal campuran, tuliskan dua besaran yang berbeda: jumlah keseluruhan dan jumlah komponen yang dilacak. Jika 500 gram larutan terdiri dari 12% zat terlarut menurut massa, massa zat itu $0.12(500)=60$ gram. Sisanya 440 gram. Persen ialah fraksi dari massa total, bukan massa zat itu sendiri.
 
-**Konsentrasi** (*concentration*) di sini berarti rasio jumlah komponen terhadap total campuran, untuk basis yang ditentukan. Kata berkaitan dengan Latin *centrum*, pusat, melalui *concentrate*. Kita harus memakai jenis rasio yang sama di semua tahap, misalnya gram/gram, atau liter/liter hanya jika asumsi volume aditif benar. Campuran yang kita gunakan di sini adalah model aritmetika ideal; tidak semua bahan mencampur secara aditif dalam pengukuran volume, dan tidak semua komponen benar-benar tidak menguap.
+**Konsentrasi** (*concentration*) di sini berarti rasio jumlah komponen terhadap total campuran, untuk basis yang ditentukan. Kata berkaitan dengan Latin *centrum*, pusat, melalui *concentrate*. Kita harus memakai jenis rasio yang sama di semua tahap, misalnya gram/gram, atau liter/liter hanya jika asumsi volume aditif benar.
+
+Campuran yang kita gunakan di sini adalah model aritmetika ideal; tidak semua bahan mencampur secara aditif dalam pengukuran volume, dan tidak semua komponen benar-benar tidak menguap.
 
 **Konservasi** (*conservation*, dari Latin *conservare*, menjaga tetap utuh) dalam model berarti komponen yang dilacak tidak berubah tanpa masuk atau keluar. Tidak mengharuskan jumlah total tetap: menambah air menaikkan total tetapi mungkin tidak mengubah jumlah zat terlarut.
 
@@ -345,13 +357,17 @@ Model menyatakan setiap 10 menit jumlah material tersisa 75% dari jumlah sebelum
 | 5 | 50 | 243 |
 | 6 | 60 | 182.25 |
 
-Kapan pertama kali sisa tidak lebih dari separuh? Separuh 512, sehingga pada $n=2$ sisa 576 masih lebih besar, $n=3$ sisa 432 sudah kurang; pertama kali terdeteksi pada pemeriksaan menit ke-30. Kapan sekurangnya 70% awal telah hilang? Ini berarti sisa tidak lebih dari 30%, yaitu 307.2. Periode 4 memberi 324, periode 5 memberi 243. Pemeriksaan pertama yang memenuhi adalah 50 menit. Untuk 80% hilang, ambang sisa 204.8. Periode 5 masih di atas, periode 6 di bawah, sehingga 60 menit. Jangan membandingkan sisa dengan 70% jika yang diminta 70% telah hilang.
+Kapan pertama kali sisa tidak lebih dari separuh? Separuh 512, sehingga pada $n=2$ sisa 576 masih lebih besar, $n=3$ sisa 432 sudah kurang; pertama kali terdeteksi pada pemeriksaan menit ke-30. Kapan sekurangnya 70% awal telah hilang?
+
+Ini berarti sisa tidak lebih dari 30%, yaitu 307.2. Periode 4 memberi 324, periode 5 memberi 243. Pemeriksaan pertama yang memenuhi adalah 50 menit. Untuk 80% hilang, ambang sisa 204.8. Periode 5 masih di atas, periode 6 di bawah, sehingga 60 menit. Jangan membandingkan sisa dengan 70% jika yang diminta 70% telah hilang.
 
 Jika perubahan benar-benar terjadi dalam lompatan pada batas tiap periode, waktu mencapai ambang memang peristiwa pada batas itu. Jika model hanya memberi pengamatan tiap 10 menit dan jumlah menurun terus di antaranya, kita hanya tahu ambang dilintasi dalam periode antara dua pengecekan, bukan waktu tepat. Ini penting untuk model populasi, karena hitungan individu diskret tidak selalu boleh bernilai pecahan; tabel merupakan model jumlah kontinu atau perkiraan.
 
 ### 9.2 Pertumbuhan, lipat dua dan lipat tiga
 
-Sebuah kuantitas berkembang 40% setiap tahun dalam model. Faktor $7/5=1.4$. Berapa tahun pertama ketika kuantitas setidaknya dua kali atau tiga kali asal? Tidak perlu mengetahui nilai awal jika positif: bagikan persamaan atau pertidaksamaan ambang dengan $M_0$. Faktor relatif $1,1.4,1.96,2.744,3.8416$ pada tahun 0 sampai 4. Lipat dua pada tahun ke-3; lipat tiga pada tahun ke-4. Jika pertanyaan “persis dua kali lipat” pada suatu waktu kontinu, perlu model perubahan di antara tahun, bukan hanya tabel tahunan.
+Sebuah kuantitas berkembang 40% setiap tahun dalam model. Faktor $7/5=1.4$. Berapa tahun pertama ketika kuantitas setidaknya dua kali atau tiga kali asal? Tidak perlu mengetahui nilai awal jika positif: bagikan persamaan atau pertidaksamaan ambang dengan $M_0$.
+
+Faktor relatif $1,1.4,1.96,2.744,3.8416$ pada tahun 0 sampai 4. Lipat dua pada tahun ke-3; lipat tiga pada tahun ke-4. Jika pertanyaan “persis dua kali lipat” pada suatu waktu kontinu, perlu model perubahan di antara tahun, bukan hanya tabel tahunan.
 
 ### 9.3 Menghitung nilai awal dan perkiraan
 
@@ -598,7 +614,9 @@ Gerbang penguasaan: sedikitnya 13 benar dan dua soal buatan sendiri masuk akal. 
 | Jawaban yang tidak layak | Domain, kelayakan geometri, kapasitas, atau diskret menolak kandidat |
 | Pemeriksaan terakhir | Substitusi ke persamaan dan cek setiap informasi awal |
 
-Dengan Bagian A dan B, Bab 1.3 telah meliputi teknik persamaan, pemodelan dan latihan review R2 §5.2–5.6. Audit isi R1 §5 kini bisa ditutup lintas Bab 0.3 dan Bab 1.3: aturan rasional, bukti irasionalitas, kalkulasi faktorial/binomial, persamaan termasuk bentuk kuadrat sederhana, aproksimasi akar dan seluruh keluarga model ambang/periode telah diajarkan. R1 §6 masih memiliki kewajiban pembuktian identitas hasil bagi polinomial dan parameter lingkaran di 4.1, 4.2, 6.3d dan 14.1; model satuan/perjalanan/campuran sudah mendapat pembahasan di Bagian B. Status lengkap pada ledger tidak akan diberikan sampai seluruh bukti dan jenis latihan terkait selesai.
+Dengan Bagian A dan B, Bab 1.3 telah meliputi teknik persamaan, pemodelan dan latihan review R2 §5.2–5.6. Audit isi R1 §5 kini bisa ditutup lintas Bab 0.3 dan Bab 1.3: aturan rasional, bukti irasionalitas, kalkulasi faktorial/binomial, persamaan termasuk bentuk kuadrat sederhana, aproksimasi akar dan seluruh keluarga model ambang/periode telah diajarkan. R1 §6 masih memiliki kewajiban pembuktian identitas hasil bagi polinomial dan parameter lingkaran di 4.1, 4.2, 6.3d dan 14.1; model satuan/perjalanan/campuran sudah mendapat pembahasan di Bagian B.
+
+Status lengkap pada ledger tidak akan diberikan sampai seluruh bukti dan jenis latihan terkait selesai.
 
 Kredit keseluruhan: [R2 Ellis–Burzynski, Elementary Algebra, koleksi revisi 2009/PDF 2010, §5.5 hlm. 298–304, §5.6 hlm. 304–313 hingga sebelum §5.7](../../REFERENCES.md#r2); [R1 Lang, Basic Mathematics, 1971, §5 hlm. 35, 39–41, §6 hlm. 46–51](../../REFERENCES.md#r1); [H11](../../REFERENCES.md#h11) untuk asal istilah. Seluruh skenario, angka, penyajian, latihan, tabel dan pembahasan disusun untuk Math-Machine. Model ilmiah di sini memakai asumsi soal, bukan pengukuran aktual.
 

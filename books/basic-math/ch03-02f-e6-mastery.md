@@ -4,9 +4,13 @@
 
 ## 1. Mengapa kita membutuhkan paket E6?
 
-Mengerjakan soal dalam subbagian yang baru dipelajari itu berbeda dari mengetahui kapan harus memakai sebuah metode. Bila judul bagian adalah “selisih dua kuadrat”, kita sudah diberi petunjuk bahkan sebelum melihat bentuk soal. Namun saat menemukan polinomial campuran dalam perhitungan selanjutnya, tidak ada siapa pun memberi tahu bahwa Anda harus mencari GCF, mengelompokkan, atau memisahkan suku tengah. Paket ini menguji pilihan metode yang mandiri, serta kemampuan memeriksa apakah solusi itu benar.
+Mengerjakan soal dalam subbagian yang baru dipelajari itu berbeda dari mengetahui kapan harus memakai sebuah metode. Bila judul bagian adalah “selisih dua kuadrat”, kita sudah diberi petunjuk bahkan sebelum melihat bentuk soal.
 
-*Supplement* berkaitan dengan Latin *supplementum*, dari *supplere*, melengkapi; *proficient* berasal dari Latin *proficere*, berkaitan dengan maju/mencapai, dari *pro-* dan *facere* (H33). Di sini suplementasi ialah latihan tambahan sistematis; evaluasi penguasaan (uji kompetensi) ialah pemeriksaan kemampuan menerapkan pengetahuan, bukan menambahkan rumus. Hasil uji adalah bukti kinerja pada soal yang diuji, bukan jaminan bahwa semua soal matematika akan selalu benar. Kita tidak mengklaim pembaca telah lulus sampai ia benar-benar mencoba.
+Namun saat menemukan polinomial campuran dalam perhitungan selanjutnya, tidak ada siapa pun memberi tahu bahwa Anda harus mencari GCF, mengelompokkan, atau memisahkan suku tengah. Paket ini menguji pilihan metode yang mandiri, serta kemampuan memeriksa apakah solusi itu benar.
+
+*Supplement* berkaitan dengan Latin *supplementum*, dari *supplere*, melengkapi; *proficient* berasal dari Latin *proficere*, berkaitan dengan maju/mencapai, dari *pro-* dan *facere* (H33). Di sini suplementasi ialah latihan tambahan sistematis; evaluasi penguasaan (uji kompetensi) ialah pemeriksaan kemampuan menerapkan pengetahuan, bukan menambahkan rumus.
+
+Hasil uji adalah bukti kinerja pada soal yang diuji, bukan jaminan bahwa semua soal matematika akan selalu benar. Kita tidak mengklaim pembaca telah lulus sampai ia benar-benar mencoba.
 
 ## 2. Tujuh sasaran dari sumber dan rute belajar
 
@@ -97,20 +101,30 @@ Dalam koefisien integer kita berhenti dengan pola yang dipelajari. Dalam real, f
 
 ## 5. Audit sumber dan cara menggunakan latihan/solusi
 
-R2 §6.10 memuat empat keluarga utama: faktor hilang (20), GCF/monomial (11), pengelompokan (9), produk khusus dan trinomial (35); E6 menyediakan latihan orisinal lebih banyak daripada keseluruhan paket 75 tersebut, ditambah variasi konseptual. Source S6 mempunyai 265 jawaban pilihan dari soal 1–476 (nomor halaman dan label diperiksa, tidak semua 476 jawaban ada); soal suplementasi ada 37 jawaban pilihan dan evaluasi seluruh 13. Kita menyediakan seluruh jawaban **untuk latihan kita sendiri**, bukan menyalin kunci sumber. Kunci sumber dibaca untuk mengecek struktur, tanda, eksponen, domain dan konvensi; kesalahan yang ditemukan pada bab ini telah dijelaskan di installment terkait.
+R2 §6.10 memuat empat keluarga utama: faktor hilang (20), GCF/monomial (11), pengelompokan (9), produk khusus dan trinomial (35); E6 menyediakan latihan orisinal lebih banyak daripada keseluruhan paket 75 tersebut, ditambah variasi konseptual.
+
+Source S6 mempunyai 265 jawaban pilihan dari soal 1–476 (nomor halaman dan label diperiksa, tidak semua 476 jawaban ada); soal suplementasi ada 37 jawaban pilihan dan evaluasi seluruh 13. Kita menyediakan seluruh jawaban **untuk latihan kita sendiri**, bukan menyalin kunci sumber.
+
+Kunci sumber dibaca untuk mengecek struktur, tanda, eksponen, domain dan konvensi; kesalahan yang ditemukan pada bab ini telah dijelaskan di installment terkait.
 
 Tiga kasus yang khusus diperiksa:
 - Hlm. 395, soal 6.400 mencetak konstanta faktor 513 (angka utuh). Jangan menganggap jika angka tidak membagi koefisien integer maka faktor tidak mungkin dalam kelas rasional; contoh orisinal menggunakan konstanta besar yang sah dan hasil bagi rasional.
 - Hlm. 398, soal 6.457 mencetak konstanta pecahan satu per dua, bukan 12. Kunci hlm. 410 juga memuat pecahan satu per dua. Ekstraksi teks dapat meratakan pembilang/penyebut; pemeriksaan visual memastikan interpretasi. Kita melatih koefisien pecahan secara eksplisit.
 - Hlm. 398, soal ujian 6.465 mencetak produk indeks simbolik, tetapi tidak menyebut faktor pertama. Kunci memberi satu faktor lain; dari prompt saja faktor lain tidak unik. Kita tidak merekonstruksi syarat hilang sebagai kutipan sumber. Dalam paket sendiri faktor pertama diberikan eksplisit, syarat indeks dan ketidakunikan tanpa faktor awal diuji terpisah.
 
-Suplemen pengelompokan juga mempunyai bentuk dengan suku sejenis yang perlu digabung (mis. nomor 6.422, 6.426); jangan menghitung jumlah suku sebelum normalisasi. Suplemen nomor 6.455 mempunyai pola tak homogen yang memerlukan faktor bersama, tetapi pasangan scalar tidak otomatis cocok. Latihan kita memasukkan kedua keluarga tersebut. Hasil penilaian pada bab sebelumnya sudah memuat seluruh review lintas materi, termasuk domain, garis bilangan, pangkat, notasi ilmiah, persamaan, ekspansi dan konteks model.
+Suplemen pengelompokan juga mempunyai bentuk dengan suku sejenis yang perlu digabung (mis. nomor 6.422, 6.426); jangan menghitung jumlah suku sebelum normalisasi. Suplemen nomor 6.455 mempunyai pola tak homogen yang memerlukan faktor bersama, tetapi pasangan scalar tidak otomatis cocok.
 
-**Rencana belajar:** kerjakan beberapa soal dari setiap keluarga, baru kerjakan keseluruhan campuran tanpa melihat metode dalam judul. Saat membuka solusi, tandai apakah salah karena kelas, GCF, tanda, pasangan silang, eksponen, atau hanya aritmetika. Untuk soal simbolik, tulis batas indeks sebelum menyatakan hasil bagi sebuah polinomial. Setelah koreksi, tulis ulang solusi dengan keterangan mengapa langkah itu sah. Uji kompetensi dibuat terpisah; gunakan sebagai latihan tertutup.
+Latihan kita memasukkan kedua keluarga tersebut. Hasil penilaian pada bab sebelumnya sudah memuat seluruh review lintas materi, termasuk domain, garis bilangan, pangkat, notasi ilmiah, persamaan, ekspansi dan konteks model.
+
+**Rencana belajar:** kerjakan beberapa soal dari setiap keluarga, baru kerjakan keseluruhan campuran tanpa melihat metode dalam judul. Saat membuka solusi, tandai apakah salah karena kelas, GCF, tanda, pasangan silang, eksponen, atau hanya aritmetika.
+
+Untuk soal simbolik, tulis batas indeks sebelum menyatakan hasil bagi sebuah polinomial. Setelah koreksi, tulis ulang solusi dengan keterangan mengapa langkah itu sah. Uji kompetensi dibuat terpisah; gunakan sebagai latihan tertutup.
 
 ## 6. Suplementasi kumulatif (109 soal)
 
-Nomor 1–22: faktor hilang bilangan/monomial/kelompok, konstanta besar, pangkat dan tanda; 23–37 faktor bersama; 38–50 pengelompokan; 51–92 produk khusus dan trinomial campuran termasuk kegagalan pola; 93–109 kasus indeks simbolik, domain, kelompok, bentuk tak homogen, pecahan, ketidakunikan. Kerjakan secara mandiri dahulu. Bentuk tidak cocok sebagai selisih, kuadrat atau pasangan integer boleh dilaporkan dengan alasan; jangan menyatakan tidak mungkin dalam semua kelas tanpa bukti. Pengali luar wajib ditulis.
+Nomor 1–22: faktor hilang bilangan/monomial/kelompok, konstanta besar, pangkat dan tanda; 23–37 faktor bersama; 38–50 pengelompokan; 51–92 produk khusus dan trinomial campuran termasuk kegagalan pola; 93–109 kasus indeks simbolik, domain, kelompok, bentuk tak homogen, pecahan, ketidakunikan.
+
+Kerjakan secara mandiri dahulu. Bentuk tidak cocok sebagai selisih, kuadrat atau pasangan integer boleh dilaporkan dengan alasan; jangan menyatakan tidak mungkin dalam semua kelas tanpa bukti. Pengali luar wajib ditulis.
 
 1. Diketahui produk $63 a^{5} b^{3}$ dan faktor $7 b$. Cari faktor lain.
 2. Diketahui produk $55 x^{4} y^{3} z$ dan faktor $5 x^{4}$. Cari faktor lain.
@@ -338,7 +352,9 @@ Gunakan setelah latihan. Pada soal faktor diketahui, operasi formal adalah menca
 
 ## 8. Evaluasi penguasaan (21 soal)
 
-Jangan membaca pembahasan. Materi 1–4: faktor diketahui, GCF dan pengelompokan; 5–14: bentuk khusus dan trinomial; 15–21: indeks, ketidakunikan, faktor kelompok, kegagalan, pembagi collect–discard, faktor lengkap dan klaim real. Soal 15 memberi faktor awal eksplisit untuk menguji indeks simbolik; soal 16 sengaja menguji mengapa faktor tidak unik bila informasi awal kurang. Target minimal 18/21, namun jawaban 15, 16, 18, 19 dan 21 wajib benar sebelum melanjutkan unit berikutnya. Hitung dengan langkah konsisten, bukan hanya menebak produk.
+Jangan membaca pembahasan. Materi 1–4: faktor diketahui, GCF dan pengelompokan; 5–14: bentuk khusus dan trinomial; 15–21: indeks, ketidakunikan, faktor kelompok, kegagalan, pembagi collect–discard, faktor lengkap dan klaim real.
+
+Soal 15 memberi faktor awal eksplisit untuk menguji indeks simbolik; soal 16 sengaja menguji mengapa faktor tidak unik bila informasi awal kurang. Target minimal 18/21, namun jawaban 15, 16, 18, 19 dan 21 wajib benar sebelum melanjutkan unit berikutnya. Hitung dengan langkah konsisten, bukan hanya menebak produk.
 
 1. Diketahui produk $35 a^{4} - 30 a^{2} + 55 a$ dan faktor $5 a$. Cari faktor lain.
 2. Keluarkan faktor bersama yang dimaksud, gunakan bentuk baku jika perlu: $- 36 b x^{2} y^{5} + 45 b x^{2} y^{4} - 27 x^{2} y^{3}$.
@@ -404,7 +420,9 @@ Tentukan jenis kekeliruan terlebih dahulu:
 
 Setelah meninjau, buat satu variasi baru bagi masing-masing kategori gagal dan kerjakan tanpa kunci. Pengertian yang dapat ditransfer jauh lebih berharga daripada hafalan daftar pasangan. Gerbang penguasaan tidak mengklaim pembaca telah lulus; hasil belajar nyata diperoleh dari pekerjaan dan pemeriksaan pembaca sendiri.
 
-**Jejak cakupan paket:** R2 §6.1 seluruh tujuh sasaran, §6.9 seluruh kelompok ringkasan dan identitas termasuk GCF, pengelompokan, produk khusus, aturan faktorisasi dan metode silang, §6.10 seluruh 75 kategori latihan (20+11+9+35), §6.11 keluarga 13 soal dengan satu instruksi faktor tidak lengkap dibahas sebagai ketidakunikan, S6 seluruh 265 label dan jawaban sumber (37 suplementasi, 13 ujian) diperiksa terhadap struktur materi dan anomali sumber. Latihan 109, evaluasi 21, seluruh 130 pembahasan terpisah. 119 cek simbolik eksak dengan koefisien Fraction, perkalian vektor pangkat dan ekspansi SymPy; 357 substitusi eksak, 8 cek enumerasi/kegagalan, 17 identitas manual serta 19 instansiasi indeks simbolik. Jawaban konsep dan batas domain diperiksa tersendiri; sumber tidak direplikasi.
+**Jejak cakupan paket:** R2 §6.1 seluruh tujuh sasaran, §6.9 seluruh kelompok ringkasan dan identitas termasuk GCF, pengelompokan, produk khusus, aturan faktorisasi dan metode silang, §6.10 seluruh 75 kategori latihan (20+11+9+35), §6.11 keluarga 13 soal dengan satu instruksi faktor tidak lengkap dibahas sebagai ketidakunikan, S6 seluruh 265 label dan jawaban sumber (37 suplementasi, 13 ujian) diperiksa terhadap struktur materi dan anomali sumber.
+
+Latihan 109, evaluasi 21, seluruh 130 pembahasan terpisah. 119 cek simbolik eksak dengan koefisien Fraction, perkalian vektor pangkat dan ekspansi SymPy; 357 substitusi eksak, 8 cek enumerasi/kegagalan, 17 identitas manual serta 19 instansiasi indeks simbolik. Jawaban konsep dan batas domain diperiksa tersendiri; sumber tidak direplikasi.
 
 Dengan audit E6, semua seksi §6.1–6.11 dan S6 Bab 6 R2 kini mempunyai naskah, latihan dan bukti cakupan. Ini menyelesaikan unit faktorisasi sesuai sumber tersebut; bukan klaim bahwa semua teori faktor polinomial atau seluruh Basic Math telah tuntas. Berikutnya ikuti peta Basic Math Bab 3.3: akar utama dan radikal, operasi, bentuk ekuivalen dan rasionalisasi (R2 §§9.2–9.6 serta R1 Bab 3 §§2–3), kemudian persamaan akar pada 3.4 sesuai peta; jangan melompati gerbang Basic Math.
 

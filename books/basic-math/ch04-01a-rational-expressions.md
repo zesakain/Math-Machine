@@ -1,6 +1,8 @@
 # Bab 4.1 A — Ekspresi rasional, domain dan reduksi faktor
 
-**Sumber akademik:** Ellis–Burzynski, *Elementary Algebra* (2009/PDF 2010), §§8.2–8.3 hlm. 546–561 (PDF 554–569, sampai heading §8.4), jawaban terkait hlm. 638–640. Hlm. 546,552,556–557,639–640 diperiksa visual untuk cakupan akar, koefisien, tanda dan notasi. Kredit rasional/pecahan, faktor dan domain telah diberikan pada 0.3, 1.1–1.2, 3.1–3.2; *cancel* secara historis terkait mencoret melalui tanda (H36), matematika di sini berarti membagi faktor nonnol yang sama. Uraian, contoh dan latihan baru.
+**Sumber akademik:** Ellis–Burzynski, *Elementary Algebra* (2009/PDF 2010), §§8.2–8.3 hlm. 546–561 (PDF 554–569, sampai heading §8.4), jawaban terkait hlm. 638–640. Hlm. 546,552,556–557,639–640 diperiksa visual untuk cakupan akar, koefisien, tanda dan notasi.
+
+Kredit rasional/pecahan, faktor dan domain telah diberikan pada 0.3, 1.1–1.2, 3.1–3.2; *cancel* secara historis terkait mencoret melalui tanda (H36), matematika di sini berarti membagi faktor nonnol yang sama. Uraian, contoh dan latihan baru.
 
 ## 1. Dari pecahan angka menjadi ekspresi rasional
 
@@ -185,7 +187,11 @@ Pada kedua contoh, pembilang dapat difaktorkan dahulu, atau bagi setiap suku den
 
 ### Bentuk paling sederhana dan kelas koefisien
 
-Dalam polinomial rasional/integer yang biasa kita kerjakan, pecahan mencapai bentuk rendah bila numerator dan denominator tidak berbagi faktor nonkonstan; faktor konstan dapat dinormalisasi (misal penyebut terdepan positif). Pada polinomial real, semua konstanta nonnol unit, sehingga faktor konstan bukan penghalang. Pada peubah tunggal, jika ada faktor bersama tidak konstan, setiap penghilangan menurunkan derajat denominator, sehingga proses berhenti. Bukti formal algoritme FPB polinomial menyusul pembagian. Jangan mengklaim bentuk unik tanpa menentukan konvensi dan kelas koefisien. Numerator nol selalu dapat dinyatakan 0 dengan domain asal, sekalipun penulisan baru tidak punya denominator.
+Dalam polinomial rasional/integer yang biasa kita kerjakan, pecahan mencapai bentuk rendah bila numerator dan denominator tidak berbagi faktor nonkonstan; faktor konstan dapat dinormalisasi (misal penyebut terdepan positif).
+
+Pada polinomial real, semua konstanta nonnol unit, sehingga faktor konstan bukan penghalang. Pada peubah tunggal, jika ada faktor bersama tidak konstan, setiap penghilangan menurunkan derajat denominator, sehingga proses berhenti.
+
+Bukti formal algoritme FPB polinomial menyusul pembagian. Jangan mengklaim bentuk unik tanpa menentukan konvensi dan kelas koefisien. Numerator nol selalu dapat dinyatakan 0 dengan domain asal, sekalipun penulisan baru tidak punya denominator.
 
 ## 7. Sepuluh review sumber dan catatan editorial
 
@@ -203,7 +209,9 @@ Review §8.3:
 4. Bentuk $ax+by=c$ disebut bentuk standar persamaan linear dua peubah bila $a,b$ tidak keduanya nol.
 5. Domain $5/(x^2-2x-35)$ mengecualikan $x=7,-5$.
 
-**Audit editorial:** contoh 8.32 hlm. 556 berhasil mencoret faktor dan memperoleh pembilang $x+2$ tetapi kalimat selanjutnya mencetak $x-2$; alasan faktor tetap menunjukkan bentuk pertama benar. Contoh 8.35 di halaman sama mencetak denominator akhir $x-1$ meskipun faktor yang tersisa adalah $x+1$, serta tidak mengecualikan $x=0$; bentuk yang benar mengikuti faktor actual denominator $2x(x-6)(x+1)$. Soal 8.26 hlm. 552 memiliki diskriminan positif bukan kuadrat, jadi penyelesaian domain memerlukan akar real irasional, bukan hanya faktor integer. Banyak jawaban reduksi hlm. 639–640 menuliskan bentuk akhir tanpa batas; kita selalu memelihara domain asal. Sumber dibaca, diuji, dan penjelasan matematika dipakai sebagai dasar, bukan otoritas teks semata.
+**Audit editorial:** contoh 8.32 hlm. 556 berhasil mencoret faktor dan memperoleh pembilang $x+2$ tetapi kalimat selanjutnya mencetak $x-2$; alasan faktor tetap menunjukkan bentuk pertama benar. Contoh 8.35 di halaman sama mencetak denominator akhir $x-1$ meskipun faktor yang tersisa adalah $x+1$, serta tidak mengecualikan $x=0$; bentuk yang benar mengikuti faktor actual denominator $2x(x-6)(x+1)$.
+
+Soal 8.26 hlm. 552 memiliki diskriminan positif bukan kuadrat, jadi penyelesaian domain memerlukan akar real irasional, bukan hanya faktor integer. Banyak jawaban reduksi hlm. 639–640 menuliskan bentuk akhir tanpa batas; kita selalu memelihara domain asal. Sumber dibaca, diuji, dan penjelasan matematika dipakai sebagai dasar, bukan otoritas teks semata.
 
 ## 8. Latihan bertingkat (160 soal)
 

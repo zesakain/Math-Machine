@@ -23,7 +23,9 @@ Dari unit circle, bila cos x≠0,
 Bila ray melalui (a,b)≠O, sin=b/r dan cos=a/r, sehingga tan=b/a jika a≠0. Dalam triangle kanan acute, tan=opposite/adjacent: rasio dua kaki, bukan hypotenuse. Contoh ray (−3,4), tan=−4/3, meskipun radius5; ray parallel (6,−8) memberi sama karena ray opposite memiliki slope sama. Jika a=0, arah vertikal, tan tidak terdefinisi (b≠0). Null vector bukan ray. 
 
 Domain tan: R kecuali x=π/2+kπ, k∈Z. Karena cos nol persis titik tersebut dan sin ±1, tidak ada pembatalan. Tanda QI+, QII−, QIII+, QIV−; pada horizontal rays tan0=tanπ=0. Tan negative angle odd: tan(−x)=−tan x. Dari sin(x+π)=−sin x dan cos(x+π)=−cos x, quotient tetap, jadi period π. Ini period terkecil positive: tan T=tan0=0 memaksa T∈πZ. 
-Tangen slope dari garis melalui origin y=mx ialah m=b/a. Untuk garis umum y=mx+c, pilih vektor arah (1,m) atau (−1,−m); kedua tan sama. Tidak memakai origin coordinate dari titik pada garis umum secara langsung. Sebagai contoh garis y=−2x+5 mempunyai slope−2 dari difference dua titik, sedangkan P=(1,3) pada garis memberi y/x=3 yang bukan slope. Vertical line tidak mempunyai slope finite. Jika dua garis nonvertical perpendicular, slopes m₁m₂=−1 (dot product (1,m1)·(1,m2)=0), atau horizontal dan vertikal sebagai kasus terpisah.
+Tangen slope dari garis melalui origin y=mx ialah m=b/a. Untuk garis umum y=mx+c, pilih vektor arah (1,m) atau (−1,−m); kedua tan sama. Tidak memakai origin coordinate dari titik pada garis umum secara langsung.
+
+Sebagai contoh garis y=−2x+5 mempunyai slope−2 dari difference dua titik, sedangkan P=(1,3) pada garis memberi y/x=3 yang bukan slope. Vertical line tidak mempunyai slope finite. Jika dua garis nonvertical perpendicular, slopes m₁m₂=−1 (dot product (1,m1)·(1,m2)=0), atau horizontal dan vertikal sebagai kasus terpisah.
 
 Nilai tan special:
 - θ=π/6 →(1/2)/(√3/2)=1/√3=√3/3.
@@ -31,7 +33,9 @@ Nilai tan special:
 - θ=π/3 →√3.
 - θ=0 →0; θ=π/2 tak terdefinisi, bukan angka infinity yang bisa dipakai membagi.
  
-Jika tan=t real, sin=t cos, maka identitas sin²+cos²=1 ⇒(1+t²)cos²=1. Jadi **semua pasangan** $(\cos,\sin)=(\varepsilon/\sqrt{1+t^2},\varepsilon t/\sqrt{1+t^2})$, ε=±1 (kedua terkait tanda). Misalnya t=−3/2, cos=±2/√13, sin=∓3/√13. Tanda bukan dua pilihan independen. t=0, sin0, cos±1 (arah 0 atau π). Jika interval acute, cos positive. Bila hanya ingin θ∈(−π/2,π/2), tan memiliki satu solusi tiap t karena monotonic dan unbounded, inverse tan diperkenalkan secara konseptual, fungsi inverse terperinci di bab fungsi. 
+Jika tan=t real, sin=t cos, maka identitas sin²+cos²=1 ⇒(1+t²)cos²=1. Jadi **semua pasangan** $(\cos,\sin)=(\varepsilon/\sqrt{1+t^2},\varepsilon t/\sqrt{1+t^2})$, ε=±1 (kedua terkait tanda). Misalnya t=−3/2, cos=±2/√13, sin=∓3/√13.
+
+Tanda bukan dua pilihan independen. t=0, sin0, cos±1 (arah 0 atau π). Jika interval acute, cos positive. Bila hanya ingin θ∈(−π/2,π/2), tan memiliki satu solusi tiap t karena monotonic dan unbounded, inverse tan diperkenalkan secara konseptual, fungsi inverse terperinci di bab fungsi.
 
 Fungsi reciprocal:
 
@@ -110,7 +114,11 @@ dari bagi dengan sin² (sin≠0). Tidak memperluas identitas algebra ke titik ya
 
 ## 2. Grafik dan limit intuitif
 
-Di 0≤x<π/2, sin naik 0→1, cos turun 1→0, maka reciprocal 1/cos positif naik, produk sin·1/cos naik. Dekat π/2 dari kiri, sin→1 dan cos→0⁺ sehingga tan→+∞. Pada −π/2<x≤0, tan odd memberi monotonic naik dari −∞ ke0; seluruh interval (−π/2,π/2) naik. Untuk interval (π/2,3π/2) dan (−3π/2,−π/2), gunakan period π. Di antara setiap dua asimtot vertikal x=π/2+kπ, tan continuous dan strictly increasing; di asimtot tidak ada titik grafik. Nilai dari kanan π/2 menuju −∞, bukan "melompat" dari finite ke finite. Bukti monotonic untuk seluruh branch dapat juga dari slope oriented direction, dan dengan rumus penjumlahan berikut sin difference/two positive cos in interval. Continuity unit circle digunakan secara geometris; formal limit akan dikembangkan dalam Calculus.
+Di 0≤x<π/2, sin naik 0→1, cos turun 1→0, maka reciprocal 1/cos positif naik, produk sin·1/cos naik. Dekat π/2 dari kiri, sin→1 dan cos→0⁺ sehingga tan→+∞. Pada −π/2<x≤0, tan odd memberi monotonic naik dari −∞ ke0; seluruh interval (−π/2,π/2) naik.
+
+Untuk interval (π/2,3π/2) dan (−3π/2,−π/2), gunakan period π. Di antara setiap dua asimtot vertikal x=π/2+kπ, tan continuous dan strictly increasing; di asimtot tidak ada titik grafik. Nilai dari kanan π/2 menuju −∞, bukan "melompat" dari finite ke finite.
+
+Bukti monotonic untuk seluruh branch dapat juga dari slope oriented direction, dan dengan rumus penjumlahan berikut sin difference/two positive cos in interval. Continuity unit circle digunakan secara geometris; formal limit akan dikembangkan dalam Calculus.
 
 Kotangen standard =tan(π/2−x), karena complementary identities; setiap branch (kπ,(k+1)π) turun dari +∞ ke−∞, nol di π/2+kπ, vertical asymptotes kπ. Bila memakai reciprocal literal 1/tan, muncul lubang tambahan pada zeros cot yang merupakan x dengan tan undefined; standard melengkapi dengan nilai0 yang limitnya 0. 
 Secant/cosecant: reciprocal cos/sin, masing-masing tak terdefinisi pada zero denominator. Pada bagian dengan cos positive, sec≥1 dengan minimum1 pada x=2kπ; dengan cos negative, sec≤−1 dengan maximum−1 pada π+2kπ. Csc analog shift quarter turn. Grafik memiliki cabang dari −∞ hingga−1 atau1 hingga+∞, bukan sin/cos yang dibalik secara vertical saja. 
@@ -121,10 +129,14 @@ Buat sampel nilai θ=0,π/6,π/4,π/3,π/2,π,3π/2 dan lanjutkan modulo; titik 
 
 ## 3. Pengukuran, geometri lintasan dan pantulan ideal
 
-Model tinggi: jarak horizontal d ke basis menara, ray pengamatan ke puncak membentuk elevation θ terhadap **horizontal** setinggi mata. Jika mata berada h0 di atas basis, tinggi total h=h0+d tanθ. Jika observer ground-level dengan h0=0, h=d tanθ. Contoh d=70 m, h0=1.6 m, θ=π/4, h=71.6 m. Untuk puncak dengan sudut terhadap ray yang menunjuk ke **basis langsung**, bukan horizontal, angle yang terukur ialah jumlah sudut elevation dan depression; perlu h0 atau ukuran arah horizontal, tidak cukup langsung h=d tanθ tanpa asumsi. R1 exercise9 menyederhanakan dengan mata pada ground-level; kita nyatakan asumsi. 
+Model tinggi: jarak horizontal d ke basis menara, ray pengamatan ke puncak membentuk elevation θ terhadap **horizontal** setinggi mata. Jika mata berada h0 di atas basis, tinggi total h=h0+d tanθ. Jika observer ground-level dengan h0=0, h=d tanθ.
+
+Contoh d=70 m, h0=1.6 m, θ=π/4, h=71.6 m. Untuk puncak dengan sudut terhadap ray yang menunjuk ke **basis langsung**, bukan horizontal, angle yang terukur ialah jumlah sudut elevation dan depression; perlu h0 atau ukuran arah horizontal, tidak cukup langsung h=d tanθ tanpa asumsi. R1 exercise9 menyederhanakan dengan mata pada ground-level; kita nyatakan asumsi.
 Model balloon: d=240 m, tanθ=√3 pada θ=π/3, tinggi=240√3 m. Triangle dengan observer di garis perpendicular terhadap lintasan dan travelled distance s: hypotenuse c=√(d²+s²), sin=s/c, cos=d/c, tan=s/d. Contoh d=3 km,s=4 km memberi sin4/5,cos3/5,tan4/3. Tidak memerlukan pengukuran langsung objek. Ini model hipotetis, bukan panduan pelacakan.
 
-**Pantulan biliar (model ideal R1 p271).** Kita bentuk rectangle width W=8, height H=12 (berbeda dari source 7×10), origin O=(0,0), B=(W,0), C=(W,H), P=(0,p) dengan p=7. Benda kecil bergerak dari P menuju kanan-bawah membuat sudut acute θ terhadap **vertikal ke bawah**, bukan horizontal. t=tanθ>0. Law of reflection: komponen normal terhadap dinding berubah tanda, tangential tetap (model tanpa spin, friction, radius). Tujuan menghitung jarak untuk urutan hit bottom Q→right M→top N. 
+**Pantulan biliar (model ideal R1 p271).** Kita bentuk rectangle width W=8, height H=12 (berbeda dari source 7×10), origin O=(0,0), B=(W,0), C=(W,H), P=(0,p) dengan p=7. Benda kecil bergerak dari P menuju kanan-bawah membuat sudut acute θ terhadap **vertikal ke bawah**, bukan horizontal. t=tanθ>0.
+
+Law of reflection: komponen normal terhadap dinding berubah tanda, tangential tetap (model tanpa spin, friction, radius). Tujuan menghitung jarak untuk urutan hit bottom Q→right M→top N.
 Perpindahan awal mesti Δy=−p, Δx=p t. Maka Q=(p t,0). Syarat 0<pt<W agar Q berada dalam sisi bawah (bukan corner). d(O,Q)=pt; d(P,Q)=p√(1+t²); d(Q,B)=W−pt. Setelah pantul bottom, Δy positif dan ratio Δx/Δy=t. Sampai vertical wall x=W:
 
 ```math
@@ -266,7 +278,9 @@ Product-to-sum untuk m,n integer (nyatanya berlaku semua real):
 
 Bukti: expand cos sum/diff; kurangkan dua persamaan menghasilkan 2 sin·sin, jumlahkan memberi 2 cos·cos. Expand sin sum/diff; jumlah memberi 2 sin·cos. Tanda penting pada perbedaan. Sebaliknya dapat mengurai sum dua fungsi melalui ganti A=(u+v)/2, B=(u−v)/2, misal sin u+sin v=2sin((u+v)/2)cos((u−v)/2). Ini pengembangan yang akan membantu kalkulus integrasi, bukan komposisi musik.
 
-Optimisasi model matematis: panjang horizontal suatu aliran air ideal diberikan d(θ)=2K sinθ cosθ, K>0 tetap dan 0≤θ≤π/2. Gunakan sin2θ: d=K sin2θ≤K. Kesamaan jika 2θ=π/2, θ=π/4 (45°), karena 2θ∈[0,π]. Endpoint θ=0 atauπ/2 memberi d=0. Jika arah/level/nozzle berbeda atau efek tahanan lingkungan, model tidak otomatis berlaku. R1 memberi dua latihan serupa bentuk 2v²/g sinθ cosθ dan 2c sinθ cosθ; kita menganalisis **ekspresi fungsi** untuk v,g,c konstanta positif, bukan klaim akurasi dunia fisik. Batas maksimum masing-masing v²/g dan c diperoleh karena amplitude pengali. 
+Optimisasi model matematis: panjang horizontal suatu aliran air ideal diberikan d(θ)=2K sinθ cosθ, K>0 tetap dan 0≤θ≤π/2. Gunakan sin2θ: d=K sin2θ≤K. Kesamaan jika 2θ=π/2, θ=π/4 (45°), karena 2θ∈[0,π]. Endpoint θ=0 atauπ/2 memberi d=0.
+
+Jika arah/level/nozzle berbeda atau efek tahanan lingkungan, model tidak otomatis berlaku. R1 memberi dua latihan serupa bentuk 2v²/g sinθ cosθ dan 2c sinθ cosθ; kita menganalisis **ekspresi fungsi** untuk v,g,c konstanta positif, bukan klaim akurasi dunia fisik. Batas maksimum masing-masing v²/g dan c diperoleh karena amplitude pengali.
 
 ## 6. Dari polar rotation ke matriks
 
@@ -299,7 +313,9 @@ Rotasi arbitrary center C=(a,b) bukan linear terhadap origin kecuali C=O atau φ
 
 Dilation relative origin factor r ialah matrix diag(r,r), image (rx,ry). Mixed dilation F_{a,b} dari Bab 8.3 diagonal (a,b) (x,y)→(ax,by). Jika a,b nonzero, inverses diag(1/a,1/b); jika salah satu nol, tidak injective di plane. Norm faktor sama jika |a|=|b|, tetapi isometri hanya |a|=|b|=1. Reflection in x-axis represented diag(1,−1). Tidak semua 2×2 matrices rotation: M=((2,0),(0,1)) stretches x, M=((1,1),(0,1)) shears (1,1)→(2,1) changing length. 
 
-Komposisi matriks rotation (preview): Rφ setelah Rψ ⇒ R_{φ+ψ}. Perhatikan urutan multiplication matrix ditentukan action pada vector: Rφ Rψ P. Kita dapat menguji entri dengan addition identities, misalnya (1,1)=cosφ cosψ−sinφ sinψ=cos(φ+ψ); (1,2)=−cosφ sinψ−sinφ cosψ=−sin(...); baris kedua analog. Secara object matrix relation RφRψ=R_{φ+ψ}=RψRφ **untuk rotation center origin**. Inverse R_{−φ}, transpose Rφ^T=R_{−φ}. Teori general matrix multiplication, rank, basis, determinant, dan linear transformations menjadi target Linear Algebra; bab ini cukup interpretasi konkret.
+Komposisi matriks rotation (preview): Rφ setelah Rψ ⇒ R_{φ+ψ}. Perhatikan urutan multiplication matrix ditentukan action pada vector: Rφ Rψ P. Kita dapat menguji entri dengan addition identities, misalnya (1,1)=cosφ cosψ−sinφ sinψ=cos(φ+ψ); (1,2)=−cosφ sinψ−sinφ cosψ=−sin(...); baris kedua analog.
+
+Secara object matrix relation RφRψ=R_{φ+ψ}=RψRφ **untuk rotation center origin**. Inverse R_{−φ}, transpose Rφ^T=R_{−φ}. Teori general matrix multiplication, rank, basis, determinant, dan linear transformations menjadi target Linear Algebra; bab ini cukup interpretasi konkret.
 
 ## 7. Latihan bertingkat
 
@@ -801,4 +817,6 @@ Target 20/25. Periksa domain dan tanda; buktikan identitas, jangan sekadar tulis
 24. diag(2,−3), not isometry because norms generally change.
 25. Apply addition identities to four entries (or action on polar θ→θ+ψ+φ); for same origin rotations commute, not general matrices.
 
-**Audit:** seluruh R1 §§11.4–11.6 hlm.266–280 dan keluarga akhir telah dicakup: tan/cot/sec/csc domain, table all signed multiples, graph branches, slope, tan-known sign pairs, model height/distance/balloon and billiards 7 distances plus general t and sin with feasibility; sum/difference proof two axes, double/half/multiple-angle sign and SC formulas, exact π/12 multiples, all product-to-sum, bounded optimization, matrix coordinate proof via polar, all 10 rotations ×10 new points plus dilation and matrix composition. P270 cot reciprocal domain and p276 missing quadrant clarified; Fig.11-28 p271 and p280 exercised visually. All source families covered with original examples. Next Bab 11.2 analytic geometry; R1 chapter 11 coverage fully complete.
+**Audit:** seluruh R1 §§11.4–11.6 hlm.266–280 dan keluarga akhir telah dicakup: tan/cot/sec/csc domain, table all signed multiples, graph branches, slope, tan-known sign pairs, model height/distance/balloon and billiards 7 distances plus general t and sin with feasibility; sum/difference proof two axes, double/half/multiple-angle sign and SC formulas, exact π/12 multiples, all product-to-sum, bounded optimization, matrix coordinate proof via polar, all 10 rotations ×10 new points plus dilation and matrix composition. P270 cot reciprocal domain and p276 missing quadrant clarified; Fig.11-28 p271 and p280 exercised visually.
+
+All source families covered with original examples. Next Bab 11.2 analytic geometry; R1 chapter 11 coverage fully complete.

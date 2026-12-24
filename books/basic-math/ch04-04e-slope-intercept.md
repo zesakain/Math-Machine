@@ -20,7 +20,9 @@ Di sini $B$ adalah koefisien persamaan umum, sedangkan $b$ adalah posisi potong 
 
 Contoh $5x+4y=12$: $4y=-5x+12$, kemudian $y=-5x/4+3$. Jadi $m=-5/4,b=3$. Jangan membagi satu suku saja. Contoh $-6x-2y=10$: $-2y=6x+10\Rightarrow y=-3x-5$. Contoh $3x-2y=0$: $y=3x/2+0$. Contoh $2y=7x-3$ belum dalam bentuk yang dimaksud sampai dibagi menjadi $y=7x/2-3/2$. $y+2=4x$ menjadi $y=4x-2$. $y=0.6x-1.25$ sudah sesuai; $m=3/5,b=-5/4$.
 
-**Etimologi dan epistemologi.** *Slope* berarti kemiringan atau lereng; berkaitan dengan kata Inggris *slope* yang menunjuk keadaan miring. *Gradien*, dari Latin *gradi* (melangkah), dalam bab ini sinonim kemiringan grafik satu peubah. Huruf $m$ adalah konvensi; asal khusus penggunaannya tidak perlu diduga-duga. *Intersep* dari Latin *intercipere*, memotong. Pengetahuan tentang kemiringan tidak berasal dari kesan visual belaka; kita mendefinisikannya sebagai rasio selisih terarah, lalu membuktikan konsistensinya untuk setiap pasangan titik pada garis yang sama.
+**Etimologi dan epistemologi.** *Slope* berarti kemiringan atau lereng; berkaitan dengan kata Inggris *slope* yang menunjuk keadaan miring. *Gradien*, dari Latin *gradi* (melangkah), dalam bab ini sinonim kemiringan grafik satu peubah.
+
+Huruf $m$ adalah konvensi; asal khusus penggunaannya tidak perlu diduga-duga. *Intersep* dari Latin *intercipere*, memotong. Pengetahuan tentang kemiringan tidak berasal dari kesan visual belaka; kita mendefinisikannya sebagai rasio selisih terarah, lalu membuktikan konsistensinya untuk setiap pasangan titik pada garis yang sama.
 
 ## 2. Makna kedua bilangan: mulai dari titik, lalu bergerak
 

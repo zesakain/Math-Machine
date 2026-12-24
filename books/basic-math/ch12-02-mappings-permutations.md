@@ -21,25 +21,43 @@ Citra subset A⊆S: f(A)={f(x):x∈A}. Beda dengan f(x) satu nilai. Range f(S)�
    
 Parametric line t↦P+tA, A≠0, image entire line; t restricted [0,1] segment, t≥0 ray. Circle θ↦(cosθ,sinθ) image unit circle, periodic not injective from R; can restrict θ∈[0,2π) for bijection. θ↦(cos2θ,sin2θ) same image, parameter wraps twice over [0,2π). Radius r positive: (r cosθ,r sinθ); region if radius varies. Mixed stretch θ↦(a cosθ,b sinθ), a,b>0 image ellipse by two directions normalized unit circle. 
    
-Other curves: t↦(t²,t³), x=t²≥0,y=t³, relation y²=x³. Conversely for x>0 and y²=x³, t=y/x gives t²=x,t³=y, plus t=0 origin. Curve cusp, not parabola; x increases as |t| grows, not as t increases globally (negative side decreases toward0). Source p346 says increases with t; clarify. t↦(1−t²,t) image full sideways parabola x=1−y², since t=y any real. t↦(t²,t⁴) gives y=x² with x≥0, only right half parabola; converse choose t=√x. t↦(t⁴,t⁸) likewise right half y=x²; t↦(t²,−t⁴) gives right half downward y=−x². Distinguish equation from exact image when parameter restricted: must include inequalities and recover parameter. 
+Other curves: t↦(t²,t³), x=t²≥0,y=t³, relation y²=x³. Conversely for x>0 and y²=x³, t=y/x gives t²=x,t³=y, plus t=0 origin. Curve cusp, not parabola; x increases as |t| grows, not as t increases globally (negative side decreases toward0).
+
+Source p346 says increases with t; clarify. t↦(1−t²,t) image full sideways parabola x=1−y², since t=y any real. t↦(t²,t⁴) gives y=x² with x≥0, only right half parabola; converse choose t=√x. t↦(t⁴,t⁸) likewise right half y=x²; t↦(t²,−t⁴) gives right half downward y=−x².
+
+Distinguish equation from exact image when parameter restricted: must include inequalities and recover parameter.
     
 ![Parametric curve and polar regions](assets/mapping-parameters.svg)
    
-Model coordinate trajectory hypothetical animation: x(t)=ct, y(t)=h−at², h,a,c>0, define t∈[0,√(h/a)] until y=0. Height at t known, solve y=q≥0: t=√((h−q)/a), q≤h. At ground t0=√(h/a); horizontal displacement and distance from origin (x0,0) = c√(h/a) positive. Eliminating t=x/c yields y=h−(a/c²)x² over 0≤x≤c√(h/a), part of parabola. Example c=4,h=18,a=2, t0=3, x0=12, t at height10 equals2; height0 at t3. Source p347 uses half g and units ft/sec; as model $a=g/2$ if gravity acceleration constant, no drag, horizontal initial velocity. We use hypothetical numerical positions/trajectory to learn parametrization rather than target any object. 
+Model coordinate trajectory hypothetical animation: x(t)=ct, y(t)=h−at², h,a,c>0, define t∈[0,√(h/a)] until y=0. Height at t known, solve y=q≥0: t=√((h−q)/a), q≤h. At ground t0=√(h/a); horizontal displacement and distance from origin (x0,0) = c√(h/a) positive.
+
+Eliminating t=x/c yields y=h−(a/c²)x² over 0≤x≤c√(h/a), part of parabola. Example c=4,h=18,a=2, t0=3, x0=12, t at height10 equals2; height0 at t3. Source p347 uses half g and units ft/sec; as model $a=g/2$ if gravity acceleration constant, no drag, horizontal initial velocity. We use hypothetical numerical positions/trajectory to learn parametrization rather than target any object.
 Other source family path x=ct,y=h−at³ with t≥0. Example c=2,h=16,a=2; x≥0, y=16−x³/4. t at x-axis =∛8=2, position(4,0). For d units below axis, y=−d ⇒t=∛((h+d)/a), not negative root. At 2 units below, t=∛9; at5 below ∛(21/2); at7 below ∛(23/2). Distance from origin at hit=4; at below axis actual Euclidean distance √(x²+d²), not horizontal coordinate alone. Source p349 uses particle with specified formula; model law assumed, not derived from physical magnets.
    
-Polar map F:R²→R², F(r,θ)=(r cosθ,r sinθ). If r allowed all real, negative radius same as positive −r and θ+π; for r≥0,θ∈[0,2π) unique for nonzero points. Origin all θ images. Rectangle in parameter plane r1≤r≤r2, θ1≤θ≤θ2 with 0≤r1<r2,0≤θ1<θ2≤2π: image annular sector between circles radii r1,r2 and the two radial rays, inclusive boundaries. If r1=0, solid sector. If θ range0..π/2, first-quadrant sector; if θ full0..2π and r1>0, full annulus; angle endpoints represent same ray. Example r1=2,r2=4, θ1=π/6,θ2=2π/3: annular sector crossing y-axis, exact area=(r2²−r1²)(θ2−θ1)/2=12·π/2/2=3π. 
-Map H(x,y)=(2^y cos x,2^y sin x) (R1 p350): for y fixed c, radius2^c>0, x varies full R ⇒circle; y=3 radius8; y=−4 radius1/16. For x fixed θ, y∈R makes radius2^y all positive ⇒ray direction θ **excluding origin** (no finite y gives radius0). Examples x=π/4 diagonal first quadrant, x=π/3 ray ratio tan√3, x=−3π/2 equivalent π/2 positive y-axis, x=4π/3 QIII. The domain plane includes x as angle and y exponent, not Cartesian destination coords. Whole image plane except origin, proof via polar and log_2 radius. 
+Polar map F:R²→R², F(r,θ)=(r cosθ,r sinθ). If r allowed all real, negative radius same as positive −r and θ+π; for r≥0,θ∈[0,2π) unique for nonzero points. Origin all θ images. Rectangle in parameter plane r1≤r≤r2, θ1≤θ≤θ2 with 0≤r1<r2,0≤θ1<θ2≤2π: image annular sector between circles radii r1,r2 and the two radial rays, inclusive boundaries. If r1=0, solid sector. If θ range0..π/2, first-quadrant sector; if θ full0..2π and r1>0, full annulus; angle endpoints represent same ray.
+
+Example r1=2,r2=4, θ1=π/6,θ2=2π/3: annular sector crossing y-axis, exact area=(r2²−r1²)(θ2−θ1)/2=12·π/2/2=3π.
+Map H(x,y)=(2^y cos x,2^y sin x) (R1 p350): for y fixed c, radius2^c>0, x varies full R ⇒circle; y=3 radius8; y=−4 radius1/16. For x fixed θ, y∈R makes radius2^y all positive ⇒ray direction θ **excluding origin** (no finite y gives radius0).
+
+Examples x=π/4 diagonal first quadrant, x=π/3 ray ratio tan√3, x=−3π/2 equivalent π/2 positive y-axis, x=4π/3 QIII. The domain plane includes x as angle and y exponent, not Cartesian destination coords. Whole image plane except origin, proof via polar and log_2 radius.
    
 Distance function d_P:R²→[0,∞), X↦d(X,P), range all nonnegative. Circle radius r is preimage {r}, disk preimage [0,r]. Example d_{(2,−1)}((5,3))=5. Also f(x,y)=x²+cos(xy), at (2,π/2)=4+cosπ=3. Arbitrary association temperature t↦T(t) with domain time. These show target dimension need not match domain.
 
 ## 2. Komposisi dan invers dengan domain/kodomain
 
-If f:S→T, g:U→V, T⊆U ensures (g∘f):S→V well-defined. More generally enough f(S)⊆U even if declared T not subset U. If this fails, can restrict S'={x∈S:f(x)∈U}, do **not** claim entire original domain; source p352 sec example reflects restriction. Example f:R→R,x↦3x−2, g(u)=1/cos u with domain u≠π/2+kπ. Composite g∘f(x)=1/cos(3x−2), domain x≠(2+π/2+kπ)/3. Composition sin(x²) from f square and g sin; f∘g=sin²x, generally different. For f:S→T and identity I_S,I_T, f∘I_S=f=I_T∘f (identity on correct set). Composition associative: h∘(g∘f)=(h∘g)∘f because h(g(f(x))) every x. Works arbitrary sets with compatible types.
+If f:S→T, g:U→V, T⊆U ensures (g∘f):S→V well-defined. More generally enough f(S)⊆U even if declared T not subset U. If this fails, can restrict S'={x∈S:f(x)∈U}, do **not** claim entire original domain; source p352 sec example reflects restriction.
+
+Example f:R→R,x↦3x−2, g(u)=1/cos u with domain u≠π/2+kπ. Composite g∘f(x)=1/cos(3x−2), domain x≠(2+π/2+kπ)/3. Composition sin(x²) from f square and g sin; f∘g=sin²x, generally different. For f:S→T and identity I_S,I_T, f∘I_S=f=I_T∘f (identity on correct set).
+
+Composition associative: h∘(g∘f)=(h∘g)∘f because h(g(f(x))) every x. Works arbitrary sets with compatible types.
    
-Inverse g:T→S is two identities $g∘f=I_S,\ f∘g=I_T$. If inverse exists, injective and surjective: f(x)=f(y) ⇒g values x=y; every z∈T reached by f(g(z)). Conversely if both, unique preimage defines g; then both identities. Inverse uniqueness if g,h both: g=g∘I_T=g∘(f∘h)=(g∘f)∘h=h. Example square f:(0,∞)→(0,∞) bijective, inverse positive sqrt; [0,∞) variant also bijective; on R square not injective. Exp a^x:R→(0,∞),a>0≠1, inverse log; if declare codomain R, not onto, so inverse as map R→R unavailable. Translation/rotation inverse earlier. 
+Inverse g:T→S is two identities $g∘f=I_S,\ f∘g=I_T$. If inverse exists, injective and surjective: f(x)=f(y) ⇒g values x=y; every z∈T reached by f(g(z)). Conversely if both, unique preimage defines g; then both identities.
+
+Inverse uniqueness if g,h both: g=g∘I_T=g∘(f∘h)=(g∘f)∘h=h. Example square f:(0,∞)→(0,∞) bijective, inverse positive sqrt; [0,∞) variant also bijective; on R square not injective. Exp a^x:R→(0,∞),a>0≠1, inverse log; if declare codomain R, not onto, so inverse as map R→R unavailable. Translation/rotation inverse earlier.
    
-Mixed dilation F_{a,b}(x,y)=(ax,by), a,b nonzero. Inverse (u,v)→(u/a,v/b); both directions verified. If either coefficient zero no injectivity. Another f(x,y)=(2x+y,x−3y), solve u=2x+y,v=x−3y. Multiply v by2, subtract from u: u−2v=7y (check 2x+y−(2x−6y)=7y), y=(u−2v)/7, x=(3u+v)/7. Substitute both identities. In general M=[[a,b],[c,d]], determinant D=ad−bc. If D≠0, inverse (u,v)→((du−bv)/D,(−cu+av)/D). Derive elimination by multiplication and subtraction, no matrix general theory needed. If D=0, either zero matrix or two columns dependent; nonzero kernel vector (b,−a) when first row nonzero, second dot cb−da=−D=0; if first row zero pick perpendicular to second. Then noninjective, no inverse. 
+Mixed dilation F_{a,b}(x,y)=(ax,by), a,b nonzero. Inverse (u,v)→(u/a,v/b); both directions verified. If either coefficient zero no injectivity. Another f(x,y)=(2x+y,x−3y), solve u=2x+y,v=x−3y. Multiply v by2, subtract from u: u−2v=7y (check 2x+y−(2x−6y)=7y), y=(u−2v)/7, x=(3u+v)/7.
+
+Substitute both identities. In general M=[[a,b],[c,d]], determinant D=ad−bc. If D≠0, inverse (u,v)→((du−bv)/D,(−cu+av)/D). Derive elimination by multiplication and subtraction, no matrix general theory needed. If D=0, either zero matrix or two columns dependent; nonzero kernel vector (b,−a) when first row nonzero, second dot cb−da=−D=0; if first row zero pick perpendicular to second. Then noninjective, no inverse.
    
 Cancellation h∘f=h∘g and h invertible ⇒ compose h^{-1} left, f=g. Left cancellation needs injective h; right cancellation for f∘h=g∘h needs h surjective. Inverses of composition reverse order: (f∘g)^{-1}=g^{-1}∘f^{-1}, general list reverse by cancellation adjacent. If every f_i involution f_i²=I and f_1∘...∘f_m∘f=I, compose inverse of product left ⇒f=f_m∘...∘f_1. Do not reorder arbitrary noncommuting functions.
 
@@ -59,13 +77,23 @@ Let J_n={1,…,n}. A permutation σ:J_n→J_n is injective; because n finite, n 
    
 Product στ means σ∘τ, τ done first: (στ)(i)=σ(τ(i)). Example σ=[2,3,1,4], τ=[1,4,3,2]. Compute στ=[2,4,1,3]; τσ=[4,3,1,2] different. Show every i, don't concatenate lists or multiply componentwise. Inverse σ^{-1}(j)=i iff σ(i)=j, so inverse list computed by place index i at slot σ(i). For σ=[2,4,1,3], inverse=[3,1,4,2]; composition both ways identity. Product inverse reverses order, powers from previous. 
    
-Transposition (a b) swaps a,b distinct and fixes all others. Square I, inverse itself. R1 uses bracket cycle [a,b]; to avoid ambiguity with whole-image list we use parentheses for cycles. Identity empty product of transpositions (0 factors). Every permutation can factor into transpositions via fixing labels descending: if σ(n)=k≠n, left-multiply τ_n=(n k), so τ_nσ(n)=n. If already fixed τ_n=I. This leaves remaining labels in J_{n−1} because permutation injective, now fix n−1 similarly without disturbing n. Continue to 1. Then τ_1…τ_n σ=I ⇒σ=τ_n…τ_1 (reverse inverse; each τ involution). Omit identity factors. Example σ=[4,1,3,2] J4: σ(4)=2, τ4=(4 2), product sends4→4, list[2,1,3,4]. σ'(3)=3 no action; next τ2=(2 1) sends2→2, remainder I. Hence σ=(4 2)(2 1). Nonunique: insert ττ anywhere to get same permutation with two extra factors. Does this imply parity unique? Need proof below, not assumption from these examples.
+Transposition (a b) swaps a,b distinct and fixes all others. Square I, inverse itself. R1 uses bracket cycle [a,b]; to avoid ambiguity with whole-image list we use parentheses for cycles. Identity empty product of transpositions (0 factors).
+
+Every permutation can factor into transpositions via fixing labels descending: if σ(n)=k≠n, left-multiply τ_n=(n k), so τ_nσ(n)=n. If already fixed τ_n=I. This leaves remaining labels in J_{n−1} because permutation injective, now fix n−1 similarly without disturbing n.
+
+Continue to 1. Then τ_1…τ_n σ=I ⇒σ=τ_n…τ_1 (reverse inverse; each τ involution). Omit identity factors. Example σ=[4,1,3,2] J4: σ(4)=2, τ4=(4 2), product sends4→4, list[2,1,3,4]. σ'(3)=3 no action; next τ2=(2 1) sends2→2, remainder I.
+
+Hence σ=(4 2)(2 1). Nonunique: insert ττ anywhere to get same permutation with two extra factors. Does this imply parity unique? Need proof below, not assumption from these examples.
 
 ## 5. Orbit/cycle decomposition, periods
 
 For any label i, sequence i,σ(i),σ²(i),... cannot all distinct because n finite. If σ^r(i)=σ^s(i), r<s, apply σ^{-r} ⇒σ^{s-r}(i)=i. Choose least positive k with σ^k(i)=i; first k labels distinct, otherwise subtract exponents to deduce smaller positive period. Orbit set {i,…,σ^{k−1}(i)}. Cycle (i σ(i) … σ^{k−1}(i)) maps each to next, last to first; rotating start position same cycle, reversing usually inverse not same. Fixed point length1. 
    
-Orbits either equal or disjoint: if σ^r(a)=σ^s(b), then a=σ^{s−r}(b) with inverse allowed, so every iterate of a belongs orbit b (reduce exponent modulo its period); conversely b orbit a. Hence disjoint partitions J_n. Permutation equals product of disjoint cycles (each acts identity outside support), cycles commute because supports disjoint. Order of cycles not important but order **within** cycle essential. Example σ=[3,5,1,6,2,4,7] on J7 ⇒(1 3)(2 5)(4 6)(7) three transpositions and fixed7. Period of each moved element2, fixed7 order1. Another σ=[2,3,1,5,6,4,7] ⇒(1 2 3)(4 5 6)(7), each 3-cycle order3. Whole permutation order lcm of cycle lengths including1: σ^m=I iff m divisible by each length. If lengths2 and3, order6; if identity n singletons, order1. 
+Orbits either equal or disjoint: if σ^r(a)=σ^s(b), then a=σ^{s−r}(b) with inverse allowed, so every iterate of a belongs orbit b (reduce exponent modulo its period); conversely b orbit a. Hence disjoint partitions J_n.
+
+Permutation equals product of disjoint cycles (each acts identity outside support), cycles commute because supports disjoint. Order of cycles not important but order **within** cycle essential. Example σ=[3,5,1,6,2,4,7] on J7 ⇒(1 3)(2 5)(4 6)(7) three transpositions and fixed7.
+
+Period of each moved element2, fixed7 order1. Another σ=[2,3,1,5,6,4,7] ⇒(1 2 3)(4 5 6)(7), each 3-cycle order3. Whole permutation order lcm of cycle lengths including1: σ^m=I iff m divisible by each length. If lengths2 and3, order6; if identity n singletons, order1.
    
 A k-cycle (a1 a2 … ak) can express as transpositions (a1 ak)(a1 a_{k-1})…(a1 a2); check rightmost mapping a1→a2, a_j→a_{j+1}, ak→a1. Exactly k−1 factors. Example (1 4 2 6)=(1 6)(1 2)(1 4). This creates an alternative to descending fixing algorithm; if disjoint cycles count c incl fixed, sum(k_i−1)=n−c. 
    
@@ -92,7 +120,9 @@ Alternative check via inversion count: list σ(1)…σ(n), count pairs i<j with 
    
 For n≥2, number even permutations equals odd: fix transposition τ, map E→odd by σ↦τσ (sign flips). It is bijective because inverse same τ. n=1 only identity even, n=0 empty bijection convention. 
    
-Number of permutations J_n is n!, proof: choose image of1 n options, image2 remaining n−1, ...; product n!. R1 asks inductive proof using transposition cosets: assume J_n has n!, extend each σ to fix n+1. Every permutation π of J_{n+1} has π(n+1)=k, if k≠n+1 left-multiply τ_k=(k n+1) so fixes n+1, giving unique extended σ. Thus π=τσ for k=1..n or τ=I for k=n+1. Different k yield different image of n+1; same k and different σ differ by cancellation, all distinct. Therefore |S_{n+1}|=(n+1)|S_n|=(n+1)! from base n=1. Even/odd each n!/2 for n≥2. This proof recovers actual construction, not assumption group size. 
+Number of permutations J_n is n!, proof: choose image of1 n options, image2 remaining n−1, ...; product n!. R1 asks inductive proof using transposition cosets: assume J_n has n!, extend each σ to fix n+1. Every permutation π of J_{n+1} has π(n+1)=k, if k≠n+1 left-multiply τ_k=(k n+1) so fixes n+1, giving unique extended σ.
+
+Thus π=τσ for k=1..n or τ=I for k=n+1. Different k yield different image of n+1; same k and different σ differ by cancellation, all distinct. Therefore |S_{n+1}|=(n+1)|S_n|=(n+1)! from base n=1. Even/odd each n!/2 for n≥2. This proof recovers actual construction, not assumption group size.
    
 ## 7. Latihan bertingkat
 

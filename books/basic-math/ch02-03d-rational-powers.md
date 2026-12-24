@@ -4,7 +4,9 @@
 
 Pada [Bab 2.3 A](ch02-03-exponents.md), kita melihat pangkat integer positif sebagai perkalian berulang. Pada [Bab 2.3 B](ch02-03b-integer-powers.md), kita menuntut agar hukum pangkat tetap konsisten ketika indeks menjadi nol atau negatif. Pada bagian ini kita bertanya sesuatu yang lain: jika hasil perkalian berulang diketahui, dapatkah kita menentukan bilangan yang diulang?
 
-Bayangkan sebuah kubus yang memiliki volume $216$ satuan kubik. Jika panjang sisinya $r>0$, model volumenya $r^3=216$. Kita mengetahui bahwa $6^3=216$. Tetapi pertanyaannya bukan sekadar mencari bilangan 6 secara kebetulan. Mengapa tidak ada sisi positif kedua yang juga mempunyai pangkat tiga 216? Apakah setiap bilangan positif, misalnya 17, selalu dapat dipakai sebagai volume kubus dengan panjang sisi positif? Apakah ukuran sisi untuk volume 17 harus sebuah pecahan dari dua integer?
+Bayangkan sebuah kubus yang memiliki volume $216$ satuan kubik. Jika panjang sisinya $r>0$, model volumenya $r^3=216$. Kita mengetahui bahwa $6^3=216$. Tetapi pertanyaannya bukan sekadar mencari bilangan 6 secara kebetulan.
+
+Mengapa tidak ada sisi positif kedua yang juga mempunyai pangkat tiga 216? Apakah setiap bilangan positif, misalnya 17, selalu dapat dipakai sebagai volume kubus dengan panjang sisi positif? Apakah ukuran sisi untuk volume 17 harus sebuah pecahan dari dua integer?
 
 Tiga pertanyaan ini berbeda:
 
@@ -16,7 +18,11 @@ Misalnya $x^2=49$ mempunyai dua solusi real, $7$ dan $-7$, tetapi hanya satu sol
 
 **Tujuan:** memahami akar orde $n$ sebagai bilangan yang didefinisikan melalui persamaan; membuktikan teorema produk akar dengan keunikan; mendefinisikan pangkat rasional dengan baik, membuktikan POW 1–3 dan turunannya; mengerjakan basis pecahan/desimal, pangkat bertingkat, rasionalitas/irasionalitas; dan memecahkan persamaan berpangkat integer positif/negatif dengan semua kasus tanda yang relevan.
 
-**Kredit utama:** [R1 Serge Lang, Basic Mathematics, 1971, Bab 3 §3 hlm. 70–74](../../REFERENCES.md#r1), sampai sebelum §4. Seluruh bagian termasuk latihan hlm. 74 telah dibaca ulang; hlm. 71–74 diperiksa visual untuk indeks, notasi dan kasus persamaan. Lang mengasumsikan keberadaan dan keunikan akar positif serta konsistensi hukum pangkat rasional. Kita mempertahankan asumsi keberadaan, membuktikan keunikan dari urutan dan memperlihatkan konstruksi pangkat rasional dari akar yang sudah diasumsikan. Ini pengembangan orisinal berdasarkan kontrak Lang, bukan klaim bahwa buku tersebut memberi pembuktian konstruksi yang sama. Materi R1 §2 mengenai rasionalisasi dan persamaan radikal lebih lengkap akan diteruskan pada Bab 3.3–3.4; tidak ditutup di sini.
+**Kredit utama:** [R1 Serge Lang, Basic Mathematics, 1971, Bab 3 §3 hlm. 70–74](../../REFERENCES.md#r1), sampai sebelum §4. Seluruh bagian termasuk latihan hlm. 74 telah dibaca ulang; hlm. 71–74 diperiksa visual untuk indeks, notasi dan kasus persamaan.
+
+Lang mengasumsikan keberadaan dan keunikan akar positif serta konsistensi hukum pangkat rasional. Kita mempertahankan asumsi keberadaan, membuktikan keunikan dari urutan dan memperlihatkan konstruksi pangkat rasional dari akar yang sudah diasumsikan.
+
+Ini pengembangan orisinal berdasarkan kontrak Lang, bukan klaim bahwa buku tersebut memberi pembuktian konstruksi yang sama. Materi R1 §2 mengenai rasionalisasi dan persamaan radikal lebih lengkap akan diteruskan pada Bab 3.3–3.4; tidak ditutup di sini.
 
 ### 1.1 Istilah dan asalnya
 
@@ -37,7 +43,9 @@ Kredit leksikal [H6](../../REFERENCES.md#h6), [H14](../../REFERENCES.md#h14), [H
 
 ### 2.1 Prasyarat: urutan pangkat pada bilangan positif
 
-Ingat [Bab 2.2 B](ch02-02b-order-proofs.md). Jika $0<u<v$, maka untuk setiap integer $n\ge1$, $u^n<v^n$. Mari ulang alasan sebab keunikan akan bergantung padanya. Untuk $n=1$ relasi benar dari hipotesis. Bila $u^k<v^k$ maka perkalian dengan $u>0$ mempertahankan ketaksamaan, sehingga $u^{k+1}<u v^k$. Karena $v^k>0$ dan $u<v$, $uv^k<v^{k+1}$. Dua ketaksamaan ini menghasilkan $u^{k+1}<v^{k+1}$. Dari langkah awal dan langkah berulang, hasil berlaku untuk setiap $n\ge1$. Ini adalah argumen induktif sederhana; metode induksi sistematis dibangun di 14.1.
+Ingat [Bab 2.2 B](ch02-02b-order-proofs.md). Jika $0<u<v$, maka untuk setiap integer $n\ge1$, $u^n<v^n$. Mari ulang alasan sebab keunikan akan bergantung padanya. Untuk $n=1$ relasi benar dari hipotesis. Bila $u^k<v^k$ maka perkalian dengan $u>0$ mempertahankan ketaksamaan, sehingga $u^{k+1}<u v^k$.
+
+Karena $v^k>0$ dan $u<v$, $uv^k<v^{k+1}$. Dua ketaksamaan ini menghasilkan $u^{k+1}<v^{k+1}$. Dari langkah awal dan langkah berulang, hasil berlaku untuk setiap $n\ge1$. Ini adalah argumen induktif sederhana; metode induksi sistematis dibangun di 14.1.
 
 Jika satu bilangan nol, $0^n=0$ dan $v^n>0$ untuk $v>0$. Dengan demikian pangkat integer positif juga meningkat ketat pada domain tak negatif. Tetapi tidak benar bahwa operasi kuadrat meningkat di seluruh $\mathbb R$: $-4<-2$, sedangkan $16>4$. Domain adalah bagian dari teorema.
 
@@ -217,7 +225,9 @@ Langkah pangkat negatif sah oleh POW 1 dan langkah $(b^{-1})^x=b^{-x}$ oleh POW 
 
 Rangkaian bukti sebelumnya selalu memakai $a>0$. Untuk bilangan negatif, sebagian akar real orde ganjil memang terdefinisi, tetapi tidak ada hukum POW 2 menyeluruh yang aman dipakai dengan semua eksponen rasional. Misalnya $( (-5)^2 )^{1/2}=\sqrt{25}=5$ sedangkan $(-5)^{2\cdot(1/2)}=(-5)^1=-5$. Kedua ruas terdefinisi, tetapi berbeda. Jadi memperluas POW 2 ke semua basis hanya karena beberapa contoh berhasil adalah salah.
 
-Dalam bab ini, $a^{m/n}$ dengan indeks bukan integer digunakan pada $a>0$. Untuk $a=0$ kita dapat mendefinisikan $0^q=0$ bila $q>0$ rasional; aturan nol dengan indeks negatif atau nol tetap tidak didefinisikan. Untuk radikal berbasis negatif orde ganjil, gunakan tanda akar sebagaimana §2.3. Kita tidak akan memanipulasi ekspresi $(-5)^{2/3}$ melintasi berbagai representasi indeks tanpa menentukan konvensi tambahan; akar kubik dan kuadratnya tetap dapat dihitung secara eksplisit. Saat menilai $t^n$ untuk integer $n$, domain yang sesuai dengan pangkat integer tetap berlaku.
+Dalam bab ini, $a^{m/n}$ dengan indeks bukan integer digunakan pada $a>0$. Untuk $a=0$ kita dapat mendefinisikan $0^q=0$ bila $q>0$ rasional; aturan nol dengan indeks negatif atau nol tetap tidak didefinisikan.
+
+Untuk radikal berbasis negatif orde ganjil, gunakan tanda akar sebagaimana §2.3. Kita tidak akan memanipulasi ekspresi $(-5)^{2/3}$ melintasi berbagai representasi indeks tanpa menentukan konvensi tambahan; akar kubik dan kuadratnya tetap dapat dihitung secara eksplisit. Saat menilai $t^n$ untuk integer $n$, domain yang sesuai dengan pangkat integer tetap berlaku.
 
 Kredit: R1 Bab 3 §3 hlm. 71–73, tiga kondisi POW, contoh komposisi dan basis pecahan. Pembuktian masing-masing hukum dalam bab ini merupakan perluasan dari keunikan dan pangkat integer, bersyarat pada keberadaan akar positif.
 
@@ -269,7 +279,9 @@ Kredit: R1 hlm. 73–74, seluruh keluarga latihan bentuk basis, pangkat berlapis
 
 Bilangan rasional adalah hasil bagi dua integer dengan penyebut nonnol. Integer adalah subhimpunannya ($z=z/1$), namun rasional tidak harus integer. Bilangan real yang bukan rasional disebut irasional. Dari Bab 0.3 kita tahu ada akar real yang tidak rasional. Kita ulang argumen untuk akar prima sehingga dapat menggunakannya sebagai alat bukti.
 
-Misalkan $\sqrt{p}=u/v$ untuk $p$ bilangan prima positif, $u,v$ integer positif dengan FPB 1. Maka $u^2=pv^2$. Karena $p$ prima membagi $u^2$, $p$ membagi $u$. Tulis $u=pk$ dengan $k$ integer. Substitusi memberi $p^2k^2=pv^2$, sehingga $pk^2=v^2$. Maka $p$ juga membagi $v$. Ini bertentangan dengan FPB 1, sebab pecahan semula dipilih dalam bentuk sederhana. Dengan demikian $\sqrt p$ irasional. Kita menggunakan fakta pembagian prima atas produk dari teori faktor di Bab 0.2; ia bukan klaim berdasarkan banyaknya digit kalkulator.
+Misalkan $\sqrt{p}=u/v$ untuk $p$ bilangan prima positif, $u,v$ integer positif dengan FPB 1. Maka $u^2=pv^2$. Karena $p$ prima membagi $u^2$, $p$ membagi $u$. Tulis $u=pk$ dengan $k$ integer. Substitusi memberi $p^2k^2=pv^2$, sehingga $pk^2=v^2$.
+
+Maka $p$ juga membagi $v$. Ini bertentangan dengan FPB 1, sebab pecahan semula dipilih dalam bentuk sederhana. Dengan demikian $\sqrt p$ irasional. Kita menggunakan fakta pembagian prima atas produk dari teori faktor di Bab 0.2; ia bukan klaim berdasarkan banyaknya digit kalkulator.
 
 ### 7.2 Pangkat genap dan ganjil suatu akar
 
@@ -286,7 +298,11 @@ Penting: invers dari **setiap** real nonnol adalah real; invers dari rasional no
 
 Kita dapat memperluas penalaran dengan faktorisasi prima yang unik. Misal $A>0$ integer, dengan $A=p_1^{e_1}\cdots p_j^{e_j}$ dan $e_i$ integer positif. Untuk $A=1$ produk kosong dianggap 1. Jika $r=m/n$ dalam bentuk sederhana, $n>0$, maka $A^r$ rasional tepat jika setiap $e_i m$ habis dibagi $n$ (ekuivalen, setiap $e_i$ habis dibagi $n$ karena FPB $m,n=1$). Bukti ringkas:
 
-Jika $A^r=u/v>0$ dengan $u,v$ integer positif, FPB 1, maka $(u/v)^n=A^m$. Dalam faktorisasi prima rasio tersebut, setiap indeks prima pada ruas kiri merupakan kelipatan $n$, baik indeks itu positif maupun negatif. Ruas kanan memiliki indeks $e_i m$ untuk prima-prima $A$, nol untuk prima yang lain. Keunikan faktorisasi prima integer (setelah menyingkirkan penyebut) menuntut indeks sama. Jadi $n\mid e_i m$. Karena FPB $m,n=1$, $n\mid e_i$. Sebaliknya, bila semua $n\mid e_i$, tulis $e_i=n d_i$. Maka $A=(\prod_i p_i^{d_i})^n$; akar orde $n$ adalah integer $\prod_i p_i^{d_i}$, dan pangkat integer $m$ darinya rasional. Ini bukti perlu dan cukup, berdasarkan teori bilangan yang sudah dibangun.
+Jika $A^r=u/v>0$ dengan $u,v$ integer positif, FPB 1, maka $(u/v)^n=A^m$. Dalam faktorisasi prima rasio tersebut, setiap indeks prima pada ruas kiri merupakan kelipatan $n$, baik indeks itu positif maupun negatif.
+
+Ruas kanan memiliki indeks $e_i m$ untuk prima-prima $A$, nol untuk prima yang lain. Keunikan faktorisasi prima integer (setelah menyingkirkan penyebut) menuntut indeks sama. Jadi $n\mid e_i m$. Karena FPB $m,n=1$, $n\mid e_i$.
+
+Sebaliknya, bila semua $n\mid e_i$, tulis $e_i=n d_i$. Maka $A=(\prod_i p_i^{d_i})^n$; akar orde $n$ adalah integer $\prod_i p_i^{d_i}$, dan pangkat integer $m$ darinya rasional. Ini bukti perlu dan cukup, berdasarkan teori bilangan yang sudah dibangun.
 
 Contoh $144^{1/2}=12$ karena $144=2^4 3^2$. Namun $144^{1/3}$ irasional karena 4 dan 2 bukan kelipatan 3. $72^{3/2}$ irasional karena $72=2^3 3^2$ dan indeks 3 pada 2 ganjil. Untuk $A=1$, $1^r=1$ bagi seluruh rasional $r$ tanpa perlu mengecek faktor prima.
 
@@ -350,11 +366,17 @@ Kredit: R1 Bab 3 §3 hlm. 74, seluruh tipe latihan persamaan, termasuk pangkat p
 
 Pangkat rasional menyelesaikan masalah bila indeks merupakan hasil bagi dua integer. Bagaimana jika indeks adalah $\sqrt3$? Kita telah membuktikan bahwa $\sqrt3$ tidak rasional. Maka tidak ada pasangan $m,n$ integer dengan penyebut nonnol yang menyatakannya. Definisi §4.2 tidak mencukupi untuk memberi makna $5^{\sqrt3}$.
 
-Ada ide: pilih rasional yang mendekati $\sqrt3$ (misalnya 1.7, 1.73, 1.732, dan seterusnya) lalu lihat pangkat 5 yang berasosiasi dengan nilai-nilai tersebut. Namun untuk menjadikan ide ini sebagai **definisi**, kita harus membuktikan ada nilai limit yang unik, tidak bergantung pada pendekatan yang dipilih, serta konsisten dengan hukum pangkat. Contoh digit bukan bukti keberadaan limit. Lang hlm. 73 menyatakan bahwa perluasan ke eksponen irasional yang konsisten dapat dilakukan, tetapi menunda pengembangan sistematis. Kita juga menundanya hingga fungsi eksponensial, limit, dan struktur real.
+Ada ide: pilih rasional yang mendekati $\sqrt3$ (misalnya 1.7, 1.73, 1.732, dan seterusnya) lalu lihat pangkat 5 yang berasosiasi dengan nilai-nilai tersebut. Namun untuk menjadikan ide ini sebagai **definisi**, kita harus membuktikan ada nilai limit yang unik, tidak bergantung pada pendekatan yang dipilih, serta konsisten dengan hukum pangkat.
+
+Contoh digit bukan bukti keberadaan limit. Lang hlm. 73 menyatakan bahwa perluasan ke eksponen irasional yang konsisten dapat dilakukan, tetapi menunda pengembangan sistematis. Kita juga menundanya hingga fungsi eksponensial, limit, dan struktur real.
 
 Mengapa kita menggunakan bilangan real, bukan hanya rasional? Bilangan rasional sudah memiliki aturan tambah, kali, invers nonnol, dan urutan. Namun $2$ rasional sementara persamaan $r^2=2$ tidak memiliki solusi rasional. Dalam real, kita mengakui adanya $\sqrt2$. Jadi aturan field dan urutan saja tidak cukup untuk menyimpulkan setiap akar yang intuitif harus ada.
 
-Salah satu cara lebih formal untuk membedakan real dari rasional adalah **kelengkapan**. Sebuah himpunan tak kosong yang dibatasi di atas memiliki batas atas terkecil dalam real. Ini bukan sekadar mengatakan himpunan memiliki maksimum. Sebagai contoh, bilangan real $t$ dengan $0\le t<1$ tidak memiliki anggota maksimum, sebab antara setiap $t<1$ dan 1 ada rata-rata yang lebih besar namun masih di bawah 1; tetapi 1 adalah batas atas terkecil. Untuk rasional, himpunan bilangan nonnegatif rasional yang kuadratnya kurang dari 2 dibatasi atas, dan dalam real batas atas terkecilnya adalah $\sqrt2$. Kita belum membuktikan karakterisasi tersebut dari awal; tujuannya memperlihatkan perbedaan gagasan kelengkapan dan keberadaan maksimum.
+Salah satu cara lebih formal untuk membedakan real dari rasional adalah **kelengkapan**. Sebuah himpunan tak kosong yang dibatasi di atas memiliki batas atas terkecil dalam real. Ini bukan sekadar mengatakan himpunan memiliki maksimum.
+
+Sebagai contoh, bilangan real $t$ dengan $0\le t<1$ tidak memiliki anggota maksimum, sebab antara setiap $t<1$ dan 1 ada rata-rata yang lebih besar namun masih di bawah 1; tetapi 1 adalah batas atas terkecil. Untuk rasional, himpunan bilangan nonnegatif rasional yang kuadratnya kurang dari 2 dibatasi atas, dan dalam real batas atas terkecilnya adalah $\sqrt2$.
+
+Kita belum membuktikan karakterisasi tersebut dari awal; tujuannya memperlihatkan perbedaan gagasan kelengkapan dan keberadaan maksimum.
 
 Dalam bab ini hanya keberadaan akar positif digunakan sebagai landasan yang dinyatakan terang. Keunikan, hukum produk akar, konstruksi pangkat rasional, POW 1–3 dan semua deduksi selanjutnya telah diturunkan dari landasan tersebut. Mengetahui apa yang dibuktikan dan apa yang diasumsikan adalah bagian dari kedewasaan matematis.
 
@@ -664,4 +686,6 @@ Kerjakan secara mandiri dan tulis alasan. Bila indeks berupa pecahan, periksa do
 
 **Gerbang penguasaan:** target 17/20, dengan 1, 3, 5–8, 13, 16–20 benar secara alasan. Jika kesulitan pada POW 2, mulailah dari dua kandidat positif dan pangkat integer yang sama; jangan memakai hukum yang belum dibuktikan. Jika solusi negatif hilang, ulangi tabel di §8 dan substitusi tiap kandidat. Jika irasionalitas tidak dibuktikan, ulangi alasan dari faktor prima, bukan pendekatan desimal.
 
-**Audit R1 3 §3 (hlm. 70–74).** Seluruh materi dan seluruh keluarga latihan telah dicakup bersama Bab 2.3 A–B: pangkat integer positif, operasi dan bentuk faktor $2^k3^ma^rb^s$; asumsi keberadaan akar positif, keunikan, teorema produk; POW 1–3, $a^0$, invers indeks negatif dan definisi $m/n$; akar dan pangkat pecahan bertingkat, basis integer, desimal dan rasio; klasifikasi pangkat akar genap/ganjil, termasuk kebalikan; persamaan pangkat integer positif/negatif (genap, ganjil, tanda, ruas kanan nonsempurna, pemeriksaan domain); eksponen irasional serta peran kelengkapan real dengan batas pembuktian eksplisit. Bukti konstruksi POW merupakan pengembangan dari asumsi Lang. R1 3 §2 tetap terbuka untuk pembahasan radikal dan rasionalisasi yang lebih lengkap. Berikutnya: Bab 3.1 tentang struktur polinomial, derajat, dan operasi.
+**Audit R1 3 §3 (hlm. 70–74).** Seluruh materi dan seluruh keluarga latihan telah dicakup bersama Bab 2.3 A–B: pangkat integer positif, operasi dan bentuk faktor $2^k3^ma^rb^s$; asumsi keberadaan akar positif, keunikan, teorema produk; POW 1–3, $a^0$, invers indeks negatif dan definisi $m/n$; akar dan pangkat pecahan bertingkat, basis integer, desimal dan rasio; klasifikasi pangkat akar genap/ganjil, termasuk kebalikan; persamaan pangkat integer positif/negatif (genap, ganjil, tanda, ruas kanan nonsempurna, pemeriksaan domain); eksponen irasional serta peran kelengkapan real dengan batas pembuktian eksplisit.
+
+Bukti konstruksi POW merupakan pengembangan dari asumsi Lang. R1 3 §2 tetap terbuka untuk pembahasan radikal dan rasionalisasi yang lebih lengkap. Berikutnya: Bab 3.1 tentang struktur polinomial, derajat, dan operasi.

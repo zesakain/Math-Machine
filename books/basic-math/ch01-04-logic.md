@@ -91,7 +91,9 @@ Ambil $P(x)$ sebagai kondisi $3x=7$. Kita belum menentukan apakah benar. Berikut
 
 $\forall$ dibaca "untuk setiap"; $\exists$ dibaca "ada setidaknya satu". Tanda $\neg$ menegasikan klaim. Huruf $\mathbb Z,\mathbb Q,\mathbb R$ berturut-turut menyatakan bilangan bulat, rasional, real. Real mencakup bilangan rasional dan irasional; struktur real kita perinci di Bab 2.1. Domain adalah kumpulan objek yang sedang kita izinkan, bukan angka hasil suatu operasi.
 
-**Kuantor universal** mengikat semua anggota domain; universal berarti mencakup keseluruhan (keluarga kata *universe*). **Kuantor eksistensial** memastikan keberadaan minimal satu anggota yang memenuhi syarat (keluarga kata *exist*, Latin *exsistere*). "Ada" tidak berarti "tepat satu". Untuk membuktikan keberadaan, memberi satu contoh sah cukup. Untuk menyatakan keunikan, perlu alasan bahwa tidak ada kandidat lain yang memenuhi. Misalnya $x^2=16$ mempunyai dua solusi real, $4$ dan $-4$; klaim keberadaan benar tetapi klaim tepat satu salah.
+**Kuantor universal** mengikat semua anggota domain; universal berarti mencakup keseluruhan (keluarga kata *universe*). **Kuantor eksistensial** memastikan keberadaan minimal satu anggota yang memenuhi syarat (keluarga kata *exist*, Latin *exsistere*). "Ada" tidak berarti "tepat satu".
+
+Untuk membuktikan keberadaan, memberi satu contoh sah cukup. Untuk menyatakan keunikan, perlu alasan bahwa tidak ada kandidat lain yang memenuhi. Misalnya $x^2=16$ mempunyai dua solusi real, $4$ dan $-4$; klaim keberadaan benar tetapi klaim tepat satu salah.
 
 Variabel yang sudah diikat oleh kuantor disebut **terikat**; variabel yang masih bergantung pada konteks luar disebut **bebas**. Misalkan $\exists x\in\mathbb R:\ x+y=3$. $x$ terikat, sedangkan $y$ bebas sampai dideklarasikan.
 

@@ -1,6 +1,8 @@
 # Bab 3.4 A — Persamaan akar: pembatasan domain, pengkuadratan dan model
 
-**Sumber akademik:** Ellis–Burzynski, *Elementary Algebra* (2009/PDF 2010), §9.7 hlm. 699–704 (PDF 707–712), jawaban hlm. 723–724; Serge Lang, *Basic Mathematics*, Bab 3 §2 hlm. 64–70 (latihan persamaan beberapa akar, khususnya hlm. 70). H34 (akar utama) digunakan kembali; istilah *extraneous* (H35) berasal dari Latin *extraneus*, dari luar, di sini maksudnya calon yang berada di luar himpunan solusi persamaan awal. Kredit istilah persamaan dan logika telah diberikan pada Bab 1.3–1.4. Penjelasan, soal, dan model angka berikut orisinal.
+**Sumber akademik:** Ellis–Burzynski, *Elementary Algebra* (2009/PDF 2010), §9.7 hlm. 699–704 (PDF 707–712), jawaban hlm. 723–724; Serge Lang, *Basic Mathematics*, Bab 3 §2 hlm. 64–70 (latihan persamaan beberapa akar, khususnya hlm. 70). H34 (akar utama) digunakan kembali; istilah *extraneous* (H35) berasal dari Latin *extraneus*, dari luar, di sini maksudnya calon yang berada di luar himpunan solusi persamaan awal.
+
+Kredit istilah persamaan dan logika telah diberikan pada Bab 1.3–1.4. Penjelasan, soal, dan model angka berikut orisinal.
 
 ## 1. Akar di dalam persamaan: ia adalah fungsi dengan syarat
 

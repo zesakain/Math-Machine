@@ -55,7 +55,9 @@ Ulangi dengan garis sejajar $y=1$ dan $y=3$. Refleksi pada $x=1$ mempertahankan 
 
 Eksperimen ini memberi ilustrasi. Bukti universal tetap diperlukan.
 
-Sumber R8 menerima refleksi, rotasi, translasi, sudut dan pemetaan ruas/garis sebagai postulat pada urutan pedagogis itu; R1 memakai postulat pelestarian jarak transformasi dasar lalu membuktikan ruas. Kita sudah mempunyai rumus jarak koordinat, hasil kali titik dan definisi ruas, sehingga dapat memberi pembuktian langsung dengan jelas. Ini bukan menuduh sumber salah; pilihan aksioma dan urutan deduksi berbeda. Hindari membuktikan SAS dengan rotasi memakai SAS lagi. Bila mendasari kongruensi dari isometri, pelestarian jarak rotasi dibuktikan dari koordinat dan identitas trig atau geometri lingkaran yang sudah dipilih sebagai fondasi.
+Sumber R8 menerima refleksi, rotasi, translasi, sudut dan pemetaan ruas/garis sebagai postulat pada urutan pedagogis itu; R1 memakai postulat pelestarian jarak transformasi dasar lalu membuktikan ruas. Kita sudah mempunyai rumus jarak koordinat, hasil kali titik dan definisi ruas, sehingga dapat memberi pembuktian langsung dengan jelas.
+
+Ini bukan menuduh sumber salah; pilihan aksioma dan urutan deduksi berbeda. Hindari membuktikan SAS dengan rotasi memakai SAS lagi. Bila mendasari kongruensi dari isometri, pelestarian jarak rotasi dibuktikan dari koordinat dan identitas trig atau geometri lingkaran yang sudah dipilih sebagai fondasi.
 
 ## 2. Norma dan jarak; contoh isometri dibuktikan
 
@@ -87,7 +89,9 @@ Untuk titik berbeda P,Q, definisikan P'=F(P),Q'=F(Q). Jika M∈[P,Q], teorema SE
 
 Untuk inklusi sebaliknya, pilih Y∈[P',Q']; r=d(P',Y) antara 0 dan d(P',Q')=d(P,Q). Pada [P,Q] ada tepat satu M dengan d(P,M)=r, yakni M=P+(r/d(P,Q))(Q−P). Dari inklusi pertama, F(M) berada pada [P',Q'] dan jarak r dari P'; satu-satunya titik demikian ialah Y. Jadi **F([P,Q])=[P',Q']**. Jika P=Q, keduanya singleton. Perhatikan teknik umum: kesetaraan himpunan dibuktikan dengan dua inklusi; satu inklusi saja tidak cukup.
 
-Garis melalui P,Q terdiri atas [P,Q], sinar dari P menjauhi Q, dan sinar dari Q menjauhi P. Untuk M di luar ruas dan Q di antara P,M, SEG menyatakan d(P,M)=d(P,Q)+d(Q,M); citra memenuhi Q' di antara P',M'. Dengan demikian citra berada pada sinar bersesuaian. Untuk surjektivitas pada sinar, pilih Y di sinar citra dan pilih titik M di sinar asli dengan jarak sama dari P; keunikan posisi membuat F(M)=Y. Kasus sisi P simetris. Maka F(L)=garis melalui P',Q', dan citra setiap sinar adalah sinar dengan titik sudut citra dan arah melalui citra titik dalam sinar.
+Garis melalui P,Q terdiri atas [P,Q], sinar dari P menjauhi Q, dan sinar dari Q menjauhi P. Untuk M di luar ruas dan Q di antara P,M, SEG menyatakan d(P,M)=d(P,Q)+d(Q,M); citra memenuhi Q' di antara P',M'. Dengan demikian citra berada pada sinar bersesuaian.
+
+Untuk surjektivitas pada sinar, pilih Y di sinar citra dan pilih titik M di sinar asli dengan jarak sama dari P; keunikan posisi membuat F(M)=Y. Kasus sisi P simetris. Maka F(L)=garis melalui P',Q', dan citra setiap sinar adalah sinar dengan titik sudut citra dan arah melalui citra titik dalam sinar.
 
 Bila M=P+t(Q−P) dengan real t, rasio jarak dan arah sinar/ruas memastikan F(M)=P'+t(Q'−P') untuk t apa pun. Ini bukan pernyataan semua fungsi afin; ini akibat langsung isometri dan garis. Dengan mengatur P=titik asal, F dilanjutkan pada seluruh bidang di bab berikut.
 
@@ -928,4 +932,6 @@ Sasaran 20/25, khusus bukti harus memberi alasan serta domain dan kasus batas.
 24. Pusat (1,1), radius4.
 25. F^{-1}∘G menetapkan tiga titik ⇒ identitas ⇒G=F.
 
-**Audit:** R8 §§12.1–12.3 dan R1 §§6.2–6.4 seluruh keluarga definisi, inklusi, titik-titik tetap, 3D, norma, lingkaran/cakram, komposisi, urutan, iterasi, invers, hukum pembatalan, orde, permutasi/tabel simetri n=3,4,5,6, dan hubungan refleksi–translasi telah dicakup. Sifat surjektif isometri bidang secara umum belum digunakan tanpa syarat; bab berikut membuktikannya lewat klasifikasi global. Semua soal latihan menggunakan ekspresi atau konfigurasi baru. Tabel lengkap diuji melalui komposisi permutasi independen.
+**Audit:** R8 §§12.1–12.3 dan R1 §§6.2–6.4 seluruh keluarga definisi, inklusi, titik-titik tetap, 3D, norma, lingkaran/cakram, komposisi, urutan, iterasi, invers, hukum pembatalan, orde, permutasi/tabel simetri n=3,4,5,6, dan hubungan refleksi–translasi telah dicakup.
+
+Sifat surjektif isometri bidang secara umum belum digunakan tanpa syarat; bab berikut membuktikannya lewat klasifikasi global. Semua soal latihan menggunakan ekspresi atau konfigurasi baru. Tabel lengkap diuji melalui komposisi permutasi independen.

@@ -65,7 +65,9 @@ Untuk $a,b>0$ dengan inlet waktu $a$, outlet $b$, waktu pengisian bersih
 t=\frac{ab}{b-a}\quad\text{hanya jika }b>a.
 ```
 
-Jika $b=a$ laju nol. Jika $b<a$ laju negatif. Pembatas ini berasal dari arah aliran dan domain fisik, bukan hanya dari larangan denominator nol. Untuk dua outlet dan satu inlet, jumlahkan semua laju dengan tanda. Misal inlet 8 jam dan dua outlet 24 serta 48 jam: $1/8-1/24-1/48=1/16$, jadi 16 jam. Jika inlet 6 jam dan dua outlet masing-masing 10 jam, bersih $-1/30$, tak bisa terisi. Tiga outlet juga sama: inlet 3 jam, outlet 12,15,20 jam, bersih $1/3-1/12-1/15-1/20=2/15$, waktu $15/2$ jam.
+Jika $b=a$ laju nol. Jika $b<a$ laju negatif. Pembatas ini berasal dari arah aliran dan domain fisik, bukan hanya dari larangan denominator nol. Untuk dua outlet dan satu inlet, jumlahkan semua laju dengan tanda.
+
+Misal inlet 8 jam dan dua outlet 24 serta 48 jam: $1/8-1/24-1/48=1/16$, jadi 16 jam. Jika inlet 6 jam dan dua outlet masing-masing 10 jam, bersih $-1/30$, tak bisa terisi. Tiga outlet juga sama: inlet 3 jam, outlet 12,15,20 jam, bersih $1/3-1/12-1/15-1/20=2/15$, waktu $15/2$ jam.
 
 Dua drain dari tangki penuh berbeda dengan satu inlet satu outlet: keduanya mengurangi isi; waktu kosong memakai jumlah magnitudo laju. Dua drain 9 dan 18 jam memberi 6 jam. Tiga inlet 5,10,20 jam memberi $1/5+1/10+1/20=7/20$, waktu $20/7$ jam.
 

@@ -38,25 +38,39 @@ Karena segitiga tidak degenerat, tiap sudut itu positif; karenanya keduanya lebi
 
 Jika satu sudut $37^\circ$, sudut lainnya $90-37=53^\circ$. Nilai $95^\circ$ untuk salah satu sudut bukan data sah bagi segitiga kanan.
 
-Diagonal persegi panjang sama panjang: segitiga $PQR$ dan $QPS$ masing-masing siku pada $Q$ dan $P$, berbagi kaki $PQ$ dan $QR=PS$. RT memberikan hipotenusa $PR=QS$. Ini tidak memerlukan teorema jumlah sudut umum. Untuk jajargenjang miring, diagonal tidak mesti sama. Contoh sebagai preview koordinat: $A=(0,0),B=(4,0),C=(5,2),D=(1,2)$. Diagonal pertama memiliki perpindahan horizontal 5 dan vertikal 2, kedua horizontal 3 dan vertikal 2; dengan formula jarak yang akan dibuktikan di Bab 6, panjangnya $\sqrt{29}$ dan $\sqrt{13}$. Konstruksi fisik dapat mengusulkan counterexample; bukti analitik lengkap menggunakan hasil Bab 6.
+Diagonal persegi panjang sama panjang: segitiga $PQR$ dan $QPS$ masing-masing siku pada $Q$ dan $P$, berbagi kaki $PQ$ dan $QR=PS$. RT memberikan hipotenusa $PR=QS$. Ini tidak memerlukan teorema jumlah sudut umum.
+
+Untuk jajargenjang miring, diagonal tidak mesti sama. Contoh sebagai preview koordinat: $A=(0,0),B=(4,0),C=(5,2),D=(1,2)$. Diagonal pertama memiliki perpindahan horizontal 5 dan vertikal 2, kedua horizontal 3 dan vertikal 2; dengan formula jarak yang akan dibuktikan di Bab 6, panjangnya $\sqrt{29}$ dan $\sqrt{13}$. Konstruksi fisik dapat mengusulkan counterexample; bukti analitik lengkap menggunakan hasil Bab 6.
 
 ## 3. Dua garis dan transversal
 
 ![Posisi sudut pada transversal dan segitiga](assets/triangle-transversal.svg)
 
-Nomori sudut di setiap titik potong dengan posisi kiri atas, kanan atas, kanan bawah, kiri bawah; di perpotongan atas gunakan $1,2,3,4$, di bawah $5,6,7,8$. Untuk gambar di atas, kedua garis mendatar dinyatakan sejajar. Sudut sehadap: $(1,5),(2,6),(3,7),(4,8)$. Alternat dalam: $(3,5),(4,6)$. Alternat luar: $(1,7),(2,8)$. Sepihak dalam: $(3,6),(4,5)$. Sudut bertolak belakang: $(1,3),(2,4),(5,7),(6,8)$. Tetap ingat: nama pasangan tergantung posisi, bukan angka yang kebetulan sama.
+Nomori sudut di setiap titik potong dengan posisi kiri atas, kanan atas, kanan bawah, kiri bawah; di perpotongan atas gunakan $1,2,3,4$, di bawah $5,6,7,8$. Untuk gambar di atas, kedua garis mendatar dinyatakan sejajar.
+
+Sudut sehadap: $(1,5),(2,6),(3,7),(4,8)$. Alternat dalam: $(3,5),(4,6)$. Alternat luar: $(1,7),(2,8)$. Sepihak dalam: $(3,6),(4,5)$. Sudut bertolak belakang: $(1,3),(2,4),(5,7),(6,8)$. Tetap ingat: nama pasangan tergantung posisi, bukan angka yang kebetulan sama.
 
 **Teorema.** Dua garis sejajar yang dipotong transversal mempunyai sudut sehadap sama besar dan sudut alternat dalam sama besar.
 
-Bukti. Jika transversal tegak lurus salah satu, PERP2 menjadikannya tegak lurus yang lain, semua sudut $90^\circ$. Jika tidak, pilih $Q$ pada transversal di luar pita kedua garis, dan tarik garis dari $Q$ yang tegak lurus garis pertama. PERP2 membuat garis baru tegak lurus garis kedua juga. Dua segitiga kanan yang terbentuk memiliki sudut lancip yang sama di $Q$: kedua sinar dari $Q$ menuju pita sama arah masing-masing. Sudut lancip pada perpotongan transversal dan masing-masing garis adalah pelengkap dari sudut di $Q$. Jadi kedua sudut lancip sehadap sama besar. Apabila transversal miring ke arah lain, label kiri/kanan ditukar; kesimpulan tidak berubah. Sudut tumpul sehadap juga sama karena masing-masing merupakan suplementer sudut lancip tersebut. Sudut bertolak belakang sudah dibuktikan sama; mengganti salah satu sudut sehadap dengan lawannya menghasilkan alternat dalam sama. Demikian pula alternat luar. Sepihak dalam saling suplementer, sebab satu sudutnya suplementer sudut alternat yang sama besar dengan yang lain.
+Bukti. Jika transversal tegak lurus salah satu, PERP2 menjadikannya tegak lurus yang lain, semua sudut $90^\circ$. Jika tidak, pilih $Q$ pada transversal di luar pita kedua garis, dan tarik garis dari $Q$ yang tegak lurus garis pertama. PERP2 membuat garis baru tegak lurus garis kedua juga.
+
+Dua segitiga kanan yang terbentuk memiliki sudut lancip yang sama di $Q$: kedua sinar dari $Q$ menuju pita sama arah masing-masing. Sudut lancip pada perpotongan transversal dan masing-masing garis adalah pelengkap dari sudut di $Q$.
+
+Jadi kedua sudut lancip sehadap sama besar. Apabila transversal miring ke arah lain, label kiri/kanan ditukar; kesimpulan tidak berubah. Sudut tumpul sehadap juga sama karena masing-masing merupakan suplementer sudut lancip tersebut.
+
+Sudut bertolak belakang sudah dibuktikan sama; mengganti salah satu sudut sehadap dengan lawannya menghasilkan alternat dalam sama. Demikian pula alternat luar. Sepihak dalam saling suplementer, sebab satu sudutnya suplementer sudut alternat yang sama besar dengan yang lain.
 
 Contoh: $m_2=68^\circ$. Maka $m_6=m_4=m_8=68^\circ$; $m_1=m_3=m_5=m_7=112^\circ$. Sudut 3 dan 6 berjumlah 180, bukan keduanya sama kecuali semuanya siku.
 
 ### 3.1 Arah sebaliknya
 
-Jika dua garis dipotong transversal di titik berbeda dan satu pasangan sudut sehadap tepat sama, maka keduanya sejajar. Bukti: melalui titik potong kedua buat satu-satunya garis sejajar garis pertama (PAR2). Garis baru menghasilkan sudut sehadap yang sama dengan garis pertama menurut teorema sebelumnya. Karena sudut awal di titik kedua juga sama dan posisi sinar yang dimaksud sudah ditentukan pada sisi transversal yang sama, sinar garis baru dan sinar garis kedua berimpit. Dengan keunikan garis melalui dua titik, kedua garis tersebut sama. Maka garis kedua sejajar garis pertama.
+Jika dua garis dipotong transversal di titik berbeda dan satu pasangan sudut sehadap tepat sama, maka keduanya sejajar. Bukti: melalui titik potong kedua buat satu-satunya garis sejajar garis pertama (PAR2). Garis baru menghasilkan sudut sehadap yang sama dengan garis pertama menurut teorema sebelumnya.
 
-Alternat dalam sama juga cukup, lewat sudut bertolak belakang. Sepihak dalam berjumlah $180^\circ$ juga cukup, dengan mengambil suplementer. Namun sembarang dua sudut pada dua garis berbeda yang sama bukan kriteria: posisi relatif terhadap transversal wajib terpenuhi. Lebih jauh, jangan membuat garis tegak lurus terhadap dua garis sembarang lalu menggunakannya untuk membuktikan kesamaan sudut: keberadaan garis tegak lurus bersama justru memerlukan kesejajaran yang sedang dipersoalkan.
+Karena sudut awal di titik kedua juga sama dan posisi sinar yang dimaksud sudah ditentukan pada sisi transversal yang sama, sinar garis baru dan sinar garis kedua berimpit. Dengan keunikan garis melalui dua titik, kedua garis tersebut sama. Maka garis kedua sejajar garis pertama.
+
+Alternat dalam sama juga cukup, lewat sudut bertolak belakang. Sepihak dalam berjumlah $180^\circ$ juga cukup, dengan mengambil suplementer. Namun sembarang dua sudut pada dua garis berbeda yang sama bukan kriteria: posisi relatif terhadap transversal wajib terpenuhi.
+
+Lebih jauh, jangan membuat garis tegak lurus terhadap dua garis sembarang lalu menggunakannya untuk membuktikan kesamaan sudut: keberadaan garis tegak lurus bersama justru memerlukan kesejajaran yang sedang dipersoalkan.
 
 **Konstruksi.** Untuk membuat garis melalui $P$ sejajar garis $L$: bila $P\in L$, garis itu adalah $L$ (konvensi kesejajaran inklusif R8). Bila tidak, tarik $K$ melalui $P$ dan suatu $O\in L$. Salin sudut yang dibentuk oleh $K,L$ di $O$ ke $P$, pada posisi sehadap. Tarik garis melalui $P$ dan titik baru pada sinar salinan. Teorema converse menjamin kesejajaran dalam geometri ideal. Kesalahan busur jangka merupakan isu pengukuran, bukan kontra terhadap teorema.
 
@@ -68,7 +82,9 @@ Alternat dalam sama juga cukup, lewat sudut bertolak belakang. Sepihak dalam ber
 m(\angle A)+m(\angle B)+m(\angle C)=180^\circ.
 ```
 
-Bukti. Tarik garis $XY$ melalui $B$ sejajar $AC$, letakkan $X$ di sisi kiri gambar dan $Y$ di kanan. Untuk konfigurasi pada ilustrasi, $A$ berada di bawah kiri $B$, $C$ di bawah kanan. Putar atau cerminkan seluruh gambar bila diperlukan. Karena $AB$ transversal, $\angle XBA=\angle BAC$ (alternat dalam); karena $BC$ transversal, $\angle CBY=\angle BCA$. Ketiga sektor $XBA,ABC,CBY$ mengisi sudut lurus tanpa saling tumpang tindih interior. Jumlahnya $180^\circ$. Substitusi menghasilkan klaim.
+Bukti. Tarik garis $XY$ melalui $B$ sejajar $AC$, letakkan $X$ di sisi kiri gambar dan $Y$ di kanan. Untuk konfigurasi pada ilustrasi, $A$ berada di bawah kiri $B$, $C$ di bawah kanan. Putar atau cerminkan seluruh gambar bila diperlukan.
+
+Karena $AB$ transversal, $\angle XBA=\angle BAC$ (alternat dalam); karena $BC$ transversal, $\angle CBY=\angle BCA$. Ketiga sektor $XBA,ABC,CBY$ mengisi sudut lurus tanpa saling tumpang tindih interior. Jumlahnya $180^\circ$. Substitusi menghasilkan klaim.
 
 Ini fakta deduktif dalam geometri Euclidean: pada permukaan bola lintasan lingkaran besar dapat memiliki tiga sudut siku. Jangan memperlakukan bukti paralel bidang sebagai hukum semua permukaan.
 
@@ -90,7 +106,11 @@ Pada jajargenjang, dua sudut bersebelahan saling suplementer (sepihak dalam di g
 
 ### 4.2 Jalur zigzag
 
-Misalkan dua garis mendatar sejajar. Titik $P$ di antara keduanya; sinar $PU$ menuju kanan atas membentuk sudut $28^\circ$ dari arah kanan mendatar; $PV$ menuju kanan bawah membentuk $39^\circ$ dari arah kanan mendatar. Sudut $UPV=28+39=67^\circ$. Untuk memperoleh nilai ini dari sudut di titik $U,V$ saja, gambar garis bantu melalui $P$ sejajar kedua garis semula. Pindahkan sudut via sehadap atau alternat, lalu gunakan penjumlahan. Jika kedua sinar di atas arah kanan, sudutnya selisih, bukan jumlah. Jika arah satu sinar dibalik, sektor yang diminta berubah menjadi suplementer. Tentukan sektor sebelum menghitung.
+Misalkan dua garis mendatar sejajar. Titik $P$ di antara keduanya; sinar $PU$ menuju kanan atas membentuk sudut $28^\circ$ dari arah kanan mendatar; $PV$ menuju kanan bawah membentuk $39^\circ$ dari arah kanan mendatar.
+
+Sudut $UPV=28+39=67^\circ$. Untuk memperoleh nilai ini dari sudut di titik $U,V$ saja, gambar garis bantu melalui $P$ sejajar kedua garis semula. Pindahkan sudut via sehadap atau alternat, lalu gunakan penjumlahan.
+
+Jika kedua sinar di atas arah kanan, sudutnya selisih, bukan jumlah. Jika arah satu sinar dibalik, sektor yang diminta berubah menjadi suplementer. Tentukan sektor sebelum menghitung.
 
 ### 4.3 Bisektor, tinggi, dan pasangan sudut
 
@@ -102,31 +122,51 @@ Dalam segitiga $ABC$, bisektor dalam dari $A$ dan $B$ bertemu di titik interior 
 
 Coba konstruksi tiga bisektor dengan jangka: biasanya berpotongan di satu titik. Kejadian ini menjadi dugaan yang akan dibuktikan melalui jarak ke sisi pada bab terkait; satu gambar tidak membuktikan konkruensi. 
 
-Dalam segitiga $ABC$ siku di $C$, tinggi dari $C$ pada hipotenusa $AB$ bertemu di $H$. Maka $\angle AHC=\angle CHB=90^\circ$, $\angle CAH=\angle CAB=A$, dan $\angle CBH=B$. Pada segitiga $AHC$, $\angle ACH=90-A=B$; pada $CHB$, $\angle HCB=90-B=A$. Jadi kedua segitiga kecil dan segitiga besar memiliki tiga sudut yang bersesuaian sama; panjang mungkin berbeda dan teorema kesebangunan menyusul. Titik $H$ berada di antara $A$ dan $B$: jika $H$ di luar atau berimpit ujung, segitiga besar akan memiliki sudut di $A$ atau $B$ setidaknya $90^\circ$, bertentangan dengan hasil §2.
+Dalam segitiga $ABC$ siku di $C$, tinggi dari $C$ pada hipotenusa $AB$ bertemu di $H$. Maka $\angle AHC=\angle CHB=90^\circ$, $\angle CAH=\angle CAB=A$, dan $\angle CBH=B$. Pada segitiga $AHC$, $\angle ACH=90-A=B$; pada $CHB$, $\angle HCB=90-B=A$.
+
+Jadi kedua segitiga kecil dan segitiga besar memiliki tiga sudut yang bersesuaian sama; panjang mungkin berbeda dan teorema kesebangunan menyusul. Titik $H$ berada di antara $A$ dan $B$: jika $H$ di luar atau berimpit ujung, segitiga besar akan memiliki sudut di $A$ atau $B$ setidaknya $90^\circ$, bertentangan dengan hasil §2.
 
 ### 4.4 Membandingkan sudut dari garis-garis tegak lurus
 
-Jika $L\parallel K$ dan $M\perp L$, maka $M\perp K$. Jika sinar pertama membentuk sudut lancip $x$ terhadap $M$ dan sinar kedua membentuk $y=x$ terhadap arah $M$ yang sesuai, sudut lancipnya terhadap $L,K$ adalah $90-x$ dan $90-y$, sama. Apabila dua garis $AB$ dan $XY$ tegak lurus dua garis sejajar $L_1,L_2$, masing-masing juga tegak lurus garis lainnya; teorema common perpendicular memberi $AB\parallel XY$ (dalam konvensi inklusif). Setiap transversal yang memotong keduanya memberi pasangan sudut sehadap sama besar.
+Jika $L\parallel K$ dan $M\perp L$, maka $M\perp K$. Jika sinar pertama membentuk sudut lancip $x$ terhadap $M$ dan sinar kedua membentuk $y=x$ terhadap arah $M$ yang sesuai, sudut lancipnya terhadap $L,K$ adalah $90-x$ dan $90-y$, sama.
 
-Untuk dua sinar membentuk sudut $a$ di $O$, ambil titik $P,Q$ pada masing-masing sinar dan normal bertemu di $T$ sehingga $OPTQ$ segiempat sederhana cembung. Sudut di $P,Q$ adalah 90; maka $a+\angle PTQ=180$. Ini menjelaskan mengapa sudut yang dibentuk dua normal dapat berupa suplementer, bukan selalu salinan $a$. Jika salah satu sinar normal dibalik, sudut baru menjadi $180-(180-a)=a$. Untuk konstruksi silang, perhatikan bahwa rotasi kedua arah oleh $90^\circ$ yang sama menjaga selisih arah, sedangkan rotasi dengan pilihan arah berlawanan membalik satu sinar dan menghasilkan suplementer. Ini penalaran sudut, bukan klaim posisi titik tanpa syarat.
+Apabila dua garis $AB$ dan $XY$ tegak lurus dua garis sejajar $L_1,L_2$, masing-masing juga tegak lurus garis lainnya; teorema common perpendicular memberi $AB\parallel XY$ (dalam konvensi inklusif). Setiap transversal yang memotong keduanya memberi pasangan sudut sehadap sama besar.
+
+Untuk dua sinar membentuk sudut $a$ di $O$, ambil titik $P,Q$ pada masing-masing sinar dan normal bertemu di $T$ sehingga $OPTQ$ segiempat sederhana cembung. Sudut di $P,Q$ adalah 90; maka $a+\angle PTQ=180$. Ini menjelaskan mengapa sudut yang dibentuk dua normal dapat berupa suplementer, bukan selalu salinan $a$.
+
+Jika salah satu sinar normal dibalik, sudut baru menjadi $180-(180-a)=a$. Untuk konstruksi silang, perhatikan bahwa rotasi kedua arah oleh $90^\circ$ yang sama menjaga selisih arah, sedangkan rotasi dengan pilihan arah berlawanan membalik satu sinar dan menghasilkan suplementer. Ini penalaran sudut, bukan klaim posisi titik tanpa syarat.
 
 ## 5. Sudut datang dan pantul
 
 ![Pantulan dua kali pada cermin tegak lurus](assets/reflection-corner.svg)
 
-Cermin ideal dalam bidang direpresentasikan oleh garis; normal ialah garis yang tegak lurus cermin di titik sentuh. Sudut datang $i$ diukur dari sinar yang menunjuk kembali ke asal terhadap normal pada sisi datang; sudut pantul $r$ dari sinar keluar terhadap normal yang sama. **Hukum model pantulan spekular: $i=r$.** Sudut terhadap garis cermin adalah $90-i$ dan $90-r$, sehingga sama pula. Bukan berarti sinar selalu berbalik ke asal: hanya pada datang tegak lurus ($i=0$). Sinar tepat menyinggung permukaan ($i=90$) adalah batas, bukan tumbukan pantulan yang terdefinisi seperti kasus interior.
+Cermin ideal dalam bidang direpresentasikan oleh garis; normal ialah garis yang tegak lurus cermin di titik sentuh. Sudut datang $i$ diukur dari sinar yang menunjuk kembali ke asal terhadap normal pada sisi datang; sudut pantul $r$ dari sinar keluar terhadap normal yang sama.
+
+**Hukum model pantulan spekular: $i=r$.** Sudut terhadap garis cermin adalah $90-i$ dan $90-r$, sehingga sama pula. Bukan berarti sinar selalu berbalik ke asal: hanya pada datang tegak lurus ($i=0$). Sinar tepat menyinggung permukaan ($i=90$) adalah batas, bukan tumbukan pantulan yang terdefinisi seperti kasus interior.
 
 Model analog pada bola biliar ideal tanpa putaran dan dinding datar: komponen kecepatan tegak lurus dinding berubah arah, komponen sejajar tetap. Dalam contoh ini abaikan gesekan, deformasi, kehilangan energi, putaran dan detail kontak. Hukum yang dimodelkan menjadi asumsi, bukan deduksi dari RT. Realitas harus diukur jika ingin klaim eksperimental.
 
 ### 5.1 Dua sisi siku
 
-Anggap cermin mendatar dan vertikal saling tegak lurus. Sinar menyentuh keduanya, bukan vertex bersama; lintasan berada pada bidang. Jika arah awal diwakili pasangan komponen $(u,v)$, pantulan terhadap cermin mendatar mempertahankan komponen mendatar dan membalik komponen vertikal: $(u,-v)$. Pantulan terhadap cermin vertikal berikutnya memberi $(-u,-v)$. Kedua pantulan bersama membalik arah. Penjelasan tanpa koordinat: bila lintasan antara dua sentuhan membentuk sudut lancip $\alpha$ terhadap cermin pertama, ia membentuk $90-\alpha$ terhadap cermin kedua. Hukum pantulan membuat sinar sebelum pantulan pertama dan lintasan penghubung memiliki sudut $\alpha$ terhadap cermin pertama, serta lintasan keluar membentuk $90-\alpha$ terhadap cermin kedua. Karena kedua cermin tegak lurus, garis masuk dan keluar mempunyai sudut sehadap sama terhadap penyangga cermin pertama (perhatikan sisi yang bersesuaian pada gambar). Converse transversal memberi kedua garis sejajar; arah tempuhnya berlawanan akibat kedua komponen berganti tanda. Komponen pasangan hanya representasi perpindahan pada dua sumbu tegak lurus; teori vektor formal datang nanti.
+Anggap cermin mendatar dan vertikal saling tegak lurus. Sinar menyentuh keduanya, bukan vertex bersama; lintasan berada pada bidang. Jika arah awal diwakili pasangan komponen $(u,v)$, pantulan terhadap cermin mendatar mempertahankan komponen mendatar dan membalik komponen vertikal: $(u,-v)$.
+
+Pantulan terhadap cermin vertikal berikutnya memberi $(-u,-v)$. Kedua pantulan bersama membalik arah. Penjelasan tanpa koordinat: bila lintasan antara dua sentuhan membentuk sudut lancip $\alpha$ terhadap cermin pertama, ia membentuk $90-\alpha$ terhadap cermin kedua.
+
+Hukum pantulan membuat sinar sebelum pantulan pertama dan lintasan penghubung memiliki sudut $\alpha$ terhadap cermin pertama, serta lintasan keluar membentuk $90-\alpha$ terhadap cermin kedua. Karena kedua cermin tegak lurus, garis masuk dan keluar mempunyai sudut sehadap sama terhadap penyangga cermin pertama (perhatikan sisi yang bersesuaian pada gambar).
+
+Converse transversal memberi kedua garis sejajar; arah tempuhnya berlawanan akibat kedua komponen berganti tanda. Komponen pasangan hanya representasi perpindahan pada dua sumbu tegak lurus; teori vektor formal datang nanti.
 
 Contoh arah $(-3,-2)$ menuju cermin mendatar lebih dahulu: setelah sentuhan pertama $(-3,2)$; setelah cermin vertikal $(3,2)$. Garis masuk dan keluar tidak harus berimpit. Jika satu komponen nol, lintasan ideal biasanya tidak mengenai dua cermin yang berbeda; jika sentuhan terjadi tepat pada vertex, model dua tumbukan berurutan tidak berlaku tanpa aturan tambahan.
 
 ### 5.2 Batas tiga dimensi
 
-R8 hlm. 63–64 memperluas dua pantulan ke ruang tanpa membatasi arah dengan cukup. Secara umum klaim itu salah. Ambil dua bidang cermin tegak lurus dengan normal masing-masing sumbu $x$ dan $y$. Arah $(u,v,w)$ berubah menjadi $(-u,v,w)$ lalu $(-u,-v,w)$. Bila $w=0$, hasil adalah tepat arah balik. Bila $w\ne0$ serta ada komponen melintang bukan nol, hasil bukan kelipatan arah awal: misalnya $(1,2,3)\mapsto(-1,-2,3)$, bukan $(-1,-2,-3)$. Arah sejajar garis pertemuan dua cermin adalah kasus yang tidak memberikan dua tumbukan normal. **Tiga** cermin yang saling tegak lurus, masing-masing membalik satu komponen, memberikan $(-u,-v,-w)$ setelah satu tumbukan di masing-masing. Itu geometri ideal *corner cube* atau reflektor sudut kubus; syarat ketiga tumbukan dan bidang ideal penting. Tidak membuktikan tiap sinar di setiap orientasi akan mengenai semua permukaan. Sumber menghubungkan topik dengan pengukuran jarak bulan; di sini tidak mengulang generalisasi dua pantulan yang keliru dan tidak mengajukan hasil pengukuran astronomi.
+R8 hlm. 63–64 memperluas dua pantulan ke ruang tanpa membatasi arah dengan cukup. Secara umum klaim itu salah. Ambil dua bidang cermin tegak lurus dengan normal masing-masing sumbu $x$ dan $y$. Arah $(u,v,w)$ berubah menjadi $(-u,v,w)$ lalu $(-u,-v,w)$.
+
+Bila $w=0$, hasil adalah tepat arah balik. Bila $w\ne0$ serta ada komponen melintang bukan nol, hasil bukan kelipatan arah awal: misalnya $(1,2,3)\mapsto(-1,-2,3)$, bukan $(-1,-2,-3)$. Arah sejajar garis pertemuan dua cermin adalah kasus yang tidak memberikan dua tumbukan normal.
+
+**Tiga** cermin yang saling tegak lurus, masing-masing membalik satu komponen, memberikan $(-u,-v,-w)$ setelah satu tumbukan di masing-masing. Itu geometri ideal *corner cube* atau reflektor sudut kubus; syarat ketiga tumbukan dan bidang ideal penting.
+
+Tidak membuktikan tiap sinar di setiap orientasi akan mengenai semua permukaan. Sumber menghubungkan topik dengan pengukuran jarak bulan; di sini tidak mengulang generalisasi dua pantulan yang keliru dan tidak mengajukan hasil pengukuran astronomi.
 
 ## 6. Kesalahan yang perlu dihentikan
 
@@ -627,4 +667,6 @@ Kerjakan tanpa melihat kunci. Kesalahan asumsi posisi atau konteks fisika dihitu
 
 ## 11. Gerbang penguasaan dan kredit
 
-Target: minimal 20/25 evaluasi, benar semua butir tentang prasyarat paralel dan batas model tiga dimensi. Bila belum, kembali ke §§3.1, 4 dan 5.2. Jelaskan ulang satu bukti tanpa membaca, kemudian selesaikan contoh angka baru. Pembacaan R8 §§1.6–1.7 mencakup seluruh keluarga soal dan latihan tambahan pada hlm. 54–62; ilustrasi hlm. 55–64 diperiksa. Kesesuaian pedagogis bukan reproduksi teks asli. Bukti Pythagoras, formula jarak dan kongruensi umum serta pertemuan tiga bisektor dipelajari sesuai urutan bab berikutnya; tidak diklaim dituntaskan oleh eksperimen ini.
+Target: minimal 20/25 evaluasi, benar semua butir tentang prasyarat paralel dan batas model tiga dimensi. Bila belum, kembali ke §§3.1, 4 dan 5.2. Jelaskan ulang satu bukti tanpa membaca, kemudian selesaikan contoh angka baru.
+
+Pembacaan R8 §§1.6–1.7 mencakup seluruh keluarga soal dan latihan tambahan pada hlm. 54–62; ilustrasi hlm. 55–64 diperiksa. Kesesuaian pedagogis bukan reproduksi teks asli. Bukti Pythagoras, formula jarak dan kongruensi umum serta pertemuan tiga bisektor dipelajari sesuai urutan bab berikutnya; tidak diklaim dituntaskan oleh eksperimen ini.

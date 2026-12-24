@@ -130,7 +130,9 @@ Kredit: R1 §3 hlm. 14–17, aturan distribusi dan derivasi tanda; R2 §3.6 hlm.
 
 Dalam 5 + 5 + 5 ada tiga suku. Dalam 5 · 5 · 5 ada tiga faktor. Kedua pengulangan berbeda: pertama adalah 3 · 5 = 15, kedua 5³ = 125.
 
-**Definisi.** Bila a bulat dan n bulat positif, aⁿ didefinisikan sebagai hasil kali n buah faktor a. n = 1 memberi a; eksponen 2 disebut kuadrat (square), eksponen 3 kubik (cube). Mengapa nama geometris? Persegi dengan sisi a positif memiliki a² unit persegi sebagai luas, kubus bersisi a memiliki a³ unit kubik sebagai volume apabila a diukur dalam satuan panjang. Persegi dan kubus bukan pangkat itu sendiri; model geometris memotivasi nama. Etimologi: square berakar pada Latin quadrare (membuat persegi), melalui Prancis; cube dari Latin cubus, yang berasal dari Yunani kybos (dadu/kubus). Lihat H6. Konsep luas dan volume akan diperinci dalam geometri 6.2/9.1.
+**Definisi.** Bila a bulat dan n bulat positif, aⁿ didefinisikan sebagai hasil kali n buah faktor a. n = 1 memberi a; eksponen 2 disebut kuadrat (square), eksponen 3 kubik (cube). Mengapa nama geometris? Persegi dengan sisi a positif memiliki a² unit persegi sebagai luas, kubus bersisi a memiliki a³ unit kubik sebagai volume apabila a diukur dalam satuan panjang.
+
+Persegi dan kubus bukan pangkat itu sendiri; model geometris memotivasi nama. Etimologi: square berakar pada Latin quadrare (membuat persegi), melalui Prancis; cube dari Latin cubus, yang berasal dari Yunani kybos (dadu/kubus). Lihat H6. Konsep luas dan volume akan diperinci dalam geometri 6.2/9.1.
 
 ### 3.1 Basis menentukan batas operasi
 
@@ -213,7 +215,9 @@ Cek x=1: bentuk asli 3·(-2)·3=-18, bentuk akhir 2-1-13-6=-18. Lagi-lagi cek bu
 
 ### 3.4 Perubahan yang berulang
 
-Bayangkan ada 7 kartu di meja, dan setiap ronde mekanisme menggandakan jumlah kartu menjadi tiga kali semula. Pada ronde awal (belum ada perubahan), 7. Ronde 1: 7 · 3 = 21. Ronde 2: 7 · 3 · 3 = 63. Ronde 3: 189. Untuk n ronde positif, N = 7 · 3ⁿ. Ini **model**: asumsi pengali tepat tiga tiap ronde. Dunia nyata tidak otomatis mematuhi asumsi itu. Jangan mengganti n ronde dengan n kali penambahan 3. Pada ronde 4, jumlah 567, bukan 7 + 12. Untuk n=0, kita tahu N=7 dari keadaan awal, belum perlu hukum pangkat nol.
+Bayangkan ada 7 kartu di meja, dan setiap ronde mekanisme menggandakan jumlah kartu menjadi tiga kali semula. Pada ronde awal (belum ada perubahan), 7. Ronde 1: 7 · 3 = 21. Ronde 2: 7 · 3 · 3 = 63. Ronde 3: 189.
+
+Untuk n ronde positif, N = 7 · 3ⁿ. Ini **model**: asumsi pengali tepat tiga tiap ronde. Dunia nyata tidak otomatis mematuhi asumsi itu. Jangan mengganti n ronde dengan n kali penambahan 3. Pada ronde 4, jumlah 567, bukan 7 + 12. Untuk n=0, kita tahu N=7 dari keadaan awal, belum perlu hukum pangkat nol.
 
 Kredit §3: R1 §3 hlm. 18–22 sampai sebelum §4 (ketiga hukum, identitas tingkat dua, perkalian tiga ekspresi, latihan ekspansi kubik/tingkat empat, pertumbuhan berulang); R2 §1.2 hlm. 8–10 dan §2.5 hlm. 71–79 (cakupan basis, mengembangkan produk, kontra-contoh dan urutan operasi). Semua derivasi dan angka latihan merupakan pengembangan orisinal.
 
@@ -253,7 +257,11 @@ a=dq+r,\qquad 0\le r<d.
 
 q adalah hasil bagi bulat, r sisa. Ini teorema pembagian Euclidean. Kata Euclidean merujuk Euclid; relasi pembagi dan sisa menjadi dasar algoritme Euclid. Istilah pembagian Euclidean di sini tidak mengklaim notasi modern ini ditulis persis seperti itu oleh Euclid. Untuk contoh 19 dan 4: 19=4·4+3, q=4, r=3. Mengapa tidak q=3, r=7? Karena 7 masih dapat dibuat satu kelompok 4; sisa yang sah harus lebih kecil dari d.
 
-**Alasan keberadaan.** Pada garis bilangan, tandai semua kelipatan d: …,-2d,-d,0,d,2d,…. Jarak antara kelipatan berurutan tepat d. Karena d positif, semua bilangan bulat terletak di tepat satu interval dari dq sampai sebelum d(q+1). a-dq adalah jarak bilangan bulat dalam interval itu. Ketika a negatif, aturan yang sama tetap ada: -19=4(-5)+1. Perhatikan -19 bukan 4(-4)-3 dalam konvensi sisa nonnegatif, meskipun persamaan terakhir benar. Kita sengaja menetapkan batas sisa agar representasi tunggal. Dasar keberadaan interval ini ialah bahwa kelipatan positif dan negatif berkembang tanpa batas, sifat garis bilangan bulat yang telah dibangun pada Bab 0.1.
+**Alasan keberadaan.** Pada garis bilangan, tandai semua kelipatan d: …,-2d,-d,0,d,2d,…. Jarak antara kelipatan berurutan tepat d. Karena d positif, semua bilangan bulat terletak di tepat satu interval dari dq sampai sebelum d(q+1). a-dq adalah jarak bilangan bulat dalam interval itu.
+
+Ketika a negatif, aturan yang sama tetap ada: -19=4(-5)+1. Perhatikan -19 bukan 4(-4)-3 dalam konvensi sisa nonnegatif, meskipun persamaan terakhir benar. Kita sengaja menetapkan batas sisa agar representasi tunggal.
+
+Dasar keberadaan interval ini ialah bahwa kelipatan positif dan negatif berkembang tanpa batas, sifat garis bilangan bulat yang telah dibangun pada Bab 0.1.
 
 **Alasan keunikan.** Andaikan a=dq+r=dq'+r' dengan r dan r' keduanya di antara nol dan d-1. Kurangkan:
 
@@ -373,7 +381,9 @@ Maka ax≡by (mod d). Ini bukan kebetulan pola lampu, melainkan bukti umum. Seba
 
 Kontra-contoh pembatalan: 2·1≡2·4 (mod 6) karena 2 dan 8 berselisih kelipatan 6. Tetapi 1 tidak kongruen 4 modulo 6. Hukum pembatalan biasa tidak otomatis berlaku, karena kelipatan 6 yang terbentuk dapat berasal dari faktor 2. Ini persiapan penalaran aljabar yang lebih teliti.
 
-**Bukti dengan semua kasus sisa.** Jika 3 membagi n², tunjukkan bahwa 3 membagi n. Ada tepat tiga kemungkinan sisa n modulo 3, yaitu 0,1,2. Mengkuadratkan sisa menghasilkan 0,1,4, dengan sisa modulo 3 masing-masing 0,1,1. Hanya kasus pertama dapat menghasilkan sisa 0. Jadi n≡0 (mod 3), sehingga 3 | n. Kita tidak menguji banyak angka; tiga kasus menutupi semua bilangan, termasuk bilangan negatif. Contoh ini mengembangkan jenis pembuktian yang sama untuk modulus lain, misalnya apakah 4 dapat membagi n² bila n ganjil.
+**Bukti dengan semua kasus sisa.** Jika 3 membagi n², tunjukkan bahwa 3 membagi n. Ada tepat tiga kemungkinan sisa n modulo 3, yaitu 0,1,2. Mengkuadratkan sisa menghasilkan 0,1,4, dengan sisa modulo 3 masing-masing 0,1,1.
+
+Hanya kasus pertama dapat menghasilkan sisa 0. Jadi n≡0 (mod 3), sehingga 3 | n. Kita tidak menguji banyak angka; tiga kasus menutupi semua bilangan, termasuk bilangan negatif. Contoh ini mengembangkan jenis pembuktian yang sama untuk modulus lain, misalnya apakah 4 dapat membagi n² bila n ganjil.
 
 Kredit §6.3: R1 §4, latihan terakhir hlm. 26 sebelum §5 (kongruensi, pelestarian jumlah/produk, bukti dengan sisa). Model siklus, bukti aljabar dan contoh pembatalan ditulis ulang sebagai penurunan orisinal, tidak mengulang soal sumber.
 
@@ -409,7 +419,9 @@ Jadi 420 = 2²·3·5·7. Cek 4·3·5·7=420. Pohon faktor lain dapat mulai 420=2
 
 Untuk bilangan lebih panjang, misalnya 417316, pembagian tepat oleh 2 memberi 208658, lalu 104329. Bilangan 104329=289·361=17²·19²; untuk menemukannya dengan prosedur, uji prima berurutan: 3,5,7,11,13 tidak membagi 104329, lalu 17 membagi dan quotient 6137=17·361. Setelah dua kali bagi 17, lanjutkan dengan 19 dua kali sampai 1. Jadi 417316=2²·17²·19² (cek 4·289·361=417316). Prinsip tidak berubah ketika angka membesar.
 
-Untuk 360, 360=2·180=2²·90=2³·45=2³·3·15=2³·3²·5. Diperoleh tiga faktor 2, dua faktor 3 dan satu faktor 5. Pangkat terbesar dari 2 yang membagi 360 adalah 2³=8, karena sisa quotient 45 ganjil. Pangkat terbesar dari 3 adalah 3²=9, karena quotient 40 tak terbagi 3. Untuk 1, tidak ada faktor prima yang perlu dikalikan. Dalam pembukuan dekomposisi, hasil kali tanpa faktor ditetapkan 1, identitas perkalian. Ini bukan faktorisasi prima dua atau lebih faktor; 1 bukan anggota daftar prima.
+Untuk 360, 360=2·180=2²·90=2³·45=2³·3·15=2³·3²·5. Diperoleh tiga faktor 2, dua faktor 3 dan satu faktor 5. Pangkat terbesar dari 2 yang membagi 360 adalah 2³=8, karena sisa quotient 45 ganjil. Pangkat terbesar dari 3 adalah 3²=9, karena quotient 40 tak terbagi 3.
+
+Untuk 1, tidak ada faktor prima yang perlu dikalikan. Dalam pembukuan dekomposisi, hasil kali tanpa faktor ditetapkan 1, identitas perkalian. Ini bukan faktorisasi prima dua atau lebih faktor; 1 bukan anggota daftar prima.
 
 ### 7.3 Mengapa cara memfaktorkan tidak boleh menghasilkan struktur berbeda?
 
@@ -417,7 +429,11 @@ Untuk 360, 360=2·180=2²·90=2³·45=2³·3·15=2³·3²·5. Diperoleh tiga fak
 
 Bagian keberadaan bisa kita pahami sekarang. Jika n prima, daftar terdiri dari n saja. Jika komposit, n=ab dengan 1<a<n dan 1<b<n. Lakukan hal yang sama untuk faktor komposit. Setiap cabang turun ke bilangan positif yang lebih kecil, sehingga tidak dapat berlanjut selamanya. Pada akhirnya semua ujung berupa prima.
 
-Keunikan tidak terbukti oleh contoh 420. Ia secara umum memerlukan **lema Euclid**: prima yang membagi produk dua bilangan bulat pasti membagi sedikitnya satu faktor. Lema (lemma, dari Yunani lēmma, sesuatu yang diambil sebagai premis, H6) adalah hasil pendukung untuk teorema lain. Kita memberi bukti setelah mempelajari FPB di §8.4. Bila p merupakan faktor prima dari dekomposisi pertama n, p membagi produk di dekomposisi kedua, jadi p membagi salah satu faktor prima di sana. Karena faktor itu prima pula, ia harus sama dengan p. Batalkan pasangan faktor p yang tak nol; terus ulangi. Semua faktor harus cocok, karena jika satu sisi habis sementara sisi lain masih mempunyai prima, 1 akan sama dengan produk yang lebih besar dari 1. Itulah keunikan, bersyarat pada lema yang akan dibuktikan.
+Keunikan tidak terbukti oleh contoh 420. Ia secara umum memerlukan **lema Euclid**: prima yang membagi produk dua bilangan bulat pasti membagi sedikitnya satu faktor. Lema (lemma, dari Yunani lēmma, sesuatu yang diambil sebagai premis, H6) adalah hasil pendukung untuk teorema lain.
+
+Kita memberi bukti setelah mempelajari FPB di §8.4. Bila p merupakan faktor prima dari dekomposisi pertama n, p membagi produk di dekomposisi kedua, jadi p membagi salah satu faktor prima di sana. Karena faktor itu prima pula, ia harus sama dengan p. Batalkan pasangan faktor p yang tak nol; terus ulangi.
+
+Semua faktor harus cocok, karena jika satu sisi habis sementara sisi lain masih mempunyai prima, 1 akan sama dengan produk yang lebih besar dari 1. Itulah keunikan, bersyarat pada lema yang akan dibuktikan.
 
 Kredit §7: R2 §1.3 hlm. 11–14 sebelum §1.4, definisi prima, komposit, teorema fundamental dan pembagian berulang. R2 memakai prosedur kelas untuk komposit; kita menggunakan definisi teorema umum untuk n>1, termasuk prima sebagai produk satu faktor, dan mengecualikan nol. Lihat [H7, Euclid Buku VII, Proposisi 30](../../REFERENCES.md#h7) untuk lema klasik.
 
@@ -429,7 +445,9 @@ Di sisi lain ada dua lampu, yang pertama menyala setiap 84 detik, kedua setiap 1
 
 ### 8.1 Definisi
 
-FPB (faktor persekutuan terbesar; greatest common divisor/GCD): untuk dua bilangan bulat positif a,b, cari pembagi positif bersama terbesar. KPK (kelipatan persekutuan terkecil; least common multiple/LCM): cari bilangan bulat positif paling kecil yang merupakan kelipatan a dan b. Kata persekutuan berarti milik bersama; greatest/least menyatakan ekstrem secara urutan; divisor dan multiple berasal dari divide dan multiply (H6). FPB disebut juga greatest common factor (GCF) ketika dipakai untuk faktor.
+FPB (faktor persekutuan terbesar; greatest common divisor/GCD): untuk dua bilangan bulat positif a,b, cari pembagi positif bersama terbesar. KPK (kelipatan persekutuan terkecil; least common multiple/LCM): cari bilangan bulat positif paling kecil yang merupakan kelipatan a dan b.
+
+Kata persekutuan berarti milik bersama; greatest/least menyatakan ekstrem secara urutan; divisor dan multiple berasal dari divide dan multiply (H6). FPB disebut juga greatest common factor (GCF) ketika dipakai untuk faktor.
 
 Perhatikan kata **positif** dalam KPK. Jika nol diperbolehkan sebagai kelipatan umum, nol memenuhi kedua keterbagian dan selalu lebih kecil dari semua kelipatan positif. KPK sengaja melarang nol sebagai kandidat. Kita membatasi kedua input positif pada bab ini; generalisasi dengan nol atau tanda diberikan kelak jika diperlukan.
 
@@ -483,7 +501,9 @@ Kredit: R2 §1.4 hlm. 14–18 sebelum §1.5 (kelipatan positif, metode daftar, m
 
 Algoritme adalah prosedur langkah terhingga untuk menghasilkan jawaban; istilah algorithm berhubungan dengan bentuk Latin nama al-Khwarizmi, lihat [H2](../../REFERENCES.md#h2). Algoritme ini tidak membutuhkan faktorisasi prima.
 
-Jika a=bq+r, pembagi bersama a dan b juga membagi r=a-bq menurut §5.2. Sebaliknya pembagi bersama b dan r juga membagi a=bq+r. Maka pasangan (a,b) dan (b,r) memiliki **himpunan pembagi bersama yang sama**, sehingga FPB keduanya sama. Ulangi pembagian dengan sisa sampai sisanya nol. Sisa positif menurun ketat setiap langkah, jadi prosedur berhenti. Pembagi positif terakhir adalah FPB, sebab FPB(d,0)=d untuk d positif: d membagi keduanya dan tidak ada pembagi d yang melebihi d.
+Jika a=bq+r, pembagi bersama a dan b juga membagi r=a-bq menurut §5.2. Sebaliknya pembagi bersama b dan r juga membagi a=bq+r. Maka pasangan (a,b) dan (b,r) memiliki **himpunan pembagi bersama yang sama**, sehingga FPB keduanya sama.
+
+Ulangi pembagian dengan sisa sampai sisanya nol. Sisa positif menurun ketat setiap langkah, jadi prosedur berhenti. Pembagi positif terakhir adalah FPB, sebab FPB(d,0)=d untuk d positif: d membagi keduanya dan tidak ada pembagi d yang melebihi d.
 
 Contoh: cari FPB(252,198).
 
@@ -496,9 +516,15 @@ Contoh: cari FPB(252,198).
 
 Hasil 18. Kita dapat cek 252=18·14 dan 198=18·11. Untuk bukti bahwa tidak ada yang lebih besar, jejak kesetaraan himpunan pembagi bersama tadi sudah cukup. Tidak diperlukan dugaan tentang prima.
 
-**Sisipan rigor (boleh istirahat sebelum membacanya).** Setiap sisa dapat dinyatakan sebagai kombinasi bulat dua bilangan awal. Contohnya, 18=54-36, dan 36=198-3·54. Maka 18=4·54-198. Karena 54=252-198, didapat 18=4·252-5·198. Pola aljabarnya selalu sama: sisa baru = bilangan sebelumnya dikurangi hasil kali bilangan lainnya dengan quotient bulat. Mulai dari dua bilangan awal, setiap operasi mempertahankan bentuk sa+tb dengan s,t bulat. Jadi FPB(a,b) dapat dinyatakan sebagai sa+tb (identitas Bézout, nama matematikawan Étienne Bézout; lihat H7). Tanda dan besar s,t boleh berbeda.
+**Sisipan rigor (boleh istirahat sebelum membacanya).** Setiap sisa dapat dinyatakan sebagai kombinasi bulat dua bilangan awal. Contohnya, 18=54-36, dan 36=198-3·54. Maka 18=4·54-198. Karena 54=252-198, didapat 18=4·252-5·198.
 
-Sekarang buktikan lema Euclid yang dipakai dalam §7.3. Misal p prima dan p | ab, dengan a,b positif. Jika p membagi a, kesimpulan sudah tercapai. Jika tidak, pembagi bersama positif a dan p hanya 1, sebab p prima. Maka ada bilangan bulat s,t dengan sa+tp=1. Kalikan b: sab+tpb=b. Kedua suku sisi kiri kelipatan p: yang pertama karena p|ab, yang kedua karena ada p. Maka b juga kelipatan p. Ini membuktikan lema. Dengan demikian alasan keunikan faktorisasi di §7.3 tidak lagi sekadar pernyataan yang dipinjam dari sumber. Untuk faktor negatif, ambil nilai mutlak; kasus faktor nol langsung memenuhi karena p|0.
+Pola aljabarnya selalu sama: sisa baru = bilangan sebelumnya dikurangi hasil kali bilangan lainnya dengan quotient bulat. Mulai dari dua bilangan awal, setiap operasi mempertahankan bentuk sa+tb dengan s,t bulat.
+
+Jadi FPB(a,b) dapat dinyatakan sebagai sa+tb (identitas Bézout, nama matematikawan Étienne Bézout; lihat H7). Tanda dan besar s,t boleh berbeda.
+
+Sekarang buktikan lema Euclid yang dipakai dalam §7.3. Misal p prima dan p | ab, dengan a,b positif. Jika p membagi a, kesimpulan sudah tercapai. Jika tidak, pembagi bersama positif a dan p hanya 1, sebab p prima.
+
+Maka ada bilangan bulat s,t dengan sa+tp=1. Kalikan b: sab+tpb=b. Kedua suku sisi kiri kelipatan p: yang pertama karena p|ab, yang kedua karena ada p. Maka b juga kelipatan p. Ini membuktikan lema. Dengan demikian alasan keunikan faktorisasi di §7.3 tidak lagi sekadar pernyataan yang dipinjam dari sumber. Untuk faktor negatif, ambil nilai mutlak; kasus faktor nol langsung memenuhi karena p|0.
 
 Kredit sejarah: [H7, Euclid, Elements Buku VII Proposisi 2 dan 30](../../REFERENCES.md#h7). Versi yang memakai pembagian bersisa dan kombinasi bulat adalah presentasi modern dengan derivasi sendiri.
 
@@ -674,4 +700,6 @@ Kerjakan dalam sesi lain. Jika dapat menghitung namun tidak dapat menjelaskan al
 
 Kamu telah bergerak dari operasi pada kumpulan benda ke alasan tentang struktur bilangan bulat. Bab berikutnya membangun rasional, bukan karena bilangan bulat salah, melainkan karena hasil pembagian tepat tidak selalu tersedia di sistem bulat. Di sana kita akan memperluas makna pecahan, desimal dan persen, memanfaatkan FPB/KPK, kemudian kembali ke sifat real, eksponen umum, dan aljabar.
 
-Kredit keseluruhan: [R1 Lang, Basic Mathematics, 1971, Bab 1 §3–4, hlm. 14–26 pada batas heading](../../REFERENCES.md#r1); [R2 Ellis–Burzynski, Elementary Algebra, koleksi revisi 2009, PDF 2010, §1.2–1.4 hlm. 7–18, §2.5 hlm. 71–79 dan §3.6 hlm. 144–152](../../REFERENCES.md#r2); [H2, H6 dan H7](../../REFERENCES.md). Seluruh latihan, penurunan, skenario dan tabel naskah ini disusun orisinal; bagian R2 2.5 dan 3.6 dikembangkan lebih lanjut di 0.3/2.1/2.3, tidak dinyatakan lengkap pada tahap ini.
+Kredit keseluruhan: [R1 Lang, Basic Mathematics, 1971, Bab 1 §3–4, hlm. 14–26 pada batas heading](../../REFERENCES.md#r1); [R2 Ellis–Burzynski, Elementary Algebra, koleksi revisi 2009, PDF 2010, §1.2–1.4 hlm. 7–18, §2.5 hlm. 71–79 dan §3.6 hlm. 144–152](../../REFERENCES.md#r2); [H2, H6 dan H7](../../REFERENCES.md).
+
+Seluruh latihan, penurunan, skenario dan tabel naskah ini disusun orisinal; bagian R2 2.5 dan 3.6 dikembangkan lebih lanjut di 0.3/2.1/2.3, tidak dinyatakan lengkap pada tahap ini.

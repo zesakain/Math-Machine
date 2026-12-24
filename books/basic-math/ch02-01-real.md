@@ -167,7 +167,9 @@ Secara geometris, $a>b$ berarti posisi $a$ lebih ke kanan daripada $b$. Tanda $>
 
 Jika $a>b$, maka selisih tetap positif, jadi $a+k>b+k$. Arah terbalik juga berlaku karena dapat menambahkan $-k$. Ini menerangkan mengapa translasi pada garis menggeser dua titik tanpa mengubah urutan. Mengalikan pertidaksamaan dengan bilangan negatif perlu mengubah arah; kita buktikan dan praktikkan secara lengkap di Bab 2.2 setelah aturan tanda operasi ditata.
 
-**Mengapa 1 positif?** Kita menerima $1\ne0$, identitas perkalian dan aturan $(-a)(-b)=ab$ yang diturunkan dari distribusi di Bab 1.2. Jika 1 bukan positif, dasar kepositifan kedua memaksa $-1$ positif. Dengan dasar pertama, hasil kali $(-1)(-1)=1$ harus positif. Ini bertentangan dengan anggapan 1 tidak positif. Maka 1 positif. Karena jumlah dua positif tetap positif, $1+1=2$, $2+1=3$, dan seterusnya positif. Kita menunjukkan hubungan antara bilangan asli yang sudah dikenal dan aturan kepositifan baru.
+**Mengapa 1 positif?** Kita menerima $1\ne0$, identitas perkalian dan aturan $(-a)(-b)=ab$ yang diturunkan dari distribusi di Bab 1.2. Jika 1 bukan positif, dasar kepositifan kedua memaksa $-1$ positif. Dengan dasar pertama, hasil kali $(-1)(-1)=1$ harus positif.
+
+Ini bertentangan dengan anggapan 1 tidak positif. Maka 1 positif. Karena jumlah dua positif tetap positif, $1+1=2$, $2+1=3$, dan seterusnya positif. Kita menunjukkan hubungan antara bilangan asli yang sudah dikenal dan aturan kepositifan baru.
 
 **Tanda kuadrat.** Untuk $a\ne0$, jika $a>0$ maka $aa>0$. Jika $a<0$, maka $-a>0$ dan $(-a)^2=a^2>0$. Tetapi $0^2=0$. Jadi klaim yang benar ialah $a^2\ge0$ untuk seluruh real, dan $a^2>0$ jika dan hanya jika $a\ne0$. Pada latihan historis R1 hlm. 68 kalimat "positive" yang mencakup semua real membutuhkan pengecualian nol agar tepat menurut definisi kepositifannya sendiri. Kita tidak mengulangi kasus batas yang salah. Ini contoh membaca sumber secara kritis (Bab 1.4).
 

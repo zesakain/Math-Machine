@@ -4,11 +4,15 @@
 
 ## 1. Apa, mengapa, dan bagaimana suatu bukti?
 
-*Proof* terkait Latin *probare*, menguji atau membuktikan; *teorema* dari Yunani *theōrēma*, sesuatu yang dipandang atau dipertimbangkan; *aksioma* dari *axiōma*, sesuatu yang dinilai layak diterima; *postulat* dari Latin *postulare*, meminta. Dalam model yang ditetapkan, aksioma atau postulat adalah landasan yang diterima, sedangkan teorema adalah pernyataan yang dideduksi dari landasan dan hasil sebelumnya. *Deduksi* dari *deducere*, membawa turun atau menurunkan. Definisi menetapkan arti istilah; ia tidak otomatis menyatakan keberadaan objek.
+*Proof* terkait Latin *probare*, menguji atau membuktikan; *teorema* dari Yunani *theōrēma*, sesuatu yang dipandang atau dipertimbangkan; *aksioma* dari *axiōma*, sesuatu yang dinilai layak diterima; *postulat* dari Latin *postulare*, meminta.
+
+Dalam model yang ditetapkan, aksioma atau postulat adalah landasan yang diterima, sedangkan teorema adalah pernyataan yang dideduksi dari landasan dan hasil sebelumnya. *Deduksi* dari *deducere*, membawa turun atau menurunkan. Definisi menetapkan arti istilah; ia tidak otomatis menyatakan keberadaan objek.
 
 Suatu bukti untuk S adalah rangkaian pernyataan yang masing-masing merupakan asumsi yang diizinkan, definisi atau hasil yang sudah diketahui, atau konsekuensi logis dari langkah sebelumnya; pernyataan terakhir ialah S. Hipotesis menyebut kondisi yang diberikan; konklusi menyebut target yang harus diikuti. Jangan memakai target sebagai alasan membuktikan target. 
 
-Kita tidak membuktikan semua hal dari nol karena argumen memerlukan dasar. Kita tidak mempostulatkan setiap hasil karena itu menyembunyikan hubungan penting dan membuat teori kurang informatif. Pilihan landasan bergantung pada model dan tujuan. Di sini LIN, PAR, sifat jarak dan sifat operasi aljabar menjadi dasar; hasil sudut bertolak belakang dapat diturunkan dari penjumlahan sudut. Pada tahap lanjut sebagian fakta dasar dapat dijelaskan dari struktur lain. Geometri lain dapat memakai aksioma berbeda.
+Kita tidak membuktikan semua hal dari nol karena argumen memerlukan dasar. Kita tidak mempostulatkan setiap hasil karena itu menyembunyikan hubungan penting dan membuat teori kurang informatif. Pilihan landasan bergantung pada model dan tujuan. Di sini LIN, PAR, sifat jarak dan sifat operasi aljabar menjadi dasar; hasil sudut bertolak belakang dapat diturunkan dari penjumlahan sudut.
+
+Pada tahap lanjut sebagian fakta dasar dapat dijelaskan dari struktur lain. Geometri lain dapat memakai aksioma berbeda.
 
 Secara epistemologis, gambar dan pengukuran memiliki dua keterbatasan: ketepatan terbatas (alat/garis fisik tidak ideal) dan jumlah kasus terbatas (sejuta gambar pun tidak mencakup semua konfigurasi real). Bukti perlu alasan universal bagi semua konfigurasi yang memenuhi hipotesis. Eksperimen dapat menyarankan proposisi yang benar atau menemukan kontra-contoh, tapi tidak membuktikan kuantifikasi universal dengan sejumlah contoh saja. 
 
@@ -54,7 +58,9 @@ Tiga garis melalui O menghasilkan enam sinar; pilih urutan CCW A,B,C,D,E,F denga
 
 Jika garis OB–OE membagi sudut kecil AOC, $m(AOB)=m(BOC)$. Sudut berhadapan dengan kedua bagian itu ialah DOE dan EOF, sehingga ukuran keduanya sama. Sinar OE membagi sudut berhadapan DOF. Membuktikan bisektor sudut berhadapan menggunakan teorema vertikal, bukan gambar bahwa kedua sinar "terlihat tepat".
 
-Jika satu garis potong melalui dua garis lain, dua pasang lokal yang suplementer tidak memerlukan bahwa dua garis yang dipotong paralel. Misalkan pada titik potong U, sudut a,b bertetangga linear. Pada titik V, sudut c,d juga linear. Jika $m(b)=m(c)$, maka $m(a)=180-m(b)=180-m(c)=m(d)$. Jika $m(a)+m(c)=180$, dari $m(a)+m(b)=180$ didapat $m(b)=m(c)$; setiap pasangan vertikal dari b,c juga sama. Ini bentuk logis penalaran pada garis potong. Hubungan paralel dengan sudut potong dibuktikan/dinyatakan kemudian; jangan menyimpulkan semuanya dari kemiripan gambar.
+Jika satu garis potong melalui dua garis lain, dua pasang lokal yang suplementer tidak memerlukan bahwa dua garis yang dipotong paralel. Misalkan pada titik potong U, sudut a,b bertetangga linear. Pada titik V, sudut c,d juga linear.
+
+Jika $m(b)=m(c)$, maka $m(a)=180-m(b)=180-m(c)=m(d)$. Jika $m(a)+m(c)=180$, dari $m(a)+m(b)=180$ didapat $m(b)=m(c)$; setiap pasangan vertikal dari b,c juga sama. Ini bentuk logis penalaran pada garis potong. Hubungan paralel dengan sudut potong dibuktikan/dinyatakan kemudian; jangan menyimpulkan semuanya dari kemiripan gambar.
 
 ## 5. Bukti jarak, cakram, dan dua sudut luar
 
@@ -66,17 +72,23 @@ Sekarang segitiga ABC dengan alas BC diperpanjang melewati B dan C. Misalkan uku
 
 ## 6. Tegak lurus dan aksioma yang membuatnya dapat digunakan
 
-Dua garis tegak lurus jika berpotongan dan salah satu sudut antar-sinarnya siku-siku. Dengan teorema sudut berhadapan dan pasangan linear, ketiga sudut lain juga $90^\circ$. Kita tulis $K\perp L$. Pada gambar, simbol siku-siku kecil berbentuk sudut persegi dipakai sebagai pengganti busur; simbol ini menyatakan hipotesis atau hasil yang kita ketahui, bukan dibuat hanya karena gambar terlihat tegak. Ruas atau sinar nondegenerat tegak lurus jika garis penyangganya tegak lurus; keduanya tidak harus bersentuhan sebagai ruas.
+Dua garis tegak lurus jika berpotongan dan salah satu sudut antar-sinarnya siku-siku. Dengan teorema sudut berhadapan dan pasangan linear, ketiga sudut lain juga $90^\circ$. Kita tulis $K\perp L$. Pada gambar, simbol siku-siku kecil berbentuk sudut persegi dipakai sebagai pengganti busur; simbol ini menyatakan hipotesis atau hasil yang kita ketahui, bukan dibuat hanya karena gambar terlihat tegak.
+
+Ruas atau sinar nondegenerat tegak lurus jika garis penyangganya tegak lurus; keduanya tidak harus bersentuhan sebagai ruas.
 
 **PERP 1:** Untuk garis L dan titik P sembarang (pada atau di luar L), ada tepat satu garis melalui P dan tegak lurus pada L. Bandingkan PAR 2: untuk setiap P, tepat satu garis melalui P paralel dengan L. Jika P berada pada L, garis paralel itu L sendiri (konvensi inklusif), sedangkan garis tegak lurus berbeda dari L.
 
 **PERP 2:** Jika L dan M paralel dan K tegak lurus L, maka K tegak lurus M. Kita memakai aksioma ini dalam bidang Euclidean. 
 
-**Teorema 1-2 (bukti tak langsung):** Dua garis g,h yang keduanya tegak lurus pada K mesti paralel. Andaikan keduanya tidak paralel. Dari PAR 1, keduanya berpotongan di suatu titik P. Maka ada dua garis berbeda melalui P yang keduanya tegak lurus K, bertentangan dengan keunikan PERP 1. Jadi asumsi tidak paralel mustahil; keduanya paralel. Bila g,h bertemu K di titik yang sama, PERP 1 langsung memaksa g=h. *Kontradiksi* dari Latin *contradicere*, mengatakan lawan; bukti tak langsung mengasumsikan negasi konklusi sementara, lalu menunjukkan akibat yang mustahil berdasar premis. Tidak cukup bahwa akibatnya tidak disukai.
+**Teorema 1-2 (bukti tak langsung):** Dua garis g,h yang keduanya tegak lurus pada K mesti paralel. Andaikan keduanya tidak paralel. Dari PAR 1, keduanya berpotongan di suatu titik P. Maka ada dua garis berbeda melalui P yang keduanya tegak lurus K, bertentangan dengan keunikan PERP 1.
+
+Jadi asumsi tidak paralel mustahil; keduanya paralel. Bila g,h bertemu K di titik yang sama, PERP 1 langsung memaksa g=h. *Kontradiksi* dari Latin *contradicere*, mengatakan lawan; bukti tak langsung mengasumsikan negasi konklusi sementara, lalu menunjukkan akibat yang mustahil berdasar premis. Tidak cukup bahwa akibatnya tidak disukai.
 
 ### PAR 3 sebagai konsekuensi
 
-Pada awal Bab 5.1 kita memperlakukan PAR 3 (transitivitas kesejajaran) sebagai fakta dasar. Sekarang buktikan dari PAR 1 dan PAR 2. Jika $L_1\parallel L_2$, $L_2\parallel L_3$, tetapi $L_1$ tidak paralel $L_3$, PAR 1 memberi titik P perpotongan. $L_1,L_3$ adalah dua garis berbeda melalui P yang keduanya paralel dengan $L_2$; ini melanggar PAR 2. Jadi $L_1\parallel L_3$. Dalam pengembangan yang ekonomis, PAR 3 dapat diperlakukan sebagai teorema. Ini menunjukkan pilihan antara postulat dan teorema tidak sewenang-wenang setelah dasar dipilih: jika konsekuensi dapat dibuktikan dari asumsi lain, kita tidak perlu menambahnya sebagai asumsi independen.
+Pada awal Bab 5.1 kita memperlakukan PAR 3 (transitivitas kesejajaran) sebagai fakta dasar. Sekarang buktikan dari PAR 1 dan PAR 2. Jika $L_1\parallel L_2$, $L_2\parallel L_3$, tetapi $L_1$ tidak paralel $L_3$, PAR 1 memberi titik P perpotongan. $L_1,L_3$ adalah dua garis berbeda melalui P yang keduanya paralel dengan $L_2$; ini melanggar PAR 2.
+
+Jadi $L_1\parallel L_3$. Dalam pengembangan yang ekonomis, PAR 3 dapat diperlakukan sebagai teorema. Ini menunjukkan pilihan antara postulat dan teorema tidak sewenang-wenang setelah dasar dipilih: jika konsekuensi dapat dibuktikan dari asumsi lain, kita tidak perlu menambahnya sebagai asumsi independen.
 
 ## 7. Jarak titik ke garis, jarak antar garis, segiempat dan persegi panjang
 
@@ -92,7 +104,9 @@ Untuk P dan garis L, gunakan PERP 1 memilih garis tegak lurus unik K melalui P. 
 
 **Sifat 2:** Panjang sisi berhadapannya sama. Karena AB dan CD paralel, ruas AD dan BC keduanya tegak lurus AB dan menghubungkan dua garis tersebut. PD memberi $d(A,D)=d(B,C)$. Karena AD dan BC paralel, AB dan DC merupakan ruas tegak lurus yang menghubungkan keduanya; PD memberi $d(A,B)=d(D,C)$. 
 
-Kebalikannya yang berguna: paralelogram ABCD dengan satu sudut siku-siku adalah persegi panjang. Jika $AB\perp AD$, karena $AD\parallel BC$, PERP 2 memberi $AB\perp BC$; karena $AB\parallel CD$, dari $BC\perp AB$ dan PERP 2 didapat $BC\perp CD$; dari $AD\perp AB$ dan paralel AB–CD, didapat $AD\perp CD$. Semua sudut siku-siku. Maka definisi alternatif ini ekuivalen. Jangan memperluas kesamaan panjang sisi berhadapan untuk paralelogram umum hanya lewat PD (sisi miring bukan jarak tegak lurus); pembuktian memakai fakta kongruensi menyusul.
+Kebalikannya yang berguna: paralelogram ABCD dengan satu sudut siku-siku adalah persegi panjang. Jika $AB\perp AD$, karena $AD\parallel BC$, PERP 2 memberi $AB\perp BC$; karena $AB\parallel CD$, dari $BC\perp AB$ dan PERP 2 didapat $BC\perp CD$; dari $AD\perp AB$ dan paralel AB–CD, didapat $AD\perp CD$.
+
+Semua sudut siku-siku. Maka definisi alternatif ini ekuivalen. Jangan memperluas kesamaan panjang sisi berhadapan untuk paralelogram umum hanya lewat PD (sisi miring bukan jarak tegak lurus); pembuktian memakai fakta kongruensi menyusul.
 
 ## 8. Sudut dalam konfigurasi tegak lurus
 
@@ -106,15 +120,25 @@ Contoh numerik: sumbu horizontal dan vertikal berpotongan di O. Sinar OE di arah
 - Sudut b bertetangga dengan a dan c di sekitar O (interior disjoint).
 - Dari $a+d=90^\circ$ diperoleh $c=90-d=a$, lalu sudut antara OR dan OT melalui ON adalah $b+c=90-a+a=90^\circ$, jadi garis penyangga OR dan OT tegak lurus. Jika data hanya $a+d=90^\circ$ tanpa susunan sinar, kesimpulan tidak otomatis.
 
-Segiempat dengan siku-siku pada dua vertex B,C: jika sudut dalam tambahan x,y masing-masing membagi sudut siku dengan cara yang sama dan $m(x)=m(y)$, bagian komplemen sama. Jika sinar luar merupakan perpanjangan sisi yang membuat pasangan linear, sudut luar juga sama setelah mengurangkan dari 180°. Contoh eksplisit: $m(PBQ)=m(PCQ)=90^\circ$, sinar BT dalam PBQ dan CU dalam PCQ, $m(PBT)=m(PCU)$. Maka $m(TBQ)=m(UCQ)$; bila BA berlawanan BT dan CD berlawanan CU, $m(ABQ)=m(DCQ)$. Semua penjumlahan didasarkan pada urutan dan sinar bersama, bukan sudut pada segiempat secara kebetulan berukuran sama.
+Segiempat dengan siku-siku pada dua vertex B,C: jika sudut dalam tambahan x,y masing-masing membagi sudut siku dengan cara yang sama dan $m(x)=m(y)$, bagian komplemen sama. Jika sinar luar merupakan perpanjangan sisi yang membuat pasangan linear, sudut luar juga sama setelah mengurangkan dari 180°.
+
+Contoh eksplisit: $m(PBQ)=m(PCQ)=90^\circ$, sinar BT dalam PBQ dan CU dalam PCQ, $m(PBT)=m(PCU)$. Maka $m(TBQ)=m(UCQ)$; bila BA berlawanan BT dan CD berlawanan CU, $m(ABQ)=m(DCQ)$. Semua penjumlahan didasarkan pada urutan dan sinar bersama, bukan sudut pada segiempat secara kebetulan berukuran sama.
 
 ## 9. Konstruksi tegak lurus dan segitiga siku-siku
 
-Diberikan garis L dan titik P pada L. Pilih radius r>0, buat dua titik M,Q di kedua sisi P pada L, sama jauh dari P. Dengan radius lebih besar dari r, gambar dua busur berpusat M dan Q. Pilih titik perpotongan T pada salah satu sisi L. Tarik garis PT. Karena $PM=PQ$, $TM=TQ$, dan PT sisi bersama, dua segitiga MPT dan QPT mempunyai tiga sisi bersesuaian sama. SSS yang akan dibuktikan di Bab 7 menjamin kedua sudut di P sama; keduanya bersama-sama membentuk lurus, maka masing-masing 90°. Prosedur sama dengan membelah sudut lurus. SSS dipakai sebagai hasil yang dinyatakan sumber untuk konstruksi dan akan dibuktikan kemudian, bukan diklaim telah dibuktikan di sini.
+Diberikan garis L dan titik P pada L. Pilih radius r>0, buat dua titik M,Q di kedua sisi P pada L, sama jauh dari P. Dengan radius lebih besar dari r, gambar dua busur berpusat M dan Q. Pilih titik perpotongan T pada salah satu sisi L.
 
-Untuk membuat segitiga siku-siku dengan kaki 5 dan 9 cm, buat ruas dasar PB sepanjang 5 cm. Di P, konstruksi garis tegak lurus ke PB. Pilih A sepanjang 9 cm dari P pada garis itu. Hubungkan A dan B. Vertex P siku-siku. *Kaki* (leg) ialah sisi yang membentuk sudut siku-siku, sedangkan *hipotenusa* dari Yunani *hypoteinousa* (yang membentang di bawah) adalah sisi di depan sudut siku-siku. Ukur sudut lancip dengan busur derajat. Ulangi kaki 3 dan 7 serta 6 dan 10. Prediksi jumlah kedua sudut lancip 90°. Jangan mengklaim dari tiga pengukuran saja; dasar penguat adalah teorema jumlah sudut segitiga di §1.6.
+Tarik garis PT. Karena $PM=PQ$, $TM=TQ$, dan PT sisi bersama, dua segitiga MPT dan QPT mempunyai tiga sisi bersesuaian sama. SSS yang akan dibuktikan di Bab 7 menjamin kedua sudut di P sama; keduanya bersama-sama membentuk lurus, maka masing-masing 90°.
 
-Buat dua salinan segitiga siku-siku kaki 5 dan 9. Potong dari kertas dan coba tumpangkan kaki yang bersesuaian. Dapatkah bentuk berbeda dengan kaki yang sama? Eksperimen menyarankan aksioma RT (dua segitiga siku-siku berkaki bersesuaian sama panjang memiliki ukuran sudut, hipotenusa dan luas sama), yang formal pada §1.6. Putar salah satu potongan 180° sehingga hipotenusa kedua menumpuk; dua segitiga menutup persegi panjang. Ini intuisi area segitiga siku-siku. Bukti formal menggunakan RT dan sifat persegi panjang berikutnya.
+Prosedur sama dengan membelah sudut lurus. SSS dipakai sebagai hasil yang dinyatakan sumber untuk konstruksi dan akan dibuktikan kemudian, bukan diklaim telah dibuktikan di sini.
+
+Untuk membuat segitiga siku-siku dengan kaki 5 dan 9 cm, buat ruas dasar PB sepanjang 5 cm. Di P, konstruksi garis tegak lurus ke PB. Pilih A sepanjang 9 cm dari P pada garis itu. Hubungkan A dan B. Vertex P siku-siku. *Kaki* (leg) ialah sisi yang membentuk sudut siku-siku, sedangkan *hipotenusa* dari Yunani *hypoteinousa* (yang membentang di bawah) adalah sisi di depan sudut siku-siku.
+
+Ukur sudut lancip dengan busur derajat. Ulangi kaki 3 dan 7 serta 6 dan 10. Prediksi jumlah kedua sudut lancip 90°. Jangan mengklaim dari tiga pengukuran saja; dasar penguat adalah teorema jumlah sudut segitiga di §1.6.
+
+Buat dua salinan segitiga siku-siku kaki 5 dan 9. Potong dari kertas dan coba tumpangkan kaki yang bersesuaian. Dapatkah bentuk berbeda dengan kaki yang sama? Eksperimen menyarankan aksioma RT (dua segitiga siku-siku berkaki bersesuaian sama panjang memiliki ukuran sudut, hipotenusa dan luas sama), yang formal pada §1.6.
+
+Putar salah satu potongan 180° sehingga hipotenusa kedua menumpuk; dua segitiga menutup persegi panjang. Ini intuisi area segitiga siku-siku. Bukti formal menggunakan RT dan sifat persegi panjang berikutnya.
 
 Untuk segitiga umum, potong tiga sudut kecil dari salinan kertas dan susun ketiganya dengan vertex bersama dan sisi-sisi bertetangga. Dugaan: membentuk sudut lurus. Uji konfigurasi lancip, tumpul dan siku. Pengamatan tidak membuktikan jumlah 180°; nanti deduksi akan memanfaatkan sifat paralel/perp dan RT sesuai konstruksi R8.
 

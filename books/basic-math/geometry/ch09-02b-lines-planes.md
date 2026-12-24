@@ -49,7 +49,9 @@ ta-sc=q_x-p_x,\quad tb-sd=q_y-p_y
 
 dengan A=(a,b),B=(c,d); koefisien matriks determinan $bc-ad$. Jika A dan B tidak sejajar, ad−bc≠0, sistem punya solusi unik (Bab 4.5 tentang eliminasi); jadi perpotongan exactly one in bidang. Jika determinan nol: either none or sama garis; uji apakah Q−P kelipatan A. Bukti korespondensi: setiap solusi parameter menghasilkan titik bersama; setiap titik bersama punya parameter di masing-masing garis. 
      
-Contoh L₁=(0,2)+t(2,1), L₂=(5,0)+s(−1,2). Persamaan 2t+s=5, t−2s=−2. Dari s=5−2t, substitusi t−10+4t=−2, 5t=8 sehingga t=8/5, s=9/5. Titik (16/5,18/5) pada kedua garis. Untuk model dua partikel yang mulai pada t=s=0 dan velocity A,B, perpotongan path belum menjamin encounter: perlu t=s≥0 (dan unit waktu sama), sementara contoh ini t≠s. Jika parameter salah satu negatif, perpotongan berada pada extension sebelum waktu awal. Gunakan istilah "potensial perpotongan lintasan", bukan collision pasti; soal sumber 7–10 diadaptasi menjadi particle geometry abstrak.
+Contoh L₁=(0,2)+t(2,1), L₂=(5,0)+s(−1,2). Persamaan 2t+s=5, t−2s=−2. Dari s=5−2t, substitusi t−10+4t=−2, 5t=8 sehingga t=8/5, s=9/5. Titik (16/5,18/5) pada kedua garis. Untuk model dua partikel yang mulai pada t=s=0 dan velocity A,B, perpotongan path belum menjamin encounter: perlu t=s≥0 (dan unit waktu sama), sementara contoh ini t≠s.
+
+Jika parameter salah satu negatif, perpotongan berada pada extension sebelum waktu awal. Gunakan istilah "potensial perpotongan lintasan", bukan collision pasti; soal sumber 7–10 diadaptasi menjadi particle geometry abstrak.
 
 ## 3. Garis dan circle
 
@@ -163,7 +165,9 @@ Both arah vectors tegak lurus N and independent (first coordinate identifies u, 
      
 Contoh P=(−2,1,4), N=(3,−1,2), K=−6−1+8=1, persamaan 3x−y+2z=1. Test P:1. Another solution (0,−1,0), and (1,2,0). 
      
-Two planes (tak nol normals) tegak lurus jika dan hanya jika normals dot0 (sudut dihedral as sudut between normals up to supplement). Contoh N=(2,3,1), M=(1,−2,4), dot2−6+4=0, hence planes tegak lurus regardless constants. To see geometry, pick arah perpotongan $D\ne0$ both tegak lurus normals (when normals not sejajar); in a bidang normal to D, normals N,M lie in that bidang and garis-garis representing cross sections tegak lurus those normals. Sudut cross sections equals normal sudut. In the tegak lurus case both 90. Keberadaan of D follows from solving two homogeneous persamaan in three komponen with independent rows (or hasil kali silang in later vector theory), no hasil kali silang rumus required here. If normals sejajar, planes sejajar or coincide (test constants). 
+Two planes (tak nol normals) tegak lurus jika dan hanya jika normals dot0 (sudut dihedral as sudut between normals up to supplement). Contoh N=(2,3,1), M=(1,−2,4), dot2−6+4=0, hence planes tegak lurus regardless constants. To see geometry, pick arah perpotongan $D\ne0$ both tegak lurus normals (when normals not sejajar); in a bidang normal to D, normals N,M lie in that bidang and garis-garis representing cross sections tegak lurus those normals.
+
+Sudut cross sections equals normal sudut. In the tegak lurus case both 90. Keberadaan of D follows from solving two homogeneous persamaan in three komponen with independent rows (or hasil kali silang in later vector theory), no hasil kali silang rumus required here. If normals sejajar, planes sejajar or coincide (test constants).
      
 Geometris garis in R³ cannot be defined by one normal persamaan (unless additional constraints); one persamaan defines bidang. Garis defined parametrically P+tD with D≠0. A pair of nonparallel planes intersects along garis, subject to linear-system consistency (nonparallel normals give rank2 and solution). For illustration consider x+y+z=3 and x−y=1. Set y=t, then x=t+1,z=2−2t. Garis $X=(1,0,2)+t(1,1,-2)$. 
      
@@ -511,4 +515,6 @@ Kerjakan tanpa melihat kunci. Bedakan representasi, operasi, dan kondisi eksiste
 24. P dot N=3,D dot N=1,t=3, titik (4,5,−3).
 25. |2+6−2|/√9=2.
 
-**Audit:** R8 §§10.5–10.7 meliputi normal, konversi koordinat, perpendicularity, SP1–4 di R³/Rⁿ, proyeksi, norma/jarak, kebebasan tiga vektor ortogonal, basis koordinat, persamaan bidang dan normal pasangan bidang. R1 §§10.3–10.4 mencakup sejajar jika dan hanya jika determinan nol, garis parametrik, intersep kedua sumbu, perpotongan lintasan, lingkaran berpusat sembarang dan bukti cakram, serta ekuivalensi persamaan biasa. Sumber p238 dan p242 diuji secara aljabar; koreksi ditulis eksplisit. Semua soal latihan dan evaluasi merupakan contoh baru; tidak menyalin kumpulan soal sumber.
+**Audit:** R8 §§10.5–10.7 meliputi normal, konversi koordinat, perpendicularity, SP1–4 di R³/Rⁿ, proyeksi, norma/jarak, kebebasan tiga vektor ortogonal, basis koordinat, persamaan bidang dan normal pasangan bidang. R1 §§10.3–10.4 mencakup sejajar jika dan hanya jika determinan nol, garis parametrik, intersep kedua sumbu, perpotongan lintasan, lingkaran berpusat sembarang dan bukti cakram, serta ekuivalensi persamaan biasa.
+
+Sumber p238 dan p242 diuji secara aljabar; koreksi ditulis eksplisit. Semua soal latihan dan evaluasi merupakan contoh baru; tidak menyalin kumpulan soal sumber.

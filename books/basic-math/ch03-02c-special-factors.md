@@ -14,7 +14,9 @@ Pada Bab 3.1 C kita mempelajari tiga produk yang mempunyai bentuk istimewa:
 \end{aligned}
 ```
 
-Ketiganya merupakan identitas. Bukan tiga persamaan dengan syarat seperti “sah hanya jika $A$ positif”. Huruf $A$ dan $B$ dapat mewakili bilangan real atau ekspresi polinomial. Perkalian polinomial komutatif; itulah yang memungkinkan $AB=BA$. Sifat komutatif diperlukan pada penyederhanaan suku tengah. Jika nanti kita mempelajari objek seperti matriks yang tidak selalu komutatif, rumus yang menggunakan $2AB$ tidak boleh dipindahkan secara otomatis tanpa memeriksa syarat tersebut.
+Ketiganya merupakan identitas. Bukan tiga persamaan dengan syarat seperti “sah hanya jika $A$ positif”. Huruf $A$ dan $B$ dapat mewakili bilangan real atau ekspresi polinomial. Perkalian polinomial komutatif; itulah yang memungkinkan $AB=BA$.
+
+Sifat komutatif diperlukan pada penyederhanaan suku tengah. Jika nanti kita mempelajari objek seperti matriks yang tidak selalu komutatif, rumus yang menggunakan $2AB$ tidak boleh dipindahkan secara otomatis tanpa memeriksa syarat tersebut.
 
 Sekarang kita memulai dari ruas kanan. Bayangkan Anda menemukan $25x^2-81y^2$ dalam sebuah perhitungan panjang. Apakah Anda tahu bahwa itu dapat menjadi satu produk sebelum mengerjakan hal lain?
 
@@ -65,7 +67,9 @@ Maka:
 | $\frac{49}{81}m^4$ | Ya dalam rasional, tidak dalam bulat | $(\frac79 m^2)^2$ |
 | $0$ | kasus khusus | $0^2=0$ |
 
-Pada kasus rasional positif pilih pecahan bentuk paling sederhana $c=r/s$ dengan $r,s$ positif koprima (FPB 1). Ia merupakan kuadrat rasional jika dan hanya jika $r,s$ sama-sama kuadrat bulat. Mengapa? Jika $d=u/v$ merupakan pecahan paling sederhana, maka $d^2=u^2/v^2$ sudah paling sederhana juga: faktor prima pembilang dan penyebut tetap tidak beririsan. Keunikan bentuk sederhana memaksa $r=u^2$ dan $s=v^2$. Sebaliknya, bila $r=u^2$, $s=v^2$, jelas $c=(u/v)^2$. Untuk real positif, eksistensi akar positif telah digunakan di Bab 2.3 D; koefisien seperti $\sqrt2$ diperbolehkan jika kelasnya real.
+Pada kasus rasional positif pilih pecahan bentuk paling sederhana $c=r/s$ dengan $r,s$ positif koprima (FPB 1). Ia merupakan kuadrat rasional jika dan hanya jika $r,s$ sama-sama kuadrat bulat. Mengapa? Jika $d=u/v$ merupakan pecahan paling sederhana, maka $d^2=u^2/v^2$ sudah paling sederhana juga: faktor prima pembilang dan penyebut tetap tidak beririsan.
+
+Keunikan bentuk sederhana memaksa $r=u^2$ dan $s=v^2$. Sebaliknya, bila $r=u^2$, $s=v^2$, jelas $c=(u/v)^2$. Untuk real positif, eksistensi akar positif telah digunakan di Bab 2.3 D; koefisien seperti $\sqrt2$ diperbolehkan jika kelasnya real.
 
 Waspadai perbedaan antara akar utama yang merupakan fungsi nilai dan basis formal untuk suatu kuadrat. Secara nilai $\sqrt{x^2}=|x|$, bukan $x$ untuk semua real. Tetapi memilih $x$ sebagai monomial yang jika dikuadratkan menjadi $x^2$ benar. Demikian pula $-x$. Kita tidak sedang menyelesaikan persamaan akar utama; kita memilih basis identitas kuadrat.
 
@@ -100,7 +104,9 @@ Perhatikan tanda hasil bila urutan tertukar: $81-25t^4=(9+5t^2)(9-5t^2)$. Jika A
 
 Bentuk dengan banyak peubah tidak mengubah prosedur: $144a^4b^6c^2-25p^8q^4=(12a^2b^3c+5p^4q^2)(12a^2b^3c-5p^4q^2)$. Kita mengurangi pangkat setiap peubah menjadi setengahnya, bukan hanya pangkat terbesar secara keseluruhan.
 
-Jangan menyamakan pengenalan pola dengan pemaksaan. $x^3-9$ mempunyai tanda minus, tetapi $x^3$ bukan kuadrat monomial polinomial. $x^{3/2}$ sebagai fungsi mungkin bermakna pada domain tertentu, namun bukan monomial polinomial yang sedang digunakan. Jika diminta faktorisasi dalam polinomial, jangan mengganti jenis objek untuk memaksakan identitas. Contoh $2x^2-3$ tidak memiliki basis monomial rasional untuk keduanya, tetapi dalam real dapat ditulis $(\sqrt2 x+\sqrt3)(\sqrt2 x-\sqrt3)$. Sebutkan kelas koefisien, sebab jawabannya memang berbeda.
+Jangan menyamakan pengenalan pola dengan pemaksaan. $x^3-9$ mempunyai tanda minus, tetapi $x^3$ bukan kuadrat monomial polinomial. $x^{3/2}$ sebagai fungsi mungkin bermakna pada domain tertentu, namun bukan monomial polinomial yang sedang digunakan.
+
+Jika diminta faktorisasi dalam polinomial, jangan mengganti jenis objek untuk memaksakan identitas. Contoh $2x^2-3$ tidak memiliki basis monomial rasional untuk keduanya, tetapi dalam real dapat ditulis $(\sqrt2 x+\sqrt3)(\sqrt2 x-\sqrt3)$. Sebutkan kelas koefisien, sebab jawabannya memang berbeda.
 
 ## 5. Aturan pertama: keluarkan faktor monomial bersama
 
@@ -159,7 +165,9 @@ p^16 - q^8
         └── p^2 - q (pangkat q ganjil)
 ```
 
-Proses rekursif berarti memeriksa bagian baru dengan cara yang sama. Untuk pasangan monomial berbeda, tak nol dan nonkonstan, setiap pembagian menjadi dua faktor nonkonstan yang sah menurunkan derajat masing-masing dibandingkan produk; ini mengikuti sifat derajat hasil kali polinomial tak nol (Bab 3.1 B). Derajat bilangan bulat tak negatif tidak dapat terus menurun tanpa akhir. Ekstraksi faktor konstan dikerjakan sekali memakai GCF positif yang menormalkan koefisien. Karena itu prosedur ini tidak harus berulang selamanya.
+Proses rekursif berarti memeriksa bagian baru dengan cara yang sama. Untuk pasangan monomial berbeda, tak nol dan nonkonstan, setiap pembagian menjadi dua faktor nonkonstan yang sah menurunkan derajat masing-masing dibandingkan produk; ini mengikuti sifat derajat hasil kali polinomial tak nol (Bab 3.1 B).
+
+Derajat bilangan bulat tak negatif tidak dapat terus menurun tanpa akhir. Ekstraksi faktor konstan dikerjakan sekali memakai GCF positif yang menormalkan koefisien. Karena itu prosedur ini tidak harus berulang selamanya.
 
 Contoh lain dengan dua pangkat tinggi: $u^{12}-v^{12}$ menjadi
 
@@ -171,7 +179,13 @@ Kunci sumber §6.6 untuk soal 6.239 (hlm. 405) mencetak peubah pertama dua kali 
 
 ## 7. Jumlah dua kuadrat: batas yang perlu dibuktikan
 
-R2 hlm. 370 memberikan peringatan tentang jumlah dua kuadrat dalam real. Kita harus mempersempitnya agar benar secara matematis: **untuk dua peubah real bebas** $A,B$, polinomial $A^2+B^2$ tidak dapat diuraikan sebagai dua faktor linear real nonkonstan. Sebab ia hanya bernilai nol ketika $A=B=0$. Tetapi setiap polinomial linear tak konstan $rA+sB+t$ bernilai nol pada suatu garis: jika $s\ne0$, pilih sembarang $A$ dan ambil $B=-(rA+t)/s$; jika $s=0$, $r\ne0$ dan pilih $A=-t/r$ dengan $B$ bebas. Garis mempunyai titik selain asal. Produk yang mempunyai faktor linear demikian akan nol di titik selain asal, suatu kontradiksi. Dengan sifat derajat produk, jika polinomial derajat dua ini diuraikan menjadi dua faktor berderajat positif, masing-masing harus berderajat satu. Karena itu ia tak teruraikan dalam dua peubah bebas dengan koefisien real, mengabaikan pengali real nonnol.
+R2 hlm. 370 memberikan peringatan tentang jumlah dua kuadrat dalam real. Kita harus mempersempitnya agar benar secara matematis: **untuk dua peubah real bebas** $A,B$, polinomial $A^2+B^2$ tidak dapat diuraikan sebagai dua faktor linear real nonkonstan.
+
+Sebab ia hanya bernilai nol ketika $A=B=0$. Tetapi setiap polinomial linear tak konstan $rA+sB+t$ bernilai nol pada suatu garis: jika $s\ne0$, pilih sembarang $A$ dan ambil $B=-(rA+t)/s$; jika $s=0$, $r\ne0$ dan pilih $A=-t/r$ dengan $B$ bebas.
+
+Garis mempunyai titik selain asal. Produk yang mempunyai faktor linear demikian akan nol di titik selain asal, suatu kontradiksi. Dengan sifat derajat produk, jika polinomial derajat dua ini diuraikan menjadi dua faktor berderajat positif, masing-masing harus berderajat satu.
+
+Karena itu ia tak teruraikan dalam dua peubah bebas dengan koefisien real, mengabaikan pengali real nonnol.
 
 Demikian pula, $t^2+9$ tidak mempunyai faktor linear real karena nilainya positif untuk seluruh real $t$. Derajat dua memberi bukti bahwa tidak ada produk dua faktor nonkonstan real. Ini merupakan bukti, bukan hanya tidak menemukan pasangan.
 
@@ -213,7 +227,11 @@ Gunakan distribusi untuk kuadrat sebuah binomial:
 
 Jika tanda tengah negatif, $(A-B)^2=A^2-2AB+B^2$. Ujungnya adalah kuadrat; tengahnya harus **persis** dua kali produk basis ujung, dengan tanda yang sesuai. Dua kuadrat di ujung dan koefisien tengah genap saja tidak cukup.
 
-Kita mencari basis monomial $A,B$. Dalam trinomial tiga suku baku, bila pola benar dan monomial basis mempunyai vektor pangkat berbeda, monomial tengah mempunyai vektor pangkat rata-rata kedua vektor ujung. Secara formal pangkat tengah adalah $\alpha+\beta$ bila pangkat ujung $2\alpha$ dan $2\beta$. Ini menjelaskan mengapa sekadar memeriksa koefisien tengah salah. Untuk bentuk tiga suku dengan urutan yang tidak sesuai, cari dua suku yang kuadrat monomial dan periksa suku ketiga; jangan menganggap posisi cetak selalu menjamin peran. Kita tidak mengklaim prosedur ini mencari semua kuadrat polinomial dengan basis lebih dari dua monomial.
+Kita mencari basis monomial $A,B$. Dalam trinomial tiga suku baku, bila pola benar dan monomial basis mempunyai vektor pangkat berbeda, monomial tengah mempunyai vektor pangkat rata-rata kedua vektor ujung. Secara formal pangkat tengah adalah $\alpha+\beta$ bila pangkat ujung $2\alpha$ dan $2\beta$.
+
+Ini menjelaskan mengapa sekadar memeriksa koefisien tengah salah. Untuk bentuk tiga suku dengan urutan yang tidak sesuai, cari dua suku yang kuadrat monomial dan periksa suku ketiga; jangan menganggap posisi cetak selalu menjamin peran.
+
+Kita tidak mengklaim prosedur ini mencari semua kuadrat polinomial dengan basis lebih dari dua monomial.
 
 **Contoh.** Faktorkan $49x^4+112x^2y^3+64y^6$:
 
@@ -264,11 +282,15 @@ Review R2 mengaitkan faktorisasi khusus dengan materi GCF dan pengelompokan. Cob
 
 Prinsip dasar selalu sama: kita mencari struktur yang memungkinkan distribusi dibalik, kemudian memverifikasi dengan distribusi maju.
 
-**Prosedur mental untuk soal campuran.** Tuliskan bentuk baku, identifikasi kelas koefisien, cari GCF, cek jumlah dan tanda suku. Bila dua suku bertanda berlawanan masing-masing kuadrat, gunakan konjugat. Bila tiga suku, cek kedua basis dan tengah persis. Bila empat suku, pertimbangkan pengelompokan. Periksa setiap faktor baru. Bila pola gagal, katakan metode yang gagal. Yang membuktikan hasil adalah perkalian balik, bukan urutan tersebut yang dipakai sebagai teorema lengkap.
+**Prosedur mental untuk soal campuran.** Tuliskan bentuk baku, identifikasi kelas koefisien, cari GCF, cek jumlah dan tanda suku. Bila dua suku bertanda berlawanan masing-masing kuadrat, gunakan konjugat. Bila tiga suku, cek kedua basis dan tengah persis.
+
+Bila empat suku, pertimbangkan pengelompokan. Periksa setiap faktor baru. Bila pola gagal, katakan metode yang gagal. Yang membuktikan hasil adalah perkalian balik, bukan urutan tersebut yang dipakai sebagai teorema lengkap.
 
 ## 10. Latihan bertingkat
 
-Gunakan koefisien bulat atau rasional sesuai soal, kecuali bila real disebut eksplisit. Kerjakan dengan menulis GCF, basis kuadrat, tanda, dan hasil ekspansi balik. Soal 1–52 melatih selisih dua kuadrat, termasuk GCF, pangkat tinggi dan selisih terbalik. Soal 53–90 melatih kuadrat sempurna, termasuk GCF bertanda dan banyak peubah. Soal 91–102 menuntut pemeriksaan noncontoh. Soal 103–118 menggabungkan definisi, pembuktian, batas kelas dan dua review. Kelompok terakhir jangan dilewati hanya karena bukan perhitungan panjang.
+Gunakan koefisien bulat atau rasional sesuai soal, kecuali bila real disebut eksplisit. Kerjakan dengan menulis GCF, basis kuadrat, tanda, dan hasil ekspansi balik. Soal 1–52 melatih selisih dua kuadrat, termasuk GCF, pangkat tinggi dan selisih terbalik.
+
+Soal 53–90 melatih kuadrat sempurna, termasuk GCF bertanda dan banyak peubah. Soal 91–102 menuntut pemeriksaan noncontoh. Soal 103–118 menggabungkan definisi, pembuktian, batas kelas dan dua review. Kelompok terakhir jangan dilewati hanya karena bukan perhitungan panjang.
 
 1. Faktorkan dengan mengeluarkan GCF dan selisih kuadrat berulang bila dapat: $x^{2} - 49$.
 2. Faktorkan dengan mengeluarkan GCF dan selisih kuadrat berulang bila dapat: $81 - y^{2}$.
@@ -577,6 +599,10 @@ Tanpa melihat kunci, selesaikan 24 soal. Nomor 1–7 menguji selisih kuadrat, 8�
 - Jumlah dua kuadrat tak teruraikan untuk dua peubah real bebas, tetapi substitusi polinomial tidak mewariskan klaim itu secara umum. GCF dan identitas lain tetap dapat memecah jumlah kuadrat.
 - Semua bentuk telah diperiksa dengan ekspansi; contoh gagal melalui satu metode bukan bukti gagal seluruhnya.
 
-**Jejak cakupan.** R2 §6.6.1–6.6.2: pengantar, definisi kuadrat, selisih, konjugat, batas klaim jumlah; §6.6.3–6.6.7: basis monomial, tinggi/multipeubah, GCF, tanda terbalik, selisih berulang dan aturan faktorisasi; §6.6.8–6.6.10: identitas kuadrat binomial, uji tengah tanpa menebak, bentuk positif/negatif, tinggi/multipeubah, tidak cocok dan GCF; §6.6.11–6.6.12: seluruh keluarga latihan dan dua review. Kunci sumber 6.239 diperiksa visual karena pengulangan peubah pada faktor jumlah. Pendalaman kelas koefisien, bukti syarat perlu/cukup basis monomial, tanda akar utama, alasan berhenti, bukti ketakteruraian untuk peubah bebas dan contoh pembantah jumlah kuadrat adalah karya orisinal. Seluruh soal orisinal: 118 latihan dan 24 evaluasi dengan 142 pembahasan terpisah; 601 pemeriksaan eksak simbolik (aritmetika koefisien Fraction dan vektor eksponen, perkalian formal, uji noncontoh, verifikasi ekspansi SymPy), 1.758 substitusi eksak pada produk antara, 45 pemeriksaan rumus narasi dan pembahasan manual. Bukti dan jawaban konseptual/domain ditinjau terpisah.
+**Jejak cakupan.** R2 §6.6.1–6.6.2: pengantar, definisi kuadrat, selisih, konjugat, batas klaim jumlah; §6.6.3–6.6.7: basis monomial, tinggi/multipeubah, GCF, tanda terbalik, selisih berulang dan aturan faktorisasi; §6.6.8–6.6.10: identitas kuadrat binomial, uji tengah tanpa menebak, bentuk positif/negatif, tinggi/multipeubah, tidak cocok dan GCF; §6.6.11–6.6.12: seluruh keluarga latihan dan dua review.
+
+Kunci sumber 6.239 diperiksa visual karena pengulangan peubah pada faktor jumlah. Pendalaman kelas koefisien, bukti syarat perlu/cukup basis monomial, tanda akar utama, alasan berhenti, bukti ketakteruraian untuk peubah bebas dan contoh pembantah jumlah kuadrat adalah karya orisinal.
+
+Seluruh soal orisinal: 118 latihan dan 24 evaluasi dengan 142 pembahasan terpisah; 601 pemeriksaan eksak simbolik (aritmetika koefisien Fraction dan vektor eksponen, perkalian formal, uji noncontoh, verifikasi ekspansi SymPy), 1.758 substitusi eksak pada produk antara, 45 pemeriksaan rumus narasi dan pembahasan manual. Bukti dan jawaban konseptual/domain ditinjau terpisah.
 
 Berikutnya: Bab 3.2 D menuntaskan R2 §6.7 mulai hlm. 378 (trinomial koefisien utama satu, memilih pasangan jumlah/produk, GCF, tanda, multipeubah dan noncontoh). Lalu §6.8 serta E6. R2 §6.1 dan S6 belum ditutup sebelum keseluruhan paket benar-benar selesai.

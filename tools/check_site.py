@@ -63,3 +63,17 @@ assert (site / "references" / "index.html").is_file(), "Missing references"
 assert (site / "book" / "index.html").is_file(), "Missing monolithic reading page"
 assert (site / "assets" / "mathjax.js").is_file(), "Missing MathJax configuration"
 print(f"Verified all {len(domains)} domains, {len(chapter_pages)} chapters, references and book.")
+
+# Link rebasing must never reinterpret arithmetic grouping as a URL.
+from prepare_site import rewrite_links
+source = 'books/basic-math/ch02-01b-laws.md'
+inline = '$[(2a+1)(b-3)](c+6)$'
+round_math = r'\([(x+y)](z)\)'
+fence = chr(96)*3
+display = fence + 'math\n' + r'\begin{bmatrix}1&2\\3&4\end{bmatrix}[(x)](y)' + '\n' + fence
+code = fence + 'text\n[example](file.md)\n' + fence
+inline_code = chr(96) + '[x](y)' + chr(96)
+for item in (inline, round_math, display, code, inline_code):
+    assert rewrite_links(item, source) == item, f'Protected math/code changed: {item}'
+assert rewrite_links('[real link](README.md)', source) == '[real link](books/basic-math/README.md)'
+assert rewrite_links(inline + '\n\n[real link](README.md)', source) == inline + '\n\n[real link](books/basic-math/README.md)'

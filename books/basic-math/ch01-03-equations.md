@@ -186,7 +186,9 @@ Keduanya ekuivalen. Metode kedua memilih invers dari seluruh koefisien; pertama 
 
 ## 5. Persamaan linear satu peubah: pola umumnya
 
-*Linear* berakar pada keluarga kata Latin *linea*, garis. Hubungannya dengan garis lurus akan tampak di bab koordinat. Untuk satu peubah, persamaan linear mempunyai bentuk $ax+b=0$ setelah penyederhanaan, dengan $a,b$ bilangan tetap; dalam pengertian ketat berderajat satu $a\ne0$. Bentuk $a=0$ disebut kasus degenerat (dari Latin *degenerare*, menyimpang dari jenis), yaitu batas ketika koefisien linear hilang, dan harus tetap kita tangani. Sebuah persamaan boleh ditulis $ax+b=cx+d$ selama semua ruas adalah bentuk $ux+v$, yaitu kelipatan peubah ditambah konstanta.
+*Linear* berakar pada keluarga kata Latin *linea*, garis. Hubungannya dengan garis lurus akan tampak di bab koordinat. Untuk satu peubah, persamaan linear mempunyai bentuk $ax+b=0$ setelah penyederhanaan, dengan $a,b$ bilangan tetap; dalam pengertian ketat berderajat satu $a\ne0$.
+
+Bentuk $a=0$ disebut kasus degenerat (dari Latin *degenerare*, menyimpang dari jenis), yaitu batas ketika koefisien linear hilang, dan harus tetap kita tangani. Sebuah persamaan boleh ditulis $ax+b=cx+d$ selama semua ruas adalah bentuk $ux+v$, yaitu kelipatan peubah ditambah konstanta.
 
 Mengapa bukan pula $x^2+1=8$? Pangkat peubah dua tidak dapat diubah menjadi bentuk derajat satu dengan sekadar menjumlahkan atau mengalikan konstanta nonnol. Kadang derajat lebih tinggi terlihat pada awal, tetapi saling membatalkan, misalnya $x^2+2x=x^2+7$, yang ekuivalen dengan $2x=7$. Kita mengklasifikasi bentuk yang telah disederhanakan sambil menyimpan semua syarat.
 
@@ -339,7 +341,9 @@ Untuk $r=2,s=3,p=4$ (semua asumsi terpenuhi), diperoleh $t=3\cdot2\cdot8/16=3$. 
 
 ### 7.3 Menyelesaikan untuk suatu besaran majemuk
 
-Kadang objek target berupa simbol yang terdiri dari lebih dari satu huruf atau berpangkat, misalnya data rumus $K=F^2/(G+H)$ dengan target besaran $F^2$. Jika target memang **kuadrat** $F^2$, maka setelah memastikan $G+H\ne0$ kita memperoleh $F^2=K(G+H)$. Kita belum menentukan nilai $F$; pada bilangan real, jika $K(G+H)>0$ terdapat dua akar bertanda, sedangkan jika besaran merupakan kuadrat magnitudo, batas domain dapat memilih tanda positif. Jangan mengambil akar ketika pertanyaan hanya meminta kuadrat.
+Kadang objek target berupa simbol yang terdiri dari lebih dari satu huruf atau berpangkat, misalnya data rumus $K=F^2/(G+H)$ dengan target besaran $F^2$. Jika target memang **kuadrat** $F^2$, maka setelah memastikan $G+H\ne0$ kita memperoleh $F^2=K(G+H)$.
+
+Kita belum menentukan nilai $F$; pada bilangan real, jika $K(G+H)>0$ terdapat dua akar bertanda, sedangkan jika besaran merupakan kuadrat magnitudo, batas domain dapat memilih tanda positif. Jangan mengambil akar ketika pertanyaan hanya meminta kuadrat.
 
 Contoh $J=5(uv)/(2w)$, dengan $w\ne0$, ingin mencari produk $uv$. Kalikan $2w$, bagi 5, hasil $uv=2wJ/5$. Ini tidak menentukan masing-masing $u$ dan $v$. Misal produk 12 dapat berasal dari $(2,6)$, $(3,4)$, dan banyak lainnya. Kita tidak menambahkan persamaan yang tidak diberikan.
 
@@ -396,13 +400,19 @@ R2 menyelipkan latihan review tentang hukum eksponen, bentuk polinomial, suku, d
 
 ### 9.1 Pangkat nol dan negatif
 
-Untuk $a\ne0$, $a^0=1$ dan $a^{-n}=1/a^n$ dengan $n$ bulat positif. Mengapa demikian? Agar aturan $a^ma^n=a^{m+n}$ tetap berlaku setelah eksponen diperluas. $a^3/a^3=a^{3-3}=a^0$ harus bernilai 1; dan $a^na^{-n}=a^0=1$ sehingga $a^{-n}$ invers $a^n$. Definisi ini tidak mengizinkan pembagian nol, dan tidak menyatakan $0^0$ pada konteks umum. Contoh $(2x^0y^3)^4=16y^{12}$ jika $x\ne0$. Menyimpan syarat $x\ne0$ wajib jika ekspresi asal memuat $x^0$ menurut konvensi kita; bentuk hasil sendiri boleh mempunyai domain yang lebih luas.
+Untuk $a\ne0$, $a^0=1$ dan $a^{-n}=1/a^n$ dengan $n$ bulat positif. Mengapa demikian? Agar aturan $a^ma^n=a^{m+n}$ tetap berlaku setelah eksponen diperluas. $a^3/a^3=a^{3-3}=a^0$ harus bernilai 1; dan $a^na^{-n}=a^0=1$ sehingga $a^{-n}$ invers $a^n$.
+
+Definisi ini tidak mengizinkan pembagian nol, dan tidak menyatakan $0^0$ pada konteks umum. Contoh $(2x^0y^3)^4=16y^{12}$ jika $x\ne0$. Menyimpan syarat $x\ne0$ wajib jika ekspresi asal memuat $x^0$ menurut konvensi kita; bentuk hasil sendiri boleh mempunyai domain yang lebih luas.
 
 Ekspresi $14x^3y^5/(21x^7y^2)=2y^3/(3x^4)$ dengan $x,y\ne0$ (syarat penyebut asal). Pembatalan tidak menghapus syarat $y\ne0$ dari domain. Bentuk negatif eksponen $2x^{-4}y^3/3$ adalah nama lain dari hasil tersebut.
 
 ### 9.2 Suku, pangkat, dan derajat
 
-Polinomial satu peubah adalah kombinasi berhingga konstanta dikali pangkat bulat nonnegatif peubah; istilah *polynomial* terdiri dari unsur *poly-* (banyak) dan keluarga *-nomial* (suku/nama). Monomial memiliki satu suku tak nol; binomial dua, trinomial tiga. **Derajat** (*degree*, dari keluarga Latin *gradus*, langkah) dari polinomial tak nol satu peubah adalah pangkat terbesar dengan koefisien nonnol setelah suku sejenis dikumpulkan. Pada $7x^4-2x+9$ ada tiga suku, derajat 4, koefisien masing-masing 7, -2, 9 (konstanta dianggap koefisien pangkat nol). Contoh $4x^3-x^3=3x^3$ adalah monomial setelah penyederhanaan; jumlah tanda plus/minus dalam bentuk awal bukan satu-satunya penentu.
+Polinomial satu peubah adalah kombinasi berhingga konstanta dikali pangkat bulat nonnegatif peubah; istilah *polynomial* terdiri dari unsur *poly-* (banyak) dan keluarga *-nomial* (suku/nama). Monomial memiliki satu suku tak nol; binomial dua, trinomial tiga.
+
+**Derajat** (*degree*, dari keluarga Latin *gradus*, langkah) dari polinomial tak nol satu peubah adalah pangkat terbesar dengan koefisien nonnol setelah suku sejenis dikumpulkan. Pada $7x^4-2x+9$ ada tiga suku, derajat 4, koefisien masing-masing 7, -2, 9 (konstanta dianggap koefisien pangkat nol).
+
+Contoh $4x^3-x^3=3x^3$ adalah monomial setelah penyederhanaan; jumlah tanda plus/minus dalam bentuk awal bukan satu-satunya penentu.
 
 Ekspresi $5x^2+2x-(3+y)$ pada tingkat tanda tambah/kurang terluar memiliki tiga suku $5x^2,2x,-(3+y)$; setelah distribusi menjadi empat suku $5x^2,2x,-3,-y$. Bedakan cara memotong struktur ekspresi dan suku polinomial setelah standar. Pada $(x+2)^4(x-3)^2(x+2)^3$, aturan produk pangkat dengan basis identik memberi $(x+2)^7(x-3)^2$. Tidak menjumlah basis yang berbeda. Sekali lagi kerangka pembuktian operasi tetap penting saat bentuk menjadi panjang.
 
@@ -589,6 +599,8 @@ Target penguasaan: sedikitnya 12 soal benar. Butir 2, 7, 8, 9, 11, dan 14 menguj
 | Variasi review | Hukum operasi dan representasi; penguasaan terintegrasi |
 | Pemeriksaan substitusi | Bukti kelayakan kandidat, tetapi bukan bukti bahwa semua solusi telah ditemukan tanpa ekuivalensi |
 
-Bab ini menyelesaikan teknik utama serta jenis latihan review R2 §5.2–5.4. R1 §5 hlm. 37–40 bagian persamaan kini diajarkan (termasuk bentuk kuadrat dari latihan), dan §6 bagian invers, uji silang serta kasus pembagi tak nol diperkuat. R1 §5 dan §6 tetap terbuka di ledger karena model pertumbuhan/penyusutan, konversi, campuran, dan identitas yang dipetakan sebelumnya harus dilengkapi atau diaudit lagi. Bagian B dari Bab 1.3 akan membahas R2 §5.5–5.6 serta model R1 hlm. 41 dan 46–51. Kita sengaja tidak menggabungkan begitu saja semua masalah terapan ke bab teknik agar pembaca bisa berlatih menemukan solusi sebelum menghadapi persoalan menemukan **persamaan**.
+Bab ini menyelesaikan teknik utama serta jenis latihan review R2 §5.2–5.4. R1 §5 hlm. 37–40 bagian persamaan kini diajarkan (termasuk bentuk kuadrat dari latihan), dan §6 bagian invers, uji silang serta kasus pembagi tak nol diperkuat. R1 §5 dan §6 tetap terbuka di ledger karena model pertumbuhan/penyusutan, konversi, campuran, dan identitas yang dipetakan sebelumnya harus dilengkapi atau diaudit lagi.
+
+Bagian B dari Bab 1.3 akan membahas R2 §5.5–5.6 serta model R1 hlm. 41 dan 46–51. Kita sengaja tidak menggabungkan begitu saja semua masalah terapan ke bab teknik agar pembaca bisa berlatih menemukan solusi sebelum menghadapi persoalan menemukan **persamaan**.
 
 Kredit keseluruhan: [R2 Ellis–Burzynski, Elementary Algebra, koleksi revisi 2009/PDF 2010, §5.2–5.4 hlm. 278–298 (hingga sebelum §5.5)](../../REFERENCES.md#r2), termasuk latihan review dan latihan di halaman batas; [R1 Lang, Basic Mathematics, 1971, Bab 1 §5 hlm. 37–40 dan §6 hlm. 42–46, 48–49](../../REFERENCES.md#r1); [H10](../../REFERENCES.md#h10). Contoh, bukti struktur dan latihan disusun orisinal.

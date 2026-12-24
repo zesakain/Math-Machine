@@ -6,13 +6,19 @@
 
 Pada garis bilangan, satu angka real memilih satu titik setelah asal dan satuan panjang ditetapkan. Di permukaan datar dua dimensi, satu angka saja tidak cukup untuk memilih satu titik: semua titik yang berada pada garis vertikal tertentu mempunyai koordinat horizontal sama. Kita memerlukan dua angka.
 
-**Plane** (bidang) berasal dari Latin *planus*, datar. Dua garis berpotongan yang berbeda menentukan satu bidang; ini fakta geometri yang akan dipelajari lebih lanjut. **Coordinate system** (sistem koordinat) berasal dari keluarga Latin *co-* (bersama) dan *ordinare* (mengatur); aturan yang menghubungkan posisi dengan angka. **Rectangular** (persegi-siku) dari *rectus* (lurus/tepat) dan *angulus* (sudut); sistem ini memakai dua sumbu saling tegak lurus, bertemu di nol. Nama Cartesian sering dipakai karena sejarah geometri analitik René Descartes, bukan berarti hanya ada satu jenis koordinat.
+**Plane** (bidang) berasal dari Latin *planus*, datar. Dua garis berpotongan yang berbeda menentukan satu bidang; ini fakta geometri yang akan dipelajari lebih lanjut. **Coordinate system** (sistem koordinat) berasal dari keluarga Latin *co-* (bersama) dan *ordinare* (mengatur); aturan yang menghubungkan posisi dengan angka.
+
+**Rectangular** (persegi-siku) dari *rectus* (lurus/tepat) dan *angulus* (sudut); sistem ini memakai dua sumbu saling tegak lurus, bertemu di nol. Nama Cartesian sering dipakai karena sejarah geometri analitik René Descartes, bukan berarti hanya ada satu jenis koordinat.
 
 Kita memilih sumbu horizontal $x$ dengan arah positif ke kanan, sumbu vertikal $y$ positif ke atas. Keduanya memiliki **origin** (asal), dari Latin *origo*, awal, pada $(0,0)$. Satuan jarak pada setiap sumbu dibaca dari skala. Pada kertas, kita biasa memakai satuan visual sama; grafik yang sengaja memakai skala berbeda tetap dapat dibaca jika label jelas, tetapi sudut dan bentuk visual dapat terdistorsi.
 
 ## 2. Pasangan terurut dan bijeksi posisi
 
-**Abscissa** (absis, koordinat horizontal) dari Latin *abscissa*, dipotong; **ordinate** (ordinat, koordinat vertikal) dari keluarga *ordinare*. Pada setiap pasangan $(a,b)$, pilih titik berjarak bertanda $a$ dari asal pada arah $x$, lalu $b$ pada arah $y$. Secara geometri, buat garis sejajar sumbu $y$ melalui koordinat $a$ di sumbu horizontal, dan garis sejajar sumbu $x$ melalui $b$ di sumbu vertikal. Titik perpotongannya unik. Sebaliknya setiap titik memiliki proyeksi unik pada kedua sumbu, sehingga menentukan satu pasangan real. Ini adalah korespondensi satu-satu (bijeksi; dari Latin *bi-* dua dan *jicere* melempar melalui istilah *bijection*): pemetaan dua arah tanpa dua pasangan berbeda berbagi titik.
+**Abscissa** (absis, koordinat horizontal) dari Latin *abscissa*, dipotong; **ordinate** (ordinat, koordinat vertikal) dari keluarga *ordinare*. Pada setiap pasangan $(a,b)$, pilih titik berjarak bertanda $a$ dari asal pada arah $x$, lalu $b$ pada arah $y$.
+
+Secara geometri, buat garis sejajar sumbu $y$ melalui koordinat $a$ di sumbu horizontal, dan garis sejajar sumbu $x$ melalui $b$ di sumbu vertikal. Titik perpotongannya unik. Sebaliknya setiap titik memiliki proyeksi unik pada kedua sumbu, sehingga menentukan satu pasangan real.
+
+Ini adalah korespondensi satu-satu (bijeksi; dari Latin *bi-* dua dan *jicere* melempar melalui istilah *bijection*): pemetaan dua arah tanpa dua pasangan berbeda berbagi titik.
 
 **Epistemologi:** korespondensi tersebut bergantung pada pilihan asal, arah dan satuan. Mengubah sistem koordinat dapat mengubah angka tanpa mengubah titik geometris. Titik bukan secara intrinsik angka $(3,5)$ sebelum sistem ditetapkan. 
 
@@ -59,7 +65,9 @@ Untuk $y=3x-2$, ambil sepuluh nilai $x$ antara −5 dan 4.
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | $y$ | −17 | −14 | −11 | −8 | −5 | −2 | 1 | 4 | 7 | 10 |
 
-Jika menggambarkan semua titik ini, pilih skala yang memuat −17 sampai 10. Tampak tersusun sepanjang garis. Untuk setiap $x$ real, $y=3x-2$; pada $x=0$ potongan vertikal −2, yang merupakan konstanta. Jika $x$ bertambah tepat 1, $y$ berubah sebanyak $3(x+1)-2-(3x-2)=3$. Jika $x$ berubah $d$, perubahan $y$ adalah $3d$. Ini alasan aljabar atas pola tabel, bukan hanya menebak garis dari sepuluh titik. Bukti bahwa seluruh grafik merupakan garis dan klasifikasi intersep akan dikembangkan pada bab 4.4 D. 
+Jika menggambarkan semua titik ini, pilih skala yang memuat −17 sampai 10. Tampak tersusun sepanjang garis. Untuk setiap $x$ real, $y=3x-2$; pada $x=0$ potongan vertikal −2, yang merupakan konstanta. Jika $x$ bertambah tepat 1, $y$ berubah sebanyak $3(x+1)-2-(3x-2)=3$.
+
+Jika $x$ berubah $d$, perubahan $y$ adalah $3d$. Ini alasan aljabar atas pola tabel, bukan hanya menebak garis dari sepuluh titik. Bukti bahwa seluruh grafik merupakan garis dan klasifikasi intersep akan dikembangkan pada bab 4.4 D.
 
 ## 6. Diagram pencar: pola tidak sama dengan bukti kausal
 
@@ -75,7 +83,9 @@ Empat set data di panel:
 - III: $(1,7),(2,3),(3,8),(4,1),(5,6),(6,4),(7,8),(8,2)$; tren tidak jelas, variasi besar.
 - IV: $(1,8),(2,5),(3,3),(4,1),(5,1),(6,3),(7,5),(8,8)$; hubungan berbentuk U, bukan monoton.
 
-Sumber memberi empat keluarga data observasional: durasi sebelum/sesudah perlakuan, tekanan produksi dan cacat, absensi/waktu terlambat, ukuran pesanan dan biaya satuan. Kita gunakan keluarga ekuivalen orisinal tanpa data asli atau klaim kausal: durasi tugas sebelum/sesudah perubahan prosedur, intensitas proses dan jumlah cacat, jam absensi dan keterlambatan (data sintetis tanpa penilaian individu), jumlah unit dan biaya per unit. Pola naik atau turun tidak membuktikan bahwa satu peubah menyebabkan yang lain. Faktor ketiga, pemilihan sampel dan variasi acak perlu dikendalikan dalam studi nyata. 
+Sumber memberi empat keluarga data observasional: durasi sebelum/sesudah perlakuan, tekanan produksi dan cacat, absensi/waktu terlambat, ukuran pesanan dan biaya satuan. Kita gunakan keluarga ekuivalen orisinal tanpa data asli atau klaim kausal: durasi tugas sebelum/sesudah perubahan prosedur, intensitas proses dan jumlah cacat, jam absensi dan keterlambatan (data sintetis tanpa penilaian individu), jumlah unit dan biaya per unit.
+
+Pola naik atau turun tidak membuktikan bahwa satu peubah menyebabkan yang lain. Faktor ketiga, pemilihan sampel dan variasi acak perlu dikendalikan dalam studi nyata.
 
 ## 7. Lima review sumber
 

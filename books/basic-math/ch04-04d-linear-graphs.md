@@ -373,4 +373,6 @@ Mulai dari intersep; setelah itu garis dengan satu peubah, bentuk tersamar dan d
 
 Jika grafik terbalik, baca kembali nomor sumbu dan kasus $x=k$ versus $y=k$. Bila dua intersep berimpit, gunakan tabel; bila pembagian tidak mungkin, jangan paksa rumus intersep. Ulangi pembuktian dua arah sampai dapat menerangkannya tanpa sekadar menunjuk gambar. Selanjutnya kita ukur perubahan arah lewat kemiringan.
 
-**Kredit sumber:** Ellis dan Burzynski, *Elementary Algebra* (R2), §7.4 hlm. 428–448, jawaban hlm. 516–523. Semua contoh, pembuktian pedagogis, data, soal dan gambar di sini ditulis ulang secara orisinal. Bentuk tabel vertikal sumber hlm. 436 pada pasangan dengan ordinat 2 salah cetak; definisi pasangan mengharuskan ordinat 2, bukan 0. Kasus garis berimpit dengan sumbu dan pembuktian parameterisasi merupakan pendalaman. R8 dan R1 tetap diaudit pada unit geometri masing-masing.
+**Kredit sumber:** Ellis dan Burzynski, *Elementary Algebra* (R2), §7.4 hlm. 428–448, jawaban hlm. 516–523. Semua contoh, pembuktian pedagogis, data, soal dan gambar di sini ditulis ulang secara orisinal. Bentuk tabel vertikal sumber hlm. 436 pada pasangan dengan ordinat 2 salah cetak; definisi pasangan mengharuskan ordinat 2, bukan 0.
+
+Kasus garis berimpit dengan sumbu dan pembuktian parameterisasi merupakan pendalaman. R8 dan R1 tetap diaudit pada unit geometri masing-masing.

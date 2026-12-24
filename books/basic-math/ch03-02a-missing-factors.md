@@ -6,7 +6,11 @@ Ini langkah pertama faktorisasi. Kita belum harus menebak sendiri semua faktor d
 
 Prasyarat: [Bab 0.2](ch00-02-arithmetic.md) untuk faktor bilangan dan perkalian, [Bab 2.3 A](ch02-03-exponents.md) dan [2.3 B](ch02-03b-integer-powers.md) untuk pangkat serta syarat pembagian, [Bab 3.1 A](ch03-01-polynomials.md) untuk bentuk baku dan derajat polinomial, [3.1 B](ch03-01b-polynomial-products.md) untuk distribusi dan [3.1 D](ch03-01d-structure-evaluation.md) untuk koefisien relatif terhadap suatu kelompok faktor.
 
-**Sumber:** R2 Wade Ellis dan Denny Burzynski, *Elementary Algebra*, revisi koleksi 2009/PDF 2010, §6.2 hlm. 354–357 dan §6.3 hlm. 357–362 (hingga heading berikutnya); tujuan Bab 6 dibaca pada hlm. 353–354 sebagai orientasi. Seluruh contoh, latihan dan review dibaca; hlm. 356–358, 360–361 dan 401 diperiksa visual, termasuk pecahan, eksponen dengan indeks simbolik, dan ilustrasi pembagian suku demi suku. Bagian jawaban terkait hlm. 400–402 dibaca untuk memastikan peran istilah dan variasi jawaban rasional; audit paket E6/S6 lengkap masih menyusul. Contoh, bukti, latihan, jawaban serta pembahasan domain dalam Math-Machine merupakan komposisi orisinal. [Register akademik](../../REFERENCES.md#r2).
+**Sumber:** R2 Wade Ellis dan Denny Burzynski, *Elementary Algebra*, revisi koleksi 2009/PDF 2010, §6.2 hlm. 354–357 dan §6.3 hlm. 357–362 (hingga heading berikutnya); tujuan Bab 6 dibaca pada hlm. 353–354 sebagai orientasi.
+
+Seluruh contoh, latihan dan review dibaca; hlm. 356–358, 360–361 dan 401 diperiksa visual, termasuk pecahan, eksponen dengan indeks simbolik, dan ilustrasi pembagian suku demi suku. Bagian jawaban terkait hlm. 400–402 dibaca untuk memastikan peran istilah dan variasi jawaban rasional; audit paket E6/S6 lengkap masih menyusul.
+
+Contoh, bukti, latihan, jawaban serta pembahasan domain dalam Math-Machine merupakan komposisi orisinal. [Register akademik](../../REFERENCES.md#r2).
 
 ## 1. Dari dua faktor menuju hasil; dari hasil mencari faktor
 
@@ -303,7 +307,9 @@ Misalkan polinomial $P$ ditulis dalam bentuk baku sebagai jumlah berhingga suku 
 
 **Arah cukup.** Jika semua selisih pangkat nonnegatif, buat $Q$ dengan koefisien $c_j/d$ dan pangkat $p_{ji}-r_i$. Perkalian kembali secara distributif memulihkan semua suku $P$, sehingga $D$ memang faktor.
 
-**Arah perlu.** Jika $P=DQ$ untuk polinomial $Q$ baku, setiap suku $Q$ memiliki pangkat nonnegatif. Mengalikannya dengan $D$ menambah vektor pangkat tetap $(r_1,\ldots,r_k)$ dan mengalikan koefisien dengan bilangan nonnol. Dua vektor pangkat berbeda tidak menjadi sama karena ditambahkan vektor yang sama. Jadi tidak ada dua suku yang sebelumnya berbeda menjadi sejenis dan saling meniadakan setelah perkalian monomial. Setiap suku dari $P$ harus mengandung sedikitnya $r_i$ salinan peubah ke-$i$ dalam pengertian eksponen.
+**Arah perlu.** Jika $P=DQ$ untuk polinomial $Q$ baku, setiap suku $Q$ memiliki pangkat nonnegatif. Mengalikannya dengan $D$ menambah vektor pangkat tetap $(r_1,\ldots,r_k)$ dan mengalikan koefisien dengan bilangan nonnol.
+
+Dua vektor pangkat berbeda tidak menjadi sama karena ditambahkan vektor yang sama. Jadi tidak ada dua suku yang sebelumnya berbeda menjadi sejenis dan saling meniadakan setelah perkalian monomial. Setiap suku dari $P$ harus mengandung sedikitnya $r_i$ salinan peubah ke-$i$ dalam pengertian eksponen.
 
 Konsekuensinya, jika $P$ tak nol dan $D$ adalah monomial nonnol, jumlah suku tak nol **setelah dinormalisasi** dalam $P$ sama dengan jumlah suku tak nol di $Q$. Bukan berarti jumlah potongan teks sebelum penyederhanaan selalu sama.
 

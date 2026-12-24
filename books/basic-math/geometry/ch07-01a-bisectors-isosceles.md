@@ -36,9 +36,15 @@ Jika sebuah garis L tegak lurus XY dan **memuat** suatu titik A dengan AX=AY, te
 
 ## 3. Lingkar luar dan konstruksi
 
-Untuk segitiga PQR, dua mediatriks PQ dan QR berpotongan: keduanya tidak sejajar karena jika sejajar, sisi PQ dan QR yang masing-masing tegak lurusnya akan sejajar, padahal titik P,Q,R nonkollinear. Misalkan O titik potong unik. Teorema memberi OP=OQ dan OQ=OR, sehingga OP=OR. Jadi O berada juga pada mediatriks PR. Radius $r=OP>0$ menghasilkan lingkaran dengan ketiga vertex. Jika ada lingkaran lain melalui P,Q,R dengan pusat M, kesamaan ketiga jarak menempatkan M pada dua mediatriks awal, sehingga M=O dan radius sama. Itulah bukti keberadaan dan keunikan. 
+Untuk segitiga PQR, dua mediatriks PQ dan QR berpotongan: keduanya tidak sejajar karena jika sejajar, sisi PQ dan QR yang masing-masing tegak lurusnya akan sejajar, padahal titik P,Q,R nonkollinear. Misalkan O titik potong unik.
+
+Teorema memberi OP=OQ dan OQ=OR, sehingga OP=OR. Jadi O berada juga pada mediatriks PR. Radius $r=OP>0$ menghasilkan lingkaran dengan ketiga vertex. Jika ada lingkaran lain melalui P,Q,R dengan pusat M, kesamaan ketiga jarak menempatkan M pada dua mediatriks awal, sehingga M=O dan radius sama. Itulah bukti keberadaan dan keunikan.
      
-Tiga titik segaris berbeda tidak dapat berada pada sebuah lingkaran proper: substitusi garis menjadi persamaan kuadrat maksimum dua titik, atau mediatriks dua pasang berbeda sejajar tanpa perpotongan. Satu atau dua titik saja umumnya memberi tak hingga pusat potensial. Pusat lingkar luar tidak selalu di interior segitiga: untuk A=(0,0),B=(8,0),C=(2,1), persamaan sumbu AB adalah x=4; samakan jarak ke A,C menghasilkan $16+y^2=(4-2)^2+(y-1)^2$, jadi y=−11/2, pusat di bawah alas. Untuk segitiga kanan A=(0,0),B=(6,0),C=(0,8), pusat (3,4) berada di titik tengah hipotenusa, radius5. Kasus interior misal segitiga sama sisi. Hubungan klasifikasi sudut dan lokasi pusat akan diperdalam.
+Tiga titik segaris berbeda tidak dapat berada pada sebuah lingkaran proper: substitusi garis menjadi persamaan kuadrat maksimum dua titik, atau mediatriks dua pasang berbeda sejajar tanpa perpotongan. Satu atau dua titik saja umumnya memberi tak hingga pusat potensial.
+
+Pusat lingkar luar tidak selalu di interior segitiga: untuk A=(0,0),B=(8,0),C=(2,1), persamaan sumbu AB adalah x=4; samakan jarak ke A,C menghasilkan $16+y^2=(4-2)^2+(y-1)^2$, jadi y=−11/2, pusat di bawah alas.
+
+Untuk segitiga kanan A=(0,0),B=(6,0),C=(0,8), pusat (3,4) berada di titik tengah hipotenusa, radius5. Kasus interior misal segitiga sama sisi. Hubungan klasifikasi sudut dan lokasi pusat akan diperdalam.
 
 ![Mediatriks, pusat lingkar luar, dan chord bersama](assets/bisectors.svg)
 
@@ -51,21 +57,35 @@ Tiga titik segaris berbeda tidak dapat berada pada sebuah lingkaran proper: subs
    
 Radius =AB/2 menghasilkan satu titik sentuh, tidak cukup untuk garis; radius lebih kecil tidak berpotongan. Jika kedua perpotongan dipilih pada sisi yang sama, gunakan radius pasangan berbeda agar X,Y berbeda. Keberadaan dua titik untuk r>AB/2 dapat dibuktikan secara analitik dengan menempatkan A=(−d/2,0),B=(d/2,0), lalu X,Y=(0,±√(r²−d²/4)); konstruksi tidak mengandalkan gambar yang kebetulan tepat.
 
-Untuk menggambar lingkar luar, bangun dua mediatriks, perpotongannya O, atur jangka sepanjang OP, tarik lingkaran. Jika tiga titik mewakili kota pada peta datar, O sama jarak Euclidean; bukan selalu tempat terbaik secara biaya atau jaringan jalan. Pusat cakram logam dapat diperoleh dengan menggambar dua chord yang tidak sejajar, mengonstruksi sumbu masing-masing, dan menemukan perpotongan. Jangan memilih dua chord sejajar: sumbu keduanya bisa berimpit, memberi satu garis bukan satu titik.
+Untuk menggambar lingkar luar, bangun dua mediatriks, perpotongannya O, atur jangka sepanjang OP, tarik lingkaran. Jika tiga titik mewakili kota pada peta datar, O sama jarak Euclidean; bukan selalu tempat terbaik secara biaya atau jaringan jalan.
 
-Perpendicular dari P di luar garis L: jangka pusat P radius melebihi jarak P ke L, potong L di A,B berbeda. Bangun titik Q dari dua busur sama radius pusat A dan B di sisi lain garis, lalu PQ mediatriks AB (P,Q ekuidistan); karena AB pada L, PQ⊥L. Untuk paralel melalui P, buat garis perpendicular terhadap PQ pada P dengan prosedur dari titik pada garis; karena dua garis perpendicular pada PQ berarti sejajar, hasil sah. Bila P berada pada L cukup gunakan konstruksi tegak lurus dari titik pada garis, bukan memaksa "di luar".
+Pusat cakram logam dapat diperoleh dengan menggambar dua chord yang tidak sejajar, mengonstruksi sumbu masing-masing, dan menemukan perpotongan. Jangan memilih dua chord sejajar: sumbu keduanya bisa berimpit, memberi satu garis bukan satu titik.
+
+Perpendicular dari P di luar garis L: jangka pusat P radius melebihi jarak P ke L, potong L di A,B berbeda. Bangun titik Q dari dua busur sama radius pusat A dan B di sisi lain garis, lalu PQ mediatriks AB (P,Q ekuidistan); karena AB pada L, PQ⊥L.
+
+Untuk paralel melalui P, buat garis perpendicular terhadap PQ pada P dengan prosedur dari titik pada garis; karena dua garis perpendicular pada PQ berarti sejajar, hasil sah. Bila P berada pada L cukup gunakan konstruksi tegak lurus dari titik pada garis, bukan memaksa "di luar".
 
 ## 4. Geometri jarak sama dalam aplikasi
 
 Dua bangunan A=(2,3), B=(8,5) di dekat tepi lurus y=0. Lokasi dermaga M=(x,0) sama jarak bila $(x-2)^2+9=(x-8)^2+25$, sehingga $12x=76$ dan $x=19/3$. Ini titik perpotongan mediatriks AB dengan tepi. Bila mediatriks sejajar tepi dan berbeda, tidak ada solusi; bila berimpit, semua titik tepi memenuhi. Berbeda dari minimisasi total jarak; tujuan sini kesamaan, bukan jumlah.
 
-Model menara penerima: pemancar berpusat O=(0,0), jangkauan cakram radius R=10. Dua tempat A=(1,2),B=(5,2). Jarak kabel sama iff x=3. Titik terjauh dari O yang masih berada dalam cakram ialah titik potong mediatriks dengan lingkar: $(3,\pm\sqrt{91})$. Keduanya memenuhi d=10, tak ada lokasi dengan d>10 yang masih dalam cakram. Jika mediatriks singgung hanya satu; jika tidak memotong cakram tidak ada solusi, bukan memaksa tower di luar. Ini model hipotetis, tidak menyatakan aturan industri.
+Model menara penerima: pemancar berpusat O=(0,0), jangkauan cakram radius R=10. Dua tempat A=(1,2),B=(5,2). Jarak kabel sama iff x=3. Titik terjauh dari O yang masih berada dalam cakram ialah titik potong mediatriks dengan lingkar: $(3,\pm\sqrt{91})$.
+
+Keduanya memenuhi d=10, tak ada lokasi dengan d>10 yang masih dalam cakram. Jika mediatriks singgung hanya satu; jika tidak memotong cakram tidak ada solusi, bukan memaksa tower di luar. Ini model hipotetis, tidak menyatakan aturan industri.
 
 ## 5. Belah ketupat dan chord
 
-Belah ketupat PQMN memiliki PQ=QM=MN=NP. P dan M sama jauh dari Q,N, maka garis PM menjadi mediatriks QN. Q dan N sama jauh dari P,M, sehingga QN juga mediatriks PM. Diagonal saling tegak lurus dan saling membagi dua. Untuk diagonal p,q, sisi $\sqrt{(p/2)^2+(q/2)^2}$. Jika p=10,q=24, sisi13. Sebaliknya jika dua diagonal segiempat sederhana saling membagi dua dan perpendicular, maka setiap sisi hipotenusa segitiga dengan kaki p/2 dan q/2, sehingga keempat sisi sama. Diagonal yang saling membagi dua juga membuat sisi berhadapan perpindahan berlawanan/sama (koordinat ujung A=−C relatif midpoint, B=−D), jadi jajargenjang. Kedua relasi perlu; dua diagonal perpendicular saja tidak memaksa belah ketupat.
+Belah ketupat PQMN memiliki PQ=QM=MN=NP. P dan M sama jauh dari Q,N, maka garis PM menjadi mediatriks QN. Q dan N sama jauh dari P,M, sehingga QN juga mediatriks PM. Diagonal saling tegak lurus dan saling membagi dua.
 
-Untuk chord XY dari lingkaran pusat O, OX=OY=r. Teorema memberi O pada mediatriks chord. Jadi garis melalui O perpendicular chord pasti membagi chord dua (keunikan pada O); bila chord diameter, O adalah midpoint. Dua lingkaran dengan pusat P≠Q, berpotongan di X,Y, masing-masing pusat sama jarak ke X,Y, jadi **garis** PQ adalah mediatriks XY. Akan tetapi ruas PQ belum tentu memuat midpoint chord seperti klaim tanpa batas pada R8 hlm.132: P=(0,0),r=3,Q=(1,0),s=2.2 menghasilkan x chord $(9-4.84+1)/2=2.58>1$, dan y=±√(9−2.58²) real bukan nol. Garis pusat memotong midpoint di luar ruas pusat. Ruas PQ memuat midpoint hanya jika posisi proyeksi berada di antara kedua pusat. Lingkaran konsentris berbeda tidak punya dua perpotongan; jika identik, perpotongan tak hingga dan garis pusat tidak unik.
+Untuk diagonal p,q, sisi $\sqrt{(p/2)^2+(q/2)^2}$. Jika p=10,q=24, sisi13. Sebaliknya jika dua diagonal segiempat sederhana saling membagi dua dan perpendicular, maka setiap sisi hipotenusa segitiga dengan kaki p/2 dan q/2, sehingga keempat sisi sama.
+
+Diagonal yang saling membagi dua juga membuat sisi berhadapan perpindahan berlawanan/sama (koordinat ujung A=−C relatif midpoint, B=−D), jadi jajargenjang. Kedua relasi perlu; dua diagonal perpendicular saja tidak memaksa belah ketupat.
+
+Untuk chord XY dari lingkaran pusat O, OX=OY=r. Teorema memberi O pada mediatriks chord. Jadi garis melalui O perpendicular chord pasti membagi chord dua (keunikan pada O); bila chord diameter, O adalah midpoint.
+
+Dua lingkaran dengan pusat P≠Q, berpotongan di X,Y, masing-masing pusat sama jarak ke X,Y, jadi **garis** PQ adalah mediatriks XY. Akan tetapi ruas PQ belum tentu memuat midpoint chord seperti klaim tanpa batas pada R8 hlm.132: P=(0,0),r=3,Q=(1,0),s=2.2 menghasilkan x chord $(9-4.84+1)/2=2.58>1$, dan y=±√(9−2.58²) real bukan nol.
+
+Garis pusat memotong midpoint di luar ruas pusat. Ruas PQ memuat midpoint hanya jika posisi proyeksi berada di antara kedua pusat. Lingkaran konsentris berbeda tidak punya dua perpotongan; jika identik, perpotongan tak hingga dan garis pusat tidak unik.
 
 ## 6. Segitiga sama kaki dan sama sisi
 
@@ -73,19 +93,35 @@ Untuk chord XY dari lingkaran pusat O, OX=OY=r. Teorema memberi O pada mediatrik
 
 Misal ABC dengan AB=AC=s dan BC=b, dengan $0<b<2s$. A ekuidistan dari B,C. Jadi tinggi AH dari A adalah mediatriks BC, $BH=CH=b/2$. Segitiga ABH dan ACH kanan berbagi AH dan kaki separuh alas sama. RT memberi ∠B=∠C dan ∠BAH=∠HAC. Jadi tinggi dari puncak sekaligus median dan bisektor. Sudut di alas sama, $\angle B=\angle C=(180-\angle A)/2$. Sebaliknya kesamaan sudut alas memaksa sisi lawan sama akan dibuktikan pada kongruensi Bab 7 R8, bukan diasumsikan. 
      
-Pythagoras memberi $h=\sqrt{s^2-b^2/4}$, luas $bh/2$. Jika s=13 dan b=10, h=12, luas60. Jika b=2s, h=0 dan bangun degenerat; b>2s tidak mungkin. Segitiga sama sisi sisi s: b=s, sehingga $h=\frac{s\sqrt3}{2}$, $A=s^2\sqrt3/4$. Semua sudut sama karena setiap pasang sisi memberi kesamaan dua sudut berhadapan; bersama jumlah 180, masing-masing 60. Jika keliling p, s=p/3, luas $p^2\sqrt3/36$. Jika luas dikali k>0, sisi dikali √k. Jika seluruh sisi dikali r, luas r² kali. Sama kaki kanan: kaki s,s, kedua sudut lain 45°, hipotenusa $s\sqrt2$; jika hipotenusa d, kaki $d/\sqrt2$. 
+Pythagoras memberi $h=\sqrt{s^2-b^2/4}$, luas $bh/2$. Jika s=13 dan b=10, h=12, luas60. Jika b=2s, h=0 dan bangun degenerat; b>2s tidak mungkin. Segitiga sama sisi sisi s: b=s, sehingga $h=\frac{s\sqrt3}{2}$, $A=s^2\sqrt3/4$.
 
-Di lingkaran, dua radius OA=OB membentuk segitiga sama kaki. Jika ∠AOB=60°, dua sudut alas juga 60. Untuk menyimpulkan semua sisi sama sekarang kita dapat menggunakan koordinat/proyeksi atau konstruksi: bentuk AB dengan radius r dan segitiga sama sisi beralas AB, sudut di dua vertex alas 60. Tetapi karena converse sudut sama belum diajarkan, lebih lurus gunakan RT: bagi chord AB di H dengan tinggi OH; ∠AOH=30. Dalam segitiga sama sisi sisi r, setelah dibagi dua, setengah sudut puncak juga 30 dan hipotenusa r. Dua segitiga kanan memiliki satu sudut lancip 30 dan hipotenusa sama. Kesamaan kaki belum RT saja; dapat melalui kongruensi ASA nanti atau konstruksi sinar unik dengan koordinat yang ditumpangkan: sejajarkan puncak, salin kedua sinar membentuk sudut 60 dan letakkan masing-masing endpoint pada jarak r yang unik di sinarnya; bangun sama sisi berpusat puncak tersebut memiliki endpoint sama. Maka AB=r, area $r^2\sqrt3/4$. Argumen terakhir menggunakan kesetaraan posisi oleh rotasi kaku sebagai intuisi yang akan diformalisasi pada transformasi; untuk konstruksi jangka, bangun segitiga sama sisi terlebih dulu dan salin sinar menurut ukuran sudut unik.
+Semua sudut sama karena setiap pasang sisi memberi kesamaan dua sudut berhadapan; bersama jumlah 180, masing-masing 60. Jika keliling p, s=p/3, luas $p^2\sqrt3/36$. Jika luas dikali k>0, sisi dikali √k. Jika seluruh sisi dikali r, luas r² kali.
+
+Sama kaki kanan: kaki s,s, kedua sudut lain 45°, hipotenusa $s\sqrt2$; jika hipotenusa d, kaki $d/\sqrt2$.
+
+Di lingkaran, dua radius OA=OB membentuk segitiga sama kaki. Jika ∠AOB=60°, dua sudut alas juga 60. Untuk menyimpulkan semua sisi sama sekarang kita dapat menggunakan koordinat/proyeksi atau konstruksi: bentuk AB dengan radius r dan segitiga sama sisi beralas AB, sudut di dua vertex alas 60.
+
+Tetapi karena converse sudut sama belum diajarkan, lebih lurus gunakan RT: bagi chord AB di H dengan tinggi OH; ∠AOH=30. Dalam segitiga sama sisi sisi r, setelah dibagi dua, setengah sudut puncak juga 30 dan hipotenusa r.
+
+Dua segitiga kanan memiliki satu sudut lancip 30 dan hipotenusa sama. Kesamaan kaki belum RT saja; dapat melalui kongruensi ASA nanti atau konstruksi sinar unik dengan koordinat yang ditumpangkan: sejajarkan puncak, salin kedua sinar membentuk sudut 60 dan letakkan masing-masing endpoint pada jarak r yang unik di sinarnya; bangun sama sisi berpusat puncak tersebut memiliki endpoint sama.
+
+Maka AB=r, area $r^2\sqrt3/4$. Argumen terakhir menggunakan kesetaraan posisi oleh rotasi kaku sebagai intuisi yang akan diformalisasi pada transformasi; untuk konstruksi jangka, bangun segitiga sama sisi terlebih dulu dan salin sinar menurut ukuran sudut unik.
 
 ### 6.1 Salin sudut dan bisektor dengan jangka
 
-Untuk sudut asli POQ dengan O puncak, pilih P,Q pada sinar masing-masing dengan OP=OQ=r. Salin ke O' dengan dua endpoint P',Q' pada jarak r dan chord P'Q'=PQ melalui konstruksi jangka. Tinggi OM dan O'M' membagi chord dua sama panjang, dan Pythagoras memberi tinggi sama. RT menyamakan setengah sudut puncak; jumlah memberi ∠POQ=∠P'O'Q'. Untuk sudut refleks, tentukan sektor luar sebagai 360 dikurangi sudut minor, bukan hanya chord; untuk nol/lurus tangani langsung karena segitiga degenerat. Bukti ini melengkapi Construction 1-3 dari Bab 5.2. 
+Untuk sudut asli POQ dengan O puncak, pilih P,Q pada sinar masing-masing dengan OP=OQ=r. Salin ke O' dengan dua endpoint P',Q' pada jarak r dan chord P'Q'=PQ melalui konstruksi jangka. Tinggi OM dan O'M' membagi chord dua sama panjang, dan Pythagoras memberi tinggi sama. RT menyamakan setengah sudut puncak; jumlah memberi ∠POQ=∠P'O'Q'.
+
+Untuk sudut refleks, tentukan sektor luar sebagai 360 dikurangi sudut minor, bukan hanya chord; untuk nol/lurus tangani langsung karena segitiga degenerat. Bukti ini melengkapi Construction 1-3 dari Bab 5.2.
      
-Untuk membagi sudut nondegenerat, ambil P,Q pada kedua sinar dengan radius sama dari O; gambar dua busur sama radius bertemu X pada sisi chord yang dipilih. O,X ekuidistan dari P,Q, sehingga OX mediatriks chord; bagian sinar dari O menuju midpoint membagi sudut minor berdasarkan hasil sama kaki. Jika X berada di sisi O atau arah berlawanan, pilih sinar yang menuju midpoint, karena garis memiliki dua arah. Untuk sudut refleks pilih sinar lawan. Sebagai latihan konstruksi, buat sudut 90 dengan tegak lurus, 60 dengan segitiga sama sisi, 45 dengan membagi 90, 30 dengan membagi 60, 15 dengan selisih 60−45 atau pembagian 30; gabungkan 60+45=105, 90+30=120, 90+45=135, 60+90=150, 180−15=165. Ukuran ideal dibuktikan dengan teorema, bukan dari ketelitian busur.
+Untuk membagi sudut nondegenerat, ambil P,Q pada kedua sinar dengan radius sama dari O; gambar dua busur sama radius bertemu X pada sisi chord yang dipilih. O,X ekuidistan dari P,Q, sehingga OX mediatriks chord; bagian sinar dari O menuju midpoint membagi sudut minor berdasarkan hasil sama kaki.
+
+Jika X berada di sisi O atau arah berlawanan, pilih sinar yang menuju midpoint, karena garis memiliki dua arah. Untuk sudut refleks pilih sinar lawan. Sebagai latihan konstruksi, buat sudut 90 dengan tegak lurus, 60 dengan segitiga sama sisi, 45 dengan membagi 90, 30 dengan membagi 60, 15 dengan selisih 60−45 atau pembagian 30; gabungkan 60+45=105, 90+30=120, 90+45=135, 60+90=150, 180−15=165. Ukuran ideal dibuktikan dengan teorema, bukan dari ketelitian busur.
 
 ### 6.2 Penalaran sudut bertingkat
 
-Dua sisi kongruen dari sebuah segitiga sama kaki membentuk puncak. Jika perpanjang kedua sisi alas, sudut luar masing-masing suplementer sudut interior yang sama, jadi sama. Jika tarik garis sejajar alas memotong dua kaki, sudut yang sehadap dengan masing-masing sudut alas sama. Jika dua titik X,Y pada alas BC memenuhi BX=YC, dengan X≠Y, keduanya simetris relatif midpoint H dari BC. Bahkan bila posisi X,Y tertukar, HX=HY; tinggi AH tegak lurus alas. Pythagoras memberi AX=AY; segitiga AXY sama kaki.
+Dua sisi kongruen dari sebuah segitiga sama kaki membentuk puncak. Jika perpanjang kedua sisi alas, sudut luar masing-masing suplementer sudut interior yang sama, jadi sama. Jika tarik garis sejajar alas memotong dua kaki, sudut yang sehadap dengan masing-masing sudut alas sama.
+
+Jika dua titik X,Y pada alas BC memenuhi BX=YC, dengan X≠Y, keduanya simetris relatif midpoint H dari BC. Bahkan bila posisi X,Y tertukar, HX=HY; tinggi AH tegak lurus alas. Pythagoras memberi AX=AY; segitiga AXY sama kaki.
 
 Rangkaian sudut: E,A,B segaris dalam urutan itu; D,C,B segaris dalam urutan itu; C dan D di sisi yang sama relatif garis AB. Misal BC=CA=AD, dan ∠ABC=x. Dalam ABC, BC=CA, sehingga ∠BAC=x dan ∠BCA=180−2x. Sudut ∠ACD=2x sebagai suplementer. CA=AD dalam ACD memberi ∠ADC=2x, ∠CAD=180−4x. Di A, ∠EAD=180−∠DAC−∠CAB=3x. Syarat susunan titik menjamin sektor yang ditambah tidak bertumpang tindih; jangan menjumlahkan sudut bernama sama di gambar yang berbeda tanpa konfigurasi.
 

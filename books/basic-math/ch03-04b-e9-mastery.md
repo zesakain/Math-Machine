@@ -21,7 +21,9 @@ Peta ini mengubah daftar tujuan menjadi sesuatu yang dapat dilakukan di atas ker
 
 **Akar:** untuk $a>0$, ada tepat dua real $t$ dengan $t^2=a$, yaitu $\sqrt a$ dan $-\sqrt a$. Untuk $a=0$, hanya nol; untuk $a<0$, tidak ada real. Tanda radikal menentukan radikan, sedangkan minus di luar menentukan lawan akar utama. Khusus $\sqrt{a^2}=|a|$ untuk semua real, bukan selalu $a$.
 
-Bilangan rasional nonnegatif adalah kuadrat rasional bila akar utamanya rasional. Contoh $49/121$ kuadrat rasional, akar $7/11$. Jika radikan integer positif bukan kuadrat, akarnya irasional (bukti faktorisasi prima di 3.3 C). Untuk radikan rasional nonnegatif, gunakan pecahan dalam bentuk paling sederhana; pembilang dan penyebut harus kuadrat integer agar akarnya rasional. Jangan memakai klaim “radikan bukan kuadrat” tanpa menyebut kelas bilangan: setiap real nonnegatif adalah kuadrat dari suatu real.
+Bilangan rasional nonnegatif adalah kuadrat rasional bila akar utamanya rasional. Contoh $49/121$ kuadrat rasional, akar $7/11$. Jika radikan integer positif bukan kuadrat, akarnya irasional (bukti faktorisasi prima di 3.3 C).
+
+Untuk radikan rasional nonnegatif, gunakan pecahan dalam bentuk paling sederhana; pembilang dan penyebut harus kuadrat integer agar akarnya rasional. Jangan memakai klaim “radikan bukan kuadrat” tanpa menyebut kelas bilangan: setiap real nonnegatif adalah kuadrat dari suatu real.
 
 **Produk:** $\sqrt a\sqrt b=\sqrt{ab}$ bila $a,b\ge0$. Jika salah satu negatif, di sistem real akar faktor mungkin tidak terdefinisi bahkan jika $ab\ge0$. **Hasil bagi:** $\sqrt a/\sqrt b=\sqrt{a/b}$ dengan $a\ge0,b>0$. Bila $a/b\ge0$ karena keduanya negatif, akar quotient asli bisa hidup tetapi pemisahan faktor tidak hidup.
 
@@ -65,7 +67,13 @@ $\sqrt{6(x-1)}=x-1$ mengharuskan $x\ge1$. Letakkan $t=x-1\ge0$. Kuadrat memberi 
 
 $\sqrt{x^2+12}+4=x$ tidak ada solusi: $\sqrt{x^2+12}>|x|\ge x$. Menambahkan 4 hanya memperbesar sisi kiri. Ini bukti urutan, bukan hasil pembulatan.
 
-**Audit editorial sumber:** R2 hlm. 710 butir 9.563 hanya memuat ekspresi akar tanpa ruas kesamaan; tidak cukup informasi untuk menentukan himpunan solusi persamaan tertentu. Paket ini menggantinya dengan soal baru yang lengkap dan satu pertanyaan domain yang jelas perintahnya, bukan merekonstruksi soal yang hilang. Kunci 9.566(b), hlm. 726, mencetak jarak sekitar 12,31 cm; dari angka model sumber hasil aljabar adalah $\sqrt{224/42}=\sqrt{16/3}\approx2,31$ cm. Angka 12,31 bukan hasil persamaan tersebut. Kunci soal pendulum 9.477 menuliskan cm ketika soal meminta ft; satuan harus diperiksa. Sejumlah kunci bentuk kuadrat polinomial (misalnya 9.492/572/573) mengeluarkan faktor tanpa nilai mutlak; kita mempertahankan mutlak kecuali domain memberi tanda yang diperlukan. Pada soal 9.574 penyebut jumlah dapat mempunyai konjugat nol; cabang sah tidak boleh dibuang. Klaim cakupan berarti seluruh keterampilan ditulis dengan koreksi penalaran, bukan setiap kesalahan cetak ditiru.
+**Audit editorial sumber:** R2 hlm. 710 butir 9.563 hanya memuat ekspresi akar tanpa ruas kesamaan; tidak cukup informasi untuk menentukan himpunan solusi persamaan tertentu. Paket ini menggantinya dengan soal baru yang lengkap dan satu pertanyaan domain yang jelas perintahnya, bukan merekonstruksi soal yang hilang.
+
+Kunci 9.566(b), hlm. 726, mencetak jarak sekitar 12,31 cm; dari angka model sumber hasil aljabar adalah $\sqrt{224/42}=\sqrt{16/3}\approx2,31$ cm. Angka 12,31 bukan hasil persamaan tersebut. Kunci soal pendulum 9.477 menuliskan cm ketika soal meminta ft; satuan harus diperiksa.
+
+Sejumlah kunci bentuk kuadrat polinomial (misalnya 9.492/572/573) mengeluarkan faktor tanpa nilai mutlak; kita mempertahankan mutlak kecuali domain memberi tanda yang diperlukan. Pada soal 9.574 penyebut jumlah dapat mempunyai konjugat nol; cabang sah tidak boleh dibuang.
+
+Klaim cakupan berarti seluruh keterampilan ditulis dengan koreksi penalaran, bukan setiap kesalahan cetak ditiru.
 
 ## 4. Cara memakai paket
 
@@ -415,4 +423,6 @@ Target 20/25; soal 3, 7, 8, 9, 20, 21 dan 24 adalah batas keselamatan konseptual
 - Butir 18–24: 3.4 A, isolasi akar, catat tanda, kuadrat dan cek setiap calon.
 - Butir 25: model dan domain integer, hasil balik mesti memberi target saat disubstitusikan.
 
-Audit paket: sumber dibaca sampai akhir Bab 9 termasuk seluruh paket jawaban, 130 latihan tambahan baru dan 25 soal evaluasi baru dengan 155 pembahasan; 108 pemeriksaan simbolik eksak, 312 substitusi eksak, 52 pemeriksaan cabang/domain, 34 pemeriksaan himpunan solusi dengan domain real dan filter calon; soal konsep, unit model dan identitas naratif ditinjau. Ini memastikan cakupan paket, bukan memastikan pembaca sudah menguasai konsep. Bila gerbang belum tercapai, ulangi kelompok terkait, bukan hanya kunci.
+Audit paket: sumber dibaca sampai akhir Bab 9 termasuk seluruh paket jawaban, 130 latihan tambahan baru dan 25 soal evaluasi baru dengan 155 pembahasan; 108 pemeriksaan simbolik eksak, 312 substitusi eksak, 52 pemeriksaan cabang/domain, 34 pemeriksaan himpunan solusi dengan domain real dan filter calon; soal konsep, unit model dan identitas naratif ditinjau.
+
+Ini memastikan cakupan paket, bukan memastikan pembaca sudah menguasai konsep. Bila gerbang belum tercapai, ulangi kelompok terkait, bukan hanya kunci.

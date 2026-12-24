@@ -84,7 +84,9 @@ $10x^2-29x+18=(x-2)(10x-9).$
 
 Heuristik sumber: mulai dari pasangan “tengah” (misalnya 3 dan 4 sebelum 1 dan 12) sering lebih cepat, tetapi tidak memberi jaminan. Contoh $10x^2-29x+18$ justru menggunakan pasangan 1 dan 10. Gunakan petunjuk hanya untuk mengatur urutan, bukan untuk meninggalkan kandidat yang belum diperiksa.
 
-**Pencarian lengkap.** Untuk $a>0$ pilih setiap pembagi positif $p\le \sqrt a$ dan $r=a/p$. Setiap pasangan awal dapat diurutkan karena pertukaran seluruh faktor tidak mengubah produk. Untuk $c\ne0$, pilih setiap pembagi positif atau negatif $q$ dari $c$ dan $s=c/q$. Dengan memilih semua $q$ bertanda kita juga menguji kedua penempatan suatu pasangan magnitudo. Jika $p=r$ beberapa kemungkinan duplikat, boleh dilewati. Hitung silang $ps+qr$ untuk setiap kombinasi. Tidak menemukan kandidat setelah enumerasi lengkap adalah bukti tidak ada produk dua binomial integer yang terstruktur demikian.
+**Pencarian lengkap.** Untuk $a>0$ pilih setiap pembagi positif $p\le \sqrt a$ dan $r=a/p$. Setiap pasangan awal dapat diurutkan karena pertukaran seluruh faktor tidak mengubah produk. Untuk $c\ne0$, pilih setiap pembagi positif atau negatif $q$ dari $c$ dan $s=c/q$.
+
+Dengan memilih semua $q$ bertanda kita juga menguji kedua penempatan suatu pasangan magnitudo. Jika $p=r$ beberapa kemungkinan duplikat, boleh dilewati. Hitung silang $ps+qr$ untuk setiap kombinasi. Tidak menemukan kandidat setelah enumerasi lengkap adalah bukti tidak ada produk dua binomial integer yang terstruktur demikian.
 
 Contoh kegagalan: $5x^2+3x+7$ mempunyai $p=1,r=5$, $q,s$ positif karena $c,b>0$. Hanya $(1,7)$ dan $(7,1)$; silang masing-masing 12 dan 36, bukan 3. Jadi tidak ada faktor integer linear. Ini lebih kuat daripada “sudah mencoba satu kali”.
 
@@ -225,7 +227,11 @@ Lebar $w>0$ cm, panjang 8 cm lebih panjang daripada lebar, luas 105 cm². $w(w+8
 
 ### Dua persegi dengan pusat sama
 
-Persegi interior memiliki sisi 10 cm. Persegi eksterior mempunyai luas 324 cm², pusat dan orientasi sama. Jika $d\ge0$ adalah lebar celah per sisi, sisi luar ialah $10+2d$. Jadi bentuk nol $(10+2d)^2-324=4(d^2+10d-56)=4(d+14)(d-4)$. Mengapa ada 2? Tambahan terjadi pada **kedua sisi** garis lebar. R2 latihan 6.371 mengaitkan trinomial dengan jarak tepi; persamaan yang dicetak sesuai jika peubah adalah selisih panjang sisi, yaitu dua kali jarak tepi per sisi, bukan jarak itu sendiri. Kita pisahkan definisi peubah agar model konsisten; jangan menuduh hasil faktorisasi trinomialnya salah, karena faktornya dapat diverifikasi terlepas dari narasi.
+Persegi interior memiliki sisi 10 cm. Persegi eksterior mempunyai luas 324 cm², pusat dan orientasi sama. Jika $d\ge0$ adalah lebar celah per sisi, sisi luar ialah $10+2d$. Jadi bentuk nol $(10+2d)^2-324=4(d^2+10d-56)=4(d+14)(d-4)$.
+
+Mengapa ada 2? Tambahan terjadi pada **kedua sisi** garis lebar. R2 latihan 6.371 mengaitkan trinomial dengan jarak tepi; persamaan yang dicetak sesuai jika peubah adalah selisih panjang sisi, yaitu dua kali jarak tepi per sisi, bukan jarak itu sendiri.
+
+Kita pisahkan definisi peubah agar model konsisten; jangan menuduh hasil faktorisasi trinomialnya salah, karena faktornya dapat diverifikasi terlepas dari narasi.
 
 ### Kotak tanpa tutup
 
@@ -245,7 +251,9 @@ Semuanya kembali pada hukum yang sama: distribusi, pangkat, keterbagian, kelas k
 
 ## 11. Latihan bertingkat
 
-Kerjakan dengan menggunakan GCF dan menjaga tanda. Nomor 1–40 melatih percobaan terarah atau collect–discard; 41–72 GCF bertanda, variasi multipeubah, pangkat tinggi dan substitusi, sebagian menggunakan kedua metode; 73–83 menguji kegagalan pasangan; 84–107 adalah bukti, kasus batas, bentuk nonhomogen, konteks model dan review. Pada collect–discard tulis eksplisit pembagian produk sementara oleh a. Pada percobaan, periksa kedua penempatan dan jangan mengandalkan kecocokan ujung saja. Latihan model meminta faktorisasi, bukan memilih akar fisik. 
+Kerjakan dengan menggunakan GCF dan menjaga tanda. Nomor 1–40 melatih percobaan terarah atau collect–discard; 41–72 GCF bertanda, variasi multipeubah, pangkat tinggi dan substitusi, sebagian menggunakan kedua metode; 73–83 menguji kegagalan pasangan; 84–107 adalah bukti, kasus batas, bentuk nonhomogen, konteks model dan review.
+
+Pada collect–discard tulis eksplisit pembagian produk sementara oleh a. Pada percobaan, periksa kedua penempatan dan jangan mengandalkan kecocokan ujung saja. Latihan model meminta faktorisasi, bukan memilih akar fisik.
 
 1. Faktorkan dengan percobaan terarah: $6 x^{2} + 31 x + 35$.
 2. Faktorkan dengan percobaan terarah: $12 y^{2} + 29 y + 14$.
@@ -533,6 +541,8 @@ Selesaikan 25 soal tanpa melihat pembahasan. Nomor 1–12 metode dan variasi ben
 - Pada kuadrat integer satu peubah, ketiadaan pasangan AC lengkap menolak faktor linear rasional; kelas real harus diperiksa tersendiri. Pada bentuk substitusi nonhomogen, kegagalan pola bukan bukti tak teruraikan.
 - Model memerlukan variabel dan domain yang jujur. Faktorisasi bukan memilih solusi fisik.
 
-**Jejak cakupan.** §6.8.1–6.8.4: pengantar, dua metode, diagram silang, pencarian penempatan, tanda, GCF sebelum/ sesudah, dua peubah dan kasus gagal; §6.8.5–6.8.6: heuristik faktor tengah, uji lengkap dan collect–discard; §6.8.7–6.8.8: pembagian pengali tepat, contoh satu/multipeubah, seluruh praktik; §6.8.9: semua keluarga latihan monik/nonmonik dan tanda, GCF/pangkat tinggi, dua peubah, bentuk nonhomogen 6.380/6.382, empat konteks model dan batas domain; §6.8.10: lima review (pangkat majemuk, produk, kuadrat, persamaan linear, faktorisasi monik/GCF). Sumber hlm. 389–390 diperjelas pada dua kekeliruan label/pengali; konteks persegi hlm. 392 membedakan celah per sisi dari selisih panjang sisi. Bukti perlu/cukup AC, pembagian dan primitivitas, kelas rasional/real, enumerasi lengkap dan konteks orisinal merupakan pendalaman. 107 latihan, 25 evaluasi, 132 pembahasan terpisah, 434 pemeriksaan simbolik melalui aritmetika koefisien/eksponen dan ekspansi SymPy, 1.302 substitusi eksak, 208 pemeriksaan enumerasi, 57 rumus manual, serta tinjauan konseptual terpisah.
+**Jejak cakupan.** §6.8.1–6.8.4: pengantar, dua metode, diagram silang, pencarian penempatan, tanda, GCF sebelum/ sesudah, dua peubah dan kasus gagal; §6.8.5–6.8.6: heuristik faktor tengah, uji lengkap dan collect–discard; §6.8.7–6.8.8: pembagian pengali tepat, contoh satu/multipeubah, seluruh praktik; §6.8.9: semua keluarga latihan monik/nonmonik dan tanda, GCF/pangkat tinggi, dua peubah, bentuk nonhomogen 6.380/6.382, empat konteks model dan batas domain; §6.8.10: lima review (pangkat majemuk, produk, kuadrat, persamaan linear, faktorisasi monik/GCF).
+
+Sumber hlm. 389–390 diperjelas pada dua kekeliruan label/pengali; konteks persegi hlm. 392 membedakan celah per sisi dari selisih panjang sisi. Bukti perlu/cukup AC, pembagian dan primitivitas, kelas rasional/real, enumerasi lengkap dan konteks orisinal merupakan pendalaman. 107 latihan, 25 evaluasi, 132 pembahasan terpisah, 434 pemeriksaan simbolik melalui aritmetika koefisien/eksponen dan ekspansi SymPy, 1.302 substitusi eksak, 208 pemeriksaan enumerasi, 57 rumus manual, serta tinjauan konseptual terpisah.
 
 Berikutnya: Bab 3.2 F (paket E6) membaca utuh tujuan §6.1, ringkasan §6.9, suplementasi §6.10, uji kompetensi §6.11 serta S6. Barulah seluruh komponen Bab 6 sumber ditutup setelah audit. Belum diklaim tuntas pada bab ini.

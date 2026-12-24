@@ -36,7 +36,9 @@ Maka
 \left(x+\frac b{2a}\right)^2=\frac{b^2-4ac}{4a^2}.
 ```
 
-Setiap langkah ekuivalen. Denominator $4a^2>0$. Jika pembilang negatif, ruas kanan negatif dan tidak ada real yang memenuhi. Jika pembilang nonnegatif, kita boleh mengambil kedua cabang. Hati-hati: $\sqrt{4a^2}=2|a|$, bukan $2a$ ketika $a<0$, dan bukan akar utama dengan dua tanda. Karena tanda $\pm$ luar menghasilkan satu himpunan dua cabang, mengganti $2|a|$ oleh $2a$ hanya menukar label cabang jika $a<0$; himpunannya sama. Untuk menghindari kebingungan, kalikan persamaan kuadrat di atas oleh $4a^2$ sebelum mengekstrak:
+Setiap langkah ekuivalen. Denominator $4a^2>0$. Jika pembilang negatif, ruas kanan negatif dan tidak ada real yang memenuhi. Jika pembilang nonnegatif, kita boleh mengambil kedua cabang. Hati-hati: $\sqrt{4a^2}=2|a|$, bukan $2a$ ketika $a<0$, dan bukan akar utama dengan dua tanda.
+
+Karena tanda $\pm$ luar menghasilkan satu himpunan dua cabang, mengganti $2|a|$ oleh $2a$ hanya menukar label cabang jika $a<0$; himpunannya sama. Untuk menghindari kebingungan, kalikan persamaan kuadrat di atas oleh $4a^2$ sebelum mengekstrak:
 
 ```math
 (2ax+b)^2=b^2-4ac.
@@ -161,7 +163,9 @@ Identitas $ax^2+bx+c=a(x+b/(2a))^2-\Delta/(4a)$ memperlihatkan bagaimana diskrim
 - $\sqrt{108}-\sqrt{75}=6\sqrt3-5\sqrt3=\sqrt3$.
 - Dengan melengkapkan kuadrat, $x^2-6x-16=0$ menjadi $(x-3)^2=25$, akar 8, −2.
 
-Kredit sumber: R2 Ellis–Burzynski §10.6 hlm. 755–763, jawaban 803–805; R1 Serge Lang Basic Mathematics Bab 4 hlm. 83–89 (seluruh derivasi melengkapkan kuadrat, rumus dan 16 latihan termasuk koefisien irasional serta permintaan solusi dalam sistem lebih besar). Koreksi mutlak, derivasi alternatif, pembuktian invers kompleks dan klasifikasi tanda merupakan pendalaman independen. Pengantar kompleks di sini memenuhi kewajiban latihan R1 Bab 4; seksinya sendiri pada R1 Bab 15 tetap terbuka untuk pembacaan dan audit penuh.
+Kredit sumber: R2 Ellis–Burzynski §10.6 hlm. 755–763, jawaban 803–805; R1 Serge Lang Basic Mathematics Bab 4 hlm. 83–89 (seluruh derivasi melengkapkan kuadrat, rumus dan 16 latihan termasuk koefisien irasional serta permintaan solusi dalam sistem lebih besar).
+
+Koreksi mutlak, derivasi alternatif, pembuktian invers kompleks dan klasifikasi tanda merupakan pendalaman independen. Pengantar kompleks di sini memenuhi kewajiban latihan R1 Bab 4; seksinya sendiri pada R1 Bab 15 tetap terbuka untuk pembacaan dan audit penuh.
 
 ## 9. Latihan bertingkat (137 soal)
 

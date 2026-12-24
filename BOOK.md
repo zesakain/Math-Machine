@@ -563,13 +563,25 @@ Lang, *Basic Mathematics*, Bab 1 §1 hlm.5–8 sampai heading §2 (PDF 21–24),
 
 ##### Unit dan referensi berbeda
 
-Garis bilangan memakai unit konsisten; dari 0 ke 1 jarak satu unit, dari 1 ke 2 juga satu. Hubungan $5+(-3)=2$ abstrak, tetapi saat mengukur panjang, unit meter dan cm tidak boleh dijumlahkan tanpa konversi. Nol di meja referensi tidak selalu berarti tidak adanya benda. Pada termometer Celsius, 0°C bukan tidak ada energi panas; itu referensi skala. Jika pembacaan mula −8°C dan naik 12°C, pembacaan akhir 4°C. Perubahan 12, bukan temperature 12. Jika turun 15°C dari 6°C, pembacaan −9°C. Penurunan bergerak ke kiri pada garis horizontal atau turun pada termometer vertikal. Pada skala Fahrenheit model operasi kenaikan/penurunan sama setelah memilih unit; jangan menambahkan perubahan dalam unit berbeda sebelum menyamakan.
+Garis bilangan memakai unit konsisten; dari 0 ke 1 jarak satu unit, dari 1 ke 2 juga satu. Hubungan $5+(-3)=2$ abstrak, tetapi saat mengukur panjang, unit meter dan cm tidak boleh dijumlahkan tanpa konversi. Nol di meja referensi tidak selalu berarti tidak adanya benda.
 
-Waktu juga dapat memakai origin kejadian yang disepakati. Misalnya t=0 saat eksperimen dimulai; t=−5 hari berarti lima hari sebelum, bukan durasi negatif. R1 memberi model penomoran tahun relatif ke suatu kejadian historis. Ini **konvensi koordinat abstrak**, bukan klaim bahwa penanggalan SM/M tradisional mempunyai tahun 0. Dalam penomoran tahun astronomis, tahun 0 sesuai 1 SM, −1 sesuai 2 SM; dalam sistem tradisional setelah 1 SM langsung 1 M. Dengan mendefinisikan origin sendiri, penomoran signed dapat dibuat konsisten. Misal kejadian pada t=−7 dan t=5 selisih waktunya 12 unit. Pastikan pembacaan referensi jelas.
+Pada termometer Celsius, 0°C bukan tidak ada energi panas; itu referensi skala. Jika pembacaan mula −8°C dan naik 12°C, pembacaan akhir 4°C. Perubahan 12, bukan temperature 12. Jika turun 15°C dari 6°C, pembacaan −9°C.
+
+Penurunan bergerak ke kiri pada garis horizontal atau turun pada termometer vertikal. Pada skala Fahrenheit model operasi kenaikan/penurunan sama setelah memilih unit; jangan menambahkan perubahan dalam unit berbeda sebelum menyamakan.
+
+Waktu juga dapat memakai origin kejadian yang disepakati. Misalnya t=0 saat eksperimen dimulai; t=−5 hari berarti lima hari sebelum, bukan durasi negatif. R1 memberi model penomoran tahun relatif ke suatu kejadian historis.
+
+Ini **konvensi koordinat abstrak**, bukan klaim bahwa penanggalan SM/M tradisional mempunyai tahun 0. Dalam penomoran tahun astronomis, tahun 0 sesuai 1 SM, −1 sesuai 2 SM; dalam sistem tradisional setelah 1 SM langsung 1 M.
+
+Dengan mendefinisikan origin sendiri, penomoran signed dapat dibuat konsisten. Misal kejadian pada t=−7 dan t=5 selisih waktunya 12 unit. Pastikan pembacaan referensi jelas.
 
 ##### N1, N2 dan unary minus
 
-R1 menyatakan N1: a+0=a, berlaku setiap integer. Dari komutatif, 0+a=a. N2: a+(−a)=0=(−a)+a. Jika a=0, opposite nol juga nol. Unary minus adalah operator **lawan**, bukan label hasil negatif. Bila a=−4, −a=4; bila a=7, −a=−7; bila a=0, −a=0. Dalam garis bilangan, a dan −a berada pada sisi opposite pada jarak sama dari origin, kecuali a=0 (satu titik yang sama). Pengulangan unary minus membalik arah setiap kali; −(−a)=a. Bukti formal dari aturan penjumlahan dicatat di Bab 1.2, not just intuition geometric. Sum dan product integers merupakan integers; closure merupakan pernyataan tentang kumpulan, bukan nilai tertentu. Pengurangan sebagai a+(−b) juga integer. Division tidak selalu integer (1/2). 
+R1 menyatakan N1: a+0=a, berlaku setiap integer. Dari komutatif, 0+a=a. N2: a+(−a)=0=(−a)+a. Jika a=0, opposite nol juga nol. Unary minus adalah operator **lawan**, bukan label hasil negatif. Bila a=−4, −a=4; bila a=7, −a=−7; bila a=0, −a=0.
+
+Dalam garis bilangan, a dan −a berada pada sisi opposite pada jarak sama dari origin, kecuali a=0 (satu titik yang sama). Pengulangan unary minus membalik arah setiap kali; −(−a)=a. Bukti formal dari aturan penjumlahan dicatat di Bab 1.2, not just intuition geometric.
+
+Sum dan product integers merupakan integers; closure merupakan pernyataan tentang kumpulan, bukan nilai tertentu. Pengurangan sebagai a+(−b) juga integer. Division tidak selalu integer (1/2).
 
 ##### Latihan sumber tambahan (orisinal)
 
@@ -720,7 +732,9 @@ Kredit: R1 §3 hlm. 14–17, aturan distribusi dan derivasi tanda; R2 §3.6 hlm.
 
 Dalam 5 + 5 + 5 ada tiga suku. Dalam 5 · 5 · 5 ada tiga faktor. Kedua pengulangan berbeda: pertama adalah 3 · 5 = 15, kedua 5³ = 125.
 
-**Definisi.** Bila a bulat dan n bulat positif, aⁿ didefinisikan sebagai hasil kali n buah faktor a. n = 1 memberi a; eksponen 2 disebut kuadrat (square), eksponen 3 kubik (cube). Mengapa nama geometris? Persegi dengan sisi a positif memiliki a² unit persegi sebagai luas, kubus bersisi a memiliki a³ unit kubik sebagai volume apabila a diukur dalam satuan panjang. Persegi dan kubus bukan pangkat itu sendiri; model geometris memotivasi nama. Etimologi: square berakar pada Latin quadrare (membuat persegi), melalui Prancis; cube dari Latin cubus, yang berasal dari Yunani kybos (dadu/kubus). Lihat H6. Konsep luas dan volume akan diperinci dalam geometri 6.2/9.1.
+**Definisi.** Bila a bulat dan n bulat positif, aⁿ didefinisikan sebagai hasil kali n buah faktor a. n = 1 memberi a; eksponen 2 disebut kuadrat (square), eksponen 3 kubik (cube). Mengapa nama geometris? Persegi dengan sisi a positif memiliki a² unit persegi sebagai luas, kubus bersisi a memiliki a³ unit kubik sebagai volume apabila a diukur dalam satuan panjang.
+
+Persegi dan kubus bukan pangkat itu sendiri; model geometris memotivasi nama. Etimologi: square berakar pada Latin quadrare (membuat persegi), melalui Prancis; cube dari Latin cubus, yang berasal dari Yunani kybos (dadu/kubus). Lihat H6. Konsep luas dan volume akan diperinci dalam geometri 6.2/9.1.
 
 ##### 3.1 Basis menentukan batas operasi
 
@@ -803,7 +817,9 @@ Cek x=1: bentuk asli 3·(-2)·3=-18, bentuk akhir 2-1-13-6=-18. Lagi-lagi cek bu
 
 ##### 3.4 Perubahan yang berulang
 
-Bayangkan ada 7 kartu di meja, dan setiap ronde mekanisme menggandakan jumlah kartu menjadi tiga kali semula. Pada ronde awal (belum ada perubahan), 7. Ronde 1: 7 · 3 = 21. Ronde 2: 7 · 3 · 3 = 63. Ronde 3: 189. Untuk n ronde positif, N = 7 · 3ⁿ. Ini **model**: asumsi pengali tepat tiga tiap ronde. Dunia nyata tidak otomatis mematuhi asumsi itu. Jangan mengganti n ronde dengan n kali penambahan 3. Pada ronde 4, jumlah 567, bukan 7 + 12. Untuk n=0, kita tahu N=7 dari keadaan awal, belum perlu hukum pangkat nol.
+Bayangkan ada 7 kartu di meja, dan setiap ronde mekanisme menggandakan jumlah kartu menjadi tiga kali semula. Pada ronde awal (belum ada perubahan), 7. Ronde 1: 7 · 3 = 21. Ronde 2: 7 · 3 · 3 = 63. Ronde 3: 189.
+
+Untuk n ronde positif, N = 7 · 3ⁿ. Ini **model**: asumsi pengali tepat tiga tiap ronde. Dunia nyata tidak otomatis mematuhi asumsi itu. Jangan mengganti n ronde dengan n kali penambahan 3. Pada ronde 4, jumlah 567, bukan 7 + 12. Untuk n=0, kita tahu N=7 dari keadaan awal, belum perlu hukum pangkat nol.
 
 Kredit §3: R1 §3 hlm. 18–22 sampai sebelum §4 (ketiga hukum, identitas tingkat dua, perkalian tiga ekspresi, latihan ekspansi kubik/tingkat empat, pertumbuhan berulang); R2 §1.2 hlm. 8–10 dan §2.5 hlm. 71–79 (cakupan basis, mengembangkan produk, kontra-contoh dan urutan operasi). Semua derivasi dan angka latihan merupakan pengembangan orisinal.
 
@@ -843,7 +859,11 @@ a=dq+r,\qquad 0\le r<d.
 
 q adalah hasil bagi bulat, r sisa. Ini teorema pembagian Euclidean. Kata Euclidean merujuk Euclid; relasi pembagi dan sisa menjadi dasar algoritme Euclid. Istilah pembagian Euclidean di sini tidak mengklaim notasi modern ini ditulis persis seperti itu oleh Euclid. Untuk contoh 19 dan 4: 19=4·4+3, q=4, r=3. Mengapa tidak q=3, r=7? Karena 7 masih dapat dibuat satu kelompok 4; sisa yang sah harus lebih kecil dari d.
 
-**Alasan keberadaan.** Pada garis bilangan, tandai semua kelipatan d: …,-2d,-d,0,d,2d,…. Jarak antara kelipatan berurutan tepat d. Karena d positif, semua bilangan bulat terletak di tepat satu interval dari dq sampai sebelum d(q+1). a-dq adalah jarak bilangan bulat dalam interval itu. Ketika a negatif, aturan yang sama tetap ada: -19=4(-5)+1. Perhatikan -19 bukan 4(-4)-3 dalam konvensi sisa nonnegatif, meskipun persamaan terakhir benar. Kita sengaja menetapkan batas sisa agar representasi tunggal. Dasar keberadaan interval ini ialah bahwa kelipatan positif dan negatif berkembang tanpa batas, sifat garis bilangan bulat yang telah dibangun pada Bab 0.1.
+**Alasan keberadaan.** Pada garis bilangan, tandai semua kelipatan d: …,-2d,-d,0,d,2d,…. Jarak antara kelipatan berurutan tepat d. Karena d positif, semua bilangan bulat terletak di tepat satu interval dari dq sampai sebelum d(q+1). a-dq adalah jarak bilangan bulat dalam interval itu.
+
+Ketika a negatif, aturan yang sama tetap ada: -19=4(-5)+1. Perhatikan -19 bukan 4(-4)-3 dalam konvensi sisa nonnegatif, meskipun persamaan terakhir benar. Kita sengaja menetapkan batas sisa agar representasi tunggal.
+
+Dasar keberadaan interval ini ialah bahwa kelipatan positif dan negatif berkembang tanpa batas, sifat garis bilangan bulat yang telah dibangun pada Bab 0.1.
 
 **Alasan keunikan.** Andaikan a=dq+r=dq'+r' dengan r dan r' keduanya di antara nol dan d-1. Kurangkan:
 
@@ -963,7 +983,9 @@ Maka ax≡by (mod d). Ini bukan kebetulan pola lampu, melainkan bukti umum. Seba
 
 Kontra-contoh pembatalan: 2·1≡2·4 (mod 6) karena 2 dan 8 berselisih kelipatan 6. Tetapi 1 tidak kongruen 4 modulo 6. Hukum pembatalan biasa tidak otomatis berlaku, karena kelipatan 6 yang terbentuk dapat berasal dari faktor 2. Ini persiapan penalaran aljabar yang lebih teliti.
 
-**Bukti dengan semua kasus sisa.** Jika 3 membagi n², tunjukkan bahwa 3 membagi n. Ada tepat tiga kemungkinan sisa n modulo 3, yaitu 0,1,2. Mengkuadratkan sisa menghasilkan 0,1,4, dengan sisa modulo 3 masing-masing 0,1,1. Hanya kasus pertama dapat menghasilkan sisa 0. Jadi n≡0 (mod 3), sehingga 3 | n. Kita tidak menguji banyak angka; tiga kasus menutupi semua bilangan, termasuk bilangan negatif. Contoh ini mengembangkan jenis pembuktian yang sama untuk modulus lain, misalnya apakah 4 dapat membagi n² bila n ganjil.
+**Bukti dengan semua kasus sisa.** Jika 3 membagi n², tunjukkan bahwa 3 membagi n. Ada tepat tiga kemungkinan sisa n modulo 3, yaitu 0,1,2. Mengkuadratkan sisa menghasilkan 0,1,4, dengan sisa modulo 3 masing-masing 0,1,1.
+
+Hanya kasus pertama dapat menghasilkan sisa 0. Jadi n≡0 (mod 3), sehingga 3 | n. Kita tidak menguji banyak angka; tiga kasus menutupi semua bilangan, termasuk bilangan negatif. Contoh ini mengembangkan jenis pembuktian yang sama untuk modulus lain, misalnya apakah 4 dapat membagi n² bila n ganjil.
 
 Kredit §6.3: R1 §4, latihan terakhir hlm. 26 sebelum §5 (kongruensi, pelestarian jumlah/produk, bukti dengan sisa). Model siklus, bukti aljabar dan contoh pembatalan ditulis ulang sebagai penurunan orisinal, tidak mengulang soal sumber.
 
@@ -999,7 +1021,9 @@ Jadi 420 = 2²·3·5·7. Cek 4·3·5·7=420. Pohon faktor lain dapat mulai 420=2
 
 Untuk bilangan lebih panjang, misalnya 417316, pembagian tepat oleh 2 memberi 208658, lalu 104329. Bilangan 104329=289·361=17²·19²; untuk menemukannya dengan prosedur, uji prima berurutan: 3,5,7,11,13 tidak membagi 104329, lalu 17 membagi dan quotient 6137=17·361. Setelah dua kali bagi 17, lanjutkan dengan 19 dua kali sampai 1. Jadi 417316=2²·17²·19² (cek 4·289·361=417316). Prinsip tidak berubah ketika angka membesar.
 
-Untuk 360, 360=2·180=2²·90=2³·45=2³·3·15=2³·3²·5. Diperoleh tiga faktor 2, dua faktor 3 dan satu faktor 5. Pangkat terbesar dari 2 yang membagi 360 adalah 2³=8, karena sisa quotient 45 ganjil. Pangkat terbesar dari 3 adalah 3²=9, karena quotient 40 tak terbagi 3. Untuk 1, tidak ada faktor prima yang perlu dikalikan. Dalam pembukuan dekomposisi, hasil kali tanpa faktor ditetapkan 1, identitas perkalian. Ini bukan faktorisasi prima dua atau lebih faktor; 1 bukan anggota daftar prima.
+Untuk 360, 360=2·180=2²·90=2³·45=2³·3·15=2³·3²·5. Diperoleh tiga faktor 2, dua faktor 3 dan satu faktor 5. Pangkat terbesar dari 2 yang membagi 360 adalah 2³=8, karena sisa quotient 45 ganjil. Pangkat terbesar dari 3 adalah 3²=9, karena quotient 40 tak terbagi 3.
+
+Untuk 1, tidak ada faktor prima yang perlu dikalikan. Dalam pembukuan dekomposisi, hasil kali tanpa faktor ditetapkan 1, identitas perkalian. Ini bukan faktorisasi prima dua atau lebih faktor; 1 bukan anggota daftar prima.
 
 ##### 7.3 Mengapa cara memfaktorkan tidak boleh menghasilkan struktur berbeda?
 
@@ -1007,7 +1031,11 @@ Untuk 360, 360=2·180=2²·90=2³·45=2³·3·15=2³·3²·5. Diperoleh tiga fak
 
 Bagian keberadaan bisa kita pahami sekarang. Jika n prima, daftar terdiri dari n saja. Jika komposit, n=ab dengan 1<a<n dan 1<b<n. Lakukan hal yang sama untuk faktor komposit. Setiap cabang turun ke bilangan positif yang lebih kecil, sehingga tidak dapat berlanjut selamanya. Pada akhirnya semua ujung berupa prima.
 
-Keunikan tidak terbukti oleh contoh 420. Ia secara umum memerlukan **lema Euclid**: prima yang membagi produk dua bilangan bulat pasti membagi sedikitnya satu faktor. Lema (lemma, dari Yunani lēmma, sesuatu yang diambil sebagai premis, H6) adalah hasil pendukung untuk teorema lain. Kita memberi bukti setelah mempelajari FPB di §8.4. Bila p merupakan faktor prima dari dekomposisi pertama n, p membagi produk di dekomposisi kedua, jadi p membagi salah satu faktor prima di sana. Karena faktor itu prima pula, ia harus sama dengan p. Batalkan pasangan faktor p yang tak nol; terus ulangi. Semua faktor harus cocok, karena jika satu sisi habis sementara sisi lain masih mempunyai prima, 1 akan sama dengan produk yang lebih besar dari 1. Itulah keunikan, bersyarat pada lema yang akan dibuktikan.
+Keunikan tidak terbukti oleh contoh 420. Ia secara umum memerlukan **lema Euclid**: prima yang membagi produk dua bilangan bulat pasti membagi sedikitnya satu faktor. Lema (lemma, dari Yunani lēmma, sesuatu yang diambil sebagai premis, H6) adalah hasil pendukung untuk teorema lain.
+
+Kita memberi bukti setelah mempelajari FPB di §8.4. Bila p merupakan faktor prima dari dekomposisi pertama n, p membagi produk di dekomposisi kedua, jadi p membagi salah satu faktor prima di sana. Karena faktor itu prima pula, ia harus sama dengan p. Batalkan pasangan faktor p yang tak nol; terus ulangi.
+
+Semua faktor harus cocok, karena jika satu sisi habis sementara sisi lain masih mempunyai prima, 1 akan sama dengan produk yang lebih besar dari 1. Itulah keunikan, bersyarat pada lema yang akan dibuktikan.
 
 Kredit §7: R2 §1.3 hlm. 11–14 sebelum §1.4, definisi prima, komposit, teorema fundamental dan pembagian berulang. R2 memakai prosedur kelas untuk komposit; kita menggunakan definisi teorema umum untuk n>1, termasuk prima sebagai produk satu faktor, dan mengecualikan nol. Lihat [H7, Euclid Buku VII, Proposisi 30](REFERENCES.md#h7) untuk lema klasik.
 
@@ -1019,7 +1047,9 @@ Di sisi lain ada dua lampu, yang pertama menyala setiap 84 detik, kedua setiap 1
 
 ##### 8.1 Definisi
 
-FPB (faktor persekutuan terbesar; greatest common divisor/GCD): untuk dua bilangan bulat positif a,b, cari pembagi positif bersama terbesar. KPK (kelipatan persekutuan terkecil; least common multiple/LCM): cari bilangan bulat positif paling kecil yang merupakan kelipatan a dan b. Kata persekutuan berarti milik bersama; greatest/least menyatakan ekstrem secara urutan; divisor dan multiple berasal dari divide dan multiply (H6). FPB disebut juga greatest common factor (GCF) ketika dipakai untuk faktor.
+FPB (faktor persekutuan terbesar; greatest common divisor/GCD): untuk dua bilangan bulat positif a,b, cari pembagi positif bersama terbesar. KPK (kelipatan persekutuan terkecil; least common multiple/LCM): cari bilangan bulat positif paling kecil yang merupakan kelipatan a dan b.
+
+Kata persekutuan berarti milik bersama; greatest/least menyatakan ekstrem secara urutan; divisor dan multiple berasal dari divide dan multiply (H6). FPB disebut juga greatest common factor (GCF) ketika dipakai untuk faktor.
 
 Perhatikan kata **positif** dalam KPK. Jika nol diperbolehkan sebagai kelipatan umum, nol memenuhi kedua keterbagian dan selalu lebih kecil dari semua kelipatan positif. KPK sengaja melarang nol sebagai kandidat. Kita membatasi kedua input positif pada bab ini; generalisasi dengan nol atau tanda diberikan kelak jika diperlukan.
 
@@ -1073,7 +1103,9 @@ Kredit: R2 §1.4 hlm. 14–18 sebelum §1.5 (kelipatan positif, metode daftar, m
 
 Algoritme adalah prosedur langkah terhingga untuk menghasilkan jawaban; istilah algorithm berhubungan dengan bentuk Latin nama al-Khwarizmi, lihat [H2](REFERENCES.md#h2). Algoritme ini tidak membutuhkan faktorisasi prima.
 
-Jika a=bq+r, pembagi bersama a dan b juga membagi r=a-bq menurut §5.2. Sebaliknya pembagi bersama b dan r juga membagi a=bq+r. Maka pasangan (a,b) dan (b,r) memiliki **himpunan pembagi bersama yang sama**, sehingga FPB keduanya sama. Ulangi pembagian dengan sisa sampai sisanya nol. Sisa positif menurun ketat setiap langkah, jadi prosedur berhenti. Pembagi positif terakhir adalah FPB, sebab FPB(d,0)=d untuk d positif: d membagi keduanya dan tidak ada pembagi d yang melebihi d.
+Jika a=bq+r, pembagi bersama a dan b juga membagi r=a-bq menurut §5.2. Sebaliknya pembagi bersama b dan r juga membagi a=bq+r. Maka pasangan (a,b) dan (b,r) memiliki **himpunan pembagi bersama yang sama**, sehingga FPB keduanya sama.
+
+Ulangi pembagian dengan sisa sampai sisanya nol. Sisa positif menurun ketat setiap langkah, jadi prosedur berhenti. Pembagi positif terakhir adalah FPB, sebab FPB(d,0)=d untuk d positif: d membagi keduanya dan tidak ada pembagi d yang melebihi d.
 
 Contoh: cari FPB(252,198).
 
@@ -1086,9 +1118,15 @@ Contoh: cari FPB(252,198).
 
 Hasil 18. Kita dapat cek 252=18·14 dan 198=18·11. Untuk bukti bahwa tidak ada yang lebih besar, jejak kesetaraan himpunan pembagi bersama tadi sudah cukup. Tidak diperlukan dugaan tentang prima.
 
-**Sisipan rigor (boleh istirahat sebelum membacanya).** Setiap sisa dapat dinyatakan sebagai kombinasi bulat dua bilangan awal. Contohnya, 18=54-36, dan 36=198-3·54. Maka 18=4·54-198. Karena 54=252-198, didapat 18=4·252-5·198. Pola aljabarnya selalu sama: sisa baru = bilangan sebelumnya dikurangi hasil kali bilangan lainnya dengan quotient bulat. Mulai dari dua bilangan awal, setiap operasi mempertahankan bentuk sa+tb dengan s,t bulat. Jadi FPB(a,b) dapat dinyatakan sebagai sa+tb (identitas Bézout, nama matematikawan Étienne Bézout; lihat H7). Tanda dan besar s,t boleh berbeda.
+**Sisipan rigor (boleh istirahat sebelum membacanya).** Setiap sisa dapat dinyatakan sebagai kombinasi bulat dua bilangan awal. Contohnya, 18=54-36, dan 36=198-3·54. Maka 18=4·54-198. Karena 54=252-198, didapat 18=4·252-5·198.
 
-Sekarang buktikan lema Euclid yang dipakai dalam §7.3. Misal p prima dan p | ab, dengan a,b positif. Jika p membagi a, kesimpulan sudah tercapai. Jika tidak, pembagi bersama positif a dan p hanya 1, sebab p prima. Maka ada bilangan bulat s,t dengan sa+tp=1. Kalikan b: sab+tpb=b. Kedua suku sisi kiri kelipatan p: yang pertama karena p|ab, yang kedua karena ada p. Maka b juga kelipatan p. Ini membuktikan lema. Dengan demikian alasan keunikan faktorisasi di §7.3 tidak lagi sekadar pernyataan yang dipinjam dari sumber. Untuk faktor negatif, ambil nilai mutlak; kasus faktor nol langsung memenuhi karena p|0.
+Pola aljabarnya selalu sama: sisa baru = bilangan sebelumnya dikurangi hasil kali bilangan lainnya dengan quotient bulat. Mulai dari dua bilangan awal, setiap operasi mempertahankan bentuk sa+tb dengan s,t bulat.
+
+Jadi FPB(a,b) dapat dinyatakan sebagai sa+tb (identitas Bézout, nama matematikawan Étienne Bézout; lihat H7). Tanda dan besar s,t boleh berbeda.
+
+Sekarang buktikan lema Euclid yang dipakai dalam §7.3. Misal p prima dan p | ab, dengan a,b positif. Jika p membagi a, kesimpulan sudah tercapai. Jika tidak, pembagi bersama positif a dan p hanya 1, sebab p prima.
+
+Maka ada bilangan bulat s,t dengan sa+tp=1. Kalikan b: sab+tpb=b. Kedua suku sisi kiri kelipatan p: yang pertama karena p|ab, yang kedua karena ada p. Maka b juga kelipatan p. Ini membuktikan lema. Dengan demikian alasan keunikan faktorisasi di §7.3 tidak lagi sekadar pernyataan yang dipinjam dari sumber. Untuk faktor negatif, ambil nilai mutlak; kasus faktor nol langsung memenuhi karena p|0.
 
 Kredit sejarah: [H7, Euclid, Elements Buku VII Proposisi 2 dan 30](REFERENCES.md#h7). Versi yang memakai pembagian bersisa dan kombinasi bulat adalah presentasi modern dengan derivasi sendiri.
 
@@ -1264,7 +1302,9 @@ Kerjakan dalam sesi lain. Jika dapat menghitung namun tidak dapat menjelaskan al
 
 Kamu telah bergerak dari operasi pada kumpulan benda ke alasan tentang struktur bilangan bulat. Bab berikutnya membangun rasional, bukan karena bilangan bulat salah, melainkan karena hasil pembagian tepat tidak selalu tersedia di sistem bulat. Di sana kita akan memperluas makna pecahan, desimal dan persen, memanfaatkan FPB/KPK, kemudian kembali ke sifat real, eksponen umum, dan aljabar.
 
-Kredit keseluruhan: [R1 Lang, Basic Mathematics, 1971, Bab 1 §3–4, hlm. 14–26 pada batas heading](REFERENCES.md#r1); [R2 Ellis–Burzynski, Elementary Algebra, koleksi revisi 2009, PDF 2010, §1.2–1.4 hlm. 7–18, §2.5 hlm. 71–79 dan §3.6 hlm. 144–152](REFERENCES.md#r2); [H2, H6 dan H7](REFERENCES.md). Seluruh latihan, penurunan, skenario dan tabel naskah ini disusun orisinal; bagian R2 2.5 dan 3.6 dikembangkan lebih lanjut di 0.3/2.1/2.3, tidak dinyatakan lengkap pada tahap ini.
+Kredit keseluruhan: [R1 Lang, Basic Mathematics, 1971, Bab 1 §3–4, hlm. 14–26 pada batas heading](REFERENCES.md#r1); [R2 Ellis–Burzynski, Elementary Algebra, koleksi revisi 2009, PDF 2010, §1.2–1.4 hlm. 7–18, §2.5 hlm. 71–79 dan §3.6 hlm. 144–152](REFERENCES.md#r2); [H2, H6 dan H7](REFERENCES.md).
+
+Seluruh latihan, penurunan, skenario dan tabel naskah ini disusun orisinal; bagian R2 2.5 dan 3.6 dikembangkan lebih lanjut di 0.3/2.1/2.3, tidak dinyatakan lengkap pada tahap ini.
 
 ### Bab 0.3 — Pecahan, desimal, persen dan bilangan rasional
 
@@ -1290,7 +1330,9 @@ Pilih sebuah unit dengan ukuran 1. Bagi secara sama besar menjadi $b$ bagian, de
 - **Pembilang** (*numerator*). Kata Latin *numerare* berarti menghitung. Pembilang mengatakan berapa kali unit bagian tersebut diambil. Pembilang 11 dibolehkan meskipun penyebutnya hanya 8: boleh ada lebih dari satu unit utuh.
 - **Penyebut** (*denominator*). Berkaitan dengan *denominate*, memberi nama. Penyebut 8 menentukan unit yang diberi nama seperdelapan. Penyebut bukan jumlah benda yang pasti terlihat dalam gambar.
 
-Contoh $11/8$ adalah satu unit penuh dan tiga kedelapan unit. Bentuk demikian biasa disebut pecahan tak wajar (*improper fraction*, *improper* dari Latin *improprius*, tidak sesuai bentuk biasa), yaitu pecahan nonnegatif dengan pembilang tidak lebih kecil dari penyebut positif. Nilainya tetap sah. Sebaliknya pecahan wajar (*proper fraction*) memiliki pembilang nonnegatif yang lebih kecil dari penyebut positif. Bentuk $1\frac38$ disebut bilangan campuran (*mixed number*): konvensi penulisan jumlah bilangan bulat dan pecahan. Dalam konteks campuran, $1\frac38$ berarti $1+3/8$, bukan $1\cdot3/8$.
+Contoh $11/8$ adalah satu unit penuh dan tiga kedelapan unit. Bentuk demikian biasa disebut pecahan tak wajar (*improper fraction*, *improper* dari Latin *improprius*, tidak sesuai bentuk biasa), yaitu pecahan nonnegatif dengan pembilang tidak lebih kecil dari penyebut positif.
+
+Nilainya tetap sah. Sebaliknya pecahan wajar (*proper fraction*) memiliki pembilang nonnegatif yang lebih kecil dari penyebut positif. Bentuk $1\frac38$ disebut bilangan campuran (*mixed number*): konvensi penulisan jumlah bilangan bulat dan pecahan. Dalam konteks campuran, $1\frac38$ berarti $1+3/8$, bukan $1\cdot3/8$.
 
 Perhatikan tanda: $-1\frac38$ menurut konvensi bilangan campuran berarti $-(1+3/8)=-11/8$. Agar tidak ambigu, tuliskan tanda kurung dalam ekspresi aljabar.
 
@@ -1586,7 +1628,11 @@ Untuk $11/32$, pembagian bulat awal memberi 0 dengan sisa 11. Pada setiap digit 
 
 Hasil $0.34375$. Ketika sisa nol, semua digit berikutnya nol. Cek $0.34375=34375/100000=11/32$.
 
-Untuk $5/12$, $50=4\cdot12+2$, kemudian $20=1\cdot12+8$, lalu $80=6\cdot12+8$. Sisa 8 muncul lagi, sehingga setelah itu digit 6 terus berulang. Kita gunakan notasi $0.41\overline6$: garis di atas angka 6 menunjukkan bagian yang berulang. Karena sisa setelah pembagian dengan penyebut positif hanya mungkin $0,1,\ldots,b-1$, proses pada akhirnya mencapai nol atau mengulang sisa. Begitu sisa ulang, langkah-langkah berikutnya sama, karena prosedur tidak mempunyai pilihan baru. Jadi rasional memiliki desimal berhenti atau berulang setelah sejumlah digit awal. Ini adalah argumen dari keterbatasan jumlah sisa, tidak bergantung pada kalkulator.
+Untuk $5/12$, $50=4\cdot12+2$, kemudian $20=1\cdot12+8$, lalu $80=6\cdot12+8$. Sisa 8 muncul lagi, sehingga setelah itu digit 6 terus berulang. Kita gunakan notasi $0.41\overline6$: garis di atas angka 6 menunjukkan bagian yang berulang.
+
+Karena sisa setelah pembagian dengan penyebut positif hanya mungkin $0,1,\ldots,b-1$, proses pada akhirnya mencapai nol atau mengulang sisa. Begitu sisa ulang, langkah-langkah berikutnya sama, karena prosedur tidak mempunyai pilihan baru.
+
+Jadi rasional memiliki desimal berhenti atau berulang setelah sejumlah digit awal. Ini adalah argumen dari keterbatasan jumlah sisa, tidak bergantung pada kalkulator.
 
 Desimal berhenti dapat diuji tanpa pembagian panjang. Jika $a/b$ sudah baku, $b>0$, ia mempunyai representasi berhenti jika dan hanya jika $b=2^u5^v$ dengan $u,v$ bilangan bulat nonnegatif.
 
@@ -1596,11 +1642,17 @@ Contoh $15/42$ perlu diringkas dulu menjadi $5/14$. Penyebut baku memuat 7, sehi
 
 ##### 6.3 Desimal berulang, kecermatan, dan pembulatan
 
-Notasi periodik menyingkat digit yang berulang; *period* berasal dari Yunani *periodos*, lintasan yang kembali, dan menyatakan pola yang berulang. Untuk $x=0.\overline{27}$, $100x=27.\overline{27}$. Maka $100x-x=27$ dan $x=27/99=3/11$. Penggeseran menghapus ekor yang identik. Langkah ini menggunakan aritmetika real; legitimasi formal representasi desimal tak hingga akan dijelaskan lagi di 2.1 dan kalkulus saat mempelajari limit. Pemaknaan sekolahnya: pola 27 yang tidak pernah berhenti merepresentasikan hasil bagi 3/11, bukan angka hasil potong dua tempat.
+Notasi periodik menyingkat digit yang berulang; *period* berasal dari Yunani *periodos*, lintasan yang kembali, dan menyatakan pola yang berulang. Untuk $x=0.\overline{27}$, $100x=27.\overline{27}$. Maka $100x-x=27$ dan $x=27/99=3/11$.
 
-Jika hanya membutuhkan tiga posisi desimal, $3/11\simeq0.273$, tidak sama persis. *Approximation* (aproksimasi) berkaitan dengan Latin *approximare*, mendekat. Untuk membulatkan ke tiga tempat, bandingkan dua kelipatan seperseribu yang mengapit bilangan. Di sini $0.272<3/11<0.273$ dan selisihnya dibandingkan dengan setengah dari 0.001. Karena $3/11=0.272727\ldots$, angka keempat 7 memberi pembulatan naik. Kita pilih aturan separuh menjauh dari nol jika tepat di tengah; untuk negatif bulatkan magnitudonya lalu pasang kembali minus. Aturan ikatan lain bisa dipakai, tetapi harus dinyatakan konsisten.
+Penggeseran menghapus ekor yang identik. Langkah ini menggunakan aritmetika real; legitimasi formal representasi desimal tak hingga akan dijelaskan lagi di 2.1 dan kalkulus saat mempelajari limit. Pemaknaan sekolahnya: pola 27 yang tidak pernah berhenti merepresentasikan hasil bagi 3/11, bukan angka hasil potong dua tempat.
 
-Memotong desimal pada tiga tempat memberi $0.272$, berbeda dari pembulatan. Jika ketelitian yang diminta hanya dua posisi, $3/11\simeq0.27$ (digit ketiga 2); jumlah tempat yang diminta menentukan skala pembulatan. Jangan mengulangi pembulatan terlalu dini di perhitungan lanjutan; simpan pecahan eksak jika memungkinkan lalu bulatkan hanya hasil akhir. Jika nilai dibulatkan pada $n$ tempat desimal ke kelipatan terdekat $10^{-n}$, galat mutlak tidak lebih dari setengah $1/10^n$. Ini dapat dilihat dari pembagian interval sama besar ke titik terdekat.
+Jika hanya membutuhkan tiga posisi desimal, $3/11\simeq0.273$, tidak sama persis. *Approximation* (aproksimasi) berkaitan dengan Latin *approximare*, mendekat. Untuk membulatkan ke tiga tempat, bandingkan dua kelipatan seperseribu yang mengapit bilangan. Di sini $0.272<3/11<0.273$ dan selisihnya dibandingkan dengan setengah dari 0.001.
+
+Karena $3/11=0.272727\ldots$, angka keempat 7 memberi pembulatan naik. Kita pilih aturan separuh menjauh dari nol jika tepat di tengah; untuk negatif bulatkan magnitudonya lalu pasang kembali minus. Aturan ikatan lain bisa dipakai, tetapi harus dinyatakan konsisten.
+
+Memotong desimal pada tiga tempat memberi $0.272$, berbeda dari pembulatan. Jika ketelitian yang diminta hanya dua posisi, $3/11\simeq0.27$ (digit ketiga 2); jumlah tempat yang diminta menentukan skala pembulatan.
+
+Jangan mengulangi pembulatan terlalu dini di perhitungan lanjutan; simpan pecahan eksak jika memungkinkan lalu bulatkan hanya hasil akhir. Jika nilai dibulatkan pada $n$ tempat desimal ke kelipatan terdekat $10^{-n}$, galat mutlak tidak lebih dari setengah $1/10^n$. Ini dapat dilihat dari pembagian interval sama besar ke titik terdekat.
 
 ##### 6.4 Bentuk campuran desimal
 
@@ -1648,7 +1700,9 @@ Persentase yang semula 20% lalu menjadi 30% berubah 10 **poin persentase**, seda
 
 Setiap ronde suatu model mempertahankan 80% dari jumlah semula pada ronde itu. Dari 1250 unit, setelah satu ronde tersisa $1250(4/5)=1000$. Setelah dua ronde $1250(4/5)^2=800$, bukan $1250(1-2/5)=750$, karena yang hilang pada ronde kedua adalah 20% dari **1000**, bukan 20% dari 1250.
 
-Setelah $n$ ronde tersisa $1250(4/5)^n$. Dengan tiga ronde 640, empat 512. Untuk pertama kali kurang atau sama dengan separuh awal ($625$), bandingkan $640>625$ dan $512<625$; jawaban empat ronde. Karena faktor antara 0 dan 1, jumlah positif terus berkurang; untuk menemukan batas pertama kita tidak perlu menguji semua ronde yang lebih besar. Jika faktor tetap $6/5$ (naik 20% tiap ronde), jumlah meningkat; dari $100$, empat ronde menjadi $207.36$, sedangkan tiga $172.8$, maka pertama kali lebih dari dua kali lipat ialah ronde keempat.
+Setelah $n$ ronde tersisa $1250(4/5)^n$. Dengan tiga ronde 640, empat 512. Untuk pertama kali kurang atau sama dengan separuh awal ($625$), bandingkan $640>625$ dan $512<625$; jawaban empat ronde. Karena faktor antara 0 dan 1, jumlah positif terus berkurang; untuk menemukan batas pertama kita tidak perlu menguji semua ronde yang lebih besar.
+
+Jika faktor tetap $6/5$ (naik 20% tiap ronde), jumlah meningkat; dari $100$, empat ronde menjadi $207.36$, sedangkan tiga $172.8$, maka pertama kali lebih dari dua kali lipat ialah ronde keempat.
 
 **Epistemologi model:** persamaan jumlah berulang mengikuti asumsi bahwa tiap periode memiliki rasio yang sama; bukan jaminan mengenai objek nyata. Bila kuantitas berupa jumlah barang diskret, hasil perhitungan pecahan mungkin perlu interpretasi pembulatan atau asumsi model jumlah rata-rata. Jika model ukuran kontinu, misalnya ukuran cairan, bilangan pecahan tetap masuk akal.
 
@@ -1662,7 +1716,9 @@ Bagaimana bila persamaan yang kita hadapi adalah $x^2=2$? Tidak ada bulat positi
 
 Untuk bilangan positif, $u<v$ menyebabkan $u^2<v^2$ sebab $v^2-u^2=(v-u)(v+u)>0$. Jadi, jika ada akar positif dari 2, ia berada di antara 1 dan 2. Coba calon berjarak sepersepuluh; $1.4^2=1.96<2<2.25=1.5^2$. Persempit satu digit: $1.41^2=1.9881<2<2.0164=1.42^2$. Kemudian $1.414^2=1.999396<2<2.002225=1.415^2$. Setiap saat kita mempunyai selang yang mengapit kandidat akar.
 
-Kecermatan akar tidak sama dengan kecermatan kuadrat. Jika diminta bilangan $t$ sehingga $|t^2-2|<0.0001$, kandidat $1.414$ belum cukup karena selisih $0.000604$. $1.4142^2=1.99996164$, yang memenuhi toleransi. Dengan menyebutkan toleransi, kita tidak menyamarkan pendekatan sebagai kesetaraan. Untuk pangkat tiga positif, monotonitas juga benar karena $v^3-u^3=(v-u)(v^2+uv+u^2)>0$. Cari aproksimasi kubik dengan cara sama: $1.442^3=2.998442888<3<3.004685307=1.443^3$; untuk selisih kuadrat/kubik yang lebih kecil, tambah digit.
+Kecermatan akar tidak sama dengan kecermatan kuadrat. Jika diminta bilangan $t$ sehingga $|t^2-2|<0.0001$, kandidat $1.414$ belum cukup karena selisih $0.000604$. $1.4142^2=1.99996164$, yang memenuhi toleransi.
+
+Dengan menyebutkan toleransi, kita tidak menyamarkan pendekatan sebagai kesetaraan. Untuk pangkat tiga positif, monotonitas juga benar karena $v^3-u^3=(v-u)(v^2+uv+u^2)>0$. Cari aproksimasi kubik dengan cara sama: $1.442^3=2.998442888<3<3.004685307=1.443^3$; untuk selisih kuadrat/kubik yang lebih kecil, tambah digit.
 
 Kita belum membuktikan akar itu ada di sistem real, tetapi prosedur selang memberi deskripsi yang akan memperoleh dasar eksistensi dari sifat kelengkapan real. Banyak angka desimal berhingga mendekati suatu nilai tidak membuktikan bahwa targetnya rasional.
 
@@ -1686,7 +1742,9 @@ Bagaimana dengan $\sqrt3$? Jika $(m/n)^2=3$, faktorisasi prima 3 juga bertentang
 
 Bilangan **irasional** (*irrational*) adalah bilangan real yang tidak rasional; awalan *ir-* meniadakan sifat rasional. Akar kuadrat positif 2 dan 3 merupakan contoh; kita telah membuktikan bahwa tidak mungkin berbentuk hasil bagi dua bulat, sedangkan keberadaannya dalam real akan dibahas pada 2.1 dan 3.3. Bukan setiap ekspresi “akar” irasional: $\sqrt{49}=7$ rasional, dan $\sqrt{9/16}=3/4$ rasional.
 
-Bilangan real mencakup semua bilangan yang mewakili titik pada garis bilangan ideal. Kata *real* berakar pada Latin *res* (benda atau fakta), bukan berarti angka lain palsu; nama historis itu dibedakan dari bilangan kompleks yang akan muncul jauh kemudian. Kita menulis $\mathbb Z\subset\mathbb Q\subset\mathbb R$, artinya setiap bulat rasional, setiap rasional real, tetapi ada rasional bukan bulat dan real bukan rasional. Real menuntut pembahasan lebih jauh: kepastian bahwa proses pengapitan memiliki nilai dalam sistem, dan bagaimana operasi serta urutan real dibenarkan. Di bab ini kita tidak mengklaim sudah membangun seluruh teori real dari pecahan.
+Bilangan real mencakup semua bilangan yang mewakili titik pada garis bilangan ideal. Kata *real* berakar pada Latin *res* (benda atau fakta), bukan berarti angka lain palsu; nama historis itu dibedakan dari bilangan kompleks yang akan muncul jauh kemudian.
+
+Kita menulis $\mathbb Z\subset\mathbb Q\subset\mathbb R$, artinya setiap bulat rasional, setiap rasional real, tetapi ada rasional bukan bulat dan real bukan rasional. Real menuntut pembahasan lebih jauh: kepastian bahwa proses pengapitan memiliki nilai dalam sistem, dan bagaimana operasi serta urutan real dibenarkan. Di bab ini kita tidak mengklaim sudah membangun seluruh teori real dari pecahan.
 
 *Kredit: [R1 §5, hlm. 35–37, 39–41](REFERENCES.md#r1), pendekatan digit untuk akar, bukti irasionalitas dan latihan pangkat/akar; [H8](REFERENCES.md#h8), akar leksikal rasional dan aproksimasi.*
 
@@ -1716,7 +1774,9 @@ Dua hukum penting:
 \quad(1\le k\le n).
 ```
 
-Yang pertama dari simetri faktor penyebut; memilih $k$ objek ekuivalen dengan memilih komplemen $n-k$. Yang kedua dari memilih $k$ objek ketika ada satu objek khusus di antara $n+1$: jika tidak dipilih gunakan $\binom nk$, jika dipilih tinggal memilih $k-1$ dari $n$ sisanya. Kedua kasus tidak tumpang tindih. Secara aljabar, samakan penyebut $k!(n+1-k)!$: pembilang pertama menjadi $n!(n+1-k)$, kedua $n!k$. Jumlah $(n+1)n!=(n+1)!$. Jadi kedua interpretasi memberi hukum yang sama. Kelak kita akan menyusun bukti identitas binomial dan induksi di 14.1.
+Yang pertama dari simetri faktor penyebut; memilih $k$ objek ekuivalen dengan memilih komplemen $n-k$. Yang kedua dari memilih $k$ objek ketika ada satu objek khusus di antara $n+1$: jika tidak dipilih gunakan $\binom nk$, jika dipilih tinggal memilih $k-1$ dari $n$ sisanya.
+
+Kedua kasus tidak tumpang tindih. Secara aljabar, samakan penyebut $k!(n+1-k)!$: pembilang pertama menjadi $n!(n+1-k)$, kedua $n!k$. Jumlah $(n+1)n!=(n+1)!$. Jadi kedua interpretasi memberi hukum yang sama. Kelak kita akan menyusun bukti identitas binomial dan induksi di 14.1.
 
 *Kredit: [R1 §5, latihan bertopik faktorial dan koefisien binomial, hlm. 39–40](REFERENCES.md#r1); [H9](REFERENCES.md#h9). Latihan memilih kartu dan pembuktian kombinatorial di sini disusun sebagai pengantar tersendiri.*
 
@@ -1894,13 +1954,19 @@ Gerbang penguasaan: minimal 12 dari 14 benar; butir 2, 6, 7 dan 13 harus diserta
 | Akar dalam real | Keberadaan memerlukan sifat real yang dipelajari lebih lanjut |
 | Faktorial dan koefisien binomial | Produk, konvensi produk kosong, dan argumen menghitung pilihan |
 
-Bab 0.3 menutup seluruh materi aritmetika pecahan, desimal dan persen R2 §1.5–1.8. Ia juga mengajarkan sebagian besar konsep R1 §5–6. Setelah membaca seluruh kedua seksi R1 termasuk latihan, masih terdapat kewajiban cakupan yang secara sengaja akan diteruskan dalam Basic Math: kasus persamaan linear dan persamaan kuadrat sederhana dari R1 §5 hlm. 38–39 (Bab 1.3 dan 4.3), variasi model ambang penyusutan/pertumbuhan R1 §5 hlm. 41 (diperiksa lagi pada 1.3), dan identitas hasil bagi polinomial, pengurangan/penjumlahan ekspresi rasional, parametrik lingkaran serta model satuan, perjalanan, tiket, campuran pengenceran/penggantian/penguapan dan batas kapasitas pada R1 §6 hlm. 46–51 (1.3, 4.1–4.2, 6.3d dan 14.1). Karena latihan itu merupakan bagian kontrak, status lengkap R1 §5–6 pada ledger baru diberikan setelah unit terkait selesai. R2 §2.5 dan §3.6 tetap terbuka sampai review ekspresi dan sistem real selesai.
+Bab 0.3 menutup seluruh materi aritmetika pecahan, desimal dan persen R2 §1.5–1.8. Ia juga mengajarkan sebagian besar konsep R1 §5–6. Setelah membaca seluruh kedua seksi R1 termasuk latihan, masih terdapat kewajiban cakupan yang secara sengaja akan diteruskan dalam Basic Math: kasus persamaan linear dan persamaan kuadrat sederhana dari R1 §5 hlm. 38–39 (Bab 1.3 dan 4.3), variasi model ambang penyusutan/pertumbuhan R1 §5 hlm. 41 (diperiksa lagi pada 1.3), dan identitas hasil bagi polinomial, pengurangan/penjumlahan ekspresi rasional, parametrik lingkaran serta model satuan, perjalanan, tiket, campuran pengenceran/penggantian/penguapan dan batas kapasitas pada R1 §6 hlm. 46–51 (1.3, 4.1–4.2, 6.3d dan 14.1).
+
+Karena latihan itu merupakan bagian kontrak, status lengkap R1 §5–6 pada ledger baru diberikan setelah unit terkait selesai. R2 §2.5 dan §3.6 tetap terbuka sampai review ekspresi dan sistem real selesai.
 
 Kredit keseluruhan: [R1 Lang, Basic Mathematics, 1971, Bab 1 §5–6 hlm. 26–51](REFERENCES.md#r1), dengan batas §5 pada hlm. 26 sesudah latihan §4 dan akhir §6 hlm. 51 (hlm. 52 kosong); [R2 Ellis–Burzynski, Elementary Algebra, koleksi revisi 2009/PDF 2010, §1.5–1.8, hlm. 18–40](REFERENCES.md#r2); [H8 dan H9](REFERENCES.md) untuk terminologi. Penjelasan, data angka, derivasi tambahan, tabel dan latihan orisinal.
 
 ### Bab 0.4 / E1 — Penguasaan aritmetika sebelum aljabar
 
-**Sumber akademik:** R2 Ellis–Burzynski *Elementary Algebra* (2009/PDF 2010), §1.1 hlm. 7 dan S1 hlm. 41–45 (PDF 15,49–53; halaman 46 kosong dan Bab 2 mulai hlm. 47). Bab 1 sumber merupakan tinjauan, tanpa seksi ringkasan/suplementasi/ujian terpisah seperti bab selanjutnya. Paket ini menambahkan tujuan terukur, ringkasan, latihan dan evaluasi orisinal untuk melengkapi tujuh seksi isi yang telah diaudit pada Bab 0.1–0.3. 108 label jawaban unik dalam S1 dibaca untuk mengenali keluarga keterampilan; soal/jawaban sumber tidak direplikasi. Kredit bahasa faktor, prima, eksponen, pecahan, desimal dan persen sudah dibentangkan pada Bab 0.1–0.3; H33 menjelaskan suplementasi dan kompetensi.
+**Sumber akademik:** R2 Ellis–Burzynski *Elementary Algebra* (2009/PDF 2010), §1.1 hlm. 7 dan S1 hlm. 41–45 (PDF 15,49–53; halaman 46 kosong dan Bab 2 mulai hlm. 47). Bab 1 sumber merupakan tinjauan, tanpa seksi ringkasan/suplementasi/ujian terpisah seperti bab selanjutnya.
+
+Paket ini menambahkan tujuan terukur, ringkasan, latihan dan evaluasi orisinal untuk melengkapi tujuh seksi isi yang telah diaudit pada Bab 0.1–0.3. 108 label jawaban unik dalam S1 dibaca untuk mengenali keluarga keterampilan; soal/jawaban sumber tidak direplikasi.
+
+Kredit bahasa faktor, prima, eksponen, pecahan, desimal dan persen sudah dibentangkan pada Bab 0.1–0.3; H33 menjelaskan suplementasi dan kompetensi.
 
 #### 1. Mengapa mengetes aritmetika sebelum aljabar?
 
@@ -1928,7 +1994,11 @@ Pecahan $a/b$ memerlukan $b\ne0$. Perluasan $a/b=(ka)/(kb)$ hanya sah bila $k\ne
 
 Untuk penjumlahan, satuan bagian harus sama: $1/6+3/10=5/30+9/30=14/30=7/15$. Untuk perkalian, jumlah bagian berskala: $3/8\cdot10/9=30/72=5/12$. Boleh mencoret faktor nonnol yang sama antara pembilang/penyebut, bukan suku yang hanya terhubung tambah. Untuk pembagian, $3/8\div 5/12=3/8\cdot12/5=9/10$ karena mengalikan dengan invers pembagi mengembalikan produk. Pembagi nol tidak punya invers.
 
-Desimal $3.407=3+4/10+7/1000$. Untuk menjumlah atau mengurangkan desimal, sejajarkan nilai tempat (titik desimal), bukan jumlah digit. Untuk perkalian, gunakan integer dan jumlah digit pecahan yang sesuai: $0.24\cdot1.3=312/1000=0.312$. Untuk pembagian, kalikan pembilang dan penyebut dengan pangkat sepuluh yang sama agar pembagi integer: $2.34/0.06=234/6=39$. Konversi pecahan ke desimal ialah pembagian; untuk desimal berakhir, ubah ke pecahan integer per pangkat sepuluh. Pembulatan dinyatakan dengan tanda $\approx$; $2/7\approx0.286$ pada tiga tempat karena digit berikutnya 7.
+Desimal $3.407=3+4/10+7/1000$. Untuk menjumlah atau mengurangkan desimal, sejajarkan nilai tempat (titik desimal), bukan jumlah digit. Untuk perkalian, gunakan integer dan jumlah digit pecahan yang sesuai: $0.24\cdot1.3=312/1000=0.312$.
+
+Untuk pembagian, kalikan pembilang dan penyebut dengan pangkat sepuluh yang sama agar pembagi integer: $2.34/0.06=234/6=39$. Konversi pecahan ke desimal ialah pembagian; untuk desimal berakhir, ubah ke pecahan integer per pangkat sepuluh.
+
+Pembulatan dinyatakan dengan tanda $\approx$; $2/7\approx0.286$ pada tiga tempat karena digit berikutnya 7.
 
 Persen $p\%=p/100$. Karena ini definisi, $0.00035=0.035\%$, $3.8=380\%$, dan $12.5\%=0.125=1/8$. Nilai persen bergantung basis: 20% dari 30 adalah 6, 20% dari 90 adalah 18. Jika basis ada, hasil bisa ditafsirkan; jika basis berbeda, persentase sama tidak menjamin besaran sama.
 
@@ -1942,7 +2012,9 @@ Persen $p\%=p/100$. Karena ini definisi, $0.00035=0.035\%$, $3.8=380\%$, dan $12
 
 #### 4. Petunjuk latihan
 
-Setiap blok latihan bersesuaian dengan keluarga keterampilan sumber: representasi pengulangan dan produk, daftar faktor, primalitas, faktorisasi, KPK, penyederhanaan/perluasan pecahan, operasi pecahan termasuk lebih dari dua suku, desimal empat operasi/konversi/pembulatan, dan persen dua arah termasuk nilai ratusan serta pecahan persen. Gunakan FPB atau faktorisasi prima ketika memberi alasan; hitung secara eksak, lalu tulis desimal pembulatan hanya jika diminta. Ujian di akhir adalah tambahan orisinal, bukan ujian yang diklaim ada pada Bab 1 R2.
+Setiap blok latihan bersesuaian dengan keluarga keterampilan sumber: representasi pengulangan dan produk, daftar faktor, primalitas, faktorisasi, KPK, penyederhanaan/perluasan pecahan, operasi pecahan termasuk lebih dari dua suku, desimal empat operasi/konversi/pembulatan, dan persen dua arah termasuk nilai ratusan serta pecahan persen.
+
+Gunakan FPB atau faktorisasi prima ketika memberi alasan; hitung secara eksak, lalu tulis desimal pembulatan hanya jika diminta. Ujian di akhir adalah tambahan orisinal, bukan ujian yang diklaim ada pada Bab 1 R2.
 
 #### 5. Latihan bertingkat (102 soal)
 
@@ -4130,7 +4202,9 @@ Berikan alasan tiap perubahan tanda atau pengelompokan.
 27. Kelompok nested: (u+v)−[w−(t−u)].
 28. Jika x−y=8 dan y−z=−3, hitung x−z (gunakan only addition).
 
-**Pembahasan.** (1–2) assoc memberi daftar empat suku u,v,w,t; comm swaps sesuai target lalu regroup. (3) daftar u,−v,w,−t, move u,w dulu. (4) N5 pada −v−t=−(v+t). (5) re-pair u,−t,w,−v. (6) ubah negative pair dengan N5, reorder. (7) −(−u−w)=u+w dari N4,N5, comm. (8) assoc menyingkirkan parens, comm swaps q,r, rebracket. (9–10) outer minus gives −r+s via N5, then comm/regroup. (11) repeatedly N5, induction in Bab 14.1. (12) apply N5 to signed sequence and N4 to −l,−m. (13) N5+N4+comm. (14)19; (15)8; (16)−6; (17)16; (18)12; (19)5; (20)0; (21)−14. Dalam tiap equation, add opposite constant both sides, lalu bila coefficient unary minus apply lawan. (22) add −a both; (23) a=a+0, cancellation; (24) a+(−b)=0 ⇒ a=b by N3,N4; converse a+(−a)=0. (25) write a=−m,b=−n, m,n>0, then −(m+n)<0. (26) −u+v+w+t, distribute opposite via N5 only; (27) u+v−w+t−u=v−w+t; (28) (x−y)+(y−z)=x−z=8−3=5.
+**Pembahasan.** (1–2) assoc memberi daftar empat suku u,v,w,t; comm swaps sesuai target lalu regroup. (3) daftar u,−v,w,−t, move u,w dulu. (4) N5 pada −v−t=−(v+t). (5) re-pair u,−t,w,−v. (6) ubah negative pair dengan N5, reorder. (7) −(−u−w)=u+w dari N4,N5, comm. (8) assoc menyingkirkan parens, comm swaps q,r, rebracket. (9–10) outer minus gives −r+s via N5, then comm/regroup. (11) repeatedly N5, induction in Bab 14.1. (12) apply N5 to signed sequence and N4 to −l,−m. (13) N5+N4+comm. (14)19; (15)8; (16)−6; (17)16; (18)12; (19)5; (20)0; (21)−14.
+
+Dalam tiap equation, add opposite constant both sides, lalu bila coefficient unary minus apply lawan. (22) add −a both; (23) a=a+0, cancellation; (24) a+(−b)=0 ⇒ a=b by N3,N4; converse a+(−a)=0. (25) write a=−m,b=−n, m,n>0, then −(m+n)<0. (26) −u+v+w+t, distribute opposite via N5 only; (27) u+v−w+t−u=v−w+t; (28) (x−y)+(y−z)=x−z=8−3=5.
 
 ### Bab 1.3 — Persamaan linear: mempertahankan himpunan solusi
 
@@ -4320,7 +4394,9 @@ Keduanya ekuivalen. Metode kedua memilih invers dari seluruh koefisien; pertama 
 
 #### 5. Persamaan linear satu peubah: pola umumnya
 
-*Linear* berakar pada keluarga kata Latin *linea*, garis. Hubungannya dengan garis lurus akan tampak di bab koordinat. Untuk satu peubah, persamaan linear mempunyai bentuk $ax+b=0$ setelah penyederhanaan, dengan $a,b$ bilangan tetap; dalam pengertian ketat berderajat satu $a\ne0$. Bentuk $a=0$ disebut kasus degenerat (dari Latin *degenerare*, menyimpang dari jenis), yaitu batas ketika koefisien linear hilang, dan harus tetap kita tangani. Sebuah persamaan boleh ditulis $ax+b=cx+d$ selama semua ruas adalah bentuk $ux+v$, yaitu kelipatan peubah ditambah konstanta.
+*Linear* berakar pada keluarga kata Latin *linea*, garis. Hubungannya dengan garis lurus akan tampak di bab koordinat. Untuk satu peubah, persamaan linear mempunyai bentuk $ax+b=0$ setelah penyederhanaan, dengan $a,b$ bilangan tetap; dalam pengertian ketat berderajat satu $a\ne0$.
+
+Bentuk $a=0$ disebut kasus degenerat (dari Latin *degenerare*, menyimpang dari jenis), yaitu batas ketika koefisien linear hilang, dan harus tetap kita tangani. Sebuah persamaan boleh ditulis $ax+b=cx+d$ selama semua ruas adalah bentuk $ux+v$, yaitu kelipatan peubah ditambah konstanta.
 
 Mengapa bukan pula $x^2+1=8$? Pangkat peubah dua tidak dapat diubah menjadi bentuk derajat satu dengan sekadar menjumlahkan atau mengalikan konstanta nonnol. Kadang derajat lebih tinggi terlihat pada awal, tetapi saling membatalkan, misalnya $x^2+2x=x^2+7$, yang ekuivalen dengan $2x=7$. Kita mengklasifikasi bentuk yang telah disederhanakan sambil menyimpan semua syarat.
 
@@ -4473,7 +4549,9 @@ Untuk $r=2,s=3,p=4$ (semua asumsi terpenuhi), diperoleh $t=3\cdot2\cdot8/16=3$. 
 
 ##### 7.3 Menyelesaikan untuk suatu besaran majemuk
 
-Kadang objek target berupa simbol yang terdiri dari lebih dari satu huruf atau berpangkat, misalnya data rumus $K=F^2/(G+H)$ dengan target besaran $F^2$. Jika target memang **kuadrat** $F^2$, maka setelah memastikan $G+H\ne0$ kita memperoleh $F^2=K(G+H)$. Kita belum menentukan nilai $F$; pada bilangan real, jika $K(G+H)>0$ terdapat dua akar bertanda, sedangkan jika besaran merupakan kuadrat magnitudo, batas domain dapat memilih tanda positif. Jangan mengambil akar ketika pertanyaan hanya meminta kuadrat.
+Kadang objek target berupa simbol yang terdiri dari lebih dari satu huruf atau berpangkat, misalnya data rumus $K=F^2/(G+H)$ dengan target besaran $F^2$. Jika target memang **kuadrat** $F^2$, maka setelah memastikan $G+H\ne0$ kita memperoleh $F^2=K(G+H)$.
+
+Kita belum menentukan nilai $F$; pada bilangan real, jika $K(G+H)>0$ terdapat dua akar bertanda, sedangkan jika besaran merupakan kuadrat magnitudo, batas domain dapat memilih tanda positif. Jangan mengambil akar ketika pertanyaan hanya meminta kuadrat.
 
 Contoh $J=5(uv)/(2w)$, dengan $w\ne0$, ingin mencari produk $uv$. Kalikan $2w$, bagi 5, hasil $uv=2wJ/5$. Ini tidak menentukan masing-masing $u$ dan $v$. Misal produk 12 dapat berasal dari $(2,6)$, $(3,4)$, dan banyak lainnya. Kita tidak menambahkan persamaan yang tidak diberikan.
 
@@ -4530,13 +4608,19 @@ R2 menyelipkan latihan review tentang hukum eksponen, bentuk polinomial, suku, d
 
 ##### 9.1 Pangkat nol dan negatif
 
-Untuk $a\ne0$, $a^0=1$ dan $a^{-n}=1/a^n$ dengan $n$ bulat positif. Mengapa demikian? Agar aturan $a^ma^n=a^{m+n}$ tetap berlaku setelah eksponen diperluas. $a^3/a^3=a^{3-3}=a^0$ harus bernilai 1; dan $a^na^{-n}=a^0=1$ sehingga $a^{-n}$ invers $a^n$. Definisi ini tidak mengizinkan pembagian nol, dan tidak menyatakan $0^0$ pada konteks umum. Contoh $(2x^0y^3)^4=16y^{12}$ jika $x\ne0$. Menyimpan syarat $x\ne0$ wajib jika ekspresi asal memuat $x^0$ menurut konvensi kita; bentuk hasil sendiri boleh mempunyai domain yang lebih luas.
+Untuk $a\ne0$, $a^0=1$ dan $a^{-n}=1/a^n$ dengan $n$ bulat positif. Mengapa demikian? Agar aturan $a^ma^n=a^{m+n}$ tetap berlaku setelah eksponen diperluas. $a^3/a^3=a^{3-3}=a^0$ harus bernilai 1; dan $a^na^{-n}=a^0=1$ sehingga $a^{-n}$ invers $a^n$.
+
+Definisi ini tidak mengizinkan pembagian nol, dan tidak menyatakan $0^0$ pada konteks umum. Contoh $(2x^0y^3)^4=16y^{12}$ jika $x\ne0$. Menyimpan syarat $x\ne0$ wajib jika ekspresi asal memuat $x^0$ menurut konvensi kita; bentuk hasil sendiri boleh mempunyai domain yang lebih luas.
 
 Ekspresi $14x^3y^5/(21x^7y^2)=2y^3/(3x^4)$ dengan $x,y\ne0$ (syarat penyebut asal). Pembatalan tidak menghapus syarat $y\ne0$ dari domain. Bentuk negatif eksponen $2x^{-4}y^3/3$ adalah nama lain dari hasil tersebut.
 
 ##### 9.2 Suku, pangkat, dan derajat
 
-Polinomial satu peubah adalah kombinasi berhingga konstanta dikali pangkat bulat nonnegatif peubah; istilah *polynomial* terdiri dari unsur *poly-* (banyak) dan keluarga *-nomial* (suku/nama). Monomial memiliki satu suku tak nol; binomial dua, trinomial tiga. **Derajat** (*degree*, dari keluarga Latin *gradus*, langkah) dari polinomial tak nol satu peubah adalah pangkat terbesar dengan koefisien nonnol setelah suku sejenis dikumpulkan. Pada $7x^4-2x+9$ ada tiga suku, derajat 4, koefisien masing-masing 7, -2, 9 (konstanta dianggap koefisien pangkat nol). Contoh $4x^3-x^3=3x^3$ adalah monomial setelah penyederhanaan; jumlah tanda plus/minus dalam bentuk awal bukan satu-satunya penentu.
+Polinomial satu peubah adalah kombinasi berhingga konstanta dikali pangkat bulat nonnegatif peubah; istilah *polynomial* terdiri dari unsur *poly-* (banyak) dan keluarga *-nomial* (suku/nama). Monomial memiliki satu suku tak nol; binomial dua, trinomial tiga.
+
+**Derajat** (*degree*, dari keluarga Latin *gradus*, langkah) dari polinomial tak nol satu peubah adalah pangkat terbesar dengan koefisien nonnol setelah suku sejenis dikumpulkan. Pada $7x^4-2x+9$ ada tiga suku, derajat 4, koefisien masing-masing 7, -2, 9 (konstanta dianggap koefisien pangkat nol).
+
+Contoh $4x^3-x^3=3x^3$ adalah monomial setelah penyederhanaan; jumlah tanda plus/minus dalam bentuk awal bukan satu-satunya penentu.
 
 Ekspresi $5x^2+2x-(3+y)$ pada tingkat tanda tambah/kurang terluar memiliki tiga suku $5x^2,2x,-(3+y)$; setelah distribusi menjadi empat suku $5x^2,2x,-3,-y$. Bedakan cara memotong struktur ekspresi dan suku polinomial setelah standar. Pada $(x+2)^4(x-3)^2(x+2)^3$, aturan produk pangkat dengan basis identik memberi $(x+2)^7(x-3)^2$. Tidak menjumlah basis yang berbeda. Sekali lagi kerangka pembuktian operasi tetap penting saat bentuk menjadi panjang.
 
@@ -4723,7 +4807,9 @@ Target penguasaan: sedikitnya 12 soal benar. Butir 2, 7, 8, 9, 11, dan 14 menguj
 | Variasi review | Hukum operasi dan representasi; penguasaan terintegrasi |
 | Pemeriksaan substitusi | Bukti kelayakan kandidat, tetapi bukan bukti bahwa semua solusi telah ditemukan tanpa ekuivalensi |
 
-Bab ini menyelesaikan teknik utama serta jenis latihan review R2 §5.2–5.4. R1 §5 hlm. 37–40 bagian persamaan kini diajarkan (termasuk bentuk kuadrat dari latihan), dan §6 bagian invers, uji silang serta kasus pembagi tak nol diperkuat. R1 §5 dan §6 tetap terbuka di ledger karena model pertumbuhan/penyusutan, konversi, campuran, dan identitas yang dipetakan sebelumnya harus dilengkapi atau diaudit lagi. Bagian B dari Bab 1.3 akan membahas R2 §5.5–5.6 serta model R1 hlm. 41 dan 46–51. Kita sengaja tidak menggabungkan begitu saja semua masalah terapan ke bab teknik agar pembaca bisa berlatih menemukan solusi sebelum menghadapi persoalan menemukan **persamaan**.
+Bab ini menyelesaikan teknik utama serta jenis latihan review R2 §5.2–5.4. R1 §5 hlm. 37–40 bagian persamaan kini diajarkan (termasuk bentuk kuadrat dari latihan), dan §6 bagian invers, uji silang serta kasus pembagi tak nol diperkuat. R1 §5 dan §6 tetap terbuka di ledger karena model pertumbuhan/penyusutan, konversi, campuran, dan identitas yang dipetakan sebelumnya harus dilengkapi atau diaudit lagi.
+
+Bagian B dari Bab 1.3 akan membahas R2 §5.5–5.6 serta model R1 hlm. 41 dan 46–51. Kita sengaja tidak menggabungkan begitu saja semua masalah terapan ke bab teknik agar pembaca bisa berlatih menemukan solusi sebelum menghadapi persoalan menemukan **persamaan**.
 
 Kredit keseluruhan: [R2 Ellis–Burzynski, Elementary Algebra, koleksi revisi 2009/PDF 2010, §5.2–5.4 hlm. 278–298 (hingga sebelum §5.5)](REFERENCES.md#r2), termasuk latihan review dan latihan di halaman batas; [R1 Lang, Basic Mathematics, 1971, Bab 1 §5 hlm. 37–40 dan §6 hlm. 42–46, 48–49](REFERENCES.md#r1); [H10](REFERENCES.md#h10). Contoh, bukti struktur dan latihan disusun orisinal.
 
@@ -4867,7 +4953,9 @@ Jadi $w=11$ dan $l=24$. Cek $2(11+24)=70$ dan $24=2\cdot11+2$. Dimensi keduanya 
 
 Sebuah segitiga sama kaki memiliki alas $a$ dan kedua kaki masing-masing $3a/2$. Jika keliling 48 cm, maka $a+2(3a/2)=4a=48$ sehingga $a=12$ dan kaki masing-masing 18 cm. Selain positif, ketiganya memenuhi batas segitiga: jumlah dua sisi terpendek $12+18=30$ lebih besar daripada sisi terpanjang 18.
 
-**Noncontoh penting.** Sebuah segitiga diklaim mempunyai sisi dalam rasio $1:3:5$ dan keliling 36 cm. Tetapkan sisi terpendek $x>0$. Persamaan memberi $9x=36$ dan calon sisi 4,12,20. Akan tetapi, $4+12=16<20$. Tiga panjang ini tidak dapat menutup sebuah segitiga. Jadi tidak ada segitiga dengan kondisi tersebut. Perhitungan aritmetika benar, tetapi model yang hanya memakai keliling belum memasukkan semua syarat geometri. Kita akan membuktikan pertidaksamaan segitiga di geometri (Bab 5.1 sudah memulai konsep jarak); di sini kita gunakan sebagai batas keberadaan bangun.
+**Noncontoh penting.** Sebuah segitiga diklaim mempunyai sisi dalam rasio $1:3:5$ dan keliling 36 cm. Tetapkan sisi terpendek $x>0$. Persamaan memberi $9x=36$ dan calon sisi 4,12,20. Akan tetapi, $4+12=16<20$. Tiga panjang ini tidak dapat menutup sebuah segitiga.
+
+Jadi tidak ada segitiga dengan kondisi tersebut. Perhitungan aritmetika benar, tetapi model yang hanya memakai keliling belum memasukkan semua syarat geometri. Kita akan membuktikan pertidaksamaan segitiga di geometri (Bab 5.1 sudah memulai konsep jarak); di sini kita gunakan sebagai batas keberadaan bangun.
 
 ##### 4.2 Membagi panjang atau isi
 
@@ -4969,7 +5057,9 @@ Sebagai cek batas, untuk total 5 jam dengan kelajuan 45 atau 70, jarak harus ber
 
 ##### 7.3 Arus, angin dan data tetap
 
-Model serupa berlaku pada perjalanan perahu di dua arus atau pesawat dengan dua kelajuan terhadap tanah yang berbeda. Tidak diperlukan model aerodinamika jika kedua kelajuan bagian telah diketahui. Misalnya perahu bergerak sepanjang dua bagian sungai dengan kelajuan rata-rata 18 km/jam dan 8 km/jam terhadap tepi. Total 96 km dalam 8 jam. Tetapkan $t$ untuk bagian 18; $18t+8(8-t)=96$ sehingga $10t=32$ dan $t=3.2$ jam; bagian lambat 4.8 jam. Cek $57.6+38.4=96$. Yang dihitung ialah waktu dengan kelajuan yang diberikan, bukan hukum fisika yang menghasilkan angka tersebut.
+Model serupa berlaku pada perjalanan perahu di dua arus atau pesawat dengan dua kelajuan terhadap tanah yang berbeda. Tidak diperlukan model aerodinamika jika kedua kelajuan bagian telah diketahui. Misalnya perahu bergerak sepanjang dua bagian sungai dengan kelajuan rata-rata 18 km/jam dan 8 km/jam terhadap tepi.
+
+Total 96 km dalam 8 jam. Tetapkan $t$ untuk bagian 18; $18t+8(8-t)=96$ sehingga $10t=32$ dan $t=3.2$ jam; bagian lambat 4.8 jam. Cek $57.6+38.4=96$. Yang dihitung ialah waktu dengan kelajuan yang diberikan, bukan hukum fisika yang menghasilkan angka tersebut.
 
 ##### 7.4 Densitas, suhu dan hubungan listrik
 
@@ -4988,9 +5078,15 @@ Untuk hubungan listrik sederhana pada resistor ideal yang memenuhi hukum Ohm, pa
 
 ##### 7.5 Rasio skala dan waktu model
 
-Jika sinyal dalam model bergerak dengan laju tetap, dua lintasan dengan jarak berasio $1:14$ membutuhkan waktu berasio sama. Jika lintasan pendek memerlukan 6 menit, lintasan panjang memerlukan 84 menit. Tetapi jika kelajuan lintasan kedua berbeda, rasio waktu tidak lagi sama. Jika diketahui panjang model benda A 720 unit dan itu 16 kali panjang benda B, $16b=720$ sehingga $b=45$ unit. Rasio antarbenda (massa partikel imajiner, ukuran objek astronomi, energi) memberi metode sama; angka hasil tetap bersifat perkiraan apabila perbandingan asal hanya perkiraan.
+Jika sinyal dalam model bergerak dengan laju tetap, dua lintasan dengan jarak berasio $1:14$ membutuhkan waktu berasio sama. Jika lintasan pendek memerlukan 6 menit, lintasan panjang memerlukan 84 menit. Tetapi jika kelajuan lintasan kedua berbeda, rasio waktu tidak lagi sama.
 
-Ada pula contoh laju waktu relatif dalam R2. Kata *dilation* terkait Latin *dilatare*, memperluas; **dilatasi waktu** dalam model ini berarti hubungan dua selang waktu melalui faktor yang diberikan. Kita tidak perlu menurunkan relativitas untuk latihan persamaan. Misalkan diberikan model $\tau=0.60T$, $\tau$ waktu yang terbaca pada jam A dan $T$ selang acuan pada jam B, keduanya dalam tahun. Jika $T=15$ tahun, $\tau=9$ tahun. Jika $\tau=12$ tahun, $T=20$ tahun. Bila jam B menunjukkan tahun 2100 saat mulai, dalam model kedua akan menunjukkan 2120 ketika 12 tahun tercatat pada jam A. Angka 0.60 ialah asumsi soal, bukan hukum umum untuk semua gerak. Relasi antara faktor waktu dan kelajuan, serta kemungkinan percepatan atau perubahan kerangka, memerlukan fisika yang tidak kita buktikan di sini.
+Jika diketahui panjang model benda A 720 unit dan itu 16 kali panjang benda B, $16b=720$ sehingga $b=45$ unit. Rasio antarbenda (massa partikel imajiner, ukuran objek astronomi, energi) memberi metode sama; angka hasil tetap bersifat perkiraan apabila perbandingan asal hanya perkiraan.
+
+Ada pula contoh laju waktu relatif dalam R2. Kata *dilation* terkait Latin *dilatare*, memperluas; **dilatasi waktu** dalam model ini berarti hubungan dua selang waktu melalui faktor yang diberikan. Kita tidak perlu menurunkan relativitas untuk latihan persamaan.
+
+Misalkan diberikan model $\tau=0.60T$, $\tau$ waktu yang terbaca pada jam A dan $T$ selang acuan pada jam B, keduanya dalam tahun. Jika $T=15$ tahun, $\tau=9$ tahun. Jika $\tau=12$ tahun, $T=20$ tahun. Bila jam B menunjukkan tahun 2100 saat mulai, dalam model kedua akan menunjukkan 2120 ketika 12 tahun tercatat pada jam A.
+
+Angka 0.60 ialah asumsi soal, bukan hukum umum untuk semua gerak. Relasi antara faktor waktu dan kelajuan, serta kemungkinan percepatan atau perubahan kerangka, memerlukan fisika yang tidak kita buktikan di sini.
 
 *Kredit: [R1 §6 hlm. 46–51](REFERENCES.md#r1), hubungan d=st, waktu dua kecepatan, densitas, konversi Fahrenheit–Celsius, persamaan listrik; [R2 §5.6 hlm. 307, 309–310, 312–313](REFERENCES.md#r2), rasio skala serta latihan laju waktu yang diberikan.*
 
@@ -4998,7 +5094,9 @@ Ada pula contoh laju waktu relatif dalam R2. Kata *dilation* terkait Latin *dila
 
 Dalam soal campuran, tuliskan dua besaran yang berbeda: jumlah keseluruhan dan jumlah komponen yang dilacak. Jika 500 gram larutan terdiri dari 12% zat terlarut menurut massa, massa zat itu $0.12(500)=60$ gram. Sisanya 440 gram. Persen ialah fraksi dari massa total, bukan massa zat itu sendiri.
 
-**Konsentrasi** (*concentration*) di sini berarti rasio jumlah komponen terhadap total campuran, untuk basis yang ditentukan. Kata berkaitan dengan Latin *centrum*, pusat, melalui *concentrate*. Kita harus memakai jenis rasio yang sama di semua tahap, misalnya gram/gram, atau liter/liter hanya jika asumsi volume aditif benar. Campuran yang kita gunakan di sini adalah model aritmetika ideal; tidak semua bahan mencampur secara aditif dalam pengukuran volume, dan tidak semua komponen benar-benar tidak menguap.
+**Konsentrasi** (*concentration*) di sini berarti rasio jumlah komponen terhadap total campuran, untuk basis yang ditentukan. Kata berkaitan dengan Latin *centrum*, pusat, melalui *concentrate*. Kita harus memakai jenis rasio yang sama di semua tahap, misalnya gram/gram, atau liter/liter hanya jika asumsi volume aditif benar.
+
+Campuran yang kita gunakan di sini adalah model aritmetika ideal; tidak semua bahan mencampur secara aditif dalam pengukuran volume, dan tidak semua komponen benar-benar tidak menguap.
 
 **Konservasi** (*conservation*, dari Latin *conservare*, menjaga tetap utuh) dalam model berarti komponen yang dilacak tidak berubah tanpa masuk atau keluar. Tidak mengharuskan jumlah total tetap: menambah air menaikkan total tetapi mungkin tidak mengubah jumlah zat terlarut.
 
@@ -5074,13 +5172,17 @@ Model menyatakan setiap 10 menit jumlah material tersisa 75% dari jumlah sebelum
 | 5 | 50 | 243 |
 | 6 | 60 | 182.25 |
 
-Kapan pertama kali sisa tidak lebih dari separuh? Separuh 512, sehingga pada $n=2$ sisa 576 masih lebih besar, $n=3$ sisa 432 sudah kurang; pertama kali terdeteksi pada pemeriksaan menit ke-30. Kapan sekurangnya 70% awal telah hilang? Ini berarti sisa tidak lebih dari 30%, yaitu 307.2. Periode 4 memberi 324, periode 5 memberi 243. Pemeriksaan pertama yang memenuhi adalah 50 menit. Untuk 80% hilang, ambang sisa 204.8. Periode 5 masih di atas, periode 6 di bawah, sehingga 60 menit. Jangan membandingkan sisa dengan 70% jika yang diminta 70% telah hilang.
+Kapan pertama kali sisa tidak lebih dari separuh? Separuh 512, sehingga pada $n=2$ sisa 576 masih lebih besar, $n=3$ sisa 432 sudah kurang; pertama kali terdeteksi pada pemeriksaan menit ke-30. Kapan sekurangnya 70% awal telah hilang?
+
+Ini berarti sisa tidak lebih dari 30%, yaitu 307.2. Periode 4 memberi 324, periode 5 memberi 243. Pemeriksaan pertama yang memenuhi adalah 50 menit. Untuk 80% hilang, ambang sisa 204.8. Periode 5 masih di atas, periode 6 di bawah, sehingga 60 menit. Jangan membandingkan sisa dengan 70% jika yang diminta 70% telah hilang.
 
 Jika perubahan benar-benar terjadi dalam lompatan pada batas tiap periode, waktu mencapai ambang memang peristiwa pada batas itu. Jika model hanya memberi pengamatan tiap 10 menit dan jumlah menurun terus di antaranya, kita hanya tahu ambang dilintasi dalam periode antara dua pengecekan, bukan waktu tepat. Ini penting untuk model populasi, karena hitungan individu diskret tidak selalu boleh bernilai pecahan; tabel merupakan model jumlah kontinu atau perkiraan.
 
 ##### 9.2 Pertumbuhan, lipat dua dan lipat tiga
 
-Sebuah kuantitas berkembang 40% setiap tahun dalam model. Faktor $7/5=1.4$. Berapa tahun pertama ketika kuantitas setidaknya dua kali atau tiga kali asal? Tidak perlu mengetahui nilai awal jika positif: bagikan persamaan atau pertidaksamaan ambang dengan $M_0$. Faktor relatif $1,1.4,1.96,2.744,3.8416$ pada tahun 0 sampai 4. Lipat dua pada tahun ke-3; lipat tiga pada tahun ke-4. Jika pertanyaan “persis dua kali lipat” pada suatu waktu kontinu, perlu model perubahan di antara tahun, bukan hanya tabel tahunan.
+Sebuah kuantitas berkembang 40% setiap tahun dalam model. Faktor $7/5=1.4$. Berapa tahun pertama ketika kuantitas setidaknya dua kali atau tiga kali asal? Tidak perlu mengetahui nilai awal jika positif: bagikan persamaan atau pertidaksamaan ambang dengan $M_0$.
+
+Faktor relatif $1,1.4,1.96,2.744,3.8416$ pada tahun 0 sampai 4. Lipat dua pada tahun ke-3; lipat tiga pada tahun ke-4. Jika pertanyaan “persis dua kali lipat” pada suatu waktu kontinu, perlu model perubahan di antara tahun, bukan hanya tabel tahunan.
 
 ##### 9.3 Menghitung nilai awal dan perkiraan
 
@@ -5327,7 +5429,9 @@ Gerbang penguasaan: sedikitnya 13 benar dan dua soal buatan sendiri masuk akal. 
 | Jawaban yang tidak layak | Domain, kelayakan geometri, kapasitas, atau diskret menolak kandidat |
 | Pemeriksaan terakhir | Substitusi ke persamaan dan cek setiap informasi awal |
 
-Dengan Bagian A dan B, Bab 1.3 telah meliputi teknik persamaan, pemodelan dan latihan review R2 §5.2–5.6. Audit isi R1 §5 kini bisa ditutup lintas Bab 0.3 dan Bab 1.3: aturan rasional, bukti irasionalitas, kalkulasi faktorial/binomial, persamaan termasuk bentuk kuadrat sederhana, aproksimasi akar dan seluruh keluarga model ambang/periode telah diajarkan. R1 §6 masih memiliki kewajiban pembuktian identitas hasil bagi polinomial dan parameter lingkaran di 4.1, 4.2, 6.3d dan 14.1; model satuan/perjalanan/campuran sudah mendapat pembahasan di Bagian B. Status lengkap pada ledger tidak akan diberikan sampai seluruh bukti dan jenis latihan terkait selesai.
+Dengan Bagian A dan B, Bab 1.3 telah meliputi teknik persamaan, pemodelan dan latihan review R2 §5.2–5.6. Audit isi R1 §5 kini bisa ditutup lintas Bab 0.3 dan Bab 1.3: aturan rasional, bukti irasionalitas, kalkulasi faktorial/binomial, persamaan termasuk bentuk kuadrat sederhana, aproksimasi akar dan seluruh keluarga model ambang/periode telah diajarkan. R1 §6 masih memiliki kewajiban pembuktian identitas hasil bagi polinomial dan parameter lingkaran di 4.1, 4.2, 6.3d dan 14.1; model satuan/perjalanan/campuran sudah mendapat pembahasan di Bagian B.
+
+Status lengkap pada ledger tidak akan diberikan sampai seluruh bukti dan jenis latihan terkait selesai.
 
 Kredit keseluruhan: [R2 Ellis–Burzynski, Elementary Algebra, koleksi revisi 2009/PDF 2010, §5.5 hlm. 298–304, §5.6 hlm. 304–313 hingga sebelum §5.7](REFERENCES.md#r2); [R1 Lang, Basic Mathematics, 1971, §5 hlm. 35, 39–41, §6 hlm. 46–51](REFERENCES.md#r1); [H11](REFERENCES.md#h11) untuk asal istilah. Seluruh skenario, angka, penyajian, latihan, tabel dan pembahasan disusun untuk Math-Machine. Model ilmiah di sini memakai asumsi soal, bukan pengukuran aktual.
 
@@ -5426,7 +5530,9 @@ Ambil $P(x)$ sebagai kondisi $3x=7$. Kita belum menentukan apakah benar. Berikut
 
 $\forall$ dibaca "untuk setiap"; $\exists$ dibaca "ada setidaknya satu". Tanda $\neg$ menegasikan klaim. Huruf $\mathbb Z,\mathbb Q,\mathbb R$ berturut-turut menyatakan bilangan bulat, rasional, real. Real mencakup bilangan rasional dan irasional; struktur real kita perinci di Bab 2.1. Domain adalah kumpulan objek yang sedang kita izinkan, bukan angka hasil suatu operasi.
 
-**Kuantor universal** mengikat semua anggota domain; universal berarti mencakup keseluruhan (keluarga kata *universe*). **Kuantor eksistensial** memastikan keberadaan minimal satu anggota yang memenuhi syarat (keluarga kata *exist*, Latin *exsistere*). "Ada" tidak berarti "tepat satu". Untuk membuktikan keberadaan, memberi satu contoh sah cukup. Untuk menyatakan keunikan, perlu alasan bahwa tidak ada kandidat lain yang memenuhi. Misalnya $x^2=16$ mempunyai dua solusi real, $4$ dan $-4$; klaim keberadaan benar tetapi klaim tepat satu salah.
+**Kuantor universal** mengikat semua anggota domain; universal berarti mencakup keseluruhan (keluarga kata *universe*). **Kuantor eksistensial** memastikan keberadaan minimal satu anggota yang memenuhi syarat (keluarga kata *exist*, Latin *exsistere*). "Ada" tidak berarti "tepat satu".
+
+Untuk membuktikan keberadaan, memberi satu contoh sah cukup. Untuk menyatakan keunikan, perlu alasan bahwa tidak ada kandidat lain yang memenuhi. Misalnya $x^2=16$ mempunyai dua solusi real, $4$ dan $-4$; klaim keberadaan benar tetapi klaim tepat satu salah.
 
 Variabel yang sudah diikat oleh kuantor disebut **terikat**; variabel yang masih bergantung pada konteks luar disebut **bebas**. Misalkan $\exists x\in\mathbb R:\ x+y=3$. $x$ terikat, sedangkan $y$ bebas sampai dideklarasikan.
 
@@ -6035,7 +6141,9 @@ Secara geometris, $a>b$ berarti posisi $a$ lebih ke kanan daripada $b$. Tanda $>
 
 Jika $a>b$, maka selisih tetap positif, jadi $a+k>b+k$. Arah terbalik juga berlaku karena dapat menambahkan $-k$. Ini menerangkan mengapa translasi pada garis menggeser dua titik tanpa mengubah urutan. Mengalikan pertidaksamaan dengan bilangan negatif perlu mengubah arah; kita buktikan dan praktikkan secara lengkap di Bab 2.2 setelah aturan tanda operasi ditata.
 
-**Mengapa 1 positif?** Kita menerima $1\ne0$, identitas perkalian dan aturan $(-a)(-b)=ab$ yang diturunkan dari distribusi di Bab 1.2. Jika 1 bukan positif, dasar kepositifan kedua memaksa $-1$ positif. Dengan dasar pertama, hasil kali $(-1)(-1)=1$ harus positif. Ini bertentangan dengan anggapan 1 tidak positif. Maka 1 positif. Karena jumlah dua positif tetap positif, $1+1=2$, $2+1=3$, dan seterusnya positif. Kita menunjukkan hubungan antara bilangan asli yang sudah dikenal dan aturan kepositifan baru.
+**Mengapa 1 positif?** Kita menerima $1\ne0$, identitas perkalian dan aturan $(-a)(-b)=ab$ yang diturunkan dari distribusi di Bab 1.2. Jika 1 bukan positif, dasar kepositifan kedua memaksa $-1$ positif. Dengan dasar pertama, hasil kali $(-1)(-1)=1$ harus positif.
+
+Ini bertentangan dengan anggapan 1 tidak positif. Maka 1 positif. Karena jumlah dua positif tetap positif, $1+1=2$, $2+1=3$, dan seterusnya positif. Kita menunjukkan hubungan antara bilangan asli yang sudah dikenal dan aturan kepositifan baru.
 
 **Tanda kuadrat.** Untuk $a\ne0$, jika $a>0$ maka $aa>0$. Jika $a<0$, maka $-a>0$ dan $(-a)^2=a^2>0$. Tetapi $0^2=0$. Jadi klaim yang benar ialah $a^2\ge0$ untuk seluruh real, dan $a^2>0$ jika dan hanya jika $a\ne0$. Pada latihan historis R1 hlm. 68 kalimat "positive" yang mencakup semua real membutuhkan pengecualian nol agar tepat menurut definisi kepositifannya sendiri. Kita tidak mengulangi kasus batas yang salah. Ini contoh membaca sumber secara kritis (Bab 1.4).
 
@@ -6382,13 +6490,17 @@ Di Bab 1.2 kita telah menurunkan beberapa hukum aljabar menggunakan aturan opera
 
 **Prasyarat:** [Bab 0.2](books/basic-math/ch00-02-arithmetic.md), [0.3](books/basic-math/ch00-03-rational.md), [1.2](books/basic-math/ch01-02-operation-laws.md), [1.4](books/basic-math/ch01-04-logic.md) dan [2.1 A](books/basic-math/ch02-01-real.md).
 
-**Sasaran penguasaan:** kamu mampu menyebut dan menggunakan sifat operasi real, memeriksa apakah koleksi tertutup terhadap suatu operasi, membuktikan keunikan identitas dan invers, menjelaskan mengapa pembagian nol tidak diizinkan, menurunkan aturan tanda dan invers, membuktikan kesetaraan pecahan secara dua arah, mengatur dan mengembangkan faktor tanpa menukar struktur secara sembarangan, serta memeriksa seluruh aksioma pada sistem paritas dengan dua objek. Sesudah bagian ini, Bab 2.1 C mengkonsolidasikan algoritme operasi bertanda, pecahan/desimal dan soal penerapan.
+**Sasaran penguasaan:** kamu mampu menyebut dan menggunakan sifat operasi real, memeriksa apakah koleksi tertutup terhadap suatu operasi, membuktikan keunikan identitas dan invers, menjelaskan mengapa pembagian nol tidak diizinkan, menurunkan aturan tanda dan invers, membuktikan kesetaraan pecahan secara dua arah, mengatur dan mengembangkan faktor tanpa menukar struktur secara sembarangan, serta memeriksa seluruh aksioma pada sistem paritas dengan dua objek.
+
+Sesudah bagian ini, Bab 2.1 C mengkonsolidasikan algoritme operasi bertanda, pecahan/desimal dan soal penerapan.
 
 #### 1. Hukum operasi adalah pernyataan tentang suatu sistem
 
 *Kredit akademik:* [R1](REFERENCES.md#r1), Bab 3 §1 hlm. 61–63; [R2](REFERENCES.md#r2), §2.4.1–2.4.3 hlm. 63–64. Sudut pandang transfer bukti dibangun menggunakan [Bab 1.2](books/basic-math/ch01-02-operation-laws.md).
 
-Ambil bilangan $\sqrt2$ yang bukan rasional. Kemudian ambil suatu bilangan rasional $3/5$. Saat menambahkan keduanya, hasilnya bilangan real meskipun kita tidak dapat menuliskan hasil tepat dengan desimal berhenti. Bahkan kita tahu hasil itu irasional: jika $\sqrt2+3/5$ rasional, mengurangi $3/5$ akan memberi bilangan rasional $\sqrt2$, bertentangan dengan hasil Bab 0.3. Kesimpulan kita berasal dari sifat himpunan rasional dan operasi real, bukan menghitung angka sampai jutaan digit.
+Ambil bilangan $\sqrt2$ yang bukan rasional. Kemudian ambil suatu bilangan rasional $3/5$. Saat menambahkan keduanya, hasilnya bilangan real meskipun kita tidak dapat menuliskan hasil tepat dengan desimal berhenti.
+
+Bahkan kita tahu hasil itu irasional: jika $\sqrt2+3/5$ rasional, mengurangi $3/5$ akan memberi bilangan rasional $\sqrt2$, bertentangan dengan hasil Bab 0.3. Kesimpulan kita berasal dari sifat himpunan rasional dan operasi real, bukan menghitung angka sampai jutaan digit.
 
 **Sifat** (*property*) berasal dari Latin *proprietas*, ciri khas sesuatu. Dalam matematika, sifat adalah kondisi atau pernyataan yang dapat kita uji pada objek atau koleksi. Misalnya "tertutup terhadap penjumlahan" adalah sifat koleksi bersama sebuah operasi, bukan sifat dari simbol plus semata. Himpunan dengan aturan operasinya membentuk sistem; bila kita mengganti kumpulan, aturan, atau makna simbol, kita harus kembali memeriksa sifat.
 
@@ -6427,7 +6539,9 @@ a(b+c)=ab+ac,\qquad (a+b)c=ac+bc.
 
 Dengan komutativitas, kedua bentuk distributivitas sebenarnya saling mengikuti. Kita akan membuktikan bahwa $a0=0$, inversnya unik, dan aturan lain merupakan konsekuensi, bukan menambahkannya semua sebagai aksioma independen.
 
-Nama yang akan sering kita temui adalah **field** (lapangan), dari Inggris Kuno *feld*, ruang terbuka atau bidang. Dalam arti aljabar, sebuah field adalah himpunan dengan dua operasi yang memenuhi semua sifat pada tabel serta $0\ne1$ dan distributivitas. Istilah ini tidak berarti bidang geometri atau medan gaya fisik. $\mathbb R$ dan $\mathbb Q$ adalah contoh field; $\mathbb Z$ bukan karena 2 tidak memiliki invers perkalian dalam bulat. Sebagai contoh, tidak ada bilangan bulat $x$ yang memenuhi $2x=1$. Kita menggunakan kata field untuk merangkum aksioma, belum mempelajari teori field tingkat lanjut.
+Nama yang akan sering kita temui adalah **field** (lapangan), dari Inggris Kuno *feld*, ruang terbuka atau bidang. Dalam arti aljabar, sebuah field adalah himpunan dengan dua operasi yang memenuhi semua sifat pada tabel serta $0\ne1$ dan distributivitas.
+
+Istilah ini tidak berarti bidang geometri atau medan gaya fisik. $\mathbb R$ dan $\mathbb Q$ adalah contoh field; $\mathbb Z$ bukan karena 2 tidak memiliki invers perkalian dalam bulat. Sebagai contoh, tidak ada bilangan bulat $x$ yang memenuhi $2x=1$. Kita menggunakan kata field untuk merangkum aksioma, belum mempelajari teori field tingkat lanjut.
 
 Sistem real memiliki lebih dari aksioma lapangan. Pada Bab 2.1 A kita menerima sifat kepositifan. Untuk kalkulus, kelengkapan real juga diperlukan. Dua sistem dapat memenuhi aksioma lapangan yang sama tetapi berbeda dalam himpunan anggota, urutan, atau kelengkapan. Jangan mencampurkan ketertutupan terhadap perkalian dengan kelengkapan terhadap batas.
 
@@ -6465,7 +6579,9 @@ Anggap $u,v$ adalah dua ekspresi real yang terdefinisi. Hukum komutatif $uv=vu$ 
 (2a+3)(b-4)=(b-4)(2a+3).
 ```
 
-Yang ditukar adalah dua faktor utuh. Kita tidak memperluas tanda kurung dan tidak perlu mengetahui nilai $a,b$. Sama halnya $(x+2)+(y-1)=(y-1)+(x+2)$. Jangan menukar isi salah satu faktor; itu operasi lain. Jika simbol yang digunakan adalah gambar seperti $\triangle,\square$ untuk bilangan real, kita tetap punya $\triangle\cdot\square=\square\cdot\triangle$ karena simbol menamai nilai. Gambar tidak mengubah sifat operasi. Bila gambar itu benar-benar berarti objek geometri tanpa definisi perkalian, kesamaan ini belum bermakna.
+Yang ditukar adalah dua faktor utuh. Kita tidak memperluas tanda kurung dan tidak perlu mengetahui nilai $a,b$. Sama halnya $(x+2)+(y-1)=(y-1)+(x+2)$. Jangan menukar isi salah satu faktor; itu operasi lain. Jika simbol yang digunakan adalah gambar seperti $\triangle,\square$ untuk bilangan real, kita tetap punya $\triangle\cdot\square=\square\cdot\triangle$ karena simbol menamai nilai.
+
+Gambar tidak mengubah sifat operasi. Bila gambar itu benar-benar berarti objek geometri tanpa definisi perkalian, kesamaan ini belum bermakna.
 
 Hukum asosiatif berlaku pada tiga operand yang memakai **operasi yang sama**. Pada $(4a)(3b)\cdot2$, kita dapat mengumpulkan faktor numerik dan faktor huruf melalui beberapa langkah sah. Misalnya
 
@@ -6482,13 +6598,19 @@ Hukum asosiatif berlaku pada tiga operand yang memakai **operasi yang sama**. Pa
 
 Contoh lain: $3p\cdot5q\cdot 2(a+b) =30pq(a+b)$. Himpunan faktor adalah 3, $p$, 5, $q$, 2, dan kelompok $(a+b)$. Kita menghitung faktor angka 30, mengurutkan huruf secara alfabet, tetapi **tidak** mengalikan $p$ dengan satu suku dalam $(a+b)$ saja. Urutan alfabet adalah konvensi penulisan yang nyaman, bukan aksioma.
 
-Dengan koefisien pecahan, $\frac34 d \cdot \frac25 a \cdot \frac12 c =\frac{3}{20}acd$. Dengan desimal, $(0.4x)(2.5y)=1xy=xy$ karena $0.4\cdot2.5=1$ dan 1 identitas perkalian. Dengan tanda negatif, $(3p)(-2q)(5r)=-30pqr$ menurut aturan tanda perkalian yang diturunkan pada bagian 5. Jika faktor kelompok tidak perlu diperluas, tetap pertahankan. Misalnya $2(a-1)\cdot5(b+3)\cdot7c=70c(a-1)(b+3)$. Tidak ada operasi distribusi sehingga tidak terjadi pertumbuhan jumlah suku yang tidak diperlukan.
+Dengan koefisien pecahan, $\frac34 d \cdot \frac25 a \cdot \frac12 c =\frac{3}{20}acd$. Dengan desimal, $(0.4x)(2.5y)=1xy=xy$ karena $0.4\cdot2.5=1$ dan 1 identitas perkalian. Dengan tanda negatif, $(3p)(-2q)(5r)=-30pqr$ menurut aturan tanda perkalian yang diturunkan pada bagian 5.
+
+Jika faktor kelompok tidak perlu diperluas, tetap pertahankan. Misalnya $2(a-1)\cdot5(b+3)\cdot7c=70c(a-1)(b+3)$. Tidak ada operasi distribusi sehingga tidak terjadi pertumbuhan jumlah suku yang tidak diperlukan.
 
 Perbedaan penting: $(8-3)-2=3$, tetapi $8-(3-2)=7$. Pengurangan tidak asosiatif. $(24/6)/2=2$, namun $24/(6/2)=8$, jadi pembagian juga tidak asosiatif. Di sisi lain, kita boleh menulis $8-3-2=8+(-3)+(-2)=8+((-3)+(-2))$ karena setelah berubah menjadi penjumlahan, operasi yang dikumpulkan benar-benar penjumlahan. Ini berbeda dari $8-(3-2)$.
 
 ##### Distributivitas sebagai jembatan dua operasi
 
-Sebagai pemeriksaan numerik, $3(4+6)=3(10)=30$ dan $3\cdot4+3\cdot6=12+18=30$. Kedua prosedur memberi hasil sama, tetapi kesamaan satu contoh ini tidak membuktikan hukum universal. Pada $4(a+b)$, apabila 4 adalah hitungan pengulangan, kita dapat menggambarkan empat kelompok yang masing-masing berisi $a+b$. Setelah menata ulang penjumlahan, ada empat $a$ dan empat $b$, sehingga memberi $4a+4b$. Intuisi ini berlaku untuk jumlah pengulangan nonnegatif bulat, tetapi bukan pembuktian lengkap untuk pengali negatif atau irasional. Untuk real umum kita memakai sifat dasar distributif; setelah itu hasil turunannya berlaku untuk semua real.
+Sebagai pemeriksaan numerik, $3(4+6)=3(10)=30$ dan $3\cdot4+3\cdot6=12+18=30$. Kedua prosedur memberi hasil sama, tetapi kesamaan satu contoh ini tidak membuktikan hukum universal. Pada $4(a+b)$, apabila 4 adalah hitungan pengulangan, kita dapat menggambarkan empat kelompok yang masing-masing berisi $a+b$.
+
+Setelah menata ulang penjumlahan, ada empat $a$ dan empat $b$, sehingga memberi $4a+4b$. Intuisi ini berlaku untuk jumlah pengulangan nonnegatif bulat, tetapi bukan pembuktian lengkap untuk pengali negatif atau irasional.
+
+Untuk real umum kita memakai sifat dasar distributif; setelah itu hasil turunannya berlaku untuk semua real.
 
 Ekspansi (*expansion*, keluarga Latin *expandere*, membentangkan) mengubah bentuk terkelompok menjadi bentuk penjumlahan atau selisih; faktorisasi adalah arah sebaliknya. Misalnya $6(2x-3)$ menjadi $12x-18$. Faktor 6 dibagikan pada **kedua** suku. Dari kanan juga sah: $(8+3y)z=8z+3yz$. Jika $a=0$ atau 1, aturan masih berlaku: $1(x+y)=x+y$, $0(x+y)=0$. Untuk lebih banyak suku:
 
@@ -6561,7 +6683,11 @@ Maka $a/b$ merupakan satu-satunya real $q$ dengan $bq=a$. Keberadaan: ambil $q=a
 
 Pencoretan perkalian bersyarat: jika $c\ne0$, $ac=bc$ ekuivalen dengan $a=b$ karena dapat dikali $c^{-1}$. Jika $c=0$, sisi kiri dan kanan selalu 0 untuk sembarang $a,b$; tidak ada alasan menyimpulkan $a=b$. Sebagai contoh, $2\cdot0=9\cdot0$ tidak berarti 2=9.
 
-Sifat hasil kali nol: jika $ab=0$, maka $a=0$ atau $b=0$. Buktikan dengan membagi kasus. Jika $a=0$, klaim terpenuhi. Jika $a\ne0$, kalikan dengan $a^{-1}$ sehingga $b=a^{-1}0=0$. Sebaliknya jika salah satu nol, perkalian menyerap. Ini ekuivalensi yang akan dipakai dalam persamaan faktorisasi. Noncontoh berlaku universal: dalam aritmetika sisa modulo 6, kelas 2 dikali kelas 3 menghasilkan kelas 0 meskipun keduanya bukan nol; kelas 2 dan 3 tidak memiliki invers perkalian di sistem itu. Artinya pembuktian mengandalkan **keberadaan invers**; jangan menerapkan sifat pada semua struktur yang memakai nama perkalian.
+Sifat hasil kali nol: jika $ab=0$, maka $a=0$ atau $b=0$. Buktikan dengan membagi kasus. Jika $a=0$, klaim terpenuhi. Jika $a\ne0$, kalikan dengan $a^{-1}$ sehingga $b=a^{-1}0=0$. Sebaliknya jika salah satu nol, perkalian menyerap.
+
+Ini ekuivalensi yang akan dipakai dalam persamaan faktorisasi. Noncontoh berlaku universal: dalam aritmetika sisa modulo 6, kelas 2 dikali kelas 3 menghasilkan kelas 0 meskipun keduanya bukan nol; kelas 2 dan 3 tidak memiliki invers perkalian di sistem itu.
+
+Artinya pembuktian mengandalkan **keberadaan invers**; jangan menerapkan sifat pada semua struktur yang memakai nama perkalian.
 
 #### 5. Menurunkan aturan tanda dan urutan tanpa menghafal
 
@@ -6599,7 +6725,9 @@ Untuk $b\ne0$, $a/b=ab^{-1}$; tanda hasil bagi mengikuti tanda hasil kali karena
 
 Karena pembahasan pertidaksamaan akan segera datang, perhatikan konsekuensi awal: jika $a>b$ dan $k>0$, $k(a-b)>0$, sehingga $ka-kb>0$. Jika $k<0$, $k(a-b)<0$ maka $ka<kb$. Bila $k=0$, kedua sisi menjadi nol sama. Ketiga kasus penting; tidak boleh membagi kesamaan atau pertidaksamaan dengan $k$ sebelum memastikan bukan nol. Ekuivalensi dan latihan pertidaksamaan lengkap dibahas di 2.2.
 
-**Jembatan dengan nilai mutlak.** Bab 2.1 A menjanjikan penjelasan mengapa $|a+b|\le |a|+|b|$. Definisi nilai mutlak memberi $-|a|\le a\le |a|$, serta $-|b|\le b\le |b|$. Dari sifat penjumlahan mempertahankan urutan, jumlahkan dua batas bawah dan dua batas atas: $-(|a|+|b|)\le a+b\le |a|+|b|$. Tulis $M=|a|+|b|\ge0$. Jika $a+b\ge0$, maka $|a+b|=a+b\le M$. Jika $a+b<0$, negasikan batas bawah (negasi membalik urutan) untuk mendapat $-(a+b)\le M$, juga berarti $|a+b|\le M$. Ini pertidaksamaan segitiga untuk real; nama segitiga berkaitan dengan hubungan jarak langsung dan jalur perantara yang akan diperdalam di geometri. Tidak semua pasangan memberi kesamaan.
+**Jembatan dengan nilai mutlak.** Bab 2.1 A menjanjikan penjelasan mengapa $|a+b|\le |a|+|b|$. Definisi nilai mutlak memberi $-|a|\le a\le |a|$, serta $-|b|\le b\le |b|$. Dari sifat penjumlahan mempertahankan urutan, jumlahkan dua batas bawah dan dua batas atas: $-(|a|+|b|)\le a+b\le |a|+|b|$.
+
+Tulis $M=|a|+|b|\ge0$. Jika $a+b\ge0$, maka $|a+b|=a+b\le M$. Jika $a+b<0$, negasikan batas bawah (negasi membalik urutan) untuk mendapat $-(a+b)\le M$, juga berarti $|a+b|\le M$. Ini pertidaksamaan segitiga untuk real; nama segitiga berkaitan dengan hubungan jarak langsung dan jalur perantara yang akan diperdalam di geometri. Tidak semua pasangan memberi kesamaan.
 
 #### 6. Transfer identitas dan operasi pecahan ke bilangan real
 
@@ -6673,7 +6801,9 @@ Karena $u^2-9=(u+3)(u-3)$, kita membatalkan faktor $u-3$ yang nonnol. Hasil kana
 
 *Kredit utama:* R1 Bab 3 §1 hlm. 63 (latihan seluruh hukum untuk sistem dua objek). Konsep paritas dan kongruensi modulo telah diajarkan di Bab 0.2. Berikut pengembangan penuh, bukan sekadar mencantumkan bahwa tabel itu ada.
 
-Ketika bekerja dengan bilangan bulat, kita dapat mengelompokkan setiap bilangan menjadi genap atau ganjil. **Paritas** (*parity*, Latin *paritas*, terkait *par*, setara) adalah klasifikasi berdasarkan sisa bagi 2: genap memiliki sisa 0, ganjil sisa 1. Kita akan membangun sistem yang tidak mencatat angka asalnya. Ia hanya mengingat dua jenis, $E$ (even, genap) dan $O$ (odd, ganjil). Misalnya 12, 4, 0, -8 semuanya memiliki tipe $E$; 9, -3, 1 tipe $O$. Ini merupakan dua kelas bilangan, bukan dua bilangan bulat tertentu.
+Ketika bekerja dengan bilangan bulat, kita dapat mengelompokkan setiap bilangan menjadi genap atau ganjil. **Paritas** (*parity*, Latin *paritas*, terkait *par*, setara) adalah klasifikasi berdasarkan sisa bagi 2: genap memiliki sisa 0, ganjil sisa 1.
+
+Kita akan membangun sistem yang tidak mencatat angka asalnya. Ia hanya mengingat dua jenis, $E$ (even, genap) dan $O$ (odd, ganjil). Misalnya 12, 4, 0, -8 semuanya memiliki tipe $E$; 9, -3, 1 tipe $O$. Ini merupakan dua kelas bilangan, bukan dua bilangan bulat tertentu.
 
 Definisikan $X\oplus Y$ sebagai paritas jumlah sembarang wakil bulat dari kelas $X,Y$, dan $X\odot Y$ sebagai paritas hasil kali. Lambang $\oplus$ dan $\odot$ di sini berarti dua operasi baru. Kita memakai huruf berbeda dari real untuk menghindari salah baca. Khusus $E,O$ kita boleh juga menulis $0_2,1_2$ untuk elemen yang berperan sebagai identitas; subscript mengingatkan sistem dua elemen.
 
@@ -6692,7 +6822,9 @@ berbeda dari jumlah lama dengan kelipatan 2, maka paritas sama. Produk baru
 =mn+2(kn+\ell m+2k\ell)
 ```
 
-juga berbeda dengan kelipatan 2. Jadi hasil didefinisikan secara tunggal tanpa memedulikan contoh wakil. Ini disebut **well-defined** (terdefinisi dengan baik): jika nama atau representasi yang berbeda menunjuk objek setara, hasil operasi tetap sama. Noncontoh: ingin mengartikan hasil penjumlahan kelas paritas sebagai angka bulat tertentu; $2+4=6$ dan $2+6=8$ memberi angka berbeda meskipun paritas sama, jadi bukan operasi yang terdefinisi pada dua kelas dengan keluaran angka asli.
+juga berbeda dengan kelipatan 2. Jadi hasil didefinisikan secara tunggal tanpa memedulikan contoh wakil. Ini disebut **well-defined** (terdefinisi dengan baik): jika nama atau representasi yang berbeda menunjuk objek setara, hasil operasi tetap sama.
+
+Noncontoh: ingin mengartikan hasil penjumlahan kelas paritas sebagai angka bulat tertentu; $2+4=6$ dan $2+6=8$ memberi angka berbeda meskipun paritas sama, jadi bukan operasi yang terdefinisi pada dua kelas dengan keluaran angka asli.
 
 Dari Bab 0.2 kita memperoleh tabel:
 
@@ -6742,15 +6874,21 @@ Distributivitas kiri $X\odot(Y\oplus Z)=(X\odot Y)\oplus(X\odot Z)$. Daripada de
 
 Tidak ada kasus ketiga; distributivitas kiri terbukti. Distributivitas kanan dari komutativitas kali: $(Y\oplus Z)\odot X=X\odot(Y\oplus Z)$, kemudian distribusi kiri, kemudian komutatif kembali.
 
-Kini seluruh daftar sifat field telah diperiksa. Sistem ini disebut **field dua elemen** (sering ditulis $\mathbb F_2$) atau bilangan sisa modulo 2. Kita tidak perlu mempelajari teori field berhingga sekaligus; yang penting melihat pola aksiomanya. Ada perbedaan mendasar dari real: $1_2+1_2=0_2$. Itu tidak salah karena simbol merepresentasikan kelas sisa: ganjil + ganjil genap. Dalam $\mathbb R$, $1+1=2\ne0$. Menukar sistem diam-diam membuat identitas yang benar tampak salah.
+Kini seluruh daftar sifat field telah diperiksa. Sistem ini disebut **field dua elemen** (sering ditulis $\mathbb F_2$) atau bilangan sisa modulo 2. Kita tidak perlu mempelajari teori field berhingga sekaligus; yang penting melihat pola aksiomanya.
+
+Ada perbedaan mendasar dari real: $1_2+1_2=0_2$. Itu tidak salah karena simbol merepresentasikan kelas sisa: ganjil + ganjil genap. Dalam $\mathbb R$, $1+1=2\ne0$. Menukar sistem diam-diam membuat identitas yang benar tampak salah.
 
 ##### Langkah keempat: menguji transfer teorema
 
 Karena sistem dua objek memenuhi semua aturan aljabar lapangan, bukti yang **hanya memakai aturan tersebut** berlaku juga di sana. Misal hasil kali nol, invers unik, ekspansi $(X\oplus Y)^2$ dan selisih kuadrat dalam notasi sistemnya. Kita tidak dapat mengambil hasil yang memerlukan urutan positif real tanpa pemeriksaan tambahan.
 
-Coba andaikan pada sistem ini ada urutan yang memenuhi dua aksioma kepositifan real. Teorema 1 positif yang kita buktikan di Bab 2.1 A memakai aksioma aljabar dan kepositifan, jadi akan memberi $O>0$. Jumlah dua positif harus positif, maka $O\oplus O=E>0$. Tetapi $E$ adalah nol, dan nol menurut aksioma bukan positif. Kontradiksi. Maka sistem paritas tidak dapat diberi urutan yang memenuhi aksioma kepositifan real. Ini menunjukkan perbedaan antara field dan field yang terurut.
+Coba andaikan pada sistem ini ada urutan yang memenuhi dua aksioma kepositifan real. Teorema 1 positif yang kita buktikan di Bab 2.1 A memakai aksioma aljabar dan kepositifan, jadi akan memberi $O>0$. Jumlah dua positif harus positif, maka $O\oplus O=E>0$.
 
-Contoh nyata transfer: dalam real $2ab$ pada identitas kuadrat merupakan penjumlahan $ab+ab$. Pada sistem dua elemen, setiap elemen ditambah dirinya menghasilkan $E$. Jadi komponen silang pada ekspansi kuadrat bernilai $E$ di sistem itu. Untuk $X,Y$ dalam sistem paritas, $(X\oplus Y)\odot(X\oplus Y)=(X\odot X)\oplus(Y\odot Y)$, karena dua produk silang membatalkan diri. Pada real formula $(a+b)^2=a^2+b^2$ biasanya salah; contoh $1+1$ memberi kuadrat 4, bukan 2. Jangan mengambil hasil dari sistem khusus dan menerapkannya kembali pada real tanpa alasan.
+Tetapi $E$ adalah nol, dan nol menurut aksioma bukan positif. Kontradiksi. Maka sistem paritas tidak dapat diberi urutan yang memenuhi aksioma kepositifan real. Ini menunjukkan perbedaan antara field dan field yang terurut.
+
+Contoh nyata transfer: dalam real $2ab$ pada identitas kuadrat merupakan penjumlahan $ab+ab$. Pada sistem dua elemen, setiap elemen ditambah dirinya menghasilkan $E$. Jadi komponen silang pada ekspansi kuadrat bernilai $E$ di sistem itu.
+
+Untuk $X,Y$ dalam sistem paritas, $(X\oplus Y)\odot(X\oplus Y)=(X\odot X)\oplus(Y\odot Y)$, karena dua produk silang membatalkan diri. Pada real formula $(a+b)^2=a^2+b^2$ biasanya salah; contoh $1+1$ memberi kuadrat 4, bukan 2. Jangan mengambil hasil dari sistem khusus dan menerapkannya kembali pada real tanpa alasan.
 
 #### 8. Latihan bertingkat
 
@@ -6763,7 +6901,7 @@ Selesaikan dengan menulis alasan yang cukup. Beberapa soal sengaja memerintahkan
 3. Buktikan $\mathbb Q$ tertutup terhadap penjumlahan dan perkalian menggunakan representasi pecahan.
 4. Beri contoh dua irasional yang jumlahnya rasional, dua irasional yang produknya rasional.
 5. Isi ruang kosong melalui komutativitas: $7+a=\square+7$; $5m=m\square$; $(2x+1)(4y-3)=\square(2x+1)$.
-6. Isi melalui asosiativitas: $(u+3)+v=u+\square$; $(9r)5=9\square$; $[(2a+1)(b-3)](books/basic-math/c+6)=(2a+1)\square$.
+6. Isi melalui asosiativitas: $(u+3)+v=u+\square$; $(9r)5=9\square$; $[(2a+1)(b-3)](c+6)=(2a+1)\square$.
 7. Tulis bentuk sama tanpa ekspansi: $3(b-2)$; $(x+6)(2y-1)$; $(6-m)+(n+5)$; $(0.07)t$.
 8. Nyatakan hukum yang mengizinkan $p(q+r)=(q+r)p$. Bedakan dari hukum yang mengizinkan $p(q+r)=pq+pr$.
 9. Susun tanpa ekspansi $4d\cdot6b\cdot3c$, dan tulis huruf menurut alfabet.
@@ -6914,7 +7052,9 @@ Kita telah menata hukum operasi real, membedakan sifat yang diasumsikan dan hasi
 
 ### Bab 2.1 C — Empat operasi bilangan bertanda dan penerapannya
 
-Pada Bab 2.1 A kita memahami bahwa tanda menunjukkan arah terhadap nol, dan nilai mutlak menunjukkan jarak tanpa arah. Pada Bab 2.1 B kita membuktikan hukum operasi real, termasuk bahwa negatif dikali negatif menghasilkan positif dan mengapa invers perkalian harus mempunyai tanda yang sama dengan bilangan asal. Sekarang kita melatih keterampilan operasional: menggunakan hasil tersebut secara teratur dalam hitungan baru, memilih bentuk yang mudah dievaluasi, dan menafsirkan tanda pada model nyata.
+Pada Bab 2.1 A kita memahami bahwa tanda menunjukkan arah terhadap nol, dan nilai mutlak menunjukkan jarak tanpa arah. Pada Bab 2.1 B kita membuktikan hukum operasi real, termasuk bahwa negatif dikali negatif menghasilkan positif dan mengapa invers perkalian harus mempunyai tanda yang sama dengan bilangan asal.
+
+Sekarang kita melatih keterampilan operasional: menggunakan hasil tersebut secara teratur dalam hitungan baru, memilih bentuk yang mudah dievaluasi, dan menafsirkan tanda pada model nyata.
 
 Jika membaca $-3-(-8)$ masih terasa memusingkan, tidak masalah. Kita akan berhenti pada setiap perubahan yang penting. Tujuannya bukan menghitung cepat sebelum tahu alasannya, melainkan tahu persis apa yang kau hitung sehingga kecepatan akan datang bersama latihan.
 
@@ -6934,7 +7074,9 @@ Jika membaca $-3-(-8)$ masih terasa memusingkan, tidak masalah. Kita akan berhen
 | Pembagian (division) | Latin *dividere*, memisahkan | Membalik perkalian dengan faktor pembagi bukan nol. |
 | Evaluasi (evaluation) | Melalui Prancis *évaluation*, menilai | Menentukan nilai suatu ekspresi dengan masukan dan aturan yang telah ditentukan. |
 
-Kata-kata itu membantu mengingat, tetapi tidak menggantikan definisi. Penjumlahan bilangan bertanda tidak selalu memperbesar nilai, pengurangan bilangan negatif tidak selalu memperkecil nilai, perkalian real bukan selalu berulang dalam jumlah bulat, dan hasil bagi tidak berarti bahwa segala bilangan dapat dibagi dengan 0. Misalnya $5+(-7)=-2<5$, $5-(-7)=12>5$, $(1/2)3=1.5$ bukan tiga diulang setengah kali dalam makna hitungan benda, dan $3/0$ tidak memiliki makna sebagai hasil bagi real.
+Kata-kata itu membantu mengingat, tetapi tidak menggantikan definisi. Penjumlahan bilangan bertanda tidak selalu memperbesar nilai, pengurangan bilangan negatif tidak selalu memperkecil nilai, perkalian real bukan selalu berulang dalam jumlah bulat, dan hasil bagi tidak berarti bahwa segala bilangan dapat dibagi dengan 0.
+
+Misalnya $5+(-7)=-2<5$, $5-(-7)=12>5$, $(1/2)3=1.5$ bukan tiga diulang setengah kali dalam makna hitungan benda, dan $3/0$ tidak memiliki makna sebagai hasil bagi real.
 
 Sebelum menghitung, tanyakan:
 
@@ -7054,7 +7196,9 @@ Misalnya hitung $-286+139$. Dengan kalkulator yang mempunyai tombol $\pm$:
 | Masukkan 139 | 139 |
 | Tombol sama dengan | -147 |
 
-Cek dengan tangan: magnitudo 286 lebih besar, $286-139=147$, tanda negatif. Untuk kalkulator berbasis ekspresi masukkan $(-286)+139$. Cek terlebih dahulu bahwa tombol minus unary, tombol kurang dan tanda kurung dibaca benar. Jika kalkulator membulatkan desimal, hasil dapat berbeda sedikit dari nilai eksak; pada soal yang meminta pecahan tepat, simpan bentuk pecahan. Jangan menerima angka dari layar jika kontrol sederhana menghasilkan tanda atau jumlah digit yang tidak masuk akal.
+Cek dengan tangan: magnitudo 286 lebih besar, $286-139=147$, tanda negatif. Untuk kalkulator berbasis ekspresi masukkan $(-286)+139$. Cek terlebih dahulu bahwa tombol minus unary, tombol kurang dan tanda kurung dibaca benar.
+
+Jika kalkulator membulatkan desimal, hasil dapat berbeda sedikit dari nilai eksak; pada soal yang meminta pecahan tepat, simpan bentuk pecahan. Jangan menerima angka dari layar jika kontrol sederhana menghasilkan tanda atau jumlah digit yang tidak masuk akal.
 
 #### 4. Pengurangan bukan aturan tabel penjumlahan baru
 
@@ -7138,7 +7282,9 @@ Prosedur perkalian dua real:
 
 Contoh $\left(-\frac{3}{7}\right)\left(-\frac{14}{9}\right)$: dua negatif, hasil positif. Magnitudo $(3\cdot14)/(7\cdot9)$; sederhanakan faktor 14 dan 7, 3 dan 9, memberi $2/3$. Jadi $2/3$. Contoh $(-1.25)(0.4)$: magnitudo $1.25(4/10)=0.5$, tanda negatif, $-0.5$. Faktor desimal eksak karena desimal berhenti merepresentasikan rasional.
 
-Untuk lebih banyak faktor nonnol, kumpulkan faktor negatif berpasangan memakai komutativitas dan asosiativitas. Setiap pasangan memberi tanda positif. Jika jumlah faktor negatif genap, tidak ada sisa tanda negatif, hasil positif; jika ganjil, tersisa satu tanda negatif, hasil negatif. Lebih tepat: yang dihitung adalah **jumlah faktor yang bertanda negatif**, bukan jumlah seluruh faktor. Misal $(-2)(3)(-5)(-1)$ memiliki tiga faktor negatif, hasil $-30$. $(-2)(-5)(3)$ mempunyai dua negatif, hasil 30. Jika terdapat nol, hasil nol, sehingga genap/ganjil tidak menentukan tanda positif atau negatif.
+Untuk lebih banyak faktor nonnol, kumpulkan faktor negatif berpasangan memakai komutativitas dan asosiativitas. Setiap pasangan memberi tanda positif. Jika jumlah faktor negatif genap, tidak ada sisa tanda negatif, hasil positif; jika ganjil, tersisa satu tanda negatif, hasil negatif.
+
+Lebih tepat: yang dihitung adalah **jumlah faktor yang bertanda negatif**, bukan jumlah seluruh faktor. Misal $(-2)(3)(-5)(-1)$ memiliki tiga faktor negatif, hasil $-30$. $(-2)(-5)(3)$ mempunyai dua negatif, hasil 30. Jika terdapat nol, hasil nol, sehingga genap/ganjil tidak menentukan tanda positif atau negatif.
 
 ##### Pembagian: cari bilangan yang memulihkan pembilang
 
@@ -7247,7 +7393,9 @@ Jika $n=-2$, $Q=\frac{(-2)(-4)(-6)}{-6}=8$. Alternatif batalkan faktor $n$ karen
 
 ##### Kenaikan suhu, penurunan suhu, dan selisih suhu
 
-Temperatur (*temperature*, Latin *temperatura*, berkait dengan penyesuaian atau keseimbangan) adalah besaran fisik dengan skala yang ditentukan. Kita memakai derajat Celsius untuk seluruh contoh suhu dalam subbagian ini. Nol adalah acuan skala; nilai negatif pada skala ini tidak berarti temperatur mutlak negatif. Perubahan suhu didefinisikan sebagai $\Delta T=T_{\rm akhir}-T_{\rm awal}$; lambang $\Delta$ (delta, huruf Yunani) digunakan di sini untuk perubahan. Tanda $\Delta T$ memberi arah perubahan, bukan suhu akhir.
+Temperatur (*temperature*, Latin *temperatura*, berkait dengan penyesuaian atau keseimbangan) adalah besaran fisik dengan skala yang ditentukan. Kita memakai derajat Celsius untuk seluruh contoh suhu dalam subbagian ini.
+
+Nol adalah acuan skala; nilai negatif pada skala ini tidak berarti temperatur mutlak negatif. Perubahan suhu didefinisikan sebagai $\Delta T=T_{\rm akhir}-T_{\rm awal}$; lambang $\Delta$ (delta, huruf Yunani) digunakan di sini untuk perubahan. Tanda $\Delta T$ memberi arah perubahan, bukan suhu akhir.
 
 Suhu pagi $-9^\circ$C naik $14^\circ$C. Suhu akhir $-9+14=5^\circ$C. "Naik" menunjuk perubahan positif, bukan perintah membuat angka akhir positif secara paksa. Jika hanya naik $4^\circ$C, akhirnya masih $-5^\circ$C.
 
@@ -7265,11 +7413,19 @@ Misalkan saldo awal dalam unit uang sederhana adalah 62.50. Ada setoran 80.00 da
 
 Sekarang asumsikan sistem pencatatan gagal mencatat setoran 80.00 tetapi berhasil mencatat pengeluaran. Saldo yang ditampilkan $62.50-91.75=-29.25$. Selisih saldo benar dan tampilan adalah $50.75-(-29.25)=80.00$, tepat jumlah setoran yang tidak tercatat. Nilai negatif di tampilan tidak membuktikan uang fisik benar-benar hilang; hasilnya bergantung pada asumsi pencatatan.
 
-Contoh pinjaman: seseorang meminjam 12 unit hari pertama dan 7 unit hari kedua, lalu membayar kembali 8 unit. Jika kita definisikan saldo bersih peminjam terhadap utang sebagai negatif, perubahan bertanda $-12-7+8=-11$. Besar utang 11 unit. Jika kita hanya mencatat jumlah kewajiban positif, rumusnya $12+7-8=11$. Dua cara memberi besar yang sama; jangan mencampur konvensi di tengah perhitungan. "Meminjam uang" dapat meningkatkan uang tunai sekaligus meningkatkan utang. Model sederhana ini hanya memeriksa posisi terhadap kewajiban utang, bukan kondisi finansial keseluruhan.
+Contoh pinjaman: seseorang meminjam 12 unit hari pertama dan 7 unit hari kedua, lalu membayar kembali 8 unit. Jika kita definisikan saldo bersih peminjam terhadap utang sebagai negatif, perubahan bertanda $-12-7+8=-11$.
+
+Besar utang 11 unit. Jika kita hanya mencatat jumlah kewajiban positif, rumusnya $12+7-8=11$. Dua cara memberi besar yang sama; jangan mencampur konvensi di tengah perhitungan. "Meminjam uang" dapat meningkatkan uang tunai sekaligus meningkatkan utang.
+
+Model sederhana ini hanya memeriksa posisi terhadap kewajiban utang, bukan kondisi finansial keseluruhan.
 
 ##### Pendapatan, biaya, laba dan titik impas
 
-**Revenue** (pendapatan), dari Latin *revenire* melalui bentuk Prancis, berkaitan dengan sesuatu yang datang kembali. **Cost** (biaya), dari Latin *constare*, besaran pengeluaran pada konteks ini. **Profit** (laba), terkait Latin *profectus*, kemajuan atau hasil lebih. **Deficit** (kekurangan), Latin *deficit*, tidak mencukupi. Gunakan besaran pendapatan $R$, biaya $C$ (keduanya pada contoh ini tidak negatif), dan laba bertanda $P=R-C$. Jika $P>0$ penerimaan lebih dari biaya, jika $P<0$ kekurangan, jika $P=0$ impas dalam model ini. Impas (*break-even*) berarti tepat menutup biaya. Ini asumsi model yang menyederhanakan biaya dan penerimaan, tidak menghitung pajak, bunga atau komponen lain.
+**Revenue** (pendapatan), dari Latin *revenire* melalui bentuk Prancis, berkaitan dengan sesuatu yang datang kembali. **Cost** (biaya), dari Latin *constare*, besaran pengeluaran pada konteks ini. **Profit** (laba), terkait Latin *profectus*, kemajuan atau hasil lebih.
+
+**Deficit** (kekurangan), Latin *deficit*, tidak mencukupi. Gunakan besaran pendapatan $R$, biaya $C$ (keduanya pada contoh ini tidak negatif), dan laba bertanda $P=R-C$. Jika $P>0$ penerimaan lebih dari biaya, jika $P<0$ kekurangan, jika $P=0$ impas dalam model ini.
+
+Impas (*break-even*) berarti tepat menutup biaya. Ini asumsi model yang menyederhanakan biaya dan penerimaan, tidak menghitung pajak, bunga atau komponen lain.
 
 Proyek hipotetis memerlukan penerimaan 24.000 unit agar impas dan hanya menerima 18.500 unit. Selisih bertanda $R-C=18{,}500-24{,}000=-5{,}500$, sehingga **besar kekurangan** 5.500 unit. Koma pada persamaan berarti pemisah ribuan mengikuti notasi yang ditulis; dalam teks Indonesia kita menggunakan titik ribuan. Bedakan pertanyaan "berapa laba bertanda" dengan "berapa kekurangan". Nilai negatif adalah informasi tentang arah terhadap impas, bukan ukuran kekurangan negatif.
 
@@ -7277,13 +7433,17 @@ Proyek hipotetis memerlukan penerimaan 24.000 unit agar impas dan hanya menerima
 
 Alat ideal memiliki bacaan acuan 28 unit. Gangguan membuat bacaan turun sebesar 41. Bacaan akhir $28-41=-13$. Itu koordinat pada skala yang diizinkan negatif, bukan jumlah komponen fisik negatif. Jika alat sebenarnya tidak mengizinkan bacaan di bawah nol, model linier sederhana tidak cocok atau bacaan akan terbatasi; soal hipotetis harus menyatakan domain. Kita tidak menganggap semua sensor berperilaku sama.
 
-Sebuah benda berada pada koordinat 11 m pada awal interval dan 3 m pada akhir interval 4 detik kemudian. Perpindahan bersih $3-11=-8$ m. Rata-rata laju perpindahan bertanda $(-8)/4=-2$ m/s. Jika gerak memang lurus tanpa kembali arah, besar kecepatan rata-rata 2 m/s juga merupakan kelajuan rata-rata. Jika lintasan berbelok atau kembali, kelajuan rata-rata dihitung dari total panjang lintasan, tidak otomatis 2 m/s. Kita membedakan antara perubahan posisi, besar perubahan, dan besaran yang dibagi waktu. Lihat model kelajuan Bab 1.3 B. Tidak perlu menetapkan hukum dinamika untuk mengevaluasi pembagian ini.
+Sebuah benda berada pada koordinat 11 m pada awal interval dan 3 m pada akhir interval 4 detik kemudian. Perpindahan bersih $3-11=-8$ m. Rata-rata laju perpindahan bertanda $(-8)/4=-2$ m/s. Jika gerak memang lurus tanpa kembali arah, besar kecepatan rata-rata 2 m/s juga merupakan kelajuan rata-rata.
+
+Jika lintasan berbelok atau kembali, kelajuan rata-rata dihitung dari total panjang lintasan, tidak otomatis 2 m/s. Kita membedakan antara perubahan posisi, besar perubahan, dan besaran yang dibagi waktu. Lihat model kelajuan Bab 1.3 B. Tidak perlu menetapkan hukum dinamika untuk mengevaluasi pembagian ini.
 
 #### 9. Review eksponen dan prioritas yang relevan
 
 *Kredit akademik:* R2 §3.4.10 hlm. 139, §3.5.7 hlm. 144, §3.6.11 hlm. 152. Bagian ini mempertahankan jenis latihan kumulatif sumber tanpa mengklaim seluruh seksi eksponen sudah selesai.
 
-Kita telah mengenal $x^n$ sebagai perkalian berulang untuk eksponen bulat positif. Sifat $x^m x^n=x^{m+n}$, $(x^m)^n=x^{mn}$ dan $x^m/x^n=x^{m-n}$ (dengan basis nonnol pada pembagian) berasal dari penggabungan atau pencoretan faktor. Untuk eksponen nol pada basis nonnol, $x^0=1$ adalah ekstensi konsisten: $x^r/x^r=1$, sedangkan formula pangkat memberi $x^{r-r}=x^0$. Jangan memperluas pembahasan ini menjadi hukum $0^0=1$ di aljabar elementer; bentuk itu memerlukan konteks khusus.
+Kita telah mengenal $x^n$ sebagai perkalian berulang untuk eksponen bulat positif. Sifat $x^m x^n=x^{m+n}$, $(x^m)^n=x^{mn}$ dan $x^m/x^n=x^{m-n}$ (dengan basis nonnol pada pembagian) berasal dari penggabungan atau pencoretan faktor.
+
+Untuk eksponen nol pada basis nonnol, $x^0=1$ adalah ekstensi konsisten: $x^r/x^r=1$, sedangkan formula pangkat memberi $x^{r-r}=x^0$. Jangan memperluas pembahasan ini menjadi hukum $0^0=1$ di aljabar elementer; bentuk itu memerlukan konteks khusus.
 
 Contoh review dengan pangkat dan prioritas:
 
@@ -7305,7 +7465,9 @@ Contoh review pangkat, variabel dan domain, dengan $x,y\ne0$:
 \end{aligned}
 ```
 
-Untuk baris terakhir, syarat asal $x+3y\ne0$ dan $2x-1\ne0$ tidak hilang akibat pencoretan. Pengelompokan faktor berlaku untuk ekspresi berkurung sebagaimana bilangan. Jika $x^r$ dengan $r$ bukan eksponen bulat yang sudah dipelajari, jangan meminjam aturan tanpa mengecek syarat. Semua teknik pangkat di sini merupakan review dari bagian yang sudah dikenalkan. Bab 2.3 akan menata pangkat dan akar secara lebih sistematis, mencakup seluruh seksi sumber terkait termasuk batas dan bentuk ilmiah.
+Untuk baris terakhir, syarat asal $x+3y\ne0$ dan $2x-1\ne0$ tidak hilang akibat pencoretan. Pengelompokan faktor berlaku untuk ekspresi berkurung sebagaimana bilangan. Jika $x^r$ dengan $r$ bukan eksponen bulat yang sudah dipelajari, jangan meminjam aturan tanpa mengecek syarat.
+
+Semua teknik pangkat di sini merupakan review dari bagian yang sudah dikenalkan. Bab 2.3 akan menata pangkat dan akar secara lebih sistematis, mencakup seluruh seksi sumber terkait termasuk batas dan bentuk ilmiah.
 
 #### 10. Latihan bertingkat
 
@@ -7510,7 +7672,11 @@ Target 32 dari 40 poin (2 per soal). Kegagalan pada tanda, domain pembagian atau
 
 #### 13. Ringkasan dan jejak sumber
 
-Bab 2.1 kini membangun real, garis dan urutan, tanda, nilai mutlak, aksioma operasi serta sistem dua elemen, kemudian menuntun keterampilan penjumlahan/pengurangan/perkalian/pembagian, substitusi dan penerapan. Kita tidak sekadar memakai kaidah tanda: kita membuktikannya di bagian 2.1 B, memilih prosedur yang sah di 2.1 C, dan menghubungkannya dengan arah serta domain dari bagian A. Review pangkat mempertahankan jenis latihan kumulatif Ellis. Bab 2.2 selanjutnya mengembangkan pertidaksamaan satu variabel, bukti aturan urutan dan penggambaran solusi. Bab 2.3 menata eksponen lebih lengkap. Materi radikal pada R1 Bab 3 §2 tetap belum ditutup sampai 3.3–3.4.
+Bab 2.1 kini membangun real, garis dan urutan, tanda, nilai mutlak, aksioma operasi serta sistem dua elemen, kemudian menuntun keterampilan penjumlahan/pengurangan/perkalian/pembagian, substitusi dan penerapan.
+
+Kita tidak sekadar memakai kaidah tanda: kita membuktikannya di bagian 2.1 B, memilih prosedur yang sah di 2.1 C, dan menghubungkannya dengan arah serta domain dari bagian A. Review pangkat mempertahankan jenis latihan kumulatif Ellis.
+
+Bab 2.2 selanjutnya mengembangkan pertidaksamaan satu variabel, bukti aturan urutan dan penggambaran solusi. Bab 2.3 menata eksponen lebih lengkap. Materi radikal pada R1 Bab 3 §2 tetap belum ditutup sampai 3.3–3.4.
 
 - [R2](REFERENCES.md#r2), Ellis–Burzynski, *Elementary Algebra*, edisi koleksi revisi 2009/PDF 2010. §3.4 hlm. 132–139 (hingga sebelum §3.5), §3.5 hlm. 139–144 (hingga sebelum §3.6), §3.6 hlm. 144–152. Kredit metode menggunakan nilai mutlak, angka bertanda, kalkulator, garis bilangan, pengelompokan, substitusi, aplikasi dan review kumulatif. Semua latihan bab ini baru.
 - [R1](REFERENCES.md#r1), Lang, *Basic Mathematics*, 1971, Bab 3 §§1–2 hlm. 61–70. Kredit hukum real dan sifat kepositifan yang telah diajarkan pada 2.1 A–B dan digunakan di sini. Sisa pembahasan akar tetap dipetakan.
@@ -7586,7 +7752,9 @@ Definisi yang kita gunakan: pertidaksamaan linear satu variabel mempunyai bentuk
 
 Contohnya $-2(3x+1)>7-x$ dan $(4t-3)/5\le t+2$. Noncontoh: $x^2<9$ (kuadrat), $x<2y+1$ (dua peubah), $x\ne2$ (relasi tidak sama, bukan bentuk yang sedang kita klasifikasikan) dan $3/(x-1)>0$ (rasional, domain berlubang).
 
-Kita sebut $S=\{x\in D:P(x)\}$ himpunan solusi dari proposisi $P(x)$ pada domain $D$. Tidak semua soal memberi domain secara eksplisit; untuk latihan aljabar linear, asumsi standar kita ialah $D=\mathbb R$. Persamaan linear dengan koefisien bersih nonnol hanya mempunyai satu solusi real; pertidaksamaan linear dengan koefisien bersih nonnol memiliki satu sinar real, jadi tak hingga banyak solusi. Kasus degenerat (koefisien peubah habis setelah penyederhanaan) dapat memiliki semua real atau tidak ada solusi.
+Kita sebut $S=\{x\in D:P(x)\}$ himpunan solusi dari proposisi $P(x)$ pada domain $D$. Tidak semua soal memberi domain secara eksplisit; untuk latihan aljabar linear, asumsi standar kita ialah $D=\mathbb R$. Persamaan linear dengan koefisien bersih nonnol hanya mempunyai satu solusi real; pertidaksamaan linear dengan koefisien bersih nonnol memiliki satu sinar real, jadi tak hingga banyak solusi.
+
+Kasus degenerat (koefisien peubah habis setelah penyederhanaan) dapat memiliki semua real atau tidak ada solusi.
 
 Pertanyaan diagnostik: apakah bilangan $0$ memenuhi $-3x+1\ge1$? Ya, substitusi memberi $1\ge1$. Apakah ia memenuhi $-3x+1>1$? Tidak. Satu perubahan kecil pada simbol mengubah keanggotaan titik batas. Bila domain hanya bilangan bulat dalam suatu rentang terbatas, himpunan solusi dapat juga berhingga; pernyataan "tak hingga atau kosong" tadi berlaku untuk satu pertidaksamaan linear pada seluruh real, bukan sembarang domain atau majemuk.
 
@@ -7612,7 +7780,9 @@ Untuk bilangan real sembarang $t$, perhatikan perbedaan dua posisi setelah ditam
 
 Selisih tidak berubah. Jadi $a<b$ jika dan hanya jika $a+t<b+t$. Mengambil $t=-u$ membuktikan aturan pengurangan untuk sembarang $u$.
 
-Dua langkah sekaligus benar: jika $a\le b$, $c\le d$, maka $a+c\le b+d$. Penjelasannya $(b+d)-(a+c)=(b-a)+(d-c)\ge0$. Jika sedikitnya satu relasi asal ketat, jumlah selisih positif sehingga relasi hasil juga ketat. Noncontoh untuk pengurangan per pasangan: dari $1<3$ dan $2<10$, kita **tidak** dapat menyimpulkan $1-2<3-10$; faktanya $-1>-7$. Kalau hendak memperoleh batas selisih, gunakan $a\le b$ dan $c\le d$ untuk mendapatkan $a-d\le b-c$. Sebab $c\le d$ mengakibatkan $-d\le-c$.
+Dua langkah sekaligus benar: jika $a\le b$, $c\le d$, maka $a+c\le b+d$. Penjelasannya $(b+d)-(a+c)=(b-a)+(d-c)\ge0$. Jika sedikitnya satu relasi asal ketat, jumlah selisih positif sehingga relasi hasil juga ketat.
+
+Noncontoh untuk pengurangan per pasangan: dari $1<3$ dan $2<10$, kita **tidak** dapat menyimpulkan $1-2<3-10$; faktanya $-1>-7$. Kalau hendak memperoleh batas selisih, gunakan $a\le b$ dan $c\le d$ untuk mendapatkan $a-d\le b-c$. Sebab $c\le d$ mengakibatkan $-d\le-c$.
 
 ##### 3.2 Perkalian oleh faktor positif
 
@@ -7752,7 +7922,11 @@ Sebuah grafik persamaan atau pertidaksamaan adalah representasi geometris semua 
 
 Untuk satu koordinat, kita menggambar satu sumbu, melabeli dengan huruf variabel (misalnya $x$), menandai nol bila berada di area gambar, dan memilih satuan skala seragam. Jika nilai yang relevan $-80$ dan $-60$, jarak per tanda bisa 20, bukan harus satu. Yang penting beda nilai sebanding jarak pada gambar.
 
-Untuk dua koordinat real bebas, ruang acuan biasanya $\mathbb R^2$ dengan dua sumbu saling tegak lurus; asal $(0,0)$ adalah perpotongan. Dalam tiga koordinat, $\mathbb R^3$ memakai tiga sumbu yang saling tegak lurus dalam ruang. Pada gambar datar sumbu ketiga dapat tampak miring karena proyeksi, bukan karena benar-benar kehilangan sifat tegak lurus. Lebih dari tiga koordinat dapat didefinisikan sebagai tupel berurutan $(x_1,\ldots,x_n)$; kita tidak perlu menggambar empat sumbu ortogonal di kertas. Sumbu horizontal $x$ biasanya variabel bebas dan sumbu vertikal $y$ variabel terikat jika persamaan diberikan sebagai $y=f(x)$. Ini konvensi, bukan keharusan untuk setiap relasi.
+Untuk dua koordinat real bebas, ruang acuan biasanya $\mathbb R^2$ dengan dua sumbu saling tegak lurus; asal $(0,0)$ adalah perpotongan. Dalam tiga koordinat, $\mathbb R^3$ memakai tiga sumbu yang saling tegak lurus dalam ruang.
+
+Pada gambar datar sumbu ketiga dapat tampak miring karena proyeksi, bukan karena benar-benar kehilangan sifat tegak lurus. Lebih dari tiga koordinat dapat didefinisikan sebagai tupel berurutan $(x_1,\ldots,x_n)$; kita tidak perlu menggambar empat sumbu ortogonal di kertas.
+
+Sumbu horizontal $x$ biasanya variabel bebas dan sumbu vertikal $y$ variabel terikat jika persamaan diberikan sebagai $y=f(x)$. Ini konvensi, bukan keharusan untuk setiap relasi.
 
 Contoh dimensi yang lebih tinggi: persamaan $3u-2v+5w-z=7$ memakai empat koordinat lingkungan; himpunan solusinya sendiri tidak otomatis berdimensi empat, karena menentukan $u,v,w$ sudah menentukan $z$. Pembuktian umum dimensi intrinsik dilanjutkan dalam geometri dan Linear Algebra. Tidak perlu berspekulasi tentang alam semesta fisik untuk memahami definisi ruang koordinat.
 
@@ -7885,11 +8059,15 @@ Karena $172/15=11+7/15$, batas bulat terbesar 11. Himpunan jawaban tepat $\{0,1,
 
 ##### 7.2 Ukuran persegi panjang dan pertanyaan tentang maksimum
 
-Sebuah bidang persegi panjang mempunyai panjang tetap 7 meter. Lebar $w$ positif, luas harus kurang dari 42 meter persegi. Maka $0<w<6$ setelah membagi 7. Apakah lebar terbesar ada? Tidak jika lebar real, menggunakan pembuktian titik tengah tadi. Jika lebar dibatasi bilangan bulat positif dalam meter, himpunannya $\{1,2,3,4,5\}$ dan terbesar 5. Batas luas yang sama mempunyai jawaban berbeda karena domain berbeda. Pengukuran fisik dengan resolusi alat tertentu dapat pula mengubah domain; model harus mengatakannya, bukan menebak.
+Sebuah bidang persegi panjang mempunyai panjang tetap 7 meter. Lebar $w$ positif, luas harus kurang dari 42 meter persegi. Maka $0<w<6$ setelah membagi 7. Apakah lebar terbesar ada? Tidak jika lebar real, menggunakan pembuktian titik tengah tadi.
+
+Jika lebar dibatasi bilangan bulat positif dalam meter, himpunannya $\{1,2,3,4,5\}$ dan terbesar 5. Batas luas yang sama mempunyai jawaban berbeda karena domain berbeda. Pengukuran fisik dengan resolusi alat tertentu dapat pula mengubah domain; model harus mengatakannya, bukan menebak.
 
 ##### 7.3 Dua kuantitas berbanding, batas belum tentu tercapai
 
-Dua besaran positif $p,q$ memenuhi $p=4q$ dan selisih yang lebih besar dikurangi yang kecil kurang dari 21. Substitusi $4q-q<21$ memberi $0<q<7$, dan $0<p<28$ dengan $p=4q$. Tidak ada besaran terbesar maupun terkecil dalam domain real positif: setiap solusi memiliki tetangga lebih besar dan lebih kecil yang masih memenuhi. Jika membolehkan $q=0$, pasangan $(0,0)$ menjadi minimum, jika domain integer positif minimum $(4,1)$ dan maksimum $(24,6)$. Pertanyaannya tidak boleh hanya dijawab "$q=7$": itu melanggar batas ketat. Seluruh pasangan, bukan dua interval bebas, harus tetap dihubungkan oleh persamaan $p=4q$.
+Dua besaran positif $p,q$ memenuhi $p=4q$ dan selisih yang lebih besar dikurangi yang kecil kurang dari 21. Substitusi $4q-q<21$ memberi $0<q<7$, dan $0<p<28$ dengan $p=4q$. Tidak ada besaran terbesar maupun terkecil dalam domain real positif: setiap solusi memiliki tetangga lebih besar dan lebih kecil yang masih memenuhi.
+
+Jika membolehkan $q=0$, pasangan $(0,0)$ menjadi minimum, jika domain integer positif minimum $(4,1)$ dan maksimum $(24,6)$. Pertanyaannya tidak boleh hanya dijawab "$q=7$": itu melanggar batas ketat. Seluruh pasangan, bukan dua interval bebas, harus tetap dihubungkan oleh persamaan $p=4q$.
 
 ##### 7.4 Ambang dan model dua pilihan
 
@@ -7915,7 +8093,9 @@ Saat jawaban berbeda dari buku atau kalkulator, jangan menyalin hasil yang kelih
 6. Apakah domain mengizinkan pecahan, nol, atau negatif? Irisan hasil aljabar dengan domain awal selalu diperlukan.
 7. Apakah setiap perubahan ekuivalen? Satu contoh benar saja belum membuktikan tidak ada solusi lain.
 
-Review R2 di akhir §5.7 dan §7.2 menghubungkan bab ini dengan materi sebelumnya dan persamaan dua peubah. Kerjakan review berikut setelah latihan utama, bukan sebelum memahami metode. Untuk dua peubah, substitusi satu koordinat yang diberikan menurunkan persoalan ke satu variabel. Misalnya $2y=3(2x-1)$ dan $x=4$ memberi $2y=21$, $y=21/2$; pasangan yang memenuhi adalah $(4,21/2)$, bukan hanya satu nilai tanpa koordinat yang diberikan. Kita akan merinci grafik dua peubah pada 4.4.
+Review R2 di akhir §5.7 dan §7.2 menghubungkan bab ini dengan materi sebelumnya dan persamaan dua peubah. Kerjakan review berikut setelah latihan utama, bukan sebelum memahami metode. Untuk dua peubah, substitusi satu koordinat yang diberikan menurunkan persoalan ke satu variabel.
+
+Misalnya $2y=3(2x-1)$ dan $x=4$ memberi $2y=21$, $y=21/2$; pasangan yang memenuhi adalah $(4,21/2)$, bukan hanya satu nilai tanpa koordinat yang diberikan. Kita akan merinci grafik dua peubah pada 4.4.
 
 Kredit R2 hlm. 321 dan 419 untuk tipe review pendahulu/penerus, termasuk ekspansi, pangkat hasil kali, tanda bertingkat, faktor bersama, persen, keliling, dan substitusi dua peubah.
 
@@ -8100,7 +8280,9 @@ Target penguasaan: minimal 15/18, dengan nomor 2–4, 8–10 dan 15 benar secara
 
 #### 1. Mengapa batas lebih dari sekadar angka di garis?
 
-Dalam [Bab 2.2 A](books/basic-math/ch02-02-inequalities.md) kita membuktikan bahwa menambah bilangan yang sama mempertahankan urutan, pengali positif mempertahankan urutan, dan pengali negatif membalik urutan. Kita juga belajar menyelesaikan semua bentuk linear dan menggambar solusi menggunakan interval. Sekarang kita akan melakukan sesuatu yang lebih sulit: mengetahui kapan urutan tetap berlaku setelah **dua** besaran berubah, kapan kebalikan membalik urutan, dan bagaimana berlaku ketika suatu pengali bergantung pada variabel.
+Dalam [Bab 2.2 A](books/basic-math/ch02-02-inequalities.md) kita membuktikan bahwa menambah bilangan yang sama mempertahankan urutan, pengali positif mempertahankan urutan, dan pengali negatif membalik urutan. Kita juga belajar menyelesaikan semua bentuk linear dan menggambar solusi menggunakan interval.
+
+Sekarang kita akan melakukan sesuatu yang lebih sulit: mengetahui kapan urutan tetap berlaku setelah **dua** besaran berubah, kapan kebalikan membalik urutan, dan bagaimana berlaku ketika suatu pengali bergantung pada variabel.
 
 Ambil dua pertanyaan.
 
@@ -8116,7 +8298,9 @@ Tujuan bab ini bukan mengumpulkan resep kasus-kasus acak. Kita akan memakai sedi
 4. operasi yang bukan ekuivalensi membutuhkan penanganan terpisah; dan
 5. tiap kasus harus dibuktikan meliputi semua kemungkinan.
 
-Kredit utama: [R1 Serge Lang, Basic Mathematics, Bab 3 §4, hlm. 75–82](REFERENCES.md#r1). Hlm. 75–79 mendasari bukti urutan dan interval pada Bagian A; bagian ini melengkapi seluruh metode dan keluarga latihan pada hlm. 77–81: perkalian keterbatasan bertanda, invers, perbandingan silang dua arah, pangkat dan akar, pecahan gabungan berbobot, serta pertidaksamaan berpenyebut linear dan kuadrat. Hlm. 82 tidak memuat materi tambahan; Bab 4 mulai hlm. 83. [R2 Ellis–Burzynski §5.7 dan §7.2](REFERENCES.md#r2) digunakan dalam Bagian A sebagai prasyarat pertidaksamaan linear dan grafik. Semua penjelasan, contoh dan latihan di sini dibuat baru. Pendalaman aturan pangkat akan diteruskan di 2.3 dan persamaan kuadrat umum di 4.3.
+Kredit utama: [R1 Serge Lang, Basic Mathematics, Bab 3 §4, hlm. 75–82](REFERENCES.md#r1). Hlm. 75–79 mendasari bukti urutan dan interval pada Bagian A; bagian ini melengkapi seluruh metode dan keluarga latihan pada hlm. 77–81: perkalian keterbatasan bertanda, invers, perbandingan silang dua arah, pangkat dan akar, pecahan gabungan berbobot, serta pertidaksamaan berpenyebut linear dan kuadrat.
+
+Hlm. 82 tidak memuat materi tambahan; Bab 4 mulai hlm. 83. [R2 Ellis–Burzynski §5.7 dan §7.2](REFERENCES.md#r2) digunakan dalam Bagian A sebagai prasyarat pertidaksamaan linear dan grafik. Semua penjelasan, contoh dan latihan di sini dibuat baru. Pendalaman aturan pangkat akan diteruskan di 2.3 dan persamaan kuadrat umum di 4.3.
 
 ##### 1.1 Kartu istilah lanjutan
 
@@ -8133,7 +8317,9 @@ Kredit utama: [R1 Serge Lang, Basic Mathematics, Bab 3 §4, hlm. 75–82](REFERE
 | *Quadratic*, kuadrat | Latin *quadratum*, dari *quadratus*, persegi. | Ekspresi derajat dua, misalnya $3x^2-7$. Bentuk $3x^2-3x^2+7$ menyederhana menjadi konstanta, bukan kuadrat. |
 | *Rational expression*, ekspresi rasional | Kata rational dari akar yang berhubungan dengan *ratio* (H8/H14). | Hasil bagi dua polinomial pada masukan yang penyebutnya tidak nol. Contoh $(x+3)/(2x-1)$, bukan $1/\sqrt{x}$ sebagai bentuk polinomial dalam $x$. |
 
-Kredit asal kata: [H18](REFERENCES.md#h18) untuk monotone, weight, parameter, root, induction, quadratic, cross, chart dan akar kata mediant; [H15](REFERENCES.md#h15) untuk reciprocal; [H8](REFERENCES.md#h8), [H14](REFERENCES.md#h14) untuk rational. Entri kamus *mediant* yang dipakai untuk akar kata adalah pengertian musik; di sini kita hanya meminjam informasi leksikal, sedangkan definisi matematis diberikan dengan rumus dan teorema dari perkembangan R1 hlm. 80–81. Jangan mengira nama teknis itu membuktikan sifat "di antara".
+Kredit asal kata: [H18](REFERENCES.md#h18) untuk monotone, weight, parameter, root, induction, quadratic, cross, chart dan akar kata mediant; [H15](REFERENCES.md#h15) untuk reciprocal; [H8](REFERENCES.md#h8), [H14](REFERENCES.md#h14) untuk rational.
+
+Entri kamus *mediant* yang dipakai untuk akar kata adalah pengertian musik; di sini kita hanya meminjam informasi leksikal, sedangkan definisi matematis diberikan dengan rumus dan teorema dari perkembangan R1 hlm. 80–81. Jangan mengira nama teknis itu membuktikan sifat "di antara".
 
 #### 2. Bukti perkalian dua pasang batas
 
@@ -8268,15 +8454,21 @@ Perhatikan syarat. $-6<-2$ tetapi $(-6)^2=36>4=(-2)^2$. Jika satu negatif dan sa
 
 Kita melihat operasi yang sama dapat diulang. Tetapi menguji pangkat 1 sampai 5 **belum** merupakan bukti untuk semua $n$. Prinsip induksi matematis menyatakan: jika $P(1)$ benar dan untuk setiap bilangan bulat positif $k$, $P(k)\implies P(k+1)$, maka $P(n)$ benar untuk setiap bilangan bulat positif $n$.
 
-Dalam teorema ini $P(k)$ adalah proposisi $a^k<b^k$ untuk $a,b$ tetap yang memenuhi $0\le a<b$. Kasus dasar $P(1)$ benar dari asumsi. Andaikan $P(k)$ benar. Oleh $a\ge0$, pengali $a$ memberi $a^{k+1}\le a b^k$. Oleh $b^k>0$ (hasil kali berhingga bilangan positif), kalikan $a<b$ dengan $b^k$ untuk mendapat $a b^k<b^{k+1}$. Transitif memberi $a^{k+1}<b^{k+1}$. Dengan prinsip induksi seluruh proposisi benar. Prinsip tersebut dipakai di sini sebagai sifat dasar bilangan asli; kajian formal induksi dan penjumlahan berada di Bab 14.1.
+Dalam teorema ini $P(k)$ adalah proposisi $a^k<b^k$ untuk $a,b$ tetap yang memenuhi $0\le a<b$. Kasus dasar $P(1)$ benar dari asumsi. Andaikan $P(k)$ benar. Oleh $a\ge0$, pengali $a$ memberi $a^{k+1}\le a b^k$.
+
+Oleh $b^k>0$ (hasil kali berhingga bilangan positif), kalikan $a<b$ dengan $b^k$ untuk mendapat $a b^k<b^{k+1}$. Transitif memberi $a^{k+1}<b^{k+1}$. Dengan prinsip induksi seluruh proposisi benar. Prinsip tersebut dipakai di sini sebagai sifat dasar bilangan asli; kajian formal induksi dan penjumlahan berada di Bab 14.1.
 
 Untuk relasi tak ketat $0\le a\le b$, kasus $a=b$ menghasilkan kesamaan untuk semua $n$, dan kasus $a<b$ menghasilkan ketat. Jadi pangkat berurutan ketat pada real nonnegatif. Pangkat nol dan pangkat negatif berbeda; kita tidak menyatakan teorema ini berlaku bagi $n=0$ atau semua eksponen real. Misalnya $2<5$ tetapi $2^0=5^0=1$, selama basis nonnol; kebalikan pangkat positif malah turun pada basis positif.
 
-Pada domain real keseluruhan, pangkat ganjil bulat positif tetap naik ketat. Kita dapat membuktikan dengan tiga kasus: kedua bilangan nonnegatif sudah dibuktikan; bila kedua nonpositif, ambil lawan $-a>-b\ge0$, kemudian pangkat ganjil memberi $-a^n>-b^n$, setara $a^n<b^n$; bila $a<0<b$, tanda hasil pangkat ganjil berbeda. Bila salah satu melewati nol tetapi tepat sama nol, kasus nonnegatif/nonpositif telah meliputnya. Untuk pangkat genap, negatif dari basis menghasilkan pangkat yang sama, sehingga pada domain nonpositif urutan justru turun ketat. Ini perluasan menggunakan aturan tanda, bukan asumsi tambahan.
+Pada domain real keseluruhan, pangkat ganjil bulat positif tetap naik ketat. Kita dapat membuktikan dengan tiga kasus: kedua bilangan nonnegatif sudah dibuktikan; bila kedua nonpositif, ambil lawan $-a>-b\ge0$, kemudian pangkat ganjil memberi $-a^n>-b^n$, setara $a^n<b^n$; bila $a<0<b$, tanda hasil pangkat ganjil berbeda.
+
+Bila salah satu melewati nol tetapi tepat sama nol, kasus nonnegatif/nonpositif telah meliputnya. Untuk pangkat genap, negatif dari basis menghasilkan pangkat yang sama, sehingga pada domain nonpositif urutan justru turun ketat. Ini perluasan menggunakan aturan tanda, bukan asumsi tambahan.
 
 ##### 4.2 Akar mempertahankan urutan di nonnegatif
 
-Untuk $n$ integer positif dan $t\ge0$, kita gunakan akar utama $\sqrt[n]{t}$, juga ditulis $t^{1/n}$. Definisi: bilangan real nonnegatif $r$ dengan $r^n=t$. Keberadaan akar tersebut untuk bilangan real nonnegatif dipakai sebagai hasil dasar tentang bilangan real; pembuktian keberadaan lengkap memerlukan sifat kelengkapan atau teorema yang akan dipelajari lebih lanjut. Kita dapat membuktikan **keunikan** dengan teorema pangkat tadi: jika ada dua akar nonnegatif berbeda, pangkat masing-masing berbeda, bertentangan dengan $r^n=t$.
+Untuk $n$ integer positif dan $t\ge0$, kita gunakan akar utama $\sqrt[n]{t}$, juga ditulis $t^{1/n}$. Definisi: bilangan real nonnegatif $r$ dengan $r^n=t$. Keberadaan akar tersebut untuk bilangan real nonnegatif dipakai sebagai hasil dasar tentang bilangan real; pembuktian keberadaan lengkap memerlukan sifat kelengkapan atau teorema yang akan dipelajari lebih lanjut.
+
+Kita dapat membuktikan **keunikan** dengan teorema pangkat tadi: jika ada dua akar nonnegatif berbeda, pangkat masing-masing berbeda, bertentangan dengan $r^n=t$.
 
 Teorema: jika $0\le a<b$, maka $\sqrt[n]{a}<\sqrt[n]{b}$. Sebut $r=\sqrt[n]{a}$, $s=\sqrt[n]{b}$. Andaikan sebaliknya $r\ge s$. Jika $r=s$, $a=b$, salah. Jika $r>s$, teorema pangkat memberi $a=r^n>s^n=b$, juga salah. Trikotomi menyisakan $r<s$. Bukti ini tidak mengasumsikan terlebih dahulu bahwa fungsi akar monoton; ia diturunkan dari kekuatan pangkat yang telah dibuktikan.
 
@@ -8458,7 +8650,9 @@ Tanda pembilang berubah di $x=1/3$, tanda penyebut di $x=-4$. Untuk faktor linea
 | $x=1/3$ | 0 | + | 0 | Ya |
 | $(1/3,\infty)$ | − | + | − | Ya |
 
-Jadi $(-\infty,-4)\cup[1/3,\infty)$. Kita menyebut perangkat ini *tabel tanda* (*sign chart*): pembagian domain menjadi bagian dengan tanda faktor diketahui. *Chart* berasal dari Latin *charta*, lembar papirus/dokumen; di sini tabel/gambar bantu; pembuktiannya tetap hukum tanda dan solusi linear. Untuk polinomial lebih umum, menemukan semua titik perubahan tanda membutuhkan faktorisasi atau teorema lain; tidak boleh memakai satu titik uji tanpa membuktikan tanda konstan pada daerah itu. Materi ini diteruskan setelah 3.2.
+Jadi $(-\infty,-4)\cup[1/3,\infty)$. Kita menyebut perangkat ini *tabel tanda* (*sign chart*): pembagian domain menjadi bagian dengan tanda faktor diketahui. *Chart* berasal dari Latin *charta*, lembar papirus/dokumen; di sini tabel/gambar bantu; pembuktiannya tetap hukum tanda dan solusi linear.
+
+Untuk polinomial lebih umum, menemukan semua titik perubahan tanda membutuhkan faktorisasi atau teorema lain; tidak boleh memakai satu titik uji tanpa membuktikan tanda konstan pada daerah itu. Materi ini diteruskan setelah 3.2.
 
 Cara lain: setelah mengurangi ruas kanan, kalikan dengan $Q(x)^2>0$ pada domain. Hasil ekuivalen $(P(x)-kQ(x))Q(x)\mathrel{\square}0$. Ini menghilangkan pembagian tanpa membalik karena kuadrat positif. Namun larangan $Q(x)=0$ tetap wajib, dan sekarang kita harus menyelesaikan pertidaksamaan produk. Jangan menggunakan metode tersebut untuk mengabaikan domain.
 
@@ -8692,7 +8886,9 @@ Target 17/20; khusus nomor 1–4, 7–10, 12–14 dan 17 mesti dapat dijelaskan 
 
 #### 12. Ringkasan audit sumber
 
-Bersama [Bagian A](books/basic-math/ch02-02-inequalities.md), kita sekarang mencakup R1 Bab 3 §4 secara lengkap pada taraf sumber: definisi urutan melalui kepositifan dan garis, tiga hukum urutan dan bukti, penambahan/pengurangan, produk pasangan positif/negatif, invers dan perbandingan silang dua arah, kuadrat/pangkat/akar, mediant dan dua versi pembobotan positif, seluruh bentuk interval, solusi pertidaksamaan linear/rasional melalui tanda penyebut, dan solusi kuadrat untuk ambang bilangan kuadrat maupun bukan kuadrat. Bukti dan variasi latihan dibuat ulang. Evaluasi memeriksa kemampuan menurunkan aturan dan menangani kasus batas. Tidak ada klaim bahwa persamaan kuadrat umum, faktorisasi atau seluruh teori akar telah diselesaikan; sesi berikutnya Bab 2.3 melengkapi pangkat dan notasi ilmiah.
+Bersama [Bagian A](books/basic-math/ch02-02-inequalities.md), kita sekarang mencakup R1 Bab 3 §4 secara lengkap pada taraf sumber: definisi urutan melalui kepositifan dan garis, tiga hukum urutan dan bukti, penambahan/pengurangan, produk pasangan positif/negatif, invers dan perbandingan silang dua arah, kuadrat/pangkat/akar, mediant dan dua versi pembobotan positif, seluruh bentuk interval, solusi pertidaksamaan linear/rasional melalui tanda penyebut, dan solusi kuadrat untuk ambang bilangan kuadrat maupun bukan kuadrat.
+
+Bukti dan variasi latihan dibuat ulang. Evaluasi memeriksa kemampuan menurunkan aturan dan menangani kasus batas. Tidak ada klaim bahwa persamaan kuadrat umum, faktorisasi atau seluruh teori akar telah diselesaikan; sesi berikutnya Bab 2.3 melengkapi pangkat dan notasi ilmiah.
 
 ### Bab 2.3 A — Eksponen, basis, pengelompokan, produk dan hasil bagi pangkat
 
@@ -8714,7 +8910,9 @@ Untuk kasus pertama kita menulis $42^2$; untuk kedua kita menulis $42^3$. Sketsa
 
 Pangkat bukan sekadar cara menyingkat tulisan, sebab kita dapat menalar terhadap **berapa kali** sejumlah faktor muncul sebelum menghitung nilai numeriknya. Ini menjadi dasar faktorisasi aljabar, pengembangan polinomial dan metode untuk menuliskan bilangan yang sangat besar atau kecil.
 
-Bayangkan suatu kotak berisi tiga kotak kecil, masing-masing berisi tiga kotak lagi, sampai empat lapis. Kita tidak perlu membuat daftar seluruh objek. Jika setiap kotak pada lapisan tertentu memuat tepat tiga anak pada lapisan berikut dan kita menghitung hanya lapisan terdalam, maka jumlah objek adalah $3\cdot3\cdot3\cdot3=3^4=81$. Jika kita ingin menghitung semua kotak sepanjang hierarki, hasilnya berbeda. Jadi model mengatur apa yang dimaksud pengulangan, dan notasi hanya menyatakan hasil perkalian yang sudah diputuskan.
+Bayangkan suatu kotak berisi tiga kotak kecil, masing-masing berisi tiga kotak lagi, sampai empat lapis. Kita tidak perlu membuat daftar seluruh objek. Jika setiap kotak pada lapisan tertentu memuat tepat tiga anak pada lapisan berikut dan kita menghitung hanya lapisan terdalam, maka jumlah objek adalah $3\cdot3\cdot3\cdot3=3^4=81$.
+
+Jika kita ingin menghitung semua kotak sepanjang hierarki, hasilnya berbeda. Jadi model mengatur apa yang dimaksud pengulangan, dan notasi hanya menyatakan hasil perkalian yang sudah diputuskan.
 
 **Status epistemologis:** banyaknya kotak pada setiap tingkat dan ukuran ubin adalah asumsi contoh hipotetis. Rumus luas dan volume konkret yang memotivasi pangkat akan dijelaskan dengan bukti geometri. Hukum pangkat yang akan kita buktikan sekarang tidak bergantung pada pengukuran: ia berasal dari definisi perkalian berulang dan hukum operasi bilangan real.
 
@@ -8729,7 +8927,11 @@ Tujuan:
 
 Prasyarat utama: [Bab 0.2](books/basic-math/ch00-02-arithmetic.md), [1.1](books/basic-math/ch01-01-language.md), [1.2](books/basic-math/ch01-02-operation-laws.md), [2.1 B](books/basic-math/ch02-01b-laws.md), [2.1 C](books/basic-math/ch02-01c-signed.md), [2.2 B](books/basic-math/ch02-02b-order-proofs.md). Bila masih sulit membedakan faktor dari suku, ulangi Bab 1.1.
 
-Kredit: [R2 Ellis–Burzynski, Elementary Algebra, §2.5 hlm. 71–79 (hingga sebelum §2.6), §2.6 hlm. 79–88 (hingga sebelum §2.7)](REFERENCES.md#r2), seluruh definisi, contoh, latihan dan review. [R1 Serge Lang, Basic Mathematics, Bab 3 §3 hlm. 70–74](REFERENCES.md#r1) dibaca utuh. Bagian ini membahas definisi pangkat integer positif dan mulai menurunkan kondisi eksponen nol/negatif; bagian lanjutan akan menuntaskan aturan pangkat majemuk, eksponen negatif, akar, pangkat rasional dan notasi ilmiah. Materi eksponen irasional pada taraf R1 akan diterangkan sebagai perluasan yang tidak dibangun dari perkalian berulang secara langsung. Semua ilustrasi dan latihan dibuat sendiri.
+Kredit: [R2 Ellis–Burzynski, Elementary Algebra, §2.5 hlm. 71–79 (hingga sebelum §2.6), §2.6 hlm. 79–88 (hingga sebelum §2.7)](REFERENCES.md#r2), seluruh definisi, contoh, latihan dan review. [R1 Serge Lang, Basic Mathematics, Bab 3 §3 hlm. 70–74](REFERENCES.md#r1) dibaca utuh.
+
+Bagian ini membahas definisi pangkat integer positif dan mulai menurunkan kondisi eksponen nol/negatif; bagian lanjutan akan menuntaskan aturan pangkat majemuk, eksponen negatif, akar, pangkat rasional dan notasi ilmiah.
+
+Materi eksponen irasional pada taraf R1 akan diterangkan sebagai perluasan yang tidak dibangun dari perkalian berulang secara langsung. Semua ilustrasi dan latihan dibuat sendiri.
 
 #### 2. Kartu istilah dan definisi pangkat positif
 
@@ -8759,7 +8961,11 @@ a^n=\underbrace{a\cdot a\cdots a}_{n\text{ faktor}},
 \qquad n=1,2,3,\ldots.
 ```
 
-Definisi rekursif yang ekuivalen: $a^1=a$ dan $a^{n+1}=a^n a$ untuk setiap $n\ge1$. Dengan kata lain, ketika eksponen bertambah 1, kita menyisipkan tepat satu faktor $a$ lagi ke hasil kali yang telah diketahui. Istilah rekursif (*recursive*, dari Latin *recurrere*, kembali/berlari balik; H19) menunjuk aturan yang menentukan nilai tahap berikut dari tahap sebelumnya; ini berbeda dari menduga pola hanya dari beberapa contoh. Definisi konsisten dengan sifat asosiatif perkalian, sehingga letak kurung selama seluruh operasi adalah perkalian tidak mengubah nilai.
+Definisi rekursif yang ekuivalen: $a^1=a$ dan $a^{n+1}=a^n a$ untuk setiap $n\ge1$. Dengan kata lain, ketika eksponen bertambah 1, kita menyisipkan tepat satu faktor $a$ lagi ke hasil kali yang telah diketahui.
+
+Istilah rekursif (*recursive*, dari Latin *recurrere*, kembali/berlari balik; H19) menunjuk aturan yang menentukan nilai tahap berikut dari tahap sebelumnya; ini berbeda dari menduga pola hanya dari beberapa contoh.
+
+Definisi konsisten dengan sifat asosiatif perkalian, sehingga letak kurung selama seluruh operasi adalah perkalian tidak mengubah nilai.
 
 Dalam R2 konvensi *natural number* untuk eksponen di tahap awal berarti 1, 2, 3, dan seterusnya. Karena dalam buku ini kita juga memakai konvensi nol sebagai bilangan asli di beberapa konteks, agar tidak membingungkan syarat di sini ditulis eksplisit $n\in\mathbb Z_{>0}$. Nol sebagai eksponen akan menjadi perluasan definisi tersendiri, bukan menghitung sejumlah faktor dengan cara yang belum didefinisikan.
 
@@ -8767,7 +8973,9 @@ Contoh $6^4=6\cdot6\cdot6\cdot6=1296$. Bukan $6\cdot4=24$ atau $6+6+6+6=24$. Per
 
 Jika tiga faktor semuanya $u-5$, produk $(u-5)(u-5)(u-5)=(u-5)^3$. Faktor tidak harus angka yang kecil. Ekspresi dalam kurung, misalnya $u-5$, menjadi **satu** faktor untuk setiap pengulangan.
 
-Suatu hasil kali dapat memuat beberapa macam faktor yang masing-masing berulang, atau faktor yang hanya muncul satu kali. Misal $2\cdot2\cdot3\cdot q\cdot q\cdot q\cdot(s+1)(s+1)=2^2\cdot3\cdot q^3(s+1)^2$. Faktor $3$ muncul sekali, jadi $3^1$ boleh tetapi biasanya tidak perlu ditulis. Tidak benar bahwa hasil kali yang bukan pengulangan satu basis harus berisi semua faktor berbeda. Contoh tersebut memiliki campuran faktor berbeda dan berulang. Kita mengelompokkan tiap jenis faktor sesuai hukum komutatif dan asosiatif pada real.
+Suatu hasil kali dapat memuat beberapa macam faktor yang masing-masing berulang, atau faktor yang hanya muncul satu kali. Misal $2\cdot2\cdot3\cdot q\cdot q\cdot q\cdot(s+1)(s+1)=2^2\cdot3\cdot q^3(s+1)^2$. Faktor $3$ muncul sekali, jadi $3^1$ boleh tetapi biasanya tidak perlu ditulis.
+
+Tidak benar bahwa hasil kali yang bukan pengulangan satu basis harus berisi semua faktor berbeda. Contoh tersebut memiliki campuran faktor berbeda dan berulang. Kita mengelompokkan tiap jenis faktor sesuai hukum komutatif dan asosiatif pada real.
 
 ##### 2.2 Membaca pangkat dalam kalimat
 
@@ -8854,7 +9062,9 @@ Dalam [Bab 1.4](books/basic-math/ch01-04-logic.md) dan [Bab 2.1 C](books/basic-m
 3. Lakukan perkalian dan pembagian yang berada pada tingkat pengelompokan yang sama dari kiri ke kanan.
 4. Lakukan penjumlahan dan pengurangan yang berada pada tingkat sama dari kiri ke kanan.
 
-Untuk pangkat terpisah seperti $2^3+4^2$, kita boleh menghitung pangkat dari kiri ke kanan, tetapi tidak wajib jika keduanya independen. Untuk pangkat tersusun tanpa kurung, buku ini mengikuti konvensi pengelompokan ke kanan, $a^{b^c}=a^{(b^c)}$, bukan $(a^b)^c$. Ini berbeda dari rantai pembagian biasa yang dikaitkan ke kiri. Jika perangkat lunak menggunakan konvensi berbeda, tulis kurung eksplisit. Kita tidak perlu menghafal akronim untuk menebak prioritas: cari operasi yang argumennya sudah diketahui.
+Untuk pangkat terpisah seperti $2^3+4^2$, kita boleh menghitung pangkat dari kiri ke kanan, tetapi tidak wajib jika keduanya independen. Untuk pangkat tersusun tanpa kurung, buku ini mengikuti konvensi pengelompokan ke kanan, $a^{b^c}=a^{(b^c)}$, bukan $(a^b)^c$.
+
+Ini berbeda dari rantai pembagian biasa yang dikaitkan ke kiri. Jika perangkat lunak menggunakan konvensi berbeda, tulis kurung eksplisit. Kita tidak perlu menghafal akronim untuk menebak prioritas: cari operasi yang argumennya sudah diketahui.
 
 ##### 4.1 Contoh operasi campuran
 
@@ -8936,7 +9146,9 @@ x^{(n+1)+(m+2)}=x^{n+m+3}.
 
 Ini masih sah walaupun $m,n$ tidak diketahui tepat. Jika ditulis $x^{n+m}+3$, angka 3 keluar sebagai suku tambahan, yang bukan hasil operasi tadi.
 
-Dalam sumber juga ada latihan yang memakai bentuk simbol arbitrer sebagai basis atau eksponen. Misalnya saya nyatakan $\square$ dan $\triangle$ melambangkan integer positif (bukan operasi). Maka $a^{\square}a^{\triangle}=a^{\square+\triangle}$. Jika yang dipakai sebagai basis adalah objek simbolis yang nilainya suatu real $B$, tetap berlaku $B^3B^4=B^7$. Simbol hanya nama; pembuktian tidak mengandalkan bentuk huruf. Jika tanda itu belum memiliki domain integer positif, aturan yang telah dibuktikan tidak otomatis berlaku.
+Dalam sumber juga ada latihan yang memakai bentuk simbol arbitrer sebagai basis atau eksponen. Misalnya saya nyatakan $\square$ dan $\triangle$ melambangkan integer positif (bukan operasi). Maka $a^{\square}a^{\triangle}=a^{\square+\triangle}$.
+
+Jika yang dipakai sebagai basis adalah objek simbolis yang nilainya suatu real $B$, tetap berlaku $B^3B^4=B^7$. Simbol hanya nama; pembuktian tidak mengandalkan bentuk huruf. Jika tanda itu belum memiliki domain integer positif, aturan yang telah dibuktikan tidak otomatis berlaku.
 
 ##### 5.2 Banyak basis dan koefisien
 
@@ -9037,7 +9249,9 @@ Ini menggabungkan hukum produk dan hasil bagi setelah mengatasi tanda pecahan. C
 
 ##### 6.3 Eksponen simbolis dan tiga kemungkinan selisih
 
-Untuk $\frac{a^p}{a^q}$ dengan $p,q\in\mathbb Z_{>0}$, ada tiga kemungkinan: $p>q$, $p=q$, $p<q$. Kasus pertama sudah dibuktikan. Kasus kedua memberi $a^p/a^p=1$ jika $a\ne0$, tetapi notasi $a^{p-p}=a^0$ belum didefinisikan. Kasus terakhir memberi hasil bagi yang dapat ditulis kebalikan $1/a^{q-p}$, karena $a^q=a^p a^{q-p}$ dan $a^p\ne0$. Contoh $\frac{2^2}{2^5}=1/2^3=1/8$. Kita belum mendefinisikan pangkat negatif secara keseluruhan di tahap ini; kasus itu dikerjakan lengkap pada Bagian B.
+Untuk $\frac{a^p}{a^q}$ dengan $p,q\in\mathbb Z_{>0}$, ada tiga kemungkinan: $p>q$, $p=q$, $p<q$. Kasus pertama sudah dibuktikan. Kasus kedua memberi $a^p/a^p=1$ jika $a\ne0$, tetapi notasi $a^{p-p}=a^0$ belum didefinisikan.
+
+Kasus terakhir memberi hasil bagi yang dapat ditulis kebalikan $1/a^{q-p}$, karena $a^q=a^p a^{q-p}$ dan $a^p\ne0$. Contoh $\frac{2^2}{2^5}=1/2^3=1/8$. Kita belum mendefinisikan pangkat negatif secara keseluruhan di tahap ini; kasus itu dikerjakan lengkap pada Bagian B.
 
 Jika $p,q$ belum diketahui dan kita tidak ingin memecah kasus, notasi $a^{p-q}$ akan nyaman **setelah** eksponen integer nol dan negatif didefinisikan. Pada tahap sekarang sebutkan kasus atau tuliskan ekspresi asli jika belum dapat menerapkan syarat. Untuk $x^{r+5}/x^{r+2}$ dengan $r$ integer positif, perbedaan pasti 3, maka $x^3$ pada $x\ne0$. Untuk $x^r/x^7$, kita belum tahu tanda $r-7$. Rumus simbolis tidak membebaskan kita dari syarat.
 
@@ -9951,7 +10165,9 @@ Target 19/22, dengan 1–4, 9, 13–16 dan 19 benar secara alasan. Bila masih me
 
 #### 1. Sebuah bilangan dapat mempunyai banyak tulisan
 
-Bayangkan sebuah gudang benda-benda kecil. Satu benda memiliki massa $0.0000047$ kilogram, sedangkan jumlah benda adalah $12\,000\,000$. Untuk mengetahui massa seluruh isi gudang, kita harus mengalikan dua angka yang tampak sangat berbeda. Jika ada satu nol yang tertukar pada kedua angka tersebut, jawaban bisa menjadi sepuluh kali lebih besar atau sepuluh kali lebih kecil. Daripada meminta mata kita menghitung semua nol, aljabar menawarkan cara memisahkan ukuran kasar dari detail angka yang penting.
+Bayangkan sebuah gudang benda-benda kecil. Satu benda memiliki massa $0.0000047$ kilogram, sedangkan jumlah benda adalah $12\,000\,000$. Untuk mengetahui massa seluruh isi gudang, kita harus mengalikan dua angka yang tampak sangat berbeda.
+
+Jika ada satu nol yang tertukar pada kedua angka tersebut, jawaban bisa menjadi sepuluh kali lebih besar atau sepuluh kali lebih kecil. Daripada meminta mata kita menghitung semua nol, aljabar menawarkan cara memisahkan ukuran kasar dari detail angka yang penting.
 
 Tuliskan
 
@@ -9960,7 +10176,9 @@ Tuliskan
 0.0000047=4.7\cdot 10^{-6}.
 ```
 
-Kedua tanda sama dengan merupakan **kesamaan eksak**. Bentuk di kanan tidak dibulatkan. Kita dapat membuktikan nilai yang sama dengan mengalikan menurut definisi pangkat. Ketika dua angka dikalikan, bagian kecil $1.2$ dan $4.7$ dapat dikalikan terpisah dari pangkat sepuluh. Hukum yang telah kita pelajari pada [Bab 2.3 A](books/basic-math/ch02-03-exponents.md) dan [Bab 2.3 B](books/basic-math/ch02-03b-integer-powers.md) akan memberi hasil $5.64\cdot10^1=56.4$ kilogram. Kita belum menyatakan bahwa gudang tersebut nyata: ini sebuah model hipotetis dengan angka masukan yang diberikan, bukan hasil pengukuran.
+Kedua tanda sama dengan merupakan **kesamaan eksak**. Bentuk di kanan tidak dibulatkan. Kita dapat membuktikan nilai yang sama dengan mengalikan menurut definisi pangkat. Ketika dua angka dikalikan, bagian kecil $1.2$ dan $4.7$ dapat dikalikan terpisah dari pangkat sepuluh.
+
+Hukum yang telah kita pelajari pada [Bab 2.3 A](books/basic-math/ch02-03-exponents.md) dan [Bab 2.3 B](books/basic-math/ch02-03b-integer-powers.md) akan memberi hasil $5.64\cdot10^1=56.4$ kilogram. Kita belum menyatakan bahwa gudang tersebut nyata: ini sebuah model hipotetis dengan angka masukan yang diberikan, bukan hasil pengukuran.
 
 Sebelum memulai, uji tiga kemampuan. Berapakah $10^3$, $10^{-3}$, dan $10^0$? Menurut definisi pangkat, jawabannya $1000$, $1/1000=0.001$, dan $1$. Apakah $-10^3=10^{-3}$? Tidak: yang pertama adalah lawan dari seribu, yang kedua adalah kebalikan dari seribu. Satu tanda negatif memiliki makna berbeda tergantung letaknya. Perbedaan ini akan menentukan hampir seluruh metode bab ini.
 
@@ -10056,7 +10274,11 @@ Bilangan 0 tidak mempunyai bentuk yang memenuhi $1\le |a|<10$ karena $10^n>0$ da
 
 Untuk desimal berhingga nonnol adanya bentuk baku mudah ditunjukkan: cari digit nonnol pertama, lihat nilai tempatnya $10^n$, faktor $10^n$ keluar dari **seluruh** nilai, lalu koefisien mutlak memiliki satu digit nonnol di depan titik. Misalnya $0.00007019$ memiliki digit 7 di tempat $10^{-5}$; maka $n=-5$ dan $a=7.019$.
 
-Bagi bilangan real nonnol secara umum, kita menggunakan sifat sistem real bahwa pangkat 10 positif bisa melampaui setiap batas positif yang berhingga dan kebalikannya bisa lebih kecil daripada setiap batas positif. Ini mengikuti sifat Archimedes real (dinamai dari matematikawan Yunani Archimedes; pembahasan lengkap eksistensi/kelengkapan ditunda); bahkan $10^k\ge k+1$ untuk $k\ge0$ dapat ditunjukkan dengan induksi sederhana. Untuk saat ini, nyatakan sifat real itu sebagai landasan, bukan sebagai bukti berdasarkan beberapa desimal saja.
+Bagi bilangan real nonnol secara umum, kita menggunakan sifat sistem real bahwa pangkat 10 positif bisa melampaui setiap batas positif yang berhingga dan kebalikannya bisa lebih kecil daripada setiap batas positif.
+
+Ini mengikuti sifat Archimedes real (dinamai dari matematikawan Yunani Archimedes; pembahasan lengkap eksistensi/kelengkapan ditunda); bahkan $10^k\ge k+1$ untuk $k\ge0$ dapat ditunjukkan dengan induksi sederhana.
+
+Untuk saat ini, nyatakan sifat real itu sebagai landasan, bukan sebagai bukti berdasarkan beberapa desimal saja.
 
 Jika $|x|\ge1$, mulai dari $10^0$ lalu naik satu pangkat hingga $10^{n+1}>|x|$, sehingga $10^n\le|x|<10^{n+1}$. Jika $0<|x|<1$, turunkan pangkat dari $10^0$ hingga mencapai pangkat pertama yang tidak melebihi $|x|$. Proses berhenti karena sifat real tadi. Definisikan $a=x/10^n$. Pembagian dengan $10^n>0$ memberi $1\le |a|<10$. Produk kembali bernilai $x$.
 
@@ -10250,7 +10472,9 @@ Model massa serupa, tapi jangan mencampur satuan. Misalnya $9\cdot10^{14}$ butir
 
 ##### 7.2 Memperbesar atau memperkecil sebuah besaran
 
-Sebuah jarak model $6.9\cdot10^2$ m diperbesar $2.5\cdot10^5$ kali, jadi $17.25\cdot10^7=1.725\cdot10^8$ m. Sebuah luas $4.25\cdot10^{13}$ meter persegi diambil hanya sebesar $0.000000004$ dari keseluruhan, yaitu proporsi $4\cdot10^{-9}$. Hasil luas $17\cdot10^4=1.7\cdot10^5$ meter persegi. Jangan menguadratkan proporsinya jika masalah langsung mengalikan luas. Jika yang diskalakan justru panjang setiap sisi persegi, barulah luas berubah dengan kuadrat skala panjang (geometri nanti membuktikan analog untuk bentuk lebih umum).
+Sebuah jarak model $6.9\cdot10^2$ m diperbesar $2.5\cdot10^5$ kali, jadi $17.25\cdot10^7=1.725\cdot10^8$ m. Sebuah luas $4.25\cdot10^{13}$ meter persegi diambil hanya sebesar $0.000000004$ dari keseluruhan, yaitu proporsi $4\cdot10^{-9}$.
+
+Hasil luas $17\cdot10^4=1.7\cdot10^5$ meter persegi. Jangan menguadratkan proporsinya jika masalah langsung mengalikan luas. Jika yang diskalakan justru panjang setiap sisi persegi, barulah luas berubah dengan kuadrat skala panjang (geometri nanti membuktikan analog untuk bentuk lebih umum).
 
 Sebuah kotak kubus dengan sisi $2.3\cdot10^{-2}$ m mempunyai volume $(2.3\cdot10^{-2})^3\,\mathrm m^3=1.2167\cdot10^{-5}\,\mathrm m^3$. Mengapa kubus? Volume kotak sisi sama dihitung panjang $\times$ lebar $\times$ tinggi. Pangkat tiga tidak berasal dari notasi ilmiah, melainkan dari model geometri.
 
@@ -10258,7 +10482,11 @@ Sebuah kotak kubus dengan sisi $2.3\cdot10^{-2}$ m mempunyai volume $(2.3\cdot10
 
 Jika sensor menghitung $4.8\cdot10^5$ peristiwa selama $1.5\cdot10^{-2}$ detik, laju rata-rata adalah $3.2\cdot10^7$ peristiwa per detik. Rata-rata rasio total terhadap lama waktu tidak menetapkan bahwa jarak antarkejadian seragam.
 
-Bila $1$ mikrometer didefinisikan sebagai $10^{-6}$ m dan $1$ nanometer sebagai $10^{-9}$ m, maka panjang $450$ nanometer sama dengan $4.5\cdot10^{-7}$ m atau $0.45$ mikrometer. Awalan *micro* berasal dari Yunani *mikros* (kecil) dan *nano* dari Yunani *nanos* (kerdil); keduanya memiliki faktor desimal yang pasti dalam Sistem Internasional satuan (SI). Konversi ini menggunakan definisi, bukan perkiraan. Kredit: [H21](REFERENCES.md#h21) dan [H22, tabel awalan SI BIPM](REFERENCES.md#h22). Jika memakai luas, $(10^{-6}\,\mathrm m)^2=10^{-12}\,\mathrm m^2$, bukan $10^{-6}\,\mathrm m^2$. Sebagai kontrol: $1\,\mathrm{cm}^3=(10^{-2}\,\mathrm m)^3=10^{-6}\,\mathrm m^3$. Konversi satuan adalah perkalian dengan rasio bernilai satu dalam satuan yang berbeda.
+Bila $1$ mikrometer didefinisikan sebagai $10^{-6}$ m dan $1$ nanometer sebagai $10^{-9}$ m, maka panjang $450$ nanometer sama dengan $4.5\cdot10^{-7}$ m atau $0.45$ mikrometer. Awalan *micro* berasal dari Yunani *mikros* (kecil) dan *nano* dari Yunani *nanos* (kerdil); keduanya memiliki faktor desimal yang pasti dalam Sistem Internasional satuan (SI).
+
+Konversi ini menggunakan definisi, bukan perkiraan. Kredit: [H21](REFERENCES.md#h21) dan [H22, tabel awalan SI BIPM](REFERENCES.md#h22). Jika memakai luas, $(10^{-6}\,\mathrm m)^2=10^{-12}\,\mathrm m^2$, bukan $10^{-6}\,\mathrm m^2$.
+
+Sebagai kontrol: $1\,\mathrm{cm}^3=(10^{-2}\,\mathrm m)^3=10^{-6}\,\mathrm m^3$. Konversi satuan adalah perkalian dengan rasio bernilai satu dalam satuan yang berbeda.
 
 #### 8. Kesamaan, aproksimasi, dan pelaporan angka penting
 
@@ -10597,7 +10825,9 @@ Tulis langkah dan alasan, bukan hanya angka jawaban. Gunakan desimal eksak kecua
 
 **Gerbang penguasaan:** target 17/20 dengan butir 1–3, 7, 11, 16 dan 18 benar dari sisi alasan. Jika konversi gagal, kembali ke tabel nilai tempat; jika tanda/indeks tertukar, ulangi hukum Bab 2.3 A–B; jika hasil akhir benar tetapi melanggar rentang baku, audit §3 dan §5; jika pembulatan memakai sama dengan untuk angka yang berubah nilainya, ulangi §8.
 
-**Audit sumber R2 §3.8 (hlm. 163–170).** Seluruh §3.8.1–3.8.12 termasuk contoh, latihan aplikasi, kuadrat dan review sampai sebelum heading §3.9 telah diperiksa. Naskah ini menutup kedua konversi (positif besar, desimal sangat kecil, nol di tengah, pangkat sepuluh murni), normalisasi hasil kali, variasi kombinasi indeks positif/negatif, pangkat dua, penerapan panjang/luas/volume/massa/waktu/laju serta hitungan unit dan faktor proporsi, dan lima jenis review (integer pada pertidaksamaan terbuka, produk monomial, nilai mutlak bertanda berlapis, hasil bagi pangkat negatif, produk kelompok berpangkat dengan syarat). Perluasan mengenai tanda, nol, keunikan, pembagian, jumlah/selisih, pembulatan serta angka penting merupakan bahan tambahan asli, bukan materi yang diklaim berasal dari R2 §3.8.
+**Audit sumber R2 §3.8 (hlm. 163–170).** Seluruh §3.8.1–3.8.12 termasuk contoh, latihan aplikasi, kuadrat dan review sampai sebelum heading §3.9 telah diperiksa. Naskah ini menutup kedua konversi (positif besar, desimal sangat kecil, nol di tengah, pangkat sepuluh murni), normalisasi hasil kali, variasi kombinasi indeks positif/negatif, pangkat dua, penerapan panjang/luas/volume/massa/waktu/laju serta hitungan unit dan faktor proporsi, dan lima jenis review (integer pada pertidaksamaan terbuka, produk monomial, nilai mutlak bertanda berlapis, hasil bagi pangkat negatif, produk kelompok berpangkat dengan syarat).
+
+Perluasan mengenai tanda, nol, keunikan, pembagian, jumlah/selisih, pembulatan serta angka penting merupakan bahan tambahan asli, bukan materi yang diklaim berasal dari R2 §3.8.
 
 Berikutnya: Bab 2.3 D — akar positif dan eksponen rasional, dengan R1 Bab 3 §3.
 
@@ -10607,7 +10837,9 @@ Berikutnya: Bab 2.3 D — akar positif dan eksponen rasional, dengan R1 Bab 3 §
 
 Pada [Bab 2.3 A](books/basic-math/ch02-03-exponents.md), kita melihat pangkat integer positif sebagai perkalian berulang. Pada [Bab 2.3 B](books/basic-math/ch02-03b-integer-powers.md), kita menuntut agar hukum pangkat tetap konsisten ketika indeks menjadi nol atau negatif. Pada bagian ini kita bertanya sesuatu yang lain: jika hasil perkalian berulang diketahui, dapatkah kita menentukan bilangan yang diulang?
 
-Bayangkan sebuah kubus yang memiliki volume $216$ satuan kubik. Jika panjang sisinya $r>0$, model volumenya $r^3=216$. Kita mengetahui bahwa $6^3=216$. Tetapi pertanyaannya bukan sekadar mencari bilangan 6 secara kebetulan. Mengapa tidak ada sisi positif kedua yang juga mempunyai pangkat tiga 216? Apakah setiap bilangan positif, misalnya 17, selalu dapat dipakai sebagai volume kubus dengan panjang sisi positif? Apakah ukuran sisi untuk volume 17 harus sebuah pecahan dari dua integer?
+Bayangkan sebuah kubus yang memiliki volume $216$ satuan kubik. Jika panjang sisinya $r>0$, model volumenya $r^3=216$. Kita mengetahui bahwa $6^3=216$. Tetapi pertanyaannya bukan sekadar mencari bilangan 6 secara kebetulan.
+
+Mengapa tidak ada sisi positif kedua yang juga mempunyai pangkat tiga 216? Apakah setiap bilangan positif, misalnya 17, selalu dapat dipakai sebagai volume kubus dengan panjang sisi positif? Apakah ukuran sisi untuk volume 17 harus sebuah pecahan dari dua integer?
 
 Tiga pertanyaan ini berbeda:
 
@@ -10619,7 +10851,11 @@ Misalnya $x^2=49$ mempunyai dua solusi real, $7$ dan $-7$, tetapi hanya satu sol
 
 **Tujuan:** memahami akar orde $n$ sebagai bilangan yang didefinisikan melalui persamaan; membuktikan teorema produk akar dengan keunikan; mendefinisikan pangkat rasional dengan baik, membuktikan POW 1–3 dan turunannya; mengerjakan basis pecahan/desimal, pangkat bertingkat, rasionalitas/irasionalitas; dan memecahkan persamaan berpangkat integer positif/negatif dengan semua kasus tanda yang relevan.
 
-**Kredit utama:** [R1 Serge Lang, Basic Mathematics, 1971, Bab 3 §3 hlm. 70–74](REFERENCES.md#r1), sampai sebelum §4. Seluruh bagian termasuk latihan hlm. 74 telah dibaca ulang; hlm. 71–74 diperiksa visual untuk indeks, notasi dan kasus persamaan. Lang mengasumsikan keberadaan dan keunikan akar positif serta konsistensi hukum pangkat rasional. Kita mempertahankan asumsi keberadaan, membuktikan keunikan dari urutan dan memperlihatkan konstruksi pangkat rasional dari akar yang sudah diasumsikan. Ini pengembangan orisinal berdasarkan kontrak Lang, bukan klaim bahwa buku tersebut memberi pembuktian konstruksi yang sama. Materi R1 §2 mengenai rasionalisasi dan persamaan radikal lebih lengkap akan diteruskan pada Bab 3.3–3.4; tidak ditutup di sini.
+**Kredit utama:** [R1 Serge Lang, Basic Mathematics, 1971, Bab 3 §3 hlm. 70–74](REFERENCES.md#r1), sampai sebelum §4. Seluruh bagian termasuk latihan hlm. 74 telah dibaca ulang; hlm. 71–74 diperiksa visual untuk indeks, notasi dan kasus persamaan.
+
+Lang mengasumsikan keberadaan dan keunikan akar positif serta konsistensi hukum pangkat rasional. Kita mempertahankan asumsi keberadaan, membuktikan keunikan dari urutan dan memperlihatkan konstruksi pangkat rasional dari akar yang sudah diasumsikan.
+
+Ini pengembangan orisinal berdasarkan kontrak Lang, bukan klaim bahwa buku tersebut memberi pembuktian konstruksi yang sama. Materi R1 §2 mengenai rasionalisasi dan persamaan radikal lebih lengkap akan diteruskan pada Bab 3.3–3.4; tidak ditutup di sini.
 
 ##### 1.1 Istilah dan asalnya
 
@@ -10640,7 +10876,9 @@ Kredit leksikal [H6](REFERENCES.md#h6), [H14](REFERENCES.md#h14), [H15](REFERENC
 
 ##### 2.1 Prasyarat: urutan pangkat pada bilangan positif
 
-Ingat [Bab 2.2 B](books/basic-math/ch02-02b-order-proofs.md). Jika $0<u<v$, maka untuk setiap integer $n\ge1$, $u^n<v^n$. Mari ulang alasan sebab keunikan akan bergantung padanya. Untuk $n=1$ relasi benar dari hipotesis. Bila $u^k<v^k$ maka perkalian dengan $u>0$ mempertahankan ketaksamaan, sehingga $u^{k+1}<u v^k$. Karena $v^k>0$ dan $u<v$, $uv^k<v^{k+1}$. Dua ketaksamaan ini menghasilkan $u^{k+1}<v^{k+1}$. Dari langkah awal dan langkah berulang, hasil berlaku untuk setiap $n\ge1$. Ini adalah argumen induktif sederhana; metode induksi sistematis dibangun di 14.1.
+Ingat [Bab 2.2 B](books/basic-math/ch02-02b-order-proofs.md). Jika $0<u<v$, maka untuk setiap integer $n\ge1$, $u^n<v^n$. Mari ulang alasan sebab keunikan akan bergantung padanya. Untuk $n=1$ relasi benar dari hipotesis. Bila $u^k<v^k$ maka perkalian dengan $u>0$ mempertahankan ketaksamaan, sehingga $u^{k+1}<u v^k$.
+
+Karena $v^k>0$ dan $u<v$, $uv^k<v^{k+1}$. Dua ketaksamaan ini menghasilkan $u^{k+1}<v^{k+1}$. Dari langkah awal dan langkah berulang, hasil berlaku untuk setiap $n\ge1$. Ini adalah argumen induktif sederhana; metode induksi sistematis dibangun di 14.1.
 
 Jika satu bilangan nol, $0^n=0$ dan $v^n>0$ untuk $v>0$. Dengan demikian pangkat integer positif juga meningkat ketat pada domain tak negatif. Tetapi tidak benar bahwa operasi kuadrat meningkat di seluruh $\mathbb R$: $-4<-2$, sedangkan $16>4$. Domain adalah bagian dari teorema.
 
@@ -10820,7 +11058,9 @@ Langkah pangkat negatif sah oleh POW 1 dan langkah $(b^{-1})^x=b^{-x}$ oleh POW 
 
 Rangkaian bukti sebelumnya selalu memakai $a>0$. Untuk bilangan negatif, sebagian akar real orde ganjil memang terdefinisi, tetapi tidak ada hukum POW 2 menyeluruh yang aman dipakai dengan semua eksponen rasional. Misalnya $( (-5)^2 )^{1/2}=\sqrt{25}=5$ sedangkan $(-5)^{2\cdot(1/2)}=(-5)^1=-5$. Kedua ruas terdefinisi, tetapi berbeda. Jadi memperluas POW 2 ke semua basis hanya karena beberapa contoh berhasil adalah salah.
 
-Dalam bab ini, $a^{m/n}$ dengan indeks bukan integer digunakan pada $a>0$. Untuk $a=0$ kita dapat mendefinisikan $0^q=0$ bila $q>0$ rasional; aturan nol dengan indeks negatif atau nol tetap tidak didefinisikan. Untuk radikal berbasis negatif orde ganjil, gunakan tanda akar sebagaimana §2.3. Kita tidak akan memanipulasi ekspresi $(-5)^{2/3}$ melintasi berbagai representasi indeks tanpa menentukan konvensi tambahan; akar kubik dan kuadratnya tetap dapat dihitung secara eksplisit. Saat menilai $t^n$ untuk integer $n$, domain yang sesuai dengan pangkat integer tetap berlaku.
+Dalam bab ini, $a^{m/n}$ dengan indeks bukan integer digunakan pada $a>0$. Untuk $a=0$ kita dapat mendefinisikan $0^q=0$ bila $q>0$ rasional; aturan nol dengan indeks negatif atau nol tetap tidak didefinisikan.
+
+Untuk radikal berbasis negatif orde ganjil, gunakan tanda akar sebagaimana §2.3. Kita tidak akan memanipulasi ekspresi $(-5)^{2/3}$ melintasi berbagai representasi indeks tanpa menentukan konvensi tambahan; akar kubik dan kuadratnya tetap dapat dihitung secara eksplisit. Saat menilai $t^n$ untuk integer $n$, domain yang sesuai dengan pangkat integer tetap berlaku.
 
 Kredit: R1 Bab 3 §3 hlm. 71–73, tiga kondisi POW, contoh komposisi dan basis pecahan. Pembuktian masing-masing hukum dalam bab ini merupakan perluasan dari keunikan dan pangkat integer, bersyarat pada keberadaan akar positif.
 
@@ -10872,7 +11112,9 @@ Kredit: R1 hlm. 73–74, seluruh keluarga latihan bentuk basis, pangkat berlapis
 
 Bilangan rasional adalah hasil bagi dua integer dengan penyebut nonnol. Integer adalah subhimpunannya ($z=z/1$), namun rasional tidak harus integer. Bilangan real yang bukan rasional disebut irasional. Dari Bab 0.3 kita tahu ada akar real yang tidak rasional. Kita ulang argumen untuk akar prima sehingga dapat menggunakannya sebagai alat bukti.
 
-Misalkan $\sqrt{p}=u/v$ untuk $p$ bilangan prima positif, $u,v$ integer positif dengan FPB 1. Maka $u^2=pv^2$. Karena $p$ prima membagi $u^2$, $p$ membagi $u$. Tulis $u=pk$ dengan $k$ integer. Substitusi memberi $p^2k^2=pv^2$, sehingga $pk^2=v^2$. Maka $p$ juga membagi $v$. Ini bertentangan dengan FPB 1, sebab pecahan semula dipilih dalam bentuk sederhana. Dengan demikian $\sqrt p$ irasional. Kita menggunakan fakta pembagian prima atas produk dari teori faktor di Bab 0.2; ia bukan klaim berdasarkan banyaknya digit kalkulator.
+Misalkan $\sqrt{p}=u/v$ untuk $p$ bilangan prima positif, $u,v$ integer positif dengan FPB 1. Maka $u^2=pv^2$. Karena $p$ prima membagi $u^2$, $p$ membagi $u$. Tulis $u=pk$ dengan $k$ integer. Substitusi memberi $p^2k^2=pv^2$, sehingga $pk^2=v^2$.
+
+Maka $p$ juga membagi $v$. Ini bertentangan dengan FPB 1, sebab pecahan semula dipilih dalam bentuk sederhana. Dengan demikian $\sqrt p$ irasional. Kita menggunakan fakta pembagian prima atas produk dari teori faktor di Bab 0.2; ia bukan klaim berdasarkan banyaknya digit kalkulator.
 
 ##### 7.2 Pangkat genap dan ganjil suatu akar
 
@@ -10889,7 +11131,11 @@ Penting: invers dari **setiap** real nonnol adalah real; invers dari rasional no
 
 Kita dapat memperluas penalaran dengan faktorisasi prima yang unik. Misal $A>0$ integer, dengan $A=p_1^{e_1}\cdots p_j^{e_j}$ dan $e_i$ integer positif. Untuk $A=1$ produk kosong dianggap 1. Jika $r=m/n$ dalam bentuk sederhana, $n>0$, maka $A^r$ rasional tepat jika setiap $e_i m$ habis dibagi $n$ (ekuivalen, setiap $e_i$ habis dibagi $n$ karena FPB $m,n=1$). Bukti ringkas:
 
-Jika $A^r=u/v>0$ dengan $u,v$ integer positif, FPB 1, maka $(u/v)^n=A^m$. Dalam faktorisasi prima rasio tersebut, setiap indeks prima pada ruas kiri merupakan kelipatan $n$, baik indeks itu positif maupun negatif. Ruas kanan memiliki indeks $e_i m$ untuk prima-prima $A$, nol untuk prima yang lain. Keunikan faktorisasi prima integer (setelah menyingkirkan penyebut) menuntut indeks sama. Jadi $n\mid e_i m$. Karena FPB $m,n=1$, $n\mid e_i$. Sebaliknya, bila semua $n\mid e_i$, tulis $e_i=n d_i$. Maka $A=(\prod_i p_i^{d_i})^n$; akar orde $n$ adalah integer $\prod_i p_i^{d_i}$, dan pangkat integer $m$ darinya rasional. Ini bukti perlu dan cukup, berdasarkan teori bilangan yang sudah dibangun.
+Jika $A^r=u/v>0$ dengan $u,v$ integer positif, FPB 1, maka $(u/v)^n=A^m$. Dalam faktorisasi prima rasio tersebut, setiap indeks prima pada ruas kiri merupakan kelipatan $n$, baik indeks itu positif maupun negatif.
+
+Ruas kanan memiliki indeks $e_i m$ untuk prima-prima $A$, nol untuk prima yang lain. Keunikan faktorisasi prima integer (setelah menyingkirkan penyebut) menuntut indeks sama. Jadi $n\mid e_i m$. Karena FPB $m,n=1$, $n\mid e_i$.
+
+Sebaliknya, bila semua $n\mid e_i$, tulis $e_i=n d_i$. Maka $A=(\prod_i p_i^{d_i})^n$; akar orde $n$ adalah integer $\prod_i p_i^{d_i}$, dan pangkat integer $m$ darinya rasional. Ini bukti perlu dan cukup, berdasarkan teori bilangan yang sudah dibangun.
 
 Contoh $144^{1/2}=12$ karena $144=2^4 3^2$. Namun $144^{1/3}$ irasional karena 4 dan 2 bukan kelipatan 3. $72^{3/2}$ irasional karena $72=2^3 3^2$ dan indeks 3 pada 2 ganjil. Untuk $A=1$, $1^r=1$ bagi seluruh rasional $r$ tanpa perlu mengecek faktor prima.
 
@@ -10953,11 +11199,17 @@ Kredit: R1 Bab 3 §3 hlm. 74, seluruh tipe latihan persamaan, termasuk pangkat p
 
 Pangkat rasional menyelesaikan masalah bila indeks merupakan hasil bagi dua integer. Bagaimana jika indeks adalah $\sqrt3$? Kita telah membuktikan bahwa $\sqrt3$ tidak rasional. Maka tidak ada pasangan $m,n$ integer dengan penyebut nonnol yang menyatakannya. Definisi §4.2 tidak mencukupi untuk memberi makna $5^{\sqrt3}$.
 
-Ada ide: pilih rasional yang mendekati $\sqrt3$ (misalnya 1.7, 1.73, 1.732, dan seterusnya) lalu lihat pangkat 5 yang berasosiasi dengan nilai-nilai tersebut. Namun untuk menjadikan ide ini sebagai **definisi**, kita harus membuktikan ada nilai limit yang unik, tidak bergantung pada pendekatan yang dipilih, serta konsisten dengan hukum pangkat. Contoh digit bukan bukti keberadaan limit. Lang hlm. 73 menyatakan bahwa perluasan ke eksponen irasional yang konsisten dapat dilakukan, tetapi menunda pengembangan sistematis. Kita juga menundanya hingga fungsi eksponensial, limit, dan struktur real.
+Ada ide: pilih rasional yang mendekati $\sqrt3$ (misalnya 1.7, 1.73, 1.732, dan seterusnya) lalu lihat pangkat 5 yang berasosiasi dengan nilai-nilai tersebut. Namun untuk menjadikan ide ini sebagai **definisi**, kita harus membuktikan ada nilai limit yang unik, tidak bergantung pada pendekatan yang dipilih, serta konsisten dengan hukum pangkat.
+
+Contoh digit bukan bukti keberadaan limit. Lang hlm. 73 menyatakan bahwa perluasan ke eksponen irasional yang konsisten dapat dilakukan, tetapi menunda pengembangan sistematis. Kita juga menundanya hingga fungsi eksponensial, limit, dan struktur real.
 
 Mengapa kita menggunakan bilangan real, bukan hanya rasional? Bilangan rasional sudah memiliki aturan tambah, kali, invers nonnol, dan urutan. Namun $2$ rasional sementara persamaan $r^2=2$ tidak memiliki solusi rasional. Dalam real, kita mengakui adanya $\sqrt2$. Jadi aturan field dan urutan saja tidak cukup untuk menyimpulkan setiap akar yang intuitif harus ada.
 
-Salah satu cara lebih formal untuk membedakan real dari rasional adalah **kelengkapan**. Sebuah himpunan tak kosong yang dibatasi di atas memiliki batas atas terkecil dalam real. Ini bukan sekadar mengatakan himpunan memiliki maksimum. Sebagai contoh, bilangan real $t$ dengan $0\le t<1$ tidak memiliki anggota maksimum, sebab antara setiap $t<1$ dan 1 ada rata-rata yang lebih besar namun masih di bawah 1; tetapi 1 adalah batas atas terkecil. Untuk rasional, himpunan bilangan nonnegatif rasional yang kuadratnya kurang dari 2 dibatasi atas, dan dalam real batas atas terkecilnya adalah $\sqrt2$. Kita belum membuktikan karakterisasi tersebut dari awal; tujuannya memperlihatkan perbedaan gagasan kelengkapan dan keberadaan maksimum.
+Salah satu cara lebih formal untuk membedakan real dari rasional adalah **kelengkapan**. Sebuah himpunan tak kosong yang dibatasi di atas memiliki batas atas terkecil dalam real. Ini bukan sekadar mengatakan himpunan memiliki maksimum.
+
+Sebagai contoh, bilangan real $t$ dengan $0\le t<1$ tidak memiliki anggota maksimum, sebab antara setiap $t<1$ dan 1 ada rata-rata yang lebih besar namun masih di bawah 1; tetapi 1 adalah batas atas terkecil. Untuk rasional, himpunan bilangan nonnegatif rasional yang kuadratnya kurang dari 2 dibatasi atas, dan dalam real batas atas terkecilnya adalah $\sqrt2$.
+
+Kita belum membuktikan karakterisasi tersebut dari awal; tujuannya memperlihatkan perbedaan gagasan kelengkapan dan keberadaan maksimum.
 
 Dalam bab ini hanya keberadaan akar positif digunakan sebagai landasan yang dinyatakan terang. Keunikan, hukum produk akar, konstruksi pangkat rasional, POW 1–3 dan semua deduksi selanjutnya telah diturunkan dari landasan tersebut. Mengetahui apa yang dibuktikan dan apa yang diasumsikan adalah bagian dari kedewasaan matematis.
 
@@ -11267,7 +11519,9 @@ Kerjakan secara mandiri dan tulis alasan. Bila indeks berupa pecahan, periksa do
 
 **Gerbang penguasaan:** target 17/20, dengan 1, 3, 5–8, 13, 16–20 benar secara alasan. Jika kesulitan pada POW 2, mulailah dari dua kandidat positif dan pangkat integer yang sama; jangan memakai hukum yang belum dibuktikan. Jika solusi negatif hilang, ulangi tabel di §8 dan substitusi tiap kandidat. Jika irasionalitas tidak dibuktikan, ulangi alasan dari faktor prima, bukan pendekatan desimal.
 
-**Audit R1 3 §3 (hlm. 70–74).** Seluruh materi dan seluruh keluarga latihan telah dicakup bersama Bab 2.3 A–B: pangkat integer positif, operasi dan bentuk faktor $2^k3^ma^rb^s$; asumsi keberadaan akar positif, keunikan, teorema produk; POW 1–3, $a^0$, invers indeks negatif dan definisi $m/n$; akar dan pangkat pecahan bertingkat, basis integer, desimal dan rasio; klasifikasi pangkat akar genap/ganjil, termasuk kebalikan; persamaan pangkat integer positif/negatif (genap, ganjil, tanda, ruas kanan nonsempurna, pemeriksaan domain); eksponen irasional serta peran kelengkapan real dengan batas pembuktian eksplisit. Bukti konstruksi POW merupakan pengembangan dari asumsi Lang. R1 3 §2 tetap terbuka untuk pembahasan radikal dan rasionalisasi yang lebih lengkap. Berikutnya: Bab 3.1 tentang struktur polinomial, derajat, dan operasi.
+**Audit R1 3 §3 (hlm. 70–74).** Seluruh materi dan seluruh keluarga latihan telah dicakup bersama Bab 2.3 A–B: pangkat integer positif, operasi dan bentuk faktor $2^k3^ma^rb^s$; asumsi keberadaan akar positif, keunikan, teorema produk; POW 1–3, $a^0$, invers indeks negatif dan definisi $m/n$; akar dan pangkat pecahan bertingkat, basis integer, desimal dan rasio; klasifikasi pangkat akar genap/ganjil, termasuk kebalikan; persamaan pangkat integer positif/negatif (genap, ganjil, tanda, ruas kanan nonsempurna, pemeriksaan domain); eksponen irasional serta peran kelengkapan real dengan batas pembuktian eksplisit.
+
+Bukti konstruksi POW merupakan pengembangan dari asumsi Lang. R1 3 §2 tetap terbuka untuk pembahasan radikal dan rasionalisasi yang lebih lengkap. Berikutnya: Bab 3.1 tentang struktur polinomial, derajat, dan operasi.
 
 ### Bab 2.4 A / E2 — Penguasaan simbol, bilangan real dan hukum pangkat
 
@@ -11290,9 +11544,15 @@ Sasaran bukan daftar yang selesai karena dibaca. Setiap sasaran memerlukan soal 
 
 **Variabel dan konstanta.** Variabel adalah simbol yang dapat mengambil beberapa nilai dari suatu himpunan. Konstanta melambangkan satu nilai tetap, meski kita belum mengetahui nilainya. Misalnya $h$ panjang sebuah meja tetap yang belum diukur; ia konstanta tak diketahui dalam model itu. Simbol $t$ untuk waktu pengukuran berulang adalah variabel dalam model. Huruf itu sendiri tidak menentukan peran; konteks menentukan.
 
-Operasi biner adalah aturan mengenai pasangan input. Pada bilangan real, tambah, kurang dan kali terdefinisi untuk semua pasangan; bagi terdefinisi jika pembagi nonnol. Relasi $=$ simetris; $a<b$ berarti posisi $a$ di kiri $b$. Negasi $a\not<b$ berarti $a\ge b$, termasuk sama, sehingga berbeda dari $a>b$. Kurung biasa, siku, kurawal sebagai kelompok serta garis pecahan menjaga cakupan; setelah kelompok, kerjakan pangkat, kali/bagi setingkat dari kiri ke kanan, tambah/kurang setingkat dari kiri ke kanan.
+Operasi biner adalah aturan mengenai pasangan input. Pada bilangan real, tambah, kurang dan kali terdefinisi untuk semua pasangan; bagi terdefinisi jika pembagi nonnol. Relasi $=$ simetris; $a<b$ berarti posisi $a$ di kiri $b$.
 
-**Garis bilangan.** Satu titik terkait satu koordinat; grafik bilangan pada garis adalah titiknya. Konvensi buku ini natural $\{1,2,\ldots\}$, cacah $\{0,1,2,\ldots\}$, integer mencakup negatif, rasional $a/b$ ($a,b$ integer dan $b\ne0$), irasional real yang tidak rasional (desimal tak berakhir dan tidak akhirnya berulang). Natural ⊂ cacah ⊂ integer ⊂ rasional ⊂ real, irasional juga bagian real tetapi tidak beririsan dengan rasional. Nol tak positif dan tak negatif. Batas $<,\le$ membedakan titik terbuka dari tertutup; jarak dua titik $|a-b|$ selalu nonnegatif. Bilangan real “dua digit” perlu definisi: jika berarti integer dengan dua digit magnitudo, minimum -99; jika berarti real dengan bagian integer dua digit dalam magnitudo, rentang negatif bisa mendekati -100 tanpa mencapai. Jangan menjawab istilah tak jelas seakan definisi tunggal.
+Negasi $a\not<b$ berarti $a\ge b$, termasuk sama, sehingga berbeda dari $a>b$. Kurung biasa, siku, kurawal sebagai kelompok serta garis pecahan menjaga cakupan; setelah kelompok, kerjakan pangkat, kali/bagi setingkat dari kiri ke kanan, tambah/kurang setingkat dari kiri ke kanan.
+
+**Garis bilangan.** Satu titik terkait satu koordinat; grafik bilangan pada garis adalah titiknya. Konvensi buku ini natural $\{1,2,\ldots\}$, cacah $\{0,1,2,\ldots\}$, integer mencakup negatif, rasional $a/b$ ($a,b$ integer dan $b\ne0$), irasional real yang tidak rasional (desimal tak berakhir dan tidak akhirnya berulang).
+
+Natural ⊂ cacah ⊂ integer ⊂ rasional ⊂ real, irasional juga bagian real tetapi tidak beririsan dengan rasional. Nol tak positif dan tak negatif. Batas $<,\le$ membedakan titik terbuka dari tertutup; jarak dua titik $|a-b|$ selalu nonnegatif.
+
+Bilangan real “dua digit” perlu definisi: jika berarti integer dengan dua digit magnitudo, minimum -99; jika berarti real dengan bagian integer dua digit dalam magnitudo, rentang negatif bisa mendekati -100 tanpa mencapai. Jangan menjawab istilah tak jelas seakan definisi tunggal.
 
 **Sifat operasi.** Ketertutupan: hasil operasi tetap dalam himpunan dan operasi berlaku pada domain yang diklaim. Komutatif menukar urutan, asosiatif mengubah pengelompokan, distributif mengalikan terhadap setiap suku. $0$ identitas penjumlahan, $1$ identitas perkalian. Lawan $-a$ adalah invers aditif; $1/a$ invers perkalian untuk $a\ne0$. Unik: jika $a+b=1$ tidak berarti $b$ invers perkalian; operasi yang diminta harus benar. Faktor nol membuat seluruh produk nol.
 
@@ -11349,7 +11609,11 @@ Untuk integer $n,m\ge0$, $4a^{2n+3}\cdot 3a^{m+1}=12a^{2n+m+4}$. Untuk $x\ne-2,3
 
 Domain asli tetap berlaku, karena denominator bisa nol. Simbol indeks dari huruf lain atau simbol arbitrer mengikuti hukum yang sama jika bilangan indeks memenuhi syarat. Dalam $x^{p}x^{r}/x^q$, untuk $x\ne0$ serta indeks integer, hasil $x^{p+r-q}$. Bila selisih negatif, bentuk invers boleh ditulis.
 
-**Catatan sumber:** §2.8 mendeskripsikan operasi biner secara singkat, di sini dipertegas sebagai aturan dari pasangan terurut ke nilai. Hlm. 98 butir 2.460/461 menguji perbedaan simbol negasi/relasi; visual memastikan simbol tidak hilang dalam ekstraksi. Butir 2.533 hlm. 102 dan kuncinya hlm. 119 diperiksa visual: kelompok ketiga tidak berpangkat tiga; angka 3 adalah pangkat kelompok kedua. Prinsip yang digunakan adalah setiap basis berpangkat $n$ diulang tepat $n$ kali. Kunci 2.590 (hlm. 120) memberi 1 namun syarat basis pembilang dan penyebut tidak nol harus dipertahankan. Pembahasan 2.487/488 tentang “dua digit” diperjelas dengan definisi himpunan. Paket baru mengajarkan keluarga keterampilan dan memperbaiki syarat, bukan menyalin kunci.
+**Catatan sumber:** §2.8 mendeskripsikan operasi biner secara singkat, di sini dipertegas sebagai aturan dari pasangan terurut ke nilai. Hlm. 98 butir 2.460/461 menguji perbedaan simbol negasi/relasi; visual memastikan simbol tidak hilang dalam ekstraksi.
+
+Butir 2.533 hlm. 102 dan kuncinya hlm. 119 diperiksa visual: kelompok ketiga tidak berpangkat tiga; angka 3 adalah pangkat kelompok kedua. Prinsip yang digunakan adalah setiap basis berpangkat $n$ diulang tepat $n$ kali.
+
+Kunci 2.590 (hlm. 120) memberi 1 namun syarat basis pembilang dan penyebut tidak nol harus dipertahankan. Pembahasan 2.487/488 tentang “dua digit” diperjelas dengan definisi himpunan. Paket baru mengajarkan keluarga keterampilan dan memperbaiki syarat, bukan menyalin kunci.
 
 #### 4. Latihan tambahan (143 soal)
 
@@ -11723,7 +11987,9 @@ Audit paket 143 latihan, 25 evaluasi, 168 pembahasan; 156 pemeriksaan simbolik e
 
 ### Bab 2.4 B / E3 — Penguasaan operasi bertanda, eksponen negatif dan notasi ilmiah
 
-**Sumber akademik:** R2 Ellis–Burzynski *Elementary Algebra* (2009/PDF 2010), §3.1 hlm. 121, §§3.9–3.11 hlm. 170–178, S3 hlm. 179–196 (PDF 129,178–204, Bab 4 mulai hlm. 197). Semua 90 butir suplementasi dan 25 ujian, serta 433 entri jawaban unik (45 suplementasi, semua 25 ujian) diperiksa menurut keluarga. Referensi isi utama sudah diberikan pada 2.1 A–C dan 2.3 A–C; H33 untuk suplementasi/kompetensi, H6 dan kredit istilah bilangan bertanda, magnitudo, invers, pangkat/eksponen dan notasi ilmiah pada bab tersebut. Penjelasan, soal dan kunci di paket ini baru.
+**Sumber akademik:** R2 Ellis–Burzynski *Elementary Algebra* (2009/PDF 2010), §3.1 hlm. 121, §§3.9–3.11 hlm. 170–178, S3 hlm. 179–196 (PDF 129,178–204, Bab 4 mulai hlm. 197). Semua 90 butir suplementasi dan 25 ujian, serta 433 entri jawaban unik (45 suplementasi, semua 25 ujian) diperiksa menurut keluarga.
+
+Referensi isi utama sudah diberikan pada 2.1 A–C dan 2.3 A–C; H33 untuk suplementasi/kompetensi, H6 dan kredit istilah bilangan bertanda, magnitudo, invers, pangkat/eksponen dan notasi ilmiah pada bab tersebut. Penjelasan, soal dan kunci di paket ini baru.
 
 #### 1. Tujuh sasaran untuk bisa bekerja mandiri
 
@@ -11751,7 +12017,9 @@ Tanda hasil kali/pembagian nonnol: tanda sama positif, tanda berbeda negatif. Bu
 
 Eksponen negatif $a^{-n}=1/a^n$ jika $a\ne0$, $n$ integer positif. Jadi $(-2)^{-3}=-1/8$, tetapi $-2^{-2}=-1/4$. Pangkat kelompok memakai $(ab)^n=a^nb^n$ pada domain, $(a^m)^n=a^{mn}$, quotient basis sama mengurangkan eksponen. Dalam hasil akhir boleh menulis pangkat positif saja, dengan memindah faktor melalui garis pecahan **sebagai invers perkalian**, bukan karena tanda eksponen berarti tanda negatif pada nilai.
 
-Notasi ilmiah untuk $a\ne0$ menulis $a=c\times10^k$, $1\le|c|<10$, $k$ integer, menyimpan tanda pada $c$. Bilangan kecil positif punya $k$ negatif, bukan koefisien negatif; bilangan besar dapat memiliki tanda negatif pula. Nol ditulis sebagai nol, karena tidak ada $c$ nonnol yang memberi nol. Eksponen positif menggeser titik desimal ke kanan saat kembali ke standar, eksponen negatif ke kiri. Dalam perkalian, kalikan koefisien, jumlah pangkat 10, lalu normalisasi; dalam kuadrat, kuadratkan koefisien dan gandakan eksponen. Satuan fisik tidak berpindah hanya karena notasi berubah.
+Notasi ilmiah untuk $a\ne0$ menulis $a=c\times10^k$, $1\le|c|<10$, $k$ integer, menyimpan tanda pada $c$. Bilangan kecil positif punya $k$ negatif, bukan koefisien negatif; bilangan besar dapat memiliki tanda negatif pula.
+
+Nol ditulis sebagai nol, karena tidak ada $c$ nonnol yang memberi nol. Eksponen positif menggeser titik desimal ke kanan saat kembali ke standar, eksponen negatif ke kiri. Dalam perkalian, kalikan koefisien, jumlah pangkat 10, lalu normalisasi; dalam kuadrat, kuadratkan koefisien dan gandakan eksponen. Satuan fisik tidak berpindah hanya karena notasi berubah.
 
 #### 3. Empat audit bentuk yang mirip
 
@@ -11788,7 +12056,9 @@ $(8.2\times10^{-12})(3\times10^5)=24.6\times10^{-7}=2.46\times10^{-6}$. Menggese
 
 #### 4. Menyiapkan evaluasi
 
-Tingkat awal menekankan lawan dan pagar; tingkat operasi menggabungkan tanda, pembagi serta rumus. Pangkat memerlukan salinan domain sebelum penyederhanaan. Notasi ilmiah membutuhkan dua cek: koefisien sudah normal dan besar relatif masuk akal. Misalnya hasil kali dua bilangan lebih kecil dari 1 tidak mungkin mencapai orde $10^{+80}$. Beri tanda $\approx$ hanya saat membulatkan; mempertahankan angka semua digit dari model eksak tidak boleh disalahartikan sebagai presisi alat ukur.
+Tingkat awal menekankan lawan dan pagar; tingkat operasi menggabungkan tanda, pembagi serta rumus. Pangkat memerlukan salinan domain sebelum penyederhanaan. Notasi ilmiah membutuhkan dua cek: koefisien sudah normal dan besar relatif masuk akal.
+
+Misalnya hasil kali dua bilangan lebih kecil dari 1 tidak mungkin mencapai orde $10^{+80}$. Beri tanda $\approx$ hanya saat membulatkan; mempertahankan angka semua digit dari model eksak tidak boleh disalahartikan sebagai presisi alat ukur.
 
 #### 5. Latihan tambahan (138 soal)
 
@@ -12155,7 +12425,9 @@ Audit paket: 138 latihan tambahan, 25 soal evaluasi, 163 pembahasan, 166 cek sim
 
 **Prasyarat:** [bahasa aljabar](books/basic-math/ch01-01-language.md), [hukum operasi](books/basic-math/ch01-02-operation-laws.md), [pangkat positif dan nol](books/basic-math/ch02-03-exponents.md), [pangkat integer](books/basic-math/ch02-03b-integer-powers.md), dan [pangkat rasional](books/basic-math/ch02-03d-rational-powers.md). Variabel tanpa nilai tertentu bukan berarti tidak punya makna; kita akan memperlakukan huruf sebagai tempat bagi bilangan real, kecuali dinyatakan lain.
 
-**Sumber akademik:** R2, Wade Ellis dan Denny Burzynski, *Elementary Algebra*, revisi koleksi 2009/PDF 2010, §4.4 hlm. 214–221 dan §4.5 hlm. 221–227 (hingga heading §4.6). Seluruh teks dan jenis latihan/review diperiksa, dengan halaman 219–220, 223, 226–227 diperiksa visual. Definisi dan urutan keterampilan diadaptasi dengan penjelasan, contoh, pembuktian, serta soal orisinal. Lihat [register sumber](REFERENCES.md). Perbedaan antara klasifikasi persamaan sebagaimana tertulis dan klasifikasi setelah normalisasi dijelaskan secara sengaja.
+**Sumber akademik:** R2, Wade Ellis dan Denny Burzynski, *Elementary Algebra*, revisi koleksi 2009/PDF 2010, §4.4 hlm. 214–221 dan §4.5 hlm. 221–227 (hingga heading §4.6). Seluruh teks dan jenis latihan/review diperiksa, dengan halaman 219–220, 223, 226–227 diperiksa visual.
+
+Definisi dan urutan keterampilan diadaptasi dengan penjelasan, contoh, pembuktian, serta soal orisinal. Lihat [register sumber](REFERENCES.md). Perbedaan antara klasifikasi persamaan sebagaimana tertulis dan klasifikasi setelah normalisasi dijelaskan secara sengaja.
 
 #### 1. Dari saldo menuju ekspresi
 
@@ -12194,7 +12466,9 @@ Dalam satu peubah, bentuk tersebut bisa dinyatakan:
 P(x)=c_nx^n+c_{n-1}x^{n-1}+\cdots+c_1x+c_0,\qquad n\ge 0,\quad c_n\ne0.
 ```
 
-Di sini $c_0,\ldots,c_n$ adalah bilangan real, bukan fungsi dari $x$. Masing-masing dapat bernilai nol kecuali koefisien terakhir $c_n$ yang menyatakan pangkat terbesar yang masih ada. Penulisan formal $x^0$ pada suku konstan berarti monomial konstan $1$ di semua $x$, termasuk nol. Kita tidak sedang menetapkan nilai ekspresi numerik umum $0^0$. Jika sumber soal secara eksplisit menyatakan $x^0$ dengan syarat $x\ne0$ (seperti pada aturan pangkat sebelumnya), syarat itu tetap berlaku ketika menyederhanakan ekspresi tersebut. Perbedaan ini menjaga definisi formal polinomial dan domain fungsi asal.
+Di sini $c_0,\ldots,c_n$ adalah bilangan real, bukan fungsi dari $x$. Masing-masing dapat bernilai nol kecuali koefisien terakhir $c_n$ yang menyatakan pangkat terbesar yang masih ada. Penulisan formal $x^0$ pada suku konstan berarti monomial konstan $1$ di semua $x$, termasuk nol.
+
+Kita tidak sedang menetapkan nilai ekspresi numerik umum $0^0$. Jika sumber soal secara eksplisit menyatakan $x^0$ dengan syarat $x\ne0$ (seperti pada aturan pangkat sebelumnya), syarat itu tetap berlaku ketika menyederhanakan ekspresi tersebut. Perbedaan ini menjaga definisi formal polinomial dan domain fungsi asal.
 
 ##### Istilah dan asal kata
 
@@ -12270,7 +12544,9 @@ Ini sebuah identitas dari hukum pangkat. Karena derajat total adalah 5, penskala
 
 ##### Menentukan derajat polinomial
 
-Derajat total polinomial tak nol merupakan derajat terbesar di antara suku tak nol setelah penggabungan. Untuk polinomial satu peubah $P(x)$ terurut, derajatnya $n$ dari bentuk di §2. Suku dengan derajat $n$ disebut suku utama, dan $c_n$ koefisien utama. Jika beberapa peubah memiliki derajat total sama, sebut semua suku dengan derajat total terbesar; “suku utama” tunggal bergantung pada urutan monomial yang dipilih, bukan sekadar derajat. Kita tidak memerlukan pemilihan urutan formal untuk bab ini.
+Derajat total polinomial tak nol merupakan derajat terbesar di antara suku tak nol setelah penggabungan. Untuk polinomial satu peubah $P(x)$ terurut, derajatnya $n$ dari bentuk di §2. Suku dengan derajat $n$ disebut suku utama, dan $c_n$ koefisien utama.
+
+Jika beberapa peubah memiliki derajat total sama, sebut semua suku dengan derajat total terbesar; “suku utama” tunggal bergantung pada urutan monomial yang dipilih, bukan sekadar derajat. Kita tidak memerlukan pemilihan urutan formal untuk bab ini.
 
 | Bentuk tereduksi | Jumlah suku, jenis | Derajat |
 |---|---|---|
@@ -12366,7 +12642,9 @@ Sederhanakan $3a^2b-4b+5ab^2-7a^2b+9b+5-2ab^2$.
 
 Hasil $-4a^2b+3ab^2+5b+5$. Ini menunjukkan bahwa suku sejenis didefinisikan oleh seluruh daftar eksponen, bukan oleh derajat total. Tabel juga membedakan tempat yang kosong (koefisien nol implisit) dari koefisien tak nol yang perlu disimpan.
 
-**Teorema penjumlahan derajat:** jika $P,Q$ polinomial dan $P+Q$ tidak nol, derajatnya tidak melebihi maksimum derajat $P,Q$ (abaikan salah satu jika nol). Bukti: penggabungan tidak menciptakan bagian variabel baru; setiap bagian variabel berasal dari $P$ atau $Q$. Koefisien yang menjadi nol dihapus. Maka derajat tertinggi tidak mungkin melebihi derajat terbesar asal. Jika derajat $P\ne\deg Q$ dan keduanya tak nol, suku berderajat lebih tinggi milik satu sisi tidak dapat dibatalkan oleh sisi lain; derajat jumlah sama dengan maksimum. Jika derajat sama, hasil mungkin turun atau tetap. Untuk selisih ganti $Q$ dengan $-Q$.
+**Teorema penjumlahan derajat:** jika $P,Q$ polinomial dan $P+Q$ tidak nol, derajatnya tidak melebihi maksimum derajat $P,Q$ (abaikan salah satu jika nol). Bukti: penggabungan tidak menciptakan bagian variabel baru; setiap bagian variabel berasal dari $P$ atau $Q$.
+
+Koefisien yang menjadi nol dihapus. Maka derajat tertinggi tidak mungkin melebihi derajat terbesar asal. Jika derajat $P\ne\deg Q$ dan keduanya tak nol, suku berderajat lebih tinggi milik satu sisi tidak dapat dibatalkan oleh sisi lain; derajat jumlah sama dengan maksimum. Jika derajat sama, hasil mungkin turun atau tetap. Untuk selisih ganti $Q$ dengan $-Q$.
 
 Kredit: R2 §4.5.2–4.5.7 hlm. 221–222 dan hlm. 224–225; tabel dan teorema merupakan pengembangan dari hukum distribusi.
 
@@ -12462,7 +12740,9 @@ Suku $x^4$ hilang. Pada $x=1$, asal $6-5+5-7=-1$ dan hasil $6-7=-1$. Pemeriksaan
 
 ##### Apa yang sedang dibuktikan, dan apa yang tidak
 
-Kita telah menurunkan aturan penggabungan dan distribusi dari hukum dasar; kita belum membuktikan seluruh teori keunikan polinomial sebagai fungsi. Secara formal kita mengenali polinomial melalui daftar koefisien berhingga, sehingga bentuk tereduksi unik menurut daftar tersebut. Untuk mengidentifikasi dua polinomial dari kesamaan nilai pada semua real, bukti membutuhkan sifat tambahan (kelak teorema tentang banyak akar). Kita tidak boleh berargumen bahwa dua polinomial sama hanya karena pada tiga masukan hasilnya sama.
+Kita telah menurunkan aturan penggabungan dan distribusi dari hukum dasar; kita belum membuktikan seluruh teori keunikan polinomial sebagai fungsi. Secara formal kita mengenali polinomial melalui daftar koefisien berhingga, sehingga bentuk tereduksi unik menurut daftar tersebut.
+
+Untuk mengidentifikasi dua polinomial dari kesamaan nilai pada semua real, bukti membutuhkan sifat tambahan (kelak teorema tentang banyak akar). Kita tidak boleh berargumen bahwa dua polinomial sama hanya karena pada tiga masukan hasilnya sama.
 
 Sebagai contoh, $P(x)=0$ dan $Q(x)=x^3-x$ sama-sama nol saat $x=-1,0,1$, tetapi pada $x=2$, $Q(2)=6$. Menebak identitas dari beberapa titik adalah dugaan empiris. Bukti simbolik menguji seluruh domain. Untuk sekarang, apabila dua hasil reduksi memiliki daftar koefisien yang sama, keduanya mewakili polinomial formal yang sama.
 
@@ -12800,7 +13080,11 @@ Kerjakan satu kali tanpa catatan, kemudian periksa prosedur dan bagian mana yang
 
 **Gerbang penguasaan:** kamu harus dapat membedakan suku/faktor dan jumlah suku/derajat, mempertahankan syarat asal, memeriksa tanda ketika membuka kurung, dan membuat alasan yang berlaku untuk setiap real. Jika tidak berhasil, ulangi §3–§7. Selanjutnya [peta Basic Math](books/basic-math/README.md) menunjuk ke Bab 3.1 B, perkalian polinomial, dengan distribusi untuk dua jumlah.
 
-**Audit installment** — R2 §4.4 hlm. 214–221 (sebelum §4.5): klasifikasi ekspresi, koefisien dan derajat satu/beberapa variabel, konstanta/zero, eksponen implisit/eksplisit, istilah linear/kuadratik/kubik, persamaan satu dan beberapa variabel, klasifikasi menurut ruas serta bentuk nol, bentuk berpenyebut dan hubungan himpunan polinomial/ekspresi aljabar, review notasi, pangkat majemuk, substitusi, faktor persekutuan dan hubungan persamaan. R2 §4.5 hlm. 221–227 (sebelum §4.6): besaran sejenis, distribusi, pengelompokan koefisien bertanda, bentuk berurutan dan tidak, pangkat nol, variabel kapital, distribusi konstanta/monomial dan faktor kanan/kiri, kurung bertingkat, kelompok identik, perkalian dengan satu, faktor negatif, review hukum pangkat, evaluasi numerik bertanda, indeks negatif tanpa penyebut, koefisien terhadap kelompok, dan klasifikasi/penggabungan. Seluruh tipe dicakup dengan perluasan orisinal. Naskah berisi 127 latihan dengan pembahasan terpisah serta 20 soal evaluasi; 138 pemeriksaan simbolik menggunakan dua implementasi (pengumpul koefisien rasional dan SymPy) ditambah pemeriksaan aritmetis dan konsep manual. Bab 4.2–4.3 R2 belum ditutup sampai baca ulang penuh. Perkalian umum dan identitas R2 §§4.6–4.8 menyusul.
+**Audit installment** — R2 §4.4 hlm. 214–221 (sebelum §4.5): klasifikasi ekspresi, koefisien dan derajat satu/beberapa variabel, konstanta/zero, eksponen implisit/eksplisit, istilah linear/kuadratik/kubik, persamaan satu dan beberapa variabel, klasifikasi menurut ruas serta bentuk nol, bentuk berpenyebut dan hubungan himpunan polinomial/ekspresi aljabar, review notasi, pangkat majemuk, substitusi, faktor persekutuan dan hubungan persamaan. R2 §4.5 hlm. 221–227 (sebelum §4.6): besaran sejenis, distribusi, pengelompokan koefisien bertanda, bentuk berurutan dan tidak, pangkat nol, variabel kapital, distribusi konstanta/monomial dan faktor kanan/kiri, kurung bertingkat, kelompok identik, perkalian dengan satu, faktor negatif, review hukum pangkat, evaluasi numerik bertanda, indeks negatif tanpa penyebut, koefisien terhadap kelompok, dan klasifikasi/penggabungan.
+
+Seluruh tipe dicakup dengan perluasan orisinal. Naskah berisi 127 latihan dengan pembahasan terpisah serta 20 soal evaluasi; 138 pemeriksaan simbolik menggunakan dua implementasi (pengumpul koefisien rasional dan SymPy) ditambah pemeriksaan aritmetis dan konsep manual.
+
+Bab 4.2–4.3 R2 belum ditutup sampai baca ulang penuh. Perkalian umum dan identitas R2 §§4.6–4.8 menyusul.
 
 **Kredit:** R2 Ellis–Burzynski, edisi di atas, hlm. 214–227; H10, H18, H19, H21 dan H24 untuk sejarah terminologi. Lihat [register referensi lengkap](REFERENCES.md) dan [peta bukti cakupan](books/basic-math/COVERAGE.md). Contoh, derivasi tambahan, pengorganisasian, dan latihan ditulis orisinal.
 
@@ -13171,7 +13455,9 @@ Contoh dalam urutan $x,y$: di antara $x^3y$ dan $x^2y^2$, kedua derajat 4. Kita 
 
 Sifat urutan itu: menambahkan daftar eksponen yang sama pada dua daftar yang terurut tidak mengubah urutannya. Jika tadinya derajat total berbeda, penambahan yang sama mempertahankan selisih derajat. Jika tadinya derajat sama, semua koordinat sebelum perbedaan pertama tetap sama dan pada koordinat berbeda selisihnya tetap. Jadi sifat itu terbukti.
 
-Pilih suku tertinggi masing-masing faktor dengan aturan ini. Hasil kali keduanya lebih tinggi dalam urutan tersebut dibandingkan hasil kali yang salah satu sukunya lebih kecil. Alasannya, ganti suku yang lebih kecil dengan tertinggi meningkatkan daftar jumlah eksponen menurut sifat tadi; apabila keduanya lebih kecil, lakukan dua penggantian. Akibatnya tidak ada pasangan lain yang memberikan daftar eksponen tertinggi yang sama. Koefisien hasil kali tersebut tak nol, sehingga setidaknya satu monomial berderajat total $m+n$ bertahan. Teorema derajat produk juga berlaku untuk derajat total beberapa peubah.
+Pilih suku tertinggi masing-masing faktor dengan aturan ini. Hasil kali keduanya lebih tinggi dalam urutan tersebut dibandingkan hasil kali yang salah satu sukunya lebih kecil. Alasannya, ganti suku yang lebih kecil dengan tertinggi meningkatkan daftar jumlah eksponen menurut sifat tadi; apabila keduanya lebih kecil, lakukan dua penggantian.
+
+Akibatnya tidak ada pasangan lain yang memberikan daftar eksponen tertinggi yang sama. Koefisien hasil kali tersebut tak nol, sehingga setidaknya satu monomial berderajat total $m+n$ bertahan. Teorema derajat produk juga berlaku untuk derajat total beberapa peubah.
 
 ##### Akibat penting: produk nol
 
@@ -13179,7 +13465,9 @@ Dari teorema, produk dua polinomial real tak nol tidak mungkin nol sebagai polin
 
 Untuk setiap nilai tertentu yang terdefinisi, jika $P(x)Q(x)=0$, maka $P(x)=0$ atau $Q(x)=0$ (hukum hasil kali nol pada real; jika satu faktor tak nol, kalikan kedua sisi dengan inversnya). Inilah salah satu dasar menyelesaikan persamaan melalui faktorisasi kelak di Bab 3.2/4. 
 
-Ingat contoh dari bab sebelumnya $1/(x^2+1)$. Andaikan ia identik dengan suatu polinomial $P(x)$ pada seluruh real. Maka $(x^2+1)P(x)=1$ pada seluruh real. Sebagai polinomial formal, hasil kali dengan $P$ tak nol tidak dapat memiliki derajat nol. Untuk menyimpulkan ketidaksamaan sebagai fungsi, kita masih membutuhkan fakta bahwa dua polinomial yang sama nilainya pada semua real mempunyai koefisien identik (kelak dibuktikan dari sifat akar). Kita telah membuktikan batas formal, bukan mengandaikan teorema kesamaan fungsi tanpa menyatakan premisnya.
+Ingat contoh dari bab sebelumnya $1/(x^2+1)$. Andaikan ia identik dengan suatu polinomial $P(x)$ pada seluruh real. Maka $(x^2+1)P(x)=1$ pada seluruh real. Sebagai polinomial formal, hasil kali dengan $P$ tak nol tidak dapat memiliki derajat nol.
+
+Untuk menyimpulkan ketidaksamaan sebagai fungsi, kita masih membutuhkan fakta bahwa dua polinomial yang sama nilainya pada semua real mempunyai koefisien identik (kelak dibuktikan dari sifat akar). Kita telah membuktikan batas formal, bukan mengandaikan teorema kesamaan fungsi tanpa menyatakan premisnya.
 
 Kredit: R2 hlm. 215–217 memperkenalkan derajat dan §4.6 mengajarkan ekspansi; pembuktian sifat derajat dan hasil kali nol formal adalah pengembangan orisinal. Hukum real yang mendasari telah dibuktikan/ditetapkan di Bab 2.1.
 
@@ -13605,7 +13893,9 @@ Kerjakan satu kali tanpa catatan, kemudian periksa kembali cara menghitung. Nila
 
 **Gerbang penguasaan:** sebelum maju, kamu harus mampu menerangkan dalam kalimat sendiri mengapa FOIL hanya cukup untuk dua binomial, mengapa kuadrat binomial memiliki produk silang, mengapa derajat produk tak nol bertambah, dan mengapa pemeriksaan pada sejumlah titik tidak menggantikan pembuktian. Jika hasil belum memenuhi target, ulangi §2–§8 dan latihan. Lanjut ke Bab 3.1 C untuk identitas binomial khusus.
 
-**Audit installment** — R2 §4.6 hlm. 227–239 (PDF 235–247, sebelum §4.7). Seluruh tipe konsep dan soal diperiksa: perkalian monomial (bilangan positif/negatif, pecahan/desimal, kiri/kanan, pangkat tinggi, beberapa huruf dan eksponen nol), distribusi plus/minus implisit dan eksplisit, pembuktian distribusi dua faktor dari hukum dasar dan contoh kelompok salinan, FOIL, dua binomial dengan tanda dan beberapa peubah, binomial dengan pangkat tidak berurutan, monomial dan dua binomial, binomial × trinomial/polinomial lebih panjang, kuadrat bertanda di luar/dalam serta pangkat tiga berulang, penjumlahan/pengurangan beberapa kelompok, perintah verbal tambah/kurang dengan faktor bertanda, dan semua lima review (hasil bagi dipangkatkan, notasi ilmiah, koefisien relatif, derajat/koefisien, penyederhanaan campuran). Teorema derajat total/satu peubah, koefisien utama, kisi dan formula koefisien serta batas uji substitusi adalah perluasan orisinal. 151 latihan dengan pembahasan, 20 evaluasi, 139 rekonsiliasi simbolik eksak (pengumpul koefisien rasional independen dibanding SymPy) dengan 417 pembandingan substitusi numerik terdefinisi serta review manual. R2 §§4.7–4.8 dan baca ulang penuh §§4.2–4.3 masih menyusul.
+**Audit installment** — R2 §4.6 hlm. 227–239 (PDF 235–247, sebelum §4.7). Seluruh tipe konsep dan soal diperiksa: perkalian monomial (bilangan positif/negatif, pecahan/desimal, kiri/kanan, pangkat tinggi, beberapa huruf dan eksponen nol), distribusi plus/minus implisit dan eksplisit, pembuktian distribusi dua faktor dari hukum dasar dan contoh kelompok salinan, FOIL, dua binomial dengan tanda dan beberapa peubah, binomial dengan pangkat tidak berurutan, monomial dan dua binomial, binomial × trinomial/polinomial lebih panjang, kuadrat bertanda di luar/dalam serta pangkat tiga berulang, penjumlahan/pengurangan beberapa kelompok, perintah verbal tambah/kurang dengan faktor bertanda, dan semua lima review (hasil bagi dipangkatkan, notasi ilmiah, koefisien relatif, derajat/koefisien, penyederhanaan campuran).
+
+Teorema derajat total/satu peubah, koefisien utama, kisi dan formula koefisien serta batas uji substitusi adalah perluasan orisinal. 151 latihan dengan pembahasan, 20 evaluasi, 139 rekonsiliasi simbolik eksak (pengumpul koefisien rasional independen dibanding SymPy) dengan 417 pembandingan substitusi numerik terdefinisi serta review manual. R2 §§4.7–4.8 dan baca ulang penuh §§4.2–4.3 masih menyusul.
 
 **Kredit:** R2 Ellis–Burzynski, halaman 227–239, H6/H15/H16 serta H25 untuk terminologi dan asal kata. [Register referensi](REFERENCES.md) · [Peta bukti cakupan](books/basic-math/COVERAGE.md).
 
@@ -13924,7 +14214,9 @@ Peubah bebas dalam bab ini bukan berarti bebas dari setiap syarat, dan bukan ist
 
 ##### Hubungan yang tidak menetapkan satu keluaran
 
-Persamaan $y^2=x$ memiliki dua nilai $y$ untuk $x>0$, yakni $\sqrt{x}$ dan $-\sqrt{x}$. Jika kita hanya mengatakan $x$ adalah masukan, persamaan itu belum menentukan satu nilai keluaran secara unik. Jika secara tambahan $y\geq0$, ketentuannya menjadi $y=\sqrt{x}$ (dengan $x\geq0$). Jangan menyimpulkan bahwa ruas kiri selalu satu nilai bergantung hanya karena ada tanda sama dengan. Definisi fungsi dibahas lebih formal pada fondasi pemetaan Basic Math, lalu diperdalam di domain Precalculus.
+Persamaan $y^2=x$ memiliki dua nilai $y$ untuk $x>0$, yakni $\sqrt{x}$ dan $-\sqrt{x}$. Jika kita hanya mengatakan $x$ adalah masukan, persamaan itu belum menentukan satu nilai keluaran secara unik. Jika secara tambahan $y\geq0$, ketentuannya menjadi $y=\sqrt{x}$ (dengan $x\geq0$).
+
+Jangan menyimpulkan bahwa ruas kiri selalu satu nilai bergantung hanya karena ada tanda sama dengan. Definisi fungsi dibahas lebih formal pada fondasi pemetaan Basic Math, lalu diperdalam di domain Precalculus.
 
 **Kredit:** R2 §4.8.1–4.8.2, hlm. 246. Pergantian arah pemakaian, pembedaan makna logika, model dua masukan dan kasus keluaran tak unik dikembangkan orisinal.
 
@@ -14622,7 +14914,9 @@ Prasyarat: [Bab 1.1](books/basic-math/ch01-01-language.md) tentang bahasa aljaba
 
 Kita kembali ke beberapa konsep awal dengan soal yang lebih kaya; kita belum memasuki faktorisasi lengkap atau kalkulus.
 
-**Sumber utama:** R2, Wade Ellis dan Denny Burzynski, *Elementary Algebra*, revisi koleksi 2009/PDF 2010, §4.2 hlm. 198–206 (sebelum §4.3) dan §4.3 hlm. 206–214 (sebelum §4.4). Seluruh teks, latihan dan review diperiksa; halaman cetak 202, 204–206, 210–214 diperiksa visual. Jawaban sumber hlm. 259–262 diperiksa sebagai rujukan batas konvensi; tidak berarti paket penguasaan E4 sudah selesai. Contoh, perhitungan, keterampilan dan soal di sini dikembangkan sendiri, bukan terjemahan kumpulan soal. [Register rujukan](REFERENCES.md).
+**Sumber utama:** R2, Wade Ellis dan Denny Burzynski, *Elementary Algebra*, revisi koleksi 2009/PDF 2010, §4.2 hlm. 198–206 (sebelum §4.3) dan §4.3 hlm. 206–214 (sebelum §4.4). Seluruh teks, latihan dan review diperiksa; halaman cetak 202, 204–206, 210–214 diperiksa visual.
+
+Jawaban sumber hlm. 259–262 diperiksa sebagai rujukan batas konvensi; tidak berarti paket penguasaan E4 sudah selesai. Contoh, perhitungan, keterampilan dan soal di sini dikembangkan sendiri, bukan terjemahan kumpulan soal. [Register rujukan](REFERENCES.md).
 
 #### 1. Membaca struktur: operasi yang terluar
 
@@ -14750,7 +15044,11 @@ Untuk keperluan aritmetika sekolah kita mencari koefisien rasional sederhana yan
 
 ##### Apa arti “tidak ada faktor bersama”?
 
-$4p^2+7q$ tidak mempunyai faktor monomial bersama nontrivial di antara $p,q$ dan bilangan bulat lebih dari 1, sebab tidak ada peubah yang hadir pada semua suku dan $\gcd(4,7)=1$. Faktor $1$ selalu ada (serta $-1$). Bila $q=0$ terjadi pembatalan sebagai nilai, tetapi hal itu bukan bukti bahwa $p$ membagi suku $7q$ sebagai polinomial dua peubah. Kita harus menentukan apakah tugas membandingkan bentuk formal atau mengevaluasi pada nilai tertentu. Untuk polinomial real, konstanta tak nol disebut faktor yang dapat dibalik; pada bab faktorisasi pembahasan “faktor nontrivial” merujuk faktor yang bukan sekadar konstanta yang dapat dibalik.
+$4p^2+7q$ tidak mempunyai faktor monomial bersama nontrivial di antara $p,q$ dan bilangan bulat lebih dari 1, sebab tidak ada peubah yang hadir pada semua suku dan $\gcd(4,7)=1$. Faktor $1$ selalu ada (serta $-1$).
+
+Bila $q=0$ terjadi pembatalan sebagai nilai, tetapi hal itu bukan bukti bahwa $p$ membagi suku $7q$ sebagai polinomial dua peubah. Kita harus menentukan apakah tugas membandingkan bentuk formal atau mengevaluasi pada nilai tertentu.
+
+Untuk polinomial real, konstanta tak nol disebut faktor yang dapat dibalik; pada bab faktorisasi pembahasan “faktor nontrivial” merujuk faktor yang bukan sekadar konstanta yang dapat dibalik.
 
 Kredit: R2 §4.2.8–4.2.10 hlm. 200–201, latihan hlm. 204–205; konteks FPB polinomial, pembalikan tanda, koefisien rasional dan domain dibuat lebih eksplisit di naskah ini.
 
@@ -14803,7 +15101,9 @@ Bila $G$ bukan faktor dalam kelas yang diminta, misalkan $T=x+1$ dan $G=x$ dalam
 
 **Epistemologi:** koefisien relatif adalah definisi struktur. Kesamaan $T=FG$ harus dapat diperiksa dengan perkalian, bukan dengan “banyak benda” bila $F$ negatif atau pecahan. Untuk contoh $T=12x$ pada $x=0$, semua $F$ mungkin memenuhi persamaan nilai $0=F\cdot0$; tetapi sebagai identitas polinomial $T=12G$ dengan $G=x$, satu koefisien formal tetap 12. Bab 3.2 akan membahas arti pembagian formal lebih lanjut.
 
-Kredit: R2 §4.2.11–4.2.16 hlm. 201–206 (koefisien bilangan, kelompok faktor, bilangan itu sendiri, perbedaan dari indeks, tanda dan faktor berpangkat); perluasan koefisien relatif polinomial, nol, dan domain orisinal. Pada hlm. 202 contoh 4.25 terjadi pertukaran huruf pada kalimat penjelas, sehingga kita jaga huruf yang sama ketika memeriksa hasil kali; pada kunci hlm. 260 contoh label 4.35 juga terdapat ketidakcocokan huruf. Pembuktian aljabar, bukan kunci cetak, menentukan kebenaran.
+Kredit: R2 §4.2.11–4.2.16 hlm. 201–206 (koefisien bilangan, kelompok faktor, bilangan itu sendiri, perbedaan dari indeks, tanda dan faktor berpangkat); perluasan koefisien relatif polinomial, nol, dan domain orisinal.
+
+Pada hlm. 202 contoh 4.25 terjadi pertukaran huruf pada kalimat penjelas, sehingga kita jaga huruf yang sama ketika memeriksa hasil kali; pada kunci hlm. 260 contoh label 4.35 juga terdapat ketidakcocokan huruf. Pembuktian aljabar, bukan kunci cetak, menentukan kebenaran.
 
 #### 4. Persamaan dan rumus: menerjemahkan sebelum mengevaluasi
 
@@ -14811,7 +15111,11 @@ Persamaan memiliki ruas kiri, tanda kesamaan, dan ruas kanan. Pada $3h=2k+7$, pe
 
 Bila salah satu nilai diketahui, kita boleh mencari nilai yang lain menggunakan operasi ekuivalen yang telah dipelajari. $3h=2k+7$ sendiri tidak menetapkan satu pasangan tertentu tanpa kondisi tambahan.
 
-**Rumus** (*formula*) berasal dari Latin *formula*, bentuk kecil dari *forma* (H27). Dalam matematika terapan, rumus adalah persamaan yang dipakai untuk menghubungkan besaran atau menghitung suatu nilai di bawah asumsi tertentu. Misalnya $Y=7X-5$ menghubungkan $Y$ dengan $X$ dalam model yang dipilih. Persamaan $X^2=16$ juga persamaan tetapi tidak berupa petunjuk deterministik untuk satu nilai real $X$. Rumus bisa memuat ruas kiri berpangkat, misalnya $U^2=3V^3+2W$. Ingat target: bila diminta $U^2$, hitung ruas kanan; jika diminta $U$ secara real, barulah periksa akar dan tanda. Tidak boleh mengambil satu akar positif tanpa dasar domain.
+**Rumus** (*formula*) berasal dari Latin *formula*, bentuk kecil dari *forma* (H27). Dalam matematika terapan, rumus adalah persamaan yang dipakai untuk menghubungkan besaran atau menghitung suatu nilai di bawah asumsi tertentu.
+
+Misalnya $Y=7X-5$ menghubungkan $Y$ dengan $X$ dalam model yang dipilih. Persamaan $X^2=16$ juga persamaan tetapi tidak berupa petunjuk deterministik untuk satu nilai real $X$. Rumus bisa memuat ruas kiri berpangkat, misalnya $U^2=3V^3+2W$.
+
+Ingat target: bila diminta $U^2$, hitung ruas kanan; jika diminta $U$ secara real, barulah periksa akar dan tanda. Tidak boleh mengambil satu akar positif tanpa dasar domain.
 
 **Evaluasi numerik** (*numerical evaluation*) telah diperkenalkan pada Bab 1.1 dan 2.1 C; mengganti setiap peubah dengan nilai yang diberikan dan menghitung ekspresi tersebut. Ia berbeda dari menyelesaikan persamaan untuk peubah yang belum diketahui, serta berbeda dari penyederhanaan formal. Misalnya $P=3q^3-2q^2+q-4$, $q=-2$:
 
@@ -14987,7 +15291,9 @@ C&=60+\frac{8(36)}{180}-\frac{32(1296)}{5(216000)}\\
 \end{aligned}
 ```
 
-Ini nilai formula pendekatan yang diberikan, bukan panjang sebuah jembatan nyata yang dijamin tepat. $d=0$ tidak diperbolehkan. Bila $s=0$ model kembali $C=d$; dimensi dapat digunakan sebagai pengecekan kesalahan. Tidak boleh memakai $5d$ sebagai penyebut suku terakhir, karena pangkat tiga bukan pengali 3. **Epistemologi:** hasil perhitungan dari masukan dan formula yang diasumsikan adalah deduktif; status formula sebagai deskripsi kondisi fisik berbeda, memerlukan penurunan/fakta dan validasi. Pembaca tidak boleh memperoleh keputusan rekayasa hanya dari latihan ini.
+Ini nilai formula pendekatan yang diberikan, bukan panjang sebuah jembatan nyata yang dijamin tepat. $d=0$ tidak diperbolehkan. Bila $s=0$ model kembali $C=d$; dimensi dapat digunakan sebagai pengecekan kesalahan.
+
+Tidak boleh memakai $5d$ sebagai penyebut suku terakhir, karena pangkat tiga bukan pengali 3. **Epistemologi:** hasil perhitungan dari masukan dan formula yang diasumsikan adalah deduktif; status formula sebagai deskripsi kondisi fisik berbeda, memerlukan penurunan/fakta dan validasi. Pembaca tidak boleh memperoleh keputusan rekayasa hanya dari latihan ini.
 
 Kredit: R2 §4.3.6 hlm. 212–214 mencakup formula kuadrat waktu, rasio, volume, model linear berjangkauan, penyimpangan bentuk polinomial dan panjang kurva rasional; konteks model, domain, contoh dan peringatan interpretasi di sini dibuat orisinal.
 
@@ -15325,7 +15631,11 @@ Ini bukan bab yang memperkenalkan jenis operasi baru. Kita akan **mengintegrasik
 
 **Prasyarat:** [1.1](books/basic-math/ch01-01-language.md), [1.2](books/basic-math/ch01-02-operation-laws.md), [1.3 A](books/basic-math/ch01-03-equations.md), [2.3 A–B](books/basic-math/ch02-03-exponents.md), [3.1 A](books/basic-math/ch03-01-polynomials.md), [3.1 B](books/basic-math/ch03-01b-polynomial-products.md), [3.1 C](books/basic-math/ch03-01c-special-products.md), dan [3.1 D](books/basic-math/ch03-01d-structure-evaluation.md).
 
-**Kredit dan batas:** R2 Wade Ellis dan Denny Burzynski, *Elementary Algebra*, revisi koleksi 2009/PDF 2010: tujuan §4.1 hlm. 197–198 hingga heading berikutnya, ringkasan §4.9 hlm. 249–250, suplementasi §4.10 hlm. 250–257, ujian §4.11 hlm. 257–258 dan bagian jawaban S4 hlm. 259–275 (hlm. 276 kosong dari materi ajar, Bab 5 mulai hlm. 277). Semua dibaca sampai batas heading. Gambar halaman 197, 249–250, 252–258, 272–275 diperiksa untuk notasi, termasuk rumus rasional majemuk dan bentuk berpangkat nol. Paket ini menyusun tujuan terukur, ringkasan, latihan, ujian, kunci dan remediasi **orisinal**, tidak mereproduksi kumpulan soal sumber. Kredit rincian isi §§4.2–4.8 tetap diberikan di Bab 3.1 A–D dan [register akademik](REFERENCES.md#r2).
+**Kredit dan batas:** R2 Wade Ellis dan Denny Burzynski, *Elementary Algebra*, revisi koleksi 2009/PDF 2010: tujuan §4.1 hlm. 197–198 hingga heading berikutnya, ringkasan §4.9 hlm. 249–250, suplementasi §4.10 hlm. 250–257, ujian §4.11 hlm. 257–258 dan bagian jawaban S4 hlm. 259–275 (hlm. 276 kosong dari materi ajar, Bab 5 mulai hlm. 277).
+
+Semua dibaca sampai batas heading. Gambar halaman 197, 249–250, 252–258, 272–275 diperiksa untuk notasi, termasuk rumus rasional majemuk dan bentuk berpangkat nol. Paket ini menyusun tujuan terukur, ringkasan, latihan, ujian, kunci dan remediasi **orisinal**, tidak mereproduksi kumpulan soal sumber.
+
+Kredit rincian isi §§4.2–4.8 tetap diberikan di Bab 3.1 A–D dan [register akademik](REFERENCES.md#r2).
 
 #### 1. Tujuan penguasaan terukur
 
@@ -15373,7 +15683,9 @@ Misalkan sebuah alat menghasilkan skor tak berdimensi dari tiga masukan, dengan 
 J=\frac{18U}{V(k+2)}.
 ```
 
-Jika $U=7$, $V=21$, $k=4$, maka $18U=126$, penyebut $21(6)=126$, sehingga $J=1$. Menghitung $126/21+2$ atau $126/21\cdot6$ tidak sama dengan membagi pembilang oleh **seluruh** penyebut. Untuk pilihan bebas $(U,V,k)$ real, domain menuntut $V\ne0$ dan $k\ne-2$. Kedua kondisi itu harus terpenuhi secara bersamaan. Domain bukan satu himpunan nilai untuk $J$, tetapi himpunan tiga masukan. Notasi $\mathbb R^2$ (dipakai pada latihan) berarti himpunan seluruh pasangan terurut bilangan real, dan $\mathbb R^3$ seluruh kelompok terurut tiga bilangan real. Dalam kasus indeks ini, domain ialah himpunan $\{(U,V,k)\in\mathbb R^3:V\ne0,\ k\ne-2\}$.
+Jika $U=7$, $V=21$, $k=4$, maka $18U=126$, penyebut $21(6)=126$, sehingga $J=1$. Menghitung $126/21+2$ atau $126/21\cdot6$ tidak sama dengan membagi pembilang oleh **seluruh** penyebut. Untuk pilihan bebas $(U,V,k)$ real, domain menuntut $V\ne0$ dan $k\ne-2$.
+
+Kedua kondisi itu harus terpenuhi secara bersamaan. Domain bukan satu himpunan nilai untuk $J$, tetapi himpunan tiga masukan. Notasi $\mathbb R^2$ (dipakai pada latihan) berarti himpunan seluruh pasangan terurut bilangan real, dan $\mathbb R^3$ seluruh kelompok terurut tiga bilangan real. Dalam kasus indeks ini, domain ialah himpunan $\{(U,V,k)\in\mathbb R^3:V\ne0,\ k\ne-2\}$.
 
 ##### C. Polinomial dan derajat
 
@@ -15451,7 +15763,9 @@ faktor $m-3$ boleh dicoret hanya untuk $m\ne3$. Hasil $-2m^2(m+3)$ tidak dengan 
 
 Diberikan $Z^2=14a^3$ saat $a=2$. Pertanyaan "tentukan $Z^2$" memiliki jawaban $14(2^3)=112$. Pertanyaan "tentukan $Z$" adalah pertanyaan berbeda; jika $Z$ real tanpa syarat tanda maka $Z=\pm\sqrt{112}$. Dalam soal evaluasi, perhatikan persis objek apa yang harus dicari sebelum menarik akar atau memanipulasi persamaan.
 
-**Epistemologi:** apabila sebuah jawaban cocok dengan kunci, itu merupakan bukti tambahan bahwa prosedur mungkin benar, bukan definisi kebenaran. Bukti formal mengandalkan hukum; evaluasi numerik mengandalkan substitusi sah; hasil untuk model mengandalkan asumsi dan satuan. Kunci di bawah tidak boleh digunakan untuk menutupi langkah yang tidak terdefinisi. Sumber S4 menggunakan pembahasan beragam panjang: jawaban singkat untuk perhitungan rutin, label/penjelasan untuk pengenalan, dan langkah aljabar untuk bukti. Kita memberikan alasan orisinal sesuai tingkat keterampilan.
+**Epistemologi:** apabila sebuah jawaban cocok dengan kunci, itu merupakan bukti tambahan bahwa prosedur mungkin benar, bukan definisi kebenaran. Bukti formal mengandalkan hukum; evaluasi numerik mengandalkan substitusi sah; hasil untuk model mengandalkan asumsi dan satuan.
+
+Kunci di bawah tidak boleh digunakan untuk menutupi langkah yang tidak terdefinisi. Sumber S4 menggunakan pembahasan beragam panjang: jawaban singkat untuk perhitungan rutin, label/penjelasan untuk pengenalan, dan langkah aljabar untuk bukti. Kita memberikan alasan orisinal sesuai tingkat keterampilan.
 
 
 #### 4. Latihan tambahan E4 (125 soal)
@@ -16130,7 +16444,11 @@ Ini langkah pertama faktorisasi. Kita belum harus menebak sendiri semua faktor d
 
 Prasyarat: [Bab 0.2](books/basic-math/ch00-02-arithmetic.md) untuk faktor bilangan dan perkalian, [Bab 2.3 A](books/basic-math/ch02-03-exponents.md) dan [2.3 B](books/basic-math/ch02-03b-integer-powers.md) untuk pangkat serta syarat pembagian, [Bab 3.1 A](books/basic-math/ch03-01-polynomials.md) untuk bentuk baku dan derajat polinomial, [3.1 B](books/basic-math/ch03-01b-polynomial-products.md) untuk distribusi dan [3.1 D](books/basic-math/ch03-01d-structure-evaluation.md) untuk koefisien relatif terhadap suatu kelompok faktor.
 
-**Sumber:** R2 Wade Ellis dan Denny Burzynski, *Elementary Algebra*, revisi koleksi 2009/PDF 2010, §6.2 hlm. 354–357 dan §6.3 hlm. 357–362 (hingga heading berikutnya); tujuan Bab 6 dibaca pada hlm. 353–354 sebagai orientasi. Seluruh contoh, latihan dan review dibaca; hlm. 356–358, 360–361 dan 401 diperiksa visual, termasuk pecahan, eksponen dengan indeks simbolik, dan ilustrasi pembagian suku demi suku. Bagian jawaban terkait hlm. 400–402 dibaca untuk memastikan peran istilah dan variasi jawaban rasional; audit paket E6/S6 lengkap masih menyusul. Contoh, bukti, latihan, jawaban serta pembahasan domain dalam Math-Machine merupakan komposisi orisinal. [Register akademik](REFERENCES.md#r2).
+**Sumber:** R2 Wade Ellis dan Denny Burzynski, *Elementary Algebra*, revisi koleksi 2009/PDF 2010, §6.2 hlm. 354–357 dan §6.3 hlm. 357–362 (hingga heading berikutnya); tujuan Bab 6 dibaca pada hlm. 353–354 sebagai orientasi.
+
+Seluruh contoh, latihan dan review dibaca; hlm. 356–358, 360–361 dan 401 diperiksa visual, termasuk pecahan, eksponen dengan indeks simbolik, dan ilustrasi pembagian suku demi suku. Bagian jawaban terkait hlm. 400–402 dibaca untuk memastikan peran istilah dan variasi jawaban rasional; audit paket E6/S6 lengkap masih menyusul.
+
+Contoh, bukti, latihan, jawaban serta pembahasan domain dalam Math-Machine merupakan komposisi orisinal. [Register akademik](REFERENCES.md#r2).
 
 #### 1. Dari dua faktor menuju hasil; dari hasil mencari faktor
 
@@ -16427,7 +16745,9 @@ Misalkan polinomial $P$ ditulis dalam bentuk baku sebagai jumlah berhingga suku 
 
 **Arah cukup.** Jika semua selisih pangkat nonnegatif, buat $Q$ dengan koefisien $c_j/d$ dan pangkat $p_{ji}-r_i$. Perkalian kembali secara distributif memulihkan semua suku $P$, sehingga $D$ memang faktor.
 
-**Arah perlu.** Jika $P=DQ$ untuk polinomial $Q$ baku, setiap suku $Q$ memiliki pangkat nonnegatif. Mengalikannya dengan $D$ menambah vektor pangkat tetap $(r_1,\ldots,r_k)$ dan mengalikan koefisien dengan bilangan nonnol. Dua vektor pangkat berbeda tidak menjadi sama karena ditambahkan vektor yang sama. Jadi tidak ada dua suku yang sebelumnya berbeda menjadi sejenis dan saling meniadakan setelah perkalian monomial. Setiap suku dari $P$ harus mengandung sedikitnya $r_i$ salinan peubah ke-$i$ dalam pengertian eksponen.
+**Arah perlu.** Jika $P=DQ$ untuk polinomial $Q$ baku, setiap suku $Q$ memiliki pangkat nonnegatif. Mengalikannya dengan $D$ menambah vektor pangkat tetap $(r_1,\ldots,r_k)$ dan mengalikan koefisien dengan bilangan nonnol.
+
+Dua vektor pangkat berbeda tidak menjadi sama karena ditambahkan vektor yang sama. Jadi tidak ada dua suku yang sebelumnya berbeda menjadi sejenis dan saling meniadakan setelah perkalian monomial. Setiap suku dari $P$ harus mengandung sedikitnya $r_i$ salinan peubah ke-$i$ dalam pengertian eksponen.
 
 Konsekuensinya, jika $P$ tak nol dan $D$ adalah monomial nonnol, jumlah suku tak nol **setelah dinormalisasi** dalam $P$ sama dengan jumlah suku tak nol di $Q$. Bukan berarti jumlah potongan teks sebelum penyederhanaan selalu sama.
 
@@ -17141,7 +17461,9 @@ Sebelum melangkah, pastikan Anda bisa menjawab: bila $7x^2$ dikeluarkan, dari ma
 - *Heuristik* (*heuristic*) berakar pada Yunani *heuriskein*, menemukan, melalui Latin Baru dan Jerman (H29). Artinya petunjuk untuk menemukan solusi, bukan teorema yang menjamin selalu berhasil. “Coba kelompokkan empat suku menjadi dua pasang” adalah heuristik.
 - *Koefisien*, *monomial*, *polinomial*, *faktorisasi*, *hasil bagi*, *identitas* telah dikembangkan pada Bab 1–3.2 A. Kita gunakan arti yang sama. Ungkapan “bentuk baku” berarti suku sejenis sudah digabung dan suku nol dihilangkan. 
 
-Kata terbesar dapat menyesatkan. Untuk faktor positif bilangan bulat, 6 memang lebih besar dari 3. Tetapi $6x$ dan $3x$ sebagai fungsi tidak selalu tunduk pada urutan itu: jika $x=-1$, nilainya $-6< -3$. Sifat yang kita pakai adalah *keterbagian*, bukan nilai setelah substitusi. Untuk polinomial tak nol berkoefisien bulat, GCF **monomial** kanonis dipilih dengan koefisien bulat positif. Setiap monomial bulat yang membagi semua suku juga membagi GCF tersebut. Ini tujuan lebih tepat daripada “faktornya kelihatan besar”.
+Kata terbesar dapat menyesatkan. Untuk faktor positif bilangan bulat, 6 memang lebih besar dari 3. Tetapi $6x$ dan $3x$ sebagai fungsi tidak selalu tunduk pada urutan itu: jika $x=-1$, nilainya $-6< -3$. Sifat yang kita pakai adalah *keterbagian*, bukan nilai setelah substitusi.
+
+Untuk polinomial tak nol berkoefisien bulat, GCF **monomial** kanonis dipilih dengan koefisien bulat positif. Setiap monomial bulat yang membagi semua suku juga membagi GCF tersebut. Ini tujuan lebih tepat daripada “faktornya kelihatan besar”.
 
 Perhatikan bahwa di polinomial berkoefisien real, angka nonnol berapa pun dapat keluar sebagai pengali karena sisanya masih real. Maka tidak ada koefisien real positif terbesar menurut urutan biasa. Kita sengaja menggunakan konvensi bulat bila semua koefisien bulat; untuk rasional bisa memakai metode penyebut bersama pada §4. Pangkat peubah yang boleh keluar ditentukan tetap dengan syarat bahwa sisa adalah polinomial.
 
@@ -17196,11 +17518,17 @@ Karena $g$ membagi setiap $c_i$ dan $m_j\le e_{ij}$, bentuk
 Q_i=(c_i/g)x_1^{e_{i1}-m_1}\cdots x_k^{e_{ik}-m_k}
 ```
 
-adalah monomial dengan koefisien bulat. Dengan perkalian, $DQ_i=t_i$. Distributivitas memberi $D\sum_i Q_i=\sum_i t_i=P$. Itu membuktikan $D$ benar-benar membagi semua suku. Sekarang anggap $E=d x_1^{n_1}\cdots x_k^{n_k}$ dengan $d\ne0$ bulat adalah faktor monomial lain yang membagi semua suku. Dari kriteria faktor monomial pada 3.2 A, $|d|$ membagi semua $|c_i|$, sehingga membagi $g$ menurut sifat FPB; $n_j\le e_{ij}$ untuk semua $i$, sehingga $n_j\le m_j$. Karenanya $E$ membagi $D$. Ini membuktikan “terbesar” dalam arti keterbagian. Sisa mempunyai FPB koefisien 1 dan minimum pangkat 0 pada setiap peubah: sebab setiap pangkat minimum dicapai setidaknya satu suku, dan pembagian dengan seluruh FPB menghilangkan pembagi numerik bersama selain 1 (dan −1).
+adalah monomial dengan koefisien bulat. Dengan perkalian, $DQ_i=t_i$. Distributivitas memberi $D\sum_i Q_i=\sum_i t_i=P$. Itu membuktikan $D$ benar-benar membagi semua suku. Sekarang anggap $E=d x_1^{n_1}\cdots x_k^{n_k}$ dengan $d\ne0$ bulat adalah faktor monomial lain yang membagi semua suku.
+
+Dari kriteria faktor monomial pada 3.2 A, $|d|$ membagi semua $|c_i|$, sehingga membagi $g$ menurut sifat FPB; $n_j\le e_{ij}$ untuk semua $i$, sehingga $n_j\le m_j$. Karenanya $E$ membagi $D$. Ini membuktikan “terbesar” dalam arti keterbagian.
+
+Sisa mempunyai FPB koefisien 1 dan minimum pangkat 0 pada setiap peubah: sebab setiap pangkat minimum dicapai setidaknya satu suku, dan pembagian dengan seluruh FPB menghilangkan pembagi numerik bersama selain 1 (dan −1).
 
 **Pangkat hilang adalah nol, bukan tidak diketahui.** Pada $14p^4q^2+21p^2+35q^3$ pangkat $p$ pada suku terakhir adalah 0 secara formal; pangkat $q$ pada suku kedua juga 0. Faktor monomial bersama hanya $7$; hasilnya $7(2p^4q^2+3p^2+5q^3)$. Memilih $7pq$ salah, meskipun $p$ dan $q$ muncul di beberapa suku.
 
-**Bentuk baku lebih dulu.** $8x^3-2x^3+12x^2=6x^3+12x^2=6x^2(x+2)$. Jika kita hanya melihat tiga suku yang tertulis, GCF-nya $2x^2$. Itu adalah faktor yang benar pada daftar awal, tetapi belum mencapai GCF suku-suku bentuk baku. Contoh ekstrem $9z^4+3z^4=12z^4$: bentuk baku adalah satu suku, dan seluruh $12z^4$ dapat dikalikan 1. Bila seluruh suku hilang, misalnya $2y-2y=0$, setiap monomial nonnol membagi nol di kelas ini, termasuk pangkat yang tak terbatas; tidak ada satu GCF monomial nonnol terbesar yang bisa dibaca seperti biasa. Laporkan polinomial nol sebagai kasus khusus.
+**Bentuk baku lebih dulu.** $8x^3-2x^3+12x^2=6x^3+12x^2=6x^2(x+2)$. Jika kita hanya melihat tiga suku yang tertulis, GCF-nya $2x^2$. Itu adalah faktor yang benar pada daftar awal, tetapi belum mencapai GCF suku-suku bentuk baku.
+
+Contoh ekstrem $9z^4+3z^4=12z^4$: bentuk baku adalah satu suku, dan seluruh $12z^4$ dapat dikalikan 1. Bila seluruh suku hilang, misalnya $2y-2y=0$, setiap monomial nonnol membagi nol di kelas ini, termasuk pangkat yang tak terbatas; tidak ada satu GCF monomial nonnol terbesar yang bisa dibaca seperti biasa. Laporkan polinomial nol sebagai kasus khusus.
 
 #### 4. Tanda, rasional, dan batas faktorisasi monomial
 
@@ -17237,13 +17565,17 @@ Ambil $L=36$: hasil koefisien $21,70$ mempunyai FPB 7. Pangkat terendah 2, sehin
 =\frac{7}{36}x^2(3x^2+10).
 ```
 
-Mengapa pemilihan $L$ tidak mengubah hasil ini? Untuk dua penyebut bersama $L_1,L_2$, ambil KPK $M$ keduanya. Mengalikan semua bilangan bulat dari $L_i$ dengan $M/L_i$ mengalikan FPB dengan konstanta positif itu. Membagi FPB baru dengan $M$ mengembalikan nilai $h_i/L_i$ pada kedua kasus. Jadi konvensi koefisien rasional ini konsisten. Artinya, sisa koefisien bulat saling tidak mempunyai pembagi bersama lebih besar dari 1. Bukan klaim bahwa ia adalah koefisien terbesar dari seluruh bilangan rasional.
+Mengapa pemilihan $L$ tidak mengubah hasil ini? Untuk dua penyebut bersama $L_1,L_2$, ambil KPK $M$ keduanya. Mengalikan semua bilangan bulat dari $L_i$ dengan $M/L_i$ mengalikan FPB dengan konstanta positif itu.
+
+Membagi FPB baru dengan $M$ mengembalikan nilai $h_i/L_i$ pada kedua kasus. Jadi konvensi koefisien rasional ini konsisten. Artinya, sisa koefisien bulat saling tidak mempunyai pembagi bersama lebih besar dari 1. Bukan klaim bahwa ia adalah koefisien terbesar dari seluruh bilangan rasional.
 
 ##### Faktor monomial vs hasil bagi yang hanya ada sebagian domain
 
 Identitas $18t^3-12t^2=6t^2(3t-2)$ berlaku pada semua $t\in\mathbb R$, termasuk $t=0$. Namun hasil bagi numerik langsung $(18t^3-12t^2)/(6t^2)$ hanya terdefinisi bila $t\ne0$. Faktorisasi formal tidak dilarang oleh hal tersebut.
 
-Bagaimana jika kita meminta faktor $6t^3$? Pada $t\ne0$ hasil baginya $3-2/t$, tetapi bukan polinomial. Jadi $6t^3$ **bukan** faktor polinomial dari bentuk itu. Di R2 latihan review 6.150 hlm. 367, faktor yang disebut memiliki pangkat $a^3$ padahal salah satu suku memuat $a^2$. Secara visual sumber memang menyatakan itu sebagai faktor; dalam konteks polinomial klaim itu tidak valid. Hasil bagi rasional mempunyai pembatasan $a\ne0$; jangan menciptakan jawaban polinomial. Kekeliruan jenis ini menjadi latihan membedakan klaim yang perlu dibuktikan dari kalimat perintah.
+Bagaimana jika kita meminta faktor $6t^3$? Pada $t\ne0$ hasil baginya $3-2/t$, tetapi bukan polinomial. Jadi $6t^3$ **bukan** faktor polinomial dari bentuk itu. Di R2 latihan review 6.150 hlm. 367, faktor yang disebut memiliki pangkat $a^3$ padahal salah satu suku memuat $a^2$.
+
+Secara visual sumber memang menyatakan itu sebagai faktor; dalam konteks polinomial klaim itu tidak valid. Hasil bagi rasional mempunyai pembatasan $a\ne0$; jangan menciptakan jawaban polinomial. Kekeliruan jenis ini menjadi latihan membedakan klaim yang perlu dibuktikan dari kalimat perintah.
 
 Mengeluarkan GCF bukan selalu menyelesaikan faktorisasi. Misalnya $15w^3-15w=15w(w^2-1)$. Sisa tidak memiliki faktor monomial bersama, tetapi sebagai produk $(w-1)(w+1)$ masih dapat diurai. Arah pembelajaran berikutnya akan membahas produk khusus. Kitab ini tidak menggunakan “tidak menemukan monomial bersama” untuk menyimpulkan bahwa tidak ada faktor lain.
 
@@ -17339,7 +17671,9 @@ Tidak ada sisa yang identik setelah normalisasi monomial. Faktor konstan lain ti
 
 #### 7. Heuristik, batas metode, dan review lintas materi
 
-Sumber R2 memberikan tanda untuk mencoba pengelompokan: tidak ada faktor semua suku (selain unit), atau jumlah suku genap. Bedakan *petunjuk* dengan kondisi perlu dan cukup. Banyaknya suku genap tidak menjamin pola berulang setelah pengelompokan, seperti tabel tadi. Banyaknya suku ganjil pun tidak melarang faktorisasi: $x^2+2xy+y^2$ dapat ditulis $x^2+xy+xy+y^2=x(x+y)+y(x+y)=(x+y)^2$. Ini memakai pemisahan suku tengah terlebih dahulu, bukan memilih pasangan dari tiga suku asli.
+Sumber R2 memberikan tanda untuk mencoba pengelompokan: tidak ada faktor semua suku (selain unit), atau jumlah suku genap. Bedakan *petunjuk* dengan kondisi perlu dan cukup. Banyaknya suku genap tidak menjamin pola berulang setelah pengelompokan, seperti tabel tadi.
+
+Banyaknya suku ganjil pun tidak melarang faktorisasi: $x^2+2xy+y^2$ dapat ditulis $x^2+xy+xy+y^2=x(x+y)+y(x+y)=(x+y)^2$. Ini memakai pemisahan suku tengah terlebih dahulu, bukan memilih pasangan dari tiga suku asli.
 
 Tidak adanya faktor bersama global juga bukan syarat mutlak. Untuk $30z^2a+18za-20z^2b-12zb$,
 
@@ -17370,7 +17704,9 @@ Solusi interval $[-4,\infty)$; titik −4 termasuk. Notasi ilmiah juga bergantun
 
 #### 8. Latihan bertingkat
 
-Jangan membaca pembahasan sebelum mencoba. Nomor 1–38 melatih faktor monomial bersama; 39–50 kelompok berulang; 51–85 pengelompokan dengan pemasangan yang berubah-ubah, termasuk kegagalan metode; 86–97 latihan konsep dan variasi lanjut; 98–105 review kumulatif. Kerjakan 1–20 dulu, kemudian pilih beberapa dari setiap kelompok. Bila sebuah soal meminta faktor monomial terbesar, tidak perlu menguraikan sisa menjadi produk khusus; bila meminta pengelompokan, periksa sisa dua pasangan.
+Jangan membaca pembahasan sebelum mencoba. Nomor 1–38 melatih faktor monomial bersama; 39–50 kelompok berulang; 51–85 pengelompokan dengan pemasangan yang berubah-ubah, termasuk kegagalan metode; 86–97 latihan konsep dan variasi lanjut; 98–105 review kumulatif.
+
+Kerjakan 1–20 dulu, kemudian pilih beberapa dari setiap kelompok. Bila sebuah soal meminta faktor monomial terbesar, tidak perlu menguraikan sisa menjadi produk khusus; bila meminta pengelompokan, periksa sisa dua pasangan.
 
 1. Keluarkan faktor monomial bersama terbesar: $18 x + 30 y$.
 2. Keluarkan faktor monomial bersama terbesar: $35 x - 14$.
@@ -17644,7 +17980,11 @@ Kerjakan tanpa membuka pembahasan: 1–6 faktor monomial, 7–8 kelompok berulan
 - Pada pengelompokan empat suku, uji pemasangan, faktorkan setiap pasangan, samakan sisa, lalu verifikasi ekspansi. Jika GCF global ada, keluarkan terlebih dahulu. Kegagalan tiga pemasangan bukan bukti ketakterfaktoran.
 - Hasil bagi rasional terbatas domain tidak otomatis merupakan faktor polinomial. Model, contoh, definisi, konvensi, heuristik, bukti dan uji substitusi mempunyai peran berbeda.
 
-**Jejak sumber.** R2 §6.4: pengantar dan distribusi balik, faktor terbesar, pilihan tanda, kelompok berulang, seluruh keluarga latihan dan tiga review (termasuk koreksi klaim faktor yang tidak polinomial). R2 §6.5: dua pasang, pemilihan tanda/urutan, pemasangan alternatif, polinomial dengan dan tanpa GCF global, kegagalan metode, pangkat tinggi dan multipeubah, serta kelima jenis review. Semua cakupan ini diperiksa terhadap teks penuh kedua seksi. R2 §6.1 dan S6 tetap terbuka menunggu kelengkapan paket E6. Pendalaman konvensi rasional/real, bukti maksimalitas, kasus nol, pengelompokan jumlah suku ganjil, uji tiga pemasangan dan batas kesimpulan disusun sendiri. Seluruh soal orisinal; 429 cek eksak simbolik melalui aritmetika koefisien/eksponen dan ekspansi SymPy, 1.035 substitusi eksak untuk cek produk antara, 40 pemeriksaan formula narasi dan jawaban manual; soal konsep/domain diteliti terpisah.
+**Jejak sumber.** R2 §6.4: pengantar dan distribusi balik, faktor terbesar, pilihan tanda, kelompok berulang, seluruh keluarga latihan dan tiga review (termasuk koreksi klaim faktor yang tidak polinomial). R2 §6.5: dua pasang, pemilihan tanda/urutan, pemasangan alternatif, polinomial dengan dan tanpa GCF global, kegagalan metode, pangkat tinggi dan multipeubah, serta kelima jenis review.
+
+Semua cakupan ini diperiksa terhadap teks penuh kedua seksi. R2 §6.1 dan S6 tetap terbuka menunggu kelengkapan paket E6. Pendalaman konvensi rasional/real, bukti maksimalitas, kasus nol, pengelompokan jumlah suku ganjil, uji tiga pemasangan dan batas kesimpulan disusun sendiri.
+
+Seluruh soal orisinal; 429 cek eksak simbolik melalui aritmetika koefisien/eksponen dan ekspansi SymPy, 1.035 substitusi eksak untuk cek produk antara, 40 pemeriksaan formula narasi dan jawaban manual; soal konsep/domain diteliti terpisah.
 
 Berikutnya: Bab 3.2 C membaca R2 §6.6 secara utuh (selisih dua kuadrat, aturan faktor, trinomial kuadrat sempurna, dan batas domain koefisien), lalu §§6.7–6.8 dan E6. Bab ini belum mengklaim bahwa seluruh teknik faktorisasi selesai.
 
@@ -17664,7 +18004,9 @@ Pada Bab 3.1 C kita mempelajari tiga produk yang mempunyai bentuk istimewa:
 \end{aligned}
 ```
 
-Ketiganya merupakan identitas. Bukan tiga persamaan dengan syarat seperti “sah hanya jika $A$ positif”. Huruf $A$ dan $B$ dapat mewakili bilangan real atau ekspresi polinomial. Perkalian polinomial komutatif; itulah yang memungkinkan $AB=BA$. Sifat komutatif diperlukan pada penyederhanaan suku tengah. Jika nanti kita mempelajari objek seperti matriks yang tidak selalu komutatif, rumus yang menggunakan $2AB$ tidak boleh dipindahkan secara otomatis tanpa memeriksa syarat tersebut.
+Ketiganya merupakan identitas. Bukan tiga persamaan dengan syarat seperti “sah hanya jika $A$ positif”. Huruf $A$ dan $B$ dapat mewakili bilangan real atau ekspresi polinomial. Perkalian polinomial komutatif; itulah yang memungkinkan $AB=BA$.
+
+Sifat komutatif diperlukan pada penyederhanaan suku tengah. Jika nanti kita mempelajari objek seperti matriks yang tidak selalu komutatif, rumus yang menggunakan $2AB$ tidak boleh dipindahkan secara otomatis tanpa memeriksa syarat tersebut.
 
 Sekarang kita memulai dari ruas kanan. Bayangkan Anda menemukan $25x^2-81y^2$ dalam sebuah perhitungan panjang. Apakah Anda tahu bahwa itu dapat menjadi satu produk sebelum mengerjakan hal lain?
 
@@ -17715,7 +18057,9 @@ Maka:
 | $\frac{49}{81}m^4$ | Ya dalam rasional, tidak dalam bulat | $(\frac79 m^2)^2$ |
 | $0$ | kasus khusus | $0^2=0$ |
 
-Pada kasus rasional positif pilih pecahan bentuk paling sederhana $c=r/s$ dengan $r,s$ positif koprima (FPB 1). Ia merupakan kuadrat rasional jika dan hanya jika $r,s$ sama-sama kuadrat bulat. Mengapa? Jika $d=u/v$ merupakan pecahan paling sederhana, maka $d^2=u^2/v^2$ sudah paling sederhana juga: faktor prima pembilang dan penyebut tetap tidak beririsan. Keunikan bentuk sederhana memaksa $r=u^2$ dan $s=v^2$. Sebaliknya, bila $r=u^2$, $s=v^2$, jelas $c=(u/v)^2$. Untuk real positif, eksistensi akar positif telah digunakan di Bab 2.3 D; koefisien seperti $\sqrt2$ diperbolehkan jika kelasnya real.
+Pada kasus rasional positif pilih pecahan bentuk paling sederhana $c=r/s$ dengan $r,s$ positif koprima (FPB 1). Ia merupakan kuadrat rasional jika dan hanya jika $r,s$ sama-sama kuadrat bulat. Mengapa? Jika $d=u/v$ merupakan pecahan paling sederhana, maka $d^2=u^2/v^2$ sudah paling sederhana juga: faktor prima pembilang dan penyebut tetap tidak beririsan.
+
+Keunikan bentuk sederhana memaksa $r=u^2$ dan $s=v^2$. Sebaliknya, bila $r=u^2$, $s=v^2$, jelas $c=(u/v)^2$. Untuk real positif, eksistensi akar positif telah digunakan di Bab 2.3 D; koefisien seperti $\sqrt2$ diperbolehkan jika kelasnya real.
 
 Waspadai perbedaan antara akar utama yang merupakan fungsi nilai dan basis formal untuk suatu kuadrat. Secara nilai $\sqrt{x^2}=|x|$, bukan $x$ untuk semua real. Tetapi memilih $x$ sebagai monomial yang jika dikuadratkan menjadi $x^2$ benar. Demikian pula $-x$. Kita tidak sedang menyelesaikan persamaan akar utama; kita memilih basis identitas kuadrat.
 
@@ -17750,7 +18094,9 @@ Perhatikan tanda hasil bila urutan tertukar: $81-25t^4=(9+5t^2)(9-5t^2)$. Jika A
 
 Bentuk dengan banyak peubah tidak mengubah prosedur: $144a^4b^6c^2-25p^8q^4=(12a^2b^3c+5p^4q^2)(12a^2b^3c-5p^4q^2)$. Kita mengurangi pangkat setiap peubah menjadi setengahnya, bukan hanya pangkat terbesar secara keseluruhan.
 
-Jangan menyamakan pengenalan pola dengan pemaksaan. $x^3-9$ mempunyai tanda minus, tetapi $x^3$ bukan kuadrat monomial polinomial. $x^{3/2}$ sebagai fungsi mungkin bermakna pada domain tertentu, namun bukan monomial polinomial yang sedang digunakan. Jika diminta faktorisasi dalam polinomial, jangan mengganti jenis objek untuk memaksakan identitas. Contoh $2x^2-3$ tidak memiliki basis monomial rasional untuk keduanya, tetapi dalam real dapat ditulis $(\sqrt2 x+\sqrt3)(\sqrt2 x-\sqrt3)$. Sebutkan kelas koefisien, sebab jawabannya memang berbeda.
+Jangan menyamakan pengenalan pola dengan pemaksaan. $x^3-9$ mempunyai tanda minus, tetapi $x^3$ bukan kuadrat monomial polinomial. $x^{3/2}$ sebagai fungsi mungkin bermakna pada domain tertentu, namun bukan monomial polinomial yang sedang digunakan.
+
+Jika diminta faktorisasi dalam polinomial, jangan mengganti jenis objek untuk memaksakan identitas. Contoh $2x^2-3$ tidak memiliki basis monomial rasional untuk keduanya, tetapi dalam real dapat ditulis $(\sqrt2 x+\sqrt3)(\sqrt2 x-\sqrt3)$. Sebutkan kelas koefisien, sebab jawabannya memang berbeda.
 
 #### 5. Aturan pertama: keluarkan faktor monomial bersama
 
@@ -17809,7 +18155,9 @@ p^16 - q^8
         └── p^2 - q (pangkat q ganjil)
 ```
 
-Proses rekursif berarti memeriksa bagian baru dengan cara yang sama. Untuk pasangan monomial berbeda, tak nol dan nonkonstan, setiap pembagian menjadi dua faktor nonkonstan yang sah menurunkan derajat masing-masing dibandingkan produk; ini mengikuti sifat derajat hasil kali polinomial tak nol (Bab 3.1 B). Derajat bilangan bulat tak negatif tidak dapat terus menurun tanpa akhir. Ekstraksi faktor konstan dikerjakan sekali memakai GCF positif yang menormalkan koefisien. Karena itu prosedur ini tidak harus berulang selamanya.
+Proses rekursif berarti memeriksa bagian baru dengan cara yang sama. Untuk pasangan monomial berbeda, tak nol dan nonkonstan, setiap pembagian menjadi dua faktor nonkonstan yang sah menurunkan derajat masing-masing dibandingkan produk; ini mengikuti sifat derajat hasil kali polinomial tak nol (Bab 3.1 B).
+
+Derajat bilangan bulat tak negatif tidak dapat terus menurun tanpa akhir. Ekstraksi faktor konstan dikerjakan sekali memakai GCF positif yang menormalkan koefisien. Karena itu prosedur ini tidak harus berulang selamanya.
 
 Contoh lain dengan dua pangkat tinggi: $u^{12}-v^{12}$ menjadi
 
@@ -17821,7 +18169,13 @@ Kunci sumber §6.6 untuk soal 6.239 (hlm. 405) mencetak peubah pertama dua kali 
 
 #### 7. Jumlah dua kuadrat: batas yang perlu dibuktikan
 
-R2 hlm. 370 memberikan peringatan tentang jumlah dua kuadrat dalam real. Kita harus mempersempitnya agar benar secara matematis: **untuk dua peubah real bebas** $A,B$, polinomial $A^2+B^2$ tidak dapat diuraikan sebagai dua faktor linear real nonkonstan. Sebab ia hanya bernilai nol ketika $A=B=0$. Tetapi setiap polinomial linear tak konstan $rA+sB+t$ bernilai nol pada suatu garis: jika $s\ne0$, pilih sembarang $A$ dan ambil $B=-(rA+t)/s$; jika $s=0$, $r\ne0$ dan pilih $A=-t/r$ dengan $B$ bebas. Garis mempunyai titik selain asal. Produk yang mempunyai faktor linear demikian akan nol di titik selain asal, suatu kontradiksi. Dengan sifat derajat produk, jika polinomial derajat dua ini diuraikan menjadi dua faktor berderajat positif, masing-masing harus berderajat satu. Karena itu ia tak teruraikan dalam dua peubah bebas dengan koefisien real, mengabaikan pengali real nonnol.
+R2 hlm. 370 memberikan peringatan tentang jumlah dua kuadrat dalam real. Kita harus mempersempitnya agar benar secara matematis: **untuk dua peubah real bebas** $A,B$, polinomial $A^2+B^2$ tidak dapat diuraikan sebagai dua faktor linear real nonkonstan.
+
+Sebab ia hanya bernilai nol ketika $A=B=0$. Tetapi setiap polinomial linear tak konstan $rA+sB+t$ bernilai nol pada suatu garis: jika $s\ne0$, pilih sembarang $A$ dan ambil $B=-(rA+t)/s$; jika $s=0$, $r\ne0$ dan pilih $A=-t/r$ dengan $B$ bebas.
+
+Garis mempunyai titik selain asal. Produk yang mempunyai faktor linear demikian akan nol di titik selain asal, suatu kontradiksi. Dengan sifat derajat produk, jika polinomial derajat dua ini diuraikan menjadi dua faktor berderajat positif, masing-masing harus berderajat satu.
+
+Karena itu ia tak teruraikan dalam dua peubah bebas dengan koefisien real, mengabaikan pengali real nonnol.
 
 Demikian pula, $t^2+9$ tidak mempunyai faktor linear real karena nilainya positif untuk seluruh real $t$. Derajat dua memberi bukti bahwa tidak ada produk dua faktor nonkonstan real. Ini merupakan bukti, bukan hanya tidak menemukan pasangan.
 
@@ -17863,7 +18217,11 @@ Gunakan distribusi untuk kuadrat sebuah binomial:
 
 Jika tanda tengah negatif, $(A-B)^2=A^2-2AB+B^2$. Ujungnya adalah kuadrat; tengahnya harus **persis** dua kali produk basis ujung, dengan tanda yang sesuai. Dua kuadrat di ujung dan koefisien tengah genap saja tidak cukup.
 
-Kita mencari basis monomial $A,B$. Dalam trinomial tiga suku baku, bila pola benar dan monomial basis mempunyai vektor pangkat berbeda, monomial tengah mempunyai vektor pangkat rata-rata kedua vektor ujung. Secara formal pangkat tengah adalah $\alpha+\beta$ bila pangkat ujung $2\alpha$ dan $2\beta$. Ini menjelaskan mengapa sekadar memeriksa koefisien tengah salah. Untuk bentuk tiga suku dengan urutan yang tidak sesuai, cari dua suku yang kuadrat monomial dan periksa suku ketiga; jangan menganggap posisi cetak selalu menjamin peran. Kita tidak mengklaim prosedur ini mencari semua kuadrat polinomial dengan basis lebih dari dua monomial.
+Kita mencari basis monomial $A,B$. Dalam trinomial tiga suku baku, bila pola benar dan monomial basis mempunyai vektor pangkat berbeda, monomial tengah mempunyai vektor pangkat rata-rata kedua vektor ujung. Secara formal pangkat tengah adalah $\alpha+\beta$ bila pangkat ujung $2\alpha$ dan $2\beta$.
+
+Ini menjelaskan mengapa sekadar memeriksa koefisien tengah salah. Untuk bentuk tiga suku dengan urutan yang tidak sesuai, cari dua suku yang kuadrat monomial dan periksa suku ketiga; jangan menganggap posisi cetak selalu menjamin peran.
+
+Kita tidak mengklaim prosedur ini mencari semua kuadrat polinomial dengan basis lebih dari dua monomial.
 
 **Contoh.** Faktorkan $49x^4+112x^2y^3+64y^6$:
 
@@ -17914,11 +18272,15 @@ Review R2 mengaitkan faktorisasi khusus dengan materi GCF dan pengelompokan. Cob
 
 Prinsip dasar selalu sama: kita mencari struktur yang memungkinkan distribusi dibalik, kemudian memverifikasi dengan distribusi maju.
 
-**Prosedur mental untuk soal campuran.** Tuliskan bentuk baku, identifikasi kelas koefisien, cari GCF, cek jumlah dan tanda suku. Bila dua suku bertanda berlawanan masing-masing kuadrat, gunakan konjugat. Bila tiga suku, cek kedua basis dan tengah persis. Bila empat suku, pertimbangkan pengelompokan. Periksa setiap faktor baru. Bila pola gagal, katakan metode yang gagal. Yang membuktikan hasil adalah perkalian balik, bukan urutan tersebut yang dipakai sebagai teorema lengkap.
+**Prosedur mental untuk soal campuran.** Tuliskan bentuk baku, identifikasi kelas koefisien, cari GCF, cek jumlah dan tanda suku. Bila dua suku bertanda berlawanan masing-masing kuadrat, gunakan konjugat. Bila tiga suku, cek kedua basis dan tengah persis.
+
+Bila empat suku, pertimbangkan pengelompokan. Periksa setiap faktor baru. Bila pola gagal, katakan metode yang gagal. Yang membuktikan hasil adalah perkalian balik, bukan urutan tersebut yang dipakai sebagai teorema lengkap.
 
 #### 10. Latihan bertingkat
 
-Gunakan koefisien bulat atau rasional sesuai soal, kecuali bila real disebut eksplisit. Kerjakan dengan menulis GCF, basis kuadrat, tanda, dan hasil ekspansi balik. Soal 1–52 melatih selisih dua kuadrat, termasuk GCF, pangkat tinggi dan selisih terbalik. Soal 53–90 melatih kuadrat sempurna, termasuk GCF bertanda dan banyak peubah. Soal 91–102 menuntut pemeriksaan noncontoh. Soal 103–118 menggabungkan definisi, pembuktian, batas kelas dan dua review. Kelompok terakhir jangan dilewati hanya karena bukan perhitungan panjang.
+Gunakan koefisien bulat atau rasional sesuai soal, kecuali bila real disebut eksplisit. Kerjakan dengan menulis GCF, basis kuadrat, tanda, dan hasil ekspansi balik. Soal 1–52 melatih selisih dua kuadrat, termasuk GCF, pangkat tinggi dan selisih terbalik.
+
+Soal 53–90 melatih kuadrat sempurna, termasuk GCF bertanda dan banyak peubah. Soal 91–102 menuntut pemeriksaan noncontoh. Soal 103–118 menggabungkan definisi, pembuktian, batas kelas dan dua review. Kelompok terakhir jangan dilewati hanya karena bukan perhitungan panjang.
 
 1. Faktorkan dengan mengeluarkan GCF dan selisih kuadrat berulang bila dapat: $x^{2} - 49$.
 2. Faktorkan dengan mengeluarkan GCF dan selisih kuadrat berulang bila dapat: $81 - y^{2}$.
@@ -18227,7 +18589,11 @@ Tanpa melihat kunci, selesaikan 24 soal. Nomor 1–7 menguji selisih kuadrat, 8�
 - Jumlah dua kuadrat tak teruraikan untuk dua peubah real bebas, tetapi substitusi polinomial tidak mewariskan klaim itu secara umum. GCF dan identitas lain tetap dapat memecah jumlah kuadrat.
 - Semua bentuk telah diperiksa dengan ekspansi; contoh gagal melalui satu metode bukan bukti gagal seluruhnya.
 
-**Jejak cakupan.** R2 §6.6.1–6.6.2: pengantar, definisi kuadrat, selisih, konjugat, batas klaim jumlah; §6.6.3–6.6.7: basis monomial, tinggi/multipeubah, GCF, tanda terbalik, selisih berulang dan aturan faktorisasi; §6.6.8–6.6.10: identitas kuadrat binomial, uji tengah tanpa menebak, bentuk positif/negatif, tinggi/multipeubah, tidak cocok dan GCF; §6.6.11–6.6.12: seluruh keluarga latihan dan dua review. Kunci sumber 6.239 diperiksa visual karena pengulangan peubah pada faktor jumlah. Pendalaman kelas koefisien, bukti syarat perlu/cukup basis monomial, tanda akar utama, alasan berhenti, bukti ketakteruraian untuk peubah bebas dan contoh pembantah jumlah kuadrat adalah karya orisinal. Seluruh soal orisinal: 118 latihan dan 24 evaluasi dengan 142 pembahasan terpisah; 601 pemeriksaan eksak simbolik (aritmetika koefisien Fraction dan vektor eksponen, perkalian formal, uji noncontoh, verifikasi ekspansi SymPy), 1.758 substitusi eksak pada produk antara, 45 pemeriksaan rumus narasi dan pembahasan manual. Bukti dan jawaban konseptual/domain ditinjau terpisah.
+**Jejak cakupan.** R2 §6.6.1–6.6.2: pengantar, definisi kuadrat, selisih, konjugat, batas klaim jumlah; §6.6.3–6.6.7: basis monomial, tinggi/multipeubah, GCF, tanda terbalik, selisih berulang dan aturan faktorisasi; §6.6.8–6.6.10: identitas kuadrat binomial, uji tengah tanpa menebak, bentuk positif/negatif, tinggi/multipeubah, tidak cocok dan GCF; §6.6.11–6.6.12: seluruh keluarga latihan dan dua review.
+
+Kunci sumber 6.239 diperiksa visual karena pengulangan peubah pada faktor jumlah. Pendalaman kelas koefisien, bukti syarat perlu/cukup basis monomial, tanda akar utama, alasan berhenti, bukti ketakteruraian untuk peubah bebas dan contoh pembantah jumlah kuadrat adalah karya orisinal.
+
+Seluruh soal orisinal: 118 latihan dan 24 evaluasi dengan 142 pembahasan terpisah; 601 pemeriksaan eksak simbolik (aritmetika koefisien Fraction dan vektor eksponen, perkalian formal, uji noncontoh, verifikasi ekspansi SymPy), 1.758 substitusi eksak pada produk antara, 45 pemeriksaan rumus narasi dan pembahasan manual. Bukti dan jawaban konseptual/domain ditinjau terpisah.
 
 Berikutnya: Bab 3.2 D menuntaskan R2 §6.7 mulai hlm. 378 (trinomial koefisien utama satu, memilih pasangan jumlah/produk, GCF, tanda, multipeubah dan noncontoh). Lalu §6.8 serta E6. R2 §6.1 dan S6 belum ditutup sebelum keseluruhan paket benar-benar selesai.
 
@@ -18259,7 +18625,9 @@ x^2+13x+36=(x+4)(x+9).
 
 Kita **tidak** harus menggunakan angka 6 hanya karena $36=6^2$. Kita harus memenuhi dua syarat sekaligus. Keduanya diturunkan dari perkalian, bukan dari hubungan yang kebetulan berlaku pada contoh tertentu.
 
-**Tujuan:** mengenali koefisien utama satu; menurunkan syarat pasangan jumlah/produk; mencari pasangan secara terbatas dan sistematis; menangani semua kombinasi tanda dan nilai nol; mengeluarkan GCF, termasuk yang negatif dan sejenis; menerapkannya pada banyak peubah, pangkat lebih tinggi, atau ekspresi pengganti; serta jujur melaporkan batas faktorisasi integer dan rasional. Kita juga akan menghubungkan ke review model nonmonik yang memerlukan pengelompokan, tanpa mendahului seluruh teori bagian berikutnya.
+**Tujuan:** mengenali koefisien utama satu; menurunkan syarat pasangan jumlah/produk; mencari pasangan secara terbatas dan sistematis; menangani semua kombinasi tanda dan nilai nol; mengeluarkan GCF, termasuk yang negatif dan sejenis; menerapkannya pada banyak peubah, pangkat lebih tinggi, atau ekspresi pengganti; serta jujur melaporkan batas faktorisasi integer dan rasional.
+
+Kita juga akan menghubungkan ke review model nonmonik yang memerlukan pengelompokan, tanpa mendahului seluruh teori bagian berikutnya.
 
 #### 2. Bahasa: monik, koefisien utama, dan enumerasi
 
@@ -18332,7 +18700,9 @@ Contoh $t^2+17t+60$: cukup periksa pembagi positif sampai 7; $1,2,3,4,5,6$ memba
 
 $(t+5)(t+12)$ benar. Daftar faktor berdasarkan bilangan prima juga dapat digunakan, tetapi batas akar memudahkan memastikan seluruh pasangan tercatat sekali. Untuk contoh dengan $c=1$ hanya $d=1$, sehingga pasangan $(1,1)$ atau $(-1,-1)$ tergantung tanda. Bila $N$ prima, pasangan nilai mutlak satu-satunya $(1,N)$.
 
-Bila pasangan cocok, ia tunggal sebagai pasangan tak berurutan. Untuk membuktikannya dari teorema, asumsikan $(r,s)$ dan $(u,v)$ memenuhi jumlah/produk yang sama. Kedua faktor menghasilkan polinomial identik. Substitusikan $X=-r$ sehingga sisi pertama nol dan sisi kedua $(-r+u)(-r+v)=0$. Hukum hasil kali nol pada real/rasional memberi $u=r$ atau $v=r$. Dari jumlah yang sama elemen lain harus $s$. Ini bukti tanpa menciptakan semua kandidat; pada kasus ulang $r=s$ kedua elemen sama.
+Bila pasangan cocok, ia tunggal sebagai pasangan tak berurutan. Untuk membuktikannya dari teorema, asumsikan $(r,s)$ dan $(u,v)$ memenuhi jumlah/produk yang sama. Kedua faktor menghasilkan polinomial identik. Substitusikan $X=-r$ sehingga sisi pertama nol dan sisi kedua $(-r+u)(-r+v)=0$.
+
+Hukum hasil kali nol pada real/rasional memberi $u=r$ atau $v=r$. Dari jumlah yang sama elemen lain harus $s$. Ini bukti tanpa menciptakan semua kandidat; pada kasus ulang $r=s$ kedua elemen sama.
 
 #### 5. Tanda: empat kasus dan kasus nol
 
@@ -18356,7 +18726,9 @@ Contoh tanda negatif bersama: $m^2-15m+54$. Nilai mutlak pasangan $6,9$ memberi 
 
 Contoh tanda berlawanan: $y^2-5y-84$. Pasangan magnitudo 7 dan 12 mempunyai selisih 5. Yang negatif harus lebih besar magnitudonya agar jumlah -5, sehingga $r=7$, $s=-12$. Hasil $(y+7)(y-12)$. Periksa perkalian: $y^2-12y+7y-84=y^2-5y-84$.
 
-**Suku hilang.** Bila $c=0$, tidak perlu enumerasi pembagi nol (yang tak terbatas). Hukum hasil kali nol memberi langsung $r=0$ atau $s=0$, lainnya $b$. Misalnya $x^2-19x=x(x-19)$. Bila $b=c=0$, hasil $x\cdot x=x^2$. Ini bukan trinomial tiga suku dalam bentuk baku, tetapi merupakan kasus batas rumus umum. Bila $b=0$ dan $c=-169$, pasangan harus $13,-13$ sehingga $u^2-169=(u+13)(u-13)$, konsisten dengan selisih kuadrat. Bila $c=+169$, tidak ada pasangan real yang berjumlah nol.
+**Suku hilang.** Bila $c=0$, tidak perlu enumerasi pembagi nol (yang tak terbatas). Hukum hasil kali nol memberi langsung $r=0$ atau $s=0$, lainnya $b$. Misalnya $x^2-19x=x(x-19)$. Bila $b=c=0$, hasil $x\cdot x=x^2$.
+
+Ini bukan trinomial tiga suku dalam bentuk baku, tetapi merupakan kasus batas rumus umum. Bila $b=0$ dan $c=-169$, pasangan harus $13,-13$ sehingga $u^2-169=(u+13)(u-13)$, konsisten dengan selisih kuadrat. Bila $c=+169$, tidak ada pasangan real yang berjumlah nol.
 
 **Pasangan kembar.** $p^2-22p+121$ mempunyai $r=s=-11$: $(p-11)^2$. Pola kuadrat sempurna pada Bab 3.2 C adalah kasus khusus aturan pasangan, bukan metode terpisah tak terkait.
 
@@ -18401,7 +18773,9 @@ Kadang sisa sesudah FPB bulat tidak monik. Untuk $6x^4-15x^3+36x^2$, keluarkan $
 6x^4-15x^3+36x^2=3x^2(2x^2-5x+12).
 ```
 
-Koefisien utama sisa 2, bukan 1. Jangan memakai syarat $r+s=-5,rs=12$ langsung; asumsi metode belum dipenuhi. Jika membagi semua koefisien dengan 2 dalam rasional, akan muncul $-5/2$ dan 6, bukan dua angka sebelumnya. Pada §9 kita bahkan membuktikan secara langsung bahwa sisa contoh ini tidak mempunyai faktor linear real. Tipe serupa berada pada latihan sumber §6.7 nomor 6.324; batas monik harus diperhatikan walaupun sumber memasukkannya di sini. Pembahasan metode sistematis nonmonik menyusul §6.8.
+Koefisien utama sisa 2, bukan 1. Jangan memakai syarat $r+s=-5,rs=12$ langsung; asumsi metode belum dipenuhi. Jika membagi semua koefisien dengan 2 dalam rasional, akan muncul $-5/2$ dan 6, bukan dua angka sebelumnya.
+
+Pada §9 kita bahkan membuktikan secara langsung bahwa sisa contoh ini tidak mempunyai faktor linear real. Tipe serupa berada pada latihan sumber §6.7 nomor 6.324; batas monik harus diperhatikan walaupun sumber memasukkannya di sini. Pembahasan metode sistematis nonmonik menyusul §6.8.
 
 #### 7. Banyak peubah, pangkat tinggi, dan ekspresi pengganti
 
@@ -18432,7 +18806,9 @@ Dengan GCF dan multi peubah: $-8a^5b^2+24a^4b^3+80a^3b^4=-8a^3b^2(a^2-3ab-10b^2)
 
 Bahkan bila $A$ bukan monomial, produk sah: jika $A=u+v$, kita dapat mengubah $(u+v)^2+3(u+v)-40$ menjadi $[A+8][A-5]=(u+v+8)(u+v-5)$. Ini memerlukan pemahaman struktur dari Bab 3.1 D. Bila sudah diekspansi, usahakan membaca kelompok kembali: $u^2+2uv+v^2=(u+v)^2$.
 
-**Penting.** Aturan pasangan untuk $A^2+bAB+cB^2$ memberikan identitas jika ditemukan pasangan. Bila tidak ditemukan pasangan bulat, itu membuktikan tidak ada faktor dalam bentuk khusus $(A+rB)(A+sB)$ dengan pasangan tersebut. Bila $A,B$ ekspresi saling tergantung, mungkin ada bentuk lain. Contoh $A=w^2, B=1$, $A^2+4=w^4+4$ tidak memiliki pasangan real untuk $r+s=0$, $rs=4$, tetapi dapat diuraikan lewat identitas Bab 3.2 C. Jangan memindahkan klaim monoton/ketakteruraian dari simbol bebas ke ekspresi pengganti tanpa memeriksa syarat.
+**Penting.** Aturan pasangan untuk $A^2+bAB+cB^2$ memberikan identitas jika ditemukan pasangan. Bila tidak ditemukan pasangan bulat, itu membuktikan tidak ada faktor dalam bentuk khusus $(A+rB)(A+sB)$ dengan pasangan tersebut.
+
+Bila $A,B$ ekspresi saling tergantung, mungkin ada bentuk lain. Contoh $A=w^2, B=1$, $A^2+4=w^4+4$ tidak memiliki pasangan real untuk $r+s=0$, $rs=4$, tetapi dapat diuraikan lewat identitas Bab 3.2 C. Jangan memindahkan klaim monoton/ketakteruraian dari simbol bebas ke ekspresi pengganti tanpa memeriksa syarat.
 
 #### 8. Jika enumerasi integer gagal: rasional dan real
 
@@ -18469,7 +18845,9 @@ Dalam real, tidak ada pasangan integer/rasional **belum tentu** tidak dapat difa
 X^2+bX+c=\left(X+\frac b2\right)^2+\left(c-\frac{b^2}{4}\right).
 ```
 
-Identitas ini terbukti dengan ekspansi, dan $b,c$ diasumsikan real. Bila $c-b^2/4>0$, polinomial bernilai positif untuk semua real; setiap faktor linear real tak konstan mesti mempunyai akar, sehingga tidak mungkin terurai menjadi dua faktor berderajat positif dalam real. Bila $c-b^2/4=0$, ia merupakan kuadrat sempurna. Bila $c-b^2/4<0$, tulis sebagai selisih kuadrat dengan basis $X+b/2$ dan $\sqrt{b^2/4-c}$; keduanya real. Pembuktian ini sebagai pendalaman dari identitas Bab 3.2 C, bukan kewajiban menghafal rumus akar umum sekarang.
+Identitas ini terbukti dengan ekspansi, dan $b,c$ diasumsikan real. Bila $c-b^2/4>0$, polinomial bernilai positif untuk semua real; setiap faktor linear real tak konstan mesti mempunyai akar, sehingga tidak mungkin terurai menjadi dua faktor berderajat positif dalam real.
+
+Bila $c-b^2/4=0$, ia merupakan kuadrat sempurna. Bila $c-b^2/4<0$, tulis sebagai selisih kuadrat dengan basis $X+b/2$ dan $\sqrt{b^2/4-c}$; keduanya real. Pembuktian ini sebagai pendalaman dari identitas Bab 3.2 C, bukan kewajiban menghafal rumus akar umum sekarang.
 
 Misalnya $X^2-8X+23=(X-4)^2+7$; selalu positif. Sisa dari GCF pada $5X^2-40X+115$ adalah polinomial itu. Karena itu $5(X^2-8X+23)$ sudah tidak terurai lebih lanjut menjadi faktor real nonkonstan. Sumber latihan 6.315 memberikan contoh dengan GCF serta sisa monik yang tidak mempunyai pasangan; jawaban berhenti setelah GCF. Kita dapat membedakan hal yang telah terbukti dari bentuk faktor yang kebetulan terlihat.
 
@@ -18504,11 +18882,15 @@ Sisa nonmonik yang tidak terurai tadi:
 
 Bukti dengan mengembangkan: pembilang $16x^2-40x+25+71=16x^2-40x+96$. Setelah dibagi 8, hasilnya benar. Karena tidak pernah nol, tidak memiliki faktor linear real. Artinya pada $3x^2(2x^2-5x+12)$, setelah mengeluarkan faktor monomial, sisa tidak bisa lagi menjadi produk dua faktor real nonkonstan, bukan sekadar karena metode monik tidak cocok.
 
-**Peta keputusan.** Pertama bentuk baku; kedua klasifikasi koefisien dan GCF; ketiga periksa bentuk sisa. Bila monik integer, enumerasi pasangan melalui produk dan jumlah. Bila sisa tidak monik, gunakan pengelompokan yang sah jika tersedia dan tunggu metode umum. Bila faktor ditemukan, ekspansi kembali; bila tidak ada pasangan, sebut kelas dan batas kesimpulan. Bila diperlukan bukti real, gunakan kelengkapan kuadrat. Ini membedakan strategi pencarian, justifikasi, dan cakupan metode.
+**Peta keputusan.** Pertama bentuk baku; kedua klasifikasi koefisien dan GCF; ketiga periksa bentuk sisa. Bila monik integer, enumerasi pasangan melalui produk dan jumlah. Bila sisa tidak monik, gunakan pengelompokan yang sah jika tersedia dan tunggu metode umum.
+
+Bila faktor ditemukan, ekspansi kembali; bila tidak ada pasangan, sebut kelas dan batas kesimpulan. Bila diperlukan bukti real, gunakan kelengkapan kuadrat. Ini membedakan strategi pencarian, justifikasi, dan cakupan metode.
 
 #### 10. Latihan bertingkat
 
-Kerjakan dengan menunjukkan GCF bila ada, kelas koefisien, hasil kali dan jumlah yang diminta, pasangan angka atau bukti kegagalan, serta produk yang diperiksa melalui ekspansi. Nomor 1–40 variasi tanda dan kasus batas, 41–76 GCF, banyak peubah dan substitusi bentuk, 77–90 kegagalan pasangan integer, 91–94 pasangan rasional, 95–112 konsep, bukti dan review lintas materi. Untuk tiap keluarga, coba sedikitnya tiga soal sebelum membuka pembahasan; latihan lengkap tersedia jika ingin melatih kecepatan setelah menguasai alasan.
+Kerjakan dengan menunjukkan GCF bila ada, kelas koefisien, hasil kali dan jumlah yang diminta, pasangan angka atau bukti kegagalan, serta produk yang diperiksa melalui ekspansi. Nomor 1–40 variasi tanda dan kasus batas, 41–76 GCF, banyak peubah dan substitusi bentuk, 77–90 kegagalan pasangan integer, 91–94 pasangan rasional, 95–112 konsep, bukti dan review lintas materi.
+
+Untuk tiap keluarga, coba sedikitnya tiga soal sebelum membuka pembahasan; latihan lengkap tersedia jika ingin melatih kecepatan setelah menguasai alasan.
 
 1. Faktorkan dengan mencari pasangan yang cocok (keluarkan GCF dahulu bila perlu): $x^{2} + 11 x + 18$.
 2. Faktorkan dengan mencari pasangan yang cocok (keluarkan GCF dahulu bila perlu): $y^{2} + 14 y + 33$.
@@ -18804,7 +19186,9 @@ Kerjakan 24 soal secara mandiri. Nomor 1–12 menguji pasangan tanda, GCF, bentu
 - Monik berkoefisien integer yang tidak mempunyai pasangan integer juga tidak mempunyai faktor linear rasional (bukti keterbagian pembilang/penyebut). Namun faktor real dapat muncul melalui penyelesaian kuadrat. Bentuk substitusi $A,B$ dapat memiliki faktor lain di luar pola ini.
 - GCF dan pengelompokan tetap berlaku pada identitas tanpa membagi numerik oleh peubah. Review nonmonik telah diselesaikan dengan pemisahan tengah dan pengelompokan; metode lengkap §6.8 belum diklaim selesai.
 
-**Jejak cakupan.** R2 §6.7.1–6.7.4: pengantar, asal koefisien dari ekspansi, syarat pasangan dan tiga jenis tanda, GCF awal, seluruh latihan set A; §6.7.5–6.7.7: petunjuk tanda, kedua tanda sama/berlawanan, GCF monomial, dua peubah dan GCF bertanda; §6.7.8: semua keluarga latihan, termasuk tidak ada pasangan, pangkat tinggi, GCF banyak peubah, sisa ternyata nonmonik dan batas metode; §6.7.9: ketiga review (pengelompokan, selisih kuadrat setelah GCF, dan trinomial nonmonik yang sumber rujuk ke §6.6 tetapi membutuhkan metode lain). Semua konsep diperiksa terhadap teks penuh dan jawaban terkait. Bukti perlu/cukup, keunikan pasangan, enumerasi lengkap/batas akar, kasus nol, rasional, perbedaan kelas, kelengkapan kuadrat dan batas substitusi merupakan elaborasi orisinal. 112 latihan dan 24 evaluasi, 136 pembahasan terpisah, 198 verifikasi simbolik melalui aritmetika koefisien Fraction/vektor eksponen dan ekspansi SymPy, 594 substitusi eksak, 105 pemeriksaan enumerasi pasangan dengan daftar pembagi dan pembanding pencarian menyeluruh, 42 pemeriksaan formula manual, serta tinjauan jawaban konseptual.
+**Jejak cakupan.** R2 §6.7.1–6.7.4: pengantar, asal koefisien dari ekspansi, syarat pasangan dan tiga jenis tanda, GCF awal, seluruh latihan set A; §6.7.5–6.7.7: petunjuk tanda, kedua tanda sama/berlawanan, GCF monomial, dua peubah dan GCF bertanda; §6.7.8: semua keluarga latihan, termasuk tidak ada pasangan, pangkat tinggi, GCF banyak peubah, sisa ternyata nonmonik dan batas metode; §6.7.9: ketiga review (pengelompokan, selisih kuadrat setelah GCF, dan trinomial nonmonik yang sumber rujuk ke §6.6 tetapi membutuhkan metode lain).
+
+Semua konsep diperiksa terhadap teks penuh dan jawaban terkait. Bukti perlu/cukup, keunikan pasangan, enumerasi lengkap/batas akar, kasus nol, rasional, perbedaan kelas, kelengkapan kuadrat dan batas substitusi merupakan elaborasi orisinal. 112 latihan dan 24 evaluasi, 136 pembahasan terpisah, 198 verifikasi simbolik melalui aritmetika koefisien Fraction/vektor eksponen dan ekspansi SymPy, 594 substitusi eksak, 105 pemeriksaan enumerasi pasangan dengan daftar pembagi dan pembanding pencarian menyeluruh, 42 pemeriksaan formula manual, serta tinjauan jawaban konseptual.
 
 Berikutnya: Bab 3.2 E, R2 §6.8 dimulai hlm. 383, trinomial dengan koefisien utama selain satu; setelah itu tujuan/ringkasan dan paket jawaban E6/S6. Pendalaman persamaan kuadrat akan menyusul sesuai peta Basic Math. Kita belum menutup §6.1, §6.8 atau S6.
 
@@ -18894,7 +19278,9 @@ $10x^2-29x+18=(x-2)(10x-9).$
 
 Heuristik sumber: mulai dari pasangan “tengah” (misalnya 3 dan 4 sebelum 1 dan 12) sering lebih cepat, tetapi tidak memberi jaminan. Contoh $10x^2-29x+18$ justru menggunakan pasangan 1 dan 10. Gunakan petunjuk hanya untuk mengatur urutan, bukan untuk meninggalkan kandidat yang belum diperiksa.
 
-**Pencarian lengkap.** Untuk $a>0$ pilih setiap pembagi positif $p\le \sqrt a$ dan $r=a/p$. Setiap pasangan awal dapat diurutkan karena pertukaran seluruh faktor tidak mengubah produk. Untuk $c\ne0$, pilih setiap pembagi positif atau negatif $q$ dari $c$ dan $s=c/q$. Dengan memilih semua $q$ bertanda kita juga menguji kedua penempatan suatu pasangan magnitudo. Jika $p=r$ beberapa kemungkinan duplikat, boleh dilewati. Hitung silang $ps+qr$ untuk setiap kombinasi. Tidak menemukan kandidat setelah enumerasi lengkap adalah bukti tidak ada produk dua binomial integer yang terstruktur demikian.
+**Pencarian lengkap.** Untuk $a>0$ pilih setiap pembagi positif $p\le \sqrt a$ dan $r=a/p$. Setiap pasangan awal dapat diurutkan karena pertukaran seluruh faktor tidak mengubah produk. Untuk $c\ne0$, pilih setiap pembagi positif atau negatif $q$ dari $c$ dan $s=c/q$.
+
+Dengan memilih semua $q$ bertanda kita juga menguji kedua penempatan suatu pasangan magnitudo. Jika $p=r$ beberapa kemungkinan duplikat, boleh dilewati. Hitung silang $ps+qr$ untuk setiap kombinasi. Tidak menemukan kandidat setelah enumerasi lengkap adalah bukti tidak ada produk dua binomial integer yang terstruktur demikian.
 
 Contoh kegagalan: $5x^2+3x+7$ mempunyai $p=1,r=5$, $q,s$ positif karena $c,b>0$. Hanya $(1,7)$ dan $(7,1)$; silang masing-masing 12 dan 36, bukan 3. Jadi tidak ada faktor integer linear. Ini lebih kuat daripada “sudah mencoba satu kali”.
 
@@ -19035,7 +19421,11 @@ Lebar $w>0$ cm, panjang 8 cm lebih panjang daripada lebar, luas 105 cm². $w(w+8
 
 ##### Dua persegi dengan pusat sama
 
-Persegi interior memiliki sisi 10 cm. Persegi eksterior mempunyai luas 324 cm², pusat dan orientasi sama. Jika $d\ge0$ adalah lebar celah per sisi, sisi luar ialah $10+2d$. Jadi bentuk nol $(10+2d)^2-324=4(d^2+10d-56)=4(d+14)(d-4)$. Mengapa ada 2? Tambahan terjadi pada **kedua sisi** garis lebar. R2 latihan 6.371 mengaitkan trinomial dengan jarak tepi; persamaan yang dicetak sesuai jika peubah adalah selisih panjang sisi, yaitu dua kali jarak tepi per sisi, bukan jarak itu sendiri. Kita pisahkan definisi peubah agar model konsisten; jangan menuduh hasil faktorisasi trinomialnya salah, karena faktornya dapat diverifikasi terlepas dari narasi.
+Persegi interior memiliki sisi 10 cm. Persegi eksterior mempunyai luas 324 cm², pusat dan orientasi sama. Jika $d\ge0$ adalah lebar celah per sisi, sisi luar ialah $10+2d$. Jadi bentuk nol $(10+2d)^2-324=4(d^2+10d-56)=4(d+14)(d-4)$.
+
+Mengapa ada 2? Tambahan terjadi pada **kedua sisi** garis lebar. R2 latihan 6.371 mengaitkan trinomial dengan jarak tepi; persamaan yang dicetak sesuai jika peubah adalah selisih panjang sisi, yaitu dua kali jarak tepi per sisi, bukan jarak itu sendiri.
+
+Kita pisahkan definisi peubah agar model konsisten; jangan menuduh hasil faktorisasi trinomialnya salah, karena faktornya dapat diverifikasi terlepas dari narasi.
 
 ##### Kotak tanpa tutup
 
@@ -19055,7 +19445,9 @@ Semuanya kembali pada hukum yang sama: distribusi, pangkat, keterbagian, kelas k
 
 #### 11. Latihan bertingkat
 
-Kerjakan dengan menggunakan GCF dan menjaga tanda. Nomor 1–40 melatih percobaan terarah atau collect–discard; 41–72 GCF bertanda, variasi multipeubah, pangkat tinggi dan substitusi, sebagian menggunakan kedua metode; 73–83 menguji kegagalan pasangan; 84–107 adalah bukti, kasus batas, bentuk nonhomogen, konteks model dan review. Pada collect–discard tulis eksplisit pembagian produk sementara oleh a. Pada percobaan, periksa kedua penempatan dan jangan mengandalkan kecocokan ujung saja. Latihan model meminta faktorisasi, bukan memilih akar fisik. 
+Kerjakan dengan menggunakan GCF dan menjaga tanda. Nomor 1–40 melatih percobaan terarah atau collect–discard; 41–72 GCF bertanda, variasi multipeubah, pangkat tinggi dan substitusi, sebagian menggunakan kedua metode; 73–83 menguji kegagalan pasangan; 84–107 adalah bukti, kasus batas, bentuk nonhomogen, konteks model dan review.
+
+Pada collect–discard tulis eksplisit pembagian produk sementara oleh a. Pada percobaan, periksa kedua penempatan dan jangan mengandalkan kecocokan ujung saja. Latihan model meminta faktorisasi, bukan memilih akar fisik.
 
 1. Faktorkan dengan percobaan terarah: $6 x^{2} + 31 x + 35$.
 2. Faktorkan dengan percobaan terarah: $12 y^{2} + 29 y + 14$.
@@ -19343,7 +19735,9 @@ Selesaikan 25 soal tanpa melihat pembahasan. Nomor 1–12 metode dan variasi ben
 - Pada kuadrat integer satu peubah, ketiadaan pasangan AC lengkap menolak faktor linear rasional; kelas real harus diperiksa tersendiri. Pada bentuk substitusi nonhomogen, kegagalan pola bukan bukti tak teruraikan.
 - Model memerlukan variabel dan domain yang jujur. Faktorisasi bukan memilih solusi fisik.
 
-**Jejak cakupan.** §6.8.1–6.8.4: pengantar, dua metode, diagram silang, pencarian penempatan, tanda, GCF sebelum/ sesudah, dua peubah dan kasus gagal; §6.8.5–6.8.6: heuristik faktor tengah, uji lengkap dan collect–discard; §6.8.7–6.8.8: pembagian pengali tepat, contoh satu/multipeubah, seluruh praktik; §6.8.9: semua keluarga latihan monik/nonmonik dan tanda, GCF/pangkat tinggi, dua peubah, bentuk nonhomogen 6.380/6.382, empat konteks model dan batas domain; §6.8.10: lima review (pangkat majemuk, produk, kuadrat, persamaan linear, faktorisasi monik/GCF). Sumber hlm. 389–390 diperjelas pada dua kekeliruan label/pengali; konteks persegi hlm. 392 membedakan celah per sisi dari selisih panjang sisi. Bukti perlu/cukup AC, pembagian dan primitivitas, kelas rasional/real, enumerasi lengkap dan konteks orisinal merupakan pendalaman. 107 latihan, 25 evaluasi, 132 pembahasan terpisah, 434 pemeriksaan simbolik melalui aritmetika koefisien/eksponen dan ekspansi SymPy, 1.302 substitusi eksak, 208 pemeriksaan enumerasi, 57 rumus manual, serta tinjauan konseptual terpisah.
+**Jejak cakupan.** §6.8.1–6.8.4: pengantar, dua metode, diagram silang, pencarian penempatan, tanda, GCF sebelum/ sesudah, dua peubah dan kasus gagal; §6.8.5–6.8.6: heuristik faktor tengah, uji lengkap dan collect–discard; §6.8.7–6.8.8: pembagian pengali tepat, contoh satu/multipeubah, seluruh praktik; §6.8.9: semua keluarga latihan monik/nonmonik dan tanda, GCF/pangkat tinggi, dua peubah, bentuk nonhomogen 6.380/6.382, empat konteks model dan batas domain; §6.8.10: lima review (pangkat majemuk, produk, kuadrat, persamaan linear, faktorisasi monik/GCF).
+
+Sumber hlm. 389–390 diperjelas pada dua kekeliruan label/pengali; konteks persegi hlm. 392 membedakan celah per sisi dari selisih panjang sisi. Bukti perlu/cukup AC, pembagian dan primitivitas, kelas rasional/real, enumerasi lengkap dan konteks orisinal merupakan pendalaman. 107 latihan, 25 evaluasi, 132 pembahasan terpisah, 434 pemeriksaan simbolik melalui aritmetika koefisien/eksponen dan ekspansi SymPy, 1.302 substitusi eksak, 208 pemeriksaan enumerasi, 57 rumus manual, serta tinjauan konseptual terpisah.
 
 Berikutnya: Bab 3.2 F (paket E6) membaca utuh tujuan §6.1, ringkasan §6.9, suplementasi §6.10, uji kompetensi §6.11 serta S6. Barulah seluruh komponen Bab 6 sumber ditutup setelah audit. Belum diklaim tuntas pada bab ini.
 
@@ -19353,9 +19747,13 @@ Berikutnya: Bab 3.2 F (paket E6) membaca utuh tujuan §6.1, ringkasan §6.9, sup
 
 #### 1. Mengapa kita membutuhkan paket E6?
 
-Mengerjakan soal dalam subbagian yang baru dipelajari itu berbeda dari mengetahui kapan harus memakai sebuah metode. Bila judul bagian adalah “selisih dua kuadrat”, kita sudah diberi petunjuk bahkan sebelum melihat bentuk soal. Namun saat menemukan polinomial campuran dalam perhitungan selanjutnya, tidak ada siapa pun memberi tahu bahwa Anda harus mencari GCF, mengelompokkan, atau memisahkan suku tengah. Paket ini menguji pilihan metode yang mandiri, serta kemampuan memeriksa apakah solusi itu benar.
+Mengerjakan soal dalam subbagian yang baru dipelajari itu berbeda dari mengetahui kapan harus memakai sebuah metode. Bila judul bagian adalah “selisih dua kuadrat”, kita sudah diberi petunjuk bahkan sebelum melihat bentuk soal.
 
-*Supplement* berkaitan dengan Latin *supplementum*, dari *supplere*, melengkapi; *proficient* berasal dari Latin *proficere*, berkaitan dengan maju/mencapai, dari *pro-* dan *facere* (H33). Di sini suplementasi ialah latihan tambahan sistematis; evaluasi penguasaan (uji kompetensi) ialah pemeriksaan kemampuan menerapkan pengetahuan, bukan menambahkan rumus. Hasil uji adalah bukti kinerja pada soal yang diuji, bukan jaminan bahwa semua soal matematika akan selalu benar. Kita tidak mengklaim pembaca telah lulus sampai ia benar-benar mencoba.
+Namun saat menemukan polinomial campuran dalam perhitungan selanjutnya, tidak ada siapa pun memberi tahu bahwa Anda harus mencari GCF, mengelompokkan, atau memisahkan suku tengah. Paket ini menguji pilihan metode yang mandiri, serta kemampuan memeriksa apakah solusi itu benar.
+
+*Supplement* berkaitan dengan Latin *supplementum*, dari *supplere*, melengkapi; *proficient* berasal dari Latin *proficere*, berkaitan dengan maju/mencapai, dari *pro-* dan *facere* (H33). Di sini suplementasi ialah latihan tambahan sistematis; evaluasi penguasaan (uji kompetensi) ialah pemeriksaan kemampuan menerapkan pengetahuan, bukan menambahkan rumus.
+
+Hasil uji adalah bukti kinerja pada soal yang diuji, bukan jaminan bahwa semua soal matematika akan selalu benar. Kita tidak mengklaim pembaca telah lulus sampai ia benar-benar mencoba.
 
 #### 2. Tujuh sasaran dari sumber dan rute belajar
 
@@ -19446,20 +19844,30 @@ Dalam koefisien integer kita berhenti dengan pola yang dipelajari. Dalam real, f
 
 #### 5. Audit sumber dan cara menggunakan latihan/solusi
 
-R2 §6.10 memuat empat keluarga utama: faktor hilang (20), GCF/monomial (11), pengelompokan (9), produk khusus dan trinomial (35); E6 menyediakan latihan orisinal lebih banyak daripada keseluruhan paket 75 tersebut, ditambah variasi konseptual. Source S6 mempunyai 265 jawaban pilihan dari soal 1–476 (nomor halaman dan label diperiksa, tidak semua 476 jawaban ada); soal suplementasi ada 37 jawaban pilihan dan evaluasi seluruh 13. Kita menyediakan seluruh jawaban **untuk latihan kita sendiri**, bukan menyalin kunci sumber. Kunci sumber dibaca untuk mengecek struktur, tanda, eksponen, domain dan konvensi; kesalahan yang ditemukan pada bab ini telah dijelaskan di installment terkait.
+R2 §6.10 memuat empat keluarga utama: faktor hilang (20), GCF/monomial (11), pengelompokan (9), produk khusus dan trinomial (35); E6 menyediakan latihan orisinal lebih banyak daripada keseluruhan paket 75 tersebut, ditambah variasi konseptual.
+
+Source S6 mempunyai 265 jawaban pilihan dari soal 1–476 (nomor halaman dan label diperiksa, tidak semua 476 jawaban ada); soal suplementasi ada 37 jawaban pilihan dan evaluasi seluruh 13. Kita menyediakan seluruh jawaban **untuk latihan kita sendiri**, bukan menyalin kunci sumber.
+
+Kunci sumber dibaca untuk mengecek struktur, tanda, eksponen, domain dan konvensi; kesalahan yang ditemukan pada bab ini telah dijelaskan di installment terkait.
 
 Tiga kasus yang khusus diperiksa:
 - Hlm. 395, soal 6.400 mencetak konstanta faktor 513 (angka utuh). Jangan menganggap jika angka tidak membagi koefisien integer maka faktor tidak mungkin dalam kelas rasional; contoh orisinal menggunakan konstanta besar yang sah dan hasil bagi rasional.
 - Hlm. 398, soal 6.457 mencetak konstanta pecahan satu per dua, bukan 12. Kunci hlm. 410 juga memuat pecahan satu per dua. Ekstraksi teks dapat meratakan pembilang/penyebut; pemeriksaan visual memastikan interpretasi. Kita melatih koefisien pecahan secara eksplisit.
 - Hlm. 398, soal ujian 6.465 mencetak produk indeks simbolik, tetapi tidak menyebut faktor pertama. Kunci memberi satu faktor lain; dari prompt saja faktor lain tidak unik. Kita tidak merekonstruksi syarat hilang sebagai kutipan sumber. Dalam paket sendiri faktor pertama diberikan eksplisit, syarat indeks dan ketidakunikan tanpa faktor awal diuji terpisah.
 
-Suplemen pengelompokan juga mempunyai bentuk dengan suku sejenis yang perlu digabung (mis. nomor 6.422, 6.426); jangan menghitung jumlah suku sebelum normalisasi. Suplemen nomor 6.455 mempunyai pola tak homogen yang memerlukan faktor bersama, tetapi pasangan scalar tidak otomatis cocok. Latihan kita memasukkan kedua keluarga tersebut. Hasil penilaian pada bab sebelumnya sudah memuat seluruh review lintas materi, termasuk domain, garis bilangan, pangkat, notasi ilmiah, persamaan, ekspansi dan konteks model.
+Suplemen pengelompokan juga mempunyai bentuk dengan suku sejenis yang perlu digabung (mis. nomor 6.422, 6.426); jangan menghitung jumlah suku sebelum normalisasi. Suplemen nomor 6.455 mempunyai pola tak homogen yang memerlukan faktor bersama, tetapi pasangan scalar tidak otomatis cocok.
 
-**Rencana belajar:** kerjakan beberapa soal dari setiap keluarga, baru kerjakan keseluruhan campuran tanpa melihat metode dalam judul. Saat membuka solusi, tandai apakah salah karena kelas, GCF, tanda, pasangan silang, eksponen, atau hanya aritmetika. Untuk soal simbolik, tulis batas indeks sebelum menyatakan hasil bagi sebuah polinomial. Setelah koreksi, tulis ulang solusi dengan keterangan mengapa langkah itu sah. Uji kompetensi dibuat terpisah; gunakan sebagai latihan tertutup.
+Latihan kita memasukkan kedua keluarga tersebut. Hasil penilaian pada bab sebelumnya sudah memuat seluruh review lintas materi, termasuk domain, garis bilangan, pangkat, notasi ilmiah, persamaan, ekspansi dan konteks model.
+
+**Rencana belajar:** kerjakan beberapa soal dari setiap keluarga, baru kerjakan keseluruhan campuran tanpa melihat metode dalam judul. Saat membuka solusi, tandai apakah salah karena kelas, GCF, tanda, pasangan silang, eksponen, atau hanya aritmetika.
+
+Untuk soal simbolik, tulis batas indeks sebelum menyatakan hasil bagi sebuah polinomial. Setelah koreksi, tulis ulang solusi dengan keterangan mengapa langkah itu sah. Uji kompetensi dibuat terpisah; gunakan sebagai latihan tertutup.
 
 #### 6. Suplementasi kumulatif (109 soal)
 
-Nomor 1–22: faktor hilang bilangan/monomial/kelompok, konstanta besar, pangkat dan tanda; 23–37 faktor bersama; 38–50 pengelompokan; 51–92 produk khusus dan trinomial campuran termasuk kegagalan pola; 93–109 kasus indeks simbolik, domain, kelompok, bentuk tak homogen, pecahan, ketidakunikan. Kerjakan secara mandiri dahulu. Bentuk tidak cocok sebagai selisih, kuadrat atau pasangan integer boleh dilaporkan dengan alasan; jangan menyatakan tidak mungkin dalam semua kelas tanpa bukti. Pengali luar wajib ditulis.
+Nomor 1–22: faktor hilang bilangan/monomial/kelompok, konstanta besar, pangkat dan tanda; 23–37 faktor bersama; 38–50 pengelompokan; 51–92 produk khusus dan trinomial campuran termasuk kegagalan pola; 93–109 kasus indeks simbolik, domain, kelompok, bentuk tak homogen, pecahan, ketidakunikan.
+
+Kerjakan secara mandiri dahulu. Bentuk tidak cocok sebagai selisih, kuadrat atau pasangan integer boleh dilaporkan dengan alasan; jangan menyatakan tidak mungkin dalam semua kelas tanpa bukti. Pengali luar wajib ditulis.
 
 1. Diketahui produk $63 a^{5} b^{3}$ dan faktor $7 b$. Cari faktor lain.
 2. Diketahui produk $55 x^{4} y^{3} z$ dan faktor $5 x^{4}$. Cari faktor lain.
@@ -19687,7 +20095,9 @@ Gunakan setelah latihan. Pada soal faktor diketahui, operasi formal adalah menca
 
 #### 8. Evaluasi penguasaan (21 soal)
 
-Jangan membaca pembahasan. Materi 1–4: faktor diketahui, GCF dan pengelompokan; 5–14: bentuk khusus dan trinomial; 15–21: indeks, ketidakunikan, faktor kelompok, kegagalan, pembagi collect–discard, faktor lengkap dan klaim real. Soal 15 memberi faktor awal eksplisit untuk menguji indeks simbolik; soal 16 sengaja menguji mengapa faktor tidak unik bila informasi awal kurang. Target minimal 18/21, namun jawaban 15, 16, 18, 19 dan 21 wajib benar sebelum melanjutkan unit berikutnya. Hitung dengan langkah konsisten, bukan hanya menebak produk.
+Jangan membaca pembahasan. Materi 1–4: faktor diketahui, GCF dan pengelompokan; 5–14: bentuk khusus dan trinomial; 15–21: indeks, ketidakunikan, faktor kelompok, kegagalan, pembagi collect–discard, faktor lengkap dan klaim real.
+
+Soal 15 memberi faktor awal eksplisit untuk menguji indeks simbolik; soal 16 sengaja menguji mengapa faktor tidak unik bila informasi awal kurang. Target minimal 18/21, namun jawaban 15, 16, 18, 19 dan 21 wajib benar sebelum melanjutkan unit berikutnya. Hitung dengan langkah konsisten, bukan hanya menebak produk.
 
 1. Diketahui produk $35 a^{4} - 30 a^{2} + 55 a$ dan faktor $5 a$. Cari faktor lain.
 2. Keluarkan faktor bersama yang dimaksud, gunakan bentuk baku jika perlu: $- 36 b x^{2} y^{5} + 45 b x^{2} y^{4} - 27 x^{2} y^{3}$.
@@ -19753,7 +20163,9 @@ Tentukan jenis kekeliruan terlebih dahulu:
 
 Setelah meninjau, buat satu variasi baru bagi masing-masing kategori gagal dan kerjakan tanpa kunci. Pengertian yang dapat ditransfer jauh lebih berharga daripada hafalan daftar pasangan. Gerbang penguasaan tidak mengklaim pembaca telah lulus; hasil belajar nyata diperoleh dari pekerjaan dan pemeriksaan pembaca sendiri.
 
-**Jejak cakupan paket:** R2 §6.1 seluruh tujuh sasaran, §6.9 seluruh kelompok ringkasan dan identitas termasuk GCF, pengelompokan, produk khusus, aturan faktorisasi dan metode silang, §6.10 seluruh 75 kategori latihan (20+11+9+35), §6.11 keluarga 13 soal dengan satu instruksi faktor tidak lengkap dibahas sebagai ketidakunikan, S6 seluruh 265 label dan jawaban sumber (37 suplementasi, 13 ujian) diperiksa terhadap struktur materi dan anomali sumber. Latihan 109, evaluasi 21, seluruh 130 pembahasan terpisah. 119 cek simbolik eksak dengan koefisien Fraction, perkalian vektor pangkat dan ekspansi SymPy; 357 substitusi eksak, 8 cek enumerasi/kegagalan, 17 identitas manual serta 19 instansiasi indeks simbolik. Jawaban konsep dan batas domain diperiksa tersendiri; sumber tidak direplikasi.
+**Jejak cakupan paket:** R2 §6.1 seluruh tujuh sasaran, §6.9 seluruh kelompok ringkasan dan identitas termasuk GCF, pengelompokan, produk khusus, aturan faktorisasi dan metode silang, §6.10 seluruh 75 kategori latihan (20+11+9+35), §6.11 keluarga 13 soal dengan satu instruksi faktor tidak lengkap dibahas sebagai ketidakunikan, S6 seluruh 265 label dan jawaban sumber (37 suplementasi, 13 ujian) diperiksa terhadap struktur materi dan anomali sumber.
+
+Latihan 109, evaluasi 21, seluruh 130 pembahasan terpisah. 119 cek simbolik eksak dengan koefisien Fraction, perkalian vektor pangkat dan ekspansi SymPy; 357 substitusi eksak, 8 cek enumerasi/kegagalan, 17 identitas manual serta 19 instansiasi indeks simbolik. Jawaban konsep dan batas domain diperiksa tersendiri; sumber tidak direplikasi.
 
 Dengan audit E6, semua seksi §6.1–6.11 dan S6 Bab 6 R2 kini mempunyai naskah, latihan dan bukti cakupan. Ini menyelesaikan unit faktorisasi sesuai sumber tersebut; bukan klaim bahwa semua teori faktor polinomial atau seluruh Basic Math telah tuntas. Berikutnya ikuti peta Basic Math Bab 3.3: akar utama dan radikal, operasi, bentuk ekuivalen dan rasionalisasi (R2 §§9.2–9.6 serta R1 Bab 3 §§2–3), kemudian persamaan akar pada 3.4 sesuai peta; jangan melompati gerbang Basic Math.
 
@@ -19775,7 +20187,9 @@ Kita perlu membedakan tiga pernyataan berikut:
 
 Tidak ada kontradiksi antara dua solusi persamaan dan satu nilai fungsi akar. Simbol akar telah diberi definisi tunggal agar operasi konsisten. Ini sama seperti kita mendefinisikan nilai mutlak sebagai nilai nonnegatif; bukan tebakan bahwa akar selalu harus bertanda plus ketika menyelesaikan persamaan.
 
-**Tujuan:** membedakan akar utama/sekunder, tanda di dalam dan luar akar, aproksimasi serta pengapit, menentukan domain; memperoleh basis kuadrat dengan nilai mutlak yang benar, membuktikan sifat produk/hasil bagi beserta batas domain, memisahkan faktor genap dari ganjil, merasionalkan penyebut satu radikal, dan memeriksa setiap langkah melalui kuadrat, nonnegativitas dan domain. Review rasional/pertidaksamaan dijelaskan dari dasar yang telah diketahui, bukan menganggap bab 8 R2 sudah selesai.
+**Tujuan:** membedakan akar utama/sekunder, tanda di dalam dan luar akar, aproksimasi serta pengapit, menentukan domain; memperoleh basis kuadrat dengan nilai mutlak yang benar, membuktikan sifat produk/hasil bagi beserta batas domain, memisahkan faktor genap dari ganjil, merasionalkan penyebut satu radikal, dan memeriksa setiap langkah melalui kuadrat, nonnegativitas dan domain.
+
+Review rasional/pertidaksamaan dijelaskan dari dasar yang telah diketahui, bukan menganggap bab 8 R2 sudah selesai.
 
 #### 2. Bahasa dan konvensi
 
@@ -19814,7 +20228,9 @@ Di PDF sumber, soal 9.8 dan 9.9 hlm. 661 dan jawabannya hlm. 713 diperiksa visua
 
 ##### Mengapit dan membulatkan
 
-Untuk $a=58$, $7^2=49<58<64=8^2$. Dari monotonitas kuadrat pada nonnegatif (Bab 2.2) diperoleh $7<\sqrt{58}<8$. Persempit: $7.61^2=57.9121<58$, $7.62^2=58.0644>58$. Nilai kalkulator mendekati 7.615773..., dan pembulatan dua desimal 7.62 (karena angka desimal ketiga 5 diikuti digit nonnol). Akar kedua mendekati -7.62. Tulis $\sqrt{58}\approx7.62$, tidak sama persis. Verifikasi pembulatan dengan membandingkan kuadrat batas $7.615$ dan $7.625$; nilai eksak berada dalam interval pembulatan itu.
+Untuk $a=58$, $7^2=49<58<64=8^2$. Dari monotonitas kuadrat pada nonnegatif (Bab 2.2) diperoleh $7<\sqrt{58}<8$. Persempit: $7.61^2=57.9121<58$, $7.62^2=58.0644>58$. Nilai kalkulator mendekati 7.615773..., dan pembulatan dua desimal 7.62 (karena angka desimal ketiga 5 diikuti digit nonnol).
+
+Akar kedua mendekati -7.62. Tulis $\sqrt{58}\approx7.62$, tidak sama persis. Verifikasi pembulatan dengan membandingkan kuadrat batas $7.615$ dan $7.625$; nilai eksak berada dalam interval pembulatan itu.
 
 #### 4. Tanda dan radikan: kapan sebuah ekspresi real?
 
@@ -19864,7 +20280,9 @@ Tanda minus di luar tidak masuk ke radikan; pangkat $u^4$ selalu nonnegatif. Unt
 
 Sumber kunci p713 soal 9.23 menghilangkan nilai mutlak dari kelompok $z^2-1$, walaupun z nonnegatif belum menjamin tanda kelompok. Secara umum $\sqrt{(z^2-1)^2}=|z^2-1|$. Serupa contoh 9.26 hlm. 673 menulis $x-4$ untuk akar kuadrat sempurna, tetapi harus $|x-4|$ tanpa syarat tambahan x≥4. Dua koreksi ini bukan sekadar pilihan notasi; keduanya menjaga definisi akar utama.
 
-**Catatan tentang jumlah:** pada bentuk seperti $\sqrt{(r-3)^6+(5r+2)^2}$, tidak boleh memisahkan akar menjadi dua akar dan menjumlahkannya. Dua kuadrat dijumlahkan belum tentu menghasilkan kuadrat suatu ekspresi polinomial. Sumber memberi latihan 9.84 berupa akar jumlah kelompok berpangkat (visual terverifikasi), meskipun instruksi umum meminta menghilangkan tanda akar. Kita hanya menyederhanakan jika ada identitas yang sah, bukan memaksakan instruksi berlawanan dengan matematika.
+**Catatan tentang jumlah:** pada bentuk seperti $\sqrt{(r-3)^6+(5r+2)^2}$, tidak boleh memisahkan akar menjadi dua akar dan menjumlahkannya. Dua kuadrat dijumlahkan belum tentu menghasilkan kuadrat suatu ekspresi polinomial.
+
+Sumber memberi latihan 9.84 berupa akar jumlah kelompok berpangkat (visual terverifikasi), meskipun instruksi umum meminta menghilangkan tanda akar. Kita hanya menyederhanakan jika ada identitas yang sah, bukan memaksakan instruksi berlawanan dengan matematika.
 
 #### 6. Sifat produk dan hasil bagi: teorema dengan syarat
 
@@ -19890,7 +20308,9 @@ Syarat meliputi a=0, dan b nonnol. Bila kedua angka negatif tetapi ab positif, s
 
 Tidak ada sifat serupa untuk penjumlahan/pengurangan. $\sqrt{9+16}=5$, sedangkan $\sqrt9+\sqrt{16}=7$. Untuk selisih $\sqrt{36-16}=2\sqrt5$, sedangkan $6-4=2$. Bukti sifat produk tidak berlaku karena kuadrat jumlah memiliki kontribusi silang $2\sqrt a\sqrt b$.
 
-**Sempurna dalam kelas rasional.** $a\ge0$ disebut kuadrat sempurna rasional bila ada rasional $r$ dengan $r^2=a$. Akar utama a rasional jika dan hanya jika a kuadrat rasional. Misal $2/9$ bukan kuadrat rasional karena pembilang 2 bukan kuadrat integer; $\sqrt{2/9}=\sqrt2/3$ irasional. Buktikan kriteria: bila $a=m/n$ dalam bentuk sederhana positif, rasional $r=p/q$ dalam bentuk sederhana juga mempunyai kuadrat $p^2/q^2$ sederhana. Keunikan pecahan sederhana memaksa $m=p^2,n=q^2$. Sebaliknya kedua kuadrat menghasilkan akar rasional.
+**Sempurna dalam kelas rasional.** $a\ge0$ disebut kuadrat sempurna rasional bila ada rasional $r$ dengan $r^2=a$. Akar utama a rasional jika dan hanya jika a kuadrat rasional. Misal $2/9$ bukan kuadrat rasional karena pembilang 2 bukan kuadrat integer; $\sqrt{2/9}=\sqrt2/3$ irasional.
+
+Buktikan kriteria: bila $a=m/n$ dalam bentuk sederhana positif, rasional $r=p/q$ dalam bentuk sederhana juga mempunyai kuadrat $p^2/q^2$ sederhana. Keunikan pecahan sederhana memaksa $m=p^2,n=q^2$. Sebaliknya kedua kuadrat menghasilkan akar rasional.
 
 #### 7. Menyederhanakan tanpa pecahan: pemisahan pangkat ganjil
 
@@ -19906,7 +20326,9 @@ Maka
 \sqrt{72x^7y^{10}}=6x^3y^5\sqrt{2x}.
 ```
 
-Bagaimana memperoleh angka 36? Faktorisasi prima $72=2^3\cdot3^2=(2\cdot3)^2\cdot2$. Pasangkan faktor prima dua-dua; tiap pasangan pindah sebagai satu faktor di luar akar. Untuk peubah pangkat e, tulis e=2k+r dengan r=0 atau 1; $x^e=(x^k)^2x^r$. Sisa r adalah pangkat di dalam akar setelah mengeluarkan bagian genap. Jika semua peubah nonnegatif, faktor yang keluar tidak negatif. Koefisien luar yang sudah ada tetap dikalikan: $-4\sqrt{75p^5}= -4(5p^2\sqrt{3p})=-20p^2\sqrt{3p}$ pada p≥0.
+Bagaimana memperoleh angka 36? Faktorisasi prima $72=2^3\cdot3^2=(2\cdot3)^2\cdot2$. Pasangkan faktor prima dua-dua; tiap pasangan pindah sebagai satu faktor di luar akar. Untuk peubah pangkat e, tulis e=2k+r dengan r=0 atau 1; $x^e=(x^k)^2x^r$.
+
+Sisa r adalah pangkat di dalam akar setelah mengeluarkan bagian genap. Jika semua peubah nonnegatif, faktor yang keluar tidak negatif. Koefisien luar yang sudah ada tetap dikalikan: $-4\sqrt{75p^5}= -4(5p^2\sqrt{3p})=-20p^2\sqrt{3p}$ pada p≥0.
 
 Contoh multi-peubah tinggi:
 
@@ -19958,7 +20380,9 @@ Jangan lupa tanda luar. Kita tidak menyatakan seluruh bentuk penyebut dua suku $
 
 #### 9. Dua pemeriksaan independen: kuadrat dan domain
 
-Jika calon penyederhanaan $F(x)$ untuk $\sqrt{R(x)}$ ditemukan, dua syarat bersama untuk nilai akar utama adalah $F(x)^2=R(x)$ dan $F(x)\ge0$ pada wilayah yang sedang diuji. Ini perlu dan cukup dari keunikan akar nonnegatif. Untuk tanda luar minus, periksa dahulu akar utama, baru negasikan. Jika F hanya memenuhi kuadrat tetapi negatif pada suatu titik, solusi salah untuk akar utama. Jika F memiliki domain lebih sempit, tulis syarat/cabang agar kesetaraan tidak menghilangkan nilai.
+Jika calon penyederhanaan $F(x)$ untuk $\sqrt{R(x)}$ ditemukan, dua syarat bersama untuk nilai akar utama adalah $F(x)^2=R(x)$ dan $F(x)\ge0$ pada wilayah yang sedang diuji. Ini perlu dan cukup dari keunikan akar nonnegatif.
+
+Untuk tanda luar minus, periksa dahulu akar utama, baru negasikan. Jika F hanya memenuhi kuadrat tetapi negatif pada suatu titik, solusi salah untuk akar utama. Jika F memiliki domain lebih sempit, tulis syarat/cabang agar kesetaraan tidak menghilangkan nilai.
 
 Contoh $x^2-10x+25=(x-5)^2$. Dua calon $x-5$ dan $5-x$ sama-sama mempunyai kuadrat sama, tetapi keduanya bukan akar utama global. Hanya $|x-5|$ yang memenuhi nonnegativitas pada semua real. Pada domain x≥5 calon pertama benar; pada x≤5 calon kedua benar. Ini menjelaskan bagaimana faktorisasi bab sebelumnya menyediakan cara menemukan basis, dan definisi akar menentukan tanda.
 
@@ -19986,7 +20410,9 @@ Sumber R2 §§9.2–9.3 memasukkan review rasional, pembagian, pertidaksamaan da
 
 #### 11. Latihan bertingkat (158 soal)
 
-Nomor 1–35 akar bilangan, tanda dan desimal; 36–45 aproksimasi dan apitan; 46–57 domain linear; 58–102 akar monomial genap/ganjil, koefisien, tanda dan banyak peubah; 103–133 pecahan dan rasionalisasi; 134–158 kelompok berpangkat, nilai mutlak, domain umum dan review. Latihan standar dengan peubah nonnegatif dan denominator positif menyatakan asumsi itu eksplisit. Bila soal menyatakan semua real, jangan menyembunyikan syarat baru. Tulis bentuk eksak bila tidak diminta pembulatan, dan sebut seluruh akar real bila pertanyaannya meminta akar-akar, bukan nilai akar utama.
+Nomor 1–35 akar bilangan, tanda dan desimal; 36–45 aproksimasi dan apitan; 46–57 domain linear; 58–102 akar monomial genap/ganjil, koefisien, tanda dan banyak peubah; 103–133 pecahan dan rasionalisasi; 134–158 kelompok berpangkat, nilai mutlak, domain umum dan review.
+
+Latihan standar dengan peubah nonnegatif dan denominator positif menyatakan asumsi itu eksplisit. Bila soal menyatakan semua real, jangan menyembunyikan syarat baru. Tulis bentuk eksak bila tidak diminta pembulatan, dan sebut seluruh akar real bila pertanyaannya meminta akar-akar, bukan nilai akar utama.
 
 1. Sebutkan semua akar kuadrat real dari $0$.
 2. Sebutkan semua akar kuadrat real dari $1$.
@@ -20377,7 +20803,9 @@ Kerjakan tanpa kunci. Soal 1–7 akar bilangan/tanda/aproksimasi; 8–10 domain;
 - Bentuk sederhana bukan satu-satunya cara menuliskan bilangan; pembuktian menggunakan nonnegativitas, kuadrat, dan domain. Aproksimasi berbeda dari identitas eksak.
 - Review ekspresi rasional, pembagian, persamaan, pertidaksamaan, grafik dan kemiringan disediakan sebagai latihan jembatan pendidikan, bukan menutup seksi sumber lain yang belum lengkap.
 
-**Jejak audit.** R2 §9.2.1–9.2.7: definisi dua akar, utama/sekunder, nol, notasi radikal/radikan, bilangan integer/pecahan/desimal dan aproksimasi/pengapit; §9.2.8–9.2.13: domain real, batas linear positif/negatif, monomial genap, banyak peubah, pecahan/desimal, kelompok/indeks simbolik; §9.2.14–9.2.15: seluruh keluarga latihan termasuk minus di dalam/luar, kelompok dan bentuk jumlah yang tidak bisa dipaksa, rasio akar kuadrat dan semua lima review. R2 §9.3.1–9.3.7: kuadrat sempurna rasional, sifat produk/hasil bagi dengan syarat, noncontoh jumlah/selisih, faktor genap/ganjil dan koefisien luar, kelompok/pangkat tinggi; §9.3.8–9.3.12: kriteria bentuk sederhana, akar pecahan, rasionalisasi denominator satu radikal, rasio akar, denominator peubah dan pangkat, kuadrat polinomial/kelompok, seluruh lima review. Kunci 9.8–9.9 diperbaiki melalui uji kuadrat; 9.23/9.26 dan bentuk sejenis menggunakan nilai mutlak kecuali syarat tanda membenarkan. Bukti keunikan, kuadrat sempurna rasional, domain umum/cabang nol, dan review eksplisit merupakan perluasan. 158 latihan, 25 evaluasi, 183 pembahasan; 124 cek eksak simbolik, 249 substitusi, 11 pemeriksaan pembulatan melalui batas kuadrat dan aproksimasi independen, 15 pemeriksaan batas domain linear, 35 cek formula manual dan lima cek eksak persamaan/domain/apitan tambahan. Soal konseptual diperiksa terpisah.
+**Jejak audit.** R2 §9.2.1–9.2.7: definisi dua akar, utama/sekunder, nol, notasi radikal/radikan, bilangan integer/pecahan/desimal dan aproksimasi/pengapit; §9.2.8–9.2.13: domain real, batas linear positif/negatif, monomial genap, banyak peubah, pecahan/desimal, kelompok/indeks simbolik; §9.2.14–9.2.15: seluruh keluarga latihan termasuk minus di dalam/luar, kelompok dan bentuk jumlah yang tidak bisa dipaksa, rasio akar kuadrat dan semua lima review. R2 §9.3.1–9.3.7: kuadrat sempurna rasional, sifat produk/hasil bagi dengan syarat, noncontoh jumlah/selisih, faktor genap/ganjil dan koefisien luar, kelompok/pangkat tinggi; §9.3.8–9.3.12: kriteria bentuk sederhana, akar pecahan, rasionalisasi denominator satu radikal, rasio akar, denominator peubah dan pangkat, kuadrat polinomial/kelompok, seluruh lima review.
+
+Kunci 9.8–9.9 diperbaiki melalui uji kuadrat; 9.23/9.26 dan bentuk sejenis menggunakan nilai mutlak kecuali syarat tanda membenarkan. Bukti keunikan, kuadrat sempurna rasional, domain umum/cabang nol, dan review eksplisit merupakan perluasan. 158 latihan, 25 evaluasi, 183 pembahasan; 124 cek eksak simbolik, 249 substitusi, 11 pemeriksaan pembulatan melalui batas kuadrat dan aproksimasi independen, 15 pemeriksaan batas domain linear, 35 cek formula manual dan lima cek eksak persamaan/domain/apitan tambahan. Soal konseptual diperiksa terpisah.
 
 Berikutnya Bab 3.3 B membaca R2 §§9.4–9.5 (hlm. 677 dst.) untuk perkalian dan pembagian radikal termasuk rasionalisasi konjugat; lalu §9.6 (jumlah/selisih, bentuk a+b√d), §9.7 persamaan akar dan E9. R1 3 §2 tetap terbuka menunggu semua rasionalisasi numerik dan simbolik, invers/produk bentuk a+b√d, serta latihan persamaan akar.
 
@@ -20403,7 +20831,11 @@ Sekarang kita memanfaatkan **dua arah** persamaan itu. Kadang dua radikal digabu
 
 Tujuan bab: mengalikan dan membagi akar dengan koefisien, peubah, kelompok/pangkat simbolik, tiga faktor dan kontribusi distributif; menyederhanakan quotient dengan domain mula-mula; mengenali konjugat, merasionalkan penyebut/pembilang tanpa mengubah domain atau membagi nol; membedakan bentuk ekivalen yang valid dari bentuk yang hanya kelihatan sederhana; dan menghubungkannya ke seluruh sepuluh review sumber.
 
-**Bahasa.** *Product* dan *quotient* telah dijelaskan sejak Bab 0.2 dan 3.2 A: hasil kali dan hasil bagi. *Conjugate* (konjugat) berkaitan dengan Latin tentang pasangan/penyatuan (H26); di sini, konjugat dari binomial $A+B$ ialah $A-B$ dan sebaliknya. Ini pasangan aljabar menurut identitas selisih dua kuadrat, bukan definisi konjugat kompleks. *Rationalization* berarti mengubah bentuk dengan tujuan menghilangkan akar dari letak tertentu, bukan mengubah bilangan irasional menjadi bilangan rasional. *Simplification* ialah memilih representasi yang lebih mudah untuk tujuan tertentu; R1 menekankan tidak semua penyebut berakar perlu dihilangkan dalam praktik. Kredit asal istilah telah ada; teorema di sini bersandar pada distribusi, pembagian dengan angka nonnol, urutan, dan keunikan akar.
+**Bahasa.** *Product* dan *quotient* telah dijelaskan sejak Bab 0.2 dan 3.2 A: hasil kali dan hasil bagi. *Conjugate* (konjugat) berkaitan dengan Latin tentang pasangan/penyatuan (H26); di sini, konjugat dari binomial $A+B$ ialah $A-B$ dan sebaliknya.
+
+Ini pasangan aljabar menurut identitas selisih dua kuadrat, bukan definisi konjugat kompleks. *Rationalization* berarti mengubah bentuk dengan tujuan menghilangkan akar dari letak tertentu, bukan mengubah bilangan irasional menjadi bilangan rasional. *Simplification* ialah memilih representasi yang lebih mudah untuk tujuan tertentu; R1 menekankan tidak semua penyebut berakar perlu dihilangkan dalam praktik.
+
+Kredit asal istilah telah ada; teorema di sini bersandar pada distribusi, pembagian dengan angka nonnol, urutan, dan keunikan akar.
 
 #### 2. Dua urutan perkalian yang ekuivalen
 
@@ -20723,7 +21155,9 @@ Review ini menerapkan konsep yang telah diperiksa dalam bab sebelumnya dan membe
 
 #### 10. Latihan bertingkat (152 soal)
 
-Nomor 1–45: perkalian dua/tiga radikal, koefisien, pangkat dan banyak peubah; 46–56 distribusi terhadap jumlah/selisih; 57–98 pembagian angka, radikan pecahan, variabel dan rasionalisasi satu akar; 99–118 konjugat dengan angka; 119–152 kelompok berpangkat, indeks simbolik, domain, konjugat variabel, rasionalisasi pembilang dan seluruh review. Untuk latihan standar tanda peubah dinyatakan eksplisit. Jika denominator berisi radikal, pertahankan syarat bukan nol. Jika konjugat bisa nol, tulis cabang yang masih bermakna dalam bentuk asal. Kerjakan satu keluarga contoh dulu lalu campurkan metode.
+Nomor 1–45: perkalian dua/tiga radikal, koefisien, pangkat dan banyak peubah; 46–56 distribusi terhadap jumlah/selisih; 57–98 pembagian angka, radikan pecahan, variabel dan rasionalisasi satu akar; 99–118 konjugat dengan angka; 119–152 kelompok berpangkat, indeks simbolik, domain, konjugat variabel, rasionalisasi pembilang dan seluruh review.
+
+Untuk latihan standar tanda peubah dinyatakan eksplisit. Jika denominator berisi radikal, pertahankan syarat bukan nol. Jika konjugat bisa nol, tulis cabang yang masih bermakna dalam bentuk asal. Kerjakan satu keluarga contoh dulu lalu campurkan metode.
 
 1. Kalikan dan sederhanakan $\sqrt{3}\cdot \sqrt{14}$ dengan peubah nonnegatif.
 2. Kalikan dan sederhanakan $\sqrt{5}\cdot \sqrt{18}$ dengan peubah nonnegatif.
@@ -21101,7 +21535,9 @@ Kerjakan tanpa melihat pembahasan. Nomor 1–6 produk/distribusi; 7–10 pembagi
 - Konjugat dari $A+B$ ialah $A-B$, hasil kali selisih kuadrat. Mulai dari persamaan yang tepat dan kalikan pembilang serta denominator dengan angka nonnol yang sama. Bila konjugat nol tetapi denominator asal nonnol, evaluasi cabang itu dari bentuk asal.
 - Rasionalkan numerator maupun denominator sesuai tujuan. Pembatalan perubahan radikal harus dibuktikan, bukan dihafal.
 
-**Jejak audit.** R2 §9.4.1–9.4.5: sifat produk dua arah, simplify-first/multiply-first, angka/koefisien/tanda, banyak peubah, kelompok, distribusi (contoh 9.34–9.36 visual) dan praktik. §9.4.6–9.4.7: seluruh keluarga angka, peubah, kuadrat, pangkat tinggi/kelompok, tiga akar dan indeks simbolik, distribusi dengan plus/minus dan kelima review. R2 §9.5.1–9.5.5: hasil bagi dua arah, rasionalisasi denominator satu akar, angka/pecahan/peubah/kelompok, polinomial faktorisasi dan indeks; §9.5.6–9.5.8: konjugat, denominator binomial, numerator angka/radikal, peubah dan praktik; §9.5.9–9.5.10: seluruh keluarga quotient, denominator monomial/polinomial, numerator nol, dua akar/konstanta serta banyak peubah, kelima review termasuk pertidaksamaan majemuk kosong dan grafik slope-intercept. Domain penyebut, cabang konjugat nol (termasuk 9.338,9.340), pembilang dan denominator rasionalisasi R1, pembagian/produk campuran serta bukti berasal dari pengembangan orisinal. 152 latihan, 25 evaluasi, 177 pembahasan terpisah. 131 pemeriksaan simbolik tepat (dekomposisi akar koefisien/pangkat vs SymPy), 393 substitusi, 23 cek konjugat, 58 pemeriksaan formula narasi/manual (identitas eksak atau substitusi eksak pada domain), 19 instansiasi indeks. Soal domain/konsep dipertimbangkan terpisah.
+**Jejak audit.** R2 §9.4.1–9.4.5: sifat produk dua arah, simplify-first/multiply-first, angka/koefisien/tanda, banyak peubah, kelompok, distribusi (contoh 9.34–9.36 visual) dan praktik. §9.4.6–9.4.7: seluruh keluarga angka, peubah, kuadrat, pangkat tinggi/kelompok, tiga akar dan indeks simbolik, distribusi dengan plus/minus dan kelima review. R2 §9.5.1–9.5.5: hasil bagi dua arah, rasionalisasi denominator satu akar, angka/pecahan/peubah/kelompok, polinomial faktorisasi dan indeks; §9.5.6–9.5.8: konjugat, denominator binomial, numerator angka/radikal, peubah dan praktik; §9.5.9–9.5.10: seluruh keluarga quotient, denominator monomial/polinomial, numerator nol, dua akar/konstanta serta banyak peubah, kelima review termasuk pertidaksamaan majemuk kosong dan grafik slope-intercept.
+
+Domain penyebut, cabang konjugat nol (termasuk 9.338,9.340), pembilang dan denominator rasionalisasi R1, pembagian/produk campuran serta bukti berasal dari pengembangan orisinal. 152 latihan, 25 evaluasi, 177 pembahasan terpisah. 131 pemeriksaan simbolik tepat (dekomposisi akar koefisien/pangkat vs SymPy), 393 substitusi, 23 cek konjugat, 58 pemeriksaan formula narasi/manual (identitas eksak atau substitusi eksak pada domain), 19 instansiasi indeks. Soal domain/konsep dipertimbangkan terpisah.
 
 Berikutnya Bab 3.3 C, R2 §9.6: jumlah dan selisih akar, distribusi, bentuk sejenis, produk binomial dan kuadrat, serta bentuk umum a+b√d dan invers/produk/rasionalisasi R1. Lalu 3.4 (§9.7) persamaan akar dengan seluruh latihan R1 yang tersisa dan E9. Jangan menutup R1 3 §2 sampai seluruh cakupannya benar-benar terbukti.
 
@@ -21357,7 +21793,9 @@ R2 §9.6 meninjau lima keterampilan yang diperlukan kembali. Contoh orisinal:
 4. $\sqrt{98u^7v^4}=7u^3v^2\sqrt{2u}$ bila $u\ge0$, tetapi domain asal juga membolehkan $u<0,v=0$; pada cabang itu nilai 0. Jika tidak ingin membatasi lebih dari asal, tulis cabang. Kasus $v=0$ membuat radikan nol, tidak berarti akar dari faktor negatif terpisah sah.
 5. Penyebut $4+\sqrt x$ perlu perlakuan cabang $x=16$, seperti §5.
 
-R1 menekankan positif, kuadrat, dan jarak. Untuk $a\ne0$, $a^2>0$ (tanda positif atau hasil kali dua negatif). Untuk $a=0$, $a^2=0$; klaim selalu positif untuk semua real salah. Dari definisi nilai mutlak berdasarkan tanda, $|-t|=|t|$, sehingga $|a-b|=|b-a|$: jarak tidak bergantung arah. Dalam persamaan $|ax+b|=c$, $c<0$ mustahil; $c=0,a\ne0$ memberi satu solusi, $c>0,a\ne0$ memberi dua solusi $x=(c-b)/a$ dan $x=(-c-b)/a$. Jika $a=0$, semua real adalah solusi bila $|b|=c$ dan kosong bila tidak.
+R1 menekankan positif, kuadrat, dan jarak. Untuk $a\ne0$, $a^2>0$ (tanda positif atau hasil kali dua negatif). Untuk $a=0$, $a^2=0$; klaim selalu positif untuk semua real salah. Dari definisi nilai mutlak berdasarkan tanda, $|-t|=|t|$, sehingga $|a-b|=|b-a|$: jarak tidak bergantung arah.
+
+Dalam persamaan $|ax+b|=c$, $c<0$ mustahil; $c=0,a\ne0$ memberi satu solusi, $c>0,a\ne0$ memberi dua solusi $x=(c-b)/a$ dan $x=(-c-b)/a$. Jika $a=0$, semua real adalah solusi bila $|b|=c$ dan kosong bila tidak.
 
 **Epistemologi:** penyederhanaan hanya mengubah bentuk berdasarkan identitas yang terbukti dan domain. Contoh numerik bukan bukti umum. Rasionalisasi adalah representasi alternatif, bukan perubahan bilangan. Saat sebuah langkah mempunyai prasyarat, pemeriksaan domain harus dibawa bersama ekspresi.
 
@@ -21715,7 +22153,9 @@ Jika salah mengumpulkan radikan, kembali ke §§1–2; jika suku silang hilang, 
 
 ### Bab 3.4 A — Persamaan akar: pembatasan domain, pengkuadratan dan model
 
-**Sumber akademik:** Ellis–Burzynski, *Elementary Algebra* (2009/PDF 2010), §9.7 hlm. 699–704 (PDF 707–712), jawaban hlm. 723–724; Serge Lang, *Basic Mathematics*, Bab 3 §2 hlm. 64–70 (latihan persamaan beberapa akar, khususnya hlm. 70). H34 (akar utama) digunakan kembali; istilah *extraneous* (H35) berasal dari Latin *extraneus*, dari luar, di sini maksudnya calon yang berada di luar himpunan solusi persamaan awal. Kredit istilah persamaan dan logika telah diberikan pada Bab 1.3–1.4. Penjelasan, soal, dan model angka berikut orisinal.
+**Sumber akademik:** Ellis–Burzynski, *Elementary Algebra* (2009/PDF 2010), §9.7 hlm. 699–704 (PDF 707–712), jawaban hlm. 723–724; Serge Lang, *Basic Mathematics*, Bab 3 §2 hlm. 64–70 (latihan persamaan beberapa akar, khususnya hlm. 70). H34 (akar utama) digunakan kembali; istilah *extraneous* (H35) berasal dari Latin *extraneus*, dari luar, di sini maksudnya calon yang berada di luar himpunan solusi persamaan awal.
+
+Kredit istilah persamaan dan logika telah diberikan pada Bab 1.3–1.4. Penjelasan, soal, dan model angka berikut orisinal.
 
 #### 1. Akar di dalam persamaan: ia adalah fungsi dengan syarat
 
@@ -22232,7 +22672,9 @@ Peta ini mengubah daftar tujuan menjadi sesuatu yang dapat dilakukan di atas ker
 
 **Akar:** untuk $a>0$, ada tepat dua real $t$ dengan $t^2=a$, yaitu $\sqrt a$ dan $-\sqrt a$. Untuk $a=0$, hanya nol; untuk $a<0$, tidak ada real. Tanda radikal menentukan radikan, sedangkan minus di luar menentukan lawan akar utama. Khusus $\sqrt{a^2}=|a|$ untuk semua real, bukan selalu $a$.
 
-Bilangan rasional nonnegatif adalah kuadrat rasional bila akar utamanya rasional. Contoh $49/121$ kuadrat rasional, akar $7/11$. Jika radikan integer positif bukan kuadrat, akarnya irasional (bukti faktorisasi prima di 3.3 C). Untuk radikan rasional nonnegatif, gunakan pecahan dalam bentuk paling sederhana; pembilang dan penyebut harus kuadrat integer agar akarnya rasional. Jangan memakai klaim “radikan bukan kuadrat” tanpa menyebut kelas bilangan: setiap real nonnegatif adalah kuadrat dari suatu real.
+Bilangan rasional nonnegatif adalah kuadrat rasional bila akar utamanya rasional. Contoh $49/121$ kuadrat rasional, akar $7/11$. Jika radikan integer positif bukan kuadrat, akarnya irasional (bukti faktorisasi prima di 3.3 C).
+
+Untuk radikan rasional nonnegatif, gunakan pecahan dalam bentuk paling sederhana; pembilang dan penyebut harus kuadrat integer agar akarnya rasional. Jangan memakai klaim “radikan bukan kuadrat” tanpa menyebut kelas bilangan: setiap real nonnegatif adalah kuadrat dari suatu real.
 
 **Produk:** $\sqrt a\sqrt b=\sqrt{ab}$ bila $a,b\ge0$. Jika salah satu negatif, di sistem real akar faktor mungkin tidak terdefinisi bahkan jika $ab\ge0$. **Hasil bagi:** $\sqrt a/\sqrt b=\sqrt{a/b}$ dengan $a\ge0,b>0$. Bila $a/b\ge0$ karena keduanya negatif, akar quotient asli bisa hidup tetapi pemisahan faktor tidak hidup.
 
@@ -22276,7 +22718,13 @@ $\sqrt{6(x-1)}=x-1$ mengharuskan $x\ge1$. Letakkan $t=x-1\ge0$. Kuadrat memberi 
 
 $\sqrt{x^2+12}+4=x$ tidak ada solusi: $\sqrt{x^2+12}>|x|\ge x$. Menambahkan 4 hanya memperbesar sisi kiri. Ini bukti urutan, bukan hasil pembulatan.
 
-**Audit editorial sumber:** R2 hlm. 710 butir 9.563 hanya memuat ekspresi akar tanpa ruas kesamaan; tidak cukup informasi untuk menentukan himpunan solusi persamaan tertentu. Paket ini menggantinya dengan soal baru yang lengkap dan satu pertanyaan domain yang jelas perintahnya, bukan merekonstruksi soal yang hilang. Kunci 9.566(b), hlm. 726, mencetak jarak sekitar 12,31 cm; dari angka model sumber hasil aljabar adalah $\sqrt{224/42}=\sqrt{16/3}\approx2,31$ cm. Angka 12,31 bukan hasil persamaan tersebut. Kunci soal pendulum 9.477 menuliskan cm ketika soal meminta ft; satuan harus diperiksa. Sejumlah kunci bentuk kuadrat polinomial (misalnya 9.492/572/573) mengeluarkan faktor tanpa nilai mutlak; kita mempertahankan mutlak kecuali domain memberi tanda yang diperlukan. Pada soal 9.574 penyebut jumlah dapat mempunyai konjugat nol; cabang sah tidak boleh dibuang. Klaim cakupan berarti seluruh keterampilan ditulis dengan koreksi penalaran, bukan setiap kesalahan cetak ditiru.
+**Audit editorial sumber:** R2 hlm. 710 butir 9.563 hanya memuat ekspresi akar tanpa ruas kesamaan; tidak cukup informasi untuk menentukan himpunan solusi persamaan tertentu. Paket ini menggantinya dengan soal baru yang lengkap dan satu pertanyaan domain yang jelas perintahnya, bukan merekonstruksi soal yang hilang.
+
+Kunci 9.566(b), hlm. 726, mencetak jarak sekitar 12,31 cm; dari angka model sumber hasil aljabar adalah $\sqrt{224/42}=\sqrt{16/3}\approx2,31$ cm. Angka 12,31 bukan hasil persamaan tersebut. Kunci soal pendulum 9.477 menuliskan cm ketika soal meminta ft; satuan harus diperiksa.
+
+Sejumlah kunci bentuk kuadrat polinomial (misalnya 9.492/572/573) mengeluarkan faktor tanpa nilai mutlak; kita mempertahankan mutlak kecuali domain memberi tanda yang diperlukan. Pada soal 9.574 penyebut jumlah dapat mempunyai konjugat nol; cabang sah tidak boleh dibuang.
+
+Klaim cakupan berarti seluruh keterampilan ditulis dengan koreksi penalaran, bukan setiap kesalahan cetak ditiru.
 
 #### 4. Cara memakai paket
 
@@ -22626,11 +23074,15 @@ Target 20/25; soal 3, 7, 8, 9, 20, 21 dan 24 adalah batas keselamatan konseptual
 - Butir 18–24: 3.4 A, isolasi akar, catat tanda, kuadrat dan cek setiap calon.
 - Butir 25: model dan domain integer, hasil balik mesti memberi target saat disubstitusikan.
 
-Audit paket: sumber dibaca sampai akhir Bab 9 termasuk seluruh paket jawaban, 130 latihan tambahan baru dan 25 soal evaluasi baru dengan 155 pembahasan; 108 pemeriksaan simbolik eksak, 312 substitusi eksak, 52 pemeriksaan cabang/domain, 34 pemeriksaan himpunan solusi dengan domain real dan filter calon; soal konsep, unit model dan identitas naratif ditinjau. Ini memastikan cakupan paket, bukan memastikan pembaca sudah menguasai konsep. Bila gerbang belum tercapai, ulangi kelompok terkait, bukan hanya kunci.
+Audit paket: sumber dibaca sampai akhir Bab 9 termasuk seluruh paket jawaban, 130 latihan tambahan baru dan 25 soal evaluasi baru dengan 155 pembahasan; 108 pemeriksaan simbolik eksak, 312 substitusi eksak, 52 pemeriksaan cabang/domain, 34 pemeriksaan himpunan solusi dengan domain real dan filter calon; soal konsep, unit model dan identitas naratif ditinjau.
+
+Ini memastikan cakupan paket, bukan memastikan pembaca sudah menguasai konsep. Bila gerbang belum tercapai, ulangi kelompok terkait, bukan hanya kunci.
 
 ### Bab 4.1 A — Ekspresi rasional, domain dan reduksi faktor
 
-**Sumber akademik:** Ellis–Burzynski, *Elementary Algebra* (2009/PDF 2010), §§8.2–8.3 hlm. 546–561 (PDF 554–569, sampai heading §8.4), jawaban terkait hlm. 638–640. Hlm. 546,552,556–557,639–640 diperiksa visual untuk cakupan akar, koefisien, tanda dan notasi. Kredit rasional/pecahan, faktor dan domain telah diberikan pada 0.3, 1.1–1.2, 3.1–3.2; *cancel* secara historis terkait mencoret melalui tanda (H36), matematika di sini berarti membagi faktor nonnol yang sama. Uraian, contoh dan latihan baru.
+**Sumber akademik:** Ellis–Burzynski, *Elementary Algebra* (2009/PDF 2010), §§8.2–8.3 hlm. 546–561 (PDF 554–569, sampai heading §8.4), jawaban terkait hlm. 638–640. Hlm. 546,552,556–557,639–640 diperiksa visual untuk cakupan akar, koefisien, tanda dan notasi.
+
+Kredit rasional/pecahan, faktor dan domain telah diberikan pada 0.3, 1.1–1.2, 3.1–3.2; *cancel* secara historis terkait mencoret melalui tanda (H36), matematika di sini berarti membagi faktor nonnol yang sama. Uraian, contoh dan latihan baru.
 
 #### 1. Dari pecahan angka menjadi ekspresi rasional
 
@@ -22815,7 +23267,11 @@ Pada kedua contoh, pembilang dapat difaktorkan dahulu, atau bagi setiap suku den
 
 ##### Bentuk paling sederhana dan kelas koefisien
 
-Dalam polinomial rasional/integer yang biasa kita kerjakan, pecahan mencapai bentuk rendah bila numerator dan denominator tidak berbagi faktor nonkonstan; faktor konstan dapat dinormalisasi (misal penyebut terdepan positif). Pada polinomial real, semua konstanta nonnol unit, sehingga faktor konstan bukan penghalang. Pada peubah tunggal, jika ada faktor bersama tidak konstan, setiap penghilangan menurunkan derajat denominator, sehingga proses berhenti. Bukti formal algoritme FPB polinomial menyusul pembagian. Jangan mengklaim bentuk unik tanpa menentukan konvensi dan kelas koefisien. Numerator nol selalu dapat dinyatakan 0 dengan domain asal, sekalipun penulisan baru tidak punya denominator.
+Dalam polinomial rasional/integer yang biasa kita kerjakan, pecahan mencapai bentuk rendah bila numerator dan denominator tidak berbagi faktor nonkonstan; faktor konstan dapat dinormalisasi (misal penyebut terdepan positif).
+
+Pada polinomial real, semua konstanta nonnol unit, sehingga faktor konstan bukan penghalang. Pada peubah tunggal, jika ada faktor bersama tidak konstan, setiap penghilangan menurunkan derajat denominator, sehingga proses berhenti.
+
+Bukti formal algoritme FPB polinomial menyusul pembagian. Jangan mengklaim bentuk unik tanpa menentukan konvensi dan kelas koefisien. Numerator nol selalu dapat dinyatakan 0 dengan domain asal, sekalipun penulisan baru tidak punya denominator.
 
 #### 7. Sepuluh review sumber dan catatan editorial
 
@@ -22833,7 +23289,9 @@ Review §8.3:
 4. Bentuk $ax+by=c$ disebut bentuk standar persamaan linear dua peubah bila $a,b$ tidak keduanya nol.
 5. Domain $5/(x^2-2x-35)$ mengecualikan $x=7,-5$.
 
-**Audit editorial:** contoh 8.32 hlm. 556 berhasil mencoret faktor dan memperoleh pembilang $x+2$ tetapi kalimat selanjutnya mencetak $x-2$; alasan faktor tetap menunjukkan bentuk pertama benar. Contoh 8.35 di halaman sama mencetak denominator akhir $x-1$ meskipun faktor yang tersisa adalah $x+1$, serta tidak mengecualikan $x=0$; bentuk yang benar mengikuti faktor actual denominator $2x(x-6)(x+1)$. Soal 8.26 hlm. 552 memiliki diskriminan positif bukan kuadrat, jadi penyelesaian domain memerlukan akar real irasional, bukan hanya faktor integer. Banyak jawaban reduksi hlm. 639–640 menuliskan bentuk akhir tanpa batas; kita selalu memelihara domain asal. Sumber dibaca, diuji, dan penjelasan matematika dipakai sebagai dasar, bukan otoritas teks semata.
+**Audit editorial:** contoh 8.32 hlm. 556 berhasil mencoret faktor dan memperoleh pembilang $x+2$ tetapi kalimat selanjutnya mencetak $x-2$; alasan faktor tetap menunjukkan bentuk pertama benar. Contoh 8.35 di halaman sama mencetak denominator akhir $x-1$ meskipun faktor yang tersisa adalah $x+1$, serta tidak mengecualikan $x=0$; bentuk yang benar mengikuti faktor actual denominator $2x(x-6)(x+1)$.
+
+Soal 8.26 hlm. 552 memiliki diskriminan positif bukan kuadrat, jadi penyelesaian domain memerlukan akar real irasional, bukan hanya faktor integer. Banyak jawaban reduksi hlm. 639–640 menuliskan bentuk akhir tanpa batas; kita selalu memelihara domain asal. Sumber dibaca, diuji, dan penjelasan matematika dipakai sebagai dasar, bukan otoritas teks semata.
 
 #### 8. Latihan bertingkat (160 soal)
 
@@ -23429,7 +23887,11 @@ Hasil produk boleh nol jika numerator salah satu faktor nol dan semua denominato
 4. “Lima kurang dari tiga kali suatu bilangan sama dengan tujuh lebih dari bilangan itu”: $3x-5=x+7$.
 5. $\frac{x^2-8x+16}{x^2-16}=\frac{x-4}{x+4}$, $x\ne4,-4$.
 
-Sumber contoh 8.46 hlm. 563 memperoleh bentuk faktor $-4(x+1)$ tetapi bentuk ekspansi tercetak $-4x-1$; distribusi yang benar memberi $-4x-4$. Kunci 8.185 pada hlm. 642 tidak cocok dengan faktor dari soal hlm. 567; setelah faktorisasi dan pencoretan yang benar, sisa $(2a+1)(a-3)/[(3a+1)(a-1)]$, domain $a\ne2,-1/3,-3,1$. Kunci 8.207 pada hlm. 642 tidak sesuai dengan pembagian polinomial $(x+3)$ dalam soal hlm. 568; hasil $1/(x+4)$ dengan $x\ne-1,-4,-3$. Posisi numerator/denominator pada 8.200–201 diverifikasi visual agar tidak menukar komponen dari ekstraksi teks. Soal 8.205 memuat denominator kuadrat dengan akar real irasional; domain mesti tetap mencatat akar-akar tersebut. Seluruh penalaran di contoh dan latihan baru mengikuti identitas, bukan menyalin jawaban sumber.
+Sumber contoh 8.46 hlm. 563 memperoleh bentuk faktor $-4(x+1)$ tetapi bentuk ekspansi tercetak $-4x-1$; distribusi yang benar memberi $-4x-4$. Kunci 8.185 pada hlm. 642 tidak cocok dengan faktor dari soal hlm. 567; setelah faktorisasi dan pencoretan yang benar, sisa $(2a+1)(a-3)/[(3a+1)(a-1)]$, domain $a\ne2,-1/3,-3,1$.
+
+Kunci 8.207 pada hlm. 642 tidak sesuai dengan pembagian polinomial $(x+3)$ dalam soal hlm. 568; hasil $1/(x+4)$ dengan $x\ne-1,-4,-3$. Posisi numerator/denominator pada 8.200–201 diverifikasi visual agar tidak menukar komponen dari ekstraksi teks.
+
+Soal 8.205 memuat denominator kuadrat dengan akar real irasional; domain mesti tetap mencatat akar-akar tersebut. Seluruh penalaran di contoh dan latihan baru mengikuti identitas, bukan menyalin jawaban sumber.
 
 #### 6. Latihan bertingkat (124 soal)
 
@@ -23761,7 +24223,9 @@ Audit: 124 latihan,25 evaluasi,149 pembahasan;155 pemeriksaan identitas eksak,46
 
 ### Bab 4.1 C — Perluasan ekspresi rasional dan penyebut bersama terkecil
 
-**Sumber akademik:** R2 Ellis–Burzynski (2009/PDF 2010), §8.5 hlm. 568–581 (PDF 576–589 hingga heading §8.6), jawaban hlm. 642–645. Visual hlm. 571,577,580 memeriksa contoh pembilang/penyebut target, faktor yang tidak membagi dan review. LCD (*least common denominator*, penyebut bersama terkecil) terkait kelipatan bersama terkecil di Bab 0.2–0.3; kredit kata *least*, *common*, *denominator* telah dibahas pada 0.3. Perluasan di sini adalah kebalikan reduksi Bab 4.1 A, dan akan dipakai pada penjumlahan. Penjelasan dan latihan dibuat baru.
+**Sumber akademik:** R2 Ellis–Burzynski (2009/PDF 2010), §8.5 hlm. 568–581 (PDF 576–589 hingga heading §8.6), jawaban hlm. 642–645. Visual hlm. 571,577,580 memeriksa contoh pembilang/penyebut target, faktor yang tidak membagi dan review. LCD (*least common denominator*, penyebut bersama terkecil) terkait kelipatan bersama terkecil di Bab 0.2–0.3; kredit kata *least*, *common*, *denominator* telah dibahas pada 0.3.
+
+Perluasan di sini adalah kebalikan reduksi Bab 4.1 A, dan akan dipakai pada penjumlahan. Penjelasan dan latihan dibuat baru.
 
 #### 1. Mengapa perlu memperbesar pecahan yang sudah sederhana?
 
@@ -23835,7 +24299,9 @@ Untuk
 \frac{3a}{b^2}=\frac{N}{b^3-4b}
 ```
 
-denominator target $b(b-2)(b+2)$ tidak memiliki faktor $b^2$. Jika ingin pecahan dengan numerator **polinomial**, tidak ada $N(a,b)$ yang memenuhi identitas, karena perkalian silang memberi $b^2N=3ab(b^2-4)$, sehingga $bN=3a(b^2-4)$ sebagai identitas; substitusi $b=0$ memberi $0=-12a$ untuk semua $a$, mustahil. Pada domain $b\ne0,\pm2$, numerator ekuivalen dapat ditulis sebagai ekspresi rasional $N=3a(b^2-4)/b$, tetapi itu bukan polinomial. Ini bukan prosedur perluasan sederhana yang diminta.
+denominator target $b(b-2)(b+2)$ tidak memiliki faktor $b^2$. Jika ingin pecahan dengan numerator **polinomial**, tidak ada $N(a,b)$ yang memenuhi identitas, karena perkalian silang memberi $b^2N=3ab(b^2-4)$, sehingga $bN=3a(b^2-4)$ sebagai identitas; substitusi $b=0$ memberi $0=-12a$ untuk semua $a$, mustahil.
+
+Pada domain $b\ne0,\pm2$, numerator ekuivalen dapat ditulis sebagai ekspresi rasional $N=3a(b^2-4)/b$, tetapi itu bukan polinomial. Ini bukan prosedur perluasan sederhana yang diminta.
 
 Pada kasus umum, bila numerator asal memiliki faktor yang dapat dibagi, mungkin target bukan kelipatan denominator asal tetapi tetap dapat dibangun dari **bentuk tereduksi**. Contoh $(x+3)/(x+3)=1$ dengan $x\ne-3$ dapat ditulis $(x-2)/(x-2)$ pada domain irisan $x\ne-3,2$. Ini tidak membuat denominator target kelipatan denominator asal; reduksi dulu lalu perluasan berbeda dari membangun langsung melalui satu polinomial $K$.
 
@@ -23847,7 +24313,9 @@ Untuk beberapa pecahan $P_i/Q_i$, penyebut bersama adalah polinomial $L$ yang da
 
 Dalam aritmetika, LCD adalah KPK positif dari denominator integer. Contoh denominator 14,21,30 mempunyai prima $14=2\cdot7$, $21=3\cdot7$, $30=2\cdot3\cdot5$. Ambil pangkat maksimum, $2\cdot3\cdot5\cdot7=210$.
 
-Dalam aljabar, LCD adalah kelipatan bersama polinomial nonnol dengan derajat minimum. Pada polinomial satu peubah dengan koefisien rasional atau real, faktor tak terurai menentukan kelipatan. Untuk contoh dasar ini kita memakai faktorisasi yang sudah tersedia dan, agar koefisien integer nyaman, memilih KPK positif dari koefisien numerik. Dalam medan rasional, faktor konstan nonnol adalah unit; misalnya 6x dan x berbeda faktor konstan tapi sama derajat dan kelipatan secara rasional. Tidak ada “nilai numerik terkecil” LCD pada semua $x$. Pilihan normalisasi koefisien positif/integer adalah konvensi yang sesuai buku sumber; derajat minimum dan faktor pangkat adalah hal utama.
+Dalam aljabar, LCD adalah kelipatan bersama polinomial nonnol dengan derajat minimum. Pada polinomial satu peubah dengan koefisien rasional atau real, faktor tak terurai menentukan kelipatan. Untuk contoh dasar ini kita memakai faktorisasi yang sudah tersedia dan, agar koefisien integer nyaman, memilih KPK positif dari koefisien numerik.
+
+Dalam medan rasional, faktor konstan nonnol adalah unit; misalnya 6x dan x berbeda faktor konstan tapi sama derajat dan kelipatan secara rasional. Tidak ada “nilai numerik terkecil” LCD pada semua $x$. Pilihan normalisasi koefisien positif/integer adalah konvensi yang sesuai buku sumber; derajat minimum dan faktor pangkat adalah hal utama.
 
 Apabila factorization tersedia sebagai
 
@@ -23856,7 +24324,9 @@ Q_1=c_1 F_1^{a_1}F_2^{b_1}\cdots,\quad
 Q_2=c_2 F_1^{a_2}F_2^{b_2}\cdots,
 ```
 
-setiap kelipatan bersama membutuhkan setidaknya $\max(a_1,a_2)$ untuk faktor $F_1$, dst. Mengambil maksimum tiap faktor cukup karena setiap denominator membagi produk itu. Maka produk tersebut dengan KPK koefisien integer adalah LCD menurut konvensi. Bukti keunikan faktorisasi polinomial lengkap berada di aljabar lanjutan; untuk keluarga faktor yang kita pakai, dapat memeriksa keterbagian secara langsung. Jangan mengambil minimum (itu FPB) atau mengalikan semua denominator tanpa menghapus duplikasi faktor.
+setiap kelipatan bersama membutuhkan setidaknya $\max(a_1,a_2)$ untuk faktor $F_1$, dst. Mengambil maksimum tiap faktor cukup karena setiap denominator membagi produk itu. Maka produk tersebut dengan KPK koefisien integer adalah LCD menurut konvensi.
+
+Bukti keunikan faktorisasi polinomial lengkap berada di aljabar lanjutan; untuk keluarga faktor yang kita pakai, dapat memeriksa keterbagian secara langsung. Jangan mengambil minimum (itu FPB) atau mengalikan semua denominator tanpa menghapus duplikasi faktor.
 
 ##### Menemukan LCD menurut keluarga
 
@@ -23929,7 +24399,9 @@ LCD $L=x^2(x+4)(x+3)(x-3)^2$ dan domain $x\ne0,-4,-3,3$. Pembilang baru berturut
 4. $(y^2-4y-12)/(y-6)=(y-6)(y+2)/(y-6)=y+2$, $y\ne6$.
 5. $\frac{x^2-8x+16}{x^2-2x-8}\div\frac{x^2+x-12}{x^2+3x}=\frac{(x-4)^2}{(x-4)(x+2)}\frac{x(x+3)}{(x+4)(x-3)}=\frac{x(x+3)(x-4)}{(x+2)(x+4)(x-3)}$, domain $x\ne4,-2,0,-3,-4,3$.
 
-**Audit editorial:** contoh 8.63 hlm. 571 menyebut target numerator $5x^2-20x$, namun baris akhir mencetak $5x^2-20$ dan $N=5x^2-20$. Proses faktor $x-4$ yang benar menentukan denominator $N=(x+3)(x-4)$, domain $x\ne-3,4$; titik $x=0$ masih sah. Soal 8.249 hlm. 577 memberi denominator target $b^3-b$ dari denominator asal $b^2$; bukan kelipatan polinomial dan numerator $2a$ tidak membatalkan kekurangan faktor $b$. Tidak ada numerator polinomial yang cocok secara umum; kita ajarkan keluarga ini melalui contoh baru dengan batasnya. Seluruh perluasan dan LCD membawa domain dan memperjelas pilihan koefisien.
+**Audit editorial:** contoh 8.63 hlm. 571 menyebut target numerator $5x^2-20x$, namun baris akhir mencetak $5x^2-20$ dan $N=5x^2-20$. Proses faktor $x-4$ yang benar menentukan denominator $N=(x+3)(x-4)$, domain $x\ne-3,4$; titik $x=0$ masih sah.
+
+Soal 8.249 hlm. 577 memberi denominator target $b^3-b$ dari denominator asal $b^2$; bukan kelipatan polinomial dan numerator $2a$ tidak membatalkan kekurangan faktor $b$. Tidak ada numerator polinomial yang cocok secara umum; kita ajarkan keluarga ini melalui contoh baru dengan batasnya. Seluruh perluasan dan LCD membawa domain dan memperjelas pilihan koefisien.
 
 #### 7. Latihan bertingkat (143 soal)
 
@@ -24508,7 +24980,9 @@ Tarik satu garis lurus melalui keempat titik, bukan menghubungkan sebagai tangga
 - Produk: $\frac{x^2-6x+8}{x^2+7x+12}\cdot\frac{x^2+5x+6}{x^2-6x+8}=\frac{(x+2)(x+3)}{(x+3)(x+4)}=\frac{x+2}{x+4}$, domain $x\ne2,4,-3,-4$.
 - Target numerator: $(x+4)/(x-3)=N/(x^2-5x+6)$, denominator target $(x-3)(x-2)$, maka $N=(x+4)(x-2)$ pada $x\ne3,2$.
 
-Contoh 8.84 hlm. 582 menuliskan tanda konstanta berbeda pada satu langkah kurung numerator terakhir; gunakan tanda dari soal asli. Contoh 8.86 hlm. 584 mencetak denominator akhir $(b-3)(b-2)$ yang tidak konsisten dengan LCD $(b-3)(b+2)$; bentuk yang benar mempertahankan LCD. Contoh 8.87 di halaman sama menyebut LCD tanpa koefisien 4, tetapi perhitungan integer memakainya; konvensi koefisien perlu jelas. Soal 8.390–392 diperiksa visual untuk cakupan denominator dan tanda. Seperti bab sebelumnya, setiap kesetaraan di sini berlaku pada domain irisan asal, bukan klaim bahwa ekspresi yang berbeda mempunyai domain sama secara otomatis.
+Contoh 8.84 hlm. 582 menuliskan tanda konstanta berbeda pada satu langkah kurung numerator terakhir; gunakan tanda dari soal asli. Contoh 8.86 hlm. 584 mencetak denominator akhir $(b-3)(b-2)$ yang tidak konsisten dengan LCD $(b-3)(b+2)$; bentuk yang benar mempertahankan LCD.
+
+Contoh 8.87 di halaman sama menyebut LCD tanpa koefisien 4, tetapi perhitungan integer memakainya; konvensi koefisien perlu jelas. Soal 8.390–392 diperiksa visual untuk cakupan denominator dan tanda. Seperti bab sebelumnya, setiap kesetaraan di sini berlaku pada domain irisan asal, bukan klaim bahwa ekspresi yang berbeda mempunyai domain sama secara otomatis.
 
 #### 8. Latihan bertingkat (128 soal)
 
@@ -24848,7 +25322,9 @@ Audit: 128 latihan,25 evaluasi,153 pembahasan;104 pemeriksaan identitas eksak da
 
 ### Bab 4.1 E — Pecahan rasional kompleks: dua metode dan domain berlapis
 
-**Sumber akademik:** R2 Ellis–Burzynski (2009/PDF 2010), §8.9 hlm. 610–618 (PDF 618–626, sampai heading §8.10), jawaban hlm. 650–652. Visual hlm. 613,617 memastikan susunan quotient bertingkat, latihan dua metode dan model. Istilah *complex* berasal dari Latin *complexus* (H37), berkaitan dengan bagian yang saling terjalin. Di sini *complex fraction* berarti pecahan bertingkat, **bukan bilangan kompleks** seperti yang akan dipelajari pada Bab 13.1. Konsep denominator, LCD dan invers dari 4.1 A–D dipakai kembali. Penjelasan dan soal baru.
+**Sumber akademik:** R2 Ellis–Burzynski (2009/PDF 2010), §8.9 hlm. 610–618 (PDF 618–626, sampai heading §8.10), jawaban hlm. 650–652. Visual hlm. 613,617 memastikan susunan quotient bertingkat, latihan dua metode dan model.
+
+Istilah *complex* berasal dari Latin *complexus* (H37), berkaitan dengan bagian yang saling terjalin. Di sini *complex fraction* berarti pecahan bertingkat, **bukan bilangan kompleks** seperti yang akan dipelajari pada Bab 13.1. Konsep denominator, LCD dan invers dari 4.1 A–D dipakai kembali. Penjelasan dan soal baru.
 
 #### 1. Pecahan sederhana versus pecahan bertingkat
 
@@ -25001,7 +25477,9 @@ Model untuk pasangan kecepatan kolinear subluminal $|v_1|,|v_2|<c$; denominator 
 - Persamaan $\frac4{x-2}-\frac3{x+5}=0$ dengan $x\ne2,-5$: perkalian silang $4(x+5)=3(x-2)$, sehingga $x=-26$; substitusi $4/(-28)=3/(-21)=-1/7$. Metode persamaan rasional lengkap di 4.2.
 - Dua pipa mengisi satu tangki masing-masing 12 dan 8 menit. Dengan laju ideal tetap, total $1/12+1/8=5/24$ tangki per menit; waktu satu tangki $24/5$ menit. Asumsi laju independen, tanpa kebocoran. Model lengkap menyusul 4.2.
 
-Contoh 8.111 hlm. 613 mencetak denominator intermediate $2m^2+3m-1$ meskipun gabungan denominator sesungguhnya $2m^2+3m+1$; langkah selanjutnya dan hasil memakai tanda plus benar. Kunci 8.539–548 meminta dua metode pada contoh yang sama; paket ini memberi pasangan latihan yang harus diselesaikan dua kali, bukan menganggap satu metode cukup. Hlm. 617 §8.9 pada model relativitas mengatakan hanya berlaku dekat kelajuan cahaya; di sini diperjelas bahwa hukum relativistik juga berlaku di bawahnya, dengan penjumlahan klasik sebagai aproksimasi. Setiap denominator kecil dan utama diperiksa; hasil sederhana tetap merujuk domain asli.
+Contoh 8.111 hlm. 613 mencetak denominator intermediate $2m^2+3m-1$ meskipun gabungan denominator sesungguhnya $2m^2+3m+1$; langkah selanjutnya dan hasil memakai tanda plus benar. Kunci 8.539–548 meminta dua metode pada contoh yang sama; paket ini memberi pasangan latihan yang harus diselesaikan dua kali, bukan menganggap satu metode cukup.
+
+Hlm. 617 §8.9 pada model relativitas mengatakan hanya berlaku dekat kelajuan cahaya; di sini diperjelas bahwa hukum relativistik juga berlaku di bawahnya, dengan penjumlahan klasik sebagai aproksimasi. Setiap denominator kecil dan utama diperiksa; hasil sederhana tetap merujuk domain asli.
 
 #### 7. Latihan bertingkat (90 soal)
 
@@ -25379,7 +25857,9 @@ u^n-v^n=(u-v)\sum_{j=0}^{n-1}u^{n-1-j}v^j.
 
 Identitas berlaku untuk semua real. Setelah membagi, harus $u\ne v$. Pada $u=v$, polinomial hasil bernilai $nu^{n-1}$ (untuk $n=1$ langsung 1), namun pecahan asli tidak memiliki nilai. 
 
-Ambil $u=r,v=1$. Jumlah **geometri berhingga** (masing-masing suku didapat mengalikan rasio tetap) $1+r+\dots+r^{n-1}=(r^n-1)/(r-1)$ untuk $r\ne1$; untuk $r=1$, jumlahnya $n$. Tidak ada klaim konvergensi deret tak berhingga. Jika $n$ ganjil, pilih $v=-1$ sehingga $(r^n+1)/(r+1)=r^{n-1}-r^{n-2}+\cdots-r+1$, $r\ne-1$. Untuk $n$ genap, pembagian $r^n+1$ oleh $r+1$ menyisakan 2 berdasarkan teorema sisa. Contoh $n=3,5$ dapat dibuktikan dengan mengalikan balik masing-masing bentuk $r^2-r+1$ dan $r^4-r^3+r^2-r+1$.
+Ambil $u=r,v=1$. Jumlah **geometri berhingga** (masing-masing suku didapat mengalikan rasio tetap) $1+r+\dots+r^{n-1}=(r^n-1)/(r-1)$ untuk $r\ne1$; untuk $r=1$, jumlahnya $n$. Tidak ada klaim konvergensi deret tak berhingga.
+
+Jika $n$ ganjil, pilih $v=-1$ sehingga $(r^n+1)/(r+1)=r^{n-1}-r^{n-2}+\cdots-r+1$, $r\ne-1$. Untuk $n$ genap, pembagian $r^n+1$ oleh $r+1$ menyisakan 2 berdasarkan teorema sisa. Contoh $n=3,5$ dapat dibuktikan dengan mengalikan balik masing-masing bentuk $r^2-r+1$ dan $r^4-r^3+r^2-r+1$.
 
 #### 8. Identitas rasional dengan dua peubah dan lingkaran
 
@@ -26039,7 +26519,9 @@ Temukan hasil bagi, sisa dan domain untuk 1–18; sisanya sesuai instruksi. Kerj
 
 Target setidaknya 22 dari 25, dengan nomor 19, 21, 22 benar karena menguji keunikan, lubang domain dan penghentian. Kesalahan tanda: ulangi §3. Salah menghentikan: ulangi §5. Salah menghapus pembagi: ulangi Bab 4.1 A. Salah persamaan: ulangi Bab 1.3 A. Setelah memahami hasil bagi sebagai identitas dan bukan perluasan domain, kita masuk ke persamaan rasional dan pemodelan Bab 4.2.
 
-Catatan audit sumber: R2 contoh 8.119 memuat hasil akhir dengan eksponen utama 3 meskipun langkah bersusun pada hlm. 624 menunjukkan derajat 2; gunakan identitas perkalian balik dan derajat untuk menentukan bentuk benar. Hlm. 619 dan 652 memastikan kunci 8.585 memuat pecahan 2/a, bukan a kuadrat; ekstraksi teks tidak dipercaya untuk susunan bertingkat. Sumber R1 §6 dibaca ulang bersama Bab 0.3, 1.3 A–B, 2.1 B dan 4.1 A–F; model laju/satuan, tiket, campuran, penggantian/penguapan, kapasitas, bukti invers dan pencoretan serta identitas telah diajarkan. R1 Bab 8 tentang geometri lingkaran tetap mempunyai kewajiban lain dan tidak ditutup oleh identitas parameter ini.
+Catatan audit sumber: R2 contoh 8.119 memuat hasil akhir dengan eksponen utama 3 meskipun langkah bersusun pada hlm. 624 menunjukkan derajat 2; gunakan identitas perkalian balik dan derajat untuk menentukan bentuk benar.
+
+Hlm. 619 dan 652 memastikan kunci 8.585 memuat pecahan 2/a, bukan a kuadrat; ekstraksi teks tidak dipercaya untuk susunan bertingkat. Sumber R1 §6 dibaca ulang bersama Bab 0.3, 1.3 A–B, 2.1 B dan 4.1 A–F; model laju/satuan, tiket, campuran, penggantian/penguapan, kapasitas, bukti invers dan pencoretan serta identitas telah diajarkan. R1 Bab 8 tentang geometri lingkaran tetap mempunyai kewajiban lain dan tidak ditutup oleh identitas parameter ini.
 
 ### Bab 4.2 A — Persamaan rasional: kandidat, domain dan solusi
 
@@ -26049,7 +26531,9 @@ Catatan audit sumber: R2 contoh 8.119 memuat hasil akhir dengan eksponen utama 3
 
 Ekspresi $3/(x-1)$ memiliki nilai untuk setiap $x\ne1$. Persamaan $3/(x-1)=2$ meminta nilai tertentu. Domain adalah kumpulan semua masukan yang membuat **kedua ruas asli** bermakna; himpunan solusi adalah bagian domain yang membuat kesetaraan benar. 
 
-**Rational equation** (persamaan rasional) ialah persamaan yang kedua ruasnya merupakan ekspresi rasional atau jumlah dari ekspresi tersebut. Nama *rational* berasal dari Latin *ratio*, berkaitan dengan perbandingan/perhitungan, bukan penilaian bahwa persamaan lebih masuk akal. **Candidate** (kandidat) adalah nilai yang diperoleh dari persamaan hasil transformasi, istilah melalui Latin *candidatus*, calon. **Extraneous** (asing/semu), dari Latin *extraneus*, dari luar. Kandidat semu adalah nilai yang bukan solusi persamaan asli, walau menjadi solusi bentuk perantara. Di sini pengalian oleh LCD tidak menciptakan solusi palsu **di dalam domain**; jika muncul, biasanya kita meninggalkan domain atau salah menghitung.
+**Rational equation** (persamaan rasional) ialah persamaan yang kedua ruasnya merupakan ekspresi rasional atau jumlah dari ekspresi tersebut. Nama *rational* berasal dari Latin *ratio*, berkaitan dengan perbandingan/perhitungan, bukan penilaian bahwa persamaan lebih masuk akal.
+
+**Candidate** (kandidat) adalah nilai yang diperoleh dari persamaan hasil transformasi, istilah melalui Latin *candidatus*, calon. **Extraneous** (asing/semu), dari Latin *extraneus*, dari luar. Kandidat semu adalah nilai yang bukan solusi persamaan asli, walau menjadi solusi bentuk perantara. Di sini pengalian oleh LCD tidak menciptakan solusi palsu **di dalam domain**; jika muncul, biasanya kita meninggalkan domain atau salah menghitung.
 
 #### 2. Empat langkah yang tidak boleh dipertukarkan
 
@@ -26829,7 +27313,9 @@ Untuk $a,b>0$ dengan inlet waktu $a$, outlet $b$, waktu pengisian bersih
 t=\frac{ab}{b-a}\quad\text{hanya jika }b>a.
 ```
 
-Jika $b=a$ laju nol. Jika $b<a$ laju negatif. Pembatas ini berasal dari arah aliran dan domain fisik, bukan hanya dari larangan denominator nol. Untuk dua outlet dan satu inlet, jumlahkan semua laju dengan tanda. Misal inlet 8 jam dan dua outlet 24 serta 48 jam: $1/8-1/24-1/48=1/16$, jadi 16 jam. Jika inlet 6 jam dan dua outlet masing-masing 10 jam, bersih $-1/30$, tak bisa terisi. Tiga outlet juga sama: inlet 3 jam, outlet 12,15,20 jam, bersih $1/3-1/12-1/15-1/20=2/15$, waktu $15/2$ jam.
+Jika $b=a$ laju nol. Jika $b<a$ laju negatif. Pembatas ini berasal dari arah aliran dan domain fisik, bukan hanya dari larangan denominator nol. Untuk dua outlet dan satu inlet, jumlahkan semua laju dengan tanda.
+
+Misal inlet 8 jam dan dua outlet 24 serta 48 jam: $1/8-1/24-1/48=1/16$, jadi 16 jam. Jika inlet 6 jam dan dua outlet masing-masing 10 jam, bersih $-1/30$, tak bisa terisi. Tiga outlet juga sama: inlet 3 jam, outlet 12,15,20 jam, bersih $1/3-1/12-1/15-1/20=2/15$, waktu $15/2$ jam.
 
 Dua drain dari tangki penuh berbeda dengan satu inlet satu outlet: keduanya mengurangi isi; waktu kosong memakai jumlah magnitudo laju. Dua drain 9 dan 18 jam memberi 6 jam. Tiga inlet 5,10,20 jam memberi $1/5+1/10+1/20=7/20$, waktu $20/7$ jam.
 
@@ -28297,7 +28783,9 @@ Usahakan tanpa catatan. Untuk tiap hasil quotient, cantumkan domain semula. Untu
 
 #### 8. Matriks remediasi
 
-Target 22 benar dari 25, dengan semua butir domain dan kandidat terlarang tepat (1,4,7,14,17,18,22,23). Jika salah 1–6: kembali ke 4.1 A. Salah 7–8: 4.1 C. Salah 9–16: 4.1 B dan D. Salah 17–18: 4.2 A. Salah 19–21: 4.2 B (bukan sekadar aljabar, tulis satuan dan kelayakan). Salah 22–23: 4.1 E. Salah 24–25: 4.1 F. Ulangi paket dengan mengubah bilangan sambil mempertahankan struktur; verifikasi bentuk asli. Setelah itu lanjut ke persamaan kuadrat, bukan melompat ke kalkulus. Kelengkapan paket ini adalah audit materi sumber, bukan bukti seorang pembaca sudah lulus.
+Target 22 benar dari 25, dengan semua butir domain dan kandidat terlarang tepat (1,4,7,14,17,18,22,23). Jika salah 1–6: kembali ke 4.1 A. Salah 7–8: 4.1 C. Salah 9–16: 4.1 B dan D. Salah 17–18: 4.2 A. Salah 19–21: 4.2 B (bukan sekadar aljabar, tulis satuan dan kelayakan).
+
+Salah 22–23: 4.1 E. Salah 24–25: 4.1 F. Ulangi paket dengan mengubah bilangan sambil mempertahankan struktur; verifikasi bentuk asli. Setelah itu lanjut ke persamaan kuadrat, bukan melompat ke kalkulus. Kelengkapan paket ini adalah audit materi sumber, bukan bukti seorang pembaca sudah lulus.
 
 ### Bab 4.3 A — Persamaan kuadrat dan metode faktorisasi
 
@@ -28328,7 +28816,9 @@ $a$ adalah koefisien suku kuadrat, $b$ suku linear dan $c$ konstanta; huruf ini 
 | $1/x+x^2=2$ | bukan persamaan polinomial asli | domain $x\ne0$ |
 | $x^2+x+1=x^2+x+1$ | $0=0$ | identitas |
 
-Dalam bentuk $0=P(x)$, kita boleh menukar ruas berdasarkan simetri kesetaraan. Jika memilih memindahkan semua suku ke ruas lain, ketiga koefisien bisa berubah tanda sekaligus. Bentuk baku tidak intrinsik unik sampai pilihan normalisasi (misalnya koefisien utama 1). Yang tidak berubah adalah himpunan solusi. Persamaan dengan denominator peubah dapat menghasilkan persamaan kuadrat sesudah LCD, tetapi domain asal tetap harus dicatat dan klasifikasi bentuk tertulis tidak sama dengan polinomial hasil.
+Dalam bentuk $0=P(x)$, kita boleh menukar ruas berdasarkan simetri kesetaraan. Jika memilih memindahkan semua suku ke ruas lain, ketiga koefisien bisa berubah tanda sekaligus. Bentuk baku tidak intrinsik unik sampai pilihan normalisasi (misalnya koefisien utama 1).
+
+Yang tidak berubah adalah himpunan solusi. Persamaan dengan denominator peubah dapat menghasilkan persamaan kuadrat sesudah LCD, tetapi domain asal tetap harus dicatat dan klasifikasi bentuk tertulis tidak sama dengan polinomial hasil.
 
 **Epistemologi:** aturan klasifikasi adalah definisi; sifat jumlah akar adalah teorema. Polinomial berderajat dua belum tentu punya dua akar real; ia bisa punya nol, satu atau dua, dan tidak lebih dari dua (Bab 4.1 F). Kita perlu metode yang membuktikan semua solusi.
 
@@ -30141,7 +30631,9 @@ Maka
 \left(x+\frac b{2a}\right)^2=\frac{b^2-4ac}{4a^2}.
 ```
 
-Setiap langkah ekuivalen. Denominator $4a^2>0$. Jika pembilang negatif, ruas kanan negatif dan tidak ada real yang memenuhi. Jika pembilang nonnegatif, kita boleh mengambil kedua cabang. Hati-hati: $\sqrt{4a^2}=2|a|$, bukan $2a$ ketika $a<0$, dan bukan akar utama dengan dua tanda. Karena tanda $\pm$ luar menghasilkan satu himpunan dua cabang, mengganti $2|a|$ oleh $2a$ hanya menukar label cabang jika $a<0$; himpunannya sama. Untuk menghindari kebingungan, kalikan persamaan kuadrat di atas oleh $4a^2$ sebelum mengekstrak:
+Setiap langkah ekuivalen. Denominator $4a^2>0$. Jika pembilang negatif, ruas kanan negatif dan tidak ada real yang memenuhi. Jika pembilang nonnegatif, kita boleh mengambil kedua cabang. Hati-hati: $\sqrt{4a^2}=2|a|$, bukan $2a$ ketika $a<0$, dan bukan akar utama dengan dua tanda.
+
+Karena tanda $\pm$ luar menghasilkan satu himpunan dua cabang, mengganti $2|a|$ oleh $2a$ hanya menukar label cabang jika $a<0$; himpunannya sama. Untuk menghindari kebingungan, kalikan persamaan kuadrat di atas oleh $4a^2$ sebelum mengekstrak:
 
 ```math
 (2ax+b)^2=b^2-4ac.
@@ -30266,7 +30758,9 @@ Identitas $ax^2+bx+c=a(x+b/(2a))^2-\Delta/(4a)$ memperlihatkan bagaimana diskrim
 - $\sqrt{108}-\sqrt{75}=6\sqrt3-5\sqrt3=\sqrt3$.
 - Dengan melengkapkan kuadrat, $x^2-6x-16=0$ menjadi $(x-3)^2=25$, akar 8, −2.
 
-Kredit sumber: R2 Ellis–Burzynski §10.6 hlm. 755–763, jawaban 803–805; R1 Serge Lang Basic Mathematics Bab 4 hlm. 83–89 (seluruh derivasi melengkapkan kuadrat, rumus dan 16 latihan termasuk koefisien irasional serta permintaan solusi dalam sistem lebih besar). Koreksi mutlak, derivasi alternatif, pembuktian invers kompleks dan klasifikasi tanda merupakan pendalaman independen. Pengantar kompleks di sini memenuhi kewajiban latihan R1 Bab 4; seksinya sendiri pada R1 Bab 15 tetap terbuka untuk pembacaan dan audit penuh.
+Kredit sumber: R2 Ellis–Burzynski §10.6 hlm. 755–763, jawaban 803–805; R1 Serge Lang Basic Mathematics Bab 4 hlm. 83–89 (seluruh derivasi melengkapkan kuadrat, rumus dan 16 latihan termasuk koefisien irasional serta permintaan solusi dalam sistem lebih besar).
+
+Koreksi mutlak, derivasi alternatif, pembuktian invers kompleks dan klasifikasi tanda merupakan pendalaman independen. Pengantar kompleks di sini memenuhi kewajiban latihan R1 Bab 4; seksinya sendiri pada R1 Bab 15 tetap terbuka untuk pembacaan dan audit penuh.
 
 #### 9. Latihan bertingkat (137 soal)
 
@@ -31060,7 +31554,11 @@ Sisi kiri dapat menggambarkan kuadrat jarak relatif dua pusat pada bidang jika k
 
 Bila koefisien utama nonnol, gunakan diskriminan. Jika terdapat dua waktu kontak sah $t_1\le t_2$, selang model $t_2-t_1$ memiliki unit waktu yang sama dengan parameter. Jika satu akar, kontak menyinggung dan selang nol di model sederhana; jika tidak ada akar, tidak ada kontak yang diprediksi. Bila koefisien utama nol, gunakan persamaan linear atau identitas; dua akar tidak dijamin. 
 
-Contoh sintetis: posisi relatif $(2t-6,3)$, ambang 5 (satu unit panjang konsisten). Maka $(2t-6)^2+9=25$, $(2t-6)^2=16$, $2t-6=\pm4$, $t=1,5$. Selang 4 satuan waktu. Di antara keduanya, kiri tidak melebihi 25; sebelum dan sesudah, lebih besar. Contoh kedua dengan ambang bergerak: $(t-3)^2+(t+1)^2=(t+4)^2$, memberi $t^2-12t-6=0$ dan $t=6\pm\sqrt{42}$. Waktu kecil sekitar −0.48, boleh berarti sebelum epoch acuan jika model mengizinkan waktu negatif; ambang $t+4>0$ pada kedua akar. Selang $2\sqrt{42}$ unit. Model nyata memerlukan geometri, orbit, sistem waktu dan kalibrasi; angka sumber sejarah tidak direproduksi, durasi fisik tidak diklaim tanpa unit.
+Contoh sintetis: posisi relatif $(2t-6,3)$, ambang 5 (satu unit panjang konsisten). Maka $(2t-6)^2+9=25$, $(2t-6)^2=16$, $2t-6=\pm4$, $t=1,5$. Selang 4 satuan waktu. Di antara keduanya, kiri tidak melebihi 25; sebelum dan sesudah, lebih besar.
+
+Contoh kedua dengan ambang bergerak: $(t-3)^2+(t+1)^2=(t+4)^2$, memberi $t^2-12t-6=0$ dan $t=6\pm\sqrt{42}$. Waktu kecil sekitar −0.48, boleh berarti sebelum epoch acuan jika model mengizinkan waktu negatif; ambang $t+4>0$ pada kedua akar.
+
+Selang $2\sqrt{42}$ unit. Model nyata memerlukan geometri, orbit, sistem waktu dan kalibrasi; angka sumber sejarah tidak direproduksi, durasi fisik tidak diklaim tanpa unit.
 
 #### 9. Lima review
 
@@ -31634,7 +32132,9 @@ Persamaan $ax^2+bx+c=0$ meminta nilai $x$. Persamaan dua peubah
 y=ax^2+bx+c,\quad a\ne0,
 ```
 
-menetapkan seluruh pasangan $(x,y)$ yang memenuhi relasi. **Graph** (grafik) terkait Yunani *graphein*, menulis atau menggambar. Grafik matematis adalah kumpulan titik, bukan hanya kurva yang tinta atau pikselnya terlihat. **Parabola** dari Yunani *parabolē*, pembandingan atau penerapan; sekarang nama kurva keluarga kuadrat ini. Definisi geometri fokus dan direktriks menyusul di geometri analitik. **Vertex** (titik puncak), dari Latin *vertex*, puncak atau putaran; titik minimum untuk bukaan atas atau maksimum untuk bukaan bawah. **Axis** (sumbu), dari Latin *axis*, poros.
+menetapkan seluruh pasangan $(x,y)$ yang memenuhi relasi. **Graph** (grafik) terkait Yunani *graphein*, menulis atau menggambar. Grafik matematis adalah kumpulan titik, bukan hanya kurva yang tinta atau pikselnya terlihat.
+
+**Parabola** dari Yunani *parabolē*, pembandingan atau penerapan; sekarang nama kurva keluarga kuadrat ini. Definisi geometri fokus dan direktriks menyusul di geometri analitik. **Vertex** (titik puncak), dari Latin *vertex*, puncak atau putaran; titik minimum untuk bukaan atas atau maksimum untuk bukaan bawah. **Axis** (sumbu), dari Latin *axis*, poros.
 
 Pernyataan tentang grafik ini berlaku untuk seluruh real bila tidak ada domain tambahan. Grafik model fisik dapat dibatasi ke interval, seperti tinggi bola dari awal hingga tumbukan. Dua nilai akar real adalah dua titik potong sumbu horizontal $(x,0)$, bukan dua titik puncak.
 
@@ -32835,7 +33335,9 @@ Soal 1–2 koefisien, 3–11 faktor dan faktor nol, 12–18 ekstraksi, 19–25 f
 
 #### 9. Remediasi
 
-Target 31 benar dari 35. Butir 1–2: ulangi 4.3 A jika salah koefisien; 3–11: 4.3 A jika kehilangan akar nol atau mengira produk selain nol bisa dipisahkan; 12–18: 4.3 B jika salah tanda, domain akar atau kelompok; 19–27: 4.3 B–C untuk derivasi formula, kelas diskriminan dan solusi; 28–30: 4.3 D bila lupa konversi satuan atau kelayakan; 31–35: 4.3 E bila salah skala, puncak atau translasi. Syarat penting: tidak membenarkan jawaban sumber bila bertentangan dengan definisi dan tidak mengklaim lulus hanya karena membaca solusi. Selanjutnya paket dan materi sistem persamaan linear serta jembatan aljabar yang masih terbuka sesuai peta Basic Math.
+Target 31 benar dari 35. Butir 1–2: ulangi 4.3 A jika salah koefisien; 3–11: 4.3 A jika kehilangan akar nol atau mengira produk selain nol bisa dipisahkan; 12–18: 4.3 B jika salah tanda, domain akar atau kelompok; 19–27: 4.3 B–C untuk derivasi formula, kelas diskriminan dan solusi; 28–30: 4.3 D bila lupa konversi satuan atau kelayakan; 31–35: 4.3 E bila salah skala, puncak atau translasi.
+
+Syarat penting: tidak membenarkan jawaban sumber bila bertentangan dengan definisi dan tidak mengklaim lulus hanya karena membaca solusi. Selanjutnya paket dan materi sistem persamaan linear serta jembatan aljabar yang masih terbuka sesuai peta Basic Math.
 
 ### Bab 4.4 A — Persamaan linear dua peubah dan pasangan solusi
 
@@ -32847,7 +33349,11 @@ Persamaan satu peubah seperti $3x=12$ meminta satu nilai. Persamaan $y=4x-5$ mem
 
 **Ordered pair** (pasangan terurut) berarti objek dua komponen yang urutannya merupakan bagian dari identitasnya. Kata terurut tidak berarti bilangan harus menaik: $(5,-2)$ adalah pasangan terurut, tidak sama dengan $(-2,5)$. Dua pasangan sama tepat jika komponen pertama dan kedua masing-masing sama. Notasi $(a,b)$ juga dapat dipakai untuk interval terbuka dalam konteks lain; baca definisi yang sedang dipakai.
 
-**Independent variable** (peubah bebas), dari *independent* (tidak bergantung), ialah masukan yang dapat dipilih dalam domain model; **dependent variable** (peubah terikat/bergantung), dari Latin *dependere*, menggantung pada, ialah keluaran yang ditentukan relasi. Sumber menuliskan masukan di posisi pertama untuk tabel fungsi; itu konvensi yang sah jika dinyatakan. Untuk pasangan koordinat $(x,y)$, urutan tetap $x$ dahulu meskipun kita memilih $y$ sebagai data yang diberikan. Bila relasi $m=-2n+3$, kita bebas menetapkan urutan $(n,m)$ sebelum menuliskan pasangan. Jangan menukar urutan diam-diam.
+**Independent variable** (peubah bebas), dari *independent* (tidak bergantung), ialah masukan yang dapat dipilih dalam domain model; **dependent variable** (peubah terikat/bergantung), dari Latin *dependere*, menggantung pada, ialah keluaran yang ditentukan relasi.
+
+Sumber menuliskan masukan di posisi pertama untuk tabel fungsi; itu konvensi yang sah jika dinyatakan. Untuk pasangan koordinat $(x,y)$, urutan tetap $x$ dahulu meskipun kita memilih $y$ sebagai data yang diberikan.
+
+Bila relasi $m=-2n+3$, kita bebas menetapkan urutan $(n,m)$ sebelum menuliskan pasangan. Jangan menukar urutan diam-diam.
 
 Epistemologi: satu pasangan yang memenuhi tidak membuktikan semua pasangan yang memenuhi. Mendeskripsikan semua solusi memerlukan argumen dua arah. Nilai masukan yang belum dipilih tidak otomatis bernilai nol.
 
@@ -32875,7 +33381,9 @@ $b=7a-4$, diberi $a=r$ yang sembarang: pasangan $(r,7r-4)$ meliputi tak hingga s
 
 Koefisien besar tidak mengubah algoritme. $437x+213y=910$, $x=-200$. Maka $213y=910+87400=88310$, $y=88310/213$. Biarkan rasional eksak; kalkulator digunakan untuk pendekatan jika dibutuhkan.
 
-Contoh didaktik soal tanpa nilai yang disediakan: „$y-x=2$, jika $x=$ ...” tidak menentukan satu pasangan numerik tertentu. Kita tidak boleh mengisi nilai yang hilang secara sewenang-wenang dan mengklaim itu jawaban tunggal. Solusi umum $(r,r+2)$ jika $r$ bebas. Sumber 5.387 memakai simbol bintang sebagai nilai masukan (dikonfirmasi visual; ekstraksi teks mengosongkannya). Perlakukan simbol tersebut sebagai peubah arbitrer, bukan angka khusus; bentuk ini memperjelas cara memberi jawaban tanpa mengarang data.
+Contoh didaktik soal tanpa nilai yang disediakan: „$y-x=2$, jika $x=$ ...” tidak menentukan satu pasangan numerik tertentu. Kita tidak boleh mengisi nilai yang hilang secara sewenang-wenang dan mengklaim itu jawaban tunggal.
+
+Solusi umum $(r,r+2)$ jika $r$ bebas. Sumber 5.387 memakai simbol bintang sebagai nilai masukan (dikonfirmasi visual; ekstraksi teks mengosongkannya). Perlakukan simbol tersebut sebagai peubah arbitrer, bukan angka khusus; bentuk ini memperjelas cara memberi jawaban tanpa mengarang data.
 
 #### 3. Bentuk linear umum dan semua solusi
 
@@ -34210,13 +34718,19 @@ Target 22 dari 25; semua jawaban tentang domain literal (16–17), tanda pertida
 
 Pada garis bilangan, satu angka real memilih satu titik setelah asal dan satuan panjang ditetapkan. Di permukaan datar dua dimensi, satu angka saja tidak cukup untuk memilih satu titik: semua titik yang berada pada garis vertikal tertentu mempunyai koordinat horizontal sama. Kita memerlukan dua angka.
 
-**Plane** (bidang) berasal dari Latin *planus*, datar. Dua garis berpotongan yang berbeda menentukan satu bidang; ini fakta geometri yang akan dipelajari lebih lanjut. **Coordinate system** (sistem koordinat) berasal dari keluarga Latin *co-* (bersama) dan *ordinare* (mengatur); aturan yang menghubungkan posisi dengan angka. **Rectangular** (persegi-siku) dari *rectus* (lurus/tepat) dan *angulus* (sudut); sistem ini memakai dua sumbu saling tegak lurus, bertemu di nol. Nama Cartesian sering dipakai karena sejarah geometri analitik René Descartes, bukan berarti hanya ada satu jenis koordinat.
+**Plane** (bidang) berasal dari Latin *planus*, datar. Dua garis berpotongan yang berbeda menentukan satu bidang; ini fakta geometri yang akan dipelajari lebih lanjut. **Coordinate system** (sistem koordinat) berasal dari keluarga Latin *co-* (bersama) dan *ordinare* (mengatur); aturan yang menghubungkan posisi dengan angka.
+
+**Rectangular** (persegi-siku) dari *rectus* (lurus/tepat) dan *angulus* (sudut); sistem ini memakai dua sumbu saling tegak lurus, bertemu di nol. Nama Cartesian sering dipakai karena sejarah geometri analitik René Descartes, bukan berarti hanya ada satu jenis koordinat.
 
 Kita memilih sumbu horizontal $x$ dengan arah positif ke kanan, sumbu vertikal $y$ positif ke atas. Keduanya memiliki **origin** (asal), dari Latin *origo*, awal, pada $(0,0)$. Satuan jarak pada setiap sumbu dibaca dari skala. Pada kertas, kita biasa memakai satuan visual sama; grafik yang sengaja memakai skala berbeda tetap dapat dibaca jika label jelas, tetapi sudut dan bentuk visual dapat terdistorsi.
 
 #### 2. Pasangan terurut dan bijeksi posisi
 
-**Abscissa** (absis, koordinat horizontal) dari Latin *abscissa*, dipotong; **ordinate** (ordinat, koordinat vertikal) dari keluarga *ordinare*. Pada setiap pasangan $(a,b)$, pilih titik berjarak bertanda $a$ dari asal pada arah $x$, lalu $b$ pada arah $y$. Secara geometri, buat garis sejajar sumbu $y$ melalui koordinat $a$ di sumbu horizontal, dan garis sejajar sumbu $x$ melalui $b$ di sumbu vertikal. Titik perpotongannya unik. Sebaliknya setiap titik memiliki proyeksi unik pada kedua sumbu, sehingga menentukan satu pasangan real. Ini adalah korespondensi satu-satu (bijeksi; dari Latin *bi-* dua dan *jicere* melempar melalui istilah *bijection*): pemetaan dua arah tanpa dua pasangan berbeda berbagi titik.
+**Abscissa** (absis, koordinat horizontal) dari Latin *abscissa*, dipotong; **ordinate** (ordinat, koordinat vertikal) dari keluarga *ordinare*. Pada setiap pasangan $(a,b)$, pilih titik berjarak bertanda $a$ dari asal pada arah $x$, lalu $b$ pada arah $y$.
+
+Secara geometri, buat garis sejajar sumbu $y$ melalui koordinat $a$ di sumbu horizontal, dan garis sejajar sumbu $x$ melalui $b$ di sumbu vertikal. Titik perpotongannya unik. Sebaliknya setiap titik memiliki proyeksi unik pada kedua sumbu, sehingga menentukan satu pasangan real.
+
+Ini adalah korespondensi satu-satu (bijeksi; dari Latin *bi-* dua dan *jicere* melempar melalui istilah *bijection*): pemetaan dua arah tanpa dua pasangan berbeda berbagi titik.
 
 **Epistemologi:** korespondensi tersebut bergantung pada pilihan asal, arah dan satuan. Mengubah sistem koordinat dapat mengubah angka tanpa mengubah titik geometris. Titik bukan secara intrinsik angka $(3,5)$ sebelum sistem ditetapkan. 
 
@@ -34263,7 +34777,9 @@ Untuk $y=3x-2$, ambil sepuluh nilai $x$ antara −5 dan 4.
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | $y$ | −17 | −14 | −11 | −8 | −5 | −2 | 1 | 4 | 7 | 10 |
 
-Jika menggambarkan semua titik ini, pilih skala yang memuat −17 sampai 10. Tampak tersusun sepanjang garis. Untuk setiap $x$ real, $y=3x-2$; pada $x=0$ potongan vertikal −2, yang merupakan konstanta. Jika $x$ bertambah tepat 1, $y$ berubah sebanyak $3(x+1)-2-(3x-2)=3$. Jika $x$ berubah $d$, perubahan $y$ adalah $3d$. Ini alasan aljabar atas pola tabel, bukan hanya menebak garis dari sepuluh titik. Bukti bahwa seluruh grafik merupakan garis dan klasifikasi intersep akan dikembangkan pada bab 4.4 D. 
+Jika menggambarkan semua titik ini, pilih skala yang memuat −17 sampai 10. Tampak tersusun sepanjang garis. Untuk setiap $x$ real, $y=3x-2$; pada $x=0$ potongan vertikal −2, yang merupakan konstanta. Jika $x$ bertambah tepat 1, $y$ berubah sebanyak $3(x+1)-2-(3x-2)=3$.
+
+Jika $x$ berubah $d$, perubahan $y$ adalah $3d$. Ini alasan aljabar atas pola tabel, bukan hanya menebak garis dari sepuluh titik. Bukti bahwa seluruh grafik merupakan garis dan klasifikasi intersep akan dikembangkan pada bab 4.4 D.
 
 #### 6. Diagram pencar: pola tidak sama dengan bukti kausal
 
@@ -34279,7 +34795,9 @@ Empat set data di panel:
 - III: $(1,7),(2,3),(3,8),(4,1),(5,6),(6,4),(7,8),(8,2)$; tren tidak jelas, variasi besar.
 - IV: $(1,8),(2,5),(3,3),(4,1),(5,1),(6,3),(7,5),(8,8)$; hubungan berbentuk U, bukan monoton.
 
-Sumber memberi empat keluarga data observasional: durasi sebelum/sesudah perlakuan, tekanan produksi dan cacat, absensi/waktu terlambat, ukuran pesanan dan biaya satuan. Kita gunakan keluarga ekuivalen orisinal tanpa data asli atau klaim kausal: durasi tugas sebelum/sesudah perubahan prosedur, intensitas proses dan jumlah cacat, jam absensi dan keterlambatan (data sintetis tanpa penilaian individu), jumlah unit dan biaya per unit. Pola naik atau turun tidak membuktikan bahwa satu peubah menyebabkan yang lain. Faktor ketiga, pemilihan sampel dan variasi acak perlu dikendalikan dalam studi nyata. 
+Sumber memberi empat keluarga data observasional: durasi sebelum/sesudah perlakuan, tekanan produksi dan cacat, absensi/waktu terlambat, ukuran pesanan dan biaya satuan. Kita gunakan keluarga ekuivalen orisinal tanpa data asli atau klaim kausal: durasi tugas sebelum/sesudah perubahan prosedur, intensitas proses dan jumlah cacat, jam absensi dan keterlambatan (data sintetis tanpa penilaian individu), jumlah unit dan biaya per unit.
+
+Pola naik atau turun tidak membuktikan bahwa satu peubah menyebabkan yang lain. Faktor ketiga, pemilihan sampel dan variasi acak perlu dikendalikan dalam studi nyata.
 
 #### 7. Lima review sumber
 
@@ -35096,7 +35614,9 @@ Mulai dari intersep; setelah itu garis dengan satu peubah, bentuk tersamar dan d
 
 Jika grafik terbalik, baca kembali nomor sumbu dan kasus $x=k$ versus $y=k$. Bila dua intersep berimpit, gunakan tabel; bila pembagian tidak mungkin, jangan paksa rumus intersep. Ulangi pembuktian dua arah sampai dapat menerangkannya tanpa sekadar menunjuk gambar. Selanjutnya kita ukur perubahan arah lewat kemiringan.
 
-**Kredit sumber:** Ellis dan Burzynski, *Elementary Algebra* (R2), §7.4 hlm. 428–448, jawaban hlm. 516–523. Semua contoh, pembuktian pedagogis, data, soal dan gambar di sini ditulis ulang secara orisinal. Bentuk tabel vertikal sumber hlm. 436 pada pasangan dengan ordinat 2 salah cetak; definisi pasangan mengharuskan ordinat 2, bukan 0. Kasus garis berimpit dengan sumbu dan pembuktian parameterisasi merupakan pendalaman. R8 dan R1 tetap diaudit pada unit geometri masing-masing.
+**Kredit sumber:** Ellis dan Burzynski, *Elementary Algebra* (R2), §7.4 hlm. 428–448, jawaban hlm. 516–523. Semua contoh, pembuktian pedagogis, data, soal dan gambar di sini ditulis ulang secara orisinal. Bentuk tabel vertikal sumber hlm. 436 pada pasangan dengan ordinat 2 salah cetak; definisi pasangan mengharuskan ordinat 2, bukan 0.
+
+Kasus garis berimpit dengan sumbu dan pembuktian parameterisasi merupakan pendalaman. R8 dan R1 tetap diaudit pada unit geometri masing-masing.
 
 ### Bab 4.4 E — Kemiringan, intersep, dan menggambar dengan langkah
 
@@ -35120,7 +35640,9 @@ Di sini $B$ adalah koefisien persamaan umum, sedangkan $b$ adalah posisi potong 
 
 Contoh $5x+4y=12$: $4y=-5x+12$, kemudian $y=-5x/4+3$. Jadi $m=-5/4,b=3$. Jangan membagi satu suku saja. Contoh $-6x-2y=10$: $-2y=6x+10\Rightarrow y=-3x-5$. Contoh $3x-2y=0$: $y=3x/2+0$. Contoh $2y=7x-3$ belum dalam bentuk yang dimaksud sampai dibagi menjadi $y=7x/2-3/2$. $y+2=4x$ menjadi $y=4x-2$. $y=0.6x-1.25$ sudah sesuai; $m=3/5,b=-5/4$.
 
-**Etimologi dan epistemologi.** *Slope* berarti kemiringan atau lereng; berkaitan dengan kata Inggris *slope* yang menunjuk keadaan miring. *Gradien*, dari Latin *gradi* (melangkah), dalam bab ini sinonim kemiringan grafik satu peubah. Huruf $m$ adalah konvensi; asal khusus penggunaannya tidak perlu diduga-duga. *Intersep* dari Latin *intercipere*, memotong. Pengetahuan tentang kemiringan tidak berasal dari kesan visual belaka; kita mendefinisikannya sebagai rasio selisih terarah, lalu membuktikan konsistensinya untuk setiap pasangan titik pada garis yang sama.
+**Etimologi dan epistemologi.** *Slope* berarti kemiringan atau lereng; berkaitan dengan kata Inggris *slope* yang menunjuk keadaan miring. *Gradien*, dari Latin *gradi* (melangkah), dalam bab ini sinonim kemiringan grafik satu peubah.
+
+Huruf $m$ adalah konvensi; asal khusus penggunaannya tidak perlu diduga-duga. *Intersep* dari Latin *intercipere*, memotong. Pengetahuan tentang kemiringan tidak berasal dari kesan visual belaka; kita mendefinisikannya sebagai rasio selisih terarah, lalu membuktikan konsistensinya untuk setiap pasangan titik pada garis yang sama.
 
 #### 2. Makna kedua bilangan: mulai dari titik, lalu bergerak
 
@@ -35604,7 +36126,9 @@ Bacalah panel A–H secara mandiri. Dalam grafik mendatar atau tegak, jangan mem
 
 #### 5. Dari garis menjadi daerah: pertidaksamaan
 
-Persamaan $2x+y=4$ mempunyai grafik berupa garis, sedangkan $2x+y<4$ meminta seluruh pasangan dengan nilai ruas kiri lebih kecil dari 4. Misalnya $(0,0)$ lulus, $(3,0)$ gagal dan $(1,2)$ memiliki nilai tepat 4 sehingga juga gagal untuk tanda ketat. Untuk $2x+y\le4$, titik terakhir kini lulus. Kata *inequality* berasal dari *in-* (negasi) dan *equality* (kesamaan; Latin *aequalis*, sama). *Half-plane* adalah setengah bidang; *boundary* adalah batas yang memisahkannya; *strict inequality* pertidaksamaan ketat, yaitu $<$ atau $>$.
+Persamaan $2x+y=4$ mempunyai grafik berupa garis, sedangkan $2x+y<4$ meminta seluruh pasangan dengan nilai ruas kiri lebih kecil dari 4. Misalnya $(0,0)$ lulus, $(3,0)$ gagal dan $(1,2)$ memiliki nilai tepat 4 sehingga juga gagal untuk tanda ketat.
+
+Untuk $2x+y\le4$, titik terakhir kini lulus. Kata *inequality* berasal dari *in-* (negasi) dan *equality* (kesamaan; Latin *aequalis*, sama). *Half-plane* adalah setengah bidang; *boundary* adalah batas yang memisahkannya; *strict inequality* pertidaksamaan ketat, yaitu $<$ atau $>$.
 
 Satu garis nondegenerat $Ax+By=C$ membagi bidang menjadi dua wilayah terbuka. Definisikan $L(x,y)=Ax+By-C$. Batasnya tepat $L=0$. Satu sisi memiliki $L>0$, lainnya $L<0$. Jika $B\ne0$, tulis
 
@@ -36003,7 +36527,11 @@ Kompetensi berarti kemampuan melakukan secara mandiri, bukan hanya mengingat kat
 
 #### 2. Ringkasan terintegrasi: dari simbol ke objek geometris
 
-Grafik adalah representasi geometris seluruh solusi dalam **ruang acuan yang disebutkan**. Pada garis bilangan, solusi $3x=6$ adalah titik 2; pada bidang dengan peubah $x,y$, persamaan $3x=6$ memberi $\{(2,t):t\in\mathbb R\}$, garis. Jangan mengacaukan dimensi ruang koordinat dengan dimensi himpunan solusi. Dalam $\mathbb R^n$, ada $n$ komponen koordinat; sumbu tegak lurus biasa merupakan pilihan sistem Kartesius, bukan satu-satunya sistem. Dalam tiga koordinat, $x+y+z=1$ adalah bidang, bukan garis. Dalam empat koordinat, $x+2y-3z+4w=5$ memakai empat bilangan bebas sebelum syarat diterapkan; tidak perlu menganggap gambar empat-dimensi atau spekulasi fisika sebagai fakta.
+Grafik adalah representasi geometris seluruh solusi dalam **ruang acuan yang disebutkan**. Pada garis bilangan, solusi $3x=6$ adalah titik 2; pada bidang dengan peubah $x,y$, persamaan $3x=6$ memberi $\{(2,t):t\in\mathbb R\}$, garis.
+
+Jangan mengacaukan dimensi ruang koordinat dengan dimensi himpunan solusi. Dalam $\mathbb R^n$, ada $n$ komponen koordinat; sumbu tegak lurus biasa merupakan pilihan sistem Kartesius, bukan satu-satunya sistem.
+
+Dalam tiga koordinat, $x+y+z=1$ adalah bidang, bukan garis. Dalam empat koordinat, $x+2y-3z+4w=5$ memakai empat bilangan bebas sebelum syarat diterapkan; tidak perlu menganggap gambar empat-dimensi atau spekulasi fisika sebagai fakta.
 
 | Pertanyaan | Data | Alat yang sesuai | Syarat |
 |---|---|---|---|
@@ -36019,11 +36547,17 @@ Grafik adalah representasi geometris seluruh solusi dalam **ruang acuan yang dis
 
 ##### Jalur alasan, bukan hafalan
 
-Ambil $4x-3y=12$. Isolasi $y=4x/3-4$. Intersep-$x$ $(3,0)$, intersep-$y$ $(0,-4)$, slope $4/3$. Berangkat dari $(0,-4)$, naik 4 dan ke kanan 3 untuk sampai $(3,0)$. Dari dua titik, slope $[0-(-4)]/(3-0)=4/3$. Bentuk titik-slope dengan $(3,0)$ memberi $y=4(x-3)/3=4x/3-4$, kembali ke awal. Ubah tanda $=$ menjadi $\le$: $4x-3y\le12$ berarti $y\ge4x/3-4$, sebab bagi negatif membalik tanda; batas solid dan sisi atas. Asal lulus karena $0\le12$. Titik $(0,-5)$ gagal. Tiga representasi (simbol, titik, gambar) saling memeriksa.
+Ambil $4x-3y=12$. Isolasi $y=4x/3-4$. Intersep-$x$ $(3,0)$, intersep-$y$ $(0,-4)$, slope $4/3$. Berangkat dari $(0,-4)$, naik 4 dan ke kanan 3 untuk sampai $(3,0)$. Dari dua titik, slope $[0-(-4)]/(3-0)=4/3$. Bentuk titik-slope dengan $(3,0)$ memberi $y=4(x-3)/3=4x/3-4$, kembali ke awal.
+
+Ubah tanda $=$ menjadi $\le$: $4x-3y\le12$ berarti $y\ge4x/3-4$, sebab bagi negatif membalik tanda; batas solid dan sisi atas. Asal lulus karena $0\le12$. Titik $(0,-5)$ gagal. Tiga representasi (simbol, titik, gambar) saling memeriksa.
 
 ##### Ujung interval dan kasus degenerat
 
-$-5\le2x+1<7$ memberi $-3\le x<3$, ujung kiri tertutup dan kanan terbuka. Jika tanda pertidaksamaan ganda tidak searah setelah membagi negatif, tulis ulang secara berurutan. Misalnya $-4<-2y\le6$ memberi $2>y\ge-3$, ditulis $-3\le y<2$. Garis mendatar $y=5$ punya slope 0 dan garis vertikal $x=5$ tidak mempunyai slope real. Garis berbeda sejajar nonvertikal memiliki slope sama tetapi intersep berbeda. Grafik $0x+0y=0$ seluruh bidang; $0x+0y=1$ kosong. Dengan pertidaksamaan, cukup periksa perbandingan bilangan konstan. Titik identik tidak menentukan satu garis.
+$-5\le2x+1<7$ memberi $-3\le x<3$, ujung kiri tertutup dan kanan terbuka. Jika tanda pertidaksamaan ganda tidak searah setelah membagi negatif, tulis ulang secara berurutan. Misalnya $-4<-2y\le6$ memberi $2>y\ge-3$, ditulis $-3\le y<2$.
+
+Garis mendatar $y=5$ punya slope 0 dan garis vertikal $x=5$ tidak mempunyai slope real. Garis berbeda sejajar nonvertikal memiliki slope sama tetapi intersep berbeda. Grafik $0x+0y=0$ seluruh bidang; $0x+0y=1$ kosong.
+
+Dengan pertidaksamaan, cukup periksa perbandingan bilangan konstan. Titik identik tidak menentukan satu garis.
 
 ##### Uji gambar balik
 
@@ -36033,7 +36567,9 @@ Panel P digunakan untuk membaca koordinat tanpa daftar; titik-titik diberi huruf
 
 #### 3. Instruksi latihan dan evaluasi
 
-Latihan dibagi dari satu peubah hingga daerah dua peubah. Persamaan satu peubah digambar pada sumbu bernama sesuai peubah, bukan di bidang. Untuk grafik garis, sebutkan dua titik berlainan dan cek. Pada pertidaksamaan dua peubah, batas, sisi, dan status inklusi wajib tertulis. Jika koordinat pecahan, nyatakan nilai eksak. Evaluasi lakukan tanpa jawaban; periksa proses, bukan sekadar hasil. Ketika muncul kata *kompetensi*, gunakan bukti berupa kemampuan mengerjakan soal berbeda dengan alasan yang benar.
+Latihan dibagi dari satu peubah hingga daerah dua peubah. Persamaan satu peubah digambar pada sumbu bernama sesuai peubah, bukan di bidang. Untuk grafik garis, sebutkan dua titik berlainan dan cek. Pada pertidaksamaan dua peubah, batas, sisi, dan status inklusi wajib tertulis.
+
+Jika koordinat pecahan, nyatakan nilai eksak. Evaluasi lakukan tanpa jawaban; periksa proses, bukan sekadar hasil. Ketika muncul kata *kompetensi*, gunakan bukti berupa kemampuan mengerjakan soal berbeda dengan alasan yang benar.
 
 #### 4. Latihan tambahan (136 soal)
 
@@ -36430,7 +36966,9 @@ hasil sebenarnya $x=1,y=-1$, masih bulat; jika konstanta kedua berubah menjadi 4
 
 #### 3. Eliminasi dengan substitusi
 
-*Eliminasi* berakar dari Latin *eliminare*, mengeluarkan atau menyingkirkan; *substitusi* dari *substituere*, mengganti. Kita menyingkirkan peubah dari satu persamaan dengan menggantinya oleh bentuk ekuivalen, sambil mempertahankan hubungan awal. Jika $y=E(x)$, mengganti $y$ pada persamaan kedua dengan $E(x)$ benar untuk semua pasangan yang memenuhi pertama. Sebaliknya, bila $x$ memenuhi persamaan hasil, dan kita tetapkan $y=E(x)$, kedua persamaan asli benar. Itu bukti dua arah, bukan trik.
+*Eliminasi* berakar dari Latin *eliminare*, mengeluarkan atau menyingkirkan; *substitusi* dari *substituere*, mengganti. Kita menyingkirkan peubah dari satu persamaan dengan menggantinya oleh bentuk ekuivalen, sambil mempertahankan hubungan awal.
+
+Jika $y=E(x)$, mengganti $y$ pada persamaan kedua dengan $E(x)$ benar untuk semua pasangan yang memenuhi pertama. Sebaliknya, bila $x$ memenuhi persamaan hasil, dan kita tetapkan $y=E(x)$, kedua persamaan asli benar. Itu bukti dua arah, bukan trik.
 
 Metode nyaman bila ada koefisien 1 atau -1, atau satu baris dapat dibagi faktor sekutu tanpa pecahan. Langkah:
 
@@ -36991,7 +37529,9 @@ Ikuti metode yang disebutkan, bukan hanya menyalin formula. Pada tiga peubah ber
 
 Jika hanya satu persamaan teruji, uji yang lain. Jika mengganti dua baris dengan satu jumlah, rekonstruksi operasi ekuivalen sambil mempertahankan satu baris. Jika muncul identitas, cari peubah bebas. R2 §11.5 dan aplikasi dua peubah R1 §2.1 menyusul; sesudah itu paket E11.
 
-**Kredit:** Ellis–Burzynski, *Elementary Algebra*, R2 §§11.2–11.4, hlm. 817–845, jawaban 857–862. Serge Lang, *Basic Mathematics*, R1 Bab 2 §§1–2 hlm. 53–59 (termasuk latihan simbolik dan tiga peubah). Contoh R2 11.4 awal hlm. 820 tanpa tanda minus pada baris pertama, sedangkan perhitungan dan grafik menggunakan minus; di sini contoh dibangun baru dan diuji agar konsisten. Contoh R2 11.12 satu langkah mencetak konstanta tanpa tanda minus; operasi harus memakai konstanta asli. Contoh data nonlinier dan batas genap pada sumber diperjelas. Materi metode, contoh, ilustrasi, latihan, dan pembuktian ditulis secara orisinal. Penutupan R1 §2.1 menunggu aplikasi dua peubah pada bab berikutnya.
+**Kredit:** Ellis–Burzynski, *Elementary Algebra*, R2 §§11.2–11.4, hlm. 817–845, jawaban 857–862. Serge Lang, *Basic Mathematics*, R1 Bab 2 §§1–2 hlm. 53–59 (termasuk latihan simbolik dan tiga peubah). Contoh R2 11.4 awal hlm. 820 tanpa tanda minus pada baris pertama, sedangkan perhitungan dan grafik menggunakan minus; di sini contoh dibangun baru dan diuji agar konsisten.
+
+Contoh R2 11.12 satu langkah mencetak konstanta tanpa tanda minus; operasi harus memakai konstanta asli. Contoh data nonlinier dan batas genap pada sumber diperjelas. Materi metode, contoh, ilustrasi, latihan, dan pembuktian ditulis secara orisinal. Penutupan R1 §2.1 menunggu aplikasi dua peubah pada bab berikutnya.
 
 ### Bab 4.5 B — Pemodelan dua peubah: bilangan, nilai, laju, dan campuran
 
@@ -37085,7 +37625,9 @@ Pemeriksaan jaraknya: $80(1.5)+40(3.5)=120+140=260$ km. Kedua waktu tidak negati
 
 Metode satu peubah menghasilkan persamaan yang sama: substitusikan $y=5-x$ ke persamaan jarak untuk memperoleh $80x+40(5-x)=260$.
 
-**Epistemologi laju.** Rumus $d=vt$ berlaku untuk laju rata-rata pada bagian yang dimaksud, bukan bahwa setiap detik kecepatannya konstan. Laju 80 km/jam dikali jam memberi km. Jika dua bagian berlawanan arah, bedakan jarak total dengan perpindahan; soal ini menjumlahkan jarak. Angin atau arus dapat memengaruhi laju efektif; jika laju efektif sudah diketahui, metode sama. Tidak perlu menganggap data angin, arus, suhu, listrik, atau densitas sebagai pengukuran nyata; ini skenario matematika.
+**Epistemologi laju.** Rumus $d=vt$ berlaku untuk laju rata-rata pada bagian yang dimaksud, bukan bahwa setiap detik kecepatannya konstan. Laju 80 km/jam dikali jam memberi km. Jika dua bagian berlawanan arah, bedakan jarak total dengan perpindahan; soal ini menjumlahkan jarak.
+
+Angin atau arus dapat memengaruhi laju efektif; jika laju efektif sudah diketahui, metode sama. Tidak perlu menganggap data angin, arus, suhu, listrik, atau densitas sebagai pengukuran nyata; ini skenario matematika.
 
 **Contoh pesawat.** Dalam model hipotetis, laju 720 dan 480 km/jam pada dua kondisi angin, waktu total 4 jam, jarak 2400 km. Misalkan $x,y$ masing-masing waktu dalam jam.
 
@@ -37898,7 +38440,9 @@ Evaluasi juga mencakup laju pembobotan uang. Buat perhitungan eksak, tulis uruta
 
 Sebelum melanjutkan, pembaca harus dapat mengerjakan tiga bentuk sistem (unik, dependen, inkonsisten) lewat metode simbolik dan menerangkan hubungannya dengan grafik. Untuk aplikasi, wajib menghasilkan model dan penjelasan kelayakan. Jika satu kategori gagal, kembali ke 4.5 A atau B dan ulangi dengan angka baru. 
 
-**Kredit:** Ellis–Burzynski, *Elementary Algebra*, R2 §11.1 hlm. 817, §11.6 hlm. 851–852, §11.7 hlm. 852–855, §11.8 hlm. 855–856, S11 hlm. 857–865 (866 kosong dari materi, Bab 12 mulai 867). Kunci sumber 11.155 mencantumkan komposisi 28¾ dan 17¾ mL, tetapi jumlahnya 46½, bukan 46. Dari dua persamaan, komposisi yang konsisten adalah 28¾ dan 17¼ mL, dengan kadar 15%. Seluruh penjelasan dan soal orisinal. Ujian sumber memuat 10 soal; evaluasi tambahan di sini 15 untuk memperkuat beberapa keluarga, termasuk model sudut dan uang hipotetis.
+**Kredit:** Ellis–Burzynski, *Elementary Algebra*, R2 §11.1 hlm. 817, §11.6 hlm. 851–852, §11.7 hlm. 852–855, §11.8 hlm. 855–856, S11 hlm. 857–865 (866 kosong dari materi, Bab 12 mulai 867). Kunci sumber 11.155 mencantumkan komposisi 28¾ dan 17¾ mL, tetapi jumlahnya 46½, bukan 46.
+
+Dari dua persamaan, komposisi yang konsisten adalah 28¾ dan 17¼ mL, dengan kadar 15%. Seluruh penjelasan dan soal orisinal. Ujian sumber memuat 10 soal; evaluasi tambahan di sini 15 untuk memperkuat beberapa keluarga, termasuk model sudut dan uang hipotetis.
 
 ### Bab 4.6 — Referensi penggunaan simbol, hukum, rumus, dan glosarium aljabar elementer
 
@@ -38879,13 +39423,17 @@ Seluruh penjelasan naratif, gambar SVG, contoh numerik, lab pengamatan, soal dan
 
 Sinar $\overrightarrow{PQ}$ ditentukan oleh titik pangkal $P$ dan satu titik lain $Q\ne P$ yang menunjukkan arah. Jika $M\ne P$ berada pada sinar tersebut, maka $\overrightarrow{PM}=\overrightarrow{PQ}$. Alasan: keduanya berada pada garis yang sama dan di sisi $P$ yang sama, sehingga seluruh himpunan titiknya sama. Ini berbeda dari dua sinar dengan pangkal berlainan, yang tidak otomatis sama meskipun searah. Dalam istilah sumber, pangkal sinar juga disebut vertex.
 
-Kapan gabungan dua sinar dengan pangkal sama membentuk seluruh garis? Misalkan $M,P,Q$ tiga titik berbeda. Jika keduanya berada pada satu garis dan $P$ berada **di antara** $M,Q$, sinar $\overrightarrow{PM}$ dan $\overrightarrow{PQ}$ mengisi masing-masing sisi $P$, sehingga gabungannya satu garis dan irisannya hanya $P$. Jika $M,Q$ berada di sisi yang sama, kedua sinar berimpit; gabungannya hanya setengah garis. Jika tidak kollinear, terbentuk dua cabang dengan arah berbeda, bukan satu garis lurus.
+Kapan gabungan dua sinar dengan pangkal sama membentuk seluruh garis? Misalkan $M,P,Q$ tiga titik berbeda. Jika keduanya berada pada satu garis dan $P$ berada **di antara** $M,Q$, sinar $\overrightarrow{PM}$ dan $\overrightarrow{PQ}$ mengisi masing-masing sisi $P$, sehingga gabungannya satu garis dan irisannya hanya $P$.
+
+Jika $M,Q$ berada di sisi yang sama, kedua sinar berimpit; gabungannya hanya setengah garis. Jika tidak kollinear, terbentuk dua cabang dengan arah berbeda, bukan satu garis lurus.
 
 Contoh pada garis bilangan: $P=3,M=1,Q=8$. Sinar pertama memuat semua koordinat $\le3$, kedua semua $\ge3$. Sebaliknya $M=1,Q=-2$ dari $P=3$ menghasilkan sinar sama ke arah kiri. Pada $(0,0),(1,0),(0,1)$ dua sinar tegak lurus, gabungannya seperti huruf L.
 
 ##### 2. Paralel untuk ruas dan sinar, bukan hanya garis
 
-*Garis penyangga* (supporting line) sebuah ruas nondegenerat atau sinar adalah garis utuh pada yang memuatnya. Dalam konvensi inklusif Lang–Murrow, dua ruas atau sinar disebut paralel ketika garis penyangganya paralel, termasuk jika kedua garis sama. Dengan demikian dua ruas yang terpisah pada satu garis tetap paralel menurut definisi itu. Dua sinar pada garis sama yang menghadap arah berlawanan juga paralel sebagai objek geometri, meskipun vektor arahnya berlawanan. Kata paralel di sini tidak menyatakan orientasi atau panjang sama.
+*Garis penyangga* (supporting line) sebuah ruas nondegenerat atau sinar adalah garis utuh pada yang memuatnya. Dalam konvensi inklusif Lang–Murrow, dua ruas atau sinar disebut paralel ketika garis penyangganya paralel, termasuk jika kedua garis sama.
+
+Dengan demikian dua ruas yang terpisah pada satu garis tetap paralel menurut definisi itu. Dua sinar pada garis sama yang menghadap arah berlawanan juga paralel sebagai objek geometri, meskipun vektor arahnya berlawanan. Kata paralel di sini tidak menyatakan orientasi atau panjang sama.
 
 Contoh: ruas dari $(0,0)$ ke $(2,0)$, dan ruas dari $(4,0)$ ke $(7,0)$ mempunyai garis penyangga $y=0$, sehingga paralel. Ruas dari $(0,1)$ ke $(2,2)$ dan ruas dari $(2,4)$ ke $(4,2)$ tidak bersentuhan sebagai ruas, tetapi garis penyangganya berpotongan, sehingga tidak paralel. Jangan memakai ketidakbersentuhan ruas saja sebagai uji paralel.
 
@@ -38913,13 +39461,17 @@ Contoh $D=12$ cm. Titik $Q$ dengan $d(P,Q)=7.25$ cm berada 4.75 cm dari $M$, kar
 
 **Praktik orisinal:** dasar 6 cm, radius 5 dan 7 cm memberi dua calon puncak di sisi berlawanan garis PQ. Pilih salah satu. Untuk segitiga sama sisi, dasar 4 cm, kedua radius 4 cm. Untuk sama kaki, dasar 6 cm, radius sama 5 cm. Untuk panjang 5,6,11 cm, kedua radius bersentuhan di titik pada garis (jumlah = dasar); tidak menghasilkan segitiga nondegenerat. Untuk panjang 4,5,12 cm, busur tidak bertemu.
 
-Kriteria dua lingkaran dengan pusat berbeda, radius positif $b,c$, dan jarak pusat $a$: jika berpotongan di dua titik, mesti berlaku $|b-c|<a<b+c$. Mengapa ketat? Bila $a=b+c$, SEG memaksa setiap titik bersama berada pada ruas pusat; keunikan titik pada ruas menunjukkan paling banyak satu. Bila $a=|b-c|$, gunakan SEG pada urutan lain, sehingga titik bersama pada garis pusat di luar ruas; dengan posisi dan panjang tetap, paling banyak satu. Jika $a>b+c$ atau $a<|b-c|$, ketaksamaan segitiga dan batas bawah menolak titik bersama. Untuk dua titik bersama nonkollinear, ketiga ketaksamaan ketat.
+Kriteria dua lingkaran dengan pusat berbeda, radius positif $b,c$, dan jarak pusat $a$: jika berpotongan di dua titik, mesti berlaku $|b-c|<a<b+c$. Mengapa ketat? Bila $a=b+c$, SEG memaksa setiap titik bersama berada pada ruas pusat; keunikan titik pada ruas menunjukkan paling banyak satu.
+
+Bila $a=|b-c|$, gunakan SEG pada urutan lain, sehingga titik bersama pada garis pusat di luar ruas; dengan posisi dan panjang tetap, paling banyak satu. Jika $a>b+c$ atau $a<|b-c|$, ketaksamaan segitiga dan batas bawah menolak titik bersama. Untuk dua titik bersama nonkollinear, ketiga ketaksamaan ketat.
 
 Pernyataan arah balik bahwa setiap tiga panjang positif yang memenuhi ketaksamaan ketat menghasilkan dua perpotongan memerlukan keberadaan yang lebih kuat dari sifat jarak dasar. Kita dapat memakai konstruksi sebagai intuisi, tetapi pembuktian analitik lengkap setelah rumus koordinat dan lingkaran. Jika pusat sama, $b=c$ memberi lingkaran identik dan $b\ne c$ memberi lingkaran tanpa titik bersama; kasus ini dikecualikan dari kriteria dua pusat berbeda.
 
 ##### 5. Aplikasi batas jarak dan iff
 
-Dalam model jangkauan berbentuk cakram, dua penerima berjarak paling banyak 12 km dari pusat antena (model ideal, bukan klaim jangkauan perangkat). Maka lintasan lewat pusat paling panjang 24 km, dan jarak lurus $\le24$ km. Batas tercapai saat dua penerima di ujung diameter. Jika satu penerima berjarak 8 km dan yang lain 11 km, jarak lurus antara keduanya ada pada interval 3–19 km; arah tambahan diperlukan untuk nilai pasti. Jika data arah barat laut dan barat daya diketahui, ketaksamaan tetap berlaku; nilai eksak memerlukan makna arah dan sudut, bukan sekadar menambah jarak.
+Dalam model jangkauan berbentuk cakram, dua penerima berjarak paling banyak 12 km dari pusat antena (model ideal, bukan klaim jangkauan perangkat). Maka lintasan lewat pusat paling panjang 24 km, dan jarak lurus $\le24$ km.
+
+Batas tercapai saat dua penerima di ujung diameter. Jika satu penerima berjarak 8 km dan yang lain 11 km, jarak lurus antara keduanya ada pada interval 3–19 km; arah tambahan diperlukan untuk nilai pasti. Jika data arah barat laut dan barat daya diketahui, ketaksamaan tetap berlaku; nilai eksak memerlukan makna arah dan sudut, bukan sekadar menambah jarak.
 
 **Jika dan hanya jika** (iff, *if and only if*) menyatakan dua implikasi. *Konvers* dari Latin *convertere*, membalik, adalah menukar hipotesis dan kesimpulan. Kebenaran "jika A maka B" tidak memaksa konvers benar.
 
@@ -39049,7 +39601,9 @@ Kerjakan dengan alat dan alasan. Untuk konstruksi, jelaskan apakah kesimpulan be
 
 ##### 1. Satu pasangan sinar dapat menentukan dua daerah
 
-Tarik dua sinar dari P; satu melalui Q, satu melalui M. Jika sinarnya berbeda, kedua sinar memisahkan bidang menjadi dua daerah. Contoh: sinar pertama mengarah ke kanan, sinar kedua ke atas. Satu daerah seperempat bidang, lainnya tiga perempat. Dalam pendekatan Lang–Murrow, **sudut** adalah daerah yang dipilih beserta kedua sinar pembatas. Definisi alternatif yang umum adalah hanya gabungan dua sinar; jika memakai definisi itu, diperlukan informasi tambahan untuk membedakan daerah di antara atau di luar keduanya.
+Tarik dua sinar dari P; satu melalui Q, satu melalui M. Jika sinarnya berbeda, kedua sinar memisahkan bidang menjadi dua daerah. Contoh: sinar pertama mengarah ke kanan, sinar kedua ke atas. Satu daerah seperempat bidang, lainnya tiga perempat.
+
+Dalam pendekatan Lang–Murrow, **sudut** adalah daerah yang dipilih beserta kedua sinar pembatas. Definisi alternatif yang umum adalah hanya gabungan dua sinar; jika memakai definisi itu, diperlukan informasi tambahan untuk membedakan daerah di antara atau di luar keduanya.
 
 *Sudut* (angle), Latin *angulus*, pojok; Yunani *gōnia* juga berarti sudut. *Vertex*, Latin untuk titik puncak atau belokan, di sini pangkal bersama kedua sinar. *Busur* (arc), Latin *arcus*, lengkung; potongan lingkaran yang kedua ujungnya berada pada sinar. *Interior* dari Latin *interior*, bagian dalam; untuk sudut terpilih, interior mengecualikan sinar batas.
 
@@ -39061,7 +39615,11 @@ Dengan lingkaran berpusat di P, gambarkan busur dalam daerah yang dimaksud. Busu
 
 Menurut R8, $\angle QPM$ menunjuk daerah yang dipilih menurut konteks (busur/gambar, atau sudut internal segitiga), vertex selalu huruf tengah P. Tanpa keterangan dan untuk dua sinar berbeda nonberlawanan, lazimnya yang dimaksud sudut lebih kecil dari $180^\circ$. $\angle P$ boleh jika hanya satu sudut relevan pada P. Jika terdapat banyak sinar, nama tunggal ambigu. 
 
-Menurut R1, urutan eksplisit mengatasi ambiguitas: sinar pertama $\overrightarrow{PQ}$, sinar kedua $\overrightarrow{PM}$, lalu putar **berlawanan jarum jam** dari pertama ke kedua. Sudut berorientasi itu $\angle QPM$; $\angle MPQ$ menggunakan arah balik urutan dengan putaran tetap berlawanan jarum jam, sehingga umumnya daerah lainnya. Tanda panah busur menegaskan konvensi. Kita tulis kata **CCW** (*counterclockwise*) saat memakai konvensi R1. Tanpa penanda itu, ikuti konteks R8. Contoh: dari kanan ke atas secara CCW $90^\circ$, dari atas ke kanan CCW $270^\circ$. Dalam konteks R8 tanpa busur dan dua sinar yang sama, sudut kecil keduanya $90^\circ$. Ini tidak kontradiktif; definisi notasi berbeda.
+Menurut R1, urutan eksplisit mengatasi ambiguitas: sinar pertama $\overrightarrow{PQ}$, sinar kedua $\overrightarrow{PM}$, lalu putar **berlawanan jarum jam** dari pertama ke kedua. Sudut berorientasi itu $\angle QPM$; $\angle MPQ$ menggunakan arah balik urutan dengan putaran tetap berlawanan jarum jam, sehingga umumnya daerah lainnya.
+
+Tanda panah busur menegaskan konvensi. Kita tulis kata **CCW** (*counterclockwise*) saat memakai konvensi R1. Tanpa penanda itu, ikuti konteks R8. Contoh: dari kanan ke atas secara CCW $90^\circ$, dari atas ke kanan CCW $270^\circ$.
+
+Dalam konteks R8 tanpa busur dan dua sinar yang sama, sudut kecil keduanya $90^\circ$. Ini tidak kontradiktif; definisi notasi berbeda.
 
 Jika kedua sinar berimpit, kita membedakan sudut nol (sinar itu saja sebagai batas, tanpa interior) dan sudut penuh (seluruh bidang). R1 menyimpan notasi berurutan biasa untuk sudut nol pada dua sinar berimpit; sudut penuh ditunjuk dengan busur mengelilingi satu putaran. Jika sinar berlawanan dengan P di antara Q dan M, kedua daerah terpilih menjadi dua sudut lurus yang berbeda sebagai himpunan titik namun sama ukuran.
 
@@ -39089,25 +39647,33 @@ Untuk dua daerah dari sinar berbeda, ukuran menjumlah $360^\circ$. Jika ukuran k
 \frac{\operatorname{luas}(S)}{\operatorname{luas}(D)}=\frac{\theta}{360}.
 ```
 
-Ambil luas cakram positif. Setengah dan seperempat cakram menghasilkan $180^\circ$ dan $90^\circ$; setengah dari siku-siku $45^\circ$, sepertiga $30^\circ$. Kita mengasumsikan bahwa mengganti radius dengan faktor skala yang sama mengalikan luas kedua daerah dengan faktor kuadrat yang sama, sehingga rasio tetap. Pembuktian skala luas dan luas lingkaran akan dipelajari di bagian dilasi. Saat ini $A_D=\pi r^2$ adalah fakta yang diasumsikan untuk latihan, bukan hasil yang baru dibuktikan.
+Ambil luas cakram positif. Setengah dan seperempat cakram menghasilkan $180^\circ$ dan $90^\circ$; setengah dari siku-siku $45^\circ$, sepertiga $30^\circ$. Kita mengasumsikan bahwa mengganti radius dengan faktor skala yang sama mengalikan luas kedua daerah dengan faktor kuadrat yang sama, sehingga rasio tetap.
+
+Pembuktian skala luas dan luas lingkaran akan dipelajari di bagian dilasi. Saat ini $A_D=\pi r^2$ adalah fakta yang diasumsikan untuk latihan, bukan hasil yang baru dibuktikan.
 
 Satuan panjang menentukan satuan luas: jika panjang diukur cm, area diukur cm². Sisi persegi 3 cm menghasilkan luas 9 cm², bukan 9 cm. Jika 3 cm ditulis 30 mm, luas 900 mm²; angka 9 berubah tetapi besaran tetap. Bila satuan tetap disepakati kita dapat menyebut angka luas saja; jangan membandingkan angka dari unit berbeda. Ini melengkapi konvensi satuan R1 Bab 5 §1.
 
 ##### 4. Penjumlahan, sudut pelengkap, dan pembagi sudut
 
-*Adjacent* terkait Latin *adjacere*, berdekatan. Dalam penggunaan R8 dua sudut bersebelahan memiliki sinar bersama; untuk menggunakan aturan penjumlahan luas/ukuran, kita juga harus memastikan kedua interior tidak bertumpang tindih dan gabungannya merupakan daerah sudut yang dimaksud. Jika satu sudut 30° sepenuhnya di dalam sudut 50° dengan satu sinar sama, menjumlah keduanya akan menghitung daerah 30° dua kali. Jika sinar kedua berada di antara dua batas luar pada daerah terpilih, diperoleh
+*Adjacent* terkait Latin *adjacere*, berdekatan. Dalam penggunaan R8 dua sudut bersebelahan memiliki sinar bersama; untuk menggunakan aturan penjumlahan luas/ukuran, kita juga harus memastikan kedua interior tidak bertumpang tindih dan gabungannya merupakan daerah sudut yang dimaksud.
+
+Jika satu sudut 30° sepenuhnya di dalam sudut 50° dengan satu sinar sama, menjumlah keduanya akan menghitung daerah 30° dua kali. Jika sinar kedua berada di antara dua batas luar pada daerah terpilih, diperoleh
 
 ```math
 m(\angle QPR)+m(\angle RPM)=m(\angle QPM).
 ```
 
-*Suplementer* (Latin *supplementum*, tambahan penyempurna) berarti jumlah $180^\circ$; *komplementer* (Latin *complere*, melengkapi) berarti jumlah $90^\circ$. Tidak harus berdekatan secara posisi untuk memenuhi definisi angka. Jika dua sudut membentuk sepasang linear dengan sinar luar berlawanan dan satu sinar dalam bersama, otomatis suplementer. Contoh $m(A)=4x+10^\circ,m(B)=2x-10^\circ$ (angka koefisien dalam derajat) dan pasangan linear: $6x=180$ → $x=30$, ukuran $130^\circ,50^\circ$. Pemeriksaan jumlah 180 dan keduanya nonnegatif.
+*Suplementer* (Latin *supplementum*, tambahan penyempurna) berarti jumlah $180^\circ$; *komplementer* (Latin *complere*, melengkapi) berarti jumlah $90^\circ$. Tidak harus berdekatan secara posisi untuk memenuhi definisi angka.
+
+Jika dua sudut membentuk sepasang linear dengan sinar luar berlawanan dan satu sinar dalam bersama, otomatis suplementer. Contoh $m(A)=4x+10^\circ,m(B)=2x-10^\circ$ (angka koefisien dalam derajat) dan pasangan linear: $6x=180$ → $x=30$, ukuran $130^\circ,50^\circ$. Pemeriksaan jumlah 180 dan keduanya nonnegatif.
 
 *Bisektor* dari Latin *bis* (dua kali), *secare* (memotong). Sinar pembagi sudut membelah daerah yang dipilih menjadi dua sudut bersebelahan sama ukuran. Jika sudut $76^\circ$, masing-masing $38^\circ$; jika sudut refleks $250^\circ$, pembaginya berada dalam daerah besar, menghasilkan dua sudut $125^\circ$, bukan $55^\circ$ dari sudut kecil. Pemilihan daerah penting.
 
 ###### Preview sifat tegak lurus yang dinyatakan di R1 §5.1
 
-Dua garis yang membentuk sudut siku-siku disebut tegak lurus ($\perp$); *perpendicular* berakar dari Latin *perpendiculum*, alat pemberat ukur tegak. Sebagai fakta dasar bidang Euclidean yang digunakan Lang, melalui titik P ada tepat satu garis tegak lurus pada garis L; jika $K\perp L$ dan $L\parallel M$, maka $K\perp M$; jika $K\perp L$ dan $L\perp M$, maka $K\parallel M$ (konvensi paralel juga mengizinkan identik). Kita belum membuktikannya; bagian 5.2 C/R8 §1.5 akan menelaah tegak lurus, pembuktian dan konstruksi. Jarak/garis/sinar, ketaksamaan, SEG 1–2, satuan luas dan aksioma paralel/perp dari R1 §5.1 kini seluruhnya tercatat.
+Dua garis yang membentuk sudut siku-siku disebut tegak lurus ($\perp$); *perpendicular* berakar dari Latin *perpendiculum*, alat pemberat ukur tegak. Sebagai fakta dasar bidang Euclidean yang digunakan Lang, melalui titik P ada tepat satu garis tegak lurus pada garis L; jika $K\perp L$ dan $L\parallel M$, maka $K\perp M$; jika $K\perp L$ dan $L\perp M$, maka $K\parallel M$ (konvensi paralel juga mengizinkan identik).
+
+Kita belum membuktikannya; bagian 5.2 C/R8 §1.5 akan menelaah tegak lurus, pembuktian dan konstruksi. Jarak/garis/sinar, ketaksamaan, SEG 1–2, satuan luas dan aksioma paralel/perp dari R1 §5.1 kini seluruhnya tercatat.
 
 ##### 5. Panjang busur dan luas juring
 
@@ -39134,13 +39700,21 @@ Jika sudut melintas nol, ukur putaran CCW yang dipilih, misalnya dari $330^\circ
 
 ###### Model bumi: lintang, bujur dan jarak meridian
 
-Dalam model bumi bola, lingkaran besar (great circle) merupakan perpotongan bola dengan bidang melalui pusat. *Lintang* (latitude, Latin *latitudo*, lebar) adalah sudut dari bidang ekuator ke arah lokasi; *bujur* (longitude, Latin *longitudo*, panjang) adalah beda arah meridian. Untuk model keliling lingkaran besar $40.000$ km, satu derajat sepanjang ekuator atau meridian memberi $40.000/360=1000/9$ km. Kota hipotetis di $27^\circ$ lintang utara, sepanjang meridian ke ekuator $27/360\cdot40000=3000$ km, ke Kutub Utara $(90-27)/360\cdot40000=7000$ km. Kota hipotetis di $12^\circ$ selatan ke Kutub Utara $102^\circ$, atau $34000/3$ km menurut model. Jarak itu busur permukaan, bukan tali lurus di dalam bola. Satu derajat bujur pada lintang lain tidak otomatis memiliki panjang sama dengan di ekuator. Untuk latihan atlas, pilih lokasi yang Anda ketahui, baca lintang dan tandanya, lalu hitung $(90-\varphi)/360\cdot C$; jangan menyimpulkan rute aktual mengikuti busur sempurna. Gambar bola pada kertas dapat menonjolkan ekuator dan kutub sekaligus secara skematis, bukan proyeksi perspektif eksak.
+Dalam model bumi bola, lingkaran besar (great circle) merupakan perpotongan bola dengan bidang melalui pusat. *Lintang* (latitude, Latin *latitudo*, lebar) adalah sudut dari bidang ekuator ke arah lokasi; *bujur* (longitude, Latin *longitudo*, panjang) adalah beda arah meridian.
+
+Untuk model keliling lingkaran besar $40.000$ km, satu derajat sepanjang ekuator atau meridian memberi $40.000/360=1000/9$ km. Kota hipotetis di $27^\circ$ lintang utara, sepanjang meridian ke ekuator $27/360\cdot40000=3000$ km, ke Kutub Utara $(90-27)/360\cdot40000=7000$ km.
+
+Kota hipotetis di $12^\circ$ selatan ke Kutub Utara $102^\circ$, atau $34000/3$ km menurut model. Jarak itu busur permukaan, bukan tali lurus di dalam bola. Satu derajat bujur pada lintang lain tidak otomatis memiliki panjang sama dengan di ekuator.
+
+Untuk latihan atlas, pilih lokasi yang Anda ketahui, baca lintang dan tandanya, lalu hitung $(90-\varphi)/360\cdot C$; jangan menyimpulkan rute aktual mengikuti busur sempurna. Gambar bola pada kertas dapat menonjolkan ekuator dan kutub sekaligus secara skematis, bukan proyeksi perspektif eksak.
 
 ##### 6. Busur derajat: mengukur dan menggambar
 
 *Protractor* (busur derajat) terkait Latin *protrahere*, menarik ke depan. Pusat alat tepat pada vertex, garis nol sejajar sinar pertama. Baca skala yang mulai dari nol pada sinar itu, bukan skala berlawanan. Estimasi awal: apakah sudut lancip, tumpul, atau mendekati 180? Jika skala memberi 125° untuk sudut yang jelas lancip, periksa apakah Anda membaca skala salah. Untuk sudut refleks, ukur sudut kecil lalu kurangi dari 360; atau gunakan alat lingkaran penuh.
 
-Untuk menggambar 125°, tarik satu sinar, tempatkan pusat alat di vertex, beri tanda pada 125° pada skala yang benar, dan tarik sinar kedua melewati tanda. Untuk sudut CCW 215° dari sinar horizontal kanan, gambar arah 145° searah jarum jam (ke bagian bawah kiri), kemudian tandai busur besar yang ditentukan. Untuk 270° CCW, arah akhir ke bawah. Kesalahan lazim ialah menggambar sudut kecil yang sinarnya benar tetapi menandai daerah yang salah. Lakukan pengukuran ulang sebagai pemeriksaan.
+Untuk menggambar 125°, tarik satu sinar, tempatkan pusat alat di vertex, beri tanda pada 125° pada skala yang benar, dan tarik sinar kedua melewati tanda. Untuk sudut CCW 215° dari sinar horizontal kanan, gambar arah 145° searah jarum jam (ke bagian bawah kiri), kemudian tandai busur besar yang ditentukan.
+
+Untuk 270° CCW, arah akhir ke bawah. Kesalahan lazim ialah menggambar sudut kecil yang sinarnya benar tetapi menandai daerah yang salah. Lakukan pengukuran ulang sebagai pemeriksaan.
 
 ##### 7. Dua konstruksi jangka
 
@@ -39148,11 +39722,19 @@ Untuk menggambar 125°, tarik satu sinar, tempatkan pusat alat di vertex, beri t
 
 ###### Pembagi sudut
 
-Untuk sudut kecil nondegenerat dari sinar OA dan OB: pilih radius tetap, gambar busur dari O memotong OA dan OB di P,Q. Pilih radius kedua yang sama untuk kedua pusat P,Q dan cukup besar sehingga dua busur berpotongan di dalam sudut yang dipilih; ambil titik M yang bukan O. Tarik sinar OM. Karena $OP=OQ$, $PM=QM$, dan OM sama, dua segitiga OPM dan OQM punya panjang sisi bersesuaian sama. Berdasarkan kriteria SSS (dibahas kemudian), ukuran sudut pada O sama. Jadi prosedur menghasilkan pembagi sudut kecil. Untuk sudut refleks, ambil sinar berlawanan dengan pembagi sudut kecil; kedua daerah besar menjadi setara. Sudut lurus dapat dibagi dengan garis tegak lurus ke sisi terpilih; nol/penuh memerlukan konvensi khusus. Uji dengan busur derajat, tetapi bukti SSS bukan hasil ukur.
+Untuk sudut kecil nondegenerat dari sinar OA dan OB: pilih radius tetap, gambar busur dari O memotong OA dan OB di P,Q. Pilih radius kedua yang sama untuk kedua pusat P,Q dan cukup besar sehingga dua busur berpotongan di dalam sudut yang dipilih; ambil titik M yang bukan O.
+
+Tarik sinar OM. Karena $OP=OQ$, $PM=QM$, dan OM sama, dua segitiga OPM dan OQM punya panjang sisi bersesuaian sama. Berdasarkan kriteria SSS (dibahas kemudian), ukuran sudut pada O sama. Jadi prosedur menghasilkan pembagi sudut kecil.
+
+Untuk sudut refleks, ambil sinar berlawanan dengan pembagi sudut kecil; kedua daerah besar menjadi setara. Sudut lurus dapat dibagi dengan garis tegak lurus ke sisi terpilih; nol/penuh memerlukan konvensi khusus. Uji dengan busur derajat, tetapi bukti SSS bukan hasil ukur.
 
 ###### Menyalin sudut ke pangkal lain
 
-Diberikan sudut dengan vertex O dan sinar pertama, serta sinar awal baru dari O'. Ambil radius r>0, potong kedua sinar lama di P,Q, dan sinar awal baru di P'. Pertahankan $O'P'=OP=OQ=r$. Ukur panjang tali busur $PQ$ dengan jangka, gambar busur berpusat di P' sejauh $PQ$. Potong dengan lingkaran beradius r dari O'; pilih Q' pada sisi sesuai orientasi. Tarik sinar O'Q'. Segitiga $OPQ$, $O'P'Q'$ sama panjang sisi $r,r,PQ$. SSS menjamin ukuran sudut kecil sama; jika sudut awal refleks, tandai daerah refleks yang sama. Jika sudut nol, sinar akhir berimpit; jika lurus, arah berlawanan. Pemilihan sisi menentukan orientasi, bukan ukuran kecil.
+Diberikan sudut dengan vertex O dan sinar pertama, serta sinar awal baru dari O'. Ambil radius r>0, potong kedua sinar lama di P,Q, dan sinar awal baru di P'. Pertahankan $O'P'=OP=OQ=r$. Ukur panjang tali busur $PQ$ dengan jangka, gambar busur berpusat di P' sejauh $PQ$.
+
+Potong dengan lingkaran beradius r dari O'; pilih Q' pada sisi sesuai orientasi. Tarik sinar O'Q'. Segitiga $OPQ$, $O'P'Q'$ sama panjang sisi $r,r,PQ$. SSS menjamin ukuran sudut kecil sama; jika sudut awal refleks, tandai daerah refleks yang sama.
+
+Jika sudut nol, sinar akhir berimpit; jika lurus, arah berlawanan. Pemilihan sisi menentukan orientasi, bukan ukuran kecil.
 
 ##### 8. Laboratorium sudut bertolak belakang dan busur keliling
 
@@ -39160,11 +39742,15 @@ Dua garis berbeda yang berpotongan membentuk empat sudut. Ukur pasangan yang ber
 
 Bagi dua sudut bersebelahan yang bersama-sama membentuk lurus. Misal ukurannya $\alpha$ dan $180^\circ-\alpha$. Jumlah separuh masing-masing $\alpha/2+(180-\alpha)/2=90^\circ$. Jadi sudut di antara kedua bisektor dalam setengah bidang adalah siku-siku; eksperimen ulang menguji gambar, bukti berlaku umum. Bagian pembuktian formal dilanjutkan ke §1.4 R8.
 
-Eksperimen lain: buat lingkaran besar dengan jangka, tandai A,B dan pilih satu busur AB. Pilih titik X pada busur komplemennya, gambar XA dan XB, ukur sudut AXB. Pindahkan X beberapa kali tetapi tetap di busur komplemen (hindari A dan B). Dugaan yang diuji: sudut-sudut keliling yang menghadap busur tetap itu mempunyai ukuran sama. Jangan memilih X pada busur tetap lalu mengharapkan ukuran sama. Bukti umum menunggu teorema lingkaran pada R8 Bab 5. Catat hasil ukur sebagai observasi, bukan pembuktian.
+Eksperimen lain: buat lingkaran besar dengan jangka, tandai A,B dan pilih satu busur AB. Pilih titik X pada busur komplemennya, gambar XA dan XB, ukur sudut AXB. Pindahkan X beberapa kali tetapi tetap di busur komplemen (hindari A dan B).
+
+Dugaan yang diuji: sudut-sudut keliling yang menghadap busur tetap itu mempunyai ukuran sama. Jangan memilih X pada busur tetap lalu mengharapkan ukuran sama. Bukti umum menunggu teorema lingkaran pada R8 Bab 5. Catat hasil ukur sebagai observasi, bukan pembuktian.
 
 ##### 9. Latihan visual dan latihan hitung
 
-Untuk latihan penamaan multipel, bayangkan empat sinar berawal di P: PQ ke kanan, PR ke atas-kanan membentuk 40°, PS ke atas, dan PT ke kiri. Sudut internal QPR dinamai dari Q melalui vertex P ke R, ukuran 40°. RPS adalah 50°; QPS adalah 90°; QPT lurus. Jika busur memutar dari S ke Q secara CCW, namanya SPQ dan ukurannya 270°. Nama ∠P saja ambigu karena empat sinar memberi banyak daerah. Jika diperlukan, gambar dua sinar tambahan dan namai tiga sudut dengan huruf vertex di tengah.
+Untuk latihan penamaan multipel, bayangkan empat sinar berawal di P: PQ ke kanan, PR ke atas-kanan membentuk 40°, PS ke atas, dan PT ke kiri. Sudut internal QPR dinamai dari Q melalui vertex P ke R, ukuran 40°. RPS adalah 50°; QPS adalah 90°; QPT lurus.
+
+Jika busur memutar dari S ke Q secara CCW, namanya SPQ dan ukurannya 270°. Nama ∠P saja ambigu karena empat sinar memberi banyak daerah. Jika diperlukan, gambar dua sinar tambahan dan namai tiga sudut dengan huruf vertex di tengah.
 
 
 ![Delapan diagram untuk estimasi sudut dan pembacaan busur.](books/basic-math/geometry/assets/angle-reading.svg)
@@ -39415,7 +40001,9 @@ Untuk latihan penamaan multipel, bayangkan empat sinar berawal di P: PQ ke kanan
 
 Jika sudut refleks tertukar dengan sudut kecil, tandai busur dahulu. Jika penjumlahan sudut gagal, periksa interior dan sinar bersama. Jika busur/juring tertukar, lihat satuan. Gunakan eksperimen jangka sebagai intuisi dan alasan SSS sebagai prasyarat yang akan dibuktikan, bukan klaim telah dibuktikan di sini. Selanjutnya R8 §1.4 pembuktian.
 
-**Kredit:** Lang–Murrow, *Geometry: A High School Course*, R8 Bab 1 §3 hlm. 13–29 hingga heading §4. Serge Lang, *Basic Mathematics*, R1 Bab 5 §§1–2 hlm. 107–120 hingga heading §3. Definisi sudut daerah dalam dua sumber dan konvensi CCW R1 vs kontekstual R8 diperjelas; penjumlahan mensyaratkan interior tidak bertumpang tindih, kasus nol/penuh, model bumi, juring dan annulus, eksperimen serta konstruksi ditulis secara orisinal. Fakta luas lingkaran dan skala, SSS, geometri lingkaran dan tegak lurus dinyatakan sebagai asumsi/jembatan sejauh belum dibuktikan di bagian khusus.
+**Kredit:** Lang–Murrow, *Geometry: A High School Course*, R8 Bab 1 §3 hlm. 13–29 hingga heading §4. Serge Lang, *Basic Mathematics*, R1 Bab 5 §§1–2 hlm. 107–120 hingga heading §3. Definisi sudut daerah dalam dua sumber dan konvensi CCW R1 vs kontekstual R8 diperjelas; penjumlahan mensyaratkan interior tidak bertumpang tindih, kasus nol/penuh, model bumi, juring dan annulus, eksperimen serta konstruksi ditulis secara orisinal.
+
+Fakta luas lingkaran dan skala, SSS, geometri lingkaran dan tegak lurus dinyatakan sebagai asumsi/jembatan sejauh belum dibuktikan di bagian khusus.
 
 #### Bab 5.2 B–C — Pembuktian dan tegak lurus: dari asumsi menuju konsekuensi
 
@@ -39423,11 +40011,15 @@ Jika sudut refleks tertukar dengan sudut kecil, tandai busur dahulu. Jika penjum
 
 ##### 1. Apa, mengapa, dan bagaimana suatu bukti?
 
-*Proof* terkait Latin *probare*, menguji atau membuktikan; *teorema* dari Yunani *theōrēma*, sesuatu yang dipandang atau dipertimbangkan; *aksioma* dari *axiōma*, sesuatu yang dinilai layak diterima; *postulat* dari Latin *postulare*, meminta. Dalam model yang ditetapkan, aksioma atau postulat adalah landasan yang diterima, sedangkan teorema adalah pernyataan yang dideduksi dari landasan dan hasil sebelumnya. *Deduksi* dari *deducere*, membawa turun atau menurunkan. Definisi menetapkan arti istilah; ia tidak otomatis menyatakan keberadaan objek.
+*Proof* terkait Latin *probare*, menguji atau membuktikan; *teorema* dari Yunani *theōrēma*, sesuatu yang dipandang atau dipertimbangkan; *aksioma* dari *axiōma*, sesuatu yang dinilai layak diterima; *postulat* dari Latin *postulare*, meminta.
+
+Dalam model yang ditetapkan, aksioma atau postulat adalah landasan yang diterima, sedangkan teorema adalah pernyataan yang dideduksi dari landasan dan hasil sebelumnya. *Deduksi* dari *deducere*, membawa turun atau menurunkan. Definisi menetapkan arti istilah; ia tidak otomatis menyatakan keberadaan objek.
 
 Suatu bukti untuk S adalah rangkaian pernyataan yang masing-masing merupakan asumsi yang diizinkan, definisi atau hasil yang sudah diketahui, atau konsekuensi logis dari langkah sebelumnya; pernyataan terakhir ialah S. Hipotesis menyebut kondisi yang diberikan; konklusi menyebut target yang harus diikuti. Jangan memakai target sebagai alasan membuktikan target. 
 
-Kita tidak membuktikan semua hal dari nol karena argumen memerlukan dasar. Kita tidak mempostulatkan setiap hasil karena itu menyembunyikan hubungan penting dan membuat teori kurang informatif. Pilihan landasan bergantung pada model dan tujuan. Di sini LIN, PAR, sifat jarak dan sifat operasi aljabar menjadi dasar; hasil sudut bertolak belakang dapat diturunkan dari penjumlahan sudut. Pada tahap lanjut sebagian fakta dasar dapat dijelaskan dari struktur lain. Geometri lain dapat memakai aksioma berbeda.
+Kita tidak membuktikan semua hal dari nol karena argumen memerlukan dasar. Kita tidak mempostulatkan setiap hasil karena itu menyembunyikan hubungan penting dan membuat teori kurang informatif. Pilihan landasan bergantung pada model dan tujuan. Di sini LIN, PAR, sifat jarak dan sifat operasi aljabar menjadi dasar; hasil sudut bertolak belakang dapat diturunkan dari penjumlahan sudut.
+
+Pada tahap lanjut sebagian fakta dasar dapat dijelaskan dari struktur lain. Geometri lain dapat memakai aksioma berbeda.
 
 Secara epistemologis, gambar dan pengukuran memiliki dua keterbatasan: ketepatan terbatas (alat/garis fisik tidak ideal) dan jumlah kasus terbatas (sejuta gambar pun tidak mencakup semua konfigurasi real). Bukti perlu alasan universal bagi semua konfigurasi yang memenuhi hipotesis. Eksperimen dapat menyarankan proposisi yang benar atau menemukan kontra-contoh, tapi tidak membuktikan kuantifikasi universal dengan sejumlah contoh saja. 
 
@@ -39473,7 +40065,9 @@ Tiga garis melalui O menghasilkan enam sinar; pilih urutan CCW A,B,C,D,E,F denga
 
 Jika garis OB–OE membagi sudut kecil AOC, $m(AOB)=m(BOC)$. Sudut berhadapan dengan kedua bagian itu ialah DOE dan EOF, sehingga ukuran keduanya sama. Sinar OE membagi sudut berhadapan DOF. Membuktikan bisektor sudut berhadapan menggunakan teorema vertikal, bukan gambar bahwa kedua sinar "terlihat tepat".
 
-Jika satu garis potong melalui dua garis lain, dua pasang lokal yang suplementer tidak memerlukan bahwa dua garis yang dipotong paralel. Misalkan pada titik potong U, sudut a,b bertetangga linear. Pada titik V, sudut c,d juga linear. Jika $m(b)=m(c)$, maka $m(a)=180-m(b)=180-m(c)=m(d)$. Jika $m(a)+m(c)=180$, dari $m(a)+m(b)=180$ didapat $m(b)=m(c)$; setiap pasangan vertikal dari b,c juga sama. Ini bentuk logis penalaran pada garis potong. Hubungan paralel dengan sudut potong dibuktikan/dinyatakan kemudian; jangan menyimpulkan semuanya dari kemiripan gambar.
+Jika satu garis potong melalui dua garis lain, dua pasang lokal yang suplementer tidak memerlukan bahwa dua garis yang dipotong paralel. Misalkan pada titik potong U, sudut a,b bertetangga linear. Pada titik V, sudut c,d juga linear.
+
+Jika $m(b)=m(c)$, maka $m(a)=180-m(b)=180-m(c)=m(d)$. Jika $m(a)+m(c)=180$, dari $m(a)+m(b)=180$ didapat $m(b)=m(c)$; setiap pasangan vertikal dari b,c juga sama. Ini bentuk logis penalaran pada garis potong. Hubungan paralel dengan sudut potong dibuktikan/dinyatakan kemudian; jangan menyimpulkan semuanya dari kemiripan gambar.
 
 ##### 5. Bukti jarak, cakram, dan dua sudut luar
 
@@ -39485,17 +40079,23 @@ Sekarang segitiga ABC dengan alas BC diperpanjang melewati B dan C. Misalkan uku
 
 ##### 6. Tegak lurus dan aksioma yang membuatnya dapat digunakan
 
-Dua garis tegak lurus jika berpotongan dan salah satu sudut antar-sinarnya siku-siku. Dengan teorema sudut berhadapan dan pasangan linear, ketiga sudut lain juga $90^\circ$. Kita tulis $K\perp L$. Pada gambar, simbol siku-siku kecil berbentuk sudut persegi dipakai sebagai pengganti busur; simbol ini menyatakan hipotesis atau hasil yang kita ketahui, bukan dibuat hanya karena gambar terlihat tegak. Ruas atau sinar nondegenerat tegak lurus jika garis penyangganya tegak lurus; keduanya tidak harus bersentuhan sebagai ruas.
+Dua garis tegak lurus jika berpotongan dan salah satu sudut antar-sinarnya siku-siku. Dengan teorema sudut berhadapan dan pasangan linear, ketiga sudut lain juga $90^\circ$. Kita tulis $K\perp L$. Pada gambar, simbol siku-siku kecil berbentuk sudut persegi dipakai sebagai pengganti busur; simbol ini menyatakan hipotesis atau hasil yang kita ketahui, bukan dibuat hanya karena gambar terlihat tegak.
+
+Ruas atau sinar nondegenerat tegak lurus jika garis penyangganya tegak lurus; keduanya tidak harus bersentuhan sebagai ruas.
 
 **PERP 1:** Untuk garis L dan titik P sembarang (pada atau di luar L), ada tepat satu garis melalui P dan tegak lurus pada L. Bandingkan PAR 2: untuk setiap P, tepat satu garis melalui P paralel dengan L. Jika P berada pada L, garis paralel itu L sendiri (konvensi inklusif), sedangkan garis tegak lurus berbeda dari L.
 
 **PERP 2:** Jika L dan M paralel dan K tegak lurus L, maka K tegak lurus M. Kita memakai aksioma ini dalam bidang Euclidean. 
 
-**Teorema 1-2 (bukti tak langsung):** Dua garis g,h yang keduanya tegak lurus pada K mesti paralel. Andaikan keduanya tidak paralel. Dari PAR 1, keduanya berpotongan di suatu titik P. Maka ada dua garis berbeda melalui P yang keduanya tegak lurus K, bertentangan dengan keunikan PERP 1. Jadi asumsi tidak paralel mustahil; keduanya paralel. Bila g,h bertemu K di titik yang sama, PERP 1 langsung memaksa g=h. *Kontradiksi* dari Latin *contradicere*, mengatakan lawan; bukti tak langsung mengasumsikan negasi konklusi sementara, lalu menunjukkan akibat yang mustahil berdasar premis. Tidak cukup bahwa akibatnya tidak disukai.
+**Teorema 1-2 (bukti tak langsung):** Dua garis g,h yang keduanya tegak lurus pada K mesti paralel. Andaikan keduanya tidak paralel. Dari PAR 1, keduanya berpotongan di suatu titik P. Maka ada dua garis berbeda melalui P yang keduanya tegak lurus K, bertentangan dengan keunikan PERP 1.
+
+Jadi asumsi tidak paralel mustahil; keduanya paralel. Bila g,h bertemu K di titik yang sama, PERP 1 langsung memaksa g=h. *Kontradiksi* dari Latin *contradicere*, mengatakan lawan; bukti tak langsung mengasumsikan negasi konklusi sementara, lalu menunjukkan akibat yang mustahil berdasar premis. Tidak cukup bahwa akibatnya tidak disukai.
 
 ###### PAR 3 sebagai konsekuensi
 
-Pada awal Bab 5.1 kita memperlakukan PAR 3 (transitivitas kesejajaran) sebagai fakta dasar. Sekarang buktikan dari PAR 1 dan PAR 2. Jika $L_1\parallel L_2$, $L_2\parallel L_3$, tetapi $L_1$ tidak paralel $L_3$, PAR 1 memberi titik P perpotongan. $L_1,L_3$ adalah dua garis berbeda melalui P yang keduanya paralel dengan $L_2$; ini melanggar PAR 2. Jadi $L_1\parallel L_3$. Dalam pengembangan yang ekonomis, PAR 3 dapat diperlakukan sebagai teorema. Ini menunjukkan pilihan antara postulat dan teorema tidak sewenang-wenang setelah dasar dipilih: jika konsekuensi dapat dibuktikan dari asumsi lain, kita tidak perlu menambahnya sebagai asumsi independen.
+Pada awal Bab 5.1 kita memperlakukan PAR 3 (transitivitas kesejajaran) sebagai fakta dasar. Sekarang buktikan dari PAR 1 dan PAR 2. Jika $L_1\parallel L_2$, $L_2\parallel L_3$, tetapi $L_1$ tidak paralel $L_3$, PAR 1 memberi titik P perpotongan. $L_1,L_3$ adalah dua garis berbeda melalui P yang keduanya paralel dengan $L_2$; ini melanggar PAR 2.
+
+Jadi $L_1\parallel L_3$. Dalam pengembangan yang ekonomis, PAR 3 dapat diperlakukan sebagai teorema. Ini menunjukkan pilihan antara postulat dan teorema tidak sewenang-wenang setelah dasar dipilih: jika konsekuensi dapat dibuktikan dari asumsi lain, kita tidak perlu menambahnya sebagai asumsi independen.
 
 ##### 7. Jarak titik ke garis, jarak antar garis, segiempat dan persegi panjang
 
@@ -39511,7 +40111,9 @@ Untuk P dan garis L, gunakan PERP 1 memilih garis tegak lurus unik K melalui P. 
 
 **Sifat 2:** Panjang sisi berhadapannya sama. Karena AB dan CD paralel, ruas AD dan BC keduanya tegak lurus AB dan menghubungkan dua garis tersebut. PD memberi $d(A,D)=d(B,C)$. Karena AD dan BC paralel, AB dan DC merupakan ruas tegak lurus yang menghubungkan keduanya; PD memberi $d(A,B)=d(D,C)$. 
 
-Kebalikannya yang berguna: paralelogram ABCD dengan satu sudut siku-siku adalah persegi panjang. Jika $AB\perp AD$, karena $AD\parallel BC$, PERP 2 memberi $AB\perp BC$; karena $AB\parallel CD$, dari $BC\perp AB$ dan PERP 2 didapat $BC\perp CD$; dari $AD\perp AB$ dan paralel AB–CD, didapat $AD\perp CD$. Semua sudut siku-siku. Maka definisi alternatif ini ekuivalen. Jangan memperluas kesamaan panjang sisi berhadapan untuk paralelogram umum hanya lewat PD (sisi miring bukan jarak tegak lurus); pembuktian memakai fakta kongruensi menyusul.
+Kebalikannya yang berguna: paralelogram ABCD dengan satu sudut siku-siku adalah persegi panjang. Jika $AB\perp AD$, karena $AD\parallel BC$, PERP 2 memberi $AB\perp BC$; karena $AB\parallel CD$, dari $BC\perp AB$ dan PERP 2 didapat $BC\perp CD$; dari $AD\perp AB$ dan paralel AB–CD, didapat $AD\perp CD$.
+
+Semua sudut siku-siku. Maka definisi alternatif ini ekuivalen. Jangan memperluas kesamaan panjang sisi berhadapan untuk paralelogram umum hanya lewat PD (sisi miring bukan jarak tegak lurus); pembuktian memakai fakta kongruensi menyusul.
 
 ##### 8. Sudut dalam konfigurasi tegak lurus
 
@@ -39525,15 +40127,25 @@ Contoh numerik: sumbu horizontal dan vertikal berpotongan di O. Sinar OE di arah
 - Sudut b bertetangga dengan a dan c di sekitar O (interior disjoint).
 - Dari $a+d=90^\circ$ diperoleh $c=90-d=a$, lalu sudut antara OR dan OT melalui ON adalah $b+c=90-a+a=90^\circ$, jadi garis penyangga OR dan OT tegak lurus. Jika data hanya $a+d=90^\circ$ tanpa susunan sinar, kesimpulan tidak otomatis.
 
-Segiempat dengan siku-siku pada dua vertex B,C: jika sudut dalam tambahan x,y masing-masing membagi sudut siku dengan cara yang sama dan $m(x)=m(y)$, bagian komplemen sama. Jika sinar luar merupakan perpanjangan sisi yang membuat pasangan linear, sudut luar juga sama setelah mengurangkan dari 180°. Contoh eksplisit: $m(PBQ)=m(PCQ)=90^\circ$, sinar BT dalam PBQ dan CU dalam PCQ, $m(PBT)=m(PCU)$. Maka $m(TBQ)=m(UCQ)$; bila BA berlawanan BT dan CD berlawanan CU, $m(ABQ)=m(DCQ)$. Semua penjumlahan didasarkan pada urutan dan sinar bersama, bukan sudut pada segiempat secara kebetulan berukuran sama.
+Segiempat dengan siku-siku pada dua vertex B,C: jika sudut dalam tambahan x,y masing-masing membagi sudut siku dengan cara yang sama dan $m(x)=m(y)$, bagian komplemen sama. Jika sinar luar merupakan perpanjangan sisi yang membuat pasangan linear, sudut luar juga sama setelah mengurangkan dari 180°.
+
+Contoh eksplisit: $m(PBQ)=m(PCQ)=90^\circ$, sinar BT dalam PBQ dan CU dalam PCQ, $m(PBT)=m(PCU)$. Maka $m(TBQ)=m(UCQ)$; bila BA berlawanan BT dan CD berlawanan CU, $m(ABQ)=m(DCQ)$. Semua penjumlahan didasarkan pada urutan dan sinar bersama, bukan sudut pada segiempat secara kebetulan berukuran sama.
 
 ##### 9. Konstruksi tegak lurus dan segitiga siku-siku
 
-Diberikan garis L dan titik P pada L. Pilih radius r>0, buat dua titik M,Q di kedua sisi P pada L, sama jauh dari P. Dengan radius lebih besar dari r, gambar dua busur berpusat M dan Q. Pilih titik perpotongan T pada salah satu sisi L. Tarik garis PT. Karena $PM=PQ$, $TM=TQ$, dan PT sisi bersama, dua segitiga MPT dan QPT mempunyai tiga sisi bersesuaian sama. SSS yang akan dibuktikan di Bab 7 menjamin kedua sudut di P sama; keduanya bersama-sama membentuk lurus, maka masing-masing 90°. Prosedur sama dengan membelah sudut lurus. SSS dipakai sebagai hasil yang dinyatakan sumber untuk konstruksi dan akan dibuktikan kemudian, bukan diklaim telah dibuktikan di sini.
+Diberikan garis L dan titik P pada L. Pilih radius r>0, buat dua titik M,Q di kedua sisi P pada L, sama jauh dari P. Dengan radius lebih besar dari r, gambar dua busur berpusat M dan Q. Pilih titik perpotongan T pada salah satu sisi L.
 
-Untuk membuat segitiga siku-siku dengan kaki 5 dan 9 cm, buat ruas dasar PB sepanjang 5 cm. Di P, konstruksi garis tegak lurus ke PB. Pilih A sepanjang 9 cm dari P pada garis itu. Hubungkan A dan B. Vertex P siku-siku. *Kaki* (leg) ialah sisi yang membentuk sudut siku-siku, sedangkan *hipotenusa* dari Yunani *hypoteinousa* (yang membentang di bawah) adalah sisi di depan sudut siku-siku. Ukur sudut lancip dengan busur derajat. Ulangi kaki 3 dan 7 serta 6 dan 10. Prediksi jumlah kedua sudut lancip 90°. Jangan mengklaim dari tiga pengukuran saja; dasar penguat adalah teorema jumlah sudut segitiga di §1.6.
+Tarik garis PT. Karena $PM=PQ$, $TM=TQ$, dan PT sisi bersama, dua segitiga MPT dan QPT mempunyai tiga sisi bersesuaian sama. SSS yang akan dibuktikan di Bab 7 menjamin kedua sudut di P sama; keduanya bersama-sama membentuk lurus, maka masing-masing 90°.
 
-Buat dua salinan segitiga siku-siku kaki 5 dan 9. Potong dari kertas dan coba tumpangkan kaki yang bersesuaian. Dapatkah bentuk berbeda dengan kaki yang sama? Eksperimen menyarankan aksioma RT (dua segitiga siku-siku berkaki bersesuaian sama panjang memiliki ukuran sudut, hipotenusa dan luas sama), yang formal pada §1.6. Putar salah satu potongan 180° sehingga hipotenusa kedua menumpuk; dua segitiga menutup persegi panjang. Ini intuisi area segitiga siku-siku. Bukti formal menggunakan RT dan sifat persegi panjang berikutnya.
+Prosedur sama dengan membelah sudut lurus. SSS dipakai sebagai hasil yang dinyatakan sumber untuk konstruksi dan akan dibuktikan kemudian, bukan diklaim telah dibuktikan di sini.
+
+Untuk membuat segitiga siku-siku dengan kaki 5 dan 9 cm, buat ruas dasar PB sepanjang 5 cm. Di P, konstruksi garis tegak lurus ke PB. Pilih A sepanjang 9 cm dari P pada garis itu. Hubungkan A dan B. Vertex P siku-siku. *Kaki* (leg) ialah sisi yang membentuk sudut siku-siku, sedangkan *hipotenusa* dari Yunani *hypoteinousa* (yang membentang di bawah) adalah sisi di depan sudut siku-siku.
+
+Ukur sudut lancip dengan busur derajat. Ulangi kaki 3 dan 7 serta 6 dan 10. Prediksi jumlah kedua sudut lancip 90°. Jangan mengklaim dari tiga pengukuran saja; dasar penguat adalah teorema jumlah sudut segitiga di §1.6.
+
+Buat dua salinan segitiga siku-siku kaki 5 dan 9. Potong dari kertas dan coba tumpangkan kaki yang bersesuaian. Dapatkah bentuk berbeda dengan kaki yang sama? Eksperimen menyarankan aksioma RT (dua segitiga siku-siku berkaki bersesuaian sama panjang memiliki ukuran sudut, hipotenusa dan luas sama), yang formal pada §1.6.
+
+Putar salah satu potongan 180° sehingga hipotenusa kedua menumpuk; dua segitiga menutup persegi panjang. Ini intuisi area segitiga siku-siku. Bukti formal menggunakan RT dan sifat persegi panjang berikutnya.
 
 Untuk segitiga umum, potong tiga sudut kecil dari salinan kertas dan susun ketiganya dengan vertex bersama dan sisi-sisi bertetangga. Dugaan: membentuk sudut lurus. Uji konfigurasi lancip, tumpul dan siku. Pengamatan tidak membuktikan jumlah 180°; nanti deduksi akan memanfaatkan sifat paralel/perp dan RT sesuai konstruksi R8.
 
@@ -39788,25 +40400,39 @@ Karena segitiga tidak degenerat, tiap sudut itu positif; karenanya keduanya lebi
 
 Jika satu sudut $37^\circ$, sudut lainnya $90-37=53^\circ$. Nilai $95^\circ$ untuk salah satu sudut bukan data sah bagi segitiga kanan.
 
-Diagonal persegi panjang sama panjang: segitiga $PQR$ dan $QPS$ masing-masing siku pada $Q$ dan $P$, berbagi kaki $PQ$ dan $QR=PS$. RT memberikan hipotenusa $PR=QS$. Ini tidak memerlukan teorema jumlah sudut umum. Untuk jajargenjang miring, diagonal tidak mesti sama. Contoh sebagai preview koordinat: $A=(0,0),B=(4,0),C=(5,2),D=(1,2)$. Diagonal pertama memiliki perpindahan horizontal 5 dan vertikal 2, kedua horizontal 3 dan vertikal 2; dengan formula jarak yang akan dibuktikan di Bab 6, panjangnya $\sqrt{29}$ dan $\sqrt{13}$. Konstruksi fisik dapat mengusulkan counterexample; bukti analitik lengkap menggunakan hasil Bab 6.
+Diagonal persegi panjang sama panjang: segitiga $PQR$ dan $QPS$ masing-masing siku pada $Q$ dan $P$, berbagi kaki $PQ$ dan $QR=PS$. RT memberikan hipotenusa $PR=QS$. Ini tidak memerlukan teorema jumlah sudut umum.
+
+Untuk jajargenjang miring, diagonal tidak mesti sama. Contoh sebagai preview koordinat: $A=(0,0),B=(4,0),C=(5,2),D=(1,2)$. Diagonal pertama memiliki perpindahan horizontal 5 dan vertikal 2, kedua horizontal 3 dan vertikal 2; dengan formula jarak yang akan dibuktikan di Bab 6, panjangnya $\sqrt{29}$ dan $\sqrt{13}$. Konstruksi fisik dapat mengusulkan counterexample; bukti analitik lengkap menggunakan hasil Bab 6.
 
 ##### 3. Dua garis dan transversal
 
 ![Posisi sudut pada transversal dan segitiga](books/basic-math/geometry/assets/triangle-transversal.svg)
 
-Nomori sudut di setiap titik potong dengan posisi kiri atas, kanan atas, kanan bawah, kiri bawah; di perpotongan atas gunakan $1,2,3,4$, di bawah $5,6,7,8$. Untuk gambar di atas, kedua garis mendatar dinyatakan sejajar. Sudut sehadap: $(1,5),(2,6),(3,7),(4,8)$. Alternat dalam: $(3,5),(4,6)$. Alternat luar: $(1,7),(2,8)$. Sepihak dalam: $(3,6),(4,5)$. Sudut bertolak belakang: $(1,3),(2,4),(5,7),(6,8)$. Tetap ingat: nama pasangan tergantung posisi, bukan angka yang kebetulan sama.
+Nomori sudut di setiap titik potong dengan posisi kiri atas, kanan atas, kanan bawah, kiri bawah; di perpotongan atas gunakan $1,2,3,4$, di bawah $5,6,7,8$. Untuk gambar di atas, kedua garis mendatar dinyatakan sejajar.
+
+Sudut sehadap: $(1,5),(2,6),(3,7),(4,8)$. Alternat dalam: $(3,5),(4,6)$. Alternat luar: $(1,7),(2,8)$. Sepihak dalam: $(3,6),(4,5)$. Sudut bertolak belakang: $(1,3),(2,4),(5,7),(6,8)$. Tetap ingat: nama pasangan tergantung posisi, bukan angka yang kebetulan sama.
 
 **Teorema.** Dua garis sejajar yang dipotong transversal mempunyai sudut sehadap sama besar dan sudut alternat dalam sama besar.
 
-Bukti. Jika transversal tegak lurus salah satu, PERP2 menjadikannya tegak lurus yang lain, semua sudut $90^\circ$. Jika tidak, pilih $Q$ pada transversal di luar pita kedua garis, dan tarik garis dari $Q$ yang tegak lurus garis pertama. PERP2 membuat garis baru tegak lurus garis kedua juga. Dua segitiga kanan yang terbentuk memiliki sudut lancip yang sama di $Q$: kedua sinar dari $Q$ menuju pita sama arah masing-masing. Sudut lancip pada perpotongan transversal dan masing-masing garis adalah pelengkap dari sudut di $Q$. Jadi kedua sudut lancip sehadap sama besar. Apabila transversal miring ke arah lain, label kiri/kanan ditukar; kesimpulan tidak berubah. Sudut tumpul sehadap juga sama karena masing-masing merupakan suplementer sudut lancip tersebut. Sudut bertolak belakang sudah dibuktikan sama; mengganti salah satu sudut sehadap dengan lawannya menghasilkan alternat dalam sama. Demikian pula alternat luar. Sepihak dalam saling suplementer, sebab satu sudutnya suplementer sudut alternat yang sama besar dengan yang lain.
+Bukti. Jika transversal tegak lurus salah satu, PERP2 menjadikannya tegak lurus yang lain, semua sudut $90^\circ$. Jika tidak, pilih $Q$ pada transversal di luar pita kedua garis, dan tarik garis dari $Q$ yang tegak lurus garis pertama. PERP2 membuat garis baru tegak lurus garis kedua juga.
+
+Dua segitiga kanan yang terbentuk memiliki sudut lancip yang sama di $Q$: kedua sinar dari $Q$ menuju pita sama arah masing-masing. Sudut lancip pada perpotongan transversal dan masing-masing garis adalah pelengkap dari sudut di $Q$.
+
+Jadi kedua sudut lancip sehadap sama besar. Apabila transversal miring ke arah lain, label kiri/kanan ditukar; kesimpulan tidak berubah. Sudut tumpul sehadap juga sama karena masing-masing merupakan suplementer sudut lancip tersebut.
+
+Sudut bertolak belakang sudah dibuktikan sama; mengganti salah satu sudut sehadap dengan lawannya menghasilkan alternat dalam sama. Demikian pula alternat luar. Sepihak dalam saling suplementer, sebab satu sudutnya suplementer sudut alternat yang sama besar dengan yang lain.
 
 Contoh: $m_2=68^\circ$. Maka $m_6=m_4=m_8=68^\circ$; $m_1=m_3=m_5=m_7=112^\circ$. Sudut 3 dan 6 berjumlah 180, bukan keduanya sama kecuali semuanya siku.
 
 ###### 3.1 Arah sebaliknya
 
-Jika dua garis dipotong transversal di titik berbeda dan satu pasangan sudut sehadap tepat sama, maka keduanya sejajar. Bukti: melalui titik potong kedua buat satu-satunya garis sejajar garis pertama (PAR2). Garis baru menghasilkan sudut sehadap yang sama dengan garis pertama menurut teorema sebelumnya. Karena sudut awal di titik kedua juga sama dan posisi sinar yang dimaksud sudah ditentukan pada sisi transversal yang sama, sinar garis baru dan sinar garis kedua berimpit. Dengan keunikan garis melalui dua titik, kedua garis tersebut sama. Maka garis kedua sejajar garis pertama.
+Jika dua garis dipotong transversal di titik berbeda dan satu pasangan sudut sehadap tepat sama, maka keduanya sejajar. Bukti: melalui titik potong kedua buat satu-satunya garis sejajar garis pertama (PAR2). Garis baru menghasilkan sudut sehadap yang sama dengan garis pertama menurut teorema sebelumnya.
 
-Alternat dalam sama juga cukup, lewat sudut bertolak belakang. Sepihak dalam berjumlah $180^\circ$ juga cukup, dengan mengambil suplementer. Namun sembarang dua sudut pada dua garis berbeda yang sama bukan kriteria: posisi relatif terhadap transversal wajib terpenuhi. Lebih jauh, jangan membuat garis tegak lurus terhadap dua garis sembarang lalu menggunakannya untuk membuktikan kesamaan sudut: keberadaan garis tegak lurus bersama justru memerlukan kesejajaran yang sedang dipersoalkan.
+Karena sudut awal di titik kedua juga sama dan posisi sinar yang dimaksud sudah ditentukan pada sisi transversal yang sama, sinar garis baru dan sinar garis kedua berimpit. Dengan keunikan garis melalui dua titik, kedua garis tersebut sama. Maka garis kedua sejajar garis pertama.
+
+Alternat dalam sama juga cukup, lewat sudut bertolak belakang. Sepihak dalam berjumlah $180^\circ$ juga cukup, dengan mengambil suplementer. Namun sembarang dua sudut pada dua garis berbeda yang sama bukan kriteria: posisi relatif terhadap transversal wajib terpenuhi.
+
+Lebih jauh, jangan membuat garis tegak lurus terhadap dua garis sembarang lalu menggunakannya untuk membuktikan kesamaan sudut: keberadaan garis tegak lurus bersama justru memerlukan kesejajaran yang sedang dipersoalkan.
 
 **Konstruksi.** Untuk membuat garis melalui $P$ sejajar garis $L$: bila $P\in L$, garis itu adalah $L$ (konvensi kesejajaran inklusif R8). Bila tidak, tarik $K$ melalui $P$ dan suatu $O\in L$. Salin sudut yang dibentuk oleh $K,L$ di $O$ ke $P$, pada posisi sehadap. Tarik garis melalui $P$ dan titik baru pada sinar salinan. Teorema converse menjamin kesejajaran dalam geometri ideal. Kesalahan busur jangka merupakan isu pengukuran, bukan kontra terhadap teorema.
 
@@ -39818,7 +40444,9 @@ Alternat dalam sama juga cukup, lewat sudut bertolak belakang. Sepihak dalam ber
 m(\angle A)+m(\angle B)+m(\angle C)=180^\circ.
 ```
 
-Bukti. Tarik garis $XY$ melalui $B$ sejajar $AC$, letakkan $X$ di sisi kiri gambar dan $Y$ di kanan. Untuk konfigurasi pada ilustrasi, $A$ berada di bawah kiri $B$, $C$ di bawah kanan. Putar atau cerminkan seluruh gambar bila diperlukan. Karena $AB$ transversal, $\angle XBA=\angle BAC$ (alternat dalam); karena $BC$ transversal, $\angle CBY=\angle BCA$. Ketiga sektor $XBA,ABC,CBY$ mengisi sudut lurus tanpa saling tumpang tindih interior. Jumlahnya $180^\circ$. Substitusi menghasilkan klaim.
+Bukti. Tarik garis $XY$ melalui $B$ sejajar $AC$, letakkan $X$ di sisi kiri gambar dan $Y$ di kanan. Untuk konfigurasi pada ilustrasi, $A$ berada di bawah kiri $B$, $C$ di bawah kanan. Putar atau cerminkan seluruh gambar bila diperlukan.
+
+Karena $AB$ transversal, $\angle XBA=\angle BAC$ (alternat dalam); karena $BC$ transversal, $\angle CBY=\angle BCA$. Ketiga sektor $XBA,ABC,CBY$ mengisi sudut lurus tanpa saling tumpang tindih interior. Jumlahnya $180^\circ$. Substitusi menghasilkan klaim.
 
 Ini fakta deduktif dalam geometri Euclidean: pada permukaan bola lintasan lingkaran besar dapat memiliki tiga sudut siku. Jangan memperlakukan bukti paralel bidang sebagai hukum semua permukaan.
 
@@ -39840,7 +40468,11 @@ Pada jajargenjang, dua sudut bersebelahan saling suplementer (sepihak dalam di g
 
 ###### 4.2 Jalur zigzag
 
-Misalkan dua garis mendatar sejajar. Titik $P$ di antara keduanya; sinar $PU$ menuju kanan atas membentuk sudut $28^\circ$ dari arah kanan mendatar; $PV$ menuju kanan bawah membentuk $39^\circ$ dari arah kanan mendatar. Sudut $UPV=28+39=67^\circ$. Untuk memperoleh nilai ini dari sudut di titik $U,V$ saja, gambar garis bantu melalui $P$ sejajar kedua garis semula. Pindahkan sudut via sehadap atau alternat, lalu gunakan penjumlahan. Jika kedua sinar di atas arah kanan, sudutnya selisih, bukan jumlah. Jika arah satu sinar dibalik, sektor yang diminta berubah menjadi suplementer. Tentukan sektor sebelum menghitung.
+Misalkan dua garis mendatar sejajar. Titik $P$ di antara keduanya; sinar $PU$ menuju kanan atas membentuk sudut $28^\circ$ dari arah kanan mendatar; $PV$ menuju kanan bawah membentuk $39^\circ$ dari arah kanan mendatar.
+
+Sudut $UPV=28+39=67^\circ$. Untuk memperoleh nilai ini dari sudut di titik $U,V$ saja, gambar garis bantu melalui $P$ sejajar kedua garis semula. Pindahkan sudut via sehadap atau alternat, lalu gunakan penjumlahan.
+
+Jika kedua sinar di atas arah kanan, sudutnya selisih, bukan jumlah. Jika arah satu sinar dibalik, sektor yang diminta berubah menjadi suplementer. Tentukan sektor sebelum menghitung.
 
 ###### 4.3 Bisektor, tinggi, dan pasangan sudut
 
@@ -39852,31 +40484,51 @@ Dalam segitiga $ABC$, bisektor dalam dari $A$ dan $B$ bertemu di titik interior 
 
 Coba konstruksi tiga bisektor dengan jangka: biasanya berpotongan di satu titik. Kejadian ini menjadi dugaan yang akan dibuktikan melalui jarak ke sisi pada bab terkait; satu gambar tidak membuktikan konkruensi. 
 
-Dalam segitiga $ABC$ siku di $C$, tinggi dari $C$ pada hipotenusa $AB$ bertemu di $H$. Maka $\angle AHC=\angle CHB=90^\circ$, $\angle CAH=\angle CAB=A$, dan $\angle CBH=B$. Pada segitiga $AHC$, $\angle ACH=90-A=B$; pada $CHB$, $\angle HCB=90-B=A$. Jadi kedua segitiga kecil dan segitiga besar memiliki tiga sudut yang bersesuaian sama; panjang mungkin berbeda dan teorema kesebangunan menyusul. Titik $H$ berada di antara $A$ dan $B$: jika $H$ di luar atau berimpit ujung, segitiga besar akan memiliki sudut di $A$ atau $B$ setidaknya $90^\circ$, bertentangan dengan hasil §2.
+Dalam segitiga $ABC$ siku di $C$, tinggi dari $C$ pada hipotenusa $AB$ bertemu di $H$. Maka $\angle AHC=\angle CHB=90^\circ$, $\angle CAH=\angle CAB=A$, dan $\angle CBH=B$. Pada segitiga $AHC$, $\angle ACH=90-A=B$; pada $CHB$, $\angle HCB=90-B=A$.
+
+Jadi kedua segitiga kecil dan segitiga besar memiliki tiga sudut yang bersesuaian sama; panjang mungkin berbeda dan teorema kesebangunan menyusul. Titik $H$ berada di antara $A$ dan $B$: jika $H$ di luar atau berimpit ujung, segitiga besar akan memiliki sudut di $A$ atau $B$ setidaknya $90^\circ$, bertentangan dengan hasil §2.
 
 ###### 4.4 Membandingkan sudut dari garis-garis tegak lurus
 
-Jika $L\parallel K$ dan $M\perp L$, maka $M\perp K$. Jika sinar pertama membentuk sudut lancip $x$ terhadap $M$ dan sinar kedua membentuk $y=x$ terhadap arah $M$ yang sesuai, sudut lancipnya terhadap $L,K$ adalah $90-x$ dan $90-y$, sama. Apabila dua garis $AB$ dan $XY$ tegak lurus dua garis sejajar $L_1,L_2$, masing-masing juga tegak lurus garis lainnya; teorema common perpendicular memberi $AB\parallel XY$ (dalam konvensi inklusif). Setiap transversal yang memotong keduanya memberi pasangan sudut sehadap sama besar.
+Jika $L\parallel K$ dan $M\perp L$, maka $M\perp K$. Jika sinar pertama membentuk sudut lancip $x$ terhadap $M$ dan sinar kedua membentuk $y=x$ terhadap arah $M$ yang sesuai, sudut lancipnya terhadap $L,K$ adalah $90-x$ dan $90-y$, sama.
 
-Untuk dua sinar membentuk sudut $a$ di $O$, ambil titik $P,Q$ pada masing-masing sinar dan normal bertemu di $T$ sehingga $OPTQ$ segiempat sederhana cembung. Sudut di $P,Q$ adalah 90; maka $a+\angle PTQ=180$. Ini menjelaskan mengapa sudut yang dibentuk dua normal dapat berupa suplementer, bukan selalu salinan $a$. Jika salah satu sinar normal dibalik, sudut baru menjadi $180-(180-a)=a$. Untuk konstruksi silang, perhatikan bahwa rotasi kedua arah oleh $90^\circ$ yang sama menjaga selisih arah, sedangkan rotasi dengan pilihan arah berlawanan membalik satu sinar dan menghasilkan suplementer. Ini penalaran sudut, bukan klaim posisi titik tanpa syarat.
+Apabila dua garis $AB$ dan $XY$ tegak lurus dua garis sejajar $L_1,L_2$, masing-masing juga tegak lurus garis lainnya; teorema common perpendicular memberi $AB\parallel XY$ (dalam konvensi inklusif). Setiap transversal yang memotong keduanya memberi pasangan sudut sehadap sama besar.
+
+Untuk dua sinar membentuk sudut $a$ di $O$, ambil titik $P,Q$ pada masing-masing sinar dan normal bertemu di $T$ sehingga $OPTQ$ segiempat sederhana cembung. Sudut di $P,Q$ adalah 90; maka $a+\angle PTQ=180$. Ini menjelaskan mengapa sudut yang dibentuk dua normal dapat berupa suplementer, bukan selalu salinan $a$.
+
+Jika salah satu sinar normal dibalik, sudut baru menjadi $180-(180-a)=a$. Untuk konstruksi silang, perhatikan bahwa rotasi kedua arah oleh $90^\circ$ yang sama menjaga selisih arah, sedangkan rotasi dengan pilihan arah berlawanan membalik satu sinar dan menghasilkan suplementer. Ini penalaran sudut, bukan klaim posisi titik tanpa syarat.
 
 ##### 5. Sudut datang dan pantul
 
 ![Pantulan dua kali pada cermin tegak lurus](books/basic-math/geometry/assets/reflection-corner.svg)
 
-Cermin ideal dalam bidang direpresentasikan oleh garis; normal ialah garis yang tegak lurus cermin di titik sentuh. Sudut datang $i$ diukur dari sinar yang menunjuk kembali ke asal terhadap normal pada sisi datang; sudut pantul $r$ dari sinar keluar terhadap normal yang sama. **Hukum model pantulan spekular: $i=r$.** Sudut terhadap garis cermin adalah $90-i$ dan $90-r$, sehingga sama pula. Bukan berarti sinar selalu berbalik ke asal: hanya pada datang tegak lurus ($i=0$). Sinar tepat menyinggung permukaan ($i=90$) adalah batas, bukan tumbukan pantulan yang terdefinisi seperti kasus interior.
+Cermin ideal dalam bidang direpresentasikan oleh garis; normal ialah garis yang tegak lurus cermin di titik sentuh. Sudut datang $i$ diukur dari sinar yang menunjuk kembali ke asal terhadap normal pada sisi datang; sudut pantul $r$ dari sinar keluar terhadap normal yang sama.
+
+**Hukum model pantulan spekular: $i=r$.** Sudut terhadap garis cermin adalah $90-i$ dan $90-r$, sehingga sama pula. Bukan berarti sinar selalu berbalik ke asal: hanya pada datang tegak lurus ($i=0$). Sinar tepat menyinggung permukaan ($i=90$) adalah batas, bukan tumbukan pantulan yang terdefinisi seperti kasus interior.
 
 Model analog pada bola biliar ideal tanpa putaran dan dinding datar: komponen kecepatan tegak lurus dinding berubah arah, komponen sejajar tetap. Dalam contoh ini abaikan gesekan, deformasi, kehilangan energi, putaran dan detail kontak. Hukum yang dimodelkan menjadi asumsi, bukan deduksi dari RT. Realitas harus diukur jika ingin klaim eksperimental.
 
 ###### 5.1 Dua sisi siku
 
-Anggap cermin mendatar dan vertikal saling tegak lurus. Sinar menyentuh keduanya, bukan vertex bersama; lintasan berada pada bidang. Jika arah awal diwakili pasangan komponen $(u,v)$, pantulan terhadap cermin mendatar mempertahankan komponen mendatar dan membalik komponen vertikal: $(u,-v)$. Pantulan terhadap cermin vertikal berikutnya memberi $(-u,-v)$. Kedua pantulan bersama membalik arah. Penjelasan tanpa koordinat: bila lintasan antara dua sentuhan membentuk sudut lancip $\alpha$ terhadap cermin pertama, ia membentuk $90-\alpha$ terhadap cermin kedua. Hukum pantulan membuat sinar sebelum pantulan pertama dan lintasan penghubung memiliki sudut $\alpha$ terhadap cermin pertama, serta lintasan keluar membentuk $90-\alpha$ terhadap cermin kedua. Karena kedua cermin tegak lurus, garis masuk dan keluar mempunyai sudut sehadap sama terhadap penyangga cermin pertama (perhatikan sisi yang bersesuaian pada gambar). Converse transversal memberi kedua garis sejajar; arah tempuhnya berlawanan akibat kedua komponen berganti tanda. Komponen pasangan hanya representasi perpindahan pada dua sumbu tegak lurus; teori vektor formal datang nanti.
+Anggap cermin mendatar dan vertikal saling tegak lurus. Sinar menyentuh keduanya, bukan vertex bersama; lintasan berada pada bidang. Jika arah awal diwakili pasangan komponen $(u,v)$, pantulan terhadap cermin mendatar mempertahankan komponen mendatar dan membalik komponen vertikal: $(u,-v)$.
+
+Pantulan terhadap cermin vertikal berikutnya memberi $(-u,-v)$. Kedua pantulan bersama membalik arah. Penjelasan tanpa koordinat: bila lintasan antara dua sentuhan membentuk sudut lancip $\alpha$ terhadap cermin pertama, ia membentuk $90-\alpha$ terhadap cermin kedua.
+
+Hukum pantulan membuat sinar sebelum pantulan pertama dan lintasan penghubung memiliki sudut $\alpha$ terhadap cermin pertama, serta lintasan keluar membentuk $90-\alpha$ terhadap cermin kedua. Karena kedua cermin tegak lurus, garis masuk dan keluar mempunyai sudut sehadap sama terhadap penyangga cermin pertama (perhatikan sisi yang bersesuaian pada gambar).
+
+Converse transversal memberi kedua garis sejajar; arah tempuhnya berlawanan akibat kedua komponen berganti tanda. Komponen pasangan hanya representasi perpindahan pada dua sumbu tegak lurus; teori vektor formal datang nanti.
 
 Contoh arah $(-3,-2)$ menuju cermin mendatar lebih dahulu: setelah sentuhan pertama $(-3,2)$; setelah cermin vertikal $(3,2)$. Garis masuk dan keluar tidak harus berimpit. Jika satu komponen nol, lintasan ideal biasanya tidak mengenai dua cermin yang berbeda; jika sentuhan terjadi tepat pada vertex, model dua tumbukan berurutan tidak berlaku tanpa aturan tambahan.
 
 ###### 5.2 Batas tiga dimensi
 
-R8 hlm. 63–64 memperluas dua pantulan ke ruang tanpa membatasi arah dengan cukup. Secara umum klaim itu salah. Ambil dua bidang cermin tegak lurus dengan normal masing-masing sumbu $x$ dan $y$. Arah $(u,v,w)$ berubah menjadi $(-u,v,w)$ lalu $(-u,-v,w)$. Bila $w=0$, hasil adalah tepat arah balik. Bila $w\ne0$ serta ada komponen melintang bukan nol, hasil bukan kelipatan arah awal: misalnya $(1,2,3)\mapsto(-1,-2,3)$, bukan $(-1,-2,-3)$. Arah sejajar garis pertemuan dua cermin adalah kasus yang tidak memberikan dua tumbukan normal. **Tiga** cermin yang saling tegak lurus, masing-masing membalik satu komponen, memberikan $(-u,-v,-w)$ setelah satu tumbukan di masing-masing. Itu geometri ideal *corner cube* atau reflektor sudut kubus; syarat ketiga tumbukan dan bidang ideal penting. Tidak membuktikan tiap sinar di setiap orientasi akan mengenai semua permukaan. Sumber menghubungkan topik dengan pengukuran jarak bulan; di sini tidak mengulang generalisasi dua pantulan yang keliru dan tidak mengajukan hasil pengukuran astronomi.
+R8 hlm. 63–64 memperluas dua pantulan ke ruang tanpa membatasi arah dengan cukup. Secara umum klaim itu salah. Ambil dua bidang cermin tegak lurus dengan normal masing-masing sumbu $x$ dan $y$. Arah $(u,v,w)$ berubah menjadi $(-u,v,w)$ lalu $(-u,-v,w)$.
+
+Bila $w=0$, hasil adalah tepat arah balik. Bila $w\ne0$ serta ada komponen melintang bukan nol, hasil bukan kelipatan arah awal: misalnya $(1,2,3)\mapsto(-1,-2,3)$, bukan $(-1,-2,-3)$. Arah sejajar garis pertemuan dua cermin adalah kasus yang tidak memberikan dua tumbukan normal.
+
+**Tiga** cermin yang saling tegak lurus, masing-masing membalik satu komponen, memberikan $(-u,-v,-w)$ setelah satu tumbukan di masing-masing. Itu geometri ideal *corner cube* atau reflektor sudut kubus; syarat ketiga tumbukan dan bidang ideal penting.
+
+Tidak membuktikan tiap sinar di setiap orientasi akan mengenai semua permukaan. Sumber menghubungkan topik dengan pengukuran jarak bulan; di sini tidak mengulang generalisasi dua pantulan yang keliru dan tidak mengajukan hasil pengukuran astronomi.
 
 ##### 6. Kesalahan yang perlu dihentikan
 
@@ -40377,7 +41029,9 @@ Kerjakan tanpa melihat kunci. Kesalahan asumsi posisi atau konteks fisika dihitu
 
 ##### 11. Gerbang penguasaan dan kredit
 
-Target: minimal 20/25 evaluasi, benar semua butir tentang prasyarat paralel dan batas model tiga dimensi. Bila belum, kembali ke §§3.1, 4 dan 5.2. Jelaskan ulang satu bukti tanpa membaca, kemudian selesaikan contoh angka baru. Pembacaan R8 §§1.6–1.7 mencakup seluruh keluarga soal dan latihan tambahan pada hlm. 54–62; ilustrasi hlm. 55–64 diperiksa. Kesesuaian pedagogis bukan reproduksi teks asli. Bukti Pythagoras, formula jarak dan kongruensi umum serta pertemuan tiga bisektor dipelajari sesuai urutan bab berikutnya; tidak diklaim dituntaskan oleh eksperimen ini.
+Target: minimal 20/25 evaluasi, benar semua butir tentang prasyarat paralel dan batas model tiga dimensi. Bila belum, kembali ke §§3.1, 4 dan 5.2. Jelaskan ulang satu bukti tanpa membaca, kemudian selesaikan contoh angka baru.
+
+Pembacaan R8 §§1.6–1.7 mencakup seluruh keluarga soal dan latihan tambahan pada hlm. 54–62; ilustrasi hlm. 55–64 diperiksa. Kesesuaian pedagogis bukan reproduksi teks asli. Bukti Pythagoras, formula jarak dan kongruensi umum serta pertemuan tiga bisektor dipelajari sesuai urutan bab berikutnya; tidak diklaim dituntaskan oleh eksperimen ini.
 
 #### Bab 6.1 — Koordinat, jarak pada garis, persamaan, ruas dan sinar
 
@@ -40399,17 +41053,29 @@ Kamu mempunyai peta lantai. Letakkan titik origin pada suatu ubin, gambar garis 
 | Vektor terletak | Latin *vector*, pembawa. | Pasangan titik berurutan dengan pangkal/ujung; dibedakan dari perpindahan bebas. |
 | Kemiringan (*slope*) | Dalam arti bahasa Inggris, lereng. | Perubahan koordinat kedua per perubahan koordinat pertama, apabila penyebut bukan nol. |
 
-Ambil origin $O$, sumbu pertama $x$ dan kedua $y$. Arah positif $y$ diperoleh dengan rotasi $90^\circ$ berlawanan arah jarum jam dari positif $x$ dalam konvensi sumber. Unit kedua sumbu sama. Proyeksikan $P$ secara tegak lurus ke sumbu $x$ dan ke sumbu $y$. Setiap garis tegak lurus ini unik dari PERP1; mereka memotong sumbu masing-masing untuk memberikan satu bilangan real (bukan hanya bilangan bulat). Sebaliknya, dari dua bilangan real $a,b$ tarik garis sejajar sumbu kedua melalui alamat $a$ pada sumbu pertama dan sejajar sumbu pertama melalui alamat $b$ pada kedua. Kedua garis tegak lurus satu sama lain dan berpotongan di satu titik. Jadi hubungan titik geometris dan pasangan bilangan merupakan korespondensi dua arah satu-ke-satu. Ditulis $P=(a,b)$; dalam pendekatan analitik bidang justru *didefinisikan* sebagai himpunan $\mathbb R^2=\{(a,b):a,b\in\mathbb R\}$, dengan struktur jarak kemudian.
+Ambil origin $O$, sumbu pertama $x$ dan kedua $y$. Arah positif $y$ diperoleh dengan rotasi $90^\circ$ berlawanan arah jarum jam dari positif $x$ dalam konvensi sumber. Unit kedua sumbu sama. Proyeksikan $P$ secara tegak lurus ke sumbu $x$ dan ke sumbu $y$.
+
+Setiap garis tegak lurus ini unik dari PERP1; mereka memotong sumbu masing-masing untuk memberikan satu bilangan real (bukan hanya bilangan bulat). Sebaliknya, dari dua bilangan real $a,b$ tarik garis sejajar sumbu kedua melalui alamat $a$ pada sumbu pertama dan sejajar sumbu pertama melalui alamat $b$ pada kedua.
+
+Kedua garis tegak lurus satu sama lain dan berpotongan di satu titik. Jadi hubungan titik geometris dan pasangan bilangan merupakan korespondensi dua arah satu-ke-satu. Ditulis $P=(a,b)$; dalam pendekatan analitik bidang justru *didefinisikan* sebagai himpunan $\mathbb R^2=\{(a,b):a,b\in\mathbb R\}$, dengan struktur jarak kemudian.
 
 ![Kisi koordinat standar, titik pecahan dan peta hipotetis](books/basic-math/geometry/assets/coordinate-map.svg)
 
-Urutan tetap penting: $(2,-3)$ di kanan bawah, $(-3,2)$ di kiri atas. Koordinat $(-\sqrt2,3/4)$ sah: kiri sekitar 1,414 lalu naik 0,75; angka pendekatan bukan nilai eksaknya. Titik (0,4) berada di sumbu $y$, bukan kuadran I atau II. Kuadran I $x>0,y>0$; II $x<0,y>0$; III $x<0,y<0$; IV $x>0,y<0$. Origin berada pada kedua sumbu. Garis $x=a$ memuat semua $(a,t)$ dengan $t\in\mathbb R$; vertikal dalam gambar standar. Garis $y=b$ memuat $(t,b)$; horizontal. Maka $x=0$ adalah *sumbu y*, bukan sumbu x; $y=0$ ialah sumbu x. Semua garis $x=a$ saling sejajar dalam konvensi inklusif R8; setiap garis $x=a$ tegak lurus setiap garis $y=b$.
+Urutan tetap penting: $(2,-3)$ di kanan bawah, $(-3,2)$ di kiri atas. Koordinat $(-\sqrt2,3/4)$ sah: kiri sekitar 1,414 lalu naik 0,75; angka pendekatan bukan nilai eksaknya. Titik (0,4) berada di sumbu $y$, bukan kuadran I atau II.
 
-Dua sumbu juga dapat dipasang miring terhadap arah halaman (tetap tegak lurus satu sama lain). Misal sumbu baru pertama menunjuk ke atas halaman, sumbu kedua ke kiri. Titik lama $(4,1)$ menjadi $(1,-4)$ pada sistem baru. Bila origin dipindah ke alamat lama $(2,-1)$ tanpa mengubah arah, titik lama $(4,1)$ menjadi $(2,2)$. Bila unit baru 2 unit lama, titik lama $(4,1)$ menjadi $(2,1/2)$. Gerakan titik tidak diperlukan. Jangan mencampurkan translasi fisik dengan perubahan kerangka koordinat.
+Kuadran I $x>0,y>0$; II $x<0,y>0$; III $x<0,y<0$; IV $x>0,y<0$. Origin berada pada kedua sumbu. Garis $x=a$ memuat semua $(a,t)$ dengan $t\in\mathbb R$; vertikal dalam gambar standar. Garis $y=b$ memuat $(t,b)$; horizontal.
+
+Maka $x=0$ adalah *sumbu y*, bukan sumbu x; $y=0$ ialah sumbu x. Semua garis $x=a$ saling sejajar dalam konvensi inklusif R8; setiap garis $x=a$ tegak lurus setiap garis $y=b$.
+
+Dua sumbu juga dapat dipasang miring terhadap arah halaman (tetap tegak lurus satu sama lain). Misal sumbu baru pertama menunjuk ke atas halaman, sumbu kedua ke kiri. Titik lama $(4,1)$ menjadi $(1,-4)$ pada sistem baru.
+
+Bila origin dipindah ke alamat lama $(2,-1)$ tanpa mengubah arah, titik lama $(4,1)$ menjadi $(2,2)$. Bila unit baru 2 unit lama, titik lama $(4,1)$ menjadi $(2,1/2)$. Gerakan titik tidak diperlukan. Jangan mencampurkan translasi fisik dengan perubahan kerangka koordinat.
 
 Pada peta hipotetis di gambar, lokasi K, M, N mempunyai alamat tersendiri. Baca dari kisi, bukan mengira panjang dari gambar yang tidak berskala. Peta adalah model: kota dapat dipetakan secara terdistorsi, sehingga selisih koordinat yang tampil tidak otomatis merupakan jarak fisik sebenarnya.
 
-Untuk ruang tiga dimensi, gunakan tiga arah saling tegak lurus dan origin $(0,0,0)$. Titik $(2,-1,5)$ mempunyai tiga komponen; $\mathbb R^3$ adalah himpunan semua triple real. Urutan wajib, ilustrasi perspektif hanya proyeksi. Proyek panjang R1: lanjutkan setiap konsep koordinat ke 3D ketika dibahas, mencatat persamaan, sifat, bukti dan hal yang berubah. Pada bab ini mulai dari titik, ruas, sinar; jarak/lingkaran/bola, dilatasi/translasi, garis dan transformasi diperdalam selanjutnya.
+Untuk ruang tiga dimensi, gunakan tiga arah saling tegak lurus dan origin $(0,0,0)$. Titik $(2,-1,5)$ mempunyai tiga komponen; $\mathbb R^3$ adalah himpunan semua triple real. Urutan wajib, ilustrasi perspektif hanya proyeksi.
+
+Proyek panjang R1: lanjutkan setiap konsep koordinat ke 3D ketika dibahas, mencatat persamaan, sifat, bukti dan hal yang berubah. Pada bab ini mulai dari titik, ruas, sinar; jarak/lingkaran/bola, dilatasi/translasi, garis dan transformasi diperdalam selanjutnya.
 
 ##### 2. Jarak pada satu garis
 
@@ -40423,13 +41089,21 @@ Jika $v\ge u$ dan kedua titik berada pada garis berunit, additivitas panjang SEG
 
 Contoh: $d(-3.5,1.25)=4.75$. $d(a,b)=d(b,a)$ karena membalik tanda di dalam nilai mutlak. Cari titik berjarak 6 dari −2: $|x+2|=6$ sehingga $x+2=6$ atau $-6$, yaitu $4,-8$. Secara umum $d(x,p)=h$ menghasilkan $x=p\pm h$ jika $h>0$, hanya $p$ jika $h=0$, tidak ada solusi bila $h<0$. Sebagai perluasan, $|x-p|\le h$ untuk $h\ge0$ menyatakan interval tertutup $[p-h,p+h]$; jangan keliru menafsirkan tanda negatif dalam pusat.
 
-Pada satu garis horizontal, dua titik $(a,b),(c,b)$ mempunyai jarak $|c-a|$; vertikal analog. Ini memungkinkan menemukan segitiga kanan dengan kaki horizontal/vertikal, misal $(0,0),(0,4),(3,0)$ siku di origin. Untuk panjang sisi miring, Bab 6.2 memberi Pythagoras, Bab 6.3 memberi formula jarak. Sebagai preview **gunakan** $d((a,b),(c,d))^2=(c-a)^2+(d-b)^2$, bukan mengklaim telah membuktikannya sekarang. Contoh $(0,0),(3,4),(6,0)$ mempunyai dua sisi miring dengan jarak kuadrat 25, jadi sama kaki. Segitiga $(0,0),(4,0),(1,3)$ tidak kanan: tiga kuadrat sisi 16,10,18; tidak ada jumlah dua yang sama ketiga, menggunakan converse Pythagoras sebagai preview. 
+Pada satu garis horizontal, dua titik $(a,b),(c,b)$ mempunyai jarak $|c-a|$; vertikal analog. Ini memungkinkan menemukan segitiga kanan dengan kaki horizontal/vertikal, misal $(0,0),(0,4),(3,0)$ siku di origin.
+
+Untuk panjang sisi miring, Bab 6.2 memberi Pythagoras, Bab 6.3 memberi formula jarak. Sebagai preview **gunakan** $d((a,b),(c,d))^2=(c-a)^2+(d-b)^2$, bukan mengklaim telah membuktikannya sekarang. Contoh $(0,0),(3,4),(6,0)$ mempunyai dua sisi miring dengan jarak kuadrat 25, jadi sama kaki.
+
+Segitiga $(0,0),(4,0),(1,3)$ tidak kanan: tiga kuadrat sisi 16,10,18; tidak ada jumlah dua yang sama ketiga, menggunakan converse Pythagoras sebagai preview.
 
 ##### 3. Grafik dan persamaan garis
 
-Untuk ekspresi $F(x,y)$ dengan domain yang dinyatakan, grafik persamaan $F(x,y)=c$ adalah semua pasangan di domain yang memenuhi kesamaan. Ini himpunan, bukan sembarang sketsa. Jika persamaan $y=f(x)$, semua titiknya $(x,f(x))$. Misal $y=2x$ mempunyai (−1,−2),(0,0),(1,2), dan semua $(t,2t)$ real. Analitik, pakai definisi garis $P+tD$ dengan $D\ne0,t\in\mathbb R$; maka grafik ini merupakan garis melalui origin dengan arah $(1,2)$. Hubungan definisi analitik dengan geometri sintetik akan diaudit pada unit garis lanjutan R1 dan R8. 
+Untuk ekspresi $F(x,y)$ dengan domain yang dinyatakan, grafik persamaan $F(x,y)=c$ adalah semua pasangan di domain yang memenuhi kesamaan. Ini himpunan, bukan sembarang sketsa. Jika persamaan $y=f(x)$, semua titiknya $(x,f(x))$.
 
-Untuk $y=mx$, semua titik $(t,mt)$; kemiringan positif garis naik ke kanan, negatif turun ke kanan, nol mendatar. $y=-x$ membentuk segitiga dengan sumbu yang memiliki kaki sama panjang karena $|x|=|-x|$. $y=mx+b$ terdiri dari $(t,mt+b)=(0,b)+t(1,m)$; pergeseran semua titik vertikal sebesar $b$ memberi garis sejajar. Garis melalui $(0,b)$, intersep $y$. $m_1=m_2$ berarti arah $(1,m)$ sama; bila $b_1=b_2$ berimpit, jika tidak maka garis paralel berbeda. Pada skala unit sama, membesarnya $|m|$ membuat garis lebih curam; jika skala gambar berlainan, tampilan saja bisa menipu.
+Misal $y=2x$ mempunyai (−1,−2),(0,0),(1,2), dan semua $(t,2t)$ real. Analitik, pakai definisi garis $P+tD$ dengan $D\ne0,t\in\mathbb R$; maka grafik ini merupakan garis melalui origin dengan arah $(1,2)$. Hubungan definisi analitik dengan geometri sintetik akan diaudit pada unit garis lanjutan R1 dan R8.
+
+Untuk $y=mx$, semua titik $(t,mt)$; kemiringan positif garis naik ke kanan, negatif turun ke kanan, nol mendatar. $y=-x$ membentuk segitiga dengan sumbu yang memiliki kaki sama panjang karena $|x|=|-x|$. $y=mx+b$ terdiri dari $(t,mt+b)=(0,b)+t(1,m)$; pergeseran semua titik vertikal sebesar $b$ memberi garis sejajar.
+
+Garis melalui $(0,b)$, intersep $y$. $m_1=m_2$ berarti arah $(1,m)$ sama; bila $b_1=b_2$ berimpit, jika tidak maka garis paralel berbeda. Pada skala unit sama, membesarnya $|m|$ membuat garis lebih curam; jika skala gambar berlainan, tampilan saja bisa menipu.
 
 **Contoh grafik:** $y=-3x+6$ memotong sumbu $y$ di $(0,6)$, sumbu $x$ di $(2,0)$, karena $0=-3x+6$. Titik ketiga $(1,3)$ memeriksa arah. Dua titik yang berbeda cukup bagi garis; tiga titik digunakan untuk menguji aritmetika. Bila $b=0$, kedua intersep dapat berimpit pada origin, sehingga pilih $x=1$ untuk titik kedua. Bila $m=0,b\ne0$, tidak ada intersep x; grafik mendatar.
 
@@ -40439,7 +41113,9 @@ Dari dua titik berbeda $P=(x_1,y_1),Q=(x_2,y_2)$ pada garis tak vertikal, $y_2-y
 m=\frac{y_2-y_1}{x_2-x_1}.
 ```
 
-Membalik urutan membalik tanda pembilang dan penyebut, hasil tetap. Geometris, pembilang adalah perubahan vertikal bertanda dan penyebut perubahan horizontal bertanda, bukan selalu panjang positif kaki segitiga. Untuk $P=(-2,1),Q=(4,-2)$, $m=(-2-1)/(4+2)=-1/2$; $y-1=-\frac12(x+2)$, jadi $y=-x/2$. Dengan satu titik $P$ dan kemiringan $m$ diberikan, bentuk titik-kemiringan $y-y_1=m(x-x_1)$; penyebut tidak diperlukan. Jika menulis $(y-y_1)/(x-x_1)=m$, bentuk ini hanya berlaku untuk $x\ne x_1$; jangan membuang titik $P$ dari garis aslinya. Bentuk dua titik tanpa pembagian
+Membalik urutan membalik tanda pembilang dan penyebut, hasil tetap. Geometris, pembilang adalah perubahan vertikal bertanda dan penyebut perubahan horizontal bertanda, bukan selalu panjang positif kaki segitiga.
+
+Untuk $P=(-2,1),Q=(4,-2)$, $m=(-2-1)/(4+2)=-1/2$; $y-1=-\frac12(x+2)$, jadi $y=-x/2$. Dengan satu titik $P$ dan kemiringan $m$ diberikan, bentuk titik-kemiringan $y-y_1=m(x-x_1)$; penyebut tidak diperlukan. Jika menulis $(y-y_1)/(x-x_1)=m$, bentuk ini hanya berlaku untuk $x\ne x_1$; jangan membuang titik $P$ dari garis aslinya. Bentuk dua titik tanpa pembagian
 
 ```math
 (x_2-x_1)(y-y_1)=(y_2-y_1)(x-x_1)
@@ -40466,7 +41142,11 @@ Untuk $P=(-3,1),Q=(3,7)$, $D=(6,6)$. Titik tengah $t=1/2$ adalah $(0,4)$, sepert
 
 Untuk $D=(3,-2)$ dan $P=(1,5)$, sinar $P+tD$ berisi $(7,1)$ untuk $t=2$, $(2,13/3)$ untuk $t=1/3$, dan pangkal jika $t=0$. Sinar dari $P$ dengan arah $cD$ untuk $c>0$ sama: jika $P+tD$ berada di sinar pertama, ambil $s=t/c\ge0$ agar $P+s(cD)=P+tD$. Sebaliknya ambil $t=sc$. Jika $c<0$, sinar lawan (berbagi pangkal saja). Jika $c=0$ arah hilang, himpunan hanya titik, bukan sinar.
 
-Dua arah bukan nol $D,E$ sama arah iff $E=cD,c>0$; berlawanan iff $c<0$. Untuk vektor terletak di pangkal berbeda bandingkan simpangan $Q-P$ dan $N-M$, bukan posisi pangkalnya. Misalnya $D=(-2,3),E=(-6,9)$ sama arah dan E tiga kali panjang D; $(-4,6)$ juga sama, $(2,-3)$ justru lawan. Arah nol tidak punya orientasi. Cari $N$ dari pangkal $M=(5,2)$ sehingga MN sama arah dan tiga kali panjang PQ, dengan $P=(1,3),Q=(-1,7)$. Maka $D=(-2,4)$, $N=M+3D=(-1,14)$. Jika panjangnya sepertiga, $N=(13/3,10/3)$. Perbandingan panjang dari pengalian positif mengikuti homogeneitas jarak: dilatasi koordinat dengan faktor c mengubah panjang menjadi $c$ kali panjang semula; bukti dengan formula jarak nanti. 
+Dua arah bukan nol $D,E$ sama arah iff $E=cD,c>0$; berlawanan iff $c<0$. Untuk vektor terletak di pangkal berbeda bandingkan simpangan $Q-P$ dan $N-M$, bukan posisi pangkalnya. Misalnya $D=(-2,3),E=(-6,9)$ sama arah dan E tiga kali panjang D; $(-4,6)$ juga sama, $(2,-3)$ justru lawan.
+
+Arah nol tidak punya orientasi. Cari $N$ dari pangkal $M=(5,2)$ sehingga MN sama arah dan tiga kali panjang PQ, dengan $P=(1,3),Q=(-1,7)$. Maka $D=(-2,4)$, $N=M+3D=(-1,14)$. Jika panjangnya sepertiga, $N=(13/3,10/3)$.
+
+Perbandingan panjang dari pengalian positif mengikuti homogeneitas jarak: dilatasi koordinat dengan faktor c mengubah panjang menjadi $c$ kali panjang semula; bukti dengan formula jarak nanti.
 
 ###### 4.1 Citra ruas dan sinar
 
@@ -40476,13 +41156,21 @@ Untuk translasi $T(X)=X+B$:
 T(P+tD)=P+B+tD.
 ```
 
-Jadi citra ruas adalah ruas antara $T(P)$ dan $T(Q)$; parameter tetap $[0,1]$. Citra sinar berawal di $T(P)$, arah D, parameter $\ge0$. Citra garis juga garis untuk semua real. Untuk refleksi origin $F(x,y)=(-x,-y)$, refleksi sumbu x $F(x,y)=(x,-y)$, refleksi sumbu y $F(x,y)=(-x,y)$, dan dilatasi $F(X)=rX$ ($r>0$), tiap aturan komponen memenuhi $F(P+tD)=F(P)+tF(D)$. Karena $D\ne0$, semuanya mempertahankan arah baru bukan nol. Interval parameter tidak diganti, sehingga masing-masing dari empat jenis transformasi membawa ruas, sinar dan garis ke tipe yang sama. Bersama translasi, ini membuktikan seluruh sepuluh kasus ruas/sinar, plus lima kasus garis. Bukti dua arah: setiap titik citra mempunyai parameter dari domain semula, dan setiap parameter di domain menghasilkan titik semula yang memiliki citra tersebut. Ini tidak menyatakan dilatasi mempertahankan panjang; hanya tipe himpunan.
+Jadi citra ruas adalah ruas antara $T(P)$ dan $T(Q)$; parameter tetap $[0,1]$. Citra sinar berawal di $T(P)$, arah D, parameter $\ge0$. Citra garis juga garis untuk semua real. Untuk refleksi origin $F(x,y)=(-x,-y)$, refleksi sumbu x $F(x,y)=(x,-y)$, refleksi sumbu y $F(x,y)=(-x,y)$, dan dilatasi $F(X)=rX$ ($r>0$), tiap aturan komponen memenuhi $F(P+tD)=F(P)+tF(D)$.
 
-Di ruang tiga dimensi, semua operasi dilakukan pada tiga komponen, misal P=(1,−2,5), Q=(7,4,−1), D=(6,6,−6). Titik sepertiga $(3,0,3)$, tengah $(4,1,2)$, dua pertiga $(5,2,1)$. Bukti pertukaran parameter dan kelipatan positif sama persis; arah tiga komponen nol tetap tidak sah. Di visualisasi fisika, vektor terletak di titik dapat mewakili gaya dengan besar dan arah, dan resultan ideal adalah penjumlahan vektor gaya. Jangan menyimpulkan bahwa kecepatan langsung menunjuk resultan gaya: dalam model Newtonian resultan menentukan percepatan (pembagian massa), sedangkan kecepatan juga tergantung keadaan awal. Ini memperbaiki ambiguitas uraian fisik R1, bukan fakta yang diturunkan dari aljabar koordinat.
+Karena $D\ne0$, semuanya mempertahankan arah baru bukan nol. Interval parameter tidak diganti, sehingga masing-masing dari empat jenis transformasi membawa ruas, sinar dan garis ke tipe yang sama. Bersama translasi, ini membuktikan seluruh sepuluh kasus ruas/sinar, plus lima kasus garis.
+
+Bukti dua arah: setiap titik citra mempunyai parameter dari domain semula, dan setiap parameter di domain menghasilkan titik semula yang memiliki citra tersebut. Ini tidak menyatakan dilatasi mempertahankan panjang; hanya tipe himpunan.
+
+Di ruang tiga dimensi, semua operasi dilakukan pada tiga komponen, misal P=(1,−2,5), Q=(7,4,−1), D=(6,6,−6). Titik sepertiga $(3,0,3)$, tengah $(4,1,2)$, dua pertiga $(5,2,1)$. Bukti pertukaran parameter dan kelipatan positif sama persis; arah tiga komponen nol tetap tidak sah. Di visualisasi fisika, vektor terletak di titik dapat mewakili gaya dengan besar dan arah, dan resultan ideal adalah penjumlahan vektor gaya.
+
+Jangan menyimpulkan bahwa kecepatan langsung menunjuk resultan gaya: dalam model Newtonian resultan menentukan percepatan (pembagian massa), sedangkan kecepatan juga tergantung keadaan awal. Ini memperbaiki ambiguitas uraian fisik R1, bukan fakta yang diturunkan dari aljabar koordinat.
 
 ###### 4.2 Tiga titik jajargenjang
 
-Diberi tiga titik nonkollinear A,B,C tanpa urutan keliling. Bila A vertex yang bertetangga dengan B dan C, vertex lawan A adalah B+C−A; jika B vertex bersama, A+C−B; jika C, A+B−C. Bukti dengan parameter: dari C bergerak arah B−A menuju B+C−A, sedangkan dari B bergerak arah C−A menuju hasil sama. Sisi yang berhadapan mempunyai perpindahan sama dan sejajar. Contoh A=(1,1),B=(4,2),C=(2,5), tiga kemungkinan (5,6),(−1,4),(3,−2). Untuk titik kollinear, konstruksi bisa degenerat menjadi garis dan bukan jajargenjang proper. Perhatikan soal sering tidak menentukan vertex mana yang dianggap diagonal.
+Diberi tiga titik nonkollinear A,B,C tanpa urutan keliling. Bila A vertex yang bertetangga dengan B dan C, vertex lawan A adalah B+C−A; jika B vertex bersama, A+C−B; jika C, A+B−C. Bukti dengan parameter: dari C bergerak arah B−A menuju B+C−A, sedangkan dari B bergerak arah C−A menuju hasil sama.
+
+Sisi yang berhadapan mempunyai perpindahan sama dan sejajar. Contoh A=(1,1),B=(4,2),C=(2,5), tiga kemungkinan (5,6),(−1,4),(3,−2). Untuk titik kollinear, konstruksi bisa degenerat menjadi garis dan bukan jajargenjang proper. Perhatikan soal sering tidak menentukan vertex mana yang dianggap diagonal.
 
 ##### 5. Latihan
 
@@ -41019,7 +41707,9 @@ Kerjakan dengan kertas kisi berunit sama, dan gunakan bentuk eksak kecuali dimin
 
 ##### 9. Gerbang penguasaan, sumber dan checkpoint
 
-Target 20/25 evaluasi, benar semua butir syarat penyebut, parameter dan titik vs alamat. R8 Bab 2 seluruh seksi dibaca, R1 §8.1 mencakup tugas ruang tiga dimensi yang berlanjut pada bab berikutnya, R1 §§10.1–10.2 (termasuk latihan bersama, seluruh variasi 2D/3D serta citra transformasi) diaudit. R1 hlm. 232 mencantumkan perpindahan yang tidak cocok pada contoh P,Q; gunakan Q−P, bukan Q. Tidak menutup §10.3/4 yang mempunyai tujuan tambahan. Bukti jarak Euclidean, dilatasi, transformasi dan ekuivalensi geometri analitik dibangun terpisah sesuai urutan.
+Target 20/25 evaluasi, benar semua butir syarat penyebut, parameter dan titik vs alamat. R8 Bab 2 seluruh seksi dibaca, R1 §8.1 mencakup tugas ruang tiga dimensi yang berlanjut pada bab berikutnya, R1 §§10.1–10.2 (termasuk latihan bersama, seluruh variasi 2D/3D serta citra transformasi) diaudit. R1 hlm. 232 mencantumkan perpindahan yang tidak cocok pada contoh P,Q; gunakan Q−P, bukan Q.
+
+Tidak menutup §10.3/4 yang mempunyai tujuan tambahan. Bukti jarak Euclidean, dilatasi, transformasi dan ekuivalensi geometri analitik dibangun terpisah sesuai urutan.
 
 #### Bab 6.2 — Luas, Pythagoras, dan bukti geometris
 
@@ -41027,7 +41717,9 @@ Target 20/25 evaluasi, benar semua butir syarat penyebut, parameter dan titik vs
 
 ##### 1. Ukuran dua dimensi
 
-Bayangkan menutup lantai dengan ubin sisi 1 cm. Satu persegi unit itu luasnya 1 cm², bukan 1 cm. Ukuran luas bersifat aditif untuk daerah yang interiornya tidak bertumpang tindih; garis batas mempunyai luas nol dalam model biasa. Ketika dua daerah berimpit melalui pemindahan kaku, luasnya sama. Kita menerima sifat pengukuran ini dan rumus luas persegi panjang, sesuai R8 dan R1. Jika ingin menurunkannya dari teori ukuran, diperlukan landasan tambahan; mengisi persegi dengan bilangan bulat atau rasional memberi intuisi, bukan pembuktian lengkap untuk panjang irasional.
+Bayangkan menutup lantai dengan ubin sisi 1 cm. Satu persegi unit itu luasnya 1 cm², bukan 1 cm. Ukuran luas bersifat aditif untuk daerah yang interiornya tidak bertumpang tindih; garis batas mempunyai luas nol dalam model biasa.
+
+Ketika dua daerah berimpit melalui pemindahan kaku, luasnya sama. Kita menerima sifat pengukuran ini dan rumus luas persegi panjang, sesuai R8 dan R1. Jika ingin menurunkannya dari teori ukuran, diperlukan landasan tambahan; mengisi persegi dengan bilangan bulat atau rasional memberi intuisi, bukan pembuktian lengkap untuk panjang irasional.
 
 | Istilah | Asal | Definisi/status |
 |---|---|---|
@@ -41044,13 +41736,19 @@ Bayangkan menutup lantai dengan ubin sisi 1 cm. Satu persegi unit itu luasnya 1 
 
 ###### 1.1 Dari ubin ke aljabar
 
-Persegi sisi 4 mempunyai $4\cdot4=16$ unit persegi. Jika sisi $2\frac34$, bagi tiap arah menjadi 2 dan 3/4. Daerah terdiri dari 4 unit penuh, dua strip dengan luas masing-masing $2(3/4)=1.5$, serta sudut kecil luas $(3/4)^2=9/16$. Total $4+3+9/16=121/16=(11/4)^2$. Ini distributivitas polinomial yang sekarang terlihat sebagai dekomposisi bidang. Persegi panjang dengan sisi $3.5$ dan $5.25$ memberi $18.375$ unit persegi; atau $(3+1/2)(5+1/4)=15+3/4+5/2+1/8$. Untuk panjang $\sqrt5$ dan $\sqrt3$ positif, luas $\sqrt{15}$ unit persegi. Jangan mengkuadratkan satuan dua kali atau menambah sisi alih-alih mengalikan.
+Persegi sisi 4 mempunyai $4\cdot4=16$ unit persegi. Jika sisi $2\frac34$, bagi tiap arah menjadi 2 dan 3/4. Daerah terdiri dari 4 unit penuh, dua strip dengan luas masing-masing $2(3/4)=1.5$, serta sudut kecil luas $(3/4)^2=9/16$.
+
+Total $4+3+9/16=121/16=(11/4)^2$. Ini distributivitas polinomial yang sekarang terlihat sebagai dekomposisi bidang. Persegi panjang dengan sisi $3.5$ dan $5.25$ memberi $18.375$ unit persegi; atau $(3+1/2)(5+1/4)=15+3/4+5/2+1/8$.
+
+Untuk panjang $\sqrt5$ dan $\sqrt3$ positif, luas $\sqrt{15}$ unit persegi. Jangan mengkuadratkan satuan dua kali atau menambah sisi alih-alih mengalikan.
 
 Saat menyebut luas segitiga, yang diukur ialah daerah yang dibatasi tiga ruas. Ruas, sinar dan garis adalah objek 1D; bukan daerah 2D itu sendiri. Demikian pula segiempat, persegi panjang, dan persegi dapat dipakai sebagai nama batas atau daerah dalam bahasa sehari-hari; konteks menjelaskan.
 
 ##### 2. Luas segitiga dengan kaki tegak lurus
 
-RT menyatakan dua segitiga kanan dengan kaki-kaki yang sama panjang memiliki luas, sudut bersesuaian dan hipotenusa sama. PD menyatakan jarak tegak lurus antara dua garis sejajar berbeda tetap di titik mana saja; karena itu sisi berhadapan persegi panjang sama panjang. Definisi alternatif R1: segiempat dengan dua pasang sisi berhadapan sejajar dan sisi berdekatan membentuk siku di dua vertex yang dimaksud. Dari PERP2, siku di vertex lainnya juga. R1 menjelaskan alasan memilih asumsi: terlalu banyak membuat deduksi menjadi kosong, terlalu sedikit membuat langkah intuitif sulit ditangani. RT/PD digunakan eksplisit, kongruensi umum dibuktikan nanti.
+RT menyatakan dua segitiga kanan dengan kaki-kaki yang sama panjang memiliki luas, sudut bersesuaian dan hipotenusa sama. PD menyatakan jarak tegak lurus antara dua garis sejajar berbeda tetap di titik mana saja; karena itu sisi berhadapan persegi panjang sama panjang.
+
+Definisi alternatif R1: segiempat dengan dua pasang sisi berhadapan sejajar dan sisi berdekatan membentuk siku di dua vertex yang dimaksud. Dari PERP2, siku di vertex lainnya juga. R1 menjelaskan alasan memilih asumsi: terlalu banyak membuat deduksi menjadi kosong, terlalu sedikit membuat langkah intuitif sulit ditangani. RT/PD digunakan eksplisit, kongruensi umum dibuktikan nanti.
 
 Buat persegi panjang dengan sisi $a,b>0$. Diagonal membaginya menjadi dua segitiga kanan. Kaki-kaki bersesuaian sama, sehingga luas kedua segitiga sama menurut RT. Luas persegi panjang $ab$, jadi masing-masing
 
@@ -41070,13 +41768,19 @@ Pilih alas BC panjang b, vertex A, tarik perpendicular AN pada garis BC (PERP1).
 2. N di luar, misal di sisi C: $BN=b+v, CN=v$. Segitiga ABC adalah daerah besar ABN dikurangi daerah ACN, jadi $\frac12 (b+v)h-\frac12 vh=\frac12 bh$. Bila N di sisi B, tukar label B,C. 
 3. N berimpit dengan B atau C: segitiga asal sendiri kanan, formula langsung berlaku.
    
-Kesimpulan setiap pilihan alas memberi $A=bh/2$. Tinggi selalu jarak tegak lurus ke *garis* alas, tidak selalu panjang sisi atau ruas di interior. Jika dua segitiga memiliki alas di garis yang sama dan vertex yang sama, tinggi mereka sama; rasio luas adalah rasio panjang alas. Akibatnya median dari vertex membagi luas dua sama. Jika alas dibagi oleh N menjadi 1:3, luasnya 1:3, bukan 1:9; yang satu berubah hanya alas, tinggi tetap. Untuk dua titik N dan N' pada 1/3 dan 2/3 ruas, tiga segitiga kecil yang berbagi puncak memiliki luas sama.
+Kesimpulan setiap pilihan alas memberi $A=bh/2$. Tinggi selalu jarak tegak lurus ke *garis* alas, tidak selalu panjang sisi atau ruas di interior. Jika dua segitiga memiliki alas di garis yang sama dan vertex yang sama, tinggi mereka sama; rasio luas adalah rasio panjang alas.
+
+Akibatnya median dari vertex membagi luas dua sama. Jika alas dibagi oleh N menjadi 1:3, luasnya 1:3, bukan 1:9; yang satu berubah hanya alas, tinggi tetap. Untuk dua titik N dan N' pada 1/3 dan 2/3 ruas, tiga segitiga kecil yang berbagi puncak memiliki luas sama.
 
 Contoh terbalik: luas 35 cm² dan tinggi 7 cm; $35=7b/2$ memberi $b=10$. Jika tinggi seperempat alas dan luas 32, $32=b^2/8$, $b=16,h=4$ (pilih akar positif). Jika $b=0$, bangun degenerat, bukan segitiga.
 
 ###### 3.1 Bukti sudut melalui tinggi
 
-R1 meminta bukti kedua jumlah sudut, selain paralel pada 5.3. Untuk N interior BC, kedua segitiga kanan memberikan $\angle BAN+B=90$ dan $\angle NAC+C=90$. Tambah dan gunakan $\angle BAN+\angle NAC=A$, sehingga $A+B+C=180$. Jika N di luar BC di sisi C, $\angle BAN=\angle BAC+\angle CAN$ dan $\angle ACN=180-C$ (sepasang sudut lurus). Dari ABN, $\angle BAN+B=90$; dari ACN, $\angle CAN+(180-C)=90$. Substitusi menghasilkan $A+B+C=180$. Bila N di sisi B, tukar label; jika di ujung B/C gunakan teorema segitiga kanan. Ini bukti independen dari teorema transversal umum yang telah diajarkan.
+R1 meminta bukti kedua jumlah sudut, selain paralel pada 5.3. Untuk N interior BC, kedua segitiga kanan memberikan $\angle BAN+B=90$ dan $\angle NAC+C=90$. Tambah dan gunakan $\angle BAN+\angle NAC=A$, sehingga $A+B+C=180$.
+
+Jika N di luar BC di sisi C, $\angle BAN=\angle BAC+\angle CAN$ dan $\angle ACN=180-C$ (sepasang sudut lurus). Dari ABN, $\angle BAN+B=90$; dari ACN, $\angle CAN+(180-C)=90$. Substitusi menghasilkan $A+B+C=180$.
+
+Bila N di sisi B, tukar label; jika di ujung B/C gunakan teorema segitiga kanan. Ini bukti independen dari teorema transversal umum yang telah diajarkan.
 
 ###### 3.2 Trapesium, jajargenjang dan diagonal
 
@@ -41088,7 +41792,9 @@ A_{\rm trapesium}=\frac{(b_1+b_2)h}{2}.
 
 Rata-rata dua alas dikali tinggi, bukan rata-rata seluruh sisi. Jajargenjang merupakan kasus $b_1=b_2=b$, luas $bh$. Bila satu alas 9, tinggi 4, luas 42, $b_2=2(42)/4-9=12$. Jika hasil panjang tidak positif, data mustahil untuk trapesium proper.
 
-Segiempat dengan diagonal tegak lurus panjang $d_1,d_2$: untuk cembung, bagi melalui diagonal pertama; tinggi dari dua vertex lain adalah dua bagian diagonal kedua, jumlahnya $d_2$. Maka luas $d_1d_2/2$. Untuk segiempat sederhana cekung, pilih diagonal interior sebagai alas pembagi, dan perhatikan bahwa kedua vertex lain pada sisi berbeda dari garis alas; jika memilih diagonal lain, luas dinyatakan sebagai selisih, nilai mutlak selisih tinggi adalah panjang diagonal kedua. Ini juga memberi hasil sama. Secara khusus jika titik potong jatuh di luar ruas diagonal pertama, kedua segitiga bertumpu pada garis yang sama dengan tinggi yang tepat. Jangan gunakan pada bangun bersilangan sendiri tanpa definisi luas baru.
+Segiempat dengan diagonal tegak lurus panjang $d_1,d_2$: untuk cembung, bagi melalui diagonal pertama; tinggi dari dua vertex lain adalah dua bagian diagonal kedua, jumlahnya $d_2$. Maka luas $d_1d_2/2$. Untuk segiempat sederhana cekung, pilih diagonal interior sebagai alas pembagi, dan perhatikan bahwa kedua vertex lain pada sisi berbeda dari garis alas; jika memilih diagonal lain, luas dinyatakan sebagai selisih, nilai mutlak selisih tinggi adalah panjang diagonal kedua.
+
+Ini juga memberi hasil sama. Secara khusus jika titik potong jatuh di luar ruas diagonal pertama, kedua segitiga bertumpu pada garis yang sama dengan tinggi yang tepat. Jangan gunakan pada bangun bersilangan sendiri tanpa definisi luas baru.
 
 ##### 4. Luas dalam model
 
@@ -41106,7 +41812,11 @@ Segiempat dengan diagonal tegak lurus panjang $d_1,d_2$: untuk cembung, bagi mel
 
 ![Empat segitiga kanan di dalam persegi](books/basic-math/geometry/assets/pythagoras-dissection.svg)
 
-Buat segitiga kanan dengan kaki $a,b>0$ dan hipotenusa $c$. Bentuk persegi besar sisi $a+b$. Pada tiap sisi tandai titik yang berjarak a dari vertex sebelumnya (bergerak mengelilingi persegi dengan orientasi tetap), sehingga bagian lain b. Hubungkan empat titik tanda. Empat daerah sudut adalah segitiga kanan dengan kaki a,b, RT menyamakan hipotenusa semuanya c dan luas semuanya ab/2. Bangun dalam mempunyai empat sisi c, tetapi belum cukup untuk menyebut persegi (jajargenjang dengan semua sisi sama belum tentu siku). Di setiap titik tanda, sudut dalam bangun bersama dua sudut lancip tetangganya membentuk garis lurus. Kedua sudut lancip itu sesuai dengan dua sudut selain siku segitiga awal oleh RT, jumlah 90. Maka sudut bangun $180-90=90$. Ulang pada keempat vertex; bangun dalam benar-benar persegi.
+Buat segitiga kanan dengan kaki $a,b>0$ dan hipotenusa $c$. Bentuk persegi besar sisi $a+b$. Pada tiap sisi tandai titik yang berjarak a dari vertex sebelumnya (bergerak mengelilingi persegi dengan orientasi tetap), sehingga bagian lain b.
+
+Hubungkan empat titik tanda. Empat daerah sudut adalah segitiga kanan dengan kaki a,b, RT menyamakan hipotenusa semuanya c dan luas semuanya ab/2. Bangun dalam mempunyai empat sisi c, tetapi belum cukup untuk menyebut persegi (jajargenjang dengan semua sisi sama belum tentu siku). Di setiap titik tanda, sudut dalam bangun bersama dua sudut lancip tetangganya membentuk garis lurus.
+
+Kedua sudut lancip itu sesuai dengan dua sudut selain siku segitiga awal oleh RT, jumlah 90. Maka sudut bangun $180-90=90$. Ulang pada keempat vertex; bangun dalam benar-benar persegi.
 
 Additivitas luas memberi persamaan:
 
@@ -41122,13 +41832,19 @@ a^2+b^2=c^2.
 
 Bukti hanya menggunakan RT, rumus luas dan teorema sudut kanan. Bukan dari pengukuran empat segitiga atau aturan yang diasumsikan untuk c sejak awal.
 
-**Kebalikan.** Jika segitiga dengan panjang positif a,b,c memenuhi $a^2+b^2=c^2$, bentuk satu segitiga kanan dengan kaki a,b dan hipotenusa d (konstruksi tegak lurus). Pythagoras memberi $d^2=a^2+b^2=c^2$, jadi d=c. Untuk menyimpulkan segitiga awal kanan, diperlukan kesamaan bentuk dari ketiga sisi (SSS, akan dibuktikan pada Bab kongruensi). Dengan teorema SSS, keduanya kongruen dan sudut di hadapan c siku. Tanpa SSS, relasi ini sudah cukup membangun contoh segitiga kanan tetapi belum memberikan bukti lengkap converse untuk setiap segitiga. Jangan menyembunyikan prasyarat. Sebagai pembuktian alternatif setelah rumus jarak dan koordinat: taruh C di origin, A=(a,0), B=(x,y), b²=x²+y², c²=(x−a)²+y². Maka c²=a²+b²−2ax; kesamaan memaksa x=0, jadi CA dan CB tegak lurus. Cara ini akan sah setelah Bab 6.3 tanpa SSS.
+**Kebalikan.** Jika segitiga dengan panjang positif a,b,c memenuhi $a^2+b^2=c^2$, bentuk satu segitiga kanan dengan kaki a,b dan hipotenusa d (konstruksi tegak lurus). Pythagoras memberi $d^2=a^2+b^2=c^2$, jadi d=c.
+
+Untuk menyimpulkan segitiga awal kanan, diperlukan kesamaan bentuk dari ketiga sisi (SSS, akan dibuktikan pada Bab kongruensi). Dengan teorema SSS, keduanya kongruen dan sudut di hadapan c siku. Tanpa SSS, relasi ini sudah cukup membangun contoh segitiga kanan tetapi belum memberikan bukti lengkap converse untuk setiap segitiga.
+
+Jangan menyembunyikan prasyarat. Sebagai pembuktian alternatif setelah rumus jarak dan koordinat: taruh C di origin, A=(a,0), B=(x,y), b²=x²+y², c²=(x−a)²+y². Maka c²=a²+b²−2ax; kesamaan memaksa x=0, jadi CA dan CB tegak lurus. Cara ini akan sah setelah Bab 6.3 tanpa SSS.
 
 Karena b>0, c²>a² sehingga c>a; simetris c>b. Untuk kaki degenerat nol, relasi kesamaan mungkin tetapi bukan segitiga proper. Untuk a=8,b=15, c=17. Untuk c=13,a=5, b=$\sqrt{169-25}=12$. Data c≤a tidak mungkin pada segitiga kanan nondegenerat. Jika kaki 6,7, c=$\sqrt{85}$ bukan 13. Lakukan satu pengukuran dengan kaki 7 dan 9, lalu bandingkan dengan $\sqrt{130}$; selisih alat tidak menentukan validitas bukti.
 
 ###### 5.1 Diagonal bidang dan ruang
 
-Persegi sisi s memiliki diagonal $s\sqrt2$; area $s^2=d^2/2$. Persegi panjang sisi a,b memiliki diagonal $\sqrt{a^2+b^2}$. Balok sisi a,b,c positif: diagonal alas $e=\sqrt{a^2+b^2}$, lalu diagonal ruang $d=\sqrt{e^2+c^2}=\sqrt{a^2+b^2+c^2}$. Alas berada pada satu bidang, tinggi tegak lurus alas; perlu asumsi struktur balok, bukan sembarang parallelepiped. Kubus sisi s memberi $s\sqrt3$. Jika semua panjang dikali r>0, kuadrat panjang diagonal dikali $r^2$, sehingga diagonal dikali r. Untuk r<0 faktor panjang $|r|$ secara aljabar, tetapi sisi bangun tetap nonnegatif.
+Persegi sisi s memiliki diagonal $s\sqrt2$; area $s^2=d^2/2$. Persegi panjang sisi a,b memiliki diagonal $\sqrt{a^2+b^2}$. Balok sisi a,b,c positif: diagonal alas $e=\sqrt{a^2+b^2}$, lalu diagonal ruang $d=\sqrt{e^2+c^2}=\sqrt{a^2+b^2+c^2}$.
+
+Alas berada pada satu bidang, tinggi tegak lurus alas; perlu asumsi struktur balok, bukan sembarang parallelepiped. Kubus sisi s memberi $s\sqrt3$. Jika semua panjang dikali r>0, kuadrat panjang diagonal dikali $r^2$, sehingga diagonal dikali r. Untuk r<0 faktor panjang $|r|$ secara aljabar, tetapi sisi bangun tetap nonnegatif.
 
 Dua persegi: yang kecil dibentuk menyambung titik tengah empat sisi persegi besar sisi s. Masing-masing segitiga sudut mempunyai dua kaki $s/2$ dan luas $s^2/8$. Empat sudut total $s^2/2$. Daerah tengah persegi karena RT menyamakan sisi dan sudut lancip 45°, sehingga luas s²/2, rasio kecil:besar 1:2.
 
@@ -41150,7 +41866,13 @@ Spiral akar: mulai QA₀ panjang 1 dan buat QA₁ dari segitiga kanan berkaki QA
 
 P di luar garis L, N proyeksi perpendicular. Untuk X≠N pada L, segitiga PNX kanan sehingga $PX^2=PN^2+NX^2>PN^2$. Karena jarak positif, $PX>PN$. N unik oleh PERP1. Jika P di L, jarak minimum 0 pada P. Ini menjelaskan mengapa tinggi adalah jarak terpendek, bukan jarak ke endpoint yang tampak dekat.
 
-Untuk ruas PQ, P≠Q, mediatriks melalui titik tengah O dan tegak lurus PQ. Klaim $MP=MQ$ iff M di mediatriks. Jika M di garis sumbu dan M≠O, segitiga MOP dan MOQ kanan, kaki bersama MO dan OP=OQ; Pythagoras memberi MP²=MQ² sehingga sama. Jika M=O langsung. Sebaliknya proyeksikan M ke garis PQ pada H. Jika M di luar garis, Pythagoras memberi $MP^2=MH^2+HP^2$ dan $MQ^2=MH^2+HQ^2$ (jika H berimpit P atau Q, persamaan menjadi trivial dengan nol). Dari MP=MQ, HP=HQ. Di garis PQ, jika H di luar ruas, SEG akan memberi jarak yang lebih jauh sebesar PQ>0; kontradiksi. Jadi H di ruas dan HP=HQ, H=O. Jika M sendiri di garis PQ, kesamaan langsung memaksa M=O. Ini membuktikan kedua arah dengan cabang batas. Implikasi: bila dua mediatriks sisi segitiga nondegenerat bertemu di O, d(O,P)=d(O,Q) dan d(O,Q)=d(O,R) memberi d(O,P)=d(O,R), jadi O juga pada mediatriks ketiga. Kedua mediatriks awal pasti berpotongan: jika sejajar, tegak lurus masing-masing sisi yang tidak sejajar akan memaksa sisi sejajar lewat PERP2, bertentangan dengan nonkollinear. 
+Untuk ruas PQ, P≠Q, mediatriks melalui titik tengah O dan tegak lurus PQ. Klaim $MP=MQ$ iff M di mediatriks. Jika M di garis sumbu dan M≠O, segitiga MOP dan MOQ kanan, kaki bersama MO dan OP=OQ; Pythagoras memberi MP²=MQ² sehingga sama.
+
+Jika M=O langsung. Sebaliknya proyeksikan M ke garis PQ pada H. Jika M di luar garis, Pythagoras memberi $MP^2=MH^2+HP^2$ dan $MQ^2=MH^2+HQ^2$ (jika H berimpit P atau Q, persamaan menjadi trivial dengan nol). Dari MP=MQ, HP=HQ. Di garis PQ, jika H di luar ruas, SEG akan memberi jarak yang lebih jauh sebesar PQ>0; kontradiksi.
+
+Jadi H di ruas dan HP=HQ, H=O. Jika M sendiri di garis PQ, kesamaan langsung memaksa M=O. Ini membuktikan kedua arah dengan cabang batas. Implikasi: bila dua mediatriks sisi segitiga nondegenerat bertemu di O, d(O,P)=d(O,Q) dan d(O,Q)=d(O,R) memberi d(O,P)=d(O,R), jadi O juga pada mediatriks ketiga.
+
+Kedua mediatriks awal pasti berpotongan: jika sejajar, tegak lurus masing-masing sisi yang tidak sejajar akan memaksa sisi sejajar lewat PERP2, bertentangan dengan nonkollinear.
 
 Pada segitiga sama kaki, CA=CB, tarik CN perpendicular ke AB. Dari teorema mediatriks N titik tengah, atau kurangkan persamaan CA²=CN²+NA² dan CB²=CN²+NB², sehingga NA=NB. Sama juga untuk dua segitiga kanan dengan satu kaki dan hipotenusa yang sama: kaki sisa positif diberikan secara unik oleh akar $\sqrt{c^2-a^2}$. RT lalu memberi kesamaan sudut dan luas.
 
@@ -41174,15 +41896,25 @@ Untuk dua ruas sejajar berpusat pada satu garis sumbu yang sama, tempatkan pusat
 
 ##### 7. Model jarak dan kecukupan data
 
-Tiang 12 m pada tanah datar, patok 5 m dari pangkal, kabel ideal lurus dari puncak: $\sqrt{12^2+5^2}=13$ m. Diagonal kawat dari puncak tiang 9 m pada sudut lapangan 12×16 m ke sudut lawan ialah $\sqrt{9^2+12^2+16^2}=\sqrt{481}$ m. Ketinggian layang-layang dengan tali lurus 25 m, jarak horizontal 7 m adalah $\sqrt{625-49}=24$ m *di atas ketinggian tangan* bila tangan dijadikan pangkal; angin dan tali melengkung melanggar model. Menara tinggi 8 m, pengamat 15 m horizontal dari pangkal pada tanah datar dengan tinggi mata diabaikan, jarak garis pandang 17 m. Lapangan persegi sisi 14 m, jarak sudut lawan $14\sqrt2$; titik pada perpanjangan salah satu sisi sejauh 6 m dari sudutnya, jarak ke vertex di sisi seberang pangkal perpanjangan dapat dihitung dari komponen horizontal 20 dan vertikal 14 (tentukan diagram!), $\sqrt{596}$. Bukan panjang lintasan berkelok.
+Tiang 12 m pada tanah datar, patok 5 m dari pangkal, kabel ideal lurus dari puncak: $\sqrt{12^2+5^2}=13$ m. Diagonal kawat dari puncak tiang 9 m pada sudut lapangan 12×16 m ke sudut lawan ialah $\sqrt{9^2+12^2+16^2}=\sqrt{481}$ m.
+
+Ketinggian layang-layang dengan tali lurus 25 m, jarak horizontal 7 m adalah $\sqrt{625-49}=24$ m *di atas ketinggian tangan* bila tangan dijadikan pangkal; angin dan tali melengkung melanggar model. Menara tinggi 8 m, pengamat 15 m horizontal dari pangkal pada tanah datar dengan tinggi mata diabaikan, jarak garis pandang 17 m.
+
+Lapangan persegi sisi 14 m, jarak sudut lawan $14\sqrt2$; titik pada perpanjangan salah satu sisi sejauh 6 m dari sudutnya, jarak ke vertex di sisi seberang pangkal perpanjangan dapat dihitung dari komponen horizontal 20 dan vertikal 14 (tentukan diagram!), $\sqrt{596}$. Bukan panjang lintasan berkelok.
 
 Bergerak Selatan 4 km, Timur 7 km, Selatan 3 km pada peta lokal bidang: perpindahan (7,−7), jarak langsung $7\sqrt2$ km, lintasan 14 km. Bila mulai di kutub utara pada idealisasi bola, perjalanan selatan mengubah jarak sepanjang meridian dari kutub, timur sepanjang paralel tidak mengubah lintang. Jarak permukaan akhir dari kutub 4+3=7 km, tidak sama chord ruang; jika permukaan bumi sesungguhnya atau arah tidak mengikuti paralel diperlukan model lain.
 
 Eksperimen koordinat: P=(−2,4), Q=(5,4), R=(−2,−1) membentuk siku di P; PQ=7, PR=5, QR=$\sqrt{74}$. Untuk A=(a,b), X=(x,y), gunakan segitiga kanan dengan kaki $|x-a|,|y-b|$ (jika salah satu nol, kasus garis). Maka $d^2=(x-a)^2+(y-b)^2$. Bab 6.3 akan membangun pengertian metrik dan generalisasi secara eksplisit.
 
-**Kecukupan data.** Gambarkan tiga persegi yang dibangun keluar pada sisi-sisi segitiga kanan, luasnya u,v,w dengan w=u+v. Jika ditanya luas daerah segitiga, $A=\sqrt{uv}/2$. Jika hanya w=25, data belum cukup: pasangan u=9,v=16 memberi luas 6; u=12,v=13 memberi luas $\sqrt{156}/2$. Jika u=9 dan w=25, v=16 dan A=6. Jika u=v dan w=32, u=v=16, A=8. Jika diketahui u+v=36 saja, tidak cukup; jika diketahui luas persegi sisi kaki u=4 dan v=9, A=3. Jika daerah yang ditanya luas persegi hipotenusa, cukup mengetahui total dua luas kaki; kebutuhan informasi bergantung sasaran. Latihan kecukupan ini sengaja baru, bukan rekonstruksi gambar R8.
+**Kecukupan data.** Gambarkan tiga persegi yang dibangun keluar pada sisi-sisi segitiga kanan, luasnya u,v,w dengan w=u+v. Jika ditanya luas daerah segitiga, $A=\sqrt{uv}/2$. Jika hanya w=25, data belum cukup: pasangan u=9,v=16 memberi luas 6; u=12,v=13 memberi luas $\sqrt{156}/2$.
 
-Untuk contoh kecukupan berbasis perpotongan persegi (keluarga latihan R8 3.2 nomor 31), buat persegi bawah berlebar $s$, sisi atasnya horizontal, titik tengahnya H. Titik U terletak sejauh $s/2$ secara vertikal di atas H; V sama jauh di bawah H. Kedua ujung sisi atas bersama U,V membentuk persegi miring dengan diagonal $s$. Di sisi kanan atas ada persegi kecil dengan sisi $s/2$. Luas segitiga dengan alas sisi atas dan puncak V adalah $s^2/4$. Lima data alternatif independen: panjang satu sisi bawah L memberi $s=L$; diagonal persegi miring D memberi $s=D$; jarak vertikal total dari dasar persegi bawah ke U J memberi $s=2J/3$; luas persegi kecil K memberi $s^2=4K$; luas bagian persegi bawah selain segitiga yang diminta E memberi $3s^2/4=E$ dan luas dicari $E/3$. Jika yang diberikan jumlah luas dua daerah yang tidak berhubungan dan tidak memiliki relasi ukuran tetap, itu belum tentu cukup. Periksa syarat konstruksi, bukan hanya nama bangun.
+Jika u=9 dan w=25, v=16 dan A=6. Jika u=v dan w=32, u=v=16, A=8. Jika diketahui u+v=36 saja, tidak cukup; jika diketahui luas persegi sisi kaki u=4 dan v=9, A=3. Jika daerah yang ditanya luas persegi hipotenusa, cukup mengetahui total dua luas kaki; kebutuhan informasi bergantung sasaran. Latihan kecukupan ini sengaja baru, bukan rekonstruksi gambar R8.
+
+Untuk contoh kecukupan berbasis perpotongan persegi (keluarga latihan R8 3.2 nomor 31), buat persegi bawah berlebar $s$, sisi atasnya horizontal, titik tengahnya H. Titik U terletak sejauh $s/2$ secara vertikal di atas H; V sama jauh di bawah H.
+
+Kedua ujung sisi atas bersama U,V membentuk persegi miring dengan diagonal $s$. Di sisi kanan atas ada persegi kecil dengan sisi $s/2$. Luas segitiga dengan alas sisi atas dan puncak V adalah $s^2/4$. Lima data alternatif independen: panjang satu sisi bawah L memberi $s=L$; diagonal persegi miring D memberi $s=D$; jarak vertikal total dari dasar persegi bawah ke U J memberi $s=2J/3$; luas persegi kecil K memberi $s^2=4K$; luas bagian persegi bawah selain segitiga yang diminta E memberi $3s^2/4=E$ dan luas dicari $E/3$.
+
+Jika yang diberikan jumlah luas dua daerah yang tidak berhubungan dan tidak memiliki relasi ukuran tetap, itu belum tentu cukup. Periksa syarat konstruksi, bukan hanya nama bangun.
 
 ##### 8. Latihan
 
@@ -41844,7 +42576,9 @@ Sertakan satuan, asumsi siku-siku, panjang positif, dan alasan formula.
 
 ##### 12. Gerbang penguasaan dan kredit
 
-Target 20/25 evaluasi, benar seluruh butir bukti dan kecukupan. Jika salah model, gambar ulang; jika salah akar, kembali ke Bab 3.3. R8 §§3.1–3.2 dan R1 §5.3 dibaca lengkap; audit silang Bab 5 melengkapi RT, PD, sudut dan transversal. Aksioma pengukuran, teorema dan model fisik dipisahkan. Bukti converse analitik dan pengembangan distance metric dilanjutkan pada Bab 6.3; kesamaan tiga sisi menyusul pada kongruensi. Materi R1 §8.2 dan R8 Bab 4 tidak ditandai selesai sebelum seluruh konsep dan latihan khususnya ditulis.
+Target 20/25 evaluasi, benar seluruh butir bukti dan kecukupan. Jika salah model, gambar ulang; jika salah akar, kembali ke Bab 3.3. R8 §§3.1–3.2 dan R1 §5.3 dibaca lengkap; audit silang Bab 5 melengkapi RT, PD, sudut dan transversal.
+
+Aksioma pengukuran, teorema dan model fisik dipisahkan. Bukti converse analitik dan pengembangan distance metric dilanjutkan pada Bab 6.3; kesamaan tiga sisi menyusul pada kongruensi. Materi R1 §8.2 dan R8 Bab 4 tidak ditandai selesai sebelum seluruh konsep dan latihan khususnya ditulis.
 
 #### Bab 6.3 — Jarak banyak dimensi, lingkaran, dan titik rasional
 
@@ -41874,7 +42608,11 @@ Bukti: jika kedua koordinat berbeda, konstruksi R=(x₂,y₁) memberikan dua kak
 | Rasional | Latin *ratio*, perbandingan. | Bilangan hasil bagi dua integer dengan penyebut bukan nol; titik rasional jika semua koordinat rasional. |
 | Parametrisasi | Yunani *para*, *metron*. | Aturan yang menghasilkan titik berdasarkan parameter; kelengkapan perlu dibuktikan. |
 
-Kesalahan lazim: $d((-3,-5),(2,-1))=\sqrt{(2-(-3))^2+(-1-(-5))^2}=\sqrt{25+16}=\sqrt{41}$, bukan $\sqrt{(-1)^2+(-6)^2}$. Tanda kurung menangani pengurangan bilangan negatif. Jarak kuadrat dan jarak berbeda satuan. Untuk P=(4,−1), Q=(4,7), d=8; jika keduanya P, d=0. Rumus memberi d(P,Q)=d(Q,P) karena membalik dua selisih membalik tanda yang hilang setelah kuadrat. Jika d(P,Q)=0, jumlah dua kuadrat nol, masing-masing nonnegatif sehingga kedua selisih nol, yaitu P=Q. Ketaksamaan segitiga geometris dari DIST1 dipertahankan pada koordinat karena formula mengukur jarak sintetik yang sama. Untuk bukti analitik di n dimensi, §3 memberi cara.
+Kesalahan lazim: $d((-3,-5),(2,-1))=\sqrt{(2-(-3))^2+(-1-(-5))^2}=\sqrt{25+16}=\sqrt{41}$, bukan $\sqrt{(-1)^2+(-6)^2}$. Tanda kurung menangani pengurangan bilangan negatif. Jarak kuadrat dan jarak berbeda satuan.
+
+Untuk P=(4,−1), Q=(4,7), d=8; jika keduanya P, d=0. Rumus memberi d(P,Q)=d(Q,P) karena membalik dua selisih membalik tanda yang hilang setelah kuadrat. Jika d(P,Q)=0, jumlah dua kuadrat nol, masing-masing nonnegatif sehingga kedua selisih nol, yaitu P=Q.
+
+Ketaksamaan segitiga geometris dari DIST1 dipertahankan pada koordinat karena formula mengukur jarak sintetik yang sama. Untuk bukti analitik di n dimensi, §3 memberi cara.
 
 ![Segitiga koordinat dan proyeksi ruang](books/basic-math/geometry/assets/distance-components.svg)
 
@@ -41882,7 +42620,9 @@ Kesalahan lazim: $d((-3,-5),(2,-1))=\sqrt{(2-(-3))^2+(-1-(-5))^2}=\sqrt{25+16}=\
 
 Jika A=(0,0), B=(6,0), C=(8,4), D=(2,4), maka AB²=CD²=36, AD²=BC²=20. Selisih komponen sisi berhadapan juga sama sebagai perpindahan (6,0) dan (2,4), jadi jajargenjang. Jangan menyimpulkan persegi panjang: sudut di A tidak siku karena AD miring terhadap AB; atau diagonal kuadrat 80 dan 32 tidak sama. 
 
-Untuk segitiga A=(2,5), B=(2,−1), C=(−6,−1), BC mendatar panjang 8, AB vertikal panjang 6, AC panjang 10, luas 24. Bila alas horizontal pada y=b dan puncak y=c, tinggi $|c-b|$. Misal puncak (1,9), alas (4,2),(8,2) memberi luas $4\cdot7/2=14$ walaupun proyeksi berada di luar alas. Persegi dengan pusat origin dan satu vertex (5,0) memiliki vertex (0,5),(−5,0),(0,−5): diagonal melalui pusat, keduanya saling tegak lurus dan panjang sama, sehingga diagonal lain vertikal panjang 10, sisi $5\sqrt2$, luas 50. Untuk persegi sumbu sejajar dengan vertex (−1,1),(5,1),(5,7),(−1,7), luas 36.
+Untuk segitiga A=(2,5), B=(2,−1), C=(−6,−1), BC mendatar panjang 8, AB vertikal panjang 6, AC panjang 10, luas 24. Bila alas horizontal pada y=b dan puncak y=c, tinggi $|c-b|$. Misal puncak (1,9), alas (4,2),(8,2) memberi luas $4\cdot7/2=14$ walaupun proyeksi berada di luar alas.
+
+Persegi dengan pusat origin dan satu vertex (5,0) memiliki vertex (0,5),(−5,0),(0,−5): diagonal melalui pusat, keduanya saling tegak lurus dan panjang sama, sehingga diagonal lain vertikal panjang 10, sisi $5\sqrt2$, luas 50. Untuk persegi sumbu sejajar dengan vertex (−1,1),(5,1),(5,7),(−1,7), luas 36.
 
 ###### 2.1 Titik ekuidistan dan akar
 
@@ -41916,7 +42656,9 @@ Jika c²=a²+b², maka $2au=0$, dan a>0 memberi u=0. Jadi B pada sumbu y, CA teg
 
 ##### 3. Jarak 3D dan n dimensi
 
-P=(3,−2,4), proyeksi pada bidang xy adalah pasangan (3,−2), atau triple (3,−2,0) jika dipandang sebagai titik dalam ruang semula. Pada xz: (3,4) atau (3,0,4); pada yz: (−2,4) atau (0,−2,4). Proyeksi bukan sekadar mengganti tanda; komponen yang tegak lurus bidang dihapus. Jarak dari origin menuju proyeksi xy adalah $\sqrt{13}$; dari proyeksi ke P, 4. Dua ruas itu siku karena sumbu z tegak lurus bidang xy. Pythagoras dua kali menghasilkan $d(O,P)=\sqrt{13+16}=\sqrt{29}$. Untuk P=(a,b,c), Q=(d,e,f), translasi oleh −P memindahkan P ke origin dan Q ke (d−a,e−b,f−c) dengan koordinat perubahan sama, sehingga
+P=(3,−2,4), proyeksi pada bidang xy adalah pasangan (3,−2), atau triple (3,−2,0) jika dipandang sebagai titik dalam ruang semula. Pada xz: (3,4) atau (3,0,4); pada yz: (−2,4) atau (0,−2,4). Proyeksi bukan sekadar mengganti tanda; komponen yang tegak lurus bidang dihapus.
+
+Jarak dari origin menuju proyeksi xy adalah $\sqrt{13}$; dari proyeksi ke P, 4. Dua ruas itu siku karena sumbu z tegak lurus bidang xy. Pythagoras dua kali menghasilkan $d(O,P)=\sqrt{13+16}=\sqrt{29}$. Untuk P=(a,b,c), Q=(d,e,f), translasi oleh −P memindahkan P ke origin dan Q ke (d−a,e−b,f−c) dengan koordinat perubahan sama, sehingga
 
 ```math
 d(P,Q)=\sqrt{(d-a)^2+(e-b)^2+(f-c)^2}.
@@ -41930,9 +42672,17 @@ d(X,Y)=\sqrt{\sum_{i=1}^n(y_i-x_i)^2}.
 
 Simetri, nonnegatif dan nol hanya jika seluruh komponen sama mengikuti aljabar seperti 2D. Untuk r>0, $d(rX,rY)^2=r^2d(X,Y)^2$, sehingga $d(rX,rY)=r\,d(X,Y)$; jika r real sembarang nilainya $|r|d(X,Y)$. Translasi oleh A: $(Y+A)-(X+A)=Y-X$, jarak tetap. 
 
-**Perluasan metrik.** Untuk membuktikan ketaksamaan segitiga nD, misalkan $u=Y-X,v=Z-Y$; $\|u\|^2=\sum u_i^2$. Jika $\|v\|=0$, relasi trivial. Jika tidak, $0\le\sum(u_i-tv_i)^2$ untuk $t=\sum u_iv_i/\sum v_i^2$. Substitusi memberi $\left(\sum u_iv_i\right)^2\le\|u\|^2\|v\|^2$. Jadi $\sum u_iv_i\le\|u\|\|v\|$. Kembangkan $\|u+v\|^2=\|u\|^2+2\sum u_iv_i+\|v\|^2\le(\|u\|+\|v\|)^2$. Kedua ruas nonnegatif sehingga $\|u+v\|\le\|u\|+\|v\|$, yaitu d(X,Z)≤d(X,Y)+d(Y,Z). Inilah bentuk awal Cauchy–Schwarz (dua nama matematikawan; teori dot product formal nanti). Bukti aljabar tidak memerlukan visualisasi 4D. 
+**Perluasan metrik.** Untuk membuktikan ketaksamaan segitiga nD, misalkan $u=Y-X,v=Z-Y$; $\|u\|^2=\sum u_i^2$. Jika $\|v\|=0$, relasi trivial. Jika tidak, $0\le\sum(u_i-tv_i)^2$ untuk $t=\sum u_iv_i/\sum v_i^2$.
 
-Tidak semua tuple menggambarkan posisi fisik. Suatu event dapat ditulis (x,y,z,t) dengan origin waktu dipilih, termasuk waktu negatif bila sebelum origin. R8 hlm. 117–118 mengutip gagasan historis d'Alembert tentang durasi sebagai dimensi tambahan (Encyclopédie, vol. 4, 1754, hlm. 1010). Ini contoh gagasan historis, bukan bukti bahwa waktu adalah satu-satunya dimensi keempat atau bahwa jarak spacetime adalah jarak Euclidean. Contoh lain: kendaraan dalam model $(x,y,v,t)$ mencatat posisi, kecepatan skalar dan waktu; fitur tidak memiliki satuan sama. Data hipotetis empat sektor usaha tahun T dapat ditulis $(2,-3,1,0,T)$ dengan angka selisih untung/rugi dalam unit tertentu. Tahun bukan otomatis komponen jarak yang dapat dijumlahkan dengan keuntungan. Jika ingin mengukur kesamaan dataset, pilih normalisasi/satuan/bobot yang sah dan jelaskan tujuan. 
+Substitusi memberi $\left(\sum u_iv_i\right)^2\le\|u\|^2\|v\|^2$. Jadi $\sum u_iv_i\le\|u\|\|v\|$. Kembangkan $\|u+v\|^2=\|u\|^2+2\sum u_iv_i+\|v\|^2\le(\|u\|+\|v\|)^2$. Kedua ruas nonnegatif sehingga $\|u+v\|\le\|u\|+\|v\|$, yaitu d(X,Z)≤d(X,Y)+d(Y,Z).
+
+Inilah bentuk awal Cauchy–Schwarz (dua nama matematikawan; teori dot product formal nanti). Bukti aljabar tidak memerlukan visualisasi 4D.
+
+Tidak semua tuple menggambarkan posisi fisik. Suatu event dapat ditulis (x,y,z,t) dengan origin waktu dipilih, termasuk waktu negatif bila sebelum origin. R8 hlm. 117–118 mengutip gagasan historis d'Alembert tentang durasi sebagai dimensi tambahan (Encyclopédie, vol. 4, 1754, hlm. 1010).
+
+Ini contoh gagasan historis, bukan bukti bahwa waktu adalah satu-satunya dimensi keempat atau bahwa jarak spacetime adalah jarak Euclidean. Contoh lain: kendaraan dalam model $(x,y,v,t)$ mencatat posisi, kecepatan skalar dan waktu; fitur tidak memiliki satuan sama.
+
+Data hipotetis empat sektor usaha tahun T dapat ditulis $(2,-3,1,0,T)$ dengan angka selisih untung/rugi dalam unit tertentu. Tahun bukan otomatis komponen jarak yang dapat dijumlahkan dengan keuntungan. Jika ingin mengukur kesamaan dataset, pilih normalisasi/satuan/bobot yang sah dan jelaskan tujuan.
 
 ##### 4. Persamaan lingkaran dan cakram
 
@@ -41968,7 +42718,9 @@ Jika z=0, irisan dengan bidang xy menjadi $(x-h)^2+(y-k)^2=r^2-l^2$, lingkaran b
 
 ##### 5. Titik rasional dan semua tripel Pythagoras
 
-Tripel positif a²+b²=c² memberi titik rasional (a/c,b/c) pada lingkaran satuan. Sebaliknya jika x,y rasional dan x²+y²=1, pilih penyebut bersama c>0 dan integer a=cx,b=cy; kalikan persamaan dengan c² memberi a²+b²=c². Untuk segitiga proper, x,y bukan nol dan ambil panjang absolut; tanda mengatur posisi titik di kuadran. Jika a,b,c punya faktor bersama, pembagian dengan FPB memberi tripel primitif, tetapi argumen tidak mengklaim semua nilai parameter menghasilkan tripel primitif.
+Tripel positif a²+b²=c² memberi titik rasional (a/c,b/c) pada lingkaran satuan. Sebaliknya jika x,y rasional dan x²+y²=1, pilih penyebut bersama c>0 dan integer a=cx,b=cy; kalikan persamaan dengan c² memberi a²+b²=c².
+
+Untuk segitiga proper, x,y bukan nol dan ambil panjang absolut; tanda mengatur posisi titik di kuadran. Jika a,b,c punya faktor bersama, pembagian dengan FPB memberi tripel primitif, tetapi argumen tidak mengklaim semua nilai parameter menghasilkan tripel primitif.
 
 Buat garis melalui titik khusus S=(−1,0) dengan slope t, $y=t(x+1)$. Substitusikan ke lingkaran:
 
@@ -41982,13 +42734,23 @@ S selalu merupakan satu solusi. Jika x≠−1, bagi tepat dengan x+1, lalu $t^2(
 x=\frac{1-t^2}{1+t^2}, \qquad y=t(x+1)=\frac{2t}{1+t^2}.
 ```
 
-Penyebut 1+t²>0 untuk semua t real. Identitas $(1-t^2)^2+4t^2=(1+t^2)^2$ membuktikan hasil memenuhi lingkaran. Jika t rasional, x,y rasional. Sebaliknya untuk titik rasional (x,y) dengan x≠−1, t=y/(x+1) rasional, perhitungan di atas memulihkan titik tersebut. Jadi **semua** titik rasional kecuali (−1,0) terparametrisasi. Titik khusus itu harus ditambahkan; garis vertikal melalui S menjelaskan mengapa tak ada slope real berhingga yang mewakilinya. Jika dua t berbeda memberi titik sama, rumus balik t=y/(x+1) memberi nilai sama, kontradiksi. Jadi injektif. Ada tak hingga bilangan rasional t, sehingga tak hingga titik rasional, dan setelah mengabaikan sumbu serta tanda, masih tak hingga tripel tak serupa.
+Penyebut 1+t²>0 untuk semua t real. Identitas $(1-t^2)^2+4t^2=(1+t^2)^2$ membuktikan hasil memenuhi lingkaran. Jika t rasional, x,y rasional. Sebaliknya untuk titik rasional (x,y) dengan x≠−1, t=y/(x+1) rasional, perhitungan di atas memulihkan titik tersebut.
 
-Contoh t=−2: x=−3/5,y=−4/5, panjang 3,4,5; t=3/2: x=−5/13,y=12/13; t=2/7: x=45/53,y=28/53. Untuk t=n/m rasional dengan integer m≠0, clearing denominators memberikan $(m^2-n^2,2mn,m^2+n^2)$. Ambil absolut bagian kaki; m=±n atau n=0 menghasilkan satu kaki nol dan tidak memberi segitiga proper. Semua tripel positif dapat diperoleh dari titik rasional dengan penyebut bersama, lalu pengalian apabila diperlukan; tidak harus setiap tripel mentah dari formula primitif. Contoh t=−3/4 memberi (7/25,−24/25); tripel (7,24,25). 
+Jadi **semua** titik rasional kecuali (−1,0) terparametrisasi. Titik khusus itu harus ditambahkan; garis vertikal melalui S menjelaskan mengapa tak ada slope real berhingga yang mewakilinya. Jika dua t berbeda memberi titik sama, rumus balik t=y/(x+1) memberi nilai sama, kontradiksi.
+
+Jadi injektif. Ada tak hingga bilangan rasional t, sehingga tak hingga titik rasional, dan setelah mengabaikan sumbu serta tanda, masih tak hingga tripel tak serupa.
+
+Contoh t=−2: x=−3/5,y=−4/5, panjang 3,4,5; t=3/2: x=−5/13,y=12/13; t=2/7: x=45/53,y=28/53. Untuk t=n/m rasional dengan integer m≠0, clearing denominators memberikan $(m^2-n^2,2mn,m^2+n^2)$. Ambil absolut bagian kaki; m=±n atau n=0 menghasilkan satu kaki nol dan tidak memberi segitiga proper.
+
+Semua tripel positif dapat diperoleh dari titik rasional dengan penyebut bersama, lalu pengalian apabila diperlukan; tidak harus setiap tripel mentah dari formula primitif. Contoh t=−3/4 memberi (7/25,−24/25); tripel (7,24,25).
 
 Jangan berpikir menemukan formula secara kebetulan adalah syarat bakat. Di sini penemuan dituntun konstruksi: lingkaran punya titik rasional yang diketahui; garis melalui titik itu memaksa satu akar polinomial kuadrat diketahui; akar lain dapat diekspresikan rasional dengan faktorisasi. Prinsip yang sama memotivasi metode aljabar pada kurva lainnya, namun tidak otomatis berlaku untuk semua kurva.
 
-**Batas historis.** Pertanyaan R1 hlm. 210 tentang $x^k+y^k=1$ dengan x,y rasional positif untuk integer k>2 setara dengan mencari integer positif A,B,C melalui penyebut bersama. Pada masa sumber, masalah Fermat belum diselesaikan secara umum; kini Teorema Terakhir Fermat menyatakan tidak ada solusi positif demikian untuk k>2, dibuktikan oleh Andrew Wiles dengan hasil tambahan bersama Richard Taylor dan terbit pada 1995: [Wiles, Annals of Mathematics 141(3)](https://annals.math.princeton.edu/1995/141-3/p01) dan [Taylor–Wiles, edisi yang sama](https://annals.math.princeton.edu/1995/141-3). Bila nol diizinkan, (0,1),(1,0) adalah solusi nonnegatif trivial. Bila memilih rasional bertanda dan k ganjil, (0,1),(1,0) tetap, tetapi pembatasan positif harus dinyatakan; jangan mengubah teorema sesuka hati. Kasus k=1 mempunyai tak hingga solusi linear, k=2 baru kita parametrisasi. Bukti Wiles tidak diajarkan di sini, dan identitas lingkaran tidak membuktikan Fermat.
+**Batas historis.** Pertanyaan R1 hlm. 210 tentang $x^k+y^k=1$ dengan x,y rasional positif untuk integer k>2 setara dengan mencari integer positif A,B,C melalui penyebut bersama. Pada masa sumber, masalah Fermat belum diselesaikan secara umum; kini Teorema Terakhir Fermat menyatakan tidak ada solusi positif demikian untuk k>2, dibuktikan oleh Andrew Wiles dengan hasil tambahan bersama Richard Taylor dan terbit pada 1995: [Wiles, Annals of Mathematics 141(3)](https://annals.math.princeton.edu/1995/141-3/p01) dan [Taylor–Wiles, edisi yang sama](https://annals.math.princeton.edu/1995/141-3).
+
+Bila nol diizinkan, (0,1),(1,0) adalah solusi nonnegatif trivial. Bila memilih rasional bertanda dan k ganjil, (0,1),(1,0) tetap, tetapi pembatasan positif harus dinyatakan; jangan mengubah teorema sesuka hati.
+
+Kasus k=1 mempunyai tak hingga solusi linear, k=2 baru kita parametrisasi. Bukti Wiles tidak diajarkan di sini, dan identitas lingkaran tidak membuktikan Fermat.
 
 ##### 6. Latihan
 
@@ -42603,9 +43365,15 @@ Jika sebuah garis L tegak lurus XY dan **memuat** suatu titik A dengan AX=AY, te
 
 ##### 3. Lingkar luar dan konstruksi
 
-Untuk segitiga PQR, dua mediatriks PQ dan QR berpotongan: keduanya tidak sejajar karena jika sejajar, sisi PQ dan QR yang masing-masing tegak lurusnya akan sejajar, padahal titik P,Q,R nonkollinear. Misalkan O titik potong unik. Teorema memberi OP=OQ dan OQ=OR, sehingga OP=OR. Jadi O berada juga pada mediatriks PR. Radius $r=OP>0$ menghasilkan lingkaran dengan ketiga vertex. Jika ada lingkaran lain melalui P,Q,R dengan pusat M, kesamaan ketiga jarak menempatkan M pada dua mediatriks awal, sehingga M=O dan radius sama. Itulah bukti keberadaan dan keunikan. 
+Untuk segitiga PQR, dua mediatriks PQ dan QR berpotongan: keduanya tidak sejajar karena jika sejajar, sisi PQ dan QR yang masing-masing tegak lurusnya akan sejajar, padahal titik P,Q,R nonkollinear. Misalkan O titik potong unik.
+
+Teorema memberi OP=OQ dan OQ=OR, sehingga OP=OR. Jadi O berada juga pada mediatriks PR. Radius $r=OP>0$ menghasilkan lingkaran dengan ketiga vertex. Jika ada lingkaran lain melalui P,Q,R dengan pusat M, kesamaan ketiga jarak menempatkan M pada dua mediatriks awal, sehingga M=O dan radius sama. Itulah bukti keberadaan dan keunikan.
      
-Tiga titik segaris berbeda tidak dapat berada pada sebuah lingkaran proper: substitusi garis menjadi persamaan kuadrat maksimum dua titik, atau mediatriks dua pasang berbeda sejajar tanpa perpotongan. Satu atau dua titik saja umumnya memberi tak hingga pusat potensial. Pusat lingkar luar tidak selalu di interior segitiga: untuk A=(0,0),B=(8,0),C=(2,1), persamaan sumbu AB adalah x=4; samakan jarak ke A,C menghasilkan $16+y^2=(4-2)^2+(y-1)^2$, jadi y=−11/2, pusat di bawah alas. Untuk segitiga kanan A=(0,0),B=(6,0),C=(0,8), pusat (3,4) berada di titik tengah hipotenusa, radius5. Kasus interior misal segitiga sama sisi. Hubungan klasifikasi sudut dan lokasi pusat akan diperdalam.
+Tiga titik segaris berbeda tidak dapat berada pada sebuah lingkaran proper: substitusi garis menjadi persamaan kuadrat maksimum dua titik, atau mediatriks dua pasang berbeda sejajar tanpa perpotongan. Satu atau dua titik saja umumnya memberi tak hingga pusat potensial.
+
+Pusat lingkar luar tidak selalu di interior segitiga: untuk A=(0,0),B=(8,0),C=(2,1), persamaan sumbu AB adalah x=4; samakan jarak ke A,C menghasilkan $16+y^2=(4-2)^2+(y-1)^2$, jadi y=−11/2, pusat di bawah alas.
+
+Untuk segitiga kanan A=(0,0),B=(6,0),C=(0,8), pusat (3,4) berada di titik tengah hipotenusa, radius5. Kasus interior misal segitiga sama sisi. Hubungan klasifikasi sudut dan lokasi pusat akan diperdalam.
 
 ![Mediatriks, pusat lingkar luar, dan chord bersama](books/basic-math/geometry/assets/bisectors.svg)
 
@@ -42618,21 +43386,35 @@ Tiga titik segaris berbeda tidak dapat berada pada sebuah lingkaran proper: subs
    
 Radius =AB/2 menghasilkan satu titik sentuh, tidak cukup untuk garis; radius lebih kecil tidak berpotongan. Jika kedua perpotongan dipilih pada sisi yang sama, gunakan radius pasangan berbeda agar X,Y berbeda. Keberadaan dua titik untuk r>AB/2 dapat dibuktikan secara analitik dengan menempatkan A=(−d/2,0),B=(d/2,0), lalu X,Y=(0,±√(r²−d²/4)); konstruksi tidak mengandalkan gambar yang kebetulan tepat.
 
-Untuk menggambar lingkar luar, bangun dua mediatriks, perpotongannya O, atur jangka sepanjang OP, tarik lingkaran. Jika tiga titik mewakili kota pada peta datar, O sama jarak Euclidean; bukan selalu tempat terbaik secara biaya atau jaringan jalan. Pusat cakram logam dapat diperoleh dengan menggambar dua chord yang tidak sejajar, mengonstruksi sumbu masing-masing, dan menemukan perpotongan. Jangan memilih dua chord sejajar: sumbu keduanya bisa berimpit, memberi satu garis bukan satu titik.
+Untuk menggambar lingkar luar, bangun dua mediatriks, perpotongannya O, atur jangka sepanjang OP, tarik lingkaran. Jika tiga titik mewakili kota pada peta datar, O sama jarak Euclidean; bukan selalu tempat terbaik secara biaya atau jaringan jalan.
 
-Perpendicular dari P di luar garis L: jangka pusat P radius melebihi jarak P ke L, potong L di A,B berbeda. Bangun titik Q dari dua busur sama radius pusat A dan B di sisi lain garis, lalu PQ mediatriks AB (P,Q ekuidistan); karena AB pada L, PQ⊥L. Untuk paralel melalui P, buat garis perpendicular terhadap PQ pada P dengan prosedur dari titik pada garis; karena dua garis perpendicular pada PQ berarti sejajar, hasil sah. Bila P berada pada L cukup gunakan konstruksi tegak lurus dari titik pada garis, bukan memaksa "di luar".
+Pusat cakram logam dapat diperoleh dengan menggambar dua chord yang tidak sejajar, mengonstruksi sumbu masing-masing, dan menemukan perpotongan. Jangan memilih dua chord sejajar: sumbu keduanya bisa berimpit, memberi satu garis bukan satu titik.
+
+Perpendicular dari P di luar garis L: jangka pusat P radius melebihi jarak P ke L, potong L di A,B berbeda. Bangun titik Q dari dua busur sama radius pusat A dan B di sisi lain garis, lalu PQ mediatriks AB (P,Q ekuidistan); karena AB pada L, PQ⊥L.
+
+Untuk paralel melalui P, buat garis perpendicular terhadap PQ pada P dengan prosedur dari titik pada garis; karena dua garis perpendicular pada PQ berarti sejajar, hasil sah. Bila P berada pada L cukup gunakan konstruksi tegak lurus dari titik pada garis, bukan memaksa "di luar".
 
 ##### 4. Geometri jarak sama dalam aplikasi
 
 Dua bangunan A=(2,3), B=(8,5) di dekat tepi lurus y=0. Lokasi dermaga M=(x,0) sama jarak bila $(x-2)^2+9=(x-8)^2+25$, sehingga $12x=76$ dan $x=19/3$. Ini titik perpotongan mediatriks AB dengan tepi. Bila mediatriks sejajar tepi dan berbeda, tidak ada solusi; bila berimpit, semua titik tepi memenuhi. Berbeda dari minimisasi total jarak; tujuan sini kesamaan, bukan jumlah.
 
-Model menara penerima: pemancar berpusat O=(0,0), jangkauan cakram radius R=10. Dua tempat A=(1,2),B=(5,2). Jarak kabel sama iff x=3. Titik terjauh dari O yang masih berada dalam cakram ialah titik potong mediatriks dengan lingkar: $(3,\pm\sqrt{91})$. Keduanya memenuhi d=10, tak ada lokasi dengan d>10 yang masih dalam cakram. Jika mediatriks singgung hanya satu; jika tidak memotong cakram tidak ada solusi, bukan memaksa tower di luar. Ini model hipotetis, tidak menyatakan aturan industri.
+Model menara penerima: pemancar berpusat O=(0,0), jangkauan cakram radius R=10. Dua tempat A=(1,2),B=(5,2). Jarak kabel sama iff x=3. Titik terjauh dari O yang masih berada dalam cakram ialah titik potong mediatriks dengan lingkar: $(3,\pm\sqrt{91})$.
+
+Keduanya memenuhi d=10, tak ada lokasi dengan d>10 yang masih dalam cakram. Jika mediatriks singgung hanya satu; jika tidak memotong cakram tidak ada solusi, bukan memaksa tower di luar. Ini model hipotetis, tidak menyatakan aturan industri.
 
 ##### 5. Belah ketupat dan chord
 
-Belah ketupat PQMN memiliki PQ=QM=MN=NP. P dan M sama jauh dari Q,N, maka garis PM menjadi mediatriks QN. Q dan N sama jauh dari P,M, sehingga QN juga mediatriks PM. Diagonal saling tegak lurus dan saling membagi dua. Untuk diagonal p,q, sisi $\sqrt{(p/2)^2+(q/2)^2}$. Jika p=10,q=24, sisi13. Sebaliknya jika dua diagonal segiempat sederhana saling membagi dua dan perpendicular, maka setiap sisi hipotenusa segitiga dengan kaki p/2 dan q/2, sehingga keempat sisi sama. Diagonal yang saling membagi dua juga membuat sisi berhadapan perpindahan berlawanan/sama (koordinat ujung A=−C relatif midpoint, B=−D), jadi jajargenjang. Kedua relasi perlu; dua diagonal perpendicular saja tidak memaksa belah ketupat.
+Belah ketupat PQMN memiliki PQ=QM=MN=NP. P dan M sama jauh dari Q,N, maka garis PM menjadi mediatriks QN. Q dan N sama jauh dari P,M, sehingga QN juga mediatriks PM. Diagonal saling tegak lurus dan saling membagi dua.
 
-Untuk chord XY dari lingkaran pusat O, OX=OY=r. Teorema memberi O pada mediatriks chord. Jadi garis melalui O perpendicular chord pasti membagi chord dua (keunikan pada O); bila chord diameter, O adalah midpoint. Dua lingkaran dengan pusat P≠Q, berpotongan di X,Y, masing-masing pusat sama jarak ke X,Y, jadi **garis** PQ adalah mediatriks XY. Akan tetapi ruas PQ belum tentu memuat midpoint chord seperti klaim tanpa batas pada R8 hlm.132: P=(0,0),r=3,Q=(1,0),s=2.2 menghasilkan x chord $(9-4.84+1)/2=2.58>1$, dan y=±√(9−2.58²) real bukan nol. Garis pusat memotong midpoint di luar ruas pusat. Ruas PQ memuat midpoint hanya jika posisi proyeksi berada di antara kedua pusat. Lingkaran konsentris berbeda tidak punya dua perpotongan; jika identik, perpotongan tak hingga dan garis pusat tidak unik.
+Untuk diagonal p,q, sisi $\sqrt{(p/2)^2+(q/2)^2}$. Jika p=10,q=24, sisi13. Sebaliknya jika dua diagonal segiempat sederhana saling membagi dua dan perpendicular, maka setiap sisi hipotenusa segitiga dengan kaki p/2 dan q/2, sehingga keempat sisi sama.
+
+Diagonal yang saling membagi dua juga membuat sisi berhadapan perpindahan berlawanan/sama (koordinat ujung A=−C relatif midpoint, B=−D), jadi jajargenjang. Kedua relasi perlu; dua diagonal perpendicular saja tidak memaksa belah ketupat.
+
+Untuk chord XY dari lingkaran pusat O, OX=OY=r. Teorema memberi O pada mediatriks chord. Jadi garis melalui O perpendicular chord pasti membagi chord dua (keunikan pada O); bila chord diameter, O adalah midpoint.
+
+Dua lingkaran dengan pusat P≠Q, berpotongan di X,Y, masing-masing pusat sama jarak ke X,Y, jadi **garis** PQ adalah mediatriks XY. Akan tetapi ruas PQ belum tentu memuat midpoint chord seperti klaim tanpa batas pada R8 hlm.132: P=(0,0),r=3,Q=(1,0),s=2.2 menghasilkan x chord $(9-4.84+1)/2=2.58>1$, dan y=±√(9−2.58²) real bukan nol.
+
+Garis pusat memotong midpoint di luar ruas pusat. Ruas PQ memuat midpoint hanya jika posisi proyeksi berada di antara kedua pusat. Lingkaran konsentris berbeda tidak punya dua perpotongan; jika identik, perpotongan tak hingga dan garis pusat tidak unik.
 
 ##### 6. Segitiga sama kaki dan sama sisi
 
@@ -42640,19 +43422,35 @@ Untuk chord XY dari lingkaran pusat O, OX=OY=r. Teorema memberi O pada mediatrik
 
 Misal ABC dengan AB=AC=s dan BC=b, dengan $0<b<2s$. A ekuidistan dari B,C. Jadi tinggi AH dari A adalah mediatriks BC, $BH=CH=b/2$. Segitiga ABH dan ACH kanan berbagi AH dan kaki separuh alas sama. RT memberi ∠B=∠C dan ∠BAH=∠HAC. Jadi tinggi dari puncak sekaligus median dan bisektor. Sudut di alas sama, $\angle B=\angle C=(180-\angle A)/2$. Sebaliknya kesamaan sudut alas memaksa sisi lawan sama akan dibuktikan pada kongruensi Bab 7 R8, bukan diasumsikan. 
      
-Pythagoras memberi $h=\sqrt{s^2-b^2/4}$, luas $bh/2$. Jika s=13 dan b=10, h=12, luas60. Jika b=2s, h=0 dan bangun degenerat; b>2s tidak mungkin. Segitiga sama sisi sisi s: b=s, sehingga $h=\frac{s\sqrt3}{2}$, $A=s^2\sqrt3/4$. Semua sudut sama karena setiap pasang sisi memberi kesamaan dua sudut berhadapan; bersama jumlah 180, masing-masing 60. Jika keliling p, s=p/3, luas $p^2\sqrt3/36$. Jika luas dikali k>0, sisi dikali √k. Jika seluruh sisi dikali r, luas r² kali. Sama kaki kanan: kaki s,s, kedua sudut lain 45°, hipotenusa $s\sqrt2$; jika hipotenusa d, kaki $d/\sqrt2$. 
+Pythagoras memberi $h=\sqrt{s^2-b^2/4}$, luas $bh/2$. Jika s=13 dan b=10, h=12, luas60. Jika b=2s, h=0 dan bangun degenerat; b>2s tidak mungkin. Segitiga sama sisi sisi s: b=s, sehingga $h=\frac{s\sqrt3}{2}$, $A=s^2\sqrt3/4$.
 
-Di lingkaran, dua radius OA=OB membentuk segitiga sama kaki. Jika ∠AOB=60°, dua sudut alas juga 60. Untuk menyimpulkan semua sisi sama sekarang kita dapat menggunakan koordinat/proyeksi atau konstruksi: bentuk AB dengan radius r dan segitiga sama sisi beralas AB, sudut di dua vertex alas 60. Tetapi karena converse sudut sama belum diajarkan, lebih lurus gunakan RT: bagi chord AB di H dengan tinggi OH; ∠AOH=30. Dalam segitiga sama sisi sisi r, setelah dibagi dua, setengah sudut puncak juga 30 dan hipotenusa r. Dua segitiga kanan memiliki satu sudut lancip 30 dan hipotenusa sama. Kesamaan kaki belum RT saja; dapat melalui kongruensi ASA nanti atau konstruksi sinar unik dengan koordinat yang ditumpangkan: sejajarkan puncak, salin kedua sinar membentuk sudut 60 dan letakkan masing-masing endpoint pada jarak r yang unik di sinarnya; bangun sama sisi berpusat puncak tersebut memiliki endpoint sama. Maka AB=r, area $r^2\sqrt3/4$. Argumen terakhir menggunakan kesetaraan posisi oleh rotasi kaku sebagai intuisi yang akan diformalisasi pada transformasi; untuk konstruksi jangka, bangun segitiga sama sisi terlebih dulu dan salin sinar menurut ukuran sudut unik.
+Semua sudut sama karena setiap pasang sisi memberi kesamaan dua sudut berhadapan; bersama jumlah 180, masing-masing 60. Jika keliling p, s=p/3, luas $p^2\sqrt3/36$. Jika luas dikali k>0, sisi dikali √k. Jika seluruh sisi dikali r, luas r² kali.
+
+Sama kaki kanan: kaki s,s, kedua sudut lain 45°, hipotenusa $s\sqrt2$; jika hipotenusa d, kaki $d/\sqrt2$.
+
+Di lingkaran, dua radius OA=OB membentuk segitiga sama kaki. Jika ∠AOB=60°, dua sudut alas juga 60. Untuk menyimpulkan semua sisi sama sekarang kita dapat menggunakan koordinat/proyeksi atau konstruksi: bentuk AB dengan radius r dan segitiga sama sisi beralas AB, sudut di dua vertex alas 60.
+
+Tetapi karena converse sudut sama belum diajarkan, lebih lurus gunakan RT: bagi chord AB di H dengan tinggi OH; ∠AOH=30. Dalam segitiga sama sisi sisi r, setelah dibagi dua, setengah sudut puncak juga 30 dan hipotenusa r.
+
+Dua segitiga kanan memiliki satu sudut lancip 30 dan hipotenusa sama. Kesamaan kaki belum RT saja; dapat melalui kongruensi ASA nanti atau konstruksi sinar unik dengan koordinat yang ditumpangkan: sejajarkan puncak, salin kedua sinar membentuk sudut 60 dan letakkan masing-masing endpoint pada jarak r yang unik di sinarnya; bangun sama sisi berpusat puncak tersebut memiliki endpoint sama.
+
+Maka AB=r, area $r^2\sqrt3/4$. Argumen terakhir menggunakan kesetaraan posisi oleh rotasi kaku sebagai intuisi yang akan diformalisasi pada transformasi; untuk konstruksi jangka, bangun segitiga sama sisi terlebih dulu dan salin sinar menurut ukuran sudut unik.
 
 ###### 6.1 Salin sudut dan bisektor dengan jangka
 
-Untuk sudut asli POQ dengan O puncak, pilih P,Q pada sinar masing-masing dengan OP=OQ=r. Salin ke O' dengan dua endpoint P',Q' pada jarak r dan chord P'Q'=PQ melalui konstruksi jangka. Tinggi OM dan O'M' membagi chord dua sama panjang, dan Pythagoras memberi tinggi sama. RT menyamakan setengah sudut puncak; jumlah memberi ∠POQ=∠P'O'Q'. Untuk sudut refleks, tentukan sektor luar sebagai 360 dikurangi sudut minor, bukan hanya chord; untuk nol/lurus tangani langsung karena segitiga degenerat. Bukti ini melengkapi Construction 1-3 dari Bab 5.2. 
+Untuk sudut asli POQ dengan O puncak, pilih P,Q pada sinar masing-masing dengan OP=OQ=r. Salin ke O' dengan dua endpoint P',Q' pada jarak r dan chord P'Q'=PQ melalui konstruksi jangka. Tinggi OM dan O'M' membagi chord dua sama panjang, dan Pythagoras memberi tinggi sama. RT menyamakan setengah sudut puncak; jumlah memberi ∠POQ=∠P'O'Q'.
+
+Untuk sudut refleks, tentukan sektor luar sebagai 360 dikurangi sudut minor, bukan hanya chord; untuk nol/lurus tangani langsung karena segitiga degenerat. Bukti ini melengkapi Construction 1-3 dari Bab 5.2.
      
-Untuk membagi sudut nondegenerat, ambil P,Q pada kedua sinar dengan radius sama dari O; gambar dua busur sama radius bertemu X pada sisi chord yang dipilih. O,X ekuidistan dari P,Q, sehingga OX mediatriks chord; bagian sinar dari O menuju midpoint membagi sudut minor berdasarkan hasil sama kaki. Jika X berada di sisi O atau arah berlawanan, pilih sinar yang menuju midpoint, karena garis memiliki dua arah. Untuk sudut refleks pilih sinar lawan. Sebagai latihan konstruksi, buat sudut 90 dengan tegak lurus, 60 dengan segitiga sama sisi, 45 dengan membagi 90, 30 dengan membagi 60, 15 dengan selisih 60−45 atau pembagian 30; gabungkan 60+45=105, 90+30=120, 90+45=135, 60+90=150, 180−15=165. Ukuran ideal dibuktikan dengan teorema, bukan dari ketelitian busur.
+Untuk membagi sudut nondegenerat, ambil P,Q pada kedua sinar dengan radius sama dari O; gambar dua busur sama radius bertemu X pada sisi chord yang dipilih. O,X ekuidistan dari P,Q, sehingga OX mediatriks chord; bagian sinar dari O menuju midpoint membagi sudut minor berdasarkan hasil sama kaki.
+
+Jika X berada di sisi O atau arah berlawanan, pilih sinar yang menuju midpoint, karena garis memiliki dua arah. Untuk sudut refleks pilih sinar lawan. Sebagai latihan konstruksi, buat sudut 90 dengan tegak lurus, 60 dengan segitiga sama sisi, 45 dengan membagi 90, 30 dengan membagi 60, 15 dengan selisih 60−45 atau pembagian 30; gabungkan 60+45=105, 90+30=120, 90+45=135, 60+90=150, 180−15=165. Ukuran ideal dibuktikan dengan teorema, bukan dari ketelitian busur.
 
 ###### 6.2 Penalaran sudut bertingkat
 
-Dua sisi kongruen dari sebuah segitiga sama kaki membentuk puncak. Jika perpanjang kedua sisi alas, sudut luar masing-masing suplementer sudut interior yang sama, jadi sama. Jika tarik garis sejajar alas memotong dua kaki, sudut yang sehadap dengan masing-masing sudut alas sama. Jika dua titik X,Y pada alas BC memenuhi BX=YC, dengan X≠Y, keduanya simetris relatif midpoint H dari BC. Bahkan bila posisi X,Y tertukar, HX=HY; tinggi AH tegak lurus alas. Pythagoras memberi AX=AY; segitiga AXY sama kaki.
+Dua sisi kongruen dari sebuah segitiga sama kaki membentuk puncak. Jika perpanjang kedua sisi alas, sudut luar masing-masing suplementer sudut interior yang sama, jadi sama. Jika tarik garis sejajar alas memotong dua kaki, sudut yang sehadap dengan masing-masing sudut alas sama.
+
+Jika dua titik X,Y pada alas BC memenuhi BX=YC, dengan X≠Y, keduanya simetris relatif midpoint H dari BC. Bahkan bila posisi X,Y tertukar, HX=HY; tinggi AH tegak lurus alas. Pythagoras memberi AX=AY; segitiga AXY sama kaki.
 
 Rangkaian sudut: E,A,B segaris dalam urutan itu; D,C,B segaris dalam urutan itu; C dan D di sisi yang sama relatif garis AB. Misal BC=CA=AD, dan ∠ABC=x. Dalam ABC, BC=CA, sehingga ∠BAC=x dan ∠BCA=180−2x. Sudut ∠ACD=2x sebagai suplementer. CA=AD dalam ACD memberi ∠ADC=2x, ∠CAD=180−4x. Di A, ∠EAD=180−∠DAC−∠CAB=3x. Syarat susunan titik menjamin sektor yang ditambah tidak bertumpang tindih; jangan menjumlahkan sudut bernama sama di gambar yang berbeda tanpa konfigurasi.
 
@@ -43275,7 +44073,9 @@ Bukti: gambar diameter MR melalui pusat. Ada tiga konfigurasi.
    
 P,Q,M berbeda; jika M=P atau M=Q, sudut tidak terdefinisi seperti di atas. Kasus P=Q dikeluarkan, tidak dianggap sudut pusat penuh/0 tanpa konvensi tambahan.
 
-Misal busur PQ yang tidak memuat M 96°, sudut PMQ 48°. Jika M berpindah ke busur lawannya, sudut baru mencegat busur 264° sehingga 132°, bukan 48°. Akibat (R8 menyebut contoh Apollonius): seluruh vertex M pada busur yang sama di antara P,Q memberikan sudut keliling yang sama, karena semuanya mencegat busur lawan yang sama. Jika PQ diameter, busur dicegat setengah lingkaran 180°, sudut keliling 90° (Teorema 5-5). Ini membuktikan segitiga dalam setengah lingkaran selalu kanan tanpa mengukur.
+Misal busur PQ yang tidak memuat M 96°, sudut PMQ 48°. Jika M berpindah ke busur lawannya, sudut baru mencegat busur 264° sehingga 132°, bukan 48°. Akibat (R8 menyebut contoh Apollonius): seluruh vertex M pada busur yang sama di antara P,Q memberikan sudut keliling yang sama, karena semuanya mencegat busur lawan yang sama.
+
+Jika PQ diameter, busur dicegat setengah lingkaran 180°, sudut keliling 90° (Teorema 5-5). Ini membuktikan segitiga dalam setengah lingkaran selalu kanan tanpa mengukur.
 
 Segiempat siklik sederhana ABCD dalam urutan mengelilingi lingkaran: sudut A mencegat busur BCD, sudut C mencegat busur DAB, kedua busur bersama penuh 360. Maka A+C=180°. Demikian pula B+D=180°. Jumlah semua 360 seperti segiempat umum; sisi mungkin tidak sama dan sudut mungkin tidak siku. Jangan mengasumsikan segiempat sembarang siklik.
 
@@ -43301,9 +44101,15 @@ Gunakan busur jauh dan dekat yang tepat dalam susunan sekan, bukan sembarang bus
 
 ##### 3. Chord dan tangen
 
-Chord AB panjang $2\sqrt{r^2-d^2}$ bila jarak pusat ke garis chord d, $0\le d<r$. Mediatriks dari §7.1 membagi chord menjadi dua, dan segitiga kanan dengan hipotenusa r dan kaki d memberi separuh chord. Jika d=0 diameter panjang 2r; jika d=r satu titik tangen, bukan chord nonnol. Jika d>r tidak ada perpotongan. Untuk dua lingkaran konsentris radius R>r, chord lingkaran luar yang tangen lingkaran dalam berjarak r dari pusat, panjang $2\sqrt{R^2-r^2}$. Misal R=13,r=5, panjang24.
+Chord AB panjang $2\sqrt{r^2-d^2}$ bila jarak pusat ke garis chord d, $0\le d<r$. Mediatriks dari §7.1 membagi chord menjadi dua, dan segitiga kanan dengan hipotenusa r dan kaki d memberi separuh chord. Jika d=0 diameter panjang 2r; jika d=r satu titik tangen, bukan chord nonnol.
 
-Definisi tangen lingkaran di T: garis melalui T dan perpendicular OT. Untuk X≠T pada tangen, segitiga OTX kanan, $OX^2=OT^2+TX^2>r^2$, maka X di luar lingkaran. Jadi garis tangen memotong di T saja. Converse: jika garis melalui satu titik lingkaran saja, proyeksi pusat ke garis pada H; jika H≠T, OH<r, sehingga titik pada garis berjarak $\sqrt{r^2-OH^2}>0$ di kedua sisi H memberi dua potongan. Jadi H=T dan tangen. Tidak memperluas definisi ini ke kurva sembarang: garis x=0 memotong parabola y=x² sekali tetapi bukan tangen di origin; garis y=0 tangen lokal kurva $y=x^2(x-1)$ di 0, sekaligus memotong di x=1; garis y=0 tangen pada dua titik kurva $y=x^2(x-1)^2$; garis itu sendiri tangen terhadap dirinya di semua titik dalam makna kalkulus. Bukti turunan datang pada Kalkulus I; di sini contoh mengingatkan bahwa jumlah perpotongan bukan definisi umum tangen.
+Jika d>r tidak ada perpotongan. Untuk dua lingkaran konsentris radius R>r, chord lingkaran luar yang tangen lingkaran dalam berjarak r dari pusat, panjang $2\sqrt{R^2-r^2}$. Misal R=13,r=5, panjang24.
+
+Definisi tangen lingkaran di T: garis melalui T dan perpendicular OT. Untuk X≠T pada tangen, segitiga OTX kanan, $OX^2=OT^2+TX^2>r^2$, maka X di luar lingkaran. Jadi garis tangen memotong di T saja. Converse: jika garis melalui satu titik lingkaran saja, proyeksi pusat ke garis pada H; jika H≠T, OH<r, sehingga titik pada garis berjarak $\sqrt{r^2-OH^2}>0$ di kedua sisi H memberi dua potongan.
+
+Jadi H=T dan tangen. Tidak memperluas definisi ini ke kurva sembarang: garis x=0 memotong parabola y=x² sekali tetapi bukan tangen di origin; garis y=0 tangen lokal kurva $y=x^2(x-1)$ di 0, sekaligus memotong di x=1; garis y=0 tangen pada dua titik kurva $y=x^2(x-1)^2$; garis itu sendiri tangen terhadap dirinya di semua titik dalam makna kalkulus.
+
+Bukti turunan datang pada Kalkulus I; di sini contoh mengingatkan bahwa jumlah perpotongan bukan definisi umum tangen.
 
 Dari titik M di luar lingkaran, tangen MT memberi kanan OTM, sehingga $MT^2=OM^2-r^2$ dan $MT=\sqrt{OM^2-r^2}$. Jika dari M ada dua tangen MT dan MU, karena OM,r sama, MT=MU. Misal OM=17,r=8, panjang tangennya15. Jika M pada lingkaran, satu tangen di M; jika M di interior, tak ada tangen yang melalui M.
 
@@ -43323,11 +44129,17 @@ Bentuk luas cakram dan keliling radius sembarang akan diturunkan melalui skala d
 
 ##### 4. Apa itu poligon?
 
-Ambil titik-titik berbeda $P_1,\ldots,P_n$, n integer≥3, hubungkan berurutan sampai kembali ke P₁. Poligon sederhana adalah gabungan n ruas $P_1P_2,\ldots,P_nP_1$ yang hanya berpotongan pada endpoint bersebelahan dan menutup satu daerah. Bentuk terbuka, lingkaran melengkung, rantai dengan cabang, bentuk "dasi kupu-kupu" bersilang sendiri, dua loops terpisah tidak memenuhi definisi ini. Tiga titik segaris tidak menutup daerah segitiga. Dalam R8, kita fokus poligon tanpa simpul datar yang tidak perlu untuk rumus sudut ketat; sebuah simpul tambahan kollinear pada sisi boleh dianggap satu subdivisi, bukan vertex sudut proper. *Vertex* berasal Latin *vertex*, puncak. 3-gon segitiga; 4-gon quadrilateral (Latin *quattuor*, empat dan *latus*, sisi); 5-gon pentagon (Yunani *pente*); 6-gon hexagon (*hex*); 8-gon octagon (*oktō*); 12-gon dodecagon (*dōdeka*). Untuk n besar, cukup gunakan n-gon.
+Ambil titik-titik berbeda $P_1,\ldots,P_n$, n integer≥3, hubungkan berurutan sampai kembali ke P₁. Poligon sederhana adalah gabungan n ruas $P_1P_2,\ldots,P_nP_1$ yang hanya berpotongan pada endpoint bersebelahan dan menutup satu daerah.
+
+Bentuk terbuka, lingkaran melengkung, rantai dengan cabang, bentuk "dasi kupu-kupu" bersilang sendiri, dua loops terpisah tidak memenuhi definisi ini. Tiga titik segaris tidak menutup daerah segitiga. Dalam R8, kita fokus poligon tanpa simpul datar yang tidak perlu untuk rumus sudut ketat; sebuah simpul tambahan kollinear pada sisi boleh dianggap satu subdivisi, bukan vertex sudut proper. *Vertex* berasal Latin *vertex*, puncak. 3-gon segitiga; 4-gon quadrilateral (Latin *quattuor*, empat dan *latus*, sisi); 5-gon pentagon (Yunani *pente*); 6-gon hexagon (*hex*); 8-gon octagon (*oktō*); 12-gon dodecagon (*dōdeka*). Untuk n besar, cukup gunakan n-gon.
 
 ![Cembung, cekung dan bukan poligon sederhana](books/basic-math/geometry/assets/polygon-types.svg)
 
-R8 mendefinisikan cembung dengan mengambil dua titik X,Y pada batas: seluruh ruas XY harus berada di daerah tertutup. Ini setara dengan definisi semua titik daerah untuk poligon sederhana: pada garis melalui sebarang dua titik interior/batas, titik terluar dari irisan pada garis ada di batas karena daerah tertutup dan terbatas; bila kondisi batas berlaku semua ruas di antara kedua titik terluar ada di daerah, termasuk dua titik awal. Sebaliknya jelas. Pada poligon cekung, temukan dua titik batas di kedua sisi lekukan sehingga ruasnya keluar daerah. Jangan uji hanya beberapa pasangan kebetulan dan mengklaim cembung sudah dibuktikan. Contoh poligon (0,0),(4,0),(4,4),(2,1),(0,4) mempunyai ruas antara (4,4),(0,4) melintasi luar lekukan, sehingga cekung. Rectangle cembung karena setiap komponen pada titik interpolasi tetap di dalam interval koordinat rectangle.
+R8 mendefinisikan cembung dengan mengambil dua titik X,Y pada batas: seluruh ruas XY harus berada di daerah tertutup. Ini setara dengan definisi semua titik daerah untuk poligon sederhana: pada garis melalui sebarang dua titik interior/batas, titik terluar dari irisan pada garis ada di batas karena daerah tertutup dan terbatas; bila kondisi batas berlaku semua ruas di antara kedua titik terluar ada di daerah, termasuk dua titik awal.
+
+Sebaliknya jelas. Pada poligon cekung, temukan dua titik batas di kedua sisi lekukan sehingga ruasnya keluar daerah. Jangan uji hanya beberapa pasangan kebetulan dan mengklaim cembung sudah dibuktikan. Contoh poligon (0,0),(4,0),(4,4),(2,1),(0,4) mempunyai ruas antara (4,4),(0,4) melintasi luar lekukan, sehingga cekung.
+
+Rectangle cembung karena setiap komponen pada titik interpolasi tetap di dalam interval koordinat rectangle.
 
 Untuk poligon strictly convex, setiap sudut interior kurang dari 180° (dan >0); bentuk cekung memiliki setidaknya satu refleks >180°. Pada konvensi cembung lemah, titik kollinear dapat menghasilkan sudut lurus180, tetapi rumus umum tetap jika titik itu dihitung sebagai vertex tambahan dan dekomposisi ditangani dengan segitiga degenerat. Di sini hapus titik kollinear agar bukti triangulasi sederhana, sesuai R8 yang memusatkan pada bentuk cembung. 
      
@@ -43343,7 +44155,9 @@ Dalam poligon cembung nondegenerat, semua diagonal dari P₁ ke P₃,...,Pₙ₋
 S_n=(n-2)180^\circ.
 ```
 
-Khusus n=3:180; n=4:360; n=5:540; n=6:720; n=7:900; n=13:1980. Jumlah diagonal dari satu vertex n−3, jumlah *seluruh* diagonal n(n−3)/2 karena setiap vertex punya n−3 kandidat nonbertetangga, setiap diagonal dihitung dua kali. Jika $S$ diberikan, $n=S/180+2$ harus integer≥3. Tidak setiap angka S sah. Bentuk cekung tidak selalu bisa dipotong kipas dari satu vertex; rumus jumlah sudut juga berlaku untuk poligon sederhana melalui triangulasi yang sah, pembuktian konstruksi umum tidak diperlukan di sini. Bentuk silang tidak termasuk.
+Khusus n=3:180; n=4:360; n=5:540; n=6:720; n=7:900; n=13:1980. Jumlah diagonal dari satu vertex n−3, jumlah *seluruh* diagonal n(n−3)/2 karena setiap vertex punya n−3 kandidat nonbertetangga, setiap diagonal dihitung dua kali.
+
+Jika $S$ diberikan, $n=S/180+2$ harus integer≥3. Tidak setiap angka S sah. Bentuk cekung tidak selalu bisa dipotong kipas dari satu vertex; rumus jumlah sudut juga berlaku untuk poligon sederhana melalui triangulasi yang sah, pembuktian konstruksi umum tidak diperlukan di sini. Bentuk silang tidak termasuk.
 
 Perhatikan dua jenis sudut luar:
 - Sudut putar luar (antara perpanjangan sisi masuk dan sisi keluar) pada poligon cembung bernilai $180-\alpha$ untuk sudut interior α. Jumlah $n180-S_n=360^\circ$.
@@ -43367,15 +44181,29 @@ Perimeter dan area tidak sama: regular pentagon sisi4 keliling20, area tidak oto
 
 ###### 6.1 Titik pada lingkaran dengan radius berjarak sudut sama
 
-Pilih lingkaran radius R>0, titik P₁, kemudian n vertex berurutan dengan selisih sudut pusat θ=360/n. Untuk n≥3, θ≤120<180. Setiap segitiga pusat O,P_i,P_{i+1} sama kaki karena dua radius sama. Sudut alasnya $(180-\theta)/2=90-180/n$, maka sudut interior poligon adalah dua sudut alas, $180-360/n$. Untuk menyamakan chord P_iP_{i+1} dan chord berikutnya, kita tidak mengasumsikan lingkaran beraturan: kedua segitiga radius sama r dan sudut puncak θ sama. Letakkan satu segitiga di puncak dan sejajarkan sinar pertama; sinar kedua pada sisi ditentukan unik oleh θ, endpoint pada masing-masing sinar ditentukan oleh jarak r. Jadi bangun bersesuaian sama melalui rotasi, chord sama. Secara sintetik, refleksikan terhadap garis yang membagi sudut pusat di antara kedua chord: dua radius sejajar simetri terhadap ray OP_{i+1}; titik pada radius yang sama panjang dipertukarkan oleh refleksi garis (yang dibuktikan preserving distance pada pembahasan refleksi/6.2). Maka jarak ke P_{i+1} sama. Untuk n=3, sudut pusat minor antara P_i dan P_{i+2} justru 120, dan bisektor interior minor tidak melewati P_{i+1}; gunakan sinar lawan dari bisektor atau garis sumbu secara utuh. Hindari asumsi palsu bahwa 2θ selalu ≤180. Konstruksi menghasilkan poligon regular. 
+Pilih lingkaran radius R>0, titik P₁, kemudian n vertex berurutan dengan selisih sudut pusat θ=360/n. Untuk n≥3, θ≤120<180. Setiap segitiga pusat O,P_i,P_{i+1} sama kaki karena dua radius sama. Sudut alasnya $(180-\theta)/2=90-180/n$, maka sudut interior poligon adalah dua sudut alas, $180-360/n$.
 
-Dengan jangka: untuk hexagon, ambil radius R sebagai bukaan jangka. Dari P₁ pada lingkaran, tanda P₂ pada perpotongan busur dari P₁ dengan lingkaran; segitiga O P₁ P₂ sama sisi, sudut pusat60. Ulang dalam arah yang sama dan selalu pilih intersection baru, kembali ke P₁ setelah enam langkah. Konstruksi square: dua diameter perpendicular, empat ujung memberi selisih90; octagon dengan membagi masing-masing sudut pusat90 menjadi dua45. Untuk pentagon, dapat menggunakan protractor 72° sebagai konstruksi aproksimasi; konstruksi jangka/penggaris eksak lebih sulit. Tidak setiap n-gon dapat dikonstruksi eksak hanya dengan jangka/penggaris; pembuktian syaratnya memerlukan aljabar lanjut, bukan dari ketidaktelitian alat. 
+Untuk menyamakan chord P_iP_{i+1} dan chord berikutnya, kita tidak mengasumsikan lingkaran beraturan: kedua segitiga radius sama r dan sudut puncak θ sama. Letakkan satu segitiga di puncak dan sejajarkan sinar pertama; sinar kedua pada sisi ditentukan unik oleh θ, endpoint pada masing-masing sinar ditentukan oleh jarak r.
+
+Jadi bangun bersesuaian sama melalui rotasi, chord sama. Secara sintetik, refleksikan terhadap garis yang membagi sudut pusat di antara kedua chord: dua radius sejajar simetri terhadap ray OP_{i+1}; titik pada radius yang sama panjang dipertukarkan oleh refleksi garis (yang dibuktikan preserving distance pada pembahasan refleksi/6.2).
+
+Maka jarak ke P_{i+1} sama. Untuk n=3, sudut pusat minor antara P_i dan P_{i+2} justru 120, dan bisektor interior minor tidak melewati P_{i+1}; gunakan sinar lawan dari bisektor atau garis sumbu secara utuh. Hindari asumsi palsu bahwa 2θ selalu ≤180. Konstruksi menghasilkan poligon regular.
+
+Dengan jangka: untuk hexagon, ambil radius R sebagai bukaan jangka. Dari P₁ pada lingkaran, tanda P₂ pada perpotongan busur dari P₁ dengan lingkaran; segitiga O P₁ P₂ sama sisi, sudut pusat60. Ulang dalam arah yang sama dan selalu pilih intersection baru, kembali ke P₁ setelah enam langkah.
+
+Konstruksi square: dua diameter perpendicular, empat ujung memberi selisih90; octagon dengan membagi masing-masing sudut pusat90 menjadi dua45. Untuk pentagon, dapat menggunakan protractor 72° sebagai konstruksi aproksimasi; konstruksi jangka/penggaris eksak lebih sulit.
+
+Tidak setiap n-gon dapat dikonstruksi eksak hanya dengan jangka/penggaris; pembuktian syaratnya memerlukan aljabar lanjut, bukan dari ketidaktelitian alat.
      
-Bila protractor diizinkan, bagi 360 dengan n, radius sepanjang sudut yang berulang, sambungkan titik berurutan. Akurasi sudut berkurang bila pengukuran berantai; lebih baik baca sudut total iθ terhadap satu baseline setiap kali. Projek desain: regular 5-gon sebagai rangka, tarik satu pentagon kecil sepusat, hubungkan vertex luar dan tegaskan bidang segitiga antar radius. Bentuk bintang dekoratif boleh bersilangan, namun jangan menyebut seluruh outline bintang self-intersect sebagai poligon sederhana tanpa definisi baru. Coba alternatif n=6 atau n=8 dengan desain orisinal. 
+Bila protractor diizinkan, bagi 360 dengan n, radius sepanjang sudut yang berulang, sambungkan titik berurutan. Akurasi sudut berkurang bila pengukuran berantai; lebih baik baca sudut total iθ terhadap satu baseline setiap kali.
+
+Projek desain: regular 5-gon sebagai rangka, tarik satu pentagon kecil sepusat, hubungkan vertex luar dan tegaskan bidang segitiga antar radius. Bentuk bintang dekoratif boleh bersilangan, namun jangan menyebut seluruh outline bintang self-intersect sebagai poligon sederhana tanpa definisi baru. Coba alternatif n=6 atau n=8 dengan desain orisinal.
 
 ###### 6.2 Hexagon, apotema, dan perimeter tetap
 
-Regular hexagon tersusun dari enam segitiga sama sisi masing-masing sisi s=R. Luas $6(s^2\sqrt3/4)=3s^2\sqrt3/2$. Apotema a adalah tinggi segitiga kecil, sehingga $A=6(sa/2)=3sa$. Pada regular n-gon yang mempunyai pusat dengan tinggi ke setiap sisi a, dekomposisi serupa memberi $A=nsa/2=Pa/2$. Misal hexagon keliling36, s=6, luas $54\sqrt3$; bila a diberikan 5 dan sisi 4 (data mungkin tidak konsisten untuk hexagon reguler), secara formal 3sa=60 tetapi nilai a harus sesuai $a=s\sqrt3/2$ supaya bangun itu benar ada. 
+Regular hexagon tersusun dari enam segitiga sama sisi masing-masing sisi s=R. Luas $6(s^2\sqrt3/4)=3s^2\sqrt3/2$. Apotema a adalah tinggi segitiga kecil, sehingga $A=6(sa/2)=3sa$. Pada regular n-gon yang mempunyai pusat dengan tinggi ke setiap sisi a, dekomposisi serupa memberi $A=nsa/2=Pa/2$.
+
+Misal hexagon keliling36, s=6, luas $54\sqrt3$; bila a diberikan 5 dan sisi 4 (data mungkin tidak konsisten untuk hexagon reguler), secara formal 3sa=60 tetapi nilai a harus sesuai $a=s\sqrt3/2$ supaya bangun itu benar ada.
 
 Lembar rectangle W×L dengan empat persegi pojok dipotong sisi x, $0<x<\min(W,L)/2$. Di tiap pojok, dua sisi sepanjang x yang hilang digantikan dua sisi baru sepanjang x, sehingga keliling tetap $2(W+L)$. Area berkurang $4x^2$, jadi $WL-4x^2$. Hasilnya bukan poligon cembung lagi, tetapi tetap sederhana dalam interval tersebut. Bila x mencapai setengah sisi pendek, bagian penghubung bisa lenyap; formula perimeter perlu tinjau kasus degenerat.
 
@@ -44074,7 +44902,11 @@ Target 20/25 evaluasi, benar semua pemilihan busur, syarat chord/tangent, konvek
 
 ##### 1. Kesamaan objek vs kongruensi
 
-Dua segitiga dari kertas dapat berada di tempat dan orientasi berbeda, namun ketika dipindah atau dibalik menutupi satu sama lain tanpa peregangan. Kita menyebut kedua segitiga kongruen, bukan sama sebagai himpunan titik. Lambang $\triangle ABC\cong\triangle XYZ$ menyatakan urutan pasangan A↔X, B↔Y, C↔Z. Maka enam relasi: AB=XY,BC=YZ,CA=ZX; ∠A=∠X, ∠B=∠Y, ∠C=∠Z. Keliling dan luas pun sama. Jika urutan tertulis berbeda, periksa korespondensi sebelum mengambil kesimpulan. Persegi pada lokasi berbeda dapat kongruen tetapi bukan set titik yang sama. Dua segitiga bentuk sama skala berbeda sebangun, tidak kongruen (kecuali faktor skala panjang 1). 
+Dua segitiga dari kertas dapat berada di tempat dan orientasi berbeda, namun ketika dipindah atau dibalik menutupi satu sama lain tanpa peregangan. Kita menyebut kedua segitiga kongruen, bukan sama sebagai himpunan titik.
+
+Lambang $\triangle ABC\cong\triangle XYZ$ menyatakan urutan pasangan A↔X, B↔Y, C↔Z. Maka enam relasi: AB=XY,BC=YZ,CA=ZX; ∠A=∠X, ∠B=∠Y, ∠C=∠Z. Keliling dan luas pun sama. Jika urutan tertulis berbeda, periksa korespondensi sebelum mengambil kesimpulan.
+
+Persegi pada lokasi berbeda dapat kongruen tetapi bukan set titik yang sama. Dua segitiga bentuk sama skala berbeda sebangun, tidak kongruen (kecuali faktor skala panjang 1).
      
 | Istilah | Asal | Makna/status |
 |---|---|---|
@@ -44093,25 +44925,41 @@ Dua segitiga dari kertas dapat berada di tempat dan orientasi berbeda, namun ket
 
 ![Korespondensi segitiga dan bukan kongruensi](books/basic-math/geometry/assets/congruence-criteria.svg)
 
-Eksperimen: bangun segitiga dengan panjang 5,7,9 memakai jangka. Bentuk lain jika puncak di sisi seberang alas adalah refleksi; tidak muncul ukuran baru. Coba dua sisi panjang 5 dan 8 serta sudut 30°, tetapi jangan menentukan letak sudut. Dapat berbeda ukuran. Coba dua sudut 48°,62° tanpa panjang: ubah skala sesuka hati. Tambahkan sisi 4, tetapi tidak dinyatakan sisi berhadapan sudut mana: masih bisa membentuk bentuk yang sama dengan skala berbeda. Jika sisi 4 ditentukan di antara angle 48 dan 62, konstruksi terkunci. Ini observasi yang mengilhami tes berikut, bukan pembuktian formal postulat itu.
+Eksperimen: bangun segitiga dengan panjang 5,7,9 memakai jangka. Bentuk lain jika puncak di sisi seberang alas adalah refleksi; tidak muncul ukuran baru. Coba dua sisi panjang 5 dan 8 serta sudut 30°, tetapi jangan menentukan letak sudut.
+
+Dapat berbeda ukuran. Coba dua sudut 48°,62° tanpa panjang: ubah skala sesuka hati. Tambahkan sisi 4, tetapi tidak dinyatakan sisi berhadapan sudut mana: masih bisa membentuk bentuk yang sama dengan skala berbeda.
+
+Jika sisi 4 ditentukan di antara angle 48 dan 62, konstruksi terkunci. Ini observasi yang mengilhami tes berikut, bukan pembuktian formal postulat itu.
      
 **SSS.** Jika tiga pasang sisi bersesuaian sama panjang, dua segitiga kongruen. Jika ΔABC mempunyai AB=4, BC=6, CA=7 dan ΔXYZ mempunyai XY=6,YZ=7,ZX=4, maka pasangan A↔Z, B↔X,C↔Y; tulis ΔABC≅ΔZXY, bukan ΔXYZ tanpa memeriksa urutan. Syarat segitiga proper, ketiga sisi >0 dan memenuhi ketaksamaan ketat. Jika suatu tripel data mustahil, tidak ada segitiga untuk dikongruenkan.
      
-**SAS.** Jika dua sisi dan sudut di antara keduanya bersesuaian sama, kongruen. Contoh AB=PQ, AC=PR dan ∠A=∠P. Sudut ∠B bukan sudut yang mengapit AB dan AC; SSA tidak cukup secara umum. Counterexample konstruktif: letakkan titik A=(0,0), ray AB mendatar positif, ray AC membentuk 30° dengan AB dan AC=8. Dengan segitiga khusus yang akan dibuktikan pada §5, C=(4√3,4). Cari B=(x,0) dengan BC=5: $(x-4\sqrt3)^2+16=25$, sehingga $x=4\sqrt3\pm3$, dua positif berbeda. Kedua segitiga punya AC=8, BC=5 dan sudut A=30°, tetapi AB berbeda. Ini memperlihatkan dua sisi dan sudut nonapit tidak cukup; beberapa data SSA punya satu solusi (misal right hypotenuse-leg), beberapa nol, jangan mengganti SAS begitu saja.
+**SAS.** Jika dua sisi dan sudut di antara keduanya bersesuaian sama, kongruen. Contoh AB=PQ, AC=PR dan ∠A=∠P. Sudut ∠B bukan sudut yang mengapit AB dan AC; SSA tidak cukup secara umum. Counterexample konstruktif: letakkan titik A=(0,0), ray AB mendatar positif, ray AC membentuk 30° dengan AB dan AC=8.
+
+Dengan segitiga khusus yang akan dibuktikan pada §5, C=(4√3,4). Cari B=(x,0) dengan BC=5: $(x-4\sqrt3)^2+16=25$, sehingga $x=4\sqrt3\pm3$, dua positif berbeda. Kedua segitiga punya AC=8, BC=5 dan sudut A=30°, tetapi AB berbeda.
+
+Ini memperlihatkan dua sisi dan sudut nonapit tidak cukup; beberapa data SSA punya satu solusi (misal right hypotenuse-leg), beberapa nol, jangan mengganti SAS begitu saja.
      
 **ASA.** Dua sudut bersesuaian dan satu sisi bersesuaian sama. Jika sisi itu sisi apit, gunakan langsung. Jika bukan, sudut ketiga sama dari jumlah180, sehingga kita dapat memilih pasangan dua sudut yang mengapit sisi diketahui. Itulah AAS sebagai konsekuensi ASA. Contoh ∠A=42, ∠B=73 dan AC=9; sudut C=65 sehingga ∠A,∠C mengapit AC. 
      
-AAA hanya menetapkan sudut, bukan ukuran: segitiga sama sisi 3 dan 5 keduanya 60° tapi tidak kongruen. Sisi satu panjang yang tidak dipetakan juga tidak cukup: misal satu segitiga 30–60–90 memiliki sisi terpendek 6, yang lain hipotenusa 6. Angka sudut dan salah satu sisi sama, tetapi ukurannya berbeda. Dalam segitiga kanan, dua kaki sama memberi SAS (siku apit), satu kaki dan hypotenuse sama memberi kaki lainnya sama melalui Pythagoras lalu SSS, dan satu sisi bersesuaian serta satu sudut lancip bersesuaian memberi ASA karena sudut kanan sudah sama. Jika diketahui panjang sisi 2 dan3 tanpa menyebut hypotenuse, ada dua right triangles proper: keduanya kaki memberi hypotenuse√13, atau 3 hypotenuse dan2 kaki memberi kaki√5. Tidak boleh 2 hypotenuse karena lebih pendek dari3.
+AAA hanya menetapkan sudut, bukan ukuran: segitiga sama sisi 3 dan 5 keduanya 60° tapi tidak kongruen. Sisi satu panjang yang tidak dipetakan juga tidak cukup: misal satu segitiga 30–60–90 memiliki sisi terpendek 6, yang lain hipotenusa 6.
+
+Angka sudut dan salah satu sisi sama, tetapi ukurannya berbeda. Dalam segitiga kanan, dua kaki sama memberi SAS (siku apit), satu kaki dan hypotenuse sama memberi kaki lainnya sama melalui Pythagoras lalu SSS, dan satu sisi bersesuaian serta satu sudut lancip bersesuaian memberi ASA karena sudut kanan sudah sama.
+
+Jika diketahui panjang sisi 2 dan3 tanpa menyebut hypotenuse, ada dua right triangles proper: keduanya kaki memberi hypotenuse√13, atau 3 hypotenuse dan2 kaki memberi kaki√5. Tidak boleh 2 hypotenuse karena lebih pendek dari3.
 
 ##### 3. Menulis bukti
 
-Tentukan tujuan, pisahkan diberikan dari deduksi, beri pasangan vertex dengan urutan benar, pilih kriteria, baru turunkan sisi atau sudut lain. Sisi yang sama diberi alasan **sisi bersama**; kesamaan sudut vertikal diturunkan sebelumnya, bukan karena gambar tampak sama. Contoh ruas PR dan QS berpotongan di O dan saling membagi dua. PO=OR, QO=OS, ∠POQ=∠ROS (vertical), sehingga ΔPOQ≅ΔROS oleh SAS. Maka PQ=RS, serta sudut alternat pada diagonal PR dan PQ/RS sama. Ini nanti menjadi bukti paralel. 
+Tentukan tujuan, pisahkan diberikan dari deduksi, beri pasangan vertex dengan urutan benar, pilih kriteria, baru turunkan sisi atau sudut lain. Sisi yang sama diberi alasan **sisi bersama**; kesamaan sudut vertikal diturunkan sebelumnya, bukan karena gambar tampak sama.
+
+Contoh ruas PR dan QS berpotongan di O dan saling membagi dua. PO=OR, QO=OS, ∠POQ=∠ROS (vertical), sehingga ΔPOQ≅ΔROS oleh SAS. Maka PQ=RS, serta sudut alternat pada diagonal PR dan PQ/RS sama. Ini nanti menjadi bukti paralel.
      
 Angle bisector: M pada bisektor sudut AOB. Proyeksikan M ke OA dan OB di X,Y. Untuk M interior bukan vertex, masing-masing berada pada sisi ray (karena separuh sudut <90). ∠XOM=∠MOY, ∠OXM=∠OYM=90, OM bersama. ASA memberi ΔOXM≅ΔOYM, lalu MX=MY. M=O trivially jarak nol. Jika sinar asli membentuk sudut refleks, gunakan bisektor sudut interior yang dimaksud; jarak ke *garis* penyangga punya dua bisektor, internal dan external.
      
 Segitiga ABC dengan AB=BC, BN bisektor ∠ABC. AB=BC, BN bersama, ∠ABN=∠NBC; SAS memberi ΔABN≅ΔCBN. Jadi AN=NC, dan sudut ∠ANB=∠BNC suplementer sehingga keduanya90. Alternatif mulai tinggi BN: kedua segitiga kanan punya hypotenuse sama dan BN sama, lalu SSS, sehingga bisektor. 
      
-Segitiga PQR dengan ∠P=∠R: karena kedua sudut sama positif dan jumlah total180, masing-masing <90, kaki tinggi dari Q jatuh di interior PR. Dua segitiga kanan memiliki sudut di P dan R sama, tinggi QH bersama, ASA memberi ΔPHQ≅ΔRHQ, maka PQ=RQ. Ini converse yang ditunda. Jika ketiga sudut equal, dua penerapan converse menyamakan semua sisi, jadi sama sisi. Sekarang pembuktian sudut 60 pada dua radius langsung: triangle pusat dengan dua radius sama serta angle puncak60, angles lain60; oleh converse ketiga sisi sama.
+Segitiga PQR dengan ∠P=∠R: karena kedua sudut sama positif dan jumlah total180, masing-masing <90, kaki tinggi dari Q jatuh di interior PR. Dua segitiga kanan memiliki sudut di P dan R sama, tinggi QH bersama, ASA memberi ΔPHQ≅ΔRHQ, maka PQ=RQ.
+
+Ini converse yang ditunda. Jika ketiga sudut equal, dua penerapan converse menyamakan semua sisi, jadi sama sisi. Sekarang pembuktian sudut 60 pada dua radius langsung: triangle pusat dengan dua radius sama serta angle puncak60, angles lain60; oleh converse ketiga sisi sama.
      
 Segitiga sama kaki dengan tinggi dari puncak ke alas mempunyai dua right triangles kongruen (kaki sama dari midpoint dan tinggi bersama). Ini menegaskan sudut apex dibagi dua, base angle sama, dan median-perpendicular-bisector berimpit pada puncak. Pada segitiga sama sisi, berlaku di setiap vertex.
 
@@ -44124,29 +44972,59 @@ Segitiga sama kaki dengan tinggi dari puncak ke alas mempunyai dua right triangl
 
 ###### 3.2 Model area orbit diskret
 
-R8 hlm.186–188 mengadaptasi argumen geometri Newton melalui Richard Feynman, *The Character of Physical Law* (MIT Press). Kita gunakan model langkah berwaktu sama. S=(0,0) pusat, posisi awal P₀, berikutnya P₁. Jika bergerak dengan kecepatan tetap, prediksi P₂*=P₁+(P₁−P₀). P₀,P₁,P₂* segaris dan P₀P₁=P₁P₂*. Segitiga SP₀P₁ dan SP₁P₂* memiliki alas bersama SP₁; tinggi masing-masing sama karena proyeksi P₀,P₂* ke penyangga SP₁ membentuk dua segitiga kanan dengan hipotenusa sama (P₁P₀=P₁P₂*) dan sudut sesuai (vertical atau suplementer, sudut lancip sama); ASA, atau hasil area dari alas yang berada pada satu garis dan vertex S yang sama. Gaya sentral dalam pendekatan impuls pada P₁ mengubah posisi prediksi dengan perpindahan sejajar SP₁, sehingga P₂ pada garis melalui P₂* sejajar SP₁. Tinggi terhadap SP₁ tidak berubah oleh perpindahan sejajar; luas triangle SP₁P₂ sama dengan SP₁P₂*. Jadi dua luas langkah sama. Contoh P₀=(0,2),P₁=(3,2), P₂*=(6,2); area pertama=3, kedua prediksi=3. Jika P₂=P₂*−P₁=(3,0), area kedua juga3. Efek lintasan lengkung kontinu dan limit langkah kecil belum dibuktikan. Tidak menyatakan orbit fisik hanya segitiga, dan gaya bukan selalu menentukan arah gerak. Ide ini memperlihatkan fungsi kongruensi/area dalam model, bukan eksperimen baru.
+R8 hlm.186–188 mengadaptasi argumen geometri Newton melalui Richard Feynman, *The Character of Physical Law* (MIT Press). Kita gunakan model langkah berwaktu sama. S=(0,0) pusat, posisi awal P₀, berikutnya P₁. Jika bergerak dengan kecepatan tetap, prediksi P₂*=P₁+(P₁−P₀). P₀,P₁,P₂* segaris dan P₀P₁=P₁P₂*.
+
+Segitiga SP₀P₁ dan SP₁P₂* memiliki alas bersama SP₁; tinggi masing-masing sama karena proyeksi P₀,P₂* ke penyangga SP₁ membentuk dua segitiga kanan dengan hipotenusa sama (P₁P₀=P₁P₂*) dan sudut sesuai (vertical atau suplementer, sudut lancip sama); ASA, atau hasil area dari alas yang berada pada satu garis dan vertex S yang sama.
+
+Gaya sentral dalam pendekatan impuls pada P₁ mengubah posisi prediksi dengan perpindahan sejajar SP₁, sehingga P₂ pada garis melalui P₂* sejajar SP₁. Tinggi terhadap SP₁ tidak berubah oleh perpindahan sejajar; luas triangle SP₁P₂ sama dengan SP₁P₂*.
+
+Jadi dua luas langkah sama. Contoh P₀=(0,2),P₁=(3,2), P₂*=(6,2); area pertama=3, kedua prediksi=3. Jika P₂=P₂*−P₁=(3,0), area kedua juga3. Efek lintasan lengkung kontinu dan limit langkah kecil belum dibuktikan.
+
+Tidak menyatakan orbit fisik hanya segitiga, dan gaya bukan selalu menentukan arah gerak. Ide ini memperlihatkan fungsi kongruensi/area dalam model, bukan eksperimen baru.
 
 ##### 4. Aplikasi parallelogram, rhombus dan incircle
 
 ![Diagonal membagi dua dan garis bisektor](books/basic-math/geometry/assets/congruent-applications.svg)
 
-ABCD parallelogram sederhana. Tarik AC. Karena AB∥DC dan AD∥BC, sudut alternat pada AC berpasangan sama, AC bersama, ASA memberi ΔABC≅ΔCDA. Maka AB=CD dan BC=DA. Luas keduanya masing-masing bh/2 dengan alas AB,CD dan tinggi h yang sama (PD), sehingga area parallelogram bh. Ini bukti R8 7-1 dan 7-2. Bukti kedua via potong-pindah: andaikan AB horizontal, DC digeser mendatar p dari AB, dengan 0≤p≤AB. Turunkan tinggi dari D dan C ke garis AB di M,N. Kedua segitiga ADM dan BCN kanan, kaki DM=CN=h, AM=BN=p, RT sama luas. Daerah MBCD ditambah ADM (parallelogram) sama luas dengan daerah MBCD ditambah BCN (rectangle M–N–C–D). Bila p<0, cerminkan; jika p>b, dekomposisi sederhana ini perlu potongan lebih panjang, tetapi bukti dua segitiga melalui diagonal selalu berlaku. 
+ABCD parallelogram sederhana. Tarik AC. Karena AB∥DC dan AD∥BC, sudut alternat pada AC berpasangan sama, AC bersama, ASA memberi ΔABC≅ΔCDA. Maka AB=CD dan BC=DA. Luas keduanya masing-masing bh/2 dengan alas AB,CD dan tinggi h yang sama (PD), sehingga area parallelogram bh.
+
+Ini bukti R8 7-1 dan 7-2. Bukti kedua via potong-pindah: andaikan AB horizontal, DC digeser mendatar p dari AB, dengan 0≤p≤AB. Turunkan tinggi dari D dan C ke garis AB di M,N. Kedua segitiga ADM dan BCN kanan, kaki DM=CN=h, AM=BN=p, RT sama luas.
+
+Daerah MBCD ditambah ADM (parallelogram) sama luas dengan daerah MBCD ditambah BCN (rectangle M–N–C–D). Bila p<0, cerminkan; jika p>b, dekomposisi sederhana ini perlu potongan lebih panjang, tetapi bukti dua segitiga melalui diagonal selalu berlaku.
      
 **Diagonal membagi dua (langsung):** jika O perpotongan AC dan BD, AB=CD dan sudut alternat ∠BAO=∠DCO, ∠ABO=∠CDO. ASA memberi ΔAOB≅ΔCOD; AO=CO, BO=DO. **Converse:** jika diagonal saling membagi dua maka ΔAOB≅ΔCOD via SAS, sudut alternat sama sehingga AB∥CD. Ulangi ΔAOD≅ΔCOB untuk AD∥CB. 
      
-**Converse sisi lawan sama:** quadrilateral sederhana dengan AB=CD, AD=BC. Pilih diagonal AC, SSS memberi ΔABC≅ΔCDA; sudut alternat sesuai memberikan dua pasang sisi sejajar jika vertex B,D pada sisi berbeda garis AC. Jika bangun sederhana tetapi cekung, data dua pasangan sisi lawan sama dan diagonal AC dapat memastikan B,D berbeda sisi: bila pada sisi sama, gunakan diagonal BD atau koordinat perpotongan dua circles dan urutan; untuk kasus cembung seperti R8 Bab 6, B,D memang di sisi berbeda. Di sini tetapkan syarat cembung sebagaimana konvensi R8. **Converse satu pasangan sisi:** AB=CD dan AB∥CD; diagonal AC, sudut apit alternat sama dan AC bersama, SAS memberi ΔABC≅ΔCDA. Maka pasangan sisi lain parallel dari alternat. 
+**Converse sisi lawan sama:** quadrilateral sederhana dengan AB=CD, AD=BC. Pilih diagonal AC, SSS memberi ΔABC≅ΔCDA; sudut alternat sesuai memberikan dua pasang sisi sejajar jika vertex B,D pada sisi berbeda garis AC.
+
+Jika bangun sederhana tetapi cekung, data dua pasangan sisi lawan sama dan diagonal AC dapat memastikan B,D berbeda sisi: bila pada sisi sama, gunakan diagonal BD atau koordinat perpotongan dua circles dan urutan; untuk kasus cembung seperti R8 Bab 6, B,D memang di sisi berbeda. Di sini tetapkan syarat cembung sebagaimana konvensi R8.
+
+**Converse satu pasangan sisi:** AB=CD dan AB∥CD; diagonal AC, sudut apit alternat sama dan AC bersama, SAS memberi ΔABC≅ΔCDA. Maka pasangan sisi lain parallel dari alternat.
      
-Belah ketupat: sisi semua sama, diagonal AC membagi dua triangles ABC dan ADC kongruen SSS, sehingga ∠BAC=∠CAD dan ∠BCA=∠ACD. Hal serupa diagonal BD, jadi keduanya membagi sudut di endpoint. Tegak lurus dan saling membagi dua sudah diperoleh dari mediatriks. Converse: bila parallelogram diagonal AC membagi angle A (dan lawannya), ∠BAC=∠CAD. Dari AD∥BC, ∠CAD=∠BCA. Maka ∠BAC=∠BCA, converse isosceles memberi BC=BA atau sisi tetangga sama. Sisi berhadapan juga sama, semua empat sisi sama, rhombus.
+Belah ketupat: sisi semua sama, diagonal AC membagi dua triangles ABC dan ADC kongruen SSS, sehingga ∠BAC=∠CAD dan ∠BCA=∠ACD. Hal serupa diagonal BD, jadi keduanya membagi sudut di endpoint. Tegak lurus dan saling membagi dua sudah diperoleh dari mediatriks.
+
+Converse: bila parallelogram diagonal AC membagi angle A (dan lawannya), ∠BAC=∠CAD. Dari AD∥BC, ∠CAD=∠BCA. Maka ∠BAC=∠BCA, converse isosceles memberi BC=BA atau sisi tetangga sama. Sisi berhadapan juga sama, semua empat sisi sama, rhombus.
      
 Model empat vertex X,Y,Z,W dua diagonal XZ,YW berpotongan dimana bisektor sudut di X dan Z terletak sepanjang XZ. ∠YXZ=∠ZXW, ∠YZX=∠XZW, XZ bersama. ASA memberi ΔXYZ≅ΔXWZ, sehingga XY=XW dan ZY=ZW. Maka X,Z berada pada mediatriks YW; jadi titik potong O adalah midpoint YW. Ini contoh dua tahap kongruensi + mediatriks (atau SAS pada XOY, XOW). 
      
-Contoh perpanjangan parallelogram: E,C,B,F tersusun membentuk parallelogram (E–C–B–F urut). D,C,B segaris dalam urutan D–C–B; E,F,A segaris dalam urutan E–F–A. D dan A dibentuk sedemikian rupa sehingga ∠EDC=∠FAB. Karena EF∥CB, EC∥FB, ray CD berlawanan CB dan ray FA berlawanan FE, sudut ECD=∠BFA (kedua sudut ditentukan sisi sejajar dengan ray yang sesuai). EC=BF (sisi berhadapan). Sudut D=A diberikan; dua sudut dan sisi bersesuaian ASA memberi ΔEDC≅ΔBAF dengan E↔B,C↔F,D↔A. Ini menjaga korespondensi, bukan menebak tulisan urutan. 
+Contoh perpanjangan parallelogram: E,C,B,F tersusun membentuk parallelogram (E–C–B–F urut). D,C,B segaris dalam urutan D–C–B; E,F,A segaris dalam urutan E–F–A. D dan A dibentuk sedemikian rupa sehingga ∠EDC=∠FAB.
+
+Karena EF∥CB, EC∥FB, ray CD berlawanan CB dan ray FA berlawanan FE, sudut ECD=∠BFA (kedua sudut ditentukan sisi sejajar dengan ray yang sesuai). EC=BF (sisi berhadapan). Sudut D=A diberikan; dua sudut dan sisi bersesuaian ASA memberi ΔEDC≅ΔBAF dengan E↔B,C↔F,D↔A. Ini menjaga korespondensi, bukan menebak tulisan urutan.
 
 ###### 4.1 Bisektor dan lingkar dalam
 
-Jika I interior angle PQR, Q vertex, jarak perpendicular ke penyangga PQ dan QR sama, buktikan QI membagi angle. Kaki proyeksi X,Y dapat berada pada perpanjangan jika sudut Q tumpul. Jika I≠Q dan kedua kaki bukan Q, right triangles QIX dan QIY memiliki hypotenuse QI sama dan satu kaki IX=IY; kongruen (HL melalui Pythagoras), sehingga sudut lancip antara QI dan masing-masing penyangga sama. Jika satu kaki pada perpanjangan negatif ray, sudut interior terhadap salah satu ray ialah supplement sudut lancip itu, sehingga jumlah dua sudut =180, bertentangan angle PQR<180. Jadi keduanya di ray masing-masing dan dua sudut internal sama. Jika proyeksi tepat Q pada satu sisi, IX=QI, kesamaan memaksa proyeksi lain juga Q sehingga kedua ray perpendicular QI; mereka akan sama atau lawan, bukan angle proper. Jadi kasus itu tidak muncul untuk I interior. Arah langsung sudah dibuktikan §3. 
+Jika I interior angle PQR, Q vertex, jarak perpendicular ke penyangga PQ dan QR sama, buktikan QI membagi angle. Kaki proyeksi X,Y dapat berada pada perpanjangan jika sudut Q tumpul. Jika I≠Q dan kedua kaki bukan Q, right triangles QIX dan QIY memiliki hypotenuse QI sama dan satu kaki IX=IY; kongruen (HL melalui Pythagoras), sehingga sudut lancip antara QI dan masing-masing penyangga sama.
+
+Jika satu kaki pada perpanjangan negatif ray, sudut interior terhadap salah satu ray ialah supplement sudut lancip itu, sehingga jumlah dua sudut =180, bertentangan angle PQR<180. Jadi keduanya di ray masing-masing dan dua sudut internal sama.
+
+Jika proyeksi tepat Q pada satu sisi, IX=QI, kesamaan memaksa proyeksi lain juga Q sehingga kedua ray perpendicular QI; mereka akan sama atau lawan, bukan angle proper. Jadi kasus itu tidak muncul untuk I interior. Arah langsung sudah dibuktikan §3.
      
-Pada segitiga ABC, dua bisektor internal berpotongan di I dalam interior: ray bisektor dari A memotong BC di titik interior M (karena ray terletak di antara AB,AC, dan daerah convex). Bisektor B dari B menuju sisi lawannya memotong AM karena kedua ujung berada pada sisi berbeda penyangga AM (B dan C berbeda sisi; endpoint di AC sisi C). Titik potong berada di kedua ruas bisektor. I sama jarak ke AB dan AC, serta ke AB dan BC. Maka jarak AC=BC; converse pada angle C membuat I di bisektor ketiga. Jarak ke semua sisi positif karena I interior, sebut r. Lingkaran pusat I radius r tangent pada penyangga tiap sisi, kaki tangent sebenarnya pada ruas sisi: proyeksi ke AB berada pada ray dari A menuju B (I di bisektor A) dan dari B menuju A (bisektor B), jadi di antara A,B; demikian lainnya. Cakram berada di segitiga karena tersimpan dalam tiga half-plane yang membatasinya. Jika lingkar lain di dalam segitiga tangent pada semua sisi, pusatnya interior dan sama jarak tiga sisi, jadi pada semua bisektor internal, pusat I unik dan radius ditentukan. Excircle berada di luar, tidak masuk definisi incircle. 
+Pada segitiga ABC, dua bisektor internal berpotongan di I dalam interior: ray bisektor dari A memotong BC di titik interior M (karena ray terletak di antara AB,AC, dan daerah convex). Bisektor B dari B menuju sisi lawannya memotong AM karena kedua ujung berada pada sisi berbeda penyangga AM (B dan C berbeda sisi; endpoint di AC sisi C).
+
+Titik potong berada di kedua ruas bisektor. I sama jarak ke AB dan AC, serta ke AB dan BC. Maka jarak AC=BC; converse pada angle C membuat I di bisektor ketiga. Jarak ke semua sisi positif karena I interior, sebut r.
+
+Lingkaran pusat I radius r tangent pada penyangga tiap sisi, kaki tangent sebenarnya pada ruas sisi: proyeksi ke AB berada pada ray dari A menuju B (I di bisektor A) dan dari B menuju A (bisektor B), jadi di antara A,B; demikian lainnya.
+
+Cakram berada di segitiga karena tersimpan dalam tiga half-plane yang membatasinya. Jika lingkar lain di dalam segitiga tangent pada semua sisi, pusatnya interior dan sama jarak tiga sisi, jadi pada semua bisektor internal, pusat I unik dan radius ditentukan. Excircle berada di luar, tidak masuk definisi incircle.
      
 **Segitiga medial:** pada sama sisi ABC, D,E,F midpoint BC,CA,AB. Segitiga AEF, BFD dan CDE memiliki dua kaki s/2 dan angle apit60, SAS memberi kongruen. Masing-masing segitiga juga sama sisi (isosceles dengan apex60), jadi setiap sisi DE,EF,FD=s/2; medial regular. 
      
@@ -44160,15 +45038,27 @@ Pada segitiga ABC, dua bisektor internal berpotongan di I dalam interior: ray bi
 Jika salah satu sudut lancip 45°, sudut lain 45°. Converse isosceles memberi kaki sama. Misal a panjang kaki, h²=2a², h=a√2. Rasio pendek:panjang:hipotenusa $1:1:\sqrt2$. Jika hypotenuse 10, kaki masing-masing $10/\sqrt2=5\sqrt2$. Keliling $10+10\sqrt2$, luas $(5\sqrt2)^2/2=25$. Sebaliknya segitiga kanan dengan kaki sama selalu 45–45.
 
 ###### 5.2 30–60–90
-Ambil ABC kanan di B, ∠A=30°, ∠C=60°. Perpanjang CB melalui B ke C' dengan BC'=BC. AB bersama, sudut apit siku, SAS memberi ΔABC≅ΔABC'. Maka ∠C'=60 dan ∠C'AB=30; ∠CAC'=60, sehingga triangle ACC' sama sisi (converse). Jadi CC'=2BC=AC, BC=a, AC=2a, AB=$\sqrt{4a^2-a^2}=a\sqrt3$. Urutan berdasarkan lawan sudut: sisi di hadapan 30 adalah a (terpendek), di hadapan 60 adalah a√3, di hadapan 90 adalah 2a. Rasio $1:\sqrt3:2$ bila urut panjang. Sumber juga menulis $1:2:\sqrt3$ dengan urutan kaki pendek–hypotenuse–kaki panjang; selalu sebut urutan. Jika kaki panjang 12, a=12/√3=4√3, hypotenuse 8√3. Keliling $a(3+\sqrt3)$, luas $a^2\sqrt3/2$. 
+Ambil ABC kanan di B, ∠A=30°, ∠C=60°. Perpanjang CB melalui B ke C' dengan BC'=BC. AB bersama, sudut apit siku, SAS memberi ΔABC≅ΔABC'. Maka ∠C'=60 dan ∠C'AB=30; ∠CAC'=60, sehingga triangle ACC' sama sisi (converse).
+
+Jadi CC'=2BC=AC, BC=a, AC=2a, AB=$\sqrt{4a^2-a^2}=a\sqrt3$. Urutan berdasarkan lawan sudut: sisi di hadapan 30 adalah a (terpendek), di hadapan 60 adalah a√3, di hadapan 90 adalah 2a. Rasio $1:\sqrt3:2$ bila urut panjang.
+
+Sumber juga menulis $1:2:\sqrt3$ dengan urutan kaki pendek–hypotenuse–kaki panjang; selalu sebut urutan. Jika kaki panjang 12, a=12/√3=4√3, hypotenuse 8√3. Keliling $a(3+\sqrt3)$, luas $a^2\sqrt3/2$.
      
 Sudut pusat120° pada lingkaran radius10, segitiga radius 10-10 dengan alas chord, base angles30°. Setelah tinggi dari pusat, hypotenuse10, kaki pendek tinggi5 (di hadapan 30°), separuh chord5√3, chord10√3, luas25√3. 
      
 Model: tali layang lurus panjang 40 m, sudut terhadap tanah datar60°, tinggi relatif pangkal $20\sqrt3$ m dan jarak mendatar20 m. Jika sudut30°, tinggi20 dan mendatar20√3. Atap bersudut60° terhadap lantai, ingin dinding vertikal tinggi h=2.4 m: jarak mendatar dari tepi $h/\sqrt3=0.8\sqrt3$; jika lebar6 m, ruang tengah $6-1.6\sqrt3$. Syarat ruang positif dan kerangka atap ideal.
      
-Trapesium 1: basis atas b=8, dari sisi kiri turun membentuk 60 terhadap horizontal dengan panjang miring6; tinggi $3\sqrt3$, offset horizontal3. Sisi kanan membentuk 45°, tinggi yang sama (PD), offset $3\sqrt3$. Asumsi kaki melebar ke bawah; basis bawah $11+3\sqrt3$, luas $\frac12(19+3\sqrt3)3\sqrt3=(57\sqrt3+27)/2$. Jika kaki miring inward, offset dikurangi. Trapesium 2: alas bawah8, dua sudut atas45, kaki miring kanan 4√2; tinggi4, offset horizontal masing-masing4, alas atas16, luas48. Triangle gabungan: J=(0,0),Y=(14,0), B=(7,7); BO sejajar (−1,−1) dan BY=(7,−7). Garis kemiringan 1 dan −1 berpotongan perpendicular (terbukti dari segitiga kaki sama di arah berlawanan, atau dot product nanti). Ambil O=(3,3) pada JB, tinggi ke alas JY=3 dan area JOY=21. Jangan memasukkan panjang diagonal sebagai tinggi.
+Trapesium 1: basis atas b=8, dari sisi kiri turun membentuk 60 terhadap horizontal dengan panjang miring6; tinggi $3\sqrt3$, offset horizontal3. Sisi kanan membentuk 45°, tinggi yang sama (PD), offset $3\sqrt3$.
+
+Asumsi kaki melebar ke bawah; basis bawah $11+3\sqrt3$, luas $\frac12(19+3\sqrt3)3\sqrt3=(57\sqrt3+27)/2$. Jika kaki miring inward, offset dikurangi. Trapesium 2: alas bawah8, dua sudut atas45, kaki miring kanan 4√2; tinggi4, offset horizontal masing-masing4, alas atas16, luas48.
+
+Triangle gabungan: J=(0,0),Y=(14,0), B=(7,7); BO sejajar (−1,−1) dan BY=(7,−7). Garis kemiringan 1 dan −1 berpotongan perpendicular (terbukti dari segitiga kaki sama di arah berlawanan, atau dot product nanti).
+
+Ambil O=(3,3) pada JB, tinggi ke alas JY=3 dan area JOY=21. Jangan memasukkan panjang diagonal sebagai tinggi.
      
-Parallelogram dengan sisi alas s=9, tinggi h=5√3, maka luas45√3; jika sisi miring 10 dan membentuk 60°, tinggi diketahui dari pola 30–60–90. Untuk bentuk dengan ekstensi, gunakan garis perpendicular dan hitung offset, lalu basis dari sisi berhadapan sama. Jika segitiga ABC sama sisi dan ABD kanan di A, C pada BD dan AC ray 30° dari AD, maka ∠ACD=180−60=120. AB vertikal, AD mendatar, C di BD. ∠BAC=60, jadi ∠CAD=30; ∠ABD=60 karena C pada BD; ∠ADB=30. ΔACD memiliki sudut A=30 dan D=30, jadi AC=CD; AB=BC=AC sehingga BC=CD. Sudut 120 di C benar. Ini menggabungkan converse isosceles dan special triangles.
+Parallelogram dengan sisi alas s=9, tinggi h=5√3, maka luas45√3; jika sisi miring 10 dan membentuk 60°, tinggi diketahui dari pola 30–60–90. Untuk bentuk dengan ekstensi, gunakan garis perpendicular dan hitung offset, lalu basis dari sisi berhadapan sama.
+
+Jika segitiga ABC sama sisi dan ABD kanan di A, C pada BD dan AC ray 30° dari AD, maka ∠ACD=180−60=120. AB vertikal, AD mendatar, C di BD. ∠BAC=60, jadi ∠CAD=30; ∠ABD=60 karena C pada BD; ∠ADB=30. ΔACD memiliki sudut A=30 dan D=30, jadi AC=CD; AB=BC=AC sehingga BC=CD. Sudut 120 di C benar. Ini menggabungkan converse isosceles dan special triangles.
      
 Kartu ingatan: 45–45 memiliki dua kaki sama dan hypotenuse √2 kali; 30–60 memiliki hypotenuse dua kali kaki pendek dan kaki panjang √3 kali. Uji dengan rekonstruksi, jangan hanya menyebut rasio.
 
@@ -44769,7 +45659,9 @@ yang merupakan perpindahan tetap. Jika $P=O$, definisikan citranya langsung seba
 
 ![Dilatasi pada pusat berbeda, dan skala bertanda](books/basic-math/geometry/assets/dilation-centers.svg)
 
-R1 Bab 9 §1 memperluas perkalian koordinat untuk semua c real. Untuk c=0, semua titik menjadi titik asal (atau pusat O bila rumus pusat umum); bangun kolaps dan bukan dilatasi positif/invertibel. Jika c<0, tulis c=−r dengan r>0; $cP=-(rP)$ adalah dilatasi r kemudian refleksi titik melalui titik asal, yaitu $P\mapsto-P$. Refleksi ini rotasi 180° pada bidang, bukan refleksi terhadap sumbu x. Jika P=(−2,5), c=−3, citra (6,−15), berada pada sinar lawan dan jarak titik asal tiga kali. Dalam ruang 3D, $-P=(-x,-y,-z)$ adalah simetri pusat, bukan rotasi bidang tertentu. 
+R1 Bab 9 §1 memperluas perkalian koordinat untuk semua c real. Untuk c=0, semua titik menjadi titik asal (atau pusat O bila rumus pusat umum); bangun kolaps dan bukan dilatasi positif/invertibel. Jika c<0, tulis c=−r dengan r>0; $cP=-(rP)$ adalah dilatasi r kemudian refleksi titik melalui titik asal, yaitu $P\mapsto-P$.
+
+Refleksi ini rotasi 180° pada bidang, bukan refleksi terhadap sumbu x. Jika P=(−2,5), c=−3, citra (6,−15), berada pada sinar lawan dan jarak titik asal tiga kali. Dalam ruang 3D, $-P=(-x,-y,-z)$ adalah simetri pusat, bukan rotasi bidang tertentu.
 
 Penting: jika $bP=cP$ dan $P\ne O$, salah satu komponen P bukan nol; dari $bp_i=cp_i$ bagi pada komponen itu mendapatkan b=c. Bila P=O semua hasil 0, tidak bisa menyimpulkan b=c. Ini versi pembatalan skalar pada titik. Dalam 3D, aturan perkalian tiap komponen sama; untuk $(2,-3,4)$, faktor −1/2 menghasilkan $(-1,3/2,-2)$.
 
@@ -44833,9 +45725,17 @@ Pendekatan ini dapat digunakan pada cakram, poligon sederhana, dan daerah halus 
 
 Cakram unit D₁ punya luas sebut π; dengan r>0, D_r=rD₁, jadi $A(D_r)=\pi r^2$. Definisi ini memberi hubungan skala tanpa mengasumsikan dulu bahwa π adalah rasio keliling/diameter; kesetaraannya dibuktikan dengan poligon pada §8.3 B. Nilai π≈3.14159, 22/7 pendekatan bukan eksak. 
      
-Untuk grid sisi c, diagonal sel δ=c√2. Jika sel menyentuh batas lingkaran radius r, setiap titik di sel berjarak paling banyak δ dari suatu titik batas, sehingga jaraknya ke pusat berada dalam $[\max(0,r-\delta),r+\delta]$ oleh ketaksamaan segitiga. Jadi sel-sel batas termuat dalam annulus. Bila δ<r, luas band $=\pi[(r+\delta)^2-(r-\delta)^2]=4\pi r\delta$. Dari rumus luas skala cakram, batas galat grid ≤4πrδ, menuju nol bila c→0. Ini menunjukkan estimasi “sekitar 2δ kali keliling” tanpa mengasumsikan dahulu identitas keliling=2πr. Untuk c≥r/√2, gunakan max(0,r−δ). Dalam contoh r=1,c=0.05, δ=√2/20, batas galat 4πδ≈0.889 (konservatif). Grid lebih halus memberi batas lebih kecil. 
+Untuk grid sisi c, diagonal sel δ=c√2. Jika sel menyentuh batas lingkaran radius r, setiap titik di sel berjarak paling banyak δ dari suatu titik batas, sehingga jaraknya ke pusat berada dalam $[\max(0,r-\delta),r+\delta]$ oleh ketaksamaan segitiga.
+
+Jadi sel-sel batas termuat dalam annulus. Bila δ<r, luas band $=\pi[(r+\delta)^2-(r-\delta)^2]=4\pi r\delta$. Dari rumus luas skala cakram, batas galat grid ≤4πrδ, menuju nol bila c→0. Ini menunjukkan estimasi “sekitar 2δ kali keliling” tanpa mengasumsikan dahulu identitas keliling=2πr.
+
+Untuk c≥r/√2, gunakan max(0,r−δ). Dalam contoh r=1,c=0.05, δ=√2/20, batas galat 4πδ≈0.889 (konservatif). Grid lebih halus memberi batas lebih kecil.
      
-Eksperimen estimasi π: gambar lingkar radius 10 sel grid, hitung seluruh sel yang sepenuhnya di cakram, lalu hitung yang menyentuh/interior untuk batas atas. Jika bawah count L, atas U, maka $L/100\le\pi\le U/100$. Tak perlu mengklaim setiap kotak dengan pusat di dalam sepenuhnya berada di dalam. Untuk peta danau skala 1 cm = 3 km, jika daerah pada kertas 5.2 cm² dari penghitungan grid, luas nyata model 46.8 km² (faktor luas 3²). Jika sisi kertas mewakili 3 km, jangan mengalikan 3 saja. Ketidakpastian approximasi juga dikali9. 
+Eksperimen estimasi π: gambar lingkar radius 10 sel grid, hitung seluruh sel yang sepenuhnya di cakram, lalu hitung yang menyentuh/interior untuk batas atas. Jika bawah count L, atas U, maka $L/100\le\pi\le U/100$.
+
+Tak perlu mengklaim setiap kotak dengan pusat di dalam sepenuhnya berada di dalam. Untuk peta danau skala 1 cm = 3 km, jika daerah pada kertas 5.2 cm² dari penghitungan grid, luas nyata model 46.8 km² (faktor luas 3²).
+
+Jika sisi kertas mewakili 3 km, jangan mengalikan 3 saja. Ketidakpastian approximasi juga dikali9.
      
 Penawaran tanah hipotetis: bidang 40×80 m harga 20 juta; versi disebut “setengah ukuran” 20×40 m harga 9 juta. Luas kecil seperempat (800 vs3200 m²), bukan separuh. Harga per meter persegi 11.250 vs6250 rupiah; klaim “kurang dari separuh harga” tidak cukup untuk menyimpulkan murah per unit luas. Ini soal aljabar model, bukan nasihat investasi.
 
@@ -44916,7 +45816,9 @@ Jadi x menurun ketat saat t naik nonnegatif; pada t negatif berlaku $f(-t)=f(t)$
 f(t)=-1+\frac{2}{1+t^{2}}\to -1,\quad g(t)=\frac{2/t}{1+1/t^{2}}\to0.
 ```
 
-Jika t→+∞, g mendekati nol dari positif; jika t→−∞, dari negatif. T memakai angka hipotetis ±1000, x=−999999/1000001 pada keduanya, y=±2000/1000001. Titik tidak pernah persis (−1,0) untuk t berhingga; ini pengecualian dari parametrisasi, bukan kekurangan teorema. Keluarga latihan p211 juga meminta lima triple baru yang bukan kelipatan contoh sebelumnya, dan empat evaluasi parameter rasional. Latihan di bawah memberikan beberapa triple dengan gcd kaki, hipotenusa=1 (primitif) yang berbeda dari contoh terdahulu: (9,40,41), (11,60,61), (13,84,85), (16,63,65), (33,56,65). Bukti verifikasi, FPB1, dan contoh parameter diberikan. 
+Jika t→+∞, g mendekati nol dari positif; jika t→−∞, dari negatif. T memakai angka hipotetis ±1000, x=−999999/1000001 pada keduanya, y=±2000/1000001. Titik tidak pernah persis (−1,0) untuk t berhingga; ini pengecualian dari parametrisasi, bukan kekurangan teorema.
+
+Keluarga latihan p211 juga meminta lima triple baru yang bukan kelipatan contoh sebelumnya, dan empat evaluasi parameter rasional. Latihan di bawah memberikan beberapa triple dengan gcd kaki, hipotenusa=1 (primitif) yang berbeda dari contoh terdahulu: (9,40,41), (11,60,61), (13,84,85), (16,63,65), (33,56,65). Bukti verifikasi, FPB1, dan contoh parameter diberikan.
 
 ##### 7. Latihan
 
@@ -45621,7 +46523,15 @@ A_n=\frac12P_nh_n.
 
 Jika n=4, $b_4=r\sqrt2, h_4=r/\sqrt2, P_4=4r\sqrt2, A_4=2r^{2}$. Jika n=6, b₆=r, h₆=r√3/2, luas $3r^{2}\sqrt3/2$, perimeter6r. Jika n=8, luas $2\sqrt2r^{2}$, b₈=$r\sqrt{2-\sqrt2}$ (derivasi nanti). 
      
-Saat n mengganda, b_n mengecil, dan $h_n=\sqrt{r^{2}-b_n^{2}/4}$ mendekati r. Untuk luas, cakram mengandung inscribed poligon dan termuat dalam circumscribed poligon beraturan garis singgung pada titik tengah busur tiap sisi. Bentuk garis singgung poligon dapat dipandang sebagai dilatasi inscribed poligon dengan faktor r/h_n (dengan orientasi yang sama, sisi garis digeser radial). Luas batas $A_n\le \pi r^{2}\le (r/h_n)^2A_n$. Ketika h_n→r, faktor→1 sehingga A_n→πr². Untuk panjang, definisi panjang kurva yang dapat diukur panjang atau luasnya sebagai supremum polygonal sums: poligon inscribed yang diperhalus menghasilkan panjang P_n meningkat oleh ketaksamaan segitiga. Circumference ditaksir dari atas oleh poligon garis singgung, dengan keliling $(r/h_n)P_n$. Kesimpulan batas atas panjang bergantung pada fakta convexity bahwa keliling cembung inscribed poligon tidak melebihi keliling cembung poligon circumscribed; pembuktian melalui proyeksi atau definisi panjang kurva akan diperdalam kelak. Di tahap ini gunakan asumsi limit geometris yang dijelaskan R8/R1: P_n→C. Kita dapat menghindari klaim semua urutan polygonal sembarang pasti konvergen; beraturan subdivisions pada lingkaran terkontrol. 
+Saat n mengganda, b_n mengecil, dan $h_n=\sqrt{r^{2}-b_n^{2}/4}$ mendekati r. Untuk luas, cakram mengandung inscribed poligon dan termuat dalam circumscribed poligon beraturan garis singgung pada titik tengah busur tiap sisi.
+
+Bentuk garis singgung poligon dapat dipandang sebagai dilatasi inscribed poligon dengan faktor r/h_n (dengan orientasi yang sama, sisi garis digeser radial). Luas batas $A_n\le \pi r^{2}\le (r/h_n)^2A_n$. Ketika h_n→r, faktor→1 sehingga A_n→πr².
+
+Untuk panjang, definisi panjang kurva yang dapat diukur panjang atau luasnya sebagai supremum polygonal sums: poligon inscribed yang diperhalus menghasilkan panjang P_n meningkat oleh ketaksamaan segitiga. Circumference ditaksir dari atas oleh poligon garis singgung, dengan keliling $(r/h_n)P_n$.
+
+Kesimpulan batas atas panjang bergantung pada fakta convexity bahwa keliling cembung inscribed poligon tidak melebihi keliling cembung poligon circumscribed; pembuktian melalui proyeksi atau definisi panjang kurva akan diperdalam kelak. Di tahap ini gunakan asumsi limit geometris yang dijelaskan R8/R1: P_n→C.
+
+Kita dapat menghindari klaim semua urutan polygonal sembarang pasti konvergen; beraturan subdivisions pada lingkaran terkontrol.
      
 Karena A_n=1/2 P_n h_n dan dua faktor mempunyai limit berhingga, aturan produk limit memberi $\pi r^{2}=\frac12 C r$. Bagi r>0:
 
@@ -45629,7 +46539,9 @@ Karena A_n=1/2 P_n h_n dan dua faktor mempunyai limit berhingga, aturan produk l
 C=2\pi r.
 ```
 
-Maka rasio C/d dengan diameter d=2r adalah π yang sama dengan luas cakram satuan. Untuk r=0, batas titik dan C=0 secara degenerat; tidak boleh membagi r=0. Ini bukti geometris bersandar pada convergence assumptions, bukan definisi epsilon-delta; kalkulus memberi landasan lebih formal. Bukti lain pada luas permukaan bola akan menggunakan pendekatan cincin. R1 §7.2 juga mengarahkan ke induksi dan penjumlahan (Bab 16) untuk fondasi perhitungan lebih lanjut; jangan mengklaim materi jumlah/induction sudah selesai.
+Maka rasio C/d dengan diameter d=2r adalah π yang sama dengan luas cakram satuan. Untuk r=0, batas titik dan C=0 secara degenerat; tidak boleh membagi r=0. Ini bukti geometris bersandar pada convergence assumptions, bukan definisi epsilon-delta; kalkulus memberi landasan lebih formal.
+
+Bukti lain pada luas permukaan bola akan menggunakan pendekatan cincin. R1 §7.2 juga mengarahkan ke induksi dan penjumlahan (Bab 16) untuk fondasi perhitungan lebih lanjut; jangan mengklaim materi jumlah/induction sudah selesai.
 
 **Ukuran arc** θ derajat pada radius r: $\ell=\theta C/360=\theta\pi r/180$. Sudut derajat berbeda dari panjang arc; dengan radius berbeda, sudut sama berarti panjang diskalakan. Jika $\ell$ diberikan, $\theta=180\ell/(\pi r)$; jika θ>0 dan $\ell$ diberikan, $r=180\ell/(\pi\theta)$. Jika θ=0 dan $\ell=0$, r tidak ditentukan. 
      
@@ -45643,21 +46555,29 @@ Contoh luas $50\pi$ cm² memberi r=√50 dan keliling10√2π cm. Keliling 18π 
 
 ###### 1.1 Eksperimen poligon dan pita
 
-Untuk r=3 cm, hitung θ=360/n untuk n=4,5,6,8,9 yaitu 90,72,60,45,40. Buat poligon memakai protractor dan ruler, ukur b,h (radius harus sama), hitung A_n dan P_n. Bandingkan model luas 9π≈28.274, keliling6π≈18.850. Untuk n=4, A=18,P=12√2≈16.971; n=6, A=13.5√3≈23.383,P=18. Untuk n=8, A=18√2≈25.456,P=24√(2−√2)≈18.369. Nilai n=5,9 dapat diukur atau dihitung trig kelak; secara opsional kalkulator trig degree memberi formulasi $b_n=2r\sin(180/n), h_n=r\cos(180/n)$ (preview sin/cos; tidak perlu menganggap teori trig sudah selesai). 
+Untuk r=3 cm, hitung θ=360/n untuk n=4,5,6,8,9 yaitu 90,72,60,45,40. Buat poligon memakai protractor dan ruler, ukur b,h (radius harus sama), hitung A_n dan P_n. Bandingkan model luas 9π≈28.274, keliling6π≈18.850.
+
+Untuk n=4, A=18,P=12√2≈16.971; n=6, A=13.5√3≈23.383,P=18. Untuk n=8, A=18√2≈25.456,P=24√(2−√2)≈18.369. Nilai n=5,9 dapat diukur atau dihitung trig kelak; secara opsional kalkulator trig degree memberi formulasi $b_n=2r\sin(180/n), h_n=r\cos(180/n)$ (preview sin/cos; tidak perlu menganggap teori trig sudah selesai).
      
 Ambil dua benda bundar, ukur diameter dan keliling dengan pita tidak melar. Rasio mendekati 3.14, mungkin error karena ujung benda, ketebalan pita atau skala alat. Contoh pengukuran hipotetis C=31.5 cm dan diameter10 cm memberi 3.15, cukup baik satu desimal. Ini bukan bukti nilai π universal; bukti skala dan limit di atas memberikan dasar.
 
 ##### 2. Aplikasi keliling dan diameter
 
-**Silinder dan half-silinder.** Buka permukaan lateral silinder radius r, tinggi h menjadi persegi panjang lebar2πr dan tinggi h; luas lateral $2\pi rh$. Jika kedua tutup ada, tambahkan $2\pi r^{2}$; satu tutup tambah satu. Half-silinder adalah setengah permukaan lateral, luas πrh; kalau bahan juga menutup bidang diameter dan endcaps, tambahkan 2rh dan πr², sesuai objek. Contoh silinder r=4,h=7 lateral56π, dua tutup88π. Roof pondok berbentuk half-silinder radius3, panjang10, di atas dinding tinggi4 dengan width6: curved roof30π; dua gable semicircle bersama9π; dua dinding panjang2(10)(4)=80 dan dua ujung2(6)(4)=48; total tanpa lantai128+39π. Jika "roof" termasuk kedua ujung bulat, definisikan pembagian luas sebelum menghitung.
+**Silinder dan half-silinder.** Buka permukaan lateral silinder radius r, tinggi h menjadi persegi panjang lebar2πr dan tinggi h; luas lateral $2\pi rh$. Jika kedua tutup ada, tambahkan $2\pi r^{2}$; satu tutup tambah satu.
+
+Half-silinder adalah setengah permukaan lateral, luas πrh; kalau bahan juga menutup bidang diameter dan endcaps, tambahkan 2rh dan πr², sesuai objek. Contoh silinder r=4,h=7 lateral56π, dua tutup88π. Roof pondok berbentuk half-silinder radius3, panjang10, di atas dinding tinggi4 dengan width6: curved roof30π; dua gable semicircle bersama9π; dua dinding panjang2(10)(4)=80 dan dua ujung2(6)(4)=48; total tanpa lantai128+39π. Jika "roof" termasuk kedua ujung bulat, definisikan pembagian luas sebelum menghitung.
      
-**Pita kaleng.** Empat cakram sama radius r disusun 2×2 rapat. Pusat membentuk persegi sisi2r. Pita ketat di sekelilingnya terdiri dari empat tangents lurus total8r dan empat arc quarter dengan total satu putaran2πr; panjang $8r+2\pi r$. Untuk enam cakram 3×2 rapat, centers persegi panjang sisi4r dan2r, segmen lurus total12r, curve 2πr, total12r+2πr. Jika r=4 cm, 48+8π cm. Box persegi yang memuat empat cakram r rapat memiliki sisi4r, area16r²; wasted luas $16r^{2}-4\pi r^{2}$. Untuk jari-jari3, waste144−36π. Pita tidak melar dan ketebalan cakram diabaikan. 
+**Pita kaleng.** Empat cakram sama radius r disusun 2×2 rapat. Pusat membentuk persegi sisi2r. Pita ketat di sekelilingnya terdiri dari empat tangents lurus total8r dan empat arc quarter dengan total satu putaran2πr; panjang $8r+2\pi r$.
+
+Untuk enam cakram 3×2 rapat, centers persegi panjang sisi4r dan2r, segmen lurus total12r, curve 2πr, total12r+2πr. Jika r=4 cm, 48+8π cm. Box persegi yang memuat empat cakram r rapat memiliki sisi4r, area16r²; wasted luas $16r^{2}-4\pi r^{2}$. Untuk jari-jari3, waste144−36π. Pita tidak melar dan ketebalan cakram diabaikan.
      
 **Roda tanpa slip.** Dalam satu putaran roda radius r, jarak melalui ground adalah C. Jika kecepatan v panjang/jam, jumlah putaran per jam N=v/C, asalkan unit sama dan tidak slip. Contoh sepeda 18 km/jam radius0.3 m: N=$18000/(0.6\pi)=30000/\pi$ putaran/jam. Jika wheel diameter0.5 m dan 240 rpm, speed120π m/menit. Kecepatan angular dalam rad/s dan energi roll dipelajari terpisah. 
      
 **Belt mengelilingi permukaan bola ideal.** Great lingkaran radius r. Tambah pita panjang Δ m, atur kembali konsentris dengan radius r+h, maka $2\pi(r+h)-2\pi r=\Delta$, sehingga $h=\Delta/(2\pi)$. Tambah1 m memberi selisih≈0.159 m (15.9 cm), tak tergantung radius awal. Jika belt tidak konsentris atau tidak ditahan, bentuknya tidak mesti circular; ketinggian selisih tidak seragam.
      
-**Torus (preview).** Penampang cakram radius b bergerak satu putaran dengan pusat lintasan radius a>b>0. Secara heuristik menggunakan pusat penampang, volume $2\pi a\cdot \pi b^{2}=2\pi^{2}ab^{2}$ dan luas permukaan $2\pi a\cdot2\pi b=4\pi^{2}ab$. Ini teorema Pappus jika kondisi sesuai; derivasi integral belum diberikan, bukan sekadar mengalikan dua panjang sebagai bukti. R8 meminta dugaan volume dan luas, jadi statusnya preview. b≥a membuat self-perpotongan atau horn torus, rumus perlu konteks lain.
+**Torus (preview).** Penampang cakram radius b bergerak satu putaran dengan pusat lintasan radius a>b>0. Secara heuristik menggunakan pusat penampang, volume $2\pi a\cdot \pi b^{2}=2\pi^{2}ab^{2}$ dan luas permukaan $2\pi a\cdot2\pi b=4\pi^{2}ab$.
+
+Ini teorema Pappus jika kondisi sesuai; derivasi integral belum diberikan, bukan sekadar mengalikan dua panjang sebagai bukti. R8 meminta dugaan volume dan luas, jadi statusnya preview. b≥a membuat self-perpotongan atau horn torus, rumus perlu konteks lain.
 
 ##### 3. Lingkaran dan bangun kompleks
 
@@ -45677,7 +46597,9 @@ BC^2=(R+r)^2-(R-r)^2=4Rr,
 
 jadi $BC=2\sqrt{Rr}$. Jika R=16,r=9, BC=24. Untuk internally garis singgung, jarak pusat |R−r| dan panjang common external garis singgung terdegenarasi 0 pada titik sentuh bersama; jangan pakai rumus kasus external ke internal.
      
-Dua segitiga sama sisi circumscribed dengan orientasi berlawanan terhadap lingkaran radius r sedemikian rupa perpotongan segi enam beraturan, outline gabungan membentuk bintang enam ujung. Segi enam memiliki apotema r, maka s=2r/√3. Luas hex $3sr=2\sqrt3r^{2}$; perimeter6s=$4\sqrt3r$. Daerah gabungan terdiri dari segi enam (enam equilateral segitiga sisi s) plus enam segitiga luar sisi s dengan syarat konfigurasi simetris, jadi luas dua kali hex $4\sqrt3r^{2}$, keliling 12s=$8\sqrt3r$. Untuk r=6, hex area72√3, union144√3. 
+Dua segitiga sama sisi circumscribed dengan orientasi berlawanan terhadap lingkaran radius r sedemikian rupa perpotongan segi enam beraturan, outline gabungan membentuk bintang enam ujung. Segi enam memiliki apotema r, maka s=2r/√3.
+
+Luas hex $3sr=2\sqrt3r^{2}$; perimeter6s=$4\sqrt3r$. Daerah gabungan terdiri dari segi enam (enam equilateral segitiga sisi s) plus enam segitiga luar sisi s dengan syarat konfigurasi simetris, jadi luas dua kali hex $4\sqrt3r^{2}$, keliling 12s=$8\sqrt3r$. Untuk r=6, hex area72√3, union144√3.
      
 Lingkaran C=14π, radius7; inscribed segi enam perimeter42, inscribed persegi sisi7√2; circumscribed persegi sisi14, perimeter56. Persegi panjang 6×8 inscribed, diagonal10 diameter, radius5, area25π. Lingkaran A radius R, lingkaran B internally garis singgung A dan lewat pusat A: jarak pusat =r_B (karena O_A pada B), juga R−r_B, jadi r_B=R/2 dan luas B seperempat A. 
      
@@ -45687,7 +46609,9 @@ Quadrilateral PQRS cyclic radius 10 dengan sudut PQR=140° mencegat arc PR yang 
 
 ![Perbandingan sesuai dan midsegment](books/basic-math/geometry/assets/similar-triangles.svg)
 
-Bangun S dan T disebut sebangun jika ada dilatasi r>0 pada S sehingga citranya kongruen dengan T. Ini membolehkan posisi/rotasi/refleksi berbeda, asalkan bentuk sama. Semua lingkaran proper sebangun melalui skala radius dan translasi pusat; lingkaran radius sama kongruen. Persegi panjang dengan panjang dan lebar berasio sama (setelah memilih orientation yang sesuai) sebangun; contoh 2×3 dan4×6. Persegi panjang 2×4 dan3×5 tidak sebangun karena rasio berbeda, meski sama-sama empat right sudut-sudut. 
+Bangun S dan T disebut sebangun jika ada dilatasi r>0 pada S sehingga citranya kongruen dengan T. Ini membolehkan posisi/rotasi/refleksi berbeda, asalkan bentuk sama. Semua lingkaran proper sebangun melalui skala radius dan translasi pusat; lingkaran radius sama kongruen.
+
+Persegi panjang dengan panjang dan lebar berasio sama (setelah memilih orientation yang sesuai) sebangun; contoh 2×3 dan4×6. Persegi panjang 2×4 dan3×5 tidak sebangun karena rasio berbeda, meski sama-sama empat right sudut-sudut.
 
 Jika dua segitiga sebangun, corresponding sisi-sisi $a',b',c'$ memenuhi
 
@@ -45701,9 +46625,15 @@ sudut-sudut corresponding equal karena dilatasi dan kongruensi preserve sudut-su
      
 **AAA/AA kesebangunan:** jika dua sudut-sudut corresponding sama, ketiga sudut sama dari jumlah180. Pilih satu sisi a↔a'; $r=a'/a>0$. Dilate T oleh r menghasilkan sisi ra=a', sudut-sudut tetap sama termasuk dua sudut-sudut mengapit sisi itu. ASA memberi kongruen dengan T', sehingga sebangun. 
      
-**SAS kesebangunan (pengembangan):** jika dua sisi pairs proporsional dengan r dan sudut apit equal, dilate T dengan r dan gunakan SAS. Tidak berlaku dua sisi dan nonincluded sudut tanpa syarat tambahan. Tiga sudut saja tidak cukup untuk kongruensi, tetapi cukup kesebangunan. Kesebangunan is reflexive (r=1), symmetric (r⁻¹) dan transitive karena rasio sisi-sisi komposisi r_1r_2 tetap dan SSS kesebangunan. Untuk bangun umum, komposisi dilatasi dan isometri mengubah semua jarak dengan faktor produk dan dapat dinormalisasi menjadi isometri (bukti manipulasi pemetaan pada Bab 10); untuk segment/segitiga sudah terbukti lewat rasio. Bila sebangun segitiga punya satu corresponding sisi sama, r=1 sehingga kongruen.
+**SAS kesebangunan (pengembangan):** jika dua sisi pairs proporsional dengan r dan sudut apit equal, dilate T dengan r dan gunakan SAS. Tidak berlaku dua sisi dan nonincluded sudut tanpa syarat tambahan. Tiga sudut saja tidak cukup untuk kongruensi, tetapi cukup kesebangunan.
 
-Contoh T sisi 4,6,9, T' sisi corresponding 10 pada a=4. r=2.5; lainnya 15,22.5. Jika current sisi terbesar 12, segitiga original sisi-sisi 5,8,10, r=12/10=6/5; sisi-sisi 6,9.6,12. Jangan membagi sisi yang bukan sesuai. Contoh AA dengan susunan terbalik: ΔABC dan ΔADE dengan D pada AB, E pada AC, ∠ADE=∠ACB. Shared sudut A, korespondensi A↔A,D↔C,E↔B. Meski DE tidak sejajar BC pada umumnya, kesebangunan tetap sah karena sudut match yang tepat. Maka $AD/AC=AE/AB=DE/CB$. Jika AD=6,AC=9,AE=8, maka AB=12. Membuat asumsi DE∥BC tanpa label adalah kesalahan.
+Kesebangunan is reflexive (r=1), symmetric (r⁻¹) dan transitive karena rasio sisi-sisi komposisi r_1r_2 tetap dan SSS kesebangunan. Untuk bangun umum, komposisi dilatasi dan isometri mengubah semua jarak dengan faktor produk dan dapat dinormalisasi menjadi isometri (bukti manipulasi pemetaan pada Bab 10); untuk segment/segitiga sudah terbukti lewat rasio. Bila sebangun segitiga punya satu corresponding sisi sama, r=1 sehingga kongruen.
+
+Contoh T sisi 4,6,9, T' sisi corresponding 10 pada a=4. r=2.5; lainnya 15,22.5. Jika current sisi terbesar 12, segitiga original sisi-sisi 5,8,10, r=12/10=6/5; sisi-sisi 6,9.6,12. Jangan membagi sisi yang bukan sesuai.
+
+Contoh AA dengan susunan terbalik: ΔABC dan ΔADE dengan D pada AB, E pada AC, ∠ADE=∠ACB. Shared sudut A, korespondensi A↔A,D↔C,E↔B. Meski DE tidak sejajar BC pada umumnya, kesebangunan tetap sah karena sudut match yang tepat.
+
+Maka $AD/AC=AE/AB=DE/CB$. Jika AD=6,AC=9,AE=8, maka AB=12. Membuat asumsi DE∥BC tanpa label adalah kesalahan.
 
 ##### 5. Paralel dan perbandingan ruas
 
@@ -45715,9 +46645,13 @@ Pada segitiga ABC, P∈AB dan Q∈AC interior, PQ∥BC. Alternate/corresponding 
 
 Jika AP=x,PB=y,AQ=u,QC=v semuanya positif, $x/(x+y)=u/(u+v)$; kali silang memberi $xu+xv=xu+yu$; sehingga $x/y=u/v$. Ini **hasil tambahan** dari proporsi whole, bukan mengganti penyebut sesuka hati. PQ/BC sama AP/AB, bukan AP/PB. 
      
-Contoh AP=4, PB=6, QC=9. $AQ=u$: $4/10=u/(u+9)$ ⇒ 4u+36=10u ⇒ u=6. Jika PQ=7, BC=7·10/4=17.5. Jika P,Q titik tengah, r=1/2 dari ABC ke APQ; PQ=BC/2 dan sejajar karena dilatasi dari A dengan faktor1/2 memetakan B→P,C→Q. Jika P,Q pada 1/3 posisi dari A, PQ=BC/3. Sebaliknya jika AP/AB=AQ/AC=t>0, gambar dilatasi pusat A, faktor t; PQ citra BC paralel. Di luar ruas (pada sinar yang sama), t>1 masih bekerja, tetapi rumus AP/PB partition memakai bertanda lengths atau konfigurasi interior; jangan memakai y=PB seolah dapat dikurangi pada urutan terbalik. Jika t=1, PQ=BC dan coincide; jika t=0 dilatasi kolaps bukan segitiga sebangun proper.
+Contoh AP=4, PB=6, QC=9. $AQ=u$: $4/10=u/(u+9)$ ⇒ 4u+36=10u ⇒ u=6. Jika PQ=7, BC=7·10/4=17.5. Jika P,Q titik tengah, r=1/2 dari ABC ke APQ; PQ=BC/2 dan sejajar karena dilatasi dari A dengan faktor1/2 memetakan B→P,C→Q.
 
-Tiga garis sejajar L₁,L₂,L₃ dipotong dua transversal K,K'. Pada masing-masing transversal, jarak antara L₁,L₂ adalah x,u, antara L₂,L₃ adalah y,v. Buat garis K₁ melalui titik potong K' dengan L₁ dan sejajar K; jarak antar Lᵢ pada K₁ sama dengan K (persegi panjang/jajargenjang sisi-sisi berhadapan) sehingga x,y dipindah menjadi dua potongan di K₁. Sekarang K₁ dan K' membentuk dua sinar dari titik pada L₁, L₂,L₃ memberi corresponding segments sejajar. Teorema AP/PB=AQ/QC memberi x/y=u/v. Jika transversal K'∥K, kedua potongan equal pairwise dan rumus langsung; jika interseksi dan arah dipilih berhadapan, gunakan absolute lengths dari garis sejajar berurutan. 
+Jika P,Q pada 1/3 posisi dari A, PQ=BC/3. Sebaliknya jika AP/AB=AQ/AC=t>0, gambar dilatasi pusat A, faktor t; PQ citra BC paralel. Di luar ruas (pada sinar yang sama), t>1 masih bekerja, tetapi rumus AP/PB partition memakai bertanda lengths atau konfigurasi interior; jangan memakai y=PB seolah dapat dikurangi pada urutan terbalik. Jika t=1, PQ=BC dan coincide; jika t=0 dilatasi kolaps bukan segitiga sebangun proper.
+
+Tiga garis sejajar L₁,L₂,L₃ dipotong dua transversal K,K'. Pada masing-masing transversal, jarak antara L₁,L₂ adalah x,u, antara L₂,L₃ adalah y,v. Buat garis K₁ melalui titik potong K' dengan L₁ dan sejajar K; jarak antar Lᵢ pada K₁ sama dengan K (persegi panjang/jajargenjang sisi-sisi berhadapan) sehingga x,y dipindah menjadi dua potongan di K₁.
+
+Sekarang K₁ dan K' membentuk dua sinar dari titik pada L₁, L₂,L₃ memberi corresponding segments sejajar. Teorema AP/PB=AQ/QC memberi x/y=u/v. Jika transversal K'∥K, kedua potongan equal pairwise dan rumus langsung; jika interseksi dan arah dipilih berhadapan, gunakan absolute lengths dari garis sejajar berurutan.
      
 Contoh K memotong jarak4,6; K' jarak9,u. $4/6=9/u$, u=13.5. Jika tiga garis berimpit atau titik perpotongan tidak berbeda, penyebut dapat nol dan teorema tidak berlaku.
 
@@ -45745,7 +46679,9 @@ Contoh q=9,h=6, p=h²/q=4, c=13,u=2√13,v=3√13. Keliling $13+5\sqrt{13}$. Jik
 
 ###### 6.1 Midsegments
 
-Segitiga ABC, D,E titik tengah AB,AC, dilatasi pusat A r=1/2 memetakan B→D,C→E, jadi DE∥BC dan DE=BC/2. Tiga titik tengah F pada BC: DE=BC/2, EF=AB/2, FD=AC/2; SSS kesebangunan memberi central segitiga DEF sebangun ABC dengan korespondensi tepat dan faktor1/2, area1/4. Untuk quadrilateral WXYZ simple (cembung dalam R8), hubungkan titik tengah sisi-sisi P,Q,R,S. Dari diagonal WY, midsegments PQ dan RS sejajar WY dan equal WY/2; dari diagonal XZ pasangan lain sejajar. Maka titik tengah jajargenjang. Ini Teorema Varignon (nama matematikawan) sebagai label, bukan syarat pemahaman. 
+Segitiga ABC, D,E titik tengah AB,AC, dilatasi pusat A r=1/2 memetakan B→D,C→E, jadi DE∥BC dan DE=BC/2. Tiga titik tengah F pada BC: DE=BC/2, EF=AB/2, FD=AC/2; SSS kesebangunan memberi central segitiga DEF sebangun ABC dengan korespondensi tepat dan faktor1/2, area1/4.
+
+Untuk quadrilateral WXYZ simple (cembung dalam R8), hubungkan titik tengah sisi-sisi P,Q,R,S. Dari diagonal WY, midsegments PQ dan RS sejajar WY dan equal WY/2; dari diagonal XZ pasangan lain sejajar. Maka titik tengah jajargenjang. Ini Teorema Varignon (nama matematikawan) sebagai label, bukan syarat pemahaman.
      
 Trapezoid ABCD dengan AB dan DC sejajar, bases b1=AB,b2=DC. Hubungkan titik tengah kaki AD,BC, sebut M,N. Tarik diagonal AC, titik tengah K. Dalam ADC, MK∥DC dan MK=DC/2; dalam ABC, KN∥AB dan KN=AB/2. Karena kedua garis melalui K sejajar garis yang sama, MK dan KN lie on sama garis; K di antara M,N pada setup cembung, sehingga $MN=(b1+b2)/2$. Luas trapezoid dari teorema luas sebelumnya equals $hb$ dengan b=MN. Midsegment membagi tinggi dua, bukan selalu luas dua sama. 
      
@@ -46579,7 +47515,9 @@ Catatan: teorema volume bola akan memakai penskalaan seragam r³, **bukan** teor
 
 ![Dua dekomposisi kubus menjadi piramida](books/basic-math/geometry/assets/pyramid-decomposition.svg)
 
-Untuk S pada bidang z=0 dan P=(p_x,p_y,H) dengan H>0, generalized kerucut ialah gabungan ruas dari P ke tiap X∈S. Semua titik-titik dapat ditulis $P+t(X-P)$, 0≤t≤1. Bidang yang sejajar alas pada jarak h dari puncak memotong kerucut pada t=h/H, sehingga penampang adalah dilatasi alas dengan faktor h/H relatif P (ditambah posisi bidang). Luas penampang $B(h/H)^2$. Jika alas poligon, piramida; jika alas lingkaran dan P di atas pusat, kerucut lingkaran tegak. Jika puncak horizontally bergeser dari pusat, kerucut miring. Tinggi H selalu jarak tegak lurus puncak ke alas bidang. 
+Untuk S pada bidang z=0 dan P=(p_x,p_y,H) dengan H>0, generalized kerucut ialah gabungan ruas dari P ke tiap X∈S. Semua titik-titik dapat ditulis $P+t(X-P)$, 0≤t≤1. Bidang yang sejajar alas pada jarak h dari puncak memotong kerucut pada t=h/H, sehingga penampang adalah dilatasi alas dengan faktor h/H relatif P (ditambah posisi bidang).
+
+Luas penampang $B(h/H)^2$. Jika alas poligon, piramida; jika alas lingkaran dan P di atas pusat, kerucut lingkaran tegak. Jika puncak horizontally bergeser dari pusat, kerucut miring. Tinggi H selalu jarak tegak lurus puncak ke alas bidang.
      
 **Teorema 9-8** $V=\frac13BH$.
      
@@ -46619,7 +47557,9 @@ Contoh circular kerucut radius5, height9: V=75π. Piramida beralas persegi sisi6
 
 ###### 4.1 Surface area pyramid dan model slicing
 
-Piramida tegak beralas segi enam beraturan sisi alas s, tinggi H, puncak projection pusat. Alas apothem $a=s\sqrt3/2$, tinggi miring of lateral triangular bidang sisi $\ell=\sqrt{H^{2}+a^{2}}$, not rusuk lateral from puncak to pojok. Alas luas $3sa$, lateral total $6(s\ell/2)=3s\ell$, total surface $3s(a+\ell)$, volume $saH$. Contoh s=6,H=8, a=3√3, $\ell=\sqrt{91}$, total $18(3\sqrt3+\sqrt{91})$, volume $144\sqrt3$. Jika puncak tidak di atas pusat, sisi-sisi lateral miring heights bisa berbeda; H dan alas saja tidak cukup untuk SA. 
+Piramida tegak beralas segi enam beraturan sisi alas s, tinggi H, puncak projection pusat. Alas apothem $a=s\sqrt3/2$, tinggi miring of lateral triangular bidang sisi $\ell=\sqrt{H^{2}+a^{2}}$, not rusuk lateral from puncak to pojok.
+
+Alas luas $3sa$, lateral total $6(s\ell/2)=3s\ell$, total surface $3s(a+\ell)$, volume $saH$. Contoh s=6,H=8, a=3√3, $\ell=\sqrt{91}$, total $18(3\sqrt3+\sqrt{91})$, volume $144\sqrt3$. Jika puncak tidak di atas pusat, sisi-sisi lateral miring heights bisa berbeda; H dan alas saja tidak cukup untuk SA.
      
 Piramida beralas persegi dengan alas sisi s dan empat lateral segitiga sama sisi sisi s. Semua lateral rusuk s membuat puncak projection pusat O (sama jarak ke empat titik-titik sudut; proyeksi berjarak sama). Jarak pusat ke pojok $s/\sqrt2$, maka tinggi $s/\sqrt2$ dari $H^{2}+(s/\sqrt2)^2=s^{2}$. Volume $s^{3}/(3\sqrt2)$. Luas permukaan alas s² ditambah 4 equilateral bidang sisi masing-masing $s^{2}\sqrt3/4$, total $s^{2}(1+\sqrt3)$.
      
@@ -46632,7 +47572,9 @@ Sebagai **soal model**, mari hitung kedua kemungkinan:
 
 Kedua interpretasi sangat berbeda. Jangan diam-diam mengubah satuan atau mengklaim hasil sebagai ukuran sejarah yang pasti. Jika bangunan terisi penuh oleh kubus satuan, jumlah kubus secara ideal sama dengan volume dalam meter kubik. Pada kenyataannya susunan, mortar, ruang kosong, dan pemotongan turut menentukan jumlah bahan.
      
-Irisan sejajar alas: setiap sinar puncak memotong pada parameter sama h/H; in alas triangular piramida, setiap penampang segitiga sebangun alas dengan skala h/H (SSS ratios, atau dilatasi). Luas rasio $(h/H)^{2}$, volume small top to whole $(h/H)^3$. Bangun terpancung cut dengan top tinggi h from puncak: volume total minus top. Jika H=12,h=3,B=48, total192, top ratio1/64 gives3, frustum189. Jangan mengurangi $(H-h)^3$ secara langsung, bangun terpancung bukan piramida dari puncak yang sama. 
+Irisan sejajar alas: setiap sinar puncak memotong pada parameter sama h/H; in alas triangular piramida, setiap penampang segitiga sebangun alas dengan skala h/H (SSS ratios, atau dilatasi). Luas rasio $(h/H)^{2}$, volume small top to whole $(h/H)^3$.
+
+Bangun terpancung cut dengan top tinggi h from puncak: volume total minus top. Jika H=12,h=3,B=48, total192, top ratio1/64 gives3, frustum189. Jangan mengurangi $(H-h)^3$ secara langsung, bangun terpancung bukan piramida dari puncak yang sama.
      
 Contoh kerucut lingkaran tegak alas r=6, height10, potong top dengan bidang 4 dari puncak. Radius top=2.4, V_whole=120π, V_top=(4/10)^3 120π=7.68π, remaining112.32π. Jika diketahui radius kedua ends dan tinggi bangun terpancung, rumus general $V=\pi H_f(R^{2}+Rr+r^{2})/3$ dapat diturunkan dengan subtraction sebangun cones; bukan asumsi bahwa volume average radii times tinggi.
 
@@ -47473,7 +48415,9 @@ Sasaran 20/25, benar seluruh faktor dimension, tinggi/miring, bukti piramida and
 
 ##### 1. Titik, arah, dan vektor
 
-Titik P adalah posisi pada suatu sistem koordinat. Vektor terletak $\overrightarrow{PQ}$ mempunyai pangkal P dan ujung Q, dengan perpindahan bebas Q−P. Jika P=(2,1),Q=(5,3), perpindahan (3,2); jika M=(−1,7),N=(2,9), perpindahan juga (3,2). Dua panah terletak berbeda tetapi vektor bebas sama. Panjang adalah jarak titik ujung $\sqrt{3^{2}+2^{2}}=\sqrt{13}$. Dalam pembahasan R1/R8, titik yang direpresentasikan oleh koordinat sering disebut vektor dari titik asal; kita mengikuti notasi komponen tetapi tidak menganggap penjumlahan dua posisi sebagai operasi bebas dari pilihan titik asal. 
+Titik P adalah posisi pada suatu sistem koordinat. Vektor terletak $\overrightarrow{PQ}$ mempunyai pangkal P dan ujung Q, dengan perpindahan bebas Q−P. Jika P=(2,1),Q=(5,3), perpindahan (3,2); jika M=(−1,7),N=(2,9), perpindahan juga (3,2).
+
+Dua panah terletak berbeda tetapi vektor bebas sama. Panjang adalah jarak titik ujung $\sqrt{3^{2}+2^{2}}=\sqrt{13}$. Dalam pembahasan R1/R8, titik yang direpresentasikan oleh koordinat sering disebut vektor dari titik asal; kita mengikuti notasi komponen tetapi tidak menganggap penjumlahan dua posisi sebagai operasi bebas dari pilihan titik asal.
      
 | Istilah | Asal | Makna/status |
 |---|---|---|
@@ -47504,11 +48448,17 @@ Semua operasi menghasilkan vektor, kecuali hasil kali titik nanti. Misal A=(3,�
      
 Hukum: komutativitas A+B=B+A, associativity A+(B+C)=(A+B)+C, identitas O=(0,0), additive invers A+(−A)=O. Buktikan tiap komponen memakai hukum bilangan: komponen i dari A+(B+C) adalah $a_i+(b_i+c_i)=(a_i+b_i)+c_i$. Demikian lainnya. Perkalian scalar: $b(cA)=(bc)A$, $(b+c)A=bA+cA$, $c(A+B)=cA+cB$, $1A=A$, $0A=O$. Bukti misal komponen i dari kiri distributivity terakhir $c(a_i+b_i)=ca_i+cb_i$. Juga $cA-cB=c(A-B)$ dari distributivity dan invers. 
      
-Secara geometris, dari O ke A, lalu dari A berjalan displacement B, mencapai A+B. Dari O ke B kemudian A juga sama. Jika A,B nonkollinear, empat titik O,A,A+B,B membentuk jajargenjang. Jika one zero atau segaris, konstruksi menjadi degenerat tetapi identitas aljabar masih sah. Untuk A−B, dari O ke −B, lalu A; jajargenjang O,A,A−B,−B. Atau karena $(A-B)+B=A$, jajargenjang O,B,A,A−B juga sah (jika not segaris). R1 hlm.220–221 dan R8 latihan p300 menyebut O,A,B,A−B tanpa konsisten urutan: empat titik itu memang dapat jadi jajargenjang dalam urutan O,B,A,A−B; O,A,B,A−B bukan urutan keliling dalam umum. Vektor bebas A−B juga merupakan translasi panah dari B ke A. Misal A=(1,4),B=(3,2), A−B=(−2,2), bukan perubahan dari A ke B (itu B−A). 
+Secara geometris, dari O ke A, lalu dari A berjalan displacement B, mencapai A+B. Dari O ke B kemudian A juga sama. Jika A,B nonkollinear, empat titik O,A,A+B,B membentuk jajargenjang. Jika one zero atau segaris, konstruksi menjadi degenerat tetapi identitas aljabar masih sah.
+
+Untuk A−B, dari O ke −B, lalu A; jajargenjang O,A,A−B,−B. Atau karena $(A-B)+B=A$, jajargenjang O,B,A,A−B juga sah (jika not segaris). R1 hlm.220–221 dan R8 latihan p300 menyebut O,A,B,A−B tanpa konsisten urutan: empat titik itu memang dapat jadi jajargenjang dalam urutan O,B,A,A−B; O,A,B,A−B bukan urutan keliling dalam umum.
+
+Vektor bebas A−B juga merupakan translasi panah dari B ke A. Misal A=(1,4),B=(3,2), A−B=(−2,2), bukan perubahan dari A ke B (itu B−A).
      
 Dengan B≠0, $A+tB$ untuk semua t real adalah garis melalui A dengan arah B. Pilihan t=1,2,3,...,−1,−2,±1/2 hanya sebagian titik di garis. Jika B=0, semua A+tB=A, bukan garis. 
      
-**Model angin.** Sumbu x Timur, y Utara. Kecepatan pesawat relatif udara $P=(60,80)$ km/jam, angin velocity relatif ground $W=(20,0)$ km/jam. Model Galilean kecepatan relatif udara + kecepatan medium terhadap ground = velocity ground $P+W=(80,80)$, speed $80\sqrt2$ km/jam dan arah45° timur dari utara. R8 hlm.299 menyebut resultan “gaya” dari besaran speed; jelas kita menggunakan *kecepatan* dengan satuan km/jam, bukan force yang satuannya newton. Bila force digabung, resultan menentukan acceleration, bukan langsung ground velocity. Jika P relatif ground sudah diketahui, jangan menambahkan wind lagi. Vektor wind “westerly” pada konvensi biasanya datang dari barat, menuju timur; nyatakan tanda komponen. 
+**Model angin.** Sumbu x Timur, y Utara. Kecepatan pesawat relatif udara $P=(60,80)$ km/jam, angin velocity relatif ground $W=(20,0)$ km/jam. Model Galilean kecepatan relatif udara + kecepatan medium terhadap ground = velocity ground $P+W=(80,80)$, speed $80\sqrt2$ km/jam dan arah45° timur dari utara. R8 hlm.299 menyebut resultan “gaya” dari besaran speed; jelas kita menggunakan *kecepatan* dengan satuan km/jam, bukan force yang satuannya newton.
+
+Bila force digabung, resultan menentukan acceleration, bukan langsung ground velocity. Jika P relatif ground sudah diketahui, jangan menambahkan wind lagi. Vektor wind “westerly” pada konvensi biasanya datang dari barat, menuju timur; nyatakan tanda komponen.
      
 Contoh orientasi heading30° timur utara dengan speed100 dan angin timur15: P=(50,50√3), W=(15,0), ground=(65,50√3); speed $\sqrt{4225+7500}=5\sqrt{469}$ km/jam. Sudut tidak perlu ditebak dari visual; dapat dicari lewat arah dan trigonometri kelak. Ini contoh pedagogis operasi vektor, bukan navigasi empiris. 
 
@@ -47530,9 +48480,13 @@ F_{r,O}\circ T_A\circ F_{r,O}^{-1}(P)=r(P/r+A)=P+rA=T_{rA}(P).
 
 Juga $R_O\circ T_A\circ R_O^{-1}(P)=-(-P+A)=P-A=T_{-A}(P)$. Faktor r=0 dikecualikan dari invers. Refleksi melalui x-axis $S_x(x,y)=(x,-y)$ preserves kuadrat jarak karena hanya beda tanda y; titik-titik tetap y=0. Refleksi melalui y-axis $S_y(x,y)=(-x,y)$, titik-titik tetap x=0; masing-masing involution. Untuk lingkaran pusat P, citra under R_Q has pusat $2Q-P$ sama radius: norm of translated displacement preserved. Untuk cakram sama inequality; bukti kebalikan from invers. 
      
-3D: semua operasi di atas T_A,R_Q,F_r dan komposisi sama per komponen. Definisikan $S_{xy}(x,y,z)=(x,y,-z)$ refleksi melalui bidang xy; fixed z=0; analogous planes xz,yz. Isometry of R³ jika dan hanya jika semua pair distances preserved; bukti translasi and refleksi pusat unchanged, operations dot-free. Lingkaran in 3D belongs to bidang; permukaan bola citra by translasi r,A as above. Aksioma abstrak transformasi/isometri lebih lengkap di Bab 10; di sini operasi coordinate yang diminta R1 §9.2 diselesaikan.
+3D: semua operasi di atas T_A,R_Q,F_r dan komposisi sama per komponen. Definisikan $S_{xy}(x,y,z)=(x,y,-z)$ refleksi melalui bidang xy; fixed z=0; analogous planes xz,yz. Isometry of R³ jika dan hanya jika semua pair distances preserved; bukti translasi and refleksi pusat unchanged, operations dot-free.
 
-Basic vektor-vektor satuan $E_1=(1,0),E_2=(0,1)$; setiap A $a_1E_1+a_2E_2$. Scalar multiples cE1=(c,0), cE2=(0,c). Persegi axis-terselaraskan bawah left A and sisi s>0 titik-titik sudut A,A+sE1,A+sE1+sE2,A+sE2. Under faktor r>0, new bawah left rA and sisi rs; luas r²s². Persegi panjang lebar w and tinggi h similarly wE1,hE2, luas scaled r²wh. If r negative, pojok order changes, still size |r| and "bawah-left" may no longer be citra of A; no false ordering claim. For 3D unit triple E1,E2,E3 and box rumus sebangun. 
+Lingkaran in 3D belongs to bidang; permukaan bola citra by translasi r,A as above. Aksioma abstrak transformasi/isometri lebih lengkap di Bab 10; di sini operasi coordinate yang diminta R1 §9.2 diselesaikan.
+
+Basic vektor-vektor satuan $E_1=(1,0),E_2=(0,1)$; setiap A $a_1E_1+a_2E_2$. Scalar multiples cE1=(c,0), cE2=(0,c). Persegi axis-terselaraskan bawah left A and sisi s>0 titik-titik sudut A,A+sE1,A+sE1+sE2,A+sE2.
+
+Under faktor r>0, new bawah left rA and sisi rs; luas r²s². Persegi panjang lebar w and tinggi h similarly wE1,hE2, luas scaled r²wh. If r negative, pojok order changes, still size |r| and "bawah-left" may no longer be citra of A; no false ordering claim. For 3D unit triple E1,E2,E3 and box rumus sebangun.
      
 **Project writing exercise R1:** write full sentences on operations, permukaan bola/bola translations, titik refleksi, invers/komposisi and nD per komponen generalization. R1 exercise 34 refers to volume/mixed dilations in R1 §7.1, already audited in 8.3 A and permukaan bola bukti completed in 9.1; exercises below integrate them. 
 
@@ -47586,7 +48540,9 @@ Caution hukum pembatalan: A·B=A·C need not imply B=C. A=(1,0), B=(3,2), C=(3,�
 
 ![Dot product zero, equal diagonals and perpendicular directions](books/basic-math/geometry/assets/vector-orthogonal.svg)
 
-For two tak nol vectors A,B, sinar-sinar OA and OB tegak lurus jika dan hanya jika A is on mediatriks of titik-titik ujung B and −B, which is garis through O tegak lurus B (B≠0). By titik tengah/permukaan bola teorema, $d(A,B)=d(A,-B)$, i.e. $\|A-B\|=\|A+B\|$. Persegi both (tak negatif), expansion selisih shows jika dan hanya jika 4A·B=0 jika dan hanya jika A·B=0. Conversely follows sama steps. This does not assert zero vector defines a geometris sinar; in algebra, 0 is ortogonal to every vector (0·A=0), but no arah, hence not a proper geometris tegak lurus. 
+For two tak nol vectors A,B, sinar-sinar OA and OB tegak lurus jika dan hanya jika A is on mediatriks of titik-titik ujung B and −B, which is garis through O tegak lurus B (B≠0). By titik tengah/permukaan bola teorema, $d(A,B)=d(A,-B)$, i.e. $\|A-B\|=\|A+B\|$.
+
+Persegi both (tak negatif), expansion selisih shows jika dan hanya jika 4A·B=0 jika dan hanya jika A·B=0. Conversely follows sama steps. This does not assert zero vector defines a geometris sinar; in algebra, 0 is ortogonal to every vector (0·A=0), but no arah, hence not a proper geometris tegak lurus.
      
 Given A=(a,b)≠0, B₀=(-b,a) tegak lurus because dot −ab+ba=0 and $\|B_0\|=\|A\|$. Semua perpendiculars $tB_0$ real; if t=0 zero aljabar, t≠0 geometrical. To show completeness: if a≠0, condition au+bv=0 gives u=−bv/a, t=v/a; if a=0,b≠0 then v=0 and t=−u/b. 
      
@@ -47630,7 +48586,9 @@ Given A, B≠0, seek P=cB on garis through titik asal with arah B such that A−
 c=\frac{A\cdot B}{B\cdot B},\qquad \operatorname{proj}_B A=cB.
 ```
 
-Check kebalikan: chosen c satisfies dot-zero by substitusi. Residual $E=A-cB$ ortogonal; decomposition A=P+E. For B=(2,1) and A=(3,4), dot10, B·B=5, c=2, P=(4,2), E=(−1,2), dot E·B=−2+2=0. c may negative if A projects toward berhadapan sinar; e.g A=(−3,1), B=(2,0), c=−3/2, P=(−3,0), residual (0,1). c is coordinate **multiplier** relatif B, source calls komponen; bertanda projected panjang = c‖B‖ = A·B/‖B‖, not selalu c. Projection vector arah is along garis, bertanda. Actual magnitude $|c|\|B\|$. If B unit, coefficient equals bertanda panjang and dot A·B. If B zero, denominator0, no reference arah; projection onto zero subspace could define zero separately but rumus not sah. 
+Check kebalikan: chosen c satisfies dot-zero by substitusi. Residual $E=A-cB$ ortogonal; decomposition A=P+E. For B=(2,1) and A=(3,4), dot10, B·B=5, c=2, P=(4,2), E=(−1,2), dot E·B=−2+2=0. c may negative if A projects toward berhadapan sinar; e.g A=(−3,1), B=(2,0), c=−3/2, P=(−3,0), residual (0,1). c is coordinate **multiplier** relatif B, source calls komponen; bertanda projected panjang = c‖B‖ = A·B/‖B‖, not selalu c.
+
+Projection vector arah is along garis, bertanda. Actual magnitude $|c|\|B\|$. If B unit, coefficient equals bertanda panjang and dot A·B. If B zero, denominator0, no reference arah; projection onto zero subspace could define zero separately but rumus not sah.
      
 Basic axes E1,E2 unit, A·E1=a₁,A·E2=a₂, projections a₁E1,a₂E2. For 3D unit basis E₁,E₂,E₃ similarly. For A=(−2,5,1),B=(1,2,−1), dot=7, B²=6, c=7/6, P=(7/6,7/3,−7/6), E=(−19/6,8/3,13/6), dot E·B=−19/6+16/3−13/6=0. Norm and titik terdekat: for any other tB,
 
@@ -47640,7 +48598,9 @@ A-tB=E+(c-t)B,\quad \|A-tB\|^{2}=\|E\|^{2}+(c-t)^2\|B\|^{2}.
 
 Thus P unique closest titik to A on entire garis. If projecting onto sinar t≥0 and c<0, titik terdekat sinar titik asal, not negative P; onto segment t∈[0,1], clamp c to interval. (Extension; distinguish geometris projection garis vs closest constrained.) 
      
-Skala B by any k≠0: projection vector unchanged because coefficient relatif kB becomes c/k. Bertanda projected panjang relatif orientation flips when k<0, magnitudes sama. A navigator or physical model can decompose wind velocity W along chosen tak nol course arah B and crosswind residual ortogonal; longitudinal komponen might oppose travel, do not assume it selalu pushes forward as in source drawing. Contoh W=(−3,4), desired arah B=(1,0), W_parallel=(−3,0), W_perp=(0,4). Headwind magnitude3, tegak lurus magnitude4. This is vector decomposition, not physical bukti about thrust.
+Skala B by any k≠0: projection vector unchanged because coefficient relatif kB becomes c/k. Bertanda projected panjang relatif orientation flips when k<0, magnitudes sama. A navigator or physical model can decompose wind velocity W along chosen tak nol course arah B and crosswind residual ortogonal; longitudinal komponen might oppose travel, do not assume it selalu pushes forward as in source drawing.
+
+Contoh W=(−3,4), desired arah B=(1,0), W_parallel=(−3,0), W_perp=(0,4). Headwind magnitude3, tegak lurus magnitude4. This is vector decomposition, not physical bukti about thrust.
 
 ##### 7. Latihan
 
@@ -48370,7 +49330,9 @@ ta-sc=q_x-p_x,\quad tb-sd=q_y-p_y
 
 dengan A=(a,b),B=(c,d); koefisien matriks determinan $bc-ad$. Jika A dan B tidak sejajar, ad−bc≠0, sistem punya solusi unik (Bab 4.5 tentang eliminasi); jadi perpotongan exactly one in bidang. Jika determinan nol: either none or sama garis; uji apakah Q−P kelipatan A. Bukti korespondensi: setiap solusi parameter menghasilkan titik bersama; setiap titik bersama punya parameter di masing-masing garis. 
      
-Contoh L₁=(0,2)+t(2,1), L₂=(5,0)+s(−1,2). Persamaan 2t+s=5, t−2s=−2. Dari s=5−2t, substitusi t−10+4t=−2, 5t=8 sehingga t=8/5, s=9/5. Titik (16/5,18/5) pada kedua garis. Untuk model dua partikel yang mulai pada t=s=0 dan velocity A,B, perpotongan path belum menjamin encounter: perlu t=s≥0 (dan unit waktu sama), sementara contoh ini t≠s. Jika parameter salah satu negatif, perpotongan berada pada extension sebelum waktu awal. Gunakan istilah "potensial perpotongan lintasan", bukan collision pasti; soal sumber 7–10 diadaptasi menjadi particle geometry abstrak.
+Contoh L₁=(0,2)+t(2,1), L₂=(5,0)+s(−1,2). Persamaan 2t+s=5, t−2s=−2. Dari s=5−2t, substitusi t−10+4t=−2, 5t=8 sehingga t=8/5, s=9/5. Titik (16/5,18/5) pada kedua garis. Untuk model dua partikel yang mulai pada t=s=0 dan velocity A,B, perpotongan path belum menjamin encounter: perlu t=s≥0 (dan unit waktu sama), sementara contoh ini t≠s.
+
+Jika parameter salah satu negatif, perpotongan berada pada extension sebelum waktu awal. Gunakan istilah "potensial perpotongan lintasan", bukan collision pasti; soal sumber 7–10 diadaptasi menjadi particle geometry abstrak.
 
 ##### 3. Garis dan circle
 
@@ -48484,7 +49446,9 @@ Both arah vectors tegak lurus N and independent (first coordinate identifies u, 
      
 Contoh P=(−2,1,4), N=(3,−1,2), K=−6−1+8=1, persamaan 3x−y+2z=1. Test P:1. Another solution (0,−1,0), and (1,2,0). 
      
-Two planes (tak nol normals) tegak lurus jika dan hanya jika normals dot0 (sudut dihedral as sudut between normals up to supplement). Contoh N=(2,3,1), M=(1,−2,4), dot2−6+4=0, hence planes tegak lurus regardless constants. To see geometry, pick arah perpotongan $D\ne0$ both tegak lurus normals (when normals not sejajar); in a bidang normal to D, normals N,M lie in that bidang and garis-garis representing cross sections tegak lurus those normals. Sudut cross sections equals normal sudut. In the tegak lurus case both 90. Keberadaan of D follows from solving two homogeneous persamaan in three komponen with independent rows (or hasil kali silang in later vector theory), no hasil kali silang rumus required here. If normals sejajar, planes sejajar or coincide (test constants). 
+Two planes (tak nol normals) tegak lurus jika dan hanya jika normals dot0 (sudut dihedral as sudut between normals up to supplement). Contoh N=(2,3,1), M=(1,−2,4), dot2−6+4=0, hence planes tegak lurus regardless constants. To see geometry, pick arah perpotongan $D\ne0$ both tegak lurus normals (when normals not sejajar); in a bidang normal to D, normals N,M lie in that bidang and garis-garis representing cross sections tegak lurus those normals.
+
+Sudut cross sections equals normal sudut. In the tegak lurus case both 90. Keberadaan of D follows from solving two homogeneous persamaan in three komponen with independent rows (or hasil kali silang in later vector theory), no hasil kali silang rumus required here. If normals sejajar, planes sejajar or coincide (test constants).
      
 Geometris garis in R³ cannot be defined by one normal persamaan (unless additional constraints); one persamaan defines bidang. Garis defined parametrically P+tD with D≠0. A pair of nonparallel planes intersects along garis, subject to linear-system consistency (nonparallel normals give rank2 and solution). For illustration consider x+y+z=3 and x−y=1. Set y=t, then x=t+1,z=2−2t. Garis $X=(1,0,2)+t(1,1,-2)$. 
      
@@ -48832,7 +49796,9 @@ Kerjakan tanpa melihat kunci. Bedakan representasi, operasi, dan kondisi eksiste
 24. P dot N=3,D dot N=1,t=3, titik (4,5,−3).
 25. |2+6−2|/√9=2.
 
-**Audit:** R8 §§10.5–10.7 meliputi normal, konversi koordinat, perpendicularity, SP1–4 di R³/Rⁿ, proyeksi, norma/jarak, kebebasan tiga vektor ortogonal, basis koordinat, persamaan bidang dan normal pasangan bidang. R1 §§10.3–10.4 mencakup sejajar jika dan hanya jika determinan nol, garis parametrik, intersep kedua sumbu, perpotongan lintasan, lingkaran berpusat sembarang dan bukti cakram, serta ekuivalensi persamaan biasa. Sumber p238 dan p242 diuji secara aljabar; koreksi ditulis eksplisit. Semua soal latihan dan evaluasi merupakan contoh baru; tidak menyalin kumpulan soal sumber.
+**Audit:** R8 §§10.5–10.7 meliputi normal, konversi koordinat, perpendicularity, SP1–4 di R³/Rⁿ, proyeksi, norma/jarak, kebebasan tiga vektor ortogonal, basis koordinat, persamaan bidang dan normal pasangan bidang. R1 §§10.3–10.4 mencakup sejajar jika dan hanya jika determinan nol, garis parametrik, intersep kedua sumbu, perpotongan lintasan, lingkaran berpusat sembarang dan bukti cakram, serta ekuivalensi persamaan biasa.
+
+Sumber p238 dan p242 diuji secara aljabar; koreksi ditulis eksplisit. Semua soal latihan dan evaluasi merupakan contoh baru; tidak menyalin kumpulan soal sumber.
 
 #### Bab 10.1 — Transformasi, simetri, refleksi, rotasi dan translasi
 
@@ -48871,13 +49837,19 @@ Pemetaan bidang ke bidang ditulis F:R²→R². Setiap P di bidang harus mempunya
 - Aturan “beri titik mana pun dengan jarak 1 dari P” bukan pemetaan tanpa aturan pemilihan yang unik. Banyak keluaran mungkin.
 - R(x,y)=(1/x,y) hanya fungsi pada x≠0; bukan pemetaan seluruh bidang ke bidang kecuali nilai untuk x=0 ditentukan.
 
-Untuk himpunan S, citra F(S)={F(P):P∈S}. Titik tetap F(P)=P berbeda dari himpunan invarian F(S)=S. Misalnya rotasi seperempat putaran bujur sangkar tentang pusatnya mengirim sudut-sudut ke sudut lain; himpunan bujur sangkar invarian, tetapi titik sudut tidak tetap. Definisi pemetaan tidak mewajibkan semua titik kodomain tercapai (surjektif) atau citra titik berbeda berbeda (injektif); kedua kata ini akan dipelajari sistematis dalam teori fungsi. Konstan bukan injektif, identitas memenuhi kedua properti.
+Untuk himpunan S, citra F(S)={F(P):P∈S}. Titik tetap F(P)=P berbeda dari himpunan invarian F(S)=S. Misalnya rotasi seperempat putaran bujur sangkar tentang pusatnya mengirim sudut-sudut ke sudut lain; himpunan bujur sangkar invarian, tetapi titik sudut tidak tetap.
+
+Definisi pemetaan tidak mewajibkan semua titik kodomain tercapai (surjektif) atau citra titik berbeda berbeda (injektif); kedua kata ini akan dipelajari sistematis dalam teori fungsi. Konstan bukan injektif, identitas memenuhi kedua properti.
 
 Dua pemetaan F,G dengan domain dan kodomain sama disebut **sama jika dan hanya jika** F(P)=G(P) untuk setiap P. Ini kesetaraan nilai, bukan kemiripan simbol; deskripsi berlainan dapat memberi fungsi sama. Untuk menolak kesamaan cukup satu titik saksi; membuktikan kesamaan memerlukan argumen semua titik.
 
 Sumbu simetri L untuk S ialah garis sehingga R_L(S)=S. Artinya setiap titik dari S mempunyai citra refleksi di S, dan karena R_L merupakan invers sendiri, syarat itu juga memastikan cakupan tepat seluruh S. Tidak semua titik dalam S berada di L; yang harus sama ialah himpunan.
 
-Eksperimen dengan huruf harus menyebut model font: buat huruf balok tanpa serif, lebar goresan konsisten. H mempunyai sumbu vertikal dan horizontal; E horizontal bila ruas atas/bawah sama panjang, M vertikal, O ideal berbentuk elips mempunyai dua, jika lingkaran mempunyai tak terhingga. Tulisan dengan urutan simbol terbalik sama disebut palindrom; tetapi untuk pencerminan pada sumbu vertikal, urutan **dan setiap bentuk simbol** harus cocok. Contoh ideal “OTTO” simetri vertikal (O dan T sendiri simetri vertikal), “RADAR” palindrom tetapi R,D tidak simetri vertikal dalam font biasa; “TOO” huruf simetris tetapi urutan berbeda. Huruf ideal O berbentuk lingkaran memiliki sumbu melalui semua diameter, sedangkan logo font tidak harus demikian.
+Eksperimen dengan huruf harus menyebut model font: buat huruf balok tanpa serif, lebar goresan konsisten. H mempunyai sumbu vertikal dan horizontal; E horizontal bila ruas atas/bawah sama panjang, M vertikal, O ideal berbentuk elips mempunyai dua, jika lingkaran mempunyai tak terhingga.
+
+Tulisan dengan urutan simbol terbalik sama disebut palindrom; tetapi untuk pencerminan pada sumbu vertikal, urutan **dan setiap bentuk simbol** harus cocok. Contoh ideal “OTTO” simetri vertikal (O dan T sendiri simetri vertikal), “RADAR” palindrom tetapi R,D tidak simetri vertikal dalam font biasa; “TOO” huruf simetris tetapi urutan berbeda.
+
+Huruf ideal O berbentuk lingkaran memiliki sumbu melalui semua diameter, sedangkan logo font tidak harus demikian.
 
 **Simetri poligon beraturan.** Segitiga sama sisi mempunyai tiga sumbu simetri, persegi mempunyai empat, segi lima beraturan mempunyai lima, dan segi enam beraturan mempunyai enam. Secara umum, poligon beraturan dengan $n$ sisi mempunyai $n$ sumbu simetri.
 
@@ -48892,7 +49864,9 @@ Persegi mempunyai dua sumbu diagonal dan dua sumbu melalui titik-titik tengah si
 
 Jajargenjang miring yang bukan belah ketupat atau persegi panjang umumnya tidak memiliki sumbu refleksi. Contoh: $(0,0),(4,0),(5,2),(1,2)$. Panjang kedua jenis sisi berbeda, yaitu $4$ dan $\sqrt5$. Sumbu refleksi yang mempertahankan bangun harus sejajar atau tegak lurus terhadap sisi panjang, tetapi kedua kemungkinan gagal karena pergeseran mendatar sisi atas sebesar 1.
 
-**Eksperimen simetri.** Ambil bentuk setengah segiempat yang dibatasi titik (0,0),(2,1),(3,3),(0,4); lengkapi terhadap x=0 dengan (−2,1),(−3,3). Buat pola tinta abstrak dari dua set titik yang dipasangkan demikian. Sumber R8 menghubungkan pola simetris dengan historis inkblot psikologi; simetri adalah ciri geometri, **bukan bukti validitas diagnosis**. R8 juga mengusulkan bacaan George Gamow *One, Two, Three... Infinity* untuk pertanyaan simetri ruang; dalam bab ini kita batasi pada model terdefinisi dan tidak mengklaim membaca buku tambahan tersebut.
+**Eksperimen simetri.** Ambil bentuk setengah segiempat yang dibatasi titik (0,0),(2,1),(3,3),(0,4); lengkapi terhadap x=0 dengan (−2,1),(−3,3). Buat pola tinta abstrak dari dua set titik yang dipasangkan demikian.
+
+Sumber R8 menghubungkan pola simetris dengan historis inkblot psikologi; simetri adalah ciri geometri, **bukan bukti validitas diagnosis**. R8 juga mengusulkan bacaan George Gamow *One, Two, Three... Infinity* untuk pertanyaan simetri ruang; dalam bab ini kita batasi pada model terdefinisi dan tidak mengklaim membaca buku tambahan tersebut.
 
 ##### 3. Refleksi melalui garis: konstruksi dan aljabar
 
@@ -48902,7 +49876,9 @@ Definisikan $P'$ sebagai titik pada $K$ di sisi berlawanan dari $H$, dengan $d(H
 
 Tuliskan $R_L(P)=P'$. Jika $P\ne P'$, garis $L$ merupakan mediatriks ruas $PP'$. Jika $P=P'$, jangan mengatakan bahwa ruas nol mempunyai mediatriks unik; yang benar adalah $P\in L$.
 
-**Konstruksi jangka-penggaris.** Gunakan konstruksi Bab 7.1 untuk garis K tegak lurus; pusat jangka H dengan radius HP; ambil perpotongan lingkaran dengan K yang bukan P. Refleksi seluruh figur dilakukan dengan memetakan setiap titik, bukan hanya titik sudut tanpa alasan. Mengapa memetakan titik sudut cukup untuk sebuah poligon? Rumus koordinat di bawah bersifat afin: citra parameter ruas adalah parameter ruas antara citra ujung. Bukti ini menutup pertanyaan klasik “mungkinkah citra ruas menjadi lengkung?”
+**Konstruksi jangka-penggaris.** Gunakan konstruksi Bab 7.1 untuk garis K tegak lurus; pusat jangka H dengan radius HP; ambil perpotongan lingkaran dengan K yang bukan P. Refleksi seluruh figur dilakukan dengan memetakan setiap titik, bukan hanya titik sudut tanpa alasan.
+
+Mengapa memetakan titik sudut cukup untuk sebuah poligon? Rumus koordinat di bawah bersifat afin: citra parameter ruas adalah parameter ruas antara citra ujung. Bukti ini menutup pertanyaan klasik “mungkinkah citra ruas menjadi lengkung?”
 
 Untuk refleksi terhadap kedua sumbu koordinat, hanya satu tanda komponen yang berubah:
 
@@ -49020,7 +49996,9 @@ C=(P+P')/2,\quad S_C(P)=2C-P.
 
 P=C tetap. Koordinat titik asal: S_O(x,y)=(−x,−y), di R³ semua tiga tanda berbalik. Rangkaian contoh C=(2,−1), P=(5,3): P'=(−1,−5), titik tengah (2,−1). Pemetaan ini invers sendiri; S_C(P)−S_C(Q)=−(P−Q) →jarak tetap. Satu titik tetap C; bukan setiap titik garis melalui C.
 
-Untuk persegi panjang dengan titik sudut A=(0,0),B=(6,0),C=(6,2),D=(0,2), pusat M=(3,1): S_M(A)=C, S_M(B)=D, jadi himpunan persegi panjang tetap. Refleksi melalui A sendiri: (0,0),(−6,0),(−6,−2),(0,−2), hanya titik sudut A sama lokasi. Melalui pusat luar O=(−2,1): titik sudut berubah lagi dengan 2O−P. Sisi AB menjadi CD (urutan bisa terbalik) karena parameter ruas dipertahankan; tidak perlu mengasumsikan gambar. Citra garis x=4 melalui titik asal adalah x=−4, setiap y berubah tanda.
+Untuk persegi panjang dengan titik sudut A=(0,0),B=(6,0),C=(6,2),D=(0,2), pusat M=(3,1): S_M(A)=C, S_M(B)=D, jadi himpunan persegi panjang tetap. Refleksi melalui A sendiri: (0,0),(−6,0),(−6,−2),(0,−2), hanya titik sudut A sama lokasi.
+
+Melalui pusat luar O=(−2,1): titik sudut berubah lagi dengan 2O−P. Sisi AB menjadi CD (urutan bisa terbalik) karena parameter ruas dipertahankan; tidak perlu mengasumsikan gambar. Citra garis x=4 melalui titik asal adalah x=−4, setiap y berubah tanda.
 
 Dilatasi relatif C dengan faktor r>0, D_{C,r}(P)=C+r(P−C). P'=P jika dan hanya jika (r−1)(P−C)=0; jika r=1 semua, selain itu hanya C. R1 §6.1 memakai faktor positif, Bab 8.3 telah memperluas r=0 (konstan C) dan r<0 (refleksi pusat dikombinasikan skala). Titik P=C didefinisikan langsung, karena sinar CP tidak unik. Contoh C=(1,2),P=(5,−1): r=2 memberi (9,−4), r=1/2 memberi (3,1/2), r=0 memberi C. Ukuran panjang faktor |r|; luas r². Tidak semua transformasi isometri. 
 
@@ -49092,7 +50070,11 @@ Rotasi $180^\circ$ berpusat di titik asal juga menghasilkan tiga titik yang sama
 
 Jika diminta korespondensi $A\mapsto A'$, $B\mapsto B'$, dan $C\mapsto C'$, rotasi tidak mencukupi untuk ketiga titik tak segaris itu. Refleksi membalik orientasi sedangkan rotasi mempertahankannya. Penjelasan orientasi dengan determinan akan dikembangkan pada bab akhir jembatan.
 
-Poligon beraturan bersisi n: pusat O, sudut putaran untuk titik sudut j→k berurutan berlawanan jarum jam ialah 360(k−j)/n modulo 360. Contoh segi delapan, titik sudut 1→4 memerlukan 135°; segi enam titik sudut 1→3 ialah 120°. Putaran sekitar titik sudut, bukan pusat, menggunakan sudut di titik sudut itu. Segi enam beraturan berjajar berlawanan arah jarum jam: ∠P1P2P3 interior=120°, dari arah P2→P1 ke P2→P3 adalah searah jarum jam 120° (−120°≡240°). Sebaliknya label searah jarum jam mengubah tanda. Radius P2P1=P2P3, sehingga rotasi ini memetakan titik sudut yang diminta. Tidak mengasumsikan pusat poligon sama dengan P2.
+Poligon beraturan bersisi n: pusat O, sudut putaran untuk titik sudut j→k berurutan berlawanan jarum jam ialah 360(k−j)/n modulo 360. Contoh segi delapan, titik sudut 1→4 memerlukan 135°; segi enam titik sudut 1→3 ialah 120°.
+
+Putaran sekitar titik sudut, bukan pusat, menggunakan sudut di titik sudut itu. Segi enam beraturan berjajar berlawanan arah jarum jam: ∠P1P2P3 interior=120°, dari arah P2→P1 ke P2→P3 adalah searah jarum jam 120° (−120°≡240°).
+
+Sebaliknya label searah jarum jam mengubah tanda. Radius P2P1=P2P3, sehingga rotasi ini memetakan titik sudut yang diminta. Tidak mengasumsikan pusat poligon sama dengan P2.
 
 ##### 7. Translasi: dari vektor bebas ke aturan koordinat
 
@@ -49108,15 +50090,27 @@ Pada gambar, AP P'B membentuk jajargenjang bila A,B,P tidak segaris; jika segari
 
 Eksperimen untuk memahami B−A: gambar O=(0,0),A=(2,−1),B=(5,3),D=B−A=(3,4). Urutkan O,A,B,D. Selisih D−O=B−A dan B−D=A−O, jadi sisi berhadapan paralel dan sama. Jika A,B segaris dengan O, jajargenjang degenerat. Di sini AB dapat digeser ke OD tanpa mengubah vektor bebas; karena itu T_AB=T_{OD}. Ini memberikan koordinat translasi dengan asal mana pun.
 
-Dua translasi sama jika dan hanya jika B−A=D−C. Bukti: jika sama pada semua P, khusus P=O berikan kedua perpindahan sama. Jika perpindahan sama, rumus memberi keluaran sama untuk setiap P. Contoh A=(1,2),B=(4,1),C=(−2,5),D=(1,4), kedua perpindahan (3,−1) →sama. T_BA tidak sama kecuali A=B, karena v=−v jika dan hanya jika v=0. T_AB dapat sama dengan T_BC bila B titik tengah AC. Komposisi pemetaan G∘F berarti kerjakan F dulu, G kemudian. Untuk translasi, T_w∘T_v(P)=P+v+w=T_{v+w}(P), sehingga urutan dua translasi bebas dan inversnya T_{−v}. Secara umum urutan transformasi tidak boleh diasumsikan bisa dipertukarkan. Invers F^{-1}, bila ada, mengembalikan tiap keluaran ke masukan unik; syarat dan teori isometri umum berikutnya.
+Dua translasi sama jika dan hanya jika B−A=D−C. Bukti: jika sama pada semua P, khusus P=O berikan kedua perpindahan sama. Jika perpindahan sama, rumus memberi keluaran sama untuk setiap P. Contoh A=(1,2),B=(4,1),C=(−2,5),D=(1,4), kedua perpindahan (3,−1) →sama. T_BA tidak sama kecuali A=B, karena v=−v jika dan hanya jika v=0. T_AB dapat sama dengan T_BC bila B titik tengah AC.
+
+Komposisi pemetaan G∘F berarti kerjakan F dulu, G kemudian. Untuk translasi, T_w∘T_v(P)=P+v+w=T_{v+w}(P), sehingga urutan dua translasi bebas dan inversnya T_{−v}. Secara umum urutan transformasi tidak boleh diasumsikan bisa dipertukarkan.
+
+Invers F^{-1}, bila ada, mengembalikan tiap keluaran ke masukan unik; syarat dan teori isometri umum berikutnya.
 
 Bukti pelestarian jarak: T(P)−T(Q)=P+v−(Q+v)=P−Q; semua komponen beda sama. Bukti geometris: PP' dan QQ' parallellogram, panjang sama arah, sehingga PQ P'Q' yang diurutkan benar P,Q,Q',P' ialah jajargenjang; sisi PQ dan P'Q' sama. Jika segaris, gunakan ukuran koordinat satu dimensi. 
 
 Contoh gambar segitiga (1,2),(−3,5),(4,−1) ditranslasi v=(−2,3): citra (−1,5),(−5,8),(2,2). Garis x=7 menjadi x=5, garis y=−4 menjadi y=−1. Lingkaran pusat (3,1),r=4 menjadi pusat (1,4),r=4 karena jarak tetap dan transformasi invers T_{−v}. Cakram pun demikian. Titik tetap: P+v=P jika dan hanya jika v=0; translasi bukan identitas tidak memiliki titik tetap. Translasi nol semua titik tetap.
 
-Pola berulang tak terbatas, misalnya F={(x,y): y=sin(2πx/3)} memiliki simetri translasi (3,0). Tanpa trig: motif segitiga di interval [0,2] diulang untuk setiap kelipatan 4, himpunan semua salinan tetap jika ditranslasi v=(4,0). Batas pola yang berhingga **tidak** tetap di bawah translasi tak nol: titik dengan proyeksi maksimal di arah v akan berpindah keluar jika maksimum tersedia; jika bounded tapi maksimum tidak dicapai, supremum pun bergeser. Jadi gambar border berhingga hanya representasi motif tak berhingga, bukan invarian global. Dapat membuat dua pola: deretan berlian diselingi lingkaran berulang setiap 5 unit, dan gelombang zigzag berulang setiap 4 unit.
+Pola berulang tak terbatas, misalnya F={(x,y): y=sin(2πx/3)} memiliki simetri translasi (3,0). Tanpa trig: motif segitiga di interval [0,2] diulang untuk setiap kelipatan 4, himpunan semua salinan tetap jika ditranslasi v=(4,0).
 
-Simetri hukum fisika dibandingkan objek: R8 hlm. 351–352 merujuk Feynman, *The Character of Physical Law*, Bab 4, dan mengilustrasikan simetri translasi ruang/waktu serta rotasi. Inti konsep: jika model gaya dua objek hanya bergantung pada beda posisi, menggeser **keduanya dan semua kondisi relevan** dengan vektor sama tidak mengubah jarak dan persamaan model. Mengubah satu objek saja bukan transformasi konfigurasi lengkap. Rotasi harus mencakup lingkungan relevan, seperti arah gravitasi dalam model ayunan. Simetri hukum merupakan klaim tentang model/dunia yang diuji secara empiris, bukan akibat otomatis setiap figur tampak simetris. Kutipan buku tidak direproduksi, pembahasan ini adalah derivasi dari persamaan geometri dan interpretasi yang dibatasi model.
+Batas pola yang berhingga **tidak** tetap di bawah translasi tak nol: titik dengan proyeksi maksimal di arah v akan berpindah keluar jika maksimum tersedia; jika bounded tapi maksimum tidak dicapai, supremum pun bergeser.
+
+Jadi gambar border berhingga hanya representasi motif tak berhingga, bukan invarian global. Dapat membuat dua pola: deretan berlian diselingi lingkaran berulang setiap 5 unit, dan gelombang zigzag berulang setiap 4 unit.
+
+Simetri hukum fisika dibandingkan objek: R8 hlm. 351–352 merujuk Feynman, *The Character of Physical Law*, Bab 4, dan mengilustrasikan simetri translasi ruang/waktu serta rotasi. Inti konsep: jika model gaya dua objek hanya bergantung pada beda posisi, menggeser **keduanya dan semua kondisi relevan** dengan vektor sama tidak mengubah jarak dan persamaan model.
+
+Mengubah satu objek saja bukan transformasi konfigurasi lengkap. Rotasi harus mencakup lingkungan relevan, seperti arah gravitasi dalam model ayunan. Simetri hukum merupakan klaim tentang model/dunia yang diuji secara empiris, bukan akibat otomatis setiap figur tampak simetris.
+
+Kutipan buku tidak direproduksi, pembahasan ini adalah derivasi dari persamaan geometri dan interpretasi yang dibatasi model.
 
 ##### 8. Rangkuman titik tetap dan latihan gabungan
 
@@ -49134,7 +50128,9 @@ Simetri hukum fisika dibandingkan objek: R8 hlm. 351–352 merujuk Feynman, *The
 | D_{C,1} | seluruh bidang |
 | Proyeksi ke L | persis L |
 
-Tiga pemetaan orisinal: F(x,y)=(x+1,y), tidak tetap; G(x,y)=(x²,y), titik tetap x²=x ⇒ x∈{0,1}, yaitu dua garis; H(x,y)=(x,2y+1), titik tetap y=−1. Ketiganya memetakan setiap titik secara tunggal. G bukan injektif, misal x=±2 bercitra x'=4. Uji bersama segitiga P=(0,0),Q=(2,1),R=(−1,2): citra F=(1,0),(3,1),(0,2); G=(0,0),(4,1),(1,2); H=(0,1),(2,3),(−1,5). Ingat bahwa untuk G, menghubungkan tiga citra sudut dengan garis tidak otomatis memberi citra seluruh sisi, karena G non-afin (x²); misalnya titik tengah PR berubah menjadi titik yang bukan titik tengah citra P,R. Itu bukan kesalahan fungsi, hanya tidak memelihara parameter ruas.
+Tiga pemetaan orisinal: F(x,y)=(x+1,y), tidak tetap; G(x,y)=(x²,y), titik tetap x²=x ⇒ x∈{0,1}, yaitu dua garis; H(x,y)=(x,2y+1), titik tetap y=−1. Ketiganya memetakan setiap titik secara tunggal. G bukan injektif, misal x=±2 bercitra x'=4.
+
+Uji bersama segitiga P=(0,0),Q=(2,1),R=(−1,2): citra F=(1,0),(3,1),(0,2); G=(0,0),(4,1),(1,2); H=(0,1),(2,3),(−1,5). Ingat bahwa untuk G, menghubungkan tiga citra sudut dengan garis tidak otomatis memberi citra seluruh sisi, karena G non-afin (x²); misalnya titik tengah PR berubah menjadi titik yang bukan titik tengah citra P,R. Itu bukan kesalahan fungsi, hanya tidak memelihara parameter ruas.
 
 Latihan campuran representatif: A=(2,3),B=(7,3); A'=R_x(A)=(2,−3); B'=T_AB(B)=(12,3); B''=G_{B,90}(B')=(7,8). d(A',B'')=√(5²+11²)=√146. Luas segitiga AB''B' dari determinan (B''−A)=(5,5), (B'−A)=(10,0): |−50|/2=25. Sudut di B'' antara A−B''=(−5,−5) dan B'−B''=(5,−5): dot=−25+25=0, jadi 90°. Ini memperlihatkan bagaimana transformasi memberi titik, sementara jarak, luas dan sudut diuji dengan alat bab sebelumnya.
 
@@ -49502,7 +50498,9 @@ Sasaran 20/25. Untuk soal bukti, jawaban akhir tidak cukup: tulis definisi, alas
 24. Beda P−Q = W_parallel+W_normal; refleksi membalik W_normal, norma kuadrat jumlah dua kuadrat sama.
 25. F(x,y)=(x,y²), fixed y²=y⇔y=0 atau 1. Keluaran tepat satu tiap masukan, misalnya F(2,−3)=(2,9).
 
-**Audit:** R8 Bab 11 dan R1 Bab 6 §1 dibaca lengkap. Pemetaan dan kesamaan, semua transformasi, himpunan titik tetap dan refleksi konstruksi, model jarak minimum satu/dua garis, eksperimen simetri dan translasi, sudut modulo, citra figur, hingga keluarga tambahan termasuk urutan transformasi, jarak, luas dan sudut. Semua soal orisinal; kesalahan konvensi seperti sudut tak berorientasi vs putaran >180°, pola terbatas vs periodik, dan kondisi minimum dua batas dijelaskan. Bab berikutnya membuktikan karakterisasi umum isometri dan dasar formal kongruensi.
+**Audit:** R8 Bab 11 dan R1 Bab 6 §1 dibaca lengkap. Pemetaan dan kesamaan, semua transformasi, himpunan titik tetap dan refleksi konstruksi, model jarak minimum satu/dua garis, eksperimen simetri dan translasi, sudut modulo, citra figur, hingga keluarga tambahan termasuk urutan transformasi, jarak, luas dan sudut.
+
+Semua soal orisinal; kesalahan konvensi seperti sudut tak berorientasi vs putaran >180°, pola terbatas vs periodik, dan kondisi minimum dua batas dijelaskan. Bab berikutnya membuktikan karakterisasi umum isometri dan dasar formal kongruensi.
 
 #### Bab 10.2 A — Isometri, komposisi, invers dan aljabar simetri
 
@@ -49561,7 +50559,9 @@ Ulangi dengan garis sejajar $y=1$ dan $y=3$. Refleksi pada $x=1$ mempertahankan 
 
 Eksperimen ini memberi ilustrasi. Bukti universal tetap diperlukan.
 
-Sumber R8 menerima refleksi, rotasi, translasi, sudut dan pemetaan ruas/garis sebagai postulat pada urutan pedagogis itu; R1 memakai postulat pelestarian jarak transformasi dasar lalu membuktikan ruas. Kita sudah mempunyai rumus jarak koordinat, hasil kali titik dan definisi ruas, sehingga dapat memberi pembuktian langsung dengan jelas. Ini bukan menuduh sumber salah; pilihan aksioma dan urutan deduksi berbeda. Hindari membuktikan SAS dengan rotasi memakai SAS lagi. Bila mendasari kongruensi dari isometri, pelestarian jarak rotasi dibuktikan dari koordinat dan identitas trig atau geometri lingkaran yang sudah dipilih sebagai fondasi.
+Sumber R8 menerima refleksi, rotasi, translasi, sudut dan pemetaan ruas/garis sebagai postulat pada urutan pedagogis itu; R1 memakai postulat pelestarian jarak transformasi dasar lalu membuktikan ruas. Kita sudah mempunyai rumus jarak koordinat, hasil kali titik dan definisi ruas, sehingga dapat memberi pembuktian langsung dengan jelas.
+
+Ini bukan menuduh sumber salah; pilihan aksioma dan urutan deduksi berbeda. Hindari membuktikan SAS dengan rotasi memakai SAS lagi. Bila mendasari kongruensi dari isometri, pelestarian jarak rotasi dibuktikan dari koordinat dan identitas trig atau geometri lingkaran yang sudah dipilih sebagai fondasi.
 
 ##### 2. Norma dan jarak; contoh isometri dibuktikan
 
@@ -49593,7 +50593,9 @@ Untuk titik berbeda P,Q, definisikan P'=F(P),Q'=F(Q). Jika M∈[P,Q], teorema SE
 
 Untuk inklusi sebaliknya, pilih Y∈[P',Q']; r=d(P',Y) antara 0 dan d(P',Q')=d(P,Q). Pada [P,Q] ada tepat satu M dengan d(P,M)=r, yakni M=P+(r/d(P,Q))(Q−P). Dari inklusi pertama, F(M) berada pada [P',Q'] dan jarak r dari P'; satu-satunya titik demikian ialah Y. Jadi **F([P,Q])=[P',Q']**. Jika P=Q, keduanya singleton. Perhatikan teknik umum: kesetaraan himpunan dibuktikan dengan dua inklusi; satu inklusi saja tidak cukup.
 
-Garis melalui P,Q terdiri atas [P,Q], sinar dari P menjauhi Q, dan sinar dari Q menjauhi P. Untuk M di luar ruas dan Q di antara P,M, SEG menyatakan d(P,M)=d(P,Q)+d(Q,M); citra memenuhi Q' di antara P',M'. Dengan demikian citra berada pada sinar bersesuaian. Untuk surjektivitas pada sinar, pilih Y di sinar citra dan pilih titik M di sinar asli dengan jarak sama dari P; keunikan posisi membuat F(M)=Y. Kasus sisi P simetris. Maka F(L)=garis melalui P',Q', dan citra setiap sinar adalah sinar dengan titik sudut citra dan arah melalui citra titik dalam sinar.
+Garis melalui P,Q terdiri atas [P,Q], sinar dari P menjauhi Q, dan sinar dari Q menjauhi P. Untuk M di luar ruas dan Q di antara P,M, SEG menyatakan d(P,M)=d(P,Q)+d(Q,M); citra memenuhi Q' di antara P',M'. Dengan demikian citra berada pada sinar bersesuaian.
+
+Untuk surjektivitas pada sinar, pilih Y di sinar citra dan pilih titik M di sinar asli dengan jarak sama dari P; keunikan posisi membuat F(M)=Y. Kasus sisi P simetris. Maka F(L)=garis melalui P',Q', dan citra setiap sinar adalah sinar dengan titik sudut citra dan arah melalui citra titik dalam sinar.
 
 Bila M=P+t(Q−P) dengan real t, rasio jarak dan arah sinar/ruas memastikan F(M)=P'+t(Q'−P') untuk t apa pun. Ini bukan pernyataan semua fungsi afin; ini akibat langsung isometri dan garis. Dengan mengatur P=titik asal, F dilanjutkan pada seluruh bidang di bab berikut.
 
@@ -50434,7 +51436,9 @@ Sasaran 20/25, khusus bukti harus memberi alasan serta domain dan kasus batas.
 24. Pusat (1,1), radius4.
 25. F^{-1}∘G menetapkan tiga titik ⇒ identitas ⇒G=F.
 
-**Audit:** R8 §§12.1–12.3 dan R1 §§6.2–6.4 seluruh keluarga definisi, inklusi, titik-titik tetap, 3D, norma, lingkaran/cakram, komposisi, urutan, iterasi, invers, hukum pembatalan, orde, permutasi/tabel simetri n=3,4,5,6, dan hubungan refleksi–translasi telah dicakup. Sifat surjektif isometri bidang secara umum belum digunakan tanpa syarat; bab berikut membuktikannya lewat klasifikasi global. Semua soal latihan menggunakan ekspresi atau konfigurasi baru. Tabel lengkap diuji melalui komposisi permutasi independen.
+**Audit:** R8 §§12.1–12.3 dan R1 §§6.2–6.4 seluruh keluarga definisi, inklusi, titik-titik tetap, 3D, norma, lingkaran/cakram, komposisi, urutan, iterasi, invers, hukum pembatalan, orde, permutasi/tabel simetri n=3,4,5,6, dan hubungan refleksi–translasi telah dicakup.
+
+Sifat surjektif isometri bidang secara umum belum digunakan tanpa syarat; bab berikut membuktikannya lewat klasifikasi global. Semua soal latihan menggunakan ekspresi atau konfigurasi baru. Tabel lengkap diuji melalui komposisi permutasi independen.
 
 #### Bab 10.2 B — Karakterisasi isometri dan fondasi deduktif kongruensi
 
@@ -50645,7 +51649,9 @@ Bukti refleksif: I(U)=U. Simetris: jika F(U)=V, invers yang telah dibuktikan mem
 
 Segmen: [P,Q] dan [M,N] sama panjang. Translasi T dengan M→P membawa N ke N' dengan d(P,N')=d(M,N)=d(P,Q). Jika panjang positif, rotasi G pusat P membawa N'→Q. Komposisi G∘T membawa seluruh segmen tepat [P,Q] melalui pelestarian ruas. Jika panjang0 masing-masing singleton, translasi cukup. Pilihan korespondensi boleh titik ujung terbalik, untuk kongruensi sebagai himpunan satu isometri cukup. Dua segmen kongruen ⇒ panjang sama (jarak diameter maksimum ujung), syarat lengkap.
 
-Lingkaran dan cakram radius r sama: translasi T_{C'−C} membawa pusat C→C'; jarak ke pusat tetap. Untuk setiap Y di sasaran, X=T^{-1}(Y) pada awal, jadi dua inklusi. Untuk r=0 singleton, cocok. Dua lingkaran radius berbeda tidak kongruen karena diameter 2r berbeda. Untuk dua garis bebas berarah L,M, pilih P,Q pada L dengan jarak1; P',Q' pada M jarak1. Ada isometri pasangan dua titik (Bab 10.2 A), citra garis tepat M. Jadi setiap garis tak berhingga kongruen dengan garis lain, tetapi segmen tidak kongruen dengan garis tak terbatas.
+Lingkaran dan cakram radius r sama: translasi T_{C'−C} membawa pusat C→C'; jarak ke pusat tetap. Untuk setiap Y di sasaran, X=T^{-1}(Y) pada awal, jadi dua inklusi. Untuk r=0 singleton, cocok. Dua lingkaran radius berbeda tidak kongruen karena diameter 2r berbeda.
+
+Untuk dua garis bebas berarah L,M, pilih P,Q pada L dengan jarak1; P',Q' pada M jarak1. Ada isometri pasangan dua titik (Bab 10.2 A), citra garis tepat M. Jadi setiap garis tak berhingga kongruen dengan garis lain, tetapi segmen tidak kongruen dengan garis tak terbatas.
 
 **Persegi panjang.** Jika dua persegi panjang mempunyai panjang dan lebar yang sesuai, kita dapat mencocokkan dua titik sudut bersebelahan melalui translasi dan rotasi. Titik sudut ketiga harus terletak pada salah satu dari dua sinar tegak lurus dari titik sudut yang sesuai, dengan jarak yang sama. Jika berada pada sisi yang salah, lakukan refleksi terhadap garis yang sudah cocok. Titik sudut keempat ditentukan oleh kesejajaran sisi-sisi berhadapan.
 
@@ -50657,7 +51663,9 @@ Karena keempat titik sudut telah cocok dan ruas dipertahankan, batas kedua perse
 
 Daerah ini adalah gabungan ruas yang menghubungkan titik-titik pada dua sisi berhadapan dengan rasio yang sama. Isometri membawa setiap ruas dan parameter tersebut ke pasangannya, sehingga seluruh daerah juga kongruen. Persegi adalah kasus khusus ketika panjang dan lebar sama.
 
-Kite ABCD dengan AB=BC dan AD=DC, A≠C dan B≠D. B,D ekuadistan dari A,C, maka garis BD mediatriks AC. R_BD(A)=C,R_BD(C)=A,B dan D tetap. Citra empat sisi kembali ke empat sisi; ∠A=∠C oleh pelestarian sudut. **Catatan sumber:** R8 hlm.381, exercise4 tercetak F(A)=F(C); untuk A≠C itu mustahil karena isometri injektif, sebagaimana diperiksa visual. Maksud yang konsisten dengan geometri adalah F(A)=C (dan F(C)=A). Kita membuktikan klaim yang dikoreksi, tidak menyalin kontradiksi. Kite degenerat A=C tidak masuk bentuk quadrilateral sederhana.
+Kite ABCD dengan AB=BC dan AD=DC, A≠C dan B≠D. B,D ekuadistan dari A,C, maka garis BD mediatriks AC. R_BD(A)=C,R_BD(C)=A,B dan D tetap. Citra empat sisi kembali ke empat sisi; ∠A=∠C oleh pelestarian sudut. **Catatan sumber:** R8 hlm.381, exercise4 tercetak F(A)=F(C); untuk A≠C itu mustahil karena isometri injektif, sebagaimana diperiksa visual.
+
+Maksud yang konsisten dengan geometri adalah F(A)=C (dan F(C)=A). Kita membuktikan klaim yang dikoreksi, tidak menyalin kontradiksi. Kite degenerat A=C tidak masuk bentuk quadrilateral sederhana.
 
 ##### 6. SSS, SAS, ASA/AAS tanpa circular reasoning
 
@@ -50690,7 +51698,9 @@ Karena $F([B,C])$ mencakup seluruh sisi sasaran dan F([A,W])=[F(A),F(W)], kedua 
 
 ###### SAS
 
-AB=XY, AC=XZ dan sudut ∠BAC=∠YXZ di antara sisi yang diketahui. Setelah selaraskan AB, sinar XC' mempunyai sudut geometris dengan XY yang sama seperti XZ, dan panjang XC'=XZ. Jika sinar pada sisi XY sama, arah unik →C'=Z. Jika sisi berbeda, refleksi pada XY mengubah ke sinar yang tepat; jarak sama menjadikan titik tunggal. Jadi kedua segitiga kongruen. Jika diberi dua sisi dan sudut **bukan included**, langkah ini tidak memaksa sinar/panjang sekaligus; SSA dapat ambigu (lihat 8.2).
+AB=XY, AC=XZ dan sudut ∠BAC=∠YXZ di antara sisi yang diketahui. Setelah selaraskan AB, sinar XC' mempunyai sudut geometris dengan XY yang sama seperti XZ, dan panjang XC'=XZ. Jika sinar pada sisi XY sama, arah unik →C'=Z.
+
+Jika sisi berbeda, refleksi pada XY mengubah ke sinar yang tepat; jarak sama menjadikan titik tunggal. Jadi kedua segitiga kongruen. Jika diberi dua sisi dan sudut **bukan included**, langkah ini tidak memaksa sinar/panjang sekaligus; SSA dapat ambigu (lihat 8.2).
 
 ###### ASA dan AAS
 
@@ -50704,11 +51714,15 @@ AAA (sudut-sudut-sudut) saja tidak menentukan ukuran: segitiga dan hasil dilatas
 
 ###### Triangle kanan dan RT
 
-Untuk segitiga siku-siku P-Q-M dan P'-Q'-M', siku di Q,Q', dua kaki sesuai PQ=P'Q', QM=Q'M'. Tanpa SSS: translasi Q→Q', rotasi selaraskan sinar QP dengan Q'P'; sinar QM harus tegak lurus, hanya dua arah, refleksi garis Q'P' jika orientasi salah, dan sama panjang memastikan M→M'. Maka kongruen. Alternatif menggunakan SSS **setelah** terbukti: Pythagoras memberi hipotenusa yang sama, sehingga ketiga sisi sesuai. Ini mengaitkan postulat RT dari awal pembelajaran dengan teorema kongruensi dalam fondasi koordinat; jangan menggunakannya sebagai pembuktian melingkar. 
+Untuk segitiga siku-siku P-Q-M dan P'-Q'-M', siku di Q,Q', dua kaki sesuai PQ=P'Q', QM=Q'M'. Tanpa SSS: translasi Q→Q', rotasi selaraskan sinar QP dengan Q'P'; sinar QM harus tegak lurus, hanya dua arah, refleksi garis Q'P' jika orientasi salah, dan sama panjang memastikan M→M'.
+
+Maka kongruen. Alternatif menggunakan SSS **setelah** terbukti: Pythagoras memberi hipotenusa yang sama, sehingga ketiga sisi sesuai. Ini mengaitkan postulat RT dari awal pembelajaran dengan teorema kongruensi dalam fondasi koordinat; jangan menggunakannya sebagai pembuktian melingkar.
 
 ###### Triangle equiangular
 
-Jika ketiga sudut 60°, buktikan sisi-sisi sama tanpa mengasumsikan kebalikan yang belum dibuktikan: dari titik sudut A tarik tegak lurus ke BC, kaki H berada di dalam BC karena dua sudut alas akut. Segitiga ABH, ACH siku di H. ∠BAH=180−90−60=30 dan ∠HAC=30; refleksi garis AH menukar sinar AB dan AC, serta meninggalkan garis BC sebagai himpunan karena tegak lurus AH. Oleh perpotongan unik, B→C; maka AB=AC. Ulangi dari B untuk AB=BC, semua sama. Ini pembuktian geometri dari isometri, bukan kesimpulan dari gambar.
+Jika ketiga sudut 60°, buktikan sisi-sisi sama tanpa mengasumsikan kebalikan yang belum dibuktikan: dari titik sudut A tarik tegak lurus ke BC, kaki H berada di dalam BC karena dua sudut alas akut. Segitiga ABH, ACH siku di H. ∠BAH=180−90−60=30 dan ∠HAC=30; refleksi garis AH menukar sinar AB dan AC, serta meninggalkan garis BC sebagai himpunan karena tegak lurus AH.
+
+Oleh perpotongan unik, B→C; maka AB=AC. Ulangi dari B untuk AB=BC, semua sama. Ini pembuktian geometri dari isometri, bukan kesimpulan dari gambar.
 
 ###### Bisektor tiga sudut bertemu
 
@@ -51115,7 +52129,9 @@ Sasaran 20/25; bukti harus menyebut syarat, langkah, kesimpulan. Jika sebuah sta
 24. Ada dua bisector internal/external; O interior memastikan cabang internal.
 25. Tidak, mungkin identitas/rotasi/translasi/refleksi karena parameter bisa redup; glide tak nol det−1 dan no titik tetap memerlukan 3.
 
-**Audit:** R8 §§12.4–12.6 sampai p389 dan R1 §§6.5–6.6 sampai p172 meliputi relasi kongruensi, pasangan lingkaran/cakram/segment/garis/persegi/persegi panjang, kite, semua kriteria Euclid (dan RT), daerah, equiangular dan pusat lingkaran dalam, sudut/luas epistemik, titik tetap lemmas dan klasifikasi ≤3 refleksi plus alternatif T/G/R, invers, dan seluruh keluarga latihan. Koreksi p381 F(A)=F(C) dan p386 tidak segaris dipastikan visual secara kontekstual; komposisi p389 urutan benar. Semua contoh, latihan, solusi, ilustrasi dihasilkan orisinal, bukan menyalin soal sumber. R8 lengkap secara cakupan semantik; materi R1 dan domain Basic Math lainnya masih dilanjutkan.
+**Audit:** R8 §§12.4–12.6 sampai p389 dan R1 §§6.5–6.6 sampai p172 meliputi relasi kongruensi, pasangan lingkaran/cakram/segment/garis/persegi/persegi panjang, kite, semua kriteria Euclid (dan RT), daerah, equiangular dan pusat lingkaran dalam, sudut/luas epistemik, titik tetap lemmas dan klasifikasi ≤3 refleksi plus alternatif T/G/R, invers, dan seluruh keluarga latihan.
+
+Koreksi p381 F(A)=F(C) dan p386 tidak segaris dipastikan visual secara kontekstual; komposisi p389 urutan benar. Semua contoh, latihan, solusi, ilustrasi dihasilkan orisinal, bukan menyalin soal sumber. R8 lengkap secara cakupan semantik; materi R1 dan domain Basic Math lainnya masih dilanjutkan.
 
 ### Fondasi jembatan
 
@@ -51152,7 +52168,9 @@ Karena area(D)=π, area(S)=θ/2. Definisi ini mengikuti R1 hlm.249–250. Dari h
 \frac{s}{2\pi}=\frac{\theta}{2\pi},\quad s=\theta
 ```
 
-untuk radius1. Jika radius r>0, panjang busur = rθ, area sektor = r²θ/2 untuk θ∈[0,2π]. Bentuk yang familiar θ=s/r. Jika θ berorientasi negatif, panjang fisik lintasan |rθ| untuk satu gerak tanpa berbalik; nilai θ signed bukan panjang negatif. Jika |θ|>2π, lintasan dapat memutar berulang, tetapi sektor sebagai himpunan dibatasi oleh satu lingkaran; rumus θr²/2 untuk total sweep menghitung multiplicity dan bukan lagi luas himpunan region sederhana. Sudut 1 radian menghadap busur sepanjang radius, kira-kira 57.2958°. Ini ukuran dari rasio dua panjang (dimensionless), bukan panjang satuan meter.
+untuk radius1. Jika radius r>0, panjang busur = rθ, area sektor = r²θ/2 untuk θ∈[0,2π]. Bentuk yang familiar θ=s/r. Jika θ berorientasi negatif, panjang fisik lintasan |rθ| untuk satu gerak tanpa berbalik; nilai θ signed bukan panjang negatif.
+
+Jika |θ|>2π, lintasan dapat memutar berulang, tetapi sektor sebagai himpunan dibatasi oleh satu lingkaran; rumus θr²/2 untuk total sweep menghitung multiplicity dan bukan lagi luas himpunan region sederhana. Sudut 1 radian menghadap busur sepanjang radius, kira-kira 57.2958°. Ini ukuran dari rasio dua panjang (dimensionless), bukan panjang satuan meter.
 
 ![Sektor unit dan panjang busur](books/basic-math/assets/radian-sector.svg)
 
@@ -51288,14 +52306,18 @@ Rotasi +π/2 memetakan (a,b)→(−b,a), sehingga U_{x+π/2}=(-sin x,cos x). Kar
 Rotasi −π/2 memberi U_{x−π/2}=(sin x,−cos x), jadi cos(x−π/2)=sin x dan sin(x−π/2)=−cos x. Khusus x∈[0,π/2], sin(π/2−x)=cos x; secara identitas fungsi berlaku semua real (substitusi −x dan parity). Itulah makna "complementary sine". 
 Rotasi π: U_{x+π}=−U_x ⇒sin(x+π)=−sin x,cos(x+π)=−cos x. Refleksi y-axis: U_{π−x}=(-cos x,sin x), sin(π−x)=sin x,cos(π−x)=−cos x. Identitas ini diperoleh dari transformasi, bukan rumus penjumlahan umum yang belum dipelajari.
 
-Ketika memilih x dari nilai sin/cos, tentukan interval terlebih dahulu. Di [0,π/2], sin naik 0→1 dan cos turun 1→0, sehingga setiap nilai di [0,1] memberi satu sudut unik. Sine pada [−π/2,π/2] naik −1→1, jadi sin x=−√3/2 memiliki x=−π/3 di interval ini. Cos restricted [0,π] menurun 1→−1; jika interval hanya [0,π/2], cos negative tidak ada solusi. Contoh cos x=√2/2 dan 0≤x≤π/2 ⇒x=π/4; jika 0≤x<2π, juga x=7π/4. Sin x=1/2 pada 0≤x<2π memberi π/6 dan 5π/6. Solusi semua real menambahkan 2kπ. Ini persiapan inverse trig; belum menggunakan arcsin sebagai fungsi tanpa menetapkan domain/range.
+Ketika memilih x dari nilai sin/cos, tentukan interval terlebih dahulu. Di [0,π/2], sin naik 0→1 dan cos turun 1→0, sehingga setiap nilai di [0,1] memberi satu sudut unik. Sine pada [−π/2,π/2] naik −1→1, jadi sin x=−√3/2 memiliki x=−π/3 di interval ini.
+
+Cos restricted [0,π] menurun 1→−1; jika interval hanya [0,π/2], cos negative tidak ada solusi. Contoh cos x=√2/2 dan 0≤x≤π/2 ⇒x=π/4; jika 0≤x<2π, juga x=7π/4. Sin x=1/2 pada 0≤x<2π memberi π/6 dan 5π/6. Solusi semua real menambahkan 2kπ. Ini persiapan inverse trig; belum menggunakan arcsin sebagai fungsi tanpa menetapkan domain/range.
 
 ##### 5. Aplikasi segitiga siku dan koordinat polar
 
 Model jarak: sebuah benda bergerak sepanjang garis lurus dari P, observer O berjarak d tegak lurus terhadap lintasan di P. Pada suatu saat observer membentuk sudut θ antara ray OP dan OB. Triangle siku OPB, OB=c hypotenuse, BP=b opposite. cosθ=d/c, sinθ=b/c.
 Contoh d=900 m dan cosθ=0.6=3/5. c=d/cos=1500 m; b=√(1500²−900²)=1200 m. Jika elapsed 5 menit, rata-rata speed sepanjang lintasan bila mulai P dan bergerak searah =240 m/menit, bukan c dibagi waktu (c jarak ke observer). Untuk target di arah belakang lintasan, jarak tetap positif; geometri ray memberi orientasi tersendiri. Model sumber tentang observasi perahu atau balloon diperlakukan sebagai model geometri hipotetis, bukan panduan real-time lokasi benda.
 
-Model ascension vertikal: titik P di tanah, balloon naik tepat vertikal, observer O pada garis horizontal d=0.8 km dari P. Jika θ=π/3, cosθ=1/2, c=1.6 km, tinggi b=√(1.6²−0.8²)=0.8√3 km. Jika sinθ=0.6 dan c=500 m, opposite b=300 m; adjacent a=400 m dari cos=0.8. Jika adjacent a=3 dan cosθ=0.2, c=15 dan opposite√216=6√6. Jika opposite b=4 dan sinθ=0.8, c=5, adjacent3. Domain umum: θ acute, sin/cos positive ≤1; denominator zero tidak dapat dipakai, sudut 0 atau π/2 menandakan degenerasi triangle. Tidak membulatkan hasil sebelum formula exact. 
+Model ascension vertikal: titik P di tanah, balloon naik tepat vertikal, observer O pada garis horizontal d=0.8 km dari P. Jika θ=π/3, cosθ=1/2, c=1.6 km, tinggi b=√(1.6²−0.8²)=0.8√3 km. Jika sinθ=0.6 dan c=500 m, opposite b=300 m; adjacent a=400 m dari cos=0.8.
+
+Jika adjacent a=3 dan cosθ=0.2, c=15 dan opposite√216=6√6. Jika opposite b=4 dan sinθ=0.8, c=5, adjacent3. Domain umum: θ acute, sin/cos positive ≤1; denominator zero tidak dapat dipakai, sudut 0 atau π/2 menandakan degenerasi triangle. Tidak membulatkan hasil sebelum formula exact.
 Ukuran sudut dengan alat ukur dapat mengurangi kebutuhan mengukur jarak langsung; hasil tetap bergantung keakuratan pengukuran d dan θ serta asumsi level/geometri ideal.
 
 **Koordinat polar.** Titik Cartesian (x,y), r=√(x²+y²)≥0. Bila r>0, direction unit (x/r,y/r), pilih θ sehingga cosθ=x/r,sinθ=y/r. Maka
@@ -51304,10 +52326,14 @@ Ukuran sudut dengan alat ukur dapat mengurangi kebutuhan mengukur jarak langsung
 x=r\cos\theta,\quad y=r\sin\theta.
 ```
 
-Bentuk inverse r=norm dan sudut dari direction. Selalu pilih θ lewat kedua tanda, bukan cos saja. Jika r=0, semua θ memberi (0,0); arah tidak unik, tidak boleh hitung x/r. Konvensi standar r≥0 dan 0≤θ<2π memberi unik bagi r>0; alternatif θ+2kπ sama titik. Sistem dengan radius signed mengizinkan (−r,θ)=(r,θ+π), tapi bukan konvensi r=norm. Cartesian berasal dari nama René Descartes (Latin Cartesius) dalam nomenklatur koordinat; sistem rectangular memakai axes perpendicular seperti di Bab 6.1.
+Bentuk inverse r=norm dan sudut dari direction. Selalu pilih θ lewat kedua tanda, bukan cos saja. Jika r=0, semua θ memberi (0,0); arah tidak unik, tidak boleh hitung x/r. Konvensi standar r≥0 dan 0≤θ<2π memberi unik bagi r>0; alternatif θ+2kπ sama titik.
+
+Sistem dengan radius signed mengizinkan (−r,θ)=(r,θ+π), tapi bukan konvensi r=norm. Cartesian berasal dari nama René Descartes (Latin Cartesius) dalam nomenklatur koordinat; sistem rectangular memakai axes perpendicular seperti di Bab 6.1.
 
 Contoh polar (4,−π/6) → (2√3,−2), QIV; (3,5π/4) →(−3√2/2,−3√2/2). Dari Cartesian (−3,3√3), r=6, cos=−1/2,sin=√3/2 ⇒θ=2π/3. Dari (−5,0), r=5,θ=π. Dari (√5,−√5), r=√10, θ=7π/4 atau −π/4. 
-Jika a²+b²=1 maka (a,b) ada di unit circle; ray menuju titik menentukan θ, unique modulo2π. Jika a>0, pilih θ∈(−π/2,π/2) (representasi signed) dengan tanda b; jika b=0, θ=0. Jika a<0, QII atau QIII, atau negative x-axis bila b=0. Jika a=0, b=±1, arah π/2 atau 3π/2. R1 memakai bentuk signed angle ketika a positive; untuk w principal [0,2π) ubah sudut negative dengan tambah2π. Untuk nilai arbitrary seperti (a,b)=(2,3), dapat menentukan quadrant dan normalized pair tanpa menghitung sudut desimal; penulisan atan2(y,x) adalah fungsi komputasional yang akan dijelaskan setelah tangent dan inverse trig, bukan syarat pembelajaran sekarang.
+Jika a²+b²=1 maka (a,b) ada di unit circle; ray menuju titik menentukan θ, unique modulo2π. Jika a>0, pilih θ∈(−π/2,π/2) (representasi signed) dengan tanda b; jika b=0, θ=0. Jika a<0, QII atau QIII, atau negative x-axis bila b=0.
+
+Jika a=0, b=±1, arah π/2 atau 3π/2. R1 memakai bentuk signed angle ketika a positive; untuk w principal [0,2π) ubah sudut negative dengan tambah2π. Untuk nilai arbitrary seperti (a,b)=(2,3), dapat menentukan quadrant dan normalized pair tanpa menghitung sudut desimal; penulisan atan2(y,x) adalah fungsi komputasional yang akan dijelaskan setelah tangent dan inverse trig, bukan syarat pembelajaran sekarang.
 
 ##### 6. Grafik sin dan cos
 
@@ -51772,7 +52798,9 @@ Target 20/25. Nyatakan domain, interval sudut, unit, exact radicals sebelum desi
 24. x=3π/2, nilai −1.
 25. Tidak, unit circle memberi |coordinate|≤1.
 
-**Audit:** R1 §§11.1–11.3 dibaca penuh hlm.249–266, termasuk semua keluarga latihan akhir. Pengukuran sudut melalui ratio area dan busur, konversi rational multiple π, arah arbitrary signed/periodic, unit circle dan independence ray, tanda empat quadrant, triangle special, identitas π/2/parity, seluruh tabel positive/negative multiples π/6 dan π/4, model jarak/ketinggian, polar dua arah dan origin, solusi restricted, grafik sin/cos, n=2…5 dan parity. Kekeliruan tekstual p263 angle di antara kedua kaki diperjelas sesuai gambar aslinya. Elaborasi period minimum dan skala grafik orisinal. Tangen belum ditutup dalam bagian ini.
+**Audit:** R1 §§11.1–11.3 dibaca penuh hlm.249–266, termasuk semua keluarga latihan akhir. Pengukuran sudut melalui ratio area dan busur, konversi rational multiple π, arah arbitrary signed/periodic, unit circle dan independence ray, tanda empat quadrant, triangle special, identitas π/2/parity, seluruh tabel positive/negative multiples π/6 dan π/4, model jarak/ketinggian, polar dua arah dan origin, solusi restricted, grafik sin/cos, n=2…5 dan parity.
+
+Kekeliruan tekstual p263 angle di antara kedua kaki diperjelas sesuai gambar aslinya. Elaborasi period minimum dan skala grafik orisinal. Tangen belum ditutup dalam bagian ini.
 
 #### Bab 11.1 B — Tangen, identitas penjumlahan dan matriks rotasi
 
@@ -51799,7 +52827,9 @@ Dari unit circle, bila cos x≠0,
 Bila ray melalui (a,b)≠O, sin=b/r dan cos=a/r, sehingga tan=b/a jika a≠0. Dalam triangle kanan acute, tan=opposite/adjacent: rasio dua kaki, bukan hypotenuse. Contoh ray (−3,4), tan=−4/3, meskipun radius5; ray parallel (6,−8) memberi sama karena ray opposite memiliki slope sama. Jika a=0, arah vertikal, tan tidak terdefinisi (b≠0). Null vector bukan ray. 
 
 Domain tan: R kecuali x=π/2+kπ, k∈Z. Karena cos nol persis titik tersebut dan sin ±1, tidak ada pembatalan. Tanda QI+, QII−, QIII+, QIV−; pada horizontal rays tan0=tanπ=0. Tan negative angle odd: tan(−x)=−tan x. Dari sin(x+π)=−sin x dan cos(x+π)=−cos x, quotient tetap, jadi period π. Ini period terkecil positive: tan T=tan0=0 memaksa T∈πZ. 
-Tangen slope dari garis melalui origin y=mx ialah m=b/a. Untuk garis umum y=mx+c, pilih vektor arah (1,m) atau (−1,−m); kedua tan sama. Tidak memakai origin coordinate dari titik pada garis umum secara langsung. Sebagai contoh garis y=−2x+5 mempunyai slope−2 dari difference dua titik, sedangkan P=(1,3) pada garis memberi y/x=3 yang bukan slope. Vertical line tidak mempunyai slope finite. Jika dua garis nonvertical perpendicular, slopes m₁m₂=−1 (dot product (1,m1)·(1,m2)=0), atau horizontal dan vertikal sebagai kasus terpisah.
+Tangen slope dari garis melalui origin y=mx ialah m=b/a. Untuk garis umum y=mx+c, pilih vektor arah (1,m) atau (−1,−m); kedua tan sama. Tidak memakai origin coordinate dari titik pada garis umum secara langsung.
+
+Sebagai contoh garis y=−2x+5 mempunyai slope−2 dari difference dua titik, sedangkan P=(1,3) pada garis memberi y/x=3 yang bukan slope. Vertical line tidak mempunyai slope finite. Jika dua garis nonvertical perpendicular, slopes m₁m₂=−1 (dot product (1,m1)·(1,m2)=0), atau horizontal dan vertikal sebagai kasus terpisah.
 
 Nilai tan special:
 - θ=π/6 →(1/2)/(√3/2)=1/√3=√3/3.
@@ -51807,7 +52837,9 @@ Nilai tan special:
 - θ=π/3 →√3.
 - θ=0 →0; θ=π/2 tak terdefinisi, bukan angka infinity yang bisa dipakai membagi.
  
-Jika tan=t real, sin=t cos, maka identitas sin²+cos²=1 ⇒(1+t²)cos²=1. Jadi **semua pasangan** $(\cos,\sin)=(\varepsilon/\sqrt{1+t^2},\varepsilon t/\sqrt{1+t^2})$, ε=±1 (kedua terkait tanda). Misalnya t=−3/2, cos=±2/√13, sin=∓3/√13. Tanda bukan dua pilihan independen. t=0, sin0, cos±1 (arah 0 atau π). Jika interval acute, cos positive. Bila hanya ingin θ∈(−π/2,π/2), tan memiliki satu solusi tiap t karena monotonic dan unbounded, inverse tan diperkenalkan secara konseptual, fungsi inverse terperinci di bab fungsi. 
+Jika tan=t real, sin=t cos, maka identitas sin²+cos²=1 ⇒(1+t²)cos²=1. Jadi **semua pasangan** $(\cos,\sin)=(\varepsilon/\sqrt{1+t^2},\varepsilon t/\sqrt{1+t^2})$, ε=±1 (kedua terkait tanda). Misalnya t=−3/2, cos=±2/√13, sin=∓3/√13.
+
+Tanda bukan dua pilihan independen. t=0, sin0, cos±1 (arah 0 atau π). Jika interval acute, cos positive. Bila hanya ingin θ∈(−π/2,π/2), tan memiliki satu solusi tiap t karena monotonic dan unbounded, inverse tan diperkenalkan secara konseptual, fungsi inverse terperinci di bab fungsi.
 
 Fungsi reciprocal:
 
@@ -51886,7 +52918,11 @@ dari bagi dengan sin² (sin≠0). Tidak memperluas identitas algebra ke titik ya
 
 ##### 2. Grafik dan limit intuitif
 
-Di 0≤x<π/2, sin naik 0→1, cos turun 1→0, maka reciprocal 1/cos positif naik, produk sin·1/cos naik. Dekat π/2 dari kiri, sin→1 dan cos→0⁺ sehingga tan→+∞. Pada −π/2<x≤0, tan odd memberi monotonic naik dari −∞ ke0; seluruh interval (−π/2,π/2) naik. Untuk interval (π/2,3π/2) dan (−3π/2,−π/2), gunakan period π. Di antara setiap dua asimtot vertikal x=π/2+kπ, tan continuous dan strictly increasing; di asimtot tidak ada titik grafik. Nilai dari kanan π/2 menuju −∞, bukan "melompat" dari finite ke finite. Bukti monotonic untuk seluruh branch dapat juga dari slope oriented direction, dan dengan rumus penjumlahan berikut sin difference/two positive cos in interval. Continuity unit circle digunakan secara geometris; formal limit akan dikembangkan dalam Calculus.
+Di 0≤x<π/2, sin naik 0→1, cos turun 1→0, maka reciprocal 1/cos positif naik, produk sin·1/cos naik. Dekat π/2 dari kiri, sin→1 dan cos→0⁺ sehingga tan→+∞. Pada −π/2<x≤0, tan odd memberi monotonic naik dari −∞ ke0; seluruh interval (−π/2,π/2) naik.
+
+Untuk interval (π/2,3π/2) dan (−3π/2,−π/2), gunakan period π. Di antara setiap dua asimtot vertikal x=π/2+kπ, tan continuous dan strictly increasing; di asimtot tidak ada titik grafik. Nilai dari kanan π/2 menuju −∞, bukan "melompat" dari finite ke finite.
+
+Bukti monotonic untuk seluruh branch dapat juga dari slope oriented direction, dan dengan rumus penjumlahan berikut sin difference/two positive cos in interval. Continuity unit circle digunakan secara geometris; formal limit akan dikembangkan dalam Calculus.
 
 Kotangen standard =tan(π/2−x), karena complementary identities; setiap branch (kπ,(k+1)π) turun dari +∞ ke−∞, nol di π/2+kπ, vertical asymptotes kπ. Bila memakai reciprocal literal 1/tan, muncul lubang tambahan pada zeros cot yang merupakan x dengan tan undefined; standard melengkapi dengan nilai0 yang limitnya 0. 
 Secant/cosecant: reciprocal cos/sin, masing-masing tak terdefinisi pada zero denominator. Pada bagian dengan cos positive, sec≥1 dengan minimum1 pada x=2kπ; dengan cos negative, sec≤−1 dengan maximum−1 pada π+2kπ. Csc analog shift quarter turn. Grafik memiliki cabang dari −∞ hingga−1 atau1 hingga+∞, bukan sin/cos yang dibalik secara vertical saja. 
@@ -51897,10 +52933,14 @@ Buat sampel nilai θ=0,π/6,π/4,π/3,π/2,π,3π/2 dan lanjutkan modulo; titik 
 
 ##### 3. Pengukuran, geometri lintasan dan pantulan ideal
 
-Model tinggi: jarak horizontal d ke basis menara, ray pengamatan ke puncak membentuk elevation θ terhadap **horizontal** setinggi mata. Jika mata berada h0 di atas basis, tinggi total h=h0+d tanθ. Jika observer ground-level dengan h0=0, h=d tanθ. Contoh d=70 m, h0=1.6 m, θ=π/4, h=71.6 m. Untuk puncak dengan sudut terhadap ray yang menunjuk ke **basis langsung**, bukan horizontal, angle yang terukur ialah jumlah sudut elevation dan depression; perlu h0 atau ukuran arah horizontal, tidak cukup langsung h=d tanθ tanpa asumsi. R1 exercise9 menyederhanakan dengan mata pada ground-level; kita nyatakan asumsi. 
+Model tinggi: jarak horizontal d ke basis menara, ray pengamatan ke puncak membentuk elevation θ terhadap **horizontal** setinggi mata. Jika mata berada h0 di atas basis, tinggi total h=h0+d tanθ. Jika observer ground-level dengan h0=0, h=d tanθ.
+
+Contoh d=70 m, h0=1.6 m, θ=π/4, h=71.6 m. Untuk puncak dengan sudut terhadap ray yang menunjuk ke **basis langsung**, bukan horizontal, angle yang terukur ialah jumlah sudut elevation dan depression; perlu h0 atau ukuran arah horizontal, tidak cukup langsung h=d tanθ tanpa asumsi. R1 exercise9 menyederhanakan dengan mata pada ground-level; kita nyatakan asumsi.
 Model balloon: d=240 m, tanθ=√3 pada θ=π/3, tinggi=240√3 m. Triangle dengan observer di garis perpendicular terhadap lintasan dan travelled distance s: hypotenuse c=√(d²+s²), sin=s/c, cos=d/c, tan=s/d. Contoh d=3 km,s=4 km memberi sin4/5,cos3/5,tan4/3. Tidak memerlukan pengukuran langsung objek. Ini model hipotetis, bukan panduan pelacakan.
 
-**Pantulan biliar (model ideal R1 p271).** Kita bentuk rectangle width W=8, height H=12 (berbeda dari source 7×10), origin O=(0,0), B=(W,0), C=(W,H), P=(0,p) dengan p=7. Benda kecil bergerak dari P menuju kanan-bawah membuat sudut acute θ terhadap **vertikal ke bawah**, bukan horizontal. t=tanθ>0. Law of reflection: komponen normal terhadap dinding berubah tanda, tangential tetap (model tanpa spin, friction, radius). Tujuan menghitung jarak untuk urutan hit bottom Q→right M→top N. 
+**Pantulan biliar (model ideal R1 p271).** Kita bentuk rectangle width W=8, height H=12 (berbeda dari source 7×10), origin O=(0,0), B=(W,0), C=(W,H), P=(0,p) dengan p=7. Benda kecil bergerak dari P menuju kanan-bawah membuat sudut acute θ terhadap **vertikal ke bawah**, bukan horizontal. t=tanθ>0.
+
+Law of reflection: komponen normal terhadap dinding berubah tanda, tangential tetap (model tanpa spin, friction, radius). Tujuan menghitung jarak untuk urutan hit bottom Q→right M→top N.
 Perpindahan awal mesti Δy=−p, Δx=p t. Maka Q=(p t,0). Syarat 0<pt<W agar Q berada dalam sisi bawah (bukan corner). d(O,Q)=pt; d(P,Q)=p√(1+t²); d(Q,B)=W−pt. Setelah pantul bottom, Δy positif dan ratio Δx/Δy=t. Sampai vertical wall x=W:
 
 ```math
@@ -52042,7 +53082,9 @@ Product-to-sum untuk m,n integer (nyatanya berlaku semua real):
 
 Bukti: expand cos sum/diff; kurangkan dua persamaan menghasilkan 2 sin·sin, jumlahkan memberi 2 cos·cos. Expand sin sum/diff; jumlah memberi 2 sin·cos. Tanda penting pada perbedaan. Sebaliknya dapat mengurai sum dua fungsi melalui ganti A=(u+v)/2, B=(u−v)/2, misal sin u+sin v=2sin((u+v)/2)cos((u−v)/2). Ini pengembangan yang akan membantu kalkulus integrasi, bukan komposisi musik.
 
-Optimisasi model matematis: panjang horizontal suatu aliran air ideal diberikan d(θ)=2K sinθ cosθ, K>0 tetap dan 0≤θ≤π/2. Gunakan sin2θ: d=K sin2θ≤K. Kesamaan jika 2θ=π/2, θ=π/4 (45°), karena 2θ∈[0,π]. Endpoint θ=0 atauπ/2 memberi d=0. Jika arah/level/nozzle berbeda atau efek tahanan lingkungan, model tidak otomatis berlaku. R1 memberi dua latihan serupa bentuk 2v²/g sinθ cosθ dan 2c sinθ cosθ; kita menganalisis **ekspresi fungsi** untuk v,g,c konstanta positif, bukan klaim akurasi dunia fisik. Batas maksimum masing-masing v²/g dan c diperoleh karena amplitude pengali. 
+Optimisasi model matematis: panjang horizontal suatu aliran air ideal diberikan d(θ)=2K sinθ cosθ, K>0 tetap dan 0≤θ≤π/2. Gunakan sin2θ: d=K sin2θ≤K. Kesamaan jika 2θ=π/2, θ=π/4 (45°), karena 2θ∈[0,π]. Endpoint θ=0 atauπ/2 memberi d=0.
+
+Jika arah/level/nozzle berbeda atau efek tahanan lingkungan, model tidak otomatis berlaku. R1 memberi dua latihan serupa bentuk 2v²/g sinθ cosθ dan 2c sinθ cosθ; kita menganalisis **ekspresi fungsi** untuk v,g,c konstanta positif, bukan klaim akurasi dunia fisik. Batas maksimum masing-masing v²/g dan c diperoleh karena amplitude pengali.
 
 ##### 6. Dari polar rotation ke matriks
 
@@ -52075,7 +53117,9 @@ Rotasi arbitrary center C=(a,b) bukan linear terhadap origin kecuali C=O atau φ
 
 Dilation relative origin factor r ialah matrix diag(r,r), image (rx,ry). Mixed dilation F_{a,b} dari Bab 8.3 diagonal (a,b) (x,y)→(ax,by). Jika a,b nonzero, inverses diag(1/a,1/b); jika salah satu nol, tidak injective di plane. Norm faktor sama jika |a|=|b|, tetapi isometri hanya |a|=|b|=1. Reflection in x-axis represented diag(1,−1). Tidak semua 2×2 matrices rotation: M=((2,0),(0,1)) stretches x, M=((1,1),(0,1)) shears (1,1)→(2,1) changing length. 
 
-Komposisi matriks rotation (preview): Rφ setelah Rψ ⇒ R_{φ+ψ}. Perhatikan urutan multiplication matrix ditentukan action pada vector: Rφ Rψ P. Kita dapat menguji entri dengan addition identities, misalnya (1,1)=cosφ cosψ−sinφ sinψ=cos(φ+ψ); (1,2)=−cosφ sinψ−sinφ cosψ=−sin(...); baris kedua analog. Secara object matrix relation RφRψ=R_{φ+ψ}=RψRφ **untuk rotation center origin**. Inverse R_{−φ}, transpose Rφ^T=R_{−φ}. Teori general matrix multiplication, rank, basis, determinant, dan linear transformations menjadi target Linear Algebra; bab ini cukup interpretasi konkret.
+Komposisi matriks rotation (preview): Rφ setelah Rψ ⇒ R_{φ+ψ}. Perhatikan urutan multiplication matrix ditentukan action pada vector: Rφ Rψ P. Kita dapat menguji entri dengan addition identities, misalnya (1,1)=cosφ cosψ−sinφ sinψ=cos(φ+ψ); (1,2)=−cosφ sinψ−sinφ cosψ=−sin(...); baris kedua analog.
+
+Secara object matrix relation RφRψ=R_{φ+ψ}=RψRφ **untuk rotation center origin**. Inverse R_{−φ}, transpose Rφ^T=R_{−φ}. Teori general matrix multiplication, rank, basis, determinant, dan linear transformations menjadi target Linear Algebra; bab ini cukup interpretasi konkret.
 
 ##### 7. Latihan bertingkat
 
@@ -52577,7 +53621,9 @@ Target 20/25. Periksa domain dan tanda; buktikan identitas, jangan sekadar tulis
 24. diag(2,−3), not isometry because norms generally change.
 25. Apply addition identities to four entries (or action on polar θ→θ+ψ+φ); for same origin rotations commute, not general matrices.
 
-**Audit:** seluruh R1 §§11.4–11.6 hlm.266–280 dan keluarga akhir telah dicakup: tan/cot/sec/csc domain, table all signed multiples, graph branches, slope, tan-known sign pairs, model height/distance/balloon and billiards 7 distances plus general t and sin with feasibility; sum/difference proof two axes, double/half/multiple-angle sign and SC formulas, exact π/12 multiples, all product-to-sum, bounded optimization, matrix coordinate proof via polar, all 10 rotations ×10 new points plus dilation and matrix composition. P270 cot reciprocal domain and p276 missing quadrant clarified; Fig.11-28 p271 and p280 exercised visually. All source families covered with original examples. Next Bab 11.2 analytic geometry; R1 chapter 11 coverage fully complete.
+**Audit:** seluruh R1 §§11.4–11.6 hlm.266–280 dan keluarga akhir telah dicakup: tan/cot/sec/csc domain, table all signed multiples, graph branches, slope, tan-known sign pairs, model height/distance/balloon and billiards 7 distances plus general t and sin with feasibility; sum/difference proof two axes, double/half/multiple-angle sign and SC formulas, exact π/12 multiples, all product-to-sum, bounded optimization, matrix coordinate proof via polar, all 10 rotations ×10 new points plus dilation and matrix composition. P270 cot reciprocal domain and p276 missing quadrant clarified; Fig.11-28 p271 and p280 exercised visually.
+
+All source families covered with original examples. Next Bab 11.2 analytic geometry; R1 chapter 11 coverage fully complete.
 
 #### Bab 11.2 — Geometri analitik: garis, parabola, elips dan hiperbola
 
@@ -52675,7 +53721,11 @@ X^2+(Y-p)^2=(Y+p)^2\iff X^2=4pY.
 
 Kedua jarak nonnegative, square equality equivalent asli. Jadi lokus exactly parabola dengan a=1/(4p). Jika p<0, opens down. Sideways X=Y²/(4p) focus(h+p,k),directrix x=h−p. Contoh y=2x²: p=1/8, focus (0,1/8), directrix y=−1/8. Source p296 menyebut optical focus tanpa derivasi; kita tambahkan pembuktian jarak dan model di bawah.
 
-Model pantulan ideal: parabola horizontal Y²=4pX,p>0; parameter point P=(pt²,2pt), focus F=(p,0). Tangent direction D=(t,1) from algebraic tangent line $X=pt^{2}+t(Y-2pt)$ (substitusi yields $(Y-2pt)^2=0$ sebagai intersection tunggal), normal N=(1,−t). Ray incoming horizontal from positive x toward mirror has direction I=(−1,0). Reflect direction across tangent line $I'=I-2(I\cdot N)/(N\cdot N)N$, giving $I'=((1-t^{2})/(1+t^{2}),-2t/(1+t^{2}))$. F−P=p(1−t²,−2t)=p(1+t²)I', positive scalar. Maka outgoing ray menuju focus. Ini hukum ideal geometric reflection, tanpa wave/material optics; parabola mirror can focus rays parallel axis, not every incoming horizontal ray regardless direction/side. 
+Model pantulan ideal: parabola horizontal Y²=4pX,p>0; parameter point P=(pt²,2pt), focus F=(p,0). Tangent direction D=(t,1) from algebraic tangent line $X=pt^{2}+t(Y-2pt)$ (substitusi yields $(Y-2pt)^2=0$ sebagai intersection tunggal), normal N=(1,−t).
+
+Ray incoming horizontal from positive x toward mirror has direction I=(−1,0). Reflect direction across tangent line $I'=I-2(I\cdot N)/(N\cdot N)N$, giving $I'=((1-t^{2})/(1+t^{2}),-2t/(1+t^{2}))$. F−P=p(1−t²,−2t)=p(1+t²)I', positive scalar.
+
+Maka outgoing ray menuju focus. Ini hukum ideal geometric reflection, tanpa wave/material optics; parabola mirror can focus rays parallel axis, not every incoming horizontal ray regardless direction/side.
    
 ![Parabola dan lokasi fokus](books/basic-math/assets/analytic-parabola.svg)
 
@@ -52687,7 +53737,9 @@ Mixed stretch F_ab(x,y)=(ax,by), a,b>0. Unit circle x²+y²=1 gives image (u,v) 
 \frac{u^2}{a^2}+\frac{v^2}{b^2}=1.
 ```
 
-Converse: if (u,v) satisfies, choose x=u/a,y=v/b; then norm1 and F_ab(x,y)=(u,v). **Perbaikan cetak R1 p298:** pembuktian arah balik tercetak y=u/b (diverifikasi visual); benar y=v/b, karena v=by. Jika mengambil u/b, F_ab yields (u,u), salah kecuali u=v. Dua inklusi menjaga equality kurva. Jika a atau b=0, mixed image menjadi segment/point (bukan ellipse nondegenerate), karena inverse division by zero unavailable. Untuk a,b nonzero bertanda, shape uses absolute values, tetapi R1 memilih positive. 
+Converse: if (u,v) satisfies, choose x=u/a,y=v/b; then norm1 and F_ab(x,y)=(u,v). **Perbaikan cetak R1 p298:** pembuktian arah balik tercetak y=u/b (diverifikasi visual); benar y=v/b, karena v=by. Jika mengambil u/b, F_ab yields (u,u), salah kecuali u=v.
+
+Dua inklusi menjaga equality kurva. Jika a atau b=0, mixed image menjadi segment/point (bukan ellipse nondegenerate), karena inverse division by zero unavailable. Untuk a,b nonzero bertanda, shape uses absolute values, tetapi R1 memilih positive.
    
 Translation center (h,k):
 
@@ -52721,7 +53773,9 @@ Because a>c, sqrt= a−c cosθ. Other distance a+c cosθ. Sum=2a. Conversely if 
 
 ##### 5. Hiperbola rectangular: reciprocal, domain dan asimtot
 
-Untuk $xy=c$, c≠0, x dan y tidak boleh nol, sehingga ekuivalen y=c/x dengan domain x∈R\{0}. Jika c>0, sign x,y sama ⇒ branches QI,QIII. Jika c<0, signs opposite ⇒ QII,QIV. Fungsi odd: f(−x)=−f(x), symmetry origin. Karena xy symmetric under swap x,y, graph juga symmetric pada y=x; dengan central reflection, juga y=−x. Jika c=0, equation xy=0 berarti union axes x=0 atau y=0, bukan hyperbola nondegenerate, dan tidak ekuivalen y=0/x tanpa menjaga vertical branch. R1 menyatakan bentuk c number, kita tambahkan syarat yang perlu. 
+Untuk $xy=c$, c≠0, x dan y tidak boleh nol, sehingga ekuivalen y=c/x dengan domain x∈R\{0}. Jika c>0, sign x,y sama ⇒ branches QI,QIII. Jika c<0, signs opposite ⇒ QII,QIV. Fungsi odd: f(−x)=−f(x), symmetry origin.
+
+Karena xy symmetric under swap x,y, graph juga symmetric pada y=x; dengan central reflection, juga y=−x. Jika c=0, equation xy=0 berarti union axes x=0 atau y=0, bukan hyperbola nondegenerate, dan tidak ekuivalen y=0/x tanpa menjaga vertical branch. R1 menyatakan bentuk c number, kita tambahkan syarat yang perlu.
 
 Behavior: c>0, pada x>0, jika x bertambah maka c/x berkurang; pada x<0, untuk x1<x2<0, 1/x1 >1/x2 (misal −4<−2 ⇒−1/4>−1/2), juga strictly decreasing. Pada c<0 kebalikannya increasing setiap branch. Dekat x=0 dari kanan, magnitude c/x arbitrarily large; dari kiri sign opposite. Saat x→±∞, y→0 karena |c|/|x|→0. Jadi asimtot vertical x=0, horizontal y=0. Tidak menyatakan curve menyentuh axis di x infinity yang bukan titik real; kedua axes tidak pernah dicapai untuk c≠0.
 
@@ -52748,7 +53802,9 @@ For rational form $y=(ax+b)/(cx+d), c\ne0$, domain cx+d≠0; perform division:
 y=\frac a c+\frac{bc-ad}{c^2}\frac1{x+d/c}.
 ```
 
-Check expansion: a/c + [(bc−ad)/c²]/(x+d/c) = [a(cx+d)+(bc−ad)]/[c(cx+d)] = (ax+b)/(cx+d). Center h=−d/c,k=a/c, product constant C=(bc−ad)/c². If C=0, constant y=k with hole x=h, not entire line, because original rational excludes h. If C≠0, curve rectangular hyperbola. Example $y=(3x+7)/(x-2)=3+13/(x-2)$; h=2,k=3,C=13. Another $y=(-2x+1)/(x+4)=-2+9/(x+4)$, C=9. If denominator linear coefficient c=0 but d≠0, rational expression reduces line, not hyperbola. If c=d=0 undefined all inputs. 
+Check expansion: a/c + [(bc−ad)/c²]/(x+d/c) = [a(cx+d)+(bc−ad)]/[c(cx+d)] = (ax+b)/(cx+d). Center h=−d/c,k=a/c, product constant C=(bc−ad)/c². If C=0, constant y=k with hole x=h, not entire line, because original rational excludes h. If C≠0, curve rectangular hyperbola.
+
+Example $y=(3x+7)/(x-2)=3+13/(x-2)$; h=2,k=3,C=13. Another $y=(-2x+1)/(x+4)=-2+9/(x+4)$, C=9. If denominator linear coefficient c=0 but d≠0, rational expression reduces line, not hyperbola. If c=d=0 undefined all inputs.
    
 Line intersection with y=mx+b:
 
@@ -52758,7 +53814,9 @@ Line intersection with y=mx+b:
 
 Set X=x−h, e=mh+b−k: $mX^{2}+eX-c=0$. If m≠0, quadratic classify Δ=e²+4mc; since c≠0, root X=0 impossible. If m=0, equation eX=c: when e≠0 unique X, when e=0 no solution (horizontal asymptote). Vertical x=r similarly one point if r≠h, none if r=h. Example $(x-1)(y+2)=3,y=x+1$, X=x−1,Y=x+3=X+4; X²+4X−3=0 ⇒X=−2±√7, x=−1±√7, y=±√7, same sign. Example y=1/x with line y=−x gives x²=−1 no real. Line y=−x+2 gives x²−2x+1=0 tangent (1,1). 
    
-Physical illustrative inverse relationship in R1 p303: magnitude scales like k/x on positive distance axis. Distance is nonnegative; if referring to both sides of origin x coordinate real but x≠0, distance is |x|, hence magnitude f=k/|x| for k>0, not negative force magnitude on left. A signed component with direction can instead be k/x for repulsive along x-axis (positive for x>0, negative for x<0). This distinction model quantity versus signed coordinate avoids interpreting a negative number as negative magnitude. No claim this inverse-distance physical law universally holds; source assumes a particular hypothetical model. 
+Physical illustrative inverse relationship in R1 p303: magnitude scales like k/x on positive distance axis. Distance is nonnegative; if referring to both sides of origin x coordinate real but x≠0, distance is |x|, hence magnitude f=k/|x| for k>0, not negative force magnitude on left. A signed component with direction can instead be k/x for repulsive along x-axis (positive for x>0, negative for x<0).
+
+This distinction model quantity versus signed coordinate avoids interpreting a negative number as negative magnitude. No claim this inverse-distance physical law universally holds; source assumes a particular hypothetical model.
    
 ![Hiperbola reciprocal dan asimtot](books/basic-math/assets/analytic-reciprocal.svg)
 
@@ -53349,7 +54407,11 @@ Target 20/25. Tuliskan bentuk canonical, domain, center/vertex, axes/asymptotes,
 24. pair lines x=±2y.
 25. Division by zero not defined; one-sided limits diverge, no graph point at x=0.
 
-**Audit:** R1 Bab 12 §§1–5 hlm.281–310 dibaca utuh hingga Part Four. R1 p298 inverse ellipse y=u/b diperiksa visual dan diperbaiki v/b, p292 positive squared value dibatasi x≠0, c=0 reciprocal degenerates, p303 signed magnitude dibedakan domain. Semua keluarga line including irrational/fractions/slope/parametric/parallel/intersections, parabola circle square completion (both directions/signs/vertical), ellipse normalization and line intersection, 26 families hyperbola rational/shift/factor plus line intersections, all rotation signs, proof forward/inverse and positive dilation commute. Lokus fokus/directrix, optical ideal, general conic degeneracy and focal properties are original depth extensions. All exercises original. R1 Bab12 selesai.
+**Audit:** R1 Bab 12 §§1–5 hlm.281–310 dibaca utuh hingga Part Four. R1 p298 inverse ellipse y=u/b diperiksa visual dan diperbaiki v/b, p292 positive squared value dibatasi x≠0, c=0 reciprocal degenerates, p303 signed magnitude dibedakan domain.
+
+Semua keluarga line including irrational/fractions/slope/parametric/parallel/intersections, parabola circle square completion (both directions/signs/vertical), ellipse normalization and line intersection, 26 families hyperbola rational/shift/factor plus line intersections, all rotation signs, proof forward/inverse and positive dilation commute.
+
+Lokus fokus/directrix, optical ideal, general conic degeneracy and focal properties are original depth extensions. All exercises original. R1 Bab12 selesai.
 
 #### Bab 12.1 A — Fungsi, polinomial sebagai fungsi dan grafik
 
@@ -53373,7 +54435,9 @@ Target 20/25. Tuliskan bentuk canonical, domain, center/vertex, axes/asymptotes,
 
 R1 memakai istilah *function* ketika input/output adalah bilangan; untuk *mapping* yang lebih umum Bab 14. Konvensi modern fungsi mencakup himpunan arbitrary; dalam bagian ini domain D⊆R, kodomain R, kecuali dinyatakan lain. Tulis f:D→R, x↦f(x). f adalah keseluruhan aturan, f(x) satu nilai. Ungkapan "misalkan f(x) sebuah fungsi" informal menghilangkan quantifier; secara tepat "definisikan f pada D dengan f(x)=... untuk setiap x∈D". 
    
-Contoh f(x)=x², domain seluruh R, range [0,∞). f(−3)=9, f(3)=9; fungsi boleh dua input memberi output sama. g(x)=x+2, domain/range R. h(x)=7 konstan, range{7}. Fungsi akar kuadrat √x domain [0,∞), value principal nonnegative; fungsi akar kubik ∛x domain R, value ∛(−8)=−2. Akar pangkat4 real domain [0,∞), ∜81=3. Reciprocals 1/x domain R\{0}; f(2/3)=3/2,f(−2/5)=−5/2. Untuk f(x)=1/(x²−3), domain excludes ±√3; f(2)=1. f(x)=√(x+2)/(x−1) domain x≥−2 dan x≠1, irisan dua conditions. 
+Contoh f(x)=x², domain seluruh R, range [0,∞). f(−3)=9, f(3)=9; fungsi boleh dua input memberi output sama. g(x)=x+2, domain/range R. h(x)=7 konstan, range{7}. Fungsi akar kuadrat √x domain [0,∞), value principal nonnegative; fungsi akar kubik ∛x domain R, value ∛(−8)=−2.
+
+Akar pangkat4 real domain [0,∞), ∜81=3. Reciprocals 1/x domain R\{0}; f(2/3)=3/2,f(−2/5)=−5/2. Untuk f(x)=1/(x²−3), domain excludes ±√3; f(2)=1. f(x)=√(x+2)/(x−1) domain x≥−2 dan x≠1, irisan dua conditions.
    
 Aturan tidak harus formula continuous: d(x)=0 jika x rasional,1 jika irasional. Unique output karena setiap real either rational atau irasional exclusive. d(3/5)=0,d(−2)=0,d(√2)=1. Tidak perlu algorithm decimal finite untuk memutuskan semua input; definisi matematis jelas. Data tabel hypothetical:
    
@@ -53403,7 +54467,9 @@ Pada domain bersama, zero function 0(x)=0, one function1(x)=1. Hukum closure, co
 $((f+g)h)(x)=(f(x)+g(x))h(x)=f(x)h(x)+g(x)h(x)=(fh+gh)(x).$
 Karena x arbitrary, (f+g)h=fh+gh. **R1 p316 baris terakhir pembuktian tercetak (fh+fg)(x)** (visual verified), tidak konsisten; bentuk benar fh+gh dari dua suku yang dikalikan h. Jangan menjiplak typo. 
    
-Fungsi genap apabila domain symmetric (x∈D ⇒−x∈D) dan f(−x)=f(x); graph symmetric y-axis. Fungsi ganjil iff f(−x)=−f(x); graph symmetric origin. Definisi R1 menyebut semua real, tetapi exercises tan/cot (domain bukan seluruh real) tetap dinilai dengan domain symmetric alami. Contoh x² dan |x| genap; x³ dan 1/x on nonzero ganjil; function defined piecewise f(x)=1/x if x≠0, f(0)=0 juga ganjil, tetapi berbeda dari reciprocal dengan natural domain. Constant nonzero genap not odd; zero function both. f(x)=x²+x neither (check f(1)=2,f(−1)=0). Jika odd domain contains0, f(0)=−f(0) ⇒f(0)=0; tidak menjamin odd hanya karena f(0)=0.
+Fungsi genap apabila domain symmetric (x∈D ⇒−x∈D) dan f(−x)=f(x); graph symmetric y-axis. Fungsi ganjil iff f(−x)=−f(x); graph symmetric origin. Definisi R1 menyebut semua real, tetapi exercises tan/cot (domain bukan seluruh real) tetap dinilai dengan domain symmetric alami.
+
+Contoh x² dan |x| genap; x³ dan 1/x on nonzero ganjil; function defined piecewise f(x)=1/x if x≠0, f(0)=0 juga ganjil, tetapi berbeda dari reciprocal dengan natural domain. Constant nonzero genap not odd; zero function both. f(x)=x²+x neither (check f(1)=2,f(−1)=0). Jika odd domain contains0, f(0)=−f(0) ⇒f(0)=0; tidak menjamin odd hanya karena f(0)=0.
    
 Sin odd, cos even, tan odd on its domain, cot odd; sin², cos², tan² even on respective domains. Sum of two evens is even; sum of odds odd; mixed generally neither but can be even/odd if one zero. Product parity: odd·odd even (two minus cancel); even·odd odd; even·even even. Proof for each at −x. 
    
@@ -53417,9 +54483,17 @@ At −x, f_e same, f_o changes sign; sum=f(x). Uniqueness: if f=e+o where e even
 
 ##### 3. Polinomial sebagai fungsi: akar dan keunikan representasi
 
-A polynomial function f:R→R has expression $f(x)=\sum_{k=0}^n a_k x^k$ with finite n≥0, coefficients real; term x^0=1 for constant polynomial convention even x=0. A formal polynomial and its function of real inputs can be distinguished conceptually; over R they correspond uniquely, as proved below. Polynomial f not identically zero can be written with leading coefficient a_n≠0; degree n. Missing powers coefficient0 (not absent from system of representation). Example f=−4x⁵+2x³−x−7 has coefficients [−4,0,2,0,−1,−7] descending. R1 p322 example polynomial has −7x³ but listed coefficient +7; signed coefficient must −7 (visual confirmed). Zero polynomial corresponds all coefficients0, has every real number root and no highest nonzero coefficient; degree undefined (sometimes −∞ convention in abstract algebra). Nonzero constant degree0 and no root. Root c if f(c)=0; one zero value not same as zero function. 
+A polynomial function f:R→R has expression $f(x)=\sum_{k=0}^n a_k x^k$ with finite n≥0, coefficients real; term x^0=1 for constant polynomial convention even x=0. A formal polynomial and its function of real inputs can be distinguished conceptually; over R they correspond uniquely, as proved below.
+
+Polynomial f not identically zero can be written with leading coefficient a_n≠0; degree n. Missing powers coefficient0 (not absent from system of representation). Example f=−4x⁵+2x³−x−7 has coefficients [−4,0,2,0,−1,−7] descending. R1 p322 example polynomial has −7x³ but listed coefficient +7; signed coefficient must −7 (visual confirmed).
+
+Zero polynomial corresponds all coefficients0, has every real number root and no highest nonzero coefficient; degree undefined (sometimes −∞ convention in abstract algebra). Nonzero constant degree0 and no root. Root c if f(c)=0; one zero value not same as zero function.
    
-Quadratic roots formula from Bab 4.3: a≠0, discriminant Δ. Δ<0 no real roots, Δ=0 one distinct potentially repeated, Δ>0 two distinct. If roots c1,c2 real (including equal), factor a(x−c1)(x−c2). If Δ<0, irreducible into real linear factors (but not complex, later). Higher degree no general easy factoring; theorem Abel–Ruffini states general polynomial of degree≥5 cannot be solved **in radicals** by one universal formula, not that each quintic has no roots/formulas/numerical methods. Source p322 describes this result without proving; we record status historical theorem, not require proof here. 
+Quadratic roots formula from Bab 4.3: a≠0, discriminant Δ. Δ<0 no real roots, Δ=0 one distinct potentially repeated, Δ>0 two distinct. If roots c1,c2 real (including equal), factor a(x−c1)(x−c2). If Δ<0, irreducible into real linear factors (but not complex, later).
+
+Higher degree no general easy factoring; theorem Abel–Ruffini states general polynomial of degree≥5 cannot be solved **in radicals** by one universal formula, not that each quintic has no roots/formulas/numerical methods.
+
+Source p322 describes this result without proving; we record status historical theorem, not require proof here.
 
 **Factor theorem using shifted powers (R1 proof).** For polynomial f of degree at most n and root c:
 write x=(x−c)+c. Expand each x^k=((x−c)+c)^k using repeated multiplication/distribution (binomial theorem generalized later); gives f(x)=b_0+b_1(x−c)+...+b_n(x−c)^n. At x=c all shifted powers k>0 vanish, hence b_0=f(c)=0. Factor:
@@ -53428,13 +54502,25 @@ write x=(x−c)+c. Expand each x^k=((x−c)+c)^k using repeated multiplication/d
 f(x)=(x-c)[b_1+b_2(x-c)+\dots+b_n(x-c)^{n-1}].
 ```
 
-Bracket polynomial g degree≤n−1. If f≠0, degree n≥1 and leading coefficient a_n nonzero, highest shifted power (x−c)^n comes only from a_n x^n and coefficient b_n=a_n, so g degree exactly n−1, leading coefficient a_n. Zero f can factor (x−c)*0 trivially, degree caveat. Converse if f=(x−c)g then f(c)=0, because 0 times g(c). Example f(x)=2x³−3x²−8x+12, c=2: f(2)=16−12−16+12=0, shift x=z+2: f=2(z³+6z²+12z+8)−3(z²+4z+4)−8z−16+12 =2z³+9z²+4z, factor z(2z²+9z+4) ⇒ (x−2)(2x²+x−6). Check by multiplication. 
-   
-**Root bound.** Nonzero polynomial degree n has at most n distinct real roots. For n=0 constant nonzero no roots. For n≥1, if there is root c1, factor f=(x−c1)g degree n−1. If c2≠c1 also root, evaluate 0=(c2−c1)g(c2) ⇒g(c2)=0 because nonzero factor. Repeat for distinct roots. After at most n factors, remaining polynomial constant nonzero (leading coefficient unchanged). Any new root not among factors gives product nonzero. Thus at most n distinct. Repeated roots might permit multiplicity, e.g. x² has root0 with multiplicity2 but one distinct. This proof is iterative decreasing degree, can cast as induction later. It doesn't say all degree n polynomials attain n real roots; f=x²+1 none, g=(x²+1)x one, h=x⁴+1 none. 
-   
-**Uniqueness.** Suppose two expressions equal for every real x, pad lower degree with zeros and subtract. Difference polynomial vanishes for all real x (infinitely many roots). If any difference coefficient nonzero, choose highest nonzero degree m; root bound says at most m, contradiction. Therefore coefficients equal all, leading degree uniquely determined. This explains why comparing coefficients is legitimate, not mere pattern matching. Test finitely many inputs only enough if known degree bound: at least n+1 distinct inputs for two polys degree≤n. Example x(x−1)(x−2) and zero agree at 0,1,2 but different elsewhere, three tests not sufficient for degree3. This fact relies on infinite field R, not universal over arbitrary finite sets of inputs. 
+Bracket polynomial g degree≤n−1. If f≠0, degree n≥1 and leading coefficient a_n nonzero, highest shifted power (x−c)^n comes only from a_n x^n and coefficient b_n=a_n, so g degree exactly n−1, leading coefficient a_n.
 
-deg(fg)=deg f+deg g for both nonzero: highest term a_n b_m x^{n+m} unique pair of leading terms, coefficient nonzero in R, all other exponent lower. Sum degree≤max; can cancel top term causing lower degree or zero. If degree3 polynomial factors f=gh with deg g,deg h≥1, sum degrees3 ⇒one degree1 and other2; real linear factor has real root, hence f has root. Even if cubic irreducible over Q, it has real root by other continuity argument (later), but this exercise is conditional on factorization. 
+Zero f can factor (x−c)*0 trivially, degree caveat. Converse if f=(x−c)g then f(c)=0, because 0 times g(c). Example f(x)=2x³−3x²−8x+12, c=2: f(2)=16−12−16+12=0, shift x=z+2: f=2(z³+6z²+12z+8)−3(z²+4z+4)−8z−16+12 =2z³+9z²+4z, factor z(2z²+9z+4) ⇒ (x−2)(2x²+x−6). Check by multiplication.
+   
+**Root bound.** Nonzero polynomial degree n has at most n distinct real roots. For n=0 constant nonzero no roots. For n≥1, if there is root c1, factor f=(x−c1)g degree n−1. If c2≠c1 also root, evaluate 0=(c2−c1)g(c2) ⇒g(c2)=0 because nonzero factor.
+
+Repeat for distinct roots. After at most n factors, remaining polynomial constant nonzero (leading coefficient unchanged). Any new root not among factors gives product nonzero. Thus at most n distinct. Repeated roots might permit multiplicity, e.g. x² has root0 with multiplicity2 but one distinct.
+
+This proof is iterative decreasing degree, can cast as induction later. It doesn't say all degree n polynomials attain n real roots; f=x²+1 none, g=(x²+1)x one, h=x⁴+1 none.
+   
+**Uniqueness.** Suppose two expressions equal for every real x, pad lower degree with zeros and subtract. Difference polynomial vanishes for all real x (infinitely many roots). If any difference coefficient nonzero, choose highest nonzero degree m; root bound says at most m, contradiction.
+
+Therefore coefficients equal all, leading degree uniquely determined. This explains why comparing coefficients is legitimate, not mere pattern matching. Test finitely many inputs only enough if known degree bound: at least n+1 distinct inputs for two polys degree≤n.
+
+Example x(x−1)(x−2) and zero agree at 0,1,2 but different elsewhere, three tests not sufficient for degree3. This fact relies on infinite field R, not universal over arbitrary finite sets of inputs.
+
+deg(fg)=deg f+deg g for both nonzero: highest term a_n b_m x^{n+m} unique pair of leading terms, coefficient nonzero in R, all other exponent lower. Sum degree≤max; can cancel top term causing lower degree or zero. If degree3 polynomial factors f=gh with deg g,deg h≥1, sum degrees3 ⇒one degree1 and other2; real linear factor has real root, hence f has root.
+
+Even if cubic irreducible over Q, it has real root by other continuity argument (later), but this exercise is conditional on factorization.
 
 Monic integer polynomial f(x)=x^n+a_{n-1}x^{n-1}+...+a_0. If integer c≠0 root, 0=f(c) implies a_0=−c(c^{n−1}+...+a_1) ⇒c divides constant term. c=0 root iff a_0=0; no finite divisor search on zero. General rational root theorem preview: p/q reduced and nonzero lead a_n, constant a0; cleared q^n, divisibility p|a0,q|a_n. No claim all candidates roots, evaluate. Example x³−2x²−5x+6 possible integer divisors ±1,±2,±3,±6; f(1)=0,f(−2)=0,f(3)=0; factor (x−1)(x+2)(x−3). 
    
@@ -53446,7 +54532,9 @@ Analog integer division: n,d positive, find q,r with n=qd+r, 0≤r<d. Example 45
    
 Division theorem over R[x]: for f polynomial, nonzero g, exist unique q,r with f=qg+r, r=0 or deg r<deg g. Source calls this Euclidean algorithm/division; distinction: *division with remainder* one stage, Euclidean algorithm repeated divisions finds GCD (future progression). 
    
-If deg f<deg g or f=0, q=0,r=f. Else choose lead term t=(a_n/b_m)x^{n-m} (g leading nonzero), subtract t g to cancel highest degree; remainder new degree lower or zero. Add t to quotient accumulator q. Repeat with degree strictly decreasing natural number, so terminate at r=0 or less than m. Invariant f=qg+current remainder at every step; initial q=0. This proves existence for any real coefficients (division by leading possible). If g constant nonzero, finish r=0. Uniqueness: if qg+r=q'g+r', then (q−q')g=r'−r. If q−q'≠0, left degree≥m, right zero or degree<m; contradiction. Therefore q=q',r=r'. 
+If deg f<deg g or f=0, q=0,r=f. Else choose lead term t=(a_n/b_m)x^{n-m} (g leading nonzero), subtract t g to cancel highest degree; remainder new degree lower or zero. Add t to quotient accumulator q. Repeat with degree strictly decreasing natural number, so terminate at r=0 or less than m.
+
+Invariant f=qg+current remainder at every step; initial q=0. This proves existence for any real coefficients (division by leading possible). If g constant nonzero, finish r=0. Uniqueness: if qg+r=q'g+r', then (q−q')g=r'−r. If q−q'≠0, left degree≥m, right zero or degree<m; contradiction. Therefore q=q',r=r'.
    
 Worked source-family example original f=5x³−2x²+4x−7, g=x²+2. First 5x, product5x³+10x, subtract:−2x²−6x−7. Next −2, product −2x²−4, subtract:−6x−3. Thus q=5x−2,r=−6x−3. Verification f=(5x−2)(x²+2)−6x−3; expand 5x³−2x²+10x−4−6x−3=f. R1 p325 example actual r=−3x+5 and g=x²+1, but equation (1) prints +3x+5; a later sentence calls g=x²+2. Correct by expansion: (4x−3)(x²+1)+(−3x+5)=4x³−3x²+x+2. This is a source correction, not reproduction of problem set. 
    
@@ -53460,13 +54548,19 @@ Common denominator method: R=f/g,S=u/v, domain g≠0,v≠0. Sum (fv+ug)/(gv). Ca
 
 Graph f:D→R = set of (x,f(x)) for x∈D. Every vertical line crosses at most one graph point. Restricted domain means graph no values outside. Parabola, trig, reciprocal from earlier chapters. 
    
-For f(x)=k/x² with k>0, x>0, decreasing; as x approaches0 positive large, as x→∞ tends0. If full domain nonzero, even, both positive branches. Model inverse-square magnitude uses distance d>0: units of coefficient depend quantity*d², no claim all physical laws share formula. f=1/x³ odd, signs same x; decreasing on each branch, asymptotes x=0,y=0. For −1/x³ signs reversed, increasing on branch. f=−1/(x−h)² nonpositive (strict negative domain x≠h), vertical asymptote h, horizontal0, both branches below. 
+For f(x)=k/x² with k>0, x>0, decreasing; as x approaches0 positive large, as x→∞ tends0. If full domain nonzero, even, both positive branches. Model inverse-square magnitude uses distance d>0: units of coefficient depend quantity*d², no claim all physical laws share formula. f=1/x³ odd, signs same x; decreasing on each branch, asymptotes x=0,y=0.
+
+For −1/x³ signs reversed, increasing on branch. f=−1/(x−h)² nonpositive (strict negative domain x≠h), vertical asymptote h, horizontal0, both branches below.
    
 Shift trig: f(x)=sin(x−a) translates graph to right by a. Why? Let X=x−a, y=sin X ⇒x=X+a. Negative a shifts left. Cos analogous. sin(x−π)=−sinx, cos(x−π)=−cosx; sin(x−π/4) phase shift, same period and amplitude. Do not confuse right shift with multiplying frequency. 
    
 Absolute value graph f=|x−h|+k is V-shape vertex(h,k), slopes −1 left,+1 right. f=−|x| opens down. Mixed f=x+|x| equals 0 if x≤0,2x if x≥0; piecewise branches meet at0. x−|x| equals2x if x≤0,0 if x≥0; |x|−x equals−2x if x≤0,0 if x≥0. −x+|x| same latter. Const shift k sign; f=−2+|x| vertex(0,−2); x→x+h moves left h. Use definitions, not drawing guessing. 
    
-For f=(x−r)(x−s), r<s, roots r,s. Sign chart: x<r two negatives product+, r<x<s positive*negative−, x>s ++. At roots0. For leading coefficient negative reverse signs; if repeated root r=s, (x−r)²≥0 and touches x-axis no crossing. Vertex((r+s)/2,−(s−r)²/4) for leading1 (complete square). y-intercept rs. Example (x+3)(x−2): roots −3,2, vertex(−1/2,−25/4), f(0)=−6, signs +/−/+. This gives quick shape before exact sample. With repeated root e.g. (x+4)² no sign change. Higher-degree repeated root parity decides sign change (odd crosses, even touches in generic isolated root). 
+For f=(x−r)(x−s), r<s, roots r,s. Sign chart: x<r two negatives product+, r<x<s positive*negative−, x>s ++. At roots0. For leading coefficient negative reverse signs; if repeated root r=s, (x−r)²≥0 and touches x-axis no crossing.
+
+Vertex((r+s)/2,−(s−r)²/4) for leading1 (complete square). y-intercept rs. Example (x+3)(x−2): roots −3,2, vertex(−1/2,−25/4), f(0)=−6, signs +/−/+. This gives quick shape before exact sample. With repeated root e.g. (x+4)² no sign change.
+
+Higher-degree repeated root parity decides sign change (odd crosses, even touches in generic isolated root).
    
 Floor ⌊x⌋ greatest integer ≤x (not trunc toward0). For x∈[n,n+1), floor=n. Examples floor 2.8=2, floor−2.1=−3, floor−2=−2; graph staircase horizontal segments left endpoint closed right endpoint open. ⌊x⌋+1 shifts up1; ⌊x+1⌋ shifts left1 and identity ⌊x+1⌋=⌊x⌋+1 for integer shift; prove via n≤x<n+1. Similarly ⌊x+2⌋=⌊x⌋+2. 
 Fractional part frac(x)=x−⌊x⌋∈[0,1), period1: x=n+t, t∈[0,1). Graph sawtooth slope+1 each branch, jumps to0 at integer; for x negative frac positive (e.g. −2.1−(−3)=0.9). ⌊x⌋−x=−frac(x) range(−1,0], slope−1 branches. ⌊x⌋+x =2n+t on branch x∈[n,n+1), slope1 with jumps of size1 at integers, not period1 (f(x+1)=f(x)+2). Graph endpoint open/closed important.
@@ -53967,7 +55061,9 @@ Target 20/25. Nyatakan domain dan codomain, prove with actual rules, verify qg+r
 24. Shift rightπ/4, period/amplitude unchanged.
 25. Difference vanishes infinitely, nonzero root bound contradicts.
 
-**Audit:** R1 §§13.1–13.3 (pp313–333) full. Function definitions, arbitrary/data/domain, pointwise laws and parity proofs; polynomial degree, shifted-power factor theorem, root bound and uniqueness, leading coefficient, rational roots, quadratics real-irrational/repeated/no real, nth ±1, Euclidean division with exact rational coefficients and identity/remainder, rational sums all eight families; graph all reciprocal/trig/abs/factored/floor variants. Printed typos distributivity fh+fg p316, coefficient −7 p322 and remainder +3x p325 resolved. Original examples and exercises, not reproducing source sets. Exponential/log reserved next chapter.
+**Audit:** R1 §§13.1–13.3 (pp313–333) full. Function definitions, arbitrary/data/domain, pointwise laws and parity proofs; polynomial degree, shifted-power factor theorem, root bound and uniqueness, leading coefficient, rational roots, quadratics real-irrational/repeated/no real, nth ±1, Euclidean division with exact rational coefficients and identity/remainder, rational sums all eight families; graph all reciprocal/trig/abs/factored/floor variants.
+
+Printed typos distributivity fh+fg p316, coefficient −7 p322 and remainder +3x p325 resolved. Original examples and exercises, not reproducing source sets. Exponential/log reserved next chapter.
 
 #### Bab 12.1 B — Eksponensial, logaritma dan pemodelan perubahan
 
@@ -53985,7 +55081,9 @@ Target 20/25. Nyatakan domain dan codomain, prove with actual rules, verify qg+r
 | Waktu paruh | *Half-life*. | Interval yang membuat model amount berkurang menjadi setengah, jika rate fractional constant. |
 | Parameter | Yunani *para* dan *metron*, ukuran. | Konstanta yang memilih anggota keluarga fungsi, bukan selalu input bebas. |
 
-Dalam Bab 2.3 D, untuk a>0 dan x=m/n rasional (n>0), $a^{m/n}=(\sqrt[n]{a})^m$ dengan akar positif dan inverse jika m negative. Tidak cukup menulis formula ini saat x irasional karena tidak ada pasangan integer m,n yang tepat. R1 secara jujur **mengasumsikan keberadaan** perluasan pangkat real a^x, dengan sifat EXP1–4, tanpa membuktikan analisis/kelengkapan real. Kita mengikuti status tersebut; calculus akan mengembangkan exp dari limit/series/integral. Jangan mendefinisikan a^π melalui sekadar decimal truncation tanpa membuktikan limit exists and independent approximation.
+Dalam Bab 2.3 D, untuk a>0 dan x=m/n rasional (n>0), $a^{m/n}=(\sqrt[n]{a})^m$ dengan akar positif dan inverse jika m negative. Tidak cukup menulis formula ini saat x irasional karena tidak ada pasangan integer m,n yang tepat. R1 secara jujur **mengasumsikan keberadaan** perluasan pangkat real a^x, dengan sifat EXP1–4, tanpa membuktikan analisis/kelengkapan real.
+
+Kita mengikuti status tersebut; calculus akan mengembangkan exp dari limit/series/integral. Jangan mendefinisikan a^π melalui sekadar decimal truncation tanpa membuktikan limit exists and independent approximation.
 
 Asumsi untuk setiap a,b>0 dan x,y real:
 
@@ -53997,9 +55095,15 @@ Nilai a^x positive (as part of exponential function extension). Dari a^0=a^{0+0}
    
 Jika a>1, x>0⇒a^x>1, x<0⇒0<a^x<1. Jika 0<a<1, b=1/a>1 dan a^x=b^{−x} dari power/product identities, sehingga x<y ⇒−x>−y⇒a^x>a^y: strictly decreasing, positive all. Jika a=1, exponent extension gives 1^x=1 (1^x=(1·1)^x=(1^x)^2 and positive), constant. a=0 tidak bisa mendefinisikan all real x karena negative powers; a<0 tidak real untuk arbitrary rational/irrational x. 
    
-Exponential graph domain R, range (0,∞) untuk a≠1 (surjectivity ke positive R diasumsikan seperti R1 §5); y-intercept1; no x-intercept; horizontal asymptote y=0 ketika x→−∞ bagi a>1, x→+∞ bagi a<1. Untuk integer n≥0, a^n grows unbounded as a>1 (write a=1+δ, δ>0; (1+δ)^n≥1+nδ from induction or binomial positivity; proof induction later); inverse tends0 opposite. Monotonic extends bounds to real x via adjacent integers. Continuity assumed as part of standard extension, not established from sample tables; can be derived from inequalities/power laws and completeness in Precalculus. 
+Exponential graph domain R, range (0,∞) untuk a≠1 (surjectivity ke positive R diasumsikan seperti R1 §5); y-intercept1; no x-intercept; horizontal asymptote y=0 ketika x→−∞ bagi a>1, x→+∞ bagi a<1. Untuk integer n≥0, a^n grows unbounded as a>1 (write a=1+δ, δ>0; (1+δ)^n≥1+nδ from induction or binomial positivity; proof induction later); inverse tends0 opposite.
+
+Monotonic extends bounds to real x via adjacent integers. Continuity assumed as part of standard extension, not established from sample tables; can be derived from inequalities/power laws and completeness in Precalculus.
    
-Sample a=3, x=−2,−1,−1/2,0,1/2,1,2 gives 1/9,1/3,1/√3,1,√3,3,9. a=1/3 gives reciprocal order, graph reflection in y-axis since (1/3)^x=3^{−x}. For 1<a<b, at x>0, b^x>a^x (ratio (b/a)^x>1); at x<0, b^x<a^x; x=0 equal. Source "which steeper" graph comparison means growth higher for x>0 and lower for x<0, not formal derivative steepness at every negative x. Derivative later: slope as local rate not identical to height comparison. Graph f(x)=C a^{kx}, C>0, y-intercept C. For a>1, k>0 growth, k<0 decay, k=0 constant. If 0<a<1 signs reverse; express as base>1 and signed exponent for consistent convention.
+Sample a=3, x=−2,−1,−1/2,0,1/2,1,2 gives 1/9,1/3,1/√3,1,√3,3,9. a=1/3 gives reciprocal order, graph reflection in y-axis since (1/3)^x=3^{−x}. For 1<a<b, at x>0, b^x>a^x (ratio (b/a)^x>1); at x<0, b^x<a^x; x=0 equal.
+
+Source "which steeper" graph comparison means growth higher for x>0 and lower for x<0, not formal derivative steepness at every negative x. Derivative later: slope as local rate not identical to height comparison.
+
+Graph f(x)=C a^{kx}, C>0, y-intercept C. For a>1, k>0 growth, k<0 decay, k=0 constant. If 0<a<1 signs reverse; express as base>1 and signed exponent for consistent convention.
 
 ![Exponential and inverse log graph](books/basic-math/assets/exp-log-graphs.svg)
 
@@ -54015,7 +55119,9 @@ if t real, C=P(0); this interpolation is additional modeling assumption, not imp
    
 Contoh hypothetical inventory doubles every 4 days, C=75. P(t)=75·2^{t/4}; t=0 75,4 150,8 300,12 600. At t=2 model gives75√2, noninteger acceptable as modeled expectation. Triples every 30 years starting 20,000, formula 20000·3^{t/30}, after 60 years180000,90 years540000. Doubling every 5 min starting 2,000, model 2000·2^{t/5}, after 20 min32000. Note exponent t/τ dimensionless, if t minutes τ minutes, convert hours before substitution. 
    
-General function C a^{kt}: C initial. If k has unit reciprocal time, exponent dimensionless. Decay e.g. A(t)=48·2^{-t/6}; time unit years, A(6)=24, A(12)=12, A(−6)=96 mathematically, negative time may outside physical model domain t≥0. In R1 §13.4 radiation/decay models express decreasing quantity; we treat abstract decay constant, not instructions for handling any substance. R1 p337 exercise4 states initial 4 g but formula coefficient5; both can't be true, verified visual. Formula f(t)=5a^{-3t} yields f(0)=5; if initial amount 4 intended, use 4a^{-3t}. Any answer must declare which data assumed. Our examples consistent. 
+General function C a^{kt}: C initial. If k has unit reciprocal time, exponent dimensionless. Decay e.g. A(t)=48·2^{-t/6}; time unit years, A(6)=24, A(12)=12, A(−6)=96 mathematically, negative time may outside physical model domain t≥0. In R1 §13.4 radiation/decay models express decreasing quantity; we treat abstract decay constant, not instructions for handling any substance. R1 p337 exercise4 states initial 4 g but formula coefficient5; both can't be true, verified visual.
+
+Formula f(t)=5a^{-3t} yields f(0)=5; if initial amount 4 intended, use 4a^{-3t}. Any answer must declare which data assumed. Our examples consistent.
    
 If a=16, C=3, exponent t in hours, f(1/4)=3·16^{1/4}=6, f(1/2)=12, f(1)=48. Distinguish t=quarter,half from 5 hours. For decay C=80, base2, exponent−0.01t with t years, t=100 gives40,500 gives80/32=2.5,1000 gives80/1024. Exact ratio even if tiny, not zero; under model no finite t with quantity exactly zero. 
    
@@ -54038,7 +55144,9 @@ Graph log inverse a^x: switch x,y, reflection on line y=x. Domain (0,∞), range
 Proof LOG1: x,y>0, let u=log_a x,v=log_a y. Then xy=a^u a^v=a^{u+v}, so log_a(xy)=u+v by uniqueness.
 LOG2: log_a1=0 since a^0=1.
 LOG3: if a>1 and 0<x<y, suppose u≥v; exponential monotone implies x≥y, contradiction, so log x<log y. For 0<a<1 inequality reverses. 
-Quotient log_a(x/y)=log_a x−log_a y, since x/y=a^{u−v}; x,y positive. Power log_a(x^r)=r log_a x, x>0 and r real: x=a^u ⇒x^r=a^{ur}. If x<0 and power even yields positive, log(x²) may exist but 2log x undefined; use $\log_a(x^2)=2\log_a|x|$ for x≠0. Do not claim log(x+y)=log x+log y. Counterexample base2, log2(2+2)=2, sum1+1=2 coincidentally same; choose x=y=1: log2 2=1 but sum0. Likewise log of a product of two negative numbers may exist (product positive) but splitting each log invalid. All identities preserve their domain. 
+Quotient log_a(x/y)=log_a x−log_a y, since x/y=a^{u−v}; x,y positive. Power log_a(x^r)=r log_a x, x>0 and r real: x=a^u ⇒x^r=a^{ur}. If x<0 and power even yields positive, log(x²) may exist but 2log x undefined; use $\log_a(x^2)=2\log_a|x|$ for x≠0. Do not claim log(x+y)=log x+log y.
+
+Counterexample base2, log2(2+2)=2, sum1+1=2 coincidentally same; choose x=y=1: log2 2=1 but sum0. Likewise log of a product of two negative numbers may exist (product positive) but splitting each log invalid. All identities preserve their domain.
    
 Change of base with b>0,b≠1: let z=log_a y, so y=a^z. Apply log_b: log_b y=z log_b a. Denominator nonzero because a≠1. Therefore
 
@@ -54046,7 +55154,11 @@ Change of base with b>0,b≠1: let z=log_a y, so y=a^z. Apply log_b: log_b y=z l
 \log_a y=\frac{\log_b y}{\log_b a}.
 ```
 
-R1 uses symbol e for an arbitrary fixed base>1 when discussing formalism, and mentions there is one especially useful base in calculus. Modern standard $e\approx2.71828$ Euler number, $\ln=\log_e$ natural logarithm. R1 exercise p341 supposes base chosen so log2=0.6; that hypothetical base $b=2^{1/0.6}=2^{5/3}$ is **not** standard Euler e. In that exercise, log denotes fixed hypothetical base b; e used as arbitrary letter. Use notation log_b to avoid confusion. E.g. if log_b2=0.6 then log_b(2^{3/5})=0.36, log_b(2^{5/2})=1.5, log_b(2^{1/6})=0.1, log_b8=1.8, log_b(1/2)=−0.6, log_b(1/16)=−2.4. If a arbitrary positive, log_b(a^x)=x log_b a by property power; valid even base a<1. Euler e definition and calculus reasons will be developed later; for now ln properties apply given same base assumptions.
+R1 uses symbol e for an arbitrary fixed base>1 when discussing formalism, and mentions there is one especially useful base in calculus. Modern standard $e\approx2.71828$ Euler number, $\ln=\log_e$ natural logarithm. R1 exercise p341 supposes base chosen so log2=0.6; that hypothetical base $b=2^{1/0.6}=2^{5/3}$ is **not** standard Euler e. In that exercise, log denotes fixed hypothetical base b; e used as arbitrary letter.
+
+Use notation log_b to avoid confusion. E.g. if log_b2=0.6 then log_b(2^{3/5})=0.36, log_b(2^{5/2})=1.5, log_b(2^{1/6})=0.1, log_b8=1.8, log_b(1/2)=−0.6, log_b(1/16)=−2.4. If a arbitrary positive, log_b(a^x)=x log_b a by property power; valid even base a<1.
+
+Euler e definition and calculus reasons will be developed later; for now ln properties apply given same base assumptions.
 
 ##### 4. Solving equations and calibrating models
 
@@ -54555,25 +55667,43 @@ Citra subset A⊆S: f(A)={f(x):x∈A}. Beda dengan f(x) satu nilai. Range f(S)�
    
 Parametric line t↦P+tA, A≠0, image entire line; t restricted [0,1] segment, t≥0 ray. Circle θ↦(cosθ,sinθ) image unit circle, periodic not injective from R; can restrict θ∈[0,2π) for bijection. θ↦(cos2θ,sin2θ) same image, parameter wraps twice over [0,2π). Radius r positive: (r cosθ,r sinθ); region if radius varies. Mixed stretch θ↦(a cosθ,b sinθ), a,b>0 image ellipse by two directions normalized unit circle. 
    
-Other curves: t↦(t²,t³), x=t²≥0,y=t³, relation y²=x³. Conversely for x>0 and y²=x³, t=y/x gives t²=x,t³=y, plus t=0 origin. Curve cusp, not parabola; x increases as |t| grows, not as t increases globally (negative side decreases toward0). Source p346 says increases with t; clarify. t↦(1−t²,t) image full sideways parabola x=1−y², since t=y any real. t↦(t²,t⁴) gives y=x² with x≥0, only right half parabola; converse choose t=√x. t↦(t⁴,t⁸) likewise right half y=x²; t↦(t²,−t⁴) gives right half downward y=−x². Distinguish equation from exact image when parameter restricted: must include inequalities and recover parameter. 
+Other curves: t↦(t²,t³), x=t²≥0,y=t³, relation y²=x³. Conversely for x>0 and y²=x³, t=y/x gives t²=x,t³=y, plus t=0 origin. Curve cusp, not parabola; x increases as |t| grows, not as t increases globally (negative side decreases toward0).
+
+Source p346 says increases with t; clarify. t↦(1−t²,t) image full sideways parabola x=1−y², since t=y any real. t↦(t²,t⁴) gives y=x² with x≥0, only right half parabola; converse choose t=√x. t↦(t⁴,t⁸) likewise right half y=x²; t↦(t²,−t⁴) gives right half downward y=−x².
+
+Distinguish equation from exact image when parameter restricted: must include inequalities and recover parameter.
     
 ![Parametric curve and polar regions](books/basic-math/assets/mapping-parameters.svg)
    
-Model coordinate trajectory hypothetical animation: x(t)=ct, y(t)=h−at², h,a,c>0, define t∈[0,√(h/a)] until y=0. Height at t known, solve y=q≥0: t=√((h−q)/a), q≤h. At ground t0=√(h/a); horizontal displacement and distance from origin (x0,0) = c√(h/a) positive. Eliminating t=x/c yields y=h−(a/c²)x² over 0≤x≤c√(h/a), part of parabola. Example c=4,h=18,a=2, t0=3, x0=12, t at height10 equals2; height0 at t3. Source p347 uses half g and units ft/sec; as model $a=g/2$ if gravity acceleration constant, no drag, horizontal initial velocity. We use hypothetical numerical positions/trajectory to learn parametrization rather than target any object. 
+Model coordinate trajectory hypothetical animation: x(t)=ct, y(t)=h−at², h,a,c>0, define t∈[0,√(h/a)] until y=0. Height at t known, solve y=q≥0: t=√((h−q)/a), q≤h. At ground t0=√(h/a); horizontal displacement and distance from origin (x0,0) = c√(h/a) positive.
+
+Eliminating t=x/c yields y=h−(a/c²)x² over 0≤x≤c√(h/a), part of parabola. Example c=4,h=18,a=2, t0=3, x0=12, t at height10 equals2; height0 at t3. Source p347 uses half g and units ft/sec; as model $a=g/2$ if gravity acceleration constant, no drag, horizontal initial velocity. We use hypothetical numerical positions/trajectory to learn parametrization rather than target any object.
 Other source family path x=ct,y=h−at³ with t≥0. Example c=2,h=16,a=2; x≥0, y=16−x³/4. t at x-axis =∛8=2, position(4,0). For d units below axis, y=−d ⇒t=∛((h+d)/a), not negative root. At 2 units below, t=∛9; at5 below ∛(21/2); at7 below ∛(23/2). Distance from origin at hit=4; at below axis actual Euclidean distance √(x²+d²), not horizontal coordinate alone. Source p349 uses particle with specified formula; model law assumed, not derived from physical magnets.
    
-Polar map F:R²→R², F(r,θ)=(r cosθ,r sinθ). If r allowed all real, negative radius same as positive −r and θ+π; for r≥0,θ∈[0,2π) unique for nonzero points. Origin all θ images. Rectangle in parameter plane r1≤r≤r2, θ1≤θ≤θ2 with 0≤r1<r2,0≤θ1<θ2≤2π: image annular sector between circles radii r1,r2 and the two radial rays, inclusive boundaries. If r1=0, solid sector. If θ range0..π/2, first-quadrant sector; if θ full0..2π and r1>0, full annulus; angle endpoints represent same ray. Example r1=2,r2=4, θ1=π/6,θ2=2π/3: annular sector crossing y-axis, exact area=(r2²−r1²)(θ2−θ1)/2=12·π/2/2=3π. 
-Map H(x,y)=(2^y cos x,2^y sin x) (R1 p350): for y fixed c, radius2^c>0, x varies full R ⇒circle; y=3 radius8; y=−4 radius1/16. For x fixed θ, y∈R makes radius2^y all positive ⇒ray direction θ **excluding origin** (no finite y gives radius0). Examples x=π/4 diagonal first quadrant, x=π/3 ray ratio tan√3, x=−3π/2 equivalent π/2 positive y-axis, x=4π/3 QIII. The domain plane includes x as angle and y exponent, not Cartesian destination coords. Whole image plane except origin, proof via polar and log_2 radius. 
+Polar map F:R²→R², F(r,θ)=(r cosθ,r sinθ). If r allowed all real, negative radius same as positive −r and θ+π; for r≥0,θ∈[0,2π) unique for nonzero points. Origin all θ images. Rectangle in parameter plane r1≤r≤r2, θ1≤θ≤θ2 with 0≤r1<r2,0≤θ1<θ2≤2π: image annular sector between circles radii r1,r2 and the two radial rays, inclusive boundaries. If r1=0, solid sector. If θ range0..π/2, first-quadrant sector; if θ full0..2π and r1>0, full annulus; angle endpoints represent same ray.
+
+Example r1=2,r2=4, θ1=π/6,θ2=2π/3: annular sector crossing y-axis, exact area=(r2²−r1²)(θ2−θ1)/2=12·π/2/2=3π.
+Map H(x,y)=(2^y cos x,2^y sin x) (R1 p350): for y fixed c, radius2^c>0, x varies full R ⇒circle; y=3 radius8; y=−4 radius1/16. For x fixed θ, y∈R makes radius2^y all positive ⇒ray direction θ **excluding origin** (no finite y gives radius0).
+
+Examples x=π/4 diagonal first quadrant, x=π/3 ray ratio tan√3, x=−3π/2 equivalent π/2 positive y-axis, x=4π/3 QIII. The domain plane includes x as angle and y exponent, not Cartesian destination coords. Whole image plane except origin, proof via polar and log_2 radius.
    
 Distance function d_P:R²→[0,∞), X↦d(X,P), range all nonnegative. Circle radius r is preimage {r}, disk preimage [0,r]. Example d_{(2,−1)}((5,3))=5. Also f(x,y)=x²+cos(xy), at (2,π/2)=4+cosπ=3. Arbitrary association temperature t↦T(t) with domain time. These show target dimension need not match domain.
 
 ##### 2. Komposisi dan invers dengan domain/kodomain
 
-If f:S→T, g:U→V, T⊆U ensures (g∘f):S→V well-defined. More generally enough f(S)⊆U even if declared T not subset U. If this fails, can restrict S'={x∈S:f(x)∈U}, do **not** claim entire original domain; source p352 sec example reflects restriction. Example f:R→R,x↦3x−2, g(u)=1/cos u with domain u≠π/2+kπ. Composite g∘f(x)=1/cos(3x−2), domain x≠(2+π/2+kπ)/3. Composition sin(x²) from f square and g sin; f∘g=sin²x, generally different. For f:S→T and identity I_S,I_T, f∘I_S=f=I_T∘f (identity on correct set). Composition associative: h∘(g∘f)=(h∘g)∘f because h(g(f(x))) every x. Works arbitrary sets with compatible types.
+If f:S→T, g:U→V, T⊆U ensures (g∘f):S→V well-defined. More generally enough f(S)⊆U even if declared T not subset U. If this fails, can restrict S'={x∈S:f(x)∈U}, do **not** claim entire original domain; source p352 sec example reflects restriction.
+
+Example f:R→R,x↦3x−2, g(u)=1/cos u with domain u≠π/2+kπ. Composite g∘f(x)=1/cos(3x−2), domain x≠(2+π/2+kπ)/3. Composition sin(x²) from f square and g sin; f∘g=sin²x, generally different. For f:S→T and identity I_S,I_T, f∘I_S=f=I_T∘f (identity on correct set).
+
+Composition associative: h∘(g∘f)=(h∘g)∘f because h(g(f(x))) every x. Works arbitrary sets with compatible types.
    
-Inverse g:T→S is two identities $g∘f=I_S,\ f∘g=I_T$. If inverse exists, injective and surjective: f(x)=f(y) ⇒g values x=y; every z∈T reached by f(g(z)). Conversely if both, unique preimage defines g; then both identities. Inverse uniqueness if g,h both: g=g∘I_T=g∘(f∘h)=(g∘f)∘h=h. Example square f:(0,∞)→(0,∞) bijective, inverse positive sqrt; [0,∞) variant also bijective; on R square not injective. Exp a^x:R→(0,∞),a>0≠1, inverse log; if declare codomain R, not onto, so inverse as map R→R unavailable. Translation/rotation inverse earlier. 
+Inverse g:T→S is two identities $g∘f=I_S,\ f∘g=I_T$. If inverse exists, injective and surjective: f(x)=f(y) ⇒g values x=y; every z∈T reached by f(g(z)). Conversely if both, unique preimage defines g; then both identities.
+
+Inverse uniqueness if g,h both: g=g∘I_T=g∘(f∘h)=(g∘f)∘h=h. Example square f:(0,∞)→(0,∞) bijective, inverse positive sqrt; [0,∞) variant also bijective; on R square not injective. Exp a^x:R→(0,∞),a>0≠1, inverse log; if declare codomain R, not onto, so inverse as map R→R unavailable. Translation/rotation inverse earlier.
    
-Mixed dilation F_{a,b}(x,y)=(ax,by), a,b nonzero. Inverse (u,v)→(u/a,v/b); both directions verified. If either coefficient zero no injectivity. Another f(x,y)=(2x+y,x−3y), solve u=2x+y,v=x−3y. Multiply v by2, subtract from u: u−2v=7y (check 2x+y−(2x−6y)=7y), y=(u−2v)/7, x=(3u+v)/7. Substitute both identities. In general M=[[a,b],[c,d]], determinant D=ad−bc. If D≠0, inverse (u,v)→((du−bv)/D,(−cu+av)/D). Derive elimination by multiplication and subtraction, no matrix general theory needed. If D=0, either zero matrix or two columns dependent; nonzero kernel vector (b,−a) when first row nonzero, second dot cb−da=−D=0; if first row zero pick perpendicular to second. Then noninjective, no inverse. 
+Mixed dilation F_{a,b}(x,y)=(ax,by), a,b nonzero. Inverse (u,v)→(u/a,v/b); both directions verified. If either coefficient zero no injectivity. Another f(x,y)=(2x+y,x−3y), solve u=2x+y,v=x−3y. Multiply v by2, subtract from u: u−2v=7y (check 2x+y−(2x−6y)=7y), y=(u−2v)/7, x=(3u+v)/7.
+
+Substitute both identities. In general M=[[a,b],[c,d]], determinant D=ad−bc. If D≠0, inverse (u,v)→((du−bv)/D,(−cu+av)/D). Derive elimination by multiplication and subtraction, no matrix general theory needed. If D=0, either zero matrix or two columns dependent; nonzero kernel vector (b,−a) when first row nonzero, second dot cb−da=−D=0; if first row zero pick perpendicular to second. Then noninjective, no inverse.
    
 Cancellation h∘f=h∘g and h invertible ⇒ compose h^{-1} left, f=g. Left cancellation needs injective h; right cancellation for f∘h=g∘h needs h surjective. Inverses of composition reverse order: (f∘g)^{-1}=g^{-1}∘f^{-1}, general list reverse by cancellation adjacent. If every f_i involution f_i²=I and f_1∘...∘f_m∘f=I, compose inverse of product left ⇒f=f_m∘...∘f_1. Do not reorder arbitrary noncommuting functions.
 
@@ -54593,13 +55723,23 @@ Let J_n={1,…,n}. A permutation σ:J_n→J_n is injective; because n finite, n 
    
 Product στ means σ∘τ, τ done first: (στ)(i)=σ(τ(i)). Example σ=[2,3,1,4], τ=[1,4,3,2]. Compute στ=[2,4,1,3]; τσ=[4,3,1,2] different. Show every i, don't concatenate lists or multiply componentwise. Inverse σ^{-1}(j)=i iff σ(i)=j, so inverse list computed by place index i at slot σ(i). For σ=[2,4,1,3], inverse=[3,1,4,2]; composition both ways identity. Product inverse reverses order, powers from previous. 
    
-Transposition (a b) swaps a,b distinct and fixes all others. Square I, inverse itself. R1 uses bracket cycle [a,b]; to avoid ambiguity with whole-image list we use parentheses for cycles. Identity empty product of transpositions (0 factors). Every permutation can factor into transpositions via fixing labels descending: if σ(n)=k≠n, left-multiply τ_n=(n k), so τ_nσ(n)=n. If already fixed τ_n=I. This leaves remaining labels in J_{n−1} because permutation injective, now fix n−1 similarly without disturbing n. Continue to 1. Then τ_1…τ_n σ=I ⇒σ=τ_n…τ_1 (reverse inverse; each τ involution). Omit identity factors. Example σ=[4,1,3,2] J4: σ(4)=2, τ4=(4 2), product sends4→4, list[2,1,3,4]. σ'(3)=3 no action; next τ2=(2 1) sends2→2, remainder I. Hence σ=(4 2)(2 1). Nonunique: insert ττ anywhere to get same permutation with two extra factors. Does this imply parity unique? Need proof below, not assumption from these examples.
+Transposition (a b) swaps a,b distinct and fixes all others. Square I, inverse itself. R1 uses bracket cycle [a,b]; to avoid ambiguity with whole-image list we use parentheses for cycles. Identity empty product of transpositions (0 factors).
+
+Every permutation can factor into transpositions via fixing labels descending: if σ(n)=k≠n, left-multiply τ_n=(n k), so τ_nσ(n)=n. If already fixed τ_n=I. This leaves remaining labels in J_{n−1} because permutation injective, now fix n−1 similarly without disturbing n.
+
+Continue to 1. Then τ_1…τ_n σ=I ⇒σ=τ_n…τ_1 (reverse inverse; each τ involution). Omit identity factors. Example σ=[4,1,3,2] J4: σ(4)=2, τ4=(4 2), product sends4→4, list[2,1,3,4]. σ'(3)=3 no action; next τ2=(2 1) sends2→2, remainder I.
+
+Hence σ=(4 2)(2 1). Nonunique: insert ττ anywhere to get same permutation with two extra factors. Does this imply parity unique? Need proof below, not assumption from these examples.
 
 ##### 5. Orbit/cycle decomposition, periods
 
 For any label i, sequence i,σ(i),σ²(i),... cannot all distinct because n finite. If σ^r(i)=σ^s(i), r<s, apply σ^{-r} ⇒σ^{s-r}(i)=i. Choose least positive k with σ^k(i)=i; first k labels distinct, otherwise subtract exponents to deduce smaller positive period. Orbit set {i,…,σ^{k−1}(i)}. Cycle (i σ(i) … σ^{k−1}(i)) maps each to next, last to first; rotating start position same cycle, reversing usually inverse not same. Fixed point length1. 
    
-Orbits either equal or disjoint: if σ^r(a)=σ^s(b), then a=σ^{s−r}(b) with inverse allowed, so every iterate of a belongs orbit b (reduce exponent modulo its period); conversely b orbit a. Hence disjoint partitions J_n. Permutation equals product of disjoint cycles (each acts identity outside support), cycles commute because supports disjoint. Order of cycles not important but order **within** cycle essential. Example σ=[3,5,1,6,2,4,7] on J7 ⇒(1 3)(2 5)(4 6)(7) three transpositions and fixed7. Period of each moved element2, fixed7 order1. Another σ=[2,3,1,5,6,4,7] ⇒(1 2 3)(4 5 6)(7), each 3-cycle order3. Whole permutation order lcm of cycle lengths including1: σ^m=I iff m divisible by each length. If lengths2 and3, order6; if identity n singletons, order1. 
+Orbits either equal or disjoint: if σ^r(a)=σ^s(b), then a=σ^{s−r}(b) with inverse allowed, so every iterate of a belongs orbit b (reduce exponent modulo its period); conversely b orbit a. Hence disjoint partitions J_n.
+
+Permutation equals product of disjoint cycles (each acts identity outside support), cycles commute because supports disjoint. Order of cycles not important but order **within** cycle essential. Example σ=[3,5,1,6,2,4,7] on J7 ⇒(1 3)(2 5)(4 6)(7) three transpositions and fixed7.
+
+Period of each moved element2, fixed7 order1. Another σ=[2,3,1,5,6,4,7] ⇒(1 2 3)(4 5 6)(7), each 3-cycle order3. Whole permutation order lcm of cycle lengths including1: σ^m=I iff m divisible by each length. If lengths2 and3, order6; if identity n singletons, order1.
    
 A k-cycle (a1 a2 … ak) can express as transpositions (a1 ak)(a1 a_{k-1})…(a1 a2); check rightmost mapping a1→a2, a_j→a_{j+1}, ak→a1. Exactly k−1 factors. Example (1 4 2 6)=(1 6)(1 2)(1 4). This creates an alternative to descending fixing algorithm; if disjoint cycles count c incl fixed, sum(k_i−1)=n−c. 
    
@@ -54626,7 +55766,9 @@ Alternative check via inversion count: list σ(1)…σ(n), count pairs i<j with 
    
 For n≥2, number even permutations equals odd: fix transposition τ, map E→odd by σ↦τσ (sign flips). It is bijective because inverse same τ. n=1 only identity even, n=0 empty bijection convention. 
    
-Number of permutations J_n is n!, proof: choose image of1 n options, image2 remaining n−1, ...; product n!. R1 asks inductive proof using transposition cosets: assume J_n has n!, extend each σ to fix n+1. Every permutation π of J_{n+1} has π(n+1)=k, if k≠n+1 left-multiply τ_k=(k n+1) so fixes n+1, giving unique extended σ. Thus π=τσ for k=1..n or τ=I for k=n+1. Different k yield different image of n+1; same k and different σ differ by cancellation, all distinct. Therefore |S_{n+1}|=(n+1)|S_n|=(n+1)! from base n=1. Even/odd each n!/2 for n≥2. This proof recovers actual construction, not assumption group size. 
+Number of permutations J_n is n!, proof: choose image of1 n options, image2 remaining n−1, ...; product n!. R1 asks inductive proof using transposition cosets: assume J_n has n!, extend each σ to fix n+1. Every permutation π of J_{n+1} has π(n+1)=k, if k≠n+1 left-multiply τ_k=(k n+1) so fixes n+1, giving unique extended σ.
+
+Thus π=τσ for k=1..n or τ=I for k=n+1. Different k yield different image of n+1; same k and different σ differ by cancellation, all distinct. Therefore |S_{n+1}|=(n+1)|S_n|=(n+1)! from base n=1. Even/odd each n!/2 for n≥2. This proof recovers actual construction, not assumption group size.
    
 ##### 7. Latihan bertingkat
 

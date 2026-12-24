@@ -128,7 +128,11 @@ Sisi kiri dapat menggambarkan kuadrat jarak relatif dua pusat pada bidang jika k
 
 Bila koefisien utama nonnol, gunakan diskriminan. Jika terdapat dua waktu kontak sah $t_1\le t_2$, selang model $t_2-t_1$ memiliki unit waktu yang sama dengan parameter. Jika satu akar, kontak menyinggung dan selang nol di model sederhana; jika tidak ada akar, tidak ada kontak yang diprediksi. Bila koefisien utama nol, gunakan persamaan linear atau identitas; dua akar tidak dijamin. 
 
-Contoh sintetis: posisi relatif $(2t-6,3)$, ambang 5 (satu unit panjang konsisten). Maka $(2t-6)^2+9=25$, $(2t-6)^2=16$, $2t-6=\pm4$, $t=1,5$. Selang 4 satuan waktu. Di antara keduanya, kiri tidak melebihi 25; sebelum dan sesudah, lebih besar. Contoh kedua dengan ambang bergerak: $(t-3)^2+(t+1)^2=(t+4)^2$, memberi $t^2-12t-6=0$ dan $t=6\pm\sqrt{42}$. Waktu kecil sekitar −0.48, boleh berarti sebelum epoch acuan jika model mengizinkan waktu negatif; ambang $t+4>0$ pada kedua akar. Selang $2\sqrt{42}$ unit. Model nyata memerlukan geometri, orbit, sistem waktu dan kalibrasi; angka sumber sejarah tidak direproduksi, durasi fisik tidak diklaim tanpa unit.
+Contoh sintetis: posisi relatif $(2t-6,3)$, ambang 5 (satu unit panjang konsisten). Maka $(2t-6)^2+9=25$, $(2t-6)^2=16$, $2t-6=\pm4$, $t=1,5$. Selang 4 satuan waktu. Di antara keduanya, kiri tidak melebihi 25; sebelum dan sesudah, lebih besar.
+
+Contoh kedua dengan ambang bergerak: $(t-3)^2+(t+1)^2=(t+4)^2$, memberi $t^2-12t-6=0$ dan $t=6\pm\sqrt{42}$. Waktu kecil sekitar −0.48, boleh berarti sebelum epoch acuan jika model mengizinkan waktu negatif; ambang $t+4>0$ pada kedua akar.
+
+Selang $2\sqrt{42}$ unit. Model nyata memerlukan geometri, orbit, sistem waktu dan kalibrasi; angka sumber sejarah tidak direproduksi, durasi fisik tidak diklaim tanpa unit.
 
 ## 9. Lima review
 

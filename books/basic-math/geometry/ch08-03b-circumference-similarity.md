@@ -28,7 +28,15 @@ A_n=\frac12P_nh_n.
 
 Jika n=4, $b_4=r\sqrt2, h_4=r/\sqrt2, P_4=4r\sqrt2, A_4=2r^{2}$. Jika n=6, b₆=r, h₆=r√3/2, luas $3r^{2}\sqrt3/2$, perimeter6r. Jika n=8, luas $2\sqrt2r^{2}$, b₈=$r\sqrt{2-\sqrt2}$ (derivasi nanti). 
      
-Saat n mengganda, b_n mengecil, dan $h_n=\sqrt{r^{2}-b_n^{2}/4}$ mendekati r. Untuk luas, cakram mengandung inscribed poligon dan termuat dalam circumscribed poligon beraturan garis singgung pada titik tengah busur tiap sisi. Bentuk garis singgung poligon dapat dipandang sebagai dilatasi inscribed poligon dengan faktor r/h_n (dengan orientasi yang sama, sisi garis digeser radial). Luas batas $A_n\le \pi r^{2}\le (r/h_n)^2A_n$. Ketika h_n→r, faktor→1 sehingga A_n→πr². Untuk panjang, definisi panjang kurva yang dapat diukur panjang atau luasnya sebagai supremum polygonal sums: poligon inscribed yang diperhalus menghasilkan panjang P_n meningkat oleh ketaksamaan segitiga. Circumference ditaksir dari atas oleh poligon garis singgung, dengan keliling $(r/h_n)P_n$. Kesimpulan batas atas panjang bergantung pada fakta convexity bahwa keliling cembung inscribed poligon tidak melebihi keliling cembung poligon circumscribed; pembuktian melalui proyeksi atau definisi panjang kurva akan diperdalam kelak. Di tahap ini gunakan asumsi limit geometris yang dijelaskan R8/R1: P_n→C. Kita dapat menghindari klaim semua urutan polygonal sembarang pasti konvergen; beraturan subdivisions pada lingkaran terkontrol. 
+Saat n mengganda, b_n mengecil, dan $h_n=\sqrt{r^{2}-b_n^{2}/4}$ mendekati r. Untuk luas, cakram mengandung inscribed poligon dan termuat dalam circumscribed poligon beraturan garis singgung pada titik tengah busur tiap sisi.
+
+Bentuk garis singgung poligon dapat dipandang sebagai dilatasi inscribed poligon dengan faktor r/h_n (dengan orientasi yang sama, sisi garis digeser radial). Luas batas $A_n\le \pi r^{2}\le (r/h_n)^2A_n$. Ketika h_n→r, faktor→1 sehingga A_n→πr².
+
+Untuk panjang, definisi panjang kurva yang dapat diukur panjang atau luasnya sebagai supremum polygonal sums: poligon inscribed yang diperhalus menghasilkan panjang P_n meningkat oleh ketaksamaan segitiga. Circumference ditaksir dari atas oleh poligon garis singgung, dengan keliling $(r/h_n)P_n$.
+
+Kesimpulan batas atas panjang bergantung pada fakta convexity bahwa keliling cembung inscribed poligon tidak melebihi keliling cembung poligon circumscribed; pembuktian melalui proyeksi atau definisi panjang kurva akan diperdalam kelak. Di tahap ini gunakan asumsi limit geometris yang dijelaskan R8/R1: P_n→C.
+
+Kita dapat menghindari klaim semua urutan polygonal sembarang pasti konvergen; beraturan subdivisions pada lingkaran terkontrol.
      
 Karena A_n=1/2 P_n h_n dan dua faktor mempunyai limit berhingga, aturan produk limit memberi $\pi r^{2}=\frac12 C r$. Bagi r>0:
 
@@ -36,7 +44,9 @@ Karena A_n=1/2 P_n h_n dan dua faktor mempunyai limit berhingga, aturan produk l
 C=2\pi r.
 ```
 
-Maka rasio C/d dengan diameter d=2r adalah π yang sama dengan luas cakram satuan. Untuk r=0, batas titik dan C=0 secara degenerat; tidak boleh membagi r=0. Ini bukti geometris bersandar pada convergence assumptions, bukan definisi epsilon-delta; kalkulus memberi landasan lebih formal. Bukti lain pada luas permukaan bola akan menggunakan pendekatan cincin. R1 §7.2 juga mengarahkan ke induksi dan penjumlahan (Bab 16) untuk fondasi perhitungan lebih lanjut; jangan mengklaim materi jumlah/induction sudah selesai.
+Maka rasio C/d dengan diameter d=2r adalah π yang sama dengan luas cakram satuan. Untuk r=0, batas titik dan C=0 secara degenerat; tidak boleh membagi r=0. Ini bukti geometris bersandar pada convergence assumptions, bukan definisi epsilon-delta; kalkulus memberi landasan lebih formal.
+
+Bukti lain pada luas permukaan bola akan menggunakan pendekatan cincin. R1 §7.2 juga mengarahkan ke induksi dan penjumlahan (Bab 16) untuk fondasi perhitungan lebih lanjut; jangan mengklaim materi jumlah/induction sudah selesai.
 
 **Ukuran arc** θ derajat pada radius r: $\ell=\theta C/360=\theta\pi r/180$. Sudut derajat berbeda dari panjang arc; dengan radius berbeda, sudut sama berarti panjang diskalakan. Jika $\ell$ diberikan, $\theta=180\ell/(\pi r)$; jika θ>0 dan $\ell$ diberikan, $r=180\ell/(\pi\theta)$. Jika θ=0 dan $\ell=0$, r tidak ditentukan. 
      
@@ -50,21 +60,29 @@ Contoh luas $50\pi$ cm² memberi r=√50 dan keliling10√2π cm. Keliling 18π 
 
 ### 1.1 Eksperimen poligon dan pita
 
-Untuk r=3 cm, hitung θ=360/n untuk n=4,5,6,8,9 yaitu 90,72,60,45,40. Buat poligon memakai protractor dan ruler, ukur b,h (radius harus sama), hitung A_n dan P_n. Bandingkan model luas 9π≈28.274, keliling6π≈18.850. Untuk n=4, A=18,P=12√2≈16.971; n=6, A=13.5√3≈23.383,P=18. Untuk n=8, A=18√2≈25.456,P=24√(2−√2)≈18.369. Nilai n=5,9 dapat diukur atau dihitung trig kelak; secara opsional kalkulator trig degree memberi formulasi $b_n=2r\sin(180/n), h_n=r\cos(180/n)$ (preview sin/cos; tidak perlu menganggap teori trig sudah selesai). 
+Untuk r=3 cm, hitung θ=360/n untuk n=4,5,6,8,9 yaitu 90,72,60,45,40. Buat poligon memakai protractor dan ruler, ukur b,h (radius harus sama), hitung A_n dan P_n. Bandingkan model luas 9π≈28.274, keliling6π≈18.850.
+
+Untuk n=4, A=18,P=12√2≈16.971; n=6, A=13.5√3≈23.383,P=18. Untuk n=8, A=18√2≈25.456,P=24√(2−√2)≈18.369. Nilai n=5,9 dapat diukur atau dihitung trig kelak; secara opsional kalkulator trig degree memberi formulasi $b_n=2r\sin(180/n), h_n=r\cos(180/n)$ (preview sin/cos; tidak perlu menganggap teori trig sudah selesai).
      
 Ambil dua benda bundar, ukur diameter dan keliling dengan pita tidak melar. Rasio mendekati 3.14, mungkin error karena ujung benda, ketebalan pita atau skala alat. Contoh pengukuran hipotetis C=31.5 cm dan diameter10 cm memberi 3.15, cukup baik satu desimal. Ini bukan bukti nilai π universal; bukti skala dan limit di atas memberikan dasar.
 
 ## 2. Aplikasi keliling dan diameter
 
-**Silinder dan half-silinder.** Buka permukaan lateral silinder radius r, tinggi h menjadi persegi panjang lebar2πr dan tinggi h; luas lateral $2\pi rh$. Jika kedua tutup ada, tambahkan $2\pi r^{2}$; satu tutup tambah satu. Half-silinder adalah setengah permukaan lateral, luas πrh; kalau bahan juga menutup bidang diameter dan endcaps, tambahkan 2rh dan πr², sesuai objek. Contoh silinder r=4,h=7 lateral56π, dua tutup88π. Roof pondok berbentuk half-silinder radius3, panjang10, di atas dinding tinggi4 dengan width6: curved roof30π; dua gable semicircle bersama9π; dua dinding panjang2(10)(4)=80 dan dua ujung2(6)(4)=48; total tanpa lantai128+39π. Jika "roof" termasuk kedua ujung bulat, definisikan pembagian luas sebelum menghitung.
+**Silinder dan half-silinder.** Buka permukaan lateral silinder radius r, tinggi h menjadi persegi panjang lebar2πr dan tinggi h; luas lateral $2\pi rh$. Jika kedua tutup ada, tambahkan $2\pi r^{2}$; satu tutup tambah satu.
+
+Half-silinder adalah setengah permukaan lateral, luas πrh; kalau bahan juga menutup bidang diameter dan endcaps, tambahkan 2rh dan πr², sesuai objek. Contoh silinder r=4,h=7 lateral56π, dua tutup88π. Roof pondok berbentuk half-silinder radius3, panjang10, di atas dinding tinggi4 dengan width6: curved roof30π; dua gable semicircle bersama9π; dua dinding panjang2(10)(4)=80 dan dua ujung2(6)(4)=48; total tanpa lantai128+39π. Jika "roof" termasuk kedua ujung bulat, definisikan pembagian luas sebelum menghitung.
      
-**Pita kaleng.** Empat cakram sama radius r disusun 2×2 rapat. Pusat membentuk persegi sisi2r. Pita ketat di sekelilingnya terdiri dari empat tangents lurus total8r dan empat arc quarter dengan total satu putaran2πr; panjang $8r+2\pi r$. Untuk enam cakram 3×2 rapat, centers persegi panjang sisi4r dan2r, segmen lurus total12r, curve 2πr, total12r+2πr. Jika r=4 cm, 48+8π cm. Box persegi yang memuat empat cakram r rapat memiliki sisi4r, area16r²; wasted luas $16r^{2}-4\pi r^{2}$. Untuk jari-jari3, waste144−36π. Pita tidak melar dan ketebalan cakram diabaikan. 
+**Pita kaleng.** Empat cakram sama radius r disusun 2×2 rapat. Pusat membentuk persegi sisi2r. Pita ketat di sekelilingnya terdiri dari empat tangents lurus total8r dan empat arc quarter dengan total satu putaran2πr; panjang $8r+2\pi r$.
+
+Untuk enam cakram 3×2 rapat, centers persegi panjang sisi4r dan2r, segmen lurus total12r, curve 2πr, total12r+2πr. Jika r=4 cm, 48+8π cm. Box persegi yang memuat empat cakram r rapat memiliki sisi4r, area16r²; wasted luas $16r^{2}-4\pi r^{2}$. Untuk jari-jari3, waste144−36π. Pita tidak melar dan ketebalan cakram diabaikan.
      
 **Roda tanpa slip.** Dalam satu putaran roda radius r, jarak melalui ground adalah C. Jika kecepatan v panjang/jam, jumlah putaran per jam N=v/C, asalkan unit sama dan tidak slip. Contoh sepeda 18 km/jam radius0.3 m: N=$18000/(0.6\pi)=30000/\pi$ putaran/jam. Jika wheel diameter0.5 m dan 240 rpm, speed120π m/menit. Kecepatan angular dalam rad/s dan energi roll dipelajari terpisah. 
      
 **Belt mengelilingi permukaan bola ideal.** Great lingkaran radius r. Tambah pita panjang Δ m, atur kembali konsentris dengan radius r+h, maka $2\pi(r+h)-2\pi r=\Delta$, sehingga $h=\Delta/(2\pi)$. Tambah1 m memberi selisih≈0.159 m (15.9 cm), tak tergantung radius awal. Jika belt tidak konsentris atau tidak ditahan, bentuknya tidak mesti circular; ketinggian selisih tidak seragam.
      
-**Torus (preview).** Penampang cakram radius b bergerak satu putaran dengan pusat lintasan radius a>b>0. Secara heuristik menggunakan pusat penampang, volume $2\pi a\cdot \pi b^{2}=2\pi^{2}ab^{2}$ dan luas permukaan $2\pi a\cdot2\pi b=4\pi^{2}ab$. Ini teorema Pappus jika kondisi sesuai; derivasi integral belum diberikan, bukan sekadar mengalikan dua panjang sebagai bukti. R8 meminta dugaan volume dan luas, jadi statusnya preview. b≥a membuat self-perpotongan atau horn torus, rumus perlu konteks lain.
+**Torus (preview).** Penampang cakram radius b bergerak satu putaran dengan pusat lintasan radius a>b>0. Secara heuristik menggunakan pusat penampang, volume $2\pi a\cdot \pi b^{2}=2\pi^{2}ab^{2}$ dan luas permukaan $2\pi a\cdot2\pi b=4\pi^{2}ab$.
+
+Ini teorema Pappus jika kondisi sesuai; derivasi integral belum diberikan, bukan sekadar mengalikan dua panjang sebagai bukti. R8 meminta dugaan volume dan luas, jadi statusnya preview. b≥a membuat self-perpotongan atau horn torus, rumus perlu konteks lain.
 
 ## 3. Lingkaran dan bangun kompleks
 
@@ -84,7 +102,9 @@ BC^2=(R+r)^2-(R-r)^2=4Rr,
 
 jadi $BC=2\sqrt{Rr}$. Jika R=16,r=9, BC=24. Untuk internally garis singgung, jarak pusat |R−r| dan panjang common external garis singgung terdegenarasi 0 pada titik sentuh bersama; jangan pakai rumus kasus external ke internal.
      
-Dua segitiga sama sisi circumscribed dengan orientasi berlawanan terhadap lingkaran radius r sedemikian rupa perpotongan segi enam beraturan, outline gabungan membentuk bintang enam ujung. Segi enam memiliki apotema r, maka s=2r/√3. Luas hex $3sr=2\sqrt3r^{2}$; perimeter6s=$4\sqrt3r$. Daerah gabungan terdiri dari segi enam (enam equilateral segitiga sisi s) plus enam segitiga luar sisi s dengan syarat konfigurasi simetris, jadi luas dua kali hex $4\sqrt3r^{2}$, keliling 12s=$8\sqrt3r$. Untuk r=6, hex area72√3, union144√3. 
+Dua segitiga sama sisi circumscribed dengan orientasi berlawanan terhadap lingkaran radius r sedemikian rupa perpotongan segi enam beraturan, outline gabungan membentuk bintang enam ujung. Segi enam memiliki apotema r, maka s=2r/√3.
+
+Luas hex $3sr=2\sqrt3r^{2}$; perimeter6s=$4\sqrt3r$. Daerah gabungan terdiri dari segi enam (enam equilateral segitiga sisi s) plus enam segitiga luar sisi s dengan syarat konfigurasi simetris, jadi luas dua kali hex $4\sqrt3r^{2}$, keliling 12s=$8\sqrt3r$. Untuk r=6, hex area72√3, union144√3.
      
 Lingkaran C=14π, radius7; inscribed segi enam perimeter42, inscribed persegi sisi7√2; circumscribed persegi sisi14, perimeter56. Persegi panjang 6×8 inscribed, diagonal10 diameter, radius5, area25π. Lingkaran A radius R, lingkaran B internally garis singgung A dan lewat pusat A: jarak pusat =r_B (karena O_A pada B), juga R−r_B, jadi r_B=R/2 dan luas B seperempat A. 
      
@@ -94,7 +114,9 @@ Quadrilateral PQRS cyclic radius 10 dengan sudut PQR=140° mencegat arc PR yang 
 
 ![Perbandingan sesuai dan midsegment](assets/similar-triangles.svg)
 
-Bangun S dan T disebut sebangun jika ada dilatasi r>0 pada S sehingga citranya kongruen dengan T. Ini membolehkan posisi/rotasi/refleksi berbeda, asalkan bentuk sama. Semua lingkaran proper sebangun melalui skala radius dan translasi pusat; lingkaran radius sama kongruen. Persegi panjang dengan panjang dan lebar berasio sama (setelah memilih orientation yang sesuai) sebangun; contoh 2×3 dan4×6. Persegi panjang 2×4 dan3×5 tidak sebangun karena rasio berbeda, meski sama-sama empat right sudut-sudut. 
+Bangun S dan T disebut sebangun jika ada dilatasi r>0 pada S sehingga citranya kongruen dengan T. Ini membolehkan posisi/rotasi/refleksi berbeda, asalkan bentuk sama. Semua lingkaran proper sebangun melalui skala radius dan translasi pusat; lingkaran radius sama kongruen.
+
+Persegi panjang dengan panjang dan lebar berasio sama (setelah memilih orientation yang sesuai) sebangun; contoh 2×3 dan4×6. Persegi panjang 2×4 dan3×5 tidak sebangun karena rasio berbeda, meski sama-sama empat right sudut-sudut.
 
 Jika dua segitiga sebangun, corresponding sisi-sisi $a',b',c'$ memenuhi
 
@@ -108,9 +130,15 @@ sudut-sudut corresponding equal karena dilatasi dan kongruensi preserve sudut-su
      
 **AAA/AA kesebangunan:** jika dua sudut-sudut corresponding sama, ketiga sudut sama dari jumlah180. Pilih satu sisi a↔a'; $r=a'/a>0$. Dilate T oleh r menghasilkan sisi ra=a', sudut-sudut tetap sama termasuk dua sudut-sudut mengapit sisi itu. ASA memberi kongruen dengan T', sehingga sebangun. 
      
-**SAS kesebangunan (pengembangan):** jika dua sisi pairs proporsional dengan r dan sudut apit equal, dilate T dengan r dan gunakan SAS. Tidak berlaku dua sisi dan nonincluded sudut tanpa syarat tambahan. Tiga sudut saja tidak cukup untuk kongruensi, tetapi cukup kesebangunan. Kesebangunan is reflexive (r=1), symmetric (r⁻¹) dan transitive karena rasio sisi-sisi komposisi r_1r_2 tetap dan SSS kesebangunan. Untuk bangun umum, komposisi dilatasi dan isometri mengubah semua jarak dengan faktor produk dan dapat dinormalisasi menjadi isometri (bukti manipulasi pemetaan pada Bab 10); untuk segment/segitiga sudah terbukti lewat rasio. Bila sebangun segitiga punya satu corresponding sisi sama, r=1 sehingga kongruen.
+**SAS kesebangunan (pengembangan):** jika dua sisi pairs proporsional dengan r dan sudut apit equal, dilate T dengan r dan gunakan SAS. Tidak berlaku dua sisi dan nonincluded sudut tanpa syarat tambahan. Tiga sudut saja tidak cukup untuk kongruensi, tetapi cukup kesebangunan.
 
-Contoh T sisi 4,6,9, T' sisi corresponding 10 pada a=4. r=2.5; lainnya 15,22.5. Jika current sisi terbesar 12, segitiga original sisi-sisi 5,8,10, r=12/10=6/5; sisi-sisi 6,9.6,12. Jangan membagi sisi yang bukan sesuai. Contoh AA dengan susunan terbalik: ΔABC dan ΔADE dengan D pada AB, E pada AC, ∠ADE=∠ACB. Shared sudut A, korespondensi A↔A,D↔C,E↔B. Meski DE tidak sejajar BC pada umumnya, kesebangunan tetap sah karena sudut match yang tepat. Maka $AD/AC=AE/AB=DE/CB$. Jika AD=6,AC=9,AE=8, maka AB=12. Membuat asumsi DE∥BC tanpa label adalah kesalahan.
+Kesebangunan is reflexive (r=1), symmetric (r⁻¹) dan transitive karena rasio sisi-sisi komposisi r_1r_2 tetap dan SSS kesebangunan. Untuk bangun umum, komposisi dilatasi dan isometri mengubah semua jarak dengan faktor produk dan dapat dinormalisasi menjadi isometri (bukti manipulasi pemetaan pada Bab 10); untuk segment/segitiga sudah terbukti lewat rasio. Bila sebangun segitiga punya satu corresponding sisi sama, r=1 sehingga kongruen.
+
+Contoh T sisi 4,6,9, T' sisi corresponding 10 pada a=4. r=2.5; lainnya 15,22.5. Jika current sisi terbesar 12, segitiga original sisi-sisi 5,8,10, r=12/10=6/5; sisi-sisi 6,9.6,12. Jangan membagi sisi yang bukan sesuai.
+
+Contoh AA dengan susunan terbalik: ΔABC dan ΔADE dengan D pada AB, E pada AC, ∠ADE=∠ACB. Shared sudut A, korespondensi A↔A,D↔C,E↔B. Meski DE tidak sejajar BC pada umumnya, kesebangunan tetap sah karena sudut match yang tepat.
+
+Maka $AD/AC=AE/AB=DE/CB$. Jika AD=6,AC=9,AE=8, maka AB=12. Membuat asumsi DE∥BC tanpa label adalah kesalahan.
 
 ## 5. Paralel dan perbandingan ruas
 
@@ -122,9 +150,13 @@ Pada segitiga ABC, P∈AB dan Q∈AC interior, PQ∥BC. Alternate/corresponding 
 
 Jika AP=x,PB=y,AQ=u,QC=v semuanya positif, $x/(x+y)=u/(u+v)$; kali silang memberi $xu+xv=xu+yu$; sehingga $x/y=u/v$. Ini **hasil tambahan** dari proporsi whole, bukan mengganti penyebut sesuka hati. PQ/BC sama AP/AB, bukan AP/PB. 
      
-Contoh AP=4, PB=6, QC=9. $AQ=u$: $4/10=u/(u+9)$ ⇒ 4u+36=10u ⇒ u=6. Jika PQ=7, BC=7·10/4=17.5. Jika P,Q titik tengah, r=1/2 dari ABC ke APQ; PQ=BC/2 dan sejajar karena dilatasi dari A dengan faktor1/2 memetakan B→P,C→Q. Jika P,Q pada 1/3 posisi dari A, PQ=BC/3. Sebaliknya jika AP/AB=AQ/AC=t>0, gambar dilatasi pusat A, faktor t; PQ citra BC paralel. Di luar ruas (pada sinar yang sama), t>1 masih bekerja, tetapi rumus AP/PB partition memakai bertanda lengths atau konfigurasi interior; jangan memakai y=PB seolah dapat dikurangi pada urutan terbalik. Jika t=1, PQ=BC dan coincide; jika t=0 dilatasi kolaps bukan segitiga sebangun proper.
+Contoh AP=4, PB=6, QC=9. $AQ=u$: $4/10=u/(u+9)$ ⇒ 4u+36=10u ⇒ u=6. Jika PQ=7, BC=7·10/4=17.5. Jika P,Q titik tengah, r=1/2 dari ABC ke APQ; PQ=BC/2 dan sejajar karena dilatasi dari A dengan faktor1/2 memetakan B→P,C→Q.
 
-Tiga garis sejajar L₁,L₂,L₃ dipotong dua transversal K,K'. Pada masing-masing transversal, jarak antara L₁,L₂ adalah x,u, antara L₂,L₃ adalah y,v. Buat garis K₁ melalui titik potong K' dengan L₁ dan sejajar K; jarak antar Lᵢ pada K₁ sama dengan K (persegi panjang/jajargenjang sisi-sisi berhadapan) sehingga x,y dipindah menjadi dua potongan di K₁. Sekarang K₁ dan K' membentuk dua sinar dari titik pada L₁, L₂,L₃ memberi corresponding segments sejajar. Teorema AP/PB=AQ/QC memberi x/y=u/v. Jika transversal K'∥K, kedua potongan equal pairwise dan rumus langsung; jika interseksi dan arah dipilih berhadapan, gunakan absolute lengths dari garis sejajar berurutan. 
+Jika P,Q pada 1/3 posisi dari A, PQ=BC/3. Sebaliknya jika AP/AB=AQ/AC=t>0, gambar dilatasi pusat A, faktor t; PQ citra BC paralel. Di luar ruas (pada sinar yang sama), t>1 masih bekerja, tetapi rumus AP/PB partition memakai bertanda lengths atau konfigurasi interior; jangan memakai y=PB seolah dapat dikurangi pada urutan terbalik. Jika t=1, PQ=BC dan coincide; jika t=0 dilatasi kolaps bukan segitiga sebangun proper.
+
+Tiga garis sejajar L₁,L₂,L₃ dipotong dua transversal K,K'. Pada masing-masing transversal, jarak antara L₁,L₂ adalah x,u, antara L₂,L₃ adalah y,v. Buat garis K₁ melalui titik potong K' dengan L₁ dan sejajar K; jarak antar Lᵢ pada K₁ sama dengan K (persegi panjang/jajargenjang sisi-sisi berhadapan) sehingga x,y dipindah menjadi dua potongan di K₁.
+
+Sekarang K₁ dan K' membentuk dua sinar dari titik pada L₁, L₂,L₃ memberi corresponding segments sejajar. Teorema AP/PB=AQ/QC memberi x/y=u/v. Jika transversal K'∥K, kedua potongan equal pairwise dan rumus langsung; jika interseksi dan arah dipilih berhadapan, gunakan absolute lengths dari garis sejajar berurutan.
      
 Contoh K memotong jarak4,6; K' jarak9,u. $4/6=9/u$, u=13.5. Jika tiga garis berimpit atau titik perpotongan tidak berbeda, penyebut dapat nol dan teorema tidak berlaku.
 
@@ -152,7 +184,9 @@ Contoh q=9,h=6, p=h²/q=4, c=13,u=2√13,v=3√13. Keliling $13+5\sqrt{13}$. Jik
 
 ### 6.1 Midsegments
 
-Segitiga ABC, D,E titik tengah AB,AC, dilatasi pusat A r=1/2 memetakan B→D,C→E, jadi DE∥BC dan DE=BC/2. Tiga titik tengah F pada BC: DE=BC/2, EF=AB/2, FD=AC/2; SSS kesebangunan memberi central segitiga DEF sebangun ABC dengan korespondensi tepat dan faktor1/2, area1/4. Untuk quadrilateral WXYZ simple (cembung dalam R8), hubungkan titik tengah sisi-sisi P,Q,R,S. Dari diagonal WY, midsegments PQ dan RS sejajar WY dan equal WY/2; dari diagonal XZ pasangan lain sejajar. Maka titik tengah jajargenjang. Ini Teorema Varignon (nama matematikawan) sebagai label, bukan syarat pemahaman. 
+Segitiga ABC, D,E titik tengah AB,AC, dilatasi pusat A r=1/2 memetakan B→D,C→E, jadi DE∥BC dan DE=BC/2. Tiga titik tengah F pada BC: DE=BC/2, EF=AB/2, FD=AC/2; SSS kesebangunan memberi central segitiga DEF sebangun ABC dengan korespondensi tepat dan faktor1/2, area1/4.
+
+Untuk quadrilateral WXYZ simple (cembung dalam R8), hubungkan titik tengah sisi-sisi P,Q,R,S. Dari diagonal WY, midsegments PQ dan RS sejajar WY dan equal WY/2; dari diagonal XZ pasangan lain sejajar. Maka titik tengah jajargenjang. Ini Teorema Varignon (nama matematikawan) sebagai label, bukan syarat pemahaman.
      
 Trapezoid ABCD dengan AB dan DC sejajar, bases b1=AB,b2=DC. Hubungkan titik tengah kaki AD,BC, sebut M,N. Tarik diagonal AC, titik tengah K. Dalam ADC, MK∥DC dan MK=DC/2; dalam ABC, KN∥AB dan KN=AB/2. Karena kedua garis melalui K sejajar garis yang sama, MK dan KN lie on sama garis; K di antara M,N pada setup cembung, sehingga $MN=(b1+b2)/2$. Luas trapezoid dari teorema luas sebelumnya equals $hb$ dengan b=MN. Midsegment membagi tinggi dua, bukan selalu luas dua sama. 
      

@@ -26,7 +26,11 @@ Bukti: jika kedua koordinat berbeda, konstruksi R=(x₂,y₁) memberikan dua kak
 | Rasional | Latin *ratio*, perbandingan. | Bilangan hasil bagi dua integer dengan penyebut bukan nol; titik rasional jika semua koordinat rasional. |
 | Parametrisasi | Yunani *para*, *metron*. | Aturan yang menghasilkan titik berdasarkan parameter; kelengkapan perlu dibuktikan. |
 
-Kesalahan lazim: $d((-3,-5),(2,-1))=\sqrt{(2-(-3))^2+(-1-(-5))^2}=\sqrt{25+16}=\sqrt{41}$, bukan $\sqrt{(-1)^2+(-6)^2}$. Tanda kurung menangani pengurangan bilangan negatif. Jarak kuadrat dan jarak berbeda satuan. Untuk P=(4,−1), Q=(4,7), d=8; jika keduanya P, d=0. Rumus memberi d(P,Q)=d(Q,P) karena membalik dua selisih membalik tanda yang hilang setelah kuadrat. Jika d(P,Q)=0, jumlah dua kuadrat nol, masing-masing nonnegatif sehingga kedua selisih nol, yaitu P=Q. Ketaksamaan segitiga geometris dari DIST1 dipertahankan pada koordinat karena formula mengukur jarak sintetik yang sama. Untuk bukti analitik di n dimensi, §3 memberi cara.
+Kesalahan lazim: $d((-3,-5),(2,-1))=\sqrt{(2-(-3))^2+(-1-(-5))^2}=\sqrt{25+16}=\sqrt{41}$, bukan $\sqrt{(-1)^2+(-6)^2}$. Tanda kurung menangani pengurangan bilangan negatif. Jarak kuadrat dan jarak berbeda satuan.
+
+Untuk P=(4,−1), Q=(4,7), d=8; jika keduanya P, d=0. Rumus memberi d(P,Q)=d(Q,P) karena membalik dua selisih membalik tanda yang hilang setelah kuadrat. Jika d(P,Q)=0, jumlah dua kuadrat nol, masing-masing nonnegatif sehingga kedua selisih nol, yaitu P=Q.
+
+Ketaksamaan segitiga geometris dari DIST1 dipertahankan pada koordinat karena formula mengukur jarak sintetik yang sama. Untuk bukti analitik di n dimensi, §3 memberi cara.
 
 ![Segitiga koordinat dan proyeksi ruang](assets/distance-components.svg)
 
@@ -34,7 +38,9 @@ Kesalahan lazim: $d((-3,-5),(2,-1))=\sqrt{(2-(-3))^2+(-1-(-5))^2}=\sqrt{25+16}=\
 
 Jika A=(0,0), B=(6,0), C=(8,4), D=(2,4), maka AB²=CD²=36, AD²=BC²=20. Selisih komponen sisi berhadapan juga sama sebagai perpindahan (6,0) dan (2,4), jadi jajargenjang. Jangan menyimpulkan persegi panjang: sudut di A tidak siku karena AD miring terhadap AB; atau diagonal kuadrat 80 dan 32 tidak sama. 
 
-Untuk segitiga A=(2,5), B=(2,−1), C=(−6,−1), BC mendatar panjang 8, AB vertikal panjang 6, AC panjang 10, luas 24. Bila alas horizontal pada y=b dan puncak y=c, tinggi $|c-b|$. Misal puncak (1,9), alas (4,2),(8,2) memberi luas $4\cdot7/2=14$ walaupun proyeksi berada di luar alas. Persegi dengan pusat origin dan satu vertex (5,0) memiliki vertex (0,5),(−5,0),(0,−5): diagonal melalui pusat, keduanya saling tegak lurus dan panjang sama, sehingga diagonal lain vertikal panjang 10, sisi $5\sqrt2$, luas 50. Untuk persegi sumbu sejajar dengan vertex (−1,1),(5,1),(5,7),(−1,7), luas 36.
+Untuk segitiga A=(2,5), B=(2,−1), C=(−6,−1), BC mendatar panjang 8, AB vertikal panjang 6, AC panjang 10, luas 24. Bila alas horizontal pada y=b dan puncak y=c, tinggi $|c-b|$. Misal puncak (1,9), alas (4,2),(8,2) memberi luas $4\cdot7/2=14$ walaupun proyeksi berada di luar alas.
+
+Persegi dengan pusat origin dan satu vertex (5,0) memiliki vertex (0,5),(−5,0),(0,−5): diagonal melalui pusat, keduanya saling tegak lurus dan panjang sama, sehingga diagonal lain vertikal panjang 10, sisi $5\sqrt2$, luas 50. Untuk persegi sumbu sejajar dengan vertex (−1,1),(5,1),(5,7),(−1,7), luas 36.
 
 ### 2.1 Titik ekuidistan dan akar
 
@@ -68,7 +74,9 @@ Jika c²=a²+b², maka $2au=0$, dan a>0 memberi u=0. Jadi B pada sumbu y, CA teg
 
 ## 3. Jarak 3D dan n dimensi
 
-P=(3,−2,4), proyeksi pada bidang xy adalah pasangan (3,−2), atau triple (3,−2,0) jika dipandang sebagai titik dalam ruang semula. Pada xz: (3,4) atau (3,0,4); pada yz: (−2,4) atau (0,−2,4). Proyeksi bukan sekadar mengganti tanda; komponen yang tegak lurus bidang dihapus. Jarak dari origin menuju proyeksi xy adalah $\sqrt{13}$; dari proyeksi ke P, 4. Dua ruas itu siku karena sumbu z tegak lurus bidang xy. Pythagoras dua kali menghasilkan $d(O,P)=\sqrt{13+16}=\sqrt{29}$. Untuk P=(a,b,c), Q=(d,e,f), translasi oleh −P memindahkan P ke origin dan Q ke (d−a,e−b,f−c) dengan koordinat perubahan sama, sehingga
+P=(3,−2,4), proyeksi pada bidang xy adalah pasangan (3,−2), atau triple (3,−2,0) jika dipandang sebagai titik dalam ruang semula. Pada xz: (3,4) atau (3,0,4); pada yz: (−2,4) atau (0,−2,4). Proyeksi bukan sekadar mengganti tanda; komponen yang tegak lurus bidang dihapus.
+
+Jarak dari origin menuju proyeksi xy adalah $\sqrt{13}$; dari proyeksi ke P, 4. Dua ruas itu siku karena sumbu z tegak lurus bidang xy. Pythagoras dua kali menghasilkan $d(O,P)=\sqrt{13+16}=\sqrt{29}$. Untuk P=(a,b,c), Q=(d,e,f), translasi oleh −P memindahkan P ke origin dan Q ke (d−a,e−b,f−c) dengan koordinat perubahan sama, sehingga
 
 ```math
 d(P,Q)=\sqrt{(d-a)^2+(e-b)^2+(f-c)^2}.
@@ -82,9 +90,17 @@ d(X,Y)=\sqrt{\sum_{i=1}^n(y_i-x_i)^2}.
 
 Simetri, nonnegatif dan nol hanya jika seluruh komponen sama mengikuti aljabar seperti 2D. Untuk r>0, $d(rX,rY)^2=r^2d(X,Y)^2$, sehingga $d(rX,rY)=r\,d(X,Y)$; jika r real sembarang nilainya $|r|d(X,Y)$. Translasi oleh A: $(Y+A)-(X+A)=Y-X$, jarak tetap. 
 
-**Perluasan metrik.** Untuk membuktikan ketaksamaan segitiga nD, misalkan $u=Y-X,v=Z-Y$; $\|u\|^2=\sum u_i^2$. Jika $\|v\|=0$, relasi trivial. Jika tidak, $0\le\sum(u_i-tv_i)^2$ untuk $t=\sum u_iv_i/\sum v_i^2$. Substitusi memberi $\left(\sum u_iv_i\right)^2\le\|u\|^2\|v\|^2$. Jadi $\sum u_iv_i\le\|u\|\|v\|$. Kembangkan $\|u+v\|^2=\|u\|^2+2\sum u_iv_i+\|v\|^2\le(\|u\|+\|v\|)^2$. Kedua ruas nonnegatif sehingga $\|u+v\|\le\|u\|+\|v\|$, yaitu d(X,Z)≤d(X,Y)+d(Y,Z). Inilah bentuk awal Cauchy–Schwarz (dua nama matematikawan; teori dot product formal nanti). Bukti aljabar tidak memerlukan visualisasi 4D. 
+**Perluasan metrik.** Untuk membuktikan ketaksamaan segitiga nD, misalkan $u=Y-X,v=Z-Y$; $\|u\|^2=\sum u_i^2$. Jika $\|v\|=0$, relasi trivial. Jika tidak, $0\le\sum(u_i-tv_i)^2$ untuk $t=\sum u_iv_i/\sum v_i^2$.
 
-Tidak semua tuple menggambarkan posisi fisik. Suatu event dapat ditulis (x,y,z,t) dengan origin waktu dipilih, termasuk waktu negatif bila sebelum origin. R8 hlm. 117–118 mengutip gagasan historis d'Alembert tentang durasi sebagai dimensi tambahan (Encyclopédie, vol. 4, 1754, hlm. 1010). Ini contoh gagasan historis, bukan bukti bahwa waktu adalah satu-satunya dimensi keempat atau bahwa jarak spacetime adalah jarak Euclidean. Contoh lain: kendaraan dalam model $(x,y,v,t)$ mencatat posisi, kecepatan skalar dan waktu; fitur tidak memiliki satuan sama. Data hipotetis empat sektor usaha tahun T dapat ditulis $(2,-3,1,0,T)$ dengan angka selisih untung/rugi dalam unit tertentu. Tahun bukan otomatis komponen jarak yang dapat dijumlahkan dengan keuntungan. Jika ingin mengukur kesamaan dataset, pilih normalisasi/satuan/bobot yang sah dan jelaskan tujuan. 
+Substitusi memberi $\left(\sum u_iv_i\right)^2\le\|u\|^2\|v\|^2$. Jadi $\sum u_iv_i\le\|u\|\|v\|$. Kembangkan $\|u+v\|^2=\|u\|^2+2\sum u_iv_i+\|v\|^2\le(\|u\|+\|v\|)^2$. Kedua ruas nonnegatif sehingga $\|u+v\|\le\|u\|+\|v\|$, yaitu d(X,Z)≤d(X,Y)+d(Y,Z).
+
+Inilah bentuk awal Cauchy–Schwarz (dua nama matematikawan; teori dot product formal nanti). Bukti aljabar tidak memerlukan visualisasi 4D.
+
+Tidak semua tuple menggambarkan posisi fisik. Suatu event dapat ditulis (x,y,z,t) dengan origin waktu dipilih, termasuk waktu negatif bila sebelum origin. R8 hlm. 117–118 mengutip gagasan historis d'Alembert tentang durasi sebagai dimensi tambahan (Encyclopédie, vol. 4, 1754, hlm. 1010).
+
+Ini contoh gagasan historis, bukan bukti bahwa waktu adalah satu-satunya dimensi keempat atau bahwa jarak spacetime adalah jarak Euclidean. Contoh lain: kendaraan dalam model $(x,y,v,t)$ mencatat posisi, kecepatan skalar dan waktu; fitur tidak memiliki satuan sama.
+
+Data hipotetis empat sektor usaha tahun T dapat ditulis $(2,-3,1,0,T)$ dengan angka selisih untung/rugi dalam unit tertentu. Tahun bukan otomatis komponen jarak yang dapat dijumlahkan dengan keuntungan. Jika ingin mengukur kesamaan dataset, pilih normalisasi/satuan/bobot yang sah dan jelaskan tujuan.
 
 ## 4. Persamaan lingkaran dan cakram
 
@@ -120,7 +136,9 @@ Jika z=0, irisan dengan bidang xy menjadi $(x-h)^2+(y-k)^2=r^2-l^2$, lingkaran b
 
 ## 5. Titik rasional dan semua tripel Pythagoras
 
-Tripel positif a²+b²=c² memberi titik rasional (a/c,b/c) pada lingkaran satuan. Sebaliknya jika x,y rasional dan x²+y²=1, pilih penyebut bersama c>0 dan integer a=cx,b=cy; kalikan persamaan dengan c² memberi a²+b²=c². Untuk segitiga proper, x,y bukan nol dan ambil panjang absolut; tanda mengatur posisi titik di kuadran. Jika a,b,c punya faktor bersama, pembagian dengan FPB memberi tripel primitif, tetapi argumen tidak mengklaim semua nilai parameter menghasilkan tripel primitif.
+Tripel positif a²+b²=c² memberi titik rasional (a/c,b/c) pada lingkaran satuan. Sebaliknya jika x,y rasional dan x²+y²=1, pilih penyebut bersama c>0 dan integer a=cx,b=cy; kalikan persamaan dengan c² memberi a²+b²=c².
+
+Untuk segitiga proper, x,y bukan nol dan ambil panjang absolut; tanda mengatur posisi titik di kuadran. Jika a,b,c punya faktor bersama, pembagian dengan FPB memberi tripel primitif, tetapi argumen tidak mengklaim semua nilai parameter menghasilkan tripel primitif.
 
 Buat garis melalui titik khusus S=(−1,0) dengan slope t, $y=t(x+1)$. Substitusikan ke lingkaran:
 
@@ -134,13 +152,23 @@ S selalu merupakan satu solusi. Jika x≠−1, bagi tepat dengan x+1, lalu $t^2(
 x=\frac{1-t^2}{1+t^2}, \qquad y=t(x+1)=\frac{2t}{1+t^2}.
 ```
 
-Penyebut 1+t²>0 untuk semua t real. Identitas $(1-t^2)^2+4t^2=(1+t^2)^2$ membuktikan hasil memenuhi lingkaran. Jika t rasional, x,y rasional. Sebaliknya untuk titik rasional (x,y) dengan x≠−1, t=y/(x+1) rasional, perhitungan di atas memulihkan titik tersebut. Jadi **semua** titik rasional kecuali (−1,0) terparametrisasi. Titik khusus itu harus ditambahkan; garis vertikal melalui S menjelaskan mengapa tak ada slope real berhingga yang mewakilinya. Jika dua t berbeda memberi titik sama, rumus balik t=y/(x+1) memberi nilai sama, kontradiksi. Jadi injektif. Ada tak hingga bilangan rasional t, sehingga tak hingga titik rasional, dan setelah mengabaikan sumbu serta tanda, masih tak hingga tripel tak serupa.
+Penyebut 1+t²>0 untuk semua t real. Identitas $(1-t^2)^2+4t^2=(1+t^2)^2$ membuktikan hasil memenuhi lingkaran. Jika t rasional, x,y rasional. Sebaliknya untuk titik rasional (x,y) dengan x≠−1, t=y/(x+1) rasional, perhitungan di atas memulihkan titik tersebut.
 
-Contoh t=−2: x=−3/5,y=−4/5, panjang 3,4,5; t=3/2: x=−5/13,y=12/13; t=2/7: x=45/53,y=28/53. Untuk t=n/m rasional dengan integer m≠0, clearing denominators memberikan $(m^2-n^2,2mn,m^2+n^2)$. Ambil absolut bagian kaki; m=±n atau n=0 menghasilkan satu kaki nol dan tidak memberi segitiga proper. Semua tripel positif dapat diperoleh dari titik rasional dengan penyebut bersama, lalu pengalian apabila diperlukan; tidak harus setiap tripel mentah dari formula primitif. Contoh t=−3/4 memberi (7/25,−24/25); tripel (7,24,25). 
+Jadi **semua** titik rasional kecuali (−1,0) terparametrisasi. Titik khusus itu harus ditambahkan; garis vertikal melalui S menjelaskan mengapa tak ada slope real berhingga yang mewakilinya. Jika dua t berbeda memberi titik sama, rumus balik t=y/(x+1) memberi nilai sama, kontradiksi.
+
+Jadi injektif. Ada tak hingga bilangan rasional t, sehingga tak hingga titik rasional, dan setelah mengabaikan sumbu serta tanda, masih tak hingga tripel tak serupa.
+
+Contoh t=−2: x=−3/5,y=−4/5, panjang 3,4,5; t=3/2: x=−5/13,y=12/13; t=2/7: x=45/53,y=28/53. Untuk t=n/m rasional dengan integer m≠0, clearing denominators memberikan $(m^2-n^2,2mn,m^2+n^2)$. Ambil absolut bagian kaki; m=±n atau n=0 menghasilkan satu kaki nol dan tidak memberi segitiga proper.
+
+Semua tripel positif dapat diperoleh dari titik rasional dengan penyebut bersama, lalu pengalian apabila diperlukan; tidak harus setiap tripel mentah dari formula primitif. Contoh t=−3/4 memberi (7/25,−24/25); tripel (7,24,25).
 
 Jangan berpikir menemukan formula secara kebetulan adalah syarat bakat. Di sini penemuan dituntun konstruksi: lingkaran punya titik rasional yang diketahui; garis melalui titik itu memaksa satu akar polinomial kuadrat diketahui; akar lain dapat diekspresikan rasional dengan faktorisasi. Prinsip yang sama memotivasi metode aljabar pada kurva lainnya, namun tidak otomatis berlaku untuk semua kurva.
 
-**Batas historis.** Pertanyaan R1 hlm. 210 tentang $x^k+y^k=1$ dengan x,y rasional positif untuk integer k>2 setara dengan mencari integer positif A,B,C melalui penyebut bersama. Pada masa sumber, masalah Fermat belum diselesaikan secara umum; kini Teorema Terakhir Fermat menyatakan tidak ada solusi positif demikian untuk k>2, dibuktikan oleh Andrew Wiles dengan hasil tambahan bersama Richard Taylor dan terbit pada 1995: [Wiles, Annals of Mathematics 141(3)](https://annals.math.princeton.edu/1995/141-3/p01) dan [Taylor–Wiles, edisi yang sama](https://annals.math.princeton.edu/1995/141-3). Bila nol diizinkan, (0,1),(1,0) adalah solusi nonnegatif trivial. Bila memilih rasional bertanda dan k ganjil, (0,1),(1,0) tetap, tetapi pembatasan positif harus dinyatakan; jangan mengubah teorema sesuka hati. Kasus k=1 mempunyai tak hingga solusi linear, k=2 baru kita parametrisasi. Bukti Wiles tidak diajarkan di sini, dan identitas lingkaran tidak membuktikan Fermat.
+**Batas historis.** Pertanyaan R1 hlm. 210 tentang $x^k+y^k=1$ dengan x,y rasional positif untuk integer k>2 setara dengan mencari integer positif A,B,C melalui penyebut bersama. Pada masa sumber, masalah Fermat belum diselesaikan secara umum; kini Teorema Terakhir Fermat menyatakan tidak ada solusi positif demikian untuk k>2, dibuktikan oleh Andrew Wiles dengan hasil tambahan bersama Richard Taylor dan terbit pada 1995: [Wiles, Annals of Mathematics 141(3)](https://annals.math.princeton.edu/1995/141-3/p01) dan [Taylor–Wiles, edisi yang sama](https://annals.math.princeton.edu/1995/141-3).
+
+Bila nol diizinkan, (0,1),(1,0) adalah solusi nonnegatif trivial. Bila memilih rasional bertanda dan k ganjil, (0,1),(1,0) tetap, tetapi pembatasan positif harus dinyatakan; jangan mengubah teorema sesuka hati.
+
+Kasus k=1 mempunyai tak hingga solusi linear, k=2 baru kita parametrisasi. Bukti Wiles tidak diajarkan di sini, dan identitas lingkaran tidak membuktikan Fermat.
 
 ## 6. Latihan
 

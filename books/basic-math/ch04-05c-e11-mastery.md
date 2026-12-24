@@ -382,4 +382,6 @@ Evaluasi juga mencakup laju pembobotan uang. Buat perhitungan eksak, tulis uruta
 
 Sebelum melanjutkan, pembaca harus dapat mengerjakan tiga bentuk sistem (unik, dependen, inkonsisten) lewat metode simbolik dan menerangkan hubungannya dengan grafik. Untuk aplikasi, wajib menghasilkan model dan penjelasan kelayakan. Jika satu kategori gagal, kembali ke 4.5 A atau B dan ulangi dengan angka baru. 
 
-**Kredit:** Ellis–Burzynski, *Elementary Algebra*, R2 §11.1 hlm. 817, §11.6 hlm. 851–852, §11.7 hlm. 852–855, §11.8 hlm. 855–856, S11 hlm. 857–865 (866 kosong dari materi, Bab 12 mulai 867). Kunci sumber 11.155 mencantumkan komposisi 28¾ dan 17¾ mL, tetapi jumlahnya 46½, bukan 46. Dari dua persamaan, komposisi yang konsisten adalah 28¾ dan 17¼ mL, dengan kadar 15%. Seluruh penjelasan dan soal orisinal. Ujian sumber memuat 10 soal; evaluasi tambahan di sini 15 untuk memperkuat beberapa keluarga, termasuk model sudut dan uang hipotetis. 
+**Kredit:** Ellis–Burzynski, *Elementary Algebra*, R2 §11.1 hlm. 817, §11.6 hlm. 851–852, §11.7 hlm. 852–855, §11.8 hlm. 855–856, S11 hlm. 857–865 (866 kosong dari materi, Bab 12 mulai 867). Kunci sumber 11.155 mencantumkan komposisi 28¾ dan 17¾ mL, tetapi jumlahnya 46½, bukan 46.
+
+Dari dua persamaan, komposisi yang konsisten adalah 28¾ dan 17¼ mL, dengan kadar 15%. Seluruh penjelasan dan soal orisinal. Ujian sumber memuat 10 soal; evaluasi tambahan di sini 15 untuk memperkuat beberapa keluarga, termasuk model sudut dan uang hipotetis.

@@ -126,7 +126,9 @@ u^n-v^n=(u-v)\sum_{j=0}^{n-1}u^{n-1-j}v^j.
 
 Identitas berlaku untuk semua real. Setelah membagi, harus $u\ne v$. Pada $u=v$, polinomial hasil bernilai $nu^{n-1}$ (untuk $n=1$ langsung 1), namun pecahan asli tidak memiliki nilai. 
 
-Ambil $u=r,v=1$. Jumlah **geometri berhingga** (masing-masing suku didapat mengalikan rasio tetap) $1+r+\dots+r^{n-1}=(r^n-1)/(r-1)$ untuk $r\ne1$; untuk $r=1$, jumlahnya $n$. Tidak ada klaim konvergensi deret tak berhingga. Jika $n$ ganjil, pilih $v=-1$ sehingga $(r^n+1)/(r+1)=r^{n-1}-r^{n-2}+\cdots-r+1$, $r\ne-1$. Untuk $n$ genap, pembagian $r^n+1$ oleh $r+1$ menyisakan 2 berdasarkan teorema sisa. Contoh $n=3,5$ dapat dibuktikan dengan mengalikan balik masing-masing bentuk $r^2-r+1$ dan $r^4-r^3+r^2-r+1$.
+Ambil $u=r,v=1$. Jumlah **geometri berhingga** (masing-masing suku didapat mengalikan rasio tetap) $1+r+\dots+r^{n-1}=(r^n-1)/(r-1)$ untuk $r\ne1$; untuk $r=1$, jumlahnya $n$. Tidak ada klaim konvergensi deret tak berhingga.
+
+Jika $n$ ganjil, pilih $v=-1$ sehingga $(r^n+1)/(r+1)=r^{n-1}-r^{n-2}+\cdots-r+1$, $r\ne-1$. Untuk $n$ genap, pembagian $r^n+1$ oleh $r+1$ menyisakan 2 berdasarkan teorema sisa. Contoh $n=3,5$ dapat dibuktikan dengan mengalikan balik masing-masing bentuk $r^2-r+1$ dan $r^4-r^3+r^2-r+1$.
 
 ## 8. Identitas rasional dengan dua peubah dan lingkaran
 
@@ -786,4 +788,6 @@ Temukan hasil bagi, sisa dan domain untuk 1–18; sisanya sesuai instruksi. Kerj
 
 Target setidaknya 22 dari 25, dengan nomor 19, 21, 22 benar karena menguji keunikan, lubang domain dan penghentian. Kesalahan tanda: ulangi §3. Salah menghentikan: ulangi §5. Salah menghapus pembagi: ulangi Bab 4.1 A. Salah persamaan: ulangi Bab 1.3 A. Setelah memahami hasil bagi sebagai identitas dan bukan perluasan domain, kita masuk ke persamaan rasional dan pemodelan Bab 4.2.
 
-Catatan audit sumber: R2 contoh 8.119 memuat hasil akhir dengan eksponen utama 3 meskipun langkah bersusun pada hlm. 624 menunjukkan derajat 2; gunakan identitas perkalian balik dan derajat untuk menentukan bentuk benar. Hlm. 619 dan 652 memastikan kunci 8.585 memuat pecahan 2/a, bukan a kuadrat; ekstraksi teks tidak dipercaya untuk susunan bertingkat. Sumber R1 §6 dibaca ulang bersama Bab 0.3, 1.3 A–B, 2.1 B dan 4.1 A–F; model laju/satuan, tiket, campuran, penggantian/penguapan, kapasitas, bukti invers dan pencoretan serta identitas telah diajarkan. R1 Bab 8 tentang geometri lingkaran tetap mempunyai kewajiban lain dan tidak ditutup oleh identitas parameter ini.
+Catatan audit sumber: R2 contoh 8.119 memuat hasil akhir dengan eksponen utama 3 meskipun langkah bersusun pada hlm. 624 menunjukkan derajat 2; gunakan identitas perkalian balik dan derajat untuk menentukan bentuk benar.
+
+Hlm. 619 dan 652 memastikan kunci 8.585 memuat pecahan 2/a, bukan a kuadrat; ekstraksi teks tidak dipercaya untuk susunan bertingkat. Sumber R1 §6 dibaca ulang bersama Bab 0.3, 1.3 A–B, 2.1 B dan 4.1 A–F; model laju/satuan, tiket, campuran, penggantian/penguapan, kapasitas, bukti invers dan pencoretan serta identitas telah diajarkan. R1 Bab 8 tentang geometri lingkaran tetap mempunyai kewajiban lain dan tidak ditutup oleh identitas parameter ini.

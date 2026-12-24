@@ -4,7 +4,9 @@
 
 **Prasyarat:** [bahasa aljabar](ch01-01-language.md), [hukum operasi](ch01-02-operation-laws.md), [pangkat positif dan nol](ch02-03-exponents.md), [pangkat integer](ch02-03b-integer-powers.md), dan [pangkat rasional](ch02-03d-rational-powers.md). Variabel tanpa nilai tertentu bukan berarti tidak punya makna; kita akan memperlakukan huruf sebagai tempat bagi bilangan real, kecuali dinyatakan lain.
 
-**Sumber akademik:** R2, Wade Ellis dan Denny Burzynski, *Elementary Algebra*, revisi koleksi 2009/PDF 2010, §4.4 hlm. 214–221 dan §4.5 hlm. 221–227 (hingga heading §4.6). Seluruh teks dan jenis latihan/review diperiksa, dengan halaman 219–220, 223, 226–227 diperiksa visual. Definisi dan urutan keterampilan diadaptasi dengan penjelasan, contoh, pembuktian, serta soal orisinal. Lihat [register sumber](../../REFERENCES.md). Perbedaan antara klasifikasi persamaan sebagaimana tertulis dan klasifikasi setelah normalisasi dijelaskan secara sengaja.
+**Sumber akademik:** R2, Wade Ellis dan Denny Burzynski, *Elementary Algebra*, revisi koleksi 2009/PDF 2010, §4.4 hlm. 214–221 dan §4.5 hlm. 221–227 (hingga heading §4.6). Seluruh teks dan jenis latihan/review diperiksa, dengan halaman 219–220, 223, 226–227 diperiksa visual.
+
+Definisi dan urutan keterampilan diadaptasi dengan penjelasan, contoh, pembuktian, serta soal orisinal. Lihat [register sumber](../../REFERENCES.md). Perbedaan antara klasifikasi persamaan sebagaimana tertulis dan klasifikasi setelah normalisasi dijelaskan secara sengaja.
 
 ## 1. Dari saldo menuju ekspresi
 
@@ -43,7 +45,9 @@ Dalam satu peubah, bentuk tersebut bisa dinyatakan:
 P(x)=c_nx^n+c_{n-1}x^{n-1}+\cdots+c_1x+c_0,\qquad n\ge 0,\quad c_n\ne0.
 ```
 
-Di sini $c_0,\ldots,c_n$ adalah bilangan real, bukan fungsi dari $x$. Masing-masing dapat bernilai nol kecuali koefisien terakhir $c_n$ yang menyatakan pangkat terbesar yang masih ada. Penulisan formal $x^0$ pada suku konstan berarti monomial konstan $1$ di semua $x$, termasuk nol. Kita tidak sedang menetapkan nilai ekspresi numerik umum $0^0$. Jika sumber soal secara eksplisit menyatakan $x^0$ dengan syarat $x\ne0$ (seperti pada aturan pangkat sebelumnya), syarat itu tetap berlaku ketika menyederhanakan ekspresi tersebut. Perbedaan ini menjaga definisi formal polinomial dan domain fungsi asal.
+Di sini $c_0,\ldots,c_n$ adalah bilangan real, bukan fungsi dari $x$. Masing-masing dapat bernilai nol kecuali koefisien terakhir $c_n$ yang menyatakan pangkat terbesar yang masih ada. Penulisan formal $x^0$ pada suku konstan berarti monomial konstan $1$ di semua $x$, termasuk nol.
+
+Kita tidak sedang menetapkan nilai ekspresi numerik umum $0^0$. Jika sumber soal secara eksplisit menyatakan $x^0$ dengan syarat $x\ne0$ (seperti pada aturan pangkat sebelumnya), syarat itu tetap berlaku ketika menyederhanakan ekspresi tersebut. Perbedaan ini menjaga definisi formal polinomial dan domain fungsi asal.
 
 ### Istilah dan asal kata
 
@@ -119,7 +123,9 @@ Ini sebuah identitas dari hukum pangkat. Karena derajat total adalah 5, penskala
 
 ### Menentukan derajat polinomial
 
-Derajat total polinomial tak nol merupakan derajat terbesar di antara suku tak nol setelah penggabungan. Untuk polinomial satu peubah $P(x)$ terurut, derajatnya $n$ dari bentuk di §2. Suku dengan derajat $n$ disebut suku utama, dan $c_n$ koefisien utama. Jika beberapa peubah memiliki derajat total sama, sebut semua suku dengan derajat total terbesar; “suku utama” tunggal bergantung pada urutan monomial yang dipilih, bukan sekadar derajat. Kita tidak memerlukan pemilihan urutan formal untuk bab ini.
+Derajat total polinomial tak nol merupakan derajat terbesar di antara suku tak nol setelah penggabungan. Untuk polinomial satu peubah $P(x)$ terurut, derajatnya $n$ dari bentuk di §2. Suku dengan derajat $n$ disebut suku utama, dan $c_n$ koefisien utama.
+
+Jika beberapa peubah memiliki derajat total sama, sebut semua suku dengan derajat total terbesar; “suku utama” tunggal bergantung pada urutan monomial yang dipilih, bukan sekadar derajat. Kita tidak memerlukan pemilihan urutan formal untuk bab ini.
 
 | Bentuk tereduksi | Jumlah suku, jenis | Derajat |
 |---|---|---|
@@ -215,7 +221,9 @@ Sederhanakan $3a^2b-4b+5ab^2-7a^2b+9b+5-2ab^2$.
 
 Hasil $-4a^2b+3ab^2+5b+5$. Ini menunjukkan bahwa suku sejenis didefinisikan oleh seluruh daftar eksponen, bukan oleh derajat total. Tabel juga membedakan tempat yang kosong (koefisien nol implisit) dari koefisien tak nol yang perlu disimpan.
 
-**Teorema penjumlahan derajat:** jika $P,Q$ polinomial dan $P+Q$ tidak nol, derajatnya tidak melebihi maksimum derajat $P,Q$ (abaikan salah satu jika nol). Bukti: penggabungan tidak menciptakan bagian variabel baru; setiap bagian variabel berasal dari $P$ atau $Q$. Koefisien yang menjadi nol dihapus. Maka derajat tertinggi tidak mungkin melebihi derajat terbesar asal. Jika derajat $P\ne\deg Q$ dan keduanya tak nol, suku berderajat lebih tinggi milik satu sisi tidak dapat dibatalkan oleh sisi lain; derajat jumlah sama dengan maksimum. Jika derajat sama, hasil mungkin turun atau tetap. Untuk selisih ganti $Q$ dengan $-Q$.
+**Teorema penjumlahan derajat:** jika $P,Q$ polinomial dan $P+Q$ tidak nol, derajatnya tidak melebihi maksimum derajat $P,Q$ (abaikan salah satu jika nol). Bukti: penggabungan tidak menciptakan bagian variabel baru; setiap bagian variabel berasal dari $P$ atau $Q$.
+
+Koefisien yang menjadi nol dihapus. Maka derajat tertinggi tidak mungkin melebihi derajat terbesar asal. Jika derajat $P\ne\deg Q$ dan keduanya tak nol, suku berderajat lebih tinggi milik satu sisi tidak dapat dibatalkan oleh sisi lain; derajat jumlah sama dengan maksimum. Jika derajat sama, hasil mungkin turun atau tetap. Untuk selisih ganti $Q$ dengan $-Q$.
 
 Kredit: R2 §4.5.2–4.5.7 hlm. 221–222 dan hlm. 224–225; tabel dan teorema merupakan pengembangan dari hukum distribusi.
 
@@ -311,7 +319,9 @@ Suku $x^4$ hilang. Pada $x=1$, asal $6-5+5-7=-1$ dan hasil $6-7=-1$. Pemeriksaan
 
 ### Apa yang sedang dibuktikan, dan apa yang tidak
 
-Kita telah menurunkan aturan penggabungan dan distribusi dari hukum dasar; kita belum membuktikan seluruh teori keunikan polinomial sebagai fungsi. Secara formal kita mengenali polinomial melalui daftar koefisien berhingga, sehingga bentuk tereduksi unik menurut daftar tersebut. Untuk mengidentifikasi dua polinomial dari kesamaan nilai pada semua real, bukti membutuhkan sifat tambahan (kelak teorema tentang banyak akar). Kita tidak boleh berargumen bahwa dua polinomial sama hanya karena pada tiga masukan hasilnya sama.
+Kita telah menurunkan aturan penggabungan dan distribusi dari hukum dasar; kita belum membuktikan seluruh teori keunikan polinomial sebagai fungsi. Secara formal kita mengenali polinomial melalui daftar koefisien berhingga, sehingga bentuk tereduksi unik menurut daftar tersebut.
+
+Untuk mengidentifikasi dua polinomial dari kesamaan nilai pada semua real, bukti membutuhkan sifat tambahan (kelak teorema tentang banyak akar). Kita tidak boleh berargumen bahwa dua polinomial sama hanya karena pada tiga masukan hasilnya sama.
 
 Sebagai contoh, $P(x)=0$ dan $Q(x)=x^3-x$ sama-sama nol saat $x=-1,0,1$, tetapi pada $x=2$, $Q(2)=6$. Menebak identitas dari beberapa titik adalah dugaan empiris. Bukti simbolik menguji seluruh domain. Untuk sekarang, apabila dua hasil reduksi memiliki daftar koefisien yang sama, keduanya mewakili polinomial formal yang sama.
 
@@ -649,6 +659,10 @@ Kerjakan satu kali tanpa catatan, kemudian periksa prosedur dan bagian mana yang
 
 **Gerbang penguasaan:** kamu harus dapat membedakan suku/faktor dan jumlah suku/derajat, mempertahankan syarat asal, memeriksa tanda ketika membuka kurung, dan membuat alasan yang berlaku untuk setiap real. Jika tidak berhasil, ulangi §3–§7. Selanjutnya [peta Basic Math](README.md) menunjuk ke Bab 3.1 B, perkalian polinomial, dengan distribusi untuk dua jumlah.
 
-**Audit installment** — R2 §4.4 hlm. 214–221 (sebelum §4.5): klasifikasi ekspresi, koefisien dan derajat satu/beberapa variabel, konstanta/zero, eksponen implisit/eksplisit, istilah linear/kuadratik/kubik, persamaan satu dan beberapa variabel, klasifikasi menurut ruas serta bentuk nol, bentuk berpenyebut dan hubungan himpunan polinomial/ekspresi aljabar, review notasi, pangkat majemuk, substitusi, faktor persekutuan dan hubungan persamaan. R2 §4.5 hlm. 221–227 (sebelum §4.6): besaran sejenis, distribusi, pengelompokan koefisien bertanda, bentuk berurutan dan tidak, pangkat nol, variabel kapital, distribusi konstanta/monomial dan faktor kanan/kiri, kurung bertingkat, kelompok identik, perkalian dengan satu, faktor negatif, review hukum pangkat, evaluasi numerik bertanda, indeks negatif tanpa penyebut, koefisien terhadap kelompok, dan klasifikasi/penggabungan. Seluruh tipe dicakup dengan perluasan orisinal. Naskah berisi 127 latihan dengan pembahasan terpisah serta 20 soal evaluasi; 138 pemeriksaan simbolik menggunakan dua implementasi (pengumpul koefisien rasional dan SymPy) ditambah pemeriksaan aritmetis dan konsep manual. Bab 4.2–4.3 R2 belum ditutup sampai baca ulang penuh. Perkalian umum dan identitas R2 §§4.6–4.8 menyusul.
+**Audit installment** — R2 §4.4 hlm. 214–221 (sebelum §4.5): klasifikasi ekspresi, koefisien dan derajat satu/beberapa variabel, konstanta/zero, eksponen implisit/eksplisit, istilah linear/kuadratik/kubik, persamaan satu dan beberapa variabel, klasifikasi menurut ruas serta bentuk nol, bentuk berpenyebut dan hubungan himpunan polinomial/ekspresi aljabar, review notasi, pangkat majemuk, substitusi, faktor persekutuan dan hubungan persamaan. R2 §4.5 hlm. 221–227 (sebelum §4.6): besaran sejenis, distribusi, pengelompokan koefisien bertanda, bentuk berurutan dan tidak, pangkat nol, variabel kapital, distribusi konstanta/monomial dan faktor kanan/kiri, kurung bertingkat, kelompok identik, perkalian dengan satu, faktor negatif, review hukum pangkat, evaluasi numerik bertanda, indeks negatif tanpa penyebut, koefisien terhadap kelompok, dan klasifikasi/penggabungan.
+
+Seluruh tipe dicakup dengan perluasan orisinal. Naskah berisi 127 latihan dengan pembahasan terpisah serta 20 soal evaluasi; 138 pemeriksaan simbolik menggunakan dua implementasi (pengumpul koefisien rasional dan SymPy) ditambah pemeriksaan aritmetis dan konsep manual.
+
+Bab 4.2–4.3 R2 belum ditutup sampai baca ulang penuh. Perkalian umum dan identitas R2 §§4.6–4.8 menyusul.
 
 **Kredit:** R2 Ellis–Burzynski, edisi di atas, hlm. 214–227; H10, H18, H19, H21 dan H24 untuk sejarah terminologi. Lihat [register referensi lengkap](../../REFERENCES.md) dan [peta bukti cakupan](COVERAGE.md). Contoh, derivasi tambahan, pengorganisasian, dan latihan ditulis orisinal.

@@ -53,7 +53,9 @@ hasil sebenarnya $x=1,y=-1$, masih bulat; jika konstanta kedua berubah menjadi 4
 
 ## 3. Eliminasi dengan substitusi
 
-*Eliminasi* berakar dari Latin *eliminare*, mengeluarkan atau menyingkirkan; *substitusi* dari *substituere*, mengganti. Kita menyingkirkan peubah dari satu persamaan dengan menggantinya oleh bentuk ekuivalen, sambil mempertahankan hubungan awal. Jika $y=E(x)$, mengganti $y$ pada persamaan kedua dengan $E(x)$ benar untuk semua pasangan yang memenuhi pertama. Sebaliknya, bila $x$ memenuhi persamaan hasil, dan kita tetapkan $y=E(x)$, kedua persamaan asli benar. Itu bukti dua arah, bukan trik.
+*Eliminasi* berakar dari Latin *eliminare*, mengeluarkan atau menyingkirkan; *substitusi* dari *substituere*, mengganti. Kita menyingkirkan peubah dari satu persamaan dengan menggantinya oleh bentuk ekuivalen, sambil mempertahankan hubungan awal.
+
+Jika $y=E(x)$, mengganti $y$ pada persamaan kedua dengan $E(x)$ benar untuk semua pasangan yang memenuhi pertama. Sebaliknya, bila $x$ memenuhi persamaan hasil, dan kita tetapkan $y=E(x)$, kedua persamaan asli benar. Itu bukti dua arah, bukan trik.
 
 Metode nyaman bila ada koefisien 1 atau -1, atau satu baris dapat dibagi faktor sekutu tanpa pecahan. Langkah:
 
@@ -614,4 +616,6 @@ Ikuti metode yang disebutkan, bukan hanya menyalin formula. Pada tiga peubah ber
 
 Jika hanya satu persamaan teruji, uji yang lain. Jika mengganti dua baris dengan satu jumlah, rekonstruksi operasi ekuivalen sambil mempertahankan satu baris. Jika muncul identitas, cari peubah bebas. R2 §11.5 dan aplikasi dua peubah R1 §2.1 menyusul; sesudah itu paket E11.
 
-**Kredit:** Ellis–Burzynski, *Elementary Algebra*, R2 §§11.2–11.4, hlm. 817–845, jawaban 857–862. Serge Lang, *Basic Mathematics*, R1 Bab 2 §§1–2 hlm. 53–59 (termasuk latihan simbolik dan tiga peubah). Contoh R2 11.4 awal hlm. 820 tanpa tanda minus pada baris pertama, sedangkan perhitungan dan grafik menggunakan minus; di sini contoh dibangun baru dan diuji agar konsisten. Contoh R2 11.12 satu langkah mencetak konstanta tanpa tanda minus; operasi harus memakai konstanta asli. Contoh data nonlinier dan batas genap pada sumber diperjelas. Materi metode, contoh, ilustrasi, latihan, dan pembuktian ditulis secara orisinal. Penutupan R1 §2.1 menunggu aplikasi dua peubah pada bab berikutnya.
+**Kredit:** Ellis–Burzynski, *Elementary Algebra*, R2 §§11.2–11.4, hlm. 817–845, jawaban 857–862. Serge Lang, *Basic Mathematics*, R1 Bab 2 §§1–2 hlm. 53–59 (termasuk latihan simbolik dan tiga peubah). Contoh R2 11.4 awal hlm. 820 tanpa tanda minus pada baris pertama, sedangkan perhitungan dan grafik menggunakan minus; di sini contoh dibangun baru dan diuji agar konsisten.
+
+Contoh R2 11.12 satu langkah mencetak konstanta tanpa tanda minus; operasi harus memakai konstanta asli. Contoh data nonlinier dan batas genap pada sumber diperjelas. Materi metode, contoh, ilustrasi, latihan, dan pembuktian ditulis secara orisinal. Penutupan R1 §2.1 menunggu aplikasi dua peubah pada bab berikutnya.

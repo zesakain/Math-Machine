@@ -4,7 +4,11 @@
 
 ## 1. Kesamaan objek vs kongruensi
 
-Dua segitiga dari kertas dapat berada di tempat dan orientasi berbeda, namun ketika dipindah atau dibalik menutupi satu sama lain tanpa peregangan. Kita menyebut kedua segitiga kongruen, bukan sama sebagai himpunan titik. Lambang $\triangle ABC\cong\triangle XYZ$ menyatakan urutan pasangan A↔X, B↔Y, C↔Z. Maka enam relasi: AB=XY,BC=YZ,CA=ZX; ∠A=∠X, ∠B=∠Y, ∠C=∠Z. Keliling dan luas pun sama. Jika urutan tertulis berbeda, periksa korespondensi sebelum mengambil kesimpulan. Persegi pada lokasi berbeda dapat kongruen tetapi bukan set titik yang sama. Dua segitiga bentuk sama skala berbeda sebangun, tidak kongruen (kecuali faktor skala panjang 1). 
+Dua segitiga dari kertas dapat berada di tempat dan orientasi berbeda, namun ketika dipindah atau dibalik menutupi satu sama lain tanpa peregangan. Kita menyebut kedua segitiga kongruen, bukan sama sebagai himpunan titik.
+
+Lambang $\triangle ABC\cong\triangle XYZ$ menyatakan urutan pasangan A↔X, B↔Y, C↔Z. Maka enam relasi: AB=XY,BC=YZ,CA=ZX; ∠A=∠X, ∠B=∠Y, ∠C=∠Z. Keliling dan luas pun sama. Jika urutan tertulis berbeda, periksa korespondensi sebelum mengambil kesimpulan.
+
+Persegi pada lokasi berbeda dapat kongruen tetapi bukan set titik yang sama. Dua segitiga bentuk sama skala berbeda sebangun, tidak kongruen (kecuali faktor skala panjang 1).
      
 | Istilah | Asal | Makna/status |
 |---|---|---|
@@ -23,25 +27,41 @@ Dua segitiga dari kertas dapat berada di tempat dan orientasi berbeda, namun ket
 
 ![Korespondensi segitiga dan bukan kongruensi](assets/congruence-criteria.svg)
 
-Eksperimen: bangun segitiga dengan panjang 5,7,9 memakai jangka. Bentuk lain jika puncak di sisi seberang alas adalah refleksi; tidak muncul ukuran baru. Coba dua sisi panjang 5 dan 8 serta sudut 30°, tetapi jangan menentukan letak sudut. Dapat berbeda ukuran. Coba dua sudut 48°,62° tanpa panjang: ubah skala sesuka hati. Tambahkan sisi 4, tetapi tidak dinyatakan sisi berhadapan sudut mana: masih bisa membentuk bentuk yang sama dengan skala berbeda. Jika sisi 4 ditentukan di antara angle 48 dan 62, konstruksi terkunci. Ini observasi yang mengilhami tes berikut, bukan pembuktian formal postulat itu.
+Eksperimen: bangun segitiga dengan panjang 5,7,9 memakai jangka. Bentuk lain jika puncak di sisi seberang alas adalah refleksi; tidak muncul ukuran baru. Coba dua sisi panjang 5 dan 8 serta sudut 30°, tetapi jangan menentukan letak sudut.
+
+Dapat berbeda ukuran. Coba dua sudut 48°,62° tanpa panjang: ubah skala sesuka hati. Tambahkan sisi 4, tetapi tidak dinyatakan sisi berhadapan sudut mana: masih bisa membentuk bentuk yang sama dengan skala berbeda.
+
+Jika sisi 4 ditentukan di antara angle 48 dan 62, konstruksi terkunci. Ini observasi yang mengilhami tes berikut, bukan pembuktian formal postulat itu.
      
 **SSS.** Jika tiga pasang sisi bersesuaian sama panjang, dua segitiga kongruen. Jika ΔABC mempunyai AB=4, BC=6, CA=7 dan ΔXYZ mempunyai XY=6,YZ=7,ZX=4, maka pasangan A↔Z, B↔X,C↔Y; tulis ΔABC≅ΔZXY, bukan ΔXYZ tanpa memeriksa urutan. Syarat segitiga proper, ketiga sisi >0 dan memenuhi ketaksamaan ketat. Jika suatu tripel data mustahil, tidak ada segitiga untuk dikongruenkan.
      
-**SAS.** Jika dua sisi dan sudut di antara keduanya bersesuaian sama, kongruen. Contoh AB=PQ, AC=PR dan ∠A=∠P. Sudut ∠B bukan sudut yang mengapit AB dan AC; SSA tidak cukup secara umum. Counterexample konstruktif: letakkan titik A=(0,0), ray AB mendatar positif, ray AC membentuk 30° dengan AB dan AC=8. Dengan segitiga khusus yang akan dibuktikan pada §5, C=(4√3,4). Cari B=(x,0) dengan BC=5: $(x-4\sqrt3)^2+16=25$, sehingga $x=4\sqrt3\pm3$, dua positif berbeda. Kedua segitiga punya AC=8, BC=5 dan sudut A=30°, tetapi AB berbeda. Ini memperlihatkan dua sisi dan sudut nonapit tidak cukup; beberapa data SSA punya satu solusi (misal right hypotenuse-leg), beberapa nol, jangan mengganti SAS begitu saja.
+**SAS.** Jika dua sisi dan sudut di antara keduanya bersesuaian sama, kongruen. Contoh AB=PQ, AC=PR dan ∠A=∠P. Sudut ∠B bukan sudut yang mengapit AB dan AC; SSA tidak cukup secara umum. Counterexample konstruktif: letakkan titik A=(0,0), ray AB mendatar positif, ray AC membentuk 30° dengan AB dan AC=8.
+
+Dengan segitiga khusus yang akan dibuktikan pada §5, C=(4√3,4). Cari B=(x,0) dengan BC=5: $(x-4\sqrt3)^2+16=25$, sehingga $x=4\sqrt3\pm3$, dua positif berbeda. Kedua segitiga punya AC=8, BC=5 dan sudut A=30°, tetapi AB berbeda.
+
+Ini memperlihatkan dua sisi dan sudut nonapit tidak cukup; beberapa data SSA punya satu solusi (misal right hypotenuse-leg), beberapa nol, jangan mengganti SAS begitu saja.
      
 **ASA.** Dua sudut bersesuaian dan satu sisi bersesuaian sama. Jika sisi itu sisi apit, gunakan langsung. Jika bukan, sudut ketiga sama dari jumlah180, sehingga kita dapat memilih pasangan dua sudut yang mengapit sisi diketahui. Itulah AAS sebagai konsekuensi ASA. Contoh ∠A=42, ∠B=73 dan AC=9; sudut C=65 sehingga ∠A,∠C mengapit AC. 
      
-AAA hanya menetapkan sudut, bukan ukuran: segitiga sama sisi 3 dan 5 keduanya 60° tapi tidak kongruen. Sisi satu panjang yang tidak dipetakan juga tidak cukup: misal satu segitiga 30–60–90 memiliki sisi terpendek 6, yang lain hipotenusa 6. Angka sudut dan salah satu sisi sama, tetapi ukurannya berbeda. Dalam segitiga kanan, dua kaki sama memberi SAS (siku apit), satu kaki dan hypotenuse sama memberi kaki lainnya sama melalui Pythagoras lalu SSS, dan satu sisi bersesuaian serta satu sudut lancip bersesuaian memberi ASA karena sudut kanan sudah sama. Jika diketahui panjang sisi 2 dan3 tanpa menyebut hypotenuse, ada dua right triangles proper: keduanya kaki memberi hypotenuse√13, atau 3 hypotenuse dan2 kaki memberi kaki√5. Tidak boleh 2 hypotenuse karena lebih pendek dari3.
+AAA hanya menetapkan sudut, bukan ukuran: segitiga sama sisi 3 dan 5 keduanya 60° tapi tidak kongruen. Sisi satu panjang yang tidak dipetakan juga tidak cukup: misal satu segitiga 30–60–90 memiliki sisi terpendek 6, yang lain hipotenusa 6.
+
+Angka sudut dan salah satu sisi sama, tetapi ukurannya berbeda. Dalam segitiga kanan, dua kaki sama memberi SAS (siku apit), satu kaki dan hypotenuse sama memberi kaki lainnya sama melalui Pythagoras lalu SSS, dan satu sisi bersesuaian serta satu sudut lancip bersesuaian memberi ASA karena sudut kanan sudah sama.
+
+Jika diketahui panjang sisi 2 dan3 tanpa menyebut hypotenuse, ada dua right triangles proper: keduanya kaki memberi hypotenuse√13, atau 3 hypotenuse dan2 kaki memberi kaki√5. Tidak boleh 2 hypotenuse karena lebih pendek dari3.
 
 ## 3. Menulis bukti
 
-Tentukan tujuan, pisahkan diberikan dari deduksi, beri pasangan vertex dengan urutan benar, pilih kriteria, baru turunkan sisi atau sudut lain. Sisi yang sama diberi alasan **sisi bersama**; kesamaan sudut vertikal diturunkan sebelumnya, bukan karena gambar tampak sama. Contoh ruas PR dan QS berpotongan di O dan saling membagi dua. PO=OR, QO=OS, ∠POQ=∠ROS (vertical), sehingga ΔPOQ≅ΔROS oleh SAS. Maka PQ=RS, serta sudut alternat pada diagonal PR dan PQ/RS sama. Ini nanti menjadi bukti paralel. 
+Tentukan tujuan, pisahkan diberikan dari deduksi, beri pasangan vertex dengan urutan benar, pilih kriteria, baru turunkan sisi atau sudut lain. Sisi yang sama diberi alasan **sisi bersama**; kesamaan sudut vertikal diturunkan sebelumnya, bukan karena gambar tampak sama.
+
+Contoh ruas PR dan QS berpotongan di O dan saling membagi dua. PO=OR, QO=OS, ∠POQ=∠ROS (vertical), sehingga ΔPOQ≅ΔROS oleh SAS. Maka PQ=RS, serta sudut alternat pada diagonal PR dan PQ/RS sama. Ini nanti menjadi bukti paralel.
      
 Angle bisector: M pada bisektor sudut AOB. Proyeksikan M ke OA dan OB di X,Y. Untuk M interior bukan vertex, masing-masing berada pada sisi ray (karena separuh sudut <90). ∠XOM=∠MOY, ∠OXM=∠OYM=90, OM bersama. ASA memberi ΔOXM≅ΔOYM, lalu MX=MY. M=O trivially jarak nol. Jika sinar asli membentuk sudut refleks, gunakan bisektor sudut interior yang dimaksud; jarak ke *garis* penyangga punya dua bisektor, internal dan external.
      
 Segitiga ABC dengan AB=BC, BN bisektor ∠ABC. AB=BC, BN bersama, ∠ABN=∠NBC; SAS memberi ΔABN≅ΔCBN. Jadi AN=NC, dan sudut ∠ANB=∠BNC suplementer sehingga keduanya90. Alternatif mulai tinggi BN: kedua segitiga kanan punya hypotenuse sama dan BN sama, lalu SSS, sehingga bisektor. 
      
-Segitiga PQR dengan ∠P=∠R: karena kedua sudut sama positif dan jumlah total180, masing-masing <90, kaki tinggi dari Q jatuh di interior PR. Dua segitiga kanan memiliki sudut di P dan R sama, tinggi QH bersama, ASA memberi ΔPHQ≅ΔRHQ, maka PQ=RQ. Ini converse yang ditunda. Jika ketiga sudut equal, dua penerapan converse menyamakan semua sisi, jadi sama sisi. Sekarang pembuktian sudut 60 pada dua radius langsung: triangle pusat dengan dua radius sama serta angle puncak60, angles lain60; oleh converse ketiga sisi sama.
+Segitiga PQR dengan ∠P=∠R: karena kedua sudut sama positif dan jumlah total180, masing-masing <90, kaki tinggi dari Q jatuh di interior PR. Dua segitiga kanan memiliki sudut di P dan R sama, tinggi QH bersama, ASA memberi ΔPHQ≅ΔRHQ, maka PQ=RQ.
+
+Ini converse yang ditunda. Jika ketiga sudut equal, dua penerapan converse menyamakan semua sisi, jadi sama sisi. Sekarang pembuktian sudut 60 pada dua radius langsung: triangle pusat dengan dua radius sama serta angle puncak60, angles lain60; oleh converse ketiga sisi sama.
      
 Segitiga sama kaki dengan tinggi dari puncak ke alas mempunyai dua right triangles kongruen (kaki sama dari midpoint dan tinggi bersama). Ini menegaskan sudut apex dibagi dua, base angle sama, dan median-perpendicular-bisector berimpit pada puncak. Pada segitiga sama sisi, berlaku di setiap vertex.
 
@@ -54,29 +74,59 @@ Segitiga sama kaki dengan tinggi dari puncak ke alas mempunyai dua right triangl
 
 ### 3.2 Model area orbit diskret
 
-R8 hlm.186–188 mengadaptasi argumen geometri Newton melalui Richard Feynman, *The Character of Physical Law* (MIT Press). Kita gunakan model langkah berwaktu sama. S=(0,0) pusat, posisi awal P₀, berikutnya P₁. Jika bergerak dengan kecepatan tetap, prediksi P₂*=P₁+(P₁−P₀). P₀,P₁,P₂* segaris dan P₀P₁=P₁P₂*. Segitiga SP₀P₁ dan SP₁P₂* memiliki alas bersama SP₁; tinggi masing-masing sama karena proyeksi P₀,P₂* ke penyangga SP₁ membentuk dua segitiga kanan dengan hipotenusa sama (P₁P₀=P₁P₂*) dan sudut sesuai (vertical atau suplementer, sudut lancip sama); ASA, atau hasil area dari alas yang berada pada satu garis dan vertex S yang sama. Gaya sentral dalam pendekatan impuls pada P₁ mengubah posisi prediksi dengan perpindahan sejajar SP₁, sehingga P₂ pada garis melalui P₂* sejajar SP₁. Tinggi terhadap SP₁ tidak berubah oleh perpindahan sejajar; luas triangle SP₁P₂ sama dengan SP₁P₂*. Jadi dua luas langkah sama. Contoh P₀=(0,2),P₁=(3,2), P₂*=(6,2); area pertama=3, kedua prediksi=3. Jika P₂=P₂*−P₁=(3,0), area kedua juga3. Efek lintasan lengkung kontinu dan limit langkah kecil belum dibuktikan. Tidak menyatakan orbit fisik hanya segitiga, dan gaya bukan selalu menentukan arah gerak. Ide ini memperlihatkan fungsi kongruensi/area dalam model, bukan eksperimen baru.
+R8 hlm.186–188 mengadaptasi argumen geometri Newton melalui Richard Feynman, *The Character of Physical Law* (MIT Press). Kita gunakan model langkah berwaktu sama. S=(0,0) pusat, posisi awal P₀, berikutnya P₁. Jika bergerak dengan kecepatan tetap, prediksi P₂*=P₁+(P₁−P₀). P₀,P₁,P₂* segaris dan P₀P₁=P₁P₂*.
+
+Segitiga SP₀P₁ dan SP₁P₂* memiliki alas bersama SP₁; tinggi masing-masing sama karena proyeksi P₀,P₂* ke penyangga SP₁ membentuk dua segitiga kanan dengan hipotenusa sama (P₁P₀=P₁P₂*) dan sudut sesuai (vertical atau suplementer, sudut lancip sama); ASA, atau hasil area dari alas yang berada pada satu garis dan vertex S yang sama.
+
+Gaya sentral dalam pendekatan impuls pada P₁ mengubah posisi prediksi dengan perpindahan sejajar SP₁, sehingga P₂ pada garis melalui P₂* sejajar SP₁. Tinggi terhadap SP₁ tidak berubah oleh perpindahan sejajar; luas triangle SP₁P₂ sama dengan SP₁P₂*.
+
+Jadi dua luas langkah sama. Contoh P₀=(0,2),P₁=(3,2), P₂*=(6,2); area pertama=3, kedua prediksi=3. Jika P₂=P₂*−P₁=(3,0), area kedua juga3. Efek lintasan lengkung kontinu dan limit langkah kecil belum dibuktikan.
+
+Tidak menyatakan orbit fisik hanya segitiga, dan gaya bukan selalu menentukan arah gerak. Ide ini memperlihatkan fungsi kongruensi/area dalam model, bukan eksperimen baru.
 
 ## 4. Aplikasi parallelogram, rhombus dan incircle
 
 ![Diagonal membagi dua dan garis bisektor](assets/congruent-applications.svg)
 
-ABCD parallelogram sederhana. Tarik AC. Karena AB∥DC dan AD∥BC, sudut alternat pada AC berpasangan sama, AC bersama, ASA memberi ΔABC≅ΔCDA. Maka AB=CD dan BC=DA. Luas keduanya masing-masing bh/2 dengan alas AB,CD dan tinggi h yang sama (PD), sehingga area parallelogram bh. Ini bukti R8 7-1 dan 7-2. Bukti kedua via potong-pindah: andaikan AB horizontal, DC digeser mendatar p dari AB, dengan 0≤p≤AB. Turunkan tinggi dari D dan C ke garis AB di M,N. Kedua segitiga ADM dan BCN kanan, kaki DM=CN=h, AM=BN=p, RT sama luas. Daerah MBCD ditambah ADM (parallelogram) sama luas dengan daerah MBCD ditambah BCN (rectangle M–N–C–D). Bila p<0, cerminkan; jika p>b, dekomposisi sederhana ini perlu potongan lebih panjang, tetapi bukti dua segitiga melalui diagonal selalu berlaku. 
+ABCD parallelogram sederhana. Tarik AC. Karena AB∥DC dan AD∥BC, sudut alternat pada AC berpasangan sama, AC bersama, ASA memberi ΔABC≅ΔCDA. Maka AB=CD dan BC=DA. Luas keduanya masing-masing bh/2 dengan alas AB,CD dan tinggi h yang sama (PD), sehingga area parallelogram bh.
+
+Ini bukti R8 7-1 dan 7-2. Bukti kedua via potong-pindah: andaikan AB horizontal, DC digeser mendatar p dari AB, dengan 0≤p≤AB. Turunkan tinggi dari D dan C ke garis AB di M,N. Kedua segitiga ADM dan BCN kanan, kaki DM=CN=h, AM=BN=p, RT sama luas.
+
+Daerah MBCD ditambah ADM (parallelogram) sama luas dengan daerah MBCD ditambah BCN (rectangle M–N–C–D). Bila p<0, cerminkan; jika p>b, dekomposisi sederhana ini perlu potongan lebih panjang, tetapi bukti dua segitiga melalui diagonal selalu berlaku.
      
 **Diagonal membagi dua (langsung):** jika O perpotongan AC dan BD, AB=CD dan sudut alternat ∠BAO=∠DCO, ∠ABO=∠CDO. ASA memberi ΔAOB≅ΔCOD; AO=CO, BO=DO. **Converse:** jika diagonal saling membagi dua maka ΔAOB≅ΔCOD via SAS, sudut alternat sama sehingga AB∥CD. Ulangi ΔAOD≅ΔCOB untuk AD∥CB. 
      
-**Converse sisi lawan sama:** quadrilateral sederhana dengan AB=CD, AD=BC. Pilih diagonal AC, SSS memberi ΔABC≅ΔCDA; sudut alternat sesuai memberikan dua pasang sisi sejajar jika vertex B,D pada sisi berbeda garis AC. Jika bangun sederhana tetapi cekung, data dua pasangan sisi lawan sama dan diagonal AC dapat memastikan B,D berbeda sisi: bila pada sisi sama, gunakan diagonal BD atau koordinat perpotongan dua circles dan urutan; untuk kasus cembung seperti R8 Bab 6, B,D memang di sisi berbeda. Di sini tetapkan syarat cembung sebagaimana konvensi R8. **Converse satu pasangan sisi:** AB=CD dan AB∥CD; diagonal AC, sudut apit alternat sama dan AC bersama, SAS memberi ΔABC≅ΔCDA. Maka pasangan sisi lain parallel dari alternat. 
+**Converse sisi lawan sama:** quadrilateral sederhana dengan AB=CD, AD=BC. Pilih diagonal AC, SSS memberi ΔABC≅ΔCDA; sudut alternat sesuai memberikan dua pasang sisi sejajar jika vertex B,D pada sisi berbeda garis AC.
+
+Jika bangun sederhana tetapi cekung, data dua pasangan sisi lawan sama dan diagonal AC dapat memastikan B,D berbeda sisi: bila pada sisi sama, gunakan diagonal BD atau koordinat perpotongan dua circles dan urutan; untuk kasus cembung seperti R8 Bab 6, B,D memang di sisi berbeda. Di sini tetapkan syarat cembung sebagaimana konvensi R8.
+
+**Converse satu pasangan sisi:** AB=CD dan AB∥CD; diagonal AC, sudut apit alternat sama dan AC bersama, SAS memberi ΔABC≅ΔCDA. Maka pasangan sisi lain parallel dari alternat.
      
-Belah ketupat: sisi semua sama, diagonal AC membagi dua triangles ABC dan ADC kongruen SSS, sehingga ∠BAC=∠CAD dan ∠BCA=∠ACD. Hal serupa diagonal BD, jadi keduanya membagi sudut di endpoint. Tegak lurus dan saling membagi dua sudah diperoleh dari mediatriks. Converse: bila parallelogram diagonal AC membagi angle A (dan lawannya), ∠BAC=∠CAD. Dari AD∥BC, ∠CAD=∠BCA. Maka ∠BAC=∠BCA, converse isosceles memberi BC=BA atau sisi tetangga sama. Sisi berhadapan juga sama, semua empat sisi sama, rhombus.
+Belah ketupat: sisi semua sama, diagonal AC membagi dua triangles ABC dan ADC kongruen SSS, sehingga ∠BAC=∠CAD dan ∠BCA=∠ACD. Hal serupa diagonal BD, jadi keduanya membagi sudut di endpoint. Tegak lurus dan saling membagi dua sudah diperoleh dari mediatriks.
+
+Converse: bila parallelogram diagonal AC membagi angle A (dan lawannya), ∠BAC=∠CAD. Dari AD∥BC, ∠CAD=∠BCA. Maka ∠BAC=∠BCA, converse isosceles memberi BC=BA atau sisi tetangga sama. Sisi berhadapan juga sama, semua empat sisi sama, rhombus.
      
 Model empat vertex X,Y,Z,W dua diagonal XZ,YW berpotongan dimana bisektor sudut di X dan Z terletak sepanjang XZ. ∠YXZ=∠ZXW, ∠YZX=∠XZW, XZ bersama. ASA memberi ΔXYZ≅ΔXWZ, sehingga XY=XW dan ZY=ZW. Maka X,Z berada pada mediatriks YW; jadi titik potong O adalah midpoint YW. Ini contoh dua tahap kongruensi + mediatriks (atau SAS pada XOY, XOW). 
      
-Contoh perpanjangan parallelogram: E,C,B,F tersusun membentuk parallelogram (E–C–B–F urut). D,C,B segaris dalam urutan D–C–B; E,F,A segaris dalam urutan E–F–A. D dan A dibentuk sedemikian rupa sehingga ∠EDC=∠FAB. Karena EF∥CB, EC∥FB, ray CD berlawanan CB dan ray FA berlawanan FE, sudut ECD=∠BFA (kedua sudut ditentukan sisi sejajar dengan ray yang sesuai). EC=BF (sisi berhadapan). Sudut D=A diberikan; dua sudut dan sisi bersesuaian ASA memberi ΔEDC≅ΔBAF dengan E↔B,C↔F,D↔A. Ini menjaga korespondensi, bukan menebak tulisan urutan. 
+Contoh perpanjangan parallelogram: E,C,B,F tersusun membentuk parallelogram (E–C–B–F urut). D,C,B segaris dalam urutan D–C–B; E,F,A segaris dalam urutan E–F–A. D dan A dibentuk sedemikian rupa sehingga ∠EDC=∠FAB.
+
+Karena EF∥CB, EC∥FB, ray CD berlawanan CB dan ray FA berlawanan FE, sudut ECD=∠BFA (kedua sudut ditentukan sisi sejajar dengan ray yang sesuai). EC=BF (sisi berhadapan). Sudut D=A diberikan; dua sudut dan sisi bersesuaian ASA memberi ΔEDC≅ΔBAF dengan E↔B,C↔F,D↔A. Ini menjaga korespondensi, bukan menebak tulisan urutan.
 
 ### 4.1 Bisektor dan lingkar dalam
 
-Jika I interior angle PQR, Q vertex, jarak perpendicular ke penyangga PQ dan QR sama, buktikan QI membagi angle. Kaki proyeksi X,Y dapat berada pada perpanjangan jika sudut Q tumpul. Jika I≠Q dan kedua kaki bukan Q, right triangles QIX dan QIY memiliki hypotenuse QI sama dan satu kaki IX=IY; kongruen (HL melalui Pythagoras), sehingga sudut lancip antara QI dan masing-masing penyangga sama. Jika satu kaki pada perpanjangan negatif ray, sudut interior terhadap salah satu ray ialah supplement sudut lancip itu, sehingga jumlah dua sudut =180, bertentangan angle PQR<180. Jadi keduanya di ray masing-masing dan dua sudut internal sama. Jika proyeksi tepat Q pada satu sisi, IX=QI, kesamaan memaksa proyeksi lain juga Q sehingga kedua ray perpendicular QI; mereka akan sama atau lawan, bukan angle proper. Jadi kasus itu tidak muncul untuk I interior. Arah langsung sudah dibuktikan §3. 
+Jika I interior angle PQR, Q vertex, jarak perpendicular ke penyangga PQ dan QR sama, buktikan QI membagi angle. Kaki proyeksi X,Y dapat berada pada perpanjangan jika sudut Q tumpul. Jika I≠Q dan kedua kaki bukan Q, right triangles QIX dan QIY memiliki hypotenuse QI sama dan satu kaki IX=IY; kongruen (HL melalui Pythagoras), sehingga sudut lancip antara QI dan masing-masing penyangga sama.
+
+Jika satu kaki pada perpanjangan negatif ray, sudut interior terhadap salah satu ray ialah supplement sudut lancip itu, sehingga jumlah dua sudut =180, bertentangan angle PQR<180. Jadi keduanya di ray masing-masing dan dua sudut internal sama.
+
+Jika proyeksi tepat Q pada satu sisi, IX=QI, kesamaan memaksa proyeksi lain juga Q sehingga kedua ray perpendicular QI; mereka akan sama atau lawan, bukan angle proper. Jadi kasus itu tidak muncul untuk I interior. Arah langsung sudah dibuktikan §3.
      
-Pada segitiga ABC, dua bisektor internal berpotongan di I dalam interior: ray bisektor dari A memotong BC di titik interior M (karena ray terletak di antara AB,AC, dan daerah convex). Bisektor B dari B menuju sisi lawannya memotong AM karena kedua ujung berada pada sisi berbeda penyangga AM (B dan C berbeda sisi; endpoint di AC sisi C). Titik potong berada di kedua ruas bisektor. I sama jarak ke AB dan AC, serta ke AB dan BC. Maka jarak AC=BC; converse pada angle C membuat I di bisektor ketiga. Jarak ke semua sisi positif karena I interior, sebut r. Lingkaran pusat I radius r tangent pada penyangga tiap sisi, kaki tangent sebenarnya pada ruas sisi: proyeksi ke AB berada pada ray dari A menuju B (I di bisektor A) dan dari B menuju A (bisektor B), jadi di antara A,B; demikian lainnya. Cakram berada di segitiga karena tersimpan dalam tiga half-plane yang membatasinya. Jika lingkar lain di dalam segitiga tangent pada semua sisi, pusatnya interior dan sama jarak tiga sisi, jadi pada semua bisektor internal, pusat I unik dan radius ditentukan. Excircle berada di luar, tidak masuk definisi incircle. 
+Pada segitiga ABC, dua bisektor internal berpotongan di I dalam interior: ray bisektor dari A memotong BC di titik interior M (karena ray terletak di antara AB,AC, dan daerah convex). Bisektor B dari B menuju sisi lawannya memotong AM karena kedua ujung berada pada sisi berbeda penyangga AM (B dan C berbeda sisi; endpoint di AC sisi C).
+
+Titik potong berada di kedua ruas bisektor. I sama jarak ke AB dan AC, serta ke AB dan BC. Maka jarak AC=BC; converse pada angle C membuat I di bisektor ketiga. Jarak ke semua sisi positif karena I interior, sebut r.
+
+Lingkaran pusat I radius r tangent pada penyangga tiap sisi, kaki tangent sebenarnya pada ruas sisi: proyeksi ke AB berada pada ray dari A menuju B (I di bisektor A) dan dari B menuju A (bisektor B), jadi di antara A,B; demikian lainnya.
+
+Cakram berada di segitiga karena tersimpan dalam tiga half-plane yang membatasinya. Jika lingkar lain di dalam segitiga tangent pada semua sisi, pusatnya interior dan sama jarak tiga sisi, jadi pada semua bisektor internal, pusat I unik dan radius ditentukan. Excircle berada di luar, tidak masuk definisi incircle.
      
 **Segitiga medial:** pada sama sisi ABC, D,E,F midpoint BC,CA,AB. Segitiga AEF, BFD dan CDE memiliki dua kaki s/2 dan angle apit60, SAS memberi kongruen. Masing-masing segitiga juga sama sisi (isosceles dengan apex60), jadi setiap sisi DE,EF,FD=s/2; medial regular. 
      
@@ -90,15 +140,27 @@ Pada segitiga ABC, dua bisektor internal berpotongan di I dalam interior: ray bi
 Jika salah satu sudut lancip 45°, sudut lain 45°. Converse isosceles memberi kaki sama. Misal a panjang kaki, h²=2a², h=a√2. Rasio pendek:panjang:hipotenusa $1:1:\sqrt2$. Jika hypotenuse 10, kaki masing-masing $10/\sqrt2=5\sqrt2$. Keliling $10+10\sqrt2$, luas $(5\sqrt2)^2/2=25$. Sebaliknya segitiga kanan dengan kaki sama selalu 45–45.
 
 ### 5.2 30–60–90
-Ambil ABC kanan di B, ∠A=30°, ∠C=60°. Perpanjang CB melalui B ke C' dengan BC'=BC. AB bersama, sudut apit siku, SAS memberi ΔABC≅ΔABC'. Maka ∠C'=60 dan ∠C'AB=30; ∠CAC'=60, sehingga triangle ACC' sama sisi (converse). Jadi CC'=2BC=AC, BC=a, AC=2a, AB=$\sqrt{4a^2-a^2}=a\sqrt3$. Urutan berdasarkan lawan sudut: sisi di hadapan 30 adalah a (terpendek), di hadapan 60 adalah a√3, di hadapan 90 adalah 2a. Rasio $1:\sqrt3:2$ bila urut panjang. Sumber juga menulis $1:2:\sqrt3$ dengan urutan kaki pendek–hypotenuse–kaki panjang; selalu sebut urutan. Jika kaki panjang 12, a=12/√3=4√3, hypotenuse 8√3. Keliling $a(3+\sqrt3)$, luas $a^2\sqrt3/2$. 
+Ambil ABC kanan di B, ∠A=30°, ∠C=60°. Perpanjang CB melalui B ke C' dengan BC'=BC. AB bersama, sudut apit siku, SAS memberi ΔABC≅ΔABC'. Maka ∠C'=60 dan ∠C'AB=30; ∠CAC'=60, sehingga triangle ACC' sama sisi (converse).
+
+Jadi CC'=2BC=AC, BC=a, AC=2a, AB=$\sqrt{4a^2-a^2}=a\sqrt3$. Urutan berdasarkan lawan sudut: sisi di hadapan 30 adalah a (terpendek), di hadapan 60 adalah a√3, di hadapan 90 adalah 2a. Rasio $1:\sqrt3:2$ bila urut panjang.
+
+Sumber juga menulis $1:2:\sqrt3$ dengan urutan kaki pendek–hypotenuse–kaki panjang; selalu sebut urutan. Jika kaki panjang 12, a=12/√3=4√3, hypotenuse 8√3. Keliling $a(3+\sqrt3)$, luas $a^2\sqrt3/2$.
      
 Sudut pusat120° pada lingkaran radius10, segitiga radius 10-10 dengan alas chord, base angles30°. Setelah tinggi dari pusat, hypotenuse10, kaki pendek tinggi5 (di hadapan 30°), separuh chord5√3, chord10√3, luas25√3. 
      
 Model: tali layang lurus panjang 40 m, sudut terhadap tanah datar60°, tinggi relatif pangkal $20\sqrt3$ m dan jarak mendatar20 m. Jika sudut30°, tinggi20 dan mendatar20√3. Atap bersudut60° terhadap lantai, ingin dinding vertikal tinggi h=2.4 m: jarak mendatar dari tepi $h/\sqrt3=0.8\sqrt3$; jika lebar6 m, ruang tengah $6-1.6\sqrt3$. Syarat ruang positif dan kerangka atap ideal.
      
-Trapesium 1: basis atas b=8, dari sisi kiri turun membentuk 60 terhadap horizontal dengan panjang miring6; tinggi $3\sqrt3$, offset horizontal3. Sisi kanan membentuk 45°, tinggi yang sama (PD), offset $3\sqrt3$. Asumsi kaki melebar ke bawah; basis bawah $11+3\sqrt3$, luas $\frac12(19+3\sqrt3)3\sqrt3=(57\sqrt3+27)/2$. Jika kaki miring inward, offset dikurangi. Trapesium 2: alas bawah8, dua sudut atas45, kaki miring kanan 4√2; tinggi4, offset horizontal masing-masing4, alas atas16, luas48. Triangle gabungan: J=(0,0),Y=(14,0), B=(7,7); BO sejajar (−1,−1) dan BY=(7,−7). Garis kemiringan 1 dan −1 berpotongan perpendicular (terbukti dari segitiga kaki sama di arah berlawanan, atau dot product nanti). Ambil O=(3,3) pada JB, tinggi ke alas JY=3 dan area JOY=21. Jangan memasukkan panjang diagonal sebagai tinggi.
+Trapesium 1: basis atas b=8, dari sisi kiri turun membentuk 60 terhadap horizontal dengan panjang miring6; tinggi $3\sqrt3$, offset horizontal3. Sisi kanan membentuk 45°, tinggi yang sama (PD), offset $3\sqrt3$.
+
+Asumsi kaki melebar ke bawah; basis bawah $11+3\sqrt3$, luas $\frac12(19+3\sqrt3)3\sqrt3=(57\sqrt3+27)/2$. Jika kaki miring inward, offset dikurangi. Trapesium 2: alas bawah8, dua sudut atas45, kaki miring kanan 4√2; tinggi4, offset horizontal masing-masing4, alas atas16, luas48.
+
+Triangle gabungan: J=(0,0),Y=(14,0), B=(7,7); BO sejajar (−1,−1) dan BY=(7,−7). Garis kemiringan 1 dan −1 berpotongan perpendicular (terbukti dari segitiga kaki sama di arah berlawanan, atau dot product nanti).
+
+Ambil O=(3,3) pada JB, tinggi ke alas JY=3 dan area JOY=21. Jangan memasukkan panjang diagonal sebagai tinggi.
      
-Parallelogram dengan sisi alas s=9, tinggi h=5√3, maka luas45√3; jika sisi miring 10 dan membentuk 60°, tinggi diketahui dari pola 30–60–90. Untuk bentuk dengan ekstensi, gunakan garis perpendicular dan hitung offset, lalu basis dari sisi berhadapan sama. Jika segitiga ABC sama sisi dan ABD kanan di A, C pada BD dan AC ray 30° dari AD, maka ∠ACD=180−60=120. AB vertikal, AD mendatar, C di BD. ∠BAC=60, jadi ∠CAD=30; ∠ABD=60 karena C pada BD; ∠ADB=30. ΔACD memiliki sudut A=30 dan D=30, jadi AC=CD; AB=BC=AC sehingga BC=CD. Sudut 120 di C benar. Ini menggabungkan converse isosceles dan special triangles.
+Parallelogram dengan sisi alas s=9, tinggi h=5√3, maka luas45√3; jika sisi miring 10 dan membentuk 60°, tinggi diketahui dari pola 30–60–90. Untuk bentuk dengan ekstensi, gunakan garis perpendicular dan hitung offset, lalu basis dari sisi berhadapan sama.
+
+Jika segitiga ABC sama sisi dan ABD kanan di A, C pada BD dan AC ray 30° dari AD, maka ∠ACD=180−60=120. AB vertikal, AD mendatar, C di BD. ∠BAC=60, jadi ∠CAD=30; ∠ABD=60 karena C pada BD; ∠ADB=30. ΔACD memiliki sudut A=30 dan D=30, jadi AC=CD; AB=BC=AC sehingga BC=CD. Sudut 120 di C benar. Ini menggabungkan converse isosceles dan special triangles.
      
 Kartu ingatan: 45–45 memiliki dua kaki sama dan hypotenuse √2 kali; 30–60 memiliki hypotenuse dua kali kaki pendek dan kaki panjang √3 kali. Uji dengan rekonstruksi, jangan hanya menyebut rasio.
 

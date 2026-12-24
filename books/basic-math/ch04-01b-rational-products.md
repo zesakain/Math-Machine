@@ -192,7 +192,11 @@ Hasil produk boleh nol jika numerator salah satu faktor nol dan semua denominato
 4. “Lima kurang dari tiga kali suatu bilangan sama dengan tujuh lebih dari bilangan itu”: $3x-5=x+7$.
 5. $\frac{x^2-8x+16}{x^2-16}=\frac{x-4}{x+4}$, $x\ne4,-4$.
 
-Sumber contoh 8.46 hlm. 563 memperoleh bentuk faktor $-4(x+1)$ tetapi bentuk ekspansi tercetak $-4x-1$; distribusi yang benar memberi $-4x-4$. Kunci 8.185 pada hlm. 642 tidak cocok dengan faktor dari soal hlm. 567; setelah faktorisasi dan pencoretan yang benar, sisa $(2a+1)(a-3)/[(3a+1)(a-1)]$, domain $a\ne2,-1/3,-3,1$. Kunci 8.207 pada hlm. 642 tidak sesuai dengan pembagian polinomial $(x+3)$ dalam soal hlm. 568; hasil $1/(x+4)$ dengan $x\ne-1,-4,-3$. Posisi numerator/denominator pada 8.200–201 diverifikasi visual agar tidak menukar komponen dari ekstraksi teks. Soal 8.205 memuat denominator kuadrat dengan akar real irasional; domain mesti tetap mencatat akar-akar tersebut. Seluruh penalaran di contoh dan latihan baru mengikuti identitas, bukan menyalin jawaban sumber.
+Sumber contoh 8.46 hlm. 563 memperoleh bentuk faktor $-4(x+1)$ tetapi bentuk ekspansi tercetak $-4x-1$; distribusi yang benar memberi $-4x-4$. Kunci 8.185 pada hlm. 642 tidak cocok dengan faktor dari soal hlm. 567; setelah faktorisasi dan pencoretan yang benar, sisa $(2a+1)(a-3)/[(3a+1)(a-1)]$, domain $a\ne2,-1/3,-3,1$.
+
+Kunci 8.207 pada hlm. 642 tidak sesuai dengan pembagian polinomial $(x+3)$ dalam soal hlm. 568; hasil $1/(x+4)$ dengan $x\ne-1,-4,-3$. Posisi numerator/denominator pada 8.200–201 diverifikasi visual agar tidak menukar komponen dari ekstraksi teks.
+
+Soal 8.205 memuat denominator kuadrat dengan akar real irasional; domain mesti tetap mencatat akar-akar tersebut. Seluruh penalaran di contoh dan latihan baru mengikuti identitas, bukan menyalin jawaban sumber.
 
 ## 6. Latihan bertingkat (124 soal)
 

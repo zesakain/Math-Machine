@@ -48,7 +48,9 @@ yang merupakan perpindahan tetap. Jika $P=O$, definisikan citranya langsung seba
 
 ![Dilatasi pada pusat berbeda, dan skala bertanda](assets/dilation-centers.svg)
 
-R1 Bab 9 §1 memperluas perkalian koordinat untuk semua c real. Untuk c=0, semua titik menjadi titik asal (atau pusat O bila rumus pusat umum); bangun kolaps dan bukan dilatasi positif/invertibel. Jika c<0, tulis c=−r dengan r>0; $cP=-(rP)$ adalah dilatasi r kemudian refleksi titik melalui titik asal, yaitu $P\mapsto-P$. Refleksi ini rotasi 180° pada bidang, bukan refleksi terhadap sumbu x. Jika P=(−2,5), c=−3, citra (6,−15), berada pada sinar lawan dan jarak titik asal tiga kali. Dalam ruang 3D, $-P=(-x,-y,-z)$ adalah simetri pusat, bukan rotasi bidang tertentu. 
+R1 Bab 9 §1 memperluas perkalian koordinat untuk semua c real. Untuk c=0, semua titik menjadi titik asal (atau pusat O bila rumus pusat umum); bangun kolaps dan bukan dilatasi positif/invertibel. Jika c<0, tulis c=−r dengan r>0; $cP=-(rP)$ adalah dilatasi r kemudian refleksi titik melalui titik asal, yaitu $P\mapsto-P$.
+
+Refleksi ini rotasi 180° pada bidang, bukan refleksi terhadap sumbu x. Jika P=(−2,5), c=−3, citra (6,−15), berada pada sinar lawan dan jarak titik asal tiga kali. Dalam ruang 3D, $-P=(-x,-y,-z)$ adalah simetri pusat, bukan rotasi bidang tertentu.
 
 Penting: jika $bP=cP$ dan $P\ne O$, salah satu komponen P bukan nol; dari $bp_i=cp_i$ bagi pada komponen itu mendapatkan b=c. Bila P=O semua hasil 0, tidak bisa menyimpulkan b=c. Ini versi pembatalan skalar pada titik. Dalam 3D, aturan perkalian tiap komponen sama; untuk $(2,-3,4)$, faktor −1/2 menghasilkan $(-1,3/2,-2)$.
 
@@ -112,9 +114,17 @@ Pendekatan ini dapat digunakan pada cakram, poligon sederhana, dan daerah halus 
 
 Cakram unit D₁ punya luas sebut π; dengan r>0, D_r=rD₁, jadi $A(D_r)=\pi r^2$. Definisi ini memberi hubungan skala tanpa mengasumsikan dulu bahwa π adalah rasio keliling/diameter; kesetaraannya dibuktikan dengan poligon pada §8.3 B. Nilai π≈3.14159, 22/7 pendekatan bukan eksak. 
      
-Untuk grid sisi c, diagonal sel δ=c√2. Jika sel menyentuh batas lingkaran radius r, setiap titik di sel berjarak paling banyak δ dari suatu titik batas, sehingga jaraknya ke pusat berada dalam $[\max(0,r-\delta),r+\delta]$ oleh ketaksamaan segitiga. Jadi sel-sel batas termuat dalam annulus. Bila δ<r, luas band $=\pi[(r+\delta)^2-(r-\delta)^2]=4\pi r\delta$. Dari rumus luas skala cakram, batas galat grid ≤4πrδ, menuju nol bila c→0. Ini menunjukkan estimasi “sekitar 2δ kali keliling” tanpa mengasumsikan dahulu identitas keliling=2πr. Untuk c≥r/√2, gunakan max(0,r−δ). Dalam contoh r=1,c=0.05, δ=√2/20, batas galat 4πδ≈0.889 (konservatif). Grid lebih halus memberi batas lebih kecil. 
+Untuk grid sisi c, diagonal sel δ=c√2. Jika sel menyentuh batas lingkaran radius r, setiap titik di sel berjarak paling banyak δ dari suatu titik batas, sehingga jaraknya ke pusat berada dalam $[\max(0,r-\delta),r+\delta]$ oleh ketaksamaan segitiga.
+
+Jadi sel-sel batas termuat dalam annulus. Bila δ<r, luas band $=\pi[(r+\delta)^2-(r-\delta)^2]=4\pi r\delta$. Dari rumus luas skala cakram, batas galat grid ≤4πrδ, menuju nol bila c→0. Ini menunjukkan estimasi “sekitar 2δ kali keliling” tanpa mengasumsikan dahulu identitas keliling=2πr.
+
+Untuk c≥r/√2, gunakan max(0,r−δ). Dalam contoh r=1,c=0.05, δ=√2/20, batas galat 4πδ≈0.889 (konservatif). Grid lebih halus memberi batas lebih kecil.
      
-Eksperimen estimasi π: gambar lingkar radius 10 sel grid, hitung seluruh sel yang sepenuhnya di cakram, lalu hitung yang menyentuh/interior untuk batas atas. Jika bawah count L, atas U, maka $L/100\le\pi\le U/100$. Tak perlu mengklaim setiap kotak dengan pusat di dalam sepenuhnya berada di dalam. Untuk peta danau skala 1 cm = 3 km, jika daerah pada kertas 5.2 cm² dari penghitungan grid, luas nyata model 46.8 km² (faktor luas 3²). Jika sisi kertas mewakili 3 km, jangan mengalikan 3 saja. Ketidakpastian approximasi juga dikali9. 
+Eksperimen estimasi π: gambar lingkar radius 10 sel grid, hitung seluruh sel yang sepenuhnya di cakram, lalu hitung yang menyentuh/interior untuk batas atas. Jika bawah count L, atas U, maka $L/100\le\pi\le U/100$.
+
+Tak perlu mengklaim setiap kotak dengan pusat di dalam sepenuhnya berada di dalam. Untuk peta danau skala 1 cm = 3 km, jika daerah pada kertas 5.2 cm² dari penghitungan grid, luas nyata model 46.8 km² (faktor luas 3²).
+
+Jika sisi kertas mewakili 3 km, jangan mengalikan 3 saja. Ketidakpastian approximasi juga dikali9.
      
 Penawaran tanah hipotetis: bidang 40×80 m harga 20 juta; versi disebut “setengah ukuran” 20×40 m harga 9 juta. Luas kecil seperempat (800 vs3200 m²), bukan separuh. Harga per meter persegi 11.250 vs6250 rupiah; klaim “kurang dari separuh harga” tidak cukup untuk menyimpulkan murah per unit luas. Ini soal aljabar model, bukan nasihat investasi.
 
@@ -195,7 +205,9 @@ Jadi x menurun ketat saat t naik nonnegatif; pada t negatif berlaku $f(-t)=f(t)$
 f(t)=-1+\frac{2}{1+t^{2}}\to -1,\quad g(t)=\frac{2/t}{1+1/t^{2}}\to0.
 ```
 
-Jika t→+∞, g mendekati nol dari positif; jika t→−∞, dari negatif. T memakai angka hipotetis ±1000, x=−999999/1000001 pada keduanya, y=±2000/1000001. Titik tidak pernah persis (−1,0) untuk t berhingga; ini pengecualian dari parametrisasi, bukan kekurangan teorema. Keluarga latihan p211 juga meminta lima triple baru yang bukan kelipatan contoh sebelumnya, dan empat evaluasi parameter rasional. Latihan di bawah memberikan beberapa triple dengan gcd kaki, hipotenusa=1 (primitif) yang berbeda dari contoh terdahulu: (9,40,41), (11,60,61), (13,84,85), (16,63,65), (33,56,65). Bukti verifikasi, FPB1, dan contoh parameter diberikan. 
+Jika t→+∞, g mendekati nol dari positif; jika t→−∞, dari negatif. T memakai angka hipotetis ±1000, x=−999999/1000001 pada keduanya, y=±2000/1000001. Titik tidak pernah persis (−1,0) untuk t berhingga; ini pengecualian dari parametrisasi, bukan kekurangan teorema.
+
+Keluarga latihan p211 juga meminta lima triple baru yang bukan kelipatan contoh sebelumnya, dan empat evaluasi parameter rasional. Latihan di bawah memberikan beberapa triple dengan gcd kaki, hipotenusa=1 (primitif) yang berbeda dari contoh terdahulu: (9,40,41), (11,60,61), (13,84,85), (16,63,65), (33,56,65). Bukti verifikasi, FPB1, dan contoh parameter diberikan.
 
 ## 7. Latihan
 

@@ -1,6 +1,8 @@
 # Bab 4.1 E — Pecahan rasional kompleks: dua metode dan domain berlapis
 
-**Sumber akademik:** R2 Ellis–Burzynski (2009/PDF 2010), §8.9 hlm. 610–618 (PDF 618–626, sampai heading §8.10), jawaban hlm. 650–652. Visual hlm. 613,617 memastikan susunan quotient bertingkat, latihan dua metode dan model. Istilah *complex* berasal dari Latin *complexus* (H37), berkaitan dengan bagian yang saling terjalin. Di sini *complex fraction* berarti pecahan bertingkat, **bukan bilangan kompleks** seperti yang akan dipelajari pada Bab 13.1. Konsep denominator, LCD dan invers dari 4.1 A–D dipakai kembali. Penjelasan dan soal baru.
+**Sumber akademik:** R2 Ellis–Burzynski (2009/PDF 2010), §8.9 hlm. 610–618 (PDF 618–626, sampai heading §8.10), jawaban hlm. 650–652. Visual hlm. 613,617 memastikan susunan quotient bertingkat, latihan dua metode dan model.
+
+Istilah *complex* berasal dari Latin *complexus* (H37), berkaitan dengan bagian yang saling terjalin. Di sini *complex fraction* berarti pecahan bertingkat, **bukan bilangan kompleks** seperti yang akan dipelajari pada Bab 13.1. Konsep denominator, LCD dan invers dari 4.1 A–D dipakai kembali. Penjelasan dan soal baru.
 
 ## 1. Pecahan sederhana versus pecahan bertingkat
 
@@ -153,7 +155,9 @@ Model untuk pasangan kecepatan kolinear subluminal $|v_1|,|v_2|<c$; denominator 
 - Persamaan $\frac4{x-2}-\frac3{x+5}=0$ dengan $x\ne2,-5$: perkalian silang $4(x+5)=3(x-2)$, sehingga $x=-26$; substitusi $4/(-28)=3/(-21)=-1/7$. Metode persamaan rasional lengkap di 4.2.
 - Dua pipa mengisi satu tangki masing-masing 12 dan 8 menit. Dengan laju ideal tetap, total $1/12+1/8=5/24$ tangki per menit; waktu satu tangki $24/5$ menit. Asumsi laju independen, tanpa kebocoran. Model lengkap menyusul 4.2.
 
-Contoh 8.111 hlm. 613 mencetak denominator intermediate $2m^2+3m-1$ meskipun gabungan denominator sesungguhnya $2m^2+3m+1$; langkah selanjutnya dan hasil memakai tanda plus benar. Kunci 8.539–548 meminta dua metode pada contoh yang sama; paket ini memberi pasangan latihan yang harus diselesaikan dua kali, bukan menganggap satu metode cukup. Hlm. 617 §8.9 pada model relativitas mengatakan hanya berlaku dekat kelajuan cahaya; di sini diperjelas bahwa hukum relativistik juga berlaku di bawahnya, dengan penjumlahan klasik sebagai aproksimasi. Setiap denominator kecil dan utama diperiksa; hasil sederhana tetap merujuk domain asli.
+Contoh 8.111 hlm. 613 mencetak denominator intermediate $2m^2+3m-1$ meskipun gabungan denominator sesungguhnya $2m^2+3m+1$; langkah selanjutnya dan hasil memakai tanda plus benar. Kunci 8.539–548 meminta dua metode pada contoh yang sama; paket ini memberi pasangan latihan yang harus diselesaikan dua kali, bukan menganggap satu metode cukup.
+
+Hlm. 617 §8.9 pada model relativitas mengatakan hanya berlaku dekat kelajuan cahaya; di sini diperjelas bahwa hukum relativistik juga berlaku di bawahnya, dengan penjumlahan klasik sebagai aproksimasi. Setiap denominator kecil dan utama diperiksa; hasil sederhana tetap merujuk domain asli.
 
 ## 7. Latihan bertingkat (90 soal)
 

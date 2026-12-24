@@ -18,7 +18,11 @@ Kompetensi berarti kemampuan melakukan secara mandiri, bukan hanya mengingat kat
 
 ## 2. Ringkasan terintegrasi: dari simbol ke objek geometris
 
-Grafik adalah representasi geometris seluruh solusi dalam **ruang acuan yang disebutkan**. Pada garis bilangan, solusi $3x=6$ adalah titik 2; pada bidang dengan peubah $x,y$, persamaan $3x=6$ memberi $\{(2,t):t\in\mathbb R\}$, garis. Jangan mengacaukan dimensi ruang koordinat dengan dimensi himpunan solusi. Dalam $\mathbb R^n$, ada $n$ komponen koordinat; sumbu tegak lurus biasa merupakan pilihan sistem Kartesius, bukan satu-satunya sistem. Dalam tiga koordinat, $x+y+z=1$ adalah bidang, bukan garis. Dalam empat koordinat, $x+2y-3z+4w=5$ memakai empat bilangan bebas sebelum syarat diterapkan; tidak perlu menganggap gambar empat-dimensi atau spekulasi fisika sebagai fakta.
+Grafik adalah representasi geometris seluruh solusi dalam **ruang acuan yang disebutkan**. Pada garis bilangan, solusi $3x=6$ adalah titik 2; pada bidang dengan peubah $x,y$, persamaan $3x=6$ memberi $\{(2,t):t\in\mathbb R\}$, garis.
+
+Jangan mengacaukan dimensi ruang koordinat dengan dimensi himpunan solusi. Dalam $\mathbb R^n$, ada $n$ komponen koordinat; sumbu tegak lurus biasa merupakan pilihan sistem Kartesius, bukan satu-satunya sistem.
+
+Dalam tiga koordinat, $x+y+z=1$ adalah bidang, bukan garis. Dalam empat koordinat, $x+2y-3z+4w=5$ memakai empat bilangan bebas sebelum syarat diterapkan; tidak perlu menganggap gambar empat-dimensi atau spekulasi fisika sebagai fakta.
 
 | Pertanyaan | Data | Alat yang sesuai | Syarat |
 |---|---|---|---|
@@ -34,11 +38,17 @@ Grafik adalah representasi geometris seluruh solusi dalam **ruang acuan yang dis
 
 ### Jalur alasan, bukan hafalan
 
-Ambil $4x-3y=12$. Isolasi $y=4x/3-4$. Intersep-$x$ $(3,0)$, intersep-$y$ $(0,-4)$, slope $4/3$. Berangkat dari $(0,-4)$, naik 4 dan ke kanan 3 untuk sampai $(3,0)$. Dari dua titik, slope $[0-(-4)]/(3-0)=4/3$. Bentuk titik-slope dengan $(3,0)$ memberi $y=4(x-3)/3=4x/3-4$, kembali ke awal. Ubah tanda $=$ menjadi $\le$: $4x-3y\le12$ berarti $y\ge4x/3-4$, sebab bagi negatif membalik tanda; batas solid dan sisi atas. Asal lulus karena $0\le12$. Titik $(0,-5)$ gagal. Tiga representasi (simbol, titik, gambar) saling memeriksa.
+Ambil $4x-3y=12$. Isolasi $y=4x/3-4$. Intersep-$x$ $(3,0)$, intersep-$y$ $(0,-4)$, slope $4/3$. Berangkat dari $(0,-4)$, naik 4 dan ke kanan 3 untuk sampai $(3,0)$. Dari dua titik, slope $[0-(-4)]/(3-0)=4/3$. Bentuk titik-slope dengan $(3,0)$ memberi $y=4(x-3)/3=4x/3-4$, kembali ke awal.
+
+Ubah tanda $=$ menjadi $\le$: $4x-3y\le12$ berarti $y\ge4x/3-4$, sebab bagi negatif membalik tanda; batas solid dan sisi atas. Asal lulus karena $0\le12$. Titik $(0,-5)$ gagal. Tiga representasi (simbol, titik, gambar) saling memeriksa.
 
 ### Ujung interval dan kasus degenerat
 
-$-5\le2x+1<7$ memberi $-3\le x<3$, ujung kiri tertutup dan kanan terbuka. Jika tanda pertidaksamaan ganda tidak searah setelah membagi negatif, tulis ulang secara berurutan. Misalnya $-4<-2y\le6$ memberi $2>y\ge-3$, ditulis $-3\le y<2$. Garis mendatar $y=5$ punya slope 0 dan garis vertikal $x=5$ tidak mempunyai slope real. Garis berbeda sejajar nonvertikal memiliki slope sama tetapi intersep berbeda. Grafik $0x+0y=0$ seluruh bidang; $0x+0y=1$ kosong. Dengan pertidaksamaan, cukup periksa perbandingan bilangan konstan. Titik identik tidak menentukan satu garis.
+$-5\le2x+1<7$ memberi $-3\le x<3$, ujung kiri tertutup dan kanan terbuka. Jika tanda pertidaksamaan ganda tidak searah setelah membagi negatif, tulis ulang secara berurutan. Misalnya $-4<-2y\le6$ memberi $2>y\ge-3$, ditulis $-3\le y<2$.
+
+Garis mendatar $y=5$ punya slope 0 dan garis vertikal $x=5$ tidak mempunyai slope real. Garis berbeda sejajar nonvertikal memiliki slope sama tetapi intersep berbeda. Grafik $0x+0y=0$ seluruh bidang; $0x+0y=1$ kosong.
+
+Dengan pertidaksamaan, cukup periksa perbandingan bilangan konstan. Titik identik tidak menentukan satu garis.
 
 ### Uji gambar balik
 
@@ -48,7 +58,9 @@ Panel P digunakan untuk membaca koordinat tanpa daftar; titik-titik diberi huruf
 
 ## 3. Instruksi latihan dan evaluasi
 
-Latihan dibagi dari satu peubah hingga daerah dua peubah. Persamaan satu peubah digambar pada sumbu bernama sesuai peubah, bukan di bidang. Untuk grafik garis, sebutkan dua titik berlainan dan cek. Pada pertidaksamaan dua peubah, batas, sisi, dan status inklusi wajib tertulis. Jika koordinat pecahan, nyatakan nilai eksak. Evaluasi lakukan tanpa jawaban; periksa proses, bukan sekadar hasil. Ketika muncul kata *kompetensi*, gunakan bukti berupa kemampuan mengerjakan soal berbeda dengan alasan yang benar.
+Latihan dibagi dari satu peubah hingga daerah dua peubah. Persamaan satu peubah digambar pada sumbu bernama sesuai peubah, bukan di bidang. Untuk grafik garis, sebutkan dua titik berlainan dan cek. Pada pertidaksamaan dua peubah, batas, sisi, dan status inklusi wajib tertulis.
+
+Jika koordinat pecahan, nyatakan nilai eksak. Evaluasi lakukan tanpa jawaban; periksa proses, bukan sekadar hasil. Ketika muncul kata *kompetensi*, gunakan bukti berupa kemampuan mengerjakan soal berbeda dengan alasan yang benar.
 
 ## 4. Latihan tambahan (136 soal)
 

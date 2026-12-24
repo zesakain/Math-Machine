@@ -18,17 +18,29 @@ Kamu mempunyai peta lantai. Letakkan titik origin pada suatu ubin, gambar garis 
 | Vektor terletak | Latin *vector*, pembawa. | Pasangan titik berurutan dengan pangkal/ujung; dibedakan dari perpindahan bebas. |
 | Kemiringan (*slope*) | Dalam arti bahasa Inggris, lereng. | Perubahan koordinat kedua per perubahan koordinat pertama, apabila penyebut bukan nol. |
 
-Ambil origin $O$, sumbu pertama $x$ dan kedua $y$. Arah positif $y$ diperoleh dengan rotasi $90^\circ$ berlawanan arah jarum jam dari positif $x$ dalam konvensi sumber. Unit kedua sumbu sama. Proyeksikan $P$ secara tegak lurus ke sumbu $x$ dan ke sumbu $y$. Setiap garis tegak lurus ini unik dari PERP1; mereka memotong sumbu masing-masing untuk memberikan satu bilangan real (bukan hanya bilangan bulat). Sebaliknya, dari dua bilangan real $a,b$ tarik garis sejajar sumbu kedua melalui alamat $a$ pada sumbu pertama dan sejajar sumbu pertama melalui alamat $b$ pada kedua. Kedua garis tegak lurus satu sama lain dan berpotongan di satu titik. Jadi hubungan titik geometris dan pasangan bilangan merupakan korespondensi dua arah satu-ke-satu. Ditulis $P=(a,b)$; dalam pendekatan analitik bidang justru *didefinisikan* sebagai himpunan $\mathbb R^2=\{(a,b):a,b\in\mathbb R\}$, dengan struktur jarak kemudian.
+Ambil origin $O$, sumbu pertama $x$ dan kedua $y$. Arah positif $y$ diperoleh dengan rotasi $90^\circ$ berlawanan arah jarum jam dari positif $x$ dalam konvensi sumber. Unit kedua sumbu sama. Proyeksikan $P$ secara tegak lurus ke sumbu $x$ dan ke sumbu $y$.
+
+Setiap garis tegak lurus ini unik dari PERP1; mereka memotong sumbu masing-masing untuk memberikan satu bilangan real (bukan hanya bilangan bulat). Sebaliknya, dari dua bilangan real $a,b$ tarik garis sejajar sumbu kedua melalui alamat $a$ pada sumbu pertama dan sejajar sumbu pertama melalui alamat $b$ pada kedua.
+
+Kedua garis tegak lurus satu sama lain dan berpotongan di satu titik. Jadi hubungan titik geometris dan pasangan bilangan merupakan korespondensi dua arah satu-ke-satu. Ditulis $P=(a,b)$; dalam pendekatan analitik bidang justru *didefinisikan* sebagai himpunan $\mathbb R^2=\{(a,b):a,b\in\mathbb R\}$, dengan struktur jarak kemudian.
 
 ![Kisi koordinat standar, titik pecahan dan peta hipotetis](assets/coordinate-map.svg)
 
-Urutan tetap penting: $(2,-3)$ di kanan bawah, $(-3,2)$ di kiri atas. Koordinat $(-\sqrt2,3/4)$ sah: kiri sekitar 1,414 lalu naik 0,75; angka pendekatan bukan nilai eksaknya. Titik (0,4) berada di sumbu $y$, bukan kuadran I atau II. Kuadran I $x>0,y>0$; II $x<0,y>0$; III $x<0,y<0$; IV $x>0,y<0$. Origin berada pada kedua sumbu. Garis $x=a$ memuat semua $(a,t)$ dengan $t\in\mathbb R$; vertikal dalam gambar standar. Garis $y=b$ memuat $(t,b)$; horizontal. Maka $x=0$ adalah *sumbu y*, bukan sumbu x; $y=0$ ialah sumbu x. Semua garis $x=a$ saling sejajar dalam konvensi inklusif R8; setiap garis $x=a$ tegak lurus setiap garis $y=b$.
+Urutan tetap penting: $(2,-3)$ di kanan bawah, $(-3,2)$ di kiri atas. Koordinat $(-\sqrt2,3/4)$ sah: kiri sekitar 1,414 lalu naik 0,75; angka pendekatan bukan nilai eksaknya. Titik (0,4) berada di sumbu $y$, bukan kuadran I atau II.
 
-Dua sumbu juga dapat dipasang miring terhadap arah halaman (tetap tegak lurus satu sama lain). Misal sumbu baru pertama menunjuk ke atas halaman, sumbu kedua ke kiri. Titik lama $(4,1)$ menjadi $(1,-4)$ pada sistem baru. Bila origin dipindah ke alamat lama $(2,-1)$ tanpa mengubah arah, titik lama $(4,1)$ menjadi $(2,2)$. Bila unit baru 2 unit lama, titik lama $(4,1)$ menjadi $(2,1/2)$. Gerakan titik tidak diperlukan. Jangan mencampurkan translasi fisik dengan perubahan kerangka koordinat.
+Kuadran I $x>0,y>0$; II $x<0,y>0$; III $x<0,y<0$; IV $x>0,y<0$. Origin berada pada kedua sumbu. Garis $x=a$ memuat semua $(a,t)$ dengan $t\in\mathbb R$; vertikal dalam gambar standar. Garis $y=b$ memuat $(t,b)$; horizontal.
+
+Maka $x=0$ adalah *sumbu y*, bukan sumbu x; $y=0$ ialah sumbu x. Semua garis $x=a$ saling sejajar dalam konvensi inklusif R8; setiap garis $x=a$ tegak lurus setiap garis $y=b$.
+
+Dua sumbu juga dapat dipasang miring terhadap arah halaman (tetap tegak lurus satu sama lain). Misal sumbu baru pertama menunjuk ke atas halaman, sumbu kedua ke kiri. Titik lama $(4,1)$ menjadi $(1,-4)$ pada sistem baru.
+
+Bila origin dipindah ke alamat lama $(2,-1)$ tanpa mengubah arah, titik lama $(4,1)$ menjadi $(2,2)$. Bila unit baru 2 unit lama, titik lama $(4,1)$ menjadi $(2,1/2)$. Gerakan titik tidak diperlukan. Jangan mencampurkan translasi fisik dengan perubahan kerangka koordinat.
 
 Pada peta hipotetis di gambar, lokasi K, M, N mempunyai alamat tersendiri. Baca dari kisi, bukan mengira panjang dari gambar yang tidak berskala. Peta adalah model: kota dapat dipetakan secara terdistorsi, sehingga selisih koordinat yang tampil tidak otomatis merupakan jarak fisik sebenarnya.
 
-Untuk ruang tiga dimensi, gunakan tiga arah saling tegak lurus dan origin $(0,0,0)$. Titik $(2,-1,5)$ mempunyai tiga komponen; $\mathbb R^3$ adalah himpunan semua triple real. Urutan wajib, ilustrasi perspektif hanya proyeksi. Proyek panjang R1: lanjutkan setiap konsep koordinat ke 3D ketika dibahas, mencatat persamaan, sifat, bukti dan hal yang berubah. Pada bab ini mulai dari titik, ruas, sinar; jarak/lingkaran/bola, dilatasi/translasi, garis dan transformasi diperdalam selanjutnya.
+Untuk ruang tiga dimensi, gunakan tiga arah saling tegak lurus dan origin $(0,0,0)$. Titik $(2,-1,5)$ mempunyai tiga komponen; $\mathbb R^3$ adalah himpunan semua triple real. Urutan wajib, ilustrasi perspektif hanya proyeksi.
+
+Proyek panjang R1: lanjutkan setiap konsep koordinat ke 3D ketika dibahas, mencatat persamaan, sifat, bukti dan hal yang berubah. Pada bab ini mulai dari titik, ruas, sinar; jarak/lingkaran/bola, dilatasi/translasi, garis dan transformasi diperdalam selanjutnya.
 
 ## 2. Jarak pada satu garis
 
@@ -42,13 +54,21 @@ Jika $v\ge u$ dan kedua titik berada pada garis berunit, additivitas panjang SEG
 
 Contoh: $d(-3.5,1.25)=4.75$. $d(a,b)=d(b,a)$ karena membalik tanda di dalam nilai mutlak. Cari titik berjarak 6 dari −2: $|x+2|=6$ sehingga $x+2=6$ atau $-6$, yaitu $4,-8$. Secara umum $d(x,p)=h$ menghasilkan $x=p\pm h$ jika $h>0$, hanya $p$ jika $h=0$, tidak ada solusi bila $h<0$. Sebagai perluasan, $|x-p|\le h$ untuk $h\ge0$ menyatakan interval tertutup $[p-h,p+h]$; jangan keliru menafsirkan tanda negatif dalam pusat.
 
-Pada satu garis horizontal, dua titik $(a,b),(c,b)$ mempunyai jarak $|c-a|$; vertikal analog. Ini memungkinkan menemukan segitiga kanan dengan kaki horizontal/vertikal, misal $(0,0),(0,4),(3,0)$ siku di origin. Untuk panjang sisi miring, Bab 6.2 memberi Pythagoras, Bab 6.3 memberi formula jarak. Sebagai preview **gunakan** $d((a,b),(c,d))^2=(c-a)^2+(d-b)^2$, bukan mengklaim telah membuktikannya sekarang. Contoh $(0,0),(3,4),(6,0)$ mempunyai dua sisi miring dengan jarak kuadrat 25, jadi sama kaki. Segitiga $(0,0),(4,0),(1,3)$ tidak kanan: tiga kuadrat sisi 16,10,18; tidak ada jumlah dua yang sama ketiga, menggunakan converse Pythagoras sebagai preview. 
+Pada satu garis horizontal, dua titik $(a,b),(c,b)$ mempunyai jarak $|c-a|$; vertikal analog. Ini memungkinkan menemukan segitiga kanan dengan kaki horizontal/vertikal, misal $(0,0),(0,4),(3,0)$ siku di origin.
+
+Untuk panjang sisi miring, Bab 6.2 memberi Pythagoras, Bab 6.3 memberi formula jarak. Sebagai preview **gunakan** $d((a,b),(c,d))^2=(c-a)^2+(d-b)^2$, bukan mengklaim telah membuktikannya sekarang. Contoh $(0,0),(3,4),(6,0)$ mempunyai dua sisi miring dengan jarak kuadrat 25, jadi sama kaki.
+
+Segitiga $(0,0),(4,0),(1,3)$ tidak kanan: tiga kuadrat sisi 16,10,18; tidak ada jumlah dua yang sama ketiga, menggunakan converse Pythagoras sebagai preview.
 
 ## 3. Grafik dan persamaan garis
 
-Untuk ekspresi $F(x,y)$ dengan domain yang dinyatakan, grafik persamaan $F(x,y)=c$ adalah semua pasangan di domain yang memenuhi kesamaan. Ini himpunan, bukan sembarang sketsa. Jika persamaan $y=f(x)$, semua titiknya $(x,f(x))$. Misal $y=2x$ mempunyai (−1,−2),(0,0),(1,2), dan semua $(t,2t)$ real. Analitik, pakai definisi garis $P+tD$ dengan $D\ne0,t\in\mathbb R$; maka grafik ini merupakan garis melalui origin dengan arah $(1,2)$. Hubungan definisi analitik dengan geometri sintetik akan diaudit pada unit garis lanjutan R1 dan R8. 
+Untuk ekspresi $F(x,y)$ dengan domain yang dinyatakan, grafik persamaan $F(x,y)=c$ adalah semua pasangan di domain yang memenuhi kesamaan. Ini himpunan, bukan sembarang sketsa. Jika persamaan $y=f(x)$, semua titiknya $(x,f(x))$.
 
-Untuk $y=mx$, semua titik $(t,mt)$; kemiringan positif garis naik ke kanan, negatif turun ke kanan, nol mendatar. $y=-x$ membentuk segitiga dengan sumbu yang memiliki kaki sama panjang karena $|x|=|-x|$. $y=mx+b$ terdiri dari $(t,mt+b)=(0,b)+t(1,m)$; pergeseran semua titik vertikal sebesar $b$ memberi garis sejajar. Garis melalui $(0,b)$, intersep $y$. $m_1=m_2$ berarti arah $(1,m)$ sama; bila $b_1=b_2$ berimpit, jika tidak maka garis paralel berbeda. Pada skala unit sama, membesarnya $|m|$ membuat garis lebih curam; jika skala gambar berlainan, tampilan saja bisa menipu.
+Misal $y=2x$ mempunyai (−1,−2),(0,0),(1,2), dan semua $(t,2t)$ real. Analitik, pakai definisi garis $P+tD$ dengan $D\ne0,t\in\mathbb R$; maka grafik ini merupakan garis melalui origin dengan arah $(1,2)$. Hubungan definisi analitik dengan geometri sintetik akan diaudit pada unit garis lanjutan R1 dan R8.
+
+Untuk $y=mx$, semua titik $(t,mt)$; kemiringan positif garis naik ke kanan, negatif turun ke kanan, nol mendatar. $y=-x$ membentuk segitiga dengan sumbu yang memiliki kaki sama panjang karena $|x|=|-x|$. $y=mx+b$ terdiri dari $(t,mt+b)=(0,b)+t(1,m)$; pergeseran semua titik vertikal sebesar $b$ memberi garis sejajar.
+
+Garis melalui $(0,b)$, intersep $y$. $m_1=m_2$ berarti arah $(1,m)$ sama; bila $b_1=b_2$ berimpit, jika tidak maka garis paralel berbeda. Pada skala unit sama, membesarnya $|m|$ membuat garis lebih curam; jika skala gambar berlainan, tampilan saja bisa menipu.
 
 **Contoh grafik:** $y=-3x+6$ memotong sumbu $y$ di $(0,6)$, sumbu $x$ di $(2,0)$, karena $0=-3x+6$. Titik ketiga $(1,3)$ memeriksa arah. Dua titik yang berbeda cukup bagi garis; tiga titik digunakan untuk menguji aritmetika. Bila $b=0$, kedua intersep dapat berimpit pada origin, sehingga pilih $x=1$ untuk titik kedua. Bila $m=0,b\ne0$, tidak ada intersep x; grafik mendatar.
 
@@ -58,7 +78,9 @@ Dari dua titik berbeda $P=(x_1,y_1),Q=(x_2,y_2)$ pada garis tak vertikal, $y_2-y
 m=\frac{y_2-y_1}{x_2-x_1}.
 ```
 
-Membalik urutan membalik tanda pembilang dan penyebut, hasil tetap. Geometris, pembilang adalah perubahan vertikal bertanda dan penyebut perubahan horizontal bertanda, bukan selalu panjang positif kaki segitiga. Untuk $P=(-2,1),Q=(4,-2)$, $m=(-2-1)/(4+2)=-1/2$; $y-1=-\frac12(x+2)$, jadi $y=-x/2$. Dengan satu titik $P$ dan kemiringan $m$ diberikan, bentuk titik-kemiringan $y-y_1=m(x-x_1)$; penyebut tidak diperlukan. Jika menulis $(y-y_1)/(x-x_1)=m$, bentuk ini hanya berlaku untuk $x\ne x_1$; jangan membuang titik $P$ dari garis aslinya. Bentuk dua titik tanpa pembagian
+Membalik urutan membalik tanda pembilang dan penyebut, hasil tetap. Geometris, pembilang adalah perubahan vertikal bertanda dan penyebut perubahan horizontal bertanda, bukan selalu panjang positif kaki segitiga.
+
+Untuk $P=(-2,1),Q=(4,-2)$, $m=(-2-1)/(4+2)=-1/2$; $y-1=-\frac12(x+2)$, jadi $y=-x/2$. Dengan satu titik $P$ dan kemiringan $m$ diberikan, bentuk titik-kemiringan $y-y_1=m(x-x_1)$; penyebut tidak diperlukan. Jika menulis $(y-y_1)/(x-x_1)=m$, bentuk ini hanya berlaku untuk $x\ne x_1$; jangan membuang titik $P$ dari garis aslinya. Bentuk dua titik tanpa pembagian
 
 ```math
 (x_2-x_1)(y-y_1)=(y_2-y_1)(x-x_1)
@@ -85,7 +107,11 @@ Untuk $P=(-3,1),Q=(3,7)$, $D=(6,6)$. Titik tengah $t=1/2$ adalah $(0,4)$, sepert
 
 Untuk $D=(3,-2)$ dan $P=(1,5)$, sinar $P+tD$ berisi $(7,1)$ untuk $t=2$, $(2,13/3)$ untuk $t=1/3$, dan pangkal jika $t=0$. Sinar dari $P$ dengan arah $cD$ untuk $c>0$ sama: jika $P+tD$ berada di sinar pertama, ambil $s=t/c\ge0$ agar $P+s(cD)=P+tD$. Sebaliknya ambil $t=sc$. Jika $c<0$, sinar lawan (berbagi pangkal saja). Jika $c=0$ arah hilang, himpunan hanya titik, bukan sinar.
 
-Dua arah bukan nol $D,E$ sama arah iff $E=cD,c>0$; berlawanan iff $c<0$. Untuk vektor terletak di pangkal berbeda bandingkan simpangan $Q-P$ dan $N-M$, bukan posisi pangkalnya. Misalnya $D=(-2,3),E=(-6,9)$ sama arah dan E tiga kali panjang D; $(-4,6)$ juga sama, $(2,-3)$ justru lawan. Arah nol tidak punya orientasi. Cari $N$ dari pangkal $M=(5,2)$ sehingga MN sama arah dan tiga kali panjang PQ, dengan $P=(1,3),Q=(-1,7)$. Maka $D=(-2,4)$, $N=M+3D=(-1,14)$. Jika panjangnya sepertiga, $N=(13/3,10/3)$. Perbandingan panjang dari pengalian positif mengikuti homogeneitas jarak: dilatasi koordinat dengan faktor c mengubah panjang menjadi $c$ kali panjang semula; bukti dengan formula jarak nanti. 
+Dua arah bukan nol $D,E$ sama arah iff $E=cD,c>0$; berlawanan iff $c<0$. Untuk vektor terletak di pangkal berbeda bandingkan simpangan $Q-P$ dan $N-M$, bukan posisi pangkalnya. Misalnya $D=(-2,3),E=(-6,9)$ sama arah dan E tiga kali panjang D; $(-4,6)$ juga sama, $(2,-3)$ justru lawan.
+
+Arah nol tidak punya orientasi. Cari $N$ dari pangkal $M=(5,2)$ sehingga MN sama arah dan tiga kali panjang PQ, dengan $P=(1,3),Q=(-1,7)$. Maka $D=(-2,4)$, $N=M+3D=(-1,14)$. Jika panjangnya sepertiga, $N=(13/3,10/3)$.
+
+Perbandingan panjang dari pengalian positif mengikuti homogeneitas jarak: dilatasi koordinat dengan faktor c mengubah panjang menjadi $c$ kali panjang semula; bukti dengan formula jarak nanti.
 
 ### 4.1 Citra ruas dan sinar
 
@@ -95,13 +121,21 @@ Untuk translasi $T(X)=X+B$:
 T(P+tD)=P+B+tD.
 ```
 
-Jadi citra ruas adalah ruas antara $T(P)$ dan $T(Q)$; parameter tetap $[0,1]$. Citra sinar berawal di $T(P)$, arah D, parameter $\ge0$. Citra garis juga garis untuk semua real. Untuk refleksi origin $F(x,y)=(-x,-y)$, refleksi sumbu x $F(x,y)=(x,-y)$, refleksi sumbu y $F(x,y)=(-x,y)$, dan dilatasi $F(X)=rX$ ($r>0$), tiap aturan komponen memenuhi $F(P+tD)=F(P)+tF(D)$. Karena $D\ne0$, semuanya mempertahankan arah baru bukan nol. Interval parameter tidak diganti, sehingga masing-masing dari empat jenis transformasi membawa ruas, sinar dan garis ke tipe yang sama. Bersama translasi, ini membuktikan seluruh sepuluh kasus ruas/sinar, plus lima kasus garis. Bukti dua arah: setiap titik citra mempunyai parameter dari domain semula, dan setiap parameter di domain menghasilkan titik semula yang memiliki citra tersebut. Ini tidak menyatakan dilatasi mempertahankan panjang; hanya tipe himpunan.
+Jadi citra ruas adalah ruas antara $T(P)$ dan $T(Q)$; parameter tetap $[0,1]$. Citra sinar berawal di $T(P)$, arah D, parameter $\ge0$. Citra garis juga garis untuk semua real. Untuk refleksi origin $F(x,y)=(-x,-y)$, refleksi sumbu x $F(x,y)=(x,-y)$, refleksi sumbu y $F(x,y)=(-x,y)$, dan dilatasi $F(X)=rX$ ($r>0$), tiap aturan komponen memenuhi $F(P+tD)=F(P)+tF(D)$.
 
-Di ruang tiga dimensi, semua operasi dilakukan pada tiga komponen, misal P=(1,−2,5), Q=(7,4,−1), D=(6,6,−6). Titik sepertiga $(3,0,3)$, tengah $(4,1,2)$, dua pertiga $(5,2,1)$. Bukti pertukaran parameter dan kelipatan positif sama persis; arah tiga komponen nol tetap tidak sah. Di visualisasi fisika, vektor terletak di titik dapat mewakili gaya dengan besar dan arah, dan resultan ideal adalah penjumlahan vektor gaya. Jangan menyimpulkan bahwa kecepatan langsung menunjuk resultan gaya: dalam model Newtonian resultan menentukan percepatan (pembagian massa), sedangkan kecepatan juga tergantung keadaan awal. Ini memperbaiki ambiguitas uraian fisik R1, bukan fakta yang diturunkan dari aljabar koordinat.
+Karena $D\ne0$, semuanya mempertahankan arah baru bukan nol. Interval parameter tidak diganti, sehingga masing-masing dari empat jenis transformasi membawa ruas, sinar dan garis ke tipe yang sama. Bersama translasi, ini membuktikan seluruh sepuluh kasus ruas/sinar, plus lima kasus garis.
+
+Bukti dua arah: setiap titik citra mempunyai parameter dari domain semula, dan setiap parameter di domain menghasilkan titik semula yang memiliki citra tersebut. Ini tidak menyatakan dilatasi mempertahankan panjang; hanya tipe himpunan.
+
+Di ruang tiga dimensi, semua operasi dilakukan pada tiga komponen, misal P=(1,−2,5), Q=(7,4,−1), D=(6,6,−6). Titik sepertiga $(3,0,3)$, tengah $(4,1,2)$, dua pertiga $(5,2,1)$. Bukti pertukaran parameter dan kelipatan positif sama persis; arah tiga komponen nol tetap tidak sah. Di visualisasi fisika, vektor terletak di titik dapat mewakili gaya dengan besar dan arah, dan resultan ideal adalah penjumlahan vektor gaya.
+
+Jangan menyimpulkan bahwa kecepatan langsung menunjuk resultan gaya: dalam model Newtonian resultan menentukan percepatan (pembagian massa), sedangkan kecepatan juga tergantung keadaan awal. Ini memperbaiki ambiguitas uraian fisik R1, bukan fakta yang diturunkan dari aljabar koordinat.
 
 ### 4.2 Tiga titik jajargenjang
 
-Diberi tiga titik nonkollinear A,B,C tanpa urutan keliling. Bila A vertex yang bertetangga dengan B dan C, vertex lawan A adalah B+C−A; jika B vertex bersama, A+C−B; jika C, A+B−C. Bukti dengan parameter: dari C bergerak arah B−A menuju B+C−A, sedangkan dari B bergerak arah C−A menuju hasil sama. Sisi yang berhadapan mempunyai perpindahan sama dan sejajar. Contoh A=(1,1),B=(4,2),C=(2,5), tiga kemungkinan (5,6),(−1,4),(3,−2). Untuk titik kollinear, konstruksi bisa degenerat menjadi garis dan bukan jajargenjang proper. Perhatikan soal sering tidak menentukan vertex mana yang dianggap diagonal.
+Diberi tiga titik nonkollinear A,B,C tanpa urutan keliling. Bila A vertex yang bertetangga dengan B dan C, vertex lawan A adalah B+C−A; jika B vertex bersama, A+C−B; jika C, A+B−C. Bukti dengan parameter: dari C bergerak arah B−A menuju B+C−A, sedangkan dari B bergerak arah C−A menuju hasil sama.
+
+Sisi yang berhadapan mempunyai perpindahan sama dan sejajar. Contoh A=(1,1),B=(4,2),C=(2,5), tiga kemungkinan (5,6),(−1,4),(3,−2). Untuk titik kollinear, konstruksi bisa degenerat menjadi garis dan bukan jajargenjang proper. Perhatikan soal sering tidak menentukan vertex mana yang dianggap diagonal.
 
 ## 5. Latihan
 
@@ -638,4 +672,6 @@ Kerjakan dengan kertas kisi berunit sama, dan gunakan bentuk eksak kecuali dimin
 
 ## 9. Gerbang penguasaan, sumber dan checkpoint
 
-Target 20/25 evaluasi, benar semua butir syarat penyebut, parameter dan titik vs alamat. R8 Bab 2 seluruh seksi dibaca, R1 §8.1 mencakup tugas ruang tiga dimensi yang berlanjut pada bab berikutnya, R1 §§10.1–10.2 (termasuk latihan bersama, seluruh variasi 2D/3D serta citra transformasi) diaudit. R1 hlm. 232 mencantumkan perpindahan yang tidak cocok pada contoh P,Q; gunakan Q−P, bukan Q. Tidak menutup §10.3/4 yang mempunyai tujuan tambahan. Bukti jarak Euclidean, dilatasi, transformasi dan ekuivalensi geometri analitik dibangun terpisah sesuai urutan.
+Target 20/25 evaluasi, benar semua butir syarat penyebut, parameter dan titik vs alamat. R8 Bab 2 seluruh seksi dibaca, R1 §8.1 mencakup tugas ruang tiga dimensi yang berlanjut pada bab berikutnya, R1 §§10.1–10.2 (termasuk latihan bersama, seluruh variasi 2D/3D serta citra transformasi) diaudit. R1 hlm. 232 mencantumkan perpindahan yang tidak cocok pada contoh P,Q; gunakan Q−P, bukan Q.
+
+Tidak menutup §10.3/4 yang mempunyai tujuan tambahan. Bukti jarak Euclidean, dilatasi, transformasi dan ekuivalensi geometri analitik dibangun terpisah sesuai urutan.

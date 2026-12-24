@@ -16,7 +16,9 @@ Kita perlu membedakan tiga pernyataan berikut:
 
 Tidak ada kontradiksi antara dua solusi persamaan dan satu nilai fungsi akar. Simbol akar telah diberi definisi tunggal agar operasi konsisten. Ini sama seperti kita mendefinisikan nilai mutlak sebagai nilai nonnegatif; bukan tebakan bahwa akar selalu harus bertanda plus ketika menyelesaikan persamaan.
 
-**Tujuan:** membedakan akar utama/sekunder, tanda di dalam dan luar akar, aproksimasi serta pengapit, menentukan domain; memperoleh basis kuadrat dengan nilai mutlak yang benar, membuktikan sifat produk/hasil bagi beserta batas domain, memisahkan faktor genap dari ganjil, merasionalkan penyebut satu radikal, dan memeriksa setiap langkah melalui kuadrat, nonnegativitas dan domain. Review rasional/pertidaksamaan dijelaskan dari dasar yang telah diketahui, bukan menganggap bab 8 R2 sudah selesai.
+**Tujuan:** membedakan akar utama/sekunder, tanda di dalam dan luar akar, aproksimasi serta pengapit, menentukan domain; memperoleh basis kuadrat dengan nilai mutlak yang benar, membuktikan sifat produk/hasil bagi beserta batas domain, memisahkan faktor genap dari ganjil, merasionalkan penyebut satu radikal, dan memeriksa setiap langkah melalui kuadrat, nonnegativitas dan domain.
+
+Review rasional/pertidaksamaan dijelaskan dari dasar yang telah diketahui, bukan menganggap bab 8 R2 sudah selesai.
 
 ## 2. Bahasa dan konvensi
 
@@ -55,7 +57,9 @@ Di PDF sumber, soal 9.8 dan 9.9 hlm. 661 dan jawabannya hlm. 713 diperiksa visua
 
 ### Mengapit dan membulatkan
 
-Untuk $a=58$, $7^2=49<58<64=8^2$. Dari monotonitas kuadrat pada nonnegatif (Bab 2.2) diperoleh $7<\sqrt{58}<8$. Persempit: $7.61^2=57.9121<58$, $7.62^2=58.0644>58$. Nilai kalkulator mendekati 7.615773..., dan pembulatan dua desimal 7.62 (karena angka desimal ketiga 5 diikuti digit nonnol). Akar kedua mendekati -7.62. Tulis $\sqrt{58}\approx7.62$, tidak sama persis. Verifikasi pembulatan dengan membandingkan kuadrat batas $7.615$ dan $7.625$; nilai eksak berada dalam interval pembulatan itu.
+Untuk $a=58$, $7^2=49<58<64=8^2$. Dari monotonitas kuadrat pada nonnegatif (Bab 2.2) diperoleh $7<\sqrt{58}<8$. Persempit: $7.61^2=57.9121<58$, $7.62^2=58.0644>58$. Nilai kalkulator mendekati 7.615773..., dan pembulatan dua desimal 7.62 (karena angka desimal ketiga 5 diikuti digit nonnol).
+
+Akar kedua mendekati -7.62. Tulis $\sqrt{58}\approx7.62$, tidak sama persis. Verifikasi pembulatan dengan membandingkan kuadrat batas $7.615$ dan $7.625$; nilai eksak berada dalam interval pembulatan itu.
 
 ## 4. Tanda dan radikan: kapan sebuah ekspresi real?
 
@@ -105,7 +109,9 @@ Tanda minus di luar tidak masuk ke radikan; pangkat $u^4$ selalu nonnegatif. Unt
 
 Sumber kunci p713 soal 9.23 menghilangkan nilai mutlak dari kelompok $z^2-1$, walaupun z nonnegatif belum menjamin tanda kelompok. Secara umum $\sqrt{(z^2-1)^2}=|z^2-1|$. Serupa contoh 9.26 hlm. 673 menulis $x-4$ untuk akar kuadrat sempurna, tetapi harus $|x-4|$ tanpa syarat tambahan x≥4. Dua koreksi ini bukan sekadar pilihan notasi; keduanya menjaga definisi akar utama.
 
-**Catatan tentang jumlah:** pada bentuk seperti $\sqrt{(r-3)^6+(5r+2)^2}$, tidak boleh memisahkan akar menjadi dua akar dan menjumlahkannya. Dua kuadrat dijumlahkan belum tentu menghasilkan kuadrat suatu ekspresi polinomial. Sumber memberi latihan 9.84 berupa akar jumlah kelompok berpangkat (visual terverifikasi), meskipun instruksi umum meminta menghilangkan tanda akar. Kita hanya menyederhanakan jika ada identitas yang sah, bukan memaksakan instruksi berlawanan dengan matematika.
+**Catatan tentang jumlah:** pada bentuk seperti $\sqrt{(r-3)^6+(5r+2)^2}$, tidak boleh memisahkan akar menjadi dua akar dan menjumlahkannya. Dua kuadrat dijumlahkan belum tentu menghasilkan kuadrat suatu ekspresi polinomial.
+
+Sumber memberi latihan 9.84 berupa akar jumlah kelompok berpangkat (visual terverifikasi), meskipun instruksi umum meminta menghilangkan tanda akar. Kita hanya menyederhanakan jika ada identitas yang sah, bukan memaksakan instruksi berlawanan dengan matematika.
 
 ## 6. Sifat produk dan hasil bagi: teorema dengan syarat
 
@@ -131,7 +137,9 @@ Syarat meliputi a=0, dan b nonnol. Bila kedua angka negatif tetapi ab positif, s
 
 Tidak ada sifat serupa untuk penjumlahan/pengurangan. $\sqrt{9+16}=5$, sedangkan $\sqrt9+\sqrt{16}=7$. Untuk selisih $\sqrt{36-16}=2\sqrt5$, sedangkan $6-4=2$. Bukti sifat produk tidak berlaku karena kuadrat jumlah memiliki kontribusi silang $2\sqrt a\sqrt b$.
 
-**Sempurna dalam kelas rasional.** $a\ge0$ disebut kuadrat sempurna rasional bila ada rasional $r$ dengan $r^2=a$. Akar utama a rasional jika dan hanya jika a kuadrat rasional. Misal $2/9$ bukan kuadrat rasional karena pembilang 2 bukan kuadrat integer; $\sqrt{2/9}=\sqrt2/3$ irasional. Buktikan kriteria: bila $a=m/n$ dalam bentuk sederhana positif, rasional $r=p/q$ dalam bentuk sederhana juga mempunyai kuadrat $p^2/q^2$ sederhana. Keunikan pecahan sederhana memaksa $m=p^2,n=q^2$. Sebaliknya kedua kuadrat menghasilkan akar rasional.
+**Sempurna dalam kelas rasional.** $a\ge0$ disebut kuadrat sempurna rasional bila ada rasional $r$ dengan $r^2=a$. Akar utama a rasional jika dan hanya jika a kuadrat rasional. Misal $2/9$ bukan kuadrat rasional karena pembilang 2 bukan kuadrat integer; $\sqrt{2/9}=\sqrt2/3$ irasional.
+
+Buktikan kriteria: bila $a=m/n$ dalam bentuk sederhana positif, rasional $r=p/q$ dalam bentuk sederhana juga mempunyai kuadrat $p^2/q^2$ sederhana. Keunikan pecahan sederhana memaksa $m=p^2,n=q^2$. Sebaliknya kedua kuadrat menghasilkan akar rasional.
 
 ## 7. Menyederhanakan tanpa pecahan: pemisahan pangkat ganjil
 
@@ -147,7 +155,9 @@ Maka
 \sqrt{72x^7y^{10}}=6x^3y^5\sqrt{2x}.
 ```
 
-Bagaimana memperoleh angka 36? Faktorisasi prima $72=2^3\cdot3^2=(2\cdot3)^2\cdot2$. Pasangkan faktor prima dua-dua; tiap pasangan pindah sebagai satu faktor di luar akar. Untuk peubah pangkat e, tulis e=2k+r dengan r=0 atau 1; $x^e=(x^k)^2x^r$. Sisa r adalah pangkat di dalam akar setelah mengeluarkan bagian genap. Jika semua peubah nonnegatif, faktor yang keluar tidak negatif. Koefisien luar yang sudah ada tetap dikalikan: $-4\sqrt{75p^5}= -4(5p^2\sqrt{3p})=-20p^2\sqrt{3p}$ pada p≥0.
+Bagaimana memperoleh angka 36? Faktorisasi prima $72=2^3\cdot3^2=(2\cdot3)^2\cdot2$. Pasangkan faktor prima dua-dua; tiap pasangan pindah sebagai satu faktor di luar akar. Untuk peubah pangkat e, tulis e=2k+r dengan r=0 atau 1; $x^e=(x^k)^2x^r$.
+
+Sisa r adalah pangkat di dalam akar setelah mengeluarkan bagian genap. Jika semua peubah nonnegatif, faktor yang keluar tidak negatif. Koefisien luar yang sudah ada tetap dikalikan: $-4\sqrt{75p^5}= -4(5p^2\sqrt{3p})=-20p^2\sqrt{3p}$ pada p≥0.
 
 Contoh multi-peubah tinggi:
 
@@ -199,7 +209,9 @@ Jangan lupa tanda luar. Kita tidak menyatakan seluruh bentuk penyebut dua suku $
 
 ## 9. Dua pemeriksaan independen: kuadrat dan domain
 
-Jika calon penyederhanaan $F(x)$ untuk $\sqrt{R(x)}$ ditemukan, dua syarat bersama untuk nilai akar utama adalah $F(x)^2=R(x)$ dan $F(x)\ge0$ pada wilayah yang sedang diuji. Ini perlu dan cukup dari keunikan akar nonnegatif. Untuk tanda luar minus, periksa dahulu akar utama, baru negasikan. Jika F hanya memenuhi kuadrat tetapi negatif pada suatu titik, solusi salah untuk akar utama. Jika F memiliki domain lebih sempit, tulis syarat/cabang agar kesetaraan tidak menghilangkan nilai.
+Jika calon penyederhanaan $F(x)$ untuk $\sqrt{R(x)}$ ditemukan, dua syarat bersama untuk nilai akar utama adalah $F(x)^2=R(x)$ dan $F(x)\ge0$ pada wilayah yang sedang diuji. Ini perlu dan cukup dari keunikan akar nonnegatif.
+
+Untuk tanda luar minus, periksa dahulu akar utama, baru negasikan. Jika F hanya memenuhi kuadrat tetapi negatif pada suatu titik, solusi salah untuk akar utama. Jika F memiliki domain lebih sempit, tulis syarat/cabang agar kesetaraan tidak menghilangkan nilai.
 
 Contoh $x^2-10x+25=(x-5)^2$. Dua calon $x-5$ dan $5-x$ sama-sama mempunyai kuadrat sama, tetapi keduanya bukan akar utama global. Hanya $|x-5|$ yang memenuhi nonnegativitas pada semua real. Pada domain x≥5 calon pertama benar; pada x≤5 calon kedua benar. Ini menjelaskan bagaimana faktorisasi bab sebelumnya menyediakan cara menemukan basis, dan definisi akar menentukan tanda.
 
@@ -227,7 +239,9 @@ Sumber R2 §§9.2–9.3 memasukkan review rasional, pembagian, pertidaksamaan da
 
 ## 11. Latihan bertingkat (158 soal)
 
-Nomor 1–35 akar bilangan, tanda dan desimal; 36–45 aproksimasi dan apitan; 46–57 domain linear; 58–102 akar monomial genap/ganjil, koefisien, tanda dan banyak peubah; 103–133 pecahan dan rasionalisasi; 134–158 kelompok berpangkat, nilai mutlak, domain umum dan review. Latihan standar dengan peubah nonnegatif dan denominator positif menyatakan asumsi itu eksplisit. Bila soal menyatakan semua real, jangan menyembunyikan syarat baru. Tulis bentuk eksak bila tidak diminta pembulatan, dan sebut seluruh akar real bila pertanyaannya meminta akar-akar, bukan nilai akar utama.
+Nomor 1–35 akar bilangan, tanda dan desimal; 36–45 aproksimasi dan apitan; 46–57 domain linear; 58–102 akar monomial genap/ganjil, koefisien, tanda dan banyak peubah; 103–133 pecahan dan rasionalisasi; 134–158 kelompok berpangkat, nilai mutlak, domain umum dan review.
+
+Latihan standar dengan peubah nonnegatif dan denominator positif menyatakan asumsi itu eksplisit. Bila soal menyatakan semua real, jangan menyembunyikan syarat baru. Tulis bentuk eksak bila tidak diminta pembulatan, dan sebut seluruh akar real bila pertanyaannya meminta akar-akar, bukan nilai akar utama.
 
 1. Sebutkan semua akar kuadrat real dari $0$.
 2. Sebutkan semua akar kuadrat real dari $1$.
@@ -618,6 +632,8 @@ Kerjakan tanpa kunci. Soal 1–7 akar bilangan/tanda/aproksimasi; 8–10 domain;
 - Bentuk sederhana bukan satu-satunya cara menuliskan bilangan; pembuktian menggunakan nonnegativitas, kuadrat, dan domain. Aproksimasi berbeda dari identitas eksak.
 - Review ekspresi rasional, pembagian, persamaan, pertidaksamaan, grafik dan kemiringan disediakan sebagai latihan jembatan pendidikan, bukan menutup seksi sumber lain yang belum lengkap.
 
-**Jejak audit.** R2 §9.2.1–9.2.7: definisi dua akar, utama/sekunder, nol, notasi radikal/radikan, bilangan integer/pecahan/desimal dan aproksimasi/pengapit; §9.2.8–9.2.13: domain real, batas linear positif/negatif, monomial genap, banyak peubah, pecahan/desimal, kelompok/indeks simbolik; §9.2.14–9.2.15: seluruh keluarga latihan termasuk minus di dalam/luar, kelompok dan bentuk jumlah yang tidak bisa dipaksa, rasio akar kuadrat dan semua lima review. R2 §9.3.1–9.3.7: kuadrat sempurna rasional, sifat produk/hasil bagi dengan syarat, noncontoh jumlah/selisih, faktor genap/ganjil dan koefisien luar, kelompok/pangkat tinggi; §9.3.8–9.3.12: kriteria bentuk sederhana, akar pecahan, rasionalisasi denominator satu radikal, rasio akar, denominator peubah dan pangkat, kuadrat polinomial/kelompok, seluruh lima review. Kunci 9.8–9.9 diperbaiki melalui uji kuadrat; 9.23/9.26 dan bentuk sejenis menggunakan nilai mutlak kecuali syarat tanda membenarkan. Bukti keunikan, kuadrat sempurna rasional, domain umum/cabang nol, dan review eksplisit merupakan perluasan. 158 latihan, 25 evaluasi, 183 pembahasan; 124 cek eksak simbolik, 249 substitusi, 11 pemeriksaan pembulatan melalui batas kuadrat dan aproksimasi independen, 15 pemeriksaan batas domain linear, 35 cek formula manual dan lima cek eksak persamaan/domain/apitan tambahan. Soal konseptual diperiksa terpisah.
+**Jejak audit.** R2 §9.2.1–9.2.7: definisi dua akar, utama/sekunder, nol, notasi radikal/radikan, bilangan integer/pecahan/desimal dan aproksimasi/pengapit; §9.2.8–9.2.13: domain real, batas linear positif/negatif, monomial genap, banyak peubah, pecahan/desimal, kelompok/indeks simbolik; §9.2.14–9.2.15: seluruh keluarga latihan termasuk minus di dalam/luar, kelompok dan bentuk jumlah yang tidak bisa dipaksa, rasio akar kuadrat dan semua lima review. R2 §9.3.1–9.3.7: kuadrat sempurna rasional, sifat produk/hasil bagi dengan syarat, noncontoh jumlah/selisih, faktor genap/ganjil dan koefisien luar, kelompok/pangkat tinggi; §9.3.8–9.3.12: kriteria bentuk sederhana, akar pecahan, rasionalisasi denominator satu radikal, rasio akar, denominator peubah dan pangkat, kuadrat polinomial/kelompok, seluruh lima review.
+
+Kunci 9.8–9.9 diperbaiki melalui uji kuadrat; 9.23/9.26 dan bentuk sejenis menggunakan nilai mutlak kecuali syarat tanda membenarkan. Bukti keunikan, kuadrat sempurna rasional, domain umum/cabang nol, dan review eksplisit merupakan perluasan. 158 latihan, 25 evaluasi, 183 pembahasan; 124 cek eksak simbolik, 249 substitusi, 11 pemeriksaan pembulatan melalui batas kuadrat dan aproksimasi independen, 15 pemeriksaan batas domain linear, 35 cek formula manual dan lima cek eksak persamaan/domain/apitan tambahan. Soal konseptual diperiksa terpisah.
 
 Berikutnya Bab 3.3 B membaca R2 §§9.4–9.5 (hlm. 677 dst.) untuk perkalian dan pembagian radikal termasuk rasionalisasi konjugat; lalu §9.6 (jumlah/selisih, bentuk a+b√d), §9.7 persamaan akar dan E9. R1 3 §2 tetap terbuka menunggu semua rasionalisasi numerik dan simbolik, invers/produk bentuk a+b√d, serta latihan persamaan akar.

@@ -313,7 +313,9 @@ Peubah bebas dalam bab ini bukan berarti bebas dari setiap syarat, dan bukan ist
 
 ### Hubungan yang tidak menetapkan satu keluaran
 
-Persamaan $y^2=x$ memiliki dua nilai $y$ untuk $x>0$, yakni $\sqrt{x}$ dan $-\sqrt{x}$. Jika kita hanya mengatakan $x$ adalah masukan, persamaan itu belum menentukan satu nilai keluaran secara unik. Jika secara tambahan $y\geq0$, ketentuannya menjadi $y=\sqrt{x}$ (dengan $x\geq0$). Jangan menyimpulkan bahwa ruas kiri selalu satu nilai bergantung hanya karena ada tanda sama dengan. Definisi fungsi dibahas lebih formal pada fondasi pemetaan Basic Math, lalu diperdalam di domain Precalculus.
+Persamaan $y^2=x$ memiliki dua nilai $y$ untuk $x>0$, yakni $\sqrt{x}$ dan $-\sqrt{x}$. Jika kita hanya mengatakan $x$ adalah masukan, persamaan itu belum menentukan satu nilai keluaran secara unik. Jika secara tambahan $y\geq0$, ketentuannya menjadi $y=\sqrt{x}$ (dengan $x\geq0$).
+
+Jangan menyimpulkan bahwa ruas kiri selalu satu nilai bergantung hanya karena ada tanda sama dengan. Definisi fungsi dibahas lebih formal pada fondasi pemetaan Basic Math, lalu diperdalam di domain Precalculus.
 
 **Kredit:** R2 §4.8.1–4.8.2, hlm. 246. Pergantian arah pemakaian, pembedaan makna logika, model dua masukan dan kasus keluaran tak unik dikembangkan orisinal.
 

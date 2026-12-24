@@ -207,7 +207,9 @@ Bukti refleksif: I(U)=U. Simetris: jika F(U)=V, invers yang telah dibuktikan mem
 
 Segmen: [P,Q] dan [M,N] sama panjang. Translasi T dengan M→P membawa N ke N' dengan d(P,N')=d(M,N)=d(P,Q). Jika panjang positif, rotasi G pusat P membawa N'→Q. Komposisi G∘T membawa seluruh segmen tepat [P,Q] melalui pelestarian ruas. Jika panjang0 masing-masing singleton, translasi cukup. Pilihan korespondensi boleh titik ujung terbalik, untuk kongruensi sebagai himpunan satu isometri cukup. Dua segmen kongruen ⇒ panjang sama (jarak diameter maksimum ujung), syarat lengkap.
 
-Lingkaran dan cakram radius r sama: translasi T_{C'−C} membawa pusat C→C'; jarak ke pusat tetap. Untuk setiap Y di sasaran, X=T^{-1}(Y) pada awal, jadi dua inklusi. Untuk r=0 singleton, cocok. Dua lingkaran radius berbeda tidak kongruen karena diameter 2r berbeda. Untuk dua garis bebas berarah L,M, pilih P,Q pada L dengan jarak1; P',Q' pada M jarak1. Ada isometri pasangan dua titik (Bab 10.2 A), citra garis tepat M. Jadi setiap garis tak berhingga kongruen dengan garis lain, tetapi segmen tidak kongruen dengan garis tak terbatas.
+Lingkaran dan cakram radius r sama: translasi T_{C'−C} membawa pusat C→C'; jarak ke pusat tetap. Untuk setiap Y di sasaran, X=T^{-1}(Y) pada awal, jadi dua inklusi. Untuk r=0 singleton, cocok. Dua lingkaran radius berbeda tidak kongruen karena diameter 2r berbeda.
+
+Untuk dua garis bebas berarah L,M, pilih P,Q pada L dengan jarak1; P',Q' pada M jarak1. Ada isometri pasangan dua titik (Bab 10.2 A), citra garis tepat M. Jadi setiap garis tak berhingga kongruen dengan garis lain, tetapi segmen tidak kongruen dengan garis tak terbatas.
 
 **Persegi panjang.** Jika dua persegi panjang mempunyai panjang dan lebar yang sesuai, kita dapat mencocokkan dua titik sudut bersebelahan melalui translasi dan rotasi. Titik sudut ketiga harus terletak pada salah satu dari dua sinar tegak lurus dari titik sudut yang sesuai, dengan jarak yang sama. Jika berada pada sisi yang salah, lakukan refleksi terhadap garis yang sudah cocok. Titik sudut keempat ditentukan oleh kesejajaran sisi-sisi berhadapan.
 
@@ -219,7 +221,9 @@ Karena keempat titik sudut telah cocok dan ruas dipertahankan, batas kedua perse
 
 Daerah ini adalah gabungan ruas yang menghubungkan titik-titik pada dua sisi berhadapan dengan rasio yang sama. Isometri membawa setiap ruas dan parameter tersebut ke pasangannya, sehingga seluruh daerah juga kongruen. Persegi adalah kasus khusus ketika panjang dan lebar sama.
 
-Kite ABCD dengan AB=BC dan AD=DC, A≠C dan B≠D. B,D ekuadistan dari A,C, maka garis BD mediatriks AC. R_BD(A)=C,R_BD(C)=A,B dan D tetap. Citra empat sisi kembali ke empat sisi; ∠A=∠C oleh pelestarian sudut. **Catatan sumber:** R8 hlm.381, exercise4 tercetak F(A)=F(C); untuk A≠C itu mustahil karena isometri injektif, sebagaimana diperiksa visual. Maksud yang konsisten dengan geometri adalah F(A)=C (dan F(C)=A). Kita membuktikan klaim yang dikoreksi, tidak menyalin kontradiksi. Kite degenerat A=C tidak masuk bentuk quadrilateral sederhana.
+Kite ABCD dengan AB=BC dan AD=DC, A≠C dan B≠D. B,D ekuadistan dari A,C, maka garis BD mediatriks AC. R_BD(A)=C,R_BD(C)=A,B dan D tetap. Citra empat sisi kembali ke empat sisi; ∠A=∠C oleh pelestarian sudut. **Catatan sumber:** R8 hlm.381, exercise4 tercetak F(A)=F(C); untuk A≠C itu mustahil karena isometri injektif, sebagaimana diperiksa visual.
+
+Maksud yang konsisten dengan geometri adalah F(A)=C (dan F(C)=A). Kita membuktikan klaim yang dikoreksi, tidak menyalin kontradiksi. Kite degenerat A=C tidak masuk bentuk quadrilateral sederhana.
 
 ## 6. SSS, SAS, ASA/AAS tanpa circular reasoning
 
@@ -252,7 +256,9 @@ Karena $F([B,C])$ mencakup seluruh sisi sasaran dan F([A,W])=[F(A),F(W)], kedua 
 
 ### SAS
 
-AB=XY, AC=XZ dan sudut ∠BAC=∠YXZ di antara sisi yang diketahui. Setelah selaraskan AB, sinar XC' mempunyai sudut geometris dengan XY yang sama seperti XZ, dan panjang XC'=XZ. Jika sinar pada sisi XY sama, arah unik →C'=Z. Jika sisi berbeda, refleksi pada XY mengubah ke sinar yang tepat; jarak sama menjadikan titik tunggal. Jadi kedua segitiga kongruen. Jika diberi dua sisi dan sudut **bukan included**, langkah ini tidak memaksa sinar/panjang sekaligus; SSA dapat ambigu (lihat 8.2).
+AB=XY, AC=XZ dan sudut ∠BAC=∠YXZ di antara sisi yang diketahui. Setelah selaraskan AB, sinar XC' mempunyai sudut geometris dengan XY yang sama seperti XZ, dan panjang XC'=XZ. Jika sinar pada sisi XY sama, arah unik →C'=Z.
+
+Jika sisi berbeda, refleksi pada XY mengubah ke sinar yang tepat; jarak sama menjadikan titik tunggal. Jadi kedua segitiga kongruen. Jika diberi dua sisi dan sudut **bukan included**, langkah ini tidak memaksa sinar/panjang sekaligus; SSA dapat ambigu (lihat 8.2).
 
 ### ASA dan AAS
 
@@ -266,11 +272,15 @@ AAA (sudut-sudut-sudut) saja tidak menentukan ukuran: segitiga dan hasil dilatas
 
 ### Triangle kanan dan RT
 
-Untuk segitiga siku-siku P-Q-M dan P'-Q'-M', siku di Q,Q', dua kaki sesuai PQ=P'Q', QM=Q'M'. Tanpa SSS: translasi Q→Q', rotasi selaraskan sinar QP dengan Q'P'; sinar QM harus tegak lurus, hanya dua arah, refleksi garis Q'P' jika orientasi salah, dan sama panjang memastikan M→M'. Maka kongruen. Alternatif menggunakan SSS **setelah** terbukti: Pythagoras memberi hipotenusa yang sama, sehingga ketiga sisi sesuai. Ini mengaitkan postulat RT dari awal pembelajaran dengan teorema kongruensi dalam fondasi koordinat; jangan menggunakannya sebagai pembuktian melingkar. 
+Untuk segitiga siku-siku P-Q-M dan P'-Q'-M', siku di Q,Q', dua kaki sesuai PQ=P'Q', QM=Q'M'. Tanpa SSS: translasi Q→Q', rotasi selaraskan sinar QP dengan Q'P'; sinar QM harus tegak lurus, hanya dua arah, refleksi garis Q'P' jika orientasi salah, dan sama panjang memastikan M→M'.
+
+Maka kongruen. Alternatif menggunakan SSS **setelah** terbukti: Pythagoras memberi hipotenusa yang sama, sehingga ketiga sisi sesuai. Ini mengaitkan postulat RT dari awal pembelajaran dengan teorema kongruensi dalam fondasi koordinat; jangan menggunakannya sebagai pembuktian melingkar.
 
 ### Triangle equiangular
 
-Jika ketiga sudut 60°, buktikan sisi-sisi sama tanpa mengasumsikan kebalikan yang belum dibuktikan: dari titik sudut A tarik tegak lurus ke BC, kaki H berada di dalam BC karena dua sudut alas akut. Segitiga ABH, ACH siku di H. ∠BAH=180−90−60=30 dan ∠HAC=30; refleksi garis AH menukar sinar AB dan AC, serta meninggalkan garis BC sebagai himpunan karena tegak lurus AH. Oleh perpotongan unik, B→C; maka AB=AC. Ulangi dari B untuk AB=BC, semua sama. Ini pembuktian geometri dari isometri, bukan kesimpulan dari gambar.
+Jika ketiga sudut 60°, buktikan sisi-sisi sama tanpa mengasumsikan kebalikan yang belum dibuktikan: dari titik sudut A tarik tegak lurus ke BC, kaki H berada di dalam BC karena dua sudut alas akut. Segitiga ABH, ACH siku di H. ∠BAH=180−90−60=30 dan ∠HAC=30; refleksi garis AH menukar sinar AB dan AC, serta meninggalkan garis BC sebagai himpunan karena tegak lurus AH.
+
+Oleh perpotongan unik, B→C; maka AB=AC. Ulangi dari B untuk AB=BC, semua sama. Ini pembuktian geometri dari isometri, bukan kesimpulan dari gambar.
 
 ### Bisektor tiga sudut bertemu
 
@@ -677,4 +687,6 @@ Sasaran 20/25; bukti harus menyebut syarat, langkah, kesimpulan. Jika sebuah sta
 24. Ada dua bisector internal/external; O interior memastikan cabang internal.
 25. Tidak, mungkin identitas/rotasi/translasi/refleksi karena parameter bisa redup; glide tak nol det−1 dan no titik tetap memerlukan 3.
 
-**Audit:** R8 §§12.4–12.6 sampai p389 dan R1 §§6.5–6.6 sampai p172 meliputi relasi kongruensi, pasangan lingkaran/cakram/segment/garis/persegi/persegi panjang, kite, semua kriteria Euclid (dan RT), daerah, equiangular dan pusat lingkaran dalam, sudut/luas epistemik, titik tetap lemmas dan klasifikasi ≤3 refleksi plus alternatif T/G/R, invers, dan seluruh keluarga latihan. Koreksi p381 F(A)=F(C) dan p386 tidak segaris dipastikan visual secara kontekstual; komposisi p389 urutan benar. Semua contoh, latihan, solusi, ilustrasi dihasilkan orisinal, bukan menyalin soal sumber. R8 lengkap secara cakupan semantik; materi R1 dan domain Basic Math lainnya masih dilanjutkan.
+**Audit:** R8 §§12.4–12.6 sampai p389 dan R1 §§6.5–6.6 sampai p172 meliputi relasi kongruensi, pasangan lingkaran/cakram/segment/garis/persegi/persegi panjang, kite, semua kriteria Euclid (dan RT), daerah, equiangular dan pusat lingkaran dalam, sudut/luas epistemik, titik tetap lemmas dan klasifikasi ≤3 refleksi plus alternatif T/G/R, invers, dan seluruh keluarga latihan.
+
+Koreksi p381 F(A)=F(C) dan p386 tidak segaris dipastikan visual secara kontekstual; komposisi p389 urutan benar. Semua contoh, latihan, solusi, ilustrasi dihasilkan orisinal, bukan menyalin soal sumber. R8 lengkap secara cakupan semantik; materi R1 dan domain Basic Math lainnya masih dilanjutkan.

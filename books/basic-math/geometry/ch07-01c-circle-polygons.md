@@ -38,7 +38,9 @@ Bukti: gambar diameter MR melalui pusat. Ada tiga konfigurasi.
    
 P,Q,M berbeda; jika M=P atau M=Q, sudut tidak terdefinisi seperti di atas. Kasus P=Q dikeluarkan, tidak dianggap sudut pusat penuh/0 tanpa konvensi tambahan.
 
-Misal busur PQ yang tidak memuat M 96°, sudut PMQ 48°. Jika M berpindah ke busur lawannya, sudut baru mencegat busur 264° sehingga 132°, bukan 48°. Akibat (R8 menyebut contoh Apollonius): seluruh vertex M pada busur yang sama di antara P,Q memberikan sudut keliling yang sama, karena semuanya mencegat busur lawan yang sama. Jika PQ diameter, busur dicegat setengah lingkaran 180°, sudut keliling 90° (Teorema 5-5). Ini membuktikan segitiga dalam setengah lingkaran selalu kanan tanpa mengukur.
+Misal busur PQ yang tidak memuat M 96°, sudut PMQ 48°. Jika M berpindah ke busur lawannya, sudut baru mencegat busur 264° sehingga 132°, bukan 48°. Akibat (R8 menyebut contoh Apollonius): seluruh vertex M pada busur yang sama di antara P,Q memberikan sudut keliling yang sama, karena semuanya mencegat busur lawan yang sama.
+
+Jika PQ diameter, busur dicegat setengah lingkaran 180°, sudut keliling 90° (Teorema 5-5). Ini membuktikan segitiga dalam setengah lingkaran selalu kanan tanpa mengukur.
 
 Segiempat siklik sederhana ABCD dalam urutan mengelilingi lingkaran: sudut A mencegat busur BCD, sudut C mencegat busur DAB, kedua busur bersama penuh 360. Maka A+C=180°. Demikian pula B+D=180°. Jumlah semua 360 seperti segiempat umum; sisi mungkin tidak sama dan sudut mungkin tidak siku. Jangan mengasumsikan segiempat sembarang siklik.
 
@@ -64,9 +66,15 @@ Gunakan busur jauh dan dekat yang tepat dalam susunan sekan, bukan sembarang bus
 
 ## 3. Chord dan tangen
 
-Chord AB panjang $2\sqrt{r^2-d^2}$ bila jarak pusat ke garis chord d, $0\le d<r$. Mediatriks dari §7.1 membagi chord menjadi dua, dan segitiga kanan dengan hipotenusa r dan kaki d memberi separuh chord. Jika d=0 diameter panjang 2r; jika d=r satu titik tangen, bukan chord nonnol. Jika d>r tidak ada perpotongan. Untuk dua lingkaran konsentris radius R>r, chord lingkaran luar yang tangen lingkaran dalam berjarak r dari pusat, panjang $2\sqrt{R^2-r^2}$. Misal R=13,r=5, panjang24.
+Chord AB panjang $2\sqrt{r^2-d^2}$ bila jarak pusat ke garis chord d, $0\le d<r$. Mediatriks dari §7.1 membagi chord menjadi dua, dan segitiga kanan dengan hipotenusa r dan kaki d memberi separuh chord. Jika d=0 diameter panjang 2r; jika d=r satu titik tangen, bukan chord nonnol.
 
-Definisi tangen lingkaran di T: garis melalui T dan perpendicular OT. Untuk X≠T pada tangen, segitiga OTX kanan, $OX^2=OT^2+TX^2>r^2$, maka X di luar lingkaran. Jadi garis tangen memotong di T saja. Converse: jika garis melalui satu titik lingkaran saja, proyeksi pusat ke garis pada H; jika H≠T, OH<r, sehingga titik pada garis berjarak $\sqrt{r^2-OH^2}>0$ di kedua sisi H memberi dua potongan. Jadi H=T dan tangen. Tidak memperluas definisi ini ke kurva sembarang: garis x=0 memotong parabola y=x² sekali tetapi bukan tangen di origin; garis y=0 tangen lokal kurva $y=x^2(x-1)$ di 0, sekaligus memotong di x=1; garis y=0 tangen pada dua titik kurva $y=x^2(x-1)^2$; garis itu sendiri tangen terhadap dirinya di semua titik dalam makna kalkulus. Bukti turunan datang pada Kalkulus I; di sini contoh mengingatkan bahwa jumlah perpotongan bukan definisi umum tangen.
+Jika d>r tidak ada perpotongan. Untuk dua lingkaran konsentris radius R>r, chord lingkaran luar yang tangen lingkaran dalam berjarak r dari pusat, panjang $2\sqrt{R^2-r^2}$. Misal R=13,r=5, panjang24.
+
+Definisi tangen lingkaran di T: garis melalui T dan perpendicular OT. Untuk X≠T pada tangen, segitiga OTX kanan, $OX^2=OT^2+TX^2>r^2$, maka X di luar lingkaran. Jadi garis tangen memotong di T saja. Converse: jika garis melalui satu titik lingkaran saja, proyeksi pusat ke garis pada H; jika H≠T, OH<r, sehingga titik pada garis berjarak $\sqrt{r^2-OH^2}>0$ di kedua sisi H memberi dua potongan.
+
+Jadi H=T dan tangen. Tidak memperluas definisi ini ke kurva sembarang: garis x=0 memotong parabola y=x² sekali tetapi bukan tangen di origin; garis y=0 tangen lokal kurva $y=x^2(x-1)$ di 0, sekaligus memotong di x=1; garis y=0 tangen pada dua titik kurva $y=x^2(x-1)^2$; garis itu sendiri tangen terhadap dirinya di semua titik dalam makna kalkulus.
+
+Bukti turunan datang pada Kalkulus I; di sini contoh mengingatkan bahwa jumlah perpotongan bukan definisi umum tangen.
 
 Dari titik M di luar lingkaran, tangen MT memberi kanan OTM, sehingga $MT^2=OM^2-r^2$ dan $MT=\sqrt{OM^2-r^2}$. Jika dari M ada dua tangen MT dan MU, karena OM,r sama, MT=MU. Misal OM=17,r=8, panjang tangennya15. Jika M pada lingkaran, satu tangen di M; jika M di interior, tak ada tangen yang melalui M.
 
@@ -86,11 +94,17 @@ Bentuk luas cakram dan keliling radius sembarang akan diturunkan melalui skala d
 
 ## 4. Apa itu poligon?
 
-Ambil titik-titik berbeda $P_1,\ldots,P_n$, n integer≥3, hubungkan berurutan sampai kembali ke P₁. Poligon sederhana adalah gabungan n ruas $P_1P_2,\ldots,P_nP_1$ yang hanya berpotongan pada endpoint bersebelahan dan menutup satu daerah. Bentuk terbuka, lingkaran melengkung, rantai dengan cabang, bentuk "dasi kupu-kupu" bersilang sendiri, dua loops terpisah tidak memenuhi definisi ini. Tiga titik segaris tidak menutup daerah segitiga. Dalam R8, kita fokus poligon tanpa simpul datar yang tidak perlu untuk rumus sudut ketat; sebuah simpul tambahan kollinear pada sisi boleh dianggap satu subdivisi, bukan vertex sudut proper. *Vertex* berasal Latin *vertex*, puncak. 3-gon segitiga; 4-gon quadrilateral (Latin *quattuor*, empat dan *latus*, sisi); 5-gon pentagon (Yunani *pente*); 6-gon hexagon (*hex*); 8-gon octagon (*oktō*); 12-gon dodecagon (*dōdeka*). Untuk n besar, cukup gunakan n-gon.
+Ambil titik-titik berbeda $P_1,\ldots,P_n$, n integer≥3, hubungkan berurutan sampai kembali ke P₁. Poligon sederhana adalah gabungan n ruas $P_1P_2,\ldots,P_nP_1$ yang hanya berpotongan pada endpoint bersebelahan dan menutup satu daerah.
+
+Bentuk terbuka, lingkaran melengkung, rantai dengan cabang, bentuk "dasi kupu-kupu" bersilang sendiri, dua loops terpisah tidak memenuhi definisi ini. Tiga titik segaris tidak menutup daerah segitiga. Dalam R8, kita fokus poligon tanpa simpul datar yang tidak perlu untuk rumus sudut ketat; sebuah simpul tambahan kollinear pada sisi boleh dianggap satu subdivisi, bukan vertex sudut proper. *Vertex* berasal Latin *vertex*, puncak. 3-gon segitiga; 4-gon quadrilateral (Latin *quattuor*, empat dan *latus*, sisi); 5-gon pentagon (Yunani *pente*); 6-gon hexagon (*hex*); 8-gon octagon (*oktō*); 12-gon dodecagon (*dōdeka*). Untuk n besar, cukup gunakan n-gon.
 
 ![Cembung, cekung dan bukan poligon sederhana](assets/polygon-types.svg)
 
-R8 mendefinisikan cembung dengan mengambil dua titik X,Y pada batas: seluruh ruas XY harus berada di daerah tertutup. Ini setara dengan definisi semua titik daerah untuk poligon sederhana: pada garis melalui sebarang dua titik interior/batas, titik terluar dari irisan pada garis ada di batas karena daerah tertutup dan terbatas; bila kondisi batas berlaku semua ruas di antara kedua titik terluar ada di daerah, termasuk dua titik awal. Sebaliknya jelas. Pada poligon cekung, temukan dua titik batas di kedua sisi lekukan sehingga ruasnya keluar daerah. Jangan uji hanya beberapa pasangan kebetulan dan mengklaim cembung sudah dibuktikan. Contoh poligon (0,0),(4,0),(4,4),(2,1),(0,4) mempunyai ruas antara (4,4),(0,4) melintasi luar lekukan, sehingga cekung. Rectangle cembung karena setiap komponen pada titik interpolasi tetap di dalam interval koordinat rectangle.
+R8 mendefinisikan cembung dengan mengambil dua titik X,Y pada batas: seluruh ruas XY harus berada di daerah tertutup. Ini setara dengan definisi semua titik daerah untuk poligon sederhana: pada garis melalui sebarang dua titik interior/batas, titik terluar dari irisan pada garis ada di batas karena daerah tertutup dan terbatas; bila kondisi batas berlaku semua ruas di antara kedua titik terluar ada di daerah, termasuk dua titik awal.
+
+Sebaliknya jelas. Pada poligon cekung, temukan dua titik batas di kedua sisi lekukan sehingga ruasnya keluar daerah. Jangan uji hanya beberapa pasangan kebetulan dan mengklaim cembung sudah dibuktikan. Contoh poligon (0,0),(4,0),(4,4),(2,1),(0,4) mempunyai ruas antara (4,4),(0,4) melintasi luar lekukan, sehingga cekung.
+
+Rectangle cembung karena setiap komponen pada titik interpolasi tetap di dalam interval koordinat rectangle.
 
 Untuk poligon strictly convex, setiap sudut interior kurang dari 180° (dan >0); bentuk cekung memiliki setidaknya satu refleks >180°. Pada konvensi cembung lemah, titik kollinear dapat menghasilkan sudut lurus180, tetapi rumus umum tetap jika titik itu dihitung sebagai vertex tambahan dan dekomposisi ditangani dengan segitiga degenerat. Di sini hapus titik kollinear agar bukti triangulasi sederhana, sesuai R8 yang memusatkan pada bentuk cembung. 
      
@@ -106,7 +120,9 @@ Dalam poligon cembung nondegenerat, semua diagonal dari P₁ ke P₃,...,Pₙ₋
 S_n=(n-2)180^\circ.
 ```
 
-Khusus n=3:180; n=4:360; n=5:540; n=6:720; n=7:900; n=13:1980. Jumlah diagonal dari satu vertex n−3, jumlah *seluruh* diagonal n(n−3)/2 karena setiap vertex punya n−3 kandidat nonbertetangga, setiap diagonal dihitung dua kali. Jika $S$ diberikan, $n=S/180+2$ harus integer≥3. Tidak setiap angka S sah. Bentuk cekung tidak selalu bisa dipotong kipas dari satu vertex; rumus jumlah sudut juga berlaku untuk poligon sederhana melalui triangulasi yang sah, pembuktian konstruksi umum tidak diperlukan di sini. Bentuk silang tidak termasuk.
+Khusus n=3:180; n=4:360; n=5:540; n=6:720; n=7:900; n=13:1980. Jumlah diagonal dari satu vertex n−3, jumlah *seluruh* diagonal n(n−3)/2 karena setiap vertex punya n−3 kandidat nonbertetangga, setiap diagonal dihitung dua kali.
+
+Jika $S$ diberikan, $n=S/180+2$ harus integer≥3. Tidak setiap angka S sah. Bentuk cekung tidak selalu bisa dipotong kipas dari satu vertex; rumus jumlah sudut juga berlaku untuk poligon sederhana melalui triangulasi yang sah, pembuktian konstruksi umum tidak diperlukan di sini. Bentuk silang tidak termasuk.
 
 Perhatikan dua jenis sudut luar:
 - Sudut putar luar (antara perpanjangan sisi masuk dan sisi keluar) pada poligon cembung bernilai $180-\alpha$ untuk sudut interior α. Jumlah $n180-S_n=360^\circ$.
@@ -130,15 +146,29 @@ Perimeter dan area tidak sama: regular pentagon sisi4 keliling20, area tidak oto
 
 ### 6.1 Titik pada lingkaran dengan radius berjarak sudut sama
 
-Pilih lingkaran radius R>0, titik P₁, kemudian n vertex berurutan dengan selisih sudut pusat θ=360/n. Untuk n≥3, θ≤120<180. Setiap segitiga pusat O,P_i,P_{i+1} sama kaki karena dua radius sama. Sudut alasnya $(180-\theta)/2=90-180/n$, maka sudut interior poligon adalah dua sudut alas, $180-360/n$. Untuk menyamakan chord P_iP_{i+1} dan chord berikutnya, kita tidak mengasumsikan lingkaran beraturan: kedua segitiga radius sama r dan sudut puncak θ sama. Letakkan satu segitiga di puncak dan sejajarkan sinar pertama; sinar kedua pada sisi ditentukan unik oleh θ, endpoint pada masing-masing sinar ditentukan oleh jarak r. Jadi bangun bersesuaian sama melalui rotasi, chord sama. Secara sintetik, refleksikan terhadap garis yang membagi sudut pusat di antara kedua chord: dua radius sejajar simetri terhadap ray OP_{i+1}; titik pada radius yang sama panjang dipertukarkan oleh refleksi garis (yang dibuktikan preserving distance pada pembahasan refleksi/6.2). Maka jarak ke P_{i+1} sama. Untuk n=3, sudut pusat minor antara P_i dan P_{i+2} justru 120, dan bisektor interior minor tidak melewati P_{i+1}; gunakan sinar lawan dari bisektor atau garis sumbu secara utuh. Hindari asumsi palsu bahwa 2θ selalu ≤180. Konstruksi menghasilkan poligon regular. 
+Pilih lingkaran radius R>0, titik P₁, kemudian n vertex berurutan dengan selisih sudut pusat θ=360/n. Untuk n≥3, θ≤120<180. Setiap segitiga pusat O,P_i,P_{i+1} sama kaki karena dua radius sama. Sudut alasnya $(180-\theta)/2=90-180/n$, maka sudut interior poligon adalah dua sudut alas, $180-360/n$.
 
-Dengan jangka: untuk hexagon, ambil radius R sebagai bukaan jangka. Dari P₁ pada lingkaran, tanda P₂ pada perpotongan busur dari P₁ dengan lingkaran; segitiga O P₁ P₂ sama sisi, sudut pusat60. Ulang dalam arah yang sama dan selalu pilih intersection baru, kembali ke P₁ setelah enam langkah. Konstruksi square: dua diameter perpendicular, empat ujung memberi selisih90; octagon dengan membagi masing-masing sudut pusat90 menjadi dua45. Untuk pentagon, dapat menggunakan protractor 72° sebagai konstruksi aproksimasi; konstruksi jangka/penggaris eksak lebih sulit. Tidak setiap n-gon dapat dikonstruksi eksak hanya dengan jangka/penggaris; pembuktian syaratnya memerlukan aljabar lanjut, bukan dari ketidaktelitian alat. 
+Untuk menyamakan chord P_iP_{i+1} dan chord berikutnya, kita tidak mengasumsikan lingkaran beraturan: kedua segitiga radius sama r dan sudut puncak θ sama. Letakkan satu segitiga di puncak dan sejajarkan sinar pertama; sinar kedua pada sisi ditentukan unik oleh θ, endpoint pada masing-masing sinar ditentukan oleh jarak r.
+
+Jadi bangun bersesuaian sama melalui rotasi, chord sama. Secara sintetik, refleksikan terhadap garis yang membagi sudut pusat di antara kedua chord: dua radius sejajar simetri terhadap ray OP_{i+1}; titik pada radius yang sama panjang dipertukarkan oleh refleksi garis (yang dibuktikan preserving distance pada pembahasan refleksi/6.2).
+
+Maka jarak ke P_{i+1} sama. Untuk n=3, sudut pusat minor antara P_i dan P_{i+2} justru 120, dan bisektor interior minor tidak melewati P_{i+1}; gunakan sinar lawan dari bisektor atau garis sumbu secara utuh. Hindari asumsi palsu bahwa 2θ selalu ≤180. Konstruksi menghasilkan poligon regular.
+
+Dengan jangka: untuk hexagon, ambil radius R sebagai bukaan jangka. Dari P₁ pada lingkaran, tanda P₂ pada perpotongan busur dari P₁ dengan lingkaran; segitiga O P₁ P₂ sama sisi, sudut pusat60. Ulang dalam arah yang sama dan selalu pilih intersection baru, kembali ke P₁ setelah enam langkah.
+
+Konstruksi square: dua diameter perpendicular, empat ujung memberi selisih90; octagon dengan membagi masing-masing sudut pusat90 menjadi dua45. Untuk pentagon, dapat menggunakan protractor 72° sebagai konstruksi aproksimasi; konstruksi jangka/penggaris eksak lebih sulit.
+
+Tidak setiap n-gon dapat dikonstruksi eksak hanya dengan jangka/penggaris; pembuktian syaratnya memerlukan aljabar lanjut, bukan dari ketidaktelitian alat.
      
-Bila protractor diizinkan, bagi 360 dengan n, radius sepanjang sudut yang berulang, sambungkan titik berurutan. Akurasi sudut berkurang bila pengukuran berantai; lebih baik baca sudut total iθ terhadap satu baseline setiap kali. Projek desain: regular 5-gon sebagai rangka, tarik satu pentagon kecil sepusat, hubungkan vertex luar dan tegaskan bidang segitiga antar radius. Bentuk bintang dekoratif boleh bersilangan, namun jangan menyebut seluruh outline bintang self-intersect sebagai poligon sederhana tanpa definisi baru. Coba alternatif n=6 atau n=8 dengan desain orisinal. 
+Bila protractor diizinkan, bagi 360 dengan n, radius sepanjang sudut yang berulang, sambungkan titik berurutan. Akurasi sudut berkurang bila pengukuran berantai; lebih baik baca sudut total iθ terhadap satu baseline setiap kali.
+
+Projek desain: regular 5-gon sebagai rangka, tarik satu pentagon kecil sepusat, hubungkan vertex luar dan tegaskan bidang segitiga antar radius. Bentuk bintang dekoratif boleh bersilangan, namun jangan menyebut seluruh outline bintang self-intersect sebagai poligon sederhana tanpa definisi baru. Coba alternatif n=6 atau n=8 dengan desain orisinal.
 
 ### 6.2 Hexagon, apotema, dan perimeter tetap
 
-Regular hexagon tersusun dari enam segitiga sama sisi masing-masing sisi s=R. Luas $6(s^2\sqrt3/4)=3s^2\sqrt3/2$. Apotema a adalah tinggi segitiga kecil, sehingga $A=6(sa/2)=3sa$. Pada regular n-gon yang mempunyai pusat dengan tinggi ke setiap sisi a, dekomposisi serupa memberi $A=nsa/2=Pa/2$. Misal hexagon keliling36, s=6, luas $54\sqrt3$; bila a diberikan 5 dan sisi 4 (data mungkin tidak konsisten untuk hexagon reguler), secara formal 3sa=60 tetapi nilai a harus sesuai $a=s\sqrt3/2$ supaya bangun itu benar ada. 
+Regular hexagon tersusun dari enam segitiga sama sisi masing-masing sisi s=R. Luas $6(s^2\sqrt3/4)=3s^2\sqrt3/2$. Apotema a adalah tinggi segitiga kecil, sehingga $A=6(sa/2)=3sa$. Pada regular n-gon yang mempunyai pusat dengan tinggi ke setiap sisi a, dekomposisi serupa memberi $A=nsa/2=Pa/2$.
+
+Misal hexagon keliling36, s=6, luas $54\sqrt3$; bila a diberikan 5 dan sisi 4 (data mungkin tidak konsisten untuk hexagon reguler), secara formal 3sa=60 tetapi nilai a harus sesuai $a=s\sqrt3/2$ supaya bangun itu benar ada.
 
 Lembar rectangle W×L dengan empat persegi pojok dipotong sisi x, $0<x<\min(W,L)/2$. Di tiap pojok, dua sisi sepanjang x yang hilang digantikan dua sisi baru sepanjang x, sehingga keliling tetap $2(W+L)$. Area berkurang $4x^2$, jadi $WL-4x^2$. Hasilnya bukan poligon cembung lagi, tetapi tetap sederhana dalam interval tersebut. Bila x mencapai setengah sisi pendek, bagian penghubung bisa lenyap; formula perimeter perlu tinjau kasus degenerat.
 

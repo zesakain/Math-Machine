@@ -104,6 +104,7 @@ def main():
     distinct = {}
     total = 0
     count = 0
+    canonical = Counter()
     for chapter, html_path in pages():
         count += 1
         label = str(chapter.relative_to(ROOT))
@@ -111,6 +112,7 @@ def main():
         html = html_path.read_text(encoding="utf-8")
         try:
             expected = source_math(source)
+            canonical.update(expected)
             parser = ArticleParser()
             parser.feed(html)
             actual = Counter(parser.formulas)
@@ -125,6 +127,19 @@ def main():
                 distinct.setdefault((display, tex), label)
         except ValueError as exc:
             errors.append(f"{label}: {exc}")
+    try:
+        book = source_math((ROOT / "BOOK.md").read_text(encoding="utf-8"))
+        parser = ArticleParser()
+        book_html = (ROOT / "site" / "book" / "index.html").read_text(encoding="utf-8")
+        parser.feed(book_html)
+        if canonical != book:
+            errors.append(f"BOOK.md changed chapter formulas: missing {list((canonical-book).items())[:3]}; extra {list((book-canonical).items())[:3]}")
+        if book != Counter(parser.formulas) or parser.raw:
+            errors.append("Monolithic HTML changed or exposed canonical TeX formulas")
+        if re.search(r'\$<span class="arithmatex">|</span>\$', book_html):
+            errors.append("Monolithic HTML contains literal dollar next to math")
+    except ValueError as exc:
+        errors.append(f"BOOK.md: {exc}")
     if errors:
         print("\n".join(errors))
         raise SystemExit(f"Math markup failed in {len(errors)} checks")

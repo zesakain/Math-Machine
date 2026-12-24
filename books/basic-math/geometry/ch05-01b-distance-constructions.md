@@ -6,13 +6,17 @@
 
 Sinar $\overrightarrow{PQ}$ ditentukan oleh titik pangkal $P$ dan satu titik lain $Q\ne P$ yang menunjukkan arah. Jika $M\ne P$ berada pada sinar tersebut, maka $\overrightarrow{PM}=\overrightarrow{PQ}$. Alasan: keduanya berada pada garis yang sama dan di sisi $P$ yang sama, sehingga seluruh himpunan titiknya sama. Ini berbeda dari dua sinar dengan pangkal berlainan, yang tidak otomatis sama meskipun searah. Dalam istilah sumber, pangkal sinar juga disebut vertex.
 
-Kapan gabungan dua sinar dengan pangkal sama membentuk seluruh garis? Misalkan $M,P,Q$ tiga titik berbeda. Jika keduanya berada pada satu garis dan $P$ berada **di antara** $M,Q$, sinar $\overrightarrow{PM}$ dan $\overrightarrow{PQ}$ mengisi masing-masing sisi $P$, sehingga gabungannya satu garis dan irisannya hanya $P$. Jika $M,Q$ berada di sisi yang sama, kedua sinar berimpit; gabungannya hanya setengah garis. Jika tidak kollinear, terbentuk dua cabang dengan arah berbeda, bukan satu garis lurus.
+Kapan gabungan dua sinar dengan pangkal sama membentuk seluruh garis? Misalkan $M,P,Q$ tiga titik berbeda. Jika keduanya berada pada satu garis dan $P$ berada **di antara** $M,Q$, sinar $\overrightarrow{PM}$ dan $\overrightarrow{PQ}$ mengisi masing-masing sisi $P$, sehingga gabungannya satu garis dan irisannya hanya $P$.
+
+Jika $M,Q$ berada di sisi yang sama, kedua sinar berimpit; gabungannya hanya setengah garis. Jika tidak kollinear, terbentuk dua cabang dengan arah berbeda, bukan satu garis lurus.
 
 Contoh pada garis bilangan: $P=3,M=1,Q=8$. Sinar pertama memuat semua koordinat $\le3$, kedua semua $\ge3$. Sebaliknya $M=1,Q=-2$ dari $P=3$ menghasilkan sinar sama ke arah kiri. Pada $(0,0),(1,0),(0,1)$ dua sinar tegak lurus, gabungannya seperti huruf L.
 
 ## 2. Paralel untuk ruas dan sinar, bukan hanya garis
 
-*Garis penyangga* (supporting line) sebuah ruas nondegenerat atau sinar adalah garis utuh pada yang memuatnya. Dalam konvensi inklusif Lang–Murrow, dua ruas atau sinar disebut paralel ketika garis penyangganya paralel, termasuk jika kedua garis sama. Dengan demikian dua ruas yang terpisah pada satu garis tetap paralel menurut definisi itu. Dua sinar pada garis sama yang menghadap arah berlawanan juga paralel sebagai objek geometri, meskipun vektor arahnya berlawanan. Kata paralel di sini tidak menyatakan orientasi atau panjang sama.
+*Garis penyangga* (supporting line) sebuah ruas nondegenerat atau sinar adalah garis utuh pada yang memuatnya. Dalam konvensi inklusif Lang–Murrow, dua ruas atau sinar disebut paralel ketika garis penyangganya paralel, termasuk jika kedua garis sama.
+
+Dengan demikian dua ruas yang terpisah pada satu garis tetap paralel menurut definisi itu. Dua sinar pada garis sama yang menghadap arah berlawanan juga paralel sebagai objek geometri, meskipun vektor arahnya berlawanan. Kata paralel di sini tidak menyatakan orientasi atau panjang sama.
 
 Contoh: ruas dari $(0,0)$ ke $(2,0)$, dan ruas dari $(4,0)$ ke $(7,0)$ mempunyai garis penyangga $y=0$, sehingga paralel. Ruas dari $(0,1)$ ke $(2,2)$ dan ruas dari $(2,4)$ ke $(4,2)$ tidak bersentuhan sebagai ruas, tetapi garis penyangganya berpotongan, sehingga tidak paralel. Jangan memakai ketidakbersentuhan ruas saja sebagai uji paralel.
 
@@ -40,13 +44,17 @@ Contoh $D=12$ cm. Titik $Q$ dengan $d(P,Q)=7.25$ cm berada 4.75 cm dari $M$, kar
 
 **Praktik orisinal:** dasar 6 cm, radius 5 dan 7 cm memberi dua calon puncak di sisi berlawanan garis PQ. Pilih salah satu. Untuk segitiga sama sisi, dasar 4 cm, kedua radius 4 cm. Untuk sama kaki, dasar 6 cm, radius sama 5 cm. Untuk panjang 5,6,11 cm, kedua radius bersentuhan di titik pada garis (jumlah = dasar); tidak menghasilkan segitiga nondegenerat. Untuk panjang 4,5,12 cm, busur tidak bertemu.
 
-Kriteria dua lingkaran dengan pusat berbeda, radius positif $b,c$, dan jarak pusat $a$: jika berpotongan di dua titik, mesti berlaku $|b-c|<a<b+c$. Mengapa ketat? Bila $a=b+c$, SEG memaksa setiap titik bersama berada pada ruas pusat; keunikan titik pada ruas menunjukkan paling banyak satu. Bila $a=|b-c|$, gunakan SEG pada urutan lain, sehingga titik bersama pada garis pusat di luar ruas; dengan posisi dan panjang tetap, paling banyak satu. Jika $a>b+c$ atau $a<|b-c|$, ketaksamaan segitiga dan batas bawah menolak titik bersama. Untuk dua titik bersama nonkollinear, ketiga ketaksamaan ketat.
+Kriteria dua lingkaran dengan pusat berbeda, radius positif $b,c$, dan jarak pusat $a$: jika berpotongan di dua titik, mesti berlaku $|b-c|<a<b+c$. Mengapa ketat? Bila $a=b+c$, SEG memaksa setiap titik bersama berada pada ruas pusat; keunikan titik pada ruas menunjukkan paling banyak satu.
+
+Bila $a=|b-c|$, gunakan SEG pada urutan lain, sehingga titik bersama pada garis pusat di luar ruas; dengan posisi dan panjang tetap, paling banyak satu. Jika $a>b+c$ atau $a<|b-c|$, ketaksamaan segitiga dan batas bawah menolak titik bersama. Untuk dua titik bersama nonkollinear, ketiga ketaksamaan ketat.
 
 Pernyataan arah balik bahwa setiap tiga panjang positif yang memenuhi ketaksamaan ketat menghasilkan dua perpotongan memerlukan keberadaan yang lebih kuat dari sifat jarak dasar. Kita dapat memakai konstruksi sebagai intuisi, tetapi pembuktian analitik lengkap setelah rumus koordinat dan lingkaran. Jika pusat sama, $b=c$ memberi lingkaran identik dan $b\ne c$ memberi lingkaran tanpa titik bersama; kasus ini dikecualikan dari kriteria dua pusat berbeda.
 
 ## 5. Aplikasi batas jarak dan iff
 
-Dalam model jangkauan berbentuk cakram, dua penerima berjarak paling banyak 12 km dari pusat antena (model ideal, bukan klaim jangkauan perangkat). Maka lintasan lewat pusat paling panjang 24 km, dan jarak lurus $\le24$ km. Batas tercapai saat dua penerima di ujung diameter. Jika satu penerima berjarak 8 km dan yang lain 11 km, jarak lurus antara keduanya ada pada interval 3–19 km; arah tambahan diperlukan untuk nilai pasti. Jika data arah barat laut dan barat daya diketahui, ketaksamaan tetap berlaku; nilai eksak memerlukan makna arah dan sudut, bukan sekadar menambah jarak.
+Dalam model jangkauan berbentuk cakram, dua penerima berjarak paling banyak 12 km dari pusat antena (model ideal, bukan klaim jangkauan perangkat). Maka lintasan lewat pusat paling panjang 24 km, dan jarak lurus $\le24$ km.
+
+Batas tercapai saat dua penerima di ujung diameter. Jika satu penerima berjarak 8 km dan yang lain 11 km, jarak lurus antara keduanya ada pada interval 3–19 km; arah tambahan diperlukan untuk nilai pasti. Jika data arah barat laut dan barat daya diketahui, ketaksamaan tetap berlaku; nilai eksak memerlukan makna arah dan sudut, bukan sekadar menambah jarak.
 
 **Jika dan hanya jika** (iff, *if and only if*) menyatakan dua implikasi. *Konvers* dari Latin *convertere*, membalik, adalah menukar hipotesis dan kesimpulan. Kebenaran "jika A maka B" tidak memaksa konvers benar.
 
