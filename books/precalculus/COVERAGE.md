@@ -1,6 +1,6 @@
 # Audit cakupan Precalculus
 
-**Kurikulum versi PC-v1: 148 unit unik dalam 11 bab, termasuk 11 evaluasi integratif. 54/148 unit memiliki naskah dan bukti yang tercatat.**
+**Kurikulum versi PC-v1: 148 unit unik dalam 11 bab, termasuk 11 evaluasi integratif. 64/148 unit memiliki naskah dan bukti yang tercatat.**
 
 Angka ini adalah penyebut **unit pedagogis yang dirancang khusus untuk Precalculus**, bukan jumlah seksi dari seluruh buku sumber, jumlah halaman, atau bukti penguasaan pembaca. Satu unit merupakan satu kelompok konsep, metode, pembuktian atau keluarga latihan yang dinilai sebagai satu sasaran. Tidak menghitung ulang 255 entri Basic Math ataupun materi Calculus I/II.
 
@@ -13,7 +13,7 @@ Unit terbit memiliki rujukan halaman, judul bagian naskah dan audit nyata dalam 
 | PC01 — Fungsi sebagai objek matematika | 31 | 31 | 0 |
 | PC02 — Grafik, transformasi, simetri dan fungsi bagian | 13 | 13 | 0 |
 | PC03 — Garis, fungsi afin dan laju perubahan | 10 | 10 | 0 |
-| PC04 — Polinomial, kuadrat dan interpolasi | 10 | 0 | 10 |
+| PC04 — Polinomial, kuadrat dan interpolasi | 10 | 10 | 0 |
 | PC05 — Fungsi rasional dan perilaku dekat batas | 10 | 0 | 10 |
 | PC06 — Eksponensial, logaritma dan pertumbuhan | 9 | 0 | 9 |
 | PC07 — Trigonometri sebagai fungsi berkala | 9 | 0 | 9 |
@@ -21,7 +21,7 @@ Unit terbit memiliki rujukan halaman, judul bagian naskah dan audit nyata dalam 
 | PC09 — Konik, polar, parametrik dan geometri fungsi | 16 | 0 | 16 |
 | PC10 — Kompleks, barisan dan jumlah parsial | 17 | 0 | 17 |
 | PC11 — Gerbang menuju analisis dan kesiapan Calculus I | 14 | 0 | 14 |
-| **Total** | **148** | **54** | **94** |
+| **Total** | **148** | **64** | **84** |
 
 Kolom tingkat: **sintesis** menghubungkan keterampilan Basic Math, **pendalaman** menambah metode dan pembuktian, **asesmen** mengintegrasikan sasaran bab dengan soal baru dan pembahasan. Asesmen integratif tidak dihitung telah selesai hanya karena latihan bagian A/B tersedia.
 
@@ -100,16 +100,16 @@ Kolom tingkat: **sintesis** menghubungkan keterampilan Basic Math, **pendalaman*
 
 | ID | Sasaran | Tingkat | Sumber cetak | Status |
 |---|---|---|---|---|
-| PC04.01 | Polinomial sebagai fungsi, derajat, koefisien dan kasus nol | sintesis | R4 Ch3 hlm. 42–43; R1 §§13.2–13.3 hlm. 318–333 | Terbuka |
-| PC04.02 | Bentuk kuadrat, melengkapi kuadrat, vertex dan perubahan skala | pendalaman | R4 Ch4 problem 13 hlm. 71; R2 §§10.4–10.8 hlm. 742–787 | Terbuka |
-| PC04.03 | Diskriminan, arah parabola, akar dan tanda fungsi | pendalaman | R2 §§10.6,10.8 hlm. 755–763,774–787; R4 Ch4 hlm. 60–65 | Terbuka |
-| PC04.04 | Pembagian polinomial dan teorema sisa, dengan bukti | pendalaman | R4 Ch3 problem 7(a) hlm. 49–50; R2 §8.10 hlm. 618–628 | Terbuka |
-| PC04.05 | Teorema faktor, batas akar terhadap derajat dan bukti induksi | pendalaman | R4 Ch3 problem 7(b–d) hlm. 50; R1 §13.2 hlm. 318–329 | Terbuka |
-| PC04.06 | Multiplikitas akar, perubahan tanda dan sentuhan grafik | pendalaman | R1 §§13.2–13.3 hlm. 318–333; R4 Ch4 hlm. 60–65 | Terbuka |
-| PC04.07 | Perilaku ujung, dominasi suku tertinggi dan pembuktian batas | pendalaman | R4 Ch4 hlm. 60–65; R7 VI §§2–3 hlm. 289–310 | Terbuka |
-| PC04.08 | Interpolasi Lagrange: basis, keberadaan, derajat dan keunikan | pendalaman | R4 Ch3 problem 6 hlm. 49 | Terbuka |
-| PC04.09 | Beda berhingga, data yang cocok dan keterbatasan extrapolasi | pendalaman | R7 Appendix hlm. 525–526; R4 Ch3 problem 6–7 hlm. 49–50 | Terbuka |
-| PC04.10 | Evaluasi kuadrat, pembagian, akar dan interpolasi | asesmen | R4 Ch3 problem 6–7 hlm. 49–50; R2 §10.8 hlm. 774–787 | Terbuka |
+| PC04.01 | Polinomial sebagai fungsi, derajat, koefisien dan kasus nol | sintesis | R4 Ch3 hlm. 42–43; R1 §§13.2–13.3 hlm. 318–333 | Terbit: [PC4.1 A](ch04-01a-polynomial-quadratic.md) |
+| PC04.02 | Bentuk kuadrat, melengkapi kuadrat, vertex dan perubahan skala | pendalaman | R4 Ch4 problem 13 hlm. 71; R2 §§10.4–10.8 hlm. 742–787 | Terbit: [PC4.1 A](ch04-01a-polynomial-quadratic.md) |
+| PC04.03 | Diskriminan, arah parabola, akar dan tanda fungsi | pendalaman | R2 §§10.6,10.8 hlm. 755–763,774–787; R4 Ch4 hlm. 60–65 | Terbit: [PC4.1 A](ch04-01a-polynomial-quadratic.md) |
+| PC04.04 | Pembagian polinomial dan teorema sisa, dengan bukti | pendalaman | R4 Ch3 problem 7(a) hlm. 49–50; R2 §8.10 hlm. 618–628 | Terbit: [PC4.1 B](ch04-01b-polynomial-roots.md) |
+| PC04.05 | Teorema faktor, batas akar terhadap derajat dan bukti induksi | pendalaman | R4 Ch3 problem 7(b–d) hlm. 50; R1 §13.2 hlm. 318–329 | Terbit: [PC4.1 B](ch04-01b-polynomial-roots.md) |
+| PC04.06 | Multiplikitas akar, perubahan tanda dan sentuhan grafik | pendalaman | R1 §§13.2–13.3 hlm. 318–333; R4 Ch4 hlm. 60–65 | Terbit: [PC4.1 B](ch04-01b-polynomial-roots.md) |
+| PC04.07 | Perilaku ujung, dominasi suku tertinggi dan pembuktian batas | pendalaman | R4 Ch4 hlm. 60–65; R7 VI §§2–3 hlm. 289–310 | Terbit: [PC4.1 C](ch04-01c-growth-interpolation.md) |
+| PC04.08 | Interpolasi Lagrange: basis, keberadaan, derajat dan keunikan | pendalaman | R4 Ch3 problem 6 hlm. 49 | Terbit: [PC4.1 C](ch04-01c-growth-interpolation.md) |
+| PC04.09 | Beda berhingga, data yang cocok dan keterbatasan extrapolasi | pendalaman | R7 Appendix hlm. 525–526; R4 Ch3 problem 6–7 hlm. 49–50 | Terbit: [PC4.1 C](ch04-01c-growth-interpolation.md) |
+| PC04.10 | Evaluasi kuadrat, pembagian, akar dan interpolasi | asesmen | R4 Ch3 problem 6–7 hlm. 49–50; R2 §10.8 hlm. 774–787 | Terbit: [PC4.1 D](ch04-01d-mastery.md) |
 
 ### PC05 — Fungsi rasional dan perilaku dekat batas
 

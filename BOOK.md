@@ -71943,6 +71943,2743 @@ Setelah menguasai variasi garis, bagian berikutnya mempelajari polinomial, terut
 
 [Kembali ke peta Precalculus](books/precalculus/README.md).
 
+### Bab PC 4.1 A — Polinomial dan parabola: dari koefisien hingga tanda fungsi
+
+> **Pertanyaan utama:** bagaimana kita mengenali suatu fungsi sebagai polinomial, dan bagaimana koefisien fungsi kuadrat menentukan seluruh bentuk grafiknya tanpa kalkulus?
+
+Pada Basic Math kita sudah mempelajari operasi polinomial, pemfaktoran, persamaan kuadrat, dan grafik parabola. Pada Precalculus sekarang kita melihat kembali semua itu dari sudut pandang fungsi.
+
+Ada perbedaan penting. Menyelesaikan persamaan kuadrat berarti mencari masukan yang membuat suatu persamaan benar. Mempelajari fungsi kuadrat berarti memahami setiap pasangan masukan dan keluaran, termasuk tanda keluaran dan nilai paling tinggi atau rendah.
+
+Kita akan memulai dari definisi yang berlaku untuk semua polinomial. Setelah itu, kita fokus pada derajat dua. Teorema umum tentang akar, pembagian polinomial, dan perilaku ujung grafik akan memperoleh pembuktian tersendiri pada bagian berikutnya.
+
+#### 1. Polinomial sebagai fungsi dan keunikan koefisien
+
+##### 1.1 Definisi
+
+Sebuah **polinomial** real adalah fungsi $P:\mathbb R\to\mathbb R$ yang dapat ditulis sebagai
+
+```math
+P(x)=\sum_{j=0}^{n}a_jx^j
+```
+
+dengan $n$ bilangan bulat taknegatif dan semua $a_j$ bilangan real. Istilah *polynomial* dibentuk dari unsur Yunani *poly-* (banyak) dan bagian akhir *binomial*, yang berasal dari Latin akhir *binomius* (mempunyai dua nama) dan *nomen* (nama). Secara matematis, istilah ini menunjukkan jumlah berhingga suku berpangkat bulat taknegatif, bukan sembarang ekspresi dengan banyak suku.
+
+Notasi sigma berarti kita menjumlahkan satu suku untuk setiap indeks $j$ dari 0 sampai $n$. Secara diperluas:
+
+```math
+P(x)=a_0+a_1x+a_2x^2+\cdots+a_nx^n.
+```
+
+Suku dengan indeks nol didefinisikan sebagai konstanta $a_0$, termasuk ketika $x=0$. Kita tidak perlu menafsirkan suatu operasi numerik $0^0$ dalam definisi ini.
+
+**Koefisien** $a_j$ adalah bilangan tetap yang mengalikan pangkat bersangkutan. Nama *coefficient* berasal dari Latin *co-* (bersama) dan *efficere* (menghasilkan). Variabel $x$ adalah masukan yang dapat berubah. Jika kita mengganti $x$ dengan huruf $t$, kita belum tentu mengubah aturan fungsi: yang penting adalah hubungan masukan dan keluarannya.
+
+Contoh:
+
+```math
+P(x)=4x^5-3x^2+\sqrt{2}.
+```
+
+Koefisien dari pangkat nol sampai lima berturut-turut adalah $\sqrt2,0,-3,0,0,4$. Tidak ada suku $x^4$, tetapi koefisien pangkat empat tetap terdefinisi, yaitu nol.
+
+Koefisien tidak harus bulat atau rasional. Bilangan seperti $\sqrt2$ dan $\pi$ boleh dipakai selama tetap real dan tidak bergantung pada masukan.
+
+##### 1.2 Apa yang bukan polinomial?
+
+Ekspresi berikut bukan polinomial pada domain real penuh:
+
+- $1/x$: tidak terdefinisi di nol.
+- $\sqrt x$: hanya terdefinisi untuk $x\ge0$ dalam bilangan real.
+- $\lvert x\rvert$: terdefinisi di semua bilangan real, tetapi tidak berupa jumlah berhingga pangkat bulat taknegatif.
+- $2^x$: masukan berada di eksponen, bukan sebagai basis berpangkat tetap.
+
+Untuk pernyataan terakhir dan nilai mutlak, sekadar melihat formula belum menjadi bukti bahwa tidak ada representasi polinomial lain. Kita akan memberi bukti yang sesuai dengan definisi.
+
+Perhatikan pula ekspresi
+
+```math
+Q(x)=\frac{x^2-9}{x-3}.
+```
+
+Untuk $x\ne3$, nilainya sama dengan $x+3$. Tetapi $Q$ sebagai aturan dengan domain asal tidak terdefinisi di $3$. Jadi $Q$ tidak sama sebagai fungsi dengan polinomial $x\mapsto x+3$ pada seluruh $\mathbb R$.
+
+Jika kita mengisi nilai $Q(3)$ dengan 6, kita membuat perluasan fungsi yang merupakan polinomial. Mengisi lubang itu adalah keputusan definisi, bukan akibat pembagian dengan nol.
+
+##### 1.3 Derajat, koefisien utama, dan polinomial nol
+
+Derajat (*degree*, dari akar Latin *gradus*, langkah atau tingkat) suatu polinomial bukan nol ialah indeks terbesar yang koefisiennya tidak nol.
+
+Jika
+
+```math
+P(x)=a_nx^n+\cdots+a_0,
+\qquad a_n\ne0,
+```
+
+kita menulis $\deg P=n$. Koefisien $a_n$ disebut koefisien utama. Suku $a_0=P(0)$ disebut suku konstan.
+
+Contoh:
+
+| Polinomial | Derajat | Koefisien utama | Suku konstan |
+| --- | ---: | ---: | ---: |
+| $-7x^6+5x-1$ | 6 | $-7$ | $-1$ |
+| $3x^2+8$ | 2 | 3 | 8 |
+| $-4x$ | 1 | $-4$ | 0 |
+| $11$ | 0 | 11 | 11 |
+
+Polinomial nol adalah fungsi yang bernilai nol untuk **setiap** masukan. Kita menyatakannya dengan $P\equiv0$. Tanda ekuivalensi ini di sini bermakna identik, bukan hanya sama pada sebuah titik.
+
+Polinomial nol tidak memiliki koefisien bukan nol. Oleh sebab itu derajatnya tidak didefinisikan dalam bab ini. Ada buku yang menetapkan $\deg0=-\infty$ sebagai konvensi; kita tidak memerlukan konvensi tersebut sekarang.
+
+Jangan menyamakan polinomial nol dengan polinomial yang memiliki akar. Fungsi $x^2-16$ bernilai nol di $x=4$, tetapi nilainya di $x=0$ adalah $-16$.
+
+##### 1.4 Mengapa daftar koefisien harus unik?
+
+Apabila suatu fungsi memiliki dua ekspresi polinomial yang berbeda, apakah kita masih boleh menentukan derajatnya? Kita perlu memastikan bahwa koefisien bukan sekadar hasil dari cara kita menuliskan rumus.
+
+Kita buktikan dulu sebuah fakta sederhana tanpa memakai teorema jumlah akar atau limit.
+
+**Lema.** Jika
+
+```math
+Q(x)=b_mx^m+\cdots+b_0,\qquad b_m\ne0,
+```
+
+maka ada masukan real yang membuat $Q(x)\ne0$.
+
+Untuk $m=0$, jelas $Q(x)=b_0\ne0$ di setiap masukan. Untuk $m\ge1$, kita memilih masukan $t\ge1$. Tetapkan bilangan tetap
+
+```math
+S=\sum_{j=0}^{m-1}\lvert b_j\rvert.
+```
+
+Karena $t^j\le t^{m-1}$ untuk setiap $j<m$, ketaksamaan segitiga memberikan
+
+```math
+\left\lvert\sum_{j=0}^{m-1}b_jt^j\right\rvert
+\le S t^{m-1}.
+```
+
+Pilih, misalnya, $t=2+S/\lvert b_m\rvert$. Maka
+
+```math
+\lvert b_m\rvert t^m>S t^{m-1}.
+```
+
+Besar suku terakhir lebih tinggi daripada jumlah besar seluruh suku di bawahnya. Suku terakhir tidak mungkin dibatalkan oleh sisanya. Jadi $Q(t)\ne0$.
+
+Sekarang anggap dua representasi $P$ sama sebagai fungsi pada seluruh $\mathbb R$. Tambahkan koefisien nol pada representasi yang lebih pendek sehingga kedua daftar mempunyai panjang yang sama. Selisih kedua ekspresi bernilai nol untuk setiap masukan.
+
+Jika ada satu saja koefisien yang berbeda, pilih indeks terbesar $m$ yang berbeda. Selisih akan menjadi bentuk $Q$ yang baru saja kita bahas. Menurut lema, ada masukan dengan selisih bukan nol. Ini kontradiksi.
+
+Maka semua koefisien bersesuaian harus sama. Bukti selesai.
+
+**Dasar epistemologis.** Kita tidak memperoleh keunikan dengan menguji seratus titik. Bukti konstruktif tadi menjamin ada suatu titik yang membedakan dua daftar koefisien yang tidak sama. Teorema ini berlaku untuk seluruh bilangan real. Persamaan nilai hanya pada himpunan masukan kecil tidak cukup.
+
+Sebagai contoh, $x^2$ dan $x$ mempunyai keluaran sama di 0 dan 1 tetapi berbeda di 2.
+
+##### 1.5 Bukti untuk dua noncontoh
+
+Untuk $P(x)=\lvert x\rvert$ andaikan $P$ adalah polinomial. Maka $P(x)-x$ bernilai nol untuk setiap $x>0$. Apabila selisih memiliki koefisien bukan nol, pembuktian lema tadi memilih suatu $t>0$ dengan selisih bukan nol.
+
+Jadi $P(x)-x\equiv0$. Ini memaksa $P(-1)=-1$, berlawanan dengan $\lvert-1\rvert=1$. Nilai mutlak bukan polinomial.
+
+Untuk $2^x$, cukup menggunakan masukan bulat negatif. Andaikan bentuk ini polinomial bukan nol. Jika derajat $m\ge1$, untuk $t>1$ kita dapat menaksir suku-suku $P(-t)$ seperti lema dan memperoleh
+
+```math
+\lvert P(-t)\rvert\ge t^{m-1}(\lvert a_m\rvert t-S).
+```
+
+Untuk bilangan bulat positif $t$ yang cukup besar, ruas kanan lebih besar daripada 1. Tetapi $2^{-t}<1$, sebuah kontradiksi. Derajat nol juga tidak mungkin karena $2^0\ne2^1$. Jadi $2^x$ bukan polinomial.
+
+#### 2. Operasi polinomial dan hukum derajat
+
+##### 2.1 Penjumlahan, pengurangan, dan perkalian skalar
+
+Sifat bahwa operasi menghasilkan objek dalam kelas yang sama disebut **ketertutupan** (*closure*, dari Latin *claudere*, menutup). Jumlah dan selisih dua polinomial kembali polinomial karena kita hanya menjumlahkan atau mengurangkan koefisien pada pangkat yang sama.
+
+Jika $P$ dan $Q$ tidak nol dan jumlahnya tidak nol, maka
+
+```math
+\deg(P+Q)\le\max(\deg P,\deg Q).
+```
+
+Jika derajat keduanya berbeda, tanda sama dengan pasti berlaku. Alasannya, hanya satu polinomial memiliki suku dengan pangkat tertinggi.
+
+Jika derajatnya sama, kita harus memeriksa koefisien utama. Contoh:
+
+```math
+\begin{aligned}
+P(x)&=6x^4+x^2-4,\\
+Q(x)&=-6x^4+3x+2.
+\end{aligned}
+```
+
+Jumlah keduanya adalah
+
+```math
+(P+Q)(x)=x^2+3x-2.
+```
+
+Derajat turun dari 4 menjadi 2 karena koefisien pangkat empat saling meniadakan. Jika $Q=-P$, jumlah menjadi polinomial nol.
+
+Perkalian dengan skalar $c\ne0$ mempertahankan derajat. Perkalian dengan skalar nol menghasilkan polinomial nol.
+
+##### 2.2 Derajat produk sebagai teorema
+
+Perkalian polinomial dilakukan dengan sifat distributif yang telah dikuasai pada Basic Math. Untuk memahami derajat produk, kita tidak perlu mengembangkan setiap suku.
+
+Misalkan $P$ berderajat $m$ dan $Q$ berderajat $n$, dengan koefisien utama masing-masing $a_m$ dan $b_n$. Hasil kali suku utama keduanya ialah
+
+```math
+a_m b_n x^{m+n}.
+```
+
+Semua hasil kali lain memiliki pangkat lebih kecil daripada $m+n$. Sebagai contoh, pangkat $i+j$ dengan $i<m$ dan $j\le n$ paling tinggi $m+n-1$.
+
+Karena $a_m$ dan $b_n$ real bukan nol, produk $a_mb_n$ juga bukan nol. Jadi tidak ada pembatalan suku utama.
+
+```math
+\deg(PQ)=\deg P+\deg Q.
+```
+
+Contoh: carilah derajat $(2x^3-7)(-5x^4+x)$.
+
+Kedua derajat adalah 3 dan 4, sehingga derajat produk 7. Koefisien utama $2(-5)=-10$. Kita tidak perlu menurunkan seluruh ekspresi untuk memperoleh dua fakta ini.
+
+##### 2.3 Komposisi sebagai pengayaan
+
+Misalkan $P$ dan $Q$ polinomial tak konstan dengan derajat $m,n\ge1$. Komposisi juga polinomial:
+
+```math
+(P\circ Q)(x)=\sum_{j=0}^{m}a_j(Q(x))^j.
+```
+
+Dengan hukum produk, pangkat $j$ dari $Q$ memiliki derajat $jn$. Hanya suku dengan $j=m$ berderajat $mn$, dan koefisiennya bukan nol.
+
+```math
+\deg(P\circ Q)=mn.
+```
+
+Contoh:
+
+```math
+P(u)=3u^2-5,\qquad Q(x)=-2x^3+1.
+```
+
+Komposisinya memiliki derajat $2(3)=6$ dan koefisien utama $3(-2)^2=12$.
+
+Syarat tak konstan membantu menghindari kasus khusus. Jika $Q$ konstan, $P(Q(x))$ menjadi konstan dan mungkin menjadi nol. Jika $P$ konstan, hasil komposisinya konstan pula.
+
+Pembagian tidak selalu menghasilkan polinomial. Pembagian polinomial, sisa, faktor umum, dan analisis akar berderajat tinggi akan dibuktikan pada PC 4.1 B dan kelanjutannya.
+
+#### 3. Bentuk kuadrat dan koordinat puncak parabola
+
+##### 3.1 Tiga bentuk yang menjawab pertanyaan berbeda
+
+Sebuah fungsi kuadrat mempunyai bentuk umum
+
+```math
+f(x)=ax^2+bx+c,\qquad a\ne0.
+```
+
+Istilah *quadratic* berasal dari Latin *quadratus*, berbentuk persegi atau dikuadratkan. Suku pangkat dua harus memiliki koefisien bukan nol. Jika $a=0$ kita mendapatkan fungsi linear atau konstan, bukan parabola nondegenerat.
+
+Parabola adalah grafik fungsi kuadrat pada seluruh $\mathbb R$. Nama *parabola* berasal dari Yunani *parabolē*, perbandingan atau peletakan di samping; dalam sejarah geometri istilah ini juga dipakai untuk irisan kerucut. Definisi fokus dan direktriks telah diaudit dalam Basic Math dan akan dihubungkan kembali dengan persamaan koordinat pada pembahasan konik.
+
+Tiga bentuk aljabar berikut bermanfaat:
+
+- Bentuk umum: memperlihatkan koefisien dan titik potong sumbu $y$.
+- Bentuk puncak: memperlihatkan posisi puncak, arah buka, dan skala.
+- Bentuk faktor real, jika tersedia: memperlihatkan akar dan memudahkan analisis tanda.
+
+Masing-masing adalah representasi dari fungsi yang sama, bukan tiga grafik berbeda.
+
+##### 3.2 Melengkapi kuadrat secara bertahap
+
+Kita ingin mencari real $h,k$ sehingga
+
+```math
+ax^2+bx+c=a(x-h)^2+k.
+```
+
+Cara pertama: kembangkan ruas kanan.
+
+```math
+a(x-h)^2+k=ax^2-2ahx+ah^2+k.
+```
+
+Dengan keunikan koefisien, kita tahu
+
+```math
+b=-2ah,\qquad c=ah^2+k.
+```
+
+Selesaikan persamaan yang pertama untuk $h$.
+
+```math
+h=-\frac{b}{2a}.
+```
+
+Masukkan $h$ ke persamaan yang kedua.
+
+```math
+k=c-\frac{b^2}{4a}.
+```
+
+Sekarang kita turunkan bentuk yang sama memakai teknik melengkapi kuadrat. Keluarkan koefisien $a$ dari suku yang memuat $x$.
+
+```math
+ax^2+bx+c
+=a\left(x^2+\frac ba x\right)+c.
+```
+
+Ingat identitas $(x+d)^2=x^2+2dx+d^2$. Untuk membuat koefisien $x$ menjadi $b/a$, pilih $d=b/(2a)$.
+
+Tambah dan kurangi $d^2$ di tempat yang sama agar nilai tidak berubah.
+
+```math
+a\left[x^2+\frac ba x+
+\left(\frac{b}{2a}\right)^2-
+\left(\frac{b}{2a}\right)^2\right]+c.
+```
+
+Tiga suku pertama membentuk kuadrat sempurna.
+
+```math
+f(x)=a\left(x+\frac{b}{2a}\right)^2+
+ c-\frac{b^2}{4a}.
+```
+
+Dengan demikian bentuk puncaknya adalah $a(x-h)^2+k$.
+
+**Contoh 1.** Ubah $3x^2-12x+7$.
+
+```math
+\begin{aligned}
+f(x)&=3(x^2-4x)+7\\
+&=3\left[(x-2)^2-4\right]+7\\
+&=3(x-2)^2-5.
+\end{aligned}
+```
+
+Kita melihat $h=2$ dan $k=-5$.
+
+**Contoh 2.** Tanda negatif pada $a$ tidak mengubah tekniknya. Ambil $g(x)=-2x^2-8x+1$.
+
+```math
+\begin{aligned}
+g(x)&=-2(x^2+4x)+1\\
+&=-2\left[(x+2)^2-4\right]+1\\
+&=-2(x+2)^2+9.
+\end{aligned}
+```
+
+Puncaknya berada di $(-2,9)$, bukan $(2,9)$.
+
+##### 3.3 Puncak dan ekstremum global tanpa turunan
+
+Kata *vertex* dari Latin *vertex*, puncak atau titik putar. Dalam konteks parabola vertikal, puncak adalah titik $(h,k)$ tempat fungsi mencapai nilai minimum atau maksimum global.
+
+Buktinya hanya menggunakan fakta bahwa kuadrat real selalu taknegatif. Untuk semua $x$,
+
+```math
+(x-h)^2\ge0,
+```
+
+dengan kesamaan tepat ketika $x=h$.
+
+Jika $a>0$, maka $f(x)\ge k$ dan $f(h)=k$. Jadi $k$ adalah nilai minimum global dan dicapai tepat di $h$.
+
+Jika $a<0$, maka $f(x)\le k$ dan $f(h)=k$. Jadi $k$ adalah nilai maksimum global, sekali lagi dicapai tepat di $h$.
+
+Istilah *ekstremum* dari Latin *extremus* (paling ujung). Kata global menunjukkan bahwa pembandingan dilakukan dengan **seluruh domain**, bukan hanya dengan masukan yang dekat.
+
+Bentuk puncak tidak hanya menghasilkan ketaksamaan. Ia juga membuktikan jangkauan fungsi (range) secara tepat. Jika $a>0$ dan $y\ge k$, pilih
+
+```math
+x=h+\sqrt{\frac{y-k}{a}}.
+```
+
+Maka $f(x)=y$. Untuk $a<0$ dan $y\le k$, pilihan yang sama sah karena hasil bagi taknegatif. Jadi setiap nilai yang memenuhi batas tersebut sungguh dicapai.
+
+```math
+\operatorname{range}(f)=
+\begin{cases}
+[k,\infty),&a>0,\\
+(-\infty,k],&a<0.
+\end{cases}
+```
+
+Kita belum membatasi domain. Jika fungsi dipakai sebagai model panjang, waktu atau bilangan cacah, ekstremum dan jangkauan mungkin berubah.
+
+##### 3.4 Sumbu simetri dan perubahan monoton
+
+Untuk sembarang $u$ real,
+
+```math
+f(h+u)=au^2+k=f(h-u).
+```
+
+Maka pasangan titik pada jarak horizontal yang sama dari garis $x=h$ mempunyai tinggi yang sama. Garis ini adalah sumbu simetri.
+
+Kita dapat membuktikan arah perubahan tanpa turunan. Jika $x_1<x_2\le h$, maka $h-x_1>h-x_2\ge0$. Setelah dikuadratkan, urutan tetap sama.
+
+Jika $a>0$, kita memperoleh $f(x_1)>f(x_2)$. Artinya fungsi menurun ketat pada $(-\infty,h]$.
+
+Untuk $h\le x_1<x_2$, jarak ke $h$ justru meningkat. Jika $a>0$, fungsi naik ketat pada $[h,\infty)$. Jika $a<0$, kedua arah perubahan terbalik karena perkalian dengan bilangan negatif membalik urutan.
+
+Inilah alasan aljabar yang mendukung sketsa parabola, bukan hanya hasil melihat gambar.
+
+##### 3.5 Skala, pantulan, dan translasi grafik
+
+Ambil grafik dasar $g(u)=u^2$. Untuk setiap titik $(u,u^2)$, bentuk puncak memberikan transformasi berikut:
+
+```math
+(u,u^2)\longmapsto(h+u,\;k+au^2).
+```
+
+Operasinya dapat diuraikan secara eksplisit:
+
+1. Kalikan koordinat vertikal dengan $a$.
+2. Geser koordinat horizontal sebesar $h$.
+3. Geser koordinat vertikal sebesar $k$.
+
+Jika $a<0$, langkah pertama mencakup pantulan terhadap sumbu horizontal. Jika $\lvert a\rvert>1$, jarak vertikal dari grafik dasar menuju sumbu horizontal diperbesar. Jika $0<\lvert a\rvert<1$, jarak itu diperkecil.
+
+Perhatikan bahwa kata "lebih sempit" selalu mengandaikan skala koordinat yang sama. Secara matematis, pada jarak horizontal $d$ dari puncak, besar perubahan tinggi adalah $\lvert a\rvert d^2$. Pada perubahan tinggi tetap $v>0$, jarak horizontal dari puncak ialah
+
+```math
+d=\sqrt{\frac{v}{\lvert a\rvert}}.
+```
+
+Jadi grafik dengan $\lvert a\rvert$ lebih besar memiliki lebar lebih kecil pada perubahan tinggi yang sama. Ini membuktikan makna geometris skala, bukan kesan visual akibat zoom.
+
+Contoh: sketsa $q(x)=-\tfrac12(x-3)^2+2$.
+
+| $x$ | $q(x)$ |
+| ---: | ---: |
+| 1 | 0 |
+| 2 | $3/2$ |
+| 3 | 2 |
+| 4 | $3/2$ |
+| 5 | 0 |
+
+Tandai kelima titik pada bidang koordinat. Puncaknya $(3,2)$, garis simetrinya $x=3$, arah bukanya ke bawah. Dibandingkan grafik $-x^2$, grafik ini lebih lebar pada skala yang sama.
+
+Perhatikan bahwa tiga titik saja dapat menentukan koefisien sebuah fungsi kuadrat apabila absisnya berbeda. Namun tiga titik tidak menentukan fungsi umum. Gambar sketsa kita sah karena bentuk aljabar telah ditentukan sebelumnya.
+
+##### 3.6 Memulihkan persamaan dari informasi grafik
+
+Jika puncak diketahui bersama satu titik lain yang absisnya tidak sama dengan absis puncak, kita dapat menghitung $a$.
+
+Misalkan puncak $(-1,4)$ dan grafik memuat $(2,-5)$. Mulailah dengan
+
+```math
+f(x)=a(x+1)^2+4.
+```
+
+Pada $x=2$:
+
+```math
+-5=9a+4.
+```
+
+Jadi $a=-1$. Fungsi tersebut adalah
+
+```math
+f(x)=-(x+1)^2+4.
+```
+
+Jika titik kedua memiliki absis sama dengan puncak, tidak ada informasi baru mengenai $a$. Jika titik itu bahkan memiliki ordinat berbeda, kedua data bertentangan karena satu masukan tidak dapat mempunyai dua keluaran.
+
+#### 4. Diskriminan, akar real dan tanda parabola
+
+##### 4.1 Diskriminan muncul dari bentuk puncak
+
+Diskriminan (*discriminant*, dari Latin *discriminare*, membedakan) adalah besaran
+
+```math
+\Delta=b^2-4ac.
+```
+
+Nama ini mencerminkan kegunaannya: membedakan jumlah akar real. Kita tidak perlu menerima rumus tersebut begitu saja. Lihat bentuk puncak yang telah diperoleh.
+
+```math
+k=c-\frac{b^2}{4a}=-\frac{\Delta}{4a}.
+```
+
+Maka
+
+```math
+f(x)=a\left(x+\frac{b}{2a}\right)^2-\frac{\Delta}{4a}.
+```
+
+Akar real adalah masukan yang menghasilkan nol; kata akar berkaitan dengan Latin *radix*, akar. Grafik berpotongan dengan atau menyentuh sumbu $x$ pada akar-akar tersebut.
+
+Untuk mencari akar, kita setarakan fungsi dengan nol. Karena $a\ne0$,
+
+```math
+\left(x+\frac b{2a}\right)^2=\frac{\Delta}{4a^2}.
+```
+
+Penyebut $4a^2$ selalu positif. Oleh karena itu tanda ruas kanan ditentukan tepat oleh tanda $\Delta$.
+
+- Jika $\Delta<0$, tidak ada masukan real yang memiliki kuadrat negatif.
+- Jika $\Delta=0$, satu-satunya solusi ialah $x=-b/(2a)$.
+- Jika $\Delta>0$, ada dua solusi real berbeda.
+
+Persamaan terakhir memberikan rumus kuadrat:
+
+```math
+x=\frac{-b\pm\sqrt{\Delta}}{2a}
+\quad\text{jika }\Delta\ge0.
+```
+
+Tanda $\pm$ menunjukkan dua kemungkinan tanda, bukan satu tanda baru. Jika $a<0$, solusi dengan tanda plus pada pembilang mungkin merupakan akar yang lebih kecil. Untuk analisis urutan, hitung atau bandingkan kedua nilai, jangan asumsikan urutan.
+
+##### 4.2 Memilih teknik memecahkan persamaan
+
+Untuk menyelesaikan $2(x-4)^2=18$, ekstraksi akar langsung memberikan $x=4\pm3$. Untuk persamaan $x^2-8x+15=0$, pemfaktoran cepat memberi $(x-3)(x-5)=0$.
+
+Hukum hasil kali nol menyatakan bahwa produk dua bilangan real sama dengan nol jika dan hanya jika paling sedikit satu faktornya nol. Sifat ini mengizinkan kita berpindah dari persamaan produk menuju persamaan setiap faktor.
+
+Tetapi pemfaktoran tidak selalu mudah. Untuk $2x^2+x-4=0$, rumus kuadrat memberikan
+
+```math
+x=\frac{-1\pm\sqrt{33}}4.
+```
+
+Ini adalah jawaban eksak. Tidak perlu menebak faktor dengan koefisien bulat yang mungkin tidak ada.
+
+Sebagai pembuktian hubungan bentuk faktor dengan akar kuadrat, misalkan $\Delta\ge0$ dan kedua nilai rumus adalah $r_1,r_2$ (mungkin sama). Dengan menghitung jumlah dan produknya,
+
+```math
+r_1+r_2=-\frac ba,\qquad r_1r_2=\frac ca.
+```
+
+Kembangkan produk berikut.
+
+```math
+a(x-r_1)(x-r_2)=ax^2+bx+c.
+```
+
+Identitas ini telah dibuktikan khusus untuk kuadrat dari rumus akar dan ekspansi. Kita tidak memakai teorema faktor umum, yang baru akan dipelajari sesudah bab ini.
+
+##### 4.3 Tanda fungsi jika ada dua akar
+
+Misalkan $\Delta>0$ dan kita urutkan kedua akar sebagai $r<s$. Maka
+
+```math
+f(x)=a(x-r)(x-s).
+```
+
+Untuk menentukan tanda, pisahkan garis real menjadi interval berdasarkan kedua akar tersebut.
+
+| Wilayah | Tanda $x-r$ | Tanda $x-s$ | Tanda produk |
+| --- | --- | --- | --- |
+| $x<r$ | negatif | negatif | positif |
+| $r<x<s$ | positif | negatif | negatif |
+| $x>s$ | positif | positif | positif |
+
+Pada $x=r$ atau $x=s$, produk nol. Jika $a>0$, tanda $f$ sama dengan kolom terakhir. Jika $a<0$, semua tanda bukan nol terbalik.
+
+Jadi untuk $a>0$, fungsi positif di luar kedua akar dan negatif di antaranya. Untuk $a<0$, fungsi negatif di luar dan positif di antaranya.
+
+Contoh:
+
+```math
+f(x)=-(x+4)(x-2).
+```
+
+Akar adalah $-4,2$. Pertidaksamaan $f(x)\ge0$ mempunyai solusi $[-4,2]$, karena tanda di tengah positif dan kedua batas menghasilkan nol.
+
+Jika pertidaksamaan ketat $f(x)>0$, jawaban menjadi $(-4,2)$. Titik ujung tidak masuk karena menghasilkan nol.
+
+##### 4.4 Tanda jika akar tunggal atau tidak ada akar
+
+Jika $\Delta=0$, bentuk puncak menjadi
+
+```math
+f(x)=a(x-h)^2.
+```
+
+Untuk semua $x\ne h$, tanda $f$ sama dengan tanda $a$. Pada $x=h$, fungsi nol. Grafik menyentuh sumbu horizontal pada puncak dan tidak berganti sisi.
+
+Jika $\Delta<0$,
+
+```math
+f(x)=a\left[(x-h)^2-\frac{\Delta}{4a^2}\right].
+```
+
+Bilangan $-\Delta/(4a^2)$ positif. Seluruh isi kurung positif, sehingga tanda fungsi sama dengan tanda $a$ pada setiap masukan real.
+
+Contoh:
+
+```math
+g(x)=-3x^2+6x-7=-3(x-1)^2-4.
+```
+
+Fungsi ini negatif untuk setiap masukan. Kita tidak perlu memplot ribuan titik untuk menemukan fakta tersebut.
+
+Ringkasan yang perlu dipahami, bukan dihafalkan tanpa alasan:
+
+| Kondisi | Akar real | $a>0$ | $a<0$ |
+| --- | --- | --- | --- |
+| $\Delta>0$ | dua berbeda | positif di luar, negatif di tengah | negatif di luar, positif di tengah |
+| $\Delta=0$ | satu | positif kecuali akar | negatif kecuali akar |
+| $\Delta<0$ | tidak ada | positif di semua real | negatif di semua real |
+
+Tanda nol pada akar berlaku pada dua baris pertama.
+
+##### 4.5 Membuat sketsa yang dapat dijelaskan
+
+Misalkan
+
+```math
+f(x)=2x^2-3x-2.
+```
+
+Pertama, titik potong sumbu $y$ adalah $(0,-2)$. Kedua, diskriminannya
+
+```math
+\Delta=(-3)^2-4(2)(-2)=25.
+```
+
+Akar realnya $-1/2$ dan $2$.
+
+Ketiga, koordinat puncak:
+
+```math
+h=\frac34,\qquad
+k=-\frac{25}{8}.
+```
+
+Grafik membuka ke atas karena $a=2>0$. Tandai kedua akar, puncak, dan titik potong sumbu $y$.
+
+Titik simetris dari $(0,-2)$ terhadap $x=3/4$ adalah $(3/2,-2)$. Kini kita mempunyai lima titik yang memiliki alasan aljabar jelas.
+
+Terakhir, fungsi negatif pada $(-1/2,2)$, nol tepat pada batas interval tersebut, positif di luar. Sketsa tidak boleh melanggar informasi ini.
+
+Grafik sebenarnya adalah himpunan titik yang ideal, tanpa ketebalan garis. Sketsa pensil atau layar hanya representasi. Kita dapat membuktikan fakta simetri, tanda dan monotonisitas sekarang; teori kontinuitas dan kemiringan grafik yang lebih umum akan dipelajari dalam Calculus I.
+
+#### 5. Memakai parabola dalam model dengan domain nyata
+
+##### 5.1 Optimasi sederhana tanpa kalkulus
+
+Kata optimasi berasal dari Latin *optimus*, terbaik. Dalam matematika, kita harus menjelaskan apa yang dianggap terbaik: fungsi tujuan, domain sah, dan apakah yang dicari nilai terbesar atau terkecil.
+
+Suatu bengkel memiliki pagar 28 meter untuk membuat persegi panjang, dan seluruh keliling harus dipagari. Sebut panjang salah satu sisi $x$ meter. Sisi lain adalah $14-x$ meter. Luas model:
+
+```math
+A(x)=x(14-x)=49-(x-7)^2.
+```
+
+Domain fisiknya $0<x<14$, sebab kedua sisi harus positif. Nilai maksimum 49 dicapai di $x=7$, yang berada dalam domain. Dengan demikian persegi berukuran $7$ meter kali $7$ meter memberikan luas maksimum 49 meter persegi dalam model ini.
+
+Jika ada batas tambahan $2\le x\le5$, solusi berubah. Pada interval ini jarak dari $x=7$ semakin kecil ketika $x$ meningkat. Maka luas maksimum tercapai di $x=5$, yaitu 45, bukan 49.
+
+Jika domain merupakan interval tertutup, kita memeriksa puncak bila terdapat dalam interval dan titik ujung. Jika puncak di luar interval, monotonisitas yang telah dibuktikan menentukan titik ujung yang tepat. Pada interval terbuka, batas tertentu mungkin tidak dicapai.
+
+##### 5.2 Model waktu dan penyaringan akar
+
+Tinggi ideal suatu bola selama lintasan vertikal dimodelkan dalam meter oleh
+
+```math
+H(t)=-5t^2+15t+20,
+```
+
+dengan $t$ dalam detik sejak dilepaskan. Anggap gerak model berakhir ketika bola menyentuh tanah.
+
+Awalnya $H(0)=20$. Bentuk puncaknya:
+
+```math
+H(t)=-5\left(t-\frac32\right)^2+\frac{125}{4}.
+```
+
+Tinggi terbesar model adalah $125/4=31{,}25$ meter pada $t=3/2$ detik.
+
+Untuk waktu saat tinggi nol:
+
+```math
+-5(t-4)(t+1)=0.
+```
+
+Akar matematis ialah $t=4$ dan $t=-1$. Waktu negatif tidak sesuai dengan arti variabel "sejak dilepaskan". Maka domain perjalanan yang dimaksud $[0,4]$ dan waktu menyentuh tanah 4 detik.
+
+Pemodelan berbeda dari teorema murni. Nilai percepatan dan hambatan udara dalam peristiwa sungguhan memerlukan pengukuran atau asumsi fisik. Kita hanya menetapkan solusi pasti untuk fungsi model yang diberikan.
+
+##### 5.3 Ketika variabel harus bulat
+
+Jumlah unit barang yang dibuat setiap hari dinyatakan dengan $n\in\{0,1,\ldots,20\}$. Sebuah model laba (ribu rupiah) adalah
+
+```math
+L(n)=-4n^2+44n+6.
+```
+
+Bentuk puncaknya
+
+```math
+L(n)=127-4\left(n-\frac{11}{2}\right)^2.
+```
+
+Sebagai fungsi real tanpa batas diskret, maksimum adalah 127 untuk $n=11/2$. Namun $11/2$ bukan jumlah unit yang sah.
+
+Bilangan bulat terdekat dengan $11/2$ adalah 5 dan 6. Keduanya memberi laba sama, 126 ribu rupiah. Semua bilangan bulat lainnya lebih jauh sehingga memberikan laba lebih kecil.
+
+Jangan membulatkan puncak sembarangan. Periksa domain serta kandidat integer terdekat. Jika salah satu kandidat dilarang, pilih dari yang memang sah.
+
+##### 5.4 Menilai kemungkinan target
+
+Sebuah kurva model produksi dinyatakan dengan
+
+```math
+N(p)=-(p-8)^2+64,\qquad 0\le p\le16.
+```
+
+Untuk target $N=55$, kita memperoleh
+
+```math
+(p-8)^2=9.
+```
+
+Maka $p=5$ atau $p=11$. Keduanya berada dalam domain dan memenuhi model.
+
+Untuk target $N=65$, tidak ada solusi real karena maksimum fungsi 64. Solusi tidak boleh diciptakan dengan pembulatan atau mengganti tanda pada akar kuadrat.
+
+Jika model juga mengharuskan produksi bulat dan parameter $p$ terbatas pada bilangan bulat, target tertentu yang terletak dalam range fungsi real tetap mungkin tidak dapat dicapai. Misalnya $N=62$ menuntut $(p-8)^2=2$, bukan kuadrat bilangan bulat.
+
+#### 6. Ringkasan pengetahuan dan batas klaim
+
+Apa yang telah dibuktikan?
+
+- Representasi koefisien polinomial real pada domain penuh unik.
+- Hukum derajat produk berlaku untuk polinomial yang tidak nol.
+- Bentuk puncak setiap kuadrat dengan $a\ne0$ ditentukan secara unik.
+- Tanda diskriminan menentukan jumlah akar real kuadrat.
+- Tanda fungsi kuadrat pada setiap interval dapat diketahui tanpa plot dan tanpa kalkulus.
+
+Apa yang belum kita buktikan?
+
+- Teorema jumlah akar untuk polinomial umum.
+- Algoritma pembagian polinomial dan keseluruhan teorema faktor.
+- Keteraturan, perilaku ujung, dan jumlah titik balik untuk derajat umum.
+- Rumus umum akar untuk kubik, kuartik, atau derajat lebih tinggi.
+- Hubungan sifat visual "halus" dengan kontinuitas dan turunan.
+
+Pemisahan ini penting. Kita dapat memakai fakta khusus kuadrat karena telah membuktikannya. Kita tidak melakukan generalisasi hanya karena beberapa gambar kubik dan kuartik tampak serupa.
+
+**Kredit sumber.** R1 Serge Lang, *Basic Mathematics* (1971), §§13.2–13.3 hlm. 318–333: definisi polinomial, koefisien, kasus nol, hukum derajat dan tanda grafik.
+
+R4 Michael Spivak, *Calculus*, edisi 4 (2008), Bab 3 hlm. 42–43 dan Bab 4 hlm. 60–65, Problem 13 hlm. 71 dan Problem 15 hlm. 72: polinomial sebagai fungsi, hubungan bentuk kuadrat dengan grafik dan batas pembenaran sketsa.
+
+R2 Wade Ellis dan Denny Burzynski, *Elementary Algebra*, koleksi col10614 (PDF pengguna), §§10.2–10.8 hlm. 730–787: sifat hasil kali nol, pemfaktoran, ekstraksi akar, melengkapi kuadrat, rumus kuadrat, pemodelan, dan transformasi grafik. Materi aljabar dan jenis latihan R2 juga telah diaudit dalam Basic Math; bagian ini mengintegrasikannya dengan analisis fungsi. Pembahasan umum faktor, pembagian, fungsi rasional, periodisitas, dan limit tidak diklaim selesai pada bab ini.
+
+Asal istilah dapat ditelusuri melalui entri [polynomial](https://www.etymonline.com/word/polynomial), [coefficient](https://www.etymonline.com/word/coefficient), [degree](https://www.etymonline.com/word/degree), [closure](https://www.etymonline.com/word/closure), [quadratic](https://www.etymonline.com/word/quadratic), [parabola](https://www.etymonline.com/word/parabola), [vertex](https://www.etymonline.com/word/vertex), [extreme](https://www.etymonline.com/word/extreme), [discriminate](https://www.etymonline.com/word/discriminate), [radix](https://www.etymonline.com/word/radix) dan [optimum](https://www.etymonline.com/word/optimum). Etimologi membantu mengenali istilah, tetapi tidak menggantikan definisi atau bukti.
+
+#### 7. Latihan bertingkat
+
+Tutup bagian solusi sebelum mengerjakan. Pada soal grafik, buat sketsa sendiri memakai sumbu berskala sama; tuliskan puncak, sumbu simetri, arah buka, titik potong, dan tanda fungsi bila diminta. Tidak perlu kalkulator untuk jawaban eksak.
+
+##### A. Definisi, koefisien, dan representasi
+
+1. Untuk $P(x)=7x^5-4x^3+x-6$, tuliskan koefisien dari pangkat nol sampai lima, koefisien utama, derajat, serta $P(-1)$.
+2. Untuk $Q(u)=\pi u^4-2\sqrt3 u^2+8$, apakah koefisien irasional diperbolehkan? Apa derajat dan suku konstannya?
+3. Tentukan derajat $R(x)=5x^3-2x+7-5x^3$.
+4. Tentukan bentuk polinomial $S(x)=3x^2-4x-3x^2+4x$. Apakah derajatnya nol?
+5. Tentukan mana yang merupakan polinomial pada domain real penuh: $3x^4-2$, $x^{-2}+1$, $\sqrt{x+4}$, $\lvert x\rvert$, dan $8$.
+6. Fungsi $U(x)=(x^2-25)/(x-5)$ mempunyai domain alami. Bandingkan $U$ dengan $V(x)=x+5$ sebagai fungsi.
+7. Apakah kesamaan $P(0)=Q(0)$ serta $P(2)=Q(2)$ memaksa koefisien sama? Berikan contoh tandingan.
+8. Jika $ux^3+vx+w=5x^3-2x+11$ untuk seluruh real, tentukan $u,v,w$ dan alasan.
+9. Gunakan lema §1.4 untuk memilih $t>0$ yang menjamin $7t^3-90t^2+4t-21\ne0$. Jangan mengandalkan percobaan.
+10. Tunjukkan, tanpa teorema akar umum, bahwa tidak ada polinomial yang sama dengan $\lvert x-6\rvert$ pada seluruh real.
+
+##### B. Operasi dan derajat
+
+11. Untuk $P=2x^4+3x^2-6$ dan $Q=-2x^4-5x^2+7$, cari $P+Q$ dan derajatnya.
+12. Dengan $P,Q$ pada soal 11, tentukan derajat dan koefisien utama $P-Q$.
+13. Hitung derajat serta koefisien utama $(5x^6+2x)(-3x^4+1)$ tanpa mengembangkan semua suku.
+14. Hitung derajat serta koefisien utama $(4x^3-x+5)^4$.
+15. Jika $P,Q$ bukan nol dan $\deg P=3,\deg(PQ)=11$, berapakah $\deg Q$?
+16. Ambil $P(u)=2u^3+u$ dan $Q(x)=-4x^2+3$. Tentukan derajat dan koefisien utama $P\circ Q$ serta $Q\circ P$.
+17. Beri contoh dua polinomial berderajat 4 yang jumlahnya berderajat tepat 1.
+18. Beri contoh $P$ tak konstan dan $Q$ konstan sehingga $P\circ Q$ menjadi polinomial nol.
+
+##### C. Bentuk puncak, sketsa, dan sifat grafik
+
+19. Ubah $2x^2+16x+13$ menjadi bentuk puncak; tulis puncak, sumbu, arah buka, dan jangkauan.
+20. Lakukan tugas yang sama untuk $-3x^2+18x-11$.
+21. Lakukan tugas yang sama untuk $\tfrac12x^2-5x+8$.
+22. Ekspansi $-4(x-\tfrac32)^2+7$ menjadi bentuk umum.
+23. Buat tabel grafik $q(x)=\tfrac14(x+2)^2-4$ untuk $x=-6,-4,-2,0,2$. Tulis jangkauannya.
+24. Parabola $f(x)=a(x-5)^2+9$ memuat $(3,-3)$. Cari $a$.
+25. Grafik kuadrat mempunyai puncak $(4,-7)$ dan melalui $(6,1)$. Tentukan titik yang simetris dengan $(6,1)$ serta fungsi kuadratnya.
+26. Bandingkan lebar $y=2x^2$ dan $y=\tfrac12x^2$ pada tinggi $y=8$. Hitung jarak antara dua titik setiap grafik di garis tersebut.
+27. Untuk $f(x)=-2(x+1)^2+7$, tentukan interval naik dan turun ketat dengan alasan jarak ke puncak.
+28. Carilah semua $x$ dengan $4(x-1)^2-9=7$. Jangan memperkenalkan diskriminan.
+
+##### D. Akar dan tanda
+
+29. Untuk $3x^2-10x+3$, cari diskriminan, kedua akar dan interval $f(x)\le0$.
+30. Untuk $-2x^2+5x+3$, cari diskriminan, akar terurut dan interval $f(x)>0$.
+31. Untuk $9x^2+12x+4$, cari diskriminan, akar dan interval $f(x)\ge0$.
+32. Untuk $-4x^2-4x-1$, cari diskriminan, akar dan interval $f(x)<0$.
+33. Untuk $2x^2-4x+7$, tentukan akar real dan tanda fungsi pada seluruh real.
+34. Untuk $-x^2+2x-6$, jawab pertanyaan yang sama.
+35. Tentukan diskriminan dan akar eksak $3x^2+2x-5$; susun bentuk faktor dari akar.
+36. Untuk $p(x)=x^2-2x+d$, tentukan semua nilai parameter $d$ yang membuatnya mempunyai dua akar real berbeda, tepat satu akar real, dan tidak memiliki akar real.
+
+##### E. Pemodelan
+
+37. Persegi panjang memakai 36 meter pagar untuk seluruh keliling. Bentuk fungsi luas dari panjang salah satu sisi, tentukan domain, serta ukuran dan luas maksimum.
+38. Model tinggi benda $h(t)=-4t^2+8t+12$ meter berlaku sejak $t=0$ sampai menyentuh tanah. Tentukan domain fisik, waktu tinggi maksimum, dan nilai maksimum.
+39. Sebuah model biaya (ribu rupiah) $C(n)=3(n-7{,}4)^2+20$ memakai jumlah benda bulat $n$ dengan $1\le n\le10$. Cari jumlah benda dengan biaya minimum dan biaya model tersebut.
+40. Kurva model pendapatan $R(p)=100-(p-10)^2$ hanya sah untuk $0\le p\le8$. Tentukan pendapatan maksimum dan semua harga dalam domain yang menghasilkan pendapatan 91.
+
+#### 8. Pembahasan latihan
+
+##### A. Definisi, koefisien, dan representasi
+
+**1.** Daftarnya $(-6,1,0,-4,0,7)$. Koefisien utama 7 dan derajat 5. Masukkan $x=-1$: $-7+4-1-6=-10$.
+
+**2.** Koefisien real irasional diperbolehkan. Derajat 4 karena $\pi\ne0$. Suku konstan 8.
+
+**3.** Suku kubik saling menghapus. Hasilnya $-2x+7$, derajat 1.
+
+**4.** Semua koefisien saling menghapus, sehingga $S\equiv0$. Dalam konvensi bab ini derajat tidak didefinisikan, bukan nol.
+
+**5.** Polinomial: $3x^4-2$ dan $8$. Bentuk kedua tidak terdefinisi di nol, bentuk ketiga tidak terdefinisi untuk $x<-4$, dan nilai mutlak bukan polinomial berdasarkan bukti §1.5.
+
+**6.** Untuk $x\ne5$, $U(x)=x+5$. Namun $U(5)$ tidak terdefinisi, sedangkan $V(5)=10$. Domain berbeda berarti fungsi berbeda.
+
+**7.** Tidak. Ambil $P(x)=0$ dan $Q(x)=x(x-2)$. Keduanya bernilai nol di 0 dan 2, tetapi $Q(1)=-1$.
+
+**8.** $u=5,v=-2,w=11$. Berdasarkan keunikan representasi koefisien, setiap koefisien pada pangkat yang sama harus sama.
+
+**9.** Nilai $S=90+4+21=115$ dan besar koefisien utama 7. Pilih $t=18$, karena $7(18)=126>115$. Maka suku utama mempunyai besar lebih besar daripada jumlah besar suku lainnya, sehingga polinomial bukan nol.
+
+**10.** Andaikan $P(x)=\lvert x-6\rvert$ adalah polinomial. Untuk seluruh $x>6$, $P(x)-(x-6)=0$. Jika selisih bukan polinomial nol, pilih $t>\max(6,1+S/\lvert b_m\rvert)$ menggunakan lema. Ini memberi kontradiksi.
+
+Jadi selisih harus identik nol. Di $x=5$, hal itu memaksa $P(5)=-1$, tetapi nilai mutlaknya 1. Maka polinomial tersebut tidak ada.
+
+##### B. Operasi dan derajat
+
+**11.** Jumlahnya
+
+```math
+P+Q=-2x^2+1.
+```
+
+Derajat 2 karena suku derajat empat saling membatalkan.
+
+**12.** Selisih $4x^4+8x^2-13$. Jadi derajat 4, koefisien utama 4.
+
+**13.** Derajat $6+4=10$ dan koefisien utama $5(-3)=-15$.
+
+**14.** Derajat $3(4)=12$. Koefisien utama $4^4=256$.
+
+**15.** Hukum derajat produk memberi $3+\deg Q=11$. Jadi $\deg Q=8$.
+
+**16.** Derajat kedua komposisi 6. Koefisien utama $P\circ Q=2(-4)^3=-128$, sedangkan koefisien utama $Q\circ P=-4(2)^2=-16$. Komposisi umumnya tidak komutatif.
+
+**17.** Contoh $P=x^4+3x$ dan $Q=-x^4+2$. Jumlahnya $3x+2$, tepat berderajat 1.
+
+**18.** Pilih $P(x)=x-5$ dan $Q(x)=5$. Maka $P(Q(x))=0$ untuk seluruh $x$.
+
+##### C. Bentuk puncak, sketsa, dan sifat grafik
+
+**19.** Lengkapi kuadrat.
+
+```math
+2x^2+16x+13=2(x+4)^2-19.
+```
+
+Puncaknya $(-4,-19)$, sumbu $x=-4$, membuka ke atas, jangkauan $[-19,\infty)$.
+
+**20.**
+
+```math
+-3x^2+18x-11=-3(x-3)^2+16.
+```
+
+Puncaknya $(3,16)$, sumbu $x=3$, membuka ke bawah, jangkauan $(-\infty,16]$.
+
+**21.**
+
+```math
+\frac12x^2-5x+8=\frac12(x-5)^2-\frac92.
+```
+
+Puncak $(5,-9/2)$, sumbu $x=5$, arah buka ke atas, jangkauan $[-9/2,\infty)$.
+
+**22.** Kembangkan kuadrat lebih dahulu:
+
+```math
+-4\left(x^2-3x+\frac94\right)+7=-4x^2+12x-2.
+```
+
+**23.** Kelima pasangan berturut-turut ialah $(-6,0),(-4,-3),(-2,-4),(0,-3),(2,0)$. Puncaknya $(-2,-4)$, jangkauan $[-4,\infty)$. Grafik membuka ke atas dan lebih lebar dari $x^2$ pada skala koordinat sama.
+
+**24.** Masukkan titik:
+
+```math
+-3=a(3-5)^2+9.
+```
+
+Maka $4a=-12$ dan $a=-3$.
+
+**25.** Titik simetris adalah $(2,1)$, karena berjarak dua satuan dari sumbu di kedua sisi. Dari bentuk $a(x-4)^2-7$ dan nilai 1 ketika $x=6$, diperoleh $4a=8$. Maka $f(x)=2(x-4)^2-7$.
+
+**26.** Untuk $2x^2=8$, titik memiliki absis $-2$ dan 2, sehingga lebarnya 4. Untuk $\tfrac12x^2=8$, absis $-4$ dan 4, lebar 8. Grafik kedua dua kali lebih lebar pada tinggi itu.
+
+**27.** Puncak memiliki absis $-1$. Pada $(-\infty,-1]$, jarak ke $-1$ berkurang ketika $x$ meningkat, kuadrat berkurang, lalu perkalian $-2$ membalik arah. Maka fungsi naik ketat pada interval tersebut. Dengan alasan kebalikan, fungsi turun ketat pada $[-1,\infty)$.
+
+**28.**
+
+```math
+4(x-1)^2=16.
+```
+
+Maka $(x-1)^2=4$, sehingga $x-1=\pm2$. Jawabannya $x=-1$ atau $x=3$.
+
+##### D. Akar dan tanda
+
+**29.** Diskriminan $100-36=64$. Bentuk faktor:
+
+```math
+3x^2-10x+3=(3x-1)(x-3).
+```
+
+Akar $1/3,3$. Koefisien utama positif, maka $f\le0$ pada $[1/3,3]$.
+
+**30.** Diskriminan $25+24=49$. Bentuk faktor
+
+```math
+-2x^2+5x+3=-(2x+1)(x-3).
+```
+
+Akar terurut $-1/2,3$. Tanda positif hanya di antaranya, jadi $(-1/2,3)$.
+
+**31.** Diskriminan $144-144=0$. Bentuk $(3x+2)^2$, akar $-2/3$. Nilainya taknegatif pada seluruh real, maka solusi $\mathbb R$.
+
+**32.** Diskriminan $16-16=0$. Bentuk $-(2x+1)^2$, akar $-1/2$. Solusi pertidaksamaan ketat $\mathbb R\setminus\{-1/2\}$.
+
+**33.** Diskriminan $16-56=-40<0$. Tidak ada akar real. Bentuk $2(x-1)^2+5$ menunjukkan fungsi positif pada seluruh real.
+
+**34.** Diskriminan $4-24=-20<0$. Tidak ada akar real. Bentuk $-(x-1)^2-5$ menunjukkan fungsi negatif pada seluruh real.
+
+**35.** Diskriminan $4+60=64$. Akar $(-2+8)/6=1$ dan $(-2-8)/6=-5/3$.
+
+```math
+3x^2+2x-5=3(x-1)\left(x+\frac53\right).
+```
+
+Bentuk ini sama dengan $(x-1)(3x+5)$.
+
+**36.** Diskriminan $4-4d=4(1-d)$. Dua akar berbeda apabila $d<1$, satu akar apabila $d=1$, dan tidak ada akar real apabila $d>1$.
+
+##### E. Pemodelan
+
+**37.** Jumlah kedua panjang sisi 18. Dengan $0<x<18$,
+
+```math
+A(x)=x(18-x)=81-(x-9)^2.
+```
+
+Maksimum 81 meter persegi saat kedua sisi 9 meter.
+
+**38.** Bentuk puncak $h(t)=-4(t-1)^2+16$. Maksimum 16 meter saat $t=1$. Untuk mencari waktu menyentuh tanah:
+
+```math
+-4(t-3)(t+1)=0.
+```
+
+Akar yang sah ialah 3 detik, sehingga domain fisik $[0,3]$.
+
+**39.** Puncak kontinu di $n=7{,}4$. Bilangan bulat terdekat ialah 7 (jarak $0{,}4$), kemudian 8 (jarak $0{,}6$). Pada 7:
+
+```math
+C(7)=3(0{,}4)^2+20=20{,}48.
+```
+
+Pada 8 biayanya $21{,}08$. Biaya minimum model adalah 20,48 ribu rupiah pada 7 benda.
+
+**40.** Domain hanya $[0,8]$, tidak memuat puncak $p=10$. Fungsi naik sepanjang domain, sehingga maksimum $R(8)=96$. Target 91 menuntut $(p-10)^2=9$ sehingga $p=7$ atau $13$. Hanya 7 berada dalam domain.
+
+#### 9. Evaluasi penguasaan
+
+Kerjakan tanpa melihat pembahasan. Perlihatkan alasan, terutama ketika menolak solusi dari domain model. Sketsa tidak dinilai berdasarkan kerapian artistik, melainkan berdasarkan kebenaran titik dan sifat grafik.
+
+1. Diketahui $T(x)=6x^4-(2x^2)^2-9x+5$. Tentukan bentuk umum, derajat, dan koefisien utamanya.
+2. Andaikan $P(x)=x^2$ untuk semua $x\ge0$ dan $P(x)=-x^2$ untuk $x<0$. Buktikan bahwa $P$ tidak merupakan polinomial pada seluruh real dengan metode §1.4.
+3. Tentukan derajat dan koefisien utama dari $(-2x^5+x)(3x^4-7)^2$.
+4. Ubah $-5x^2-10x+4$ ke bentuk puncak. Tulis nilai maksimum dan titik pencapaiannya, jangkauan, serta interval naik dan turun.
+5. Carilah persamaan parabola dengan puncak $(2,6)$ yang melalui $(5,-12)$. Berapa ordinat pada $x=-1$?
+6. Sketsakan $f(x)=\tfrac12(x+4)^2-8$. Tulis akar, titik potong sumbu $y$, puncak dan tanda pada setiap interval.
+7. Selesaikan $-3x^2+4x+4\ge0$ menggunakan diskriminan dan tanda faktor.
+8. Tentukan semua nilai parameter $m$ sehingga $f(x)=4x^2+mx+9$ positif untuk seluruh real.
+9. Tali sepanjang 24 meter dipakai mengelilingi persegi panjang. Salah satu sisi harus paling panjang 4 meter dan paling pendek 1 meter. Cari dimensi yang memaksimalkan luas serta nilai maksimum di domain ini.
+10. Fungsi laba $L(n)=-2(n-4{,}5)^2+38$ dinyatakan dalam satuan tertentu dan hanya berlaku bagi jumlah barang $n\in\{0,1,\ldots,8\}$. Cari semua jumlah barang yang memaksimalkan laba. Apakah laba 38 mungkin?
+
+#### 10. Solusi evaluasi dan diagnosis
+
+**1.** $(2x^2)^2=4x^4$. Jadi
+
+```math
+T(x)=2x^4-9x+5.
+```
+
+Derajat 4 dan koefisien utama 2. Jika jawabannya 8, pangkat pada ekspresi awal sudah diterapkan keliru.
+
+**2.** Andaikan $Q=P-x^2$ polinomial. Ia bernilai nol pada setiap $x\ge0$. Lema §1.4 menjamin bahwa jika ada koefisien bukan nol, ada $t>0$ dengan $Q(t)\ne0$, kontradiksi. Jadi $P=x^2$ di seluruh real. Akan tetapi $P(-1)$ berdasarkan definisi adalah $-1$, bukan 1.
+
+**3.** Derajat $5+2(4)=13$. Koefisien utama $(-2)(3^2)=-18$.
+
+**4.**
+
+```math
+f(x)=-5(x+1)^2+9.
+```
+
+Maksimum 9 dicapai di $x=-1$. Jangkauan $(-\infty,9]$. Fungsi naik ketat pada $(-\infty,-1]$ dan turun ketat pada $[-1,\infty)$.
+
+**5.** Bentuk puncak $f(x)=a(x-2)^2+6$. Evaluasi di 5 memberikan $-12=9a+6$. Jadi $a=-2$. Persamaan $f(x)=-2(x-2)^2+6$. Karena $-1$ simetris dengan 5 terhadap $x=2$, ordinatnya $-12$.
+
+**6.** Puncak $(-4,-8)$; akar diperoleh dari $(x+4)^2=16$, yaitu $-8$ dan 0. Titik potong sumbu $y$ adalah $(0,0)$, dan absisnya juga merupakan akar. Fungsi membuka ke atas dan positif pada $(-\infty,-8)\cup(0,\infty)$; negatif pada $(-8,0)$; nol di batas.
+
+**7.** Diskriminan $16+48=64$. Kedua akar terurut $-2/3$ dan 2. Bentuk faktor
+
+```math
+-3x^2+4x+4=-(3x+2)(x-2).
+```
+
+Maka solusi $[-2/3,2]$. Kedua ujung disertakan karena pertidaksamaan tak ketat.
+
+**8.** Karena $a=4>0$, syarat positif di seluruh real adalah diskriminan negatif:
+
+```math
+m^2-144<0.
+```
+
+Jadi $-12<m<12$. Pada $m=\pm12$ terdapat akar tunggal, sehingga tidak positif secara ketat di semua titik.
+
+**9.** Jika sisi yang dibatasi $x$, sisi lainnya $12-x$. Luas
+
+```math
+A(x)=36-(x-6)^2,\qquad 1\le x\le4.
+```
+
+Puncak kontinu berada di 6, di luar domain. Fungsi naik di interval tersebut; maksimum di $x=4$. Dimensi $4$ dan $8$ meter, luas 32 meter persegi.
+
+**10.** Bilangan bulat terdekat dengan $4{,}5$ ialah 4 dan 5. Keduanya memberikan $38-2(0{,}5)^2=37{,}5$. Tidak ada jumlah barang sah yang menghasilkan 38 karena itu memerlukan $n=4{,}5$.
+
+##### Gerbang kesiapan
+
+Sebelum menuju pembagian polinomial dan teorema faktor, pastikan Anda dapat:
+
+- Menjelaskan mengapa polinomial nol tidak berderajat nol menurut konvensi bab ini.
+- Membuktikan dengan satu ketaksamaan bahwa koefisien polinomial unik.
+- Menentukan derajat produk tanpa ekspansi penuh dan menjelaskan kapan penjumlahan membatalkan suku utama.
+- Mengubah bentuk umum kuadrat menjadi bentuk puncak serta membaca jangkauan fungsi dan arah monotonisitasnya.
+- Menyelesaikan ketiga kasus diskriminan dan memeriksa tanda secara eksak.
+- Membedakan akar matematis, nilai ekstrem pada domain penuh, serta solusi yang benar-benar sah dalam sebuah model.
+
+Jika kesulitan ada pada langkah melengkapi kuadrat, ulangi §3.2 dahulu. Apabila masalahnya adalah tanda fungsi, buat garis bilangan dan tanda setiap faktor seperti pada §4.3. Pembagian polinomial berikutnya memakai konsep derajat yang sekarang sudah memiliki pembenaran.
+
+### Bab PC 4.1 B — Pembagian, teorema faktor, dan akar polinomial
+
+Kita telah mengenal polinomial sebagai ekspresi yang terdiri atas suku berpangkat bulat nonnegatif. Sekarang kita akan belajar mengapa pembagian dapat digunakan untuk menjawab pertanyaan tentang akar: di titik manakah keluaran suatu polinomial sama dengan nol?
+
+Tujuan akhirnya bukan sekadar menghitung akar. Kita ingin mengetahui batas jumlahnya, membaca tanda fungsi, dan mengenali apa yang terjadi ketika beberapa faktor menghasilkan akar yang sama.
+
+**Prasyarat:** operasi polinomial, pembagian bilangan real nonnol, hukum distributif, pangkat bulat, sifat hasil kali nol, induksi, dan grafik fungsi. Kita bekerja dengan koefisien real.
+
+Untuk pembuktian awal, polinomial diperlakukan sebagai daftar koefisien dengan pangkat bulat nonnegatif. Dua polinomial sama secara aljabar ketika semua koefisien sesuai. Nanti kita buktikan mengapa hal ini sejalan dengan kesamaan fungsinya pada seluruh real. Pembahasan akar kompleks dan pembuktian lebih lanjut ditata pada bab yang sesuai.
+
+#### 1. Pembagian polinomial dan makna sisa
+
+Ingat pembagian bilangan bulat. Pada $47=5\cdot9+2$, angka 47 adalah yang dibagi, 9 adalah pembagi, 5 adalah hasil bagi, dan 2 adalah sisa. Ukuran sisa dibatasi supaya tidak muncul pembagian baru yang masih dapat dilanjutkan.
+
+Pembagian polinomial juga mempunyai empat bagian tersebut, tetapi kita menggunakan derajat, bukan besar nilai bilangan.
+
+Jika $P,D$ polinomial real dan $D\ne0$, kita hendak menemukan polinomial $Q,R$ yang memenuhi
+
+```math
+P=DQ+R.
+```
+
+Kita menetapkan syarat tambahan:
+
+```math
+R=0\quad\text{atau}\quad \deg R<\deg D.
+```
+
+Inilah algoritma pembagian polinomial. Istilah *algoritma* berasal dari pelafalan nama Al-Khwarizmi dalam tradisi Latin; algoritma adalah prosedur yang ditentukan langkah-langkahnya.
+
+Syarat pembagi tidak nol berarti $D$ bukan polinomial nol. Ini berbeda dari syarat $D(x)\ne0$ pada suatu nilai $x$. Identitas $P=DQ+R$ berlaku untuk semua real, termasuk titik tempat $D(x)=0$. Pembagian sebagai fungsi $P(x)/D(x)$ hanya sah untuk $D(x)\ne0$.
+
+**Contoh 1.** Bagilah $P(x)=3x^3+2x^2-5$ dengan $D(x)=x^2-2x+1$.
+
+Baris koefisien memuat suku $0x$ agar posisi pangkat tidak keliru.
+
+1. Bagi suku tertinggi: $3x^3/x^2=3x$.
+2. Kalikan $3xD(x)=3x^3-6x^2+3x$.
+3. Kurangkan dari $P$.
+
+```math
+P(x)-3xD(x)=8x^2-3x-5.
+```
+
+Derajat turun dari 3 menjadi 2. Kita lanjutkan.
+
+4. Bagi suku tertinggi hasil sementara: $8x^2/x^2=8$.
+5. Kalikan $8D(x)=8x^2-16x+8$.
+6. Kurangkan.
+
+```math
+(8x^2-3x-5)-8D(x)=13x-13.
+```
+
+Sekarang sisa berderajat 1, lebih rendah daripada pembagi yang berderajat 2. Prosedur berhenti.
+
+```math
+Q(x)=3x+8,\qquad R(x)=13x-13.
+```
+
+Uji dengan pengalian balik:
+
+```math
+P(x)=(x^2-2x+1)(3x+8)+(13x-13).
+```
+
+Membuka kurung pada ruas kanan menghasilkan $3x^3+2x^2-5$, cocok dengan ekspresi awal.
+
+Untuk $x\ne1$, kita boleh membagi kedua ruas dengan $D(x)=(x-1)^2$. Namun identitas polinomial di atas juga sah di $x=1$. Nilainya di sana masing-masing nol, tanpa ada pembagian $0/0$.
+
+##### Kasus khusus sebelum mulai
+
+- Jika $P=0$ dan $D\ne0$, hasil bagi $Q=0$, sisa $R=0$.
+- Jika $P\ne0$ tetapi $\deg P<\deg D$, hasil bagi $Q=0$, sisa $R=P$.
+- Jika $D=d$ adalah konstanta nonnol, hasil bagi $Q=P/d$, sisa $R=0$.
+- Jika $D=0$, algoritma tidak didefinisikan.
+
+Kasus konstanta nonnol penting karena derajatnya 0. Tidak ada polinomial nonnol dengan derajat negatif, jadi tidak ada sisa nonnol yang memenuhi syarat.
+
+**Kredit:** R1, Serge Lang, *Basic Mathematics* (1971), §13.2, hlm. 323–327; R2, Ellis–Burzynski, *Elementary Algebra*, revisi koleksi 2009/PDF 2010, §8.10, hlm. 618–628 (prasyarat algoritma dasar telah diaudit pada Basic Math); R4, Spivak, *Calculus*, edisi 4 (2008), problem 7(a), hlm. 49–50.
+
+#### 2. Mengapa pembagian selalu berhenti, dan hasilnya unik?
+
+Kita perlu membedakan menjalankan suatu contoh dan membuktikan algoritma untuk semua polinomial. Contoh sebelumnya hanya menjelaskan cara mengerjakan. Pembuktian berikut memberi jaminan keberadaan dan keunikan.
+
+##### Derajat hasil kali
+
+Misalkan polinomial $A,B$ bukan polinomial nol. Tulis suku tertinggi masing-masing $a_mx^m$ dan $b_nx^n$, dengan $a_m,b_n\ne0$.
+
+Dalam perkalian, pangkat tertinggi $m+n$ hanya dapat berasal dari suku tertinggi masing-masing. Koefisiennya $a_mb_n$ bukan nol karena kita bekerja pada bilangan real.
+
+```math
+\deg(AB)=m+n=\deg A+\deg B.
+```
+
+Perhatikan bahwa derajat jumlah tidak selalu seperti itu. Misalnya $x^2+(-x^2+x)=x$: suku tertinggi dapat saling menghilangkan pada penjumlahan.
+
+##### Bukti keberadaan
+
+Jika $P=0$ atau derajatnya di bawah derajat $D$, kita sudah mengetahui jawaban. Maka andaikan $P\ne0$ dengan derajat $m\ge n=\deg D$. Tuliskan koefisien tertinggi $P$ sebagai $a$ dan koefisien tertinggi $D$ sebagai $b$.
+
+Karena $b\ne0$, pilih
+
+```math
+T(x)=\frac ab x^{m-n}.
+```
+
+Suku tertinggi $TD$ ialah $ax^m$, tepat sama dengan suku tertinggi $P$. Oleh sebab itu, dalam
+
+```math
+P_1=P-TD,
+```
+
+suku berpangkat $m$ hilang. Hasil $P_1$ nol atau berderajat kurang dari $m$.
+
+Ulangi proses pada $P_1$. Bilangan derajat nonnegatif turun sekurang-kurangnya satu pada setiap langkah yang belum berhenti. Tidak ada urutan bilangan bulat nonnegatif yang menurun secara ketat tanpa akhir. Maka proses akhirnya berhenti pada polinomial nol atau derajat di bawah $n$.
+
+Jika suku-suku hasil bagi yang terkumpul adalah $T_1,\ldots,T_s$, pada tahap terakhir diperoleh
+
+```math
+R=P-(T_1+\cdots+T_s)D.
+```
+
+Ambil $Q=T_1+\cdots+T_s$. Ini menghasilkan $P=QD+R$ dengan syarat sisa yang diperlukan. Maka keberadaan terbukti.
+
+##### Bukti keunikan
+
+Andaikan ada dua hasil:
+
+```math
+P=DQ_1+R_1=DQ_2+R_2.
+```
+
+Kurangkan sehingga
+
+```math
+D(Q_1-Q_2)=R_2-R_1.
+```
+
+Jika $Q_1-Q_2$ tidak nol, ruas kiri berderajat sekurang-kurangnya $\deg D$ menurut hukum derajat hasil kali. Ruas kanan nol atau berderajat kurang dari $\deg D$. Kedua ruas tidak mungkin sama.
+
+Jadi $Q_1=Q_2$. Akibatnya $R_1=R_2$. Selesai.
+
+Argumen ini juga menangani pembagi konstanta. Dalam kasus tersebut, kedua sisa harus nol sejak awal.
+
+##### Mengapa tidak cukup dengan persamaan saja?
+
+Jika syarat derajat sisa dihapus, banyak pasangan $Q,R$ memenuhi identitas. Contohnya
+
+```math
+x^2=(x-1)(x+1)+1.
+```
+
+Kita juga dapat menulis $x^2=(x-1)x+x$. Tetapi sisa $x$ berderajat sama dengan pembagi, jadi pasangan kedua bukan keluaran algoritma pembagian yang kita definisikan.
+
+Keunikan adalah hasil pembuktian dari ketentuan yang tepat, bukan dari kebiasaan menggunakan satu metode.
+
+**Kredit:** R1 §13.2, hlm. 324–327 (penurunan derajat dijelaskan dengan contoh); R4 problem 7(a), hlm. 49–50 (pembuktian formal untuk pembagi linear). Bukti umum keberadaan dan keunikan di sini disusun dari prinsip derajat.
+
+#### 3. Pembagi linear, skema Horner, dan teorema sisa
+
+Untuk pembagi $x-c$, derajat pembagi 1. Sisa harus berupa konstanta, termasuk kemungkinan nol. Maka dari algoritma pembagian:
+
+```math
+P(x)=(x-c)Q(x)+r.
+```
+
+Masukkan $x=c$. Suku hasil kali menjadi nol:
+
+```math
+P(c)=(c-c)Q(c)+r=r.
+```
+
+Ini disebut **teorema sisa**. Kita dapat mencari sisa tanpa melakukan pembagian lengkap, cukup mengevaluasi polinomial di titik $c$.
+
+Misalkan $P(x)=2x^3-4x+7$. Sisa pembagian oleh $x+2$ adalah $P(-2)=-16+8+7=-1$. Jangan memakai $c=2$, sebab pembagi $x+2=x-(-2)$.
+
+Jika pembagi $ax+b$ dengan $a\ne0$, titik yang membuat pembagi nol adalah $c=-b/a$. Sisa tetap sama dengan $P(c)$, tetapi hasil bagi berbeda karena pembagi $ax+b=a(x-c)$. Jika $P=(x-c)Q+r$, maka
+
+```math
+P=(ax+b)\frac Qa+r.
+```
+
+##### Skema Horner untuk evaluasi
+
+Skema Horner menuliskan polinomial sebagai operasi kali-tambah bersarang. Nama ini merupakan eponim, yaitu istilah yang memakai nama seseorang. Riwayatnya terkait William George Horner; metode evaluasi bersarang juga memiliki pendahulu historis, sehingga kita tidak mengklaim Horner orang pertama dalam sejarah.
+
+Jika $P(x)=a_nx^n+\cdots+a_1x+a_0$, kita bisa menulis
+
+```math
+P(x)=((\cdots(a_nx+a_{n-1})x+a_{n-2})\cdots)x+a_0.
+```
+
+Contoh: $P(x)=3x^4-2x^2+5x-6$. Masukkan koefisien $3,0,-2,5,-6$. Untuk $c=2$, mulai dari 3.
+
+| Koefisien berikutnya | Kali hasil saat ini dengan 2, lalu tambah | Hasil baru |
+| --- | --- | --- |
+| 0 | $3\cdot2+0$ | 6 |
+| -2 | $6\cdot2-2$ | 10 |
+| 5 | $10\cdot2+5$ | 25 |
+| -6 | $25\cdot2-6$ | 44 |
+
+Angka terakhir 44 adalah $P(2)$. Empat angka sebelum terakhir adalah koefisien hasil bagi oleh $x-2$:
+
+```math
+P(x)=(x-2)(3x^3+6x^2+10x+25)+44.
+```
+
+Bentuk tabel ini sering dinamakan pembagian sintetis (*synthetic division*). *Synthetic* terkait pembentukan atau penyusunan menjadi satu; di sini yang disusun kembali ialah koefisien hasil bagi, tanpa menyalin seluruh pangkat setiap langkah.
+
+##### Bukti koefisien hasil bagi
+
+Tuliskan $Q(x)=b_{n-1}x^{n-1}+\cdots+b_0$. Untuk menghasilkan suku $a_nx^n$ pada $(x-c)Q+r$, diperlukan $b_{n-1}=a_n$.
+
+Pada suku berpangkat $k$ untuk $1\le k\le n-1$, koefisien ruas kanan adalah $b_{k-1}-cb_k$. Jadi kita tentukan
+
+```math
+b_{k-1}=a_k+cb_k.
+```
+
+Pada suku konstanta, koefisiennya $r-cb_0$. Karena harus sama dengan $a_0$, maka $r=a_0+cb_0$.
+
+Itulah aturan kali-tambah pada tabel. Karena semua koefisien identik dengan polinomial asal, metode benar untuk pembagi $x-c$. Untuk pembagi linear yang koefisien utamanya bukan 1, normalisasi terlebih dahulu seperti dijelaskan sebelumnya.
+
+##### Bukti alternatif dengan selisih pangkat
+
+Untuk bilangan bulat $k\ge1$, identitas berikut berlaku:
+
+```math
+x^k-c^k=(x-c)\sum_{j=0}^{k-1}x^{k-1-j}c^j.
+```
+
+Mengapa? Kalikan jumlah pada ruas kanan dengan $x$ dan $-c$. Setiap suku tengah muncul dua kali dengan tanda berlawanan. Yang tertinggal hanya $x^k$ dan $-c^k$.
+
+Dengan demikian,
+
+```math
+P(x)-P(c)=\sum_{k=1}^n a_k(x^k-c^k)
+```
+
+adalah kelipatan $x-c$. Maka ada polinomial $Q$ dengan $P(x)=(x-c)Q(x)+P(c)$. Ini pembuktian kedua dari teorema sisa, bahkan tanpa membangun tabel pembagian.
+
+Jika $P$ konstanta, jumlah kosong bernilai 0 dan $Q=0$, sehingga identitas tetap benar.
+
+**Kredit:** R4 problem 7(a), hlm. 49–50; R1 §13.2, hlm. 320, 326–327 (pemisahan faktor linear dan sisa). Riwayat nama: [MacTutor, William George Horner](https://mathshistory.st-andrews.ac.uk/Biographies/Horner/).
+
+#### 4. Teorema faktor: akar sebagai pembagi
+
+Suatu bilangan $c$ disebut akar (*root*) polinomial $P$ jika $P(c)=0$. Istilah akar adalah metafora, bukan akar pangkat dari sebuah bilangan: akar persamaan berarti suatu masukan yang memenuhi persamaan.
+
+Teorema faktor menyatakan ekuivalensi:
+
+```math
+P(c)=0\quad\Longleftrightarrow\quad
+\text{ada polinomial }Q\text{ sehingga }P(x)=(x-c)Q(x).
+```
+
+Buktikan arah kiri ke kanan dengan teorema sisa. Jika $P(c)=0$, sisa pembagian oleh $x-c$ nol. Maka $P=(x-c)Q$.
+
+Arah kanan ke kiri juga harus dibuktikan. Bila identitas faktor berlaku, substitusi $x=c$ menghasilkan $P(c)=0$. Tidak diperlukan pembagian oleh nol.
+
+Contoh: $P(x)=x^3-5x^2+2x+8$. Karena $P(2)=8-20+4+8=0$, faktor $x-2$ pasti ada.
+
+Pembagian sintetis pada $2$ menghasilkan koefisien $1,-3,-4$ dan sisa 0. Jadi
+
+```math
+P(x)=(x-2)(x^2-3x-4).
+```
+
+Faktor kedua adalah $(x-4)(x+1)$. Oleh sifat hasil kali nol pada real, akar-akarnya tepat $-1,2,4$.
+
+Menemukan akar tidak sama dengan mengetahui semua akar. Setelah satu faktor ditemukan, periksa hasil bagi. Kita akan membuktikan bahwa prosedur ini tidak bisa mengungkap lebih banyak akar berbeda daripada derajat.
+
+##### Dua aplikasi yang penting
+
+Untuk kuadrat $P(x)=ax^2+bx+c$ dengan $a\ne0$, jika ada dua akar real berbeda $u,v$, teorema faktor dan pencoretan yang sah menunjukkan
+
+```math
+P(x)=a(x-u)(x-v).
+```
+
+Jika diskriminan $\Delta=b^2-4ac$ nol, akar $u=-b/(2a)$ menghasilkan $P(x)=a(x-u)^2$ melalui pelengkapan kuadrat. Jika $\Delta<0$, tidak ada akar real; kita tidak dapat memaksakan faktor linear berkoefisien real. Jika $\Delta>0$ tetapi bukan kuadrat rasional, faktor linear real tetap dapat ada, hanya koefisiennya mungkin irasional.
+
+Untuk pangkat bulat positif $n$, identitas selisih pangkat memberi
+
+```math
+x^n-1=(x-1)(1+x+\cdots+x^{n-1}).
+```
+
+Akar real $x^n-1$ ialah 1 untuk $n$ ganjil dan -1 serta 1 untuk $n$ genap. Alasannya: $|x|^n=1$ mengharuskan $|x|=1$. Periksa tanda untuk pangkat ganjil dan genap.
+
+Dengan cara serupa, $x^n+1$ tidak memiliki akar real jika $n$ genap, dan hanya -1 jika $n$ ganjil. Penjumlahan 1 dan pangkat genap positif tidak dapat menjadi nol.
+
+##### Akar bulat dan suku konstanta
+
+Jika $P$ berkoefisien bulat dan $c\ne0$ adalah akar bulat, maka
+
+```math
+a_0=-c(a_nc^{n-1}+\cdots+a_1).
+```
+
+Faktor dalam kurung adalah bilangan bulat. Oleh karena itu, $c$ membagi suku konstanta $a_0$. Argumen ini tidak membutuhkan koefisien utama 1.
+
+Jika $c=0$, maka $a_0=0$. Tinjau akar nol secara terpisah dahulu, bukan mencari pembagi bulat nonnol dari nol.
+
+Perhatikan batas aturan ini. Menjadi pembagi konstanta merupakan syarat perlu bagi akar bulat nonnol, tidak selalu syarat cukup. Misalnya pada $x^2+5$, bilangan 1 membagi 5 tetapi $P(1)=6$.
+
+**Kredit:** R1 §13.2, hlm. 319–323, 327–328, teorema faktor, kuadrat, pangkat, dan latihan pembagi konstanta; R4 problem 7(b), hlm. 50.
+
+#### 5. Mengapa jumlah akar berbeda dibatasi oleh derajat?
+
+Untuk polinomial nonnol berderajat $n$, jumlah akar real berbeda paling banyak $n$. Kata “berbeda” penting: satu bilangan yang muncul beberapa kali sebagai faktor tetap merupakan satu akar berbeda.
+
+Mari buktikan dengan induksi terhadap $n$.
+
+**Basis.** Jika $n=0$, polinomial tersebut adalah konstanta nonnol. Nilainya tidak pernah nol. Jadi ia memiliki nol akar dan batas berlaku.
+
+**Langkah induksi.** Andaikan semua polinomial nonnol berderajat $n-1$ memiliki paling banyak $n-1$ akar berbeda. Ambil polinomial $P$ berderajat $n\ge1$.
+
+Jika tidak mempunyai akar, pernyataan langsung benar. Jika mempunyai akar $c$, teorema faktor memberi
+
+```math
+P(x)=(x-c)Q(x),\qquad \deg Q=n-1.
+```
+
+Ambil akar lain $d\ne c$. Maka $0=P(d)=(d-c)Q(d)$. Karena $d-c\ne0$, kita boleh membagi dengan $d-c$. Akibatnya $Q(d)=0$.
+
+Semua akar $P$ selain $c$ adalah akar $Q$. Menurut hipotesis induksi, ada paling banyak $n-1$ akar berbeda seperti itu. Dengan menyertakan $c$, ada paling banyak $n$ akar berbeda seluruhnya.
+
+Tidak ada langkah yang menggunakan pembagian dengan nol. Induksi memberi bukti untuk setiap derajat nonnegatif.
+
+##### Akibat: koefisien polinomial sebagai fungsi adalah unik
+
+Jika dua ekspresi polinomial memberikan keluaran sama pada semua real, selisihnya bernilai nol pada semua real. Bila selisih bukan polinomial nol dengan derajat hingga, teorema batas akar melarang adanya tak terhingga banyak akar.
+
+Maka selisih harus memiliki semua koefisien nol. Jadi setelah menyelaraskan pangkat, koefisien dua ekspresi itu sama pada setiap pangkat. Derajat fungsi polinomial pun tidak ambigu.
+
+Hasil ini juga memberi cara membuktikan identitas: dua polinomial berderajat paling tinggi $n$ yang bernilai sama pada $n+1$ masukan berbeda pastilah identik. Hal itu mengikuti dengan menerapkan teorema batas akar pada selisihnya.
+
+Polinomial nol adalah pengecualian. Ia bernilai nol pada semua masukan, memiliki tak terhingga banyak akar real, dan kita tidak memberinya derajat nonnegatif seperti polinomial nonnol.
+
+##### Contoh dengan nol, satu, atau jumlah akar maksimum
+
+Untuk setiap $n\ge1$, fungsi
+
+```math
+P_n(x)=\prod_{j=1}^n(x-j)
+```
+
+berderajat $n$ dan memiliki tepat $n$ akar real berbeda: $1,2,\ldots,n$. Simbol $\prod$ menyatakan hasil kali berindeks.
+
+Untuk derajat genap $2k$ dengan $k\ge1$, polinomial $(x^2+2)^k$ tidak memiliki akar real, karena setiap faktor selalu positif.
+
+Untuk derajat ganjil $2k+1$ dengan $k\ge0$, polinomial $(x+3)(x^2+2)^k$ hanya memiliki satu akar real, yaitu -3.
+
+Ini membuktikan bahwa batas derajat dapat dicapai dan memberi contoh berbagai konfigurasi. Kita belum membuktikan bahwa setiap polinomial berderajat ganjil berkoefisien real pasti memiliki akar real; pembuktiannya kelak menggunakan perilaku ujung dan teorema nilai antara.
+
+Kita juga belum membuktikan Teorema Dasar Aljabar tentang keberadaan $n$ akar kompleks apabila dihitung dengan multiplikitas. Batas akar yang baru dibuktikan berbeda dari teorema keberadaan tersebut.
+
+Bila polinomial kubik dapat difaktorkan menjadi hasil kali dua polinomial nonkonstan real, salah satu faktor harus linear. Alasannya derajat positif kedua faktor menjumlah 3. Faktor linear $ax+b$ mempunyai akar $-b/a$ yang sekaligus merupakan akar produk. Ini tidak berarti kita sudah membuktikan semua kubik terfaktor secara real.
+
+**Kredit:** R1 §13.2, hlm. 320–323, 327–328; R4 problem 7(c–d), hlm. 50. Bentuk contoh dan derivasi induksi disusun orisinal.
+
+#### 6. Multiplikitas: berapa kali suatu faktor muncul?
+
+Sekarang misalkan $P$ polinomial nonnol dan $c$ merupakan akarnya. Karena $x-c$ adalah faktor, kita dapat membagi $P$ olehnya. Jika hasil bagi masih bernilai nol pada $c$, bagi lagi. Setiap pembagian tepat menurunkan derajat sebesar satu.
+
+Proses berhenti setelah paling banyak $\deg P$ kali. Jika berhenti setelah $m$ kali, kita memperoleh
+
+```math
+P(x)=(x-c)^mQ(x),\qquad Q(c)\ne0.
+```
+
+Angka $m\ge1$ disebut **multiplikitas** akar $c$. Istilah *multiplicity* berkaitan dengan *multiple*, banyak atau berlipat. Dalam matematika, di sini maknanya eksak: pangkat tertinggi faktor $x-c$ yang membagi $P$.
+
+##### Mengapa pangkat tersebut maksimum?
+
+Jika $(x-c)^{m+1}$ juga membagi $P$, maka $P=(x-c)^{m+1}S$ untuk suatu polinomial $S$. Dengan identitas sebelumnya,
+
+```math
+(x-c)^mQ=(x-c)^m(x-c)S.
+```
+
+Untuk $x\ne c$, pencoretan memberi $Q(x)=(x-c)S(x)$. Selisih kedua polinomial nol pada tak terhingga banyak masukan, sehingga keduanya identik menurut teorema batas akar. Masukkan $x=c$; didapat $Q(c)=0$, bertentangan dengan pilihan $Q$.
+
+Jadi pangkat $m$ memang maksimum. Argumen setara dapat menggunakan fakta bahwa hasil kali dua polinomial nonnol tidak pernah menjadi polinomial nol; ini berasal dari hukum derajat hasil kali.
+
+Akar sederhana mempunyai $m=1$. Akar ganda mempunyai $m=2$. Untuk $m=3$ kita dapat menyebut akar rangkap tiga. Jika $P(c)\ne0$, kita bisa mengatakan faktor $x-c$ muncul nol kali, tetapi $c$ bukan akar.
+
+Contoh:
+
+```math
+P(x)=(x+2)^3(x-1)^2(x^2+4).
+```
+
+Akar realnya -2 dan 1. Untuk -2, faktor tersisa $(x-1)^2(x^2+4)$ bernilai $9\cdot8=72$ pada -2, jadi multiplikitasnya tepat 3.
+
+Untuk 1, faktor tersisa $(x+2)^3(x^2+4)$ bernilai $27\cdot5=135$, jadi multiplikitasnya tepat 2.
+
+Derajat polinomial 7, akar real berbeda ada dua, dan jumlah multiplikitas akar real adalah 5. Faktor $x^2+4$ menyumbang derajat tetapi tidak memiliki akar real.
+
+##### Jumlah multiplikitas juga dibatasi
+
+Jika $c_1,\ldots,c_k$ adalah akar berbeda dengan multiplikitas $m_1,\ldots,m_k$, faktor-faktor dapat dikeluarkan satu per satu. Mengeluarkan faktor $x-c_i$ tidak mengubah multiplikitas pada akar lain $c_j$, sebab $c_j-c_i\ne0$.
+
+Untuk membenarkan pernyataan terakhir, tuliskan hasil bagi di sekitar $c_j$ sebagai $(x-c_j)^rS(x)$ dengan $S(c_j)\ne0$. Setelah dikalikan kembali dengan $x-c_i$, faktor tersisa menjadi $(x-c_i)S$, dan nilainya di $c_j$ masih tak nol. Jadi multiplikitasnya tetap $r$.
+
+Maka $P$ dapat ditulis
+
+```math
+P(x)=\prod_{j=1}^k(x-c_j)^{m_j}R(x),
+```
+
+dengan $R$ polinomial nonnol tanpa akar real. Hukum derajat hasil kali memberi
+
+```math
+m_1+\cdots+m_k+\deg R=\deg P.
+```
+
+Akibatnya jumlah multiplikitas paling banyak derajat. Jika tidak ada akar real, jumlah tersebut adalah 0.
+
+#### 7. Membaca perubahan tanda dekat akar tanpa turunan
+
+Garis yang menggambarkan sebuah polinomial dapat menyeberangi sumbu horizontal pada akar, atau hanya menyentuh sumbu lalu kembali pada sisi yang sama.
+
+Kita ingin menjelaskan perbedaan ini dari faktor, bukan dengan menebak dari gambar. Misalkan
+
+```math
+P(x)=(x-c)^mQ(x),\qquad Q(c)\ne0.
+```
+
+Jika $x>c$, maka $(x-c)^m$ positif. Jika $x<c$, tanda bergantung pada $m$.
+
+- Untuk $m$ ganjil, $(x-c)^m$ negatif di kiri dan positif di kanan.
+- Untuk $m$ genap, $(x-c)^m$ positif pada kedua sisi.
+
+Namun kita masih harus memastikan bahwa tanda $Q(x)$ tetap sama di sekitar $c$. Fakta tersebut dapat dibuktikan secara aljabar sebelum materi kontinuitas formal.
+
+##### Batas lokal untuk polinomial
+
+Gunakan koordinat lokal $t=x-c$. Dengan pengembangan binomial, kita boleh menulis
+
+```math
+Q(c+t)=q_0+q_1t+\cdots+q_dt^d,\qquad q_0=Q(c)\ne0.
+```
+
+Definisikan $B=|q_1|+\cdots+|q_d|$. Jika $|t|\le1$, maka $|t|^j\le |t|$ untuk setiap $j\ge1$. Ketaksamaan segitiga memberi
+
+```math
+|Q(c+t)-Q(c)|\le B|t|.
+```
+
+Jika $B=0$, $Q$ konstanta dan tandanya tetap. Jika $B>0$, pilih
+
+```math
+0<|t|<\min(1,|Q(c)|/(2B)).
+```
+
+Perubahan nilai kurang dari setengah magnitudo $Q(c)$. Maka $Q(c+t)$ tidak dapat melewati nol atau mengubah tanda. Argumen ini merupakan perkiraan aljabar eksplisit, bukan penggunaan teorema kontinuitas yang belum kita buktikan.
+
+Jadi untuk $x$ cukup dekat dengan $c$ pada kedua sisi, pola tanda $P$ menjadi sebagai berikut:
+
+- multiplikitas ganjil: tanda berubah, grafik melintasi sumbu;
+- multiplikitas genap: tanda sama, grafik kembali ke sisi semula.
+
+Di titik $x=c$, tinggi grafik nol. Istilah “menyentuh” dalam bab ini merujuk pada tanda yang sama di kedua sisi dan nilai nol pada akar, bukan klaim arah garis singgung. Kemiringan dan turunan akan dipelajari nanti.
+
+Sebagai contoh, $x^3$ berubah tanda meskipun grafiknya sangat datar dekat nol. $x^4$ menyentuh tanpa berubah tanda. Tidak tepat menganggap bahwa semua akar berulang selalu menyentuh sumbu.
+
+**Kredit:** R1 §13.3, hlm. 330–333 (membaca tanda hasil kali dan menggambar), §13.2, hlm. 318–329; R4 Bab 4, hlm. 60–65 (pembedaan sifat grafik dan pembuktian). Pembuktian kuantitatif perubahan tanda sekitar akar merupakan pengembangan pedagogis bab ini.
+
+#### 8. Tabel tanda dan penyelesaian pertidaksamaan
+
+Tabel tanda mencatat tanda faktor serta hasil kali pada interval yang dipisahkan oleh akar real. Untuk faktor linear, tandanya diketahui dari posisi relatif terhadap akar. Faktor kuadrat yang terbukti selalu positif tidak mengubah tanda.
+
+Misalkan
+
+```math
+F(x)=-(x+3)^2(x-1)(x-4)^3(x^2+1).
+```
+
+Akar berbeda: -3 (multiplikitas 2), 1 (multiplikitas 1), 4 (multiplikitas 3). Faktor $x^2+1$ selalu positif dan $-(x+3)^2$ selalu negatif selain di -3.
+
+| Interval | $(x+3)^2$ | $(x-1)$ | $(x-4)^3$ | $x^2+1$ | Tanda $F$ |
+| --- | --- | --- | --- | --- | --- |
+| $(-\infty,-3)$ | + | - | - | + | - |
+| $(-3,1)$ | + | - | - | + | - |
+| $(1,4)$ | + | + | - | + | + |
+| $(4,\infty)$ | + | + | + | + | - |
+
+Pada ketiga akar, $F=0$. Maka $F(x)>0$ tepat pada $(1,4)$. Sementara $F(x)\ge0$ juga menyertakan titik -3, walaupun kedua sisi titik tersebut negatif:
+
+```math
+\{x:F(x)\ge0\}=\{-3\}\cup[1,4].
+```
+
+Jika pertidaksamaan ketat, tidak ada akar yang boleh dimasukkan. Jika pertidaksamaan tidak ketat, semua akar yang sah dimasukkan, termasuk akar genap yang terisolasi dari wilayah positif.
+
+Kita boleh membuat sketsa berdasarkan tanda dan titik potong sumbu. Namun bila tersisa faktor real tidak diketahui tandanya secara eksplisit, kita tidak boleh sekadar menebak. Untuk faktor tanpa akar real, kestabilan tanda pada seluruh interval memerlukan pembuktian tambahan; pada contoh ini $x^2+1>0$ telah terbukti langsung.
+
+Tabel tanda tidak memberi informasi lengkap tentang puncak, lembah, dan besarnya tinggi pada setiap titik. Grafik yang benar harus tunduk pada informasi aljabar yang sudah dimiliki, tetapi bentuk yang lebih rinci memerlukan analisis tambahan.
+
+**Kredit:** R1 §13.3, hlm. 331–333, penggunaan titik potong dan tanda untuk menggambar fungsi. Latihan berikut mengambil pola yang sama pada contoh bermultiplikitas berbeda.
+
+#### 9. Catatan istilah dan cara mengetahui hasil
+
+- **Derajat** (*degree*) berkaitan dengan tingkatan, dari akar Latin *gradus*, langkah. Definisi kita membatasi pangkat tertinggi bersuku nonnol.
+- **Koefisien** (*coefficient*) memuat gagasan bekerja bersama; dalam satu suku, angka tersebut mengalikan bagian pangkat.
+- **Faktor** berasal dari Latin *factor*, pembuat atau pelaku. Dalam perkalian, faktor merupakan bagian yang membentuk hasil kali.
+- **Sisa** (*remainder*) berkaitan dengan *remain*, yang masih tertinggal. Pada algoritma polinomial sisa harus memenuhi syarat derajat.
+- **Multiplikitas** berbeda dari jumlah akar berbeda; istilah tersebut telah diberi makna pada bagian 6.
+- **Induksi** merujuk pada metode pembuktian basis dan langkah penerusan. Dalam bab ini bukan generalisasi dari percobaan contoh.
+- **Ekuivalensi** berarti dua pernyataan mengimplikasikan satu sama lain. Teorema faktor terbukti di kedua arah.
+
+Rujukan leksikal: [degree](https://www.merriam-webster.com/dictionary/degree), [coefficient](https://www.merriam-webster.com/dictionary/coefficient), [factor](https://www.merriam-webster.com/dictionary/factor), [remainder](https://www.merriam-webster.com/dictionary/remainder), [multiplicity](https://www.merriam-webster.com/dictionary/multiplicity), [induction](https://www.merriam-webster.com/dictionary/induction), [equivalent](https://www.merriam-webster.com/dictionary/equivalent), [MacTutor, Al-Khwarizmi](https://mathshistory.st-andrews.ac.uk/Biographies/Al-Khwarizmi/).
+
+Pembeda utama antara cara mengetahui:
+
+- Pembagian contoh memberi kandidat hasil bagi dan sisa. Pengalian balik serta syarat derajat memverifikasi kandidat itu.
+- Pembuktian penurunan derajat dan keunikan berlaku bagi seluruh kelas polinomial real, bukan satu contoh.
+- Evaluasi pada titik menentukan apakah titik tersebut akar. Menemukan beberapa akar saja tidak membuktikan tidak ada akar lain.
+- Batas jumlah akar adalah teorema tidak-lebih-dari, bukan teorema bahwa batas selalu dicapai.
+- Argumen tanda lokal menggunakan perkiraan eksplisit; tidak mengandalkan penampilan gambar atau teorema kalkulus yang belum dibuktikan.
+
+#### 10. Latihan bertingkat
+
+**Tingkat A — pembagian.**
+
+1. Bagilah $x^3+4x^2-2$ dengan $x+2$.
+
+2. Bagilah $2x^3-3x+1$ dengan $x^2+1$.
+
+3. Bagilah $3x^4-x^2+5$ dengan $x^2-1$.
+
+4. Bagilah $x^3-2x^2+4x-7$ dengan $x^3+1$.
+
+5. Bagilah $x^2-1$ dengan $x^4+3$.
+
+6. Bagilah $4x^2-6x+10$ dengan 2, lalu bagilah polinomial nol dengan $x^2+1$.
+
+7. Mengapa algoritma pembagian tidak berlaku jika pembagi adalah polinomial nol?
+
+8. Bagilah $6x^3+5x^2-4$ dengan $2x+1$.
+
+9. Bagilah $6x^4-5x^3+4x-1$ dengan $3x^2-1$.
+
+**Tingkat B — sisa, derajat dan Horner.**
+
+10. Temukan sisa $P=x^5-3x^2+2$ oleh $x+1$ tanpa pembagian panjang.
+
+11. Temukan sisa $P=4x^3+5x+3$ oleh $2x-1$.
+
+12. Tentukan $k$ agar sisa $2x^2+kx+3$ oleh $x-2$ sama dengan 1.
+
+13. Tentukan derajat hasil kali $(2x^5-x)(-3x^3+x+2)$ serta koefisien utamanya.
+
+14. Sebuah identitas $P=DQ+R$ mempunyai $\deg R=\deg D$. Bolehkah pasangan itu disebut hasil algoritma pembagian?
+
+15. Buktikan hasil pembagian $P=DQ+R$ memenuhi $\deg Q=\deg P-\deg D$ bila $\deg P\ge\deg D$ dan keduanya nonnol.
+
+16. Gunakan Horner untuk menghitung $P(-2)$ bagi $P(x)=x^4+x^2-3x+2$.
+
+17. Gunakan tabel yang sama untuk mendapatkan hasil bagi pada pembagian latihan 16 oleh $x+2$.
+
+18. Periksa identitas $x^4-16=(x-2)(x^3+2x^2+4x+8)$.
+
+**Tingkat C — faktor dan akar.**
+
+19. Apakah $x+3$ faktor dari $x^3+2x^2-5x-6$?
+
+20. Faktorkan polinomial latihan 19 sepenuhnya di real.
+
+21. Tuliskan faktor linear real dari $2x^2+2x-1$.
+
+22. Tentukan faktor linear real dari $3x^2-12x+12$.
+
+23. Apakah $2x^2+4x+3$ memiliki faktor linear real?
+
+24. Tentukan semua akar real $x^6-64$.
+
+25. Tentukan semua akar real $x^7+128$.
+
+26. Tentukan semua akar real $x^{10}+1$.
+
+27. Jika akar bulat nonnol $c$ dari $3x^3+4x^2-x-10$ ada, daftar kandidatnya.
+
+28. Buat polinomial derajat 4 yang mempunyai empat akar real berbeda -3,-1,0,5, dengan koefisien utama 2.
+
+29. Buat polinomial derajat 6 tanpa akar real.
+
+30. Buat polinomial derajat 7 dengan tepat satu akar real 4.
+
+31. Dua polinomial berderajat paling tinggi 3 sama nilainya pada 0,1,2,3. Apakah harus identik?
+
+32. Beri dua polinomial berbeda berderajat paling tinggi 3 yang sama nilainya pada 0,1,2.
+
+33. Buktikan bahwa polinomial kubik yang difaktorkan menjadi dua faktor nonkonstan real pasti memiliki akar real.
+
+**Tingkat D — multiplikitas serta tanda.**
+
+34. Tentukan akar dan multiplikitas real $P=(x-5)^2(x+1)^4(x^2+2)$.
+
+35. Tentukan akar dan multiplikitas $P=x^5-6x^4+12x^3-8x^2$.
+
+36. Tentukan tanda dekat akar 0 dari $P=-x^3(x+2)^2$.
+
+37. Tentukan tanda dekat akar -2 dari polinomial latihan 36.
+
+38. Untuk $Q(1+t)=3-4t+2t^2$, beri jarak positif cukup kecil agar tanda $Q$ sama dengan tanda $Q(1)$.
+
+39. Buat tabel tanda $F=(x+2)^2(x-1)(x-3)$. Tentukan $F>0$.
+
+40. Untuk latihan 39, cari semua $F\le0$.
+
+41. Tentukan semua $x$ dengan $-(x+1)^3(x-2)^2>0$.
+
+42. Jika polinomial derajat 5 memiliki tiga akar berbeda dengan multiplikitas 2,2,2, apakah mungkin?
+
+#### 11. Pembahasan latihan
+
+1. Koefisien pembilang $1,4,0,-2$. Pembagi memberi $c=-2$. Horner menghasilkan $1,2,-4,6$. Jadi $Q=x^2+2x-4,R=6$. Periksa melalui $(x+2)(x^2+2x-4)+6$.
+
+2. Pilih $2x$ dari suku tertinggi, kurangkan $2x(x^2+1)$. Sisa $-5x+1$ berderajat 1. Hasil bagi $2x$, sisa $-5x+1$.
+
+3. Langkah pertama $3x^2$ menyisakan $2x^2+5$. Langkah kedua 2 menyisakan 7. Jadi $Q=3x^2+2,R=7$.
+
+4. Kedua suku tertinggi sama: hasil bagi 1. Kurangkan pembagi, sisa $-2x^2+4x-8$.
+
+5. Derajat pembilang 2 lebih rendah daripada pembagi 4. Jadi $Q=0,R=x^2-1$.
+
+6. Yang pertama $Q=2x^2-3x+5,R=0$. Yang kedua $Q=R=0$. Keduanya memenuhi syarat derajat sisa nol.
+
+7. Suku utama pembagi tidak dapat digunakan dalam langkah pembagian. Lebih mendasar, syarat pembagi nonnol gagal, dan $P=0Q+R$ tidak dapat menentukan $Q$ secara unik.
+
+8. Titik $c=-1/2$. Horner untuk pembagi monik memberi $6,2,-1, -7/2$. Maka hasil bagi terhadap $2x+1$ adalah $3x^2+x-1/2$, sisa $-7/2$. Verifikasi konstanta $-1/2-7/2=-4$.
+
+9. Pilih $2x^2$ menyisakan $-5x^3+2x^2+4x-1$. Pilih $-5x/3$ menyisakan $2x^2+7x/3-1$. Pilih $2/3$ menyisakan $7x/3-1/3$. Jadi $Q=2x^2-5x/3+2/3$, $R=7x/3-1/3$.
+
+10. $c=-1$. Sisa $P(-1)=-1-3+2=-2$.
+
+11. $c=1/2$. Sisa $4/8+5/2+3=6$.
+
+12. Teorema sisa memberi $8+2k+3=1$. Maka $2k=-10$, sehingga $k=-5$.
+
+13. Derajat 8, koefisien utama $2(-3)=-6$. Suku lain berderajat lebih rendah dan tidak dapat menghapus suku utama.
+
+14. Tidak, kecuali sisa nol (yang tidak mempunyai derajat seperti polinomial nonnol). Syarat sisa tidak terpenuhi; kurangi satu kelipatan suku utama pembagi untuk melanjutkan.
+
+15. Dalam kasus ini $Q\ne0$; jika nol, $P=R$ akan mempunyai derajat di bawah $D$. Derajat $DQ$ setidaknya derajat $D$, melebihi derajat sisa. Maka $\deg P=\deg D+\deg Q$.
+
+16. Koefisien $1,0,1,-3,2$. Penggandaan dengan -2 dan penjumlahan menghasilkan $1,-2,5,-13,28$. Nilainya 28.
+
+17. Empat angka pertama adalah koefisien hasil bagi $x^3-2x^2+5x-13$, sisa 28.
+
+18. Kalikan dan kurangkan: suku tengah $2x^3,4x^2,8x$ saling menghapus; yang tersisa $x^4-16$. Ini kasus selisih pangkat empat.
+
+19. Evaluasi pada -3: $-27+18+15-6=0$. Ya. Hasil bagi Horner $x^2-x-2$.
+
+20. $x^2-x-2=(x-2)(x+1)$. Jadi faktor lengkap $(x+3)(x-2)(x+1)$; akar -3,2,-1.
+
+21. Diskriminan $4+8=12$. Akar $(-2\pm\sqrt{12})/4=(-1\pm\sqrt3)/2$. Maka $2(x-(-1+\sqrt3)/2)(x-(-1-\sqrt3)/2)$.
+
+22. Lengkapi kuadrat: $3(x-2)^2$. Akar 2 adalah akar ganda.
+
+23. Tidak, sebab $2(x+1)^2+1>0$ untuk semua real.
+
+24. $|x|^6=64=2^6$, sehingga $|x|=2$. Kedua akar $-2,2$ memenuhi persamaan.
+
+25. $x^7=-128=-2^7$. Pangkat ganjil mempertahankan tanda dan naik secara ketat, sehingga hanya -2.
+
+26. Tidak ada. Pangkat genap nonnegatif, sehingga ekspresi setidaknya 1.
+
+27. Suku konstanta -10. Kandidat pembagi bulat nonnol: $\pm1,\pm2,\pm5,\pm10$. Daftar belum merupakan daftar akar; evaluasi masih diperlukan.
+
+28. $P(x)=2(x+3)(x+1)x(x-5)$. Hasil kali memberi derajat 4 dan akar tepat keempat titik.
+
+29. Contoh $(x^2+3)^3$, selalu positif dan berderajat 6.
+
+30. Contoh $(x-4)(x^2+5)^3$. Faktor kuadrat selalu positif sehingga hanya 4.
+
+31. Ya. Selisihnya memiliki empat akar berbeda, melampaui derajat 3 jika nonnol. Jadi selisih polinomial nol.
+
+32. Misalnya $A=x(x-1)(x-2)$ dan $B=0$. Pada ketiga masukan keduanya nol, tetapi $A(3)=6\ne0$.
+
+33. Jumlah derajat faktor 3, jadi salah satunya berderajat 1. Faktor linear mempunyai akar real; titik tersebut juga membuat produk nol.
+
+34. Akar 5 bermultiplikitas 2, akar -1 bermultiplikitas 4. Faktor tersisa nonnol pada kedua akar, dan kuadrat tambah 2 selalu positif.
+
+35. Keluarkan $x^2$: $P=x^2(x^3-6x^2+12x-8)=x^2(x-2)^3$. Akar 0 dengan 2, akar 2 dengan 3.
+
+36. Faktor tersisa $-(x+2)^2$ negatif di dekat 0. Pangkat 3 ganjil: di kiri hasil positif, di kanan negatif. Di 0 nilainya nol.
+
+37. Faktor $(x+2)^2$ genap, faktor tersisa $-x^3$ positif dekat -2. Hasil positif pada kedua sisi, nol di akar.
+
+38. $B=6$. Jika $|t|<\min(1,3/12)=1/4$, perubahan $|Q(1+t)-3|<1.5$. Maka $Q(1+t)>0$.
+
+39. Akar -2 genap, 1 dan 3 ganjil. Untuk interval dari kiri ke kanan tanda $+,+,-,+$. Jadi $(-\infty,-2)\cup(-2,1)\cup(3,\infty)$.
+
+40. Wilayah negatif $(1,3)$ ditambah semua akar. Hasil $\{-2\}\cup[1,3]$.
+
+41. Akar -1 ganjil, 2 genap. Faktor kuadrat positif kecuali di 2. Produk positif ketika $x+1<0$, yaitu $(-\infty,-1)$.
+
+42. Tidak. Jumlah multiplikitas 6 melebihi derajat 5. Teorema batas jumlah multiplikitas melarangnya.
+
+#### 12. Evaluasi mandiri
+
+Kerjakan tanpa melihat kunci. Catat hasil bagi dan sisa, periksa hasil dengan pengalian balik, serta tulis alasan batas akar dan tanda setiap interval.
+
+1. Bagilah $4x^4+2x^3-3x^2+1$ dengan $2x^2+1$. Tunjukkan hasil bagi dan sisa.
+
+2. Untuk $P(x)=2x^4-x^3+3x-8$, tentukan sisa dan hasil bagi pembagian oleh $x-2$ dengan Horner.
+
+3. Tentukan nilai $a$ supaya $x+2$ membagi $x^3+ax^2-3x+6$.
+
+4. Buktikan bahwa $a(x-c)$ dengan $a\ne0$ membagi polinomial $P$ jika dan hanya jika $P(c)=0$.
+
+5. Buktikan dua polinomial nonnol berderajat paling tinggi 5 yang sama pada enam titik berbeda identik.
+
+6. Buat tiga contoh polinomial derajat 8 dengan tepat nol, satu, dan delapan akar real berbeda.
+
+7. Faktorkan $x^4-6x^3+13x^2-12x+4$ dan berikan semua multiplikitas.
+
+8. Untuk $P=(x+1)^3(x-2)^2(x-4)$, buat tabel tanda dan cari $P\ge0$.
+
+9. Misalkan $Q(c+t)=-4+2t-3t^2+t^3$. Berikan jarak lokal agar $Q$ tetap negatif; lalu jelaskan pola tanda $(x-c)^4Q(x)$.
+
+10. Apakah polinomial nonnol berderajat 4 dengan enam akar berbeda mungkin? Bagaimana dengan polinomial nol? Apakah hasil ini membuktikan semua polinomial derajat 4 memiliki empat akar kompleks?
+
+#### 13. Pembahasan evaluasi dan audit sumber
+
+1. Pilih $2x^2$ menyisakan $2x^3-5x^2+1$. Pilih $x$ menyisakan $-5x^2-x+1$. Pilih $-5/2$ menyisakan $-x+7/2$. Hasil bagi $2x^2+x-5/2$, sisa $-x+7/2$.
+
+2. Koefisien $2,-1,0,3,-8$ menghasilkan $2,3,6,15,22$. Hasil bagi $2x^3+3x^2+6x+15$ dan sisa 22.
+
+3. Evaluasi pada -2 memberi $-8+4a+6+6=4a+4$. Agar sisa nol, diperlukan $a=-1$.
+
+4. Jika membagi, $P=a(x-c)Q$ dan evaluasi pada $c$ nol. Sebaliknya, teorema faktor memberi $P=(x-c)S=a(x-c)(S/a)$. Karena $a\ne0$, $S/a$ polinomial.
+
+5. Selisih berderajat paling tinggi 5 jika nonnol; ia memiliki enam akar berbeda. Teorema batas akar memberi kontradiksi. Jadi selisih polinomial nol.
+
+6. Nol: $(x^2+7)^4$. Satu: $x^2(x^2+7)^3$. Delapan: $\prod_{j=1}^8(x-j)$. Sifat setiap faktor memastikan tidak ada akar real lain.
+
+7. Pembagian pertama dan kedua oleh $x-1$ memberi faktor $(x-1)^2$ serta sisa faktor $x^2-4x+4=(x-2)^2$. Jadi akar 1 dan 2 masing-masing bermultiplikitas 2.
+
+8. Akar -1,2,4 dengan multiplikitas 3,2,1. Dari kiri ke kanan tanda $+,-,-,+$; pada akar nilai nol. Jadi $(-\infty,-1]\cup\{2\}\cup[4,\infty)$.
+
+9. Jumlah magnitudo koefisien nonkonstanta $B=6$. Untuk $|t|<1/3$, perubahan kurang dari 2 dan $Q<0$. Faktor pangkat 4 positif di kedua sisi, sehingga produk negatif di kedua sisi dan nol tepat di akar.
+
+10. Tidak untuk polinomial nonnol: batas empat akar berlaku. Polinomial nol memiliki semua real sebagai akar dan tak diberi derajat 4. Batas akar bukan teorema keberadaan akar kompleks; Teorema Dasar Aljabar belum dibuktikan di bab ini.
+
+##### Audit cakupan dan sumber
+
+- **PC04.04:** Bagian 1–3 memuat algoritma pembagian umum, kasus nol/konstanta, bukti keberadaan dan keunikan, pembagi linear umum, skema Horner, pembagian sintetis, teorema sisa dengan dua pembuktian.
+- **PC04.05:** Bagian 4–5 memuat ekuivalensi teorema faktor, aplikasi faktor kuadrat dan pangkat, akar bulat dan pembagi suku konstanta, batas akar berbeda melalui induksi, koefisien unik, kecocokan pada titik berbeda, contoh nol/satu/maksimum akar serta konteks kubik terfaktor.
+- **PC04.06:** Bagian 6–8 memuat definisi multiplikitas maksimum, jumlah multiplikitas, bukti kestabilan tanda lokal tanpa turunan, persilangan/sentuhan sebagai fenomena tanda, tabel tanda dan pertidaksamaan ketat/tidak ketat.
+- **Bukti sumber:** R1 §13.2 hlm. 318–329 (PDF Library 334–345), §13.3 hlm. 330–333 (PDF 346–349), R4 Bab 3 problem 7(a–d), hlm. 49–50 (PDF 68–69) dan Bab 4 hlm. 60–65 (PDF 79–84) dibaca ulang. R2 §8.10 hlm. 618–628 telah diaudit pada Basic Math. Pada contoh pembagian R1 hlm. 325, transkripsi OCR tidak konsisten pada tanda sisa dan bentuk pembagi; tidak ada reproduksi contoh tersebut. Semua identitas dalam bab ini dihitung ulang. Materi operasi fungsi rasional dari akhir §13.2 telah dialokasikan pada bagian rasional dan tidak diperlakukan sebagai unit baru yang selesai dalam bab ini.
+- Ada 42 latihan dan 10 evaluasi dengan pembahasan masing-masing. Pembuktian nilai antara, keberadaan akar kompleks, dan turunan tidak diklaim telah dilakukan.
+
+### Bab PC 4.1 C — Pertumbuhan polinomial, interpolasi, dan beda berhingga
+
+Sebuah polinomial dapat digunakan untuk dua tujuan yang tampak bertentangan. Kita dapat mempelajari bagaimana nilainya tumbuh sangat jauh dari titik asal. Kita juga dapat membuat polinomial yang tepat melewati beberapa titik yang berdekatan.
+
+Dalam bab ini, kita membuktikan kedua kemampuan tersebut, lalu memeriksa keterbatasannya. Kecocokan dengan data tertentu tidak memberikan hak untuk mengabaikan perilaku di luar data itu.
+
+#### 1. Mengapa suku utama mendominasi?
+
+**Kredit sumber:** R4, Michael Spivak, *Calculus* edisi keempat (2008), Bab 4 hlm. 60–65; R7, Courant–Robbins, revisi Ian Stewart, *What Is Mathematics?* edisi kedua (1996), Bab VI §§2–3 hlm. 289–310; R1, Serge Lang, *Basic Mathematics* (1971), §§13.2–13.3 hlm. 318–333.
+
+Misalkan $P$ polinomial real bukan nol dengan derajat $n\ge1$:
+
+```math
+P(x)=a_nx^n+a_{n-1}x^{n-1}+\cdots+a_0,\qquad a_n\ne0.
+```
+
+Suku $a_nx^n$ disebut **suku utama** atau suku berderajat tertinggi (*leading term*). Bilangan $a_n$ adalah koefisien utama.
+
+Kata *dominasi* di sini tidak menyatakan bahwa suku lain dapat langsung dihapus. Maksudnya adalah bahwa relatif terhadap suku utama, pengaruh gabungan suku lain dapat dibuat sekecil yang diinginkan dengan memilih $\lvert x\rvert$ cukup besar.
+
+##### 1.1 Menulis bagian utama dan sisanya
+
+Ambil contoh:
+
+```math
+P(x)=3x^4-5x^3+7x-2.
+```
+
+Bagian utama adalah $3x^4$, dan sisanya $R(x)=-5x^3+7x-2$. Pada $x=1$, bagian utama tiga, tetapi sisanya nol. Pada $x=2$, bagian utama 48 dan sisanya $-28$; sisanya belum dapat diabaikan.
+
+Untuk $x=100$, bagian utama $300\,000\,000$ dan besar sisa sekitar lima juta. Bagian utama jauh lebih besar, walaupun selisih absolut tetap besar. Ini menunjukkan mengapa kita perlu membedakan galat absolut dari galat relatif.
+
+##### 1.2 Batas untuk semua masukan yang cukup besar
+
+Secara umum tulis:
+
+```math
+R(x)=a_{n-1}x^{n-1}+\cdots+a_0.
+```
+
+Definisikan konstanta tak negatif:
+
+```math
+C=\sum_{k=0}^{n-1}\lvert a_k\rvert.
+```
+
+Jika $\lvert x\rvert\ge1$, maka untuk setiap $0\le k\le n-1$:
+
+```math
+\lvert x\rvert^k\le\lvert x\rvert^{n-1}.
+```
+
+Dengan ketaksamaan segitiga:
+
+```math
+\begin{aligned}
+\lvert R(x)\rvert
+&\le\sum_{k=0}^{n-1}\lvert a_k\rvert\lvert x\rvert^k\\
+&\le C\lvert x\rvert^{n-1}.
+\end{aligned}
+```
+
+Karena suku utama bukan nol pada $\lvert x\rvert\ge1$, kita bisa membaginya:
+
+```math
+\left\lvert\frac{R(x)}{a_nx^n}\right\rvert
+\le\frac{C}{\lvert a_n\rvert\lvert x\rvert}.
+```
+
+Ini batas matematis yang berlaku untuk semua masukan dengan besar mutlak sedikitnya satu. Tidak bergantung pada sketsa atau pengamatan beberapa titik.
+
+##### 1.3 Membuat rasio mendekati satu
+
+Dari $P(x)=a_nx^n+R(x)$, diperoleh:
+
+```math
+\left\lvert\frac{P(x)}{a_nx^n}-1\right\rvert
+\le \frac{C}{\lvert a_n\rvert\lvert x\rvert}.
+```
+
+Jika toleransi yang kita inginkan adalah $\varepsilon>0$, pilih $\lvert x\rvert>\max\{1,C/(\lvert a_n\rvert\varepsilon)\}$. Batas kanan menjadi lebih kecil dari $\varepsilon$; jika $C=0$, perbedaannya sudah nol.
+
+Dengan bahasa limit yang akan diformalkan pada bab berikutnya, rasio $P(x)/(a_nx^n)$ mendekati satu ketika $\lvert x\rvert$ membesar tanpa batas. Kita telah membuktikan versi toleransi secara aljabar, bukan hanya mengucapkan bahwa suku utama lebih besar.
+
+Untuk contoh $P(x)=3x^4-5x^3+7x-2$, jumlah nilai mutlak koefisien sisa adalah $C=14$. Agar galat relatif terhadap suku utama kurang dari satu persen, cukup ambil $\lvert x\rvert>14/(3\cdot0.01)$, yakni lebih dari $466\frac23$.
+
+Ambang itu tidak harus merupakan ambang terkecil. Kita mencari jaminan yang dapat dibuktikan tanpa mengetahui nilai persis semua masukan.
+
+##### 1.4 Dominasi relatif bukan selisih absolut kecil
+
+Pertimbangkan $Q(x)=x^3+100x^2$. Untuk masukan besar, rasionya terhadap $x^3$ adalah $1+100/x$, yang mendekati satu.
+
+Namun selisih absolutnya dari suku utama adalah $100x^2$, yang membesar. Jadi polinomial dan suku utama mungkin mempunyai skala pertumbuhan sama secara relatif tetapi tetap berbeda sangat jauh dalam nilai absolut.
+
+Perbedaan ini penting ketika nanti kita membahas asimtot. Selisih relatif kecil tidak membuktikan bahwa jarak vertikal grafik dari suatu garis atau kurva mendekati nol.
+
+#### 2. Tanda dan perilaku ujung grafik
+
+Perilaku ujung (*end behavior*) menjelaskan arah nilai fungsi ketika masukan bergerak sangat jauh ke kanan atau ke kiri.
+
+##### 2.1 Tanda pada kedua ujung
+
+Ambil $\lvert x\rvert>\max\{1,2C/\lvert a_n\rvert\}$. Dari batas bagian sebelumnya:
+
+```math
+\left\lvert\frac{P(x)}{a_nx^n}-1\right\rvert<\frac12.
+```
+
+Maka rasio $P(x)/(a_nx^n)$ berada di antara $1/2$ dan $3/2$, sehingga positif. Dengan demikian $P(x)$ dan suku utamanya mempunyai tanda yang sama untuk semua masukan di luar ambang tersebut.
+
+Bahkan kita memperoleh batas besar:
+
+```math
+\lvert P(x)\rvert>\frac{\lvert a_n\rvert}{2}\lvert x\rvert^n.
+```
+
+Bagi setiap batas besar $M>0$, pilih $\lvert x\rvert$ lebih besar pula dari $(2M/\lvert a_n\rvert)^{1/n}$. Maka $\lvert P(x)\rvert>M$.
+
+Inilah arti pertumbuhan tanpa batas dalam hal ini: sebesar apa pun batas yang ditentukan terlebih dahulu, kita dapat melampauinya secara terjamin dengan masukan yang cukup jauh.
+
+##### 2.2 Empat pola umum
+
+Untuk $x$ jauh ke kanan, $x^n>0$, sehingga tanda polinomial mengikuti tanda $a_n$.
+
+Untuk $x$ jauh ke kiri, tanda $x^n$ positif bila $n$ genap dan negatif bila $n$ ganjil.
+
+| Derajat | Tanda koefisien utama | Ujung kiri | Ujung kanan |
+| --- | --- | --- | --- |
+| Genap (derajat positif) | Positif | menuju $+\infty$ | menuju $+\infty$ |
+| Genap (derajat positif) | Negatif | menuju $-\infty$ | menuju $-\infty$ |
+| Ganjil | Positif | menuju $-\infty$ | menuju $+\infty$ |
+| Ganjil | Negatif | menuju $+\infty$ | menuju $-\infty$ |
+
+Istilah “menuju $+\infty$” berarti nilai akhirnya melebihi setiap batas real yang telah ditetapkan, bukan bahwa fungsi bernilai suatu bilangan real bernama tak hingga. “Menuju $-\infty$” adalah pasangan arah negatifnya.
+
+Tabel berlaku untuk derajat positif. Polinomial konstan, termasuk polinomial nol, tetap pada satu ketinggian di seluruh real.
+
+##### 2.3 Terbatas dan tidak terbatas
+
+Suatu fungsi $f$ disebut terbatas jika terdapat $B\ge0$ sehingga $\lvert f(x)\rvert\le B$ bagi setiap masukan dalam domain. Terbatas dari atas berarti ada $B$ dengan $f(x)\le B$; terbatas dari bawah berarti ada $A$ dengan $f(x)\ge A$.
+
+Setiap polinomial berderajat positif **tidak terbatas** pada seluruh real, karena besar nilainya akhirnya melebihi setiap batas.
+
+Tetapi sebuah polinomial berderajat genap dan koefisien utama positif terbatas dari bawah. Buktinya, pilih ambang $T\ge1$ yang menjamin $P(x)>0$ untuk $\lvert x\rvert>T$. Untuk bagian tengah $\lvert x\rvert\le T$, gunakan batas berikut:
+
+```math
+\lvert P(x)\rvert
+\le\sum_{k=0}^n\lvert a_k\rvert T^k=B.
+```
+
+Maka $P(x)\ge-B$ pada bagian tengah, dan juga di luar bagian tengah karena nilainya positif. Jadi $-B$ merupakan batas bawah global. Dengan mengganti tanda $P$, terbukti bahwa polinomial berderajat genap dengan koefisien utama negatif terbatas dari atas.
+
+Untuk derajat ganjil, kedua arah nilai tak hingga berlainan tanda, sehingga fungsi tidak terbatas dari atas maupun dari bawah.
+
+Kita belum membuktikan bahwa suatu batas terbaik benar-benar dicapai oleh fungsi, misalnya bahwa polinomial berderajat genap dengan koefisien utama positif memiliki suatu titik minimum. Itu memerlukan sifat kontinu dan teorema nilai ekstrem, yang akan dipelajari secara formal. Jangan menyamakan keberadaan batas dengan keberadaan titik yang mencapai batas tersebut.
+
+##### 2.4 Membandingkan dua polinomial
+
+Jika $P,Q$ bukan nol, dengan derajat $m,n$ dan koefisien utama $a,b$, maka untuk $\lvert x\rvert$ cukup besar keduanya mempunyai tanda yang sama dengan suku utama masing-masing.
+
+Kita dapat menulis:
+
+```math
+\frac{P(x)}{Q(x)}
+=\frac{a}{b}x^{m-n}
+ \frac{P(x)/(ax^m)}{Q(x)/(bx^n)}.
+```
+
+Kedua rasio kecil di ruas kanan mendekati satu, dan penyebutnya akhirnya tidak nol. Karena itu:
+
+- Jika $m<n$, rasio $P/Q$ mendekati nol.
+- Jika $m=n$, rasio $P/Q$ mendekati $a/b$.
+- Jika $m>n$, besar mutlak rasio akhirnya membesar tanpa batas, dengan tanda mengikuti $(a/b)x^{m-n}$.
+
+Alasan intuitif dan aljabarnya sama: rasio terakhir dapat dibatasi dekat satu, misalnya antara $1/3$ dan $3$, dengan memilih kedua rasio individual berada antara $1/2$ dan $3/2$. Pada kasus derajat sama, jika bagian normalisasi ditulis $1+r$ dan $1+s$, selisih dari satu adalah $(r-s)/(1+s)$, yang besar mutlaknya dibatasi $2(\lvert r\rvert+\lvert s\rvert)$ saat $\lvert s\rvert<1/2$. Karena $r,s$ dapat dibuat sekecil yang diperlukan, hasil itu sah.
+
+Ini merupakan pengantar rasio pertumbuhan. Analisis domain rasional, lubang dan asimtot akan diperdalam di bab selanjutnya.
+
+##### 2.5 Perilaku ujung tidak menentukan seluruh grafik
+
+Polinomial berikut memiliki derajat dan suku utama sama:
+
+```math
+F(x)=x^4,\qquad G(x)=x^4-10x^2+9.
+```
+
+Keduanya menuju nilai positif tanpa batas pada kedua ujung. Tetapi $F$ memiliki satu akar real berbeda, yaitu nol. Sedangkan $G=(x^2-1)(x^2-9)$ memiliki empat akar real berbeda, yaitu $-3,-1,1,3$.
+
+Contoh itu menunjukkan bahwa perilaku ujung tidak menentukan jumlah akar, titik balik, atau bentuk interior. R4 memberi gambaran umum mengenai kemungkinan puncak dan lembah polinomial pada hlm. 61, tetapi pembuktian yang berkaitan dengan turunan sengaja ditunda di sana. Kita pun tidak mengklaim suatu jumlah maksimum titik balik berdasarkan perkiraan gambar.
+
+Untuk sketsa awal, gunakan perilaku ujung bersama akar yang diketahui, tanda antarakar, dan beberapa nilai terpilih. Sifat yang belum dibuktikan harus tetap dibedakan dari hasil aljabar.
+
+#### 3. Interpolasi Lagrange: menyusun polinomial dari titik data
+
+**Kredit sumber:** R4 Bab 3 soal 6 hlm. 49 (PDF 68), serta soal 7 hlm. 49–50 (PDF 68–69) untuk teorema faktor dan batas akar. R1 §13.2 hlm. 318–322 memberikan prasyarat keunikan dan batas akar.
+
+Kita telah mempelajari interpolasi linear dari dua titik. Bagaimana jika terdapat tiga, empat, atau lebih titik data?
+
+Diberikan $n$ masukan real yang berbeda:
+
+```math
+x_1,x_2,\ldots,x_n.
+```
+
+Untuk masing-masing masukan diketahui hasil:
+
+```math
+y_1,y_2,\ldots,y_n.
+```
+
+Kita mencari polinomial $P$ yang memenuhi $P(x_i)=y_i$ bagi setiap $i$.
+
+**Interpolasi** menyusun fungsi yang cocok dengan data pada titik yang diberikan; istilah ini telah kita kenal dari interpolasi linear. **Lagrange** adalah nama Joseph-Louis Lagrange, yang digunakan sebagai eponim untuk formula di bawah ini. Nama formula bukan pengganti pembuktiannya.
+
+##### 3.1 Fungsi basis: satu titik aktif, lainnya nol
+
+Untuk setiap indeks $i$, kita ingin membuat polinomial $L_i$ yang bernilai satu pada $x_i$ dan nol pada semua $x_j$ lain.
+
+Mulailah dengan hasil kali:
+
+```math
+\prod_{\substack{1\le j\le n\\j\ne i}}(x-x_j).
+```
+
+Simbol $\prod$ (huruf Yunani pi besar) berarti hasil kali, sebagaimana $\sum$ berarti jumlah. Batas indeks menentukan faktor yang harus dikalikan; indeks $j=i$ dikeluarkan.
+
+Jika kita memasukkan $x=x_k$ untuk $k\ne i$, salah satu faktor ialah $x_k-x_k=0$. Seluruh hasil kali nol.
+
+Jika $x=x_i$, semua faktor tidak nol karena masukan berbeda. Jadi kita dapat membagi dengan nilai hasil kali di $x_i$ untuk mendapatkan nilai satu.
+
+```math
+\boxed{
+L_i(x)=\prod_{\substack{1\le j\le n\\j\ne i}}
+\frac{x-x_j}{x_i-x_j}.
+}
+```
+
+Tepat $n-1$ faktor linear ada pada produk itu. Penyebut merupakan konstanta bukan nol. Maka $L_i$ berderajat tepat $n-1$.
+
+Ketika $n=1$, hasil kali kosong didefinisikan satu, sehingga $L_1=1$ dan rumus tetap berlaku.
+
+##### 3.2 Menggabungkan fungsi basis
+
+Kita telah memperoleh:
+
+```math
+L_i(x_k)=
+\begin{cases}
+1,&i=k,\\
+0,&i\ne k.
+\end{cases}
+```
+
+Kalikan setiap fungsi basis dengan hasil yang ingin ditempatkan pada titiknya. Kemudian jumlahkan.
+
+```math
+\boxed{P(x)=\sum_{i=1}^n y_i L_i(x).}
+```
+
+Masukkan $x=x_k$. Semua suku dengan indeks selain $k$ hilang, dan suku yang tersisa adalah $y_kL_k(x_k)=y_k$.
+
+Jadi formula tersebut membuktikan keberadaan polinomial interpolasi.
+
+Karena setiap basis berderajat $n-1$, jumlahnya berderajat **paling tinggi** $n-1$. Derajatnya bisa lebih rendah jika koefisien pangkat tertinggi saling menghapus, atau jika semua hasil nol. Inilah batas yang perlu disebut ketika membaca instruksi sumber tentang derajat $n-1$.
+
+##### 3.3 Contoh tiga masukan berbeda
+
+Diberikan data $(-1,4),(1,2),(3,8)$. Karena ada tiga masukan berbeda, kita mencari polinomial berderajat paling tinggi dua.
+
+Untuk masukan $-1$, fungsi basis:
+
+```math
+L_1(x)=\frac{(x-1)(x-3)}{(-1-1)(-1-3)}
+      =\frac{(x-1)(x-3)}8.
+```
+
+Untuk masukan $1$:
+
+```math
+L_2(x)=\frac{(x+1)(x-3)}{(1+1)(1-3)}
+      =-\frac{(x+1)(x-3)}4.
+```
+
+Untuk masukan $3$:
+
+```math
+L_3(x)=\frac{(x+1)(x-1)}{(3+1)(3-1)}
+      =\frac{(x+1)(x-1)}8.
+```
+
+Gabungkan hasil yang bersesuaian:
+
+```math
+\begin{aligned}
+P(x)&=4L_1(x)+2L_2(x)+8L_3(x)\\
+ &=\frac{(x-1)(x-3)}2
+   -\frac{(x+1)(x-3)}2
+   +(x+1)(x-1)\\
+ &=-(x-3)+x^2-1\\
+ &=x^2-x+2.
+\end{aligned}
+```
+
+Periksa ketiga titik:
+
+```math
+P(-1)=4,\qquad P(1)=2,\qquad P(3)=8.
+```
+
+Proses ini tidak menebak koefisien. Setiap bagian memiliki tugas untuk satu titik, dan gabungan akhirnya menyelesaikan semua tugas sekaligus.
+
+##### 3.4 Kasus derajat lebih rendah
+
+Untuk data $(0,2),(2,8),(5,17)$, tiga titik berada pada garis $y=3x+2$.
+
+Formula Lagrange dari tiga titik akan menghasilkan polinomial derajat paling tinggi dua, tetapi hasilnya harus sama dengan $3x+2$. Koefisien kuadrat akan hilang, karena polinomial derajat satu sudah memenuhi seluruh data.
+
+Jika semua hasil sama, fungsi konstan dapat menjadi interpolator. Jika semua hasil nol, jawabannya polinomial nol dalam kelas derajat paling tinggi $n-1$.
+
+Dengan demikian jumlah titik menentukan batas derajat yang menjamin keberadaan dan keunikan, bukan derajat persis solusi pada semua kumpulan data.
+
+##### 3.5 Keunikan dengan batas derajat
+
+Andaikan $P$ dan $Q$ keduanya polinomial berderajat paling tinggi $n-1$ yang cocok dengan data $n$ titik berbeda.
+
+Definisikan $S=P-Q$. Ia juga berderajat paling tinggi $n-1$, jika bukan nol. Tetapi bagi setiap $x_i$:
+
+```math
+S(x_i)=P(x_i)-Q(x_i)=y_i-y_i=0.
+```
+
+Jadi $S$ memiliki sedikitnya $n$ akar berbeda.
+
+Dari teorema akar yang telah kita buktikan di Basic Math, polinomial bukan nol berderajat $d$ mempunyai paling banyak $d$ akar berbeda. Ringkasnya, setiap akar yang berbeda memungkinkan kita mengeluarkan satu faktor linear melalui teorema faktor; setiap pengeluaran faktor mengurangi derajat satu, dan faktor dari akar lain bukan nol pada akar yang sedang dipertimbangkan.
+
+Maka suatu polinomial bukan nol berderajat paling tinggi $n-1$ tidak mungkin memiliki $n$ akar berbeda. Jadi $S$ harus identik nol, dan $P=Q$ sebagai fungsi.
+
+Hasilnya:
+
+```math
+\boxed{\text{Pada }n\text{ masukan berbeda, ada tepat satu interpolator berderajat }\le n-1.}
+```
+
+Jika batas derajat dihapus, bukan hanya satu polinomial yang cocok. Keunikan tadi tidak dapat dipindahkan ke kelas yang lebih besar tanpa pembuktian tambahan.
+
+##### 3.6 Mengapa masukan harus berbeda?
+
+Jika $x_i=x_j$ tetapi $y_i\ne y_j$, data itu meminta satu fungsi mempunyai dua hasil berbeda pada satu masukan. Tidak ada fungsi yang dapat memenuhi semua data tersebut.
+
+Jika $x_i=x_j$ dan $y_i=y_j$, data kedua hanyalah pengulangan syarat yang sama. Hilangkan pengulangan sebelum menerapkan formula Lagrange.
+
+Pada kedua kasus, memasukkannya begitu saja ke formula menghasilkan penyebut nol. Ini bukan masalah pembulatan; asumsi matematis formula telah dilanggar.
+
+#### 4. Beda berhingga dan pola barisan polinomial
+
+**Kredit sumber:** R7 Appendix, Arithmetic and Algebra, soal 5–6 hlm. 525–526 (PDF 550–551), dibaca melalui OCR dan audit. R4 Bab 3 soal 6–7 hlm. 49–50 untuk kaitan interpolasi dan batas akar.
+
+Misalkan kita mengamati polinomial pada masukan yang jaraknya tetap, misalnya bilangan asli berturut-turut. Alih-alih langsung membandingkan seluruh rumus, kita dapat mempelajari selisih hasil bertetangga.
+
+**Beda berhingga** (*finite difference*) berarti selisih yang dihitung dengan langkah tertentu, bukan langkah yang telah mencapai nol. Istilah ini adalah operasi diskret; ia berbeda dari turunan.
+
+##### 4.1 Menghitung tabel beda
+
+Ambil $P(x)=2x^2+x+3$. Evaluasi untuk masukan nol sampai empat.
+
+| $x$ | $P(x)$ | Beda pertama | Beda kedua |
+| --- | --- | --- | --- |
+| $0$ | $3$ | $3$ | $4$ |
+| $1$ | $6$ | $7$ | $4$ |
+| $2$ | $13$ | $11$ | $4$ |
+| $3$ | $24$ | $15$ | |
+| $4$ | $39$ | | |
+
+Pada baris $x=0$, beda pertama $P(1)-P(0)=6-3=3$. Pada baris berikutnya, beda pertama $P(2)-P(1)=13-6=7$.
+
+Beda kedua adalah selisih antara beda pertama bertetangga: $7-3=4$, $11-7=4$, dan $15-11=4$. Semuanya konstan.
+
+Polanya tidak kebetulan. Mari kita buktikan dengan rumus umum.
+
+##### 4.2 Operator beda dan penurunan derajat
+
+Operator beda maju dengan langkah $h\ne0$ didefinisikan sebagai:
+
+```math
+(\Delta_hP)(x)=P(x+h)-P(x).
+```
+
+Kata operator berarti aturan yang mengubah sebuah fungsi menjadi fungsi lain. Kita dapat menerapkannya berulang kali:
+
+```math
+\Delta_h^2P=\Delta_h(\Delta_hP),\qquad
+\Delta_h^3P=\Delta_h(\Delta_h^2P).
+```
+
+Pangkat pada simbol $\Delta_h$ dalam konteks ini berarti pengulangan operasi, bukan menguadratkan nilai beda.
+
+Ambil polinomial dengan derajat $n\ge1$ dan koefisien utama $a_n$.
+
+Gunakan teorema binomial untuk suku tertinggi:
+
+```math
+(x+h)^n-x^n
+=nhx^{n-1}+\binom n2h^2x^{n-2}+\cdots+h^n.
+```
+
+Untuk $n=1$, hasilnya hanya $h$. Secara umum, suku dari bagian $x^n$ saling menghapus, sementara koefisien utama yang tersisa adalah $nh$ pada pangkat $n-1$.
+
+Selisih dari semua suku asli yang berderajat lebih rendah mempunyai derajat paling tinggi $n-2$ (atau merupakan polinomial nol). Mereka tidak dapat menghapus suku baru $na_nhx^{n-1}$, karena $n,a_n,h$ tidak nol.
+
+Jadi:
+
+```math
+\deg(\Delta_hP)=n-1,
+\qquad
+\text{koefisien utamanya }na_nh.
+```
+
+Untuk polinomial konstan, beda pertamanya identik nol. Ini kasus terpisah, sebab derajat polinomial nol tidak kita tetapkan sebagai bilangan asli.
+
+##### 4.3 Beda berulang dan konstanta
+
+Terapkan hasil penurunan derajat secara berulang. Jika derajat awal $n$, setelah $k\le n$ operasi beda, koefisien utama menjadi:
+
+```math
+n(n-1)\cdots(n-k+1)a_nh^k.
+```
+
+Derajatnya $n-k$. Khususnya setelah $n$ operasi, kita memperoleh polinomial konstan bukan nol:
+
+```math
+\boxed{\Delta_h^nP=n!a_nh^n.}
+```
+
+Setelah satu operasi tambahan, hasilnya identik nol:
+
+```math
+\Delta_h^{n+1}P=0.
+```
+
+Untuk langkah satu dan polinomial $x^2$, beda kedua adalah $2!=2$. Untuk $x^3$, beda ketiga $3!=6$. Untuk $x^k$, beda ke-$k$ adalah $k!$, bukan nol, dan beda ke-$(k+1)$ nol.
+
+Itulah arti barisan aritmetika tingkat lebih tinggi dalam R7: beda pertama tetap pada tingkat satu, beda kedua tetap pada tingkat dua, dan seterusnya. Agar menyebut tingkat **tepat** $k$, beda ke-$k$ harus konstan tidak nol. Jika ia nol, tingkat aktual lebih rendah.
+
+Untuk polinomial $c_0+c_1x+\cdots+c_kx^k$, barisan nilainya pada masukan bulat berturut-turut mempunyai tingkat paling tinggi $k$. Tingkatnya tepat $k$ jika $c_k\ne0$.
+
+##### 4.4 Kebalikan: jika beda ke-$k$ tetap, apakah ada polinomial?
+
+Sekarang anggap kita diberikan barisan tak hingga $u_0,u_1,u_2,\ldots$, dan beda ke-$k$ konstan untuk semua posisi. Kita ingin membuktikan ada polinomial derajat paling tinggi $k$ yang menghasilkan seluruh barisan.
+
+Pertama, dengan beda maju langkah satu, konstanta pada beda ke-$k$ berarti beda ke-$(k+1)$ nol pada semua posisi.
+
+Kedua, gunakan interpolasi Lagrange untuk membuat polinomial $P$ berderajat paling tinggi $k$ yang memenuhi $P(j)=u_j$ untuk $j=0,\ldots,k$.
+
+Ketiga, definisikan barisan selisih $v_j=u_j-P(j)$. Nilai awal $v_0,\ldots,v_k$ semuanya nol. Beda ke-$(k+1)$ barisan $v$ nol karena kedua barisan pembentuk memiliki beda yang sama-sama nol pada tingkat itu.
+
+Kita perlu menunjukkan bahwa ini memaksa seluruh $v_j$ nol. Untuk melihat mekanismenya, periksa satu kasus:
+
+```math
+\begin{aligned}
+\Delta v_j&=v_{j+1}-v_j,\\
+\Delta^2v_j&=v_{j+2}-2v_{j+1}+v_j.
+\end{aligned}
+```
+
+Jika $\Delta^2v_j=0$, mengetahui dua nilai berturut-turut menentukan nilai berikutnya. Untuk tingkat umum, melalui induksi binomial:
+
+```math
+\Delta^m v_j=\sum_{r=0}^m(-1)^{m-r}\binom mr v_{j+r}.
+```
+
+Bukti ringkasnya: untuk $m=1$ formula sama dengan definisi beda. Terapkan operasi beda sekali lagi; kelompokkan suku berindeks sama dari dua jumlah, kemudian gunakan identitas Pascal pada koefisien binomial. Formula tingkat $m+1$ diperoleh.
+
+Koefisien $v_{j+m}$ dalam formula ini satu. Untuk $m=k+1$, jika $v_j,\ldots,v_{j+k}$ nol, persamaan beda ke-$(k+1)$ nol memaksa $v_{j+k+1}=0$ juga.
+
+Dengan induksi mulai dari $v_0,\ldots,v_k$, seluruh barisan selisih nol. Jadi $u_j=P(j)$ bagi setiap bilangan asli tak negatif $j$.
+
+Jika beda ke-$k$ konstan bukan nol, derajat $P$ tepat $k$, sebab derajat lebih rendah akan memberi beda ke-$k$ nol.
+
+Argumen ini membuktikan kebalikan untuk $k=2$, $k=3$, dan setiap bilangan asli positif $k$. Yang penting adalah asumsi bahwa beda tetap pada **seluruh** barisan, bukan hanya pada tabel berhingga yang kita lihat.
+
+##### 4.5 Menjumlahkan barisan aritmetika tingkat tinggi
+
+R7 Appendix soal 6 juga menanyakan apa yang terjadi ketika kita membentuk jumlah bertahap dari barisan dengan beda tingkat $k$.
+
+Definisikan:
+
+```math
+s_0=0,\qquad s_n=u_0+u_1+\cdots+u_{n-1}\quad(n\ge1).
+```
+
+Dari definisi, $s_{n+1}-s_n=u_n$. Jadi $\Delta s=u$.
+
+Jika $\Delta^ku$ konstan, maka:
+
+```math
+\Delta^{k+1}s=\Delta^ku
+```
+
+juga konstan. Dengan demikian barisan jumlah parsial mempunyai tingkat paling tinggi $k+1$. Jika tingkat $u$ tepat $k$, konstanta tersebut tidak nol, sehingga tingkat jumlah tepat $k+1$.
+
+Contoh: jumlah bilangan bulat tak negatif berturut-turut mempunyai tingkat dua, karena barisan $u_n=n$ mempunyai beda pertama satu dan beda kedua nol. Ini sejalan dengan formula $s_n=n(n-1)/2$.
+
+Kita membuktikan struktur derajat barisan jumlah tanpa perlu menebak formula untuk setiap jumlah terpisah.
+
+#### 5. Interpolasi dari tabel beda: bentuk maju Newton
+
+Bagian ini memperdalam hubungan antara beda berhingga dan interpolasi. Formula Lagrange bekerja pada masukan berbeda dengan jarak sembarang. Untuk masukan berjarak sama, tabel beda memberi konstruksi lain yang praktis.
+
+Nama Newton pada formula ini merupakan eponim untuk Isaac Newton. Kita gunakan istilah **basis binomial** karena bentuk polinomial yang dipakai mirip koefisien binomial.
+
+##### 5.1 Membuat basis yang sesuai dengan beda
+
+Tetapkan langkah masukan satu terlebih dahulu. Definisikan polinomial:
+
+```math
+B_0(t)=1,\qquad
+B_j(t)=\frac{t(t-1)\cdots(t-j+1)}{j!}\quad(j\ge1).
+```
+
+Untuk $j$ bulat positif, $B_j$ berderajat $j$. Pada masukan bulat tak negatif, ia adalah bentuk koefisien binomial $\binom tj$ ketika $t\ge j$, dan nol ketika $0\le t<j$.
+
+Kita memakai bentuk produk karena $t$ dapat berupa bilangan real, bukan hanya bilangan asli.
+
+Sekarang periksa bedanya:
+
+```math
+B_j(t+1)-B_j(t)=B_{j-1}(t)\qquad(j\ge1).
+```
+
+Untuk $j=1$, ini hanya $(t+1)-t=1$. Untuk $j\ge2$, kedua produk mempunyai faktor bersama $t(t-1)\cdots(t-j+2)/j!$. Setelah memfaktorkan, selisih faktor terakhir ialah $(t+1)-(t-j+1)=j$. Hasilnya tepat $B_{j-1}(t)$.
+
+Selain itu, beda dari $B_0=1$ adalah nol. Maka penerapan beda berulang pada basis sederhana: indeks berkurang satu setiap kali sampai mencapai konstanta, lalu nol.
+
+##### 5.2 Formula interpolasi maju
+
+Jika kita mempunyai data $u_0,\ldots,u_k$ pada masukan berurutan $0,\ldots,k$, buat beda maju dalam tabel.
+
+Definisikan:
+
+```math
+N(t)=\sum_{j=0}^k(\Delta^j u_0)B_j(t).
+```
+
+Di sini $\Delta^0u_0=u_0$. Koefisien setiap basis diambil dari nilai pertama pada kolom beda tingkat yang sesuai.
+
+Mengapa ini cocok dengan data?
+
+Karena $\Delta B_j=B_{j-1}$ dan $B_j(0)=0$ untuk $j>0$, menerapkan beda sebanyak $r$ kali lalu mengevaluasi di nol memberi tepat koefisien dari $B_r$:
+
+```math
+(\Delta^rN)(0)=\Delta^ru_0,\qquad 0\le r\le k.
+```
+
+Nilai awal beda menentukan data awal secara berturut-turut. Misalnya $N(0)=u_0$, lalu $N(1)-N(0)=u_1-u_0$ memaksa $N(1)=u_1$. Beda kedua menentukan $N(2)$ karena koefisien nilai terakhir satu. Formula beda umum di bagian 4.4 memberi alasan yang sama pada tiap tingkat.
+
+Jadi $N(j)=u_j$ untuk $j=0,\ldots,k$. Derajat $N$ paling tinggi $k$. Berdasarkan keunikan interpolasi pada $k+1$ titik berbeda, formula Newton ini menghasilkan polinomial yang sama dengan formula Lagrange.
+
+Untuk masukan berjarak $h\ne0$ mulai dari $x_0$, gunakan $t=(x-x_0)/h$ dan data $u_j$ yang sesuai dengan masukan $x_0+jh$. Langkah satu dalam parameter $t$ berarti langkah $h$ pada masukan asli.
+
+##### 5.3 Contoh lengkap dari tabel
+
+Diberikan data pada masukan $0,1,2,3$:
+
+| $x$ | $u_x$ | Beda pertama | Beda kedua | Beda ketiga |
+| --- | --- | --- | --- | --- |
+| $0$ | $1$ | $2$ | $4$ | $6$ |
+| $1$ | $3$ | $6$ | $10$ | |
+| $2$ | $9$ | $16$ | | |
+| $3$ | $25$ | | | |
+
+Ambil nilai pertama dari setiap kolom: satu, dua, empat, enam. Maka:
+
+```math
+\begin{aligned}
+N(t)&=1+2t+4\frac{t(t-1)}2
+      +6\frac{t(t-1)(t-2)}6\\
+ &=1+2t+2t(t-1)+t(t-1)(t-2)\\
+ &=t^3-t^2+2t+1.
+\end{aligned}
+```
+
+Cek pada masukan tiga: $27-9+6+1=25$. Pada masukan dua: $8-4+4+1=9$. Masukan nol dan satu juga sesuai.
+
+Jika kita **berasumsi** polinomial itu berlaku di luar data, prediksi nilai pada masukan empat adalah $64-16+8+1=57$. Tetapi kita belum mengetahui bahwa data baru yang benar pasti 57.
+
+#### 6. Kecocokan data dan keterbatasan prediksi
+
+Ekstrapolasi (*extrapolation*) berarti menggunakan model di luar rentang masukan data yang mendasarinya. Awalan *extra-* menandai gagasan “di luar”. Interpolasi sebaliknya memakai masukan di dalam rentang data.
+
+Keduanya dapat dilakukan secara komputasional. Keduanya tetap memerlukan alasan kuantitatif apabila ingin menilai galat terhadap fungsi yang sesungguhnya.
+
+##### 6.1 Tak hingga banyak polinomial melalui data yang sama
+
+Misalkan $P$ adalah interpolator Lagrange untuk $n$ titik. Definisikan:
+
+```math
+W(x)=\prod_{i=1}^n(x-x_i).
+```
+
+Polinomial $W$ nol tepat di semua titik data. Untuk setiap polinomial $H$:
+
+```math
+Q(x)=P(x)+W(x)H(x)
+```
+
+juga cocok dengan data yang sama.
+
+Bahkan bentuk ini mencakup seluruh polinomial lain yang cocok. Jika $Q(x_i)=P(x_i)$, maka $Q-P$ memiliki semua akar berbeda $x_i$. Dengan teorema faktor berulang, produk $W$ membagi $Q-P$. Jika selisihnya nol, ambil $H=0$. Jadi setiap solusi dapat dinyatakan dalam keluarga tersebut.
+
+Contoh: data $(0,1),(1,4),(2,7)$ cocok dengan $P(x)=3x+1$. Semua fungsi:
+
+```math
+Q_K(x)=3x+1+Kx(x-1)(x-2)
+```
+
+untuk $K$ real juga cocok dengan ketiga data.
+
+Pada $x=10$, model garis memprediksi 31. Tambahan dari polinomial kedua adalah $720K$. Karena $K$ dapat dipilih sebesar apa pun, hasil prediksi di luar dapat berbeda sangat jauh.
+
+Pada titik di dalam rentang yang tidak dijadikan data, misalnya $x=1/2$, tambahan juga tidak nol jika $K\ne0$. Jadi kecocokan tepat di titik data tidak menjamin kecocokan di seluruh interval.
+
+##### 6.2 Data berhingga dan pola beda
+
+Tabel beda tiga atau empat baris membantu kita menemukan interpolator, tetapi tidak membuktikan fungsi asli memiliki tingkat polinomial tertentu.
+
+Misalnya kita melihat nilai $1,4,9,16$ pada masukan $1,2,3,4$. Beda pertama $3,5,7$, beda kedua $2,2$. Kita dapat membuat interpolator kuadrat $x^2$.
+
+Namun polinomial berikut juga memberikan data itu:
+
+```math
+F(x)=x^2+10(x-1)(x-2)(x-3)(x-4).
+```
+
+Pada masukan lima, nilai prediksi kuadrat 25, sedangkan $F(5)=25+240=265$.
+
+Beda kedua yang terlihat tetap pada tabel itu tidak memberi jaminan beda kedua akan tetap pada data yang belum dilihat. Kebalikan pada bagian 4.4 memerlukan syarat beda pada seluruh barisan.
+
+##### 6.3 Kapan keunikan bermanfaat?
+
+Jika kita mempunyai alasan independen bahwa hubungan yang dicari adalah polinomial berderajat paling tinggi dua, tiga titik pengukuran **eksak** dengan masukan berbeda menentukan model secara tunggal.
+
+Namun alasan independen itu harus datang dari teori atau asumsi yang dinyatakan, bukan dari fakta bahwa persis tiga titik berhasil diinterpolasi. Kita telah membuktikan bahwa tiga titik sembarang dengan masukan berbeda selalu mempunyai interpolator berderajat paling tinggi dua.
+
+Untuk data yang mengandung galat, interpolasi tepat pada hasil pengukuran juga bisa menginterpolasi galat itu sendiri. Penentuan model yang lebih tahan terhadap gangguan membutuhkan kriteria berbeda, seperti pencocokan terhadap sejumlah data tambahan dan analisis ketidakpastian.
+
+Kesimpulan epistemologis: keberadaan dan keunikan interpolator merupakan teorema dengan hipotesis yang jelas. Pernyataan bahwa interpolator itu merupakan hukum fisik yang benar adalah klaim pemodelan yang perlu bukti tambahan.
+
+#### 7. Latihan bertahap
+
+Semua polinomial mempunyai koefisien real kecuali disebut lain. Jawab dengan alasan, bukan hanya pola visual.
+
+##### A — pertumbuhan dan perilaku ujung
+
+1. Tentukan derajat dan suku utama $P(x)=-7x^5+2x^2-3$.
+2. Tentukan perilaku kedua ujungnya.
+3. Tentukan perilaku ujung $P(x)=4x^6-9x^2+5$.
+4. Tentukan perilaku ujung $P(x)=-2x^4+100x^3+8$.
+5. Untuk $P(x)=2x^3-6x^2+4x-1$, tentukan konstanta $C$ pada batas sisa.
+6. Dengan jawaban 5, cari ambang yang cukup agar $\lvert P(x)/(2x^3)-1\rvert<0.05$.
+7. Buktikan untuk $\lvert x\rvert\ge1$ bahwa $\lvert 3x^3-2x+5\rvert\le 10\lvert x\rvert^3$.
+8. Tentukan ambang yang cukup agar $P(x)=5x^4-20x^3+3$ positif untuk semua $\lvert x\rvert$ di luar ambang.
+9. Apakah polinomial berderajat genap $x^4-3x^2-10$ terbatas dari bawah pada seluruh real? Berikan batas kasar dengan metode bagian 2.3.
+10. Untuk $P(x)=x^2+3x$ dan $Q(x)=x^2$, apakah rasio $P/Q$ mendekati satu? Apakah selisih absolut mendekati nol?
+11. Tentukan perilaku rasio $(4x^2+2)/(x^4-1)$ ketika $\lvert x\rvert$ besar.
+12. Tentukan perilaku rasio $(7x^3-x)/(2x^3+5)$ ketika $\lvert x\rvert$ besar.
+
+##### B — interpolasi Lagrange
+
+13. Untuk titik masukan $-2$ dan $4$, tentukan kedua basis Lagrange.
+14. Gunakan basis soal 13 untuk data $(-2,3),(4,15)$ dan sederhanakan.
+15. Untuk masukan $0,2,5$, tuliskan basis yang bernilai satu pada $2$.
+16. Cari interpolator data $(0,1),(1,3),(2,9)$.
+17. Cari interpolator data $(-1,4),(0,7),(2,13)$. Jelaskan mengapa derajatnya bukan dua.
+18. Hitung interpolator data $(2,8)$ yang dijamin menurut batas derajat Lagrange.
+19. Mengapa empat data berbeda yang semuanya bernilai nol menghasilkan polinomial nol dalam kelas derajat paling tinggi tiga?
+20. Misalkan data masukan $1,1,3$ memiliki hasil $4,6,8$. Apakah ada interpolator?
+21. Jika data berulang $(2,5),(2,5),(4,9)$, tentukan interpolator setelah menghapus pengulangan.
+22. Tunjukkan suatu polinomial derajat paling tinggi tiga yang sama dengan polinomial lain pada empat titik berbeda harus identik dengannya.
+
+##### C — beda berhingga
+
+23. Hitung tabel beda hingga tingkat dua dari nilai $P(x)=x^2+2$ pada $x=0,1,2,3,4$.
+24. Hitung $\Delta_1(3x^2-2x+1)$.
+25. Hitung $\Delta_2(x^2+3x)$.
+26. Tentukan beda ketiga dengan langkah satu dari $P(x)=4x^3+7x-9$ tanpa membuat tabel nilai lengkap.
+27. Tentukan beda kedua dengan langkah tiga dari $P(x)=-2x^2+5$.
+28. Buktikan beda pertama polinomial derajat nol adalah identik nol.
+29. Jika $\Delta_1^4P$ adalah konstanta tidak nol dan $P$ polinomial, tentukan derajat $P$.
+30. Jika suatu barisan tak hingga mempunyai beda kedua sama dengan enam pada semua posisi, dan dua nilai pertamanya $u_0=1,u_1=5$, temukan polinomial yang menghasilkan barisan.
+31. Buktikan bahwa barisan jumlah parsial bilangan kubik mempunyai tingkat tepat empat menurut beda berhingga.
+32. Berikan alasan mengapa data beda kedua konstan pada satu tabel berhingga tidak membuktikan seluruh barisan berbentuk kuadrat.
+
+##### D — Newton, prediksi, dan batas
+
+33. Nyatakan $B_2(t)$ dan $B_3(t)$ dalam bentuk produk, lalu hitung nilainya pada $t=2$.
+34. Buktikan langsung $B_2(t+1)-B_2(t)=B_1(t)$.
+35. Data pada masukan $0,1,2$ adalah $2,6,12$. Gunakan bentuk maju Newton untuk menemukan interpolator.
+36. Data pada masukan $2,4,6$ adalah $3,7,15$. Gunakan $t=(x-2)/2$ dan bentuk Newton. Cari prediksi model pada $x=8$.
+37. Untuk data $(-1,0),(1,0),(3,0)$, buat polinomial bukan nol yang cocok dengan semua data.
+38. Untuk data $(0,4),(1,7)$, tulis keluarga polinomial berbeda yang semuanya cocok; tunjukkan prediksi pada masukan dua tidak mempunyai batas universal.
+39. Andaikan teori independen menjamin model derajat paling tinggi dua. Mengapa tiga data eksak pada masukan berbeda cukup menentukan model?
+40. Andaikan suatu barisan data awal kubik memiliki beda ketiga tetap pada tabel yang diamati. Jelaskan informasi tambahan yang diperlukan agar kita dapat memakai formula kubik untuk seluruh barisan, dan apa yang terjadi jika data tambahan keluar dari prediksi.
+
+#### 8. Pembahasan latihan
+
+##### A
+
+1. Derajat lima, suku utama $-7x^5$.
+2. Derajat ganjil dengan koefisien utama negatif, maka ujung kiri menuju $+\infty$ dan ujung kanan menuju $-\infty$.
+3. Derajat genap dengan koefisien utama positif, kedua ujung menuju $+\infty$.
+4. Derajat genap dengan koefisien utama negatif, kedua ujung menuju $-\infty$. Suku $100x^3$ tidak mengubah kesimpulan ujung.
+5. Jumlah nilai mutlak koefisien sisa $6+4+1=11$.
+6. Batas relatif $11/(2|x|)$. Agar lebih kecil dari $0.05$, cukup $|x|>110$.
+7. Ketaksamaan segitiga: $\lvert 3x^3-2x+5\rvert\le3|x|^3+2|x|+5$. Untuk $|x|\ge1$, setiap pangkat lebih rendah tidak melebihi $|x|^3$. Maka jumlah dibatasi $10|x|^3$.
+8. Koefisien utama lima, jumlah mutlak sisa 23. Gunakan ambang $|x|>2(23)/5=46/5$. Tanda sama dengan suku utama, yakni positif.
+9. Ambil $C=13$ dan ambang $T=26$. Di luar ambang, tanda positif. Pada $|x|\le26$, batas mutlak kasar $26^4+3\cdot26^2+10$. Negatif dari bilangan itu menjadi batas bawah global.
+10. Rasio $1+3/x$ mendekati satu, tetapi selisih $3x$ mempunyai besar mutlak tak terbatas. Jadi dominasi relatif tidak berarti selisih mutlak kecil.
+11. Derajat pembilang dua lebih rendah daripada derajat penyebut empat. Rasio mendekati nol pada kedua ujung.
+12. Derajat sama, rasio mendekati perbandingan koefisien utama $7/2$ pada kedua ujung.
+
+##### B
+
+13. $L_1(x)=(x-4)/(-6)=(4-x)/6$ dan $L_2(x)=(x+2)/6$.
+14. $P(x)=3(4-x)/6+15(x+2)/6=2x+7$. Cek pada $-2$ memberi tiga dan pada empat memberi 15.
+15. $L_2(x)=x(x-5)/((2-0)(2-5))=x(5-x)/6$.
+16. Untuk masukan $0,1,2$, basisnya $(x-1)(x-2)/2$, $-x(x-2)$, dan $x(x-1)/2$. Setelah mengalikan dengan $1,3,9$ dan menjumlahkan, diperoleh $P(x)=2x^2+1$.
+17. Ketiga titik cocok dengan $P(x)=3x+7$. Karena derajat paling tinggi dua menjamin keunikan, interpolator Lagrange harus sama dengan garis itu.
+18. Satu data menuntut polinomial derajat paling tinggi nol. Interpolatornya $P=8$.
+19. Polinomial nol cocok dengan semua data. Setiap polinomial bukan nol berderajat paling tinggi tiga mempunyai paling banyak tiga akar berbeda, sehingga tidak dapat cocok dengan empat data nol yang masukannya berbeda.
+20. Tidak, karena masukan satu diminta mempunyai hasil empat sekaligus enam. Ini bukan fungsi.
+21. Dua data berbeda tersisa, sehingga gradien $(9-5)/(4-2)=2$. Interpolator $P(x)=2x+1$.
+22. Selisih keduanya berderajat paling tinggi tiga atau identik nol. Karena selisih nol pada empat masukan berbeda, batas akar memaksa selisih identik nol.
+
+##### C
+
+23. Nilainya $2,3,6,11,18$; beda pertama $1,3,5,7$; beda kedua $2,2,2$.
+24. $3(x+1)^2-2(x+1)+1-(3x^2-2x+1)=6x+1$.
+25. $(x+2)^2+3(x+2)-(x^2+3x)=4x+10$.
+26. Beda ketiga adalah $3!\cdot4=24$.
+27. Beda kedua $2!(-2)3^2=-36$.
+28. Untuk $P(x)=c$, $P(x+h)-P(x)=c-c=0$ bagi setiap masukan.
+29. Setiap beda menurunkan derajat satu sampai menjadi konstanta tak nol. Jika derajat kurang dari empat, beda keempat nol. Jika lebih dari empat, beda keempat bukan konstanta. Maka derajat tepat empat.
+30. Karena beda kedua enam, koefisien kuadratnya tiga. Tulis $P(x)=3x^2+bx+c$. Nilai awal memberi $c=1$, dan $P(1)=5$ memberi $b=1$. Jadi $P(x)=3x^2+x+1$. Beda kedua sama dengan enam pada seluruh masukan, dan dua nilai awal sama. Rekurensi beda kedua menentukan setiap nilai berikutnya, sehingga polinomial menghasilkan seluruh barisan.
+31. Barisan $u_n=n^3$ mempunyai beda ketiga $3!=6$, tidak nol. Untuk $s_n=\sum_{j=0}^{n-1}u_j$, berlaku $\Delta s=u$. Jadi $\Delta^4s=\Delta^3u=6$, dan $\Delta^5s=0$. Tingkatnya tepat empat.
+32. Kita hanya mengetahui hubungan beda pada posisi yang teramati. Tambahkan ke interpolator kuadrat suatu kelipatan produk akar pada semua masukan data. Semua data awal dan semua beda teramati tidak berubah, tetapi nilai berikutnya dapat berubah.
+
+##### D
+
+33. $B_2(t)=t(t-1)/2$, $B_3(t)=t(t-1)(t-2)/6$. Pada dua, nilainya masing-masing satu dan nol.
+34. $B_2(t+1)-B_2(t)=((t+1)t-t(t-1))/2=t=B_1(t)$.
+35. Beda pertama $4,6$, beda kedua $2$. Interpolator $2+4t+2t(t-1)/2=t^2+3t+2$. Cek pada dua menghasilkan 12.
+36. Beda pertama $4,8$, beda kedua $4$. Model dalam parameter adalah $3+4t+4t(t-1)/2=2t^2+2t+3$. Saat $x=8$, $t=3$, prediksi $18+6+3=27$.
+37. Contohnya $P(x)=(x+1)(x-1)(x-3)$. Ia bukan nol dan ketiga data adalah akar.
+38. Garis interpolator $P(x)=3x+4$. Keluarga $Q_K(x)=3x+4+Kx(x-1)$ cocok pada nol dan satu. Prediksi pada dua adalah $10+2K$. Karena $K$ bebas, tidak ada batas universal.
+39. Keberadaan diberikan oleh formula Lagrange. Jika ada dua polinomial berderajat paling tinggi dua yang cocok pada tiga masukan berbeda, selisihnya mempunyai tiga akar. Batas akar memaksa selisih identik nol.
+40. Kita perlu informasi bahwa beda ketiga konstan pada seluruh barisan, atau bahwa fungsi asli diketahui berada pada kelas polinomial derajat paling tinggi tiga. Jika data tambahan berbeda dari prediksi eksak, hipotesis tersebut gagal untuk data itu atau pengukuran memiliki galat yang perlu dianalisis.
+
+#### 9. Evaluasi mandiri PC 4.1 C
+
+1. Untuk $P(x)=-4x^7+9x^5-3x+6$, buktikan batas relatif terhadap suku utama pada $\lvert x\rvert\ge1$.
+2. Tentukan ambang yang menjamin galat relatif soal 1 kurang dari $0.01$, dan jelaskan perilaku kedua ujung.
+3. Jelaskan dengan bukti sederhana mengapa polinomial berderajat genap dengan koefisien utama negatif terbatas dari atas, tetapi tidak terbatas dari bawah.
+4. Cari interpolator Lagrange data $(-2,5),(0,1),(2,13)$ dengan derajat paling tinggi dua. Periksa semua data.
+5. Buktikan bahwa data soal 4 tidak mempunyai interpolator lain dalam kelas polinomial derajat paling tinggi dua, tetapi jelaskan bagaimana membuat banyak interpolator dalam kelas seluruh polinomial.
+6. Jika $P(x)=6x^4-2x^2+1$, tentukan beda keempat pada langkah dua dan beda kelimanya.
+7. Sebuah barisan tak hingga mempunyai beda ketiga konstan tidak nol pada setiap posisi. Buktikan bahwa ada polinomial kubik yang menghasilkan barisan, dengan menjelaskan peran empat nilai awal.
+8. Gunakan formula Newton untuk data pada masukan $1,4,7,10$ dengan hasil $1,4,15,40$. Gunakan parameter $t=(x-1)/3$, dan hitung prediksi pada masukan 13.
+9. Buktikan bahwa jika $u_n$ mempunyai tingkat beda tepat dua, barisan jumlah parsial $s_n=\sum_{j=0}^{n-1}u_j$ mempunyai tingkat tepat tiga.
+10. Dari data $(0,2),(2,6),(4,10)$, seorang peneliti menyimpulkan dengan pasti bahwa nilai pada $x=8$ adalah 18. Tunjukkan mengapa kesimpulan ini tidak dijamin tanpa asumsi model, dengan membangun polinomial lain yang cocok pada tiga titik tetapi berbeda pada delapan.
+
+#### 10. Kunci evaluasi dan gerbang penguasaan
+
+1. Suku utama $-4x^7$; besar koefisien sisa berjumlah $9+3+6=18$. Pada $|x|\ge1$, sisa dibatasi $18|x|^6$. Bagi dengan $4|x|^7$, sehingga galat relatif terhadap suku utama dibatasi $18/(4|x|)$.
+2. Cukup $|x|>450$. Derajat ganjil dan koefisien utama negatif memberi nilai positif yang membesar di ujung kiri dan negatif yang semakin kecil tanpa batas di ujung kanan.
+3. Di luar ambang yang cukup besar, tanda sama dengan suku utama, yaitu negatif, dan besar mutlak dapat melampaui setiap batas. Maka tidak terbatas dari bawah. Pada bagian tengah $|x|\le T$, nilai mutlak dibatasi $\sum|a_k|T^k$ dengan $T\ge1$. Batas positif dari jumlah itu berlaku di seluruh real sebagai batas atas.
+4. Basis pada masukan $-2,0,2$ adalah $x(x-2)/8$, $-(x+2)(x-2)/4$, dan $x(x+2)/8$. Interpolator $5x(x-2)/8-(x+2)(x-2)/4+13x(x+2)/8=2x^2+2x+1$. Cek pada $-2$ memberi lima, pada nol satu, pada dua 13.
+5. Dua interpolator derajat paling tinggi dua mempunyai selisih derajat paling tinggi dua atau nol. Selisih nol pada ketiga titik berbeda, sehingga teorema akar memaksanya identik nol. Tanpa batas derajat, tambahkan $H(x)(x+2)x(x-2)$ untuk sembarang polinomial $H$. Semua tambahan nol pada data.
+6. Beda keempat bernilai $4!\cdot6\cdot2^4=2304$. Beda kelima nol karena beda keempat konstan.
+7. Buat polinomial berderajat paling tinggi tiga yang melewati empat nilai awal dengan Lagrange. Selisih barisan itu dengan barisan yang diinginkan memiliki empat nilai awal nol dan beda keempat nol pada semua posisi. Formula beda umum memaksa nilai kelima nol, dan induksi memaksa semua nilai berikutnya nol. Derajat polinomial tepat tiga karena beda ketiga barisan bukan nol.
+8. Beda pertama $3,11,25$, beda kedua $8,14$, beda ketiga $6$. Jadi $N(t)=1+3t+4t(t-1)+t(t-1)(t-2)=t^3+t^2+t+1$. Pada $x=13$, $t=4$, prediksi $64+16+4+1=85$.
+9. $\Delta s=u$. Karena $\Delta^2u$ konstan tidak nol, $\Delta^3s=\Delta^2u$ juga konstan tidak nol; $\Delta^4s=0$. Jadi tingkatnya tepat tiga.
+10. Model garis yang cocok adalah $P(x)=2x+2$ dan memprediksi 18. Namun $Q(x)=2x+2+x(x-2)(x-4)$ juga cocok pada nol, dua, empat. Pada delapan, tambahan adalah $8\cdot6\cdot4=192$, sehingga hasilnya 210. Maka data saja tidak menjamin prediksi 18.
+
+Kriteria penguasaan:
+
+- Dapat menurunkan batas dominasi memakai nilai mutlak dan memilih ambang berdasarkan toleransi, bukan menghapus suku secara sembarang.
+- Dapat menjelaskan tanda dan besar pada ujung grafik, serta membedakan keterbatasan nilai dari keberadaan ekstrem.
+- Dapat membuat basis Lagrange, membuktikan interpolasi dan keunikannya dalam kelas derajat yang tepat.
+- Dapat menjelaskan penurunan derajat melalui operator beda, termasuk pembuktian kebalikan bagi barisan tak hingga dan kenaikan tingkat untuk jumlah parsial.
+- Dapat membangun interpolator Newton dari tabel beda dan menjelaskan alasan formula tersebut.
+- Dapat membedakan kecocokan data, keunikan dalam kelas tertentu, dan klaim prediksi di luar data.
+
+#### 11. Atribusi dan batas cakupan
+
+- **R4:** Michael Spivak, *Calculus*, edisi keempat, Publish or Perish, 2008. Bab 3 soal 6–7 hlm. cetak 49–50 (PDF 68–69) dibaca langsung, serta Bab 4 hlm. 60–65 (PDF 79–84) dibaca pada audit grafik. Konsep basis interpolasi, batas derajat, akar dan pembacaan grafik ditulis ulang dengan contoh orisinal. Klaim puncak dan lembah yang memerlukan turunan ditunda.
+- **R7:** Richard Courant dan Herbert Robbins, revisi Ian Stewart, *What Is Mathematics?*, edisi kedua, Oxford University Press, 1996. Bab VI §§2–3 hlm. cetak 289–310 (PDF 314–335) dibaca melalui OCR/visual audit; Appendix hlm. 525–526 (PDF 550–551), khususnya soal 5–6 tentang barisan aritmetika tingkat tinggi dan jumlah parsial, diperiksa kembali. Derivasi batas, beda umum, kebalikan dan penerapan interpolasi merupakan penjelasan baru. Bagian Appendix lain tetap memiliki checkpoint tersendiri.
+- **R1:** Serge Lang, *Basic Mathematics*, Addison-Wesley, 1971, §§13.2–13.3 hlm. cetak 318–333 (PDF 334–349), dibaca langsung. Teorema faktor, batas akar, keunikan koefisien dan hubungan grafik menjadi prasyarat, tanpa mengklaim locator Basic Math baru.
+- Bentuk maju Newton ditambahkan sebagai pendalaman orisinal dari identitas binomial dan operasi beda. Penurunan rumusnya terdapat pada bagian 5; bukan klaim mengambil teks formula dari halaman sumber yang tidak menyediakannya.
+
+Limit formal, teorema nilai ekstrem, turunan dan analisis galat interpolasi dengan asumsi kehalusan akan dipelajari pada bagian yang relevan. Bab ini hanya mengklaim hasil yang telah dibuktikan dari aljabar, induksi, teorema faktor dan struktur data.
+
+### Bab PC 4.1 D — Evaluasi integratif polinomial dan akar
+
+Evaluasi ini menyatukan tiga bagian pokok PC 4: struktur polinomial, bentuk kuadrat, pembagian dan akar, perilaku ujung, serta interpolasi.
+
+Tujuan kita bukan hanya menghitung nilai. Kita akan menguji apakah derajat dan akar memberi informasi yang benar, kapan bentuk grafik dapat diketahui tanpa turunan, dan bagaimana membuktikan interpolasi cocok dengan data.
+
+#### 1. Panduan mengerjakan
+
+Sebanyak 24 soal utama bernilai maksimal empat poin per soal. Beri satu poin untuk mengenali struktur yang relevan, satu untuk syarat atau strategi, satu untuk proses perhitungan atau bukti, satu untuk simpulan. Target dasar 77/96 dengan remediasi kesalahan penting. Empat tantangan tambahan tidak menentukan nilai dasar.
+
+Jangan gunakan faktor, bentuk akar, maksimum, atau derajat yang belum dibuktikan. Pada soal interpolasi, selalu nyatakan batas derajat jika mengklaim keunikan.
+
+#### 2. Soal 1–6 — Struktur dan fungsi kuadrat
+
+1. Sebutkan derajat dan koefisien terdepan $P(x)=7x^5-3x^2+2$. Apakah rumus $(x^2+1)^2-x^4$ merupakan polinomial derajat empat? Jelaskan.
+2. Tentukan derajat dan koefisien terdepan $(3x^4-2x+1)(-2x^3+x^2+5)$. Tidak perlu mengembangkan seluruhnya.
+3. Untuk $P(x)=2x^3+x-5$ dan $Q(x)=-2x^3+4x^2+1$, tentukan derajat $P+Q$. Mengapa aturan derajat penjumlahan berbeda dari aturan perkalian?
+4. Ubah $f(x)=-3x^2+12x-7$ ke bentuk vertex. Tentukan sumbu simetri, nilai ekstrem dan citra pada seluruh real.
+5. Tentukan domain dan citra fungsi $f(x)=2(x-3)^2+1$ bila domain dibatasi menjadi $[1,6]$. Jelaskan mengapa range bukan sekadar $[1,\infty)$.
+6. Untuk parameter real $k$, tentukan kondisi banyak akar real berbeda dari $3x^2-2x+k=0$.
+
+#### 3. Soal 7–12 — Pembagian, akar dan multiplikitas
+
+7. Bagilah $P(x)=2x^4-3x^3+5x-4$ oleh $x-2$. Tuliskan hasil bagi dan sisa. Verifikasi dengan teorema sisa.
+8. Bagilah $x^4+2x^3+3x^2+4x+5$ oleh $x^2+1$. Tunjukkan bentuk $P=DQ+R$ dan syarat derajat sisa.
+9. Cari parameter $a$ sehingga $x-3$ membagi $P(x)=2x^3+ax^2-5x+6$ tanpa sisa.
+10. Buktikan bahwa jika polinomial taknol berderajat 3 mempunyai akar real berbeda, jumlah akar berbeda tidak melebihi 3. Jelaskan di mana teorema faktor digunakan.
+11. Untuk $P(x)=-(x+2)^3(x-1)^2(x-4)$, tentukan derajat, koefisien terdepan, akar dan multiplikitas masing-masing. Tentukan tanda pada selang-selang yang dibentuk oleh akar.
+12. Buktikan bahwa akar dengan multiplikitas ganjil mengubah tanda lokal polinomial, sedangkan akar dengan multiplikitas genap tidak, pada kasus faktor sisa bernilai taknol di akar.
+
+#### 4. Soal 13–18 — Pertumbuhan dan bentuk ujung
+
+13. Untuk $P(x)=4x^6-100x^4+3$, jelaskan arah perilaku ketika $x$ menjadi positif sangat besar serta negatif sangat besar. Beri batas sederhana yang menjamin tanda positif.
+14. Untuk $Q(x)=-2x^5+9x^2-1$, tentukan arah setiap ujung tanpa memakai turunan. Gunakan dominasi suku tertinggi.
+15. Buktikan bahwa nonkonstan polinomial berderajat genap dengan koefisien terdepan positif tidak terbatas di atas. Apakah pembuktian bahwa nilai minimum benar-benar tercapai memerlukan argumen tambahan? Jelaskan.
+16. Beri polinomial berderajat empat yang tidak mempunyai akar real, dan polinomial berderajat lima yang mempunyai tepat satu akar real berbeda. Buktikan kedua klaim.
+17. Jika fungsi $P(x)=(x-1)^2$ dan $Q(x)=x^2-2x+1$ mempunyai domain/kodomain real yang sama, apakah keduanya polinomial berbeda? Bandingkan dengan polinomial $R(x)=x-1$ yang didefinisikan hanya pada $x=2$.
+18. Jelaskan mengapa citra, akar dan perilaku ujung saja tidak menentukan seluruh grafik polinomial. Beri dua polinomial berbeda dengan derajat sama, himpunan akar sama, dan arah ujung sama.
+
+#### 5. Soal 19–24 — Interpolasi dan beda berhingga
+
+19. Tentukan interpolan polinomial berderajat paling tinggi dua yang melalui $(0,1)$, $(1,4)$ dan $(3,16)$, lalu verifikasi tiga titik.
+20. Untuk tiga masukan berbeda $a,b,c$, tuliskan bentuk basis Lagrange yang bernilai 1 pada $b$ dan 0 pada $a,c$. Buktikan nilai pada ketiga titik.
+21. Jelaskan mengapa dua polinomial berderajat paling tinggi dua yang sama pada tiga masukan berbeda harus identik.
+22. Data pada $x=0,1,2,3$ adalah $2,5,10,17$. Hitung beda pertama dan kedua. Tentukan polinomial kuadrat yang cocok pada data, lalu hitung nilai yang diprediksi pada $x=4$.
+23. Untuk $P(x)=3x^3-2x+1$, hitung beda maju $\Delta P(x)=P(x+1)-P(x)$, lalu beda kedua dan ketiga. Jelaskan pola hubungan derajat.
+24. Misalkan polinomial $p$ cocok dengan data $(1,2),(4,8),(7,14)$ dan berderajat paling tinggi dua. Apakah mungkin satu polinomial berderajat lebih tinggi cocok dengan tiga data tetapi berbeda di $x=3$? Beri konstruksi dan jelaskan implikasi ekstrapolasi.
+
+#### 6. Empat tantangan tambahan
+
+25. Buktikan hasil bagi dan sisa pembagian polinomial unik: jika $P=DQ_1+R_1=DQ_2+R_2$ dengan D taknol dan setiap sisa nol atau berderajat lebih rendah daripada D, tunjukkan $Q_1=Q_2$, $R_1=R_2$.
+26. Andaikan $P$ memiliki akar $a$ dengan multiplikitas tepat $m$, serta $Q$ juga mempunyai akar $a$ dengan multiplikitas tepat $n$. Buktikan bahwa $PQ$ memiliki akar $a$ dengan multiplikitas $m+n$. Sebutkan apa yang terjadi bila $P$ atau $Q$ merupakan polinomial nol.
+27. Beri polinomial berderajat tepat enam yang memiliki tiga akar real berbeda dengan multiplikitas 1, 2 dan 3, dan koefisien terdepan $-5$. Tentukan salah satu pilihan yang memenuhi semua syarat serta arah ujung.
+28. Buktikan bahwa jika $P$ berderajat $n\ge1$ dan $h\ne0$ real, maka $\Delta_hP(x)=P(x+h)-P(x)$ adalah polinomial berderajat $n-1$ dengan koefisien terdepan $nha_n$, bila $a_n$ koefisien terdepan P. Apa akibatnya setelah $n+1$ beda berulang?
+
+#### 7. Pembahasan soal 1–6
+
+1. Derajat 5, koefisien terdepan 7. Bentuk lainnya mengembang menjadi $x^4+2x^2+1-x^4=2x^2+1$, yaitu derajat 2. Derajat ditentukan oleh representasi setelah suku sejenis digabungkan, bukan bentuk luar rumus.
+2. Suku terdepan unik adalah $(3x^4)(-2x^3)=-6x^7$, karena semua hasil kali lain mempunyai derajat lebih kecil. Maka derajat 7 dan koefisien terdepan $-6$.
+3. Suku kubik saling membatalkan, sehingga $P+Q=4x^2+x-4$ berderajat 2. Pada penjumlahan koefisien terdepan dapat saling menghapus. Pada perkalian polinomial taknol, hasil kali kedua suku terdepan taknol dan tidak ada suku lain berderajat sama yang dapat membatalkannya.
+4. $-3(x^2-4x)-7=-3[(x-2)^2-4]-7=-3(x-2)^2+5$. Sumbu $x=2$, maksimum 5 tercapai pada 2. Citra $(-\infty,5]$, karena untuk setiap $y\le5$ tersedia $x=2+\sqrt{(5-y)/3}$.
+5. Domain ditetapkan $[1,6]$. Jarak masukan dari 3 berada di $[0,3]$; kuadratnya berada di $[0,9]$. Maka citra $[1,19]$, minimum di 3, maksimum di 6. Setiap hasil di selang itu tercapai dengan $x=3+\sqrt{(y-1)/2}$ yang berada di $[3,6]$.
+6. Diskriminan $(-2)^2-4(3)k=4-12k$. Bila $k<1/3$ ada dua akar real berbeda, bila $k=1/3$ ada satu akar real ganda, bila $k>1/3$ tidak ada akar real.
+
+#### 8. Pembahasan soal 7–12
+
+7. Gunakan pembagian atau Horner dengan koefisien $(2,-3,0,5,-4)$ dan akar pembagi 2. Hasil berikut:
+
+```math
+P(x)=(x-2)(2x^3+x^2+2x+9)+14.
+```
+
+Sisa teorema adalah $P(2)=2(16)-3(8)+5(2)-4=14$, konsisten.
+8. Ambil hasil bagi $Q=x^2+2x+2$. Perkaliannya dengan $x^2+1$ menghasilkan $x^4+2x^3+3x^2+2x+2$. Kurangkan dari P; sisa $R=2x+3$, dengan derajat 1 lebih kecil daripada derajat pembagi 2. Jadi $P=(x^2+1)(x^2+2x+2)+(2x+3)$.
+9. Teorema faktor meminta $P(3)=0$. Nilainya $54+9a-15+6=9a+45$. Maka $a=-5$; substitusi kembali memberi nol, sehingga pembagian tanpa sisa sah.
+10. Misalkan ada empat akar berbeda. Dari akar pertama, teorema faktor memberi $P=(x-a_1)Q_1$ dengan derajat $Q_1=2$. Setiap akar lain memaksa $Q_1$ nol pada titiknya, sebab $x-a_1\ne0$ di sana. Ulangi: akar kedua memberi faktor tambahan, menyisakan derajat 1; akar ketiga menyisakan konstanta taknol. Akar keempat akan memaksa konstanta itu nol, kontradiksi.
+11. Derajat $3+2+1=6$, koefisien terdepan $-1$. Akar $-2$ (3), $1$ (2), $4$ (1). Pada $x>4$, semua faktor positif dan tanda awal negatif. Menyeberang 4 (ganjil) tanda menjadi positif; menyeberang 1 (genap) tetap positif; menyeberang $-2$ (ganjil) menjadi negatif. Jadi tanda negatif pada $(-\infty,-2)$, positif pada $(-2,1)$ serta $(1,4)$, negatif pada $(4,\infty)$, nol di tiga akar.
+12. Tulis $P(x)=(x-a)^mR(x)$ dengan $R(a)\ne0$. Karena polinomial dapat dipertahankan tandanya dekat a melalui estimasi langsung (atau kontinuitas polinomial setelah dibuktikan), ada selang kecil tempat $R$ tidak berganti tanda. Faktor $(x-a)^m$ berganti tanda di a bila m ganjil dan mempertahankan tanda positif di kedua sisi bila m genap. Karena tanda faktor sisa tetap, tanda P mengikuti perilaku ini. Di titik a sendiri hasil nol.
+
+#### 9. Pembahasan soal 13–18
+
+13. Suku terdepan $4x^6$ positif pada kedua ujung. Untuk $|x|\ge6$, kita dapat memfaktorkan $4x^6-100x^4=x^4(4x^2-100)\ge44x^4>0$. Tambahan 3 tetap positif. Besarnya tumbuh tanpa batas ketika $|x|$ makin besar; kedua ujung menuju positif tak hingga.
+14. Untuk $|x|\ge3$,
+ 
+```math
+|-2x^5|=2|x|^5,\qquad |9x^2-1|\le9|x|^2+1.
+```
+
+Suku pertama melebihi jumlah batas kedua suku lebih rendah untuk $|x|\ge3$. Maka tanda Q sama dengan tanda $-2x^5$: negatif pada ujung kanan, positif pada ujung kiri. Rasio batas suku lebih rendah terhadap $|x|^5$ juga mengecil, sehingga besar nilai tumbuh tak terbatas.
+15. Jika $n$ genap dan $a_n>0$, dominasi suku terdepan memungkinkan memilih $|x|$ cukup besar sehingga $P(x)\ge(a_n/2)|x|^n$. Karena ruas kanan tak terbatas, polinomial tak terbatas di atas. Perilaku ujung juga memungkinkan membatasi pencarian minimum ke sebuah selang tertutup dan terbatas, tetapi keberadaan nilai minimum pada selang itu membutuhkan teorema ekstrem atau argumen kelengkapan/kontinuitas. Kita belum membuktikan teorema tersebut di PC 4.
+16. Contoh derajat empat $x^4+1>0$ pada seluruh real, tidak mempunyai akar. Contoh derajat lima $(x-2)^5$ mempunyai akar real berbeda hanya 2, karena pangkat ganjil bilangan real nol tepat ketika dasarnya nol.
+17. P dan Q merupakan dua rumus untuk fungsi polinomial yang sama pada real melalui ekspansi. R berbeda sebagai pemetaan bertipe dari keduanya karena domain berbeda; R pada domain singleton hanya memuat satu pasangan, $(2,1)$. Restriksi polinomial P ke domain tersebut juga memberi pasangan sama, tetapi kesamaan pada satu titik tidak mengidentifikasi rumus polinomial global.
+18. Contoh $P(x)=(x-1)^2$ dan $Q(x)=2(x-1)^2$. Keduanya derajat dua, akar hanya 1, kedua ujung menuju positif tak hingga. Namun $P(0)=1$ dan $Q(0)=2$, sehingga grafik berbeda.
+
+#### 10. Pembahasan soal 19–24
+
+19. Gunakan bentuk $p(x)=Ax^2+Bx+C$. Titik nol memberi $C=1$; pada 1, $A+B=3$; pada 3, $9A+3B=15$. Kurangkan tiga kali persamaan pertama dari persamaan kedua: $6A=6$, jadi A=1 dan B=2. Maka $p(x)=x^2+2x+1$. Verifikasi nilai 1,4,16 pada tiga masukan. Derajat tidak melebihi dua, sehingga keunikan mengikuti teorema akar.
+20. Basis yang dimaksud
+     
+```math
+L_b(x)=\frac{(x-a)(x-c)}{(b-a)(b-c)}.
+```
+
+Penyebut taknol karena titik berbeda. Pada a dan c pembilang nol. Pada b pembilang sama dengan penyebut, sehingga nilainya 1.
+21. Jika P dan Q sama pada tiga titik, selisih $P-Q$ memiliki tiga akar berbeda dan derajat paling tinggi dua, kecuali polinomial nol. Teorema akar melarang tiga akar pada polinomial taknol berderajat paling tinggi dua. Jadi $P-Q=0$ sebagai polinomial, sehingga identik.
+22. Beda pertama $3,5,7$; beda kedua $2,2$. Polinomial $p(x)=x^2+2x+2$ memberi pada 0 hasil 2, pada 1 hasil 5, pada 2 hasil 10, pada 3 hasil 17. Derajat dua dan cocok semua data. Prediksi pada 4 adalah $16+8+2=26$.
+23. Kembangkan:
+     
+```math
+\Delta P(x)=3[(x+1)^3-x^3]-2=9x^2+9x+1.
+```
+
+Beda kedua adalah $9[(x+1)^2-x^2]+9=18x+18$. Beda ketiga adalah 18. Beda berikutnya nol. Derajat turun satu di setiap beda sampai konstanta.
+24. Interpolan berderajat paling tinggi dua ialah $p(x)=2x$. Bentuk $q(x)=2x+K(x-1)(x-4)(x-7)$ dengan $K\ne0$ adalah polinomial derajat tiga dan cocok pada tiga data. Pada 3, faktor tambahan $K(2)(-1)(-4)=8K$. Jadi nilai pada 3 dapat dirubah tanpa mengubah data. Pemilihan batas derajat atau asumsi model tambahan sangat menentukan evaluasi di antara dan di luar data.
+
+#### 11. Pembahasan tantangan
+
+25. Kurangkan kedua representasi untuk mendapatkan $D(Q_1-Q_2)=R_2-R_1$. Jika $Q_1-Q_2\ne0$, derajat ruas kiri setidaknya derajat D karena polinomial taknol hasil kali mempunyai jumlah derajat. Ruas kanan nol atau berderajat kurang dari D. Kedua kondisi tidak mungkin serentak. Maka $Q_1=Q_2$, dan substitusi memberi $R_1=R_2$. Bukti juga mencakup pembagi konstanta nonnol: sisanya harus nol.
+26. Tulis $P=(x-a)^mR$ dan $Q=(x-a)^nS$, dengan $R(a),S(a)\ne0$. Maka $PQ=(x-a)^{m+n}RS$. Nilai faktor akhir di a adalah $R(a)S(a)\ne0$. Jadi tidak ada lagi faktor $x-a$ pada RS; multiplikitas tepat $m+n$. Jika salah satu polinomial nol, hasil kalinya nol, yang tidak mempunyai multiplikitas akar hingga tertentu; setiap pangkat $(x-a)$ dapat membagi polinomial nol.
+27. Contoh $P(x)=-5(x+1)(x-2)^2(x-3)^3$. Derajat $1+2+3=6$, koefisien terdepan $-5$. Akar real berbeda $-1,2,3$ dengan multiplikitas yang diminta. Karena derajat genap dan koefisien terdepan negatif, kedua ujung menuju negatif tak hingga.
+28. Untuk suku terdepan, rumus binomial memberi $(x+h)^n-x^n=nhx^{n-1}$ ditambah suku-suku berderajat paling tinggi $n-2$. Untuk suku awal berderajat kurang dari n, beda berhingga menghapus suku dengan derajat yang sama dan hanya menyisakan derajat paling tinggi $n-2$. Jadi koefisien terdepan beda adalah $nha_n\ne0$. Setiap aplikasi berikutnya menurunkan derajat satu sampai konstanta setelah n beda, dan beda ke-$n+1$ adalah polinomial nol.
+
+#### 12. Remediasi dan sumber
+
+Perbaiki soal 1–6 bila masih menilai derajat dari bentuk rumus yang belum direduksi. Ulangi 7–12 jika pembagian, sisa dan multiplikitas masih bercampur. Soal 13–18 membiasakan analisis perilaku ujung tanpa berpura-pura memperoleh seluruh bentuk grafik. Soal 19–24 membedakan kecocokan model pada data dari keunikan matematis.
+
+Kredit: R1 Serge Lang, *Basic Mathematics*, §§13.2–13.3 hlm. 318–333; R4 Michael Spivak, *Calculus*, edisi keempat, Ch3 hlm. 42–43, problem 6–7 hlm. 49–50 dan Ch4 hlm. 60–65; R2 Ellis–Burzynski §§8.10 hlm. 618–628, §§10.2–10.8 hlm. 730–787; R7 Courant–Robbins/Stewart, VI §§2–3 hlm. 289–310 dan Appendix hlm. 525–526.
+
+Soal dan pembahasan dibuat orisinal untuk Math-Machine. Fundamental theorem of algebra, teorema ekstrem dan perhitungan turunan tidak dianggap terbukti di evaluasi ini; sifat yang memerlukan hasil tersebut ditempatkan pada bab yang sesuai.
+
+Setelah menguasai PC 4, lanjutkan ke PC 5, fungsi rasional. Penyebut yang dapat menjadi nol akan mengubah domain dan perilaku fungsi.
+
+[Kembali ke peta Precalculus](books/precalculus/README.md).
+
 ## Calculus I
 
 [Peta domain](books/calculus-1/README.md)

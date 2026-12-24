@@ -1152,5 +1152,199 @@
     ],
     "audit": "24 soal utama +4 tantangan, seluruh 28 pembahasan; integrasi bukti dan model, cek syarat, satuan, domain dan residu; audit nilai, proof serta remediasi.",
     "assessment": "C evaluasi integratif target 77/96, empat tantangan; pembahasan terpisah."
+  },
+  "PC04.01": {
+    "source_pages": "R4 Ch3 hlm. 42–43; R1 §§13.2–13.3 hlm. 318–333",
+    "manuscript": [
+      {
+        "path": "books/precalculus/ch04-01a-polynomial-quadratic.md",
+        "heading": "1. Polinomial sebagai fungsi dan keunikan koefisien"
+      },
+      {
+        "path": "books/precalculus/ch04-01a-polynomial-quadratic.md",
+        "heading": "2. Operasi polinomial dan hukum derajat"
+      }
+    ],
+    "audit": "Derajat, kasus nol/konstanta, definisi fungsi, koefisien, identitas dan bukti unik tanpa root theorem, noncontoh nilai mutlak/eksponensial, operasi dan derajat.",
+    "assessment": "A 40 latihan/10 evaluasi; D soal 1–3,17."
+  },
+  "PC04.02": {
+    "source_pages": "R4 Ch4 problem 13 hlm. 71; R2 §§10.4–10.8 hlm. 742–787",
+    "manuscript": [
+      {
+        "path": "books/precalculus/ch04-01a-polynomial-quadratic.md",
+        "heading": "3. Bentuk kuadrat dan koordinat puncak parabola"
+      }
+    ],
+    "audit": "Bukti melengkapi kuadrat, vertex dan arah, sumbu, domain/range terbatas, monoton; transformasi bukan sekadar gambar.",
+    "assessment": "A latihan dan evaluasi; D soal 4–5."
+  },
+  "PC04.03": {
+    "source_pages": "R2 §§10.6,10.8 hlm. 755–763,774–787; R4 Ch4 hlm. 60–65",
+    "manuscript": [
+      {
+        "path": "books/precalculus/ch04-01a-polynomial-quadratic.md",
+        "heading": "4. Diskriminan, akar real dan tanda parabola"
+      },
+      {
+        "path": "books/precalculus/ch04-01a-polynomial-quadratic.md",
+        "heading": "5. Memakai parabola dalam model dengan domain nyata"
+      }
+    ],
+    "audit": "Diskriminan dan klasifikasi akar real, tanda melalui bentuk/faktor, domain kontinu/diskret dan model optimum terbatas.",
+    "assessment": "A latihan dan evaluasi; D soal 6."
+  },
+  "PC04.04": {
+    "source_pages": "R4 Ch3 problem 7(a) hlm. 49–50; R2 §8.10 hlm. 618–628",
+    "manuscript": [
+      {
+        "path": "books/precalculus/ch04-01b-polynomial-roots.md",
+        "heading": "1. Pembagian polinomial dan makna sisa"
+      },
+      {
+        "path": "books/precalculus/ch04-01b-polynomial-roots.md",
+        "heading": "2. Mengapa pembagian selalu berhenti, dan hasilnya unik?"
+      },
+      {
+        "path": "books/precalculus/ch04-01b-polynomial-roots.md",
+        "heading": "3. Pembagi linear, skema Horner, dan teorema sisa"
+      }
+    ],
+    "audit": "Algoritma, terminasi/keunikan, pembagi konstanta/taknol, Horner, pembuktian sisa dan derivasi factor melalui pangkat.",
+    "assessment": "B 42 latihan/10 evaluasi; D soal 7–9,25."
+  },
+  "PC04.05": {
+    "source_pages": "R4 Ch3 problem 7(b–d) hlm. 50; R1 §13.2 hlm. 318–329",
+    "manuscript": [
+      {
+        "path": "books/precalculus/ch04-01b-polynomial-roots.md",
+        "heading": "4. Teorema faktor: akar sebagai pembagi"
+      },
+      {
+        "path": "books/precalculus/ch04-01b-polynomial-roots.md",
+        "heading": "5. Mengapa jumlah akar berbeda dibatasi oleh derajat?"
+      }
+    ],
+    "audit": "Bukti iff faktor, induksi akar berbeda, polinomial nol/konstanta, konfigurasi akar, batas derajat dan tidak mengklaim FTA.",
+    "assessment": "B latihan/evaluasi; D soal 9–10,16,21."
+  },
+  "PC04.06": {
+    "source_pages": "R1 §§13.2–13.3 hlm. 318–333; R4 Ch4 hlm. 60–65",
+    "manuscript": [
+      {
+        "path": "books/precalculus/ch04-01b-polynomial-roots.md",
+        "heading": "6. Multiplikitas: berapa kali suatu faktor muncul?"
+      },
+      {
+        "path": "books/precalculus/ch04-01b-polynomial-roots.md",
+        "heading": "7. Membaca perubahan tanda dekat akar tanpa turunan"
+      },
+      {
+        "path": "books/precalculus/ch04-01b-polynomial-roots.md",
+        "heading": "8. Tabel tanda dan penyelesaian pertidaksamaan"
+      }
+    ],
+    "audit": "Multiplikitas maksimum, jumlah multiplikitas, tanda lokal via estimasi eksplisit faktor sisa, ganjil/genap, grafik dan pertidaksamaan.",
+    "assessment": "B latihan/evaluasi; D soal 11–12,26–27."
+  },
+  "PC04.07": {
+    "source_pages": "R4 Ch4 hlm. 60–65; R7 VI §§2–3 hlm. 289–310",
+    "manuscript": [
+      {
+        "path": "books/precalculus/ch04-01c-growth-interpolation.md",
+        "heading": "1. Mengapa suku utama mendominasi?"
+      },
+      {
+        "path": "books/precalculus/ch04-01c-growth-interpolation.md",
+        "heading": "2. Tanda dan perilaku ujung grafik"
+      }
+    ],
+    "audit": "Batas suku utama eksplisit, parity dan leading sign, rasio, tanda ujung/asimptotik, keterbatasan satu sisi tanpa klaim ekstremum tercapai.",
+    "assessment": "C 40 latihan/10 evaluasi; D soal 13–15,18,27."
+  },
+  "PC04.08": {
+    "source_pages": "R4 Ch3 problem 6 hlm. 49",
+    "manuscript": [
+      {
+        "path": "books/precalculus/ch04-01c-growth-interpolation.md",
+        "heading": "3. Interpolasi Lagrange: menyusun polinomial dari titik data"
+      }
+    ],
+    "audit": "Konstruksi basis, bukti eksistensi dan keunikan derajat≤n−1, contoh, batas derajat dan validasi titik data.",
+    "assessment": "C latihan dan evaluasi; D soal 19–21."
+  },
+  "PC04.09": {
+    "source_pages": "R7 Appendix hlm. 525–526; R4 Ch3 problem 6–7 hlm. 49–50",
+    "manuscript": [
+      {
+        "path": "books/precalculus/ch04-01c-growth-interpolation.md",
+        "heading": "4. Beda berhingga dan pola barisan polinomial"
+      },
+      {
+        "path": "books/precalculus/ch04-01c-growth-interpolation.md",
+        "heading": "5. Interpolasi dari tabel beda: bentuk maju Newton"
+      },
+      {
+        "path": "books/precalculus/ch04-01c-growth-interpolation.md",
+        "heading": "6. Kecocokan data dan keterbatasan prediksi"
+      }
+    ],
+    "audit": "Bukti derajat beda, klasifikasi barisan dari data/rekurensi, bentuk Newton dan interpolasi, prediksi tanpa jaminan dan kontra-contoh.",
+    "assessment": "C latihan/evaluasi; D soal 22–24,28."
+  },
+  "PC04.10": {
+    "source_pages": "R4 Ch3 problem 6–7 hlm. 49–50; R2 §10.8 hlm. 774–787",
+    "manuscript": [
+      {
+        "path": "books/precalculus/ch04-01d-mastery.md",
+        "heading": "1. Panduan mengerjakan"
+      },
+      {
+        "path": "books/precalculus/ch04-01d-mastery.md",
+        "heading": "2. Soal 1–6 — Struktur dan fungsi kuadrat"
+      },
+      {
+        "path": "books/precalculus/ch04-01d-mastery.md",
+        "heading": "3. Soal 7–12 — Pembagian, akar dan multiplikitas"
+      },
+      {
+        "path": "books/precalculus/ch04-01d-mastery.md",
+        "heading": "4. Soal 13–18 — Pertumbuhan dan bentuk ujung"
+      },
+      {
+        "path": "books/precalculus/ch04-01d-mastery.md",
+        "heading": "5. Soal 19–24 — Interpolasi dan beda berhingga"
+      },
+      {
+        "path": "books/precalculus/ch04-01d-mastery.md",
+        "heading": "6. Empat tantangan tambahan"
+      },
+      {
+        "path": "books/precalculus/ch04-01d-mastery.md",
+        "heading": "7. Pembahasan soal 1–6"
+      },
+      {
+        "path": "books/precalculus/ch04-01d-mastery.md",
+        "heading": "8. Pembahasan soal 7–12"
+      },
+      {
+        "path": "books/precalculus/ch04-01d-mastery.md",
+        "heading": "9. Pembahasan soal 13–18"
+      },
+      {
+        "path": "books/precalculus/ch04-01d-mastery.md",
+        "heading": "10. Pembahasan soal 19–24"
+      },
+      {
+        "path": "books/precalculus/ch04-01d-mastery.md",
+        "heading": "11. Pembahasan tantangan"
+      },
+      {
+        "path": "books/precalculus/ch04-01d-mastery.md",
+        "heading": "12. Remediasi dan sumber"
+      }
+    ],
+    "audit": "24 soal utama +4 tantangan, 28 pembahasan, rata-rata bukti/identitas/akar/derajat/interpolasi. 1.079 komparasi independen lulus; alokasi FTA dan teorema ekstrem ke calculus.",
+    "assessment": "D evaluasi integratif target 77/96, tantangan terpisah."
   }
 }
