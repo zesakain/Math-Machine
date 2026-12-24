@@ -166326,6 +166326,2340 @@ Target minimal 64/80 poin utama dan 14/20 tiap kelompok; tantangan memperdalam p
 
 Kredit R6 Zegarelli Ch11 hlm.243–260; R4 Spivak Ch22 hlm.452–470; R7 Courant–Robbins Supplement VIII §2 hlm.469–472. Semua soal/solusi orisinal, memperdalam completeness yang digunakan di Calculus I tanpa mengulang unit lama. Strong Stirling, power series dan infinite products masih pada bab berikutnya.
 
+### 10.1 A. Deret numerik — dari jumlah hingga menuju uji perbandingan
+
+Pada bab barisan, kita belajar kapan suku-suku $a_n$ menuju suatu nilai. Sekarang pertanyaannya berbeda: kapan jumlah suku-suku tersebut mempunyai batas berhingga?
+
+Sangat penting untuk membedakan kedua persoalan. Walaupun setiap suku semakin kecil, terdapat tak berhingga banyak suku. Akumulasi seluruh suku dapat berhingga, dapat tumbuh tanpa batas, atau dapat terus berosilasi.
+
+**Prasyarat:** barisan, limit, kriteria Cauchy, konvergensi monoton dan kelengkapan real, aljabar suku geometri hingga, serta integral tak wajar.
+
+**Rujukan:** R6, Mark Zegarelli, *Calculus II For Dummies*, Bab 11 hlm. 243–260 dan Bab 12 hlm. 261–282, khususnya jumlah parsial, deret geometrik, p-series, uji suku ke-n dan uji perbandingan. R4, Michael Spivak, *Calculus*, Bab 23 hlm. 471–498, khususnya hlm. 471–475, 478–479, serta latihan 23 dan 25–27 hlm. 496. R7, Courant–Robbins, VIII Supplement §3 hlm. 472–474, 480–481 (audit visual tim). Contoh, pembuktian tambahan, dan latihan di sini disusun sendiri. Uji integral lengkap, rasio/akar, absolut/kondisional, alternating, serta rearrangement dipelajari setelah dasar perbandingan.
+
+#### CII10.01 — Deret bukan barisan suku
+
+##### Istilah dan objek
+
+Kata *series* berasal dari bahasa Latin *series*, urutan yang saling berhubungan. Dalam kalkulus, deret tak hingga ialah ekspresi penjumlahan formal yang diberi makna melalui suatu barisan jumlah parsial.
+
+Misalkan $(a_n)$ barisan bilangan real. Untuk setiap bilangan asli $N$, jumlah
+
+```math
+S_N=\sum_{n=1}^{N}a_n
+```
+
+adalah jumlah **hingga** biasa. Kita menyebut $(S_N)$ barisan jumlah parsial.
+
+Deret $\sum_{n=1}^\infty a_n$ disebut konvergen jika terdapat bilangan real $S$ sehingga
+
+```math
+\lim_{N\to\infty}S_N=S.
+```
+
+Jika limit ada, kita mendefinisikan nilai deret sebagai $S$. Simbol tak hingga bukan indeks terakhir dan tidak ada operasi menjumlahkan suku "ke-$\infty$".
+
+Contoh sederhana: jika $a_n=0$ bagi $n\gt 4$, deret pasti konvergen dan nilainya sama dengan jumlah empat suku awal.
+
+##### Membaca dua barisan yang berbeda
+
+Untuk $a_n=2^{-n}$, suku pertama $1/2,1/4,1/8,\ldots$.
+
+Jumlah parsial pertama $S_1=1/2$, $S_2=3/4$, $S_3=7/8$. Suku-suku $a_n$ menuju nol, sementara jumlah parsial menuju satu. Dua barisan ini mempunyai fungsi yang berbeda.
+
+Sebaliknya, jika $a_n=(-1)^{n-1}$, suku-sukunya $1,-1,1,-1,\ldots$. Jumlah parsial bergantian $1,0,1,0,\ldots$. Deret tidak konvergen, walaupun kita dapat mengelompokkan secara formal pasangan $1-1$ menjadi nol. Pengelompokan semacam itu memilih hanya sebagian jumlah parsial, bukan membuktikan limit seluruhnya.
+
+Cara lain yang sengaja memilih nilai rata-rata jumlah parsial dapat menghasilkan konsep penjumlahan lain, tetapi bukan definisi deret biasa yang digunakan di sini.
+
+##### Divergensi dan jenisnya
+
+Deret divergen berarti jumlah parsial gagal menuju bilangan real berhingga. Jika $S_N\to+\infty$, kita dapat menyebutnya divergen ke positif tak hingga. Jika $S_N\to-\infty$, negatif tak hingga. Jika $S_N$ berosilasi atau tidak memiliki limit extended tunggal, sebut divergensi tanpa limit tunggal.
+
+Contoh $\sum 1$ mempunyai $S_N=N\to+\infty$. Deret $\sum(-1)^{n-1}$ berosilasi di antara 0 dan 1. Kedua deret sama-sama divergen, tetapi jenisnya berbeda.
+
+##### Kriteria Cauchy untuk deret
+
+Dari kriteria Cauchy bagi barisan real, deret konvergen jika dan hanya jika
+
+```math
+\forall\varepsilon\gt 0\ \exists N_0\
+\forall m\gt n\ge N_0:\quad
+\left|\sum_{j=n+1}^{m}a_j\right|\lt \varepsilon.
+```
+
+Alasannya, $S_m-S_n$ tepat sama dengan jumlah pada ekor berhingga tersebut. Kelengkapan real memastikan jika seluruh jumlah parsial dekat satu sama lain pada ekor, mereka memiliki limit.
+
+Kriteria ini menjelaskan apa yang harus dikendalikan: bukan satu suku saja, tetapi jumlah setiap blok ekor yang cukup jauh dari awal, sebanyak apa pun suku di blok itu.
+
+#### CII10.01 (lanjutan) — Uji suku ke-n, indeks dan operasi yang sah
+
+##### Suku harus menuju nol
+
+Jika $\sum a_n$ konvergen, maka $S_n$ dan $S_{n-1}$ menuju nilai sama $S$. Karena
+
+```math
+a_n=S_n-S_{n-1},
+```
+
+hukum limit memberi $a_n\to S-S=0$.
+
+Inilah uji suku ke-$n$, juga disebut kondisi lenyap (*vanishing condition*). Ia adalah **syarat perlu**, bukan syarat cukup.
+
+- Jika $a_n$ tidak menuju nol, deret pasti divergen.
+- Jika $a_n\to0$, kita belum tahu apakah deret konvergen.
+
+Misalnya $\sum n/(2n+1)$ divergen karena sukunya menuju $1/2$. Deret $\sum \cos(n\pi)$ juga divergen: sukunya $(-1)^n$, tidak menuju nol.
+
+Deret harmonik $\sum 1/n$ membuktikan bahwa suku menuju nol tidak cukup. Kita buktikan divergensinya pada bagian CII10.04.
+
+Bahkan jika $S_N$ terbatas dan $a_n\to0$, deret masih dapat divergen. Ambil $S_N=\sin(\ln(N+1))$ untuk $N\ge0$, sehingga $S_0=0$. Definisikan $a_n=S_n-S_{n-1}$. Teorema nilai rata-rata dari sinus dan log memberi
+
+```math
+|a_n|\le\ln(n+1)-\ln n
+=\ln(1+1/n)\le1/n.
+```
+
+Maka $a_n\to0$, dan $S_N$ terbatas. Tetapi pilih $N$ mendekati $e^{2k\pi+\pi/2}-1$ atau $e^{2k\pi+3\pi/2}-1$ dengan pembulatan bilangan bulat. Logaritma dari angka yang dibulatkan itu semakin dekat dengan sudut sasaran (galat relatif menuju nol). Dua subbarisan $S_N$ menuju 1 dan $-1$. Jadi deret divergen. Kondisi boundedness jumlah parsial saja tidak cukup untuk deret bertanda.
+
+##### Pergantian indeks
+
+Deret boleh mulai dari $n=0$, $n=1$, atau indeks bulat lain yang ditentukan. Perubahan nama indeks tidak mengubah urutan suku, selama batas penjumlahan dan rumus suku ikut disesuaikan.
+
+```math
+\sum_{n=3}^\infty \frac1{2^n}
+=\sum_{k=0}^\infty\frac1{2^{k+3}}.
+```
+
+Mengganti $n$ dengan $k+3$ tanpa mengganti batas awal akan membuat deret berbeda. Cek suku-suku pertama untuk menghindari kesalahan indeks.
+
+##### Bagian awal berhingga
+
+Untuk indeks tetap $M$, kita mempunyai identitas hingga
+
+```math
+S_N=\sum_{n=1}^{M-1}a_n+\sum_{n=M}^N a_n,
+\qquad N\ge M.
+```
+
+Suku pertama ruas kanan adalah konstanta berhingga. Maka deret asal konvergen jika dan hanya jika ekornya dari $M$ konvergen, dan jika konvergen nilainya berbeda tepat sebesar bagian awal itu.
+
+Akibatnya, menambah/menghapus sejumlah suku awal berhingga tidak mengubah status konvergensi, tetapi dapat mengubah **nilai** deret. Jika suatu rumus tidak terdefinisi pada beberapa indeks awal, mulai pada indeks yang sah. Jangan menganggap ekspresi tak terdefinisi sebagai angka nol.
+
+##### Linearitas dari jumlah parsial
+
+Jika $\sum a_n=A$ dan $\sum b_n=B$ keduanya konvergen, serta $\alpha,\beta$ konstanta real, maka
+
+```math
+\sum_{n=1}^\infty(\alpha a_n+\beta b_n)
+=\alpha A+\beta B.
+```
+
+Bukti: identitas di atas benar bagi jumlah hingga setiap $N$. Ambil limit dan gunakan hukum limit barisan.
+
+Hukum ini tidak menyatakan bahwa kita boleh menghitung selisih dua deret divergen. Sebagai contoh, setiap suku $1-1=0$, sehingga $\sum(1-1)=0$. Tetapi $\sum1-\sum1$ belum terdefinisi sebagai bilangan real; menulis $\infty-\infty=0$ tidak sah.
+
+Jika hanya satu deret konvergen, deret kedua divergen, dan koefisien deret kedua tak nol, jumlah linear tidak konvergen: jika jumlah itu konvergen, kita dapat menyusun kembali deret kedua menjadi kombinasi dari dua deret konvergen, kontradiksi. Koefisien nol adalah pengecualian: deret dengan setiap suku nol konvergen.
+
+Linearitas juga tidak mengizinkan perkalian bebas dari dua jumlah tak hingga. Produk Cauchy dan pertukaran urutan penjumlahan memerlukan hipotesis tambahan, dipelajari nanti.
+
+#### CII10.02 — Deret geometrik dan teleskopik
+
+##### Deret geometrik
+
+Kata *geometrik* berasal dari istilah yang berkaitan dengan geometri dan perbandingan. Dalam suatu barisan geometrik, setiap suku didapat dengan mengalikan suku sebelumnya dengan konstanta rasio $r$.
+
+Untuk suku pertama $a$ dan rasio $r$ real, definisikan $a_0=a$, $a_{n+1}=ra_n$. Ini menghindari persoalan simbol $0^0$ jika $r=0$. Jumlah hingga dari indeks 0 sampai $N$ ialah
+
+```math
+S_N=a+ar+\cdots+ar^N.
+```
+
+Jika $r\ne1$, kalikan dengan $r$ dan kurangi:
+
+```math
+(1-r)S_N=a(1-r^{N+1}),
+\qquad
+S_N=\frac{a(1-r^{N+1})}{1-r}.
+```
+
+Jika $a=0$, semua suku nol apa pun $r$. Jika $a\ne0$ dan $|r|\lt 1$, maka $r^{N+1}\to0$ dari teori barisan. Maka
+
+```math
+\sum_{n=0}^\infty ar^n=\frac{a}{1-r},
+\quad |r|\lt 1.
+```
+
+Jika $r=0$, deret hanya memiliki suku awal $a$ dan sisanya nol, cocok dengan hasil $a$.
+
+Jika $a\ne0$ dan $r=1$, jumlah parsial $(N+1)a$ divergen ke tak hingga sesuai tanda $a$. Jika $r=-1$, jumlah parsial berganti $a,0,a,0,\ldots$. Bila $r\gt 1$, jumlah parsial divergen dengan tanda $a$; bila $r\lt -1$, suku-sukunya berganti tanda dengan besar meningkat, dan rumus parsial menunjukkan jumlah parsial berosilasi tak terbatas. Dalam semua kasus $|r|\ge1$ dengan $a\ne0$, uji suku ke-n cukup untuk memastikan divergensi.
+
+Tidak boleh memasukkan $r=2$ ke formula $a/(1-r)$ untuk deret tak hingga. Rumus hingga tetap sah, tetapi pengambilan limit tidak memberi hasil tersebut.
+
+##### Menghitung ekor dan perubahan indeks
+
+Untuk $|r|\lt 1$, ekor setelah suku indeks $N$ ialah
+
+```math
+R_N=S-S_N=\frac{ar^{N+1}}{1-r}.
+```
+
+Ini bukan perkiraan; ia identitas tepat. Jika $r$ negatif, galat bertanda dapat berganti. Galat absolut diperoleh dengan nilai absolut.
+
+Contoh:
+
+```math
+\sum_{n=2}^\infty\frac{3(-1)^n}{4^n}
+=\frac{3/16}{1-(-1/4)}
+=\frac3{20}.
+```
+
+Suku pertama pada indeks 2 positif $3/16$, rasio $-1/4$. Cara ini lebih aman daripada lupa menggeser pangkat.
+
+Untuk deret $\sum_{n=0}^\infty 2(1/3)^n$ dengan nilai tiga, jika kita berhenti di $N=4$, galat absolut ialah $2(1/3)^5/(1-1/3)=1/81$. Ini memberi cara memilih jumlah suku untuk mencapai toleransi.
+
+##### Teleskopik
+
+*Teleskopik* berkaitan dengan teleskop yang bagian-bagiannya saling masuk satu sama lain. Pada deret ini, suku-suku interior saling membatalkan dalam jumlah hingga.
+
+Misalkan $a_n=b_n-b_{n+1}$. Maka
+
+```math
+\sum_{n=k}^{N}a_n=b_k-b_{N+1}.
+```
+
+Jika $b_{N+1}\to L$ berhingga, deret konvergen ke $b_k-L$. Jika limit $b_n$ gagal ada berhingga, deret ini gagal konvergen.
+
+Contoh pecahan parsial:
+
+```math
+\frac1{n(n+2)}
+=\frac12\left(\frac1n-\frac1{n+2}\right).
+```
+
+Karena jarak indeks dua, pembatalan menyisakan dua suku di masing-masing ujung.
+
+```math
+\sum_{n=1}^{N}\frac1{n(n+2)}
+=\frac12\left(1+\frac12-\frac1{N+1}-\frac1{N+2}\right).
+```
+
+Limit adalah $3/4$.
+
+Contoh lain: $\sum_{n=1}^\infty\ln[(n+1)/n]$. Setiap suku adalah $\ln(n+1)-\ln n$, sehingga jumlah parsial $\ln(N+1)$. Deret teleskopik ini divergen ke $+\infty$. Pembatalan tidak otomatis berarti konvergen; periksa suku batas tersisa.
+
+#### CII10.03 — Deret nonnegatif, harmonik dan kondensasi
+
+##### Keterbatasan jumlah parsial
+
+Jika $a_n\ge0$, jumlah parsial $S_{n+1}=S_n+a_{n+1}$ tak menurun. Teorema konvergensi monoton menyatakan
+
+```math
+\sum a_n\ \text{konvergen}
+\iff (S_N)\ \text{terbatas di atas}.
+```
+
+Jika tidak terbatas atas, $S_N\to+\infty$. Ini jauh lebih kuat daripada deret bertanda, di mana jumlah parsial terbatas saja belum cukup.
+
+Jika suku nonnegatif hanya pada ekor, pisahkan sejumlah suku awal. Kesimpulan konvergensi dan jenis divergensi ke positif tak hingga tetap berlaku bagi seluruh deret.
+
+##### Deret harmonik
+
+Deret harmonik dinamai dari pola bilangan terkait rasio panjang senar dalam musik; di sini ia adalah deret matematika
+
+```math
+\sum_{n=1}^\infty\frac1n.
+```
+
+Suku $1/n$ memang menuju nol. Untuk menunjukkan jumlah parsial tidak berhenti pada batas berhingga, kelompokkan indeks pada blok berukuran pangkat dua.
+
+Pada blok $2^k\le n\le2^{k+1}-1$, ada $2^k$ suku, dan setiap suku $\ge1/2^{k+1}$. Jadi jumlah setiap blok $\ge1/2$.
+
+```math
+\sum_{n=1}^{2^{K+1}-1}\frac1n
+\ge \sum_{k=0}^{K}\frac12=\frac{K+1}{2}.
+```
+
+Ruas kanan membesar tanpa batas ketika $K\to\infty$. Maka deret harmonik divergen ke $+\infty$. Ini salah satu contoh penting syarat perlu tidak cukup.
+
+##### Teorema kondensasi Cauchy
+
+*Kondensasi* berkaitan dengan pemadatan. Untuk barisan $a_n\ge0$ tak meningkat, kita membandingkan blok panjang $2^k$ dengan satu suku representatif.
+
+Definisikan blok
+
+```math
+B_k=\sum_{n=2^k}^{2^{k+1}-1}a_n.
+```
+
+Karena $a_n$ tak meningkat,
+
+```math
+2^k a_{2^{k+1}}\le B_k\le 2^k a_{2^k}.
+```
+
+Definisikan $c_k=2^k a_{2^k}$. Ketaksamaan menjadi
+
+```math
+\frac12 c_{k+1}\le B_k\le c_k.
+```
+
+Jumlahkan dari $k=0$ sampai $K$. Jika deret $\sum c_k$ konvergen, batas atas memberi keterbatasan jumlah blok $B_k$. Semua jumlah parsial $\sum a_n$ nonnegatif dan berada di bawah jumlah blok lengkap yang berdekatan, sehingga terbatas dan konvergen.
+
+Sebaliknya jika $\sum a_n$ konvergen, seluruh jumlah blok terbatas. Batas bawah memberi keterbatasan jumlah $\sum_{k=1}^{K+1}c_k$; dengan menambahkan $c_0$ yang berhingga, deret kondensasi konvergen.
+
+Maka
+
+```math
+\sum_{n=1}^\infty a_n\ \text{konvergen}
+\iff
+\sum_{k=0}^\infty 2^k a_{2^k}\ \text{konvergen},
+```
+
+dengan asumsi nonnegatif dan tak meningkat. R4 soal 23 hlm. 496 mengarahkan pada salah satu implikasi; pembuktian di atas memberi kedua arah. Untuk kondisi yang hanya berlaku mulai indeks tertentu, buang bagian awal dan gunakan blok dyadik yang seluruhnya berada pada ekor.
+
+Tanpa monotonicitas, teorema tidak berlaku umum. Definisikan $a_n=1$ jika $n=2^k+1$ untuk $k\ge1$, dan nol selainnya. Deret asal divergen (tak berhingga banyak suku satu), tetapi semua $a_{2^k}=0$, sehingga deret kondensasi konvergen.
+
+##### Deret pangkat $p$
+
+Definisikan
+
+```math
+\sum_{n=1}^\infty \frac1{n^p}.
+```
+
+Jika $p\le0$, suku gagal menuju nol, sehingga divergen.
+
+Untuk $p\gt 0$, barisan $n^{-p}$ nonnegatif turun. Kondensasi memberi deret geometrik
+
+```math
+\sum_{k=0}^\infty 2^k(2^k)^{-p}
+=\sum_{k=0}^\infty (2^{1-p})^k.
+```
+
+Rasio positif $2^{1-p}$ kurang dari satu tepat jika $p\gt 1$. Maka
+
+```math
+\boxed{\sum_{n=1}^\infty n^{-p}
+\text{ konvergen tepat bila }p\gt 1.}
+```
+
+Kasus $p=1$ adalah harmonik. Kita tidak menghitung nilai tepat deret $p\gt 1$ dari uji kondensasi; deret kondensasi mempunyai status konvergensi sama tetapi jumlah numeriknya biasanya berbeda.
+
+Sebagai contoh lanjutan, untuk $n\ge2$ dan $p\gt 0$, $1/[n(\ln n)^p]$ positif turun. Pada blok dyadik, suku kondensasi $2^k/[2^k(\ln 2^k)^p]=(\ln2)^{-p}k^{-p}$. Jadi deret konvergen tepat bila $p\gt 1$. Untuk $p\le0$, suku asal $\ge1/n$ pada $n$ cukup besar, sehingga divergen pula.
+
+##### Perubahan kecil berurutan tidak cukup
+
+Untuk deret positif turun yang konvergen, bahkan berlaku $na_n\to0$. Buktinya: ambil $m=\lfloor n/2\rfloor$. Pada blok $m,\ldots,n$, semua suku minimal $a_n$. Maka
+
+```math
+\frac n2 a_n\le\sum_{j=m}^n a_j.
+```
+
+Ekor kanan menuju nol dari kriteria Cauchy, sehingga $na_n\to0$. Namun kondisi lebih kuat ini juga belum cukup: $a_n=1/[n\ln n]$ untuk $n\ge2$ memenuhi $na_n\to0$, tetapi divergen dari kondensasi.
+
+Monotonitas diperlukan dalam bukti. Untuk suku positif yang mempunyai lompatan jarang, deret dapat konvergen tanpa $na_n\to0$. Contoh $a_n=1/k^2$ jika $n=2^k$ ($k\ge1$), dan nol selainnya; jumlahnya $\sum 1/k^2$ berhingga, tetapi $na_n=2^k/k^2$ tidak menuju nol pada indeks tersebut.
+
+#### CII10.04–05 — Perbandingan langsung dan perbandingan limit
+
+##### Dasar uji perbandingan langsung
+
+Andaikan $0\le a_n\le b_n$ pada semua indeks $n\ge M$. Dua arah uji adalah:
+
+1. Jika $\sum b_n$ konvergen, maka $\sum a_n$ konvergen.
+2. Jika $\sum a_n$ divergen, maka $\sum b_n$ divergen.
+
+Bukti arah pertama: jumlah parsial ekor $a_n$ tak menurun dan tidak lebih besar dari jumlah parsial ekor $b_n$ yang terbatas atas. Teorema konvergensi monoton memberi limit. Arah kedua adalah kontraposisi, atau langsung dari ketakterbatasan jumlah parsial $a_n$ nonnegatif.
+
+Syarat nonnegatif tidak boleh diabaikan. Jika hanya $a_n\le b_n$, misalnya $a_n=-1$ dan $b_n=0$, deret besar konvergen tetapi deret kecil divergen. Untuk suku bertanda, perbandingan pada nilai absolut adalah metode lain yang akan diformalkan pada bagian konvergensi absolut.
+
+Perbandingan dengan eksponen yang salah sering kali tidak menentukan. Dari $n^{-2}\le n^{-1}$ kita tidak menyimpulkan bahwa deret kecil divergen, karena pembanding besar divergen. Sebaliknya, dari deret kecil yang konvergen kita tidak menyimpulkan deret besar konvergen.
+
+##### Contoh perbandingan langsung
+
+Untuk $n\ge1$,
+
+```math
+0\lt \frac{2+\sin(n^2)}{n^2+3}\le\frac3{n^2}.
+```
+
+Deret pembanding konvergen, sehingga deret asal konvergen. Tidak perlu mencari limit pembilang yang berosilasi.
+
+Sebaliknya,
+
+```math
+\frac{1}{\sqrt{4n^2+1}}\ge\frac1{\sqrt5\,n}
+\qquad(n\ge1).
+```
+
+Deret harmonik kali konstanta positif divergen, sehingga deret asal divergen.
+
+##### Uji perbandingan limit
+
+Andaikan $a_n\ge0,b_n\gt 0$ pada ekor dan
+
+```math
+\lim_{n\to\infty}\frac{a_n}{b_n}=L,
+\qquad 0\lt L\lt \infty.
+```
+
+Maka bagi $n$ cukup besar, $\frac L2\lt  a_n/b_n \lt \frac{3L}2$. Kalikan dengan $b_n\gt 0$:
+
+```math
+\frac L2 b_n\le a_n\le\frac{3L}2 b_n.
+```
+
+Dua perbandingan langsung memberi ekuivalensi: deret $a_n,b_n$ konvergen bersama atau divergen bersama.
+
+Jika limit rasio nol, kita hanya dapat menyimpulkan perbandingan dari atas: konvergensi $b$ memberi konvergensi $a$; divergensi $a$ memberi divergensi $b$. Jika $b$ divergen, hasil belum ditentukan.
+
+Jika limit rasio positif tak hingga, kita memperoleh perbandingan dari bawah: divergensi $b$ memberi divergensi $a$; konvergensi $a$ memberi konvergensi $b$. Jika $b$ konvergen, belum ada keputusan.
+
+R6 hlm. 268 menyebut ekor rasio positif berhingga sebagai kondisi klasik; versi nol atau tak hingga masih dapat memberi kesimpulan **satu arah**, sebagaimana dibuktikan langsung di atas.
+
+##### Memilih suku pembanding dari derajat dominan
+
+Misalkan $P(n)/Q(n)$ adalah pecahan polinom dengan koefisien suku pemimpin $\alpha,\beta$, derajat $d,e$, dan $\alpha/\beta\gt 0$. Untuk indeks cukup besar, pembilang dan penyebut tidak nol dan rasio nonnegatif. Karena
+
+```math
+\frac{P(n)/Q(n)}{n^{d-e}}\to\frac{\alpha}{\beta}\gt 0,
+```
+
+deret rasional mempunyai status sama dengan $\sum n^{-(e-d)}$. Jadi konvergen tepat ketika $e-d\gt 1$.
+
+Contoh $(4n^2+3)/(n^4-5)$ harus mulai dari $n\ge2$ atau memeriksa bagian awal terpisah. Suku dominan $4/n^2$, rasio terhadap $1/n^2$ menuju empat, sehingga konvergen.
+
+Contoh $(n^3+2n)/(5n^4+n+1)$ dominan $1/(5n)$. Limit perbandingan dengan $1/n$ ialah $1/5$, sehingga divergen.
+
+Dominansi bukan izin membuang semua suku tanpa pembuktian. Periksa tanda, penyebut nol, dan apakah suku utama saling meniadakan. Misalnya
+
+```math
+a_n=\sqrt{n^2+1}-n
+=\frac1{\sqrt{n^2+1}+n}.
+```
+
+Tanpa merasionalkan, pembilang tampak seperti selisih dua suku orde $n$ yang membatalkan. Rasio terhadap $1/n$ justru menuju $1/2$, maka deret divergen.
+
+Di sisi lain $\sqrt{1+1/n^2}-1=(1/n^2)/(\sqrt{1+1/n^2}+1)$ sebanding dengan $1/(2n^2)$ dan deret konvergen.
+
+##### Jembatan menuju uji lain
+
+Deret geometrik dan p-series menjadi pembanding dasar bagi banyak keluarga. Perbandingan langsung dan limit bukan hanya "trik untuk menebak" melainkan konsekuensi dari keterbatasan jumlah parsial nonnegatif.
+
+Uji integral menghubungkan deret dengan integral kontinu, sedangkan uji rasio dan akar membandingkan pertumbuhan suku dengan geometri; masing-masing akan dibuktikan sesudah ini. Jika uji yang dipilih tidak menentukan, kita belum membuktikan konvergensi maupun divergensi.
+
+#### Latihan bertahap
+
+Bedakan nilai suku, jumlah parsial, nilai deret, dan status konvergensi. Untuk bukti perbandingan, tulis arah ketaksamaan dan hipotesis (terutama nonnegatif pada ekor).
+
+##### A. Jumlah parsial dan syarat perlu (1–10)
+
+1. Untuk $a_n=2n$, hitung $S_N$, kemudian tentukan konvergensi deret.
+2. Untuk $a_n=(-1)^n$, tulis $S_1,S_2,S_3,S_4$ dan tentukan jenis divergensi.
+3. Jika $S_N=3-2/(N+1)$ bagi $N\ge1$ dan $S_0=0$, temukan $a_1$, rumus $a_n$ bagi $n\ge2$, dan nilai deret.
+4. Buktikan bahwa konvergensi deret memaksa $a_n\to0$ melalui limit jumlah parsial.
+5. Tentukan konvergensi $\sum_{n=1}^\infty(3n+1)/(4n+2)$.
+6. Uji $\sum_{n=1}^\infty n/\sqrt{n^2+1}$.
+7. Jika $a_n=1/n^3$, apakah uji suku ke-n saja membuktikan konvergensi? Tentukan status dengan uji lain.
+8. Jelaskan kriteria Cauchy deret sebagai kondisi pada jumlah suatu blok ekor.
+9. Jika $S_N$ terbatas, apakah $\sum a_n$ pasti konvergen? Berikan contoh.
+10. Berikan contoh $a_n$ menuju nol namun deret divergen dengan pembuktian singkat.
+
+##### B. Indeks, linearitas, geometri dan teleskop (11–25)
+
+11. Tulis ulang $\sum_{n=4}^\infty 2^{-n}$ dengan indeks mulai nol.
+12. Jika $\sum_{n=1}^\infty a_n=5$, $a_1=2$ dan $a_2=-1$, tentukan nilai $\sum_{n=3}^\infty a_n$.
+13. Jika $\sum a_n=2$ dan $\sum b_n=-3$, hitung $\sum(4a_n-b_n)$.
+14. Beri contoh dua deret divergen yang selisih suku-per-sukunya konvergen.
+15. Untuk $a=0,r=5$, apakah deret geometrik konvergen? Jelaskan.
+16. Hitung $\sum_{n=0}^\infty 3(1/4)^n$.
+17. Hitung $\sum_{n=1}^\infty 6(-1/2)^n$.
+18. Hitung $\sum_{n=3}^\infty 5\cdot2^{-n}$.
+19. Tentukan status dan jenis divergensi deret $\sum_{n=0}^\infty 2(-3)^n$.
+20. Untuk $\sum_{n=0}^\infty (1/2)^n$, tentukan galat absolut setelah memasukkan suku indeks 0 sampai 5.
+21. Untuk $\sum_{n=0}^\infty 2(1/4)^n$, tentukan bilangan bulat terkecil $N\ge0$ sehingga galat setelah suku indeks $N$ paling banyak $0.01$.
+22. Gunakan teleskop untuk $\sum_{n=1}^\infty1/[n(n+1)]$.
+23. Hitung $\sum_{n=2}^\infty1/[n(n+3)]$ dengan pembatalan tiga langkah.
+24. Tentukan konvergensi $\sum_{n=1}^\infty(\sqrt{n+1}-\sqrt n)$ melalui jumlah parsial.
+25. Hitung $\sum_{n=1}^\infty(1/n^2-1/(n+1)^2)$.
+
+##### C. Deret positif dan kondensasi (26–37)
+
+26. Jelaskan mengapa jumlah parsial deret nonnegatif monoton.
+27. Buktikan bahwa deret nonnegatif dengan jumlah parsial terbatas di atas konvergen.
+28. Gunakan blok $2^k\le n\lt 2^{k+1}$ untuk membuktikan bahwa $\sum1/n$ divergen.
+29. Tentukan konvergensi $\sum n^{-3/2}$.
+30. Tentukan konvergensi $\sum n^{-1/2}$.
+31. Tentukan konvergensi $\sum n^{1/3}$.
+32. Untuk barisan nonnegatif tak meningkat, turunkan dua batas jumlah blok dyadik.
+33. Buktikan arah kondensasi: jika deret asal konvergen, deret kondensasinya konvergen.
+34. Gunakan arah sebaliknya untuk membuktikan deret $\sum n^{-4}$ konvergen.
+35. Gunakan kondensasi untuk $\sum_{n=2}^\infty1/[n(\ln n)^3]$.
+36. Gunakan kondensasi untuk $\sum_{n=2}^\infty1/[n\sqrt{\ln n}]$.
+37. Jika $a_n\ge0$ tak meningkat dan $\sum a_n$ konvergen, buktikan $na_n\to0$. Apakah kondisi ini cukup?
+
+##### D. Perbandingan langsung dan limit (38–50)
+
+38. Buktikan konvergensi $\sum1/(n^3+2n)$.
+39. Buktikan divergensi $\sum1/(3n+2)$ melalui perbandingan langsung.
+40. Buktikan konvergensi $\sum(1+\cos^2 n)/(n^2+1)$.
+41. Tentukan konvergensi $\sum 1/\sqrt{n^2+n+1}$.
+42. Gunakan perbandingan limit untuk $\sum(2n+3)/(n^3+1)$.
+43. Gunakan perbandingan limit untuk $\sum(5n^2+1)/(2n^3+7)$.
+44. Tentukan konvergensi $\sum(3n^2+1)/(n^2+4)$ memakai uji termudah.
+45. Tentukan konvergensi $\sum_{n=3}^\infty(n^4+2)/(n^6-10n^3)$.
+46. Buktikan divergensi $\sum(\sqrt{n^2+4}-n)$.
+47. Buktikan konvergensi $\sum(\sqrt{1+4/n^3}-1)$.
+48. Jika rasio $a_n/b_n\to0$ dan deret $b$ divergen, beri contoh bahwa deret $a$ dapat konvergen atau divergen.
+49. Jika rasio $a_n/b_n\to+\infty$ dan deret $b$ konvergen, beri dua contoh berbeda untuk status deret $a$.
+50. Jika $a_n\le b_n$ tapi $a_n$ mungkin negatif, apakah konvergensi $b$ memaksa konvergensi $a$? Jelaskan dengan contoh.
+
+#### Solusi latihan
+
+1. $S_N=2[N(N+1)/2]=N(N+1)\to+\infty$, divergen.
+2. $-1,0,-1,0$. Jumlah parsial berosilasi, tidak mempunyai limit tunggal.
+3. $a_1=S_1=3-1=2$. Bagi $n\ge2$, $a_n=S_n-S_{n-1}=2/n-2/(n+1)=2/[n(n+1)]$. Nilai deret $\lim S_N=3$.
+4. Jika $S_N\to S$, $a_n=S_n-S_{n-1}\to S-S=0$. Pergeseran indeks berhingga tidak memengaruhi limit.
+5. Suku menuju $3/4\ne0$, sehingga divergen.
+6. Suku $1/\sqrt{1+1/n^2}\to1$; divergen.
+7. Tidak. Suku memang menuju nol, tetapi syarat perlu bukan cukup. Uji p-series dengan $p=3\gt 1$ membuktikan konvergensi.
+8. Untuk setiap $\varepsilon\gt 0$, terdapat ambang $N_0$ sehingga semua jumlah $\sum_{j=n+1}^m a_j$ dengan $m\gt n\ge N_0$ memiliki nilai absolut kurang dari $\varepsilon$. Ini ekuivalen dengan Cauchy bagi $S_N$.
+9. Tidak. Deret $1-1+1-1+\cdots$ memiliki jumlah parsial 1 dan 0, terbatas tetapi divergen.
+10. Ambil $a_n=1/n$. Suku menuju nol, tetapi setiap blok $[2^k,2^{k+1}-1]$ berjumlah paling sedikit $1/2$. Jumlah blok bertambah tanpa batas, sehingga divergen.
+11. $\sum_{k=0}^\infty2^{-(k+4)}$.
+12. $5-2-(-1)=4$, karena menghapus bagian awal berhingga.
+13. $4(2)-(-3)=11$.
+14. $\sum1$ dan $\sum1$ keduanya divergen, tetapi deret suku $1-1=0$ konvergen ke nol. Tidak boleh menulis selisih dua nilai deret divergen sebagai pengurangan real.
+15. Ya. Suku awal nol dan setiap suku setelahnya nol melalui rekursi; jumlah nol untuk rasio apa pun.
+16. Suku awal 3, rasio $1/4$. Hasil $3/(1-1/4)=4$.
+17. Suku awal pada $n=1$ adalah $-3$, rasio $-1/2$. Hasil $-3/(1+1/2)=-2$.
+18. Suku awal $5/8$, rasio $1/2$. Hasil $5/4$.
+19. Suku tidak menuju nol dan besar nilainya meningkat. Jumlah parsial $2(1-(-3)^{N+1})/4$ berganti tanda dan tak terbatas; divergen tanpa limit extended tunggal.
+20. Ekor $(1/2)^{6}/(1-1/2)=1/32$.
+21. Galat $|R_N|=(8/3)4^{-(N+1)}$. $N=2$ memberi $1/24\gt 0.01$, $N=3$ memberi $1/96\gt 0.01$, $N=4$ memberi $1/384\lt 0.01$. Jadi $N=4$ (lima suku).
+22. $1/[n(n+1)]=1/n-1/(n+1)$. Jumlah parsial $1-1/(N+1)\to1$.
+23. $1/[n(n+3)]=\frac13(1/n-1/(n+3))$. Suku awal yang bersisa $1/2,1/3,1/4$, suku akhir menuju nol. Hasil $(1/3)(1/2+1/3+1/4)=13/36$.
+24. Jumlah parsial $\sqrt{N+1}-1\to+\infty$. Deret teleskopik divergen.
+25. Jumlah parsial $1-1/(N+1)^2\to1$.
+26. $S_{N+1}-S_N=a_{N+1}\ge0$ sehingga tak menurun.
+27. Dari teorema konvergensi monoton real, $S_N\to\sup\{S_N\}$ berhingga. Definisi deret memberi konvergensi.
+28. Setiap blok panjang $2^k$ mempunyai suku minimal $1/2^{k+1}$. Jumlah blok $\ge1/2$, sehingga jumlah parsial lengkap blok ke-$K$ paling sedikit $(K+1)/2\to\infty$.
+29. $p=3/2\gt 1$, konvergen.
+30. $p=1/2\lt 1$, divergen ke $+\infty$.
+31. Suku menuju positif tak hingga, tidak nol, sehingga divergen.
+32. Karena $a_n$ tak meningkat, pada blok tersebut $a_{2^{k+1}}\le a_n\le a_{2^k}$. Kalikan jumlah suku $2^k$ untuk memperoleh kedua batas.
+33. Dengan $c_k=2^ka_{2^k}$, setiap $B_k\ge c_{k+1}/2$. Jika deret asal konvergen, jumlah semua blok terbatas, sehingga jumlah parsial $c$ dari indeks satu juga terbatas. Semua $c_k\ge0$, jadi deret kondensasi konvergen setelah menambah $c_0$.
+34. $a_n=n^{-4}$ positif turun; kondensasi $c_k=2^{-3k}$ geometrik rasio $1/8$, konvergen. Dari $B_k\le c_k$, semua jumlah parsial asal terbatas, jadi konvergen.
+35. Positif turun pada $n\ge2$. Kondensasi dari $k\ge1$ adalah $(\ln2)^{-3}k^{-3}$, sehingga konvergen.
+36. Positif turun pada $n\ge2$. Kondensasi $(\ln2)^{-1/2}k^{-1/2}$, divergen, sehingga deret asal divergen.
+37. Untuk $m=\lfloor n/2\rfloor$, $n$ cukup besar, $(n/2)a_n\le\sum_{j=m}^n a_j\to0$ dari Cauchy. Maka $na_n\to0$. Tidak cukup: $a_n=1/(n\ln n)$ pada $n\ge2$ memenuhi $na_n\to0$, tetapi kondensasi adalah kelipatan deret harmonik.
+38. $0\lt 1/(n^3+2n)\le1/n^3$, pembanding konvergen.
+39. Karena $3n+2\le5n$ untuk $n\ge1$, suku $\ge1/(5n)$. Pembanding divergen.
+40. $0\lt (1+\cos^2 n)/(n^2+1)\le2/n^2$, pembanding konvergen.
+41. $n^2+n+1\le3n^2$, sehingga suku $\ge1/(\sqrt3 n)$, divergen. Atau rasio ke $1/n$ menuju satu.
+42. Rasio terhadap $1/n^2$ ialah $(2n^3+3n^2)/(n^3+1)\to2$. Konvergen.
+43. Rasio terhadap $1/n$ ialah $(5n^3+n)/(2n^3+7)\to5/2$. Divergen.
+44. Suku menuju tiga, tidak nol; uji suku ke-n langsung memberi divergensi.
+45. Untuk $n\ge3$, $n^6-10n^3=n^3(n^3-10)\gt 0$. Rasio terhadap $1/n^2$ ialah $(n^6+2n^2)/(n^6-10n^3)\to1$. Konvergen.
+46. Rasionalisasi $a_n=4/(\sqrt{n^2+4}+n)$. Rasio ke $1/n$ menuju $4/(1+1)=2$, sehingga divergen.
+47. Rasionalisasi $a_n=(4/n^3)/(\sqrt{1+4/n^3}+1)$. Rasio ke $1/n^3$ menuju dua, sehingga konvergen.
+48. Ambil $b_n=1/n$ untuk $n\ge2$. $a_n=1/n^2$ memberi rasio nol dan konvergen; $a_n=1/[n\ln n]$ juga memberi rasio nol, tetapi divergen.
+49. Ambil $b_n=1/n^3$. $a_n=1/n^2$ memberi rasio $n\to\infty$ dan konvergen; $a_n=1/n$ memberi rasio $n^2\to\infty$ dan divergen.
+50. Tidak. $a_n=-1,b_n=0$ memenuhi $a_n\le b_n$, tetapi deret $a$ divergen ke negatif tak hingga dan $b$ konvergen ke nol. Uji perbandingan positif mensyaratkan nonnegatif pada ekor.
+
+#### Evaluasi mandiri
+
+1. Buktikan bahwa kriteria Cauchy deret ekuivalen dengan konvergensi dan deduksi kondisi $a_n\to0$ darinya.
+2. Diberi jumlah parsial $S_N=5+(-1)^N/(N+1)$ untuk $N\ge1$ dan $S_0=0$. Cari $a_1$, rumus $a_n$ bagi $n\ge2$, nilai deret, dan status limit $a_n$.
+3. Buktikan linearitas untuk dua deret konvergen. Kemudian, jika $\sum a_n$ konvergen dan $\sum b_n$ divergen, buktikan $\sum(3a_n-2b_n)$ divergen.
+4. Hitung $\sum_{n=2}^\infty 8(-1/3)^{n-1}$ dan galat absolut ketika berhenti di indeks $N=5$.
+5. Uraikan dan hitung $\sum_{n=1}^\infty1/[(n+1)(n+4)]$.
+6. Buktikan teorema kondensasi dua arah dengan membandingkan blok hingga. Beri satu contoh mengapa monotonicitas tidak boleh dihapus.
+7. Tentukan konvergensi $\sum_{n=2}^\infty1/[n(\ln n)^p]$ untuk semua $p$ real.
+8. Tentukan konvergensi $\sum_{n=1}^\infty[(3n+1)/\sqrt{n^2+2}-3]$, dengan membuktikan bahwa suku akhirnya nonnegatif dan melakukan perbandingan limit.
+9. Buktikan uji perbandingan limit dengan $0\lt L\lt \infty$, lalu sebutkan tepat satu arah yang selalu sah ketika $L=0$ dan $L=+\infty$.
+10. Beri contoh deret dengan jumlah parsial terbatas dan suku menuju nol tetapi divergen. Buktikan kedua sifat dan divergensinya.
+
+#### Solusi evaluasi
+
+1. Definisikan $S_N=\sum_{j=1}^N a_j$. Pada $m\gt n$, $S_m-S_n=\sum_{j=n+1}^m a_j$. Kondisi blok kecil berarti $(S_N)$ Cauchy, yang menurut kelengkapan real ekuivalen dengan konvergensinya. Ambil $m=n+1$ dan toleransi sewenang-wenang; $|a_{n+1}|$ kurang dari toleransi pada seluruh ekor, jadi $a_n\to0$.
+2. $a_1=S_1=5-1/2=9/2$. Bagi $n\ge2$,
+
+```math
+a_n=\frac{(-1)^n}{n+1}-\frac{(-1)^{n-1}}{n}
+=(-1)^n\left(\frac1{n+1}+\frac1n\right).
+```
+
+   Nilai deret $\lim S_N=5$. Suku $a_n\to0$ karena nilai absolut paling banyak $2/n$.
+
+3. Pada jumlah hingga, linearitas identitas aljabar. Ambil limit dari $\alpha S_N^a+\beta S_N^b$ menggunakan hukum barisan. Jika deret $\sum(3a_n-2b_n)$ konvergen, maka $\sum b_n$ adalah setengah selisih dari $3\sum a_n$ dan deret tersebut, sebuah kombinasi deret konvergen. Kontradiksi dengan asumsi.
+4. Suku pertama $8(-1/3)=-8/3$, rasio $-1/3$, sehingga jumlah $(-8/3)/(4/3)=-2$. Ekor dari indeks 6 mempunyai suku awal $8(-1/3)^5=-8/243$, jumlah $-2/81$. Galat absolut $2/81$.
+5. Karena $1/[(n+1)(n+4)]=\frac13[1/(n+1)-1/(n+4)]$, jumlah parsial menyisakan suku awal $1/2+1/3+1/4$ dan tiga suku akhir menuju nol. Hasil $13/36$.
+6. Untuk $a_n\ge0$ tak meningkat dan $B_k=\sum_{n=2^k}^{2^{k+1}-1}a_n$, setiap suku pada blok antara $a_{2^{k+1}}$ dan $a_{2^k}$. Maka $\frac12 c_{k+1}\le B_k\le c_k$ dengan $c_k=2^ka_{2^k}$. Kedua deret terdiri dari suku nonnegatif; keterbatasan jumlah blok ekuivalen dengan keterbatasan jumlah parsial asal, dan dua batas mengalihkan keterbatasan kepada dan dari deret kondensasi. Contoh gagal jika tak monoton: $a_n=1$ pada indeks $2^k+1$ untuk $k\ge1$, nol di tempat lain. Semua $c_k=0$, namun deret asal divergen.
+7. Untuk $p\gt 0$, suku positif turun pada $n\ge2$, kondensasi $(\ln2)^{-p}k^{-p}$ (mulai $k=1$). Konvergen tepat bila $p\gt 1$. Untuk $p\le0$, pada $n$ cukup besar $\ln n\ge1$, sehingga $\frac1{n(\ln n)^p}\ge1/n$ dan divergen. Jadi syarat lengkap $p\gt 1$.
+8. Rasionalisasi selisih: tulis
+
+```math
+a_n=\frac{3n+1-3\sqrt{n^2+2}}{\sqrt{n^2+2}}
+=\frac{1-6/(\sqrt{n^2+2}+n)}{\sqrt{n^2+2}}.
+```
+
+   Untuk $n\ge4$, penyebut pecahan $6/(\sqrt{n^2+2}+n)$ lebih besar dari $2n\ge8$, sehingga pembilang positif. Lalu $a_n/(1/n)=[1-6/(\sqrt{n^2+2}+n)]/\sqrt{1+2/n^2}\to1$. Uji perbandingan dengan harmonik memberi divergensi.
+
+9. Dari definisi limit positif berhingga, pilih ambang sehingga $L/2\le a_n/b_n\le3L/2$, dan kalikan dengan $b_n\gt 0$. Dua perbandingan langsung mengalihkan konvergensi kedua arah. Saat $L=0$, $a_n\le b_n$ pada ekor; jika $b$ konvergen, $a$ konvergen. Saat $L=+\infty$, $a_n\ge b_n$ pada ekor; jika $b$ divergen, $a$ divergen. Kondisi lainnya tidak memberi keputusan umum.
+10. Tetapkan $S_N=\sin(\ln(N+1))$ bagi $N\ge0$ dan $a_n=S_n-S_{n-1}$. Jumlah parsial persis $S_N$ karena $S_0=0$, jadi terbatas oleh satu. Selisih nilai sinus paling banyak selisih argumennya: $|a_n|\le\ln(1+1/n)\le1/n$, menuju nol. Untuk $N_k=\lfloor e^{2k\pi+\pi/2}\rfloor-1$ dan $M_k=\lfloor e^{2k\pi+3\pi/2}\rfloor-1$, log dari $N_k+1$ dan $M_k+1$ berbeda dari sudut sasaran sebesar log rasio pembulatan terhadap angka asal, yang menuju nol. Maka $S_{N_k}\to1$, $S_{M_k}\to-1$. Deret tidak memiliki limit.
+
+#### Ringkasan dan audit belajar
+
+Deret tak hingga didefinisikan melalui barisan jumlah parsial, bukan limit suku. Suku menuju nol adalah syarat perlu, belum cukup. Kriteria Cauchy melihat seluruh blok ekor. Pergantian indeks dan penambahan suku awal berhingga mempertahankan status konvergensi tetapi perlu menghitung kembali nilainya. Linearitas nilai deret memerlukan deret yang terlibat konvergen.
+
+Rumus geometri diperoleh dari jumlah hingga dan limit dengan rasio absolut kurang dari satu, kecuali kasus semua suku nol. Teleskop menghilangkan bagian interior tetapi masih membutuhkan limit sisa ujung.
+
+Pada deret nonnegatif, jumlah parsial monoton, sehingga keterbatasan atas memberikan konvergensi. Harmonik divergen melalui blok dyadik dan kondensasi menghubungkan deret positif turun dengan deret sampel pangkat dua. Perbandingan langsung dan limit mewarisi dasar ini; arah hipotesis sangat menentukan.
+
+**Batas cakupan sumber:** R6 Bab 12 hlm. 270–282 dan R4 Bab 23 hlm. 476–498 juga memuat uji integral, rasio, absolut/kondisional, alternating, rearrangement, Cauchy product, serta latihan Dirichlet dan Abel; metode tersebut akan dipelajari setelah bagian ini. R7, Richard Courant dan Herbert Robbins, *What Is Mathematics?*, VIII Supplement §3 hlm. 472–474 dan 480–481 (audit sumber tim), mendukung gagasan jumlah parsial, geometri dan harmonik; pembahasan ζ dan Euler product dijadwalkan terpisah. Tidak ada klaim seluruh Bab 23 telah selesai.
+
+### Bab 10.1 B — Uji integral, perbandingan laju, dan deret dengan tanda
+
+Pada bagian A, kita mendefinisikan jumlah deret tak hingga sebagai limit jumlah parsial. Kita juga mempelajari deret nonnegatif dan uji perbandingan.
+
+Sekarang kita ingin memperluas alat pemeriksaan. Ada deret yang mudah dibandingkan dengan integral, ada yang memiliki faktorial, ada yang mengandung pangkat dengan indeks berubah, dan ada yang memiliki tanda bergantian.
+
+Kita harus selalu membedakan tiga pertanyaan:
+
+- Apakah deret mempunyai jumlah berhingga?
+- Jika ya, seberapa besar galat setelah menjumlahkan sejumlah suku?
+- Apakah perubahan urutan suku mempertahankan jumlah yang sama?
+
+Menjawab satu pertanyaan tidak otomatis menjawab pertanyaan yang lain.
+
+#### Uji integral dan batas sisa (CII10.06)
+
+Kita mulai dari deret nonnegatif
+
+```math
+\sum_{n=N_0}^{\infty}a_n.
+```
+
+Misalkan terdapat fungsi $f$ pada $[N_0,\infty)$ yang kontinu, nonnegatif, dan tidak meningkat, dengan $a_n=f(n)$ untuk semua bilangan bulat $n\ge N_0$.
+
+**Uji integral** menyatakan:
+
+```math
+\sum_{n=N_0}^{\infty}a_n
+\text{ konvergen}
+\quad\Longleftrightarrow\quad
+\int_{N_0}^{\infty}f(x)\,dx
+\text{ konvergen}.
+```
+
+Tidak meningkat (*nonincreasing*) berarti $f(y)\le f(x)$ jika $y\gt x$. Ia boleh memiliki bagian datar dan boleh bernilai nol.
+
+Hipotesis boleh berlaku mulai suatu indeks besar $N_0$ saja. Suku awal yang jumlahnya berhingga tidak mengubah status konvergensi.
+
+##### Mengapa grafik yang menurun penting?
+
+Untuk setiap $n\ge N_0$ dan $x\in[n,n+1]$,
+
+```math
+f(n+1)\le f(x)\le f(n).
+```
+
+Karena interval ini memiliki lebar satu,
+
+```math
+f(n+1)\le\int_n^{n+1}f(x)\,dx\le f(n).
+```
+
+Maknanya geometris: luas di bawah grafik pada interval kecil berada di antara luas persegi panjang yang tingginya diambil pada ujung kanan dan ujung kiri.
+
+Jumlahkan untuk $n=N_0,\ldots,m$.
+
+```math
+\sum_{n=N_0+1}^{m+1}a_n
+\le\int_{N_0}^{m+1}f(x)\,dx
+\le\sum_{n=N_0}^{m}a_n.
+```
+
+Jika integral tak wajar konvergen maka jumlah kiri terbatas; karena sukunya nonnegatif, deret kiri konvergen, dan penambahan $a_{N_0}$ tidak mengubah hal tersebut.
+
+Sebaliknya, jika deret kanan konvergen, integral yang meningkat terhadap batas atasnya terbatas. Maka integral tak wajar konvergen. Untuk batas atas real yang bukan bilangan bulat, gunakan bilangan bulat di sebelah kiri dan kanannya; tidak diperlukan asumsi bahwa batas hanya mengambil nilai bulat.
+
+Ini membuktikan teorema.
+
+##### Integral tidak harus sama dengan jumlah deret
+
+Uji integral membandingkan konvergensi, bukan menyamakan nilai.
+
+Misalnya
+
+```math
+\int_1^\infty\frac{dx}{x^2}=1.
+```
+
+Tetapi $\sum_{n=1}^{\infty}1/n^2$ lebih besar dari 1 karena suku pertama saja sudah 1 dan ada suku positif lain. Jadi kedua objek konvergen, namun nilainya berbeda.
+
+##### Deret pangkat p
+
+Untuk $p\gt 0$, fungsi $x^{-p}$ positif dan menurun pada $x\ge1$.
+
+Jika $p\ne1$,
+
+```math
+\int_1^R x^{-p}dx
+=\frac{R^{1-p}-1}{1-p}.
+```
+
+Untuk $p=1$, integralnya $\ln R$.
+
+- Jika $p\gt 1$, limit integral berhingga, yakni $1/(p-1)$.
+- Jika $0\lt p\lt 1$, integral divergen menuju $+\infty$.
+- Jika $p=1$, integral juga divergen karena $\ln R\to+\infty$.
+- Jika $p\le0$, suku $1/n^p$ bahkan tidak menuju nol.
+
+Jadi deret-p memenuhi kriteria
+
+```math
+\boxed{\sum_{n=1}^{\infty}\frac1{n^p}
+\text{ konvergen jika dan hanya jika }p\gt 1}.
+```
+
+##### Contoh 1: logaritma memperlambat peluruhan
+
+Tentukan konvergensi
+
+```math
+\sum_{n=3}^{\infty}\frac1{n(\ln n)^q}
+```
+
+untuk $q$ real.
+
+Fungsi $f(x)=1/[x(\ln x)^q]$ positif untuk $x\gt 1$. Turunannya dapat ditulis
+
+```math
+f'(x)=-\frac{1+q/\ln x}{x^2(\ln x)^q}.
+```
+
+Untuk $q$ negatif, pembilang mungkin belum positif ketika $x$ kecil. Namun untuk $x$ cukup besar dengan $\ln x\gt |q|$, pembilang positif; jadi $f$ akhirnya menurun.
+
+Gunakan $u=\ln x$:
+
+```math
+\int_{N_0}^{\infty}\frac{dx}{x(\ln x)^q}
+=\int_{\ln N_0}^{\infty}u^{-q}du.
+```
+
+Hasilnya konvergen tepat jika $q\gt 1$.
+
+Jangan hanya melihat faktor tambahan $\ln n$ dan menebak bahwa semua deret dengan penyebut $n\ln n$ pasti konvergen. Pada $q=1$, integral berbentuk logaritma dari logaritma dan tetap divergen.
+
+##### Mengestimasi sisa deret
+
+Misalkan deret di atas konvergen dan $S_m=\sum_{n=N_0}^m a_n$. Definisikan sisa $R_m=S-S_m$.
+
+Karena suku nonnegatif, $R_m\ge0$. Dengan perbandingan persegi panjang tadi, mulai dari indeks yang tepat kita memperoleh
+
+```math
+\boxed{
+\int_{m+1}^{\infty}f(x)\,dx
+\le R_m
+\le\int_m^{\infty}f(x)\,dx.
+}
+```
+
+Rumus ini membantu kita berhenti menghitung jumlah parsial ketika galat sudah dijamin kecil.
+
+Contoh:
+
+```math
+\sum_{n=1}^{\infty}\frac1{n^3}.
+```
+
+Jika kita menggunakan 20 suku pertama, sisa memenuhi
+
+```math
+\frac1{2(21)^2}\le R_{20}\le\frac1{2(20)^2}.
+```
+
+Jadi galat absolut paling besar $1/800=0{,}00125$.
+
+Untuk menjamin galat kurang dari $10^{-4}$, perlu
+
+```math
+\frac1{2m^2}\lt 10^{-4}.
+```
+
+Ini setara dengan $m^2\gt 5000$. Pilihan bilangan bulat $m=71$ cukup. Batas ini merupakan jaminan; tidak selalu indeks terkecil yang sebenarnya bisa dicapai.
+
+##### Mengapa syarat monoton tidak boleh dihilangkan?
+
+Buat fungsi kontinu nonnegatif $f$ pada $[1,\infty)$ yang memiliki puncak segitiga di setiap bilangan bulat $n\ge2$. Tinggi tiap segitiga adalah 1, dan setengah lebarnya $2^{-n}$; di tempat lain nilainya nol.
+
+Karena penyangga semua segitiga tidak bertumpang tindih, luas total paling besar $\sum_{n=2}^\infty 2^{-n}$, yang berhingga.
+
+Tetapi $f(n)=1$ untuk setiap $n\ge2$, sehingga $\sum f(n)$ divergen.
+
+Sebaliknya, $f(x)=\sin^2(\pi x)$ kontinu nonnegatif, dan $f(n)=0$ untuk setiap bilangan bulat. Deret nilai sampel konvergen ke nol, sedangkan integral pada setiap interval satuan bernilai $1/2$, sehingga integral sampai tak hingga divergen.
+
+Jadi kontinuitas dan nonnegativitas saja tidak cukup. Monotonitas mengendalikan apa yang terjadi di antara titik-titik sampel.
+
+#### Uji rasio dan faktorial (CII10.07)
+
+Kata **rasio** berasal dari Latin *ratio*, perhitungan atau perbandingan. Dalam uji ini kita membandingkan dua suku berturutan.
+
+Untuk deret $\sum a_n$, asumsikan $a_n\ne0$ mulai suatu indeks. Definisikan
+
+```math
+r_n=\left|\frac{a_{n+1}}{a_n}\right|.
+```
+
+Jika limit $r=\lim_{n\to\infty}r_n$ ada (boleh $+\infty$), berlaku:
+
+- Jika $r\lt 1$, deret konvergen mutlak.
+- Jika $r\gt 1$, deret divergen.
+- Jika $r=1$, uji ini tidak memberikan keputusan.
+
+Nilai mutlak penting. Untuk deret bertanda, rasio negatif yang secara aljabar lebih kecil daripada satu tidak berarti magnitudo mengecil.
+
+##### Bukti kasus r kurang dari satu
+
+Pilih $\rho$ dengan $r\lt \rho\lt 1$.
+
+Berdasarkan definisi limit, ada $N$ sehingga untuk semua $n\ge N$,
+
+```math
+|a_{n+1}|\le\rho|a_n|.
+```
+
+Ulangi ketaksamaan:
+
+```math
+|a_{N+k}|\le |a_N|\rho^k.
+```
+
+Deret geometri di kanan konvergen karena $0\lt \rho\lt 1$. Uji perbandingan memberi konvergensi $\sum|a_n|$. Ini adalah **konvergensi mutlak**; nanti kita buktikan bahwa konvergensi mutlak menjamin konvergensi deret semula.
+
+##### Bukti kasus r lebih dari satu
+
+Ambil $\rho$ dengan $1\lt \rho\lt r$ (pilih sembarang $\rho\gt 1$ jika $r=+\infty$).
+
+Pada indeks besar,
+
+```math
+|a_{N+k}|\ge|a_N|\rho^k.
+```
+
+Suku-sukunya tidak menuju nol. Maka deret divergen menurut syarat perlu konvergensi.
+
+##### Contoh 2: eksponensial dibagi faktorial
+
+Tentukan konvergensi
+
+```math
+\sum_{n=1}^{\infty}\frac{5^n}{n!}.
+```
+
+Rasio berturut-turut
+
+```math
+\frac{5^{n+1}/(n+1)!}{5^n/n!}
+=\frac5{n+1}\to0.
+```
+
+Deret konvergen. Uji rasio sangat cocok ketika faktorial di indeks $n+1$ dan $n$ berbeda hanya dengan faktor $n+1$.
+
+Bandingkan dengan $\sum n!/5^n$. Rasionya $(n+1)/5\to+\infty$. Deret ini divergen.
+
+##### Contoh 3: pangkat dan polinomial
+
+Untuk $a_n=(-1)^n n^3/4^n$,
+
+```math
+\left|\frac{a_{n+1}}{a_n}\right|
+=\frac{(n+1)^3}{4n^3}\to\frac14.
+```
+
+Deret konvergen mutlak. Alternasi tanda tidak diperlukan untuk membuktikan konvergensinya.
+
+##### Kasus batas satu tidak pasti
+
+Untuk $a_n=1/n$,
+
+```math
+\frac{a_{n+1}}{a_n}=\frac n{n+1}\to1.
+```
+
+Untuk $b_n=1/n^2$,
+
+```math
+\frac{b_{n+1}}{b_n}=\left(\frac n{n+1}\right)^2\to1.
+```
+
+Yang pertama divergen; yang kedua konvergen. Karena keduanya memiliki limit rasio sama, tidak ada keputusan yang dapat dibuat hanya dari nilai 1.
+
+##### Limsup dan liminf untuk rasio yang berosilasi
+
+Pada domain sebelumnya kita telah mengenal batas atas dan bawah limit.
+
+Untuk deret bilangan nonnegatif $r_n$,
+
+```math
+\limsup r_n=\lim_{N\to\infty}\sup_{n\ge N}r_n,
+\qquad
+\liminf r_n=\lim_{N\to\infty}\inf_{n\ge N}r_n.
+```
+
+Definisi dapat memakai bilangan real diperluas jika diperlukan.
+
+Rasio tidak perlu memiliki limit biasa untuk memberikan keputusan.
+
+- Jika $\limsup r_n\lt 1$, pilih $\rho\lt 1$ lebih besar dari limsup. Semua rasio akhirnya kurang dari $\rho$; bukti perbandingan geometri masih berlaku.
+- Jika $\liminf r_n\gt 1$, semua rasio akhirnya lebih besar daripada suatu $\rho\gt 1$; bukti divergensi masih berlaku.
+
+Namun $\limsup r_n\gt 1$ **sendirian** tidak membuktikan divergensi. Misalnya definisikan untuk $k\ge1$,
+
+```math
+a_{2k-1}=2^{-2k},\qquad a_{2k}=2^{-k}.
+```
+
+Deret terdiri dari dua deret geometri yang konvergen. Rasio $a_{2k}/a_{2k-1}=2^k$ membesar tanpa batas; rasio pada langkah berikutnya sangat kecil. Ini menunjukkan mengapa kita memerlukan batas bawah rasio untuk inferensi pertumbuhan pada setiap langkah.
+
+Untuk kasus $a_n=0$ tak hingga kali, rasio mungkin tidak terdefinisi. Jangan membagi dengan nol. Gunakan uji lain, atau analisis indeks tak nol secara eksplisit.
+
+#### Uji akar dan laju eksponensial per indeks (CII10.08)
+
+Uji rasio memeriksa langkah dari $n$ ke $n+1$. Uji akar mengukur besarnya seluruh suku terhadap skala pangkat ke-$n$.
+
+Untuk setiap deret $\sum a_n$, definisikan
+
+```math
+u_n=\sqrt[n]{|a_n|},\qquad
+L=\limsup_{n\to\infty}u_n.
+```
+
+Akar diambil dari bilangan nonnegatif, jadi selalu terdefinisi bahkan jika sebagian $a_n$ nol.
+
+**Uji akar**:
+
+- Jika $L\lt 1$, deret konvergen mutlak.
+- Jika $L\gt 1$, deret divergen.
+- Jika $L=1$, uji tidak memberikan keputusan.
+
+Jika limit biasa dari $u_n$ ada, maka nilainya sama dengan limsup.
+
+##### Bukti
+
+Jika $L\lt 1$, pilih $\rho$ dengan $L\lt \rho\lt 1$. Untuk semua $n$ cukup besar, $u_n\le\rho$. Pangkatkan kedua sisi dengan $n$:
+
+```math
+|a_n|\le\rho^n.
+```
+
+Deret kanan geometri konvergen. Jadi $\sum|a_n|$ konvergen.
+
+Jika $L\gt 1$, pilih $\rho\gt 1$ yang lebih kecil dari $L$. Terdapat tak hingga banyak indeks $n$ dengan $u_n\gt \rho$; jika hanya finit banyak, semua ekor cukup jauh akan memiliki supremum tidak lebih besar dari $\rho$, bertentangan dengan definisi limsup.
+
+Pada indeks-indeks itu,
+
+```math
+|a_n|\gt \rho^n.
+```
+
+Jadi suku-suku tidak menuju nol, bahkan memiliki subsekuens magnitudo tak terbatas. Deret divergen.
+
+##### Contoh 4: pangkat yang berubah
+
+Tentukan konvergensi
+
+```math
+\sum_{n=1}^{\infty}\left(\frac{2n+1}{3n}\right)^n.
+```
+
+Akar ke-$n$ langsung menghilangkan pangkat luar:
+
+```math
+u_n=\frac{2n+1}{3n}\to\frac23.
+```
+
+Deret konvergen.
+
+##### Contoh 5: suku nol yang berulang
+
+Ambil
+
+```math
+a_n=\begin{cases}
+0,& n\text{ ganjil},\\
+3^{-n},&n\text{ genap}.
+\end{cases}
+```
+
+Rasio tidak terdefinisi pada semua indeks ganjil.
+
+Akar ke-$n$ bernilai 0 pada indeks ganjil dan $1/3$ pada indeks genap, sehingga limsup $1/3\lt 1$. Deret konvergen mutlak.
+
+Jika suku genap diganti dengan $2^n$, limsup akar menjadi 2; deret divergen meski tak hingga banyak suku bernilai nol.
+
+##### Kasus batas
+
+Untuk $a_n=1/n^p$ dan $p\gt 0$,
+
+```math
+\sqrt[n]{a_n}=\exp\left(-\frac{p\ln n}{n}\right)\to1.
+```
+
+Uji akar tidak dapat membedakan $p=1/2$ dan $p=2$. Uji integral sudah memberi dua keputusan berbeda.
+
+##### Hubungan antara uji rasio dan uji akar
+
+Kedua uji menggunakan perbandingan dengan deret geometri. Namun uji akar dapat berhasil ketika rasio biasa tidak berlimit.
+
+Misalnya ambil
+
+```math
+a_n=\begin{cases}
+(1/3)^n,& n\text{ ganjil},\\
+(1/2)^n,& n\text{ genap}.
+\end{cases}
+```
+
+Akar ke-$n$ bergantian antara $1/3$ dan $1/2$; limsup $1/2$ dan deret konvergen.
+
+Sementara itu, rasio dari indeks ganjil ke genap membesar, dan pada langkah balik menuju nol. Jadi limit rasio tidak ada.
+
+Lebih umum, jika limit rasio absolut $r$ ada dan suku akhirnya tak nol, maka limit akar juga $r$.
+
+Untuk $0\lt r\lt \infty$, pilih $\varepsilon\gt 0$ dengan $r-\varepsilon\gt 0$. Pada ekor,
+
+```math
+r-\varepsilon
+\le\left|\frac{a_{n+1}}{a_n}\right|
+\le r+\varepsilon.
+```
+
+Dengan mengalikan ketaksamaan dari indeks $N$ ke $n-1$,
+
+```math
+|a_N|(r-\varepsilon)^{n-N}
+\le |a_n|
+\le|a_N|(r+\varepsilon)^{n-N}.
+```
+
+Ambil akar ke-$n$ dan limit. Batas bawah dan atas masing-masing mendekati $r-\varepsilon$ dan $r+\varepsilon$. Karena $\varepsilon$ dapat diperkecil, $\sqrt[n]{|a_n|}\to r$.
+
+Jika $r=0$, gunakan setiap batas atas $\varepsilon\gt 0$ pada rasio; akar dibatasi di atas secara limit oleh $\varepsilon$, sehingga menuju nol.
+
+Jika $r=+\infty$, gunakan setiap batas bawah $M\gt 0$ pada rasio; akar akhirnya memiliki liminf setidaknya $M$, sehingga menuju tak hingga.
+
+Kesimpulannya: ketika limit rasio menentukan keputusan, limit akar juga menentukan keputusan yang sama. Tetapi uji akar dengan limsup dapat menangani kasus rasio tidak terdefinisi atau berosilasi.
+
+#### Deret berselang-seling dan batas galat Leibniz (CII10.09)
+
+Deret **berselang-seling** (*alternating series*) adalah deret yang tandanya bergantian secara teratur.
+
+Bentuk standar:
+
+```math
+\sum_{n=1}^{\infty}(-1)^{n+1}b_n,
+\qquad b_n\ge0.
+```
+
+Deret dengan pola sebaliknya $\sum(-1)^nb_n$ juga berselang-seling.
+
+Memiliki tak hingga banyak suku positif dan negatif belum cukup untuk menyebut pola tersebut berselang-seling secara ketat. Misalnya pola $+,+,-,+,+,-,\dots$ memiliki tanda campuran, tetapi bukan bentuk standar di atas.
+
+##### Teorema Leibniz
+
+Jika $b_n\ge0$, $b_{n+1}\le b_n$ mulai indeks tertentu, dan $b_n\to0$, maka
+
+```math
+\sum_{n=1}^{\infty}(-1)^{n+1}b_n
+```
+
+konvergen.
+
+Kita boleh membuang sejumlah finit suku sehingga mulai saat itu magnitudo tidak meningkat, kemudian menambahkan kembali jumlah awal. Untuk pembuktian, anggap syarat tersebut mulai indeks satu.
+
+##### Bukti dengan dua barisan jumlah parsial
+
+Tuliskan
+
+```math
+S_n=\sum_{k=1}^n(-1)^{k+1}b_k.
+```
+
+Jumlah parsial berindeks genap memenuhi
+
+```math
+S_{2m+2}-S_{2m}=b_{2m+1}-b_{2m+2}\ge0.
+```
+
+Jadi barisan $S_2,S_4,\ldots$ tidak menurun.
+
+Jumlah parsial berindeks ganjil memenuhi
+
+```math
+S_{2m+3}-S_{2m+1}=-b_{2m+2}+b_{2m+3}\le0.
+```
+
+Jadi barisan $S_1,S_3,\ldots$ tidak meningkat.
+
+Selain itu $S_{2m}\le S_{2m-1}$ karena $b_{2m}\ge0$. Digabungkan dengan monotonitas, setiap jumlah parsial genap tidak lebih besar daripada setiap jumlah parsial ganjil.
+
+Maka barisan genap terbatas di atas dan naik, sedangkan barisan ganjil terbatas di bawah dan turun. Keduanya konvergen (teorema monoton terbatas).
+
+Jarak antara pasangan bersebelahan adalah
+
+```math
+S_{2m+1}-S_{2m}=b_{2m+1}\to0.
+```
+
+Jadi kedua limit harus sama. Seluruh barisan $S_n$ pun konvergen ke nilai yang sama.
+
+##### Batas galat suku pertama yang diabaikan
+
+Jika kita menghentikan penjumlahan di $S_N$, jumlah sebenarnya $S$ berada di antara $S_N$ dan $S_{N+1}$ (asalkan kondisi monoton sudah berlaku pada ekor tersebut).
+
+Jarak di antara kedua nilai itu adalah $b_{N+1}$.
+
+```math
+\boxed{|S-S_N|\le b_{N+1}.}
+```
+
+Lebih tepat, jika suku berikutnya positif maka $S-S_N\ge0$; jika negatif maka $S-S_N\le0$. Galat mempunyai tanda suku pertama yang diabaikan, kecuali jika galat nol.
+
+Batas ini tidak mengharuskan kita mengetahui nilai eksak $S$.
+
+##### Contoh 6: deret harmonik berselang-seling
+
+```math
+\sum_{n=1}^\infty\frac{(-1)^{n+1}}n.
+```
+
+Magnitudo $1/n$ menurun dan menuju nol, sehingga deret konvergen. Tetapi deret magnitudonya, harmonik, divergen.
+
+Jika kita memakai 100 suku, galat dijamin tidak lebih dari $1/101$.
+
+Jika kita menginginkan galat kurang dari $0{,}001$, cukup pilih $N$ sehingga $1/(N+1)\lt 0{,}001$. Maka $N=1000$ cukup.
+
+##### Contoh 7: monoton setelah beberapa suku
+
+Pertimbangkan
+
+```math
+\sum_{n=2}^{\infty}(-1)^n\frac{\ln n}{n}.
+```
+
+Fungsi $f(x)=\ln x/x$ memiliki turunan $(1-\ln x)/x^2$. Ia menurun ketika $x\gt e$, sehingga magnitudo akhirnya menurun mulai indeks 3.
+
+Karena $\ln n/n\to0$, deret berselang-seling konvergen.
+
+Deret magnitudo $\sum\ln n/n$ divergen melalui uji integral: antiturunannya $(\ln x)^2/2$, yang bertambah tanpa batas.
+
+Pernyataan bahwa $\ln n/n$ menurun sejak indeks 2 tidak benar; tetapi itu tidak menghalangi penerapan teorema pada ekor.
+
+##### Jika syarat monoton gagal
+
+Kegagalan syarat perlu $a_n\to0$ membuktikan divergensi. Tetapi kegagalan monotonitas saja tidak membuktikan divergensi.
+
+Contoh konvergen: pilih $b_{2k-1}=1/(10k^2)$ dan $b_{2k}=1/k^2$. Magnitudo melonjak di setiap langkah ganjil ke genap. Namun $\sum b_n$ konvergen sebagai jumlah dua deret-p dengan $p=2$, sehingga deret bertanda konvergen mutlak.
+
+Contoh divergen: untuk $k\ge1$ pilih
+
+```math
+a_{2k-1}=1/k,\qquad a_{2k}=-1/(2^k).
+```
+
+Semua suku menuju nol, tanda bergantian, tetapi jumlah parsial genap adalah
+
+```math
+S_{2m}=\sum_{k=1}^m\frac1k-\sum_{k=1}^m2^{-k}\to+\infty.
+```
+
+Pasangan suku positif membentuk harmonik dan pasangan negatif membentuk geometri konvergen. Analisis jumlah parsial ini sah karena kita melihat jumlah berhingga, bukan mengurangi dua ketakhinggaan.
+
+Kedua contoh menunjukkan bahwa ketika uji Leibniz gagal karena magnitudo tidak monoton, kita harus mencari bukti lain.
+
+#### Konvergensi mutlak, bersyarat, dan pengurutan kembali (CII10.10)
+
+Sebuah deret $\sum a_n$ disebut **konvergen mutlak** jika $\sum|a_n|$ konvergen.
+
+Deret disebut **konvergen bersyarat** jika $\sum a_n$ konvergen, tetapi $\sum|a_n|$ divergen.
+
+Kata *bersyarat* di sini tidak mengacu pada peluang. Ia mengacu pada fakta bahwa konvergensi bergantung pada struktur tanda dan urutan.
+
+##### Bukti bahwa konvergensi mutlak menjamin konvergensi
+
+Dari kriteria Cauchy, jika $\sum|a_n|$ konvergen, maka untuk setiap $\varepsilon\gt 0$ terdapat $N$ sehingga
+
+```math
+\sum_{k=n+1}^m|a_k|\lt \varepsilon
+\quad\text{untuk semua }m\gt n\ge N.
+```
+
+Ketaksamaan segitiga memberi
+
+```math
+\left|\sum_{k=n+1}^m a_k\right|
+\le\sum_{k=n+1}^m|a_k|
+\lt \varepsilon.
+```
+
+Jadi deret semula memenuhi kriteria Cauchy. Karena bilangan real lengkap, barisan jumlah parsial konvergen.
+
+Ini lebih kuat daripada mengatakan bahwa semua jumlah parsial terbatas. Keterbatasan jumlah parsial saja tidak menjamin konvergensi jika sukunya dapat berubah tanda. Contoh $1-1+1-1+\cdots$ memiliki jumlah parsial 0 dan 1, tetapi tidak memiliki limit.
+
+##### Bagian positif dan negatif
+
+Untuk setiap suku $a_n$, definisikan
+
+```math
+p_n=\max(a_n,0),\qquad q_n=\max(-a_n,0).
+```
+
+Keduanya nonnegatif, dan
+
+```math
+a_n=p_n-q_n,\qquad |a_n|=p_n+q_n.
+```
+
+Jika $\sum|a_n|$ konvergen, uji perbandingan memberi bahwa $\sum p_n$ dan $\sum q_n$ konvergen. Sebaliknya, jika kedua deret nonnegatif ini konvergen, jumlahnya $\sum|a_n|$ konvergen.
+
+Untuk deret bersyarat, berlaku fenomena berbeda:
+
+```math
+\sum_{n=1}^{\infty}p_n=+\infty,
+\qquad
+\sum_{n=1}^{\infty}q_n=+\infty.
+```
+
+Buktinya: setidaknya satu harus divergen, karena jika keduanya konvergen maka deret mutlak juga konvergen. Jika hanya satu divergen, sedangkan yang lain konvergen, selisih jumlah parsial $P_N-Q_N$ menuju salah satu ketakhinggaan, bertentangan dengan konvergensi deret asal. Jadi keduanya divergen.
+
+Kita tidak boleh menuliskan jumlah deret bersyarat sebagai $+\infty-(+\infty)$. Ekspresi tersebut tidak menentukan bilangan real. Yang memiliki limit adalah selisih jumlah parsial yang dipasangkan pada indeks sama.
+
+##### Pengelompokan mempertahankan urutan
+
+Jika deret $\sum a_n$ konvergen, kita dapat mengelompokkan suku berurutan menjadi blok-blok berhingga tanpa mengubah urutan semula. Pilih indeks
+
+```math
+0=n_0\lt n_1\lt n_2\lt \cdots
+```
+
+dan definisikan $c_j=\sum_{n=n_{j-1}+1}^{n_j}a_n$.
+
+Jumlah parsial deret blok $\sum c_j$ sama dengan $S_{n_j}$. Karena ini subsekuens jumlah parsial semula, limitnya sama. Pengelompokan ini sah bahkan untuk deret bersyarat.
+
+Tetapi arah sebaliknya tidak selalu benar. Misalnya $1-1+1-1+\cdots$ menjadi $(1-1)+(1-1)+\cdots=0+0+\cdots$ jika digabungkan berpasangan. Deret blok konvergen, namun deret asal tidak. Di dalam setiap blok, jumlah parsial masih bergerak sejauh 1.
+
+##### Pengurutan kembali berbeda dari pengelompokan
+
+Suatu **permutasi** adalah bijeksi dari himpunan bilangan asli ke dirinya sendiri. Dalam pengurutan kembali deret, setiap suku asal tampil tepat sekali, tetapi urutannya dapat berubah.
+
+Jika $\sum a_n$ konvergen mutlak, setiap permutasi mempertahankan jumlahnya.
+
+**Bukti.** Misalkan $S=\sum a_n$ dan $\pi$ merupakan permutasi. Definisikan $T_m=\sum_{j=1}^m a_{\pi(j)}$.
+
+Untuk $\varepsilon\gt 0$, pilih $N$ sehingga
+
+```math
+\sum_{n\gt N}|a_n|\lt \frac{\varepsilon}{2}
+\quad\text{dan}\quad
+|S-S_N|\lt \frac{\varepsilon}{2}.
+```
+
+Karena $\pi$ bijektif, terdapat indeks $M$ sehingga semua suku asal $a_1,\dots,a_N$ sudah muncul di antara $M$ suku pertama permutasi.
+
+Untuk setiap $m\ge M$, jumlah $T_m-S_N$ merupakan jumlah berhingga beberapa suku asal dengan indeks lebih besar dari $N$.
+
+Maka
+
+```math
+|T_m-S_N|\le\sum_{n\gt N}|a_n|
+\lt \frac{\varepsilon}{2}.
+```
+
+Dengan demikian $|T_m-S|\lt \varepsilon$. Jadi $T_m\to S$.
+
+Konvergensi mutlak permutasi juga terjamin: jumlah parsial $\sum_{j=1}^m|a_{\pi(j)}|$ tidak menurun dan dibatasi oleh seluruh jumlah $\sum|a_n|$; setelah memasukkan setiap kelompok finit awal, limitnya harus sama dengan jumlah mutlak asal.
+
+##### Contoh 8: pengurutan dapat mengubah jumlah
+
+Misalkan $S$ adalah jumlah harmonik berselang-seling.
+
+Alih-alih pola satu positif satu negatif, buat urutan satu positif dan dua negatif:
+
+```math
+1-\frac12-\frac14+
+\frac13-\frac16-\frac18+
+\frac15-\frac1{10}-\frac1{12}+\cdots.
+```
+
+Setiap suku positif asli muncul sekali dalam urutannya, dan setiap suku negatif juga muncul sekali.
+
+Pada blok ke-$k$, positifnya $1/(2k-1)$ dan negatifnya $-1/(4k-2)$ serta $-1/(4k)$.
+
+Gabungkan dua suku awal blok:
+
+```math
+\frac1{2k-1}-\frac1{2(2k-1)}
+-\frac1{4k}
+=\frac12\left(\frac1{2k-1}-\frac1{2k}\right).
+```
+
+Jumlah setelah $m$ blok sama dengan setengah jumlah parsial genap harmonik berselang-seling. Limitnya $S/2$.
+
+Untuk indeks di tengah blok, perubahan relatif terhadap jumlah di ujung blok menuju nol karena semua suku individual menuju nol dan blok hanya mempunyai tiga suku. Maka permutasi baru memang konvergen ke $S/2$.
+
+Karena $S\ge S_2=1/2\gt 0$, nilai baru berbeda dari $S$.
+
+Kesalahan yang harus dihindari: tidak boleh langsung menyamakan deret hasil permutasi dengan deret asal hanya karena semua suku muncul. Kesamaan tersebut berlaku otomatis hanya pada konvergensi mutlak.
+
+##### Teorema pengurutan kembali Riemann
+
+Untuk deret real yang konvergen bersyarat, kita dapat membentuk suatu permutasi yang konvergen ke **sembarang bilangan real target** $c$.
+
+Ini lebih mengejutkan daripada satu contoh harmonik; kita akan membuktikan konstruksinya secara umum.
+
+Tuliskan daftar semua suku positif sebagai $P_1,P_2,\ldots$ dengan $P_i\gt 0$, dan magnitudo semua suku negatif sebagai $Q_1,Q_2,\ldots$ dengan $Q_i\gt 0$ (suku asalnya $-Q_i$). Dalam kedua daftar, pertahankan urutan relatif asli.
+
+Dari hasil sebelumnya,
+
+```math
+\sum P_i=+\infty,\quad \sum Q_i=+\infty,
+\qquad P_i\to0,\quad Q_i\to0.
+```
+
+Mulai pada jumlah 0. Jika 0 lebih besar atau sama dengan target $c$, terlebih dahulu ambil suku negatif berurutan sampai jumlah berada di bawah $c$ (langkah ini berhingga karena deret magnitudo negatif divergen ke $+\infty$).
+
+Sekarang ulangi dua tahap:
+
+1. Tambahkan suku positif berikutnya satu demi satu sampai jumlah **pertama kali** melebihi $c$.
+2. Tambahkan suku negatif berikutnya satu demi satu sampai jumlah **pertama kali** kurang dari $c$.
+
+Setiap tahap selalu selesai, karena sisa daftar positif dan negatif tetap memiliki jumlah magnitudo tak hingga.
+
+Di akhir tahap positif, nilai yang diperoleh $U_k\gt c$ dan kelebihannya tidak lebih dari suku positif terakhir yang dipakai:
+
+```math
+0\lt U_k-c\le P_{i_k}.
+```
+
+Di akhir tahap negatif, diperoleh $D_k\lt c$, dengan
+
+```math
+0\lt c-D_k\le Q_{j_k}.
+```
+
+Indeks $i_k$ dan $j_k$ menuju tak hingga karena setiap putaran menggunakan setidaknya satu suku dari masing-masing daftar. Maka kedua batas kelebihan tersebut menuju nol.
+
+Jadi $U_k\to c$ dan $D_k\to c$. Semua jumlah parsial di tengah tahap berada di antara kedua nilai lintasan akhir karena penambahan suku pada tahap positif bersifat naik dan pada tahap negatif bersifat turun.
+
+Dengan demikian seluruh jumlah parsial permutasi menuju $c$.
+
+Setiap suku positif dan negatif pada daftar akhirnya digunakan karena kita mengambilnya berurutan dan indeks kedua daftar bertambah tanpa batas. Jika ada suku nol, sisipkan satu suku nol yang belum dipakai setelah setiap siklus sampai habis atau seterusnya jika tak hingga banyak; nol tidak mengubah jumlah.
+
+Ini benar-benar permutasi dari seluruh deret asal, bukan pemilihan sebagian suku.
+
+Teorema ini menunjukkan batas penting bagi aljabar deret tak hingga. Pada banyak bagian analisis berikutnya, kita akan membutuhkan konvergensi mutlak sebelum mengubah urutan jumlah, termasuk ketika mengalikan deret dan mengintegralkan deret. Teorema tambahan akan menetapkan syarat yang lebih tepat.
+
+#### Latihan bertingkat
+
+Setiap kali memilih uji, sebutkan syarat dan hasil uji. Jika satu uji tidak memberikan keputusan, gunakan uji lain. Jangan menyebut deret konvergen bersyarat sebelum memeriksa deret asal dan deret magnitudo.
+
+##### A. Uji integral dan sisa (1–10)
+
+1. Buktikan dengan uji integral bahwa $\sum_{n=1}^\infty n^{-3/2}$ konvergen.
+2. Tentukan konvergensi $\sum_{n=1}^\infty n^{-2/3}$.
+3. Tentukan konvergensi $\sum_{n=2}^\infty 1/(n\ln n)$.
+4. Tentukan konvergensi $\sum_{n=2}^\infty 1/[n(\ln n)^3]$.
+5. Buktikan bahwa $\sum_{n=3}^\infty \ln n/n^2$ konvergen dengan integral.
+6. Tentukan konvergensi $\sum_{n=3}^\infty 1/[n\ln n(\ln\ln n)^2]$.
+7. Untuk $\sum n^{-2}$, berikan batas atas dan bawah sisa setelah 30 suku.
+8. Untuk $\sum n^{-4}$, berapa indeks cukup agar batas atas galat kurang dari $10^{-5}$?
+9. Gunakan uji integral untuk membuktikan bahwa $\sum_{n=1}^\infty1/(n+2)^2$ konvergen; berikan batas sisa setelah $N$ suku.
+10. Bentuklah fungsi kontinu nonnegatif yang memiliki integral dari 1 ke tak hingga divergen, tetapi deret sampel pada bilangan bulat konvergen. Jelaskan syarat uji integral yang gagal.
+
+##### B. Uji rasio (11–20)
+
+11. Tentukan konvergensi $\sum_{n=1}^\infty 7^n/n!$.
+12. Tentukan konvergensi $\sum_{n=1}^\infty (n!)^2/(2n)!$.
+13. Tentukan konvergensi $\sum_{n=1}^\infty n!/8^n$.
+14. Tentukan konvergensi mutlak atau divergensi $\sum_{n=1}^\infty(-1)^n n^2/3^n$.
+15. Tentukan konvergensi $\sum_{n=1}^\infty n^n/(n+1)^{n+1}$ dengan uji yang tepat setelah melihat rasio.
+16. Tentukan konvergensi $\sum_{n=1}^\infty 2^n/(n+2)!$.
+17. Tentukan konvergensi $\sum_{n=1}^\infty(-3)^n/n!$.
+18. Jika $a_n\ne0$ dan mulai $n\ge20$ berlaku $|a_{n+1}/a_n|\le0{,}6$, berikan batas sisa mutlak $\sum_{n\gt 20}|a_n|$ dalam $|a_{20}|$.
+19. Jika $a_n\ne0$ dan mulai $n\ge10$ berlaku $|a_{n+1}/a_n|\ge1{,}1$, buktikan deret divergen.
+20. Tunjukkan dua deret dengan limit rasio 1, satu konvergen dan satu divergen. Gunakan contoh berbeda dari bentuk $1/n$ dan $1/n^2$ yang langsung dipakai sebelumnya.
+
+##### C. Uji akar (21–29)
+
+21. Tentukan konvergensi $\sum_{n=1}^\infty((3n-1)/(5n))^n$.
+22. Tentukan konvergensi $\sum_{n=1}^\infty((4n+1)/(2n+1))^n$.
+23. Tentukan konvergensi mutlak $\sum_{n=1}^\infty(-1)^n(n/(n+2))^{n^2}$ menggunakan uji akar.
+24. Tentukan konvergensi $\sum_{n=1}^\infty(\ln(n+1)/(n+1))^n$.
+25. Misalkan $a_n=2^{-n}$ pada indeks kelipatan tiga dan nol pada indeks lain. Hitung limsup akar dan tentukan konvergensi.
+26. Misalkan $a_n=(1/4)^n$ jika $n$ genap dan $(3/4)^n$ jika $n$ ganjil. Hitung limsup akar.
+27. Misalkan $a_n=1/n$ pada indeks genap dan nol pada indeks ganjil. Uji akar memberikan hasil apa? Tentukan konvergensi dengan cara lain.
+28. Buktikan bahwa jika limit rasio absolut $0\lt r\lt 1$ ada, limit akar juga $r$.
+29. Beri contoh deret yang konvergen meskipun limsup rasio absolutnya tak hingga, lalu jelaskan mengapa tidak bertentangan dengan teorema.
+
+##### D. Deret berselang-seling (30–40)
+
+30. Tentukan apakah $\sum(-1)^n/n^{1/3}$ konvergen mutlak, bersyarat, atau divergen.
+31. Tentukan status $\sum(-1)^n/n^{5/2}$.
+32. Tentukan status $\sum(-1)^n(n+1)/(2n+1)$.
+33. Tentukan status $\sum_{n=2}^\infty(-1)^n/(n\ln n)$.
+34. Tentukan status $\sum_{n=2}^\infty(-1)^n\ln n/n$.
+35. Tentukan status $\sum_{n=1}^\infty(-1)^n n^2/2^n$. Apakah monoton dari suku pertama?
+36. Untuk deret $\sum_{n=1}^\infty(-1)^{n+1}/n^2$, berikan batas galat dan tanda galat jika berhenti setelah $N=10$ suku.
+37. Untuk $\sum_{n=1}^\infty(-1)^{n+1}/\sqrt n$, tentukan $N$ cukup agar galat kurang dari $0{,}01$.
+38. Misalkan $b_{2k-1}=1/k^3$, $b_{2k}=2/k^3$. Tentukan status $\sum(-1)^{n+1}b_n$ meskipun magnitudo tidak monoton.
+39. Misalkan $a_{2k-1}=1/k$, $a_{2k}=-1/(k+2)^2$. Tentukan apakah deret konvergen, walaupun suku menuju nol.
+40. Jelaskan mengapa pola tanda $+,+,-,+,+,-,\dots$ tidak memenuhi bentuk standar uji Leibniz. Apakah deret demikian pasti divergen?
+
+##### E. Mutlak, bersyarat, pengelompokan dan permutasi (41–50)
+
+41. Buktikan bahwa jika $\sum |a_n|$ konvergen, maka $\sum a_n$ memenuhi kriteria Cauchy.
+42. Untuk $a_n=(-1)^n/n^2$, tentukan apakah kedua deret bagian positif dan magnitudo negatif konvergen.
+43. Untuk $a_n=(-1)^{n+1}/n$, buktikan bahwa jumlah bagian positif dan magnitudo negatif masing-masing divergen.
+44. Berikan contoh jumlah parsial yang terbatas, tetapi tidak konvergen, dari suatu deret bertanda.
+45. Jelaskan mengapa pengelompokan suku berturutan dari deret konvergen tidak mengubah jumlahnya.
+46. Berikan contoh deret divergen yang menjadi konvergen setelah pengelompokan, lalu jelaskan mengapa hal itu tidak berlawanan dengan soal 45.
+47. Misalkan $a_n=(-1)^{n+1}/n^2$. Buktikan permutasi sembarang tidak mengubah jumlah.
+48. Misalkan $S$ jumlah harmonik berselang-seling. Urutkan dua suku positif diikuti satu suku negatif secara berulang. Buktikan jumlah hasil permutasi $3S/2$.
+49. Untuk deret bersyarat, mengapa daftar positif dan negatif masing-masing harus memiliki tak hingga banyak suku? Jelaskan dengan bukti.
+50. Dalam algoritme pengurutan Riemann untuk target $c$, jelaskan mengapa setiap fase selesai, mengapa semua suku akhirnya dipakai, dan mengapa jumlah parsial di tengah fase juga menuju $c$.
+
+#### Pembahasan latihan
+
+##### A. Uji integral
+
+1. $f(x)=x^{-3/2}$ positif menurun pada $[1,\infty)$. Integral $[-2x^{-1/2}]_1^\infty=2$. Jadi deret konvergen.
+2. Integral $\int_1^R x^{-2/3}dx=3(R^{1/3}-1)$ divergen, maka deret divergen.
+3. $u=\ln x$ mengubah integral menjadi $\int_{\ln2}^\infty du/u$, divergen. Fungsi positif menurun untuk $x\gt 1$.
+4. Substitusi sama memberi $\int_{\ln2}^\infty u^{-3}du=1/[2(\ln2)^2]$, berhingga; jadi konvergen.
+5. Fungsi $\ln x/x^2$ positif dan turunan $(1-2\ln x)/x^3\lt 0$ pada $x\ge3$. Integrasi parsial: $\int (\ln x)/x^2dx=-(\ln x+1)/x+C$. Integral dari 3 ke tak hingga berhingga, maka deret konvergen.
+6. Untuk $x\ge3$, semua faktor penyebut positif dan meningkat. Ganti $u=\ln\ln x$, $du=dx/(x\ln x)$; integral menjadi $\int_{\ln\ln3}^{\infty}u^{-2}du$, berhingga, sehingga konvergen.
+7. Batas sisa $1/(30+1)\le R_{30}\le1/30$. Tidak perlu mengetahui jumlah eksaknya.
+8. Batas atas $\int_N^\infty x^{-4}dx=1/(3N^3)$. Kita perlu $N^3\gt 100000/3$; karena $33^3=35937$, pilihan $N=33$ cukup (bahkan $32^3=32768$ belum memberi jaminan).
+9. $f(x)=(x+2)^{-2}$ positif menurun. Integral dari 1 ke tak hingga $1/3$. Sisa memenuhi $1/(N+3)\le R_N\le1/(N+2)$.
+10. Contoh $f(x)=|\sin(\pi x)|$. Pada bilangan bulat $f(n)=0$, tetapi setiap interval satuan mempunyai integral $2/\pi$, sehingga integral tak hingga divergen. Monotonitas tidak berlaku.
+
+##### B. Uji rasio
+
+11. Rasio $7/(n+1)\to0\lt 1$. Konvergen.
+12. Rasio $(n+1)^2/[(2n+2)(2n+1)]\to1/4\lt 1$. Konvergen.
+13. Rasio $(n+1)/8\to+\infty$. Divergen.
+14. Rasio absolut $(n+1)^2/(3n^2)\to1/3$. Konvergen mutlak.
+15. $a_n=(n/(n+1))^n/(n+1)$. Karena $(1+1/n)^n\to e$, maka $(n+1)a_n\to e^{-1}\gt 0$. Uji perbandingan limit dengan $1/(n+1)$ menunjukkan divergensi. Uji rasio memberi limit 1: dengan perbandingan $a_n\sim e^{-1}/(n+1)$, $a_{n+1}/a_n\to1$, sehingga tidak memberikan keputusan.
+16. Rasio $2/(n+3)\to0$, konvergen.
+17. Rasio absolut $3/(n+1)\to0$, konvergen mutlak.
+18. Untuk $k\ge1$, $|a_{20+k}|\le|a_{20}|(0{,}6)^k$. Jumlah kanan $|a_{20}|\cdot0{,}6/(1-0{,}6)=1{,}5|a_{20}|$.
+19. $|a_{10+k}|\ge|a_{10}|(1{,}1)^k$, yang tidak menuju nol karena $a_{10}\ne0$. Deret divergen.
+20. Misalnya $\sum1/\sqrt n$ divergen, $\sum1/n^3$ konvergen, berdasarkan kriteria deret-p. Rasio berturut-turut untuk keduanya menuju 1.
+
+##### C. Uji akar
+
+21. Akar ke-$n$ $(3n-1)/(5n)\to3/5\lt 1$, konvergen.
+22. Akar ke-$n$ menuju $2\gt 1$, divergen.
+23. Akar absolut $(n/(n+2))^n=(1+2/n)^{-n}\to e^{-2}\lt 1$. Konvergen mutlak.
+24. Akar ke-$n$ $\ln(n+1)/(n+1)\to0$, konvergen.
+25. Akar 0 atau $1/2$, sehingga limsup $1/2$. Konvergen.
+26. Limsup $3/4$, konvergen.
+27. Akar pada indeks genap $(1/n)^{1/n}\to1$, pada indeks ganjil nol. Limsup 1, uji akar tidak pasti. Jumlah deret sama dengan $\sum_{k\ge1}1/(2k)$, divergen.
+28. Pilih $\eta\gt 0$ cukup kecil sehingga $r-\eta\gt 0$. Semua rasio pada ekor ada di antara $r-\eta$ dan $r+\eta$. Kalikan sampai indeks $n$, ambil akar ke-$n$, dan gunakan $|a_N|^{1/n}\to1$ serta $(n-N)/n\to1$. Batas limit bawah/atas adalah $r-\eta$ dan $r+\eta$. Karena $\eta$ arbitrer, limitnya $r$.
+29. Misalnya $a_{2k-1}=3^{-2k}$, $a_{2k}=3^{-k}$. Kedua subderet geometri konvergen, sedangkan rasio dari ganjil ke genap adalah $3^k\to\infty$. Teorema divergensi memerlukan limit rasio $\gt 1$ atau liminf $\gt 1$, bukan hanya limsup $\gt 1$.
+
+##### D. Deret berselang-seling
+
+30. Magnitudo menurun ke nol, maka Leibniz berlaku. Deret magnitudo divergen karena $p=1/3\le1$. Konvergen bersyarat.
+31. Deret magnitudo konvergen karena $p=5/2\gt 1$. Konvergen mutlak.
+32. Magnitudo $(n+1)/(2n+1)\to1/2\ne0$. Divergen.
+33. Magnitudo positif menurun menuju nol, maka deret konvergen. Deret magnitudo divergen karena uji integral dengan $q=1$. Konvergen bersyarat.
+34. Magnitudo akhirnya menurun karena $x\gt e$; limit nol. Uji Leibniz memberi konvergensi; integral $\int\ln x/x\,dx=(\ln x)^2/2+C$ divergen. Konvergen bersyarat.
+35. Rasio absolut $(n+1)^2/(2n^2)\to1/2\lt 1$, maka konvergen mutlak. Tidak monoton dari awal: $b_1=1/2$, $b_2=1$, $b_3=9/8$.
+36. $|S-S_{10}|\le1/11^2=1/121$. Suku ke-11 positif, sehingga $S-S_{10}\ge0$.
+37. Batas galat $1/\sqrt{N+1}\lt 1/100$ memerlukan $N+1\gt 10000$. Pilihan $N=10000$ cukup.
+38. Deret magnitudo $3\sum_{k=1}^\infty k^{-3}$ konvergen. Jadi konvergen mutlak meskipun pada setiap pasangan genap magnitudonya melonjak.
+39. Jumlah parsial genap $\sum_{k=1}^m1/k-\sum_{k=1}^m1/(k+2)^2\to+\infty$. Divergen, walaupun masing-masing suku menuju nol.
+40. Pola tanda tidak berganti setiap langkah. Uji Leibniz standar tidak langsung berlaku. Tetapi jika magnitudonya memiliki jumlah mutlak berhingga, deret tetap konvergen, misalnya tanda tersebut ditempel pada $2^{-n}$. Pola tanda saja tidak menentukan hasil.
+
+##### E. Mutlak, bersyarat, pengelompokan dan permutasi
+
+41. Untuk setiap $\varepsilon\gt 0$, pilih $N$ sehingga ekor magnitudo $\sum_{k\gt N}|a_k|\lt \varepsilon$. Jika $m\gt n\ge N$, maka $|\sum_{k=n+1}^m a_k|\le\sum_{k=n+1}^m|a_k|\le\sum_{k\gt N}|a_k|\lt \varepsilon$. Itulah kriteria Cauchy.
+42. Ya. Deret magnitudo adalah deret-p dengan $p=2$. Bagian positif dan magnitudo negatif keduanya dibatasi deret magnitudo tersebut.
+43. Suku negatif berasal dari indeks genap, magnitudonya $1/(2k)$, jumlah divergen. Bagian positif $1/(2k-1)\ge1/(2k)$ juga divergen.
+44. $1-1+1-1+\cdots$ memiliki jumlah parsial $1,0,1,0,\ldots$, terbatas tapi tidak konvergen.
+45. Jika blok pertama sampai ke-$j$ berakhir pada indeks $n_j$, jumlah parsial blok adalah persis $S_{n_j}$. Subsequence dari barisan konvergen memiliki limit sama.
+46. Deret pada soal 44 menjadi $(1-1)+(1-1)+\cdots=0$. Teorema soal 45 dimulai dari *deret asal konvergen*, sedangkan di sini deret asal divergen. Tidak ada kontradiksi.
+47. Magnitudonya berjumlah berhingga. Untuk setiap $\varepsilon\gt 0$, pilih himpunan awal indeks sampai $N$ dengan ekor mutlak kurang dari $\varepsilon/2$. Permutasi akan memasukkan semua indeks tersebut setelah jumlah suku cukup besar; suku tambahan hanya berasal dari ekor dan kontribusinya paling besar $\varepsilon/2$. Maka limit jumlah baru sama dengan limit asal.
+48. Definisikan $H_m=\sum_{k=1}^m1/k$. Jumlah setelah $m$ blok dua positif satu negatif adalah
+
+```math
+T_m=\sum_{k=1}^{2m}\frac1{2k-1}
+-\frac12H_m.
+```
+
+Jumlah harmonik berselang-seling setelah $4m$ suku adalah
+
+```math
+S_{4m}=\sum_{k=1}^{2m}\frac1{2k-1}
+-\frac12H_{2m}.
+```
+
+Maka $T_m=S_{4m}+\frac12(H_{2m}-H_m)$. Perhatikan pula $S_{2m}=H_{2m}-H_m$, dengan memisahkan suku genap dalam $H_{2m}$. Jadi $T_m=S_{4m}+\frac12S_{2m}\to3S/2$. Jumlah parsial di tengah blok berbeda dengan jumlah ujung blok paling banyak beberapa suku yang menuju nol; seluruh permutasi konvergen ke $3S/2$.
+
+49. Karena deret mutlak divergen tetapi deret semula konvergen, kedua deret nonnegatif bagian positif dan magnitudo negatif divergen. Jika satu bagian hanya memiliki finit banyak suku tak nol, jumlahnya berhingga. Kontradiksi. Jadi keduanya tak hingga.
+50. Setiap fase memakai daftar yang sisa jumlahnya tak hingga, sehingga melampaui target dalam finit langkah. Dalam suatu fase yang benar-benar mulai dari sisi berlawanan, setidaknya satu suku terpakai. Maka indeks kedua daftar tumbuh tanpa batas dan setiap suku akhirnya masuk; nol disisipkan teratur. Selisih dari target saat fase berakhir dibatasi magnitudo suku terakhir yang menuju nol. Di tengah fase, jumlah bergerak monoton di antara kedua nilai akhir fase yang keduanya mendekati target. Karena itu limit seluruh jumlah parsial adalah $c$.
+
+#### Evaluasi penguasaan
+
+1. Buktikan uji integral beserta dua batas sisa dengan diagram persegi panjang dalam pikiran atau ketaksamaan pada $[n,n+1]$. Nyatakan hipotesis secara tepat.
+2. Tentukan konvergensi $\sum_{n=3}^\infty1/[n(\ln n)^2]$. Berikan batas atas sisa setelah $N$ suku indeks terakhir $N$.
+3. Tentukan konvergensi mutlak atau divergensi $\sum_{n=1}^\infty(-1)^n 4^n/(n!)^2$.
+4. Jika $a_n=(2/3)^n$ untuk $n$ ganjil dan $a_n=0$ untuk $n$ genap, tentukan status deret melalui limsup akar dan jelaskan mengapa rasio tidak cocok.
+5. Tentukan konvergensi $\sum_{n=1}^\infty((n+1)/(n+3))^{2n^2}$.
+6. Buktikan uji deret berselang-seling menggunakan kedua barisan jumlah parsial. Turunkan batas sisa.
+7. Tentukan apakah $\sum_{n=1}^\infty(-1)^n/n^{3/4}$ konvergen mutlak atau bersyarat. Berikan indeks $N$ yang menjamin galat absolut kurang dari $0{,}01$.
+8. Berikan contoh ketika uji Leibniz gagal karena magnitudo tidak monoton, tetapi deret tetap konvergen bersyarat. Buktikan konvergensi dan kegagalan konvergensi mutlak.
+9. Buktikan bahwa semua permutasi dari deret konvergen mutlak mempunyai jumlah sama. Jelaskan mengapa pembuktian ini tidak berlaku untuk deret bersyarat.
+10. Buktikan Teorema Pengurutan Kembali Riemann untuk target $c=-2$ dengan prosedur umum, dan jelaskan apa yang terjadi dengan suku nol yang mungkin muncul tak hingga kali.
+
+##### Pembahasan evaluasi
+
+1. Asumsikan $f$ kontinu, nonnegatif, tidak meningkat pada ekor interval dan $a_n=f(n)$. Untuk $x\in[n,n+1]$, $f(n+1)\le f(x)\le f(n)$. Integrasikan, jumlahkan sampai $m$, dan gunakan keterbatasan jumlah parsial/monotonitas integral untuk dua arah konvergensi. Jika jumlah berhingga, mulai perbandingan dari $n=N$ atau $n=N+1$ sesuai persegi panjang atas/bawah lalu ambil limit. Hasil $\int_{N+1}^\infty f\le R_N\le\int_N^\infty f$.
+2. Substitusi $u=\ln x$ pada integral menghasilkan $\int u^{-2}du$, berhingga. Batas sisa untuk indeks akhir $N\ge3$ adalah $R_N\le1/\ln N$.
+3. Rasio magnitudo $4/(n+1)^2\to0$. Konvergen mutlak.
+4. Akar magnitudo bergantian antara $2/3$ dan 0; limsup $2/3\lt 1$, sehingga konvergen mutlak. Rasio pada indeks genap memerlukan pembagian oleh nol.
+5. Akar ke-$n$ adalah $((n+1)/(n+3))^{2n}=(1+2/(n+1))^{-2n}\to e^{-4}\lt 1$. Deret konvergen.
+6. Jika $b_n$ akhirnya tidak meningkat dan menuju nol, setelah membuang finit banyak suku, selisih jumlah parsial genap berturut-turut nonnegatif; selisih jumlah parsial ganjil berturut-turut nonpositif. Genap berada di bawah ganjil. Kedua barisan monoton terbatas konvergen; jarak antara keduanya menuju nol karena besar suku menuju nol. Jadi limit sama, dan jumlah sebenarnya berada antara dua jumlah parsial berturutan. Lebar intervalnya $b_{N+1}$, memberi batas sisa.
+7. Leibniz berlaku karena $n^{-3/4}$ menurun menuju nol. Deret magnitudo divergen karena $p=3/4\le1$, jadi bersyarat. Batas galat $(N+1)^{-3/4}\lt 1/100$ meminta $N+1\gt 100^{4/3}$. Pilihan $N=465$ cukup karena $466^{3/4}\gt 100$.
+8. Definisikan $b_{2k-1}=1/k$ dan $b_{2k}=1/k+1/k^2$, lalu $a_n=(-1)^{n+1}b_n$. Magnitudo meningkat pada setiap langkah ganjil ke genap, sehingga syarat monoton akhirnya gagal. Namun pasangan suku berurutan memberi $a_{2k-1}+a_{2k}=-1/k^2$, deret pasangan konvergen. Jumlah parsial ganjil berbeda dari genap tetangga sebesar suku yang menuju nol; jadi seluruh jumlah parsial konvergen. Magnitudo memiliki jumlah divergen karena setidaknya memuat harmonik pada indeks ganjil. Maka konvergen bersyarat.
+9. Pilih $N$ agar ekor mutlak kurang dari $\varepsilon/2$ dan $|S-S_N|\lt \varepsilon/2$. Karena permutasi mencakup setiap indeks sekali, untuk semua $m$ cukup besar, jumlah permutasi $T_m$ mengandung seluruh indeks 1 sampai $N$. Selisih $T_m-S_N$ berasal hanya dari ekor dan dibatasi jumlah mutlak ekor. Maka $|T_m-S|\lt \varepsilon$. Pada deret bersyarat tidak ada ekor mutlak berhingga, sehingga langkah pengendalian selisih gagal.
+10. Deret bersyarat mempunyai daftar positif $P_i$ dan negatif $-Q_i$ dengan $\sum P_i$ dan $\sum Q_i$ divergen ke $+\infty$, sementara $P_i,Q_i\to0$. Mulai dari nol, ambil suku negatif sampai kurang dari $-2$, lalu positif sampai melebihi $-2$, lalu negatif sampai di bawahnya, dan ulangi. Lintasan ujung fase melampaui target paling besar suku terakhir pada fase tersebut, yang menuju nol. Fase selalu berhingga dan memakai setidaknya satu suku, sehingga setiap daftar digunakan seluruhnya. Jumlah parsial tengah fase berada di antara dua nilai ujung yang menuju $-2$. Suku nol dapat disisipkan satu per fase tanpa mengubah jumlah. Maka seluruh permutasi konvergen ke $-2$.
+
+#### Pemeriksaan diri
+
+- Dapatkah saya menyebutkan kapan uji integral berlaku dan kapan hanya membuktikan konvergensi, bukan nilai jumlah?
+- Apakah saya menggunakan indeks sisa yang tepat ketika mengestimasi galat?
+- Jika ada suku negatif atau nol, apakah uji rasio masih sah?
+- Apakah saya membedakan limsup dan liminf pada rasio, dan memakai limsup yang tepat pada uji akar?
+- Jika uji tidak memberikan keputusan, dapatkah saya memilih bukti lain?
+- Apakah syarat monoton akhirnya dibedakan dari monoton sejak suku pertama?
+- Dapatkah saya menjelaskan mengapa konvergensi mutlak menjamin perubahan urutan, sedangkan bersyarat tidak?
+- Dapatkah saya membuktikan jumlah hasil pengelompokan sah tanpa memakai hasil yang justru belum dibuktikan?
+
+#### Kredit sumber dan batas cakupan
+
+- **R6, Mark Zegarelli, *Calculus II For Dummies* (2008), Bab 12, hlm. 261–282 (khususnya 270–282):** uji integral, rasio, akar, deret berselang-seling, klasifikasi mutlak dan bersyarat. Hlm. 271 tidak menyatakan syarat positif/monoton integral secara lengkap; contoh penyangkal diberikan di sini. Hlm. 273–275 menulis rasio dan akar tanpa nilai mutlak untuk konteks positif; bagian ini memperjelas penggunaan nilai mutlak dan syarat penyebut rasio tidak nol. Hlm. 275 menggunakan definisi alternating terlalu luas (tak hingga banyak suku positif dan negatif); uji Leibniz memerlukan pola tanda yang teratur. Hlm. 277 memakai keterbatasan jumlah parsial sebagai alasan konvergensi; alasan yang benar adalah kriteria Cauchy dari konvergensi mutlak. Hlm. 278, $\ln n/n$ belum menurun sejak indeks 2 tetapi menurun pada ekor. Hlm. 282 mengusulkan pemisahan suku berdasarkan tanda; di sini analisis dilakukan melalui jumlah parsial dan tidak mengurangi dua ketakhinggaan.
+- **R4, Michael Spivak, *Calculus*, edisi keempat, Bab 23, hlm. 471–488:** definisi deret, kriteria Cauchy, uji rasio/integral (476–479), konvergensi mutlak dan teorema Leibniz (480–482), contoh perubahan urutan, teorema pengurutan kembali Riemann serta invariansi mutlak (482–486). Latihan 1–6 hlm. 489–492: keluarga deret positif, logaritma, faktorial serta implikasi konvergensi; latihan 9 hlm. 493: uji akar dan hubungan rasio; latihan 22–26 hlm. 495–496: uji Dirichlet/Abel dan keterbatasan jumlah parsial. Uji Dirichlet/Abel, perkalian Cauchy (hlm. 486–488), dan perluasan deret tak hingga akan didalami pada bagian lanjut.
+- **R7, Richard Courant dan Herbert Robbins, *What Is Mathematics?*, edisi kedua, Supplement VIII §3, hlm. 472–482 (khususnya 472–475 dan 479–481):** arti deret sebagai limit jumlah parsial, deret tanda bergantian, perkiraan galat suku pertama yang dibuang pada contoh trigonometrik, harmonik dan deret-p. Bagian zeta, Euler product, deret fungsi, dan Taylor akan digunakan pada bab analisis berikutnya.
+
+Semua contoh, latihan dan pembahasan disusun mandiri. Bagian ini mencakup CII10.06–10.
+
+### Penjumlahan Abel, produk deret dan produk Euler
+
+Kita telah memiliki berbagai uji untuk deret tak hingga. Sekarang kita mempelajari operasi yang lebih halus: mengalikan dua deret, mengubah urutan penjumlahan, memberikan bobot pada deret, dan mengalikan tak hingga banyak faktor.
+
+Setiap operasi ini memerlukan syarat konvergensi yang tepat.
+
+#### 11. Penjumlahan parsial, uji Dirichlet dan uji Abel
+
+##### Identitas penjumlahan parsial
+
+Ambil dua barisan bilangan real $(a_n)$ dan $(b_n)$. Definisikan jumlah parsial $A_n=\sum_{k=1}^n a_k$ serta $A_0=0$.
+
+Karena $a_n=A_n-A_{n-1}$, kita dapat menulis, untuk $m\le N$,
+
+```math
+\begin{aligned}
+\sum_{n=m}^N a_n b_n
+&=\sum_{n=m}^N(A_n-A_{n-1})b_n\\
+&=A_Nb_N-A_{m-1}b_m+
+\sum_{n=m}^{N-1}A_n(b_n-b_{n+1}).
+\end{aligned}
+```
+
+Identitas ini disebut penjumlahan parsial atau transformasi Abel, dinamai menurut Niels Henrik Abel. Ia merupakan analog diskret dari integrasi parsial: perubahan salah satu faktor dipindahkan ke faktor lain.
+
+Akan lebih nyaman untuk mengontrol ekor jika kita definisikan $B_n=\sum_{k=m}^n a_k$ dan $B_{m-1}=0$. Maka
+
+```math
+\sum_{n=m}^N a_nb_n
+=B_Nb_N+\sum_{n=m}^{N-1}B_n(b_n-b_{n+1}).
+```
+
+Perhatikan bahwa kedua persamaan sampai saat ini hanya tentang jumlah berhingga.
+
+##### Uji Dirichlet
+
+Andaikan jumlah parsial $A_n$ dibatasi: $\lvert A_n\rvert\le K$ untuk semua $n$. Andaikan pula $b_n$ menurun menuju nol.
+
+Karena barisan menurun dengan limit nol, $b_n\ge0$. Untuk setiap $m\le n$, berlaku $\lvert B_n\rvert\le 2K$. Identitas ekor memberi
+
+```math
+\begin{aligned}
+\left\lvert\sum_{n=m}^N a_nb_n\right\rvert
+&\le2K b_N+2K\sum_{n=m}^{N-1}(b_n-b_{n+1})\\
+&=2K b_m.
+\end{aligned}
+```
+
+Karena $b_m\to0$, batas tersebut dapat dibuat sekecil apa pun, seragam untuk semua $N\ge m$. Kriteria Cauchy membuktikan konvergensi $\sum a_nb_n$.
+
+Inilah uji Dirichlet, dinamai menurut Peter Gustav Lejeune Dirichlet.
+
+##### Contoh osilatif
+
+Barisan $a_n$ mengulang pola $2,-1,-1$. Jumlah parsialnya mengulang $2,1,0$ dan karena itu terbatas.
+
+Ambil $b_n=1/\sqrt n$. Uji Dirichlet menunjukkan
+
+```math
+\sum_{n=1}^\infty\frac{a_n}{\sqrt n}
+```
+
+konvergen. Tetapi $\lvert a_n\rvert\ge1$, sehingga jumlah nilai mutlak setidaknya deret $\sum 1/\sqrt n$ yang divergen. Jadi konvergensinya bersyarat.
+
+Uji deret berselang-seling juga merupakan akibat Dirichlet: jumlah parsial $(-1)^n$ dibatasi dan bobot positif menurun menuju nol.
+
+##### Uji Abel untuk deret berbobot
+
+Jika $\sum a_n$ sudah konvergen dan $(b_n)$ monoton serta terbatas, maka $\sum a_nb_n$ konvergen.
+
+Buktinya: karena $b_n$ monoton dan terbatas, ia memiliki limit $L$. Tulis
+
+```math
+a_nb_n=L a_n+a_n(b_n-L).
+```
+
+Deret pertama konvergen. Jika $b_n$ menurun, selisih $b_n-L$ menurun menuju nol; gunakan Dirichlet karena jumlah parsial $a_n$ terbatas. Jika $b_n$ meningkat, gunakan Dirichlet pada $L-b_n$, lalu kalikan hasil dengan minus.
+
+Contoh $\sum (-1)^n/n$ konvergen. Bobot $b_n=3-1/n$ meningkat dan terbatas. Dengan Abel, deret $\sum (-1)^n(3-1/n)/n$ konvergen. Ia tidak konvergen absolut karena bobotnya minimal $2$.
+
+Syarat monoton bukan hiasan. Bila kita membolehkan bobot terbatas $b_n=(-1)^n$, deret awal yang sama berubah menjadi $\sum 1/n$ dan divergen.
+
+#### 12. Produk Cauchy dan jumlah ganda
+
+##### Mengapa urutan menjadi persoalan?
+
+Misalkan $S=\sum_{n=0}^\infty a_n$ dan $T=\sum_{n=0}^\infty b_n$. Dalam perkalian jumlah berhingga, setiap suku $a_i$ dikalikan dengan setiap $b_j$.
+
+Untuk deret, semua produk itu membentuk kisi dua dimensi. Salah satu urutan alami adalah mengelompokkan elemen dengan jumlah indeks yang sama.
+
+Definisikan koefisien produk Cauchy:
+
+```math
+c_n=\sum_{k=0}^n a_kb_{n-k}.
+```
+
+Lalu muncul kandidat
+
+```math
+\sum_{n=0}^\infty c_n=ST.
+```
+
+Identitas ini belum otomatis benar. Perkalian deret bukan perkalian polinomial hingga biasa karena jumlah suku yang ditambahkan terus bertambah.
+
+##### Bukti jika dua deret konvergen absolut
+
+Andaikan $\sum\lvert a_i\rvert=A\lt \infty$ dan $\sum\lvert b_j\rvert=B\lt \infty$. Untuk sebuah kotak indeks $0\le i,j\le L$, jumlah produk nilai mutlak di luar kotak dibatasi oleh
+
+```math
+B\sum_{i\gt L}\lvert a_i\rvert+
+A\sum_{j\gt L}\lvert b_j\rvert.
+```
+
+Batas ini menuju nol ketika $L\to\infty$. Untuk membuktikannya, cukup hitung dahulu pada persegi panjang indeks berhingga, lalu ambil supremum dari jumlah nonnegatif tersebut.
+
+Untuk suatu enumerasi yang memuat semua pasangan $(i,j)$ tepat sekali, pada akhirnya semua pasangan di dalam kotak akan tercakup. Selisih antara jumlah parsial enumerasi dan jumlah dalam kotak tidak melampaui batas ekor tadi.
+
+Sementara jumlah bertanda dalam kotak adalah
+
+```math
+\left(\sum_{i=0}^L a_i\right)
+\left(\sum_{j=0}^L b_j\right)\longrightarrow ST.
+```
+
+Karena itu semua enumerasi pasangan memberikan jumlah yang sama, bahkan konvergen absolut. Pengelompokan diagonal produk Cauchy juga sah. Dari ketaksamaan segitiga, $\sum\lvert c_n\rvert\le AB$.
+
+Prinsip yang sama menunjukkan jumlah ganda dapat ditukar urutannya ketika jumlah nilai mutlak hingga. Untuk suku nonnegatif, jumlah sebagai supremum jumlah hingga juga tidak bergantung urutan, meskipun nilainya dapat $+\infty$.
+
+##### Mertens: satu faktor absolut sudah cukup untuk diagonal
+
+Andaikan $\sum a_n$ konvergen absolut, dan $B_m=\sum_{j=0}^m b_j\to T$ (tidak harus absolut). Jumlah parsial produk diagonal ialah
+
+```math
+\sum_{n=0}^N c_n=\sum_{k=0}^N a_k B_{N-k}.
+```
+
+Kurangi $ST$:
+
+```math
+\sum_{n=0}^N c_n-ST=
+\sum_{k=0}^N a_k(B_{N-k}-T)-T\sum_{k\gt N}a_k.
+```
+
+Untuk setiap $\varepsilon\gt 0$, pilih $L$ sehingga $\sum_{k\gt L}\lvert a_k\rvert$ kecil. Karena $B_m$ konvergen, ada konstanta $K$ yang membatasi $\lvert B_m-T\rvert$ untuk semua $m$. Suku dengan $k\gt L$ dibatasi oleh $K$ dikali ekor absolut tersebut.
+
+Suku dengan $k\le L$ berjumlah berhingga. Untuk masing-masing $k$, ketika $N\to\infty$, $B_{N-k}-T\to0$. Jadi jumlah suku awal menuju nol, dan suku ekor dapat dibuat sekecil apa pun.
+
+Hasilnya produk Cauchy konvergen ke $ST$. Ini teorema Mertens. Namun teorema ini tidak memberi izin mengurutkan semua produk pasangan sesuka hati.
+
+##### Contoh dan batas kegagalan
+
+Ambil $a_n=2^{-n}$ dan $b_n=3^{-n}$ untuk $n\ge0$. Keduanya absolut dan jumlahnya $2$ dan $3/2$.
+
+Konvolusi diagonal adalah
+
+```math
+c_n=\sum_{k=0}^n 2^{-k}3^{-(n-k)}
+=3\cdot2^{-n}-2\cdot3^{-n}.
+```
+
+Jumlahnya $6-3=3$, sesuai hasil perkalian $ST=3$.
+
+Sebaliknya, ambil dua deret sama dengan $a_n=b_n=(-1)^n/(n+1)^{1/3}$. Keduanya konvergen bersyarat.
+
+Setiap suku diagonal mempunyai tanda $(-1)^n$. Karena $k+1\le n+1$ dan $n-k+1\le n+1$,
+
+```math
+\lvert c_n\rvert
+=\sum_{k=0}^n\frac1{[(k+1)(n-k+1)]^{1/3}}
+\ge\frac{n+1}{(n+1)^{2/3}}=(n+1)^{1/3}.
+```
+
+Suku $c_n$ tidak menuju nol; bahkan besarnya tumbuh. Produk Cauchy divergen walau kedua faktor konvergen. Inilah kegagalan mendasar ketika kedua deret hanya konvergen bersyarat.
+
+#### 13. Penjumlahan Cesàro, produk tak hingga dan representasi bilangan
+
+##### Cesàro bukan konvergensi biasa
+
+Untuk deret $\sum_{n=1}^\infty a_n$, tulis $s_n=\sum_{k=1}^n a_k$. Rata-rata jumlah parsial
+
+```math
+\sigma_n=\frac1n\sum_{k=1}^n s_k
+```
+
+disebut rata-rata Cesàro, menurut Ernesto Cesàro. Jika $\sigma_n\to L$, deret dikatakan memiliki jumlah Cesàro $L$.
+
+Jika $s_n\to S$, maka $\sigma_n\to S$. Buktinya: bagi jumlah menjadi awalan berhingga dan ekor. Kontribusi awalan terhadap rata-rata menuju nol, sementara setiap $s_k$ pada ekor berbeda dari $S$ sebesar paling banyak $\varepsilon$.
+
+Konversnya gagal. Pada deret $1-1+1-1+\cdots$, jumlah parsial berganti antara $1$ dan $0$. Rata-ratanya menuju $1/2$, tetapi jumlah parsial tidak memiliki limit. Pernyataan yang sah adalah jumlah Cesàro $1/2$, bukan bahwa deret biasa konvergen ke $1/2$.
+
+Untuk deret dengan $a_n\ge0$, jumlah parsial monoton. Jika rata-rata Cesàro berhingga, jumlah parsial tidak mungkin tumbuh menuju tak hingga: misalnya $\sigma_{2n}\ge s_n/2$. Maka jumlah parsial dibatasi, konvergen, dan limitnya sama dengan Cesàro. Tidak diperlukan syarat tambahan atas $na_n$ untuk suku nonnegatif.
+
+##### Produk faktor positif
+
+Misalkan $b_n\gt 0$. Definisikan
+
+```math
+P_N=\prod_{n=1}^N b_n.
+```
+
+Kita menyebut produk tak hingga konvergen dalam arti nonnol bila $P_N$ memiliki limit $P$ dengan $0\lt P\lt \infty$. Bila produk parsial menuju nol, limitnya ada tetapi produk tidak konvergen dalam konvensi nonnol ini.
+
+Karena $b_N=P_N/P_{N-1}$, konvergensi nonnol mengakibatkan $b_N\to1$. Syarat perlu tersebut belum cukup.
+
+Logaritma memberi kesetaraan:
+
+```math
+\ln P_N=\sum_{n=1}^N\ln b_n.
+```
+
+Karena logaritma kontinu pada bilangan positif dan eksponensial kontinu pada bilangan real,
+
+```math
+\prod b_n \text{ konvergen nonnol}
+\Longleftrightarrow \sum\ln b_n \text{ konvergen berhingga}.
+```
+
+##### Faktor berbentuk 1 ditambah suku kecil
+
+Untuk $a\ge0$, berlaku
+
+```math
+\frac{a}{1+a}\le\ln(1+a)\le a.
+```
+
+Ini diperoleh dengan mengintegralkan $1/(1+t)$ dari $0$ ke $a$. Jika $a_n\ge0$ dan $\sum a_n$ konvergen, perbandingan menunjukkan $\sum\ln(1+a_n)$ konvergen.
+
+Sebaliknya, apabila logaritma berjumlah berhingga, $\ln(1+a_n)\to0$, sehingga $a_n\to0$. Akhirnya $0\le a_n\le1$ dan batas bawah minimal $a_n/2$. Maka $\sum a_n$ konvergen.
+
+Untuk $a_n\gt -1$ yang boleh bertanda, kita perlu berhati-hati. Untuk $\lvert x\rvert\le1/2$,
+
+```math
+x-\ln(1+x)=\int_0^x\frac{t}{1+t}\,dt.
+```
+
+Jika $x\lt 0$, arah integral dan tanda integran sama-sama terbalik sehingga nilainya tetap nonnegatif. Dari batas $2/3\le1/(1+t)\le2$ pada interval tersebut, diperoleh
+
+```math
+\frac{x^2}{3}\le x-\ln(1+x)\le x^2.
+```
+
+Akibatnya, bila $\sum a_n$ konvergen, produk $\prod(1+a_n)$ konvergen nonnol jika dan hanya jika $\sum a_n^2$ konvergen. Selain itu, bila $\sum a_n^2$ konvergen, produk konvergen nonnol jika dan hanya jika $\sum a_n$ konvergen. Dalam kedua kasus, $a_n\to0$ memastikan batas logaritma berlaku pada ekor.
+
+Contoh: $a_n=(-1)^n/(n+1)^{1/3}$. Jumlah $\sum a_n$ konvergen, tetapi $\sum a_n^2$ divergen. Maka jumlah logaritma menuju $-\infty$ dan produk menuju nol.
+
+Sebaliknya, ambil pasangan faktor
+
+```math
+b_{2n-1}=1+\frac1{\sqrt n},\qquad
+b_{2n}=\frac1{1+1/\sqrt n}.
+```
+
+Produk setiap pasangan tepat $1$, dan faktor tunggal ekstra menuju $1$. Maka produk konvergen ke $1$. Akan tetapi, jika $a_k=b_k-1$, jumlah setiap pasangan adalah $1/(n+\sqrt n)$. Deret $\sum a_k$ divergen. Kedua contoh menunjukkan bahwa tanpa syarat tambahan, jumlah biasa tidak menentukan produk.
+
+##### Produk teleskopik
+
+Untuk $n\ge2$,
+
+```math
+1-\frac1{n^2}=\frac{(n-1)(n+1)}{n^2}.
+```
+
+Produk dari $2$ sampai $N$ saling membatalkan dan menghasilkan $(N+1)/(2N)$. Limitnya $1/2$.
+
+Contoh lain, untuk $\lvert x\rvert\lt 1$,
+
+```math
+(1+x)(1+x^2)\cdots(1+x^{2^N})=\frac{1-x^{2^{N+1}}}{1-x}.
+```
+
+Buktikan dengan pengulangan identitas $(1-z)(1+z)=1-z^2$. Karena $x^{2^{N+1}}\to0$, produk tersebut menuju $1/(1-x)$.
+
+##### Digit desimal sebagai deret
+
+Setiap barisan digit $d_n\in\{0,1,\ldots,9\}$ mendefinisikan bilangan
+
+```math
+x=\sum_{n=1}^\infty d_n10^{-n},\qquad 0\le x\le1,
+```
+
+karena jumlah nilai mutlak dibatasi oleh $\sum 9\cdot10^{-n}=1$.
+
+Sebaliknya, setiap $0\le x\lt 1$ mempunyai representasi digit. Definisikan sisa $r_0=x$, lalu $d_n=\lfloor10r_{n-1}\rfloor$ dan $r_n=10r_{n-1}-d_n$. Setiap sisa berada dalam $[0,1)$ dan iterasi memberi
+
+```math
+x=\sum_{n=1}^N d_n10^{-n}+10^{-N}r_N.
+```
+
+Suku sisa menuju nol. Titik $x=1$ dapat diwakili oleh digit $0.999\ldots$ atau notasi bilangan bulat $1.000\ldots$.
+
+Untuk blok berulang yang mempunyai $k$ digit dan nilai bulat $D$ (nol awal diizinkan),
+
+```math
+0.\overline{D}=\frac{D}{10^k-1}.
+```
+
+Jika terdapat bagian tetap sepanjang $m$ digit sebelum blok yang berulang, nilai blok berulang dikali $10^{-m}$ dan ditambah nilai bagian tetap.
+
+Sebaliknya, pembagian panjang untuk $p/q$ mempunyai paling banyak $q$ kemungkinan sisa. Suatu sisa menjadi nol atau berulang, sehingga digit berakhir atau akhirnya berulang. Representasi alternatif dengan ekor seluruh digit 9 juga berulang; tidak ada pertentangan dengan rasionalitas.
+
+Ada keunikan kecuali pasangan ekor nol dan ekor sembilan. Jika dua representasi berbeda pertama kali pada posisi $k$, selisih pada digit itu minimal $10^{-k}$. Selisih maksimum yang dapat diberikan semua digit berikutnya adalah $\sum_{n\gt k}9\cdot10^{-n}=10^{-k}$. Agar nilai sama, kedua batas harus tercapai tepat; ini mensyaratkan digit pertama berbeda satu, dengan ekor 0 pada representasi lebih besar dan ekor 9 pada representasi lebih kecil.
+
+##### Bilangan dengan digit yang hilang
+
+Pertimbangkan bilangan asli yang tidak mengandung digit tertentu, misalnya 7. Ada paling banyak $9^k$ bilangan yang mempunyai $k$ digit tanpa digit 7. Setiap bilangan $k$ digit setidaknya $10^{k-1}$.
+
+Maka jumlah resiprokal pada kelompok panjang $k$ dibatasi oleh
+
+```math
+9^k10^{1-k}=10(9/10)^k.
+```
+
+Jumlah atas $k$ konvergen sebagai deret geometri. Jika kita mengumpulkan semua bilangan yang tidak memuat sekurang-kurangnya satu dari sepuluh digit, gunakan gabungan sepuluh himpunan; batas atas sepuluh kali batas tersebut masih konvergen.
+
+Ini salah satu cara menunjukkan bahwa subderet positif dari deret harmonik dapat konvergen bila indeks yang dipilih cukup jarang.
+
+##### Pecahan Mesir
+
+Pecahan Mesir adalah representasi bilangan rasional positif sebagai jumlah berhingga dari pecahan satuan berbeda, yaitu bilangan $1/n$ untuk $n$ bilangan bulat positif. Istilahnya merujuk pada tradisi aritmetika Mesir kuno.
+
+Untuk $0\lt p/q\lt 1$, pilih $n=\lceil q/p\rceil$. Bila $p/q=1/n$, selesai. Jika tidak, $1/n\lt p/q$ dan
+
+```math
+0\lt \frac pq-\frac1n=\frac{pn-q}{qn},\qquad 0\lt pn-q\lt p.
+```
+
+Pembilang positif berkurang secara ketat (setelah penyederhanaan juga tidak dapat meningkat). Maka proses berhenti dalam langkah berhingga.
+
+Selain itu, $p/q\lt 1/(n-1)$ jika $n\gt 1$. Karena itu sisa kurang dari $1/[n(n-1)]\le1/n$. Penyebut pilihan berikutnya lebih besar, sehingga pecahan satuan berbeda.
+
+Contoh:
+
+```math
+\frac5{12}=\frac13+\frac1{12}.
+```
+
+Untuk rasional positif yang lebih besar dari satu, ambil jumlah awal deret harmonik sebesar mungkin tanpa melampaui target. Keberadaan batas langkah berhingga dijamin oleh divergensi deret harmonik. Jika jumlah awal memakai penyebut sampai $N$ dan sisanya positif, sisa kurang dari $1/(N+1)$. Terapkan algoritma tadi pada sisa; semua penyebut baru lebih besar dari $N+1$. Hasil tetap jumlah berhingga pecahan satuan berbeda.
+
+#### 14. Fungsi zeta dan produk Euler atas bilangan prima
+
+Untuk real $s\gt 1$, deret
+
+```math
+\zeta(s)=\sum_{n=1}^\infty\frac1{n^s}
+```
+
+konvergen melalui uji integral. Huruf Yunani $\zeta$ dibaca zeta. Di sini kita hanya membahas argumen real $s\gt 1$; perluasan kompleks dan masalah nol fungsi zeta tidak diperlukan.
+
+##### Produk berhingga atas bilangan prima
+
+Ambil suatu kumpulan berhingga prima $p_1,\ldots,p_m$. Setiap $p_i^{-s}$ berada antara nol dan satu, sehingga
+
+```math
+\prod_{i=1}^m(1-p_i^{-s})^{-1}
+=\prod_{i=1}^m\left(\sum_{k=0}^\infty p_i^{-ks}\right).
+```
+
+Faktor-faktor deret geometri tersebut konvergen absolut. Dengan teorema perkalian yang telah dibuktikan, ekspansi produk berhingga memberi
+
+```math
+\sum_{k_1,\ldots,k_m\ge0}
+(p_1^{k_1}\cdots p_m^{k_m})^{-s}.
+```
+
+Karena faktorisasi prima setiap bilangan bulat positif unik, setiap bilangan yang seluruh faktor primanya berada dalam kumpulan tersebut muncul tepat satu kali (termasuk 1).
+
+##### Ambil limit produk
+
+Untuk bilangan bulat $N\ge2$, ambil seluruh prima yang tidak melebihi $N$. Produk berhingga terkait mencakup seluruh bilangan asli hingga $N$ dalam ekspansinya, sebab faktor prima dari $n\le N$ tidak lebih besar dari $N$.
+
+Dengan semua suku nonnegatif,
+
+```math
+\sum_{n=1}^{N} n^{-s}\le
+\prod_{p\le N}(1-p^{-s})^{-1}\le\zeta(s).
+```
+
+Karena batas kiri menuju $\zeta(s)$, teorema apit memberi identitas Euler:
+
+```math
+\boxed{\zeta(s)=\prod_{p\ {\rm prima}}(1-p^{-s})^{-1},\qquad s\gt 1.}
+```
+
+Kita tidak mengasumsikan di awal bahwa produk tak hingga boleh dikalikan secara formal. Pembuktian memanfaatkan hanya faktor berhingga, faktorisasi unik, dan batas jumlah positif.
+
+##### Prima tak berhingga dari deret harmonik
+
+Andaikan hanya ada prima $p_1,\ldots,p_m$. Ambil $s=1$ pada produk **berhingga**. Masing-masing deret geometri masih konvergen, sehingga
+
+```math
+\prod_{i=1}^m (1-p_i^{-1})^{-1}
+```
+
+bernilai berhingga.
+
+Tetapi ekspansi produk mencakup semua bilangan bulat positif, karena andaian daftar prima lengkap. Maka setiap jumlah harmonik berhingga dibatasi oleh produk tersebut. Ini bertentangan dengan divergensi deret harmonik.
+
+Jadi terdapat tak hingga banyak bilangan prima.
+
+Perhatikan bahwa kita tidak menetapkan nilai berhingga untuk $\zeta(1)$. Di $s=1$, deret harmonik divergen; justru pertentangan tersebut menghasilkan bukti.
+
+Lebih lanjut, produk Euler tidak menjawab secara langsung berapa banyak prima yang kurang dari bilangan besar tertentu. Pertanyaan distribusi prima memerlukan teori lanjutan.
+
+Dari sudut epistemologi, yaitu kajian dasar pengetahuan dan cara pembuktiannya, jumlah Cauchy, jumlah Cesàro, produk tak hingga dan jumlah biasa bukan definisi yang saling dapat dipertukarkan. Bukti yang sah menjelaskan objek apa yang memiliki limit dan mengapa operasi limit diizinkan.
+
+#### Latihan bertahap
+
+Dalam pertanyaan konvergensi, bedakan absolut, bersyarat, divergen, serta jumlah Cesàro bila relevan.
+
+
+1. Untuk $a_n=1$ dan $b_n=1/n$, hitung $A_n$ dan verifikasi penjumlahan parsial pada $m=1,N=3$.
+2. Untuk $a_n=(-1)^n$, tentukan batas $K$ jumlah parsial.
+3. Buktikan $\sum (-1)^n/n^{2/3}$ konvergen dengan Dirichlet.
+4. Tentukan apakah deret soal 3 konvergen absolut.
+5. Barisan $a_n$ mengulang $3,-2,-1$. Tentukan batas jumlah parsial dan konvergensi $\sum a_n/n^{1/4}$.
+6. Barisan $a_n=1$ dan $b_n=1/n$. Mengapa Dirichlet tidak berlaku?
+7. Jika $\lvert A_n\rvert\le4$, $b_n=1/n$, tentukan batas atas ekor dari $m=800$ sampai sembarang $N\ge800$.
+8. Buktikan bahwa $\sum(-1)^n(2+1/n)/\sqrt n$ konvergen melalui Abel.
+9. Berikan bobot terbatas nonmonoton yang mengubah deret soal 3 menjadi divergen.
+10. Jika $b_n$ meningkat menuju $L$, jelaskan bagaimana uji Abel memakai $L-b_n$.
+11. Hitung $c_0,c_1,c_2$ untuk $a_n=b_n=2^{-n}$, $n\ge0$.
+12. Turunkan rumus umum $c_n$ untuk soal 11 dan jumlah produknya.
+13. Hitung jumlah produk Cauchy $\sum a_n,\sum b_n$ untuk $a_n=3^{-n}$, $b_n=4^{-n}$.
+14. Hitung bentuk $c_n$ pada soal 13.
+15. Jelaskan mengapa untuk dua deret absolut, $\sum\lvert c_n\rvert\le(\sum\lvert a_n\rvert)(\sum\lvert b_n\rvert)$.
+16. Jumlahkan $\sum_{i,j\ge0}2^{-i}3^{-j}$.
+17. Untuk deret $\sum a_n$ dengan $a_n=2^{-n}$ dan $\sum b_n$ dengan $b_n=(-1)^n/(n+1)$, apakah Mertens berlaku? Tentukan produk.
+18. Ambil $a_n=b_n=(-1)^n/(n+1)^{1/4}$. Buktikan produk Cauchy divergen.
+19. Berikan contoh dua deret bersyarat yang tidak boleh dijumlahkan berdasarkan urutan produk sewenang-wenang.
+20. Untuk setiap $a_n=0$ kecuali $a_0=5$, tentukan produk Cauchy dengan deret konvergen $\sum b_n=T$.
+21. Hitung rata-rata Cesàro jumlah parsial deret $2-2+2-2+\cdots$.
+22. Apakah deret soal 21 konvergen biasa?
+23. Jika $s_n\to7$, tentukan limit rata-rata Cesàro.
+24. Untuk deret $1+1+1+\cdots$, hitung rata-rata Cesàro dan tentukan perilakunya.
+25. Buktikan jika semua $a_n\ge0$ dan $\sigma_n$ terbatas, maka $s_n$ terbatas.
+26. Tentukan limit $\prod_{n=1}^N (1+1/n)$.
+27. Tentukan limit $\prod_{n=1}^N n/(n+1)$ dan jelaskan konvensi nonnol.
+28. Tentukan apakah $\prod_{n=1}^\infty(1+1/n^3)$ konvergen nonnol.
+29. Tentukan apakah $\prod_{n=1}^\infty(1+1/n)$ konvergen nonnol.
+30. Tentukan apakah $\prod_{n=2}^\infty(1+(-1)^n/n)$ konvergen nonnol.
+31. Tentukan apakah $\prod_{n=1}^\infty(1+(-1)^n/(n+1)^{1/4})$ konvergen nonnol.
+32. Hitung $\prod_{n=3}^\infty(1-1/n^2)$.
+33. Hitung $\prod_{j=0}^\infty(1+3^{-2^j})$.
+34. Hitung $\prod_{j=0}^\infty(1+(-1/2)^{2^j})$.
+35. Untuk faktor berpasangan $b_{2n-1}=1+1/n$, $b_{2n}=1/(1+1/n)$, tentukan limit produk dan konvergensi $\sum(b_n-1)$.
+36. Demonstrasikan bahwa $b_n\to1$ tidak menjamin produk nonnol.
+37. Ubah $0.\overline{27}$ menjadi pecahan rasional.
+38. Ubah $0.12\overline{34}$ menjadi pecahan rasional.
+39. Ubah $0.\overline{007}$ menjadi pecahan.
+40. Gunakan pembagian panjang untuk menentukan blok desimal $4/11$.
+41. Buktikan $0.24999\ldots=0.25$.
+42. Berikan batas atas untuk jumlah resiprokal bilangan $k$ digit yang tidak mempunyai digit 4.
+43. Jelaskan mengapa deret resiprokal bilangan yang tidak mempunyai setidaknya satu dari sepuluh digit konvergen.
+44. Pecahkan $7/15$ menjadi pecahan Mesir dengan algoritma serakah.
+45. Pecahkan $11/18$ menjadi pecahan Mesir.
+46. Pecahkan $7/6$ menjadi pecahan Mesir berbeda.
+47. Mengapa algoritma serakah dengan residu rasional kurang dari satu berhenti setelah langkah hingga?
+48. Hitung produk geometri untuk prima $2,3$ saja pada $s=2$.
+49. Sebutkan bilangan positif kurang dari atau sama dengan $12$ yang muncul dalam ekspansi produk soal 48.
+50. Buktikan bahwa setiap $n\le N$ muncul dalam produk berhingga Euler dengan semua prima $\le N$.
+51. Buktikan batas atas $\prod_{p\le N}(1-p^{-s})^{-1}\le\zeta(s)$ untuk $s\gt 1$.
+52. Gunakan dua batas untuk membuktikan produk Euler.
+53. Mengapa pembuktian produk Euler tidak menyatakan $\zeta(1)$ berhingga?
+54. Buktikan bahwa daftar prima berhingga bertentangan dengan deret harmonik.
+55. Berikan alasan bahwa mengalikan hanya produk prima $2,3$ tidak cukup untuk memperoleh $\zeta(2)$.
+56. Jika $b_1,b_2,\ldots$ positif dan $\sum\ln b_n=-\infty$, apa limit produk parsial?
+
+#### Pembahasan latihan
+
+1. $A_n=n$. Sisi kanan identitas $3(1/3)+1(1-1/2)+2(1/2-1/3)=11/6$, sama dengan $1+1/2+1/3$.
+2. Jumlah parsial berganti $-1,0$, jadi $K=1$ cukup.
+3. Gunakan jumlah parsial terbatas dan bobot $n^{-2/3}$ menurun ke nol.
+4. Tidak. Deret nilai mutlak adalah p-series dengan $p=2/3\lt 1$.
+5. Jumlah parsial berulang $3,1,0$, sehingga $K=3$. Bobot menurun ke nol, maka konvergen. Nilai mutlak paling sedikit $1/n^{1/4}$ sehingga tidak absolut.
+6. $A_n=n$ tak terbatas. Syarat Dirichlet gagal dan deret harmonik divergen.
+7. Batas ekor $2K b_m=8/800=0.01$.
+8. Deret $\sum (-1)^n/\sqrt n$ konvergen berselang-seling, bobot $2+1/n$ menurun dan terbatas, maka Abel berlaku.
+9. Pilih $b_n=(-1)^n$. Deret berbobot menjadi $\sum n^{-2/3}$ dan divergen.
+10. $L-b_n$ menurun menuju nol. Dirichlet berlaku pada deret selisih; kontribusi konstan $L\sum a_n$ sudah konvergen.
+11. $c_0=1$, $c_1=1$, $c_2=3/4$.
+12. Semua $n+1$ produk pada diagonal sama dengan $2^{-n}$, sehingga $c_n=(n+1)2^{-n}$. Produk jumlah kedua deret adalah $2\cdot2=4$.
+13. Jumlah masing-masing $3/2$ dan $4/3$. Produk $2$.
+14. $c_n=4^{-n}\sum_{k=0}^n(4/3)^k=4\cdot3^{-n}-3\cdot4^{-n}$.
+15. Terapkan ketaksamaan segitiga pada setiap diagonal, kemudian jumlahkan batas pada kumpulan diagonal berhingga. Semua produk nilai mutlak dibatasi jumlah mutlak penuh $AB$.
+16. Perkalian dua jumlah geometri memberi $2(3/2)=3$.
+17. Faktor pertama absolut dan faktor kedua konvergen ke $\ln2$. Mertens berlaku, produk Cauchy $2\ln2$.
+18. Semua suku diagonal mempunyai tanda $(-1)^n$. Besar setiap suku minimal $(n+1)^{-1/2}$, sehingga $\lvert c_n\rvert\ge\sqrt{n+1}$. Syarat suku menuju nol gagal.
+19. Kedua deret pada soal 18 konvergen bersyarat, tetapi penjumlahan berdasarkan diagonal (produk Cauchy) sendiri sudah gagal.
+20. $c_n=5b_n$; jumlah $5T$.
+21. Jumlah parsial bergantian $2,0$, sehingga $\sigma_{2m}=1$ dan $\sigma_{2m+1}=2(m+1)/(2m+1)\to1$. Jumlah Cesàro $1$.
+22. Tidak. Jumlah parsial tidak mempunyai limit biasa.
+23. Limit rata-rata Cesàro $7$.
+24. $s_n=n$, maka $\sigma_n=(n+1)/2$ menuju tak hingga.
+25. Karena $s_n$ monoton naik dan nonnegatif, $\sum_{k=1}^{2n}s_k\ge n s_n$. Jadi $s_n\le2\sigma_{2n}$, sehingga terbatas.
+26. Produk hingga teleskopik $(N+1)$, divergen menuju tak hingga.
+27. Produk hingga $1/(N+1)$ menuju nol. Limit ada tetapi tidak konvergen nonnol.
+28. Deret $\sum n^{-3}$ konvergen dan suku positif, sehingga produk nonnol berhingga.
+29. Deret $\sum 1/n$ divergen; produk menuju tak hingga, sebagaimana soal 26.
+30. Deret $\sum_{n=2}^\infty(-1)^n/n$ konvergen dan deret kuadrat konvergen, sehingga produk konvergen nonnol.
+31. Deret bertanda konvergen berselang-seling, tetapi kuadratnya $\sum1/\sqrt{n+1}$ divergen. Log produk menuju $-\infty$, produk menuju nol.
+32. Produk dari $2$ sampai tak hingga bernilai $1/2$. Hapus faktor pertama $3/4$: hasil $(1/2)/(3/4)=2/3$.
+33. Identitas produk pangkat dua dengan $x=1/3$ memberi $1/(1-1/3)=3/2$.
+34. $x=-1/2$ memberi $1/(1+1/2)=2/3$.
+35. Setiap pasangan berproduk $1$ dan faktor tersisa menuju $1$, sehingga produk menuju $1$. Jumlah suku $b_n-1$ pada pasangan ialah $1/[n(n+1)]$. Deret pasangan teleskopik dan jumlah parsial ganjil mempunyai tambahan menuju nol, sehingga jumlah biasa konvergen ke $1$.
+36. Misalnya $b_n=1+1/n\to1$, tetapi produk hingga $N+1$ menuju tak hingga.
+37. $27/99=3/11$.
+38. $12/100+(34/99)/100=(1188+34)/9900=611/4950$.
+39. $7/999$.
+40. $4/11$: $40=3\cdot11+7$, $70=6\cdot11+4$. Sisa awal berulang dan hasil $0.\overline{36}$.
+41. Selisih dari $0.24$ adalah $\sum_{n=3}^\infty9\cdot10^{-n}=0.01$. Hasil $0.25$.
+42. Ada paling banyak $9^k$ bilangan dan setiap bilangan minimal $10^{k-1}$; jumlah resiprokalnya tidak melampaui $10(9/10)^k$.
+43. Gunakan gabungan sepuluh himpunan, masing-masing dengan batas geometri pada soal 42. Jumlah total dibatasi sepuluh kali jumlah geometri berhingga, walaupun beberapa bilangan terhitung lebih dari sekali pada batas atas.
+44. $n=\lceil15/7\rceil=3$. Sisa $7/15-1/3=2/15$. Pilih $8$, sisa $2/15-1/8=1/120$. Hasil $1/3+1/8+1/120$.
+45. Pilih $2$, sisa $11/18-1/2=1/9$. Hasil $1/2+1/9$.
+46. $7/6=1+1/6$. Kedua penyebut berbeda.
+47. Setiap pengurangan $1/n$, $n=\lceil q/p\rceil$, menghasilkan pembilang nonnegatif yang kurang dari $p$. Jika bukan nol, ia merupakan bilangan bulat positif yang menurun ketat, sehingga proses tidak dapat berlanjut selamanya.
+48. $(1-1/4)^{-1}(1-1/9)^{-1}=(4/3)(9/8)=3/2$.
+49. $1,2,3,4,6,8,9,12$. Bilangan $5,7,10,11$ membutuhkan prima selain 2 dan 3.
+50. Faktorisasi prima $n$ menggunakan hanya faktor prima yang tidak lebih besar dari $n\le N$, sehingga eksponen faktornya merupakan salah satu kombinasi dalam ekspansi.
+51. Ekspansi hanya menjumlahkan subset bilangan asli, setiap indeks sekali, dan semua suku nonnegatif. Jumlahnya paling banyak seluruh $\zeta(s)$.
+52. Produk berhingga berada di antara jumlah parsial $\sum_{n=1}^N n^{-s}$ dan $\zeta(s)$. Batas bawah menuju batas atas, sehingga produk menuju $\zeta(s)$.
+53. Hipotesis $s\gt 1$ dipakai untuk menyatakan deret penuh berhingga. Pada $s=1$ deret harmonik divergen.
+54. Jika daftar prima lengkap berhingga, produk geometri pada $s=1$ berhingga. Faktorisasi unik membuat setiap bilangan asli muncul, sehingga semua jumlah harmonik parsial dibatasi. Ini bertentangan dengan divergensi.
+55. Ekspansinya tidak memuat suku $1/5^2\gt 0$, sehingga secara ketat kurang dari $\zeta(2)$.
+56. $P_N=\exp(\sum_{n=1}^N\ln b_n)\to0$. Ini tidak konvergen nonnol meski limitnya ada.
+
+#### Evaluasi mandiri
+
+Setiap soal bernilai empat poin. Jangan hanya menyebut nama uji; perlihatkan syaratnya atau identitas yang digunakan.
+
+1. Barisan $a_n$ mengulang $2,2,-4$. Buktikan $\sum a_n/n^{3/5}$ konvergen bersyarat dengan batas ekor Dirichlet.
+2. Buktikan uji Abel untuk deret konvergen $\sum a_n$ dan bobot monoton meningkat menuju bilangan berhingga $L$.
+3. Hitung koefisien produk Cauchy dan jumlahnya untuk $a_n=b_n=4^{-n}$, $n\ge0$.
+4. Buktikan bahwa dua deret bersyarat $a_n=b_n=(-1)^n/(n+1)^{2/5}$ mempunyai produk Cauchy divergen.
+5. Tentukan jumlah Cesàro dan konvergensi biasa deret $3,-3,3,-3,\ldots$.
+6. Tentukan konvergensi nonnol $\prod_{n=1}^\infty(1+(-1)^n/(n+1)^{2/3})$ dan jelaskan alasan.
+7. Hitung $\prod_{j=0}^\infty(1+(1/4)^{2^j})$.
+8. Ubah $0.2\overline{15}$ menjadi pecahan dan tunjukkan desimal tersebut rasional.
+9. Pecahkan $13/20$ menjadi pecahan Mesir dengan algoritma serakah, lalu buktikan bahwa penyebutnya berbeda.
+10. Buktikan bahwa jika hanya ada sejumlah berhingga prima, deret harmonik harus memiliki jumlah berhingga. Mengapa ini suatu kontradiksi?
+
+#### Pembahasan evaluasi
+
+**1.** Jumlah parsial mengulang $2,4,0$, sehingga $K=4$. Bobot $b_n=n^{-3/5}$ menurun menuju nol.
+
+```math
+\left\lvert\sum_{n=m}^N a_nn^{-3/5}\right\rvert\le8m^{-3/5}\longrightarrow0.
+```
+
+Kriteria Cauchy memberi konvergensi biasa. Karena $\lvert a_n\rvert\ge2$, nilai mutlak didominasi dari bawah oleh $2n^{-3/5}$ yang berderet divergen. Jadi bersyarat.
+
+**2.** Karena $\sum a_n$ konvergen, jumlah parsialnya terbatas. Tulis $a_nb_n=La_n-a_n(L-b_n)$. Bobot $L-b_n$ menurun menuju nol, sehingga deret kedua konvergen melalui Dirichlet. Deret pertama konvergen karena hanya perkalian konstan.
+
+**3.** Pada diagonal $n$, terdapat $n+1$ produk, seluruhnya $4^{-n}$. Maka $c_n=(n+1)4^{-n}$. Kedua deret geometri absolut dengan jumlah $4/3$. Produk Cauchy berjumlah $16/9$.
+
+**4.** Setiap suku diagonal bertanda $(-1)^n$, sehingga
+
+```math
+\lvert c_n\rvert=\sum_{k=0}^n[(k+1)(n-k+1)]^{-2/5}
+\ge(n+1)^{1/5}.
+```
+
+Suku tidak menuju nol. Kedua faktor masing-masing konvergen melalui uji berselang-seling, tetapi tidak mutlak.
+
+**5.** Jumlah parsial adalah $3,0,3,0,\ldots$. Rata-rata Cesàro pada indeks genap $3/2$ dan pada indeks ganjil menuju $3/2$. Jadi jumlah Cesàro $3/2$. Tidak ada limit jumlah parsial biasa.
+
+**6.** Misalkan $a_n=(-1)^n/(n+1)^{2/3}$. Semua $a_n\gt -1$. Deret $\sum a_n$ konvergen berselang-seling, dan $\sum a_n^2=\sum(n+1)^{-4/3}$ konvergen. Perbandingan $a_n-\ln(1+a_n)$ dengan $a_n^2$ memberi konvergensi jumlah logaritma. Produk positif mempunyai limit berhingga yang tidak nol.
+
+**7.** Gunakan identitas produk hingga:
+
+```math
+\prod_{j=0}^N(1+x^{2^j})=\frac{1-x^{2^{N+1}}}{1-x}.
+```
+
+Untuk $x=1/4$, pembilang menuju satu. Hasil $4/3$.
+
+**8.** $0.2\overline{15}=2/10+(15/99)/10=2/10+1/66=71/330$. Karena ini hasil bagi dua bilangan bulat dengan penyebut positif, bilangan itu rasional.
+
+**9.** Pilih $n=\lceil20/13\rceil=2$. Sisa $13/20-1/2=3/20$. Pilih $7$, sisa $3/20-1/7=1/140$. Maka
+
+```math
+\frac{13}{20}=\frac12+\frac17+\frac1{140}.
+```
+
+Penyebut $2,7,140$ meningkat, sehingga berbeda. Algoritma memastikan sifat ini karena setelah pengurangan pertama residu selalu lebih kecil dari pecahan satuan terakhir.
+
+**10.** Andaikan prima hanya $p_1,\ldots,p_m$. Setiap deret $\sum_{k=0}^\infty p_i^{-k}$ konvergen absolut, sehingga produk berhingga $\prod_{i=1}^m(1-p_i^{-1})^{-1}$ berhingga. Faktorisasi prima unik memastikan ekspansi produk memuat setiap bilangan asli tepat sekali dalam bentuk resiprokal. Dengan semua suku nonnegatif, seluruh jumlah harmonik parsial tidak melebihi nilai produk. Ini berarti deret harmonik konvergen, bertentangan dengan bukti divergensi harmonik. Maka prima tak berhingga.
+
+##### Kriteria penguasaan
+
+Target minimal $32/40$. Periksa soal 1–4 bila masih memperlakukan konvergensi bersyarat seperti konvergensi mutlak. Ulangi soal 5–7 bila jumlah Cesàro dan produk nonnol belum jelas. Soal 10 menuntut pembuktian melalui produk berhingga, bukan manipulasi formal produk tak hingga.
+
+#### Referensi dan audit cakupan
+
+R4 Michael Spivak, *Calculus*, edisi keempat (2008), Bab 23 hlm. 471–498, terutama hlm. 486–488 (jumlah produk dan konvergensi absolut), 492–495 (digit, produk Cauchy, Cesàro, deret dengan digit hilang), 495–498 (Dirichlet, produk tak hingga, pecahan Mesir). Identitas penjumlahan Abel terhubung dengan pembahasan Bab 19 sumber tersebut. R7 Richard Courant, Herbert Robbins dan Ian Stewart, *What Is Mathematics?*, edisi kedua (1996), suplemen Bab VIII §3 hlm. 472–482, khususnya hlm. 480–481 untuk fungsi zeta dan produk Euler serta argumen prima tak berhingga.
+
+Semua latihan dan penjelasan disusun baru. Pembuktian Mertens, kontrol ekor produk, dan pembedaan definisi nonnol menegaskan batas operasi simbol. Produk sinus Euler, perluasan kompleks, deret pangkat dan diferensiasi suku demi suku ditangani pada bab selanjutnya.
+
+### CII 10.1 D — Evaluasi deret numerik
+
+Ketika menghadapi deret, pertanyaan pertama bukan selalu “berapa jumlahnya?” Pertanyaan pertama adalah apakah jumlah parsial mempunyai limit real. Setelah mengetahui konvergensi, kita dapat memilih teknik pembuktian dan menilai sisa atau operasi yang sah.
+
+#### 1. Petunjuk
+
+Empat kelompok utama masing-masing enam soal. Tulis nama uji beserta hipotesis yang membuatnya berlaku. Bila uji memberi hasil tidak konklusif, pilih uji lain. Nilai empat poin per soal: identifikasi sifat suku, hipotesis, bukti/perhitungan, serta kesimpulan.
+
+#### 2. Soal utama
+
+##### A — Definisi dan perbandingan
+
+**A1.** Tentukan konvergensi dan jumlah $\sum_{n=0}^\infty 5(-2/3)^n$.
+
+**A2.** Tentukan konvergensi $\sum_{n=1}^\infty\frac{2n+1}{3n+4}$.
+
+**A3.** Hitung $\sum_{n=1}^\infty\frac1{(n+2)(n+3)}$ melalui telescoping.
+
+**A4.** Buktikan harmonic series divergen dengan pengelompokan dyadic.
+
+**A5.** Tentukan konvergensi $\sum_{n=1}^\infty \frac1{n^2+2n+5}$ melalui direct comparison.
+
+**A6.** Tentukan konvergensi $\sum_{n=1}^\infty\frac{n^2+1}{n^3+5n}$ melalui limit comparison.
+
+##### B — Integral, ratio, root, alternating
+
+**B1.** Buktikan convergence $\sum_{n=2}^\infty 1/[n(\ln n)^2]$ melalui integral test dan estimate tail setelah $N\ge2$.
+
+**B2.** Gunakan ratio test untuk $\sum_{n=1}^\infty \frac{4^n}{n!}$.
+
+**B3.** Gunakan root test untuk $\sum_{n=1}^\infty\left(\frac{2n+1}{5n}\right)^n$.
+
+**B4.** Berikan dua deret positif dengan ratio limit satu, satu converge dan satu diverge.
+
+**B5.** Tentukan apakah $\sum_{n=1}^\infty(-1)^{n-1}/\sqrt n$ converge absolut, kondisional, atau diverge.
+
+**B6.** Banyak suku berapa yang cukup agar partial sum alternating harmonic $\sum_{n=1}^\infty(-1)^{n-1}/n$ mempunyai galat absolut kurang dari $1/100$ menurut alternating error bound?
+
+##### C — Operasi deret dan Dirichlet
+
+**C1.** Mengapa $\sum (a_n+b_n)=\sum a_n+\sum b_n$ hanya aman sebagai kesamaan real jika kedua deret sisi kanan converge? Berikan contoh cancellation ketika tidak.
+
+**C2.** Buktikan jika $\sum |a_n|$ converge, maka semua rearrangement converge ke jumlah $\sum a_n$.
+
+**C3.** Jelaskan strategi Riemann rearrangement untuk membuat conditional alternating harmonic converge ke bilangan real tertentu $L$.
+
+**C4.** Buktikan convergence $\sum_{n=1}^\infty\frac{\sin(n\pi/2)}n$ via Dirichlet, tanpa menganggap semua suku berganti tanda secara ketat.
+
+**C5.** Hitung Cauchy product dari $\sum_{n=0}^\infty (1/2)^n$ dan $\sum_{n=0}^\infty (1/2)^n$, termasuk koefisien $c_n$.
+
+**C6.** Hitung Cesàro means dari partial sums $1,0,1,0,\ldots$. Apakah convergence Cesàro ini membuktikan deret biasa converge?
+
+##### D — Infinite products, zeta dan audit
+
+**D1.** Tentukan convergence product $\prod_{n=2}^\infty(1-1/n^2)$ dan hitung limit dengan telescoping.
+
+**D2.** Tentukan apakah $\prod_{n=1}^\infty(1+1/n)$ mempunyai limit real terbatas.
+
+**D3.** Buktikan jika $u_n\ge0$ dan $\sum u_n$ converge, maka $\prod(1+u_n)$ converge ke nilai real positif.
+
+**D4.** Nyatakan identitas Euler product untuk $\zeta(s)$ saat $s\gt 1$ dan jelaskan peran finite prime products serta unique factorization.
+
+**D5.** Tunjukkan $\sum_{n=1}^\infty\frac1{n(n+1)}$ converge dan jumlahnya satu; gunakan hasil ini untuk memeriksa klaim salah bahwa semua deret dengan $na_n\to0$ converge.
+
+**D6.** Deret $\sum_{n=1}^\infty a_n$ mempunyai $a_n=0$ kecuali saat $n=k^2$, ketika $a_{k^2}=2^{-k^2}$. Hitung limsup $|a_n|^{1/n}$ dan simpulkan convergence. Mengapa ratio test biasa tidak langsung berlaku?
+
+#### 3. Tantangan opsional
+
+**T1.** Buktikan integral test dengan remainder estimate bagi $f$ positif kontinu dan decreasing eventual; tulis dua ketaksamaan yang membatasi $\sum_{n=N+1}^\infty f(n)$.
+
+**T2.** Buktikan Dirichlet test diskret menggunakan summation by parts untuk $A_n=\sum_{k=1}^na_k$ bounded dan $b_n$ monoton turun menuju nol.
+
+**T3.** Buktikan bahwa produk dua deret absolutely convergent memiliki Cauchy product absolutely convergent dan jumlah merupakan hasil kali jumlah.
+
+**T4.** Gunakan unique factorization dan geometric series untuk membuktikan Euler product bagi $s\gt 1$ secara ketat; kemudian tunjukkan bahwa anggapan hanya berhingga banyak prima bertentangan dengan divergence harmonic.
+
+#### 4. Pembahasan A
+
+**A1.** Geometric dengan $a=5,r=-2/3$, $|r|\lt 1$. Jumlah $a/(1-r)=5/(5/3)=3$.
+
+**A2.** Suku menuju $2/3\ne0$. Karena term-to-zero necessary untuk convergence, deret divergen.
+
+**A3.** Dekomposisi $\frac1{n+2}-\frac1{n+3}$. Partial sum hingga $N$ ialah $1/3-1/(N+3)$, menuju $1/3$.
+
+**A4.** Grup indeks $2^k,\ldots,2^{k+1}-1$ berisi $2^k$ suku, masing-masing minimal $1/2^{k+1}$, sehingga kontribusi grup paling sedikit $1/2$. Jumlah grup bertambah takhingga, maka partial sums harmonic divergen ke positif infinity.
+
+**A5.** Untuk $n\ge1$, $0\lt 1/(n^2+2n+5)\le1/n^2$. Deret pembanding converge, sehingga yang asli converge.
+
+**A6.** Bandingkan $1/n$. Rasionya
+
+```math
+\frac{n(n^2+1)}{n^3+5n}=\frac{n^2+1}{n^2+5}\longrightarrow1.
+```
+
+Kedua suku positif eventual, sehingga divergence harmonic menular melalui limit comparison.
+
+#### 5. Pembahasan B
+
+**B1.** Fungsi $f(x)=1/[x(\ln x)^2]$ positif kontinu dan menurun untuk $x\gt 1$. Integral
+
+```math
+\int_2^\infty f(x)dx
+=\left[-\frac1{\ln x}\right]_2^\infty=\frac1{\ln2}.
+```
+
+Maka deret converge. Estimate tail $0\lt R_N\le\int_N^\infty f(x)dx=1/\ln N$; lower bound $1/\ln(N+1)$ juga tersedia.
+
+**B2.** Rasio $a_{n+1}/a_n=4/(n+1)\to0\lt 1$. Deret converge absolut.
+
+**B3.** Akar ke-$n$ dari suku adalah $(2n+1)/(5n)\to2/5\lt 1$. Maka converge absolut.
+
+**B4.** $\sum1/n^2$ converge, tetapi ratio consecutive $(n/(n+1))^2\to1$. $\sum1/n$ diverge, ratio $n/(n+1)\to1$. Uji rasio tidak memberikan kesimpulan jika limit satu.
+
+**B5.** Besaran $1/\sqrt n$ menurun menuju nol, sehingga alternating test memberi convergence. Deret mutlak $\sum n^{-1/2}$ adalah p-series dengan $p=1/2\le1$, diverge. Maka conditional convergence.
+
+**B6.** Alternating remainder bound $|R_N|\le1/(N+1)$. Untuk menjamin **kurang** dari $1/100$, perlu $N+1\gt 100$, jadi $N=100$ cukup. Bound dengan $N=99$ hanya menjamin paling tinggi $1/100$; galat aktual mungkin lebih kecil, tetapi bound tersebut saja belum memberi strict inequality.
+
+#### 6. Pembahasan C
+
+**C1.** Untuk setiap $N$, linearity jumlah berhingga selalu benar. Kesetaraan jumlah takhingga memerlukan kedua limit real agar limit law berlaku. Ambil $a_n=1$, $b_n=-1$. Deret masing-masing diverge, tetapi $\sum(a_n+b_n)=\sum0=0$. Tidak boleh menulis $\infty-\infty=0$.
+
+**C2.** Karena $\sum|a_n|$ converge, untuk $\epsilon\gt 0$ pilih $N$ dengan ekor absolut setelah $N$ kurang dari $\epsilon$. Dalam rearrangement melalui permutation, setelah cukup banyak suku seluruh indeks $1,\ldots,N$ telah tercakup. Setiap tambahan subset berasal dari ekor, sehingga selisih rearranged partial sum terhadap jumlah semua suku kurang dari $\epsilon$: bagian yang belum tercakup seluruhnya dari ekor absolut. Maka rearrangement converge ke jumlah asal.
+
+**C3.** Pada conditional alternating harmonic, jumlah kelompok positif diverge ke $+\infty$ dan kelompok negatif ke $-\infty$, sementara setiap suku menuju nol. Ambil suku positif belum terpakai hingga partial sum melewati $L$, kemudian suku negatif belum terpakai hingga di bawah $L$. Ulangi. Tiap overshoot/undershoot dibatasi oleh besar suku terakhir yang dipakai, menuju nol. Karena proses menghabiskan semua suku dari kedua kelompok berurutan, menghasilkan permutation yang sah dan partial sums converge ke $L$. Bukan setiap rearrangement converge; prosedur ini khusus.
+
+**C4.** Partial sums $A_n$ dari $\sin(n\pi/2)$ bounded, karena pola $1,0,-1,0$ berulang. $b_n=1/n$ monoton turun menuju nol. Dirichlet test memberi convergence tanpa perlu sign alternation ketat.
+
+**C5.** Koefisien $c_n=\sum_{k=0}^n2^{-k}2^{-(n-k)}=(n+1)2^{-n}$. Kedua deret asli masing-masing jumlah dua dan absolutely convergent, jadi $\sum c_n=4$. Ini juga dapat diverifikasi dengan turunan geometric series nanti pada power series.
+
+**C6.** Rata-rata dari partial sums pertama $N$ sama dengan $\lceil N/2\rceil/N$, menuju $1/2$. Ini Cesàro summability; partial sums asal tidak converge karena dua subsequences menuju nol dan satu. Deret ordinary divergen.
+
+#### 7. Pembahasan D
+
+**D1.** Untuk $n\ge2$,
+
+```math
+1-\frac1{n^2}=\frac{n-1}{n}\frac{n+1}{n}.
+```
+
+Produk $n=2$ sampai $N$ menjadi $(1/N)((N+1)/2)=(N+1)/(2N)$, menuju $1/2$. Product converge nonnol.
+
+**D2.** $1+1/n=(n+1)/n$. Partial product $n=1$ sampai $N$ telescopes menjadi $N+1$, menuju infinity, sehingga tidak mempunyai limit real terbatas.
+
+**D3.** Semua partial product positif dan paling sedikit satu. Karena $0\le\ln(1+u_n)\le u_n$ (misalnya integral $1/(1+x)\le1$ untuk $x\ge0$), deret log converge ke $L$ real. Maka partial product $P_N=\exp\left(\sum_{n=1}^N\ln(1+u_n)\right)\to e^L\gt 0$. Tidak sekadar limit nol.
+
+**D4.** Untuk $s\gt 1$,
+
+```math
+\zeta(s)=\sum_{n=1}^\infty n^{-s}
+=\prod_{p\ \mathrm{prima}}(1-p^{-s})^{-1}.
+```
+
+Finite product pada himpunan prima berhingga berkembang sebagai jumlah bilangan yang faktor primanya hanya berasal dari himpunan tersebut. Unique factorization memastikan setiap bilangan dihitung sekali. Karena deret semua bilangan converge positif, perluasan himpunan prima memberi limit yang sama dengan $\zeta(s)$.
+
+**D5.** Telescoping memberi $\sum_{n=1}^N (1/n-1/(n+1))=1-1/(N+1)\to1$. Deret itu contoh converge dengan $na_n\to0$, tetapi tidak membuktikan sufficient. Counterexample: $a_n=1/[n\ln n]$ untuk $n\ge2$. Maka $na_n=1/\ln n\to0$, tetapi integral test memakai $\int_2^\infty dx/(x\ln x)$ diverge, sehingga deret diverge.
+
+**D6.** Pada indeks kuadrat sempurna, $|a_{k^2}|^{1/k^2}=1/2$; pada indeks lain nol. Limsup akar $1/2\lt 1$, maka converge absolut. Rasio $a_{n+1}/a_n$ tidak terdefinisi pada takhingga banyak indeks karena denominator nol; root test lebih cocok.
+
+#### 8. Pembahasan tantangan
+
+**T1.** Untuk $f$ positif kontinu dan menurun setelah $N$, pada $[n,n+1]$ berlaku $f(n+1)\le f(x)\le f(n)$. Jumlahkan ketaksamaan pada interval berurutan, lalu ambil limit atas:
+
+```math
+\int_{N+1}^\infty f(x)dx
+\le\sum_{n=N+1}^\infty f(n)
+\le\int_N^\infty f(x)dx.
+```
+
+Karena suku nonnegatif, partial sums dan partial integrals monoton; salah satu bounded jika dan hanya jika yang lain bounded. Ini integral test beserta remainder estimate bila converge. Tidak langsung berlaku untuk fungsi arbitrary oscillatory atau signed tanpa syarat tambahan.
+
+**T2.** Jika $|A_n|\le M$, pakai Abel finite summation untuk tail:
+
+```math
+\sum_{k=m}^n a_kb_k
+=A_nb_n-A_{m-1}b_m+\sum_{k=m}^{n-1}A_k(b_k-b_{k+1}).
+```
+
+Karena $b_k\ge0$ turun menuju nol, nilai absolut tail paling tinggi $Mb_n+Mb_m+M(b_m-b_n)=2Mb_m$. Saat $m\to\infty$ bound menuju nol, seragam terhadap $n\ge m$. Jadi deret Cauchy dan converge.
+
+**T3.** Misalkan $A=\sum a_n$, $B=\sum b_n$ absolutely convergent. Koefisien $c_n=\sum_{k=0}^na_kb_{n-k}$. Partial jumlah nilai absolut dibatasi
+
+```math
+\sum_{n=0}^N|c_n|
+\le\sum_{k+j\le N}|a_k||b_j|
+\le\left(\sum_{k=0}^\infty|a_k|\right)
+\left(\sum_{j=0}^\infty|b_j|\right).
+```
+
+Maka Cauchy product absolutely convergent. Untuk nilai jumlah, rectangular partial sums $\sum_{k=0}^m\sum_{j=0}^m a_kb_j$ menuju $AB$. Selisih dengan triangular partial sum $k+j\le N$ dapat dibatasi oleh bagian ekor absolut: jika $k+j\gt N$, setidaknya salah satu indeks $\gt N/2$. Total kontribusi itu dibatasi oleh jumlah ekor dari satu faktor dikalikan absolute sum faktor lain, menuju nol. Jadi jumlah triangular juga menuju $AB$.
+
+**T4.** Untuk himpunan prima berhingga $P_m$ yang meningkat mencakup semua prima, finite product
+
+```math
+\prod_{p\in P_m}\left(\sum_{j=0}^\infty p^{-js}\right)
+```
+
+bernilai $\sum_{n:\,\mathrm{prime}(n)\subset P_m}n^{-s}$ karena unique factorization, dengan suku positif dan geometric factors finite. Nilainya tidak melebihi $\zeta(s)$, dan untuk setiap $N$, ketika $P_m$ sudah mencakup semua faktor prima dari $1,\ldots,N$, product paling sedikit $\sum_{n=1}^Nn^{-s}$. Biarkan $N\to\infty$, squeeze memberi identitas.
+
+Untuk kontradiksi prima berhingga, misalkan seluruh prima $p_1,\ldots,p_m$. Pada $s=1$, finite product geometric $\prod(1-1/p_i)^{-1}$ terbatas. Karena setiap bilangan $n$ ditulis oleh faktor-faktor tersebut secara unik, jumlah $\sum_{n=1}^N1/n$ tidak melebihi finite product itu untuk setiap $N$. Ini bertentangan dengan harmonic divergence. Tidak menggunakan Euler product sebagai identitas finite-valued di $s=1$; hanya finite bound di bawah asumsi yang salah.
+
+#### 9. Gerbang penguasaan dan kredit
+
+Target 77/96 poin dan minimal 17/24 pada tiap kelompok. Jika belum bisa memilih uji setelah ratio/root threshold satu, ulangi comparison atau integral test. Jika masih menggunakan cancellation infinity, kembali ke partial sums dan definisi convergence.
+
+Kredit: R6 Zegarelli Ch11–12 hlm.243–282, R4 Spivak Ch23 hlm.471–498 dan R7 Courant–Robbins Supplement VIII §3 hlm.472–482. Semua soal dan solusi orisinal. Uji series hanya diterapkan dengan hipotesis, termasuk absolute/conditional dan finite product. Power series, Taylor representation dan heuristik PNT penuh tetap pada bab masing-masing.
+
 ## Referensi
 
 Kredit per bagian terdapat dalam naskah. Lihat [register referensi lengkap](REFERENCES.md).

@@ -1,6 +1,6 @@
 # Peta cakupan Calculus II
 
-**CII-v1 — 245 unit pedagogis dalam 24 bab; 86/245 unit telah memiliki bukti naskah.**
+**CII-v1 — 245 unit pedagogis dalam 24 bab; 101/245 unit telah memiliki bukti naskah.**
 
 Penyebut dibekukan dari lingkup yang dipetakan melalui pembacaan halaman sumber aktual, bukan dari jumlah halaman, jumlah soal, atau target persentase. Satu unit adalah kelompok konsep, metode, pembuktian, keluarga latihan dan kasus batas yang berbeda. Setiap unit terbit membutuhkan pembacaan lengkap halaman yang relevan, uraian orisinal, contoh/noncontoh, latihan dan solusi, lalu pemeriksaan bukti. Peta ini tidak menyatakan bahwa seluruh teks yang dipetakan telah selesai ditulis atau diaudit semantik. Beberapa bab R4 yang dicross-check melalui bagian aktual (20,22–24) memerlukan pembacaan penuh latihan saat unit ditutup.
 
@@ -40,7 +40,7 @@ Ini merupakan satu domain akhir matematika dari lima domain yang diminta. Lingku
 | CII07 — Aplikasi integral: luas, volume dan permukaan revolusi | 10 | 10 | 0 |
 | CII08 — Kurva parametrik, panjang, kelengkungan dan orbit | 12 | 12 | 0 |
 | CII09 — Barisan takhingga dan kelengkapan | 9 | 9 | 0 |
-| CII10 — Deret numerik dan uji konvergensi | 15 | 0 | 15 |
+| CII10 — Deret numerik dan uji konvergensi | 15 | 15 | 0 |
 | CII11 — Taylor polinomial, aproksimasi dan galat | 10 | 0 | 10 |
 | CII12 — Konvergensi seragam dan pertukaran limit | 9 | 0 | 9 |
 | CII13 — Power series real dan fungsi analitik | 11 | 0 | 11 |
@@ -55,7 +55,7 @@ Ini merupakan satu domain akhir matematika dari lima domain yang diminta. Lingku
 | CII22 — Sistem diferensial linear homogen dan matrix exponential | 11 | 0 | 11 |
 | CII23 — Sistem berubah koefisien, periodik dan Hamiltonian | 12 | 0 | 12 |
 | CII24 — Sintesis Calculus II dan gerbang akhir | 8 | 0 | 8 |
-| **Total** | **245** | **86** | **159** |
+| **Total** | **245** | **101** | **144** |
 
 ## Rincian unit
 
@@ -196,21 +196,21 @@ Tingkat **pendalaman** berarti konsep/metode/pembuktian baru atau aplikasi subst
 
 | ID | Sasaran | Tingkat | Sumber cetak | Status |
 |---|---|---|---|---|
-| CII10.01 | Partial sums vs terms, index shift finite prefix, linearity only convergent, nth-term necessary not sufficient | pendalaman | R6 Ch11–12 hlm.243–264; R4 Ch23 hlm.471–498; R7 VIII Supplement §3 hlm.472–481 | Terbuka |
-| CII10.02 | Geometric series finite proof, r=±1, |r|<1 and a=0, telescoping general | pendalaman | R6 Ch11 hlm.243–260; R4 Ch23 hlm.471–498 | Terbuka |
-| CII10.03 | Positive series monotone partial sums and harmonic/p-series proof, dyadic condensation | pendalaman | R6 Ch11–12 hlm.243–282; R4 Ch23 hlm.471–498; R7 VIII Supplement §3 hlm.472–482 | Terbuka |
-| CII10.04 | Direct comparison eventual nonnegative, proof and direction, finite-prefix | pendalaman | R6 Ch12 hlm.261–282; R4 Ch23 hlm.471–498 | Terbuka |
-| CII10.05 | Limit comparison positive finite, 0/∞ one-way extensions, polynomial dominant order | pendalaman | R6 Ch12 hlm.261–282; R4 Ch23 hlm.471–498 | Terbuka |
-| CII10.06 | Integral test with eventually positive continuous decreasing, rectangle and remainder bounds | pendalaman | R6 Ch12 hlm.261–282; R4 Ch23 hlm.471–498 | Terbuka |
-| CII10.07 | Ratio test absolute, nonzero eventual and limsup variants, threshold inconclusive | pendalaman | R6 Ch12 hlm.261–282; R4 Ch23 hlm.471–498 | Terbuka |
-| CII10.08 | Root test and limsup, comparison to ratio and sparse terms, threshold 1 | pendalaman | R6 Ch12 hlm.261–282; R4 Ch23 hlm.471–498 | Terbuka |
-| CII10.09 | Alternating series even/odd proof, eventual monotonic/tending zero, remainder bounds | pendalaman | R6 Ch12 hlm.261–282; R4 Ch23 hlm.471–498 | Terbuka |
-| CII10.10 | Absolute convergence via Cauchy, conditional, regrouping and rearrangement theorem | pendalaman | R4 Ch23 hlm.471–488; R6 Ch12 hlm.261–282 | Terbuka |
-| CII10.11 | Dirichlet and Abel summation by parts, bounded partial sum hypotheses | pendalaman | R4 Ch23 hlm.471–498; Ch19 hlm.388–398 | Terbuka |
-| CII10.12 | Cauchy product/double product convergence absolute; conditional boundary | pendalaman | R4 Ch23 hlm.486–498 | Terbuka |
-| CII10.13 | Cesàro summation, infinite products via logs and decimal/repeating/Egyptian fractions families | pendalaman | R4 Ch23 hlm.471–498; R7 VIII Supplement §3 hlm.472–482 | Terbuka |
-| CII10.14 | ζ(s), Euler prime product for s>1 via finite factorization, harmonic contradiction to finite primes | pendalaman | R7 VIII Supplement §3 hlm.472–482 | Terbuka |
-| CII10.15 | Asesmen uji deret, remainder, conditional/rearrangement dan produk | asesmen | R6 Ch11–12 hlm.243–282; R4 Ch23 hlm.471–498; R7 VIII Supplement §3 hlm.472–482 | Terbuka |
+| CII10.01 | Partial sums vs terms, index shift finite prefix, linearity only convergent, nth-term necessary not sufficient | pendalaman | R6 Ch11–12 hlm.243–264; R4 Ch23 hlm.471–498; R7 VIII Supplement §3 hlm.472–481 | Terbit: [CII10 A](ch10-01a-series-comparison.md) |
+| CII10.02 | Geometric series finite proof, r=±1, |r|<1 and a=0, telescoping general | pendalaman | R6 Ch11 hlm.243–260; R4 Ch23 hlm.471–498 | Terbit: [CII10 A](ch10-01a-series-comparison.md) |
+| CII10.03 | Positive series monotone partial sums and harmonic/p-series proof, dyadic condensation | pendalaman | R6 Ch11–12 hlm.243–282; R4 Ch23 hlm.471–498; R7 VIII Supplement §3 hlm.472–482 | Terbit: [CII10 A](ch10-01a-series-comparison.md) |
+| CII10.04 | Direct comparison eventual nonnegative, proof and direction, finite-prefix | pendalaman | R6 Ch12 hlm.261–282; R4 Ch23 hlm.471–498 | Terbit: [CII10 A](ch10-01a-series-comparison.md) |
+| CII10.05 | Limit comparison positive finite, 0/∞ one-way extensions, polynomial dominant order | pendalaman | R6 Ch12 hlm.261–282; R4 Ch23 hlm.471–498 | Terbit: [CII10 A](ch10-01a-series-comparison.md) |
+| CII10.06 | Integral test with eventually positive continuous decreasing, rectangle and remainder bounds | pendalaman | R6 Ch12 hlm.261–282; R4 Ch23 hlm.471–498 | Terbit: [CII10 B](ch10-01b-convergence-alternating.md) |
+| CII10.07 | Ratio test absolute, nonzero eventual and limsup variants, threshold inconclusive | pendalaman | R6 Ch12 hlm.261–282; R4 Ch23 hlm.471–498 | Terbit: [CII10 B](ch10-01b-convergence-alternating.md) |
+| CII10.08 | Root test and limsup, comparison to ratio and sparse terms, threshold 1 | pendalaman | R6 Ch12 hlm.261–282; R4 Ch23 hlm.471–498 | Terbit: [CII10 B](ch10-01b-convergence-alternating.md) |
+| CII10.09 | Alternating series even/odd proof, eventual monotonic/tending zero, remainder bounds | pendalaman | R6 Ch12 hlm.261–282; R4 Ch23 hlm.471–498 | Terbit: [CII10 B](ch10-01b-convergence-alternating.md) |
+| CII10.10 | Absolute convergence via Cauchy, conditional, regrouping and rearrangement theorem | pendalaman | R4 Ch23 hlm.471–488; R6 Ch12 hlm.261–282 | Terbit: [CII10 B](ch10-01b-convergence-alternating.md) |
+| CII10.11 | Dirichlet and Abel summation by parts, bounded partial sum hypotheses | pendalaman | R4 Ch23 hlm.471–498; Ch19 hlm.388–398 | Terbit: [CII10 C](ch10-01c-products-abel-zeta.md) |
+| CII10.12 | Cauchy product/double product convergence absolute; conditional boundary | pendalaman | R4 Ch23 hlm.486–498 | Terbit: [CII10 C](ch10-01c-products-abel-zeta.md) |
+| CII10.13 | Cesàro summation, infinite products via logs and decimal/repeating/Egyptian fractions families | pendalaman | R4 Ch23 hlm.471–498; R7 VIII Supplement §3 hlm.472–482 | Terbit: [CII10 C](ch10-01c-products-abel-zeta.md) |
+| CII10.14 | ζ(s), Euler prime product for s>1 via finite factorization, harmonic contradiction to finite primes | pendalaman | R7 VIII Supplement §3 hlm.472–482 | Terbit: [CII10 C](ch10-01c-products-abel-zeta.md) |
+| CII10.15 | Asesmen uji deret, remainder, conditional/rearrangement dan produk | asesmen | R6 Ch11–12 hlm.243–282; R4 Ch23 hlm.471–498; R7 VIII Supplement §3 hlm.472–482 | Terbit: [CII10 D](ch10-01d-mastery.md) |
 
 ### CII11 — Taylor polinomial, aproksimasi dan galat
 

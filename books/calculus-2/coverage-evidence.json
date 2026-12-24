@@ -1024,5 +1024,182 @@
     ],
     "audit": "Actual R4 Ch22 pp452–470, R6 Ch11 pp243–260 and R7 VIII Supplement §2 pp469–472. 20+4 original cumulative solved: epsilon-N, sequences/subsequences, BW/Cauchy, limsup, asymptotic and fixed point/Newton. Exact results and theorem hypotheses.",
     "assessment": "20+4 original practice/evaluation questions with separate full solutions; exact checks."
+  },
+  "CII10.01": {
+    "source_pages": "R6 Ch11–12 hlm.243–264; R4 Ch23 hlm.471–498; R7 VIII Supplement §3 hlm.472–481",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch10-01a-series-comparison.md",
+        "heading": "CII10.01 — Deret bukan barisan suku"
+      },
+      {
+        "path": "books/calculus-2/ch10-01a-series-comparison.md",
+        "heading": "CII10.01 (lanjutan) — Uji suku ke-n, indeks dan operasi yang sah"
+      }
+    ],
+    "audit": "Actual R6 pp243–282, R4 Ch23 pp471–498 actual targeted P23/25/26 p496, R7 Supplement §3 pp472–474,480–481 team actual visual audit. Cauchy block/nth term/partial sums and finite prefix linearity/counterexamples, geometric a=0/r=0 all cases and telescoping, harmonic dyadic, condensation iff with monotone condition, p/log series, n a_n necessary and spikes, direct comparison eventual positivity and directional 0/∞ limits, dominant-degree/radical cancellation. Frozen map heading labels reconciled; prime product later.",
+    "assessment": "50+10 original practice/evaluation questions with separate full solutions; exact checks."
+  },
+  "CII10.02": {
+    "source_pages": "R6 Ch11 hlm.243–260; R4 Ch23 hlm.471–498",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch10-01a-series-comparison.md",
+        "heading": "CII10.02 — Deret geometrik dan teleskopik"
+      }
+    ],
+    "audit": "Actual R6 pp243–282, R4 Ch23 pp471–498 actual targeted P23/25/26 p496, R7 Supplement §3 pp472–474,480–481 team actual visual audit. Cauchy block/nth term/partial sums and finite prefix linearity/counterexamples, geometric a=0/r=0 all cases and telescoping, harmonic dyadic, condensation iff with monotone condition, p/log series, n a_n necessary and spikes, direct comparison eventual positivity and directional 0/∞ limits, dominant-degree/radical cancellation. Frozen map heading labels reconciled; prime product later.",
+    "assessment": "50+10 original practice/evaluation questions with separate full solutions; exact checks."
+  },
+  "CII10.03": {
+    "source_pages": "R6 Ch11–12 hlm.243–282; R4 Ch23 hlm.471–498; R7 VIII Supplement §3 hlm.472–482",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch10-01a-series-comparison.md",
+        "heading": "CII10.03 — Deret nonnegatif, harmonik dan kondensasi"
+      }
+    ],
+    "audit": "Actual R6 pp243–282, R4 Ch23 pp471–498 actual targeted P23/25/26 p496, R7 Supplement §3 pp472–474,480–481 team actual visual audit. Cauchy block/nth term/partial sums and finite prefix linearity/counterexamples, geometric a=0/r=0 all cases and telescoping, harmonic dyadic, condensation iff with monotone condition, p/log series, n a_n necessary and spikes, direct comparison eventual positivity and directional 0/∞ limits, dominant-degree/radical cancellation. Frozen map heading labels reconciled; prime product later.",
+    "assessment": "50+10 original practice/evaluation questions with separate full solutions; exact checks."
+  },
+  "CII10.04": {
+    "source_pages": "R6 Ch12 hlm.261–282; R4 Ch23 hlm.471–498",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch10-01a-series-comparison.md",
+        "heading": "CII10.04–05 — Perbandingan langsung dan perbandingan limit"
+      }
+    ],
+    "audit": "Actual R6 pp243–282, R4 Ch23 pp471–498 actual targeted P23/25/26 p496, R7 Supplement §3 pp472–474,480–481 team actual visual audit. Cauchy block/nth term/partial sums and finite prefix linearity/counterexamples, geometric a=0/r=0 all cases and telescoping, harmonic dyadic, condensation iff with monotone condition, p/log series, n a_n necessary and spikes, direct comparison eventual positivity and directional 0/∞ limits, dominant-degree/radical cancellation. Frozen map heading labels reconciled; prime product later.",
+    "assessment": "50+10 original practice/evaluation questions with separate full solutions; exact checks."
+  },
+  "CII10.05": {
+    "source_pages": "R6 Ch12 hlm.261–282; R4 Ch23 hlm.471–498",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch10-01a-series-comparison.md",
+        "heading": "CII10.04–05 — Perbandingan langsung dan perbandingan limit"
+      }
+    ],
+    "audit": "Actual R6 pp243–282, R4 Ch23 pp471–498 actual targeted P23/25/26 p496, R7 Supplement §3 pp472–474,480–481 team actual visual audit. Cauchy block/nth term/partial sums and finite prefix linearity/counterexamples, geometric a=0/r=0 all cases and telescoping, harmonic dyadic, condensation iff with monotone condition, p/log series, n a_n necessary and spikes, direct comparison eventual positivity and directional 0/∞ limits, dominant-degree/radical cancellation. Frozen map heading labels reconciled; prime product later.",
+    "assessment": "50+10 original practice/evaluation questions with separate full solutions; exact checks."
+  },
+  "CII10.06": {
+    "source_pages": "R6 Ch12 hlm.261–282; R4 Ch23 hlm.471–498",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch10-01b-convergence-alternating.md",
+        "heading": "Uji integral dan batas sisa (CII10.06)"
+      }
+    ],
+    "audit": "Actual R6 Ch12 pp261–282 full actual, R4 Ch23 pp471–488 + problems489–496, R7 Supplement §3 pp472–482 actual visual. Integral positive decreasing eventual with remainder, ratio abs/nonzero/limsup/liminf, threshold examples and zeros, root limsup and ratio relation, alternating proof and error with eventual monotone, absolute Cauchy and conditional, regrouping vs rearrangement arbitrary target constructive proof. Source correction ratio/root absolute, integral conditions, alternating sign and sum rules.",
+    "assessment": "50+10 original practice/evaluation questions with separate full solutions; exact checks."
+  },
+  "CII10.07": {
+    "source_pages": "R6 Ch12 hlm.261–282; R4 Ch23 hlm.471–498",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch10-01b-convergence-alternating.md",
+        "heading": "Uji rasio dan faktorial (CII10.07)"
+      }
+    ],
+    "audit": "Actual R6 Ch12 pp261–282 full actual, R4 Ch23 pp471–488 + problems489–496, R7 Supplement §3 pp472–482 actual visual. Integral positive decreasing eventual with remainder, ratio abs/nonzero/limsup/liminf, threshold examples and zeros, root limsup and ratio relation, alternating proof and error with eventual monotone, absolute Cauchy and conditional, regrouping vs rearrangement arbitrary target constructive proof. Source correction ratio/root absolute, integral conditions, alternating sign and sum rules.",
+    "assessment": "50+10 original practice/evaluation questions with separate full solutions; exact checks."
+  },
+  "CII10.08": {
+    "source_pages": "R6 Ch12 hlm.261–282; R4 Ch23 hlm.471–498",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch10-01b-convergence-alternating.md",
+        "heading": "Uji akar dan laju eksponensial per indeks (CII10.08)"
+      }
+    ],
+    "audit": "Actual R6 Ch12 pp261–282 full actual, R4 Ch23 pp471–488 + problems489–496, R7 Supplement §3 pp472–482 actual visual. Integral positive decreasing eventual with remainder, ratio abs/nonzero/limsup/liminf, threshold examples and zeros, root limsup and ratio relation, alternating proof and error with eventual monotone, absolute Cauchy and conditional, regrouping vs rearrangement arbitrary target constructive proof. Source correction ratio/root absolute, integral conditions, alternating sign and sum rules.",
+    "assessment": "50+10 original practice/evaluation questions with separate full solutions; exact checks."
+  },
+  "CII10.09": {
+    "source_pages": "R6 Ch12 hlm.261–282; R4 Ch23 hlm.471–498",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch10-01b-convergence-alternating.md",
+        "heading": "Deret berselang-seling dan batas galat Leibniz (CII10.09)"
+      }
+    ],
+    "audit": "Actual R6 Ch12 pp261–282 full actual, R4 Ch23 pp471–488 + problems489–496, R7 Supplement §3 pp472–482 actual visual. Integral positive decreasing eventual with remainder, ratio abs/nonzero/limsup/liminf, threshold examples and zeros, root limsup and ratio relation, alternating proof and error with eventual monotone, absolute Cauchy and conditional, regrouping vs rearrangement arbitrary target constructive proof. Source correction ratio/root absolute, integral conditions, alternating sign and sum rules.",
+    "assessment": "50+10 original practice/evaluation questions with separate full solutions; exact checks."
+  },
+  "CII10.10": {
+    "source_pages": "R4 Ch23 hlm.471–488; R6 Ch12 hlm.261–282",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch10-01b-convergence-alternating.md",
+        "heading": "Konvergensi mutlak, bersyarat, dan pengurutan kembali (CII10.10)"
+      }
+    ],
+    "audit": "Actual R6 Ch12 pp261–282 full actual, R4 Ch23 pp471–488 + problems489–496, R7 Supplement §3 pp472–482 actual visual. Integral positive decreasing eventual with remainder, ratio abs/nonzero/limsup/liminf, threshold examples and zeros, root limsup and ratio relation, alternating proof and error with eventual monotone, absolute Cauchy and conditional, regrouping vs rearrangement arbitrary target constructive proof. Source correction ratio/root absolute, integral conditions, alternating sign and sum rules.",
+    "assessment": "50+10 original practice/evaluation questions with separate full solutions; exact checks."
+  },
+  "CII10.11": {
+    "source_pages": "R4 Ch23 hlm.471–498; Ch19 hlm.388–398",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch10-01c-products-abel-zeta.md",
+        "heading": "11. Penjumlahan parsial, uji Dirichlet dan uji Abel"
+      }
+    ],
+    "audit": "Actual R4 Ch23 pp471–498 with pp486–498 reread, R7 Supplement §3 pp472–482 actual OCR and pp480–481 Euler product. Discrete Dirichlet and Abel with tail, absolute Cauchy product double sums arbitrary order and Mertens, conditional failure, Cesaro and positive converse, infinite products via log and signed counterexamples, decimal uniqueness 0/9/repeating rational, digit-deleted harmonic/Egyptian fractions greedy, ζ Euler finite prime product and harmonic contradiction. All original.",
+    "assessment": "56+10 original practice/evaluation questions with separate full solutions; exact checks."
+  },
+  "CII10.12": {
+    "source_pages": "R4 Ch23 hlm.486–498",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch10-01c-products-abel-zeta.md",
+        "heading": "12. Produk Cauchy dan jumlah ganda"
+      }
+    ],
+    "audit": "Actual R4 Ch23 pp471–498 with pp486–498 reread, R7 Supplement §3 pp472–482 actual OCR and pp480–481 Euler product. Discrete Dirichlet and Abel with tail, absolute Cauchy product double sums arbitrary order and Mertens, conditional failure, Cesaro and positive converse, infinite products via log and signed counterexamples, decimal uniqueness 0/9/repeating rational, digit-deleted harmonic/Egyptian fractions greedy, ζ Euler finite prime product and harmonic contradiction. All original.",
+    "assessment": "56+10 original practice/evaluation questions with separate full solutions; exact checks."
+  },
+  "CII10.13": {
+    "source_pages": "R4 Ch23 hlm.471–498; R7 VIII Supplement §3 hlm.472–482",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch10-01c-products-abel-zeta.md",
+        "heading": "13. Penjumlahan Cesàro, produk tak hingga dan representasi bilangan"
+      }
+    ],
+    "audit": "Actual R4 Ch23 pp471–498 with pp486–498 reread, R7 Supplement §3 pp472–482 actual OCR and pp480–481 Euler product. Discrete Dirichlet and Abel with tail, absolute Cauchy product double sums arbitrary order and Mertens, conditional failure, Cesaro and positive converse, infinite products via log and signed counterexamples, decimal uniqueness 0/9/repeating rational, digit-deleted harmonic/Egyptian fractions greedy, ζ Euler finite prime product and harmonic contradiction. All original.",
+    "assessment": "56+10 original practice/evaluation questions with separate full solutions; exact checks."
+  },
+  "CII10.14": {
+    "source_pages": "R7 VIII Supplement §3 hlm.472–482",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch10-01c-products-abel-zeta.md",
+        "heading": "14. Fungsi zeta dan produk Euler atas bilangan prima"
+      }
+    ],
+    "audit": "Actual R4 Ch23 pp471–498 with pp486–498 reread, R7 Supplement §3 pp472–482 actual OCR and pp480–481 Euler product. Discrete Dirichlet and Abel with tail, absolute Cauchy product double sums arbitrary order and Mertens, conditional failure, Cesaro and positive converse, infinite products via log and signed counterexamples, decimal uniqueness 0/9/repeating rational, digit-deleted harmonic/Egyptian fractions greedy, ζ Euler finite prime product and harmonic contradiction. All original.",
+    "assessment": "56+10 original practice/evaluation questions with separate full solutions; exact checks."
+  },
+  "CII10.15": {
+    "source_pages": "R6 Ch11–12 hlm.243–282; R4 Ch23 hlm.471–498; R7 VIII Supplement §3 hlm.472–482",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch10-01d-mastery.md",
+        "heading": "2. Soal utama"
+      },
+      {
+        "path": "books/calculus-2/ch10-01d-mastery.md",
+        "heading": "3. Tantangan opsional"
+      },
+      {
+        "path": "books/calculus-2/ch10-01d-mastery.md",
+        "heading": "9. Gerbang penguasaan dan kredit"
+      }
+    ],
+    "audit": "Actual R6 Ch11–12 pp243–282, R4 Ch23 pp471–498, R7 Supplement §3 pp472–482. 24+4 cumulative solved with proofs: term, geometric, telescoping, positive and comparison, integral remainder, ratio/root/alternating, conditional rearrangement and Cauchy product/Cesaro/product ζ. Exact arithmetic and boundary checks.",
+    "assessment": "24+4 original practice/evaluation questions with separate full solutions; exact checks."
   }
 }

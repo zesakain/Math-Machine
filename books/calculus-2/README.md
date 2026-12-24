@@ -2,7 +2,7 @@
 
 **Prasyarat:** [Basic Math](../basic-math/README.md), [Precalculus](../precalculus/README.md), [Calculus I](../calculus-1/README.md) dan [Linear Algebra](../linear-algebra/README.md). Semua telah mencapai bukti naskah lengkap dan strict gate. Calculus II menuntaskan matematika lanjutan sesuai sumber pengguna, termasuk jembatan wajib Korman, tanpa memasukkan komputasi perangkat lunak.
 
-**CII-v1: 245 unit pedagogis dalam 24 bab, 86/245 unit telah memiliki bukti.** [Peta detail sumber, koreksi dan ledger](COVERAGE.md).
+**CII-v1: 245 unit pedagogis dalam 24 bab, 101/245 unit telah memiliki bukti.** [Peta detail sumber, koreksi dan ledger](COVERAGE.md).
 
 ## Naskah terbit
 
@@ -33,7 +33,11 @@
 - [CII 9.1 A — Barisan, subsequence, BW dan Cauchy](ch09-01a-sequence-completeness.md)
 - [CII 9.1 B — Limsup/liminf, iterasi, asymptotic dan sampling](ch09-01b-iteration-asymptotic-sampling.md)
 - [CII 9.1 C — Evaluasi integratif barisan](ch09-01c-mastery.md)
-- **Berikutnya:** CII 10.1 — Deret numerik dan uji konvergensi.
+- [CII 10.1 A — Definisi deret, geometric, kondensasi dan perbandingan](ch10-01a-series-comparison.md)
+- [CII 10.1 B — Uji integral, ratio, root, alternatif dan rearrangement](ch10-01b-convergence-alternating.md)
+- [CII 10.1 C — Produk, Abel/Dirichlet, Cesàro dan zeta](ch10-01c-products-abel-zeta.md)
+- [CII 10.1 D — Evaluasi integratif deret numerik](ch10-01d-mastery.md)
+- **Berikutnya:** CII 11.1 — Taylor polinomial, aproksimasi dan galat.
 
 ## Urutan bab
 
