@@ -19330,6 +19330,1109 @@ Kerjakan tanpa melihat pembahasan. Nomor 1–6 produk/distribusi; 7–10 pembagi
 
 Berikutnya Bab 3.3 C, R2 §9.6: jumlah dan selisih akar, distribusi, bentuk sejenis, produk binomial dan kuadrat, serta bentuk umum a+b√d dan invers/produk/rasionalisasi R1. Lalu 3.4 (§9.7) persamaan akar dengan seluruh latihan R1 yang tersisa dan E9. Jangan menutup R1 3 §2 sampai seluruh cakupannya benar-benar terbukti.
 
+### Bab 3.3 C — Penjumlahan, hasil kali binomial radikal, dan invers
+
+**Prasyarat:** Bab 3.3 A–B (akar utama, penyederhanaan, hasil kali dan domain); Bab 3.1 B–C (distribusi dan identitas khusus).
+
+**Sumber akademik:** R2 Ellis–Burzynski (2009/PDF 2010), §9.6 hlm. 691–699, jawaban terkait hlm. 721–723; R1 Serge Lang, *Basic Mathematics*, Bab 3 §2 hlm. 64–70 (khusus produk, invers, rasionalisasi pembilang dan penyebut). Semua urutan derivasi, contoh dan soal berikut disusun baru. H34 menjelaskan radikal dan rasionalisasi; H26 menjelaskan konjugat; H24 menjelaskan koefisien dan distribusi.
+
+#### 1. Suku sejenis: jangan menjumlahkan di bawah tanda akar
+
+Bayangkan dua pita dengan panjang masing-masing $\sqrt{13}$ meter. Panjang bersama adalah $2\sqrt{13}$, bukan $\sqrt{26}$. Bila dikalikan dengan dirinya, hasil pertama kuadratnya 52, sedangkan hasil kedua 26. Mereka berbeda. Ini bukan kebiasaan notasi: informasi tentang operasi memang berbeda.
+
+Sebuah *suku* adalah bagian yang dihubungkan dengan penjumlahan; koefisien ialah faktor yang mengalikan bentuk yang sedang dibicarakan. Dalam $7\sqrt{13}$, 7 koefisien, 13 radikan. Koefisien bisa berupa bentuk aljabar, misalnya $u^2$. Dengan distributivitas,
+
+$$
+a\sqrt d+b\sqrt d=(a+b)\sqrt d,\qquad
+a\sqrt d-b\sqrt d=(a-b)\sqrt d
+$$
+
+untuk $d\ge0$. Hukum ini bukan hukum khusus akar. Ganti $\sqrt d$ dengan huruf $t$; yang terjadi hanyalah $at+bt=(a+b)t$. Kembali ganti huruf $t$ dengan akarnya.
+
+**Contoh 1.** $9\sqrt{11}-13\sqrt{11}+2\sqrt{11}$. Ubah selisih menjadi penjumlahan bertanda: $(9-13+2)\sqrt{11}=-2\sqrt{11}$.
+
+**Contoh 2.** $7\sqrt{15}+5\sqrt7-2\sqrt{15}$. Hanya suku pertama dan terakhir mempunyai faktor radikal identik. Hasil $5\sqrt{15}+5\sqrt7=5(\sqrt{15}+\sqrt7)$. Memfaktorkan 5 tidak sama dengan menggabungkan dua radikan.
+
+**Noncontoh:** $\sqrt{9}+\sqrt{16}=3+4=7$, tetapi $\sqrt{9+16}=5$. Satu counterexample menyangkal identitas yang diklaim berlaku untuk semua input.
+
+Dalam bentuk variabel, $u\sqrt{5v}+3w\sqrt{5v}=(u+3w)\sqrt{5v}$, domain $v\ge0$, $u,w$ real bebas. Dua radikan berbeda sebagai bentuk simbolik mungkin bertepatan pada suatu nilai; misalnya $\sqrt{x}$ dan $\sqrt{2x}$ keduanya nol saat $x=0$. Jangan menyamakan tidak sejenis secara umum dengan tidak pernah sama pada setiap titik.
+
+#### 2. Sederhanakan setiap radikal dahulu
+
+Tulis faktor kuadrat sempurna di dalam radikan. Dengan radikan nonnegatif dan faktor nonnegatif, keluarkan akarnya. Baru kumpulkan.
+
+Contoh:
+
+$$
+\begin{aligned}
+3\sqrt{63}-2\sqrt{28}+\sqrt{175}
+&=3(3\sqrt7)-2(2\sqrt7)+5\sqrt7\\
+&=(9-4+5)\sqrt7=10\sqrt7.
+\end{aligned}
+$$
+
+Jika $\sqrt{63}$ langsung ditandai tidak sejenis dengan $\sqrt{28}$, peluang pengumpulan tertutup. Kedua radikan ternyata memuat faktor bebas kuadrat 7 yang sama.
+
+Untuk $t\ge0$, $\sqrt{18t^3}=3t\sqrt{2t}$. Jadi
+
+$$
+5\sqrt{18t^3}+2t\sqrt{8t}
+=15t\sqrt{2t}+4t\sqrt{2t}=19t\sqrt{2t}.
+$$
+
+Di sini $t^3\ge0$ memaksa $t\ge0$. Bila suatu peubah berdiri hanya pada pangkat genap, jangan menambahkan pembatas yang tidak perlu: $\sqrt{20s^2}=2|s|\sqrt5$ untuk semua real $s$. Sehingga $\sqrt{45s^2}-\sqrt{20s^2}=|s|\sqrt5$. Bila $s<0$, mengganti $|s|$ dengan $s$ akan memberi tanda salah.
+
+Contoh polinomial koefisien, $v\ge0$:
+
+$$
+4u^2\sqrt{75v}-3u\sqrt{12v}+u\sqrt{3v}
+=(20u^2-5u)\sqrt{3v}=5u(4u-1)\sqrt{3v}.
+$$
+
+Bentuk penjumlahan maupun bentuk faktor benar; pilih sesuai tujuan. Bila mencari kapan ekspresi nol, bentuk faktor lebih berguna. Untuk mengevaluasi pada $u=2$, bentuk koefisien tunggal lebih mudah. Nilai mutlak tetap diperlukan untuk akar pangkat genap yang tidak dibatasi tanda.
+
+Cara kerja yang dapat digunakan tanpa menebak:
+
+1. Tentukan domain asal, termasuk akar dan penyebut.
+2. Pisahkan tanda tiap suku; sederhanakan faktor kuadrat dalam satu suku.
+3. Kelompokkan faktor radikal identik.
+4. Jumlah koefisien; bila koefisien nol, sukunya hilang, **domain asal tetap berlaku**.
+5. Lakukan cek pada beberapa input sah; cek numerik mendeteksi kesalahan, bukti berasal dari identitas distribusi.
+
+#### 3. Distribusi monomial dan binomial
+
+Pada Bab 3.1 kita telah membuktikan $a(b+c)=ab+ac$. Akar real adalah bilangan, sehingga distribusi berlaku juga padanya. Satu faktor mesti mengalikan **semua** suku dalam kelompok.
+
+$$
+\sqrt{11}(2\sqrt{22}-5)
+=2\sqrt{242}-5\sqrt{11}
+=22\sqrt2-5\sqrt{11}.
+$$
+
+Untuk dua binomial, tulis empat kontribusi, termasuk tanda:
+
+$$
+(\sqrt3+2\sqrt5)(\sqrt7-\sqrt{12})
+=\sqrt{21}-6+2\sqrt{35}-4\sqrt{15}.
+$$
+
+Perhatikan langkah: $\sqrt3\sqrt{12}=\sqrt{36}=6$, dan $2\sqrt5\sqrt{12}=2\sqrt{60}=4\sqrt{15}$. Tidak semua empat hasil dapat digabungkan.
+
+Contoh lain dengan dua basis sama:
+
+$$
+\begin{aligned}
+(3\sqrt2-4\sqrt7)(5\sqrt2+2\sqrt7)
+&=30+6\sqrt{14}-20\sqrt{14}-56\\
+&=-26-14\sqrt{14}.
+\end{aligned}
+$$
+
+Diagram matriks berikut memeriksa empat kontribusi:
+
+| | $5\sqrt2$ | $2\sqrt7$ |
+|---|---:|---:|
+| $3\sqrt2$ | 30 | $6\sqrt{14}$ |
+| $-4\sqrt7$ | $-20\sqrt{14}$ | -56 |
+
+Dengan menjumlah semua sel, kita memperoleh hasil sama. Setiap sel punya alasan: faktor baris dikali faktor kolom. Jangan mengambil hanya sel diagonal karena suku silang tidak otomatis nol.
+
+#### 4. Kuadrat binomial dan pasangan konjugat
+
+Identitas $(A+B)^2=A^2+2AB+B^2$ berlaku untuk real $A,B$. Untuk selisih, $(A-B)^2=A^2-2AB+B^2$. Contoh:
+
+$$
+(4-\sqrt{19})^2=16-8\sqrt{19}+19=35-8\sqrt{19}.
+$$
+
+Untuk $x\ge0$, $(3x+\sqrt{7x})^2=9x^2+6x\sqrt{7x}+7x$. Suku tengah menyimpan interaksi kedua bagian; tidak boleh dihapus.
+
+Berbeda dengan kuadrat, pasangan konjugat mempunyai tanda tengah berlawanan:
+
+$$
+(3\sqrt{10}+2\sqrt7)(3\sqrt{10}-2\sqrt7)
+=90-28=62.
+$$
+
+Bila $x,y\ge0$, $(\sqrt{3x}+\sqrt{2y})(\sqrt{3x}-\sqrt{2y})=3x-2y$. Nilainya dapat positif, negatif atau nol. Konjugat bukan jaminan hasil positif; ia hanya menghilangkan suku silang dari identitas selisih kuadrat.
+
+#### 5. Membagi dua binomial radikal
+
+Untuk membagi, ingat bab sebelumnya: mengalikan pecahan dengan $C/C$ sah hanya bila $C\ne0$. Dalam contoh angka berikut, $3-\sqrt2\ne0$, karena kuadrat keduanya 9 dan 2 berbeda.
+
+$$
+\frac{2+\sqrt7}{3-\sqrt2}
+=\frac{(2+\sqrt7)(3+\sqrt2)}{9-2}
+=\frac{6+2\sqrt2+3\sqrt7+\sqrt{14}}7.
+$$
+
+Meskipun penyebut hilang radikalnya, pembilang justru mungkin punya lebih banyak jenis radikal. Ini bukan kesalahan. Rasionalisasi penyebut berarti memperoleh penyebut tanpa akar pada bentuk, bukan mengubah nilai ekspresi menjadi bilangan rasional.
+
+Kasus radikan sama:
+
+$$
+\frac{4-\sqrt{11}}{5+\sqrt{11}}
+=\frac{(4-\sqrt{11})(5-\sqrt{11})}{14}
+=\frac{31-9\sqrt{11}}{14}.
+$$
+
+Kasus pembilang monomial: $\sqrt6/(\sqrt{10}-\sqrt3)=(\sqrt{60}+\sqrt{18})/7=(2\sqrt{15}+3\sqrt2)/7$.
+
+Kasus penyebut sum dengan konjugat nol:
+
+$$
+\frac{1}{4+\sqrt{x}}=
+\begin{cases}
+\dfrac{4-\sqrt{x}}{16-x},&x\ge0,\ x\ne16,\\[4pt]
+\dfrac18,&x=16.
+\end{cases}
+$$
+
+Pecahan asli sah untuk semua $x\ge0$. Pecahan hasil rasionalisasi tidak sah saat $x=16$. Sebab pada titik itu faktor pengali $4-\sqrt{x}=0$. Satu formula tidak harus mencakup seluruh domain asal bila kita menyediakan cabang yang hilang. Untuk penyebut selisih, misalnya $4-\sqrt x$, titik $x=16$ sejak awal dilarang. Jangan memberi nilai pada titik yang awalnya tidak terdefinisi.
+
+#### 6. Bentuk a + b akar d dan invers (pendalaman R1)
+
+Ambil bilangan rasional $a,b,c,e$, integer positif $d$. Dengan $(\sqrt d)^2=d$,
+
+$$
+(a+b\sqrt d)(c+e\sqrt d)=ac+dbe+(ae+bc)\sqrt d.
+$$
+
+Jadi bentuk ini tertutup terhadap penjumlahan, pengurangan, dan perkalian. *Tertutup* berarti setelah melakukan operasi yang disebut, hasil tetap dapat ditulis dalam keluarga bentuk yang sama, bukan berarti semua bilangan real berada dalam keluarga tersebut.
+
+Misal $(4+2\sqrt7)(3-\sqrt7)=-2+2\sqrt7$. Dari distribusi, konstanta $12-14=-2$, koefisien $-4+6=2$.
+
+Jika $d$ bukan kuadrat integer, $\sqrt d$ irasional. Alasannya: jika $\sqrt d=p/q$ dengan integer positif relatif prima, $p^2=dq^2$. Eksponen setiap prima pada kiri genap, sedangkan pada kanan ada eksponen ganjil dari $d$ (syarat bukan kuadrat), kontradiksi. Faktorisasi prima unik dari Bab 0.2 mendasari bukti ini.
+
+Konsekuensi keunikan: jika $a+b\sqrt d=c+e\sqrt d$, maka $a-c=(e-b)\sqrt d$. Jika $e-b\ne0$, akar menjadi rasional, mustahil. Jadi $b=e$, kemudian $a=c$. Tidak berlaku bila $d$ kuadrat: $1+2\sqrt9=7+0\sqrt9$.
+
+Invers suatu bentuk nonnol adalah bilangan yang bila dikalikan menghasilkan 1. Tulis
+
+$$
+\frac1{a+b\sqrt d}=\frac{a-b\sqrt d}{a^2-db^2}.
+$$
+
+Mengapa penyebut kanan tidak nol saat $d$ nonsquare dan bentuk kiri nonnol? Jika $b=0$, $a\ne0$ sehingga $a^2>0$. Jika $b\ne0$ dan $a^2-db^2=0$, maka $\sqrt d=|a/b|$ rasional, bertentangan dengan bukti sebelumnya. Jadi formula memang selalu berlaku untuk elemen nonnol keluarga itu. Bila $d$ kuadrat, bentuk tersebut rasional; invers dihitung langsung jika nilai tidak nol. Jangan menggunakan formula konjugat dengan penyebut nol.
+
+Contoh:
+
+$$
+\frac1{6-2\sqrt5}=\frac{6+2\sqrt5}{36-20}=\frac{3+\sqrt5}8,
+$$
+
+dan $(6-2\sqrt5)(3+\sqrt5)/8=1$.
+
+Contoh dengan koefisien rasional: $\frac12+\frac13\sqrt5$ mempunyai hasil kali konjugat $\frac14-\frac59=-\frac{11}{36}$. Inversnya $-\frac{18}{11}+\frac{12}{11}\sqrt5$. Hasil kali konjugat dapat negatif; ia bukan kuadrat bilangan real. Untuk bentuk $1-\sqrt7$, invers $-(1+\sqrt7)/6$, suatu nilai negatif seperti yang diharapkan.
+
+Klaim $a+b\sqrt d$ dengan $b\ne0$ irasional berlaku saat $a,b$ rasional dan $d$ bukan kuadrat. Klaim tersebut tidak otomatis diperluas pada setiap jumlah radikal berbeda tanpa pembuktian.
+
+#### 7. Rasionalkan pembilang juga, tetapi awasi cabangnya
+
+R1 meminta latihan kedua arah. Untuk pembilang akar dikurangi konstanta, gunakan konjugat pembilang dan kalikan pembilang serta penyebut:
+
+$$
+\frac{\sqrt{5u+9}-3}{4}
+=\frac{5u}{4(\sqrt{5u+9}+3)},\qquad u\ge-9/5.
+$$
+
+Konjugat selalu positif. Untuk pembilang sum, konjugat bisa nol:
+
+$$
+\frac{\sqrt{4u+9}+3}{2}
+=\frac{4u}{2(\sqrt{4u+9}-3)}\quad(u\ge-9/4,\ u\ne0).
+$$
+
+Pada $u=0$, ekspresi asli 3; rumus kanan menjadi $0/0$. Laporkan cabang 3. Inilah alasan syarat perlu dicatat ketika rasionalisasi pembilang.
+
+Jika $h\ne0$, radikan $x+kh$ dan $x$ berbeda untuk $k\ne0$; domain keduanya tetap nonnegatif. Contoh empat varian:
+
+$$
+\begin{aligned}
+\frac{\sqrt{x+3h}-\sqrt x}{h}&=\frac3{\sqrt{x+3h}+\sqrt x},\\
+\frac{\sqrt{x-2h}-\sqrt x}{h}&=\frac{-2}{\sqrt{x-2h}+\sqrt x},\\
+\frac{\sqrt{x+4h}+\sqrt x}{h}&=\frac4{\sqrt{x+4h}-\sqrt x},\\
+\frac{\sqrt{x-5h}+\sqrt x}{h}&=\frac{-5}{\sqrt{x-5h}-\sqrt x}.
+\end{aligned}
+$$
+
+Untuk tiap baris, radikan $x$ dan radikan yang digeser wajib nonnegatif; $h\ne0$ menjamin konjugat tak nol. Pada baris pertama, $(x+3h)-x=3h$ membatalkan $h$ yang diketahui nonnol. Ini bukan penghapusan sembarang. Empat bentuk ini akan berguna ketika mempelajari perubahan suatu fungsi, tetapi di sini hanya identitas aljabar.
+
+##### Latihan dua arah dengan pasangan akar
+
+Untuk tiap ekspresi, kedua bentuk berikut setara pada domain tertera dan cabang yang ditulis. Ini contoh baru dari keluarga R1 hlm. 70.
+
+| Asal | Penyebut dirasionalkan | Pembilang dirasionalkan | Domain |
+|---|---|---|---|
+| $\frac{\sqrt{2u}+\sqrt v}{\sqrt{2u}-\sqrt v}$ | $\frac{(\sqrt{2u}+\sqrt v)^2}{2u-v}$ | $\frac{2u-v}{(\sqrt{2u}-\sqrt v)^2}$ | $u,v\ge0,\ 2u\ne v$ |
+| $\frac{\sqrt{u+3v}-\sqrt v}{\sqrt{u+3v}+\sqrt v}$ | $\frac{(\sqrt{u+3v}-\sqrt v)^2}{u+2v}$ | $\frac{u+2v}{(\sqrt{u+3v}+\sqrt v)^2}$ | $v\ge0,\ u+3v\ge0$; jumlah penyebut positif; rumus kiri tengah perlu $u+2v\ne0$; jika nol hasil asli 0 |
+| $\frac{\sqrt{u+4}+\sqrt{u-4}}{\sqrt{u+4}-\sqrt{u-4}}$ | $\frac{(\sqrt{u+4}+\sqrt{u-4})^2}{8}$ | $\frac8{(\sqrt{u+4}-\sqrt{u-4})^2}$ | $u\ge4$ |
+| $\frac{\sqrt{u-6}+\sqrt u}{\sqrt{u-6}-\sqrt u}$ | $-\frac{(\sqrt{u-6}+\sqrt u)^2}{6}$ | $-\frac6{(\sqrt{u-6}-\sqrt u)^2}$ | $u\ge6$ |
+| $\frac{\sqrt{u+2v}-2}{5+\sqrt{u+2v}}$ | $\frac{(\sqrt{u+2v}-2)(5-\sqrt{u+2v})}{25-u-2v}$ | $\frac{u+2v-4}{(\sqrt{u+2v}+2)(5+\sqrt{u+2v})}$ | $u+2v\ge0$; rumus tengah kecuali 25, nilai asli $3/10$ saat 25 |
+| $\frac{\sqrt{2u+v}+2u}{\sqrt{2u+v}}$ | $\frac{2u+v+2u\sqrt{2u+v}}{2u+v}$ | $\frac{2u+v-4u^2}{\sqrt{2u+v}(\sqrt{2u+v}-2u)}$ | $2u+v>0$; rumus kanan kecuali $u>0,\ 2u+v=4u^2$, nilai asli 2 di sana |
+
+Ekspansi kuadrat pada kolom tengah boleh dilakukan dengan §4; bentuk faktor dipertahankan agar identitas mudah dilihat. Rasionalisasi pembilang tidak selalu lebih pendek, tetapi dapat menunjukkan sebuah selisih kuadrat yang sebelumnya tersembunyi.
+
+#### 8. Review sumber dan jembatan
+
+R2 §9.6 meninjau lima keterampilan yang diperlukan kembali. Contoh orisinal:
+
+1. $(3x^2/5y)^3=27x^6/(125y^3)$, $y\ne0$.
+2. $(2x^3y)^2(-3xy^2)^3=-108x^9y^8$.
+3. $(4u+1)^{-2}=1/(4u+1)^2$, $u\ne-1/4$.
+4. $\sqrt{98u^7v^4}=7u^3v^2\sqrt{2u}$ bila $u\ge0$, tetapi domain asal juga membolehkan $u<0,v=0$; pada cabang itu nilai 0. Jika tidak ingin membatasi lebih dari asal, tulis cabang. Kasus $v=0$ membuat radikan nol, tidak berarti akar dari faktor negatif terpisah sah.
+5. Penyebut $4+\sqrt x$ perlu perlakuan cabang $x=16$, seperti §5.
+
+R1 menekankan positif, kuadrat, dan jarak. Untuk $a\ne0$, $a^2>0$ (tanda positif atau hasil kali dua negatif). Untuk $a=0$, $a^2=0$; klaim selalu positif untuk semua real salah. Dari definisi nilai mutlak berdasarkan tanda, $|-t|=|t|$, sehingga $|a-b|=|b-a|$: jarak tidak bergantung arah. Dalam persamaan $|ax+b|=c$, $c<0$ mustahil; $c=0,a\ne0$ memberi satu solusi, $c>0,a\ne0$ memberi dua solusi $x=(c-b)/a$ dan $x=(-c-b)/a$. Jika $a=0$, semua real adalah solusi bila $|b|=c$ dan kosong bila tidak.
+
+**Epistemologi:** penyederhanaan hanya mengubah bentuk berdasarkan identitas yang terbukti dan domain. Contoh numerik bukan bukti umum. Rasionalisasi adalah representasi alternatif, bukan perubahan bilangan. Saat sebuah langkah mempunyai prasyarat, pemeriksaan domain harus dibawa bersama ekspresi.
+
+#### 9. Latihan bertingkat (137 soal)
+
+Kerjakan tanpa kunci terlebih dahulu. Nyatakan domain jika ada peubah; bentuk ekuivalen yang berbeda tetap benar apabila domain identik.
+
+##### Tingkat 1 — Penyederhanaan sebelum penjumlahan
+
+1. Sederhanakan $2\sqrt{8}-3\sqrt{8}+1\sqrt{2}$.
+2. Sederhanakan $3\sqrt{27}-4\sqrt{27}+2\sqrt{3}$.
+3. Sederhanakan $4\sqrt{80}-5\sqrt{80}+3\sqrt{5}$.
+4. Sederhanakan $5\sqrt{24}-6\sqrt{150}+4\sqrt{6}$.
+5. Sederhanakan $6\sqrt{63}-7\sqrt{28}+1\sqrt{7}$.
+6. Sederhanakan $7\sqrt{160}-3\sqrt{90}+2\sqrt{10}$.
+7. Sederhanakan $8\sqrt{44}-4\sqrt{176}+3\sqrt{11}$.
+8. Sederhanakan $2\sqrt{117}-5\sqrt{325}+4\sqrt{13}$.
+9. Sederhanakan $3\sqrt{224}-6\sqrt{56}+1\sqrt{14}$.
+10. Sederhanakan $4\sqrt{8}-7\sqrt{18}+2\sqrt{2}$.
+11. Sederhanakan $5\sqrt{27}-3\sqrt{48}+3\sqrt{3}$.
+12. Sederhanakan $6\sqrt{80}-4\sqrt{125}+4\sqrt{5}$.
+13. Sederhanakan $7\sqrt{24}-5\sqrt{24}+1\sqrt{6}$.
+14. Sederhanakan $8\sqrt{63}-6\sqrt{63}+2\sqrt{7}$.
+15. Sederhanakan $2\sqrt{160}-7\sqrt{160}+3\sqrt{10}$.
+16. Sederhanakan $3\sqrt{44}-3\sqrt{275}+4\sqrt{11}$.
+17. Sederhanakan $4\sqrt{117}-4\sqrt{52}+1\sqrt{13}$.
+18. Sederhanakan $5\sqrt{224}-5\sqrt{126}+2\sqrt{14}$.
+19. Sederhanakan $2\sqrt{8}+2\sqrt{13}-1\sqrt{2}$.
+20. Sederhanakan $3\sqrt{27}+3\sqrt{17}-2\sqrt{3}$.
+21. Sederhanakan $4\sqrt{80}+4\sqrt{19}-3\sqrt{5}$.
+22. Sederhanakan $5\sqrt{24}+5\sqrt{21}-1\sqrt{6}$.
+23. Sederhanakan $6\sqrt{63}+2\sqrt{22}-2\sqrt{7}$.
+24. Sederhanakan $7\sqrt{160}+3\sqrt{23}-3\sqrt{10}$.
+25. Sederhanakan $8\sqrt{44}+4\sqrt{26}-1\sqrt{11}$.
+26. Sederhanakan $9\sqrt{18}+5\sqrt{13}-2\sqrt{2}$.
+27. Sederhanakan $10\sqrt{48}+2\sqrt{17}-3\sqrt{3}$.
+28. Sederhanakan $11\sqrt{20}+3\sqrt{19}-1\sqrt{5}$.
+29. Sederhanakan $12\sqrt{54}+4\sqrt{21}-2\sqrt{6}$.
+30. Sederhanakan $13\sqrt{112}+5\sqrt{22}-3\sqrt{7}$.
+31. Sederhanakan $14\sqrt{40}+2\sqrt{23}-1\sqrt{10}$.
+32. Sederhanakan $15\sqrt{99}+3\sqrt{26}-2\sqrt{11}$.
+##### Tingkat 2 — Peubah, domain dan nilai mutlak
+
+33. Untuk $x\ge0$, sederhanakan $2\sqrt{8x^3}-2x\sqrt{2x}$.
+34. Untuk $x\ge0$, sederhanakan $3\sqrt{27x^3}-3x\sqrt{3x}$.
+35. Untuk $x\ge0$, sederhanakan $4\sqrt{80x^3}-4x\sqrt{5x}$.
+36. Untuk $x\ge0$, sederhanakan $5\sqrt{150x^3}-5x\sqrt{6x}$.
+37. Untuk $x\ge0$, sederhanakan $6\sqrt{28x^3}-6x\sqrt{7x}$.
+38. Untuk $x\ge0$, sederhanakan $7\sqrt{99x^3}-2x\sqrt{11x}$.
+39. Untuk $x\ge0$, sederhanakan $8\sqrt{32x^3}-3x\sqrt{2x}$.
+40. Untuk $x\ge0$, sederhanakan $9\sqrt{75x^3}-4x\sqrt{3x}$.
+41. Untuk $x\ge0$, sederhanakan $10\sqrt{20x^3}-5x\sqrt{5x}$.
+42. Untuk $x\ge0$, sederhanakan $11\sqrt{54x^3}-6x\sqrt{6x}$.
+43. Untuk $x\ge0$, sederhanakan $12\sqrt{112x^3}-2x\sqrt{7x}$.
+44. Untuk $x\ge0$, sederhanakan $13\sqrt{275x^3}-3x\sqrt{11x}$.
+45. Untuk real $u$, sederhanakan $\sqrt{18u^2}-\sqrt{8u^2}$.
+46. Untuk real $u$, sederhanakan $\sqrt{48u^2}-\sqrt{27u^2}$.
+47. Untuk real $u$, sederhanakan $\sqrt{125u^2}-\sqrt{80u^2}$.
+48. Untuk real $u$, sederhanakan $\sqrt{63u^2}-\sqrt{28u^2}$.
+49. Untuk real $u$, sederhanakan $\sqrt{32u^2}-\sqrt{18u^2}$.
+50. Untuk real $u$, sederhanakan $\sqrt{75u^2}-\sqrt{48u^2}$.
+51. Untuk real $u$, sederhanakan $\sqrt{45u^2}-\sqrt{20u^2}$.
+52. Untuk real $u$, sederhanakan $\sqrt{112u^2}-\sqrt{63u^2}$.
+##### Tingkat 3 — Distribusi produk dan kuadrat
+
+53. Kalikan $\sqrt{2}(2\sqrt{2}-1)$.
+54. Kalikan $\sqrt{3}(3\sqrt{3}-2)$.
+55. Kalikan $\sqrt{5}(4\sqrt{5}-3)$.
+56. Kalikan $\sqrt{6}(5\sqrt{6}-4)$.
+57. Kalikan $\sqrt{7}(6\sqrt{7}-1)$.
+58. Kalikan $\sqrt{2}(7\sqrt{2}-2)$.
+59. Kalikan $\sqrt{3}(8\sqrt{3}-3)$.
+60. Kalikan $\sqrt{5}(9\sqrt{5}-4)$.
+61. Kalikan $\sqrt{6}(10\sqrt{6}-1)$.
+62. Kalikan $\sqrt{7}(11\sqrt{7}-2)$.
+63. Kalikan $(2+\sqrt{2})(3-\sqrt{2})$.
+64. Kalikan $(3+2\sqrt{3})(4-2\sqrt{3})$.
+65. Kalikan $(4+3\sqrt{5})(5-3\sqrt{5})$.
+66. Kalikan $(5+4\sqrt{6})(6-\sqrt{6})$.
+67. Kalikan $(6+\sqrt{7})(7-2\sqrt{7})$.
+68. Kalikan $(7+2\sqrt{10})(3-3\sqrt{10})$.
+69. Kalikan $(8+3\sqrt{2})(4-\sqrt{2})$.
+70. Kalikan $(9+4\sqrt{3})(5-2\sqrt{3})$.
+71. Kalikan $(2+\sqrt{5})(6-3\sqrt{5})$.
+72. Kalikan $(3+2\sqrt{6})(7-\sqrt{6})$.
+73. Kalikan $(4+3\sqrt{7})(3-2\sqrt{7})$.
+74. Kalikan $(5+4\sqrt{10})(4-3\sqrt{10})$.
+75. Kalikan $(6+\sqrt{2})(5-\sqrt{2})$.
+76. Kalikan $(7+2\sqrt{3})(6-2\sqrt{3})$.
+77. Kalikan $(8+3\sqrt{5})(7-3\sqrt{5})$.
+78. Kalikan $(9+4\sqrt{6})(3-\sqrt{6})$.
+79. Kalikan $(2+\sqrt{7})(4-2\sqrt{7})$.
+80. Kalikan $(3+2\sqrt{10})(5-3\sqrt{10})$.
+81. Kuadratkan $(2-\sqrt{2})^2$.
+82. Kuadratkan $(3+2\sqrt{3})^2$.
+83. Kuadratkan $(4-3\sqrt{5})^2$.
+84. Kuadratkan $(5+4\sqrt{6})^2$.
+85. Kuadratkan $(6-\sqrt{7})^2$.
+86. Kuadratkan $(7+2\sqrt{2})^2$.
+87. Kuadratkan $(8-3\sqrt{3})^2$.
+88. Kuadratkan $(9+4\sqrt{5})^2$.
+89. Kuadratkan $(10-\sqrt{6})^2$.
+90. Kuadratkan $(11+2\sqrt{7})^2$.
+91. Hitung $(3+\sqrt{2})(3-\sqrt{2})$.
+92. Hitung $(4+2\sqrt{3})(4-2\sqrt{3})$.
+93. Hitung $(5+3\sqrt{5})(5-3\sqrt{5})$.
+94. Hitung $(6+4\sqrt{7})(6-4\sqrt{7})$.
+95. Hitung $(7+\sqrt{2})(7-\sqrt{2})$.
+96. Hitung $(8+2\sqrt{3})(8-2\sqrt{3})$.
+97. Hitung $(9+3\sqrt{5})(9-3\sqrt{5})$.
+98. Hitung $(10+4\sqrt{7})(10-4\sqrt{7})$.
+##### Tingkat 4 — Rasionalisasi dan pengayaan
+
+99. Rasionalkan $\frac{2+\sqrt{2}}{4-\sqrt{2}}$.
+100. Rasionalkan $\frac{3+2\sqrt{3}}{5+\sqrt{3}}$.
+101. Rasionalkan $\frac{4+3\sqrt{5}}{6-\sqrt{5}}$.
+102. Rasionalkan $\frac{5+\sqrt{6}}{7+\sqrt{6}}$.
+103. Rasionalkan $\frac{6+2\sqrt{7}}{8-\sqrt{7}}$.
+104. Rasionalkan $\frac{2+3\sqrt{10}}{9+\sqrt{10}}$.
+105. Rasionalkan $\frac{3+\sqrt{11}}{4-\sqrt{11}}$.
+106. Rasionalkan $\frac{4+2\sqrt{13}}{5+\sqrt{13}}$.
+107. Rasionalkan $\frac{5+3\sqrt{2}}{6-\sqrt{2}}$.
+108. Rasionalkan $\frac{6+\sqrt{3}}{7+\sqrt{3}}$.
+109. Rasionalkan $\frac{2+2\sqrt{5}}{8-\sqrt{5}}$.
+110. Rasionalkan $\frac{3+3\sqrt{6}}{9+\sqrt{6}}$.
+111. Rasionalkan $\frac{4+\sqrt{7}}{4-\sqrt{7}}$.
+112. Rasionalkan $\frac{5+2\sqrt{10}}{5+\sqrt{10}}$.
+113. Rasionalkan $\frac{6+3\sqrt{11}}{6-\sqrt{11}}$.
+114. Rasionalkan $\frac{2+\sqrt{13}}{7+\sqrt{13}}$.
+115. Gabungkan $\sqrt{12x}+2\sqrt{27x}-\sqrt{48x}+3x$, $x\ge0$.
+116. Gabungkan $3a\sqrt{45x}-5b\sqrt{20x}+2\sqrt{5x}$, $x\ge0$.
+117. Gabungkan $3\sqrt{24xy}-\sqrt{54xy}+4\sqrt{150xy}$, $xy\ge0$.
+118. Tentukan domain dan sederhanakan $\sqrt{7u^2}-\sqrt{7u^2}$.
+119. Kalikan $(\sqrt5+3\sqrt7)(2\sqrt3-\sqrt{20})$.
+120. Kalikan $(\sqrt3-\sqrt5)(2\sqrt7+3\sqrt{11})$.
+121. Kuadratkan $(2u-\sqrt{6u})^2$ dengan $u\ge0$.
+122. Kalikan $(\sqrt{3u}+2\sqrt v)(\sqrt{3u}-2\sqrt v)$.
+123. Rasionalkan $\sqrt{10}/(\sqrt7+\sqrt3)$.
+124. Rasionalkan $(2+\sqrt3)/(4-\sqrt7)$.
+125. Rasionalkan $3/(5+\sqrt x)$ dengan seluruh domain asli.
+126. Rasionalkan pembilang $(\sqrt{3x+16}-4)/5$.
+127. Rasionalkan pembilang $(\sqrt{3x+16}+4)/5$.
+128. Rasionalkan pembilang $(\sqrt{x+7h}-\sqrt x)/h$.
+129. Rasionalkan pembilang $(\sqrt{x-3h}+\sqrt x)/h$.
+130. Hitung $(2u^3/v^2)^4$, $v\ne0$.
+131. Hitung $(3u^2v)^3(-2uv^3)^2$.
+132. Tuliskan $(2u-3)^{-4}$ dengan eksponen positif.
+133. Sederhanakan $\sqrt{72u^8v^5}$ untuk $v\ge0$.
+134. Mengapa $\sqrt9+\sqrt{25}$ bukan $\sqrt{34}$?
+135. Buktikan $|r-s|=|s-r|$.
+136. Selesaikan $|4x-3|=9$.
+137. Selesaikan $|0x+3|=3$ dan $|0x+3|=-3$.
+
+#### 10. Pembahasan latihan
+
+1. Keluarkan faktor kuadrat: $(2\cdot2-3\cdot2+1)\sqrt{2}=-\sqrt{2}$.
+2. Keluarkan faktor kuadrat: $(3\cdot3-4\cdot3+2)\sqrt{3}=-\sqrt{3}$.
+3. Keluarkan faktor kuadrat: $(4\cdot4-5\cdot4+3)\sqrt{5}=-\sqrt{5}$.
+4. Keluarkan faktor kuadrat: $(5\cdot2-6\cdot5+4)\sqrt{6}=-16\sqrt{6}$.
+5. Keluarkan faktor kuadrat: $(6\cdot3-7\cdot2+1)\sqrt{7}=5\sqrt{7}$.
+6. Keluarkan faktor kuadrat: $(7\cdot4-3\cdot3+2)\sqrt{10}=21\sqrt{10}$.
+7. Keluarkan faktor kuadrat: $(8\cdot2-4\cdot4+3)\sqrt{11}=3\sqrt{11}$.
+8. Keluarkan faktor kuadrat: $(2\cdot3-5\cdot5+4)\sqrt{13}=-15\sqrt{13}$.
+9. Keluarkan faktor kuadrat: $(3\cdot4-6\cdot2+1)\sqrt{14}=\sqrt{14}$.
+10. Keluarkan faktor kuadrat: $(4\cdot2-7\cdot3+2)\sqrt{2}=-11\sqrt{2}$.
+11. Keluarkan faktor kuadrat: $(5\cdot3-3\cdot4+3)\sqrt{3}=6\sqrt{3}$.
+12. Keluarkan faktor kuadrat: $(6\cdot4-4\cdot5+4)\sqrt{5}=8\sqrt{5}$.
+13. Keluarkan faktor kuadrat: $(7\cdot2-5\cdot2+1)\sqrt{6}=5\sqrt{6}$.
+14. Keluarkan faktor kuadrat: $(8\cdot3-6\cdot3+2)\sqrt{7}=8\sqrt{7}$.
+15. Keluarkan faktor kuadrat: $(2\cdot4-7\cdot4+3)\sqrt{10}=-17\sqrt{10}$.
+16. Keluarkan faktor kuadrat: $(3\cdot2-3\cdot5+4)\sqrt{11}=-5\sqrt{11}$.
+17. Keluarkan faktor kuadrat: $(4\cdot3-4\cdot2+1)\sqrt{13}=5\sqrt{13}$.
+18. Keluarkan faktor kuadrat: $(5\cdot4-5\cdot3+2)\sqrt{14}=7\sqrt{14}$.
+19. Kelompok pertama dan terakhir: $3\sqrt{2}+2\sqrt{13}$; radikal lainnya tidak sejenis.
+20. Kelompok pertama dan terakhir: $7\sqrt{3}+3\sqrt{17}$; radikal lainnya tidak sejenis.
+21. Kelompok pertama dan terakhir: $13\sqrt{5}+4\sqrt{19}$; radikal lainnya tidak sejenis.
+22. Kelompok pertama dan terakhir: $9\sqrt{6}+5\sqrt{21}$; radikal lainnya tidak sejenis.
+23. Kelompok pertama dan terakhir: $16\sqrt{7}+2\sqrt{22}$; radikal lainnya tidak sejenis.
+24. Kelompok pertama dan terakhir: $25\sqrt{10}+3\sqrt{23}$; radikal lainnya tidak sejenis.
+25. Kelompok pertama dan terakhir: $15\sqrt{11}+4\sqrt{26}$; radikal lainnya tidak sejenis.
+26. Kelompok pertama dan terakhir: $25\sqrt{2}+5\sqrt{13}$; radikal lainnya tidak sejenis.
+27. Kelompok pertama dan terakhir: $37\sqrt{3}+2\sqrt{17}$; radikal lainnya tidak sejenis.
+28. Kelompok pertama dan terakhir: $21\sqrt{5}+3\sqrt{19}$; radikal lainnya tidak sejenis.
+29. Kelompok pertama dan terakhir: $34\sqrt{6}+4\sqrt{21}$; radikal lainnya tidak sejenis.
+30. Kelompok pertama dan terakhir: $49\sqrt{7}+5\sqrt{22}$; radikal lainnya tidak sejenis.
+31. Kelompok pertama dan terakhir: $27\sqrt{10}+2\sqrt{23}$; radikal lainnya tidak sejenis.
+32. Kelompok pertama dan terakhir: $43\sqrt{11}+3\sqrt{26}$; radikal lainnya tidak sejenis.
+33. $\sqrt{x^2}=x$ pada domain ini, sehingga $(4-2)x\sqrt{2x}=2x\sqrt{2x}$.
+34. $\sqrt{x^2}=x$ pada domain ini, sehingga $(9-3)x\sqrt{3x}=6x\sqrt{3x}$.
+35. $\sqrt{x^2}=x$ pada domain ini, sehingga $(16-4)x\sqrt{5x}=12x\sqrt{5x}$.
+36. $\sqrt{x^2}=x$ pada domain ini, sehingga $(25-5)x\sqrt{6x}=20x\sqrt{6x}$.
+37. $\sqrt{x^2}=x$ pada domain ini, sehingga $(12-6)x\sqrt{7x}=6x\sqrt{7x}$.
+38. $\sqrt{x^2}=x$ pada domain ini, sehingga $(21-2)x\sqrt{11x}=19x\sqrt{11x}$.
+39. $\sqrt{x^2}=x$ pada domain ini, sehingga $(32-3)x\sqrt{2x}=29x\sqrt{2x}$.
+40. $\sqrt{x^2}=x$ pada domain ini, sehingga $(45-4)x\sqrt{3x}=41x\sqrt{3x}$.
+41. $\sqrt{x^2}=x$ pada domain ini, sehingga $(20-5)x\sqrt{5x}=15x\sqrt{5x}$.
+42. $\sqrt{x^2}=x$ pada domain ini, sehingga $(33-6)x\sqrt{6x}=27x\sqrt{6x}$.
+43. $\sqrt{x^2}=x$ pada domain ini, sehingga $(48-2)x\sqrt{7x}=46x\sqrt{7x}$.
+44. $\sqrt{x^2}=x$ pada domain ini, sehingga $(65-3)x\sqrt{11x}=62x\sqrt{11x}$.
+45. $( 3-2)|u|\sqrt{2}=|u|\sqrt{2}$; nilai mutlak wajib.
+46. $( 4-3)|u|\sqrt{3}=|u|\sqrt{3}$; nilai mutlak wajib.
+47. $( 5-4)|u|\sqrt{5}=|u|\sqrt{5}$; nilai mutlak wajib.
+48. $( 3-2)|u|\sqrt{7}=|u|\sqrt{7}$; nilai mutlak wajib.
+49. $( 4-3)|u|\sqrt{2}=|u|\sqrt{2}$; nilai mutlak wajib.
+50. $( 5-4)|u|\sqrt{3}=|u|\sqrt{3}$; nilai mutlak wajib.
+51. $( 3-2)|u|\sqrt{5}=|u|\sqrt{5}$; nilai mutlak wajib.
+52. $( 4-3)|u|\sqrt{7}=|u|\sqrt{7}$; nilai mutlak wajib.
+53. Distribusi memberi $4-1\sqrt{2}$.
+54. Distribusi memberi $9-2\sqrt{3}$.
+55. Distribusi memberi $20-3\sqrt{5}$.
+56. Distribusi memberi $30-4\sqrt{6}$.
+57. Distribusi memberi $42-1\sqrt{7}$.
+58. Distribusi memberi $14-2\sqrt{2}$.
+59. Distribusi memberi $24-3\sqrt{3}$.
+60. Distribusi memberi $45-4\sqrt{5}$.
+61. Distribusi memberi $60-1\sqrt{6}$.
+62. Distribusi memberi $77-2\sqrt{7}$.
+63. Konstanta $2\cdot3+2\cdot1\cdot(-1)=4$; koefisien akar $2\cdot(-1)+1\cdot3=1$. Hasil $4+\sqrt{2}$.
+64. Konstanta $3\cdot4+3\cdot2\cdot(-2)=0$; koefisien akar $3\cdot(-2)+2\cdot4=2$. Hasil $2\sqrt{3}$.
+65. Konstanta $4\cdot5+5\cdot3\cdot(-3)=-25$; koefisien akar $4\cdot(-3)+3\cdot5=3$. Hasil $-25+3\sqrt{5}$.
+66. Konstanta $5\cdot6+6\cdot4\cdot(-1)=6$; koefisien akar $5\cdot(-1)+4\cdot6=19$. Hasil $6+19\sqrt{6}$.
+67. Konstanta $6\cdot7+7\cdot1\cdot(-2)=28$; koefisien akar $6\cdot(-2)+1\cdot7=-5$. Hasil $28-5\sqrt{7}$.
+68. Konstanta $7\cdot3+10\cdot2\cdot(-3)=-39$; koefisien akar $7\cdot(-3)+2\cdot3=-15$. Hasil $-39-15\sqrt{10}$.
+69. Konstanta $8\cdot4+2\cdot3\cdot(-1)=26$; koefisien akar $8\cdot(-1)+3\cdot4=4$. Hasil $26+4\sqrt{2}$.
+70. Konstanta $9\cdot5+3\cdot4\cdot(-2)=21$; koefisien akar $9\cdot(-2)+4\cdot5=2$. Hasil $21+2\sqrt{3}$.
+71. Konstanta $2\cdot6+5\cdot1\cdot(-3)=-3$; koefisien akar $2\cdot(-3)+1\cdot6=0$. Hasil $-3$.
+72. Konstanta $3\cdot7+6\cdot2\cdot(-1)=9$; koefisien akar $3\cdot(-1)+2\cdot7=11$. Hasil $9+11\sqrt{6}$.
+73. Konstanta $4\cdot3+7\cdot3\cdot(-2)=-30$; koefisien akar $4\cdot(-2)+3\cdot3=1$. Hasil $-30+\sqrt{7}$.
+74. Konstanta $5\cdot4+10\cdot4\cdot(-3)=-100$; koefisien akar $5\cdot(-3)+4\cdot4=1$. Hasil $-100+\sqrt{10}$.
+75. Konstanta $6\cdot5+2\cdot1\cdot(-1)=28$; koefisien akar $6\cdot(-1)+1\cdot5=-1$. Hasil $28-\sqrt{2}$.
+76. Konstanta $7\cdot6+3\cdot2\cdot(-2)=30$; koefisien akar $7\cdot(-2)+2\cdot6=-2$. Hasil $30-2\sqrt{3}$.
+77. Konstanta $8\cdot7+5\cdot3\cdot(-3)=11$; koefisien akar $8\cdot(-3)+3\cdot7=-3$. Hasil $11-3\sqrt{5}$.
+78. Konstanta $9\cdot3+6\cdot4\cdot(-1)=3$; koefisien akar $9\cdot(-1)+4\cdot3=3$. Hasil $3+3\sqrt{6}$.
+79. Konstanta $2\cdot4+7\cdot1\cdot(-2)=-6$; koefisien akar $2\cdot(-2)+1\cdot4=0$. Hasil $-6$.
+80. Konstanta $3\cdot5+10\cdot2\cdot(-3)=-45$; koefisien akar $3\cdot(-3)+2\cdot5=1$. Hasil $-45+\sqrt{10}$.
+81. Gunakan suku silang $2ab$: $6-4\sqrt{2}$.
+82. Gunakan suku silang $2ab$: $21+12\sqrt{3}$.
+83. Gunakan suku silang $2ab$: $61-24\sqrt{5}$.
+84. Gunakan suku silang $2ab$: $121+40\sqrt{6}$.
+85. Gunakan suku silang $2ab$: $43-12\sqrt{7}$.
+86. Gunakan suku silang $2ab$: $57+28\sqrt{2}$.
+87. Gunakan suku silang $2ab$: $91-48\sqrt{3}$.
+88. Gunakan suku silang $2ab$: $161+72\sqrt{5}$.
+89. Gunakan suku silang $2ab$: $106-20\sqrt{6}$.
+90. Gunakan suku silang $2ab$: $149+44\sqrt{7}$.
+91. $a^2-(b\sqrt d)^2=9-2=7$.
+92. $a^2-(b\sqrt d)^2=16-12=4$.
+93. $a^2-(b\sqrt d)^2=25-45=-20$.
+94. $a^2-(b\sqrt d)^2=36-112=-76$.
+95. $a^2-(b\sqrt d)^2=49-2=47$.
+96. $a^2-(b\sqrt d)^2=64-12=52$.
+97. $a^2-(b\sqrt d)^2=81-45=36$.
+98. $a^2-(b\sqrt d)^2=100-112=-12$.
+99. Kalikan konjugat $4+\sqrt{2}$. Hasil $\frac{10+6\sqrt{2}}{14}$ (boleh sederhanakan faktor integer).
+100. Kalikan konjugat $5-\sqrt{3}$. Hasil $\frac{9+7\sqrt{3}}{22}$ (boleh sederhanakan faktor integer).
+101. Kalikan konjugat $6+\sqrt{5}$. Hasil $\frac{39+22\sqrt{5}}{31}$ (boleh sederhanakan faktor integer).
+102. Kalikan konjugat $7-\sqrt{6}$. Hasil $\frac{29+2\sqrt{6}}{43}$ (boleh sederhanakan faktor integer).
+103. Kalikan konjugat $8+\sqrt{7}$. Hasil $\frac{62+22\sqrt{7}}{57}$ (boleh sederhanakan faktor integer).
+104. Kalikan konjugat $9-\sqrt{10}$. Hasil $\frac{-12+25\sqrt{10}}{71}$ (boleh sederhanakan faktor integer).
+105. Kalikan konjugat $4+\sqrt{11}$. Hasil $\frac{23+7\sqrt{11}}{5}$ (boleh sederhanakan faktor integer).
+106. Kalikan konjugat $5-\sqrt{13}$. Hasil $\frac{-6+6\sqrt{13}}{12}$ (boleh sederhanakan faktor integer).
+107. Kalikan konjugat $6+\sqrt{2}$. Hasil $\frac{36+23\sqrt{2}}{34}$ (boleh sederhanakan faktor integer).
+108. Kalikan konjugat $7-\sqrt{3}$. Hasil $\frac{39+\sqrt{3}}{46}$ (boleh sederhanakan faktor integer).
+109. Kalikan konjugat $8+\sqrt{5}$. Hasil $\frac{26+18\sqrt{5}}{59}$ (boleh sederhanakan faktor integer).
+110. Kalikan konjugat $9-\sqrt{6}$. Hasil $\frac{9+24\sqrt{6}}{75}$ (boleh sederhanakan faktor integer).
+111. Kalikan konjugat $4+\sqrt{7}$. Hasil $\frac{23+8\sqrt{7}}{9}$ (boleh sederhanakan faktor integer).
+112. Kalikan konjugat $5-\sqrt{10}$. Hasil $\frac{5+5\sqrt{10}}{15}$ (boleh sederhanakan faktor integer).
+113. Kalikan konjugat $6+\sqrt{11}$. Hasil $\frac{69+24\sqrt{11}}{25}$ (boleh sederhanakan faktor integer).
+114. Kalikan konjugat $7-\sqrt{13}$. Hasil $\frac{1+5\sqrt{13}}{36}$ (boleh sederhanakan faktor integer).
+115. $2\sqrt{3x}+6\sqrt{3x}-4\sqrt{3x}+3x=4\sqrt{3x}+3x$.
+116. $(9a-10b+2)\sqrt{5x}$.
+117. $(6-3+20)\sqrt{6xy}=23\sqrt{6xy}$.
+118. Semua real $u$, hasil 0. Domain tetap semua real.
+119. $2\sqrt{15}-10+6\sqrt{21}-6\sqrt{35}$.
+120. $2\sqrt{21}+3\sqrt{33}-2\sqrt{35}-3\sqrt{55}$.
+121. $4u^2-4u\sqrt{6u}+6u$.
+122. $3u-4v$ pada domain $u,v\ge0$.
+123. $(\sqrt{70}-\sqrt{30})/4$.
+124. $(8+4\sqrt3+2\sqrt7+\sqrt{21})/9$.
+125. $3(5-\sqrt x)/(25-x)$ untuk $x\ge0,x\ne25$; pada 25 nilainya $3/10$.
+126. $3x/[5(\sqrt{3x+16}+4)]$ untuk $x\ge-16/3$.
+127. $3x/[5(\sqrt{3x+16}-4)]$ untuk $x\ge-16/3,x\ne0$; pada nol $8/5$.
+128. $7/(\sqrt{x+7h}+\sqrt x)$; $h\ne0,x\ge0,x+7h\ge0$.
+129. $-3/(\sqrt{x-3h}-\sqrt x)$; $h\ne0,x\ge0,x-3h\ge0$.
+130. $16u^{12}/v^8$.
+131. $108u^8v^9$.
+132. $1/(2u-3)^4$ untuk $u\ne3/2$.
+133. $6u^4v^2\sqrt{2v}$.
+134. Kiri 8, kuadratnya 64, sedangkan kanan kuadratnya 34. Satu noncontoh cukup menolak identitas umum.
+135. $s-r=-(r-s)$ dan $|-t|=|t|$ dari definisi nilai mutlak.
+136. $4x-3=\pm9$, sehingga $x=3$ atau $x=-3/2$.
+137. Pertama semua real; kedua kosong karena nilai mutlak nonnegatif.
+
+#### 11. Evaluasi penguasaan (25 soal)
+
+Kerjakan secara mandiri; syarat lulus yang disarankan 80% serta tanpa kesalahan kritis domain/tanda. Bila perlu ulangi bagian remediasi.
+
+1. Temukan invers dari $6-\sqrt{2}$ dan cek dengan produk.
+2. Temukan invers dari $7-2\sqrt{3}$ dan cek dengan produk.
+3. Temukan invers dari $8-3\sqrt{5}$ dan cek dengan produk.
+4. Temukan invers dari $9-\sqrt{6}$ dan cek dengan produk.
+5. Temukan invers dari $10-2\sqrt{7}$ dan cek dengan produk.
+6. Temukan invers dari $11-3\sqrt{2}$ dan cek dengan produk.
+7. Temukan invers dari $12-\sqrt{3}$ dan cek dengan produk.
+8. Temukan invers dari $13-2\sqrt{5}$ dan cek dengan produk.
+9. Temukan invers dari $14-3\sqrt{6}$ dan cek dengan produk.
+10. Temukan invers dari $15-\sqrt{7}$ dan cek dengan produk.
+11. Sederhanakan $3\sqrt{8}-1\sqrt{2}+1$.
+12. Sederhanakan $4\sqrt{27}-2\sqrt{3}+1$.
+13. Sederhanakan $5\sqrt{80}-3\sqrt{5}+1$.
+14. Sederhanakan $6\sqrt{175}-4\sqrt{7}+1$.
+15. Sederhanakan $7\sqrt{8}-5\sqrt{2}+1$.
+16. Sederhanakan $8\sqrt{27}-1\sqrt{3}+1$.
+17. Sederhanakan $9\sqrt{80}-2\sqrt{5}+1$.
+18. Sederhanakan $10\sqrt{175}-3\sqrt{7}+1$.
+19. Kalikan $(\sqrt6+2\sqrt{11})(3\sqrt5-\sqrt{24})$.
+20. Kalikan $(\sqrt2-\sqrt7)(4\sqrt3+2\sqrt{13})$.
+21. Kuadratkan $(4u+\sqrt{3u})^2$, $u\ge0$.
+22. Kalikan $(2\sqrt{5u}+3\sqrt v)(2\sqrt{5u}-3\sqrt v)$.
+23. Rasionalkan $\sqrt{11}/(\sqrt{10}+\sqrt2)$.
+24. Rasionalkan $(3+\sqrt5)/(5-\sqrt3)$.
+25. Rasionalkan $5/(6+\sqrt x)$ pada seluruh domain asli.
+
+#### 12. Pembahasan evaluasi (buka sesudah selesai)
+
+1. $\frac{6+\sqrt{2}}{34}$. Produk pembilang dan bentuk asli adalah $34$, sehingga hasilnya 1.
+2. $\frac{7+2\sqrt{3}}{37}$. Produk pembilang dan bentuk asli adalah $37$, sehingga hasilnya 1.
+3. $\frac{8+3\sqrt{5}}{19}$. Produk pembilang dan bentuk asli adalah $19$, sehingga hasilnya 1.
+4. $\frac{9+\sqrt{6}}{75}$. Produk pembilang dan bentuk asli adalah $75$, sehingga hasilnya 1.
+5. $\frac{10+2\sqrt{7}}{72}$. Produk pembilang dan bentuk asli adalah $72$, sehingga hasilnya 1.
+6. $\frac{11+3\sqrt{2}}{103}$. Produk pembilang dan bentuk asli adalah $103$, sehingga hasilnya 1.
+7. $\frac{12+\sqrt{3}}{141}$. Produk pembilang dan bentuk asli adalah $141$, sehingga hasilnya 1.
+8. $\frac{13+2\sqrt{5}}{149}$. Produk pembilang dan bentuk asli adalah $149$, sehingga hasilnya 1.
+9. $\frac{14+3\sqrt{6}}{142}$. Produk pembilang dan bentuk asli adalah $142$, sehingga hasilnya 1.
+10. $\frac{15+\sqrt{7}}{218}$. Produk pembilang dan bentuk asli adalah $218$, sehingga hasilnya 1.
+11. $1+5\sqrt{2}$ dari faktor kuadrat dan distribusi.
+12. $1+10\sqrt{3}$ dari faktor kuadrat dan distribusi.
+13. $1+17\sqrt{5}$ dari faktor kuadrat dan distribusi.
+14. $1+26\sqrt{7}$ dari faktor kuadrat dan distribusi.
+15. $1+9\sqrt{2}$ dari faktor kuadrat dan distribusi.
+16. $1+23\sqrt{3}$ dari faktor kuadrat dan distribusi.
+17. $1+34\sqrt{5}$ dari faktor kuadrat dan distribusi.
+18. $1+47\sqrt{7}$ dari faktor kuadrat dan distribusi.
+19. $3\sqrt{30}-12+6\sqrt{55}-4\sqrt{66}$.
+20. $4\sqrt6+2\sqrt{26}-4\sqrt{21}-2\sqrt{91}$.
+21. $16u^2+8u\sqrt{3u}+3u$.
+22. $20u-9v$, $u,v\ge0$.
+23. $(\sqrt{110}-\sqrt{22})/8$.
+24. $(15+5\sqrt5+3\sqrt3+\sqrt{15})/22$.
+25. $5(6-\sqrt x)/(36-x)$ untuk $x\ge0,x\ne36$; pada 36 nilainya $5/12$.
+
+#### 13. Ringkasan dan remediasi
+
+Jika salah mengumpulkan radikan, kembali ke §§1–2; jika suku silang hilang, §3–4; jika konjugat nol atau domain berubah, §§5–7; jika salah menyimpulkan tanda, §8. Berikutnya [Bab 3.4 A](books/basic-math/ch03-04a-radical-equations.md): bagaimana akar menghasilkan persamaan dengan calon semu.
+
+### Bab 3.4 A — Persamaan akar: pembatasan domain, pengkuadratan dan model
+
+**Sumber akademik:** Ellis–Burzynski, *Elementary Algebra* (2009/PDF 2010), §9.7 hlm. 699–704 (PDF 707–712), jawaban hlm. 723–724; Serge Lang, *Basic Mathematics*, Bab 3 §2 hlm. 64–70 (latihan persamaan beberapa akar, khususnya hlm. 70). H34 (akar utama) digunakan kembali; istilah *extraneous* (H35) berasal dari Latin *extraneus*, dari luar, di sini maksudnya calon yang berada di luar himpunan solusi persamaan awal. Kredit istilah persamaan dan logika telah diberikan pada Bab 1.3–1.4. Penjelasan, soal, dan model angka berikut orisinal.
+
+#### 1. Akar di dalam persamaan: ia adalah fungsi dengan syarat
+
+Persamaan akar (*radical equation*) adalah persamaan yang memuat peubah di dalam radikan. Bentuk $\sqrt{3x+1}=4$ meminta kita mencari semua real $x$ yang membuat sisi kiri terdefinisi dan sama dengan sisi kanan. Bentuk $x+\sqrt5=8$ mempunyai akar, tetapi peubah tidak berada di dalamnya; ia dapat diselesaikan seperti persamaan linear.
+
+Tanda akar kuadrat tanpa minus adalah akar utama. Jadi $\sqrt{3x+1}\ge0$ selama terdefinisi. **Dua syarat** muncul sebelum melakukan operasi: $3x+1\ge0$ dan sisi kanan $4\ge0$. Dengan mengkuadratkan:
+
+$$
+3x+1=16,\quad 3x=15,\quad x=5.
+$$
+
+Cek persamaan asli: $\sqrt{16}=4$. Karena domain memenuhi, himpunan solusi $\{5\}$.
+
+Bandingkan $\sqrt{3x+1}=-4$. Sisi kiri nonnegatif, kanan negatif. Tidak ada solusi, bahkan sebelum kuadrat dilakukan. Jika tetap dikuadratkan, akan diperoleh calon $5$, tetapi $\sqrt{16}\ne-4$. Inilah *solusi semu* (lebih tepat, calon semu, bukan solusi sejati). Kuadrat kedua sisi dapat menghilangkan informasi tanda.
+
+#### 2. Mengapa mengkuadratkan tidak selalu dapat dibalik?
+
+Untuk real $A,B$, $A=B$ menyiratkan $A^2=B^2$. Tetapi dari $A^2=B^2$ kita hanya tahu $(A-B)(A+B)=0$, sehingga $A=B$ **atau** $A=-B$.
+
+Jika diketahui $A\ge0,B\ge0$, maka dari $A^2=B^2$ boleh kembali ke $A=B$. Bukti: bila $A+B=0$ maka keduanya nol; bila tidak nol, bagi produk nol dengan $A+B$, sehingga $A-B=0$. Hal serupa bila kedua sisi diketahui nonpositif.
+
+Untuk fungsi sembarang $F,G$,
+
+$$
+\sqrt{F(x)}=G(x)
+\quad\Longleftrightarrow\quad
+F(x)=G(x)^2,\quad G(x)\ge0
+$$
+
+di titik ketika $F,G$ terdefinisi dan real. Bukti kiri ke kanan: kuadrat dan nonnegativitas akar utama. Dari kanan: $F=G^2\ge0$ dan $\sqrt F=\sqrt{G^2}=|G|=G$.
+
+Versi menyelesaikan dengan aman:
+
+1. Tentukan domain semua ekspresi asal (akar, denominator, batas model).
+2. Isolasi satu akar jika perlu.
+3. Catat tanda sisi lain yang wajib nonnegatif.
+4. Kuadratkan dan sederhanakan. Jika masih ada akar, isolasi lagi; catat tanda baru.
+5. Selesaikan persamaan calon; mungkin kosong, satu, beberapa, atau seluruh suatu domain.
+6. Substitusikan setiap calon pada **persamaan asal**, bukan hanya hasil kuadrat.
+7. Tulis himpunan solusi. Bila hanya mencari calon dari persamaan baru, laporkan bahwa belum semua terverifikasi.
+
+Cek tidak dapat dilewati walaupun proses kuadrat biasa berhasil pada banyak contoh. Ia menguji arah balik yang mungkin hilang. Bila setiap langkah benar-benar ekuivalensi dengan syarat tercatat, cek asli masih berguna sebagai pengaman aritmetika.
+
+#### 3. Bentuk satu akar dan pergeseran
+
+##### Isolasi sebelum kuadrat
+
+$$
+2\sqrt{5x-4}-8=0
+\Longleftrightarrow \sqrt{5x-4}=4.
+$$
+
+Domain $x\ge4/5$. Kuadrat memberi $5x-4=16$, $x=4$. Cek asli: $2(4)-8=0$.
+
+Untuk $\sqrt{9-2u}=0$, domain $u\le9/2$. Akar utama nol persis bila radikan nol, jadi $u=9/2$.
+
+Bandingkan:
+
+- $\sqrt{x-7}=0$ berarti $x=7$.
+- $\sqrt{x}-7=0$ berarti $\sqrt x=7$, sehingga $x=49$.
+- $\sqrt{x-7}=-2$ tidak ada solusi.
+- $\sqrt{x}-7=-2$ memberi $\sqrt x=5$, sehingga $x=25$.
+
+Cakupan garis akar adalah bagian penting notasi, berbeda meskipun huruf dan angka sama.
+
+##### Sisi kanan peubah
+
+$\sqrt{2x+3}=x$ mensyaratkan $x\ge0$. Kuadrat $x^2=2x+3$, faktorkan $(x-3)(x+1)=0$. Calon 3 dan -1. Cek 3: $\sqrt9=3$. Cek -1: $\sqrt1=1\ne-1$. Jadi hanya 3.
+
+Untuk $\sqrt{4u+5}=u+2$, syarat $u\ge-5/4$ dan $u+2\ge0$. Kuadrat menghasilkan $u^2+4u+4=4u+5$, yakni $u^2=1$. Cek keduanya: $u=1$ memberi $\sqrt9=3$, kanan 3; $u=-1$ memberi $\sqrt1=1$, kanan 1. Kedua calon lolos. Persamaan akar dapat punya lebih dari satu solusi.
+
+#### 4. Dua akar utama: kesamaan, selisih, domain dan identitas
+
+Untuk $F,G$ terdefinisi, $\sqrt{F}=\sqrt{G}$ iff $F=G$ dengan $F,G\ge0$. Kedua sisi nonnegatif, sehingga pengkuadratan aman pada domain.
+
+Contoh $\sqrt{5u+2}=\sqrt{3u+12}$. Domain $u\ge-2/5$ (batas dari kedua akar). Kuadrat memberi $2u=10$, $u=5$. Kedua radikan 27. Solusi $\{5\}$.
+
+Contoh $\sqrt{3u-9}-\sqrt{2u-16}=0$. Domain $u\ge8$; samakan akar dan kuadrat memberi $3u-9=2u-16$, $u=-7$. Calon di luar domain; solusi kosong. Substitusi numerik ke ekspresi tak terdefinisi bukan cek lulus.
+
+Jika $\sqrt{2u-4}=\sqrt{2u-4}$, persamaan adalah identitas **pada domain $u\ge2$**, bukan semua real. Jika $\sqrt{2u-4}=\sqrt{2u-7}$, domain $u\ge7/2$ tetapi $-4=-7$ mustahil: kontradiksi pada domain. Definisi identitas/kontradiksi/bersyarat di Bab 1.3 selalu terkait domain.
+
+#### 5. Akar di kedua sisi dengan konstanta: dua tahap dan tanda (R1)
+
+Jika $\sqrt{x-3}=4+\sqrt x$, domain $x\ge3$. Kiri lebih kecil daripada $\sqrt x$, kanan lebih besar, sehingga mustahil. Ini bukti urutan; tidak perlu menghitung calon.
+
+Jika $\sqrt{x-3}=3-\sqrt x$, domain $x\ge3$ dan $3-\sqrt x\ge0$ yakni $x\le9$. Kuadrat:
+
+$$
+x-3=9-6\sqrt x+x,\qquad 6\sqrt x=12.
+$$
+
+Maka $\sqrt x=2$ dan $x=4$. Cek $\sqrt1=3-2=1$.
+
+Jika $\sqrt{x-3}=4+2\sqrt x$, lagi tidak ada solusi karena kiri kurang dari $\sqrt x$, kanan lebih besar. Tetapi bila tanda berubah menjadi $\sqrt{x-3}=5-2\sqrt x$, perhitungan juga berubah. Letakkan $t=\sqrt x$; ini substitusi, dengan syarat $\sqrt3\le t\le5/2$. Kuadrat:
+
+$$
+t^2-3=(5-2t)^2=25-20t+4t^2,
+$$
+$$
+3t^2-20t+28=(t-2)(3t-14)=0.
+$$
+
+$t=2$ atau $14/3$. Yang kedua melanggar batas $5/2$. Untuk $t=2$, $x=4$, cek asli 1 = 5−4. Dengan substitusi $t$ yang terikat nonnegatif, kita tidak kehilangan arti akar utama.
+
+Untuk pergeseran **plus**, $\sqrt{x+8}=2+\sqrt x$: domain $x\ge0$, kanan positif. Kuadratkan $x+8=4+4\sqrt x+x$, sehingga $\sqrt x=1$, $x=1$. Cek $\sqrt9=2+1=3$. Jika tanda minus $\sqrt{x+8}=2-\sqrt x$, tidak ada solusi: kiri sekurang-kurangnya $\sqrt8>2$, kanan paling besar 2. 
+
+Variasi dengan solusi rasional bukan integer: $\sqrt{x-5}=4-\sqrt x$ memerlukan $5\le x\le16$. Kuadrat $x-5=16-8\sqrt x+x$, sehingga $\sqrt x=21/8$, $x=441/64$. Cek $\sqrt{441/64-5}=\sqrt{121/64}=11/8=4-21/8$. Versi plus $4+\sqrt x$ tak mungkin.
+
+##### Dua tahap eksplisit
+
+Selesaikan $\sqrt{x+5}+\sqrt{x-2}=7$. Domain $x\ge2$. Isolasi: $\sqrt{x+5}=7-\sqrt{x-2}$ dengan $x\le51$. Kuadrat:
+
+$$
+x+5=49-14\sqrt{x-2}+x-2
+\quad\Rightarrow\quad14\sqrt{x-2}=42.
+$$
+
+Akar yang tersisa 3; kuadrat lagi memberi $x-2=9$, $x=11$. Cek $\sqrt{16}+\sqrt9=4+3=7$. Selisih dua radikan tetap adalah 7; proses tidak harus selalu menghasilkan kuadrat tingkat tinggi. Jika persamaan yang lebih panjang muncul, pecah langkah, simpan batas tanda dan kerjakan sampai calon dapat dicek.
+
+#### 6. Tujuh keluarga aplikasi: model bukan hukum tanpa batas
+
+Di setiap model, peubah memiliki satuan, domain fisik, dan kadang batas integer. Aljabar menghasilkan konsekuensi **jika model diasumsikan berlaku**; ia tidak membuktikan model cocok dengan kenyataan. Angka berikut baru, bukan salinan sumber.
+
+##### Produksi dengan jumlah pekerja
+
+Misal keluaran harian diperkirakan $Q=300+12\sqrt{A+64}$, dengan $A$ jumlah pekerja nonnegatif integer. Jika $A=36$, $Q=300+120=420$. Target 480 memerlukan $12\sqrt{A+64}=180$, $\sqrt{A+64}=15$, sehingga $A=225-64=161$. Cek model. Untuk target yang menghasilkan non-integer, tak ada solusi jumlah pekerja tepat pada model; pembulatan untuk mencapai paling sedikit target harus mempertimbangkan monotonitas dan kemampuan nyata.
+
+##### Penjualan toko
+
+$S=80+8\sqrt{E+9}$ adalah model taksiran jumlah transaksi harian dengan $E$ karyawan nonnegatif integer. Jika $E=16$, $S=120$. Jika $E=11$, $\sqrt{20}\approx4.472$, $S\approx115.8$ (sekitar 116). Target 144 memberi $\sqrt{E+9}=8$, $E=55$. Ini bukan jaminan transaksi karena model adalah perkiraan.
+
+##### Frekuensi resonansi LC ideal
+
+Dalam model rangkaian LC ideal, $f=1/(2\pi\sqrt{LC})$ untuk induktansi $L>0$ (henry), kapasitansi $C>0$ (farad) dan frekuensi $f>0$ (hertz). Untuk $L=1/4$ H, $C=1/100$ F, $\sqrt{LC}=1/20$, jadi $f=10/\pi\approx3.18$ Hz. Sebaliknya jika $f=5/\pi$ Hz dan $C=1/100$ F, isolasi akar:
+
+$$
+\sqrt{LC}=\frac1{2\pi f}=\frac1{10},\quad
+LC=\frac1{100},\quad L=1\text{ H}.
+$$
+
+Ini contoh matematika dari model ideal, tanpa memperkirakan rugi-rugi, parasitik atau pengukuran aktual.
+
+##### Model ideal gaya dengan jarak
+
+Ambil model hipotetis $F=k/r^2$ dengan $k=240$ unit yang sesuai, $r>0$. Untuk $r=4$ cm, $F=15$ unit gaya. Bila $F=60$, $r^2=4$, hanya $r=2$ cm karena jarak positif. Sumber menuliskan model pole magnetik ideal $F=mm'/r^2$; ia digunakan sebagai latihan invers kuadrat, bukan klaim bahwa monopole magnetik terisolasi ada dalam dunia nyata.
+
+##### Kecepatan aliran keluar
+
+Dalam model satuan imperial sederhana $V=8\sqrt h$ ft/s dengan $h\ge0$ ft, tinggi $h=25$ ft memberi $V=40$ ft/s. Kecepatan 32 ft/s memberi $\sqrt h=4$, $h=16$ ft. Nilai tinggi nol memberi kecepatan model nol. Penyederhanaan ini bergantung pada model gravitasi/fluida ideal.
+
+##### Pendulum sudut kecil
+
+Model periode $T=2\pi\sqrt{L/32}$ detik untuk panjang $L>0$ ft mendekati pendulum sudut kecil. $L=8$ ft memberi $T=\pi$ s. Jika periode $T=3\pi/2$ s, $\sqrt{L/32}=3/4$, sehingga $L=18$ ft. Hasil dalam kaki, bukan sentimeter; konversi satuan bila diminta. Model tidak menyatakan periode sama persis untuk amplitudo arbitrer.
+
+##### Energi kinetik klasik
+
+$K=mv^2/2$ dengan massa $m>0$. Bila $m=3$ kg, kelajuan $v=4$ m/s, $K=24$ J. Bila $K=54$ J dan $m=3$, $v^2=36$, kelajuan 6 m/s (nonnegatif). Jika $v$ adalah komponen kecepatan bertanda, kemungkinan $v=6$ atau $v=-6$; energi tidak mengandung arah. Rumus klasik ini model mekanika pada wilayah berlakunya, bukan pengganti teori relativistik.
+
+#### 7. Review lima keterampilan sebelumnya
+
+- Eksponen: $(x^3(x-2)^2)^2/[x^{-2}(x-2)^{-1}]=x^8(x-2)^5$ pada $x\ne0,2$. Penyebut asli tetap menentukan domain.
+- Persamaan $y+4=y+9$ kontradiksi; $2y+4=2(y+2)$ identitas semua real; $3y+4=10$ bersyarat, hanya 2.
+- Kemiringan positif: garis naik ke kanan; negatif: turun. Garis horizontal kemiringan nol dan vertikal tidak terdefinisi, bukan negatif/positif.
+- $\sqrt{(u-4)^6(u+1)^4}=|u-4|^3(u+1)^2$ untuk semua real. Keduanya pangkat genap, sehingga domain semua real; tanda mutlak tepat.
+- $(3+\sqrt7)(5-\sqrt7)=8+2\sqrt7$. Distribusi menghasilkan empat kontribusi $15-3\sqrt7+5\sqrt7-7$.
+
+**Epistemologi:** suatu persamaan meminta himpunan input; suatu identitas adalah pernyataan universal atas domain. Mengkuadratkan sering memberi kondisi perlu, tetapi bukan kondisi cukup tanpa tanda. Model empiris memiliki batas penggunaan; solusi aljabar eksak di dalam model tidak membuktikan model benar pada setiap situasi nyata.
+
+#### 8. Latihan bertingkat (123 soal)
+
+Kerjakan tanpa kunci terlebih dahulu. Nyatakan domain jika ada peubah; bentuk ekuivalen yang berbeda tetap benar apabila domain identik.
+
+##### Tingkat 1 — Satu akar, syarat tanda dan isolasi
+
+1. Selesaikan $\sqrt{2x-3}=3$.
+2. Selesaikan $\sqrt{3x-2}=4$.
+3. Selesaikan $\sqrt{4x-1}=5$.
+4. Selesaikan $\sqrt{5x+0}=6$.
+5. Selesaikan $\sqrt{6x+1}=3$.
+6. Selesaikan $\sqrt{2x+2}=4$.
+7. Selesaikan $\sqrt{3x+3}=5$.
+8. Selesaikan $\sqrt{4x-3}=6$.
+9. Selesaikan $\sqrt{5x-2}=3$.
+10. Selesaikan $\sqrt{6x-1}=4$.
+11. Selesaikan $\sqrt{2x+0}=5$.
+12. Selesaikan $\sqrt{3x+1}=6$.
+13. Selesaikan $\sqrt{4x+2}=3$.
+14. Selesaikan $\sqrt{5x+3}=4$.
+15. Selesaikan $\sqrt{6x-3}=5$.
+16. Selesaikan $\sqrt{2x-2}=6$.
+17. Selesaikan $\sqrt{3x-1}=3$.
+18. Selesaikan $\sqrt{4x+0}=4$.
+19. Selesaikan $\sqrt{5x+1}=5$.
+20. Selesaikan $\sqrt{6x+2}=6$.
+21. Selesaikan $\sqrt{2x+3}=-2$.
+22. Selesaikan $\sqrt{3x+4}=-3$.
+23. Selesaikan $\sqrt{4x+5}=-4$.
+24. Selesaikan $\sqrt{5x+6}=-5$.
+25. Selesaikan $\sqrt{2x+7}=-6$.
+26. Selesaikan $\sqrt{3x+8}=-2$.
+27. Selesaikan $\sqrt{4x+9}=-3$.
+28. Selesaikan $\sqrt{5x+10}=-4$.
+29. Selesaikan $\sqrt{2x+11}=-5$.
+30. Selesaikan $\sqrt{3x+12}=-6$.
+31. Selesaikan $2\sqrt{x-2}-4=0$.
+32. Selesaikan $3\sqrt{x-3}-9=0$.
+33. Selesaikan $4\sqrt{x-4}-16=0$.
+34. Selesaikan $5\sqrt{x-5}-25=0$.
+35. Selesaikan $6\sqrt{x-6}-12=0$.
+36. Selesaikan $2\sqrt{x-7}-6=0$.
+37. Selesaikan $3\sqrt{x-8}-12=0$.
+38. Selesaikan $4\sqrt{x-9}-20=0$.
+39. Selesaikan $5\sqrt{x-10}-10=0$.
+40. Selesaikan $6\sqrt{x-11}-18=0$.
+41. Selesaikan $2\sqrt{x-12}-8=0$.
+42. Selesaikan $3\sqrt{x-13}-15=0$.
+43. Bandingkan solusi $\sqrt{x-5}=0$ dan $\sqrt x-5=0$.
+44. Bandingkan solusi $\sqrt{x-6}=0$ dan $\sqrt x-6=0$.
+45. Bandingkan solusi $\sqrt{x-7}=0$ dan $\sqrt x-7=0$.
+46. Bandingkan solusi $\sqrt{x-8}=0$ dan $\sqrt x-8=0$.
+47. Bandingkan solusi $\sqrt{x-9}=0$ dan $\sqrt x-9=0$.
+48. Bandingkan solusi $\sqrt{x-10}=0$ dan $\sqrt x-10=0$.
+49. Bandingkan solusi $\sqrt{x-11}=0$ dan $\sqrt x-11=0$.
+50. Bandingkan solusi $\sqrt{x-12}=0$ dan $\sqrt x-12=0$.
+51. Bandingkan solusi $\sqrt{x-13}=0$ dan $\sqrt x-13=0$.
+52. Bandingkan solusi $\sqrt{x-14}=0$ dan $\sqrt x-14=0$.
+##### Tingkat 2 — Dua akar dan domain
+
+53. Selesaikan $\sqrt{3x+2}=\sqrt{1x+4}$.
+54. Selesaikan $\sqrt{4x+3}=\sqrt{2x+7}$.
+55. Selesaikan $\sqrt{5x+4}=\sqrt{3x+10}$.
+56. Selesaikan $\sqrt{6x+5}=\sqrt{4x+13}$.
+57. Selesaikan $\sqrt{7x+6}=\sqrt{5x+16}$.
+58. Selesaikan $\sqrt{3x+7}=\sqrt{1x+19}$.
+59. Selesaikan $\sqrt{4x+8}=\sqrt{2x+22}$.
+60. Selesaikan $\sqrt{5x+9}=\sqrt{3x+11}$.
+61. Selesaikan $\sqrt{6x+10}=\sqrt{4x+14}$.
+62. Selesaikan $\sqrt{7x+11}=\sqrt{5x+17}$.
+63. Selesaikan $\sqrt{3x+12}=\sqrt{1x+20}$.
+64. Selesaikan $\sqrt{4x+13}=\sqrt{2x+23}$.
+65. Selesaikan $\sqrt{5x+14}=\sqrt{3x+26}$.
+66. Selesaikan $\sqrt{6x+15}=\sqrt{4x+29}$.
+67. Selesaikan $\sqrt{7x+16}=\sqrt{5x+18}$.
+68. Selesaikan $\sqrt{3x+17}=\sqrt{1x+21}$.
+69. Selesaikan $\sqrt{4x+18}=\sqrt{2x+24}$.
+70. Selesaikan $\sqrt{5x+19}=\sqrt{3x+27}$.
+71. Selesaikan $\sqrt{6x+20}=\sqrt{4x+30}$.
+72. Selesaikan $\sqrt{7x+21}=\sqrt{5x+33}$.
+73. Selesaikan $\sqrt{3x+3}-\sqrt{1x-3}=0$.
+74. Selesaikan $\sqrt{4x+4}-\sqrt{2x-4}=0$.
+75. Selesaikan $\sqrt{5x+5}-\sqrt{3x-5}=0$.
+76. Selesaikan $\sqrt{6x+6}-\sqrt{4x-6}=0$.
+77. Selesaikan $\sqrt{7x+7}-\sqrt{5x-7}=0$.
+78. Selesaikan $\sqrt{3x+8}-\sqrt{1x-8}=0$.
+79. Selesaikan $\sqrt{4x+9}-\sqrt{2x-9}=0$.
+80. Selesaikan $\sqrt{5x+10}-\sqrt{3x-10}=0$.
+81. Selesaikan $\sqrt{6x+11}-\sqrt{4x-11}=0$.
+82. Selesaikan $\sqrt{7x+12}-\sqrt{5x-12}=0$.
+83. Selesaikan $\sqrt{4x-1}=\sqrt{4x-1}$ dan $\sqrt{4x-1}=\sqrt{4x-2}$.
+84. Selesaikan $\sqrt{5x-2}=\sqrt{5x-2}$ dan $\sqrt{5x-2}=\sqrt{5x-3}$.
+85. Selesaikan $\sqrt{6x-3}=\sqrt{6x-3}$ dan $\sqrt{6x-3}=\sqrt{6x-4}$.
+86. Selesaikan $\sqrt{7x-1}=\sqrt{7x-1}$ dan $\sqrt{7x-1}=\sqrt{7x-2}$.
+87. Selesaikan $\sqrt{8x-2}=\sqrt{8x-2}$ dan $\sqrt{8x-2}=\sqrt{8x-3}$.
+88. Selesaikan $\sqrt{9x-3}=\sqrt{9x-3}$ dan $\sqrt{9x-3}=\sqrt{9x-4}$.
+89. Selesaikan $\sqrt{10x-1}=\sqrt{10x-1}$ dan $\sqrt{10x-1}=\sqrt{10x-2}$.
+90. Selesaikan $\sqrt{11x-2}=\sqrt{11x-2}$ dan $\sqrt{11x-2}=\sqrt{11x-3}$.
+91. Selesaikan $\sqrt{12x-3}=\sqrt{12x-3}$ dan $\sqrt{12x-3}=\sqrt{12x-4}$.
+92. Selesaikan $\sqrt{13x-1}=\sqrt{13x-1}$ dan $\sqrt{13x-1}=\sqrt{13x-2}$.
+##### Tingkat 3 — Pergeseran dan tanda berlawanan
+
+93. Selesaikan $\sqrt{x+0}+\sqrt x=4$.
+94. Selesaikan $\sqrt{x+0}+\sqrt x=6$.
+95. Selesaikan $\sqrt{x+0}+\sqrt x=8$.
+96. Selesaikan $\sqrt{x+0}+\sqrt x=10$.
+97. Selesaikan $\sqrt{x+32}+\sqrt x=8$.
+98. Selesaikan $\sqrt{x-5}+\sqrt x=5$.
+99. Selesaikan $\sqrt{x-7}+\sqrt x=7$.
+100. Selesaikan $\sqrt{x-9}+\sqrt x=9$.
+101. Selesaikan $\sqrt{x+21}+\sqrt x=7$.
+102. Selesaikan $\sqrt{x+27}+\sqrt x=9$.
+103. Selesaikan $\sqrt{x-8}=5+\sqrt x$.
+104. Selesaikan $\sqrt{x-8}=4-\sqrt x$.
+105. Selesaikan $\sqrt{x+15}=3+\sqrt x$.
+106. Selesaikan $\sqrt{x+15}=3-\sqrt x$.
+107. Selesaikan $\sqrt{x-7}=2+2\sqrt x$.
+108. Selesaikan $\sqrt{x-7}=10-2\sqrt x$.
+109. Selesaikan $\sqrt{x-4}=3-\sqrt x$.
+110. Selesaikan $\sqrt{3x+4}=x$.
+111. Selesaikan $\sqrt{6x+13}=x+3$.
+##### Tingkat 4 — Model dan review
+
+112. Model $Q=200+15\sqrt{A+25}$. Berapa $Q$ untuk $A=39$, dan $A$ jika target 380?
+113. Model $S=40+9\sqrt{E+16}$. Hitung $S$ untuk $E=20$ dan $E$ untuk $S=130$.
+114. Model $f=1/(2\pi\sqrt{LC})$. Hitung $f$ jika $L=1/4$ H dan $C=1/400$ F, lalu $L$ jika $C=1/400$ F dan $f=5/\pi$ Hz.
+115. Model $F=360/r^2$ dengan $r>0$. Berapa $F$ untuk $r=6$ cm dan $r$ jika $F=40$?
+116. Model aliran $V=8\sqrt h$ ft/s, $h$ ft. Hitung untuk $h=49$ serta tinggi saat $V=48$ ft/s.
+117. Pendulum $T=2\pi\sqrt{L/32}$ s. Hitung jika $L=2$ ft dan panjang saat $T=2\pi$ s.
+118. $K=mv^2/2$. Berapa energi untuk $m=8$ kg dan kelajuan 3 m/s? Jika $K=100$ J, massa sama, berapa kelajuan?
+119. Sederhanakan $(x^2(x+1)^3)^3/[x^{-1}(x+1)^{-2}]$ dengan domain.
+120. Klasifikasikan $x+8=x+8$, $x+8=x+7$, $2x+8=12$.
+121. Apa tanda kemiringan garis turun ke kanan, horizontal, naik ke kanan dan vertikal?
+122. Sederhanakan $\sqrt{(x-6)^8(x+3)^6}$.
+123. Kalikan $(6-\sqrt{11})(2+\sqrt{11})$.
+
+#### 9. Pembahasan latihan
+
+1. Domain $2x-3\ge0$. Kuadrat: $2x=12$. $x=\frac{12}{2}$; radikan 9, akar 3, cocok.
+2. Domain $3x-2\ge0$. Kuadrat: $3x=18$. $x=\frac{18}{3}$; radikan 16, akar 4, cocok.
+3. Domain $4x-1\ge0$. Kuadrat: $4x=26$. $x=\frac{26}{4}$; radikan 25, akar 5, cocok.
+4. Domain $5x+0\ge0$. Kuadrat: $5x=36$. $x=\frac{36}{5}$; radikan 36, akar 6, cocok.
+5. Domain $6x+1\ge0$. Kuadrat: $6x=8$. $x=\frac{8}{6}$; radikan 9, akar 3, cocok.
+6. Domain $2x+2\ge0$. Kuadrat: $2x=14$. $x=\frac{14}{2}$; radikan 16, akar 4, cocok.
+7. Domain $3x+3\ge0$. Kuadrat: $3x=22$. $x=\frac{22}{3}$; radikan 25, akar 5, cocok.
+8. Domain $4x-3\ge0$. Kuadrat: $4x=39$. $x=\frac{39}{4}$; radikan 36, akar 6, cocok.
+9. Domain $5x-2\ge0$. Kuadrat: $5x=11$. $x=\frac{11}{5}$; radikan 9, akar 3, cocok.
+10. Domain $6x-1\ge0$. Kuadrat: $6x=17$. $x=\frac{17}{6}$; radikan 16, akar 4, cocok.
+11. Domain $2x+0\ge0$. Kuadrat: $2x=25$. $x=\frac{25}{2}$; radikan 25, akar 5, cocok.
+12. Domain $3x+1\ge0$. Kuadrat: $3x=35$. $x=\frac{35}{3}$; radikan 36, akar 6, cocok.
+13. Domain $4x+2\ge0$. Kuadrat: $4x=7$. $x=\frac{7}{4}$; radikan 9, akar 3, cocok.
+14. Domain $5x+3\ge0$. Kuadrat: $5x=13$. $x=\frac{13}{5}$; radikan 16, akar 4, cocok.
+15. Domain $6x-3\ge0$. Kuadrat: $6x=28$. $x=\frac{28}{6}$; radikan 25, akar 5, cocok.
+16. Domain $2x-2\ge0$. Kuadrat: $2x=38$. $x=\frac{38}{2}$; radikan 36, akar 6, cocok.
+17. Domain $3x-1\ge0$. Kuadrat: $3x=10$. $x=\frac{10}{3}$; radikan 9, akar 3, cocok.
+18. Domain $4x+0\ge0$. Kuadrat: $4x=16$. $x=\frac{16}{4}$; radikan 16, akar 4, cocok.
+19. Domain $5x+1\ge0$. Kuadrat: $5x=24$. $x=\frac{24}{5}$; radikan 25, akar 5, cocok.
+20. Domain $6x+2\ge0$. Kuadrat: $6x=34$. $x=\frac{34}{6}$; radikan 36, akar 6, cocok.
+21. Domain $x\ge-3/2$, tetapi akar utama tak negatif dan kanan negatif. Himpunan kosong; calon hasil kuadrat akan gagal.
+22. Domain $x\ge-4/3$, tetapi akar utama tak negatif dan kanan negatif. Himpunan kosong; calon hasil kuadrat akan gagal.
+23. Domain $x\ge-5/4$, tetapi akar utama tak negatif dan kanan negatif. Himpunan kosong; calon hasil kuadrat akan gagal.
+24. Domain $x\ge-6/5$, tetapi akar utama tak negatif dan kanan negatif. Himpunan kosong; calon hasil kuadrat akan gagal.
+25. Domain $x\ge-7/2$, tetapi akar utama tak negatif dan kanan negatif. Himpunan kosong; calon hasil kuadrat akan gagal.
+26. Domain $x\ge-8/3$, tetapi akar utama tak negatif dan kanan negatif. Himpunan kosong; calon hasil kuadrat akan gagal.
+27. Domain $x\ge-9/4$, tetapi akar utama tak negatif dan kanan negatif. Himpunan kosong; calon hasil kuadrat akan gagal.
+28. Domain $x\ge-10/5$, tetapi akar utama tak negatif dan kanan negatif. Himpunan kosong; calon hasil kuadrat akan gagal.
+29. Domain $x\ge-11/2$, tetapi akar utama tak negatif dan kanan negatif. Himpunan kosong; calon hasil kuadrat akan gagal.
+30. Domain $x\ge-12/3$, tetapi akar utama tak negatif dan kanan negatif. Himpunan kosong; calon hasil kuadrat akan gagal.
+31. Isolasi akar $=\ 2$, sehingga $x=6$. Cek: akar 2, sisi asli 4-4=0.
+32. Isolasi akar $=\ 3$, sehingga $x=12$. Cek: akar 3, sisi asli 9-9=0.
+33. Isolasi akar $=\ 4$, sehingga $x=20$. Cek: akar 4, sisi asli 16-16=0.
+34. Isolasi akar $=\ 5$, sehingga $x=30$. Cek: akar 5, sisi asli 25-25=0.
+35. Isolasi akar $=\ 2$, sehingga $x=10$. Cek: akar 2, sisi asli 12-12=0.
+36. Isolasi akar $=\ 3$, sehingga $x=16$. Cek: akar 3, sisi asli 6-6=0.
+37. Isolasi akar $=\ 4$, sehingga $x=24$. Cek: akar 4, sisi asli 12-12=0.
+38. Isolasi akar $=\ 5$, sehingga $x=34$. Cek: akar 5, sisi asli 20-20=0.
+39. Isolasi akar $=\ 2$, sehingga $x=14$. Cek: akar 2, sisi asli 10-10=0.
+40. Isolasi akar $=\ 3$, sehingga $x=20$. Cek: akar 3, sisi asli 18-18=0.
+41. Isolasi akar $=\ 4$, sehingga $x=28$. Cek: akar 4, sisi asli 8-8=0.
+42. Isolasi akar $=\ 5$, sehingga $x=38$. Cek: akar 5, sisi asli 15-15=0.
+43. Pertama $x=5$ (radikan nol); kedua $x=25$ (akar 5). Keduanya memenuhi domain masing-masing.
+44. Pertama $x=6$ (radikan nol); kedua $x=36$ (akar 6). Keduanya memenuhi domain masing-masing.
+45. Pertama $x=7$ (radikan nol); kedua $x=49$ (akar 7). Keduanya memenuhi domain masing-masing.
+46. Pertama $x=8$ (radikan nol); kedua $x=64$ (akar 8). Keduanya memenuhi domain masing-masing.
+47. Pertama $x=9$ (radikan nol); kedua $x=81$ (akar 9). Keduanya memenuhi domain masing-masing.
+48. Pertama $x=10$ (radikan nol); kedua $x=100$ (akar 10). Keduanya memenuhi domain masing-masing.
+49. Pertama $x=11$ (radikan nol); kedua $x=121$ (akar 11). Keduanya memenuhi domain masing-masing.
+50. Pertama $x=12$ (radikan nol); kedua $x=144$ (akar 12). Keduanya memenuhi domain masing-masing.
+51. Pertama $x=13$ (radikan nol); kedua $x=169$ (akar 13). Keduanya memenuhi domain masing-masing.
+52. Pertama $x=14$ (radikan nol); kedua $x=196$ (akar 14). Keduanya memenuhi domain masing-masing.
+53. Samakan radikan pada irisan domain: $2x=2$, jadi $x=1$. Kedua radikan 5, positif, sehingga cek lulus.
+54. Samakan radikan pada irisan domain: $2x=4$, jadi $x=2$. Kedua radikan 11, positif, sehingga cek lulus.
+55. Samakan radikan pada irisan domain: $2x=6$, jadi $x=3$. Kedua radikan 19, positif, sehingga cek lulus.
+56. Samakan radikan pada irisan domain: $2x=8$, jadi $x=4$. Kedua radikan 29, positif, sehingga cek lulus.
+57. Samakan radikan pada irisan domain: $2x=10$, jadi $x=5$. Kedua radikan 41, positif, sehingga cek lulus.
+58. Samakan radikan pada irisan domain: $2x=12$, jadi $x=6$. Kedua radikan 25, positif, sehingga cek lulus.
+59. Samakan radikan pada irisan domain: $2x=14$, jadi $x=7$. Kedua radikan 36, positif, sehingga cek lulus.
+60. Samakan radikan pada irisan domain: $2x=2$, jadi $x=1$. Kedua radikan 14, positif, sehingga cek lulus.
+61. Samakan radikan pada irisan domain: $2x=4$, jadi $x=2$. Kedua radikan 22, positif, sehingga cek lulus.
+62. Samakan radikan pada irisan domain: $2x=6$, jadi $x=3$. Kedua radikan 32, positif, sehingga cek lulus.
+63. Samakan radikan pada irisan domain: $2x=8$, jadi $x=4$. Kedua radikan 24, positif, sehingga cek lulus.
+64. Samakan radikan pada irisan domain: $2x=10$, jadi $x=5$. Kedua radikan 33, positif, sehingga cek lulus.
+65. Samakan radikan pada irisan domain: $2x=12$, jadi $x=6$. Kedua radikan 44, positif, sehingga cek lulus.
+66. Samakan radikan pada irisan domain: $2x=14$, jadi $x=7$. Kedua radikan 57, positif, sehingga cek lulus.
+67. Samakan radikan pada irisan domain: $2x=2$, jadi $x=1$. Kedua radikan 23, positif, sehingga cek lulus.
+68. Samakan radikan pada irisan domain: $2x=4$, jadi $x=2$. Kedua radikan 23, positif, sehingga cek lulus.
+69. Samakan radikan pada irisan domain: $2x=6$, jadi $x=3$. Kedua radikan 30, positif, sehingga cek lulus.
+70. Samakan radikan pada irisan domain: $2x=8$, jadi $x=4$. Kedua radikan 39, positif, sehingga cek lulus.
+71. Samakan radikan pada irisan domain: $2x=10$, jadi $x=5$. Kedua radikan 50, positif, sehingga cek lulus.
+72. Samakan radikan pada irisan domain: $2x=12$, jadi $x=6$. Kedua radikan 63, positif, sehingga cek lulus.
+73. Kuadrat setelah isolasi: $2x=-6$, calon $x=-3$. Radikan kedua negatif pada calon itu, jadi kosong.
+74. Kuadrat setelah isolasi: $2x=-8$, calon $x=-4$. Radikan kedua negatif pada calon itu, jadi kosong.
+75. Kuadrat setelah isolasi: $2x=-10$, calon $x=-5$. Radikan kedua negatif pada calon itu, jadi kosong.
+76. Kuadrat setelah isolasi: $2x=-12$, calon $x=-6$. Radikan kedua negatif pada calon itu, jadi kosong.
+77. Kuadrat setelah isolasi: $2x=-14$, calon $x=-7$. Radikan kedua negatif pada calon itu, jadi kosong.
+78. Kuadrat setelah isolasi: $2x=-16$, calon $x=-8$. Radikan kedua negatif pada calon itu, jadi kosong.
+79. Kuadrat setelah isolasi: $2x=-18$, calon $x=-9$. Radikan kedua negatif pada calon itu, jadi kosong.
+80. Kuadrat setelah isolasi: $2x=-20$, calon $x=-10$. Radikan kedua negatif pada calon itu, jadi kosong.
+81. Kuadrat setelah isolasi: $2x=-22$, calon $x=-11$. Radikan kedua negatif pada calon itu, jadi kosong.
+82. Kuadrat setelah isolasi: $2x=-24$, calon $x=-12$. Radikan kedua negatif pada calon itu, jadi kosong.
+83. Identitas pertama pada $x\ge1/4$; kedua kontradiksi 1≠2 setelah menyamakan radikan, sehingga kosong.
+84. Identitas pertama pada $x\ge2/5$; kedua kontradiksi 2≠3 setelah menyamakan radikan, sehingga kosong.
+85. Identitas pertama pada $x\ge3/6$; kedua kontradiksi 3≠4 setelah menyamakan radikan, sehingga kosong.
+86. Identitas pertama pada $x\ge1/7$; kedua kontradiksi 1≠2 setelah menyamakan radikan, sehingga kosong.
+87. Identitas pertama pada $x\ge2/8$; kedua kontradiksi 2≠3 setelah menyamakan radikan, sehingga kosong.
+88. Identitas pertama pada $x\ge3/9$; kedua kontradiksi 3≠4 setelah menyamakan radikan, sehingga kosong.
+89. Identitas pertama pada $x\ge1/10$; kedua kontradiksi 1≠2 setelah menyamakan radikan, sehingga kosong.
+90. Identitas pertama pada $x\ge2/11$; kedua kontradiksi 2≠3 setelah menyamakan radikan, sehingga kosong.
+91. Identitas pertama pada $x\ge3/12$; kedua kontradiksi 3≠4 setelah menyamakan radikan, sehingga kosong.
+92. Identitas pertama pada $x\ge1/13$; kedua kontradiksi 1≠2 setelah menyamakan radikan, sehingga kosong.
+93. Domain kedua akar; isolasi akar pertama, sisi kanan harus nonnegatif. Kuadrat: $2(4)\sqrt x=16$, maka $\sqrt x=2$ dan $x=4$. Cek: akar pertama 2, kedua 2, jumlah 4.
+94. Domain kedua akar; isolasi akar pertama, sisi kanan harus nonnegatif. Kuadrat: $2(6)\sqrt x=36$, maka $\sqrt x=3$ dan $x=9$. Cek: akar pertama 3, kedua 3, jumlah 6.
+95. Domain kedua akar; isolasi akar pertama, sisi kanan harus nonnegatif. Kuadrat: $2(8)\sqrt x=64$, maka $\sqrt x=4$ dan $x=16$. Cek: akar pertama 4, kedua 4, jumlah 8.
+96. Domain kedua akar; isolasi akar pertama, sisi kanan harus nonnegatif. Kuadrat: $2(10)\sqrt x=100$, maka $\sqrt x=5$ dan $x=25$. Cek: akar pertama 5, kedua 5, jumlah 10.
+97. Domain kedua akar; isolasi akar pertama, sisi kanan harus nonnegatif. Kuadrat: $2(8)\sqrt x=32$, maka $\sqrt x=2$ dan $x=4$. Cek: akar pertama 6, kedua 2, jumlah 8.
+98. Domain kedua akar; isolasi akar pertama, sisi kanan harus nonnegatif. Kuadrat: $2(5)\sqrt x=30$, maka $\sqrt x=3$ dan $x=9$. Cek: akar pertama 2, kedua 3, jumlah 5.
+99. Domain kedua akar; isolasi akar pertama, sisi kanan harus nonnegatif. Kuadrat: $2(7)\sqrt x=56$, maka $\sqrt x=4$ dan $x=16$. Cek: akar pertama 3, kedua 4, jumlah 7.
+100. Domain kedua akar; isolasi akar pertama, sisi kanan harus nonnegatif. Kuadrat: $2(9)\sqrt x=90$, maka $\sqrt x=5$ dan $x=25$. Cek: akar pertama 4, kedua 5, jumlah 9.
+101. Domain kedua akar; isolasi akar pertama, sisi kanan harus nonnegatif. Kuadrat: $2(7)\sqrt x=28$, maka $\sqrt x=2$ dan $x=4$. Cek: akar pertama 5, kedua 2, jumlah 7.
+102. Domain kedua akar; isolasi akar pertama, sisi kanan harus nonnegatif. Kuadrat: $2(9)\sqrt x=54$, maka $\sqrt x=3$ dan $x=9$. Cek: akar pertama 6, kedua 3, jumlah 9.
+103. $x\ge8$, kiri lebih kecil dari $\sqrt x$, kanan lebih besar, jadi kosong.
+104. $8\le x\le16$. Kuadrat $x-8=16-8\sqrt x+x$, jadi $\sqrt x=3,x=9$. Cek $1=4-3$.
+105. Kuadrat $x+15=x+9+6\sqrt x$, $\sqrt x=1,x=1$. Cek $\sqrt{16}=4$.
+106. Kiri setidaknya $\sqrt{15}>3$, kanan paling besar 3: kosong.
+107. Domain $x\ge7$, kiri lebih kecil dari $\sqrt x$ dan kanan lebih besar: kosong.
+108. $t=\sqrt x\ge\sqrt7,t\le5$. Kuadrat $3t^2-40t+107=0$, akar $t=(20\pm\sqrt{79})/3$. Yang plus lebih besar 5; yang minus antara $\sqrt7$ dan 5. Solusi $x=((20-\sqrt{79})/3)^2$; kuadrat ekuivalen karena kedua sisi nonnegatif pada domain.
+109. $4\le x\le9$, kuadrat $\sqrt x=13/6$, $x=169/36$. Cek $\sqrt{25/36}=5/6=3-13/6$.
+110. $x\ge0$; kuadrat $(x-4)(x+1)=0$. Hanya $4$ lolos: $\sqrt{16}=4$.
+111. Kuadrat $x^2=4$, calon ±2. Untuk $2$, $\sqrt{25}=5$; untuk $-2$, $\sqrt1=1$. Keduanya lolos.
+112. $Q=200+15(8)=320$; target akar 12, $A=144-25=119$, cek $Q=380$.
+113. $S=94$; akar target 10, $E=100-16=84$.
+114. $\sqrt{LC}=1/40$, $f=20/\pi$ Hz. Akar target $1/10$; $L=(1/100)/(1/400)=4$ H.
+115. $F=10$; $r^2=9$, jarak positif $r=3$ cm.
+116. $V=56$ ft/s; $h=(48/8)^2=36$ ft.
+117. $T=\pi/2$ s; akar 1, $L=32$ ft.
+118. $K=36$ J; $v^2=25$, kelajuan 5 m/s, komponen bertanda dapat ±5.
+119. $x^7(x+1)^{11}$; $x\ne0,-1$.
+120. Identitas; kontradiksi; bersyarat dengan $x=2$.
+121. Negatif; nol; positif; tidak terdefinisi.
+122. $(x-6)^4|x+3|^3$ untuk semua real.
+123. $12+6\sqrt{11}-2\sqrt{11}-11=1+4\sqrt{11}$.
+
+#### 10. Evaluasi penguasaan (25 soal)
+
+Kerjakan secara mandiri; syarat lulus yang disarankan 80% serta tanpa kesalahan kritis domain/tanda. Bila perlu ulangi bagian remediasi.
+
+1. Selesaikan $\sqrt{6u-8}=5$.
+2. Selesaikan $\sqrt{7u-9}=6$.
+3. Selesaikan $\sqrt{8u-10}=7$.
+4. Selesaikan $\sqrt{9u-11}=8$.
+5. Selesaikan $\sqrt{10u-12}=5$.
+6. Selesaikan $\sqrt{11u-13}=6$.
+7. Selesaikan $\sqrt{12u-14}=7$.
+8. Selesaikan $\sqrt{13u-15}=8$.
+9. Selesaikan $\sqrt{3z+4}-\sqrt{1z+18}=0$.
+10. Selesaikan $\sqrt{4z+5}-\sqrt{2z+21}=0$.
+11. Selesaikan $\sqrt{5z+6}-\sqrt{3z+24}=0$.
+12. Selesaikan $\sqrt{6z+7}-\sqrt{4z+27}=0$.
+13. Selesaikan $\sqrt{7z+8}-\sqrt{5z+30}=0$.
+14. Selesaikan $\sqrt{8z+9}-\sqrt{6z+33}=0$.
+15. Selesaikan $\sqrt{4u-1}=-8$.
+16. Selesaikan $\sqrt{x-9}=5-\sqrt x$.
+17. Selesaikan $\sqrt{x+21}=3-\sqrt x$.
+18. Selesaikan $\sqrt{x+21}=3+\sqrt x$.
+19. Model produksi $Q=500+5\sqrt{A+49}$; cari $A$ untuk 560 dan tentukan apakah target 501 bisa dicapai tepat oleh pekerja nonnegatif.
+20. Model $f=1/(2\pi\sqrt{LC})$; $f=2/\pi$ Hz, $C=1/64$ F; cari $L$.
+21. Model $F=720/r^2$; $F=20$, cari jarak positif.
+22. Model $V=8\sqrt h$; tinggi saat $V=72$ ft/s.
+23. Model $T=2\pi\sqrt{L/32}$; periode $\pi/4$ s, cari panjang.
+24. Energi 96 J, massa 12 kg. Kelajuan dan kemungkinan komponen kecepatan?
+25. Sederhanakan $\sqrt{(a+7)^4(a-2)^{10}}$.
+
+#### 11. Pembahasan evaluasi (buka sesudah selesai)
+
+1. $u=\frac{33}{6}$; radikan 25, akar 5, lolos.
+2. $u=\frac{45}{7}$; radikan 36, akar 6, lolos.
+3. $u=\frac{59}{8}$; radikan 49, akar 7, lolos.
+4. $u=\frac{75}{9}$; radikan 64, akar 8, lolos.
+5. $u=\frac{37}{10}$; radikan 25, akar 5, lolos.
+6. $u=\frac{49}{11}$; radikan 36, akar 6, lolos.
+7. $u=\frac{63}{12}$; radikan 49, akar 7, lolos.
+8. $u=\frac{79}{13}$; radikan 64, akar 8, lolos.
+9. $2z=14$ sehingga $z=7$. Kedua radikan 25; cek lolos.
+10. $2z=16$ sehingga $z=8$. Kedua radikan 37; cek lolos.
+11. $2z=18$ sehingga $z=9$. Kedua radikan 51; cek lolos.
+12. $2z=20$ sehingga $z=10$. Kedua radikan 67; cek lolos.
+13. $2z=22$ sehingga $z=11$. Kedua radikan 85; cek lolos.
+14. $2z=24$ sehingga $z=12$. Kedua radikan 105; cek lolos.
+15. Kosong: akar utama tidak negatif.
+16. $9\le x\le25$; kuadrat $\sqrt x=17/5$, $x=289/25$, cek $\sqrt{64/25}=8/5=5-17/5$.
+17. Kosong: kiri ≥$\sqrt{21}>3$, kanan ≤3.
+18. $\sqrt x=2$, $x=4$, cek 5=3+2.
+19. Akar target 12, $A=95$. Target 501 butuh akar 1/5, $A=1/25-49<0$; mustahil.
+20. Akar 1/4, $LC=1/16$, $L=4$ H.
+21. $r^2=36$, $r=6$.
+22. $h=81$ ft.
+23. Akar $1/8$, $L=32/64=1/2$ ft.
+24. $v^2=16$; kelajuan 4 m/s, komponen ±4 m/s.
+25. $(a+7)^2|a-2|^5$ untuk semua real.
+
+#### 12. Ringkasan dan remediasi
+
+Kesalahan kritis adalah mengkuadratkan tanpa menyeleksi calon, membuang titik domain asal atau menganggap angka model adalah pengukuran. Ulangi §2 untuk tanda; §3–5 untuk isolasi; §6 untuk domain fisik; §7 untuk review. Berikutnya paket E9 yang menghubungkan semua operasi akar dan persamaan dengan asesmen terintegrasi.
+
 ### High School Geometry
 
 [Peta geometri sekolah](books/basic-math/geometry/README.md)

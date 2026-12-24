@@ -2530,5 +2530,263 @@
       }
     ],
     "audit": "Hukum hasil bagi, denominator positif, angka/pecahan/monomial/kelompok, faktor polinomial dan numerator nol, konjugat angka/peubah dan cabang konjugat nol, seluruh review. R2 §§9.4–9.5 hlm. 677–691 dibaca utuh hingga heading §9.6 (PDF 685–699), jawaban relevan hlm. 717–721 dibaca tanpa menutup S9; visual hlm. 679, 683, 690–691 termasuk contoh distribusi berbentuk gambar dan grafik review. R1 Bab 3 §2 hlm. 67–70 ditinjau untuk rasionalisasi kedua arah, tetap terbuka sampai produk/invers dan persamaan akar utuh. Ditutup dua seksi R2 setelah audit sifat produk/hasil bagi dua arah, pilihan simplify-first/multiply-first, angka/koefisien/tanda/multipeubah, tiga faktor, kelompok tinggi dan indeks simbolik, distribusi terhadap jumlah/selisih, quotient akar dan pecahan, faktor denominator/numerator polinomial, numerator nol, konjugat angka dan peubah serta radikal dua komponen, rasionalisasi satu akar dan konjugat, domain asal dan cabang konjugat nol (9.338/340), seluruh sepuluh review (faktor, kemiringan, produk/pembagian rasional, akar genap/ganjil, pangkat, pertidaksamaan majemuk kosong, grafik, akar utama dan kuadrat). Bukti domain dan rasionalisasi pembilang R1 merupakan pendalaman. 152 latihan, 25 evaluasi, 177 pembahasan, 131 pemeriksaan simbolik eksak, 393 substitusi, 23 cek konjugat, 58 formula narasi/manual dan 19 instansiasi indeks; soal konsep ditinjau."
+  },
+  "R2 9.6": {
+    "source_pages": "R2 Ellis–Burzynski 2009/PDF 2010 §9.6 hlm. 691–699 (PDF 699–707), visual hlm. 694, jawaban hlm. 721–723",
+    "manuscript": [
+      {
+        "path": "books/basic-math/ch03-03c-radical-sums-inverse.md",
+        "heading": "1. Suku sejenis: jangan menjumlahkan di bawah tanda akar"
+      },
+      {
+        "path": "books/basic-math/ch03-03c-radical-sums-inverse.md",
+        "heading": "2. Sederhanakan setiap radikal dahulu"
+      },
+      {
+        "path": "books/basic-math/ch03-03c-radical-sums-inverse.md",
+        "heading": "3. Distribusi monomial dan binomial"
+      },
+      {
+        "path": "books/basic-math/ch03-03c-radical-sums-inverse.md",
+        "heading": "4. Kuadrat binomial dan pasangan konjugat"
+      },
+      {
+        "path": "books/basic-math/ch03-03c-radical-sums-inverse.md",
+        "heading": "5. Membagi dua binomial radikal"
+      },
+      {
+        "path": "books/basic-math/ch03-03c-radical-sums-inverse.md",
+        "heading": "6. Bentuk a + b akar d dan invers (pendalaman R1)"
+      },
+      {
+        "path": "books/basic-math/ch03-03c-radical-sums-inverse.md",
+        "heading": "7. Rasionalkan pembilang juga, tetapi awasi cabangnya"
+      },
+      {
+        "path": "books/basic-math/ch03-03c-radical-sums-inverse.md",
+        "heading": "8. Review sumber dan jembatan"
+      },
+      {
+        "path": "books/basic-math/ch03-03c-radical-sums-inverse.md",
+        "heading": "9. Latihan bertingkat (137 soal)"
+      },
+      {
+        "path": "books/basic-math/ch03-03c-radical-sums-inverse.md",
+        "heading": "10. Pembahasan latihan"
+      },
+      {
+        "path": "books/basic-math/ch03-03c-radical-sums-inverse.md",
+        "heading": "11. Evaluasi penguasaan (25 soal)"
+      },
+      {
+        "path": "books/basic-math/ch03-03c-radical-sums-inverse.md",
+        "heading": "12. Pembahasan evaluasi (buka sesudah selesai)"
+      },
+      {
+        "path": "books/basic-math/ch03-03c-radical-sums-inverse.md",
+        "heading": "13. Ringkasan dan remediasi"
+      }
+    ],
+    "audit": "R2 §9.6 hlm. 691–699 (PDF 699–707) dibaca utuh hingga §9.7; jawaban relevan hlm. 721–723; visual hlm. 694 memeriksa gambar distribusi. Semua keluarga jumlah/selisih radikal sejenis/tidak sejenis, simplifikasi lebih dulu, koefisien/pangkat/multipeubah dan tanda, distribusi mono/bino dan dua binomial dengan radikan berbeda, kuadrat, konjugat, rasionalisasi pembagian binomial/monomial dan semua lima review dicakup. R1 produk/invers bentuk a+b√d, keunikan jika d bukan kuadrat, batas koefisien rasional, pembilang dan penyebut seluruh keluarga dua arah, termasuk konjugat nol serta pembuktian jarak dan nilai mutlak merupakan pendalaman. 137 latihan, 25 evaluasi, 162 jawaban. Audit gabungan: 181 cek simbolik eksak dan 543 substitusi; 166 cek himpunan solusi/domain (domain real dan verifikasi calon, tidak mengandalkan solveset tanpa filter); 124 cek aplikasi/konjugat eksak; formula narasi serta soal konsep ditinjau. 260 latihan +50 evaluasi, 310 jawaban. "
+  },
+  "R2 9.7": {
+    "source_pages": "R2 Ellis–Burzynski 2009/PDF 2010 §9.7 hlm. 699–704 (PDF 707–712), visual 702–704, jawaban hlm. 723–724",
+    "manuscript": [
+      {
+        "path": "books/basic-math/ch03-04a-radical-equations.md",
+        "heading": "1. Akar di dalam persamaan: ia adalah fungsi dengan syarat"
+      },
+      {
+        "path": "books/basic-math/ch03-04a-radical-equations.md",
+        "heading": "2. Mengapa mengkuadratkan tidak selalu dapat dibalik?"
+      },
+      {
+        "path": "books/basic-math/ch03-04a-radical-equations.md",
+        "heading": "3. Bentuk satu akar dan pergeseran"
+      },
+      {
+        "path": "books/basic-math/ch03-04a-radical-equations.md",
+        "heading": "4. Dua akar utama: kesamaan, selisih, domain dan identitas"
+      },
+      {
+        "path": "books/basic-math/ch03-04a-radical-equations.md",
+        "heading": "5. Akar di kedua sisi dengan konstanta: dua tahap dan tanda (R1)"
+      },
+      {
+        "path": "books/basic-math/ch03-04a-radical-equations.md",
+        "heading": "6. Tujuh keluarga aplikasi: model bukan hukum tanpa batas"
+      },
+      {
+        "path": "books/basic-math/ch03-04a-radical-equations.md",
+        "heading": "7. Review lima keterampilan sebelumnya"
+      },
+      {
+        "path": "books/basic-math/ch03-04a-radical-equations.md",
+        "heading": "8. Latihan bertingkat (123 soal)"
+      },
+      {
+        "path": "books/basic-math/ch03-04a-radical-equations.md",
+        "heading": "9. Pembahasan latihan"
+      },
+      {
+        "path": "books/basic-math/ch03-04a-radical-equations.md",
+        "heading": "10. Evaluasi penguasaan (25 soal)"
+      },
+      {
+        "path": "books/basic-math/ch03-04a-radical-equations.md",
+        "heading": "11. Pembahasan evaluasi (buka sesudah selesai)"
+      },
+      {
+        "path": "books/basic-math/ch03-04a-radical-equations.md",
+        "heading": "12. Ringkasan dan remediasi"
+      }
+    ],
+    "audit": "R2 §9.7 hlm. 699–704 (PDF 707–712) dibaca utuh hingga heading §9.8, visual hlm. 702–704 memastikan cakupan akar, rumus aplikasi dan review, jawaban hlm. 723–724. Semua bentuk akar satu/dua, pergeseran konstanta, kanan positif/negatif/nol/peubah, domain irisan, solusi semu, identitas/kontradiksi, tanda, pengecekan asli, tujuh keluarga aplikasi dua arah (produksi, penjualan, LC ideal, inverse square, aliran, pendulum, energi) dan lima review; R1 persamaan dengan dua akar dan offset ± serta koefisien 1/2, solusi rasional dan kosong; 123 latihan, 25 evaluasi, 148 jawaban. Model ideal tidak dinyatakan telah teruji secara empiris. Audit gabungan: 181 cek simbolik eksak dan 543 substitusi; 166 cek himpunan solusi/domain (domain real dan verifikasi calon, tidak mengandalkan solveset tanpa filter); 124 cek aplikasi/konjugat eksak; formula narasi serta soal konsep ditinjau. 260 latihan +50 evaluasi, 310 jawaban. "
+  },
+  "R1 3.2": {
+    "source_pages": "R1 Lang, Basic Mathematics Bab 3 §2 hlm. 64–70 (PDF 80–86, hingga §3), visual hlm. 69–70",
+    "manuscript": [
+      {
+        "path": "books/basic-math/ch02-01-real.md",
+        "heading": "4. Urutan, tanda, dan sifat kepositifan"
+      },
+      {
+        "path": "books/basic-math/ch02-01-real.md",
+        "heading": "7. Nilai mutlak: jarak tanpa arah"
+      },
+      {
+        "path": "books/basic-math/ch02-01-real.md",
+        "heading": "8. Jarak dua titik, persamaan nilai mutlak, dan pengukuran"
+      },
+      {
+        "path": "books/basic-math/ch02-01b-laws.md",
+        "heading": "5. Menurunkan aturan tanda dan urutan tanpa menghafal"
+      },
+      {
+        "path": "books/basic-math/ch03-03a-square-roots.md",
+        "heading": "1. Akar adalah pertanyaan yang dibalik"
+      },
+      {
+        "path": "books/basic-math/ch03-03a-square-roots.md",
+        "heading": "9. Dua pemeriksaan independen: kuadrat dan domain"
+      },
+      {
+        "path": "books/basic-math/ch03-03b-radical-products-quotients.md",
+        "heading": "5. Pembagian akar: bagi langsung atau rasionalkan lebih awal"
+      },
+      {
+        "path": "books/basic-math/ch03-03b-radical-products-quotients.md",
+        "heading": "6. Konjugat: mengapa dua pilihan tanda menghilangkan radikal denominator"
+      },
+      {
+        "path": "books/basic-math/ch03-03b-radical-products-quotients.md",
+        "heading": "7. Konjugat nol: syarat yang sering terlupakan"
+      },
+      {
+        "path": "books/basic-math/ch03-03b-radical-products-quotients.md",
+        "heading": "8. R1: rasionalisasi pembilang juga sah"
+      },
+      {
+        "path": "books/basic-math/ch03-03c-radical-sums-inverse.md",
+        "heading": "1. Suku sejenis: jangan menjumlahkan di bawah tanda akar"
+      },
+      {
+        "path": "books/basic-math/ch03-03c-radical-sums-inverse.md",
+        "heading": "2. Sederhanakan setiap radikal dahulu"
+      },
+      {
+        "path": "books/basic-math/ch03-03c-radical-sums-inverse.md",
+        "heading": "3. Distribusi monomial dan binomial"
+      },
+      {
+        "path": "books/basic-math/ch03-03c-radical-sums-inverse.md",
+        "heading": "4. Kuadrat binomial dan pasangan konjugat"
+      },
+      {
+        "path": "books/basic-math/ch03-03c-radical-sums-inverse.md",
+        "heading": "5. Membagi dua binomial radikal"
+      },
+      {
+        "path": "books/basic-math/ch03-03c-radical-sums-inverse.md",
+        "heading": "6. Bentuk a + b akar d dan invers (pendalaman R1)"
+      },
+      {
+        "path": "books/basic-math/ch03-03c-radical-sums-inverse.md",
+        "heading": "7. Rasionalkan pembilang juga, tetapi awasi cabangnya"
+      },
+      {
+        "path": "books/basic-math/ch03-03c-radical-sums-inverse.md",
+        "heading": "8. Review sumber dan jembatan"
+      },
+      {
+        "path": "books/basic-math/ch03-03c-radical-sums-inverse.md",
+        "heading": "9. Latihan bertingkat (137 soal)"
+      },
+      {
+        "path": "books/basic-math/ch03-03c-radical-sums-inverse.md",
+        "heading": "10. Pembahasan latihan"
+      },
+      {
+        "path": "books/basic-math/ch03-03c-radical-sums-inverse.md",
+        "heading": "11. Evaluasi penguasaan (25 soal)"
+      },
+      {
+        "path": "books/basic-math/ch03-03c-radical-sums-inverse.md",
+        "heading": "12. Pembahasan evaluasi (buka sesudah selesai)"
+      },
+      {
+        "path": "books/basic-math/ch03-03c-radical-sums-inverse.md",
+        "heading": "13. Ringkasan dan remediasi"
+      },
+      {
+        "path": "books/basic-math/ch03-04a-radical-equations.md",
+        "heading": "1. Akar di dalam persamaan: ia adalah fungsi dengan syarat"
+      },
+      {
+        "path": "books/basic-math/ch03-04a-radical-equations.md",
+        "heading": "2. Mengapa mengkuadratkan tidak selalu dapat dibalik?"
+      },
+      {
+        "path": "books/basic-math/ch03-04a-radical-equations.md",
+        "heading": "3. Bentuk satu akar dan pergeseran"
+      },
+      {
+        "path": "books/basic-math/ch03-04a-radical-equations.md",
+        "heading": "4. Dua akar utama: kesamaan, selisih, domain dan identitas"
+      },
+      {
+        "path": "books/basic-math/ch03-04a-radical-equations.md",
+        "heading": "5. Akar di kedua sisi dengan konstanta: dua tahap dan tanda (R1)"
+      },
+      {
+        "path": "books/basic-math/ch03-04a-radical-equations.md",
+        "heading": "6. Tujuh keluarga aplikasi: model bukan hukum tanpa batas"
+      },
+      {
+        "path": "books/basic-math/ch03-04a-radical-equations.md",
+        "heading": "7. Review lima keterampilan sebelumnya"
+      },
+      {
+        "path": "books/basic-math/ch03-04a-radical-equations.md",
+        "heading": "8. Latihan bertingkat (123 soal)"
+      },
+      {
+        "path": "books/basic-math/ch03-04a-radical-equations.md",
+        "heading": "9. Pembahasan latihan"
+      },
+      {
+        "path": "books/basic-math/ch03-04a-radical-equations.md",
+        "heading": "10. Evaluasi penguasaan (25 soal)"
+      },
+      {
+        "path": "books/basic-math/ch03-04a-radical-equations.md",
+        "heading": "11. Pembahasan evaluasi (buka sesudah selesai)"
+      },
+      {
+        "path": "books/basic-math/ch03-04a-radical-equations.md",
+        "heading": "12. Ringkasan dan remediasi"
+      }
+    ],
+    "audit": "R1 Bab 3 §2 hlm. 64–70 (PDF 80–86) dibaca ulang utuh; visual hlm. 69–70. Audit silang 2.1 A/B, 3.3 A–C, 3.4 A memastikan POS1/2, bukti 1 positif, kuadrat nonnol, tanda produk/invers, asumsi eksistensi akar positif dan keunikan akar/ekuivalensi kuadrat, nilai mutlak dan jarak simetris, persamaan nilai mutlak seluruh jenis, akar hasil bagi, rasionalisasi numerator dan denominator (seluruh variasi latihan termasuk selisih/sum dan pergeseran, cabang akar atau konjugat nol), invers dan produk bentuk rasional a+b√d dan generalisasi d integer positif, serta semua variasi persamaan akar ± dan pengali 1/2. Catatan sumber latihan 1(a) perlu a≠0; invers perlu elemen nonnol; bentuk kuadrat d memerlukan penanganan khusus. Kriteria diperiksa bersama bukti dan contoh/latihan orisinal, bukan replikasi soal sumber. Audit gabungan: 181 cek simbolik eksak dan 543 substitusi; 166 cek himpunan solusi/domain (domain real dan verifikasi calon, tidak mengandalkan solveset tanpa filter); 124 cek aplikasi/konjugat eksak; formula narasi serta soal konsep ditinjau. 260 latihan +50 evaluasi, 310 jawaban. "
   }
 }
