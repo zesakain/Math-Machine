@@ -3934,5 +3934,117 @@
       }
     ],
     "audit": "R2 §8.10 hlm. 618–628 (PDF 626–636 hingga heading §8.11) dibaca utuh, jawaban hlm. 652–653; visual 619–624 dan 652. Pembagian polinomial oleh konstanta/monomial bertanda, koefisien rasional dan eksponen rendah/tinggi/multipeubah, distribusi tiap suku dan domain, analogi aritmetika, pengurangan semua suku, posisi pangkat hilang, algoritme bersusun dengan pembagi monik/nonmonik, tinggi, derajat sama/rendah serta sisa nol/non-nol, pecahan sisa dan domain, seluruh lima review. Contoh 8.119 eksponen akhir salah, kunci 8.585 pecahan diverifikasi visual. Bukti eksistensi/keunikan, batas koefisien, penghentian, teorema sisa dan faktor, akar maksimum dan identitas polinomial merupakan pendalaman. R1 Bab 1 §6 hlm. 42–51 dibaca ulang utuh, visual 48–50, audit silang 0.3,1.3 A–B,2.1 B,4.1 A–F: invers unik, hasil kali nol, perkalian silang dua arah, pencoretan, denominator dan operasi, semua sembilan keluarga persamaan, identitas conjugate/rational dua peubah, selisih pangkat 3/4/n, jumlah geometri dan pangkat ganjil, parameter lingkaran, serta semua model laju/satuan/densitas/suhu/listrik/perjalanan/tiket/campuran/penggantian/penguapan/kapasitas sebelumnya. 125 latihan,25 evaluasi,150 pembahasan; 122 cek eksak identitas/pembagian,346 substitusi,21 cek manual independen SymPy; soal bukti dan domain ditinjau."
+  },
+  "R2 8.7": {
+    "source_pages": "R2 Ellis–Burzynski 2009/PDF 2010 §8.7 hlm. 591–600 (PDF 599–608), jawaban 648–649; visual 599–600",
+    "manuscript": [
+      {
+        "path": "books/basic-math/ch04-02a-rational-equations.md",
+        "heading": "1. Kesetaraan meminta solusi, bukan penyederhanaan belaka"
+      },
+      {
+        "path": "books/basic-math/ch04-02a-rational-equations.md",
+        "heading": "2. Empat langkah yang tidak boleh dipertukarkan"
+      },
+      {
+        "path": "books/basic-math/ch04-02a-rational-equations.md",
+        "heading": "3. Denominator konstan, linear dan berbagi faktor"
+      },
+      {
+        "path": "books/basic-math/ch04-02a-rational-equations.md",
+        "heading": "4. Ketika persamaan hasilnya kuadrat"
+      },
+      {
+        "path": "books/basic-math/ch04-02a-rational-equations.md",
+        "heading": "5. Persamaan literal: memilih target sebelum membagi"
+      },
+      {
+        "path": "books/basic-math/ch04-02a-rational-equations.md",
+        "heading": "6. Lima review sumber"
+      },
+      {
+        "path": "books/basic-math/ch04-02a-rational-equations.md",
+        "heading": "7. Latihan bertingkat (120 soal)"
+      },
+      {
+        "path": "books/basic-math/ch04-02a-rational-equations.md",
+        "heading": "8. Pembahasan latihan"
+      },
+      {
+        "path": "books/basic-math/ch04-02a-rational-equations.md",
+        "heading": "9. Evaluasi penguasaan (25 soal)"
+      },
+      {
+        "path": "books/basic-math/ch04-02a-rational-equations.md",
+        "heading": "10. Pembahasan evaluasi (buka sesudah selesai)"
+      },
+      {
+        "path": "books/basic-math/ch04-02a-rational-equations.md",
+        "heading": "11. Remediasi dan arah berikutnya"
+      }
+    ],
+    "audit": "R2 §8.7 hlm. 591–600 (PDF 599–608 hingga heading §8.8), jawaban hlm. 648–649 dibaca utuh; visual 599–600 memastikan formula literal. Persamaan rasional vs ekspresi, domain asli, LCD setiap suku, bukti ekuivalensi dan batas pengali tambahan, seluruh keluarga denominator konstan/linear/sama/berbagi faktor kuadrat/monomial/pangkat, persamaan dua dan tiga suku serta konstanta, kandidat terlarang saja/sebagian, identitas/kontradiksi, kuadrat dua akar/ulang/kosong/koefisien nonmonik, semua 13 keluarga formula literal termasuk parameter nol, target denominator dan target kuadrat, lima review (pangkat, faktor, slope, produk tiga pecahan, jumlah). Nama subsection latihan 7.6 merupakan label silang sumber, di sini tercatat §8.7. 120 latihan,25 evaluasi,145 pembahasan; 120 himpunan solusi eksak diverifikasi dua jalur (LCD dan pecahan tereduksi ditapis domain),120 himpunan domain,147 cek substitusi solusi mentah; konsep dan cabang parameter ditinjau."
+  },
+  "R2 8.8": {
+    "source_pages": "R2 Ellis–Burzynski 2009/PDF 2010 §8.8 hlm. 600–610 (PDF 608–618), jawaban 649–650; visual 609",
+    "manuscript": [
+      {
+        "path": "books/basic-math/ch04-02b-rational-models.md",
+        "heading": "1. Lima langkah: belajar membedakan dunia dan persamaan"
+      },
+      {
+        "path": "books/basic-math/ch04-02b-rational-models.md",
+        "heading": "2. Menambah atau mengurangi bilangan yang sama pada pecahan"
+      },
+      {
+        "path": "books/basic-math/ch04-02b-rational-models.md",
+        "heading": "3. Bilangan dan kebalikannya"
+      },
+      {
+        "path": "books/basic-math/ch04-02b-rational-models.md",
+        "heading": "4. Menjumlahkan laju kerja"
+      },
+      {
+        "path": "books/basic-math/ch04-02b-rational-models.md",
+        "heading": "5. Aliran masuk dan keluar"
+      },
+      {
+        "path": "books/basic-math/ch04-02b-rational-models.md",
+        "heading": "6. Waktu individu yang belum diketahui"
+      },
+      {
+        "path": "books/basic-math/ch04-02b-rational-models.md",
+        "heading": "7. Model geometri: tandai ukuran sebelum menghitung"
+      },
+      {
+        "path": "books/basic-math/ch04-02b-rational-models.md",
+        "heading": "8. Dua formula sains untuk latihan aljabar"
+      },
+      {
+        "path": "books/basic-math/ch04-02b-rational-models.md",
+        "heading": "9. Lima review"
+      },
+      {
+        "path": "books/basic-math/ch04-02b-rational-models.md",
+        "heading": "10. Latihan bertingkat (128 soal)"
+      },
+      {
+        "path": "books/basic-math/ch04-02b-rational-models.md",
+        "heading": "11. Pembahasan latihan"
+      },
+      {
+        "path": "books/basic-math/ch04-02b-rational-models.md",
+        "heading": "12. Evaluasi penguasaan (15 soal)"
+      },
+      {
+        "path": "books/basic-math/ch04-02b-rational-models.md",
+        "heading": "13. Pembahasan evaluasi (buka sesudah selesai)"
+      },
+      {
+        "path": "books/basic-math/ch04-02b-rational-models.md",
+        "heading": "14. Remediasi dan arah berikutnya"
+      }
+    ],
+    "audit": "R2 §8.8 hlm. 600–610 (PDF 608–618 hingga heading §8.9), jawaban hlm. 649–650 dibaca utuh, visual 609 (model lensa dan segitiga). Lima langkah, semua enam keluarga contoh/latihan: tambah/kurang bilangan sama pada pecahan termasuk negatif, bilangan dan invers termasuk akar ganda/negatif, laju kerja dua/tiga orang dengan waktu pecahan, aliran dua/tiga inlet/drain dan campuran tiga/empat pipa, net positif/nol/negatif serta waktu simbolik dan batas, waktu individu beda diketahui dengan kandidat matematis negatif, integer berturutan, persegi panjang/segitiga termasuk kondisi degenerat 8.526, relasi tekanan tegangan permukaan dan lensa tipis (tiga arah) dengan satuan dan domain, lima review faktor/slope/quotient/selisih/persamaan. Sumber 8.526 tidak dapat membentuk segitiga berluas positif; dijelaskan eksplisit. Semua formula/model diuraikan sebagai asumsi, bukan klaim empiris. 128 latihan,15 evaluasi,143 pembahasan; 130 cek aritmetika Fraction eksak untuk model, audit gabungan bab 19 cek SymPy narasi/manual, soal konsep/unit/domain ditinjau."
   }
 }
