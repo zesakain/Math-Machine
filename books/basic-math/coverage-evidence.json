@@ -3482,5 +3482,113 @@
       }
     ],
     "audit": "R2 §3.1 hlm. 121 (PDF 129), §3.9 hlm. 170–171, §3.10 hlm. 172–176, §3.11 hlm. 176–178 dan S3 hlm. 179–196 (PDF 178–204 hingga Bab 4 hlm. 197) dibaca utuh. Visual hlm. 174,177 mencocokkan pangkat negatif bersarang, tanda dan cakupan quotient. 90 suplementasi sumber (5 lawan,5 nilai mutlak,15 operasi,3 rumus,27 eksponen negatif,35 ilmiah),25 ujian,433 label jawaban unik S3 (45 suplementasi, semua 25 ujian). Tujuh tujuan, ringkasan tanda/lawan, nilai mutlak, tambah/kurang/kali/bagi tanda dan nol, prioritas, tiga keluarga substitusi rumus, invers dan segala format eksponen negatif (basis/kelompok, numerator/denominator, koefisien/tanda, pangkat majemuk dan nol/domain), dua arah konversi ilmiah dengan pangkat positif/negatif besar/kecil, normalisasi produk termasuk kuadrat, model skala/angka eksak dan semua keluarga ujian. Definisi tanda pada §3.9 dibedakan dari tanda literal; basis nonnol dan nol khusus dijaga. 138 latihan,25 evaluasi,163 pembahasan;166 cek simbolik/numerik eksak,498 substitusi serta tinjauan tanda, unit, domain dan narasi. Seluruh Bab 3 R2 terverifikasi cakupan, bukan klaim penguasaan pembaca."
+  },
+  "R2 8.2": {
+    "source_pages": "R2 Ellis–Burzynski 2009/PDF 2010 §8.2 hlm. 546–553 (PDF 554–561), jawaban terkait hlm. 638–640",
+    "manuscript": [
+      {
+        "path": "books/basic-math/ch04-01a-rational-expressions.md",
+        "heading": "1. Dari pecahan angka menjadi ekspresi rasional"
+      },
+      {
+        "path": "books/basic-math/ch04-01a-rational-expressions.md",
+        "heading": "2. Domain: jangan hanya membaca bentuk yang sudah disederhanakan"
+      },
+      {
+        "path": "books/basic-math/ch04-01a-rational-expressions.md",
+        "heading": "3. Sifat faktor nol: alasan memfaktorkan denominator"
+      },
+      {
+        "path": "books/basic-math/ch04-01a-rational-expressions.md",
+        "heading": "4. Kesamaan pecahan dan tanda: bukti dua arah"
+      },
+      {
+        "path": "books/basic-math/ch04-01a-rational-expressions.md",
+        "heading": "5. Mengapa mencoret faktor sah dan tidak sah mencoret suku"
+      },
+      {
+        "path": "books/basic-math/ch04-01a-rational-expressions.md",
+        "heading": "6. Reduksi menurut keluarga"
+      },
+      {
+        "path": "books/basic-math/ch04-01a-rational-expressions.md",
+        "heading": "7. Sepuluh review sumber dan catatan editorial"
+      },
+      {
+        "path": "books/basic-math/ch04-01a-rational-expressions.md",
+        "heading": "8. Latihan bertingkat (160 soal)"
+      },
+      {
+        "path": "books/basic-math/ch04-01a-rational-expressions.md",
+        "heading": "9. Pembahasan latihan"
+      },
+      {
+        "path": "books/basic-math/ch04-01a-rational-expressions.md",
+        "heading": "10. Evaluasi penguasaan (25 soal)"
+      },
+      {
+        "path": "books/basic-math/ch04-01a-rational-expressions.md",
+        "heading": "11. Pembahasan evaluasi (buka sesudah selesai)"
+      },
+      {
+        "path": "books/basic-math/ch04-01a-rational-expressions.md",
+        "heading": "12. Remediasi dan arah berikutnya"
+      }
+    ],
+    "audit": "R2 §§8.2–8.3 hlm. 546–561 dibaca utuh sampai heading §8.4 (PDF 554–569), jawaban terkait hlm. 638–640; visual hlm. 546,552,556–557,639–640. Audit definisi quotient dua polinomial dan polinomial nol versus akar denominator, domain real dan model, sifat faktor nol dan faktor linear/kuadrat/bersusun/monomial/pangkat/cubic, akar irasional 8.26 melalui melengkapkan kuadrat, denominator selalu nonnol, multipeubah, kesamaan pecahan dua arah dan tanda di pembilang/penyebut/luar (termasuk tanda terbalik), pembuktian pencoretan faktor nonnol, semua pola reduksi konstan/monomial/multipeubah/kelompok/pangkat/faktor terbalik/homogen/trinomial monik-nonmonik/GCF/polinomial tinggi, rendah atau tak dapat direduksi dan pembilang nol, seluruh sepuluh review. Contoh 8.32 teks menyebut pembilang salah setelah reduksi; contoh 8.35 denominator akhir x−1 vs x+1 dan x=0 harus tetap terlarang; keduanya dikoreksi dari penalaran. Kunci reduksi yang menyembunyikan domain diperjelas. Definisi kelas, domain asli vs ekspresi baru, bukti faktor nol dan kesamaan, akar noninteger, batas definisi rasional dan bentuk rendah merupakan pendalaman orisinal. 160 latihan,25 evaluasi,185 pembahasan;134 cek simbolik eksak,402 substitusi identitas,122 himpunan larangan real eksak, konsep dan domain multipeubah ditinjau."
+  },
+  "R2 8.3": {
+    "source_pages": "R2 Ellis–Burzynski 2009/PDF 2010 §8.3 hlm. 553–561 (PDF 561–569), jawaban terkait hlm. 638–640",
+    "manuscript": [
+      {
+        "path": "books/basic-math/ch04-01a-rational-expressions.md",
+        "heading": "1. Dari pecahan angka menjadi ekspresi rasional"
+      },
+      {
+        "path": "books/basic-math/ch04-01a-rational-expressions.md",
+        "heading": "2. Domain: jangan hanya membaca bentuk yang sudah disederhanakan"
+      },
+      {
+        "path": "books/basic-math/ch04-01a-rational-expressions.md",
+        "heading": "3. Sifat faktor nol: alasan memfaktorkan denominator"
+      },
+      {
+        "path": "books/basic-math/ch04-01a-rational-expressions.md",
+        "heading": "4. Kesamaan pecahan dan tanda: bukti dua arah"
+      },
+      {
+        "path": "books/basic-math/ch04-01a-rational-expressions.md",
+        "heading": "5. Mengapa mencoret faktor sah dan tidak sah mencoret suku"
+      },
+      {
+        "path": "books/basic-math/ch04-01a-rational-expressions.md",
+        "heading": "6. Reduksi menurut keluarga"
+      },
+      {
+        "path": "books/basic-math/ch04-01a-rational-expressions.md",
+        "heading": "7. Sepuluh review sumber dan catatan editorial"
+      },
+      {
+        "path": "books/basic-math/ch04-01a-rational-expressions.md",
+        "heading": "8. Latihan bertingkat (160 soal)"
+      },
+      {
+        "path": "books/basic-math/ch04-01a-rational-expressions.md",
+        "heading": "9. Pembahasan latihan"
+      },
+      {
+        "path": "books/basic-math/ch04-01a-rational-expressions.md",
+        "heading": "10. Evaluasi penguasaan (25 soal)"
+      },
+      {
+        "path": "books/basic-math/ch04-01a-rational-expressions.md",
+        "heading": "11. Pembahasan evaluasi (buka sesudah selesai)"
+      },
+      {
+        "path": "books/basic-math/ch04-01a-rational-expressions.md",
+        "heading": "12. Remediasi dan arah berikutnya"
+      }
+    ],
+    "audit": "R2 §§8.2–8.3 hlm. 546–561 dibaca utuh sampai heading §8.4 (PDF 554–569), jawaban terkait hlm. 638–640; visual hlm. 546,552,556–557,639–640. Audit definisi quotient dua polinomial dan polinomial nol versus akar denominator, domain real dan model, sifat faktor nol dan faktor linear/kuadrat/bersusun/monomial/pangkat/cubic, akar irasional 8.26 melalui melengkapkan kuadrat, denominator selalu nonnol, multipeubah, kesamaan pecahan dua arah dan tanda di pembilang/penyebut/luar (termasuk tanda terbalik), pembuktian pencoretan faktor nonnol, semua pola reduksi konstan/monomial/multipeubah/kelompok/pangkat/faktor terbalik/homogen/trinomial monik-nonmonik/GCF/polinomial tinggi, rendah atau tak dapat direduksi dan pembilang nol, seluruh sepuluh review. Contoh 8.32 teks menyebut pembilang salah setelah reduksi; contoh 8.35 denominator akhir x−1 vs x+1 dan x=0 harus tetap terlarang; keduanya dikoreksi dari penalaran. Kunci reduksi yang menyembunyikan domain diperjelas. Definisi kelas, domain asli vs ekspresi baru, bukti faktor nol dan kesamaan, akar noninteger, batas definisi rasional dan bentuk rendah merupakan pendalaman orisinal. 160 latihan,25 evaluasi,185 pembahasan;134 cek simbolik eksak,402 substitusi identitas,122 himpunan larangan real eksak, konsep dan domain multipeubah ditinjau."
   }
 }
