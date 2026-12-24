@@ -4,7 +4,7 @@
 
 ## Status naskah
 
-**LA-v1 — 147 unit pedagogis dalam 13 bab; 95 unit telah memiliki bukti.** [Peta lengkap dan ledger](COVERAGE.md). Penyebut dibekukan dari sumber yang telah dibaca aktual. Struktur berangkat dari sistem linear dan kombinasi vektor, menuju matriks, representasi ruang, determinan, spectral theory, ortogonalitas, SVD, quadratic forms, Jordan dan recurrence, dengan bukti dan aplikasi matematis tanpa perangkat lunak.
+**LA-v1 — 147 unit pedagogis dalam 13 bab; 106 unit telah memiliki bukti.** [Peta lengkap dan ledger](COVERAGE.md). Penyebut dibekukan dari sumber yang telah dibaca aktual. Struktur berangkat dari sistem linear dan kombinasi vektor, menuju matriks, representasi ruang, determinan, spectral theory, ortogonalitas, SVD, quadratic forms, Jordan dan recurrence, dengan bukti dan aplikasi matematis tanpa perangkat lunak.
 
 - [LA 1.1 A — Sistem linear dan eliminasi Gaussian](ch01-01a-gaussian-elimination.md)
 - [LA 1.1 B — Vektor dan struktur sistem linear](ch01-01b-vector-system-structure.md)
@@ -30,7 +30,10 @@
 - [LA 8.1 A — Produk dalam, norma dan proyeksi](ch08-01a-inner-products-projections.md)
 - [LA 8.1 B — Komplemen ortogonal, Fredholm dan Gram](ch08-01b-complements-fredholm-gram.md)
 - [LA 8.1 C — Evaluasi integratif produk dalam](ch08-01c-mastery.md)
-- **Berikutnya:** LA 9.1 — Gram–Schmidt, QR dan least squares.
+- [LA 9.1 A — Gram–Schmidt, QR dan matriks ortogonal](ch09-01a-gram-schmidt-qr.md)
+- [LA 9.1 B — Kuadrat terkecil, proyeksi dan pemodelan](ch09-01b-least-squares.md)
+- [LA 9.1 C — Evaluasi integratif ortogonalitas dan least squares](ch09-01c-mastery.md)
+- **Berikutnya:** LA 10.1 — Teorema spektral, SVD dan bentuk kuadratik.
 
 ## Urutan bab
 

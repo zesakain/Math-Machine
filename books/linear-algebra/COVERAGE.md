@@ -1,6 +1,6 @@
 # Audit cakupan Linear Algebra
 
-**LA-v1 — 147 unit pedagogis dalam 13 bab, 95/147 unit telah memiliki bukti naskah.**
+**LA-v1 — 147 unit pedagogis dalam 13 bab, 106/147 unit telah memiliki bukti naskah.**
 
 Peta ini dibekukan dari pembacaan aktual sumber Korman, bukan sekadar daftar isi. Unit merupakan kelompok konsep, pembuktian, metode, kasus batas, serta keluarga latihan. Basic Math/Precalculus/Calculus I tidak dihitung ulang. Bagian yang menggunakan teori dasar adalah jembatan dan menambah struktur aljabar yang baru. Status terbit hanya berubah setelah naskah, sumber halaman, bukti dan latihan diperiksa.
 
@@ -58,12 +58,12 @@ Sumber R5 mengandung beberapa pernyataan yang perlu hipotesis atau koreksi. Cata
 | LA06 — Transformasi linear dan perubahan basis | 10 | 10 | 0 |
 | LA07 — Eigenvalue, eigenspace dan diagonalization | 13 | 13 | 0 |
 | LA08 — Produk dalam, ortogonalitas dan proyeksi | 10 | 10 | 0 |
-| LA09 — Gram–Schmidt, QR, ortogonal matrices dan least squares | 11 | 0 | 11 |
+| LA09 — Gram–Schmidt, QR, ortogonal matrices dan least squares | 11 | 11 | 0 |
 | LA10 — Simetri, spectral theorem, SVD dan bentuk kuadratik | 15 | 0 | 15 |
 | LA11 — Ruang vektor abstrak dan ruang fungsi | 8 | 0 | 8 |
 | LA12 — Jordan, matriks diskret dan jembatan dinamika | 14 | 0 | 14 |
 | LA13 — Sintesis geometris, batas sumber dan gerbang akhir | 4 | 0 | 4 |
-| **Total** | **147** | **95** | **52** |
+| **Total** | **147** | **106** | **41** |
 
 ## Rincian unit
 
@@ -206,17 +206,17 @@ Sumber R5 mengandung beberapa pernyataan yang perlu hipotesis atau koreksi. Cata
 
 | ID | Unit pedagogis | Tingkat | Sumber aktual | Status |
 |---|---|---|---|---|
-| LA09.01 | Gram–Schmidt construction, nonzero residual prove prefix span preservation, normalization | pendalaman | R5a §5.3 hlm. 144–146 | Terbuka |
-| LA09.02 | Gram–Schmidt pada kernel/eigenspace, projection after orthogonalization dan koordinat | pendalaman | R5a §§5.2–5.3 hlm. 134–146,150–154 | Terbuka |
-| LA09.03 | Reduced QR m×n with independent columns, R triangular positive diagonal and reconstruction | pendalaman | R5a §5.3.1 hlm. 146–148 | Terbuka |
-| LA09.04 | Rectangular QᵀQ=I bukan QQᵀ; projector, rank deficiency and sign conventions | pendalaman | R5a §§5.3.1–5.3.2 hlm. 146–154 | Terbuka |
-| LA09.05 | Square orthogonal matrix iff inverse transpose, row/columns, preserved dot/norm/angle | pendalaman | R5a §5.3.2 hlm. 148–154 | Terbuka |
-| LA09.06 | O(2) rotation/reflection classification, determinant ±1, complex spectral modulus and triangular | pendalaman | R5a §5.3.2 hlm. 148–154; §4.2.1 hlm. 117–121 | Terbuka |
-| LA09.07 | Hadamard determinant inequality via QR, equality independent vs zero-column degeneracy | pendalaman | R5a §5.3.2 exercises hlm. 150–154 | Terbuka |
-| LA09.08 | Least squares nearest image even inconsistent; normal equations, uniqueness only full col rank | pendalaman | R5a §5.2 hlm. 134–143 | Terbuka |
-| LA09.09 | Projector A(AᵀA)⁻¹Aᵀ when full rank, QR solve, rank-deficient solution family | pendalaman | R5a §§5.2–5.3.1 hlm. 134–148 | Terbuka |
-| LA09.10 | Geometric least squares/fit residual and orthogonality; counterexamples and model units | pendalaman | R5a §5.2 exercises hlm. 140–143; CI08 prior model foundation | Terbuka |
-| LA09.11 | Evaluasi GS/QR/orthogonal matrix/least squares dan Hadamard | asesmen | R5a §§5.2–5.3.2 hlm. 134–154 | Terbuka |
+| LA09.01 | Gram–Schmidt construction, nonzero residual prove prefix span preservation, normalization | pendalaman | R5a §5.3 hlm. 144–146 | Terbit: [LA09 A](ch09-01a-gram-schmidt-qr.md) |
+| LA09.02 | Gram–Schmidt pada kernel/eigenspace, projection after orthogonalization dan koordinat | pendalaman | R5a §§5.2–5.3 hlm. 134–146,150–154 | Terbit: [LA09 A](ch09-01a-gram-schmidt-qr.md) |
+| LA09.03 | Reduced QR m×n with independent columns, R triangular positive diagonal and reconstruction | pendalaman | R5a §5.3.1 hlm. 146–148 | Terbit: [LA09 A](ch09-01a-gram-schmidt-qr.md) |
+| LA09.04 | Rectangular QᵀQ=I bukan QQᵀ; projector, rank deficiency and sign conventions | pendalaman | R5a §§5.3.1–5.3.2 hlm. 146–154 | Terbit: [LA09 A](ch09-01a-gram-schmidt-qr.md) |
+| LA09.05 | Square orthogonal matrix iff inverse transpose, row/columns, preserved dot/norm/angle | pendalaman | R5a §5.3.2 hlm. 148–154 | Terbit: [LA09 A](ch09-01a-gram-schmidt-qr.md) |
+| LA09.06 | O(2) rotation/reflection classification, determinant ±1, complex spectral modulus and triangular | pendalaman | R5a §5.3.2 hlm. 148–154; §4.2.1 hlm. 117–121 | Terbit: [LA09 A](ch09-01a-gram-schmidt-qr.md) |
+| LA09.07 | Hadamard determinant inequality via QR, equality independent vs zero-column degeneracy | pendalaman | R5a §5.3.2 exercises hlm. 150–154 | Terbit: [LA09 A](ch09-01a-gram-schmidt-qr.md) |
+| LA09.08 | Least squares nearest image even inconsistent; normal equations, uniqueness only full col rank | pendalaman | R5a §5.2 hlm. 134–143 | Terbit: [LA09 B](ch09-01b-least-squares.md) |
+| LA09.09 | Projector A(AᵀA)⁻¹Aᵀ when full rank, QR solve, rank-deficient solution family | pendalaman | R5a §§5.2–5.3.1 hlm. 134–148 | Terbit: [LA09 B](ch09-01b-least-squares.md) |
+| LA09.10 | Geometric least squares/fit residual and orthogonality; counterexamples and model units | pendalaman | R5a §5.2 exercises hlm. 140–143; CI08 prior model foundation | Terbit: [LA09 B](ch09-01b-least-squares.md) |
+| LA09.11 | Evaluasi GS/QR/orthogonal matrix/least squares dan Hadamard | asesmen | R5a §§5.2–5.3.2 hlm. 134–154 | Terbit: [LA09 C](ch09-01c-mastery.md) |
 
 ### LA10 — Simetri, spectral theorem, SVD dan bentuk kuadratik
 

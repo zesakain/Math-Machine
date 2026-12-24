@@ -1107,5 +1107,134 @@
     ],
     "audit": "Actual R5a §§5.1–5.2 pp129–143; cumulative proof, orthogonal projection and complement/Fredholm/Gram independent numerical checks.",
     "assessment": "24+4 original practice/evaluation questions with separate complete solutions; exact arithmetic and theorem conditions reviewed."
+  },
+  "LA09.01": {
+    "source_pages": "R5a §5.3 hlm. 144–146",
+    "manuscript": [
+      {
+        "path": "books/linear-algebra/ch09-01a-gram-schmidt-qr.md",
+        "heading": "1. Proses Gram–Schmidt: ortogonalitas dan bentangan setiap tahap (LA09.01)"
+      }
+    ],
+    "audit": "Actual R5a §5.2 pp134–143 and §§5.3–5.3.2 pp144–154 all exercise types. Gram-Schmidt nonzero residual/prefix-span proof correction p144, orthonormalizing eigenspace/kernel, QR positive diagonal existence and uniqueness, rectangular Q projection vs orthogonal square, O(2), triangular orthogonal induction, Hadamard equality including zero column boundary.",
+    "assessment": "46+10 original practice/evaluation questions with separate full solutions; exact checks."
+  },
+  "LA09.02": {
+    "source_pages": "R5a §§5.2–5.3 hlm. 134–146,150–154",
+    "manuscript": [
+      {
+        "path": "books/linear-algebra/ch09-01a-gram-schmidt-qr.md",
+        "heading": "2. Ortonormalisasi kernel, ruang eigen, dan proyeksi (LA09.02)"
+      }
+    ],
+    "audit": "Actual R5a §5.2 pp134–143 and §§5.3–5.3.2 pp144–154 all exercise types. Gram-Schmidt nonzero residual/prefix-span proof correction p144, orthonormalizing eigenspace/kernel, QR positive diagonal existence and uniqueness, rectangular Q projection vs orthogonal square, O(2), triangular orthogonal induction, Hadamard equality including zero column boundary.",
+    "assessment": "46+10 original practice/evaluation questions with separate full solutions; exact checks."
+  },
+  "LA09.03": {
+    "source_pages": "R5a §5.3.1 hlm. 146–148",
+    "manuscript": [
+      {
+        "path": "books/linear-algebra/ch09-01a-gram-schmidt-qr.md",
+        "heading": "3. Faktorisasi QR tereduksi dari Gram–Schmidt (LA09.03)"
+      }
+    ],
+    "audit": "Actual R5a §5.2 pp134–143 and §§5.3–5.3.2 pp144–154 all exercise types. Gram-Schmidt nonzero residual/prefix-span proof correction p144, orthonormalizing eigenspace/kernel, QR positive diagonal existence and uniqueness, rectangular Q projection vs orthogonal square, O(2), triangular orthogonal induction, Hadamard equality including zero column boundary.",
+    "assessment": "46+10 original practice/evaluation questions with separate full solutions; exact checks."
+  },
+  "LA09.04": {
+    "source_pages": "R5a §§5.3.1–5.3.2 hlm. 146–154",
+    "manuscript": [
+      {
+        "path": "books/linear-algebra/ch09-01a-gram-schmidt-qr.md",
+        "heading": "4. Kolom ortonormal pada matriks persegi panjang (LA09.04)"
+      }
+    ],
+    "audit": "Actual R5a §5.2 pp134–143 and §§5.3–5.3.2 pp144–154 all exercise types. Gram-Schmidt nonzero residual/prefix-span proof correction p144, orthonormalizing eigenspace/kernel, QR positive diagonal existence and uniqueness, rectangular Q projection vs orthogonal square, O(2), triangular orthogonal induction, Hadamard equality including zero column boundary.",
+    "assessment": "46+10 original practice/evaluation questions with separate full solutions; exact checks."
+  },
+  "LA09.05": {
+    "source_pages": "R5a §5.3.2 hlm. 148–154",
+    "manuscript": [
+      {
+        "path": "books/linear-algebra/ch09-01a-gram-schmidt-qr.md",
+        "heading": "5. Matriks ortogonal persegi dan pelestarian geometri (LA09.05)"
+      }
+    ],
+    "audit": "Actual R5a §5.2 pp134–143 and §§5.3–5.3.2 pp144–154 all exercise types. Gram-Schmidt nonzero residual/prefix-span proof correction p144, orthonormalizing eigenspace/kernel, QR positive diagonal existence and uniqueness, rectangular Q projection vs orthogonal square, O(2), triangular orthogonal induction, Hadamard equality including zero column boundary.",
+    "assessment": "46+10 original practice/evaluation questions with separate full solutions; exact checks."
+  },
+  "LA09.06": {
+    "source_pages": "R5a §5.3.2 hlm. 148–154; §4.2.1 hlm. 117–121",
+    "manuscript": [
+      {
+        "path": "books/linear-algebra/ch09-01a-gram-schmidt-qr.md",
+        "heading": "6. Klasifikasi O(2), nilai eigen, dan bentuk segitiga (LA09.06)"
+      }
+    ],
+    "audit": "Actual R5a §5.2 pp134–143 and §§5.3–5.3.2 pp144–154 all exercise types. Gram-Schmidt nonzero residual/prefix-span proof correction p144, orthonormalizing eigenspace/kernel, QR positive diagonal existence and uniqueness, rectangular Q projection vs orthogonal square, O(2), triangular orthogonal induction, Hadamard equality including zero column boundary.",
+    "assessment": "46+10 original practice/evaluation questions with separate full solutions; exact checks."
+  },
+  "LA09.07": {
+    "source_pages": "R5a §5.3.2 exercises hlm. 150–154",
+    "manuscript": [
+      {
+        "path": "books/linear-algebra/ch09-01a-gram-schmidt-qr.md",
+        "heading": "7. Determinan kolom ortogonal dan ketaksamaan Hadamard (LA09.07)"
+      }
+    ],
+    "audit": "Actual R5a §5.2 pp134–143 and §§5.3–5.3.2 pp144–154 all exercise types. Gram-Schmidt nonzero residual/prefix-span proof correction p144, orthonormalizing eigenspace/kernel, QR positive diagonal existence and uniqueness, rectangular Q projection vs orthogonal square, O(2), triangular orthogonal induction, Hadamard equality including zero column boundary.",
+    "assessment": "46+10 original practice/evaluation questions with separate full solutions; exact checks."
+  },
+  "LA09.08": {
+    "source_pages": "R5a §5.2 hlm. 134–143",
+    "manuscript": [
+      {
+        "path": "books/linear-algebra/ch09-01b-least-squares.md",
+        "heading": "8. Kuadrat terkecil, titik terdekat dan persamaan normal"
+      }
+    ],
+    "audit": "Actual R5a §5.2 pp134–143 and §5.3.1 pp146–148. Least squares minimizer normal equations iff, Pythagorean proof/existence, full-column-rank unique parameters, rank-deficient family and unique predicted vector, symmetric idempotent Gram projector, QR solution, fitted line/degenerate variation, vertical vs orthogonal metric, weighted observations and residual/model caveats.",
+    "assessment": "52+10 original practice/evaluation questions with separate full solutions; exact checks."
+  },
+  "LA09.09": {
+    "source_pages": "R5a §§5.2–5.3.1 hlm. 134–148",
+    "manuscript": [
+      {
+        "path": "books/linear-algebra/ch09-01b-least-squares.md",
+        "heading": "9. Matriks proyeksi, solusi melalui QR, dan keluarga solusi rank rendah"
+      }
+    ],
+    "audit": "Actual R5a §5.2 pp134–143 and §5.3.1 pp146–148. Least squares minimizer normal equations iff, Pythagorean proof/existence, full-column-rank unique parameters, rank-deficient family and unique predicted vector, symmetric idempotent Gram projector, QR solution, fitted line/degenerate variation, vertical vs orthogonal metric, weighted observations and residual/model caveats.",
+    "assessment": "52+10 original practice/evaluation questions with separate full solutions; exact checks."
+  },
+  "LA09.10": {
+    "source_pages": "R5a §5.2 exercises hlm. 140–143; CI08 prior model foundation",
+    "manuscript": [
+      {
+        "path": "books/linear-algebra/ch09-01b-least-squares.md",
+        "heading": "10. Pencocokan data, interpretasi residual dan batas model"
+      }
+    ],
+    "audit": "Actual R5a §5.2 pp134–143 and §5.3.1 pp146–148. Least squares minimizer normal equations iff, Pythagorean proof/existence, full-column-rank unique parameters, rank-deficient family and unique predicted vector, symmetric idempotent Gram projector, QR solution, fitted line/degenerate variation, vertical vs orthogonal metric, weighted observations and residual/model caveats.",
+    "assessment": "52+10 original practice/evaluation questions with separate full solutions; exact checks."
+  },
+  "LA09.11": {
+    "source_pages": "R5a §§5.2–5.3.2 hlm. 134–154",
+    "manuscript": [
+      {
+        "path": "books/linear-algebra/ch09-01c-mastery.md",
+        "heading": "2. Soal utama"
+      },
+      {
+        "path": "books/linear-algebra/ch09-01c-mastery.md",
+        "heading": "3. Tantangan opsional"
+      },
+      {
+        "path": "books/linear-algebra/ch09-01c-mastery.md",
+        "heading": "9. Gerbang penguasaan dan sumber"
+      }
+    ],
+    "audit": "Actual R5a §§5.2–5.3.2 pp134–154. Cumulative projection, GS/QR, orthogonal matrix and Hadamard theorem, least squares full/rank-deficient, independently checked exact numerical and proof problems.",
+    "assessment": "24+4 original practice/evaluation questions with separate full solutions; exact checks."
   }
 }
