@@ -5486,5 +5486,195 @@
       }
     ],
     "audit": "R2 §7.7 hlm. 476–485, §7.8 hlm. 485–496 (PDF 484–504 hingga heading §7.9 hlm. 497), jawaban 530–534 dibaca utuh; visual 480,482–484,486,489–490,531–534. Semua keluarga persamaan dari m/intersep, satu titik dan slope termasuk tanda/pecahan/asal/horizontal/vertikal, dua titik termasuk horizontal/vertikal, baca balik semua orientasi grafik, pertidaksamaan empat tanda dengan batas solid/putus, miring/asal/horizontal/vertikal/koefisien negatif dan nol, uji titik benar/salah dan asal di batas, seluruh sepuluh review. Pembuktian keunikan, bentuk dua titik tanpa pembagian, kasus dua titik identik, koefisien degenerat, kesetaraan metode uji titik dan isolasi serta pembuktian tanda seluruh sisi merupakan pendalaman. 127 latihan,25 evaluasi,152 pembahasan;394 pemeriksaan eksak titik dan tanda batas/sisi; dua SVG orisinal divalidasi XML dan titik grafik dibangkitkan dari persamaan. R1/R8 tetap terpisah."
+  },
+  "R2 7.1": {
+    "source_pages": "411–412",
+    "manuscript": [
+      {
+        "path": "books/basic-math/ch04-04g-e7-mastery.md",
+        "heading": "1. Kontrak kompetensi"
+      },
+      {
+        "path": "books/basic-math/ch04-04g-e7-mastery.md",
+        "heading": "2. Ringkasan terintegrasi: dari simbol ke objek geometris"
+      },
+      {
+        "path": "books/basic-math/ch04-04g-e7-mastery.md",
+        "heading": "3. Instruksi latihan dan evaluasi"
+      },
+      {
+        "path": "books/basic-math/ch04-04g-e7-mastery.md",
+        "heading": "4. Latihan tambahan (136 soal)"
+      },
+      {
+        "path": "books/basic-math/ch04-04g-e7-mastery.md",
+        "heading": "5. Pembahasan latihan"
+      },
+      {
+        "path": "books/basic-math/ch04-04g-e7-mastery.md",
+        "heading": "6. Evaluasi penguasaan (25 soal)"
+      },
+      {
+        "path": "books/basic-math/ch04-04g-e7-mastery.md",
+        "heading": "7. Pembahasan evaluasi (buka sesudah selesai)"
+      },
+      {
+        "path": "books/basic-math/ch04-04g-e7-mastery.md",
+        "heading": "8. Gerbang kemahiran dan perbaikan"
+      }
+    ],
+    "audit": "R2 §7.1 hlm. 411–412, §7.9 hlm. 497–498, §7.10 hlm. 498–508, §7.11 hlm. 508–512, S7 hlm. 513–543 (PDF 419–420,505–551; 544 kosong) dibaca; jawaban unit sebelumnya sudah dibaca penuh 513–534 pada audit individual, 534–543 dibaca kembali, visual 499,504–505,509,512,535–537,539–540,542–543. 100 suplementasi sumber dan 25 ujian, 233 label jawaban unik S7 termasuk 50 suplementasi dan 25 ujian. Seluruh tujuh kelompok tujuan dan hubungan 1–n dimensi/satuan, titik/interval/sinar termasuk satu peubah nama berbeda, kelompok desimal/pecahan/tanda dan majemuk, plot dan baca balik pecahan/sumbu, grafik bentuk umum/tersamar/asal/kasus vertikal/horizontal, slope positif-negatif-nol/vertikal dan koordinat pecahan, persamaan dari m/intersep/satu titik/dua titik dan grafis semua orientasi, empat tanda pertidaksamaan dan batas/sisi, seluruh keluarga ujian termasuk langkah slope bernumerator/denominator, slope/intersep pecahan dan bentuk kelompok. R2 §7.1 label 7.8 untuk grafik persamaan seharusnya 7.4, §7.9 label 6.7 seharusnya 7.7, ujian 7.403 label 7.9 seharusnya 7.8. Klaim spekulatif fisika sumber tidak diulang. 136 latihan tambahan,25 evaluasi,161 pembahasan;199 pemeriksaan titik/koefisien garis,96 pemeriksaan persamaan/pertidaksamaan satu peubah (batas dan sisi),69 slope/substitusi,57 batas/sisi pertidaksamaan bidang,25 titik/pembacaan grafik, tinjauan konsep dan satu SVG orisinal divalidasi XML. Seluruh R2 Bab 7 tertutup, bukan klaim pembaca lulus."
+  },
+  "R2 7.9": {
+    "source_pages": "497–498",
+    "manuscript": [
+      {
+        "path": "books/basic-math/ch04-04g-e7-mastery.md",
+        "heading": "1. Kontrak kompetensi"
+      },
+      {
+        "path": "books/basic-math/ch04-04g-e7-mastery.md",
+        "heading": "2. Ringkasan terintegrasi: dari simbol ke objek geometris"
+      },
+      {
+        "path": "books/basic-math/ch04-04g-e7-mastery.md",
+        "heading": "3. Instruksi latihan dan evaluasi"
+      },
+      {
+        "path": "books/basic-math/ch04-04g-e7-mastery.md",
+        "heading": "4. Latihan tambahan (136 soal)"
+      },
+      {
+        "path": "books/basic-math/ch04-04g-e7-mastery.md",
+        "heading": "5. Pembahasan latihan"
+      },
+      {
+        "path": "books/basic-math/ch04-04g-e7-mastery.md",
+        "heading": "6. Evaluasi penguasaan (25 soal)"
+      },
+      {
+        "path": "books/basic-math/ch04-04g-e7-mastery.md",
+        "heading": "7. Pembahasan evaluasi (buka sesudah selesai)"
+      },
+      {
+        "path": "books/basic-math/ch04-04g-e7-mastery.md",
+        "heading": "8. Gerbang kemahiran dan perbaikan"
+      }
+    ],
+    "audit": "R2 §7.1 hlm. 411–412, §7.9 hlm. 497–498, §7.10 hlm. 498–508, §7.11 hlm. 508–512, S7 hlm. 513–543 (PDF 419–420,505–551; 544 kosong) dibaca; jawaban unit sebelumnya sudah dibaca penuh 513–534 pada audit individual, 534–543 dibaca kembali, visual 499,504–505,509,512,535–537,539–540,542–543. 100 suplementasi sumber dan 25 ujian, 233 label jawaban unik S7 termasuk 50 suplementasi dan 25 ujian. Seluruh tujuh kelompok tujuan dan hubungan 1–n dimensi/satuan, titik/interval/sinar termasuk satu peubah nama berbeda, kelompok desimal/pecahan/tanda dan majemuk, plot dan baca balik pecahan/sumbu, grafik bentuk umum/tersamar/asal/kasus vertikal/horizontal, slope positif-negatif-nol/vertikal dan koordinat pecahan, persamaan dari m/intersep/satu titik/dua titik dan grafis semua orientasi, empat tanda pertidaksamaan dan batas/sisi, seluruh keluarga ujian termasuk langkah slope bernumerator/denominator, slope/intersep pecahan dan bentuk kelompok. R2 §7.1 label 7.8 untuk grafik persamaan seharusnya 7.4, §7.9 label 6.7 seharusnya 7.7, ujian 7.403 label 7.9 seharusnya 7.8. Klaim spekulatif fisika sumber tidak diulang. 136 latihan tambahan,25 evaluasi,161 pembahasan;199 pemeriksaan titik/koefisien garis,96 pemeriksaan persamaan/pertidaksamaan satu peubah (batas dan sisi),69 slope/substitusi,57 batas/sisi pertidaksamaan bidang,25 titik/pembacaan grafik, tinjauan konsep dan satu SVG orisinal divalidasi XML. Seluruh R2 Bab 7 tertutup, bukan klaim pembaca lulus."
+  },
+  "R2 7.10": {
+    "source_pages": "498–508",
+    "manuscript": [
+      {
+        "path": "books/basic-math/ch04-04g-e7-mastery.md",
+        "heading": "1. Kontrak kompetensi"
+      },
+      {
+        "path": "books/basic-math/ch04-04g-e7-mastery.md",
+        "heading": "2. Ringkasan terintegrasi: dari simbol ke objek geometris"
+      },
+      {
+        "path": "books/basic-math/ch04-04g-e7-mastery.md",
+        "heading": "3. Instruksi latihan dan evaluasi"
+      },
+      {
+        "path": "books/basic-math/ch04-04g-e7-mastery.md",
+        "heading": "4. Latihan tambahan (136 soal)"
+      },
+      {
+        "path": "books/basic-math/ch04-04g-e7-mastery.md",
+        "heading": "5. Pembahasan latihan"
+      },
+      {
+        "path": "books/basic-math/ch04-04g-e7-mastery.md",
+        "heading": "6. Evaluasi penguasaan (25 soal)"
+      },
+      {
+        "path": "books/basic-math/ch04-04g-e7-mastery.md",
+        "heading": "7. Pembahasan evaluasi (buka sesudah selesai)"
+      },
+      {
+        "path": "books/basic-math/ch04-04g-e7-mastery.md",
+        "heading": "8. Gerbang kemahiran dan perbaikan"
+      }
+    ],
+    "audit": "R2 §7.1 hlm. 411–412, §7.9 hlm. 497–498, §7.10 hlm. 498–508, §7.11 hlm. 508–512, S7 hlm. 513–543 (PDF 419–420,505–551; 544 kosong) dibaca; jawaban unit sebelumnya sudah dibaca penuh 513–534 pada audit individual, 534–543 dibaca kembali, visual 499,504–505,509,512,535–537,539–540,542–543. 100 suplementasi sumber dan 25 ujian, 233 label jawaban unik S7 termasuk 50 suplementasi dan 25 ujian. Seluruh tujuh kelompok tujuan dan hubungan 1–n dimensi/satuan, titik/interval/sinar termasuk satu peubah nama berbeda, kelompok desimal/pecahan/tanda dan majemuk, plot dan baca balik pecahan/sumbu, grafik bentuk umum/tersamar/asal/kasus vertikal/horizontal, slope positif-negatif-nol/vertikal dan koordinat pecahan, persamaan dari m/intersep/satu titik/dua titik dan grafis semua orientasi, empat tanda pertidaksamaan dan batas/sisi, seluruh keluarga ujian termasuk langkah slope bernumerator/denominator, slope/intersep pecahan dan bentuk kelompok. R2 §7.1 label 7.8 untuk grafik persamaan seharusnya 7.4, §7.9 label 6.7 seharusnya 7.7, ujian 7.403 label 7.9 seharusnya 7.8. Klaim spekulatif fisika sumber tidak diulang. 136 latihan tambahan,25 evaluasi,161 pembahasan;199 pemeriksaan titik/koefisien garis,96 pemeriksaan persamaan/pertidaksamaan satu peubah (batas dan sisi),69 slope/substitusi,57 batas/sisi pertidaksamaan bidang,25 titik/pembacaan grafik, tinjauan konsep dan satu SVG orisinal divalidasi XML. Seluruh R2 Bab 7 tertutup, bukan klaim pembaca lulus."
+  },
+  "R2 7.11": {
+    "source_pages": "508–512",
+    "manuscript": [
+      {
+        "path": "books/basic-math/ch04-04g-e7-mastery.md",
+        "heading": "1. Kontrak kompetensi"
+      },
+      {
+        "path": "books/basic-math/ch04-04g-e7-mastery.md",
+        "heading": "2. Ringkasan terintegrasi: dari simbol ke objek geometris"
+      },
+      {
+        "path": "books/basic-math/ch04-04g-e7-mastery.md",
+        "heading": "3. Instruksi latihan dan evaluasi"
+      },
+      {
+        "path": "books/basic-math/ch04-04g-e7-mastery.md",
+        "heading": "4. Latihan tambahan (136 soal)"
+      },
+      {
+        "path": "books/basic-math/ch04-04g-e7-mastery.md",
+        "heading": "5. Pembahasan latihan"
+      },
+      {
+        "path": "books/basic-math/ch04-04g-e7-mastery.md",
+        "heading": "6. Evaluasi penguasaan (25 soal)"
+      },
+      {
+        "path": "books/basic-math/ch04-04g-e7-mastery.md",
+        "heading": "7. Pembahasan evaluasi (buka sesudah selesai)"
+      },
+      {
+        "path": "books/basic-math/ch04-04g-e7-mastery.md",
+        "heading": "8. Gerbang kemahiran dan perbaikan"
+      }
+    ],
+    "audit": "R2 §7.1 hlm. 411–412, §7.9 hlm. 497–498, §7.10 hlm. 498–508, §7.11 hlm. 508–512, S7 hlm. 513–543 (PDF 419–420,505–551; 544 kosong) dibaca; jawaban unit sebelumnya sudah dibaca penuh 513–534 pada audit individual, 534–543 dibaca kembali, visual 499,504–505,509,512,535–537,539–540,542–543. 100 suplementasi sumber dan 25 ujian, 233 label jawaban unik S7 termasuk 50 suplementasi dan 25 ujian. Seluruh tujuh kelompok tujuan dan hubungan 1–n dimensi/satuan, titik/interval/sinar termasuk satu peubah nama berbeda, kelompok desimal/pecahan/tanda dan majemuk, plot dan baca balik pecahan/sumbu, grafik bentuk umum/tersamar/asal/kasus vertikal/horizontal, slope positif-negatif-nol/vertikal dan koordinat pecahan, persamaan dari m/intersep/satu titik/dua titik dan grafis semua orientasi, empat tanda pertidaksamaan dan batas/sisi, seluruh keluarga ujian termasuk langkah slope bernumerator/denominator, slope/intersep pecahan dan bentuk kelompok. R2 §7.1 label 7.8 untuk grafik persamaan seharusnya 7.4, §7.9 label 6.7 seharusnya 7.7, ujian 7.403 label 7.9 seharusnya 7.8. Klaim spekulatif fisika sumber tidak diulang. 136 latihan tambahan,25 evaluasi,161 pembahasan;199 pemeriksaan titik/koefisien garis,96 pemeriksaan persamaan/pertidaksamaan satu peubah (batas dan sisi),69 slope/substitusi,57 batas/sisi pertidaksamaan bidang,25 titik/pembacaan grafik, tinjauan konsep dan satu SVG orisinal divalidasi XML. Seluruh R2 Bab 7 tertutup, bukan klaim pembaca lulus."
+  },
+  "R2 S7": {
+    "source_pages": "513–543",
+    "manuscript": [
+      {
+        "path": "books/basic-math/ch04-04g-e7-mastery.md",
+        "heading": "1. Kontrak kompetensi"
+      },
+      {
+        "path": "books/basic-math/ch04-04g-e7-mastery.md",
+        "heading": "2. Ringkasan terintegrasi: dari simbol ke objek geometris"
+      },
+      {
+        "path": "books/basic-math/ch04-04g-e7-mastery.md",
+        "heading": "3. Instruksi latihan dan evaluasi"
+      },
+      {
+        "path": "books/basic-math/ch04-04g-e7-mastery.md",
+        "heading": "4. Latihan tambahan (136 soal)"
+      },
+      {
+        "path": "books/basic-math/ch04-04g-e7-mastery.md",
+        "heading": "5. Pembahasan latihan"
+      },
+      {
+        "path": "books/basic-math/ch04-04g-e7-mastery.md",
+        "heading": "6. Evaluasi penguasaan (25 soal)"
+      },
+      {
+        "path": "books/basic-math/ch04-04g-e7-mastery.md",
+        "heading": "7. Pembahasan evaluasi (buka sesudah selesai)"
+      },
+      {
+        "path": "books/basic-math/ch04-04g-e7-mastery.md",
+        "heading": "8. Gerbang kemahiran dan perbaikan"
+      }
+    ],
+    "audit": "R2 §7.1 hlm. 411–412, §7.9 hlm. 497–498, §7.10 hlm. 498–508, §7.11 hlm. 508–512, S7 hlm. 513–543 (PDF 419–420,505–551; 544 kosong) dibaca; jawaban unit sebelumnya sudah dibaca penuh 513–534 pada audit individual, 534–543 dibaca kembali, visual 499,504–505,509,512,535–537,539–540,542–543. 100 suplementasi sumber dan 25 ujian, 233 label jawaban unik S7 termasuk 50 suplementasi dan 25 ujian. Seluruh tujuh kelompok tujuan dan hubungan 1–n dimensi/satuan, titik/interval/sinar termasuk satu peubah nama berbeda, kelompok desimal/pecahan/tanda dan majemuk, plot dan baca balik pecahan/sumbu, grafik bentuk umum/tersamar/asal/kasus vertikal/horizontal, slope positif-negatif-nol/vertikal dan koordinat pecahan, persamaan dari m/intersep/satu titik/dua titik dan grafis semua orientasi, empat tanda pertidaksamaan dan batas/sisi, seluruh keluarga ujian termasuk langkah slope bernumerator/denominator, slope/intersep pecahan dan bentuk kelompok. R2 §7.1 label 7.8 untuk grafik persamaan seharusnya 7.4, §7.9 label 6.7 seharusnya 7.7, ujian 7.403 label 7.9 seharusnya 7.8. Klaim spekulatif fisika sumber tidak diulang. 136 latihan tambahan,25 evaluasi,161 pembahasan;199 pemeriksaan titik/koefisien garis,96 pemeriksaan persamaan/pertidaksamaan satu peubah (batas dan sisi),69 slope/substitusi,57 batas/sisi pertidaksamaan bidang,25 titik/pembacaan grafik, tinjauan konsep dan satu SVG orisinal divalidasi XML. Seluruh R2 Bab 7 tertutup, bukan klaim pembaca lulus."
   }
 }
