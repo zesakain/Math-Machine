@@ -1,6 +1,6 @@
 # High School Geometry
 
-Bagian wajib **Basic Math**, memakai R8 Serge Lang dan Gene Murrow, *Geometry: A High School Course*, edisi kedua, Springer, 1988. Seluruh 12 bab dan 55 bagian bernomor pada daftar isi sumber masuk cakupan, bukan pilihan topik. Cakupan berikut adalah peta penulisan orisinal, bukan salinan buku. Daftar isi dan nomor halaman awal diperiksa; Bab 1–4 dan pendahuluan sudah dibaca untuk penulisan materi saat ini.
+Bagian wajib **Basic Math**, memakai R8 Serge Lang dan Gene Murrow, *Geometry: A High School Course*, edisi kedua, Springer, 1988. Seluruh 12 bab dan 55 bagian bernomor pada daftar isi sumber masuk cakupan, bukan pilihan topik. Cakupan berikut adalah peta penulisan orisinal, bukan salinan buku. Daftar isi dan nomor halaman awal diperiksa; Bab 1–4, Bab 5 §§1–2, dan pendahuluan sudah dibaca untuk penulisan materi saat ini.
 
 **Prasyarat:** [aritmetika dan elementary algebra](../README.md), khususnya garis bilangan, persamaan, operasi bilangan real, akar, dan rasio. Tidak diperlukan kalkulus, matriks, atau pemrograman. Notasi dan pembuktian diperkenalkan sebelum dipakai. Setiap kode 5.2, 6.1, dan seterusnya boleh dipecah menjadi beberapa naskah kecil menurut beban konsep; urutan dan nomor tidak berarti satu topik hanya boleh mendapat satu halaman.
 
@@ -41,11 +41,11 @@ Nomor R8 di bawah merujuk bab dan seksi sumber, dengan halaman awal cetak; halam
 
 | R8 | Hlm. | Unit | Target pemahaman |
 |---|---:|---|---|
-| 5 §1 | 124 | 7.1a | Garis sumbu ruas sebagai lokus titik berjarak sama dari kedua ujung; buktikan dua arah. |
-| 5 §2 | 136 | 7.1b | Simetri segitiga sama kaki dan sama sisi; tinggi, sudut, pembagi dan syaratnya. |
+| 5 §1 | 124 | [7.1 A–B](ch07-01a-bisectors-isosceles.md) | Garis sumbu ruas sebagai lokus titik berjarak sama dari kedua ujung; buktikan dua arah. |
+| 5 §2 | 136 | [7.1 A–B](ch07-01a-bisectors-isosceles.md) | Simetri segitiga sama kaki dan sama sisi; tinggi, sudut, pembagi dan syaratnya. |
 | 5 §3 | 148 | 7.1c | Sifat tali busur dan lingkaran; pembuktian menggunakan jarak dan segitiga siku-siku. |
 
-**Status:** direncanakan. Gerbang: menjelaskan konstruksi dan bukti, bukan hanya hasil pengukuran.
+**Status:** R8 §§5.1–5.2 lengkap; §5.3 direncanakan. Gerbang: menjelaskan konstruksi dan bukti, bukan hanya hasil pengukuran.
 
 ### 8. Poligon, kongruensi dan kesebangunan
 

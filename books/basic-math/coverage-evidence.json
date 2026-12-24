@@ -7928,5 +7928,113 @@
       }
     ],
     "audit": "R8 §§4.1–4.3 hlm. 110–122 (PDF 122–134), R1 §§8.2–8.4 hlm. 197–210 (PDF 213–226) dibaca utuh; visual R8 113–114,120,122 dan R1 203,205,209–210. Formula jarak bidang dari kaki koordinat termasuk nol/identik/arah/tanda, simetri dan identitas, semua keluarga titik dan model: sisi berhadapan jajargenjang, triangle kaki horizontal/vertikal dan sisi miring, ekuidistan, jarak parameter akar dua/satu/nihil, persegi diagonal origin dan luas persegi/tiga vertex, titik sumbu x/y dengan persamaan jarak dan rasio 2, dilatasi. Converse Pythagoras analitik lengkap tanpa SSS. 3D proyeksi xy/xz/yz, origin, formula dari dua Pythagoras, jarak dan dilatasi, tuple 4/n dimensi, waktu, kecepatan, data hipotetis keuntungan/loss dan kutipan historis d'Alembert dirangkum tanpa reproduksi; satuan/model dibatasi. Ketaksamaan segitiga analitik nD dari jumlah kuadrat merupakan pendalaman. Persamaan lingkaran pusat/radius dua arah, tanda, irasional/rational radius, origin, irisan sumbu/garis, bentuk cakram/titik/kosong, melengkapi kuadrat semua keluarga R1, sphere pusat/asalan/radius dan irisan. Salah cetak x kedua pada R1 203 dan R8 120 dikoreksi y. Titik rasional iff tripel dengan clearing denominators, derivasi garis slope melalui (−1,0), identitas, semua t rasional, injektivitas, inverse map, satu pengecualian, tanda/nondegenerat/FPB dan tak hingga; klaim Fermat belum terbukti pada R1 210 dikoreksi dengan publikasi primer Wiles/Taylor–Wiles 1995; tidak mengulang komentar bakat yang tidak pedagogis. Seluruh keluarga latihan R8/R1 termuat. 115 latihan,25 evaluasi,140 pembahasan,198 perhitungan eksak jarak/koordinat/parameter dan identitas, konsep/bukti ditinjau, dua SVG orisinal valid XML."
+  },
+  "R8 5.1": {
+    "source_pages": "123–136 hingga heading §5.2",
+    "manuscript": [
+      {
+        "path": "books/basic-math/geometry/ch07-01a-bisectors-isosceles.md",
+        "heading": "1. Bahasa dan strategi"
+      },
+      {
+        "path": "books/basic-math/geometry/ch07-01a-bisectors-isosceles.md",
+        "heading": "2. Lemma dan teorema mediatriks"
+      },
+      {
+        "path": "books/basic-math/geometry/ch07-01a-bisectors-isosceles.md",
+        "heading": "3. Lingkar luar dan konstruksi"
+      },
+      {
+        "path": "books/basic-math/geometry/ch07-01a-bisectors-isosceles.md",
+        "heading": "4. Geometri jarak sama dalam aplikasi"
+      },
+      {
+        "path": "books/basic-math/geometry/ch07-01a-bisectors-isosceles.md",
+        "heading": "5. Belah ketupat dan chord"
+      },
+      {
+        "path": "books/basic-math/geometry/ch07-01a-bisectors-isosceles.md",
+        "heading": "6. Segitiga sama kaki dan sama sisi"
+      },
+      {
+        "path": "books/basic-math/geometry/ch07-01a-bisectors-isosceles.md",
+        "heading": "7. Model luas permukaan"
+      },
+      {
+        "path": "books/basic-math/geometry/ch07-01a-bisectors-isosceles.md",
+        "heading": "8. Latihan"
+      },
+      {
+        "path": "books/basic-math/geometry/ch07-01a-bisectors-isosceles.md",
+        "heading": "9. Evaluasi mandiri"
+      },
+      {
+        "path": "books/basic-math/geometry/ch07-01a-bisectors-isosceles.md",
+        "heading": "10. Pembahasan latihan"
+      },
+      {
+        "path": "books/basic-math/geometry/ch07-01a-bisectors-isosceles.md",
+        "heading": "11. Pembahasan evaluasi"
+      },
+      {
+        "path": "books/basic-math/geometry/ch07-01a-bisectors-isosceles.md",
+        "heading": "12. Gerbang penguasaan"
+      }
+    ],
+    "audit": "R8 §§5.1–5.2 hlm. 123–148 termasuk Experiment 5-1 dan Construction 5-1–5-3 (PDF 135–160 hingga heading §5.3), dibaca utuh; visual 130–131,144–148 dan crop triple-angle 147, gabungan sudut 145–146. Lemma SEG posisi luar kedua cabang, definisi midpoint dan mediatriks, theorem iff dengan RT/Pythagoras/degenerat, dua titik ekuadistan, nonconverse AB/XY, bukti sumbu rhombus dan converse, diagonal dan sisi, lingkar luar dan keunikan, konstruksi dua busur dengan radius/pemilihan titik, perpendicular dari luar dan paralel, pusat disk dua chord, masalah dermaga dan lokasi di cakram radius batas dengan persamaan/ketidaklayakan, semua keluarga §5.1. Chord dan mediatriks, koreksi klaim ruas pusat pada R8 hlm.132: garis pusat selalu melalui midpoint chord, ruas belum tentu; counterexample exact. Sama kaki/sama sisi, tinggi dan area, puncak dan sudut alas, RT dan bisektor, salin sudut dan konstruksi angle tanpa protractor, keliling dan skala, diagonal square, dua radius 60, pasangan titik simetris, sudut luar/parallel/argumen tiga kali dan rantai right-isosceles, model fasad/kabin/cat, seluruh keluarga §5.2. Converse sama sudut ⇒ sisi sama tetap menuju kongruensi; konstruksi segitiga sama sisi dan salin sudut tanpa mengasumsikannya. 112 latihan,25 evaluasi,137 pembahasan,126 perhitungan eksak, bukti dan konsep ditinjau, dua SVG valid XML."
+  },
+  "R8 5.2": {
+    "source_pages": "136–148 hingga heading §5.3",
+    "manuscript": [
+      {
+        "path": "books/basic-math/geometry/ch07-01a-bisectors-isosceles.md",
+        "heading": "1. Bahasa dan strategi"
+      },
+      {
+        "path": "books/basic-math/geometry/ch07-01a-bisectors-isosceles.md",
+        "heading": "2. Lemma dan teorema mediatriks"
+      },
+      {
+        "path": "books/basic-math/geometry/ch07-01a-bisectors-isosceles.md",
+        "heading": "3. Lingkar luar dan konstruksi"
+      },
+      {
+        "path": "books/basic-math/geometry/ch07-01a-bisectors-isosceles.md",
+        "heading": "4. Geometri jarak sama dalam aplikasi"
+      },
+      {
+        "path": "books/basic-math/geometry/ch07-01a-bisectors-isosceles.md",
+        "heading": "5. Belah ketupat dan chord"
+      },
+      {
+        "path": "books/basic-math/geometry/ch07-01a-bisectors-isosceles.md",
+        "heading": "6. Segitiga sama kaki dan sama sisi"
+      },
+      {
+        "path": "books/basic-math/geometry/ch07-01a-bisectors-isosceles.md",
+        "heading": "7. Model luas permukaan"
+      },
+      {
+        "path": "books/basic-math/geometry/ch07-01a-bisectors-isosceles.md",
+        "heading": "8. Latihan"
+      },
+      {
+        "path": "books/basic-math/geometry/ch07-01a-bisectors-isosceles.md",
+        "heading": "9. Evaluasi mandiri"
+      },
+      {
+        "path": "books/basic-math/geometry/ch07-01a-bisectors-isosceles.md",
+        "heading": "10. Pembahasan latihan"
+      },
+      {
+        "path": "books/basic-math/geometry/ch07-01a-bisectors-isosceles.md",
+        "heading": "11. Pembahasan evaluasi"
+      },
+      {
+        "path": "books/basic-math/geometry/ch07-01a-bisectors-isosceles.md",
+        "heading": "12. Gerbang penguasaan"
+      }
+    ],
+    "audit": "R8 §§5.1–5.2 hlm. 123–148 termasuk Experiment 5-1 dan Construction 5-1–5-3 (PDF 135–160 hingga heading §5.3), dibaca utuh; visual 130–131,144–148 dan crop triple-angle 147, gabungan sudut 145–146. Lemma SEG posisi luar kedua cabang, definisi midpoint dan mediatriks, theorem iff dengan RT/Pythagoras/degenerat, dua titik ekuadistan, nonconverse AB/XY, bukti sumbu rhombus dan converse, diagonal dan sisi, lingkar luar dan keunikan, konstruksi dua busur dengan radius/pemilihan titik, perpendicular dari luar dan paralel, pusat disk dua chord, masalah dermaga dan lokasi di cakram radius batas dengan persamaan/ketidaklayakan, semua keluarga §5.1. Chord dan mediatriks, koreksi klaim ruas pusat pada R8 hlm.132: garis pusat selalu melalui midpoint chord, ruas belum tentu; counterexample exact. Sama kaki/sama sisi, tinggi dan area, puncak dan sudut alas, RT dan bisektor, salin sudut dan konstruksi angle tanpa protractor, keliling dan skala, diagonal square, dua radius 60, pasangan titik simetris, sudut luar/parallel/argumen tiga kali dan rantai right-isosceles, model fasad/kabin/cat, seluruh keluarga §5.2. Converse sama sudut ⇒ sisi sama tetap menuju kongruensi; konstruksi segitiga sama sisi dan salin sudut tanpa mengasumsikannya. 112 latihan,25 evaluasi,137 pembahasan,126 perhitungan eksak, bukti dan konsep ditinjau, dua SVG valid XML."
   }
 }
