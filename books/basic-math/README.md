@@ -64,7 +64,9 @@ Kredit peta: daftar isi R1 hlm. xiii–xv, daftar isi R2 (bab dan nomor seksi te
 | [4.2 A](ch04-02a-rational-equations.md) | Persamaan rasional, LCD, kandidat semu, kuadrat, formula literal. **Tersedia.** | R2 8.7 |
 | [4.2 B](ch04-02b-rational-models.md) | Model pecahan, laju, geometri, tegangan permukaan/lensa ideal. **Tersedia.** | R2 8.8 |
 | [4.2 C/E8](ch04-02c-e8-mastery.md) | Ringkasan, latihan tambahan seluruh keluarga dan ujian kompetensi Bab 8. **Tersedia.** | R2 8.1, 8.11–8.13, S8 |
-| 4.3 | **Berikutnya:** Persamaan kuadrat: faktorisasi, mengambil akar, melengkapkan kuadrat, menurunkan rumus umum, diskriminan, grafik dan aplikasi. | R1 Bab 4; R2 10.2–10.8 |
+| [4.3 A](ch04-03a-quadratic-factoring.md) | Persamaan kuadrat baku, sifat faktor nol, faktorisasi, kasus parameter dan akar irasional. **Tersedia.** | R2 10.2–10.3 |
+| 4.3 B | **Berikutnya:** ekstraksi akar dan melengkapkan kuadrat. | R2 10.4–10.5 |
+| 4.3 C | Rumus umum, diskriminan, grafik dan aplikasi. | R1 Bab 4; R2 10.6–10.8 |
 | 4.4 | Persamaan dua variabel, pasangan solusi, koordinat dan grafik; kemiringan/intersep, bentuk vertikal dan horizontal, temukan persamaan dari titik, daerah pertidaksamaan dua variabel. | R1 2 §1, 8 §1, 10 §4; R2 5.8, 7.3–7.8 |
 | 4.5 | Sistem linear dua/tiga variabel: grafik, substitusi, eliminasi penjumlahan, konsistensi, nol/satu/tak hingga solusi, model dan cek hasil. | R1 2 §1–2; R2 11.2–11.5 |
 | 4.6 | Konsolidasi: tabel simbol, hukum real, rumus dengan domain valid, cara menerjemahkan dan memeriksa masalah terapan, kamus istilah. | R2 12.1–12.4 dan glosarium |
