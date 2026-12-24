@@ -1,6 +1,6 @@
 # High School Geometry
 
-Bagian wajib **Basic Math**, memakai R8 Serge Lang dan Gene Murrow, *Geometry: A High School Course*, edisi kedua, Springer, 1988. Seluruh 12 bab dan 55 bagian bernomor pada daftar isi sumber masuk cakupan, bukan pilihan topik. Cakupan berikut adalah peta penulisan orisinal, bukan salinan buku. Daftar isi dan nomor halaman awal diperiksa; Bab 1–8 dan pendahuluan sudah dibaca untuk penulisan materi saat ini.
+Bagian wajib **Basic Math**, memakai R8 Serge Lang dan Gene Murrow, *Geometry: A High School Course*, edisi kedua, Springer, 1988. Seluruh 12 bab dan 55 bagian bernomor pada daftar isi sumber masuk cakupan, bukan pilihan topik. Cakupan berikut adalah peta penulisan orisinal, bukan salinan buku. Daftar isi dan nomor halaman awal diperiksa; Bab 1–9 dan pendahuluan sudah dibaca untuk penulisan materi saat ini.
 
 **Prasyarat:** [aritmetika dan elementary algebra](../README.md), khususnya garis bilangan, persamaan, operasi bilangan real, akar, dan rasio. Tidak diperlukan kalkulus, matriks, atau pemrograman. Notasi dan pembuktian diperkenalkan sebelum dipakai. Setiap kode 5.2, 6.1, dan seterusnya boleh dipecah menjadi beberapa naskah kecil menurut beban konsep; urutan dan nomor tidak berarti satu topik hanya boleh mendapat satu halaman.
 
@@ -69,11 +69,11 @@ Nomor R8 di bawah merujuk bab dan seksi sumber, dengan halaman awal cetak; halam
 
 | R8 | Hlm. | Unit | Target pemahaman |
 |---|---:|---|---|
-| 9 §1 | 261 | 9.1a | Volume balok, prisma dan silinder; luas penampang, tinggi dan satuan kubik. |
-| 9 §2 | 270 | 9.1b | Faktor skala volume kubik dan deduksinya. |
-| 9 §3 | 274 | 9.1c | Volume kerucut dan limas; jelaskan prinsip penampang/pendekatan yang dipakai. |
-| 9 §4 | 281 | 9.1d | Volume bola padat; argumen pengukuran atau pendekatan dengan batas yang eksplisit. |
-| 9 §5 | 290 | 9.1e | Luas permukaan bola, dibedakan dari volume bagian dalam. |
+| 9 §1 | 261 | [9.1](ch09-01-volume-solids.md) | Volume balok, prisma dan silinder; luas penampang, tinggi dan satuan kubik. |
+| 9 §2 | 270 | [9.1](ch09-01-volume-solids.md) | Faktor skala volume kubik dan deduksinya. |
+| 9 §3 | 274 | [9.1](ch09-01-volume-solids.md) | Volume kerucut dan limas; jelaskan prinsip penampang/pendekatan yang dipakai. |
+| 9 §4 | 281 | [9.1](ch09-01-volume-solids.md) | Volume bola padat; argumen pengukuran atau pendekatan dengan batas yang eksplisit. |
+| 9 §5 | 290 | [9.1](ch09-01-volume-solids.md) | Luas permukaan bola, dibedakan dari volume bagian dalam. |
 | 10 §1 | 296 | 9.2a | Vektor sebagai perpindahan; penjumlahan, komponen, aturan jajargenjang. |
 | 10 §2 | 301 | 9.2b | Produk skalar/dot product di koordinat; norma dan hubungan geometris. |
 | 10 §3 | 304 | 9.2c | Kriteria vektor tegak lurus; vektor nol sebagai kasus khusus. |
@@ -82,7 +82,7 @@ Nomor R8 di bawah merujuk bab dan seksi sumber, dengan halaman awal cetak; halam
 | 10 §6 | 316 | 9.2f | Menjumlahkan dan mengukur vektor tiga dimensi; produk titik dan jarak. |
 | 10 §7 | 319 | 9.2g | Persamaan bidang di ruang tiga dimensi melalui titik dan normal bukan nol. |
 
-**Status:** direncanakan. Gerbang: memahami ukuran 1D/2D/3D, membedakan titik dari vektor, menggunakan dot product dan proyeksi tanpa mengandalkan rumus hafalan.
+**Status:** R8 Bab 9 lengkap; Bab 10 berikutnya. Gerbang: memahami ukuran 1D/2D/3D, membedakan titik dari vektor, menggunakan dot product dan proyeksi tanpa mengandalkan rumus hafalan.
 
 ### 10. Pemetaan geometri, simetri dan isometri
 
