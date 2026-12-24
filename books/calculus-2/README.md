@@ -2,7 +2,7 @@
 
 **Prasyarat:** [Basic Math](../basic-math/README.md), [Precalculus](../precalculus/README.md), [Calculus I](../calculus-1/README.md) dan [Linear Algebra](../linear-algebra/README.md). Semua telah mencapai bukti naskah lengkap dan strict gate. Calculus II menuntaskan matematika lanjutan sesuai sumber pengguna, termasuk jembatan wajib Korman, tanpa memasukkan komputasi perangkat lunak.
 
-**CII-v1: 245 unit pedagogis dalam 24 bab, 161/245 unit telah memiliki bukti.** [Peta detail sumber, koreksi dan ledger](COVERAGE.md).
+**CII-v1: 245 unit pedagogis dalam 24 bab, 183/245 unit telah memiliki bukti.** [Peta detail sumber, koreksi dan ledger](COVERAGE.md).
 
 ## Naskah terbit
 
@@ -56,7 +56,13 @@
 - [CII 16.1 A — Koordinat, limit dan turunan multivariabel](ch16-01a-multivariable-derivative.md)
 - [CII 16.1 B — Teorema invers, Hessian dan optimasi](ch16-01b-ift-hessian-optimization.md)
 - [CII 16.1 C — Evaluasi integratif multivariabel](ch16-01c-mastery.md)
-- **Berikutnya:** CII 17.1 — Integral berganda dan perubahan koordinat.
+- [CII 17.1 A — Integral berganda dan Fubini](ch17-01a-multiple-integrals.md)
+- [CII 17.1 B — Jacobian ruang, Gaussian dan massa](ch17-01b-change-variables-gaussian.md)
+- [CII 17.1 C — Evaluasi integratif integral berganda](ch17-01c-mastery.md)
+- [CII 18.1 A — Permukaan reguler, metrik dan luas](ch18-01a-surface-metric.md)
+- [CII 18.1 B — Kelengkungan normal, utama dan Gaussian](ch18-01b-normal-curvature.md)
+- [CII 18.1 C — Evaluasi integratif geometri permukaan](ch18-01c-mastery.md)
+- **Berikutnya:** CII 19.1 — Bilangan kompleks lanjutan dan fungsi kompleks.
 
 ## Urutan bab
 

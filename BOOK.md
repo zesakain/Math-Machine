@@ -178710,6 +178710,3311 @@ Target minimal 77/96 poin dan 17/24 pada tiap kelompok. Jika masih menganggap di
 
 Kredit R6 Zegarelli Bab 14 hlm.307–323; R3 Thompson–Gardner XVI hlm.184–190; R5b Korman §§7.1–7.2 hlm.254–268, serta fondasi aljabar LA10 dan completeness CII09. Uraian IFT/implicit/total derivative rigorous dan Lagrange adalah pendalaman dari sumber. Seluruh latihan dan pembahasan orisinal, tanpa menyatakan seluruh kalkulus multivariabel atau geometri diferensial selesai hanya melalui pengantar ini.
 
+### 17.1 A. Integral berganda, daerah variabel, dan perubahan koordinat
+
+Pada bab sebelumnya, fungsi beberapa variabel dianalisis melalui perubahan lokal. Sekarang kita akan mengakumulasi nilai fungsi di seluruh daerah pada bidang atau ruang.
+
+Tujuan integral berganda bukan semata-mata melakukan integral biasa berkali-kali. Kita perlu mendefinisikan ukuran irisan, memahami mengapa urutan integrasi dapat diubah, serta memastikan perubahan koordinat menghitung setiap bagian daerah tepat satu kali.
+
+**Prasyarat:** integral Riemann satu variabel, Teorema Dasar Kalkulus, kontinuitas seragam pada himpunan kompak, luas/volume Jordan, transformasi linear dan determinan, diferensial total, matriks Jacobian, aturan rantai dan Teorema Fungsi Invers.
+
+**Rujukan:** R6, Mark Zegarelli, *Calculus II For Dummies*, Bab 14 hlm. 323–326 (integral ganda, integral rangkap tiga, batas variabel). R5b, Philip Korman, *Lectures on Linear Algebra and its Applications*, versi lengkap revisi 20 Agustus 2023, §7.2 hlm. 263–268, khususnya hlm. 265–266 dan latihan 2–4 (determinan Jacobian, polar, elips dan perubahan linear). Sumber R5b resmi penulis: [Text1.pdf](https://homepages.uc.edu/~kormanp/Text1.pdf). Contoh, latihan dan pembuktian tambahan disusun sendiri. Koordinat silinder dan bola serta aplikasi fisik lebih lanjut diteruskan pada bagian berikutnya.
+
+#### CII17.01 — Integral Riemann dua dan tiga dimensi
+
+##### Dari luas menuju akumulasi dalam banyak dimensi
+
+Pada suatu selang $[a,b]$, integral Riemann menjumlahkan nilai fungsi dikali panjang potongan kecil. Dalam dua dimensi, panjang potongan diganti luas. Dalam tiga dimensi, ia diganti volume.
+
+Kata *integral* berakar dari istilah Latin *integer*, utuh. Dalam konteks ini kita menyatukan kontribusi kecil menjadi ukuran total.
+
+Ambil persegi panjang
+
+```math
+R=[a,b]\times[c,d].
+```
+
+Bagi sisi pertama menjadi $a=x_0\lt \cdots\lt x_m=b$, dan sisi kedua menjadi $c=y_0\lt \cdots\lt y_n=d$. Potongan bidang adalah
+
+```math
+R_{ij}=[x_{i-1},x_i]\times[y_{j-1},y_j],
+\qquad
+\Delta A_{ij}=\Delta x_i\Delta y_j.
+```
+
+Pilih satu titik sampel $(\xi_{ij},\eta_{ij})$ di setiap sel. Jumlah Riemann dua dimensi:
+
+```math
+S(P)=\sum_{i=1}^{m}\sum_{j=1}^{n}
+f(\xi_{ij},\eta_{ij})\Delta x_i\Delta y_j.
+```
+
+Bila $f$ kontinu pada persegi panjang tertutup, ia kontinu seragam. Jika semua diameter sel kecil, osilasi fungsi pada setiap sel paling banyak suatu $\varepsilon\gt 0$. Jumlah atas dikurangi jumlah bawah lalu paling banyak $\varepsilon(b-a)(d-c)$. Refinement partisi memperbesar jumlah bawah dan memperkecil jumlah atas, sehingga keduanya memiliki batas bersama. Setiap jumlah sampel berada di antaranya.
+
+Limit itulah definisi integral ganda Riemann:
+
+```math
+\iint_R f(x,y)\,dA
+=\lim_{\operatorname{mesh}(P)\to0}
+\sum_{i,j} f(\xi_{ij},\eta_{ij})\Delta A_{ij}.
+```
+
+*Mesh* berarti ukuran sel terbesar, misalnya diameter terbesar. Ketika mesh menuju nol, semua potongan mengecil, bukan hanya jumlah potongan bertambah pada satu arah.
+
+Jika $f\ge0$, setiap suku adalah taksiran volume sebuah balok kecil dengan alas $\Delta A$ dan tinggi $f$. Jika $f$ dapat negatif, integral merupakan akumulasi bertanda, bukan volume geometris total di antara grafik dan bidang $xy$. Untuk volume total gunakan $|f|$.
+
+##### Dimensi dan satuan
+
+Jika $f=1$, integral ganda mengembalikan luas $R$. Jika $f$ adalah tebal benda dalam meter, integral $f\,dA$ mempunyai satuan meter kubik.
+
+Jika $f$ massa per satuan luas, integral ganda memberi massa. Jadi integral ganda tidak harus selalu memiliki satuan volume. Bergantung pada satuan fungsi yang diakumulasi dan ukuran daerah.
+
+Contoh: $f(x,y)=5$ pada $R=[0,3]\times[0,2]$. Setiap potongan menyumbang $5\Delta A$, sehingga jumlahnya tepat $5\cdot6=30$ tanpa memerlukan limit lebih lanjut.
+
+##### Integral rangkap tiga
+
+Untuk balok
+
+```math
+B=[a,b]\times[c,d]\times[e,g],
+```
+
+bagi tiga sisi. Setiap sel $B_{ijk}$ memiliki volume $\Delta x_i\Delta y_j\Delta z_k$.
+
+```math
+\iiint_B f(x,y,z)\,dV
+=\lim_{\operatorname{mesh}(P)\to0}
+\sum_{i,j,k} f(\xi_{ijk},\eta_{ijk},\zeta_{ijk})
+\Delta x_i\Delta y_j\Delta z_k.
+```
+
+Pembuktian keberadaan untuk $f$ kontinu sama: celah jumlah atas-bawah dibatasi oleh osilasi maksimum fungsi kali volume balok.
+
+Jika integran satu, nilai integral adalah volume daerah; jika integran massa per satuan volume, hasilnya massa. Pernyataan "integral rangkap tiga menghitung volume empat dimensi" hanya salah satu interpretasi geometris apabila integran sebuah tinggi tambahan, bukan definisi yang wajib.
+
+##### Daerah umum dan ukuran Jordan
+
+Tidak semua daerah berbentuk persegi panjang. Kita memerlukan definisi yang dapat menangani segitiga, disk, elips dan benda padat teratur.
+
+Himpunan terbatas disebut terukur Jordan apabila dapat diaproksimasi dari dalam dan luar oleh gabungan berhingga sel persegi panjang atau balok dengan selisih luas/volume arbitrer kecil. Syarat cukup yang sering dipakai: batas daerah dapat ditutup oleh berhingga sel dengan total luas/volume sekecil apa pun. Kita sebut batas demikian berukuran Jordan nol.
+
+Untuk daerah Jordan $D\subset R$ dan fungsi kontinu $f$ pada daerah tersebut (diasumsikan kompak), definisikan fungsi perluasan
+
+```math
+\widetilde f(x,y)=
+\begin{cases}
+f(x,y),&(x,y)\in D,\\
+0,&(x,y)\notin D.
+\end{cases}
+```
+
+Lalu $\iint_Df:=\iint_R\widetilde f$. Fungsi ini mungkin tidak kontinu di batas $D$, tetapi tetap Riemann-integrabel: di sel yang jauh dari batas, gunakan kontinuitas seragam $f$ atau fungsi nol; di sel yang menyentuh batas, osilasi dibatasi konstanta kali luas total penutup batas yang dapat dibuat kecil.
+
+Definisi ini tidak bergantung pada persegi panjang pembungkus. Memperluas pembungkus hanya menambah integral nol.
+
+Daerah dengan bebas menentukan bagian interior dan batas tidak melalui pola teratur bisa gagal terukur Jordan. Misalnya titik-titik rasional di sebuah bidang persegi memiliki titik rasional dan irasional berdekatan di mana pun, sehingga batasnya seluruh persegi. Jangan menganggap rumus Riemann otomatis berlaku untuk setiap himpunan arbitrer.
+
+##### Sifat dasar
+
+Linearitas, monotonicitas dan aditivitas pada bagian yang interiornya tidak tumpang tindih mengikuti sifat jumlah hingga dan limit Riemann. Jika bagian-bagian hanya beririsan pada batas yang berukuran nol, tidak terjadi perhitungan ganda bermakna.
+
+```math
+\left|\iint_D f\,dA\right|\le\iint_D|f|\,dA.
+```
+
+Ketaksamaan ini muncul dari ketaksamaan segitiga pada tiap jumlah Riemann. Batas sama berlaku bagi integral tiga dimensi.
+
+#### CII17.02 — Integral teriterasi dan teorema Fubini
+
+##### Makna teriterasi
+
+*Iterasi* dari Latin *iterare*, mengulang. Integral teriterasi berarti melakukan integral satu variabel, kemudian memakai hasilnya sebagai integran berikutnya.
+
+Misalkan $f$ kontinu pada $R=[a,b]\times[c,d]$. Bentuk
+
+```math
+g(x)=\int_c^d f(x,y)\,dy
+```
+
+memperlakukan $x$ tetap selama integrasi terhadap $y$. Karena $f$ kontinu seragam, untuk $x'$ dekat $x$, selisih $|f(x',y)-f(x,y)|$ kecil secara seragam terhadap seluruh $y\in[c,d]$. Maka $g$ kontinu.
+
+Integral teriterasi adalah $\int_a^b g(x)dx$. Kita harus membuktikan bahwa ini sama dengan integral ganda Riemann, bukan mengasumsikannya.
+
+##### Bukti Fubini untuk fungsi kontinu pada kotak
+
+Teorema Fubini dinamai dari Guido Fubini. Pada versi yang kita perlukan:
+
+```math
+\iint_R f\,dA
+=\int_a^b\left(\int_c^d f(x,y)dy\right)dx
+=\int_c^d\left(\int_a^b f(x,y)dx\right)dy.
+```
+
+Bukti: pada setiap sel $R_{ij}$ sebut $m_{ij}$ infimum $f$ dan $M_{ij}$ supremumnya. Jika $x$ berada pada potongan $i$, maka untuk setiap $j$ nilai integral dalam pada potongan $y$ memenuhi
+
+```math
+m_{ij}\Delta y_j
+\le \int_{y_{j-1}}^{y_j}f(x,y)dy
+\le M_{ij}\Delta y_j.
+```
+
+Jumlahkan atas $j$, lalu integralkan $x$ pada potongan $i$. Kita peroleh batas bawah $\sum_j m_{ij}\Delta y_j\Delta x_i$ dan batas atas dengan $M_{ij}$. Jumlahkan atas $i$. Integral teriterasi terjepit oleh jumlah Darboux dua dimensi.
+
+Ketika mesh menuju nol, celah jumlah bawah dan atas menuju nol. Maka integral teriterasi sama dengan integral ganda. Tukar peran $x,y$ untuk membuktikan kesamaan urutan lain.
+
+Untuk fungsi kontinu pada balok tiga dimensi, gunakan argumen serupa atau kelompokkan dua variabel sebagai satu persegi panjang. Setelah memperoleh integral dalam yang kontinu pada parameter yang tersisa, ulangi Fubini. Semua enam urutan integrasi pada balok memberi hasil sama.
+
+Teorema dengan asumsi lebih umum juga tersedia, tetapi menukar integral tak wajar atau fungsi tak terbatas memerlukan pemeriksaan tambahan. Versi kontinu di atas cukup bagi contoh kita.
+
+##### Contoh dua urutan
+
+Hitung integral $f(x,y)=x+2y$ pada $[0,2]\times[0,1]$.
+
+Jika $y$ di dalam, maka $\int_0^1(x+2y)dy=x+1$. Integral terhadap $x$ memberi
+
+```math
+\int_0^2(x+1)dx=4.
+```
+
+Jika $x$ di dalam, $\int_0^2(x+2y)dx=2+4y$. Integral terhadap $y$ dari nol sampai satu memberi empat juga.
+
+Perhatikan urutan notasi: $\int_a^b\int_c^d f\,dy\,dx$ berbeda dengan $\int_c^d\int_a^b f\,dx\,dy$ sebagai instruksi evaluasi, tetapi nilainya sama menurut Fubini dengan hipotesis di atas.
+
+##### Fungsi berbentuk produk
+
+Jika $f(x,y)=u(x)v(y)$ pada kotak dan kedua faktor kontinu, Fubini memberi
+
+```math
+\iint_R u(x)v(y)dA
+=\left(\int_a^b u(x)dx\right)
+ \left(\int_c^d v(y)dy\right).
+```
+
+Untuk $f(x,y,z)=u(x)v(y)w(z)$ pada balok, hasilnya produk tiga integral satu variabel.
+
+Jangan memisahkan hasil produk integran jika daerah bukan produk Kartesius. Daerah segitiga memiliki batas variabel yang menghubungkan $x$ dan $y$, meskipun integran bisa difaktorkan.
+
+##### Keperluan hipotesis
+
+Contoh bahwa integral teriterasi yang ada tidak cukup untuk pertukaran urutan pada kasus tak wajar ialah
+
+```math
+f(x,y)=\frac{x^2-y^2}{(x^2+y^2)^2}\quad ((x,y)\ne(0,0))
+```
+
+pada persegi $[0,1]^2$. Fungsi tak terbatas dekat asal.
+
+Untuk $y\gt 0$, antiturunan terhadap $x$ adalah $-x/(x^2+y^2)$, sehingga integral dari nol ke satu ialah $-1/(1+y^2)$. Integrasi luar (sebagai limit dari $y\gt 0$) memberi $-\pi/4$.
+
+Untuk $x\gt 0$, antiturunan terhadap $y$ adalah $y/(x^2+y^2)$, sehingga integral dari nol ke satu ialah $1/(1+x^2)$. Integrasi luar memberi $\pi/4$.
+
+Kedua hasil tak wajar teriterasi berbeda. Jadi tidak boleh mengatakan bahwa integral ganda biasa selalu dapat dipertukarkan tanpa syarat. Fungsi ini tidak Riemann-integrabel biasa pada persegi karena tidak terbatas. Kita juga tidak menyimpulkan integral berganda tak wajar tunggal dari kedua nilai tersebut.
+
+#### CII17.03 — Daerah dengan batas variabel dan urutan integrasi
+
+##### Daerah tipe vertikal dan horizontal
+
+Daerah sederhana vertikal (sering disebut tipe I) adalah
+
+```math
+D=\{(x,y): a\le x\le b,\quad g_1(x)\le y\le g_2(x)\},
+```
+
+dengan batas kontinu $g_1\le g_2$. Maka
+
+```math
+\iint_D f(x,y)dA
+=\int_a^b\int_{g_1(x)}^{g_2(x)}f(x,y)dy\,dx.
+```
+
+Daerah sederhana horizontal (tipe II) dapat dinyatakan sebagai $c\le y\le d$ dan $h_1(y)\le x\le h_2(y)$. Rumus teriterasi:
+
+```math
+\iint_D f(x,y)dA
+=\int_c^d\int_{h_1(y)}^{h_2(y)}f(x,y)dx\,dy.
+```
+
+Istilah "tipe" hanya memudahkan pengenalan arah irisan; kedua rumus mengukur objek yang sama bila daerah identik.
+
+##### Mengapa rumus berlaku?
+
+Batas berupa grafik kontinu pada selang tertutup berukuran Jordan dua dimensi nol: partisi domain $x$ rapat, setiap grafik pada satu subselang tertutup oleh persegi panjang dengan tinggi osilasi yang semakin kecil, sehingga total luas penutup menuju nol. Sisi vertikal pada ujung juga berukuran nol. Maka daerah tipe I dan II terukur Jordan.
+
+Perluas $f$ dengan nol ke persegi panjang pembungkus seperti pada bagian sebelumnya. Untuk tiap $x$, fungsi dalam variabel $y$ memiliki paling banyak dua titik batas yang mungkin melompat, dan kontinu di antara titik tersebut. Ia Riemann-integrabel pada selang pembungkus.
+
+Bukti Fubini dengan apitan jumlah Darboux tetap bekerja: celah jumlah atas-bawah untuk fungsi perluasan menuju nol karena keterukuran Jordan dan kontinuitas di bagian dalam. Integral dalam menjadi fungsi kontinu terhadap $x$ jika batas-batas $g_1,g_2$ kontinu: bagian vertikal yang beririsan memakai kontinuitas seragam $f$, sedangkan bagian yang berubah panjang memberi galat paling banyak batas $|f|$ kali perubahan panjang selang. Maka integral luar ada, dan apitan menunjukkan nilai yang sama.
+
+Jika batas daerah berganti atau irisan terputus, bagi menjadi sejumlah daerah sederhana dengan interior tidak bertumpang tindih. Tidak perlu memaksa satu rumus batas bawah dan atas menutupi celah.
+
+##### Contoh batas variabel
+
+Hitung
+
+```math
+\int_0^2\int_x^{2x}xy\,dy\,dx.
+```
+
+Variabel $x$ dianggap konstanta ketika integrasi dalam:
+
+```math
+\int_x^{2x}xy\,dy=x\left[\frac{y^2}2\right]_x^{2x}
+=\frac{3x^3}2.
+```
+
+Integral luar $\frac32\int_0^2x^3dx=6$.
+
+R6 hlm. 324–325 memberi contoh batas $4x$ dan $5x$ dengan integran $y^2/x$ pada $1\le x\le3$. Integral dalam ialah $61x^2/3$, dan integral luar $61(3^3-1)/9=1586/9$, bukan $488/9$ seperti hasil substitusi angka pada halaman tersebut. Pemeriksaan nilai batas tetap penting setelah menghitung integral dalam.
+
+##### Menukar urutan dengan menggambarkan daerah
+
+Ambil
+
+```math
+I=\int_0^2\int_x^{2x}f(x,y)\,dy\,dx.
+```
+
+Daerahnya $0\le x\le2$, $x\le y\le2x$. Untuk $y$ tetap, syarat berubah menjadi $y/2\le x\le y$, tetapi $x\le2$ masih harus berlaku. Maka
+
+- pada $0\le y\le2$, batas kanan $x=y$;
+- pada $2\le y\le4$, batas kanan $x=2$;
+- batas kiri selalu $x=y/2$.
+
+```math
+I=\int_0^2\int_{y/2}^{y}f(x,y)\,dx\,dy+
+\int_2^4\int_{y/2}^{2}f(x,y)\,dx\,dy.
+```
+
+Menukar simbol $dx,dy$ tanpa menggambar ulang daerah tidak sah.
+
+##### Kadang satu urutan jauh lebih mudah
+
+Pertimbangkan
+
+```math
+I=\int_0^1\int_y^1 e^{x^2}\,dx\,dy.
+```
+
+Integral dalam terhadap $x$ tidak memiliki antiturunan elementer yang langsung diketahui. Daerah adalah segitiga $0\le y\le x\le1$. Tukar urutan:
+
+```math
+I=\int_0^1\int_0^xe^{x^2}\,dy\,dx
+=\int_0^1xe^{x^2}\,dx=\frac{e-1}{2}.
+```
+
+Menemukan representasi integral yang berbeda dapat lebih berguna daripada mencari antiturunan yang sulit.
+
+##### Integral rangkap tiga pada daerah variabel
+
+Misalkan benda $V$ dapat dinyatakan sebagai dua batas $z=\ell(x,y)$ dan $z=u(x,y)$ di atas proyeksi bidang $D$. Dengan asumsi terukur Jordan dan fungsi kontinu,
+
+```math
+\iiint_V f(x,y,z)dV
+=\iint_D\int_{\ell(x,y)}^{u(x,y)}f(x,y,z)\,dz\,dA.
+```
+
+Jika $D$ tipe I, hasil menjadi
+
+```math
+\int_a^b\int_{g_1(x)}^{g_2(x)}
+\int_{\ell(x,y)}^{u(x,y)} f(x,y,z)\,dz\,dy\,dx.
+```
+
+Batas terdalam dapat bergantung pada dua variabel luar; batas tengah dapat bergantung pada variabel luar; batas terluar harus konstanta. Jika mengganti urutan, temukan proyeksi dan batas baru. Pembuktian melalui perluasan nol pada balok lalu apitan jumlah Darboux tiga dimensi berlaku seperti kasus dua dimensi, dengan asumsi penampang dan integral luar yang digunakan integrabel.
+
+Contoh volume tetrahedron pada oktan pertama $x+y+z\le2$. Proyeksinya segitiga $x+y\le2$, dan $0\le z\le2-x-y$. Maka
+
+```math
+V=\int_0^2\int_0^{2-x}\int_0^{2-x-y}1\,dz\,dy\,dx
+=\int_0^2\frac{(2-x)^2}{2}dx=\frac43.
+```
+
+Pemeriksaan geometri: alas segitiga siku-siku sisi dua luas dua, tinggi dua, volume piramida $2\cdot2/3=4/3$.
+
+Contoh bertingkat: $1\le z\le2$, $z\le y\le2z$, $0\le x\le y/z$.
+
+```math
+\int_1^2\int_z^{2z}\int_0^{y/z}xz\,dx\,dy\,dz
+=\int_1^2\int_z^{2z}\frac{y^2}{2z}\,dy\,dz
+=\frac76\int_1^2 z^2\,dz=\frac{49}{18}.
+```
+
+Urutan dari terdalam ke terluar secara eksplisit menentukan variabel mana yang dianggap tetap. Ini keluarga batas bertingkat seperti R6 hlm. 325–326.
+
+#### CII17.04 — Determinan Jacobian dan teorema perubahan variabel
+
+##### Dari diferensial total menjadi faktor luas
+
+Matriks Jacobian, dinamai dari Carl Gustav Jacob Jacobi, menyusun turunan parsial dari transformasi koordinat.
+
+Untuk transformasi $T(u,v)=(x(u,v),y(u,v))$,
+
+```math
+DT=
+\begin{pmatrix}
+x_u&x_v\\
+y_u&y_v
+\end{pmatrix}.
+```
+
+Matriks tersebut merupakan pendekatan linear bagi perubahan kecil koordinat. Determinan $J=\det DT$ adalah faktor luas bertanda dari pendekatan linear. Untuk menghitung luas biasa gunakan $|J|$, bukan $J$, karena transformasi dapat membalik orientasi.
+
+Jika transformasi linear $T(s)=As$ di dimensi dua atau tiga, luas/volume setiap persegi/box berubah menjadi $|\det A|$ kali ukuran asal. Ini akibat geometri determinan dari Linear Algebra: kolom matriks membentuk sisi jajargenjang atau paralelepiped, dan determinan mengukur volume berorientasi. Translasi tidak mengubah ukuran.
+
+Untuk transformasi umum terdiferensialkan kontinu, dekat suatu titik $s_0$,
+
+```math
+T(s_0+h)=T(s_0)+DT(s_0)h+o(\|h\|).
+```
+
+Maka secara lokal transformasi menyerupai peta linear. Tetapi ini baru intuisi; untuk membangun teorema integral kita harus mengendalikan galat ukuran dan penghitungan ganda.
+
+##### Hipotesis teorema
+
+Versi yang dipakai: $D$ adalah daerah kompak terukur Jordan di $\mathbb R^d$, $d=2$ atau 3. Andaikan $T$ adalah difeomorfisme $C^1$ dari lingkungan terbuka yang memuat $D$ ke citranya. Artinya $T$ bijektif antara kedua lingkungan dan $T,T^{-1}$ memiliki turunan kontinu. Maka $\det DT\ne0$ di sana (aturan rantai).
+
+Jika $f$ kontinu pada $R=T(D)$,
+
+```math
+\boxed{\int_R f(x)\,dV_x
+=\int_D f(T(s))\,|\det DT(s)|\,dV_s.}
+```
+
+Untuk $d=2$, $dV$ dibaca $dA$. Untuk $d=3$, ia volume. Dengan hipotesis di atas citra daerah juga terukur Jordan; alasannya turunan terbatas pada lingkungan kompak membuat transformasi lokal Lipschitz, sehingga citra batas berukuran nol tetap berukuran nol.
+
+Teorema juga berlaku dalam banyak situasi yang melanggar injektivitas atau determinan nonnol pada sejumlah bagian **batas berukuran nol**, melalui pemisahan dan limit. Contoh utama adalah polar, di mana seluruh garis $r=0$ dipetakan ke asal dan dua sisi sudut dapat berimpit. Kita akan menangani ini secara eksplisit.
+
+##### Alasan kuantitatif perubahan ukuran
+
+Berikut pembuktian untuk versi kompak yang teratur, menggunakan jumlah Riemann dan fakta volume linear.
+
+Pertama, fakta bantu ukuran: jika $G$ Lipschitz pada suatu himpunan kompak di $\mathbb R^d$ terhadap norma maksimum $\|x\|_\infty=\max_i|x_i|$ dengan konstanta $L$, maka citra setiap himpunan kecil yang berada dalam kubus sisi $\ell$ dapat ditutup dengan kubus sisi paling banyak $L\ell$ (setiap rentang koordinat citra panjangnya $\le L\ell$). Dengan menutup suatu daerah Jordan menggunakan grid kubus dari luar dan mengambil limit, ukuran citra tidak melebihi $L^d$ kali ukuran asal, selama citra juga terukur Jordan. Argumen yang sama menunjukkan citra himpunan berukuran Jordan nol tetap berukuran nol.
+
+Kedua, pilih kubus kecil $Q$ di dalam $D$ dan titik $s_0\in Q$. Tuliskan $A=DT(s_0)$ invertibel. Normalkan transformasi:
+
+```math
+G(s)=A^{-1}[T(s)-T(s_0)].
+```
+
+Karena $DT$ kontinu seragam pada lingkungan kompak dan $A^{-1}$ dibatasi seragam (determinannya nonnol dan invers matriks kontinu), untuk ukuran kubus cukup kecil kita dapat membuat
+
+```math
+\sup_{s\in Q}\|DG(s)-I\|_\infty\le\eta,
+\qquad 0\lt \eta\lt 1.
+```
+
+Untuk dua titik $s,t$ di dalam kubus, integralkan diferensial sepanjang ruas garis dari $s$ ke $t$, yang berada dalam kubus. Diperoleh
+
+```math
+\|G(s)-G(t)-(s-t)\|_\infty\le\eta\|s-t\|_\infty.
+```
+
+Akibat ketaksamaan segitiga dan kebalikannya,
+
+```math
+(1-\eta)\|s-t\|_\infty
+\le\|G(s)-G(t)\|_\infty
+\le(1+\eta)\|s-t\|_\infty.
+```
+
+Jadi $G$ Lipschitz dengan konstanta $1+\eta$, dan invers pada $G(Q)$ Lipschitz dengan konstanta $1/(1-\eta)$. Tidak perlu ruas garis antartitik citra berada di dalam citra untuk batas invers tersebut; ketaksamaan pasangan titik sudah cukup.
+
+Citra kubus terukur Jordan: batas citra terletak pada citra batas kubus, karena Teorema Fungsi Invers memberi peta terbuka pada bagian interior; citra batas berukuran nol dari sifat Lipschitz. Maka fakta bantu ukuran berlaku dua arah,
+
+```math
+(1-\eta)^d\operatorname{vol}(Q)
+\le\operatorname{vol}(G(Q))
+\le(1+\eta)^d\operatorname{vol}(Q).
+```
+
+Transformasi kembali oleh matriks $A$ dan translasi mengalikan ukuran tepat dengan $|\det A|$. Hasilnya
+
+```math
+(1-\eta)^d|\det DT(s_0)|\operatorname{vol}(Q)
+\le\operatorname{vol}(T(Q))
+\le(1+\eta)^d|\det DT(s_0)|\operatorname{vol}(Q).
+```
+
+Faktor galat relatif dapat dibuat seragam sekecil yang diinginkan ketika ukuran grid mengecil. Ini lebih dari sekadar menyatakan bahwa potongan melengkung "mirip jajargenjang".
+
+Terakhir, partisi bagian dalam $D$ menggunakan grid kubus. Kubus yang menyentuh batas dapat ditutup dengan total volume sekecil apa pun; citra mereka juga mempunyai volume kecil karena transformasi Lipschitz lokal dengan batas seragam pada lingkungan kompak. Interior citra kubus berbeda tidak tumpang tindih sebab $T$ injektif, dan batas potongan citra berukuran nol.
+
+Untuk setiap kubus, nilai $f(T(s))$ hampir konstan pada grid halus karena kontinuitas seragam. Jadi integral di citra kubus berbeda dari $f(T(s_0))\operatorname{vol}(T(Q))$ dengan galat paling banyak osilasi $f$ dikali volumenya. Gunakan apitan ukuran di atas dan jumlahkan. Semua galat menuju nol: volume total terbatas, faktor determinan terbatas, $\eta\to0$, osilasi fungsi menuju nol. Jumlah yang tersisa adalah jumlah Riemann $f(T(s_0))|\det DT(s_0)|\operatorname{vol}(Q)$. Limit memberi teorema.
+
+Pembuktian menggunakan hipotesis nyata: regularitas $C^1$, nonsingularitas/invers lokal, ukuran Jordan, dan injektivitas untuk mencegah penghitungan ganda. R5b hlm. 265–266 memberi formula area magnification; alasan kuantitatif ini memperjelas mengapa nilai absolut dan semua hipotesis diperlukan.
+
+##### Perubahan linear
+
+Ambil $x=2u+v$, $y=u-v$ dengan $(u,v)\in[0,1]\times[0,2]$. Determinan
+
+```math
+J=\det\begin{pmatrix}2&1\\1&-1\end{pmatrix}=-3.
+```
+
+Citra adalah jajargenjang berluas $3\cdot2=6$. Jika hendak mengintegralkan $x+y$ pada daerah citra, substitusi memberi $x+y=3u$ dan
+
+```math
+I=\int_0^1\int_0^2 3u\cdot3\,dv\,du=9.
+```
+
+Menggunakan determinan bertanda $-3$ akan memberi $-9$, padahal integran nonnegatif di daerah ini.
+
+Jika transformasi diberikan dalam arah terbalik $(x,y)\mapsto(u,v)$, pastikan memakai determinan yang sesuai. Dari aturan rantai,
+
+```math
+D(T^{-1})(T(s))DT(s)=I,\qquad
+|\det DT|=\frac1{|\det D(T^{-1})|}.
+```
+
+Peta komposisi memenuhi $D(T\circ H)=DT(H(s))DH(s)$, dan determinan total adalah hasil kali determinan kedua tahap. Ini memungkinkan perubahan bertingkat, misalnya elips menjadi disk, kemudian disk menjadi koordinat polar.
+
+##### Nonsingular lokal bukan injektif global
+
+Peta $T(u,v)=(e^u\cos v,e^u\sin v)$ memiliki determinan $e^{2u}\gt 0$ di seluruh bidang. Teorema Fungsi Invers menjamin invers lokal di setiap titik. Namun $v$ dan $v+2\pi$ memberikan titik sama. Jadi peta tidak injektif global.
+
+Jika domain $v$ mencakup dua putaran penuh, integral dengan $|\det DT|$ menghitung citra dua kali. Harus memilih domain injektif (atau memecah dan menghitung dengan multiplikitas yang memang diinginkan).
+
+Sebaliknya, $T(u,v)=(u^3,v)$ bijektif real global, tetapi determinan nol pada $u=0$. Invers tidak terdiferensialkan di sana. Teorema versi difeomorfisme tidak langsung berlaku di seluruh domain, tetapi pada bagian $u\ne0$ dapat diterapkan, lalu mengambil limit di sekitar garis nol jika fungsi dan daerah memenuhi syarat. Ini menunjukkan hipotesis adalah kondisi yang cukup, bukan klaim bahwa setiap pelanggaran otomatis membatalkan hasil.
+
+#### CII17.05 — Polar dalam integral ganda
+
+##### Transformasi dan Jacobian
+
+Koordinat polar memakai radius fisik $r\ge0$ dan sudut $\theta$ dalam radian.
+
+```math
+x=r\cos\theta,\qquad y=r\sin\theta,
+\qquad
+D T=\begin{pmatrix}
+\cos\theta&-r\sin\theta\\
+\sin\theta&r\cos\theta
+\end{pmatrix}.
+```
+
+Determinan $r(\cos^2\theta+\sin^2\theta)=r$, sehingga pada $r\gt 0$
+
+```math
+dA=r\,dr\,d\theta.
+```
+
+Faktor $r$ tidak berasal dari diferensiasi $x$ atau $y$ secara terpisah, melainkan perubahan luas dari dua koordinat sekaligus. Di radius positif, peta injektif pada rentang sudut terbuka yang tidak lebih panjang dari $2\pi$ dengan satu seam dipilih. Di $r=0$, determinan nol dan semua sudut bertemu; jika memakai kedua batas sudut satu putaran penuh, kedua sinar batas berimpit.
+
+Untuk integral daerah terbatas dan fungsi kontinu, kita dapat memotong radius $r\ge\varepsilon\gt 0$ dan sudut menghindari seam, menerapkan teorema pada bagian difeomorfik, lalu melepas pemotongan. Cakram kecil berluas $\pi\varepsilon^2$ dan sektor seam berluas yang menuju nol memberi galat yang terkendali oleh batas fungsi. Pada domain parameter, integran $f(T(r,\theta))r$ juga terbatas dan daerah pemotongan mempunyai ukuran menuju nol. Maka rumus berlaku pada batas-batas tersebut dengan limit yang sah.
+
+Untuk daerah radial sederhana $D=\{(r,\theta):\alpha\le\theta\le\beta,\ r_1(\theta)\le r\le r_2(\theta)\}$, ambil $0\le r_1\le r_2$ dan sinar interior tidak berulang. Maka
+
+```math
+\iint_{T(D)} f(x,y)\,dA
+=\int_\alpha^\beta\int_{r_1(\theta)}^{r_2(\theta)}
+f(r\cos\theta,r\sin\theta)\,r\,dr\,d\theta.
+```
+
+Jika daerah mencakup beberapa selang radius terpisah pada satu sinar, pecah sesuai irisan radial yang benar.
+
+##### Contoh area dan fungsi radial
+
+Luas disk radius $R$:
+
+```math
+\iint_D1\,dA=\int_0^{2\pi}\int_0^R r\,dr\,d\theta=\pi R^2.
+```
+
+Tanpa faktor $r$, hasil yang salah adalah $2\pi R$ (bahkan satuannya salah). Ini juga mengonfirmasi formula luas polar yang dipelajari sebelumnya.
+
+Untuk fungsi $f(x,y)=x^2+y^2$ pada disk radius dua, transformasi memberi $f=r^2$. Maka
+
+```math
+I=\int_0^{2\pi}\int_0^2 r^3\,dr\,d\theta=8\pi.
+```
+
+Pada cincin $1\le x^2+y^2\le9$, integral fungsi $e^{-(x^2+y^2)}$ menjadi
+
+```math
+\int_0^{2\pi}\int_1^3e^{-r^2}r\,dr\,d\theta
+=\pi(e^{-1}-e^{-9}).
+```
+
+##### Lingkaran bergeser dari asal
+
+Daerah disk $x^2+y^2\le2x$ dapat ditulis $r^2\le2r\cos\theta$. Untuk $r\gt 0$, bagi dengan $r$: $r\le2\cos\theta$. Agar batas atas nonnegatif, gunakan $-\pi/2\le\theta\le\pi/2$.
+
+Contoh integral $f=x$ di daerah itu:
+
+```math
+\iint_D x\,dA
+=\int_{-\pi/2}^{\pi/2}\int_0^{2\cos\theta}
+r^2\cos\theta\,dr\,d\theta
+=\frac83\int_{-\pi/2}^{\pi/2}\cos^4\theta\,d\theta
+=\pi.
+```
+
+Pemeriksaan: disk berpusat $(1,0)$ radius satu. Dengan simetri relatif terhadap pusat, rata-rata koordinat $x$ adalah satu; luasnya $\pi$, jadi integral $x$ ialah $\pi$.
+
+##### Elips kemudian polar
+
+Untuk elips $x^2/a^2+y^2/b^2\le1$, $a,b\gt 0$, ganti koordinat $x=au,y=bv$. Peta membawa disk satuan pada bidang $uv$ ke elips. Determinan $ab$. Setelah itu gunakan $u=r\cos\theta,v=r\sin\theta$.
+
+Contoh
+
+```math
+\iint_D\left(1-\frac{x^2}{a^2}-\frac{y^2}{b^2}\right)dA
+=ab\int_0^{2\pi}\int_0^1 (1-r^2)r\,dr\,d\theta
+=\frac{\pi ab}{2}.
+```
+
+R5b hlm. 266 menggunakan keluarga elips ke disk yang sama; arah pemetaan dari disk ke elips harus selaras dengan Jacobian yang digunakan. Jika kita memakai invers $u=x/a,v=y/b$, determinan invers ialah $1/(ab)$, maka elemen luas asal masih $ab\,du\,dv$.
+
+##### Jangan hitung dua putaran
+
+Disk radius satu dapat dituliskan $0\le r\le1$, $0\le\theta\lt 2\pi$. Jika kita memilih $0\le\theta\le4\pi$, seluruh disk terpetakan dua kali dan integral menjadi $2\pi$ meskipun luas disk $\pi$.
+
+Jika radius bertanda negatif diizinkan, koordinat fisiknya $|r|$ di sudut $\theta+\pi$. Rumus Jacobian absolute menjadi $|r|$. Namun mengizinkan radius positif dan negatif dalam domain yang sama tanpa membatasi sudut dapat mengulang setiap titik. Untuk menghindari masalah, pada integral biasa di bab ini selalu gunakan radius nonnegatif dan satu pelacakan sinar yang tepat.
+
+**Catatan sumber:** R5b §7.2 hlm. 267 juga memuat koordinat bola dengan Jacobian $\rho^2\sin\varphi$; itu akan dibuktikan dan dipakai pada bagian koordinat tiga dimensi berikutnya. Tidak diasumsikan selesai hanya karena sudah menuliskan teorema perubahan variabel dimensi tiga.
+
+#### Latihan bertahap
+
+Sebelum menghitung, sebutkan daerah dan variabel yang terintegrasi. Untuk perubahan koordinat, tentukan arah peta, batas domain baru, determinan dan apakah citra dihitung tepat satu kali.
+
+##### A. Definisi dan Fubini (1–10)
+
+1. Bagi $[0,2]\times[0,3]$ menjadi dua potongan sama lebar pada setiap sumbu. Berapa luas tiap sel?
+2. Pakai grid soal 1 dan sampel pojok kiri bawah pada $f(x,y)=x+y$. Hitung jumlah Riemann.
+3. Untuk $f=4$ pada persegi panjang dengan luas enam, berapa nilai integral ganda?
+4. Jelaskan mengapa kontinuitas seragam pada persegi panjang kompak menjamin celah jumlah atas-bawah menuju nol.
+5. Jika $f$ mempunyai satuan kg/m², apa satuan $\iint_D f\,dA$?
+6. Hitung $\int_0^1\int_0^2 (x+3y)\,dy\,dx$.
+7. Hitung soal 6 dengan urutan sebaliknya.
+8. Hitung $\iint_{[0,1]\times[0,2]}x^2y^3dA$ memakai pemisahan produk.
+9. Hitung $\iiint_{[0,1]\times[0,2]\times[0,3]}xyz\,dV$.
+10. Mengapa keberadaan dua integral bertingkat saja tidak menjamin keduanya dapat ditukar untuk fungsi tak terbatas? Gunakan ide contoh singular dari bab ini.
+
+##### B. Batas variabel (11–24)
+
+11. Cari luas segitiga $0\le x\le3$, $0\le y\le x$ memakai integral ganda.
+12. Tulis ulang daerah soal 11 dengan $x$ sebagai variabel terdalam dan hitung luas.
+13. Hitung $\int_0^2\int_0^x y\,dy\,dx$.
+14. Cari daerah integral $\int_0^1\int_{x^2}^x f(x,y)\,dy\,dx$; tukar urutan.
+15. Hitung integral soal 14 bila $f=1$ melalui kedua urutan.
+16. Tukar urutan $\int_0^2\int_x^{x+1}f(x,y)\,dy\,dx$ dengan memecah selang $y$.
+17. Hitung integral soal 16 untuk $f=y$ dengan urutan awal.
+18. Hitung $\int_0^2\int_y^2 \cos(x^2)\,dx\,dy$ melalui urutan yang lebih mudah.
+19. Temukan batas integrasi terhadap $x$ terdalam untuk disk $x^2+y^2\le4$.
+20. Daerah $0\le x\le1$ mempunyai irisan $y\in[0,x]$ dan $y\in[2,3]$. Hitung integral satu pada union.
+21. Tentukan volume daerah oktan pertama $x+y+z\le3$ dengan triple integral.
+22. Hitung $\int_0^1\int_0^x\int_0^y 2z\,dz\,dy\,dx$.
+23. Tuliskan integral $f$ pada benda $x^2+y^2\le1$, $0\le z\le1-x^2-y^2$ (Kartesius, $dz$ terdalam).
+24. Pada balok $[0,1]^3$, hitung integral $xy+yz+zx$.
+
+##### C. Jacobian dan perubahan variabel (25–38)
+
+25. Tentukan matriks Jacobian dan determinannya untuk $T(u,v)=(3u+v,u-2v)$.
+26. Peta soal 25 membawa persegi satuan ke suatu daerah. Berapa luas citranya?
+27. Untuk $x=2u$, $y=3v$, $0\le u,v\le1$, hitung $\iint_D(x+y)dA$.
+28. Peta $x=u+v,y=u-v$ membawa $0\le u\le2$, $0\le v\le1$ ke jajargenjang. Hitung luas dan integral $x$ pada citra.
+29. Daerah $0\le x+y\le2$, $1\le x-y\le3$. Pilih $u=x+y,v=x-y$, cari invers dan luas daerah.
+30. Hitung $\iint_D(x-y)dA$ pada daerah soal 29.
+31. Untuk $T(u,v)=(e^u\cos v,e^u\sin v)$, hitung determinan Jacobian.
+32. Mengapa hasil soal 31 tidak menjamin injektivitas pada seluruh $\mathbb R^2$?
+33. Berikan peta bijektif pada real bidang dengan determinan nol pada suatu titik atau garis; apakah IFT berlaku di sana?
+34. Jika Jacobian transformasi $(x,y)\to(u,v)$ bernilai $-5$, berapa faktor luas $dx\,dy$ terhadap $du\,dv$ (pada domain invers yang sah)?
+35. Komposisi transformasi linear memiliki determinan $-2$ dan $3$. Tentukan determinan dan faktor luas keseluruhan.
+36. Tentukan determinan peta tiga dimensi $(u,v,w)\mapsto(2u,3v,-4w)$ dan volume citra kubus satuan.
+37. Dalam pembuktian perubahan variabel, jika peta normalisasi $G$ memenuhi $1-\eta\le$ rasio jarak maksimum $\le1+\eta$, bagaimana memperoleh batas atas dan bawah volume $G(Q)$ bagi kubus $Q$?
+38. Jika permukaan parametrik mempunyai turunan matriks $3\times2$ berperingkat dua, bolehkah kita menyebut determinannya sebagai Jacobian untuk volume perubahan koordinat $3\to3$? Jelaskan.
+
+##### D. Koordinat polar (39–50)
+
+39. Hitung Jacobian polar dengan urutan variabel $(r,\theta)$.
+40. Apa determinan jika urutan berubah menjadi $(\theta,r)$? Apa faktor luas?
+41. Cari luas sektor $0\le r\le3$, $0\le\theta\le\pi/3$ lewat integral ganda.
+42. Cari luas cincin $2\le r\le4$, satu putaran.
+43. Hitung integral $x^2+y^2$ pada disk satuan.
+44. Hitung integral $1/(1+x^2+y^2)$ pada disk radius dua.
+45. Hitung $\int\!\!\int_D e^{-(x^2+y^2)}dA$ pada sektor $0\le r\le1$, $0\le\theta\le\pi/2$.
+46. Tentukan batas polar daerah $x^2+y^2\le4y$; hitung luasnya.
+47. Hitung integral $y$ pada daerah soal 46 menggunakan polar.
+48. Hitung luas elips $x^2/9+y^2/4\le1$ melalui transformasi ke disk.
+49. Hitung $\iint_D\sqrt{1-x^2/9-y^2/4}\,dA$ pada elips soal 48.
+50. Jika ingin menghitung luas disk radius dua dengan sudut $0\le\theta\le6\pi$, berapa hasil integral jika langsung memakai Jacobian $r$? Apakah hasil tersebut luas disk?
+
+#### Solusi latihan
+
+1. Lebar potongan $x=1$ dan $y=3/2$. Tiap sel luas $3/2$, empat sel total enam.
+2. Sampel pojok kiri bawah $(0,0),(1,0),(0,3/2),(1,3/2)$. Nilai fungsi $0,1,3/2,5/2$, jumlah lima. Kali luas sel $3/2$, hasil $15/2$.
+3. $4\cdot6=24$.
+4. Kontinuitas seragam memberi osilasi $f$ pada sel kecil kurang dari $\varepsilon$. Celah jumlah atas-bawah adalah jumlah osilasi tiap sel kali luasnya, sehingga $\le\varepsilon$ kali luas persegi panjang. Karena $\varepsilon$ dapat dipilih sembarang kecil, celah menuju nol.
+5. kg, karena kg/m² dikali m².
+6. Integral dalam $[xy+3y^2/2]_0^2=2x+6$. Luar $\int_0^1(2x+6)dx=7$.
+7. $\int_0^2\int_0^1(x+3y)\,dx\,dy=\int_0^2(1/2+3y)dy=7$.
+8. $\int_0^1x^2dx\cdot\int_0^2y^3dy=(1/3)(4)=4/3$.
+9. Produk $(1/2)(2)(9/2)=9/2$.
+10. Pada $f=(x^2-y^2)/(x^2+y^2)^2$ di persegi satuan, perhitungan teriterasi di ekor tanpa titik asal memberi nilai $-\pi/4$ dan $\pi/4$ untuk dua urutan. Fungsi tak terbatas dekat asal, jadi hipotesis Fubini kontinu/Riemann biasa gagal. Integral yang dimaksud tak wajar dan tidak boleh ditukar otomatis.
+11. $\int_0^3\int_0^x 1\,dy\,dx=\int_0^3x\,dx=9/2$.
+12. Daerah $0\le y\le3$, $y\le x\le3$. Luas $\int_0^3(3-y)dy=9/2$.
+13. Integral dalam $x^2/2$; luar $\int_0^2x^2/2\,dx=4/3$.
+14. Daerah di antara parabola dan garis pada $0\le x\le1$. Karena $x^2\le y\le x$, untuk $0\le y\le1$, $y\le x\le\sqrt y$. Jadi $\int_0^1\int_y^{\sqrt y}f(x,y)dxdy$.
+15. Urutan awal $\int_0^1(x-x^2)dx=1/6$. Urutan kedua $\int_0^1(\sqrt y-y)dy=2/3-1/2=1/6$.
+16. Syarat $0\le x\le2$, $x\le y\le x+1$ menjadi $\max(0,y-1)\le x\le\min(y,2)$. Untuk $0\le y\le1$, $0\le x\le y$. Untuk $1\le y\le2$, $y-1\le x\le y$. Untuk $2\le y\le3$, $y-1\le x\le2$. Jumlah tiga integral teriterasi sesuai rentang itu.
+17. Dalam $[(x+1)^2-x^2]/2=x+1/2$. Luar $\int_0^2(x+1/2)dx=3$.
+18. Daerah $0\le y\le x\le2$. Tukar: $\int_0^2\int_0^x\cos(x^2)dy\,dx=\int_0^2x\cos(x^2)dx=\sin4/2$.
+19. $-2\le y\le2$, $-\sqrt{4-y^2}\le x\le\sqrt{4-y^2}$.
+20. Panjang irisan $x+1$; luas $\int_0^1 (x+1)dx=3/2$.
+21. $0\le x\le3$, $0\le y\le3-x$, $0\le z\le3-x-y$. Integrasi berurutan memberi $\int_0^3(3-x)^2/2\,dx=9/2$.
+22. Integrasi $z$ memberi $y^2$. Integrasi $y$ memberi $x^3/3$. Integrasi $x$ memberi $1/12$.
+23. $\int_{-1}^1\int_{-\sqrt{1-x^2}}^{\sqrt{1-x^2}}\int_0^{1-x^2-y^2} f(x,y,z)\,dz\,dy\,dx$.
+24. Tiap suku, misalnya $xy$, memberi $(1/2)(1/2)(1)=1/4$ lewat pemisahan produk. Jumlah $3/4$.
+25. $DT=\begin{pmatrix}3&1\\1&-2\end{pmatrix}$, determinan $-7$.
+26. Faktor luas tujuh, luas persegi satuan satu, hasil tujuh.
+27. Jacobian enam, integran $2u+3v$. Integral $6\int_0^1\int_0^1(2u+3v)\,dv\,du=15$.
+28. Determinan $-2$, luas citra $2\cdot2=4$. Integral $2\int_0^2\int_0^1(u+v)\,dv\,du=6$.
+29. $x=(u+v)/2,y=(u-v)/2$. Determinan invers $-1/2$, domain baru $[0,2]\times[1,3]$ luas empat. Total luas dua.
+30. Integran $v$; $I=\frac12\int_0^2\int_1^3v\,dv\,du=4$.
+31. $DT=e^u\begin{pmatrix}\cos v&-\sin v\\\sin v&\cos v\end{pmatrix}$. Determinan $e^{2u}$.
+32. Label $v$ dan $v+2\pi$ memberi citra sama. Determinan nonnol menjamin invers lokal, bukan global.
+33. $T(u,v)=(u^3,v)$, bijektif karena kubik monotonic. Determinan $3u^2$, nol pada $u=0$. Asumsi IFT gagal di sana; invers akar kubik tidak terdiferensialkan pada koordinat pertama nol.
+34. Determinan invers adalah kebalikan determinan peta maju, yaitu $-1/5$, sehingga faktor luas positif $1/5$.
+35. Determinan total $(-2)3=-6$; faktor luas $6$. Orientasi dibalik.
+36. Determinan $2\cdot3\cdot(-4)=-24$. Volume citra $24$.
+37. Peta $G$ Lipschitz dengan konstanta $1+\eta$, sehingga dengan penutupan grid, ukurannya paling besar $(1+\eta)^d\operatorname{vol}(Q)$. Invers pada citra Lipschitz dengan konstanta $1/(1-\eta)$, sehingga $\operatorname{vol}(Q)\le(1-\eta)^{-d}\operatorname{vol}(G(Q))$. Gabungkan.
+38. Tidak. Matriks rectangular tidak mempunyai determinan biasa. Luas permukaan dimensi dua di ruang tiga berkaitan dengan Gram $\sqrt{\det(J^\mathsf TJ)}$ atau hasil kali silang, bukan volume perubahan koordinat dimensi tiga. Jika sebuah minor dua-kali-dua nonnol, dua koordinat keluaran dapat menjadi koordinat lokal permukaan lewat IFT; ini pernyataan berbeda.
+39. Matriks kolom $(\cos\theta,\sin\theta)$ dan $(-r\sin\theta,r\cos\theta)$. Determinan $r(\cos^2\theta+\sin^2\theta)=r$.
+40. Penukaran kolom membalik tanda, determinan $-r$. Faktor luas tetap $|-r|=r$ untuk radius nonnegatif.
+41. $\int_0^{\pi/3}\int_0^3r\,dr\,d\theta=(9/2)(\pi/3)=3\pi/2$.
+42. $\int_0^{2\pi}\int_2^4r\,dr\,d\theta=2\pi(16-4)/2=12\pi$.
+43. $\int_0^{2\pi}\int_0^1 r^3drd\theta=\pi/2$.
+44. $\int_0^{2\pi}\int_0^2 r/(1+r^2)drd\theta=\pi\ln5$.
+45. $\int_0^{\pi/2}\int_0^1e^{-r^2}r\,dr\,d\theta=\pi(1-e^{-1})/4$.
+46. $r^2\le4r\sin\theta$ memberi $0\le r\le4\sin\theta$ untuk $0\le\theta\le\pi$. Luas $\frac12\int_0^\pi16\sin^2\theta d\theta=4\pi$. Disk berpusat $(0,2)$ radius dua.
+47. Integran $y=r\sin\theta$, faktor Jacobian $r$. Integral $\frac{64}3\int_0^\pi\sin^4\theta\,d\theta=(64/3)(3\pi/8)=8\pi$. Sesuai luas $4\pi$ kali rata-rata koordinat $y=2$ dari simetri.
+48. Peta $x=3u,y=2v$, determinan enam. Disk satuan luas $\pi$, elips luas $6\pi$.
+49. Setelah transformasi elips ke disk lalu polar: $6\int_0^{2\pi}\int_0^1\sqrt{1-r^2}\,r\,dr\,d\theta=6(2\pi)(1/3)=4\pi$.
+50. $\int_0^{6\pi}\int_0^2r\,dr\,d\theta=12\pi$. Disk sebenarnya luas $4\pi$, dan tiga putaran menyebabkan perhitungan tiga kali.
+
+#### Evaluasi mandiri
+
+1. Definisikan integral ganda Riemann untuk fungsi kontinu pada persegi panjang. Buktikan Fubini melalui jumlah Darboux.
+2. Hitung $\iint_D (x+2y)\,dA$ pada $D=\{(x,y):0\le x\le1,x^2\le y\le x\}$ melalui dua urutan.
+3. Tukar urutan $\int_0^2\int_y^2\sin(x^2)\,dx\,dy$ sehingga dapat dihitung dan tentukan nilainya.
+4. Hitung volume tetrahedron $x,y,z\ge0$, $2x+y+z\le4$ melalui integral rangkap tiga.
+5. Temukan Jacobian dan luas citra dari $T(u,v)=(2u-v,u+2v)$ dengan $0\le u\le1,0\le v\le3$, lalu hitung integral $x+y$ pada citra.
+6. Jelaskan pembuktian arah luas lokal Jacobian dengan normalisasi $G=A^{-1}(T-T(s_0))$, batas bi-Lipschitz, dan pengambilan limit jumlah Riemann. Sebutkan alasan injektivitas penting.
+7. Hitung integral $\iint_D(x^2+y^2)dA$ pada cincin $1\le x^2+y^2\le4$ dalam polar.
+8. Hitung $\iint_D1\,dA$ dan $\iint_D(x^2/4+y^2/9)dA$ pada elips $x^2/4+y^2/9\le1$.
+9. Tentukan batas polar daerah di kuadran pertama dengan $1\le x^2+y^2\le4$ dan $y\le x$, lalu hitung $\iint_D xy\,dA$.
+10. Buktikan bahwa determinan nonnol tidak cukup untuk memakai teorema perubahan variabel secara global dengan menggunakan peta $(r,\theta)\mapsto(r\cos\theta,r\sin\theta)$ pada $1\le r\le2$, $0\le\theta\le4\pi$. Berikan perbaikan domain dan bandingkan luas.
+
+#### Solusi evaluasi
+
+1. Partisi persegi panjang menjadi sel-sel kecil dengan $\Delta A_{ij}=\Delta x_i\Delta y_j$, ambil jumlah sampel $\sum f(\xi_{ij},\eta_{ij})\Delta A_{ij}$. Kontinuitas seragam pada kompak membuat selisih jumlah atas-bawah tidak lebih dari osilasi maksimum kali luas kotak, menuju nol; limit memberi integral. Untuk Fubini, jika $m_{ij},M_{ij}$ ekstrem pada sel, maka bagi $x$ dalam potongan $i$, integral $y$ pada potongan $j$ berada di antara $m_{ij}\Delta y_j$ dan $M_{ij}\Delta y_j$. Jumlah atas $j$ lalu integrasikan dalam $x$ dan jumlah atas $i$, menghasilkan apitan jumlah Darboux ganda. Kontinuitas integral dalam terhadap $x$ berasal dari kontinuitas seragam $f$. Mesh menuju nol memaksa integral teriterasi sama dengan integral ganda. Tukar peran $x,y$ untuk urutan lain.
+2. Urutan $dy\,dx$:
+
+```math
+\int_0^1\left[xy+y^2\right]_{y=x^2}^{y=x}dx
+=\int_0^1(2x^2-x^3-x^4)\,dx
+=\frac{13}{60}.
+```
+
+   Urutan $dx\,dy$ memakai $0\le y\le1$, $y\le x\le\sqrt y$:
+
+```math
+\int_0^1\left[\frac{x^2}{2}+2xy\right]_{x=y}^{x=\sqrt y}dy
+=\int_0^1\left(\frac y2+2y^{3/2}-\frac52y^2\right)dy
+=\frac{13}{60}.
+```
+
+3. Daerah $0\le y\le x\le2$. Tukar menjadi $\int_0^2\int_0^x\sin(x^2)\,dy\,dx=\int_0^2x\sin(x^2)dx=(1-\cos4)/2$.
+4. Proyeksi $0\le x\le2$, $0\le y\le4-2x$, dan $0\le z\le4-2x-y$. Setelah mengintegralkan $z$ dan $y$, tersisa $\int_0^2(4-2x)^2/2\,dx$. Substitusi $w=4-2x$ memberi $\frac14\int_0^4w^2dw=16/3$. Pemeriksaan geometri: intersep sumbu 2,4,4, volume tetrahedron $2\cdot4\cdot4/6=16/3$.
+5. $DT=\begin{pmatrix}2&-1\\1&2\end{pmatrix}$, determinan lima. Luas domain tiga sehingga luas citra 15. Integran $x+y=3u+v$; integral $5\int_0^1\int_0^3(3u+v)\,dv\,du$. Integral dalam $9u+9/2$, integral luar $9$, hasil 45.
+6. Pada kubus kecil $Q$, $A=DT(s_0)$ invertibel. Diferensial $DG=A^{-1}DT$ mendekati $I$ seragam; integrasi di ruas garis antara dua titik dalam kubus memberi batas $(1-\eta)\|s-t\|_\infty\le\|G(s)-G(t)\|_\infty\le(1+\eta)\|s-t\|_\infty$. Penutupan grid memberi batas volume atas untuk $G$, dan penerapan kepada invers memberi batas bawah; jadi ukuran citra dalam faktor $(1\pm\eta)^d$ dari ukuran $Q$. Transformasi linear $A$ mengalikan ukuran dengan $|\det A|$. Dengan $\eta$ kecil seragam, kontinuitas fungsi dan determinant, serta total volume batas yang kecil, jumlah galat menuju nol. Injektivitas memastikan citra sel interior tidak tumpang tindih, sehingga penjumlahan tidak menghitung satu bagian dua kali. Hasilnya rumus integral dengan determinan absolut.
+7. Radius $1\le r\le2$, sudut penuh. Integral $\int_0^{2\pi}\int_1^2r^3drd\theta=2\pi(16-1)/4=15\pi/2$.
+8. Ganti $x=2u,y=3v$, Jacobian enam, lalu polar pada disk satuan. Integral satu $6\int_0^{2\pi}\int_0^1r\,drd\theta=6\pi$. Integral kedua mempunyai integran $u^2+v^2=r^2$, jadi $6\int_0^{2\pi}\int_0^1 r^3drd\theta=3\pi$.
+9. Kuadran pertama dan $y\le x$ berarti $0\le\theta\le\pi/4$. Radius $1\le r\le2$. Integral
+
+```math
+\int_0^{\pi/4}\int_1^2 r^3\cos\theta\sin\theta\,dr\,d\theta
+=\frac{15}{4}\cdot\frac14=\frac{15}{16}.
+```
+
+10. Pada $1\le r\le2$, determinan polar $r\gt 0$, tetapi terdapat dua nilai sudut berbeda untuk setiap titik interior karena rentang sudut dua putaran. Integral satu dengan faktor Jacobian pada domain yang diberikan memberi $\int_0^{4\pi}\int_1^2r\,drd\theta=6\pi$. Cincin sebenarnya berluas $\pi(4-1)=3\pi$. Gunakan rentang $0\le\theta\lt 2\pi$ (atau potong seam dan ambil limit), sehingga setiap titik interior tercakup tepat satu kali dan luas menjadi $3\pi$.
+
+#### Ringkasan dan audit belajar
+
+Integral berganda berasal dari limit jumlah Riemann atas potongan luas dan volume. Kontinuitas seragam memberi konvergensi pada kotak. Daerah Jordan yang mempunyai batas berukuran nol dapat diintegralkan melalui perluasan fungsi dengan nol. Fubini untuk fungsi kontinu pada kotak dibuktikan lewat apitan Darboux; pada daerah sederhana, batas variabel mengikuti definisi irisan. Contoh singular menunjukkan kegagalan menukar integral tak wajar tanpa hipotesis.
+
+Determinan Jacobian mengukur perubahan ukuran lokal; nilai absolut menjaga area/volume tetap nonnegatif. Pembuktian perubahan variabel membutuhkan regularitas, kontrol galat lokal seragam, dan injektivitas agar citra sel tidak dihitung ganda. Polar memakai faktor $r$ dan harus menangani seam, asal serta rentang sudut secara benar.
+
+**Batas cakupan sumber:** R5b §7.2 juga memuat koordinat bola, volume ellipsoid tiga dimensi, serta representasi lokal permukaan menggunakan minor Jacobian. Prinsip lokal dan aturan invers/komposisi digunakan di sini, sedangkan koordinat bola/silinder dan aplikasi integral ruang diteruskan setelahnya. R6 hlm. 325 dikoreksi pada evaluasi angka contoh batas variabel; langkah integrasi rangkap tiga bertingkat hlm. 325–326 telah dicakup melalui contoh baru. Tidak ada klaim tentang pertukaran integral tak wajar umum yang tidak memenuhi hipotesis Fubini yang dibuktikan di bagian ini.
+
+### Perubahan koordinat, integral Gaussian dan pusat massa ruang
+
+Integral banyak variabel memberi kita cara menjumlahkan besaran yang tersebar pada bidang atau ruang. Namun batas daerah dan bentuk fungsi kadang menjadi rumit dalam koordinat Kartesian.
+
+Perubahan koordinat dapat menyederhanakan keduanya. Kita harus menyesuaikan unsur luas atau volume dengan determinan Jacobian; mengganti nama variabel saja tidak cukup.
+
+#### 6. Determinan Jacobian silindris dan sferis
+
+##### Faktor perubahan volume
+
+Pada perubahan koordinat $C^1$ yang injektif dan memiliki invers mulus pada interior daerah yang sesuai, teorema perubahan variabel berbunyi
+
+```math
+\int_{T(D)} f(\mathbf x)\,d\mathbf x
+=\int_D f(T(\mathbf u))|\det DT(\mathbf u)|\,d\mathbf u.
+```
+
+Kita memakai teorema ini untuk daerah reguler dan integran kontinu atau integrabel yang memenuhi kondisi perubahan variabel. Jika integran tidak terbatas, kita harus mengendalikan limit potongan yang diperlukan.
+
+Nilai mutlak determinan penting. Determinan negatif menunjukkan pembalikan orientasi, sedangkan unsur volume adalah besaran nonnegatif.
+
+Kata *Jacobian* merujuk pada Carl Gustav Jacob Jacobi. Matriks Jacobian merupakan turunan pemetaan perubahan koordinat; determinannya mengukur penskalaan volume lokal.
+
+##### Koordinat silindris
+
+Gunakan
+
+```math
+x=r\cos\theta,\qquad y=r\sin\theta,\qquad z=z.
+```
+
+Matriks turunan terhadap urutan variabel $(r,\theta,z)$ adalah
+
+```math
+J=
+\begin{pmatrix}
+\cos\theta&-r\sin\theta&0\\
+\sin\theta&r\cos\theta&0\\
+0&0&1
+\end{pmatrix}.
+```
+
+Determinannya
+
+```math
+\det J=r(\cos^2\theta+\sin^2\theta)=r.
+```
+
+Karena kita memilih $r\ge0$,
+
+```math
+\boxed{dV=r\,dr\,d\theta\,dz.}
+```
+
+Hal sama dapat dipahami secara geometri. Perubahan radial kecil memiliki panjang $dr$, perubahan sudut kecil memiliki panjang kira-kira $r\,d\theta$, dan perubahan tinggi memiliki panjang $dz$. Perkalian ketiganya menghasilkan faktor $r$.
+
+Pada $r=0$, semua sudut menggambarkan sumbu yang sama, sehingga pemetaan tidak satu-ke-satu. Kita menerapkan perubahan variabel pada $r\gt 0$ dengan sebuah cabang sudut terbuka yang panjangnya tidak lebih dari $2\pi$. Untuk menghitung seluruh putaran, batas radial dan sambungan sudut dilengkapi melalui limit atau dengan menambahkan himpunan batas ber-volume nol. Ini sah bagi integran terbatas dan kontinu pada daerah yang dibahas.
+
+##### Contoh: volume di bawah paraboloid
+
+Tentukan volume benda
+
+```math
+E=\{(x,y,z):0\le z\le9-x^2-y^2,\ x^2+y^2\le9\}.
+```
+
+Dalam koordinat silindris, $0\le r\le3$, $0\le\theta\le2\pi$, dan $0\le z\le9-r^2$.
+
+```math
+\begin{aligned}
+V&=\int_0^{2\pi}\int_0^3\int_0^{9-r^2}r\,dz\,dr\,d\theta\\
+&=2\pi\int_0^3 (9-r^2)r\,dr\\
+&=\frac{81\pi}{2}.
+\end{aligned}
+```
+
+Jika faktor $r$ dilupakan, hasil tidak lagi memiliki struktur penskalaan volume yang benar.
+
+##### Koordinat sferis
+
+Gunakan konvensi yang sama seperti bab turunan:
+
+```math
+x=\rho\sin\varphi\cos\theta,\qquad
+y=\rho\sin\varphi\sin\theta,\qquad z=\rho\cos\varphi.
+```
+
+Di sini $\rho\ge0$, azimut $\theta$ periodik modulo $2\pi$, dan $\varphi\in[0,\pi]$ adalah sudut dari sumbu $z$ positif.
+
+Untuk urutan $(\rho,\varphi,\theta)$, tiga kolom Jacobian adalah
+
+```math
+\begin{aligned}
+\mathbf v_\rho&=(\sin\varphi\cos\theta,\sin\varphi\sin\theta,\cos\varphi),\\
+\mathbf v_\varphi&=\rho(\cos\varphi\cos\theta,\cos\varphi\sin\theta,-\sin\varphi),\\
+\mathbf v_\theta&=\rho\sin\varphi(-\sin\theta,\cos\theta,0).
+\end{aligned}
+```
+
+Ketiga kolom saling tegak lurus. Pada interior $\rho\gt 0$, $0\lt \varphi\lt \pi$, panjangnya berturut-turut $1,\rho,\rho\sin\varphi$.
+
+Untuk tanda determinan, hasil kali silang arah satuan radial dengan arah kenaikan inklinasi memberi arah azimut positif. Jadi urutan $(\rho,\varphi,\theta)$ berorientasi positif dan
+
+```math
+\det J=\rho^2\sin\varphi.
+```
+
+Jika urutan dua sudut ditukar, tanda determinan menjadi negatif; faktor volume yang menggunakan nilai mutlak tetap sama.
+
+```math
+\boxed{dV=\rho^2\sin\varphi\,d\rho\,d\varphi\,d\theta,}
+```
+
+dengan makna bahwa kolom integrasi dan batas harus cocok dengan urutan integral iteratif yang digunakan.
+
+Kepadatan koordinat menjadi nol pada $\rho=0$ atau pada kutub $\varphi=0,\pi$. Ini singularitas koordinat, bukan bukti bahwa sifat ruang fisik di kutub berubah. Sama seperti koordinat silindris, kita menggunakan interior chart dan kemudian melengkapi batas ber-volume nol.
+
+##### Contoh: volume bola dan bagian kerucut
+
+Bola berjari-jari $R\gt 0$ memiliki batas $0\le\rho\le R$, $0\le\varphi\le\pi$, $0\le\theta\le2\pi$.
+
+```math
+V=\int_0^{2\pi}\int_0^\pi\int_0^R
+\rho^2\sin\varphi\,d\rho\,d\varphi\,d\theta
+=\frac{4\pi R^3}{3}.
+```
+
+Bila kita hanya mengambil bagian dalam kerucut dengan sudut puncak terhadap sumbu $z$ sebesar $\alpha$, $0\lt \alpha\le\pi$, batas $\varphi$ berubah menjadi $0\le\varphi\le\alpha$.
+
+```math
+V_{\rm bagian}=\frac{2\pi R^3}{3}(1-\cos\alpha).
+```
+
+Untuk $\alpha=\pi/2$ diperoleh volume setengah bola. Untuk $\alpha\to0$, volume menuju nol.
+
+##### Memilih koordinat berdasarkan daerah
+
+Benda $x^2+y^2\le R^2$ dengan dua batas tinggi $z=g(r)$ dan $z=h(r)$ sering sederhana dalam silindris.
+
+Benda antara dua bola berpusat sama, atau dibatasi oleh sudut terhadap sumbu, sering sederhana dalam sferis.
+
+Namun sistem koordinat yang menyederhanakan permukaan belum tentu menyederhanakan semua batas. Sebuah kotak Kartesian biasanya lebih sulit dalam sferis. Mulailah dengan menggambarkan daerah dan menulis syarat setiap koordinat.
+
+#### 7. Transformasi linear, penskalaan volume dan ellipsoid
+
+##### Mengapa determinan konstan cukup?
+
+Ambil matriks invertibel $A$ berukuran $n\times n$ dan transformasi affine
+
+```math
+T(\mathbf u)=A\mathbf u+\mathbf b.
+```
+
+Turunannya adalah $DT=A$. Translasi $\mathbf b$ tidak mengubah volume. Karena perubahan variabel memiliki faktor konstan,
+
+```math
+\operatorname{vol}(T(D))=|\det A|\operatorname{vol}(D).
+```
+
+Untuk transformasi linear, determinan dapat dihitung dari penskalaan volume paralelopiped. Teorema perubahan variabel memperluas hasil itu ke daerah yang lebih umum.
+
+Syarat invertibel penting. Matriks singular mereduksi ruang ke subruang dengan dimensi lebih kecil; ia bukan perubahan koordinat berdimensi penuh.
+
+##### Ellipsoid
+
+Ellipsoid dengan semisumbu $a,b,c\gt 0$ mempunyai persamaan
+
+```math
+\frac{x^2}{a^2}+\frac{y^2}{b^2}+\frac{z^2}{c^2}\le1.
+```
+
+Ambil $(x,y,z)=(au,bv,cw)$. Daerah baru adalah bola satuan $u^2+v^2+w^2\le1$. Matriks turunan diagonal dengan determinan $abc$.
+
+```math
+V=abc\frac{4\pi}{3}=\frac{4\pi abc}{3}.
+```
+
+Jika $b=c$, ini sama dengan hasil ellipsoid putar yang kita peroleh melalui irisan cakram. Tetapi bukti baru juga berlaku jika ketiga semisumbu berbeda.
+
+##### Silinder eliptik
+
+Pertimbangkan benda
+
+```math
+E=\left\{(x,y,z):\frac{x^2}{a^2}+\frac{y^2}{b^2}\le1,
+\ 0\le z\le h\right\}.
+```
+
+Dengan $x=au,y=bv,z=w$, determinan $ab$. Daerah baru silinder radius satu dan tinggi $h$. Maka $V=\pi abh$.
+
+Bila integran juga bergantung pada posisi, ia harus diubah: misalnya $\int_E x^2\,dV$ menjadi $ab\int_{D} a^2u^2\,du\,dv\,dw$, bukan sekadar $ab$ dikali integral $u^2$.
+
+##### Contoh: jajaran genjang dengan batas miring
+
+Daerah $D$ adalah citra persegi panjang $0\le u\le2,0\le v\le1$ di bawah transformasi
+
+```math
+x=u+2v,\qquad y=2u-v.
+```
+
+Determinan matriks $\begin{pmatrix}1&2\\2&-1\end{pmatrix}$ adalah $-5$. Maka luas $D$ adalah $5(2\cdot1)=10$.
+
+Untuk menghitung $\iint_D (x+y)\,dA$, substitusi memberi $x+y=3u+v$ dan $dA=5\,du\,dv$.
+
+```math
+\iint_D(x+y)\,dA
+=5\int_0^2\int_0^1(3u+v)\,dv\,du=35.
+```
+
+Tanda negatif determinan menunjukkan orientasi terbalik, bukan luas negatif.
+
+##### Transformasi yang melipat daerah
+
+Sebuah contoh kegagalan injektivitas adalah pemetaan polar $T(r,\theta)=(r\cos\theta,r\sin\theta)$ dengan $0\lt r\lt R$ dan $0\lt \theta\lt 4\pi$. Hampir setiap titik cakram disapu dua kali.
+
+Integral dari $r$ pada daerah parameter tersebut bernilai $2\pi R^2$, dua kali luas cakram. Ini bukan kesalahan Jacobian; kita salah memilih daerah parameter yang tidak satu-ke-satu.
+
+Untuk luas geometris, batasi satu putaran. Bila dua bagian parameter menghasilkan permukaan atau daerah yang tumpang tindih, hitung gabungannya dengan benar atau pisahkan menjadi potongan yang tidak tumpang tindih.
+
+#### 8. Integral Gaussian melalui perubahan koordinat polar
+
+##### Masalah satu dimensi yang lebih mudah setelah digabungkan
+
+Fungsi $e^{-x^2}$ tidak memiliki primitif elementer. Tetapi integral tak wajarnya pada garis real memiliki nilai eksak.
+
+Definisikan integral berhingga
+
+```math
+I_R=\int_{-R}^{R}e^{-x^2}\,dx,\qquad R\gt 0.
+```
+
+Karena integran positif, $I_R$ meningkat terhadap $R$. Ia terbatas: jika $|x|\ge1$, maka $x^2\ge|x|$ dan $e^{-x^2}\le e^{-|x|}$. Jadi integral tak wajar ada dan berhingga.
+
+Tetapi kita akan membuktikan nilainya menggunakan daerah berhingga, tanpa menukar dua integral tak wajar secara formal.
+
+##### Kuadrat integral dan persegi
+
+Dengan Fubini untuk fungsi kontinu pada persegi panjang berhingga,
+
+```math
+I_R^2=\int_{-R}^R\int_{-R}^R e^{-(x^2+y^2)}\,dy\,dx.
+```
+
+Daerah ini adalah persegi $Q_R=[-R,R]^2$.
+
+Definisikan cakram $D_R=\{(x,y):x^2+y^2\le R^2\}$. Kita memiliki inklusi
+
+```math
+D_R\subseteq Q_R\subseteq D_{\sqrt2R}.
+```
+
+Karena integran nonnegatif, integral menghormati inklusi tersebut:
+
+```math
+\iint_{D_R}e^{-(x^2+y^2)}\,dA
+\le I_R^2
+\le\iint_{D_{\sqrt2R}}e^{-(x^2+y^2)}\,dA.
+```
+
+Kita cukup menghitung integral pada cakram radius berhingga.
+
+##### Perhitungan polar
+
+Pada cakram radius $S$, gunakan $x=r\cos\theta$, $y=r\sin\theta$ dan faktor luas $r$.
+
+```math
+\begin{aligned}
+\iint_{D_S}e^{-(x^2+y^2)}\,dA
+&=\int_0^{2\pi}\int_0^S e^{-r^2}r\,dr\,d\theta\\
+&=2\pi\left[-\frac12e^{-r^2}\right]_0^S\\
+&=\pi(1-e^{-S^2}).
+\end{aligned}
+```
+
+Argumen di asal dan sambungan sudut tidak menjadi masalah untuk integran kontinu; batas berluas nol tidak berkontribusi.
+
+Masukkan hasil ini pada dua sisi ketaksamaan:
+
+```math
+\pi(1-e^{-R^2})\le I_R^2\le\pi(1-e^{-2R^2}).
+```
+
+Kedua batas menuju $\pi$ ketika $R\to\infty$. Teorema apit memberi $I_R^2\to\pi$. Karena $I_R\gt 0$, limit $I_R=\sqrt\pi$.
+
+Dengan simetri,
+
+```math
+\boxed{
+\int_{-\infty}^\infty e^{-x^2}\,dx=\sqrt\pi,\qquad
+\int_0^\infty e^{-x^2}\,dx=\frac{\sqrt\pi}{2}.
+}
+```
+
+Kata *Gaussian* merujuk pada Carl Friedrich Gauss. Fungsi berbentuk eksponensial kuadrat negatif muncul dalam berbagai model, tetapi perhitungan di sini adalah identitas integral.
+
+Hal yang penting secara analitis: kita menggunakan persegi dan cakram berhingga dahulu, lalu mengambil limit dengan ketaksamaan. Jadi tidak ada langkah yang hanya mengandaikan Fubini untuk integral tak wajar ganda.
+
+##### Skala dan pusat yang berubah
+
+Untuk $a\gt 0$ dan $\mu\in\mathbb R$, substitusi $u=\sqrt a(x-\mu)$ pada potongan berhingga, lalu limit di kedua ujung, menghasilkan
+
+```math
+\int_{-\infty}^\infty e^{-a(x-\mu)^2}\,dx=\sqrt{\frac\pi a}.
+```
+
+Translasi $\mu$ tidak mengubah integral garis penuh. Penskalaan mengubahnya dengan faktor $1/\sqrt a$.
+
+Jika $a=0$, integran konstan satu dan integral divergen. Jika $a\lt 0$, fungsi bertambah menuju tak hingga di kedua ujung; integral juga divergen. Karena itu syarat $a\gt 0$ esensial.
+
+Contoh lain, jika $a,b\gt 0$, pada persegi panjang berhingga integrasi berulang memisahkan faktor. Ambil limit potongan:
+
+```math
+\int_{\mathbb R^2}e^{-ax^2-by^2}\,dx\,dy=\frac\pi{\sqrt{ab}}.
+```
+
+Di sini integral seluruh ruang dapat didefinisikan melalui limit persegi berpusat yang meningkat; karena fungsi positif, limit tidak menimbulkan pembatalan tanda. Transformasi linear $u=\sqrt a\,x$, $v=\sqrt b\,y$ memberi faktor yang sama, dengan daerah potongan perlu dibesarkan seiring limit.
+
+##### Hubungan dengan fungsi Gamma
+
+Sebelumnya kita mendefinisikan fungsi Gamma untuk $s\gt 0$ melalui
+
+```math
+\Gamma(s)=\int_0^\infty t^{s-1}e^{-t}\,dt.
+```
+
+Ambil $s=1/2$, kemudian substitusi $t=x^2$ dengan $x\gt 0$. Pada batas potong $0\lt \varepsilon\lt T$,
+
+```math
+\int_\varepsilon^T t^{-1/2}e^{-t}\,dt
+=2\int_{\sqrt\varepsilon}^{\sqrt T}e^{-x^2}\,dx.
+```
+
+Ambil limit $\varepsilon\to0^+$ dan $T\to\infty$. Konvergensi telah diketahui, maka
+
+```math
+\boxed{\Gamma(1/2)=\sqrt\pi.}
+```
+
+Dari rekursi $\Gamma(s+1)=s\Gamma(s)$,
+
+```math
+\Gamma(3/2)=\frac{\sqrt\pi}{2},\qquad
+\Gamma(5/2)=\frac{3\sqrt\pi}{4}.
+```
+
+Secara umum untuk $n$ bilangan bulat nonnegatif,
+
+```math
+\Gamma(n+1/2)=\frac{(2n)!}{4^n n!}\sqrt\pi.
+```
+
+Rumus terakhir mengikuti induksi dengan perkalian faktor setengah bulat. Ia tidak perlu mengandaikan definisi faktorial untuk setiap bilangan real.
+
+#### 9. Massa, centroid dan irisan benda tiga dimensi
+
+##### Kepadatan massa sebagai bobot integral
+
+Untuk benda padat $E$ dan rapat massa $\lambda(x,y,z)\ge0$ yang integrabel, massa total
+
+```math
+M=\iiint_E \lambda\,dV.
+```
+
+Dengan demikian unsur kecil $dV$ dikalikan densitas, menghasilkan unsur massa.
+
+Momen pertama terhadap bidang-bidang koordinat:
+
+```math
+Q_x=\iiint_E x\lambda\,dV,\qquad
+Q_y=\iiint_E y\lambda\,dV,\qquad
+Q_z=\iiint_E z\lambda\,dV.
+```
+
+Notasi $Q_x$ menunjukkan komponen pertama dari vektor momen; secara geometris ia adalah momen terhadap bidang $x=0$.
+
+Bila $M\gt 0$, pusat massa adalah
+
+```math
+(\bar x,\bar y,\bar z)=(Q_x/M,Q_y/M,Q_z/M).
+```
+
+Jika rapat massa konstan positif, faktor densitas membatalkan dan pusat massa menjadi centroid geometris. Jika benda berada antara bidang $a\le x\le b$, karena densitas nonnegatif, integrasi ketaksamaan $a\lambda\le x\lambda\le b\lambda$ memberi $a\le\bar x\le b$.
+
+Satuan harus konsisten: apabila volume diukur dalam m³ dan densitas kg/m³, massa dalam kilogram, momen dalam kg m, dan koordinat pusat massa dalam meter.
+
+##### Contoh: setengah bola homogen
+
+Ambil bagian atas bola berjari-jari $R$ dengan $z\ge0$, dan rapat massa satu.
+
+Simetri terhadap $x\mapsto-x$ dan $y\mapsto-y$ memberi $Q_x=Q_y=0$. Volumenya $2\pi R^3/3$.
+
+Hitung momen $z$ dengan sferis: $z=\rho\cos\varphi$, $\varphi\in[0,\pi/2]$.
+
+```math
+\begin{aligned}
+Q_z
+&=\int_0^{2\pi}\int_0^{\pi/2}\int_0^R
+\rho^3\cos\varphi\sin\varphi\,d\rho\,d\varphi\,d\theta\\
+&=2\pi\frac{R^4}4\frac12=\frac{\pi R^4}4.
+\end{aligned}
+```
+
+Maka $\bar z=(\pi R^4/4)/(2\pi R^3/3)=3R/8$. Ini centroid setengah bola **padat**, bukan centroid selimut bola berongga.
+
+##### Contoh: silinder dengan densitas berubah sepanjang tinggi
+
+Silinder berjari-jari $R$ dan tinggi $H$ mempunyai densitas $\lambda(z)=c(1+z/H)$, $c\gt 0$.
+
+Dengan silindris, integral radial dan sudut menghasilkan luas alas $\pi R^2$.
+
+```math
+M=c\pi R^2\int_0^H(1+z/H)\,dz
+=\frac32c\pi R^2 H.
+```
+
+Momen tinggi
+
+```math
+Q_z=c\pi R^2\int_0^H z(1+z/H)\,dz
+=\frac56c\pi R^2H^2.
+```
+
+Karena itu $\bar z=5H/9$. Pusat massa sedikit lebih tinggi dibandingkan titik tengah, sesuai densitas yang meningkat ke atas.
+
+##### Momen inersia sebagai integral berbobot
+
+Untuk sumbu $z$, jarak tegak lurus unsur massa ke sumbu adalah $r=\sqrt{x^2+y^2}$. Momen inersia terhadap sumbu tersebut didefinisikan
+
+```math
+I_z=\iiint_E (x^2+y^2)\lambda\,dV.
+```
+
+Satuannya kg m², berbeda dari momen pertama.
+
+Untuk silinder homogen rapat massa $c$, radius $R$, tinggi $H$, koordinat silindris memberi
+
+```math
+I_z=c\int_0^H\int_0^{2\pi}\int_0^R r^3\,dr\,d\theta\,dz
+=\frac12 c\pi H R^4=\frac12 MR^2.
+```
+
+Faktor $r^3$ muncul dari jarak kuadrat $r^2$ dikali Jacobian $r$. Bila kita melupakan salah satunya, dimensi hasil menjadi salah.
+
+##### Irisan dua silinder berjari-jari sama
+
+Ambil dua silinder tegak lurus, dengan daerah perpotongan
+
+```math
+E=\{(x,y,z):x^2+z^2\le R^2,\ y^2+z^2\le R^2\}.
+```
+
+Untuk setiap $-R\le z\le R$, kedua koordinat $x,y$ masing-masing berada pada interval $[-\sqrt{R^2-z^2},\sqrt{R^2-z^2}]$.
+
+Maka volume perpotongan dapat ditulis sebagai integral tiga tingkat:
+
+```math
+V=\int_{-R}^R\int_{-\sqrt{R^2-z^2}}^{\sqrt{R^2-z^2}}
+\int_{-\sqrt{R^2-z^2}}^{\sqrt{R^2-z^2}}dx\,dy\,dz.
+```
+
+Integral dua koordinat dalam memberikan luas persegi $4(R^2-z^2)$. Maka $V=16R^3/3$ sebagaimana metode irisan satu variabel.
+
+Karena simetris terhadap refleksi masing-masing koordinat, pusat massa homogen adalah asal. Untuk densitas yang tidak simetris, kesimpulan centroid tidak dapat diwarisi begitu saja.
+
+##### Irisan dengan transformasi berbeda
+
+Jika kedua radius tidak sama, misalkan $R\lt S$, kondisi $x^2+z^2\le R^2$ dan $y^2+z^2\le S^2$ menghasilkan irisan persegi panjang pada setiap $|z|\le R$. Volumenya
+
+```math
+V=4\int_{-R}^R\sqrt{R^2-z^2}\sqrt{S^2-z^2}\,dz.
+```
+
+Umumnya integral ini tidak sesederhana kasus radius sama. Menulis batas yang benar sudah merupakan kemajuan penting, meskipun belum menemukan ekspresi elementer.
+
+Ada hubungan lain dengan penskalaan linear. Ambil benda irisan radius satu di koordinat $(u,v,w)$, lalu transformasikan $x=au,y=bv,z=cw$ dengan $a,b,c\gt 0$. Batas baru adalah $x^2/a^2+z^2/c^2\le1$ dan $y^2/b^2+z^2/c^2\le1$. Volume menjadi $16abc/3$, karena determinannya $abc$.
+
+Perhatikan bahwa penskalaan umum ini menghasilkan dua silinder eliptik, bukan dua silinder bundar berjari-jari berbeda. Kita tidak boleh mengganti satu dengan lainnya tanpa memeriksa persamaan batas.
+
+Dari sudut epistemologi, yaitu kajian tentang dasar pengetahuan dan pembuktian, perhitungan integral banyak variabel yang sah memerlukan tiga hal: domain yang benar, faktor Jacobian yang benar, dan hipotesis yang memungkinkan perubahan variabel atau pertukaran integrasi. Nilai numerik sederhana bukan bukti bahwa ketiga syarat telah dipenuhi.
+
+#### Latihan bertahap
+
+Nyatakan urutan integral dan faktor Jacobian. Tulis batas daerah melalui syarat koordinat sebelum menghitung.
+
+
+1. Turunkan determinan Jacobian silindris dari matriks yang diberikan.
+2. Jelaskan mengapa faktor volume silindris harus $r$ dan bukan $r^2$.
+3. Tentukan batas silindris untuk silinder berjari-jari 2 dan tinggi 5 mulai $z=0$.
+4. Hitung volume silinder soal 3 dengan integral tiga tingkat.
+5. Hitung volume benda $0\le z\le4-r^2$ dalam koordinat silindris.
+6. Hitung volume cincin silinder $1\le r\le3$, $0\le z\le2$, satu putaran penuh.
+7. Hitung volume daerah $r\le2$, $0\le z\le r$.
+8. Hitung $\iiint_E (x^2+y^2)\,dV$ pada silinder radius 2 dan tinggi 3.
+9. Tentukan panjang ketiga vektor turunan sferis terhadap $\rho,\varphi,\theta$.
+10. Jelaskan mengapa determinan sferis berubah tanda bila urutan kedua sudut ditukar, tetapi faktor volume tetap.
+11. Hitung volume bola radius 2 melalui integral sferis.
+12. Hitung volume kulit bola padat antara $\rho=1$ dan $\rho=3$.
+13. Hitung volume bagian bola radius 3 pada $0\le\varphi\le\pi/3$ dan $0\le\theta\le2\pi$.
+14. Hitung volume bagian bola radius 2 pada oktan positif $x,y,z\ge0$.
+15. Hitung $\iiint_{\rho\le2}(x^2+y^2+z^2)\,dV$.
+16. Jelaskan singularitas koordinat sferis pada $\varphi=0,\pi$.
+17. Hitung faktor volume untuk transformasi $(x,y,z)=(2u,3v,4w)$.
+18. Hitung volume ellipsoid semisumbu 2, 3, dan 4.
+19. Hitung volume ellipsoid semisumbu 1, 2, dan 5.
+20. Hitung volume silinder eliptik semisumbu alas 3, 2 dan tinggi 5.
+21. Hitung luas jajaran genjang dari citra persegi satuan oleh $(x,y)=(2u+v,u-v)$.
+22. Hitung $\iint_D y\,dA$ untuk daerah pada soal 21.
+23. Jika transformasi linear tiga dimensi memiliki determinan $-7$ dan daerah asal bervolume 4, tentukan volume citra.
+24. Jika transformasi $(u,v,w)\mapsto(u,v,0)$ memiliki determinan nol, apakah ia perubahan koordinat volume tiga dimensi? Jelaskan.
+25. Jelaskan kesalahan menggunakan $0\lt \theta\lt 4\pi$ pada integral luas cakram penuh.
+26. Buktikan $D_R\subseteq[-R,R]^2\subseteq D_{\sqrt2R}$.
+27. Hitung $\iint_{x^2+y^2\le1}e^{-(x^2+y^2)}\,dA$.
+28. Hitung integral Gaussian bidang pada cakram radius $2$.
+29. Tulis batas bawah dan atas $I_R^2$ dari metode cakram-persegi.
+30. Buktikan $\int_{-\infty}^{\infty}e^{-x^2}dx$ konvergen dengan perbandingan eksponensial di ujung.
+31. Hitung $\int_0^\infty e^{-4x^2}\,dx$.
+32. Hitung $\int_{-\infty}^\infty e^{-9(x-2)^2}\,dx$.
+33. Jelaskan mengapa $\int_{-\infty}^{\infty}e^{x^2}\,dx$ divergen.
+34. Hitung $\int_{\mathbb R^2} e^{-4x^2-9y^2}\,dA$.
+35. Hitung $\Gamma(1/2)$ dengan substitusi $t=x^2$.
+36. Hitung $\Gamma(7/2)$ melalui rekursi.
+37. Tunjukkan formula umum $\Gamma(n+1/2)$ melalui induksi.
+38. Silinder homogen radius 1 tinggi 4 dengan densitas 3 kg/m³. Hitung massa.
+39. Tentukan pusat massa silinder soal 38 jika dasar pada $z=0$.
+40. Hitung pusat massa setengah bola homogen berjari-jari 8 dengan $z\ge0$.
+41. Hitung massa setengah bola radius 3 dengan densitas konstan 2.
+42. Hitung momen $Q_z$ setengah bola soal 41.
+43. Silinder radius 2 tinggi 3, densitas $\lambda(z)=1+z/3$. Hitung massa.
+44. Tentukan koordinat tinggi pusat massa soal 43.
+45. Hitung momen inersia terhadap sumbu $z$ untuk silinder homogen radius 3, tinggi 2, densitas 2.
+46. Verifikasi $I_z=MR^2/2$ bagi soal 45.
+47. Hitung volume irisan dua silinder radius 2 dengan sumbu saling tegak lurus melalui integral tiga tingkat.
+48. Hitung volume irisan dua silinder radius 5.
+49. Jelaskan mengapa centroid homogen benda pada soal 47 adalah asal.
+50. Untuk irisan dua silinder radius 1 dan 2, tulis integral satu variabel yang sesuai (tidak perlu menemukan primitifnya).
+51. Hitung volume irisan dua silinder eliptik $x^2/4+z^2/9\le1$, $y^2/16+z^2/9\le1$ melalui penskalaan.
+52. Pada benda soal 51 berdensitas konstan 2, tentukan massa dan pusat massa.
+53. Beri contoh alasan simetri tidak dapat langsung menentukan pusat massa bila densitas berubah secara tidak simetris.
+54. Jika massa positif tersebar pada $2\le z\le5$, buktikan $2\le\bar z\le5$.
+55. Tentukan satuan momen pertama $Q_z$ dan momen inersia $I_z$ jika panjang meter dan massa kilogram.
+56. Jelaskan mengapa pembuktian Gaussian tidak memerlukan pertukaran dua integral tak wajar secara langsung.
+
+#### Pembahasan latihan
+
+1. Matriks turunannya $\begin{pmatrix}\cos\theta&-r\sin\theta&0\\\sin\theta&r\cos\theta&0\\0&0&1\end{pmatrix}$. Determinan $r\cos^2\theta+r\sin^2\theta=r$.
+2. Arah radial berskala satu, sudut berskala $r$, dan tinggi berskala satu. Karena hanya satu skala sudut melibatkan radius, hasilnya $r$.
+3. $0\le r\le2$, $0\le\theta\le2\pi$, $0\le z\le5$.
+4. $\int_0^{2\pi}\int_0^2\int_0^5 r\,dz\,dr\,d\theta=20\pi$.
+5. Agar batas atas tinggi nonnegatif, $0\le r\le2$. Volume $2\pi\int_0^2(4-r^2)r\,dr=8\pi$.
+6. $2\pi\int_1^3 2r\,dr=16\pi$.
+7. $2\pi\int_0^2r^2\,dr=16\pi/3$.
+8. Integran menjadi $r^2$, faktor volume $r$. Hasil $2\pi\cdot3\int_0^2r^3\,dr=24\pi$.
+9. Panjang kolom radial satu; kolom inklinasi $\rho$; kolom azimut $\rho\sin\varphi$ untuk $\varphi\in[0,\pi]$.
+10. Determinan berubah tanda ketika dua kolom ditukar. Faktor volume menggunakan nilai mutlak, sehingga hasil tidak berubah.
+11. $\int_0^{2\pi}d\theta\int_0^\pi\sin\varphi\,d\varphi\int_0^2\rho^2\,d\rho=32\pi/3$.
+12. $(4\pi/3)(3^3-1^3)=104\pi/3$.
+13. $(2\pi/3)(3^3)(1-\cos(\pi/3))=9\pi$.
+14. Oktan positif memiliki $\theta\in[0,\pi/2]$ dan $\varphi\in[0,\pi/2]$. Integral $(\pi/2)(1)(8/3)=4\pi/3$.
+15. Integran $\rho^2$, faktor volume $\rho^2\sin\varphi$. Hasil $4\pi\int_0^2\rho^4d\rho=128\pi/5$.
+16. Pada kutub utara atau selatan, $\sin\varphi=0$, sehingga proyeksi pada bidang $xy$ nol. Semua nilai azimut menggambarkan titik sama dan kolom azimut Jacobian nol.
+17. Determinan $2\cdot3\cdot4=24$.
+18. $4\pi(2)(3)(4)/3=32\pi$.
+19. $4\pi(1)(2)(5)/3=40\pi/3$.
+20. $\pi(3)(2)(5)=30\pi$.
+21. Determinan $-3$, faktor luas $3$, luas daerah asal satu. Luas citra $3$.
+22. $y=u-v$. Integral $3\int_0^1\int_0^1(u-v)\,dv\,du=0$.
+23. $|-7|\cdot4=28$. Tanda negatif menunjukkan pembalikan orientasi, bukan volume bertanda.
+24. Tidak. Seluruh citra berada di bidang $z=0$ dan transformasi tidak memiliki invers tiga dimensi.
+25. Azimut sepanjang $4\pi$ melewati setiap titik selain asal dan sambungan dua kali. Integral $r$ akan menghasilkan dua kali luas geometris.
+26. Jika $x^2+y^2\le R^2$, maka masing-masing $|x|,|y|\le R$. Jika $|x|,|y|\le R$, maka $x^2+y^2\le2R^2$. Kedua inklusi terbukti.
+27. $\pi(1-e^{-1})$.
+28. $\pi(1-e^{-4})$.
+29. $\pi(1-e^{-R^2})\le I_R^2\le\pi(1-e^{-2R^2})$.
+30. Untuk $|x|\ge1$, $e^{-x^2}\le e^{-|x|}$, dan integral pembatas di kedua ekor berhingga. Fungsi awal kontinu pada $[-1,1]$.
+31. Substitusi $u=2x$ memberi $\frac12(\sqrt\pi/2)=\sqrt\pi/4$.
+32. Substitusi $u=3(x-2)$ memberi faktor $1/3$ dan garis real tetap seluruh garis ketika limit diambil. Hasil $\sqrt\pi/3$.
+33. Untuk semua real $x$, $e^{x^2}\ge1$. Integral garis penuh dari satu divergen.
+34. Produk $\sqrt{\pi/4}\sqrt{\pi/9}=\pi/6$.
+35. Pada potongan hingga, $t=x^2$ mengubah $t^{-1/2}e^{-t}dt$ menjadi $2e^{-x^2}dx$. Ambil limit; hasil $2(\sqrt\pi/2)=\sqrt\pi$.
+36. $\Gamma(7/2)=(5/2)(3/2)(1/2)\sqrt\pi=15\sqrt\pi/8$.
+37. Untuk $n=0$, formula $0!/(4^0 0!)\sqrt\pi=\sqrt\pi$. Jika sah untuk $n$, rekursi mengalikan hasil dengan $n+1/2=(2n+1)/2$. Pemeriksaan faktorial menunjukkan $\frac{(2n+2)!}{4^{n+1}(n+1)!}/\frac{(2n)!}{4^nn!}=(2n+1)/2$. Maka formula sah untuk $n+1$.
+38. Volume $4\pi$, densitas 3, massa $12\pi$ kg.
+39. Simetri sekitar sumbu memberi $\bar x=\bar y=0$. Homogen terhadap tinggi memberi $\bar z=4/2=2$. Pusat $(0,0,2)$.
+40. Pusat $(0,0,3R/8)=(0,0,3)$.
+41. Volume $2\pi(27)/3=18\pi$. Massa $36\pi$.
+42. Momen homogen densitas 1 adalah $\pi R^4/4=81\pi/4$. Kalikan densitas 2, hasil $81\pi/2$.
+43. Luas alas $4\pi$. Massa $4\pi\int_0^3(1+z/3)dz=18\pi$.
+44. Formula $\bar z=5H/9$ memberi $5/3$.
+45. $I_z=(1/2)c\pi H R^4=(1/2)(2)\pi(2)(81)=162\pi$.
+46. Massa $c\pi R^2H=2\pi(9)(2)=36\pi$. Maka $MR^2/2=36\pi(9)/2=162\pi$.
+47. Pada setiap $|z|\le2$, batas dua koordinat $\pm\sqrt{4-z^2}$. Integral dalam memberi $4(4-z^2)$. Volume $\int_{-2}^2 4(4-z^2)dz=128/3$.
+48. $16(5^3)/3=2000/3$.
+49. Daerah invariant terhadap refleksi setiap koordinat dan densitas konstan. Dalam integral momen $x$, substansi pada $x$ dan $-x$ membatalkan, dan demikian juga untuk momen $y,z$. Semua momen nol.
+50. $4\int_{-1}^{1}\sqrt{1-z^2}\sqrt{4-z^2}\,dz$.
+51. Penskalaan $x=2u,y=4v,z=3w$ mengubah batas menjadi irisan radius satu. Faktor volume $24$. Hasil $24(16/3)=128$.
+52. Massa $2\cdot128=256$. Karena transformasi diagonal mempertahankan simetri koordinat dan densitas konstan, pusat massa asal.
+53. Misalnya silinder simetris secara geometri terhadap tinggi tengah, tetapi densitas $1+z/H$ lebih besar di bagian atas. Pusat massa bergeser ke $5H/9$, bukan $H/2$.
+54. $2\lambda\le z\lambda\le5\lambda$. Integrasi memberi $2M\le Q_z\le5M$. Karena $M\gt 0$, bagi dengan $M$.
+55. Momen pertama kg m; momen inersia kg m².
+56. Fubini diterapkan hanya pada persegi berhingga, tempat integran kontinu. Perbandingan inklusi cakram-persegi memberi dua batas konvergen yang sama. Limit integral tak wajar kemudian diperoleh melalui apitan.
+
+#### Evaluasi mandiri
+
+Setiap soal bernilai empat poin. Batas daerah, faktor Jacobian, dan perubahan variabel harus jelas. Gunakan estimasi bertanda benar pada integral tak wajar.
+
+1. Hitung volume benda di atas cakram $x^2+y^2\le4$, dengan $0\le z\le4-x^2-y^2$, melalui koordinat silindris.
+2. Turunkan determinan sferis dengan kolom berurutan $(\rho,\varphi,\theta)$, lalu hitung volume bagian bola radius 4 di dalam kerucut dengan sudut inklinasi $\varphi\le\pi/4$.
+3. Hitung volume ellipsoid $x^2/9+y^2/4+z^2/16\le1$ melalui transformasi linear.
+4. Daerah $D$ adalah citra persegi satuan $0\le u,v\le1$ di bawah $x=3u+v,\ y=u-2v$. Hitung $\iint_D(2x-y)\,dA$.
+5. Buktikan nilai integral Gaussian $\int_{-\infty}^\infty e^{-x^2}\,dx$ melalui cakram dan persegi berhingga.
+6. Hitung $\int_{\mathbb R} e^{-16(x-3)^2}dx$ dan $\Gamma(9/2)$.
+7. Untuk setengah bola padat radius 6 dan densitas konstan 3, hitung massa dan pusat massa.
+8. Silinder berjari-jari 2 dan tinggi 6 memiliki densitas $\lambda(z)=2+z/3$. Hitung massa dan koordinat $\bar z$.
+9. Hitung momen inersia terhadap sumbu $z$ untuk silinder homogen radius 2, tinggi 4 dan densitas 5, melalui integral silindris.
+10. Hitung volume benda irisan $x^2/9+z^2/4\le1$, $y^2/25+z^2/4\le1$ melalui penskalaan linear dan jelaskan pusat massa homogen.
+
+#### Pembahasan evaluasi
+
+**1.** Batas $0\le r\le2$, $0\le\theta\le2\pi$, $0\le z\le4-r^2$. Maka
+
+```math
+V=\int_0^{2\pi}\int_0^2\int_0^{4-r^2}r\,dz\,dr\,d\theta
+=2\pi\int_0^2(4-r^2)r\,dr=8\pi.
+```
+
+**2.** Untuk urutan $(\rho,\varphi,\theta)$, kolom Jacobian saling tegak lurus dan mempunyai panjang $1,\rho,\rho\sin\varphi$ pada interior. Orientasi positif karena arah radial silang arah inklinasi menghasilkan arah azimut. Determinan $\rho^2\sin\varphi$.
+
+Volume bagian kerucut dalam bola:
+
+```math
+V=\int_0^{2\pi}\int_0^{\pi/4}\int_0^4\rho^2\sin\varphi\,d\rho\,d\varphi\,d\theta
+=\frac{128\pi}3(1-\sqrt2/2).
+```
+
+**3.** Penskalaan $x=3u,y=2v,z=4w$ mengubah ellipsoid menjadi bola satuan. Determinan $3\cdot2\cdot4=24$, sehingga volume $24(4\pi/3)=32\pi$.
+
+**4.** Matriks $\begin{pmatrix}3&1\\1&-2\end{pmatrix}$ memiliki determinan $-7$. Faktor luas 7. Integran $2x-y=6u+2v-u+2v=5u+4v$. Maka
+
+```math
+\iint_D(2x-y)\,dA=7\int_0^1\int_0^1(5u+4v)\,dv\,du
+=7(5/2+2)=63/2.
+```
+
+**5.** Misalkan $I_R=\int_{-R}^R e^{-x^2}dx$. Fubini pada persegi $Q_R$ memberi $I_R^2=\iint_{Q_R}e^{-(x^2+y^2)}\,dA$. Inklusi $D_R\subseteq Q_R\subseteq D_{\sqrt2R}$ serta integran nonnegatif menghasilkan batas dari dua integral cakram. Dalam polar, integral cakram radius $S$ adalah
+
+```math
+2\pi\int_0^S e^{-r^2}r\,dr=\pi(1-e^{-S^2}).
+```
+
+Akibatnya $\pi(1-e^{-R^2})\le I_R^2\le\pi(1-e^{-2R^2})$. Kedua sisi menuju $\pi$. Dengan $I_R\gt 0$, limit $I_R=\sqrt\pi$. Karena simetri dan integrabilitas kedua ekor, ini sama dengan integral garis penuh.
+
+**6.** Substitusi $u=4(x-3)$ memberi faktor $1/4$, sehingga integral $\sqrt\pi/4$. Rekursi Gamma dari $\Gamma(1/2)=\sqrt\pi$ memberi
+
+```math
+\Gamma(9/2)=(7/2)(5/2)(3/2)(1/2)\sqrt\pi
+=\frac{105\sqrt\pi}{16}.
+```
+
+**7.** Volume setengah bola $2\pi(6^3)/3=144\pi$, jadi massa $3(144\pi)=432\pi$. Simetri memberi $\bar x=\bar y=0$. Momen $z$ untuk densitas konstan $c$ ialah $c\pi R^4/4$, sehingga $\bar z=3R/8=9/4$. Pusat massa $(0,0,9/4)$.
+
+**8.** Luas alas $4\pi$. Densitas $\lambda=2(1+z/6)$. Massa
+
+```math
+M=4\pi\int_0^6(2+z/3)\,dz=72\pi.
+```
+
+Momen tinggi $Q_z=4\pi\int_0^6 z(2+z/3)\,dz=240\pi$. Maka $\bar z=240/72=10/3$, dan pusat massa $(0,0,10/3)$.
+
+**9.** Jarak kuadrat ke sumbu $z$ ialah $r^2$. Dengan $\lambda=5$,
+
+```math
+I_z=5\int_0^4\int_0^{2\pi}\int_0^2 r^3\,dr\,d\theta\,dz
+=5\cdot4\cdot2\pi\cdot4=160\pi.
+```
+
+Satuan momen inersia ialah kg m² bila satuan panjang meter dan densitas kg/m³.
+
+**10.** Ambil $x=3u,y=5v,z=2w$. Daerah menjadi irisan silinder satuan $u^2+w^2\le1$ dan $v^2+w^2\le1$. Volumenya $16/3$, faktor determinan $3\cdot5\cdot2=30$, maka volume akhir $160$. Daerah simetris terhadap ketiga refleksi koordinat, sehingga seluruh momen pertama nol untuk densitas homogen. Pusat massa di asal.
+
+##### Kriteria penguasaan
+
+Target minimal $32/40$. Ulangi soal 1–4 bila batas variabel atau faktor Jacobian masih tertukar. Soal 5–6 menuntut alasan limit tak wajar yang sah. Ulangi soal 7–10 jika kepadatan, momen pertama, momen inersia, dan volume belum dapat dibedakan.
+
+#### Referensi dan audit cakupan
+
+R5b Philip Korman, *Lectures on Linear Algebra and its Applications*, revisi 20 Agustus 2023, §7.2 hlm. 263–268, untuk aturan rantai Jacobian, faktor determinan perubahan luas dan volume, koordinat polar/silindris/sferis, dan transformasi linear ellipsoid atau daerah bersisi miring. Sumber resmi: https://homepages.uc.edu/~kormanp/Text1.pdf.
+
+R6 Mark Zegarelli, *Calculus II For Dummies* (2008), Bab 14 hlm. 307–330, untuk koordinat ruang dan integral berulang, khususnya hlm. 323–330 untuk integral ganda dan tiga variabel. R4 Michael Spivak, *Calculus*, edisi keempat (2008), Bab 19 hlm. 388–408, terutama hlm. 394–398 mengenai Gamma dan integral Gaussian (di sana menggunakan pendekatan Wallis), serta Lampiran hlm. 402–408 mengenai volume ellipsoid dan irisan silinder.
+
+Bukti Gaussian melalui apitan persegi dan cakram disajikan sebagai alternatif perubahan variabel dua dimensi, dengan semua integral awal berhingga. Contoh kerapatan, pusat massa dan momen inersia merupakan pengembangan matematis dari integral berbobot. Semua latihan baru. Geometri diferensial permukaan umum ditangani pada bab selanjutnya.
+
+### CII 17.1 C — Evaluasi integral berganda dan perubahan koordinat
+
+Integral berganda menambah dimensi akumulasi. Urutan integral, batas region, dan faktor Jacobian adalah bagian dari model, bukan hiasan notasi. Pada perubahan variabel, luas/volume diukur memakai nilai absolut determinant yang sesuai.
+
+#### 1. Petunjuk
+
+Empat kelompok, enam soal masing-masing. Gambar atau jelaskan region dan tentukan parameter domain. Untuk improper multiple integral, nyatakan cara mengambil limit atau teorema yang membolehkan perubahan urutan.
+
+#### 2. Soal utama
+
+##### A — Double integral dan urutan
+
+**A1.** Hitung $\int_0^1\int_0^2(x+2y)\,dy\,dx$.
+
+**A2.** Ulangi A1 dengan urutan integrasi dibalik, dan verifikasi hasil.
+
+**A3.** Hitung $\iint_D(x+y)\,dA$ untuk $D=\{(x,y):0\le x\le1,0\le y\le x\}$.
+
+**A4.** Balik urutan $\int_0^2\int_{x^2}^{4}f(x,y)\,dy\,dx$ menjadi integral dahulu terhadap $x$, lalu $y$.
+
+**A5.** Hitung area region antara $y=x^2$ dan $y=2x$ menggunakan double integral dan tentukan titik potong.
+
+**A6.** Jelaskan mengapa Fubini untuk fungsi kontinu pada rectangle kompak tidak otomatis dapat dipakai untuk semua improper integral signed pada bidang.
+
+##### B — Triple integral dan region
+
+**B1.** Hitung $\int_0^1\int_0^2\int_0^3 (x+y+z)\,dz\,dy\,dx$.
+
+**B2.** Hitung volume tetrahedron $x,y,z\ge0$ dengan $x+y+z\le1$ melalui triple integral.
+
+**B3.** Hitung $\iiint_E z\,dV$ di box $0\le x,y\le1$, $0\le z\le2$.
+
+**B4.** Untuk region $0\le z\le1-x^2-y^2$ dan $x^2+y^2\le1$, nyatakan volume sebagai iterated integral Cartesian dan hitung dengan polar pada proyeksi bidang.
+
+**B5.** Hitung massa lamina $\rho(x,y)=x+y$ pada unit square.
+
+**B6.** Untuk integral volume dari B4, apakah memakai batas $0\le x,y\le1$ tanpa pembatas disk memberi region yang sama? Jelaskan.
+
+##### C — Jacobian dan koordinat
+
+**C1.** Transformasi $x=2u+v$, $y=u-v$ dari unit square $0\le u,v\le1$. Tentukan area parallelogram image dengan Jacobian.
+
+**C2.** Hitung $\iint_D (x^2+y^2)dA$ pada unit disk menggunakan polar.
+
+**C3.** Hitung area annulus $1\le x^2+y^2\le4$ via polar.
+
+**C4.** Hitung volume cylinder $x^2+y^2\le4$, $0\le z\le3$ via cylindrical coordinates.
+
+**C5.** Hitung volume ball radius $R\gt 0$ via spherical coordinates dengan $\phi$ colatitude.
+
+**C6.** Jelaskan mengapa area factor adalah $|\det J|$ untuk integral volume biasa; beri contoh orientation reversal.
+
+##### D — Improper, Gaussian dan density
+
+**D1.** Gunakan polar coordinate untuk menghitung $\iint_{\mathbb R^2} e^{-(x^2+y^2)}dA$ sebagai limit positive disk.
+
+**D2.** Deduksikan $\int_{-\infty}^\infty e^{-x^2}dx=\sqrt\pi$ dari D1 dan Fubini pada rectangles, dengan disk–square squeeze atau positive convergence proof.
+
+**D3.** Deduksikan $\Gamma(1/2)=\sqrt\pi$ melalui substitusi dan hasil Gaussian.
+
+**D4.** Hitung centroid lamina densitas seragam pada segitiga $x,y\ge0,x+y\le1$ menggunakan double integral.
+
+**D5.** Tentukan volume ellipsoid $x^2/a^2+y^2/b^2+z^2/c^2\le1$ melalui transformasi linear dari unit ball.
+
+**D6.** Mengapa polar domain $0\le r\le1,0\le\theta\le4\pi$ menghitung unit disk dua kali untuk integral nonnegatif, walaupun Jacobian benar?
+
+#### 3. Tantangan opsional
+
+**T1.** Buktikan continuous Fubini pada rectangle menggunakan Riemann partitions dan uniform continuity, sehingga double Riemann sum mendekati kedua iterated integrals.
+
+**T2.** Turunkan Jacobian polar dan spherical melalui determinant derivative. Jelaskan boundary singularity dan syarat pemakaian change of variables.
+
+**T3.** Buktikan Gaussian integral dengan hanya finite square/disk inequalities, local Fubini, dan limit positive.
+
+**T4.** Hitung volume intersection tiga cylinder unit radius yang sumbunya masing-masing koordinat $x,y,z$, yaitu $x^2+y^2\le1$, $x^2+z^2\le1$, $y^2+z^2\le1$. Gunakan simetri dan integrasi region pada octant pertama.
+
+#### 4. Pembahasan A
+
+**A1.** Integral inner $[xy+y^2]_0^2=2x+4$. Outer $\int_0^1(2x+4)dx=5$.
+
+**A2.** Dengan urutan dibalik, inner $\int_0^1(x+2y)dx=1/2+2y$. Outer dari nol sampai dua memberi satu ditambah empat, total lima.
+
+**A3.** Inner $\int_0^x(x+y)dy=x^2+x^2/2=3x^2/2$. Outer $\int_0^1 3x^2/2\,dx=1/2$.
+
+**A4.** Region memenuhi $0\le y\le4$ dan $0\le x\le\sqrt y$. Maka
+
+```math
+\int_0^4\int_0^{\sqrt y}f(x,y)\,dx\,dy.
+```
+
+Kesetaraan berlaku ketika regularitas/integrabilitas region dan fungsi memadai.
+
+**A5.** Titik potong $x^2=2x$ memberi $x=0$ atau $2$. Region $0\le x\le2$, $x^2\le y\le2x$. Area
+
+```math
+\int_0^2\int_{x^2}^{2x}1\,dy\,dx
+=\int_0^2(2x-x^2)dx=\frac43.
+```
+
+**A6.** Kontinuitas pada rectangle kompak memberi boundedness dan integrability yang dibutuhkan proof Riemann/Fubini. Pada improper signed integral, kontribusi positif dan negatif bisa tidak integrable absolut; berbagai exhaustion dan urutan limit dapat memberi hasil berbeda atau tidak ada. Perlu hipotesis absolute integrability atau theorem khusus (misalnya nonnegative integration dengan definisi yang sesuai), bukan hanya menukar simbol integral.
+
+#### 5. Pembahasan B
+
+**B1.** Integral $z$ terlebih dahulu memberi $3x+3y+9/2$. Integrasi $y$ dari nol ke dua memberi $6x+6+9=6x+15$. Integral $x$ dari nol ke satu ialah 18.
+
+**B2.** Pilih $0\le x\le1$, $0\le y\le1-x$, $0\le z\le1-x-y$. Volume
+
+```math
+\int_0^1\int_0^{1-x}(1-x-y)\,dy\,dx
+=\int_0^1\frac{(1-x)^2}{2}dx=\frac16.
+```
+
+**B3.** Integral $z$ dari nol ke dua ialah dua. Area proyeksi unit square satu. Total dua.
+
+**B4.** Kartesian:
+
+```math
+V=\int_{-1}^1\int_{-\sqrt{1-x^2}}^{\sqrt{1-x^2}}
+  (1-x^2-y^2)\,dy\,dx.
+```
+
+Polar memberi $2\pi\int_0^1(1-r^2)r\,dr=2\pi(1/2-1/4)=\pi/2$.
+
+**B5.** Massa $\int_0^1\int_0^1(x+y)dy dx=\int_0^1(x+1/2)dx=1$.
+
+**B6.** Tidak. Batas $[0,1]^2$ hanya meliputi square kuadran pertama dan bahkan mencakup titik di luar unit disk. Region projection yang benar adalah disk lengkap; perubahan ke polar menyederhanakan batas menjadi $r\in[0,1]$, $\theta\in[0,2\pi]$.
+
+#### 6. Pembahasan C
+
+**C1.** Jacobian $\begin{pmatrix}2&1\\1&-1\end{pmatrix}$ memiliki determinant $-3$. Area factor tiga. Unit square area satu, sehingga image area tiga.
+
+**C2.** Dalam polar, $x^2+y^2=r^2$, elemen area $r\,dr\,d\theta$. Maka
+
+```math
+\iint_Dr^2\,dA=\int_0^{2\pi}\int_0^1r^3\,dr\,d\theta=\frac{\pi}{2}.
+```
+
+**C3.** Radius dari satu ke dua. Area $\int_0^{2\pi}\int_1^2 r\,dr\,d\theta=2\pi(3/2)=3\pi$.
+
+**C4.** Jacobian cylindrical $r$. Volume $\int_0^3dz\int_0^{2\pi}d\theta\int_0^2r\,dr=3\cdot2\pi\cdot2=12\pi$.
+
+**C5.** Spherical domain $\rho\in[0,R]$, $\phi\in[0,\pi]$, $\theta\in[0,2\pi]$. Jacobian magnitude $\rho^2\sin\phi$. Maka
+
+```math
+V=\int_0^R\rho^2d\rho\int_0^\pi\sin\phi\,d\phi\int_0^{2\pi}d\theta
+=\frac43\pi R^3.
+```
+
+**C6.** Determinant signed dari linear map memuat orientasi, sedangkan volume geometris nonnegative. Map $(u,v)\mapsto(u,-v)$ memiliki determinant minus satu, tetapi area dipertahankan, bukan menjadi negatif. Karena itu gunakan absolute determinant dalam integrasi atas volume/area tidak berorientasi.
+
+#### 7. Pembahasan D
+
+**D1.** Pada disk radius $R$, integrand $e^{-r^2}$. Integral
+
+```math
+2\pi\int_0^R e^{-r^2}r\,dr=\pi(1-e^{-R^2}).
+```
+
+Limit $R\to\infty$ adalah $\pi$. Karena fungsi nonnegatif, disk exhaustion memberi nilai finite dan stabil terhadap exhaustion yang proper; D2 memberi pembuktian squeeze konkret.
+
+**D2.** Pada square $[-R,R]^2$, local Fubini memberi
+
+```math
+\iint_{[-R,R]^2}e^{-(x^2+y^2)}dA
+=\left(\int_{-R}^R e^{-x^2}dx\right)^2.
+```
+
+Disk radius $R$ masuk square, square masuk disk radius $\sqrt2R$. Karena integrand nonnegative, nilai square dikurung dua nilai disk yang keduanya menuju $\pi$. Maka kuadrat integral satu dimensi menuju $\pi$. Nilai integral finite positif (symmetry and monotone limit), sehingga menuju $\sqrt\pi$.
+
+**D3.** Substitusi $t=x^2$ pada $x\gt 0$ memberi
+
+```math
+\Gamma(1/2)=\int_0^\infty t^{-1/2}e^{-t}dt
+=2\int_0^\infty e^{-x^2}dx
+=\sqrt\pi.
+```
+
+Lakukan substitution pada endpoint finite positif dahulu lalu ambil limit; integrals positif converge.
+
+**D4.** Area $\int_0^1(1-x)dx=1/2$. Momen terhadap sumbu $y$ ialah $\int_0^1x(1-x)dx=1/6$. Symmetry $x\leftrightarrow y$ memberi momen lainnya sama. Centroid $(1/3,1/3)$.
+
+**D5.** Transformasi $(u,v,w)\mapsto(au,bv,cw)$ mengirim unit ball ke ellipsoid, determinant $abc\gt 0$. Volume $\frac43\pi abc$.
+
+**D6.** Setiap interior point selain origin dipetakan dua kali karena θ range mencakup dua revolution; integral $r\,dr\,d\theta$ menjadi $2\pi$ alih-alih $\pi$. Change of variables memerlukan injectivity hampir di mana-mana/partition atau multiplicity yang memang dimaksud. Jacobian correct tidak menggantikan syarat domain.
+
+#### 8. Pembahasan tantangan
+
+**T1.** Jika $f$ kontinu pada rectangle, ia uniformly continuous. Ambil partisi sumbu $x$ dan $y$ dengan mesh kecil. Double sum
+
+```math
+S=\sum_{i,j}f(\xi_i,\eta_j)\Delta x_i\Delta y_j
+```
+
+mendekati double integral karena oscillation pada setiap small rectangle uniformly kecil. Tetap pada setiap $\xi_i$, inner Riemann sum $\sum_j f(\xi_i,\eta_j)\Delta y_j$ mendekati $\int f(\xi_i,y)dy$ dengan error bound yang seragam terhadap $\xi_i$, oleh uniform continuity. Setelah dikalikan $\Delta x_i$ dan dijumlahkan, error total dikontrol. Outer Riemann sum dari fungsi $g(x)=\int f(x,y)dy$ menuju $\int g(x)dx$, karena $g$ kontinu (uniform continuity $f$ memberi bound integral change). Maka double sum menuju iterated integral urutan pertama. Argumen simetris untuk urutan lain. Semua sama.
+
+**T2.** Polar derivative matrix
+
+```math
+J=\begin{pmatrix}
+\cos\theta&-r\sin\theta\\
+\sin\theta&r\cos\theta
+\end{pmatrix},
+\qquad \det J=r.
+```
+
+Untuk spherical $c(\rho,\phi,\theta)=(\rho\sin\phi\cos\theta,\rho\sin\phi\sin\theta,\rho\cos\phi)$, tiga partial derivative pada parameter interior saling ortogonal; norms $\|\partial_\rho c\|=1$, $\|\partial_\phi c\|=\rho$, $\|\partial_\theta c\|=\rho\sin\phi$. Maka absolute determinant produk ketiga norms, yaitu $\rho^2\sin\phi$. Determinant nol di $\rho=0$ dan poles $\sin\phi=0$; koordinat tidak invertible di sana. Pada integration region reguler, titik/axis/seam ini punya volume nol, sehingga dapat menangani melalui pemisahan dan limit. Jangan memaksakan global differentiable inverse pada titik singular.
+
+**T3.** Definisikan $I_R=\int_{-R}^Re^{-x^2}dx\gt 0$. Pada square, Fubini continuous memberi $I_R^2$ exact. Dari disk-sandwich pada D2,
+
+```math
+\pi(1-e^{-R^2})\le I_R^2\le\pi(1-e^{-2R^2}).
+```
+
+Keduanya mendekati $\pi$; squeeze memberi $I_R\to\sqrt\pi$. Ini proof tanpa menukar dua improper limit signed yang tidak terkendali.
+
+**T4.** Oleh symmetry terhadap tanda, cukup octant positif lalu kali delapan. Pada proyeksi $xy$, $x,y\ge0$ dan $x^2+y^2\le1$. Batas atas $z$ adalah minimum $\sqrt{1-x^2}$ dan $\sqrt{1-y^2}$, yakni $\sqrt{1-\max(x,y)^2}$. Proyeksi simetri tukar $x,y$ memberi dua kali bagian dengan $0\le y\le x$. Maka
+
+```math
+V=16\left(
+\int_0^{1/\sqrt2} x\sqrt{1-x^2}\,dx+
+\int_{1/\sqrt2}^1 (1-x^2)\,dx
+\right).
+```
+
+Integral pertama $(1-(1/2)^{3/2})/3=1/3-1/(6\sqrt2)$. Kedua $[x-x^3/3]_{1/\sqrt2}^1=2/3-5/(6\sqrt2)$. Jumlah $1-1/\sqrt2$. Maka
+
+```math
+V=16-8\sqrt2=8(2-\sqrt2).
+```
+
+Region split penting; jika mengabaikan minimum kedua batas, volume berbeda.
+
+#### 9. Gerbang penguasaan dan sumber
+
+Target 77/96 utama serta 17/24 pada tiap kelompok. Jika gagal region atau Jacobian, ulangi penentuan coordinate chart dan bentuk domain, kemudian lakukan pengecekan unit dan tanda. Gaussian integral di sini menutup pending $\Gamma(1/2)$ dari improper integral.
+
+Kredit R6 Zegarelli Bab14 hlm.323–326, R5b Korman §7.2 hlm.263–268, R4 Spivak Ch19 hlm.388–408, dan R3 Gardner Appendix hlm.315–321 untuk crossed cylinders (extended case). Seluruh latihan dan solusi orisinal; proof Fubini continuum dan change of variables dilengkapi hipotesis reguler. Surface metric, curvature dan integral permukaan dibahas berikutnya.
+
+### Bab 18.1 A — Permukaan reguler, metrik, dan luas
+
+**Unit:** CII18.01–05. **Prasyarat:** kurva parametrik, produk titik dan silang, panjang busur, Jacobian, teorema fungsi invers, integral ganda dan perubahan variabel.
+
+Di geometri datar, dua koordinat menentukan titik, ukuran jarak, dan sudut. Di permukaan melengkung, dua parameter juga dapat menentukan titik. Tetapi satu langkah parameter tidak selalu memiliki panjang yang sama dengan satu langkah di ruang.
+
+Kita akan mengembangkan aturan pengukuran tersebut dari turunan permukaan. Hasilnya berupa matriks simetris $2\times2$ yang menyimpan panjang dan sudut setempat serta faktor perubahan luas.
+
+#### Permukaan parametrik dan peta koordinat reguler (CII18.01)
+
+##### Parameter bukan selalu koordinat ruang
+
+Sebuah peta permukaan adalah fungsi
+
+```math
+\sigma:D\subset\mathbb R^2\to\mathbb R^3,\qquad
+\sigma(u,v)=(x(u,v),y(u,v),z(u,v)).
+```
+
+Untuk pembahasan kelancaran lokal, $D$ terbuka dan $\sigma$ kelas $C^1$. Ketika menghitung integral atas daerah parameter tertutup, kita anggap peta meluas dengan kelancaran yang diperlukan ke lingkungan, atau potongan batas diperlakukan secara terpisah.
+
+Satu parameter menggerakkan titik di sepanjang kurva. Dua parameter memungkinkan keluarga kurva yang biasanya menyapu sebuah permukaan. Namun tidak setiap fungsi dua parameter melukiskan permukaan reguler.
+
+Contoh yang paling mudah adalah bidang:
+
+```math
+\sigma(u,v)=p+ua+vb,
+```
+
+dengan $a,b\in\mathbb R^3$ bebas linear. Perubahan $u$ menggerakkan titik sejajar $a$; perubahan $v$ sejajar $b$.
+
+Grafik $z=f(x,y)$ memiliki parameterisasi alami $\sigma(u,v)=(u,v,f(u,v))$. Grafik kelas $C^1$ adalah reguler karena dua komponen koordinat pertamanya memberi matriks identitas.
+
+Sebaliknya $\sigma(u,v)=(u+v,2u+2v,0)$ hanya menghasilkan garis. Dua parameter ada, tetapi tidak memberi dua arah gerakan independen.
+
+##### Definisi regularitas dan chart
+
+Peta $\sigma$ disebut reguler di $(u,v)$ bila turunan totalnya ber-rank dua:
+
+```math
+D\sigma=[\sigma_u\ \sigma_v],\qquad
+\operatorname{rank} D\sigma=2.
+```
+
+Di $\mathbb R^3$, syarat ini setara dengan $\sigma_u\times\sigma_v\ne0$.
+
+Kata *reguler* berasal dari Latin *regula*, aturan. Dalam konteks geometri, reguler berarti parameter memberikan dua arah independen yang layak dipakai sebagai koordinat lokal.
+
+Istilah *chart* berarti peta koordinat lokal; secara tepat, agar sebuah potongan permukaan menjadi sebuah **chart**, parameterisasi reguler harus memberi korespondensi satu-ke-satu dengan invers kontinu pada citra lokalnya.
+
+Mengapa rank dua menyediakan koordinat lokal? Karena suatu minor $2\times2$ Jacobian tak nol. Pilih dua komponen ruang yang sesuai, misalnya $x,y$. Teorema invers menjamin $(u,v)\mapsto(x,y)$ dapat dibalik pada lingkungan kecil. Komponen $z$ kemudian menjadi fungsi $z=h(x,y)$. Kita jadi memiliki grafik lokal dan invers kontinu.
+
+Ini membuktikan sifat lokal dari satu lembar parameter reguler. Peta global yang reguler masih mungkin meliputi lokasi yang sama berkali-kali atau memotong dirinya sendiri; pada persilangan seperti itu, beberapa lembar grafik lokal boleh memiliki tangensi berbeda.
+
+##### Contoh bola, silinder, torus, dan rotasi
+
+Bola berjari-jari $a\gt 0$:
+
+```math
+\sigma(\theta,\phi)=a(\sin\phi\cos\theta,\sin\phi\sin\theta,\cos\phi)
+```
+
+dengan $0\leq\phi\leq\pi$ dan $0\leq\theta\leq2\pi$. Parameter $\phi$ adalah sudut kutub dari sumbu $z$ positif, $\theta$ azimut.
+
+Pada $0\lt \phi\lt \pi$, rank dua. Di $\phi=0$ atau $\pi$, turunan terhadap $\theta$ nol karena semua azimut tiba di kutub yang sama.
+
+Ini **singularitas koordinat**, bukan singularitas geometris bola. Di sekitar kutub, kita dapat memakai grafik $z=\pm\sqrt{a^2-x^2-y^2}$ yang halus untuk $x^2+y^2\lt a^2$.
+
+Pada $\theta=0$ dan $2\pi$, titik-titik berkorespondensi. Ini *seam* (jahitan koordinat): sebuah batas artifisial ketika permukaan melingkar dibuka menjadi daerah parameter datar. Untuk chart terbuka di jahitan, gunakan azimut dalam interval kecil yang melintasi nol, misalnya $-\delta\lt \theta\lt \delta$.
+
+Silinder berjari-jari $a$:
+
+```math
+\sigma(u,v)=(a\cos v,a\sin v,u).
+```
+
+Rank dua di semua parameter. Tetapi vektor parameter $v$ periodik, dan chart satu-ke-satu harus memilih interval sudut panjang kurang dari atau sama dengan satu putaran (dengan perhatian khusus pada ujung).
+
+Permukaan rotasi dari profil $(r(u),z(u))$:
+
+```math
+\sigma(u,v)=(r(u)\cos v,r(u)\sin v,z(u)).
+```
+
+Untuk $r(u)\gt 0$, regularitas setara dengan $(r'(u),z'(u))\ne(0,0)$. Sumbu $r=0$ memerlukan chart lain atau analisis singularitas geometri.
+
+Torus cincin dengan $b\gt a\gt 0$ terbentuk dari rotasi lingkaran profil $r=b+a\cos u,\ z=a\sin u$:
+
+```math
+\sigma(u,v)=((b+a\cos u)\cos v,(b+a\cos u)\sin v,a\sin u).
+```
+
+Karena $b+a\cos u\geq b-a\gt 0$ dan kecepatan profil selalu $a\gt 0$, peta ini reguler. Kedua parameter periodik; persegi $[0,2\pi]^2$ menutupi seluruh torus, dengan sisi-sisi berpasangan.
+
+##### Perbedaan titik singular asli dan chart buruk
+
+Kerucut $z=\sqrt{x^2+y^2}$ mempunyai parameterisasi $\sigma(u,v)=(u\cos v,u\sin v,u)$ untuk $u\geq0$. Di $u=0$, semua $v$ menunjuk puncak dan rank berkurang. Berbeda dari kutub bola, puncak kerucut tidak memiliki satu bidang singgung reguler: kurva pembangkit menuju puncak datang dari berbagai arah dan tidak bisa semuanya termuat dalam satu bidang.
+
+Contoh sebaliknya adalah $\sigma(u,v)=(u^3,v,0)$, rank turun di $u=0$, tetapi citra tetap bidang yang halus. Rank menguji parameterisasi tertentu; untuk menilai keseluruhan permukaan, kita perlu melihat apakah ada chart reguler lain.
+
+#### Kurva koordinat, bidang singgung dan normal (CII18.02)
+
+##### Dua arah dasar
+
+Pada suatu parameter $p=(u_0,v_0)$, dua kurva koordinat adalah
+
+```math
+u\longmapsto\sigma(u,v_0),\qquad
+v\longmapsto\sigma(u_0,v).
+```
+
+Vektor kecepatannya di $p$ masing-masing $\sigma_u(p)$ dan $\sigma_v(p)$. Jika reguler, keduanya bebas linear.
+
+Sembarang kurva dalam daerah parameter $\alpha(t)=(u(t),v(t))$ menghasilkan kurva sebenarnya $\gamma(t)=\sigma(\alpha(t))$ pada permukaan. Aturan rantai memberi
+
+```math
+\gamma'(t)=\sigma_u u'(t)+\sigma_v v'(t).
+```
+
+Jadi semua vektor kecepatan kurva permukaan berada dalam rentang dua vektor koordinat. Sebaliknya setiap kombinasi $a\sigma_u+b\sigma_v$ diperoleh dari lintasan parameter garis $(u_0+at,v_0+bt)$ untuk $t$ kecil. Maka ruang singgung tepat
+
+```math
+T_{\sigma(p)}S=\operatorname{span}\{\sigma_u(p),\sigma_v(p)\}.
+```
+
+Bidang singgung adalah translasi ruang vektor itu melalui titik $P=\sigma(p)$.
+
+##### Normal dan orientasi
+
+Produk silang $n=\sigma_u\times\sigma_v$ tegak lurus kedua vektor singgung. Jika reguler, $n\ne0$ dan kita boleh menormalisasi:
+
+```math
+\widehat n=\frac{\sigma_u\times\sigma_v}{\|\sigma_u\times\sigma_v\|}.
+```
+
+Persamaan bidang singgung adalah $n\cdot(X-P)=0$, dengan $X=(x,y,z)$. Urutan parameter menentukan tanda normal; tukar $u,v$, normal berubah tanda, tetapi bidang singgung tetap sama.
+
+Kata *orientasi* berasal dari gagasan menentukan arah. Dalam pemakaian lokal ini, kita memilih satu dari dua arah normal unit. Tidak setiap permukaan memiliki pilihan normal kontinu global (contohnya pita Möbius); perhitungan metrik dan luas tetap dapat dilakukan secara lokal tanpa orientasi global.
+
+##### Contoh: permukaan bukan grafik langsung
+
+Ambil $\sigma(u,v)=(u+v,u^2+v,uv)$ di $(u,v)=(1,2)$. Titik permukaannya $P=(3,3,2)$.
+
+```math
+\sigma_u=(1,2u,v),\qquad \sigma_v=(1,1,u).
+```
+
+Di parameter tersebut, $\sigma_u=(1,2,2)$ dan $\sigma_v=(1,1,1)$, sehingga $n=(0,1,-1)$. Bidang singgung $y-z=1$. Minor koordinat $x,y$ bernilai $-1$; jadi permukaan mempunyai representasi lokal $z=h(x,y)$.
+
+Untuk grafik $z=f(x,y)$, vektor singgung dasar $(1,0,f_x)$ dan $(0,1,f_y)$. Normal yang menunjuk ke atas adalah
+
+```math
+\widehat n=\frac{(-f_x,-f_y,1)}{\sqrt{1+f_x^2+f_y^2}}.
+```
+
+##### Bola dan normal radial
+
+Jika $\sigma$ menyapu bola berjari-jari $a$, $\sigma\cdot\sigma=a^2$. Turunkan terhadap kedua parameter:
+
+```math
+\sigma\cdot\sigma_u=0,\qquad
+\sigma\cdot\sigma_v=0.
+```
+
+Jadi vektor radius adalah normal. Di titik reguler, arah normal unit keluar adalah $\sigma/a$. Pada titik kutub ini tetap arah normal geometri, meskipun peta bola polar harus diganti dengan chart lain.
+
+Bila $\gamma$ adalah kurva pada bola, turunan $\gamma'(t)$ tegak lurus radius $\gamma(t)$, bukan selalu tegak lurus sumbu $z$. Kurva lintang tetap adalah lingkaran horizontal; meridian adalah bagian lingkaran besar pada bidang vertikal yang melalui sumbu bola.
+
+#### Bentuk fundamental pertama: matriks metrik (CII18.03)
+
+##### Mengukur perpindahan kecil
+
+Di domain parameter, perpindahan infinitesimal ditulis $(du,dv)$. Peta linear $D\sigma$ membawanya menjadi vektor singgung $\sigma_u\,du+\sigma_v\,dv$.
+
+Panjang kuadrat vektor tersebut adalah
+
+```math
+ds^2=\|\sigma_u\,du+\sigma_v\,dv\|^2.
+```
+
+Bukalah hasil kali titik:
+
+```math
+ds^2=E\,du^2+2F\,du\,dv+G\,dv^2,\qquad
+E=\sigma_u\cdot\sigma_u,\ F=\sigma_u\cdot\sigma_v,\ G=\sigma_v\cdot\sigma_v.
+```
+
+Inilah **bentuk fundamental pertama**, yaitu bentuk kuadratik yang mengukur panjang vektor singgung dalam koordinat parameter.
+
+*Fundamental* berasal dari Latin *fundamentum*, landasan. Istilah *metrik* berasal dari Yunani *metron*, ukuran. Dalam unit ini kata metrik mengacu pada produk dalam pada ruang singgung, bukan jarak langsung antara dua titik yang berjauhan. Untuk jarak sepanjang permukaan, kita perlu mencari infimum panjang lintasan yang menghubungkan titik-titik tersebut.
+
+Tuliskan matriks metrik
+
+```math
+M=\begin{pmatrix}E&F\\F&G\end{pmatrix}=(D\sigma)^TD\sigma.
+```
+
+Ini matriks Gram dari dua vektor dasar. Jika $w=(a,b)^T$, bentuk kuadratik $w^TMw=\|a\sigma_u+b\sigma_v\|^2$.
+
+Karena rank dua, $w\ne0$ menyebabkan kombinasi nonnol dan norma kuadrat positif. Jadi $M$ SPD. Khususnya
+
+```math
+E\gt 0,\quad G\gt 0,\quad EG-F^2=\|\sigma_u\times\sigma_v\|^2\gt 0.
+```
+
+Identitas terakhir adalah identitas Lagrange: $\|p\times q\|^2=\|p\|^2\|q\|^2-(p\cdot q)^2$. Ia dapat dibuktikan langsung dari rumus komponen produk silang, atau dengan menyusun $q$ sebagai komponen sejajar dan tegak lurus terhadap $p$.
+
+##### Grafik dan suku silang
+
+Untuk grafik $z=f(x,y)$,
+
+```math
+E=1+f_x^2,\qquad F=f_xf_y,\qquad G=1+f_y^2.
+```
+
+Maka
+
+```math
+ds^2=(1+f_x^2)dx^2+2f_xf_y\,dx\,dy+(1+f_y^2)dy^2.
+```
+
+Perhatikan faktor dua. Sumber R5b hlm. 282 menuliskan suku silang grafik tanpa dua; ini kesalahan ketik. Perkalian matriks Gram menjelaskan faktor yang benar: terdapat dua entri $F$ yang berkontribusi.
+
+Untuk paraboloid miring $\sigma(u,v)=(u-v,u+v,u^2+v^2)$, $E=2+4u^2$, $F=4uv$, $G=2+4v^2$. Suku silang yang benar $8uv\,du\,dv$, bukan $4uv\,du\,dv$ seperti pada jawaban sumber. Kesalahan serupa muncul pada grafik paraboloid yang ditranslasikan.
+
+##### Beberapa metrik penting
+
+**Bola** berjari-jari $a$, dengan urutan parameter $(\theta,\phi)$:
+
+```math
+\begin{aligned}
+\sigma_\theta&=a(-\sin\phi\sin\theta,\sin\phi\cos\theta,0),\\
+\sigma_\phi&=a(\cos\phi\cos\theta,\cos\phi\sin\theta,-\sin\phi).
+\end{aligned}
+```
+
+Maka $E=a^2\sin^2\phi$, $F=0$, $G=a^2$. Di dalam chart
+
+```math
+ds^2=a^2\sin^2\phi\,d\theta^2+a^2\,d\phi^2.
+```
+
+Dalam perhitungan $G$, gunakan $\cos^2\theta+\sin^2\theta=1$, bukan dua kali $\sin^2\theta$ seperti salah ketik di R5b hlm. 277. Determinan metrik nol di kutub merupakan tanda chart polar gagal, bukan berarti metrik bola geometri gagal.
+
+**Permukaan rotasi:** untuk profil $\sigma(u,v)=(r(u)\cos v,r(u)\sin v,z(u))$,
+
+```math
+E=r'^2+z'^2,\qquad F=0,\qquad G=r^2.
+```
+
+Untuk torus cincin diperoleh $E=a^2,F=0,G=(b+a\cos u)^2$. Untuk kerucut $r=u,z=u$ diperoleh $E=2,F=0,G=u^2$. Untuk silinder dengan $u$ tinggi, $E=1,F=0,G=a^2$.
+
+**Helikoid:** $\sigma(u,v)=(u\cos v,u\sin v,cv)$ dengan $c\ne0$. Turunan menghasilkan $E=1,F=0,G=u^2+c^2$. Meskipun $u=0$, determinan metrik $c^2\gt 0$, berbeda dari kerucut.
+
+##### Perubahan koordinat pada permukaan
+
+Misalkan parameter lama $p=(u,v)$ dinyatakan melalui parameter baru $q=(s,t)$ oleh difeomorfisme lokal $p=\psi(q)$ dengan Jacobian $J=D\psi$. Peta baru $\widetilde\sigma=\sigma\circ\psi$. Aturan rantai $D\widetilde\sigma=D\sigma J$ menghasilkan
+
+```math
+\widetilde M(q)=J(q)^TM(\psi(q))J(q).
+```
+
+Ini transformasi kongruensi, bukan transformasi similarity $J^{-1}MJ$. Karena yang diukur vektor singgung sama, nilai bentuk kuadratik tidak berubah ketika koordinat vektor diubah sesuai aturan.
+
+Contoh bidang dengan parameter $(x,y)=(u+v,v)$: $J=\begin{pmatrix}1&1\\0&1\end{pmatrix}$, sehingga $M=J^TJ=\begin{pmatrix}1&1\\1&2\end{pmatrix}$. Komponen silang bukan bukti bidang melengkung: koordinatnya saja miring.
+
+#### Panjang, sudut, dan konformitas (CII18.04)
+
+##### Panjang kurva pada permukaan
+
+Untuk lintasan parameter $\alpha(t)=(u(t),v(t))$ dari $t_0$ sampai $t_1$, panjang kurva ruang adalah
+
+```math
+L=\int_{t_0}^{t_1}\sqrt{E(u,v)u'^2+2F(u,v)u'v'+G(u,v)v'^2}\,dt.
+```
+
+Nilai $E,F,G$ pada integran dievaluasi di sepanjang lintasan. Ini mengikuti langsung aturan rantai dan rumus panjang kurva satu parameter yang telah dibuktikan sebelumnya. Bila perubahan parameter monoton reguler, panjang tetap sama; bila lintasan menelusuri ulang jalur, panjang menghitung perjalanan berulang.
+
+**Contoh: lingkaran lintang.** Pada bola berjari-jari $a$, ambil $\phi=\phi_0$ dan $\theta=t$. Kecepatan adalah $a\sin\phi_0$, sehingga panjang satu putaran $2\pi a\sin\phi_0$. Untuk meridian dari kutub ke ekuator, $\theta$ tetap dan $\phi$ dari nol sampai $\pi/2$, panjang $a\pi/2$.
+
+**Contoh: lintasan spiral pada kerucut.** Gunakan $u=e^t$, $v=t$, $0\leq t\leq1$. Metrik $2du^2+u^2dv^2$ memberi
+
+```math
+L=\int_0^1\sqrt{2e^{2t}+e^{2t}}\,dt=\sqrt3(e-1).
+```
+
+Kerucut regular di sepanjang lintasan karena $u\gt 0$.
+
+##### Sudut antara lintasan
+
+Jika dua kurva berpotongan pada titik chart dengan kecepatan parameter $w_1=(a,b)^T,w_2=(c,d)^T$ nonnol, vektor ruangnya $D\sigma w_1,D\sigma w_2$. Sudut antara **vektor singgung berarah** memenuhi
+
+```math
+\cos\vartheta=
+\frac{w_1^TMw_2}{\sqrt{w_1^TMw_1}\sqrt{w_2^TMw_2}}
+=\frac{Eac+F(ad+bc)+Gbd}{\sqrt{Ea^2+2Fab+Gb^2}\sqrt{Ec^2+2Fcd+Gd^2}}.
+```
+
+Jika yang dimaksud sudut tak berarah antara garis singgung, pilih sudut terkecil $[0,\pi/2]$ dengan nilai absolut kosinus. Perbedaan ini penting ketika membalik orientasi sebuah kurva.
+
+Kurva koordinat mempunyai arah $(1,0)$ dan $(0,1)$; kosinus sudutnya $F/\sqrt{EG}$. Jadi koordinat ortogonal tepat ketika $F=0$.
+
+**Contoh:** grafik $z=x^2+y^2$ di $(1,2)$ memiliki $E=5,F=8,G=17$. Kosinus sudut koordinat $8/\sqrt{85}$, bukan nol. Jadi sumbu di bidang parameter tegak lurus, tetapi citranya pada grafik belum tentu demikian.
+
+##### Konformal: mempertahankan sudut
+
+Kata *konformal* berasal dari Latin *conformare*, membentuk sepadan. Peta permukaan yang terdiferensiasi dan ber-rank penuh lokal disebut konformal bila mempertahankan sudut antara semua arah singgung.
+
+Misalkan dua metrik $M_1,M_2$ dinyatakan dalam parameter yang sama. Jika ada $\lambda(u,v)\gt 0$ sehingga
+
+```math
+M_2=\lambda M_1,
+```
+
+maka faktor $\lambda$ pada pembilang dan akar-akar penyebut rumus kosinus saling habis. Jadi peta konformal. Panjang vektor justru dikalikan $\sqrt\lambda$; luas lokal dikalikan $\lambda$. Konformal bukan selalu isometri atau pelestari luas.
+
+Bahkan untuk dua metrik positif definit pada bidang, pelestarian semua sudut berarti keduanya proporsional. Buktinya pilih basis ortonormal untuk $M_1$ (Gram-Schmidt). Karena arah basis saling tegak lurus, $M_2$ diagonal dalam basis tersebut, misal diagonal $(p,q)$ dengan $p,q\gt 0$. Arah $e_1+e_2$ dan $e_1-e_2$ juga tegak lurus menurut $M_1$; menurut $M_2$ produk dalamnya $p-q$, harus nol. Maka $p=q$ dan kedua bentuk proporsional.
+
+##### Mercator dan hiperbolik
+
+Peta Mercator invers dari bidang strip ke bola berjari-jari $a$ dapat ditulis
+
+```math
+\sigma(u,v)=a(\operatorname{sech}u\cos v,\operatorname{sech}u\sin v,\tanh u).
+```
+
+Di sini $u$ berkaitan dengan lintang, $v$ adalah bujur. Untuk pengantar fungsi hiperbolik, ingat $\cosh u=(e^u+e^{-u})/2$, $\sinh u=(e^u-e^{-u})/2$, $\tanh u=\sinh u/\cosh u$, dan $\operatorname{sech}u=1/\cosh u$.
+
+Dari $\cosh^2u-\sinh^2u=1$, kita bagi dengan $\cosh^2u$ untuk memperoleh $\tanh^2u+\operatorname{sech}^2u=1$. Jadi $\|\sigma\|=a$.
+
+Turunan yang dipakai:
+
+```math
+(\tanh u)'=\operatorname{sech}^2u,\qquad
+(\operatorname{sech}u)'=-\operatorname{sech}u\tanh u.
+```
+
+Turunan permukaan:
+
+```math
+\begin{aligned}
+\sigma_u&=a(-\operatorname{sech}u\tanh u\cos v,-\operatorname{sech}u\tanh u\sin v,\operatorname{sech}^2u),\\
+\sigma_v&=a(-\operatorname{sech}u\sin v,\operatorname{sech}u\cos v,0).
+\end{aligned}
+```
+
+Kedua vektor ortogonal. Dari identitas hiperbolik,
+
+```math
+E=G=a^2\operatorname{sech}^2u,\qquad F=0,
+\qquad ds^2=a^2\operatorname{sech}^2u(du^2+dv^2).
+```
+
+Metrik proporsional terhadap metrik datar, jadi peta konformal pada setiap chart lokal. Untuk lintang $\ell$, $\sin\ell=\tanh u$, sehingga $u=\operatorname{artanh}(\sin\ell)$. Ketika $\ell$ mendekati $\pm\pi/2$, $u$ menuju $\pm\infty$, bukan titik bidang terbatas. Kedua kutub tidak dicapai oleh peta untuk $u$ hingga. Bujur tetap memiliki seam periodik.
+
+Pada peta ini, garis $v=\text{konstan}$ memetakan meridian, garis $u=\text{konstan}$ memetakan paralel. Garis lurus dalam domain parameter dengan sudut tetap terhadap arah meridian menghasilkan lintasan dengan sudut lintasan tetap terhadap meridian di bola, disebut loksodrom (*rhumb line*). Konformitas menjelaskan pelestarian sudut lokal; tidak menjamin bahwa lintasan tersebut adalah lintasan terpendek di bola.
+
+**Peringatan:** peta datar Mercator dari bola ke strip adalah invers lokal dari peta yang sedang ditulis, sehingga faktor panjang untuk arah bola-ke-peta adalah $1/(a\operatorname{sech}u)$ dalam satuan parameter; faktor ini membesar dekat kutub. Inilah alasan distorsi area yang besar walaupun sudut terpelihara.
+
+#### Elemen luas dan integrasi atas permukaan (CII18.05)
+
+##### Luas infinitesimal berasal dari Jacobian dua dimensi
+
+Sebuah persegi panjang parameter kecil memiliki sisi $\Delta u,\Delta v$. Linearitas pertama peta permukaan menghasilkan jajargenjang dengan sisi $\sigma_u\Delta u,\sigma_v\Delta v$. Luasnya
+
+```math
+\|\sigma_u\times\sigma_v\||\Delta u\,\Delta v|.
+```
+
+Secara lebih teliti, diferensiabilitas memberi $\sigma(p+h)=\sigma(p)+D\sigma(p)h+o(\|h\|)$. Pada chart $C^1$ dan potongan parameter kompak, karena turunan kontinu seragam, galat pendekatan linear dapat dikontrol seragam saat diameter sel menuju nol. Faktor luas untuk peta linear dari bidang dua dimensi ke ruang tiga dimensi adalah norma produk silang dari dua kolom Jacobian, yaitu akar determinan matriks Gram.
+
+Ini memotivasi **densitas luas permukaan**:
+
+```math
+dS=\|\sigma_u\times\sigma_v\|\,du\,dv
+=\sqrt{EG-F^2}\,du\,dv.
+```
+
+Untuk chart injektif pada interior daerah Jordan-terukur $D$ dengan sifat regularitas yang sesuai, luasnya
+
+```math
+A(S)=\iint_D\sqrt{\det M(u,v)}\,du\,dv.
+```
+
+Batas yang hanya terdiri dari kurva halus sepotong-sepotong tidak mengubah integral dua dimensi, sehingga duplikasi pada seam chart periodik biasanya tidak menambah luas.
+
+##### Mengapa ini ukuran yang konsisten, bukan sekadar gambar
+
+Pertama, pada grafik $z=f(x,y)$, densitas yang baru ditemukan menjadi
+
+```math
+\sqrt{EG-F^2}=\sqrt{1+f_x^2+f_y^2}.
+```
+
+Jadi luas grafik di atas daerah $R$ adalah $\iint_R\sqrt{1+f_x^2+f_y^2}\,dx\,dy$. Ini menyesuaikan luas proyeksi horizontal dengan faktor kemiringan bidang singgung. Secara lokal, proyeksi ortogonal dari bidang singgung ke bidang $xy$ mengalikan luas dengan $|\widehat n\cdot e_z|=1/\sqrt{1+f_x^2+f_y^2}$; kebalikannya memberi densitas grafik.
+
+Kedua, chart reguler apa pun dapat secara lokal ditulis sebagai grafik pada dua koordinat ruang yang cocok, dari minor Jacobian tak nol. Karena transformasi metrik $M_{\rm baru}=J^TM_{\rm lama}J$, maka
+
+```math
+\sqrt{\det M_{\rm baru}}=|\det J|\sqrt{\det M_{\rm lama}}.
+```
+
+Ini persis aturan perubahan variabel integral ganda. Akibatnya, integral luas tidak bergantung pada pilihan chart pada bagian yang sama, dan dapat digabung melalui partisi chart yang tidak bertumpuk interior.
+
+Dengan demikian kita dapat mendefinisikan luas halus melalui densitas tersebut secara konsisten. Interpretasi sel kecil menggunakan linearitas pertama dan jumlah Riemann dari densitas kontinu; ia tidak mengatakan bahwa **semua triangulasi sembarang** yang tampak semakin rapat otomatis menghasilkan luas yang benar. Pada permukaan melengkung, triangulasi dengan bentuk makin buruk (fenomena lentera Schwarz) dapat gagal. Untuk pembentukan dari jaring poligonal diperlukan kontrol tambahan pada kualitas aproksimasi. Definisi integral di sini menghindari klaim tersebut.
+
+##### Integral permukaan skalar
+
+Untuk fungsi skalar kontinu $f$ pada permukaan, analog jumlah tertimbang luas adalah
+
+```math
+\iint_S f\,dS=\iint_D f(\sigma(u,v))\sqrt{EG-F^2}\,du\,dv.
+```
+
+Ini memberi, misalnya, massa lapisan tipis dengan densitas massa per satuan luas. Tidak diperlukan orientasi normal global karena densitas nonnegatif.
+
+Jika chart meliputi setiap titik interior dua kali, integral parameter menghitung luas dua kali. Contohnya parameterisasi silinder dengan $0\leq v\leq4\pi$ mencakup permukaan dua putaran; integral bukan luas geometris unik tanpa penyesuaian multiplikitas. Sementara seam $v=0,2\pi$ untuk satu putaran hanya duplikasi garis berluas nol.
+
+##### Contoh 1: bola dan tutup bola
+
+Bola berjari-jari $a$ memiliki $EG-F^2=a^4\sin^2\phi$. Pada $0\lt \phi\lt \pi$ akar positifnya $a^2\sin\phi$. Maka
+
+```math
+A= \int_0^{2\pi}\int_0^\pi a^2\sin\phi\,d\phi\,d\theta=4\pi a^2.
+```
+
+Kutub dan seam tidak menambah luas dua dimensi.
+
+Tutup bola dengan $0\leq\phi\leq\phi_0$ memiliki
+
+```math
+A_{\rm tutup}=2\pi a^2(1-\cos\phi_0).
+```
+
+Karena tinggi tutup $h=a(1-\cos\phi_0)$, luas juga $2\pi ah$.
+
+##### Contoh 2: torus, kerucut, permukaan rotasi
+
+Densitas untuk permukaan rotasi reguler adalah $r\sqrt{r'^2+z'^2}$ bila $r\gt 0$. Untuk sekali putaran profil sederhana yang tidak meliputi permukaan ganda,
+
+```math
+A=2\pi\int r(u)\sqrt{r'^2+z'^2}\,du.
+```
+
+Pada torus cincin, $\sqrt{r'^2+z'^2}=a$ dan $r=b+a\cos u$. Integralkan $0$ sampai $2\pi$, hasil $4\pi^2ab$.
+
+Pada kerucut dengan $0\leq u\leq R$, tinggi sama dengan jari-jari $R$, densitas $\sqrt2u$. Maka luas sisi miring (tanpa alas) adalah $\pi\sqrt2R^2$. Puncak diabaikan dalam integral sebagai titik berluas nol, atau dihitung dengan limit dari $u=\varepsilon\gt 0$.
+
+Untuk silinder berjari-jari $a$ dengan tinggi $H$, densitas $a$. Luas sisi $2\pi aH$.
+
+##### Contoh 3: paraboloid dan densitas
+
+Pada grafik $z=x^2+y^2$ di atas disk berjari-jari $R$, densitas $\sqrt{1+4x^2+4y^2}$. Gunakan koordinat polar di bidang proyeksi, dengan Jacobian $r$:
+
+```math
+A=2\pi\int_0^R r\sqrt{1+4r^2}\,dr
+=\frac{\pi}{6}\big[(1+4R^2)^{3/2}-1\big].
+```
+
+Jangan menghilangkan faktor $r$ ketika mengganti koordinat bidang. Ia berasal dari perubahan variabel domain, sedangkan $\sqrt{1+4r^2}$ berasal dari kemiringan grafik. Keduanya memiliki alasan geometris berbeda.
+
+Bila densitas permukaan $\rho=z+1$, massa di atas disk unit adalah
+
+```math
+m=2\pi\int_0^1(1+r^2)r\sqrt{1+4r^2}\,dr.
+```
+
+Substitusi $w=1+4r^2$ memberi $r\,dr=dw/8$ dan $1+r^2=(w+3)/4$.
+
+```math
+m=\frac{\pi}{16}\int_1^5(w^{3/2}+3w^{1/2})\,dw
+=\frac{\pi}{16}\left[\frac25w^{5/2}+2w^{3/2}\right]_1^5.
+```
+
+##### Hubungan dengan perubahan variabel bidang
+
+Untuk peta datar $\sigma(u,v)=(x(u,v),y(u,v),0)$, produk silang vertikalnya adalah $x_uy_v-x_vy_u$. Maka densitas luas tepat
+
+```math
+dS=\left|\frac{\partial(x,y)}{\partial(u,v)}\right|du\,dv.
+```
+
+Jadi formula luas permukaan memperluas faktor Jacobian absolut dari integral bidang yang sudah dibuktikan sebelumnya. Nilai absolut memisahkan luas dari orientasi.
+
+##### Kesimpulan bagian pertama
+
+Hanya dengan turunan pertama kita dapat mengetahui ruang singgung, panjang lokal, sudut, dan luas. Dua parameterisasi berbeda yang menggambarkan lembar permukaan sama memberi ukuran identik setelah aturan transformasi koordinat.
+
+Belum ada pembahasan tentang cara permukaan membengkok menjauh dari bidang singgung, kelengkungan normal, utama, Gaussian atau rata-rata. Itu membutuhkan turunan kedua dan akan dibahas pada unit berikut, bukan disimpulkan hanya dari bentuk fundamental pertama di sini.
+
+#### Latihan bertingkat
+
+##### Chart dan regularitas
+
+1. Identifikasi $\sigma(u,v)=(u+2,v-1,3u-2v)$ dan buktikan regularitas.
+2. Identifikasi $\sigma(u,v)=(2u,3v,u^2+v^2)$ sebagai grafik.
+3. Periksa rank $\sigma(u,v)=(u^2,v,u^2+v^2)$ pada $u=0$ dan $u\ne0$. Apakah kegagalan rank di nol membuktikan citra memiliki puncak kerucut?
+4. Untuk bola berjari-jari tiga dengan koordinat polar, jelaskan di mana rank turun.
+5. Tuliskan chart grafik dekat kutub selatan bola berjari-jari tiga.
+6. Mengapa silinder $r(u,v)=(2\cos v,2\sin v,u)$ bukan peta injektif global untuk $v\in\mathbb R$?
+7. Identifikasi permukaan $\sigma(u,v)=(\cosh u,\sinh u,v)$.
+8. Identifikasi citra $\sigma(u,v)=(\sinh u\sinh v,\sinh u\cosh v,\sinh u)$, jelaskan rank di $u=0$.
+9. Untuk torus dengan $a=2,b=5$, buktikan regular di seluruh parameter.
+10. Untuk helikoid $\sigma(u,v)=(u\cos v,u\sin v,2v)$, periksa regularitas pada $u=0$.
+11. Bedakan seam dengan singularitas geometri, dengan dua contoh.
+12. Tunjukkan kurva pembangkit pada puncak kerucut tidak semuanya berada dalam satu bidang vektor dua dimensi.
+
+##### Bidang singgung dan normal
+
+13. Hitung bidang singgung $\sigma(u,v)=(u,v,u^2+2v^2)$ di $(1,1)$.
+14. Untuk $\sigma(u,v)=(u+v,2u-v,uv)$ di $(1,2)$, cari normal dan bidang singgung.
+15. Pada bola berjari-jari dua, titik $(0,\sqrt2,\sqrt2)$, tentukan bidang singgung.
+16. Pada silinder berjari-jari tiga, titik $(3,0,4)$, tentukan normal unit luar.
+17. Jika $\sigma_v=(1,0,1)$ dan $\sigma_u=(0,1,1)$, hitung $\widehat n$.
+18. Untuk $z=e^{xy}$, hitung normal unit yang mengarah ke atas di $(0,2,1)$.
+19. Pada helikoid dengan $c=1$, tentukan bidang singgung di parameter $(1,0)$.
+20. Kurva parameter $\alpha(t)=(t,t^2)$ pada grafik $\sigma(u,v)=(u,v,uv)$ memiliki kecepatan apa pada $t=1$?
+21. Tunjukkan bahwa membalik urutan parameter mengubah normal tetapi tidak mengubah ruang singgung.
+22. Tunjukkan setiap vektor di rentang $\sigma_u,\sigma_v$ dapat menjadi vektor kecepatan kurva melalui titik reguler.
+
+##### Metrik
+
+23. Hitung $E,F,G$ untuk bidang $\sigma(u,v)=(u+v,2v,0)$.
+24. Hitung $M$ dan $\det M$ untuk grafik $z=2x+3y$.
+25. Hitung $E,F,G$ untuk $\sigma(u,v)=(u-v,u+v,2u^2+v^2)$.
+26. Hitung metrik hiperbolik silinder pada nomor 7.
+27. Hitung metrik kerucut $z=2\sqrt{x^2+y^2}$ dengan parameter radial $u\gt 0$ dan sudut $v$.
+28. Hitung $E,F,G$ untuk torus dengan $a=1,b=4$.
+29. Hitung metrik bola berjari-jari lima dan evaluasi di $\phi=\pi/2$.
+30. Jelaskan mengapa $E,G\gt 0$ saja belum cukup untuk memastikan regularitas.
+31. Untuk matriks metrik $M=\begin{pmatrix}2&1\\1&3\end{pmatrix}$, hitung panjang vektor parameter $(2,-1)$.
+32. Untuk metrik nomor 31 dan vektor $w=(1,1),z=(1,-1)$, hitung produk dalam $w^TMz$.
+33. Pada bidang datar, ubah koordinat $x=2s+t,y=s-2t$. Cari metrik baru.
+34. Buktikan $\det(J^TMJ)=(\det J)^2\det M$ dan interpretasi densitas luas.
+
+##### Panjang, sudut, konformitas
+
+35. Hitung panjang lingkaran lintang $\phi=\pi/3$ pada bola berjari-jari empat.
+36. Hitung panjang meridian dari $\phi=\pi/6$ ke $\phi=\pi/2$ pada bola berjari-jari tiga.
+37. Pada silinder radius dua, tentukan panjang lintasan $u=3t,v=t$ untuk $0\leq t\leq2$.
+38. Pada helikoid dengan $c=2$, hitung panjang lintasan $u=3,v=t$ untuk satu putaran parameter.
+39. Pada torus dengan $a=2,b=5$, hitung panjang kurva $u=\pi/3,v=t$ untuk satu putaran.
+40. Pada kerucut dengan profil $r=u,z=2u$, hitung panjang $u=e^t,v=t$ untuk $0\leq t\leq1$.
+41. Hitung kosinus sudut kurva koordinat grafik $z=xy$ di $(2,1)$.
+42. Pada bidang miring $\sigma(u,v)=(u+v,v,0)$, apakah dua arah parameter koordinat ortogonal? Berapa sudut berarah antara arah positifnya?
+43. Buktikan bahwa penskalaan seragam koordinat ruang dengan faktor $k\gt 0$ merupakan peta konformal, dan tentukan perubahan panjang serta luas.
+44. Pada peta Mercator invers bola satuan, hitung panjang garis $u=0,v\in[0,\pi/2]$, serta faktor metrik di $u=\log2$.
+
+##### Luas
+
+45. Hitung luas sisi silinder radius dua tinggi tujuh.
+46. Hitung luas permukaan bola radius tiga di antara $\phi=0$ dan $\phi=\pi/3$.
+47. Hitung luas torus cincin dengan $a=2,b=5$.
+48. Hitung luas bidang grafik $z=2x-y$ di atas persegi $[0,2]^2$.
+49. Hitung luas paraboloid $z=x^2+y^2$ di atas disk radius dua.
+50. Hitung luas sisi kerucut dengan profil $r=u,z=2u$ untuk $0\leq u\leq3$.
+51. Pada silinder radius satu tinggi dua, bagaimana hasil integral luas jika $v$ mencakup $[0,6\pi]$? Berapa luas geometrisnya?
+52. Hitung massa bola satuan dengan densitas permukaan $2+z$.
+53. Untuk peta datar $(u,v)\mapsto(x,y)=(2u+v,u-2v)$, hitung luas citra persegi unit memakai densitas Gram.
+54. Buktikan bahwa dua chart satu-ke-satu yang terkait difeomorfisme menghasilkan integral luas sama (termasuk perubahan orientasi).
+55. Mengapa tidak tepat membuktikan formula luas dengan menyatakan semua triangulasi yang diameter selnya menuju nol pasti memiliki limit luas yang sama?
+
+#### Penyelesaian latihan
+
+##### Chart dan regularitas
+
+1. $x=u+2,y=v-1$, sehingga $z=3(x-2)-2(y+1)=3x-2y-8$, bidang. Dua vektor $(1,0,3)$ dan $(0,1,-2)$ bebas linear.
+2. $u=x/2,v=y/3$, jadi $z=x^2/4+y^2/9$. Minor dua komponen pertama determinan enam, regular di mana pun.
+3. Turunan $(2u,0,2u)$ dan $(0,1,2v)$. Untuk $u\ne0$ bebas, untuk $u=0$ rank satu. Citra adalah bagian grafik $z=x+y^2$ dengan $x\geq0$: memiliki batas di $x=0$, bukan puncak kerucut. Grafik dapat diperluas halus ke seluruh $x$.
+4. Turunan terhadap azimut memiliki norma $3\sin\phi$. Ia nol di kedua kutub, sehingga rank satu pada chart tersebut. Untuk bagian interior $0\lt \phi\lt \pi$ kedua arah independen.
+5. $\tau(x,y)=(x,y,-\sqrt{9-x^2-y^2})$ pada disk terbuka kecil dekat $(0,0)$, misalnya $x^2+y^2\lt 1$; ini chart reguler karena dua komponen pertama identitas.
+6. Parameter $v$ berperiode $2\pi$, sehingga $(u,v)$ dan $(u,v+2\pi)$ memberikan titik sama. Rank tetap dua; kegagalan injektivitas global berbeda dari rank.
+7. Identitas $\cosh^2u-\sinh^2u=1$ memberi $x^2-y^2=1$, dengan $x\geq1$; salah satu cabang silinder hiperbolik. Cabang $x\lt 0$ tidak tercakup.
+8. $y^2-x^2=(\sinh u)^2=z^2$, jadi $y^2=x^2+z^2$. Untuk $u\gt 0$ mencakup bagian $y\gt 0,z\gt 0$ dari kerucut dan untuk $u\lt 0$ bagian $y\lt 0,z\lt 0$ (rasio $y/z=\cosh v\gt 0$). Tidak seluruh kerucut ganda; meridian dengan $z=0$ nonnol tak tercakup. Pada $u=0$, turunan terhadap $v$ nol dan semua $v$ menuju puncak, rank satu.
+9. Jari-jari profil $5+2\cos u\geq3\gt 0$ dan kecepatan profil $2$. Kedua turunan ortogonal nonnol, maka rank dua.
+10. Turunan di $u=0$: $(\cos v,\sin v,0)$ dan $(0,0,2)$, bebas. Reguler meskipun berada pada sumbu.
+11. Seam bola muncul pada azimut nol dan $2\pi$, karena pilihan pembukaan koordinat; chart lain melintasi seam. Puncak kerucut tidak memiliki satu bidang singgung reguler; ini singularitas geometri. Kutub bola hanya singularitas chart, bukan seam biasa.
+12. Arah pembangkit $(1,0,1),(-1,0,1),(0,1,1)$ bebas linear (determinannya tidak nol, misal dua awal merentang bidang $xz$ dan ketiga tidak di sana). Ruang singgung dua dimensi tidak dapat memuat semuanya.
+
+##### Bidang singgung dan normal
+
+13. Titik $(1,1,3)$, gradien grafik $(2,4)$. Bidang $z-3=2(x-1)+4(y-1)$.
+14. Titik $(3,0,2)$, turunan $(1,2,2)$ dan $(1,-1,1)$; normal $(4,1,-3)$; bidang $4(x-3)+y-3(z-2)=0$.
+15. Normal radial $(0,\sqrt2,\sqrt2)$; persamaan $y+z=2\sqrt2$.
+16. Normal unit luar $(1,0,0)$.
+17. Produk $\sigma_u\times\sigma_v=(1,1,-1)$, jadi $\widehat n=(1,1,-1)/\sqrt3$.
+18. $f_x=ye^{xy}=2$ dan $f_y=xe^{xy}=0$, normal $(-2,0,1)/\sqrt5$.
+19. Titik $(1,0,0)$, turunan $(1,0,0)$ dan $(0,1,1)$; normal $(0,-1,1)$, bidang $z-y=0$.
+20. $\gamma(t)=(t,t^2,t^3)$, sehingga kecepatan $(1,2,3)$ di $t=1$.
+21. Tukar $\sigma_u,\sigma_v$, rentang keduanya sama. Produk silang antikomutatif, sehingga $\widehat n$ menjadi negatifnya. Persamaan bidang tetap sama setelah kedua ruas dikalikan $-1$.
+22. Untuk $a\sigma_u+b\sigma_v$, ambil kurva $\gamma(t)=\sigma(u_0+at,v_0+bt)$ dekat nol. Karena domain terbuka, parameter ada untuk $t$ cukup kecil. Aturan rantai memberi kecepatan yang diinginkan.
+
+##### Metrik
+
+23. Turunan $(1,0,0)$ dan $(1,2,0)$, sehingga $E=1,F=1,G=5$.
+24. $E=5,F=6,G=10$, matriks $\begin{pmatrix}5&6\\6&10\end{pmatrix}$, determinan $50-36=14$.
+25. Turunan $(1,1,4u)$ dan $(-1,1,2v)$. Jadi $E=2+16u^2,F=8uv,G=2+4v^2$, suku silang $16uv\,du\,dv$.
+26. Turunan $(\sinh u,\cosh u,0)$ dan $(0,0,1)$, maka $ds^2=(\sinh^2u+\cosh^2u)du^2+dv^2$.
+27. $r=u,z=2u$, jadi $E=5,F=0,G=u^2$.
+28. $E=1,F=0,G=(4+\cos u)^2$.
+29. Dengan urutan $(\theta,\phi)$: $E=25\sin^2\phi,F=0,G=25$; di ekuator matriks $25I$.
+30. Kedua turunan mungkin nonnol tetapi sejajar, misalnya $\sigma(u,v)=(u+v,0,0)$ memiliki $E=G=F=1$, determinant nol, rank satu. Perlu $EG-F^2\gt 0$.
+31. $w^TMw=2(4)+2(1)(2)(-1)+3=7$, panjang $\sqrt7$.
+32. $Mz=(1,-2)^T$, sehingga $w^TMz=-1$.
+33. Jacobian $\begin{pmatrix}2&1\\1&-2\end{pmatrix}$, matriks Gram $J^TJ=5I$, jadi dengan notasi $\ell$ untuk panjang, $d\ell^2=5(ds^2+dt^2)$.
+34. Gunakan multiplicativitas determinan dan $\det J^T=\det J$. Akar determinan baru $|\det J|\sqrt{\det M}$, tepat faktor perubahan variabel luas, bukan $\det J$ bertanda.
+
+##### Panjang, sudut, konformitas
+
+35. $2\pi(4)\sin(\pi/3)=4\pi\sqrt3$.
+36. $3(\pi/2-\pi/6)=\pi$.
+37. Metrik $du^2+4dv^2$, kecepatan $\sqrt{9+4}=\sqrt{13}$, panjang $2\sqrt{13}$.
+38. Kecepatan $\sqrt{3^2+2^2}=\sqrt{13}$ dan interval $2\pi$, panjang $2\pi\sqrt{13}$. Ini satu putaran azimut; tinggi meningkat $4\pi$, lintasan tidak tertutup.
+39. Jari-jari lintasan $5+2\cos(\pi/3)=6$, panjang $12\pi$.
+40. Kecepatan $\sqrt{5e^{2t}+e^{2t}}=\sqrt6 e^t$, panjang $\sqrt6(e-1)$.
+41. $f_x=1,f_y=2$, $E=2,F=2,G=5$, kosinus $2/\sqrt{10}$.
+42. Turunan $(1,0,0)$ dan $(1,1,0)$, kosinus $1/\sqrt2$; sudut $\pi/4$.
+43. Semua vektor singgung dikalikan $k$, sehingga metrik dikalikan $k^2$, sudut tetap, panjang dikalikan $k$, luas dikalikan $k^2$.
+44. Pada $u=0$, $\operatorname{sech}(0)=1$, panjang $\pi/2$. Pada $u=\log2$, $\cosh u=(2+1/2)/2=5/4$, sehingga $\operatorname{sech}^2u=16/25$; matriks metrik $(16/25)I$.
+
+##### Luas
+
+45. $2\pi(2)(7)=28\pi$.
+46. $2\pi(9)(1-\cos(\pi/3))=9\pi$.
+47. $4\pi^2(2)(5)=40\pi^2$.
+48. Densitas $\sqrt{1+4+1}=\sqrt6$, luas proyeksi empat, hasil $4\sqrt6$.
+49. $\frac\pi6(17^{3/2}-1)$ dari integral radial.
+50. Densitas $\sqrt5u$, luas $2\pi\sqrt5\int_0^3u\,du=9\pi\sqrt5$.
+51. Integral parameter $2\cdot6\pi=12\pi$. Luas geometris $2\cdot2\pi=4\pi$, karena tiga liputan atas bagian interior.
+52. Densitas $2+\cos\phi$, unsur luas $\sin\phi\,d\phi\,d\theta$. Integral $2\pi\int_0^\pi(2+\cos\phi)\sin\phi\,d\phi=8\pi$; kontribusi $\cos\phi$ nol karena simetri.
+53. Kolom Jacobian $(2,1)$ dan $(1,-2)$, Gram $5I$, determinant 25. Akar lima; luas parameter satu, hasil lima.
+54. Jika parameter lama $p=\psi(q)$, transformasi kongruensi memberi $\sqrt{\det\widetilde M(q)}=|\det D\psi(q)|\sqrt{\det M(\psi(q))}$. Integralkan dan gunakan perubahan variabel ganda; faktor absolut mengakomodasi orientasi terbalik. Injektivitas memastikan bagian sama dihitung sekali.
+55. Diferensiabilitas mengontrol aproksimasi linear lokal, tetapi jumlah luas segitiga dengan bentuk buruk dapat memperbesar kesalahan secara global. Fenomena lentera Schwarz adalah contoh bahwa diameter saja bukan syarat cukup. Definisi integral memakai densitas Gram yang kontinu, jumlah Riemannnya konvergen, dan invariant terhadap chart.
+
+#### Evaluasi mandiri
+
+1. Untuk $\sigma(u,v)=(u\cos v,u\sin v,u^2)$ dengan $u\gt 0$, identifikasi permukaan, hitung rank, normal unit naik, dan metrik.
+2. Untuk parameterisasi bola polar, buktikan rank di interior dan berikan chart alternatif di kutub. Jelaskan seam serta perlakuannya dalam integral luas.
+3. Pada grafik $z=x^2+xy$ di $(1,2)$, hitung normal naik, bidang singgung, $E,F,G$, dan sudut koordinat.
+4. Buktikan secara aljabar $M$ positif definit jika dan hanya jika turunan parameterisasi ber-rank dua.
+5. Jika $M=\begin{pmatrix}3&1\\1&2\end{pmatrix}$ dan perubahan koordinat $u=2s+t,v=t$, hitung $\widetilde M$ dan hubungan determinannya.
+6. Untuk helikoid $\sigma(u,v)=(u\cos v,u\sin v,v)$, tentukan panjang kurva $u=2,v=3t$ pada $0\leq t\leq\pi$ dan sudut singgung antara arah positif koordinat.
+7. Buktikan bahwa Mercator invers bola berjari-jari dua konformal; hitung luas pita dengan $-\log2\leq u\leq\log2$, $0\leq v\leq2\pi$.
+8. Hitung luas permukaan grafik $z=x-y$ di atas disk radius tiga, lalu massa jika densitas $1+z^2$.
+9. Turunkan rumus luas torus $4\pi^2ab$ dari metrik dan jelaskan mengapa $b\gt a\gt 0$ penting.
+10. Buktikan invariansi integral luas terhadap perubahan chart reguler satu-ke-satu, dan beri contoh eksplisit parameterisasi yang memberikan dua kali luas karena tidak injektif.
+
+#### Penyelesaian evaluasi
+
+1. $z=x^2+y^2$, bagian paraboloid tanpa titik puncak. Turunan $(\cos v,\sin v,2u)$ dan $(-u\sin v,u\cos v,0)$ bebas untuk $u\gt 0$, dengan hasil silang $(-2u^2\cos v,-2u^2\sin v,u)$. Normal unit naik $(-2u\cos v,-2u\sin v,1)/\sqrt{1+4u^2}$. Metrik $E=1+4u^2,F=0,G=u^2$.
+2. Turunan $\sigma_\theta,\sigma_\phi$ ortogonal dengan norma $a\sin\phi$ dan $a$, sehingga rank dua untuk $0\lt \phi\lt \pi$. Di kutub gunakan grafik $z=\pm\sqrt{a^2-x^2-y^2}$ sekitar pusat proyeksi. Seam azimut nol dan $2\pi$ menunjukkan garis meridian sama. Memakai satu putaran parameter menghitung setiap titik interior nonseam sekali, sedangkan seam dan kedua kutub memiliki luas nol. Dapat pula mengintegralkan region dalam chart reguler yang mengecualikan batas, lalu mengambil limit.
+3. $f(1,2)=3$, $f_x=2x+y=4$, $f_y=x=1$. Normal naik $(-4,-1,1)/\sqrt{18}$. Bidang $z-3=4(x-1)+(y-2)$. Metrik $E=17,F=4,G=2$; kosinus sudut koordinat $4/\sqrt{34}$.
+4. Untuk $w\ne0$, $w^TMw=w^T(D\sigma)^T(D\sigma)w=\|D\sigma w\|^2$. Nilai ini positif tepat bila kernel $D\sigma$ trivial; dengan dua kolom, itu setara rank dua. Jika rank kurang, terdapat $w\ne0$ dalam kernel, maka metrik tidak SPD.
+5. $J=\begin{pmatrix}2&1\\0&1\end{pmatrix}$. Hitung $MJ=\begin{pmatrix}6&4\\2&3\end{pmatrix}$, lalu $\widetilde M=J^TMJ=\begin{pmatrix}12&8\\8&7\end{pmatrix}$. Determinan semula lima, baru $84-64=20=2^2\cdot5$.
+6. $E=1,F=0,G=5$ sepanjang $u=2$. Kecepatan $3\sqrt5$, panjang $3\pi\sqrt5$. Sudut antara arah positif koordinat $\pi/2$ karena $F=0$.
+7. Metrik $4\operatorname{sech}^2u\,I$ proporsional terhadap metrik datar dengan faktor positif, sehingga sudut dipertahankan. Akar determinan metrik $4\operatorname{sech}^2u$. Luas $8\pi[\tanh u]_{-\log2}^{\log2}=8\pi(6/5)=48\pi/5$, karena $\tanh(\log2)=(2-1/2)/(2+1/2)=3/5$.
+8. $f_x=1,f_y=-1$, densitas luas $\sqrt3$, sehingga area $9\pi\sqrt3$. Massa $\sqrt3\iint_{r\leq3}(1+(x-y)^2)\,dx\,dy$. Simetri memberi integral $xy$ nol. Dengan polar, $\iint (x^2+y^2)\,dx\,dy=2\pi\int_0^3r^3dr=81\pi/2$. Massa $\sqrt3(9\pi+81\pi/2)=99\pi\sqrt3/2$.
+9. Torus $\sigma=((b+a\cos u)\cos v,(b+a\cos u)\sin v,a\sin u)$. Karena $E=a^2,F=0,G=(b+a\cos u)^2$, densitas $a(b+a\cos u)$ positif untuk $b\gt a$. Integral dua sudut dari nol sampai $2\pi$ memberi $a(2\pi)(2\pi b)=4\pi^2ab$. Bila $b=a$, profil menyentuh sumbu sehingga determinant metrik nol di titik tertentu; bila $b\lt a$, profil melintasi sumbu dan citra dapat berlipat/bersinggungan. Formula tanpa absolut dan asumsi cover satu kali tidak boleh diterapkan otomatis.
+10. Untuk difeomorfisme $\psi$ yang menghubungkan parameter, $D(\sigma\circ\psi)=D\sigma D\psi$. Maka metrik baru transformasi kongruensi dan densitas baru sama dengan densitas lama komposisi dikali $|\det D\psi|$. Integral perubahan variabel ganda membuktikan invariant. Contoh silinder radius satu tinggi satu dengan $0\leq u\leq1,0\leq v\leq4\pi$ memiliki densitas satu, integral $4\pi$; luas unik $2\pi$ karena permukaan ditutupi dua kali. Ini bukan perubahan chart bijektif.
+
+#### Referensi dan batas pembahasan
+
+- [R5b] Philip Korman, *Lectures on Linear Algebra and its Applications*, naskah revisi 20 Agustus 2023, §7.3 hlm. 268–276, §7.4 hlm. 276–283. Hlm. 272–276: parameterisasi grafik, bola, Mercator, permukaan rotasi, torus, kurva koordinat, bidang singgung dan identitas hiperbolik. Bagian kelengkungan kurva pada hlm. 268–272 telah dipelajari di bab panjang busur dan kelengkungan, bukan diulang sebagai unit baru.
+- Hlm. 276–283: bentuk fundamental pertama, Gram dan panjang, sudut, konformitas, Mercator, latihan contoh grafik/kerucut, produk silang dan luas, serta hubungan Jacobian pengubahan koordinat. Kesalahan ketik diperbaiki secara eksplisit: suku $\sin^2\theta$ yang muncul dua kali pada hlm. 277 mestinya $\sin^2\theta+\cos^2\theta$; suku silang $4uv\,du\,dv$ pada dua contoh paraboloid hlm. 282 mestinya $8uv\,du\,dv$; suku silang bentuk grafik umum mestinya $2f_xf_y\,dx\,dy$. Parameterisasi kerucut hiperbolik hlm. 282 memang menghasilkan bagian kerucut, tidak otomatis seluruh kerucut ganda.
+- §7.5 hlm. 284–288 menghubungkan metrik SPD dengan pembengkokan permukaan dan generalized eigenproblem. Unit ini hanya mengambil fakta metrik SPD dan ruang singgung yang menjadi prasyarat; bentuk fundamental kedua, kelengkungan normal, utama, Gaussian dan rata-rata tidak diklaim selesai di sini.
+- Pembuktian perubahan chart dengan teorema invers lokal, arah sebaliknya dari kriteria konformal, regularitas versus multiplikitas, serta batas interpretasi triangulasi dikembangkan untuk ketepatan rigor. Contoh dan latihan disusun secara mandiri.
+
+### Kelengkungan normal dan kelengkungan utama permukaan
+
+Permukaan dapat memiliki panjang, luas, dan sudut yang sama secara lokal pada arah tertentu, tetapi membengkok berbeda di dalam ruang tiga dimensi.
+
+Bentuk fundamental pertama mengukur geometri tangen. Bentuk fundamental kedua mengukur bagaimana permukaan menyimpang dari bidang singgung. Kita akan menghubungkan kedua bentuk ini dengan kelengkungan utama serta kelengkungan Gaussian.
+
+#### 6. Bentuk fundamental kedua
+
+##### Definisi dan orientasi
+
+Misalkan $\sigma:U\subseteq\mathbb R^2\to\mathbb R^3$ merupakan parameterisasi $C^2$ pada lingkungan terbuka, dengan $\sigma_u,\sigma_v$ bebas linear pada titik yang dibahas.
+
+Ini disebut parameterisasi reguler. Kedua vektor membentang bidang tangen. Pilih normal satuan
+
+```math
+\mathbf n=\frac{\sigma_u\times\sigma_v}
+{\|\sigma_u\times\sigma_v\|}.
+```
+
+Orientasi sebaliknya, $-\mathbf n$, juga sah. Pilihan ini harus digunakan secara konsisten.
+
+Matriks bentuk fundamental pertama adalah
+
+```math
+B=\begin{pmatrix}E&F\\F&G\end{pmatrix},
+\quad
+E=\sigma_u\cdot\sigma_u,\quad
+F=\sigma_u\cdot\sigma_v,\quad
+G=\sigma_v\cdot\sigma_v.
+```
+
+Matriks $B$ definit positif karena untuk $\mathbf w=(\xi,\eta)^T\ne0$,
+
+```math
+\mathbf w^T B\mathbf w=
+\|\xi\sigma_u+\eta\sigma_v\|^2\gt 0.
+```
+
+Bentuk fundamental kedua memiliki koefisien
+
+```math
+L=\sigma_{uu}\cdot\mathbf n,\qquad
+M=\sigma_{uv}\cdot\mathbf n,\qquad
+N=\sigma_{vv}\cdot\mathbf n.
+```
+
+Matriksnya $A=\begin{pmatrix}L&M\\M&N\end{pmatrix}$. Ia simetris karena turunan campuran sama untuk parameterisasi $C^2$.
+
+Bentuk kuadratiknya ialah
+
+```math
+\operatorname{II}(\mathbf w,\mathbf w)=L\xi^2+2M\xi\eta+N\eta^2
+=\mathbf w^TA\mathbf w.
+```
+
+Notasi $N$ huruf besar adalah koefisien bentuk kedua, berbeda dari vektor normal satuan $\mathbf n$.
+
+##### Mengapa bentuk kedua mengukur pembengkokan?
+
+Pada parameter $\mathbf p=(u_0,v_0)$, ambil perpindahan kecil $\mathbf h=(h_1,h_2)$.
+
+Ekspansi Taylor dua variabel memberi
+
+```math
+\sigma(\mathbf p+\mathbf h)-\sigma(\mathbf p)
+=D\sigma(\mathbf p)\mathbf h
++\frac12D^2\sigma(\mathbf p)[\mathbf h,\mathbf h]
++o(\|\mathbf h\|^2).
+```
+
+Semua vektor pada suku linear berada dalam bidang tangen, sehingga hasil kali titik dengan $\mathbf n$ nol.
+
+Proyeksi normal perpindahan menjadi
+
+```math
+\mathbf n\cdot(\sigma(\mathbf p+\mathbf h)-\sigma(\mathbf p))
+=\frac12 \mathbf h^TA\mathbf h+o(\|\mathbf h\|^2).
+```
+
+Dengan kata lain, bentuk kedua menentukan bagian penyimpangan normal sampai orde dua, melalui faktor $1/2$. Kita belum mengatakan seluruh permukaan sama dengan polinomial kuadrat.
+
+Jika normal dibalik, semua koefisien $L,M,N$ berubah tanda. Bentuk fundamental pertama tidak berubah karena ia tidak memakai normal.
+
+##### Contoh bidang datar
+
+Ambil $\sigma(u,v)=\mathbf p+u\mathbf a+v\mathbf b$ dengan $\mathbf a,\mathbf b$ bebas linear. Semua turunan kedua nol. Maka $A=0$ dan bentuk fundamental kedua identik nol.
+
+Ini sesuai intuisi: permukaan bidang tidak menyimpang dari bidang singgungnya.
+
+##### Contoh grafik fungsi dua variabel
+
+Ambil $\sigma(u,v)=(u,v,f(u,v))$. Pilih normal ke atas,
+
+```math
+\mathbf n=\frac{(-f_u,-f_v,1)}{\sqrt{1+f_u^2+f_v^2}}.
+```
+
+Tuliskan $W=\sqrt{1+f_u^2+f_v^2}$. Karena turunan kedua hanya mempunyai komponen vertikal,
+
+```math
+A=\frac1W\begin{pmatrix}f_{uu}&f_{uv}\\f_{uv}&f_{vv}\end{pmatrix},\qquad
+B=\begin{pmatrix}1+f_u^2&f_uf_v\\f_uf_v&1+f_v^2\end{pmatrix}.
+```
+
+Pada titik dengan gradien $f$ nol, $W=1$ dan $B=I$. Jadi bentuk kedua sama dengan matriks Hessian fungsi grafik pada titik tersebut.
+
+Untuk grafik $z=2u^2+3v^2$ di asal, $A=\operatorname{diag}(4,6)$ dan $B=I$. Di titik lain, kita harus tetap memakai faktor $W$ dan matriks metrik $B$; Hessian saja belum menentukan kelengkungan utama.
+
+#### 7. Kelengkungan normal dan independensi dari pilihan kurva
+
+##### Kurva pada permukaan
+
+Ambil kurva reguler $C^2$ pada permukaan,
+
+```math
+\gamma(t)=\sigma(u(t),v(t)).
+```
+
+Misalkan pada titik yang dikaji kecepatan $\gamma'(t)\ne0$. Tuliskan koordinat tangen parameternya sebagai $\mathbf w=(u',v')^T$.
+
+Dari aturan rantai,
+
+```math
+\gamma'=\sigma_u u'+\sigma_v v'.
+```
+
+Kuadrat kecepatan adalah $\|\gamma'\|^2=\mathbf w^T B\mathbf w$.
+
+Diferensiasi lagi:
+
+```math
+\gamma''=
+\sigma_{uu}(u')^2+2\sigma_{uv}u'v'
++\sigma_{vv}(v')^2+
+\sigma_u u''+\sigma_v v''.
+```
+
+Dua suku terakhir tangen ke permukaan. Ketika diproyeksikan pada $\mathbf n$, keduanya hilang.
+
+Maka
+
+```math
+\mathbf n\cdot\gamma''=\mathbf w^T A\mathbf w.
+```
+
+##### Per satuan panjang busur
+
+Kelengkungan normal didefinisikan sebagai komponen normal dari vektor kelengkungan kurva yang dinormalisasi dengan panjang busur $s$:
+
+```math
+\kappa_n=\mathbf n\cdot\frac{d^2\gamma}{ds^2}.
+```
+
+Jika kecepatan skalar $v_s=ds/dt\gt 0$, dari aturan rantai
+
+```math
+\gamma''(t)=
+v_s^2\frac{d^2\gamma}{ds^2}
++\frac{dv_s}{dt}\frac{d\gamma}{ds}.
+```
+
+Suku kedua adalah tangen, sehingga proyeksi normalnya nol. Gabungkan dengan identitas percepatan sebelumnya:
+
+```math
+\boxed{
+\kappa_n=\frac{\mathbf w^T A\mathbf w}{\mathbf w^T B\mathbf w}
+=\frac{L(u')^2+2Mu'v'+N(v')^2}{E(u')^2+2Fu'v'+G(v')^2}.
+}
+```
+
+Penyebut positif karena kurva reguler.
+
+Kelengkungan normal bergantung pada titik, orientasi normal dan arah tangen, bukan pada turunan kedua parameter atau bentuk global kurva yang kita pilih. Jika $\mathbf w$ diganti kelipatannya $c\mathbf w$ dengan $c\ne0$, pembilang dan penyebut sama-sama dikali $c^2$; nilai tetap.
+
+Karena setiap arah parameter $\mathbf w\ne0$ dapat diwujudkan oleh kurva garis kecil $\mathbf p+t\mathbf w$ dalam domain terbuka, semua arah tangen bukan nol dapat diuji.
+
+##### Kelengkungan normal bukan seluruh kelengkungan kurva
+
+Vektor $\gamma_{ss}$ tegak lurus arah gerak kurva, tetapi tidak selalu sejajar normal permukaan. Ia dapat memiliki bagian di dalam bidang tangen yang juga tegak lurus arah gerak.
+
+Sebagai contoh, sebuah lingkaran radius 2 yang terletak pada bidang datar mempunyai kelengkungan kurva sebesar $1/2$, tetapi kelengkungan normal terhadap bidang tersebut nol. Seluruh pembelokan kurva berada dalam bidang datar, bukan keluar dari bidang.
+
+Jika kurva tidak reguler pada suatu titik, kecepatan mungkin nol dan rumus di atas tidak dapat dipakai langsung.
+
+##### Contoh permukaan putar umum
+
+Misalkan
+
+```math
+\sigma(u,v)=(f(u)\cos v,f(u)\sin v,g(u)),\qquad
+f\gt 0,\quad (f')^2+(g')^2=1.
+```
+
+Kurva pembangkit $(f(u),g(u))$ berparameter panjang busur. Bentuk pertama memiliki $E=1$, $F=0$, $G=f^2$.
+
+Normal yang diperoleh dari $\sigma_u\times\sigma_v$ adalah
+
+```math
+\mathbf n=(-g'\cos v,-g'\sin v,f').
+```
+
+Dari turunan kedua,
+
+```math
+L=f'g''-f''g',\qquad M=0,\qquad N=fg'.
+```
+
+Karena $B$ dan $A$ diagonal pada koordinat ini, kelengkungan normal arah meridian $L$, sedangkan kelengkungan normal arah lingkaran lintang $N/G=g'/f$.
+
+Jika kita membalik normal, kedua tanda berubah. Jika parameter pembangkit tidak berkecepatan satu, faktor panjang pada $B$ dan normal harus dihitung ulang.
+
+#### 8. Kelengkungan utama melalui masalah eigen umum
+
+##### Dari hasil bagi Rayleigh ke masalah eigen
+
+Rumus kelengkungan normal merupakan hasil bagi dua bentuk kuadratik,
+
+```math
+\mathcal R(\mathbf w)=\frac{\mathbf w^TA\mathbf w}{\mathbf w^TB\mathbf w},\qquad \mathbf w\ne0.
+```
+
+Karena $B$ definit positif, kita dapat menormalkan $\mathbf w$ sehingga $\mathbf w^TB\mathbf w=1$. Himpunan arah ternormalisasi ini adalah elips kompak, dan fungsi kuadratik kontinu di atasnya. Maka minimum dan maksimum ada.
+
+Nilai minimum dan maksimum disebut kelengkungan utama (*principal curvatures*), dengan urutan $k_1\le k_2$.
+
+Kita akan membuktikan bahwa keduanya adalah nilai eigen umum dari pasangan matriks $(A,B)$:
+
+```math
+A\mathbf w=kB\mathbf w.
+```
+
+##### Mengapa masalah eigen umum memiliki solusi real?
+
+Matriks $A$ simetris dan $B$ simetris definit positif. Dari aljabar linear, ada akar kuadrat simetris definit positif $B^{1/2}$ beserta invers $B^{-1/2}$.
+
+Definisikan
+
+```math
+C=B^{-1/2}AB^{-1/2}.
+```
+
+Matriks ini simetris: transposenya sama karena $A$ dan $B^{-1/2}$ simetris.
+
+Teorema spektral memberi basis ortonormal $\mathbf y_1,\mathbf y_2$ dengan $C\mathbf y_i=k_i\mathbf y_i$, dan $k_i$ real. Letakkan $\mathbf w_i=B^{-1/2}\mathbf y_i$. Maka
+
+```math
+A\mathbf w_i=k_iB\mathbf w_i,\qquad
+\mathbf w_i^TB\mathbf w_j=\delta_{ij}.
+```
+
+Jadi arah parameter eigen umum dapat dipilih ortonormal terhadap hasil kali dalam yang ditentukan oleh $B$.
+
+Meskipun masalah eigen umum juga dapat ditulis $B^{-1}A\mathbf w=k\mathbf w$, matriks $B^{-1}A$ umumnya **bukan** matriks simetris Euclidean. Yang benar, ia self-adjoint terhadap hasil kali dalam $\langle x,y\rangle_B=x^TBy$.
+
+Periksa:
+
+```math
+\langle B^{-1}Ax,y\rangle_B=x^TAy
+=\langle x,B^{-1}Ay\rangle_B.
+```
+
+Contoh:
+
+```math
+A=\begin{pmatrix}2&1\\1&0\end{pmatrix},\quad
+B=\begin{pmatrix}2&0\\0&1\end{pmatrix}
+\quad\Longrightarrow\quad
+B^{-1}A=\begin{pmatrix}1&1/2\\1&0\end{pmatrix}.
+```
+
+Matriks terakhir tidak simetris, tetapi tetap memiliki basis eigen $B$-ortonormal melalui konstruksi tadi. Determinan $A-kB$ adalah $2k^2-2k-1$, sehingga nilai eigennya $(1\pm\sqrt3)/2$.
+
+##### Operator bentuk dan turunan normal
+
+Karena $\mathbf n\cdot\mathbf n=1$, turunan normal pada arah parameter $\mathbf w$ selalu tegak lurus $\mathbf n$, sehingga terletak di bidang tangen. Definisikan operator bentuk $S=-d\mathbf n$ pada ruang tangen.
+
+Dari identitas $\mathbf n\cdot\sigma_u=0$ dan $\mathbf n\cdot\sigma_v=0$, diferensiasi memberi
+
+```math
+-\mathbf n_u\cdot\sigma_u=L,\quad
+-\mathbf n_u\cdot\sigma_v=M,\quad
+-\mathbf n_v\cdot\sigma_u=M,\quad
+-\mathbf n_v\cdot\sigma_v=N.
+```
+
+Dengan demikian, jika matriks $S$ dalam basis parameter tangen adalah $S_{\rm par}$, identitas hasil kali dalam memberi $BS_{\rm par}=A$. Jadi $S_{\rm par}=B^{-1}A$. Ini menjelaskan secara geometris mengapa operator tersebut self-adjoint terhadap metrik $B$ dan mengapa nilai eigennya adalah kelengkungan utama. Konvensi tanda minus cocok dengan definisi bentuk kedua yang kita gunakan.
+
+##### Pembuktian ortogonalitas langsung
+
+Jika $A\mathbf w_1=k_1B\mathbf w_1$ dan $A\mathbf w_2=k_2B\mathbf w_2$, simetri $A$ memberi
+
+```math
+k_1\mathbf w_2^TB\mathbf w_1
+=\mathbf w_2^TA\mathbf w_1
+=\mathbf w_1^TA\mathbf w_2
+=k_2\mathbf w_1^TB\mathbf w_2.
+```
+
+Karena $B$ simetris, jika $k_1\ne k_2$, diperoleh $\mathbf w_1^TB\mathbf w_2=0$.
+
+Untuk normalisasi, bagi vektor bukan nol $\mathbf w$ dengan $\sqrt{\mathbf w^TB\mathbf w}$. Setiap kumpulan vektor bukan nol yang saling $B$-ortogonal bebas linear: jika kombinasi linearnya nol, ambil hasil kali dalam terhadap setiap vektor untuk memaksa koefisiennya nol.
+
+Jika kedua nilai eigen sama, $C=kI$ dan $A=kB$. Setiap arah tangen mempunyai kelengkungan normal sama. Kita dapat memilih sembarang basis $B$-ortonormal.
+
+##### Ekstrem hasil bagi
+
+Tulis vektor parameter $\mathbf w=c_1\mathbf w_1+c_2\mathbf w_2$, dengan basis $B$-ortonormal.
+
+```math
+\mathbf w^TB\mathbf w=c_1^2+c_2^2,\qquad
+\mathbf w^TA\mathbf w=k_1c_1^2+k_2c_2^2.
+```
+
+Maka
+
+```math
+k_1\le\frac{k_1c_1^2+k_2c_2^2}{c_1^2+c_2^2}\le k_2.
+```
+
+Batas kiri dicapai pada arah $\mathbf w_1$, batas kanan pada arah $\mathbf w_2$. Ini membuktikan hubungan dengan kelengkungan minimum dan maksimum.
+
+Argumen transformasi simetris berlaku dalam dimensi lebih tinggi untuk sepasang matriks simetris dan definit positif. Dalam geometri permukaan dua dimensi, kita memerlukan dua nilai eigen.
+
+#### 9. Arah utama dan rumus Euler
+
+##### Dari koordinat parameter ke arah fisik
+
+Jika $\mathbf w_i=(\xi_i,\eta_i)^T$ eigen umum ternormalisasi, vektor fisik di bidang tangen ialah
+
+```math
+\mathbf t_i=\xi_i\sigma_u+\eta_i\sigma_v.
+```
+
+Karena
+
+```math
+\mathbf t_i\cdot\mathbf t_j=\mathbf w_i^TB\mathbf w_j=\delta_{ij},
+```
+
+kedua arah utama merupakan vektor satuan yang tegak lurus dalam ruang fisik.
+
+Koordinat vektor eigen itu sendiri tidak selalu tegak lurus dengan hasil kali titik biasa pada $\mathbb R^2$; ortogonalitas yang benar menggunakan $B$.
+
+##### Rumus Euler
+
+Ambil sembarang arah tangen satuan $\mathbf t$. Terhadap basis ortonormal fisik $\mathbf t_1,\mathbf t_2$, ada sudut $\theta$ sehingga
+
+```math
+\mathbf t=\cos\theta\,\mathbf t_1+\sin\theta\,\mathbf t_2.
+```
+
+Koordinat parameternya $\mathbf w=\cos\theta\,\mathbf w_1+\sin\theta\,\mathbf w_2$. Karena $\mathbf w^TB\mathbf w=1$, rumus hasil bagi memberi
+
+```math
+\boxed{\kappa_n(\theta)=k_1\cos^2\theta+k_2\sin^2\theta.}
+```
+
+Ini rumus Euler untuk kelengkungan normal, merujuk pada Leonhard Euler.
+
+Jika $k_1=-2$ dan $k_2=6$, maka pada sudut $\pi/4$ terhadap arah utama pertama, kelengkungan normal adalah $-1+3=2$.
+
+Jika kedua kelengkungan bertanda berbeda, ada arah kelengkungan normal nol. Sebagai contoh, untuk $k_1=-2$, $k_2=6$, syarat $-2\cos^2\theta+6\sin^2\theta=0$ memberi $\tan^2\theta=1/3$. Arah tersebut disebut arah asimtotik.
+
+Arah asimtotik bukan bukti bahwa kurva di sepanjang arah itu adalah garis lurus pada seluruh permukaan; hanya kelengkungan normal pada titik tersebut nol.
+
+Jika $k_1=k_2$, rumus Euler konstan pada semua sudut. Titik tersebut disebut umbilic, dari Latin *umbilicus*, pusar. Umbilic tetap dapat memiliki kelengkungan bukan nol, seperti pada bola.
+
+#### 10. Kelengkungan Gaussian dan perubahan koordinat
+
+##### Definisi dan rumus determinan
+
+Kelengkungan Gaussian $K$ didefinisikan sebagai produk kedua kelengkungan utama:
+
+```math
+K=k_1k_2.
+```
+
+Karena $k_1,k_2$ merupakan nilai eigen dari $B^{-1}A$, hasil kali keduanya adalah determinan matriks tersebut.
+
+```math
+\boxed{K=\frac{\det A}{\det B}
+=\frac{LN-M^2}{EG-F^2}.}
+```
+
+Penyebut positif pada setiap titik reguler.
+
+Kelengkungan rata-rata, yang juga sering berguna, didefinisikan sebagai $H=(k_1+k_2)/2$. Dengan jejak matriks,
+
+```math
+H=\frac{LG-2MF+NE}{2(EG-F^2)}.
+```
+
+Kelengkungan Gaussian memiliki satuan panjang pangkat negatif dua, sedangkan kelengkungan utama dan rata-rata memiliki satuan panjang pangkat negatif satu.
+
+Jika normal dibalik, setiap kelengkungan bertanda berubah tanda. Produk $K$ tidak berubah, tetapi $H$ berubah tanda.
+
+Nama Gaussian merujuk pada Carl Friedrich Gauss. Kita membuktikan bahwa rumusnya tidak bergantung pada pilihan koordinat reguler maupun orientasi normal. Teorema Gauss yang lebih dalam mengenai keterkaitan $K$ dengan metrik intrinsik tidak dibuktikan secara penuh di sini.
+
+##### Invariansi terhadap reparameterisasi
+
+Misalkan $\sigma$ ditulis ulang dengan parameter baru $\mathbf q$ melalui perubahan koordinat reguler $\mathbf p=\mathbf p(\mathbf q)$. Misalkan $J=D_{\mathbf q}\mathbf p$ invertibel.
+
+Aturan rantai memberi Jacobian permukaan baru $D\sigma\,J$. Karena itu matriks bentuk pertama berubah menjadi $\widetilde B=J^TBJ$.
+
+Dalam turunan kedua, ada dua jenis suku: turunan kedua permukaan lama dikombinasikan dengan turunan pertama perubahan parameter, serta turunan pertama permukaan lama dikombinasikan dengan turunan kedua perubahan parameter. Jenis kedua seluruhnya berada dalam bidang tangen, sehingga hilang ketika diproyeksikan pada normal yang sama.
+
+Maka
+
+```math
+\widetilde A=J^TAJ.
+```
+
+Jika perubahan parameter membalik orientasi, kita perlu mempertahankan normal yang dipilih secara eksplisit, atau jika normal diubah, tambahkan tanda minus pada $\widetilde A$.
+
+Untuk normal tetap,
+
+```math
+\frac{\det\widetilde A}{\det\widetilde B}
+=\frac{(\det J)^2\det A}{(\det J)^2\det B}=K.
+```
+
+Masalah eigen umum juga mempertahankan nilai: $\widetilde A\widetilde{\mathbf w}=k\widetilde B\widetilde{\mathbf w}$ ekuivalen dengan $A(J\widetilde{\mathbf w})=kB(J\widetilde{\mathbf w})$.
+
+Jadi kelengkungan utama bukan artefak dari skala atau kemiringan koordinat parameter.
+
+##### Rumus untuk grafik
+
+Pada permukaan grafik $z=f(x,y)$ dengan normal ke atas, gunakan $A$ dan $B$ dari bagian 6. Kita mempunyai
+
+```math
+\det B=1+f_x^2+f_y^2=W^2,\qquad
+\det A=\frac{f_{xx}f_{yy}-f_{xy}^2}{W^2}.
+```
+
+Maka
+
+```math
+\boxed{
+K=\frac{f_{xx}f_{yy}-f_{xy}^2}{(1+f_x^2+f_y^2)^2}.
+}
+```
+
+Jika $f(x,y)=xy$, pembilang $-1$ dan penyebut positif. Jadi $K$ negatif di setiap titik grafik, bukan hanya di asal.
+
+Untuk $f(x,y)=x^2+y^2$, $K=4/(1+4x^2+4y^2)^2\gt 0$.
+
+#### 11. Contoh permukaan dan klasifikasi lokal
+
+##### Bola dan silinder
+
+Pada bola radius $R\gt 0$, normal keluar adalah $\mathbf n=\sigma/R$. Diferensiasi identitas $\sigma\cdot\sigma=R^2$ memberi $\sigma_u\cdot\sigma=0$. Turunkan terhadap $u$ sekali lagi:
+
+```math
+\sigma_{uu}\cdot\sigma
+=-\sigma_u\cdot\sigma_u=-E.
+```
+
+Dengan cara sama, $\sigma_{uv}\cdot\sigma=-F$ dan $\sigma_{vv}\cdot\sigma=-G$. Maka $A=-B/R$.
+
+Semua arah memiliki kelengkungan normal $-1/R$ untuk normal keluar. Dengan normal masuk, tanda berbalik. Gaussian tetap $1/R^2$ pada setiap titik bola.
+
+Untuk silinder radius $R$ dengan parameter $\sigma(u,v)=(R\cos v,R\sin v,u)$, pilih normal keluar $\mathbf n=(\cos v,\sin v,0)$. Maka
+
+```math
+B=\begin{pmatrix}1&0\\0&R^2\end{pmatrix},\qquad
+A=\begin{pmatrix}0&0\\0&-R\end{pmatrix}.
+```
+
+Kelengkungan utama $0$ dan $-1/R$. Arah aksial mempunyai kelengkungan nol; arah lingkaran membengkok ke dalam. Produk Gaussian nol walaupun silinder bukan bidang datar secara bentuk ruang.
+
+##### Sadel
+
+Ambil $z=2x^2-y^2$. Pada asal, gradien fungsi nol dan Hessian $\operatorname{diag}(4,-2)$. Dengan normal ke atas, $B=I$, $A=\operatorname{diag}(4,-2)$. Kelengkungan utama $-2,4$ dan $K=-8$.
+
+Pada arah sumbu $x$, permukaan berada di atas bidang singgung dekat asal. Pada arah sumbu $y$, berada di bawah. Ini merupakan bentuk sadel atau pelana.
+
+##### Torus
+
+Parameterisasikan torus dengan radius mayor $R\gt r\gt 0$ dan radius minor $r$:
+
+```math
+\sigma(\theta,\varphi)
+=((R+r\cos\theta)\cos\varphi,
+(R+r\cos\theta)\sin\varphi,r\sin\theta).
+```
+
+Tuliskan $d=R+r\cos\theta\gt 0$. Dari turunan parsial, didapat
+
+```math
+E=r^2,\quad F=0,\quad G=d^2.
+```
+
+Untuk normal keluar $\mathbf n=(\cos\theta\cos\varphi,\cos\theta\sin\varphi,\sin\theta)$, turunan kedua memberikan
+
+```math
+L=-r,\qquad M=0,\qquad N=-d\cos\theta.
+```
+
+Normal yang berasal dari urutan $\sigma_\theta\times\sigma_\varphi$ justru mengarah masuk; kita sengaja memilih normal keluar. Kedua konvensi sah jika semua tanda konsisten.
+
+Arah parameter meridian dan azimut sudah merupakan arah utama karena matriks $A,B$ diagonal. Dua kelengkungan utama tanpa pengurutan ialah
+
+```math
+k_{\rm meridian}=-\frac1r,\qquad
+k_{\rm azimut}=-\frac{\cos\theta}{R+r\cos\theta}.
+```
+
+Kelengkungan Gaussian
+
+```math
+K(\theta,\varphi)=\frac{\cos\theta}{r(R+r\cos\theta)}.
+```
+
+Penyebut positif, sehingga tanda $K$ ditentukan oleh $\cos\theta$.
+
+Pada luar torus ($\cos\theta\gt 0$), $K\gt 0$. Pada sisi dalam ($\cos\theta\lt 0$), $K\lt 0$. Pada lingkaran atas dan bawah ($\cos\theta=0$), $K=0$ tetapi kelengkungan meridian masih bukan nol.
+
+##### Mengapa bentuk lokal dapat ditulis sebagai grafik?
+
+Tetapkan titik reguler $P=\sigma(\mathbf p)$. Pilih basis ortonormal fisik tiga dimensi $(\mathbf t_1,\mathbf t_2,\mathbf n)$ dengan $\mathbf t_i$ arah utama.
+
+Definisikan koordinat proyeksi ke bidang singgung
+
+```math
+X(u,v)=(\sigma(u,v)-P)\cdot\mathbf t_1,\qquad
+Y(u,v)=(\sigma(u,v)-P)\cdot\mathbf t_2.
+```
+
+Turunan pemetaan $(u,v)\mapsto(X,Y)$ pada $\mathbf p$ invertibel, sebab $\sigma_u,\sigma_v$ adalah basis bidang singgung dan proyeksi terhadap basis ortonormal tidak merusak kebebasan linear.
+
+Teorema fungsi invers menjamin bahwa dekat $\mathbf p$, $(X,Y)$ dapat dijadikan koordinat lokal yang benar-benar membalik parameter.
+
+Maka permukaan lokal dapat ditulis sebagai grafik $Z=g(X,Y)$ atas bidang singgung, dengan $g(0,0)=0$ dan gradien nol di asal, sebab bidang singgung mendatar dalam koordinat yang baru.
+
+Pada asal, bentuk pertama adalah identitas. Karena arah koordinat $X,Y$ dipilih sebagai arah utama, Hessian grafik adalah $\operatorname{diag}(k_1,k_2)$. Taylor memberi
+
+```math
+\boxed{g(X,Y)=\frac12(k_1X^2+k_2Y^2)+o(X^2+Y^2).}
+```
+
+Ini pernyataan pendekatan lokal hingga orde dua, bukan kesamaan eksak permukaan dengan kuadrik.
+
+Jangan mengasumsikan koordinat proyeksi asli sama persis dengan kombinasi linear dari parameter $u,v$ pada seluruh lingkungan. Kesamaannya hanya hingga orde pertama pada titik. Peta invers lokal di atas menyelesaikan persoalan itu secara benar.
+
+##### Klasifikasi titik
+
+- **Eliptik:** $K\gt 0$. Kedua kelengkungan utama bukan nol dan bertanda sama. Bentuk kuadrat definit, sehingga permukaan dekat titik berada pada satu sisi bidang singgung, kecuali titik itu sendiri.
+- **Hiperbolik:** $K\lt 0$. Kelengkungan utama bertanda berlawanan. Terdapat perpindahan kecil pada kedua sisi bidang singgung; bentuk lokal pelana.
+- **Parabolik:** satu kelengkungan utama nol dan yang lain bukan nol. Bentuk kuadrat semidefinit dan tidak menentukan seluruh perilaku pada arah nol. Contoh titik atas/bawah torus.
+- **Datar pada titik:** kedua kelengkungan utama nol. Bentuk kedua nol di titik itu, tetapi permukaan dapat membengkok pada orde lebih tinggi.
+
+Contoh $g(X,Y)=X^4+Y^2$ dan $g(X,Y)=-X^4+Y^2$ memiliki Hessian sama pada asal: $\operatorname{diag}(0,2)$. Yang pertama berada di satu sisi bidang singgung, yang kedua memiliki titik pada kedua sisi. Jadi kelengkungan parabolik saja tidak cukup untuk menyimpulkan perilaku tanda seluruh lingkungan.
+
+Grafik $g(X,Y)=X^4+Y^4$ memiliki kedua kelengkungan utama nol di asal namun bukan bidang.
+
+Dari sudut epistemologi, yaitu kajian tentang dasar pengetahuan yang sah, geometri diferensial membedakan fakta koordinat, fakta arah fisik, dan pendekatan Taylor. Matriks representasi dapat berubah ketika koordinat diubah; kelengkungan yang diukur tetap, selama parameterisasi reguler dan orientasi normal dipertahankan. Klasifikasi lokal hanya boleh menggunakan informasi yang benar-benar dijamin oleh orde pendekatan.
+
+#### Latihan bertahap
+
+Nyatakan orientasi normal yang dipilih. Kelengkungan utama dapat berubah tanda bila normal dibalik, tetapi kelengkungan Gaussian tetap.
+
+
+1. Untuk bidang $\sigma(u,v)=(u,2v,u+v)$, hitung $E,F,G$ serta $L,M,N$.
+2. Jelaskan mengapa $EG-F^2\gt 0$ untuk parameterisasi reguler.
+3. Hitung normal ke atas grafik $z=x^2+2y^2$ di $(x,y)=(1,0)$.
+4. Hitung bentuk kedua grafik soal 3 pada titik tersebut.
+5. Hitung $A$ dan $B$ untuk grafik $z=x^2+2y^2$ di asal.
+6. Hitung $A$ dan $B$ untuk grafik $z=xy$ di asal.
+7. Untuk grafik $z=3x^2-2y^2$, tentukan komponen normal pendekatan orde dua di asal.
+8. Nyatakan perubahan koefisien bentuk pertama dan kedua bila normal dibalik.
+9. Bukti $\sigma_{uv}=\sigma_{vu}$ cukup bila koordinat permukaan $C^2$. Mengapa regularitas saja belum menjamin itu?
+10. Untuk permukaan $\sigma(u,v)=(u,v,u^2+v^2)$, hitung $A$ dan $B$ pada $(1,0)$ dengan normal ke atas.
+11. Hitung kelengkungan normal arah parameter $(1,0)$ pada soal 10.
+12. Hitung kelengkungan normal arah parameter $(0,1)$ pada soal 10.
+13. Hitung kelengkungan normal arah parameter $(1,1)$ pada soal 10.
+14. Buktikan kelengkungan normal tidak berubah jika arah parameter dikalikan konstanta bukan nol.
+15. Pada bidang datar, pilih lingkaran radius 3 yang seluruhnya terletak di bidang. Bandingkan kelengkungan kurva dan kelengkungan normal.
+16. Untuk permukaan putar dengan pembangkit $f(u)=R,\ g(u)=u$, hitung $L,M,N$ menurut normal dari hasil kali silang parameter.
+17. Untuk bola pembangkit $f(u)=R\cos(u/R)$, $g(u)=R\sin(u/R)$ pada $f\gt 0$, hitung $L,M,N$ menurut pilihan normal bagian 7.
+18. Jelaskan mengapa suku $\sigma_uu''$ dan $\sigma_vv''$ pada percepatan kurva tidak ikut dalam kelengkungan normal.
+19. Untuk $A=\operatorname{diag}(-3,8)$ dan $B=\operatorname{diag}(3,4)$, tentukan nilai eigen umum.
+20. Temukan basis eigen $B$-ortonormal pada soal 19.
+21. Untuk $A=\begin{pmatrix}4&1\\1&2\end{pmatrix}$ dan $B=\begin{pmatrix}2&0\\0&1\end{pmatrix}$, hitung $B^{-1}A$ dan periksa apakah simetris.
+22. Hitung nilai eigen umum untuk soal 21.
+23. Jika $A=3B$ dan $B$ definit positif, tentukan semua nilai hasil bagi Rayleigh umum.
+24. Untuk $B=\begin{pmatrix}2&1\\1&2\end{pmatrix}$, normalkan $\mathbf w=(1,1)^T$ terhadap $B$.
+25. Untuk matriks $B$ soal 24, periksa apakah $(1,1)^T$ dan $(1,-1)^T$ saling $B$-ortogonal.
+26. Buktikan kumpulan vektor bukan nol yang saling $B$-ortogonal dengan $B$ definit positif bebas linear.
+27. Untuk $A=\begin{pmatrix}3&2\\2&3\end{pmatrix}$ dan $B=\begin{pmatrix}2&1\\1&2\end{pmatrix}$, tentukan nilai eigen umum dan arah koordinatnya.
+28. Untuk $A=\operatorname{diag}(2,3,8)$ dan $B=\operatorname{diag}(2,1,4)$, tentukan tiga nilai eigen umum; tunjukkan rumus berlaku lebih dari dua dimensi.
+29. Jika $A,B$ invertibel, jelaskan mengapa nilai eigen umum dari $B^{-1}\mathbf w=\lambda A^{-1}\mathbf w$ adalah kebalikan nilai eigen matriks $BA^{-1}$.
+30. Buktikan hasil bagi Rayleigh umum berada di antara dua nilai eigen ekstrem.
+31. Jika $k_1=-4,k_2=2$, hitung $\kappa_n$ pada $\theta=\pi/4$.
+32. Jika $k_1=1,k_2=5$, hitung $\kappa_n$ pada $\theta=\pi/3$.
+33. Jika $k_1=-3,k_2=3$, tentukan sudut arah asimtotik modulo $\pi$.
+34. Jika $k_1=2,k_2=2$, berapa kelengkungan normal pada sembarang sudut? Jenis titik apa ini?
+35. Jika $k_1=-1,k_2=7$, dapatkah kelengkungan normal bernilai 9? Jelaskan.
+36. Untuk $L=2,M=1,N=3$ serta $E=2,F=0,G=1$, hitung $K$.
+37. Hitung $H$ pada soal 36.
+38. Jika kedua bentuk dipindahkan oleh perubahan parameter dengan determinan $-3$ dan normal tetap, berapa perubahan masing-masing determinannya? Apakah $K$ berubah?
+39. Hitung $K$ grafik $z=2xy$ di asal dan di $(1,0)$.
+40. Hitung $K$ grafik $z=x^2+3y^2$ di asal.
+41. Hitung kelengkungan utama dan Gaussian bola radius 5 dengan normal keluar.
+42. Hitung kelengkungan utama, $K$ dan $H$ silinder radius 4 dengan normal keluar.
+43. Hitung kelengkungan utama dan $K$ grafik $z=3x^2-4y^2$ di asal, normal ke atas.
+44. Untuk torus $R=5,r=2$, hitung kelengkungan meridian, azimut, dan Gaussian pada $\theta=0$ dengan normal keluar.
+45. Hitung besaran yang sama pada $\theta=\pi$ untuk soal 44.
+46. Hitung besaran yang sama pada $\theta=\pi/2$ untuk soal 44, dan klasifikasikan titik.
+47. Pada torus, jelaskan mengapa $K$ tidak bergantung pada sudut azimut $\varphi$.
+48. Berikan contoh permukaan bukan bidang yang memiliki kedua kelengkungan utama nol di satu titik.
+49. Berikan dua grafik yang memiliki Hessian sama di asal dengan kelengkungan parabolik, tetapi perilaku tanda berbeda relatif terhadap bidang singgung.
+50. Jelaskan bagaimana teorema fungsi invers memungkinkan pemakaian koordinat bidang singgung fisik $(X,Y)$ sebagai koordinat lokal.
+51. Jika $k_1\lt 0\lt k_2$, gunakan Taylor graf lokal untuk menunjukkan adanya titik dekat asal di kedua sisi bidang singgung.
+52. Jelaskan mengapa $g(X,Y)=\frac12(k_1X^2+k_2Y^2)+o(X^2+Y^2)$ tidak berarti permukaan adalah kuadrik eksak.
+53. Hitung $\kappa_n$ untuk grafik $z=x^2-3y^2$ di asal searah $(1,2)^T$.
+54. Untuk permukaan yang bentuk keduanya nol pada sebuah titik, apakah semua kurva pada permukaan mempunyai kelengkungan total nol di titik itu? Jelaskan.
+55. Jelaskan apakah tanda $K$ dan tipe eliptik/hiperbolik berubah saat normal dibalik.
+56. Apa yang gagal pada rumus kelengkungan normal jika $\sigma(u,v)=(u^2,v,0)$ di $u=0$?
+57. Buktikan $K=\det(B^{-1}A)$ dan bahwa produk nilai eigen umum sama dengan $K$.
+58. Jika $A=\begin{pmatrix}1&0\\0&2\end{pmatrix}$ dan $B=I$, lalu koordinat diubah dengan $J=\begin{pmatrix}2&1\\0&1\end{pmatrix}$, hitung $\widetilde A,\widetilde B$ serta nilai $K$ sebelum dan sesudah.
+
+#### Pembahasan latihan
+
+1. $\sigma_u=(1,0,1)$ dan $\sigma_v=(0,2,1)$. Maka $E=2,F=1,G=5$. Semua turunan kedua nol sehingga $L=M=N=0$.
+2. $EG-F^2=\|\sigma_u\times\sigma_v\|^2\gt 0$ karena kedua vektor bebas linear.
+3. $f_x=2,f_y=0$, jadi normal ke atas $(-2,0,1)/\sqrt5$.
+4. Hessian $\operatorname{diag}(2,4)$ dan $W=\sqrt5$. Maka $A=\operatorname{diag}(2/\sqrt5,4/\sqrt5)$.
+5. Gradien nol, $B=I$, $A=\operatorname{diag}(2,4)$.
+6. Gradien nol, $B=I$, $A=\begin{pmatrix}0&1\\1&0\end{pmatrix}$.
+7. Bentuk kedua di asal $\operatorname{diag}(6,-4)$. Komponen perpindahan normal sampai orde dua $3h_1^2-2h_2^2$.
+8. $E,F,G$ tidak berubah; $L,M,N$ seluruhnya berubah tanda.
+9. Turunan campuran sama jika turunan kedua kontinu pada lingkungan. Regularitas hanya menjamin rank turunan pertama dua, tidak menjamin eksistensi atau kontinuitas orde dua.
+10. Gradien $(2,0)$, $W=\sqrt5$, sehingga $A=(2/\sqrt5)I$ dan $B=\operatorname{diag}(5,1)$.
+11. Pembilang $2/\sqrt5$, penyebut 5, hasil $2/(5\sqrt5)$.
+12. Pembilang $2/\sqrt5$, penyebut 1, hasil $2/\sqrt5$.
+13. Pembilang $4/\sqrt5$, penyebut 6, hasil $2/(3\sqrt5)$.
+14. Pembilang dan penyebut sama-sama kuadratik homogen, sehingga penggantian $\mathbf w$ menjadi $c\mathbf w$ mengalikan keduanya dengan $c^2$, yang membatalkan.
+15. Kelengkungan kurva $1/3$. Kelengkungan normal nol karena vektor kelengkungan sepenuhnya berada pada bidang tangen.
+16. $f'=f''=0$, $g'=1,g''=0$. Hasil $L=M=0,N=R$ untuk normal masuk dari urutan parameter tersebut.
+17. $f'=-\sin(u/R)$, $g'=\cos(u/R)$, $f''=-\cos(u/R)/R$, $g''=-\sin(u/R)/R$. Maka $L=(\sin^2+\cos^2)/R=1/R$, $M=0$, $N=R\cos^2(u/R)$. Normal masuk.
+18. Kedua suku adalah kelipatan vektor basis bidang tangen, yang masing-masing ortogonal terhadap normal. Proyeksi normal nol.
+19. Matriks diagonal memberi nilai $-3/3=-1$ dan $8/4=2$.
+20. Arah ternormalisasi $(1/\sqrt3,0)^T$ dan $(0,1/2)^T$.
+21. $B^{-1}A=\begin{pmatrix}2&1/2\\1&2\end{pmatrix}$. Entri luar diagonal berbeda, sehingga tidak simetris Euclidean.
+22. Persamaan $(4-2k)(2-k)-1=0$ adalah $2(2-k)^2-1=0$. Nilai $2\pm1/\sqrt2$.
+23. Untuk setiap arah bukan nol, rasio $3\mathbf w^TB\mathbf w/(\mathbf w^TB\mathbf w)=3$. Kedua nilai eigen sama dengan tiga.
+24. $\mathbf w^TB\mathbf w=6$. Vektor hasil $(1,1)^T/\sqrt6$.
+25. $B(1,1)^T=(3,3)^T$, hasil kali titik dengan $(1,-1)$ nol, sehingga ortogonal terhadap $B$.
+26. Jika $\sum c_i\mathbf w_i=0$, kalikan dari kiri dengan $\mathbf w_j^TB$. Semua suku silang hilang dan $c_j\mathbf w_j^TB\mathbf w_j=0$. Definit positif memberi faktor kedua positif, sehingga $c_j=0$ untuk setiap $j$.
+27. Pada $(1,1)$, $A\mathbf w=5\mathbf w$, $B\mathbf w=3\mathbf w$, sehingga $k=5/3$. Pada $(1,-1)$, $A\mathbf w=\mathbf w$, $B\mathbf w=\mathbf w$, sehingga $k=1$. Dua arah bebas linear memberi kedua nilai.
+28. Nilai diagonal umum $2/2=1$, $3/1=3$, $8/4=2$. Ketiga vektor basis koordinat adalah eigen umum. Transformasi ke matriks simetris tetap sah untuk ukuran tiga.
+29. Kalikan persamaan eigen umum dengan $A$: $AB^{-1}\mathbf w=\lambda\mathbf w$. Matriks $AB^{-1}$ adalah invers dari $BA^{-1}$. Karena $A,B$ invertibel, semua eigen bukan nol dan nilai eigen matriks invers adalah kebalikannya.
+30. Pakai basis eigen $B$-ortonormal. Rasio menjadi $(k_1c_1^2+k_2c_2^2)/(c_1^2+c_2^2)$. Ia rata-rata berbobot nonnegatif dari $k_1,k_2$, dengan total bobot satu.
+31. $-4/2+2/2=-1$.
+32. $1(1/4)+5(3/4)=4$.
+33. $-3\cos^2\theta+3\sin^2\theta=0$, yaitu $\theta=\pi/4$ atau $3\pi/4$ modulo $\pi$.
+34. Selalu 2. Titik umbilic karena semua arah tangen menghasilkan nilai sama.
+35. Tidak. Rumus Euler membatasi kelengkungan normal antara -1 dan 7.
+36. $(LN-M^2)/(EG-F^2)=(6-1)/2=5/2$.
+37. $(LG-2MF+NE)/(2(EG-F^2))=(2+6)/4=2$.
+38. Kedua determinan masing-masing dikalikan $(-3)^2=9$. Rasio tidak berubah, sehingga $K$ tetap.
+39. Hessian mempunyai determinan $-4$, gradien $(2y,2x)$. Di asal $K=-4$. Pada $(1,0)$ penyebut $(1+4)^2=25$, hasil $-4/25$.
+40. Hessian $\operatorname{diag}(2,6)$, gradien nol, $K=12$.
+41. Kedua kelengkungan $-1/5$; $K=1/25$.
+42. Kelengkungan utama $-1/4,0$; $K=0$, $H=-1/8$.
+43. Hessian $\operatorname{diag}(6,-8)$; kelengkungan utama $-8,6$ dan $K=-48$.
+44. $\cos0=1$, $d=7$. Kelengkungan meridian $-1/2$, azimut $-1/7$, $K=1/14$.
+45. $\cos\pi=-1$, $d=3$. Kelengkungan meridian $-1/2$, azimut $1/3$, $K=-1/6$.
+46. $\cos(\pi/2)=0$, meridian $-1/2$, azimut nol, $K=0$. Titik parabolik.
+47. Koefisien bentuk pertama dan kedua ditentukan oleh $\theta$ saja pada torus rotasi; produk kelengkungan utama juga hanya bergantung pada $\theta$.
+48. Grafik $z=x^4+y^4$ memiliki gradien dan Hessian nol di asal, tetapi bukan bidang.
+49. $z=x^4+y^2$ dan $z=-x^4+y^2$ memiliki Hessian $\operatorname{diag}(0,2)$ di asal. Yang pertama tidak negatif di seluruh bidang, yang kedua memiliki nilai positif dan negatif di sekitar asal.
+50. Proyeksi koordinat ke basis ortonormal bidang singgung memiliki Jacobian invertibel pada parameter reguler karena vektor basis parameter bebas linear. Teorema fungsi invers memberi invers mulus lokal, sehingga koordinat proyeksi menjadi koordinat fisik yang sah.
+51. Taylor memberi $g(X,0)=k_1X^2/2+o(X^2)\lt 0$ untuk $X\ne0$ cukup kecil, dan $g(0,Y)=k_2Y^2/2+o(Y^2)\gt 0$ untuk $Y\ne0$ cukup kecil. Keduanya berada di sisi berbeda.
+52. Suku sisa orde lebih tinggi dapat tidak nol. Misalnya $g(X,Y)=X^2+Y^2+X^3$ memiliki bagian kuadrat yang sama dengan paraboloid, tetapi berbeda pada bagian kubik.
+53. Di asal, $B=I$ dan $A=\operatorname{diag}(2,-6)$. Rasio $(2-6(4))/(1+4)=-22/5$.
+54. Tidak. Bentuk kedua nol hanya memaksa komponen kelengkungan normal nol di titik itu. Kurva pada bidang dapat tetap melengkung secara tangen, seperti lingkaran.
+55. Tidak. Masing-masing kelengkungan bertanda berubah tanda, tetapi produk $K$ tetap sama, sehingga tipe berdasarkan tanda Gaussian tetap.
+56. Pada $u=0$, $\sigma_u=0$, sehingga rank turun, normal dari hasil kali silang tidak terdefinisi, dan $B$ bukan definit positif. Rasio kelengkungan normal tidak dapat dipakai langsung pada parameter singular tersebut.
+57. Nilai eigen umum menyelesaikan $A\mathbf w=kB\mathbf w$, ekuivalen dengan masalah eigen untuk $B^{-1}A$. Jadi hasil kali nilai eigen adalah determinannya, sama dengan $\det A/\det B=(LN-M^2)/(EG-F^2)=K$.
+58. $\widetilde A=J^TAJ=\begin{pmatrix}4&2\\2&3\end{pmatrix}$ dan $\widetilde B=J^TBJ=\begin{pmatrix}4&2\\2&2\end{pmatrix}$. Determinan masing-masing 8 dan 4, sehingga $K=2$, sama dengan rasio awal $\det A/\det I=2$.
+
+#### Evaluasi mandiri
+
+Setiap soal bernilai empat poin. Nyatakan orientasi normal, serta perbedaan koordinat parameter dengan vektor tangen fisik.
+
+1. Untuk grafik $z=2x^2+y^2$, hitung $A,B$ di $(0,1)$ dengan normal ke atas, dan kelengkungan normal pada kedua arah parameter koordinat.
+2. Buktikan bahwa komponen normal percepatan kurva pada permukaan tidak bergantung pada turunan kedua parameternya. Turunkan rasio kelengkungan normal.
+3. Untuk $A=\begin{pmatrix}3&1\\1&1\end{pmatrix}$ dan $B=\operatorname{diag}(3,1)$, hitung $B^{-1}A$, nilai eigen umumnya, dan jelaskan mengapa hasilnya real meskipun $B^{-1}A$ tidak simetris Euclidean.
+4. Buktikan ortogonalitas fisik arah utama serta rumus Euler menggunakan basis eigen umum $B$-ortonormal, termasuk kasus nilai eigen berulang.
+5. Untuk $k_1=-2,k_2=8$, tentukan $K$, $H$, jenis titik dan semua sudut arah asimtotik modulo $\pi$.
+6. Hitung $K$ grafik $z=x^2-2y^2$ pada $(1,0)$ dengan rumus grafik. Jelaskan tanda geometrisnya.
+7. Turunkan kelengkungan utama bola radius $R$ dari identitas $\sigma\cdot\sigma=R^2$ dengan normal keluar, lalu tentukan $K$.
+8. Untuk torus $R=7,r=3$, hitung dua kelengkungan meridian dan azimut serta $K$ pada $\theta=0$, $\pi$, dan $\pi/2$.
+9. Buktikan invariansi Gaussian di bawah reparameterisasi reguler melalui transformasi kedua matriks bentuk fundamental.
+10. Buktikan pendekatan grafik lokal terhadap bidang singgung menggunakan teorema fungsi invers dan Taylor; jelaskan perbedaan kesimpulan eliptik, hiperbolik, parabolik dan datar.
+
+#### Pembahasan evaluasi
+
+**1.** Di $(0,1)$, gradien $(0,2)$, sehingga $W=\sqrt5$, Hessian $\operatorname{diag}(4,2)$.
+
+```math
+A=\begin{pmatrix}4/\sqrt5&0\\0&2/\sqrt5\end{pmatrix},
+\qquad B=\begin{pmatrix}1&0\\0&5\end{pmatrix}.
+```
+
+Untuk arah $(1,0)$, rasio $4/\sqrt5$. Untuk $(0,1)$, rasio $2/(5\sqrt5)$. Kedua arah merupakan arah utama karena kedua matriks diagonal.
+
+**2.** Dari $\gamma=\sigma(u(t),v(t))$, percepatan terdiri dari suku $\sigma_{uu}u'^2+2\sigma_{uv}u'v'+\sigma_{vv}v'^2$ dan suku $\sigma_u u''+\sigma_v v''$. Dua suku terakhir berada pada bidang tangen sehingga hasil kali titik dengan normal nol. Maka $\gamma''\cdot\mathbf n=\mathbf w^TA\mathbf w$ dengan $\mathbf w=(u',v')^T$. Hubungan percepatan parameter biasa dengan panjang busur memberi $\kappa_n=(\gamma''\cdot\mathbf n)/\|\gamma'\|^2$. Karena $\|\gamma'\|^2=\mathbf w^TB\mathbf w$, hasilnya
+
+```math
+\kappa_n=\frac{\mathbf w^TA\mathbf w}{\mathbf w^TB\mathbf w}.
+```
+
+**3.** $B^{-1}A=\begin{pmatrix}1&1/3\\1&1\end{pmatrix}$, tidak simetris. Persamaan determinan $A-kB$ adalah $3(1-k)^2-1=0$, sehingga nilai eigen umum $1\pm1/\sqrt3$. Keduanya real karena $B$ definit positif membuat $B^{-1}A$ serupa dengan matriks simetris $B^{-1/2}AB^{-1/2}$.
+
+**4.** Pilih eigen umum $\mathbf w_i$ dengan $\mathbf w_i^TB\mathbf w_j=\delta_{ij}$. Arah fisik $\mathbf t_i=\xi_i\sigma_u+\eta_i\sigma_v$ memenuhi $\mathbf t_i\cdot\mathbf t_j=\mathbf w_i^TB\mathbf w_j$. Jadi mereka ortonormal. Setiap arah satuan $\mathbf t=\cos\theta\,\mathbf t_1+\sin\theta\,\mathbf t_2$ memiliki koordinat $\mathbf w=\cos\theta\,\mathbf w_1+\sin\theta\,\mathbf w_2$. Pembilang rasio bentuk kuadratik menjadi $k_1\cos^2\theta+k_2\sin^2\theta$, penyebut satu. Jika nilai eigen sama, $A=kB$ dan rasio konstan $k$; sembarang basis $B$-ortonormal memberi rumus sama.
+
+**5.** $K=(-2)(8)=-16$, $H=(-2+8)/2=3$. Titik hiperbolik. Kelengkungan normal nol jika $-2\cos^2\theta+8\sin^2\theta=0$, sehingga $\tan^2\theta=1/4$. Sudut modulo $\pi$ adalah $\theta=\arctan(1/2)$ atau $\theta=-\arctan(1/2)$.
+
+**6.** Hessian $\operatorname{diag}(2,-4)$, gradien pada $(1,0)$ ialah $(2,0)$. Rumus grafik memberi
+
+```math
+K=\frac{-8}{(1+4)^2}=-\frac8{25}.
+```
+
+Tanda negatif menunjukkan kelengkungan utama berbeda tanda; titik hiperbolik, sehingga pendekatan kuadrat terhadap bidang singgung memiliki arah melengkung pada kedua sisi.
+
+**7.** Dari $\sigma\cdot\sigma=R^2$, turunan pertama memberikan $\sigma_u\cdot\sigma=\sigma_v\cdot\sigma=0$. Turunkan terhadap $u,v$ lagi: $\sigma_{uu}\cdot\sigma=-E$, $\sigma_{uv}\cdot\sigma=-F$, dan $\sigma_{vv}\cdot\sigma=-G$. Normal keluar $\mathbf n=\sigma/R$, maka $A=-B/R$. Semua nilai eigen umum sama $-1/R$, sehingga $K=1/R^2$.
+
+**8.** Kelengkungan meridian selalu $-1/3$. Pada $\theta=0$, $d=10$ dan azimut $-1/10$, sehingga $K=1/30$. Pada $\theta=\pi$, $d=4$, azimut $1/4$, sehingga $K=-1/12$. Pada $\theta=\pi/2$, azimut nol dan $K=0$. Tipe berturut-turut eliptik, hiperbolik, dan parabolik.
+
+**9.** Perubahan koordinat dengan Jacobian invertibel $J$ memberi $\widetilde B=J^TBJ$. Dalam turunan kedua permukaan baru, suku yang berasal dari turunan kedua perubahan parameter dikalikan turunan pertama permukaan lama; suku itu berada dalam bidang tangen dan hilang dalam proyeksi normal. Maka untuk normal tetap $\widetilde A=J^TAJ$. Oleh aturan determinan,
+
+```math
+\frac{\det\widetilde A}{\det\widetilde B}=
+\frac{(\det J)^2\det A}{(\det J)^2\det B}
+=\frac{\det A}{\det B}=K.
+```
+
+Jika normal dibalik, kedua nilai eigen bertanda balik dan produk tetap.
+
+**10.** Di titik reguler, pilih basis ortonormal fisik arah utama $\mathbf t_1,\mathbf t_2$ dan normal $\mathbf n$. Pemetaan parameter menuju dua proyeksi posisi pada $\mathbf t_1,\mathbf t_2$ memiliki turunan invertibel karena kedua basis parameter bebas linear. Teorema fungsi invers memberi koordinat lokal $(X,Y)$ yang sah. Dalam koordinat itu permukaan berupa $Z=g(X,Y)$, gradien di asal nol dan Hessian diagonal dengan nilai $k_1,k_2$.
+
+```math
+g(X,Y)=\frac12(k_1X^2+k_2Y^2)+o(X^2+Y^2).
+```
+
+Bila $K\gt 0$, bentuk kuadrat definit, sehingga lokal satu sisi bidang singgung. Bila $K\lt 0$, ada arah di kedua sisi. Bila satu kelengkungan nol, bentuk semidefinit dan suku lebih tinggi dapat menentukan tanda pada arah nol. Bila keduanya nol, bentuk kuadrat nol, tetapi suku orde tinggi masih dapat membuat permukaan bukan bidang.
+
+##### Kriteria penguasaan
+
+Target minimal $32/40$. Bila soal 1–4 belum dikuasai, periksa kembali peran kedua matriks bentuk fundamental dan ortogonalitas terhadap $B$. Bila soal 5–10 masih keliru, ulangi perbedaan tanda kelengkungan utama, invariansi Gaussian, serta pendekatan kuadratik yang tidak eksak.
+
+#### Referensi dan audit cakupan
+
+R5b Philip Korman, *Lectures on Linear Algebra and its Applications*, revisi 20 Agustus 2023, §7.5 hlm. 284–291 dan §7.6 hlm. 291–296. Sumber resmi: https://homepages.uc.edu/~kormanp/Text1.pdf. Cakupan mencakup bentuk fundamental kedua, proyeksi percepatan normal, hasil bagi Rayleigh umum, pasangan eigen umum, ortogonalitas, kelengkungan utama, klasifikasi lokal dan torus. Prasyarat dari bentuk fundamental pertama dan Jacobian telah dibahas pada bagian sebelumnya.
+
+Dua ketelitian penting diperjelas dibandingkan pembacaan singkat sumber: $B^{-1}A$ pada hlm. 288 bukan otomatis simetris Euclidean, tetapi self-adjoint dalam hasil kali dalam $B$ dan serupa dengan matriks simetris; dan gambaran kuadrik lokal pada hlm. 294–295 merupakan pendekatan orde dua, bukan kesamaan eksak. Normal masuk pada contoh sumber dibedakan dari konvensi normal keluar yang digunakan di sini. Seluruh latihan disusun baru.
+
+### CII 18.1 C — Evaluasi permukaan, dua bentuk fundamental dan kelengkungan
+
+Sebuah permukaan di ruang dapat dilihat melalui peta koordinat dua variabel. Metrik pada bidang tangent, luas permukaan dan kelengkungan normal tergantung pada turunan peta tersebut. Kita memakai Linear Algebra untuk mengolah bentuk bilinear, tetapi tetap harus memperhatikan regularitas chart serta tanda normal.
+
+#### 1. Petunjuk
+
+Empat kelompok, enam soal masing-masing. Nyatakan orientasi unit normal bila menghitung second fundamental form, dan bedakan arah coordinate tangent yang tidak ortonormal dari basis tangent ortonormal. Gunakan formula hanya pada chart regular.
+
+#### 2. Soal utama
+
+##### A — Chart dan tangent
+
+**A1.** Untuk $\sigma(u,v)=(u,v,u^2+v^2)$, hitung $\sigma_u,\sigma_v$ dan buktikan chart regular.
+
+**A2.** Temukan tangent plane pada $\sigma(1,1)$ dari A1.
+
+**A3.** Untuk cylinder $\sigma(\theta,z)=(R\cos\theta,R\sin\theta,z)$ dengan $R\gt 0$, tentukan unit normal outward.
+
+**A4.** Untuk sphere $\sigma(\theta,\phi)=(R\sin\phi\cos\theta,R\sin\phi\sin\theta,R\cos\phi)$, tentukan kapan chart tidak regular dan mengapa.
+
+**A5.** Parametrisasi $\sigma(u,v)=(u^2,v,0)$ kehilangan rank pada $u=0$. Apakah ini berarti bidang $z=0$ bukan permukaan regular? Jelaskan beda chart dan permukaan.
+
+**A6.** Untuk helicoid $\sigma(u,v)=(u\cos v,u\sin v,v)$, buktikan regular bahkan saat $u=0$.
+
+##### B — First fundamental form dan area
+
+**B1.** Untuk graph A1, hitung $E,F,G$ di $(u,v)=(1,0)$ dan tentukan apakah coordinate curves ortogonal di sana.
+
+**B2.** Hitung $E,F,G$ cylinder A3.
+
+**B3.** Hitung panjang kurva pada cylinder A3 dengan parameter $\theta=t,z=ct$, $0\le t\le2\pi$.
+
+**B4.** Untuk sphere A4, hitung elemen area dan luas sphere (abaikan seam/poles yang measure zero).
+
+**B5.** Hitung luas patch graph $\sigma(u,v)=(u,v,2u+3v)$ pada $0\le u,v\le1$.
+
+**B6.** Buktikan bila metric matrix pada chart berbentuk $G=\lambda I$ dengan $\lambda\gt 0$, chart conformal pada titik itu. Apakah ini berarti mempertahankan area?
+
+##### C — Second form dan normal curvature
+
+Gunakan konvensi $L=\langle \sigma_{uu},n\rangle$, $M=\langle\sigma_{uv},n\rangle$, $N=\langle\sigma_{vv},n\rangle$, dengan $n$ unit normal terpilih.
+
+**C1.** Pada graph $\sigma(u,v)=(u,v,u^2+v^2)$ di origin, dengan normal upward, hitung first dan second fundamental form.
+
+**C2.** Hitung kedua principal curvatures untuk graph C1.
+
+**C3.** Untuk cylinder radius $R$ dengan normal outward, hitung $L,M,N$ menggunakan parameter $(\theta,z)$ dan tentukan principal curvatures.
+
+**C4.** Jika normal cylinder dibalik, bagaimana first form, second form, principal curvatures dan Gaussian curvature berubah?
+
+**C5.** Jika direction tangent pada graph C1 adalah $\sigma_u+2\sigma_v$, hitung normal curvature dari quotient $\mathrm{II}/\mathrm I$.
+
+**C6.** Buktikan bahwa normal curvature suatu kurva di permukaan pada titik tetap bergantung pada tangent direction, bukan derivative kedua parameter chart dari kurva tersebut.
+
+##### D — Principal directions, Euler dan klasifikasi
+
+**D1.** Pada graph $\sigma(u,v)=(u,v,u^2-v^2)$ di origin, normal upward, hitung principal curvatures dan Gaussian curvature. Klasifikasikan titik.
+
+**D2.** Bila dua principal curvatures di titik adalah $k_1=3,k_2=-1$ dengan arah principal ortonormal, hitung normal curvature pada arah sudut $\theta=\pi/3$ terhadap arah pertama.
+
+**D3.** Untuk konvensi C di sphere radius $R$ dengan outward normal, tentukan principal curvatures, mean curvature dan Gaussian curvature.
+
+**D4.** Buktikan $K=(LN-M^2)/(EG-F^2)$ dari generalized eigenproblem symmetric pair.
+
+**D5.** Jika $k_1=k_2=0$, apakah dapat menyimpulkan permukaan merupakan bidang pada seluruh lingkungan? Beri counterexample.
+
+**D6.** Untuk torus radius mayor $R\gt r\gt 0$ dan radius minor $r$, gunakan formula principal curvatures yang parameterisasi regulernya diketahui, dan jelaskan tanda Gaussian curvature pada sisi luar, sisi dalam dan garis tempat $\cos\phi=0$.
+
+#### 3. Tantangan opsional
+
+**T1.** Buktikan metric $I=D\sigma^TD\sigma$ definit positif jika chart rank dua. Buktikan elemen area $\sqrt{EG-F^2}=\|\sigma_u\times\sigma_v\|$.
+
+**T2.** Derivasikan generalized symmetric eigen directions sebagai extreme normal curvatures pada unit tangent sphere, dan buktikan Euler formula.
+
+**T3.** Derive first and second fundamental form sphere dari parameterisasi, normal outward; buktikan Gaussian curvature $1/R^2$ dan area $4\pi R^2$.
+
+**T4.** Untuk torus $\sigma(\theta,\phi)=((R+r\cos\phi)\cos\theta,(R+r\cos\phi)\sin\theta,r\sin\phi)$, dengan $R\gt r\gt 0$, derive metric, outward normal, kedua principal curvatures dan Gaussian curvature, lengkap dengan batas tanda dan regularity.
+
+#### 4. Pembahasan A
+
+**A1.** $\sigma_u=(1,0,2u)$, $\sigma_v=(0,1,2v)$. Cross product $(-2u,-2v,1)$ tidak pernah nol, karena komponen ketiga satu. Jadi rank dua pada semua parameter.
+
+**A2.** Titik $(1,1,2)$, normal $(-2,-2,1)$. Tangent plane
+
+```math
+-2(x-1)-2(y-1)+(z-2)=0
+```
+
+atau $z-2=2(x-1)+2(y-1)$.
+
+**A3.** $\sigma_\theta=(-R\sin\theta,R\cos\theta,0)$ dan $\sigma_z=(0,0,1)$. Cross product $(R\cos\theta,R\sin\theta,0)$, magnitude $R$. Unit outward normal $(\cos\theta,\sin\theta,0)$.
+
+**A4.** Pada pole $\phi=0,\pi$, derivative terhadap $\theta$ nol, sehingga rank kurang. Di interior $0\lt \phi\lt \pi$, kedua partial independent karena masing-masing punya norm positif dan orthogonal. Seam $\theta=0,2\pi$ terkait representasi berulang dan perlu chart domain yang tepat; rank sendiri tidak hilang di seam biasa.
+
+**A5.** Tidak. Chart tertentu memiliki $\sigma_u=(2u,0,0)$ nol pada $u=0$. Bidang itu sendiri memiliki chart regular lain $\tau(s,t)=(s,t,0)$ dengan rank dua seluruhnya. Kegagalan parameter tidak otomatis singularitas intrinsik permukaan.
+
+**A6.** Derivatives $\sigma_u=(\cos v,\sin v,0)$ dan $\sigma_v=(-u\sin v,u\cos v,1)$. Vektor pertama norm satu, kedua norm $\sqrt{u^2+1}$, keduanya ortogonal. Jadi bebas linear, termasuk $u=0$.
+
+#### 5. Pembahasan B
+
+**B1.** Di $(1,0)$, $\sigma_u=(1,0,2)$, $\sigma_v=(0,1,0)$. Maka $E=5,F=0,G=1$. Coordinate tangent orthogonal pada titik ini karena $F=0$.
+
+**B2.** Cylinder memberi $E=R^2$, $F=0$, $G=1$. Sehingga $ds^2=R^2 d\theta^2+dz^2$ pada chart.
+
+**B3.** Parameter $\theta=t,z=ct$, sehingga speed $\sqrt{E+2Fc+Gc^2}=\sqrt{R^2+c^2}$. Panjang $2\pi\sqrt{R^2+c^2}$.
+
+**B4.** Sphere dengan $(\theta,\phi)$ memberi $E=R^2\sin^2\phi$, $F=0$, $G=R^2$. Elemen area $R^2\sin\phi\,d\theta d\phi$ pada interior. Integralkan:
+
+```math
+A=\int_0^{2\pi}\int_0^\pi R^2\sin\phi\,d\phi d\theta=4\pi R^2.
+```
+
+Poles/seam adalah lower-dimensional boundary yang tidak mengubah area.
+
+**B5.** Tangent $(1,0,2),(0,1,3)$, cross $(-2,-3,1)$. Magnitude $\sqrt{14}$ tetap. Domain unit square area satu, sehingga patch area $\sqrt{14}$.
+
+**B6.** Untuk dua parameter vectors $a,b$, produk actual tangent $\langle D\sigma a,D\sigma b\rangle=a^TGb=\lambda a^Tb$, norm masing-masing $\sqrt\lambda\|a\|$ dan $\sqrt\lambda\|b\|$. Dalam rumus cosine sudut, faktor $\lambda$ membatalkan, sehingga sudut terjaga. Area factor $\sqrt{\det G}=\lambda$, yang tidak selalu satu.
+
+#### 6. Pembahasan C
+
+**C1.** Di origin, tangent standard $(1,0,0),(0,1,0)$, normal upward $(0,0,1)$. Jadi $I=\operatorname{diag}(1,1)$. Derivatives orde dua $\sigma_{uu}=(0,0,2)$, mixed nol, $\sigma_{vv}=(0,0,2)$. Maka $\mathrm{II}=\operatorname{diag}(2,2)$ untuk konvensi C.
+
+**C2.** Generalized eigen $\mathrm{II}a=kIa$ memberi principal curvatures dua dan dua. Semua unit directions mempunyai curvature dua; asal umbilic.
+
+**C3.** $\sigma_{\theta\theta}=(-R\cos\theta,-R\sin\theta,0)$. Dot dengan outward normal memberi $L=-R$. Mixed dan $zz$ zero, jadi $M=N=0$. First form diag$(R^2,1)$. Principal values $-1/R$ pada circumferential direction dan nol pada axial direction.
+
+**C4.** First form tergantung tangent dot products, tidak berubah. Second form berubah tanda karena normal dibalik; principal values keduanya berubah tanda, tetapi product Gaussian curvature tetap sama. Mean curvature dengan konvensi half-sum berubah tanda.
+
+**C5.** Parameter direction $a=(1,2)^T$. Quotient
+
+```math
+\frac{a^T(2I)a}{a^TIa}=2.
+```
+
+Menyatakan semua arah mempunyai normal curvature sama.
+
+**C6.** Untuk kurva pada surface $\gamma(t)=\sigma(u(t),v(t))$,
+
+```math
+\gamma''=
+\sigma_{uu}u'^2+2\sigma_{uv}u'v'+\sigma_{vv}v'^2
++\sigma_u u''+\sigma_v v''.
+```
+
+Dot dengan unit normal menghapus dua suku terakhir karena keduanya tangent. Jadi $\langle\gamma'',n\rangle=\mathrm{II}(a,a)$, dengan $a=(u',v')$. Norma kuadrat velocity $\|\gamma'\|^2=\mathrm I(a,a)$. Normal curvature adalah ratio dua bentuk tersebut (untuk arbitrary regular parameter); faktor scale pada $a$ membatalkan, dan derivative kedua parameter tidak muncul. Maka hanya arah tangent yang menentukan.
+
+#### 7. Pembahasan D
+
+**D1.** Di origin, first form identitas. Dengan normal upward, second form $\operatorname{diag}(2,-2)$. Principal curvatures dua dan minus dua; Gaussian $K=-4\lt 0$. Titik hyperbolic (saddle local quadratic form).
+
+**D2.** Euler formula:
+
+```math
+k_n=3\cos^2(\pi/3)-\sin^2(\pi/3)
+=3(1/4)-3/4=0.
+```
+
+Arah ini memiliki normal curvature nol, meskipun kedua principal values tidak nol.
+
+**D3.** Untuk sphere radius $R$, outward normal $\sigma/R$. Karena $\|\sigma\|^2=R^2$, diferensiasi dua kali memberi $\langle\sigma_{ij},\sigma\rangle=-\langle\sigma_i,\sigma_j\rangle$. Maka $\mathrm{II}=-(1/R)\mathrm I$. Kedua principal curvatures $-1/R$, mean $-1/R$, Gaussian $1/R^2$ dengan konvensi C. Bila sumber memakai definisi second form dengan tanda terbalik, mean/principal berubah tanda, Gaussian sama.
+
+**D4.** Generalized eigen $\mathrm{II}a=k\,\mathrm I a$. Karena first form SPD, kedua eigenvalue real dan membentuk basis. Product eigenvalues = determinant dari $\mathrm I^{-1}\mathrm{II}$, yakni $\det\mathrm{II}/\det\mathrm I=(LN-M^2)/(EG-F^2)$.
+
+**D5.** Tidak. Graph $z=u^4+v^4$ pada origin memiliki gradient nol dan Hessian nol, sehingga principal curvatures nol di titik itu. Namun nilai fungsi meningkat menjauhi origin, tidak merupakan bidang pada setiap lingkungan. Informasi second-order di satu titik tidak menentukan seluruh higher-order shape.
+
+**D6.** Untuk torus berorientasi outward dengan konvensi C, principal curvatures $-1/r$ dan $-\cos\phi/(R+r\cos\phi)$. Maka
+
+```math
+K=\frac{\cos\phi}{r(R+r\cos\phi)}.
+```
+
+Denominator selalu positif karena $R\gt r$. Sisi luar ($\cos\phi\gt 0$) elliptic $K\gt 0$, sisi dalam ($\cos\phi\lt 0$) hyperbolic $K\lt 0$, dan garis $\cos\phi=0$ parabolic dengan satu principal curvature nol.
+
+#### 8. Pembahasan tantangan
+
+**T1.** Untuk parameter tangent $a\in\mathbb R^2$ nonnol, $D\sigma a\ne0$ karena rank dua. Maka
+
+```math
+a^T(D\sigma^TD\sigma)a=\|D\sigma a\|^2\gt 0.
+```
+
+Jadi metric SPD. Jika $u=\sigma_u,v=\sigma_v$, maka $E=\|u\|^2,F=u\cdot v,G=\|v\|^2$. Identitas Gram/cross product memberi $\|u\times v\|^2=\|u\|^2\|v\|^2-(u\cdot v)^2=EG-F^2$. Ambil akar nonnegative. Karena rank dua, akar positif.
+
+**T2.** Normal curvature pada direction $a\ne0$ adalah Rayleigh quotient $a^T\mathrm{II}a/(a^T\mathrm I a)$. Dengan $\mathrm I$ SPD, whitening dari LA10 memberi basis generalized eigen $p_1,p_2$ yang $\mathrm I$-ortonormal. Maka vectors actual $D\sigma p_1,D\sigma p_2$ ortonormal dalam bidang tangent. Setiap unit direction memiliki koefisien $\cos\theta,\sin\theta$ di basis tersebut. Karena second form diagonal dalam basis ini,
+
+```math
+k_n=k_1\cos^2\theta+k_2\sin^2\theta.
+```
+
+Minimum dan maksimum ialah eigenvalues terkecil dan terbesar, dicapai pada arah principal (atau semua arah jika keduanya sama). Proof ini menjelaskan kenapa generalized eigenproblem, bukan sekadar ordinary eigen dari matrix second form, digunakan pada chart miring.
+
+**T3.** Parameterisasi sphere A4 memiliki first form $I=\operatorname{diag}(R^2\sin^2\phi,R^2)$. Karena $\sigma\cdot\sigma=R^2$, $\sigma_i\cdot\sigma=0$ dan $\sigma_{ij}\cdot\sigma=-\sigma_i\cdot\sigma_j$. Dengan $n=\sigma/R$, second form $-\mathrm I/R$. Maka generalized eigenvalues $-1/R$, Gaussian $1/R^2$. Area element $R^2\sin\phi$; integralkan $\theta\in[0,2\pi]$, $\phi\in[0,\pi]$ menghasilkan $4\pi R^2$. Seams dan poles harus diperlakukan sebagai chart boundary, bukan rank failure dari sphere itu sendiri.
+
+**T4.** Ambil $A=R+r\cos\phi\gt 0$. Derivatives
+
+```math
+\sigma_\theta=(-A\sin\theta,A\cos\theta,0),\quad
+\sigma_\phi=(-r\sin\phi\cos\theta,-r\sin\phi\sin\theta,r\cos\phi).
+```
+
+Keduanya orthogonal, norms $A$ dan $r$, sehingga $I=\operatorname{diag}(A^2,r^2)$, regular karena keduanya positif. Outward normal dari tube center:
+
+```math
+n=(\cos\phi\cos\theta,\cos\phi\sin\theta,\sin\phi).
+```
+
+Hitung $\langle\sigma_{\theta\theta},n\rangle=-A\cos\phi$, mixed inner product nol, dan $\langle\sigma_{\phi\phi},n\rangle=-r$. Maka $\mathrm{II}=\operatorname{diag}(-A\cos\phi,-r)$. Generalized eigenvalues $k_\theta=-\cos\phi/A$, $k_\phi=-1/r$. Gaussian $K=\cos\phi/(rA)$. Denominator positif, sehingga sign seperti D6. Parameter periodic $\theta,\phi$ mempunyai seam, tetapi chart local regular di setiap nilai; jangan menginterpretasikan global map $[0,2\pi]^2$ sebagai one-to-one pada boundary.
+
+#### 9. Gerbang penguasaan dan sumber
+
+Target 77/96 poin dan minimal 17/24 tiap kelompok. Jika principal curvature salah tanda, periksa pilihan normal. Jika menghitung ordinary eigenvalues dari second form tanpa memeriksa metric, kembali ke generalized eigenproblem Linear Algebra.
+
+Kredit R5b Philip Korman, *Lectures on Linear Algebra and its Applications*, manuskrip lengkap resmi 20 Agustus 2023 §§7.3–7.6 hlm.268–296, dengan LA13 sebagai prasyarat geometrics dan CII16–17 derivative/integration. Seluruh soal dan pembahasan orisinal. Kesalahan source terkait sign normal, metric coordinates dan $B^{-1}A$ bukan simetris standar ditangani. Tidak mengklaim teori differential geometry seluruhnya, hanya regular surfaces, fundamental forms dan principal/Gaussian curvature yang dipetakan sumber.
+
 ## Referensi
 
 Kredit per bagian terdapat dalam naskah. Lihat [register referensi lengkap](REFERENCES.md).

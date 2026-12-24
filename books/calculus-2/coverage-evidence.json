@@ -1925,5 +1925,303 @@
     ],
     "audit": "24+4 solved multivariable derivative, inverse, Hessian and constrained extrema. Actual source-page and exercise-family reread, original derivations and solution checks.",
     "assessment": "28 original solved exercises and evaluation, separate answers."
+  },
+  "CII17.01": {
+    "source_pages": "R6 Ch14 hlm.323–326; R5b §7.2 hlm.263–268",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch17-01a-multiple-integrals.md",
+        "heading": "CII17.01 — Integral Riemann dua dan tiga dimensi"
+      },
+      {
+        "path": "books/calculus-2/ch17-01a-multiple-integrals.md",
+        "heading": "CII17.02 — Integral teriterasi dan teorema Fubini"
+      }
+    ],
+    "audit": "Riemann double/triple sums on rectangles, signed integral and Fubini proof via uniform continuity/Darboux. Actual source-page and exercise-family reread, original derivations and answer checks.",
+    "assessment": "60 original solved exercises and evaluation, separate answers."
+  },
+  "CII17.02": {
+    "source_pages": "R6 Ch14 hlm.323–326; R5b §7.2 hlm.263–268",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch17-01a-multiple-integrals.md",
+        "heading": "CII17.02 — Integral teriterasi dan teorema Fubini"
+      },
+      {
+        "path": "books/calculus-2/ch17-01a-multiple-integrals.md",
+        "heading": "CII17.03 — Daerah dengan batas variabel dan urutan integrasi"
+      }
+    ],
+    "audit": "Variable limits/type I-II normal region, reorder by region geometry and splitting; singular order counterexample. Actual source-page and exercise-family reread, original derivations and answer checks.",
+    "assessment": "60 original solved exercises and evaluation, separate answers."
+  },
+  "CII17.03": {
+    "source_pages": "R6 Ch14 hlm.323–326; R5b §7.2 hlm.263–268",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch17-01a-multiple-integrals.md",
+        "heading": "CII17.01 — Integral Riemann dua dan tiga dimensi"
+      },
+      {
+        "path": "books/calculus-2/ch17-01a-multiple-integrals.md",
+        "heading": "CII17.03 — Daerah dengan batas variabel dan urutan integrasi"
+      }
+    ],
+    "audit": "Triple Riemann sums, region slicing, projection and variable order. Actual source-page and exercise-family reread, original derivations and answer checks.",
+    "assessment": "60 original solved exercises and evaluation, separate answers."
+  },
+  "CII17.04": {
+    "source_pages": "R5b §7.2 hlm.263–268",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch17-01a-multiple-integrals.md",
+        "heading": "CII17.04 — Determinan Jacobian dan teorema perubahan variabel"
+      }
+    ],
+    "audit": "C1 diffeomorphism small-cube linearized Jacobian volume squeeze, Riemann proof, orientation and inverse/local multiplicity. Actual source-page and exercise-family reread, original derivations and answer checks.",
+    "assessment": "60 original solved exercises and evaluation, separate answers."
+  },
+  "CII17.05": {
+    "source_pages": "R5b §7.2 hlm.263–268; R6 Ch14 hlm.314–326",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch17-01a-multiple-integrals.md",
+        "heading": "CII17.05 — Polar dalam integral ganda"
+      }
+    ],
+    "audit": "Polar coordinate Jacobian, seam/origin boundary zero area, sector and radial integrals with range. Actual source-page and exercise-family reread, original derivations and answer checks.",
+    "assessment": "60 original solved exercises and evaluation, separate answers."
+  },
+  "CII17.06": {
+    "source_pages": "R5b §7.2 hlm.263–268; R6 Ch14 hlm.314–326",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch17-01b-change-variables-gaussian.md",
+        "heading": "6. Determinan Jacobian silindris dan sferis"
+      }
+    ],
+    "audit": "Cylinder and spherical determinants, orientation and coordinate degeneracy. Actual source-page and exercise-family reread, original derivations and answer checks.",
+    "assessment": "66 original solved exercises and evaluation, separate answers."
+  },
+  "CII17.07": {
+    "source_pages": "R5b §7.2 hlm.263–268",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch17-01b-change-variables-gaussian.md",
+        "heading": "7. Transformasi linear, penskalaan volume dan ellipsoid"
+      },
+      {
+        "path": "books/calculus-2/ch17-01b-change-variables-gaussian.md",
+        "heading": "9. Massa, centroid dan irisan benda tiga dimensi"
+      }
+    ],
+    "audit": "Linear transforms signed det versus absolute volume, ellipsoid/cylinder and density normalization. Actual source-page and exercise-family reread, original derivations and answer checks.",
+    "assessment": "66 original solved exercises and evaluation, separate answers."
+  },
+  "CII17.08": {
+    "source_pages": "R4 Ch19 hlm.388–398; R5b §7.2 hlm.263–268",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch17-01b-change-variables-gaussian.md",
+        "heading": "8. Integral Gaussian melalui perubahan koordinat polar"
+      }
+    ],
+    "audit": "Gaussian positive disk-square squeeze and scaled/anisotropic integral, Gamma half and recurrence. Actual source-page and exercise-family reread, original derivations and answer checks.",
+    "assessment": "66 original solved exercises and evaluation, separate answers."
+  },
+  "CII17.09": {
+    "source_pages": "R4 Ch19 Appendix hlm.402–408; R6 Ch10,14 hlm.219–240,323–326",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch17-01b-change-variables-gaussian.md",
+        "heading": "9. Massa, centroid dan irisan benda tiga dimensi"
+      }
+    ],
+    "audit": "Mass and centroid hemisphere/cylinder, intersection cylinders equal/unequal and momen inersia. Actual source-page and exercise-family reread, original derivations and answer checks.",
+    "assessment": "66 original solved exercises and evaluation, separate answers."
+  },
+  "CII17.10": {
+    "source_pages": "R6 Ch14 hlm.323–326; R5b §7.2 hlm.263–268; R4 Ch19 hlm.388–408",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch17-01c-mastery.md",
+        "heading": "2. Soal utama"
+      },
+      {
+        "path": "books/calculus-2/ch17-01c-mastery.md",
+        "heading": "3. Tantangan opsional"
+      },
+      {
+        "path": "books/calculus-2/ch17-01c-mastery.md",
+        "heading": "9. Gerbang penguasaan dan sumber"
+      }
+    ],
+    "audit": "24+4 solved mastery, region and Jacobian, Gaussian and crossed 3 cylinders proof. Actual source-page and exercise-family reread, original derivations and answer checks.",
+    "assessment": "28 original solved exercises and evaluation, separate answers."
+  },
+  "CII18.01": {
+    "source_pages": "R5b §7.3 hlm.268–276",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch18-01a-surface-metric.md",
+        "heading": "Permukaan parametrik dan peta koordinat reguler (CII18.01)"
+      },
+      {
+        "path": "books/calculus-2/ch18-01a-surface-metric.md",
+        "heading": "Kurva koordinat, bidang singgung dan normal (CII18.02)"
+      }
+    ],
+    "audit": "Regular chart rank, local inverse and graph, tangent/normal orientation, seam and chart transition. Actual source-page and exercise-family reread, original derivations and answer checks.",
+    "assessment": "65 original solved exercises and evaluation, separate answers."
+  },
+  "CII18.02": {
+    "source_pages": "R5b §7.3 hlm.268–276",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch18-01a-surface-metric.md",
+        "heading": "Permukaan parametrik dan peta koordinat reguler (CII18.01)"
+      },
+      {
+        "path": "books/calculus-2/ch18-01a-surface-metric.md",
+        "heading": "Kurva koordinat, bidang singgung dan normal (CII18.02)"
+      },
+      {
+        "path": "books/calculus-2/ch18-01a-surface-metric.md",
+        "heading": "Bentuk fundamental pertama: matriks metrik (CII18.03)"
+      },
+      {
+        "path": "books/calculus-2/ch18-01a-surface-metric.md",
+        "heading": "Panjang, sudut, dan konformitas (CII18.04)"
+      }
+    ],
+    "audit": "Parametric sphere/torus/rotation/helicoid, poles and seam, Mercator domain and loxodrome. Actual source-page and exercise-family reread, original derivations and answer checks.",
+    "assessment": "65 original solved exercises and evaluation, separate answers."
+  },
+  "CII18.03": {
+    "source_pages": "R5b §7.4 hlm.276–284; LA08/13 prasyarat",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch18-01a-surface-metric.md",
+        "heading": "Bentuk fundamental pertama: matriks metrik (CII18.03)"
+      },
+      {
+        "path": "books/calculus-2/ch18-01a-surface-metric.md",
+        "heading": "Panjang, sudut, dan konformitas (CII18.04)"
+      }
+    ],
+    "audit": "First fundamental Gram SPD and coordinate congruence, curve length and angle. Actual source-page and exercise-family reread, original derivations and answer checks.",
+    "assessment": "65 original solved exercises and evaluation, separate answers."
+  },
+  "CII18.04": {
+    "source_pages": "R5b §7.4 hlm.276–284",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch18-01a-surface-metric.md",
+        "heading": "Panjang, sudut, dan konformitas (CII18.04)"
+      }
+    ],
+    "audit": "Angle and coordinate orthogonality, conformal equivalence proportional metric, Mercator and domain. Actual source-page and exercise-family reread, original derivations and answer checks.",
+    "assessment": "65 original solved exercises and evaluation, separate answers."
+  },
+  "CII18.05": {
+    "source_pages": "R5b §7.4 hlm.276–284",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch18-01a-surface-metric.md",
+        "heading": "Elemen luas dan integrasi atas permukaan (CII18.05)"
+      }
+    ],
+    "audit": "Area density square root det Gram, change of chart covariance, multiplicity and scalar surface integral; Schwarz lantern caution. Actual source-page and exercise-family reread, original derivations and answer checks.",
+    "assessment": "65 original solved exercises and evaluation, separate answers."
+  },
+  "CII18.06": {
+    "source_pages": "R5b §7.5 hlm.284–291",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch18-01b-normal-curvature.md",
+        "heading": "6. Bentuk fundamental kedua"
+      }
+    ],
+    "audit": "Second form via second jet and orientation incl revolution and graph. Actual source-page and exercise-family reread, original derivations and answer checks.",
+    "assessment": "68 original solved exercises and evaluation, separate answers."
+  },
+  "CII18.07": {
+    "source_pages": "R5b §7.5 hlm.284–291",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch18-01b-normal-curvature.md",
+        "heading": "7. Kelengkungan normal dan independensi dari pilihan kurva"
+      }
+    ],
+    "audit": "Normal curvature II/I and independence of path/reparameter; graph/revolution examples. Actual source-page and exercise-family reread, original derivations and answer checks.",
+    "assessment": "68 original solved exercises and evaluation, separate answers."
+  },
+  "CII18.08": {
+    "source_pages": "R5b §§7.5–7.6 hlm.284–296; LA10/13 prasyarat",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch18-01b-normal-curvature.md",
+        "heading": "8. Kelengkungan utama melalui masalah eigen umum"
+      }
+    ],
+    "audit": "Generalized eigenproblem with SPD I, G-selfadjoint whitening and repeated principal directions. Actual source-page and exercise-family reread, original derivations and answer checks.",
+    "assessment": "68 original solved exercises and evaluation, separate answers."
+  },
+  "CII18.09": {
+    "source_pages": "R5b §7.6 hlm.291–296",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch18-01b-normal-curvature.md",
+        "heading": "9. Arah utama dan rumus Euler"
+      }
+    ],
+    "audit": "Euler formula proof with metric orthonormal principal directions, normal curvature extrema. Actual source-page and exercise-family reread, original derivations and answer checks.",
+    "assessment": "68 original solved exercises and evaluation, separate answers."
+  },
+  "CII18.10": {
+    "source_pages": "R5b §7.6 hlm.291–296",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch18-01b-normal-curvature.md",
+        "heading": "10. Kelengkungan Gaussian dan perubahan koordinat"
+      },
+      {
+        "path": "books/calculus-2/ch18-01b-normal-curvature.md",
+        "heading": "11. Contoh permukaan dan klasifikasi lokal"
+      }
+    ],
+    "audit": "Gaussian determinant ratio, orientation invariance signs and classification boundaries. Actual source-page and exercise-family reread, original derivations and answer checks.",
+    "assessment": "68 original solved exercises and evaluation, separate answers."
+  },
+  "CII18.11": {
+    "source_pages": "R5b §7.6 hlm.291–296",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch18-01b-normal-curvature.md",
+        "heading": "11. Contoh permukaan dan klasifikasi lokal"
+      }
+    ],
+    "audit": "Tangent physical-coordinate IFT local graph and quadratic Taylor not exact, torus sign and degeneracy. Actual source-page and exercise-family reread, original derivations and answer checks.",
+    "assessment": "68 original solved exercises and evaluation, separate answers."
+  },
+  "CII18.12": {
+    "source_pages": "R5b §§7.3–7.6 hlm.268–296",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch18-01c-mastery.md",
+        "heading": "2. Soal utama"
+      },
+      {
+        "path": "books/calculus-2/ch18-01c-mastery.md",
+        "heading": "3. Tantangan opsional"
+      },
+      {
+        "path": "books/calculus-2/ch18-01c-mastery.md",
+        "heading": "9. Gerbang penguasaan dan sumber"
+      }
+    ],
+    "audit": "24+4 original solved evaluations including metric, sphere/cylinder/torus, curvature Euler and chart rank. Actual source-page and exercise-family reread, original derivations and answer checks.",
+    "assessment": "28 original solved exercises and evaluation, separate answers."
   }
 }

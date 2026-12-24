@@ -1,6 +1,6 @@
 # Peta cakupan Calculus II
 
-**CII-v1 — 245 unit pedagogis dalam 24 bab; 161/245 unit telah memiliki bukti naskah.**
+**CII-v1 — 245 unit pedagogis dalam 24 bab; 183/245 unit telah memiliki bukti naskah.**
 
 Penyebut dibekukan dari lingkup yang dipetakan melalui pembacaan halaman sumber aktual, bukan dari jumlah halaman, jumlah soal, atau target persentase. Satu unit adalah kelompok konsep, metode, pembuktian, keluarga latihan dan kasus batas yang berbeda. Setiap unit terbit membutuhkan pembacaan lengkap halaman yang relevan, uraian orisinal, contoh/noncontoh, latihan dan solusi, lalu pemeriksaan bukti. Peta ini tidak menyatakan bahwa seluruh teks yang dipetakan telah selesai ditulis atau diaudit semantik. Beberapa bab R4 yang dicross-check melalui bagian aktual (20,22–24) memerlukan pembacaan penuh latihan saat unit ditutup.
 
@@ -47,15 +47,15 @@ Ini merupakan satu domain akhir matematika dari lima domain yang diminta. Lingku
 | CII14 — Irasionalitas, transendensi dan batas heuristik | 9 | 9 | 0 |
 | CII15 — Lapangan dan konstruksi bilangan real | 9 | 9 | 0 |
 | CII16 — Kalkulus multivariabel: turunan, Hessian dan fungsi invers | 12 | 12 | 0 |
-| CII17 — Integral berganda dan perubahan koordinat | 10 | 0 | 10 |
-| CII18 — Permukaan, metric, integral permukaan dan kelengkungan | 12 | 0 | 12 |
+| CII17 — Integral berganda dan perubahan koordinat | 10 | 10 | 0 |
+| CII18 — Permukaan, metric, integral permukaan dan kelengkungan | 12 | 12 | 0 |
 | CII19 — Bilangan kompleks lanjutan dan fungsi kompleks | 9 | 0 | 9 |
 | CII20 — Deret kompleks, fungsi elementer dan asimtotik | 11 | 0 | 11 |
 | CII21 — Persamaan diferensial skalar dan pengantar PDE | 11 | 0 | 11 |
 | CII22 — Sistem diferensial linear homogen dan matrix exponential | 11 | 0 | 11 |
 | CII23 — Sistem berubah koefisien, periodik dan Hamiltonian | 12 | 0 | 12 |
 | CII24 — Sintesis Calculus II dan gerbang akhir | 8 | 0 | 8 |
-| **Total** | **245** | **161** | **84** |
+| **Total** | **245** | **183** | **62** |
 
 ## Rincian unit
 
@@ -306,33 +306,33 @@ Tingkat **pendalaman** berarti konsep/metode/pembuktian baru atau aplikasi subst
 
 | ID | Sasaran | Tingkat | Sumber cetak | Status |
 |---|---|---|---|---|
-| CII17.01 | Double integral via partition/Riemann sums on rectangle, signed volume and Fubini continuous proof | pendalaman | R6 Ch14 hlm.323–326; R5b §7.2 hlm.263–268 | Terbuka |
-| CII17.02 | Iterated integrals variable limits/Type I-II regions and changing order, piecewise | pendalaman | R6 Ch14 hlm.323–326; R5b §7.2 hlm.263–268 | Terbuka |
-| CII17.03 | Triple integrals, region slicing and order/solid volume, cross sections earlier | pendalaman | R6 Ch14 hlm.323–326; R5b §7.2 hlm.263–268 | Terbuka |
-| CII17.04 | Jacobian change variables theorem rationale via linear approximation/volume, |det| and orientation | pendalaman | R5b §7.2 hlm.263–268 | Terbuka |
-| CII17.05 | Polar integration r dr dθ, sector/range, multiple coverage and radial integrals | pendalaman | R5b §7.2 hlm.263–268; R6 Ch14 hlm.314–326 | Terbuka |
-| CII17.06 | Cylindrical and spherical Jacobians with ρ,φ bounds and singularities | pendalaman | R5b §7.2 hlm.263–268; R6 Ch14 hlm.314–326 | Terbuka |
-| CII17.07 | Linear ellipsoid/cylinder/parallelogram transforms, density and normalization | pendalaman | R5b §7.2 hlm.263–268 | Terbuka |
-| CII17.08 | Improper multiple integral positive and exhaustion, Gaussian integral via polar and gamma half | pendalaman | R4 Ch19 hlm.388–398; R5b §7.2 hlm.263–268 | Terbuka |
-| CII17.09 | Volume intersection cylinders, weighted mass/centroid and region splitting | pendalaman | R4 Ch19 Appendix hlm.402–408; R6 Ch10,14 hlm.219–240,323–326 | Terbuka |
-| CII17.10 | Asesmen double/triple, Jacobian, region/density and Gaussian | asesmen | R6 Ch14 hlm.323–326; R5b §7.2 hlm.263–268; R4 Ch19 hlm.388–408 | Terbuka |
+| CII17.01 | Double integral via partition/Riemann sums on rectangle, signed volume and Fubini continuous proof | pendalaman | R6 Ch14 hlm.323–326; R5b §7.2 hlm.263–268 | Terbit: [CII17 A](ch17-01a-multiple-integrals.md) |
+| CII17.02 | Iterated integrals variable limits/Type I-II regions and changing order, piecewise | pendalaman | R6 Ch14 hlm.323–326; R5b §7.2 hlm.263–268 | Terbit: [CII17 A](ch17-01a-multiple-integrals.md) |
+| CII17.03 | Triple integrals, region slicing and order/solid volume, cross sections earlier | pendalaman | R6 Ch14 hlm.323–326; R5b §7.2 hlm.263–268 | Terbit: [CII17 A](ch17-01a-multiple-integrals.md) |
+| CII17.04 | Jacobian change variables theorem rationale via linear approximation/volume, |det| and orientation | pendalaman | R5b §7.2 hlm.263–268 | Terbit: [CII17 A](ch17-01a-multiple-integrals.md) |
+| CII17.05 | Polar integration r dr dθ, sector/range, multiple coverage and radial integrals | pendalaman | R5b §7.2 hlm.263–268; R6 Ch14 hlm.314–326 | Terbit: [CII17 A](ch17-01a-multiple-integrals.md) |
+| CII17.06 | Cylindrical and spherical Jacobians with ρ,φ bounds and singularities | pendalaman | R5b §7.2 hlm.263–268; R6 Ch14 hlm.314–326 | Terbit: [CII17 B](ch17-01b-change-variables-gaussian.md) |
+| CII17.07 | Linear ellipsoid/cylinder/parallelogram transforms, density and normalization | pendalaman | R5b §7.2 hlm.263–268 | Terbit: [CII17 B](ch17-01b-change-variables-gaussian.md) |
+| CII17.08 | Improper multiple integral positive and exhaustion, Gaussian integral via polar and gamma half | pendalaman | R4 Ch19 hlm.388–398; R5b §7.2 hlm.263–268 | Terbit: [CII17 B](ch17-01b-change-variables-gaussian.md) |
+| CII17.09 | Volume intersection cylinders, weighted mass/centroid and region splitting | pendalaman | R4 Ch19 Appendix hlm.402–408; R6 Ch10,14 hlm.219–240,323–326 | Terbit: [CII17 B](ch17-01b-change-variables-gaussian.md) |
+| CII17.10 | Asesmen double/triple, Jacobian, region/density and Gaussian | asesmen | R6 Ch14 hlm.323–326; R5b §7.2 hlm.263–268; R4 Ch19 hlm.388–408 | Terbit: [CII17 C](ch17-01c-mastery.md) |
 
 ### CII18 — Permukaan, metric, integral permukaan dan kelengkungan
 
 | ID | Sasaran | Tingkat | Sumber cetak | Status |
 |---|---|---|---|---|
-| CII18.01 | Regular parametrized surface chart rank2, tangent plane cross product, orientation and chart transitions | pendalaman | R5b §7.3 hlm.268–276 | Terbuka |
-| CII18.02 | Coordinate examples sphere/torus/revolution/helicoid/Mercator, seam/pole & nonunique coordinates | pendalaman | R5b §7.3 hlm.268–276 | Terbuka |
-| CII18.03 | First fundamental form Gram metric E,F,G, positive definiteness, curve length on surface | pendalaman | R5b §7.4 hlm.276–284; LA08/13 prasyarat | Terbuka |
-| CII18.04 | Angles and orthogonal coordinate iff F=0, conformal factor and Mercator/loxodrome caveats | pendalaman | R5b §7.4 hlm.276–284 | Terbuka |
-| CII18.05 | Surface area element sqrt(EG−F²), local parallelogram limit, injectivity/multiplicity and surface scalar integrals | pendalaman | R5b §7.4 hlm.276–284 | Terbuka |
-| CII18.06 | Second fundamental form L,M,N, normal displacement through second jet and oriented normal | pendalaman | R5b §7.5 hlm.284–291 | Terbuka |
-| CII18.07 | Normal curvature II/I and path independence given tangent direction, graph/revolution examples | pendalaman | R5b §7.5 hlm.284–291 | Terbuka |
-| CII18.08 | Principal curvatures/directions generalized symmetric eigenproblem relative I-metric; sign and repetition | pendalaman | R5b §§7.5–7.6 hlm.284–296; LA10/13 prasyarat | Terbuka |
-| CII18.09 | Euler formula normal curvature and true orthogonality of directions, sphere/cylinder/plane | pendalaman | R5b §7.6 hlm.291–296 | Terbuka |
-| CII18.10 | Gaussian curvature determinant ratio, elliptic/hyperbolic/parabolic/flat/umbilic, orientation invariance | pendalaman | R5b §7.6 hlm.291–296 | Terbuka |
-| CII18.11 | Local graph quadratic model via IFT and physical tangent coordinates, torus sign/degenerate cases | pendalaman | R5b §7.6 hlm.291–296 | Terbuka |
-| CII18.12 | Asesmen regular surface, metric, area, second form and curvature | asesmen | R5b §§7.3–7.6 hlm.268–296 | Terbuka |
+| CII18.01 | Regular parametrized surface chart rank2, tangent plane cross product, orientation and chart transitions | pendalaman | R5b §7.3 hlm.268–276 | Terbit: [CII18 A](ch18-01a-surface-metric.md) |
+| CII18.02 | Coordinate examples sphere/torus/revolution/helicoid/Mercator, seam/pole & nonunique coordinates | pendalaman | R5b §7.3 hlm.268–276 | Terbit: [CII18 A](ch18-01a-surface-metric.md) |
+| CII18.03 | First fundamental form Gram metric E,F,G, positive definiteness, curve length on surface | pendalaman | R5b §7.4 hlm.276–284; LA08/13 prasyarat | Terbit: [CII18 A](ch18-01a-surface-metric.md) |
+| CII18.04 | Angles and orthogonal coordinate iff F=0, conformal factor and Mercator/loxodrome caveats | pendalaman | R5b §7.4 hlm.276–284 | Terbit: [CII18 A](ch18-01a-surface-metric.md) |
+| CII18.05 | Surface area element sqrt(EG−F²), local parallelogram limit, injectivity/multiplicity and surface scalar integrals | pendalaman | R5b §7.4 hlm.276–284 | Terbit: [CII18 A](ch18-01a-surface-metric.md) |
+| CII18.06 | Second fundamental form L,M,N, normal displacement through second jet and oriented normal | pendalaman | R5b §7.5 hlm.284–291 | Terbit: [CII18 B](ch18-01b-normal-curvature.md) |
+| CII18.07 | Normal curvature II/I and path independence given tangent direction, graph/revolution examples | pendalaman | R5b §7.5 hlm.284–291 | Terbit: [CII18 B](ch18-01b-normal-curvature.md) |
+| CII18.08 | Principal curvatures/directions generalized symmetric eigenproblem relative I-metric; sign and repetition | pendalaman | R5b §§7.5–7.6 hlm.284–296; LA10/13 prasyarat | Terbit: [CII18 B](ch18-01b-normal-curvature.md) |
+| CII18.09 | Euler formula normal curvature and true orthogonality of directions, sphere/cylinder/plane | pendalaman | R5b §7.6 hlm.291–296 | Terbit: [CII18 B](ch18-01b-normal-curvature.md) |
+| CII18.10 | Gaussian curvature determinant ratio, elliptic/hyperbolic/parabolic/flat/umbilic, orientation invariance | pendalaman | R5b §7.6 hlm.291–296 | Terbit: [CII18 B](ch18-01b-normal-curvature.md) |
+| CII18.11 | Local graph quadratic model via IFT and physical tangent coordinates, torus sign/degenerate cases | pendalaman | R5b §7.6 hlm.291–296 | Terbit: [CII18 B](ch18-01b-normal-curvature.md) |
+| CII18.12 | Asesmen regular surface, metric, area, second form and curvature | asesmen | R5b §§7.3–7.6 hlm.268–296 | Terbit: [CII18 C](ch18-01c-mastery.md) |
 
 ### CII19 — Bilangan kompleks lanjutan dan fungsi kompleks
 
