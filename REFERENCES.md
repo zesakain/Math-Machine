@@ -2,6 +2,8 @@
 
 Buku ini merupakan satu karya ajar orisinal dengan sumber akademik yang dinyatakan secara terbuka. Kredit ditulis pada bagian yang memakai suatu konsep, metode, konvensi, sejarah, atau cakupan referensi, kemudian dicatat dalam register ini. Jangan mengutip halaman yang belum diperiksa. Nomor halaman adalah nomor cetak buku, bukan nomor halaman penampil PDF, kecuali disebut sebaliknya.
 
+**Cara membaca status:** ringkasan sumber utama menunjukkan status terbaru. Catatan pemakaian pada setiap bab di bawah mempertahankan konteks penulisan sewaktu bab tersebut disusun. Untuk status lengkap saat ini gunakan [ledger bukti per locator](books/basic-math/coverage-evidence.json).
+
 ## Sumber utama fondasi
 
 ### R1
@@ -44,13 +46,13 @@ Bacaan lanjutan di atas belum menjadi sumber kutipan pada Bab 0.1–1.2. Setiap 
 
 Serge Lang dan Gene Murrow. *Geometry: A High School Course*, edisi kedua, Springer New York, 1988. [Halaman resmi penerbit dan daftar isi](https://link.springer.com/book/10.1007/978-1-4757-2022-8). Edisi pertama tahun 1983 berbeda penomoran halaman.
 
-- **Diperiksa:** PDF edisi kedua, halaman judul/hak cipta, daftar isi hlm. v–vii, Introduction hlm. ix–xii, Bab 1 §1–2 hlm. 1–12 (PDF halaman 4–24 sesuai bagian). Seluruh 55 seksi dalam 12 bab telah dipetakan ulang dengan nomor halaman awal; sisa bab belum dibaca penuh.
+- **Diperiksa:** PDF edisi kedua, halaman judul/hak cipta, daftar isi hlm. v–vii, Introduction hlm. ix–xii, seluruh Bab 1–12 (55 seksi, hlm. 1–389 hingga indeks). Halaman aktual, metode dan konsep setiap seksi tercatat pada [ledger bukti](books/basic-math/coverage-evidence.json).
 - **Peran:** referensi utama tambahan untuk geometri pada Basic Math, terutama dasar jarak dan sudut, koordinat dan luas, Pythagoras, segitiga, poligon, kongruensi dan kesebangunan, volume, vektor geometris serta transformasi/isometri.
-- **Digunakan:** [Bab 5.1](books/basic-math/geometry/ch05-01-points-lines-distance.md); definisi dan metode pedagogis dirujuk di subbagian. Tidak ada salinan PDF atau gambar buku dimuat di repo.
+- **Digunakan:** seluruh [High School Geometry](books/basic-math/geometry/README.md) pada Basic Math, Bab 5.1–10.2 B. Definisi, pembuktian dan metode pedagogis dirujuk di bagian terkait. Tidak ada salinan PDF atau gambar buku dimuat dalam repositori.
 
 ## Pemetaan cakupan berdasarkan daftar isi
 
-[Peta Basic Math](books/basic-math/README.md) memetakan semua bab dan bagian R1 serta seluruh bab ajar, lampiran, dan glosarium R2 ke urutan orisinal Math-Machine. [Peta geometri](books/basic-math/geometry/README.md) memetakan 55 seksi R8. [Audit 1:1](books/basic-math/COVERAGE.md) mencocokkan 68 unit R1 dari daftar isi + 1 seksi pada tubuh buku (I.5), 119 seksi R2, 55 seksi R8, serta 12 komponen tambahan R2. Ini adalah kredit cakupan dari daftar isi dan koreksi heading tubuh buku, bukan pernyataan bahwa materi seluruh buku telah dibaca ataupun seluruh naskah sudah ditulis. Pada masing-masing installment, baca bagian sumber yang relevan dan catat halaman spesifik beserta kontribusinya.
+[Peta Basic Math](books/basic-math/README.md) dan [peta geometri](books/basic-math/geometry/README.md) menunjukkan naskah untuk seluruh sumber R1, R2 dan R8. [Audit 1:1](books/basic-math/COVERAGE.md) memetakan 243 unit kurikulum dan 12 komponen tambahan R2, dengan 255/255 entri bukti aktual tercatat. Catatan per installment yang tertera di bawah bersifat historis: penyebutan seksi yang belum selesai pada checkpoint lama tidak meniadakan bukti penyelesaian terbaru dalam ledger.
 
 ## Sumber sejarah serta etimologi yang digunakan
 
