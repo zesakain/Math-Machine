@@ -10900,5 +10900,255 @@
       }
     ],
     "audit": "R1 §§1.1–1.2 hlm.5–14 (PDF 21–30 hingga §3) dibaca utuh termasuk seluruh 23 soal §2. Visual hlm.13 memastikan OCR exercise9 adalah x+w, bukan z+w, dan nilai −7 benar. Audit silang 0.1,1.2 (existing full original chapters) plus supplement: integer/nature/zero/origin/unit, temperature and signed year/time convention (astronomical vs historical chronology), addition signed and movement, N1–N2, unary minus not necessarily negative and alternating signs, integer closure, N3 inverse uniqueness, N4 double opposite, N5 negated sum **addition-only** not multiplying by −1, positivity assumptions and negative sum proof, subtraction convention and all rearrangement styles, nested signs, all equation forms and cancellation/zero. 12+28 tambahan original reinforcement with answers; existing chapters provide broader practice. Kedua locator ditutup tanpa menduplikasi locator yang sebelumnya sudah selesai."
+  },
+  "R1 12.1": {
+    "source_pages": "281–291",
+    "manuscript": [
+      {
+        "path": "books/basic-math/ch11-02-analytic-conics.md",
+        "heading": "1. Grafik adalah himpunan solusi, bukan goresan"
+      },
+      {
+        "path": "books/basic-math/ch11-02-analytic-conics.md",
+        "heading": "2. Garis: sintesis aljabar dan koordinat"
+      },
+      {
+        "path": "books/basic-math/ch11-02-analytic-conics.md",
+        "heading": "3. Parabola: kuadrat, translasinya dan orientasi"
+      },
+      {
+        "path": "books/basic-math/ch11-02-analytic-conics.md",
+        "heading": "4. Elips: mixed dilation dan persamaan kanonik"
+      },
+      {
+        "path": "books/basic-math/ch11-02-analytic-conics.md",
+        "heading": "5. Hiperbola rectangular: reciprocal, domain dan asimtot"
+      },
+      {
+        "path": "books/basic-math/ch11-02-analytic-conics.md",
+        "heading": "6. Rotasi hiperbola, selisih kuadrat, dan dilatasi"
+      },
+      {
+        "path": "books/basic-math/ch11-02-analytic-conics.md",
+        "heading": "7. Unified classification and proof strategy"
+      },
+      {
+        "path": "books/basic-math/ch11-02-analytic-conics.md",
+        "heading": "8. Latihan bertingkat"
+      },
+      {
+        "path": "books/basic-math/ch11-02-analytic-conics.md",
+        "heading": "9. Pembahasan latihan"
+      },
+      {
+        "path": "books/basic-math/ch11-02-analytic-conics.md",
+        "heading": "10. Evaluasi mandiri"
+      },
+      {
+        "path": "books/basic-math/ch11-02-analytic-conics.md",
+        "heading": "11. Pembahasan evaluasi dan audit"
+      }
+    ],
+    "audit": "R1 Bab12 §§1–5 hlm.281–310 (PDF297–326 hingga Part Four) dibaca utuh; visual hlm.298,300,304–306 verifies ellipse inverse y=u/b typo actually printed, correct v/b, complete exercise families. §1 all lines intercept/fraction/irrational/vertical/horizontal, slope anchors/domain, parameter slope D, parallel/unique, line pair and line-circle both cases. §2 parabola both axes, completed squares and shifts, positive/nonnegative at x=0, horizontal/vertical sign and circle mixture, intersections; focus/directrix/optical ideal extension. §3 mixed dilation forward/inverse ellipse, translated/normalized axes/endpoints, 12 ellipse variations and line intersections; focal extension. §4 26 reciprocal graph variants including chained rational numerator division, c=0/holes and sign/center/asymptote, exact line intersections, magnitude vs signed model. §5 proof both directions rotation xy=c±π/4, ±3π/4, sign, vertices, r scaling/commutativity, asymptote and focus extension. 237 latihan,25 evaluasi,262 pembahasan,181 coordinate/identity exact checks;5 SVG."
+  },
+  "R1 12.2": {
+    "source_pages": "291–297",
+    "manuscript": [
+      {
+        "path": "books/basic-math/ch11-02-analytic-conics.md",
+        "heading": "1. Grafik adalah himpunan solusi, bukan goresan"
+      },
+      {
+        "path": "books/basic-math/ch11-02-analytic-conics.md",
+        "heading": "2. Garis: sintesis aljabar dan koordinat"
+      },
+      {
+        "path": "books/basic-math/ch11-02-analytic-conics.md",
+        "heading": "3. Parabola: kuadrat, translasinya dan orientasi"
+      },
+      {
+        "path": "books/basic-math/ch11-02-analytic-conics.md",
+        "heading": "4. Elips: mixed dilation dan persamaan kanonik"
+      },
+      {
+        "path": "books/basic-math/ch11-02-analytic-conics.md",
+        "heading": "5. Hiperbola rectangular: reciprocal, domain dan asimtot"
+      },
+      {
+        "path": "books/basic-math/ch11-02-analytic-conics.md",
+        "heading": "6. Rotasi hiperbola, selisih kuadrat, dan dilatasi"
+      },
+      {
+        "path": "books/basic-math/ch11-02-analytic-conics.md",
+        "heading": "7. Unified classification and proof strategy"
+      },
+      {
+        "path": "books/basic-math/ch11-02-analytic-conics.md",
+        "heading": "8. Latihan bertingkat"
+      },
+      {
+        "path": "books/basic-math/ch11-02-analytic-conics.md",
+        "heading": "9. Pembahasan latihan"
+      },
+      {
+        "path": "books/basic-math/ch11-02-analytic-conics.md",
+        "heading": "10. Evaluasi mandiri"
+      },
+      {
+        "path": "books/basic-math/ch11-02-analytic-conics.md",
+        "heading": "11. Pembahasan evaluasi dan audit"
+      }
+    ],
+    "audit": "R1 Bab12 §§1–5 hlm.281–310 (PDF297–326 hingga Part Four) dibaca utuh; visual hlm.298,300,304–306 verifies ellipse inverse y=u/b typo actually printed, correct v/b, complete exercise families. §1 all lines intercept/fraction/irrational/vertical/horizontal, slope anchors/domain, parameter slope D, parallel/unique, line pair and line-circle both cases. §2 parabola both axes, completed squares and shifts, positive/nonnegative at x=0, horizontal/vertical sign and circle mixture, intersections; focus/directrix/optical ideal extension. §3 mixed dilation forward/inverse ellipse, translated/normalized axes/endpoints, 12 ellipse variations and line intersections; focal extension. §4 26 reciprocal graph variants including chained rational numerator division, c=0/holes and sign/center/asymptote, exact line intersections, magnitude vs signed model. §5 proof both directions rotation xy=c±π/4, ±3π/4, sign, vertices, r scaling/commutativity, asymptote and focus extension. 237 latihan,25 evaluasi,262 pembahasan,181 coordinate/identity exact checks;5 SVG."
+  },
+  "R1 12.3": {
+    "source_pages": "297–300",
+    "manuscript": [
+      {
+        "path": "books/basic-math/ch11-02-analytic-conics.md",
+        "heading": "1. Grafik adalah himpunan solusi, bukan goresan"
+      },
+      {
+        "path": "books/basic-math/ch11-02-analytic-conics.md",
+        "heading": "2. Garis: sintesis aljabar dan koordinat"
+      },
+      {
+        "path": "books/basic-math/ch11-02-analytic-conics.md",
+        "heading": "3. Parabola: kuadrat, translasinya dan orientasi"
+      },
+      {
+        "path": "books/basic-math/ch11-02-analytic-conics.md",
+        "heading": "4. Elips: mixed dilation dan persamaan kanonik"
+      },
+      {
+        "path": "books/basic-math/ch11-02-analytic-conics.md",
+        "heading": "5. Hiperbola rectangular: reciprocal, domain dan asimtot"
+      },
+      {
+        "path": "books/basic-math/ch11-02-analytic-conics.md",
+        "heading": "6. Rotasi hiperbola, selisih kuadrat, dan dilatasi"
+      },
+      {
+        "path": "books/basic-math/ch11-02-analytic-conics.md",
+        "heading": "7. Unified classification and proof strategy"
+      },
+      {
+        "path": "books/basic-math/ch11-02-analytic-conics.md",
+        "heading": "8. Latihan bertingkat"
+      },
+      {
+        "path": "books/basic-math/ch11-02-analytic-conics.md",
+        "heading": "9. Pembahasan latihan"
+      },
+      {
+        "path": "books/basic-math/ch11-02-analytic-conics.md",
+        "heading": "10. Evaluasi mandiri"
+      },
+      {
+        "path": "books/basic-math/ch11-02-analytic-conics.md",
+        "heading": "11. Pembahasan evaluasi dan audit"
+      }
+    ],
+    "audit": "R1 Bab12 §§1–5 hlm.281–310 (PDF297–326 hingga Part Four) dibaca utuh; visual hlm.298,300,304–306 verifies ellipse inverse y=u/b typo actually printed, correct v/b, complete exercise families. §1 all lines intercept/fraction/irrational/vertical/horizontal, slope anchors/domain, parameter slope D, parallel/unique, line pair and line-circle both cases. §2 parabola both axes, completed squares and shifts, positive/nonnegative at x=0, horizontal/vertical sign and circle mixture, intersections; focus/directrix/optical ideal extension. §3 mixed dilation forward/inverse ellipse, translated/normalized axes/endpoints, 12 ellipse variations and line intersections; focal extension. §4 26 reciprocal graph variants including chained rational numerator division, c=0/holes and sign/center/asymptote, exact line intersections, magnitude vs signed model. §5 proof both directions rotation xy=c±π/4, ±3π/4, sign, vertices, r scaling/commutativity, asymptote and focus extension. 237 latihan,25 evaluasi,262 pembahasan,181 coordinate/identity exact checks;5 SVG."
+  },
+  "R1 12.4": {
+    "source_pages": "300–305",
+    "manuscript": [
+      {
+        "path": "books/basic-math/ch11-02-analytic-conics.md",
+        "heading": "1. Grafik adalah himpunan solusi, bukan goresan"
+      },
+      {
+        "path": "books/basic-math/ch11-02-analytic-conics.md",
+        "heading": "2. Garis: sintesis aljabar dan koordinat"
+      },
+      {
+        "path": "books/basic-math/ch11-02-analytic-conics.md",
+        "heading": "3. Parabola: kuadrat, translasinya dan orientasi"
+      },
+      {
+        "path": "books/basic-math/ch11-02-analytic-conics.md",
+        "heading": "4. Elips: mixed dilation dan persamaan kanonik"
+      },
+      {
+        "path": "books/basic-math/ch11-02-analytic-conics.md",
+        "heading": "5. Hiperbola rectangular: reciprocal, domain dan asimtot"
+      },
+      {
+        "path": "books/basic-math/ch11-02-analytic-conics.md",
+        "heading": "6. Rotasi hiperbola, selisih kuadrat, dan dilatasi"
+      },
+      {
+        "path": "books/basic-math/ch11-02-analytic-conics.md",
+        "heading": "7. Unified classification and proof strategy"
+      },
+      {
+        "path": "books/basic-math/ch11-02-analytic-conics.md",
+        "heading": "8. Latihan bertingkat"
+      },
+      {
+        "path": "books/basic-math/ch11-02-analytic-conics.md",
+        "heading": "9. Pembahasan latihan"
+      },
+      {
+        "path": "books/basic-math/ch11-02-analytic-conics.md",
+        "heading": "10. Evaluasi mandiri"
+      },
+      {
+        "path": "books/basic-math/ch11-02-analytic-conics.md",
+        "heading": "11. Pembahasan evaluasi dan audit"
+      }
+    ],
+    "audit": "R1 Bab12 §§1–5 hlm.281–310 (PDF297–326 hingga Part Four) dibaca utuh; visual hlm.298,300,304–306 verifies ellipse inverse y=u/b typo actually printed, correct v/b, complete exercise families. §1 all lines intercept/fraction/irrational/vertical/horizontal, slope anchors/domain, parameter slope D, parallel/unique, line pair and line-circle both cases. §2 parabola both axes, completed squares and shifts, positive/nonnegative at x=0, horizontal/vertical sign and circle mixture, intersections; focus/directrix/optical ideal extension. §3 mixed dilation forward/inverse ellipse, translated/normalized axes/endpoints, 12 ellipse variations and line intersections; focal extension. §4 26 reciprocal graph variants including chained rational numerator division, c=0/holes and sign/center/asymptote, exact line intersections, magnitude vs signed model. §5 proof both directions rotation xy=c±π/4, ±3π/4, sign, vertices, r scaling/commutativity, asymptote and focus extension. 237 latihan,25 evaluasi,262 pembahasan,181 coordinate/identity exact checks;5 SVG."
+  },
+  "R1 12.5": {
+    "source_pages": "305–310",
+    "manuscript": [
+      {
+        "path": "books/basic-math/ch11-02-analytic-conics.md",
+        "heading": "1. Grafik adalah himpunan solusi, bukan goresan"
+      },
+      {
+        "path": "books/basic-math/ch11-02-analytic-conics.md",
+        "heading": "2. Garis: sintesis aljabar dan koordinat"
+      },
+      {
+        "path": "books/basic-math/ch11-02-analytic-conics.md",
+        "heading": "3. Parabola: kuadrat, translasinya dan orientasi"
+      },
+      {
+        "path": "books/basic-math/ch11-02-analytic-conics.md",
+        "heading": "4. Elips: mixed dilation dan persamaan kanonik"
+      },
+      {
+        "path": "books/basic-math/ch11-02-analytic-conics.md",
+        "heading": "5. Hiperbola rectangular: reciprocal, domain dan asimtot"
+      },
+      {
+        "path": "books/basic-math/ch11-02-analytic-conics.md",
+        "heading": "6. Rotasi hiperbola, selisih kuadrat, dan dilatasi"
+      },
+      {
+        "path": "books/basic-math/ch11-02-analytic-conics.md",
+        "heading": "7. Unified classification and proof strategy"
+      },
+      {
+        "path": "books/basic-math/ch11-02-analytic-conics.md",
+        "heading": "8. Latihan bertingkat"
+      },
+      {
+        "path": "books/basic-math/ch11-02-analytic-conics.md",
+        "heading": "9. Pembahasan latihan"
+      },
+      {
+        "path": "books/basic-math/ch11-02-analytic-conics.md",
+        "heading": "10. Evaluasi mandiri"
+      },
+      {
+        "path": "books/basic-math/ch11-02-analytic-conics.md",
+        "heading": "11. Pembahasan evaluasi dan audit"
+      }
+    ],
+    "audit": "R1 Bab12 §§1–5 hlm.281–310 (PDF297–326 hingga Part Four) dibaca utuh; visual hlm.298,300,304–306 verifies ellipse inverse y=u/b typo actually printed, correct v/b, complete exercise families. §1 all lines intercept/fraction/irrational/vertical/horizontal, slope anchors/domain, parameter slope D, parallel/unique, line pair and line-circle both cases. §2 parabola both axes, completed squares and shifts, positive/nonnegative at x=0, horizontal/vertical sign and circle mixture, intersections; focus/directrix/optical ideal extension. §3 mixed dilation forward/inverse ellipse, translated/normalized axes/endpoints, 12 ellipse variations and line intersections; focal extension. §4 26 reciprocal graph variants including chained rational numerator division, c=0/holes and sign/center/asymptote, exact line intersections, magnitude vs signed model. §5 proof both directions rotation xy=c±π/4, ±3π/4, sign, vertices, r scaling/commutativity, asymptote and focus extension. 237 latihan,25 evaluasi,262 pembahasan,181 coordinate/identity exact checks;5 SVG."
   }
 }
