@@ -1,27 +1,27 @@
 # Audit cakupan 1:1 Basic Math
 
-**Hasil audit struktur: 242/242 unit terpetakan (100%).** Ini audit terhadap semua entri isi bernomor pada ketiga daftar isi sumber (ditambah Bab 4 R1 yang berdiri tanpa seksi). Ini **bukan** angka penyelesaian naskah atau klaim seluruh halaman sumber telah dibaca.
+**Hasil audit struktur: 243/243 unit kurikulum terpetakan.** Jumlah berdasarkan daftar isi tetap 242 (termasuk Bab 4 R1 tanpa seksi), namun pembacaan teks Interlude R1 hlm. 100–102 menemukan satu seksi tambahan: daftar isi menamai §4 Notation, tubuh buku menulis §4 Indices dan §5 Notation. Keduanya kini diwajibkan. Ini **bukan** angka penyelesaian naskah atau klaim seluruh halaman sumber telah dibaca.
 
-| Referensi | Unit yang wajib diajarkan | Terpetakan | Celah pada daftar isi |
+| Referensi | Unit yang wajib diajarkan | Terpetakan | Belum terpetakan |
 |---|---:|---:|---:|
-| R1 — Basic Mathematics | 68 | 68 | 0 |
+| R1 — Basic Mathematics (68 dari daftar isi + I.5) | 69 | 69 | 0 |
 | R2 — Elementary Algebra | 119 | 119 | 0 |
 | R8 — High School Geometry | 55 | 55 | 0 |
-| Total | 242 | 242 | 0 |
+| Total kurikulum | 243 | 243 | 0 |
 
-R2 juga memerlukan 11 paket pembahasan sumber (dipetakan di bawah), glosarium, kata pengantar dan indeks sebagai rujukan. Pendahuluan R1 dan R8 juga wajib diperhatikan. Bagian editorial bukan bab ajar, sehingga tidak ditambahkan ke 242. Latihan, bukti dan ilustrasi Math-Machine dibuat sendiri; "1:1" berarti kesetaraan konsep, metode, hasil, tingkat kedalaman dan tipe keterampilan, **bukan salin isi atau soal sumber**.
+R2 juga memerlukan 11 paket pembahasan sumber (dipetakan di bawah), glosarium, kata pengantar dan indeks sebagai rujukan. Pendahuluan R1 dan R8 juga wajib diperhatikan. Bagian editorial bukan bab ajar, sehingga tidak ditambahkan ke 243. Ledger memerlukan 255 entri dengan 12 komponen tambahan. Latihan, bukti dan ilustrasi Math-Machine dibuat sendiri; "1:1" berarti kesetaraan konsep, metode, hasil, tingkat kedalaman dan tipe keterampilan, **bukan salin isi atau soal sumber**.
 
 ## Cara membaca audit
 
-- ID memakai nomor bab/seksi sumber; I berarti interlude R1. Angka halaman merujuk awal tercetak dari daftar isi, tidak berarti seluruh rentang telah diperiksa.
+- ID memakai nomor bab/seksi sumber; I berarti interlude R1. Angka halaman merujuk awal tercetak dari daftar isi atau heading tubuh buku (R1 I.4–I.5); tidak berarti seluruh rentang telah diperiksa.
 - Unit merujuk [peta Basic Math](README.md). Huruf di unit geometri merujuk [peta geometri](geometry/README.md). E1–E11 adalah checkpoint gabungan untuk memastikan tujuan, evaluasi, ringkasan, latihan dan pembahasan R2 terpenuhi walaupun materi beberapa bab sumber disebar ke beberapa bab Math-Machine.
 - Satu seksi sumber dapat dipecah menjadi beberapa installment; konsep yang sama boleh terintegrasi tetapi harus tetap dapat dilacak ke setiap sumber.
-- Semua baris di bawah adalah kontrak cakupan. Bukti status selesai hanya sah bila tercatat halaman sumber aktual yang dibaca, target bagian naskah yang benar-benar tersedia, dan hasil pemeriksaan konsep/bukti/latihan. Tidak boleh menandai baris selesai hanya karena topiknya disebut. Bab 0.1, 0.2, 0.3, 1.1, 1.2, 1.3 A–B, 5.1 memiliki naskah. Lima belas seksi sumber sudah diperiksa utuh dan diberi bukti pada ledger: R1 1.3–1.5 dan R2 1.2–1.8, 5.2–5.6. R1 1.6 sudah dibaca penuh; model satuan/perjalanan/campuran telah diajarkan, tetapi identitas hasil bagi polinomial, parameter lingkaran dan jumlah geometri pada target lintas unit belum selesai; R2 2.5 dan 3.6 belum ditutup karena review rasional/real dilanjutkan. Catat bukti per unit di [ledger bukti](coverage-evidence.json).
+- Semua baris di bawah adalah kontrak cakupan. Bukti status selesai hanya sah bila tercatat halaman sumber aktual yang dibaca, target bagian naskah yang benar-benar tersedia, dan hasil pemeriksaan konsep/bukti/latihan. Tidak boleh menandai baris selesai hanya karena topiknya disebut. Bab 0.1, 0.2, 0.3, 1.1, 1.2, 1.3 A–B, 1.4, 5.1 memiliki naskah. Dua puluh satu seksi sumber sudah diperiksa utuh dan diberi bukti pada ledger: R1 1.3–1.5 dan I.1–I.5, R2 1.2–1.8, 2.2, 5.2–5.6. R1 1.6 sudah dibaca penuh; model satuan/perjalanan/campuran telah diajarkan, tetapi identitas hasil bagi polinomial, parameter lingkaran dan jumlah geometri pada target lintas unit belum selesai; R2 2.5 dan 3.6 belum ditutup karena review rasional/real dilanjutkan. Catat bukti per unit di [ledger bukti](coverage-evidence.json).
 - Sebelum tiap installment: baca seksi sumber lengkap (termasuk subjudul, definisi, proposisi, kasus batas, metode, jenis contoh dan soal). Untuk seksi panjang, buat checklist subkonsep, lanjutkan melalui beberapa installment, lalu verifikasi satu per satu. Sumber yang belum dibaca tetap terbuka. Sebelum beralih ke Precalculus, semua unit dan komponen evaluasi harus lolos pemeriksaan isi.
 
 ## R1 — Serge Lang, Basic Mathematics
 
-Edisi 1971, daftar isi hlm. xiii–xv dari [R1](../../REFERENCES.md#r1). Termasuk 17 bab, interlude (empat seksi), dan satu bab tanpa seksi eksplisit. Catatan pengantar juga diperiksa; rujukan indeks digunakan saat audit istilah.
+Edisi 1971, daftar isi hlm. xiii–xv dari [R1](../../REFERENCES.md#r1). Termasuk 17 bab, interlude (lima seksi pada tubuh buku), dan satu bab tanpa seksi eksplisit. Catatan pengantar juga diperiksa; rujukan indeks digunakan saat audit istilah.
 
 | ID sumber | Hlm. | Unit | Target orisinal |
 |---|---:|---|---|
@@ -41,7 +41,8 @@ Edisi 1971, daftar isi hlm. xiii–xv dari [R1](../../REFERENCES.md#r1). Termasu
 | R1 I.1 | 93 | 1.4 | Cara membaca pernyataan dan mengikuti argumen |
 | R1 I.2 | 94 | 1.4 | Logika, implikasi, negasi |
 | R1 I.3 | 99 | 1.4 | Set dan anggota |
-| R1 I.4 | 100 | 1.4 | Konvensi notasi |
+| R1 I.4 | 100 | 1.4 | Indeks, nilai yang dapat berulang, barisan berhingga dan koefisien polinomial (heading Indices pada tubuh buku) |
+| R1 I.5 | 102 | 1.4 | Konsistensi notasi lokal, deklarasi makna, simbol menurut peran, perbaikan notasi ambigu (seksi tubuh buku yang luput dari daftar isi) |
 | R1 5.1 | 107 | 5.1 | Jarak sebagai ukuran |
 | R1 5.2 | 110 | 5.2a | Definisi dan hitung sudut |
 | R1 5.3 | 120 | 6.2b | Teorema Pythagoras dan bukti |
@@ -109,7 +110,7 @@ Edisi 1971, daftar isi hlm. xiii–xv dari [R1](../../REFERENCES.md#r1). Termasu
 | R2 1.7 | 28 | 0.3 | Desimal dan nilai tempat, empat algoritme dan pergeseran, konversi dua arah, pembulatan 2/3 tempat dan bentuk campuran desimal |
 | R2 1.8 | 36 | 0.3 | Arti persen, konversi pecahan/desimal ke persen dan persen ke desimal termasuk >100%, pecahan persen dan basis |
 | R2 2.1 | 47 | E2 | Tujuan terukur untuk 0.1 / 1.1–1.2 / 2.1 / 2.3 |
-| R2 2.2 | 48 | 1.1 / 1.4 | Arti simbol, notasi dan konvensi |
+| R2 2.2 | 48 | 1.1 / 1.3 A–B / 1.4 | Variabel/konstanta tetap tak diketahui, notasi operasi/relasi, negasi dengan kasus kesamaan, pengelompokan termasuk garis pecahan, prioritas kiri-ke-kanan, translasi, evaluasi pecahan/desimal/nol dan formula hitungan/peluang yang diberikan |
 | R2 2.3 | 55 | 0.1 / 2.1 | Representasi bilangan real pada garis |
 | R2 2.4 | 63 | 1.2 / 2.1 | Sifat operasi real dan konsekuensinya |
 | R2 2.5 | 71 | 0.2 / 0.3 / 2.3 | Notasi eksponen, cakupan basis, kontra-contoh dan urutan operasi real/rasional |

@@ -13,7 +13,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 BASIC = ROOT / "books/basic-math"
 
-# Starting printed pages transcribed from the verified tables of contents.
+# Starting printed pages from verified contents and body headings.
+# Lang's TOC omits Interlude I.5 (Notation); the body has I.4 Indices and I.5 Notation.
 # R1 chapter 4 has no numbered subdivisions; I is the interlude.
 R1 = {
     "1": (5, 8, 14, 22, 26, 42),
@@ -33,7 +34,7 @@ R1 = {
     "15": (375, 380),
     "16": (383, 388, 396),
     "17": (401, 406, 409, 414, 418, 424),
-    "I": (93, 94, 99, 100),
+    "I": (93, 94, 99, 100, 102),
 }
 R2 = {
     "1": (7, 7, 11, 14, 18, 22, 28, 36),
@@ -141,7 +142,7 @@ def main() -> None:
         extra = set(observed) - set(expected)
         drift = {k: (expected[k], observed[k]) for k in expected.keys() & observed.keys() if expected[k] != observed[k]}
         raise SystemExit(f"Coverage differs: missing={sorted(missing)}, extra={sorted(extra)}, page_drift={drift}")
-    print(f"Source map verified: 68 R1 + 119 R2 + 55 R8 = 242 curriculum entries; 12 R2 supplementary entries.")
+    print(f"Source map verified: 69 R1 (68 TOC + I.5) + 119 R2 + 55 R8 = 243 curriculum entries; 12 R2 supplementary entries.")
     check_evidence(expected, args.require_complete)
 
 

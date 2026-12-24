@@ -21,7 +21,9 @@ for slug in domains:
         chapter_pages.append(page)
 coverage = site / "basic-math/coverage/index.html"
 assert coverage.is_file(), "Missing source coverage audit"
-assert "242/242" in coverage.read_text(encoding="utf-8"), "Missing coverage result"
+coverage_html = coverage.read_text(encoding="utf-8")
+assert "243/243" in coverage_html, "Missing coverage result"
+assert "R1 I.5" in coverage_html, "Missing body-only Interlude section"
 geo = root / "books/basic-math/geometry"
 assert (site / "basic-math/geometry/index.html").is_file(), "Missing geometry subdomain"
 for chapter in sorted(geo.glob("ch*.md")):

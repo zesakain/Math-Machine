@@ -532,5 +532,161 @@
       }
     ],
     "audit": "Audit lintas 0.3, 1.3 A–B. Definisi rasional, garis bilangan/tanda, aturan silang, reduksi dan pembuktian bentuk baku serta tidak sama-sama genap, penjumlahan/perkalian dan turunannya, identitas/invers serta pangkat rasional, irasionalitas kuadrat/kubik/pangkat empat dan prima 3, pendekatan digit/galat kuadrat dan kubik, faktorial 0!–8!, koefisien binomial dan simetri/Pascal, persamaan satu/multioperasi termasuk koefisien pecahan dan kuadrat ekspresi linear, model jumlah sisa dengan fraksi/rasio tetap, perbandingan pertama separuh/70%/80% hilang, pembulatan populasi dan ambang lipat dua/lipat tiga. Seluruh keluarga konseptual dan latihan dibaca termasuk hlm. 41, dikembangkan dengan latihan orisinal."
+  },
+  "R1 I.1": {
+    "source_pages": "R1 edisi 1971, hlm. 93–94 (sampai sebelum §2)",
+    "manuscript": [
+      {
+        "path": "books/basic-math/ch01-04-logic.md",
+        "heading": "1. Membaca matematika bukan perlombaan menyelesaikan halaman"
+      },
+      {
+        "path": "books/basic-math/ch01-04-logic.md",
+        "heading": "11. Latihan bertingkat"
+      }
+    ],
+    "audit": "Cara membaca sistematis, pratinjau, menjelajah dan kembali ke prasyarat, skip/review sesuai penguasaan, menyusun catatan alasan; contoh paritas, geometri, soal 49–50."
+  },
+  "R1 I.2": {
+    "source_pages": "R1 edisi 1971, hlm. 94–98",
+    "manuscript": [
+      {
+        "path": "books/basic-math/ch01-04-logic.md",
+        "heading": "2. Pernyataan dan perangkat pengetahuan"
+      },
+      {
+        "path": "books/basic-math/ch01-04-logic.md",
+        "heading": "3. Kuantor: kapan sebuah kondisi menjadi klaim?"
+      },
+      {
+        "path": "books/basic-math/ch01-04-logic.md",
+        "heading": "4. Implikasi: panah yang tidak boleh dibaca terbalik"
+      },
+      {
+        "path": "books/basic-math/ch01-04-logic.md",
+        "heading": "5. Tiga cara membangun bukti"
+      },
+      {
+        "path": "books/basic-math/ch01-04-logic.md",
+        "heading": "6. Kesamaan objek, kesetaraan kondisi dan representasi fisik"
+      },
+      {
+        "path": "books/basic-math/ch01-04-logic.md",
+        "heading": "11. Latihan bertingkat"
+      },
+      {
+        "path": "books/basic-math/ch01-04-logic.md",
+        "heading": "12. Pembahasan latihan"
+      },
+      {
+        "path": "books/basic-math/ch01-04-logic.md",
+        "heading": "13. Evaluasi penguasaan tanpa kunci"
+      }
+    ],
+    "audit": "Hipotesis/aturan deduksi, klaim lengkap dengan domain, persamaan vs instruksi, eksistensi/universal/negasi, implikasi/konvers/ekuivalensi dan syarat, kontradiksi, kesamaan objek vs ukuran/kongruensi, representasi fisik dan alasan logis; metode tambahan kontraposisi; latihan 1–22, 49 dan evaluasi."
+  },
+  "R1 I.3": {
+    "source_pages": "R1 edisi 1971, hlm. 99–100 (sampai sebelum §4)",
+    "manuscript": [
+      {
+        "path": "books/basic-math/ch01-04-logic.md",
+        "heading": "7. Himpunan: dari kondisi ke kumpulan objek"
+      },
+      {
+        "path": "books/basic-math/ch01-04-logic.md",
+        "heading": "11. Latihan bertingkat"
+      },
+      {
+        "path": "books/basic-math/ch01-04-logic.md",
+        "heading": "12. Pembahasan latihan"
+      },
+      {
+        "path": "books/basic-math/ch01-04-logic.md",
+        "heading": "13. Evaluasi penguasaan tanpa kunci"
+      }
+    ],
+    "audit": "Keanggotaan, subset termasuk refleksif, rantai bilangan, set-builder dengan domain, kosong dari kondisi bertentangan atau persamaan yang mustahil di domain, bukti dua inklusi dan saksi invers dengan batas, kasus domain bulat; latihan 23–28 dan evaluasi 9–11."
+  },
+  "R1 I.4": {
+    "source_pages": "R1 edisi 1971, hlm. 100–101 (heading Indices pada tubuh)",
+    "manuscript": [
+      {
+        "path": "books/basic-math/ch01-04-logic.md",
+        "heading": "8. Indeks, posisi dan barisan berhingga"
+      },
+      {
+        "path": "books/basic-math/ch01-04-logic.md",
+        "heading": "11. Latihan bertingkat"
+      },
+      {
+        "path": "books/basic-math/ch01-04-logic.md",
+        "heading": "12. Pembahasan latihan"
+      },
+      {
+        "path": "books/basic-math/ch01-04-logic.md",
+        "heading": "13. Evaluasi penguasaan tanpa kunci"
+      }
+    ],
+    "audit": "Huruf/indeks berbeda tidak memaksa nilai berbeda, penyebutan distinct, subscript dan barisan finite 0 atau 1 based, urutan dan pengulangan, koefisien dengan posisi nol, latihan 29–32 dan evaluasi 14."
+  },
+  "R1 I.5": {
+    "source_pages": "R1 edisi 1971, hlm. 102 (heading Notation pada tubuh; tidak tercantum sebagai §5 pada TOC hlm. xiii)",
+    "manuscript": [
+      {
+        "path": "books/basic-math/ch01-04-logic.md",
+        "heading": "9. Notasi sebagai alat komunikasi, bukan dekorasi"
+      },
+      {
+        "path": "books/basic-math/ch01-04-logic.md",
+        "heading": "11. Latihan bertingkat"
+      },
+      {
+        "path": "books/basic-math/ch01-04-logic.md",
+        "heading": "12. Pembahasan latihan"
+      },
+      {
+        "path": "books/basic-math/ch01-04-logic.md",
+        "heading": "13. Evaluasi penguasaan tanpa kunci"
+      }
+    ],
+    "audit": "Simbol menurut peran (angka, titik, fungsi, sudut, integer), konsistensi lokal bukan universal, deklarasi makna, penyelesaian overload m/n dan titik/proposisi, tata letak, perbaikan notasi ambigu; latihan 33 dan evaluasi 15."
+  },
+  "R2 2.2": {
+    "source_pages": "R2 revisi 2009, PDF 2010, hlm. 48–55 (hingga sebelum §2.3)",
+    "manuscript": [
+      {
+        "path": "books/basic-math/ch01-04-logic.md",
+        "heading": "3. Kuantor: kapan sebuah kondisi menjadi klaim?"
+      },
+      {
+        "path": "books/basic-math/ch01-04-logic.md",
+        "heading": "10. Konsolidasi simbol operasi dan relasi"
+      },
+      {
+        "path": "books/basic-math/ch01-04-logic.md",
+        "heading": "11. Latihan bertingkat"
+      },
+      {
+        "path": "books/basic-math/ch01-04-logic.md",
+        "heading": "12. Pembahasan latihan"
+      },
+      {
+        "path": "books/basic-math/ch01-04-logic.md",
+        "heading": "13. Evaluasi penguasaan tanpa kunci"
+      },
+      {
+        "path": "books/basic-math/ch01-01-language.md",
+        "heading": "Kartu istilah — variabel, konstanta, unknown, parameter, nilai, domain"
+      },
+      {
+        "path": "books/basic-math/ch01-01-language.md",
+        "heading": "Tanda kurung dan urutan operasi"
+      },
+      {
+        "path": "books/basic-math/ch01-03b-models.md",
+        "heading": "2. Kamus operasi yang memperhatikan arah"
+      }
+    ],
+    "audit": "Variabel vs konstanta tak diketahui, operasi dua masukan dan variasi simbol, relasi dan negasi dengan kesamaan, grouping/fraction bar, prioritas (pangkat dialokasikan §2.5), kiri-ke-kanan pada tingkat sama, translasi dan pengenalan variabel, truth value, nol/pecahan/desimal dan nested grouping, evaluasi formula hitungan & peluang yang diberikan; latihan 1–6, 35–48. Pembacaan dan latihan R2 §2.2 lengkap melalui bagian ini dan 1.1/1.3."
   }
 }
