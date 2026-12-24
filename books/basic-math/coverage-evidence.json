@@ -1414,5 +1414,77 @@
       }
     ],
     "audit": "R1 §3 lengkap: definisi/hukum pangkat integer positif dari 2.3 A–B, indeks 0 dan negatif/invers; keberadaan akar positif diasumsikan, keunikan dibuktikan melalui urutan dan teorema produk dengan keunikan; POW1–3 dinyatakan seperti R1 dan dibuktikan dari konstruksi pangkat rasional serta independensi representasi m/n, hasil bagi dan domain; seluruh contoh/tipe latihan hlm. 74 (2^k3^ma^rb^s, akar integer/perfect powers termasuk 1, akar berpangkat genap/ganjil serta rasionalitas positif/negatif, basis desimal dan rasio eksak, pangkat bertingkat, enam keluarga persamaan berpangkat ganjil/genap dan negatif termasuk orde empat, ruas kanan tidak sempurna dan tanda). Nol/negatif, semua kasus persamaan, kriteria prima diperluas orisinal. Eksponen irasional dan perbedaan real/rasional dibahas dengan batas bukti eksistensi dan kelengkapan. 117 latihan, pembahasan dan 20 evaluasi; 168 pemeriksaan eksak independen serta review manual. §2 radikal tetap terbuka."
+  },
+  "R2 4.4": {
+    "source_pages": "R2 Ellis–Burzynski revisi 2009/PDF 2010, §4.4 hlm. 214–221 (PDF 222–229; sebelum heading §4.5), hlm. 219–220 diperiksa visual",
+    "manuscript": [
+      {
+        "path": "books/basic-math/ch03-01-polynomials.md",
+        "heading": "2. Definisi polinomial dan kartu istilah"
+      },
+      {
+        "path": "books/basic-math/ch03-01-polynomials.md",
+        "heading": "3. Mengenali polinomial tanpa terjebak tampilan"
+      },
+      {
+        "path": "books/basic-math/ch03-01-polynomials.md",
+        "heading": "4. Dua sumbu klasifikasi: jumlah suku dan derajat"
+      },
+      {
+        "path": "books/basic-math/ch03-01-polynomials.md",
+        "heading": "5. Persamaan polinomial: dua cara melaporkan derajat"
+      },
+      {
+        "path": "books/basic-math/ch03-01-polynomials.md",
+        "heading": "8. Strategi, bukti singkat, dan pemeriksaan"
+      },
+      {
+        "path": "books/basic-math/ch03-01-polynomials.md",
+        "heading": "9. Latihan bertingkat"
+      },
+      {
+        "path": "books/basic-math/ch03-01-polynomials.md",
+        "heading": "10. Pembahasan latihan"
+      },
+      {
+        "path": "books/basic-math/ch03-01-polynomials.md",
+        "heading": "11. Evaluasi penguasaan tanpa kunci"
+      }
+    ],
+    "audit": "Seluruh definisi, contoh dan tipe latihan: bentuk polinomial/nonpolinomial (pangkat negatif, penyebut variabel dan konstanta real), jenis 1/2/3/banyak suku setelah gabung, koefisien numerik dan pangkat nol/implisit, derajat satu dan beberapa variabel/jumlah eksponen, konstanta tak nol/zero, linear/kuadratik/kubik/tingkat tinggi, klasifikasi persamaan satu dan banyak peubah serta pembatalan antar ruas; konvensi R2 bentuk tertulis dibedakan dari selisih efektif. Review terjemahan, pangkat majemuk, substitusi, faktor monomial persekutuan dan hubungan persamaan. Penjelasan domain, parameter, batas grafik dan jumlah suku merupakan perluasan. 127 latihan bersama §4.5, 20 evaluasi, 138 cek simbolik."
+  },
+  "R2 4.5": {
+    "source_pages": "R2 Ellis–Burzynski revisi 2009/PDF 2010, §4.5 hlm. 221–227 (PDF 229–235; sebelum §4.6), hlm. 223 dan 226–227 diperiksa visual",
+    "manuscript": [
+      {
+        "path": "books/basic-math/ch03-01-polynomials.md",
+        "heading": "1. Dari saldo menuju ekspresi"
+      },
+      {
+        "path": "books/basic-math/ch03-01-polynomials.md",
+        "heading": "6. Suku sejenis: alasan matematis untuk menggabungkan"
+      },
+      {
+        "path": "books/basic-math/ch03-01-polynomials.md",
+        "heading": "7. Membuka kurung dengan distribusi dan tanda"
+      },
+      {
+        "path": "books/basic-math/ch03-01-polynomials.md",
+        "heading": "8. Strategi, bukti singkat, dan pemeriksaan"
+      },
+      {
+        "path": "books/basic-math/ch03-01-polynomials.md",
+        "heading": "9. Latihan bertingkat"
+      },
+      {
+        "path": "books/basic-math/ch03-01-polynomials.md",
+        "heading": "10. Pembahasan latihan"
+      },
+      {
+        "path": "books/basic-math/ch03-01-polynomials.md",
+        "heading": "11. Evaluasi penguasaan tanpa kunci"
+      }
+    ],
+    "audit": "Seluruh jenis: konteks besaran sama/berbeda, penggabungan suku sejenis lewat distribusi, koefisien positif/negatif/implisit, multipeubah dengan derajat sama tetapi bagian berbeda, huruf kapital, pangkat nol/domain, urutan pangkat, polinomial tanpa suku sejenis, pembatalan nol, distribusi satu/faktor di kanan/negatif/monomial dan bentuk majemuk bersarang, kelompok identik, tanda plus/minus dan bukti. Review hasil bagi pangkat, evaluasi angka bertanda, negatif tanpa penyebut, koefisien relatif terhadap kelompok, penggabungan dan klasifikasi. Teorema derajat jumlah, tabel koefisien dan batas uji substitusi orisinal. 127 latihan dan 20 evaluasi bersama §4.4, 138 cek simbolik independen dan pemeriksaan manual."
   }
 }
