@@ -28,6 +28,13 @@ def source_math(source):
 
     rest = FENCE.sub(fence, source)
     rest = CODE.sub("", rest)
+    for line_number, line in enumerate(rest.splitlines(), 1):
+        for match in INLINE.finditer(line):
+            formula = match[1]
+            if formula != formula.strip():
+                raise ValueError(f"Whitespace inside inline math delimiters at line {line_number}")
+            if line.lstrip().startswith("|") and re.search(r"(?<!\\)\|", formula):
+                raise ValueError(f"Raw math pipe inside Markdown table at line {line_number}; use \\lvert and \\rvert")
     values.extend((False, compact(m[1])) for m in INLINE.finditer(rest))
     rest = INLINE.sub("", rest)
     if "$$" in rest or r"\(" in rest or re.search(r"(?m)^\\\[", rest) or RAW_COMMAND.search(rest):

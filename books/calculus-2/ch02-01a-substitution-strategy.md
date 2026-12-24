@@ -39,7 +39,7 @@ Kita sudah menurunkan identitas turunan dasar pada Kalkulus I. Di sini kita meng
 | $0$ | $0$ | konstanta bebas |
 | $1$ | $x$ | seluruh real |
 | $x^p$ | $x^{p+1}/(p+1)$ | $p\ne-1$, $x\gt 0$ untuk pangkat real umum |
-| $1/x$ | $\ln|x|$ | $x\ne0$ |
+| $1/x$ | $\ln\lvert x\rvert$ | $x\ne0$ |
 | $e^x$ | $e^x$ | seluruh real |
 | $a^x$ | $a^x/\ln a$ | $a\gt 0,\ a\ne1$ |
 | $\cos x$ | $\sin x$ | seluruh real |
@@ -52,8 +52,8 @@ Kita sudah menurunkan identitas turunan dasar pada Kalkulus I. Di sini kita meng
 | $-1/\sqrt{1-x^2}$ | $\arccos x$ | $-1\lt x\lt 1$ |
 | $1/(1+x^2)$ | $\arctan x$ | seluruh real |
 | $-1/(1+x^2)$ | $\operatorname{arccot}x$ | cabang $(0,\pi)$ |
-| $1/(|x|\sqrt{x^2-1})$ | $\operatorname{arcsec}x$ | $|x|\gt 1$, cabang standar |
-| $-1/(|x|\sqrt{x^2-1})$ | $\operatorname{arccsc}x$ | $|x|\gt 1$, cabang standar |
+| $1/(\lvert x\rvert\sqrt{x^2-1})$ | $\operatorname{arcsec}x$ | $\lvert x\rvert\gt 1$, cabang standar |
+| $-1/(\lvert x\rvert\sqrt{x^2-1})$ | $\operatorname{arccsc}x$ | $\lvert x\rvert\gt 1$, cabang standar |
 
 Untuk fungsi arcsec, gunakan invers secant pada $[0,\pi]$ tanpa $\pi/2$. Untuk arccsc, gunakan invers cosecant pada $[-\pi/2,\pi/2]$ tanpa nol. Turunannya pada interior domain memakai $|x|$, bukan $x$ saja.
 
