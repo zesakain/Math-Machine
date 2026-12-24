@@ -28,7 +28,11 @@ Pertanyaan yang menyatukan domain ini adalah: **bagaimana kita dapat mengetahui 
 - [PC 5.1 B — Pecahan parsial](ch05-01b-partial-fractions.md)
 - [PC 5.1 C — Pemetaan fraksional-linear](ch05-01c-fractional-linear.md)
 - [PC 5.1 D — Evaluasi integratif](ch05-01d-mastery.md)
-- **Berikutnya:** PC 6 — Eksponensial dan logaritma.
+- [PC 6.1 A — Eksponensial dan logaritma](ch06-01a-exponential-log.md)
+- [PC 6.1 B — Model pertumbuhan dan peluruhan](ch06-01b-growth-models.md)
+- [PC 6.1 C — Bilangan e dan perbandingan pertumbuhan](ch06-01c-e-growth.md)
+- [PC 6.1 D — Evaluasi integratif](ch06-01d-mastery.md)
+- **Berikutnya:** PC 7 — Fungsi trigonometri.
 
 ## Cara membaca status dan lingkup
 
@@ -36,7 +40,7 @@ Peta berikut bukan daftar isi yang disamakan dengan kelengkapan naskah. R1/R2/R8
 
 R3 Gardner Bab pendahuluan 1–2, hlm. 10–29, dan R4 Spivak Bab 1–8 (termasuk lampiran relevan), hlm. 3–146, telah dibaca untuk pemetaan. R7 Courant–Robbins, direvisi Ian Stewart, edisi kedua 1996, telah diidentifikasi dari PDF lengkap; seluruh Bab VI §§1–6 dan suplemen, hlm. 273–328, dibaca utuh melalui OCR dan pemeriksaan gambar pada formula yang ambigu. Bagian di luar Bab VI yang belum diperiksa penuh adalah calon sumber. Status terbit tiap bagian dicatat di bawah, dan lingkup latihan lanjutan dipisah agar tidak hilang.
 
-Penyelesaian dihitung melalui bukti per unit yang benar-benar ditulis dan diaudit. **Versi PC-v1: 148 unit unik pada 11 bab; 74 unit telah memiliki bukti.** [Lihat rincian setiap unit, ringkasan dan batas penyebut](COVERAGE.md). Penyebut ini adalah kurikulum pedagogis yang dibekukan, bukan klaim seluruh isi buku akademik sudah dipetakan sempurna. Status sumber yang belum dibaca tetap ditandai.
+Penyelesaian dihitung melalui bukti per unit yang benar-benar ditulis dan diaudit. **Versi PC-v1: 148 unit unik pada 11 bab; 83 unit telah memiliki bukti.** [Lihat rincian setiap unit, ringkasan dan batas penyebut](COVERAGE.md). Penyebut ini adalah kurikulum pedagogis yang dibekukan, bukan klaim seluruh isi buku akademik sudah dipetakan sempurna. Status sumber yang belum dibaca tetap ditandai.
 
 ## Peta 11 bab dan sumbernya
 

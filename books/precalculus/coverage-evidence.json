@@ -1520,5 +1520,164 @@
     ],
     "audit": "R4 Ch4, R7 VI §1, R2 dan R3 sumber relevan. Penilaian integratif domain, lubang, tanda, kutub, estimasi asimtot, pecahan parsial semua faktor, determinan/invers, involusi, rasio silang dan osilasi; ambang 77/96 dengan diagnosis per kelompok.",
     "assessment": "24 soal utama +4 tantangan, semua pembahasan terpisah; 56 cek numerik dekomposisi dan pemeriksaan aljabar."
+  },
+  "PC06.01": {
+    "source_pages": "R1 §13.4 hlm. 333–338",
+    "manuscript": [
+      {
+        "path": "books/precalculus/ch06-01a-exponential-log.md",
+        "heading": "1. Pangkat real dan syarat pada basis"
+      }
+    ],
+    "audit": "R1 §13.4 hlm.333–338 aktual reread; perluasan rasional ke real melalui supremum, rapat rasional dan batas Bernoulli, basis positif, kasus 1, nol, basis negatif dan eksponen rasional.",
+    "assessment": "48 latihan, 10 evaluasi, 58 pembahasan terpisah; 140 cek independen nilai, domain, identitas dan pertidaksamaan."
+  },
+  "PC06.02": {
+    "source_pages": "R1 §13.4 hlm. 333–338; R7 VI §1 hlm. 273–289",
+    "manuscript": [
+      {
+        "path": "books/precalculus/ch06-01a-exponential-log.md",
+        "heading": "2. Hukum pangkat real, monotonisitas dan jangkauan"
+      },
+      {
+        "path": "books/precalculus/ch06-01a-exponential-log.md",
+        "heading": "3. Grafik eksponensial dan transformasinya"
+      }
+    ],
+    "audit": "R1 §13.4 dan R7 VI §1; bukti hukum pangkat general, monoton ketat, tidak lompat, jangkauan tepat positif via supremum, grafik dan transformasi/domain/citra/arah ujung.",
+    "assessment": "48 latihan, 10 evaluasi, 58 pembahasan terpisah; 140 cek independen nilai, domain, identitas dan pertidaksamaan."
+  },
+  "PC06.03": {
+    "source_pages": "R1 §13.5 hlm. 338–343; R1 §14.2 hlm. 353",
+    "manuscript": [
+      {
+        "path": "books/precalculus/ch06-01a-exponential-log.md",
+        "heading": "4. Logaritma sebagai invers"
+      }
+    ],
+    "audit": "R1 §13.5 dan §14.2; eksponensial bijektif, log invers, domain positif/basis sah, hukum log terbit dari hukum pangkat, transformasi dan hubungan grafik.",
+    "assessment": "48 latihan, 10 evaluasi, 58 pembahasan terpisah; 140 cek independen nilai, domain, identitas dan pertidaksamaan."
+  },
+  "PC06.04": {
+    "source_pages": "R1 §13.5 hlm. 338–343",
+    "manuscript": [
+      {
+        "path": "books/precalculus/ch06-01a-exponential-log.md",
+        "heading": "5. Persamaan dan pertidaksamaan eksponensial atau logaritmik"
+      }
+    ],
+    "audit": "R1 §13.5; perubahan basis terbukti, persamaan basis sama/berbeda, substitusi dan pembatasan usai log, pertidaksamaan basis naik/menurun, pemeriksaan solusi palsu.",
+    "assessment": "48 latihan, 10 evaluasi, 58 pembahasan terpisah; 140 cek independen nilai, domain, identitas dan pertidaksamaan."
+  },
+  "PC06.05": {
+    "source_pages": "R1 §13.4 hlm. 333–338; R3 Bab XIV hlm. 150–174",
+    "manuscript": [
+      {
+        "path": "books/precalculus/ch06-01b-growth-models.md",
+        "heading": "1. Selisih tetap dan faktor tetap"
+      },
+      {
+        "path": "books/precalculus/ch06-01b-growth-models.md",
+        "heading": "2. Persentase, periode, dan satuan"
+      },
+      {
+        "path": "books/precalculus/ch06-01b-growth-models.md",
+        "heading": "3. Pertumbuhan majemuk dan batasan model"
+      },
+      {
+        "path": "books/precalculus/ch06-01b-growth-models.md",
+        "heading": "4. Parameter kontinu, waktu paruh, dan waktu ganda"
+      }
+    ],
+    "audit": "R1 §13.4, R3 XIV pp150–174 aktual; rekurensi dan pembuktian induksi, faktor dan persentase, unit/periode, sederhana/majemuk dan efektif vs nominal, kontinu bersyarat, waktu paruh/ganda/karakteristik, garis dasar dan saturasi, batas model.",
+    "assessment": "40 latihan,10 evaluasi,50 pembahasan,35 cek numerik independen dan audit argumen/model."
+  },
+  "PC06.06": {
+    "source_pages": "R1 §§13.4–13.5 hlm. 333–343; R3 Bab XIV hlm. 150–174",
+    "manuscript": [
+      {
+        "path": "books/precalculus/ch06-01b-growth-models.md",
+        "heading": "5. Menaksir parameter dari data positif"
+      },
+      {
+        "path": "books/precalculus/ch06-01b-growth-models.md",
+        "heading": "6. Interpretasi, batas domain, dan verifikasi"
+      }
+    ],
+    "audit": "R1 §§13.4–13.5, R3 XIV pp167–174 aktual; dua titik positif, rasio dan parameter log, referensi unit, linearisasi, kemiringan, residu dan pemeriksaan data, interpolasi/ekstrapolasi, batas data nol/negatif, optimisasi tidak diklaim.",
+    "assessment": "40 latihan,10 evaluasi,50 pembahasan,35 cek numerik independen dan audit argumen/model."
+  },
+  "PC06.07": {
+    "source_pages": "R7 VI §2 hlm. 289–303; R3 Pendahuluan 2 hlm. 18–29; R3 Bab XIV hlm. 150–156",
+    "manuscript": [
+      {
+        "path": "books/precalculus/ch06-01c-e-growth.md",
+        "heading": "1. Pertumbuhan tetap dan pertumbuhan proporsional"
+      },
+      {
+        "path": "books/precalculus/ch06-01c-e-growth.md",
+        "heading": "2. Barisan pertumbuhan majemuk yang mengarah ke e"
+      },
+      {
+        "path": "books/precalculus/ch06-01c-e-growth.md",
+        "heading": "3. Jumlah faktorial dan batas sisanya"
+      },
+      {
+        "path": "books/precalculus/ch06-01c-e-growth.md",
+        "heading": "4. Mengapa pertumbuhan majemuk dan jumlah faktorial mendekati bilangan yang sama?"
+      }
+    ],
+    "audit": "R7 VI §2, R3 Pendahuluan 2 dan XIV pp150–156 aktual; pembuktian monoton dan batas, jumlah faktorial parsial, supremum dan estimasi sisa, ketaksamaan produk berhingga dan kesamaan dua pendekatan e. Teorema limit/deret umum dan r real sembarang belum diklaim.",
+    "assessment": "42 latihan,10 evaluasi,52 pembahasan;7.416 cek rasional BigInt independen."
+  },
+  "PC06.08": {
+    "source_pages": "R7 VI §§2–3 hlm. 289–310; R4 Ch3 hlm. 42–45",
+    "manuscript": [
+      {
+        "path": "books/precalculus/ch06-01c-e-growth.md",
+        "heading": "5. Memahami arti “akhirnya lebih cepat”"
+      },
+      {
+        "path": "books/precalculus/ch06-01c-e-growth.md",
+        "heading": "6. Bukti untuk eksponen bulat melalui satu suku binomial"
+      },
+      {
+        "path": "books/precalculus/ch06-01c-e-growth.md",
+        "heading": "7. Memperluas pembuktian ke masukan real dan pangkat real"
+      },
+      {
+        "path": "books/precalculus/ch06-01c-e-growth.md",
+        "heading": "8. Logaritma tumbuh lebih lambat daripada setiap pangkat positif"
+      }
+    ],
+    "audit": "R7 VI §§2–3, R4 Ch3 pp42–45 aktual; definisi dominasi berkuantifier, bukti satu suku binomial dan ambang, perluasan real melalui lantai, pangkat real positif, magnitudo polinomial, basis satu/kurang satu dan arah, log vs pangkat melalui invers.",
+    "assessment": "42 latihan,10 evaluasi,52 pembahasan;7.416 cek rasional BigInt independen."
+  },
+  "PC06.09": {
+    "source_pages": "R1 §§13.4–13.5 hlm. 333–343; R7 VI §2 hlm. 289–303",
+    "manuscript": [
+      {
+        "path": "books/precalculus/ch06-01d-mastery.md",
+        "heading": "2. Soal utama (24 soal)"
+      },
+      {
+        "path": "books/precalculus/ch06-01d-mastery.md",
+        "heading": "3. Soal tantangan opsional"
+      },
+      {
+        "path": "books/precalculus/ch06-01d-mastery.md",
+        "heading": "4. Kunci Bagian A"
+      },
+      {
+        "path": "books/precalculus/ch06-01d-mastery.md",
+        "heading": "8. Pembahasan tantangan opsional"
+      },
+      {
+        "path": "books/precalculus/ch06-01d-mastery.md",
+        "heading": "9. Penilaian dan rencana pemulihan"
+      }
+    ],
+    "audit": "R1 §§13.4–13.5, R7 VI §2 dan R3 XIV aktual; penilaian hukum exp/log, domain/invers, pertidaksamaan, model faktor, satuan dan kalibrasi, e dan estimasi sisa, dominasi binomial, baseline/saturasi. Ambang 77/96 dan diagnosis tiap kelompok.",
+    "assessment": "24 soal utama+4 tantangan, semua pembahasan terpisah; audit numerik dan formula."
   }
 }

@@ -78200,6 +78200,3315 @@ Paket ini merupakan evaluasi orisinal terhadap seluruh materi PC05.01–09. Nila
 
 Definisi formal dan teorema limit yang lebih luas, serta penggunaan pecahan parsial untuk integrasi dan diferensiasi, tetap berada pada checkpoint kalkulus yang sesuai. Paket ini menilai penguasaan aljabar dan pemetaan, bukan menyatakan bahwa pembaca telah menguasai kalkulus.
 
+### Bab PC 6.1 A — Eksponensial dan logaritma: memperluas pangkat, membentuk invers
+
+> **Pertanyaan utama:** bagaimana pangkat yang semula dihitung dengan perkalian berulang dapat diberi arti untuk setiap bilangan real, dan bagaimana kita membalik operasi tersebut?
+
+Kita telah mengenal $2^3=8$, $2^{-3}=1/8$, dan $2^{1/2}=\sqrt2$. Tetapi tidak ada operasi perkalian "sebanyak $\sqrt2$ kali" yang bisa kita lakukan secara harfiah. Apakah $2^{\sqrt2}$ memiliki arti yang tepat?
+
+Bab ini membangun alasan matematis untuk perluasan tersebut. Sesudahnya kita akan memperoleh fungsi eksponensial dan inversnya, yakni logaritma. Kita juga belajar menyelesaikan persamaan dengan tetap memeriksa domain asli.
+
+#### 1. Pangkat real dan syarat pada basis
+
+##### 1.1 Dari perkalian berulang menuju pangkat rasional
+
+Dalam $a^x$, $a$ disebut basis atau bilangan pokok (*base*, dari Yunani *basis*, tempat berpijak), sedangkan $x$ disebut eksponen. Kata *exponent* berkaitan dengan Latin *exponere*, memperlihatkan atau meletakkan di depan. Eksponen menentukan pangkat.
+
+Untuk bilangan bulat positif $n$, makna $a^n$ adalah produk $n$ faktor $a$.
+
+```math
+a^n=\underbrace{a\cdot a\cdots a}_{n\text{ faktor}}.
+```
+
+Untuk $a\ne0$, tetapkan $a^0=1$ dan $a^{-n}=1/a^n$. Pilihan ini mempertahankan identitas $a^r a^s=a^{r+s}$ ketika eksponen nol atau negatif.
+
+Untuk $a>0$, bilangan bulat $m$, dan bilangan bulat positif $n$, kita definisikan
+
+```math
+a^{m/n}=\left(\sqrt[n]{a}\right)^m.
+```
+
+Akar pangkat $n$ di sini adalah akar real **positif**. Karena itu hasilnya positif meskipun $m$ negatif.
+
+Contoh:
+
+```math
+8^{-2/3}=\frac1{(\sqrt[3]8)^2}=\frac14.
+```
+
+Mengapa representasi pecahan tidak menimbulkan ambiguitas? Jika $m/n=p/q$, maka $mq=np$. Pangkat $nq$ dari kedua kandidat positif $a^{m/n}$ dan $a^{p/q}$ sama, yakni $a^{mq}=a^{np}$. Akar positif dari suatu bilangan positif unik, sehingga kedua kandidat sama.
+
+Dengan alasan serupa, hukum pangkat yang dikembangkan dalam Basic Math berlaku untuk eksponen rasional dan basis positif.
+
+Jika $a>1$ dan $r>0$ rasional, tulis $r=m/n$ dengan $m,n>0$. Karena akar pangkat $n$ dari $a$ lebih besar dari 1, kita memperoleh $a^r>1$. Jika $s>r$, maka $a^s=a^r a^{s-r}>a^r$. Jadi pangkat rasional meningkat ketat ketika basis lebih besar dari 1.
+
+##### 1.2 Mengapa pangkat irasional perlu dibangun?
+
+Pilih $a=3$ dan eksponen $x=\sqrt2$. Kita bisa mengurung eksponen dengan rasional:
+
+```math
+1<1{,}4<1{,}41<1{,}414<\sqrt2
+<1{,}415<1{,}42<1{,}5<2.
+```
+
+Karena $3^r$ meningkat pada eksponen rasional, kita memperoleh interval kandidat seperti $[3^{1{,}414},3^{1{,}415}]$.
+
+Namun tabel desimal tidak membuktikan bahwa ada tepat satu nilai di balik seluruh interval yang lebih rapat. Kita perlu sifat bilangan real yang memastikan adanya nilai tersebut.
+
+Kita akan memakai sifat **kelengkapan real**: setiap himpunan real tak kosong yang mempunyai batas atas memiliki supremum (batas atas terkecil). Kata supremum berasal dari Latin *supremus*, paling atas.
+
+Sifat kelengkapan bukan akibat definisi polinomial atau sekadar hukum aljabar. Ia merupakan sifat dasar sistem bilangan real, yang dapat dipelajari dengan pembuktian fondasional pada teori bilangan real. Di bab ini kita menggunakannya sebagai dasar konstruksi. Kontinuitas fungsi eksponensial tidak diasumsikan terlebih dahulu.
+
+##### 1.3 Akar kecil mempersempit jarak
+
+Untuk $a>1$ dan bilangan bulat positif $n$, tulis $a^{1/n}=1+c_n$ dengan $c_n>0$. Ketaksamaan Bernoulli, yang dapat dibuktikan dengan induksi, menyatakan
+
+```math
+(1+c)^n\ge1+nc,\qquad c\ge0.
+```
+
+Dari $(1+c_n)^n=a$ diperoleh
+
+```math
+0<c_n\le\frac{a-1}{n}.
+```
+
+Jadi
+
+```math
+1<a^{1/n}\le1+\frac{a-1}{n}.
+```
+
+Artinya faktor perkalian untuk perubahan eksponen sebesar $1/n$ semakin mendekati 1. Untuk setiap $\varepsilon>0$, pilih bilangan bulat $n>(a-1)/\varepsilon$ agar $a^{1/n}-1<\varepsilon$.
+
+Kita tidak memerlukan turunan atau limit eksponensial formal untuk estimasi ini.
+
+##### 1.4 Definisi melalui supremum untuk $a>1$
+
+Untuk setiap $x$ real, tetapkan
+
+```math
+E_a(x)=\sup\{a^r:r\in\mathbb Q,\ r\le x\}.
+```
+
+Himpunan tersebut tak kosong karena ada bilangan bulat $m\le x$. Ia dibatasi atas oleh $a^M$ untuk sembarang bilangan bulat $M>x$, karena semua eksponen $r\le x<M$.
+
+Jadi supremumnya ada dan positif.
+
+Untuk $x$ rasional, elemen $a^x$ termasuk himpunan dan merupakan elemen terbesar. Karena itu definisi baru sama dengan pangkat rasional lama.
+
+Untuk $x$ umum, ambil $r_n=\lfloor nx\rfloor/n$. Kita memiliki
+
+```math
+r_n\le x<r_n+\frac1n.
+```
+
+Karena pangkat rasional meningkat, $a^{r_n}$ merupakan batas bawah bagi $E_a(x)$, dan $a^{r_n+1/n}$ merupakan batas atas:
+
+```math
+a^{r_n}\le E_a(x)\le a^{r_n+1/n}.
+```
+
+Lebar interval tersebut ialah
+
+```math
+a^{r_n}\big(a^{1/n}-1\big)
+\le a^M\frac{a-1}{n},
+```
+
+dengan bilangan bulat tetap $M>x$. Lebarnya dapat dibuat sekecil apa pun. Maka hanya satu nilai yang mungkin memenuhi seluruh batas yang semakin rapat.
+
+Itulah alasan estimasi dengan eksponen desimal bukan sekadar tebakan. Kita telah menentukan satu bilangan positif untuk setiap eksponen real, konsisten dengan pangkat yang sudah dikenal. Kita selanjutnya menulis $a^x=E_a(x)$.
+
+##### 1.5 Basis antara nol dan satu serta basis satu
+
+Jika $0<a<1$, maka $1/a>1$. Kita definisikan
+
+```math
+a^x=(1/a)^{-x}.
+```
+
+Pada eksponen rasional definisi ini sama dengan hukum pangkat lama. Karena $-x$ menurun ketika $x$ meningkat, kita memperoleh fungsi menurun ketat setelah ketatnya fungsi basis $1/a$ dibuktikan.
+
+Jika $a=1$, tetapkan $1^x=1$ untuk semua real. Ini fungsi konstan, bukan bijeksi menuju semua bilangan positif.
+
+Basis $a>0$ diperlukan untuk fungsi eksponensial real dengan domain seluruh real dan keluaran positif. Untuk $a=0$, pangkat positif tertentu dapat dimaknai, tetapi $0^{-1}$ tidak terdefinisi. Untuk $a<0$, pangkat bulat masih bermakna dan pangkat rasional tertentu (penyebut ganjil dalam bentuk paling sederhana) masih memiliki nilai real. Contoh $(-8)^{1/3}=-2$.
+
+Akan tetapi $(-8)^{1/2}$ tidak memiliki nilai real. Kita tidak dapat memperpanjang basis negatif ke fungsi bernilai real pada seluruh eksponen sambil mempertahankan hukum yang diinginkan. Bahkan $a=(a^{1/2})^2$ akan menuntut $a\ge0$. Bilangan kompleks memiliki teori tersendiri dan tidak menghapus pembatasan real ini.
+
+#### 2. Hukum pangkat real, monotonisitas dan jangkauan
+
+##### 2.1 Hukum penjumlahan eksponen
+
+Kita ingin membuktikan bahwa identitas yang dikenal untuk pangkat rasional,
+
+```math
+a^{x+y}=a^xa^y,
+```
+
+tetap berlaku untuk setiap eksponen real.
+
+Untuk $a>1$, pilih rasional $r_n=\lfloor nx\rfloor/n$ dan $s_n=\lfloor ny\rfloor/n$. Maka
+
+```math
+r_n+s_n\le x+y<r_n+s_n+\frac2n.
+```
+
+Dari definisi, $a^{x+y}$ terkurung di antara $a^{r_n+s_n}$ dan $a^{r_n+s_n+2/n}$.
+
+Secara terpisah kita juga memiliki
+
+```math
+a^{r_n}\le a^x\le a^{r_n+1/n},
+\qquad a^{s_n}\le a^y\le a^{s_n+1/n}.
+```
+
+Semua besaran positif, sehingga boleh mengalikan batas bawah dan batas atas. Dengan hukum pangkat rasional, produk $a^xa^y$ terkurung dalam interval yang sama dengan $a^{x+y}$.
+
+Lebar intervalnya dapat dibuat sekecil apa pun: faktor tambahan $a^{2/n}=(a^{1/n})^2$ mendekati 1 berdasarkan estimasi §1.3, sedangkan $a^{r_n+s_n}$ dibatasi di atas oleh konstanta tetap. Oleh sebab itu kedua real yang selalu berada dalam interval tersebut harus sama.
+
+Untuk basis $0<a<1$, gunakan definisi melalui $1/a$:
+
+```math
+a^{x+y}=(1/a)^{-x-y}
+=(1/a)^{-x}(1/a)^{-y}
+=a^xa^y.
+```
+
+Untuk $a=1$ hukum ini langsung berlaku.
+
+Karena $a^0=1$, kita memperoleh hukum kebalikan
+
+```math
+a^{-x}=\frac1{a^x}.
+```
+
+##### 2.2 Ketatnya fungsi eksponensial
+
+Ambil $a>1$ dan $x>0$ real. Ada rasional $q$ dengan $0<q<x$ karena rasional rapat pada garis real. Definisi supremum memberi $a^x\ge a^q>1$.
+
+Jika $x<y$, maka $y-x>0$. Dengan hukum penjumlahan,
+
+```math
+a^y=a^x a^{y-x}>a^x.
+```
+
+Ini membuktikan bahwa $x\mapsto a^x$ naik ketat.
+
+Sebaliknya, jika $0<a<1$, tulis $a^x=(1/a)^{-x}$. Fungsi $x\mapsto -x$ menurun, sedangkan fungsi basis $1/a$ naik ketat. Maka komposisinya menurun ketat.
+
+Jadi $a^x$ injektif jika $a>0$ dan $a\ne1$: dua masukan berbeda tidak mungkin menghasilkan keluaran sama. Untuk basis 1, semua keluaran sama.
+
+##### 2.3 Pangkat dari pangkat dan pangkat produk
+
+Hukum kedua ialah
+
+```math
+(a^x)^y=a^{xy}.
+```
+
+Untuk $y=m/n$ rasional, $n>0$, gunakan hukum penjumlahan eksponen real berulang kali:
+
+```math
+(a^{x/n})^n=a^x.
+```
+
+Kedua basis positif, maka $a^{x/n}$ adalah akar positif pangkat $n$ dari $a^x$. Menaikkannya ke pangkat bulat $m$ (termasuk negatif) menghasilkan hukum tersebut untuk $y$ rasional.
+
+Untuk $y$ real, ambil rasional $r_n\le y<r_n+1/n$ dari pendekatan sebelumnya. Fungsi $t\mapsto(a^x)^t$ monoton atau konstan. Fungsi $t\mapsto a^{xt}$ memiliki arah monoton yang sama: jika $a^x>1$, ia naik; jika $a^x<1$, ia turun; jika $a^x=1$, ia konstan.
+
+Nilai kedua fungsi di batas rasional itu sama karena hukum untuk $t$ rasional telah dibuktikan. Maka nilainya di $y$ terkurung di antara dua nilai yang sama.
+
+Lebar kurung mengecil karena faktor perubahan di sisi pertama adalah $(a^x)^{1/n}$, yang mendekati 1; jika basis lebih kecil dari 1, gunakan kebalikan. Jadi kedua nilai sama.
+
+Hukum ketiga ialah
+
+```math
+(ab)^x=a^xb^x,\qquad a,b>0.
+```
+
+Untuk $x$ rasional ini berasal dari keunikan akar positif. Untuk $x$ real, pilih batas rasional $r_n$ dan $r_n+1/n$. Ketiga fungsi basis $a,b,ab$ monoton atau konstan, sehingga nilai masing-masing terkurung oleh nilai pada batas, dengan urutan yang sesuai dengan basis.
+
+Besar selisih antara kedua keluaran batas dari setiap fungsi dapat diperkecil tanpa batas dengan estimasi §1.3 dan aturan kebalikan. Semua keluaran batas juga tetap terbatas oleh konstanta positif yang tidak bergantung pada $n$. Karena identitas produk berlaku pada $r_n$, hasil kali kedua nilai basis $a,b$ dan nilai basis $ab$ pada $x$ berbeda paling banyak sebesar jumlah error yang dapat dibuat sekecil apa pun.
+
+Secara eksplisit, jika $U_n=a^{r_n}$, $V_n=b^{r_n}$ dan $U=a^x,V=b^x$, maka
+
+```math
+UV-U_nV_n=(U-U_n)V+U_n(V-V_n).
+```
+
+Kedua selisih terhadap nilai rasional dapat dibuat kecil, sementara $V$ dan $U_n$ terbatas. Sisi $(ab)^x$ juga semakin dekat kepada $(ab)^{r_n}=U_nV_n$. Jadi kesamaan berlaku.
+
+Akibat langsung, untuk $b>0$:
+
+```math
+\left(\frac ab\right)^x=\frac{a^x}{b^x}.
+```
+
+##### 2.4 Ringkasan hukum dan syarat
+
+| Identitas | Syarat bab ini |
+| --- | --- |
+| $a^{x+y}=a^xa^y$ | $a>0$, $x,y$ real |
+| $a^{x-y}=a^x/a^y$ | $a>0$, $x,y$ real |
+| $(a^x)^y=a^{xy}$ | $a>0$, $x,y$ real |
+| $(ab)^x=a^xb^x$ | $a,b>0$, $x$ real |
+| $(a/b)^x=a^x/b^x$ | $a,b>0$, $x$ real |
+
+Tidak ada hukum umum untuk $(a+b)^x=a^x+b^x$. Ambil $a=b=1,x=2$: ruas kiri 4, ruas kanan 2.
+
+Tidak ada pula hukum $a^x+a^y=a^{x+y}$. Ambil $a=3,x=y=1$: ruas kiri 6 dan ruas kanan 9.
+
+##### 2.5 Keluaran kecil, besar, dan ketiadaan lompatan
+
+Untuk $a>1$, tulis $a=1+c$ dengan $c>0$. Bernoulli memberikan $a^n\ge1+nc$ pada $n$ bulat positif. Nilai ini dapat melebihi sembarang ambang positif $B$ dengan memilih $n$ cukup besar.
+
+Karena fungsi naik, untuk semua $x\ge n$, $a^x\ge a^n>B$. Di arah sebaliknya,
+
+```math
+a^{-n}=\frac1{a^n}\le\frac1{1+nc}.
+```
+
+Bilangan di ruas kanan bisa diperkecil sampai di bawah sembarang toleransi positif. Jika $x\le-n$, maka $a^x\le a^{-n}$.
+
+Maka grafik mempunyai perilaku ujung membesar ke kanan dan mendekati garis horizontal $y=0$ di kiri. Untuk $0<a<1$ arah tersebut terbalik. Kita tidak menggunakan "tak hingga" sebagai bilangan eksponen; maksudnya adalah pengendalian terhadap ambang.
+
+Selain itu, untuk $|h|<1/n$ dan $a>1$,
+
+```math
+a^{-1/n}\le a^h\le a^{1/n}.
+```
+
+Kedua batas mendekati 1 ketika $n$ membesar. Dengan $a^{x+h}=a^x a^h$, selisih dapat dikendalikan:
+
+```math
+|a^{x+h}-a^x|=a^x|a^h-1|.
+```
+
+Untuk setiap toleransi positif, kita dapat memilih $n$ sehingga selisih lebih kecil dari toleransi pada setiap $|h|<1/n$. Ini pembenaran langsung bagi ketiadaan lompatan lokal. Basis antara 0 dan 1 mengikuti dari definisi kebalikannya, dan basis 1 konstan.
+
+Definisi lengkap kontinuitas, kelas fungsi kontinu, dan aturan limit umum akan dipelajari dalam Calculus I. Kita belum memakai teorema-teorema kalkulus tersebut sebagai alasan untuk mengesahkan konstruksi pangkat real.
+
+##### 2.6 Mengapa semua bilangan positif tercapai?
+
+Kita tahu setiap $a^x$ positif. Tetapi untuk mengatakan jangkauan fungsi tepat $(0,\infty)$, kita harus membuktikan juga arah sebaliknya.
+
+Untuk $a>1$ dan target $Y>0$, bentuk himpunan
+
+```math
+S=\{x\in\mathbb R:a^x\le Y\}.
+```
+
+Himpunan tidak kosong karena pangkat negatif besar menghasilkan nilai kecil. Himpunan dibatasi atas karena pangkat positif besar melampaui $Y$. Maka terdapat $c=\sup S$.
+
+Andaikan $a^c<Y$. Karena kita dapat memilih $n$ besar dengan $a^{1/n}$ sangat dekat dengan 1, ada $n$ sehingga
+
+```math
+a^{c+1/n}=a^c a^{1/n}<Y.
+```
+
+Berarti $c+1/n\in S$, bertentangan dengan $c$ sebagai batas atas.
+
+Andaikan sebaliknya $a^c>Y$. Pilih $n$ besar sehingga $a^{c-1/n}=a^c/a^{1/n}>Y$. Karena fungsi naik, seluruh anggota $S$ harus kurang dari $c-1/n$. Maka $c-1/n$ merupakan batas atas yang lebih kecil daripada $c$, juga bertentangan.
+
+Jadi satu-satunya kemungkinan ialah $a^c=Y$.
+
+Ketatnya fungsi memastikan bahwa $c$ unik. Untuk $0<a<1$, basis $1/a$ sudah terbukti mencapai seluruh positif; mengganti eksponen dengan negatifnya tidak mengubah jangkauan.
+
+Dengan demikian, untuk $a>0,a\ne1$,
+
+```math
+E_a:\mathbb R\longrightarrow(0,\infty)
+```
+
+merupakan bijeksi, yaitu fungsi yang injektif dan surjektif. Inilah fakta yang diperlukan untuk mendefinisikan invers logaritma.
+
+#### 3. Grafik eksponensial dan transformasinya
+
+##### 3.1 Membaca grafik dasar
+
+Eksponensial (*exponential*) berarti bahwa masukan berada pada eksponen dari basis tetap. Ini berbeda dari fungsi pangkat seperti $x^3$, tempat masukan menjadi basis.
+
+Sebagai contoh, tabel nilai untuk basis 4:
+
+| $x$ | $4^x$ |
+| ---: | ---: |
+| $-2$ | $1/16$ |
+| $-1$ | $1/4$ |
+| $-1/2$ | $1/2$ |
+| 0 | 1 |
+| $1/2$ | 2 |
+| 1 | 4 |
+| 2 | 16 |
+
+Grafik naik ketat, selalu di atas sumbu $x$, memotong sumbu $y$ di $(0,1)$, tidak mempunyai akar real, dan mendekati $y=0$ pada ujung kiri. Tabel ini hanya titik orientasi; semua sifat telah dibuktikan.
+
+Untuk basis $1/4$, berlaku $(1/4)^x=4^{-x}$. Grafik merupakan refleksi melalui sumbu $y$ dari grafik $4^x$. Ia menurun ketat dan memiliki asimtot horizontal yang sama, sekarang didekati pada ujung kanan.
+
+##### 3.2 Membandingkan basis
+
+Jika $1<a<b$ dan $x>0$, kita mempunyai
+
+```math
+\frac{b^x}{a^x}=\left(\frac ba\right)^x>1.
+```
+
+Maka $b^x>a^x$ di kanan 0. Di kiri 0, karena $x<0$, faktor yang sama kurang dari 1, sehingga $b^x<a^x$. Di 0 keduanya sama dengan 1.
+
+Dalam percakapan sehari-hari kita sering berkata basis $b$ menghasilkan grafik yang "lebih curam". Sebelum teori turunan, kita dapat mengatakan secara eksak bahwa pada eksponen positif yang sama, keluaran $b^x$ lebih besar, dan bahwa perubahan satu unit eksponen mengalikan keluaran dengan faktor $b>a$. Ini bukan klaim tentang perbandingan kemiringan turunan pada setiap $x$.
+
+Untuk basis $0<a<b<1$ dan $x>0$, $a^x<b^x$. Basis yang lebih kecil meluruh lebih cepat dalam pengertian faktor per unit yang lebih kecil.
+
+##### 3.3 Transformasi horizontal dan vertikal
+
+Ambil
+
+```math
+F(x)=C\,a^{k(x-h)}+d,
+\qquad a>0.
+```
+
+Pemetaan titik grafik dasar dapat diperoleh untuk $k\ne0$ dari $u=k(x-h)$. Maka
+
+```math
+(u,a^u)\longmapsto
+\left(h+\frac uk,\ d+C a^u\right).
+```
+
+Faktor $1/k$ mengubah skala horizontal dan mencakup refleksi jika $k<0$. Faktor $C$ mengubah skala vertikal dan mencakup refleksi jika $C<0$. Bilangan $h,d$ menggeser koordinat.
+
+Jika $C\ne0,k\ne0,a\ne1$, domain tetap $\mathbb R$. Jangkauan $(d,\infty)$ bila $C>0$, dan $(-\infty,d)$ bila $C<0$. Asimtot horizontal $y=d$, pada ujung ketika $a^{k(x-h)}$ mengecil.
+
+Untuk arah monoton, mulai dengan basis:
+
+- Basis $a>1$ naik; basis $0<a<1$ turun.
+- $k<0$ membalik arah.
+- $C<0$ membalik sekali lagi.
+- Translasi tidak mengubah arah.
+
+Jika $C=0$, fungsi konstan $d$. Jika $k=0$ atau $a=1$, fungsi konstan $C+d$. Kasus konstan ini merupakan pengecualian terhadap pembahasan asimtot dan jangkauan terbuka.
+
+Contoh pertama:
+
+```math
+F(x)=3\cdot2^{x-4}-5.
+```
+
+Grafik naik, jangkauan $(-5,\infty)$, asimtot $y=-5$ di kiri. Nilai di $x=4$ adalah $-2$; nilai di $x=5$ adalah 1. Grafik dapat memotong sumbu $x$ karena translasi vertikal.
+
+Contoh kedua:
+
+```math
+G(x)=-2\cdot3^{-x+1}+6.
+```
+
+Eksponen menurun ketika $x$ meningkat. Basis $3$ naik, sehingga bagian eksponensial menurun. Perkalian $-2$ membalik arah, jadi $G$ naik ketat dan jangkauannya $(-\infty,6)$. Asimtot $y=6$ didekati dari bawah pada ujung kanan.
+
+Perhatikan juga bahwa translasi horizontal dapat diserap ke koefisien:
+
+```math
+C a^{k(x-h)}=(Ca^{-kh})a^{kx}.
+```
+
+Artinya dua parameter dapat menghasilkan keluarga fungsi yang sama. Jika kita kelak memodelkan data dan hendak menaksir parameter, kita perlu mengetahui apakah parameternya sungguh dapat diidentifikasi secara unik.
+
+#### 4. Logaritma sebagai invers
+
+##### 4.1 Definisi dan domain
+
+Kata *logarithm* diperkenalkan pada awal abad ke-17 dan dibentuk dari unsur Yunani *logos* (rasio atau perhitungan) dan *arithmos* (bilangan). Definisi modern yang akan digunakan bukan sekadar tabel perkalian.
+
+Tetapkan basis $a>0$, $a\ne1$. Karena fungsi eksponensial merupakan bijeksi dari $\mathbb R$ ke $(0,\infty)$, fungsi inversnya ada dan unik.
+
+```math
+\log_a:(0,\infty)\longrightarrow\mathbb R.
+```
+
+Definisi:
+
+```math
+\log_a y=x\quad\Longleftrightarrow\quad a^x=y.
+```
+
+Yang dicari oleh logaritma ialah **eksponen**, bukan akar.
+
+Contoh $\log_4 64=3$ karena $4^3=64$. Contoh $\log_4(1/16)=-2$ karena $4^{-2}=1/16$. Contoh $\log_{1/3}9=-2$ karena $(1/3)^{-2}=9$.
+
+Argumen logaritma harus positif. Tidak terdapat real $x$ sehingga $a^x=0$ ataupun $a^x<0$. Jadi $\log_a0$ dan $\log_a(-5)$ tidak terdefinisi sebagai logaritma real.
+
+Basis 1 tidak boleh dipakai, karena $1^x=1$ untuk setiap $x$. Tidak ada pemulihan unik dari keluaran 1 ke eksponen. Basis nol atau negatif tidak memenuhi syarat fungsi eksponensial real yang dibangun di sini.
+
+##### 4.2 Identitas invers dan grafik logaritma
+
+Dua identitas invers harus dibaca dengan domain yang tepat:
+
+```math
+\log_a(a^x)=x,\qquad x\in\mathbb R,
+```
+
+```math
+a^{\log_a y}=y,\qquad y>0.
+```
+
+Grafik $\log_a$ adalah refleksi grafik $a^x$ melalui garis $y=x$, karena pasangan $(x,a^x)$ bertukar koordinat menjadi $(a^x,x)$.
+
+Grafik log mempunyai domain positif, jangkauan seluruh $\mathbb R$, melalui $(1,0)$, dan tidak mempunyai titik potong sumbu $y$. Garis $x=0$ adalah asimtot vertikal. Untuk $a>1$, invers dari fungsi naik ketat kembali naik ketat; untuk $0<a<1$, inversnya menurun ketat.
+
+Jika $a>1$, $\log_a y$ negatif saat $0<y<1$, nol saat $y=1$, positif saat $y>1$. Untuk basis antara 0 dan 1, tanda bukan nol terbalik. Dari perilaku eksponensial, untuk setiap $M>0$,
+
+```math
+0<y<a^{-M}\quad\Longrightarrow\quad \log_a y<-M.
+```
+
+Hal tersebut menjelaskan arah menuju $-\infty$ ketika $y\to0^+$ untuk $a>1$, tanpa menyatakan bahwa logaritma bernilai $-\infty$ pada nol. Untuk $y>a^M$, fungsi log lebih besar dari $M$. Basis di bawah 1 membalik kedua arah.
+
+##### 4.3 Hukum produk dan hasil bagi
+
+Untuk $u,v>0$, tulis $p=\log_a u$ dan $q=\log_a v$. Maka $u=a^p,v=a^q$ dan
+
+```math
+uv=a^pa^q=a^{p+q}.
+```
+
+Dengan definisi invers,
+
+```math
+\log_a(uv)=\log_a u+\log_a v.
+```
+
+Untuk hasil bagi:
+
+```math
+\frac uv=a^{p-q}.
+```
+
+Sehingga
+
+```math
+\log_a(u/v)=\log_a u-\log_a v.
+```
+
+Syarat $u>0,v>0$ wajib untuk menulis ruas kanan. Misalnya $\log_a((-2)(-3))=\log_a 6$ terdefinisi, tetapi $\log_a(-2)+\log_a(-3)$ tidak terdefinisi. Jadi persamaan hukum produk tidak boleh diterapkan tanpa syarat.
+
+##### 4.4 Hukum pangkat dan nilai dasar
+
+Untuk $u>0,r$ real, tulis $u=a^p$. Maka $u^r=(a^p)^r=a^{pr}$, sehingga
+
+```math
+\log_a(u^r)=r\log_a u.
+```
+
+Dari $a^0=1,a^1=a$:
+
+```math
+\log_a1=0,\qquad\log_a a=1.
+```
+
+Dari hukum hasil bagi,
+
+```math
+\log_a(1/u)=-\log_a u.
+```
+
+Untuk $x\ne0$, ekspresi $\log_a(x^2)$ selalu terdefinisi, termasuk $x<0$. Bentuk yang sah pada seluruh domain ini adalah
+
+```math
+\log_a(x^2)=2\log_a|x|.
+```
+
+Menggantinya dengan $2\log_a x$ akan menghapus semua masukan negatif yang semula sah.
+
+Tidak ada hukum umum $\log_a(u+v)=\log_a u+\log_a v$. Ambil $a=2,u=v=2$: ruas kiri $\log_2 4=2$ kebetulan sama dengan ruas kanan 2, tetapi contoh yang kebetulan benar tidak membuktikan hukum. Uji $u=v=1$: ruas kiri 1, ruas kanan 0. Maka hukum itu tidak berlaku umum.
+
+##### 4.5 Perubahan basis dan notasi $e$
+
+Basis dapat diganti dengan basis $b>0,b\ne1$. Untuk $y>0$, tulis $x=\log_a y$, sehingga $a^x=y$. Ambil $\log_b$ pada kedua ruas dan gunakan hukum pangkat:
+
+```math
+\log_b y=x\log_b a.
+```
+
+Karena $a\ne1$, maka $\log_b a\ne0$. Jadi
+
+```math
+\log_a y=\frac{\log_b y}{\log_b a}.
+```
+
+Ini alasan pembuktian rumus perubahan basis, bukan formula hafalan yang terpisah.
+
+Dua akibat yang berguna:
+
+```math
+\log_a b=\frac1{\log_b a},
+\qquad
+\log_{1/a}y=-\log_a y.
+```
+
+Dalam buku modern, $\ln x$ menunjukkan logaritma dengan basis tetap $e$, suatu bilangan real positif yang kira-kira $2{,}71828$. $\log_{10}x$ disebut logaritma desimal. Notasi $\log x$ tanpa subskrip bergantung pada konvensi penulis atau perangkat lunak, sehingga kita menyatakan basis bila tidak jelas.
+
+Pada R1 hlm. 341, simbol $e$ mula-mula dipakai sebagai sembarang basis tetap lebih besar dari 1 untuk berlatih hukum logaritma; sumber itu belum membangun konstanta natural khusus. Pada Math-Machine, ketika menulis $e$ dan $\ln$ kita mengikuti konvensi modern. Definisi khusus $e$ serta alasan perannya dalam kalkulus dibahas pada kelanjutan PC 6 dan Calculus I, bukan dianggap telah dibuktikan di sini.
+
+Jika diberikan $\log_b2=L$ untuk suatu basis $b$, kita langsung dapat menghitung $\log_b8=3L$ dan $\log_b \sqrt2=L/2$. Tidak perlu mengetahui nilai basis $b$ secara desimal.
+
+#### 5. Persamaan dan pertidaksamaan eksponensial atau logaritmik
+
+##### 5.1 Basis yang sama
+
+Untuk $a>0,a\ne1$, injektivitas memberi
+
+```math
+a^{F(x)}=a^{G(x)}
+\quad\Longleftrightarrow\quad F(x)=G(x),
+```
+
+pada domain kedua fungsi eksponen.
+
+Contoh:
+
+```math
+8^{x-1}=2^{2x+3}.
+```
+
+Ubah basis 8 menjadi $2^3$:
+
+```math
+2^{3x-3}=2^{2x+3}.
+```
+
+Maka $3x-3=2x+3$, sehingga $x=6$. Verifikasi: kedua eksponen basis 2 menjadi 15.
+
+Kasus basis 1 harus dianalisis berbeda. $1^{F(x)}=1^{G(x)}$ berlaku setiap masukan sah, bukan hanya ketika $F(x)=G(x)$.
+
+##### 5.2 Menggunakan logaritma ketika basis tidak sama
+
+Untuk $a>0,a\ne1$ dan $Y>0$, persamaan $a^{mx+n}=Y$ ekuivalen dengan
+
+```math
+mx+n=\log_aY.
+```
+
+Jika $m\ne0$, solusi tunggal ialah $(\log_aY-n)/m$. Jika $m=0$, ruas kiri konstan: semua masukan sah menjadi solusi bila $a^n=Y$, dan tidak ada solusi jika tidak.
+
+Contoh $5^{2x+3}=17$:
+
+```math
+x=\frac{\log_5 17-3}{2}.
+```
+
+Jawaban eksak ini sudah lengkap. Jika memerlukan angka desimal, gunakan perubahan basis atau kalkulator, lalu nyatakan ketelitian.
+
+Jika ruas kanan nol atau negatif, tidak ada solusi eksponensial real. Sebagai contoh, $3^{2x}=-4$ mustahil.
+
+Untuk $2^{x+1}=7^x$:
+
+```math
+(x+1)\ln2=x\ln7.
+```
+
+Maka $x=\ln2/(\ln7-\ln2)=\ln2/\ln(7/2)$. Penyebut tidak nol karena $7/2\ne1$.
+
+##### 5.3 Substitusi pangkat dan kandidat terlarang
+
+Selesaikan
+
+```math
+4^x-6\cdot2^x+8=0.
+```
+
+Gunakan $t=2^x>0$. Karena $4^x=(2^x)^2=t^2$, persamaan menjadi $t^2-6t+8=0$. Faktorkan:
+
+```math
+(t-2)(t-4)=0.
+```
+
+Kandidat $t=2,4$, keduanya positif. Maka $x=1,2$.
+
+Sekarang contoh yang menunjukkan mengapa substitusi datang dengan domain:
+
+```math
+9^x+2\cdot3^x-3=0.
+```
+
+Dengan $t=3^x>0$, persamaan $t^2+2t-3=(t-1)(t+3)=0$. Kandidat $t=1,-3$. Hanya 1 berada dalam jangkauan eksponensial. Jadi $x=0$ satu-satunya solusi.
+
+##### 5.4 Persamaan logaritma dan akar semu
+
+Selesaikan
+
+```math
+\log_2(x-1)+\log_2(x-3)=3.
+```
+
+Syarat masing-masing argumen positif:
+
+```math
+x-1>0,\qquad x-3>0,
+```
+
+maka $x>3$.
+
+Pada domain ini, hukum produk dapat dipakai:
+
+```math
+\log_2((x-1)(x-3))=3.
+```
+
+Dengan definisi invers, $(x-1)(x-3)=8$, atau
+
+```math
+x^2-4x-5=(x-5)(x+1)=0.
+```
+
+Kandidat $5,-1$. Hanya 5 sah. Pada $x=-1$, kedua log asal tidak terdefinisi meskipun produk kedua argumen positif.
+
+Syarat domain bukan pemeriksaan opsional. Ia merupakan bagian dari persamaan asli. Kandidat yang diperoleh dari transformasi namun tidak memenuhi persamaan asli disebut akar semu atau solusi ekstraneous (*extraneous*, Latin *extraneus*, dari luar).
+
+Untuk persamaan
+
+```math
+\log_3(x+5)=\log_3(2x+1),
+```
+
+domain $x>-1/2$. Injektivitas log memberi $x+5=2x+1$, maka $x=4$, sah.
+
+##### 5.5 Basis variabel dan persamaan bersyarat
+
+Jika basis sendiri merupakan fungsi masukan, syarat pada basis harus diperiksa pada setiap titik.
+
+Contoh:
+
+```math
+\log_x 16=2.
+```
+
+Domain basis $x>0,x\ne1$. Definisi log memberikan $x^2=16$. Kandidat $4,-4$. Solusi hanya $x=4$.
+
+Contoh:
+
+```math
+\log_{x-1}(x+5)=1.
+```
+
+Syarat $x-1>0,x-1\ne1,x+5>0$, sehingga $x>1$ dan $x\ne2$. Persamaan menjadi $x-1=x+5$, mustahil. Tidak ada solusi.
+
+Jika persamaan memuat $a^x=B$ dan $a$ parameter, kita tidak boleh langsung memakai $\log_a B$ sebelum memenuhi $a>0,a\ne1,B>0$. Untuk $a=1$, solusi seluruh real hanya bila $B=1$; untuk $B\ne1$ tidak ada solusi. Untuk $a\le0$ ekspresi tidak mendefinisikan fungsi eksponensial real domain penuh; beberapa eksponen khusus pada basis negatif masih dapat memiliki arti, tetapi masalahnya bukan lagi jenis yang sedang dibahas.
+
+##### 5.6 Pertidaksamaan dan arah monoton
+
+Jika $a>1$, karena fungsi naik ketat,
+
+```math
+a^u>a^v\quad\Longleftrightarrow\quad u>v.
+```
+
+Jika $0<a<1$, karena fungsi menurun ketat,
+
+```math
+a^u>a^v\quad\Longleftrightarrow\quad u<v.
+```
+
+Contoh:
+
+```math
+(1/3)^{2x-1}>(1/3)^5.
+```
+
+Arah berbalik: $2x-1<5$, sehingga $x<3$.
+
+Untuk pertidaksamaan log, mula-mula tentukan domain. Contoh:
+
+```math
+\log_{1/2}(x-2)\ge-3.
+```
+
+Syarat $x>2$. Karena basis di bawah 1, ketaksamaan argumen terbalik:
+
+```math
+x-2\le(1/2)^{-3}=8.
+```
+
+Jadi solusi $(2,10]$. Batas 2 tidak masuk karena argumen nol.
+
+##### 5.7 Jembatan ke penggunaan model
+
+Sebagai contoh awal, fungsi $A(t)=C\,b^{kt}$ dengan $C>0$, $b>0,b\ne1$ merepresentasikan sebuah besaran positif yang berubah menurut faktor tetap. Jika diberikan $A(t_0)=Y>0$ dengan $C$ diketahui dan $t_0\ne0$, maka
+
+```math
+k=\frac{\log_b(Y/C)}{t_0}.
+```
+
+Jika yang diminta waktu ketika besaran mencapai fraksi $r>0$ dari nilai awal, maka
+
+```math
+C b^{kt}=rC
+\quad\Longrightarrow\quad
+t=\frac{\log_b r}{k},\qquad k\ne0.
+```
+
+Untuk model yang valid hanya setelah waktu awal, kita perlu memeriksa $t\ge0$. Pada model jumlah benda, hasil real bisa merupakan prediksi model, bukan cacah aktual.
+
+Pada bab berikutnya kita akan membahas cara membaca faktor per satuan waktu, waktu paruh, pertumbuhan populasi, penentuan parameter dari data, satuan eksponen, serta batas validitas asumsi. Kita tidak membuktikan hukum alam hanya dari bentuk fungsi eksponensial.
+
+**Dasar epistemologis:** keberadaan pangkat real memakai kelengkapan $\mathbb R$; hukum pangkat dan jangkauan telah dibuktikan melalui batas rasional dan estimasi. Logaritma berasal dari invers bijeksi, bukan dari asumsi bahwa kita selalu bisa "mengambil log" suatu bilangan. Model empiris perlu pembuktian yang berbeda dari identitas simbolik.
+
+**Kredit sumber:** R1 Serge Lang, *Basic Mathematics* (1971), §13.4 hlm. 333–338 sifat eksponensial, grafik, contoh pertumbuhan/peluruhan; §13.5 hlm. 338–343 definisi logaritma, hukum, invers, perubahan basis dan keluarga persamaan/model; §14.2 hlm. 353 komposisi invers. Lang menyatakan sifat eksponen irasional dan keberadaan keluaran positif sebagai asumsi pada bagian tersebut; konstruksi supremum dan pembuktian estimasi di sini merupakan pengayaan dari fondasi kelengkapan bilangan real. R7 Courant, Robbins dan Stewart, *What Is Mathematics?* edisi 2, VI §1 hlm. 273–289 (sumber telah diaudit tim sebelumnya): fungsi, grafik, keterbalikan. Penerapan ilmiah pada hlm. 335–338 dan 340–343 menjadi lingkup kelanjutan PC06.05–07; contoh parameter dasar di sini hanya jembatan.
+
+Asal istilah dapat ditelusuri melalui [base](https://www.etymonline.com/word/base), [exponent](https://www.etymonline.com/word/exponent), [supreme](https://www.etymonline.com/word/supreme), [logarithm](https://www.etymonline.com/word/logarithm) dan [extraneous](https://www.etymonline.com/word/extraneous). Seluruh uraian dan latihan berikut disusun orisinal.
+
+#### 6. Latihan bertingkat
+
+Kerjakan dengan nilai eksak kecuali jika diminta pendekatan. Untuk setiap persamaan, tuliskan syarat domain setelah membaca bentuk awal. Saat membuat grafik, catat minimal dua atau tiga titik serta alasan arah monoton dan asimtotnya.
+
+##### A. Pangkat dan konstruksi bilangan real
+
+1. Hitung $81^{3/4}$ dan $81^{-1/4}$.
+2. Hitung $(1/32)^{2/5}$ dan $(1/32)^{-3/5}$.
+3. Buktikan bahwa definisi $27^{2/3}$ mempunyai nilai sama dengan $27^{4/6}$ tanpa menghitung desimal.
+4. Tentukan mana yang mempunyai nilai real dalam makna pangkat yang telah didefinisikan: $(-27)^{1/3}$, $(-27)^{2/3}$, $(-27)^{1/2}$, $0^{-2}$, dan $1^{\sqrt7}$.
+5. Untuk $a=5,n=200$, berikan batas atas eksplisit untuk $5^{1/200}-1$ menurut §1.3.
+6. Untuk $x=\sqrt3$, berikan dua bilangan rasional berpenyebut 100 yang mengurung $x$. Gunakan keduanya untuk mengurung $2^{\sqrt3}$. Anda boleh membandingkan kuadrat bilangan positif.
+7. Apakah $2^{1{,}7}<2^{\sqrt3}<2^{1{,}8}$? Jelaskan tanpa kalkulator.
+8. Dengan konstruksi supremum, mengapa himpunan $\{4^r:r\in\mathbb Q,r\le-3{,}2\}$ mempunyai batas atas? Beri satu batas atas dan satu anggotanya.
+9. Jelaskan mengapa mengetahui $a^r$ pada rasional saja belum mendefinisikan nilai pangkat irasional. Sifat bilangan real apa yang dipakai untuk membangun perluasannya?
+10. Jika $a=3$, carilah syarat bilangan bulat $n$ yang menjamin $3^{1/n}-1<10^{-3}$ melalui estimasi kita.
+
+##### B. Hukum eksponensial dan grafik
+
+11. Sederhanakan $(5^{x-2})(5^{3x+1})$.
+12. Sederhanakan $(7^{x})^{2x-1}/7^{x^2}$.
+13. Ubah $(2/5)^{-x}$ menjadi pangkat dengan basis lebih dari 1.
+14. Jika $a,b>0$, sederhanakan $[(a/b)^{2x}](ab)^x$.
+15. Bandingkan $3^{-\sqrt5}$ dan $7^{-\sqrt5}$, lalu bandingkan $3^{\sqrt5}$ dan $7^{\sqrt5}$.
+16. Sketsakan $6^x$, gunakan tabel untuk $x=-2,-1,0,1,2$, serta tentukan jangkauan dan asimtot.
+17. Sketsakan $(1/5)^x$ dengan informasi yang sama.
+18. Tentukan domain, jangkauan, arah monoton, asimtot dan keluaran di $x=3$ untuk $F(x)=2\cdot3^{x-3}+4$.
+19. Lakukan tugas yang sama untuk $G(x)=-3\cdot2^{2-x}-1$ dan titik $x=2$.
+20. Tentukan arah monoton dan jangkauan $4a^{2x-1}+7$ dalam kasus $a>1$, $0<a<1$, dan $a=1$.
+
+##### C. Logaritma dasar dan transformasi
+
+21. Hitung $\log_5 625,\log_5(1/125),\log_{1/5}125$.
+22. Hitung $\log_{16}2,\log_9(1/3),\log_{1/4}8$.
+23. Tentukan mana yang terdefinisi: $\log_2(-1)$, $\log_0 5$, $\log_1 9$, $\log_{-2}4$, $\log_{1/4}1$.
+24. Sederhanakan $\log_3 81+\log_3(1/9)-\log_3 3$.
+25. Tuliskan $\log_a(u^3/v^2)$ sebagai kombinasi log untuk $a>0,a\ne1,u,v>0$.
+26. Perbaiki pernyataan "untuk seluruh $x\ne0$, $\log_2 x^4=4\log_2 x$". Berikan rumus benar pada domain tersebut.
+27. Gunakan perubahan basis untuk menulis $\log_7 15$ memakai log basis 3. Apakah penyebut bukan nol?
+28. Misalkan $\log_b3=0{,}7$. Hitung $\log_b27$, $\log_b\sqrt3$, dan $\log_b(1/9)$.
+29. Sketsakan $\log_5 x$ (gunakan $x=1/25,1/5,1,5,25$) serta jelaskan hubungannya dengan $5^x$.
+30. Sketsakan $\log_{1/3}x$ (gunakan $x=1/9,1/3,1,3,9$), termasuk tanda keluaran.
+31. Tentukan domain, jangkauan, asimtot vertikal, arah monoton, serta titik potong sumbu $x$ dari $\log_2(x+3)-2$.
+32. Temukan invers $F(x)=3^{x-2}+4$ dengan kodomain $(4,\infty)$.
+
+##### D. Persamaan dan pertidaksamaan
+
+33. Selesaikan $16^{x+1}=4^{3x-1}$.
+34. Selesaikan $(1/2)^{3x-2}=8^{x+1}$.
+35. Selesaikan $3^{2x-4}=11$ dalam bentuk logaritma.
+36. Selesaikan $7^{x-2}=2^{x+1}$ tanpa pendekatan desimal.
+37. Selesaikan $25^x-7\cdot5^x+10=0$.
+38. Selesaikan $16^x+3\cdot4^x-4=0$.
+39. Selesaikan $\log_3(x-2)+\log_3(x-4)=2$ dengan memeriksa kandidat.
+40. Selesaikan $\log_2(x+5)-\log_2(x-1)=2$.
+41. Selesaikan $\log_{x+1}25=2$.
+42. Selesaikan $\log_{x-2}(x+2)=0$. Mengapa solusi harus diperiksa berdasarkan basis?
+43. Selesaikan $5^{2x-1}\le125$ dan $(1/5)^{2x-1}\le1/125$. Bandingkan hasil.
+44. Selesaikan $\log_3(2x-1)<2$.
+45. Selesaikan $\log_{1/4}(x+3)>-1$.
+
+##### E. Jembatan model dan logaritma
+
+46. Model $A(t)=12\cdot2^{kt}$ dengan $t$ dalam satuan waktu. Jika $A(2)=3$, tentukan $k$.
+47. Model $N(t)=C\,3^{-2t}$, $C>0$. Pada saat berapa model mencapai $C/9$?
+48. Model $M(t)=20\cdot5^{t/4}$ hanya berlaku pada $t\ge0$. Cari waktu prediksi ketika besaran mencapai 100 dan periksa apakah target 4 mungkin dicapai.
+
+#### 7. Pembahasan latihan
+
+##### A. Pangkat dan konstruksi bilangan real
+
+**1.** Akar pangkat empat dari 81 adalah 3. Maka $81^{3/4}=3^3=27$, sedangkan $81^{-1/4}=1/3$.
+
+**2.** Akar positif pangkat lima dari $1/32$ adalah $1/2$. Pangkat dua menghasilkan $1/4$, pangkat negatif tiga menghasilkan 8.
+
+**3.** Kedua pecahan $2/3$ dan $4/6$ sama. Secara konkret, jika kedua hasil dipangkatkan enam, hasil keduanya adalah $27^4$. Karena kandidatnya positif, akar positif pangkat enam unik. Jadi keduanya sama.
+
+**4.** $(-27)^{1/3}=-3$ dan $(-27)^{2/3}=9$ jika memakai akar real ganjil dalam makna pangkat rasional yang sesuai. $(-27)^{1/2}$ tidak memiliki nilai real. $0^{-2}$ meminta pembagian dengan nol. Terakhir $1^{\sqrt7}=1$.
+
+**5.**
+
+```math
+0<5^{1/200}-1\le\frac{4}{200}=\frac1{50}.
+```
+
+Kita memperoleh batas atas langsung, bukan nilai eksak akar.
+
+**6.** $1{,}73^2=2{,}9929<3$, sedangkan $1{,}74^2=3{,}0276>3$. Karena keduanya positif, $1{,}73<\sqrt3<1{,}74$. Maka
+
+```math
+2^{173/100}<2^{\sqrt3}<2^{174/100}.
+```
+
+**7.** Benar. Kuadrat $1{,}7$ dan $1{,}8$ berturut-turut 2,89 dan 3,24, sehingga eksponennya berurutan seperti soal. Basis 2 menghasilkan fungsi naik ketat.
+
+**8.** Satu anggota adalah $4^{-4}$ karena $-4\le-3{,}2$. Satu batas atas adalah $4^{-3}$ karena setiap $r\le-3{,}2<-3$.
+
+**9.** Nilai pada rasional memberi batas kandidat tetapi belum memastikan adanya bilangan tepat di antara semua batas. Sifat kelengkapan real menjamin supremum ada. Estimasi akar kecil memastikan perluasan yang kompatibel dengan urutan rasional bersifat unik.
+
+**10.**
+
+```math
+3^{1/n}-1\le\frac2n.
+```
+
+Jika $n>2000$, ruas kanan kurang dari $10^{-3}$. Bilangan bulat $n=2001$ cukup.
+
+##### B. Hukum eksponensial dan grafik
+
+**11.** $5^{x-2+3x+1}=5^{4x-1}$.
+
+**12.** Pembilang $7^{x(2x-1)}$. Setelah dikurangi eksponen penyebut diperoleh $7^{x^2-x}$.
+
+**13.** $(2/5)^{-x}=(5/2)^x$. Basisnya $5/2>1$.
+
+**14.** Kembangkan pangkat hasil bagi dan produk:
+
+```math
+a^{2x}b^{-2x}a^xb^x
+=a^{3x}b^{-x}=\frac{a^{3x}}{b^x}.
+```
+
+**15.** Karena $\sqrt5>0$ dan $7/3>1$, $7^{\sqrt5}>3^{\sqrt5}$. Kebalikannya membalik urutan positif, maka $7^{-\sqrt5}<3^{-\sqrt5}$.
+
+**16.** Nilai berturut-turut $1/36,1/6,1,6,36$. Domain real penuh, jangkauan $(0,\infty)$, asimtot $y=0$ di kiri, grafik naik ketat.
+
+**17.** Nilai berturut-turut $25,5,1,1/5,1/25$. Domain real, jangkauan $(0,\infty)$, grafik menurun ketat, asimtot $y=0$ di kanan.
+
+**18.** Domain $\mathbb R$ dan jangkauan $(4,\infty)$. Grafik naik ketat, asimtot $y=4$ di kiri. Nilai pada 3 ialah $2\cdot1+4=6$.
+
+**19.** Domain $\mathbb R$, jangkauan $(-\infty,-1)$. Bagian $2^{2-x}$ menurun, faktor negatif membaliknya, sehingga grafik naik ketat. Asimtot $y=-1$ di kanan, nilai pada 2 ialah $-3-1=-4$.
+
+**20.** Untuk $a>1$, fungsi naik, jangkauan $(7,\infty)$. Untuk $0<a<1$, fungsi turun, jangkauan sama. Untuk $a=1$, fungsi konstan 11, jangkauan $\{11\}$.
+
+##### C. Logaritma dasar dan transformasi
+
+**21.** $625=5^4$, $1/125=5^{-3}$ dan $125=(1/5)^{-3}$. Jadi $4,-3,-3$.
+
+**22.** Karena $16^{1/4}=2$, $9^{-1/2}=1/3$, dan $(1/4)^{-3/2}=8$, jawabannya $1/4,-1/2,-3/2$.
+
+**23.** Hanya $\log_{1/4}1=0$ terdefinisi. Yang pertama berargumen negatif; tiga berikutnya memiliki basis tidak sah.
+
+**24.** $\log_3 81=4$, $\log_3(1/9)=-2$, dan $\log_3 3=1$. Hasil $4-2-1=1$.
+
+**25.** $3\log_a u-2\log_a v$. Syarat positif menjamin semua log yang dipakai sah.
+
+**26.** Formula yang berlaku untuk seluruh $x\ne0$ adalah $\log_2(x^4)=4\log_2|x|$ karena $x^4=|x|^4$.
+
+**27.**
+
+```math
+\log_7 15=\frac{\log_3 15}{\log_3 7}.
+```
+
+Penyebut tidak nol karena $7\ne1$, bahkan positif karena basis 3 lebih besar dari 1.
+
+**28.** $\log_b27=3(0{,}7)=2{,}1$. $\log_b\sqrt3=0{,}35$. $\log_b(1/9)=-2(0{,}7)=-1{,}4$.
+
+**29.** Ordinatnya $-2,-1,0,1,2$. Grafik naik, domain $(0,\infty)$, range real, asimtot $x=0$ dibaca dari kanan. Refleksi grafik $5^x$ melalui $y=x$ menukar semua pasangan koordinatnya.
+
+**30.** Ordinat $2,1,0,-1,-2$. Grafik turun ketat, argumen antara 0 dan 1 memberikan keluaran positif; argumen lebih besar dari 1 memberikan keluaran negatif. Saat mendekati nol dari kanan, nilai melampaui sembarang ambang positif.
+
+**31.** Domain $x>-3$ dan jangkauan $\mathbb R$. Fungsi naik, asimtot vertikal $x=-3$. Untuk keluaran nol, $\log_2(x+3)=2$ berarti $x+3=4$ dan $x=1$. Titik potong sumbu $x$ adalah $(1,0)$.
+
+**32.** Jika $y=3^{x-2}+4$, maka $y-4>0$ dan $x-2=\log_3(y-4)$. Maka
+
+```math
+F^{-1}(y)=2+\log_3(y-4),\qquad y>4.
+```
+
+Mengevaluasi kedua komposisi mengembalikan $x$ atau $y$ pada domain yang sesuai.
+
+##### D. Persamaan dan pertidaksamaan
+
+**33.** $16=4^2$. Maka $2x+2=3x-1$, sehingga $x=3$.
+
+**34.** Gunakan basis 2: eksponen kiri $-3x+2$, kanan $3x+3$. Jadi $-6x=1$ dan $x=-1/6$.
+
+**35.** Ambil log basis 3:
+
+```math
+2x-4=\log_3 11.
+```
+
+Maka $x=2+\tfrac12\log_3 11$.
+
+**36.** Ambil log basis natural (basis lain juga sah):
+
+```math
+(x-2)\ln7=(x+1)\ln2.
+```
+
+Hasil
+
+```math
+x=\frac{2\ln7+\ln2}{\ln7-\ln2}.
+```
+
+Penyebut bukan nol karena 7 dan 2 berbeda.
+
+**37.** Tetapkan $t=5^x>0$. Persamaan $t^2-7t+10=(t-2)(t-5)=0$. Kedua akar positif, sehingga $x=\log_5 2$ atau $x=1$.
+
+**38.** Tetapkan $t=4^x>0$. Persamaan $t^2+3t-4=(t-1)(t+4)=0$. Kandidat $-4$ tidak sah. Hanya $t=1$ yang memberi $x=0$.
+
+**39.** Syarat $x>4$. Produk argumen harus 9:
+
+```math
+(x-2)(x-4)=9
+\quad\Longrightarrow\quad
+x^2-6x-1=0.
+```
+
+Akar $x=3\pm\sqrt{10}$. Kandidat minus tidak memenuhi domain. Solusi $3+\sqrt{10}$.
+
+**40.** Syarat $x>1$. Hukum hasil bagi memberi
+
+```math
+\frac{x+5}{x-1}=4.
+```
+
+Maka $x+5=4x-4$, sehingga $x=3$, yang sah.
+
+**41.** Basis $x+1>0,x+1\ne1$, jadi $x>-1,x\ne0$. Persamaan $(x+1)^2=25$ memberi $x=4$ atau $x=-6$. Hanya 4 memenuhi domain basis.
+
+**42.** Syarat $x-2>0$, $x-2\ne1$, dan $x+2>0$, jadi $x>2$ serta $x\ne3$. Agar log bernilai 0, argumen harus 1. Ini memaksa $x=-1$, dilarang. Tidak ada solusi.
+
+**43.** Soal pertama $2x-1\le3$, sehingga $x\le2$. Soal kedua mempunyai basis menurun; $(1/5)^3=1/125$, maka $2x-1\ge3$ sehingga $x\ge2$. Arah berbalik.
+
+**44.** Domain $x>1/2$. Karena basis meningkat, $2x-1<9$ sehingga $x<5$. Solusi $(1/2,5)$.
+
+**45.** Domain $x>-3$. Basis menurun, sehingga $x+3<(1/4)^{-1}=4$, yaitu $x<1$. Solusi $(-3,1)$.
+
+##### E. Jembatan model
+
+**46.** $12\cdot2^{2k}=3$ sehingga $2^{2k}=1/4=2^{-2}$. Maka $k=-1$ dalam satuan kebalikan satuan waktu.
+
+**47.** Karena $C>0$, kita dapat membagi kedua ruas dengan $C$. Persamaan menjadi $3^{-2t}=3^{-2}$, maka $t=1$ satuan waktu.
+
+**48.** $20\cdot5^{t/4}=100$ berarti $5^{t/4}=5$, sehingga $t=4$. Untuk target 4, persamaan $5^{t/4}=1/5$ menghasilkan $t=-4$, di luar domain model. Target 4 tidak tercapai pada $t\ge0$.
+
+#### 8. Evaluasi penguasaan
+
+1. Untuk $a=10$, gunakan Bernoulli untuk menemukan bilangan bulat $n$ yang menjamin $10^{1/n}-1<0{,}001$; jelaskan mengapa estimasi ini berguna dalam mendefinisikan pangkat real.
+2. Buktikan $a^y>a^x$ untuk $a>1,x<y$ menggunakan hukum pangkat dan adanya rasional positif di antara 0 dan $y-x$.
+3. Sederhanakan $[(3^{2x})^{x+1}]/3^{x^2+2x}$. Tentukan apakah nilainya boleh nol.
+4. Buat sketsa $H(x)=-4\cdot(1/2)^{x+3}+7$. Tentukan domain, jangkauan, arah monoton, asimtot dan nilai di $x=-3$.
+5. Tentukan invers $F(x)=5^{2x-1}-3$ dan domain invers serta buktikan salah satu komposisi.
+6. Hitung $\log_8(1/2)$ dan $\log_{1/9}27$. Jika $\log_b5=0{,}8$, hitung $\log_b(5^{-3/2})$.
+7. Selesaikan $3^{x+1}=11^{2x-1}$ dalam bentuk logaritma.
+8. Selesaikan $\log_2(x+4)+\log_2(x-2)=4$. Tuliskan seluruh kandidat dan periksa syarat.
+9. Selesaikan $\log_{x-1}36=2$ dan $\log_{1/3}(x+4)\le-2$.
+10. Selesaikan $36^x-5\cdot6^x-6=0$. Jelaskan mengapa setiap kandidat substitusi yang negatif tidak boleh menjadi solusi.
+
+#### 9. Solusi evaluasi dan diagnosis
+
+**1.** Estimasi $10^{1/n}-1\le9/n$. Pilih $n=9001$ atau bilangan bulat lebih besar. Estimasi membuat lebar interval kandidat bagi $10^x$ mengecil di antara batas pangkat rasional, sehingga bersama dengan kelengkapan real membantu menjamin satu nilai yang konsisten.
+
+**2.** Karena $y-x>0$, terdapat rasional $q$ dengan $0<q<y-x$. Definisi supremum menjamin $a^{y-x}\ge a^q>1$. Oleh hukum eksponen,
+
+```math
+a^y=a^x a^{y-x}>a^x.
+```
+
+**3.** Eksponen pembilang $2x(x+1)=2x^2+2x$. Kurangi eksponen penyebut untuk memperoleh $3^{x^2}$. Nilainya selalu positif, bahkan paling kecil 1 di $x=0$.
+
+**4.** Domain $\mathbb R$, jangkauan $(-\infty,7)$. Basis $1/2$ menurun; faktor $-4$ membaliknya sehingga fungsi naik. Asimtot $y=7$ di kanan, nilai di $-3$ adalah 3.
+
+**5.** Jika $y=5^{2x-1}-3$, maka $y+3=5^{2x-1}>0$. Dengan log basis 5,
+
+```math
+F^{-1}(y)=\frac{1+\log_5(y+3)}2,\qquad y>-3.
+```
+
+Untuk $y>-3$, substitusi memberi
+
+```math
+F(F^{-1}(y))
+=5^{\log_5(y+3)}-3=y.
+```
+
+**6.** Karena $8^{-1/3}=1/2$ dan $(1/9)^{-3/2}=27$, jawaban kedua log adalah $-1/3,-3/2$. Log yang ketiga ialah $(-3/2)(0{,}8)=-1{,}2$.
+
+**7.**
+
+```math
+(x+1)\ln3=(2x-1)\ln11.
+```
+
+Susun ulang sehingga
+
+```math
+x=\frac{\ln3+\ln11}{2\ln11-\ln3}.
+```
+
+Penyebut positif karena $11^2>3$.
+
+**8.** Domain $x>2$. Produk $(x+4)(x-2)=16$ menghasilkan $x^2+2x-24=(x+6)(x-4)=0$. Kandidat $-6$ dilarang dan 4 sah.
+
+**9.** Persamaan pertama mempunyai syarat $x>1,x\ne2$. Dari $(x-1)^2=36$ diperoleh $x=7$ atau $-5$. Hanya 7 sah. Pertidaksamaan kedua mempunyai domain $x>-4$, dan karena basis menurun,
+
+```math
+x+4\ge(1/3)^{-2}=9.
+```
+
+Maka $x\ge5$.
+
+**10.** Dengan $t=6^x>0$, persamaan menjadi $t^2-5t-6=(t-6)(t+1)=0$. Kandidat $-1$ mustahil menjadi keluaran fungsi eksponensial. Kandidat 6 memberi $x=1$.
+
+##### Gerbang kesiapan
+
+Anda siap melanjutkan jika mampu menjelaskan mengapa perluasan dari eksponen rasional membutuhkan kelengkapan real, membedakan basis positif di atas dan di bawah 1, serta membuktikan hukum log dengan menulis argumen sebagai pangkat.
+
+Berlatihlah mengamati domain sejak baris pertama persamaan. Apabila jawaban Anda berbeda karena kandidat akar semu, jangan hanya mengulang manipulasi aljabar; tuliskan domain asli dan periksa mengapa satu transformasi memerlukan syarat tertentu.
+
+Pada bagian berikutnya kita akan menggunakan fungsi yang sama untuk membaca faktor perubahan dan waktu dalam sebuah model kuantitatif.
+
+### Bab PC 6.1 B — Model pertumbuhan, peluruhan, dan pembacaan data
+
+> **Pertanyaan utama:** bagaimana membedakan besaran yang bertambah dengan selisih tetap dan besaran yang berubah dengan faktor tetap, lalu menguji model terhadap data?
+
+Dalam bagian sebelumnya kita mempelajari fungsi eksponensial dan inversnya, logaritma. Kini kita gunakan keduanya untuk menulis model dari pengamatan. Model matematika adalah representasi bersyarat; ia tidak dengan sendirinya merupakan hukum yang berlaku untuk seluruh dunia nyata.
+
+Kata *model* berhubungan dengan Latin *modulus*, ukuran kecil atau ukuran acuan. Sebuah model memilih sifat yang ingin kita pertahankan dan sengaja mengabaikan detail lain. **Parameter** berasal dari Yunani *para* (di samping) dan *metron* (ukuran): parameter mengatur bentuk model, sedangkan variabel menyatakan masukan yang dapat berubah dalam satu model yang sudah dipilih.
+
+#### 1. Selisih tetap dan faktor tetap
+
+Bayangkan kita mengamati dua wadah bening yang berisi butiran. Pada akhir setiap hari, wadah A menerima 12 butiran dan wadah B menerima tambahan sebanyak seperempat jumlah yang sudah ada. Mula-mula keduanya berisi 48 butiran.
+
+Untuk model pertama, jumlah pada hari berikutnya ialah jumlah sekarang ditambah 12.
+
+```math
+A_{n+1}=A_n+12,\qquad A_0=48.
+```
+
+Untuk model kedua, kita menambah seperempat jumlah sekarang.
+
+```math
+B_{n+1}=B_n+\frac14 B_n=\frac54 B_n,\qquad B_0=48.
+```
+
+Perbandingan keduanya:
+
+| Hari | Model A | Model B |
+| --- | ---: | ---: |
+| 0 | 48 | 48 |
+| 1 | 60 | 60 |
+| 2 | 72 | 75 |
+| 3 | 84 | 93,75 |
+| 4 | 96 | 117,1875 |
+
+Model bilangan real boleh menghasilkan pecahan; untuk benda yang harus dihitung dengan bilangan bulat, kita memerlukan aturan pembulatan tambahan atau menafsirkan angka itu sebagai nilai harapan. Jangan diam-diam mengganti model matematika dengan proses diskret yang lain.
+
+##### 1.1 Turunkan rumus, jangan hafalkan
+
+Pada wadah A, setelah n langkah, suku 12 ditambahkan n kali. Maka
+
+```math
+A_n=48+12n.
+```
+
+Pada wadah B, kita mengalikan jumlah awal dengan faktor $5/4$ sebanyak n kali.
+
+```math
+B_n=48\left(\frac54\right)^n.
+```
+
+Kita dapat membuktikan rumus kedua menggunakan induksi. Pada n=0, rumus memberi 48. Andaikan benar pada n=k. Maka
+
+```math
+B_{k+1}=\frac54 B_k
+=\frac54\cdot48\left(\frac54\right)^k
+=48\left(\frac54\right)^{k+1}.
+```
+
+Dengan demikian rumus berlaku untuk semua bilangan bulat tak negatif. Pembuktian ini tidak otomatis membuktikan bahwa proses yang sama berlaku untuk waktu pecahan hari.
+
+Untuk model umum, tulis
+
+```math
+Y_n=Y_0 q^n,\qquad Y_0>0,\quad q>0.
+```
+
+Besaran $q$ ialah faktor pengali per langkah waktu.
+
+- Jika $q>1$, model tumbuh.
+- Jika $0<q<1$, model meluruh.
+- Jika $q=1$, model tetap.
+
+**Pertumbuhan** mengacu pada peningkatan besaran, bukan nama khusus suatu rumus. **Peluruhan** ialah penurunan besaran dari waktu ke waktu. Dalam model ini, kata tersebut memiliki makna teknis yang lebih spesifik: faktor pengali konstan lebih kecil dari satu.
+
+#### 2. Persentase, periode, dan satuan
+
+Misalkan suatu besaran meningkat 8% setiap periode. Persentase itu berarti tambahan 8 per 100 bagian dari nilai **awal periode tersebut**.
+
+```math
+q=1+\frac8{100}=1.08.
+```
+
+Jika suatu jumlah berkurang 8%, faktornya berbeda.
+
+```math
+q=1-\frac8{100}=0.92.
+```
+
+Perhatikan bahwa pengalian $1.08$ lalu $0.92$ tidak kembali ke nilai semula. Yang terjadi ialah
+
+```math
+1.08\cdot0.92=0.9936.
+```
+
+Untuk kembali ke nilai awal setelah pertumbuhan 8%, faktor balik adalah $1/1.08$, bukan $0.92$.
+
+##### 2.1 Dua cara menyatakan waktu
+
+Misalkan 200 satuan berubah dengan faktor 1,5 setiap 3 jam. Bila n menyatakan banyak periode tiga jam,
+
+```math
+Y_n=200(1.5)^n.
+```
+
+Bila t adalah angka yang menyatakan waktu dalam jam, hubungan keduanya adalah $n=t/3$. Dengan asumsi kita memilih interpolasi eksponensial untuk waktu real, modelnya menjadi
+
+```math
+Y(t)=200(1.5)^{t/3}.
+```
+
+Dengan pilihan ini, faktor per jam ialah $1.5^{1/3}$, bukan $1.5/3$. Bayangkan tiga langkah satu jam: ketiganya harus menghasilkan faktor total 1,5.
+
+Eksponen harus berupa bilangan tanpa dimensi. Secara eksplisit kita dapat menulis rasio waktu $t/(3\,\text{jam})$ bila t merupakan besaran waktu, bukan sekadar angka dalam jam.
+
+Pada t=6 jam, model memberi 450 satuan. Pada t=1,5 jam, model memberi $200\sqrt{1.5}$ satuan. Nilai di antara dua pengamatan adalah **hasil asumsi interpolasi**, bukan pengamatan baru.
+
+##### 2.2 Pertumbuhan tetap tidak berarti penambahan tetap
+
+Jika 100 satuan tumbuh 20% per periode, perubahan pertama adalah 20 satuan. Perubahan kedua adalah 20% dari 120, yaitu 24 satuan. Kenaikan absolut berbeda, faktor $1.2$ tetap.
+
+Sifat diagnostik model positif adalah
+
+```math
+\frac{Y_{n+1}}{Y_n}=q.
+```
+
+Sebaliknya, model linear mempunyai selisih tetap.
+
+```math
+Y_{n+1}-Y_n=d.
+```
+
+Dari dua pengamatan selalu dapat dibuat model linear dan, jika kedua nilai positif, juga model eksponensial. Pengamatan tambahan diperlukan untuk membedakannya.
+
+#### 3. Pertumbuhan majemuk dan batasan model
+
+R3 membedakan pertumbuhan sederhana dan majemuk dalam konteks bunga. Kita fokus pada struktur matematikanya, bukan pada rekomendasi keuangan.
+
+Misalkan sebuah indeks simulasi bernilai 100. Satu aturan sederhana menambahkan 12 satuan setiap tahun; aturan majemuk menambahkan 12% dari nilai saat tersebut setiap tahun.
+
+Setelah t tahun bulat, kedua model adalah
+
+```math
+S(t)=100(1+0.12t),\qquad C(t)=100(1.12)^t.
+```
+
+Setelah dua tahun, $S(2)=124$, sedangkan $C(2)=125.44$. Perbedaannya berasal dari dasar penghitungan pertambahan.
+
+Sekarang aturan lain membagi tingkat nominal tahunan r menjadi m periode yang sama panjang. Pada setiap periode faktor pengalinya adalah $1+r/m$.
+
+```math
+C_m(t)=C_0\left(1+\frac{r}{m}\right)^{mt},
+```
+
+asalkan $mt$ adalah bilangan bulat tak negatif pada skema diskret, m bilangan bulat positif, dan faktor di dalam kurung positif.
+
+Jika r=0,12 dan m=4, satu tahun terdiri dari empat pengalian dengan 1,03.
+
+```math
+C_4(1)=100(1.03)^4=112.550881.
+```
+
+Tingkat efektif satu tahun adalah $(1+r/m)^m-1$, berbeda dari tingkat nominal r bila periode lebih dari satu dan r taknol. Di sini tingkat efektif sekitar 12,550881%.
+
+Bila m membesar, muncul gagasan pemajemukan kontinu. Bentuk limit yang akan dijelaskan lebih lanjut di PC 10 memberi
+
+```math
+C(t)=C_0e^{rt}.
+```
+
+Pada tahap ini kita menggunakan e sebagai basis positif yang telah diperkenalkan. Bukti keberadaan limit dan ketepatan aproksimasinya bukan bagian yang disembunyikan: keduanya dibahas terpisah di bagian PC 6.1 C dan PC 10. Tidak ada alasan menganggap semua proses yang diamati mempunyai parameter pertumbuhan konstan.
+
+#### 4. Parameter kontinu, waktu paruh, dan waktu ganda
+
+Ambil model dengan faktor q per satuan waktu. Dari definisi logaritma natural, $q=e^{\ln q}$.
+
+```math
+Y(t)=Y_0q^t=Y_0e^{kt},
+\qquad k=\ln q.
+```
+
+Jika t dinyatakan dalam jam, k memiliki satuan per jam. Bentuk $kt$ harus tanpa dimensi. Jika faktor q berlaku setiap h jam, maka $k=(\ln q)/h$.
+
+Untuk peluruhan, kita sering menulis
+
+```math
+Y(t)=Y_0e^{-at},\qquad a>0.
+```
+
+Di sini $a=-k$. Jangan menulis $a=\ln q$ sekaligus menyatakan a positif bila $0<q<1$.
+
+##### 4.1 Waktu paruh
+
+Waktu paruh adalah lama waktu yang diperlukan agar nilai model menjadi setengah nilai awalnya. Ini bukan waktu agar nilai menjadi nol.
+
+Tetapkan $Y(T)=Y_0/2$. Divisi dengan nilai awal positif memberi
+
+```math
+e^{-aT}=\frac12.
+```
+
+Terapkan logaritma natural di kedua ruas.
+
+```math
+-aT=\ln(1/2)=-\ln2.
+```
+
+Jadi
+
+```math
+T_{1/2}=\frac{\ln2}{a}.
+```
+
+Dari bentuk pangkat, untuk faktor q per satuan waktu dan $0<q<1$,
+
+```math
+T_{1/2}=\frac{\ln(1/2)}{\ln q}.
+```
+
+Kedua pembilang dan penyebut negatif, sehingga hasil positif.
+
+Jika model mempunyai waktu paruh 5 jam, kita dapat menulis $Y(t)=Y_0 2^{-t/5}$. Setiap tambahan lima jam mengalikan nilai dengan setengah; setelah 15 jam, tersisa seperdelapan awal.
+
+##### 4.2 Konstanta waktu tidak sama dengan waktu paruh
+
+R3 menggunakan waktu karakteristik untuk menyatakan peluruhan. Dalam model $Y(t)=Y_0e^{-at}$, definisikan $\tau=1/a$. Maka
+
+```math
+Y(\tau)=Y_0e^{-1}\approx0.367879Y_0.
+```
+
+Waktu karakteristik ini berbeda dari waktu paruh.
+
+```math
+T_{1/2}=\tau\ln2.
+```
+
+Karena $0<\ln2<1$, waktu paruh lebih pendek daripada $\tau$. Simbol ini sering dipakai dalam model ideal pendinginan, peluruhan muatan, dan respons peralatan. Kita belum menurunkan persamaan diferensial yang menghasilkan model; kita hanya membaca konsekuensi aljabarnya.
+
+##### 4.3 Waktu ganda
+
+Jika $k>0$ pada model $Y=Y_0e^{kt}$, kita mencari waktu D agar nilai menjadi dua kali nilai awal.
+
+```math
+e^{kD}=2,\qquad D=\frac{\ln2}{k}.
+```
+
+Nilai awal $Y_0$ tidak muncul dalam rumus waktu ganda, sebab yang diminta adalah rasio. Ini berlaku hanya selama parameter k tetap.
+
+##### 4.4 Model dengan garis dasar
+
+Misalkan suhu ideal suatu benda menuju suhu sekitar 22°C, dan selisih suhu terhadap lingkungan meluruh dengan faktor $1/2$ setiap 10 menit. Suhu awal 70°C.
+
+Yang meluruh secara eksponensial ialah **selisih suhu**, bukan suhu mutlak yang diukur dalam Celsius.
+
+```math
+T(t)-22=(70-22)2^{-t/10}.
+```
+
+Maka
+
+```math
+T(t)=22+48\cdot2^{-t/10}.
+```
+
+Setelah 10 menit, suhu model 46°C, bukan 35°C. Setelah 20 menit, suhu model 34°C. Pada setiap tahap, selisih dengan 22°C yang dibagi dua.
+
+Di model ini lingkungan tetap dan faktor peluruhan tetap. Apabila lingkungan berubah, rumus yang sama belum tentu tepat. Bentuk saturasi umum ialah
+
+```math
+S(t)=L-De^{-at},\qquad D>0,\quad a>0.
+```
+
+Nilai S mendekati L dari bawah. Misalkan $L=80,D=48$; nilai awal adalah 32, dan pada waktu karakteristik tersisa jarak $48/e$ terhadap L.
+
+#### 5. Menaksir parameter dari data positif
+
+Kita akan menggunakan dua pengamatan untuk membentuk model, kemudian menguji prediksinya pada pengamatan lain. **Estimasi** berasal dari Latin *aestimare*, menilai atau memperkirakan; hasil estimasi bergantung pada data dan asumsi model.
+
+Misalkan pengamatan ideal menghasilkan $Y(2)=54$ dan $Y(5)=1458$, dengan waktu dalam satuan jam. Kita menduga bentuk
+
+```math
+Y(t)=Cq^t,\qquad C>0,\quad q>0.
+```
+
+**Langkah 1. Tulis persamaan dari kedua pengamatan.**
+
+```math
+Cq^2=54,\qquad Cq^5=1458.
+```
+
+**Langkah 2. Bagi persamaan kedua dengan pertama.**
+
+```math
+q^3=\frac{1458}{54}=27.
+```
+
+**Langkah 3. Ambil akar positif sesuai domain q.**
+
+```math
+q=3.
+```
+
+**Langkah 4. Masukkan kembali untuk memperoleh C.**
+
+```math
+C=\frac{54}{3^2}=6.
+```
+
+Model yang didapat adalah $Y(t)=6\cdot3^t$.
+
+Model memprediksi $Y(3)=162$. Bila pengamatan sebenarnya pada jam ketiga adalah 158, model tidak tepat secara eksak. Selisih observasi dikurangi prediksi adalah $-4$ satuan, disebut residu.
+
+##### 5.1 Rumus umum
+
+Berikan dua pengamatan positif pada waktu $t_1<t_2$. Anggap model positif dengan q konstan.
+
+```math
+\frac{Y_2}{Y_1}=q^{t_2-t_1}.
+```
+
+Dengan mengambil akar real positif,
+
+```math
+q=\left(\frac{Y_2}{Y_1}\right)^{1/(t_2-t_1)}.
+```
+
+Jika kita memakai parameter kontinu,
+
+```math
+k=\frac{\ln(Y_2/Y_1)}{t_2-t_1}.
+```
+
+Model yang melewati kedua pengamatan dapat ditulis tanpa harus menghitung C secara terpisah:
+
+```math
+Y(t)=Y_1e^{k(t-t_1)}.
+```
+
+Logaritma dari rasio positif sah; jika salah satu nilai nol atau negatif, rumus ini tidak berlaku.
+
+##### 5.2 Melihat pola melalui grafik logaritmik
+
+Bentuk $Y(t)=Cq^t$ memiliki kurva eksponensial pada koordinat biasa. Namun, jika $Y>0$ dan C mempunyai satuan yang sama, kita dapat memilih nilai referensi positif $Y_{\mathrm{ref}}$ dengan satuan yang sama.
+
+```math
+z(t)=\ln\left(\frac{Y(t)}{Y_{\mathrm{ref}}}\right)
+=\ln\left(\frac C{Y_{\mathrm{ref}}}\right)+t\ln q.
+```
+
+Sekarang grafik z terhadap t berupa garis lurus. Transformasi ini disebut **linearisasi**, yaitu mengubah hubungan ke bentuk linear dalam variabel baru; bukan mengklaim fungsi aslinya menjadi linear.
+
+| t | Y | Logaritma basis 2 dari Y dalam unit acuan 1 |
+| --- | ---: | ---: |
+| 0 | 4 | 2 |
+| 1 | 8 | 3 |
+| 2 | 16 | 4 |
+| 3 | 32 | 5 |
+
+Kemiringan grafik logaritma basis 2 adalah 1, sehingga faktor per satuan waktu adalah $2^1=2$.
+
+Bila basis 10, kemiringan s berhubungan dengan faktor melalui $q=10^s$. Bila log natural, $q=e^s$ ketika waktu diukur dalam satuan yang dipilih. Kemiringan berubah ketika basis atau satuan waktu berubah, tetapi model fisik yang sama tidak berubah.
+
+##### 5.3 Pengamatan yang kurang ideal
+
+Contoh: pada waktu 0, 1, 2, dan 3 jam, sebuah pengukuran memberi 10, 19, 41, dan 80 satuan.
+
+Rasio berurutan adalah
+
+```math
+1.9,\qquad \frac{41}{19}\approx2.158,\qquad
+\frac{80}{41}\approx1.951.
+```
+
+Tidak ada satu q yang memenuhi ketiga rasio secara persis. Model faktor 2 dengan nilai awal 10 menghasilkan 10,20,40,80. Residunya berturut-turut 0,-1,1,0.
+
+Model berdasarkan dua titik ujung memang cocok pada kedua titik tersebut, tetapi bukan bukti bahwa ia merupakan model terbaik terhadap semua titik. Meminimalkan galat pada nilai biasa dan pada nilai log menghasilkan kriteria yang berbeda. Regresi kuadrat terkecil akan dibahas di Linear Algebra; jangan mengklaim garis yang tampak cukup rata sebagai solusi optimisasi.
+
+#### 6. Interpretasi, batas domain, dan verifikasi
+
+Jika data memberi nol, logaritma nilai itu tidak terdefinisi. Jika data memberi nilai negatif, model positif murni tidak sesuai. Kadang-kadang kita dapat menggeser garis dasar yang diketahui. Namun, memilih garis dasar hanya agar angka menjadi positif merupakan asumsi model baru.
+
+Dua prosedur harus dibedakan:
+
+- **Interpolasi** memperkirakan nilai di antara waktu pengamatan. Kata ini mengandung gagasan memasukkan sesuatu di antara titik yang sudah diketahui.
+- **Ekstrapolasi** memperkirakan nilai di luar interval pengamatan. Awalan *extra-* berarti di luar.
+
+Ekstrapolasi dapat menyimpang jauh jika parameter berubah. Model eksponensial tak terbatas pada pertumbuhan misalnya tidak memperhitungkan keterbatasan ruang atau sumber daya.
+
+Sumber R3 memberi contoh model peluruhan pada pendinginan, muatan, redaman amplitudo, transmisi dan tekanan. Kita tidak mengasumsikan bahwa data sebenarnya selalu eksponensial, atau bahwa satu parameter berlaku dalam segala kondisi. Dalam bab ini model ideal selalu dinyatakan sebelum aljabar dilakukan.
+
+#### 7. Latihan bertahap
+
+Kerjakan tanpa mencari pembahasan terlebih dahulu. Nyatakan satuan waktu dan apakah model diskret atau interpolasi kontinu.
+
+##### A. Selisih, faktor dan satuan
+
+1. Bandingkan model awal 80 dengan tambahan 16 tetap dan model awal 80 dengan tambahan 20% tiap periode. Hitung tiga nilai pertama setelah awal.
+2. Untuk barisan 30, 42, 54, 66, tentukan apakah selisih tetap atau rasio tetap. Tuliskan rumus.
+3. Untuk 64, 48, 36, 27, tentukan faktor dan persentase peluruhan.
+4. Suatu besaran naik 25%, kemudian turun 25%. Berapa persentase perubahan total?
+5. Naik 60%. Berapa faktor dan persentase penurunan yang mengembalikan nilai asli?
+6. Faktor per empat jam adalah 16. Tentukan faktor per jam pada interpolasi eksponensial.
+7. Nilai awal 90 dan faktor 3 per 6 hari. Tulis fungsi waktu dalam hari; hitung nilai pada hari 12 dan 3.
+8. Jelaskan perbedaan rumus $200(0.5)^t$ dengan $200(0.5)^{t/8}$ bila t adalah waktu dalam jam.
+9. Nilai awal 50 dan rasio per langkah 1,04. Apakah selisih dari langkah pertama dan kedua sama? Hitung keduanya.
+10. Diberi $Y_0=12$, $Y_{n+1}=0.8Y_n$. Buktikan dengan induksi bentuk eksplisit.
+
+##### B. Pertumbuhan majemuk dan model waktu
+
+11. Dua indeks awal 200. Satu bertambah sederhana 10% dari nilai awal per periode, satu lagi tumbuh majemuk 10%. Temukan nilai setelah tiga periode.
+12. Indeks awal 500, tingkat nominal per tahun 0,08, dibagi dua periode. Hitung nilai setelah setahun dan tingkat efektif.
+13. Tingkat nominal 0,16 dibagi empat periode. Tentukan tingkat efektif dengan bentuk eksak dan perkiraan.
+14. Tulis bentuk $C_m(t)$ untuk indeks awal 300, tingkat nominal 0,09, 12 periode setahun. Kapan pangkatnya merupakan bilangan bulat jika t dalam tahun?
+15. Untuk model kontinu dengan indeks awal 120 dan $r=0.05$ per tahun, tulis nilai setelah delapan tahun. Jangan gunakan rumus majemuk diskret.
+16. Model memiliki faktor 5 per tiga hari. Tentukan parameter kontinu beserta satuannya.
+17. Model memiliki faktor $1/4$ per dua menit. Cari a pada bentuk $Y_0e^{-at}$.
+18. Model berawal 200, waktu paruh 6 jam. Tentukan nilai setelah 18 jam, dan tulis bentuk parameter a.
+19. Model peluruhan $Y=240e^{-0.3t}$ dengan t dalam detik. Tentukan waktu karakteristik dan waktu paruh.
+20. Untuk $Y=15e^{0.08t}$ dengan t dalam menit, tentukan waktu ganda.
+
+##### C. Garis dasar dan pembacaan data
+
+21. Suhu awal 90°C, lingkungan 30°C, selisih membagi dua tiap 4 menit. Tulis rumus suhu; hitung suhu pada 8 menit.
+22. Model $S(t)=100-75e^{-0.2t}$ dengan t dalam detik. Tentukan nilai awal, garis dasar akhir, serta nilai pada waktu karakteristik.
+23. Sebuah besaran dengan nilai dasar 80 memiliki selisih positif awal 60 dan selisih meluruh dengan faktor 1/3 setiap 5 hari. Berapa nilai pada hari ke-10?
+24. Untuk $Y(t)=Cq^t$, diketahui $Y(1)=24$ dan $Y(3)=96$. Tentukan C dan q.
+25. Diketahui $Y(2)=80$ dan $Y(5)=10$ pada model positif. Tentukan q, C, dan waktu paruh dalam satuan waktu.
+26. Diketahui $Y(0)=4$ dan $Y(6)=108$. Tentukan faktor per dua jam dan parameter k jika t dalam jam.
+27. Model eksponensial positif melewati titik $(4,81)$ dan $(8,9)$. Tulis model yang dipusatkan di t=4.
+28. Diberikan data 32,16,8,4 pada empat waktu berurutan berjarak 2 jam. Hitung rasio dan parameter kontinu.
+29. Diberikan data 20,41,82,160 pada waktu 0,1,2,3. Uji apakah semua rasio tepat sama; hitung residu terhadap model $20\cdot2^t$.
+30. Tiga nilai positif pada jam 0,1,2 ialah 5,15,45. Gunakan dua titik pertama untuk menaksir model lalu uji pada titik ketiga.
+
+##### D. Logaritma, keputusan, dan batasan
+
+31. Jika $\log_{10}(Y/Y_{\mathrm{ref}})=2-0.3t$, tentukan rasio nilai awal terhadap acuan dan faktor per satuan waktu.
+32. Jika $\ln(Y/Y_{\mathrm{ref}})=\ln5+t\ln3$, tulis fungsi asal dan faktor per satuan waktu.
+33. Pada grafik dengan logaritma basis 2, dua titik adalah $(1,4)$ dan $(4,1)$. Tentukan kemiringan dan faktor per satuan waktu.
+34. Nilai $Y$ berturut-turut 9,27,81 pada t=0,2,4. Apakah grafik $\log_3(Y)$ terhadap t merupakan garis lurus? Tentukan kemiringan dan ordinat awal dengan satuan acuan 1.
+35. Dua pengamatan adalah 6 dan 0. Jelaskan mengapa tidak ada model $Cq^t$ dengan $C,q>0$ yang melewati keduanya.
+36. Jelaskan mengapa data 10,20 pada t=0,1 belum membuktikan pertumbuhan eksponensial. Berikan model linear dan eksponensial yang cocok.
+37. Model diskret memperkirakan 300 individu setelah dua hari. Apakah boleh mengklaim bahwa nilai pada setengah hari sudah terukur? Jelaskan.
+38. Jika faktor per jam 2, apakah parameter k dalam satuan per menit sama dengan per jam? Tunjukkan hubungan.
+39. Jelaskan perbedaan residu pada nilai biasa dan residu pada logaritma menggunakan observasi 12, prediksi 10.
+40. Untuk model $S(t)=L-Dq^t$ dengan $L,D>0$ dan $0<q<1$, apakah logaritma S selalu menghasilkan garis lurus? Tentukan besaran positif yang tepat untuk ditransformasi bila L diketahui.
+
+#### 8. Evaluasi penguasaan
+
+Kerjakan kembali tanpa kunci. Gunakan satuan dan nyatakan asumsi yang digunakan.
+
+1. Data 150,180,216 pada tiga periode. Hitung faktor, tingkat persentase dan nilai periode keempat. Bandingkan dengan model selisih tetap dari dua titik pertama.
+2. Suatu jumlah meluruh 36% tiap dua jam. Tentukan faktor per jam dalam model kontinu dan nilai setelah enam jam bila nilai awal 125.
+3. Nilai indeks 600 dan tingkat nominal 0,12 dibagi tiga periode per tahun. Hitung nilai setahun dan tingkat efektif.
+4. Model peluruhan berfaktor $1/9$ per empat hari. Tentukan parameter a, waktu karakteristik dan waktu paruh.
+5. Tentukan waktu ganda untuk model berfaktor 8 setiap enam menit.
+6. Suhu awal 86°C dan suhu lingkungan 18°C. Selisih meluruh dengan faktor 1/4 setiap enam menit. Temukan nilai pada waktu 3 menit dan 12 menit.
+7. Diberi $Y(1)=18$ dan $Y(4)=486$ dari model eksponensial positif. Cari q, C, dan prediksi pada waktu 2.
+8. Data 8,17,31,65 pada t=0,1,2,3. Taksir model $8\cdot2^t$ dan hitung residu; apakah ini model yang cocok persis? Apakah telah terbukti optimal?
+9. Jika $\log_{10}(Y/Y_{\mathrm{ref}})=1.5-0.2t$, tentukan faktor pada selang lima satuan waktu; jelaskan nilai awal dibandingkan acuan.
+10. Nyatakan mengapa model ideal $Y(t)=Y_0e^{kt}$ untuk t kontinu bukan konsekuensi logis dari sekumpulan pengamatan berhingga yang memiliki rasio sama. Berikan fungsi tandingan konkret yang melewati pengamatan $(0,2),(1,4),(2,8)$ tetapi berbeda di antara pengamatan.
+
+#### 9. Pembahasan latihan
+
+##### A. Selisih, faktor dan satuan
+
+1. Model selisih tetap memberi 96,112,128. Model faktor tetap memberi 96; 115,2; dan 138,24. Keduanya sama pada langkah pertama, lalu berbeda.
+2. Selisih 12 tetap; rasio $42/30\ne54/42$. Rumus $Y_n=30+12n$ dengan n mulai dari 0.
+3. Rasio $48/64=36/48=27/36=3/4$. Berkurang 25% per langkah.
+4. Faktor total $1.25\cdot0.75=0.9375$. Perubahan bersih turun 6,25%.
+5. Faktor balik $1/1.6=0.625$. Penurunan 37,5%, sebab $1.6(0.625)=1$.
+6. Faktor per jam $16^{1/4}=2$. Empat pengalian dengan 2 memberi 16.
+7. $Y(t)=90\cdot3^{t/6}$. Pada hari 12, hasil 810. Pada hari 3, hasil $90\sqrt3$. Nilai hari 3 memerlukan asumsi interpolasi.
+8. Rumus pertama mempunyai waktu paruh 1 jam; rumus kedua 8 jam. Pada t=8, nilai pertama $200/256$, kedua 100.
+9. Nilai pertama 52, sehingga kenaikan 2. Nilai kedua $52(1.04)=54.08$, sehingga kenaikan kedua 2,08. Faktor tetap, selisih tidak.
+10. Bentuk $Y_n=12(0.8)^n$. Pada n=0, hasil 12. Jika benar pada n=k, maka $Y_{k+1}=0.8\cdot12(0.8)^k=12(0.8)^{k+1}$.
+
+##### B. Pertumbuhan majemuk dan model waktu
+
+11. Model sederhana: $200(1+3\cdot0.1)=260$. Model majemuk: $200(1.1)^3=266.2$.
+12. Faktor per periode 1,04. Setahun: $500(1.04)^2=540.8$. Tingkat efektif $1.04^2-1=0.0816$, yaitu 8,16%.
+13. Faktor per periode 1,04. Tingkat efektif $(1.04)^4-1=0.16985856$, atau sekitar 16,985856%.
+14. $C_{12}(t)=300(1+0.09/12)^{12t}$. Pada skema diskret tahun nonnegatif, $12t$ harus bilangan bulat tak negatif.
+15. $120e^{0.05(8)}=120e^{0.4}$, sekitar 179,019.
+16. $e^{3k}=5$ sehingga $k=(\ln5)/3$ per hari.
+17. $e^{-2a}=1/4$ memberi $a=(\ln4)/2=\ln2$ per menit.
+18. Tiga waktu paruh: $200(1/2)^3=25$. Parameter $a=(\ln2)/6$ per jam.
+19. $\tau=1/0.3=10/3$ detik. Waktu paruh $(\ln2)/0.3$ detik.
+20. Dari $e^{0.08D}=2$, waktu ganda $D=12.5\ln2$ menit.
+
+##### C. Garis dasar dan pembacaan data
+
+21. $T(t)=30+60\cdot2^{-t/4}$. Pada t=8, selisih 15°C, suhu 45°C.
+22. $S(0)=25$. Garis mendatar yang didekati adalah 100. Waktu karakteristik 5 detik, dengan nilai $100-75/e$.
+23. $Y(t)=80+60(1/3)^{t/5}$. Pada hari 10, hasil $80+60/9=260/3$.
+24. Divisi $96/24=q^2=4$ memberi q=2. Lalu $C=24/2=12$.
+25. $q^3=10/80=1/8$, jadi q=1/2. $C=80/(1/2)^2=320$. Waktu paruh satu satuan waktu.
+26. $q^6=108/4=27$, sehingga faktor dua jam $q^2=3$. Parameter $k=(\ln3)/2$ per jam.
+27. $q^4=9/81=1/9$. Karena q positif, $q=1/\sqrt3$. Model $Y(t)=81(1/\sqrt3)^{t-4}$.
+28. Rasio per dua jam 1/2. Dengan $k=\ln(1/2)/2$, model $32e^{kt}$ jika pengamatan pertama t=0.
+29. Rasio $41/20,2,160/82$ tidak seluruhnya sama. Prediksi 20,40,80,160; residu observasi dikurangi prediksi ialah 0,1,2,0.
+30. Dari dua titik pertama, q=3 dan C=5. Prediksi pada t=2 adalah 45, sama dengan pengamatan ketiga. Ini mendukung model untuk tiga data tersebut, tidak membuktikan perilaku pada seluruh waktu.
+
+##### D. Logaritma, keputusan, dan batasan
+
+31. $Y/Y_{\mathrm{ref}}=10^2(10^{-0.3})^t$. Rasio awal 100 dan faktor per satuan waktu $10^{-0.3}$.
+32. Eksponensial kedua ruas memberi $Y=5Y_{\mathrm{ref}}3^t$. Faktor 3.
+33. Kemiringan $(1-4)/(4-1)=-1$. Faktor basis 2 ialah $2^{-1}=1/2$.
+34. Nilai log basis 3 adalah 2,3,4. Dengan jarak waktu 2, kemiringan 1/2, ordinat awal 2. Grafik transformasinya garis $z=2+t/2$.
+35. Karena q positif, $q^t>0$. Perkalian C positif dengan nilai tersebut selalu positif. Nilai nol tidak bisa dicapai pada waktu real berhingga.
+36. Model linear $Y=10+10t$ dan eksponensial $Y=10\cdot2^t$ sama pada 0 dan 1. Pada t=2, nilai masing-masing 30 dan 40. Pengamatan tambahan membedakan model.
+37. Tidak. Bentuk kontinu untuk t pecahan merupakan pilihan interpolasi. Ia membutuhkan asumsi yang lebih kuat daripada aturan diskret dan tidak menghasilkan pengamatan baru.
+38. Dalam jam, $k_h=\ln2$ per jam. Jika u menyatakan menit, $t=u/60$, sehingga eksponen $k_ht=k_hu/60$. Parameter numerik per menit ialah $(\ln2)/60$.
+39. Residu biasa 12-10=2. Residu log ialah $\ln12-\ln10=\ln(12/10)=\ln1.2$, yaitu ukuran faktor kesalahan, bukan selisih dua satuan. Gunakan unit acuan sama agar log sah.
+40. Tidak selalu; S mempunyai penambahan garis dasar sehingga log S tidak harus berupa garis. Karena $L-S(t)=Dq^t>0$, transformasikan selisih positif itu, dengan unit referensi yang sesuai. Hasilnya garis $\ln(D/Y_{\mathrm{ref}})+t\ln q$.
+
+#### 10. Pembahasan evaluasi
+
+1. Rasio $180/150=216/180=1.2$, pertumbuhan 20%. Nilai berikutnya $216(1.2)=259.2$. Model selisih tetap dari dua titik pertama bertambah 30; prediksi periode ketiga 210 dan keempat 240, berbeda.
+2. Faktor dua jam $1-0.36=0.64$. Faktor per jam $\sqrt{0.64}=0.8$. Enam jam: $125(0.64)^3=32.768$.
+3. Satu periode $1+0.12/3=1.04$. Setahun $600(1.04)^3=674.9184$. Tingkat efektif $1.04^3-1=0.124864$, yaitu 12,4864%.
+4. $e^{-4a}=1/9$ sehingga $a=\ln9/4$ per hari. $\tau=4/\ln9$ hari dan $T_{1/2}=4\ln2/\ln9$ hari.
+5. Karena $8=2^3$, faktor per dua menit adalah 2. Waktu ganda 2 menit, atau $6\ln2/\ln8=2$.
+6. $T(t)=18+68(1/4)^{t/6}$. Pada t=3, selisih 34, suhu 52°C. Pada t=12, selisih $68/16=4.25$, suhu 22,25°C.
+7. $q^3=486/18=27$, jadi q=3 dan C=6. Prediksi pada t=2 adalah 54.
+8. Prediksi 8,16,32,64. Residu 0,1,-1,1. Model tidak cocok eksak dan belum terbukti optimal; kriteria optimasi dan perbandingan dengan kandidat lain belum diterapkan.
+9. Perubahan log selama lima satuan waktu adalah $-0.2(5)=-1$. Faktor $10^{-1}=1/10$. Nilai awal $10^{1.5}Y_{\mathrm{ref}}$.
+10. Misalkan $F(t)=2\cdot2^t+ t(t-1)(t-2)$. Suku tambahan nol pada 0,1,2, sehingga F melewati semua titik. Pada t=1/2, suku tambahan $(1/2)(-1/2)(-3/2)=3/8$ taknol. Bahkan pada interval $[0,2]$ F tetap positif: $|t(t-1)(t-2)|=t(2-t)|t-1|\le1$ karena $t(2-t)=1-(t-1)^2\le1$ dan $|t-1|\le1$. Suku utama $2\cdot2^t\ge2$, sehingga $F(t)\ge1$. Contoh ini menunjukkan data berhingga tidak menentukan fungsi unik tanpa asumsi struktural.
+
+#### 11. Kredit, audit dan titik berhenti
+
+R1 Serge Lang, *Basic Mathematics*, §13.4 hlm. 333–338 dan §13.5 hlm. 338–343 (PDF 349–359) memberi dasar sifat eksponensial, faktor tetap, model pertumbuhan dan logaritma. R3 Silvanus P. Thompson dengan materi tambahan Martin Gardner, *Calculus Made Easy* (1998), Bab XIV hlm. 150–174 (PDF 157–181), sudah dibaca penuh. Hlm. 150–156 mendasari perbedaan pertumbuhan sederhana dan majemuk, peran jumlah periode dan bentuk limit; hlm. 158–160 memperkenalkan log natural; hlm. 167–174 mengembangkan grafik log, peluruhan, waktu karakteristik serta model dengan garis dasar. Hlm. 161–167 membahas diferensiasi dan ekstremum, yang belum menjadi klaim cakupan bagian ini.
+
+Naskah ini menggunakan contoh baru, parameter yang dinyatakan lengkap, pembuktian rekurensi, verifikasi satuan, serta pemisahan antara model, data dan kesimpulan. Tidak ada klaim bahwa model historis dalam R3 berlaku tanpa kondisi fisik yang sesuai.
+
+Sebelum lanjut, pastikan Anda mampu menjelaskan mengapa rasio tetap berbeda dari selisih tetap, mengubah periode waktu, membedakan waktu paruh dari waktu karakteristik, memperkirakan parameter dari dua titik positif, dan menguji residu dengan data tambahan.
+
+[Kembali ke peta Precalculus](books/precalculus/README.md).
+
+### Bab PC 6.1 C — Bilangan e dan perbandingan pertumbuhan
+
+Sebelumnya kita mempelajari fungsi eksponensial dan logaritma. Sekarang kita akan membangun intuisi mengenai bilangan $e$, basis yang muncul ketika pertumbuhan proporsional dibagi menjadi banyak langkah kecil. Kemudian kita menjawab pertanyaan berbeda: mengapa pertumbuhan eksponensial akhirnya melebihi setiap pangkat tetap?
+
+Kita tidak memakai turunan untuk menjawab kedua pertanyaan tersebut. Alat utamanya adalah aritmetika, ketaksamaan, teorema binomial, dan sifat pangkat real yang telah diperkenalkan.
+
+**Prasyarat:** faktorial, koefisien binomial, jumlah geometri berhingga, barisan, urutan real, fungsi eksponensial dan log pada basis positif selain 1, serta fungsi lantai. Teori umum limit dan deret akan dipelajari sistematis pada PC10 dan Kalkulus.
+
+#### 1. Pertumbuhan tetap dan pertumbuhan proporsional
+
+Mulailah dengan suatu persediaan berukuran $P>0$. Kita ingin model nominal pertambahan dengan laju $r\ge0$ per satuan waktu. Untuk contoh pertama, tetapkan satu interval waktu sepanjang satu satuan.
+
+Dalam model pertambahan tetap, setiap bagian waktu menambahkan jumlah yang dihitung dari nilai awal. Jika waktu dibagi menjadi $n$ bagian sama panjang, setiap bagian menambah $Pr/n$. Setelah $n$ bagian, totalnya
+
+```math
+P+n\frac{Pr}{n}=P(1+r).
+```
+
+Jumlah akhir tidak berubah jika kita membagi waktu menjadi lebih banyak bagian, karena pertambahan selalu dihitung dari nilai awal.
+
+Model bunga sederhana adalah contoh interpretasi ini. Bunga yang terkumpul tidak dimasukkan kembali dalam pokok untuk perhitungan bunga berikutnya.
+
+##### Pertumbuhan proporsional terhadap nilai yang sedang ada
+
+Sekarang ubah model: setiap langkah menambah pecahan $r/n$ dari nilai pada awal langkah itu, bukan dari nilai semula. Notasikan $P_j$ sebagai persediaan setelah $j$ langkah.
+
+```math
+P_0=P,\qquad P_{j+1}=P_j(1+r/n).
+```
+
+Langkah pertama menghasilkan $P(1+r/n)$. Langkah kedua mengalikan lagi dengan faktor yang sama. Dengan induksi,
+
+```math
+P_j=P(1+r/n)^j.
+```
+
+Setelah $n$ langkah sepanjang satu interval waktu, besar persediaannya
+
+```math
+P_n=P(1+r/n)^n.
+```
+
+Model bunga majemuk adalah salah satu contoh, tetapi rumus berlaku untuk setiap model diskret yang mengikuti aturan pengalian tersebut.
+
+Misalkan $P=200$ satuan dan $r=1/2$. Jika pertambahan sederhana selama interval tersebut, hasilnya 300.
+
+Jika pertambahan majemuk dalam dua langkah, faktor tiap langkah $1+1/4=5/4$; hasilnya
+
+```math
+200(5/4)^2=312.5.
+```
+
+Jika dalam empat langkah, faktornya $1+1/8=9/8$. Hasil menjadi $200(9/8)^4\approx320.36$.
+
+Model matematika memisahkan asumsi dan kesimpulan. Contoh ini mengasumsikan laju nominal tetap serta kepemilikan penuh hasil setiap langkah. Ia bukan jaminan bahwa suatu rekening bank, populasi, atau sistem fisik sungguh memenuhi aturan tersebut; tidak ada asumsi biaya, pajak, batas sumber daya atau perubahan laju dalam model sederhana ini.
+
+**Kredit:** R3, Silvanus P. Thompson dengan materi pendahuluan Martin Gardner, *Calculus Made Easy*, edisi perluasan 1998, Bab XIV hlm. 150–156, perbandingan pertambahan sederhana dan majemuk. R7, Courant–Robbins, revisi Stewart, *What Is Mathematics?*, edisi kedua 1996, VI §2 hlm. 289–303.
+
+#### 2. Barisan pertumbuhan majemuk yang mengarah ke e
+
+Untuk melihat nilai yang muncul pada pertumbuhan nominal satu satuan penuh per interval waktu, pilih $P=1$ dan $r=1$. Untuk setiap $n\ge1$, definisikan
+
+```math
+B_n=(1+1/n)^n.
+```
+
+Di sini $B_n$ adalah satu bilangan untuk setiap indeks $n$. Kita tidak sedang mengiterasi $B_n$ terhadap dirinya sendiri, melainkan membandingkan hasil akhir dari berbagai pembagian interval waktu.
+
+| Banyak langkah $n$ | Nilai $B_n$ |
+| --- | --- |
+| 1 | 2 |
+| 3 | $64/27\approx2.370370$ |
+| 4 | $625/256\approx2.441406$ |
+| 8 | $\approx2.565785$ |
+| 32 | $\approx2.676990$ |
+| 128 | $\approx2.707739$ |
+
+Tabel menunjukkan angka meningkat. Tetapi data berhingga tidak membuktikan bahwa pola akan selalu meningkat, tidak melebihi suatu batas, atau mendekati nilai tertentu.
+
+Untuk menjawabnya kita gunakan teorema binomial.
+
+##### Mengembangkan faktor pertumbuhan dengan binomial
+
+Untuk bilangan bulat $n\ge1$, teorema binomial menyatakan
+
+```math
+(1+t)^n=\sum_{k=0}^n\binom nk t^k.
+```
+
+Masukkan $t=1/n$:
+
+```math
+B_n=\sum_{k=0}^n\frac{1}{k!}
+\prod_{j=0}^{k-1}(1-j/n).
+```
+
+Mengapa? Karena
+
+```math
+\binom nk=\frac{n(n-1)\cdots(n-k+1)}{k!}.
+```
+
+Mengalikan dengan $n^{-k}$ membagi setiap faktor pembilang dengan $n$. Untuk $k=0$, hasil kali kosong adalah 1 dan $0!=1$.
+
+Tiga suku pertama terlihat sebagai berikut:
+
+```math
+B_n=1+1+\frac1{2!}(1-1/n)+\cdots.
+```
+
+Penyebut $k!$ memunculkan kemungkinan barisan lain yang lebih mudah diestimasi.
+
+Definisikan jumlah parsial (partial sum)
+
+```math
+S_m=\sum_{k=0}^m\frac1{k!},\qquad m\ge0.
+```
+
+Jumlah parsial berarti kita menjumlahkan bagian awal yang berhingga, bukan melakukan tak terhingga banyak operasi sekaligus.
+
+Karena setiap faktor $1-j/n$ untuk $0\le j<k\le n$ memenuhi $0<1-j/n\le1$, setiap suku pada $B_n$ tidak melebihi $1/k!$. Maka
+
+```math
+B_n\le S_n.
+```
+
+Ketaksamaan ini memerlukan indeks bulat positif dan $k\le n$. Kita tidak menggunakan bentuk binomial berhingga dengan eksponen sembarang real.
+
+##### Mengapa B_n meningkat?
+
+Ambil suatu posisi $k$ yang memenuhi $0\le k\le n$. Untuk $0\le j<k$,
+
+```math
+1-\frac{j}{n+1}\ge1-\frac{j}{n}.
+```
+
+Semua faktor nonnegatif, sehingga hasil kali di indeks $n+1$ tidak lebih kecil daripada hasil kali di indeks $n$.
+
+Selain itu, $B_{n+1}$ mempunyai satu suku tambahan dengan $k=n+1$ yang positif. Setelah menjumlahkan ketaksamaan pada posisi lama, kita memperoleh $B_{n+1}>B_n$.
+
+Jadi peningkatan berlaku untuk setiap $n\ge1$, bukan hanya pada nilai-nilai di tabel.
+
+**Kredit:** R3, Bab XIV hlm. 151–156; R7 VI §2 hlm. 289–303. Penurunan bentuk hasil kali dan pembuktian monoton dilakukan secara eksplisit di sini.
+
+#### 3. Jumlah faktorial dan batas sisanya
+
+Mari jadikan $S_m$ sebagai alat estimasi. Kita hitung beberapa suku:
+
+| $m$ | $S_m$ |
+| --- | --- |
+| 0 | 1 |
+| 1 | 2 |
+| 2 | $5/2$ |
+| 3 | $8/3$ |
+| 4 | $65/24$ |
+| 5 | $163/60$ |
+| 6 | $1957/720$ |
+
+Apabila kita menambah satu suku, semuanya positif, maka $S_{m+1}>S_m$. Untuk mengetahui apakah jumlahnya terbatas, perhatikan bahwa faktorial tumbuh cepat.
+
+Untuk $k\ge1$,
+
+```math
+k!=1\cdot2\cdot3\cdots k
+\ge 2^{k-1}.
+```
+
+Setelah faktor 1, semua faktor lain sekurang-kurangnya 2. Oleh karena itu,
+
+```math
+\frac1{k!}\le\frac1{2^{k-1}}.
+```
+
+Untuk setiap $m\ge1$, jumlah geometri berhingga memberi
+
+```math
+S_m\le1+\sum_{k=1}^m 2^{-(k-1)}
+=3-2^{1-m}<3.
+```
+
+Ini batas yang kasar tapi cukup. Semua $S_m$ berada di bawah 3, dan semuanya meningkat.
+
+##### Mendefinisikan e menggunakan kelengkapan real
+
+Kita memakai sifat kelengkapan bilangan real: setiap himpunan real tak kosong yang dibatasi atas mempunyai batas atas terkecil (supremum). Sifat ini adalah bagian dari struktur real, bukan akibat tabel numerik.
+
+Jadi himpunan $\{S_m:m\ge0\}$ mempunyai supremum $E$. Untuk setiap $m$, $S_m\le E\le3$. Malahan $S_m<E$, karena $S_{m+1}>S_m$ dan $S_{m+1}\le E$.
+
+Kita definisikan
+
+```math
+e=E=\sup\{S_m:m\ge0\}.
+```
+
+Pada bab ini kita gunakan spesifik sifat supremum untuk satu konstruksi tersebut. Teori limit barisan monoton secara umum, kriteria konvergensi, dan teori deret tak berhingga tetap akan dikembangkan di PC10. Yang sudah dibuktikan sekarang bukan hanya dugaan angka, melainkan keberadaan batas atas terkecil untuk jumlah parsial ini berdasarkan kelengkapan real.
+
+##### Batas sisa yang jauh lebih baik
+
+Misalkan $m\ge1$. Untuk $j\ge1$,
+
+```math
+(m+j)!=m!(m+1)(m+2)\cdots(m+j)
+\ge m!(m+1)^j.
+```
+
+Maka bagi setiap indeks akhir $M>m$,
+
+```math
+S_M-S_m
+=\sum_{j=1}^{M-m}\frac1{(m+j)!}
+\le\frac1{m!}\sum_{j=1}^{M-m}(m+1)^{-j}.
+```
+
+Dengan formula jumlah geometri berhingga, jumlah pada ruas kanan kurang dari $1/(m\,m!)$. Karena setiap $S_M$ lebih kecil daripada $S_m+1/(m\,m!)$, bilangan ini merupakan batas atas untuk semua jumlah parsial.
+
+Definisi supremum memberikan batas sisa:
+
+```math
+0<e-S_m\le\frac1{m\,m!}.
+```
+
+Besaran $e-S_m$ disebut galat pemotongan (truncation error): selisih antara nilai yang dituju dan jumlah parsial yang berhenti pada indeks $m$.
+
+Contoh untuk $m=6$:
+
+```math
+S_6=\frac{1957}{720}\approx2.71805556,\qquad
+\frac1{6\cdot6!}=\frac1{4320}\approx0.00023148.
+```
+
+Jadi
+
+```math
+2.71805556\ldots<e\le2.71828704\ldots.
+```
+
+Batas tersebut menunjukkan tiga angka pertama sesudah titik desimal: 718. Dengan jumlah lebih banyak, interval menjadi lebih sempit.
+
+Untuk $m=9$, nilai $S_9=986410/362880\approx2.7182815256$, dan galat paling besar $1/(9\cdot362880)\approx0.0000003062$. Maka $e$ terletak antara $2.7182815256\ldots$ dan $2.7182818318\ldots$.
+
+Kedua batas tersebut juga berada di bawah 2.719. Dengan demikian kita dapat memperoleh digit-digit awal melalui ketaksamaan, bukan hanya mempercayai tombol kalkulator.
+
+Tanda aproksimasi $\approx$ berbeda dari sama dengan. Nilai $e$ tidak persis sama dengan 2.71828.
+
+**Kredit:** R3, Pendahuluan 2 hlm. 18–29 (jumlah parsial, limit dan deret geometri); Bab XIV hlm. 155–156 (jumlah faktorial); R7 VI §2 hlm. 289–303. Bukti batas sisa dengan jumlah berhingga disusun untuk mendahului teori deret lengkap.
+
+#### 4. Mengapa pertumbuhan majemuk dan jumlah faktorial mendekati bilangan yang sama?
+
+Kita sudah memiliki $B_n\le S_n<e$. Namun itu hanya batas atas. Kita juga perlu menunjukkan bahwa $B_n$ tidak berhenti jauh di bawah $e$.
+
+##### Ketaksamaan hasil kali berhingga
+
+Untuk $0\le u_j\le1$, berlaku
+
+```math
+1-\prod_{j=1}^k(1-u_j)\le\sum_{j=1}^k u_j.
+```
+
+Buktikan dengan induksi. Untuk satu faktor, kedua ruas sama. Andaikan berlaku untuk $k-1$ faktor, dan tulis $A=\prod_{j=1}^{k-1}(1-u_j)$. Karena $0\le A\le1$,
+
+```math
+1-A(1-u_k)=1-A+Au_k\le1-A+u_k.
+```
+
+Gunakan hipotesis induksi pada $1-A$. Ini menyelesaikan pembuktian.
+
+##### Mengestimasi selisih B_n dan S_n
+
+Pada ekspansi binomial, ambil $u_j=j/n$, dengan indeks $j=0,\ldots,k-1$. Semua berada dalam $[0,1]$ ketika $k\le n$.
+
+Maka
+
+```math
+0\le1-\prod_{j=0}^{k-1}(1-j/n)
+\le\frac{k(k-1)}{2n}.
+```
+
+Karena itu, untuk $n\ge2$,
+
+```math
+0\le S_n-B_n
+\le\sum_{k=2}^n\frac{k(k-1)}{2n\,k!}
+=\frac{S_{n-2}}{2n}
+<\frac3{2n}.
+```
+
+Suku $k=0,1$ memberi selisih nol. Persamaan terakhir di tengah memanfaatkan identitas $k(k-1)/k!=1/(k-2)!$.
+
+Tambahkan batas sisa dari bagian 3:
+
+```math
+0<e-B_n
+\le\frac1{n\,n!}+\frac{S_{n-2}}{2n}.
+```
+
+Karena $1/n!\le1$ dan $S_{n-2}<3$, kita juga memperoleh batas lebih sederhana:
+
+```math
+0<e-B_n<\frac5{2n},\qquad n\ge2.
+```
+
+Dengan memilih $n$ cukup besar, kita dapat membuat ruas kanan lebih kecil daripada sebarang toleransi positif. Contoh, jika toleransinya $0.001$, cukup $n\ge2500$ menurut batas ketat ini.
+
+Kita memperoleh pembenaran bahwa barisan majemuk $B_n$ mengarah ke bilangan $e$ yang sama, bukan hanya karena tabelnya terlihat mendekati.
+
+Pernyataan umum tentang definisi limit barisan akan diformalkan pada PC10. Di sini, seluruh langkah yang dibutuhkan untuk batas khusus ini telah diberikan, dan pembuktian bergantung pada basis sifat kelengkapan real serta aljabar berhingga.
+
+##### Notasi yang akan digunakan selanjutnya
+
+Secara singkat, hasil sebelumnya biasa ditulis
+
+```math
+e=\lim_{n\to\infty}(1+1/n)^n
+=\sum_{k=0}^{\infty}\frac1{k!}.
+```
+
+Tanda $\sum$ dengan batas atas $\infty$ adalah notasi bagi nilai dari jumlah parsial yang mendekati suatu bilangan, bukan perintah komputer untuk menjumlahkan tak terhingga banyak suku sampai selesai.
+
+Konstruksi menggunakan $P=1,r=1$ membantu menjelaskan peran basis $e$. Untuk laju nominal umum $r\in\mathbb R$, pernyataan tentang $(1+r/n)^n$ dan hubungannya dengan $e^r$ membutuhkan pembuktian tambahan, termasuk kasus $r<0$ ketika $1+r/n$ wajib positif untuk model pertumbuhan yang relevan. Kita belum membuktikan hasil umum tersebut.
+
+Demikian pula perluasan $\sum_{k=0}^{\infty}r^k/k!=e^r$ tidak mengikuti dari mengganti variabel dalam jumlah berhingga tanpa pemeriksaan konvergensi. Ia akan dibuktikan pada pengembangan eksponensial dan deret nanti. Tidak ada klaim pembuktian lengkap sifat irasionalitas atau transendensi $e$ di sini.
+
+**Kredit:** R3 Bab XIV hlm. 152–156, pendekatan pertumbuhan majemuk dan ekspansi binomial; R3 Pendahuluan 2 hlm. 18–29, intuisi jumlah parsial; R7 VI §2 hlm. 289–303. Ketaksamaan hasil kali dan estimasi kuantitatif kesetaraan dua pendekatan merupakan pembuktian tambahan.
+
+#### 5. Memahami arti “akhirnya lebih cepat”
+
+Ada perbedaan besar antara dua pernyataan:
+
+1. Nilai fungsi eksponensial lebih besar pada suatu masukan tertentu.
+2. Nilai fungsi eksponensial melebihi setiap kelipatan tetap dari suatu pangkat bila masukan cukup besar.
+
+Contoh $2^5=32$ dan $5^3=125$. Pada masukan 5, pangkat kubik lebih besar. Namun pada 16, $2^{16}=65536>4096=16^3$.
+
+Dua perhitungan ini tidak membuktikan bahwa pertidaksamaan akan terus berlaku setelah titik tertentu, apalagi bahwa perbandingannya dapat dibuat sebesar apa pun. Untuk memahami perbandingan pertumbuhan, kita memerlukan argumen yang memberikan jaminan untuk semua masukan di luar ambang tertentu.
+
+Misalkan $a>1$ dan $p\ge0$. Kita hendak membuktikan:
+
+Untuk setiap $K>0$, ada ambang $X$ sehingga untuk semua $x\ge X$,
+
+```math
+a^x>Kx^p.
+```
+
+Kita akan menunjukkan hal tersebut tanpa turunan. Di Kalkulus, pernyataan ini kelak dapat dinyatakan sebagai limit hasil bagi $a^x/x^p$ yang bertambah tanpa batas.
+
+Penting: kata *laju* di sini menyatakan perbandingan besar nilai untuk masukan besar, bukan laju sesaat atau turunan.
+
+#### 6. Bukti untuk eksponen bulat melalui satu suku binomial
+
+Pertama kita bandingkan $a^n$ dengan $n^d$ untuk bilangan bulat $d\ge0$ dan $n\ge1$.
+
+Karena $a>1$, kita tulis $a=1+t$, dengan $t=a-1>0$. Pilih $s=d+1$.
+
+Untuk $n\ge s$, ekspansi binomial memiliki suku $k=s$ yang positif:
+
+```math
+a^n=(1+t)^n\ge\binom ns t^s.
+```
+
+Kita hanya mempertahankan satu suku. Semua suku lain nonnegatif, jadi menghapusnya memberikan batas bawah yang sah.
+
+Periksa koefisien binomial:
+
+```math
+\binom ns=\frac{n(n-1)\cdots(n-s+1)}{s!}.
+```
+
+Untuk $n\ge2s$, setiap faktor pembilang sekurang-kurangnya $n/2$. Bahkan faktor terkecil $n-s+1$ melebihi $n/2$ bila $n\ge2s$.
+
+Dengan demikian,
+
+```math
+\binom ns\ge\frac{(n/2)^s}{s!}.
+```
+
+Gabungkan kedua ketaksamaan:
+
+```math
+a^n\ge\frac{t^s}{2^s s!}n^s.
+```
+
+Karena $s=d+1$, bagi dengan $n^d$:
+
+```math
+\frac{a^n}{n^d}\ge\frac{(a-1)^{d+1}}{2^{d+1}(d+1)!}\,n,
+\qquad n\ge2(d+1).
+```
+
+Koefisien di depan $n$ adalah konstanta positif. Dengan memilih $n$ besar, ruas kanan dapat melebihi bilangan positif sebesar apa pun.
+
+Untuk contoh, ambil $a=2,d=3$. Kita mendapat $s=4$ dan koefisien $1/(16\cdot24)=1/384$.
+
+```math
+\frac{2^n}{n^3}\ge n/384,\qquad n\ge8.
+```
+
+Jika kita ingin membuktikan bahwa $2^n>5n^3$ secara pasti, cukup mengambil $n>1920$. Ini ambang yang sangat konservatif; pertidaksamaan sebenarnya sudah berlaku jauh lebih awal. Namun kelebihan ambang ini ialah ia terbukti untuk semua $n$ di atasnya, bukan diperoleh dari tebakan.
+
+##### Mengapa memilih suku d+1?
+
+Jika kita memilih $s=d$, hasil batas bawah hanya memberikan nilai perbandingan konstan. Memilih satu pangkat lebih tinggi daripada pangkat pembanding memberi faktor $n$ yang dapat tumbuh tanpa batas.
+
+Bila $a$ sangat dekat dengan 1, koefisien $(a-1)^{d+1}$ menjadi kecil. Ini dapat membuat ambang pembuktian sangat besar, tetapi koefisien tetap positif. Tidak perlu $a=2$, $a=10$, atau $a=e$; basis sebarang yang lebih besar daripada 1 memenuhi argumen.
+
+Sebagai pembanding, identitas Bernoulli untuk $n\ge1$, $t\ge0$,
+
+```math
+(1+t)^n\ge1+nt,
+```
+
+sudah cukup membuktikan $a^n$ melampaui setiap konstanta tetap. Untuk mengalahkan pangkat lebih tinggi, kita memerlukan suku binomial berpangkat lebih tinggi, seperti yang baru dibuktikan.
+
+**Kredit:** R7 VI §§2–3 hlm. 289–310, perbandingan pertumbuhan eksponensial dan pangkat; R4, Michael Spivak, *Calculus*, edisi keempat 2008, Bab 3 hlm. 42–45, kelas polinomial/rasional dan operasi fungsi. Bukti binomial di sini ditulis tanpa kalkulus sebagai pengembangan pedagogis.
+
+#### 7. Memperluas pembuktian ke masukan real dan pangkat real
+
+Hasil sebelumnya menyangkut indeks bulat. Fungsi eksponensial dalam Precalculus juga terdefinisi pada masukan real. Kita tidak boleh melompat langsung dari $n$ bulat ke $x$ real tanpa alasan.
+
+Untuk $x\ge1$, pilih $n=\lfloor x\rfloor$. Maka $n\le x<n+1$ dan $n\ge1$.
+
+Karena $a>1$, fungsi eksponensial bertambah, sehingga
+
+```math
+a^x\ge a^n.
+```
+
+Jika $d\ge0$ bilangan bulat, kita juga mempunyai
+
+```math
+x^d\le(n+1)^d\le(2n)^d.
+```
+
+Kedua ruas positif pada $x\ge1$, jadi arah ketaksamaan hasil bagi dapat ditentukan:
+
+```math
+\frac{a^x}{x^d}
+\ge\frac{a^n}{(2n)^d}
+\ge\frac{(a-1)^{d+1}}{2^{2d+1}(d+1)!}n
+```
+
+bila $n\ge2(d+1)$.
+
+Kembali, ruas paling kanan bertambah tanpa batas ketika $n$ bertambah. Karena $n=\lfloor x\rfloor$ dapat dibuat sebesar yang kita inginkan dengan memilih $x$ cukup besar, hasil berlaku pada semua real besar.
+
+##### Pangkat positif tak bulat
+
+Sekarang ambil $p>0$ yang tidak harus bulat. Pilih bilangan bulat $d\ge p$, misalnya $d=\lceil p\rceil$.
+
+Untuk $x\ge1$, sifat pangkat real memberi $x^p\le x^d$. Maka
+
+```math
+\frac{a^x}{x^p}\ge\frac{a^x}{x^d}.
+```
+
+Karena ruas kanan telah terbukti dapat melampaui setiap batas tetap pada semua $x$ yang cukup besar, ruas kiri juga demikian.
+
+Sebagai ilustrasi, untuk $a=1.1$ dan $p=3/2$, kita boleh menggunakan $d=2$. Faktor $(a-1)^3=0.001$ menghasilkan batas kasar tetapi tetap positif. Bukti tidak bergantung pada apakah fungsi terlihat curam atau landai di layar.
+
+##### Polinomial umum
+
+Ambil $P(x)=c_dx^d+\cdots+c_0$. Untuk $x\ge1$, setiap $x^j\le x^d$ jika $0\le j\le d$. Dengan ketaksamaan segitiga,
+
+```math
+|P(x)|\le (|c_d|+\cdots+|c_0|)x^d.
+```
+
+Definisikan $C=|c_d|+\cdots+|c_0|$. Jika $P$ bukan polinomial nol, $C>0$.
+
+Karena $a^x/x^d$ dapat melebihi setiap konstanta positif, untuk setiap $K>0$ akhirnya $a^x>KCx^d\ge K|P(x)|$.
+
+Kita memakai nilai mutlak karena polinomial boleh bernilai negatif. Membandingkan secara langsung dengan polinomial negatif dapat menghasilkan pertidaksamaan yang benar tetapi tidak mencerminkan besar pertumbuhan.
+
+Jika $P=0$, perbandingan $a^x>0$ langsung benar, tetapi hasil bagi terhadap nol tentu tidak didefinisikan.
+
+##### Basis di bawah satu, basis satu, dan arah lain
+
+Syarat $a>1$ penting untuk pertumbuhan ke kanan.
+
+- Untuk $a=1$, $1^x=1$, sehingga tidak melampaui pangkat positif pada real besar.
+- Jika $0<a<1$, tulis $b=1/a>1$. Maka $a^x=1/b^x$ semakin kecil ketika $x$ besar. Hasil yang sudah dibuktikan juga menunjukkan $x^p a^x$ dapat dibuat sekecil apa pun untuk $p\ge0$.
+- Basis negatif bukan fungsi eksponensial real yang terdefinisi pada seluruh real dengan hukum pangkat yang sama. Kasus itu tidak masuk pembuktian ini.
+
+Apabila masukan menuju arah negatif besar, $a^x=1/a^{-x}$ dengan $a>1$. Jadi perilaku ke kiri berbeda dari ke kanan. Kita tidak boleh menggunakan pembuktian untuk $x\ge1$ tanpa menyesuaikan arah.
+
+#### 8. Logaritma tumbuh lebih lambat daripada setiap pangkat positif
+
+Untuk $a>1$, logaritma basis $a$ merupakan invers fungsi $a^y$. Ambil $x>1$ dan tetapkan
+
+```math
+y=\log_a x,\qquad x=a^y.
+```
+
+Kita ingin membandingkan $\log_a x$ dengan $x^p$ untuk pangkat tetap $p>0$.
+
+Dari hukum pangkat real,
+
+```math
+x^p=(a^y)^p=(a^p)^y.
+```
+
+Karena $a>1$ dan $p>0$, basis baru $a^p>1$. Hasil bagian 7 dapat diterapkan pada perbandingan $(a^p)^y$ terhadap pangkat $y^1$.
+
+Untuk setiap $K>0$, terdapat ambang $Y\ge1$ sehingga
+
+```math
+(a^p)^y>Ky\qquad\text{untuk semua }y\ge Y.
+```
+
+Apabila $x\ge a^Y$, monotonitas logaritma memberi $y=\log_a x\ge Y$. Maka
+
+```math
+x^p>K\log_a x.
+```
+
+Ini membuktikan perbandingan yang diinginkan. Dengan membalik ketaksamaan pada bilangan positif, kita dapat mengatakan bahwa $\log_a x/x^p$ dapat menjadi lebih kecil daripada toleransi positif apa pun bila $x$ cukup besar.
+
+Contoh: $\log_2 x$ mungkin tampak lebih besar daripada $x^{1/10}$ pada rentang tertentu. Tetapi untuk setiap kelipatan tetap dari $\log_2 x$, pangkat $x^{1/10}$ akhirnya lebih besar. Bukti tidak perlu mengetahui ambang terkecilnya.
+
+Untuk $p=0$, klaim gagal karena $x^0=1$ dan logaritma tak terbatas ke kanan. Untuk $0<a<1$, basis logaritma menurun dan $\log_a x<0$ untuk $x>1$. Besar absolutnya adalah logaritma dengan basis kebalikan:
+
+```math
+|\log_a x|=\log_{1/a}x\qquad(x>1).
+```
+
+Perbandingan magnitudo mengikuti hasil basis lebih besar daripada 1, tetapi tanda harus dibedakan dari besar.
+
+##### Contoh perbandingan campuran
+
+Ambil $P(x)=2x^4-5x+1$. Pada $x\ge1$, $|P(x)|\le8x^4$. Karena $1.5^x/x^4$ akhirnya melebihi 8, kita memperoleh $1.5^x>|P(x)|$ untuk semua $x$ cukup besar.
+
+Ambil $H(x)=(\log_3 x)/x^{1/3}$. Dengan substitusi $y=\log_3 x$, bentuknya $y/(3^{1/3})^y$. Karena basis $3^{1/3}>1$, hasil sebelumnya menunjukkan bahwa $H(x)$ dapat dibuat sedekat mungkin dengan nol pada masukan yang cukup besar.
+
+Perbandingan berikutnya seperti eksponensial dengan eksponensial, pangkat logaritma dengan pangkat real, atau komposisi yang lebih kompleks dapat dibangun dari hukum yang sama. Namun setiap klaim harus menyebut arah masukan, basis, dan tanda yang relevan.
+
+**Kredit:** R7 VI §§2–3 hlm. 289–310, fungsi pertumbuhan dan relasi eksponensial/logaritma. R4 Bab 3 hlm. 42–45, penafsiran kelas fungsi dan domain hasil bagi. Bukti binomial, perluasan dengan fungsi lantai, serta pengalihan ke logaritma melalui invers merupakan penalaran orisinal.
+
+#### 9. Catatan istilah dan cara mengetahui hasil
+
+- **Eksponen** (*exponent*) berkaitan dengan kata Latin yang berarti menempatkan atau menjelaskan. Dalam $a^x$, yang berubah adalah pangkat $x$, bukan basis $a$.
+- **Majemuk** (*compound*) berarti gabungan; model pertumbuhan majemuk memasukkan pertambahan lama ke basis pertambahan berikutnya.
+- **Faktorial** merujuk pada hasil kali faktor berurutan bilangan bulat positif, dengan $0!=1$ sebagai konvensi konsisten dengan hasil kali kosong.
+- **Barisan** (*sequence*) berkaitan dengan urutan atau mengikuti. Barisan adalah aturan berindeks, bukan sekadar himpunan tanpa urutan.
+- **Deret** (*series*) berkaitan dengan rangkaian; untuk deret tak berhingga, nilai yang dimaksud ditentukan melalui limit jumlah parsial, jika limit ada.
+- **Supremum** berasal dari bentuk Latin yang berarti tertinggi. Supremum adalah batas atas terkecil, yang belum tentu menjadi anggota himpunan.
+- **Konvergensi** berkaitan dengan menuju bersama atau mendekat. Makna formal dalam teori limit menyusul; bab ini memberi estimasi eksplisit untuk dua barisan tertentu.
+- **Logaritma** berasal dari unsur Yunani *logos* dan *arithmos*, rasio/perhitungan dan bilangan. Fungsi logaritma adalah invers eksponensial dengan basis yang sesuai.
+
+Riwayat simbol $e$ terhubung dengan Leonhard Euler. Penggunaan huruf itu bukan pembuktian sifat bilangan, dan kita tidak menyimpulkan bahwa huruf dipilih karena singkatan nama Euler. Lihat [MacTutor: The number e](https://mathshistory.st-andrews.ac.uk/HistTopics/e/).
+
+Rujukan leksikal: [exponent](https://www.merriam-webster.com/dictionary/exponent), [compound](https://www.merriam-webster.com/dictionary/compound), [sequence](https://www.merriam-webster.com/dictionary/sequence), [series](https://www.merriam-webster.com/dictionary/series), [supremum](https://www.collinsdictionary.com/dictionary/english/supremum), [converge](https://www.merriam-webster.com/dictionary/converge), [logarithm](https://www.merriam-webster.com/dictionary/logarithm).
+
+Cara mengetahui hasil pada bab ini:
+
+- Rumus pertumbuhan mengikuti asumsi model dan induksi, bukan kepastian empiris.
+- Tabel numerik memperlihatkan pola. Bukti kenaikan dan batas atas menggunakan ketaksamaan, bukan tabel.
+- Kelengkapan real menjamin supremum untuk himpunan jumlah parsial yang dibatasi.
+- Batas sisa mengukur ketelitian aproksimasi secara eksplisit. Angka desimal tanpa batas galat tidak cukup untuk menjamin digit yang benar.
+- Bukti perbandingan pertumbuhan memberi ambang cukup, tidak harus ambang paling tajam. Perbandingan beberapa nilai awal tidak menjamin seluruh ekor fungsi.
+- Konvergensi umum, deret eksponensial untuk argumen sembarang, turunan, dan analisis model waktu kontinu merupakan pekerjaan tahap berikutnya.
+
+#### 10. Latihan bertingkat
+
+**Tingkat A — pertumbuhan diskret dan binomial.**
+
+1. Nilai awal 120 dan laju nominal 25% per interval. Hitung pertumbuhan sederhana satu interval.
+
+2. Untuk latihan 1, hitung pertumbuhan majemuk dengan dua langkah.
+
+3. Nilai awal 80, laju nominal 50%, empat langkah. Nyatakan hasil eksak.
+
+4. Dengan nilai awal 75 dan laju nominal 0, bandingkan model sederhana dan majemuk untuk $n\ge1$.
+
+5. Jelaskan mengapa menyebut laju nominal tanpa jumlah langkah belum menentukan hasil majemuk diskret.
+
+6. Buktikan rumus $P_j=P(1+r/n)^j$ secara induksi.
+
+7. Hitung $B_2$ dan $B_5$ secara eksak.
+
+8. Tuliskan empat suku pertama ekspansi binomial $B_n$ untuk $n\ge3$.
+
+9. Buktikan setiap faktor pada suku dengan $k\le n$ tidak negatif.
+
+10. Bandingkan suku $k=3$ pada $B_4$ dan $B_5$.
+
+11. Berikan alasan $B_{n+1}>B_n$ walau suku $k=0,1$ tidak berubah.
+
+**Tingkat B — jumlah faktorial dan galat.**
+
+12. Hitung $S_3,S_4,S_5$ secara eksak.
+
+13. Buktikan $1/k!\le2^{1-k}$ untuk $k\ge1$.
+
+14. Hitung batas atas $S_4$ dari perbandingan jumlah geometri berhingga.
+
+15. Mengapa $S_m$ bukan maksimum himpunan seluruh jumlah parsial?
+
+16. Gunakan batas sisa untuk menentukan interval yang memuat $e$ dari $S_4$.
+
+17. Lakukan hal yang sama dari $S_5$.
+
+18. Tentukan satu indeks $m$ yang menjamin galat $e-S_m\le0.0001$.
+
+19. Tentukan satu indeks $m$ yang menjamin galat $e-S_m\le10^{-6}$.
+
+20. Hitung $S_4-B_4$ secara eksak dan bandingkan dengan $S_2/(2\cdot4)$.
+
+21. Verifikasi ketaksamaan hasil kali pada $u_1=1/4,u_2=1/3$.
+
+22. Apakah syarat $0\le u_j\le1$ boleh diabaikan begitu saja? Uji $u_1=u_2=-1$.
+
+23. Gunakan batas kasar untuk menemukan $n$ yang menjamin $e-B_n<0.01$.
+
+24. Berapa $n$ cukup menjamin $e-B_n<10^{-5}$ menurut batas kasar?
+
+25. Mengapa persamaan deret eksponensial umum untuk $e^r$ belum terbukti hanya dari kasus $r=1$?
+
+**Tingkat C — dominasi eksponensial.**
+
+26. Bandingkan $3^4$ dengan $4^4$. Apakah hasil ini membantah dominasi eksponensial?
+
+27. Untuk $a=3,d=2$, cari konstanta dalam batas $a^n/n^d\ge Cn$ pada $n\ge2(d+1)$.
+
+28. Dari latihan 27, beri ambang cukup agar $3^n>10n^2$.
+
+29. Gunakan batas binomial untuk $a=2,d=0$ dan bandingkan dengan ketaksamaan Bernoulli.
+
+30. Tunjukkan $\binom n4\ge n^4/384$ untuk $n\ge8$.
+
+31. Ambil $a=1.5,d=1$. Cari $C$ dan ambang minim yang dijamin *oleh batas* untuk $a^n>5n$.
+
+32. Untuk $a=2,d=2$, berikan batas hasil bagi pada masukan real $x\ge6$ dengan $n=\lfloor x\rfloor$.
+
+33. Dari latihan 32, berikan ambang real yang cukup untuk $2^x>2x^2$.
+
+34. Pilih pangkat bulat untuk membuktikan $1.2^x$ mengalahkan $x^{7/3}$.
+
+35. Untuk $P(x)=2x^5-3x^2+9$, tentukan batas magnitudo dalam bentuk $Cx^d$ pada $x\ge1$.
+
+36. Jelaskan mengapa basis 1 tidak mendominasi $x^{1/2}$.
+
+**Tingkat D — peluruhan dan logaritma.**
+
+37. Tunjukkan $x^2(1/3)^x$ dapat dibuat lebih kecil dari setiap toleransi positif menggunakan hasil bab.
+
+38. Buktikan $x^{1/4}$ akhirnya melebihi setiap kelipatan tetap $\log_2 x$.
+
+39. Apakah $x^0$ mengalahkan $\log_3 x$? Jelaskan.
+
+40. Bandingkan magnitudo $\log_{1/5}x$ dengan $\sqrt{x}$ pada masukan real besar.
+
+41. Jelaskan perbedaan pernyataan $2^{20}>20^4$ dan klaim dominasi eksponensial.
+
+42. Beri alasan bahwa $\log_7 x/x$ menjadi lebih kecil dari $1/100$ untuk semua $x$ cukup besar, tanpa turunan.
+
+#### 11. Pembahasan latihan
+
+1. $r=1/4$. Hasil $120(1+1/4)=150$.
+
+2. Tiap langkah faktor $1+1/8=9/8$. Hasil $120(9/8)^2=1215/8=151.875$.
+
+3. Faktor tiap langkah $9/8$. Nilai akhir $80(9/8)^4=32805/256\approx128.1445$.
+
+4. Keduanya 75; penambahan nol dan faktor tiap langkah 1.
+
+5. Faktor per langkah $1+r/n$ dan jumlah pangkat $n$ keduanya bergantung pada pembagian. Untuk $r>0$, dua nilai $n$ berbeda dapat memberi hasil berbeda.
+
+6. Untuk $j=0$ hasil $P$. Jika benar pada $j$, aturan pengalian memberi $P_{j+1}=P(1+r/n)^j(1+r/n)=P(1+r/n)^{j+1}$.
+
+7. $B_2=(3/2)^2=9/4$. $B_5=(6/5)^5=7776/3125$.
+
+8. $1+1+\frac12(1-1/n)+\frac16(1-1/n)(1-2/n)$. Suku lebih tinggi belum dituliskan.
+
+9. Untuk $0\le j<k\le n$, berlaku $j\le n-1$, jadi $1/n\le1-j/n\le1$. Semuanya positif.
+
+10. $B_4$: $(1/6)(3/4)(1/2)=1/16$. $B_5$: $(1/6)(4/5)(3/5)=2/25$. Yang kedua lebih besar.
+
+11. Untuk $k\le n$, setiap faktor yang lama tidak turun; suku tambahan $k=n+1$ positif. Jumlah keseluruhan meningkat ketat.
+
+12. $S_3=8/3$, $S_4=8/3+1/24=65/24$, $S_5=65/24+1/120=163/60$.
+
+13. Produk $k!$ memiliki $k-1$ faktor setelah faktor 1, masing-masing sekurang-kurangnya 2. Ambil kebalikan bilangan positif.
+
+14. $3-2^{1-4}=3-1/8=23/8=2.875$. Ini memang di atas $65/24$; batas tidak harus tajam.
+
+15. Karena $S_{m+1}=S_m+1/(m+1)!>S_m$ dan juga anggota himpunan.
+
+16. Batas $1/(4\cdot24)=1/96$. Jadi $65/24<e\le65/24+1/96=261/96=87/32$.
+
+17. Batas $1/(5\cdot120)=1/600$. Jadi $163/60<e\le163/60+1/600=1631/600$.
+
+18. Ambil $m=7$. Batas $1/(7\cdot5040)=1/35280<1/10000$.
+
+19. Ambil $m=9$. Batas $1/(9\cdot362880)=1/3265920<10^{-6}$.
+
+20. $65/24-625/256=(2080-1875)/768=205/768$. Batas $S_2/8=5/16=240/768$, lebih besar.
+
+21. Ruas kiri $1-(3/4)(2/3)=1/2$. Ruas kanan $1/4+1/3=7/12$, sehingga benar.
+
+22. Ruas kiri $1-2\cdot2=-3$ dan kanan -2, jadi contoh ini masih memenuhi. Namun ambil $u_1=-1,u_2=1/2$: kiri $1-2(1/2)=0$, kanan $-1/2$, sehingga gagal. Satu contoh berhasil bukan jaminan umum.
+
+23. Syarat $5/(2n)\le0.01$ memberi $n\ge250$. Ketaksamaan awal ketat, maka $n=250$ sudah cukup.
+
+24. $5/(2n)\le10^{-5}$ memberi $n\ge250000$. Ini jaminan, bukan jumlah langkah minimal.
+
+25. Kasus $r=1$ memberi satu nilai. Untuk $r$ lain perlu batas jumlah parsial dan pembenaran hubungan dengan pangkat real; yang terbukti untuk satu argumen tidak otomatis berlaku bagi semua argumen.
+
+26. $3^4=81<256=4^4$. Tidak membantah; dominasi berarti pertidaksamaan akhirnya berlaku pada semua masukan cukup besar, bukan pada setiap masukan positif.
+
+27. $s=3,t=2$. $C=2^3/(2^3\cdot3!)=1/6$. Jadi $3^n/n^2\ge n/6$ untuk $n\ge6$.
+
+28. Cukup $n>60$, serta $n\ge6$. Ambil $n\ge61$.
+
+29. $C=(2-1)/(2\cdot1!)=1/2$, jadi $2^n\ge n/2$ untuk $n\ge2$. Bernoulli memberi $2^n\ge1+n$, batas lebih kuat dalam kasus ini.
+
+30. Empat faktor pembilang masing-masing $\ge n/2$. Bagi hasil kali $(n/2)^4$ dengan $4!=24$; diperoleh $n^4/384$.
+
+31. $s=2,t=1/2$. $C=(1/4)/(4\cdot2)=1/32$. Perlu $n>160$ dan $n\ge4$; ambil $n\ge161$.
+
+32. $C=(2-1)^3/(2^5\cdot3!)=1/192$. Jadi $2^x/x^2\ge n/192$.
+
+33. Jika $x\ge385$, maka $n\ge385>384$. Batas $n/192>2$.
+
+34. Ambil $d=3$. Untuk $x\ge1$, $x^{7/3}\le x^3$. Hasil untuk $d=3$ memberi dominasi yang diinginkan.
+
+35. $d=5,C=2+3+9=14$. Jadi $|P(x)|\le14x^5$.
+
+36. $1^x=1$, sedangkan $x^{1/2}>1$ ketika $x>1$; bahkan akar itu tumbuh tanpa batas.
+
+37. Tulis $x^2/3^x$. Karena $3^x/x^2$ melebihi setiap batas positif untuk $x$ cukup besar, kebalikannya menjadi lebih kecil dari toleransi tersebut.
+
+38. Ambil $y=\log_2 x$. Maka $x^{1/4}=(2^{1/4})^y$ dengan basis lebih dari 1, yang mendominasi $y$. Saat $x$ cukup besar, $y$ juga cukup besar.
+
+39. Tidak. $x^0=1$ sementara $\log_3 x$ melebihi 1 jika $x>3$ dan tak terbatas.
+
+40. Untuk $x>1$, $\log_{1/5}x<0$ dan magnitudonya $\log_5x$. Substitusi $y=\log_5x$ memberi $\sqrt x=(\sqrt5)^y$, yang mendominasi $y$.
+
+41. Perhitungan di satu titik hanya membuktikan ketaksamaan di titik itu. Dominasi menyatakan untuk setiap pengali $K>0$ ada ambang setelah mana $2^x>Kx^4$ berlaku bagi seluruh masukan real besar.
+
+42. Ambil $y=\log_7 x$, sehingga hasil bagi $y/7^y$. Hasil dominasi memberi $7^y>100y$ bila $y$ cukup besar; balik dan gunakan bahwa $y$ bertambah bersama $x$.
+
+#### 12. Evaluasi mandiri
+
+Tunjukkan batas yang dipakai dan semua syaratnya. Untuk soal pendekatan, bedakan nilai eksak dari angka desimal. Untuk soal dominasi, tulis ambang yang menjamin pertidaksamaan pada semua masukan setelah ambang tersebut.
+
+1. Persediaan awal 96, laju nominal 50%, satu interval. Hitung pertambahan sederhana dan majemuk tiga langkah secara eksak.
+
+2. Untuk $n=6$, tuliskan tiga suku pertama $B_n$, dan buktikan suku dengan $k=2$ berada di bawah $1/2!$.
+
+3. Buktikan $B_n$ selalu di bawah 3 menggunakan ekspansi binomial dan perbandingan faktorial.
+
+4. Hitung interval yang memuat $e$ menggunakan $S_7$ dan batas sisa $1/(7\cdot7!)$.
+
+5. Buktikan ketaksamaan $1-\prod_{j=1}^{k}(1-u_j)\le\sum_{j=1}^{k}u_j$ dan sebutkan syarat.
+
+6. Beri ambang $n$ yang menjamin $e-B_n<0.0002$ berdasarkan batas kasar.
+
+7. Untuk $a=3,d=4$, buktikan batas $3^n/n^4\ge n/120$ ketika $n\ge10$, lalu berikan ambang cukup untuk $3^n>9n^4$.
+
+8. Perluas hasil evaluasi 7 ke real $x$, dan beri ambang yang cukup agar $3^x>9x^4$.
+
+9. Buktikan magnitudo $P(x)=4-2x+3x^6$ akhirnya lebih kecil daripada $1.01^x$.
+
+10. Buktikan $(\log_{10}x)/x^{1/5}$ menjadi kurang dari toleransi positif $\varepsilon$ pada masukan besar, tanpa turunan, dan jelaskan mengapa $p=0$ tidak berlaku.
+
+#### 13. Pembahasan evaluasi dan audit sumber
+
+1. Sederhana $96(1+1/2)=144$. Majemuk $96(7/6)^3=1372/9\approx152.4444$. Perhatikan faktor tiap langkah $1+1/6$.
+
+2. Tiga suku pertama: $1,1,(1/2)(1-1/6)=5/12$. Karena $5/6<1$, suku tersebut $<1/2$.
+
+3. Setiap faktor produk $(1-j/n)$ tidak melebihi 1 dan nonnegatif, jadi $B_n\le S_n$. Untuk $k\ge1$, $k!\ge2^{k-1}$. Akibatnya $S_n\le3-2^{1-n}<3$.
+
+4. $S_7=S_6+1/5040=(13699+1)/5040=13700/5040$. Batas sisa $1/35280$. Jadi $13700/5040<e\le95901/35280$.
+
+5. Syarat $0\le u_j\le1$. Basis $k=1$ persis sama. Untuk langkah induksi, tulis $A$ sebagai hasil kali $k-1$ faktor sehingga $0\le A\le1$. Selisih baru $1-A+Au_k\le1-A+u_k$. Gunakan hipotesis induksi.
+
+6. Perlu $5/(2n)\le0.0002=1/5000$, jadi $n\ge12500$. Ini cukup, tidak menyatakan minimum.
+
+7. Pilih $s=5,t=2$. Batas satu suku memberi $3^n\ge2^5(n/2)^5/5!=n^5/120$. Setelah dibagi $n^4$, hasil yang diminta. Untuk pertidaksamaan ketat, ambil $n>1080$, misalnya $n\ge1081$.
+
+8. Untuk $n=\lfloor x\rfloor\ge10$, $3^x\ge3^n$ dan $x^4\le(2n)^4$. Maka hasil bagi sekurang-kurangnya $n/(120\cdot16)=n/1920$. Cukup $n>17280$, misalnya semua $x\ge17281$.
+
+9. Pada $x\ge1$, $|P(x)|\le9x^6$. Basis $1.01>1$ sehingga dominasi pangkat $d=6$ menjamin $1.01^x/x^6>9$ untuk seluruh $x$ cukup besar. Gabungkan ketaksamaan.
+
+10. Masukkan $y=\log_{10}x$, sehingga hasil bagi $y/(10^{1/5})^y$. Basis $10^{1/5}>1$, sehingga eksponensial tersebut melampaui $(1/\varepsilon)y$ untuk semua $y$ cukup besar. Balik ketaksamaan dan gunakan $x=10^y$. Untuk $p=0$, hasil bagi adalah logaritma itu sendiri dan tumbuh tanpa batas.
+
+##### Audit cakupan dan sumber
+
+- **PC06.07:** Bagian 1–4 mencakup pertumbuhan sederhana dan majemuk, barisan $(1+1/n)^n$, teorema binomial, kenaikan barisan majemuk, jumlah faktorial parsial, supremum berbatas, estimasi sisa, ketaksamaan hasil kali berhingga, dan pembuktian khusus kedua pendekatan mendekati bilangan yang sama.
+- **PC06.08:** Bagian 5–8 mencakup arti dominasi, pembuktian satu suku binomial dan ambang eksplisit, perluasan ke masukan real dengan lantai, pangkat positif real, magnitudo polinomial, basis satu dan basis kurang dari satu, arah pertumbuhan, dan perbandingan logaritma dengan pangkat menggunakan invers.
+- **Bukti sumber:** R3, Gardner Pendahuluan 2 hlm. 18–29 (PDF Library 25–36), Thompson Bab XIV hlm. 150–156 (PDF 157–163), serta R4 Bab 3 hlm. 42–45 (PDF 61–64) dibaca ulang. R7 VI §§2–3 hlm. 289–310 telah diaudit penuh melalui OCR oleh tim pada fase pemetaan. R4 mendasari kelas fungsi dan operasi, bukan sumber klaim pembuktian dominasi binomial tersebut. Ketaksamaan eksplisit dan bukti pertumbuhan pada bab ini merupakan konstruksi orisinal.
+- 42 latihan dan 10 evaluasi memiliki pembahasan terpisah. Teori umum limit barisan/deret, pembuktian rumus eksponensial deret untuk argumen real sembarang, serta pendekatan kontinu laju umum tetap terbuka di PC10 dan Kalkulus. Tidak ada penggunaan turunan.
+
+### Bab PC 6.1 D — Evaluasi penguasaan eksponensial, logaritma, dan model perubahan
+
+Eksponensial dan logaritma merupakan dua operasi yang saling berhubungan. Kita menggunakan eksponensial ketika ingin mengetahui hasil pertumbuhan atau peluruhan setelah suatu waktu. Kita sering menggunakan logaritma ketika ingin mencari kembali waktu, faktor, atau parameter yang menghasilkan suatu pengamatan.
+
+Paket evaluasi ini menguji keseluruhan PC06.01–08. Kita akan mengerjakan aljabar, membaca grafik dan invers, menilai model perubahan, serta membandingkan laju pertumbuhan tanpa menggunakan turunan.
+
+#### 1. Petunjuk pengerjaan
+
+Terdapat 24 soal utama, masing-masing bernilai empat poin, sehingga skor maksimal 96. Empat tantangan tambahan boleh dikerjakan setelah soal utama. Tantangan itu tidak masuk skor utama.
+
+Gunakan ketentuan berikut.
+
+- Basis eksponensial real yang berlaku pada seluruh eksponen real dipilih positif. Untuk mempunyai invers logaritma real, basis juga tidak boleh satu.
+- Semua argumen logaritma harus positif. Simpan kondisi domain sebelum menggabungkan atau memecah logaritma.
+- Notasi $\ln u$ berarti $\log_e u$; logaritma desimal ditulis $\log_{10}u$.
+- Eksponen harus tak berdimensi. Untuk pengukuran besaran seperti massa atau tekanan, logaritma harus diterapkan pada rasio terhadap satuan atau nilai rujukan yang sesuai.
+- Gunakan jawaban eksak jika memungkinkan. Jika diminta perkiraan numerik, tuliskan juga rumus yang dibulatkan.
+- Kesamaan dalam model matematika bukan jaminan bahwa data fisik selalu mengikuti model; periksa asumsi, domain, dan pengukuran tambahan.
+- Jangan memperlakukan tabel pendekatan bilangan $e$ sebagai pembuktian formal limit. Gerbang limit yang lengkap tetap berada di PC10.
+
+Kerjakan dahulu sebelum membaca pembahasan.
+
+#### 2. Soal utama (24 soal)
+
+##### Bagian A — pangkat, domain, dan bentuk grafik
+
+**1. Basis dan eksponen.**
+
+Tentukan apakah setiap ekspresi berikut mempunyai nilai real dalam konvensi pangkat real yang dipelajari:
+
+```math
+(-8)^{1/3},\qquad (-8)^{1/2},\qquad 0^{-2},\qquad 4^{\sqrt2}.
+```
+
+Kemudian jelaskan mengapa basis negatif tidak digunakan untuk mendefinisikan fungsi eksponensial pada seluruh real.
+
+**2. Hukum eksponen.**
+
+Untuk $a>0$, sederhanakan:
+
+```math
+\frac{(a^{3/2}a^{-1/3})^2}{a^{1/3}}.
+```
+
+Nyatakan alasan mengapa pembagian diperbolehkan.
+
+**3. Monotonisitas dan perbandingan.**
+
+Urutkan $2^{-3},2^{1/2},2^{-1},2^2$ dari terkecil sampai terbesar.
+
+Kemudian tanpa menggunakan kalkulator, tentukan hubungan antara $(1/2)^{-1}$ dan $(1/2)^2$. Jelaskan mengapa arah perbandingan terbalik jika basis antara nol dan satu.
+
+**4. Transformasi grafik.**
+
+Untuk $F(x)=5-2\cdot3^{x-1}$, deskripsikan perubahan grafik dari $3^x$, lalu tentukan domain, citra, arah perubahan, asimtot mendatar, dan kedua intersep sumbunya.
+
+##### Bagian B — logaritma, invers, dan persamaan
+
+**5. Perubahan basis dan identitas logaritma.**
+
+Sederhanakan:
+
+```math
+\log_3 81-\log_3(1/9)+\log_4 16.
+```
+
+Kemudian tuliskan $\log_5 12$ menggunakan logaritma natural dan logaritma desimal. Sebutkan mengapa penyebut rumus perubahan basis tidak nol.
+
+**6. Domain sebelum memecah logaritma.**
+
+Tentukan domain dari $\ln(x^2)$ dan $2\ln x$. Apakah keduanya merupakan fungsi yang sama pada domain alami masing-masing? Berikan bentuk yang benar bagi $\ln(x^2)$ untuk semua masukan yang sah.
+
+**7. Ketaksamaan logaritmik dengan basis kecil.**
+
+Selesaikan:
+
+```math
+\log_{1/4}(x-2)>-1.
+```
+
+Jelaskan kapan arah ketaksamaan harus dibalik.
+
+**8. Persamaan eksponensial melalui substitusi.**
+
+Selesaikan seluruh solusi real:
+
+```math
+2^{2x}-5\cdot2^x+4=0.
+```
+
+Gunakan substitusi yang domainnya tepat.
+
+**9. Persamaan logaritma dan akar terlarang.**
+
+Selesaikan:
+
+```math
+\log_3(x-1)+\log_3(x+2)=\log_3 18.
+```
+
+Tunjukkan mengapa salah satu akar dari persamaan polinomial yang muncul bukan solusi persamaan awal.
+
+**10. Logaritma selisih.**
+
+Selesaikan:
+
+```math
+\log_3(x+1)-\log_3(x-2)=1.
+```
+
+Periksa jawaban pada domain awal.
+
+**11. Invers fungsi eksponensial yang digeser.**
+
+Untuk $F(x)=4+2e^{3x}$, tentukan domain, citra, invers beserta domain dan citranya. Periksa kedua komposisi.
+
+##### Bagian C — pertumbuhan, peluruhan, dan model yang terkalibrasi
+
+**12. Model diskret dan perluasan kontinu.**
+
+Suatu kultur laboratorium secara ideal mempunyai 120 unit biomassa pada awal pengamatan. Setiap dua jam, jumlahnya dikalikan faktor $1.5$. Buat model pada waktu pengamatan diskret dan tentukan biomassa setelah enam jam.
+
+Jika kita memilih memperluas model itu ke waktu kontinu, tulis rumusnya dengan eksponen tak berdimensi. Jelaskan mengapa model kontinu merupakan asumsi tambahan.
+
+**13. Perbandingan bunga sederhana dan bunga majemuk.**
+
+Modal awal 1.000 satuan uang, dengan tingkat nominal 8 persen per tahun. Hitung jumlah setelah tiga tahun menurut model sederhana dan majemuk tahunan. Lanjutkan dengan majemuk enam bulanan dan bandingkan hasilnya.
+
+Anggap tingkat tetap dan tidak ada setoran, penarikan, biaya, maupun pajak. Ini latihan model matematika, bukan rekomendasi keuangan.
+
+**14. Frekuensi pemajemukan dan model kontinu.**
+
+Modal awal 500 satuan uang tumbuh dengan tingkat nominal 6 persen per tahun selama empat tahun. Tulis rumus akhir untuk pemajemukan bulanan dan model pemajemukan kontinu. Hitung perkiraan sampai dua angka desimal dan sebutkan arti satuan pada eksponen.
+
+**15. Waktu paruh dan konstanta peluruhan.**
+
+Suatu kuantitas mengikuti model:
+
+```math
+Q(t)=80\cdot2^{-t/(6\,\mathrm{jam})}.
+```
+
+Tentukan kuantitas setelah 18 jam, waktu sampai kuantitas lima, dan konstanta peluruhan $k$ jika model ditulis dalam bentuk $Q_0e^{-kt}$.
+
+**16. Konstanta waktu bukan waktu paruh.**
+
+Suatu model peluruhan adalah $A(t)=A_0e^{-t/\tau}$, dengan $A_0>0$ dan $\tau=5$ menit. Tentukan fraksi yang masih tersisa saat $t=\tau$, waktu paruh, dan waktu ketika hanya satu persen dari awal yang tersisa.
+
+**17. Peluruhan terhadap garis dasar suhu.**
+
+Suhu lingkungan 25 derajat Celsius dan suhu awal sebuah benda 85 derajat Celsius. Setelah sepuluh menit, suhu benda 55 derajat Celsius. Gunakan model eksponensial untuk **kelebihan suhu** terhadap lingkungan.
+
+Tentukan model, suhu setelah 20 menit, dan apakah model mencapai suhu lingkungan tepat pada waktu berhingga.
+
+**18. Model saturasi.**
+
+Suatu besaran mengikuti model:
+
+```math
+S(t)=12\left(1-e^{-t/(4\,\mathrm{s})}\right),\qquad t\ge0.
+```
+
+Tentukan nilai awal, nilai saat $t=4$ detik, waktu untuk mencapai nilai sembilan, dan citra pada domain yang diberikan. Jelaskan apa arti angka dua belas.
+
+**19. Kalibrasi dua data, garis logaritmik, dan residu.**
+
+Suatu kuantitas positif $Y$, dalam satuan tertentu, mengikuti hipotesis $Y(t)=C b^t$ dengan $t$ merupakan angka waktu dalam jam. Dua data eksak sementara adalah $(2,18)$ dan $(5,144)$.
+
+a. Tentukan $C,b$.  
+b. Tulis bentuk garis dengan ordinat $\ln(Y/Y_{\mathrm{ref}})$, dengan $Y_{\mathrm{ref}}$ satu satuan kuantitas.  
+c. Prediksi hasil pada jam ketujuh.  
+d. Jika pengukuran nyata pada saat itu 600, hitung residu hasil ukur dikurangi prediksi serta besar residu relatif terhadap hasil ukur.
+
+**20. Memeriksa kestabilan parameter dari data tambahan.**
+
+Tekanan dalam satuan tertentu diukur pada ketinggian 0, 2, dan 4 kilometer. Hasilnya berturut-turut 80, 40, dan 18.
+
+Andaikan modelnya $P(h)=P_0e^{-kh}$. Temukan $k$ berdasarkan dua data pertama, prediksi pada empat kilometer, dan residu. Kemudian hitung nilai $k$ terpisah dari dua data terakhir. Apakah ketiga data secara eksak memenuhi satu model dengan konstanta $k$ yang sama?
+
+##### Bagian D — bilangan e, batas estimasi, dan laju pertumbuhan
+
+**21. Estimasi bilangan e dari jumlah berhingga.**
+
+Gunakan representasi yang telah diperkenalkan:
+
+```math
+e=\sum_{j=0}^{\infty}\frac1{j!}.
+```
+
+Hitung $S_5=\sum_{j=0}^5 1/j!$ dengan pecahan eksak. Batasi sisa seri dengan deret geometri: suku pertama yang belum dijumlahkan adalah $1/6!$ dan rasio suku selanjutnya tidak melebihi $1/7$.
+
+Berikan interval numerik yang dijamin memuat $e$ berdasarkan batas tersebut. Jangan membulatkan batas atas ke arah bawah atau batas bawah ke arah atas jika masih mengklaim batas yang dijamin.
+
+**22. Pemajemukan unit dan limit yang belum dibuktikan lengkap.**
+
+Definisikan $E_n=(1+1/n)^n$ untuk $n$ bulat positif. Hitung $E_3$ dan $E_6$ secara eksak, lalu pendekatan desimalnya.
+
+Apakah kenaikan pada dua nilai itu membuktikan bahwa seluruh barisan naik dan berlimit $e$? Jelaskan perbedaan antara pengamatan numerik ini dan bukti limit umum.
+
+**23. Eksponensial melampaui pangkat pada masukan bulat.**
+
+Dengan teorema binomial, buktikan bahwa $(1.1)^n/n^3$ akhirnya melampaui setiap bilangan positif yang ditentukan. Gunakan suku pangkat empat dari pengembangan $(1+0.1)^n$, lalu batasi koefisien binomial untuk $n\ge8$.
+
+**24. Memperluas perbandingan ke masukan real.**
+
+Misalkan $a>1$ dan $m$ bilangan bulat positif. Anggap telah dibuktikan bahwa $a^n/n^m$ akhirnya melebihi setiap batas positif ketika $n$ bilangan bulat positif.
+
+Gunakan $n=\lfloor x\rfloor$ untuk membuktikan pernyataan yang sama bagi masukan real $x$ yang membesar. Kemudian jelaskan bagaimana kesimpulan itu menunjukkan bahwa $a^x$ akhirnya mengatasi besar mutlak setiap polinomial tetap.
+
+#### 3. Soal tantangan opsional
+
+**T1. Pangkat dengan basis berubah.**
+
+Untuk $x>0$, sederhanakan logaritma natural dari:
+
+```math
+F(x)=\frac{x^{2x}}{(x^x)^{1/2}}.
+```
+
+Selesaikan persamaan $F(x)=1$ tanpa menggunakan turunan. Jelaskan mengapa pembatasan $x>0$ penting.
+
+**T2. Perbandingan model bunga secara aljabar.**
+
+Untuk modal positif $P_0$, tingkat per periode $r>0$, dan jumlah periode bulat $n\ge2$, buktikan model majemuk $P_0(1+r)^n$ selalu lebih besar daripada model sederhana $P_0(1+nr)$. Gunakan binomial, bukan tabel desimal.
+
+**T3. Mengestimasi garis dasar yang belum diketahui.**
+
+Suatu besaran mengikuti hipotesis:
+
+```math
+Y(t)=B+Aq^t,\qquad 0<q<1,\qquad A\ne0,
+```
+
+dengan waktu $t$ diukur sebagai angka satuan jam. Tiga data pada $t=0,1,2$ adalah 20, 14, dan 11.
+
+Tentukan $B,A,q$ tanpa menebak garis dasar. Hitung waktu paruh dari **selisih terhadap garis dasar**, dan prediksi pada jam ketiga. Jelaskan bagaimana satu data tambahan mampu menguji model tetapi tidak membuktikan seluruh perilakunya.
+
+**T4. Penyerapan dan ketidakpastian bentuk saturasi.**
+
+Suatu intensitas relatif $I(d)/I_0$ berkurang secara eksponensial dengan ketebalan $d$ dalam sentimeter. Pengukuran pada ketebalan lima sentimeter memberikan rasio $0.64$.
+
+a. Jika $I(d)=I_0e^{-kd}$, tentukan $k$ dan ketebalan untuk mengurangi intensitas menjadi setengah.  
+b. Bandingkan dua kandidat model besaran yang menuju batas $L>0$, yaitu $U(x)=L(1-e^{-x/b})$ dengan $V(x)=Lx/(x+b)$, untuk $x\ge0,b>0$. Keduanya bermula dari nol dan melewati proses saturasi. Bandingkan nilai pada $x=b$ dan jelaskan mengapa kesamaan nilai awal dan batas atas tidak menentukan bentuk model.
+
+#### 4. Kunci Bagian A
+
+##### 1. Basis dan eksponen
+
+Pangkat rasional dengan akar ganjil dapat didefinisikan pada masukan negatif tertentu. Karena $(-2)^3=-8$, nilai $(-8)^{1/3}=-2$ real.
+
+Akar kuadrat dari bilangan negatif tidak real, maka $(-8)^{1/2}$ bukan nilai real. Sementara $0^{-2}$ akan meminta kebalikan dari $0^2=0$, sehingga tidak terdefinisi.
+
+Basis empat positif, sehingga $4^{\sqrt2}$ mempunyai nilai real positif berdasarkan definisi pangkat real yang telah dikenalkan.
+
+Basis negatif memiliki nilai pada sejumlah eksponen, tetapi gagal pada sejumlah eksponen lain. Karena itu tidak menghasilkan fungsi real pada **seluruh** real dengan hukum eksponensial yang kita gunakan. Basis nol juga gagal pada eksponen negatif dan memerlukan perlakuan khusus pada eksponen nol; ia bukan basis eksponensial umum dalam kontrak bab ini.
+
+##### 2. Hukum pangkat
+
+Gunakan hukum penjumlahan eksponen:
+
+```math
+a^{3/2}a^{-1/3}=a^{7/6}.
+```
+
+Kuadratnya $a^{7/3}$. Kemudian:
+
+```math
+\frac{a^{7/3}}{a^{1/3}}=a^{7/3-1/3}=a^2.
+```
+
+Pembagian sah karena $a>0$ sehingga $a^{1/3}>0$.
+
+##### 3. Monotonisitas
+
+Basis dua lebih besar daripada satu, sehingga fungsi $2^x$ naik tegas. Urutkan eksponen:
+
+```math
+-3<-1<1/2<2.
+```
+
+Maka urutan hasil adalah $2^{-3}<2^{-1}<2^{1/2}<2^2$.
+
+Untuk basis $1/2$, kita dapat menulis $(1/2)^x=2^{-x}$. Perkalian eksponen dengan $-1$ membalik urutan. Jadi fungsi turun tegas, dan karena $-1<2$,
+
+```math
+(1/2)^{-1}>(1/2)^2.
+```
+
+Secara numerik kedua nilai itu dua dan seperempat.
+
+##### 4. Transformasi grafik
+
+Mulai dari fungsi $3^x$, geser satu ke kanan melalui $3^{x-1}$. Kalikan dengan $-2$ untuk pencerminan terhadap sumbu mendatar dan peregangan vertikal faktor dua. Kemudian geser ke atas lima.
+
+Domain tetap $\mathbb R$. Karena $3^{x-1}$ mempunyai citra $(0,\infty)$, citra hasil adalah $(-\infty,5)$. Perkalian dengan koefisien negatif membalik arah urutan, sehingga $F$ turun tegas.
+
+Ketika $x$ membesar ke kiri tanpa batas, $3^{x-1}$ mendekati nol. Oleh sebab itu asimtot mendatarnya $y=5$ pada ujung kiri. Nilai lima tidak dicapai pada masukan berhingga.
+
+Intersep vertikal:
+
+```math
+F(0)=5-\frac23=\frac{13}{3}.
+```
+
+Untuk intersep mendatar, selesaikan $5=2\cdot3^{x-1}$. Maka:
+
+```math
+x=1+\log_3(5/2).
+```
+
+Kedua intersep berada pada domain.
+
+#### 5. Kunci Bagian B
+
+##### 5. Nilai logaritma dan perubahan basis
+
+Karena $81=3^4$, $(1/9)=3^{-2}$, dan $16=4^2$, ekspresi bernilai:
+
+```math
+4-(-2)+2=8.
+```
+
+Rumus perubahan basis memberi:
+
+```math
+\log_5 12=\frac{\ln12}{\ln5}
+=\frac{\log_{10}12}{\log_{10}5}.
+```
+
+Kedua penyebut tidak nol, sebab argumen lima positif dan berbeda dari satu. Logaritma dari satu adalah nol, sehingga basis lima yang sah memastikan pembagian logaritmiknya tidak membagi nol.
+
+##### 6. Domain logaritma kuadrat
+
+Untuk $\ln(x^2)$, argumen positif apabila $x\ne0$. Domain fungsi pertama adalah $\mathbb R\setminus\{0\}$.
+
+Untuk $2\ln x$, argumen logaritma harus positif, sehingga domainnya $(0,\infty)$. Kedua ekspresi memberikan hasil sama pada domain positif, tetapi tidak sama sebagai fungsi dengan domain alami masing-masing.
+
+Karena $x^2=|x|^2$ dan $|x|>0$ saat $x\ne0$, bentuk yang benar pada domain pertama adalah:
+
+```math
+\ln(x^2)=2\ln|x|,\qquad x\ne0.
+```
+
+##### 7. Ketaksamaan dengan basis kurang dari satu
+
+Domain awal adalah $x-2>0$, yakni $x>2$.
+
+Fungsi $u\mapsto(1/4)^u$ turun tegas, sehingga ketika kedua ruas ketaksamaan dipangkatkan dengan basis itu, urutannya terbalik:
+
+```math
+x-2<(1/4)^{-1}=4.
+```
+
+Gabungkan dengan domain: $0<x-2<4$. Himpunan solusi $(2,6)$.
+
+Jangan hanya membalik tanda tanpa alasan. Perubahan arah berasal dari monotonisitas fungsi yang diterapkan, bukan karena simbol logaritma itu sendiri.
+
+##### 8. Substitusi eksponensial
+
+Letakkan $z=2^x$ sehingga $z>0$ dan $2^{2x}=z^2$. Persamaan menjadi:
+
+```math
+z^2-5z+4=(z-1)(z-4)=0.
+```
+
+Kedua calon $z=1$ dan $z=4$ positif. Maka:
+
+```math
+2^x=1\ \Longrightarrow\ x=0,
+\qquad
+2^x=4\ \Longrightarrow\ x=2.
+```
+
+Keduanya memenuhi persamaan semula, karena nilai $z$ masing-masing merupakan akar dan setiap eksponen sah.
+
+##### 9. Domain dan akar terlarang
+
+Domain menuntut $x-1>0$ dan $x+2>0$. Jadi $x>1$.
+
+Dalam domain itu, hukum penjumlahan logaritma memberi:
+
+```math
+\log_3\bigl((x-1)(x+2)\bigr)=\log_3 18.
+```
+
+Karena logaritma basis tiga injektif, argumennya sama:
+
+```math
+\begin{aligned}
+(x-1)(x+2)&=18,\\
+x^2+x-20&=0,\\
+(x-4)(x+5)&=0.
+\end{aligned}
+```
+
+Calon empat memenuhi domain; calon negatif lima gagal karena kedua argumen logaritma awal tidak positif.
+
+Untuk $x=4$, hasil kali argumen adalah $3\cdot6=18$, sehingga solusi sah. Jadi himpunan solusi adalah $\{4\}$.
+
+##### 10. Logaritma selisih
+
+Domain awal $x+1>0$ dan $x-2>0$, yaitu $x>2$. Gabungkan:
+
+```math
+\log_3\frac{x+1}{x-2}=1.
+```
+
+Ubah ke bentuk eksponensial:
+
+```math
+\begin{aligned}
+\frac{x+1}{x-2}&=3,\\
+x+1&=3x-6,\\
+x&=7/2.
+\end{aligned}
+```
+
+Masukan $7/2>2$ sah. Argumen pembilang $9/2$, penyebut $3/2$, dan rasionya tiga, sehingga persamaan awal terpenuhi.
+
+##### 11. Fungsi invers
+
+Domain $F$ seluruh real. Karena $e^{3x}>0$ dan ambil seluruh nilai positif, citra $F$ adalah $(4,\infty)$. Fungsi naik tegas.
+
+Dengan $y=4+2e^{3x}$, selesaikan:
+
+```math
+\begin{aligned}
+(y-4)/2&=e^{3x},\\
+x&=\frac13\ln\frac{y-4}2.
+\end{aligned}
+```
+
+Jadi:
+
+```math
+F^{-1}(y)=\frac13\ln\frac{y-4}2,\qquad y>4.
+```
+
+Domain invers $(4,\infty)$ dan citranya seluruh real.
+
+Untuk $x\in\mathbb R$:
+
+```math
+F^{-1}(F(x))=\frac13\ln(e^{3x})=x.
+```
+
+Untuk $y>4$:
+
+```math
+F(F^{-1}(y))
+=4+2e^{\ln((y-4)/2)}
+=4+(y-4)=y.
+```
+
+Kedua komposisi sah justru karena domain dan citra telah ditentukan.
+
+#### 6. Kunci Bagian C
+
+##### 12. Pertumbuhan diskret
+
+Jika indeks $n$ menghitung jumlah selang dua jam, model diskretnya:
+
+```math
+B_n=120(1.5)^n,\qquad n=0,1,2,\ldots.
+```
+
+Enam jam berarti tiga selang. Maka $B_3=120(1.5)^3=405$ unit biomassa.
+
+Jika dipilih model kontinu, bentuknya:
+
+```math
+B(t)=120(1.5)^{t/(2\,\mathrm{jam})},\qquad t\ge0.
+```
+
+Eksponen adalah rasio waktu dengan waktu, sehingga tak berdimensi. Rumus kontinu konsisten dengan data diskret, tetapi informasi bahwa biomassa meningkat dengan faktor tetap setiap dua jam tidak menentukan secara otomatis perilaku di antara waktu pengamatan tersebut. Perluasan eksponensial kontinu merupakan pilihan model tambahan.
+
+##### 13. Sederhana dan majemuk
+
+Model sederhana menambahkan 80 satuan uang setiap tahun pada modal awal:
+
+```math
+S=1000(1+3\cdot0.08)=1240.
+```
+
+Dalam model majemuk tahunan, tingkat 8 persen dikenakan pada saldo terbaru. Maka:
+
+```math
+M_1=1000(1.08)^3=1259.712.
+```
+
+Untuk majemuk enam bulanan pada tingkat nominal yang sama, tingkat per periode $0.08/2=0.04$, dan jumlah periode enam.
+
+```math
+M_2=1000(1.04)^6\approx1265.32.
+```
+
+Urutan nilai dalam ketiga model ini adalah $1240<1259.712<1265.32$. Kesimpulan berlaku di bawah asumsi tingkat nominal dan aturan pemajemukan yang telah ditetapkan; bentuk lain dari kontrak atau biaya dapat mengubah hasil.
+
+##### 14. Model bulanan dan kontinu
+
+Tingkat nominal enam persen per tahun, sehingga tingkat per bulan $0.06/12=0.005$ dan jumlah periode empat kali dua belas sama dengan 48.
+
+```math
+M=500(1.005)^{48}\approx635.24.
+```
+
+Pada model kontinu, laju $r=0.06\,\mathrm{tahun}^{-1}$ dan waktu empat tahun:
+
+```math
+M_{\mathrm{kontinu}}=500e^{rt}
+=500e^{0.24}\approx635.62.
+```
+
+Hasil kali $rt$ tidak berdimensi. Kedua model berbeda: pada majemuk bulanan pembaruan nilai terjadi pada periode berhingga; bentuk kontinu adalah model yang berkaitan dengan limit pemajemukan semakin sering.
+
+##### 15. Waktu paruh dan konstanta peluruhan
+
+Setelah 18 jam, telah berlalu tiga waktu paruh:
+
+```math
+Q(18\,\mathrm{jam})=80\cdot2^{-3}=10.
+```
+
+Untuk memperoleh lima dari 80, rasio hasil terhadap awal adalah $1/16=2^{-4}$. Maka perlu empat waktu paruh, yaitu 24 jam.
+
+Dari identitas $2^{-t/(6\,\mathrm{jam})}=\exp(-(\ln2)t/(6\,\mathrm{jam}))$ diperoleh:
+
+```math
+k=\frac{\ln2}{6\,\mathrm{jam}}
+\approx0.1155\,\mathrm{jam}^{-1}.
+```
+
+Konstanta $k$ bukan jumlah yang hilang setiap jam, melainkan parameter laju relatif pada model eksponensial.
+
+##### 16. Konstanta waktu
+
+Saat $t=\tau$, fraksi tersisa:
+
+```math
+\frac{A(\tau)}{A_0}=e^{-1}\approx0.3679.
+```
+
+Untuk waktu paruh, pecahan yang tersisa $1/2$:
+
+```math
+e^{-t/\tau}=\frac12
+\quad\Longrightarrow\quad
+t=\tau\ln2=5\ln2\,\mathrm{menit}
+\approx3.47\,\mathrm{menit}.
+```
+
+Untuk satu persen, rasio tersisa $0.01=1/100$, sehingga:
+
+```math
+t=\tau\ln100=5\ln100\,\mathrm{menit}
+\approx23.03\,\mathrm{menit}.
+```
+
+Konstanta waktu dan waktu paruh bukan besaran yang sama. Waktu paruh lebih pendek karena $\ln2<1$.
+
+##### 17. Suhu terhadap garis dasar
+
+Kelebihan suhu awal adalah $85-25=60$ derajat Celsius. Setelah sepuluh menit kelebihannya $55-25=30$, berarti setengah nilai awal.
+
+Model yang sesuai dengan asumsi peluruhan eksponensial itu:
+
+```math
+T(t)=25+60\cdot2^{-t/(10\,\mathrm{menit})}.
+```
+
+Pada 20 menit, kelebihan suhu menjadi $60/4=15$, sehingga suhu $25+15=40$ derajat Celsius.
+
+Untuk setiap waktu berhingga, faktor eksponensial tetap positif. Karena itu $T(t)>25$ untuk semua $t$ berhingga dalam model. Suhu lingkungan merupakan nilai yang didekati, tidak dicapai tepat oleh model pada waktu berhingga.
+
+Model mengharuskan lingkungan dan parameter peluruhan tetap sesuai asumsi. Ini bukan klaim bahwa benda nyata tidak pernah mengalami kondisi setimbang dalam pengukuran dengan resolusi terbatas.
+
+##### 18. Saturasi
+
+Pada nol detik:
+
+```math
+S(0)=12(1-1)=0.
+```
+
+Pada empat detik:
+
+```math
+S(4\,\mathrm{s})=12(1-e^{-1})
+\approx7.585.
+```
+
+Untuk mencapai sembilan, selesaikan:
+
+```math
+9=12(1-e^{-t/(4\,\mathrm{s})}).
+```
+
+Maka $e^{-t/(4\,\mathrm{s})}=1/4$. Ambil logaritma natural dan peroleh:
+
+```math
+t=4\ln4\,\mathrm{s}\approx5.55\,\mathrm{s}.
+```
+
+Pada $t\ge0$, nilai $e^{-t/(4\,\mathrm{s})}$ berada di $(0,1]$. Akibatnya citra model adalah $[0,12)$. Untuk menunjukkan semua nilai antara itu benar-benar dicapai, setiap $S$ pada rentang tersebut menghasilkan satu waktu nonnegatif dari $t=-4\,\mathrm{s}\ln(1-S/12)$.
+
+Dua belas merupakan nilai batas saat waktu membesar tanpa batas, bukan nilai yang model capai tepat pada waktu berhingga.
+
+##### 19. Kalibrasi dua data
+
+Dari dua persamaan $Cb^2=18$ dan $Cb^5=144$, bagi yang kedua dengan yang pertama. Karena kedua hasil positif, pembagian sah.
+
+```math
+b^3=\frac{144}{18}=8.
+```
+
+Basis positif, sehingga $b=2$. Dari $Cb^2=18$, diperoleh $C=18/4=4.5$ satuan hasil.
+
+Model $Y(t)=4.5\cdot2^t$ dalam satuan kuantitas yang dinyatakan. Dengan nilai rujukan $Y_{\mathrm{ref}}$ sebesar satu satuan, bentuk garis logaritmik:
+
+```math
+\ln(Y/Y_{\mathrm{ref}})=\ln4.5+t\ln2.
+```
+
+Kemiringan log adalah $\ln2$ per kenaikan satu angka waktu (satu jam). Argumen logaritma adalah rasio tak berdimensi. Jika ordinat menggunakan logaritma desimal, bentuk garisnya $\log_{10}(Y/Y_{\mathrm{ref}})=\log_{10}4.5+t\log_{10}2$; kemiringan numerik berubah sesuai basis, tetapi prediksi asli tetap sama.
+
+Pada jam ketujuh, prediksi $4.5\cdot128=576$ satuan hasil. Residu hasil ukur dikurangi prediksi ialah $600-576=24$ satuan hasil.
+
+Besar residu relatif terhadap hasil ukur adalah $24/600=0.04$ atau empat persen. Ini menunjukkan satu data pengujian tidak persis sesuai dengan model; bukan bukti tunggal mengenai penyebabnya.
+
+##### 20. Memeriksa konstanta k
+
+Data pada ketinggian nol memberi $P_0=80$. Dari data kedua, kita memperoleh:
+
+```math
+\begin{aligned}
+40/80&=e^{-k(2\,\mathrm{km})},\\
+k&=\frac{\ln2}{2\,\mathrm{km}}.
+\end{aligned}
+```
+
+Model memprediksi tekanan pada empat kilometer sebesar $80(1/2)^2=20$ satuan tekanan. Hasil ukur adalah 18. Residunya $18-20=-2$.
+
+Dari pasangan data terakhir, rasio penurunan dalam dua kilometer adalah $18/40=0.45$. Maka:
+
+```math
+k_{23}=-\frac{\ln0.45}{2\,\mathrm{km}}
+\approx0.3993\,\mathrm{km}^{-1}.
+```
+
+Nilai berdasarkan dua data pertama sekitar $0.3466\,\mathrm{km}^{-1}$. Keduanya berbeda. Jadi ketiga data tidak tepat berada pada satu model eksponensial berparameter konstan. Mereka masih mungkin mendukung suatu model pendekatan dalam batas galat yang perlu dinilai terpisah.
+
+#### 7. Kunci Bagian D
+
+##### 21. Estimasi e melalui batas sisa
+
+Hitung jumlah berhingga:
+
+```math
+S_5=1+1+\frac12+\frac16+\frac1{24}+\frac1{120}
+=\frac{163}{60}.
+```
+
+Sisa positif. Suku pertama yang belum dihitung adalah $1/720$, dan rasio setiap suku berikutnya terhadap suku sebelumnya paling tinggi $1/7$.
+
+Deret sisa dibatasi oleh deret geometri:
+
+```math
+0<e-S_5\le\frac{1/720}{1-1/7}
+=\frac7{4320}.
+```
+
+Maka:
+
+```math
+\frac{163}{60}<e\le\frac{163}{60}+\frac7{4320}
+=\frac{11743}{4320}.
+```
+
+Batas bawah sekitar $2.716666\ldots$ dan batas atas sekitar $2.718287\ldots$. Dengan pembulatan ke luar, misalnya:
+
+```math
+2.71666<e<2.71829.
+```
+
+Batas tersebut diperoleh dari deret geometri, bukan dari anggapan bahwa desimal pada kalkulator pasti tepat. Representasi seri $e$ sudah digunakan sebagai hasil yang diperkenalkan; pembuktian kesamaan dengan limit pemajemukan tetap merupakan tugas bab limit.
+
+##### 22. Dua nilai pemajemukan
+
+Untuk $n=3$:
+
+```math
+E_3=(4/3)^3=64/27\approx2.37037.
+```
+
+Untuk $n=6$:
+
+```math
+E_6=(7/6)^6=\frac{117649}{46656}
+\approx2.52163.
+```
+
+Kedua nilai menunjukkan $E_6>E_3$, tetapi ini hanya perbandingan dua anggota barisan. Monotonisitas berarti setiap pasangan anggota bertetangga sesuai arah yang ditentukan; satu perbandingan tidak membuktikan syarat universal tersebut.
+
+Keberadaan dan nilai limit juga membutuhkan argumen yang menjamin seluruh anggota pada indeks cukup besar mendekati satu nilai. Pembuktian formal itu akan dipelajari pada checkpoint limit.
+
+##### 23. Dominasi pada bilangan bulat
+
+Dengan teorema binomial, semua suku pengembangan $(1+0.1)^n$ positif. Maka untuk $n\ge8$:
+
+```math
+(1.1)^n\ge\binom n4(0.1)^4.
+```
+
+Koefisien binomial adalah:
+
+```math
+\binom n4=\frac{n(n-1)(n-2)(n-3)}{24}.
+```
+
+Jika $n\ge8$, setiap faktor pembilang sedikitnya $n/2$. Maka:
+
+```math
+\binom n4\ge\frac{n^4}{16\cdot24}.
+```
+
+Bagi dengan $n^3>0$:
+
+```math
+\frac{(1.1)^n}{n^3}\ge
+\frac{(0.1)^4}{384}n=\frac{n}{3840000}.
+```
+
+Bagi setiap $M>0$, pilih bilangan bulat $n>\max\{8,3840000M\}$. Rasio lalu lebih besar dari $M$. Jadi rasio akhirnya melampaui setiap batas positif.
+
+Ambang tersebut konservatif; kita tidak mengklaim eksponensial baru mulai melampaui kubik persis pada indeks itu.
+
+##### 24. Dari bilangan bulat ke real
+
+Sebagai pengingat alasan untuk klaim bilangan bulat, tulis $a=1+r$ dengan $r>0$. Pada $n\ge2(m+1)$, suku berindeks $m+1$ dalam teorema binomial memberi $a^n\ge r^{m+1}(n/2)^{m+1}/(m+1)!$. Setelah membagi dengan $n^m$, batas bawahnya konstanta positif kali $n$. Jadi klaim awal memang dapat dibuktikan tanpa turunan.
+
+Untuk $x\ge2$, letakkan $n=\lfloor x\rfloor$. Maka $n\le x<n+1\le2n$ dan $n\ge1$.
+
+Karena $a>1$:
+
+```math
+a^x\ge a^n,\qquad x^m\le(2n)^m.
+```
+
+Dengan demikian:
+
+```math
+\frac{a^x}{x^m}\ge\frac1{2^m}\frac{a^n}{n^m}.
+```
+
+Bagi setiap batas positif $M$, pilih $n$ cukup besar sehingga rasio bulat melebihi $2^mM$. Untuk semua $x$ dengan bagian bulatnya cukup besar, rasio real melebihi $M$. Ini membuktikan klaim pada masukan real.
+
+Jika $P$ polinomial derajat $m\ge1$ dan $C$ jumlah nilai mutlak semua koefisiennya, maka untuk $x\ge1$ berlaku $|P(x)|\le Cx^m$. Jika $C=0$, polinomial nol dan kesimpulannya langsung. Jika $C>0$, batas yang telah dibuktikan membuat $a^x>Cx^m\ge|P(x)|$ untuk semua $x$ cukup besar.
+
+Untuk polinomial konstan, hasil juga berlaku karena $a^x$ membesar tanpa batas. Dengan demikian basis eksponensial lebih dari satu akhirnya melampaui besar mutlak setiap polinomial tetap. Ini klaim pertumbuhan ujung positif, bukan klaim bahwa eksponensial lebih besar pada setiap masukan.
+
+#### 8. Pembahasan tantangan opsional
+
+##### T1. Basis berubah
+
+Karena $x>0$, semua pangkat yang digunakan bernilai positif dan hukum eksponen berlaku. Sederhanakan:
+
+```math
+F(x)=x^{2x-x/2}=x^{3x/2}.
+```
+
+Maka:
+
+```math
+\ln F(x)=\frac{3x}{2}\ln x.
+```
+
+Jika $F(x)=1$, logaritma natural kedua ruas memberi $(3x/2)\ln x=0$. Pada domain, $3x/2>0$, sehingga $\ln x=0$ dan $x=1$.
+
+Substitusi memberi $F(1)=1$, sehingga solusi sah. Pembatasan $x>0$ penting karena kita memakai pangkat real dengan basis positif, pembatalan faktor positif, dan logaritma natural yang hanya terdefinisi pada argumen positif.
+
+##### T2. Perbandingan majemuk dan sederhana
+
+Dengan teorema binomial:
+
+```math
+(1+r)^n=1+nr+\binom n2r^2+\cdots+r^n.
+```
+
+Untuk $r>0$ dan $n\ge2$, semua suku tambahan setelah $1+nr$ positif, dan sekurang-kurangnya suku $\binom n2r^2$ ada. Maka:
+
+```math
+(1+r)^n>1+nr.
+```
+
+Kalikan dengan $P_0>0$ sehingga arah ketaksamaan tetap:
+
+```math
+P_0(1+r)^n>P_0(1+nr).
+```
+
+Bukti berlaku untuk model dengan tingkat dan periode yang sama. Jika $n=1$, kedua model justru sama; jika $r=0$, keduanya sama untuk semua periode. Kondisi tegas pada soal memastikan ada suku tambahan yang positif.
+
+##### T3. Garis dasar yang belum diketahui
+
+Pada waktu nol, satu, dua:
+
+```math
+B+A=20,\qquad B+Aq=14,\qquad B+Aq^2=11.
+```
+
+Selisih dua persamaan berturut-turut memberi:
+
+```math
+A(q-1)=-6,\qquad Aq(q-1)=-3.
+```
+
+Karena selisih pertama bukan nol, bagi kedua selisih tersebut. Kita memperoleh $q=(-3)/(-6)=1/2$.
+
+Lalu $A(1/2-1)=-6$, sehingga $A=12$. Dari $B+A=20$ diperoleh $B=8$.
+
+Modelnya $Y(t)=8+12(1/2)^t$; waktu paruh selisih $Y(t)-8$ adalah satu jam. Prediksi pada jam ketiga adalah $8+12/8=9.5$ satuan hasil.
+
+Perhatikan bahwa angka delapan adalah garis dasar yang didekati. Membagi langsung hasil 20 menjadi separuh tidak sesuai dengan makna paruh dalam model yang memiliki garis dasar bukan nol.
+
+Jika pengukuran jam ketiga bukan 9.5 secara eksak, setidaknya salah satu dari asumsi model atau ketepatan ukur perlu ditinjau. Jika hasilnya cocok, kecocokan empat data memperkuat dukungan untuk model tetapi tidak menjamin seluruh waktu mengikuti rumus.
+
+##### T4. Penyerapan dan saturasi
+
+a. Pada ketebalan lima sentimeter, model memberikan:
+
+```math
+e^{-k(5\,\mathrm{cm})}=0.64.
+```
+
+Maka konstanta penyerapan:
+
+```math
+k=-\frac{\ln0.64}{5\,\mathrm{cm}}
+\approx0.08926\,\mathrm{cm}^{-1}.
+```
+
+Untuk intensitas setengah, $e^{-kd}=1/2$, sehingga:
+
+```math
+d=\frac{\ln2}{k}\approx7.77\,\mathrm{cm}.
+```
+
+Rasio intensitas merupakan besaran tanpa satuan, dan hasil kali $kd$ juga tanpa satuan.
+
+b. Kedua model mempunyai hasil nol ketika $x=0$. Ketika $x$ membesar, $e^{-x/b}$ mendekati nol dan $x/(x+b)=1-b/(x+b)$ mendekati satu. Keduanya menuju $L$.
+
+Pada $x=b$:
+
+```math
+U(b)=L(1-e^{-1})\approx0.6321L,\qquad
+V(b)=\frac L2=0.5L.
+```
+
+Nilainya berbeda. Karena $L>0$, perbedaan itu tidak hilang. Kedua model memiliki titik awal dan batas yang sama, tetapi perilaku sebelum saturasi berbeda. Kita memerlukan data tambahan atau teori yang menjelaskan hubungan fisiknya untuk memilih model. Parameter $b$ harus memiliki satuan yang sama dengan $x$ agar $x/b$ tak berdimensi dan agar $x+b$ merupakan penjumlahan besaran sejenis.
+
+#### 9. Penilaian dan rencana pemulihan
+
+Setiap soal utama diberi nilai 0–4. Berikan satu poin untuk masing-masing unsur yang terpenuhi:
+
+- Menyebut syarat domain, satuan, atau asumsi yang tepat.
+- Memilih metode yang sesuai (hukum pangkat, logaritma, kalibrasi, batas binomial, atau metode lain yang sah).
+- Menghasilkan perhitungan atau kesimpulan yang benar.
+- Memeriksa solusi, menjelaskan arti hasil, atau menunjukkan argumen umum ketika diminta.
+
+Untuk soal pembuktian, bagian metode dan perhitungan dapat berupa pemilihan identitas yang tepat dan rangkaian ketaksamaan yang sah. Kesimpulan tanpa argumen belum mendapat nilai penuh.
+
+Target penguasaan adalah $77/96$ (sekitar 80 persen). Gunakan juga pemeriksaan kelompok berikut agar skor tinggi pada satu keterampilan tidak menyembunyikan kesulitan di keterampilan lain.
+
+| Soal | Fokus keterampilan | Target kelompok |
+| --- | --- | --- |
+| 1–4 | Basis, hukum pangkat, perubahan grafik | 12/16 |
+| 5–11 | Logaritma, domain, persamaan, invers | 21/28 |
+| 12–20 | Pertumbuhan/peluruhan, kalibrasi dan diagnosis model | 27/36 |
+| 21–24 | Estimasi e dan pembuktian pertumbuhan | 12/16 |
+
+Jika kelompok pertama atau kedua belum mencapai target, ulangi definisi pangkat real dan logaritma, khususnya pemilihan basis dan pembatasan argumen. Jika kelompok model masih lemah, periksa kembali perbedaan faktor per periode, konstanta waktu, waktu paruh, garis dasar, serta residu.
+
+Jika kelompok terakhir belum mencapai target, ulangi jumlah parsial seri, pembuktian batas sisa, serta teorema binomial. Jangan mengganti bukti yang menyebut semua indeks dengan beberapa contoh numerik.
+
+Meskipun skor total memenuhi target, perbaiki kesalahan berikut sebelum melanjutkan:
+
+- Mengambil logaritma dari bilangan negatif atau nol tanpa definisi yang sah.
+- Memperlakukan nilai $e$ hasil pembulatan sebagai nilai eksak.
+- Menyamakan penurunan suhu terhadap garis dasar dengan separuh suhu absolut.
+- Membagi satuan waktu secara salah, atau meletakkan besaran berdimensi di dalam eksponen.
+- Mengklaim model benar untuk seluruh data hanya karena cocok pada dua titik.
+- Menganggap eksponensial mengalahkan polinomial pada setiap masukan, tanpa membatasi klaim pada masukan yang cukup besar.
+
+Empat tantangan dapat dikerjakan untuk melatih transfer konsep. Kesulitan pada tantangan bukan alasan untuk menahan langkah berikutnya jika seluruh standar utama telah dipenuhi.
+
+#### 10. Atribusi dan batas evaluasi
+
+Paket evaluasi ini disusun secara orisinal untuk Math-Machine. Pemilihan nilai numerik, bentuk soal, pembuktian, dan kunci dibuat untuk melatih konsep PC06.01–08 tanpa menyalin soal sumber secara lengkap.
+
+- **R1:** Serge Lang, *Basic Mathematics*, Addison-Wesley, 1971. §§13.4–13.5 hlm. cetak 333–343 (PDF 349–359) dibaca langsung. Dasar hukum pangkat real, basis, eksponensial, pertumbuhan/peluruhan, logaritma dan estimasi parameter menjadi sumber konsep untuk soal 1–20.
+- **R3:** Silvanus P. Thompson dan Martin Gardner, *Calculus Made Easy*, edisi perluasan 1998. Bab XIV hlm. cetak 150–174 (PDF 157–181) dibaca langsung. Sumber membahas bunga sederhana dan majemuk, pendekatan bilangan $e$, hubungan logaritma, model pertumbuhan dan peluruhan, konstanta waktu, penyerapan, saturasi dan data eksperimen. Bagian terkait diferensiasi dan optimasi yang membutuhkan turunan tidak dijadikan syarat evaluasi sekarang. Penggunaan satuan relatif dan residu pada soal merupakan sintesis pedagogis.
+- **R7:** Richard Courant dan Herbert Robbins, revisi Ian Stewart, *What Is Mathematics?*, edisi kedua, Oxford University Press, 1996. VI §2–3 hlm. cetak 289–310 (PDF 314–335), sebelumnya telah dibaca melalui OCR dan inspeksi visual. Gagasan deret serta perkiraan $e$, perbedaan data berhingga dari limit, dan perbandingan pertumbuhan menjadi dasar soal 21–24.
+- **R4:** Michael Spivak, *Calculus*, edisi keempat, 2008. Bab 3 hlm. 42–45, Bab 4 hlm. 60–65, dan fondasi fungsi/invers yang telah dibahas pada Precalculus menjadi rujukan tambahan bagi domain, komposisi, ketaksamaan dan pembacaan grafik. Hasil perbandingan pertumbuhan pada evaluasi ini diturunkan melalui teorema binomial tanpa turunan.
+
+Paket ini tidak membuktikan konstruksi penuh pangkat real, kesetaraan definisi limit dan deret $e$, atau teorema turunan eksponensial dan logaritma. Bagian tersebut tetap ada pada checkpoint limit dan kalkulus yang relevan. Evaluasi ini menguji pemakaian hasil yang tersedia saat ini beserta syarat serta batasnya.
+
 ## Calculus I
 
 [Peta domain](books/calculus-1/README.md)
