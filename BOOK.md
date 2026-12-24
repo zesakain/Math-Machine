@@ -84321,6 +84321,3786 @@ Seluruh soal dan pembahasan dibuat orisinal. Penilaian menguji derivasi aljabar,
 
 [Kembali ke peta Precalculus](books/precalculus/README.md).
 
+### Bab PC 8.1 A — Identitas, hasil kali titik, dan rotasi
+
+Dalam trigonometri, banyak rumus yang tampak berbeda ternyata menyatakan hubungan yang sama. Sebagai contoh, koordinat titik pada lingkaran satuan dapat digunakan untuk menghitung panjang, sudut, luas, dan rotasi.
+
+Bab ini menghubungkan kembali trigonometri dengan vektor dan geometri. Kita akan mempelajari cara membuktikan identitas secara sah, kemudian menurunkan rumus penjumlahan sinus dan kosinus dari geometri. Sesudah itu, formula tersebut akan menjadi dasar untuk menuliskan rotasi sebagai perkalian matriks.
+
+#### 1. Identitas berbeda dari persamaan
+
+**Kredit sumber:** R1, Serge Lang, *Basic Mathematics* (1971), §§11.2–11.5 hlm. cetak 252–277 (PDF 268–293). Identitas dan pemeriksaan domain juga berlandaskan aljabar dan fungsi pada Basic Math.
+
+Sebuah **persamaan** menyatakan bahwa dua ekspresi dihubungkan dengan tanda sama dengan. Kadang-kadang persamaan hanya dipenuhi oleh sebagian masukan. Tugas kita lalu mencari masukan yang memenuhi persamaan tersebut.
+
+Contoh:
+
+```math
+\sin x=1.
+```
+
+Ini benar pada $x=\pi/2$, dan pada masukan yang arah akhirnya sama, tetapi tidak benar pada $x=0$.
+
+Sebuah **identitas** adalah persamaan yang berlaku untuk setiap masukan yang memenuhi domain yang telah ditentukan. Kata *identity* berkaitan dengan Latin *idem*, sama. Istilah ini tidak berarti kita boleh menyamakan semua ekspresi yang kebetulan memiliki hasil sama pada satu masukan.
+
+Contoh identitas:
+
+```math
+\sin^2x+\cos^2x=1.
+```
+
+Hubungan ini benar bagi semua real $x$, sebab pasangan $(\cos x,\sin x)$ selalu berada pada lingkaran satuan.
+
+##### 1.1 Membuktikan dan menyangkal
+
+Untuk membuktikan suatu identitas pada domain $D$, kita harus memperlihatkan bahwa kedua ruas benar-benar sama untuk setiap anggota $D$. Kita dapat menggunakan definisi, identitas yang telah diketahui, dan aljabar yang sah pada domain tersebut.
+
+Untuk menyangkal identitas, cukup memilih satu masukan yang berada di domain dan menunjukkan hasil kedua ruas berbeda.
+
+Misalnya, klaim:
+
+```math
+(\sin x+\cos x)^2=1
+```
+
+bukan identitas. Pada $x=\pi/4$, kedua sinus dan kosinus bernilai $\sqrt2/2$. Ruas kiri menjadi $(\sqrt2)^2=2$, bukan satu.
+
+Mengapa klaim itu tampak masuk akal? Karena seseorang mungkin melupakan suku silang ketika menguadratkan jumlah.
+
+```math
+(\sin x+\cos x)^2
+=\sin^2x+2\sin x\cos x+\cos^2x.
+```
+
+Dua suku kuadrat memang berjumlah satu. Namun suku tengah belum tentu nol.
+
+##### 1.2 Tidak cukup menguji banyak angka
+
+Periksa klaim $\sin^2x=\sin x$. Ia benar pada $x=0$ dan $x=\pi/2$. Mungkin tabel yang hanya memuat dua masukan itu membuat klaim terlihat sebagai identitas.
+
+Tetapi pada $x=\pi/6$, ruas kiri $1/4$ sedangkan ruas kanan $1/2$. Klaim salah.
+
+Pengujian numerik berguna untuk membantah identitas atau mendeteksi kesalahan perhitungan. Pembuktian identitas tidak dapat digantikan dengan sejumlah contoh berhingga, kecuali ada teorema khusus yang menjamin kecukupan pengujian pada kelas fungsi yang sedang dibahas.
+
+##### 1.3 Memilih bentuk pembuktian
+
+Ada beberapa metode yang sering digunakan.
+
+1. Ubah ruas kiri secara aljabar sampai tepat menjadi ruas kanan.
+2. Ubah kedua ruas secara terpisah sampai keduanya menjadi ekspresi yang sama.
+3. Kembali ke definisi geometris atau definisi fungsi, lalu tunjukkan kesamaan yang diinginkan.
+4. Jika hendak menyangkal kesamaan universal, beri satu contoh penyangkal yang sah.
+
+Saat mengubah satu ruas, jangan menggunakan identitas yang sedang dibuktikan seolah-olah sudah diketahui. Jangan membagi dengan faktor yang mungkin nol tanpa mempersempit domain atau menangani kasus nol. Jangan menguadratkan persamaan lalu menganggap proses itu selalu dapat dibalik tanpa memeriksa tanda.
+
+#### 2. Identitas dasar dengan domain yang eksplisit
+
+Pada PC07 kita telah memperoleh hubungan dasar dari koordinat lingkaran satuan. Sekarang kita memeriksa apa yang terjadi ketika pembagian dimasukkan ke dalam identitas.
+
+##### 2.1 Sinus, kosinus, dan tangen
+
+Identitas Pythagoras:
+
+```math
+\sin^2x+\cos^2x=1
+```
+
+berlaku pada seluruh real.
+
+Tangen didefinisikan oleh:
+
+```math
+\tan x=\frac{\sin x}{\cos x},
+\qquad \cos x\ne0.
+```
+
+Domain tangen adalah seluruh real kecuali $x=\pi/2+k\pi$ untuk bilangan bulat $k$.
+
+Jika kita mengalikan definisi tangen dengan kosinus, kita memperoleh $\tan x\cos x=\sin x$, tetapi hanya pada domain tangen. Bentuk kanan terdefinisi pada semua real; bentuk kiri tidak. Kesamaan itu tidak dapat dipakai untuk menyatakan nilai tangen ketika kosinus nol.
+
+##### 2.2 Fungsi resiprokal dan irisan domain
+
+Fungsi resiprokal (*reciprocal*) menggunakan kebalikan perkalian suatu nilai. Ini bukan fungsi invers dalam arti membalik masukan dan hasil; perbedaannya sudah kita kenal di PC07.05.
+
+Gunakan definisi:
+
+```math
+\sec x=\frac1{\cos x},\qquad \cos x\ne0,
+```
+
+```math
+\csc x=\frac1{\sin x},\qquad \sin x\ne0,
+```
+
+```math
+\cot x=\frac{\cos x}{\sin x},\qquad \sin x\ne0.
+```
+
+Notasi $\csc$ setara dengan $\operatorname{cosec}$ yang dipakai pada sejumlah buku, termasuk sumber R1.
+
+Domain sekan sama dengan domain tangen. Domain kosekan dan kotangen adalah semua real kecuali $x=k\pi$.
+
+Perhatikan identitas berikut:
+
+```math
+\frac1{\tan x}=\cot x.
+```
+
+Agar ruas kiri terdefinisi, tangen harus terdefinisi dan tidak nol; akibatnya kita memerlukan $\cos x\ne0$ dan $\sin x\ne0$.
+
+Sementara itu, ruas kanan dengan definisi $\cos x/\sin x$ sah ketika $\sin x\ne0$, termasuk di $x=\pi/2$, tempat kotangen bernilai nol.
+
+Jadi kedua ekspresi sama pada irisan domainnya, tetapi ekspresi $1/\tan x$ tidak mencakup seluruh domain alami kotangen. R1 §11.4 hlm. 270 memperkenalkan kotangen melalui kebalikan tangen; kita membedakan domain sempit rumus kebalikan itu dari perluasan standar $\cos x/\sin x$.
+
+##### 2.3 Dua identitas Pythagoras turunan
+
+Pada domain $\cos x\ne0$, bagi identitas dasar dengan $\cos^2x$:
+
+```math
+\frac{\sin^2x}{\cos^2x}+1=\frac1{\cos^2x}.
+```
+
+Maka:
+
+```math
+\boxed{1+\tan^2x=\sec^2x,\qquad\cos x\ne0.}
+```
+
+Pada domain $\sin x\ne0$, gunakan pembagian dengan $\sin^2x$:
+
+```math
+1+\frac{\cos^2x}{\sin^2x}=\frac1{\sin^2x}.
+```
+
+Maka:
+
+```math
+\boxed{1+\cot^2x=\csc^2x,\qquad\sin x\ne0.}
+```
+
+Alasan syarat domain bukan karena kita menambahkan aturan khusus setelah pembuktian. Syarat muncul saat memilih operasi pembagian, dan perlu dipertahankan dalam hasil akhir.
+
+##### 2.4 Contoh penyederhanaan yang sah
+
+Pertimbangkan:
+
+```math
+E(x)=\frac{\sec^2x-1}{\tan x}.
+```
+
+Domain alami memerlukan $\cos x\ne0$ (agar sekan dan tangen terdefinisi) dan $\tan x\ne0$ (agar penyebut bukan nol), yang juga memerlukan $\sin x\ne0$.
+
+Pada domain tersebut, gunakan identitas sekan:
+
+```math
+E(x)=\frac{\tan^2x}{\tan x}=\tan x.
+```
+
+Rumus sederhana tangen mempunyai domain alami lebih luas daripada ekspresi awal. Pada $x=0$, tangen nol, tetapi ekspresi awal tidak terdefinisi karena penyebutnya nol.
+
+Maka tulis hasil yang benar sebagai $E(x)=\tan x$ dengan syarat $\sin x\ne0$ dan $\cos x\ne0$.
+
+##### 2.5 Contoh membutuhkan syarat tanda
+
+Dari identitas dasar, $\sin^2x=1-\cos^2x$. Apakah kemudian selalu berlaku:
+
+```math
+\sin x=\sqrt{1-\cos^2x}\ ?
+```
+
+Tidak pada seluruh real. Akar kuadrat real utama selalu tidak negatif, sedangkan sinus dapat negatif.
+
+Hubungan yang berlaku umum ialah:
+
+```math
+\sqrt{1-\cos^2x}=|\sin x|.
+```
+
+Jika $\sin x\ge0$, kita boleh menghilangkan tanda mutlak. Jika $\sin x<0$, hasil akar adalah $-\sin x$.
+
+Contoh penyangkal rumus tanpa nilai mutlak adalah $x=3\pi/2$. Sinus $-1$, sedangkan akar kuadrat dari $1-0$ adalah satu.
+
+##### 2.6 Paritas dan perubahan fase khusus
+
+Dari pencerminan terhadap sumbu mendatar, kita sudah mengetahui:
+
+```math
+\cos(-x)=\cos x,\qquad
+\sin(-x)=-\sin x.
+```
+
+Dengan membagi kedua hubungan pada domain masing-masing, kita memperoleh:
+
+```math
+\begin{aligned}
+\tan(-x)&=-\tan x,&\quad\cos x&\ne0,\\
+\cot(-x)&=-\cot x,&\quad\sin x&\ne0.
+\end{aligned}
+```
+
+Sekan genap dan kosekan ganjil dengan alasan serupa. Domain masing-masing simetris terhadap nol, sehingga definisi genap atau ganjil berlaku dengan tepat.
+
+Rotasi seperempat putaran mengubah $(a,b)$ menjadi $(-b,a)$. Maka:
+
+```math
+\sin(x+\pi/2)=\cos x,\qquad
+\cos(x+\pi/2)=-\sin x.
+```
+
+Rotasi balik mengubah $(a,b)$ menjadi $(b,-a)$:
+
+```math
+\sin(x-\pi/2)=-\cos x,\qquad
+\cos(x-\pi/2)=\sin x.
+```
+
+Rotasi setengah putaran mengubah kedua koordinat menjadi negatif, sehingga $\sin(x+\pi)=-\sin x$ dan $\cos(x+\pi)=-\cos x$.
+
+Hubungan fase khusus ini telah dibuktikan menggunakan rotasi sederhana. Kita akan memakainya untuk memperoleh rumus penjumlahan umum, bukan mengasumsikan rumus umum terlebih dahulu.
+
+#### 3. Vektor, hasil kali titik, dan sudut
+
+**Kredit sumber:** R4, Michael Spivak, *Calculus*, edisi keempat (2008), Bab 4 Appendix 1, hlm. cetak 75–79 (PDF 94–98); R8, Serge Lang dan Gene Murrow, *Geometry: A High School Course*, edisi kedua (1988), Bab 10 (vektor dan hasil kali skalar) serta Bab 11–12 (transformasi dan isometri), sebelumnya diaudit pada Basic Math.
+
+Kita telah mengenal vektor sebagai perpindahan berarah yang mempunyai koordinat. Sekarang kita menggunakan dua operasi yang menghasilkan bilangan dari dua vektor: hasil kali titik dan determinan berarah.
+
+Untuk membuktikan rumus penjumlahan tanpa penalaran melingkar, kita pertama-tama memakai definisi koordinat dan fakta geometris bahwa rotasi menjaga jarak. Pada tahap ini kita **belum** memakai matriks rotasi umum.
+
+##### 3.1 Penjumlahan dan perkalian skalar
+
+Untuk dua vektor $u=(u_1,u_2)$ dan $v=(v_1,v_2)$:
+
+```math
+u+v=(u_1+v_1,u_2+v_2).
+```
+
+Definisi cocok dengan penjumlahan perpindahan: ikuti perpindahan pertama, kemudian perpindahan kedua. Hasil akhirnya juga dapat digambar sebagai diagonal jajaran genjang yang dibentuk dua vektor dari pangkal sama.
+
+Perkalian skalar $ku=(ku_1,ku_2)$ memperbesar atau memperkecil panjang vektor dengan faktor $|k|$. Jika $k>0$, arah tetap; jika $k<0$, arah terbalik; jika $k=0$, hasil vektor nol.
+
+Kata *vektor* berkaitan dengan Latin *vector*, pembawa. *Skalar* di sini adalah bilangan yang mengalikan komponen vektor. Definisi operasinya berlaku juga pada arah vertikal, sehingga tidak perlu membagi dengan perubahan koordinat mendatar seperti pada rumus gradien.
+
+##### 3.2 Hasil kali titik dan panjang
+
+Hasil kali titik (*dot product*), disebut juga hasil kali skalar, didefinisikan:
+
+```math
+u\cdot v=u_1v_1+u_2v_2.
+```
+
+Hasilnya bilangan real, bukan vektor.
+
+Contoh:
+
+```math
+(3,-2)\cdot(4,5)=12-10=2.
+```
+
+Karena $u\cdot u=u_1^2+u_2^2$, panjang vektor adalah:
+
+```math
+\|u\|=\sqrt{u\cdot u}.
+```
+
+Dari aturan aljabar, hasil kali titik komutatif, distributif terhadap penjumlahan vektor, dan dapat mengeluarkan faktor skalar. Semua itu mengikuti operasi pada komponen, bukan aturan yang perlu dihafal terpisah.
+
+##### 3.3 Menemukan hasil kali titik dari jarak
+
+Dari definisi dan pengembangan kuadrat:
+
+```math
+\begin{aligned}
+\|u-v\|^2
+&=(u_1-v_1)^2+(u_2-v_2)^2\\
+&=\|u\|^2+\|v\|^2-2(u\cdot v).
+\end{aligned}
+```
+
+Susun kembali:
+
+```math
+u\cdot v=
+\frac{\|u\|^2+\|v\|^2-\|u-v\|^2}{2}.
+```
+
+Rumus ini hanya membutuhkan panjang kedua vektor dan jarak antara ujungnya.
+
+Kita tahu dari geometri isometri bahwa rotasi $R$ terhadap asal mempertahankan panjang dan jarak ujung dua vektor. Oleh sebab itu:
+
+```math
+(Ru)\cdot(Rv)=u\cdot v.
+```
+
+Ini pembuktian invariansi hasil kali titik bagi rotasi **sebelum** mengetahui rumus matriks rotasi. Kita menggunakan sifat geometris sebuah isometri dan identitas jarak yang didapat langsung dari koordinat.
+
+Ada bentuk lain yang berguna:
+
+```math
+u\cdot v=\frac{\|u+v\|^2-\|u-v\|^2}{4}.
+```
+
+Kedua identitas dapat diperiksa dengan mengembangkan kuadrat komponen.
+
+##### 3.4 Hubungan hasil kali titik dengan sudut
+
+Misalkan $u,v$ bukan vektor nol. Kita bisa memutar bersama-sama kedua vektor sehingga $u$ berada pada sumbu $x$ positif. Rotasi ini menjaga sudut relatif dan panjang keduanya.
+
+Jika sudut **berarah** dari $u$ menuju $v$ adalah $\theta$, setelah rotasi bersama, koordinat kedua vektor adalah:
+
+```math
+u'=(\|u\|,0),\quad
+v'=(\|v\|\cos\theta,\|v\|\sin\theta).
+```
+
+Hitung hasil kali titik pada posisi baru:
+
+```math
+u\cdot v=u'\cdot v'=\|u\|\|v\|\cos\theta.
+```
+
+Jadi hubungan geometrisnya:
+
+```math
+\boxed{u\cdot v=\|u\|\|v\|\cos\theta.}
+```
+
+Jika sudut yang dimaksud hanya besar sudut biasa antara dua vektor, gunakan sudut $\theta$ di interval $[0,\pi]$. Karena kosinus genap, penggantian arah sudut bertanda tidak mengubah hasil kali titik.
+
+Jika salah satu vektor nol, hasil kali titik nol, tetapi sudut berarahnya tidak terdefinisi. Jangan memakai pembagian dengan kedua panjang ketika salah satunya nol.
+
+##### 3.5 Ketegaklurusan dan tanda
+
+Untuk dua vektor bukan nol:
+
+- Jika hasil kali titik positif, sudut biasa berada pada $[0,\pi/2)$.
+- Jika nol, keduanya tegak lurus.
+- Jika negatif, sudut biasa berada pada $(\pi/2,\pi]$.
+
+Contoh: $u=(2,1)$ dan $v=(-1,2)$ mempunyai hasil kali titik $-2+2=0$; keduanya tegak lurus.
+
+Untuk vektor tetap bukan nol $u=(a,b)$, semua vektor $v$ yang memenuhi $u\cdot v=0$ adalah kelipatan dari $(-b,a)$. Ini dapat dilihat dengan menyelesaikan $av_1+bv_2=0$ dengan membagi oleh salah satu koefisien yang tidak nol. Jika $a=0$, maka $b\ne0$ dan syaratnya $v_2=0$, yang juga merupakan kelipatan dari $(-b,0)$. Jika $u=0$, tiap vektor memiliki hasil kali titik nol dengannya, tetapi tidak berarti tiap arah tegak lurus terhadap arah vektor nol yang tidak mempunyai sudut.
+
+#### 4. Menurunkan rumus penjumlahan sudut
+
+**Kredit sumber:** R1 §11.5 hlm. 272–273 (PDF 288–289), yang menurunkan rumus kosinus dari kesamaan jarak pada dua orientasi koordinat, kemudian sinus melalui perubahan fase. R4 Appendix 1 hlm. 77–79 memberi pendekatan vektor dan rotasi.
+
+##### 4.1 Rumus kosinus penjumlahan dari dua titik lingkaran
+
+Untuk setiap real $\alpha,\beta$, buat vektor satuan:
+
+```math
+u=(\cos(-\alpha),\sin(-\alpha)),
+\qquad v=(\cos\beta,\sin\beta).
+```
+
+Sudut berarah dari $u$ ke $v$ adalah $\beta-(-\alpha)=\alpha+\beta$, sampai kelipatan satu putaran. Karena kedua panjang satu, hubungan hasil kali titik dari bagian sebelumnya memberi:
+
+```math
+u\cdot v=\cos(\alpha+\beta).
+```
+
+Tetapi kita juga dapat menghitung hasil kali titik langsung dari koordinat. Dari sifat genap dan ganjil, $\cos(-\alpha)=\cos\alpha$ dan $\sin(-\alpha)=-\sin\alpha$. Maka:
+
+```math
+u\cdot v=\cos\alpha\cos\beta-\sin\alpha\sin\beta.
+```
+
+Sama-sama menghitung bilangan yang sama memberi:
+
+```math
+\boxed{\cos(\alpha+\beta)
+=\cos\alpha\cos\beta-\sin\alpha\sin\beta.}
+```
+
+Tidak ada pembagian dalam bukti ini, sehingga berlaku untuk semua pasangan sudut real. Kita juga tidak menggunakan matriks rotasi umum atau rumus penjumlahan sinus terlebih dahulu.
+
+Perhatikan hubungan metode ini dengan sumber Lang. Jika kita mengembangkan jarak $\|u-v\|^2$, hasilnya dua dikurangi dua kali hasil kali titik di atas. Memutar kedua titik bersama-sama agar vektor pertama berimpit dengan sumbu mendatar memberi jarak yang sama, tetapi hasilnya $2-2\cos(\alpha+\beta)$. Kedua cara memang menggunakan ide geometris yang sama.
+
+##### 4.2 Rumus sinus penjumlahan dari perubahan fase
+
+Kita sudah mengetahui dari rotasi seperempat putaran bahwa:
+
+```math
+\sin x=\cos(x-\pi/2).
+```
+
+Terapkan pada $x=\alpha+\beta$:
+
+```math
+\begin{aligned}
+\sin(\alpha+\beta)
+&=\cos(\alpha+(\beta-\pi/2))\\
+&=\cos\alpha\cos(\beta-\pi/2)
+-\sin\alpha\sin(\beta-\pi/2).
+\end{aligned}
+```
+
+Gunakan dua identitas fase khusus yang berasal dari rotasi seperempat putaran:
+
+```math
+\cos(\beta-\pi/2)=\sin\beta,\qquad
+\sin(\beta-\pi/2)=-\cos\beta.
+```
+
+Hasilnya:
+
+```math
+\boxed{\sin(\alpha+\beta)
+=\sin\alpha\cos\beta+\cos\alpha\sin\beta.}
+```
+
+Kedua rumus sekarang telah dibuktikan menggunakan pengetahuan awal yang berbeda dari hasil yang ingin diturunkan. Urutannya penting:
+
+1. Definisikan hasil kali titik dari koordinat.
+2. Buktikan invariansinya menggunakan fakta isometri dan jarak.
+3. Gunakan sudut relatif dua vektor untuk memperoleh formula kosinus.
+4. Gunakan rotasi seperempat putaran untuk memperoleh formula sinus.
+5. Barulah turunkan matriks rotasi umum.
+
+Urutan lain juga dimungkinkan, misalnya dari aksi geometris rotasi pada basis, tetapi langkah independennya harus diperjelas agar tidak memakai hasil yang belum dibuktikan sebagai alasan untuk hasil itu sendiri.
+
+##### 4.3 Contoh pemakaian formula dasar
+
+Tentukan $\sin(5\pi/6)$ dengan menulis $5\pi/6=\pi/2+\pi/3$.
+
+```math
+\begin{aligned}
+\sin(5\pi/6)
+&=\sin(\pi/2)\cos(\pi/3)
++\cos(\pi/2)\sin(\pi/3)\\
+&=1(1/2)+0(\sqrt3/2)\\
+&=1/2.
+\end{aligned}
+```
+
+Nilai ini sesuai dengan tabel lingkaran satuan, tetapi tabel itu bukan alasan umum bagi berlakunya rumus penjumlahan.
+
+Sebagai pengembangan, kita dapat memperoleh nilai sudut di luar tabel dasar. Misalkan $A=\pi/6$ dan $B=\pi/4$, sehingga $A+B=5\pi/12$.
+
+```math
+\begin{aligned}
+\cos(5\pi/12)
+&=\frac{\sqrt3}{2}\frac{\sqrt2}{2}
+-\frac12\frac{\sqrt2}{2}\\
+&=\frac{\sqrt6-\sqrt2}{4}.
+\end{aligned}
+```
+
+Nilai tersebut positif, sesuai posisi sudut di kuadran I.
+
+Rumus selisih, sudut ganda, setengah sudut, dan transformasi produk akan dipelajari secara terpisah di PC08.03–04. Kita telah mempunyai dua formula dasar yang diperlukan, tetapi belum menyatakan seluruh turunannya telah dibahas.
+
+#### 5. Rotasi sebagai matriks
+
+**Kredit sumber:** R1 §11.6 hlm. 277–280 (PDF 293–296); R4 Appendix 1 hlm. 77–79; R8 Bab 11–12 untuk rotasi dan isometri bidang.
+
+Kita sekarang dapat memperoleh koordinat hasil rotasi umum tanpa menerka bentuk persamaan.
+
+##### 5.1 Derivasi dari koordinat polar
+
+Misalkan $P=(x,y)$ dan $P\ne O$, dengan koordinat polar $(r,\theta)$ sehingga:
+
+```math
+x=r\cos\theta,\qquad y=r\sin\theta.
+```
+
+Putar $P$ terhadap asal sebesar sudut berarah $\varphi$. Jaraknya tetap $r$ dan arah barunya $\theta+\varphi$. Jadi:
+
+```math
+x'=r\cos(\theta+\varphi),\quad
+y'=r\sin(\theta+\varphi).
+```
+
+Gunakan kedua rumus penjumlahan yang telah dibuktikan:
+
+```math
+\begin{aligned}
+x'&=r\cos\theta\cos\varphi-r\sin\theta\sin\varphi\\
+&=x\cos\varphi-y\sin\varphi,\\
+y'&=r\sin\theta\cos\varphi+r\cos\theta\sin\varphi\\
+&=x\sin\varphi+y\cos\varphi.
+\end{aligned}
+```
+
+Untuk titik asal, hasil rotasi tetap asal; rumus koordinat juga memberi nol pada kedua ruas. Kita tidak perlu menentukan sudut polar bagi titik asal.
+
+##### 5.2 Matriks rotasi
+
+Tulis vektor sebagai kolom. Matriks adalah susunan bilangan berbentuk baris dan kolom yang dapat merepresentasikan tindakan linear pada vektor. Kata *matrix* berkaitan dengan Latin *matrix*, sumber atau cetakan; aturan perkalian matriks memiliki definisi matematis tersendiri.
+
+Matriks rotasi untuk sudut $\varphi$ ialah:
+
+```math
+\boxed{
+R_\varphi=
+\begin{pmatrix}
+\cos\varphi&-\sin\varphi\\
+\sin\varphi&\cos\varphi
+\end{pmatrix}.
+}
+```
+
+Tindakannya:
+
+```math
+\begin{pmatrix}x'\\y'\end{pmatrix}
+=R_\varphi\begin{pmatrix}x\\y\end{pmatrix}.
+```
+
+Kolom pertama adalah gambar vektor basis $(1,0)$, yaitu $(\cos\varphi,\sin\varphi)$. Kolom kedua adalah gambar $(0,1)$, yaitu $(-\sin\varphi,\cos\varphi)$.
+
+Vektor kedua adalah hasil rotasi seperempat putaran dari yang pertama, sehingga kedua kolom satuan dan saling tegak lurus. Tanda minus pada posisi kanan atas diperlukan karena mengarahkan gambar sumbu vertikal ke arah yang benar.
+
+##### 5.3 Aksi basis dan linearitas
+
+Sebuah vektor $(x,y)$ dapat ditulis $x(1,0)+y(0,1)$. Persamaan matriks menunjukkan:
+
+```math
+R_\varphi(x,y)
+=x(\cos\varphi,\sin\varphi)+y(-\sin\varphi,\cos\varphi).
+```
+
+Dengan demikian gambar vektor merupakan kombinasi linear dari gambar basis.
+
+Dari aljabar matriks, berlaku $R_\varphi(u+v)=R_\varphi u+R_\varphi v$ dan $R_\varphi(ku)=kR_\varphi u$. Secara geometris, ini juga dapat dijelaskan tanpa rumus penjumlahan: rotasi memetakan jajaran genjang ke jajaran genjang, dan menjaga perpanjangan vektor sepanjang garis beserta panjang serta arah relatifnya.
+
+Ini merupakan pendekatan lain di R4 Appendix 1. Kita memperoleh rumus matriks melalui polar terlebih dahulu, kemudian memeriksa hasil itu dengan aksi basis. Kedua penjelasan konsisten.
+
+##### 5.4 Contoh rotasi
+
+Rotasi $\pi/2$ memiliki matriks:
+
+```math
+R_{\pi/2}=
+\begin{pmatrix}0&-1\\1&0\end{pmatrix}.
+```
+
+Maka $R_{\pi/2}(x,y)=(-y,x)$, sesuai rotasi seperempat putaran yang kita gunakan sejak awal.
+
+Untuk rotasi $-\pi/3$:
+
+```math
+R_{-\pi/3}=
+\begin{pmatrix}
+1/2&\sqrt3/2\\
+-\sqrt3/2&1/2
+\end{pmatrix}.
+```
+
+Jika $P=(2,0)$, hasil rotasi adalah $(1,-\sqrt3)$. Panjang awal dua, panjang hasil $\sqrt{1+3}=2$. Arah baru di kuadran IV, sesuai rotasi negatif.
+
+Jika $P=(1,\sqrt3)$ lalu diputar sebesar $\pi/6$, koordinat hasil:
+
+```math
+\begin{aligned}
+x'&=\sqrt3/2-\sqrt3/2=0,\\
+y'&=1/2+3/2=2.
+\end{aligned}
+```
+
+Titik mula-mula memiliki sudut $\pi/3$ dan jarak dua. Setelah tambahan $\pi/6$, sudut menjadi $\pi/2$, cocok dengan hasil $(0,2)$.
+
+##### 5.5 Matriks mempertahankan panjang dan orientasi
+
+Untuk ringkas, tulis $c=\cos\varphi$, $s=\sin\varphi$. Matriks memberi koordinat $(cx-sy,sx+cy)$. Hitung panjang kuadratnya:
+
+```math
+\begin{aligned}
+(cx-sy)^2+(sx+cy)^2
+&=(c^2+s^2)(x^2+y^2)\\
+&=x^2+y^2.
+\end{aligned}
+```
+
+Suku silang saling menghapus, dan $c^2+s^2=1$. Jadi panjang vektor dipertahankan. Karena tindakan matriks linear, jarak dua titik juga tetap:
+
+```math
+\|R_\varphi u-R_\varphi v\|
+=\|R_\varphi(u-v)\|=\|u-v\|.
+```
+
+Matriks disebut ortogonal jika transposenya dikalikan dengan matriks semula menghasilkan matriks identitas. Kata *ortogonal* berkaitan dengan akar Yunani untuk sudut siku-siku. Di sini transpose berarti menukar baris dan kolom.
+
+```math
+R_\varphi^{\mathsf T}R_\varphi
+=\begin{pmatrix}1&0\\0&1\end{pmatrix}=I.
+```
+
+Identitas ini mengikuti dari kedua kolom yang ortonormal, yaitu sama-sama panjang satu dan saling tegak lurus. Sifat itu juga langsung menunjukkan inversnya adalah transpose.
+
+Determinan rotasi:
+
+```math
+\det R_\varphi=c^2+s^2=1.
+```
+
+Pencerminan juga dapat mempertahankan panjang, tetapi dapat mempunyai determinan $-1$ dan membalik orientasi. Sebagai contoh, pencerminan terhadap sumbu mendatar memiliki matriks $\operatorname{diag}(1,-1)$ dan determinan negatif. Jadi mempertahankan panjang saja belum membedakan rotasi dari pencerminan.
+
+Dalam bagian berikut, kita akan menghubungkan tanda determinan dengan luas berarah, sehingga makna mempertahankan orientasi dapat dibuktikan secara aljabar.
+
+##### 5.6 Komposisi dan invers rotasi
+
+Jika titik diputar lebih dahulu sebesar $\beta$ dan kemudian sebesar $\alpha$, hasil arahnya bertambah $\beta+\alpha$. Jarak dari asal tetap sama. Jadi rotasi geometrisnya sama dengan rotasi sebesar $\alpha+\beta$.
+
+Dalam notasi matriks:
+
+```math
+\boxed{R_\alpha R_\beta=R_{\alpha+\beta}.}
+```
+
+Perhatikan urutan perkalian: matriks yang di kanan bekerja terlebih dahulu pada vektor kolom.
+
+Kita juga dapat memeriksanya melalui perkalian matriks, misalnya entri kiri atas hasil adalah $\cos\alpha\cos\beta-\sin\alpha\sin\beta$, yang tepat $\cos(\alpha+\beta)$ menurut formula di bagian 4.
+
+Untuk membatalkan rotasi $\varphi$, putar balik sebesar $-\varphi$. Maka:
+
+```math
+R_{-\varphi}R_\varphi=R_0=I.
+```
+
+Jadi $R_\varphi^{-1}=R_{-\varphi}=R_\varphi^{\mathsf T}$.
+
+Rotasi bidang terhadap pusat yang sama saling komutatif karena $\alpha+\beta=\beta+\alpha$. Jangan menggeneralisasi sifat ini ke semua matriks atau ke rotasi terhadap pusat yang berbeda.
+
+##### 5.7 Rotasi terhadap pusat selain asal
+
+Jika pusatnya $C$ bukan asal, kurangkan $C$ dari titik $P$ untuk mendapatkan posisi relatif terhadap pusat. Putar vektor relatifnya, lalu tambahkan kembali pusat tersebut.
+
+```math
+\boxed{P'=C+R_\varphi(P-C).}
+```
+
+Contoh: putar titik $(5,2)$ sebesar $\pi/2$ berlawanan arah jarum jam terhadap pusat $(3,1)$.
+
+Vektor relatif mula-mula $(2,1)$. Hasil seperempat putaran $(-1,2)$. Tambahkan pusat, sehingga $P'=(2,3)$.
+
+Pusat sendiri tetap, jarak ke pusat tetap, dan tindakan tersebut mempertahankan jarak dua titik karena selisih hasilnya adalah $R_\varphi(P-Q)$. Tetapi tindakan pada titik absolut bukan lagi sekadar perkalian dengan satu matriks dua kali dua, karena ada translasi yang harus diperhitungkan.
+
+#### 6. Determinan dua vektor dan luas berarah
+
+**Kredit sumber:** R4 Appendix 1, soal 4–7 hlm. 79 (PDF 98), dan R8 Bab 10 mengenai operasi vektor serta luas/proyeksi geometris yang menjadi prasyarat.
+
+Hasil kali titik memberi informasi kosinus sudut. Untuk memperoleh sinus sudut dengan memperhitungkan arah, gunakan determinan dari dua vektor.
+
+##### 6.1 Definisi dan sifat dasar
+
+Untuk $u=(u_1,u_2)$ dan $v=(v_1,v_2)$, definisikan:
+
+```math
+\det(u,v)=
+\begin{vmatrix}
+u_1&v_1\\
+u_2&v_2
+\end{vmatrix}
+=u_1v_2-u_2v_1.
+```
+
+Di sini kedua vektor menjadi kolom sesuai urutan. Istilah *determinant* berhubungan dengan kata *determine*, menetapkan; secara teknis objeknya adalah bilangan tertentu yang dihitung dari matriks.
+
+Perhatikan perbedaan dengan hasil kali titik. Hasil kali titik simetris terhadap pertukaran vektor, tetapi determinan berubah tanda:
+
+```math
+\det(v,u)=-\det(u,v).
+```
+
+Determinannya juga distributif terhadap penjumlahan dalam setiap argumen, dan faktor skalar dapat dikeluarkan dari salah satu argumen. Ini dapat diperiksa langsung dari definisi komponen.
+
+##### 6.2 Determinan tidak berubah oleh rotasi
+
+Gunakan rumus matriks rotasi yang sekarang sudah sah. Jika $c=\cos\varphi$, $s=\sin\varphi$, untuk $u'=(cu_1-su_2,su_1+cu_2)$ dan $v'$ serupa, maka:
+
+```math
+\begin{aligned}
+\det(u',v')
+&=(c^2+s^2)(u_1v_2-u_2v_1)\\
+&=\det(u,v).
+\end{aligned}
+```
+
+Persamaan pertama diperoleh dengan mengembangkan kedua hasil kali komponen dan membatalkan suku-suku silang yang sama. Persamaan kedua menggunakan identitas Pythagoras sinus dan kosinus.
+
+Sifat tersebut juga merupakan konsekuensi dari $\det R_\varphi=1$. Namun perhitungan komponen di atas menunjukkan alasannya tanpa meminta teori determinan matriks yang lebih umum.
+
+##### 6.3 Luas jajaran genjang dan tanda orientasi
+
+Jika $u\ne0$, putar kedua vektor bersama-sama sehingga $u$ menjadi $(r,0)$ dengan $r=\|u\|>0$ dan $v$ menjadi $(p,q)$.
+
+Determinan dalam orientasi itu adalah:
+
+```math
+\det(u',v')=rq.
+```
+
+Luas jajaran genjang yang dibentuk kedua vektor menggunakan alas $r$ dan tinggi $|q|$, yaitu $r|q|$.
+
+Karena rotasi menjaga luas geometris dan determinan juga tetap, kita memperoleh:
+
+```math
+\boxed{\text{luas jajaran genjang}=
+|\det(u,v)|.}
+```
+
+Jika salah satu vektor nol, kedua nilai sama-sama nol karena bangun menjadi degenerat. Jika keduanya sejajar, tinggi nol dan determinan nol.
+
+Besar nilai determinan memberikan luas tanpa tanda. Tanda memberi orientasi yang hilang ketika kita mengambil nilai mutlak. Bila pada posisi yang telah diputar $q>0$, vektor kedua berada di sisi atas vektor pertama, sehingga arah putaran terkecil dari vektor pertama ke kedua berlawanan arah jarum jam. Determinan positif. Bila $q<0$, arah putaran terkecil searah jarum jam dan determinan negatif.
+
+Istilah **luas berarah** menyimpan tanda orientasi tersebut. Kita harus membedakan sudut berarah modulo $2\pi$ dari putaran total yang mungkin lebih dari satu. Misalnya sudut $3\pi/2$ adalah putaran positif tiga perempat putaran tetapi sinusnya negatif; orientasi pasangan vektor sama dengan sudut $-\pi/2$, yakni putaran terkecil yang searah jarum jam. Tanda determinan tidak mengenali berapa kali vektor telah berputar.
+
+Untuk luas segitiga yang dibentuk dua vektor dari pangkal sama, gunakan separuh nilai mutlak determinannya:
+
+```math
+A_{\triangle}=\frac12|\det(u,v)|.
+```
+
+##### 6.4 Hubungan determinan dengan sinus sudut berarah
+
+Untuk dua vektor bukan nol, setelah rotasi bersama yang menempatkan $u$ di sumbu mendatar positif, koordinatnya adalah:
+
+```math
+u'=(\|u\|,0),\qquad
+v'=(\|v\|\cos\theta,\|v\|\sin\theta),
+```
+
+dengan $\theta$ sudut berarah dari $u$ ke $v$.
+
+Dari definisi determinan dan invariansinya:
+
+```math
+\boxed{\det(u,v)=\|u\|\|v\|\sin\theta.}
+```
+
+Bandingkan dengan hasil kali titik:
+
+```math
+u\cdot v=\|u\|\|v\|\cos\theta.
+```
+
+Hasil kali titik memberi informasi kosinus, sementara determinan memberi informasi sinus bertanda. Jika kedua panjang diketahui, keduanya bersama-sama dapat menentukan arah sudut modulo $2\pi$ melalui koordinat pada lingkaran satuan.
+
+Perhatikan urutan kedua vektor. Pertukaran $u,v$ mengubah arah sudut dari $\theta$ menjadi $-\theta$, sehingga sinus bertanda berubah, tetapi kosinus tetap.
+
+##### 6.5 Contoh numerik dan verifikasi orientasi
+
+Ambil $u=(3,1)$ dan $v=(2,4)$. Hasil kali titik:
+
+```math
+u\cdot v=3(2)+1(4)=10.
+```
+
+Determinan:
+
+```math
+\det(u,v)=3(4)-1(2)=10.
+```
+
+Panjang kedua vektor adalah $\sqrt{10}$ dan $\sqrt{20}$, sehingga:
+
+```math
+\cos\theta=\frac{10}{\sqrt{200}}=\frac1{\sqrt2},
+\qquad
+\sin\theta=\frac1{\sqrt2}.
+```
+
+Sudut berarah dari $u$ ke $v$ adalah $\pi/4$ modulo satu putaran. Determinan positif menyatakan orientasi positif menurut konvensi bidang standar. Luas jajaran genjang adalah sepuluh satuan persegi dan luas segitiganya lima satuan persegi.
+
+Tukar urutan kedua vektor. Hasil kali titik tetap sepuluh; determinan menjadi negatif sepuluh. Kini sudut berarah dapat diwakili $-\pi/4$, dengan luas tak bertanda tetap sama.
+
+##### 6.6 Rumus penjumlahan melalui determinan sebagai pemeriksaan
+
+Setelah membuktikan matriks dan invariansi determinan, kita dapat meninjau kembali dua vektor satuan dari bagian 4:
+
+```math
+u=(\cos\alpha,-\sin\alpha),\qquad
+v=(\cos\beta,\sin\beta).
+```
+
+Sudut berarah dari $u$ ke $v$ adalah $\alpha+\beta$ modulo satu putaran. Hubungan determinan dengan sinus memberi $\det(u,v)=\sin(\alpha+\beta)$.
+
+Dari koordinat:
+
+```math
+\det(u,v)=\cos\alpha\sin\beta+\sin\alpha\cos\beta.
+```
+
+Ini menghasilkan formula penjumlahan sinus yang sama.
+
+Pemeriksaan ini memperlihatkan bagaimana dot product dan determinan saling melengkapi. Jangan menjadikannya bagian pembuktian awal tanpa memperhatikan bahwa invariansi determinan dalam susunan bab ini telah menggunakan matriks rotasi yang diperoleh setelah rumus penjumlahan. Di sini pemakaiannya sah sebagai konsekuensi dan konfirmasi struktur yang telah dibangun.
+
+#### 7. Latihan bertahap
+
+Tulis domain sebelum membagi atau membatalkan faktor trigonometri. Untuk vektor, perhatikan urutan dan orientasi.
+
+##### A — identitas dan domain
+
+1. Apakah $\cos^2x=1-\sin^2x$ identitas untuk seluruh real? Buktikan.
+2. Beri satu contoh penyangkal bahwa $\sin(x+\pi)=\sin x$ untuk semua real.
+3. Tentukan domain alami $\sec x$, $\csc x$, dan $\cot x$.
+4. Tentukan domain alami $1/\tan x$ dan jelaskan perbedaannya dari domain kotangen.
+5. Sederhanakan $(1-\cos^2x)/\sin x$ sambil mempertahankan domain.
+6. Sederhanakan $(\csc^2x-1)/\cot x$ sambil mempertahankan domain.
+7. Apakah $\sqrt{\sin^2x}=\sin x$ di semua real? Beri bentuk umum yang benar.
+8. Buktikan $\csc(-x)=-\csc x$ pada domain yang sah.
+9. Buktikan $\sec(-x)=\sec x$ pada domain yang sah.
+10. Jika $\sin x=-3/5$ dan $\cos x<0$, tentukan kosinus, tangen, dan sekan.
+
+##### B — hasil kali titik dan sudut
+
+11. Hitung $(4,-3)\cdot(2,5)$.
+12. Hitung panjang $u=(-6,8)$ dari definisi hasil kali titik.
+13. Untuk $u=(2,-3)$, berikan satu vektor bukan nol yang tegak lurus terhadapnya dan deskripsikan seluruh vektor demikian.
+14. Untuk $u=(3,4)$ dan $v=(-4,3)$, tentukan besar sudut biasa antara keduanya.
+15. Untuk $u=(1,0)$ dan $v=(-1,\sqrt3)$, tentukan kosinus sudut dan sudut biasa di $[0,\pi]$.
+16. Untuk $u=(2,1)$ dan $v=(1,3)$, verifikasi rumus hasil kali titik dari jarak $\|u-v\|^2$.
+17. Jelaskan mengapa hasil kali titik tetap setelah rotasi bersama tanpa memakai rumus matriks rotasi umum.
+18. Jika dua vektor bukan nol sama arah dan panjangnya tiga serta tujuh, tentukan hasil kali titik. Ulangi jika arahnya berlawanan.
+
+##### C — rumus penjumlahan
+
+19. Gunakan rumus penjumlahan untuk menghitung $\sin(\pi/3+\pi/4)$ secara eksak.
+20. Hitung $\cos(\pi/3+\pi/4)$ secara eksak. Periksa tandanya dengan kuadran.
+21. Gunakan kedua rumus penjumlahan untuk menghitung sinus dan kosinus $3\pi/2=\pi+\pi/2$.
+22. Jika $\cos\alpha=3/5,\sin\alpha=4/5,\cos\beta=5/13,\sin\beta=-12/13$, hitung $\cos(\alpha+\beta)$ dan $\sin(\alpha+\beta)$.
+23. Jika $\sin x=4/5$ dan $\cos x=3/5$, tentukan $\sin(x+\pi/2)$ dan $\cos(x+\pi/2)$ menggunakan formula geometris fase.
+24. Buktikan formula kosinus penjumlahan dengan memakai dua vektor satuan $u=P_{-\alpha}$ dan $v=P_\beta$ serta hasil kali titik.
+25. Jelaskan mengapa rumus sinus penjumlahan dapat diturunkan dari rumus kosinus yang telah dibuktikan, tanpa memakai rumus sinus penjumlahan sebagai premis.
+
+##### D — rotasi dan orientasi
+
+26. Tuliskan matriks rotasi sudut $\pi$ dan terapkan pada titik $(4,-7)$.
+27. Tuliskan matriks rotasi sudut $\pi/6$ dan putar titik $(2,0)$.
+28. Putar titik $(0,2)$ sebesar $-\pi/2$ terhadap asal.
+29. Putar titik $(1,1)$ sebesar $\pi/4$ terhadap asal.
+30. Putar titik $(-3,1)$ sebesar $3\pi/2$ terhadap asal.
+31. Putar titik $(6,1)$ sebesar $\pi/2$ terhadap pusat $(4,2)$.
+32. Tuliskan matriks invers bagi rotasi $2\pi/3$.
+33. Tentukan matriks hasil komposisi rotasi $\pi/6$ kemudian $\pi/3$. Jelaskan urutannya jika vektor ditulis sebagai kolom.
+34. Buktikan rotasi $R_\varphi$ mempertahankan panjang dengan mengembangkan kedua kuadrat komponen hasil.
+35. Buktikan determinan matriks rotasi adalah satu. Bandingkan dengan pencerminan terhadap sumbu vertikal.
+36. Tentukan determinan dua vektor $u=(2,5)$, $v=(4,1)$, luas jajaran genjang dan luas segitiga beralas kedua vektor itu.
+37. Untuk $u=(3,0)$, $v=(0,-2)$, tentukan dot product, determinan, dan sudut berarah terkecil dari $u$ menuju $v$.
+38. Untuk $u=(1,2)$ dan $v=(-2,1)$, tentukan hasil kali titik dan determinan. Apakah sudut berarah terkecil positif atau negatif?
+39. Buktikan invarian determinan ketika kedua vektor diputar seperempat putaran.
+40. Matriks dilatasi seragam dengan faktor tiga adalah $3I$. Berikan hasil aksi pada $(2,-1)$, determinan, dan jelaskan mengapa ia bukan rotasi meskipun mempertahankan arah setiap vektor bukan nol.
+
+#### 8. Pembahasan latihan
+
+##### A
+
+1. Ya. Persamaan lingkaran satuan memberi $\sin^2x+\cos^2x=1$ di semua real; kurangi kedua ruas dengan $\sin^2x$.
+2. Ambil $x=\pi/2$. Ruas kiri $\sin(3\pi/2)=-1$, ruas kanan $\sin(\pi/2)=1$.
+3. Sekan: semua real kecuali $\pi/2+k\pi$. Kosekan dan kotangen: semua real kecuali $k\pi$, dengan $k$ bilangan bulat.
+4. Tangen harus terdefinisi dan tidak nol, sehingga $\cos x\ne0$ dan $\sin x\ne0$. Kotangen dalam bentuk $\cos x/\sin x$ hanya memerlukan $\sin x\ne0$.
+5. Pembilang $1-\cos^2x=\sin^2x$. Maka hasil $\sin x$ pada domain awal $\sin x\ne0$.
+6. Pembilang $\csc^2x-1=\cot^2x$ ketika $\sin x\ne0$. Untuk membagi dengan kotangen kita juga memerlukan $\cot x\ne0$, yakni $\cos x\ne0$. Hasil $\cot x$ dengan kedua syarat itu.
+7. Tidak. Bentuk umum adalah $\sqrt{\sin^2x}=|\sin x|$. Pada $x=3\pi/2$, akar bernilai satu sementara sinus negatif satu.
+8. Jika $\sin x\ne0$, maka $\sin(-x)=-\sin x$ juga tidak nol. Jadi $\csc(-x)=1/(-\sin x)=-\csc x$.
+9. Jika $\cos x\ne0$, maka $\cos(-x)=\cos x$ tidak nol. Jadi $\sec(-x)=1/\cos x=\sec x$.
+10. $\cos^2x=1-9/25=16/25$. Karena kosinus negatif, $\cos x=-4/5$. Tangen $(-3/5)/(-4/5)=3/4$, sekan $-5/4$.
+
+##### B
+
+11. $4(2)+(-3)(5)=-7$.
+12. $u\cdot u=36+64=100$, sehingga $\|u\|=10$.
+13. Gunakan $(3,2)$, karena $2(3)-3(2)=0$. Semua vektor kelipatan $(3,2)$ memenuhi syarat, termasuk vektor nol. Sebaliknya $2v_1-3v_2=0$ memaksa pasangan itu berada pada garis yang sama.
+14. Hasil kali titik $3(-4)+4(3)=0$. Karena dua vektor bukan nol, sudut biasa $\pi/2$.
+15. Hasil kali titik $-1$. Panjang $u$ satu dan $v$ dua, sehingga kosinus sudut $-1/2$. Sudut di $[0,\pi]$ adalah $2\pi/3$.
+16. Hasil kali titik langsung $2(1)+1(3)=5$. Panjang kuadrat masing-masing lima dan sepuluh; $u-v=(1,-2)$ mempunyai panjang kuadrat lima. Rumus jarak memberi $(5+10-5)/2=5$.
+17. Rotasi secara geometri menjaga panjang kedua vektor dan jarak antarkedua ujungnya. Karena hasil kali titik sama dengan setengah jumlah kuadrat panjang dikurangi kuadrat jarak antarujung, nilainya tidak berubah.
+18. Sama arah memberi kosinus satu, sehingga hasil $3\cdot7=21$. Berlawanan arah memberi kosinus negatif satu, sehingga hasil $-21$.
+
+##### C
+
+19. $\sin(\pi/3)\cos(\pi/4)+\cos(\pi/3)\sin(\pi/4)=(\sqrt6+\sqrt2)/4$.
+20. $\cos(\pi/3)\cos(\pi/4)-\sin(\pi/3)\sin(\pi/4)=(\sqrt2-\sqrt6)/4$. Jumlah sudut $7\pi/12$ berada di kuadran II, sehingga tanda negatif konsisten.
+21. $\sin(\pi+\pi/2)=0\cdot0+(-1)\cdot1=-1$. Kosinusnya $(-1)\cdot0-0\cdot1=0$.
+22. Kosinus jumlah $(3/5)(5/13)-(4/5)(-12/13)=63/65$. Sinus jumlah $(4/5)(5/13)+(3/5)(-12/13)=-16/65$. Pemeriksaan panjang kuadrat: $(63^2+16^2)/65^2=1$.
+23. Setelah rotasi seperempat, sinus menjadi kosinus lama $3/5$, sedangkan kosinus menjadi negatif sinus lama $-4/5$.
+24. Karena kedua vektor satuan, hasil kali titiknya kosinus sudut relatif $\alpha+\beta$. Dari koordinat dan paritas, hasilnya $\cos\alpha\cos\beta-\sin\alpha\sin\beta$. Samakan kedua ekspresi; tidak memerlukan pembagian atau matriks rotasi umum.
+25. Gunakan identitas seperempat putaran yang telah diketahui secara geometris, $\sin z=\cos(z-\pi/2)$. Terapkan formula kosinus pada $\alpha+(\beta-\pi/2)$ dan ubah kosinus serta sinus dari $\beta-\pi/2$ menjadi sinus dan negatif kosinus $\beta$. Proses itu menghasilkan formula sinus tanpa mengasumsikannya terlebih dahulu.
+
+##### D
+
+26. $R_\pi=-I$. Hasil titik $(-4,7)$.
+27. Matriks $\begin{pmatrix}\sqrt3/2&-1/2\\1/2&\sqrt3/2\end{pmatrix}$. Untuk titik $(2,0)$ hasilnya $(\sqrt3,1)$.
+28. Rotasi $-\pi/2$ mengubah $(x,y)$ menjadi $(y,-x)$. Hasil $(2,0)$.
+29. Matriks $R_{\pi/4}$ mempunyai kosinus dan sinus $\sqrt2/2$. Maka hasil $(0,\sqrt2)$.
+30. Rotasi $3\pi/2$ sama arah akhirnya dengan $-\pi/2$. Hasil $(1,3)$.
+31. Vektor relatif adalah $(2,-1)$. Rotasi $\pi/2$ menghasilkan $(1,2)$. Tambahkan pusat $(4,2)$, hasil $(5,4)$.
+32. Inversnya $R_{-2\pi/3}$, dengan matriks $\begin{pmatrix}-1/2&\sqrt3/2\\-\sqrt3/2&-1/2\end{pmatrix}$.
+33. Untuk kolom, $R_{\pi/6}$ bekerja lebih dahulu, sehingga komposisi $R_{\pi/3}R_{\pi/6}=R_{\pi/2}$. Matriksnya $\begin{pmatrix}0&-1\\1&0\end{pmatrix}$.
+34. Tulis $c=\cos\varphi,s=\sin\varphi$. Panjang kuadrat hasil $(cx-sy)^2+(sx+cy)^2=(c^2+s^2)(x^2+y^2)=x^2+y^2$. Suku silang lenyap dan panjang tidak negatif, sehingga panjangnya sendiri sama.
+35. $\det R_\varphi=c^2+s^2=1$. Pencerminan terhadap sumbu vertikal memiliki matriks $\operatorname{diag}(-1,1)$ dengan determinan $-1$; panjang dipertahankan tetapi orientasi terbalik.
+36. Determinan $2(1)-5(4)=-18$. Luas jajaran genjang $18$ dan luas segitiga sembilan satuan persegi.
+37. Dot product nol. Determinan $3(-2)-0=-6$. Karena keduanya tegak lurus dan determinan negatif, sudut berarah terkecil $-\pi/2$.
+38. Dot product $1(-2)+2(1)=0$. Determinan $1(1)-2(-2)=5$. Maka sudut berarah terkecil $\pi/2$, positif.
+39. Rotasi seperempat membawa $u=(u_1,u_2)$ ke $(-u_2,u_1)$ dan $v$ serupa. Determinan baru $(-u_2)v_1-u_1(-v_2)=u_1v_2-u_2v_1$, sama dengan semula.
+40. $3I$ membawa $(2,-1)$ ke $(6,-3)$. Determinan $3\cdot3=9$. Arah tetap, tetapi panjang berubah menjadi tiga kali panjang semula; rotasi seharusnya menjaga panjang. Jadi bukan matriks rotasi.
+
+#### 9. Evaluasi mandiri PC 8.1 A
+
+1. Sederhanakan $\displaystyle\frac{1-\sin^2x}{\cos x}$ beserta domain awal. Jelaskan mengapa bentuk sederhana tidak memulihkan titik yang dilarang.
+2. Tentukan irisan domain dari $\tan x$, $\csc x$, dan $\cot x$, lalu buktikan $\tan x\cot x=1$ di irisan domain yang tepat.
+3. Jika seseorang mengklaim $\sqrt{1-\sin^2x}=\cos x$ untuk seluruh real, berikan contoh penyangkal dan identitas yang benar.
+4. Untuk $u=(5,2)$ dan $v=(-2,5)$, hitung hasil kali titik serta besar sudut biasa. Jelaskan apakah vektor nol dapat ikut diberi sudut menggunakan rumus hasil kali titik.
+5. Gunakan rumus penjumlahan untuk mencari sinus dan kosinus $11\pi/12=\pi/4+2\pi/3$, lalu periksa tanda kedua hasilnya.
+6. Terangkan mengapa bukti formula kosinus dari hasil kali titik di bab ini tidak bergantung pada matriks rotasi umum.
+7. Putar titik $(2,-2)$ sebesar $3\pi/4$ terhadap asal. Tuliskan matriksnya dan periksa panjang titik sebelum serta sesudah.
+8. Putar titik $(7,3)$ sebesar $-\pi/2$ terhadap pusat $(5,4)$. Periksa jaraknya terhadap pusat.
+9. Untuk $u=(4,1)$ dan $v=(1,4)$, tentukan kosinus dan sinus sudut berarah dari $u$ ke $v$, orientasi, dan luas jajaran genjangnya.
+10. Tunjukkan bahwa $R_\alpha^{-1}R_\alpha=I$, baik dengan komposisi rotasi maupun dengan identitas $R_\alpha^{\mathsf T}R_\alpha=I$. Jelaskan mengapa pencerminan yang menjaga panjang belum tentu merupakan rotasi.
+
+#### 10. Kunci evaluasi
+
+1. Pada domain awal $\cos x\ne0$, pembilang $1-\sin^2x=\cos^2x$. Maka hasil $\cos x$, tetapi titik tempat kosinus nol tetap dilarang karena ekspresi awal membagi dengan nol.
+2. Irisan domain ketiga fungsi adalah $\sin x\ne0$ dan $\cos x\ne0$. Pada domain itu, $\tan x\cot x=(\sin x/\cos x)(\cos x/\sin x)=1$ dengan pembatalan faktor bukan nol.
+3. Pada $x=\pi$, $\sqrt{1-\sin^2\pi}=1$, sedangkan $\cos\pi=-1$. Identitas umum adalah $\sqrt{1-\sin^2x}=|\cos x|$.
+4. $5(-2)+2(5)=0$. Kedua vektor bukan nol dan hasil kali titik nol, sehingga sudut biasa $\pi/2$. Vektor nol mempunyai panjang nol dan tidak mempunyai arah; rumus untuk menentukan kosinus memerlukan pembagian dua panjang positif, sehingga tidak dapat menetapkan sudut terhadap vektor nol.
+5. Gunakan nilai $\sin(\pi/4)=\cos(\pi/4)=\sqrt2/2$, $\sin(2\pi/3)=\sqrt3/2$, $\cos(2\pi/3)=-1/2$. Maka:
+
+```math
+   \begin{aligned}
+   \sin(11\pi/12)&=(\sqrt6-\sqrt2)/4,\\
+   \cos(11\pi/12)&=-(\sqrt6+\sqrt2)/4.
+   \end{aligned}
+```
+
+   Sudut di kuadran II, sehingga sinus positif dan kosinus negatif.
+6. Invariansi hasil kali titik diperoleh dari identitas jarak $\|u-v\|^2=\|u\|^2+\|v\|^2-2u\cdot v$ dan fakta geometris rotasi menjaga jarak. Kedua vektor satuan pada sudut $-\alpha$ dan $\beta$ kemudian memberi $\cos(\alpha+\beta)$ melalui sudut relatif; perhitungan koordinat langsung memberi rumus penjumlahan kosinus. Matriks rotasi umum baru diturunkan sesudahnya.
+7. Matriks rotasi adalah:
+
+```math
+   R_{3\pi/4}=
+   \begin{pmatrix}
+   -\sqrt2/2&-\sqrt2/2\\
+   \sqrt2/2&-\sqrt2/2
+   \end{pmatrix}.
+```
+
+   Aksi pada $(2,-2)$ menghasilkan $(0,2\sqrt2)$. Panjang awal $\sqrt{4+4}=2\sqrt2$, sama dengan panjang hasil.
+8. Vektor relatif terhadap pusat $(2,-1)$. Rotasi $-\pi/2$ menghasilkan $(-1,-2)$. Tambahkan pusat, sehingga titik baru $(4,2)$. Kedua vektor relatif memiliki kuadrat panjang lima, sehingga jarak terhadap pusat sama.
+9. Panjang kedua vektor $\sqrt{17}$. Hasil kali titik delapan, determinan 15. Maka kosinus $8/17$, sinus $15/17$. Orientasi positif; luas jajaran genjang 15 satuan persegi.
+10. Secara geometris, rotasi balik $-\alpha$ setelah rotasi $\alpha$ menghasilkan rotasi nol, sehingga $R_{-\alpha}R_\alpha=I$. Secara aljabar, kolom matriks rotasi ortonormal, maka $R_\alpha^{\mathsf T}R_\alpha=I$ dan transpose adalah invers, sama dengan $R_{-\alpha}$. Pencerminan terhadap satu sumbu menjaga panjang tetapi mempunyai determinan $-1$ yang membalik orientasi, sedangkan setiap rotasi bidang mempunyai determinan $1$.
+
+Gerbang penguasaan:
+
+- Dapat menjelaskan identitas sebagai pernyataan universal pada domain tertentu, membedakannya dari persamaan dan pengujian numerik.
+- Dapat membatalkan faktor trigonometri tanpa menghapus batas domain.
+- Dapat membuktikan invariansi hasil kali titik dari jarak sebelum menggunakan matriks rotasi.
+- Dapat menurunkan kedua rumus penjumlahan dari pengetahuan yang telah tersedia, tanpa penalaran melingkar.
+- Dapat membaca matriks rotasi melalui aksi pada basis, menghitung komposisi dan invers, serta memutar terhadap pusat sembarang.
+- Dapat membedakan hasil kali titik, determinan, luas tak bertanda dan orientasi.
+
+#### 11. Atribusi dan batas cakupan
+
+- **R1:** Serge Lang, *Basic Mathematics*, Addison-Wesley, 1971. §§11.2–11.6 hlm. cetak 252–280 (PDF 268–296) dibaca langsung. Bagian identitas dasar, fungsi resiprokal, rumus penjumlahan dan matriks rotasi menjadi sumber konsep. Lang memperoleh kosinus penjumlahan melalui kesamaan jarak dan sinus melalui fase; penjelasan di sini menyusun ulang gagasan tersebut dengan hasil kali titik dan bukti domain yang eksplisit.
+- **R4:** Michael Spivak, *Calculus*, edisi keempat, Publish or Perish, 2008. Bab 4 Appendix 1 hlm. 75–79 (PDF 94–98), dibaca langsung. Konsep operasi vektor, rotasi basis, hasil kali titik, determinan dan luas berarah digunakan. Pembuktian yang membagi dengan gradien pada kasus tertentu tidak digunakan untuk seluruh arah; sebagai gantinya rotasi ke sumbu dan invariansi determinan meliputi arah vertikal serta kasus degenerat.
+- **R8:** Serge Lang dan Gene Murrow, *Geometry: A High School Course*, edisi kedua, Springer, 1988. Bab 10 hlm. 295–320 dan Bab 11–12 hlm. 321–389 telah diaudit di Basic Math. Pengetahuan tentang dot product, proyeksi, rotasi, refleksi dan isometri menjadi prasyarat geometris, bukan klaim locator baru di Basic Math.
+
+Semua latihan, contoh, urutan pembuktian, dan pembahasan dibuat secara orisinal. Rumus selisih, sudut ganda/setengah, produk-ke-jumlah dan jumlah-ke-produk serta penerapannya akan diperdalam pada PC08.03–04; bab ini membuktikan landasan yang diperlukan, bukan mengklaim seluruh identitas lanjutan telah dipelajari.
+
+### Bab PC 8.1 B — Identitas turunan: sudut selisih, ganda, setengah dan penjumlahan gelombang
+
+> **Pertanyaan utama:** bagaimana dua rumus penjumlahan sudut yang sederhana dapat menghasilkan banyak identitas baru, dan kapan proses manipulasi itu memerlukan pemeriksaan tanda atau domain?
+
+Pada bab sebelumnya kita telah membuktikan rumus penjumlahan sinus dan kosinus. Sekarang kita mengembangkannya secara sistematis.
+
+Tujuannya bukan menghafal sebanyak mungkin formula. Kita akan belajar menurunkan formula dari prinsip yang telah terbukti, menentukan syaratnya dan membalik perubahan bentuk ketika diperlukan.
+
+#### 1. Identitas selisih dan hasil bagi tangen
+
+##### 1.1 Rumus dasar dan identitas selisih
+
+Mulai dari dua identitas penjumlahan yang berlaku bagi semua sudut real $u,v$:
+
+```math
+\sin(u+v)=\sin u\cos v+\cos u\sin v,
+```
+
+```math
+\cos(u+v)=\cos u\cos v-\sin u\sin v.
+```
+
+Kata identitas berkaitan dengan Latin *identitas*, kesamaan atau keadaan sebagai hal yang sama. Sebuah identitas matematis berlaku untuk semua masukan dalam domain yang telah disebutkan. Sebuah persamaan seperti $\sin x=1/2$, sebaliknya, hanya berlaku pada masukan tertentu.
+
+Untuk memperoleh rumus selisih, ingat bahwa $u-v=u+(-v)$ dan bahwa sinus ganjil sedangkan kosinus genap.
+
+```math
+\begin{aligned}
+\sin(u-v)
+&=\sin u\cos(-v)+\cos u\sin(-v)\\
+&=\sin u\cos v-\cos u\sin v.
+\end{aligned}
+```
+
+Dengan alasan yang sama,
+
+```math
+\begin{aligned}
+\cos(u-v)
+&=\cos u\cos(-v)-\sin u\sin(-v)\\
+&=\cos u\cos v+\sin u\sin v.
+\end{aligned}
+```
+
+Tidak ada pembagian yang perlu dilakukan, sehingga keempat identitas sinus/kosinus tersebut sah untuk seluruh pasangan $(u,v)$ real.
+
+##### 1.2 Menghitung nilai sudut yang tidak langsung ada di tabel
+
+Kita tahu nilai sinus dan kosinus untuk $\pi/6,\pi/4,\pi/3$ dan kelipatannya yang sederhana. Rumus selisih membantu memperoleh lebih banyak nilai secara eksak.
+
+Contoh: hitung $\cos(\pi/12)$. Sudut itu sama dengan $\pi/3-\pi/4$.
+
+```math
+\begin{aligned}
+\cos(\pi/12)
+&=\cos(\pi/3)\cos(\pi/4)
++\sin(\pi/3)\sin(\pi/4)\\
+&=\frac12\frac{\sqrt2}{2}
++\frac{\sqrt3}{2}\frac{\sqrt2}{2}\\
+&=\frac{\sqrt6+\sqrt2}{4}.
+\end{aligned}
+```
+
+Dengan rumus selisih sinus:
+
+```math
+\sin(\pi/12)=
+\frac{\sqrt6-\sqrt2}{4}.
+```
+
+Nilai kedua fungsi positif karena sudut berada pada kuadran pertama, sesuai dengan hasil simbolik.
+
+Sekarang contoh dengan kuadran lain. Sudut $-\pi/12$ berbeda tanda. Tanpa menghitung ulang, paritas memberikan
+
+```math
+\sin(-\pi/12)=-\frac{\sqrt6-\sqrt2}{4},
+\qquad
+\cos(-\pi/12)=\frac{\sqrt6+\sqrt2}{4}.
+```
+
+Pemeriksaan tanda dan kuadran adalah cara sederhana mendeteksi kesalahan aritmetika sebelum melanjutkan.
+
+##### 1.3 Tangen penjumlahan dan selisih
+
+Dari definisi tangen, apabila $\cos(u+v)\ne0$,
+
+```math
+\tan(u+v)=\frac{\sin u\cos v+\cos u\sin v}
+{\cos u\cos v-\sin u\sin v}.
+```
+
+Perhatikan rumus ini belum meminta $\tan u$ atau $\tan v$ terdefinisi. Ia merupakan hasil bagi sinus dan kosinus dari sudut jumlah.
+
+Jika lebih lanjut $\cos u\ne0$ dan $\cos v\ne0$, kita boleh membagi pembilang dan penyebut dengan $\cos u\cos v$. Hasilnya:
+
+```math
+\tan(u+v)=\frac{\tan u+\tan v}{1-\tan u\tan v}.
+```
+
+Rumus tersebut sah jika ketiga syarat ini terpenuhi:
+
+- $\cos u\ne0$ dan $\cos v\ne0$ agar kedua tangen individu terdefinisi.
+- $1-\tan u\tan v\ne0$ agar hasil bagi terdefinisi.
+
+Di bawah dua syarat pertama, syarat terakhir ekuivalen dengan $\cos(u+v)\ne0$, karena
+
+```math
+1-\tan u\tan v
+=\frac{\cos(u+v)}{\cos u\cos v}.
+```
+
+Dengan proses yang sama:
+
+```math
+\tan(u-v)=\frac{\tan u-\tan v}{1+\tan u\tan v}.
+```
+
+Kali ini syarat terakhir ialah $1+\tan u\tan v\ne0$.
+
+##### 1.4 Dua jenis masalah domain yang berbeda
+
+Kasus pertama: $u=v=\pi/4$. Tangen 1 terdefinisi pada kedua sudut, tetapi penyebut $1-1\cdot1=0$. Ini cocok dengan sudut jumlah $\pi/2$, yang tangennya tidak terdefinisi.
+
+Kasus kedua: $u=\pi/2,v=\pi/4$. Tangen $u$ tidak terdefinisi, sehingga rumus hasil bagi dua tangen tidak dapat dipakai. Tetapi
+
+```math
+\tan(u+v)=\tan(3\pi/4)=-1
+```
+
+terdefinisi. Rumus sinus/kosinus sebelum pembagian dengan $\cos u\cos v$ masih sah.
+
+Kesimpulan: suatu formula hasil transformasi dapat lebih sempit domainnya daripada fungsi awal. Ini sama dengan pengalaman kita saat membatalkan faktor pada fungsi rasional. Kita tidak boleh menerima atau menolak nilai sebelum memeriksa formula asal.
+
+##### 1.5 Contoh tangen eksak
+
+Hitung $\tan(\pi/12)$ dari $\pi/3-\pi/4$. Tangen masing-masing $\sqrt3$ dan 1. Penyebut $1+\sqrt3$ positif.
+
+```math
+\tan(\pi/12)=\frac{\sqrt3-1}{1+\sqrt3}.
+```
+
+Kalikan pembilang dan penyebut dengan $\sqrt3-1$ yang bukan nol.
+
+```math
+\tan(\pi/12)=
+\frac{(\sqrt3-1)^2}{3-1}
+=2-\sqrt3.
+```
+
+Nilai ini positif, seperti diharapkan untuk sudut kuadran pertama.
+
+#### 2. Sudut ganda, setengah, dan reduksi pangkat
+
+##### 2.1 Sudut ganda dari penjumlahan dua sudut sama
+
+Ganti $u=v=x$ pada identitas penjumlahan.
+
+```math
+\sin 2x=\sin x\cos x+\cos x\sin x
+=2\sin x\cos x,
+```
+
+```math
+\cos 2x=\cos^2x-\sin^2x.
+```
+
+Superskrip dua pada $\sin^2x$ berarti $(\sin x)^2$, bukan $\sin(x^2)$ atau $\sin 2x$. Tiga operasi itu berbeda.
+
+Identitas Pythagoras memberi dua bentuk tambahan:
+
+```math
+\begin{aligned}
+\cos2x&=\cos^2x-(1-\cos^2x)=2\cos^2x-1,\\
+\cos2x&=(1-\sin^2x)-\sin^2x=1-2\sin^2x.
+\end{aligned}
+```
+
+Dengan demikian ada tiga bentuk kosinus ganda yang ekuivalen. Pilih berdasarkan informasi yang tersedia.
+
+Jika hanya $\cos x$ diketahui, bentuk $2\cos^2x-1$ paling langsung. Jika hanya $\sin x$ diketahui, gunakan $1-2\sin^2x$.
+
+Untuk tangen, dari rumus penjumlahan:
+
+```math
+\tan2x=\frac{2\tan x}{1-\tan^2x},
+```
+
+dengan syarat $\cos x\ne0$ dan $1-\tan^2x\ne0$. Sedangkan $\tan2x$ sendiri masih mungkin sah ketika $\cos x=0$. Sebagai contoh, pada $x=\pi/2$, $\tan2x=\tan\pi=0$, tetapi rumus di atas tidak dapat dievaluasi.
+
+##### 2.2 Satu nilai sinus belum menentukan sinus ganda
+
+Misalkan $\sin x=3/5$. Kita memperoleh $\cos^2x=16/25$, tetapi kosinus dapat positif atau negatif.
+
+```math
+\cos x=\frac45\quad\text{atau}\quad-\frac45.
+```
+
+Maka
+
+```math
+\sin2x=2\sin x\cos x=\pm\frac{24}{25}.
+```
+
+Kedua pilihan mungkin: titik $(4/5,3/5)$ dan $(-4/5,3/5)$ berada pada lingkaran satuan.
+
+Namun
+
+```math
+\cos2x=1-2\sin^2x=1-\frac{18}{25}=\frac7{25}.
+```
+
+Jadi $\cos2x$ unik walaupun tanda kosinus awal tidak diketahui. Informasi yang diperlukan oleh kedua formula berbeda.
+
+Bila syarat $x$ berada di kuadran kedua diberikan, $\cos x<0$ sehingga $\sin2x=-24/25$. Pemilihan tanda mengikuti informasi kuadran, bukan kebiasaan mengambil akar positif.
+
+##### 2.3 Reduksi pangkat
+
+Istilah *reduction* berasal dari Latin *reducere*, membawa kembali. Di sini reduksi pangkat mengubah kuadrat fungsi trig menjadi jumlah yang tidak memiliki kuadrat eksplisit.
+
+Dari $\cos2x=2\cos^2x-1$, tambahkan 1 dan bagi 2:
+
+```math
+\cos^2x=\frac{1+\cos2x}{2}.
+```
+
+Dari $\cos2x=1-2\sin^2x$, pindahkan suku dan bagi 2:
+
+```math
+\sin^2x=\frac{1-\cos2x}{2}.
+```
+
+Kedua formula berlaku untuk semua real $x$. Satu keuntungan ialah untuk ekspresi pangkat tinggi: kita dapat mengurangi kuadrat berulang kali hingga tersisa kombinasi frekuensi yang berbeda.
+
+Contoh:
+
+```math
+\sin^4x=\left(\frac{1-\cos2x}{2}\right)^2.
+```
+
+Ekspansi menghasilkan $(1-2\cos2x+\cos^22x)/4$. Gunakan reduksi pangkat lagi pada $\cos^22x$:
+
+```math
+\sin^4x=\frac38-\frac12\cos2x+\frac18\cos4x.
+```
+
+Secara serupa,
+
+```math
+\cos^4x=\frac38+\frac12\cos2x+\frac18\cos4x.
+```
+
+Kedua identitas bisa diverifikasi di beberapa titik, tetapi pembuktian ekuivalensinya sudah berasal dari ekspansi dan rumus yang sah di semua masukan.
+
+##### 2.4 Sudut setengah dan pemilihan tanda akar
+
+Untuk mencari nilai fungsi pada $x/2$, pakai reduksi pangkat dengan mengganti variabel $x$ dalam rumus oleh $x/2$.
+
+```math
+\sin^2(x/2)=\frac{1-\cos x}{2},
+\qquad
+\cos^2(x/2)=\frac{1+\cos x}{2}.
+```
+
+Ketika mengambil akar real, kita memperoleh besar nilai:
+
+```math
+|\sin(x/2)|=\sqrt{\frac{1-\cos x}{2}},
+\qquad
+|\cos(x/2)|=\sqrt{\frac{1+\cos x}{2}}.
+```
+
+Kita belum boleh menghapus nilai mutlak tanpa informasi tambahan. Akar kuadrat utama selalu nonnegatif; sinus atau kosinus sudut setengah dapat negatif.
+
+Langkah yang tepat:
+
+1. Cari nilai $\cos x$.
+2. Tentukan kuadran atau sumbu tempat **sudut $x/2$**, bukan tempat $x$, berada.
+3. Tentukan tanda sinus dan kosinus sudut setengah.
+4. Pasang tanda di depan akar; jika besar nol, nilainya nol.
+
+Contoh: jika $x\in(\pi,2\pi)$ dan $\cos x=1/3$, maka $x/2\in(\pi/2,\pi)$ (kuadran kedua). Oleh karena itu
+
+```math
+\sin(x/2)=\sqrt{\frac{1-1/3}{2}}
+=\sqrt{\frac13},
+```
+
+```math
+\cos(x/2)=-\sqrt{\frac{1+1/3}{2}}
+=-\sqrt{\frac23}.
+```
+
+Meskipun $\cos x$ positif, $\cos(x/2)$ negatif pada interval yang diberikan.
+
+##### 2.5 Contoh mengapa sisa putaran penuh perlu diperhatikan
+
+Sudut $x$ dan $x+2\pi$ memiliki kosinus sama. Namun setengahnya adalah $x/2$ dan $x/2+\pi$, yang berbeda setengah putaran.
+
+Akibatnya,
+
+```math
+\sin((x+2\pi)/2)=-\sin(x/2),
+```
+
+```math
+\cos((x+2\pi)/2)=-\cos(x/2).
+```
+
+Jadi mengetahui $\cos x$ saja tidak menentukan tanda kedua fungsi setengah sudut. Bahkan mengetahui sinus dan kosinus $x$ sekaligus belum menghilangkan ambiguitas tanda jika kita tidak mengetahui putaran lengkap $x$.
+
+Nilai $\cos(2\pi/3)=-1/2$ dan $\cos(8\pi/3)=-1/2$ sama. Tetapi kosinus sudut setengah adalah $\cos(\pi/3)=1/2$ dan $\cos(4\pi/3)=-1/2$.
+
+##### 2.6 Menghitung sudut setengah secara eksak
+
+Sudut $\pi/10$ merupakan setengah $\pi/5$, tetapi kita belum mempunyai nilai eksak kosinus $\pi/5$ dari tabel standar. Rumus setengah sudut tidak otomatis menyelesaikan semua nilai; kita tetap membutuhkan data sudut awal.
+
+Pilih sudut yang dikenal, misalnya $\pi/3$. Karena $\pi/6$ berada pada kuadran pertama,
+
+```math
+\sin(\pi/6)=\sqrt{\frac{1-\cos(\pi/3)}2}
+=\frac12.
+```
+
+Jika sudut yang ingin kita cari $3\pi/8$, gunakan $3\pi/4$ sebagai sudut penuh. Karena $3\pi/8\in(0,\pi/2)$ kedua tanda positif:
+
+```math
+\sin(3\pi/8)=\frac{\sqrt{2+\sqrt2}}2,
+\qquad
+\cos(3\pi/8)=\frac{\sqrt{2-\sqrt2}}2.
+```
+
+Kedua nilai berada dalam interval $[0,1]$, sesuai dengan lingkaran satuan.
+
+##### 2.7 Rumus tangen setengah sudut dan tiga domain
+
+Ada lebih dari satu bentuk untuk tangen setengah sudut. Misalkan $\cos(x/2)\ne0$. Dari identitas sudut ganda,
+
+```math
+\sin x=2\sin(x/2)\cos(x/2),
+```
+
+```math
+1+\cos x=2\cos^2(x/2).
+```
+
+Maka
+
+```math
+\tan(x/2)=\frac{\sin x}{1+\cos x},
+```
+
+yang sah tepat ketika $1+\cos x\ne0$, yaitu $x\ne(2n+1)\pi$. Ini sama dengan domain alami $\tan(x/2)$.
+
+Dari bentuk $1-\cos x=2\sin^2(x/2)$ juga diperoleh
+
+```math
+\frac{1-\cos x}{\sin x}=\tan(x/2),
+```
+
+tetapi hanya ketika $\sin x\ne0$, yaitu $x\ne n\pi$. Ekspresi ini tidak terdefinisi pada $x=2\pi$, walaupun $\tan(\pi)=0$ sah.
+
+Terakhir, jika $\cos(x/2)\ne0$, pembagian kedua formula reduksi menghasilkan
+
+```math
+|\tan(x/2)|=\sqrt{\frac{1-\cos x}{1+\cos x}}.
+```
+
+Untuk menentukan tanda tangen, periksa kuadran sudut setengah. Ketika sinus atau tangen nol, akar menghasilkan nol dengan sendirinya.
+
+Tiga bentuk ini berkaitan tetapi tidak mempunyai domain yang seluruhnya sama. Jangan berpindah bentuk tanpa mempertahankan syarat asal.
+
+#### 3. Sudut kelipatan tiga, empat, lima dan pola berulang
+
+##### 3.1 Penurunan sudut rangkap tiga
+
+Dengan menulis $3x=2x+x$, gunakan formula penjumlahan.
+
+```math
+\begin{aligned}
+\sin3x
+&=\sin2x\cos x+\cos2x\sin x\\
+&=2\sin x\cos^2x+
+(\cos^2x-\sin^2x)\sin x\\
+&=3\sin x\cos^2x-\sin^3x.
+\end{aligned}
+```
+
+Ganti $\cos^2x=1-\sin^2x$:
+
+```math
+\sin3x=3\sin x-4\sin^3x.
+```
+
+Untuk kosinus:
+
+```math
+\begin{aligned}
+\cos3x
+&=\cos2x\cos x-\sin2x\sin x\\
+&=(\cos^2x-\sin^2x)\cos x
+-2\sin^2x\cos x\\
+&=\cos^3x-3\cos x\sin^2x.
+\end{aligned}
+```
+
+Ganti $\sin^2x=1-\cos^2x$:
+
+```math
+\cos3x=4\cos^3x-3\cos x.
+```
+
+Ini menunjukkan bahwa sinus sudut tiga dapat menjadi polinomial dalam $\sin x$, dan kosinus sudut tiga menjadi polinomial dalam $\cos x$. Tetapi fungsi $x\mapsto \sin3x$ sendiri bukan polinomial dalam masukan $x$.
+
+##### 3.2 Rekurensi untuk kelipatan bilangan bulat
+
+Rekurensi (*recurrence*, Latin *recurrere*, kembali berulang) adalah aturan yang menghitung suku berikutnya menggunakan suku-suku sebelumnya.
+
+Tetapkan $C_n=\cos(nx)$ dan $S_n=\sin(nx)$ untuk $n$ integer. Rumus penjumlahan memberi
+
+```math
+\begin{aligned}
+C_{n+1}&=C_n\cos x-S_n\sin x,\\
+S_{n+1}&=S_n\cos x+C_n\sin x.
+\end{aligned}
+```
+
+Dengan nilai awal $C_0=1,S_0=0$, kita dapat menghitung setiap pasangan untuk $n\ge0$. Untuk $n<0$, gunakan paritas $C_{-n}=C_n,S_{-n}=-S_n$.
+
+Kita juga dapat memperoleh rekurensi dua langkah. Tambahkan rumus kosinus $(nx+x)$ dan $(nx-x)$; suku campuran saling menghapus.
+
+```math
+C_{n+1}+C_{n-1}=2\cos x\,C_n.
+```
+
+Serupa dengan sinus:
+
+```math
+S_{n+1}+S_{n-1}=2\cos x\,S_n.
+```
+
+Maka
+
+```math
+\begin{aligned}
+C_{n+1}&=2\cos x\,C_n-C_{n-1},\\
+S_{n+1}&=2\cos x\,S_n-S_{n-1}.
+\end{aligned}
+```
+
+Inilah cara sistematis memperoleh kelipatan tinggi tanpa mengulang seluruh ekspansi dari awal.
+
+##### 3.3 Contoh kelipatan empat dan lima
+
+Tuliskan $s=\sin x$ dan $c=\cos x$. Melalui sudut ganda dari $2x$,
+
+```math
+\sin4x=2\sin2x\cos2x
+=4sc(c^2-s^2).
+```
+
+Untuk kosinus empat, gunakan $C_4=2cC_3-C_2$ dengan $C_3=4c^3-3c$ dan $C_2=2c^2-1$.
+
+```math
+\cos4x=8c^4-8c^2+1.
+```
+
+Gunakan rekurensi lagi untuk kosinus lima:
+
+```math
+\begin{aligned}
+\cos5x&=2c(8c^4-8c^2+1)-(4c^3-3c)\\
+&=16c^5-20c^3+5c.
+\end{aligned}
+```
+
+Untuk sinus lima, mulai dari $S_4=4sc(c^2-s^2)$ serta $S_3=3sc^2-s^3$.
+
+```math
+\begin{aligned}
+S_5&=2cS_4-S_3\\
+&=8sc^2(c^2-s^2)-3sc^2+s^3.
+\end{aligned}
+```
+
+Dengan $c^2=1-s^2$ dan ekspansi,
+
+```math
+\sin5x=16s^5-20s^3+5s.
+```
+
+Kita tidak perlu menghafal ketiga formula panjang. Ingat rumus dasar serta rekurensi dan turunkan kembali bila dibutuhkan.
+
+##### 3.4 Interpretasi sebagai rotasi berulang
+
+Rotasi pada bidang telah dipelajari dalam Basic Math. R1 §11.6 memperlihatkan bahwa rotasi sudut $x$ terhadap asal mempunyai representasi matriks:
+
+```math
+R_x=
+\begin{pmatrix}
+\cos x&-\sin x\\
+\sin x&\cos x
+\end{pmatrix}.
+```
+
+Perkalian matriks dengan vektor koordinat memberikan rotasi titik. Contoh:
+
+```math
+R_{\pi/2}
+\begin{pmatrix}2\\3\end{pmatrix}
+=\begin{pmatrix}0&-1\\1&0\end{pmatrix}
+\begin{pmatrix}2\\3\end{pmatrix}
+=\begin{pmatrix}-3\\2\end{pmatrix}.
+```
+
+Karena dua rotasi dengan sudut $u,v$ membentuk rotasi $u+v$, formula penjumlahan sudut tercermin dalam komposisi matriks:
+
+```math
+R_uR_v=R_{u+v}.
+```
+
+Dengan menerapkan rotasi $n$ kali pada $(1,0)$, kita memperoleh $(C_n,S_n)$. Rekurensi pertama pada §3.2 adalah bentuk koordinat dari tindakan ini.
+
+Contoh: dari $R_x$ kita bisa menghitung $R_{2x}$ dengan perkalian matriks. Elemen kiri atas menjadi $\cos^2x-\sin^2x$ dan elemen kiri bawah menjadi $2\sin x\cos x$. Itu tepat formula sudut ganda.
+
+Hubungan ini menjadi jembatan menuju Linear Algebra (transformasi linear, komposisi, dan matriks ortogonal). Bab ini hanya menggunakan interpretasi koordinat; teori matriks umum belum diajarkan di sini.
+
+#### 4. Dari produk menuju jumlah
+
+##### 4.1 Mengapa mengubah bentuk?
+
+Ekspresi $\sin u\sin v$ adalah perkalian dua fungsi. Dalam beberapa masalah, seperti membaca campuran perubahan periodik, membandingkan nilai rata-rata, atau kelak mengintegralkan fungsi trigonometri, jumlah lebih mudah diproses daripada produk.
+
+Kita dapat mengubah produk menjadi jumlah menggunakan rumus penjumlahan dan selisih. Tidak ada pembagian oleh fungsi trig, sehingga identitas hasilnya mempunyai domain seluruh real.
+
+##### 4.2 Produk dua sinus
+
+Mulai dari
+
+```math
+\cos(u-v)=\cos u\cos v+\sin u\sin v,
+```
+
+```math
+\cos(u+v)=\cos u\cos v-\sin u\sin v.
+```
+
+Kurangi yang kedua dari yang pertama. Suku $\cos u\cos v$ saling menghapus. Hasil:
+
+```math
+\sin u\sin v
+=\frac{\cos(u-v)-\cos(u+v)}{2}.
+```
+
+Perhatikan tanda minus di antara kosinus. Misalnya jika $u=v=x$, identitas kembali menjadi $\sin^2x=(1-\cos2x)/2$.
+
+##### 4.3 Produk dua kosinus
+
+Jumlahkan dua persamaan kosinus tadi. Suku sinus campuran saling menghapus:
+
+```math
+\cos u\cos v
+=\frac{\cos(u-v)+\cos(u+v)}2.
+```
+
+Untuk $u=v=x$, kita kembali memperoleh reduksi pangkat $\cos^2x=(1+\cos2x)/2$.
+
+##### 4.4 Produk sinus dengan kosinus
+
+Tambahkan formula
+
+```math
+\sin(u+v)=\sin u\cos v+\cos u\sin v,
+```
+
+```math
+\sin(u-v)=\sin u\cos v-\cos u\sin v.
+```
+
+Suku kedua saling menghapus, sehingga
+
+```math
+\sin u\cos v
+=\frac{\sin(u+v)+\sin(u-v)}2.
+```
+
+Jika yang tertulis $\cos u\sin v$, kita boleh menukar peran $u,v$:
+
+```math
+\cos u\sin v
+=\frac{\sin(u+v)-\sin(u-v)}2.
+```
+
+Tanda minus muncul karena $\sin(v-u)=-\sin(u-v)$.
+
+##### 4.5 Contoh dengan kelipatan dan tanda negatif
+
+Ubah $6\sin3x\cos5x$. Formula produk-ke-jumlah memberikan
+
+```math
+\begin{aligned}
+6\sin3x\cos5x
+&=3[\sin8x+\sin(-2x)]\\
+&=3\sin8x-3\sin2x.
+\end{aligned}
+```
+
+Perhatikan tanda pada selisih sudut. Jangan mengganti $(3-5)x$ menjadi $2x$ tanpa menukar tanda sinus.
+
+Ubah $4\sin7x\sin2x$:
+
+```math
+4\sin7x\sin2x=2\cos5x-2\cos9x.
+```
+
+Ubah $\cos(-4x)\cos x$. Kita dapat memakai paritas dahulu: $\cos(-4x)=\cos4x$, lalu memperoleh
+
+```math
+\cos(-4x)\cos x=\frac{\cos3x+\cos5x}{2}.
+```
+
+Semua rumus bekerja untuk sudut umum real $u,v$, bukan hanya kelipatan integer dari $x$. Bentuk integer memudahkan melihat pola frekuensi.
+
+#### 5. Dari jumlah atau selisih menuju produk
+
+##### 5.1 Membalik perubahan variabel sudut
+
+Misalkan kita ingin memfaktorkan
+
+```math
+\sin A+\sin B.
+```
+
+Produk-ke-jumlah tadi melibatkan dua sudut $u+v$ dan $u-v$. Agar kedua sudut tersebut sama dengan $A$ dan $B$, selesaikan
+
+```math
+u+v=A,\qquad u-v=B.
+```
+
+Dengan menjumlahkan dan mengurangkan kedua persamaan, diperoleh
+
+```math
+u=\frac{A+B}{2},\qquad v=\frac{A-B}{2}.
+```
+
+Sekarang kita dapat membalik formula produk-ke-jumlah.
+
+##### 5.2 Empat identitas jumlah-ke-produk
+
+Dari formula produk sinus/kosinus:
+
+```math
+\sin A+\sin B
+=2\sin\frac{A+B}{2}\cos\frac{A-B}{2},
+```
+
+```math
+\sin A-\sin B
+=2\cos\frac{A+B}{2}\sin\frac{A-B}{2}.
+```
+
+Dari formula produk kosinus dan produk sinus:
+
+```math
+\cos A+\cos B
+=2\cos\frac{A+B}{2}\cos\frac{A-B}{2},
+```
+
+```math
+\cos A-\cos B
+=-2\sin\frac{A+B}{2}\sin\frac{A-B}{2}.
+```
+
+Pada formula terakhir, tanda minus berasal dari identitas selisih kosinus. Untuk memeriksanya, pilih $A=\pi,B=0$: ruas kiri $-1-1=-2$; ruas kanan $-2(1)(1)=-2$.
+
+Pembuktian seluruh formula menggunakan substitusi linear terhadap dua identitas produk. Karena tidak ada pembagian dengan sinus/kosinus, tidak ada larangan sudut tambahan.
+
+##### 5.3 Contoh penyederhanaan
+
+Untuk $\sin7x+\sin3x$:
+
+```math
+\sin7x+\sin3x=2\sin5x\cos2x.
+```
+
+Untuk $\sin9x-\sin x$:
+
+```math
+\sin9x-\sin x=2\cos5x\sin4x.
+```
+
+Untuk $\cos8x-\cos2x$:
+
+```math
+\cos8x-\cos2x=-2\sin5x\sin3x.
+```
+
+Perubahan ini berguna ketika hendak mencari nol suatu jumlah. Misalnya jika $\sin7x+\sin3x=0$, maka $2\sin5x\cos2x=0$, sehingga paling sedikit salah satu faktor harus nol. Tidak ada pembagian yang membuang akar. Penyelesaian seluruh persamaan berkala dengan restriksi interval akan diperdalam pada bab berikutnya.
+
+##### 5.4 Dua periodisitas berdekatan dalam satu produk
+
+Ambil
+
+```math
+f(x)=\sin11x+\sin9x=2\sin10x\cos x.
+```
+
+Sisi kiri menggambarkan dua frekuensi sudut yang berbeda. Sisi kanan menunjukkan satu sinus dengan frekuensi sudut 10 dan faktor skala yang berubah menurut $2\cos x$.
+
+Secara eksak,
+
+```math
+|f(x)|\le2|\cos x|.
+```
+
+Jadi grafiknya berada di antara selubung $-2|\cos x|$ dan $2|\cos x|$. Ketika $\cos x=0$, kedua selubung sama dengan nol dan $f(x)$ pun nol.
+
+Ini merupakan ilustrasi matematis superposisi, yaitu penjumlahan beberapa komponen. Kita belum menyimpulkan bahwa faktor selubung selalu merupakan amplitudo aktual setiap titik; yang terbukti adalah batas nilai absolut dan identitas perkalian.
+
+#### 6. Dekomposisi sinus dan kosinus berfrekuensi sama
+
+##### 6.1 Menyatukan dua komponen menjadi satu
+
+Kita ingin menulis
+
+```math
+F(x)=A\sin x+B\cos x
+```
+
+sebagai satu sinus yang digeser. Koefisien $A,B$ bilangan real tetap.
+
+Definisikan
+
+```math
+R=\sqrt{A^2+B^2}.
+```
+
+Jika $R=0$, maka $A=B=0$ dan fungsi identik nol. Dalam kasus ini fase tidak teridentifikasi: tidak ada sudut yang khas.
+
+Jika $R>0$, pasangan $(A/R,B/R)$ terletak pada lingkaran satuan karena jumlah kuadratnya 1. Maka ada sudut $\phi$ sehingga
+
+```math
+\cos\phi=A/R,\qquad \sin\phi=B/R.
+```
+
+Dengan rumus penjumlahan sinus:
+
+```math
+R\sin(x+\phi)
+=R\sin x\cos\phi+R\cos x\sin\phi.
+```
+
+Substitusikan kedua rasio:
+
+```math
+F(x)=R\sin(x+\phi).
+```
+
+Kita menyebut $R$ amplitudo nonnegatif dari representasi ini dan $\phi$ fase relatif terhadap sinus. *Amplitude* berasal dari Latin *amplitudo*, besarnya atau keluasannya. Fase berkaitan dengan istilah Yunani *phasis*, penampakan atau kemunculan.
+
+Pembuktian menggunakan pilihan titik lingkaran satuan, sehingga sah untuk semua tanda $A,B$ dan tidak perlu membagi oleh salah satu koefisien.
+
+##### 6.2 Menentukan fase dari kuadran, bukan tangen saja
+
+Contoh:
+
+```math
+F(x)=-\sqrt3\sin x+\cos x.
+```
+
+Amplitudo $R=\sqrt{3+1}=2$. Fase memenuhi $\cos\phi=-\sqrt3/2$ dan $\sin\phi=1/2$. Ini kuadran kedua; salah satu nilai yang tepat adalah $\phi=5\pi/6$.
+
+```math
+F(x)=2\sin(x+5\pi/6).
+```
+
+Jika kita hanya menghitung $\tan\phi=B/A=-1/\sqrt3$, kita mungkin memilih $-\pi/6$. Namun pilihan itu mempunyai tanda kosinus positif dan sinus negatif, berlawanan dengan yang diminta.
+
+Fase unik hanya sampai kelipatan putaran penuh ketika $R>0$. Kita membatasi fase pada interval tertentu jika ingin menyajikan satu nilai kanonik, misalnya $[0,2\pi)$.
+
+##### 6.3 Representasi dengan kosinus dan tanda fase
+
+Bentuk yang sama dapat ditulis sebagai kosinus yang digeser. Kita ingin
+
+```math
+A\sin x+B\cos x=R\cos(x-\psi).
+```
+
+Rumus selisih kosinus memberi $R\cos x\cos\psi+R\sin x\sin\psi$. Jadi pilih $\cos\psi=B/R$, $\sin\psi=A/R$.
+
+Perhatikan bahwa kedua konvensi fase berbeda:
+
+```math
+R\sin(x+\phi)
+=R\cos\left(x+\phi-\frac\pi2\right).
+```
+
+Maka kita dapat memilih $\psi=\pi/2-\phi$ hingga kelipatan putaran penuh.
+
+Contoh $F(x)=3\cos x-4\sin x$. Jika memakai representasi sinus, $A=-4,B=3$. Maka $\cos\phi=-4/5,\sin\phi=3/5$, fase kuadran kedua.
+
+Jika memakai kosinus selisih, $\cos\psi=3/5,\sin\psi=-4/5$, fase di kuadran keempat. Kedua bentuk benar; salah apabila kita mencampur koefisien antara dua konvensi.
+
+##### 6.4 Maksimum, minimum dan pembatasan
+
+Dari $F(x)=R\sin(x+\phi)$ dan range sinus $[-1,1]$,
+
+```math
+-R\le F(x)\le R.
+```
+
+Maksimum $R$ dicapai saat $x+\phi=\pi/2+2n\pi$. Minimum $-R$ dicapai saat $x+\phi=3\pi/2+2n\pi$.
+
+Kita juga dapat membuktikan batas tanpa memilih fase. Identitas
+
+```math
+(A\sin x+B\cos x)^2+
+(A\cos x-B\sin x)^2=A^2+B^2
+```
+
+diperoleh dengan ekspansi dan Pythagoras. Kedua kuadrat taknegatif, sehingga $|F(x)|\le R$.
+
+Perhatikan perbedaannya: identitas kuadrat membuktikan batas, sedangkan representasi fase memperlihatkan bahwa batas itu benar-benar dapat dicapai pada domain real penuh.
+
+Pada domain yang dibatasi, misalnya $0\le x\le\pi/6$, fase maksimum/minimum yang dibutuhkan mungkin tidak termasuk interval. Maka kita mencari kandidat dalam domain dan tidak langsung melaporkan $\pm R$ sebagai ekstremum domain terbatas.
+
+Contoh geometris yang aman:
+
+Sebuah panel persegi panjang dibentuk dengan panjang sisi $6\sin\theta$ meter dan $8\cos\theta$ meter, dengan $0<\theta<\pi/2$. Luasnya
+
+```math
+L(\theta)=48\sin\theta\cos\theta=24\sin2\theta.
+```
+
+Karena $2\theta\in(0,\pi)$, luas maksimum 24 meter persegi terjadi ketika $2\theta=\pi/2$, yakni $\theta=\pi/4$. Ini menggunakan identitas sudut ganda untuk mengubah produk menjadi fungsi yang ekstremumnya telah diketahui, tanpa kalkulus.
+
+##### 6.5 Frekuensi sama, frekuensi berbeda, dan kasus nol
+
+Untuk $\omega$ real, bentuk
+
+```math
+A\sin(\omega t)+B\cos(\omega t)
+=R\sin(\omega t+\phi)
+```
+
+mengikuti dari substitusi $x=\omega t$ dalam identitas yang sama. Untuk $\omega\ne0$, sudut $\omega t+\phi$ mencakup seluruh real ketika $t$ real, sehingga range $[-R,R]$ jika $R>0$.
+
+Untuk $\omega=0$, fungsi awal konstan $B$ dan representasi menjadi $R\sin\phi=B$. Dalam kasus ini $R$ bukan amplitudo variasi grafik: grafik tidak berubah terhadap waktu.
+
+Jika frekuensi berbeda, misalnya $3\sin2x+4\cos5x$, satu fase tetap pada satu frekuensi tidak dapat diperoleh melalui pembuktian di atas. Syarat kedua komponen mempunyai masukan sudut yang sama merupakan bagian dari identitas.
+
+Terdapat kondisi khusus ketika salah satu koefisien nol atau fungsi-fungsi secara aljabar sebenarnya memiliki frekuensi sama. Jangan menganggap penjumlahan dua frekuensi selalu dapat menjadi satu sinus melalui formula amplitudo ini.
+
+#### 7. Ringkasan cara memakai identitas
+
+| Tujuan | Pilihan metode |
+| --- | --- |
+| Nilai sudut baru dari sudut dikenal | penjumlahan atau selisih |
+| Sudut dua kali lebih besar | identitas sudut ganda |
+| Menurunkan pangkat fungsi trig | reduksi pangkat |
+| Menentukan nilai setengah sudut | reduksi pangkat ditambah pemeriksaan kuadran |
+| Pangkat tangen/hasil bagi sudut | cek domain sebelum pembagian |
+| Kelipatan tiga, empat, lima, dan seterusnya | rekursi rumus penjumlahan |
+| Produk dua trig menjadi jumlah | produk-ke-jumlah |
+| Jumlah/selisih menjadi produk | jumlah-ke-produk |
+| Satu sinus dari dua komponen berfrekuensi sama | dekomposisi amplitudo–fase |
+
+Identitas bukan manipulasi simbol tanpa syarat. Setiap perubahan bentuk harus mempertahankan kesamaan pada domain yang dimaksud. Jika kita mengambil akar, menentukan tanda adalah langkah tambahan. Jika membagi, penyebut harus bukan nol.
+
+**Kredit sumber.** R1 Serge Lang, *Basic Mathematics* (1971), §§11.4–11.5 hlm. 266–277: tangen, identitas selisih, sudut ganda, reduksi pangkat, setengah sudut beserta tanda, sudut kelipatan tinggi, dan produk-ke-jumlah (khususnya Latihan 13 hlm. 277). Latihan 12 hlm. 277 menerapkan batas $2\sin x\cos x$; bab ini memakai contoh luas panel geometri orisinal. R1 §11.6 hlm. 277–280: rotasi koordinat, matriks dan komposisi; interpretasi matriks diambil sebagai jembatan, sedangkan teori rotasi lebih luas dipelajari dalam Basic Math dan Linear Algebra. R7 Courant, Robbins dan Stewart, *What Is Mathematics?* edisi 2, II §5 hlm. 88–103 dan Appendix hlm. 525–526 (cakupan sumber sebelumnya telah diaudit tim): identitas, geometri trigonometri, dan representasi komponen sudut. Rumus jumlah-ke-produk, rekursi, analisis domain dan dekomposisi dikembangkan dalam uraian asli ini dari formula dasar.
+
+Asal istilah dapat ditelusuri melalui entri [identity](https://www.etymonline.com/word/identity), [reduction](https://www.etymonline.com/word/reduction), [recurrence](https://www.etymonline.com/word/recurrence), [amplitude](https://www.etymonline.com/word/amplitude) dan [phase](https://www.etymonline.com/word/phase). Etimologi membantu mengingat konsep; pembenaran identitas tetap berupa bukti aljabar dan geometri.
+
+#### 8. Latihan bertingkat
+
+Tuliskan identitas yang dipakai, syarat domain bila ada pembagian, dan alasan tanda jika mengambil akar. Kerjakan dalam bentuk eksak. Pada fase, cukup satu perwakilan sudut yang memenuhi kedua koefisien.
+
+##### A. Selisih sudut dan tangen
+
+1. Turunkan $\sin(u-v)$ dari rumus penjumlahan dan paritas sinus/kosinus.
+2. Turunkan $\cos(u-v)$ dengan cara yang sama.
+3. Hitung $\sin(11\pi/12)$ menggunakan $\pi-\pi/12$ dan identitas selisih.
+4. Hitung $\cos(13\pi/12)$ menggunakan $\pi+\pi/12$.
+5. Hitung $\tan(5\pi/12)$ menggunakan $\pi/4+\pi/6$.
+6. Jika $\sin u=5/13$, $\cos u>0$ dan $\sin v=-3/5$, $\cos v>0$, hitung $\sin(u-v)$ dan $\cos(u-v)$.
+7. Untuk $\tan u=2$ dan $\tan v=-1/3$, hitung $\tan(u+v)$ serta $\tan(u-v)$. Periksa penyebut.
+8. Jika $\tan u=3$ dan $\tan v=1/3$, apakah rumus $\tan(u+v)$ memberi nilai real?
+9. Untuk $u=\pi/2,v=-\pi/6$, hitung $\tan(u+v)$ melalui sudut jumlah. Jelaskan mengapa bentuk jumlah dua tangen tidak berlaku.
+10. Buktikan
+
+```math
+\tan u-\tan v
+=\frac{\sin(u-v)}{\cos u\cos v}
+```
+
+dengan menyatakan domain.
+
+##### B. Sudut ganda, setengah dan reduksi
+
+11. Turunkan ketiga bentuk $\cos2x$ mulai dari rumus penjumlahan.
+12. Jika $\sin x=8/17$ dan $x\in(\pi/2,\pi)$, hitung $\sin2x,\cos2x$.
+13. Jika $\cos x=-7/25$ tanpa informasi kuadran, tentukan semua kemungkinan $\sin2x$ dan nilai unik $\cos2x$.
+14. Jika $\tan x=-3/5$, hitung $\tan2x$ dan periksa domain.
+15. Mengapa formula $\tan2x=2\tan x/(1-\tan^2x)$ tidak berlaku di $x=\pi/4$? Apa status $\tan2x$ di titik itu?
+16. Bandingkan $\sin^2(\pi/3)$, $\sin((\pi/3)^2)$ dan $\sin(2\pi/3)$. Tentukan dua yang mudah dihitung secara eksak dan jelaskan perbedaan operasi.
+17. Ubah $\cos^22x$ menjadi kombinasi konstanta dan kosinus.
+18. Ubah $\sin^2x\cos^2x$ menjadi kombinasi konstanta dan kosinus dengan memakai $\sin2x$.
+19. Ubah $\cos^4x-\sin^4x$ menjadi formula tanpa pangkat empat.
+20. Jika $\cos x=3/5$ dan $0<x<\pi/2$, hitung $\sin(x/2)$ dan $\cos(x/2)$.
+21. Untuk nilai kosinus yang sama tetapi $3\pi/2<x<2\pi$, hitung kedua nilai setengah sudut lagi.
+22. Hitung $\sin(5\pi/8)$ dan $\cos(5\pi/8)$ dari kosinus $5\pi/4$.
+23. Berikan dua sudut $x_1,x_2$ dengan sinus dan kosinus awal sama tetapi kosinus setengah sudut berbeda tanda.
+24. Untuk $x=2\pi$, evaluasi $\tan(x/2)$, $\sin x/(1+\cos x)$, dan $(1-\cos x)/\sin x$ bila terdefinisi.
+25. Jika $\cos x=-3/5$ dan $x\in(\pi,3\pi/2)$, tentukan $\tan(x/2)$ dan periksa tanda.
+
+##### C. Kelipatan, rekurensi dan rotasi
+
+26. Turunkan $\sin3x=3\sin x-4\sin^3x$ memakai formula penjumlahan.
+27. Jika $\sin x=1/3$, hitung $\sin3x$ tanpa menentukan kuadran.
+28. Jika $\cos x=-2/3$, hitung $\cos3x$ tanpa menentukan kuadran.
+29. Nyatakan $\cos4x$ sebagai polinomial dari $\cos x$ dan evaluasi untuk $\cos x=1/2$.
+30. Turunkan rekurensi $C_{n+1}=2\cos x\,C_n-C_{n-1}$.
+31. Gunakan rekurensi kosinus untuk mencari $C_5$ ketika $x=\pi/3$, dimulai dari $C_0=1$, $C_1=1/2$.
+32. Gunakan formula sudut lima untuk mencari $\sin5x$ jika $\sin x=1/2$.
+33. Rotasikan titik $(2,-1)$ melalui sudut $\pi/6$ berlawanan arah jarum jam dengan matriks rotasi.
+34. Sebuah titik dirotasi berturut-turut sebesar $\pi/3$ dan $-\pi/6$ terhadap pusat yang sama (titik asal). Tulis matriks total dan hasil rotasi titik $(0,4)$.
+
+##### D. Produk-ke-jumlah, jumlah-ke-produk dan dekomposisi
+
+35. Ubah $8\sin6x\sin x$ menjadi selisih kosinus.
+36. Ubah $10\cos4x\cos7x$ menjadi jumlah kosinus.
+37. Ubah $4\sin2x\cos5x$ menjadi jumlah atau selisih sinus.
+38. Ubah $6\cos5x\sin3x$ menjadi jumlah atau selisih sinus.
+39. Sederhanakan $\sin8x+\sin2x$ dalam bentuk produk.
+40. Sederhanakan $\sin10x-\sin4x$ dalam bentuk produk.
+41. Sederhanakan $\cos9x+\cos3x$ dalam bentuk produk.
+42. Sederhanakan $\cos6x-\cos(-2x)$ dalam bentuk produk.
+43. Nyatakan $\sin7x+\sin5x$ sebagai satu produk dan tentukan satu selubung nilai absolutnya.
+44. Nyatakan $\sqrt3\sin x-\cos x$ sebagai $R\sin(x+\phi)$ dengan $R>0$, $\phi\in[0,2\pi)$. Tentukan maksimum global dan satu masukan pencapaiannya.
+45. Nyatakan $-\sin x-\sqrt3\cos x$ sebagai $R\sin(x+\phi)$ dengan syarat fase yang sama.
+46. Nyatakan $4\cos x+3\sin x$ sebagai $R\cos(x-\psi)$. Berikan $\cos\psi,\sin\psi$ dan range fungsi.
+47. Untuk $G(t)=2\sin5t+2\sqrt3\cos5t$, tulis representasi satu sinus, range dan satu masukan saat mencapai maksimum.
+48. Sebuah panel memiliki panjang sisi $10\sin\theta$ meter dan $4\cos\theta$ meter dengan $0<\theta<\pi/2$. Tentukan luas maksimum tanpa kalkulus, serta sudut pencapaiannya.
+49. Buktikan batas $|A\sin x+B\cos x|\le\sqrt{A^2+B^2}$ dengan mengembangkan penjumlahan dua kuadrat, bukan memakai dekomposisi fase.
+50. Untuk $F(x)=3\sin0x+4\cos0x$, tentukan range. Apakah $\sqrt{3^2+4^2}$ masih merupakan nilai maksimum yang dicapai?
+
+#### 9. Solusi latihan
+
+##### A. Selisih sudut dan tangen
+
+**1.** Ganti $v$ dengan $-v$ dalam rumus penjumlahan. Paritas kosinus memberi $\cos(-v)=\cos v$, sedangkan paritas sinus memberi $\sin(-v)=-\sin v$. Maka
+
+```math
+\sin(u-v)=\sin u\cos v-\cos u\sin v.
+```
+
+**2.** Ganti $v$ dengan $-v$ dalam formula kosinus penjumlahan. Tanda minus awal bertemu tanda minus sinus, menghasilkan
+
+```math
+\cos(u-v)=\cos u\cos v+\sin u\sin v.
+```
+
+**3.** Sudut $11\pi/12=\pi-\pi/12$. Rumus selisih sinus memberikan $\sin(\pi-\pi/12)=\sin(\pi/12)$, yaitu $(\sqrt6-\sqrt2)/4$.
+
+**4.** Putaran setengah membalik tanda kosinus:
+
+```math
+\cos(13\pi/12)=-\cos(\pi/12)
+=-\frac{\sqrt6+\sqrt2}{4}.
+```
+
+**5.** Karena $\tan(\pi/4)=1$, $\tan(\pi/6)=1/\sqrt3$ dan penyebut $1-1/\sqrt3\ne0$,
+
+```math
+\tan(5\pi/12)
+=\frac{1+1/\sqrt3}{1-1/\sqrt3}
+=2+\sqrt3.
+```
+
+**6.** $\cos u=12/13$, $\cos v=4/5$ karena keduanya positif.
+
+```math
+\sin(u-v)=\frac5{13}\frac45-\frac{12}{13}\frac{-3}{5}
+=\frac{56}{65},
+```
+
+```math
+\cos(u-v)=\frac{12}{13}\frac45+\frac5{13}\frac{-3}{5}
+=\frac{33}{65}.
+```
+
+Kedua hasil positif dan memenuhi identitas Pythagoras.
+
+**7.** Untuk jumlah, penyebut $1-2(-1/3)=5/3$ bukan nol, pembilang $2-1/3=5/3$. Jadi $\tan(u+v)=1$.
+
+Untuk selisih, penyebut $1+2(-1/3)=1/3$, pembilang $2+1/3=7/3$. Maka $\tan(u-v)=7$.
+
+**8.** Penyebut $1-3(1/3)=0$. Di bawah syarat bahwa kedua tangen individu terdefinisi, ini berarti $\cos(u+v)=0$. Jadi $\tan(u+v)$ tidak terdefinisi.
+
+**9.** Sudut jumlah $\pi/3$, sehingga tangennya $\sqrt3$. Tangen $u=\pi/2$ sendiri tidak terdefinisi, jadi penggunaan rumus jumlah dua tangen akan tidak sah.
+
+**10.** Pada $\cos u\ne0,\cos v\ne0$, satukan penyebut:
+
+```math
+\begin{aligned}
+\tan u-\tan v
+&=\frac{\sin u\cos v-\sin v\cos u}
+{\cos u\cos v}\\
+&=\frac{\sin(u-v)}{\cos u\cos v}.
+\end{aligned}
+```
+
+Berbeda dari formula $\tan(u-v)$, identitas ini tidak memerlukan $\cos(u-v)\ne0$.
+
+##### B. Sudut ganda, setengah dan reduksi
+
+**11.** Langsung dari penjumlahan $\cos2x=\cos^2x-\sin^2x$. Gunakan Pythagoras untuk mengganti sinus kuadrat menjadi $1-\cos^2x$, atau mengganti kosinus kuadrat menjadi $1-\sin^2x$. Hasilnya berturut-turut $2\cos^2x-1$ dan $1-2\sin^2x$.
+
+**12.** Kuadran kedua memaksa $\cos x=-15/17$. Maka
+
+```math
+\sin2x=2\frac8{17}\frac{-15}{17}=-\frac{240}{289},
+```
+
+```math
+\cos2x=1-2\frac{64}{289}=\frac{161}{289}.
+```
+
+**13.** Besar sinus $24/25$, tandanya belum diketahui. Karena kosinus $-7/25$, sinus ganda mempunyai dua kemungkinan $\pm336/625$. Kosinus ganda unik:
+
+```math
+2(49/625)-1=-527/625.
+```
+
+**14.** Tangen individu sah. Penyebut $1-9/25=16/25\ne0$. Maka
+
+```math
+\tan2x=\frac{-6/5}{16/25}=-\frac{15}{8}.
+```
+
+**15.** Tangen $x$ sendiri 1, tetapi penyebut menjadi nol. Di sudut ganda $\pi/2$, kosinus nol sehingga tangen memang tidak terdefinisi.
+
+**16.** $\sin^2(\pi/3)=(\sqrt3/2)^2=3/4$, sedangkan $\sin(2\pi/3)=\sqrt3/2$. Ekspresi $\sin((\pi/3)^2)=\sin(\pi^2/9)$ mempunyai sudut berbeda dan tidak dapat diganti dengan salah satu nilai tersebut melalui hukum pangkat. Ia tetap dapat dinyatakan eksak dengan formula itu. Bahkan karena $3<\pi<4$, kita mempunyai $\pi/3<\pi^2/9<\pi/2$. Sinus naik ketat pada interval itu, sehingga $\sin(\pi^2/9)>\sqrt3/2>3/4$. Urutan ketiganya: $\sin^2(\pi/3)<\sin(2\pi/3)<\sin((\pi/3)^2)$.
+
+**17.** Ganti $x$ pada formula reduksi oleh $2x$: $\cos^22x=(1+\cos4x)/2$.
+
+**18.** $\sin^2x\cos^2x=\sin^22x/4$. Reduksi sudut ganda memberi
+
+```math
+\sin^2x\cos^2x=\frac{1-\cos4x}{8}.
+```
+
+**19.** Gunakan selisih dua kuadrat:
+
+```math
+(\cos^2x-\sin^2x)(\cos^2x+\sin^2x)=\cos2x.
+```
+
+**20.** Sudut setengah berada di kuadran pertama. Jadi $\sin(x/2)=\sqrt{(1-3/5)/2}=1/\sqrt5$ dan $\cos(x/2)=\sqrt{(1+3/5)/2}=2/\sqrt5$.
+
+**21.** Sekarang $x/2\in(3\pi/4,\pi)$, kuadran kedua. Sinus tetap $1/\sqrt5$, kosinus berubah menjadi $-2/\sqrt5$.
+
+**22.** Kosinus $5\pi/4=-\sqrt2/2$. Sudut setengah $5\pi/8$ di kuadran kedua. Maka
+
+```math
+\sin(5\pi/8)=\frac{\sqrt{2+\sqrt2}}2,\qquad
+\cos(5\pi/8)=-\frac{\sqrt{2-\sqrt2}}2.
+```
+
+**23.** Misalnya $x_1=\pi/3,x_2=7\pi/3$. Keduanya berbeda satu putaran penuh. Sudut setengah $\pi/6$ dan $7\pi/6$ menghasilkan kosinus $\sqrt3/2$ dan $-\sqrt3/2$.
+
+**24.** $\tan(\pi)=0$. Bentuk $\sin2\pi/(1+\cos2\pi)=0/2=0$. Bentuk $(1-\cos2\pi)/\sin2\pi=0/0$ tidak terdefinisi.
+
+**25.** Kuadran setengah adalah kedua, maka tangen negatif. Dari rumus besar nilai tangen setengah,
+
+```math
+|\tan(x/2)|=\sqrt{\frac{1+3/5}{1-3/5}}=2.
+```
+
+Maka $\tan(x/2)=-2$.
+
+##### C. Kelipatan, rekurensi dan rotasi
+
+**26.** Mulai $\sin3x=\sin2x\cos x+\cos2x\sin x$. Substitusi sudut ganda memberi $3\sin x\cos^2x-\sin^3x$. Ganti $\cos^2x=1-\sin^2x$ untuk memperoleh $3\sin x-4\sin^3x$.
+
+**27.**
+
+```math
+\sin3x=3(1/3)-4(1/27)=23/27.
+```
+
+Sudut tiga sinus hanya bergantung pada sinus awal melalui polinomial yang sama, sehingga informasi tambahan kuadran tidak diperlukan.
+
+**28.**
+
+```math
+\cos3x=4(-2/3)^3-3(-2/3)
+=-32/27+2=22/27.
+```
+
+**29.** $\cos4x=8\cos^4x-8\cos^2x+1$. Masukkan $c=1/2$:
+
+```math
+8(1/16)-8(1/4)+1=-1/2.
+```
+
+**30.** Dari formula penjumlahan dan selisih:
+
+```math
+\begin{aligned}
+C_{n+1}&=C_n\cos x-S_n\sin x,\\
+C_{n-1}&=C_n\cos x+S_n\sin x.
+\end{aligned}
+```
+
+Jumlahkan untuk memperoleh $C_{n+1}+C_{n-1}=2\cos x\,C_n$, lalu pindahkan $C_{n-1}$.
+
+**31.** Karena $2\cos(\pi/3)=1$, rekurensinya $C_{n+1}=C_n-C_{n-1}$. Dengan $C_0=1,C_1=1/2$:
+
+```math
+C_2=-1/2,\quad C_3=-1,\quad C_4=-1/2,\quad C_5=1/2.
+```
+
+**32.** $\sin5x=16s^5-20s^3+5s$. Untuk $s=1/2$, hasil
+
+```math
+16/32-20/8+5/2=1/2.
+```
+
+**33.** Matriks rotasi sudut $\pi/6$ memuat kosinus $\sqrt3/2$ dan sinus $1/2$. Hasil:
+
+```math
+\begin{pmatrix}
+\sqrt3/2&-1/2\\
+1/2&\sqrt3/2
+\end{pmatrix}
+\begin{pmatrix}2\\-1\end{pmatrix}
+=
+\begin{pmatrix}
+\sqrt3+1/2\\
+1-\sqrt3/2
+\end{pmatrix}.
+```
+
+**34.** Sudut total $\pi/3-\pi/6=\pi/6$. Matriksnya
+
+```math
+\begin{pmatrix}
+\sqrt3/2&-1/2\\
+1/2&\sqrt3/2
+\end{pmatrix}.
+```
+
+Diterapkan pada $(0,4)$ memberikan $(-2,2\sqrt3)$.
+
+##### D. Produk-ke-jumlah, jumlah-ke-produk dan dekomposisi
+
+**35.** $4(\cos5x-\cos7x)$.
+
+**36.** $5(\cos3x+\cos11x)$ karena $\cos(-3x)=\cos3x$.
+
+**37.** $2(\sin7x-\sin3x)$. Tanda minus dari $\sin(-3x)$.
+
+**38.** $6\sin3x\cos5x=3(\sin8x-\sin2x)$.
+
+**39.** Rata-rata kedua sudut $5x$ dan setengah selisih $3x$, sehingga $2\sin5x\cos3x$.
+
+**40.** Rata-rata $7x$ dan setengah selisih $3x$, sehingga $2\cos7x\sin3x$.
+
+**41.** Hasil $2\cos6x\cos3x$.
+
+**42.** Gunakan $\cos(-2x)=\cos2x$, lalu formula selisih: $-2\sin4x\sin2x$. Menggunakan sudut $6x$ dan $-2x$ langsung juga menghasilkan produk yang sama.
+
+**43.** Produk $2\sin6x\cos x$. Karena $|\sin6x|\le1$, besar fungsi tidak melebihi $2|\cos x|$. Selubung dapat ditulis $-2|\cos x|$ dan $2|\cos x|$.
+
+**44.** $R=\sqrt{3+1}=2$, $\cos\phi=\sqrt3/2$, $\sin\phi=-1/2$. Fase dalam interval yang diminta $11\pi/6$. Bentuknya $2\sin(x+11\pi/6)$, maksimum 2. Pilih $x=2\pi/3$, sebab $2\pi/3+11\pi/6=5\pi/2$, tempat sinus 1.
+
+**45.** $R=2$, $\cos\phi=-1/2$, $\sin\phi=-\sqrt3/2$. Fase $4\pi/3$. Bentuknya $2\sin(x+4\pi/3)$.
+
+**46.** $R=5$, $\cos\psi=4/5$, $\sin\psi=3/5$. Dengan sudut yang memenuhi kedua syarat tersebut, bentuk $5\cos(x-\psi)$ dan range $[-5,5]$.
+
+**47.** $R=\sqrt{4+12}=4$, $\cos\phi=1/2$, $\sin\phi=\sqrt3/2$, fase $\pi/3$. Bentuk $4\sin(5t+\pi/3)$. Range $[-4,4]$. Salah satu maksimum dicapai ketika $5t+\pi/3=\pi/2$, yaitu $t=\pi/30$.
+
+**48.** Luas $40\sin\theta\cos\theta=20\sin2\theta$. Nilai maksimum 20 meter persegi pada $\theta=\pi/4$, yang berada dalam domain.
+
+**49.** Ekspansi memberi
+
+```math
+\begin{aligned}
+&(A\sin x+B\cos x)^2+(A\cos x-B\sin x)^2\\
+&=A^2(\sin^2x+\cos^2x)+B^2(\cos^2x+\sin^2x)\\
+&=A^2+B^2.
+\end{aligned}
+```
+
+Kuadrat kedua taknegatif, jadi kuadrat pertama paling tinggi $A^2+B^2$. Ambil akar nonnegatif untuk memperoleh batas yang diminta.
+
+**50.** Karena $\sin0=0$ dan $\cos0=1$, $F(x)=4$ untuk seluruh $x$. Range $\{4\}$. Besaran 5 masih batas atas, tetapi tidak dicapai dan bukan maksimum fungsi.
+
+#### 10. Evaluasi penguasaan
+
+1. Hitung $\sin(5\pi/12)$ dengan penjumlahan $\pi/4+\pi/6$, dan jelaskan tanda.
+2. Untuk $u=\pi/4$ dan $v=3\pi/4$, periksa apakah $\tan(u+v)$ dan $\tan(u-v)$ sah. Jelaskan melalui penyebut formula.
+3. Jika $\sin x=-9/41$ dan $x$ di kuadran keempat, hitung $\sin2x,\cos2x$.
+4. Jika $\cos x=-5/13$ dan $x\in(\pi,3\pi/2)$, tentukan $\sin(x/2),\cos(x/2)$ dan $\tan(x/2)$.
+5. Tuliskan $\sin^4x+\cos^4x$ sebagai kombinasi konstanta dan $\cos4x$.
+6. Buktikan bahwa $\cos3x=4\cos^3x-3\cos x$ dari rumus penjumlahan. Evaluasi ketika $\cos x=1/4$.
+7. Ubah $2\sin8x\cos3x$ menjadi jumlah, lalu ubah $\cos8x-\cos2x$ menjadi produk.
+8. Dekomposisikan $-\cos x+\sin x$ menjadi $R\sin(x+\phi)$ untuk $R>0,0\le\phi<2\pi$. Tentukan range dan semua masukan yang menghasilkan maksimum.
+9. Untuk $F(t)=5\sin2t-12\cos2t$, cari amplitudo dan nilai sinus/kosinus fase yang tepat. Buktikan bahwa maksimum tercapai dan tuliskan satu persamaan yang menentukan semua masukan maksimum.
+10. Model luas $A(\theta)=18\sin\theta\cos\theta$ hanya berlaku pada interval $0<\theta\le\pi/6$. Tentukan maksimum pada domain itu serta jelaskan mengapa nilai maksimum dari fungsi pada seluruh real tidak otomatis sah.
+
+#### 11. Solusi evaluasi
+
+**1.**
+
+```math
+\begin{aligned}
+\sin(5\pi/12)
+&=\sin(\pi/4)\cos(\pi/6)+\cos(\pi/4)\sin(\pi/6)\\
+&=(\sqrt6+\sqrt2)/4.
+\end{aligned}
+```
+
+Kedua suku positif karena sudut berada pada kuadran pertama.
+
+**2.** Tangen $u=1$ dan tangen $v=-1$. Untuk jumlah, penyebut $1-1(-1)=2$ bukan nol dan pembilang nol, maka $\tan(u+v)=0$, sesuai dengan $u+v=\pi$. Untuk selisih, penyebut $1+1(-1)=0$, maka $\tan(u-v)$ tidak terdefinisi, sesuai dengan $u-v=-\pi/2$.
+
+**3.** Kuadran keempat memberi $\cos x=40/41$. Maka
+
+```math
+\sin2x=2(-9/41)(40/41)=-720/1681,
+```
+
+```math
+\cos2x=1-2(81/1681)=1519/1681.
+```
+
+**4.** Sudut setengah berada di kuadran kedua. Maka
+
+```math
+\sin(x/2)=3/\sqrt{13},\qquad
+\cos(x/2)=-2/\sqrt{13}.
+```
+
+Tangen $-3/2$.
+
+**5.** Gunakan $(\sin^2x+\cos^2x)^2=1$. Jadi $\sin^4x+\cos^4x=1-2\sin^2x\cos^2x$.
+
+Karena $\sin^2x\cos^2x=(1-\cos4x)/8$, hasil
+
+```math
+\sin^4x+\cos^4x=\frac34+\frac14\cos4x.
+```
+
+**6.** Dari $\cos3x=\cos2x\cos x-\sin2x\sin x$, substitusi sudut ganda:
+
+```math
+\cos3x=\cos^3x-3\cos x\sin^2x
+=4\cos^3x-3\cos x.
+```
+
+Untuk $\cos x=1/4$, hasil $4/64-3/4=-11/16$.
+
+**7.** Produk pertama $\sin11x+\sin5x$. Selisih berikutnya $-2\sin5x\sin3x$.
+
+**8.** $A=1,B=-1,R=\sqrt2$. Fase memenuhi $\cos\phi=1/\sqrt2,\sin\phi=-1/\sqrt2$, sehingga $\phi=7\pi/4$. Bentuk $\sqrt2\sin(x+7\pi/4)$ dan range $[-\sqrt2,\sqrt2]$. Maksimum tercapai saat $x+7\pi/4=\pi/2+2n\pi$, yaitu
+
+```math
+x=-5\pi/4+2n\pi,\qquad n\in\mathbb Z.
+```
+
+**9.** $R=\sqrt{25+144}=13$. Dalam konvensi sinus, $\cos\phi=5/13,\sin\phi=-12/13$ (kuadran keempat). Bentuk $13\sin(2t+\phi)$. Karena masukan $2t+\phi$ mencakup seluruh real, maksimum 13 dicapai tepat ketika
+
+```math
+2t+\phi=\pi/2+2n\pi,\qquad n\in\mathbb Z.
+```
+
+**10.** $A(\theta)=9\sin2\theta$. Domain sudut ganda $(0,\pi/3]$ terletak pada interval sinus naik ketat. Maka maksimum dicapai pada $\theta=\pi/6$ dan bernilai $9\sqrt3/2$. Nilai global 9 membutuhkan $\theta=\pi/4$ hingga pengulangan periode yang tidak termasuk domain model. Jadi batas harus dibaca bersama domain.
+
+##### Gerbang kesiapan
+
+Anda siap mempelajari persamaan trig berkala jika mampu menurunkan identitas selisih, sudut ganda, dan produk-ke-jumlah; memilih tanda akar setengah sudut secara konsisten; serta memeriksa setiap penyebut ketika memakai tangen.
+
+Cobalah membentuk satu sinus dari $A\sin x+B\cos x$ tanpa menghafal letak fase. Definisikan $R$, tentukan dua koordinat lingkaran satuan, pilih kuadran yang sesuai, lalu kembangkan kembali untuk memastikan kedua koefisien benar. Ini merupakan pemeriksaan yang dapat digunakan pada rangkaian matematika berikutnya.
+
+### Bab PC 8.1 C — Persamaan trigonometri dan fungsi invers
+
+Kita telah menggunakan identitas trigonometri untuk mengubah ekspresi. Sekarang kita menggunakannya untuk menyelesaikan persamaan. Ketika sebuah persamaan mempunyai solusi, kita perlu menentukan semua solusi pada domain yang diizinkan, bukan hanya satu angka yang diberikan kalkulator.
+
+Sinus, kosinus, dan tangen mengulang nilai. Karena itu, untuk mendefinisikan fungsi inversnya dengan keluaran tunggal, kita harus memilih cabang tertentu.
+
+**Prasyarat:** lingkaran satuan, radian, kuadran, periode trigonometrik, rumus penjumlahan dan sudut ganda, persamaan kuadrat, sifat hasil kali nol, fungsi invers dan komposisi. Seluruh sudut ditulis dalam radian kecuali secara eksplisit memakai tanda derajat.
+
+#### 1. Membedakan persamaan, identitas, dan solusi
+
+Identitas seperti
+
+```math
+\sin^2x+\cos^2x=1
+```
+
+berlaku bagi setiap $x$ real. Sebaliknya, persamaan $\sin x=1/2$ hanya berlaku bagi masukan tertentu.
+
+Himpunan solusi dari suatu persamaan adalah seluruh masukan di dalam domain yang membuat kedua ruas terdefinisi dan sama. Kata solusi berkaitan dengan pemecahan atau penyelesaian; dalam matematika, suatu solusi harus memenuhi kondisi yang diberikan.
+
+Untuk fungsi periodik, pencarian satu putaran memberi petunjuk. Tetapi jika domain seluruh real, kita harus menyertakan putaran ulang di kedua arah.
+
+Misalnya $\sin(\pi/6)=1/2$. Ini satu solusi. Dalam putaran yang sama ada juga $5\pi/6$; dan karena periode sinus $2\pi$, setiap penambahan $2k\pi$ dengan $k\in\mathbb Z$ menghasilkan solusi lagi.
+
+Kita akan memperoleh formula yang membuktikan bahwa daftar solusi tersebut lengkap.
+
+##### Domain terlebih dahulu
+
+Jika kita menyelesaikan $\tan x=3$, domain mengecualikan $x=\pi/2+k\pi$, karena kosinus nol.
+
+Jika ada pecahan $1/\sin x$, domain mengecualikan $x=k\pi$. Ketentuan ini tetap berlaku meskipun setelah manipulasi rumus terlihat lebih sederhana.
+
+Aturan kerja:
+
+1. Tentukan domain persamaan awal.
+2. Lakukan transformasi yang sah.
+3. Temukan seluruh kandidat solusi.
+4. Keluarkan kandidat di luar domain atau yang tidak memenuhi persamaan semula.
+5. Jika diberikan interval khusus, saring lagi ke interval tersebut dan hilangkan duplikasi.
+
+**Kredit:** R1, Serge Lang, *Basic Mathematics* (1971), Bab 11 §§3–6, hlm. 264–280, perilaku grafik dan nilai kuadran serta identitas; R4, Michael Spivak, *Calculus*, edisi keempat 2008, Bab 4 hlm. 60–74, grafik, periode, dan batas bentuk gambar. Prosedur penyelesaian sistematis dikembangkan di sini.
+
+#### 2. Semua solusi persamaan sinus, kosinus, dan tangen
+
+Kita mulai dengan sudut acuan $\alpha$ yang diketahui memenuhi persamaan. Nanti fungsi invers akan menyediakan cara memilih sudut acuan untuk setiap nilai yang sah, termasuk nilai yang bukan sudut istimewa.
+
+##### Persamaan sinus
+
+Jika $\sin x=\sin\alpha$, identitas selisih sinus memberi
+
+```math
+0=\sin x-\sin\alpha
+=2\cos\left(\frac{x+\alpha}2\right)
+\sin\left(\frac{x-\alpha}2\right).
+```
+
+Hasil kali dua faktor nol jika setidaknya salah satu nol. Jadi ada dua kemungkinan.
+
+Jika $\sin((x-\alpha)/2)=0$, maka $(x-\alpha)/2=k\pi$. Akibatnya $x=\alpha+2k\pi$.
+
+Jika $\cos((x+\alpha)/2)=0$, maka $(x+\alpha)/2=\pi/2+k\pi$. Akibatnya $x=\pi-\alpha+2k\pi$.
+
+Gabungkan:
+
+```math
+\sin x=\sin\alpha
+\quad\Longleftrightarrow\quad
+x=\alpha+2k\pi\text{ atau }x=\pi-\alpha+2k\pi,
+\quad k\in\mathbb Z.
+```
+
+Setiap sudut dalam dua keluarga memenuhi persamaan asal oleh periode dan identitas $\sin(\pi-\alpha)=\sin\alpha$. Jadi tidak hanya arah perlu, tetapi juga arah cukup telah dibuktikan.
+
+Contoh $\sin x=-\sqrt3/2$: pilih $\alpha=-\pi/3$. Semua solusi ialah $-\pi/3+2k\pi$ atau $4\pi/3+2k\pi$. Dalam interval $[0,2\pi)$, keluarga pertama memberi $5\pi/3$, keluarga kedua $4\pi/3$.
+
+Jika nilai target 1 atau -1, kedua keluarga sebenarnya menghasilkan himpunan yang sama. Contoh $\sin x=1$ dengan $\alpha=\pi/2$: kedua formula memberi $x=\pi/2+2k\pi$. Tidak perlu menuliskan satu solusi dua kali.
+
+Jika nilai target 0, solusi bisa disederhanakan menjadi $x=k\pi$, karena dua keluarga $2k\pi$ dan $\pi+2k\pi$ menggabungkan genap dan ganjil.
+
+Jika target berada di luar $[-1,1]$, tidak ada solusi real.
+
+##### Persamaan kosinus
+
+Gunakan identitas
+
+```math
+\cos x-\cos\alpha
+=-2\sin\left(\frac{x+\alpha}2\right)
+\sin\left(\frac{x-\alpha}2\right).
+```
+
+Maka
+
+```math
+\cos x=\cos\alpha
+\quad\Longleftrightarrow\quad
+x=\alpha+2k\pi\text{ atau }x=-\alpha+2k\pi,
+\quad k\in\mathbb Z.
+```
+
+Keluarga kedua berasal dari sifat genap kosinus. Contoh $\cos x=-1/2$: pilih $\alpha=2\pi/3$, sehingga dua keluarga adalah $\pm2\pi/3+2k\pi$.
+
+Jika target kosinus 1, pilih $\alpha=0$; kedua keluarga sama. Jika target -1, pilih $\alpha=\pi$, dan keluarga $\pi+2k\pi$ serta $-\pi+2k\pi$ juga sama sebagai himpunan.
+
+Seperti sinus, target di luar $[-1,1]$ tidak dapat dicapai oleh kosinus real.
+
+##### Persamaan tangen
+
+Andaikan $\tan x=\tan\alpha$, dan keduanya terdefinisi, sehingga $\cos x\ne0$ serta $\cos\alpha\ne0$.
+
+Dengan mengalikan silang secara sah,
+
+```math
+\sin x\cos\alpha-\cos x\sin\alpha=0.
+```
+
+Ruas kiri adalah $\sin(x-\alpha)$. Jadi $x-\alpha=k\pi$ dan kita memperoleh
+
+```math
+\tan x=\tan\alpha
+\quad\Longleftrightarrow\quad
+x=\alpha+k\pi,\quad k\in\mathbb Z.
+```
+
+Sebaliknya, setiap sudut dalam keluarga itu mempertahankan tangen, dan kosinusnya tidak nol karena $\cos(\alpha+k\pi)=(-1)^k\cos\alpha$.
+
+Contoh $\tan x=-1$: pilih $\alpha=-\pi/4$. Semua solusi ialah $-\pi/4+k\pi$. Dalam interval $[0,2\pi)$, solusinya $3\pi/4$ dan $7\pi/4$.
+
+Tidak ada nilai real target tangen yang berada di luar citra tangen. Kita akan membuktikan keberadaan sudut acuan melalui cabang utama arktangen.
+
+**Kredit:** R1 §§11.3–11.5, hlm. 264–277 (grafik, tangen dan identitas penjumlahan); R4 Ch4 hlm. 63–65, 71–72, periodisitas serta transformasi. Formula solusi lengkap dibuktikan dari identitas selisih dan sifat hasil kali nol.
+
+#### 3. Memilih solusi pada suatu interval
+
+Bila solusi umum berbentuk $x=a+kT$ dengan $T>0$, dan kita hanya menginginkan solusi pada $[L,U)$, maka
+
+```math
+L\le a+kT<U.
+```
+
+Kurangkan $a$ lalu bagi dengan $T>0$:
+
+```math
+\frac{L-a}T\le k<\frac{U-a}T.
+```
+
+Ambil semua bilangan bulat dalam interval tersebut. Gunakan syarat ujung terbuka atau tertutup sesuai soal.
+
+Contoh: selesaikan $\cos x=\sqrt2/2$ pada $[-\pi,3\pi]$.
+
+Solusi umum: $x=\pi/4+2k\pi$ atau $x=-\pi/4+2k\pi$.
+
+Untuk keluarga pertama, batas indeks ialah $-5/8\le k\le11/8$. Bilangan bulatnya 0 dan 1, memberi $\pi/4,9\pi/4$.
+
+Untuk keluarga kedua, batas indeks ialah $-3/8\le k\le13/8$. Bilangan bulatnya 0 dan 1, memberi $-\pi/4,7\pi/4$.
+
+Jadi solusi dalam interval tersebut adalah
+
+```math
+\{-\pi/4,\ \pi/4,\ 7\pi/4,\ 9\pi/4\}.
+```
+
+##### Ujung interval: nol dan dua pi bisa berbeda sebagai bilangan real
+
+Untuk $\sin x=0$, solusi pada $[0,2\pi)$ adalah $0,\pi$. Jika interval diganti $[0,2\pi]$, solusinya $0,\pi,2\pi$.
+
+Walaupun sudut 0 dan $2\pi$ menunjukkan titik lingkaran yang sama, keduanya adalah masukan real berbeda. Jangan menghapus salah satunya jika kedua ujung diterima. Duplikasi yang harus dihapus adalah kemunculan angka real yang persis sama lebih dari sekali dalam daftar.
+
+##### Argumen linear yang bukan sekadar x
+
+Untuk $\sin(3x-\pi/2)=\sqrt2/2$, pilih sudut acuan $\pi/4$. Kita menyelesaikan dua persamaan linear:
+
+```math
+3x-\pi/2=\pi/4+2k\pi
+\quad\text{atau}\quad
+3x-\pi/2=3\pi/4+2k\pi.
+```
+
+Maka
+
+```math
+x=\pi/4+\frac{2k\pi}{3}
+\quad\text{atau}\quad
+x=\frac{5\pi}{12}+\frac{2k\pi}{3}.
+```
+
+Jika diminta solusi pada $[0,\pi)$, keluarga pertama memberi $\pi/4,11\pi/12$, dan keluarga kedua hanya $5\pi/12$. Semuanya diuji melalui substitusi argumen, bukan dengan menebak periode dari bentuk dasar.
+
+Untuk argumen $Bx+C$ dengan $B<0$, pembagian ketaksamaan untuk membatasi indeks harus membalik tanda ketika memang membagi oleh bilangan negatif. Alternatif yang lebih mudah adalah menulis keluarga akhir dengan periode positif $2\pi/|B|$ atau $\pi/|B|$, dan mengganti indeks $k\mapsto-k$.
+
+Jika $B=0$, tidak ada persamaan sudut yang perlu diselesaikan. Nilai fungsi konstan: semua masukan dalam domain dapat menjadi solusi atau tidak ada sama sekali, tergantung kesamaan konstanta. Pada tangen, ingat bahwa konstanta argumen mungkin merupakan sudut terlarang.
+
+**Kredit:** R4 Ch4 problem 14, hlm. 72, transformasi argumen; R1 §§11.3–11.5, hlm. 264–277. Metode pembatasan indeks dan contoh dirancang orisinal.
+
+#### 4. Persamaan yang dapat direduksi menjadi polinomial
+
+Banyak persamaan trigonometri mengandung $\sin^2x,\cos^2x$ atau $\tan^2x$. Jika kita dapat menulis semua suku dalam satu fungsi, kita bisa menggunakan substitusi.
+
+Contoh:
+
+```math
+2\cos^2x-\cos x-1=0.
+```
+
+Ambil $u=\cos x$. Maka
+
+```math
+2u^2-u-1=(2u+1)(u-1)=0.
+```
+
+Diperoleh $u=-1/2$ atau $u=1$. Kedua nilai berada dalam citra kosinus, sehingga keduanya sah.
+
+Kembalikan substitusi: $\cos x=-1/2$ memberi $x=\pm2\pi/3+2k\pi$, sedangkan $\cos x=1$ memberi $x=2k\pi$.
+
+Contoh berbeda: jika substitusi menghasilkan $u=3$ atau $u=-1/2$ dengan $u=\cos x$, akar 3 harus ditolak. Ia akar persamaan polinomial antara $u$, tetapi tidak dapat dihasilkan oleh $\cos x$.
+
+##### Menggunakan identitas sudut ganda
+
+Selesaikan
+
+```math
+\cos(2x)=1+\sin x.
+```
+
+Gunakan $\cos(2x)=1-2\sin^2x$:
+
+```math
+1-2\sin^2x=1+\sin x.
+```
+
+Kurangkan 1, pindahkan suku:
+
+```math
+\sin x(2\sin x+1)=0.
+```
+
+Maka $\sin x=0$ atau $\sin x=-1/2$. Solusi pertama $x=k\pi$. Solusi kedua $x=-\pi/6+2k\pi$ atau $x=7\pi/6+2k\pi$.
+
+Jika kita membagi langsung dengan $\sin x$, keluarga $\sin x=0$ hilang. Ketika suatu faktor bisa nol, metode faktorisasi lebih aman daripada pembagian.
+
+##### Jangan menghapus salah satu tanda akar
+
+Misalkan $\sin^2x=3/4$. Mengambil akar kuadrat memberi
+
+```math
+|\sin x|=\sqrt3/2.
+```
+
+Jadi $\sin x=\sqrt3/2$ **atau** $\sin x=-\sqrt3/2$. Dalam interval $[0,2\pi)$, ada empat akar: $\pi/3,2\pi/3,4\pi/3,5\pi/3$.
+
+Sebaliknya, apabila kita menguadratkan kedua ruas, kandidat baru bisa muncul. Persamaan $\cos x=1/2$ mempunyai solusi $x=\pm\pi/3+2k\pi$. Jika dikuadratkan sehingga $\cos^2x=1/4$, kandidat dengan $\cos x=-1/2$ ikut muncul. Kandidat tersebut harus ditolak oleh pemeriksaan persamaan asal.
+
+##### Penjumlahan fungsi sefrekuensi
+
+Persamaan
+
+```math
+3\sin x+4\cos x=5
+```
+
+dapat diubah menjadi satu kosinus. Ambil $\phi$ yang memenuhi $\cos\phi=4/5$ dan $\sin\phi=3/5$.
+
+Dengan rumus selisih sudut,
+
+```math
+3\sin x+4\cos x=5\cos(x-\phi).
+```
+
+Persamaan menjadi $\cos(x-\phi)=1$, dengan solusi $x=\phi+2k\pi$. Nilai $\phi$ bukan sudut istimewa yang harus kita tebak. Nanti kita dapat menulis $\phi=\arctan(3/4)$ karena $\phi$ berada di kuadran pertama.
+
+Contoh ini juga menunjukkan bahwa target lebih besar dari 5 tidak mungkin dicapai, karena bentuk gabungan mempunyai amplitudo 5.
+
+#### 5. Fungsi resiprokal dan pemeriksaan domain
+
+Dalam persamaan dengan pecahan, kita sering mengalikan kedua ruas dengan penyebut. Langkah ini hanya reversibel bila penyebut tidak nol.
+
+Contoh:
+
+```math
+\frac{1-\cos^2x}{\sin x}=0.
+```
+
+Domainnya $\sin x\ne0$. Dengan identitas, pembilang adalah $\sin^2x$, sehingga ruas kiri sama dengan $\sin x$ pada domain tersebut.
+
+Persamaan yang terlihat setelah pencoretan adalah $\sin x=0$. Semua kandidat justru melanggar syarat domain. Maka persamaan asal tidak mempunyai solusi.
+
+Contoh lain:
+
+```math
+\tan x=\sin x.
+```
+
+Syarat awal $\cos x\ne0$. Kalikan dengan $\cos x$:
+
+```math
+\sin x=\sin x\cos x
+\quad\Longleftrightarrow\quad
+\sin x(1-\cos x)=0.
+```
+
+Faktor pertama memberi $x=k\pi$, faktor kedua memberi $x=2k\pi$. Keluarga kedua sudah termasuk keluarga pertama. Semua $x=k\pi$ memiliki kosinus $\pm1$, jadi seluruhnya sah.
+
+##### Persamaan sekan, kosekan, dan kotangen
+
+Dengan definisi $\sec x=1/\cos x$, persamaan $\sec x=-2$ berarti $\cos x=-1/2$, dengan domain $\cos x\ne0$ yang otomatis dipenuhi oleh solusi.
+
+Persamaan $\csc x=0$ tidak memiliki solusi real: pembilang 1 tak pernah nol. Persamaan $\csc x=2$ berarti $\sin x=1/2$, dengan domain $\sin x\ne0$.
+
+Untuk kotangen, gunakan definisi umum
+
+```math
+\cot x=\frac{\cos x}{\sin x},\qquad \sin x\ne0.
+```
+
+Jika kita menulis $1/\tan x$, domainnya lebih sempit: tangen harus terdefinisi dan taknol. Jadi bentuk $1/\tan x$ tidak dapat dianggap sama dengan kotangen pada titik $x=\pi/2+k\pi$, tempat kotangen 0 tetapi tangen sendiri tidak terdefinisi.
+
+Contoh $\cot x=0$ justru mempunyai solusi $x=\pi/2+k\pi$. Jangan mengubahnya menjadi $\tan x=1/0$.
+
+Untuk target kotangen nonnol, misalnya $\cot x=3$, kita boleh mengambil kebalikan dan memperoleh $\tan x=1/3$. Verifikasi pada domain awal tetap diperlukan.
+
+##### Strategi pemeriksaan
+
+Syarat $\sin x\ne0$ atau $\cos x\ne0$ mudah diperiksa setelah solusi dinyatakan sebagai kelipatan sudut. Namun untuk solusi yang ditulis dengan fungsi invers atau aproksimasi desimal, periksa nilai trigonometrik melalui identitas yang sah, bukan melalui pembulatan terlalu dini.
+
+Jika transformasi hanya memberikan implikasi satu arah (misalnya penguadratan), periksa kandidat secara langsung. Jika transformasi berupa identitas dengan domain yang sama dan operasi balik sah, pembuktian ekuivalensi dapat menjadi pemeriksaan umum bagi seluruh keluarga.
+
+**Kredit:** R1 §11.4 hlm. 266–271, fungsi tangen/kotangen/sekan/kosekan dan identitas resiprokal; §11.5 hlm. 272–277, sudut ganda; R4 Ch4 hlm. 60–74, domain dan transformasi. Keluarga persamaan, manipulasi, dan pemeriksaan kandidat dibuat orisinal.
+
+#### 6. Mengapa invers trigonometri memerlukan cabang
+
+Sebuah fungsi memiliki invers sebagai fungsi dari kodomain kembali ke domain bila fungsi asal bijektif: tiap keluaran yang dijanjikan dicapai oleh tepat satu masukan.
+
+Sinus pada seluruh $\mathbb R$ tidak injektif. Contohnya $\sin0=\sin\pi=0$, meskipun 0 dan $\pi$ berbeda. Untuk suatu keluaran $u=0$, invers yang seharusnya mengembalikan kedua masukan sekaligus tidak dapat menjadi fungsi dengan satu keluaran.
+
+Kita dapat memilih suatu interval sudut tempat sinus benar-benar mencakup $[-1,1]$ tanpa pengulangan. Sinus pada interval $[-\pi/2,\pi/2]$ melakukan hal tersebut.
+
+Interval yang dipilih untuk menjadikan pemetaan invers bernilai tunggal disebut *cabang* (branch). Cabang utama adalah pilihan konvensional yang akan kita pakai di seluruh bab. Pemilihan cabang tidak menghapus solusi persamaan pada interval lain; ia menentukan keluaran fungsi invers.
+
+##### Arcsinus (arcsin)
+
+Definisikan restriksi sinus:
+
+```math
+s:[-\pi/2,\pi/2]\longrightarrow[-1,1],
+\qquad s(\theta)=\sin\theta.
+```
+
+Mengapa ini bijektif? Pada setengah lingkaran satuan sebelah kanan, untuk setiap tinggi $u$ di antara -1 dan 1, titiknya mempunyai koordinat
+
+```math
+(\sqrt{1-u^2},u).
+```
+
+Koordinat mendatarnya unik karena dipilih nonnegatif. Titik itu berada pada busur dari sudut $-\pi/2$ ke $\pi/2$. Setiap titik pada busur ini mempunyai tepat satu sudut dalam interval tersebut. Ini memberi keberadaan dan keunikan sudut (termasuk kedua ujung).
+
+Inversnya didefinisikan:
+
+```math
+\arcsin:[-1,1]\longrightarrow[-\pi/2,\pi/2].
+```
+
+Bila $\theta=\arcsin u$, maka $\sin\theta=u$ dan $\theta$ berada dalam cabang utama.
+
+Contoh $\arcsin(-1/2)=-\pi/6$, bukan $7\pi/6$, meskipun kedua sudut mempunyai sinus -1/2. Hanya yang pertama berada dalam cabang utama.
+
+Nilai $\arcsin(1)=\pi/2$ dan $\arcsin(-1)=-\pi/2$. Kedua ujung domain sah, karena konstruksi titik lingkaran tetap berlaku ketika koordinat mendatar nol. Dalam bab ini kedua ujung dipastikan melalui geometri, bukan dugaan dari tanda ketaksamaan yang kadang tidak jelas pada transkripsi sumber.
+
+##### Arckosinus (arccos)
+
+Pilih restriksi
+
+```math
+c:[0,\pi]\longrightarrow[-1,1],
+\qquad c(\theta)=\cos\theta.
+```
+
+Pada setengah lingkaran bagian atas, untuk setiap koordinat mendatar $u\in[-1,1]$, koordinat vertikalnya $\sqrt{1-u^2}$. Titik tersebut unik dan sudutnya berada di $[0,\pi]$.
+
+Maka
+
+```math
+\arccos:[-1,1]\longrightarrow[0,\pi].
+```
+
+Contoh $\arccos(-\sqrt2/2)=3\pi/4$. Nilai $-3\pi/4$ juga memiliki kosinus yang sama, tetapi di luar cabang utama.
+
+Nilai $\arccos(1)=0$, $\arccos(0)=\pi/2$, dan $\arccos(-1)=\pi$.
+
+##### Arktangen (arctan)
+
+Restriksi tangen yang kita pilih:
+
+```math
+t:(-\pi/2,\pi/2)\longrightarrow\mathbb R,
+\qquad t(\theta)=\tan\theta.
+```
+
+Untuk setiap $u$ real, pertimbangkan arah dari titik $(0,0)$ menuju titik $(1,u)$. Arah tersebut berada pada sisi kanan bidang. Sudutnya unik dalam $(-\pi/2,\pi/2)$, dan rasio koordinat vertikal terhadap horizontalnya ialah $u$.
+
+Sebaliknya, tangen suatu sudut dalam cabang ini menunjuk ke satu arah tersebut karena komponen horizontal positif. Maka tangen terbatas itu bijektif.
+
+```math
+\arctan:\mathbb R\longrightarrow(-\pi/2,\pi/2).
+```
+
+Contoh $\arctan(1)=\pi/4$; $\arctan(-\sqrt3)=-\pi/3$. Tidak ada masukan real yang menghasilkan keluaran $\pi/2$ atau $-\pi/2$, karena kedua sudut itu tidak termasuk cabang tangen.
+
+##### Tabel cabang utama
+
+| Fungsi invers | Domain masukan | Citra sudut | Arah |
+| --- | --- | --- | --- |
+| $\arcsin$ | $[-1,1]$ | $[-\pi/2,\pi/2]$ | naik |
+| $\arccos$ | $[-1,1]$ | $[0,\pi]$ | turun |
+| $\arctan$ | $\mathbb R$ | $(-\pi/2,\pi/2)$ | naik |
+
+Arah naik/turun mengikuti gerakan tinggi atau mendatar pada busur yang dipilih, atau perubahan kemiringan sinar untuk tangen. Kita tidak memakai turunan untuk menentukan arah tersebut.
+
+**Kredit:** R1 §11.3 hlm. 264–266 dan §11.4 hlm. 266–271, sifat garis/busur dan tangen; R1 §14.2 hlm. 351–359, definisi invers dua arah; R3, Thompson–Gardner, *Calculus Made Easy*, edisi 1998, Pendahuluan 1 hlm. 10–17, fungsi satu-ke-satu, domain, dan citra, khususnya contoh arcsinus hlm. 15; R7 VI §1 hlm. 273–289, fungsi invers. Bukti geometri memastikan batas cabang secara eksplisit.
+
+#### 7. Grafik invers melalui pencerminan
+
+Jika fungsi $f:S\to T$ bijektif, grafiknya berisi titik $(x,f(x))$. Invers mempunyai titik $(f(x),x)$. Menukar koordinat adalah pencerminan terhadap garis $y=x$.
+
+Artinya untuk menggambar grafik $\arcsin$, pertama gambar grafik sinus hanya pada $[-\pi/2,\pi/2]$. Cerminkan setiap titik kurva terbatas tersebut terhadap garis $y=x$. Grafik hasilnya mempunyai domain mendatar $[-1,1]$ dan rentang vertikal $[-\pi/2,\pi/2]$.
+
+Titik sinus $(\pi/6,1/2)$ berubah menjadi $(1/2,\pi/6)$ pada grafik arcsinus. Titik ujung $(\pi/2,1)$ menjadi $(1,\pi/2)$.
+
+Grafik $\arccos$ diperoleh dari pencerminan kosinus pada $[0,\pi]$. Kurva berawal di $(-1,\pi)$, melewati $(0,\pi/2)$ dan berakhir di $(1,0)$.
+
+Grafik $\arctan$ diperoleh dari pencerminan tangen pada $(-\pi/2,\pi/2)$. Titik $(\pi/4,1)$ menjadi $(1,\pi/4)$. Kedua batas sudut $\pm\pi/2$ tidak pernah dicapai oleh masukan real berhingga. Kita belum menggunakan formalitas limit untuk mendeskripsikan perilaku di ujung tak terbatas.
+
+Jika seluruh grafik sinus dicerminkan tanpa restriksi, hasilnya adalah relasi dengan banyak keluaran pada satu masukan, bukan grafik fungsi invers. Ini sebab uji garis horizontal pada fungsi asal diperlukan.
+
+##### Notasi invers bukan pangkat negatif dari nilai trig
+
+Notasi $\arcsin x$ dan $\sin^{-1}x$ dapat digunakan untuk fungsi invers sinus pada konvensi tertentu. Namun $(\sin x)^{-1}=1/\sin x$ adalah kebalikan perkalian, yaitu kosekan ketika terdefinisi.
+
+Agar tidak rancu, buku ini memakai $\arcsin,\arccos,\arctan$ untuk fungsi invers. Penempatan tanda kurung dan makna operasi harus dibedakan.
+
+##### Solusi umum dengan sudut bukan istimewa
+
+Kini kita dapat menyelesaikan $\sin x=u$ bagi setiap $u\in[-1,1]$. Definisikan $\alpha=\arcsin u$ pada cabang utama. Dari bagian 2,
+
+```math
+x=\alpha+2k\pi
+\quad\text{atau}\quad
+x=\pi-\alpha+2k\pi.
+```
+
+Untuk $\cos x=v$ dengan $v\in[-1,1]$, ambil $\beta=\arccos v$, sehingga $x=\pm\beta+2k\pi$.
+
+Untuk $\tan x=w$ dengan $w\in\mathbb R$, ambil $\gamma=\arctan w$, sehingga $x=\gamma+k\pi$.
+
+Misalnya $\sin x=2/5$. Sudut $\arcsin(2/5)$ merupakan jawaban eksak walaupun bukan kelipatan sederhana dari $\pi$. Kita tidak harus menghafal nilai desimalnya. Kalkulator dalam mode radian memberi aproksimasi sekitar $0.4115$; keluarga lainnya memiliki sudut acuan sekitar $2.7301$. Jangan gunakan angka pembulatan sebagai pengganti formula eksak saat memeriksa akar.
+
+Contoh $\tan(2x)=7/3$ mempunyai seluruh solusi $x=(1/2)\arctan(7/3)+k\pi/2$. Karena $\arctan(7/3)$ berada pada cabang yang sah, tangen pada setiap solusi terdefinisi.
+
+**Kredit:** R1 §14.2 hlm. 351–359, invers dan tipe; R4 Ch4 hlm. 60–74, grafik dan pertukaran koordinat; R3 Pendahuluan 1 hlm. 10–17, grafik serta domain; R7 VI §1 hlm. 273–289, gagasan fungsi invers.
+
+#### 8. Dua arah komposisi: identitas dengan syarat cabang
+
+Berdasarkan definisi invers, kita mempunyai
+
+```math
+\sin(\arcsin u)=u\quad(-1\le u\le1),
+\qquad
+\cos(\arccos u)=u\quad(-1\le u\le1).
+```
+
+Dan untuk setiap real $u$,
+
+```math
+\tan(\arctan u)=u.
+```
+
+Ini berlaku pada seluruh domain fungsi invers, karena keluaran invers memang dipilih di domain restriksi trig.
+
+Arah sebaliknya berbeda:
+
+```math
+\arcsin(\sin x)=x
+\quad\text{hanya jika }x\in[-\pi/2,\pi/2].
+```
+
+Di luar interval itu, komposisi masih terdefinisi pada semua real, tetapi menghasilkan sudut lain dalam cabang utama yang mempunyai nilai sinus sama.
+
+Contoh $x=5\pi/6$. Sinusnya $1/2$. Karena $\arcsin(1/2)=\pi/6$, komposisi menghasilkan $\pi/6$, bukan $5\pi/6$.
+
+Untuk arccos, identitas $\arccos(\cos x)=x$ hanya berlaku pada $[0,\pi]$. Untuk arctan, identitas $\arctan(\tan x)=x$ hanya berlaku pada $(-\pi/2,\pi/2)$; komposisi di luar cabang masih terdefinisi kecuali sudut tempat tangen tidak terdefinisi.
+
+##### Rumus lipatan untuk arcsinus
+
+Pada tiap interval yang berpusat di $k\pi$ dengan $k\in\mathbb Z$, tulis $x=k\pi+u$, dengan $u\in[-\pi/2,\pi/2]$.
+
+Karena $\sin(k\pi+u)=(-1)^k\sin u$ dan sinus ganjil, maka
+
+```math
+\arcsin(\sin x)=(-1)^k(x-k\pi)
+\quad\text{jika }k\pi-\pi/2\le x\le k\pi+\pi/2.
+```
+
+Ruas kanan berada di cabang utama dan memiliki sinus yang tepat, jadi benar menurut keunikan invers.
+
+Ujung bersama antara dua interval menghasilkan nilai sama dari kedua formula; misalnya pada $x=\pi/2$, interval $k=0$ menghasilkan $\pi/2$ dan interval $k=1$ menghasilkan $-(\pi/2-\pi)=\pi/2$.
+
+Contoh $x=-7\pi/6$. Pilih $k=-1$ sehingga $u=x+\pi=-\pi/6$. Rumus memberi $(-1)^{-1}u=\pi/6$.
+
+##### Rumus lipatan untuk arckosinus
+
+Pilih bilangan bulat $k$ sehingga $u=x-2k\pi$ berada di $[0,2\pi)$. Ini adalah pengurangan sudut modulo satu putaran.
+
+Jika $0\le u\le\pi$, ia sudah berada di cabang utama. Jika $\pi<u<2\pi$, sudut $2\pi-u$ berada di $[0,\pi]$ dan mempunyai kosinus sama.
+
+```math
+\arccos(\cos x)=
+\begin{cases}
+u,&0\le u\le\pi,\\
+2\pi-u,&\pi<u<2\pi,
+\end{cases}
+\quad u=x-2k\pi\in[0,2\pi).
+```
+
+Contoh $x=-3\pi/4$. Ambil $u=5\pi/4$. Karena $u>\pi$, keluaran $2\pi-5\pi/4=3\pi/4$.
+
+##### Rumus lipatan untuk arktangen
+
+Tangen berperiode $\pi$. Untuk setiap $x$ yang bukan $\pi/2+k\pi$, ada tepat satu bilangan bulat $k$ sehingga
+
+```math
+-\pi/2<x-k\pi<\pi/2.
+```
+
+Maka
+
+```math
+\arctan(\tan x)=x-k\pi.
+```
+
+Contoh $x=7\pi/6$. Dengan $k=1$, keluaran $\pi/6$. Contoh $x=-3\pi/4$, pilih $k=-1$, keluaran $\pi/4$.
+
+Di titik $\pi/2+k\pi$, rumus lipatan tidak memberikan nilai karena tangen pada masukan tersebut memang tidak terdefinisi. Tidak seperti lipatan arcsinus, tidak ada dua ujung bercabang yang harus disatukan.
+
+**Kredit:** R1 §14.2 hlm. 351–359, invers dua arah dan identitas bertipe; R1 §§11.3–11.5 hlm. 264–277, periode dan simetri; R7 VI §1 hlm. 273–289. Formula lipatan serta pembuktian melalui keunikan invers dikembangkan di sini.
+
+#### 9. Komposisi campuran: nilai dan tanda dari segitiga satuan
+
+Dalam suatu komposisi seperti $\cos(\arcsin u)$, kita tidak mempunyai identitas invers langsung. Namun kita dapat menggunakan sudut cabang utama dan lingkaran satuan.
+
+##### Kosinus dari arcsinus
+
+Ambil $\theta=\arcsin u$ dengan $u\in[-1,1]$. Maka $\sin\theta=u$ dan $\theta\in[-\pi/2,\pi/2]$. Karena kosinus nonnegatif pada cabang tersebut,
+
+```math
+\cos(\arcsin u)=\sqrt{1-u^2}.
+```
+
+Tanda positif diperoleh dari cabang, bukan hasil pengambilan akar kuadrat yang sembarang.
+
+Contoh $\cos(\arcsin(-3/5))=\sqrt{1-9/25}=4/5$.
+
+Jika kita hendak menghitung tangen, maka
+
+```math
+\tan(\arcsin u)=\frac{u}{\sqrt{1-u^2}},
+\qquad -1<u<1.
+```
+
+Kedua ujung dikeluarkan karena kosinus sudut nol. Jadi domain komposisi ini lebih sempit daripada domain arcsinus.
+
+##### Sinus dari arckosinus
+
+Ambil $\theta=\arccos u$. Karena $\theta\in[0,\pi]$, sinus nonnegatif. Maka
+
+```math
+\sin(\arccos u)=\sqrt{1-u^2},
+\qquad -1\le u\le1.
+```
+
+Tangen dari arccos:
+
+```math
+\tan(\arccos u)=\frac{\sqrt{1-u^2}}{u},
+\qquad -1\le u\le1,\ u\ne0.
+```
+
+Untuk $u<0$, hasil ini negatif, sesuai sudut kuadran kedua. Untuk $u=\pm1$, hasilnya nol dan sah. Titik $u=0$ dikeluarkan karena sudutnya $\pi/2$.
+
+##### Sinus dan kosinus dari arktangen
+
+Ambil $\theta=\arctan u$ dengan $u$ real. Sinar menuju $(1,u)$ mempunyai panjang $\sqrt{1+u^2}$. Titik lingkaran satuannya diperoleh dengan membagi kedua koordinat dengan panjang tersebut.
+
+Jadi
+
+```math
+\sin(\arctan u)=\frac{u}{\sqrt{1+u^2}},
+\qquad
+\cos(\arctan u)=\frac1{\sqrt{1+u^2}}.
+```
+
+Kosinus positif untuk semua $u$, karena cabang arktangen berada di sisi kanan lingkaran. Sinus mempunyai tanda sama dengan $u$.
+
+Contoh untuk $u=-2$, sinus dari arktangen ialah $-2/\sqrt5$, kosinusnya $1/\sqrt5$. Kita tidak perlu mencari desimal sudut untuk mendapatkan kedua nilai ini.
+
+##### Komposisi resiprokal
+
+Dari rumus di atas,
+
+```math
+\sec(\arcsin u)=\frac1{\sqrt{1-u^2}},
+\qquad -1<u<1.
+```
+
+Dan
+
+```math
+\csc(\arccos u)=\frac1{\sqrt{1-u^2}},
+\qquad -1<u<1.
+```
+
+Sebaliknya $\sec(\arctan u)=\sqrt{1+u^2}$ pada semua real karena kosinus selalu positif.
+
+Fungsi $\csc(\arctan u)=\sqrt{1+u^2}/u$ mengecualikan $u=0$. Fungsi $\cot(\arctan u)=1/u$ juga mengecualikan nol. Setiap domain komposisi berasal dari domain fungsi luar **dan** citra tahap dalam.
+
+**Kredit:** R1 §11.4 hlm. 266–271, rasio koordinat dan tanda kuadran; R1 §14.2 hlm. 351–353, komposisi pemetaan; R7 VI §1 hlm. 273–289, konsep fungsi dan invers. Rumus komposisi dan syarat domain diturunkan dari cabang utama secara eksplisit.
+
+#### 10. Hubungan antarfungsi invers dan penyelesaian persamaan arc
+
+Untuk $u\in[-1,1]$, ambil $\alpha=\arcsin u$. Maka $\alpha\in[-\pi/2,\pi/2]$.
+
+Sudut $\beta=\pi/2-\alpha$ berada di $[0,\pi]$ dan memenuhi $\cos\beta=\sin\alpha=u$. Keunikan cabang arccos memberi $\beta=\arccos u$. Jadi
+
+```math
+\arcsin u+\arccos u=\pi/2.
+```
+
+Sifat simetri juga memberi $\arcsin(-u)=-\arcsin u$ serta $\arctan(-u)=-\arctan u$. Untuk arccos, karena $\cos(\pi-\theta)=-\cos\theta$, berlaku $\arccos(-u)=\pi-\arccos u$.
+
+##### Persamaan dengan fungsi arc pada kedua ruas
+
+Selesaikan $\arcsin(2x)=\pi/6$. Domain awal $-1\le2x\le1$, yakni $x\in[-1/2,1/2]$.
+
+Karena ruas kanan berada dalam cabang arcsinus, kita bisa mengambil sinus kedua ruas dan memperoleh $2x=1/2$, sehingga $x=1/4$.
+
+Kandidat berada dalam domain. Substitusi kembali memberi $\arcsin(1/2)=\pi/6$. Maka akar sah dan unik.
+
+Sekarang ganti ruas kanan dengan $5\pi/6$. Persamaan $\arcsin(2x)=5\pi/6$ tidak memiliki solusi, karena ruas kanan di luar citra arcsinus. Mengambil sinus kedua ruas masih menghasilkan kandidat $x=1/4$, tetapi tidak mengembalikan persamaan semula.
+
+Perhatikan: fungsi luar yang kita terapkan pada kedua ruas tidak selalu injektif pada seluruh nilai yang mungkin, sehingga transformasi dapat kehilangan ekuivalensi.
+
+##### Persamaan dengan fungsi arc campuran
+
+Selesaikan
+
+```math
+\arcsin x=\arccos x.
+```
+
+Domain bersama $x\in[-1,1]$. Gunakan identitas penjumlahan: $2\arcsin x=\pi/2$. Maka $\arcsin x=\pi/4$. Sudut ini masuk cabang, sehingga $x=\sin(\pi/4)=\sqrt2/2$.
+
+Contoh yang melibatkan kuadrat:
+
+```math
+\arctan(x^2-1)=\pi/4.
+```
+
+Karena ruas kanan dalam cabang arktangen, ambil tangen: $x^2-1=1$, sehingga $x=\pm\sqrt2$. Keduanya sah karena argumen arktangen boleh sembarang real.
+
+##### Perbandingan tanda dalam komposisi
+
+Misalkan kita ingin mengevaluasi $\arcsin(\cos x)$ pada $x=7\pi/6$. Kosinus di sana $-\sqrt3/2$. Sudut cabang utama dengan sinus nilai itu adalah $-\pi/3$. Jadi keluaran $-\pi/3$.
+
+Kita juga dapat menulis $\cos x=\sin(\pi/2-x)$, sehingga $\arcsin(\cos x)=\arcsin(\sin(\pi/2-x))$. Namun ekspresi di dalam sinus mungkin berada di luar cabang; kita harus menerapkan lipatan. Tidak boleh langsung menulis $\pi/2-x$ pada semua real.
+
+Untuk mengingat prinsip umum, tanyakan setiap kali:
+
+1. Operasi mana yang dijalankan dahulu?
+2. Apa domain operasi pertama?
+3. Apa citra atau keluaran yang mungkin, termasuk tanda yang menentukan kuadran?
+4. Apakah keluaran tersebut berada dalam domain operasi kedua?
+5. Bila fungsi invers muncul setelah fungsi asal, apakah masukan sudah berada di cabang yang dipilih?
+
+**Kredit:** R1 §11.5 hlm. 272–277, identitas selisih dan simetri; R1 §14.2 hlm. 351–359, invers serta komposisi; R7 VI §1 hlm. 273–289. Contoh persamaan dengan fungsi arc dan penolakan kandidat dibuat orisinal.
+
+#### 11. Catatan istilah dan cara mengetahui hasil
+
+- **Persamaan** berkaitan dengan *equation*, dari Latin mengenai menyamakan. Ia memberi kondisi yang harus dipenuhi oleh solusi.
+- **Identitas** (*identity*) berkaitan dengan kesamaan. Pada matematika, identitas menyatakan kesamaan pada seluruh domain yang ditetapkan.
+- **Restriksi** berarti pembatasan domain. Restriksi sinus ke satu busur berbeda dari sinus pada seluruh real.
+- **Cabang** (*branch*) merupakan istilah untuk salah satu pilihan bagian yang memberikan pemetaan terbalik tunggal.
+- **Arc** berkaitan dengan Latin *arcus*, busur. Arcsinus, arckosinus dan arktangen mengembalikan sudut utama yang dipilih, bukan nilai resiprokal trigonometrik.
+- **Principal** atau utama berarti yang dipilih sebagai konvensi dasar. Pilihan interval bukan satu-satunya restriksi yang mungkin, tetapi digunakan konsisten.
+- **Kuadran** berasal dari akar yang bermakna bagian keempat. Tanda koordinat pada kuadran menentukan tanda fungsi trigonometrik.
+- **Resiprokal** berkaitan dengan pembalikan atau hubungan timbal balik; kebalikan perkalian $1/y$ berbeda dari invers pemetaan.
+- **Kandidat** adalah masukan yang diperoleh dalam proses penyelesaian tetapi belum tentu solusi; verifikasi menentukan penerimaannya.
+
+Rujukan leksikal: [equation](https://www.merriam-webster.com/dictionary/equation), [identity](https://www.merriam-webster.com/dictionary/identity), [restrict](https://www.merriam-webster.com/dictionary/restrict), [branch](https://www.merriam-webster.com/dictionary/branch), [arc](https://www.merriam-webster.com/dictionary/arc), [principal](https://www.merriam-webster.com/dictionary/principal), [quadrant](https://www.merriam-webster.com/dictionary/quadrant), [reciprocal](https://www.merriam-webster.com/dictionary/reciprocal).
+
+Cara mengetahui hasil:
+
+- Identitas selisih dan sifat hasil kali nol membuktikan seluruh solusi, tidak hanya satu contoh.
+- Restriksi domain dan syarat faktor taknol menjaga keabsahan transformasi. Penguadratan dapat memperbesar himpunan kandidat.
+- Cabang ditentukan oleh pilihan interval, tetapi keberadaan dan keunikan sudut dibuktikan dari geometri.
+- Komposisi dua arah hanya menjadi identitas pada tipe yang sesuai; hasil lain merupakan lipatan akibat periodisitas.
+- Aproksimasi sudut dari kalkulator membantu penafsiran, sedangkan ekspresi arc dan batas cabang menentukan solusi eksak.
+- Estimasi limit trigonometrik dan kalkulus belum digunakan dalam bab ini.
+
+#### 12. Latihan bertingkat
+
+**Tingkat A — keluarga solusi dan pembatasan interval.**
+
+1. Tentukan seluruh solusi real $\sin x=\sqrt2/2$.
+
+2. Tentukan seluruh solusi real $\sin x=-1$.
+
+3. Selesaikan $\sin x=3/2$.
+
+4. Tentukan semua $x$ dengan $\cos x=\sqrt3/2$.
+
+5. Tentukan semua $x$ dengan $\cos x=1$.
+
+6. Selesaikan $\cos x=-1$ pada $[-2\pi,2\pi]$.
+
+7. Selesaikan $\tan x=\sqrt3$ pada $[-\pi,\pi]$.
+
+8. Selesaikan $\tan x=0$ pada $[0,2\pi]$.
+
+9. Selesaikan $\sin x=0$ pada $(-\pi,\pi]$.
+
+10. Selesaikan $\sin x=-1/2$ pada $[0,4\pi)$.
+
+11. Selesaikan $\cos(2x)=0$ pada $[0,\pi]$.
+
+12. Tentukan semua solusi $\sin(2x+\pi/3)=1$.
+
+13. Tentukan semua solusi $\cos(-3x+\pi/6)=1/2$.
+
+14. Selesaikan $\tan(3x-\pi/4)=1$ pada $[0,\pi/2]$.
+
+15. Selesaikan $\sin(0x+\pi/3)=\sqrt3/2$ dan jelaskan kasusnya.
+
+**Tingkat B — persamaan aljabar trigonometri serta domain.**
+
+16. Selesaikan $2\sin^2x-3\sin x+1=0$ pada $[0,2\pi)$.
+
+17. Selesaikan $\cos^2x-\cos x-2=0$ pada $[0,2\pi)$.
+
+18. Selesaikan $\tan^2x-3=0$ pada $[0,2\pi)$.
+
+19. Selesaikan $\sin^2x=1/4$ pada $[-\pi,\pi]$.
+
+20. Selesaikan $\sin(2x)=\sin x$ pada $[0,2\pi)$ tanpa membagi dengan $\sin x$.
+
+21. Selesaikan $1-2\cos^2x=0$ pada $[0,2\pi]$.
+
+22. Selesaikan $\sin x/\cos x=0$ pada $[0,2\pi]$.
+
+23. Selesaikan $(1-\sin^2x)/\cos x=0$.
+
+24. Selesaikan $\sec x=2$ dan nyatakan domain awal.
+
+25. Selesaikan $\csc x=-\sqrt2$ pada $[0,2\pi)$.
+
+26. Selesaikan $\cot x=0$ pada $[0,2\pi]$ menggunakan definisi $\cos x/\sin x$.
+
+27. Mengapa $\cos x=1/2$ tidak ekuivalen dengan $\cos^2x=1/4$?
+
+**Tingkat C — cabang, nilai utama dan sudut nonistimewa.**
+
+28. Hitung $\arcsin(1)$, $\arcsin(-1)$, dan $\arcsin(0)$.
+
+29. Hitung $\arccos(-1)$, $\arccos(0)$, dan $\arccos(1)$.
+
+30. Hitung $\arcsin(-\sqrt2/2)$ dan $\arccos(-\sqrt2/2)$.
+
+31. Hitung $\arctan(-1)$ dan $\arctan(\sqrt3)$.
+
+32. Tentukan domain dan citra $\arcsin(3x)$.
+
+33. Tentukan domain dan citra $\arccos(1-2x)$.
+
+34. Tentukan domain dan citra $\arctan(5x-1)$.
+
+35. Selesaikan $\sin x=0.3$ untuk semua real tanpa pembulatan sudut.
+
+36. Selesaikan $\cos x=-2/7$ untuk semua real.
+
+37. Selesaikan $\tan(4x)=5$ untuk semua real.
+
+**Tingkat D — lipatan dan komposisi invers.**
+
+38. Hitung $\arcsin(\sin(7\pi/6))$.
+
+39. Hitung $\arcsin(\sin(-5\pi/6))$.
+
+40. Hitung $\arccos(\cos(7\pi/4))$.
+
+41. Hitung $\arccos(\cos(-4\pi/3))$.
+
+42. Hitung $\arctan(\tan(11\pi/6))$.
+
+43. Apakah $\arctan(\tan(3\pi/2))$ mempunyai nilai?
+
+44. Hitung $\cos(\arcsin(-5/13))$ dan $\tan(\arcsin(-5/13))$.
+
+45. Hitung $\sin(\arccos(-8/17))$ dan $\tan(\arccos(-8/17))$.
+
+46. Hitung $\sin(\arctan(-3/4))$ dan $\cos(\arctan(-3/4))$.
+
+47. Tentukan domain $\tan(\arcsin x)$ dan $\tan(\arccos x)$.
+
+48. Hitung $\sec(\arctan 2)$ dan tentukan domain $\csc(\arctan x)$.
+
+49. Selesaikan $\arcsin(3x)=\pi/3$.
+
+50. Selesaikan $\arccos(2x)=3\pi/2$.
+
+51. Selesaikan $\arctan(x^2-3)=\pi/4$.
+
+52. Selesaikan $\arcsin x+\arccos x=\pi/2$.
+
+53. Hitung $\arcsin(\cos(5\pi/3))$ dan jelaskan mengapa bukan langsung $\pi/2-5\pi/3$.
+
+54. Jika $\cos(\arcsin u)=1/2$, temukan seluruh u real yang sah.
+
+#### 13. Pembahasan latihan
+
+1. Pilih $\alpha=\pi/4$. Solusi $x=\pi/4+2k\pi$ atau $3\pi/4+2k\pi$, $k\in\mathbb Z$.
+
+2. Cabang utama $-\pi/2$. Kedua keluarga berimpit; solusi $x=-\pi/2+2k\pi$.
+
+3. Tidak ada solusi real karena citra sinus $[-1,1]$.
+
+4. $x=\pm\pi/6+2k\pi$, $k\in\mathbb Z$.
+
+5. $x=2k\pi$, karena dua keluarga acuan nol berimpit.
+
+6. Keluarga $x=\pi+2k\pi$. Dalam interval, hanya $-\pi,\pi$.
+
+7. Keluarga $x=\pi/3+k\pi$. Solusi dalam interval $-2\pi/3,\pi/3$.
+
+8. Keluarga $k\pi$. Solusi $0,\pi,2\pi$, semua mempunyai kosinus nonnol.
+
+9. Keluarga $k\pi$. Ujung $-\pi$ tidak termasuk, ujung $\pi$ termasuk. Solusi $0,\pi$.
+
+10. Dua keluarga $-\pi/6+2k\pi$ dan $7\pi/6+2k\pi$. Solusi $7\pi/6,11\pi/6,19\pi/6,23\pi/6$.
+
+11. $2x=\pi/2+k\pi$, sehingga $x=\pi/4+k\pi/2$. Solusi $\pi/4,3\pi/4$.
+
+12. $2x+\pi/3=\pi/2+2k\pi$. Maka $x=\pi/12+k\pi$.
+
+13. Argumen $\pm\pi/3+2k\pi$. Pecahkan: $x=-\pi/18-2k\pi/3$ atau $\pi/6-2k\pi/3$. Dengan mengganti indeks, periode antarsolusi dapat ditulis positif $2\pi/3$.
+
+14. $3x-\pi/4=\pi/4+k\pi$ memberi $x=\pi/6+k\pi/3$. Solusi $\pi/6,\pi/2$, keduanya membuat tangen argumen terdefinisi.
+
+15. Ruas kiri konstan dan sama dengan target. Seluruh real merupakan solusi; tidak ada satu keluarga periode dasar yang perlu ditentukan.
+
+16. Substitusi $u=\sin x$. Faktor $(2u-1)(u-1)=0$. Jadi sinus $1/2$ atau 1. Solusi $\pi/6,\pi/2,5\pi/6$.
+
+17. Faktor $(u-2)(u+1)=0$ dengan $u=\cos x$. Akar 2 tidak berada dalam citra; $u=-1$ memberi $x=\pi$.
+
+18. Tangen $\pm\sqrt3$. Solusi $\pi/3,2\pi/3,4\pi/3,5\pi/3$, dengan kosinus nonnol.
+
+19. $\sin x=\pm1/2$. Solusi $-5\pi/6,-\pi/6,\pi/6,5\pi/6$.
+
+20. $2\sin x\cos x=\sin x$ memberi $\sin x(2\cos x-1)=0$. Solusi $0,\pi$ atau $\pi/3,5\pi/3$.
+
+21. $\cos x=\pm1/\sqrt2$. Solusi $\pi/4,3\pi/4,5\pi/4,7\pi/4$.
+
+22. Domain $\cos x\ne0$. Karena pecahan nol iff pembilang nol, solusi $0,\pi,2\pi$.
+
+23. Domain $\cos x\ne0$. Pembilang $\cos^2x$, sehingga ekspresi sama dengan $\cos x$ hanya pada domain tersebut. Akar $\cos x=0$ terlarang; tidak ada solusi.
+
+24. Domain $\cos x\ne0$. Persamaan setara $\cos x=1/2$; semua solusi $x=\pm\pi/3+2k\pi$ sah.
+
+25. Domain $\sin x\ne0$. Persamaan setara $\sin x=-1/\sqrt2$, memberi $5\pi/4,7\pi/4$.
+
+26. Domain $\sin x\ne0$; pembilang nol pada $\pi/2,3\pi/2$. Keduanya sah, walaupun tangen tidak terdefinisi di sana.
+
+27. Penguadratan menghilangkan tanda. Misalnya $x=2\pi/3$ memenuhi persamaan kuadrat tetapi kosinusnya -1/2, bukan 1/2.
+
+28. $\pi/2,-\pi/2,0$. Kedua ujung domain arcsinus termasuk.
+
+29. $\pi,\pi/2,0$.
+
+30. Arcsinus $-\pi/4$ pada cabang kanan, arccos $3\pi/4$ pada cabang atas.
+
+31. $-\pi/4$ dan $\pi/3$, keduanya dalam $(-\pi/2,\pi/2)$.
+
+32. Syarat $-1\le3x\le1$ memberi domain $[-1/3,1/3]$. Argumen mencakup $[-1,1]$, sehingga citra sudut $[-\pi/2,\pi/2]$.
+
+33. Syarat $-1\le1-2x\le1$ memberi $0\le x\le1$. Citra $[0,\pi]$.
+
+34. Argumen afin mencakup semua real, jadi domain $\mathbb R$, citra $(-\pi/2,\pi/2)$.
+
+35. Ambil $\alpha=\arcsin(3/10)$. Solusi $\alpha+2k\pi$ atau $\pi-\alpha+2k\pi$.
+
+36. Ambil $\beta=\arccos(-2/7)$. Solusi $x=\pm\beta+2k\pi$.
+
+37. $4x=\arctan5+k\pi$ memberi $x=(\arctan5)/4+k\pi/4$.
+
+38. Sinus $-1/2$, maka hasil $-\pi/6$ pada cabang utama.
+
+39. Sinus $-1/2$, keluaran $-\pi/6$. Sudut asal di luar cabang.
+
+40. Kurangi putaran: $u=7\pi/4>\pi$, sehingga hasil $2\pi-u=\pi/4$.
+
+41. Tambah satu putaran untuk mendapat $u=2\pi/3$ dalam cabang. Hasil $2\pi/3$.
+
+42. Kurangi $2\pi$ sehingga sudut $-\pi/6$ berada dalam cabang. Hasil $-\pi/6$.
+
+43. Tidak. Sudut adalah larangan tangen; komposisi berhenti di langkah pertama.
+
+44. Kosinus positif $\sqrt{1-25/169}=12/13$. Tangen $(-5/13)/(12/13)=-5/12$.
+
+45. Sinus nonnegatif $\sqrt{1-64/289}=15/17$. Tangen $-15/8$.
+
+46. Normalisasi sinar $(1,-3/4)$ berpanjang $5/4$. Sinus $-3/5$, kosinus $4/5$.
+
+47. Pertama $(-1,1)$ karena kosinus nol pada ujung arcsinus. Kedua $[-1,1]\setminus\{0\}$ karena arccos 0 adalah $\pi/2$.
+
+48. Secan $\sqrt{1+2^2}=\sqrt5$. Cosekan $\sqrt{1+x^2}/x$ memiliki domain $\mathbb R\setminus\{0\}$.
+
+49. Domain $[-1/3,1/3]$. Ambil sinus secara ekuivalen karena target dalam cabang: $3x=\sqrt3/2$. Solusi $x=\sqrt3/6$.
+
+50. Tidak ada solusi: citra arccos $[0,\pi]$, sehingga target di luar cabang.
+
+51. Target dalam cabang; $x^2-3=1$, sehingga $x=\pm2$. Domain awal seluruh real, keduanya sah.
+
+52. Identitas berlaku untuk semua $x\in[-1,1]$. Di luar interval kedua fungsi tidak terdefinisi. Jadi solusi tepat $[-1,1]$.
+
+53. Kosinus $1/2$, jadi keluaran $\pi/6$. Rumus langsung akan memberi $-7\pi/6$, di luar cabang arcsinus; perlu lipatan.
+
+54. Domain $[-1,1]$. Persamaan $\sqrt{1-u^2}=1/2$ setara dengan $u^2=3/4$ karena kedua ruas nonnegatif. Solusi $u=\pm\sqrt3/2$; keduanya sah.
+
+#### 14. Evaluasi mandiri
+
+Kerjakan tanpa membaca pembahasan. Untuk setiap persamaan, tulis domain, metode, himpunan solusi, pembatasan interval apabila ada, dan alasan pemeriksaan kandidat. Untuk invers, nyatakan cabang yang dipakai.
+
+1. Selesaikan $\sin(2x-\pi/6)=-1/2$ pada $[0,2\pi)$.
+
+2. Selesaikan $\cos^2x+\cos x=0$ pada $[-\pi,\pi]$. Jelaskan duplikasi ujungnya.
+
+3. Selesaikan $\sin(2x)=2\cos x$ pada $[0,2\pi)$.
+
+4. Selesaikan $\frac{\sin x\cos x}{\sin x}=1$ pada domain semula.
+
+5. Buktikan $\tan x=\tan\alpha$ iff $x=\alpha+k\pi$ jika kedua tangen terdefinisi.
+
+6. Tentukan domain/citra $\arcsin x$, $\arccos x$, dan $\arctan x$. Jelaskan mengapa restriksi domain trig dan pemilihan kodomain yang sama dengan citra menghasilkan invers yang unik.
+
+7. Hitung $\arcsin(\sin(13\pi/6))$, $\arccos(\cos(-7\pi/6))$, serta $\arctan(\tan(-5\pi/6))$.
+
+8. Cari $\sin(\arccos(-12/13))$ dan $\tan(\arccos(-12/13))$. Terangkan pilihan tanda.
+
+9. Selesaikan $\cos(\arctan x)=1/3$ pada real. Tunjukkan bahwa penguadratan tidak memperkenalkan akar palsu di sini.
+
+10. Selesaikan $\sin(3x+\pi/4)=1/5$ pada seluruh real dan nyatakan bentuk eksaknya.
+
+#### 15. Pembahasan evaluasi dan audit sumber
+
+1. Argumen $-\pi/6+2k\pi$ atau $7\pi/6+2k\pi$. Maka $x=k\pi$ atau $2\pi/3+k\pi$. Di interval: $0,2\pi/3,\pi,5\pi/3$.
+
+2. Faktorkan $\cos x(\cos x+1)=0$. Untuk kosinus 0, solusi $-\pi/2,\pi/2$; untuk kosinus -1, solusi $-\pi,\pi$. Kedua ujung adalah masukan berbeda dan keduanya termasuk interval.
+
+3. Bentuk $2\sin x\cos x-2\cos x=2\cos x(\sin x-1)=0$. Kosinus nol memberi $\pi/2,3\pi/2$, sedangkan sinus 1 memberi $\pi/2$ yang sudah ada. Himpunan akhir $\{\pi/2,3\pi/2\}$.
+
+4. Domain $\sin x\ne0$. Sederhanakan menjadi $\cos x=1$ hanya pada domain tersebut. Kandidat $2k\pi$ membuat sinus nol, sehingga semua ditolak. Tidak ada solusi.
+
+5. Kalikan silang dengan dua kosinus yang nonnol: $\sin x\cos\alpha-\cos x\sin\alpha=0$. Maka $\sin(x-\alpha)=0$, sehingga $x-\alpha=k\pi$. Sebaliknya, penambahan kelipatan $\pi$ mengubah sinus dan kosinus dengan faktor tanda sama dan mempertahankan kosinus nonnol.
+
+6. Sinus dibatasi ke $[-\pi/2,\pi/2]$ dan kosinus ke $[0,\pi]$. Keduanya bijektif ke $[-1,1]$, sehingga invers berdomain $[-1,1]$ dan bercitra interval asal masing-masing. Tangen dibatasi ke $(-\pi/2,\pi/2)$, bijektif ke real; invers berdomain real dan bercitra interval terbuka. Keunikan diperoleh karena satu titik/arah untuk tiap nilai pada setengah lingkaran atau arah kanan.
+
+7. Pertama sudut ekuivalen $\pi/6$ dalam cabang. Kedua kurangi modulo $2\pi$ menjadi $5\pi/6$ dalam cabang. Ketiga tambahkan $\pi$ menjadi $\pi/6$ dalam cabang. Jadi hasil berturut-turut $\pi/6,5\pi/6,\pi/6$.
+
+8. Arccos negatif berada di kuadran kedua; sinus nonnegatif. Nilai $\sqrt{1-144/169}=5/13$. Tangen $(5/13)/(-12/13)=-5/12$.
+
+9. Gunakan $1/\sqrt{1+x^2}=1/3$. Kedua ruas positif, sehingga $\sqrt{1+x^2}=3$ ekuivalen dengan $1+x^2=9$. Maka $x=\pm2\sqrt2$. Substitusi memberi penyebut 3, sehingga keduanya sah.
+
+10. Ambil $\alpha=\arcsin(1/5)$, maka $3x+\pi/4=\alpha+2k\pi$ atau $\pi-\alpha+2k\pi$. Hasil $x=(\alpha-\pi/4)/3+2k\pi/3$ atau $x=(3\pi/4-\alpha)/3+2k\pi/3$. Tidak perlu membulatkan $\alpha$.
+
+##### Audit cakupan dan sumber
+
+- **PC08.05:** Bagian 1–5 mencakup domain persamaan, bukti semua solusi sinus/kosinus/tangen, pembatasan interval melalui indeks dan ujung, argumen linear, kasus konstanta, substitusi polinomial, faktor nol tanpa pembagian yang menghilangkan akar, penguadratan dan pemeriksaan kandidat, fungsi resiprokal dan perbedaan domain kotangen.
+- **PC08.06:** Bagian 6–7 mencakup cabang utama arcsin/arccos/arctan, bijektivitas cabang melalui geometri lingkaran, domain/citra terseleksi, refleksi grafik, notasi invers berbeda dari resiprokal, serta penyelesaian dengan sudut nonistimewa.
+- **PC08.07:** Bagian 8–10 mencakup komposisi dua arah dengan tipe yang benar, formula lipatan untuk ketiga invers, titik ujung dan larangan tangen, rumus campuran sinus/kosinus/tangen dan resiprokal, tanda cabang, hubungan antarinvers serta persamaan yang melibatkan fungsi arc dan verifikasi kandidat.
+- **Bukti sumber:** R1 §§11.3–11.6 hlm. 264–280 (PDF Library 280–296), §14.2 hlm. 351–359 (PDF 367–375); R4 Bab 4 hlm. 60–74 (PDF 79–93); R3 Pendahuluan 1 hlm. 10–17 (PDF 17–24) dibaca ulang. R7 VI §1 hlm. 273–289 telah diaudit melalui OCR penuh oleh tim pada fase pemetaan. Transkripsi R3 hlm. 15 tentang ujung domain arcsinus kurang jelas; cabang dan kedua ujungnya ditetapkan dengan bukti lingkaran satuan, bukan dugaan berdasarkan OCR. Identitas rumus, contoh dan latihan merupakan pengembangan orisinal.
+- Ada 54 latihan bertingkat dan 10 evaluasi, semua dengan pembahasan terpisah. Limit trigonometri, estimasi menuju kalkulus, dan turunan invers tidak diklaim telah diselesaikan.
+
+### Bab PC 8.1 D — Estimasi trigonometri dan evaluasi identitas, persamaan, serta invers
+
+> **Pertanyaan utama:** bagaimana kita membuktikan bahwa sebuah pendekatan trigonometri cukup akurat tanpa menganggap gambar atau kalkulator sebagai bukti?
+
+Bagian A–C telah membangun identitas, rumus penjumlahan sudut, kategori solusi persamaan, dan cabang invers. Kita sekarang memakai hasil tersebut untuk memperoleh **batas galat** (batas terhadap selisih nilai yang sebenarnya dan nilai pendekatan).
+
+Istilah *estimasi* berarti penilaian atau perkiraan, sedangkan *galat* adalah selisih antara hasil sebenarnya dan hasil yang kita gunakan sebagai pendekatan. Dalam matematika, sebuah perkiraan lebih bernilai jika disertai alasan mengapa galatnya tidak melebihi batas tertentu.
+
+Kita belum menyusun teori limit dan turunan. Fokus bagian ini adalah ketaksamaan yang sah pada masukan tertentu. Jangan mengganti ketaksamaan berhingga dengan pernyataan limit umum tanpa menjelaskan langkah tambahannya.
+
+#### 1. Ketaksamaan dari geometri lingkaran
+
+Ambil lingkaran berjari-jari 1, pusat O=(0,0). Titik A=(1,0), dan titik B pada sudut x terhadap sumbu mendatar, dengan $0<x<\pi/2$.
+
+Tarik garis singgung lingkaran di A, yaitu garis dengan absis 1. Sinar OB memotong garis ini di titik C. Dengan koordinat $B=(\cos x,\sin x)$, titik C adalah $(1,\tan x)$.
+
+Tiga daerah berada dalam hubungan inklusi yang ketat:
+
+1. Segitiga OAB berada dalam sektor OAB.
+2. Sektor OAB berada dalam segitiga OAC.
+
+Bagian-bagian ini tidak sama luas ketika sudut berada ketat di antara 0 dan $\pi/2$. Luas segitiga pertama ialah setengah tinggi B, yaitu $\frac12\sin x$. Luas sektor dalam radian ialah $\frac12x$. Luas segitiga luar ialah $\frac12\tan x$.
+
+```math
+\frac12\sin x<\frac12x<\frac12\tan x.
+```
+
+Kalikan dua.
+
+```math
+\sin x<x<\tan x
+\qquad(0<x<\pi/2).
+```
+
+Ketaksamaan ini bergantung pada penggunaan **radian**. Jika x adalah angka dalam derajat, luas sektor tidak sama dengan x/2. Maka bentuk ketaksamaan tidak boleh diterapkan tanpa konversi.
+
+##### 1.1 Mengubah batas tersebut untuk hasil bagi
+
+Pada interval ini, $\cos x>0$. Gunakan $\tan x=\sin x/\cos x$. Dari $x<\tan x$, kita memperoleh $\cos x<\sin x/x$. Dari $\sin x<x$, hasil bagi itu kurang dari 1.
+
+```math
+\cos x<\frac{\sin x}{x}<1
+\qquad(0<x<\pi/2).
+```
+
+Untuk x negatif dengan $-\pi/2<x<0$, sifat sinus ganjil memberi
+
+```math
+\frac{\sin(-x)}{-x}=\frac{\sin x}{x}.
+```
+
+Kosinus genap. Dengan demikian batas yang sama berlaku untuk semua $0<|x|<\pi/2$.
+
+Jangan menyisipkan x=0 dalam hasil bagi tersebut. Pembilang dan penyebut keduanya nol di situ; bentuk $0/0$ tidak didefinisikan. Nilai pendekatan 1 bukan hasil membagi 0 dengan 0.
+
+Ketaksamaan ini berhubungan dengan teorema apit dalam kalkulus. Dua fungsi batas dapat mendekati nilai sama, memaksa fungsi di antaranya mendekati nilai tersebut. Bukti umum teorema dan penerapan limit formal tetap ditempatkan di Calculus I. Di sini kita membangun perangkat aljabar untuk mengukur kedekatan.
+
+#### 2. Menghasilkan batas galat eksplisit
+
+Dari rumus sudut ganda,
+
+```math
+1-\cos x=2\sin^2(x/2).
+```
+
+Untuk $|x|<\pi$, berlaku $|\sin(x/2)|\le|x|/2$ dari kaitan segitiga dan busur tadi, termasuk x=0.
+
+Maka
+
+```math
+0\le1-\cos x\le \frac{x^2}{2}.
+```
+
+Ini berarti pada rentang sudut kecil, mengganti kosinus dengan 1 memiliki galat yang dikendalikan kuadrat x.
+
+Gabungkan batas hasil bagi dari Bagian 1 dengan ketaksamaan tersebut.
+
+```math
+0\le 1-\frac{\sin x}{x}\le 1-\cos x
+\le \frac{x^2}{2},
+\qquad 0<|x|<\frac\pi2.
+```
+
+Karena $x\ne0$, kalikan besaran galat dengan $|x|$.
+
+```math
+|\sin x-x|
+=|x|\left|\frac{\sin x}{x}-1\right|
+\le\frac{|x|^3}{2}.
+```
+
+Jadi mengganti sinus x dengan x pada sudut kecil mempunyai batas galat absolut kubik. Kita tidak mengklaim koefisien 1/2 adalah batas terbaik. Deret Taylor akan menghasilkan estimasi yang lebih tajam di domain kalkulus.
+
+##### 2.1 Contoh pemakaian toleransi
+
+Kita ingin menghitung $\sin0.06$ radian tanpa kalkulator trigonometri. Gunakan pendekatan 0,06. Batas galatnya
+
+```math
+\frac{0.06^3}{2}=0.000108.
+```
+
+Jadi nilai sebenarnya berada di antara 0,059892 dan 0,060108. Karena x positif dan $\sin x<x$, batas atas dapat diperketat menjadi 0,06.
+
+Kita tidak mengetahui digit persis dari sinus tanpa alat atau pendekatan tambahan. Namun, kita mempunyai jaminan tentang rentang nilainya.
+
+Untuk kosinus pada x=0,04 radian, galat memakai nilai 1 paling besar $0.04^2/2=0.0008$. Maka
+
+```math
+0.9992\le\cos0.04\le1.
+```
+
+Jika kita diminta galat mutlak kurang dari $0.001$ bagi pendekatan $\cos x\approx1$, cukup memilih $|x|<\sqrt{0.002}$ dengan tetap berada pada rentang valid. Ini cara memilih masukan berdasarkan toleransi, bukan mencoba beberapa sudut sampai kalkulator terlihat cocok.
+
+##### 2.2 Batas perubahan lintas sudut
+
+Dari identitas selisih kosinus dan sinus, kita dapat memperoleh taksiran antara dua sudut yang tidak harus dekat 0.
+
+```math
+\begin{aligned}
+\sin u-\sin v
+&=2\cos\left(\frac{u+v}{2}\right)
+\sin\left(\frac{u-v}{2}\right),\\
+\cos u-\cos v
+&=-2\sin\left(\frac{u+v}{2}\right)
+\sin\left(\frac{u-v}{2}\right).
+\end{aligned}
+```
+
+Faktor sinus atau kosinus dari setengah jumlah sudut memiliki magnitudo paling besar 1.
+
+Untuk setiap real h, berlaku $|\sin h|\le|h|$: jika $|h|<\pi/2$, gunakan pembuktian geometri; jika $|h|\ge\pi/2>1$, gunakan $|\sin h|\le1\le|h|$.
+
+Dengan mengambil nilai mutlak,
+
+```math
+|\sin u-\sin v|\le|u-v|,
+\qquad
+|\cos u-\cos v|\le|u-v|.
+```
+
+Sifat ini disebut batas *Lipschitz* dengan konstanta 1, menurut nama Rudolf Lipschitz. Maknanya konkret: perubahan keluaran tidak melebihi besar perubahan argumen (dalam radian).
+
+Contoh: bila sudut yang kita ukur $u$ berbeda dari sudut aktual v tidak lebih dari 0,002 radian, galat sinus dan kosinus akibat selisih sudut tersebut tidak melebihi 0,002. Ini bukan analisis seluruh galat alat ukur; hanya pengaruh galat argumen pada fungsi ideal.
+
+#### 3. Hasil bagi dan perilaku dekat nol
+
+##### 3.1 Skala argumen
+
+Ambil bilangan real tetap k. Jika k=0 dan $x\ne0$, maka $\sin(kx)/x=0$. Jika k taknol, kita dapat menuliskan
+
+```math
+\frac{\sin(kx)}x=k\frac{\sin(kx)}{kx}.
+```
+
+Bila $0<|kx|<\pi/2$, batas dari Bagian 2 memberi
+
+```math
+\left|\frac{\sin(kx)}x-k\right|
+\le \frac{|k|^3x^2}{2}.
+```
+
+Semakin kecil x, semakin kecil batas galat untuk parameter k tetap.
+
+Contoh k=-4 dan x=0,01 memberi
+
+```math
+\left|\frac{\sin(-4x)}x+4\right|
+\le32x^2=0.0032.
+```
+
+Membagi dengan x tidak menghapus tanda k. Konstanta k negatif menghasilkan hasil bagi yang dekat dengan k, bukan |k|.
+
+##### 3.2 Rasio dua sinus
+
+Untuk a dan b tetap dengan $b\ne0$, ambil x taknol dan cukup kecil sehingga $|ax|,|bx|<\pi/2$. Jika a=0, pembilang nol. Jika a taknol, bentuk rasio adalah
+
+```math
+\frac{\sin(ax)}{\sin(bx)}
+=\frac ab\cdot
+\frac{\sin(ax)/(ax)}{\sin(bx)/(bx)}.
+```
+
+Kedua hasil bagi terakhir dekat 1 berdasarkan batas kuadrat sebelumnya. Kita harus memastikan penyebut di ruas kanan tidak mendekati nol.
+
+Jika $|bx|\le1$, maka
+
+```math
+\frac{\sin(bx)}{bx}\ge1-\frac{b^2x^2}{2}\ge\frac12.
+```
+
+Definisikan $U=\sin(ax)/(ax)$ dan $V=\sin(bx)/(bx)$. Dengan syarat tadi,
+
+```math
+\left|\frac UV-1\right|
+=\frac{|U-V|}{|V|}
+\le2\left(|U-1|+|V-1|\right)
+\le(a^2+b^2)x^2.
+```
+
+Hasilnya sebuah batas eksplisit:
+
+```math
+\left|\frac{\sin(ax)}{\sin(bx)}-\frac ab\right|
+\le \left|\frac ab\right|(a^2+b^2)x^2.
+```
+
+Ini berlaku ketika semua pembagi sah. Kita tidak boleh menggunakan rasio jika b=0 atau jika x merupakan salah satu titik nol penyebut.
+
+##### 3.3 Pangkat dan rasionalisasi identitas
+
+Identitas
+
+```math
+\frac{1-\cos x}{x^2}
+=\frac12\left(\frac{\sin(x/2)}{x/2}\right)^2
+\qquad (x\ne0)
+```
+
+menunjukkan mengapa hasil bagi tersebut dekat 1/2 untuk sudut kecil, bukan 0. Kuadrat di pembilang membuat perilakunya berbeda dengan $(1-\cos x)/x$.
+
+Ambil $z=x/2$. Untuk $0<|x|<\pi$, nilai $W=\sin z/z$ berada antara $\cos z$ dan 1, sehingga $0<W\le1$. Maka
+
+```math
+\left| \frac12 W^2-\frac12\right|
+=\frac12(1-W)(1+W)
+\le1-W
+\le\frac{x^2}{8}.
+```
+
+Sebaliknya,
+
+```math
+\left|\frac{1-\cos x}{x}\right|
+\le \frac{|x|}{2}.
+```
+
+Bentuk pertama mendekati 1/2 dengan batas galat kuadrat, yang kedua mendekati nol dengan batas galat linear.
+
+Periksa domain: kedua hasil bagi tidak terdefinisi di x=0. Kita belum mengatakan bahwa nilai fungsi di titik itu ada.
+
+##### 3.4 Osilasi dikalikan faktor kecil
+
+Pada PC 7, kita melihat $\sin(1/x)$ berosilasi sangat rapat dekat nol dan tidak mempunyai satu nilai pendekatan. Sebagai contoh baru, ambil $F(x)=x^4\cos(3/x)$ untuk x taknol.
+
+Karena kosinus terbatas,
+
+```math
+|F(x)|\le |x|^4.
+```
+
+Jadi jika toleransi $\varepsilon>0$, pilih $0<|x|<\varepsilon^{1/4}$. Magnitudo hasil akan di bawah epsilon, tidak peduli seberapa cepat argumen kosinus berubah.
+
+Kesimpulan ini tidak mengikuti hanya dari tampilan kurva. Kita memiliki batas yang berlaku untuk semua masukan dalam interval tertusuk tersebut. Istilah interval tertusuk berarti titik tengahnya dikeluarkan.
+
+Jika faktor kecil tidak menuju nol, hasil dapat berbeda. Fungsi $2+\sin(1/x)$ tetap berosilasi antara 1 dan 3; garis tengah 2 tidak menjadi satu hasil pendekatan. Dua barisan berbeda membuktikan kegagalan tersebut seperti pada PC 7.
+
+#### 4. Latihan estimasi
+
+Latihan berikut menguji batas, bukan menghitung digit lengkap fungsi trig. Nyatakan domain setiap hasil bagi.
+
+1. Buktikan $0<\sin h<h<\tan h$ untuk $0<h<\pi/2$ melalui luas daerah. Jelaskan titik di mana ketaksamaan tidak boleh dipakai ketat.
+2. Berikan batas galat $\sin 0.2\approx0.2$.
+3. Berikan interval yang dijamin memuat $\cos 0.1$.
+4. Pilih rentang |x| agar galat $\sin x\approx x$ kurang dari 0,0005 menggunakan batas kubik.
+5. Untuk $u=0.31$ dan $v=0.32$, beri batas galat $|\cos u-\cos v|$ tanpa menghitung kedua kosinus.
+6. Sudut terukur melenceng paling besar 0,004 radian. Berapa batas galat pada $3\sin x+2$ akibat selisih argumen itu?
+7. Beri batas galat $\sin(5x)/x$ terhadap 5 pada x=0,02.
+8. Beri batas galat $\sin(-2x)/x$ terhadap -2 pada $x=0.01$.
+9. Gunakan estimasi bagian 3.2 untuk membatasi galat $\sin(2x)/\sin(3x)$ terhadap 2/3 pada $x=0.01$.
+10. Mengapa $\sin(2x)/\sin(0x)$ tidak dapat dianalisis melalui rumus rasio tadi?
+11. Tunjukkan $(1-\cos x)/x^2$ berada dekat 1/2; beri batas pada x=0,08.
+12. Beri batas $|(1-\cos x)/x|$ ketika $0<|x|<0.03$.
+13. Buktikan $|\sin u-\sin v|\le|u-v|$ menggunakan rumus jumlah ke produk.
+14. Beri toleransi masukan agar $|x^2\sin(5/x)|<0.0001$.
+15. Untuk $\sqrt{|x|}\cos(1/x)$, pilih rentang x taknol agar nilai absolut kurang dari 0,02.
+16. Berikan dua barisan menuju nol yang menunjukkan $\cos(4/x)$ tidak memiliki nilai pendekatan tunggal.
+17. Jelaskan kesalahan pada klaim $\sin0/0=1$.
+18. Jelaskan mengapa $\sin 30^\circ\approx30$ bukan pemakaian sah dari $\sin x\approx x$.
+19. Dengan radian, beri batas galat $|4\sin(2x)-8x|$ bila $|x|<0.05$.
+20. Untuk $x>0$, tunjukkan bahwa $|\sin(1/x)|\le1/x$. Pilih x agar magnitudo kurang dari $10^{-3}$, dan jelaskan perbedaan dari osilasi ketika x dekat nol.
+
+#### 5. Pembahasan latihan estimasi
+
+1. Segitiga dalam luas $\sin h/2$, sektor $h/2$, segitiga luar $\tan h/2$. Inklusi ketat pada interval yang diminta. Pada h=0 kedua luas pertama nol dan ketaksamaan ketat gagal; di $\pi/2$ tangen tak terdefinisi.
+2. Batas $0.2^3/2=0.004$; karena x positif dan sin x < x, nilai berada di $[0.196,0.2]$.
+3. $1-0.1^2/2=0.995$, jadi $[0.995,1]$.
+4. Cukup $|x|<(0.001)^{1/3}=0.1$. Pada x=0, pendekatan tepat; gunakan rentang ini dalam syarat sudut kecil.
+5. $|u-v|=0.01$.
+6. Faktor 3 mengalikan galat, translasi 2 tidak menambah galat. Batas 0,012.
+7. Batas $5^3(0.02)^2/2=0.025$. Syarat $0<5x<\pi/2$ terpenuhi.
+8. Batas $2^3(0.01)^2/2=0.0004$. Tanda target -2, bukan +2.
+9. Syarat $|3x|=0.03\le1$ sah. Batas $(2/3)(4+9)(0.01)^2=13/15000\approx0.000866667$.
+10. $\sin(0x)=0$ pada seluruh real. Tidak terdapat masukan sah bagi hasil bagi itu.
+11. Identitas setengah sudut memberi $\frac12(\sin(x/2)/(x/2))^2$. Batas galat $x^2/8$. Pada x=0,08, hasil batas 0,0008.
+12. Batas $|x|/2<0.015$.
+13. $|\sin u-\sin v|=2|\cos((u+v)/2)||\sin((u-v)/2)|\le2|(u-v)/2|=|u-v|$.
+14. Karena hasil tidak melebihi $x^2$, gunakan $0<|x|<0.01$.
+15. Magnitudo tidak melebihi $\sqrt{|x|}$, jadi gunakan $0<|x|<0.0004$.
+16. Pilih $x_n=4/(2\pi n)$ dan $z_n=4/(\pi+2\pi n)$, n bulat positif. Keduanya menuju nol, keluaran cos masing-masing 1 dan -1.
+17. Pada nol, pembagian $0/0$ tak sah. Pernyataan pendekatan 1 berdasar batas untuk x taknol, tidak menetapkan nilai rumus di x=0.
+18. Rumus kecil memakai radian. Sudut 30° adalah $\pi/6$ radian; 30 dalam ukuran derajat bukan argumen yang dapat langsung dipakai. Bahkan $\pi/6$ tidak sangat kecil, sehingga harus periksa batas galat.
+19. Gunakan galat kubik pada $2x$. Hasil paling besar $4|2x|^3/2=16|x|^3<16(0.05)^3=0.002$.
+20. Ketaksamaan global $|\sin h|\le|h|$ memberi $|\sin(1/x)|\le1/x$. Cukup $x>1000$. Ketika x dekat nol, argumen 1/x besar sehingga ketaksamaan ini tidak menyediakan batas kecil; fungsi justru dapat mencapai kedua ekstremum arbitrer dekat nol.
+
+#### 6. Evaluasi integratif PC 8 (24 soal)
+
+Selesaikan seluruh soal utama tanpa melihat kunci. Setiap soal bernilai empat poin; total 96. Empat soal tantangan sesudahnya opsional.
+
+##### Bagian A — identitas, rotasi, dan pembuktian
+
+1. Buktikan $\sin^2x+\cos^2x=1$ dari lingkaran satuan, lalu turunkan $\sec^2x-\tan^2x=1$ dengan domain eksplisit.
+2. Periksa klaim $(\sin x+\cos x)^2=1$. Berikan penyangkal, kemudian cari seluruh x yang membuat persamaan itu benar.
+3. Gunakan hasil kali titik dua vektor satuan pada sudut a dan b untuk menurunkan $\cos(a-b)$. Jelaskan bahwa rumus ini tidak memerlukan asumsi a,b hanya sudut lancip.
+4. Untuk rotasi dengan sudut $2\pi/3$, tulis matriksnya dan terapkan pada titik (4,-2). Periksa jarak kuadrat sebelum dan setelah rotasi.
+5. Buktikan matriks $R_\theta R_{-\theta}$ merupakan identitas. Jelaskan mengapa $R_\theta$ mempertahankan luas berarah, bukan sekadar luas biasa.
+6. Titik P=(4,1) diputar $\pi/2$ terhadap pusat C=(2,-3). Hitung titik akhir dengan translasi ke asal, rotasi dan translasi balik.
+
+##### Bagian B — identitas turunan dan tanda
+
+7. Turunkan $\sin(2x)$ dan dua bentuk $\cos(2x)$ dari rumus jumlah sudut.
+8. Diberi $\sin x=5/13$ dan x pada kuadran II. Hitung $\cos x$, $\sin2x$ dan $\cos2x$.
+9. Diberi $\cos x=-7/25$ dan $3\pi/2<x<2\pi$. Apakah data ini konsisten? Jika tidak, jelaskan sebelum memakai rumus setengah sudut.
+10. Diberi $\cos x=-7/25$, $\pi<x<3\pi/2$. Hitung $\sin(x/2)$ dan $\cos(x/2)$ dengan memastikan tanda yang benar.
+11. Turunkan $2\cos a\sin b=\sin(a+b)-\sin(a-b)$ dengan identitas penjumlahan. Gunakan untuk mengubah $2\cos(5x)\sin(2x)$.
+12. Uraikan $3\cos x-4\sin x$ menjadi $R\cos(x+\phi)$ dengan R positif, dan nyatakan kuadran $\phi$. Tentukan nilai maksimum serta minimum.
+
+##### Bagian C — persamaan dan cabang invers
+
+13. Cari seluruh solusi $\sin x=-\sqrt3/2$ dalam $[0,4\pi]$.
+14. Cari semua solusi real $2\cos^2x-\cos x-1=0$. Tulis solusi di $[-\pi,\pi]$ tanpa duplikasi.
+15. Selesaikan $\tan x=\sin x$ pada $[0,2\pi]$. Jangan membagi dengan sinus sebelum memeriksa kasus nol.
+16. Cari seluruh x real yang memenuhi $\sec x=2\cos x$. Nyatakan larangan awal dan verifikasi.
+17. Tentukan $\arcsin(\sin(7\pi/6))$, $\arccos(\cos(-7\pi/6))$, dan $\arctan(\tan(7\pi/6))$. Jelaskan pilihan cabang.
+18. Tentukan nilai eksak $\cos(\arcsin(-3/5))$, $\sin(\arccos(-5/13))$, dan $\tan(\arccos(-4/5))$.
+
+##### Bagian D — estimasi, domain, serta integrasi konsep
+
+19. Selesaikan $\arcsin(2x)=\arccos(1/2)$. Tentukan syarat domain dan verifikasi solusi.
+20. Tentukan apakah $\arctan(\tan x)=x$ berlaku untuk semua x dalam domain tangen. Beri satu penyangkal, kemudian sebutkan interval utama ketika identitas benar.
+21. Gunakan ketaksamaan pada Bagian 2 untuk memperoleh batas galat $\sin(0.12)\approx0.12$. Jelaskan mengapa radian diperlukan.
+22. Gunakan batas perubahan fungsi untuk memperkirakan galat $5\cos u-5\cos v$ ketika $|u-v|\le0.003$.
+23. Berikan batas galat $\sin(3x)/\sin(2x)$ terhadap $3/2$ pada x=0,01. Nyatakan alasan penyebut tidak nol.
+24. Untuk $H(x)=(1-\cos(2x))/x^2$ pada x taknol dekat 0, tulis kembali menggunakan identitas sudut ganda, perkirakan nilai yang didekati dan berikan batas galat eksplisit pada $0<|x|<0.1$.
+
+#### 7. Tantangan opsional
+
+**T1.** Buktikan $\cos3x=4\cos^3x-3\cos x$, kemudian cari seluruh solusi $\cos3x=\cos x$ di $[0,2\pi]$ dengan pemfaktoran. Bandingkan hasil ketika persamaan diperlakukan sebagai kesamaan dua kosinus.
+
+**T2.** Untuk $f(x)=\arccos(\cos x)$ pada $[-2\pi,2\pi]$, tulis rumus bagian demi bagian dengan interval yang tepat. Jelaskan bagaimana grafik terlipat pada ujung setiap cabang.
+
+**T3.** Buktikan untuk $x\in(-1,1)$,
+
+```math
+\tan(\arcsin x)=\frac{x}{\sqrt{1-x^2}}.
+```
+
+Mengapa interval tidak boleh diperluas ke kedua ujungnya? Jelaskan cara memperoleh invers dari fungsi hasil tersebut dan nyatakan domain serta citranya.
+
+**T4.** Untuk $F(h)=[\sin(a+h)-\sin a]/h$ pada h taknol, gunakan identitas penjumlahan untuk menuliskan F sebagai jumlah dua suku. Dapatkan batas terhadap $\cos a$ pada $0<|h|<\pi/2$ tanpa menggunakan turunan.
+
+#### 8. Pembahasan evaluasi integratif
+
+##### A. Identitas, rotasi, dan pembuktian
+
+1. Titik lingkaran satuan $(\cos x,\sin x)$ berjarak 1 dari asal, sehingga jumlah kuadratnya 1. Pada $\cos x\ne0$, bagi kedua ruas dengan $\cos^2 x$; ruas kiri menjadi $1+\tan^2 x$ dan ruas kanan $\sec^2 x$. Pindahkan $\tan^2 x$. Domain mengecualikan $\pi/2+k\pi$ untuk k bulat.
+
+2. Kembangkan kuadrat ruas kiri, diperoleh $1+2\sin x\cos x$. Pada $x=\pi/4$, hasil 2, bukan 1. Persamaan berlaku ketika $\sin x\cos x=0$, yaitu $x=k\pi/2$ dengan k bulat. Tidak semua x memenuhi; ini persamaan, bukan identitas.
+
+3. Dua vektor adalah $U=(\cos a,\sin a)$ dan $V=(\cos b,\sin b)$. Hasil kali titik didefinisikan sebagai $\cos a\cos b+\sin a\sin b$. Rotasi yang mengirim V ke $(1,0)$ mempertahankan hasil kali titik karena mempertahankan jarak dan panjang. U menjadi vektor arah a-b, sehingga hasil kali baru $\cos(a-b)$. Rotasi sudut berarah berlaku pada seluruh real, dan periodisitas mengurus seluruh putaran.
+
+4. Matriksnya
+
+```math
+R_{2\pi/3}=\begin{pmatrix}
+-1/2&-\sqrt3/2\\
+\sqrt3/2&-1/2
+\end{pmatrix}.
+```
+
+Perkalian menghasilkan $(-2+\sqrt3,\,2\sqrt3+1)$. Kuadrat jaraknya
+
+```math
+(-2+\sqrt3)^2+(2\sqrt3+1)^2
+=(7-4\sqrt3)+(13+4\sqrt3)=20,
+```
+
+sama dengan $4^2+(-2)^2=20$.
+
+5. Tulis $c=\cos\theta$ dan $s=\sin\theta$. Matriks rotasi biasa mempunyai baris $(c,-s)$ dan $(s,c)$; rotasi negatif mempunyai baris $(c,s)$ dan $(-s,c)$. Hasil kali kedua matriks diagonal dengan elemen $c^2+s^2=1$ dan elemen luar diagonal nol. Determinan rotasi juga $c^2+s^2=1$, bukan -1. Karena determinan pasangan vektor setelah transformasi dikalikan determinan rotasi, luas berarah tetap sama.
+
+6. Vektor dari C ke P ialah $(2,4)$. Rotasi positif $\pi/2$ mengubahnya menjadi $(-4,2)$. Tambahkan C sehingga titik akhir $(-2,-1)$. Jarak dari pusat tetap $\sqrt{20}$.
+
+##### B. Identitas turunan dan tanda
+
+7. Substitusi kedua sudut sama memberi $\sin2x=2\sin x\cos x$ dan $\cos2x=\cos^2x-\sin^2x$. Ganti $\sin^2x=1-\cos^2x$ sehingga $\cos2x=2\cos^2x-1$; ganti sebaliknya untuk bentuk $1-2\sin^2x$.
+
+8. Karena kuadran II, kosinus negatif. Dari identitas kuadrat, $\cos x=-12/13$. Maka
+
+```math
+\sin2x=-\frac{120}{169},\qquad
+\cos2x=\frac{144-25}{169}=\frac{119}{169}.
+```
+
+9. Pada kuadran IV, kosinus positif. Data memberi kosinus negatif. Tidak ada x yang memenuhi keduanya; memakai rumus setengah sudut tanpa memeriksa domain akan menghasilkan angka yang tidak merepresentasikan masalah.
+
+10. Karena $\pi/2<x/2<3\pi/4$, sinus positif dan kosinus negatif. Rumus setengah sudut memberi
+
+```math
+\sin(x/2)=\sqrt{\frac{1+7/25}{2}}=\frac45,\quad
+\cos(x/2)=-\sqrt{\frac{1-7/25}{2}}=-\frac35.
+```
+
+11. Kurangkan $\sin(a+b)=\sin a\cos b+\cos a\sin b$ dan $\sin(a-b)=\sin a\cos b-\cos a\sin b$. Hasilnya $2\cos a\sin b$. Ambil a=5x, b=2x: $2\cos5x\sin2x=\sin7x-\sin3x$.
+
+12. Kembangkan $R\cos(x+\phi)=R\cos x\cos\phi-R\sin x\sin\phi$. Samakan koefisien: $R\cos\phi=3$ dan $R\sin\phi=4$, sehingga R=5, $\cos\phi=3/5$, $\sin\phi=4/5$. Pilih $\phi$ pada kuadran I. Nilai maksimum 5 dan minimum -5, karena kosinus mengambil seluruh interval $[-1,1]$.
+
+##### C. Persamaan dan cabang invers
+
+13. Dalam satu putaran, sinus negatif dengan nilai yang diminta pada $4\pi/3$ dan $5\pi/3$. Tambahkan $2k\pi$ dan batasi sampai $4\pi$. Solusinya $4\pi/3,5\pi/3,10\pi/3,11\pi/3$.
+
+14. Dengan u=cos x, polinomial $(2u+1)(u-1)=0$. Maka u=-1/2 atau u=1. Semua real: $x=2k\pi\pm2\pi/3$ atau $x=2k\pi$. Pada $[-\pi,\pi]$, solusi hanya $-2\pi/3,0,2\pi/3$.
+
+15. Domain awal mengecualikan $\pi/2$ dan $3\pi/2$. Kalikan persamaan dengan cos x pada domain sah.
+
+```math
+\sin x=\sin x\cos x
+\quad\Longleftrightarrow\quad
+\sin x(1-\cos x)=0.
+```
+
+Kasus pertama memberi $0,\pi,2\pi$ pada interval. Kasus kedua memberi $0,2\pi$ yang sudah ada. Semua tiga titik berada pada domain dan memenuhi persamaan.
+
+16. Domain $\cos x\ne0$. Kalikan dengan cos x, sehingga $1=2\cos^2 x$. Artinya $\cos x=\pm1/\sqrt2$. Semua solusi dapat ditulis $x=\pi/4+k\pi/2$ dengan k bulat. Pada tiap solusi, cos x taknol, dan $1/\cos x=2\cos x$ dari kuadratnya 1/2.
+
+17. Sinus $7\pi/6$ adalah -1/2; cabang arcsin $[-\pi/2,\pi/2]$ memberi $-\pi/6$. Kosinus $-7\pi/6$ adalah $-\sqrt3/2$; cabang arccos $[0,\pi]$ memberi $5\pi/6$. Tangen $7\pi/6$ adalah $1/\sqrt3$; cabang arctan $(-\pi/2,\pi/2)$ memberi $\pi/6$.
+
+18. Jika $\theta=\arcsin(-3/5)$, kosinus tidak negatif pada cabang utama, jadi $\cos\theta=4/5$. Jika $\phi=\arccos(-5/13)$, sinus tidak negatif, jadi $\sin\phi=12/13$. Untuk $\psi=\arccos(-4/5)$, sinus 3/5 dan kosinus -4/5, sehingga $\tan\psi=-3/4$.
+
+##### D. Estimasi, domain, serta integrasi konsep
+
+19. Domain kiri menuntut $|2x|\le1$, sehingga $x\in[-1/2,1/2]$. Ruas kanan adalah $\pi/3$, terletak dalam citra arcsin. Ambil sinus pada kedua ruas untuk memperoleh $2x=\sqrt3/2$, yaitu $x=\sqrt3/4$. Nilai ini berada dalam domain, dan arcsin dari $\sqrt3/2$ tepat $\pi/3$.
+
+20. Salah. Ambil $x=3\pi/4$. Tangennya -1, sehingga arctan bernilai $-\pi/4$, bukan $3\pi/4$. Persamaan asli benar untuk $-\pi/2<x<\pi/2$, yaitu cabang tangen yang dipakai untuk invers.
+
+21. Batas kubik $0.12^3/2=0.000864$. Nilai sin 0,12 berada di antara 0,119136 dan 0,12. Pembuktian memakai luas sektor berukuran x/2 pada radius satu, yang mensyaratkan angka x dinyatakan dalam radian.
+
+22. $|5\cos u-5\cos v|=5|\cos u-\cos v|\le5|u-v|\le0.015$.
+
+23. Syarat $0<|2x|=0.02<\pi/2$ memastikan sinus penyebut taknol. Batas dari bagian 3.2,
+
+```math
+\frac32(9+4)(0.01)^2=0.00195.
+```
+
+Jadi nilai hasil bagi menyimpang dari 1,5 paling besar 0,00195 menurut batas ini.
+
+24. Karena $1-\cos2x=2\sin^2x$, pada x taknol
+
+```math
+H(x)=2\left(\frac{\sin x}{x}\right)^2.
+```
+
+Tulis $W=\sin x/x$, sehingga $0<W\le1$ dan $1-W\le x^2/2$. Maka
+
+```math
+|H(x)-2|=2(1-W)(1+W)\le2x^2<0.02.
+```
+
+Nilai yang didekati ialah 2, bukan nilai rumus awal di x=0.
+
+#### 9. Pembahasan tantangan opsional
+
+**T1.** Gunakan $\cos3x=\cos(2x+x)=\cos2x\cos x-\sin2x\sin x$. Ganti rumus sudut ganda:
+
+```math
+\cos3x=(2c^2-1)c-2(1-c^2)c
+=4c^3-3c,\qquad c=\cos x.
+```
+
+Persamaan $\cos3x=\cos x$ menjadi $4c^3-4c=4c(c-1)(c+1)=0$. Maka c adalah 0,1,-1. Pada satu putaran tertutup solusi $0,\pi/2,\pi,3\pi/2,2\pi$. Cara lain: kesamaan kosinus berarti $3x=2k\pi\pm x$, sehingga $x=k\pi$ atau $x=k\pi/2$. Gabung keduanya, dengan pembatasan interval, memberi hasil sama.
+
+**T2.** Cabang arccos mengembalikan sudut dari 0 sampai $\pi$. Gunakan periodisitas dan refleksi kosinus:
+
+```math
+f(x)=
+\begin{cases}
+x+2\pi,&-2\pi\le x\le-\pi,\\
+-x,&-\pi\le x\le0,\\
+x,&0\le x\le\pi,\\
+2\pi-x,&\pi\le x\le2\pi.
+\end{cases}
+```
+
+Pada batas bersama, kedua rumus memberi nilai sama. Setiap interval mencitrakan sudut kembali ke $[0,\pi]$ dengan absis yang sesuai pada lingkaran satuan.
+
+**T3.** Jika $\theta=\arcsin x$, maka $\sin\theta=x$ dan $\cos\theta=\sqrt{1-x^2}$ karena kosinus positif untuk $-1<x<1$ pada cabang itu. Ambil hasil bagi untuk mendapatkan rumus. Pada $x=\pm1$, $\cos\theta=0$, sehingga tangen tidak sah.
+
+Fungsi yang dicari adalah komposisi naik ketat dari arcsin pada $(-1,1)$ ke $(-\pi/2,\pi/2)$ lalu tangen ke seluruh real, sehingga bijektif. Invers untuk y real dapat diperoleh dengan $\sin(\arctan y)=y/\sqrt{1+y^2}$. Domain invers seluruh real, citranya $(-1,1)$.
+
+**T4.** Rumus penjumlahan memberi
+
+```math
+F(h)=\cos a\frac{\sin h}{h}
++\sin a\frac{\cos h-1}{h}.
+```
+
+Kurangi $\cos a$, ambil nilai mutlak dan gunakan ketaksamaan segitiga serta estimasi sebelumnya.
+
+```math
+|F(h)-\cos a|
+\le|\cos a|\frac{h^2}{2}
++|\sin a|\frac{|h|}{2}.
+```
+
+Ini batas eksplisit, tanpa turunan. Batas menjadi sangat kecil saat h kecil. Pembuktian formal bahwa ini mendefinisikan turunan sinus melalui limit, dan pengembangan kalkulus diferensial, merupakan materi berikutnya, bukan klaim telah selesai di sini.
+
+#### 10. Penilaian, kredit, dan batas cakupan
+
+Berikan satu poin per unsur: struktur matematika tepat, domain/tanda tepat, perhitungan tepat, alasan yang sah. Untuk soal identitas dan pembuktian, pernyataan jawaban tanpa derivasi tidak mendapat nilai penuh. Ambang penguasaan adalah 77 dari 96 dan minimal 17 dari 24 pada setiap bagian. Empat tantangan tidak masuk nilai utama.
+
+Jika A belum lulus, ulangi PC 8.1 A dan buat ulang gambar rotasi. Jika B belum lulus, turunkan setiap identitas dari rumus penjumlahan, bukan hanya menghafal. Jika C belum lulus, tulis domain dan interval cabang sebelum menghitung. Jika D belum lulus, gunakan batas aljabar dan sebutkan syarat sebelum menyebut pendekatan.
+
+R1 Serge Lang, *Basic Mathematics*, §§11.1–11.6 hlm.249–280 (PDF265–296) telah dibaca kembali, termasuk keluarga nilai eksak, penjumlahan/selisih, pangkat ganda dan setengah beserta tanda, rumus produk-jumlah dan rotasi. R7 Courant–Robbins, *What Is Mathematics?*, VI §§1,3 hlm.273–289,303–310, telah diaudit pada pemetaan untuk invers, fungsi dan perilaku limit.
+
+R4 Michael Spivak, *Calculus*, Ch5 hlm.90–114 (PDF109–133) telah dibaca kembali seluruhnya. Contoh osilasi, kuantifier pendekatan, ketaksamaan apit (Problem 13), penggantian skala (14), hasil bagi trig bersyarat (15), faktor terbatas (21) dan poligon terinskripsi (40) menjadi bahan persiapan. Bab sumber itu mengembangkan definisi dan teori limit secara lengkap; di PC kita mengambil estimasi aljabar dan geometri yang diperlukan, dengan pemisahan jelas dari bukti umum kalkulus. Pembuktian geometri sektor–segitiga dan batas kuantitatif di bagian ini diturunkan dari fondasi Basic Math/PC7, dan bukan reproduksi soal atau teks sumber.
+
+Semua contoh, soal latihan, evaluasi, dan pembahasan dibuat orisinal.
+
+[Kembali ke peta Precalculus](books/precalculus/README.md).
+
 ## Calculus I
 
 [Peta domain](books/calculus-1/README.md)

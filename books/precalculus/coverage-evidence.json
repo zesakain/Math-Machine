@@ -1834,5 +1834,196 @@
     ],
     "audit": "R1 §§11.1–11.6 aktual, R4 Ch4, R7 VI §1; penilaian terpadu radian/sektor, polar/koordinat, tanda dan nilai eksak, semua fungsi trig domain/citra/sekitar kutub, periode dan fase termasuk degenerasi, estimasi model, komposisi, selubung/aliasing; ambang 77/96 dan 17/24 per kelompok.",
     "assessment": "24 soal utama+4 tantangan, semua pembahasan terpisah;108 cek numerik identitas dan nilai, audit domain/bukti."
+  },
+  "PC08.01": {
+    "source_pages": "R1 §§11.2–11.5 hlm. 252–277",
+    "manuscript": [
+      {
+        "path": "books/precalculus/ch08-01a-identities-rotation.md",
+        "heading": "1. Identitas berbeda dari persamaan"
+      },
+      {
+        "path": "books/precalculus/ch08-01a-identities-rotation.md",
+        "heading": "2. Identitas dasar dengan domain yang eksplisit"
+      }
+    ],
+    "audit": "R1 §§11.2–11.5 aktual reread; identitas vs persamaan dan penyangkal, domain bersama, Pythagoras dan resiprokal serta paritas, nuansa domain kotangen.",
+    "assessment": "40 latihan,10 evaluasi,50 pembahasan;24 cek independen trig/koordinat dan audit pembuktian."
+  },
+  "PC08.02": {
+    "source_pages": "R1 §11.6 hlm. 277–280; R4 Ch4 Appendix 1 hlm. 75–79",
+    "manuscript": [
+      {
+        "path": "books/precalculus/ch08-01a-identities-rotation.md",
+        "heading": "3. Vektor, hasil kali titik, dan sudut"
+      },
+      {
+        "path": "books/precalculus/ch08-01a-identities-rotation.md",
+        "heading": "4. Menurunkan rumus penjumlahan sudut"
+      },
+      {
+        "path": "books/precalculus/ch08-01a-identities-rotation.md",
+        "heading": "5. Rotasi sebagai matriks"
+      },
+      {
+        "path": "books/precalculus/ch08-01a-identities-rotation.md",
+        "heading": "6. Determinan dua vektor dan luas berarah"
+      }
+    ],
+    "audit": "R1 §11.6, R4 Ch4 Appendix1 actual, R8 geometri audit; pembuktian non-sirkular isometri jarak→dot product→cos/sin penjumlahan→matriks via polar→determinan positif dan luas berarah, komposisi/invers/pusat umum, arah sudut dan vektor nol.",
+    "assessment": "40 latihan,10 evaluasi,50 pembahasan;24 cek independen trig/koordinat dan audit pembuktian."
+  },
+  "PC08.03": {
+    "source_pages": "R1 §§11.4–11.6 hlm. 266–280; R7 II §5 hlm. 88–103",
+    "manuscript": [
+      {
+        "path": "books/precalculus/ch08-01b-derived-identities.md",
+        "heading": "1. Identitas selisih dan hasil bagi tangen"
+      },
+      {
+        "path": "books/precalculus/ch08-01b-derived-identities.md",
+        "heading": "2. Sudut ganda, setengah, dan reduksi pangkat"
+      },
+      {
+        "path": "books/precalculus/ch08-01b-derived-identities.md",
+        "heading": "3. Sudut kelipatan tiga, empat, lima dan pola berulang"
+      }
+    ],
+    "audit": "R1 §§11.4–11.6 dan R7 II §5 aktual; derivasi selisih, tan jumlah dengan syarat, ganda/setengah dan tiga bentuk dengan tanda, reduksi pangkat, kelipatan 3,4,5/rekurensi serta maksimum bersyarat.",
+    "assessment": "50 latihan,10 evaluasi,60 pembahasan terpisah;353 cek independen identitas/numerik/domain."
+  },
+  "PC08.04": {
+    "source_pages": "R7 II §5 hlm. 88–103; Appendix hlm. 525–526; R1 §11.6 hlm. 277–280",
+    "manuscript": [
+      {
+        "path": "books/precalculus/ch08-01b-derived-identities.md",
+        "heading": "4. Dari produk menuju jumlah"
+      },
+      {
+        "path": "books/precalculus/ch08-01b-derived-identities.md",
+        "heading": "5. Dari jumlah atau selisih menuju produk"
+      },
+      {
+        "path": "books/precalculus/ch08-01b-derived-identities.md",
+        "heading": "6. Dekomposisi sinus dan kosinus berfrekuensi sama"
+      }
+    ],
+    "audit": "R7 II §5, Appendix525–526 dan R1 pp272–277 aktual; tiga produk-jumlah, jumlah/selisih ke produk dibuktikan, dekomposisi fase dan kuadran termasuk koefisien nol, aplikasi dan syarat.",
+    "assessment": "50 latihan,10 evaluasi,60 pembahasan terpisah;353 cek independen identitas/numerik/domain."
+  },
+  "PC08.05": {
+    "source_pages": "R1 §§11.3–11.6 hlm. 264–280; R4 Ch4 hlm. 60–74",
+    "manuscript": [
+      {
+        "path": "books/precalculus/ch08-01c-equations-inverses.md",
+        "heading": "1. Membedakan persamaan, identitas, dan solusi"
+      },
+      {
+        "path": "books/precalculus/ch08-01c-equations-inverses.md",
+        "heading": "2. Semua solusi persamaan sinus, kosinus, dan tangen"
+      },
+      {
+        "path": "books/precalculus/ch08-01c-equations-inverses.md",
+        "heading": "3. Memilih solusi pada suatu interval"
+      },
+      {
+        "path": "books/precalculus/ch08-01c-equations-inverses.md",
+        "heading": "4. Persamaan yang dapat direduksi menjadi polinomial"
+      },
+      {
+        "path": "books/precalculus/ch08-01c-equations-inverses.md",
+        "heading": "5. Fungsi resiprokal dan pemeriksaan domain"
+      }
+    ],
+    "audit": "R1 §§11.3–11.6 dan R4 Ch4 aktual; semua solusi iff berdasar simetri lingkaran, interval termasuk ujung/duplikasi, substitusi polinomial dan pemfaktoran tanpa hilang akar, resiprokal dan solusi palsu/domain.",
+    "assessment": "54 latihan,10 evaluasi,64 pembahasan;12.039 cek eksak modulo/folding/selang dan 7.037 cek numerik invers/komposisi."
+  },
+  "PC08.06": {
+    "source_pages": "R7 VI §1 hlm. 273–289; R3 Pendahuluan 1 hlm. 10–17",
+    "manuscript": [
+      {
+        "path": "books/precalculus/ch08-01c-equations-inverses.md",
+        "heading": "6. Mengapa invers trigonometri memerlukan cabang"
+      },
+      {
+        "path": "books/precalculus/ch08-01c-equations-inverses.md",
+        "heading": "7. Grafik invers melalui pencerminan"
+      }
+    ],
+    "audit": "R7 VI §1 dan R3 Pendahuluan 1; pembatasan cabang utama arcsin/arccos/arctan dengan bukti bijeksi, domain/citra/ujung, grafik refleksi, resiprokal berbeda dari invers.",
+    "assessment": "54 latihan,10 evaluasi,64 pembahasan;12.039 cek eksak modulo/folding/selang dan 7.037 cek numerik invers/komposisi."
+  },
+  "PC08.07": {
+    "source_pages": "R7 VI §1 hlm. 273–289; R1 §14.2 hlm. 351–359",
+    "manuscript": [
+      {
+        "path": "books/precalculus/ch08-01c-equations-inverses.md",
+        "heading": "8. Dua arah komposisi: identitas dengan syarat cabang"
+      },
+      {
+        "path": "books/precalculus/ch08-01c-equations-inverses.md",
+        "heading": "9. Komposisi campuran: nilai dan tanda dari segitiga satuan"
+      },
+      {
+        "path": "books/precalculus/ch08-01c-equations-inverses.md",
+        "heading": "10. Hubungan antarfungsi invers dan penyelesaian persamaan arc"
+      }
+    ],
+    "audit": "R7 VI §1, R1 §14.2 actual; folding eksplisit ketiga cabang, identitas komposisi langsung dan penyangkal jika di luar cabang, tanda akar campuran/resiprokal, hubungan invers dan persamaan arc dengan verifikasi.",
+    "assessment": "54 latihan,10 evaluasi,64 pembahasan;12.039 cek eksak modulo/folding/selang dan 7.037 cek numerik invers/komposisi."
+  },
+  "PC08.08": {
+    "source_pages": "R7 VI §3 hlm. 303–310; R4 Ch5 hlm. 90–114",
+    "manuscript": [
+      {
+        "path": "books/precalculus/ch08-01d-estimates-mastery.md",
+        "heading": "1. Ketaksamaan dari geometri lingkaran"
+      },
+      {
+        "path": "books/precalculus/ch08-01d-estimates-mastery.md",
+        "heading": "2. Menghasilkan batas galat eksplisit"
+      },
+      {
+        "path": "books/precalculus/ch08-01d-estimates-mastery.md",
+        "heading": "3. Hasil bagi dan perilaku dekat nol"
+      },
+      {
+        "path": "books/precalculus/ch08-01d-estimates-mastery.md",
+        "heading": "4. Latihan estimasi"
+      },
+      {
+        "path": "books/precalculus/ch08-01d-estimates-mastery.md",
+        "heading": "5. Pembahasan latihan estimasi"
+      }
+    ],
+    "audit": "R7 VI §3, R4 Ch5 pp90–114/PDF109–133 actual reread; segitiga-sektor radian, sin<x<tan dan rasio, batas kuadrat/cubic dan global Lipschitz geometry, skala dan rasio sinus dengan nonzero denominator/tolerance, 1−cos dan osilasi, persiapan limit tanpa klaim teori umum.",
+    "assessment": "20 latihan estimasi terpisah lengkap; audit argument dan 3.567 cek numerik batas/identitas termasuk evaluasi."
+  },
+  "PC08.09": {
+    "source_pages": "R1 §§11.1–11.6 hlm. 249–280; R7 VI §1 hlm. 273–289",
+    "manuscript": [
+      {
+        "path": "books/precalculus/ch08-01d-estimates-mastery.md",
+        "heading": "6. Evaluasi integratif PC 8 (24 soal)"
+      },
+      {
+        "path": "books/precalculus/ch08-01d-estimates-mastery.md",
+        "heading": "7. Tantangan opsional"
+      },
+      {
+        "path": "books/precalculus/ch08-01d-estimates-mastery.md",
+        "heading": "8. Pembahasan evaluasi integratif"
+      },
+      {
+        "path": "books/precalculus/ch08-01d-estimates-mastery.md",
+        "heading": "9. Pembahasan tantangan opsional"
+      },
+      {
+        "path": "books/precalculus/ch08-01d-estimates-mastery.md",
+        "heading": "10. Penilaian, kredit, dan batas cakupan"
+      }
+    ],
+    "audit": "R1 §§11.1–11.6, R7 VI §1 actual; penilaian identitas/rotation, tanda rumus ganda/setengah, produk/jumlah, fase, seluruh solusi/domain, inverse branches/folding/compositions, estimasi dan beda kuosien tanpa turunan; ambang 77/96 dan 17/24 tiap kelompok.",
+    "assessment": "24 soal utama +4 tantangan, pembahasan terpisah;3.567 cek numerik gabungan bagian estimasi/penilaian dan audit bukti."
   }
 }

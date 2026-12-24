@@ -1,6 +1,6 @@
 # Audit cakupan Precalculus
 
-**Kurikulum versi PC-v1: 148 unit unik dalam 11 bab, termasuk 11 evaluasi integratif. 92/148 unit memiliki naskah dan bukti yang tercatat.**
+**Kurikulum versi PC-v1: 148 unit unik dalam 11 bab, termasuk 11 evaluasi integratif. 101/148 unit memiliki naskah dan bukti yang tercatat.**
 
 Angka ini adalah penyebut **unit pedagogis yang dirancang khusus untuk Precalculus**, bukan jumlah seksi dari seluruh buku sumber, jumlah halaman, atau bukti penguasaan pembaca. Satu unit merupakan satu kelompok konsep, metode, pembuktian atau keluarga latihan yang dinilai sebagai satu sasaran. Tidak menghitung ulang 255 entri Basic Math ataupun materi Calculus I/II.
 
@@ -17,11 +17,11 @@ Unit terbit memiliki rujukan halaman, judul bagian naskah dan audit nyata dalam 
 | PC05 — Fungsi rasional dan perilaku dekat batas | 10 | 10 | 0 |
 | PC06 — Eksponensial, logaritma dan pertumbuhan | 9 | 9 | 0 |
 | PC07 — Trigonometri sebagai fungsi berkala | 9 | 9 | 0 |
-| PC08 — Identitas trig, cabang invers dan persamaan | 9 | 0 | 9 |
+| PC08 — Identitas trig, cabang invers dan persamaan | 9 | 9 | 0 |
 | PC09 — Konik, polar, parametrik dan geometri fungsi | 16 | 0 | 16 |
 | PC10 — Kompleks, barisan dan jumlah parsial | 17 | 0 | 17 |
 | PC11 — Gerbang menuju analisis dan kesiapan Calculus I | 14 | 0 | 14 |
-| **Total** | **148** | **92** | **56** |
+| **Total** | **148** | **101** | **47** |
 
 Kolom tingkat: **sintesis** menghubungkan keterampilan Basic Math, **pendalaman** menambah metode dan pembuktian, **asesmen** mengintegrasikan sasaran bab dengan soal baru dan pembahasan. Asesmen integratif tidak dihitung telah selesai hanya karena latihan bagian A/B tersedia.
 
@@ -158,15 +158,15 @@ Kolom tingkat: **sintesis** menghubungkan keterampilan Basic Math, **pendalaman*
 
 | ID | Sasaran | Tingkat | Sumber cetak | Status |
 |---|---|---|---|---|
-| PC08.01 | Identitas dasar dengan domain dan pengujian penyangkal | pendalaman | R1 §§11.2–11.5 hlm. 252–277 | Terbuka |
-| PC08.02 | Rotasi, dot product, signed area dan penjumlahan sudut | pendalaman | R1 §11.6 hlm. 277–280; R4 Ch4 Appendix 1 hlm. 75–79 | Terbuka |
-| PC08.03 | Identitas selisih, sudut ganda/setengah, kasus tanda | pendalaman | R1 §§11.4–11.6 hlm. 266–280; R7 II §5 hlm. 88–103 | Terbuka |
-| PC08.04 | Produk ke jumlah, jumlah ke produk dan dekomposisi | pendalaman | R7 II §5 hlm. 88–103; Appendix hlm. 525–526; R1 §11.6 hlm. 277–280 | Terbuka |
-| PC08.05 | Persamaan trig, solusi berkala, restriksi selang dan verifikasi | pendalaman | R1 §§11.3–11.6 hlm. 264–280; R4 Ch4 hlm. 60–74 | Terbuka |
-| PC08.06 | Arcsin/arccos/arctan, cabang, domain/citra dan refleksi | pendalaman | R7 VI §1 hlm. 273–289; R3 Pendahuluan 1 hlm. 10–17 | Terbuka |
-| PC08.07 | Komposisi langsung dengan invers, identitas cabang dan noncontoh | pendalaman | R7 VI §1 hlm. 273–289; R1 §14.2 hlm. 351–359 | Terbuka |
-| PC08.08 | Estimasi trig dan persiapan perbandingan limit tanpa pembuktian kalkulus | pendalaman | R7 VI §3 hlm. 303–310; R4 Ch5 hlm. 90–114 | Terbuka |
-| PC08.09 | Evaluasi pembuktian identitas dan persamaan trig baru | asesmen | R1 §§11.1–11.6 hlm. 249–280; R7 VI §1 hlm. 273–289 | Terbuka |
+| PC08.01 | Identitas dasar dengan domain dan pengujian penyangkal | pendalaman | R1 §§11.2–11.5 hlm. 252–277 | Terbit: [PC8.1 A](ch08-01a-identities-rotation.md) |
+| PC08.02 | Rotasi, dot product, signed area dan penjumlahan sudut | pendalaman | R1 §11.6 hlm. 277–280; R4 Ch4 Appendix 1 hlm. 75–79 | Terbit: [PC8.1 A](ch08-01a-identities-rotation.md) |
+| PC08.03 | Identitas selisih, sudut ganda/setengah, kasus tanda | pendalaman | R1 §§11.4–11.6 hlm. 266–280; R7 II §5 hlm. 88–103 | Terbit: [PC8.1 B](ch08-01b-derived-identities.md) |
+| PC08.04 | Produk ke jumlah, jumlah ke produk dan dekomposisi | pendalaman | R7 II §5 hlm. 88–103; Appendix hlm. 525–526; R1 §11.6 hlm. 277–280 | Terbit: [PC8.1 B](ch08-01b-derived-identities.md) |
+| PC08.05 | Persamaan trig, solusi berkala, restriksi selang dan verifikasi | pendalaman | R1 §§11.3–11.6 hlm. 264–280; R4 Ch4 hlm. 60–74 | Terbit: [PC8.1 C](ch08-01c-equations-inverses.md) |
+| PC08.06 | Arcsin/arccos/arctan, cabang, domain/citra dan refleksi | pendalaman | R7 VI §1 hlm. 273–289; R3 Pendahuluan 1 hlm. 10–17 | Terbit: [PC8.1 C](ch08-01c-equations-inverses.md) |
+| PC08.07 | Komposisi langsung dengan invers, identitas cabang dan noncontoh | pendalaman | R7 VI §1 hlm. 273–289; R1 §14.2 hlm. 351–359 | Terbit: [PC8.1 C](ch08-01c-equations-inverses.md) |
+| PC08.08 | Estimasi trig dan persiapan perbandingan limit tanpa pembuktian kalkulus | pendalaman | R7 VI §3 hlm. 303–310; R4 Ch5 hlm. 90–114 | Terbit: [PC8.1 D](ch08-01d-estimates-mastery.md) |
+| PC08.09 | Evaluasi pembuktian identitas dan persamaan trig baru | asesmen | R1 §§11.1–11.6 hlm. 249–280; R7 VI §1 hlm. 273–289 | Terbit: [PC8.1 D](ch08-01d-estimates-mastery.md) |
 
 ### PC09 — Konik, polar, parametrik dan geometri fungsi
 
