@@ -11276,5 +11276,81 @@
       }
     ],
     "audit": "R1 §§13.1–13.3 hlm.313–333 (PDF329–349 hingga §4) dibaca utuh termasuk seluruh latihan akhir. Visual 316,317,322,325,327,329,333 verifies actual p316 proof typo fh+fg, p322 sign −7, p325 remainder sign, p327 deg≥1, graphics φ shift and rational exercise denominators. Function arbitrary/domain/codomain/range/equality, sqrt/cube/fourth/reciprocal/abs, data table, pointwise closure/comm/assoc/distrib and identities, parity all trig on symmetric domain and unique decomposition. Polynomial formal/function coefficients unique via root bound, shifted expansion factor theorem with leading coefficient, nonzero and constant, repeated/irrational quadratic factors, degree product, cubic conditional factor=root, integer monic divisibility, real x^n±1, division existence/uniqueness/termination and remainder theorem; all 16 source divisor families with nonmonic rational exact, 8 rational sum families and exclusion preservation. All graph families reciprocal±/power/shift, trig shift π and π/4, abs and mixed, factored/repeated, floor & integer shift, fractional part sawtooth; hypothetical models. 215 latihan,25 evaluasi,240 pembahasan,284 exact fraction/coefficient checks incl forward product and substitutions;1 SVG."
+  },
+  "R1 13.4": {
+    "source_pages": "333–338",
+    "manuscript": [
+      {
+        "path": "books/basic-math/ch12-01b-exponential-logarithm.md",
+        "heading": "1. Dari pangkat rasional ke eksponen real"
+      },
+      {
+        "path": "books/basic-math/ch12-01b-exponential-logarithm.md",
+        "heading": "2. Model exponential: unit waktu dan konstanta"
+      },
+      {
+        "path": "books/basic-math/ch12-01b-exponential-logarithm.md",
+        "heading": "3. Logaritma sebagai inverse dengan domain tegas"
+      },
+      {
+        "path": "books/basic-math/ch12-01b-exponential-logarithm.md",
+        "heading": "4. Solving equations and calibrating models"
+      },
+      {
+        "path": "books/basic-math/ch12-01b-exponential-logarithm.md",
+        "heading": "5. Latihan bertingkat"
+      },
+      {
+        "path": "books/basic-math/ch12-01b-exponential-logarithm.md",
+        "heading": "6. Pembahasan latihan"
+      },
+      {
+        "path": "books/basic-math/ch12-01b-exponential-logarithm.md",
+        "heading": "7. Evaluasi mandiri"
+      },
+      {
+        "path": "books/basic-math/ch12-01b-exponential-logarithm.md",
+        "heading": "8. Pembahasan evaluasi dan audit"
+      }
+    ],
+    "audit": "R1 §§13.4–13.5 hlm.333–343 (PDF349–359, p344 blank and Ch14 p345), dibaca utuh including final exercises; visual p337 contradiction initial 4g vs formula5 confirmed, p338 fractional time quarters, p341 hypothetical log2=0.6 base and fraction exponents. EXP 1–4 real exponent existence assumption, positivity, inverse a^{-x}, a=1, 0<a<1 reverse monotonic, graphs/sample/steep compare; discrete growth vs real interpolation, initial/ratio/time units, all models. Log inverse existence assumption, positivity/domain a>0≠1, laws proof and domain, graph both base types/change base/power and hypothetical base not Euler, exact and decimal calculations. All calibration C/k/t, fraction remaining vs decomposed and C>0, growth bacteria/population/time, atmospheric pressure, sugar/decay, particle speed, cooling difference families, degenerate k=0/R=1. 190 latihan,25 evaluasi,215 pembahasan,147 arithmetic/log reference checks;2 SVG. Entire R1 Bab13 complete."
+  },
+  "R1 13.5": {
+    "source_pages": "338–343",
+    "manuscript": [
+      {
+        "path": "books/basic-math/ch12-01b-exponential-logarithm.md",
+        "heading": "1. Dari pangkat rasional ke eksponen real"
+      },
+      {
+        "path": "books/basic-math/ch12-01b-exponential-logarithm.md",
+        "heading": "2. Model exponential: unit waktu dan konstanta"
+      },
+      {
+        "path": "books/basic-math/ch12-01b-exponential-logarithm.md",
+        "heading": "3. Logaritma sebagai inverse dengan domain tegas"
+      },
+      {
+        "path": "books/basic-math/ch12-01b-exponential-logarithm.md",
+        "heading": "4. Solving equations and calibrating models"
+      },
+      {
+        "path": "books/basic-math/ch12-01b-exponential-logarithm.md",
+        "heading": "5. Latihan bertingkat"
+      },
+      {
+        "path": "books/basic-math/ch12-01b-exponential-logarithm.md",
+        "heading": "6. Pembahasan latihan"
+      },
+      {
+        "path": "books/basic-math/ch12-01b-exponential-logarithm.md",
+        "heading": "7. Evaluasi mandiri"
+      },
+      {
+        "path": "books/basic-math/ch12-01b-exponential-logarithm.md",
+        "heading": "8. Pembahasan evaluasi dan audit"
+      }
+    ],
+    "audit": "R1 §§13.4–13.5 hlm.333–343 (PDF349–359, p344 blank and Ch14 p345), dibaca utuh including final exercises; visual p337 contradiction initial 4g vs formula5 confirmed, p338 fractional time quarters, p341 hypothetical log2=0.6 base and fraction exponents. EXP 1–4 real exponent existence assumption, positivity, inverse a^{-x}, a=1, 0<a<1 reverse monotonic, graphs/sample/steep compare; discrete growth vs real interpolation, initial/ratio/time units, all models. Log inverse existence assumption, positivity/domain a>0≠1, laws proof and domain, graph both base types/change base/power and hypothetical base not Euler, exact and decimal calculations. All calibration C/k/t, fraction remaining vs decomposed and C>0, growth bacteria/population/time, atmospheric pressure, sugar/decay, particle speed, cooling difference families, degenerate k=0/R=1. 190 latihan,25 evaluasi,215 pembahasan,147 arithmetic/log reference checks;2 SVG. Entire R1 Bab13 complete."
   }
 }
