@@ -73,7 +73,7 @@ Kredit peta: daftar isi R1 hlm. xiii–xv, daftar isi R2 (bab dan nomor seksi te
 | [4.4 A](ch04-04a-linear-pairs.md) | Pasangan solusi persamaan dua peubah, parameterisasi, domain dan model. **Tersedia.** | R2 5.8 |
 | [4.4 B/E5](ch04-04b-e5-mastery.md) | Paket penguasaan persamaan, pertidaksamaan, model dan pasangan. **Tersedia.** | R2 5.1,5.9–5.11,S5 |
 | [4.4 C](ch04-04c-coordinate-plane.md) | Bidang koordinat, kuadran, plot dan diagram pencar. **Tersedia.** | R2 7.3 |
-| 4.4 D | **Berikutnya:** Grafik garis dua peubah, intersep dan dua titik. | R2 7.4 |
+| [4.4 D](ch04-04d-linear-graphs.md) | Grafik garis dua peubah, intersep dan dua titik. **Tersedia.** | R2 7.4 |
 | 4.4 E–H | Kemiringan, grafik dari kemiringan, persamaan garis dan pertidaksamaan bidang. | R2 7.5–7.8 |
 | 4.5 | Sistem linear dua/tiga variabel: grafik, substitusi, eliminasi penjumlahan, konsistensi, nol/satu/tak hingga solusi, model dan cek hasil. | R1 2 §1–2; R2 11.2–11.5 |
 | 4.6 | Konsolidasi: tabel simbol, hukum real, rumus dengan domain valid, cara menerjemahkan dan memeriksa masalah terapan, kamus istilah. | R2 12.1–12.4 dan glosarium |
