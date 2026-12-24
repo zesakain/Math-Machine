@@ -2532,5 +2532,223 @@
     ],
     "audit": "R7 II §5, VI §2, R3 intro2 plus R1/R4 actual; integrated complex/roots/cross ratio/factors, sequences/induction/partial sums, convergence and geometric/decimal/harmonic/digit/weighted, e/pi/continued fractions/fixed points. 90/112 mastery plus group-specific targets.",
     "assessment": "28 soal utama+4 tantangan, 32 pembahasan;8.057 cek numerik gabungan D/E dan audit argumen."
+  },
+  "PC11.01": {
+    "source_pages": "R4 Ch1 hlm. 3–20; Ch2 hlm. 21–35",
+    "manuscript": [
+      {
+        "path": "books/precalculus/ch11-01a-real-foundations.md",
+        "heading": "1. Aksioma, definisi, dan teorema"
+      },
+      {
+        "path": "books/precalculus/ch11-01a-real-foundations.md",
+        "heading": "2. Pembuktian konsekuensi operasi"
+      },
+      {
+        "path": "books/precalculus/ch11-01a-real-foundations.md",
+        "heading": "3. Model alternatif modulo dua"
+      }
+    ],
+    "audit": "R4 Ch1–2 dibaca ulang; aksioma medan dan pembuktian konsekuensi operasi/pembatalan/nol/invers, alternatif F2, tidak mungkin kompatibel dengan urutan medan.",
+    "assessment": "60 latihan,10 evaluasi,70 pembahasan;52.493 cek eksak rasional/model medan hingga dan ketaksamaan."
+  },
+  "PC11.02": {
+    "source_pages": "R4 Ch1 hlm. 9–20",
+    "manuscript": [
+      {
+        "path": "books/precalculus/ch11-01a-real-foundations.md",
+        "heading": "4. Menambahkan aksioma urutan"
+      },
+      {
+        "path": "books/precalculus/ch11-01a-real-foundations.md",
+        "heading": "5. Nilai mutlak, jarak, dan ketaksamaan segitiga"
+      },
+      {
+        "path": "books/precalculus/ch11-01a-real-foundations.md",
+        "heading": "6. Estimasi dengan toleransi epsilon"
+      }
+    ],
+    "audit": "R4 Ch1 aktual; aksioma urutan, tanda dan aritmetika ketaksamaan, nilai mutlak/jarak/segitiga dan bentuk balik, kontrol epsilon untuk jumlah/produk/resiprokal dengan batas penyebut.",
+    "assessment": "60 latihan,10 evaluasi,70 pembahasan;52.493 cek eksak rasional/model medan hingga dan ketaksamaan."
+  },
+  "PC11.03": {
+    "source_pages": "R4 Ch2 hlm. 21–35; Ch8 hlm. 133–143 (peta Calc I)",
+    "manuscript": [
+      {
+        "path": "books/precalculus/ch11-01a-real-foundations.md",
+        "heading": "7. Bilangan rasional dan lubang yang tidak dapat diisi dengan pecahan"
+      },
+      {
+        "path": "books/precalculus/ch11-01a-real-foundations.md",
+        "heading": "8. Batas atas, batas bawah, supremum dan infimum"
+      },
+      {
+        "path": "books/precalculus/ch11-01a-real-foundations.md",
+        "heading": "9. Keberadaan akar dua dari kelengkapan"
+      }
+    ],
+    "audit": "R4 Ch2 dan Ch8 aktual, R7 II§2 aktual pp58–72; Q sebagai medan terurut tak lengkap via perturbasi rasional, definisi sup/inf, keberadaan sqrt2 via kelengkapan dan gagasan potongan Dedekind, konstruksi lengkap ditunda.",
+    "assessment": "60 latihan,10 evaluasi,70 pembahasan;52.493 cek eksak rasional/model medan hingga dan ketaksamaan."
+  },
+  "PC11.04": {
+    "source_pages": "R4 Ch2 hlm. 21–35; Ch8 hlm. 133–143 (peta Calc I)",
+    "manuscript": [
+      {
+        "path": "books/precalculus/ch11-01a-real-foundations.md",
+        "heading": "10. Prinsip Archimedes dan keberadaan bilangan bulat pembatas"
+      },
+      {
+        "path": "books/precalculus/ch11-01a-real-foundations.md",
+        "heading": "11. Kerapatan rasional, irasional, dan pendekatan desimal"
+      },
+      {
+        "path": "books/precalculus/ch11-01a-real-foundations.md",
+        "heading": "12. Interval bersarang dan gagasan Cantor"
+      }
+    ],
+    "audit": "R4 Ch2,Ch8, R7 II§2 aktual utuh; Archimedean dan lantai, bukti rapat rasional/irasional, interval bersarang tertutup/menyusut dan penyangkal terbuka, desimal/Cantor/biseksi.",
+    "assessment": "60 latihan,10 evaluasi,70 pembahasan;52.493 cek eksak rasional/model medan hingga dan ketaksamaan."
+  },
+  "PC11.05": {
+    "source_pages": "R4 Ch2 hlm. 21–35; R1 §16.1 hlm. 383–388",
+    "manuscript": [
+      {
+        "path": "books/precalculus/ch11-01b-induction-inequalities.md",
+        "heading": "1. Tiga bentuk prinsip bilangan asli"
+      },
+      {
+        "path": "books/precalculus/ch11-01b-induction-inequalities.md",
+        "heading": "2. Definisi rekursif dan kesalahan induktif"
+      }
+    ],
+    "audit": "R4 Ch2 dan R1 §16.1 aktual; ekuivalensi induksi biasa/kuat/well-ordering, rekursi unik dan kondisi awal/dasar, kesalahan induktif serta batas domain.",
+    "assessment": "55 latihan,10 evaluasi,65 pembahasan;681 cek independen aljabar/numerik."
+  },
+  "PC11.06": {
+    "source_pages": "R4 Ch2 hlm. 21–35; R7 I §2 hlm. 9–20",
+    "manuscript": [
+      {
+        "path": "books/precalculus/ch11-01b-induction-inequalities.md",
+        "heading": "3. Induksi untuk ketaksamaan, jumlah dan struktur bilangan"
+      }
+    ],
+    "audit": "R4 Ch2 aktual dan R7 I§2 pp9–20 OCR baru penuh (pp8,21 batas diperiksa); Bernoulli, jumlah/binomial/Fibonacci/Cassini/Hanoi, induksi sudut poligon dan daerah garis, discovery vs verification, induksi salah dan domain.",
+    "assessment": "55 latihan,10 evaluasi,65 pembahasan;681 cek independen aljabar/numerik."
+  },
+  "PC11.07": {
+    "source_pages": "R4 Ch2 hlm. 21–35; R7 VII §6 hlm. 361–366; Appendix hlm. 538–540",
+    "manuscript": [
+      {
+        "path": "books/precalculus/ch11-01b-induction-inequalities.md",
+        "heading": "4. Rata-rata aritmetika–geometri dan syarat kesamaan"
+      },
+      {
+        "path": "books/precalculus/ch11-01b-induction-inequalities.md",
+        "heading": "5. Ketaksamaan Cauchy–Schwarz dan kesamaan"
+      },
+      {
+        "path": "books/precalculus/ch11-01b-induction-inequalities.md",
+        "heading": "6. Ekstremum pada domain dengan asumsi yang jelas"
+      }
+    ],
+    "audit": "R4 Ch2, R7 VII§6 361–366, Appendix538–540 OCR aktual; AMGM dua bukti dan kesamaan, AGM bersarang, CS dua bukti, optimisasi dan kuadrat terkecil, konveks titik tengah dan perluasan dyadic dengan kontinuitas, ketat vs tidak ketat, kendala dan ketercapaian. Rata-rata simetris umum dan masalah soap film tidak diklaim tuntas di sini.",
+    "assessment": "55 latihan,10 evaluasi,65 pembahasan;681 cek independen aljabar/numerik."
+  },
+  "PC11.08": {
+    "source_pages": "R3 Pendahuluan 2 hlm. 18–29; R7 VI §3 hlm. 303–310; R4 Ch5 hlm. 90–114",
+    "manuscript": [
+      {
+        "path": "books/precalculus/ch11-01c-limit-continuity.md",
+        "heading": "1. Limit fungsi: yang diamati adalah sekitar titik"
+      }
+    ],
+    "audit": "R4 Ch5, R7 VI§3, R3 intro2 aktual penuh; nilai vs limit, lubang, selang tertusuk dan domain relatif, contoh dan noncontoh.",
+    "assessment": "58 latihan,10 evaluasi,68 pembahasan;uji sampel numerik delta,1.015 ekspresi math audit struktur dan pembuktian."
+  },
+  "PC11.09": {
+    "source_pages": "R4 Ch5 hlm. 90–114; R7 VI §3 hlm. 303–310",
+    "manuscript": [
+      {
+        "path": "books/precalculus/ch11-01c-limit-continuity.md",
+        "heading": "2. Epsilon, delta, urutan kuantifier, dan penyangkalan"
+      }
+    ],
+    "audit": "R4 Ch5 dan R7 VI§3 aktual penuh; urutan kuantifier, delta bergantung epsilon, negasi, keunikan dan penyangkal eksplisit, asumsi domain.",
+    "assessment": "58 latihan,10 evaluasi,68 pembahasan;uji sampel numerik delta,1.015 ekspresi math audit struktur dan pembuktian."
+  },
+  "PC11.10": {
+    "source_pages": "R4 Ch5 hlm. 90–114; R7 VI §3 hlm. 303–310",
+    "manuscript": [
+      {
+        "path": "books/precalculus/ch11-01c-limit-continuity.md",
+        "heading": "3. Estimasi delta: linear, kuadrat, resiprokal, dan akar"
+      }
+    ],
+    "audit": "R4 Ch5 dan R7 VI§3 aktual; kontrol linear/kuadrat/resiprokal dan penyebut menjauh nol, rasionalisasi dan delta bersyarat, bukti/penyangkal.",
+    "assessment": "58 latihan,10 evaluasi,68 pembahasan;uji sampel numerik delta,1.015 ekspresi math audit struktur dan pembuktian."
+  },
+  "PC11.11": {
+    "source_pages": "R4 Ch5 hlm. 90–114; R7 VI §3 hlm. 303–310",
+    "manuscript": [
+      {
+        "path": "books/precalculus/ch11-01c-limit-continuity.md",
+        "heading": "4. Limit satu sisi, tak hingga, dan osilasi"
+      }
+    ],
+    "audit": "R4 Ch5, R7 VI§3 aktual; limit satu sisi/tak hingga dan hipotesis, osilasi terbatas/tak terbatas, apit, contoh barisan penyangkal dan Thomae.",
+    "assessment": "58 latihan,10 evaluasi,68 pembahasan;uji sampel numerik delta,1.015 ekspresi math audit struktur dan pembuktian."
+  },
+  "PC11.12": {
+    "source_pages": "R7 VI §§4–6 hlm. 310–321; R4 Ch6–8 hlm. 115–146 (peta Calc I)",
+    "manuscript": [
+      {
+        "path": "books/precalculus/ch11-01c-limit-continuity.md",
+        "heading": "5. Kontinuitas pada titik, domain, dan jembatan teorema global"
+      }
+    ],
+    "audit": "R7 VI §§4–6 dan R4 Ch6–8 aktual ulang penuh; domain relatif, titik ujung dan terisolasi, limit dan lubang, hipotesis IVT/EVT/kompak, bukti umum ditunda Calc I.",
+    "assessment": "58 latihan,10 evaluasi,68 pembahasan;uji sampel numerik delta,1.015 ekspresi math audit struktur dan pembuktian."
+  },
+  "PC11.13": {
+    "source_pages": "R7 Supplement VI hlm. 322–328",
+    "manuscript": [
+      {
+        "path": "books/precalculus/ch11-01c-limit-continuity.md",
+        "heading": "6. Iterasi, titik tetap, dan limit fungsi bertingkat"
+      }
+    ],
+    "audit": "R7 Supplement VI OCR penuh aktual; kontraksi dalam interval tertutup invariant dengan kelengkapan, nilai awal dan kegagalan, limit titik demi titik vs seragam dan counterexample pertukaran limit/kontinuitas.",
+    "assessment": "58 latihan,10 evaluasi,68 pembahasan;uji sampel numerik delta,1.015 ekspresi math audit struktur dan pembuktian."
+  },
+  "PC11.14": {
+    "source_pages": "R1/R2/R3/R4/R7/R8 sesuai unit yang dipelajari",
+    "manuscript": [
+      {
+        "path": "books/precalculus/ch11-01d-final-mastery.md",
+        "heading": "2. Soal utama (44 soal)"
+      },
+      {
+        "path": "books/precalculus/ch11-01d-final-mastery.md",
+        "heading": "3. Tantangan opsional"
+      },
+      {
+        "path": "books/precalculus/ch11-01d-final-mastery.md",
+        "heading": "4. Kunci PC01 — fungsi, pemetaan, dan struktur"
+      },
+      {
+        "path": "books/precalculus/ch11-01d-final-mastery.md",
+        "heading": "14. Kunci PC11 — fondasi dan jembatan kalkulus"
+      },
+      {
+        "path": "books/precalculus/ch11-01d-final-mastery.md",
+        "heading": "15. Pembahasan tantangan"
+      },
+      {
+        "path": "books/precalculus/ch11-01d-final-mastery.md",
+        "heading": "16. Gerbang penguasaan dan pemulihan lintas bab"
+      }
+    ],
+    "audit": "R1–R8 dipetakan per unit; integrasi 11 bab dengan empat soal baru per bab, pembuktian dan penyangkal, domain/komposisi, polinomial/rasional, trig/eksponensial/model, konik/proyeksi, kompleks/deret, fondasi real/limit/kontinuitas. Ambang 141/176 dan 12/16 setiap kelompok, remediasi terarah.",
+    "assessment": "44 soal utama plus4 tantangan, semua pembahasan terpisah,484 cek independen numerik/identitas dan audit bukti."
   }
 }

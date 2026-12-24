@@ -1,5 +1,6 @@
 """Validate the frozen pedagogical Precalculus unit map; semantics remain an author audit."""
 from pathlib import Path
+import argparse
 import json
 import re
 
@@ -39,4 +40,16 @@ for unit_id, entry in evidence.items():
         headings = re.findall(r"^#{1,6} (.+)$", path.read_text(encoding="utf-8"), flags=re.M)
         assert ref["heading"] in headings, (unit_id, ref["heading"])
 assert f"{len(evidence)}/{len(units)}" in doc
+summary = re.findall(r"^\| (PC\d{2}) — [^|]+ \| (\d+) \| (\d+) \| (\d+) \|$", doc, flags=re.M)
+assert len(summary) == len(spec["chapters"])
+for chapter, total, complete, remaining in summary:
+    count = spec["chapters"][chapter]["count"]
+    written = sum(key.startswith(chapter + ".") for key in evidence)
+    assert (int(total), int(complete), int(remaining)) == (count, written, count-written), chapter
+parser = argparse.ArgumentParser()
+parser.add_argument("--require-complete", action="store_true")
+args = parser.parse_args()
+if args.require_complete:
+    assert set(evidence) == expected, "Precalculus manuscript evidence incomplete"
+    assert all("(calon)" not in u["source_pages"] for u in units.values())
 print(f"Precalculus {spec['version']}: {len(evidence)}/{len(units)} pedagogical units have manuscript evidence; {len(units)-len(evidence)} open.")

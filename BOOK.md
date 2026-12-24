@@ -97405,6 +97405,4382 @@ Semua masalah, contoh, data, dan pembahasan dibuat orisinal. Bukti umum FTA, teo
 
 [Kembali ke peta Precalculus](books/precalculus/README.md).
 
+### Bab PC 11.1 A — Aksioma bilangan real, urutan, dan kelengkapan
+
+Selama ini kita memakai aturan bilangan real ketika menghitung pecahan, membuktikan ketaksamaan, dan membandingkan fungsi. Sekarang kita akan mengambil satu langkah mundur: aturan mana yang harus dianggap sebagai titik awal, dan aturan mana yang dapat dibuktikan dari titik awal tersebut?
+
+Tujuannya bukan menghafal daftar aksioma. Kita ingin membedakan struktur aljabar, struktur urutan, dan sifat kelengkapan. Ketiganya menjadi fondasi penting bagi limit dan kalkulus.
+
+**Prasyarat:** aljabar dasar, himpunan, bilangan rasional/irasional, penalaran kontradiksi, bilangan asli dan induksi dasar. Kita belum membuktikan teorema kalkulus.
+
+#### 1. Aksioma, definisi, dan teorema
+
+Aksioma adalah pernyataan dasar yang disepakati dalam suatu teori. Definisi memberikan makna pada kata atau simbol. Teorema adalah pernyataan yang diturunkan melalui penalaran dari aksioma, definisi, dan hasil yang sudah terbukti.
+
+Misalnya kita dapat mengambil keberadaan unsur $0$ yang memenuhi $a+0=a$ sebagai aksioma. Dari aksioma itu dan hukum penjumlahan lain, kita dapat membuktikan $a\cdot0=0$. Dua pernyataan ini terlihat sama-sama sederhana, tetapi kedudukannya dalam pembuktian berbeda.
+
+Satu sistem digunakan sebagai model dari aksioma apabila semua aksioma tersebut benar di sistem itu. Jika sebuah pernyataan kemudian gagal pada model yang memenuhi semua aksioma yang dipakai, pernyataan tersebut tidak dapat menjadi konsekuensi logis dari aksioma itu saja.
+
+Dalam bab ini kita memakai bilangan real sebagai sistem yang sudah dikenal, kemudian merumuskan sifat dasar yang berlaku padanya. Kita tidak mulai dari teori himpunan untuk membangun seluruh bilangan real dari nol.
+
+##### Operasi biner
+
+Operasi biner mengambil dua unsur dalam himpunan dan menghasilkan satu unsur dalam himpunan yang sama. Misalnya penjumlahan dan perkalian pada $\mathbb R$ terdefinisi bagi setiap pasangan real dan hasilnya real.
+
+Sifat ini disebut ketertutupan. Kita berbeda dengan operasi pembagian, yang tidak terdefinisi pada semua pasangan karena penyebut nol harus dikecualikan.
+
+##### Aksioma medan: P1–P9
+
+Kita memakai penomoran Spivak agar rujukan mudah dilacak.
+
+| Nomor | Sifat | Bentuk |
+| --- | --- | --- |
+| P1 | Asosiatif penjumlahan | $(a+b)+c=a+(b+c)$ |
+| P2 | Identitas aditif | $a+0=0+a=a$ |
+| P3 | Invers aditif | $a+(-a)=(-a)+a=0$ |
+| P4 | Komutatif penjumlahan | $a+b=b+a$ |
+| P5 | Asosiatif perkalian | $(ab)c=a(bc)$ |
+| P6 | Identitas perkalian | $a1=1a=a$, dengan $1\ne0$ |
+| P7 | Invers perkalian | $aa^{-1}=a^{-1}a=1$ bila $a\ne0$ |
+| P8 | Komutatif perkalian | $ab=ba$ |
+| P9 | Distributif | $a(b+c)=ab+ac$ |
+
+P2 dan P6 menyatakan adanya unsur yang sama untuk seluruh $a$. P3 dan P7 menyatakan adanya invers untuk unsur yang memenuhi syarat. P7 tidak berlaku pada nol.
+
+Sebuah medan (*field*) adalah himpunan dengan operasi biner penjumlahan dan perkalian yang memenuhi ketentuan ini. Syarat $0\ne1$ mengecualikan sistem yang hanya memiliki satu unsur.
+
+Medan belum memiliki urutan sampai kita menambahkan aksioma yang berkaitan dengan positif dan negatif. $\mathbb C$, misalnya, merupakan medan tetapi tidak dapat diberi urutan yang memenuhi aturan positif seperti pada real.
+
+**Kredit:** R4 Michael Spivak, *Calculus*, edisi keempat 2008, Bab 1 hlm. 3–9, P1–P9 serta konsekuensi aljabar. Penjelasan aksioma/model disusun untuk membedakan asumsi dan teorema.
+
+#### 2. Pembuktian konsekuensi operasi
+
+Kita akan menulis alasan setiap langkah pada beberapa pembuktian, meskipun dalam hitungan biasa alasannya sering tidak dituliskan.
+
+##### Keunikan identitas dan invers aditif
+
+Andaikan sebuah bilangan $x$ memenuhi $a+x=a$ untuk suatu $a$. Tambahkan $-a$ pada kedua ruas.
+
+```math
+(-a)+(a+x)=(-a)+a.
+```
+
+Gunakan asosiativitas P1 dan invers aditif P3:
+
+```math
+((-a)+a)+x=0,
+\qquad 0+x=0.
+```
+
+Dari identitas P2, $x=0$. Jadi bilangan 0 dapat dikenali melalui sifat ini.
+
+Sebagai akibat, jika terdapat dua identitas aditif, keduanya harus sama.
+
+Jika $u,v$ sama-sama invers aditif dari $a$, maka $u+a=0$ dan $a+v=0$.
+
+```math
+u=u+0=u+(a+v)=(u+a)+v=0+v=v.
+```
+
+Keunikan invers aditif membuat simbol $-a$ tidak ambigu. Karena $a$ juga invers aditif dari $-a$, kita memperoleh $-(-a)=a$.
+
+##### Pencoretan penjumlahan dan definisi pengurangan
+
+Jika $a+b=a+c$, tambahkan $-a$ pada kedua ruas. Pengelompokan ulang memberi $0+b=0+c$, sehingga $b=c$.
+
+Pencoretan penjumlahan tidak membutuhkan asumsi $a\ne0$. Elemen nol memiliki invers aditif, yaitu nol sendiri.
+
+Kita mendefinisikan pengurangan melalui penjumlahan:
+
+```math
+a-b:=a+(-b).
+```
+
+Maka $a-b=0$ iff $a=b$. Begitu pula persamaan $a+x=b$ mempunyai satu solusi $x=b-a$.
+
+Namun pengurangan tidak harus komutatif. Jika $a-b=b-a$, maka $a-b$ sama dengan negatifnya, sehingga $2(a-b)=0$. Pada real, $2=1+1\ne0$, jadi $a=b$. Nanti kita lihat bahwa pada medan modulo dua, $1+1=0$; simpulan tersebut tidak berlaku di setiap medan.
+
+##### Mengapa perkalian dengan nol menghasilkan nol?
+
+Dari identitas aditif, $0+0=0$. Gunakan P9:
+
+```math
+a0=a(0+0)=a0+a0.
+```
+
+Pencoretan aditif memberi $a0=0$. Ini adalah pembuktian, bukan syarat tambahan dalam daftar.
+
+Keunikan identitas perkalian dapat diperiksa: jika $u$ juga identitas perkalian, $u1=1$ menurut definisi $u$, sedangkan $u1=u$ menurut P6. Maka $u=1$.
+
+Jika $u,v$ merupakan dua invers perkalian suatu $a\ne0$, asosiativitas memberi $u=u(av)=(ua)v=v$, sehingga invers juga unik.
+
+##### Pencoretan perkalian dan hasil kali nol
+
+Jika $ab=ac$ dan $a\ne0$, kalikan kedua ruas dengan $a^{-1}$ yang dijamin P7.
+
+```math
+(a^{-1}a)b=(a^{-1}a)c,
+\qquad b=c.
+```
+
+Jika $a=0$, langkah tersebut tidak sah. Persamaan awal $0b=0c$ selalu benar bahkan jika $b\ne c$.
+
+Selanjutnya, bila $ab=0$, ada dua kemungkinan. Jika $a=0$, salah satu faktor memang nol. Jika $a\ne0$, kalikan dengan $a^{-1}$ dan gunakan aturan nol untuk mendapat $b=0$.
+
+Jadi
+
+```math
+ab=0\quad\Longleftrightarrow\quad a=0\text{ atau }b=0.
+```
+
+Kata “atau” memungkinkan keduanya nol. Arah sebaliknya mengikuti $a0=0$.
+
+Tanpa invers perkalian nonnol, sifat ini tidak harus berlaku. Sebagai contoh, pada bilangan bulat modulo 6, unsur 2 dan 3 berbeda dari nol, tetapi hasil kalinya 0 modulo 6. Karena itu sistem tersebut bukan medan.
+
+##### Pembagian dan nol
+
+Untuk $b\ne0$, definisikan
+
+```math
+\frac ab=ab^{-1}.
+```
+
+Maka $bx=a$ mempunyai solusi unik $x=a/b$ jika $b\ne0$.
+
+Jika $b=0$ dan $a\ne0$, persamaan $0x=a$ tidak punya solusi. Jika $a=b=0$, persamaan $0x=0$ punya semua unsur sebagai solusi. Dalam kedua kasus tidak ada solusi unik yang dapat mendefinisikan $a/0$ dengan aturan pembagian biasa.
+
+Jadi “nol dibagi nol” bukan bilangan yang boleh dipilih sesuka hati sebagai hasil hitung. Ekspresi $0/0$ tidak didefinisikan. Istilah bentuk tak tentu dalam kalkulus nanti berkaitan dengan, tetapi tidak sama dengan, pembagian nol tersebut.
+
+##### Tanda negatif dan sifat distributif
+
+Kita buktikan identitas $(-a)b=-(ab)$ menggunakan distributivitas:
+
+```math
+(-a)b+ab=((-a)+a)b=0b=0.
+```
+
+Karena invers aditif dari $ab$ unik, $(-a)b=-(ab)$.
+
+Kemudian
+
+```math
+(-a)(-b)+(-a)b=(-a)((-b)+b)=0.
+```
+
+Maka $(-a)(-b)=-((-a)b)=-(-(ab))=ab$. Ini identitas aljabar yang berlaku di setiap medan, tanpa harus terlebih dulu memiliki urutan atau konsep bilangan positif.
+
+Jika kita ingin menyimpulkan hasil kali dua bilangan negatif **positif**, kita memerlukan aksioma urutan juga. Hal ini akan diperjelas pada bagian 4.
+
+**Kredit:** R4 Bab 1 hlm. 4–9, pembatalan, invers, hasil kali nol, distributivitas, dan tanda negatif. Langkah-langkah diatur ulang agar pembuktian perkalian nol muncul sebelum memakainya pada hasil kali nol.
+
+#### 3. Model alternatif modulo dua
+
+Untuk memahami pernyataan “tidak mengikuti dari aksioma medan”, kita perlu contoh sistem selain real. Ambil himpunan $F=\{0,1\}$ dengan operasi penjumlahan dan perkalian modulo 2.
+
+Modulus 2 berarti kita mengambil sisa pembagian bilangan bulat oleh 2. Tabel operasi:
+
+| $+$ | 0 | 1 |
+| --- | --- | --- |
+| 0 | 0 | 1 |
+| 1 | 1 | 0 |
+
+| $\cdot$ | 0 | 1 |
+| --- | --- | --- |
+| 0 | 0 | 0 |
+| 1 | 0 | 1 |
+
+Perhatikan $1+1=0$ dalam sistem ini. Namun simbol 0 dan 1 masih menyatakan dua unsur berbeda.
+
+Mengapa P1–P9 berlaku?
+
+- Ketertutupan terlihat dari tabel: setiap keluaran adalah anggota $F$.
+- Komutativitas terlihat dari simetri tabel pada diagonal.
+- Unsur 0 dan 1 memberi identitas masing-masing.
+- Invers aditif dari 0 adalah 0; invers aditif dari 1 adalah 1.
+- Satu-satunya unsur nonnol adalah 1, yang merupakan invers perkaliannya sendiri.
+- Asosiativitas penjumlahan dan perkalian, serta distributivitas, mengikuti dari operasi bilangan bulat: mengganti sebuah bilangan dengan bilangan yang berselisih kelipatan 2 tidak mengubah hasil operasi modulo 2.
+
+Untuk memperjelas butir terakhir, jika $u\equiv v\pmod2$ dan $s\equiv t\pmod2$, maka $u-v$ dan $s-t$ genap. Selisih jumlah $(u+s)-(v+t)$ juga genap. Selisih hasil kali
+
+```math
+us-vt=(u-v)s+v(s-t)
+```
+
+genap. Karena itu urutan mengambil sisa dan melakukan operasi tidak mengubah hasil akhir modulo 2. Hukum yang benar dalam bilangan bulat turun ke sistem sisa ini.
+
+Medan tersebut biasa ditulis $\mathbb F_2$.
+
+##### Konsekuensi logis dari contoh
+
+Dalam $\mathbb R$, jika $a-b=b-a$, maka $a=b$. Kita tadi menggunakan fakta $1+1\ne0$. Tetapi di $\mathbb F_2$, ambil $a=1,b=0$. Maka $a-b=1$ dan $b-a=-1=1$. Keduanya sama, padahal $a\ne b$.
+
+Karena model $\mathbb F_2$ memenuhi P1–P9 namun gagal pada simpulan tersebut, P1–P9 saja tidak cukup membuktikannya untuk setiap medan.
+
+Contoh bukan sekadar permainan simbol. Ia menjelaskan mengapa suatu pembuktian memerlukan asumsi tambahan. Kita akan melihat bahwa aksioma urutan pada real menjamin $1+1\ne0$.
+
+**Kredit:** R4 Bab 1 problem 25 hlm. 20, contoh operasi pada $\{0,1\}$ yang memenuhi P1–P9 walau $1+1=0$. Bukti penurunan operasi dari bilangan bulat dan contoh pengurangan dijelaskan di sini.
+
+#### 4. Menambahkan aksioma urutan
+
+Tidak setiap medan dapat diurutkan seperti real. Untuk mendefinisikan urutan yang konsisten dengan operasi, kita mulai dengan himpunan unsur positif, dilambangkan $P$.
+
+Tiga aksioma urutan:
+
+- **P10 (trikotomi):** untuk setiap $a$, tepat salah satu dari $a=0$, $a\in P$, atau $-a\in P$ berlaku.
+- **P11 (tertutup pada penjumlahan):** jika $a,b\in P$, maka $a+b\in P$.
+- **P12 (tertutup pada perkalian):** jika $a,b\in P$, maka $ab\in P$.
+
+Definisikan $a>0$ bila $a\in P$, dan
+
+```math
+a<b\quad\Longleftrightarrow\quad b-a\in P.
+```
+
+Tanda $a>b$ berarti $b<a$. Tanda $a\le b$ berarti $a<b$ atau $a=b$.
+
+Medan yang memiliki himpunan positif dengan ketentuan ini disebut medan terurut. Ini lebih dari sekadar menempatkan unsur dalam suatu urutan: urutan tersebut harus kompatibel dengan penjumlahan dan perkalian.
+
+##### Trikotomi untuk pasangan bilangan dan transitivitas
+
+Terapkan P10 pada $b-a$. Tepat satu dari $b-a=0$, $b-a\in P$, atau $a-b\in P$ berlaku. Itu setara dengan tepat satu dari $a=b$, $a<b$, atau $a>b$.
+
+Jika $a<b$ dan $b<c$, maka $b-a,c-b\in P$. Dengan P11,
+
+```math
+(c-b)+(b-a)=c-a\in P.
+```
+
+Jadi $a<c$. Ini transitivitas.
+
+##### Menggeser dan mengalikan ketaksamaan
+
+Jika $a<b$, maka $b-a\in P$. Tambahkan sembarang $c$ pada kedua bilangan:
+
+```math
+(b+c)-(a+c)=b-a\in P.
+```
+
+Maka $a+c<b+c$. Penambahan besaran yang sama tidak mengubah arah urutan.
+
+Jika $c>0$, hasil kali $c(b-a)\in P$ dari P12, sehingga $ca<cb$.
+
+Jika $c<0$, maka $-c>0$. Dari kasus positif, $(-c)a<(-c)b$. Membalik tanda kedua ruas membalik urutan, karena $v-u\in P$ iff $(-u)-(-v)\in P$. Maka $ca>cb$.
+
+Jika $c=0$, kedua hasil sama. Karena itu tidak benar mempertahankan ketaksamaan ketat setelah perkalian dengan nol.
+
+##### Persegi, tanda satu, dan kebalikan
+
+Untuk $a\ne0$, P10 menjamin $a$ atau $-a$ positif. Dari P12, kuadrat bilangan positif juga positif. Karena $(-a)^2=a^2$, maka $a^2>0$ untuk setiap nonnol $a$.
+
+Khusus $a=1$, kita memperoleh $1=1^2>0$. Jadi $1+1>0$ oleh P11, dan $2\ne0$.
+
+Jika $a>0$, inversnya juga positif. Ia tidak nol karena perkalian dengan $a$ menghasilkan 1. Jika invers negatif, $-a^{-1}>0$; P12 akan memberi $a(-a^{-1})=-1>0$. Ini bertentangan dengan $1>0$ serta trikotomi. Maka $a^{-1}>0$.
+
+Jika $a<b$ dengan keduanya positif, kita dapat mengalikan dengan bilangan positif $1/(ab)$:
+
+```math
+\frac1b<\frac1a.
+```
+
+Mengambil kebalikan pada bilangan positif membalik urutan.
+
+##### Mengapa medan modulo dua bukan medan terurut?
+
+Dalam $\mathbb F_2$, kita membuktikan $1+1=0$. Pada medan terurut, $1>0$ dan $1+1>0$. Ketentuan tersebut bertentangan, sehingga tidak ada urutan yang memenuhi P10–P12 pada medan modulo dua.
+
+Hal serupa berlaku untuk kompleks: jika suatu urutan medan kompleks ada, $i\ne0$ mengharuskan $i^2>0$, tetapi $i^2=-1$ dan $1>0$ memaksa $-1<0$. Kontradiksi.
+
+Jadi $\mathbb R$ memiliki struktur lebih banyak daripada struktur medan saja.
+
+**Kredit:** R4 Bab 1 hlm. 9–11, P10–P12, definisi urutan dan sifat tanda; hlm. 20, model modulo dua. Bukti ketidakmungkinan urutan medan pada $\mathbb F_2,\mathbb C$ disusun dari sifat kuadrat positif.
+
+#### 5. Nilai mutlak, jarak, dan ketaksamaan segitiga
+
+Untuk real $x$, definisikan
+
+```math
+|x|=
+\begin{cases}
+x,&x\ge0,\\
+-x,&x<0.
+\end{cases}
+```
+
+Nilai mutlak selalu nonnegatif dan bernilai nol tepat ketika $x=0$. Makna geometrisnya adalah jarak dari $x$ ke nol pada garis real.
+
+Dengan definisi ini, untuk semua $x$,
+
+```math
+-|x|\le x\le|x|.
+```
+
+Pada kasus $x\ge0$, ruas kanan sama dengan $x$; ruas kiri $-x\le x$. Pada kasus $x<0$, ruas kiri sama dengan $x$; ruas kanan $-x>x$.
+
+Untuk $c\ge0$, berlaku ekuivalensi
+
+```math
+|x|\le c\quad\Longleftrightarrow\quad -c\le x\le c.
+```
+
+Arah kiri ke kanan mengikuti batas $-|x|\le x\le|x|$. Arah sebaliknya mengikuti definisi melalui dua kasus $x\ge0$ atau $x<0$.
+
+Jika $c>0$, berlaku pula ekuivalensi ketat $|x|<c$ iff $-c<x<c$. Jika $c=0$, tidak ada solusi ketat, dan untuk $|x|\le0$, satu-satunya solusi nol. Jika $c<0$, nilai mutlak tidak pernah $\le c$.
+
+##### Nilai mutlak hasil kali
+
+Karena $|x|^2=x^2$, kita mendapatkan
+
+```math
+|xy|^2=(xy)^2=x^2y^2=(|x||y|)^2.
+```
+
+Kedua besaran $|xy|$ dan $|x||y|$ nonnegatif. Jika dua bilangan nonnegatif memiliki kuadrat sama, bilangan itu sama (faktorkan selisih kuadrat dan gunakan hasil kali nol).
+
+Jadi
+
+```math
+|xy|=|x||y|.
+```
+
+Jika $y\ne0$, gunakan $|x|=|(x/y)y|=|x/y||y|$ untuk memperoleh $|x/y|=|x|/|y|$.
+
+##### Ketaksamaan segitiga
+
+Tambahkan dua batas
+
+```math
+-|x|\le x\le|x|,\qquad
+-|y|\le y\le|y|.
+```
+
+Hasilnya
+
+```math
+-(|x|+|y|)\le x+y\le|x|+|y|.
+```
+
+Karena ruas pembatas nonnegatif, ekuivalensi nilai mutlak memberi
+
+```math
+|x+y|\le|x|+|y|.
+```
+
+Tidak perlu mengasumsikan bahwa kedua bilangan bertanda sama. Ketaksamaan bisa ketat jika sebagian perpindahan saling menghapus. Kesamaan berlaku jika $x,y$ mempunyai tanda yang sama atau salah satunya nol; jika keduanya nonnol dan bertanda berbeda, magnitudo hasil penjumlahan lebih kecil daripada jumlah magnitudo.
+
+Terapkan hasil yang sama pada $x=(x-y)+y$:
+
+```math
+|x|\le|x-y|+|y|.
+```
+
+Maka $|x|-|y|\le|x-y|$. Tukar $x$ dan $y$ untuk mendapat arah sebaliknya. Dengan $|y-x|=|x-y|$,
+
+```math
+\bigl||x|-|y|\bigr|\le|x-y|.
+```
+
+Ini ketaksamaan segitiga terbalik. Ia sangat berguna saat memperkirakan perbedaan magnitudo dua nilai.
+
+##### Jarak pada garis real
+
+Untuk $a,b\in\mathbb R$, definisikan jarak
+
+```math
+d(a,b)=|a-b|.
+```
+
+Sifat dasar:
+
+- Jarak nonnegatif dan bernilai nol tepat jika $a=b$.
+- Jarak simetris: $d(a,b)=d(b,a)$.
+- Ketaksamaan segitiga: $d(a,c)\le d(a,b)+d(b,c)$.
+
+Sifat terakhir mengikuti karena $a-c=(a-b)+(b-c)$.
+
+Contoh jarak antara -4.5 dan 2.5 ialah $|-4.5-2.5|=7$. Menyebut jarak -7 tidak tepat, karena jarak berbeda dari perpindahan bertanda.
+
+**Kredit:** R4 Bab 1 hlm. 11–13, nilai mutlak dan ketaksamaan segitiga. Pembuktian ketaksamaan terbalik dan sifat jarak menggunakan definisi tersebut.
+
+#### 6. Estimasi dengan toleransi epsilon
+
+Dalam matematika, kita sering tidak memerlukan nilai yang sama persis. Kita ingin mengendalikan seberapa jauh suatu bilangan dari nilai target.
+
+Tulis toleransi sebagai $\varepsilon>0$. Pernyataan
+
+```math
+|x-a|<\varepsilon
+```
+
+berarti jarak dari $x$ ke $a$ kurang dari toleransi yang diberikan. Dari ekuivalensi nilai mutlak, ini sama dengan
+
+```math
+a-\varepsilon<x<a+\varepsilon.
+```
+
+Ini interval terbuka berpusat di $a$. Jika tanda ketat diganti $\le$, ujung interval ikut diterima.
+
+Dengan demikian $\varepsilon$ adalah batas kesalahan yang dipilih, bukan bilangan mistis dekat nol. Kita dapat memilih nilai positif apa pun, misalnya $0.1$, $10^{-6}$, atau $1/137$.
+
+##### Menjamin galat jumlah
+
+Jika $|x-a|<\varepsilon/2$ dan $|y-b|<\varepsilon/2$, maka
+
+```math
+|(x+y)-(a+b)|
+\le|x-a|+|y-b|
+<\varepsilon.
+```
+
+Pembagian toleransi menjadi dua bagian setara hanyalah pilihan yang mudah. Kita juga bisa membaginya secara tidak sama selama jumlah kedua bagian tidak melebihi $\varepsilon$.
+
+Contoh: ingin jumlah dua pendekatan memiliki kesalahan kurang dari 0.01. Cukup memastikan masing-masing memiliki kesalahan kurang dari 0.005.
+
+##### Mengendalikan galat produk
+
+Jika $x$ mendekati $a$ dan $y$ mendekati $b$, kita tidak dapat hanya menjumlahkan galat. Gunakan identitas
+
+```math
+xy-ab=x(y-b)+b(x-a).
+```
+
+Maka
+
+```math
+|xy-ab|\le|x||y-b|+|b||x-a|.
+```
+
+Untuk membuat batas eksplisit, misalkan $|x-a|<1$. Ketaksamaan segitiga memberi $|x|<|a|+1$.
+
+Jika kedua galat kurang dari $\delta$, dan $\delta\le1$, maka
+
+```math
+|xy-ab|<(|a|+|b|+1)\delta.
+```
+
+Untuk toleransi $\varepsilon>0$, pilihan
+
+```math
+\delta=\min\left(1,\frac{\varepsilon}{|a|+|b|+1}\right)
+```
+
+cukup untuk memastikan galat produk kurang dari $\varepsilon$. Penyebut pada pilihan ini selalu positif.
+
+Kita baru membuktikan suatu perkiraan ketaksamaan, bukan teorema limit fungsi hasil kali. Perkiraan ini kelak akan menjadi bahan pembuktian tersebut.
+
+##### Menjaga penyebut menjauh dari nol
+
+Misalkan $a\ne0$ dan $|x-a|<|a|/2$. Dari ketaksamaan segitiga terbalik,
+
+```math
+|x|\ge|a|-|x-a|>|a|/2.
+```
+
+Jadi $x\ne0$. Kita boleh menghitung selisih kebalikan:
+
+```math
+\left|\frac1x-\frac1a\right|
+=\frac{|x-a|}{|ax|}
+\le\frac{2}{|a|^2}|x-a|.
+```
+
+Untuk target galat $\varepsilon>0$, cukup memilih
+
+```math
+|x-a|<\min\left(\frac{|a|}{2},\frac{\varepsilon |a|^2}{2}\right).
+```
+
+Syarat pertama memastikan pembagian tetap sah, syarat kedua mengendalikan galat.
+
+Contoh $a=2$, $\varepsilon=0.01$. Ambang cukup adalah $\min(1,0.02)=0.02$. Maka setiap $x$ dengan $|x-2|<0.02$ mempunyai kebalikan yang berbeda dari $1/2$ kurang dari 0.01.
+
+Kita tidak menyatakan bahwa 0.02 adalah ambang terbesar. Ia hanya pilihan yang dijamin oleh pembuktian.
+
+**Kredit:** R4 Bab 1 hlm. 11–20, nilai mutlak, interval dan ketaksamaan. Estimasi jumlah, hasil kali dan kebalikan merupakan jembatan aljabar eksplisit ke definisi limit yang akan dibahas kemudian.
+
+#### 7. Bilangan rasional dan lubang yang tidak dapat diisi dengan pecahan
+
+Kita membedakan himpunan bilangan yang sering dipakai:
+
+- $\mathbb N$ adalah bilangan asli; dalam bab ini $0,1,2,\ldots$. Bila memerlukan bilangan asli positif, gunakan $\mathbb N_{>0}$.
+- $\mathbb Z$ adalah bilangan bulat.
+- $\mathbb Q$ adalah semua $m/n$ dengan $m,n$ bulat dan $n\ne0$.
+- $\mathbb R$ adalah medan terurut yang memiliki sifat kelengkapan yang akan dinyatakan.
+- Bilangan real yang tidak termasuk $\mathbb Q$ disebut irasional.
+
+Ingat perbedaan konvensi simbol $\mathbb N$: R4 memulai $1,2,\ldots$; buku ini menyebut indeks positif secara eksplisit jika perlu.
+
+Bilangan asli tidak tertutup terhadap pengurangan, dan bilangan bulat tidak tertutup terhadap pembagian nonnol. Misalnya invers perkalian 2 adalah $1/2$, bukan bilangan bulat.
+
+Bilangan rasional tertutup terhadap penjumlahan, pengurangan, perkalian, dan pembagian dengan rasional nonnol. Hukum P1–P12 berlaku pada $\mathbb Q$ dengan urutan biasanya. Tetapi itu tidak menjadikannya lengkap.
+
+##### Bukti irasionalitas akar dua tanpa mengandaikan keberadaan realnya
+
+Kita buktikan dahulu bahwa tidak ada rasional yang kuadratnya 2.
+
+Andaikan $m/n$ dengan $m,n$ bulat, $n>0$, $\gcd(|m|,n)=1$, memenuhi $(m/n)^2=2$. Maka
+
+```math
+m^2=2n^2.
+```
+
+Jadi $m^2$ genap, sehingga $m$ genap. Alasannya, bila $m=2k+1$, kuadratnya $4k^2+4k+1$ ganjil.
+
+Tuliskan $m=2k$. Maka $4k^2=2n^2$, atau $n^2=2k^2$, sehingga $n$ juga genap.
+
+Kontradiksi: pembilang dan penyebut memiliki faktor bersama 2, padahal sudah dibentuk paling sederhana.
+
+Jadi tidak ada rasional dengan kuadrat 2. Ini pernyataan nonkeberadaan pada $\mathbb Q$. Keberadaan akar positif di $\mathbb R$ akan kita buktikan dari kelengkapan, bukan dari asumsi bahwa gambar diagonal otomatis menyediakan bilangan yang sesuai.
+
+##### Rasional dan irasional dalam operasi
+
+Jika $r$ rasional dan $s$ irasional, maka $r+s$ irasional. Jika jumlahnya rasional, pengurangan rasional $r$ akan membuat $s$ rasional, kontradiksi.
+
+Jika $r\ne0$ rasional dan $s$ irasional, maka $rs$ irasional. Jika hasilnya rasional, bagi dengan $r$ untuk memperoleh $s$ rasional. Syarat $r\ne0$ penting karena $0s=0$ rasional.
+
+Dua irasional dapat mempunyai jumlah rasional, misalnya $\sqrt2+(-\sqrt2)=0$, dan hasil kali rasional, misalnya $\sqrt2\cdot\sqrt2=2$. Oleh karena itu “irasional” bukan himpunan yang tertutup terhadap semua operasi. Keberadaan $\sqrt2$ real dibenarkan pada bagian 9; contoh di sini dibaca dengan hasil tersebut.
+
+##### Mencari celah pada medan rasional
+
+Pertimbangkan himpunan rasional
+
+```math
+A=\{q\in\mathbb Q:q\ge0,\ q^2<2\}.
+```
+
+Himpunan ini tidak kosong karena 1 adalah anggotanya. Ia dibatasi atas oleh 2, karena jika $q>2$, kuadratnya melebihi 4 dan tidak memenuhi syarat.
+
+Pertanyaannya: apakah ada rasional yang menjadi batas atas terkecil dari $A$?
+
+Jika ada rasional tersebut, sebut $s$. Karena 1 anggota himpunan dan 2 batas atas, $1\le s\le2$. Ia tidak bisa memenuhi $s^2=2$ menurut bukti irasionalitas.
+
+Jika $s^2<2$, pilih rasional positif
+
+```math
+h=\min\left(\frac12,\frac{2-s^2}{2(2s+1)}\right).
+```
+
+Memakai $0<h\le1$, kita memperoleh
+
+```math
+(s+h)^2=s^2+2sh+h^2
+\le s^2+(2s+1)h<2.
+```
+
+Jadi $s+h$ anggota $A$ yang lebih besar dari $s$, bertentangan dengan sifat batas atas.
+
+Jika $s^2>2$, pilih rasional positif
+
+```math
+h=\min\left(\frac s2,\frac{s^2-2}{4s}\right).
+```
+
+Karena $s-h>0$ dan
+
+```math
+(s-h)^2=s^2-2sh+h^2
+\ge s^2-2sh>2,
+```
+
+setiap rasional $q\ge0$ dengan $q^2<2$ memenuhi $q<s-h$. Alasannya, jika $q\ge s-h>0$, maka $q^2\ge(s-h)^2>2$. Jadi $s-h$ merupakan batas atas yang lebih kecil daripada $s$.
+
+Kedua kemungkinan menghasilkan kontradiksi. Tidak ada rasional yang menjadi batas atas terkecil himpunan tersebut **di dalam $\mathbb Q$**.
+
+Ini bukti konkret mengapa medan terurut rasional tidak lengkap. P1–P12 berlaku pada $\mathbb Q$, tetapi sifat kelengkapan yang dibutuhkan nanti tidak berlaku.
+
+**Kredit:** R4 Bab 2 hlm. 25–28, rasional/irasional dan akar dua; Bab 8 hlm. 133–135, kegagalan batas atas terkecil di $\mathbb Q$; R7 II §2 hlm. 58–72, kebutuhan memperluas rasional. Bukti perturbasi untuk kedua kemungkinan disusun dengan nilai rasional eksplisit.
+
+#### 8. Batas atas, batas bawah, supremum dan infimum
+
+Ambil himpunan real $A$.
+
+Suatu bilangan $u$ disebut batas atas bagi $A$ jika $a\le u$ untuk setiap $a\in A$. Himpunan disebut terbatas di atas bila mempunyai setidaknya satu batas atas.
+
+Batas atas terkecil (supremum) adalah bilangan $s$ yang memenuhi:
+
+1. $s$ merupakan batas atas $A$.
+2. Jika $u$ adalah batas atas $A$, maka $s\le u$.
+
+Kita tulis $s=\sup A$ bila ia ada. Keunikan langsung mengikuti definisi; jika $s$ dan $t$ keduanya supremum, masing-masing adalah batas atas dan tidak melebihi yang lain, jadi $s=t$.
+
+Contoh $A=[1,4)$. Batas atasnya mencakup 4, 5, 100 dan setiap bilangan real $\ge4$. Tidak ada bilangan kurang dari 4 yang menjadi batas atas: bila $u<4$ dan $u\ge1$, titik $(u+4)/2$ berada di $A$ serta lebih besar dari $u$; jika $u<1$, cukup gunakan anggota 1.
+
+Maka $\sup A=4$, tetapi 4 bukan anggota $A$.
+
+##### Supremum dan maksimum berbeda
+
+Maksimum adalah anggota himpunan yang lebih besar atau sama dengan semua anggota lain. Jika maksimum ada, ia juga supremum.
+
+Namun supremum tidak harus merupakan anggota. Pada $[1,4)$, supremum 4 tidak termasuk interval, maka maksimum tidak ada.
+
+Infimum adalah batas bawah terbesar. Suatu $v$ menjadi batas bawah jika $v\le a$ untuk setiap anggota $a$. Ia menjadi infimum jika ia tidak lebih kecil daripada batas bawah lainnya.
+
+Pada contoh $[1,4)$, $\inf A=1$, dan 1 anggota himpunan; jadi minimum ada.
+
+##### Himpunan kosong dan himpunan tak berbatas
+
+Jika $A$ kosong, setiap real adalah batas atas dan batas bawah, karena tidak ada anggota yang melanggar syarat universal. Tetapi tidak ada batas atas yang paling kecil di seluruh real: untuk kandidat $u$, bilangan $u-1$ juga batas atas dan lebih kecil.
+
+Demikian pula tidak ada batas bawah terbesar.
+
+Jika $A$ tidak terbatas di atas, tidak ada batas atas real, maka tidak ada supremum real. Simbol $\infty$ bukan bilangan real; dalam konteks real biasa, jangan menganggapnya sebagai supremum yang memenuhi definisi ini.
+
+##### Aksioma kelengkapan (P13)
+
+Sekarang kita nyatakan sifat tambahan untuk $\mathbb R$:
+
+**P13.** Setiap himpunan real tidak kosong yang terbatas di atas mempunyai batas atas terkecil di dalam $\mathbb R$.
+
+Pernyataan ini disebut sifat batas atas terkecil atau kelengkapan urutan. Dalam kerangka bab ini, ia diambil sebagai aksioma khas bilangan real. Kita tidak mencoba membuktikannya dari P1–P12 karena contoh $\mathbb Q$ menunjukkan hal tersebut mustahil.
+
+P13 juga menjamin infimum bagi setiap himpunan real tidak kosong yang terbatas di bawah. Definisikan $-A=\{-a:a\in A\}$. Jika $A$ dibatasi di bawah, $-A$ dibatasi di atas. Maka $s=\sup(-A)$ ada. Bilangan $-s$ adalah batas bawah $A$: dari $-a\le s$ mengikuti $a\ge-s$. Jika $v$ batas bawah $A$, $-v$ adalah batas atas $-A$, jadi $s\le -v$, atau $-s\ge v$. Jadi
+
+```math
+\inf A=-\sup(-A).
+```
+
+##### Ciri supremum dengan pendekatan dari bawah
+
+Jika $s=\sup A$, maka untuk setiap $\varepsilon>0$ terdapat $a\in A$ dengan
+
+```math
+s-\varepsilon<a\le s.
+```
+
+Mengapa? $s$ batas atas, jadi $a\le s$. Jika tidak ada anggota lebih besar dari $s-\varepsilon$, bilangan itu menjadi batas atas yang lebih kecil dari $s$, bertentangan dengan definisi.
+
+Sebaliknya, jika $s$ batas atas dan syarat tersebut berlaku untuk setiap $\varepsilon>0$, maka $s$ adalah supremum. Andaikan $u<s$ juga batas atas. Pilih $\varepsilon=s-u>0$. Ada anggota $a>u$, kontradiksi.
+
+Ciri ini menghubungkan kelengkapan dengan ketelitian pendekatan tanpa membutuhkan definisi limit.
+
+**Kredit:** R4 Bab 8 hlm. 133–139, definisi batas atas/infimum, P13, dan exercises 1–2. R7 II §2 hlm. 58–72 mendukung konteks real sebagai perluasan dari rasional.
+
+#### 9. Keberadaan akar dua dari kelengkapan
+
+Kita sudah membuktikan bahwa $\sqrt2$ tidak bisa berupa rasional jika ia ada. Sekarang gunakan P13 untuk membuktikan adanya bilangan real positif yang kuadratnya 2.
+
+Ambil
+
+```math
+B=\{x\in\mathbb R:x\ge0,\ x^2<2\}.
+```
+
+Himpunan ini tidak kosong (1 anggota), dan 2 adalah batas atas. Maka menurut P13, $s=\sup B$ ada, dengan $1\le s\le2$.
+
+Andaikan $s^2<2$. Seperti pada argumen rasional, pilih
+
+```math
+h=\min\left(\frac12,\frac{2-s^2}{2(2s+1)}\right)>0.
+```
+
+Ketaksamaan $(s+h)^2\le s^2+(2s+1)h<2$ memberi anggota $s+h\in B$, lebih besar daripada batas atas. Kontradiksi.
+
+Andaikan $s^2>2$. Pilih
+
+```math
+h=\min\left(\frac s2,\frac{s^2-2}{4s}\right)>0.
+```
+
+Maka $s-h>0$ dan $(s-h)^2>2$. Setiap anggota $B$ berada di bawah $s-h$, sehingga $s-h$ menjadi batas atas yang lebih kecil daripada supremum. Kontradiksi.
+
+Jadi satu-satunya kemungkinan ialah $s^2=2$. Karena $s\ge1>0$, kita menyebutnya $\sqrt2$.
+
+Akar positif ini unik: jika $u,v>0$ dan $u^2=v^2$, identitas $(u-v)(u+v)=0$ dengan $u+v>0$ memberi $u=v$.
+
+Dengan menggabungkan bukti irasionalitas bagian 7, kita mendapatkan bahwa $\sqrt2$ adalah real irasional. Keberadaannya berasal dari kelengkapan real, bukan dari teorema nilai antara yang belum dibuktikan.
+
+Metode yang serupa dapat dikembangkan untuk akar positif lainnya, tetapi pembuktian umum memerlukan estimasi pangkat yang sesuai. Kita tidak menyatakan semua teorema keberadaan akar dari kalkulus telah terbukti.
+
+##### Potongan Dedekind sebagai gagasan konstruksi real
+
+Salah satu cara historis untuk memandang bilangan real ialah melalui potongan Dedekind (*Dedekind cut*), yang terkait dengan Richard Dedekind.
+
+Bayangkan membagi semua rasional menjadi bagian bawah dan bagian atas. Bagian bawah $L\subset\mathbb Q$ memenuhi:
+
+- tidak kosong dan bukan seluruh $\mathbb Q$;
+- jika $r\in L$ dan $q<r$, maka $q\in L$;
+- tidak memiliki anggota terbesar.
+
+Untuk rasional $t$, himpunan $L_t=\{q\in\mathbb Q:q<t\}$ memenuhi kondisi tersebut.
+
+Untuk batas akar dua, kita dapat memilih potongan
+
+```math
+L=\{q\in\mathbb Q:q<0\text{ atau }q^2<2\}.
+```
+
+Kondisi bahwa setiap anggota positif dengan kuadrat kurang dari 2 dapat ditingkatkan sedikit secara rasional telah kita buktikan pada bagian 7. Karena itu potongan ini tidak memiliki anggota terbesar. Ia tidak kosong (negatif termasuk) dan bukan semua rasional (2 tidak termasuk). Ia menutup lubang yang tidak dapat diisi oleh bilangan rasional.
+
+Dalam konstruksi formal Dedekind, potongan seperti ini diperlakukan sebagai bilangan dan operasi serta urutan didefinisikan di atas potongan. Kemudian P1–P13 harus dibuktikan untuk sistem tersebut.
+
+Di bab ini kita hanya memberi ide serta contoh potongan. Kita tidak melakukan seluruh konstruksi medan real dan pembuktian ekuivalensinya dengan konstruksi lain.
+
+**Kredit:** R4 Bab 2 hlm. 25–28 dan Bab 8 hlm. 133–135, lubang akar dua; R7 II §2 hlm. 58–72, pendekatan bilangan irasional dan konstruksi potongan Dedekind. Bukti supremum dengan perturbasi khusus disajikan aljabar tanpa teorema kalkulus.
+
+#### 10. Prinsip Archimedes dan keberadaan bilangan bulat pembatas
+
+Kita sudah mengenal intuisi bahwa bilangan asli terus bertambah. Tetapi intuisi gambar garis real saja tidak cukup untuk membuktikan bahwa tidak ada real yang lebih besar dari semua bilangan asli.
+
+Dari P13, kita buktikan **prinsip Archimedes**: untuk setiap real $x$, ada bilangan asli positif $n$ dengan $n>x$.
+
+Andaikan $\mathbb N_{>0}$ terbatas di atas. Maka ia mempunyai supremum $s$. Karena jika $n$ asli positif maka $n+1$ juga asli positif, untuk setiap $n$,
+
+```math
+n+1\le s,\qquad n\le s-1.
+```
+
+Jadi $s-1$ juga batas atas, lebih kecil dari $s$. Kontradiksi dengan definisi supremum.
+
+Kesimpulannya $\mathbb N_{>0}$ tak terbatas di atas. Untuk setiap real $x$ ada $n>x$.
+
+##### Bentuk ekuivalen: pecahan yang sekecil yang diinginkan
+
+Jika $\varepsilon>0$, pilih bilangan asli positif $n>1/\varepsilon$. Karena keduanya positif, mengambil kebalikan membalik urutan:
+
+```math
+0<1/n<\varepsilon.
+```
+
+Ini menjelaskan mengapa kesalahan yang sudah dibatasi oleh $1/n$ dapat dibuat sekecil yang diinginkan dengan memperbesar $n$. Kita tidak perlu menyisipkan objek bernama “bilangan tak hingga” ke dalam real.
+
+Untuk pangkat 2, induksi sederhana memberi $2^n\ge n+1$ bagi $n\ge0$. Jadi $2^{-n}\le1/(n+1)$ dan dapat dibuat kurang dari toleransi positif apa pun. Ini akan digunakan pada interval bersarang.
+
+##### Lantai dan langit-langit
+
+Prinsip Archimedes juga menjamin keberadaan bilangan bulat $m$ yang memenuhi
+
+```math
+m\le x<m+1.
+```
+
+Untuk membuktikan, pilih bilangan asli positif $N>|x|+1$. Himpunan bilangan bulat antara $-N$ dan $N$ yang $\le x$ tidak kosong dan berhingga. Ambil anggota terbesar $m$ (keberadaan maksimum pada himpunan bulat berhingga dapat diperiksa dengan perbandingan atau induksi dasar).
+
+Karena $m$ terbesar, $m+1$ tidak memenuhi $m+1\le x$; jadi $x<m+1$. Keunikan mengikuti fakta bahwa dua bilangan bulat berbeda terpisah paling sedikit satu satuan.
+
+Bilangan $m=\lfloor x\rfloor$ disebut lantai. Analog yang paling kecil tidak kurang dari $x$ disebut langit-langit $\lceil x\rceil=-\lfloor-x\rfloor$.
+
+Kita telah menggunakan fungsi lantai sebelumnya. Bukti ini menjelaskan dasar sistem real yang membuat fungsi tersebut terdefinisi untuk semua real.
+
+##### Prinsip Archimedes bukan sinonim kelengkapan
+
+Medan rasional juga Archimedean: setiap pecahan $p/q$ dengan $q>0$ berada di bawah bilangan asli positif cukup besar (misalnya $|p|+1$). Namun kita telah membuktikan bahwa ia tidak lengkap.
+
+Jadi kelengkapan mengimplikasikan prinsip Archimedes pada medan terurut, tetapi prinsip Archimedes sendiri tidak mengimplikasikan kelengkapan.
+
+**Kredit:** R4 Bab 8 hlm. 138–140, Theorem 2–3 dan problem 5, prinsip Archimedes dan pecahan kecil; R7 II §2 hlm. 58–72, pengukuran dan pendekatan.
+
+#### 11. Kerapatan rasional, irasional, dan pendekatan desimal
+
+Suatu himpunan $D\subseteq\mathbb R$ disebut rapat (dense) jika setiap interval terbuka tak kosong memuat anggota $D$.
+
+Kerapatan bukan berarti himpunan tersebut berisi semua real. Ia berarti kita tidak dapat menemukan interval terbuka dengan lebar positif yang tidak mengandung anggota himpunan itu.
+
+##### Rasional rapat di real
+
+Ambil sembarang real $a<b$. Gunakan prinsip Archimedes untuk memilih bilangan asli positif $n$ dengan
+
+```math
+1/n<b-a.
+```
+
+Definisikan bilangan bulat $m=\lfloor na\rfloor+1$. Maka
+
+```math
+na<m\le na+1<nb.
+```
+
+Bagi dengan $n>0$. Diperoleh
+
+```math
+a<\frac mn<b.
+```
+
+Bilangan $m/n$ rasional karena $m,n$ bulat dan $n\ne0$. Jadi setiap interval terbuka mengandung rasional.
+
+Penting: kita memilih $m=\lfloor na\rfloor+1$, bukan hanya $\lfloor na\rfloor$, karena kita ingin ketaksamaan kiri ketat, termasuk jika $na$ kebetulan bulat.
+
+##### Irasional juga rapat
+
+Kita sudah membuktikan keberadaan irasional $\sqrt2$.
+
+Pakai kerapatan rasional pada interval $(a-\sqrt2,b-\sqrt2)$ yang tidak kosong. Ada rasional $q$ dalam interval tersebut. Maka $q+\sqrt2$ berada di $(a,b)$.
+
+Jika $q+\sqrt2$ rasional, mengurangi $q$ (rasional) akan membuat $\sqrt2$ rasional. Kontradiksi. Maka $q+\sqrt2$ irasional, sehingga irasional juga rapat.
+
+Kedua himpunan rapat sekalipun saling lepas. Sifat rapat tidak mengukur banyak anggota secara kardinal atau seberapa besar panjang himpunan. Teori jumlah anggota tak berhingga dan ukuran akan dibahas terpisah.
+
+##### Aproksimasi desimal berhingga
+
+Ambil $x$ real sembarang. Untuk bilangan bulat $n\ge1$, letakkan
+
+```math
+m_n=\lfloor10^n x\rfloor.
+```
+
+Karena $m_n\le10^n x<m_n+1$, pembagian dengan $10^n>0$ memberi
+
+```math
+\frac{m_n}{10^n}\le x<
+\frac{m_n+1}{10^n}.
+```
+
+Jadi sebuah interval rasional yang panjangnya $10^{-n}$ memuat $x$. Ujung kirinya merupakan pendekatan desimal dari bawah. Jika $x<0$, pendekatan dari bawah bisa lebih negatif daripada tampilan yang hanya dipotong menuju nol.
+
+Contoh $x=-\sqrt2$. Untuk $n=2$, $-142<100x<-141$, sehingga $m_2=-142$. Diperoleh $-1.42\le x<-1.41$, bukan $-1.41$ sebagai pendekatan bawah.
+
+Untuk $n$ cukup besar, $10^{-n}$ dapat dibuat kurang dari setiap toleransi positif: karena $10^n\ge n+1$, kita gunakan prinsip Archimedes seperti pada pangkat 2.
+
+Metode ini memperlihatkan bahwa real dapat didekati dengan interval rasional sesempit yang kita inginkan. Ia belum mengklaim bahwa setiap tulisan digit tanpa akhir sudah merupakan definisi formal real. Hubungan arah tersebut akan dijelaskan melalui interval bersarang.
+
+**Kredit:** R4 Bab 8 problem 5–6 hlm. 140, kerapatan rasional dan irasional; R7 II §2 hlm. 58–72, aproksimasi rasional/desimal. Pembuktian menggunakan translasi oleh $\sqrt2$ dan pendekatan desimal ditulis eksplisit.
+
+#### 12. Interval bersarang dan gagasan Cantor
+
+Interval tertutup $I_n=[a_n,b_n]$ disebut bersarang bila
+
+```math
+I_{n+1}\subseteq I_n
+\quad\text{untuk setiap }n.
+```
+
+Kita mengasumsikan setiap interval tidak kosong, yaitu $a_n\le b_n$. Dari kondisi bersarang, ujung kiri tidak turun dan ujung kanan tidak naik.
+
+Kita ingin membuktikan bahwa semua interval tersebut mempunyai setidaknya satu titik bersama pada real.
+
+Himpunan $A=\{a_n:n\ge1\}$ tidak kosong dan dibatasi atas oleh $b_1$. Karena P13, $s=\sup A$ ada.
+
+Untuk setiap $n$, berlaku $a_n\le s$. Kita juga harus membuktikan $s\le b_n$ untuk setiap $n$.
+
+Ambil tetap suatu $n$. Jika $k\ge n$, karena $I_k\subseteq I_n$, maka $a_k\le b_n$. Jika $k<n$, ujung kiri tidak turun, jadi $a_k\le a_n\le b_n$. Jadi $b_n$ batas atas bagi **semua** ujung kiri, bukan hanya sebagian. Karena $s$ batas atas terkecil, $s\le b_n$.
+
+Maka
+
+```math
+a_n\le s\le b_n\qquad\text{untuk semua }n.
+```
+
+Jadi $s$ berada di setiap interval. Ini adalah sifat interval tertutup bersarang pada real.
+
+##### Jika lebar menyusut sampai sekecil yang diinginkan
+
+Tambahkan syarat berikut: untuk setiap $\varepsilon>0$, ada $n$ sehingga $b_n-a_n<\varepsilon$.
+
+Andaikan dua titik $u,v$ berada pada semua interval, dengan $u<v$. Ambil $\varepsilon=v-u>0$. Pilih interval yang lebarnya kurang dari $v-u$. Tetapi kedua titik berada di dalamnya, sehingga $b_n-a_n\ge v-u$, kontradiksi.
+
+Maka tepat satu titik berada dalam semua interval tersebut.
+
+Tidak diperlukan teori limit formal untuk membuktikan dua hasil ini. Kita hanya memakai P13, urutan, dan kondisi lebar yang dinyatakan secara eksplisit.
+
+##### Pembagian interval berulang
+
+Mulai dari interval tertutup $[1,2]$ yang mengandung akar positif dari $x^2=2$. Bagilah pada titik tengah $m=(1+2)/2=3/2$. Karena $m^2=9/4>2$, akar berada dalam $[1,3/2]$.
+
+Bagi lagi pada $5/4$. Karena $(5/4)^2=25/16<2$, ambil $[5/4,3/2]$.
+
+Bagi lagi pada $11/8$. Karena $121/64<2$, ambil $[11/8,3/2]$.
+
+Pada setiap langkah, pilih setengah interval yang memuat $\sqrt2$. Panjang setelah $n$ pembagian adalah $2^{-n}$, yang dapat dibuat sangat kecil. Semua ujung rasional, tetapi titik bersama tunggal $\sqrt2$ irasional.
+
+Pendekatan ini memberi algoritma menghampiri akar: pada tahap tertentu kita mempunyai interval yang memuat akar dengan kepastian matematis, bukan tebakan dari angka desimal.
+
+##### Apa kaitannya dengan Cantor dan representasi desimal?
+
+Gagasan membangun real dari proses pendekatan rasional dikaitkan dengan perkembangan teori real pada abad ke-19, termasuk Cantor dan Dedekind.
+
+Sebagai ilustrasi, untuk suatu urutan digit $d_1,d_2,\ldots$ dengan $0\le d_j\le9$, buat jumlah parsial desimal
+
+```math
+s_n=\sum_{j=1}^n d_j10^{-j}.
+```
+
+Interval $[s_n,s_n+10^{-n}]$ bersarang. Alasannya, $s_{n+1}=s_n+d_{n+1}10^{-(n+1)}$ dan $d_{n+1}\le9$, sehingga ujung kanan berikutnya tidak melampaui ujung kanan sebelumnya.
+
+Lebar interval $10^{-n}$ menjadi sekecil yang diinginkan; berdasarkan sifat di atas ada satu titik real bersama. Dengan cara ini suatu deretan digit menentukan satu nilai real.
+
+Namun representasi balik tidak selalu unik. Contohnya deretan $0.4999\ldots$ dan $0.5000\ldots$ menentukan titik yang sama, yaitu $1/2$: interval yang dibangun dari kedua pola menyusut menuju nilai itu. Salah satu konvensi memilih ekor nol; sumber R4 di bab grafik menggunakan ekor sembilan. Keduanya bisa dipakai asalkan konsisten.
+
+Konstruksi Cantor yang lebih formal menggunakan barisan rasional, kelas kesetaraan, serta operasi pada kelas tersebut. Gambaran interval di sini bukan seluruh konstruksi Cantor, dan kita tidak membuktikan seluruh teori kardinalitas himpunan real.
+
+##### Mengapa syarat tertutup penting?
+
+Himpunan interval terbuka $(0,1/n)$ untuk $n\ge1$ juga bersarang, dan lebar menyusut. Tetapi tidak ada titik yang termasuk semuanya: jika $x>0$, pilih $n>1/x$, sehingga $1/n<x$. Titik nol tidak termasuk interval mana pun.
+
+Jadi tidak boleh menyimpulkan bahwa semua interval bersarang, tertutup ataupun terbuka, pasti memiliki titik bersama. Jenis interval adalah bagian dari hipotesis.
+
+Hal serupa menunjukkan perbedaan real dan rasional: gunakan interval pembagian akar dua di atas tetapi hanya izinkan anggota rasional. Setiap interval memuat banyak rasional, namun tidak ada rasional yang berada di seluruh interval, karena titik bersamanya dalam real ialah $\sqrt2$. P13 memang membedakan kedua struktur.
+
+**Kredit:** R7 II §2 hlm. 58–72, aproksimasi dan ide konstruksi real dengan interval/Dedekind–Cantor, dibaca penuh melalui OCR oleh tim; R4 Bab 8 hlm. 133–143, supremum dan prinsip Archimedes. Bukti interval bersarang, contoh bisection, serta representasi digit disusun dari prinsip tersebut tanpa teorema kalkulus.
+
+#### 13. Catatan istilah dan cara mengetahui hasil
+
+- **Aksioma** berasal dari Yunani *axioma*, sesuatu yang dianggap layak atau benar sebagai dasar. Di sini ia pernyataan awal dalam teori.
+- **Teorema** terkait Yunani *theorema*, sesuatu yang diamati atau dipertimbangkan. Dalam matematika ia hasil pembuktian yang mengikuti asumsi tertentu.
+- **Medan** (*field*) ialah nama struktur aljabar; definisinya tidak mengandung aturan urutan sebelum aksioma tambahan dimasukkan.
+- **Trikotomi** berasal dari akar Yunani yang mengacu pada pembagian menjadi tiga bagian. Ketiga kemungkinan pada P10 harus saling eksklusif dan lengkap.
+- **Rasional** berkaitan dengan rasio, yaitu perbandingan dua bilangan; dalam sistem bilangan berarti dapat ditulis sebagai hasil bagi bulat dengan penyebut nonnol.
+- **Supremum** berasal dari Latin dengan makna tertinggi; secara matematis ialah batas atas terkecil, bukan sembarang maksimum.
+- **Infimum** berasal dari Latin terkait yang terendah; secara matematis ialah batas bawah terbesar.
+- **Kelengkapan** berarti tidak adanya lubang dalam arti sifat P13, bukan bahwa setiap himpunan real mempunyai maksimum.
+- **Archimedean** adalah eponim yang berkaitan dengan Archimedes. Prinsipnya telah kita buktikan dari P13.
+- **Rapat** (*dense*) menunjukkan bahwa setiap interval terbuka memuat unsur himpunan; bukan klaim bahwa semua titik adalah anggota himpunan itu.
+- **Epsilon** adalah nama huruf Yunani yang digunakan sebagai simbol toleransi positif.
+- **Dedekind dan Cantor** adalah eponim terkait gagasan konstruksi bilangan real; di sini kita memperkenalkan ide dan batas klaimnya.
+
+Rujukan leksikal: [axiom](https://www.merriam-webster.com/dictionary/axiom), [theorem](https://www.merriam-webster.com/dictionary/theorem), [trichotomy](https://www.merriam-webster.com/dictionary/trichotomy), [rational](https://www.merriam-webster.com/dictionary/rational), [supremum](https://www.collinsdictionary.com/dictionary/english/supremum), [infimum](https://www.collinsdictionary.com/dictionary/english/infimum), [dense](https://www.merriam-webster.com/dictionary/dense). Riwayat matematikawan: [MacTutor, Dedekind](https://mathshistory.st-andrews.ac.uk/Biographies/Dedekind/), [Cantor](https://mathshistory.st-andrews.ac.uk/Biographies/Cantor/), [Archimedes](https://mathshistory.st-andrews.ac.uk/Biographies/Archimedes/).
+
+Perbedaan cara mengetahui hasil:
+
+- Aksioma adalah asumsi struktur yang kita pakai. Model lain dapat menunjukkan suatu kesimpulan tidak mengikuti dari asumsi tersebut saja.
+- P1–P9 memberi banyak hukum aljabar, tetapi tidak menentukan urutan atau kelengkapan real.
+- P10–P12 memberi urutan yang sejalan dengan operasi. $\mathbb Q$ memiliki sifat itu tetapi gagal pada P13.
+- P13 menjamin supremum bagi himpunan yang memenuhi hipotesis. Dari sana kita membuktikan akar dua, Archimedes, kerapatan dan interval bersarang.
+- Aproksimasi memberi interval terjamin. Tabel angka tidak membuktikan keberadaan bilangan tanpa prinsip struktural.
+- Teorema nilai antara, keterbatasan dan maksimum fungsi kontinu pada interval tertutup, serta teori limit lengkap belum dibuktikan. R4 Bab 8 menggunakannya lebih lanjut; bagian itu tetap menunggu tahap Kalkulus I.
+
+#### 14. Latihan bertingkat
+
+**Tingkat A — hukum operasi dan model.**
+
+1. Klasifikasikan P2, definisi $a-b=a+(-b)$, dan hasil $a0=0$ sebagai aksioma, definisi, atau teorema.
+
+2. Buktikan jika $x+0=x$ untuk semua $x$ dan $x+e=x$ untuk semua $x$, maka $e=0$.
+
+3. Buktikan jika $x+u=0$ dan $x+v=0$, maka $u=v$.
+
+4. Buktikan $-(a+b)=(-a)+(-b)$.
+
+5. Buktikan $(a+b)-(a+c)=b-c$.
+
+6. Buktikan $0a=0$ tanpa memakai sifat hasil kali nol.
+
+7. Buktikan $(a-b)c=ac-bc$.
+
+8. Jika $ab=ac$ dan $b\ne c$, apa yang harus benar tentang a?
+
+9. Selesaikan $0x=5$ dan $0x=0$ pada real. Mengapa keduanya tidak menentukan pembagian?
+
+10. Buktikan $(-a)(-b)=ab$ dengan sifat distributif.
+
+11. Buktikan $(a^{-1})^{-1}=a$ untuk $a\ne0$.
+
+12. Sederhanakan $3(x-2)+2(x+5)$ menggunakan distributivitas.
+
+13. Tentukan apakah pengurangan komutatif pada real. Jika $a-b=b-a$, buktikan hasilnya.
+
+14. Hitung $1+1$, $1-1$, $-1$, dan $1\cdot1$ di $\mathbb F_2$.
+
+15. Periksa distributivitas $a(b+c)=ab+ac$ di $\mathbb F_2$ untuk $a=b=c=1$.
+
+16. Jelaskan mengapa $\mathbb F_2$ mempunyai invers perkalian bagi setiap unsur nonnol.
+
+17. Tunjukkan pernyataan $1+1\ne0$ tidak mengikuti dari P1–P9.
+
+18. Buktikan bahwa $\mathbb F_2$ tidak dapat diurutkan sebagai medan.
+
+19. Buktikan bahwa $\mathbb C$ tidak dapat memenuhi P10–P12 sebagai medan terurut.
+
+**Tingkat B — urutan, nilai mutlak, dan toleransi.**
+
+20. Jika $a<b<c$, buktikan $c-a>0$ hanya dengan aksioma positif.
+
+21. Buktikan jika $a<b$ dan $d<0$, maka $ad>bd$.
+
+22. Jika $0<a<b$, buktikan $a^2<b^2$.
+
+23. Jika $0<a<b$, buktikan $1/b<1/a$.
+
+24. Selesaikan $-3x+2>8$ dengan alasan arah ketaksamaan.
+
+25. Selesaikan $|2x-1|<5$.
+
+26. Selesaikan $|3x+2|\le4$.
+
+27. Selesaikan $|x-3|<-1$; lalu $|x-3|\le0$.
+
+28. Buktikan $|a/b|=|a|/|b|$ untuk $b\ne0$.
+
+29. Buktikan $||a|-|b||\le|a-b|$ dari ketaksamaan segitiga.
+
+30. Hitung jarak antara -7/3 dan 5/6.
+
+31. Tentukan parameter epsilon untuk interval terbuka $(-2.1,-1.9)$.
+
+32. Jika $|x-2|<0.01$ dan $|y+3|<0.02$, beri batas galat jumlah terhadap -1.
+
+33. Untuk target produk $ab=6$ dengan $a=2,b=3$, beri batas cukup pada kedua galat agar $|xy-6|<0.06$.
+
+34. Beri jarak cukup dari a=-4 agar $|1/x+1/4|<0.01$.
+
+35. Jika $|x-5|<2$, buktikan $x\ne0$.
+
+**Tingkat C — rasional, supremum dan kelengkapan.**
+
+36. Mana yang merupakan medan: bilangan asli, bulat, atau rasional di bawah operasi biasanya?
+
+37. Buktikan bahwa tidak ada rasional yang kuadratnya 2.
+
+38. Jika $r$ rasional nonnol dan $s$ irasional, mungkinkah $rs$ rasional?
+
+39. Berikan dua irasional yang jumlahnya rasional dan hasil kalinya rasional.
+
+40. Untuk $A=\{q\in\mathbb Q:q\ge0,q^2<2\}$, tunjukkan 2 batas atas dan 1 anggota.
+
+41. Beri satu rasional lebih besar dari $7/5$ yang masih memiliki kuadrat kurang dari 2.
+
+42. Cari supremum, infimum, maksimum, minimum dari $A=(-3,5]$.
+
+43. Cari supremum dan infimum himpunan $A=\{1/n:n\in\mathbb N_{>0}\}$. Apakah keduanya anggota?
+
+44. Apa batas atas terkecil himpunan kosong pada real?
+
+45. Jika s merupakan maksimum A, buktikan s supremum A.
+
+46. Jika A dibatasi bawah dan tidak kosong, buktikan $\inf A=-\sup(-A)$.
+
+**Tingkat D — Archimedes, kerapatan dan interval.**
+
+47. Dari asumsi P13, jelaskan kontradiksi jika semua bilangan asli positif dibatasi oleh supremum s.
+
+48. Temukan satu n asli positif dengan $1/n<0.0003$.
+
+49. Tentukan lantai dan langit-langit dari $-7/3$.
+
+50. Temukan rasional antara $-0.17$ dan $-0.16$ melalui konstruksi kerapatan.
+
+51. Temukan irasional di interval $(3,3.1)$.
+
+52. Beri interval desimal panjang $0.01$ yang memuat $\sqrt2$.
+
+53. Mengapa bilangan rasional rapat tetapi tidak lengkap?
+
+54. Periksa apakah himpunan $\{q\in\mathbb Q:q<3\}$ merupakan potongan Dedekind.
+
+55. Apakah himpunan $\{q\in\mathbb Q:q\le3\}$ merupakan potongan sesuai konvensi bab ini?
+
+56. Untuk interval tertutup $I_n=[2-1/n,2]$ dengan n≥1, tentukan titik bersama seluruh interval.
+
+57. Beri alasan mengapa interval terbuka $(0,1/n)$ tidak mempunyai titik bersama seluruh n.
+
+58. Lakukan dua pembagian interval awal [2,3] yang memuat $\sqrt5$.
+
+59. Tulis interval desimal bersarang untuk tiga digit awal 0.375 dan digit berikut yang belum diketahui.
+
+60. Beri contoh interval tertutup bersarang yang tidak memiliki titik bersama tunggal, dan jelaskan hipotesis yang tidak terpenuhi.
+
+#### 15. Pembahasan latihan
+
+1. P2 aksioma dalam kerangka yang dipilih; pengurangan definisi dari operasi dasar; $a0=0$ konsekuensi teorema yang memerlukan distributivitas dan pembatalan aditif.
+
+2. Ambil $x=0$. Persamaan $0+e=0$ dan identitas $0+e=e$ memberi $e=0$.
+
+3. $u=u+0=u+(x+v)=(u+x)+v=0+v=v$. Gunakan asosiatif dan komutatif.
+
+4. Jumlah $(a+b)+((-a)+(-b))$ dapat diatur ulang menjadi $(a+(-a))+(b+(-b))=0$. Keunikan invers aditif memberi hasil.
+
+5. Ubah pengurangan menjadi penjumlahan invers, lalu gunakan invers jumlah: $(a+b)+(-a)+(-c)=(a+(-a))+(b-c)=b-c$.
+
+6. Distributivitas memberi $(0+0)a=0a+0a$, sedangkan $0+0=0$. Batalkan satu $0a$ secara aditif sehingga $0a=0$.
+
+7. $(a+(-b))c=ac+(-b)c=ac+(-(bc))=ac-bc$.
+
+8. Jika $a\ne0$, pencoretan memberi $b=c$, bertentangan. Maka $a=0$.
+
+9. Pertama tanpa solusi, kedua semua real. Tidak ada tepat satu solusi untuk mendefinisikan $5/0$ atau $0/0$.
+
+10. Dari $(-a)b=-(ab)$, gunakan $(-a)(-b)+(-a)b=0$ sehingga $(-a)(-b)=-(-(ab))=ab$.
+
+11. Invers $a$ tidak nol karena $aa^{-1}=1$. Unsur $a$ merupakan invers dari $a^{-1}$; keunikan invers memberi hasil.
+
+12. $3x-6+2x+10=5x+4$.
+
+13. Tidak secara umum. Dari persamaan, $2(a-b)=0$. Pada real $2>0$, sehingga pencoretan memberi $a-b=0$, yaitu $a=b$. Langkah $2\ne0$ memerlukan urutan, bukan medan saja.
+
+14. Berturut-turut 0,0,1,1. Invers aditif 1 adalah dirinya sendiri.
+
+15. Ruas kiri $1(1+1)=1\cdot0=0$. Ruas kanan $1+1=0$.
+
+16. Satu-satunya unsur nonnol 1; perkaliannya dengan 1 adalah 1, jadi inversnya 1.
+
+17. Model $\mathbb F_2$ memenuhi semua aksioma medan tetapi $1+1=0$. Konsekuensi logis P1–P9 seharusnya berlaku pada setiap model, sehingga pernyataan tersebut bukan konsekuensi.
+
+18. Dalam medan terurut, $1=1^2>0$, sehingga $1+1>0$. Di $\mathbb F_2$, jumlah itu 0. Kontradiksi.
+
+19. Dalam medan terurut kuadrat unsur nonnol positif. Karena $i\ne0$, $i^2=-1>0$, tetapi $1>0$ mengharuskan $-1<0$. Kontradiksi.
+
+20. $b-a$ dan $c-b$ positif menurut definisi. P11 memberi jumlahnya $c-a>0$.
+
+21. $-d>0$. Kalikan ketaksamaan dengan $-d$ untuk memperoleh $-ad<-bd$. Negasi membalik urutan, jadi $ad>bd$.
+
+22. $b^2-a^2=(b-a)(b+a)$. Kedua faktor positif sehingga hasil positif.
+
+23. Karena $ab>0$, invers $1/(ab)>0$. Kalikan ketaksamaan awal dengan bilangan positif tersebut.
+
+24. Kurangkan 2: $-3x>6$. Bagi -3 yang negatif sehingga arah terbalik: $x<-2$.
+
+25. Setara $-5<2x-1<5$. Tambah 1 dan bagi 2: $-2<x<3$.
+
+26. $-4\le3x+2\le4$, sehingga $-2\le x\le2/3$.
+
+27. Pertama tidak ada solusi, karena nilai mutlak nonnegatif. Kedua hanya $x=3$.
+
+28. Dari $a=(a/b)b$, modulus hasil kali memberi $|a|=|a/b||b|$. Karena $|b|>0$, dapat dibagi.
+
+29. $|a|=|(a-b)+b|\le|a-b|+|b|$. Tukar a,b lalu gunakan $|b-a|=|a-b|$. Kedua batas memberi nilai mutlak selisih.
+
+30. $|-14/6-5/6|=19/6$.
+
+31. Pusat $a=-2$, jari-jari $\varepsilon=0.1$. Bentuk $|x+2|<0.1$.
+
+32. $|(x+y)+1|\le|x-2|+|y+3|<0.03$.
+
+33. Pilih $\delta=\min(1,0.06/(2+3+1))=0.01$. Jika kedua galat kurang dari 0.01, estimasi hasil kali menjamin target.
+
+34. $\delta=\min(2,0.01\cdot16/2)=0.08$. Maka $|x+4|<0.08$ menjaga penyebut taknol dan menjamin galat.
+
+35. $|x|\ge5-|x-5|>3$, maka $x$ nonnol.
+
+36. Rasional. Asli tidak mempunyai semua invers aditif/pengurangan; bulat tidak mempunyai invers perkalian untuk unsur seperti 2.
+
+37. Andaikan $m/n$ paling sederhana, $m^2=2n^2$. Paritas memberi m genap, lalu substitusi memberi n genap. Bertentangan dengan relatif prima.
+
+38. Tidak, sebab jika $rs$ rasional, bagi dengan r untuk mendapatkan s rasional.
+
+39. $\sqrt2$ dan $-\sqrt2$. Jumlah 0, hasil kali -2.
+
+40. $1^2=1<2$. Bila $q\ge2$, $q^2\ge4$, sehingga q bukan anggota. Maka 2 batas atas.
+
+41. Contoh $141/100=1.41>1.4$. Kuadrat $19881/10000<2$.
+
+42. Supremum 5 dan maksimum 5 (anggota). Infimum -3, minimum tidak ada. Setiap nilai di antara ujung dapat didekati dari dalam.
+
+43. Supremum 1 (anggota). Infimum 0, sebab semua anggota positif dan prinsip Archimedes menghasilkan $1/n$ di bawah setiap bilangan positif. Nol bukan anggota.
+
+44. Tidak ada. Semua real batas atas secara kosong, tetapi kandidat u selalu memiliki batas atas lain yang lebih kecil, u-1.
+
+45. Karena maksimum, s batas atas dan s anggota A. Setiap batas atas u wajib memenuhi s≤u. Jadi s batas atas terkecil.
+
+46. Sebab $-A$ dibatasi atas, supremumnya s ada. Untuk a anggota A, $-a\le s$ memberi $a\ge-s$. Jika v batas bawah A, $-v$ batas atas -A sehingga $s\le-v$, atau $v\le-s$. Jadi -s batas bawah terbesar.
+
+47. Untuk setiap n asli positif, n+1 juga anggota sehingga $n+1\le s$; maka $n\le s-1$. Ini menjadikan s-1 batas atas yang lebih kecil daripada s.
+
+48. Pilih n=4000, sebab $1/4000=0.00025<0.0003$.
+
+49. $-3\le-7/3<-2$. Lantai -3, langit-langit -2.
+
+50. Ambil n=200 sehingga $1/n=0.005<0.01$. $na=-34$, maka $m=-33$. Rasional $-33/200=-0.165$ berada di antara keduanya.
+
+51. Contoh $3+\sqrt2/100$. Karena $1<\sqrt2<2$, nilai berada antara 3.01 dan 3.02, sehingga sah. Jumlah rasional dan irasional tetap irasional.
+
+52. $1.41^2=1.9881<2$ dan $1.42^2=2.0164>2$. Maka $1.41<\sqrt2<1.42$.
+
+53. Kerapatan: setiap interval real terbuka memiliki rasional, terbukti dengan lantai dan prinsip Archimedes. Tidak lengkap: himpunan rasional nonnegatif dengan kuadrat kurang dari 2 tidak memiliki supremum dalam rasional.
+
+54. Ya. Tidak kosong dan bukan seluruh rasional, tertutup ke bawah, serta tidak memiliki anggota terbesar karena jika q<3, $(q+3)/2$ rasional dan lebih besar dari q tetapi masih <3.
+
+55. Tidak, karena memiliki anggota terbesar 3. Pilihan konvensi potongan di sini menuntut tidak ada anggota terbesar.
+
+56. Titik 2 adalah anggota semua interval. Lebarnya $1/n$ menjadi lebih kecil daripada toleransi positif apa pun, sehingga titik bersama tunggal 2.
+
+57. Jika x anggota semua, x>0. Pilih $n>1/x$ sehingga $1/n<x$, bertentangan dengan x<1/n.
+
+58. Titik tengah 5/2: kuadrat $25/4>5$, jadi interval [2,5/2]. Titik tengah berikut 9/4: kuadrat $81/16>5$, jadi interval [2,9/4]. Keberadaan akar positif dapat dibuktikan dengan supremum seperti pada akar dua.
+
+59. $[0.3,0.4]$, lalu $[0.37,0.38]$, lalu $[0.375,0.376]$. Ketiganya tertutup, bersarang dan setiap tambahan digit mengurangi lebar dengan faktor 10.
+
+60. Ambil $I_n=[0,1+1/n]$ untuk $n\ge1$. Irisan seluruhnya $[0,1]$: setiap titik di dalamnya diterima; jika $x>1$, pilih n dengan $1/n<x-1$ untuk mengeluarkan x. Lebarnya tidak menyusut ke nol.
+
+#### 16. Evaluasi mandiri
+
+Tuliskan aksioma yang dipakai, bedakan definisi dari konsekuensi, serta periksa semua asumsi domain atau tanda. Untuk perkiraan galat, tulis toleransi positif dan ambang yang terbukti cukup.
+
+1. Mulai dari P1–P4, buktikan pencoretan aditif $a+x=a+y\Rightarrow x=y$, lalu gunakan untuk membuktikan $a0=0$ dengan P9.
+
+2. Buktikan hasil kali nol dari P5–P7 dan hasil $a0=0$. Jelaskan perbedaannya dengan pencoretan ketika faktor nol.
+
+3. Dalam $\mathbb F_2$, hitung $1+1,1-0,0-1$, lalu jelaskan mengapa medan terurut tidak mungkin memiliki tabel itu.
+
+4. Buktikan $a^{-1}>0$ jika $a>0$, kemudian turunkan bahwa $0<a<b\Rightarrow1/b<1/a$.
+
+5. Beri batas cukup pada $|x-3|,|y-4|$ agar $|xy-12|<0.08$. Juga beri batas berbeda pada $|x-3|$ agar $|1/x-1/3|<0.01$.
+
+6. Buktikan tidak ada rasional yang kuadratnya 2, lalu jelaskan mengapa itu belum membuktikan adanya real dengan kuadrat 2.
+
+7. Untuk $A=\{x\in\mathbb R:1<x<4\}$, tentukan supremum/infimum dan buktikan tidak ada maksimum/minimum.
+
+8. Buktikan kerapatan rasional pada real dari prinsip Archimedes dan lantai. Beri contoh untuk interval $(0.27,0.28)$.
+
+9. Jelaskan mengapa prinsip Archimedes tidak sama dengan kelengkapan, dan buktikan irasional rapat.
+
+10. Buktikan interval tertutup bersarang yang tidak kosong memiliki titik bersama real dan unik bila lebar dapat dibuat sekecil yang diinginkan. Tunjukkan apa yang gagal pada interval terbuka.
+
+#### 17. Pembahasan evaluasi dan audit sumber
+
+1. Tambah $-a$ pada dua ruas dan kelompokkan sehingga $(-a+a)+x=(-a+a)+y$, jadi $x=y$. Selanjutnya $a0=a(0+0)=a0+a0$. Pencoretan aditif memberi $0=a0$.
+
+2. Jika $ab=0$ dan $a=0$, selesai. Jika a nonnol, kalikan dengan $a^{-1}$: $(a^{-1}a)b=a^{-1}0=0$, jadi b=0. Pencoretan faktor nol tidak sah karena inversnya tidak ada dan setiap $0x=0$.
+
+3. Hasilnya 0,1,1. Pada medan terurut, persegi nonnol positif sehingga $1>0$; penjumlahan positif memberi $1+1>0$, yang bertentangan dengan hasil 0.
+
+4. Invers nonnol; jika negatif, $-a^{-1}>0$ dan $a(-a^{-1})=-1>0$, berlawanan dengan $1>0$. Maka invers positif. Karena $ab>0$, kalikan $a<b$ dengan $1/(ab)>0$ untuk memperoleh $1/b<1/a$.
+
+5. Untuk hasil kali $C=|3|+|4|+1=8$. Ambil kedua galat <0.01, sehingga galat hasil kali <0.08. Untuk kebalikan ambil $\min(3/2,0.01\cdot9/2)=0.045$. Galat x yang lebih kecil dari 0.045 menjamin penyebut nonnol dan batas kebalikan.
+
+6. Andaikan $m/n$ paling sederhana dan $m^2=2n^2$. Kuadrat genap memaksa m genap; substitusi memberi n genap, kontradiksi. Bukti ini hanya menolak kandidat rasional. Keberadaan akar real memerlukan kelengkapan atau argumen keberadaan lain, yang diberikan melalui supremum himpunan $\{x\ge0:x^2<2\}$.
+
+7. Supremum 4, infimum 1. Batas 4 dan 1 jelas. Jika $u<4$ kandidat batas atas, bila $u\ge1$, titik $(u+4)/2$ berada di A dan melebihi u; bila u<1 setiap titik A melebihinya. Argumen simetris untuk batas bawah. Kedua ujung tidak anggota, sehingga maksimum/minimum tidak ada.
+
+8. Pilih n asli positif dengan $1/n<b-a$, lalu $m=\lfloor na\rfloor+1$. Maka $na<m\le na+1<nb$, sehingga $a<m/n<b$. Untuk interval tersebut, pilih n=200, $na=54$, m=55, sehingga rasional $55/200=0.275$.
+
+9. Rasional merupakan medan Archimedean tetapi tidak lengkap, misalnya tidak ada supremum rasional bagi himpunan rasional nonnegatif dengan kuadrat kurang dari 2. Untuk interval $(a,b)$, kerapatan rasional memberi $q\in(a-\sqrt2,b-\sqrt2)$. Bilangan $q+\sqrt2$ berada pada $(a,b)$ dan irasional karena jika rasional, pengurangan q membuat akar dua rasional.
+
+10. Ambil $s=\sup\{a_n\}$, ada karena ujung kiri dibatasi $b_1$. Setiap $b_n$ batas atas semua $a_k$ dari syarat bersarang, maka $a_n\le s\le b_n$. Jika dua titik bersama $u<v$, pilih interval berlebar kurang dari $v-u$; kontradiksi. Interval terbuka $(0,1/n)$ tidak memiliki titik bersama: nol terlarang dan setiap positif x akhirnya dikeluarkan.
+
+##### Audit cakupan dan sumber
+
+- **PC11.01:** Bagian 1–3 memuat aksioma, definisi, teorema/model, P1–P9, keunikan identitas/invers, pembatalan aditif/multiplikatif, perkalian nol, hasil kali nol, pengurangan/pembagian, distributivitas dan model modulo dua.
+- **PC11.02:** Bagian 4–6 memuat aksioma positif P10–P12, trikotomi, transitivitas, penambahan/perkalian ketaksamaan dan pembalikan arah, kuadrat/invers positif, ketidakmungkinan urutan medan pada $\mathbb F_2$ dan kompleks, absolut/segitiga/segitiga terbalik/jarak, serta estimasi toleransi jumlah/hasil kali/kebalikan.
+- **PC11.03:** Bagian 7–9 memuat hierarki bilangan, rasional/irasional, bukti celah akar dua di rasional, supremum/infimum dan keunikan, perbedaan maksimum/minimum, kasus kosong/tak berbatas, karakteristik pendekatan, P13 sebagai aksioma real, keberadaan akar dua dari P13 dan gagasan potongan Dedekind.
+- **PC11.04:** Bagian 10–12 memuat prinsip Archimedes dari P13 dan bentuk pecahan kecil, keberadaan lantai/langit-langit, perbedaan Archimedean vs lengkap, bukti kerapatan rasional/irasional, pendekatan desimal berhingga, interval bersarang dan keunikan ketika lebar menyusut, pembagian interval serta ide pendekatan Cantor. Bukti umum limit dan kontinuitas tetap pada tahap yang sesuai.
+- **Bukti sumber:** R4 Bab 1 hlm. 3–20 (PDF Library 22–39), Bab 2 hlm. 21–35 (PDF 40–54), Bab 8 hlm. 133–143 (PDF 152–162) dibaca ulang. R7 II §2 hlm. 58–72 telah dibaca penuh melalui OCR oleh tim pada pembaruan penelitian, meliputi kerapatan, representasi real, pemotongan dan pendekatan interval. Materi induksi kuat/well-ordering/rekursi dari R4 Bab 2 dialokasikan PC11.05; teorema fungsi kontinu dari Bab 8 dialokasikan Kalkulus I. Tidak dihitung selesai di bab ini.
+- 60 latihan dan 10 evaluasi mempunyai 70 pembahasan terpisah. Seluruh contoh dan derivasi ditulis orisinal.
+
+### Bab PC 11.1 B — Induksi, ketaksamaan dan pembuktian ekstremum
+
+> **Pertanyaan utama:** mengapa suatu pembuktian langkah demi langkah dapat berlaku untuk seluruh bilangan asli, dan bagaimana ketaksamaan dapat membuktikan adanya nilai ekstrem tanpa terlebih dahulu memakai kalkulus?
+
+Pada PC 10 kita sudah memakai induksi dan rekurensi untuk membangun barisan, menemukan jumlah berhingga dan membuktikan konvergensi tertentu. Bab ini tidak mengulang semua perhitungan itu. Kita sekarang memeriksa alasan di balik metode tersebut: hubungan tiga prinsip bilangan asli, sahnya definisi rekursif, cara membangun pernyataan induktif yang cukup kuat, serta metode ketaksamaan yang dapat menentukan nilai terbaik dari suatu ekspresi.
+
+Tujuan akhirnya adalah kebiasaan membuktikan klaim, memeriksa syarat, dan membedakan batas teoretis dari nilai yang sungguh dicapai.
+
+#### 1. Tiga bentuk prinsip bilangan asli
+
+##### 1.1 Induksi sebagai pernyataan tentang himpunan
+
+Kita akan bekerja pada $\mathbb N=\{1,2,3,\ldots\}$, kecuali jika secara eksplisit indeks dimulai 0.
+
+Kata induksi berasal dari Latin *inducere*, menuntun atau membawa masuk. Induksi matematis berbeda dari induksi empiris, yaitu menebak aturan dari banyak pengamatan. Dalam matematika, induksi merupakan prinsip yang memberi pembuktian pasti bagi setiap indeks bilangan asli, selama dua syarat logis terpenuhi.
+
+Misalkan $P(n)$ sebuah proposisi yang dapat benar atau salah untuk setiap integer $n\ge1$. Definisikan
+
+```math
+A=\{n\in\mathbb N:P(n)\text{ benar}\}.
+```
+
+Prinsip induksi biasa mengatakan: jika $1\in A$ dan jika $k\in A$ selalu mengakibatkan $k+1\in A$, maka $A=\mathbb N$.
+
+Disajikan dalam bahasa proposisi:
+
+```math
+P(1),\quad
+\forall k\ge1\ (P(k)\Rightarrow P(k+1))
+\quad\Longrightarrow\quad
+\forall n\ge1\ P(n).
+```
+
+Pernyataan $P(k)\Rightarrow P(k+1)$ merupakan implikasi. Kita boleh **mengasumsikan** $P(k)$ dalam pembuktian langkah, tetapi harus menurunkan $P(k+1)$ dari asumsi tersebut dan aturan sah lainnya.
+
+Kita tidak mengasumsikan $P(k)$ telah benar untuk semua $k$ sejak awal. Kebenarannya menyebar dari basis melalui implikasi yang dibuktikan.
+
+##### 1.2 Tiga pernyataan yang ekuivalen
+
+Kita akan menghubungkan tiga prinsip.
+
+**Prinsip I: induksi biasa.** Jika $P(1)$ benar dan setiap kebenaran $P(k)$ mengakibatkan $P(k+1)$, maka $P(n)$ benar untuk semua asli.
+
+**Prinsip II: induksi kuat.** Jika $P(1)$ benar dan untuk setiap $k\ge1$ kebenaran seluruh $P(1),P(2),\dots,P(k)$ mengakibatkan $P(k+1)$, maka seluruh $P(n)$ benar.
+
+**Prinsip III: prinsip urutan baik** (*well-ordering principle*). Setiap himpunan tak kosong yang terdiri dari bilangan asli memiliki anggota terkecil.
+
+Kata *well-ordering* tidak menyatakan bahwa semua himpunan yang kita tulis otomatis sudah terurut secara fisik. Maksudnya, relasi urutan alami $\le$ pada bilangan asli menjamin adanya nilai paling kecil bagi setiap subhimpunan tak kosong.
+
+Contoh: himpunan $\{n\in\mathbb N:n^2>10\}$ mempunyai elemen terkecil 4. Himpunan kosong tidak mempunyai elemen terkecil. Syarat tak kosong tidak boleh dihapus.
+
+Ketiga prinsip tersebut ekuivalen. Artinya, jika salah satu diterima sebagai prinsip dasar, dua lainnya dapat diturunkan. Kita akan membuktikannya tanpa penalaran berputar.
+
+##### 1.3 Induksi biasa mengakibatkan induksi kuat
+
+Andaikan prinsip I tersedia. Kita memiliki $P(1)$, dan implikasi kuat sebagaimana prinsip II.
+
+Buat proposisi baru:
+
+```math
+Q(k):\quad P(m)\text{ benar untuk setiap }1\le m\le k.
+```
+
+Basis $Q(1)$ sama dengan $P(1)$, sehingga benar.
+
+Andaikan $Q(k)$ benar. Ia memberi seluruh $P(1),\ldots,P(k)$. Implikasi kuat yang tersedia menghasilkan $P(k+1)$. Bersama kebenaran indeks sebelumnya, ini memberi $Q(k+1)$.
+
+Dengan induksi biasa, $Q(k)$ benar untuk setiap asli $k$. Karena $Q(k)$ mencakup $P(k)$, maka seluruh $P(k)$ benar. Selesai.
+
+Inti gagasannya ialah menguatkan pernyataan yang dibuktikan. Kita tidak memerlukan aksioma tambahan yang lebih hebat.
+
+##### 1.4 Induksi kuat mengakibatkan prinsip urutan baik
+
+Andaikan prinsip II tersedia. Misalkan $A$ suatu subhimpunan asli yang tidak memiliki anggota terkecil. Kita akan menunjukkan bahwa $A$ harus kosong.
+
+Definisikan $P(n)$ sebagai pernyataan $n\notin A$.
+
+Basis: jika $1\in A$, maka 1 ialah anggota terkecil $A$, kontradiksi. Jadi $P(1)$ benar.
+
+Asumsikan $1,\ldots,k$ seluruhnya tidak berada di $A$. Jika $k+1\in A$, tidak ada anggota $A$ yang lebih kecil daripada $k+1$. Dengan demikian $k+1$ adalah anggota terkecil, berlawanan dengan asumsi.
+
+Maka $k+1\notin A$. Dengan induksi kuat, semua bilangan asli tidak berada di $A$, sehingga $A=\varnothing$.
+
+Kontraposisi dari hasil ini mengatakan: jika $A$ tidak kosong, ia memiliki anggota terkecil. Itulah prinsip III.
+
+##### 1.5 Prinsip urutan baik mengakibatkan induksi biasa
+
+Andaikan prinsip III tersedia. Misalkan $P(1)$ benar dan untuk semua $k$ berlaku $P(k)\Rightarrow P(k+1)$.
+
+Jika tidak semua $P(n)$ benar, himpunan contoh tandingan
+
+```math
+B=\{n\in\mathbb N:P(n)\text{ salah}\}
+```
+
+tidak kosong. Prinsip urutan baik memberi anggota terkecil $m$.
+
+Karena $P(1)$ benar, $m\ne1$ sehingga $m-1\in\mathbb N$. Minimalitas $m$ berarti $P(m-1)$ tidak salah. Jadi $P(m-1)$ benar.
+
+Implikasi langkah memberi $P(m)$ benar. Ini kontradiksi dengan definisi $m\in B$.
+
+Maka $B$ kosong; seluruh $P(n)$ benar. Kita telah menyelesaikan siklus pembuktian
+
+```math
+\text{I}\Longrightarrow\text{II}
+\Longrightarrow\text{III}\Longrightarrow\text{I}.
+```
+
+Cara mencari contoh tandingan terkecil sering berguna ketika sebuah klaim berbunyi "tidak ada bilangan asli yang melanggar syarat".
+
+##### 1.6 Batas penerapan prinsip
+
+Induksi pada $\mathbb N$ tidak otomatis membuktikan pernyataan untuk seluruh integer negatif, rasional, atau real.
+
+Misalkan kita tahu $P(1)$ dan $P(x)\Rightarrow P(x+1)$ untuk setiap real $x\ge1$. Kesimpulan langsung hanya memberi $P(1),P(2),P(3),\ldots$. Tidak ada langkah yang membawa kita dari 1 menuju $3/2$.
+
+Contoh konkret: $P(x)$ adalah "$x$ merupakan integer". Pernyataan benar pada 1 dan jika benar untuk $x$, juga benar untuk $x+1$. Tetapi tidak benar untuk $3/2$.
+
+Untuk indeks mulai $n_0$, kita dapat menerapkan induksi pada variabel baru $m=n-n_0+1$ yang mulai 1. Jika ingin membuktikan untuk arah negatif, buat aturan langkah yang bergerak ke bawah atau lakukan transformasi indeks sesuai kebutuhan.
+
+#### 2. Definisi rekursif dan kesalahan induktif
+
+##### 2.1 Keberadaan dan keunikan aturan rekursif
+
+Dalam PC 10, kita sudah membedakan bentuk eksplisit dengan rekursif. Sekarang kita akan memahami mengapa aturan rekursif dengan keadaan awal yang cukup benar-benar mendefinisikan satu urutan nilai.
+
+Misalkan $S$ himpunan nilai, $a_1\in S$, dan untuk setiap $n\ge1$ tersedia sebuah pemetaan $F_n:S\to S$. Kita mendefinisikan
+
+```math
+a_{n+1}=F_n(a_n).
+```
+
+Karena $F_1$ menerima $a_1$, kita memperoleh $a_2$ yang sah. Lalu $F_2$ menerima $a_2$ dan menghasilkan $a_3$. Setiap tahap memberi satu nilai karena $F_n$ fungsi, bukan relasi yang boleh menghasilkan beberapa keluaran.
+
+Prinsip rekursi bilangan asli menjamin bahwa prosedur tersebut menentukan barisan tak berhingga. Mengapa konsisten? Untuk setiap panjang berhingga $N$, kita dapat membentuk daftar nilai unik dengan menambahkan satu suku baru. Setiap dua daftar yang panjangnya berbeda memberi awalan yang sama, karena aturan dan nilai awal sama. Maka nilai pada posisi $n$ tidak bergantung pada seberapa panjang daftar yang sempat dibentuk, selama panjangnya sedikitnya $n$.
+
+Keunikan dapat dibuktikan dengan induksi biasa. Jika $a_n$ dan $b_n$ memenuhi aturan serta nilai awal yang sama, maka $a_1=b_1$. Andaikan $a_n=b_n$. Karena $F_n$ fungsi,
+
+```math
+a_{n+1}=F_n(a_n)=F_n(b_n)=b_{n+1}.
+```
+
+Maka kedua barisan sama di setiap indeks.
+
+Namun aturan yang tidak didefinisikan pada seluruh nilai yang mungkin dicapai dapat gagal. Contoh $a_1=1,a_{n+1}=1/(a_n-1)$ tidak menghasilkan suku kedua real. Kita memerlukan pemeriksaan domain, bukan sekadar bentuk simbolik rekurensi.
+
+##### 2.2 Rekurensi dengan dua keadaan awal
+
+Misalkan $a_1,a_2$ diketahui dan $a_{n+2}=G_n(a_n,a_{n+1})$. Untuk membuktikan bahwa suatu bentuk eksplisit $b_n$ adalah solusi, kita harus memeriksa dua tahap awal:
+
+```math
+b_1=a_1,\qquad b_2=a_2.
+```
+
+Kemudian kita memeriksa bahwa aturan untuk suku berikutnya terpenuhi jika dua suku sebelumnya cocok. Induksi kuat atau induksi biasa pada proposisi gabungan "$a_k=b_k$ dan $a_{k+1}=b_{k+1}$" memberi keunikan.
+
+Contoh:
+
+```math
+a_1=2,\quad a_2=5,\quad
+a_{n+2}=3a_{n+1}-2a_n.
+```
+
+Kita menduga $a_n=3\cdot2^{n-1}-1$. Pemeriksaan dua basis memberi $2$ dan $5$. Selanjutnya:
+
+```math
+\begin{aligned}
+3(3\cdot2^n-1)-2(3\cdot2^{n-1}-1)
+&=9\cdot2^n-3\cdot2^n-1\\
+&=3\cdot2^{n+1}-1.
+\end{aligned}
+```
+
+Maka formula tersebut benar untuk setiap indeks. Menguji hanya $a_1$ tidak cukup untuk aturan yang memakai dua suku terdahulu.
+
+##### 2.3 Bilangan asli sebagai himpunan induktif
+
+R4 Bab 2 juga membahas cara menyatakan bilangan asli secara rigor ketika bilangan real sudah dianggap tersedia.
+
+Sebuah himpunan $S\subseteq\mathbb R$ disebut induktif jika $1\in S$ dan $x\in S\Rightarrow x+1\in S$.
+
+Contoh: seluruh real adalah induktif; real positif juga induktif; bilangan asli adalah induktif. Himpunan real positif kecuali 5 bukan induktif karena 4 termasuk tetapi 5 tidak.
+
+Definisikan $N_*$ sebagai irisan seluruh himpunan induktif dalam real, yaitu himpunan real yang termasuk **setiap** himpunan induktif. Himpunan ini mengandung 1. Jika $x\in N_*$, maka $x$ berada pada tiap himpunan induktif, sehingga $x+1$ juga berada pada tiap himpunan itu. Maka $N_*$ sendiri induktif.
+
+Irisan apa pun dari himpunan induktif tetap induktif; penyatuan juga induktif, tetapi penyatuan umumnya menghasilkan himpunan yang lebih besar. Karena $N_*$ adalah yang terkecil di bawah pemuatan, kita memperoleh cara yang tepat untuk menamai sistem bilangan asli tanpa mengandalkan simbol "dan seterusnya" saja.
+
+Dalam fondasi bilangan asli yang lain, kita dapat memulai dari Peano dan operasi suksesor (penerus). Bab ini tidak membangun keseluruhan real dari awal. Kedua pendekatan adalah pilihan fondasi yang berbeda dan harus digunakan secara konsisten.
+
+##### 2.4 Pembuktian yang tidak sah: mengenali celah langkah
+
+Pertimbangkan klaim palsu: semua kartu dalam tumpukan berhingga mempunyai warna yang sama.
+
+Untuk satu kartu, pernyataannya benar. Pembuktian palsu berargumen: andaikan setiap tumpukan $n$ kartu memiliki warna sama. Ambil $n+1$ kartu; $n$ kartu pertama satu warna, $n$ kartu terakhir juga satu warna. Karena kedua bagian berbagi kartu, seluruh tumpukan satu warna.
+
+Celahnya muncul dari $n=1$ menuju 2. Satu kartu pertama dan satu kartu terakhir tidak memiliki anggota bersama. Jadi tidak ada alasan mengidentikkan warna keduanya. Langkah yang dibuktikan mungkin berlaku untuk $n\ge2$ jika asumsi benar, tetapi tidak untuk $n=1$.
+
+Kesalahan lain: klaim $2^n>n^2$ untuk setiap $n\ge1$. Jika seseorang menunjukkan implikasi tersebut hanya mulai $n\ge5$ dan memeriksa basis 1, pembuktiannya tidak sah karena $n=2,3,4$ tidak dijangkau. Faktanya $2^2=4$ sama dengan $2^2$ pada ruas kuadrat, sehingga ketaksamaan ketat sudah gagal.
+
+Pembuktian induktif perlu memeriksa indeks awal **dan** seluruh langkah dari indeks tersebut. Langkah tidak boleh memakai akibat yang justru sedang dibuktikan tanpa alasan.
+
+Ada jebakan domain lain. Andaikan seseorang mengklaim, untuk setiap $n\ge1$, seluruh pasangan integer positif $a,b$ dengan $\max(a,b)=n$ harus sama. Basis $n=1$ benar. Langkah palsu mengurangi kedua bilangan dengan 1, sehingga $\max(a-1,b-1)=n$, lalu menerapkan hipotesis induksi. Namun jika salah satu bilangan semula 1, hasil pengurangan adalah 0, yang **bukan** bagian domain integer positif pada pernyataan. Contoh $a=1,b=2$ langsung menunjukkan kesalahannya. Rumus aljabar benar tetapi prasyarat penggunaan hipotesis tidak dipenuhi.
+
+##### 2.5 Contoh penguatan proposisi dan pembuktian minimal
+
+Kita ingin membuktikan bahwa setiap integer $n\ge12$ dapat ditulis $4a+5b$ dengan integer taknegatif $a,b$.
+
+Jika kita hanya mengasumsikan $n$ mempunyai representasi, menambah 1 tidak langsung menambah 4 atau 5. Gunakan dua gagasan:
+
+- Periksa basis berurutan: $12=3\cdot4$, $13=2\cdot4+5$, $14=4+2\cdot5$, $15=3\cdot5$.
+- Jika $n+1\ge16$, maka $n+1-4\ge12$ dan kurang dari $n+1$. Menurut induksi kuat, nilai tersebut memiliki representasi. Tambahkan 4 untuk mendapatkan $n+1$.
+
+Bukti kuat membuat langkah lebih mudah karena kita dapat mundur empat posisi, bukan hanya satu.
+
+Contoh lain: jika setiap integer lebih besar dari 1 mempunyai faktor prima, maka faktorisasi prima dapat diperoleh melalui induksi kuat. Secara minimal, andaikan ada integer $m>1$ yang tidak memiliki faktorisasi prima, pilih yang terkecil. Jika $m$ prima, $m$ sendiri adalah faktorisasi. Jika komposit, tulis $m=ab$ dengan $1<a,b<m$. Minimalitas membuat keduanya memiliki faktorisasi, lalu hasil kali kedua faktorisasi memberi faktorisasi $m$, kontradiksi.
+
+Keberadaan faktorisasi berbeda dari keunikan; pembuktian ini tidak dengan sendirinya menunjukkan bahwa dua representasi prima harus sama. Keunikan sudah dipelajari pada Basic Math.
+
+##### 2.6 Induksi untuk objek geometri, bukan hanya bilangan
+
+Suatu pernyataan induktif dapat berbicara mengenai keluarga objek yang diindeks oleh banyaknya bagian. Contoh: jumlah sudut dalam poligon cembung bersisi $m\ge3$ adalah $(m-2)\pi$ radian.
+
+Basis $m=3$ adalah teorema jumlah sudut segitiga. Untuk poligon cembung bersisi $m+1$, potong satu segitiga melalui diagonal yang menghubungkan dua tetangga suatu titik sudut; bagian lainnya merupakan poligon cembung bersisi $m$. Jumlah sudut tidak berubah selain penjumlahan kedua bagian karena setiap sudut yang dipotong terbagi menjadi dua sudut dalam daerah. Maka hasil $(m-2)\pi+\pi=(m-1)\pi$, yakni rumus untuk $m+1$.
+
+Contoh kedua: paling banyak berapa daerah yang dapat dibentuk oleh $n$ garis lurus pada bidang? Batas sederhana adalah $2^n$. Untuk $n=0$, ada satu daerah. Menambah satu garis membuat setiap daerah lama terbelah paling banyak menjadi dua karena daerah yang ditentukan oleh garis-garis sebelumnya cembung (merupakan irisan setengah bidang terbuka). Maka jumlah daerah baru paling banyak dua kali jumlah lama, yaitu $2^{n+1}$.
+
+Kita tidak menyatakan $2^n$ selalu tercapai. Misalnya tiga garis tidak dapat menghasilkan delapan daerah. Batas yang lebih rapat ialah $1+n(n+1)/2$: ketika menambahkan garis ke-$n+1$ yang berbeda dari semua garis sebelumnya, ia dapat berpotongan dengan paling banyak $n$ titik berbeda pada garis lama, sehingga terbagi menjadi paling banyak $n+1$ ruas atau sinar. Setiap bagian itu dapat membelah paling banyak satu daerah; jika garis baru berimpit dengan garis lama, daerah tidak bertambah. Dari basis $R_0=1$ diperoleh $R_{n+1}\le R_n+n+1$.
+
+Batas rapat tercapai bila tidak ada garis sejajar dan tidak ada tiga garis berpotongan di titik yang sama. Contoh keluarga dengan kondisi tersebut adalah garis $y=t x+t^2$ bagi parameter integer berbeda $t=1,\ldots,n$: perpotongan garis parameter $a,b$ mempunyai absis $-(a+b)$, sehingga untuk parameter ketiga berbeda tidak mungkin titik potongnya bersamaan. Ini memisahkan pembuktian batas atas dari pembuktian pencapaian.
+
+#### 3. Induksi untuk ketaksamaan, jumlah dan struktur bilangan
+
+##### 3.1 Ketaksamaan Bernoulli yang lebih teliti
+
+Di PC 10 kita memakai Bernoulli untuk menunjukkan perilaku akar dan pangkat. Sekarang perhatikan makna tanda serta kesamaan.
+
+Untuk $h\ge-1$ dan integer $n\ge1$,
+
+```math
+(1+h)^n\ge1+nh.
+```
+
+Basis $n=1$ berlaku dengan kesamaan. Dalam langkah induksi, faktor $1+h$ taknegatif. Jadi pengalian menjaga arah ketaksamaan:
+
+```math
+\begin{aligned}
+(1+h)^{n+1}&\ge(1+nh)(1+h)\\
+&=1+(n+1)h+nh^2\\
+&\ge1+(n+1)h.
+\end{aligned}
+```
+
+Untuk $n\ge2$ dan $h\ne0$, suku tambahan pada langkah terakhir positif. Maka Bernoulli ketat. Jika $h=0$ atau $n=1$, kesamaan berlaku.
+
+Jika $h=-1$, ruas kiri 0 untuk $n\ge1$, ruas kanan $1-n\le0$; ketat untuk $n>1$. Kita tetap dapat mengalikan oleh 0 pada langkah induksi, karena ketaksamaan takketat memungkinkan kedua sisi menjadi nol.
+
+Syarat $h\ge-1$ tidak boleh dibuang begitu saja. Untuk $h=-4,n=3$, ruas kiri $(-3)^3=-27$, ruas kanan $-11$, sehingga ketaksamaan gagal.
+
+##### 3.2 Menaksir pangkat tanpa kalkulator dan tanpa limit
+
+Sekarang ambil $a>1$. Dengan $a=1+h$ dan $h>0$, Bernoulli memberikan $a^n\ge1+n(a-1)$.
+
+Jika kita ingin memastikan $1{,}02^n>3$, cukup minta $1+0{,}02n>3$, yaitu $n>100$. Pilihan $n=101$ cukup; kita tidak mengklaim indeks ini minimum.
+
+Bernoulli menghasilkan **batas aman** yang mudah dibuktikan, bukan selalu pendekatan numerik paling rapat. Dalam banyak pekerjaan pembuktian, menemukan ambang yang bekerja sudah cukup.
+
+Untuk $0<r<1$, tulis $1/r=1+h$, $h>0$. Maka
+
+```math
+r^n\le\frac1{1+nh}.
+```
+
+Batas ini menghubungkan pertumbuhan pangkat dengan barisan kebalikan linear, dan menjelaskan mengapa deret geometri berasio kecil bisa memiliki limit. Detail epsilon–N telah dibuktikan pada PC 10.
+
+##### 3.3 Menguatkan ketaksamaan dalam langkah induksi
+
+Buktikan $2^n\ge n^2$ untuk setiap integer $n\ge4$.
+
+Basis $n=4$: kedua ruas 16. Untuk langkah, andaikan $2^n\ge n^2$ dengan $n\ge4$. Maka
+
+```math
+2^{n+1}=2(2^n)\ge2n^2.
+```
+
+Kita masih membutuhkan $2n^2\ge(n+1)^2$. Selisihnya
+
+```math
+2n^2-(n+1)^2=n^2-2n-1=(n-1)^2-2.
+```
+
+Untuk $n\ge4$, ruas ini positif. Maka $2^{n+1}>(n+1)^2$ dan pembuktian selesai.
+
+Perhatikan bahwa asumsi induksi sendiri belum cukup: kita harus membuktikan ketaksamaan penghubung. Indeks awal $n=4$ dipilih karena ketaksamaan itu berlaku pada seluruh langkah yang digunakan.
+
+Kita juga dapat menyimpulkan kesamaan hanya pada $n=4$ dalam domain $n\ge4$, sebab semua langkah setelahnya menghasilkan ketat.
+
+##### 3.4 Pola jumlah, bukan hafalan rumus
+
+Kita sudah mengenal metode teleskopik untuk jumlah pangkat pada PC 10. Di sini kita melihat prinsip pembuktian rumus alternatif melalui beda dan keadaan awal. R7 hlm. 15 menekankan perbedaan antara menemukan formula dan memverifikasinya dengan induksi: pembuktian induksi membuktikan sebuah kandidat yang sudah dinyatakan, tetapi tidak harus menjelaskan bagaimana kandidat tersebut ditemukan. Percobaan, pola, atau intuisi boleh memandu penemuan; kebenaran akhir memerlukan pembuktian. Metode beda hingga memberi salah satu strategi sistematis untuk menemukan kandidat tertentu.
+
+Andaikan $S(n)=\sum_{k=1}^n a_k$, dengan $S(0)=0$. Jika suatu formula kandidat $F(n)$ mempunyai
+
+```math
+F(0)=0,\qquad F(n)-F(n-1)=a_n\quad(n\ge1),
+```
+
+maka $F(n)=S(n)$ untuk seluruh $n$.
+
+Buktinya langsung dari keunikan rekurensi atau jumlah teleskopik. Setiap formula jumlah yang ditemukan harus memenuhi syarat awal serta beda. Dua syarat ini merupakan cara cepat menguji jawaban tanpa menjumlahkan ratusan suku.
+
+Contoh: kita ingin membuktikan
+
+```math
+\sum_{k=1}^n(4k-1)=n(2n+1).
+```
+
+Kandidat $F(n)=2n^2+n$ memenuhi $F(0)=0$. Selisih
+
+```math
+F(n)-F(n-1)=4n-1.
+```
+
+Maka formula terbukti untuk semua $n$.
+
+Untuk penjumlahan pangkat yang lebih rumit, strategi ini dapat digunakan setelah memperoleh kandidat melalui selisih pangkat. Sebagai contoh,
+
+```math
+S_2(n)=\frac{n(n+1)(2n+1)}6
+```
+
+harus memenuhi $S_2(0)=0$ dan $S_2(n)-S_2(n-1)=n^2$. Pemeriksaan beda memang memberi $n^2$.
+
+##### 3.5 Induksi pada hasil kali dan koefisien binomial
+
+Contoh identitas hasil kali:
+
+```math
+\prod_{j=1}^{n}\left(1+\frac1j\right)=n+1.
+```
+
+Karena setiap faktor $(j+1)/j$, hasil kali membatalkan penyebut dan pembilang berurutan. Ini juga mudah dibuktikan dengan induksi: untuk $n=1$ hasil 2, dan jika hasil sampai $n$ adalah $n+1$, mengalikan faktor berikutnya $(n+2)/(n+1)$ menghasilkan $n+2$.
+
+Notasi $\prod$ memakai huruf Yunani pi besar untuk produk, analog dari $\sum$ untuk jumlah. Produk kosong didefinisikan 1, supaya identitas rekurensi mulai dari nol bekerja.
+
+Untuk koefisien binomial, dari perluasan $(1+x)^n$ kita tahu koefisien $x^k$ adalah $\binom nk$. Kalikan dengan $1+x$ untuk memperoleh koefisien $x^k$ pada $(1+x)^{n+1}$:
+
+```math
+\binom{n+1}{k}=\binom nk+\binom n{k-1}.
+```
+
+Ini bentuk rekursif identitas Pascal. Dengan konvensi $\binom nk=0$ bila $k<0$ atau $k>n$, rumus juga bekerja pada kedua batas.
+
+Bentuk rekursif tersebut menyediakan pembuktian induktif teorema binomial yang telah diaudit pada Basic Math. Ketaksamaan Bernoulli untuk $h\ge0$ juga terlihat dari ekspansi karena semua suku setelah $1+nh$ taknegatif; namun pembuktian induksi tetap diperlukan untuk menangani $-1\le h<0$ tanpa salah tanda.
+
+##### 3.6 Fibonacci: identitas, batas dan teknik dua basis
+
+Barisan Fibonacci standar mempunyai $F_0=0,F_1=1$ dan $F_{n+2}=F_{n+1}+F_n$. Kita sudah menemukan formula eksplisitnya pada PC 10.
+
+Sekarang kita membuktikan tiga fakta menggunakan rekurensi, tanpa bergantung pada akar persamaan karakteristik.
+
+Pertama, jumlah sampai indeks $n$:
+
+```math
+\sum_{k=1}^n F_k=F_{n+2}-1.
+```
+
+Dari rekurensi $F_k=F_{k+2}-F_{k+1}$, jumlah teleskopik memberi formula. Pembuktian induksi juga mudah: saat $n=1$, $F_3-1=1$; ketika menambah $F_{n+1}$, formula berubah menjadi $F_{n+2}+F_{n+1}-1=F_{n+3}-1$.
+
+Kedua, identitas Cassini:
+
+```math
+F_{n+1}F_{n-1}-F_n^2=(-1)^n,\qquad n\ge1.
+```
+
+Untuk $n=1$, ruas kiri $F_2F_0-F_1^2=-1$. Tetapkan $C_n=F_{n+1}F_{n-1}-F_n^2$. Dari rekurensi:
+
+```math
+\begin{aligned}
+C_{n+1}
+&=F_{n+2}F_n-F_{n+1}^2\\
+&=(F_{n+1}+F_n)F_n-F_{n+1}^2\\
+&=-\big[F_{n+1}(F_{n+1}-F_n)-F_n^2\big]\\
+&=-C_n.
+\end{aligned}
+```
+
+Karena $F_{n+1}-F_n=F_{n-1}$, tanda berganti setiap langkah. Dengan basis $C_1=-1$, hasil $C_n=(-1)^n$.
+
+Ketiga, sebuah batas pertumbuhan kasar:
+
+```math
+F_n\le2^{n-1},\qquad n\ge1.
+```
+
+Basis $F_1=1$ dan $F_2=1$ memenuhi. Jika dua suku berturut-turut memenuhi, maka
+
+```math
+F_{n+2}=F_{n+1}+F_n\le2^n+2^{n-1}<2^{n+1}.
+```
+
+Jadi batas benar untuk semua $n$. Kita memakai dua basis karena rekurensi mempunyai dua suku sebelumnya. Batas ini tidak menyatakan bahwa Fibonacci tepat berperilaku seperti $2^{n-1}$; ia hanya memberikan batas atas yang sah.
+
+##### 3.7 Model menghitung langkah minimum
+
+R4 Bab 2 memuat keluarga latihan yang menanyakan jumlah langkah minimal pada suatu proses rekursif. Kita terapkan gagasannya dengan model pemindahan tumpukan cakram pada tiga tiang.
+
+Ada $n$ cakram berbeda ukuran, tersusun besar ke kecil. Aturan: pindahkan satu cakram teratas setiap langkah, dan jangan menempatkan cakram lebih besar di atas yang lebih kecil. Tujuan memindahkan tumpukan dari tiang asal ke tiang tujuan.
+
+Tuliskan $T_n$ jumlah langkah minimum. Untuk memindahkan cakram terbesar, seluruh $n-1$ cakram kecil harus dikumpulkan di tiang ketiga terlebih dahulu. Setelah cakram terbesar dipindahkan, tumpukan kecil harus dipindahkan lagi ke atasnya.
+
+Strategi ini menunjukkan adanya prosedur dengan $2T_{n-1}+1$ langkah. Untuk membuktikan batas bawah yang sama, perhatikan perpindahan terakhir cakram terbesar ke tiang tujuan. Tepat sebelumnya semua cakram kecil harus berada di tiang ketiga. Agar cakram terbesar dapat bergerak pertama kali, semua cakram kecil telah dipindahkan dari tiang awal, memerlukan sedikitnya $T_{n-1}$ langkah. Sesudah perpindahan terakhir cakram terbesar, memindahkan seluruh cakram kecil ke tujuan memerlukan sedikitnya $T_{n-1}$ langkah lagi.
+
+Bagian awal dan akhir tidak tumpang tindih dan di antaranya terjadi sekurang-kurangnya satu perpindahan cakram terbesar. Maka setiap prosedur sah memerlukan minimal $2T_{n-1}+1$.
+
+Jadi $T_0=0$ dan
+
+```math
+T_n=2T_{n-1}+1.
+```
+
+Dengan induksi $T_n=2^n-1$. Kita tidak hanya membangun sebuah strategi; kita juga membuktikan tidak ada strategi yang memakai langkah lebih sedikit. Perbedaan antara konstruksi batas atas dan pembuktian batas bawah adalah pokok pelajaran ini.
+
+#### 4. Rata-rata aritmetika–geometri dan syarat kesamaan
+
+##### 4.1 Ketaksamaan untuk dua bilangan
+
+Untuk $a,b\ge0$, permintaan untuk menemukan nilai tengah melahirkan dua objek yang berbeda:
+
+```math
+A=\frac{a+b}{2},\qquad G=\sqrt{ab}.
+```
+
+Istilah *mean* berarti rata-rata. *Arithmetic mean* menggunakan penjumlahan dan pembagian dengan jumlah data. *Geometric mean* menggunakan hasil kali dan akar pangkat sesuai banyaknya data. Dalam masing-masing definisi kita menyatakan syarat real dan taknegatif.
+
+Karena $(\sqrt a-\sqrt b)^2\ge0$,
+
+```math
+a+b-2\sqrt{ab}\ge0.
+```
+
+Bagi 2, maka
+
+```math
+\frac{a+b}{2}\ge\sqrt{ab}.
+```
+
+Kesamaan berlaku tepat jika akar kedua bilangan sama, yaitu $a=b$.
+
+Ini disebut ketaksamaan AM–GM, singkatan dari *arithmetic mean–geometric mean inequality*. Jika salah satu bilangan nol, pembuktian masih sah. Jika keduanya nol, kesamaan berlaku. Kita tidak memperluas definisi rata-rata geometri real positif ke data negatif secara otomatis.
+
+##### 4.2 Bukti untuk pangkat dua banyak bilangan
+
+Untuk $n$ bilangan taknegatif $a_1,\ldots,a_n$, definisikan
+
+```math
+A_n=\frac1n\sum_{j=1}^n a_j,\qquad
+G_n=\sqrt[n]{\prod_{j=1}^n a_j}.
+```
+
+Kita hendak membuktikan $A_n\ge G_n$.
+
+Mulailah dari kasus $n=2^k$. Untuk $k=0$, terdapat satu bilangan dan kesamaan jelas. Andaikan formula berlaku bagi $m=2^k$ bilangan. Bagi $2m$ bilangan menjadi dua kelompok berukuran $m$. Misalkan rata-rata aritmetika kelompok $A^{(1)},A^{(2)}$ dan rata-rata geometri $G^{(1)},G^{(2)}$.
+
+Asumsi induksi memberi $A^{(1)}\ge G^{(1)}$ dan $A^{(2)}\ge G^{(2)}$. Dari kasus dua bilangan:
+
+```math
+A_{2m}=\frac{A^{(1)}+A^{(2)}}2
+\ge\sqrt{A^{(1)}A^{(2)}}
+\ge\sqrt{G^{(1)}G^{(2)}}=G_{2m}.
+```
+
+Perkalian takketat sah karena semua besaran taknegatif.
+
+Kapan kesamaan berlaku? Jika semua bilangan nol, kesamaan jelas. Jika setidaknya satu positif tetapi ada bilangan nol, rata-rata aritmetika positif sedangkan rata-rata geometri nol, jadi ketat.
+
+Jika semua bilangan positif, kesamaan pada seluruh rantai membutuhkan kesamaan dalam masing-masing kelompok dan kedua rata-rata kelompok sama. Dari induksi, setiap kelompok berisi bilangan yang sama dan kedua nilai kelompok sama satu sama lain. Maka semua bilangan sama. Sebaliknya, jika semua bilangan sama, kesamaan langsung berlaku.
+
+##### 4.3 Memperoleh AM–GM untuk sembarang $n$
+
+Bukti pangkat dua memberi ketaksamaan untuk $N=2^k$. Ambil sembarang $n\ge1$. Pilih $N=2^k\ge n$.
+
+Tambahkan $N-n$ bilangan yang masing-masing bernilai $A_n$. Rata-rata aritmetika daftar yang diperpanjang tetap $A_n$ karena jumlahnya $nA_n+(N-n)A_n=NA_n$.
+
+Dengan ketaksamaan kasus pangkat dua:
+
+```math
+A_n^N\ge(a_1\cdots a_n)A_n^{N-n}.
+```
+
+Jika $A_n=0$, semua data taknegatif bernilai nol. Jika $A_n>0$, bagi kedua ruas dengan $A_n^{N-n}$ positif, lalu ambil akar pangkat $n$:
+
+```math
+A_n^n\ge a_1\cdots a_n
+\quad\Longrightarrow\quad A_n\ge G_n.
+```
+
+Kesamaan pada daftar yang diperpanjang berlaku tepat ketika seluruh bilangan, termasuk tambahan $A_n$, sama. Maka untuk daftar awal kesamaan tepat ketika $a_1=\cdots=a_n$.
+
+Ini sering disebut metode induksi mundur Cauchy: kita naik ke banyak elemen yang diketahui (pangkat dua), lalu kembali ke sembarang banyak elemen dengan menambahkan rata-rata. Kita tidak mengasumsikan bahwa maksimum sebuah fungsi pasti ada.
+
+##### 4.4 Pembuktian melalui pemerataan: mengapa proses berhenti
+
+Ada bukti lain yang memperlihatkan perubahan hasil kali ketika jumlah tetap. Misalkan semua bilangan nonnegatif dan rata-ratanya $A>0$. Jika tidak semuanya sama, ada satu bilangan $a<A$ dan ada bilangan $b>A$.
+
+Ganti pasangan tersebut dengan $A$ serta $a+b-A$. Jumlah tetap, dan bilangan kedua baru nonnegatif karena $b>A$ sehingga $a+b-A>a\ge0$.
+
+Perbedaan produk pasangan lama dan baru:
+
+```math
+A(a+b-A)-ab=(A-a)(b-A)>0.
+```
+
+Jadi hasil kali pasangan meningkat. Jika seluruh bilangan lain positif, produk seluruh daftar meningkat; jika ada faktor nol yang tidak disentuh, produk seluruh daftar setidaknya tidak menurun.
+
+Setiap langkah dapat dipilih dari dua bilangan yang belum sama dengan $A$. Sesudah perubahan, sedikitnya satu bilangan tambahan tepat $A$ dan tidak akan disentuh lagi. Karena banyak bilangan berhingga, setelah paling banyak $n-1$ langkah seluruhnya sama $A$; jika hanya satu belum sama, jumlah tetap memaksanya sama pula.
+
+Maka produk awal tidak melebihi $A^n$, sehingga $G_n\le A_n$. Kasus kesamaan: jika $A=0$ semua nol; jika ada nol dan ada positif, awal memiliki produk nol dan $A^n>0$; jika semua positif dan tidak sama, langkah pertama sudah memperbesar produk secara ketat. Jadi kesamaan tepat bila semua sama.
+
+Metode ini membuktikan ekstremum melalui transformasi berhingga, bukan asumsi bahwa proses "mendekati" sebuah maksimum yang belum diketahui keberadaannya.
+
+##### 4.5 Contoh penerapan dengan syarat
+
+Untuk $x>0$, ambil dua bilangan $x$ dan $16/x$:
+
+```math
+\frac{x+16/x}{2}\ge\sqrt{16}=4.
+```
+
+Maka $x+16/x\ge8$, dan kesamaan tepat ketika $x=16/x$, yaitu $x=4$ (akar negatif dilarang oleh domain).
+
+Jadi nilai minimum 8 benar-benar tercapai pada $x=4$. Jika domain diubah menjadi $0<x<3$, kesamaan tidak dapat dicapai. Ketaksamaan 8 masih benar sebagai batas bawah, tetapi tidak otomatis merupakan infimum domain itu.
+
+Contoh berbeda: untuk $a,b,c>0$ dengan $abc=27$,
+
+```math
+\frac{a+b+c}{3}\ge\sqrt[3]{27}=3.
+```
+
+Maka $a+b+c\ge9$. Kesamaan tepat ketika ketiganya sama. Pilih $a=b=c=3$; memenuhi syarat produk. Minimum 9 tercapai.
+
+##### 4.6 Rata-rata tertimbang: batas dasar dan kehati-hatian
+
+Jika bobot $w_j\ge0$ mempunyai jumlah 1, rata-rata tertimbang $\sum_j w_jx_j$ adalah kombinasi konveks. Untuk setiap nilai $x_j$ yang berada pada interval $[m,M]$,
+
+```math
+m=\sum_jw_jm\le\sum_jw_jx_j
+\le\sum_jw_jM=M.
+```
+
+Ini tidak memerlukan AM–GM dan berlaku juga untuk data negatif.
+
+Untuk bobot rasional taknegatif $w_j=p_j/N$ dengan $p_j$ integer dan jumlah $p_j=N$, AM–GM untuk daftar $N$ nilai (masing-masing $x_j$ diulang $p_j$ kali) memberi untuk data positif
+
+```math
+\prod_j x_j^{w_j}\le\sum_jw_jx_j.
+```
+
+Bobot nol berarti nilai itu tidak berkontribusi. Untuk bobot real umum, pembuktian dapat dilanjutkan dengan pendekatan bobot rasional, hukum pangkat real dan kontinuitas yang telah dibangun pada PC 6; dalam bab ini kita hanya memakai bentuk tidak berbobot atau bobot rasional yang pembuktiannya jelas.
+
+##### 4.7 Luas dan keliling, serta tiga rata-rata produk simetris
+
+Untuk persegi panjang dengan sisi positif $x,y$ dan keliling tetap $2p$, berlaku $x+y=p$. Dengan menulis $m=p/2$ dan $d=(x-y)/2$, luas adalah
+
+```math
+xy=(m+d)(m-d)=m^2-d^2\le m^2.
+```
+
+Kesamaan saat $d=0$, yaitu persegi. Sebaliknya, jika luas tetap $xy=A>0$, AM–GM memberi $2(x+y)\ge4\sqrt A$; lagi-lagi persegi mencapai batas keliling terendah. Satu ketaksamaan dapat dibaca sebagai dua masalah ekstremum dengan kendala berbeda.
+
+Untuk tiga bilangan positif $a,b,c$, definisikan tiga besaran:
+
+```math
+M_1=\frac{a+b+c}{3},\quad
+M_2=\sqrt{\frac{ab+bc+ca}{3}},\quad
+M_3=\sqrt[3]{abc}.
+```
+
+AM–GM pada data $ab,bc,ca$ memberikan
+
+```math
+\frac{ab+bc+ca}{3}\ge (a^2b^2c^2)^{1/3}=M_3^2,
+```
+
+maka $M_2\ge M_3$. Sementara itu
+
+```math
+(a+b+c)^2-3(ab+bc+ca)
+=\frac12[(a-b)^2+(b-c)^2+(c-a)^2]\ge0.
+```
+
+Maka $M_1^2\ge M_2^2$ dan $M_1\ge M_2$. Kesamaan pada tiap hubungan terjadi tepat jika $a=b=c$. Dengan menafsirkan $a,b,c$ sebagai rusuk balok, hubungan ini membuktikan bahwa untuk volume tetap, kubus meminimalkan luas permukaan serta jumlah rusuk; dan untuk luas permukaan tertentu, kubus memaksimalkan volume. Versi umum rata-rata simetris untuk lebih dari tiga data (R7 Appendix Problem 92) memerlukan bukti tambahan di luar ketaksamaan yang baru diturunkan; kita hanya membuktikan kasus tiga data di sini.
+
+##### 4.8 Iterasi rata-rata aritmetika–geometri
+
+Sebagai hubungan antara ketaksamaan dan limit monoton, mulailah dengan $0<a_0\le b_0$. Bentuk pasangan baru:
+
+```math
+a_{n+1}=\sqrt{a_nb_n},\qquad b_{n+1}=(a_n+b_n)/2.
+```
+
+AM–GM memberi $a_{n+1}\le b_{n+1}$. Karena $a_n\le b_n$ dan keduanya positif,
+
+```math
+a_n\le\sqrt{a_nb_n}\le b_n,
+\qquad a_n\le(a_n+b_n)/2\le b_n.
+```
+
+Dengan demikian interval $[a_n,b_n]$ bersarang; ujung bawah naik dan ujung atas turun. Selain itu
+
+```math
+b_{n+1}-a_{n+1}\le b_{n+1}-a_n
+=\frac{b_n-a_n}{2}.
+```
+
+Maka $0\le b_n-a_n\le 2^{-n}(b_0-a_0)\to0$. Teorema selang bersarang dari PC 10 menjamin satu titik limit bersama, yang disebut rata-rata aritmetika–geometri (AGM) dari kedua bilangan awal. Kita tidak perlu menyatakan rumus eksplisit limit untuk membuktikan keberadaannya. Ini merupakan contoh bagaimana ketaksamaan menghasilkan algoritma pendekatan dengan kontrol error.
+
+#### 5. Ketaksamaan Cauchy–Schwarz dan kesamaan
+
+##### 5.1 Ketaksamaan bagi dua daftar bilangan
+
+Ambil dua daftar panjang sama, $a_1,\ldots,a_n$ dan $b_1,\ldots,b_n$, dengan semua komponen real. Ketaksamaan Cauchy–Schwarz menyatakan:
+
+```math
+\left(\sum_{i=1}^n a_i b_i\right)^2
+\le
+\left(\sum_{i=1}^n a_i^2\right)
+\left(\sum_{i=1}^n b_i^2\right).
+```
+
+Nama tersebut berasal dari pengembangan ketaksamaan dalam karya Cauchy dan Schwarz, dengan bentuk terkait juga dikembangkan oleh Bunyakovsky. Di sini kita membuktikan bentuk berhingga untuk bilangan real. Bentuk integral atau ruang hasil kali dalam yang abstrak membutuhkan fondasi tambahan pada Linear Algebra dan Calculus II.
+
+##### 5.2 Pembuktian langsung dengan kuadrat
+
+Tuliskan
+
+```math
+A=\sum_i a_i^2,\quad
+B=\sum_i b_i^2,\quad
+C=\sum_i a_i b_i.
+```
+
+Jangan mencampurkan huruf ini dengan rata-rata aritmetika pada bagian sebelumnya.
+
+Untuk setiap $t$ real, jumlah kuadrat
+
+```math
+\sum_i(ta_i-b_i)^2=At^2-2Ct+B
+```
+
+taknegatif.
+
+Jika $A=0$, seluruh $a_i=0$, sehingga $C=0$ dan ketaksamaan berlaku dengan kesamaan.
+
+Jika $A>0$, pilih $t=C/A$. Substitusikan:
+
+```math
+0\le A(C/A)^2-2C(C/A)+B
+=B-\frac{C^2}{A}.
+```
+
+Kalikan dengan $A>0$, diperoleh $C^2\le AB$. Selesai.
+
+Kapan kesamaan? Jika $A>0$, kesamaan pada ketaksamaan di atas berarti semua kuadrat $(ta_i-b_i)^2$ bernilai nol. Maka $b_i=(C/A)a_i$ untuk semua komponen. Jadi kedua daftar proporsional.
+
+Jika salah satu daftar nol, kesamaan otomatis berlaku. Secara geometris, kondisi umum ialah kedua vektor bergantung linear, termasuk kasus vektor nol. Untuk dua vektor tak nol, mereka harus sejajar atau berlawanan arah.
+
+##### 5.3 Pembuktian kedua: identitas jumlah kuadrat silang
+
+Ada formula yang memberikan pembuktian serta diagnosis error:
+
+```math
+\left(\sum_i a_i^2\right)\left(\sum_i b_i^2\right)
+-\left(\sum_i a_ib_i\right)^2
+=\sum_{i<j}(a_i b_j-a_j b_i)^2.
+```
+
+Identitas ini disebut bentuk Lagrange dari identitas jumlah kuadrat silang. Untuk membuktikannya, kembangkan ruas kiri menjadi jumlah atas semua pasangan indeks.
+
+Suku dengan $i=j$ saling menghapus. Untuk setiap pasangan $i<j$, dua suku produk kuadrat memberikan $a_i^2 b_j^2+a_j^2 b_i^2$, sedangkan kuadrat jumlah produk menyumbang $2a_i b_i a_j b_j$. Selisihnya tepat
+
+```math
+(a_i b_j-a_j b_i)^2.
+```
+
+Jumlah semua pasangan memberi identitas yang dinyatakan.
+
+Karena setiap kuadrat taknegatif, Cauchy–Schwarz mengikuti. Kesamaan berlaku jika seluruh minor pasangan nol. Jika salah satu $a_k$ bukan nol, untuk setiap $j$ kita mendapat $a_kb_j=a_jb_k$, maka $b_j=(b_k/a_k)a_j$. Jika seluruh $a_k$ nol, kesamaan berlaku; ini sama dengan kondisi dari pembuktian pertama.
+
+##### 5.4 Contoh perhitungan dan makna equality
+
+Ambil $a=(1,2,3)$ dan $b=(2,-1,2)$. Nilai hasil kali titik $C=2-2+6=6$. Nilai $A=1+4+9=14$, $B=4+1+4=9$.
+
+Maka
+
+```math
+C^2=36<126=AB.
+```
+
+Ketaksamaan ketat karena kedua daftar tidak proporsional. Ini juga dapat dicek dari minor pertama, $a_1b_2-a_2b_1=-1-4=-5\ne0$.
+
+Jika $b=(-2,-4,-6)$, maka hasil kali titik negatif tetapi kuadratnya memenuhi kesamaan. Jadi kesamaan tidak hanya terjadi pada vektor yang searah; vektor berlawanan arah pun memenuhi.
+
+Bentuk takkuadrat:
+
+```math
+\left|\sum_i a_i b_i\right|
+\le\sqrt{\sum_i a_i^2}\sqrt{\sum_i b_i^2}.
+```
+
+Nilai mutlak diperlukan karena hasil kali titik dapat negatif. Mengambil akar dari kedua ruas kuadrat menghasilkan besar nilai, bukan otomatis nilai bertanda positif.
+
+##### 5.5 Konsekuensi untuk jumlah kuadrat dan rata-rata
+
+Pilih $b_i=1$ untuk seluruh indeks. Cauchy–Schwarz memberi
+
+```math
+\left(\sum_{i=1}^n a_i\right)^2
+\le n\sum_{i=1}^n a_i^2.
+```
+
+Jika $n>0$, bagi $n^2$ dan ambil akar untuk mendapatkan
+
+```math
+\left|\frac1n\sum_i a_i\right|
+\le\sqrt{\frac1n\sum_i a_i^2}.
+```
+
+Ruas kanan disebut rata-rata kuadratik atau *root mean square* (RMS). Untuk data nonnegatif, ruas kiri adalah rata-rata aritmetika. Pada data real bertanda campuran, gunakan nilai mutlak rata-rata.
+
+Kesamaan terjadi ketika seluruh $a_i$ sama, sebab daftar $(a_i)$ harus proporsional terhadap daftar semua satuan.
+
+Ini berbeda dari AM–GM: Cauchy–Schwarz berlaku pada data real dengan tanda apa pun, sedangkan definisi rata-rata geometri real di atas memakai data taknegatif.
+
+##### 5.6 Ketaksamaan segitiga untuk norma Euclidean
+
+Dari geometri, panjang vektor $u=(u_1,\ldots,u_n)$ adalah
+
+```math
+\|u\|=\sqrt{\sum_i u_i^2}.
+```
+
+Hasil kali titik $u\cdot v=\sum_i u_iv_i$. Cauchy–Schwarz memberi $u\cdot v\le\|u\|\|v\|$.
+
+Maka
+
+```math
+\begin{aligned}
+\|u+v\|^2
+&=\|u\|^2+2u\cdot v+\|v\|^2\\
+&\le(\|u\|+\|v\|)^2.
+\end{aligned}
+```
+
+Kedua ruas adalah kuadrat dari besaran nonnegatif. Ambil akar:
+
+```math
+\|u+v\|\le\|u\|+\|v\|.
+```
+
+Ini generalisasi ketaksamaan segitiga ke vektor berdimensi berhingga. Kesamaan jika salah satu vektor nol, atau bila kedua vektor searah secara nonnegatif ($v=tu$ dengan $t\ge0$ jika $u\ne0$). Vektor berlawanan arah mungkin memenuhi kesamaan Cauchy–Schwarz, tetapi tidak memenuhi ketaksamaan segitiga dengan kesamaan kecuali salah satu nol, karena hasil kali titik negatif.
+
+#### 6. Ekstremum pada domain dengan asumsi yang jelas
+
+##### 6.1 Batas, maksimum dan supremum
+
+Kata maksimum berasal dari Latin *maximus*, terbesar. Minimum dari *minimus*, terkecil. Ekstremum adalah istilah bersama untuk nilai terbesar atau terkecil.
+
+Jika $f:D\to\mathbb R$, maka $M$ adalah maksimum global apabila:
+
+- $f(x)\le M$ untuk semua $x\in D$.
+- Ada setidaknya satu $x_0\in D$ sehingga $f(x_0)=M$.
+
+Batas atas hanya membutuhkan syarat pertama. Supremum adalah batas atas terkecil; ia belum tentu dicapai.
+
+Contoh $f(x)=x$ pada domain $(0,1)$. Nilai 1 adalah supremum, tetapi tidak ada maksimum. Pada $[0,1]$, maksimum 1 dicapai.
+
+Jika kita membuktikan $x+16/x\ge8$ dengan AM–GM, kita sudah mempunyai batas bawah. Baru ketika menunjukkan $x=4$ sah dan memberikan 8, kita membuktikan minimum.
+
+Pada domain $0<x<3$, nilai 8 tidak dicapai. Bahkan supremum dan infimum bisa berbeda dari batas yang semula diperkirakan. Karena itu selalu periksa domain saat menyatakan ekstremum.
+
+##### 6.2 Ekstremum yang dicapai melalui kesamaan AM–GM
+
+Misalkan $a,b,c\ge0$ dan $a+b+c=12$. Kita ingin mencari produk maksimum.
+
+Dari AM–GM,
+
+```math
+(abc)^{1/3}\le(a+b+c)/3=4,
+```
+
+sehingga $abc\le64$.
+
+Kandidat $a=b=c=4$ memenuhi jumlah 12 dan memberi produk 64. Maka maksimum 64 sungguh dicapai dan kesamaan terjadi tepat pada kandidat tersebut.
+
+Kita tidak menggunakan turunan, tidak pula mengasumsikan bahwa produk pasti mencapai maksimum sebelum memeriksanya. Bukti batas sekaligus bukti pencapaiannya sudah menyelesaikan persoalan.
+
+Jika ditambahkan larangan $a\ne b$, kandidat kesamaan tidak lagi sah. Maka ketaksamaan menjadi ketat:
+
+```math
+abc<64.
+```
+
+Apakah 64 masih supremum? Kita bisa memilih $a=4+t,b=4-t,c=4$ untuk $0<|t|<4$. Produknya $64-4t^2$. Untuk setiap toleransi $\varepsilon>0$, pilih $0<|t|<\min(4,\sqrt{\varepsilon/4})$, sehingga produk lebih besar daripada $64-\varepsilon$.
+
+Maka 64 tetap supremum, tetapi tidak ada maksimum. Perhatikan bagaimana satu larangan domain mengubah pencapaian tanpa mengubah batas terbaik.
+
+##### 6.3 Ekstremum linear di bawah kendala kuadrat
+
+Untuk $3x-4y$ dengan kendala $x^2+y^2=25$, gunakan Cauchy–Schwarz:
+
+```math
+|3x-4y|\le\sqrt{3^2+(-4)^2}\sqrt{x^2+y^2}
+=25.
+```
+
+Kesamaan mensyaratkan $(x,y)$ proporsional dengan $(3,-4)$. Karena kendala panjang 5, proporsionalitas memberi $(x,y)=(3,-4)$ atau $(-3,4)$.
+
+Evaluasi kedua titik:
+
+```math
+3(3)-4(-4)=25,\qquad
+3(-3)-4(4)=-25.
+```
+
+Jadi maksimum 25 dan minimum $-25$, keduanya dicapai.
+
+Jika kendala diganti $x^2+y^2<25$, maka ketaksamaan memberi $|3x-4y|<25$. Titik $(3t,-4t)$ untuk $0<t<1$ menghasilkan $25t$ yang dapat mendekati 25. Maka supremum tetap 25, tetapi maksimum hilang.
+
+##### 6.4 Kendala yang membatasi kuadrat: matriks dan arah
+
+Sebagai pengayaan, perhatikan masalah mencari nilai maksimum/minimum
+
+```math
+Q(x,y)=5x^2+4xy+2y^2
+\quad\text{dengan}\quad x^2+y^2=1.
+```
+
+Dari PC 9, rotasi menghapus suku silang tanpa mengubah $x^2+y^2$. Di koordinat baru $u,v$, kita mempunyai $u^2+v^2=1$ serta
+
+```math
+Q=\lambda_1u^2+\lambda_2v^2.
+```
+
+Untuk $A=5,B=4,C=2$, $\sqrt{(A-C)^2+B^2}=5$, sehingga $\lambda_1=6,\lambda_2=1$.
+
+Karena $u^2,v^2\ge0$ dan jumlahnya 1, $Q$ merupakan rata-rata tertimbang dari 6 dan 1:
+
+```math
+1\le Q\le6.
+```
+
+Kedua batas dicapai: pada $(u,v)=(0,\pm1)$ nilai 1, pada $(\pm1,0)$ nilai 6. Rotasi bijektif mengembalikan titik-titik tersebut ke lingkaran asli.
+
+Ini contoh ekstremum pada bentuk kuadrat yang ditangani lewat diagonal dan rata-rata tertimbang, tanpa turunan multivariabel.
+
+##### 6.5 Metode kuadrat terkecil
+
+Misalkan $x_1,\ldots,x_n$ adalah $n$ hasil pengukuran real, dengan $n\ge1$. Kita memilih suatu model nilai tetap $u$ yang meminimalkan jumlah kuadrat residual (selisih pengukuran dengan model). Fungsi tujuannya
+
+```math
+E(u)=\sum_{j=1}^n(u-x_j)^2.
+```
+
+Metode *least squares* atau kuadrat terkecil memilih ukuran error kuadrat sebagai tujuan model; ini tidak otomatis merupakan satu-satunya atau yang paling tepat untuk setiap eksperimen.
+
+Tulis rata-rata sampel $m=(x_1+\cdots+x_n)/n$. Karena $\sum_j(m-x_j)=0$,
+
+```math
+\begin{aligned}
+E(u)&=\sum_j[(m-x_j)+(u-m)]^2\\
+&=\sum_j(m-x_j)^2+
+2(u-m)\sum_j(m-x_j)+n(u-m)^2\\
+&=E(m)+n(u-m)^2.
+\end{aligned}
+```
+
+Maka $E(u)\ge E(m)$ dengan kesamaan hanya bila $u=m$. Jadi rata-rata aritmetika adalah minimizer unik untuk tujuan kuadrat tersebut pada domain real penuh.
+
+Sebagai perluasan, kita dapat menyesuaikan garis $y=ax+b$ pada data $(x_j,y_j)$ dengan meminimalkan $\sum_j(y_j-ax_j-b)^2$. Untuk $a$ tetap, argumen rata-rata tadi memberi $b=\bar y-a\bar x$. Tuliskan $X_j=x_j-\bar x$ dan $Y_j=y_j-\bar y$. Objektif yang tersisa
+
+```math
+\sum_j(Y_j-aX_j)^2
+=\sum_jY_j^2-2a\sum_jX_jY_j+a^2\sum_jX_j^2.
+```
+
+Jika $\sum_jX_j^2>0$, melengkapi kuadrat memberi kemiringan unik
+
+```math
+a=\frac{\sum_jX_jY_j}{\sum_jX_j^2},
+\qquad b=\bar y-a\bar x.
+```
+
+Jika $\sum_jX_j^2=0$, semua absis pengukuran sama; kemiringan tidak teridentifikasi, karena setiap pasangan $a,b$ dengan $b=\bar y-a\bar x$ menghasilkan residual minimum yang sama. Metode ini menjelaskan nilai yang meminimalkan model tertentu. Pembenaran statistik bahwa model garis atau error kuadrat adalah representasi terbaik dari data dunia nyata membutuhkan asumsi tambahan.
+
+##### 6.6 Konveksitas berdasarkan ketaksamaan
+
+Kata *convex* dari Latin *convexus*, melengkung ke luar. Dalam konteks fungsi $f:I\to\mathbb R$ pada interval $I$, definisi konveks adalah
+
+```math
+f((1-t)x+ty)\le(1-t)f(x)+t f(y)
+```
+
+untuk setiap $x,y\in I$ dan $0\le t\le1$.
+
+Secara geometris, nilai grafik pada titik campuran berada pada atau di bawah ruas garis yang menghubungkan $(x,f(x))$ dan $(y,f(y))$.
+
+Jika ketaksamaan ketat untuk setiap $x\ne y$ dan $0<t<1$, fungsi disebut konveks ketat. Pada $t=0$ atau $1$, tentu berlaku kesamaan; kasus itu tidak termasuk syarat ketat.
+
+Contoh $f(x)=x^2$. Hitung selisih ruas kanan dan kiri:
+
+```math
+\begin{aligned}
+&(1-t)x^2+ty^2-[(1-t)x+ty]^2\\
+&=t(1-t)(x-y)^2\ge0.
+\end{aligned}
+```
+
+Jika $x\ne y$ dan $0<t<1$, hasil positif. Maka $x^2$ konveks ketat di seluruh real.
+
+Untuk fungsi linear $f(x)=ax+b$, selisih tersebut selalu nol, sehingga fungsi konveks tetapi tidak konveks ketat.
+
+Jika ketaksamaan dibalik, kita memperoleh fungsi konkaf. Fungsi $-x^2$ konkaf ketat, karena mengalikan identitas di atas dengan $-1$ membalik tanda.
+
+Dalam R7 Appendix hlm. 538, pembahasan bermula dari ketaksamaan titik tengah, yaitu $t=1/2$, kemudian dikembangkan ke bobot umum. Kita perlu menyatakan syarat tambahannya dengan teliti: ketaksamaan titik tengah saja tanpa keteraturan tambahan pada fungsi tidak otomatis menjamin definisi semua bobot real.
+
+Jika $f$ kontinu pada interval dan memenuhi ketaksamaan titik tengah untuk semua $x,y$, kita dapat membuktikan ketaksamaan konveks untuk $t=k/2^m$ melalui induksi pada $m$. Untuk $m=1$, kasus $0,1$ trivial dan $1/2$ sudah diketahui. Pada tingkat berikutnya, bobot genap sudah termasuk tingkat terdahulu, sedangkan bobot ganjil adalah titik tengah dua bobot tetangga di tingkat terdahulu. Gabungkan ketaksamaan titik tengah dengan ketaksamaan dari kedua tetangga; koefisien linear pada ruas kanan tepat dirata-ratakan. Ini membuktikan seluruh bobot dyadik.
+
+Untuk setiap $t\in[0,1]$, pilih $t_m=\lfloor2^m t\rfloor/2^m$. Maka $t_m\to t$. Kontinuitas $f$ serta hukum limit mengizinkan kita melewatkan ketaksamaan ke limit, sehingga diperoleh hubungan pada bobot real umum. Sebaliknya definisi konveks jelas mencakup bobot $1/2$. Kontinuitas adalah salah satu syarat yang cukup untuk perluasan ini; teori penuh kontinuitas akan dibangun pada Calculus I.
+
+Sebagai contoh konveks lainnya, untuk $x,y>0$ dan $z=(1-t)x+ty$,
+
+```math
+\frac{1-t}{x}+\frac t y-\frac1z
+=\frac{t(1-t)(x-y)^2}{xyz}\ge0.
+```
+
+Ini menunjukkan $f(x)=1/x$ konveks ketat pada $(0,\infty)$ tanpa turunan. Fungsi $f(x)=\sqrt{1+x^2}$ konveks karena ketaksamaan segitiga norma: vektor $(1,(1-t)x+ty)=(1-t)(1,x)+t(1,y)$. Mengambil norma memberi ketaksamaan konveks; untuk $x\ne y$ dan $0<t<1$, kedua vektor awal tidak proporsional, sehingga ketat.
+
+Untuk $f(x)=e^x$ dengan $e>1$, AM–GM pada bobot $1/2$ memberi $\sqrt{e^xe^y}=e^{(x+y)/2}\le(e^x+e^y)/2$, dengan kesamaan tepat jika $x=y$. Kontinuitas eksponensial yang dibangun pada PC 6 memberi perluasan dari titik tengah ke bobot umum. Pada $x,y>0$, membalik identitas dengan log yang naik menghasilkan konkavitas titik tengah $\log((x+y)/2)\ge(\log x+\log y)/2$, yang juga diperluas dengan kontinuitas log. Sebagai contoh yang menghubungkan identitas trig dari PC 8, pada interval $(\pi,2\pi)$, $\sin((x+y)/2)<0$, sehingga
+
+```math
+\frac{\sin x+\sin y}{2}
+=\sin\frac{x+y}{2}\cos\frac{x-y}{2}
+\ge\sin\frac{x+y}{2}.
+```
+
+Ketika $x\ne y$ dalam interval tersebut, $\cos((x-y)/2)<1$ sehingga ketaksamaan ketat. Dengan kontinuitas, ini membuktikan konveksitas. Pada $(0,\pi)$ tanda sinus titik tengah positif dan arah ketaksamaan berbalik, sehingga sinus konkaf. Ketaksamaan konveks ketat untuk bobot umum dari kondisi titik tengah ketat dapat ditunjukkan sebagai berikut: jika fungsi sudah diketahui konveks dan untuk $x\ne y$ terdapat kesamaan pada satu titik interior, konveksitas memaksa seluruh ruas grafik di antara $(x,f(x))$ dan $(y,f(y))$ berimpit dengan garis penghubung. Secara langsung, jika pada titik tengah tidak ada kesamaan, satu titik kesamaan interior akan bertentangan dengan konveksitas pada subinterval yang memuat titik tengah. Untuk melihatnya, tulis titik kesamaan interior sebagai kombinasi konveks dari titik tengah dan salah satu ujung lain; ketaksamaan ketat di titik tengah akan membuat ketaksamaan ketat juga di titik interior tersebut.
+
+Kita tidak menjustifikasi kelengkungan semua fungsi melalui satu diagram saja.
+
+##### 6.7 Konveksitas dan keunikan minimum bukan keberadaan
+
+Jika fungsi konveks ketat pada interval memiliki dua titik minimum berbeda $x_1,x_2$ dengan nilai sama $m$, pilih $t=1/2$. Ketaksamaan ketat menyatakan
+
+```math
+f((x_1+x_2)/2)<\frac{f(x_1)+f(x_2)}2=m.
+```
+
+Ini bertentangan dengan $m$ sebagai nilai minimum. Maka jika minimum ada, ia unik.
+
+Perhatikan syarat "jika minimum ada". Fungsi $f(x)=x^2$ pada domain $(0,1)$ konveks ketat, tetapi tidak mempunyai minimum karena pada setiap $x>0$ terdapat $x/2>0$ dengan nilai lebih kecil. Infimumnya nol bukan nilai yang dicapai.
+
+Untuk fungsi yang tidak ketat, keunikan juga tidak dijamin: fungsi konstan konveks takketat dan semua titik adalah minimum sekaligus maksimum.
+
+Contoh pemodelan: fungsi biaya $f(x)=(x-4)^2+2$ konveks ketat dan pada $\mathbb R$ mempunyai minimum unik 2 di $x=4$. Jika domain berubah menjadi $(4,6)$, titik minimum kontinu terlarang, sehingga fungsi tetap konveks ketat tetapi tidak mempunyai minimum pada domain tersebut.
+
+##### 6.8 Adanya ekstremum dan peran kontinuitas
+
+Pernyataan umum bahwa fungsi kontinu pada interval tertutup dan terbatas $[a,b]$ mencapai maksimum dan minimum merupakan Teorema Nilai Ekstrem (*Extreme Value Theorem*). Teorema ini akan dibuktikan setelah konsep kontinuitas dibangun di Calculus I.
+
+Di sini kita dapat memahami pentingnya setiap asumsi tanpa memakai pembuktian umum tersebut:
+
+- Domain tidak tertutup: $f(x)=x$ pada $(0,1)$ kontinu dan terbatas, tetapi tidak mempunyai maksimum atau minimum.
+- Domain tidak terbatas: $f(x)=x$ pada $\mathbb R$ tidak memperoleh maksimum maupun minimum.
+- Kontinuitas tidak tersedia: definisikan $f(x)=x$ pada $[0,1)$ dan $f(1)=0$. Domain tertutup dan terbatas, tetapi supremum 1 tidak dicapai.
+- Kontinu pada interval tertutup tidak menjamin ekstremum unik. Fungsi konstan adalah contoh.
+
+Jadi tidak boleh menggunakan teorema maksimum hanya karena "fungsi ini tampaknya mempunyai puncak" atau "grafiknya terlihat terbatas". Pada bab ini, kita membuktikan ekstremum tertentu dengan batas aljabar dan menunjukkan kandidat yang mencapainya. Jika keberadaan ekstremum bergantung pada teorema umum tentang kontinuitas, kita menyatakan asumsi yang diperlukan dan menunda pembuktian umum.
+
+##### 6.9 Penghubung dengan metode kalkulus
+
+Ketaksamaan memberi banyak jawaban tanpa turunan, tetapi tidak setiap persoalan optimasi dapat diubah menjadi AM–GM atau Cauchy–Schwarz. Sebagian memerlukan konsep perubahan lokal, turunan, dan analisis titik ekstrem.
+
+Kemudian kita akan mempelajari hubungan konveksitas dengan grafik dan turunan. Pada saat ini cukup kita pahami bahwa ketaksamaan konveksitas mempunyai makna sendiri, tidak bergantung pada sudah mengetahui turunan kedua.
+
+Jika seseorang mengatakan "fungsi konveks ketat selalu mempunyai minimum" atau "jika titik turunan nol maka pasti maksimum", kita sekarang memiliki alasan untuk mempertanyakan klaim itu: keberadaan, keunikan, sifat lokal dan global, serta domain merupakan persoalan berbeda.
+
+**Kredit sumber.** R4 Michael Spivak, *Calculus*, edisi 4 (2008), Bab 2 hlm. 21–35: prinsip induksi, urutan baik, induksi kuat, definisi rekursif, jumlah pangkat, Bernoulli, Fibonacci, Cauchy–Schwarz, AM–GM, himpunan induktif, dan masalah jumlah langkah minimum. R1 Serge Lang, *Basic Mathematics* (1971), §16.1 hlm. 383–388: induksi, sigma, hasil kali, koefisien binomial, dan pemeriksaan pembuktian palsu. R7 Courant, Robbins, Stewart, *What Is Mathematics?*, edisi 2 (1996), I §2 hlm. 9–20: pembuktian induksi, perbedaan penalaran empiris dan matematis, poligon dan daerah bidang, jumlah aritmetika/geometri dan pangkat, Bernoulli, Pascal/binomial, prinsip bilangan terkecil, dan contoh pembuktian palsu. Batas seksi telah diperiksa: hlm. 8 masih §1 tentang sistem numerasi; §2 mulai di hlm. 9 dan berakhir hlm. 20; hlm. 21 mulai Supplement I tentang teori bilangan. R7 VII §6 hlm. 361–366: hubungan batas dan ekstremum, AM–GM dua/multi variabel, metode kuadrat terkecil. Sumber membuktikan AM–GM multi variabel dengan asumsi maksimum ada (dibahas kemudian pada §7); di sini kita memberi bukti tanpa asumsi keberadaan tersebut. R7 Appendix hlm. 538–540, terutama Problem 80–83 dan 87, 91–93: fungsi konveks, AGM, Cauchy–Schwarz dan rata-rata simetris. Seluruh halaman R7 yang disebut telah dibaca ulang dari OCR PDF pengguna. Kita memperjelas bahwa ketaksamaan titik tengah tidak otomatis memberikan konveksitas penuh tanpa syarat tambahan, serta bahwa konveks takketat tidak mensyaratkan kesamaan hanya pada argumen sama. Masalah ekstremum kurva/bidang, variasi dan jaringan pada Appendix bukan dianggap selesai pada unit ketaksamaan dasar ini; teori umum kelak membutuhkan kalkulus.
+
+Asal istilah: [induction](https://www.etymonline.com/word/induction), [recursive](https://www.etymonline.com/word/recursive), [mean](https://www.etymonline.com/word/mean), [maximum](https://www.etymonline.com/word/maximum), [minimum](https://www.etymonline.com/word/minimum), [convex](https://www.etymonline.com/word/convex). Semua uraian, contoh dan latihan disusun ulang secara orisinal.
+
+#### 7. Latihan bertingkat
+
+Tuliskan bagian pembuktian, bukan hanya hasil hitungan. Khusus untuk ekstremum, Anda harus membuktikan batas dan menunjukkan pencapaian bila ada. Jika tidak ada titik pencapai, bedakan antara supremum/infimum dan maksimum/minimum.
+
+##### A. Prinsip dasar, rekurensi dan penalaran logis
+
+1. Nyatakan prinsip induksi biasa dalam bentuk himpunan, dan jelaskan mengapa syarat basis tidak boleh dibuang.
+2. Gunakan proposisi gabungan $Q(n)$ untuk membuktikan bahwa induksi biasa mengakibatkan induksi kuat.
+3. Dari prinsip urutan baik, buktikan bahwa jika suatu sifat memenuhi basis dan langkah induksi, ia tidak mempunyai contoh tandingan.
+4. Jika pernyataan $P(5)$ benar dan untuk setiap $k\ge5$ berlaku $P(k)\Rightarrow P(k+1)$, apa kesimpulan yang dapat ditarik? Apakah $P(4)$ perlu benar?
+5. Beri contoh himpunan real induktif yang bukan $\mathbb N$, dan himpunan real yang mengandung 1 tetapi tidak induktif.
+6. Buktikan irisan dua himpunan induktif tetap induktif.
+7. Jelaskan celah dalam penalaran: "Jika $P(n)$ benar untuk $n\ge2$, kita dapat membuktikan $P(n+1)$; $P(1)$ benar; maka semua $P(n)$ benar."
+8. Dua barisan $a_n,b_n$ memenuhi $a_1=b_1=3$ dan aturan $u_{n+1}=u_n^2+1$. Buktikan bahwa keduanya sama pada setiap indeks.
+9. Tentukan apakah aturan $a_1=1,a_{n+1}=1/(a_n-1)$ menghasilkan barisan real tak berhingga. Jika tidak, tunjukkan indeks kegagalannya.
+10. Buktikan bahwa $a_n=3\cdot2^{n-1}-1$ merupakan satu-satunya solusi bagi $a_1=2,a_2=5,a_{n+2}=3a_{n+1}-2a_n$ dengan induksi kuat.
+11. Buktikan bahwa setiap integer $n\ge24$ dapat ditulis sebagai $5a+7b$ untuk $a,b$ integer taknegatif. Gunakan basis berurutan dan induksi kuat.
+12. Pada masalah tiga tiang dalam §3.7, jelaskan perbedaan pembuktian bahwa $2^n-1$ langkah **cukup** dan pembuktian bahwa itu adalah jumlah langkah **minimum**.
+
+##### B. Induksi untuk ketaksamaan, jumlah dan Fibonacci
+
+13. Buktikan $(1+h)^n\ge1+nh$ untuk $h=-1/2$ melalui induksi. Jelaskan kapan kesamaan terjadi.
+14. Berikan contoh $h<-1$ dan $n\ge1$ sehingga ketaksamaan Bernoulli gagal.
+15. Gunakan Bernoulli untuk menentukan salah satu integer $n$ yang menjamin $1{,}04^n>2$.
+16. Dengan Bernoulli, cari syarat integer $n$ agar $(4/5)^n<1/100$.
+17. Buktikan dengan induksi $3^n\ge n^2$ untuk $n\ge1$.
+18. Buktikan dengan induksi bahwa $n!>2^{n-1}$ untuk $n\ge3$ dan $(n+1)!= (n+1)n!$.
+19. Verifikasi $F(n)=3n^2-2n$ sebagai jumlah $\sum_{k=1}^n(6k-5)$ menggunakan beda dan nilai awal.
+20. Verifikasi $\sum_{k=1}^n (2k-1)^2=n(4n^2-1)/3$ dengan beda kandidat tanpa menghitung kembali semua jumlah pangkat.
+21. Buktikan $\prod_{k=1}^n(1+2/k)=(n+1)(n+2)/2$ menggunakan induksi.
+22. Gunakan prinsip Pascal untuk menghitung $\binom{7}{3}$ dari nilai $\binom63$ dan $\binom62$, lalu jelaskan mengapa kondisi batas $\binom n0=1$ konsisten.
+23. Buktikan bahwa $F_n\ge1$ untuk setiap $n\ge1$ pada deret Fibonacci standar.
+24. Buktikan bahwa $\sum_{k=0}^n F_k=F_{n+2}-1$ memakai induksi.
+25. Periksa identitas Cassini pada $n=3$ dan $n=4$. Jelaskan mengapa mengecek dua indeks tidak membuktikan identitas untuk seluruh $n$.
+26. Buktikan $F_n\le2^{n-1}$ untuk $n\ge1$ menggunakan dua basis dan induksi kuat.
+
+##### C. AM–GM, Cauchy–Schwarz dan syarat kesamaan
+
+27. Buktikan dari kuadrat bahwa $(a+b)/2\ge\sqrt{ab}$ untuk $a,b\ge0$ dan nyatakan syarat kesamaan.
+28. Untuk empat bilangan positif, turunkan AM–GM menggunakan dua kali pengelompokan pasangan.
+29. Gunakan kasus AM–GM untuk empat bilangan untuk membuktikan kasus tiga bilangan dengan menambahkan rata-rata yang tepat.
+30. Untuk rata-rata $A=6$ dan dua bilangan $a=2,b=9$, ganti pasangan dengan $A$ dan $a+b-A$. Hitung produk sebelum dan sesudah, serta jelaskan perubahan.
+31. Tentukan nilai minimum $x+36/x$ untuk $x>0$ dan semua masukan yang mencapai minimum.
+32. Jika $x,y,z>0$ dan $xyz=125$, tentukan minimum $x+y+z$ serta titik pencapaiannya.
+33. Untuk $a,b,c\ge0$ dan $a+b+c=18$, tentukan maksimum $abc$. Apakah kesamaan tercapai jika diberikan $a>b$?
+34. Buktikan Cauchy–Schwarz untuk dua daftar real dengan metode $\sum(ta_i-b_i)^2\ge0$, termasuk kasus $\sum a_i^2=0$.
+35. Verifikasi identitas jumlah kuadrat silang untuk $a=(1,-3)$ dan $b=(4,2)$.
+36. Periksa apakah kesamaan Cauchy–Schwarz tercapai untuk $a=(2,-1,3),b=(-4,2,-6)$ dan untuk $a=(1,0,2),b=(2,1,4)$.
+37. Hitung rata-rata aritmetika dan RMS untuk data $1,-2,4$; periksa batas dari ketaksamaan Cauchy–Schwarz.
+38. Tentukan kapan kesamaan terjadi dalam $\left(\sum_{i=1}^n a_i\right)^2\le n\sum_{i=1}^n a_i^2$.
+39. Buktikan ketaksamaan segitiga untuk vektor Euclidean dari Cauchy–Schwarz dan nyatakan syarat kesamaan.
+
+##### D. Ekstremum, kendala dan konveksitas
+
+40. Jika $x,y\ge0$ dan $x+y=14$, tentukan maksimum $xy$ dan titik pencapaian.
+41. Tentukan maksimum dan minimum $5x+12y$ pada $x^2+y^2=16$.
+42. Tentukan supremum dan infimum $5x+12y$ pada $x^2+y^2<16$. Apakah keduanya dicapai?
+43. Untuk $Q(x,y)=4x^2+6xy+4y^2$ dengan $x^2+y^2=1$, gunakan rotasi kuadrat untuk memperoleh nilai minimum dan maksimum.
+44. Buktikan bahwa $f(x)=3x^2-2x+1$ konveks ketat di seluruh real tanpa turunan.
+45. Jelaskan mengapa fungsi $f(x)=ax+b$ adalah konveks serta konkaf, tetapi tidak ketat pada interval yang memuat dua titik berbeda.
+46. Buktikan bahwa fungsi konveks ketat pada interval tidak dapat mempunyai dua minimum global berbeda.
+47. Berikan contoh fungsi yang konveks ketat tetapi tidak mempunyai minimum karena domainnya terbuka.
+48. Fungsi $f(x)=x$ pada $[0,1)$ dan $f(1)=0$ mempunyai domain tertutup. Tentukan supremum, infimum, dan nilai mana yang dicapai; jelaskan asumsi teorema nilai ekstrem yang gagal.
+49. Jika $a,b>0$, $a+b=10$ dan $a\ne b$, buktikan bahwa 25 adalah supremum $ab$, tetapi tidak ada maksimum.
+50. Fungsi biaya $C(t)=(t-3)^2+2$ memiliki domain $0\le t\le2$. Tentukan nilai paling rendah yang dicapai, dan jelaskan mengapa kandidat $t=3$ tidak boleh dipilih.
+
+##### E. Pengayaan dari sumber: metode geometris, rata-rata dan konveksitas
+
+51. Gunakan induksi melalui pemotongan satu segitiga untuk membuktikan jumlah sudut dalam poligon cembung bersisi $m\ge3$. Lalu hitung jumlah sudut dalam poligon 11 sisi.
+52. Mulai iterasi AGM dari $a_0=4,b_0=9$. Hitung pasangan pertama dan buktikan bahwa panjang selang setelah $n$ langkah paling tinggi $5/2^n$.
+53. Untuk pengukuran $2,5,8$, tentukan bilangan yang meminimalkan jumlah kuadrat error dan nilai minimumnya; jelaskan mengapa ini tidak otomatis membuktikan nilai fisik yang benar.
+54. Buktikan bahwa $f(x)=1/x$ pada $x>0$ konveks ketat dengan menghitung selisih ruas ketaksamaan konveks untuk bobot $t\in(0,1)$.
+55. Gunakan AM–GM pada $ab,bc,ca$ untuk menentukan luas permukaan minimum dari balok dengan rusuk positif dan volume 64. Buktikan bahwa batas tercapai.
+
+#### 8. Pembahasan latihan
+
+##### A. Prinsip dasar, rekurensi dan penalaran logis
+
+**1.** Jika $A\subseteq\mathbb N$ mengandung 1 dan setiap $k\in A$ mengakibatkan $k+1\in A$, maka $A=\mathbb N$. Tanpa basis, himpunan kosong memenuhi implikasi penerus secara hampa, tetapi tidak sama dengan seluruh asli.
+
+**2.** Tetapkan $Q(n)$ berarti semua $P(j)$ benar untuk $1\le j\le n$. Basis $Q(1)$ benar. Jika $Q(n)$ benar, langkah induksi kuat memberi $P(n+1)$; bersama hasil terdahulu, $Q(n+1)$ benar. Induksi biasa terhadap $Q$ menyelesaikan pembuktian.
+
+**3.** Jika terdapat contoh tandingan, pilih yang terkecil $m$ sesuai prinsip urutan baik. Basis benar sehingga $m>1$. Minimalitas memberi $P(m-1)$ benar, langkah memberi $P(m)$ benar, bertentangan dengan statusnya sebagai contoh tandingan.
+
+**4.** Dengan induksi mulai 5, $P(n)$ benar untuk setiap integer $n\ge5$. Tidak ada kesimpulan tentang $P(4)$ karena domain pembuktian tidak mencakupnya.
+
+**5.** $\mathbb R$ merupakan himpunan induktif, jelas bukan $\mathbb N$. Himpunan $\{1,2\}$ mengandung 1 tetapi tidak induktif karena 2 ada sedangkan 3 tidak ada.
+
+**6.** Jika $S,T$ induktif, 1 berada pada keduanya, sehingga $1\in S\cap T$. Jika $k\in S\cap T$, masing-masing sifat induktif memberi $k+1\in S$ dan $k+1\in T$. Maka irisan induktif.
+
+**7.** Implikasi langkah hanya diketahui bagi $n\ge2$. Kebenaran $P(1)$ tidak menghubungkan ke $P(2)$. Perlu membuktikan $P(2)$ langsung atau memperluas implikasi agar mencakup $n=1$.
+
+**8.** Basis $a_1=b_1$. Jika $a_n=b_n$, maka $a_n^2+1=b_n^2+1$, sehingga $a_{n+1}=b_{n+1}$. Induksi membuktikan semua suku sama.
+
+**9.** Tidak. Pada indeks pertama $a_1=1$, penyebut untuk menghitung $a_2$ nol. Maka suku kedua real tidak dapat ditentukan.
+
+**10.** Kandidat $b_n=3\cdot2^{n-1}-1$ memenuhi $b_1=2,b_2=5$. Jika dua suku terdahulu cocok, $3b_{n+1}-2b_n=3\cdot2^{n+1}-1=b_{n+2}$. Induksi kuat menjamin seluruh suku cocok; bukti yang sama juga memberi keunikan dari dua basis.
+
+**11.** Periksa lima basis untuk $n\ge24$:
+
+```math
+24=2\cdot5+2\cdot7,\quad
+25=5\cdot5,\quad
+26=5+3\cdot7,
+```
+
+```math
+27=4\cdot5+7,\qquad
+28=4\cdot7.
+```
+
+Untuk $n+1\ge29$, nilai $n+1-5\ge24$ memiliki representasi menurut induksi kuat. Tambah 5, maka semua integer mulai 24 dapat dinyatakan dengan cara itu.
+
+**12.** Batas atas berasal dari prosedur konstruktif: pindahkan $n-1$ cakram, pindahkan terbesar, lalu pindahkan $n-1$ lagi. Batas bawah menuntut setiap prosedur sah setidaknya membutuhkan dua perpindahan tumpukan kecil (sebelum perpindahan terbesar pertama, dan setelah perpindahan terbesar terakhir) plus sedikitnya satu perpindahan terbesar. Jika kedua batas sama, minimum terbukti.
+
+##### B. Induksi untuk ketaksamaan, jumlah dan Fibonacci
+
+**13.** Basis $n=1$: kesamaan. Jika $(1/2)^n\ge1-n/2$, kalikan $1/2>0$:
+
+```math
+(1/2)^{n+1}\ge1/2-n/4
+=1-(n+1)/2+n/4.
+```
+
+Karena $n/4>0$ untuk $n\ge1$, ketaksamaan ketat pada indeks berikutnya. Kesamaan hanya pada $n=1$.
+
+**14.** Ambil $h=-4,n=3$. Ruas kiri $(-3)^3=-27$, ruas kanan $1+3(-4)=-11$. Ketaksamaan yang diklaim gagal karena $-27<-11$.
+
+**15.** Bernoulli memberi $1{,}04^n\ge1+0{,}04n$. Pilih $n>25$, misalnya 26, sehingga batas tersebut melebihi 2.
+
+**16.** $5/4=1+1/4$. Bernoulli memberi
+
+```math
+(4/5)^n\le\frac1{1+n/4}.
+```
+
+Untuk membuat ruas kanan kurang dari $1/100$, perlu $1+n/4>100$, jadi $n>396$. Pilihan 397 cukup.
+
+**17.** Basis $n=1$: $3\ge1$. Untuk langkah, jika $3^n\ge n^2$, maka $3^{n+1}\ge3n^2$. Kita perlu $3n^2\ge(n+1)^2$, atau $2n^2-2n-1\ge0$. Ini gagal di $n=1$, tetapi untuk setiap $n\ge2$ nilainya sekurang-kurangnya 3. Periksa basis tambahan $n=2$: $9\ge4$. Maka langkah berlaku dari 2 seterusnya; bersama basis 1, seluruh asli tercakup.
+
+**18.** Basis $3!=6>4=2^2$. Andaikan $n!>2^{n-1}$ dengan $n\ge3$. Maka $(n+1)!=(n+1)n!>(n+1)2^{n-1}\ge2^n$ karena $n+1\ge2$. Induksi selesai.
+
+**19.** $F(0)=0$. Selisih $3n^2-2n-[3(n-1)^2-2(n-1)]$ adalah $6n-5$. Jadi kandidat tepat menurut prinsip beda dan keadaan awal.
+
+**20.** Kandidat $G(n)=(4n^3-n)/3$ dan $G(0)=0$. Selisih:
+
+```math
+G(n)-G(n-1)
+=\frac{4(3n^2-3n+1)-1}{3}
+=4n^2-4n+1=(2n-1)^2.
+```
+
+Maka rumus jumlah terbukti.
+
+**21.** Untuk $n=1$, faktor 3 dan ruas kanan $2\cdot3/2=3$. Jika formula benar untuk $n$, kalikan faktor berikut:
+
+```math
+\frac{(n+1)(n+2)}2
+\left(1+\frac2{n+1}\right)
+=\frac{(n+2)(n+3)}2.
+```
+
+Formula untuk $n+1$ terbukti.
+
+**22.** $\binom63=20,\binom62=15$, sehingga $\binom73=35$. Kondisi batas $\binom n0=1$ konsisten dengan rekurensi karena $\binom n{-1}=0$, jadi $\binom{n+1}{0}=\binom n0+0=1$.
+
+**23.** $F_1=1,F_2=1$. Jika dua nilai terdahulu paling sedikit 1, suku berikutnya adalah jumlah keduanya dan paling sedikit 2, khususnya paling sedikit 1. Induksi kuat menyelesaikan bukti.
+
+**24.** Untuk $n=0$, jumlah hanya $F_0=0=F_2-1$. Andaikan hasil sampai $n$ benar. Tambah $F_{n+1}$: hasil $F_{n+2}+F_{n+1}-1=F_{n+3}-1$. Ini adalah formula sampai $n+1$.
+
+**25.** $F_2=1,F_3=2,F_4=3,F_5=5$. Pada 3, $F_4F_2-F_3^2=3-4=-1=(-1)^3$. Pada 4, $F_5F_3-F_4^2=10-9=1=(-1)^4$. Ini hanya pemeriksaan dua indeks; pembuktian umum memakai rekurensi tanda $C_{n+1}=-C_n$ dan satu basis.
+
+**26.** Basis $F_1=1\le1$, $F_2=1\le2$. Jika $F_n\le2^{n-1}$ dan $F_{n+1}\le2^n$, maka
+
+```math
+F_{n+2}\le2^{n-1}+2^n<2^{n+1}.
+```
+
+Induksi kuat memberi batas untuk seluruh indeks.
+
+##### C. AM–GM, Cauchy–Schwarz dan kesamaan
+
+**27.** Kuadrat $(\sqrt a-\sqrt b)^2\ge0$ berarti $a+b\ge2\sqrt{ab}$. Bagi dua. Kesamaan tepat ketika $\sqrt a=\sqrt b$, yaitu $a=b$.
+
+**28.** Untuk pasangan pertama $A_1=(a+b)/2\ge\sqrt{ab}$, pasangan kedua $A_2=(c+d)/2\ge\sqrt{cd}$. Maka
+
+```math
+(a+b+c+d)/4=(A_1+A_2)/2
+\ge\sqrt{A_1A_2}
+\ge(abcd)^{1/4}.
+```
+
+Kesamaan memerlukan $a=b,c=d,$ dan $A_1=A_2$, sehingga semua sama.
+
+**29.** Tetapkan $A=(a+b+c)/3>0$. Daftar $(a,b,c,A)$ mempunyai rata-rata $A$. Kasus empat memberi $A^4\ge abcA$. Bagi dengan $A>0$ dan ambil akar pangkat tiga: $A\ge(abc)^{1/3}$. Jika seluruh data nol, hasil benar secara langsung.
+
+**30.** Produk awal $2\cdot9=18$. Pasangan baru $6,5$, produk 30. Selisih 12, sama dengan $(A-a)(b-A)=(6-2)(9-6)=12$. Jumlah pasangan tetap 11.
+
+**31.** AM–GM memberi $x+36/x\ge2\sqrt{36}=12$. Kesamaan saat $x=36/x$, yang pada domain $x>0$ berarti $x=6$. Minimum 12 dicapai tepat pada 6.
+
+**32.** $(x+y+z)/3\ge(125)^{1/3}=5$, sehingga jumlah paling kecil 15. Kesamaan saat $x=y=z=5$, yang memenuhi produk.
+
+**33.** Rata-rata 6, sehingga $abc\le6^3=216$. Kesamaan tepat ketika $a=b=c=6$. Jika syarat $a>b$ diberikan, kesamaan mustahil; batas tetap sah dan ketat.
+
+Untuk melihat supremum 216 tetap, pilih $a=6+t,b=6-t,c=6$ dengan $0<t<6$. Produknya $216-6t^2$ dapat mendekati 216 sesuka hati, tetapi tidak mencapainya.
+
+**34.** Tulis $A=\sum a_i^2,B=\sum b_i^2,C=\sum a_ib_i$. Bila $A=0$, seluruh $a_i=0$, sehingga $C=0$. Untuk $A>0$, dari $At^2-2Ct+B\ge0$ pilih $t=C/A$. Maka $B-C^2/A\ge0$, atau $AB\ge C^2$.
+
+**35.** $A=10,B=20,C=4-6=-2$. Selisih $AB-C^2=200-4=196$. Ruas kanan $(1\cdot2-(-3)\cdot4)^2=14^2=196$. Identitas terverifikasi.
+
+**36.** Pada pasangan pertama $b=-2a$, jadi kesamaan terjadi. Pada pasangan kedua, komponen kedua $a_2=0$ tetapi $b_2=1$, sehingga tidak mungkin proporsional dan ketaksamaan ketat.
+
+**37.** Rata-rata $(1-2+4)/3=1$. RMS $\sqrt{(1+4+16)/3}=\sqrt7$. Maka $|1|\le\sqrt7$, dengan ketaksamaan ketat karena ketiga data tidak sama.
+
+**38.** Ini Cauchy–Schwarz dengan daftar kedua semua 1. Kesamaan terjadi tepat ketika daftar $(a_i)$ proporsional dengan daftar semua 1, yaitu semua $a_i$ sama; nilai bersama boleh negatif, positif, atau nol.
+
+**39.** $\|u+v\|^2=\|u\|^2+2u\cdot v+\|v\|^2\le(\|u\|+\|v\|)^2$. Ambil akar. Bila kedua vektor bukan nol, kesamaan membutuhkan hasil kali titik positif maksimum, sehingga $v=tu$ dengan $t>0$. Kasus salah satu vektor nol juga memberi kesamaan.
+
+##### D. Ekstremum, kendala dan konveksitas
+
+**40.** AM–GM memberi $\sqrt{xy}\le7$. Maka $xy\le49$. Kesamaan terjadi pada $x=y=7$, yang sah, jadi maksimum 49.
+
+**41.** Cauchy–Schwarz memberi $|5x+12y|\le13\cdot4=52$. Vektor $(x,y)$ harus searah atau berlawanan arah dengan $(5,12)$ dan panjangnya 4. Titik maksimum $(20/13,48/13)$ dan titik minimum $(-20/13,-48/13)$. Nilai masing-masing 52 dan $-52$.
+
+**42.** Untuk semua titik dengan panjang kurang dari 4, $|5x+12y|<52$. Pilih $(x,y)=t(20/13,48/13)$ bagi $0<t<1$, nilai $52t$ mendekati 52. Pilih arah berlawanan untuk mendekati $-52$. Supremum 52, infimum $-52$, keduanya tidak dicapai.
+
+**43.** $A=C=4,B=6$. Rotasi $\pi/4$ menghasilkan koefisien utama 7 dan 1. Maka $Q=7u^2+v^2=1+6u^2$ pada $u^2+v^2=1$. Minimum 1 ketika $u=0$, maksimum 7 ketika $u=\pm1$. Dalam koordinat asli, maksimum pada $(\pm1/\sqrt2,\pm1/\sqrt2)$ dengan tanda searah; minimum pada pasangan tanda berlawanan.
+
+**44.** Selisih kombinasi konveks untuk fungsi kuadrat sama dengan 3 kali selisih fungsi $x^2$, karena bagian linear dan konstan saling menghapus.
+
+```math
+(1-t)f(x)+tf(y)-f((1-t)x+ty)
+=3t(1-t)(x-y)^2.
+```
+
+Untuk $x\ne y$ dan $0<t<1$, nilainya positif. Jadi $f$ konveks ketat.
+
+**45.** Dari distributivitas, $f((1-t)x+ty)=(1-t)f(x)+tf(y)$. Jadi ketaksamaan konveks dan konkaf keduanya berlaku sebagai kesamaan. Jika ada dua titik berbeda dan $0<t<1$, tidak ada ketaksamaan ketat; maka fungsi bukan konveks atau konkaf ketat.
+
+**46.** Andaikan $x\ne y$ keduanya minimum dengan nilai $m$. Karena domain interval, titik tengah berada pada domain. Ketaksamaan ketat memberi $f((x+y)/2)<(m+m)/2=m$, kontradiksi.
+
+**47.** Contoh $f(x)=x^2$ pada $(0,1)$. Fungsi konveks ketat tetapi setiap $x$ sah mempunyai $x/2$ yang sah serta memberi nilai lebih kecil. Infimum 0 tidak dicapai.
+
+**48.** Nilainya berada pada $[0,1)$, sehingga supremum 1 tidak dicapai; infimum 0 dicapai di $0$ dan $1$. Domain memang $[0,1]$ tertutup, tetapi fungsi tidak kontinu pada 1: nilai dari kiri mendekati 1, sedangkan nilai tepat di 1 adalah 0. Maka syarat kontinuitas teorema nilai ekstrem gagal.
+
+**49.** AM–GM memberi $ab\le25$ dengan kesamaan tepat jika $a=b=5$, yang dilarang. Pilih $a=5+t,b=5-t$, $0<|t|<5$. Produk $25-t^2$ dapat lebih dekat daripada toleransi positif apa pun dengan memilih $t$ kecil. Jadi 25 adalah supremum, bukan maksimum.
+
+**50.** Untuk $0\le t\le2$, jarak dari $t$ ke 3 adalah $3-t$, yang berkurang saat $t$ membesar. Maka kuadrat jaraknya paling kecil ketika $t=2$. Minimum $C(2)=1+2=3$ tercapai. Titik $t=3$ memberi nilai 2 secara aljabar tetapi berada di luar domain, sehingga bukan kandidat yang sah.
+
+##### E. Pengayaan sumber
+
+**51.** Basis segitiga mempunyai jumlah sudut $\pi$. Poligon cembung bersisi $m+1$ dapat dipotong menjadi poligon $m$ sisi dan satu segitiga. Asumsi induksi memberi jumlah $(m-2)\pi+\pi=(m-1)\pi$, tepat rumus bagi $m+1$ sisi. Untuk 11 sisi, hasil $9\pi$ radian atau $1620^\circ$.
+
+**52.** $a_1=\sqrt{4\cdot9}=6$, $b_1=(4+9)/2=13/2$. Selisih awal 5. Kita sudah tahu $a_{n+1}\ge a_n$ dan $b_{n+1}=(a_n+b_n)/2$, sehingga $b_{n+1}-a_{n+1}\le(b_n-a_n)/2$. Induksi memberi $b_n-a_n\le5/2^n$.
+
+**53.** Rata-rata $m=(2+5+8)/3=5$. Untuk $E(u)=(u-2)^2+(u-5)^2+(u-8)^2$, identitas kuadrat terkecil memberi $E(u)=E(5)+3(u-5)^2$, sehingga minimum unik di $u=5$ dan nilainya $9+0+9=18$. Ini hanya menunjukkan optimalitas di bawah fungsi tujuan kuadrat, bukan bahwa pengukuran tanpa bias atau bahwa 5 adalah nilai fisik sebenarnya.
+
+**54.** Untuk $x,y>0,0<t<1$, tulis $z=(1-t)x+ty>0$. Selisihnya
+
+```math
+\frac{1-t}{x}+\frac t y-\frac1z
+=\frac{t(1-t)(x-y)^2}{xyz}.
+```
+
+Ruas kanan positif jika $x\ne y$. Jadi $f$ konveks ketat pada domain positif.
+
+**55.** Luas permukaan balok $2(ab+bc+ca)$. AM–GM pada ketiga produk memberi
+
+```math
+\frac{ab+bc+ca}{3}\ge[(abc)^2]^{1/3}=16.
+```
+
+Maka luas paling kecil 96. Kesamaan ketika $ab=bc=ca$; karena rusuk positif, ini berarti $a=b=c$. Pilih ketiganya 4, volume 64 dan luas 96. Batas tercapai.
+
+#### 9. Evaluasi penguasaan
+
+1. Dengan hanya mengasumsikan prinsip urutan baik, buktikan prinsip induksi kuat melalui contoh tandingan terkecil.
+2. Jelaskan kelemahan mendefinisikan $a_{n+2}=a_n+a_{n+1}$ dengan hanya mencatat $a_1=1$. Berikan dua barisan berbeda yang cocok, lalu nyatakan mengapa dua nilai awal akan membuat solusi unik.
+3. Untuk setiap integer $n\ge14$, buktikan bahwa $n$ dapat ditulis $3a+5b$ bagi integer $a,b\ge0$. Gunakan tiga basis dan induksi kuat.
+4. Gunakan Bernoulli untuk memberi batas $3^{1/n}-1$; tentukan satu syarat integer $n$ yang menjamin batas kurang dari $1/200$.
+5. Buktikan $\sum_{k=1}^n(2k+3)=n(n+4)$ dengan memeriksa beda kandidat dan nilai awal.
+6. Gunakan metode penambahan rata-rata untuk membuktikan AM–GM kasus lima bilangan taknegatif dari kasus delapan. Jelaskan kasus semua data nol dan kondisi kesamaan.
+7. Dari Cauchy–Schwarz, cari nilai maksimum $2x-y$ di bawah syarat $x^2+y^2=20$; tuliskan titik pencapaian.
+8. Jika $a,b,c\ge0,a+b+c=9$ tetapi $a\ne b$, tentukan supremum $abc$. Apakah maksimum tercapai? Buktikan.
+9. Buktikan $f(x)=x^2+5x-1$ konveks ketat. Apakah fungsi itu mempunyai minimum apabila domain $(-2{,}5,\infty)$? Jelaskan.
+10. Beri satu contoh fungsi pada domain tertutup dan terbatas yang tidak mempunyai maksimum. Jelaskan syarat umum yang belum terpenuhi, tanpa menggunakan teorema nilai ekstrem sebagai pembenaran melingkar.
+
+#### 10. Solusi evaluasi
+
+**1.** Andaikan $P(1)$ benar dan bila semua $P(1),\ldots,P(k)$ benar, maka $P(k+1)$ benar. Jika contoh tandingan ada, prinsip urutan baik memberi yang terkecil, $m$. Karena basis benar, $m>1$. Semua pernyataan sampai $m-1$ benar, sehingga langkah induksi kuat menghasilkan $P(m)$ benar. Kontradiksi. Maka tidak ada contoh tandingan.
+
+**2.** Dengan $a_2=1$, barisan $1,1,2,3,5,\ldots$. Dengan $a_2=3$, barisan $1,3,4,7,11,\ldots$. Kedua pilihan cocok dengan $a_1=1$ tetapi berbeda pada indeks kedua. Jika dua nilai awal diketahui dan aturan menghasilkan satu nilai unik dari kedua suku sebelumnya, induksi kuat (atau induksi biasa pada pasangan suku) membuktikan semua solusi cocok.
+
+**3.** Basis berurutan $14=3\cdot3+5$, $15=5\cdot3$, $16=2\cdot3+2\cdot5$. Untuk $n+1\ge17$, nilai $n+1-3\ge14$. Menurut induksi kuat, nilai tersebut mempunyai representasi $3a+5b$. Tambah 3 memberi representasi $3(a+1)+5b$ untuk $n+1$.
+
+**4.** Tetapkan $3^{1/n}=1+h$, $h>0$. Bernoulli memberi $3=(1+h)^n\ge1+nh$, sehingga
+
+```math
+0<3^{1/n}-1=h\le\frac2n.
+```
+
+Agar kurang dari $1/200$, cukup $n>400$. Pilih 401.
+
+**5.** Kandidat $F(n)=n^2+4n$ memuat $F(0)=0$. Selisih
+
+```math
+F(n)-F(n-1)=(n^2-(n-1)^2)+4=2n+3.
+```
+
+Maka kandidat sama dengan jumlah parsial yang diberikan, menurut keunikan definisi rekursif jumlah.
+
+**6.** Misalkan rata-rata lima bilangan adalah $A$. Tambah tiga bilangan, masing-masing bernilai $A$, sehingga rata-rata delapan bilangan tetap $A$. AM–GM delapan bilangan memberi
+
+```math
+A^8\ge(a_1a_2a_3a_4a_5)A^3.
+```
+
+Jika $A=0$, semua data taknegatif bernilai nol dan hasil benar. Jika $A>0$, bagi dengan $A^3$ dan ambil akar pangkat kelima: $A\ge(a_1\cdots a_5)^{1/5}$. Kesamaan pada daftar delapan menuntut semua sama, sehingga pada daftar lima kesamaan tepat ketika kelimanya sama.
+
+**7.** Norma koefisien $(2,-1)$ adalah $\sqrt5$, norma $(x,y)$ adalah $\sqrt{20}$, sehingga
+
+```math
+|2x-y|\le\sqrt5\sqrt{20}=10.
+```
+
+Titik maksimum harus searah dengan $(2,-1)$ dan panjang $\sqrt{20}=2\sqrt5$. Pilih $(4,-2)$, yang memenuhi kendala dan memberi $2(4)-(-2)=10$. Jadi maksimum 10.
+
+**8.** AM–GM memberi $abc\le27$ dan kesamaan hanya saat ketiganya 3. Larangan $a\ne b$ mengecualikan titik itu. Pilih $a=3+t,b=3-t,c=3$ untuk $0<t<3$, produknya $27-3t^2$. Untuk toleransi $\varepsilon>0$, pilih $t<\min(3,\sqrt{\varepsilon/3})$. Maka produk lebih dari $27-\varepsilon$, sehingga supremum 27. Tidak ada maksimum karena nilai 27 tak tercapai dan setiap nilai kurang dari 27 dapat dilampaui oleh pilihan $t$ cukup kecil.
+
+**9.** Selisih kombinasi konveks
+
+```math
+(1-t)f(x)+tf(y)-f((1-t)x+ty)=t(1-t)(x-y)^2.
+```
+
+Untuk $x\ne y,0<t<1$ selisih positif, jadi fungsi konveks ketat.
+
+Bentuk kuadrat sempurna:
+
+```math
+f(x)=\left(x+\frac52\right)^2-\frac{29}{4}.
+```
+
+Puncak berada di $x=-5/2$, dilarang oleh domain yang terbuka pada batas itu. Untuk setiap $u=x+5/2>0$, kita dapat memilih $u/2$ yang memberikan kuadrat lebih kecil. Maka tidak ada minimum. Infimum $-29/4$.
+
+**10.** Ambil fungsi $f(x)=x$ jika $0\le x<1$, dan $f(1)=-1$. Domain $[0,1]$ tertutup dan terbatas, tetapi supremum 1 tidak dicapai. Fungsi tidak kontinu pada 1 karena nilai dari kiri mendekati 1 sedangkan nilai titik $-1$. Karena itu salah satu syarat teorema nilai ekstrem tidak dipenuhi.
+
+##### Gerbang kesiapan
+
+Anda siap melanjutkan ke limit fungsi dan kalkulus apabila dapat:
+
+- Menerangkan ekuivalensi ketiga prinsip bilangan asli tanpa penalaran melingkar.
+- Membedakan pembuktian induktif yang benar dari pola numerik dan langkah yang melompati indeks.
+- Menyatakan dan memakai Bernoulli dengan syarat tanda yang benar.
+- Memakai AM–GM dan Cauchy–Schwarz sekaligus menjelaskan kondisi kesamaan.
+- Membuktikan batas dan menunjukkan pencapaian pada domain yang sah sebelum menyebutnya maksimum atau minimum.
+- Membedakan konveksitas ketat, keunikan minimum bila ada, dan asumsi keberadaan ekstremum yang memerlukan kontinuitas.
+
+Sebelum memasuki kalkulus, biasakan mencatat syarat definisi setiap teorema yang dipakai. Ketelitian pada bagian ini akan membuat pembuktian limit dan turunan lebih mudah dibaca dan lebih sulit disalahgunakan.
+
+### Bab PC 11.1 C — Limit fungsi, kontinuitas, dan iterasi
+
+Kita telah menggunakan limit untuk membicarakan barisan, deret, dan perubahan suatu besaran. Sekarang kita membangun bahasa limit bagi fungsi dengan masukan real.
+
+Tujuannya adalah memahami bagaimana sebuah fungsi berperilaku di sekitar suatu titik, bahkan ketika nilai fungsi pada titik tersebut hilang atau berbeda. Setelah itu kita akan menghubungkan limit dengan kontinuitas, keberadaan solusi persamaan, dan perilaku iterasi.
+
+Bab ini merupakan persiapan ketat untuk Calculus I. Kita membuktikan estimasi lokal secara langsung, tetapi menunda pembuktian penuh beberapa teorema global yang memerlukan fondasi lebih lanjut.
+
+#### 1. Limit fungsi: yang diamati adalah sekitar titik
+
+**Kredit sumber:** R4, Michael Spivak, *Calculus*, edisi keempat (2008), Bab 5 hlm. cetak 90–114 (PDF 109–133); R7, Richard Courant dan Herbert Robbins, direvisi Ian Stewart, *What Is Mathematics?* edisi kedua (1996), Bab VI §3 hlm. 303–310 (PDF 328–335); R3, Silvanus P. Thompson dan Martin Gardner, *Calculus Made Easy*, edisi 1998, Preliminary Chapter 2 hlm. 18–29 (PDF 25–36).
+
+##### 1.1 Dari barisan ke fungsi real
+
+Untuk barisan, kita memeriksa anggota dengan indeks bulat yang semakin besar. Jika barisan mempunyai limit, maka mulai suatu indeks tertentu, semua anggota berikutnya berada di dalam toleransi yang diinginkan.
+
+Untuk fungsi real, gagasan serupa digunakan, tetapi kita mengamati **semua masukan sah yang cukup dekat** dengan suatu titik $a$.
+
+Contoh:
+
+```math
+f(x)=2x+3.
+```
+
+Ketika masukan $x$ mendekati empat, hasil $2x+3$ mendekati sebelas. Kita dapat menjelaskan hubungan galatnya:
+
+```math
+|f(x)-11|=2|x-4|.
+```
+
+Jika kita menginginkan hasil berbeda dari sebelas kurang dari $0.01$, cukup meminta masukan berbeda dari empat kurang dari $0.005$.
+
+Notasi matematisnya:
+
+```math
+\lim_{x\to4}(2x+3)=11.
+```
+
+Kata *limit*, terkait Latin *limes* (batas), bukan berarti nilai yang tidak boleh dilampaui. Fungsi bisa mendekati nilai itu dari bawah, dari atas, bergantian, atau sejak awal bernilai sama dengan limitnya.
+
+##### 1.2 Limit tidak selalu sama dengan nilai fungsi
+
+Pertimbangkan tiga fungsi:
+
+```math
+f(x)=x+5,
+```
+
+```math
+g(x)=\frac{x^2-25}{x-5},\qquad x\ne5,
+```
+
+```math
+h(x)=
+\begin{cases}
+x+5,&x\ne5,\\
+-8,&x=5.
+\end{cases}
+```
+
+Pada semua masukan $x\ne5$, ketiga fungsi memberi hasil yang sama, yaitu $x+5$. Untuk $g$, ini mengikuti pembatalan faktor $x-5$ yang hanya sah ketika $x\ne5$.
+
+Di titik lima, statusnya berbeda: $f(5)=10$, $g(5)$ tidak terdefinisi, dan $h(5)=-8$.
+
+Namun ketiga limitnya di lima sama dengan sepuluh. Yang menentukan limit adalah nilai di sekitar titik, bukan nilai tepat pada titik itu.
+
+Kemungkinan ini penting untuk persamaan rasional. Pembatalan faktor membantu mengetahui perilaku sekitar titik, tetapi tidak otomatis mengubah domain awal.
+
+##### 1.3 Limit merupakan sifat lokal
+
+Jika dua fungsi mempunyai nilai yang sama bagi semua masukan yang cukup dekat dengan $a$ tetapi bukan $a$, limit keduanya di $a$ sama jika salah satunya mempunyai limit itu.
+
+Misalnya, ubah $f(x)=2x$ menjadi suatu fungsi yang bernilai $2x$ pada $-1<x<1$, tetapi bernilai $1000$ bagi $x\ge1$ atau $x\le-1$. Perubahan yang jauh dari nol tidak memengaruhi limit pada nol.
+
+Kita tidak mengatakan dua fungsi itu identik pada seluruh domain. Kita mengatakan bahwa persoalan limit pada satu titik hanya membutuhkan informasi yang lokal terhadap titik tersebut.
+
+##### 1.4 Mendekati bukan peristiwa waktu
+
+Frasa “$x$ mendekati $a$” adalah bahasa singkat yang membantu intuisi. Pada garis real, tidak ada satu titik yang menjadi titik berikutnya untuk setiap titik. Di antara dua real yang berbeda selalu ada real lain.
+
+Definisi limit tidak mengharuskan suatu benda menempuh semua nilai real dalam urutan waktu. Ia menyatakan hubungan antara dua toleransi jarak: jarak masukan dari $a$ dan jarak hasil dari $L$.
+
+R7 mengembangkan gagasan ini sebagai cara mengganti intuisi gerak yang ambigu dengan pernyataan matematis statis. Kita sudah melihat pada persoalan Zeno bahwa pembagian lintasan menjadi banyak potongan tidak menentukan aturan waktu secara otomatis.
+
+#### 2. Epsilon, delta, urutan kuantifier, dan penyangkalan
+
+**Kredit sumber:** R4 Bab 5 hlm. 90–114, terutama hlm. 96–105; R7 VI §3 hlm. 303–310.
+
+##### 2.1 Menentukan domain pendekatan
+
+Misalkan $f:D\to\mathbb R$ dan $a$ suatu titik akumulasi domain $D$. Artinya, di setiap lingkungan terbuka $a$ terdapat sedikitnya satu masukan dari $D$ yang berbeda dari $a$, sekecil apa pun lingkungan itu dipilih.
+
+Kita tidak meminta $a$ sendiri termasuk $D$. Sebuah titik lubang dapat menjadi titik akumulasi walaupun fungsi tidak didefinisikan tepat di sana.
+
+R4 pada mulanya memakai fungsi yang terdefinisi pada seluruh lingkungan berlubang, kemudian membahas pendekatan satu sisi secara terpisah. Di sini kita memakai formulasi relatif terhadap domain $D$, yang mencakup bentuk tersebut dan situasi domain terbatas.
+
+Jika $a$ tidak merupakan titik akumulasi, kondisi universal di bawah dapat menjadi hampa karena tidak ada masukan lain yang memenuhi syarat. Tanpa hipotesis akumulasi, setiap nilai tampak memenuhi kondisi limit; kita tidak menyebut hal itu sebagai limit tunggal yang bermakna.
+
+##### 2.2 Definisi formal
+
+Pilih $L$ real. Kita mengatakan:
+
+```math
+\lim_{\substack{x\to a\\x\in D}}f(x)=L
+```
+
+jika:
+
+```math
+\boxed{
+\forall\varepsilon>0\ \exists\delta>0\ \forall x\in D:
+\quad
+0<|x-a|<\delta\ \Longrightarrow\ |f(x)-L|<\varepsilon.
+}
+```
+
+Simbol $\varepsilon$ (epsilon) dan $\delta$ (delta) adalah huruf Yunani yang digunakan sebagai penanda dua besaran positif.
+
+Makna peran keduanya:
+
+- $\varepsilon$ adalah toleransi hasil yang harus dapat kita penuhi, sekecil apa pun.
+- $\delta$ adalah jarak masukan yang kita pilih sebagai respons terhadap toleransi tersebut.
+- Setelah $\delta$ dipilih, **setiap** masukan sah dalam jarak yang ditentukan harus menghasilkan nilai dalam toleransi.
+
+Pada definisi, ketaksamaan $0<|x-a|$ mengeluarkan titik $a$ dengan sengaja. Itulah alasan perubahan nilai fungsi pada titik $a$ tidak mengubah limitnya.
+
+##### 2.3 Urutan kuantifier adalah isi definisi
+
+Kuantifier adalah penanda cakupan suatu pernyataan, misalnya “untuk setiap” atau “ada”.
+
+Definisi limit menyebut setiap toleransi $\varepsilon$ terlebih dahulu. Kita kemudian boleh memilih $\delta$ yang bergantung pada $\varepsilon$, titik $a$, dan fungsi yang sedang dibuktikan. Setelah itu semua $x$ dalam lingkungan harus diuji menggunakan satu $\delta$ tersebut.
+
+Jangan menukar pernyataan menjadi “untuk setiap $\delta>0$ ada $\varepsilon>0$”. Pernyataan yang terbalik hanya meminta toleransi yang mungkin sangat besar.
+
+Contoh: fungsi $f(x)=4$ tidak memiliki limit nol di titik asal. Namun definisi yang terbalik dapat terpenuhi dengan memilih $\varepsilon=5$ untuk setiap $\delta$. Jadi kuantifier terbalik tidak membedakan calon limit yang salah.
+
+Demikian pula, kita tidak boleh memilih $\delta$ setelah melihat satu $x$ bermasalah lalu mengecilkannya hanya untuk mengeluarkan masukan tersebut. Definisi menuntut satu radius masukan yang cocok untuk semua masukan di dalamnya.
+
+##### 2.4 Negasi definisi yang tepat
+
+Untuk menyangkal bahwa limitnya $L$, negasikan definisi secara berurutan.
+
+```math
+\exists\varepsilon_0>0\ \forall\delta>0\ \exists x\in D:
+\quad
+0<|x-a|<\delta
+\quad\text{dan}\quad
+|f(x)-L|\ge\varepsilon_0.
+```
+
+Kuantifier di depan setiap besaran berbalik. Penyangkalan terhadap implikasi berarti hipotesisnya benar, tetapi kesimpulannya salah. Tanda $<$ pada toleransi hasil berubah menjadi $\ge$.
+
+Contoh: sangkal $\lim_{x\to0}3x=1$. Pilih $\varepsilon_0=1/2$. Untuk setiap $\delta>0$, ambil $x=\min\{\delta/2,1/12\}>0$.
+
+Kita mempunyai $0<x<\delta$, tetapi $3x\le1/4$. Jadi $|3x-1|\ge3/4\ge1/2$. Calon limit satu ditolak, walaupun fungsi sebenarnya memiliki limit nol.
+
+Menolak satu calon limit tidak berarti fungsi tidak mempunyai limit sama sekali. Untuk kesimpulan kedua, kita harus menolak semua calon limit, misalnya dengan dua barisan pendekatan yang memberi hasil berbeda.
+
+##### 2.5 Limit tunggal
+
+Andaikan $f$ mempunyai dua limit $L$ dan $M$ di titik akumulasi yang sama. Jika $L\ne M$, pilih $\varepsilon=|L-M|/3>0$.
+
+Kedua asumsi limit memberi radius positif $\delta_1,\delta_2$. Ambil $\delta=\min\{\delta_1,\delta_2\}$.
+
+Karena $a$ titik akumulasi $D$, terdapat $x\in D$ dengan $0<|x-a|<\delta$. Maka:
+
+```math
+\begin{aligned}
+|L-M|
+&\le |L-f(x)|+|f(x)-M|\\
+&<2\varepsilon=\frac23|L-M|.
+\end{aligned}
+```
+
+Mustahil bagi bilangan positif. Jadi $L=M$.
+
+Di sinilah pentingnya keberadaan masukan sah selain $a$ yang mendekati titik tersebut. Tanpa itu, kita tidak bisa memilih $x$ yang digunakan dalam kontradiksi.
+
+##### 2.6 Mengubah syarat sederhana tanpa mengubah makna
+
+Notasi $\lim_{x\to a}f(x)$ menggunakan huruf $x$ sebagai variabel pengikat; huruf tersebut dapat diganti. Misalnya $\lim_{t\to a}f(t)$ menyatakan hal yang sama.
+
+Jika $h=x-a$, maka $0<|x-a|<\delta$ setara dengan $0<|h|<\delta$. Karena itu:
+
+```math
+\lim_{x\to a}f(x)=\lim_{h\to0}f(a+h),
+```
+
+dengan domain $h$ yang sesuai, yakni $a+h\in D$.
+
+Definisi dengan kesimpulan $|f(x)-L|\le\varepsilon$ untuk setiap toleransi positif juga ekuivalen dengan definisi tegas: untuk mendapatkan $<\varepsilon$, terapkan versi lemah pada toleransi $\varepsilon/2$.
+
+Sebaliknya, syarat “jika hasil dekat dengan limit, maka masukan dekat dengan titik” tidak setara. Fungsi konstan dapat mempunyai hasil sama di semua masukan termasuk masukan yang jauh dari $a$. Definisi limit adalah implikasi dari kedekatan masukan ke kedekatan hasil, bukan kebalikannya.
+
+##### 2.7 Densitas rasional dan irasional sebagai penyangkal
+
+Kita telah mengenal bahwa bilangan rasional dan irasional keduanya padat pada garis real.
+
+Definisikan $f(x)=2$ pada masukan rasional dan $f(x)=-1$ pada masukan irasional. Di lingkungan sekecil apa pun sekitar titik $a$, terdapat masukan berbeda dari $a$ dari kedua golongan.
+
+Seandainya sebuah limit $L$ ada, dengan $\varepsilon=1$ kedua nilai harus berada di antara $L-1$ dan $L+1$. Tetapi jarak antara dua dan negatif satu adalah tiga, lebih besar daripada panjang interval tersebut (dua). Kontradiksi.
+
+Jadi fungsi tidak mempunyai limit pada titik real mana pun. Ini bukan sekadar grafik yang bergerigi; kita telah memberikan penyangkalan universal menggunakan densitas.
+
+#### 3. Estimasi delta: linear, kuadrat, resiprokal, dan akar
+
+**Kredit sumber:** R4 Bab 5 hlm. 92–105 dan latihan hlm. 107–108; R7 VI §3 hlm. 303–307. Pendekatan estimasi fungsi rasional di interval terbatas juga bersumber pada R7 Supplement VI §2 hlm. 327–328.
+
+Pertanyaan utama dalam pembuktian limit adalah bagaimana memilih $\delta$ setelah $\varepsilon$ diberikan. Untuk fungsi sederhana kita dapat mencari hubungan aljabar yang mengubah galat hasil menjadi faktor jarak masukan.
+
+##### 3.1 Fungsi linear
+
+Buktikan:
+
+```math
+\lim_{x\to2}(7x-4)=10.
+```
+
+Ambil sembarang $\varepsilon>0$. Hitung:
+
+```math
+|(7x-4)-10|=7|x-2|.
+```
+
+Pilih $\delta=\varepsilon/7$. Jika $0<|x-2|<\delta$, maka $7|x-2|<7\delta=\varepsilon$.
+
+Ini membuktikan definisi limit.
+
+Untuk bentuk umum $f(x)=mx+b$ di $a$, galatnya $|m||x-a|$. Jika $m\ne0$, pilih $\delta=\varepsilon/|m|$. Jika $m=0$, fungsi konstan; galat selalu nol sehingga radius positif sembarang dapat dipilih.
+
+##### 3.2 Fungsi kuadrat dan dua pembatasan sekaligus
+
+Buktikan $\lim_{x\to-2}x^2=4$.
+
+Faktorkan:
+
+```math
+|x^2-4|=|x+2||x-2|.
+```
+
+Faktor $|x+2|$ adalah jarak masukan dari $a=-2$. Faktor lainnya juga bergantung pada $x$. Agar dapat mengontrolnya, pertama-tama batasi $|x+2|<1$. Dari ketaksamaan segitiga:
+
+```math
+|x-2|=|(x+2)-4|\le |x+2|+4<5.
+```
+
+Dengan pembatasan itu, galat $|x^2-4|<5|x+2|$.
+
+Pilih:
+
+```math
+\delta=\min\left\{1,\frac{\varepsilon}{5}\right\}.
+```
+
+Jika $0<|x+2|<\delta$, maka kedua kebutuhan dipenuhi sekaligus: faktor kedua dibatasi lima, dan $5|x+2|<\varepsilon$.
+
+Secara umum, untuk membuktikan $\lim_{x\to a}x^2=a^2$, dengan $|x-a|<1$ kita memperoleh $|x+a|\le|x-a|+2|a|<1+2|a|$. Jadi pilihan yang cukup:
+
+```math
+\delta=\min\left\{1,\frac{\varepsilon}{1+2|a|}\right\}.
+```
+
+Kita tidak perlu mencari $\delta$ terbesar. Satu pilihan positif yang memenuhi definisi sudah memadai.
+
+##### 3.3 Resiprokal: menjauhkan penyebut dari nol
+
+Buktikan $\lim_{x\to-4}1/x=-1/4$.
+
+Untuk $x\ne0$:
+
+```math
+\left|\frac1x+\frac14\right|
+=\frac{|x+4|}{4|x|}.
+```
+
+Kita tidak boleh membatasi pecahan ini hanya dengan membuat pembilang kecil; penyebut juga harus tidak terlalu kecil.
+
+Tetapkan $|x+4|<2$. Ketaksamaan segitiga terbalik memberi $|x|\ge4-|x+4|>2$. Maka:
+
+```math
+\frac{|x+4|}{4|x|}
+<\frac{|x+4|}{8}.
+```
+
+Pilih $\delta=\min\{2,8\varepsilon\}$. Jika $0<|x+4|<\delta$, penyebut bukan nol dan galat kurang dari $\varepsilon$.
+
+Untuk $a\ne0$, bentuk umum serupa. Batasi $|x-a|<|a|/2$, sehingga $|x|>|a|/2$.
+
+```math
+\left|\frac1x-\frac1a\right|
+=\frac{|x-a|}{|x||a|}
+<\frac{2|x-a|}{|a|^2}.
+```
+
+Maka cukup pilih:
+
+```math
+\delta=\min\left\{\frac{|a|}{2},
+\frac{\varepsilon |a|^2}{2}\right\}.
+```
+
+Syarat $a\ne0$ penting. Rumus ini bukan bukti bahwa limit $1/x$ pada nol mempunyai nilai berhingga.
+
+##### 3.4 Fungsi rasional dan estimasi penyebut
+
+Ambil $r(x)=(x+1)/(x+3)$ di dekat $a=2$. Nilai calon limit $3/5$.
+
+```math
+\left|\frac{x+1}{x+3}-\frac35\right|
+=\frac{2|x-2|}{5|x+3|}.
+```
+
+Jika $|x-2|<1$, maka $x+3>4$. Jadi galat lebih kecil dari $|x-2|/10$.
+
+Dengan pilihan $\delta=\min\{1,10\varepsilon\}$, limit $3/5$ terbukti.
+
+Perhatikan bahwa penyebut yang mendekati bilangan bukan nol dapat dipertahankan jauh dari nol melalui pembatasan lingkungan. Ketika calon limit penyebut nol, metode pembagian limit secara otomatis tidak berlaku.
+
+##### 3.5 Rasionalisasi dan domain akar
+
+Untuk membuktikan $\lim_{x\to9}\sqrt{x}=3$, gunakan identitas:
+
+```math
+|\sqrt{x}-3|=\frac{|x-9|}{\sqrt{x}+3},\qquad x\ge0.
+```
+
+Penyebut paling kecil tiga. Tentukan $\delta=\min\{1,3\varepsilon\}$. Jika $0<|x-9|<\delta$, masukan berada dekat sembilan dan tetap positif, serta galat paling besar $|x-9|/3<\varepsilon$.
+
+Secara umum, jika $a>0$, kita dapat merasionalisasikan:
+
+```math
+|\sqrt{x}-\sqrt a|
+=\frac{|x-a|}{\sqrt{x}+\sqrt a}
+\le\frac{|x-a|}{\sqrt a}
+\quad(x\ge0).
+```
+
+Pilihan $\delta=\min\{a/2,\varepsilon\sqrt a\}$ cukup. Untuk $a=0$, jangan membagi dengan $\sqrt a=0$. Pada domain $x\ge0$, gunakan langsung $\sqrt{x}<\varepsilon$ jika $0\le x<\varepsilon^2$.
+
+##### 3.6 Lubang yang disederhanakan
+
+Pertimbangkan:
+
+```math
+\lim_{x\to4}\frac{\sqrt{x}-2}{x-4}.
+```
+
+Pada $x\ge0$ dan $x\ne4$, kalikan pembilang dan penyebut dengan $\sqrt{x}+2$, yang tidak nol.
+
+```math
+\frac{\sqrt{x}-2}{x-4}=\frac1{\sqrt{x}+2}.
+```
+
+Rumus kanan terdefinisi pada empat, bernilai $1/4$. Tetapi kita belum menambahkan titik itu ke domain fungsi awal; kita hanya menganalisis limit lokalnya.
+
+Bahkan dapat dibuktikan langsung:
+
+```math
+\begin{aligned}
+\left|\frac1{\sqrt{x}+2}-\frac14\right|
+&=\frac{|\sqrt{x}-2|}{4(\sqrt{x}+2)}\\
+&=\frac{|x-4|}{4(\sqrt{x}+2)^2}\\
+&\le\frac{|x-4|}{16}.
+\end{aligned}
+```
+
+Maka pilih $\delta=\min\{1,16\varepsilon\}$. Ini membuktikan limit $1/4$ tanpa memasukkan nilai yang tidak sah.
+
+##### 3.7 Hukum limit dan alasan syaratnya
+
+Jika limit berhingga $f(x)\to L$ dan $g(x)\to M$ di titik yang sama, pada domain pendekatan bersama berlaku:
+
+```math
+\begin{aligned}
+f(x)+g(x)&\to L+M,\\
+f(x)g(x)&\to LM,\\
+f(x)/g(x)&\to L/M\qquad(M\ne0).
+\end{aligned}
+```
+
+Untuk jumlah, beri masing-masing galat paling tinggi $\varepsilon/2$, lalu gunakan ketaksamaan segitiga pada jumlah.
+
+Untuk produk, uraikan:
+
+```math
+f(x)g(x)-LM=f(x)(g(x)-M)+M(f(x)-L).
+```
+
+Karena $f(x)\to L$, kita dapat lebih dahulu membatasi $|f(x)-L|<1$, sehingga $|f(x)|<|L|+1$. Kemudian pilih toleransi $|g(x)-M|<\varepsilon/[2(|L|+1)]$ dan $|f(x)-L|<\varepsilon/[2(|M|+1)]$. Ambil radius minimum dari semua kebutuhan. Ketaksamaan segitiga membuat galat produk kurang dari $\varepsilon$.
+
+Untuk kebalikan, $g(x)\to M\ne0$ memungkinkan $|g(x)-M|<|M|/2$. Maka $|g(x)|>|M|/2$ dan:
+
+```math
+|1/g(x)-1/M|\le\frac{2|g(x)-M|}{|M|^2}.
+```
+
+Dengan memilih toleransi yang cukup kecil, kebalikan mempunyai limit $1/M$. Hukum bagi mengikuti hukum produk dengan kebalikan.
+
+Kondisi ini cukup untuk menghitung banyak limit. Tetapi tidak semua operasi yang hasilnya memiliki limit mengharuskan setiap komponennya mempunyai limit.
+
+Misalnya, biarkan $f(x)=\sin(1/x)$ dan $g(x)=-\sin(1/x)$ pada $x\ne0$. Keduanya tidak mempunyai limit di nol, tetapi jumlahnya identik nol dan memiliki limit nol.
+
+##### 3.8 Batas lokal dan teorema apit
+
+Jika limit $f(x)\to L$ berhingga, pilih $\varepsilon=1$. Dalam lingkungan yang cukup kecil, $|f(x)|\le|L|+|f(x)-L|<|L|+1$. Jadi fungsi terbatas secara lokal pada lingkungan berlubang. Nilai di titik lubang sendiri tidak memengaruhi kesimpulan tersebut.
+
+Jika $u(x)\le f(x)\le v(x)$ pada lingkungan berlubang yang sesuai, dan kedua pembatas mempunyai limit sama $L$, maka $f(x)\to L$.
+
+Alasannya: untuk toleransi $\varepsilon>0$, pilih radius yang memastikan kedua pembatas berada antara $L-\varepsilon$ dan $L+\varepsilon$. Ambil radius minimum. Karena $f$ terkurung di antara keduanya, $|f(x)-L|<\varepsilon$.
+
+Ini **teorema apit** (*squeeze theorem*), yang telah dikenalkan dalam konteks barisan. Kita tidak memerlukan rumus eksplisit bagi fungsi tengah selama batas-batasnya sah.
+
+Contoh:
+
+```math
+f(x)=x^2\cos(3/x),\qquad x\ne0.
+```
+
+Karena $|\cos(3/x)|\le1$, berlaku $|f(x)|\le x^2$. Jika $0<|x|<\sqrt\varepsilon$, maka $|f(x)|<\varepsilon$. Jadi limit nol, walaupun faktor kosinus berosilasi tanpa henti di dekat nol.
+
+Lebih umum, jika $g(x)\to0$ dan $|h(x)|\le M$ secara lokal untuk suatu konstanta berhingga $M$, maka $g(x)h(x)\to0$. Jika $M>0$, kendalikan $|g(x)|<\varepsilon/M$. Bila $M=0$, produknya identik nol pada lingkungan itu. Jadi faktor yang berosilasi tidak selalu merusak limit ketika amplitudonya dapat dikendalikan.
+
+#### 4. Limit satu sisi, tak hingga, dan osilasi
+
+**Kredit sumber:** R4 Bab 5 hlm. 95–99, 106–114; R7 VI §3 hlm. 303–310; R7 Supplement VI §1 hlm. 322–327.
+
+##### 4.1 Pendekatan dari satu sisi
+
+Limit sisi kanan $\lim_{x\to a^+}f(x)=L$ berarti untuk setiap $\varepsilon>0$ ada $\delta>0$ sehingga bagi setiap masukan sah dengan $0<x-a<\delta$, berlaku $|f(x)-L|<\varepsilon$.
+
+Untuk sisi kiri $\lim_{x\to a^-}f(x)=L$, ganti kondisi menjadi $0<a-x<\delta$.
+
+Keduanya perlu mempunyai masukan yang mendekati $a$ pada sisi yang diperiksa. Jika tidak ada masukan sisi kiri yang cukup dekat, kita tidak menetapkan limit kiri secara hampa.
+
+Contoh:
+
+```math
+f(x)=
+\begin{cases}
+2x+1,&x<1,\\
+5,&x=1,\\
+x+4,&x>1.
+\end{cases}
+```
+
+Limit kiri di satu adalah tiga, sedangkan limit kanan lima. Nilai pada satu adalah lima. Karena kedua limit sisi berbeda, limit dua sisi tidak ada.
+
+Jika kedua sisi memiliki masukan yang mendekati titik tersebut, limit dua sisi ada tepat ketika kedua limit sisi ada dan sama. Untuk membuktikan arah cukup, ambil minimum dari radius sisi kiri dan kanan, sehingga seluruh masukan di lingkungan berlubang memenuhi toleransi yang sama.
+
+Dalam contoh $\sqrt{x}$ pada domain $[0,\infty)$, limit relatif di nol sama dengan limit kanan, yakni nol. Tidak ada pendekatan kiri dalam domain real. Ini berbeda dari fungsi yang terdefinisi di kedua sisi tetapi memiliki limit kiri dan kanan berbeda.
+
+##### 4.2 Menilai osilasi dengan dua barisan pendekatan
+
+Pertimbangkan $f(x)=\cos(1/x)$ pada $x\ne0$. Pilih:
+
+```math
+u_n=\frac1{2\pi n},\qquad
+v_n=\frac1{(2n+1)\pi},\qquad n=1,2,\ldots.
+```
+
+Keduanya positif dan menuju nol. Tetapi $f(u_n)=1$ dan $f(v_n)=-1$ untuk setiap $n$.
+
+Jika limit berhingga $L$ ada bahkan dari kanan saja, maka dengan memilih $\varepsilon=1/2$, semua hasil pada kedua barisan yang cukup dekat nol harus berada di dalam $(L-1/2,L+1/2)$. Interval sepanjang satu ini tidak dapat menampung dua bilangan yang berjarak dua.
+
+Jadi limit kanan tidak ada, dan limit dua sisi juga tidak ada.
+
+Secara umum, jika $\lim_{x\to a}f(x)=L$ dan $x_n$ adalah barisan masukan sah yang menuju $a$ tetapi setiap $x_n\ne a$, maka $f(x_n)\to L$. Buktinya, barisan akhirnya masuk ke setiap radius $\delta$ yang dipilih dari definisi limit, sehingga hasilnya memenuhi toleransi $\varepsilon$.
+
+Satu barisan yang hasilnya mendekati $L$ tidak cukup membuktikan limit fungsi. Dua barisan dengan hasil limit berbeda cukup untuk menyangkal adanya limit tunggal.
+
+##### 4.3 Fungsi Thomae: limit meskipun grafik tampak bertitik-titik
+
+Sumber R4 membahas fungsi yang bernilai nol di titik irasional, dan bernilai kebalikan penyebut pecahan sederhana di titik rasional. Pada domain $D=(0,1)$, definisikan:
+
+```math
+T(x)=
+\begin{cases}
+1/q,& x=p/q\in\mathbb Q,\ q>0,\ \gcd(p,q)=1,\\
+0,&x\notin\mathbb Q.
+\end{cases}
+```
+
+Meskipun ada titik rasional dan irasional dalam setiap interval, kita dapat membuktikan $\lim_{x\to a}T(x)=0$ untuk setiap $a\in(0,1)$.
+
+Pilih $\varepsilon>0$. Ada bilangan asli $N$ dengan $1/N<\varepsilon$. Semua titik yang mungkin mempunyai nilai $T(x)\ge\varepsilon$ mesti mempunyai penyebut tidak lebih dari $N$. Di domain $(0,1)$, hanya ada berhingga banyak pecahan sederhana dengan penyebut demikian, sebab untuk setiap $q$ pembilangnya salah satu dari $1,\ldots,q-1$.
+
+Keluarkan $a$ dari kumpulan berhingga itu jika ia termasuk. Jika masih terdapat anggota, ambil radius positif kurang dari atau sama dengan jarak terkecil dari $a$ ke anggota lain (semua jarak positif), dan kurang dari jarak ke kedua ujung domain. Jika kumpulan kosong, cukup ambil radius positif di dalam domain.
+
+Maka setiap $x\ne a$ dalam radius tidak termasuk pecahan berpenyebut kecil, sehingga $T(x)<\varepsilon$. Limit nol terbukti.
+
+Definisi tidak meminta formula $\delta$ yang mudah dihitung. Sebuah konstruksi yang menjamin radius positif sesuai toleransi sudah memenuhi definisi.
+
+Kita akan kembali melihat fungsi ini pada pembahasan kontinuitas.
+
+##### 4.4 Limit berhingga di tak hingga
+
+Notasi $\lim_{x\to+\infty} f(x)=L$ berarti: untuk setiap $\varepsilon>0$, ada real $M$ sehingga bagi semua masukan sah $x>M$, berlaku $|f(x)-L|<\varepsilon$.
+
+Untuk $x\to-\infty$, kita meminta $x<-M$ dengan $M>0$.
+
+Di sini kita tidak memasukkan “$x=\infty$” ke fungsi. Simbol tak hingga menandakan bahwa masukan melampaui ambang yang sebesar apa pun dapat dipilih.
+
+Contoh:
+
+```math
+\lim_{x\to+\infty}\frac{3}{x}=0.
+```
+
+Pilih $M>\max\{1,3/\varepsilon\}$. Untuk $x>M$, berlaku $3/|x|<\varepsilon$. Pembuktian ujung negatif serupa dengan besar mutlak.
+
+Untuk fungsi rasional, bagi pembilang dan penyebut dengan pangkat tertinggi yang sesuai, lalu gunakan aturan limit yang sudah dibuktikan. Misalnya:
+
+```math
+\frac{5x^2-1}{2x^2+3x+7}
+=\frac{5-1/x^2}{2+3/x+7/x^2}\to\frac52
+\quad(x\to+\infty).
+```
+
+Penyebut limitnya dua, bukan nol, sehingga pembagian limit sah.
+
+##### 4.5 Limit dengan hasil menuju tak hingga
+
+Bandingkan dua notasi:
+
+```math
+\lim_{x\to+\infty}f(x)=L,\qquad
+\lim_{x\to a}f(x)=+\infty.
+```
+
+Yang pertama membicarakan masukan besar dan hasil mendekati bilangan real. Yang kedua membicarakan masukan dekat titik berhingga, tetapi hasil akhirnya melampaui setiap batas positif.
+
+Definisi $f(x)\to+\infty$ ketika $x\to a$ adalah: untuk setiap $K>0$ ada $\delta>0$ sehingga bagi setiap masukan sah $0<|x-a|<\delta$, berlaku $f(x)>K$.
+
+Untuk $-\infty$, minta $f(x)<-K$. Untuk limit satu sisi, batasi masukan sebagaimana definisi sebelumnya.
+
+Contoh:
+
+```math
+\lim_{x\to2}\frac1{(x-2)^2}=+\infty.
+```
+
+Untuk $K>0$, pilih $\delta=1/\sqrt K$. Maka $0<|x-2|<\delta$ memberi $(x-2)^2<1/K$ dan fungsi melebihi $K$.
+
+Sebaliknya, $1/x$ menuju $+\infty$ dari kanan dan $-\infty$ dari kiri ketika $x\to0$. Jadi tidak memiliki limit dua sisi, baik berhingga maupun sebagai salah satu arah tak hingga yang sama.
+
+Kondisi $|f(x)|\to+\infty$ hanya memastikan besar mutlak melebihi batas. Ia tidak memastikan nilai bertanda menuju $+\infty$ atau $-\infty$.
+
+##### 4.6 Contoh limit trigonometri dengan teorema apit
+
+Ambil $0<t<\pi/2$ dalam radian. Dalam lingkaran satuan, luas segitiga di dalam sektor, sektor, dan segitiga luar dari garis singgung memberikan:
+
+```math
+\sin t<t<\tan t.
+```
+
+Alasannya, luas segitiga dalam adalah $\sin t/2$, luas sektor $t/2$, dan luas segitiga luar $\tan t/2$. Ketiga daerah berada dalam urutan inklusi yang sesuai. Ukuran radian diperlukan bagi formula luas sektor itu.
+
+Bagi ketaksamaan dengan $t>0$ dan gunakan $\cos t>0$:
+
+```math
+\cos t<\frac{\sin t}{t}<1.
+```
+
+Untuk menunjukkan kosinus mendekati satu, gunakan identitas:
+
+```math
+0\le1-\cos t
+=\frac{\sin^2 t}{1+\cos t}
+\le t^2.
+```
+
+Di sini penyebut sedikitnya satu dan $|\sin t|\le |t|$ pada lingkungan tersebut. Maka $\cos t\to1$ ketika $t\to0^+$. Dari teorema apit, sinus dibagi $t$ mendekati satu dari kanan.
+
+Karena $\sin(-t)/(-t)=\sin t/t$, hasil yang sama berlaku dari kiri. Jadi:
+
+```math
+\lim_{t\to0}\frac{\sin t}{t}=1
+\qquad(t\text{ dalam radian}).
+```
+
+Jika masukan diukur dalam derajat dan dibandingkan langsung dengan angka derajatnya, faktor konversi $\pi/180$ muncul. Karena itu satuan sudut bukan detail yang dapat diabaikan ketika membuktikan limit ini.
+
+Ini merupakan contoh geometris dari sumber R7 VI §3. Kita belum menghitung turunan sinus; kita telah memperoleh satu limit dasar yang akan berguna ketika definisi turunan diperkenalkan.
+
+#### 5. Kontinuitas pada titik, domain, dan jembatan teorema global
+
+**Kredit sumber:** R4 Bab 6–8 hlm. cetak 115–146 (PDF 134–165), termasuk Appendix Uniform Continuity; R7 VI §§4–6 hlm. 310–321 (PDF 335–346). Teorema global pada bagian ini dinyatakan dan dipakai dengan hipotesis eksplisit; pembuktian lengkap akan dikerjakan dalam Calculus I.
+
+##### 5.1 Definisi pada domain
+
+Fungsi $f:D\to\mathbb R$ kontinu di $a\in D$ jika untuk setiap $\varepsilon>0$ ada $\delta>0$ sehingga:
+
+```math
+x\in D,\quad |x-a|<\delta
+\quad\Longrightarrow\quad |f(x)-f(a)|<\varepsilon.
+```
+
+Istilah kontinu berasal dari gagasan sesuatu yang tersambung atau tidak terputus. Tetapi definisi matematisnya bukan “bisa digambar tanpa mengangkat pensil”; gambar beresolusi terbatas dan domain dapat terpisah atau hanya mempunyai beberapa titik.
+
+Jika $a$ merupakan titik akumulasi domain, definisi ekuivalen dengan:
+
+```math
+\boxed{\lim_{\substack{x\to a\\x\in D}}f(x)=f(a).}
+```
+
+Di titik terisolasi $a\in D$, kontinuitas relatif otomatis terpenuhi: pilih radius yang hanya mengandung $a$ dari domain, maka galat nol. Tetapi limit berlubang di titik itu tidak didefinisikan secara tunggal dalam konvensi kita.
+
+##### 5.2 Empat kemungkinan kegagalan ketika mengharapkan perpanjangan
+
+Untuk fungsi di sekitar titik $a$, bedakan keadaan berikut:
+
+1. Fungsi tidak didefinisikan di $a$, tetapi limit berhingga tersedia. Kita dapat memperluas fungsi dengan nilai limit untuk membuatnya kontinu di titik itu.
+2. Fungsi didefinisikan di $a$, limit berhingga tersedia, tetapi nilai fungsi berbeda dari limit. Mengubah nilai satu titik dapat memperbaiki diskontinuitas.
+3. Limit satu sisi berhingga tetapi berbeda. Mengubah satu nilai titik tidak dapat memperbaiki lompatan.
+4. Fungsi tidak mempunyai limit berhingga karena tak terbatas atau berosilasi. Menambah atau mengubah nilai satu titik juga tidak dapat memperbaikinya.
+
+Contoh bentuk pertama dan kedua telah kita lihat pada bagian limit lubang. Pada bentuk ketiga, fungsi tangga yang berubah dari satu ke empat di $x=0$ mempunyai dua limit sisi berbeda. Pada bentuk keempat, $1/x$ dan $\cos(1/x)$ memperlihatkan dua jenis kegagalan yang berlainan.
+
+Jika suatu titik bukan anggota domain, kita tidak mengatakan bahwa fungsi gagal kontinu **pada anggota domain tersebut**. Kita mengatakan ada titik lubang atau titik yang tidak dapat diperluas secara kontinu, tergantung perilaku limitnya.
+
+##### 5.3 Kontinuitas di batas interval
+
+Fungsi $\sqrt{x}$ kontinu pada domain $[0,\infty)$, termasuk nol secara relatif terhadap domain. Di nol, untuk masukan sah $0\le x<\varepsilon^2$, kita mendapat $\sqrt{x}<\varepsilon$. Tidak ada kebutuhan memeriksa masukan negatif yang tidak termasuk domain.
+
+Fungsi kontinu pada interval tertutup $[a,b]$ berarti kontinu pada setiap titik interior, kontinu kanan di $a$, dan kontinu kiri di $b$. Kontinuitas di ujung harus sesuai dengan nilai fungsi pada ujung itu.
+
+Kontinuitas pada seluruh domain tidak mengharuskan domain berupa satu interval. Misalnya $1/x$ kontinu pada setiap masukan $x\ne0$, tetapi domainnya terpisah menjadi dua bagian. Kita tidak dapat menghubungkan kedua bagian itu dengan satu garis kontinu yang tetap mengikuti rumus di nol.
+
+##### 5.4 Operasi dan komposisi fungsi kontinu
+
+Dari hukum limit, jika $f,g$ kontinu di $a$, maka $f+g$ dan $fg$ juga kontinu di $a$. Jika $g(a)\ne0$, hasil bagi $f/g$ kontinu di $a$.
+
+Contoh: setiap polinomial kontinu pada seluruh real, dan setiap fungsi rasional kontinu pada domain alaminya. Ini mengikuti kontinuitas konstanta, fungsi identitas, serta hukum jumlah, produk, dan kebalikan.
+
+Untuk komposisi $f(g(x))$, syarat yang digunakan adalah $g$ kontinu di $a$ dan $f$ kontinu di **$g(a)$**, bukan harus kontinu di $a$.
+
+Bukti langsung: berikan $\varepsilon>0$ kepada $f$ di titik $g(a)$. Kontinuitas $f$ memberikan radius $\eta>0$ sehingga $|y-g(a)|<\eta$ menjamin $|f(y)-f(g(a))|<\varepsilon$ pada domainnya.
+
+Sekarang jadikan $\eta$ sebagai toleransi hasil bagi $g$. Kontinuitas $g$ memberi $\delta>0$ sehingga $|x-a|<\delta$ menjamin $|g(x)-g(a)|<\eta$. Gabungkan kedua implikasi. Kita memerlukan pula domain komposisi yang sah.
+
+Akibat yang lebih umum: jika $g(x)\to L$ dan $f$ kontinu di $L$, dengan komposisi sah secara lokal, maka $f(g(x))\to f(L)$. Jika $f$ tidak kontinu di $L$, kesimpulan ini tidak otomatis benar.
+
+Sebagai contoh, ambil $g(x)=x$ untuk $x\ne0$ dan $f(y)=2$ jika $y\ne0$, $f(0)=9$. Limit $g$ di nol adalah nol, tetapi $f(g(x))=2$ di masukan sekitar nol. Limitnya dua, bukan $f(0)=9$.
+
+##### 5.5 Kontinuitas yang hanya muncul pada suatu titik
+
+Pada contoh Thomae di bagian 4.3, kita membuktikan limit $T(x)$ selalu nol untuk $a\in(0,1)$. Jika $a$ irasional, nilai $T(a)=0$ sehingga kontinu. Jika $a$ rasional, nilai di titik itu $1/q>0$ sehingga tidak kontinu, tetapi limit berhingga tersedia.
+
+Contoh lain:
+
+```math
+F(x)=
+\begin{cases}
+x-2,&x\in\mathbb Q,\\
+0,&x\notin\mathbb Q.
+\end{cases}
+```
+
+Pada $a=2$, kita mempunyai $|F(x)|\le|x-2|$, sehingga limit nol dan nilai fungsi di sana juga nol. Maka kontinu di dua.
+
+Untuk $a\ne2$, masukan rasional yang mendekati $a$ menghasilkan nilai menuju $a-2$, sedangkan masukan irasional menghasilkan nol. Kedua hasil berbeda, sehingga tidak ada limit dua sisi. Ini contoh fungsi yang kontinu tepat di satu titik.
+
+##### 5.6 Tanda lokal dan kesamaan pada himpunan padat
+
+Jika $f$ kontinu di $a$ dan $f(a)>0$, ambil toleransi $f(a)/2$. Maka untuk masukan cukup dekat, galat kurang dari setengah nilai awal, sehingga $f(x)>f(a)/2>0$. Jika $f(a)<0$, gunakan $|f(a)|/2$ untuk memperoleh tanda negatif secara lokal.
+
+Teorema kecil ini berguna dalam pembahasan akar fungsi. Kontinuitas tidak menjamin bahwa fungsi tidak dapat berubah tanda di tempat lain. Ia hanya menjamin tanda tidak berubah seketika di sekitar titik yang nilainya bukan nol.
+
+Jika dua fungsi kontinu pada seluruh real mempunyai nilai sama pada seluruh bilangan rasional, maka keduanya sama pada seluruh real. Andaikan berbeda di suatu titik. Selisih fungsi kontinu dan tidak nol di titik itu, sehingga menurut sifat tanda lokal selisih memiliki tanda tetap bukan nol di suatu lingkungan. Tetapi lingkungan tersebut mengandung titik rasional, tempat selisih seharusnya nol. Kontradiksi.
+
+Hal ini memberi syarat yang tepat untuk memperluas fakta pada himpunan padat. Tanpa kontinuitas, nilai yang cocok pada semua rasional tidak harus cocok pada semua irasional.
+
+##### 5.7 Teorema nilai antara dan pencarian akar
+
+**Teorema nilai antara** (*Intermediate Value Theorem*, IVT): jika $f$ kontinu pada interval tertutup $[a,b]$, maka setiap nilai yang berada di antara $f(a)$ dan $f(b)$ diambil sebagai nilai $f(c)$ untuk sedikitnya satu $c\in[a,b]$.
+
+Khususnya, jika $f(a)<0<f(b)$ atau sebaliknya, ada $c\in(a,b)$ dengan $f(c)=0$. Kasus khusus ini sering disebut teorema Bolzano.
+
+Contoh $f(x)=x^3+x-4$. Ini polinomial, jadi kontinu pada $[1,2]$. Karena $f(1)=-2$ dan $f(2)=6$, ada akar real di $(1,2)$.
+
+Teorema menjamin keberadaan, bukan rumus eksplisit atau keunikan. Jika kita juga membuktikan fungsi naik tegas pada interval, barulah keunikan akar menyusul. Dalam model ini, misalnya, $x^3+x$ memang naik tegas secara global; tetapi bukti itu merupakan argumen tambahan.
+
+Metode bagi dua dapat membuat interval berisi akar semakin sempit: evaluasi titik tengah, pilih separuh dengan tanda ujung berlawanan, dan ulangi. Jika titik tengah sudah merupakan akar, proses selesai. Setelah $n$ pembagian, lebar interval paling banyak $(b-a)/2^n$. Pembuktian bahwa rangkaian interval bersarang menghasilkan satu titik akar memakai kelengkapan real dan kontinuitas; pembuktian penuh IVT akan disampaikan pada Calculus I.
+
+Sebagai penyangkal jika kontinuitas hilang, fungsi yang bernilai $-2$ untuk $x<0$ dan $3$ untuk $x\ge0$ mempunyai nilai ujung berlainan tanda pada $[-1,1]$, tetapi tidak pernah bernilai nol.
+
+##### 5.8 Teorema nilai ekstrem dan peran kekompakan
+
+**Teorema nilai ekstrem** (*Extreme Value Theorem*, EVT): jika $f$ kontinu pada interval tertutup berhingga tak kosong $[a,b]$, maka $f$ mencapai nilai minimum dan maksimum pada interval itu.
+
+Artinya terdapat $p,q\in[a,b]$ sehingga:
+
+```math
+f(p)\le f(x)\le f(q)\qquad\text{untuk semua }x\in[a,b].
+```
+
+Kedua titik dijamin berada di dalam domain. Hal ini lebih kuat daripada fungsi hanya terbatas.
+
+Contoh: $f(x)=x$ pada $(0,1)$ kontinu dan terbatas, tetapi tidak mempunyai nilai minimum maupun maksimum; infimum nol dan supremum satu tidak tercapai karena kedua ujung dikeluarkan.
+
+Contoh pada interval tertutup dengan kontinuitas yang gagal: definisikan $f(x)=x$ untuk $0\le x<1$, dan $f(1)=0$. Fungsi terbatas pada $[0,1]$, tetapi supremum satu tidak tercapai.
+
+Dalam garis real, himpunan tertutup dan terbatas disebut kompak. Salah satu bentuk sifat kompak adalah bahwa setiap barisan titik di dalamnya mempunyai subsekuens konvergen yang limitnya berada dalam himpunan tersebut.
+
+Bukan setiap himpunan tertutup kompak. Seluruh garis real tertutup tetapi tidak terbatas; barisan bilangan asli tidak memiliki subsekuens berlimit real. Interval terbuka terbatas seperti $(0,1)$ juga tidak kompak karena barisan $1/(n+1)$ memiliki limit nol yang berada di luar domain.
+
+Teorema Bolzano–Weierstrass menjamin bahwa setiap barisan real terbatas memiliki subsekuens konvergen. Bila seluruh anggota berada dalam himpunan tertutup, limit subsekuens tetap ada di himpunan tersebut. Inilah salah satu hubungan antara kelengkapan, kekompakan, dan pencapaian ekstrem.
+
+Pernyataan umum EVT berlaku pada himpunan kompak tak kosong bagi fungsi real kontinu. IVT, sebaliknya, membutuhkan keterhubungan domain berupa interval (atau generalisasi yang sesuai), bukan kekompakan saja. Contohnya, himpunan $\{0,2\}$ kompak, tetapi fungsi identitas di himpunan itu tidak mengambil nilai satu walaupun satu di antara kedua nilai hasil.
+
+##### 5.9 Kontinuitas seragam bukan sekadar kontinu di setiap titik
+
+Untuk kontinuitas biasa, radius $\delta$ boleh bergantung pada titik $a$.
+
+Definisi **kontinuitas seragam** pada $D$ adalah:
+
+```math
+\forall\varepsilon>0\ \exists\delta>0\ \forall x,y\in D:
+\quad|x-y|<\delta\Longrightarrow|f(x)-f(y)|<\varepsilon.
+```
+
+Sekarang radius yang sama harus bekerja untuk semua pasangan titik dalam domain.
+
+Contoh: $f(x)=x^2$ pada $[-M,M]$ dengan $M>0$ memenuhi $|x^2-y^2|\le2M|x-y|$. Maka $\delta=\varepsilon/(2M)$ bekerja seragam.
+
+Pada seluruh real, fungsi kuadrat kontinu tetapi tidak kontinu seragam. Ambil toleransi $\varepsilon_0=1$. Untuk setiap $\delta>0$, pilih $y=x+\delta/2$. Jarak kedua masukan $\delta/2<\delta$, tetapi:
+
+```math
+y^2-x^2=x\delta+\frac{\delta^2}{4}.
+```
+
+Pilih $x>1/\delta$; selisih hasil melebihi satu. Tidak ada satu radius universal pada seluruh real untuk toleransi itu.
+
+Teorema Heine–Cantor menyatakan fungsi kontinu pada himpunan kompak adalah kontinu seragam. Ini menjelaskan peran tambahan batas domain pada contoh kuadrat tersebut. Pembuktian formal teorema tetap berada di materi kalkulus yang menggunakan kekompakan.
+
+##### 5.10 Aplikasi intuitif dengan asumsi yang diperiksa
+
+R7 VI §6 menerapkan nilai antara pada masalah geometris membagi luas daerah melalui gerakan garis. Misalnya, untuk daerah bidang terbatas dengan luas biasa, geser garis vertikal dari luar sisi kiri daerah ke luar sisi kanannya. Jika luas bagian yang terletak di kiri garis berubah kontinu terhadap posisi garis, nilai awal nol dan nilai akhir luas total. IVT memberikan suatu posisi yang membagi luas menjadi dua bagian sama.
+
+Untuk suatu daerah yang termuat dalam persegi panjang dengan tinggi $H$ dan luas yang terukur, perubahan luas ketika garis digeser sejauh $h$ tidak melebihi luas strip $H|h|$. Ini memberi alasan konkret kontinuitas luas potongan dalam model itu.
+
+Masalah ini tidak menuntut adanya satu titik pembagi yang unik. Bisa ada rentang posisi garis yang memberikan luas sama apabila daerah memiliki celah. Variasi seperti mengorientasikan garis atau membagi beberapa daerah secara bersamaan memerlukan kondisi dan argumen tambahan. Kita tidak menyimpulkan seluruh variasi itu dari satu ilustrasi.
+
+#### 6. Iterasi, titik tetap, dan limit fungsi bertingkat
+
+**Kredit sumber:** R7 Supplement VI §§1–2 hlm. cetak 322–328 (PDF 347–353). Hasil mengenai konvergensi barisan monotone dan deret geometri menggunakan prasyarat PC10.
+
+##### 6.1 Iterasi dan titik tetap
+
+**Iterasi** berarti menerapkan prosedur yang sama berulang kali. Dalam bentuk fungsi:
+
+```math
+x_{n+1}=F(x_n),
+```
+
+dengan suatu nilai awal $x_0$.
+
+Suatu **titik tetap** adalah masukan $L$ yang memenuhi $F(L)=L$. Jika iterasi mulai tepat dari titik ini, semua nilai berikutnya sama.
+
+Jika suatu iterasi konvergen ke $L$, maka $x_{n+1}$ juga mendekati $L$. Apabila $F$ kontinu di $L$ dan $L$ berada dalam domain, kita boleh mengambil limit hubungan iterasi:
+
+```math
+L=\lim_{n\to\infty}x_{n+1}
+=\lim_{n\to\infty}F(x_n)=F(L).
+```
+
+Jadi titik limit harus merupakan titik tetap di bawah syarat tersebut.
+
+Ini **kondisi perlu**, bukan pembuktian bahwa barisan pasti konvergen. Untuk menghitung limit dengan menyelesaikan persamaan titik tetap, kita masih harus menunjukkan iterasi memang mencapai suatu limit.
+
+##### 6.2 Keberadaan titik tetap tidak sama dengan konvergensi iterasi
+
+Jika $F$ kontinu pada $[a,b]$ dan memetakan setiap masukan dalam interval itu kembali ke interval yang sama, definisikan $G(x)=F(x)-x$.
+
+Karena $F(a)\ge a$, diperoleh $G(a)\ge0$. Karena $F(b)\le b$, diperoleh $G(b)\le0$. Jika salah satu nilai ujung nol, titik tetap sudah ditemukan. Jika tidak, IVT menjamin ada $L\in(a,b)$ dengan $G(L)=0$.
+
+Jadi ada sedikitnya satu titik tetap. Tetapi iterasi belum tentu mendekatinya.
+
+Contoh: $F(x)=1-x$ pada $[0,1]$ kontinu dan memetakan interval ke dirinya sendiri. Titik tetapnya $1/2$. Jika nilai awal $x_0=1/4$, maka iterasi berganti antara $1/4$ dan $3/4$, tidak konvergen.
+
+Jadi keberadaan, keunikan, dan ketercapaian melalui iterasi adalah tiga pertanyaan berbeda.
+
+##### 6.3 Contoh iterasi dengan bukti galat tepat
+
+Ambil:
+
+```math
+x_{n+1}=\frac{x_n+6}{3},\qquad x_0=0.
+```
+
+Titik tetap memenuhi $L=(L+6)/3$, sehingga $L=3$.
+
+Kurangkan hubungan titik tetap dari hubungan iterasi:
+
+```math
+x_{n+1}-3=\frac{x_n-3}{3}.
+```
+
+Dengan induksi, galat pada langkah $n$ adalah:
+
+```math
+x_n-3=\left(\frac13\right)^n(x_0-3)
+=-3\left(\frac13\right)^n.
+```
+
+Karena pangkat $(1/3)^n$ menuju nol, kita sekarang **membuktikan** bahwa $x_n\to3$. Kita tidak hanya menemukan calon limit.
+
+Jika ingin galat kurang dari $0.01$, ambil $n=6$. Galat besar mutlaknya $3/729=1/243<0.01$.
+
+##### 6.4 Jaminan konvergensi melalui kontraksi
+
+Kita dapat memperluas gagasan tadi. Misalkan $F:[a,b]\to[a,b]$ memenuhi syarat:
+
+```math
+|F(u)-F(v)|\le q|u-v|
+\quad\text{untuk setiap }u,v\in[a,b],
+\qquad 0\le q<1.
+```
+
+Fungsi demikian disebut **kontraksi** (*contraction*), karena jarak dua hasil tidak melebihi pecahan tetap jarak dua masukan.
+
+Pertama, syarat ini menjamin kontinuitas, karena galat hasil dibatasi konstanta kali jarak masukan. Jika $q=0$, semua hasil sama dan iterasi menjadi konstan setelah satu langkah.
+
+Untuk $0<q<1$, pilih $x_0$ dalam interval. Karena fungsi memetakan interval ke dirinya, semua iterasi tetap sah.
+
+Dari syarat kontraksi:
+
+```math
+|x_{n+1}-x_n|\le q^n|x_1-x_0|.
+```
+
+Bukti dengan induksi dimulai di $n=0$, kemudian terapkan syarat kontraksi pada pasangan $x_n,x_{n-1}$.
+
+Untuk $m>n$, ketaksamaan segitiga memberi:
+
+```math
+\begin{aligned}
+|x_m-x_n|
+&\le\sum_{j=n}^{m-1}|x_{j+1}-x_j|\\
+&\le|x_1-x_0|\sum_{j=n}^{m-1}q^j\\
+&\le\frac{|x_1-x_0|q^n}{1-q}.
+\end{aligned}
+```
+
+Batas terakhir cenderung nol. Jadi barisan adalah Cauchy: anggota yang cukup jauh dalam barisan menjadi saling dekat.
+
+Karena real lengkap, barisan Cauchy konvergen ke suatu $L$ real. Interval tertutup, sehingga $L\in[a,b]$. Kontinuitas $F$ memberi $F(L)=L$.
+
+Jika ada dua titik tetap $L,M$, syarat kontraksi memberi $|L-M|=|F(L)-F(M)|\le q|L-M|$. Karena $q<1$, kasus $L\ne M$ mustahil. Jadi titik tetap unik.
+
+Batas galat terhadap titik tetap diperoleh dengan membiarkan $m$ membesar dalam ketaksamaan sebelumnya:
+
+```math
+|x_n-L|\le\frac{|x_1-x_0|q^n}{1-q}.
+```
+
+Dengan demikian ada bukti keberadaan, keunikan, konvergensi, dan pengendalian galat berdasarkan syarat khusus ini. Ini bukan jaminan untuk semua fungsi kontinu.
+
+##### 6.5 Iterasi lain dan counterexample
+
+Ambil $F(x)=(x+1)/4$ pada $[0,1]$. Fungsi membawa interval ke $[1/4,1/2]$, bagian dari interval awal, dan memenuhi $|F(u)-F(v)|=|u-v|/4$. Jadi kontraksi dengan $q=1/4$.
+
+Titik tetapnya $L=(L+1)/4$ sehingga $L=1/3$. Dari bukti di atas, iterasi konvergen ke nilai ini untuk setiap titik awal dalam interval.
+
+Sebaliknya, $F(x)=x^2$ pada $[0,1]$ memiliki titik tetap nol dan satu. Jika $0<x_0<1$, iterasinya $x_n=x_0^{2^n}$ menuju nol. Tetapi jika $x_0=1$, iterasi tetap satu. Fungsi kontinu yang memetakan interval ke dirinya tidak menjamin seluruh nilai awal menuju titik tetap yang sama.
+
+Contoh lain mengapa kontinuitas pada titik limit diperlukan:
+
+```math
+F(x)=
+\begin{cases}
+x/2,&x\ne0,\\
+1,&x=0.
+\end{cases}
+```
+
+Dengan $x_0=1$, iterasi memberi $x_n=2^{-n}\to0$. Namun $F(0)=1\ne0$. Persamaan titik tetap gagal dipenuhi oleh limit karena fungsi tidak kontinu pada nol.
+
+Pada PC10 kita telah membahas iterasi akar bersarang dan contoh persamaan kubik dalam sumber R7. Pola pembuktian di sini memperjelas syarat yang digunakan dalam pendekatan semacam itu: stabilitas domain, konvergensi, dan kontinuitas saat melewatkan limit ke dalam fungsi.
+
+##### 6.6 Limit titik demi titik dari barisan fungsi
+
+Kini indeks $n$ menentukan fungsi, bukan hanya bilangan tunggal. Kita dapat mempunyai barisan fungsi $f_1,f_2,\ldots$ pada domain yang sama.
+
+Kita mengatakan $f_n$ konvergen **titik demi titik** (*pointwise*) ke $f$ jika pada setiap masukan tetap $x$, barisan bilangan $f_n(x)$ menuju $f(x)$:
+
+```math
+\forall x\in D,\qquad f(x)=\lim_{n\to\infty}f_n(x).
+```
+
+Dalam bentuk toleransi:
+
+```math
+\forall x\in D\ \forall\varepsilon>0\
+\exists N(x,\varepsilon)\
+\forall n\ge N:\quad |f_n(x)-f(x)|<\varepsilon.
+```
+
+Indeks awal yang dibutuhkan boleh berbeda untuk setiap masukan.
+
+##### 6.7 Limit titik demi titik dari fungsi kontinu dapat terputus
+
+Ambil $f_n(x)=x^n$ pada $[0,1]$. Setiap fungsi tersebut kontinu.
+
+Jika $0\le x<1$, pangkatnya menuju nol. Tetapi jika $x=1$, nilainya selalu satu. Jadi:
+
+```math
+f(x)=\lim_{n\to\infty}x^n=
+\begin{cases}
+0,&0\le x<1,\\
+1,&x=1.
+\end{cases}
+```
+
+Fungsi limit tidak kontinu pada ujung satu. Mengapa?
+
+Limit sisi kiri dari fungsi limit adalah nol, tetapi nilainya di satu adalah satu. Jadi dua operasi berikut memberikan hasil berbeda:
+
+```math
+\lim_{x\to1^-}\lim_{n\to\infty}x^n=0,
+\qquad
+\lim_{n\to\infty}\lim_{x\to1^-}x^n=1.
+```
+
+Untuk setiap $n$ tetap, fungsi $x^n$ kontinu pada satu sehingga limit dalam kedua sama dengan satu. Perbedaan hasil menunjukkan bahwa pertukaran dua limit tidak otomatis sah.
+
+R7 Supplement hlm. 325 menggunakan fungsi rasional berbentuk $1/(1+x^{2n})$ untuk memperlihatkan jenis kegagalan serupa pada dua batas. Kita dapat mempertahankan gagasannya dengan contoh bergeser:
+
+```math
+g_n(x)=\frac1{1+(x-2)^{2n}}.
+```
+
+Setiap $g_n$ kontinu pada seluruh real. Limit titik demi titik:
+
+```math
+g(x)=
+\begin{cases}
+1,&|x-2|<1,\\
+1/2,&|x-2|=1,\\
+0,&|x-2|>1.
+\end{cases}
+```
+
+Kontinuitas gagal di kedua batas $x=1$ dan $x=3$.
+
+##### 6.8 Deret geometri fungsi dan lubang pada limit
+
+Bentuk lain dalam R7 hlm. 325 adalah jumlah parsial geometri fungsi dengan perilaku khusus pada nol. Gunakan contoh yang berbeda secara numerik:
+
+```math
+H_n(x)=\sum_{j=0}^{n}\frac{x^2}{(2+x^2)^j}
+\qquad (x\in\mathbb R).
+```
+
+Setiap $H_n$ merupakan jumlah berhingga fungsi rasional dengan penyebut tidak nol, sehingga kontinu.
+
+Di $x=0$, setiap suku nol. Untuk $x\ne0$, rasionya $1/(2+x^2)<1$, sehingga jumlah limit:
+
+```math
+\frac{x^2}{1-1/(2+x^2)}
+=\frac{x^2(2+x^2)}{1+x^2}.
+```
+
+Rumus ini juga bernilai nol pada $x=0$, sehingga pada contoh tersebut limitnya kontinu. Ini menunjukkan bahwa deret geometri fungsi tidak selalu menghasilkan diskontinuitas.
+
+Sekarang ubah rasio menjadi $1/(1+x^2)$:
+
+```math
+K_n(x)=\sum_{j=0}^{n}\frac{2x^2}{(1+x^2)^j}.
+```
+
+Untuk $x=0$ semua suku tetap nol. Untuk $x\ne0$, rasio kurang dari satu dan jumlah deret adalah:
+
+```math
+K(x)=\frac{2x^2}{1-1/(1+x^2)}=2(1+x^2).
+```
+
+Jadi:
+
+```math
+K(x)=
+\begin{cases}
+2(1+x^2),&x\ne0,\\
+0,&x=0.
+\end{cases}
+```
+
+Limit fungsi mempunyai diskontinuitas yang dapat diperbaiki pada nol. Penyebabnya adalah kontrol ekor tidak seragam di dekat masukan yang membuat rasio menjadi satu.
+
+Ini bukan kesalahan hukum deret geometri: rumus jumlah tak hingga digunakan tepat pada $x\ne0$ saja. Pada $x=0$, kita menghitung jumlah dengan menilai setiap suku, bukan dengan membagi oleh $1-1/(1+x^2)=0$.
+
+##### 6.9 Kontrol seragam atas barisan fungsi
+
+Konvergensi **seragam** (*uniform convergence*) berbeda dari kontinuitas seragam, walaupun keduanya memakai gagasan satu ambang bersama.
+
+Konvergensi fungsi $f_n\to f$ disebut seragam pada $D$ jika:
+
+```math
+\forall\varepsilon>0\ \exists N\
+\forall n\ge N\ \forall x\in D:
+\quad |f_n(x)-f(x)|<\varepsilon.
+```
+
+Perbedaannya dari konvergensi titik demi titik adalah indeks $N$ dipilih **sebelum** masukan $x$ diperiksa, sehingga bekerja untuk seluruh domain.
+
+Contoh positif: $f_n(x)=x/n$ pada $[-3,3]$. Karena $|f_n(x)|\le3/n$ untuk setiap masukan, pilih $N>3/\varepsilon$. Maka $f_n$ konvergen seragam ke fungsi nol.
+
+Contoh lain, $x^n$ pada $[0,r]$ dengan $0<r<1$. Di sana $0\le x^n\le r^n$, sehingga konvergensi ke nol seragam.
+
+Tetapi pada $[0,1]$, fungsi $x^n$ tidak konvergen seragam ke limit titik demi titik di bagian 6.7. Pilih $x_n=(1/2)^{1/n}$, yang selalu berada di $(0,1)$. Maka $f(x_n)=0$, tetapi $f_n(x_n)=1/2$. Bahkan untuk indeks sebesar apa pun, terdapat masukan yang menghasilkan galat setengah.
+
+##### 6.10 Mengapa batas seragam membantu mempertahankan kontinuitas
+
+Misalkan semua $f_n$ kontinu pada $D$, konvergen ke $f$ secara seragam, dan $a\in D$. Kita ingin membuktikan $f$ kontinu di $a$.
+
+Pilih sembarang $\varepsilon>0$. Dari konvergensi seragam, kita dapat memilih **satu** indeks $n$ cukup besar sehingga untuk semua $x\in D$:
+
+```math
+|f_n(x)-f(x)|<\varepsilon/3.
+```
+
+Khususnya hal ini berlaku juga di $a$. Karena $f_n$ kontinu di $a$, ada $\delta>0$ dengan $|f_n(x)-f_n(a)|<\varepsilon/3$ bila $x\in D$ dan $|x-a|<\delta$.
+
+Gunakan ketaksamaan segitiga:
+
+```math
+\begin{aligned}
+|f(x)-f(a)|
+&\le |f(x)-f_n(x)|\\
+&\quad+|f_n(x)-f_n(a)|\\
+&\quad+|f_n(a)-f(a)|\\
+&<\varepsilon.
+\end{aligned}
+```
+
+Ini membuktikan kontinuitas limit fungsi di $a$.
+
+Dengan konvergensi titik demi titik saja, indeks yang mencukupi di $a$ mungkin tidak mencukupi bagi semua masukan di lingkungannya. Contoh $x^n$ sebelumnya menunjukkan mengapa struktur pembuktian ini gagal tanpa kontrol seragam.
+
+Kita tidak menyatakan bahwa konvergensi seragam membenarkan semua pertukaran operasi seperti turunan dan integral tanpa syarat tambahan. Hasil yang dibuktikan di sini khusus mempertahankan kontinuitas.
+
+#### 7. Latihan bertahap
+
+Gunakan definisi yang telah dituliskan. Jika diminta membuktikan limit, nyatakan pilihan radius terhadap toleransi. Jika diminta menolak calon limit, berikan toleransi tetap dan masukan yang melanggar.
+
+##### A — limit lokal dan kuantifier
+
+1. Hitung limit $(x^2-16)/(x-4)$ ketika $x\to4$. Apakah fungsi terdefinisi di empat?
+2. Fungsi bernilai $3x-1$ di semua titik kecuali di $x=2$ nilainya sepuluh. Tentukan nilai fungsi dan limitnya pada dua.
+3. Jelaskan mengapa perubahan fungsi hanya di $x=100$ tidak memengaruhi limit pada nol.
+4. Jelaskan perbedaan antara limit fungsi dan limit barisan pada konteks masukan.
+5. Jelaskan mengapa titik akumulasi domain diperlukan agar limit berlubang unik. Beri contoh domain terisolasi.
+6. Tuliskan negasi tepat dari $\lim_{x\to a}f(x)=L$.
+7. Sangkal $\lim_{x\to0}2x=1$ dengan toleransi tetap dan pilihan masukan eksplisit untuk setiap radius.
+8. Beri contoh yang menunjukkan susunan “untuk setiap $\delta>0$ ada $\varepsilon>0$” tidak cukup mendefinisikan limit.
+9. Buktikan bahwa jika limit $f(x)$ di $a$ ada, ia sama dengan limit $f(a+h)$ ketika $h\to0$, dengan domain yang sesuai.
+
+##### B — estimasi delta
+
+10. Buktikan $\lim_{x\to3}(5x+2)=17$ dengan memilih $\delta$.
+11. Buktikan limit fungsi konstan empat di sembarang titik domain akumulasi.
+12. Buktikan $\lim_{x\to3}x^2=9$ dengan awal pembatasan $|x-3|<2$.
+13. Buktikan $\lim_{x\to-5}x^2=25$ dengan awal pembatasan $|x+5|<1$.
+14. Buktikan $\lim_{x\to6}(1/x)=1/6$ dengan mengontrol penyebut.
+15. Buktikan $\lim_{x\to-2}(1/x)=-1/2$ tanpa mengasumsikan penyebut positif.
+16. Untuk $f(x)=(x-1)/(x+4)$, tentukan apakah calon limit $1/3$ di $x=3$ benar. Buktikan limit yang benar dengan memilih $\delta$ yang cukup.
+17. Buktikan $\lim_{x\to16}\sqrt{x}=4$ dengan rasionalisasi.
+18. Buktikan limit relatif $\sqrt{x}$ pada nol dari domain $[0,\infty)$.
+19. Hitung dan buktikan $\lim_{x\to9}(\sqrt{x}-3)/(x-9)$ menggunakan rasionalisasi dan batas galat.
+20. Jika $f(x)\to2$ dan $g(x)\to-3$ di titik yang sama, tentukan limit jumlah, produk, dan hasil bagi $f/g$.
+21. Beri contoh kedua fungsi tanpa limit di nol tetapi produknya mempunyai limit. Jelaskan mengapa ini bukan kontradiksi dari hukum limit produk.
+
+##### C — pendekatan sisi, apit, dan tak hingga
+
+22. Untuk fungsi $F(x)=x+5$ jika $x<2$, dan $F(x)=3x$ jika $x\ge2$, tentukan kedua limit sisi pada dua dan apakah limit dua sisi ada.
+23. Buktikan kedua limit sisi di nol bagi $1/x$, dengan hasil menuju tak hingga yang sesuai.
+24. Buktikan $\lim_{x\to5}1/(x-5)^2=+\infty$ dengan ambang $K>0$.
+25. Buktikan $\lim_{x\to-\infty}2/x=0$.
+26. Hitung limit $(3x^3+x)/(x^3+1)$ ketika $x\to+\infty$.
+27. Gunakan dua barisan untuk menyangkal limit $\sin(2/x)$ ketika $x\to0^+$.
+28. Buktikan $\lim_{x\to0}x^4\sin(2/x)=0$ dengan teorema apit.
+29. Jika $g(x)\to0$ dan $|h(x)|\le7$ secara lokal, buktikan $g(x)h(x)\to0$.
+30. Buktikan bahwa fungsi dengan limit berhingga di $a$ harus terbatas secara lokal pada lingkungan berlubang.
+31. Gunakan limit dasar sinus untuk menghitung $\lim_{x\to0}\sin(4x)/x$ dengan sudut dalam radian.
+32. Hitung $\lim_{x\to+\infty}x\sin(1/x)$ menggunakan substitusi dan limit dasar sinus.
+33. Jelaskan secara rigoris mengapa indikator rasional (satu pada rasional, nol pada irasional) tidak memiliki limit di titik mana pun.
+34. Untuk fungsi Thomae pada $(0,1)$, jelaskan cara memilih $\delta$ bagi $\varepsilon=1/4$ di titik $a=1/2$.
+
+##### D — kontinuitas dan teorema global
+
+35. Tentukan nilai $A$ agar fungsi $f(x)=(x^2-9)/(x-3)$ untuk $x\ne3$ dan $f(3)=A$ kontinu pada tiga.
+36. Apakah fungsi $f(x)=\cos(1/x)$ untuk $x\ne0$ dapat diperluas menjadi fungsi kontinu di nol? Jelaskan.
+37. Untuk fungsi pada soal 22, apakah ia kontinu di dua? Apa yang menyebabkan kegagalannya?
+38. Misalkan fungsi pada domain $[0,2]$ diberi oleh $x^2$. Buktikan kontinuitas relatif di ujung dua.
+39. Beri contoh fungsi yang kontinu pada domainnya tetapi tidak dapat diperluas secara kontinu ke seluruh real.
+40. Jika $g$ kontinu di $a$, pada titik mana fungsi luar $f$ harus kontinu untuk menjamin $f\circ g$ kontinu di $a$? Buktikan gagasannya.
+41. Jika $f,g$ kontinu pada real dan sama pada bilangan rasional, buktikan keduanya sama di seluruh real.
+42. Gunakan IVT untuk menunjukkan ada akar dari $x^3+x-7=0$ pada $(1,2)$. Apakah IVT sendiri membuktikan keunikan?
+43. Untuk fungsi $f(x)=1/(x-1)$ pada domain $[2,3]$, jelaskan mengapa EVT berlaku. Tentukan minimum dan maksimum aktual dengan menggunakan sifat tanda/monotonisitas yang telah dipelajari.
+44. Beri contoh fungsi kontinu pada interval terbuka terbatas yang terbatas tetapi tidak mencapai maksimum.
+45. Beri contoh fungsi kontinu pada interval tertutup yang kompak, tetapi tidak konstan. Apakah EVT mengatakan fungsi harus konstan?
+46. Buktikan $f(x)=4x+1$ kontinu seragam pada seluruh real.
+47. Untuk $f(x)=x^2$ pada $[-4,4]$, temukan radius yang cukup bagi kontinuitas seragam.
+
+##### E — iterasi dan barisan fungsi
+
+48. Misalkan $x_{n+1}=(x_n+8)/5$ dengan $x_0=0$. Tentukan titik tetap, formula galat, dan buktikan konvergensi.
+49. Tentukan titik tetap $F(x)=1-x$ dan tunjukkan bahwa iterasi dengan $x_0=0$ tidak konvergen.
+50. Untuk fungsi kontinu $F:[0,3]\to[0,3]$, buktikan ada titik tetap dengan IVT.
+51. Buktikan $F(x)=(x+2)/5$ adalah kontraksi pada $[0,1]$ yang memetakan interval ke dirinya. Temukan titik tetap.
+52. Berikan contoh fungsi tak kontinu $F$ dan iterasi yang konvergen ke $L$, tetapi $F(L)\ne L$.
+53. Tentukan limit titik demi titik $f_n(x)=(x/2)^n$ pada $[0,2]$. Apakah fungsi limit kontinu di dua?
+54. Buktikan $f_n(x)=x/n^2$ konvergen seragam ke nol pada $[-5,5]$.
+55. Untuk $f_n(x)=x^n$ pada $[0,1]$, pilih masukan bergantung indeks yang menghasilkan galat terhadap limit titik demi titik sedikitnya $1/3$. Jelaskan konsekuensinya bagi konvergensi seragam.
+56. Hitung limit titik demi titik dari $\sum_{j=0}^n x^2/(1+x^2)^j$, perlakukan $x=0$ terpisah. Apakah fungsi limit kontinu?
+57. Bandingkan $\lim_{x\to1^-}\lim_{n\to\infty}x^n$ dan $\lim_{n\to\infty}\lim_{x\to1^-}x^n$ pada $[0,1]$.
+58. Jika semua $f_n$ kontinu dan barisannya konvergen seragam ke $f$ pada $D$, buktikan $f$ kontinu relatif pada setiap titik domain dengan strategi tiga galat.
+
+#### 8. Pembahasan latihan
+
+##### A
+
+1. Untuk $x\ne4$, faktorisasi memberi $(x-4)(x+4)/(x-4)=x+4$. Limitnya delapan. Fungsi awal tidak terdefinisi di empat.
+2. Nilai fungsi pada dua adalah sepuluh. Limit dua sisinya $3(2)-1=5$, karena rumus sekitar titik sama dengan fungsi linear.
+3. Ada lingkungan nol, misalnya $(-1,1)$, yang tidak mengandung titik 100. Karena limit hanya menguji masukan cukup dekat, perubahan tersebut tidak berpengaruh.
+4. Pada limit barisan, indeks bulat harus melampaui suatu ambang. Pada limit fungsi di titik berhingga, setiap masukan sah yang jaraknya kurang dari suatu radius dan bukan titik itu harus memenuhi toleransi.
+5. Misalnya $D=\{2\}$ dan titik $a=2$. Tidak ada masukan lain pada domain yang memenuhi $0<|x-a|<\delta$. Jika kita tetap menyatakan kondisi berlubang, semua calon hasil tampak benar secara hampa, sehingga limit tidak tunggal. Kita mensyaratkan titik akumulasi untuk menghindarinya.
+6. Ada $\varepsilon_0>0$ sehingga untuk setiap $\delta>0$ ada $x\in D$ dengan $0<|x-a|<\delta$ dan $|f(x)-L|\ge\varepsilon_0$.
+7. Pilih $\varepsilon_0=1/2$. Untuk setiap $\delta>0$, ambil $x=\min\{\delta/2,1/8\}$. Maka $0<x<\delta$ tetapi $2x\le1/4$, sehingga $|2x-1|\ge3/4$.
+8. Fungsi konstan $f(x)=6$ tidak menuju nol, tetapi untuk setiap radius $\delta>0$ kita dapat memilih toleransi tujuh. Syarat terbalik akan lolos untuk calon limit salah nol.
+9. Transformasi $h=x-a$ memberi $|h|=|x-a|$ dan $h\ne0$ ekuivalen dengan $x\ne a$. Radius yang sama bekerja dalam kedua definisi; domain baru adalah semua $h$ dengan $a+h\in D$.
+
+##### B
+
+10. $|(5x+2)-17|=5|x-3|$. Pilih $\delta=\varepsilon/5$.
+11. Untuk sembarang radius positif, galat hasil terhadap empat selalu nol, sehingga kurang dari setiap $\varepsilon>0$.
+12. Jika $|x-3|<2$, maka $|x+3|\le|x-3|+6<8$. Pilih $\delta=\min\{2,\varepsilon/8\}$, sehingga $|x^2-9|<8|x-3|<\varepsilon$.
+13. Jika $|x+5|<1$, maka $|x-5|=|(x+5)-10|<11$. Pilih $\delta=\min\{1,\varepsilon/11\}$.
+14. Jika $|x-6|<3$, maka $|x|>3$. Galat $|1/x-1/6|=|x-6|/(6|x|)<|x-6|/18$. Pilih $\delta=\min\{3,18\varepsilon\}$.
+15. Jika $|x+2|<1$, maka $|x|>1$. Galat $|1/x+1/2|=|x+2|/(2|x|)<|x+2|/2$. Pilih $\delta=\min\{1,2\varepsilon\}$.
+16. $(3-1)/(3+4)=2/7$, bukan $1/3$. Karena ekspresi rasional kontinu di tiga, calon limit dalam soal ternyata salah. Untuk membuktikan limit yang benar, gunakan:
+
+```math
+\left|\frac{x-1}{x+4}-\frac27\right|
+=\frac{5|x-3|}{7|x+4|}.
+```
+
+Jika $|x-3|<1$, penyebut $|x+4|>6$. Maka galat lebih kecil dari $5|x-3|/42$. Radius $\min\{1,42\varepsilon/5\}$ membuktikan limit $2/7$. Ini juga menunjukkan pentingnya memeriksa calon limit sebelum menyusun estimasi.
+17. Untuk $x\ge0$, $|\sqrt{x}-4|=|x-16|/(\sqrt{x}+4)\le|x-16|/4$. Pilih $\delta=\min\{1,4\varepsilon\}$.
+18. Pada $x\ge0$, jika $0\le x<\varepsilon^2$, maka $\sqrt{x}<\varepsilon$. Radius $\delta=\varepsilon^2$ cukup untuk limit (dan kontinuitas) relatif.
+19. Pada $x\ne9$ dan $x\ge0$, bentuk sederhana $1/(\sqrt{x}+3)$ mempunyai calon limit $1/6$. Galat:
+
+```math
+\left|\frac1{\sqrt{x}+3}-\frac16\right|
+=\frac{|x-9|}{6(\sqrt{x}+3)^2}
+\le\frac{|x-9|}{54}.
+```
+
+Pilih $\delta=\min\{1,54\varepsilon\}$. Limit $1/6$ terbukti.
+20. Limit jumlah $-1$, produk $-6$, dan hasil bagi $-2/3$. Penyebut limit bukan nol sehingga hukum bagi sah.
+21. Ambil fungsi indikator bertanda $f$ yang bernilai satu pada rasional dan negatif satu pada irasional, lalu ambil $g=f$. Keduanya tidak mempunyai limit karena densitas, tetapi produknya $f^2=1$ memiliki limit satu. Hukum produk menyatakan kondisi cukup ketika kedua limit individu ada; ia tidak menyatakan kondisi itu diperlukan.
+
+##### C
+
+22. Limit kiri $2+5=7$, limit kanan $3(2)=6$. Karena berbeda, limit dua sisi tidak ada.
+23. Dari kanan, untuk $K>0$ pilih $\delta=1/K$. Jika $0<x<\delta$, maka $1/x>K$. Dari kiri, jika $-\delta<x<0$, maka $1/x<-K$. Jadi hasil kanan menuju $+\infty$, hasil kiri menuju $-\infty$.
+24. Pilih $\delta=1/\sqrt K$. Jika $0<|x-5|<\delta$, kuadrat penyebut kurang dari $1/K$, sehingga kebalikannya melebihi $K$.
+25. Untuk $\varepsilon>0$, pilih $M>2/\varepsilon$. Bila $x<-M$, berlaku $|2/x|<2/M<\varepsilon$.
+26. Bagi dengan $x^3$; hasil $(3+1/x^2)/(1+1/x^3)$ menuju tiga.
+27. Ambil $u_n=2/(\pi/2+2\pi n)$ dan $v_n=2/(3\pi/2+2\pi n)$. Keduanya menuju nol dari kanan, dengan hasil sinus masing-masing satu dan negatif satu. Satu limit kanan tidak mungkin memuat keduanya.
+28. $|x^4\sin(2/x)|\le|x|^4$. Pilih $\delta=\varepsilon^{1/4}$.
+29. Karena $g(x)\to0$, beri toleransi $\varepsilon/7$ untuk $g$. Dalam radius yang dihasilkan, dan radius batas lokal $h$, berlaku $|gh|\le7|g|<\varepsilon$. Pilih minimum kedua radius jika perlu.
+30. Jika limitnya $L$, pilih toleransi satu. Untuk masukan dalam radius yang sesuai, $|f(x)|\le|L|+|f(x)-L|<|L|+1$.
+31. Tulis $\sin(4x)/x=4[\sin(4x)/(4x)]$ untuk $x\ne0$. Karena $4x\to0$, limitnya empat.
+32. Substitusi $t=1/x>0$ ketika $x>0$. Maka $x\sin(1/x)=\sin t/t$, dengan $t\to0^+$. Limit satu.
+33. Densitas menjamin setiap lingkungan berlubang $a$ mengandung bilangan rasional dan irasional. Jika limit $L$ ada, pilih toleransi $1/3$. Nilai nol dan satu harus sama-sama berada dalam interval panjang $2/3$, mustahil karena jaraknya satu.
+34. Pecahan di $(0,1)$ dengan penyebut sederhana paling banyak empat, selain $a=1/2$, adalah $1/3,2/3,1/4,3/4$. Jarak minimum dari $1/2$ ke kumpulan itu adalah $1/6$. Pilih $\delta=1/6$. Jika $0<|x-1/2|<1/6$, semua masukan rasional yang tersisa mempunyai penyebut lebih besar dari empat, sehingga $T(x)<1/4$. Masukan irasional memberi nol.
+
+##### D
+
+35. Untuk $x\ne3$, fungsi sederhana $x+3$ mempunyai limit enam. Pilih $A=6$.
+36. Tidak. Dua barisan masukan mendekati nol dapat menghasilkan nilai satu dan negatif satu. Tiada nilai yang dapat ditetapkan di nol untuk menyamakan dengan limit yang tidak ada.
+37. Tidak kontinu. Nilai di dua adalah enam, limit kanan enam, tetapi limit kiri tujuh. Mengganti nilai di satu titik saja tidak menyamakan kedua limit sisi.
+38. Untuk $x\in[0,2]$, $|x^2-4|=|x-2||x+2|\le4|x-2|$. Pilih $\delta=\varepsilon/4$. Ini berlaku pada pendekatan kiri di domain, termasuk galat nol pada ujung itu sendiri.
+39. $f(x)=1/x$ pada $(0,1)$. Ia kontinu pada domain, tetapi nilai tumbuh menuju $+\infty$ saat $x\to0^+$; tidak ada nilai real di nol yang membuat perpanjangan kontinu.
+40. Fungsi luar harus kontinu di $g(a)$. Beri toleransi $\varepsilon$ pada kontinuitas $f$ untuk mendapatkan toleransi masukan $\eta$. Beri toleransi $\eta$ pada kontinuitas $g$ di $a$ untuk mendapat radius $\delta$. Maka $|x-a|<\delta$ memaksa $|g(x)-g(a)|<\eta$ dan akhirnya galat komposisi kurang dari $\varepsilon$. Domain komposisi harus sah.
+41. Selisih fungsi $h=f-g$ kontinu dan nol pada rasional. Jika pada suatu $a$ hasilnya bukan nol, kontinuitas mempertahankan tanda bukan nol dalam suatu lingkungan $a$. Densitas rasional memberi titik rasional dalam lingkungan yang seharusnya bernilai nol, kontradiksi.
+42. Polinomial kontinu pada $[1,2]$. Nilai di satu $-5$ dan di dua tiga; IVT menjamin akar di $(1,2)$. IVT saja tidak membuktikan keunikan; untuk itu diperlukan argumen lain, misalnya bahwa fungsi naik tegas.
+43. Penyebut tidak nol pada interval tertutup $[2,3]$. Fungsi kontinu di sana, jadi EVT berlaku. Jika $u<v$ di interval, $u-1$ dan $v-1$ positif, sehingga kebalikan pertama lebih besar dari kedua. Fungsi turun tegas; maksimum $f(2)=1$ dan minimum $f(3)=1/2$.
+44. Fungsi identitas pada $(0,1)$. Setiap nilai kurang dari satu; untuk setiap titik, ada titik lebih besar di interval. Maka supremum satu tidak tercapai.
+45. $f(x)=x^2$ pada $[0,2]$ kontinu dan tidak konstan. EVT menjamin nilai minimum dan maksimum mencapai titik domain, tidak menjamin semua nilai sama.
+46. $|(4x+1)-(4y+1)|=4|x-y|$. Untuk setiap $\varepsilon>0$, pilih $\delta=\varepsilon/4$ yang bekerja untuk semua pasangan real.
+47. Untuk $|x|,|y|\le4$, $|x^2-y^2|=|x-y||x+y|\le8|x-y|$. Pilih $\delta=\varepsilon/8$ yang tidak bergantung pada titik.
+
+##### E
+
+48. Titik tetap $L=(L+8)/5$ memberi $L=2$. Galat memenuhi $x_{n+1}-2=(x_n-2)/5$, sehingga $x_n-2=-2(1/5)^n$. Karena pangkat tersebut menuju nol, limitnya dua.
+49. Titik tetap memenuhi $x=1-x$, yaitu $1/2$. Dari nilai awal nol, iterasi adalah $0,1,0,1,\ldots$, tidak memiliki limit tunggal.
+50. Fungsi $G(x)=F(x)-x$ kontinu pada $[0,3]$. Karena hasil $F$ berada dalam interval, $G(0)\ge0$ dan $G(3)\le0$. Jika salah satu nol, titik tetap ditemukan di ujung. Jika tidak, IVT menjamin akar $G$ di interior. Akar ini memenuhi $F(x)=x$.
+51. Untuk $x\in[0,1]$, hasil berada dalam $[2/5,3/5]$, bagian dari interval awal. Selisih hasil adalah $|x-y|/5$, jadi kontraksi $q=1/5$. Titik tetap $L=(L+2)/5$ ialah $1/2$, dan bukti kontraksi menjamin konvergensi dari setiap nilai awal dalam interval.
+52. Ambil $F(x)=x/3$ untuk $x\ne0$ dan $F(0)=2$. Dari $x_0=1$, iterasi $x_n=3^{-n}$ menuju nol, tetapi $F(0)=2$, bukan nol.
+53. Untuk $0\le x<2$, rasio $x/2$ berada dalam $[0,1)$, sehingga limit nol. Pada dua, nilai setiap fungsi satu. Fungsi limit mempunyai limit kiri nol di dua, tetapi nilai pada dua satu, sehingga tidak kontinu di ujung tersebut.
+54. Untuk $|x|\le5$, $|x/n^2|\le5/n^2$. Pilih indeks $N>\sqrt{5/\varepsilon}$. Indeks ini berlaku untuk semua masukan, sehingga konvergensi seragam ke nol.
+55. Pilih $x_n=(1/3)^{1/n}$ yang berada di $(0,1)$. Limit titik demi titik pada masukan itu nol, tetapi $f_n(x_n)=1/3$. Jadi tidak ada indeks yang bekerja bagi seluruh masukan dengan toleransi lebih kecil dari sepertiga. Konvergensi tidak seragam.
+56. Untuk $x=0$, seluruh jumlah nol. Untuk $x\ne0$, rasio $1/(1+x^2)<1$ dan suku pertama $x^2$. Jumlah limit $x^2/[1-1/(1+x^2)]=1+x^2$. Jadi hasil fungsi mendekati satu di nol tetapi bernilai nol di sana. Limit titik demi titik tidak kontinu di nol.
+57. Limit titik demi titik dari $x^n$ adalah nol untuk $x<1$ dan satu di $x=1$. Maka limit kiri fungsi limit adalah nol. Jika urutan dibalik, untuk setiap $n$ tetap limit kiri $x^n$ di satu adalah satu, sehingga limit luar juga satu. Kedua hasil berbeda.
+58. Untuk $\varepsilon>0$, pilih satu $n$ dari konvergensi seragam yang membuat $|f_n(x)-f(x)|<\varepsilon/3$ pada seluruh domain. Pada titik $a$ syarat itu juga berlaku. Kontinuitas $f_n$ memberi $\delta$ sehingga $|f_n(x)-f_n(a)|<\varepsilon/3$ apabila $|x-a|<\delta$ dan masukan sah. Ketaksamaan segitiga pada ketiga beda memberi $|f(x)-f(a)|<\varepsilon$. Maka $f$ kontinu relatif di $a$.
+
+#### 9. Evaluasi mandiri PC 11.1 C
+
+1. Fungsi $f(x)=(x^2-4)/(x-2)$ untuk $x\ne2$ dan $f(2)=9$. Tentukan limit di dua, nilai fungsi, dan cara memperbaiki kontinuitas jika mungkin.
+2. Tuliskan definisi limit relatif di titik akumulasi dan negasinya. Jelaskan mengapa kuantifier untuk $\delta$ berada setelah $\varepsilon$.
+3. Buktikan $\lim_{x\to-3}(x^2-2x)=15$ dengan estimasi delta langsung.
+4. Buktikan $\lim_{x\to5}1/(x-2)=1/3$, dengan pembatasan penyebut yang eksplisit.
+5. Hitung dan buktikan $\lim_{x\to25}(\sqrt{x}-5)/(x-25)$ tanpa memakai turunan.
+6. Definisikan $g(x)=|x-1|/(x-1)$ untuk $x\ne1$. Tentukan kedua limit sisi dan berikan argumen mengapa limit dua sisi tidak ada.
+7. Gunakan teorema apit untuk membuktikan $\lim_{x\to0}|x|\cos(5/x)=0$. Jelaskan mengapa osilasi kosinus tidak merusak hasil.
+8. Beri contoh fungsi kontinu pada interval terbuka terbatas tetapi tidak mencapai maksimum. Sebutkan hipotesis EVT, lalu gunakan IVT untuk menunjukkan polinomial $x^3-5x+1$ mempunyai sedikitnya satu akar pada $[0,1]$.
+9. Untuk iterasi $x_{n+1}=(x_n+4)/3$ dengan $x_0=5$, tentukan calon titik tetap, buktikan limit, dan cari langkah yang cukup untuk galat kurang dari $0.01$.
+10. Untuk $f_n(x)=x^{2n}$ pada $[-1,1]$, tentukan limit titik demi titik dan kontinuitas fungsi limit. Apakah konvergensi seragam? Jelaskan melalui pilihan masukan bergantung pada indeks, dan berikan satu subinterval pada mana konvergensinya seragam.
+
+#### 10. Kunci evaluasi
+
+1. Pada $x\ne2$, rumus sederhana adalah $x+2$. Jadi limit empat. Nilai fungsi pada dua adalah sembilan. Ganti hanya nilai di dua dengan empat untuk membuat fungsi kontinu.
+2. Definisinya: $\forall\varepsilon>0\ \exists\delta>0\ \forall x\in D$, jika $0<|x-a|<\delta$ maka $|f(x)-L|<\varepsilon$. Negasinya: ada $\varepsilon_0>0$ sehingga untuk setiap $\delta>0$ ada $x\in D$ dengan $0<|x-a|<\delta$ dan $|f(x)-L|\ge\varepsilon_0$. Radius dipilih sebagai respons terhadap toleransi hasil. Jika urutan dibalik, definisi terlalu lemah, misalnya fungsi konstan yang tidak sama dengan calon limit dapat memenuhi toleransi besar.
+3. Selisih hasil:
+
+```math
+|x^2-2x-15|=|(x+3)(x-5)|.
+```
+
+Jika $|x+3|<1$, maka $|x-5|\le|x+3|+8<9$. Pilih $\delta=\min\{1,\varepsilon/9\}$ dan galat kurang dari $\varepsilon$.
+4. Untuk $|x-5|<1$, $|x-2|>2$. Maka:
+
+```math
+\left|\frac1{x-2}-\frac13\right|
+=\frac{|x-5|}{3|x-2|}<\frac{|x-5|}6.
+```
+
+Pilih $\delta=\min\{1,6\varepsilon\}$. Penyebut dijaga jauh dari nol. Limitnya $1/3$.
+5. Rasionalisasi memberi $1/(\sqrt{x}+5)$ pada domain lokal berlubang. Calon limit $1/10$. Galat:
+
+```math
+\left|\frac1{\sqrt{x}+5}-\frac1{10}\right|
+=\frac{|x-25|}{10(\sqrt{x}+5)^2}
+\le\frac{|x-25|}{250}.
+```
+
+Pilih $\delta=\min\{1,250\varepsilon\}$.
+6. Untuk $x>1$, $g(x)=1$. Untuk $x<1$, $g(x)=-1$. Limit kanan satu dan kiri negatif satu; keduanya berbeda sehingga tidak ada limit dua sisi.
+7. Karena $|\cos(5/x)|\le1$, berlaku $0\le||x|\cos(5/x)|\le|x|$. Pilih $\delta=\varepsilon$. Osilasi tidak dapat membuat besar hasil melampaui amplitudo $|x|$, yang dapat dikendalikan menuju nol.
+8. Contoh $f(x)=x$ pada $(0,1)$, yang tidak mencapai supremum satu. EVT menjamin maksimum dan minimum untuk fungsi real kontinu pada domain kompak tak kosong, misalnya interval tertutup berhingga. Untuk $p(x)=x^3-5x+1$, $p(0)=1>0$ dan $p(1)=-3<0$. Polinomial kontinu pada $[0,1]$, sehingga IVT memberi akar dalam $(0,1)$.
+9. Calon titik tetap memenuhi $L=(L+4)/3$, sehingga $L=2$. Galat $x_{n+1}-2=(x_n-2)/3$. Dari $x_0=5$, diperoleh $x_n-2=3(1/3)^n\to0$. Jadi limit benar-benar dua. Untuk $n=6$, galat $3/729<0.01$.
+10. Untuk $|x|<1$, limit nol; pada $x=\pm1$, limit satu. Fungsi limit tidak kontinu pada kedua ujung. Pilih $x_n=(1/2)^{1/(2n)}$ yang berada di $(0,1)$; limit titik demi titik pada masukan itu nol, tetapi $f_n(x_n)=1/2$. Maka tidak ada konvergensi seragam pada $[-1,1]$. Pada $[-r,r]$ untuk $0<r<1$, berlaku $|f_n(x)|\le r^{2n}$ dan batas menuju nol secara independen dari masukan, sehingga konvergensi seragam.
+
+Gerbang penguasaan:
+
+- Dapat menyatakan limit relatif, urutan kuantifier, dan penyangkalan dengan benar.
+- Dapat menunjukkan limit lokal tidak bergantung nilai titik yang dikeluarkan.
+- Dapat menghitung delta dengan mengontrol faktor tambahan dan penyebut, serta membedakan pembuktian dari calon limit yang ditebak.
+- Dapat menganalisis sisi, tak hingga, osilasi, dan batas apit.
+- Dapat merumuskan kontinuitas pada domain, dan memakai IVT serta EVT hanya ketika hipotesisnya terpenuhi.
+- Dapat membuktikan konvergensi iterasi dengan galat atau kontraksi, bukan sekadar menyelesaikan persamaan titik tetap.
+- Dapat membedakan konvergensi titik demi titik dari seragam, dan memberi contoh mengapa penukaran limit membutuhkan syarat.
+
+#### 11. Atribusi dan batas pembahasan
+
+- **R4:** Michael Spivak, *Calculus*, edisi keempat, Publish or Perish, 2008. Bab 5 hlm. cetak 90–114 (PDF 109–133) dibaca langsung. Bab 6–8 hlm. 115–146 (PDF 134–165), termasuk Appendix Uniform Continuity, dibaca langsung pula. Konsep definisi limit, kuantifier, negasi, fungsi yang sulit digambar, estimasi dan lemma aljabar, kontinuitas, teorema global, kelengkapan, serta kontinuitas seragam digunakan sebagai dasar. Formulasi relatif terhadap domain dibuat eksplisit. Bukti penuh IVT/EVT dan teorema Heine–Cantor tidak dianggap selesai di sini.
+- **R7:** Richard Courant dan Herbert Robbins, revisi Ian Stewart, *What Is Mathematics?*, edisi kedua, Oxford University Press, 1996. Bab VI §§3–6 hlm. cetak 303–321 (PDF 328–346), dan Supplement VI §§1–2 hlm. 322–328 (PDF 347–353) telah dibaca dari PDF scan 591 halaman dengan OCR dan inspeksi visual. Rumus contoh limit titik demi titik pada hlm. 325 diperiksa visual kembali. Konsep limit statis, limit trigonometri dengan geometri, IVT/EVT dan kekompakan, iterasi serta limit fungsi kontinu menuju fungsi terputus menjadi landasan. Contoh kontraksi dan kuantifier konvergensi seragam dikembangkan sebagai pendalaman dari hasil yang telah tersedia.
+- **R3:** Silvanus P. Thompson dan Martin Gardner, *Calculus Made Easy*, edisi perluasan 1998, Preliminary Chapter 2 hlm. 18–29 (PDF 25–36), dibaca langsung pada bagian deret sebelumnya dan menjadi sumber intuisi pendekatan serta pemisahan jumlah berhingga dan limit.
+- Penjelasan, contoh numerik, estimasi, dan seluruh soal dikembangkan secara orisinal. Tidak ada penyalinan rangkaian soal dari buku sumber.
+
+Pembuktian penuh kelengkapan dan teorema global kontinuitas, teori limit lanjut serta diferensiasi dan integrasi berada pada pembahasan yang relevan. Bab ini telah memberi landasan yang diperlukan, tanpa mengklaim menghabiskan seluruh soal dan teorema Bab 5–8 Spivak atau seluruh aplikasi VI §§4–6 Courant–Robbins.
+
+### Bab PC 11.1 D — Gerbang akhir Precalculus: evaluasi sebelas bab
+
+Anda telah menempuh Precalculus dari definisi fungsi hingga fondasi argumen limit dan kelengkapan real. Sekarang kita menguji apakah keterampilan yang dipelajari dapat digabungkan untuk menyelesaikan masalah baru tanpa daftar langkah yang diberikan di awal.
+
+Evaluasi ini bukan ukuran seberapa cepat Anda mengingat rumus. Ia dirancang untuk memeriksa domain, logika, ketepatan identitas, pembuktian dua arah, pemodelan, dan kemampuan membedakan bukti dari penyangkal.
+
+Kata *evaluasi* berarti menilai berdasarkan kriteria. Kriteria yang dipakai di sini adalah penguasaan keterampilan, bukan banyaknya halaman yang selesai dibaca. Bila suatu kelompok belum mencapai target, kembali ke bagian terkait dan kerjakan masalah baru dengan struktur sama.
+
+#### 1. Petunjuk, penilaian dan strategi
+
+Terdapat 44 soal utama: empat soal untuk setiap PC01–PC11. Setiap soal bernilai empat poin, sehingga total 176. Empat soal tantangan di akhir opsional.
+
+Untuk setiap soal, tulis:
+
+1. Definisi, kondisi, atau domain yang harus dipenuhi.
+2. Metode atau identitas yang dipilih, beserta alasan mengapa dapat dipakai.
+3. Perhitungan atau pembuktian yang benar.
+4. Pemeriksaan kesimpulan: domain, kelengkapan solusi, penyangkal, atau batas galat sesuai soal.
+
+Keempat unsur tersebut masing-masing mendapat satu poin. Jika soal berbentuk pembuktian, tidak mendapatkan nilai penuh dengan menuliskan kesimpulan tanpa argumen.
+
+Boleh menggunakan hasil yang sudah dibuktikan dalam Precalculus. Bila menggunakan teorema yang hanya dinyatakan (misalnya Fundamental Theorem of Algebra atau teorema kontinuitas pada interval), sebutkan hipotesisnya dan jangan mengklaim telah membuktikan teorema tersebut.
+
+#### 2. Soal utama (44 soal)
+
+##### PC01 — fungsi, pemetaan, dan struktur
+
+**1.** Diberi $f(x)=\sqrt{4-x}$ dengan domain $(-\infty,4]$ dan $g(x)=1/(x-1)$. Tentukan domain $f\circ g$ dan $g\circ f$. Jangan menganggap dua komposisi memiliki domain yang sama.
+
+**2.** Fungsi $h:[-2,1]\to\mathbb R$ diberikan oleh $h(x)=x^2+2x$. Cari citra, apakah h injektif, dan sebuah pembatasan interval yang membuat h mempunyai invers pada citranya. Tulis invers tersebut.
+
+**3.** Definisikan relasi R pada bilangan bulat dengan a R b jika a-b habis dibagi 5. Buktikan refleksif, simetris, transitif. Apakah relasi ini sebuah fungsi dari seluruh bilangan bulat ke bilangan bulat? Beri alasan.
+
+**4.** Untuk fungsi f dan g pada real, buktikan jika $g\circ f$ injektif maka f injektif. Apakah hal itu memaksa g injektif pada seluruh real? Berikan penyangkal eksplisit.
+
+##### PC02 — grafik, transformasi, paritas, dan fungsi bagian
+
+**5.** Analisis $F(x)=3-2|x+1|$ pada domain real: titik puncak, citra, semua nol, interval naik/turun. Tulis bentuk bagian demi bagian.
+
+**6.** Untuk $p(x)=x^3+x^2-4x+1$, pisahkan bagian genap dan ganjil dengan rumus $p_e=(p(x)+p(-x))/2$, $p_o=(p(x)-p(-x))/2$. Verifikasi $p=p_e+p_o$.
+
+**7.** Diberi $q(x)=x-\lfloor x\rfloor$, tentukan q(-3/2), q(-2) dan q(7/4), domain/citra dan periode positif 1. Buktikan periode positif terkecil adalah 1.
+
+**8.** Fungsi $F(x)=\lfloor2x\rfloor$ dan $G(x)=2\lfloor x\rfloor$. Apakah sama pada seluruh real? Beri penyangkal dan jelaskan pada interval mana dalam [0,1) keduanya sama.
+
+##### PC03 — garis, jarak, model afin dan interpolasi
+
+**9.** Tentukan persamaan garis melalui A=(-2,3) dan B=(4,-1). Cari titik perpotongannya dengan garis yang melalui (1,2) dan tegak lurus AB.
+
+**10.** Cari jarak titik P=(3,1) ke garis $3x-4y+5=0$. Tentukan titik kaki proyeksi dengan memakai vektor normal. Verifikasi titik itu berada pada garis dan segmen dari P tegak lurus garis.
+
+**11.** Nilai model afin adalah 11 saat t=2 dan 23 saat t=5. Cari model, prediksi pada t=4, dan jelaskan bedanya interpolasi dengan ekstrapolasi pada t=9. Apakah dua pengamatan membuktikan model benar di seluruh real?
+
+**12.** Tentukan titik P pada ruas dari A=(0,2) ke B=(6,5) dengan rasio panjang AP:PB=2:1. Gunakan parameter dan verifikasi jarak.
+
+##### PC04 — polinomial, akar, faktor dan interpolasi
+
+**13.** Bagi $P(x)=x^3-2x^2-5x+6$ dengan x-1. Faktorkan hasil secara penuh di real dan tentukan seluruh akar.
+
+**14.** Untuk $P(x)=(x+2)^3(x-1)^2$, analisis tanda pada selang yang dipisahkan akar. Bedakan perubahan tanda pada akar pangkat ganjil dan genap; tentukan arah ujung grafik dari suku terdepan.
+
+**15.** Cari polinomial derajat paling tinggi dua yang melewati (0,2),(1,4),(3,14). Buktikan keunikannya tanpa mengandalkan gambar.
+
+**16.** Jika P dan Q polinomial berderajat paling tinggi tiga dan sama pada titik x=-1,0,1,2, buktikan keduanya sama seluruhnya. Apakah tiga titik cukup? Beri penyangkal.
+
+##### PC05 — fungsi rasional, asimtot dan pemetaan
+
+**17.** Tentukan domain asli, akar, lubang, kutub, dan asimtot horizontal
+
+```math
+R(x)=\frac{(x-2)(x+3)}{(x-2)(x-1)}.
+```
+
+Berikan koordinat lubang dan tentukan apakah nilai lubang termasuk citra dari masukan lain.
+
+**18.** Bagi fungsi
+
+```math
+S(x)=\frac{2x^2+3x-1}{x+2}
+```
+
+dan tentukan asimtot miring. Beri batas terhadap galat dari asimtot untuk |x|>4.
+
+**19.** Uraikan ke pecahan parsial
+
+```math
+\frac{3x+1}{(x-1)(x+2)}.
+```
+
+Nyatakan domain asli dan buktikan hasil dengan identitas polinomial.
+
+**20.** Untuk pemetaan $M(x)=(2x+1)/(x-3)$, tentukan determinan matriks koefisien, domain, citra, dan invers. Uji apakah M involusi. Jika bukan, jelaskan menggunakan klasifikasi nondegenerat.
+
+##### PC06 — eksponensial, logaritma dan model pertumbuhan
+
+**21.** Selesaikan $\log_2(x-1)+\log_2(x+1)=3$ dalam real. Simpan domain sebelum menggabung logaritma.
+
+**22.** Selesaikan $(1/3)^{2x-1}>9$. Jelaskan arah pembalikan pertidaksamaan.
+
+**23.** Suatu model peluruhan ideal mempunyai Y(0)=160 dan Y(6)=20, dengan t dalam jam. Tentukan faktor per jam, parameter a pada $Y=160e^{-at}$, waktu paruh, dan prediksi pada t=3.
+
+**24.** Buktikan tanpa turunan bahwa $1.2^n/n^2$ dapat melebihi setiap bilangan positif tetap untuk n bulat yang cukup besar. Gunakan satu suku ekspansi binomial dan batas pembilang koefisien.
+
+##### PC07 — radian, fungsi trig dan model berkala
+
+**25.** Busur pada lingkaran radius 9 cm mencakup sudut 140°. Ubah ke radian, kemudian cari panjang busur dan luas sektor.
+
+**26.** Tentukan domain dan citra $f(x)=1/\cos(2x)$. Cari periode positif terkecilnya dan jelaskan mengapa ia tidak sama dengan periode tangen 2x.
+
+**27.** Model periodik ideal mempunyai maksimum 22, minimum 10, dan dua maksimum berturut-turut pada t=1 dan t=9. Tentukan model kosinus dan prediksi pada t=3. Apa yang berubah jika dua maksimum yang diketahui tidak diketahui berurutan?
+
+**28.** Tentukan batas sederhana untuk $|x^2\sin(5/x)|$ pada x taknol. Pilih δ agar nilai itu kurang dari 0,0004 jika $0<|x|<\delta$. Jelaskan mengapa osilasi argumen tidak menghalangi nilai pendekatan nol.
+
+##### PC08 — identitas, persamaan dan invers trig
+
+**29.** Buktikan $\cos3x=4\cos^3x-3\cos x$. Gunakan untuk menyelesaikan $\cos3x=\frac12$ pada $[0,2\pi)$ melalui periodisitas, lalu verifikasi bahwa penyelesaian menyeluruh mempunyai enam anggota.
+
+**30.** Selesaikan $\tan x\cos x=\sin x$ dalam real. Apakah identitas ini mendefinisikan fungsi yang sama dengan sinus pada seluruh real? Jelaskan.
+
+**31.** Tentukan $\sin(\arccos(-3/5))$, $\cos(\arcsin(-5/13))$, serta $\arccos(\cos(11\pi/6))$. Jelaskan tanda dan pemilihan cabang.
+
+**32.** Berikan batas galat pendekatan $\sin(4x)/x\approx4$ untuk x=0,01 menggunakan estimasi hasil bagi dari PC08. Mengapa x=0 tidak boleh disubstitusikan?
+
+##### PC09 — konik, polar, parameter dan proyeksi
+
+**33.** Klasifikasikan persamaan $9x^2+4y^2-18x+16y-11=0$ dengan melengkapkan kuadrat. Tentukan pusat, panjang semi-sumbu, fokus pada sumbu utama dan eksentrisitas.
+
+**34.** Untuk polar $r=4\cos\theta$, ubah menjadi persamaan Kartesius dan pastikan arah sebaliknya. Cari pusat, radius, dan apakah asal tercapai.
+
+**35.** Diberikan pemetaan $\gamma(t)=(t^2,2t^3)$ pada $[-2,2]$. Hilangkan parameter untuk mencari lokus beserta batasan lengkap. Jelaskan mengapa persamaan saja tanpa selang x tidak sama dengan jejak terbatas.
+
+**36.** Dengan inversi radius 3 dan pusat asal, tentukan citra garis $x=3$ sebagai persamaan lingkaran. Cantumkan titik yang tidak dicapai dan verifikasi arah sebaliknya.
+
+##### PC10 — kompleks, barisan, deret dan iterasi
+
+**37.** Cari seluruh akar kompleks pangkat empat dari -16. Tulis dalam bentuk polar dan bentuk a+bi. Mengapa empat akar tersebut lengkap?
+
+**38.** Untuk $a_n=(3n-2)/(n+1)$, gunakan definisi epsilon–N untuk membuktikan bahwa limitnya 3, lalu tentukan N saat ε=0,01.
+
+**39.** Evaluasi deret $\sum_{k=0}^\infty 6(-1/3)^k$. Kemudian tunjukkan bahwa $\sum_{n=1}^\infty1/(3n)$ divergen walaupun suku menuju nol. Jelaskan perbedaan kedua contoh.
+
+**40.** Untuk $x_0=0$, $x_{n+1}=\sqrt{4+x_n}$, buktikan barisan konvergen (tentukan interval invariant dan monotonitas), serta temukan titik tetap yang dicapai.
+
+##### PC11 — fondasi real, pembuktian dan jembatan kalkulus
+
+**41.** Buktikan bahwa jika a,b bilangan real taknol dan ab=1, maka keduanya memiliki tanda sama. Gunakan aksioma urutan dan sifat operasi, bukan kesimpulan dari diagram. Apakah argumen tanda seperti ini berlaku untuk medan modulo dua dengan urutan yang memenuhi aksioma medan terurut? Jelaskan.
+
+**42.** Buktikan ketaksamaan $|x^2-9|<\varepsilon$ ketika $|x-3|<\delta$ dengan memilih δ eksplisit berdasarkan ε>0. Jangan memakai turunan atau memilih δ yang bergantung pada x.
+
+**43.** Fungsi
+
+```math
+f(x)=\begin{cases}
+(x^2-4)/(x-2),&x\ne2,\\
+9,&x=2.
+\end{cases}
+```
+
+Temukan limit ketika x mendekati 2 dengan definisi delta, dan nilai f(2). Apakah kontinu di titik itu? Tulis perubahan tunggal pada nilai yang membuatnya kontinu.
+
+**44.** Di interval [0,1], definisikan $f_n(x)=x^n$ untuk n≥1. Cari nilai limit titik demi titik dan jelaskan mengapa fungsi hasil tidak kontinu di x=1 walaupun setiap f_n kontinu. Apakah pengecekan beberapa titik di [0,1) cukup untuk menyatakan bahwa konvergensi seragam?
+
+#### 3. Tantangan opsional
+
+**T1.** Untuk $f_a(x)=(x+a)/(ax+1)$ dengan a real, klasifikasikan a yang membuat pemetaan nondegenerat. Untuk a yang sah, tentukan invers dan jelaskan kapan ia sendiri involusi dengan memeriksa matriks. Perlakukan a=0 dan kasus degenerat terpisah; perhatikan domain asli.
+
+**T2.** Tentukan semua x dalam $[0,2\pi)$ yang memenuhi
+
+```math
+\log_2(2+2\sin x)=0.
+```
+
+Lalu tentukan nilai $\cos x$ pada solusi yang berada di kuadran III. Jelaskan domain logaritma dan apakah kedua solusi dapat dibedakan hanya dari nilai sinus.
+
+**T3.** Buktikan rasio
+
+```math
+Q(x,y)=\frac{x^2y}{x^4+4y^2}
+```
+
+mendekati 0 sepanjang setiap garis melalui asal tetapi bukan sepanjang setiap lintasan. Mengapa penyangkal ini tidak memberi aturan umum cara menghitung limit multivariabel?
+
+**T4.** Untuk $a_n=1+1/2+1/4+\cdots+1/2^n$ dengan n≥0, temukan limit. Buktikan dengan epsilon–N eksplisit, dan jelaskan mengapa setiap suku berbeda dari limit tetapi barisan tetap konvergen.
+#### 4. Kunci PC01 — fungsi, pemetaan, dan struktur
+
+**1.** Untuk $f(g(x))$, kita harus memiliki x≠1 dan $g(x)\le4$. Pada x<1, hasil g negatif sehingga syarat otomatis terpenuhi. Pada x>1, kalikan ketaksamaan dengan x-1 positif untuk memperoleh $1\le4(x-1)$, yaitu $x\ge5/4$. Maka domain $(-\infty,1)\cup[5/4,\infty)$.
+
+Untuk $g(f(x))$, akar menuntut x≤4 dan penyebut g menuntut $\sqrt{4-x}\ne1$, yang mengecualikan x=3. Domain $(-\infty,3)\cup(3,4]$.
+
+**2.** Lengkapi kuadrat $h(x)=(x+1)^2-1$. Pada interval [-2,1], minimum -1 di x=-1, maksimum 3 di x=1, jadi citra [-1,3]. Tidak injektif, misalnya h(-2)=h(0)=0.
+
+Pada pembatasan [-1,1], fungsi naik ketat, dengan citra [-1,3]. Selesaikan $y+1=(x+1)^2$ dengan x≥-1, memperoleh
+
+```math
+h^{-1}(y)=-1+\sqrt{y+1},\quad -1\le y\le3.
+```
+
+**3.** a-a=0 adalah kelipatan 5, refleksif. Jika a-b=5k, maka b-a=5(-k), simetris. Jika a-b=5k dan b-c=5m, maka a-c=5(k+m), transitif. Bukan fungsi yang memasangkan tiap a ke satu b; a berelasi dengan a, a+5, a-5 dan seterusnya, sehingga keluaran tidak unik.
+
+**4.** Andaikan f(a)=f(b). Terapkan g, maka $(g\circ f)(a)=(g\circ f)(b)$. Karena komposisi injektif, a=b. Jadi f injektif. g tidak perlu injektif pada seluruh real: ambil $f(x)=e^x$ dan $g(x)=x^2$. Komposisi $e^{2x}$ injektif meskipun g tidak injektif pada real (g(1)=g(-1)). g hanya perlu injektif pada citra f.
+
+#### 5. Kunci PC02 — grafik dan transformasi
+
+**5.** Puncak (-1,3) sebab nilai mutlak paling kecil nol pada x=-1. Citra $(-\infty,3]$. Nol memenuhi $|x+1|=3/2$, sehingga x=-5/2 atau 1/2.
+
+```math
+F(x)=
+\begin{cases}
+5+2x,&x<-1,\\
+1-2x,&x\ge-1.
+\end{cases}
+```
+
+Naik pada $(-\infty,-1]$, turun pada $[-1,\infty)$.
+
+**6.** Perhitungan $p(-x)=-x^3+x^2+4x+1$. Jumlah setengah memberi $p_e=x^2+1$, selisih setengah memberi $p_o=x^3-4x$. Yang pertama genap, kedua ganjil. Jumlahnya p semula.
+
+**7.** $q(-3/2)=-3/2-(-2)=1/2$, q(-2)=0, q(7/4)=3/4. Domain real, citra [0,1), karena definisi lantai memberi $\lfloor x\rfloor\le x<\lfloor x\rfloor+1$. Setiap y dalam [0,1) dicapai dengan x=y.
+
+Dari $\lfloor x+1\rfloor=\lfloor x\rfloor+1$, q(x+1)=q(x). Jika p>0 periode, q(p)=q(0)=0 berarti p bulat. Nilai positif terkecil adalah 1.
+
+**8.** Ambil x=3/4: F=1, G=0. Pada [0,1), $\lfloor x\rfloor=0$ sehingga G=0. F=0 tepat pada $0\le x<1/2$. Di interval [1/2,1), F=1 dan tidak sama dengan G.
+
+#### 6. Kunci PC03 — garis dan model
+
+**9.** Kemiringan AB adalah (-1−3)/(4−(-2))=-2/3. Persamaan $y=5/3-(2/3)x$. Garis tegak lurus mempunyai kemiringan 3/2, sehingga melalui (1,2) persamaan $y=(3/2)x+1/2$.
+
+Samakan: $10-4x=9x+3$ setelah dikali 6, sehingga x=7/13 dan y=17/13.
+
+**10.** Normal $n=(3,-4)$ dengan panjang 5. Jarak
+
+```math
+\frac{|3(3)-4(1)+5|}{5}=2.
+```
+
+Kaki proyeksi didapat dengan mengurangkan komponen normal:
+
+```math
+P_0=(3,1)-\frac{10}{25}(3,-4)
+=(9/5,13/5).
+```
+
+Substitusi ke garis memberi $27/5-52/5+5=0$. Vektor $P-P_0=(6/5,-8/5)$ adalah kelipatan normal, sehingga tegak lurus garis.
+
+**11.** Kemiringan $(23-11)/(5-2)=4$. Model Y=4t+3. Prediksi t=4 ialah 19 di antara pengamatan, interpolasi; t=9 memberi 39, ekstrapolasi di luar pengamatan. Dua titik menentukan model afin unik, tetapi fungsi lain dapat melewati dua titik tersebut. Maka asumsi "afin" tetap diperlukan.
+
+**12.** B-A=(6,3), dan parameter untuk rasio 2:1 ialah 2/3. Maka
+
+```math
+P=A+\frac23(B-A)=(4,4).
+```
+
+AP=$\sqrt{16+4}=2\sqrt5$ dan PB=$\sqrt{4+1}=\sqrt5$, rasio 2:1.
+
+#### 7. Kunci PC04 — polinomial
+
+**13.** Pembagian oleh x-1 memberi hasil bagi $x^2-x-6$ dan sisa nol. Maka $P=(x-1)(x-3)(x+2)$. Semua akar -2,1,3; ketiga faktor linear mencakup derajat tiga.
+
+**14.** Faktor $(x-1)^2$ positif kecuali di x=1. Maka tanda P di luar akar ditentukan $(x+2)^3$: negatif pada $(-\infty,-2)$, positif pada $(-2,1)$ dan $(1,\infty)$. Tanda berubah di -2 (pangkat ganjil), tidak berubah di 1 (pangkat genap). Derajat lima dan koefisien utama positif, sehingga ujung kiri menuju arah negatif tak terbatas, ujung kanan positif tak terbatas.
+
+**15.** Bentuk $p(x)=ax^2+bx+c$. Pada x=0, c=2. Dua pengamatan lain memberi a+b=2 dan 9a+3b=12. Kurangi tiga kali persamaan pertama dari yang kedua, sehingga 6a=6, a=1, b=1. Hasil $p=x^2+x+2$.
+
+Jika ada kandidat lain derajat ≤2 yang melewati tiga titik berbeda, selisihnya polinomial derajat ≤2 dengan tiga akar. Teorema batas jumlah akar memaksa selisih polinomial nol. Jadi kandidat unik.
+
+**16.** Selisih P-Q berderajat paling tinggi tiga. Empat akar berbeda menunjukkan polinomial itu nol, sehingga P=Q. Tiga titik tidak cukup: P(x)=0 dan Q(x)=$(x+1)x(x-1)$ sama pada -1,0,1 tetapi tidak identik pada real.
+
+#### 8. Kunci PC05 — fungsi rasional
+
+**17.** Domain awal melarang x=2 dan x=1. Pada domain,
+
+```math
+R(x)=\frac{x+3}{x-1}=1+\frac4{x-1}.
+```
+
+Akar x=-3. Lubang di x=2 dengan nilai rumus reduksi 5, sehingga (2,5). Kutub vertikal x=1 (pembilang taknol setelah reduksi), asimtot horizontal y=1.
+
+Persamaan R(x)=5 memberi $1+4/(x-1)=5$, sehingga x=2 saja, terlarang. Nilai 5 tidak termasuk citra. Nilai 1 juga tidak mungkin tercapai karena suku $4/(x-1)$ taknol.
+
+**18.** Pembagian memberi
+
+```math
+S(x)=2x-1+\frac1{x+2},
+\qquad x\ne-2.
+```
+
+Asimtot miring y=2x-1. Ketika |x|>4, ketaksamaan segitiga terbalik memberi $|x+2|\ge|x|-2>|x|/2$. Maka galat terhadap asimtot $1/|x+2|<2/|x|$.
+
+**19.** Karena faktor linear berbeda, tetapkan $A/(x-1)+B/(x+2)$ pada x≠1,-2. Kalikan penyebut bersama untuk memperoleh identitas
+
+```math
+3x+1=A(x+2)+B(x-1).
+```
+
+Pada x=1, A=4/3; pada x=-2, B=5/3. Verifikasi koefisien: $A+B=3$ dan $2A-B=1$. Jadi hasil $4/[3(x-1)]+5/[3(x+2)]$. Domain asal tetap.
+
+**20.** Matriks wakil $\begin{pmatrix}2&1\\1&-3\end{pmatrix}$ mempunyai determinan -7 taknol. Domain x≠3. Citra y≠2. Selesaikan $y(x-3)=2x+1$, sehingga
+
+```math
+M^{-1}(y)=\frac{3y+1}{y-2},\qquad y\ne2.
+```
+
+Jejak matriks $2+(-3)=-1$ taknol dan matriks tidak skalar. Menurut klasifikasi involusi nondegenerat PC05, M bukan involusi. Dapat diperiksa juga M(0)=-1/3 dan $M(-1/3)=-1/10\ne0$.
+
+#### 9. Kunci PC06 — eksponensial dan logaritma
+
+**21.** Argumen log keduanya harus positif, sehingga x>1. Gabungkan log:
+
+```math
+\log_2((x-1)(x+1))=3
+\quad\Longrightarrow\quad x^2-1=8.
+```
+
+Solusi kandidat x=±3. Hanya x=3 memenuhi domain; verifikasi $\log_22+\log_24=1+2=3$.
+
+**22.** Karena $9=(1/3)^{-2}$ dan eksponensial basis antara 0 dan 1 menurun, ketaksamaan setara $2x-1<-2$, sehingga $x<-1/2$.
+
+**23.** $q^6=20/160=1/8=2^{-3}$. Faktor per jam $q=2^{-1/2}$. Parameter $a=(\ln2)/2$ per jam. Waktu paruh 2 jam.
+
+Pada t=3, $Y(3)=160\cdot2^{-3/2}=40\sqrt2$.
+
+**24.** Ambil a=1.2=1+0.2. Untuk n≥6, pertahankan suku binomial k=3:
+
+```math
+(1.2)^n\ge\binom n3 (0.2)^3.
+```
+
+Setiap faktor n,n-1,n-2 sekurang-kurangnya n/2, sehingga $\binom n3\ge n^3/(48)$. Maka
+
+```math
+\frac{1.2^n}{n^2}\ge\frac{(0.2)^3}{48}n.
+```
+
+Koefisien positif. Untuk ambang K>0, pilih n lebih besar daripada $48K/(0.2)^3$ dan n≥6. Batas ini memastikan hasil melampaui K untuk semua n sesudahnya.
+
+#### 10. Kunci PC07 — radian dan model
+
+**25.** $140^\circ=7\pi/9$. Panjang busur $s=9(7\pi/9)=7\pi$ cm. Luas sektor $A=\frac12(9)^2(7\pi/9)=63\pi/2$ cm². Rumus memakai radian.
+
+**26.** Domain mengecualikan $2x=\pi/2+k\pi$, yakni $x=\pi/4+k\pi/2$. Citra $(-\infty,-1]\cup[1,\infty)$. Periode π, karena $\cos(2(x+\pi))=\cos2x$. Untuk minimalitas, nilai f=1 terjadi ketika 2x=2kπ, yaitu x=kπ. Jika p positif adalah periode, f(p)=f(0)=1, sehingga p kelipatan positif π. Tangen dari 2x berperiode π/2 karena sinus dan kosinus berubah tanda bersamaan, sedangkan sekan berubah tanda setelah pergeseran itu.
+
+**27.** Garis tengah (22+10)/2=16, amplitudo 6, periode 8, frekuensi sudut π/4. Model
+
+```math
+Y(t)=16+6\cos\left(\frac\pi4(t-1)\right).
+```
+
+Pada t=3, argumen π/2 sehingga Y=16. Jika maksimum tidak dinyatakan berturut-turut, jarak 8 bisa merupakan beberapa periode, sehingga periode dasar mungkin 8/m untuk m bilangan bulat positif. Model tidak unik tanpa informasi tambahan.
+
+**28.** $|x^2\sin(5/x)|\le x^2$ untuk x taknol, karena sinus terbatas. Pilih $\delta=\sqrt{0.0004}=0.02$. Jika 0<|x|<δ, magnitudo <0.0004. Argumen tetap dapat berosilasi cepat tetapi pengali x² mengendalikan seluruh keluaran.
+
+#### 11. Kunci PC08 — identitas dan invers
+
+**29.** Gunakan penjumlahan cos(2x+x) dan identitas ganda:
+
+```math
+\cos3x=(2\cos^2x-1)\cos x
+-2\sin^2x\cos x=4\cos^3x-3\cos x.
+```
+
+Persamaan $\cos3x=1/2$ menuntut $3x=\pm\pi/3+2k\pi$. Jadi $x=\pm\pi/9+2k\pi/3$. Pada [0,2π), daftar $\pi/9,5\pi/9,7\pi/9,11\pi/9,13\pi/9,17\pi/9$. Enam anggota berbeda, semuanya berasal dari dua keluarga solusi kosinus yang lengkap.
+
+**30.** Domain awal melarang $\cos x=0$, yaitu $x=\pi/2+k\pi$. Pada semua titik domain lain, $\tan x\cos x=(\sin x/\cos x)\cos x=\sin x$. Jadi seluruh domain asal adalah solusi. Namun fungsi ruas kiri tidak sama dengan fungsi sinus seluruh real karena titik terlarang masih hilang.
+
+**31.** Pada arccos(-3/5), sudut kuadran II dan sinus positif, sehingga 4/5. Pada arcsin(-5/13), sudut di cabang utama dengan kosinus nonnegatif, sehingga 12/13. Kosinus $11\pi/6=\sqrt3/2$. Arccos mengembalikan sudut di [0,π], sehingga $\pi/6$, bukan $11\pi/6$.
+
+**32.** Karena $0<|4x|<\pi/2$, ketaksamaan PC08
+
+```math
+\left|\frac{\sin4x}{x}-4\right|\le\frac{4^3x^2}2
+=32x^2.
+```
+
+Pada x=0,01, batas 0,0032. Di x=0 pembagian tidak terdefinisi; pendekatan 4 bukan nilai rumus saat x=0.
+
+#### 12. Kunci PC09 — konik dan pemetaan
+
+**33.** Lengkapi kuadrat:
+
+```math
+9(x-1)^2+4(y+2)^2=36.
+```
+
+Bagi 36: $(x-1)^2/4+(y+2)^2/9=1$. Elips berpusat (1,-2), semi-sumbu horizontal 2 dan vertikal 3. Jarak fokus dari pusat $c=\sqrt{9-4}=\sqrt5$. Fokus (1,-2±√5), eksentrisitas $\sqrt5/3$.
+
+**34.** Kalikan r=4cos θ dengan r. Karena $r^2=x^2+y^2$ dan $r\cos\theta=x$, didapat $x^2+y^2=4x$, atau $(x-2)^2+y^2=4$. Pusat (2,0), radius 2.
+
+Arah sebaliknya: pada titik lingkaran nonasal, ambil radius $r=\sqrt{x^2+y^2}>0$ dan sudut dengan $\cos\theta=x/r$. Persamaan memberi $r^2=4x=4r\cos\theta$, sehingga r=4cos θ. Asal tercapai, misalnya pada θ=π/2 dengan r=0. Ini menangani kasus yang tidak boleh dibagi r.
+
+**35.** $x=t^2,\ y=2t^3$ memberi $y^2=4x^3$. Karena $-2\le t\le2$, syarat tambahan $0\le x\le4$. Sebaliknya jika x>0 memenuhi persamaan serta batas, pilih $t=y/(2x)$. Maka $t^2=x$, $t^3=y/2$, sehingga |t|≤2. Jika x=0, y=0 dan t=0. Persamaan tanpa batas x akan memasukkan titik dengan |t|>2 yang tak ditelusuri.
+
+**36.** Untuk inversi radius 3, koordinat awal dari titik hasil (u,v)≠(0,0) adalah $(9u/(u^2+v^2),9v/(u^2+v^2))$. Syarat x=3 memberi $3(u^2+v^2)=9u$, yaitu
+
+```math
+(u-3/2)^2+v^2=9/4.
+```
+
+Lingkaran dengan pusat (3/2,0), radius 3/2. Titik asal harus dikeluarkan. Setiap titik lain pada lingkaran memenuhi $9u/(u^2+v^2)=3$, sehingga diinvers balik ke garis asal. Jadi citra tepat seperti dinyatakan.
+
+#### 13. Kunci PC10 — kompleks dan barisan
+
+**37.** Modulus akar pangkat empat dari -16 ialah 2, argumen $(\pi+2k\pi)/4$ untuk k=0,1,2,3. Bentuk polar $2(\cos\theta_k+i\sin\theta_k)$. Bentuk Kartesiusnya $\sqrt2+i\sqrt2$, $-\sqrt2+i\sqrt2$, $-\sqrt2-i\sqrt2$, $\sqrt2-i\sqrt2$. Semua argumen berbeda modulo 2π dan setiap akar harus memenuhi modulus dan syarat argumen itu, jadi lengkap.
+
+**38.** Untuk n≥1,
+
+```math
+|a_n-3|=\frac5{n+1}.
+```
+
+Untuk semua ε>0, pilih bilangan bulat $N\ge5/\varepsilon$ (dan N≥1). Maka n≥N memberi $5/(n+1)<\varepsilon$. Untuk ε=0,01, N=500 memenuhi. Bisa memilih N lebih kecil bila menghitung batas tajam, tetapi N ini sah.
+
+**39.** Rasio -1/3 memiliki magnitudo <1. Jumlah $6/(1+1/3)=9/2$. Deret lain merupakan $\frac13\sum1/n$, jadi divergen karena deret harmonik divergen. Meskipun kedua suku sama-sama menuju nol, geometri mempunyai pengurangan faktor tetap yang membuat jumlah parsial terbatas, sementara jumlah harmonik terus bertambah tak terbatas.
+
+**40.** Pilih interval [0,3]. Untuk $F(x)=\sqrt{4+x}$, dari x di interval ini keluaran antara 2 dan √7<3; F meningkat. x₁=2≥0 dan induksi memberi urutan naik. Batas 3 dipertahankan, sehingga barisan konvergen ke L≥0. Dari $L^2=4+L$ diperoleh $L=(1+\sqrt{17})/2$. Akar kuadrat negatif tidak mungkin menjadi limit barisan nonnegatif.
+
+#### 14. Kunci PC11 — fondasi dan jembatan kalkulus
+
+**41.** Dalam medan terurut, hasil kali dua bilangan positif positif; hasil kali dua negatif juga positif karena $(-a)(-b)=ab$ dan kedua kebalikan tanda positif. Jika salah satu bilangan positif dan yang lain negatif, hasil kali negatif. Karena ab=1>0, tanda a dan b harus sama.
+
+Medan modulo dua tidak dapat menjadi medan terurut kompatibel dengan operasi biasa. Jika 1>0, penjumlahan 1 pada kedua ruas memberi $1+1>1$, tetapi modulo dua $1+1=0$, sehingga 0>1 kontradiksi. Jadi penggunaan aksioma urutan memang syarat penting.
+
+**42.** Faktorkan
+
+```math
+|x^2-9|=|x-3||x+3|.
+```
+
+Batasi δ≤1, maka $|x-3|<1$ memberi $|x+3|=|(x-3)+6|<7$. Untuk ε>0, pilih $\delta=\min(1,\varepsilon/7)$. Jika $|x-3|<\delta$, galat <7δ≤ε. Pilihan δ bergantung pada ε, bukan x.
+
+**43.** Untuk x≠2, sederhanakan $f(x)=x+2$. Maka pada $0<|x-2|<\delta$,
+
+```math
+|f(x)-4|=|x-2|<\delta.
+```
+
+Pilih δ=ε. Limit ketika x mendekati 2 adalah 4. Namun f(2)=9. Fungsi tidak kontinu di titik 2 karena limit berbeda dari nilai. Mengganti nilai f(2) menjadi 4 membuat fungsi sama dengan x+2 pada seluruh real dan kontinu.
+
+**44.** Untuk 0≤x<1, nilai xⁿ menuju 0 (x=0 langsung, untuk 0<x<1 gunakan geometri). Pada x=1, semua f_n(1)=1. Limit titik demi titik adalah
+
+```math
+f(x)=\begin{cases}0,&0\le x<1,\\1,&x=1.\end{cases}
+```
+
+Dari kiri, nilainya 0 dekat 1, tetapi nilai pada 1 adalah 1, sehingga tidak kontinu. Konvergensi tidak seragam: pilih $x_n=2^{-1/n}$, berada di [0,1) untuk semua n. Maka $f_n(x_n)=1/2$, sedangkan f(x_n)=0. Galat setengah tetap untuk tiap n meski titik berubah. Pemeriksaan beberapa x tetap tidak cukup untuk batas seragam pada seluruh interval.
+
+#### 15. Pembahasan tantangan
+
+**T1.** Matriks koefisien $\begin{pmatrix}1&a\\a&1\end{pmatrix}$ berdeterminan $1-a^2$. Nondegenerat jika a≠±1. Jika a=0, f adalah identitas pada seluruh real, sehingga involusi.
+
+Untuk a≠0,±1, domain melarang x=-1/a dan citra melarang y=1/a. Dari $y(ax+1)=x+a$, diperoleh
+
+```math
+f_a^{-1}(y)=\frac{y-a}{1-ay}=f_{-a}(y).
+```
+
+Jejak matriks 2 taknol, dan untuk a taknol matriks bukan skalar. Menurut klasifikasi involusi nondegenerat, tidak ada a taknol dalam keluarga ini yang membuat f sendiri involusi.
+
+Untuk a=1, bentuk $(x+1)/(x+1)$ konstan 1 kecuali x=-1; untuk a=-1, bentuk $(x-1)/(1-x)$ konstan -1 kecuali x=1. Keduanya degenerat, tidak memiliki invers sebagai fungsi injektif.
+
+**T2.** Domain $2+2\sin x>0$, yakni $\sin x>-1$. Persamaan log basis 2 bernilai nol berarti argumennya 1. Jadi $\sin x=-1/2$. Solusi pada [0,2π) adalah 7π/6 dan 11π/6. Keduanya memenuhi domain log. Kuadran III ialah 7π/6, sehingga kosinus $-\sqrt3/2$. Sinus sama untuk dua sudut tersebut, sehingga nilai sinus saja tidak membedakan kuadran.
+
+**T3.** Pada garis y=mx dan x≠0,
+
+```math
+Q(x,mx)=\frac{mx}{x^2+4m^2}.
+```
+
+Jika m=0, bernilai nol. Jika m≠0, magnitudo $\le|x|/(4|m|)$, menuju nol. Pada garis vertikal x=0, y≠0, bernilai nol pula. Namun pada $y=x^2/2$ dan $x\ne0$, hasil $(x^4/2)/(2x^4)=1/4$. Jadi lintasan berbeda memberikan nilai berbeda, cukup untuk menolak limit universal di asal. Ini hanya penyangkal satu klaim; mencari limit multivariabel umum memerlukan bukti untuk seluruh titik domain yang cukup dekat, bukan mencoba beberapa lintasan saja.
+
+**T4.** Jumlah geometri berhingga memberi
+
+```math
+a_n=\frac{1-(1/2)^{n+1}}{1-1/2}
+=2-2^{-n}.
+```
+
+Limit 2. Untuk ε>0, pilih bilangan bulat N>max(1,1/ε). Bernoulli atau induksi memberi $2^n\ge n+1$, sehingga jika n≥N,
+
+```math
+|a_n-2|=2^{-n}\le\frac1{n+1}<\varepsilon.
+```
+
+Setiap selisih positif, jadi tidak ada suku yang sama dengan 2. Konvergensi tidak menuntut suatu suku mencapai limit, hanya semua suku cukup jauh berada dalam setiap toleransi yang ditentukan.
+
+#### 16. Gerbang penguasaan dan pemulihan lintas bab
+
+Ambang akhir: minimal 141 dari 176 (sekitar 80%) **dan** minimal 12/16 pada setiap kelompok empat soal. Jika satu kelompok gagal, nilai keseluruhan belum cukup untuk menyatakan penguasaan seluruh Precalculus.
+
+| Kelompok | Jika belum mencapai ambang, fokus ulang pada |
+| --- | --- |
+| PC01 | domain/kodomain/citra, fungsi injektif, komposisi dan relasi |
+| PC02 | nilai mutlak, fungsi bagian, paritas, dan periodisitas |
+| PC03 | persamaan garis, proyeksi, parameter, model dan batas data |
+| PC04 | pembagian, faktor, multiplikitas, pembatasan derajat dan keunikan |
+| PC05 | domain asli, pecahan parsial, asimtot dan invers pemetaan |
+| PC06 | pangkat real, log bersyarat, faktor waktu dan perbandingan pertumbuhan |
+| PC07 | radian, domain/citra trig, periode, fase dan osilasi |
+| PC08 | pembuktian identitas, solusi lengkap, cabang invers dan estimasi |
+| PC09 | lokus dua arah, polar/parametrik, konik dan inversi |
+| PC10 | struktur kompleks, rekurensi, barisan/deret dan bukti konvergensi |
+| PC11 | aksioma, argumen kuantifier, limit, kontinuitas dan titik tetap |
+
+Ulangi bagian yang gagal, tulis ulang pembuktiannya dari awal, dan ganti angka pada beberapa soal untuk memastikan keterampilan bukan hanya ingatan terhadap kunci. Bila tidak mampu menjelaskan alasan sebuah kondisi diperlukan, kembali ke definisinya.
+
+#### 17. Kredit sumber dan titik transisi
+
+Paket akhir ini mengacu pada pembahasan sumber aktual per unit dalam ledger [Cakupan Precalculus](books/precalculus/COVERAGE.md), yaitu R1 Serge Lang, *Basic Mathematics*; R2 Ellis–Burzynski, *Elementary Algebra*; R3 Thompson–Gardner, *Calculus Made Easy*; R4 Michael Spivak, *Calculus*; R7 Courant–Robbins, *What Is Mathematics?*; dan R8 Lang–Murrow, *Geometry: A High School Course*. Kredit halaman khusus tiap pokok tersedia dalam masing-masing bab dan ledger.
+
+Seluruh 44 soal, empat tantangan, dan pembahasannya ditulis baru. Naskah dan ledger menunjukkan cakupan yang telah dibangun serta diperiksa, bukan klaim bahwa setiap pembaca telah menguasai seluruhnya.
+
+Setelah menyelesaikan Precalculus, tahap berikutnya adalah Calculus I. Di sana definisi limit, kontinuitas, teorema nilai antara dan ekstrem, turunan serta integral akan ditangani secara sistematis dengan sumber dan bukti lebih luas. Kita tidak menyatakan bahwa teorema atau teknik kalkulus yang diperkenalkan sebagai jembatan telah selesai seluruhnya pada domain ini.
+
+[Kembali ke peta Precalculus](books/precalculus/README.md).
+
 ## Calculus I
 
 [Peta domain](books/calculus-1/README.md)

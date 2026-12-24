@@ -1,10 +1,10 @@
 # Audit cakupan Precalculus
 
-**Kurikulum versi PC-v1: 148 unit unik dalam 11 bab, termasuk 11 evaluasi integratif. 134/148 unit memiliki naskah dan bukti yang tercatat.**
+**Kurikulum versi PC-v1: 148 unit unik dalam 11 bab, termasuk 11 evaluasi integratif. 148/148 unit memiliki naskah dan bukti yang tercatat.**
 
 Angka ini adalah penyebut **unit pedagogis yang dirancang khusus untuk Precalculus**, bukan jumlah seksi dari seluruh buku sumber, jumlah halaman, atau bukti penguasaan pembaca. Satu unit merupakan satu kelompok konsep, metode, pembuktian atau keluarga latihan yang dinilai sebagai satu sasaran. Tidak menghitung ulang 255 entri Basic Math ataupun materi Calculus I/II.
 
-Unit terbit memiliki rujukan halaman, judul bagian naskah dan audit nyata dalam [ledger bukti](coverage-evidence.json). Unit belum ditulis tidak mendapat bukti. Status sumber bertanda *calon* berarti bagian tambahan tersebut belum dibaca penuh dan harus dibaca sebelum memakainya. R1/R2/R8 sebagai prasyarat sudah diaudit pada Basic Math. R3 Pendahuluan 1–2, R4 Bab 1–8 beserta lampiran terkait, R7 Bab VI lengkap serta II §§3,5, IV §8, VII §§1,6 dan appendix terkait sudah dibaca untuk memetakan lingkup, bukan klaim penyelesaian isi.
+Unit terbit memiliki rujukan halaman, judul bagian naskah dan audit nyata dalam [ledger bukti](coverage-evidence.json). Unit belum ditulis tidak mendapat bukti. Seluruh 148 unit dalam versi PC-v1 memiliki halaman sumber aktual atau prasyarat yang sudah diaudit. Tidak ada locator calon pada unit terbit. Bagian sumber di luar lingkup Precalculus tetap dialokasikan ke domain yang sesuai; peta ini bukan klaim setiap buku sudah seluruhnya ditulis. R1/R2/R8 sebagai prasyarat sudah diaudit pada Basic Math. R3 Pendahuluan 1–2, R4 Bab 1–8 beserta lampiran terkait, R7 Bab VI lengkap serta II §§3,5, IV §8, VII §§1,6 dan appendix terkait sudah dibaca untuk memetakan lingkup, bukan klaim penyelesaian isi.
 
 ## Ringkasan
 
@@ -20,8 +20,8 @@ Unit terbit memiliki rujukan halaman, judul bagian naskah dan audit nyata dalam 
 | PC08 — Identitas trig, cabang invers dan persamaan | 9 | 9 | 0 |
 | PC09 — Konik, polar, parametrik dan geometri fungsi | 16 | 16 | 0 |
 | PC10 — Kompleks, barisan dan jumlah parsial | 17 | 17 | 0 |
-| PC11 — Gerbang menuju analisis dan kesiapan Calculus I | 14 | 0 | 14 |
-| **Total** | **148** | **134** | **14** |
+| PC11 — Gerbang menuju analisis dan kesiapan Calculus I | 14 | 14 | 0 |
+| **Total** | **148** | **148** | **0** |
 
 Kolom tingkat: **sintesis** menghubungkan keterampilan Basic Math, **pendalaman** menambah metode dan pembuktian, **asesmen** mengintegrasikan sasaran bab dengan soal baru dan pembahasan. Asesmen integratif tidak dihitung telah selesai hanya karena latihan bagian A/B tersedia.
 
@@ -215,20 +215,20 @@ Kolom tingkat: **sintesis** menghubungkan keterampilan Basic Math, **pendalaman*
 
 | ID | Sasaran | Tingkat | Sumber cetak | Status |
 |---|---|---|---|---|
-| PC11.01 | Aksioma operasi dan penurunan teorema; model alternatif modulo dua | pendalaman | R4 Ch1 hlm. 3–20; Ch2 hlm. 21–35 | Terbuka |
-| PC11.02 | Aksioma urutan, absolut, jarak dan estimasi epsilon | pendalaman | R4 Ch1 hlm. 9–20 | Terbuka |
-| PC11.03 | Rasional versus real, keterbatasan aksioma medan terurut dan kelengkapan | pendalaman | R4 Ch2 hlm. 21–35; Ch8 hlm. 133–143 (peta Calc I) | Terbuka |
-| PC11.04 | Prinsip Archimedes, kerapatan rasional/irasional dan batas asumsi | pendalaman | R4 Ch2 hlm. 21–35; Ch8 hlm. 133–143 (peta Calc I) | Terbuka |
-| PC11.05 | Induksi kuat, well-ordering, rekursi dan relasi antar prinsip | pendalaman | R4 Ch2 hlm. 21–35; R1 §16.1 hlm. 383–388 | Terbuka |
-| PC11.06 | Bernoulli, Fibonacci, jumlah khusus dan penguatan penalaran induktif | pendalaman | R4 Ch2 hlm. 21–35; R7 I §2 hlm. 9–20 (calon) | Terbuka; sumber calon |
-| PC11.07 | AM–GM, Cauchy–Schwarz dan konteks ekstremum dengan asumsi | pendalaman | R4 Ch2 hlm. 21–35; R7 VII §6 hlm. 361–366; Appendix hlm. 538–540 | Terbuka |
-| PC11.08 | Intuisi limit fungsi, titik berlubang, limit tidak sama dengan nilai | pendalaman | R3 Pendahuluan 2 hlm. 18–29; R7 VI §3 hlm. 303–310; R4 Ch5 hlm. 90–114 | Terbuka |
-| PC11.09 | Kuantifier toleransi, epsilon-delta dan negasi sebagai persiapan | pendalaman | R4 Ch5 hlm. 90–114; R7 VI §3 hlm. 303–310 | Terbuka |
-| PC11.10 | Estimasi linear/kuadrat/reciprocal sederhana dengan kontrol delta | pendalaman | R4 Ch5 hlm. 90–114; R7 VI §3 hlm. 303–310 | Terbuka |
-| PC11.11 | Pendekatan satu sisi/tak hingga, osilasi, squeeze intuitif dan penyangkal | pendalaman | R4 Ch5 hlm. 90–114; R7 VI §3 hlm. 303–310 | Terbuka |
-| PC11.12 | Kontinuitas intuitif, titik, domain dan kegagalan; jembatan teorema | pendalaman | R7 VI §§4–6 hlm. 310–321; R4 Ch6–8 hlm. 115–146 (peta Calc I) | Terbuka |
-| PC11.13 | Iterasi menuju titik tetap, limit titik demi titik dan bahaya penukaran limit | pendalaman | R7 Supplement VI hlm. 322–328 | Terbuka |
-| PC11.14 | Gerbang akhir lintas 11 bab: soal baru, argumen, kontra-contoh dan remediasi | asesmen | R1/R2/R3/R4/R7/R8 sesuai unit yang dipelajari | Terbuka |
+| PC11.01 | Aksioma operasi dan penurunan teorema; model alternatif modulo dua | pendalaman | R4 Ch1 hlm. 3–20; Ch2 hlm. 21–35 | Terbit: [PC11.1 A](ch11-01a-real-foundations.md) |
+| PC11.02 | Aksioma urutan, absolut, jarak dan estimasi epsilon | pendalaman | R4 Ch1 hlm. 9–20 | Terbit: [PC11.1 A](ch11-01a-real-foundations.md) |
+| PC11.03 | Rasional versus real, keterbatasan aksioma medan terurut dan kelengkapan | pendalaman | R4 Ch2 hlm. 21–35; Ch8 hlm. 133–143 (peta Calc I) | Terbit: [PC11.1 A](ch11-01a-real-foundations.md) |
+| PC11.04 | Prinsip Archimedes, kerapatan rasional/irasional dan batas asumsi | pendalaman | R4 Ch2 hlm. 21–35; Ch8 hlm. 133–143 (peta Calc I) | Terbit: [PC11.1 A](ch11-01a-real-foundations.md) |
+| PC11.05 | Induksi kuat, well-ordering, rekursi dan relasi antar prinsip | pendalaman | R4 Ch2 hlm. 21–35; R1 §16.1 hlm. 383–388 | Terbit: [PC11.1 B](ch11-01b-induction-inequalities.md) |
+| PC11.06 | Bernoulli, Fibonacci, jumlah khusus dan penguatan penalaran induktif | pendalaman | R4 Ch2 hlm. 21–35; R7 I §2 hlm. 9–20 | Terbit: [PC11.1 B](ch11-01b-induction-inequalities.md) |
+| PC11.07 | AM–GM, Cauchy–Schwarz dan konteks ekstremum dengan asumsi | pendalaman | R4 Ch2 hlm. 21–35; R7 VII §6 hlm. 361–366; Appendix hlm. 538–540 | Terbit: [PC11.1 B](ch11-01b-induction-inequalities.md) |
+| PC11.08 | Intuisi limit fungsi, titik berlubang, limit tidak sama dengan nilai | pendalaman | R3 Pendahuluan 2 hlm. 18–29; R7 VI §3 hlm. 303–310; R4 Ch5 hlm. 90–114 | Terbit: [PC11.1 C](ch11-01c-limit-continuity.md) |
+| PC11.09 | Kuantifier toleransi, epsilon-delta dan negasi sebagai persiapan | pendalaman | R4 Ch5 hlm. 90–114; R7 VI §3 hlm. 303–310 | Terbit: [PC11.1 C](ch11-01c-limit-continuity.md) |
+| PC11.10 | Estimasi linear/kuadrat/reciprocal sederhana dengan kontrol delta | pendalaman | R4 Ch5 hlm. 90–114; R7 VI §3 hlm. 303–310 | Terbit: [PC11.1 C](ch11-01c-limit-continuity.md) |
+| PC11.11 | Pendekatan satu sisi/tak hingga, osilasi, squeeze intuitif dan penyangkal | pendalaman | R4 Ch5 hlm. 90–114; R7 VI §3 hlm. 303–310 | Terbit: [PC11.1 C](ch11-01c-limit-continuity.md) |
+| PC11.12 | Kontinuitas intuitif, titik, domain dan kegagalan; jembatan teorema | pendalaman | R7 VI §§4–6 hlm. 310–321; R4 Ch6–8 hlm. 115–146 (peta Calc I) | Terbit: [PC11.1 C](ch11-01c-limit-continuity.md) |
+| PC11.13 | Iterasi menuju titik tetap, limit titik demi titik dan bahaya penukaran limit | pendalaman | R7 Supplement VI hlm. 322–328 | Terbit: [PC11.1 C](ch11-01c-limit-continuity.md) |
+| PC11.14 | Gerbang akhir lintas 11 bab: soal baru, argumen, kontra-contoh dan remediasi | asesmen | R1/R2/R3/R4/R7/R8 sesuai unit yang dipelajari | Terbit: [PC11.1 D](ch11-01d-final-mastery.md) |
 
 ## Batas penyebut dan pengendalian perubahan
 

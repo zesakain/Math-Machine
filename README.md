@@ -21,7 +21,7 @@ Seri buku matematika monolitik orisinal berbahasa Indonesia. Saat ini fokus pada
 - [Ledger dan audit](books/basic-math/COVERAGE.md) — halaman sumber, bagian naskah, metode, bukti, latihan dan pemeriksaan.
 - [Audit kualitas](QUALITY-AUDIT.md) — perbaikan keterbacaan, integritas rumus dan pengujian render.
 
-Precalculus sudah dimulai: [PC 1.1 A — Relasi, fungsi, domain, kodomain dan citra](books/precalculus/ch01-01a-functions.md), hingga [PC 1.1 F — Evaluasi integratif](books/precalculus/ch01-01f-mastery.md). Cakupan [PC-v1](books/precalculus/COVERAGE.md): 134/148 unit, PC1–PC10 selesai; [evaluasi PC 10.1 E](books/precalculus/ch10-01e-mastery.md) tersedia. Peta sumber dan batas materi tersedia di [Precalculus](books/precalculus/README.md). Calculus I, Linear Algebra dan Calculus II masih berupa peta penulisan.
+**Precalculus: naskah PC-v1 selesai, 148/148 unit dengan bukti.** [PC 1.1 A — Relasi, fungsi, domain, kodomain dan citra](books/precalculus/ch01-01a-functions.md), hingga [PC 1.1 F — Evaluasi integratif](books/precalculus/ch01-01f-mastery.md). Cakupan [PC-v1](books/precalculus/COVERAGE.md): 148/148 unit, PC1–PC11 selesai; [gerbang akhir lintas 11 bab dan pembahasan](books/precalculus/ch11-01d-final-mastery.md) tersedia. Peta sumber dan batas materi tersedia di [Precalculus](books/precalculus/README.md). Calculus I, Linear Algebra dan Calculus II masih berupa peta penulisan.
 
 ## Membangun situs
 

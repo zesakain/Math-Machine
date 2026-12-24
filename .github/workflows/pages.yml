@@ -28,7 +28,7 @@ jobs:
       - name: Check source coverage map
         run: python tools/check_coverage.py --require-complete
       - name: Check Precalculus pedagogical unit ledger
-        run: python tools/check_precalculus.py
+        run: python tools/check_precalculus.py --require-complete
       - name: Assemble and check manuscript
         run: python tools/prepare_site.py --check-book
       - name: Build documentation
