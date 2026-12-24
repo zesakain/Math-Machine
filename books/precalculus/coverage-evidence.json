@@ -1679,5 +1679,160 @@
     ],
     "audit": "R1 §§13.4–13.5, R7 VI §2 dan R3 XIV aktual; penilaian hukum exp/log, domain/invers, pertidaksamaan, model faktor, satuan dan kalibrasi, e dan estimasi sisa, dominasi binomial, baseline/saturasi. Ambang 77/96 dan diagnosis tiap kelompok.",
     "assessment": "24 soal utama+4 tantangan, semua pembahasan terpisah; audit numerik dan formula."
+  },
+  "PC07.01": {
+    "source_pages": "R1 §11.1 hlm. 249–252; R7 VI §1 hlm. 273–289",
+    "manuscript": [
+      {
+        "path": "books/precalculus/ch07-01a-unit-circle.md",
+        "heading": "1. Sudut berarah, derajat, dan radian"
+      }
+    ],
+    "audit": "R1 §11.1 pp249–252 aktual; definisi luas sektor dahulu dan ekuivalensi busur/radius lewat subdivisi rasional dan apit, dilasi positif, putaran dan satuan.",
+    "assessment": "36 latihan,10 evaluasi,46 pembahasan terpisah;16 nilai sudut baku,12 reduksi independen dan audit argumen."
+  },
+  "PC07.02": {
+    "source_pages": "R1 §§11.1–11.3 hlm. 249–266",
+    "manuscript": [
+      {
+        "path": "books/precalculus/ch07-01a-unit-circle.md",
+        "heading": "2. Lingkaran satuan, koordinat, dan reduksi sudut"
+      }
+    ],
+    "audit": "R1 §§11.1–11.3 aktual; normalisasi titik sinar dengan skala positif, kuadran, arah negatif, reduksi lantai, refleksi, koordinat polar dan ketakunikkan sudut di asal.",
+    "assessment": "36 latihan,10 evaluasi,46 pembahasan terpisah;16 nilai sudut baku,12 reduksi independen dan audit argumen."
+  },
+  "PC07.03": {
+    "source_pages": "R1 §§11.2–11.4 hlm. 252–272",
+    "manuscript": [
+      {
+        "path": "books/precalculus/ch07-01a-unit-circle.md",
+        "heading": "3. Nilai eksak dari geometri segitiga"
+      },
+      {
+        "path": "books/precalculus/ch07-01a-unit-circle.md",
+        "heading": "4. Tangen, kemiringan, dan penerapan rasio"
+      }
+    ],
+    "audit": "R1 §§11.2–11.4 aktual; pembuktian nilai 30/45/60 dan 16 sudut, identitas dasar, rasio tangen dan pembatasan, tanda kuadran, tinggi/kemiringan/garis/pantulan.",
+    "assessment": "36 latihan,10 evaluasi,46 pembahasan terpisah;16 nilai sudut baku,12 reduksi independen dan audit argumen."
+  },
+  "PC07.04": {
+    "source_pages": "R1 §§11.2–11.3 hlm. 252–266; R7 VI §1 hlm. 273–289",
+    "manuscript": [
+      {
+        "path": "books/precalculus/ch07-01b-trig-graphs.md",
+        "heading": "1. Hubungan lingkaran satuan dengan grafik sinus dan kosinus"
+      },
+      {
+        "path": "books/precalculus/ch07-01b-trig-graphs.md",
+        "heading": "2. Simetri dan periode positif terkecil"
+      }
+    ],
+    "audit": "R1 §§11.2–11.3, R7 VI §1; domain/citra/nol, variasi geometris, paritas, periode dan bukti periode positif terkecil dari titik ekstrem.",
+    "assessment": "47 latihan,10 evaluasi,57 pembahasan;210 cek numerik/tanda/identitas independen."
+  },
+  "PC07.05": {
+    "source_pages": "R1 §§11.4–11.5 hlm. 266–277; R4 Ch4 hlm. 60–65",
+    "manuscript": [
+      {
+        "path": "books/precalculus/ch07-01b-trig-graphs.md",
+        "heading": "3. Tangen dan kotangen"
+      },
+      {
+        "path": "books/precalculus/ch07-01b-trig-graphs.md",
+        "heading": "4. Sekan dan kosekan sebagai kebalikan nilai"
+      },
+      {
+        "path": "books/precalculus/ch07-01b-trig-graphs.md",
+        "heading": "5. Sifat sketsa yang dapat dibuktikan dan penggunaan sederhana"
+      }
+    ],
+    "audit": "R1 §§11.4–11.5, R4 Ch4 aktual, termasuk p270 kot versi terbatas dibedakan dari cos/sin. Semua fungsi domain/citra/nol/periode, monoton bertanda dan asimtot satu sisi melalui estimasi, resiprokal vs invers, identitas kuadrat bersyarat, keluarga aplikasi.",
+    "assessment": "47 latihan,10 evaluasi,57 pembahasan;210 cek numerik/tanda/identitas independen."
+  },
+  "PC07.06": {
+    "source_pages": "R4 Ch4 hlm. 60–74; R7 VI §1 hlm. 273–289",
+    "manuscript": [
+      {
+        "path": "books/precalculus/ch07-01c-periodic-models.md",
+        "heading": "1. Model sinus dengan empat parameter"
+      },
+      {
+        "path": "books/precalculus/ch07-01c-periodic-models.md",
+        "heading": "2. Menghitung periode dan frekuensi dengan syarat yang tepat"
+      },
+      {
+        "path": "books/precalculus/ch07-01c-periodic-models.md",
+        "heading": "3. Fase, geseran horizontal, dan bentuk yang ekuivalen"
+      },
+      {
+        "path": "books/precalculus/ch07-01c-periodic-models.md",
+        "heading": "4. Menggambar satu siklus dengan lima titik"
+      }
+    ],
+    "audit": "R4 Ch4 dan R7 VI §1; amplitudo absolut, periode minimal dan kasus A/B nol, fase tanda dan satuan, parameter ekuivalen, garis dasar/citra dan lima titik sketsa.",
+    "assessment": "45 latihan,10 evaluasi,55 pembahasan terpisah;4.017 cek eksak fase/periode/sampling dan 613 cek numerik."
+  },
+  "PC07.07": {
+    "source_pages": "R1 §§11.4–11.6 hlm. 266–280; R7 VI §1 hlm. 273–289",
+    "manuscript": [
+      {
+        "path": "books/precalculus/ch07-01c-periodic-models.md",
+        "heading": "5. Menyusun model dari data maksimum dan minimum"
+      },
+      {
+        "path": "books/precalculus/ch07-01c-periodic-models.md",
+        "heading": "6. Dari rotasi ke model periodik"
+      },
+      {
+        "path": "books/precalculus/ch07-01c-periodic-models.md",
+        "heading": "7. Pengamatan berkala, ambiguitas, dan keterbatasan model"
+      }
+    ],
+    "audit": "R1 §§11.4–11.6 dan R7 VI §1; penaksiran dari ekstremum berurutan dan arah, rotasi dan model periodik, model harmoni, asumsi parameter, alias sampling dan data berhingga tidak menentukan model unik.",
+    "assessment": "45 latihan,10 evaluasi,55 pembahasan terpisah;4.017 cek eksak fase/periode/sampling dan 613 cek numerik."
+  },
+  "PC07.08": {
+    "source_pages": "R4 Ch4 hlm. 60–65; R7 VI §1 hlm. 273–289",
+    "manuscript": [
+      {
+        "path": "books/precalculus/ch07-01c-periodic-models.md",
+        "heading": "8. Komposisi sinus dan perubahan bentuk osilasi"
+      },
+      {
+        "path": "books/precalculus/ch07-01c-periodic-models.md",
+        "heading": "9. Osilasi rapat dan selubung grafik"
+      }
+    ],
+    "audit": "R4 Ch4, R7 VI §1; domain komposisi, sin² vs sin(x²) dan bukti nonperiodik, osilasi sin(1/x), selubung dan peredaman dengan ketaksamaan toleransi; kalkulus formal ditunda.",
+    "assessment": "45 latihan,10 evaluasi,55 pembahasan terpisah;4.017 cek eksak fase/periode/sampling dan 613 cek numerik."
+  },
+  "PC07.09": {
+    "source_pages": "R1 §§11.1–11.6 hlm. 249–280; R4 Ch4 hlm. 60–74",
+    "manuscript": [
+      {
+        "path": "books/precalculus/ch07-01d-mastery.md",
+        "heading": "2. Soal utama (24 soal)"
+      },
+      {
+        "path": "books/precalculus/ch07-01d-mastery.md",
+        "heading": "3. Soal tantangan opsional"
+      },
+      {
+        "path": "books/precalculus/ch07-01d-mastery.md",
+        "heading": "4. Pembahasan Bagian A"
+      },
+      {
+        "path": "books/precalculus/ch07-01d-mastery.md",
+        "heading": "8. Pembahasan tantangan opsional"
+      },
+      {
+        "path": "books/precalculus/ch07-01d-mastery.md",
+        "heading": "9. Penilaian dan rencana pemulihan"
+      }
+    ],
+    "audit": "R1 §§11.1–11.6 aktual, R4 Ch4, R7 VI §1; penilaian terpadu radian/sektor, polar/koordinat, tanda dan nilai eksak, semua fungsi trig domain/citra/sekitar kutub, periode dan fase termasuk degenerasi, estimasi model, komposisi, selubung/aliasing; ambang 77/96 dan 17/24 per kelompok.",
+    "assessment": "24 soal utama+4 tantangan, semua pembahasan terpisah;108 cek numerik identitas dan nilai, audit domain/bukti."
   }
 }

@@ -1,6 +1,6 @@
 # Audit cakupan Precalculus
 
-**Kurikulum versi PC-v1: 148 unit unik dalam 11 bab, termasuk 11 evaluasi integratif. 83/148 unit memiliki naskah dan bukti yang tercatat.**
+**Kurikulum versi PC-v1: 148 unit unik dalam 11 bab, termasuk 11 evaluasi integratif. 92/148 unit memiliki naskah dan bukti yang tercatat.**
 
 Angka ini adalah penyebut **unit pedagogis yang dirancang khusus untuk Precalculus**, bukan jumlah seksi dari seluruh buku sumber, jumlah halaman, atau bukti penguasaan pembaca. Satu unit merupakan satu kelompok konsep, metode, pembuktian atau keluarga latihan yang dinilai sebagai satu sasaran. Tidak menghitung ulang 255 entri Basic Math ataupun materi Calculus I/II.
 
@@ -16,12 +16,12 @@ Unit terbit memiliki rujukan halaman, judul bagian naskah dan audit nyata dalam 
 | PC04 — Polinomial, kuadrat dan interpolasi | 10 | 10 | 0 |
 | PC05 — Fungsi rasional dan perilaku dekat batas | 10 | 10 | 0 |
 | PC06 — Eksponensial, logaritma dan pertumbuhan | 9 | 9 | 0 |
-| PC07 — Trigonometri sebagai fungsi berkala | 9 | 0 | 9 |
+| PC07 — Trigonometri sebagai fungsi berkala | 9 | 9 | 0 |
 | PC08 — Identitas trig, cabang invers dan persamaan | 9 | 0 | 9 |
 | PC09 — Konik, polar, parametrik dan geometri fungsi | 16 | 0 | 16 |
 | PC10 — Kompleks, barisan dan jumlah parsial | 17 | 0 | 17 |
 | PC11 — Gerbang menuju analisis dan kesiapan Calculus I | 14 | 0 | 14 |
-| **Total** | **148** | **83** | **65** |
+| **Total** | **148** | **92** | **56** |
 
 Kolom tingkat: **sintesis** menghubungkan keterampilan Basic Math, **pendalaman** menambah metode dan pembuktian, **asesmen** mengintegrasikan sasaran bab dengan soal baru dan pembahasan. Asesmen integratif tidak dihitung telah selesai hanya karena latihan bagian A/B tersedia.
 
@@ -144,15 +144,15 @@ Kolom tingkat: **sintesis** menghubungkan keterampilan Basic Math, **pendalaman*
 
 | ID | Sasaran | Tingkat | Sumber cetak | Status |
 |---|---|---|---|---|
-| PC07.01 | Ukuran sudut, derajat–radian dan luas sektor | pendalaman | R1 §11.1 hlm. 249–252; R7 VI §1 hlm. 273–289 | Terbuka |
-| PC07.02 | Lingkaran satuan, orientasi, sudut negatif dan reduksi sudut | sintesis | R1 §§11.1–11.3 hlm. 249–266 | Terbuka |
-| PC07.03 | Nilai sinus/kosinus dan tangen dari geometri serta rasio | sintesis | R1 §§11.2–11.4 hlm. 252–272 | Terbuka |
-| PC07.04 | Domain, citra, nol dan periodisitas sinus/kosinus | pendalaman | R1 §§11.2–11.3 hlm. 252–266; R7 VI §1 hlm. 273–289 | Terbuka |
-| PC07.05 | Tangen, fungsi kebalikan nilai trig dan asimtot | pendalaman | R1 §§11.4–11.5 hlm. 266–277; R4 Ch4 hlm. 60–65 | Terbuka |
-| PC07.06 | Transformasi amplitudo, periode, fase dan translasi vertikal | pendalaman | R4 Ch4 hlm. 60–74; R7 VI §1 hlm. 273–289 | Terbuka |
-| PC07.07 | Model berkala, estimasi parameter dan penafsiran batas | pendalaman | R1 §§11.4–11.6 hlm. 266–280; R7 VI §1 hlm. 273–289 | Terbuka |
-| PC07.08 | Komposisi trig, osilasi dan selubung grafik | pendalaman | R4 Ch4 hlm. 60–65; R7 VI §1 hlm. 273–289 | Terbuka |
-| PC07.09 | Evaluasi radian, grafik, fase dan domain trig | asesmen | R1 §§11.1–11.6 hlm. 249–280; R4 Ch4 hlm. 60–74 | Terbuka |
+| PC07.01 | Ukuran sudut, derajat–radian dan luas sektor | pendalaman | R1 §11.1 hlm. 249–252; R7 VI §1 hlm. 273–289 | Terbit: [PC7.1 A](ch07-01a-unit-circle.md) |
+| PC07.02 | Lingkaran satuan, orientasi, sudut negatif dan reduksi sudut | sintesis | R1 §§11.1–11.3 hlm. 249–266 | Terbit: [PC7.1 A](ch07-01a-unit-circle.md) |
+| PC07.03 | Nilai sinus/kosinus dan tangen dari geometri serta rasio | sintesis | R1 §§11.2–11.4 hlm. 252–272 | Terbit: [PC7.1 A](ch07-01a-unit-circle.md) |
+| PC07.04 | Domain, citra, nol dan periodisitas sinus/kosinus | pendalaman | R1 §§11.2–11.3 hlm. 252–266; R7 VI §1 hlm. 273–289 | Terbit: [PC7.1 B](ch07-01b-trig-graphs.md) |
+| PC07.05 | Tangen, fungsi kebalikan nilai trig dan asimtot | pendalaman | R1 §§11.4–11.5 hlm. 266–277; R4 Ch4 hlm. 60–65 | Terbit: [PC7.1 B](ch07-01b-trig-graphs.md) |
+| PC07.06 | Transformasi amplitudo, periode, fase dan translasi vertikal | pendalaman | R4 Ch4 hlm. 60–74; R7 VI §1 hlm. 273–289 | Terbit: [PC7.1 C](ch07-01c-periodic-models.md) |
+| PC07.07 | Model berkala, estimasi parameter dan penafsiran batas | pendalaman | R1 §§11.4–11.6 hlm. 266–280; R7 VI §1 hlm. 273–289 | Terbit: [PC7.1 C](ch07-01c-periodic-models.md) |
+| PC07.08 | Komposisi trig, osilasi dan selubung grafik | pendalaman | R4 Ch4 hlm. 60–65; R7 VI §1 hlm. 273–289 | Terbit: [PC7.1 C](ch07-01c-periodic-models.md) |
+| PC07.09 | Evaluasi radian, grafik, fase dan domain trig | asesmen | R1 §§11.1–11.6 hlm. 249–280; R4 Ch4 hlm. 60–74 | Terbit: [PC7.1 D](ch07-01d-mastery.md) |
 
 ### PC08 — Identitas trig, cabang invers dan persamaan
 

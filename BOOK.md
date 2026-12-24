@@ -81509,6 +81509,2818 @@ Paket evaluasi ini disusun secara orisinal untuk Math-Machine. Pemilihan nilai n
 
 Paket ini tidak membuktikan konstruksi penuh pangkat real, kesetaraan definisi limit dan deret $e$, atau teorema turunan eksponensial dan logaritma. Bagian tersebut tetap ada pada checkpoint limit dan kalkulus yang relevan. Evaluasi ini menguji pemakaian hasil yang tersedia saat ini beserta syarat serta batasnya.
 
+### Bab PC 7.1 A — Sudut berarah dan lingkaran satuan
+
+Pada Basic Math kita mempelajari sudut, kesebangunan segitiga, Teorema Pythagoras, lingkaran, dan rotasi. Sekarang kita menyatukan pengetahuan itu untuk memahami fungsi sinus, kosinus, dan tangen.
+
+Tujuan kita bukan menghafal tabel trigonometri tanpa alasan. Kita akan membangun hubungan antara sudut, panjang busur, posisi titik pada lingkaran, dan perbandingan sisi segitiga. Setelah hubungan itu terbentuk, nilai trigonometri menjadi konsekuensi dari geometri.
+
+#### 1. Sudut berarah, derajat, dan radian
+
+**Kredit sumber:** R1, Serge Lang, *Basic Mathematics* (1971), §11.1 hlm. cetak 249–252 (PDF 265–268). R7, Courant–Robbins, revisi Ian Stewart, *What Is Mathematics?* edisi kedua (1996), Bab VI §1 hlm. 273–289 (PDF 298–314), khususnya pembahasan ukuran radian.
+
+Trigonometri, dari akar Yunani *trigonon* (segitiga) dan *metron* (ukuran), mula-mula menghubungkan ukuran sudut dan sisi segitiga. Dalam pendekatan modern, kita dapat menggunakan lingkaran untuk memperluas hubungan itu ke sudut yang tidak terbatas pada segitiga lancip.
+
+##### 1.1 Dari besar bukaan ke rotasi
+
+Dua sinar dengan titik pangkal sama membentuk suatu sudut. Jika kita hanya ingin menyatakan besar bukaan yang lebih kecil di antara keduanya, ukuran antara nol dan $180^\circ$ sering memadai.
+
+Tetapi bayangkan roda yang berputar. Setelah satu putaran penuh, arahnya kembali ke arah semula. Apakah itu berarti roda tidak pernah berputar? Tidak. Sudut sebagai rotasi menyimpan informasi arah dan besar perputaran yang telah terjadi.
+
+Kita memilih konvensi berikut ketika melihat bidang koordinat standar, dengan sumbu $x$ positif ke kanan dan sumbu $y$ positif ke atas:
+
+- Sinar awal berada pada sumbu $x$ positif.
+- Putaran berlawanan arah jarum jam diberi tanda positif.
+- Putaran searah jarum jam diberi tanda negatif.
+
+Sebagai contoh, $90^\circ$ membawa sinar awal ke sumbu $y$ positif. Sudut $-90^\circ$ membawa sinar awal ke sumbu $y$ negatif. Sudut $450^\circ$ sama dengan satu putaran penuh ditambah $90^\circ$, sehingga sinar akhirnya sama dengan sudut $90^\circ$.
+
+Keduanya mempunyai **sudut rotasi** yang berbeda, tetapi sinar akhir yang sama. Trigonometri akan memetakan keduanya ke koordinat lingkaran yang sama.
+
+Konvensi ini harus diperjelas ketika membaca sistem koordinat lain. Di sebagian sistem grafis, sumbu vertikal mengarah ke bawah layar; sebuah rotasi yang terlihat berlawanan orientasi di layar tidak otomatis mengubah definisi standar matematika di sini.
+
+##### 1.2 Derajat sebagai pembagian putaran
+
+Sistem derajat membagi satu putaran penuh menjadi 360 bagian sama.
+
+```math
+1\text{ putaran}=360^\circ.
+```
+
+Dengan demikian seperempat putaran adalah $90^\circ$, setengah putaran $180^\circ$, dan tiga perempat putaran $270^\circ$.
+
+Kata *degree* berkaitan dengan akar Latin *gradus*, langkah atau tingkatan. Riwayat historis pemilihan 360 tidak diperlukan untuk definisinya; dalam matematika kita menggunakan konvensi bahwa setiap derajat mewakili satu dari 360 bagian putaran.
+
+##### 1.3 Radian melalui panjang busur
+
+Ambil sebuah lingkaran berpusat di titik sudut, dengan jari-jari $r>0$. Untuk suatu bukaan sudut yang tidak melebihi satu putaran, misalkan panjang busur yang dipilih adalah $s$.
+
+Ukuran radian sudut ditentukan oleh perbandingan:
+
+```math
+\boxed{\theta=\frac{s}{r}.}
+```
+
+Kata *radian* berhubungan dengan *radius*, yang menelusuri Latin *radius*, jari-jari atau sinar. Ukuran radian berasal dari perbandingan panjang busur terhadap jari-jari, bukan langsung dari panjang busur semata.
+
+Jika jari-jari dilipatgandakan dengan faktor $k>0$ sementara sudut dipertahankan, panjang busur juga dikalikan faktor $k$. Maka rasio tidak berubah:
+
+```math
+\frac{ks}{kr}=\frac{s}{r}.
+```
+
+Itulah alasan ukuran radian merupakan ukuran sudut yang tidak bergantung pada ukuran lingkaran.
+
+Contoh: sebuah busur panjang enam sentimeter pada lingkaran berjari-jari empat sentimeter mewakili sudut $6/4=3/2$ radian. Jika lingkaran diperbesar tiga kali, panjang busur menjadi 18 cm dan jari-jari 12 cm. Rasio tetap $3/2$.
+
+Radian mempunyai satuan dimensi fisik panjang dibagi panjang, sehingga tak berdimensi, meskipun simbol rad sering ditulis untuk menandai bahwa angka tersebut adalah ukuran sudut.
+
+##### 1.4 Satu putaran dan konversi satuan
+
+Keliling lingkaran berjari-jari $r$ adalah $2\pi r$. Maka ukuran radian satu putaran penuh:
+
+```math
+\frac{2\pi r}{r}=2\pi.
+```
+
+Karena sebelumnya satu putaran didefinisikan $360^\circ$, kita memperoleh:
+
+```math
+360^\circ=2\pi\ \text{rad},\qquad
+180^\circ=\pi\ \text{rad}.
+```
+
+Oleh sebab itu, konversi dilakukan dengan hubungan proporsi:
+
+```math
+\theta_{\mathrm{rad}}
+=\theta_{\mathrm{deg}}\frac{\pi}{180},
+\qquad
+\theta_{\mathrm{deg}}
+=\theta_{\mathrm{rad}}\frac{180}{\pi}.
+```
+
+Contoh konversi $-135^\circ$ ke radian:
+
+```math
+-135\frac{\pi}{180}=-\frac{3\pi}{4}.
+```
+
+Contoh konversi $7\pi/10$ radian ke derajat:
+
+```math
+\frac{7\pi}{10}\frac{180}{\pi}=126.
+```
+
+Tanda negatif tetap dipertahankan karena konversi mengubah satuan, bukan arah rotasi.
+
+Kecuali tertulis simbol derajat, angka yang dimasukkan ke fungsi trigonometri dalam bab matematika ini dibaca sebagai radian. $\sin(30)$ tidak sama dengan $\sin(30^\circ)$. Ini bukan perbedaan rumus sinus, melainkan perbedaan besar sudut yang dimasukkan.
+
+##### 1.5 Luas sektor dan kesetaraan dua pendekatan radian
+
+Sektor adalah bagian cakram yang dibatasi dua jari-jari dan busur di antaranya. Kata *sektor* menelusuri Latin *secare*, memotong. Luas seluruh cakram adalah $\pi r^2$.
+
+Dalam buku R1, ukuran radian diperkenalkan melalui perbandingan luas sektor terhadap luas cakram. Kita dapat menghubungkannya dengan ukuran melalui busur.
+
+Untuk sudut biasa $0\le\theta\le2\pi$, kedua rasio berikut menyatakan bagian dari satu putaran:
+
+```math
+\frac{s}{2\pi r}=\frac{A}{\pi r^2}.
+```
+
+Alasan kesamaan ini berasal dari geometri ukuran. Bagi lingkaran menjadi $N$ sektor bersudut sama. Rotasi membawa setiap sektor ke sektor lain, sehingga panjang busurnya sama dan luas sektornya sama. Untuk $j$ bagian dari $N$ bagian, panjang busur dan luas sektor sama-sama mempunyai bagian $j/N$ dari keseluruhan.
+
+Untuk sembarang bukaan, bagian putarannya dapat diapit dengan pembagian rasional $j/N$ dan $(j+1)/N$. Panjang busur dan luas sektor tidak menurun ketika sektor diperbesar. Maka kedua rasio ukurannya terletak di dalam interval yang sama dengan lebar $1/N$ untuk setiap $N$ yang dipilih. Jika kedua rasio berbeda sebesar suatu bilangan positif, pilih $N$ dengan $1/N$ lebih kecil dari selisih itu; kontradiksi. Di sini kita menggunakan sifat keadditifan, monotonisitas, dan invariansi rotasi dari ukuran panjang dan luas yang telah dipelajari.
+
+Karena $s=r\theta$, rasio sektor adalah $\theta/(2\pi)$. Maka:
+
+```math
+\boxed{s=r\theta,\qquad
+A=\frac12r^2\theta.}
+```
+
+Kedua rumus ini menggunakan nilai $\theta$ dalam **radian**.
+
+Jika sudut diberi dalam derajat, gunakan konversi terlebih dahulu atau rumus ekuivalen:
+
+```math
+s=\frac{\theta_{\mathrm{deg}}}{360}\,2\pi r,
+\qquad
+A=\frac{\theta_{\mathrm{deg}}}{360}\,\pi r^2.
+```
+
+Contoh: untuk lingkaran berjari-jari enam meter dan sudut $150^\circ$, sudut radian adalah $5\pi/6$. Maka panjang busur $5\pi$ meter dan luas sektor $15\pi$ meter persegi.
+
+Untuk rotasi berarah yang melampaui satu putaran, rumus $r\theta$ dapat dipakai sebagai perpindahan busur bertanda (dan $r|\theta|$ sebagai panjang lintasan total jika gerak selalu dalam arah tersebut). Tetapi sektor biasa dalam satu cakram tidak memiliki luas negatif, dan tidak menjadi lebih luas dari cakram hanya karena roda melewati tempat yang sama kembali. Rumus luas biasa di atas diterapkan pada besar bukaan sektor $0\le\theta\le2\pi$; interpretasi luas yang dihitung berulang harus dinyatakan terpisah.
+
+#### 2. Lingkaran satuan, koordinat, dan reduksi sudut
+
+**Kredit sumber:** R1 §§11.1–11.3 hlm. 249–266 (PDF 265–282). R7 VI §1 hlm. 273–289 untuk hubungan fungsi dan representasi grafik.
+
+Lingkaran satuan adalah himpunan semua titik yang berjarak satu dari titik asal:
+
+```math
+x^2+y^2=1.
+```
+
+Bayangkan sebuah sinar yang mula-mula mengarah ke $(1,0)$. Putar sinar itu sebesar sudut berarah $\theta$. Sinar akhirnya memotong lingkaran satuan pada tepat satu titik.
+
+Kita menamai koordinat titik tersebut:
+
+```math
+P_\theta=(\cos\theta,\sin\theta).
+```
+
+Dengan kata lain, **kosinus** adalah koordinat mendatar dan **sinus** adalah koordinat vertikal dari titik lingkaran satuan.
+
+Istilah *sinus* memiliki riwayat penamaan melalui penerjemahan tradisi astronomi dan geometri ke Latin; kata Latin *sinus* memiliki makna lekukan. Kata *cosine* merujuk pada sinus sudut komplemen. Riwayat kata membantu kita mengingat hubungan istilah, tetapi definisinya dalam pembahasan ini adalah koordinat tadi. Istilah *tangent* di bagian berikutnya berhubungan dengan Latin *tangere*, menyentuh.
+
+##### 2.1 Mengapa jari-jari satu memudahkan?
+
+Ambil titik $Q=(a,b)\ne(0,0)$ pada sinar akhir dari sudut tertentu. Panjang vektor dari asal ke titik itu adalah:
+
+```math
+r=\sqrt{a^2+b^2}>0.
+```
+
+Bagi kedua koordinat dengan $r$ untuk membuat titik baru pada sinar yang sama:
+
+```math
+P=\left(\frac ar,\frac br\right).
+```
+
+Karena $(a/r)^2+(b/r)^2=1$, titik $P$ berada pada lingkaran satuan.
+
+Dengan demikian:
+
+```math
+\cos\theta=\frac ar,\qquad
+\sin\theta=\frac br.
+```
+
+Jika kita memilih titik lain pada sinar yang sama, koordinatnya adalah $(ka,kb)$ untuk suatu $k>0$. Panjang vektornya $kr$, sehingga kedua rasio tidak berubah.
+
+Perhatikan syarat $k>0$. Faktor negatif memindahkan titik ke sinar yang berlawanan arah dan umumnya mengubah sinus serta kosinus. Panjang vektor juga selalu tidak negatif, jadi pada faktor negatif kita tidak boleh begitu saja menyederhanakan $\sqrt{k^2}$ menjadi $k$.
+
+Contoh: sinar menuju titik $Q=(-6,8)$ mempunyai panjang sepuluh. Titik pada lingkaran satuan adalah $(-3/5,4/5)$. Jadi kosinus negatif tiga per lima, dan sinus positif empat per lima.
+
+##### 2.2 Tanda pada empat kuadran
+
+Gunakan tanda koordinat pada bidang standar.
+
+| Kuadran | Tanda kosinus | Tanda sinus |
+| --- | --- | --- |
+| I | positif | positif |
+| II | negatif | positif |
+| III | negatif | negatif |
+| IV | positif | negatif |
+
+Jika titik berada tepat pada salah satu sumbu, ia tidak termasuk interior kuadran. Salah satu koordinatnya nol.
+
+Empat titik sumbu yang penting:
+
+| Sudut dalam radian | Koordinat pada lingkaran satuan |
+| --- | --- |
+| $0$ | $(1,0)$ |
+| $\pi/2$ | $(0,1)$ |
+| $\pi$ | $(-1,0)$ |
+| $3\pi/2$ | $(0,-1)$ |
+| $2\pi$ | $(1,0)$ |
+
+Urutan koordinat selalu kosinus kemudian sinus. Ini dapat diingat dengan memeriksa sudut nol: titiknya $(1,0)$, jadi $\cos0=1$ dan $\sin0=0$.
+
+##### 2.3 Identitas dari persamaan lingkaran
+
+Karena $P_\theta$ berada pada lingkaran satuan, koordinatnya memenuhi:
+
+```math
+\boxed{\cos^2\theta+\sin^2\theta=1.}
+```
+
+Notasi $\sin^2\theta$ berarti $(\sin\theta)^2$, bukan $\sin(\theta^2)$. Hal yang sama berlaku bagi kosinus.
+
+Identitas ini berlaku bagi semua sudut real. Ia tidak muncul dari kebetulan tabel nilai, tetapi dari persamaan lingkaran satuan.
+
+Akibatnya $|\sin\theta|\le1$ dan $|\cos\theta|\le1$. Sebagai contoh, tidak mungkin ada sudut real dengan $\sin\theta=5/4$.
+
+Jika $\cos\theta=-4/5$, identitas memberi $\sin^2\theta=9/25$, sehingga $\sin\theta=\pm3/5$. Kedua tanda perlu dipertimbangkan. Jika sudut berada di kuadran II, pilih positif; jika berada di kuadran III, pilih negatif.
+
+##### 2.4 Reduksi sudut dan arah yang sama
+
+Karena satu putaran penuh adalah $2\pi$, untuk setiap $\theta\in\mathbb R$ kita dapat menuliskan:
+
+```math
+\theta=2\pi k+\phi,\qquad k\in\mathbb Z,\quad
+0\le\phi<2\pi.
+```
+
+Dengan sifat bagian bulat, pilih $k=\lfloor\theta/(2\pi)\rfloor$. Lalu $\phi=\theta-2\pi k$ berada di selang setengah terbuka yang ditentukan. Nilai $\phi$ tunggal: dua nilai di selang itu tidak dapat berbeda sebesar kelipatan $2\pi$ yang bukan nol.
+
+Rotasi sebanyak $2\pi k$ tidak mengubah sinar akhir. Jadi:
+
+```math
+\cos\theta=\cos\phi,\qquad
+\sin\theta=\sin\phi.
+```
+
+Contoh: $\theta=29\pi/6$. Karena $29\pi/6=4\pi+5\pi/6$, sudut sisanya $5\pi/6$.
+
+Untuk sudut negatif, pilih kelipatan putaran dengan hati-hati. Misalnya:
+
+```math
+-\frac{7\pi}4=-2\pi+\frac\pi4.
+```
+
+Sinar akhirnya berada di kuadran I, walaupun arah rotasi awal searah jarum jam.
+
+Ini memperkenalkan periodisitas dasar sinus dan kosinus. Pembuktian periode positif terkecil, citra lengkap dan analisis grafik fungsi akan kita dalami pada PC07.04. Di sini kita menggunakan pengulangan $2\pi$ untuk menyederhanakan sudut.
+
+##### 2.5 Pencerminan sudut negatif dan rotasi seperempat putaran
+
+Sinar dengan sudut $-\theta$ merupakan pencerminan sinar dengan sudut $\theta$ terhadap sumbu mendatar. Jika koordinat titik pertama adalah $(a,b)$, pencerminan menghasilkan $(a,-b)$.
+
+Maka:
+
+```math
+\cos(-\theta)=\cos\theta,\qquad
+\sin(-\theta)=-\sin\theta.
+```
+
+Kosinus adalah fungsi genap dan sinus fungsi ganjil. Ini bukan dugaan dari gambar gelombang; koordinat pencerminan memberi buktinya.
+
+Jika sinar diputar dengan tambahan $\pi/2$ berlawanan arah jarum jam, titik $(a,b)$ berubah menjadi $(-b,a)$. Ini adalah rotasi seperempat putaran yang telah dipelajari dalam Basic Math.
+
+Akibatnya:
+
+```math
+\begin{aligned}
+\cos(\theta+\pi/2)&=-\sin\theta,\\
+\sin(\theta+\pi/2)&=\cos\theta.
+\end{aligned}
+```
+
+Rotasi balik menghasilkan pasangan $(b,-a)$, sehingga $\cos(\theta-\pi/2)=\sin\theta$ dan $\sin(\theta-\pi/2)=-\cos\theta$.
+
+Kita belum menurunkan rumus penjumlahan umum. Yang telah kita gunakan hanya rotasi khusus yang koordinatnya diketahui secara langsung.
+
+##### 2.6 Koordinat polar sebagai perpanjangan gagasan ini
+
+Titik di bidang dapat dinyatakan menggunakan jarak dari asal dan arah. Inilah **koordinat polar**; kata *polar* berkaitan dengan *pole*, titik kutub atau acuan.
+
+Untuk $r\ge0$, tuliskan:
+
+```math
+(x,y)=(r\cos\theta,r\sin\theta).
+```
+
+Jika $(x,y)\ne(0,0)$, jaraknya ditentukan secara tunggal sebagai $r=\sqrt{x^2+y^2}$, dan arahnya ditentukan sampai kelipatan $2\pi$.
+
+Contoh: titik $(-2,2\sqrt3)$ mempunyai jarak empat. Kosinus sudutnya $-1/2$ dan sinusnya $\sqrt3/2$. Dari tanda koordinat dan nilai geometris yang akan segera kita turunkan, sudut dalam $[0,2\pi)$ adalah $2\pi/3$.
+
+Jadi satu pilihan koordinat polar adalah $(4,2\pi/3)$. Sudutnya juga boleh ditambah atau dikurangi kelipatan $2\pi$.
+
+Pada titik asal, $r=0$. Setiap sudut memberikan koordinat Kartesius $(0,0)$ melalui rumus di atas, tetapi arah titik asal sendiri tidak unik. Jangan membagi koordinat dengan $r$ ketika $r=0$.
+
+#### 3. Nilai eksak dari geometri segitiga
+
+**Kredit sumber:** R1 §§11.2–11.4 hlm. 252–272 (PDF 268–288); akhir hlm. 272 memulai §11.5, yang akan dibahas bersama identitas penjumlahan di domain terkait.
+
+Sinus dan kosinus didefinisikan untuk segala arah, tetapi beberapa nilai eksaknya mudah diperoleh dari segitiga siku-siku yang telah kita kenal.
+
+##### 3.1 Sudut lancip dan rasio sisi
+
+Untuk sudut lancip $\theta$ di segitiga siku-siku, sebut panjang sisi yang berada di hadapan sudut sebagai $a$, kaki yang bersebelahan dengannya sebagai $b$, dan hipotenusa sebagai $c$.
+
+Letakkan titik sudut di asal dan kaki bersebelahan pada sumbu mendatar positif. Titik ujung hipotenusa mempunyai koordinat $(b,a)$ dan jarak $c$ dari asal.
+
+Dari definisi sebelumnya:
+
+```math
+\sin\theta=\frac ac,\qquad
+\cos\theta=\frac bc.
+```
+
+Hipotenusa adalah sisi yang berhadapan dengan sudut siku-siku. Kata *hypotenuse* menelusuri istilah Yunani yang berarti sisi yang membentang di bawah sudut. Sisi “berhadapan” dan “bersebelahan” bergantung pada sudut lancip yang sedang ditanyakan, bukan nama tetap untuk kedua kaki.
+
+Jika segitiga diperbesar tanpa mengubah sudut, panjang semua sisi berubah dengan faktor yang sama. Rasio tetap. Inilah hubungan langsung dengan kesebangunan yang sudah kita pelajari.
+
+Untuk sudut di luar kuadran I, panjang sisi segitiga tetap positif, tetapi sinus dan kosinus dapat negatif. Kita menerapkan rasio sisi pada sudut acuan lancip dan mengambil tanda dari kuadran atau koordinat berarah.
+
+##### 3.2 Sudut 45 derajat
+
+Ambil segitiga siku-siku sama kaki dengan kedua kaki panjang satu. Kedua sudut lancip sama besar; jumlahnya $90^\circ$, sehingga masing-masing $45^\circ=\pi/4$.
+
+Teorema Pythagoras memberi hipotenusa:
+
+```math
+c=\sqrt{1^2+1^2}=\sqrt2.
+```
+
+Maka:
+
+```math
+\sin(\pi/4)=\cos(\pi/4)=\frac1{\sqrt2}
+=\frac{\sqrt2}{2}.
+```
+
+Rasionalisasi penyebut terakhir hanya mengubah bentuk ekspresi, bukan nilainya.
+
+##### 3.3 Sudut 30 dan 60 derajat
+
+Ambil segitiga sama sisi dengan panjang sisi dua. Tinggi dari satu titik sudut ke titik tengah sisi di hadapannya membaginya menjadi dua segitiga siku-siku yang kongruen. Kaki terpendek panjang satu, hipotenusa panjang dua, dan kaki yang lain:
+
+```math
+\sqrt{2^2-1^2}=\sqrt3.
+```
+
+Sudut pada puncak yang dibagi dua adalah $30^\circ=\pi/6$; sudut di kaki segitiga yang bukan siku-siku adalah $60^\circ=\pi/3$.
+
+Untuk sudut $30^\circ$, sisi di hadapannya panjang satu dan sisi di sebelah panjang $\sqrt3$. Maka:
+
+```math
+\sin(\pi/6)=1/2,\qquad
+\cos(\pi/6)=\sqrt3/2.
+```
+
+Untuk sudut $60^\circ$, peran kedua kaki bertukar.
+
+```math
+\sin(\pi/3)=\sqrt3/2,\qquad
+\cos(\pi/3)=1/2.
+```
+
+##### 3.4 Tabel sudut dasar
+
+Tabel ini meringkas hasil yang telah diturunkan, ditambah nilai pada sumbu.
+
+| Sudut (derajat) | Sudut (radian) | Sinus | Kosinus |
+| --- | --- | --- | --- |
+| $0^\circ$ | $0$ | $0$ | $1$ |
+| $30^\circ$ | $\pi/6$ | $1/2$ | $\sqrt3/2$ |
+| $45^\circ$ | $\pi/4$ | $\sqrt2/2$ | $\sqrt2/2$ |
+| $60^\circ$ | $\pi/3$ | $\sqrt3/2$ | $1/2$ |
+| $90^\circ$ | $\pi/2$ | $1$ | $0$ |
+
+Jangan menghafal urutan tanpa memeriksa sumbu. Ketika sudut bergerak dari nol ke seperempat putaran pada lingkaran satuan, koordinat titik mendatar berpindah dari satu ke nol, dan koordinat vertikal dari nol ke satu. Ini menolong memeriksa apakah sinus dan kosinus tertukar.
+
+##### 3.5 Sudut acuan di kuadran lain
+
+**Sudut acuan** adalah besar sudut lancip antara sinar akhir dengan sumbu mendatar terdekat, apabila sinar tidak tepat pada sumbu. Maksudnya, kita mengukur seberapa jauh sinar tersebut dari sumbu $x$ positif atau negatif.
+
+Setelah mereduksi $\theta$ menjadi $\phi\in[0,2\pi)$, sudut acuan $\alpha$ dapat dibentuk sebagai berikut:
+
+| Posisi $\phi$ | Sudut acuan |
+| --- | --- |
+| Kuadran I | $\phi$ |
+| Kuadran II | $\pi-\phi$ |
+| Kuadran III | $\phi-\pi$ |
+| Kuadran IV | $2\pi-\phi$ |
+
+Untuk sudut tepat sumbu, gunakan nilai koordinat sumbu secara langsung, bukan meminta sudut acuan lancip yang tidak ada.
+
+Pencerminan terhadap sumbu vertikal, mendatar, atau titik asal mempertahankan besar mutlak koordinat. Oleh sebab itu, nilai mutlak sinus dan kosinus dari sudut di kuadran lain sama dengan nilai sinus dan kosinus sudut acuannya.
+
+Contoh: cari sinus dan kosinus $7\pi/6$. Sudut itu berada di kuadran III, dan acuannya $\pi/6$. Kedua koordinat bertanda negatif:
+
+```math
+\sin(7\pi/6)=-1/2,\qquad
+\cos(7\pi/6)=-\sqrt3/2.
+```
+
+Contoh sudut negatif: $-5\pi/4$ direduksi menjadi $3\pi/4$. Ini kuadran II dengan sudut acuan $\pi/4$.
+
+```math
+\sin(-5\pi/4)=\sqrt2/2,\qquad
+\cos(-5\pi/4)=-\sqrt2/2.
+```
+
+Dengan cara ini, lima nilai sudut dasar dan aturan tanda cukup untuk menghasilkan seluruh nilai standar kelipatan $\pi/6$ atau $\pi/4$.
+
+##### 3.6 Tabel koordinat standar satu putaran
+
+Berikut gabungan sudut kelipatan $30^\circ$ dan $45^\circ$. Tabel disusun dengan refleksi dari kuadran I, bukan dengan aturan hafalan baru.
+
+| Sudut derajat | Sudut radian | Kosinus | Sinus |
+| --- | --- | --- | --- |
+| $0^\circ$ | $0$ | $1$ | $0$ |
+| $30^\circ$ | $\pi/6$ | $\sqrt3/2$ | $1/2$ |
+| $45^\circ$ | $\pi/4$ | $\sqrt2/2$ | $\sqrt2/2$ |
+| $60^\circ$ | $\pi/3$ | $1/2$ | $\sqrt3/2$ |
+| $90^\circ$ | $\pi/2$ | $0$ | $1$ |
+| $120^\circ$ | $2\pi/3$ | $-1/2$ | $\sqrt3/2$ |
+| $135^\circ$ | $3\pi/4$ | $-\sqrt2/2$ | $\sqrt2/2$ |
+| $150^\circ$ | $5\pi/6$ | $-\sqrt3/2$ | $1/2$ |
+| $180^\circ$ | $\pi$ | $-1$ | $0$ |
+| $210^\circ$ | $7\pi/6$ | $-\sqrt3/2$ | $-1/2$ |
+| $225^\circ$ | $5\pi/4$ | $-\sqrt2/2$ | $-\sqrt2/2$ |
+| $240^\circ$ | $4\pi/3$ | $-1/2$ | $-\sqrt3/2$ |
+| $270^\circ$ | $3\pi/2$ | $0$ | $-1$ |
+| $300^\circ$ | $5\pi/3$ | $1/2$ | $-\sqrt3/2$ |
+| $315^\circ$ | $7\pi/4$ | $\sqrt2/2$ | $-\sqrt2/2$ |
+| $330^\circ$ | $11\pi/6$ | $\sqrt3/2$ | $-1/2$ |
+
+Pada $360^\circ=2\pi$, hasil kembali ke baris nol. Untuk melatih ingatan, sembunyikan tabel dan rekonstruksi tiap kuadran dari aturan pencerminan.
+
+#### 4. Tangen, kemiringan, dan penerapan rasio
+
+**Kredit sumber:** R1 §11.4 hlm. 266–272 (PDF 282–288). Pembahasan seluruh fungsi trigonometri resiprokal dan asimtot tangen akan dilanjutkan pada PC07.05.
+
+##### 4.1 Definisi dan masukan yang dilarang
+
+Untuk sudut yang kosinusnya tidak nol:
+
+```math
+\boxed{\tan\theta=\frac{\sin\theta}{\cos\theta}.}
+```
+
+Jika titik pada sinar akhir adalah $(a,b)$ dengan $a\ne0$, definisi ini menjadi:
+
+```math
+\tan\theta=\frac{b/r}{a/r}=\frac ba.
+```
+
+Jadi tangen menyatakan rasio antara perpindahan vertikal dan mendatar pada sinar itu.
+
+Ada juga gambaran yang menerangkan nama tangen. Garis vertikal $x=1$ menyentuh lingkaran satuan di $(1,0)$. Jika kita memperpanjang garis melalui asal dengan arah $\theta$ dan kosinusnya tidak nol, garis itu memotong $x=1$ pada titik $(1,\sin\theta/\cos\theta)$. Ordinat titik potong tersebut adalah $\tan\theta$. Pada kuadran dengan kosinus negatif, kita menggunakan garis yang diperpanjang, bukan sinar akhir saja.
+
+Jika $a=0$, sinar akhirnya vertikal dan pembagian oleh koordinat mendatar tidak dapat dilakukan. Pada lingkaran satuan, kosinus nol persis pada sudut $\pi/2$ dan $3\pi/2$ dalam satu putaran. Setelah memperhitungkan semua rotasi penuh, masukan yang dilarang adalah:
+
+```math
+\theta=\frac\pi2+k\pi,\qquad k\in\mathbb Z.
+```
+
+Tangen tidak bernilai tak hingga pada sudut yang dilarang itu; tangen **tidak terdefinisi** di sana. Perilaku tak terbatas di sekitar sudut tersebut akan dianalisis pada bab grafik.
+
+##### 4.2 Rasio pada segitiga dan nilai eksak
+
+Dalam segitiga siku-siku untuk sudut lancip:
+
+```math
+\tan\theta=\frac{\text{sisi di hadapan}}{\text{sisi bersebelahan}}.
+```
+
+Faktor hipotenusa saling membatalkan ketika sinus dibagi dengan kosinus.
+
+Untuk sudut dasar yang telah kita turunkan:
+
+| $\theta$ | $\tan\theta$ |
+| --- | --- |
+| $0$ | $0$ |
+| $\pi/6$ | $1/\sqrt3=\sqrt3/3$ |
+| $\pi/4$ | $1$ |
+| $\pi/3$ | $\sqrt3$ |
+| $\pi/2$ | tidak terdefinisi |
+
+Di kuadran I dan III, sinus dan kosinus memiliki tanda sama, sehingga tangen positif. Di kuadran II dan IV tandanya berlainan, sehingga tangen negatif.
+
+Contoh: $\tan(5\pi/6)$ berada di kuadran II dengan sudut acuan $\pi/6$, sehingga hasilnya $-\sqrt3/3$.
+
+Rotasi setengah putaran membawa titik $(a,b)$ menjadi $(-a,-b)$. Jika $a\ne0$, rasio $b/a$ tidak berubah. Maka $\tan(\theta+\pi)=\tan\theta$ pada domain yang sah. Ini membantu reduksi sudut tangen; pembuktian periode dasar secara umum akan dilakukan kemudian.
+
+##### 4.3 Menentukan sinus dan kosinus dari tangen
+
+Misalkan $\tan\theta=-3/4$. Rasio ini dapat berasal dari titik pada sinar $(4,-3)$ atau titik pada sinar yang berlawanan, $(-4,3)$.
+
+Kedua vektor panjang lima. Maka dua pasangan koordinat satuan yang mungkin:
+
+```math
+(\cos\theta,\sin\theta)
+=(4/5,-3/5)\quad\text{atau}\quad(-4/5,3/5).
+```
+
+Mengapa hanya dua kemungkinan? Tangen menentukan hubungan $\sin\theta=(-3/4)\cos\theta$. Masukkan ke identitas lingkaran satuan:
+
+```math
+\cos^2\theta+(9/16)\cos^2\theta=1.
+```
+
+Diperoleh $\cos^2\theta=16/25$, sehingga kosinus $\pm4/5$. Untuk setiap pilihannya, sinus dipaksa oleh hubungan rasio.
+
+Jika diketahui sudut berada di kuadran IV, hanya pasangan pertama sah. Informasi kuadran menghilangkan ambiguitas tanda.
+
+##### 4.4 Hubungan dengan gradien garis
+
+Sebuah garis tidak vertikal melalui asal mempunyai persamaan $y=mx$. Untuk titik $(a,b)$ di garis dengan $a\ne0$:
+
+```math
+m=\frac ba=\tan\theta
+```
+
+jika $\theta$ adalah sudut yang dibentuk sinar garis terhadap sumbu mendatar positif.
+
+Kedua sinar yang berlawanan pada garis yang sama memberikan gradien sama, karena kedua koordinat berubah tanda bersama. Garis vertikal tidak memiliki gradien real berhingga dan tangen sudut arahnya tidak terdefinisi.
+
+Untuk garis yang tidak melalui asal, gradien masih dapat dihitung menggunakan perpindahan antara dua titiknya:
+
+```math
+m=\frac{y_2-y_1}{x_2-x_1}
+```
+
+selama $x_1\ne x_2$. Gunakan vektor perpindahannya sebagai sinar dari asal. Hubungan tangen dan gradien tetap berlaku karena translasi tidak mengubah arah garis.
+
+##### 4.5 Menggunakan rasio untuk mengukur jarak
+
+Misalkan pengamat berada 18 meter secara mendatar dari kaki tiang vertikal. Ia mengukur sudut elevasi sebesar $60^\circ$ terhadap puncak tiang. Sudut elevasi adalah besar sudut dari garis mendatar ke arah pandang ke atas.
+
+Jika garis mendatar pengukuran berada 1.5 meter di atas tanah, selisih tinggi antara puncak tiang dan garis mendatar pengamat adalah:
+
+```math
+h=18\tan60^\circ=18\sqrt3\,\mathrm m.
+```
+
+Maka tinggi tiang terhadap tanah adalah $1.5+18\sqrt3$ meter, dengan asumsi medan mendatar, tiang tegak, dan posisi mata benar.
+
+Perhatikan mengapa kita memakai tangen, bukan sinus. Data 18 meter adalah kaki mendatar, bukan hipotenusa. Jika data yang diberikan justru panjang garis pandang ke puncak, sinus akan langsung menghubungkan hipotenusa tersebut dengan selisih tinggi.
+
+Ini adalah penggunaan penalaran dalam pengukuran: teorema geometri memberi hubungan eksak dalam model, sedangkan hasil nyata tetap bergantung pada akurasi jarak, sudut, dan asumsi bentuk medan.
+
+##### 4.6 Pantulan sederhana dan kemiringan
+
+Misalkan titik bergerak dari $(1,2)$ menuju dinding vertikal $x=5$ dengan arah vektor $(2,1)$, lalu memantul secara ideal. Rasio perubahan vertikal terhadap mendatar sebelum pantulan adalah $1/2$.
+
+Selisih mendatar ke dinding empat, sehingga perpindahan vertikal sebelum mencapai dinding dua. Titik pantulnya $(5,4)$.
+
+Pada pantulan ideal terhadap dinding vertikal, komponen arah horizontal membalik tanda, sedangkan komponen vertikal dipertahankan. Arah setelah pantulan dapat ditulis $(-2,1)$. Gradien berubah menjadi $-1/2$.
+
+Sudut datang dan sudut pantul terhadap normal dinding mempunyai besar sama, sesuai geometri refleksi yang telah dipelajari. Contoh ini menunjukkan bahwa tanda tangen membawa informasi arah, bukan hanya perbandingan panjang positif.
+
+#### 5. Latihan bertahap
+
+Gunakan nilai eksak bila mungkin. Sudut tanpa simbol derajat dibaca sebagai radian.
+
+##### A — ukuran sudut dan sektor
+
+1. Ubah $72^\circ$ ke radian.
+2. Ubah $-225^\circ$ ke radian.
+3. Ubah $11\pi/9$ radian ke derajat.
+4. Ubah $-7\pi/12$ radian ke derajat.
+5. Lingkaran berjari-jari delapan sentimeter memiliki busur panjang dua belas sentimeter. Tentukan ukuran sudut radian.
+6. Tentukan panjang busur dan luas sektor dari lingkaran berjari-jari enam meter dengan sudut $75^\circ$.
+7. Sektor berjari-jari empat meter memiliki luas $8\pi/3$ meter persegi. Tentukan sudut radian dan panjang busurnya.
+8. Roda berjari-jari 0.3 meter berotasi searah jarum jam sebesar dua putaran penuh ditambah seperempat putaran. Tentukan rotasi bertanda dalam radian dan panjang lintasan suatu titik di tepinya.
+9. Reduksi sudut $17\pi/4$ dan $-13\pi/3$ ke interval $[0,2\pi)$.
+10. Jelaskan mengapa perbandingan $s/r$ tidak berubah ketika lingkaran diperbesar dengan faktor positif.
+
+##### B — koordinat, tanda, dan sudut acuan
+
+11. Tentukan sinus dan kosinus dari sinar yang melewati $(8,-15)$.
+12. Tentukan sinus dan kosinus dari sinar yang melewati $(-5,-12)$.
+13. Tentukan kuadran dari sudut $23\pi/6$.
+14. Tentukan sudut acuan dan kuadran bagi $-19\pi/6$.
+15. Jika $\sin\theta=-5/13$ dan sudut berada di kuadran IV, tentukan $\cos\theta$.
+16. Jika $\cos\theta=3/5$ tanpa informasi kuadran, tentukan seluruh kemungkinan sinus.
+17. Buktikan $\sin(-\theta)=-\sin\theta$ dari pencerminan titik lingkaran satuan.
+18. Jika $\cos\theta=4/7$ dan $\sin\theta=\sqrt{33}/7$, tentukan pasangan $(\cos(\theta+\pi/2),\sin(\theta+\pi/2))$.
+19. Ubah koordinat polar $(6,5\pi/6)$ menjadi koordinat Kartesius.
+20. Tentukan koordinat polar dari titik $(-3,-3\sqrt3)$ dengan $0\le\theta<2\pi$. Mengapa koordinat polar titik asal tidak menentukan satu arah tunggal?
+
+##### C — nilai eksak dan tangen
+
+21. Tentukan $(\cos\theta,\sin\theta)$ untuk $\theta=2\pi/3$.
+22. Tentukan sinus dan kosinus $-11\pi/6$.
+23. Tentukan sinus dan kosinus $15\pi/4$.
+24. Tentukan nilai tangen $7\pi/6$.
+25. Tentukan nilai tangen $-3\pi/4$.
+26. Apakah $\tan(5\pi/2)$ terdefinisi? Jelaskan.
+27. Jika $\tan\theta=2/5$ dan sudut kuadran III, tentukan sinus dan kosinus.
+28. Jika $\tan\theta=-1/\sqrt3$ tanpa informasi kuadran, tentukan seluruh kemungkinan pasangan kosinus dan sinus.
+29. Buktikan $\tan(\theta+\pi)=\tan\theta$ menggunakan rotasi setengah putaran dan sebutkan syarat domainnya.
+30. Buktikan bahwa $\tan(-\theta)=-\tan\theta$ pada masukan yang sah.
+
+##### D — penerapan
+
+31. Segitiga siku-siku memiliki hipotenusa 26 dan sisi berhadapan suatu sudut lancip sepanjang sepuluh. Tentukan sisi lain serta sinus, kosinus, dan tangen sudut tersebut.
+32. Seorang pengamat berada sejauh 24 meter mendatar dari kaki pohon, dengan tinggi mata 1.6 meter. Sudut elevasi ke pucuk adalah $45^\circ$. Tentukan tinggi pohon dalam asumsi medan mendatar.
+33. Jarak mendatar sebuah kamera ke titik tepat di bawah benda di udara adalah 12 meter. Sudut elevasinya $30^\circ$. Tentukan tinggi benda di atas kamera dan panjang garis pandangnya.
+34. Garis melalui $(2,5)$ dan $(8,2)$. Tentukan gradien dan tangen sudut arah garis dari titik pertama ke kedua. Sudut itu termasuk kuadran apa?
+35. Titik bergerak dari $(0,1)$ menuju dinding vertikal $x=6$ dengan arah $(3,2)$. Tentukan titik pantul dan gradien arah sebelum serta setelah pantulan ideal.
+36. Seorang teman menyatakan $\sin\theta=0.8$ maka pasti $\cos\theta=0.6$. Jelaskan apa yang salah dan beri kuadran untuk setiap kemungkinan yang benar.
+
+#### 6. Pembahasan latihan
+
+##### A
+
+1. $72\pi/180=2\pi/5$ radian.
+2. $-225\pi/180=-5\pi/4$ radian.
+3. $(11\pi/9)(180/\pi)=220^\circ$.
+4. $(-7\pi/12)(180/\pi)=-105^\circ$.
+5. $\theta=s/r=12/8=3/2$ radian.
+6. Sudut radian $75\pi/180=5\pi/12$. Busur $6(5\pi/12)=5\pi/2$ meter. Luas sektor $(1/2)6^2(5\pi/12)=15\pi/2$ meter persegi.
+7. Dari $A=r^2\theta/2$, $8\pi/3=8\theta$, sehingga $\theta=\pi/3$. Panjang busur $4\pi/3$ meter.
+8. Rotasi sebesar $-(4\pi+\pi/2)=-9\pi/2$ radian. Panjang lintasan $0.3(9\pi/2)=1.35\pi$ meter. Besar lintasan tidak negatif, walaupun orientasi rotasi negatif.
+9. $17\pi/4=4\pi+\pi/4$. Untuk sudut kedua, $-13\pi/3=-6\pi+5\pi/3$, sehingga sisa $5\pi/3$.
+10. Jika faktor pembesaran $k>0$, panjang busur dan jari-jari sama-sama dikalikan $k$. Rasio baru $ks/(kr)=s/r$, karena $kr>0$.
+
+##### B
+
+11. Panjang vektor $\sqrt{64+225}=17$. Kosinus $8/17$, sinus $-15/17$.
+12. Panjang vektor 13. Kosinus $-5/13$ dan sinus $-12/13$.
+13. $23\pi/6=2\pi+11\pi/6$. Sudut sisanya di kuadran IV.
+14. $-19\pi/6=-4\pi+5\pi/6$. Kuadran II; sudut acuan $\pi-5\pi/6=\pi/6$.
+15. Dari identitas, $\cos^2\theta=1-25/169=144/169$. Kuadran IV memberi kosinus positif, sehingga $\cos\theta=12/13$.
+16. $\sin^2\theta=1-9/25=16/25$, sehingga $\sin\theta=\pm4/5$. Kosinus positif memungkinkan kuadran I atau IV.
+17. Titik dengan sudut $-\theta$ adalah hasil pencerminan $(\cos\theta,\sin\theta)$ pada sumbu mendatar. Koordinat vertikal menjadi $-\sin\theta$. Itu tepat definisi sinus sudut baru.
+18. Rotasi seperempat putaran mengubah pasangan $(a,b)$ menjadi $(-b,a)$. Hasil $(-\sqrt{33}/7,4/7)$.
+19. $x=6(-\sqrt3/2)=-3\sqrt3$, $y=6(1/2)=3$. Jadi $(-3\sqrt3,3)$.
+20. Jarak $r=\sqrt{9+27}=6$. Koordinat satuannya $(-1/2,-\sqrt3/2)$, sehingga $\theta=4\pi/3$. Koordinat polar yang diminta $(6,4\pi/3)$. Titik asal mempunyai $r=0$; setiap $\theta$ menghasilkan titik yang sama, sehingga tidak ada arah tunggal.
+
+##### C
+
+21. Kuadran II dengan acuan $\pi/3$. Pasangan kosinus, sinus adalah $(-1/2,\sqrt3/2)$.
+22. $-11\pi/6=-2\pi+\pi/6$. Sinus $1/2$ dan kosinus $\sqrt3/2$.
+23. $15\pi/4=2\pi+7\pi/4$. Sudut sisa di kuadran IV, sehingga sinus $-\sqrt2/2$ dan kosinus $\sqrt2/2$.
+24. Sudut acuan $\pi/6$ dan kuadran III memberi tangen positif, sehingga $\sqrt3/3$.
+25. $-3\pi/4=-\pi+\pi/4$; tangen sama dengan tangen $\pi/4$, yaitu satu.
+26. $5\pi/2=\pi/2+2\pi$. Pada sinar vertikal tersebut kosinus nol, sehingga tangen tidak terdefinisi.
+27. Pada kuadran III, kedua koordinat negatif dengan rasio sinus terhadap kosinus $2/5$. Gunakan arah $(-5,-2)$ yang panjangnya $\sqrt{29}$. Kosinus $-5/\sqrt{29}$ dan sinus $-2/\sqrt{29}$.
+28. Rasio negatif memberi kuadran II atau IV. Arah yang dapat dipakai adalah $(-\sqrt3,1)$ dan $(\sqrt3,-1)$, dengan panjang dua. Pasangannya $(-\sqrt3/2,1/2)$ atau $(\sqrt3/2,-1/2)$.
+29. Rotasi $\pi$ membawa $(a,b)$ ke $(-a,-b)$. Rasio $(-b)/(-a)=b/a$. Syaratnya $a\ne0$, yakni $\theta\ne\pi/2+k\pi$; setelah rotasi penyebut juga tidak nol.
+30. Pencerminan sudut negatif memberi sinus berlawanan tanda dan kosinus sama. Maka $\tan(-\theta)=(-\sin\theta)/\cos\theta=-\tan\theta$ selama $\cos\theta\ne0$.
+
+##### D
+
+31. Sisi kaki lain $\sqrt{26^2-10^2}=24$. Sinus $10/26=5/13$, kosinus $24/26=12/13$, tangen $10/24=5/12$.
+32. Selisih vertikal antara pucuk dan garis mendatar mata $24\tan45^\circ=24$ meter. Tambahkan tinggi mata: tinggi pohon $25.6$ meter.
+33. Tinggi di atas kamera $12\tan30^\circ=4\sqrt3$ meter. Jika garis pandang panjang $d$, maka $\cos30^\circ=12/d$, sehingga $d=24/\sqrt3=8\sqrt3$ meter.
+34. Perpindahan $(6,-3)$ berada di kuadran IV. Gradien $-3/6=-1/2$, yang sama dengan tangen sudut arahnya.
+35. Perpindahan mendatar menuju dinding enam. Dengan gradien $2/3$, perpindahan vertikal empat, sehingga titik pantul $(6,5)$. Arah sebelum pantulan $(3,2)$ memberi gradien $2/3$; setelah pantulan vertikal, arah $(-3,2)$ memberi $-2/3$.
+36. Identitas memberi $\cos^2\theta=1-0.64=0.36$, jadi $\cos\theta=\pm0.6$. Sinus positif memungkinkan kuadran I, ketika kosinus positif, atau kuadran II, ketika kosinus negatif. Tanpa informasi sisi sumbu vertikal, kedua kemungkinan sah.
+
+#### 7. Evaluasi mandiri PC 7.1 A
+
+1. Ubah $-315^\circ$ ke radian, kemudian reduksi ke interval $[0,2\pi)$.
+2. Lingkaran berjari-jari sembilan sentimeter mempunyai sektor $2\pi/3$ radian. Hitung panjang busur dan luas sektor.
+3. Buktikan bahwa konversi radian ke panjang busur tidak bergantung pada ukuran lingkaran apabila sudut dipertahankan. Jelaskan satuan ukuran radian.
+4. Dari titik $(-9,12)$ pada sinar akhir, hitung sinus dan kosinus. Buktikan jika titik tersebut diperbesar tiga kali hasil rasio tetap.
+5. Tentukan nilai sinus, kosinus, dan tangen untuk $-7\pi/6$.
+6. Tentukan pasangan kosinus dan sinus bagi $23\pi/4$. Tunjukkan reduksi sudut.
+7. Jika $\tan\theta=4/3$ dan $\sin\theta<0$, tentukan sinus dan kosinus. Jelaskan mengapa hanya satu pasangan sah.
+8. Ubah $(r,\theta)=(8,7\pi/6)$ menjadi koordinat Kartesius.
+9. Suatu garis menuju titik yang lebih tinggi 15 meter dan berpindah mendatar 20 meter ke kanan. Jika panjang awal posisi ke titik akhir diketahui hanya dari dua perpindahan ini, hitung panjang vektor, sinus, kosinus dan tangen sudut arah.
+10. Sebuah tiang berdiri di medan mendatar. Pengamat berada 10 meter dari kaki tiang, dengan mata satu meter di atas tanah. Sudut elevasi ke puncak $60^\circ$. Tentukan tinggi tiang dan sebutkan asumsi geometris yang diperlukan.
+
+#### 8. Kunci evaluasi dan gerbang penguasaan
+
+1. $-315\pi/180=-7\pi/4$ radian. Tambahkan $2\pi$, sehingga sisa $\pi/4$.
+2. Panjang busur $9(2\pi/3)=6\pi$ sentimeter. Luas sektor $(1/2)81(2\pi/3)=27\pi$ sentimeter persegi.
+3. Perbesar lingkaran dengan faktor $k>0$. Panjang busur menjadi $ks$, jari-jari $kr$. Karena $ks/(kr)=s/r$, ukuran sudut tidak berubah. Radian adalah rasio panjang terhadap panjang, sehingga tak berdimensi; simbol rad menunjukkan jenis besaran sudut.
+4. Panjang vektor $\sqrt{81+144}=15$. Kosinus $-9/15=-3/5$, sinus $12/15=4/5$. Setelah pembesaran, koordinat $(-27,36)$ dan panjang 45, sehingga rasio tetap $-3/5,4/5$.
+5. $-7\pi/6=-2\pi+5\pi/6$. Kuadran II, acuan $\pi/6$. Sinus $1/2$, kosinus $-\sqrt3/2$, dan tangen $-\sqrt3/3$.
+6. $23\pi/4=4\pi+7\pi/4$. Kuadran IV dengan acuan $\pi/4$, sehingga pasangan kosinus, sinus $(\sqrt2/2,-\sqrt2/2)$.
+7. Tangen positif membuat tanda sinus dan kosinus sama. Karena sinus negatif, keduanya negatif dan sudut di kuadran III. Gunakan vektor $(-3,-4)$ yang panjang lima: kosinus $-3/5$, sinus $-4/5$. Pasangan berlawanan tanda bersama akan mempunyai sinus positif dan gagal memenuhi syarat.
+8. Koordinat $x=8(-\sqrt3/2)=-4\sqrt3$, $y=8(-1/2)=-4$. Jadi $(-4\sqrt3,-4)$.
+9. Vektor $(20,15)$ panjangnya $\sqrt{400+225}=25$ meter. Sinus $15/25=3/5$, kosinus $20/25=4/5$, tangen $15/20=3/4$.
+10. Selisih tinggi dari mata adalah $10\tan60^\circ=10\sqrt3$ meter. Tinggi tiang $1+10\sqrt3$ meter. Perlu asumsi tiang vertikal, garis dari mata sejajar tanah mendatar, jarak 10 meter diukur secara mendatar, dan sudut diukur dari garis horizontal mata.
+
+Gerbang penguasaan:
+
+- Dapat membedakan sudut rotasi dari sinar akhir serta menjelaskan tanda arah.
+- Dapat mengubah derajat menjadi radian dan menggunakan rumus busur serta luas sektor dengan satuan yang benar.
+- Dapat menjelaskan mengapa koordinat dinormalisasi untuk membuat lingkaran satuan, serta membuktikan identitas dasar.
+- Dapat mereduksi sudut negatif dan sudut besar, menentukan tanda kuadran, dan memperoleh nilai eksak tanpa kalkulator.
+- Dapat mengenali kapan tangen tidak terdefinisi atau kapan informasi kuadran masih diperlukan.
+- Dapat memilih rasio segitiga yang sesuai dengan jenis pengukuran dan menyebut asumsi geometrisnya.
+
+Jika belum dapat menjelaskan alasan tersebut meskipun jawaban numerik benar, ulangi bagian terkait. Bab selanjutnya akan meneliti grafik fungsi trigonometri dan sifat periodisitasnya secara lebih sistematis.
+
+#### 9. Atribusi dan batas cakupan
+
+- **R1:** Serge Lang, *Basic Mathematics*, Addison-Wesley, 1971. Bab 11 §§1–4, hlm. cetak 249–272 (PDF 265–288), dibaca langsung. Dasar radian, sektor, lingkaran satuan, normalisasi, sudut negatif, koordinat polar, nilai eksak, dan tangen menjadi rujukan. Penjelasan, contoh pengukuran, latihan, tabel nilai turunan, dan pembuktiannya disusun orisinal. Hlm. 272 juga memuat awal §11.5 tentang rumus penjumlahan, yang tetap memiliki checkpoint terpisah.
+- **R7:** Richard Courant dan Herbert Robbins, revisi Ian Stewart, *What Is Mathematics?*, edisi kedua, Oxford University Press, 1996. VI §1 hlm. cetak 273–289 (PDF 298–314), telah dibaca melalui OCR dan pemeriksaan visual. Ukuran radian dan pemahaman representasi fungsi menjadi sumber tambahan.
+- Fondasi Basic Math mengenai sudut, panjang dan luas lingkaran, kesebangunan, jarak koordinat, rotasi serta refleksi digunakan sebagai pengetahuan prasyarat. Bab ini tidak menyatakan adanya locator Basic Math baru.
+- Riwayat istilah geometri dan ukuran merujuk register etimologi yang telah dibangun pada Basic Math. Definisi teknis dan bukti matematis tetap dipisahkan dari asal leksikal.
+
+Grafik sinus dan kosinus, periode dasar, fungsi resiprokal, asimtot tangen, serta rumus penjumlahan dan selisih umum tidak diselesaikan oleh bab ini. Kita telah membangun landasan koordinat dan nilai yang akan diperlukan untuk menurunkannya pada bagian-bagian berikutnya.
+
+### Bab PC 7.1 B — Grafik enam fungsi trigonometri dan struktur periodik
+
+> **Pertanyaan utama:** mengapa grafik sinus dan kosinus berulang secara teratur, sedangkan tangen dan fungsi kebalikan nilai dapat membesar tanpa batas dekat sudut tertentu?
+
+Dalam Basic Math dan bagian awal PC 7.1 kita sudah mengenal lingkaran satuan, sudut berarah, serta perbandingan sisi segitiga siku-siku. Sekarang kita akan memperlakukan sinus, kosinus, tangen, kotangen, sekan dan kosekan sebagai fungsi real.
+
+Fokus kita adalah domain, jangkauan, titik nol, simetri, interval perubahan, periode positif terkecil, dan asimtot. Kita belum menggunakan turunan. Transformasi amplitudo, skala frekuensi, fase, dan translasi vertikal akan memperoleh pembahasan tersendiri pada bagian berikutnya.
+
+#### 1. Hubungan lingkaran satuan dengan grafik sinus dan kosinus
+
+##### 1.1 Dua fungsi berasal dari satu titik
+
+Ingat bahwa untuk sudut berarah $x$ radian, titik pada lingkaran satuan yang dicapai dengan berputar dari $(1,0)$ adalah
+
+```math
+P(x)=(\cos x,\sin x).
+```
+
+Sudut positif berputar berlawanan arah jarum jam, sedangkan sudut negatif mengikuti arah jarum jam. Satu putaran penuh adalah $2\pi$ radian.
+
+Jika sebuah sinar dari titik asal melalui titik $(u,v)\ne(0,0)$, jaraknya dari asal adalah $\rho=\sqrt{u^2+v^2}$. Maka
+
+```math
+\cos x=\frac u{\rho},
+\qquad \sin x=\frac v{\rho}.
+```
+
+Mengganti $(u,v)$ dengan $(cu,cv)$ untuk $c>0$ tidak mengubah perbandingan. Karena itulah sinar, bukan pilihan jarak tertentu, menentukan sinus dan kosinus.
+
+Kata sinus berakar melalui Latin *sinus*, lengkungan atau lipatan, dengan sejarah transliterasi istilah India dan Arab. Kosinus diturunkan dari *complementi sinus*, sinus bagi sudut komplemen. Istilah tersebut berguna sebagai pengingat, tetapi definisi yang kita pakai tetap koordinat pada lingkaran satuan.
+
+Grafik sinus bukan gambar lingkaran satuan. Grafik sinus adalah himpunan pasangan $(x,\sin x)$, dengan koordinat mendatar menyatakan sudut yang telah ditempuh. Lingkaran satuan merupakan alat untuk menentukan koordinat vertikal grafik.
+
+##### 1.2 Domain dan jangkauan
+
+Setiap real $x$ dapat direduksi menjadi sudut yang berada di $[0,2\pi)$ dengan mengurangi kelipatan bulat $2\pi$. Karena setiap sudut dalam interval itu menentukan satu titik lingkaran, sinus dan kosinus terdefinisi untuk semua bilangan real.
+
+Dari persamaan lingkaran,
+
+```math
+\cos^2 x+\sin^2 x=1.
+```
+
+Kita mengerti bahwa kedua koordinat memiliki besar paling tinggi 1. Maka jangkauan keduanya merupakan bagian dari $[-1,1]$.
+
+Untuk membuktikan bahwa seluruh interval tersebut benar-benar tercapai, ambil sembarang $y\in[-1,1]$. Titik
+
+```math
+\left(\sqrt{1-y^2},y\right)
+```
+
+terletak di lingkaran satuan. Terdapat sudut berarah $x$ yang sesuai dengan titik itu. Maka $\sin x=y$.
+
+Demikian pula, titik $(y,\sqrt{1-y^2})$ menunjukkan adanya sudut dengan $\cos x=y$. Dengan demikian:
+
+```math
+\operatorname{dom}(\sin)=\operatorname{dom}(\cos)=\mathbb R,
+\qquad
+\operatorname{range}(\sin)=\operatorname{range}(\cos)=[-1,1].
+```
+
+Pernyataan ini menggunakan fakta geometris bahwa setiap titik lingkaran satuan dapat dinyatakan oleh sudut berarah. Kita tidak hanya memperkirakan range dari sketsa.
+
+##### 1.3 Titik-titik penting dan tanda
+
+Gunakan lingkaran satuan untuk memperoleh tabel orientasi:
+
+| Sudut $x$ | $\sin x$ | $\cos x$ |
+| ---: | ---: | ---: |
+| $0$ | $0$ | $1$ |
+| $\pi/6$ | $1/2$ | $\sqrt3/2$ |
+| $\pi/4$ | $\sqrt2/2$ | $\sqrt2/2$ |
+| $\pi/3$ | $\sqrt3/2$ | $1/2$ |
+| $\pi/2$ | $1$ | $0$ |
+| $2\pi/3$ | $\sqrt3/2$ | $-1/2$ |
+| $\pi$ | $0$ | $-1$ |
+| $3\pi/2$ | $-1$ | $0$ |
+| $2\pi$ | $0$ | $1$ |
+
+Untuk setiap kelipatan penuh $2\pi$, titik lingkaran sama. Jadi tabel dapat digeser dengan kelipatan putaran penuh untuk memperoleh sudut lain.
+
+Di kuadran pertama kedua koordinat positif. Di kuadran kedua koordinat horizontal negatif dan vertikal positif. Di kuadran ketiga keduanya negatif. Di kuadran keempat horizontal positif, vertikal negatif.
+
+Dengan demikian:
+
+| Interval | Tanda sinus | Tanda kosinus |
+| --- | --- | --- |
+| $(0,\pi/2)$ | positif | positif |
+| $(\pi/2,\pi)$ | positif | negatif |
+| $(\pi,3\pi/2)$ | negatif | negatif |
+| $(3\pi/2,2\pi)$ | negatif | positif |
+
+Pada batas, periksa tabel. Misalnya di $\pi/2$ sinus bukan positif atau negatif secara sembarangan; nilainya tepat 1, dan kosinus tepat nol.
+
+##### 1.4 Seluruh titik nol dan ekstremum
+
+Sinus bernilai nol tepat ketika titik lingkaran berada di sumbu horizontal. Itu hanya terjadi di $(1,0)$ dan $(-1,0)$ dalam satu putaran.
+
+Maka
+
+```math
+\sin x=0 \iff x=n\pi,\quad n\in\mathbb Z.
+```
+
+Kosinus bernilai nol tepat ketika titik berada di sumbu vertikal, sehingga
+
+```math
+\cos x=0\iff x=\frac\pi2+n\pi,\quad n\in\mathbb Z.
+```
+
+Ekstremum global sinus dan kosinus adalah 1 dan $-1$. Masukan yang mencapainya:
+
+```math
+\begin{aligned}
+\sin x=1 &\iff x=\pi/2+2n\pi,\\
+\sin x=-1 &\iff x=3\pi/2+2n\pi,\\
+\cos x=1 &\iff x=2n\pi,\\
+\cos x=-1 &\iff x=\pi+2n\pi,
+\end{aligned}
+\qquad n\in\mathbb Z.
+```
+
+Daftar ini lengkap karena hanya empat titik kardinal lingkaran satuan memiliki salah satu koordinat bernilai $\pm1$.
+
+##### 1.5 Naik dan turun tanpa turunan
+
+Kita dapat membuktikan perubahan monoton secara geometris. Pada busur atas lingkaran dari sudut 0 sampai $\pi$, koordinat horizontal menurun ketat ketika sudut bertambah. Salah satu penjelasannya: setiap garis vertikal melalui absis dalam $[-1,1]$ berpotongan tepat sekali dengan busur atas, dan perpindahan sudut dari titik paling kanan ke titik paling kiri melewati titik-titik tersebut secara berurutan.
+
+Di kuadran pertama, bila absis positif berkurang, ordinat positif $\sqrt{1-u^2}$ meningkat. Di kuadran kedua, saat absis bergerak dari 0 menuju $-1$, ordinat positif $\sqrt{1-u^2}$ menurun.
+
+Di kuadran ketiga, absis meningkat dari $-1$ menuju 0 dan ordinat negatif $-\sqrt{1-u^2}$ menurun dari 0 menuju $-1$. Di kuadran keempat, absis meningkat dari 0 menuju 1 dan ordinat negatif naik menuju 0.
+
+Kita dapat menuliskan fakta ini secara aljabar memakai identitas selisih. Dari rumus penjumlahan sudut yang telah dibuktikan pada Basic Math (PC 8 akan memperdalam identitas ini), diperoleh:
+
+```math
+\sin v-\sin u=2\cos\frac{u+v}{2}\sin\frac{v-u}{2},
+```
+
+```math
+\cos v-\cos u=-2\sin\frac{u+v}{2}\sin\frac{v-u}{2}.
+```
+
+Jika $-\pi/2\le u<v\le\pi/2$, maka $\cos((u+v)/2)>0$ dan $\sin((v-u)/2)>0$. Jadi $\sin v>\sin u$.
+
+Jika $\pi/2\le u<v\le3\pi/2$, faktor kosinus pada ruas kanan negatif sedangkan faktor sinus positif. Maka $\sin v<\sin u$.
+
+Untuk $0\le u<v\le\pi$, faktor-faktor sinus dalam identitas kedua positif, sehingga kosinus turun ketat. Untuk $-\pi\le u<v\le0$, faktor pertama negatif dan kedua positif, sehingga kosinus naik ketat.
+
+Dengan periodisitas putaran penuh, kita memperoleh seluruh interval monoton utama:
+
+| Fungsi | Naik ketat | Turun ketat |
+| --- | --- | --- |
+| Sinus | $[-\pi/2+2n\pi,\pi/2+2n\pi]$ | $[\pi/2+2n\pi,3\pi/2+2n\pi]$ |
+| Kosinus | $[-\pi+2n\pi,2n\pi]$ | $[2n\pi,\pi+2n\pi]$ |
+
+Di sini $n$ sembarang integer. Interval dapat dipakai tertutup karena fungsi terdefinisi pada batas dan perubahan di dalam interval tetap ketat.
+
+##### 1.6 Menggambar satu putaran dan memperluas
+
+Buat dua sumbu berskala radian. Tandai $0,\pi/2,\pi,3\pi/2,2\pi$. Untuk grafik sinus, tandai ordinat $0,1,0,-1,0$. Untuk grafik kosinus, tandai $1,0,-1,0,1$.
+
+Tambahkan beberapa titik antara seperti $\pi/6,\pi/4,\pi/3$. Hubungkan dengan sketsa yang menghormati interval monoton. Setelah satu putaran lengkap, ulangi pola ke kiri dan kanan.
+
+Sinus tidak berubah menjadi fungsi kuadrat hanya karena puncaknya memiliki bentuk melengkung. Kedua grafik memiliki formula dan sifat domain yang berbeda. Sketsa tidak memberikan bukti formal tentang turunan di puncak. Kita baru mengetahui koordinat, tanda, batas dan arah perubahan berdasarkan lingkaran dan identitas.
+
+#### 2. Simetri dan periode positif terkecil
+
+##### 2.1 Genap dan ganjil
+
+Jika $P(x)=(a,b)$, maka $P(-x)=(a,-b)$ karena refleksi terhadap sumbu horizontal. Akibatnya
+
+```math
+\cos(-x)=\cos x,
+\qquad
+\sin(-x)=-\sin x.
+```
+
+Kosinus adalah fungsi genap; grafiknya simetris terhadap sumbu $y$. Sinus fungsi ganjil; grafiknya simetris terhadap titik asal.
+
+Penting membedakan sumbu pada lingkaran koordinat $P(x)$ dari sumbu pada grafik $x\mapsto\sin x$. Refleksi lingkaran menghasilkan identitas nilai; identitas nilai itulah yang membuktikan simetri grafik.
+
+##### 2.2 Putaran setengah dan seperempat
+
+Rotasi setengah putaran mengubah $(a,b)$ menjadi $(-a,-b)$. Jadi
+
+```math
+\sin(x+\pi)=-\sin x,\qquad
+\cos(x+\pi)=-\cos x.
+```
+
+Rotasi sebesar $\pi/2$ berlawanan arah jarum jam mengubah $(a,b)$ menjadi $(-b,a)$, sehingga
+
+```math
+\sin(x+\pi/2)=\cos x,\qquad
+\cos(x+\pi/2)=-\sin x.
+```
+
+Dari hubungan ini, grafik kosinus dapat dipandang sebagai grafik sinus yang bergeser secara horizontal; transformasi umum fase akan dibahas pada bagian berikutnya.
+
+Perhatikan bahwa $\pi$ tidak menjadi periode sinus maupun kosinus. Nilai setelah setengah putaran biasanya berubah tanda, bukan tetap.
+
+##### 2.3 Definisi periode
+
+Fungsi $f:D\to\mathbb R$ dikatakan memiliki periode positif $T$ jika
+
+1. Domain tidak berubah setelah translasi $T$: $D+T=D$.
+2. Untuk setiap $x\in D$, $f(x+T)=f(x)$.
+
+Kata *period* berasal dari Yunani *periodos*, perjalanan atau putaran lengkap. Syarat domain penting terutama pada fungsi yang memiliki masukan terlarang.
+
+Jika $T$ periode, setiap kelipatan bulat positif $nT$ juga periode. Periode positif terkecil, bila ada, dinamakan periode fundamental. Tidak semua fungsi mempunyai periode. Fungsi konstan pada seluruh real memang mempunyai setiap $T>0$ sebagai periode, tetapi tidak memiliki periode positif terkecil.
+
+##### 2.4 Bukti periode fundamental sinus dan kosinus
+
+Putaran penuh memberikan
+
+```math
+\sin(x+2\pi)=\sin x,\qquad
+\cos(x+2\pi)=\cos x.
+```
+
+Jadi $2\pi$ periode untuk keduanya. Tetapi untuk membuktikan nilai ini paling kecil, kita harus mengesampingkan semua bilangan positif yang lebih kecil, bukan hanya beberapa kandidat.
+
+Misalkan $T>0$ periode kosinus. Pada $x=0$,
+
+```math
+\cos T=\cos0=1.
+```
+
+Menurut daftar ekstremum, ini hanya dapat terjadi jika $T=2n\pi$ untuk suatu integer $n$. Karena $T>0$, $n\ge1$. Jadi $T\ge2\pi$. Periode positif terkecil tepat $2\pi$.
+
+Untuk sinus, pakai $x=\pi/2$:
+
+```math
+\sin(\pi/2+T)=\sin(\pi/2)=1.
+```
+
+Ini memaksa $\pi/2+T=\pi/2+2n\pi$. Maka $T=2n\pi$ dan kesimpulannya sama.
+
+Dengan demikian kita juga memperoleh klasifikasi semua periode positif sinus dan kosinus: kelipatan bulat positif dari $2\pi$.
+
+##### 2.5 Kuadrat dan nilai mutlak dapat memiliki periode berbeda
+
+Walaupun $\pi$ bukan periode sinus, setengah putaran mengubah tanda:
+
+```math
+\sin(x+\pi)=-\sin x.
+```
+
+Akibatnya
+
+```math
+\sin^2(x+\pi)=\sin^2x,\qquad
+|\sin(x+\pi)|=|\sin x|.
+```
+
+Keduanya berperiode $\pi$. Jika $T>0$ periode dari salah satu fungsi ini, ambil $x=0$. Nilai di $T$ harus nol, sehingga $\sin T=0$, memaksa $T=n\pi$. Jadi $\pi$ memang periode fundamental.
+
+Dengan argumen serupa menggunakan $x=\pi/2$, fungsi $\cos^2x$ dan $|\cos x|$ berperiode fundamental $\pi$.
+
+Perubahan bentuk fungsi dapat menghilangkan informasi tanda dan memperkecil periodenya. Namun bukan setiap operasi seperti penjumlahan otomatis memperkecil periode.
+
+#### 3. Tangen dan kotangen
+
+##### 3.1 Definisi hasil bagi dan domain
+
+Tangen (*tangent*, dari Latin *tangere*, menyentuh) berkaitan secara geometris dengan garis tangen pada lingkaran. Definisi fungsinya:
+
+```math
+\tan x=\frac{\sin x}{\cos x}.
+```
+
+Karena penyebut harus bukan nol, domainnya
+
+```math
+D_{\tan}=\mathbb R\setminus
+\{\pi/2+n\pi:n\in\mathbb Z\}.
+```
+
+Pada lingkaran satuan, ini adalah rasio ordinat terhadap absis. Jika suatu sinar melalui $(u,v)$ dengan $u\ne0$, maka $\tan x=v/u$, yaitu kemiringan garis yang melalui titik asal dan titik itu.
+
+Kotangen (cotangent, tangen komplemen) kita definisikan dengan domain alaminya:
+
+```math
+\cot x=\frac{\cos x}{\sin x},
+\qquad
+D_{\cot}=\mathbb R\setminus\{n\pi:n\in\mathbb Z\}.
+```
+
+R1 §11.4 Latihan 3 hlm. 270 memperkenalkan kotangen melalui $1/\tan x$. Pada domain perpotongan ketika sinus dan kosinus tidak nol, kedua rumus ini sama. Namun $1/\tan x$ sebagai komposisi asli tidak terdefinisi ketika $\tan x$ tidak terdefinisi.
+
+Contohnya $x=\pi/2$: $\tan x$ dilarang, tetapi $\cot x=0/1=0$ sah menurut definisi hasil bagi kosinus/sinus. Maka fungsi kotangen standar adalah perluasan alami dari ekspresi kebalikan tangen pada domain bersama; kita tidak boleh melupakan perbedaan ini.
+
+##### 3.2 Jangkauan dan titik nol
+
+Tangen bernilai nol tepat ketika sinus nol dan kosinus bukan nol; jadi akar tangen adalah $x=n\pi$.
+
+Semua bilangan real merupakan keluaran tangen. Untuk membuktikannya, ambil $m\in\mathbb R$ dan titik $(1,m)$ pada sinar dari asal. Sudut $x$ dari sinar tersebut memberikan $\tan x=m$ karena absis 1 tidak nol.
+
+Kotangen bernilai nol tepat ketika kosinus nol dan sinus bukan nol; jadi akar kotangen adalah $x=\pi/2+n\pi$.
+
+Kotangen juga mencapai seluruh real: untuk setiap $m$, pilih sudut sinar melalui titik $(m,1)$, sehingga $\cot x=m/1=m$.
+
+```math
+\operatorname{range}(\tan)=\operatorname{range}(\cot)=\mathbb R.
+```
+
+##### 3.3 Genap/ganjil dan periode fundamental
+
+Dengan identitas sinus ganjil dan kosinus genap,
+
+```math
+\tan(-x)=-\tan x,\qquad
+\cot(-x)=-\cot x.
+```
+
+Kedua domain simetris terhadap nol, sehingga kedua fungsi ganjil.
+
+Setelah putaran setengah, pembilang dan penyebut sama-sama berganti tanda:
+
+```math
+\tan(x+\pi)=\tan x,\qquad
+\cot(x+\pi)=\cot x.
+```
+
+Domain masing-masing juga tetap setelah penambahan $\pi$, sehingga $\pi$ periode keduanya.
+
+Misalkan $T>0$ periode tangen. Karena 0 termasuk domain, $T$ harus termasuk domain dan $\tan T=\tan0=0$. Akar tangen tepat kelipatan $\pi$; jadi $T=n\pi$. Periode positif terkecil $\pi$.
+
+Misalkan $T>0$ periode kotangen. Karena $\pi/2$ termasuk domain dan $\cot(\pi/2)=0$, maka $\cot(\pi/2+T)=0$. Dari klasifikasi akar, $T=n\pi$. Jadi kotangen juga berperiode fundamental $\pi$.
+
+##### 3.4 Arah perubahan pada setiap cabang
+
+Cabang (*branch*) adalah bagian grafik pada salah satu interval domain yang dipisahkan oleh masukan terlarang.
+
+Untuk $-\pi/2<u<v<\pi/2$, kedua kosinus positif. Dengan menyatukan penyebut:
+
+```math
+\tan v-\tan u=
+\frac{\sin v\cos u-\cos v\sin u}
+{\cos v\cos u}.
+```
+
+Pembilang adalah $\sin(v-u)$. Karena $0<v-u<\pi$, pembilang positif; penyebut positif. Maka $\tan v>\tan u$. Jadi tangen naik ketat pada $(-\pi/2,\pi/2)$.
+
+Dengan periode $\pi$, tangen naik ketat pada setiap cabang
+
+```math
+(-\pi/2+n\pi,\ \pi/2+n\pi),
+\qquad n\in\mathbb Z.
+```
+
+Untuk $0<u<v<\pi$, kedua sinus positif. Dengan menyatukan penyebut kotangen:
+
+```math
+\cot v-\cot u=
+\frac{\cos v\sin u-\cos u\sin v}
+{\sin v\sin u}
+=-\frac{\sin(v-u)}{\sin v\sin u}<0.
+```
+
+Maka kotangen turun ketat pada setiap cabang $(n\pi,(n+1)\pi)$.
+
+Jangan menyatakan bahwa tangen naik secara global pada domain terputus. Misalnya $\tan(\pi/4)=1$, tetapi $\tan(3\pi/4)=-1$ meskipun $\pi/4<3\pi/4$. Monotonisitas berlaku **pada setiap cabang**, bukan ketika melompati kutub.
+
+##### 3.5 Estimasi aljabar-geometris dekat sudut nol
+
+Kita membutuhkan fakta dasar untuk menjelaskan asimtot trigonometri, bukan hanya menghafal bahwa rasio tertentu menjadi sangat besar.
+
+Untuk $0<h<\pi/2$, selisih koordinat vertikal titik lingkaran $P(h)$ dan $P(0)$ adalah $\sin h$. Besarnya tidak melebihi panjang tali busur, dan panjang tali busur tidak melebihi panjang busur lingkaran satuan, yaitu $h$. Jadi
+
+```math
+0<\sin h\le h.
+```
+
+Ketaksamaan ini dapat dibuat ketat untuk $h>0$, tetapi batas tak ketat sudah cukup. Dengan identitas Pythagoras dan $\cos h>0$, untuk $0<h<1/2$:
+
+```math
+\cos h=\sqrt{1-\sin^2h}
+\ge\sqrt{1-h^2}>\frac12.
+```
+
+Jadi untuk $0<h<1/2$,
+
+```math
+\frac{\cos h}{\sin h}>\frac1{2h},
+\qquad
+\frac1{\sin h}\ge\frac1h.
+```
+
+Ini adalah estimasi eksplisit untuk besarnya keluaran yang mendekati kutub. Bila kita memilih $0<h<1/(2M)$ untuk ambang $M>0$, maka $\cos h/\sin h>M$.
+
+##### 3.6 Asimtot vertikal tangen dan kotangen
+
+Rotasi seperempat putaran memberikan untuk $0<h<1/2$:
+
+```math
+\tan(\pi/2-h)=\frac{\cos h}{\sin h},
+\qquad
+\tan(\pi/2+h)=-\frac{\cos h}{\sin h}.
+```
+
+Berdasarkan estimasi sebelumnya, ketika $h$ cukup kecil nilai di kiri $\pi/2$ melampaui ambang positif yang dipilih; dari kanan berada di bawah negatif ambang tersebut.
+
+Dengan periodisitas, di setiap
+
+```math
+a=\pi/2+n\pi
+```
+
+tangen menuju $+\infty$ dari kiri dan $-\infty$ dari kanan. Garis $x=a$ adalah asimtot vertikal.
+
+Untuk kotangen, dekat 0:
+
+```math
+\cot(-h)=-\frac{\cos h}{\sin h},
+\qquad
+\cot(h)=\frac{\cos h}{\sin h}.
+```
+
+Maka setiap $a=n\pi$ adalah asimtot vertikal: kiri menuju $-\infty$, kanan menuju $+\infty$.
+
+Kalimat "menuju tak hingga" di sini tidak berarti fungsi mempunyai nilai real di kutub. Ia merujuk pada estimasi terhadap ambang arbitrer. Definisi limit formal menyusul pada Calculus I.
+
+##### 3.7 Menggambar cabang dan membandingkan dengan fungsi invers
+
+Untuk tangen, buat satu cabang pada $(-\pi/2,\pi/2)$, tandai tiga titik $(-\pi/4,-1),(0,0),(\pi/4,1)$, dan garis putus-putus di kedua batas. Sketsa harus meningkat dari keluaran negatif besar menuju positif besar. Ulangi dengan periode $\pi$.
+
+Untuk kotangen, buat satu cabang pada $(0,\pi)$, tandai $(\pi/4,1),(\pi/2,0),(3\pi/4,-1)$, lalu ulangi.
+
+Notasi $\tan^{-1}x$ dapat membingungkan. Dalam banyak buku ia berarti fungsi invers tangen (arctan), **bukan** $1/\tan x$. Karena tangen global mempunyai masukan berulang dengan keluaran sama, inversnya didefinisikan pada cabang terpilih, lazimnya $(-\pi/2,\pi/2)$, dan berjangkauan interval tersebut. Kotangen, sebaliknya, adalah hasil bagi kosinus/sinus dan memiliki keluaran seluruh real. Kita akan mempelajari fungsi invers trigonometri secara sistematis kemudian.
+
+#### 4. Sekan dan kosekan sebagai kebalikan nilai
+
+##### 4.1 Nama dan definisi
+
+Sekan (*secant*) berasal dari Latin *secare*, memotong. Kosekan (*cosecant*) berkaitan dengan sekan sudut komplemen. Keduanya didefinisikan sebagai kebalikan nilai, bukan invers komposisi:
+
+```math
+\sec x=\frac1{\cos x},
+\qquad
+\csc x=\frac1{\sin x}.
+```
+
+Beberapa buku memakai notasi $\operatorname{cosec}x$ untuk fungsi kedua. Kita memakai $\csc x$.
+
+Domain sekan sama dengan domain tangen: seluruh real kecuali $\pi/2+n\pi$. Domain kosekan sama dengan domain kotangen: seluruh real kecuali $n\pi$.
+
+Kebalikan bilangan bukan nol tidak mungkin sama dengan nol. Jadi kedua fungsi ini tidak mempunyai akar.
+
+##### 4.2 Jangkauan
+
+Karena $0<|\cos x|\le1$ pada domain sekan,
+
+```math
+|\sec x|=\frac1{|\cos x|}\ge1.
+```
+
+Untuk setiap $y\ge1$ atau $y\le-1$, bilangan $1/y$ terletak dalam $[-1,1]$ dan bukan nol. Ada sudut $x$ dengan $\cos x=1/y$, sehingga $\sec x=y$.
+
+Argumen yang sama berlaku bagi kosekan. Maka
+
+```math
+\operatorname{range}(\sec)=\operatorname{range}(\csc)
+=(-\infty,-1]\cup[1,\infty).
+```
+
+Nilai $1$ dan $-1$ dicapai pada titik-titik ekstremum fungsi penyebut. Tidak terdapat keluaran di antara $-1$ dan 1.
+
+##### 4.3 Simetri dan periode
+
+Sekan genap karena kosinus genap. Kosekan ganjil karena sinus ganjil. Secara eksplisit, pada domain masing-masing,
+
+```math
+\sec(-x)=\sec x,\qquad
+\csc(-x)=-\csc x.
+```
+
+Putaran penuh menjaga nilai dan domain keduanya. Maka $2\pi$ merupakan periode. Setengah putaran membalik tanda nilai, bukan mempertahankannya.
+
+Untuk membuktikan periode fundamental sekan, misalkan $T>0$ periode. Di $x=0$, $\sec0=1$, sehingga $\sec T=1$ dan $\cos T=1$. Maka $T=2n\pi$ dengan integer positif $n$.
+
+Untuk kosekan, nilai di $x=\pi/2$ adalah 1. Jika $T>0$ periode, $\csc(\pi/2+T)=1$, berarti $\sin(\pi/2+T)=1$, sehingga $T=2n\pi$. Jadi keduanya berperiode fundamental $2\pi$.
+
+##### 4.4 Nilai di dekat kutub: tanda yang berubah tiap cabang
+
+Ambil pusat $a_n=\pi/2+n\pi$ untuk kutub sekan. Dengan rotasi setengah dan seperempat:
+
+```math
+\cos(a_n-h)=(-1)^n\sin h,
+\qquad
+\cos(a_n+h)=(-1)^{n+1}\sin h,
+```
+
+untuk $0<h<1/2$.
+
+Karena $1/\sin h\ge1/h$, besar sekan di kedua sisi dapat melampaui ambang arbitrer. Tanda kiri ialah $(-1)^n$, tanda kanan kebalikannya.
+
+Misalnya di $\pi/2$ ($n=0$), batas kiri menuju $+\infty$ dan kanan menuju $-\infty$. Di $3\pi/2$ ($n=1$), kiri menuju $-\infty$ dan kanan menuju $+\infty$.
+
+Untuk kosekan, pusat kutub $b_n=n\pi$:
+
+```math
+\sin(b_n-h)=(-1)^{n+1}\sin h,
+\qquad
+\sin(b_n+h)=(-1)^n\sin h.
+```
+
+Jadi pada $0$ kiri menuju $-\infty$, kanan menuju $+\infty$; pada $\pi$ kiri menuju $+\infty$, kanan menuju $-\infty$. Polanya berulang dengan periode $2\pi$.
+
+Tangen dan kotangen mempunyai arah yang sama pada setiap kutub karena periode $\pi$, tetapi tanda sekan dan kosekan berubah tiap kutub berurutan karena periode $2\pi$.
+
+##### 4.5 Naik dan turun pada bagian cabang
+
+Fungsi $y\mapsto1/y$ turun ketat pada setiap interval yang tidak melewati nol. Jika $u<v$ dan keduanya bertanda sama, maka
+
+```math
+\frac1v-\frac1u=\frac{u-v}{uv}<0.
+```
+
+Maka sekan atau kosekan membalik arah monoton fungsi penyebut pada interval yang tidak melewati kutub.
+
+Untuk sekan pada $(-\pi/2,\pi/2)$, kosinus naik sampai 0 lalu turun. Karena kosinus positif di cabang ini, sekan turun dari positif besar menuju 1 di $x=0$, lalu naik kembali menuju positif besar.
+
+Pada $(\pi/2,3\pi/2)$, kosinus turun menuju $-1$ di $\pi$, lalu naik menuju nol. Sekan naik dari negatif besar menuju $-1$, lalu turun kembali menuju negatif besar.
+
+Untuk kosekan pada $(0,\pi)$, sinus naik menuju 1 di $\pi/2$ kemudian turun. Maka kosekan turun menuju 1, lalu naik. Pada $(\pi,2\pi)$, sinus turun menuju $-1$ di $3\pi/2$ lalu naik. Maka kosekan naik menuju $-1$ lalu turun.
+
+Semua pola diulang dengan periode $2\pi$. Tabel interval utama:
+
+| Fungsi | Naik ketat | Turun ketat |
+| --- | --- | --- |
+| $\sec x$ | $[0,\pi/2)$, $(\pi/2,\pi]$ | $(-\pi/2,0]$, $[\pi,3\pi/2)$ |
+| $\csc x$ | $[\pi/2,\pi)$, $(\pi,3\pi/2]$ | $(0,\pi/2]$, $[3\pi/2,2\pi)$ |
+
+Grafik sekan dapat dibangun dari kosinus: jika kosinus berada pada ordinat $1/2$, sekan berada pada ordinat 2 di absis yang sama; jika kosinus menuju nol negatif, sekan menuju negatif besar. Cara serupa dipakai untuk kosekan dari sinus.
+
+##### 4.6 Identitas Pythagoras untuk pasangan fungsi
+
+Dari $\cos^2x+\sin^2x=1$, jika $\cos x\ne0$ kita boleh membagi oleh $\cos^2x$:
+
+```math
+1+\tan^2x=\sec^2x.
+```
+
+Pada domain $\sin x\ne0$, pembagian oleh $\sin^2x$ memberi
+
+```math
+1+\cot^2x=\csc^2x.
+```
+
+Syarat domain berasal dari operasi yang dilakukan, bukan tambahan kosmetik. Identitas pertama tidak memerlukan sinus bukan nol, dan identitas kedua tidak memerlukan kosinus bukan nol. Bila kedua identitas dipakai sekaligus, domain bersama mengecualikan $n\pi/2$ untuk seluruh integer $n$.
+
+Contoh: jika $\tan x=-2$, maka $\sec^2x=5$, sehingga $\cos x=\pm1/\sqrt5$. Dari $\sin x=\tan x\cos x$, pasangan yang mungkin adalah
+
+```math
+(\cos x,\sin x)=
+(1/\sqrt5,-2/\sqrt5)
+\quad\text{atau}\quad
+(-1/\sqrt5,2/\sqrt5).
+```
+
+Kedua pilihan benar karena titik-titik tersebut terletak pada lingkaran satuan dan tangen memiliki tanda negatif pada kuadran kedua dan keempat.
+
+Jika syarat tambahan $x\in(\pi/2,\pi)$ diberikan, pilihan kedua yang benar. Tanpa informasi kuadran, memilih akar positif secara otomatis merupakan kesalahan.
+
+#### 5. Sifat sketsa yang dapat dibuktikan dan penggunaan sederhana
+
+##### 5.1 Ringkasan enam fungsi dalam satu tabel
+
+Pada tabel berikut, $n$ selalu integer. Untuk masukan terlarang, tanda $D^c$ berarti komplemen domain terhadap $\mathbb R$.
+
+| Fungsi | $D^c$ | Range | Akar | Periode minimum | Paritas |
+| --- | --- | --- | --- | --- | --- |
+| $\sin x$ | $\varnothing$ | $[-1,1]$ | $n\pi$ | $2\pi$ | ganjil |
+| $\cos x$ | $\varnothing$ | $[-1,1]$ | $\pi/2+n\pi$ | $2\pi$ | genap |
+| $\tan x$ | $\{\pi/2+n\pi\}$ | $\mathbb R$ | $n\pi$ | $\pi$ | ganjil |
+| $\cot x$ | $\{n\pi\}$ | $\mathbb R$ | $\pi/2+n\pi$ | $\pi$ | ganjil |
+| $\sec x$ | $\{\pi/2+n\pi\}$ | $(-\infty,-1]\cup[1,\infty)$ | tidak ada | $2\pi$ | genap |
+| $\csc x$ | $\{n\pi\}$ | $(-\infty,-1]\cup[1,\infty)$ | tidak ada | $2\pi$ | ganjil |
+
+Sinus dan kosinus terbatas, dan tidak memiliki asimtot vertikal. Tidak ada satu pun dari enam fungsi memiliki asimtot horizontal ketika $x$ menuju positif atau negatif tak hingga dalam domain penuh: pola nonkonstan yang periodik akan terulang terus. Secara konkret, kita dapat memilih dua masukan sah dengan keluaran berbeda, lalu menambahkan kelipatan periode sehingga keduanya bergerak jauh ke kanan (atau kiri) sambil mempertahankan dua nilai berbeda.
+
+##### 5.2 Menentukan tinggi dan kemiringan
+
+Seorang pengamat berada 12 meter secara horizontal dari dinding tegak pada tanah datar. Mata pengamat setinggi 1,6 meter dari tanah. Sudut elevasi puncak dinding dari mata adalah $\pi/3$.
+
+Perhatikan segitiga yang terbentuk: sisi mendatar 12 m, sisi vertikal dari garis mata menuju puncak adalah $H-1{,}6$. Maka
+
+```math
+\tan(\pi/3)=\frac{H-1{,}6}{12}.
+```
+
+Jadi tinggi dinding $H=1{,}6+12\sqrt3$ meter. Kita menambahkan tinggi mata karena sudut diukur dari garis mata, bukan dari permukaan tanah.
+
+Untuk garis lurus nonvertikal $y=mx+b$, arah sinus/kosinus terhadap sumbu horizontal memberi kemiringan $m=\tan\theta$. Jika garis vertikal, kemiringan tidak berupa bilangan real terhingga dan tangen sudut $\pi/2$ tidak terdefinisi. Ini konsisten dengan domain tangen.
+
+##### 5.3 Contoh koordinat dan pantulan
+
+Dalam permainan geometri pada meja datar ideal, lintasan titik bergerak mengikuti sinar yang membentuk sudut $\theta$ terhadap sumbu horizontal. Jika titik bergerak sejauh $d$, perubahan koordinatnya adalah
+
+```math
+(\Delta x,\Delta y)=d(\cos\theta,\sin\theta).
+```
+
+Misalkan titik mulai dari $(2,1)$, bergerak ke kanan atas dengan sudut $\pi/4$, lalu memantul pada garis horizontal $y=5$. Untuk lintasan awal, kemiringan $\tan(\pi/4)=1$. Dibutuhkan kenaikan vertikal 4 satuan, maka perubahan horizontal juga 4 satuan. Titik tumbukan $(6,5)$ dan panjang lintasan $4\sqrt2$.
+
+Ideal refleksi terhadap garis horizontal membalik komponen vertikal arah gerak, mempertahankan komponen horizontal. Maka arah sesudah tumbukan memiliki sudut $-\pi/4$ dan kemiringan $-1$. Jika bergerak lagi sejauh $2\sqrt2$, perubahan koordinat $(2,-2)$, sehingga titik akhir $(8,3)$.
+
+Perhitungan memakai identitas sinus ganjil dan kosinus genap. Ini model matematika refleksi ideal, bukan klaim tentang gesekan, putaran bola atau mekanika material nyata.
+
+##### 5.4 Keterbatasan gambar numerik
+
+R4 Spivak menunjukkan bagaimana $\sin(1/x)$ dapat berosilasi tak berhingga dekat nol. Kita sudah membuktikan fenomena serupa di PC 5 dengan deret masukan yang memberi keluaran 1 dan $-1$.
+
+Perbandingan itu menegaskan peran domain dan fase: fungsi sinus dasarnya teratur dan periodik terhadap sudut. Jika sudut menjadi $1/x$, perubahan sudut masukan tak lagi seragam terhadap $x$. Tampilan grafik dapat jauh berbeda.
+
+Pada enam fungsi dasar di sini, titik nol, ekstremum, arah monoton dan kutub didapat dengan membuktikan sifat koordinat dan identitas. Skala tampilan hanya membantu kita mengamati, bukan menentukan kebenaran sifat tersebut. Bentuk gelombang yang digeser/diperbesar dipelajari berikutnya.
+
+**Kredit sumber.** R1 Serge Lang, *Basic Mathematics* (1971), §§11.2–11.3 hlm. 252–266: definisi melalui sinar, lingkaran satuan, tanda, identitas paritas, pergeseran seperempat putaran, dan grafik. §§11.4–11.5 hlm. 266–277: tangen, kotangen/sekan/kosekan, identitas Pythagoras, kemiringan, aplikasi geometri, dan rumus sudut/selisih sebagai dasar bukti monotonisitas. Rumus penjumlahan, sudut ganda, setengah sudut dan produk-ke-jumlah dirujuk sebagai fondasi yang diperdalam pada unit identitas; transformasi grafik latihan §11.3 juga diteruskan pada PC07.06. R4 Michael Spivak, *Calculus*, edisi 4 (2008), Bab 4 hlm. 60–65, terutama hlm. 63–65: grafik trig, batas gambar dan osilasi. R7 Courant, Robbins dan Stewart, *What Is Mathematics?*, edisi 2, VI §1 hlm. 273–289 (sebelumnya diaudit tim): fungsi dan grafik. Perbedaan domain $1/\tan x$ dan $\cot x$ diperjelas dari R1 Latihan 3 hlm. 270. Bukti periode positif terkecil, estimasi sisi kutub dan latihan berikut dikembangkan secara orisinal.
+
+Asal istilah: [sine](https://www.etymonline.com/word/sine), [cosine](https://www.etymonline.com/word/cosine), [period](https://www.etymonline.com/word/period), [tangent](https://www.etymonline.com/word/tangent), [secant](https://www.etymonline.com/word/secant). Etymologi menjelaskan sejarah kata, bukan menggantikan definisi matematis.
+
+#### 6. Latihan bertingkat
+
+Gunakan radian kecuali jika tertera tanda derajat. Jawab secara eksak dengan kelipatan $\pi$ atau akar, tidak hanya desimal. Pada soal yang meminta seluruh sudut, tuliskan juga kelipatan periode yang diperlukan.
+
+##### A. Sinus, kosinus dan domain
+
+1. Tentukan $\sin x,\cos x$ untuk $x=5\pi/6,5\pi/4,7\pi/6,7\pi/4,11\pi/6$.
+2. Tentukan $\sin x,\cos x$ untuk $x=-\pi/6,-2\pi/3,-5\pi/4$.
+3. Tentukan pasangan $\sin x,\cos x$ jika sinar sudut $x$ melalui $(-8,15)$.
+4. Tentukan pasangan tersebut jika titik pada sinar adalah $(24,-7)$.
+5. Beri satu koordinat lingkaran satuan yang menunjukkan bahwa $-3/5$ berada dalam range sinus, dan satu lagi yang menunjukkan bahwa $3/5$ berada pada range kosinus.
+6. Tentukan semua titik nol sinus dan kosinus dalam $[-\pi,3\pi]$.
+7. Tentukan semua masukan dalam $[0,4\pi]$ ketika sinus mencapai 1 dan $-1$.
+8. Tentukan semua masukan dalam $[-2\pi,2\pi]$ ketika kosinus mencapai 1 dan $-1$.
+9. Tentukan tanda $\sin x,\cos x$ pada $x=17\pi/6$; kurangi satu atau lebih putaran penuh dahulu.
+10. Gunakan identitas Pythagoras untuk menemukan semua kemungkinan $\cos x$ ketika $\sin x=-5/13$. Apa yang berubah jika $x$ berada pada kuadran ketiga?
+
+##### B. Periode dan perubahan monoton
+
+11. Lengkapi tabel sinus pada $x=-\pi/2,-\pi/4,0,\pi/4,\pi/2,3\pi/4,\pi$ dan buat sketsa yang sesuai.
+12. Buat tabel kosinus pada $x=0,\pi/4,\pi/2,3\pi/4,\pi,3\pi/2,2\pi$; tentukan interval naik dan turun pada putaran itu.
+13. Bandingkan $\sin(5\pi/8)$ dengan $\sin(3\pi/4)$ tanpa menghitung nilai akar atau desimal.
+14. Bandingkan $\cos(7\pi/6)$ dengan $\cos(4\pi/3)$ menggunakan arah monoton.
+15. Buktikan bahwa sinus naik ketat pada $[-\pi/2,\pi/2]$ menggunakan identitas selisih.
+16. Buktikan bahwa kosinus turun ketat pada $[0,\pi]$ menggunakan identitas selisih.
+17. Tentukan paritas $\sin x-\cos x$; berikan alasan.
+18. Tentukan $\sin(x+5\pi)$ dan $\cos(x-7\pi)$ menggunakan putaran penuh dan setengah.
+19. Buktikan bahwa $\pi$ bukan periode kosinus tetapi $2\pi$ merupakan periode.
+20. Buktikan bahwa tidak ada periode sinus positif lebih kecil dari $2\pi$.
+21. Tentukan periode fundamental $\sin^2x$ serta semua akar fungsi ini.
+22. Buktikan bahwa $|\cos x|$ mempunyai periode fundamental $\pi$.
+23. Apakah setiap fungsi periodik memiliki periode positif terkecil? Berikan contoh yang menjawab pertanyaan ini.
+
+##### C. Tangen dan kotangen
+
+24. Buat tabel $\tan x$ pada $x=-\pi/3,-\pi/4,-\pi/6,0,\pi/6,\pi/4,\pi/3$.
+25. Tentukan $\tan x$ dan $\cot x$ pada $x=0,\pi/2,\pi,3\pi/2$ jika terdefinisi.
+26. Jelaskan perbedaan domain $\cot x$ dan ekspresi $1/\tan x$.
+27. Temukan semua kemungkinan pasangan $(\cos x,\sin x)$ jika $\tan x=5/12$.
+28. Temukan pasangan yang sesuai jika $\tan x=-7/24$ dan $x\in(\pi/2,\pi)$.
+29. Untuk $u=-\pi/6,v=\pi/3$, tunjukkan bahwa $\tan v-\tan u>0$ menggunakan identitas selisih dan nilai sudut tepat.
+30. Beri contoh $u<v$ di domain tangen tetapi $\tan u>\tan v$. Apa yang hal ini tunjukkan?
+31. Buktikan bahwa $\pi$ adalah periode positif terkecil kotangen.
+32. Untuk setiap ambang $M>0$, pilih syarat $h>0$ yang menjamin $\tan(\pi/2-h)>M$.
+33. Tentukan arah perilaku dari kiri dan kanan tangen pada $x=-3\pi/2$.
+34. Tentukan arah perilaku dari kiri dan kanan kotangen pada $x=2\pi$.
+35. Garis melalui $(3,2)$ dan $(7,8)$. Hitung kemiringan dan nilai tangen sudut arahnya terhadap sumbu horizontal.
+
+##### D. Sekan, kosekan dan aplikasi
+
+36. Tentukan $\sec x,\csc x$ untuk $x=\pi/6,\pi/3,2\pi/3,5\pi/4$.
+37. Tentukan $\sec x,\csc x$ pada $x=0,\pi/2,\pi,3\pi/2$ jika sah.
+38. Buktikan bahwa sekan tidak pernah bernilai $1/2$. Apakah sekan dapat bernilai $-2$? Beri satu sudut yang tepat.
+39. Tentukan paritas sekan dan kosekan serta periode positif terkecil keduanya.
+40. Tentukan arah perilaku satu sisi sekan pada $x=5\pi/2$ dan $x=7\pi/2$.
+41. Tentukan arah perilaku satu sisi kosekan pada $x=-\pi$ dan $x=-2\pi$.
+42. Tentukan interval naik dan turun sekan pada cabang $(-\pi/2,\pi/2)$ dan kosekan pada $(\pi,2\pi)$.
+43. Jika $\cot x=-3/4$ dan $x$ berada pada kuadran keempat, tentukan $\sin x,\cos x$ dan $\csc x$.
+44. Buktikan $1+\cot^2x=\csc^2x$ dan tentukan domain identitas.
+45. Sebuah tiang berdiri di tanah datar. Pengamat berada 9 meter dari kaki tiang, mata pengamat 1,5 meter, sudut elevasi $\pi/4$. Hitung tinggi tiang.
+46. Sebuah sinar membentuk sudut $2\pi/3$ dengan sumbu horizontal positif. Dari $(4,-1)$ suatu titik bergerak sejauh 6 satuan mengikuti sinar. Tentukan koordinat akhir.
+47. Dari titik $(1,2)$, sebuah titik bergerak dengan sudut $\pi/4$ sampai mengenai garis horizontal $y=6$, lalu memantul ideal terhadap garis tersebut. Tentukan titik tumbukan, jarak awal dan titik akhir setelah menempuh tambahan $3\sqrt2$ satuan.
+
+#### 7. Pembahasan latihan
+
+##### A. Sinus, kosinus dan domain
+
+**1.** Gunakan sudut acuan dan tanda kuadran. Pasangan $(\sin x,\cos x)$ berturut-turut ialah
+
+```math
+(1/2,-\sqrt3/2),\
+(-\sqrt2/2,-\sqrt2/2),\
+(-1/2,-\sqrt3/2),\
+(-\sqrt2/2,\sqrt2/2),\
+(-1/2,\sqrt3/2).
+```
+
+**2.** Gunakan paritas. Pasangan berturut-turut $(-1/2,\sqrt3/2)$, $(-\sqrt3/2,-1/2)$, dan $(\sqrt2/2,-\sqrt2/2)$. Sudut negatif terakhir setara dengan $3\pi/4$.
+
+**3.** Jarak titik dari asal $\sqrt{64+225}=17$. Maka sinus $15/17$, kosinus $-8/17$.
+
+**4.** Jarak dari asal $\sqrt{576+49}=25$. Maka sinus $-7/25$, kosinus $24/25$.
+
+**5.** Titik $(4/5,-3/5)$ menunjukkan ordinat yang ada di range sinus. Titik $(3/5,4/5)$ menunjukkan absis yang ada di range kosinus. Kedua titik memenuhi persamaan lingkaran satuan.
+
+**6.** Akar sinus adalah $-\pi,0,\pi,2\pi,3\pi$. Akar kosinus ialah $-\pi/2,\pi/2,3\pi/2,5\pi/2$.
+
+**7.** Sinus 1 pada $\pi/2,5\pi/2$. Sinus $-1$ pada $3\pi/2,7\pi/2$.
+
+**8.** Kosinus 1 di $-2\pi,0,2\pi$. Kosinus $-1$ di $-\pi,\pi$.
+
+**9.** $17\pi/6-2\pi=5\pi/6$, sudut di kuadran kedua. Sinus positif, kosinus negatif.
+
+**10.** Dari identitas Pythagoras:
+
+```math
+\cos^2x=1-25/169=144/169.
+```
+
+Maka $\cos x=\pm12/13$. Jika sudut di kuadran ketiga, kosinus negatif, sehingga pilih $-12/13$.
+
+##### B. Periode dan perubahan monoton
+
+**11.** Ordinatnya $-1,-\sqrt2/2,0,\sqrt2/2,1,\sqrt2/2,0$. Sketsa naik ketat dari $-\pi/2$ sampai $\pi/2$, kemudian turun sampai $\pi$.
+
+**12.** Ordinatnya $1,\sqrt2/2,0,-\sqrt2/2,-1,0,1$. Kosinus turun ketat pada $[0,\pi]$ dan naik ketat pada $[\pi,2\pi]$.
+
+**13.** Kedua sudut berada dalam interval turun sinus $[\pi/2,3\pi/2]$. Karena $5\pi/8<3\pi/4$, sinus sudut pertama lebih besar.
+
+**14.** Kedua sudut terletak pada $[\pi,2\pi]$, tempat kosinus naik ketat. Karena $7\pi/6<4\pi/3$, maka $\cos(7\pi/6)<\cos(4\pi/3)$.
+
+**15.** Untuk $-\pi/2\le u<v\le\pi/2$, kita punya $-\pi/2<(u+v)/2<\pi/2$ dan $0<(v-u)/2\le\pi/2$. Maka kedua faktor dalam
+
+```math
+\sin v-\sin u=2\cos((u+v)/2)\sin((v-u)/2)
+```
+
+positif. Jadi selisih positif.
+
+**16.** Untuk $0\le u<v\le\pi$, kedua bilangan $(u+v)/2$ dan $(v-u)/2$ berada di $(0,\pi)$, sehingga kedua sinus positif. Identitas selisih kosinus memberi hasil negatif karena tanda minus.
+
+**17.** Fungsi tidak genap dan tidak ganjil. Pada $\pi/2$ nilainya 1 dan pada $-\pi/2$ nilainya $-1$, jadi bukan genap. Pada 0 nilainya $-1$, sedangkan fungsi ganjil dengan 0 dalam domain harus bernilai nol di 0.
+
+**18.** Lima kali $\pi$ adalah dua putaran penuh ditambah $\pi$; maka $\sin(x+5\pi)=-\sin x$. Tujuh kali $\pi$ juga ganjil, sehingga $\cos(x-7\pi)=-\cos x$.
+
+**19.** Kosinus di 0 adalah 1, tetapi di $\pi$ adalah $-1$. Jadi $\pi$ bukan periode. Rotasi $2\pi$ mengembalikan setiap titik lingkaran ke posisi semula, sehingga $\cos(x+2\pi)=\cos x$ untuk setiap real.
+
+**20.** Bila $T>0$ adalah periode, maka $\sin(\pi/2+T)=1$. Ini mensyaratkan $\pi/2+T=\pi/2+2n\pi$. Karena $T>0$, $n\ge1$ dan $T\ge2\pi$. Karena $2\pi$ periode, itulah periode fundamental.
+
+**21.** Setengah putaran membalik tanda sinus tetapi kuadratnya sama, sehingga $\pi$ periode. Jika positif $T$ periode, $\sin^2T=\sin^20=0$, maka $T=n\pi$. Periode minimum $\pi$, akar $n\pi$.
+
+**22.** $|\cos(x+\pi)|=|-\cos x|=|\cos x|$. Jika $T>0$ periode, $|\cos(\pi/2+T)|=0$, sehingga $\pi/2+T=\pi/2+n\pi$. Maka $T=n\pi$, periode terkecil $\pi$.
+
+**23.** Tidak. Fungsi konstan pada seluruh $\mathbb R$ mempunyai setiap bilangan real positif sebagai periode. Untuk setiap kandidat $T>0$, $T/2$ juga periode yang lebih kecil.
+
+##### C. Tangen dan kotangen
+
+**24.** Ordinat berturut-turut $-\sqrt3,-1,-1/\sqrt3,0,1/\sqrt3,1,\sqrt3$.
+
+**25.** Tangen di 0 dan $\pi$ bernilai 0; di $\pi/2$ dan $3\pi/2$ tidak terdefinisi. Kotangen di $\pi/2$ dan $3\pi/2$ bernilai 0; di 0 dan $\pi$ tidak terdefinisi.
+
+**26.** Kotangen standar terdefinisi ketika $\sin x\ne0$. Ekspresi $1/\tan x$ memerlukan $\tan x$ terdefinisi dan bukan nol, sehingga $\sin x\ne0$ dan $\cos x\ne0$. Pada domain keduanya sama, tetapi kotangen juga terdefinisi di $\pi/2+n\pi$.
+
+**27.** $\tan x=5/12$ berarti $\sin x=(5/12)\cos x$. Identitas Pythagoras memberikan
+
+```math
+\cos^2x+\frac{25}{144}\cos^2x=1.
+```
+
+Maka $\cos x=\pm12/13$, dengan sinus bertanda sama yaitu $\pm5/13$. Pasangan lengkap $(12/13,5/13)$ dan $(-12/13,-5/13)$.
+
+**28.** Besar kosinus $24/25$ dan besar sinus $7/25$. Di kuadran kedua, kosinus negatif dan sinus positif. Pasangan $(-24/25,7/25)$.
+
+**29.** Selisih sudutnya $\pi/2$, sehingga pembilang $\sin(v-u)=1$. Penyebut $\cos v\cos u=(1/2)(\sqrt3/2)=\sqrt3/4$. Maka
+
+```math
+\tan v-\tan u=4/\sqrt3>0.
+```
+
+**30.** Ambil $u=\pi/4,v=3\pi/4$. Tangen masing-masing 1 dan $-1$. Tangen tidak meningkat secara global ketika interval melintasi kutub; monotonnya hanya pada setiap cabang.
+
+**31.** Setengah putaran mengubah tanda pembilang dan penyebut sehingga $\pi$ periode. Jika $T>0$ periode, $\cot(\pi/2+T)=0$ memaksa $\pi/2+T=\pi/2+n\pi$. Maka $T=n\pi$ dengan integer positif $n$. Periode minimum $\pi$.
+
+**32.** Dari §3.5 dan §3.6, $\tan(\pi/2-h)>1/(2h)$ untuk $0<h<1/2$. Pilih $0<h<\min(1/2,1/(2M))$. Lalu nilai lebih besar dari $M$.
+
+**33.** $-3\pi/2=\pi/2-2\pi$ adalah kutub tangen. Periode $\pi$ menjaga orientasi: kiri menuju $+\infty$, kanan menuju $-\infty$.
+
+**34.** $2\pi$ adalah kutub kotangen, dengan pola semua kutub yang sama: kiri menuju $-\infty$, kanan menuju $+\infty$.
+
+**35.** Kemiringan $(8-2)/(7-3)=6/4=3/2$. Maka tangen sudut arah garis nonvertikal sama dengan $3/2$.
+
+##### D. Sekan, kosekan dan aplikasi
+
+**36.** Pasangan $(\sec x,\csc x)$ berturut-turut:
+
+```math
+(2/\sqrt3,2),\
+(2,2/\sqrt3),\
+(-2,2/\sqrt3),\
+(-\sqrt2,-\sqrt2).
+```
+
+**37.** Sekan pada 0 dan $\pi$ bernilai 1 dan $-1$; di kedua sudut lainnya tidak terdefinisi. Kosekan pada $\pi/2$ dan $3\pi/2$ bernilai 1 dan $-1$; di 0 dan $\pi$ tidak terdefinisi.
+
+**38.** Jika $\sec x=1/2$, maka $\cos x=2$, bertentangan dengan $|\cos x|\le1$. Nilai $-2$ dapat dicapai, misalnya pada $2\pi/3$ karena kosinusnya $-1/2$.
+
+**39.** Sekan genap karena kosinus genap. Kosekan ganjil karena sinus ganjil. Putaran penuh $2\pi$ menjaga keduanya. Untuk sekan, periode positif $T$ menuntut $\sec T=1$ sehingga $T=2n\pi$; untuk kosekan, gunakan $\csc(\pi/2+T)=1$ dengan kesimpulan sama. Jadi periode fundamental keduanya $2\pi$.
+
+**40.** $5\pi/2=\pi/2+2\pi$ memiliki pola kiri positif menuju $+\infty$, kanan negatif menuju $-\infty$. $7\pi/2=3\pi/2+2\pi$ berpola kiri negatif menuju $-\infty$, kanan positif menuju $+\infty$.
+
+**41.** Di $-\pi$, integer $n=-1$ ganjil. Dari rumus tanda §4.4, kiri positif menuju $+\infty$, kanan negatif menuju $-\infty$. Di $-2\pi$, $n=-2$ genap; kiri negatif menuju $-\infty$, kanan positif menuju $+\infty$.
+
+**42.** Sekan turun ketat pada $(-\pi/2,0]$ dan naik ketat pada $[0,\pi/2)$. Kosekan naik ketat pada $(\pi,3\pi/2]$ dan turun ketat pada $[3\pi/2,2\pi)$.
+
+**43.** $\cot x=-3/4$ berarti $\cos x/\sin x=-3/4$. Kuadran keempat mengharuskan kosinus positif dan sinus negatif. Dengan perbandingan sisi $3,4,5$, kosinus $3/5$, sinus $-4/5$ dan $\csc x=-5/4$.
+
+**44.** Bagi $\cos^2x+\sin^2x=1$ dengan $\sin^2x$ pada domain $\sin x\ne0$:
+
+```math
+\frac{\cos^2x}{\sin^2x}+1=\frac1{\sin^2x}.
+```
+
+Hasilnya $\cot^2x+1=\csc^2x$. Domain mengecualikan semua $n\pi$.
+
+**45.** $\tan(\pi/4)=1$, sehingga $(H-1{,}5)/9=1$. Tinggi tiang $10{,}5$ meter.
+
+**46.** Perubahan koordinat $(6\cos(2\pi/3),6\sin(2\pi/3))=(-3,3\sqrt3)$. Titik akhir $(1,-1+3\sqrt3)$.
+
+**47.** Untuk mencapai $y=6$, ordinat meningkat 4. Kemiringan awal 1, maka absis meningkat 4. Titik tumbukan $(5,6)$, jarak $\sqrt{4^2+4^2}=4\sqrt2$. Setelah pantulan, arahnya $-\pi/4$; perjalanan tambahan $3\sqrt2$ memberi perubahan $(3,-3)$. Titik akhir $(8,3)$.
+
+#### 8. Evaluasi penguasaan
+
+1. Sinar sudut $x$ melewati titik $(-5,-12)$. Tentukan keenam fungsi trig pada $x$.
+2. Tentukan seluruh akar sinus dan kosinus dalam $[-2\pi,\pi]$. Tentukan pula semua titik ekstremum sinus pada interval yang sama.
+3. Buktikan jangkauan kosinus adalah seluruh $[-1,1]$ berdasarkan lingkaran satuan, tidak berdasarkan tabel.
+4. Buktikan bahwa $2\pi$ adalah periode fundamental kosinus, dan $\pi$ periode fundamental $|\cos x|$.
+5. Tentukan paritas fungsi $\sec x+\csc x$ pada domain bersama, lalu berikan contoh yang mendukung kesimpulan.
+6. Untuk $\tan x=3/4$, temukan semua pasangan yang mungkin untuk sinus dan kosinus. Pilih pasangan yang tepat bila $x$ di kuadran ketiga.
+7. Jelaskan mengapa $\cot(\pi/2)$ dapat dihitung tetapi $1/\tan(\pi/2)$ tidak. Apakah kotangen invers komposisi tangen?
+8. Dengan estimasi $\sin h\le h$ dan $\cos h>1/2$ ketika $0<h<1/2$, tunjukkan bahwa $\cot h>10^6$ untuk jarak $h$ yang cukup kecil. Tulis syarat eksplisit.
+9. Tentukan arah perubahan tangen di $(-3\pi/2,-\pi/2)$ dan arah perilaku kiri serta kanan sekan di $x=-\pi/2$.
+10. Seorang pengamat dengan tinggi mata 1,7 meter berdiri 15 meter dari bangunan pada tanah datar. Sudut elevasi puncak bangunan adalah $\pi/6$. Tentukan tinggi bangunan. Jelaskan asumsi geometris yang dibutuhkan.
+
+#### 9. Solusi evaluasi dan diagnosis
+
+**1.** Jarak titik dari asal 13. Maka
+
+```math
+\sin x=-12/13,\quad
+\cos x=-5/13,\quad
+\tan x=12/5,\quad
+\cot x=5/12,\quad
+\sec x=-13/5,\quad
+\csc x=-13/12.
+```
+
+Kedua fungsi hasil bagi pertama bertanda positif; kedua fungsi kebalikan koordinat bertanda negatif. Ini cocok dengan kuadran ketiga.
+
+**2.** Akar sinus $-2\pi,-\pi,0,\pi$. Akar kosinus $-3\pi/2,-\pi/2,\pi/2$. Maksimum sinus di $-3\pi/2,\pi/2$ (nilai 1), minimum di $-\pi/2$ (nilai $-1$).
+
+**3.** Semua koordinat horizontal lingkaran satuan berada dalam $[-1,1]$. Sebaliknya untuk setiap $c$ dalam interval tersebut, titik $(c,\sqrt{1-c^2})$ terletak pada lingkaran satuan dan mempunyai sudut berarah tertentu. Maka $\cos x=c$ dapat dicapai. Kedua arah sudah dibuktikan.
+
+**4.** Rotasi penuh menjaga kosinus. Jika $T>0$ periode, $\cos T=\cos0=1$ sehingga $T=2n\pi$. Periode minimum $2\pi$.
+
+Untuk nilai mutlak, rotasi setengah membalik tanda kosinus tetapi tidak mengubah besar: $|\cos(x+\pi)|=|\cos x|$. Jika $T>0$ periode, nilai mutlak kosinus di $\pi/2+T$ harus nol, memaksa $T=n\pi$. Periode minimum $\pi$.
+
+**5.** Pada domain bersama, sekan genap dan kosekan ganjil. Jumlahnya bukan genap atau ganjil, sebab kedua komponen bukan fungsi nol. Contoh di $\pi/4$ nilainya $2\sqrt2$, sedangkan di $-\pi/4$ nilainya 0. Nol tidak sama dengan $2\sqrt2$ atau $-2\sqrt2$.
+
+**6.** Pasangan $(\sin x,\cos x)=(3/5,4/5)$ atau $(-3/5,-4/5)$. Di kuadran ketiga keduanya negatif, sehingga pilih pasangan kedua.
+
+**7.** Kotangen standar adalah $\cos x/\sin x$. Di $\pi/2$, hasilnya $0/1=0$. Tangen pada sudut itu meminta pembagian dengan nol, sehingga ekspresi kebalikannya tidak sah. Invers komposisi tangen (arctan pada cabang yang dipilih) menerima keluaran tangen dan mengembalikan sudut; kotangen tidak melakukan itu.
+
+**8.** Dari estimasi, $\cot h=\cos h/\sin h>1/(2h)$. Pilih
+
+```math
+0<h<\frac1{2\cdot10^6}.
+```
+
+Syarat ini otomatis memenuhi $h<1/2$ dan menghasilkan $\cot h>10^6$.
+
+**9.** Interval $(-3\pi/2,-\pi/2)$ diperoleh dengan translasi $-\pi$ dari cabang utama tangen; fungsi naik ketat. Untuk sekan di $-\pi/2$, kita memiliki $n=-1$ pada bentuk $\pi/2+n\pi$. Kiri menuju $-\infty$, kanan menuju $+\infty$.
+
+**10.** $\tan(\pi/6)=1/\sqrt3$. Maka
+
+```math
+H=1{,}7+\frac{15}{\sqrt3}=1{,}7+5\sqrt3
+```
+
+meter. Asumsi: tanah datar, bangunan tegak lurus tanah, jarak diukur horizontal dari posisi pengamat ke kaki bangunan, dan sudut diukur dari garis mendatar pada tinggi mata.
+
+##### Gerbang kesiapan
+
+Anda siap menuju transformasi gelombang apabila mampu:
+
+- Menjelaskan perbedaan lingkaran satuan dan grafik fungsi trig.
+- Memperoleh domain dan range setiap fungsi, bukan menebak dari gambar.
+- Membuktikan periode positif terkecil, bukan hanya menunjukkan satu periode.
+- Menentukan arah monoton pada interval yang tepat tanpa melewati masukan terlarang.
+- Membuktikan arah perilaku satu sisi di dekat kutub dengan estimasi.
+- Membedakan kebalikan nilai, invers komposisi, dan perluasan domain.
+
+Jika kesulitan muncul pada tanda di kuadran, ulangi tabel titik orientasi dan bayangkan koordinat horizontal/vertikal titik lingkaran. Jika muncul pada asimtot, tulis dahulu tanda pembilang serta penyebut dari setiap sisi sebelum memutuskan arah tak hingga.
+
+### Bab PC 7.1 C — Amplitudo, periode, fase, dan model berkala
+
+Kita telah mempelajari sinus, kosinus, dan tangen sebagai fungsi sudut. Kini kita akan mengubah sudut menjadi fungsi suatu masukan, misalnya waktu.
+
+Satu putaran roda, perubahan tinggi naik-turun, dan perubahan arah pandang dapat dijelaskan melalui model yang berulang. Namun tidak semua gerakan yang tampak berulang adalah sinus, dan grafik yang berosilasi terus-menerus belum tentu periodik.
+
+**Prasyarat:** radian, lingkaran satuan, tanda dan nilai trigonometri, rumus penjumlahan sudut, transformasi grafik, fungsi eksponensial/logaritma, serta sifat nilai mutlak. Kita belum menggunakan turunan.
+
+#### 1. Model sinus dengan empat parameter
+
+Mulailah dengan bentuk
+
+```math
+y(t)=D+A\sin(Bt+C).
+```
+
+Di sini $t$ adalah masukan, misalnya waktu. Huruf $A,B,C,D$ merupakan parameter, yakni bilangan yang dipilih dan kemudian dianggap tetap dalam satu model.
+
+Makna masing-masing:
+
+- $D$ adalah tinggi garis tengah atau translasi vertikal.
+- $|A|$ adalah amplitudo (amplitude), simpangan maksimum dari garis tengah apabila $A\ne0$ dan $B\ne0$.
+- $B$ mengendalikan kecepatan perubahan sudut per satuan masukan.
+- $C$ adalah fase awal (initial phase), sudut ketika $t=0$.
+
+Untuk sementara kita asumsikan bahwa $t$ dapat mengambil seluruh bilangan real, serta $A$ dan $B$ tidak nol. Kondisi degenerat akan dibahas pada bagian berikutnya.
+
+Karena $-1\le\sin\theta\le1$, mengalikan dengan $A$ memberikan
+
+```math
+-|A|\le A\sin(Bt+C)\le|A|.
+```
+
+Menambahkan $D$ memberi batas tinggi
+
+```math
+D-|A|\le y(t)\le D+|A|.
+```
+
+Karena $B\ne0$, argumen $Bt+C$ mencakup seluruh real. Maka sinus dapat mencapai -1 dan 1. Batas bawah serta batas atas benar-benar tercapai untuk beberapa $t$.
+
+Jadi nilai maksimum $y_{\max}=D+|A|$, minimum $y_{\min}=D-|A|$. Membalik hubungan ini memberi
+
+```math
+D=\frac{y_{\max}+y_{\min}}2,\qquad
+|A|=\frac{y_{\max}-y_{\min}}2.
+```
+
+Amplitudo bukan nilai maksimum kecuali garis tengah berada di nol. Misalnya fungsi $10+3\sin t$ mempunyai amplitudo 3, maksimum 13, dan minimum 7.
+
+Nilai mutlak pada $A$ penting. Fungsi $10-3\sin t$ memiliki batas tinggi yang sama; bagian positif dari grafik dipertukarkan dengan bagian negatif terhadap garis tengah.
+
+**Kredit:** R4, Michael Spivak, *Calculus*, edisi keempat 2008, Bab 4, hlm. 60–65, problems 11 dan 14 hlm. 71–72 (transformasi grafik); R7, Richard Courant dan Herbert Robbins, revisi Ian Stewart, *What Is Mathematics?*, edisi kedua 1996, Bab VI §1, hlm. 273–289. R1 Serge Lang, *Basic Mathematics* (1971), Bab 11 §§4–6, hlm. 266–280, memberi landasan trigonometri, rumus sudut, aplikasi, dan rotasi.
+
+#### 2. Menghitung periode dan frekuensi dengan syarat yang tepat
+
+Periode positif dari suatu fungsi $f$ adalah bilangan $T>0$ sehingga $f(t+T)=f(t)$ untuk seluruh $t$ pada domain dan translasi oleh $T$ menjaga domain. Jika ada periode positif terkecil, ia disebut periode terkecil atau periode dasar.
+
+Untuk $y(t)=D+A\sin(Bt+C)$ dengan $A,B\ne0$ dan domain seluruh real, ambil
+
+```math
+T=\frac{2\pi}{|B|}.
+```
+
+Perubahan argumen setelah menambah $T$ adalah
+
+```math
+B(t+T)+C=Bt+C+\frac{2\pi B}{|B|}.
+```
+
+Suku tambahan ialah $2\pi$ atau $-2\pi$, keduanya kelipatan satu putaran. Maka $T$ benar-benar periode.
+
+##### Mengapa tidak ada periode yang lebih pendek?
+
+Andaikan $P>0$ adalah sembarang periode. Karena $A\ne0$, persamaan periodisitas setara dengan
+
+```math
+\sin(Bt+C+BP)=\sin(Bt+C)
+\quad\text{untuk semua }t.
+```
+
+Karena $B\ne0$, kita dapat memilih $t$ sehingga $\theta=Bt+C$ adalah sudut real apa pun.
+
+Pilih $\theta=0$. Kita memperoleh $\sin(BP)=0$. Pilih $\theta=\pi/2$. Dengan identitas penjumlahan sudut,
+
+```math
+\sin(\pi/2+BP)=\cos(BP)=1.
+```
+
+Dari lingkaran satuan, kedua kondisi ini mengharuskan $BP=2k\pi$ untuk $k\in\mathbb Z$. Karena $P>0$ dan $B\ne0$, $k\ne0$. Periode positif terkecil ialah $2\pi/|B|$.
+
+Pembuktian untuk kosinus serupa: jika $D+A\cos(Bt+C)$ mempunyai periode $P$, uji argumen 0 dan $\pi/2$ untuk memperoleh $\cos(BP)=1$ dan $\sin(BP)=0$.
+
+##### Frekuensi dan satuan
+
+Frekuensi biasa ($\nu$) adalah banyak siklus per satuan masukan. Jika $T$ periode dasar, maka
+
+```math
+\nu=\frac1T,\qquad |B|=2\pi\nu.
+```
+
+Jika $t$ diukur dalam sekon, maka $\nu$ diukur dalam siklus per sekon, atau hertz (Hz). Besar $|B|$ diukur dalam radian per sekon: frekuensi sudut. Nilai bertanda $B$ menyimpan arah perubahan argumen, bukan banyak siklus negatif.
+
+Contoh $y=2\sin(3\pi t)$ dengan $t$ dalam sekon. Periode dasar $2/3$ sekon, frekuensi $3/2$ Hz, frekuensi sudut $3\pi$ rad/sekon.
+
+Jika sudut ditulis dalam derajat, maka satu siklus berukuran $360^\circ$, bukan $2\pi$ radian. Contoh $\sin(90^\circ t)$ mempunyai periode 4 satuan masukan. Dalam notasi radian, bentuk yang sama adalah $\sin(\pi t/2)$.
+
+##### Kasus degenerat
+
+Jika $A=0$, fungsi $y(t)=D$ konstan. Jika $B=0$, fungsi $y(t)=D+A\sin C$ juga konstan. Dalam kedua kasus domain seluruh real, setiap $T>0$ adalah periode karena nilai tidak berubah. Tidak ada periode positif terkecil: $T/2$ selalu lebih kecil dan masih merupakan periode.
+
+Amplitudo yang diukur sebagai setengah rentang adalah 0 untuk fungsi konstan. Pada kasus $B=0,A\ne0$, koefisien $A$ tidak menunjukkan amplitudo nyata karena sinus tidak mengunjungi seluruh argumen. Rumus maksimum/minimum bagian 1 tidak boleh digunakan.
+
+Pada fungsi yang hanya dibatasi pada satu interval waktu pengamatan yang terbatas dan tidak kosong, rumus sinus bisa mempunyai pola periodik jika diperluas ke seluruh real, tetapi fungsi terbatas itu sendiri tidak memiliki domain yang dipertahankan oleh translasi nonnol. Dalam model praktis, “periode” sering berarti periode rumus perpanjangannya.
+
+**Kredit:** R4 Bab 4, problem 11 hlm. 71, definisi periode, dan hlm. 72, pengaruh skala masukan; R1 Bab 11 §§4–6 hlm. 266–280, sifat periodik trigonometri dan sudut. Bukti periode terkecil di sini menggunakan rumus penjumlahan.
+
+#### 3. Fase, geseran horizontal, dan bentuk yang ekuivalen
+
+Fase adalah argumen sudut yang menggambarkan posisi dalam siklus. Pada model $D+A\sin(Bt+C)$, fase pada masukan nol ialah $C$. Fase pada waktu $t$ adalah $Bt+C$.
+
+Untuk $B\ne0$ kita dapat menuliskan
+
+```math
+Bt+C=B(t-h),\qquad h=-C/B.
+```
+
+Dengan demikian $y(t)=D+A\sin(B(t-h))$. Besar $h$ merupakan geseran horizontal: jika $h>0$, pola dasar tergeser ke kanan; jika $h<0$, pola dasar tergeser ke kiri.
+
+Perhatikan perbedaan tanda:
+
+- Pada $B(t-h)$, $h$ adalah geseran.
+- Pada $Bt+C$, geseran ialah $-C/B$, bukan $C/B$.
+- Fase $C$ diukur dalam radian, sedangkan $h$ diukur dalam satuan yang sama dengan $t$.
+
+Contoh:
+
+```math
+y(t)=3+2\sin(4t-\pi).
+```
+
+Amplitudo 2, garis tengah 3, periode $\pi/2$. Geseran horizontal $h=\pi/4$ ke kanan. Garis tengah tercapai pada $t=h$, karena argumen nol.
+
+Jika kita menambahkan $2k\pi$ pada fase, fungsi tidak berubah:
+
+```math
+\sin(Bt+C+2k\pi)=\sin(Bt+C).
+```
+
+Karena itu fase awal hanya ditentukan sampai kelipatan $2\pi$. Geseran $h$ dapat ditambah atau dikurangi kelipatan periode tanpa mengubah fungsi.
+
+##### Mengganti tanda A dan B
+
+Identitas $\sin(\theta+\pi)=-\sin\theta$ memberi
+
+```math
+-A\sin\theta=A\sin(\theta+\pi).
+```
+
+Jadi koefisien amplitudo bertanda negatif dapat diubah menjadi positif dengan menambah fase $\pi$.
+
+Jika $B<0$, tulis $b=-B>0$. Dari sifat ganjil sinus,
+
+```math
+A\sin(-bt+C)=-A\sin(bt-C).
+```
+
+Ini memungkinkan pemilihan bentuk baku dengan $A>0,B>0$ untuk model sinus tak konstan, setelah menyesuaikan fase.
+
+Kosinus bersifat genap. Untuk kosinus, $\cos(-bt+C)=\cos(bt-C)$; tanda amplitudo negatif juga dapat ditukar dengan tambahan fase $\pi$.
+
+##### Sinus atau kosinus: pilihan bentuk
+
+Identitas $\sin\theta=\cos(\theta-\pi/2)$ menunjukkan dua model berikut sama:
+
+```math
+D+A\sin(Bt+C)
+=
+D+A\cos(Bt+C-\pi/2).
+```
+
+Dengan demikian kita boleh memilih sinus atau kosinus berdasarkan data yang hendak digunakan.
+
+Jika kita mengetahui posisi maksimum, kosinus dengan amplitudo positif lebih nyaman karena $\cos0=1$. Jika kita mengetahui saat melintasi garis tengah dengan arah naik, sinus dengan koefisien positif dan $B>0$ lebih nyaman karena $\sin0=0$ dan sinus bernilai negatif sesaat sebelum nol, positif sesaat sesudahnya.
+
+**Kredit:** R1 §11.5 hlm. 272–277, identitas penjumlahan dan selisih sudut; R4 Ch4 problem 14 hlm. 72, transformasi argumentasi dan skala keluaran. Pemilihan konvensi fase dijelaskan secara eksplisit di sini.
+
+#### 4. Menggambar satu siklus dengan lima titik
+
+Ambil fungsi yang sudah dibakukan:
+
+```math
+y(t)=D+A\sin(B(t-h)),\qquad A>0,\ B>0.
+```
+
+Periode $T=2\pi/B$. Lima argumen sederhana pada satu putaran adalah $0,\pi/2,\pi,3\pi/2,2\pi$. Nilai-nilai ini terjadi saat
+
+```math
+t=h,\ h+T/4,\ h+T/2,\ h+3T/4,\ h+T.
+```
+
+Tabelnya:
+
+| Masukan | Argumen | Nilai keluaran |
+| --- | --- | --- |
+| $h$ | 0 | $D$ |
+| $h+T/4$ | $\pi/2$ | $D+A$ |
+| $h+T/2$ | $\pi$ | $D$ |
+| $h+3T/4$ | $3\pi/2$ | $D-A$ |
+| $h+T$ | $2\pi$ | $D$ |
+
+Di antara titik-titik itu, bentuk sinus ditentukan oleh fungsi lingkaran satuan. Kita tidak menggantikannya dengan ruas garis lurus. Tabel memandu gambar tetapi tidak mendefinisikan interpolasi linear.
+
+Contoh: $y(t)=6+4\sin(\pi(t-2)/3)$. Periode $T=6$, amplitudo 4, garis tengah 6. Titik utama:
+
+- $(2,6)$;
+- $(7/2,10)$;
+- $(5,6)$;
+- $(13/2,2)$;
+- $(8,6)$.
+
+Untuk model kosinus baku $D+A\cos(B(t-h))$, pola nilainya ialah $D+A,D,D-A,D,D+A$ pada waktu yang sama.
+
+##### Tangen: periode lebih pendek, tetapi tidak mempunyai amplitudo seperti sinus
+
+Tangen memenuhi $\tan\theta=\sin\theta/\cos\theta$. Dari rumus penjumlahan, sinus dan kosinus sama-sama berubah tanda setelah penambahan $\pi$, maka
+
+```math
+\tan(\theta+\pi)=\tan\theta
+```
+
+pada domain yang sesuai.
+
+Untuk $A,B\ne0$, fungsi $g(t)=D+A\tan(Bt+C)$ mempunyai domain yang mengecualikan
+
+```math
+Bt+C=\pi/2+k\pi,\qquad k\in\mathbb Z.
+```
+
+Periode positif terkecilnya $\pi/|B|$. Kita bisa membuktikan minimalitas dari domain: himpunan titik terlarang tersusun dengan jarak $\pi/|B|$; periode harus memetakan himpunan itu ke dirinya sendiri, sehingga harus kelipatan positif dari jarak tersebut.
+
+Tidak ada rentang maksimum/minimum berhingga untuk tangen nonkonstan. Maka $|A|$ ialah faktor skala vertikal, bukan amplitudo terukur dari setengah rentang.
+
+Untuk $A=0$, rumus $D+0\tan(Bt+C)$ hanya dapat dihitung ketika tangen di dalamnya terdefinisi, kecuali kita secara eksplisit mendefinisikan fungsi baru konstan pada seluruh real. Jangan memperluas domain dengan menghapus operasi tak sah. Jika $B=0$ dan $\cos C=0$, tidak ada masukan yang memenuhi syarat definisi tangen.
+
+**Kredit:** R1 §11.4 hlm. 266–271, definisi, nilai dan grafik tangen; R4 Bab 4 hlm. 63–65, grafik sinus dan keterbatasan gambar; R4 problem 14 hlm. 72, skala dan geseran.
+
+#### 5. Menyusun model dari data maksimum dan minimum
+
+Misalkan tinggi sebuah titik pada roda berputar mengikuti model sinusoidal. Kita mengamati tinggi maksimum 14 m, tinggi minimum 2 m, dan dua maksimum berturut-turut terjadi pada waktu $t=3$ sekon dan $t=11$ sekon.
+
+**Langkah 1: garis tengah dan amplitudo.**
+
+```math
+D=\frac{14+2}2=8,\qquad A=\frac{14-2}2=6.
+```
+
+**Langkah 2: periode.** Karena kedua maksimum berturut-turut, selisih waktunya satu periode: $T=11-3=8$ sekon.
+
+**Langkah 3: frekuensi sudut.** Pilih $B>0$:
+
+```math
+B=\frac{2\pi}{T}=\pi/4.
+```
+
+**Langkah 4: fase.** Karena model kosinus mencapai maksimum ketika argumennya nol, dan waktu maksimum pertama adalah 3, pilih $h=3$.
+
+```math
+y(t)=8+6\cos\left(\frac\pi4(t-3)\right).
+```
+
+Verifikasi: $y(3)=14$, $y(11)=14$, $y(7)=2$. Nilai minimum berada setengah periode setelah maksimum.
+
+Kita dapat menulis model sinus ekuivalen dengan memindahkan fase $\pi/2$. Namun model tidak menjadi lebih tepat hanya karena kita menulisnya dengan fungsi berbeda.
+
+##### Jika yang diketahui arah saat melintasi garis tengah
+
+Misalkan data memberi garis tengah 5, amplitudo 2, periode 6 detik, serta melintasi garis tengah dari bawah ke atas pada $t=1$.
+
+Bentuk sinus baku sesuai:
+
+```math
+y(t)=5+2\sin\left(\frac\pi3(t-1)\right).
+```
+
+Tepat pada $t=1$, argumen nol. Untuk waktu cukup sedikit sebelum 1, sinus negatif; untuk waktu cukup sedikit setelah 1, sinus positif. Jadi arah lintasnya sesuai tanpa membutuhkan definisi turunan.
+
+Jika hanya mengetahui $y(1)=5$, arah lintas belum diketahui. Model $5-2\sin(\pi(t-1)/3)$ juga memenuhi data tersebut, tetapi melintasi dari atas ke bawah. Satu titik garis tengah tidak menentukan fase unik.
+
+##### Jika puncak tidak diketahui berurutan
+
+Dua maksimum pada $t=a$ dan $t=b$, $a<b$, belum tentu berjarak tepat satu periode. Dalam sinus nonkonstan, semua maksimum terpisah oleh kelipatan bulat periode:
+
+```math
+b-a=mT,\qquad m=1,2,\ldots.
+```
+
+Jika tidak ada informasi “berturut-turut”, kandidat periode adalah $(b-a)/m$ untuk setiap bilangan bulat positif $m$ yang tidak dikesampingkan oleh pengamatan lain.
+
+Demikian pula, maksimum dan minimum yang berturut-turut terpisah setengah periode. Jika tidak berturut-turut, jaraknya dapat berupa $(m+1/2)T$ untuk $m\ge0$ bulat.
+
+Pembacaan parameter dari data bukan sekadar substitusi angka: kita perlu memastikan makna pengamatan.
+
+#### 6. Dari rotasi ke model periodik
+
+Mengapa model sinus sering muncul pada rotasi? Ambil titik pada lingkaran berjari-jari $R>0$ yang bergerak dengan sudut $\theta(t)=\omega t+\theta_0$. Jika pusatnya $(u,v)$, koordinat titik ialah
+
+```math
+x(t)=u+R\cos(\omega t+\theta_0),
+\qquad
+y(t)=v+R\sin(\omega t+\theta_0).
+```
+
+Kedua koordinat memiliki amplitudo $R$ dan periode $2\pi/|\omega|$ jika $\omega\ne0$. Tinggi pusat $v$ menjadi garis tengah koordinat vertikal.
+
+Model ini berasal dari definisi sinus dan kosinus pada lingkaran satuan. Asumsi tambahan ialah sudut bertambah secara linear terhadap waktu (kecepatan sudut konstan).
+
+Contoh roda berjari-jari 3 m, pusat pada tinggi 4 m, satu putaran setiap 10 sekon, dan titik mulai di posisi paling bawah. Tingginya dapat ditulis
+
+```math
+H(t)=4-3\cos(\pi t/5).
+```
+
+Saat $t=0$, tinggi 1 m; saat $t=5$, tinggi 7 m; saat $t=10$, kembali 1 m.
+
+Jika roda berakselerasi, periode menjadi tidak tetap karena sudut bukan lagi $\omega t+\theta_0$. Kita masih bisa menyatakan tinggi sebagai $4-3\cos\theta(t)$, tetapi tidak boleh memakai periode $2\pi/|\omega|$ dengan satu $\omega$ konstan tanpa asumsi.
+
+##### Menggabungkan dua koordinat rotasi
+
+Dari rumus penjumlahan sudut, proyeksi titik yang berputar ke arah tetap dapat ditulis sebagai kombinasi sinus dan kosinus.
+
+Misalkan besaran
+
+```math
+F(t)=u\cos(Bt)+v\sin(Bt).
+```
+
+Jika $u,v$ tidak sekaligus nol, definisikan $R=\sqrt{u^2+v^2}>0$. Ada sudut $\phi$ dengan $\cos\phi=u/R$ dan $\sin\phi=v/R$ karena pasangan tersebut terletak pada lingkaran satuan.
+
+Maka
+
+```math
+R\cos(Bt-\phi)=R\cos(Bt)\cos\phi
++R\sin(Bt)\sin\phi.
+```
+
+Substitusikan komponen sudut. Hasilnya $u\cos(Bt)+v\sin(Bt)$, tepat bentuk awal. Jadi jumlah sinus dan kosinus dengan frekuensi yang sama dapat menjadi satu kosinus bergeser fase.
+
+Contoh $3\cos t+4\sin t$ mempunyai amplitudo 5. Pilih $\phi$ dengan $\cos\phi=3/5$ dan $\sin\phi=4/5$. Bentuk ekuivalennya $5\cos(t-\phi)$.
+
+Jika $u=v=0$, fungsi konstan nol dan fase tidak dapat ditentukan secara unik. Jika $B=0$, fungsi juga konstan, jadi amplitudo $R$ tidak mesti menjadi setengah rentang yang nyata.
+
+**Kredit:** R1 §11.6 hlm. 277–280, koordinat polar, penjumlahan sudut dan rotasi; §11.5 hlm. 272–277, identitas trigonometri; R7 VI §1 hlm. 273–289, peran fungsi dalam deskripsi hubungan.
+
+#### 7. Pengamatan berkala, ambiguitas, dan keterbatasan model
+
+Model sinusoidal yang cocok dengan beberapa pengamatan tidak berarti telah ditemukan hukum fisik yang unik.
+
+Amplitudo terukur dari data hanya benar-benar mengukur amplitudo model jika kita telah mengamati maksimum dan minimum yang sebenarnya. Nilai tertinggi dari sampel terbatas mungkin lebih rendah daripada maksimum fungsi; nilai terendahnya mungkin lebih tinggi daripada minimum fungsi.
+
+Sebagai contoh, jika sebuah sensor hanya mengukur $\sin t$ pada $t=k\pi$, semua sampel adalah nol. Dari data itu kita tidak bisa menyimpulkan bahwa amplitudo fisik atau matematisnya nol.
+
+##### Aliasing pada pengambilan sampel berjarak tetap
+
+Aliasing ialah keadaan ketika sinyal yang berbeda menghasilkan nilai yang sama pada waktu pengambilan sampel tertentu. Misalkan sampel diambil pada
+
+```math
+t_k=t_0+k\Delta t,\qquad k\in\mathbb Z,\quad\Delta t>0.
+```
+
+Ambil model $y(t)=D+A\sin(B(t-t_0)+C)$. Ganti $B$ dengan
+
+```math
+B'=B+\frac{2m\pi}{\Delta t},\qquad m\in\mathbb Z.
+```
+
+Pada titik sampel, perubahan argumen adalah
+
+```math
+(B'-B)(t_k-t_0)=2m\pi k.
+```
+
+Karena ini kelipatan $2\pi$, kedua model menghasilkan semua sampel yang persis sama, sekalipun frekuensinya dapat berbeda.
+
+Contoh pengamatan setiap satu sekon pada $t_k=k$. Fungsi $\sin(\pi t/2)$ dan $\sin(5\pi t/2)$ memberi sampel identik karena selisih fase $2\pi k$. Periode dasarnya masing-masing 4 dan $4/5$ sekon. Satu pola sampel cocok dengan dua periode yang sangat berbeda.
+
+Ini pembuktian suatu mekanisme aliasing, bukan pembuktian teorema rekonstruksi sinyal atau aturan Nyquist yang lengkap. Untuk mengidentifikasi frekuensi secara unik, diperlukan asumsi tambahan mengenai rentang frekuensi, pola sampling, model dan data.
+
+##### Data berhingga dan fungsi yang tidak unik
+
+Misalkan pengukuran berhingga diberikan pada waktu berbeda $t_1,\ldots,t_m$. Jika suatu fungsi $F$ cocok dengan semua data, maka fungsi
+
+```math
+G(t)=F(t)+c\prod_{j=1}^m(t-t_j)
+```
+
+dengan $c\ne0$ juga cocok pada setiap titik sampel. Penambahan itu nol ketika $t=t_j$, tetapi pada masukan lain umumnya tak nol.
+
+Fungsi baru tidak harus tetap periodik. Contoh ini menunjukkan bahwa jika kelas model tidak dibatasi, kelompok data berhingga tidak menentukan satu fungsi yang unik. Jika kelas model dibatasi menjadi sinus dengan frekuensi yang diketahui, syarat identifikasi bisa berbeda.
+
+##### Model praktis dan batas interpretasi
+
+Sebelum membuat model, tanyakan:
+
+- Apakah besaran yang dimodelkan berulang tepat, atau hanya mendekati?
+- Apakah periode tetap selama pengamatan?
+- Apakah garis tengah dan amplitudo tetap?
+- Apakah kita sudah mengamati ekstrem yang sebenarnya?
+- Apakah waktu pengamatan cukup rapat untuk membedakan kandidat frekuensi?
+
+Contoh perubahan tinggi muka air dapat dipengaruhi beberapa proses, bukan satu sinus sempurna. Menyesuaikan satu periode menjadi model sederhana berguna dalam kondisi tertentu, tetapi tidak membuktikan ketepatannya pada seluruh waktu.
+
+**Kredit:** R7 VI §1 hlm. 273–289, peran model fungsi dan batas interpretasi; R4 Bab 4 hlm. 60–65, gambar tidak dapat menjamin bentuk fungsi yang sesungguhnya. Analisis aliasing dan contoh interpolasi berhingga adalah perluasan orisinal dari definisi periodisitas.
+
+#### 8. Komposisi sinus dan perubahan bentuk osilasi
+
+Pertimbangkan dua ekspresi yang terlihat mirip:
+
+```math
+f(x)=\sin^2x=(\sin x)^2,\qquad
+g(x)=\sin(x^2).
+```
+
+Pada $f$, kita menghitung sinus terlebih dahulu, lalu menguadratkan hasilnya. Pada $g$, kita menguadratkan masukan, lalu mengambil sinus. Ini dua urutan operasi yang berbeda.
+
+Untuk $f$, nilainya berada dalam $[0,1]$. Dari identitas sudut ganda,
+
+```math
+\sin^2x=\frac{1-\cos2x}{2}.
+```
+
+Jadi garis tengah $1/2$, amplitudo $1/2$, periode dasar $\pi$. Informasi tersebut diperoleh dengan mengubah fungsi ke bentuk kosinus yang telah dianalisis.
+
+Untuk $g$, nilainya berada dalam $[-1,1]$, dan $g(-x)=g(x)$. Pada $x\ge0$, titik nolnya adalah $x=\sqrt{k\pi}$ untuk $k\ge0$ bulat. Jarak antartitik nol berturut-turut
+
+```math
+\sqrt{(k+1)\pi}-\sqrt{k\pi}
+=\frac{\pi}{\sqrt{(k+1)\pi}+\sqrt{k\pi}}.
+```
+
+Jarak ini mengecil saat $k$ bertambah. Jadi jarak tetap antartitik nol dari sinus biasa tidak dipertahankan oleh komposisi kuadrat.
+
+Bahkan $g$ tidak mempunyai periode positif. Andaikan $T>0$ adalah periode. Untuk setiap $k$, titik $\sqrt{k\pi}+T$ harus merupakan nol positif, sehingga
+
+```math
+(\sqrt{k\pi}+T)^2/\pi
+=k+\frac{2T\sqrt{k}}{\sqrt\pi}+\frac{T^2}{\pi}
+```
+
+merupakan bilangan bulat. Selisih dua nilai berurutan harus bulat, tetapi selisihnya
+
+```math
+1+\frac{2T}{\sqrt\pi(\sqrt{k+1}+\sqrt k)}.
+```
+
+Untuk $k$ cukup besar, ini lebih besar dari 1 dan lebih kecil dari 2, tidak mungkin merupakan bilangan bulat. Kontradiksi.
+
+Osilasi tidak selalu sama dengan periodisitas: grafik dapat berulang bentuk secara kasar, dengan jarak antarpuncak yang berubah.
+
+##### Nilai mutlak dan penjepitan
+
+Fungsi $|\sin x|$ memiliki periode dasar $\pi$, karena tanda sinus berubah setiap $\pi$ tetapi nilai mutlaknya sama. Nolnya tepat $k\pi$, sehingga tidak mungkin memiliki periode positif yang lebih kecil; periode harus membawa nol ke nol.
+
+Bandingkan $|\sin x|$ dan $\sin^2x$. Keduanya berada di antara 0 dan 1, dan keduanya bernilai nol tepat pada kelipatan $\pi$.
+
+Namun bila $0<|\sin x|<1$, kita mempunyai $\sin^2x<|\sin x|$. Misalnya pada $x=\pi/6$, nilainya masing-masing $1/2$ dan $1/4$. Bentuk kurva berbeda; pembahasan sudut tajam dan garis singgung akan lebih tepat setelah turunan.
+
+Fungsi $\max(\sin x,0)$ mempertahankan bagian sinus yang tidak negatif dan mengganti bagian negatif dengan nol. Ia memiliki periode $2\pi$, dan periode positif terkecilnya $2\pi$ karena puncak tinggi 1 hanya muncul pada $x=\pi/2+2k\pi$.
+
+Fungsi $\sin|x|$ berbeda: untuk $x<0$, nilainya sama dengan $-\sin x$, sedangkan untuk $x\ge0$, nilainya sama dengan $\sin x$. Ia genap, tetapi tidak sama dengan $|\sin x|$; pilih $x=3\pi/2$ untuk melihat perbedaannya. Menggunakan argumentasi nilai mutlak tidak otomatis mempertahankan periode global.
+
+##### Jumlah dan hasil kali dengan periode bersama
+
+Jika dua fungsi dari domain seluruh real mempunyai suatu periode bersama $T>0$, jumlah dan hasil kalinya juga mempunyai periode $T$. Ini karena masing-masing nilai tidak berubah ketika masukan ditambah $T$.
+
+Contoh $\sin(2x)$ dan $\cos(3x)$ sama-sama berperiode $2\pi$; jumlahnya dan hasil kalinya juga. Namun periode terkecil fungsi gabungan dapat lebih kecil daripada periode bersama tersebut.
+
+Contoh $\sin x\cos x=\sin 2x/2$ memiliki periode dasar $\pi$, lebih pendek daripada periode dasar masing-masing faktor yang $2\pi$.
+
+Jika periode dasar dua fungsi memiliki rasio rasional $m/n$ dengan bilangan bulat positif $m,n$, ada periode bersama. Jika rasio irasional, tidak ada kelipatan bulat positif dari kedua periode dasar yang sama. Dari informasi itu saja kita belum menyatakan bahwa setiap kombinasi nontrivial keduanya pasti tidak periodik; klaim tersebut memerlukan argumen mengenai bentuk kombinasi.
+
+**Kredit:** R4 Bab 4, problems 13–14 hlm. 71–72, perbandingan nilai mutlak/pangkat sinus dan komposisi; R1 §11.5 hlm. 274–277, identitas sudut ganda dan perkalian fungsi trigonometri. Bukti nonperiodisitas $\sin(x^2)$ diuraikan orisinal.
+
+#### 9. Osilasi rapat dan selubung grafik
+
+Sekarang pertimbangkan
+
+```math
+F(x)=\sin(1/x),\qquad x\ne0.
+```
+
+Di dekat nol, argumen $1/x$ menjadi besar magnitudonya. Fungsi dapat menyelesaikan semakin banyak putaran sudut pada interval masukan yang semakin kecil.
+
+Untuk $k\ge1$, definisikan
+
+```math
+a_k=\frac1{2k\pi+\pi/2},\quad
+b_k=\frac1{2k\pi+3\pi/2},\quad
+c_k=\frac1{k\pi}.
+```
+
+Ketiga barisan masukan dapat dibuat lebih kecil daripada sebarang bilangan positif dengan memilih $k$ besar. Tetapi
+
+```math
+F(a_k)=1,\qquad F(b_k)=-1,\qquad F(c_k)=0.
+```
+
+Jadi dalam setiap lingkungan sisi kanan nol, kita menjumpai nilai 1, -1 dan 0. Tidak ada pilihan satu nilai tambahan di nol yang membuat osilasi tersebut mereda. Pembahasan limit dan diskontinuitas formal akan menyusul; argumen barisan di atas memberi bukti fenomena nilainya.
+
+Fungsi $F$ bukan periodik pada domain real maksimal: domain $\mathbb R\setminus\{0\}$ tidak dipertahankan oleh translasi positif mana pun. Sebagai contoh, jika $T>0$, masukan $-T$ berada dalam domain, tetapi $-T+T=0$ tidak.
+
+##### Selubung dengan pengali
+
+Ambil fungsi
+
+```math
+G(x)=D(x)+M(x)\sin(\phi(x)).
+```
+
+Pada domain bersama di mana setiap komponen terdefinisi, sifat nilai mutlak memberi
+
+```math
+D(x)-|M(x)|\le G(x)\le D(x)+|M(x)|.
+```
+
+Dua fungsi batas tersebut dinamakan selubung (*envelope*). Jika $M(x)$ berubah tanda, nilai mutlak wajib digunakan. Menulis $D-M\le G\le D+M$ ketika $M<0$ akan membalik peran batas.
+
+Selubung dapat membatasi grafik tanpa harus operator sinus mencapai $\pm1$ pada setiap $x$. Kita tidak mengklaim bahwa batas selalu tercapai atau benar-benar merupakan batas terkecil yang mungkin.
+
+Pada contoh $G(x)=x\sin(1/x)$ dan $H(x)=x^2\sin(1/x)$ untuk $x\ne0$,
+
+```math
+|G(x)|\le|x|,\qquad |H(x)|\le x^2.
+```
+
+Jika $0<|x|<1/10$, maka magnitudo $G(x)<0.1$ dan magnitudo $H(x)<0.01$. Ini menunjukkan osilasi kedua mereda lebih rapat. Namun kedua fungsi masih berganti tanda tak terhingga banyak kali dekat nol.
+
+Kita dapat menambahkan nilai 0 pada masing-masing fungsi di $x=0$ untuk membentuk fungsi yang grafiknya tidak melompat tinggi di sana. Pembuktian kontinuitas formal kelak memakai batas tersebut. Perilaku pada magnitudo $x$ besar bukan bagian yang otomatis disimpulkan dari batas lokal.
+
+##### Redaman eksponensial
+
+Sekarang masukan adalah waktu $t\ge0$. Model osilasi teredam:
+
+```math
+y(t)=D+A e^{-kt}\cos(Bt+C),\qquad k>0.
+```
+
+Sifat kosinus memberi
+
+```math
+|y(t)-D|\le |A|e^{-kt}.
+```
+
+Selubung menyempit ketika $t$ bertambah. Jika $A\ne0$ dan ingin simpangan kurang dari $\varepsilon$ dengan $0<\varepsilon<|A|$, cukup menuntut
+
+```math
+|A|e^{-kt}<\varepsilon.
+```
+
+Bagi dengan $|A|$, ambil logaritma natural pada bilangan positif, lalu perhatikan bahwa mengalikan ketaksamaan dengan -1 membalik tanda. Hasilnya
+
+```math
+t>\frac1k\ln\frac{|A|}{\varepsilon}.
+```
+
+Contoh $y(t)=2+5e^{-t/3}\cos(4t)$. Untuk simpangan kurang dari $0.1$, cukup $t>3\ln50$.
+
+Kecepatan redaman ditentukan oleh $k$, sedangkan $B$ mengontrol perubahan fase kosinus. Periode kosinus yang berada di dalam model adalah $2\pi/|B|$ bila $B\ne0$. Tetapi model teredam secara keseluruhan tidak mengulang nilai pada setiap siklus, karena pengalinya mengecil.
+
+Model redaman ini bukan bukti bahwa semua sistem mekanis atau elektronik mereda secara eksponensial. Kita baru menunjukkan konsekuensi matematika apabila fungsi tersebut dipakai sebagai model.
+
+**Kredit:** R4 Bab 4 hlm. 61–65, osilasi $\sin(1/x)$ beserta selubung $x\sin(1/x)$ dan $x^2\sin(1/x)$; R7 VI §1 hlm. 273–289, grafik dan ketidakteraturan. Model redaman memanfaatkan sifat eksponensial serta logaritma yang dibahas sebelumnya.
+
+#### 10. Catatan istilah dan cara mengetahui hasil
+
+- **Amplitudo** berasal dari akar Latin *amplus*, yang mengacu pada besar atau luas. Pada sinus nonkonstan, amplitudo ialah setengah rentang.
+- **Periode** berkaitan dengan Yunani *periodos*, perjalanan mengelilingi sesuatu. Periode adalah perpindahan masukan yang mengulang fungsi.
+- **Frekuensi** berkaitan dengan Latin *frequens*, berulang atau banyak. Di sini ia banyak siklus per satuan waktu atau masukan.
+- **Fase** berasal dari kata Yunani yang berkaitan dengan penampilan. Dalam model sinus, ia menunjukkan posisi sudut suatu siklus.
+- **Osilasi** berasal dari akar Latin yang berarti berayun, yakni variasi nilai naik-turun.
+- **Aliasing** berasal dari *alias*, nama lain. Sinyal berbeda dapat menyamar sebagai sinyal yang sama pada titik sampel.
+- **Redaman** (*damping*) mengacu pada pengurangan intensitas osilasi; kita memakai batas simpangan yang mengecil.
+- **Selubung** (*envelope*) berkaitan dengan sesuatu yang membungkus. Fungsinya memberi batas atas dan bawah, tidak harus selalu tercapai.
+
+Sumber leksikal: [amplitude](https://www.merriam-webster.com/dictionary/amplitude), [period](https://www.merriam-webster.com/dictionary/period), [frequency](https://www.merriam-webster.com/dictionary/frequency), [phase](https://www.merriam-webster.com/dictionary/phase), [oscillate](https://www.merriam-webster.com/dictionary/oscillate), [alias](https://www.merriam-webster.com/dictionary/alias), [damp](https://www.merriam-webster.com/dictionary/damp), [envelope](https://www.merriam-webster.com/dictionary/envelope). Sebutan Hz menggunakan nama Heinrich Hertz sebagai satuan frekuensi; [NIST SP 330 §2](https://www.nist.gov/pml/special-publication-330/sp-330-section-2) membedakan hertz untuk frekuensi dan radian per sekon untuk frekuensi sudut.
+
+Cara mengetahui hasil:
+
+- Definisi periode mengharuskan fungsi dan domain berulang. Bukti minimalitas menguji semua periode positif yang mungkin.
+- Parameter model diperoleh dari data hanya setelah asumsi model dan status pengamatan ekstrem diperjelas.
+- Identitas fase menunjukkan bentuk tulisan berbeda dapat mewakili fungsi yang sama.
+- Aliasing dibuktikan dengan substitusi titik sampel; ia menegaskan keterbatasan data, bukan meniadakan kemungkinan estimasi dengan informasi tambahan.
+- Selubung berasal dari ketaksamaan nilai mutlak, bukan tebakan gambar.
+- Sebuah pola yang berosilasi rapat tidak otomatis periodik atau memiliki limit; klaim formal akan memerlukan definisi yang sesuai.
+
+#### 11. Latihan bertingkat
+
+**Tingkat A — parameter, periode dan fase.**
+
+1. Tentukan garis tengah, amplitudo, maksimum dan minimum $y=7-4\sin t$.
+
+2. Tentukan amplitudo dan rentang $y=-3+5\cos(2t+1)$.
+
+3. Tentukan $D,|A|$ jika maksimum 18 dan minimum 4.
+
+4. Tentukan rentang nyata $y=6+3\sin(0t+\pi/6)$.
+
+5. Cari periode terkecil dan frekuensi $y=2\sin(4\pi t)$, $t$ dalam sekon.
+
+6. Cari periode terkecil $y=4\cos(-3t+2)$.
+
+7. Sebutkan mengapa $\pi/3$ bukan periode fungsi $y=4\cos(-3t+2)$.
+
+8. Jika $y=4+0\sin(5t)$, berapa periode positif terkecilnya?
+
+9. Jika sudut $60^\circ t$ diukur dalam derajat, berapa periode $\sin(60^\circ t)$?
+
+10. Tentukan geseran horizontal pada $y=5+2\sin(3t+\pi)$.
+
+11. Tentukan fase awal dan geseran horizontal $y=4\cos(2t-\pi/3)$.
+
+12. Tuliskan $-3\sin(2t-\pi/4)$ dengan koefisien amplitudo positif.
+
+13. Ubah $2\sin(-t+\pi/6)$ menjadi bentuk dengan $A,B>0$.
+
+14. Ubah $4\cos(3t+\pi/2)$ menjadi fungsi sinus dengan $A>0$.
+
+15. Cari lima titik dasar satu siklus $y=2+3\sin(\pi(t-1))$, mulai $t=1$.
+
+16. Cari lima titik dasar $y=6+2\cos(\pi(t+1)/2)$, mulai $t=-1$.
+
+17. Tentukan periode dan titik terlarang $g(t)=2+3\tan(2t-\pi/4)$.
+
+18. Apakah $g(t)=0\tan(2t)$ identik dengan fungsi nol pada seluruh real?
+
+**Tingkat B — model dan pemulihan parameter.**
+
+19. Sebuah model sinus mempunyai maksimum 20, minimum 8, dan maksimum berturut-turut pada $t=2,8$. Bentuk model kosinus baku.
+
+20. Untuk latihan 19, hitung tinggi pada $t=5$ dan $t=3.5$.
+
+21. Buat model sinus dengan garis tengah 2, amplitudo 5, periode 12, dan lintasan naik melalui garis tengah pada $t=4$.
+
+22. Maksimum muncul pada $t=1$ dan $t=9$, tanpa informasi apakah berurutan. Daftar tiga periode yang mungkin.
+
+23. Maksimum dan minimum berturut-turut terpisah 3 sekon. Berapa periode?
+
+24. Titik roda berjari-jari 2 m, pusat pada tinggi 3 m, berputar satu kali tiap 8 sekon, mula-mula di puncak. Bentuk fungsi tinggi.
+
+25. Dalam latihan 24, tentukan tinggi pada $t=2$ dan $t=12$.
+
+26. Nyatakan $5\cos t+12\sin t$ sebagai satu kosinus bergeser.
+
+27. Tuliskan kesimpulan jika $u\cos(Bt)+v\sin(Bt)$ memiliki $u=v=0$.
+
+**Tingkat C — keterbatasan sampel dan komposisi.**
+
+28. Sampel setiap dua sekon pada $t_k=2k$. Apakah $\sin(\pi t/4)$ dan $\sin(5\pi t/4)$ memberi sampel sama?
+
+29. Pada latihan 28, apakah kedua model sama untuk semua real? Beri satu masukan pembeda.
+
+30. Jika fungsi $F$ cocok dengan data pada $t=0,2,4$, bentuk fungsi lain yang pasti cocok tetapi tidak identik.
+
+31. Mengapa sampel suatu sinus pada semua kelipatan setengah periode tidak cukup mengukur amplitudo?
+
+32. Cari periode dasar serta rentang $\sin^2(3t)$.
+
+33. Cari periode dasar $|\sin(2t)|$.
+
+34. Bandingkan $|\sin t|$ dan $\sin^2t$ pada $t=\pi/4$.
+
+35. Beri satu contoh yang menunjukkan $\sin|t|$ tidak sama dengan $|\sin t|$.
+
+36. Tentukan periode dasar $\sin(3t)\cos(3t)$.
+
+37. Carikan periode bersama $\sin(3t)$ dan $\cos(4t)$, lalu jelaskan konsekuensi untuk jumlahnya.
+
+38. Tentukan tiga nol nonnegatif pertama $\sin(2t^2)$.
+
+**Tingkat D — osilasi serta selubung.**
+
+39. Untuk $\sin(3/x)$, beri masukan positif yang menghasilkan nilai 1 dan -1 sedekat yang diinginkan ke nol.
+
+40. Mengapa $\sin(3/x)$ tidak periodik pada domain real maksimal?
+
+41. Tentukan selubung $F(x)=2-3x\sin(1/x)$ pada $x\ne0$.
+
+42. Berikan jarak dari 0 yang cukup agar $|x^2\cos(2/x)|<1/400$.
+
+43. Untuk $y=4+6e^{-t/2}\sin(3t)$, beri waktu cukup agar simpangan terhadap 4 kurang dari $0.2$.
+
+44. Apakah periode $2\pi/3$ pada faktor sinus latihan 43 merupakan periode model seluruhnya?
+
+45. Berikan selubung $M(t)\cos(2t)+D(t)$ untuk $M(t)=-2t+1$ dan $D(t)=t^2$.
+
+#### 12. Pembahasan latihan
+
+1. $D=7,|A|=4$. Maksimum 11, minimum 3.
+
+2. Amplitudo 5. Rentang $[-8,2]$ karena garis tengah -3.
+
+3. $D=(18+4)/2=11$, amplitudo $(18-4)/2=7$.
+
+4. Karena argumen tetap $\pi/6$, fungsi konstan $6+3/2=15/2$. Rentangnya singleton $\{15/2\}$ dan amplitudo terukur nol, bukan 3.
+
+5. Periode $T=2\pi/(4\pi)=1/2$ sekon. Frekuensi $2$ Hz.
+
+6. $T=2\pi/|-3|=2\pi/3$.
+
+7. Penambahan $\pi/3$ mengurangi argumen sebesar $\pi$; kosinus berubah tanda. Ambil masukan $t=2/3$ yang membuat argumen 0, lalu nilai berubah dari 4 ke -4.
+
+8. Tidak ada. Fungsi konstan 4, setiap perpindahan positif adalah periode, sehingga tidak ada yang terkecil.
+
+9. Satu siklus $360^\circ$, sehingga $T=360/60=6$. Bentuk radian $\sin(\pi t/3)$.
+
+10. Tuliskan $3(t+\pi/3)$; jadi $h=-\pi/3$, geser kiri sejauh $\pi/3$ satuan masukan.
+
+11. Fase awal $-\pi/3$ rad. Geseran $h=\pi/6$ ke kanan.
+
+12. Tambahkan fase $\pi$: $3\sin(2t+3\pi/4)$.
+
+13. Dari ganjil sinus, $-2\sin(t-\pi/6)=2\sin(t+5\pi/6)$.
+
+14. $\cos\theta=\sin(\theta+\pi/2)$, sehingga $4\sin(3t+\pi)$.
+
+15. $T=2$. Masukan $1,3/2,2,5/2,3$; tinggi berturut $2,5,2,-1,2$.
+
+16. $T=4$. Masukan $-1,0,1,2,3$; tinggi $8,6,4,6,8$.
+
+17. $T=\pi/2$. Syarat larangan $2t-\pi/4=\pi/2+k\pi$ memberi $t=3\pi/8+k\pi/2$.
+
+18. Tidak sebagai ekspresi awal. Tangen tidak terdefinisi pada $t=\pi/4+k\pi/2$. Pada domain sisanya nilai nol. Perluasan ke seluruh real mendefinisikan fungsi lain.
+
+19. $D=14,A=6,T=6,B=\pi/3,h=2$. Model $14+6\cos(\pi(t-2)/3)$.
+
+20. Pada 5 argumen $\pi$, nilai 8. Pada 3.5 argumen $\pi/2$, nilai 14.
+
+21. $2+5\sin(\pi(t-4)/6)$. Argumen 0 pada 4; sebelum dan sesudahnya tanda sinus berubah dari negatif ke positif.
+
+22. $T=8/m$ untuk bilangan bulat positif $m$. Tiga kandidat $8,4,8/3$; pengamatan tambahan diperlukan untuk memilih.
+
+23. Jarak setengah siklus adalah 3, maka $T=6$.
+
+24. $H(t)=3+2\cos(\pi t/4)$. Tinggi awal 5 m, minimum 1 m pada $t=4$.
+
+25. Pada 2 argumen $\pi/2$ sehingga tinggi 3. Pada 12 argumen $3\pi$, tinggi 1.
+
+26. Amplitudo $R=\sqrt{25+144}=13$. Ambil $\phi$ dengan $\cos\phi=5/13,\sin\phi=12/13$. Bentuk $13\cos(t-\phi)$.
+
+27. Fungsi nol, amplitudo terukur nol, setiap $T>0$ adalah periode pada domain real. Fase tidak dapat dipulihkan secara unik.
+
+28. Ya. Selisih argumen $\pi t=2\pi k$ pada titik sampel. Walaupun demikian periode dasar masing-masing 8 dan $8/5$ sekon.
+
+29. Pada $t=1$, model pertama $\sin(\pi/4)=\sqrt2/2$, model kedua $\sin(5\pi/4)=-\sqrt2/2$. Berbeda.
+
+30. Misalnya $G(t)=F(t)+t(t-2)(t-4)$. Tambahan nol di tiga waktu, tetapi pada 1 bernilai 3.
+
+31. Jika sampel dimulai pada titik nol, semua argumen berupa kelipatan $\pi$ dan nilai sinus nol, apa pun koefisien amplitudonya.
+
+32. Identitas $(1-\cos6t)/2$ menunjukkan periode $\pi/3$ dan rentang $[0,1]$.
+
+33. Nol tepat pada $t=k\pi/2$. Pergeseran $\pi/2$ mengubah tanda sinus tetapi mempertahankan nilai mutlak. Periode terkecil $\pi/2$.
+
+34. Nilai mutlak adalah $\sqrt2/2$, kuadrat adalah $1/2$. Keduanya tidak sama.
+
+35. Pada $t=-3\pi/2$, $\sin|t|=\sin(3\pi/2)=-1$, sedangkan $|\sin t|=1$.
+
+36. Identitas sudut ganda memberi $\sin(6t)/2$, periode dasar $\pi/3$.
+
+37. $T=2\pi$ adalah periode bersama karena argumen masing-masing bertambah $6\pi$ dan $8\pi$. Jumlah juga memiliki periode $2\pi$. Ini tidak sendiri membuktikan minimalitas.
+
+38. Argumen $2t^2=k\pi$. Untuk $k=0,1,2$ diperoleh $0,\sqrt{\pi/2},\sqrt\pi$.
+
+39. Ambil $a_n=3/(2n\pi+\pi/2)$, $b_n=3/(2n\pi+3\pi/2)$ dengan $n$ besar. Argumen masing-masing memberi 1 dan -1.
+
+40. Domain mengecualikan nol. Jika $T>0$, masukan $-T$ sah tetapi masukan $-T+T=0$ tidak, sehingga translasi tidak mempertahankan domain.
+
+41. $2-3|x|\le F(x)\le2+3|x|$. Nilai mutlak perlu karena $x$ dapat bertanda negatif.
+
+42. Karena magnitudo kosinus paling besar 1, cukup $0<|x|<1/20$.
+
+43. $|y-4|\le6e^{-t/2}$. Cukup $6e^{-t/2}<0.2$, yakni $t>2\ln30$.
+
+44. Tidak. Ambil suatu waktu dengan sinus bukan nol, misalnya $t=\pi/6$. Selepas satu periode faktor sinus sama, tetapi faktor $e^{-t/2}$ berkurang, sehingga keluaran berubah.
+
+45. $t^2-|1-2t|\le M(t)\cos(2t)+D(t)\le t^2+|1-2t|$. Tidak perlu menentukan tanda $M$ secara terpisah.
+
+#### 13. Evaluasi mandiri
+
+Kerjakan tanpa kunci. Hitung periode terkecil, bukan sekadar satu periode; nyatakan domain, satuan fase, dan asumsi model. Untuk ketaksamaan selubung, tulis langkah pembuktiannya.
+
+1. Analisis $y(t)=8-5\sin(3\pi t+\pi/2)$: amplitudo, rentang, periode dasar, frekuensi jika t sekon, dan garis tengah.
+
+2. Ubah model evaluasi 1 menjadi sinus dengan amplitudo positif dan temukan geseran horizontal dari bentuk itu.
+
+3. Buktikan tidak ada periode positif lebih kecil daripada $2\pi/5$ untuk $f(t)=3\cos(5t-2)$.
+
+4. Model sinus mempunyai minimum -4, maksimum 10, maksimum berturut-turut pada 1 dan 9. Temukan model dan nilai pada t=3,5.
+
+5. Data nilai tengah 0, amplitudo 2, periode 10, dan nilai pada waktu 4 adalah 0. Berikan dua model berbeda yang sesuai, dan informasi tambahan yang diperlukan untuk memilih.
+
+6. Sebuah roda berjari-jari 4, pusat tinggi 6, satu siklus setiap 14 sekon. Titik mulai paling bawah. Bentuk model tinggi serta nilai pada seperempat dan setengah periode.
+
+7. Ambil sampel pada $t=1+3k$. Buktikan $\sin(\pi(t-1)/6)$ dan $\sin(5\pi(t-1)/6)$ memberi data sama, tetapi bukan fungsi identik.
+
+8. Buktikan fungsi $\sin(t^2)$ tidak memiliki periode positif, tanpa memakai turunan atau hanya menggambar.
+
+9. Bandingkan perilaku $\cos(1/t)$ dan $t^2\cos(1/t)$ dekat nol menggunakan dua barisan masukan dan selubung.
+
+10. Untuk $F(t)=10-8e^{-2t}\cos(5t+1)$, sebutkan selubung, periode faktor kosinus, dan waktu cukup agar simpangan kurang dari 0.05.
+
+#### 14. Pembahasan evaluasi dan audit sumber
+
+1. Garis tengah 8, amplitudo 5, rentang $[3,13]$. Periode $2\pi/(3\pi)=2/3$ sekon, frekuensi $3/2$ Hz.
+
+2. Tambahkan fase $\pi$ sehingga $8+5\sin(3\pi t+3\pi/2)$. Geseran $h=-(3\pi/2)/(3\pi)=-1/2$ sekon. Menambah kelipatan periode pada geseran memberi model yang sama.
+
+3. Jika $P$ periode, karena $5t-2$ mencakup seluruh real, $\cos(\theta+5P)=\cos\theta$ bagi setiap $\theta$. Pada $\theta=0$ diperoleh $\cos(5P)=1$. Maka $5P=2k\pi$, sehingga $P$ positif terkecil $2\pi/5$.
+
+4. $D=3,A=7,T=8,B=\pi/4$. Model $3+7\cos(\pi(t-1)/4)$. Nilai pada 3 ialah 3; pada 5 ialah -4.
+
+5. Kandidat $2\sin(\pi(t-4)/5)$ dan $-2\sin(\pi(t-4)/5)$. Pengamatan apakah melintasi nol dari bawah ke atas atau sebaliknya membedakan kedua model.
+
+6. $H(t)=6-4\cos(\pi t/7)$. Pada $t=7/2$ tinggi 6, pada $t=7$ tinggi 10.
+
+7. Pada sampel, selisih argumen $(4\pi/6)(3k)=2k\pi$. Jadi nilai sama. Pada $t=3$, nilai pertama $\sin(\pi/3)=\sqrt3/2$, kedua $\sin(5\pi/3)=-\sqrt3/2$. Ini memisahkan kedua model.
+
+8. Andaikan $T>0$ periode. Karena $\sqrt{k\pi}$ nol, $z_k=(\sqrt{k\pi}+T)^2/\pi$ mesti bulat. Selisih $z_{k+1}-z_k=1+2T/[\sqrt\pi(\sqrt{k+1}+\sqrt k)]$ berada antara 1 dan 2 ketika $k$ cukup besar. Kontradiksi dengan selisih dua bilangan bulat.
+
+9. Ambil $t_n=1/(2n\pi)$ dan $s_n=1/((2n+1)\pi)$. Kedua barisan mengarah ke nol; kosinusnya masing-masing 1 dan -1. Pada fungsi kedua, nilai mutlak paling besar $t^2$; jadi untuk $0<|t|<\delta$ simpangan kurang dari $\delta^2$. Osilasi mereda pada tinggi meskipun fase tetap berputar tak terbatas.
+
+10. Selubung $10-8e^{-2t}$ dan $10+8e^{-2t}$. Periode faktor kosinus $2\pi/5$, bukan periode fungsi teredam. Perlu $8e^{-2t}<0.05$, jadi cukup $t>(\ln160)/2$.
+
+##### Audit cakupan dan sumber
+
+- **PC07.06:** Bagian 1–4 memuat amplitudo dengan nilai mutlak dan syarat nondegenerasi, rentang dan garis tengah, bukti periode positif terkecil, frekuensi biasa/sudut, konversi derajat/radian, ambiguitas fase, tanda amplitudo/frekuensi sudut, titik acuan satu siklus, serta pembanding tangen dan domain.
+- **PC07.07:** Bagian 5–7 memuat pemulihan parameter dari ekstrem berturut-turut atau arah lintasan garis tengah, kasus pengamatan ambigu, rotasi dan proyeksi, kombinasi sinus-kosinus dengan frekuensi sama, asumsi model, aliasing, dan ketidakunikan model dari data berhingga.
+- **PC07.08:** Bagian 8–9 memuat komposisi trigonometri, nilai mutlak/kuadrat, periode bersama, contoh osilasi nonperiodik dengan bukti $\sin(x^2)$, osilasi resiprokal, selubung nilai mutlak, serta redaman eksponensial dengan estimasi toleransi.
+- **Bukti sumber:** R1 §§11.4–11.6 hlm. 266–280 (PDF Library 282–296) dan R4 Bab 4 hlm. 60–74 (PDF 79–93) dibaca ulang. R7 VI §1 hlm. 273–289 telah diaudit penuh melalui OCR oleh tim pada pemetaan sebelumnya. Materi R1 tentang identitas, tangen, dan rotasi mendasari model; keluarga latihan lain tidak dihitung ulang sebagai unit baru dari Basic Math. Bukti parameter, aliasing, nonperiodisitas, dan selubung teredam disusun orisinal.
+- Terdapat 45 latihan dan 10 soal evaluasi, semuanya dengan pembahasan terpisah. Definisi limit dan turunan, rekonstruksi sinyal, serta persamaan diferensial gerak teredam tidak diklaim telah dibuktikan.
+
+### Bab PC 7.1 D — Evaluasi penguasaan radian, grafik, fase dan domain trigonometri
+
+Evaluasi ini menguji keterampilan dari tiga bagian sebelumnya. Anda perlu dapat menjelaskan fungsi trigonometri sebagai koordinat pada lingkaran satuan, menganalisis domain, membaca periodisitas dengan tepat, serta membangun dan menguji model berkala.
+
+Penyelesaian tidak boleh mengandalkan turunan atau menganggap sebuah kurva yang terlihat benar sebagai bukti. Gunakan geometri, aljabar, identitas dasar, dan estimasi sesuai kebutuhan. Rumus sudut jumlah yang sudah dibuktikan dalam Basic Math boleh digunakan; PC 8 akan memperdalam struktur identitas dan invers trigonometri.
+
+#### 1. Petunjuk pengerjaan
+
+Terdapat 24 soal utama, masing-masing empat poin, total 96. Empat soal tantangan bersifat opsional dan mempunyai pembahasannya sendiri.
+
+Anggap semua sudut dalam radian kecuali diberi tanda derajat. Rentang masukan real tidak selalu berarti domain fungsi real seluruhnya. Pembagian dengan nol tetap dilarang, meskipun penyederhanaan formal menghilangkan sebuah penyebut.
+
+Simpan tanda koordinat ketika menghitung nilai berdasarkan kuadran. Jika diminta periode terkecil, jangan sekadar menunjukkan bahwa satu bilangan merupakan periode; jelaskan mengapa tidak ada periode lebih kecil yang positif. Fungsi konstan memiliki setiap bilangan positif sebagai periode sehingga tidak memiliki periode positif terkecil.
+
+#### 2. Soal utama (24 soal)
+
+##### Bagian A — satuan, koordinat dan nilai eksak
+
+**1. Konversi sudut.** Ubah 225°, -150°, dan 765° ke radian. Untuk yang terakhir, carilah sudut representatif pada $[0,2\pi)$.
+
+**2. Sektor dan busur.** Sebuah cakram berjari-jari 12 cm mempunyai sektor dengan sudut $5\pi/6$ radian. Tentukan panjang busur dan luas sektornya. Nyatakan rasio luas sektor terhadap luas cakram dan jelaskan mengapa rumus $s=r\theta$ memakai radian.
+
+**3. Reduksi sudut.** Tentukan anggota $[0,2\pi)$ yang mempunyai titik lingkaran satuan sama dengan $-31\pi/6$. Tentukan nilai sinus, kosinus dan tangen dari sudut awal.
+
+**4. Definisi koordinat dan invariansi skala.** Sinar melalui titik $(-8,15)$ dan berasal dari titik asal. Hitung sinus, kosinus dan tangen untuk arah sinar. Buktikan bahwa memilih titik $(-8c,15c)$ dengan $c>0$ memberi hasil sama. Apakah boleh menganggap $c<0$ mewakili sinar yang sama?
+
+**5. Nilai pasangan yang mungkin.** Diberi $\tan\theta=-3/4$. Tentukan semua pasangan $(\cos\theta,\sin\theta)$ yang mungkin. Jika $\sin\theta>0$, pilih pasangan yang benar.
+
+**6. Koordinat polar dan geometri.** Tulis koordinat Kartesius untuk pasangan polar $(6,7\pi/6)$. Tuliskan satu representasi sudut negatif dari titik tersebut dengan radius positif. Jelaskan mengapa titik asal tidak mempunyai arah polar unik.
+
+##### Bagian B — domain, citra, nol dan perilaku grafik
+
+**7. Grafik sinus.** Untuk $f(x)=\sin x$, tentukan domain, citra, semua nol, satu interval naik dan satu interval turun sepanjang π. Dengan memakai titik maksimum, buktikan periode positif terkecilnya.
+
+**8. Grafik kosinus dan simetri.** Untuk $g(x)=\cos x$, tentukan semua masukan yang memberi 0 dan -1. Buktikan bahwa g genap dari koordinat lingkaran. Tentukan periode positif terkecil dengan memakai titik maksimum.
+
+**9. Tangen.** Tentukan domain, citra, semua nol, dan periode positif terkecil $\tan x$. Jelaskan arah perilaku ketika x mendekati $\pi/2$ dari kiri dan dari kanan.
+
+**10. Kotangen dan domain asli.** Bandingkan
+
+```math
+f(x)=\frac{\cos x}{\sin x},\qquad
+g(x)=\frac1{\tan x}.
+```
+
+Tuliskan domain masing-masing. Pada titik mana keduanya berbeda sebagai fungsi meskipun rumusnya sama di semua masukan bersama? Tentukan citra masing-masing.
+
+**11. Sekan dan kosekan.** Tentukan domain dan citra setiap fungsi $\sec x$ dan $\csc x$. Turunkan $1+\tan^2x=\sec^2x$ dari identitas kuadrat dasar dan nyatakan domain berlakunya.
+
+**12. Batas satu sisi tanpa turunan.** Jelaskan perilaku $\csc x$ ketika x mendekati 0 dari dua sisi. Gunakan fakta $\lvert\sin x\rvert\le\lvert x\rvert$ dekat nol, serta tanda sinus, bukan sekadar tampilan gambar.
+
+##### Bagian C — transformasi, parameter dan model
+
+**13. Parameter grafik.** Untuk
+
+```math
+f(t)=4\sin\left(3(t-\pi/6)\right)-2,
+```
+
+tentukan amplitudo, periode positif terkecil, pergeseran fase dalam satuan t, garis tengah, citra dan nilai pada $t=\pi/6$.
+
+**14. Dua representasi.** Buktikan fungsi berikut sama pada semua t:
+
+```math
+-3\cos(2t+\pi/4)+1
+=3\cos(2t-3\pi/4)+1.
+```
+
+Tentukan periode dan citra; jelaskan mengapa mengganti tanda koefisien depan tidak menghasilkan model baru jika fase ikut disesuaikan.
+
+**15. Kasus konstan.** Analisis periode dari $u(t)=0\sin(8t)+9$ dan $v(t)=5\cos(0t+\pi/3)-1$. Apakah rumus $2\pi/\lvert B\rvert$ dapat selalu dipakai tanpa memeriksa A dan B?
+
+**16. Menentukan model dari ekstremum.** Sebuah model sinusoidal ideal mempunyai nilai maksimum 19, minimum 7, dan nilai maksimum pada t=2 dan t=10, dua maksimum yang berurutan. Tentukan garis tengah, amplitudo, periode dan sebuah model kosinus. Hitung nilai pada t=4 dan t=6.
+
+**17. Arah fase.** Model
+
+```math
+z(t)=8+2\sin(\pi(t+1)/3)
+```
+
+dipakai untuk memperkirakan elevasi dalam meter. Tentukan garis tengah, amplitudo, periode dalam satuan t, pergeseran fase, dan arah gerak nilai sesaat setelah t=-1 (naik atau turun, tanpa menghitung turunan). Tulis dua waktu maksimum berurutan.
+
+**18. Model dari tiga pengamatan.** Diketahui $y(0)=5$, $y(2)=9$, $y(4)=5$. Jika 5 merupakan garis tengah, 9 maksimum pertama setelah 0, dan fungsi awalnya naik, tentukan satu model sinus dengan periode positif terkecil sesuai asumsi. Jelaskan mengapa nilai data saja, tanpa asumsi tadi, tidak secara unik menentukan model berkala.
+
+##### Bagian D — komposisi, osilasi dan penalaran
+
+**19. Komposisi dan domain.** Diberikan
+
+```math
+F(x)=\sqrt{2\cos x+1}.
+```
+
+Tentukan semua interval domain di real. Tentukan citra menggunakan jangkauan kosinus dan ketaksamaan akar.
+
+**20. Larangan yang hilang setelah penyederhanaan.** Untuk
+
+```math
+H(x)=\frac{\sin x}{\cos x}\cos x,
+```
+
+tentukan domain sebelum penyederhanaan, lalu bentuk sederhananya. Apakah citra H sama dengan citra $\sin x$ pada seluruh real? Jelaskan.
+
+**21. Osilasi dan titik terlarang.** Untuk $R(x)=\sin(3/x)$, $x\ne0$, berikan dua barisan masukan positif menuju 0 dengan keluaran berturut-turut 1 dan -1. Jelaskan mengapa tidak ada satu nilai yang dapat ditambahkan pada x=0 agar tidak ada lompatan atau osilasi di situ.
+
+**22. Osilasi teredam.** Untuk $V(x)=x^3\cos(2/x)$ pada $x\ne0$, buktikan untuk setiap $\varepsilon>0$ terdapat $\delta>0$ agar $0<\lvert x\rvert<\delta$ menjamin $\lvert V(x)\rvert<\varepsilon$. Sebutkan nilai perluasan di x=0.
+
+**23. Selubung grafik.** Untuk $W(t)=2+4e^{-t}\sin(3t)$, $t\ge0$, berikan dua kurva yang menjadi batas bawah dan batas atas. Tentukan toleransi waktu agar $|W(t)-2|<0.01$; jangan mengasumsikan W merupakan fungsi berkala.
+
+**24. Sampling dan ketidakunikan.** Bandingkan $f(t)=\sin(\pi t/4)$ dan $g(t)=\sin(9\pi t/4)$. Buktikan kedua fungsi memberi hasil sama pada setiap t bulat. Apakah periode terkecil atau nilai $f(1/2)$ sama? Jelaskan mengapa merekam pengamatan pada waktu bulat tidak selalu cukup untuk mengenali frekuensi asli.
+
+#### 3. Soal tantangan opsional
+
+**T1.** Suatu titik bergerak pada lingkaran radius R>0 dengan arah sudut $\theta=\omega t+\phi$. Buktikan koordinat titik tersebut memiliki jarak tetap R dari asal. Jika $\omega\ne0$, tentukan periode positif terkecil gerak titik lengkap. Jelaskan perbedaan antara titik yang berulang dan satu koordinat yang kebetulan sama.
+
+**T2.** Untuk $f(x)=\sec^2x$, tentukan domain, citra dan periode positif terkecil. Buktikan bahwa fungsi tidak memiliki titik keluaran 0 meskipun $\cos x$ memilikinya.
+
+**T3.** Pertimbangkan $P(t)=\sin t+\cos(2t)$. Buktikan $2\pi$ merupakan periode, lalu tunjukkan dengan argumen aljabar bahwa tidak ada periode p dengan $0<p<2\pi$. Petunjuk: bandingkan $P(t+p)-P(-t+p)$ dengan $P(t)-P(-t)$.
+
+**T4.** Tentukan semua domain dan citra fungsi berikut:
+
+```math
+F(x)=\frac1{3+2\sin x}.
+```
+
+Untuk fungsi $G(x)=\sqrt{1-2\cos x}$, tentukan domain dan citra. Jelaskan mengapa rentang kedua komposisi berbeda meskipun fungsi awal sinus dan kosinus mempunyai citra sama.
+
+#### 4. Pembahasan Bagian A
+
+**1.** Konversikan derajat menggunakan pengali $\pi/180$.
+
+```math
+225^\circ=\frac{5\pi}4,\quad
+-150^\circ=-\frac{5\pi}6,\quad
+765^\circ=\frac{17\pi}4.
+```
+
+Kurangi $4\pi=16\pi/4$ dari sudut terakhir. Representatifnya $\pi/4$. Kita mengurangi dua putaran penuh.
+
+**2.** Pada radian, s adalah radius dikali sudut; luas sektor adalah setengah kuadrat radius dikali sudut.
+
+```math
+s=12\cdot\frac{5\pi}6=10\pi\ \text{cm},
+\qquad
+A=\frac12(12)^2\frac{5\pi}6
+=60\pi\ \text{cm}^2.
+```
+
+Luas cakram $144\pi$, sehingga rasio $60/144=5/12$. Radian membandingkan panjang busur dengan jari-jari, sehingga faktor konversinya sudah berada dalam definisi $\theta$. Jika memakai derajat, harus dikali $\pi/180$ terlebih dahulu.
+
+**3.** Tambah $6\pi=36\pi/6$ pada $-31\pi/6$. Representatifnya $5\pi/6$, di kuadran II. Maka sinus 1/2, kosinus $-\sqrt3/2$, tangen $-1/\sqrt3$.
+
+**4.** Jarak ke asal adalah $\sqrt{64+225}=17$. Koordinat satuan ialah $(-8/17,15/17)$. Maka kosinus $-8/17$, sinus $15/17$, tangen $-15/8$.
+
+Untuk $c>0$, jarak titik baru ke asal ialah $17c$, sehingga kedua rasio koordinatnya tidak berubah. Jika $c<0$, panjangnya $17|c|$, tetapi titik terletak di sinar berlawanan. Sinus/kosinus berubah tanda, sedangkan rasio tangen tetap sama; ini bukan alasan menyebut arah sama.
+
+**5.** Rasio tangen memberi $\sin\theta=-3\cos\theta/4$. Substitusi pada identitas $\sin^2\theta+\cos^2\theta=1$,
+
+```math
+\frac9{16}\cos^2\theta+\cos^2\theta=1,
+\qquad \cos^2\theta=\frac{16}{25}.
+```
+
+Pasangan yang mungkin ialah $(4/5,-3/5)$ atau $(-4/5,3/5)$. Jika sinus positif, pilih pasangan kedua.
+
+**6.** Gunakan $x=r\cos\theta$, $y=r\sin\theta$. Untuk $7\pi/6$, kosinus $-\sqrt3/2$ dan sinus $-1/2$. Maka titiknya $(-3\sqrt3,-3)$. Sudut $7\pi/6-2\pi=-5\pi/6$ mewakili titik yang sama. Jika radius nol, semua pilihan sudut memberi $(0,0)$, sehingga arah tidak unik.
+
+#### 5. Pembahasan Bagian B
+
+**7.** Domain $\mathbb R$, citra $[-1,1]$, nol $x=k\pi$ dengan k bulat. Interval naik $[-\pi/2,\pi/2]$ dan turun $[\pi/2,3\pi/2]$. Ini mengikuti tinggi koordinat pada lingkaran satuan saat sinar berputar.
+
+Sinus mempunyai maksimum 1 tepat di $x=\pi/2+2k\pi$. Jika $p>0$ adalah periode, maka $\sin(\pi/2+p)=1$, sehingga p harus $2k\pi$ untuk k bulat positif. Karena $2\pi$ memang periode, ia yang terkecil.
+
+**8.** Kosinus nol di $x=\pi/2+k\pi$ dan sama dengan -1 pada $x=\pi+2k\pi$. Refleksi sudut x ke -x membalik ordinat lingkaran tetapi mempertahankan absis; jadi $\cos(-x)=\cos x$. Jika $p>0$ periode, $\cos p=\cos0=1$, sehingga p adalah kelipatan positif $2\pi$. Nilai terkecil ialah $2\pi$.
+
+**9.** Domain mengecualikan $x=\pi/2+k\pi$. Nol $x=k\pi$. Untuk setiap nilai real m, pilih arah sinar melalui $(1,m)$; tangennya m, jadi citranya seluruh real. Tangen periodik dengan periode π karena sinus dan kosinus keduanya berubah tanda setelah ditambah π. Jika p merupakan periode positif, $\tan p=\tan0=0$, sehingga p kelipatan positif π.
+
+Ketika x mendekati π/2 dari kiri, sinus mendekati 1 dan kosinus positif semakin kecil. Maka tangen bertambah tanpa batas positif. Dari kanan, kosinus negatif mendekati nol dengan sinus positif, sehingga tangen menuju arah negatif tanpa batas. Pernyataan ini dapat dibenarkan melalui estimasi: pilih x cukup dekat agar $\sin x>1/2$ dan $0<|\cos x|<1/(2M)$, maka $|\tan x|>M$ untuk ambang positif sembarang M.
+
+**10.** Fungsi f melarang $x=k\pi$. Fungsi g memerlukan tangen terdefinisi dan tidak nol, sehingga melarang $x=k\pi$ dan $x=\pi/2+k\pi$.
+
+Pada masukan bersama,
+
+```math
+\frac1{\tan x}=\frac1{\sin x/\cos x}
+=\frac{\cos x}{\sin x}.
+```
+
+Pada $x=\pi/2+k\pi$, f terdefinisi dan memberi 0, tetapi g tidak terdefinisi. Citra f seluruh real karena setiap rasio cos/sin dapat dicapai dengan sin taknol. Untuk g, nilai 0 hilang, jadi citranya $\mathbb R\setminus\{0\}$.
+
+**11.** Sekan melarang $x=\pi/2+k\pi$, kosekan melarang $x=k\pi$. Kedua citra ialah $(-\infty,-1]\cup[1,\infty)$. Karena sinus/kosinus berada pada $[-1,1]$, membalik nilai taknol tidak dapat menghasilkan magnitudo kurang dari 1. Setiap nilai dengan magnitudo sekurang-kurangnya 1 diperoleh dengan memilih koordinat lingkaran sesuai kebalikannya.
+
+Bagi $\sin^2x+\cos^2x=1$ dengan $\cos^2x$, yang tidak nol pada domain sekan. Diperoleh
+
+```math
+\tan^2x+1=\sec^2x.
+```
+
+Tidak ada pernyataan nilai identitas ini di titik terlarang.
+
+**12.** Bila x positif sangat kecil, sinus positif; bila x negatif sangat kecil, sinus negatif. Untuk $0<|x|<1/M$, berlaku $0<|\sin x|\le|x|<1/M$. Maka $|\csc x|>M$. Tanda menunjukkan arah positif tak terbatas dari kanan dan negatif tak terbatas dari kiri.
+
+#### 6. Pembahasan Bagian C
+
+**13.** Amplitudo 4, periode $2\pi/3$, pergeseran $\pi/6$ ke kanan, garis tengah -2. Citra $[-6,2]$. Pada $t=\pi/6$, argumen sinus nol, jadi nilai -2.
+
+Untuk memeriksa periode terkecil, setiap kenaikan p pada t menambah argumen sebesar 3p. Karena sin mempunyai periode positif terkecil $2\pi$ dan argumen 3t meliputi seluruh real, p terkecil positif adalah $2\pi/3$.
+
+**14.** Identitas $\cos(u-\pi)=-\cos u$ memberi kesamaan karena $2t-3\pi/4=(2t+\pi/4)-\pi$. Amplitudo 3, periode π, garis tengah 1 dan citra $[-2,4]$. Dua parameterisasi dengan tanda depan dan fase berbeda dapat menghasilkan fungsi yang sama persis.
+
+**15.** u(t)=9 untuk semua t. Pada v, $\cos(\pi/3)=1/2$, sehingga v(t)=3/2 untuk semua t. Keduanya konstan: setiap p positif periode, tidak ada yang terkecil. Untuk u, mengambil rumus periode dari B tanpa memeriksa A menghasilkan klaim salah tentang periode terkecil. Untuk v, pembagian oleh B=0 tidak sah.
+
+**16.** Garis tengah $(19+7)/2=13$. Amplitudo $(19-7)/2=6$. Dua maksimum berturut-turut pada t=2 dan 10 memberi periode 8, sehingga frekuensi sudut $2\pi/8=\pi/4$. Pilih model
+
+```math
+y(t)=13+6\cos\left(\frac\pi4(t-2)\right).
+```
+
+Pada t=4, argumen $\pi/2$, sehingga y=13. Pada t=6, argumen π, sehingga y=7.
+
+**17.** Garis tengah 8, amplitudo 2, periode 6, fase bergeser satu satuan t ke kiri. Pada t=-1 argumen 0. Tepat di kanan t=-1, argumen positif kecil dan sinus naik, sehingga z naik.
+
+Maksimum pertama setelah -1 terjadi ketika $\pi(t+1)/3=\pi/2$, yakni $t=1/2$. Maksimum berikutnya $t=13/2$.
+
+**18.** Amplitudo 4, garis tengah 5. Dari tengah naik pada t=0 ke maksimum di t=2 diperlukan seperempat periode. Maka periode 8 dan model
+
+```math
+y(t)=5+4\sin(\pi t/4).
+```
+
+Pada t=4, sinus π=0, sesuai data. Bila asumsi dihilangkan, model lain juga cocok pada tiga titik. Contohnya $5+4\sin(5\pi t/4)$ memberikan nilai yang sama pada 0,2,4, tetapi berperiode lebih pendek. Syarat bahwa t=2 maksimum pertama setelah tengah naik menolak model kedua.
+
+#### 7. Pembahasan Bagian D
+
+**19.** Akar real membutuhkan $2\cos x+1\ge0$, yakni $\cos x\ge-1/2$. Dalam satu putaran, gunakan interval terpusat di nol dari $-2\pi/3$ sampai $2\pi/3$. Ulangi seluruh putaran.
+
+```math
+D_F=\bigcup_{k\in\mathbb Z}
+[-2\pi/3+2k\pi,\,2\pi/3+2k\pi].
+```
+
+Argumen akar pada domain mengambil semua nilai 0 sampai 3, sebab kosinus mengambil setiap nilai $[-1/2,1]$ di sana. Citra F adalah $[0,\sqrt3]$.
+
+**20.** Domain awal melarang $\cos x=0$, yakni $x=\pi/2+k\pi$. Pada domain tersebut, H(x)=sin x. Namun nilai 1 dan -1 hanya terjadi ketika kosinus nol. Seluruh nilai di antara -1 dan 1 dicapai dengan kosinus taknol. Jadi citra H adalah $(-1,1)$, berbeda dari sinus seluruh real.
+
+**21.** Ambil n bilangan bulat positif dan tetapkan
+
+```math
+x_n=\frac3{\pi/2+2n\pi},
+\qquad z_n=\frac3{3\pi/2+2n\pi}.
+```
+
+Kedua masukan positif menuju 0. Argumen sinus pada masing-masing adalah $\pi/2+2n\pi$ dan $3\pi/2+2n\pi$, sehingga keluarannya 1 dan -1.
+
+Untuk setiap calon nilai L pada x=0, setidaknya salah satu dari $|1-L|,|-1-L|$ tidak kurang dari 1. Tidak mungkin keduanya kecil arbitrer dekat nol. Jadi tidak ada perluasan kontinu di sana.
+
+**22.** Pada x taknol, nilai mutlak sinus maupun kosinus tidak melebihi 1. Maka
+
+```math
+|V(x)|=|x|^3|\cos(2/x)|\le |x|^3.
+```
+
+Pilih $\delta=\varepsilon^{1/3}$. Jika $0<|x|<\delta$, ketaksamaan memberi $|V(x)|<\varepsilon$. Nilai perluasan yang sesuai di x=0 adalah 0. Argumen cos(2/x) tetap berosilasi, tetapi magnitudo hasil perkalian teredam menuju nol.
+
+**23.** Karena $-1\le\sin3t\le1$ dan $4e^{-t}>0$,
+
+```math
+2-4e^{-t}\le W(t)\le2+4e^{-t}.
+```
+
+Selubung menyempit menuju garis 2. Untuk mendapatkan selisih kurang dari 0,01, cukup $4e^{-t}<0.01$, setara $t>\ln400$.
+
+Model tidak berkala. Jika p>0 periode, setiap t≥0 memenuhi $W(t+np)=W(t)$ untuk semua n bulat positif. Tetapi batas selubung memaksa nilai-nilai itu mendekati 2 sehingga W(t)=2 untuk semua t. Padahal pada $t=\pi/6$, sinus bernilai 1 dan W lebih dari 2. Kontradiksi.
+
+**24.** Untuk t=n bulat,
+
+```math
+\frac{9\pi n}4=\frac{\pi n}4+2\pi n,
+```
+
+sehingga sinus kedua argumen sama. Namun periode f adalah 8 dan periode g adalah $8/9$. Pada t=1/2, f bernilai $\sin(\pi/8)>0$, sedangkan g bernilai $\sin(9\pi/8)=-\sin(\pi/8)<0$. Jadi keduanya berbeda. Kesamaan pada waktu sampling hanya berarti perbedaan frekuensi tertutupi oleh interval pengamatan tersebut, bukan berarti gerak yang sama.
+
+#### 8. Pembahasan tantangan opsional
+
+**T1.** Titik mempunyai koordinat
+
+```math
+X(t)=R\cos(\omega t+\phi),\qquad
+Y(t)=R\sin(\omega t+\phi).
+```
+
+Jarak kuadrat ke asal adalah $X^2+Y^2=R^2$ dari identitas Pythagoras. Karena R positif, jaraknya R. Titik yang sama berarti dua koordinat sama, yaitu arah sudut berbeda kelipatan $2\pi$. Dengan $\omega\ne0$, periode terkecil ialah $2\pi/|\omega|$. Satu koordinat bisa sama pada sudut yang berbeda (misalnya sinus π/6 dan 5π/6), tetapi titik lengkap tidak.
+
+**T2.** Domain mengecualikan $\pi/2+k\pi$. Citra $[1,\infty)$ karena kuadrat sekan memiliki magnitudo sekurang-kurangnya 1 dan semua magnitudo di atasnya dapat dicapai. Periode π sah karena $\cos(x+\pi)=-\cos x$ dan kuadratnya sama. Untuk membuktikan minimal, perhatikan nilai 1 terjadi tepat pada x=kπ. Jika p>0 adalah periode, $\sec^2 p=\sec^20=1$, sehingga p adalah kelipatan positif π. Fungsi tidak bernilai 0 sebab pembilangnya 1 dan penyebutnya positif pada domain.
+
+**T3.** Periodisitas $2\pi$ mengikuti dari $\sin(t+2\pi)=\sin t$ dan $\cos(2t+4\pi)=\cos2t$. Andaikan p>0 periode. Maka untuk semua t,
+
+```math
+P(t+p)-P(-t+p)=P(t)-P(-t)=2\sin t.
+```
+
+Dari identitas sudut jumlah dan selisih, ruas kiri adalah
+
+```math
+2\cos p\sin t-2\sin(2p)\sin(2t).
+```
+
+Pilih t=π/2. Karena $\sin2t=0$, hasilnya $2\cos p=2$, sehingga $\cos p=1$ dan p kelipatan $2\pi$. Tidak ada periode positif lebih kecil.
+
+**T4.** Untuk F, $3+2\sin x$ berada dalam $[1,5]$ dan mengambil semua nilai dalam interval itu. Tidak pernah nol, sehingga domain seluruh real. Membalik bilangan positif memberi citra $[1/5,1]$.
+
+Untuk G, syarat akar $1-2\cos x\ge0$ memberi $\cos x\le1/2$. Domain setiap putaran adalah
+
+```math
+D_G=\bigcup_{k\in\mathbb Z}
+[\pi/3+2k\pi,\,5\pi/3+2k\pi].
+```
+
+Argumen akar mengambil semua nilai dari 0 sampai 3; citra G $[0,\sqrt3]$. Perbedaan muncul pada fungsi luar: pembagian dan akar menerapkan pembatasan serta transformasi nilai yang berbeda.
+
+#### 9. Penilaian dan rencana pemulihan
+
+Berikan satu poin untuk setiap unsur utama: rumus atau definisi tepat, domain/satuan/tanda tepat, perhitungan tepat, dan alasan/verifikasi yang sesuai. Untuk soal pembuktian, jangan memberi poin penuh pada pernyataan hasil tanpa argumen. Empat bagian A–D masing-masing bernilai 24.
+
+Target penguasaan ialah sekurang-kurangnya 77 dari 96 **dan** sekurang-kurangnya 17 dari 24 pada setiap bagian. Nilai total tinggi tidak menggantikan kelemahan mendasar pada domain atau sudut.
+
+- Bagian A belum mencapai ambang: kembali ke PC 7.1 A dan latihan konversi, koordinat dan kuadran.
+- Bagian B belum mencapai ambang: kembali ke PC 7.1 B, terutama larangan penyebut dan pembuktian periode.
+- Bagian C belum mencapai ambang: kembali ke PC 7.1 C dan uji satu parameter pada satu waktu.
+- Bagian D belum mencapai ambang: periksa komposisi, selubung dan perbedaan antara pengamatan dan pembuktian.
+
+Kerjakan ulang soal yang belum berhasil, lalu buat contoh baru dengan angka berbeda. Jangan sekadar mengulang kunci. Materi kalkulus tentang kontinuitas dan limit formal akan mempunyai gerbang yang lebih kuat; evaluasi sekarang hanya menggunakan kasus khusus yang dapat dibenarkan dengan fondasi yang sudah dipelajari.
+
+#### 10. Kredit dan audit sumber
+
+R1 Serge Lang, *Basic Mathematics*, §§11.1–11.6 hlm. 249–280 (PDF265–296), dibaca kembali utuh: radian, rasio sektor dan busur, definisi sinus/kosinus dari koordinat, perubahan kuadran, polar, grafik, tangen dan fungsi resiprokal, identitas, rotasi serta keluarga soal. Definisi kotangen sebagai resiprokal tangen pada p270 dibedakan dari fungsi $\cos/\sin$ berdomain lebih luas. PC 8 memperdalam identitas dan PC 9 memperdalam polar; tidak diklaim selesai melalui penilaian ini.
+
+R4 Michael Spivak, *Calculus*, Ch4 hlm.60–74, dan R7 Courant–Robbins, *What Is Mathematics?*, VI §1 hlm.273–289, telah diperiksa pada audit sumber sebelumnya. Grafik dan transformasi, komposisi osilasi, domain, estimasi serta hubungan antarfungsi digunakan sebagai landasan soal.
+
+Seluruh soal dan pembahasan dibuat orisinal. Penilaian menguji derivasi aljabar, geometri, pertimbangan model dan batasnya, bukan penyalinan soal sumber atau klaim bahwa semua pembaca telah menguasainya.
+
+[Kembali ke peta Precalculus](books/precalculus/README.md).
+
 ## Calculus I
 
 [Peta domain](books/calculus-1/README.md)
