@@ -70311,6 +70311,1638 @@ Semua soal dan pembahasannya dibuat baru. Evaluasi ini mengintegrasikan sasaran 
 
 [Kembali ke peta Precalculus](books/precalculus/README.md).
 
+### Bab PC 3.1 A — Garis, koordinat, jarak dan kemiringan
+
+> **Pertanyaan utama:** bagaimana kita membuktikan sifat suatu garis dari persamaan, tanpa bergantung pada bagaimana garis digambar?
+
+Pada Basic Math kita menggunakan koordinat untuk menentukan kedudukan titik, panjang ruas, dan persamaan garis. Contoh-konsep tersebut menjadi prasyarat di sini.
+
+Dalam bab ini kita menyelidiki garis sebagai himpunan titik dengan sifat aljabar tertentu. Kita akan membuktikan hubungan antara perubahan koordinat, arah, kemiringan, normal, dan jarak. Hubungan tersebut penting ketika nanti kita menganalisis perubahan fungsi melalui turunan.
+
+#### 1. Posisi, perpindahan, dan jarak bukan benda yang sama
+
+Ambil dua titik $P=(2,-1)$ dan $Q=(5,3)$ di bidang koordinat.
+
+Perpindahan dari $P$ ke $Q$ adalah pasangan perubahan kedua koordinat:
+
+```math
+Q-P=(5-2,3-(-1))=(3,4).
+```
+
+Komponen bertanda positif berarti perubahan ke arah positif sumbu masing-masing. Perpindahan dari $Q$ ke $P$ adalah $(-3,-4)$.
+
+Jarak tidak mempunyai arah. Jarak kedua titik didefinisikan sebagai panjang perubahan koordinat:
+
+```math
+d(P,Q)=\sqrt{3^2+4^2}=5.
+```
+
+Kita memperoleh jarak 5 pula ketika titik-titik dipertukarkan.
+
+Kata **koordinat**, dari gagasan pengaturan bersama, telah dijelaskan pada PC 2. Perpindahan merupakan vektor perubahan; kata *vector* berkaitan dengan Latin *vehere*, membawa. Sebuah **norma** ialah ukuran panjang vektor dalam konteks ini. Kata *norm* berasal dari Latin *norma*, standar atau alat pengukur siku. Istilahnya telah diperkenalkan di [Basic Math, High School Geometry](books/basic-math/geometry/README.md).
+
+Jika $V=(a,b)$, kita gunakan
+
+```math
+\|V\|=\sqrt{a^2+b^2}.
+```
+
+Notasi dua garis vertikal menunjuk norma vektor. Untuk bilangan tunggal kita memakai nilai mutlak satu garis vertikal.
+
+Sumber bahasa: [vector](https://www.etymonline.com/word/vector), [norm](https://www.etymonline.com/word/norm). Acuan matematika: R4 Ch4 hlm. 56–60 dan latihan 9 hlm. 70–71; R7 II §3 hlm. 72–77; R1 §§10.1–10.2 hlm. 229–236.
+
+##### 1.1 Dari kuadrat jarak ke identitas Cauchy–Schwarz
+
+Kita membutuhkan jaminan bahwa perjalanan langsung dari satu titik ke titik lain tidak lebih panjang daripada perjalanan melalui titik ketiga.
+
+Untuk mempelajarinya, ambil dua vektor sembarang
+
+```math
+U=(a,b),\qquad V=(c,d).
+```
+
+Perkalian skalar (*dot product*) yang pernah dipelajari pada geometri sekolah adalah
+
+```math
+U\cdot V=ac+bd.
+```
+
+Sekarang perhatikan identitas
+
+```math
+(a^2+b^2)(c^2+d^2)-(ac+bd)^2=(ad-bc)^2.
+```
+
+Kita dapat memverifikasinya melalui distributivitas. Di ruas kiri, suku $a^2c^2$ dan $b^2d^2$ hilang ketika dilakukan pengurangan; sisanya $a^2d^2+b^2c^2-2abcd$, tepat sama dengan kuadrat di ruas kanan.
+
+Kuadrat bilangan real tidak negatif. Oleh karena itu,
+
+```math
+(U\cdot V)^2\le \|U\|^2\|V\|^2.
+```
+
+Karena norma taknegatif, mengambil akar kedua ruas memberikan
+
+```math
+|U\cdot V|\le\|U\|\|V\|.
+```
+
+Inilah ketaksamaan Cauchy–Schwarz untuk vektor dua komponen. Nama Cauchy–Schwarz merupakan eponim; pembahasan sejarah rinci berada di luar pembuktian ini. Kasus dimensi lebih tinggi dipelajari pada Linear Algebra.
+
+Di sini ketaksamaan bukan hasil pengamatan atas gambar dua panah. Kita menurunkannya dari identitas bilangan yang selalu benar.
+
+##### 1.2 Ketaksamaan segitiga
+
+Sekarang gunakan penjumlahan vektor:
+
+```math
+\|U+V\|^2=\|U\|^2+2(U\cdot V)+\|V\|^2.
+```
+
+Menurut ketaksamaan sebelumnya, $U\cdot V\le\|U\|\|V\|$. Maka
+
+```math
+\|U+V\|^2
+\le\|U\|^2+2\|U\|\|V\|+\|V\|^2.
+```
+
+Ruas kanan adalah $(\|U\|+\|V\|)^2$. Kedua sisi yang dibandingkan merupakan kuadrat besaran taknegatif, sehingga
+
+```math
+\|U+V\|\le\|U\|+\|V\|.
+```
+
+Jika $P,Q,R$ tiga titik, ambil $U=Q-P$ dan $V=R-Q$. Karena $U+V=R-P$,
+
+```math
+d(P,R)\le d(P,Q)+d(Q,R).
+```
+
+Inilah ketaksamaan segitiga dalam geometri koordinat.
+
+**Kapan kesamaan terjadi?** Bila salah satu vektor nol, kesamaan langsung berlaku.
+
+Bila keduanya bukan nol, kesamaan menuntut $U\cdot V=\|U\|\|V\|>0$. Dari identitas di bagian 1.1, kesamaan kuadrat memerlukan $ad-bc=0$, sehingga kedua vektor sejajar. Syarat dot product positif berarti arahnya sama, bukan berlawanan.
+
+Jadi perjalanan melalui $Q$ mempunyai panjang sama dengan perjalanan langsung hanya bila kedua perpindahan sejajar searah, atau salah satunya nol. Secara geometris, $Q$ berada pada ruas $PR$, termasuk ujungnya.
+
+Kata *strict inequality* berarti ketaksamaan ketat, yaitu lambang $<$ tanpa kesamaan. Jika syarat kesamaan gagal, ketaksamaan segitiga menjadi ketat.
+
+#### 2. Fungsi linear dan fungsi afin
+
+Dalam banyak buku kalkulus elementer, fungsi berbentuk $f(x)=mx+b$ disebut fungsi linear karena mempunyai grafik garis jika domain seluruh real.
+
+Dalam aljabar linear, istilah **linear** biasanya mempunyai syarat lebih ketat: fungsi harus mempertahankan penjumlahan dan perkalian skalar. Fungsi dari real ke real yang linear dalam pengertian ini berbentuk $f(x)=mx$.
+
+Kata *linear* berasal dari Latin *linearis*, berkaitan dengan garis. Kata *affine* berkaitan dengan Latin *affinis*, berdekatan atau berhubungan. Di sini kita memakai istilah **fungsi afin** untuk bentuk $mx+b$, sehingga perbedaan kedua makna jelas.
+
+Sumber bahasa: [linear](https://www.etymonline.com/word/linear), [affine](https://www.etymonline.com/word/affine).
+
+##### 2.1 Mengapa konstanta mengubah sifat linearitas?
+
+Ambil $f(x)=3x+2$.
+
+Evaluasi penjumlahan masukan:
+
+```math
+f(x+y)=3x+3y+2.
+```
+
+Penjumlahan hasil terpisah adalah
+
+```math
+f(x)+f(y)=3x+3y+4.
+```
+
+Kedua ruas berbeda. Selain itu $f(0)=2\ne0$. Fungsi bukan linear dalam arti mempertahankan operasi, tetapi tetap afin.
+
+Sebaliknya, $g(x)=3x$ memenuhi $g(x+y)=g(x)+g(y)$ dan $g(cx)=cg(x)$ untuk setiap real $c,x,y$.
+
+Kita tidak mempermasalahkan konvensi buku yang menyebut semua fungsi afin “linear”. Yang penting kita mengetahui kondisi formal mana yang sedang digunakan.
+
+##### 2.2 Grafik afin mempunyai perubahan yang konstan
+
+Tetapkan $f(x)=mx+b$. Untuk dua masukan berbeda $x_1,x_2$,
+
+```math
+f(x_2)-f(x_1)=m(x_2-x_1).
+```
+
+Jika $x_2\ne x_1$, bagi kedua ruas dengan selisih masukan:
+
+```math
+\frac{f(x_2)-f(x_1)}{x_2-x_1}=m.
+```
+
+Nilai rasio tidak bergantung pada pasangan masukan. Inilah yang membedakan grafik afin dari grafik fungsi yang kemiringannya berubah.
+
+Bilangan $m$ disebut **kemiringan** (*slope*). Kita tidak mengukur sudut dari gambar; kita membandingkan perubahan vertikal dengan perubahan horizontal.
+
+##### 2.3 Kebalikan: perubahan konstan memaksa bentuk afin
+
+Andaikan sebuah fungsi $f:\mathbb R\to\mathbb R$ memenuhi untuk setiap dua masukan berbeda
+
+```math
+\frac{f(x_2)-f(x_1)}{x_2-x_1}=m.
+```
+
+Pilih $x_1=0$ dan $x_2=x$ untuk $x\ne0$.
+
+```math
+f(x)-f(0)=mx.
+```
+
+Maka $f(x)=mx+f(0)$ untuk $x\ne0$, dan persamaan yang sama juga benar di nol.
+
+Jadi fungsi dengan rasio perubahan yang sama untuk setiap pasangan masukan harus afin. Ini adalah pernyataan dua arah, yang telah kita buktikan, bukan sekadar deskripsi visual.
+
+Kita juga dapat menerapkannya pada domain sembarang yang memiliki setidaknya satu titik $a$: untuk setiap $x$, hasilnya $f(x)=f(a)+m(x-a)$, dengan kasus $x=a$ langsung benar. Bila domain hanya berisi satu masukan, nilai kemiringan tidak ditentukan unik oleh data tersebut.
+
+#### 3. Garis melalui satu atau dua titik
+
+Dalam geometri koordinat, garis nonvertikal melalui $P=(a,b)$ dengan kemiringan $m$ terdiri dari titik-titik yang memiliki rasio perubahan konstan terhadap $P$.
+
+Untuk titik $(x,y)$ dengan $x\ne a$,
+
+```math
+\frac{y-b}{x-a}=m.
+```
+
+Kalikan dengan $x-a$.
+
+```math
+y-b=m(x-a).
+```
+
+Persamaan ini juga benar untuk titik awal $(a,b)$. Ia disebut **bentuk titik–kemiringan** (*point–slope form*).
+
+##### 3.1 Menentukan garis dari dua titik
+
+Ambil $P=(-2,3)$ dan $Q=(4,-9)$.
+
+Selisih koordinat horizontal adalah 6, dan selisih vertikal $-12$. Jadi
+
+```math
+m=\frac{-9-3}{4-(-2)}=-2.
+```
+
+Pakai bentuk titik–kemiringan pada P:
+
+```math
+y-3=-2(x+2).
+```
+
+Sederhanakan bila diperlukan:
+
+```math
+y=-2x-1.
+```
+
+Cek titik kedua: pada $x=4$, hasil $-8-1=-9$, sesuai Q.
+
+Untuk dua titik umum $P=(a,b)$ dan $Q=(c,d)$ dengan $a\ne c$, pembuktian yang sama memberi
+
+```math
+y=b+\frac{d-b}{c-a}(x-a).
+```
+
+Persamaan ini lebih bermakna daripada sekadar menghafal konstanta intersep, karena kita dapat melihat titik awal dan perubahan dari titik itu.
+
+##### 3.2 Garis vertikal dan dua titik berimpit
+
+Jika $a=c$ tetapi $b\ne d$, kemiringan tidak berupa bilangan real, karena pembagi nol. Garis yang menghubungkan kedua titik adalah $x=a$, bukan fungsi $y=f(x)$ pada proyeksi horizontalnya.
+
+Jika $P=Q$, informasi hanya menentukan satu titik. Tak terhingga garis melewati titik itu. Kita memerlukan satu titik berbeda, arah, atau kemiringan untuk menentukan garis secara unik.
+
+**Epistemologi:** keberadaan dan keunikan solusi bergantung pada informasi yang diberikan. Persamaan garis bukan prosedur yang selalu dapat dijalankan tanpa memeriksa data.
+
+Kredit: R4 Ch4 hlm. 57–59 dan problem 6 hlm. 70; R7 II §3 hlm. 72–77.
+
+#### 4. Kemiringan sebagai laju perubahan
+
+*Rate* berarti rasio perubahan terhadap besaran lain, biasanya dengan satuan. Laju perubahan rata-rata fungsi pada dua masukan adalah
+
+```math
+\frac{f(b)-f(a)}{b-a},\qquad a\ne b.
+```
+
+Jika masukan adalah waktu dalam detik dan hasil adalah jarak dalam meter, satuan laju adalah meter per detik. Bila hasil adalah biaya rupiah dan masukan banyak barang, satuannya rupiah per barang.
+
+Untuk fungsi afin, laju perubahan rata-rata sama pada setiap pasangan masukan. Untuk fungsi bukan afin, dua pasangan masukan dapat memberikan rasio berbeda.
+
+Misalnya $s(t)=t^2$ meter, waktu $t$ dalam detik. Dari $t=1$ ke $t=3$,
+
+```math
+\frac{s(3)-s(1)}{3-1}=\frac{9-1}{2}=4.
+```
+
+Dari $t=3$ ke $t=5$, rasionya
+
+```math
+\frac{s(5)-s(3)}{5-3}=\frac{25-9}{2}=8.
+```
+
+Keduanya adalah laju perubahan rata-rata pada interval tertentu, bukan laju sesaat. Kita belum memakai turunan.
+
+##### 4.1 Pengaruh skala sumbu dan satuan
+
+Jika koordinat horizontal lama $x$ dinyatakan dalam kilometer dan koordinat vertikal lama $y$ dalam kilometer, kemiringan geometris dapat dibaca sebagai rasio dua perubahan panjang.
+
+Sekarang buat koordinat numerik baru $X=\alpha x$, $Y=\beta y$, dengan $\alpha,\beta>0$.
+
+Untuk garis dengan gradien $m$ pada koordinat lama,
+
+```math
+\frac{\Delta Y}{\Delta X}
+=\frac{\beta\Delta y}{\alpha\Delta x}
+=\frac{\beta}{\alpha}m.
+```
+
+Misalnya, kemiringan lama $m=2$ kilometer vertikal per kilometer horizontal. Jika nilai horizontal ditulis dalam meter ($\alpha=1000$) tetapi vertikal tetap dalam kilometer ($\beta=1$), nilai numeriknya menjadi $0.002$ kilometer per meter.
+
+Ini bukan perubahan lintasan fisik. Kita mengganti satuan angka. Mengukur sudut dari tampilan yang memperbesar satu sumbu berbeda dari sumbu lain dapat memberikan kesan menyesatkan tentang kemiringan.
+
+##### 4.2 Garis yang sejajar
+
+Dua garis nonvertikal diberikan oleh
+
+```math
+y=m_1x+b_1,\qquad y=m_2x+b_2.
+```
+
+Jika $m_1=m_2$, keduanya memiliki arah sama. Jika juga $b_1=b_2$, mereka merupakan garis yang sama. Jika intersep berbeda, tidak mungkin keduanya memiliki titik perpotongan karena persamaan $m_1x+b_1=m_1x+b_2$ akan memaksa $b_1=b_2$.
+
+Jika $m_1\ne m_2$, selesaikan persamaan perpotongan dan dapatkan tepat satu nilai horizontal:
+
+```math
+x=\frac{b_2-b_1}{m_1-m_2}.
+```
+
+Kita membahas sistem perpotongan yang lebih umum dan keluarga garis di bab berikutnya.
+
+#### 5. Bentuk implisit garis dan vektor normal
+
+Garis tidak harus ditulis sebagai fungsi $y=f(x)$.
+
+Bentuk umum persamaannya adalah
+
+```math
+Ax+By+C=0,
+\qquad (A,B)\ne(0,0).
+```
+
+Koefisien $A,B$ tidak boleh keduanya nol. Bila keduanya nol, persamaan menjadi $C=0$, yang menentukan seluruh bidang jika $C=0$, atau himpunan kosong jika $C\ne0$.
+
+Jika $B\ne0$, persamaan dapat diselesaikan terhadap $y$:
+
+```math
+y=-\frac ABx-\frac CB.
+```
+
+Maka garis nonvertikal, kemiringannya $-A/B$.
+
+Jika $B=0$, kita tahu $A\ne0$ dan $x=-C/A$ adalah garis vertikal. Kedua kasus mencakup semua garis yang didefinisikan oleh persamaan umum tersebut.
+
+##### 5.1 Vektor arah dan vektor normal
+
+Vektor arah suatu garis adalah vektor taknol yang menunjukkan arah yang sejajar dengan garis; penambahan kelipatannya pada satu titik garis menghasilkan titik garis yang lain.
+
+Vektor **normal** adalah vektor taknol yang tegak lurus terhadap arah garis. Kata normal berasal dari Latin *normalis*, berkaitan dengan standar atau alat siku; di sini maknanya geometris, bukan “biasa”.
+
+Untuk garis $Ax+By+C=0$, ambil
+
+```math
+N=(A,B),\qquad V=(-B,A).
+```
+
+Hitung dot product:
+
+```math
+N\cdot V=A(-B)+BA=0.
+```
+
+Karena $A,B$ tidak keduanya nol, kedua vektor taknol. Jadi N adalah normal dan V adalah arah.
+
+Kita dapat membuktikan bentuk ini tanpa menebak dari gambar. Jika $P=(x_0,y_0)$ berada pada garis dan $X=P+tV$, maka perubahan ekspresi di ruas kiri persamaan adalah
+
+```math
+A(-tB)+B(tA)=0.
+```
+
+Maka $X$ tetap berada pada garis. Sebaliknya, selisih dua titik garis $(r,s)$ memenuhi $Ar+Bs=0$. Bila $A\ne0$, tulis $t=s/A$. Persamaan memberi $r=-Bt$, sehingga $(r,s)=t(-B,A)$. Bila $A=0$, kita tahu $B\ne0$, maka $s=0$ dan $t=-r/B$ memberi representasi yang sama. Jadi setiap selisih memang kelipatan V.
+
+##### 5.2 Bentuk vektor parametris
+
+Jika $P$ salah satu titik garis dan V arah taknol, semua titik garis dapat dinyatakan dengan
+
+```math
+X(t)=P+tV,\qquad t\in\mathbb R.
+```
+
+Parameter $t$ menyatakan perpindahan relatif terhadap vektor arah, bukan selalu jarak riil. Jika V bukan vektor satuan, perpindahan dari $P$ ke $X(t)$ mempunyai panjang $|t|\|V\|$.
+
+Untuk contoh garis $3x+2y-6=0$, pilih $P=(2,0)$, $V=(-2,3)$.
+
+```math
+X(t)=(2-2t,3t).
+```
+
+Substitusi memberi $3(2-2t)+2(3t)-6=0$ untuk setiap real $t$. Sebaliknya, setiap titik garis dapat diwakili oleh suatu parameter karena vektornya dari P tegak lurus terhadap $(3,2)$.
+
+Parametrisasi menunjukkan bahwa garis vertikal pun tetap dapat dipelajari melalui suatu fungsi $t\mapsto(x(t),y(t))$, walau tidak dapat dinyatakan sebagai fungsi tunggal $y=f(x)$.
+
+![Vektor arah, normal, dan proyeksi](books/precalculus/assets/pc03-01a-normal.svg)
+
+#### 6. Tegak lurus dan normal
+
+Dua vektor taknol U,V tegak lurus jika dot product-nya nol. Hubungan ini telah diperkenalkan dalam geometri sekolah melalui sudut dan proyeksi; kita menjadikannya definisi aljabar dalam model koordinat.
+
+Garis nonvertikal dengan gradien $m$ mempunyai arah $(1,m)$. Dua garis nonvertikal bergradien $m,n$ tegak lurus bila
+
+```math
+(1,m)\cdot(1,n)=1+mn=0.
+```
+
+Jadi $mn=-1$.
+
+Syarat ini tidak boleh digunakan untuk garis vertikal, karena garis tersebut tidak mempunyai gradien real.
+
+##### 6.1 Bukti menggunakan panjang segitiga
+
+Ambil vektor arah $U=(1,m)$ dan $V=(1,n)$ dari titik asal.
+
+Panjang kuadrat masing-masing ialah $1+m^2$ dan $1+n^2$. Selisih vektornya $V-U=(0,n-m)$ mempunyai panjang kuadrat $(n-m)^2$.
+
+Jika keduanya tegak lurus, teorema Pythagoras memberi
+
+```math
+1+m^2+1+n^2=(n-m)^2.
+```
+
+Buka kuadrat ruas kanan sehingga diperoleh $2=-2mn$, atau $mn=-1$.
+
+Sebaliknya, bila $mn=-1$, kesamaan Pythagoras berlaku dan membenarkan bahwa kedua arah tegak lurus. Dengan cara aljabar, kondisi itu setara dengan dot product nol.
+
+Menerjemahkan garis ke titik asal tidak mengubah arah vektornya. Maka pembuktian berlaku pula jika kedua garis tidak melewati asal.
+
+##### 6.2 Rumus umum yang meliputi garis vertikal
+
+Misalkan
+
+```math
+L_1:A_1x+B_1y+C_1=0,
+```
+
+```math
+L_2:A_2x+B_2y+C_2=0.
+```
+
+Vektor arahnya masing-masing $(-B_1,A_1)$ dan $(-B_2,A_2)$.
+
+Hasil dot product arah adalah
+
+```math
+B_1B_2+A_1A_2.
+```
+
+Jadi kedua garis tegak lurus tepat jika
+
+```math
+A_1A_2+B_1B_2=0.
+```
+
+Perhatikan bahwa itu juga dot product kedua vektor normal. Kita tidak membagi dengan $B_1$ atau $B_2$, sehingga rumus tetap berlaku untuk garis vertikal.
+
+Contoh: garis $x=5$ memiliki normal $(1,0)$, sedangkan $y=-2$ normal $(0,1)$. Dot product nol, jadi keduanya tegak lurus.
+
+Kredit: R4 Ch4 problem 7–8 hlm. 70 dan Appendix 1 hlm. 75–79; R7 Appendix geometri analitik hlm. 526–532.
+
+#### 7. Jarak titik ke garis dengan proyeksi ortogonal
+
+Sekarang ambil titik $P=(u,v)$ yang belum tentu berada pada garis
+
+```math
+L:Ax+By+C=0.
+```
+
+Untuk titik mana pun di L, nilai ekspresi $Ax+By+C$ sama dengan nol. Nilai pada P ialah
+
+```math
+e=Au+Bv+C.
+```
+
+Nilai e mengukur ketidakcocokan koordinat P dengan persamaan garis. Tetapi e bukan jarak, karena menggandakan semua koefisien garis akan menggandakan e walaupun garis tetap sama.
+
+Kita perlu melakukan normalisasi, yakni mengubah vektor normal menjadi panjang satu.
+
+##### 7.1 Menurunkan kaki proyeksi
+
+Misalkan $N=(A,B)$ adalah normal garis. Kita mencari titik $Q$ pada garis dengan bentuk
+
+```math
+Q=P-tN.
+```
+
+Pergeseran itu berjalan pada arah normal, sehingga ruas PQ tegak lurus garis. Tentukan t agar Q benar-benar ada pada L.
+
+```math
+A(u-tA)+B(v-tB)+C=0.
+```
+
+Kelompokkan suku:
+
+```math
+e-t(A^2+B^2)=0.
+```
+
+Karena $A,B$ tak keduanya nol, $A^2+B^2>0$. Maka
+
+```math
+t=\frac{e}{A^2+B^2}.
+```
+
+Jadi kaki proyeksi adalah
+
+```math
+Q=P-\frac{Au+Bv+C}{A^2+B^2}(A,B).
+```
+
+*Proyeksi* berarti menentukan komponen atau bayangan yang sesuai pada suatu garis/arah; istilah ini telah dipakai di geometri sekolah. Q merupakan kaki garis tegak lurus dari P ke L.
+
+##### 7.2 Mengapa titik itu yang terdekat?
+
+Ambil sembarang titik $Z$ pada garis dan titik Q yang kita temukan.
+
+Vektor $Q-Z$ sejajar garis, sementara $P-Q$ tegak lurus garis. Kedua vektor ortogonal.
+
+Dari identitas kuadrat panjang,
+
+```math
+\|P-Z\|^2=\|P-Q\|^2+\|Q-Z\|^2.
+```
+
+Karena suku kedua taknegatif, jarak P ke Z paling sedikit sama dengan jarak P ke Q. Bila $Z\ne Q$, suku kedua positif dan jarak lebih panjang.
+
+Maka Q benar-benar satu-satunya titik terdekat pada L. Kita tidak mengandalkan gambar yang kebetulan terlihat tegak lurus atau metode kalkulus ekstremum.
+
+##### 7.3 Rumus jarak
+
+Perpindahan $P-Q=tN$. Panjangnya
+
+```math
+\|P-Q\|=|t|\sqrt{A^2+B^2}.
+```
+
+Substitusikan rumus t:
+
+```math
+\boxed{d(P,L)=\frac{|Au+Bv+C|}{\sqrt{A^2+B^2}}}.
+```
+
+Rumus ini berlaku untuk setiap orientasi garis, termasuk garis horizontal dan vertikal.
+
+**Contoh:** P=$(4,1)$, L=$3x+4y-5=0$.
+
+```math
+e=3(4)+4(1)-5=11.
+```
+
+Norma normal adalah 5. Maka jarak P ke L ialah $11/5$.
+
+Nilai $t=11/25$ dan kaki proyeksi
+
+```math
+Q=\left(4-\frac{33}{25},1-\frac{44}{25}\right)
+=\left(\frac{67}{25},-\frac{19}{25}\right).
+```
+
+Cek persamaan garis: $3(67/25)+4(-19/25)-5=(201-76)/25-5=0$.
+
+##### 7.4 Bukti silang dengan melengkapi kuadrat
+
+Cara lain memeriksa jarak berlaku bila garis tidak vertikal. Misalkan garis $y=mx+b$ dan P=$(u,v)$.
+
+Titik sembarang pada garis adalah $Z(x)=(x,mx+b)$. Kuadrat jarak dari P ialah
+
+```math
+D(x)^2=(x-u)^2+(mx+b-v)^2.
+```
+
+Kembangkan kedua kuadrat:
+
+```math
+D(x)^2=(1+m^2)x^2-2[u+m(v-b)]x+u^2+(v-b)^2.
+```
+
+Koefisien kuadrat positif. Maka minimum dicapai pada
+
+```math
+x_0=\frac{u+m(v-b)}{1+m^2}.
+```
+
+Untuk melihat nilai minimumnya, tulis $w=v-b$, $M=1+m^2$, $B_0=u+mw$. Bentuk kuadrat lengkapnya
+
+```math
+D(x)^2=M\left(x-\frac{B_0}{M}\right)^2
++u^2+w^2-\frac{B_0^2}{M}.
+```
+
+Suku pertama minimum pada $x=B_0/M$ dan bernilai nol. Kalikan suku sisa dengan penyebut M; identitas dari bagian 1.1 memberi
+
+```math
+M(u^2+w^2)-(u+mw)^2=(mu-w)^2.
+```
+
+Maka nilai minimum kuadrat jaraknya adalah
+
+```math
+\frac{(mu+b-v)^2}{1+m^2}.
+```
+
+Mengambil akar taknegatif memberikan
+
+```math
+d(P,L)=\frac{|mu+b-v|}{\sqrt{1+m^2}}.
+```
+
+Rumus tersebut sama dengan rumus umum karena $mx-y+b=0$. Metode proyeksi berlaku juga untuk garis vertikal; metode melengkapi kuadrat memberikan pemeriksaan silang yang berguna untuk garis nonvertikal.
+
+#### 8. Jarak bertanda dan orientasi normal
+
+Kadang kita ingin mengetahui bukan hanya jarak titik ke garis, melainkan di sisi mana titik tersebut berada.
+
+Pilih normal satuan
+
+```math
+\widehat N=\frac{(A,B)}{\sqrt{A^2+B^2}}.
+```
+
+Definisikan jarak bertanda terhadap normal pilihan sebagai
+
+```math
+s(P,L)=\frac{Au+Bv+C}{\sqrt{A^2+B^2}}.
+```
+
+Nilai positif berarti P berada di sisi ke arah $\widehat N$ dari garis. Nilai negatif berarti berada di sisi berlawanan. Nilai nol berarti P tepat pada garis.
+
+Jarak biasa selalu $|s(P,L)|$.
+
+Persamaan garis bisa dikalikan dengan sembarang konstanta taknol. Jika konstanta positif, arah normal dan tanda jarak tetap; jika konstanta negatif, arah normal dibalik sehingga tanda juga berubah. Jarak biasa tidak berubah dalam kedua kasus.
+
+**Contoh:** garis horizontal $y=3$. Gunakan normal $(0,1)$, sehingga $s(P,L)=v-3$. Titik $(5,7)$ memiliki jarak bertanda 4; titik $(5,1)$ bertanda $-2$.
+
+Bila kita mengarahkan garis ke kanan dengan vektor $(1,0)$, normal kiri adalah $(0,1)$. Maka sisi kiri dari arah berjalan adalah bagian atas. Untuk arah $V=(p,q)$, **normal kiri** adalah $(-q,p)/\|V\|$, diperoleh dari rotasi berlawanan arah jarum jam 90 derajat.
+
+Dalam penggunaan jarak bertanda penting menyebut pilihan normal. Sumber R7 Appendix memiliki konvensi arah normal/“sisi kiri” yang perlu dibaca hati-hati dan tidak boleh digabung secara tidak konsisten. Kita menetapkan normal kiri melalui rotasi eksplisit sehingga makna positif tidak berubah diam-diam.
+
+Kredit: R4 Ch4 problem 22 hlm. 73–74; R7 Appendix geometri analitik hlm. 526–532. Proyeksi, pembuktian jarak minimum dan pilihan orientasi di atas merupakan uraian orisinal.
+
+#### 9. Latihan bertahap
+
+##### A. Jarak, norma dan bukti
+
+1. Untuk $P=(-3,4)$ dan $Q=(1,-2)$, tentukan perpindahan $Q-P$, perpindahan $P-Q$, dan jaraknya.
+2. Hitung norma vektor $(5,-12)$.
+3. Untuk $U=(2,3)$ dan $V=(4,-1)$, hitung dot product dan kedua norma. Periksa ketaksamaan Cauchy–Schwarz dengan membandingkan kuadrat.
+4. Untuk $U=(2,6)$ dan $V=(-1,-3)$, apakah kesamaan dalam Cauchy–Schwarz berlaku? Apakah kesamaan dalam ketaksamaan segitiga juga berlaku?
+5. Untuk $U=(3,1)$ dan $V=(6,2)$, periksa kedua kesamaan pada soal 4.
+6. Buktikan $|ac+bd|\le\sqrt{a^2+b^2}\sqrt{c^2+d^2}$ dari identitas kuadrat yang diajarkan.
+7. Jika $P=(0,0)$, $Q=(1,2)$ dan $R=(3,6)$, apakah jarak langsung sama dengan jumlah jarak melalui Q? Buktikan dengan perpindahan.
+8. Jika $P=(0,0)$, $Q=(1,0)$, $R=(1,1)$, hitung kedua panjang di soal 7 dan tentukan jenis ketaksamaannya.
+
+##### B. Garis dan kemiringan
+
+9. Tentukan apakah $f(x)=5x-7$ afin dan linear dalam arti mempertahankan operasi. Buktikan dengan nilai di nol.
+10. Untuk $f(x)=4x$, buktikan linearitas terhadap jumlah dan skalar.
+11. Tentukan gradien dan garis melalui $(-1,8)$ serta $(3,-4)$.
+12. Garis melalui $(2,-3)$ dengan gradien $5/2$; tentukan bentuk titik–kemiringan dan bentuk $mx+b$.
+13. Dua titik $(4,2)$ dan $(4,9)$ diberikan. Tentukan garis dan jelaskan mengapa rumus rasio gradien tidak dapat dipakai.
+14. Apakah titik yang sama $(3,3)$ diberikan dua kali menentukan satu garis unik? Jelaskan.
+15. Untuk $f(x)=x^2+1$, hitung laju rata-rata pada $[0,3]$ dan $[3,5]$.
+16. Harga Rp22.000 ditetapkan per satu unit barang, dengan ongkos awal Rp15.000. Tentukan fungsi model, domain yang masuk akal, dan laju perubahan rata-rata untuk pembelian 2 sampai 6 unit.
+17. Sebuah garis memiliki gradien lama $3/4$. Koordinat baru $X=2x$, $Y=5y$. Tentukan gradien baru.
+18. Untuk garis $y=2x-1$ dan $y=-3x+9$, tentukan titik perpotongan.
+19. Jika fungsi $f$ menerima semua real dan laju perubahan antara setiap dua masukan berbeda selalu 6, serta $f(2)=9$, tentukan rumusnya melalui bentuk titik–kemiringan.
+20. Tentukan hubungan garis $y=-2x+4$ dan $y=-2x-1$.
+
+##### C. Bentuk implisit, arah dan jarak
+
+21. Tentukan gradien, vektor normal dan satu vektor arah untuk $4x-2y+7=0$.
+22. Tentukan garis $5x+0y-20=0$. Apakah mempunyai gradien real?
+23. Deskripsikan solusi persamaan $0x+0y+0=0$ dan $0x+0y+3=0$.
+24. Tentukan normal dan satu arah garis $3x+4y-12=0$. Berikan parameter garis melalui titik $(4,0)$.
+25. Periksa apakah garis $y=2x+3$ dan $y=-x/2+7$ tegak lurus.
+26. Periksa apakah garis $x-5=0$ dan $y+1=0$ tegak lurus dengan metode normal.
+27. Periksa apakah kedua garis $2x+3y=1$, $3x-2y=8$ tegak lurus.
+28. Hitung jarak titik $P=(3,-1)$ ke garis $4x-3y-5=0$.
+29. Tentukan kaki proyeksi titik $P=(2,6)$ ke garis $x+y-4=0$. Periksa hasil pada persamaan garis.
+30. Hitung jarak $(6,2)$ ke garis vertikal $x=-1$.
+31. Hitung jarak $(1,-4)$ ke garis $y=3x+2$ dengan rumus umum, kemudian dengan rumus khusus untuk $y=mx+b$.
+32. Untuk garis $y=-2$ dengan normal $(0,1)$, tentukan jarak bertanda titik $(3,5)$ dan $(1,-6)$.
+33. Untuk garis $x+y=0$ dan titik $P=(1,1)$, hitung jarak bertanda dengan normal $(1,1)$ maupun $(-1,-1)$. Apakah jarak tak bertanda berubah?
+34. Buktikan bahwa jika persamaan garis dikalikan konstanta negatif, maka jarak biasa tetap sama, sedangkan jarak bertanda berbalik.
+
+#### 10. Evaluasi penguasaan
+
+1. Untuk $U=(1,4)$ dan $V=(-2,5)$, periksa Cauchy–Schwarz serta tentukan apakah ketaksamaan segitiga ketat.
+2. Buktikan secara singkat bahwa fungsi dengan laju perubahan sama pada setiap pasangan masukan berbeda adalah afin.
+3. Tentukan garis melalui $(-4,7)$ dan $(2,-5)$, serta intersep vertikalnya.
+4. Untuk fungsi $s(t)=2t^2+1$ pada $t\ge0$, hitung laju rata-rata pada $[1,4]$ dan satuannya jika $s$ meter dan t detik.
+5. Tentukan gradien baru jika koordinat $X=3x$ dan $Y=y/2$, sementara gradien lama $m=-6$.
+6. Tentukan normal dan arah garis $x-7=0$. Buat bentuk parametris dan jelaskan sifat vertikalnya.
+7. Periksa apakah $5x+2y-7=0$ tegak lurus dengan $2x-5y+9=0$.
+8. Hitung jarak dan kaki proyeksi P=$(3,2)$ ke garis $x+2y-1=0$.
+9. Tentukan jarak bertanda P=$(2,-5)$ ke garis $y=1$ dengan dua pilihan normal berlawanan. Jelaskan perbedaan tandanya.
+10. Buktikan bahwa kaki proyeksi Q dari titik P ke garis L adalah satu-satunya titik di L yang meminimalkan jarak dari P, menggunakan ortogonalitas.
+
+#### 11. Pembahasan latihan
+
+##### A. Jarak dan norma
+
+1. $Q-P=(4,-6)$; $P-Q=(-4,6)$. Jarak $\sqrt{16+36}=\sqrt{52}=2\sqrt{13}$.
+2. $\sqrt{25+144}=13$.
+3. Dot product $2(4)+3(-1)=5$. Norma $\sqrt{13}$ dan $\sqrt{17}$. Kuadrat 25 tidak melebihi $13\cdot17=221$; ketaksamaan ketat.
+4. Vektor sejajar karena $V=-U/2$. Dot product negatif, sehingga Cauchy–Schwarz berlaku dengan kesamaan melalui nilai mutlak. Ketaksamaan segitiga ketat karena arah berlawanan dan keduanya bukan nol.
+5. $V=2U$, arah sama dan keduanya taknol. Maka Cauchy–Schwarz dan ketaksamaan segitiga sama-sama berlaku dengan kesamaan.
+6. Kembangkan produk kuadrat dikurangi kuadrat dot menjadi $(ad-bc)^2\ge0$. Kedua sisi yang didekatkan berasal dari kuadrat besaran taknegatif, sehingga mengambil akar memberi hasil yang diminta.
+7. $U=Q-P=(1,2)$ dan $V=R-Q=(2,4)=2U$. Perpindahan sejajar searah; panjang $\sqrt5+2\sqrt5=3\sqrt5$, sama dengan $d(P,R)=\sqrt{9+36}=3\sqrt5$.
+8. Jarak melalui Q adalah $1+1=2$, sedangkan jarak langsung $\sqrt2$. Ketaksamaan ketat; dua vektor arah berbeda.
+
+##### B. Garis dan gradien
+
+9. Afin karena berbentuk $mx+b$. Tidak linear dalam arti aljabar linear karena $f(0)=-7$ bukan nol.
+10. $f(x+y)=4x+4y=f(x)+f(y)$ dan $f(cx)=4cx=c(4x)=cf(x)$ untuk setiap real.
+11. Gradien $(-4-8)/(3-(-1))=-12/4=-3$. Persamaan $y-8=-3(x+1)$ atau $y=-3x+5$.
+12. $y+3=(5/2)(x-2)$, sehingga $y=(5/2)x-8$.
+13. Garis vertikal $x=4$. Selisih horizontal nol, jadi rasio dengan penyebut nol tidak didefinisikan.
+14. Tidak. Satu titik dapat dilalui banyak garis dengan arah berbeda, termasuk garis vertikal dan horizontal.
+15. Pada $[0,3]$, rasio $(10-1)/3=3$. Pada $[3,5]$, rasio $(26-10)/2=8$. Perubahan tidak konstan.
+16. Model $P(n)=15\,000+22\,000n$, dengan $n$ integer taknegatif. Rata-rata dari 2 sampai 6 adalah $22\,000$ rupiah per barang, karena kenaikan ongkos awal saling hapus.
+17. Rasio skala $\beta/\alpha=5/2$. Gradien baru $(5/2)(3/4)=15/8$.
+18. $2x-1=-3x+9$ memberi $5x=10$, $x=2$ dan $y=3$. Titik $(2,3)$.
+19. $f(x)=9+6(x-2)=6x-3$. Pada $x=2$ memberikan 9.
+20. Sejajar dan berbeda; gradien sama $-2$, intersep berbeda.
+
+##### C. Bentuk implisit dan proyeksi
+
+21. Ubah ke bentuk $y=2x+7/2$; gradien 2. Normal $(4,-2)$ dan arah $(2,4)$.
+22. $x=4$, garis vertikal. Tidak mempunyai gradien real.
+23. Persamaan pertama benar untuk seluruh pasangan real; kedua tidak pernah benar, sehingga himpunan kosong.
+24. Normal $(3,4)$, arah $(-4,3)$. Karena $(4,0)$ memenuhi persamaan, parameter $(4-4t,3t)$.
+25. Hasil kali gradien $2(-1/2)=-1$. Tegak lurus.
+26. Normal $(1,0)$ dan $(0,1)$, dot product nol. Tegak lurus.
+27. Normal $(2,3)$ dan $(3,-2)$, dot product $6-6=0$. Tegak lurus.
+28. $e=4(3)-3(-1)-5=10$; norma normal 5. Jarak 2.
+29. $e=2+6-4=4$, norma kuadrat 2, sehingga $t=2$. Kaki $Q=(2,6)-2(1,1)=(0,4)$. Terbukti $0+4-4=0$.
+30. Garis $x+1=0$ memiliki normal $(1,0)$. Jarak $|6+1|=7$.
+31. Garis $3x-y+2=0$. Rumus umum memberi $|3(1)-(-4)+2|/\sqrt{10}=9/\sqrt{10}$. Rumus khusus $|3(1)+2-(-4)|/\sqrt{1+9}$ memberikan nilai sama.
+32. Jarak bertanda $v+2$. Titik pertama bernilai 7, titik kedua $-4$.
+33. Normal pertama memberi $s=2/\sqrt2=\sqrt2$. Normal kedua arah kebalikan memberi $-\sqrt2$. Jarak biasa $\sqrt2$ pada kedua pilihan.
+34. Ganti koefisien dengan $kA,kB,kC$, dengan $k<0$. Pembilang jarak bertanda menjadi k kali nilai lama, penyebut menjadi $|k|$ kali norma lama. Karena $k/|k|=-1$, tanda berbalik. Nilai mutlak tetap sama.
+
+#### 12. Pembahasan evaluasi
+
+1. Dot product $-2+20=18$. Kuadratnya 324; kuadrat norma hasil kali $17\cdot29=493$. Cauchy–Schwarz ketat. Vektor tidak sejajar, sehingga ketaksamaan segitiga juga ketat.
+2. Jika rasio selalu m, pilih satu masukan awal a. Untuk $x\ne a$, $[f(x)-f(a)]/(x-a)=m$. Maka $f(x)=m(x-a)+f(a)$ dan persamaan juga benar pada a. Jadi berbentuk $mx+b$ dengan $b=f(a)-ma$.
+3. Gradien $(-5-7)/(2-(-4))=-2$. Persamaan $y-7=-2(x+4)$ menghasilkan $y=-2x-1$. Intersep vertikal $(0,-1)$.
+4. $s(4)=33$ dan $s(1)=3$. Rasionya $30/3=10$ meter per detik.
+5. $\beta/\alpha=(1/2)/3=1/6$. Gradien baru $-6/6=-1$.
+6. Normal $(1,0)$, arah $(0,1)$. Ambil titik $(7,0)$ dan parametrisasikan $(7,t)$. Koordinat horizontal tetap 7 sehingga vertikal.
+7. Normal $(5,2)$ dan $(2,-5)$, dot product $10-10=0$. Tegak lurus.
+8. $e=3+4-1=6$ dan $A^2+B^2=5$. Jarak $6/\sqrt5$. Kaki proyeksi $(3,2)-(6/5)(1,2)=(9/5,-2/5)$. Cek $9/5-4/5-1=0$.
+9. Dengan normal atas $(0,1)$, jarak bertanda $v-1=-6$. Dengan normal bawah $(0,-1)$, jarak bertanda $1-v=6$. Jarak biasa tetap 6; tanda berubah karena orientasi berlawanan.
+10. Ambil titik Z sembarang di L. Vektor $P-Q$ normal terhadap L, sedangkan $Q-Z$ berada di arah L. Dot product keduanya nol. Maka $\|P-Z\|^2=\|P-Q\|^2+\|Q-Z\|^2$. Bila Z berbeda dengan Q, suku terakhir positif dan jarak P ke Z lebih besar. Karena Q berada pada L, ia merupakan satu-satunya minimizer (titik yang menghasilkan jarak minimum).
+
+#### 13. Titik berhenti dan referensi
+
+Jangan menganggap gradien sebagai sudut yang langsung terlihat pada gambar. Coba jelaskan satuannya, bedakan garis vertikal, dan periksa setiap pembagi sebelum memakai rumus.
+
+Jika Anda masih sering menukar vektor normal dan arah, ulangi latihan 21–27. Jika proyeksi belum jelas, gambar titik P, garis L, kaki Q dan titik lain Z, lalu turunkan kembali identitas panjang pada bagian 7.
+
+Bagian berikutnya mengembangkan keluarga garis, interpolasi, model dan laju perubahan yang tidak konstan.
+
+- R4 Spivak, *Calculus* (edisi keempat, 2008), Ch4 hlm. 56–60, latihan 6–9 hlm. 70–71 dan 22 hlm. 73–74; Appendix 1 hlm. 75–79. Lingkup: garis sebagai pasangan, gradien, bentuk umum, tegak lurus, ketaksamaan jarak, pembuktian jarak minimum.
+- R7 Courant–Robbins/Stewart, *What Is Mathematics?* (2nd ed., 1996), II §3 hlm. 72–77 dan appendix geometri analitik hlm. 526–532 (audit sumber tim). Lingkup: koordinat terarah, orientasi normal dan jarak bertanda; perbedaan konvensi arah dinyatakan eksplisit.
+- R1 Lang, *Basic Mathematics* (1971), §§10.1–10.3 hlm. 229–246; R8 Lang–Murrow, *Geometry: A High School Course*, Bab 10, prasyarat vektor dan proyeksi. R3 Thompson–Gardner (1998) Pendahuluan 1–2 hlm. 10–29 sebagai dasar melihat perubahan.
+- Semua contoh, diagram, latihan dan solusi dibuat orisinal; kredit merujuk konsep dan cakupan, bukan salinan naskah. Interpolasi, berkas garis dan analisis model dilanjutkan pada bagian B.
+
+[Kembali ke peta Precalculus](books/precalculus/README.md).
+
+### Bab PC 3.1 B — Perpotongan, berkas garis, interpolasi, dan laju perubahan
+
+Kita mengenal persamaan garis sebagai cara menerangkan titik-titik yang memenuhi suatu hubungan. Sekarang kita menggunakan garis untuk menyelesaikan empat masalah: memilih garis yang melalui titik perpotongan, menentukan titik di antara dua titik, membuat model dari data, serta mengukur perubahan pada kurva yang bukan garis lurus.
+
+Keempat masalah tersebut berkaitan, tetapi status kesimpulannya berbeda. Perpotongan dua garis matematis dapat ditentukan tepat melalui sistem persamaan. Sebuah garis yang cocok dengan hasil pengukuran, sebaliknya, belum tentu mengenali hukum alam yang sebenarnya.
+
+#### 1. Perpotongan garis sebagai sistem persamaan
+
+**Kredit sumber:** R7, Courant–Robbins, revisi Ian Stewart, *What Is Mathematics?*, edisi kedua (1996), Bab II §3 hlm. 72–77 dan Appendix hlm. 526–532. R4, Spivak, *Calculus*, edisi keempat (2008), Bab 4 hlm. 56–74, khususnya soal 6–8 hlm. 70.
+
+Misalkan dua garis di bidang dinyatakan sebagai:
+
+```math
+\begin{aligned}
+L_1(x,y)&=A_1x+B_1y+C_1=0,\\
+L_2(x,y)&=A_2x+B_2y+C_2=0.
+\end{aligned}
+```
+
+Untuk masing-masing garis, koefisien $A_i,B_i$ tidak boleh keduanya nol. Notasi $L_i(x,y)$ menyatakan ekspresi di ruas kiri. Persamaan $L_i(x,y)=0$ menyatakan himpunan titik pada garis tersebut.
+
+Titik perpotongan harus memenuhi kedua persamaan sekaligus. Karena itu, kita dapat menemukannya melalui eliminasi atau substitusi yang telah dipelajari di Basic Math.
+
+##### 1.1 Perpotongan yang tepat, bukan perkiraan gambar
+
+Contoh:
+
+```math
+\begin{aligned}
+2x+y-7&=0,\\
+x-3y+7&=0.
+\end{aligned}
+```
+
+Persamaan pertama memberi $y=7-2x$. Substitusikan ke persamaan kedua.
+
+```math
+\begin{aligned}
+x-3(7-2x)+7&=0,\\
+7x-14&=0,\\
+x&=2.
+\end{aligned}
+```
+
+Maka $y=7-4=3$. Titik perpotongannya adalah $(2,3)$.
+
+Periksa di kedua persamaan: $2(2)+3-7=0$ dan $2-3(3)+7=0$. Verifikasi ini menunjukkan bahwa titik yang ditemukan memang berada pada kedua garis. Tidak peduli apakah dua garis pada gambar bertemu pada piksel di dekat $(2,3)$ atau sedikit meleset karena skala gambar.
+
+##### 1.2 Kapan perpotongan tunggal ada?
+
+Definisikan bilangan berikut, yang sudah diperkenalkan sebagai determinan dua kali dua di Basic Math:
+
+```math
+\Delta=A_1B_2-A_2B_1.
+```
+
+Untuk menurunkan rumus perpotongan, kalikan persamaan pertama dengan $B_2$ dan persamaan kedua dengan $B_1$. Kurangkan keduanya:
+
+```math
+\Delta x=B_1C_2-B_2C_1.
+```
+
+Lakukan eliminasi $x$ dengan cara serupa:
+
+```math
+\Delta y=A_2C_1-A_1C_2.
+```
+
+Jika $\Delta\ne0$, kita dapat membagi kedua persamaan dengan $\Delta$.
+
+```math
+x=\frac{B_1C_2-B_2C_1}{\Delta},\qquad
+y=\frac{A_2C_1-A_1C_2}{\Delta}.
+```
+
+Substitusi kembali membuktikan rumus tersebut memenuhi kedua persamaan; karena koordinatnya telah ditentukan secara tunggal, tidak mungkin ada titik perpotongan kedua.
+
+Jika $\Delta=0$, kedua pasangan koefisien normal $(A_1,B_1)$ dan $(A_2,B_2)$ proporsional. Ada $k\ne0$ sehingga $(A_2,B_2)=k(A_1,B_1)$.
+
+- Jika $C_2=kC_1$, kedua persamaan menerangkan garis yang sama. Ada tak hingga banyak titik bersama.
+- Jika $C_2\ne kC_1$, kedua garis sejajar dan berbeda. Tidak ada titik bersama di bidang real biasa.
+
+Syarat $\Delta\ne0$ memungkinkan pembagian, bukan sekadar mempermudah hitungan. Ketika determinannya nol, rumus pecahan tidak berlaku dan kita wajib menggunakan klasifikasi di atas.
+
+#### 2. Berkas garis dan sistem parameter
+
+**Kredit sumber:** R7 Appendix hlm. 526–532, khususnya latihan mengenai garis melalui perpotongan dua garis pada hlm. 531. Normalisasi yang membatasi jumlah koefisien menjadi satu harus dilengkapi agar tidak kehilangan salah satu arah garis.
+
+Sebuah **berkas garis** (*pencil of lines*) adalah keluarga garis dengan hubungan tertentu. Di bagian ini kita menggunakan berkas garis yang semuanya melalui satu titik tetap. Istilah Inggris *pencil* juga dipakai dalam geometri untuk kumpulan arah atau berkas; tidak berarti alat tulis itu sendiri.
+
+Kata *parameter* telah diperkenalkan sebelumnya: ia adalah bilangan yang dapat kita pilih untuk menentukan anggota sebuah keluarga. Dalam keluarga garis, parameter mengubah persamaan garis, sedangkan $x,y$ tetap berperan sebagai koordinat titik.
+
+##### 2.1 Membentuk garis melalui titik potong
+
+Kembali ke dua ekspresi garis sebelumnya:
+
+```math
+L_1(x,y)=2x+y-7,\qquad L_2(x,y)=x-3y+7.
+```
+
+Keduanya bernilai nol di $P=(2,3)$. Untuk sembarang bilangan $\alpha,\beta$, kombinasi $\alpha L_1+\beta L_2$ juga bernilai nol di $P$.
+
+Dengan demikian, bentuk berikut memberikan garis yang melalui $P$ selama normalnya tidak nol:
+
+```math
+\alpha L_1(x,y)+\beta L_2(x,y)=0.
+```
+
+Ambil pasangan koefisien $(\alpha,\beta)=(3,1)$. Maka persamaan menjadi:
+
+```math
+3(2x+y-7)+(x-3y+7)=0.
+```
+
+Sederhanakan menjadi $7x-14=0$, atau $x=2$. Kita berhasil memperoleh garis vertikal melalui $P$, padahal kedua garis awal bukan vertikal.
+
+##### 2.2 Mengapa semua garis dalam berkas dapat diperoleh?
+
+Asumsikan $L_1=0$ dan $L_2=0$ mempunyai tepat satu perpotongan $P=(p,q)$. Ini berarti $\Delta\ne0$.
+
+Ambil sembarang garis $M=0$ yang juga melalui $P$, dengan:
+
+```math
+M(x,y)=Ax+By+C,\qquad (A,B)\ne(0,0).
+```
+
+Karena $P$ berada pada garis, $C=-Ap-Bq$. Jadi:
+
+```math
+M(x,y)=A(x-p)+B(y-q).
+```
+
+Demikian pula, kedua ekspresi garis awal dapat ditulis sebagai:
+
+```math
+L_i(x,y)=A_i(x-p)+B_i(y-q).
+```
+
+Agar kombinasi $\alpha L_1+\beta L_2$ tepat sama dengan $M$, cukup menentukan $\alpha,\beta$ yang memenuhi dua persamaan berikut:
+
+```math
+\begin{aligned}
+A_1\alpha+A_2\beta&=A,\\
+B_1\alpha+B_2\beta&=B.
+\end{aligned}
+```
+
+Sistem ini mempunyai determinan $\Delta\ne0$, sehingga ada tepat satu pasangan solusi. Karena $(A,B)\ne(0,0)$, pasangan koefisien tersebut bukan $(0,0)$.
+
+Maka **setiap** garis yang melalui $P$ diperoleh dari kombinasi itu. Di sisi lain, tiap pasangan $(\alpha,\beta)\ne(0,0)$ menghasilkan normal tak nol karena sistem homogen dengan determinan tidak nol hanya mempunyai solusi nol. Jadi kita juga tidak memasukkan persamaan yang bukan garis.
+
+##### 2.3 Rasio koefisien dan normalisasi
+
+Jika kita mengalikan seluruh persamaan dengan skalar $k\ne0$, himpunan titik penyelesaiannya tidak berubah. Persamaan $2x-6y=0$ dan $x-3y=0$, misalnya, menggambarkan garis yang sama.
+
+Oleh sebab itu, pasangan $(\alpha,\beta)$ dan $(k\alpha,k\beta)$ menentukan anggota berkas yang sama. Yang penting adalah **rasio koefisien**, yang biasa ditulis $[\alpha:\beta]$ dengan pasangan tak nol; kelak notasi ini digunakan sebagai koordinat projektif. Ini bukan sebuah pecahan yang harus mempunyai penyebut tidak nol.
+
+Ada dua cara praktis untuk menormalisasi parameter.
+
+Pertama, jika $\alpha\ne0$, bagi dengan $\alpha$ dan gunakan:
+
+```math
+L_1+tL_2=0,\qquad t=\frac{\beta}{\alpha}.
+```
+
+Garis $L_2=0$ sendiri tidak diperoleh dari parameter real $t$ berhingga karena kasusnya $\alpha=0$. Garis itu harus disertakan secara tersendiri.
+
+Kedua, jika $\alpha+\beta\ne0$, kita bisa membagi keduanya dengan jumlah tersebut:
+
+```math
+(1-s)L_1+sL_2=0,\qquad
+s=\frac{\beta}{\alpha+\beta}.
+```
+
+Di sini $s$ boleh sembarang real. Menuntut $0\le s\le1$ justru membatasi berkas pada sebagian anggota.
+
+Masalahnya muncul ketika $\alpha+\beta=0$. Dalam kasus itu, kedua koefisien adalah $\alpha,-\alpha$ dengan $\alpha\ne0$. Normalisasi jumlah menjadi satu tidak mungkin, tetapi garisnya tetap sah, yaitu $L_1-L_2=0$.
+
+Contoh sederhana: ambil $L_1=x$ dan $L_2=y$. Bentuk $(1-s)x+sy=0$ tidak dapat menghasilkan garis $x-y=0$. Jika koefisiennya sebanding dengan $(1,-1)$, jumlah koefisien mestinya nol, padahal dalam bentuk ini jumlahnya satu.
+
+Dengan memasukkan semua pasangan tidak nol, termasuk pasangan dengan jumlah nol, kita menghindari celah tersebut. Ini melengkapi bentuk parameter pada latihan R7 yang memakai koefisien berjumlah satu.
+
+##### 2.4 Memilih anggota berkas melalui satu titik tambahan
+
+Misalkan kita ingin memperoleh garis melalui $P=(2,3)$ dan $Q=(5,4)$, menggunakan ekspresi $L_1,L_2$ dari bagian 2.1.
+
+Hitung nilai di $Q$:
+
+```math
+L_1(5,4)=7,\qquad L_2(5,4)=0.
+```
+
+Agar garis $\alpha L_1+\beta L_2=0$ melalui $Q$, kita harus memilih $7\alpha+0\beta=0$. Jadi $\alpha=0$ dan $\beta\ne0$. Garis yang dicari adalah $L_2=0$.
+
+Jika titik tambahan sudah sama dengan $P$, syarat tambahannya tidak menentukan anggota khusus: setiap garis berkas melewati $P$.
+
+Jika $Q\ne P$, kedua nilai $L_1(Q),L_2(Q)$ tidak mungkin sama-sama nol, karena $P$ satu-satunya titik potong. Kita dapat memilih secara langsung:
+
+```math
+[\alpha:\beta]=[L_2(Q):-L_1(Q)].
+```
+
+Substitusikan dan hasilnya nol. Pasangan itu tak nol berdasarkan alasan sebelumnya.
+
+##### 2.5 Batas: garis awal sejajar atau berhimpit
+
+Pembuktian bahwa seluruh pasangan koefisien tak nol menghasilkan garis dan mencakup semua anggota berkas memerlukan $\Delta\ne0$. Pada garis sejajar atau berimpit, kondisi itu gagal.
+
+Ambil dua garis sejajar $L_1=x-2$, $L_2=x-5$. Kombinasi menghasilkan:
+
+```math
+(\alpha+\beta)x-(2\alpha+5\beta)=0.
+```
+
+Jika $\alpha+\beta\ne0$, persamaannya adalah garis vertikal lain. Jika $\alpha+\beta=0$ dan pasangan tak nol, persamaannya menjadi konstanta tak nol sama dengan nol, sehingga tidak mempunyai titik.
+
+Untuk dua garis yang berhimpit, ada kombinasi tak nol yang membuat setiap koefisien persamaan hilang, sehingga diperoleh $0=0$ dan seluruh bidang menjadi himpunan solusi. Itu bukan garis.
+
+Geometri projektif dapat menambahkan titik di tak hingga sebagai cara terstruktur memperlakukan garis sejajar. Di sini kita tidak mengubah model bidang real dan tidak menyebut dua garis sejajar sebagai memiliki perpotongan real berhingga.
+
+#### 3. Kombinasi konveks dan interpolasi pada ruas
+
+**Kredit sumber:** R4 Bab 4 soal 2 hlm. 68–69; R7 Appendix hlm. 526–532, 537–538. Penjelasan interval, ruas vektor dan estimasi diadaptasi secara orisinal. R7 menggunakan hubungan titik tengah; syarat tambahan untuk memperluasnya ke seluruh bobot real dibahas eksplisit.
+
+Jika kita mempunyai dua bilangan $a<b$, setiap bilangan di antaranya dapat dinyatakan menggunakan satu parameter $t$.
+
+##### 3.1 Dua arah hubungan interval tertutup
+
+Mulailah dari bentuk:
+
+```math
+x=(1-t)a+tb=a+t(b-a).
+```
+
+Jika $0\le t\le1$ dan $b-a>0$, maka:
+
+```math
+0\le t(b-a)\le b-a.
+```
+
+Tambah $a$ pada ketiga ruas. Diperoleh $a\le x\le b$, sehingga $x\in[a,b]$.
+
+Sebaliknya, ambil sembarang $x\in[a,b]$. Kurangkan $a$ lalu bagi dengan bilangan positif $b-a$:
+
+```math
+0\le \frac{x-a}{b-a}\le1.
+```
+
+Definisikan $t=(x-a)/(b-a)$. Maka $a+t(b-a)=x$. Parameter ini tunggal, karena persamaan $x=a+t(b-a)$ dapat diselesaikan terhadap $t$ dengan $b-a\ne0$.
+
+Dengan demikian dua himpunan berikut benar-benar sama:
+
+```math
+[a,b]=\{(1-t)a+tb:0\le t\le1\}.
+```
+
+Jika intervalnya terbuka, gunakan ketaksamaan tegas di kedua arah.
+
+```math
+(a,b)=\{(1-t)a+tb:0<t<1\}.
+```
+
+Titik ujung termasuk persis ketika parameter ujung diizinkan. Dengan $0\le t<1$, misalnya, kita memperoleh interval $[a,b)$.
+
+Jika $a=b$, pembagian dengan $b-a$ tidak sah. Setiap $t$ menghasilkan $a$; interval tertutup menjadi himpunan satu titik, sedangkan interval terbuka $(a,a)$ kosong.
+
+##### 3.2 Proporsi perjalanan
+
+Parameter $t$ menunjukkan bagian jarak dari $a$ ke $b$. Untuk $t=0$, kita berada di awal. Untuk $t=1$, kita berada di akhir.
+
+Jika $t=1/2$, kita tepat di titik tengah:
+
+```math
+(1-1/2)a+(1/2)b=\frac{a+b}{2}.
+```
+
+Jika $t=3/8$, kita bergerak tiga dari delapan bagian sama panjang menuju $b$.
+
+Contoh: pada interval $[-6,10]$, panjangnya $16$. Titik tiga per delapan perjalanan adalah $-6+(3/8)16=0$.
+
+Perhatikan bahwa “tiga per delapan perjalanan” bukan berarti langsung mengambil $(3/8)b$. Rumus itu hanya cocok jika titik awal nol.
+
+##### 3.3 Kombinasi konveks dalam bidang
+
+Kata *konveks* (*convex*) berakar pada Latin *convexus*, melengkung keluar. Istilah geometris ini mempunyai definisi yang tepat: suatu himpunan konveks berisi seluruh ruas garis antara setiap pasangan titiknya.
+
+Untuk titik $P=(p_x,p_y)$ dan $Q=(q_x,q_y)$, ekspresi:
+
+```math
+R(t)=(1-t)P+tQ
+```
+
+berarti menggabungkan koordinatnya secara terpisah.
+
+```math
+R(t)=\bigl((1-t)p_x+tq_x,\ (1-t)p_y+tq_y\bigr).
+```
+
+Jika $0\le t\le1$, kedua bobot tidak negatif dan jumlahnya satu. Inilah **kombinasi konveks** dua titik.
+
+Jika $P\ne Q$, vektor $R(t)-P=t(Q-P)$ mempunyai arah yang sama dengan perjalanan dari $P$ ke $Q$ untuk $t>0$, dan panjang $t$ kali panjang ruas untuk $0\le t\le1$. Oleh sebab itu setiap $R(t)$ terletak pada ruas tertutup dari $P$ ke $Q$.
+
+Sebaliknya, setiap titik pada ruas itu terletak searah dari $P$ ke $Q$, dengan jarak dari $P$ di antara nol dan $|Q-P|$ (di sini tanda mutlak vektor berarti panjang). Ambil $t$ sebagai rasio jaraknya terhadap panjang ruas. Maka vektor perpindahannya adalah $t(Q-P)$. Ini membuktikan bahwa semua titik ruas diperoleh oleh bentuk tadi.
+
+Pada $0<t<1$, kedua titik ujung dikeluarkan. Jika $P=Q$, semua parameter menghasilkan titik yang sama; tidak terdapat titik interior ruas antara dua ujung berbeda.
+
+Contoh: untuk $P=(-4,6)$ dan $Q=(8,-2)$, ambil $t=1/4$.
+
+```math
+R=P+\frac14(Q-P)=(-1,4).
+```
+
+Pemeriksaannya: vektor dari $P$ ke $Q$ adalah $(12,-8)$, seperempatnya $(3,-2)$. Tambahkan pada $(-4,6)$.
+
+Parameter di luar interval $[0,1]$ menghasilkan titik pada garis yang sama di luar ruas. Misalnya $t=-1$ memberi titik $2P-Q$. Ini masih kombinasi afin, yaitu bobot berjumlah satu, tetapi bukan kombinasi konveks.
+
+##### 3.4 Interpolasi linear
+
+Kata *interpolasi* (*interpolation*) berkaitan dengan gagasan menyisipkan nilai di antara nilai yang sudah ada. Dalam bab ini interpolasi linear berarti menggunakan garis yang menghubungkan dua titik data.
+
+Misalkan kita mengetahui dua titik data $(a,Y_a)$, $(b,Y_b)$ dengan $a<b$. Untuk masukan $x\in[a,b]$, hitung dulu $t$:
+
+```math
+t=\frac{x-a}{b-a}.
+```
+
+Kemudian interpolator linear $L$ memberi:
+
+```math
+L(x)=(1-t)Y_a+tY_b
+    =Y_a+\frac{Y_b-Y_a}{b-a}(x-a).
+```
+
+Rumus kedua menunjukkan bahwa gradien garis adalah $(Y_b-Y_a)/(b-a)$.
+
+Contoh: termometer memberikan pembacaan $18$ pada waktu $2$ menit dan $34$ pada waktu $10$ menit. Untuk $x=5$ menit, fraksi perjalanan waktu adalah:
+
+```math
+t=\frac{5-2}{10-2}=\frac38.
+```
+
+Estimasi linear:
+
+```math
+L(5)=18+\frac38(34-18)=24.
+```
+
+Nilai ini merupakan pembacaan yang diprediksi **oleh model garis**, bukan jaminan suhu sebenarnya pada menit kelima.
+
+##### 3.5 Batas nilai interpolator dan batas galat
+
+Untuk $0\le t\le1$, interpolator selalu berada di antara kedua hasil ujung.
+
+```math
+\min\{Y_a,Y_b\}\le (1-t)Y_a+tY_b\le\max\{Y_a,Y_b\}.
+```
+
+Untuk membuktikan, jika $Y_a\le Y_b$, gunakan $L=Y_a+t(Y_b-Y_a)$ dan $0\le t\le1$. Jika $Y_a>Y_b$, gunakan bentuk $L=Y_b+(1-t)(Y_a-Y_b)$.
+
+Batas tersebut menjamin nilai garis, bukan selisih garis dari fungsi yang tidak diketahui.
+
+Contoh, pada interval $[0,4]$ dengan kedua hasil ujung nol, interpolator bernilai nol. Namun fungsi nyata mungkin saja mengambil bentuk:
+
+```math
+F_K(x)=Kx(4-x)
+```
+
+untuk suatu bilangan $K>0$. Pada kedua ujung hasilnya nol, sama persis dengan data. Pada titik tengah $x=2$, hasilnya $4K$. Pilih $K$ sebesar apa pun. Galat interpolasi pada titik tengah dapat menjadi sebesar apa pun.
+
+Jadi dua data ujung saja tidak memberikan batas galat universal, bahkan apabila fungsi yang mendasarinya polinomial yang kontinu.
+
+Jika kita mengetahui tambahan bahwa fungsi asli tidak menurun atau tidak menaik pada seluruh interval, nilai aslinya juga berada di antara kedua hasil ujung. Maka:
+
+```math
+\lvert F(x)-L(x)\rvert\le\lvert Y_b-Y_a\rvert.
+```
+
+Ini batas kasar tetapi sah. Tanpa informasi monotonisitas atau asumsi lain, batas itu tidak dijamin.
+
+Jika nilai ujung diukur dengan galat masing-masing tidak lebih dari $e_a,e_b\ge0$, interpolator yang dibentuk dari data ukur $\widetilde Y_a,\widetilde Y_b$ dibandingkan dengan interpolator yang memakai nilai ujung asli memenuhi:
+
+```math
+\begin{aligned}
+\lvert \widetilde L(x)-L(x)\rvert
+&\le(1-t)e_a+te_b.
+\end{aligned}
+```
+
+Bukti menggunakan ketaksamaan segitiga pada gabungan galat ujung dan fakta bahwa bobot tidak negatif. Ini batas ketidakpastian akibat galat di ujung, bukan total galat antara garis dengan fungsi asli di tengah.
+
+##### 3.6 Kekonveksan fungsi dan garis interpolasi
+
+Jangan samakan himpunan konveks dengan fungsi konveks. Fungsi real $F$ pada suatu interval disebut **konveks** jika untuk dua masukan $a,b$ dan setiap $t\in[0,1]$ berlaku:
+
+```math
+F((1-t)a+tb)\le(1-t)F(a)+tF(b).
+```
+
+Secara geometris, grafik terletak tidak lebih tinggi daripada garis sekan yang menghubungkan dua titiknya, di antara kedua masukan tersebut.
+
+Untuk contoh $F(x)=x^2$, kita dapat membuktikannya dengan aljabar. Kurangi nilai kuadrat di masukan interpolasi dari interpolasi kedua hasil:
+
+```math
+\begin{aligned}
+(1-t)a^2+tb^2-((1-t)a+tb)^2
+ &=t(1-t)(b-a)^2\\
+ &\ge0.
+\end{aligned}
+```
+
+Alasan ketaksamaan adalah $t(1-t)\ge0$ dan $(b-a)^2\ge0$.
+
+Ini juga memberikan galat eksak interpolasi kuadrat. Karena $t(1-t)\le1/4$ (setara dengan $(t-1/2)^2\ge0$), galat terbesar tidak melebihi $(b-a)^2/4$. Itu hasil khusus bagi fungsi kuadrat yang diketahui, bukan batas untuk fungsi sebarang.
+
+Apabila $a\ne b$ dan $0<t<1$, kedua faktor positif kecuali kuadrat jarak yang pasti positif. Pada kasus ini ketaksamaan tegas. Sifat demikian disebut konveks tegas. Fungsi afin konveks tetapi tidak konveks tegas, sebab garis interpolasi sama persis dengan grafiknya.
+
+##### 3.7 Mengapa satu syarat titik tengah belum cukup?
+
+Sumber R7 Appendix hlm. 537–538 memperkenalkan ketaksamaan titik tengah:
+
+```math
+F((a+b)/2)\le\frac{F(a)+F(b)}2.
+```
+
+Jika berlaku bagi semua pasangan dalam interval, kita menyebutnya syarat konveks titik tengah. Syarat tersebut mengikuti langsung dari kekonveksan penuh dengan memilih $t=1/2$.
+
+Kita dapat menggunakannya berulang untuk bobot berbentuk dyadik, yakni $k/2^n$ dengan $0\le k\le2^n$. Pada tahap pertama bobot yang diperiksa adalah $0,1/2,1$. Pada tahap berikutnya, ambil titik tengah antara titik-titik berdekatan dari tahap itu; kita mendapat $1/4$ dan $3/4$.
+
+Induksi memberi ketaksamaan pada semua bobot dyadik. Untuk indeks genap di tahap berikutnya, bobotnya sudah ada di tahap sebelumnya. Untuk indeks ganjil, bobotnya titik tengah dua bobot berdekatan dari tahap sebelumnya. Terapkan ketaksamaan titik tengah pada dua masukan itu dan batas tahap sebelumnya pada kedua hasilnya.
+
+Karena bobot dyadik padat dalam $[0,1]$, kita mungkin ingin memperluas hasil ke semua bobot real. Tetapi kepadatan saja tidak cukup untuk memindahkan ketaksamaan ke limit nilai fungsi. Kita memerlukan sifat tambahan seperti kontinuitas.
+
+Apabila $F$ kontinu, pilih deret bobot dyadik yang mendekati $t$. Kedua ruas ketaksamaan mendekati ruas yang diinginkan, sehingga ketaksamaan penuh berlaku. Pembuktian limit secara formal menunggu bab limit. Ada syarat regularitas lain yang juga cukup, misalnya keterbatasan lokal yang sesuai, tetapi kita tidak membuktikannya di sini.
+
+Jangan memperlakukan konveks titik tengah sebagai definisi yang selalu ekuivalen dengan konveks penuh tanpa menyebut asumsi yang diperlukan. Jangan pula menyatakan kesamaan hanya ketika $a=b$ untuk semua fungsi konveks: fungsi afin menjadi penyangkal. Kesamaan di titik berbeda baru dilarang oleh konveksitas tegas pada bobot interior.
+
+#### 4. Model afin, kalibrasi, dan satuan
+
+**Kredit sumber:** R3, Silvanus P. Thompson dan Martin Gardner, *Calculus Made Easy*, edisi perluasan (1998), Preliminary Chapter 1 hlm. 10–17 (PDF 17–24); R7 VI §1 hlm. 273–289. Pemodelan dan contoh kalibrasi ini merupakan sintesis pedagogis, bukan soal yang disalin.
+
+Sebuah fungsi matematis dapat digunakan untuk menduga hubungan suatu besaran input dengan besaran output. Untuk hubungan laju konstan, model yang sering dipilih adalah:
+
+```math
+Y(x)=mx+c.
+```
+
+Secara aljabar modern, ini disebut fungsi afin. Fungsi linear dalam arti ketat memenuhi $c=0$, sehingga mempertahankan penjumlahan dan perkalian skalar. Dalam sejumlah buku lama, termasuk pembahasan dasar grafik, kedua jenis sering disebut linear karena grafiknya berupa garis. Kita akan memakai kata afin ketika perlu membedakan kedua struktur.
+
+##### 4.1 Laju konstan: apa yang diasumsikan?
+
+Pada dua masukan $a<b$, selisih hasil model ialah:
+
+```math
+Y(b)-Y(a)=m(b-a).
+```
+
+Maka rasio perubahan hasil terhadap perubahan masukan selalu sama dengan $m$. Inilah arti laju konstan.
+
+Contohnya, sebuah tangki berisi $12$ liter dan menerima aliran air tetap $3$ liter per menit. Jika tidak ada kebocoran dan tidak ada aliran keluar, setelah $t$ menit volumenya diprediksi oleh:
+
+```math
+V(t)=12+3t.
+```
+
+Koefisien $3$ memiliki satuan liter per menit. Intersep $12$ liter, bukan liter per menit, karena menyatakan volume awal.
+
+Kita juga perlu membatasi domain. Jika kapasitas tangki $42$ liter, model laju tambahan yang sama berlaku sampai tangki penuh pada $t=10$ menit. Prediksi $V(20)=72$ liter bukan volume yang dapat ditampung oleh tangki. Aljabar di balik rumus masih benar, tetapi penerapan model telah keluar dari asumsi fisik.
+
+##### 4.2 Kalibrasi dari dua data
+
+**Kalibrasi** berarti menetapkan hubungan antara pembacaan suatu alat atau model dengan besaran rujukan yang diketahui. Kata ini berhubungan dengan *calibre*, ukuran atau ukuran standar melalui tradisi pengukuran.
+
+Sebagai contoh, sebuah sensor menghasilkan pembacaan tegangan $0.4$ volt pada suhu $10^\circ\mathrm C$, dan $2.0$ volt pada suhu $50^\circ\mathrm C$. Kita menduga model suhu dari tegangan adalah afin.
+
+Satuan masukan adalah volt, satuan hasil derajat Celsius. Gradiennya:
+
+```math
+m=\frac{50-10}{2.0-0.4}=25.
+```
+
+Satuan gradien adalah derajat Celsius per volt. Dengan bentuk titik-lereng:
+
+```math
+T(v)=10+25(v-0.4)=25v.
+```
+
+Pada pembacaan $1.2$ volt, estimasi suhu adalah $30^\circ\mathrm C$.
+
+Ini bukan pembuktian bahwa sensor benar-benar mempunyai hubungan afin pada semua tegangan. Kita baru menemukan satu garis yang cocok tepat dengan dua data kalibrasi.
+
+##### 4.3 Data tambahan dan residu
+
+Sebuah data ketiga memberi suhu rujukan $32^\circ\mathrm C$ ketika tegangan $1.2$ volt. Model memperkirakan $30^\circ\mathrm C$. Selisih hasil ukur terhadap prediksi disebut **residu** (*residual*), terkait Latin *residere*, tersisa.
+
+```math
+e=Y_{\mathrm{ukur}}-Y_{\mathrm{model}}=32-30=2.
+```
+
+Residu dalam contoh ini dua derajat Celsius. Data ketiga tidak persis berada pada garis kedua data pertama.
+
+Ada beberapa penjelasan yang mungkin: alat ukur memiliki ketidakpastian; hubungan fisiknya tidak tepat afin; atau kondisi eksperimen yang dianggap tetap sebenarnya berubah. Residu sendiri tidak menentukan penyebab.
+
+Jika toleransi yang ditetapkan untuk kalibrasi adalah satu derajat Celsius, residu dua derajat gagal memenuhi toleransi pada titik itu. Jika toleransinya tiga derajat, satu titik itu masih memenuhi toleransi, tetapi kita belum dapat menyimpulkan seluruh interval pasti memenuhinya.
+
+Data tambahan sebaiknya diperiksa di beberapa posisi dalam domain penggunaan. Kelak kita akan mempelajari cara memilih garis terbaik ketika data tidak semua segaris; metode tersebut berbeda dari aturan dua titik yang kita pakai sekarang.
+
+##### 4.4 Mengubah skala koordinat dan satuan
+
+Gradien adalah rasio ukuran pada dua sumbu. Ia berubah secara numerik ketika kita mengubah satuan ukuran.
+
+Misalkan $s(t)=4+6t$, dengan posisi $s$ dalam meter dan waktu $t$ dalam detik. Laju enam meter per detik dapat ditulis dalam sentimeter per detik sebagai enam ratus sentimeter per detik.
+
+Jika waktu diukur dalam menit, tuliskan $t=60\tau$ dengan $\tau$ menit. Maka:
+
+```math
+s(60\tau)=4+360\tau.
+```
+
+Gradien numeriknya menjadi $360$ meter per menit, tetapi gerakan yang dimodelkan sama.
+
+Lebih umum, jika koordinat baru $X=\alpha x$ dan $Y=\beta y$ dengan $\alpha,\beta>0$, maka dari $y=mx+c$:
+
+```math
+Y=\frac{\beta}{\alpha}mX+\beta c.
+```
+
+Sudut garis pada gambar juga dapat terpengaruh oleh skala sumbu yang berbeda. Garis yang tampak lebih curam pada layar belum tentu mempunyai laju fisik lebih besar. Bandingkan gradien setelah memastikan besaran dan satuannya sepadan.
+
+##### 4.5 Model, hubungan, dan pengetahuan empiris
+
+Hubungan fungsi hanya mengatakan bahwa kepada masukan yang dianggap sah, model menetapkan hasil tertentu. Definisi itu tidak dengan sendirinya menyatakan sebab-akibat.
+
+Misalnya, dua pengukuran dari waktu berbeda mungkin memperlihatkan bahwa dua besaran ikut meningkat. Hubungan data tersebut tidak membuktikan bahwa yang satu menyebabkan yang lain. Kita mungkin mengabaikan variabel lain yang memengaruhi keduanya.
+
+Pisahkan tiga hal:
+
+- Persamaan matematis: konsekuensi logis dari definisi dan aturan aljabar.
+- Asumsi pemodelan: kondisi yang harus terpenuhi agar persamaan sesuai dengan situasi.
+- Data empiris: hasil observasi atau pengukuran yang dapat menguji, tetapi tidak secara otomatis membuktikan seluruh model.
+
+Ini penting ketika memakai matematika untuk fisika, teknik, dan pemrograman simulasi.
+
+#### 5. Garis sekan dan intuisi laju yang berubah
+
+**Kredit sumber:** R3 Preliminary Chapter 2 hlm. 18–29 (PDF 25–36), untuk intuisi proses diskret yang mendekati hasil dan keperluan limit; R4 Bab 4 hlm. 60–65 (PDF 79–84), untuk membedakan kesan grafik dan sifat yang perlu didefinisikan secara ketat.
+
+Laju pada model afin tidak berubah. Namun banyak hubungan yang ingin kita pelajari tidak berbentuk garis. Bagaimana kita mendeskripsikan perubahan tanpa langsung memakai turunan?
+
+##### 5.1 Laju rata-rata pada selang
+
+Misalkan $f$ adalah suatu fungsi real dan $a,b$ dua masukan berbeda dalam domain. Laju rata-ratanya adalah:
+
+```math
+\frac{f(b)-f(a)}{b-a}.
+```
+
+Ini disebut **hasil bagi selisih** (*difference quotient*). Hasil bagi berarti pembagian dua besaran yang dinyatakan jelas; penyebutnya tidak boleh nol.
+
+Rumus tersebut juga memberi gradien garis sekan, yaitu garis yang melewati dua titik berbeda pada grafik.
+
+Jika $f$ mengukur posisi dalam meter dan masukan mengukur waktu dalam detik, nilai ini adalah kecepatan rata-rata **bertanda**, bukan rata-rata kelajuan. Misalnya perpindahan dapat nol walaupun benda telah bergerak ke kiri dan ke kanan.
+
+##### 5.2 Contoh kecepatan rata-rata yang berubah dengan interval
+
+Andaikan posisi suatu benda pada selang waktu yang relevan dimodelkan oleh $s(t)=2t^2$, dengan posisi dalam meter dan $t$ dalam detik.
+
+Pada interval waktu dari $1$ ke $3$, perubahan posisi adalah $18-2=16$ meter. Selang waktu dua detik. Laju rata-rata delapan meter per detik.
+
+Pada interval dari $3$ ke $5$, perubahan posisi adalah $50-18=32$ meter; laju rata-rata enam belas meter per detik.
+
+Tidak ada satu gradien konstan yang dapat mewakili kedua interval itu. Ini alasan untuk mempelajari laju lokal, bukan menganggap seluruh kurva sebagai satu garis.
+
+##### 5.3 Membawa satu titik sekan mendekati titik tetap
+
+Tetapkan masukan $a=3$, dan titik kedua $3+h$, dengan $h\ne0$. Hasil bagi selisih dari fungsi $s$:
+
+```math
+\frac{2(3+h)^2-2(3)^2}{h}.
+```
+
+Kembangkan pembilang dan faktorkan $h$:
+
+```math
+\begin{aligned}
+\frac{18+12h+2h^2-18}{h}
+ &=\frac{h(12+2h)}h\\
+ &=12+2h,\qquad h\ne0.
+\end{aligned}
+```
+
+Tabel beberapa nilai:
+
+| $h$ (detik) | Kemiringan sekan (meter per detik) |
+| --- | --- |
+| $-1$ | $10$ |
+| $-0.1$ | $11.8$ |
+| $-0.01$ | $11.98$ |
+| $0.01$ | $12.02$ |
+| $0.1$ | $12.2$ |
+| $1$ | $14$ |
+
+Dari kedua sisi, semakin kecil besar $h$, semakin dekat hasil ke angka $12$. Ini bukan sekadar dugaan dari tabel: selisih terhadap dua belas adalah tepat $2h$.
+
+Jika kita menuntut perbedaan kurang dari $0.001$, cukup pilih $0<\lvert h\rvert<0.0005$. Ini menunjukkan sebuah gagasan toleransi yang akan kita formalkan pada bagian limit.
+
+Kita masih tidak boleh mengganti $h$ dengan nol dalam hasil bagi awal. Pembilang dan penyebut sama-sama nol jika $h=0$, sehingga hasil bagi itu tidak terdefinisi di sana.
+
+##### 5.4 Sekan bukan otomatis garis singgung
+
+Kata sekan terkait Latin *secare* (memotong), sedangkan tangen atau garis singgung berkaitan dengan Latin *tangere* (menyentuh).
+
+Garis sekan dihitung dari dua titik. Garis singgung, dalam pengertian yang akan dibangun melalui kalkulus, berkaitan dengan arah lokal ketika titik-titik sekan saling mendekat. Definisi tersebut bukan sekadar “garis yang mengenai grafik pada satu titik”, karena garis singgung dapat memotong kurva lagi atau melewati kurva pada titik singgung.
+
+Untuk fungsi $f(x)=\lvert x\rvert$, hasil bagi selisih di nol ialah $\lvert h\rvert/h$. Nilainya $1$ untuk $h>0$ dan $-1$ untuk $h<0$. Tabel dari sisi kanan saja akan menyarankan satu arah, sedangkan sisi kiri menunjukkan arah lain. Inilah peringatan bahwa pendekatan harus dipahami dari kedua sisi apabila titik itu interior domain.
+
+Untuk fungsi afin, hasil bagi selisih selalu sama dengan gradiennya. Untuk fungsi kuadrat, hasil bagi dapat berubah menurut langkah $h$ tetapi mempunyai nilai pendekatan yang dapat diawasi. Untuk fungsi nilai mutlak di nol, kedua sisi memberikan nilai berbeda.
+
+Kita belum mendefinisikan turunan di sini. Kita sudah memiliki alasan matematis mengapa konsep limit dan laju sesaat diperlukan, dan mengapa “masukkan nol sebagai langkah” bukan metode yang benar.
+
+#### 6. Latihan bertahap
+
+Gunakan data dan domain yang dinyatakan. Untuk soal model, pisahkan kesimpulan aljabar dari klaim mengenai keadaan nyata.
+
+##### A — perpotongan dan berkas garis
+
+1. Temukan perpotongan $x+y=9$ dan $2x-y=3$ dengan eliminasi.
+2. Tentukan apakah $2x+3y=4$ dan $4x+6y=9$ berpotongan. Jelaskan.
+3. Tentukan apakah $x-4y+2=0$ dan $-3x+12y-6=0$ berhimpit.
+4. Gunakan determinan untuk menguji garis $3x+y=7$ dan $-x+2y=0$, lalu hitung titik perpotongannya.
+5. Untuk $L_1=x-2$, $L_2=y+3$, tentukan titik fokus berkas dan sederhanakan $2L_1-3L_2=0$.
+6. Untuk $L_1=2x+y-4$, $L_2=x-y+1$, temukan anggota berkas dengan rasio $[1:1]$.
+7. Dalam berkas soal 5, pilih garis melalui titik $(4,1)$ menggunakan nilai $L_1,L_2$ di titik itu.
+8. Jelaskan mengapa bentuk $L_1+tL_2=0$ perlu menambahkan satu anggota jika $L_1,L_2$ berpotongan tunggal.
+9. Berikan pasangan $(\alpha,\beta)$ yang tidak dapat dinormalisasi menjadi jumlah satu, tetapi menghasilkan garis melalui asal pada berkas $L_1=x,L_2=2y$.
+10. Untuk $L_1=x-4$ dan $L_2=x+1$, hitung kombinasi $L_1-L_2$ dan jelaskan mengapa bukan garis.
+11. Jika $L_2=2L_1$, temukan pasangan tak nol yang menghasilkan $0=0$.
+
+##### B — kombinasi konveks dan interpolasi
+
+12. Nyatakan $x=7$ sebagai $(1-t)2+t12$ dan hitung $t$.
+13. Tentukan titik seperlima perjalanan dari $-9$ menuju $6$.
+14. Untuk $a<b$, buktikan $x\in(a,b]$ tepat ketika $x=(1-t)a+tb$ dengan $0<t\le1$.
+15. Tentukan titik tengah $P=(2,-5)$ dan $Q=(10,7)$.
+16. Tentukan titik dua pertiga perjalanan dari $P=(-3,1)$ ke $Q=(6,10)$.
+17. Pada soal 16, hitung $R(t)$ untuk $t=2$. Apakah kombinasi konveks?
+18. Temukan interpolasi saat $x=4$ dari data $(1,12)$ dan $(7,30)$.
+19. Dari data $(2,50)$ dan $(6,30)$, estimasikan pada $x=5$ dan jelaskan mengapa hasilnya di antara dua hasil ujung.
+20. Jika fungsi asli naik pada $[0,3]$ dengan hasil ujung $2$ dan $11$, berikan batas kasar galat interpolasi.
+21. Jika data ujung mempunyai galat tidak lebih dari $0.2$ dan $0.6$, hitung batas galat interpolator terhadap interpolator data tepat pada $t=1/4$.
+22. Bandingkan nilai asli dan interpolator fungsi $f(x)=x^2$ pada titik tengah interval $[1,5]$. Hitung galatnya.
+23. Buktikan setiap fungsi afin konveks dengan menunjukkan ketaksamaan sebenarnya berupa kesamaan.
+24. Mengapa konveks titik tengah tidak boleh diperluas ke semua bobot real hanya dengan menyebut kepadatan dyadik?
+
+##### C — model laju konstan
+
+25. Sebuah bak berisi lima liter dan menerima air dua liter per menit tanpa aliran keluar. Tulis model volume dan tentukan waktu hingga volume 17 liter.
+26. Bak pada soal sebelumnya berkapasitas 21 liter. Tentukan batas waktu model sebelum meluap.
+27. Dua data kalibrasi alat adalah $(2,15)$ dan $(6,27)$. Temukan fungsi afin. Jika data ketiga $(4,22)$, hitung residunya.
+28. Pada soal 27, jika nilai masukan dalam volt dan nilai hasil dalam newton, apa satuan gradien dan intersep?
+29. Kecepatan konstan sebuah objek adalah $2.5$ meter per detik. Ubah ke meter per menit dan sentimeter per detik.
+30. Model $y=5x-2$ ditampilkan dengan koordinat $X=2x$, $Y=3y$. Tentukan persamaan pada koordinat baru.
+31. Sebuah model garis cocok sempurna pada dua data ujung. Apakah itu membuktikan semua pengukuran di antaranya cocok? Jelaskan dengan contoh fungsi berbeda.
+
+##### D — laju rata-rata dan sekan
+
+32. Untuk $f(x)=x^2+1$, hitung laju rata-rata dari $x=2$ ke $x=5$.
+33. Untuk $f(x)=4-3x$, buktikan hasil bagi selisih pada setiap pasangan masukan berbeda bernilai sama.
+34. Untuk $f(x)=3x^2$, hitung hasil bagi selisih antara $x=2$ dan $x=2+h$ dengan $h\ne0$.
+35. Dari jawaban 34, pilih batas bagi $\lvert h\rvert$ agar laju sekan berbeda dari $12$ kurang dari $0.03$.
+36. Untuk $f(x)=\lvert x-4\rvert$, hitung hasil bagi selisih dari $4$ ke $4+h$ pada kasus $h>0$ dan $h<0$.
+37. Posisi benda pada detik ke-0 adalah dua meter dan pada detik ke-5 juga dua meter. Apakah kecepatan rata-ratanya nol? Apakah kita mengetahui bahwa benda tidak bergerak?
+38. Jelaskan perbedaan garis sekan dan gagasan garis singgung, serta alasan langkah $h=0$ tidak boleh dimasukkan ke hasil bagi selisih.
+
+#### 7. Pembahasan latihan
+
+##### A
+
+1. Jumlahkan persamaan: $3x=12$, sehingga $x=4$. Maka $y=5$. Substitusi memeriksa kedua persamaan.
+2. Normal kedua garis proporsional dengan faktor dua, tetapi konstanta kanan yang pertama jika dikalikan dua menjadi delapan, bukan sembilan. Garis sejajar berbeda, tanpa perpotongan real.
+3. Persamaan kedua tepat $-3$ kali persamaan pertama. Garis berhimpit.
+4. Determinan $3(2)-(-1)(1)=7\ne0$. Persamaan kedua memberi $x=2y$, sehingga $7y=7$; perpotongannya $(2,1)$.
+5. Titik fokusnya $(2,-3)$. Kombinasi $2(x-2)-3(y+3)=0$ memberi $2x-3y-13=0$.
+6. $L_1+L_2=3x-3=0$, atau $x=1$.
+7. Nilai kedua ekspresi di $(4,1)$ adalah dua dan empat. Pilih $[\alpha:\beta]=[4:-2]=[2:-1]$. Garisnya $2(x-2)-(y+3)=0$, atau $2x-y-7=0$.
+8. Bentuk itu mengasumsikan koefisien $L_1$ tidak nol dan menormalisasinya menjadi satu. Anggota $L_2=0$ memiliki koefisien $L_1$ nol, sehingga perlu ditambahkan sendiri.
+9. Pilih $(1,-1)$, menghasilkan $x-2y=0$. Jumlah koefisien nol, dan pengalian dengan skalar tak nol tidak dapat membuat jumlahnya satu.
+10. $L_1-L_2=-5$. Persamaan $-5=0$ tidak memiliki solusi, sehingga bukan garis.
+11. Pilih $(2,-1)$, sehingga $2L_1-L_2=0$. Seluruh bidang memenuhi persamaan itu, bukan hanya garis asal.
+
+##### B
+
+12. $7=2+10t$, jadi $t=1/2$.
+13. $-9+(1/5)(6-(-9))=-9+3=-6$.
+14. Jika $0<t\le1$, kalikan dengan $b-a>0$ lalu tambah $a$ untuk memperoleh $a<x\le b$. Sebaliknya jika $a<x\le b$, kurangkan $a$ dan bagi dengan $b-a$; diperoleh $0<(x-a)/(b-a)\le1$. Ambil nilai itu sebagai $t$.
+15. Rata-rata koordinatnya $(6,1)$.
+16. Selisih koordinat $Q-P=(9,9)$, maka $P+(2/3)(9,9)=(3,7)$.
+17. $P+2(9,9)=(15,19)$. Bobotnya $-1,2$, sehingga bukan kombinasi konveks. Titik berada pada garis di luar ruas.
+18. $t=(4-1)/(7-1)=1/2$. Interpolasi $12+(1/2)(30-12)=21$.
+19. $t=(5-2)/(6-2)=3/4$. Interpolasi $50+(3/4)(-20)=35$. Bobot kedua hasil tidak negatif dan berjumlah satu, sehingga hasil berada di antara 30 dan 50.
+20. Nilai asli dan interpolator keduanya di antara dua dan sebelas. Selisih absolut paling besar sembilan.
+21. $(3/4)(0.2)+(1/4)(0.6)=0.3$. Ini batas galat akibat ketidakpastian titik ujung, bukan galat kurva terhadap garis.
+22. Titik tengah adalah tiga. Nilai asli $9$; interpolator dari nilai ujung satu dan 25 adalah $(1+25)/2=13$. Galat absolut empat, sesuai $(5-1)^2/4=4$.
+23. Jika $F(x)=mx+c$, maka $F((1-t)a+tb)=m((1-t)a+tb)+c$. Distribusikan $m$ dan tulis $c=(1-t)c+tc$; diperoleh $(1-t)F(a)+tF(b)$. Jadi konveks, tetapi bukan konveks tegas pada interval tak trivial.
+24. Kepadatan menjamin pendekatan pada masukan. Ia tidak menjamin nilai fungsi pada pendekatan juga mendekati nilai fungsi di titik tujuan. Kontinuitas atau syarat regularitas lain diperlukan.
+
+##### C
+
+25. $V(t)=5+2t$ dengan satuan liter. Atur $5+2t=17$, sehingga $t=6$ menit.
+26. Atur $5+2t=21$, memberi $t=8$ menit. Model volume yang tersimpan tanpa meluap berlaku sampai waktu itu.
+27. Gradien $(27-15)/(6-2)=3$. Model $Y(x)=15+3(x-2)=3x+9$. Prediksi pada empat adalah 21; residu $22-21=1$.
+28. Gradien newton per volt; intersep newton.
+29. $2.5(60)=150$ meter per menit; $2.5(100)=250$ sentimeter per detik.
+30. Karena $x=X/2$, $Y=3(5X/2-2)=(15/2)X-6$.
+31. Tidak. Misalnya pada interval $[0,2]$ kedua data ujung nol, maka garisnya nol. Fungsi $Kx(2-x)$ juga cocok di ujung, tetapi pada $x=1$ hasilnya $K$. Data ujung tidak menentukan nilai tengah.
+
+##### D
+
+32. Nilai ujung $5$ dan $26$, sehingga hasil bagi selisih $(26-5)/(5-2)=7$.
+33. Untuk $u\ne v$, pembilang $(4-3v)-(4-3u)=-3(v-u)$. Setelah membagi dengan $v-u$, hasilnya $-3$.
+34. Pembilang $3(2+h)^2-3(2)^2=12h+3h^2$. Bagi dengan $h\ne0$, diperoleh $12+3h$.
+35. Selisih terhadap dua belas adalah $3\lvert h\rvert$. Maka cukup $0<\lvert h\rvert<0.01$.
+36. Nilai di empat nol, sedangkan nilai di $4+h$ adalah $\lvert h\rvert$. Hasil bagi $\lvert h\rvert/h$ bernilai satu untuk $h>0$ dan negatif satu untuk $h<0$.
+37. Kecepatan rata-rata bertanda nol karena perpindahan nol selama lima detik. Benda mungkin bergerak dan kemudian kembali ke posisi awal. Data ujung tidak menentukan perjalanan.
+38. Garis sekan melalui dua titik grafik yang diketahui; gagasan garis singgung akan diperoleh melalui arah lokal dalam limit. Pada $h=0$, penyebut hasil bagi selisih nol, sehingga pembagian tidak terdefinisi.
+
+#### 8. Evaluasi mandiri PC 3.1 B
+
+1. Tentukan perpotongan garis $2x-y+1=0$ dan $x+2y-8=0$ dengan determinan. Periksa hasil.
+2. Dengan garis pada soal 1, tunjukkan setiap kombinasi koefisien tak nol melalui titik perpotongan. Pilih anggota $L_1-L_2=0$ dan jelaskan mengapa tidak dapat diwakili bentuk koefisien berjumlah satu.
+3. Untuk $L_1=x+1$ dan $L_2=y-2$, temukan anggota berkas yang melewati $(3,0)$.
+4. Buktikan bahwa $[a,b)$, dengan $a<b$, sama dengan himpunan $(1-t)a+tb$ untuk $0\le t<1$.
+5. Interpolasi antara data $(3,14)$ dan $(9,38)$ pada $x=7$. Jika galat kedua hasil ujung tidak melebihi satu dan tiga, cari batas ketidakpastian interpolator terhadap interpolator data tepat.
+6. Buktikan fungsi $f(x)=2x^2+3x-1$ konveks. Berikan rumus galat interpolasinya pada dua titik ujung umum $a,b$ dengan bobot $t$.
+7. Sebuah model kalibrasi tekanan terhadap tegangan cocok dengan data $(1,20)$ dan $(5,52)$. Tekanan dalam kilopascal dan tegangan dalam volt. Temukan model dan satuan koefisien. Data ketiga $(3,39)$; hitung residu dan jelaskan apa yang dapat disimpulkan.
+8. Pada model laju $s(t)=7-12t$, posisi diukur dalam meter dan waktu dalam detik. Tulis kembali dengan waktu dalam menit dan posisi dalam sentimeter, lalu jelaskan makna tanda laju.
+9. Untuk $f(x)=x^2-5x$, sederhanakan hasil bagi selisih pada $a=4$ dengan langkah $h\ne0$. Temukan batas bagi $\lvert h\rvert$ sehingga beda laju sekan dari angka tiga kurang dari $0.002$.
+10. Misalkan dua pengukuran sama persis dengan model afin. Jelaskan mengapa tidak ada batas galat universal di tengah interval berdasarkan dua data saja. Bangun contoh untuk sembarang interval $[a,b]$ dengan $a<b$.
+
+#### 9. Kunci evaluasi dan gerbang penguasaan
+
+1. Normal kedua garis $(2,-1)$ dan $(1,2)$. Determinannya lima. Rumus eliminasi dengan $C_1=1,C_2=-8$ memberi $x=6/5$, $y=17/5$. Cek: $12/5-17/5+1=0$ dan $6/5+34/5-8=0$.
+2. Di titik perpotongan, kedua ekspresi nol; kombinasi mana pun juga nol. Determinan tak nol menjamin normal kombinasi tak nol jika koefisiennya tidak keduanya nol. Selisih kedua ekspresi adalah $x-3y+9=0$. Koefisien proporsional dengan $(1,-1)$ selalu berjumlah nol, sehingga tidak bisa dinormalisasi menjadi jumlah satu.
+3. Pada $(3,0)$, $L_1=4$ dan $L_2=-2$. Pilih $[\alpha:\beta]=[1:2]$, sebab $4-4=0$. Persamaan garis $x+1+2(y-2)=0$, atau $x+2y-3=0$.
+4. Jika $0\le t<1$, kalikan ketaksamaan dengan $b-a>0$, lalu tambahkan $a$; hasilnya $a\le a+t(b-a)<b$. Sebaliknya jika $a\le x<b$, kurangkan $a$ dan bagi dengan $b-a$, sehingga $0\le (x-a)/(b-a)<1$. Pilih nilai ini sebagai $t$ agar menghasilkan $x$.
+5. $t=(7-3)/(9-3)=2/3$. Interpolator $14+(2/3)(38-14)=30$. Batas ketidakpastian adalah $(1/3)(1)+(2/3)(3)=7/3$ satuan hasil.
+6. Bagian afin tidak memberikan selisih terhadap garis interpolasi. Bagian $2x^2$ memberi selisih $2t(1-t)(b-a)^2\ge0$, sehingga fungsi konveks. Ini galat eksak berupa ordinat interpolator dikurangi nilai asli.
+7. Gradien $(52-20)/(5-1)=8$ kilopascal per volt. Intersep $20-8=12$ kilopascal. Model $P(v)=8v+12$. Prediksi pada tiga volt adalah 36 kilopascal; residunya tiga kilopascal. Data ketiga tidak cocok tepat, tetapi penyebab selisih belum ditentukan.
+8. Dengan waktu menit $\tau$, $t=60\tau$. Posisi sentimeter $S=100s=700-72000\tau$. Gradien negatif berarti posisi pada sumbu yang dipilih berkurang, bukan kelajuan negatif.
+9. Pembilang $(4+h)^2-5(4+h)-(4^2-5\cdot4)=3h+h^2$. Setelah membagi dengan $h$, hasilnya $3+h$. Maka cukup $0<\lvert h\rvert<0.002$.
+10. Jika garis interpolator adalah $L$, keluarga $F_K(x)=L(x)+K(x-a)(b-x)$ memiliki nilai sama dengan $L$ pada kedua ujung. Di titik tengah, tambahan adalah $K(b-a)^2/4$. Dengan $K$ sebesar yang diinginkan, galat dapat melampaui batas berhingga mana pun. Ini membuktikan tidak ada batas universal hanya dari dua data itu.
+
+Kriteria penguasaan:
+
+- Dapat menjelaskan mengapa determinan nol harus ditangani sebagai kasus berbeda.
+- Dapat memperoleh seluruh berkas garis melalui pasangan koefisien tidak nol, termasuk cabang yang gagal dinormalisasi.
+- Dapat membuktikan kedua arah representasi interval dan ruas, bukan hanya menggambar.
+- Dapat membedakan batas interpolator, batas ketidakpastian data, dan galat terhadap fungsi asli.
+- Dapat menilai asumsi pemodelan, satuan, residu, serta batas penerapan.
+- Dapat menghitung hasil bagi selisih dengan langkah tidak nol serta menjelaskan mengapa limit perlu diperkenalkan.
+
+#### 10. Atribusi dan batas cakupan
+
+- **R7:** Courant dan Robbins, revisi Ian Stewart, *What Is Mathematics?*, edisi kedua, Oxford University Press, 1996. Bab II §3 hlm. cetak 72–77, Appendix hlm. 526–532 dan 537–538, serta VI §1 hlm. 273–289 telah dibaca langsung melalui OCR dan pemeriksaan visual dalam audit sumber. Pembahasan di sini memakai perpotongan, berkas garis, bentuk parameter, segmen, hubungan fungsi, dan syarat konveksitas. Normalisasi koefisien berjumlah satu dilengkapi dengan cabang jumlah nol; konveksitas tegas dan titik tengah dibedakan.
+- **R4:** Michael Spivak, *Calculus*, edisi keempat, Publish or Perish, 2008. Bab 4 hlm. cetak 56–74, terutama soal 2 hlm. 68–69 dan soal 6–8 hlm. 70 (PDF offset +19). Digunakan untuk representasi interval dua arah dan bentuk garis serta keterbatasan gambar.
+- **R3:** Silvanus P. Thompson dan Martin Gardner, *Calculus Made Easy*, edisi perluasan 1998, Preliminary Chapters 1–2 hlm. 10–29 (PDF 17–36), dibaca langsung. Konsep fungsi dalam pemodelan dan motivasi perubahan serta pendekatan diambil dari lingkup ini; contoh kalibrasi, residu dan derivasi sekan adalah sintesis orisinal. Materi limit diskret yang lebih luas tetap berada pada bab limit.
+- **R1:** Serge Lang, *Basic Mathematics*, 1971. Dasar sistem linear, determinan, vektor, jarak, urutan dan persamaan garis dari Basic Math digunakan sebagai prasyarat. Tidak ada locator R1 baru yang diklaim.
+
+Pembuktian penuh limit, turunan, teorema kekonveksan yang memerlukan regularitas dan regresi tetap akan diberikan pada checkpoint yang sesuai. Bab ini tidak menuntut pembaca menggunakan turunan atau teknik optimasi yang belum didefinisikan.
+
+### Bab PC 3.1 C — Evaluasi garis, jarak dan model perubahan
+
+Evaluasi ini menyatukan bab PC 3 tentang koordinat, kemiringan, persamaan garis, vektor normal, jarak, perpotongan, interpolasi dan model perubahan.
+
+#### 1. Panduan penguasaan
+
+Lakukan evaluasi setelah menyelesaikan bagian A dan B. Jangan langsung memilih rumus berdasarkan bentuk soal; tanyakan objek apa yang diketahui, kondisi apa yang diperlukan, dan apakah solusi unik.
+
+Sebanyak 24 soal utama dinilai masing-masing maksimal empat poin. Beri satu poin untuk mengenali konsep, satu untuk hipotesis/satuan/domain, satu untuk proses bukti atau hitung, dan satu untuk simpulan. Target dasar 77/96, dengan remediasi kesalahan konsep. Empat tantangan tambahan tidak masuk skor dasar.
+
+#### 2. Soal 1–6 — Koordinat, garis dan gradien
+
+1. Untuk $P=(-5,2)$ dan $Q=(1,10)$, tentukan vektor perpindahan dan jaraknya. Jika titik ditukar, mana yang berubah?
+2. Gunakan identitas $(a^2+b^2)(c^2+d^2)-(ac+bd)^2=(ad-bc)^2$ untuk menjelaskan mengapa $|U\cdot V|\le\|U\|\|V\|$. Nyatakan kondisi kesamaan untuk $U,V$ taknol.
+3. Untuk $P=(0,0),Q=(3,4),R=(6,8)$, periksa kesamaan ketaksamaan segitiga. Bandingkan dengan $R=(0,8)$ dengan P dan Q yang sama.
+4. Tentukan persamaan garis melalui $(-3,5)$ dan $(5,-7)$ dalam bentuk titik–kemiringan dan bentuk afin. Apakah kedua titik mempunyai gradien yang unik?
+5. Sebuah fungsi $f$ pada real memenuhi $[f(y)-f(x)]/(y-x)=-4$ untuk setiap $x\ne y$, serta $f(3)=2$. Buktikan rumus fungsi dan jelaskan apakah ia linear dalam pengertian aljabar linear.
+6. Sebuah sumbu horizontal diganti dari kilometer menjadi meter; sumbu vertikal masih kilometer. Gradien bernilai $-3/2$ dalam satuan lama. Tentukan nilai numerik gradien baru dan jelaskan apakah arahnya berubah.
+
+#### 3. Soal 7–12 — Normal, bentuk umum dan proyeksi
+
+7. Untuk garis $5x-12y+10=0$, tentukan gradien, normal, satu arah, dan representasi parameter melalui titik $(-2,0)$.
+8. Tentukan interval parameter garis $X(t)=(3,7)+t(0,-2)$; apakah semua titik terletak pada garis vertikal? Nyatakan persamaan implisitnya.
+9. Buktikan bahwa syarat $AA'+BB'=0$ untuk dua garis $Ax+By+C=0$ serta $A'x+B'y+C'=0$ menyatakan keduanya tegak lurus, dengan kedua normal taknol. Jelaskan mengapa rumus gradien tidak diperlukan.
+10. Hitung jarak titik $(1,4)$ ke garis $3x+4y-9=0$, serta kaki proyeksinya. Periksa persamaan garis untuk kaki proyeksi tersebut.
+11. Untuk garis $y=-2x+1$ dan titik $(3,5)$, hitung jarak melalui rumus normal dan rumus untuk $y=mx+b$. Verifikasi nilai sama.
+12. Jika garis berarah dari $(2,1)$ ke $(5,5)$, tentukan normal kiri satuannya. Hitung jarak bertanda titik $(2,6)$ dan tunjukkan apa yang berubah jika arah dibalik.
+
+#### 4. Soal 13–18 — Perpotongan, berkas dan interpolasi
+
+13. Tentukan perpotongan garis $2x+y=7$ dan $x-y=2$. Jelaskan apakah solusinya unik.
+14. Tentukan hubungan antara garis $2x-3y=6$ dan $4x-6y=12$. Apakah mempunyai satu titik perpotongan, banyak titik, atau tidak ada?
+15. Dua garis berpotongan di $(1,2)$: $L_1(x,y)=x-1=0$, $L_2(x,y)=y-2=0$. Tunjukkan bahwa kombinasi $L_1-L_2=0$ melintasi titik yang sama. Mengapa representasi koefisien dengan jumlah selalu 1 tidak dapat mewakili garis ini?
+16. Buktikan bahwa untuk $a<b$, setiap titik $x\in[a,b]$ dapat ditulis $x=(1-t)a+tb$ dengan $0\le t\le1$, dan sebaliknya.
+17. Ambil $P=(2,-3)$ serta $Q=(12,7)$. Tentukan titik yang berada $3/5$ perjalanan dari P ke Q.
+18. Sebuah fungsi mempunyai nilai $f(0)=4$ dan $f(6)=10$. Tentukan interpolasi afin pada $x=2$. Apakah informasi dua nilai ini menjamin nilai fungsi sesungguhnya sama dengan interpolasi? Buat penyangkal.
+
+#### 5. Soal 19–24 — Model, sekant dan pembuktian
+
+19. Sebuah model biaya $C(n)=30\,000+8\,000n$ rupiah menerima integer $0\le n\le50$. Hitung $C(12)$, laju rata-rata antara $n=5$ dan $n=20$, serta sebutkan mengapa angka $C(2.5)$ tidak bermakna dalam model ini.
+20. Dua data pengukuran ialah $(2,7)$ dan $(6,19)$. Jika model afin diusulkan, tentukan persamaannya. Data ketiga adalah $(4,15)$. Hitung residu pada data ketiga menggunakan konvensi nilai teramati dikurangi prediksi.
+21. Andaikan $f$ adalah fungsi konveks pada $[0,4]$, dengan $f(0)=2$ dan $f(4)=10$. Berikan batas atas $f(1)$ melalui interpolasi. Apakah informasi ini memberikan batas bawah yang sama? Jelaskan.
+22. Sebuah model laju $f(t)=t^2+2t$ meter dengan t detik. Tentukan laju rata-rata pada $[2,2+h]$ untuk $h\ne0$ yang sah. Gunakan rumus tersebut untuk membandingkan $h=1$, $h=1/2$ dan $h=-1/2$. Jangan menyatakan telah menghitung turunan.
+23. Untuk posisi $s(t)=-t^2+8t$ pada $t\in[0,8]$, hitung laju rata-rata pada $[1,3]$ dan $[5,7]$. Interpretasikan tanda kedua hasilnya.
+24. Buktikan bahwa kaki proyeksi Q pada garis L merupakan titik terdekat yang unik terhadap P, dengan membandingkan panjang kuadrat ke sembarang titik Z pada L.
+
+#### 6. Tantangan tambahan
+
+25. Misalkan dua garis $Ax+By+C=0$ dan $A'x+B'y+C'=0$ memiliki normal taknol yang ortogonal. Buktikan keduanya mempunyai tepat satu titik perpotongan; gunakan informasi dari sistem linear, bukan gambar.
+26. Buktikan bahwa jika garis $L_1,L_2$ berpotongan unik di P, setiap garis melalui P dapat ditulis $\lambda L_1+\mu L_2=0$ dengan $(\lambda,\mu)\ne(0,0)$. Jelaskan mengapa koefisien hanya menentukan rasio.
+27. Dua data $f(1)=2$ dan $f(5)=10$. Tunjukkan untuk setiap nilai target $M\in\mathbb R$, ada fungsi polinomial yang cocok dengan kedua data dan memiliki $f(3)=M$. Apa implikasinya bagi batas kesalahan interpolasi tanpa asumsi?
+28. Pada sebuah bidang koordinat dengan satuan meter di kedua sumbu, jalur lurus $L:3x-4y=0$ membagi ruang menjadi dua sisi. Tentukan jarak biasa dan jarak bertanda dari $(5,0)$ jika arah jalur dipilih $(4,3)$. Periksa kembali dengan proyeksi ortogonal.
+
+#### 7. Pembahasan soal 1–6
+
+1. $Q-P=(6,8)$, panjang $\sqrt{36+64}=10$. Jika titik ditukar, perpindahan menjadi $(-6,-8)$, tetapi jarak tetap 10.
+2. Ruas kanan identitas taknegatif, maka $(U\cdot V)^2\le\|U\|^2\|V\|^2$. Kedua besaran taknegatif setelah nilai mutlak, jadi akar memberi ketaksamaan. Kesamaan berlaku jika dan hanya jika $ad-bc=0$, yaitu kedua vektor taknol sejajar (arah sama atau berlawanan).
+3. Untuk R pertama, Q−P=$(3,4)$ dan R−Q=$(3,4)$, sehingga panjang total $5+5=10$ sama dengan jarak langsung $\sqrt{36+64}=10$. Untuk R kedua, perpindahan kedua $(-3,4)$, panjangnya tetap 5 tetapi arah berbeda. Jarak langsung 8, lebih kecil dari 10.
+4. Gradien $m=(-7-5)/(5-(-3))=-12/8=-3/2$. Bentuk titik–kemiringan $y-5=-(3/2)(x+3)$. Sederhanakan menjadi $y=-(3/2)x+1/2$. Selisih horizontal taknol menjamin rasio gradien unik.
+5. Pilih $x=3$. Pada $y\ne3$, $f(y)-2=-4(y-3)$. Jadi $f(y)=-4y+14$, yang juga benar pada 3. Fungsi afin tetapi bukan linear dalam arti aljabar linear karena $f(0)=14\ne0$.
+6. Faktor skala horizontal adalah 1000 dan vertikal 1. Maka gradien baru $-3/2000$ kilometer per meter. Tanda tetap negatif, yang menyatakan arah menurun dalam koordinat tersebut.
+
+#### 8. Pembahasan soal 7–12
+
+7. $B=-12\ne0$, gradien $-A/B=5/12$. Normal $(5,-12)$, arah $(12,5)$ karena dot product nol. Titik $(-2,0)$ memenuhi $-10+10=0$. Parameter $(-2+12t,5t)$ untuk seluruh real.
+8. Parameter bebas pada real. Komponen horizontal tetap 3, dan komponen vertikal $7-2t$ mencapai seluruh real. Garisnya $x=3$ atau $x-3=0$.
+9. Arah kedua garis dapat dipilih $(-B,A)$ dan $(-B',A')$. Dot product kedua arah adalah $BB'+AA'$. Karena arahnya taknol, ketegaklurusan setara dengan dot product nol. Tidak perlu membagi dengan $B$ atau $B'$, sehingga syarat mencakup garis vertikal.
+10. $e=3(1)+4(4)-9=10$, norma kuadrat normal 25, maka jarak $10/5=2$. Parameter proyeksi $t=10/25=2/5$. Jadi $Q=(1,4)-(2/5)(3,4)=(-1/5,12/5)$. Cek $3(-1/5)+4(12/5)-9=-3/5+48/5-45/5=0$.
+11. Persamaan umum $-2x-y+1=0$. Pembilang $|-2(3)-5+1|=10$; penyebut $\sqrt{4+1}=\sqrt5$. Rumus khusus memberi $|-2(3)+1-5|/\sqrt{1+(-2)^2}=10/\sqrt5$, sama.
+12. Arah adalah $(3,4)$ sehingga normal kiri satuan $(-4/5,3/5)$. Perpindahan dari titik awal garis ke P adalah $(0,5)$. Dot product 3, sehingga jarak bertanda 3 ke sisi kiri; jarak biasa 3. Bila arah dibalik, normal kiri menjadi kebalikannya, sehingga tanda berubah menjadi $-3$ tanpa perubahan jarak biasa.
+
+#### 9. Pembahasan soal 13–18
+
+13. Dari $x-y=2$, diperoleh $y=x-2$. Substitusi ke $2x+y=7$ menghasilkan $3x-2=7$, jadi $x=3$, $y=1$. Eliminasi memberi koefisien 3 yang taknol, sehingga solusi unik.
+14. Persamaan kedua adalah dua kali persamaan pertama, sehingga himpunan solusi sama. Ada tak berhingga titik perpotongan karena kedua garis berimpit.
+15. $x-1-(y-2)=0$ memberi $x-y+1=0$. Substitusi P menghasilkan $1-2+1=0$. Koefisien kombinasi $(1,-1)$ berjumlah nol. Setiap kelipatan taknolnya juga berjumlah nol. Jadi bentuk yang memaksa jumlah koefisien 1 kehilangan anggota berkas ini.
+16. Jika $a\le x\le b$, definisikan $t=(x-a)/(b-a)$. Karena $b-a>0$, maka $0\le t\le1$. Selain itu $a+t(b-a)=x$ sama dengan $(1-t)a+tb$. Sebaliknya, jika $0\le t\le1$, maka $0\le t(b-a)\le b-a$. Menambah a menunjukkan $a\le x\le b$.
+17. Selisih $Q-P=(10,10)$. Titik yang diminta $P+(3/5)(Q-P)=(2,-3)+(6,6)=(8,3)$.
+18. Kemiringan $(10-4)/6=1$, fungsi interpolasi $L(x)=x+4$, sehingga $L(2)=6$. Namun fungsi $f(x)=x+4+x(x-6)$ mempunyai nilai sama pada 0 dan 6, sedangkan $f(2)=6-8=-2$. Tanpa asumsi afin atau informasi tambahan, nilai sebenarnya tidak pasti.
+
+#### 10. Pembahasan soal 19–24
+
+19. $C(12)=30\,000+96\,000=126\,000$ rupiah. Laju rata-rata $8\,000$ rupiah per barang karena ongkos tetap hilang dari selisih. Masukan 2.5 bukan anggota domain integer; rumus aritmetika bisa dihitung tetapi tidak menjadi nilai dari fungsi model.
+20. Gradien $(19-7)/(6-2)=3$. Rumus $L(x)=7+3(x-2)=3x+1$. Prediksi pada 4 ialah 13, residu $15-13=2$. Model tidak tepat melalui data ketiga.
+21. Titik 1 adalah seperempat jarak dari 0 ke 4. Konveksitas memberi $f(1)\le(3/4)f(0)+(1/4)f(4)=(3/4)2+(1/4)10=4$. Tidak ada batas bawah yang sama; fungsi konveks dapat berada di bawah garis penghubung. Misalnya $g(x)=2+2x-Kx(4-x)$ dengan $K>0$ memiliki koefisien kuadrat positif, nilai ujung 2 dan 10, serta $g(1)=4-3K$, yang bisa sangat kecil.
+22. Hitung $f(2)=8$; $f(2+h)=(2+h)^2+2(2+h)=8+6h+h^2$. Rasio selisih nilai terhadap h, dengan h tidak nol, adalah $6+h$. Pada $h=1$ memberi 7, pada $h=1/2$ memberi $6.5$, pada $h=-1/2$ memberi $5.5$ meter per detik. Hasil-hasil ini laju rata-rata terhadap titik 2, bukan turunan yang telah didefinisikan.
+23. $s(1)=7$, $s(3)=15$; laju rata-rata 4. $s(5)=15$, $s(7)=7$; laju rata-rata $-4$. Pada interval awal posisi bertambah, pada interval akhir posisi berkurang secara keseluruhan. Pernyataan ini tidak otomatis menyebut apa yang terjadi pada setiap saat di dalam interval.
+24. Ambil Z pada garis. Vektor $P-Q$ ortogonal pada garis; $Q-Z$ sejajar garis. Karena dot product keduanya nol, $\|P-Z\|^2=\|P-Q\|^2+\|Q-Z\|^2$. Bila $Z\ne Q$, suku terakhir positif sehingga jarak P ke Z lebih besar. Karena Q berada di garis, ia adalah titik terdekat unik.
+
+#### 11. Pembahasan tantangan
+
+25. Jika normal N,N' taknol dan dot product nol, keduanya tidak sejajar. Jika vektor koefisien sejajar, $N'=kN$ dengan $k\ne0$; dot product akan $k\|N\|^2\ne0$, kontradiksi. Normal tidak sejajar berarti determinan sistem dua baris taknol. Eliminasi atau aturan Cramer menghasilkan tepat satu pasangan solusi, jadi garis berpotongan unik.
+26. Tuliskan $L_i(X)=N_i\cdot(X-P)$ karena kedua garis melalui P. Normal $N_1,N_2$ tidak sejajar karena perpotongan unik; keduanya membentuk basis bidang. Setiap garis melalui P memiliki normal taknol N yang dapat ditulis $N=\lambda N_1+\mu N_2$ dengan $(\lambda,\mu)\ne(0,0)$. Maka $N\cdot(X-P)=\lambda L_1(X)+\mu L_2(X)$. Mengalikan kedua koefisien dengan konstanta taknol tidak mengubah himpunan solusi, sehingga koefisien menentukan rasio proyektif.
+27. Interpolasi linear dari data adalah $L(x)=2x$. Polinomial $p(x)=L(x)+K(x-1)(x-5)$ tetap memenuhi kedua data untuk setiap K. Pada $x=3$, $p(3)=6-4K$. Pilih $K=(6-M)/4$ dan peroleh $p(3)=M$. Karena M bebas, dua data tidak memberikan batas kesalahan interpolasi secara umum tanpa asumsi tambahan.
+28. Arah $(4,3)$ memiliki norma 5, jadi normal kiri adalah $(-3/5,4/5)$. Titik asal berada pada garis, maka jarak bertanda $(-3/5,4/5)\cdot(5,0)=-3$. Jarak biasa 3. Dengan memilih normal $(3,-4)$ yang berlawanan arah normal kiri, $e=15$, norma kuadrat 25, $t=3/5$. Kaki proyeksi $(5,0)-(3/5)(3,-4)=(16/5,12/5)$, berada pada L karena $48/5-48/5=0$. Panjang perpindahan normal $|t|\cdot5=3$, sesuai.
+
+#### 12. Remediasi dan sumber
+
+Ulangi soal 1–12 jika Anda menukar vektor normal dengan gradien atau masih menganggap bukti dari gambar cukup. Ulangi 13–18 bila data titik tidak dibedakan dari model yang dibangun. Ulangi 19–24 jika Anda menginterpretasikan kemiringan tanpa satuan atau menyamakan laju rata-rata dengan laju sesaat.
+
+Kredit: R4 Spivak, *Calculus* (2008), Ch4 hlm. 56–74 (termasuk latihan 2, 6–9, 22); R7 Courant–Robbins/Stewart (1996), II §3 hlm. 72–77 serta appendix geometri analitik hlm. 526–532 dan fungsi/limit hlm. 537–538; R3 Thompson–Gardner (1998), Pendahuluan 1–2 hlm. 10–29; R1 §§10.1–10.4 hlm. 229–247. Semua soal ditulis orisinal untuk sasaran pembelajaran PC03.
+
+Setelah menguasai variasi garis, bagian berikutnya mempelajari polinomial, terutama bagaimana derajat dan akar membatasi perilaku fungsi.
+
+[Kembali ke peta Precalculus](books/precalculus/README.md).
+
 ## Calculus I
 
 [Peta domain](books/calculus-1/README.md)

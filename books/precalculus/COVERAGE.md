@@ -1,6 +1,6 @@
 # Audit cakupan Precalculus
 
-**Kurikulum versi PC-v1: 148 unit unik dalam 11 bab, termasuk 11 evaluasi integratif. 44/148 unit memiliki naskah dan bukti yang tercatat.**
+**Kurikulum versi PC-v1: 148 unit unik dalam 11 bab, termasuk 11 evaluasi integratif. 54/148 unit memiliki naskah dan bukti yang tercatat.**
 
 Angka ini adalah penyebut **unit pedagogis yang dirancang khusus untuk Precalculus**, bukan jumlah seksi dari seluruh buku sumber, jumlah halaman, atau bukti penguasaan pembaca. Satu unit merupakan satu kelompok konsep, metode, pembuktian atau keluarga latihan yang dinilai sebagai satu sasaran. Tidak menghitung ulang 255 entri Basic Math ataupun materi Calculus I/II.
 
@@ -12,7 +12,7 @@ Unit terbit memiliki rujukan halaman, judul bagian naskah dan audit nyata dalam 
 |---|---:|---:|---:|
 | PC01 — Fungsi sebagai objek matematika | 31 | 31 | 0 |
 | PC02 — Grafik, transformasi, simetri dan fungsi bagian | 13 | 13 | 0 |
-| PC03 — Garis, fungsi afin dan laju perubahan | 10 | 0 | 10 |
+| PC03 — Garis, fungsi afin dan laju perubahan | 10 | 10 | 0 |
 | PC04 — Polinomial, kuadrat dan interpolasi | 10 | 0 | 10 |
 | PC05 — Fungsi rasional dan perilaku dekat batas | 10 | 0 | 10 |
 | PC06 — Eksponensial, logaritma dan pertumbuhan | 9 | 0 | 9 |
@@ -21,7 +21,7 @@ Unit terbit memiliki rujukan halaman, judul bagian naskah dan audit nyata dalam 
 | PC09 — Konik, polar, parametrik dan geometri fungsi | 16 | 0 | 16 |
 | PC10 — Kompleks, barisan dan jumlah parsial | 17 | 0 | 17 |
 | PC11 — Gerbang menuju analisis dan kesiapan Calculus I | 14 | 0 | 14 |
-| **Total** | **148** | **44** | **104** |
+| **Total** | **148** | **54** | **94** |
 
 Kolom tingkat: **sintesis** menghubungkan keterampilan Basic Math, **pendalaman** menambah metode dan pembuktian, **asesmen** mengintegrasikan sasaran bab dengan soal baru dan pembahasan. Asesmen integratif tidak dihitung telah selesai hanya karena latihan bagian A/B tersedia.
 
@@ -85,16 +85,16 @@ Kolom tingkat: **sintesis** menghubungkan keterampilan Basic Math, **pendalaman*
 
 | ID | Sasaran | Tingkat | Sumber cetak | Status |
 |---|---|---|---|---|
-| PC03.01 | Koordinat terarah, jarak satu/dimensi dua dan satuan | sintesis | R4 Ch4 hlm. 56–60; R7 II §3 hlm. 72–77; R1 §§10.1–10.2 hlm. 229–236 | Terbuka |
-| PC03.02 | Fungsi linear vs afin, intersep dan representasi titik–lereng | pendalaman | R4 Ch4 hlm. 58–60; R7 II §3 hlm. 72–77; R1 §10.3 hlm. 236–246 | Terbuka |
-| PC03.03 | Kemiringan dua titik, rasio, laju rata-rata dan perubahan satuan | pendalaman | R4 Ch4 hlm. 58–60; R3 Pendahuluan 1 hlm. 10–17 | Terbuka |
-| PC03.04 | Garis vertikal, normal, tegak lurus dan bentuk implisit | pendalaman | R4 Ch4 hlm. 59–60, problem 4–7 hlm. 69–70; R7 Appendix hlm. 526–532 | Terbuka |
-| PC03.05 | Jarak titik–garis, jarak bertanda dan konvensi normal | pendalaman | R4 Ch4 problem 21–22 hlm. 73–74; R7 Appendix hlm. 526–532 | Terbuka |
-| PC03.06 | Perpotongan, berkas garis (pencil) dan sistem parameter | pendalaman | R7 II §3 hlm. 72–77; Appendix hlm. 526–532 | Terbuka |
-| PC03.07 | Kombinasi konveks, interpolasi linear dan batas estimasi | pendalaman | R4 Ch4 problem 2 hlm. 68; R7 Appendix hlm. 526–532, 537–538 | Terbuka |
-| PC03.08 | Model laju konstan, kalibrasi, satuan dan asumsi data | sintesis | R3 Pendahuluan 1 hlm. 10–17; R7 VI §1 hlm. 273–289 | Terbuka |
-| PC03.09 | Garis potong dan intuisi laju yang berubah (tanpa turunan) | pendalaman | R3 Pendahuluan 2 hlm. 18–29; R4 Ch4 hlm. 60–65 | Terbuka |
-| PC03.10 | Evaluasi garis, normal, interpolasi dan model laju | asesmen | R4 Ch4 problem 1–7 hlm. 68–70; R7 Appendix hlm. 526–532 | Terbuka |
+| PC03.01 | Koordinat terarah, jarak satu/dimensi dua dan satuan | sintesis | R4 Ch4 hlm. 56–60; R7 II §3 hlm. 72–77; R1 §§10.1–10.2 hlm. 229–236 | Terbit: [PC3.1 A](ch03-01a-lines-distance.md) |
+| PC03.02 | Fungsi linear vs afin, intersep dan representasi titik–lereng | pendalaman | R4 Ch4 hlm. 58–60; R7 II §3 hlm. 72–77; R1 §10.3 hlm. 236–246 | Terbit: [PC3.1 A](ch03-01a-lines-distance.md) |
+| PC03.03 | Kemiringan dua titik, rasio, laju rata-rata dan perubahan satuan | pendalaman | R4 Ch4 hlm. 58–60; R3 Pendahuluan 1 hlm. 10–17 | Terbit: [PC3.1 A](ch03-01a-lines-distance.md) |
+| PC03.04 | Garis vertikal, normal, tegak lurus dan bentuk implisit | pendalaman | R4 Ch4 hlm. 59–60, problem 4–7 hlm. 69–70; R7 Appendix hlm. 526–532 | Terbit: [PC3.1 A](ch03-01a-lines-distance.md) |
+| PC03.05 | Jarak titik–garis, jarak bertanda dan konvensi normal | pendalaman | R4 Ch4 problem 21–22 hlm. 73–74; R7 Appendix hlm. 526–532 | Terbit: [PC3.1 A](ch03-01a-lines-distance.md) |
+| PC03.06 | Perpotongan, berkas garis (pencil) dan sistem parameter | pendalaman | R7 II §3 hlm. 72–77; Appendix hlm. 526–532 | Terbit: [PC3.1 B](ch03-01b-pencils-interpolation-model.md) |
+| PC03.07 | Kombinasi konveks, interpolasi linear dan batas estimasi | pendalaman | R4 Ch4 problem 2 hlm. 68; R7 Appendix hlm. 526–532, 537–538 | Terbit: [PC3.1 B](ch03-01b-pencils-interpolation-model.md) |
+| PC03.08 | Model laju konstan, kalibrasi, satuan dan asumsi data | sintesis | R3 Pendahuluan 1 hlm. 10–17; R7 VI §1 hlm. 273–289 | Terbit: [PC3.1 B](ch03-01b-pencils-interpolation-model.md) |
+| PC03.09 | Garis potong dan intuisi laju yang berubah (tanpa turunan) | pendalaman | R3 Pendahuluan 2 hlm. 18–29; R4 Ch4 hlm. 60–65 | Terbit: [PC3.1 B](ch03-01b-pencils-interpolation-model.md) |
+| PC03.10 | Evaluasi garis, normal, interpolasi dan model laju | asesmen | R4 Ch4 problem 1–7 hlm. 68–70; R7 Appendix hlm. 526–532 | Terbit: [PC3.1 C](ch03-01c-mastery.md) |
 
 ### PC04 — Polinomial, kuadrat dan interpolasi
 
