@@ -3082,5 +3082,195 @@
       }
     ],
     "audit": "R2 §1.1 hlm. 7 (PDF 15) dan S1 hlm. 41–45 (PDF 49–53) dibaca utuh; visual hlm. 41,45, hlm. 46 kosong, Bab 2 mulai hlm. 47. Bab 1 sumber tinjauan tanpa seksi ringkasan/suplementasi/ujian tersendiri; 108 label jawaban unik S1 ditinjau. Seluruh keluarga dari bagian isi 1.2–1.8 yang telah diaudit pada 0.1–0.3: pengulangan/pangkat dan simbol, daftar faktor, prima/komposit, faktor prima, KPK, reduksi/perluasan pecahan ke target, empat operasi dan lebih dari dua suku, bilangan campuran, desimal empat operasi/konversi/pembulatan, persen dua arah dan nilai ekstrem. E1 memberi tujuan terukur, ringkasan dengan alasan, 102 latihan tambahan orisinal, 20 evaluasi tambahan dan 122 pembahasan terpisah, remediasi; 128 cek aritmetika eksak dan faktor/primalitas/KPK, soal bahasa dan domain ditinjau manual. E1 semua unit selesai, tidak berarti pembaca lulus."
+  },
+  "R2 2.1": {
+    "source_pages": "R2 Ellis–Burzynski 2009/PDF 2010 §2.1 hlm. 47 (PDF 55)",
+    "manuscript": [
+      {
+        "path": "books/basic-math/ch02-04a-e2-mastery.md",
+        "heading": "1. Enam sasaran kompetensi"
+      },
+      {
+        "path": "books/basic-math/ch02-04a-e2-mastery.md",
+        "heading": "2. Ringkasan dengan penalaran"
+      },
+      {
+        "path": "books/basic-math/ch02-04a-e2-mastery.md",
+        "heading": "3. Audit pilihan konsep"
+      },
+      {
+        "path": "books/basic-math/ch02-04a-e2-mastery.md",
+        "heading": "4. Latihan tambahan (143 soal)"
+      },
+      {
+        "path": "books/basic-math/ch02-04a-e2-mastery.md",
+        "heading": "5. Pembahasan latihan tambahan"
+      },
+      {
+        "path": "books/basic-math/ch02-04a-e2-mastery.md",
+        "heading": "6. Ujian kompetensi (25 soal)"
+      },
+      {
+        "path": "books/basic-math/ch02-04a-e2-mastery.md",
+        "heading": "7. Pembahasan ujian (buka sesudah selesai)"
+      },
+      {
+        "path": "books/basic-math/ch02-04a-e2-mastery.md",
+        "heading": "8. Remediasi dan audit"
+      }
+    ],
+    "audit": "R2 §2.1 hlm. 47 (PDF 55), §2.8 hlm. 96–97, §2.9 hlm. 97–104, §2.10 hlm. 104–105 dan S2 hlm. 106–120 (PDF 104–128, Bab 3 hlm. 121) dibaca utuh. Visual hlm. 98–99,102,105,119–120: simbol negasi, notasi grafik, cakupan pangkat, jawaban indeks arbitrer. 125 butir suplementasi sumber (28 simbol/notasi,25 garis/real,23 sifat operasi,17 notasi pangkat,32 hukum pangkat),25 ujian,360 label jawaban unik S2 (63 suplementasi dan semua 25 ujian). Enam sasaran, ringkasan, seluruh keluarga aritmetika bertingkat/pecahan/desimal/relasi simbol, translasi verbal, klasifikasi/titik/diskret/interval/batas/jarak, suhu, komutatif/asosiatif/distribusi termasuk faktor nol/simbol arbitrer/kelompok, notasi maju-balik/kontra-contoh kesamaan pangkat, numerik dan lima hukum pangkat, koefisien/multipeubah/kelompok/indeks simbolik dan arbitrer, nol/domain, pengujian kompetensi seluruh keluarga dan remediasi. Batas basis nonnol untuk pangkat nol pada 2.590 serta makna dua digit dan cakupan 2.533 dikoreksi/diperjelas. 143 latihan,25 evaluasi,168 pembahasan;156 cek simbolik eksak (66 instansiasi indeks),468 substitusi,17 relasi/anggota diskret, konsep/grafik/domain ditinjau. E2 lengkap, bukan klaim penguasaan pembaca."
+  },
+  "R2 2.8": {
+    "source_pages": "R2 Ellis–Burzynski 2009/PDF 2010 §2.8 hlm. 96–97 (PDF 104–105)",
+    "manuscript": [
+      {
+        "path": "books/basic-math/ch02-04a-e2-mastery.md",
+        "heading": "1. Enam sasaran kompetensi"
+      },
+      {
+        "path": "books/basic-math/ch02-04a-e2-mastery.md",
+        "heading": "2. Ringkasan dengan penalaran"
+      },
+      {
+        "path": "books/basic-math/ch02-04a-e2-mastery.md",
+        "heading": "3. Audit pilihan konsep"
+      },
+      {
+        "path": "books/basic-math/ch02-04a-e2-mastery.md",
+        "heading": "4. Latihan tambahan (143 soal)"
+      },
+      {
+        "path": "books/basic-math/ch02-04a-e2-mastery.md",
+        "heading": "5. Pembahasan latihan tambahan"
+      },
+      {
+        "path": "books/basic-math/ch02-04a-e2-mastery.md",
+        "heading": "6. Ujian kompetensi (25 soal)"
+      },
+      {
+        "path": "books/basic-math/ch02-04a-e2-mastery.md",
+        "heading": "7. Pembahasan ujian (buka sesudah selesai)"
+      },
+      {
+        "path": "books/basic-math/ch02-04a-e2-mastery.md",
+        "heading": "8. Remediasi dan audit"
+      }
+    ],
+    "audit": "R2 §2.1 hlm. 47 (PDF 55), §2.8 hlm. 96–97, §2.9 hlm. 97–104, §2.10 hlm. 104–105 dan S2 hlm. 106–120 (PDF 104–128, Bab 3 hlm. 121) dibaca utuh. Visual hlm. 98–99,102,105,119–120: simbol negasi, notasi grafik, cakupan pangkat, jawaban indeks arbitrer. 125 butir suplementasi sumber (28 simbol/notasi,25 garis/real,23 sifat operasi,17 notasi pangkat,32 hukum pangkat),25 ujian,360 label jawaban unik S2 (63 suplementasi dan semua 25 ujian). Enam sasaran, ringkasan, seluruh keluarga aritmetika bertingkat/pecahan/desimal/relasi simbol, translasi verbal, klasifikasi/titik/diskret/interval/batas/jarak, suhu, komutatif/asosiatif/distribusi termasuk faktor nol/simbol arbitrer/kelompok, notasi maju-balik/kontra-contoh kesamaan pangkat, numerik dan lima hukum pangkat, koefisien/multipeubah/kelompok/indeks simbolik dan arbitrer, nol/domain, pengujian kompetensi seluruh keluarga dan remediasi. Batas basis nonnol untuk pangkat nol pada 2.590 serta makna dua digit dan cakupan 2.533 dikoreksi/diperjelas. 143 latihan,25 evaluasi,168 pembahasan;156 cek simbolik eksak (66 instansiasi indeks),468 substitusi,17 relasi/anggota diskret, konsep/grafik/domain ditinjau. E2 lengkap, bukan klaim penguasaan pembaca."
+  },
+  "R2 2.9": {
+    "source_pages": "R2 Ellis–Burzynski 2009/PDF 2010 §2.9 hlm. 97–104 (PDF 105–112)",
+    "manuscript": [
+      {
+        "path": "books/basic-math/ch02-04a-e2-mastery.md",
+        "heading": "1. Enam sasaran kompetensi"
+      },
+      {
+        "path": "books/basic-math/ch02-04a-e2-mastery.md",
+        "heading": "2. Ringkasan dengan penalaran"
+      },
+      {
+        "path": "books/basic-math/ch02-04a-e2-mastery.md",
+        "heading": "3. Audit pilihan konsep"
+      },
+      {
+        "path": "books/basic-math/ch02-04a-e2-mastery.md",
+        "heading": "4. Latihan tambahan (143 soal)"
+      },
+      {
+        "path": "books/basic-math/ch02-04a-e2-mastery.md",
+        "heading": "5. Pembahasan latihan tambahan"
+      },
+      {
+        "path": "books/basic-math/ch02-04a-e2-mastery.md",
+        "heading": "6. Ujian kompetensi (25 soal)"
+      },
+      {
+        "path": "books/basic-math/ch02-04a-e2-mastery.md",
+        "heading": "7. Pembahasan ujian (buka sesudah selesai)"
+      },
+      {
+        "path": "books/basic-math/ch02-04a-e2-mastery.md",
+        "heading": "8. Remediasi dan audit"
+      }
+    ],
+    "audit": "R2 §2.1 hlm. 47 (PDF 55), §2.8 hlm. 96–97, §2.9 hlm. 97–104, §2.10 hlm. 104–105 dan S2 hlm. 106–120 (PDF 104–128, Bab 3 hlm. 121) dibaca utuh. Visual hlm. 98–99,102,105,119–120: simbol negasi, notasi grafik, cakupan pangkat, jawaban indeks arbitrer. 125 butir suplementasi sumber (28 simbol/notasi,25 garis/real,23 sifat operasi,17 notasi pangkat,32 hukum pangkat),25 ujian,360 label jawaban unik S2 (63 suplementasi dan semua 25 ujian). Enam sasaran, ringkasan, seluruh keluarga aritmetika bertingkat/pecahan/desimal/relasi simbol, translasi verbal, klasifikasi/titik/diskret/interval/batas/jarak, suhu, komutatif/asosiatif/distribusi termasuk faktor nol/simbol arbitrer/kelompok, notasi maju-balik/kontra-contoh kesamaan pangkat, numerik dan lima hukum pangkat, koefisien/multipeubah/kelompok/indeks simbolik dan arbitrer, nol/domain, pengujian kompetensi seluruh keluarga dan remediasi. Batas basis nonnol untuk pangkat nol pada 2.590 serta makna dua digit dan cakupan 2.533 dikoreksi/diperjelas. 143 latihan,25 evaluasi,168 pembahasan;156 cek simbolik eksak (66 instansiasi indeks),468 substitusi,17 relasi/anggota diskret, konsep/grafik/domain ditinjau. E2 lengkap, bukan klaim penguasaan pembaca."
+  },
+  "R2 2.10": {
+    "source_pages": "R2 Ellis–Burzynski 2009/PDF 2010 §2.10 hlm. 104–105 (PDF 112–113)",
+    "manuscript": [
+      {
+        "path": "books/basic-math/ch02-04a-e2-mastery.md",
+        "heading": "1. Enam sasaran kompetensi"
+      },
+      {
+        "path": "books/basic-math/ch02-04a-e2-mastery.md",
+        "heading": "2. Ringkasan dengan penalaran"
+      },
+      {
+        "path": "books/basic-math/ch02-04a-e2-mastery.md",
+        "heading": "3. Audit pilihan konsep"
+      },
+      {
+        "path": "books/basic-math/ch02-04a-e2-mastery.md",
+        "heading": "4. Latihan tambahan (143 soal)"
+      },
+      {
+        "path": "books/basic-math/ch02-04a-e2-mastery.md",
+        "heading": "5. Pembahasan latihan tambahan"
+      },
+      {
+        "path": "books/basic-math/ch02-04a-e2-mastery.md",
+        "heading": "6. Ujian kompetensi (25 soal)"
+      },
+      {
+        "path": "books/basic-math/ch02-04a-e2-mastery.md",
+        "heading": "7. Pembahasan ujian (buka sesudah selesai)"
+      },
+      {
+        "path": "books/basic-math/ch02-04a-e2-mastery.md",
+        "heading": "8. Remediasi dan audit"
+      }
+    ],
+    "audit": "R2 §2.1 hlm. 47 (PDF 55), §2.8 hlm. 96–97, §2.9 hlm. 97–104, §2.10 hlm. 104–105 dan S2 hlm. 106–120 (PDF 104–128, Bab 3 hlm. 121) dibaca utuh. Visual hlm. 98–99,102,105,119–120: simbol negasi, notasi grafik, cakupan pangkat, jawaban indeks arbitrer. 125 butir suplementasi sumber (28 simbol/notasi,25 garis/real,23 sifat operasi,17 notasi pangkat,32 hukum pangkat),25 ujian,360 label jawaban unik S2 (63 suplementasi dan semua 25 ujian). Enam sasaran, ringkasan, seluruh keluarga aritmetika bertingkat/pecahan/desimal/relasi simbol, translasi verbal, klasifikasi/titik/diskret/interval/batas/jarak, suhu, komutatif/asosiatif/distribusi termasuk faktor nol/simbol arbitrer/kelompok, notasi maju-balik/kontra-contoh kesamaan pangkat, numerik dan lima hukum pangkat, koefisien/multipeubah/kelompok/indeks simbolik dan arbitrer, nol/domain, pengujian kompetensi seluruh keluarga dan remediasi. Batas basis nonnol untuk pangkat nol pada 2.590 serta makna dua digit dan cakupan 2.533 dikoreksi/diperjelas. 143 latihan,25 evaluasi,168 pembahasan;156 cek simbolik eksak (66 instansiasi indeks),468 substitusi,17 relasi/anggota diskret, konsep/grafik/domain ditinjau. E2 lengkap, bukan klaim penguasaan pembaca."
+  },
+  "R2 S2": {
+    "source_pages": "R2 Ellis–Burzynski 2009/PDF 2010 S2 hlm. 106–120 (PDF 114–128)",
+    "manuscript": [
+      {
+        "path": "books/basic-math/ch02-04a-e2-mastery.md",
+        "heading": "1. Enam sasaran kompetensi"
+      },
+      {
+        "path": "books/basic-math/ch02-04a-e2-mastery.md",
+        "heading": "2. Ringkasan dengan penalaran"
+      },
+      {
+        "path": "books/basic-math/ch02-04a-e2-mastery.md",
+        "heading": "3. Audit pilihan konsep"
+      },
+      {
+        "path": "books/basic-math/ch02-04a-e2-mastery.md",
+        "heading": "4. Latihan tambahan (143 soal)"
+      },
+      {
+        "path": "books/basic-math/ch02-04a-e2-mastery.md",
+        "heading": "5. Pembahasan latihan tambahan"
+      },
+      {
+        "path": "books/basic-math/ch02-04a-e2-mastery.md",
+        "heading": "6. Ujian kompetensi (25 soal)"
+      },
+      {
+        "path": "books/basic-math/ch02-04a-e2-mastery.md",
+        "heading": "7. Pembahasan ujian (buka sesudah selesai)"
+      },
+      {
+        "path": "books/basic-math/ch02-04a-e2-mastery.md",
+        "heading": "8. Remediasi dan audit"
+      }
+    ],
+    "audit": "R2 §2.1 hlm. 47 (PDF 55), §2.8 hlm. 96–97, §2.9 hlm. 97–104, §2.10 hlm. 104–105 dan S2 hlm. 106–120 (PDF 104–128, Bab 3 hlm. 121) dibaca utuh. Visual hlm. 98–99,102,105,119–120: simbol negasi, notasi grafik, cakupan pangkat, jawaban indeks arbitrer. 125 butir suplementasi sumber (28 simbol/notasi,25 garis/real,23 sifat operasi,17 notasi pangkat,32 hukum pangkat),25 ujian,360 label jawaban unik S2 (63 suplementasi dan semua 25 ujian). Enam sasaran, ringkasan, seluruh keluarga aritmetika bertingkat/pecahan/desimal/relasi simbol, translasi verbal, klasifikasi/titik/diskret/interval/batas/jarak, suhu, komutatif/asosiatif/distribusi termasuk faktor nol/simbol arbitrer/kelompok, notasi maju-balik/kontra-contoh kesamaan pangkat, numerik dan lima hukum pangkat, koefisien/multipeubah/kelompok/indeks simbolik dan arbitrer, nol/domain, pengujian kompetensi seluruh keluarga dan remediasi. Batas basis nonnol untuk pangkat nol pada 2.590 serta makna dua digit dan cakupan 2.533 dikoreksi/diperjelas. 143 latihan,25 evaluasi,168 pembahasan;156 cek simbolik eksak (66 instansiasi indeks),468 substitusi,17 relasi/anggota diskret, konsep/grafik/domain ditinjau. E2 lengkap, bukan klaim penguasaan pembaca."
   }
 }
