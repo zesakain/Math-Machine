@@ -142,6 +142,8 @@ def prepare_site(book: str) -> None:
             target = f"{slug}/{Path(path).name}"
             targets[path] = target
             items.append({title(read(path)): target})
+        for asset in sorted((ROOT / "books" / slug / "assets").glob("*.svg")):
+            targets[f"books/{slug}/assets/{asset.name}"] = f"{slug}/assets/{asset.name}"
         if slug == "basic-math":
             coverage = "books/basic-math/COVERAGE.md"
             targets[coverage] = "basic-math/coverage.md"

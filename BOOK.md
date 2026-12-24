@@ -30096,6 +30096,1136 @@ Kredit sumber: R2 Ellis–Burzynski §10.6 hlm. 755–763, jawaban 803–805; R1
 
 Target 22 dari 25 dengan seluruh konsep 19–25 benar. Jika salah menentukan koefisien, kembali ke 4.3 A. Jika lupa asal rumus, turunkan kembali menggunakan identitas kuadrat. Jika memperlakukan akar negatif sebagai real, baca §3 dan §6. Selanjutnya aplikasi kuadrat dan grafik. Bab kompleks lengkap dan geometri analitik tetap memiliki kewajiban terpisah; jangan menandainya selesai hanya karena rumus ini dipelajari.
 
+### Bab 4.3 D — Persamaan kuadrat dalam model dan aplikasi
+
+**Prasyarat:** Bab 4.2 B (lima langkah model), 4.3 A–C (persamaan kuadrat).
+
+#### 1. Dari angka menuju relasi, lalu kembali ke kenyataan
+
+Tidak semua proses berbentuk kuadrat; soal berikut memberi model yang diasumsikan atau relasi geometris yang dapat diturunkan. Besaran masukan, parameter, satuan dan batas konteks harus dicatat sebelum menghitung. Gunakan lima langkah: definisikan peubah; bangun persamaan; selesaikan; cek aljabar dan konteks asli; simpulkan. 
+
+Jika fungsi nilai target memiliki dua solusi, keduanya patut diperiksa. Jangan rutin menolak negatif: waktu masa depan atau panjang negatif tidak sah, tetapi integer negatif dapat sah. **Model** (dari Latin *modulus*, ukuran kecil) ialah representasi yang menyederhanakan sistem. **Empirical** (empiris), berakar pada Yunani *empeiria*, pengalaman: model hasil pengamatan perlu dukungan data. Kita tidak mengklaim angka hipotetis di sini adalah prediksi dunia nyata.
+
+#### 2. Nilai target: penjualan, populasi dan gerak
+
+##### 2.1 Penjualan dengan dua harga matematika
+
+Anggap sebuah toko mempunyai model hipotetis $N(p)=40p-p^2$, dengan $p$ harga dalam satuan uang dan $N$ jumlah unit terjual. Untuk $N=300$:
+
+1. $p\ge0$ dan model hanya digunakan bila $N\ge0$, jadi $0\le p\le40$.
+2. $300=40p-p^2$.
+3. $p^2-40p+300=(p-10)(p-30)=0$.
+4. Cek $400-100=300$ dan $1200-900=300$.
+5. Kedua harga 10 dan 30 memenuhi model.
+
+Kedua solusi bukan berarti kita telah menentukan harga optimal; biaya, pendapatan dan validitas kurva belum diketahui. Perhatikan model ini tidak monoton pada interval; $N=400-(p-20)^2$ punya maksimum 400 pada $p=20$ sehingga target 420 mustahil. Model penjualan bisa memberi taksiran bukan hitungan integer tepat; konteks soal menyatakan nilai eksak. 
+
+##### 2.2 Populasi sekarang atau pada dua waktu
+
+Misal suatu perkiraan hipotetis $P(t)=t^2-20t+5050$, waktu $t$ tahun sejak hari ini; domain $t\ge0$ dalam rentang model yang diizinkan.
+
+Sekarang ($t=0$), $P=5050$. Kapan $P=4975$? Persamaan $t^2-20t+75=0=(t-5)(t-15)$, sehingga 5 dan 15 tahun. Cek substitusi 25−100+5050=4975, 225−300+5050=4975. Jika target 4900, bentuk $(t-10)^2+4950$ menunjukkan target di bawah minimum; tidak ada waktu yang memenuhi. Jangan mengekstrapolasi tanpa batas di luar periode asumsi.
+
+##### 2.3 Gerak vertikal ideal
+
+**Velocity** (kecepatan), dari Latin *velocitas*, laju cepat, di sini besaran bertanda. Model ideal tinggi dalam kaki, waktu detik, percepatan gravitasi mendekati $-32$ kaki/detik² dan tanpa hambatan udara:
+
+$$h(t)=h_0+v_0t-16t^2.$$
+
+Koefisien −16 adalah separuh percepatan dalam unit tersebut, bukan konstanta yang sama untuk meter. Model SI mendekati $-4.9t^2$ dalam meter. 
+
+Contoh bola dengan $h(t)=64+48t-16t^2$. Tinggi awal 64 kaki; pada $t=1$, $h=96$ kaki. Tanah berarti $h=0$, bukan $t=0$: $t^2-3t-4=0=(t-4)(t+1)$, calon 4 dan −1. Domain $t\ge0$ memilih 4 detik. Cek $64+192-256=0$. Model sebelum menabrak tanah berlaku $0\le t\le4$; jangan memasukkan $t=5$ sebagai „tinggi negatif” setelah tumbukan tanpa model baru.
+
+Benda jatuh tanpa kecepatan awal dari 100 kaki dalam model $h=100-16t^2$: tinggi awal 100; $t^2=25/4$, waktu $t=5/2$ detik. Akar −5/2 adalah waktu sebelum awal, bukan waktu jatuh yang diminta. Ini latihan membaca formula, bukan eksperimen fisik yang disarankan.
+
+#### 3. Dimensi geometri: hasil kali, bukan jumlah
+
+##### 3.1 Persegi panjang dengan relasi linear
+
+Lebar $w>0$, panjang $3w+2$ cm, luas 65 cm². Persamaan $w(3w+2)=65$, atau $3w^2+2w-65=0$. Gunakan formula $\Delta=4+780=784$, akar $(-2\pm28)/6$: $13/3$ atau −5. Hanya $13/3$ sah. Panjang $3(13/3)+2=15$ cm; cek luas $(13/3)15=65$. Faktorisasi integer dapat ditemukan $(3w-13)(w+5)=0$; pendekatan apa pun sah.
+
+Jika panjang adalah $2/5$ lebar, luas 18 m², $w(2w/5)=18$ memberi $w^2=45$, lebar $3\sqrt5$, panjang $6\sqrt5/5$ m. Istilah panjang/lebar mengikuti definisi soal, tidak selalu panjang harus lebih besar pada kasus abstrak. Keduanya positif dan hasil kali 18; akar negatif ditolak karena ukuran.
+
+##### 3.2 Segitiga, tinggi dan alas
+
+Luas $A=bh/2$ dengan tinggi tegak lurus alas (bukan sisi miring). Misal alas 4 cm lebih besar dari tinggi dan luas 48 cm². Tetapkan $h>0$, $b=h+4$. Maka $h(h+4)/2=48$, $h^2+4h-96=(h-8)(h+12)=0$. Tinggi 8 cm, alas 12 cm. Cek $12\cdot8/2=48$. Relasi alas $2h+1$ juga menghasilkan kuadrat, namun akar positif bisa irasional. Jangan menganggap ketiga sisi diketahui dari alas dan tinggi saja.
+
+#### 4. Integer berurutan dan kondisi diskret
+
+Dua integer berurutan ditulis $n,n+1$. Jika produknya 132, $n^2+n-132=(n-11)(n+12)=0$. Pasangan $(11,12)$ dan $(-12,-11)$ sama-sama benar. Jika soal meminta dua integer negatif, pilih hanya pasangan kedua. Kesalahan tanda pada faktorisasi contoh sumber 10.52 ditangani dengan perkalian balik; akar −13 dalam sumber tidak mungkin berasal dari faktor $x-13$.
+
+Integer ganjil berurutan beda 2, sama untuk genap. Contoh produk 99 dari dua ganjil: $n(n+2)=99$, akar 9 dan −11, pasangan 9,11 dan −11,−9. Cek paritas. Jika produk dua genap diminta 80, $n^2+2n-80=(n-8)(n+10)$, pasangan 8,10 dan −10,−8. Jika akar bukan integer atau salah paritas, tolak.
+
+Untuk bahasa: „Tambahkan 5 pada integer, kalikan hasilnya dengan 2, lalu kalikan dengan integer semula; hasil 28”. Persamaan $2n(n+5)=28$, $n^2+5n-14=(n-2)(n+7)=0$, $n=2,-7$. Jika bahasa berubah menjadi „tambah 5 setelah mengalikan dengan 2”, modelnya bukan bentuk yang sama. 
+
+Contoh „enam ditambahkan pada lima kali integer, lalu dikali integer, menghasilkan −1” memiliki struktur $n(5n+6)=-1$, faktor $(5n+1)(n+1)=0$. Akar −1 dan −1/5; hanya −1 integer. Bila diskriminan nol, satu akar; nilai diskret bukan alasan memaksa calon kedua.
+
+#### 5. Kotak terbuka dari kertas persegi
+
+Ambil karton persegi sisi $s$. Potong persegi sisi $k$ dari setiap sudut dan lipat empat sisi ke atas. Tinggi kotak $k$, alas persegi sisi $s-2k$ **karena satu potongan tiap ujung**, dan syarat $k>0,s>2k$. 
+
+```text
+             s
+       +---+-------+---+
+       | k |       | k |
+       +---+-------+---+
+       |   | alas  |   | s
+       |   |s-2k   |   |
+       +---+-------+---+
+       | k |       | k |
+       +---+-------+---+
+```
+
+Volume ideal $V=k(s-2k)^2$. Misalkan $k=3$ cm dan target $V=75$ cm³. 
+
+$$3(s-6)^2=75\Longleftrightarrow(s-6)^2=25.$$
+
+Akar $s=6\pm5$, yaitu 11 atau 1. Karena $s>6$, hanya 11 cm. Cek alas $5\times5$, tinggi 3, volume 75. Target 20 cm³ dengan potongan 2 cm memberi $s=4+\sqrt{10}$ cm, menolak $4-\sqrt{10}$ karena alas negatif. Ketebalan material dan lipatan tidak diperhitungkan. Jika target volume 0, tidak ada kotak berukuran positif dengan $k>0,s>2k$.
+
+#### 6. Model konsentrasi hipotetis dan waktu
+
+Misalkan sebuah model hipotetis konsentrasi suatu penanda inert di udara adalah $A(t)=0.4t^2+0.2t+2.0$ ppm (*parts per million*, bagian per sejuta), $t\ge0$ tahun. Saat ini $A(0)=2.0$ ppm. Untuk $A=5$:
+
+$$0.4t^2+0.2t-3=0,$$
+
+kalikan 10: $4t^2+2t-30=0$, atau $2t^2+t-15=(2t-5)(t+3)=0$. Waktu positif 2.5 tahun, negatif −3 ditolak. Cek $0.4(6.25)+0.2(2.5)+2=5$. 
+
+Untuk target 4, ambil rumus kuadrat pada $2t^2+t-10=0$ dengan akar $(-1+\sqrt{81})/4=2$ sebenarnya juga rasional. Untuk target 4.3, persamaan $4t^2+2t-23=0$, akar positif $(-1+\sqrt{93})/4\approx2.16$ tahun; ke persepuluh 2.2. Jangan membulatkan sebelum menentukan akar. Angka ini hanya data hipotetis matematika, bukan prakiraan mutu udara, ambang keselamatan, atau saran kesehatan.
+
+#### 7. Jalur mengelilingi bangun persegi panjang
+
+Kolam panjang 18 m, lebar 10 m; jalur seragam lebar $w\ge0$ di luar semua sisi. Panjang total $18+2w$, lebar total $10+2w$. Luas jalur adalah luas total **dikurangi kolam**:
+
+$$J=(18+2w)(10+2w)-180=4w^2+56w.$$
+
+Jika jalur saja 192 m², persamaan $w^2+14w-48=0$, akar $(-14\pm\sqrt{388})/2=-7\pm\sqrt{97}$. Pilih $w=-7+\sqrt{97}\approx2.85$ m; cek luas dengan bentuk eksak. Jika yang diberi luas total 240 m², persamaan berbeda: $(18+2w)(10+2w)=240$, jadi $w^2+14w-15=(w-1)(w+15)=0$. Lebar 1 m; cek total $20\cdot12=240$, jalur 60 m². Jangan menambah 2w sekali saja; setiap dimensi bertambah pada dua ujungnya. 
+
+Jika luas jalur negatif, tidak ada lebar nonnegatif yang memenuhi. Jika nol, $w=0$ hanyalah batas tanpa jalur.
+
+#### 8. Model waktu dua peristiwa: contoh geometri astronomi
+
+Sumber memuat persamaan untuk jarak pusat cakram dan radius kontak model gerhana. Mari turunkan bentuk aljabarnya secara umum tanpa mengklaim prediksi astronomi nyata:
+
+$$(a+bt)^2+(c+dt)^2=(e+ft)^2.$$
+
+Sisi kiri dapat menggambarkan kuadrat jarak relatif dua pusat pada bidang jika koordinatnya affine dalam waktu. Sisi kanan kuadrat jarak ambang; ambang fisik perlu $e+ft\ge0$. Ekspansi memberi
+
+$$(b^2+d^2-f^2)t^2+2(ab+cd-ef)t+(a^2+c^2-e^2)=0.$$
+
+Bila koefisien utama nonnol, gunakan diskriminan. Jika terdapat dua waktu kontak sah $t_1\le t_2$, selang model $t_2-t_1$ memiliki unit waktu yang sama dengan parameter. Jika satu akar, kontak menyinggung dan selang nol di model sederhana; jika tidak ada akar, tidak ada kontak yang diprediksi. Bila koefisien utama nol, gunakan persamaan linear atau identitas; dua akar tidak dijamin. 
+
+Contoh sintetis: posisi relatif $(2t-6,3)$, ambang 5 (satu unit panjang konsisten). Maka $(2t-6)^2+9=25$, $(2t-6)^2=16$, $2t-6=\pm4$, $t=1,5$. Selang 4 satuan waktu. Di antara keduanya, kiri tidak melebihi 25; sebelum dan sesudah, lebih besar. Contoh kedua dengan ambang bergerak: $(t-3)^2+(t+1)^2=(t+4)^2$, memberi $t^2-12t-6=0$ dan $t=6\pm\sqrt{42}$. Waktu kecil sekitar −0.48, boleh berarti sebelum epoch acuan jika model mengizinkan waktu negatif; ambang $t+4>0$ pada kedua akar. Selang $2\sqrt{42}$ unit. Model nyata memerlukan geometri, orbit, sistem waktu dan kalibrasi; angka sumber sejarah tidak direproduksi, durasi fisik tidak diklaim tanpa unit.
+
+#### 9. Lima review
+
+- $\frac{2x+7}{(x+3)(x-1)}+\frac{x+2}{(x-1)(x-2)}=\frac{3x^2+8x-8}{(x+3)(x-1)(x-2)}$, $x\ne-3,1,2$.
+- $\frac1{x-2}+\frac2{x+3}=\frac{3x-1}{(x-2)(x+3)}$; kalikan LCD, kiri $(x+3)+2(x-2)=3x-1$, identitas untuk $x\ne2,-3$. Jika bentuk kanan berubah menjadi $3x-2$, kontradiksi. Untuk kandidat semu, $\frac{x^2-9}{x-3}=4$ memberi kandidat 3 dan 1, hanya 1 sah.
+- Dua inlet sendiri 72 dan 48 detik: laju $1/72+1/48=5/144$, waktu $144/5$ detik.
+- $12x^2-7x-3=0$ memberi $x=(7\pm\sqrt{193})/24$.
+- $5x^2-2x=0$ memberi $0,2/5$.
+
+Kredit: R2 Ellis–Burzynski §10.7 hlm. 763–774; jawaban 805–806. Enam kelompok aplikasi, semua ragam model termasuk penjualan/populasi/gerak/dimensi/integer/karton/lingkungan/jalur dan persamaan astronomi diaudit. Data seluruh contoh di sini baru dan hipotetis; bukti aljabar dipisahkan dari validitas empiris.
+
+#### 10. Latihan bertingkat (109 soal)
+
+Untuk semua model tulis lima langkah, unit, domain dan asumsi. Kelompok latihan: penjualan/populasi/gerak, dimensi, integer, kotak, konsentrasi, jalur dan waktu kontak, lalu review. Bila calon negatif, jangan menolaknya tanpa alasan konteks.
+
+1. Model hipotetis penjualan $N(p)=17p-p^2$, $0\le p\le 17$. Harga untuk $N=60$?
+
+2. Model hipotetis penjualan $N(p)=19p-p^2$, $0\le p\le 19$. Harga untuk $N=78$?
+
+3. Model hipotetis penjualan $N(p)=21p-p^2$, $0\le p\le 21$. Harga untuk $N=98$?
+
+4. Model hipotetis penjualan $N(p)=23p-p^2$, $0\le p\le 23$. Harga untuk $N=120$?
+
+5. Model hipotetis penjualan $N(p)=25p-p^2$, $0\le p\le 25$. Harga untuk $N=144$?
+
+6. Model hipotetis penjualan $N(p)=27p-p^2$, $0\le p\le 27$. Harga untuk $N=170$?
+
+7. Model hipotetis penjualan $N(p)=29p-p^2$, $0\le p\le 29$. Harga untuk $N=198$?
+
+8. Model hipotetis penjualan $N(p)=31p-p^2$, $0\le p\le 31$. Harga untuk $N=228$?
+
+9. Populasi model $P(t)=t^2-13t+1931$. Sekarang berapa, dan kapan $P=1901$?
+
+10. Populasi model $P(t)=t^2-15t+2062$. Sekarang berapa, dan kapan $P=2018$?
+
+11. Populasi model $P(t)=t^2-17t+2193$. Sekarang berapa, dan kapan $P=2133$?
+
+12. Populasi model $P(t)=t^2-19t+2324$. Sekarang berapa, dan kapan $P=2246$?
+
+13. Populasi model $P(t)=t^2-21t+2455$. Sekarang berapa, dan kapan $P=2357$?
+
+14. Populasi model $P(t)=t^2-23t+2586$. Sekarang berapa, dan kapan $P=2466$?
+
+15. Populasi model $P(t)=t^2-25t+2717$. Sekarang berapa, dan kapan $P=2573$?
+
+16. Populasi model $P(t)=t^2-27t+2848$. Sekarang berapa, dan kapan $P=2678$?
+
+17. Gerak vertikal ideal $h(t)=- 16 t^{2} + 16 t + 96$ kaki, t detik. Tentukan tinggi awal, tinggi pada 1 detik dan waktu menyentuh tanah.
+
+18. Gerak vertikal ideal $h(t)=- 16 t^{2} + 16 t + 192$ kaki, t detik. Tentukan tinggi awal, tinggi pada 1 detik dan waktu menyentuh tanah.
+
+19. Gerak vertikal ideal $h(t)=- 16 t^{2} + 64 t + 80$ kaki, t detik. Tentukan tinggi awal, tinggi pada 1 detik dan waktu menyentuh tanah.
+
+20. Gerak vertikal ideal $h(t)=- 16 t^{2} + 64 t + 192$ kaki, t detik. Tentukan tinggi awal, tinggi pada 1 detik dan waktu menyentuh tanah.
+
+21. Gerak vertikal ideal $h(t)=- 16 t^{2} + 64 t + 336$ kaki, t detik. Tentukan tinggi awal, tinggi pada 1 detik dan waktu menyentuh tanah.
+
+22. Gerak vertikal ideal $h(t)=- 16 t^{2} + 112 t + 128$ kaki, t detik. Tentukan tinggi awal, tinggi pada 1 detik dan waktu menyentuh tanah.
+
+23. Gerak vertikal ideal $h(t)=- 16 t^{2} + 112 t + 288$ kaki, t detik. Tentukan tinggi awal, tinggi pada 1 detik dan waktu menyentuh tanah.
+
+24. Gerak vertikal ideal $h(t)=- 16 t^{2} + 112 t + 480$ kaki, t detik. Tentukan tinggi awal, tinggi pada 1 detik dan waktu menyentuh tanah.
+
+25. Lebar $w>0$, panjang $3w+2$ cm, luas 33 cm². Cari dimensi.
+
+26. Lebar $w>0$, panjang $4w+3$ cm, luas 76 cm². Cari dimensi.
+
+27. Lebar $w>0$, panjang $2w+4$ cm, luas 70 cm². Cari dimensi.
+
+28. Lebar $w>0$, panjang $3w+1$ cm, luas 114 cm². Cari dimensi.
+
+29. Lebar $w>0$, panjang $4w+2$ cm, luas 210 cm². Cari dimensi.
+
+30. Lebar $w>0$, panjang $2w+3$ cm, luas 152 cm². Cari dimensi.
+
+31. Lebar $w>0$, panjang $3w+4$ cm, luas 279 cm². Cari dimensi.
+
+32. Lebar $w>0$, panjang $4w+1$ cm, luas 410 cm². Cari dimensi.
+
+33. Panjang persegi panjang \frac{1}{3} kali lebar, luas 12 m². Cari panjang dan lebar.
+
+34. Panjang persegi panjang \frac{3}{7} kali lebar, luas 17 m². Cari panjang dan lebar.
+
+35. Panjang persegi panjang \frac{1}{2} kali lebar, luas 22 m². Cari panjang dan lebar.
+
+36. Panjang persegi panjang \frac{1}{9} kali lebar, luas 27 m². Cari panjang dan lebar.
+
+37. Panjang persegi panjang \frac{2}{5} kali lebar, luas 32 m². Cari panjang dan lebar.
+
+38. Panjang persegi panjang \frac{1}{2} kali lebar, luas 37 m². Cari panjang dan lebar.
+
+39. Alas segitiga $2h+3$ cm, luas $22$ cm². Cari tinggi $h$ dan alas.
+
+40. Alas segitiga $3h+4$ cm, luas $\frac{95}{2}$ cm². Cari tinggi $h$ dan alas.
+
+41. Alas segitiga $1h+5$ cm, luas $33$ cm². Cari tinggi $h$ dan alas.
+
+42. Alas segitiga $2h+2$ cm, luas $56$ cm². Cari tinggi $h$ dan alas.
+
+43. Alas segitiga $3h+3$ cm, luas $108$ cm². Cari tinggi $h$ dan alas.
+
+44. Alas segitiga $1h+4$ cm, luas $\frac{117}{2}$ cm². Cari tinggi $h$ dan alas.
+
+45. Alas segitiga $2h+5$ cm, luas $125$ cm². Cari tinggi $h$ dan alas.
+
+46. Alas segitiga $3h+2$ cm, luas $\frac{385}{2}$ cm². Cari tinggi $h$ dan alas.
+
+47. Produk dua ganjil berurutan adalah 15. Cari kedua kemungkinan pasangan.
+
+48. Produk dua genap berurutan adalah 24. Cari kedua kemungkinan pasangan.
+
+49. Produk dua integer berurutan adalah 30. Cari kedua kemungkinan pasangan.
+
+50. Produk dua ganjil berurutan adalah 99. Cari kedua kemungkinan pasangan.
+
+51. Produk dua genap berurutan adalah 120. Cari kedua kemungkinan pasangan.
+
+52. Produk dua integer berurutan adalah 72. Cari kedua kemungkinan pasangan.
+
+53. Produk dua ganjil berurutan adalah 255. Cari kedua kemungkinan pasangan.
+
+54. Produk dua genap berurutan adalah 288. Cari kedua kemungkinan pasangan.
+
+55. Produk dua integer berurutan adalah 132. Cari kedua kemungkinan pasangan.
+
+56. Produk dua ganjil berurutan adalah 483. Cari kedua kemungkinan pasangan.
+
+57. Produk dua genap berurutan adalah 528. Cari kedua kemungkinan pasangan.
+
+58. Produk dua integer berurutan adalah 210. Cari kedua kemungkinan pasangan.
+
+59. Tambahkan 4 pada suatu integer, kalikan hasilnya dengan 3, lalu kalikan dengan integer awal; hasil 36. Cari integer.
+
+60. Tambahkan 5 pada suatu integer, kalikan hasilnya dengan 4, lalu kalikan dengan integer awal; hasil 96. Cari integer.
+
+61. Tambahkan 6 pada suatu integer, kalikan hasilnya dengan 5, lalu kalikan dengan integer awal; hasil 200. Cari integer.
+
+62. Tambahkan 7 pada suatu integer, kalikan hasilnya dengan 2, lalu kalikan dengan integer awal; hasil 120. Cari integer.
+
+63. Tambahkan 3 pada suatu integer, kalikan hasilnya dengan 3, lalu kalikan dengan integer awal; hasil 162. Cari integer.
+
+64. Tambahkan 4 pada suatu integer, kalikan hasilnya dengan 4, lalu kalikan dengan integer awal; hasil 308. Cari integer.
+
+65. Tambahkan 5 pada suatu integer, kalikan hasilnya dengan 5, lalu kalikan dengan integer awal; hasil 520. Cari integer.
+
+66. Tambahkan 6 pada suatu integer, kalikan hasilnya dengan 2, lalu kalikan dengan integer awal; hasil 270. Cari integer.
+
+67. Karton persegi dipotong sudut sisi 2 cm. Volume kotak terbuka target 20 cm³. Cari sisi awal.
+
+68. Karton persegi dipotong sudut sisi 3 cm. Volume kotak terbuka target 23 cm³. Cari sisi awal.
+
+69. Karton persegi dipotong sudut sisi 4 cm. Volume kotak terbuka target 26 cm³. Cari sisi awal.
+
+70. Karton persegi dipotong sudut sisi 5 cm. Volume kotak terbuka target 29 cm³. Cari sisi awal.
+
+71. Karton persegi dipotong sudut sisi 1 cm. Volume kotak terbuka target 32 cm³. Cari sisi awal.
+
+72. Karton persegi dipotong sudut sisi 2 cm. Volume kotak terbuka target 35 cm³. Cari sisi awal.
+
+73. Karton persegi dipotong sudut sisi 3 cm. Volume kotak terbuka target 38 cm³. Cari sisi awal.
+
+74. Karton persegi dipotong sudut sisi 4 cm. Volume kotak terbuka target 41 cm³. Cari sisi awal.
+
+75. Konsentrasi model hipotetis $A(t)=\frac{1}{5}t^2+\frac{1}{5}t+\frac{21}{10}$ ppm. Nilai sekarang dan kapan menjadi $\frac{29}{10}$ ppm? Bulatkan persepuluh.
+
+76. Konsentrasi model hipotetis $A(t)=\frac{3}{10}t^2+\frac{3}{10}t+\frac{11}{5}$ ppm. Nilai sekarang dan kapan menjadi $\frac{16}{5}$ ppm? Bulatkan persepuluh.
+
+77. Konsentrasi model hipotetis $A(t)=\frac{2}{5}t^2+\frac{2}{5}t+\frac{23}{10}$ ppm. Nilai sekarang dan kapan menjadi $\frac{7}{2}$ ppm? Bulatkan persepuluh.
+
+78. Konsentrasi model hipotetis $A(t)=\frac{1}{10}t^2+\frac{1}{2}t+\frac{12}{5}$ ppm. Nilai sekarang dan kapan menjadi $\frac{19}{5}$ ppm? Bulatkan persepuluh.
+
+79. Konsentrasi model hipotetis $A(t)=\frac{1}{5}t^2+\frac{1}{10}t+\frac{5}{2}$ ppm. Nilai sekarang dan kapan menjadi $\frac{41}{10}$ ppm? Bulatkan persepuluh.
+
+80. Konsentrasi model hipotetis $A(t)=\frac{3}{10}t^2+\frac{1}{5}t+\frac{13}{5}$ ppm. Nilai sekarang dan kapan menjadi $\frac{22}{5}$ ppm? Bulatkan persepuluh.
+
+81. Konsentrasi model hipotetis $A(t)=\frac{2}{5}t^2+\frac{3}{10}t+\frac{27}{10}$ ppm. Nilai sekarang dan kapan menjadi $\frac{47}{10}$ ppm? Bulatkan persepuluh.
+
+82. Konsentrasi model hipotetis $A(t)=\frac{1}{10}t^2+\frac{2}{5}t+\frac{14}{5}$ ppm. Nilai sekarang dan kapan menjadi $5$ ppm? Bulatkan persepuluh.
+
+83. Kolam 11 × 4 m, jalur seragam di luar; luas total kolam dan jalur 120 m². Cari lebar jalur.
+
+84. Kolam 12 × 5 m, jalur seragam di luar; luas jalur saja 138 m². Cari lebar jalur.
+
+85. Kolam 13 × 6 m, jalur seragam di luar; luas total kolam dan jalur 294 m². Cari lebar jalur.
+
+86. Kolam 14 × 7 m, jalur seragam di luar; luas jalur saja 46 m². Cari lebar jalur.
+
+87. Kolam 15 × 8 m, jalur seragam di luar; luas total kolam dan jalur 228 m². Cari lebar jalur.
+
+88. Kolam 16 × 9 m, jalur seragam di luar; luas jalur saja 186 m². Cari lebar jalur.
+
+89. Kolam 17 × 10 m, jalur seragam di luar; luas total kolam dan jalur 450 m². Cari lebar jalur.
+
+90. Kolam 18 × 11 m, jalur seragam di luar; luas jalur saja 62 m². Cari lebar jalur.
+
+91. Model kontak sintetis $(2t-5)^2+9=25$. Cari waktu kontak dan selang.
+
+92. Model kontak sintetis $(2t-6)^2+16=36$. Cari waktu kontak dan selang.
+
+93. Model kontak sintetis $(2t-7)^2+25=49$. Cari waktu kontak dan selang.
+
+94. Model kontak sintetis $(2t-8)^2+4=16$. Cari waktu kontak dan selang.
+
+95. Model kontak sintetis $(2t-9)^2+9=25$. Cari waktu kontak dan selang.
+
+96. Model kontak sintetis $(2t-10)^2+16=36$. Cari waktu kontak dan selang.
+
+97. Dua integer negatif berurutan mempunyai produk 90.
+
+98. Cari semua integer $n$ sehingga $3(n+4)n=-9$.
+
+99. Cari integer $n$ sehingga $n(4n+7)=-3$.
+
+100. Benda jatuh dari 144 kaki: $h=144-16t^2$. Tinggi awal dan kapan tanah?
+
+101. Model kontak $(1+t)^2+(2t)^2=(3+t)^2$; cari selang dua kontak dan cek ambang.
+
+102. Model kontak $t^2+4=4$. Berapa lama selang di antara akar?
+
+103. Model kontak $t^2+9=4$.
+
+104. Model $(t+2)^2=t^2+12$; apakah tetap kuadrat?
+
+105. Hitung $(x+6)/((x-2)(x+4))+(x+1)/((x-2)(x-3))$.
+
+106. Selesaikan $\frac{2}{x+4}+\frac3{x-2}=\frac{5x+7}{(x+4)(x-2)}$.
+
+107. Dua pipa mengisi tangki dalam 84 dan 126 detik. Waktu bersama?
+
+108. Gunakan formula $8x^2-2x-5=0$.
+
+109. Gunakan formula $7x^2+3x=0$.
+
+#### 11. Pembahasan latihan
+
+1. Persamaan $p^2-17p+60=0$; harga $5,12$ keduanya di domain, hasil kali akar 60.
+
+2. Persamaan $p^2-19p+78=0$; harga $6,13$ keduanya di domain, hasil kali akar 78.
+
+3. Persamaan $p^2-21p+98=0$; harga $7,14$ keduanya di domain, hasil kali akar 98.
+
+4. Persamaan $p^2-23p+120=0$; harga $8,15$ keduanya di domain, hasil kali akar 120.
+
+5. Persamaan $p^2-25p+144=0$; harga $9,16$ keduanya di domain, hasil kali akar 144.
+
+6. Persamaan $p^2-27p+170=0$; harga $10,17$ keduanya di domain, hasil kali akar 170.
+
+7. Persamaan $p^2-29p+198=0$; harga $11,18$ keduanya di domain, hasil kali akar 198.
+
+8. Persamaan $p^2-31p+228=0$; harga $12,19$ keduanya di domain, hasil kali akar 228.
+
+9. Sekarang 1931. Persamaan target $t^2-13t+30=0$, waktu 3 dan 10 tahun; keduanya nonnegatif.
+
+10. Sekarang 2062. Persamaan target $t^2-15t+44=0$, waktu 4 dan 11 tahun; keduanya nonnegatif.
+
+11. Sekarang 2193. Persamaan target $t^2-17t+60=0$, waktu 5 dan 12 tahun; keduanya nonnegatif.
+
+12. Sekarang 2324. Persamaan target $t^2-19t+78=0$, waktu 6 dan 13 tahun; keduanya nonnegatif.
+
+13. Sekarang 2455. Persamaan target $t^2-21t+98=0$, waktu 7 dan 14 tahun; keduanya nonnegatif.
+
+14. Sekarang 2586. Persamaan target $t^2-23t+120=0$, waktu 8 dan 15 tahun; keduanya nonnegatif.
+
+15. Sekarang 2717. Persamaan target $t^2-25t+144=0$, waktu 9 dan 16 tahun; keduanya nonnegatif.
+
+16. Sekarang 2848. Persamaan target $t^2-27t+170=0$, waktu 10 dan 17 tahun; keduanya nonnegatif.
+
+17. $h(0)=96$, $h(1)=96$ kaki. Akar waktu 3,-2; pilih 3 detik.
+
+18. $h(0)=192$, $h(1)=192$ kaki. Akar waktu 4,-3; pilih 4 detik.
+
+19. $h(0)=80$, $h(1)=128$ kaki. Akar waktu 5,-1; pilih 5 detik.
+
+20. $h(0)=192$, $h(1)=240$ kaki. Akar waktu 6,-2; pilih 6 detik.
+
+21. $h(0)=336$, $h(1)=384$ kaki. Akar waktu 7,-3; pilih 7 detik.
+
+22. $h(0)=128$, $h(1)=224$ kaki. Akar waktu 8,-1; pilih 8 detik.
+
+23. $h(0)=288$, $h(1)=384$ kaki. Akar waktu 9,-2; pilih 9 detik.
+
+24. $h(0)=480$, $h(1)=576$ kaki. Akar waktu 10,-3; pilih 10 detik.
+
+25. $3w^2+2w-33=0$, akar positif 3, panjang 11 cm; cek hasil kali 33.
+
+26. $4w^2+3w-76=0$, akar positif 4, panjang 19 cm; cek hasil kali 76.
+
+27. $2w^2+4w-70=0$, akar positif 5, panjang 14 cm; cek hasil kali 70.
+
+28. $3w^2+1w-114=0$, akar positif 6, panjang 19 cm; cek hasil kali 114.
+
+29. $4w^2+2w-210=0$, akar positif 7, panjang 30 cm; cek hasil kali 210.
+
+30. $2w^2+3w-152=0$, akar positif 8, panjang 19 cm; cek hasil kali 152.
+
+31. $3w^2+4w-279=0$, akar positif 9, panjang 31 cm; cek hasil kali 279.
+
+32. $4w^2+1w-410=0$, akar positif 10, panjang 41 cm; cek hasil kali 410.
+
+33. $w^2=36$, $w=6$, panjang $2$ m. Tolak akar lebar negatif.
+
+34. $w^2=\frac{119}{3}$, $w=\frac{\sqrt{357}}{3}$, panjang $\frac{\sqrt{357}}{7}$ m. Tolak akar lebar negatif.
+
+35. $w^2=44$, $w=2 \sqrt{11}$, panjang $\sqrt{11}$ m. Tolak akar lebar negatif.
+
+36. $w^2=243$, $w=9 \sqrt{3}$, panjang $\sqrt{3}$ m. Tolak akar lebar negatif.
+
+37. $w^2=80$, $w=4 \sqrt{5}$, panjang $\frac{8 \sqrt{5}}{5}$ m. Tolak akar lebar negatif.
+
+38. $w^2=74$, $w=\sqrt{74}$, panjang $\frac{\sqrt{74}}{2}$ m. Tolak akar lebar negatif.
+
+39. $2h^2+3h-44=0$, tinggi 4 cm, alas 11 cm; cek setengah hasil kali.
+
+40. $3h^2+4h-95=0$, tinggi 5 cm, alas 19 cm; cek setengah hasil kali.
+
+41. $1h^2+5h-66=0$, tinggi 6 cm, alas 11 cm; cek setengah hasil kali.
+
+42. $2h^2+2h-112=0$, tinggi 7 cm, alas 16 cm; cek setengah hasil kali.
+
+43. $3h^2+3h-216=0$, tinggi 8 cm, alas 27 cm; cek setengah hasil kali.
+
+44. $1h^2+4h-117=0$, tinggi 9 cm, alas 13 cm; cek setengah hasil kali.
+
+45. $2h^2+5h-250=0$, tinggi 10 cm, alas 25 cm; cek setengah hasil kali.
+
+46. $3h^2+2h-385=0$, tinggi 11 cm, alas 35 cm; cek setengah hasil kali.
+
+47. Akar kecil 3 dan -5, pasangan (3,5) atau (-5,-3); cek produk dan paritas.
+
+48. Akar kecil 4 dan -6, pasangan (4,6) atau (-6,-4); cek produk dan paritas.
+
+49. Akar kecil 5 dan -6, pasangan (5,6) atau (-6,-5); cek produk dan paritas.
+
+50. Akar kecil 9 dan -11, pasangan (9,11) atau (-11,-9); cek produk dan paritas.
+
+51. Akar kecil 10 dan -12, pasangan (10,12) atau (-12,-10); cek produk dan paritas.
+
+52. Akar kecil 8 dan -9, pasangan (8,9) atau (-9,-8); cek produk dan paritas.
+
+53. Akar kecil 15 dan -17, pasangan (15,17) atau (-17,-15); cek produk dan paritas.
+
+54. Akar kecil 16 dan -18, pasangan (16,18) atau (-18,-16); cek produk dan paritas.
+
+55. Akar kecil 11 dan -12, pasangan (11,12) atau (-12,-11); cek produk dan paritas.
+
+56. Akar kecil 21 dan -23, pasangan (21,23) atau (-23,-21); cek produk dan paritas.
+
+57. Akar kecil 22 dan -24, pasangan (22,24) atau (-24,-22); cek produk dan paritas.
+
+58. Akar kecil 14 dan -15, pasangan (14,15) atau (-15,-14); cek produk dan paritas.
+
+59. Persamaan $3n(n+4)=36$; akar 2,-6, keduanya integer.
+
+60. Persamaan $4n(n+5)=96$; akar 3,-8, keduanya integer.
+
+61. Persamaan $5n(n+6)=200$; akar 4,-10, keduanya integer.
+
+62. Persamaan $2n(n+7)=120$; akar 5,-12, keduanya integer.
+
+63. Persamaan $3n(n+3)=162$; akar 6,-9, keduanya integer.
+
+64. Persamaan $4n(n+4)=308$; akar 7,-11, keduanya integer.
+
+65. Persamaan $5n(n+5)=520$; akar 8,-13, keduanya integer.
+
+66. Persamaan $2n(n+6)=270$; akar 9,-15, keduanya integer.
+
+67. $2(s-4)^2=20$, pilih $s=\sqrt{10} + 4$ cm karena $s>4$.
+
+68. $3(s-6)^2=23$, pilih $s=\frac{\sqrt{69}}{3} + 6$ cm karena $s>6$.
+
+69. $4(s-8)^2=26$, pilih $s=\frac{\sqrt{26}}{2} + 8$ cm karena $s>8$.
+
+70. $5(s-10)^2=29$, pilih $s=\frac{\sqrt{145}}{5} + 10$ cm karena $s>10$.
+
+71. $1(s-2)^2=32$, pilih $s=2 + 4 \sqrt{2}$ cm karena $s>2$.
+
+72. $2(s-4)^2=35$, pilih $s=4 + \frac{\sqrt{70}}{2}$ cm karena $s>4$.
+
+73. $3(s-6)^2=38$, pilih $s=\frac{\sqrt{114}}{3} + 6$ cm karena $s>6$.
+
+74. $4(s-8)^2=41$, pilih $s=\frac{\sqrt{41}}{2} + 8$ cm karena $s>8$.
+
+75. Sekarang $\frac{21}{10}$ ppm. Akar sah $- \frac{1}{2} + \frac{\sqrt{17}}{2}$ tahun, sekitar 1.6 tahun; akar negatif di luar domain.
+
+76. Sekarang $\frac{11}{5}$ ppm. Akar sah $- \frac{1}{2} + \frac{\sqrt{129}}{6}$ tahun, sekitar 1.4 tahun; akar negatif di luar domain.
+
+77. Sekarang $\frac{23}{10}$ ppm. Akar sah $- \frac{1}{2} + \frac{\sqrt{13}}{2}$ tahun, sekitar 1.3 tahun; akar negatif di luar domain.
+
+78. Sekarang $\frac{12}{5}$ ppm. Akar sah $2$ tahun, sekitar 2.0 tahun; akar negatif di luar domain.
+
+79. Sekarang $\frac{5}{2}$ ppm. Akar sah $- \frac{1}{4} + \frac{\sqrt{129}}{4}$ tahun, sekitar 2.6 tahun; akar negatif di luar domain.
+
+80. Sekarang $\frac{13}{5}$ ppm. Akar sah $- \frac{1}{3} + \frac{\sqrt{55}}{3}$ tahun, sekitar 2.1 tahun; akar negatif di luar domain.
+
+81. Sekarang $\frac{27}{10}$ ppm. Akar sah $- \frac{3}{8} + \frac{\sqrt{329}}{8}$ tahun, sekitar 1.9 tahun; akar negatif di luar domain.
+
+82. Sekarang $\frac{14}{5}$ ppm. Akar sah $-2 + \sqrt{26}$ tahun, sekitar 3.1 tahun; akar negatif di luar domain.
+
+83. Luas total $( 11+2d)(4+2d)=120$; satu akar positif $d=2$ m. Cek luas target 120.
+
+84. Luas total $( 12+2d)(5+2d)=198$; satu akar positif $d=3$ m. Cek luas target 138.
+
+85. Luas total $( 13+2d)(6+2d)=294$; satu akar positif $d=4$ m. Cek luas target 294.
+
+86. Luas total $( 14+2d)(7+2d)=144$; satu akar positif $d=1$ m. Cek luas target 46.
+
+87. Luas total $( 15+2d)(8+2d)=228$; satu akar positif $d=2$ m. Cek luas target 228.
+
+88. Luas total $( 16+2d)(9+2d)=330$; satu akar positif $d=3$ m. Cek luas target 186.
+
+89. Luas total $( 17+2d)(10+2d)=450$; satu akar positif $d=4$ m. Cek luas target 450.
+
+90. Luas total $( 18+2d)(11+2d)=260$; satu akar positif $d=1$ m. Cek luas target 62.
+
+91. Akar $\frac{1}{2},\frac{9}{2}$, selang $4$ satuan waktu; syarat ambang positif terpenuhi.
+
+92. Akar $3 - \sqrt{5},\sqrt{5} + 3$, selang $2 \sqrt{5}$ satuan waktu; syarat ambang positif terpenuhi.
+
+93. Akar $\frac{7}{2} - \sqrt{6},\sqrt{6} + \frac{7}{2}$, selang $2 \sqrt{6}$ satuan waktu; syarat ambang positif terpenuhi.
+
+94. Akar $4 - \sqrt{3},\sqrt{3} + 4$, selang $2 \sqrt{3}$ satuan waktu; syarat ambang positif terpenuhi.
+
+95. Akar $\frac{5}{2},\frac{13}{2}$, selang $4$ satuan waktu; syarat ambang positif terpenuhi.
+
+96. Akar $5 - \sqrt{5},\sqrt{5} + 5$, selang $2 \sqrt{5}$ satuan waktu; syarat ambang positif terpenuhi.
+
+97. $n(n+1)=90$ memberi $n=9,-10$; hanya pasangan −10,−9 memenuhi negatif.
+
+98. $n^2+4n+3=(n+1)(n+3)=0$; −1,−3.
+
+99. $(4n+3)(n+1)=0$; calon −3/4,−1, hanya −1 integer.
+
+100. 144 kaki, $t=3$ detik, akar −3 bukan waktu sesudah awal.
+
+101. $4t^2-4t-8=0$ memberi $t=-1,2$, ambang $3+t$ positif keduanya. Selang 3 unit.
+
+102. Satu akar 0; dua waktu tidak berbeda, selang 0 pada model tangensi.
+
+103. Tidak ada akar real; model tidak memiliki kontak.
+
+104. Ekspansi $4t+4=12$, linear, $t=2$.
+
+105. $(2x^2+8x-14)/((x-2)(x+4)(x-3))$, $x\ne2,-4,3$.
+
+106. Kalikan LCD: $2x-4+3x+12=5x+7$, yaitu $8=7$, kontradiksi; domain $x\ne-4,2$.
+
+107. $1/84+1/126=5/252$, waktu $252/5$ detik.
+
+108. $\Delta=164$, $x=(1\pm\sqrt{41})/8$.
+
+109. $\Delta=9$, $x=0,-3/7$.
+
+#### 12. Evaluasi penguasaan (25 soal)
+
+1. Model $N(p)=28p-p^2$; harga untuk menjual 180 unit?
+
+2. Apakah target 220 mungkin dalam model $28p-p^2$?
+
+3. Model $P(t)=t^2-18t+8000$. Sekarang dan kapan 7928?
+
+4. Bola $h=80+64t-16t^2$. Cari tinggi awal, saat 1 detik, tanah.
+
+5. Benda jatuh $h=196-16t^2$.
+
+6. Lebar $w$, panjang $2w+5$ cm, luas 52.
+
+7. Panjang 3/5 lebar, luas 60.
+
+8. Segitiga alas 5 cm lebih daripada tinggi, luas 33 cm².
+
+9. Dua integer berurutan produk 306.
+
+10. Dua integer ganjil berurutan produk 195.
+
+11. Dua integer genap berurutan produk 224.
+
+12. Integer negatif berurutan produk 56.
+
+13. $n(2n+7)=-3$ dengan $n$ integer.
+
+14. Karton persegi dipotong sudut 4 cm, volume 144 cm³.
+
+15. Karton sisi potong 3 cm, volume 54 cm³.
+
+16. Model udara hipotetis $A=0.5t^2+0.5t+1$. Kapan $A=4$?
+
+17. Model udara hipotetis $A=0.2t^2+0.1t+3$. Sekarang dan kapan 3.8?
+
+18. Kolam 9 × 13 m, jalur luas 104 m². Lebar?
+
+19. Kolam 6 × 12 m, luas total 112 m². Lebar?
+
+20. Kontak model $(3t-9)^2+16=25$. Selang?
+
+21. Jika persamaan kontak punya satu akar, apakah ada dua waktu berbeda?
+
+22. Mengapa model kuadrat gerak tidak dipakai setelah tumbukan?
+
+23. Selesaikan $1/(x-1)+1/(x+2)=(2x+1)/(x^2+x-2)$.
+
+24. Pipa 45 dan 60 detik. Waktu bersama?
+
+25. Selesaikan $4x^2-4x-3=0$.
+
+#### 13. Pembahasan evaluasi (buka sesudah selesai)
+
+1. $p^2-28p+180=(p-10)(p-18)=0$; 10 dan 18.
+
+2. Tidak, maksimum $14^2=196$.
+
+3. 8000; $t^2-18t+72=(t-6)(t-12)$; 6 dan 12 tahun.
+
+4. 80 dan 128 kaki; akar $t=5,-1$, pilih 5 detik.
+
+5. 196 kaki awal; $t=7/2$ detik ke tanah.
+
+6. $2w^2+5w-52=(w-4)(2w+13)$; $w=4$, panjang 13 cm.
+
+7. Lebar 10, panjang 6 unit.
+
+8. $h(h+5)=66$ memberi tinggi 6 cm, alas 11 cm.
+
+9. 17,18 atau −18,−17.
+
+10. 13,15 atau −15,−13.
+
+11. 14,16 atau −16,−14.
+
+12. −8,−7.
+
+13. $(2n+1)(n+3)=0$; hanya −3 integer.
+
+14. $4(s-8)^2=144$, $s=8\pm6$, pilih 14 cm.
+
+15. $s=6+3\sqrt2$ cm; akar lain tidak dapat membentuk alas positif.
+
+16. $t^2+t-6=0$, pilih 2 tahun.
+
+17. 3 ppm; $2t^2+t-8=0$, pilih $(-1+\sqrt{65})/4\approx1.8$ tahun.
+
+18. $(9+2d)(13+2d)-117=104$, $d^2+11d-26=(d-2)(d+13)$; 2 m.
+
+19. $(6+2d)(12+2d)=112$, $d^2+9d-10=0$, pilih 1 m.
+
+20. $3t-9=\pm3$, $t=2,4$, selang 2 unit.
+
+21. Tidak; akar ulang berarti selang nol pada model tangensi.
+
+22. Asumsi gerak tanpa kontak tidak berlaku setelah tumbukan; perlu model dinamika baru.
+
+23. Identitas pada $x\ne1,-2$; LCD memberi $(x+2)+(x-1)=2x+1$.
+
+24. $1/45+1/60=7/180$, waktu $180/7$ detik.
+
+25. $\Delta=64$, akar $12/8=3/2$ dan $-4/8=-1/2$.
+
+#### 14. Remediasi dan arah berikutnya
+
+Target 22 dari 25. Soal 2,12,13,14,21 dan 22 harus menjelaskan batas atau alasan menerima/menolak kandidat. Kesalahan model diulang dari definisi peubah dan relasi, bukan sekadar formula. Berikutnya grafik kuadrat dan pembacaan titik puncak.
+
+### Bab 4.3 E — Menggambar dan membaca grafik parabola
+
+**Prasyarat:** persamaan kuadrat Bab 4.3 A–D, pasangan koordinat (pengenalan sebelumnya di Basic Math). Geometri koordinat penuh tetap akan dipelajari tersendiri.
+
+#### 1. Perbedaan akar dan grafik
+
+Persamaan $ax^2+bx+c=0$ meminta nilai $x$. Persamaan dua peubah 
+
+$$y=ax^2+bx+c,\quad a\ne0,$$
+
+menetapkan seluruh pasangan $(x,y)$ yang memenuhi relasi. **Graph** (grafik) terkait Yunani *graphein*, menulis atau menggambar. Grafik matematis adalah kumpulan titik, bukan hanya kurva yang tinta atau pikselnya terlihat. **Parabola** dari Yunani *parabolē*, pembandingan atau penerapan; sekarang nama kurva keluarga kuadrat ini. Definisi geometri fokus dan direktriks menyusul di geometri analitik. **Vertex** (titik puncak), dari Latin *vertex*, puncak atau putaran; titik minimum untuk bukaan atas atau maksimum untuk bukaan bawah. **Axis** (sumbu), dari Latin *axis*, poros.
+
+Pernyataan tentang grafik ini berlaku untuk seluruh real bila tidak ada domain tambahan. Grafik model fisik dapat dibatasi ke interval, seperti tinggi bola dari awal hingga tumbukan. Dua nilai akar real adalah dua titik potong sumbu horizontal $(x,0)$, bukan dua titik puncak.
+
+#### 2. Mulai dari tabel $y=x^2$
+
+| $x$ | −3 | −2 | −1 | 0 | 1 | 2 | 3 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| $y$ | 9 | 4 | 1 | 0 | 1 | 4 | 9 |
+
+Langkah menggambar:
+
+1. Gunakan sumbu horizontal $x$, vertikal $y$, skala yang jelas.
+2. Tandai titik $(0,0),(\pm1,1),(\pm2,4),(\pm3,9)$.
+3. Hubungkan dengan kurva halus yang menanjak ke sisi kiri dan kanan, bukan garis potong-potong seperti huruf V.
+4. Periksa simetri: $(-x)^2=x^2$.
+5. Perpanjang secara kualitatif dengan arah bukaan yang benar; kertas hanya menampilkan sebagian grafik.
+
+Titik terendah $(0,0)$ karena $x^2\ge0$ untuk setiap real. $y=-x^2$ adalah pencerminan terhadap sumbu $x$: setiap $(x,y)$ menjadi $(x,-y)$; titik tertinggi 0. Jangan menyebut titik maksimum hanya karena gambar terlihat berakhir di tepi halaman.
+
+#### 3. Translasi dan perubahan skala
+
+**Translation** (translasi) dari Latin *translatio*, membawa melintasi, ialah pergeseran posisi tanpa mengubah bentuk. **Reflection** (refleksi), dari Latin *reflectere*, membelokkan kembali, ialah pencerminan. 
+
+Untuk $f(x)=x^2$:
+
+- $f(x)+k=x^2+k$ memindahkan setiap titik vertikal sejauh $k$. Positif ke atas, negatif ke bawah. Misal $x^2-4$ memiliki vertex $(0,-4)$, titik $(\pm1,-3)$ dan $(\pm2,0)$.
+- $f(x-h)=(x-h)^2$ memindahkan setiap titik horizontal sejauh $h$. Positif ke kanan, negatif ke kiri. Mengapa tanda tampak berlawanan? Titik dasar $x=0$ harus diperoleh dari argumen $x-h=0$, yaitu $x=h$. Bentuk $(x+3)^2$ berpuncak pada $x=-3$, bukan 3.
+- $a f(x)$ mengubah nilai vertikal dengan faktor $a$. Jika $a<0$, refleksi; jika $|a|>1$, tampak lebih sempit pada skala sumbu sama (pada setiap jarak horizontal dari vertex, perubahan vertikal lebih besar); jika $0<|a|<1$, tampak lebih lebar. Ini skala vertikal, bukan perubahan satuan koordinat.
+
+![Empat grafik dengan titik simetris dan puncak, menunjukkan kuadrat dasar, translasi, refleksi dan skala.](books/basic-math/assets/parabola-transformations.svg)
+
+Untuk $y=(x-2)^2+1$, puncak $(2,1)$, titik pada jarak $d=1$: $(1,2),(3,2)$, jarak 2: $(0,5),(4,5)$. Untuk $y=-(x+1)^2+2$, puncak maksimum $(-1,2)$, titik $(-2,1),(0,1)$ dan $(-3,-2),(1,-2)$. Untuk $y=\frac12x^2$, pada $x=\pm2$ nilai $y=2$, bukan 4. Bandingkan $y=2x^2$ pada $\pm2$ memberi 8. 
+
+Pergeseran fraksi juga sama, misal $x^2+3/2$ memberi puncak $(0,3/2)$, bukan $x=3/2$. Jika $a$ negatif dan $k$ negatif, pembukaan tetap ke bawah, puncak turun; tanda $k$ tidak menentukan arah bukaan.
+
+#### 4. Semua bentuk kuadrat memiliki bentuk puncak
+
+Dari identitas melengkapkan kuadrat:
+
+$$ax^2+bx+c=a\left(x+\frac b{2a}\right)^2+c-\frac{b^2}{4a}
+=a(x-h)^2+k,$$
+
+dengan
+
+$$h=-\frac b{2a},\qquad k=c-\frac{b^2}{4a}=-\frac{\Delta}{4a}.$$
+
+Bukti: perluas $a(x-h)^2+k=ax^2-2ahx+ah^2+k$, cocokkan $-2ah=b$ dan $ah^2+k=c$.
+
+Karena kuadrat $(x-h)^2\ge0$, untuk $a>0$ nilai terkecil $k$, dan untuk $a<0$ nilai terbesar $k$. Simetri: nilai pada $h+d$ dan $h-d$ sama yaitu $ad^2+k$. Domain seluruh real; range (himpunan keluaran) $[k,\infty)$ bila bukaan ke atas dan $(-\infty,k]$ bila ke bawah. Jika model membatasi domain, range juga dapat berubah. 
+
+Contoh $y=2x^2-8x+3=2(x-2)^2-5$. Vertex $(2,-5)$, sumbu simetri $x=2$, bukaan ke atas. Titik $x=0$ memberi 3, jadi potong vertikal $(0,3)$. Untuk titik potong horizontal selesaikan $2(x-2)^2=5$, $x=2\pm\sqrt{5/2}$. Tabel simetris:
+
+| $x$ | 0 | 1 | 2 | 3 | 4 |
+|---|---:|---:|---:|---:|---:|
+| $y$ | 3 | −3 | −5 | −3 | 3 |
+
+Perhatikan baik bentuk puncak maupun diskriminan memberi informasi sama: $\Delta=64-24=40>0$, dua akar. 
+
+Contoh $y=-3x^2+6x-5=-3(x-1)^2-2$. Seluruh nilai $\le-2$, sehingga tidak memotong sumbu $x$. $\Delta=36-60=-24$; tidak ada akar real. Jika $y=-(x-2)^2$, puncak tepat di sumbu horizontal; hanya satu titik potong.
+
+#### 5. Membaca grafik balik menjadi persamaan
+
+Jika diketahui puncak $(h,k)$, tulis $y=a(x-h)^2+k$. Diperlukan setidaknya satu titik selain puncak untuk menentukan $a$, kecuali skala sudah diketahui. 
+
+Contoh puncak $(1,-3)$ dan titik $(3,5)$: $5=4a-3$, $a=2$. Persamaan $y=2(x-1)^2-3$. Jika titik lain tertera $(-1,5)$, ia memperkuat simetri. Jika data ternyata tidak cocok, jangan memaksa bentuk; periksa skala dan label.
+
+Soal balik asli berikut menampilkan titik puncak merah dan titik simetris biru. Baca kisi dengan sumbu dan angka, bukan menebak dari posisi piksel.
+
+![Empat grafik untuk menentukan persamaan; koordinat puncak dan dua titik simetris tertera pada kisi.](books/basic-math/assets/parabola-inverse-practice.svg)
+
+1. Grafik I: puncak $(0,-2)$ dan titik $(1,-1)$. Cari $a$.
+2. Grafik II: puncak $(-2,1)$ dan $(-1,2)$.
+3. Grafik III: puncak $(1,0)$ dan $(2,-1)$.
+4. Grafik IV: puncak $(2,3)$ dan $(3,2)$.
+
+Kunci: I $y=x^2-2$; II $y=(x+2)^2+1$; III $y=-(x-1)^2$; IV $y=-(x-2)^2+3$. Dalam setiap kasus, selisih $y-k$ pada jarak 1 tepat $a$.
+
+Sumber 10.396 menunjukkan kurva menurun dengan titik simetris sekitar $x=-2$ dan puncak pada sumbu $x$, tetapi label puncaknya terbaca $(0,-2)$; konsistensi titik yang diplot mengharuskan $(-2,0)$. Pelajaran: koordinat berurutan tidak dapat ditukar, dan gambar harus dicek melalui relasi simetri.
+
+#### 6. Lima review sumber
+
+- $(x^{-3}y^4)^{-2}(x^{-2}y^3)^3=y$ dengan $x,y\ne0$; eksponen $x$ menjadi $6-6=0$, $y$ menjadi $-8+9=1$.
+- $u^2-u-56=(u-8)(u+7)$.
+- $\frac2{x-4}+\frac3{x+4}+\frac{20}{x^2-16}=\frac{5x+16}{x^2-16}$, $x\ne\pm4$.
+- Rasionalisasi $3/(5+\sqrt2)=3(5-\sqrt2)/23$.
+- „Lima ditambahkan pada integer, jumlah dikali 2, lalu dikali integer semula menghasilkan −12.” Persamaan $2n(n+5)=-12$, $n^2+5n+6=(n+2)(n+3)=0$, akar −2 dan −3. Keduanya integer dan memenuhi.
+
+Kredit: R2 Ellis–Burzynski §10.8 hlm. 774–787, jawaban 806–811. Tabel, dua arah bukaan, translasi vertikal/horizontal/invers, pergeseran pecahan, skala, tebakan persamaan dari grafik, kelima review. Ilustrasi vektor dan semua soal baru; generalisasi bentuk vertex dan diskriminan diturunkan dari Bab 4.3 C (R1 Bab 4), bukan klaim seluruh geometri parabola telah ditulis.
+
+#### 7. Latihan bertingkat (59 soal)
+
+Untuk 1–32, buat tabel lima titik simetris dan gambar kurva dengan skala jelas. 33–48, cari persamaan dari puncak dan titik lain, lalu gambar ulang. 49–52, baca empat panel pada ilustrasi grafik balik. Sisanya uji konsep dan review. Kunci mencantumkan cukup titik untuk merekonstruksi kurva; gambar tidak harus sama ukuran dengan ilustrasi selama skala dan relasi benar.
+
+1. Gambarkan $y=2 - \left(x + 2\right)^{2}$. Tentukan puncak, arah, sumbu, range dan titik potong.
+
+2. Gambarkan $y=2 \left(x - 3\right)^{2} - 3$. Tentukan puncak, arah, sumbu, range dan titik potong.
+
+3. Gambarkan $y=- 2 x^{2} - 16 x - 34$. Tentukan puncak, arah, sumbu, range dan titik potong.
+
+4. Gambarkan $y=\frac{x^{2}}{2} + 5$. Tentukan puncak, arah, sumbu, range dan titik potong.
+
+5. Gambarkan $y=\frac{\left(x + 1\right)^{2}}{3}$. Tentukan puncak, arah, sumbu, range dan titik potong.
+
+6. Gambarkan $y=- \frac{x^{2}}{2} + 2 x - \frac{5}{2}$. Tentukan puncak, arah, sumbu, range dan titik potong.
+
+7. Gambarkan $y=\left(x + 3\right)^{2} - 2$. Tentukan puncak, arah, sumbu, range dan titik potong.
+
+8. Gambarkan $y=3 - x^{2}$. Tentukan puncak, arah, sumbu, range dan titik potong.
+
+9. Gambarkan $y=2 x^{2} + 20 x + 52$. Tentukan puncak, arah, sumbu, range dan titik potong.
+
+10. Gambarkan $y=- 2 \left(x - 1\right)^{2}$. Tentukan puncak, arah, sumbu, range dan titik potong.
+
+11. Gambarkan $y=\frac{\left(x + 2\right)^{2}}{2} - 6$. Tentukan puncak, arah, sumbu, range dan titik potong.
+
+12. Gambarkan $y=\frac{x^{2}}{3} + \frac{1}{2}$. Tentukan puncak, arah, sumbu, range dan titik potong.
+
+13. Gambarkan $y=2 - \frac{\left(x + 4\right)^{2}}{2}$. Tentukan puncak, arah, sumbu, range dan titik potong.
+
+14. Gambarkan $y=\left(x - 5\right)^{2} - 3$. Tentukan puncak, arah, sumbu, range dan titik potong.
+
+15. Gambarkan $y=- x^{2} - 2 x - 1$. Tentukan puncak, arah, sumbu, range dan titik potong.
+
+16. Gambarkan $y=2 x^{2} + 5$. Tentukan puncak, arah, sumbu, range dan titik potong.
+
+17. Gambarkan $y=6 - 2 \left(x + 3\right)^{2}$. Tentukan puncak, arah, sumbu, range dan titik potong.
+
+18. Gambarkan $y=\frac{x^{2}}{2} - 4 x + \frac{15}{2}$. Tentukan puncak, arah, sumbu, range dan titik potong.
+
+19. Gambarkan $y=\frac{\left(x + 5\right)^{2}}{3} - 2$. Tentukan puncak, arah, sumbu, range dan titik potong.
+
+20. Gambarkan $y=- \frac{x^{2}}{2}$. Tentukan puncak, arah, sumbu, range dan titik potong.
+
+21. Gambarkan $y=x^{2} + 4 x + 6$. Tentukan puncak, arah, sumbu, range dan titik potong.
+
+22. Gambarkan $y=- \left(x - 3\right)^{2} - 5$. Tentukan puncak, arah, sumbu, range dan titik potong.
+
+23. Gambarkan $y=2 \left(x + 4\right)^{2} - 6$. Tentukan puncak, arah, sumbu, range dan titik potong.
+
+24. Gambarkan $y=\frac{1}{2} - 2 x^{2}$. Tentukan puncak, arah, sumbu, range dan titik potong.
+
+25. Gambarkan $y=\frac{\left(x + 1\right)^{2}}{2}$. Tentukan puncak, arah, sumbu, range dan titik potong.
+
+26. Gambarkan $y=\frac{\left(x - 2\right)^{2}}{3} - 3$. Tentukan puncak, arah, sumbu, range dan titik potong.
+
+27. Gambarkan $y=- \frac{x^{2}}{2} - 3 x - \frac{13}{2}$. Tentukan puncak, arah, sumbu, range dan titik potong.
+
+28. Gambarkan $y=x^{2} + 5$. Tentukan puncak, arah, sumbu, range dan titik potong.
+
+29. Gambarkan $y=6 - \left(x + 5\right)^{2}$. Tentukan puncak, arah, sumbu, range dan titik potong.
+
+30. Gambarkan $y=2 x^{2} - 4 x + 2$. Tentukan puncak, arah, sumbu, range dan titik potong.
+
+31. Gambarkan $y=- 2 \left(x + 2\right)^{2} - 2$. Tentukan puncak, arah, sumbu, range dan titik potong.
+
+32. Gambarkan $y=\frac{x^{2}}{2} + 3$. Tentukan puncak, arah, sumbu, range dan titik potong.
+
+33. Grafik berpuncak $(-2,-1)$ dan melalui $(0,-13)$. Tentukan persamaan.
+
+34. Grafik berpuncak $(-1,0)$ dan melalui $(2,\frac{9}{2})$. Tentukan persamaan.
+
+35. Grafik berpuncak $(0,1)$ dan melalui $(1,\frac{2}{3})$. Tentukan persamaan.
+
+36. Grafik berpuncak $(1,2)$ dan melalui $(3,6)$. Tentukan persamaan.
+
+37. Grafik berpuncak $(2,-2)$ dan melalui $(5,-11)$. Tentukan persamaan.
+
+38. Grafik berpuncak $(3,-1)$ dan melalui $(4,1)$. Tentukan persamaan.
+
+39. Grafik berpuncak $(-3,0)$ dan melalui $(-1,-12)$. Tentukan persamaan.
+
+40. Grafik berpuncak $(-2,1)$ dan melalui $(1,\frac{11}{2})$. Tentukan persamaan.
+
+41. Grafik berpuncak $(-1,2)$ dan melalui $(0,\frac{5}{3})$. Tentukan persamaan.
+
+42. Grafik berpuncak $(0,-2)$ dan melalui $(2,2)$. Tentukan persamaan.
+
+43. Grafik berpuncak $(1,-1)$ dan melalui $(4,-10)$. Tentukan persamaan.
+
+44. Grafik berpuncak $(2,0)$ dan melalui $(3,2)$. Tentukan persamaan.
+
+45. Grafik berpuncak $(3,1)$ dan melalui $(5,-11)$. Tentukan persamaan.
+
+46. Grafik berpuncak $(-3,2)$ dan melalui $(0,\frac{13}{2})$. Tentukan persamaan.
+
+47. Grafik berpuncak $(-2,-2)$ dan melalui $(-1,- \frac{7}{3})$. Tentukan persamaan.
+
+48. Grafik berpuncak $(-1,-1)$ dan melalui $(1,3)$. Tentukan persamaan.
+
+49. Pada gambar latihan balik, tentukan persamaan Grafik I dari puncak dan titik lain.
+
+50. Pada gambar latihan balik, tentukan persamaan Grafik II.
+
+51. Pada gambar latihan balik, tentukan persamaan Grafik III.
+
+52. Pada gambar latihan balik, tentukan persamaan Grafik IV.
+
+53. Mana lebih lebar pada skala sama: $y=4x^2$ atau $y=x^2/4$? Jelaskan.
+
+54. Apakah puncak saja cukup untuk menentukan setiap parabola?
+
+55. Sederhanakan $(x^{-5}y^2)^{-2}(x^{-3}y^3)^3$.
+
+56. Faktorkan $u^2-3u-40$.
+
+57. Hitung $2/(x-5)+4/(x+5)+22/(x^2-25)$.
+
+58. Rasionalisasi $5/(6+\sqrt3)$.
+
+59. Tambahkan 6 pada integer, hasilnya dikali 2 dan dikali integer awal sama dengan −16.
+
+#### 8. Pembahasan latihan
+
+1. Bentuk puncak $2 - \left(x + 2\right)^{2}$, puncak $(-2,2)$, sumbu $x=-2$, buka bawah, range $\left(-\infty, 2\right]$. Titik simetris $(-4,-2), (-3,1), (-2,2), (-1,1), (0,-2)$. Potong vertikal $(0,-2)$, akar $\left\{-2 - \sqrt{2}, -2 + \sqrt{2}\right\}$.
+
+2. Bentuk puncak $2 \left(x - 3\right)^{2} - 3$, puncak $(3,-3)$, sumbu $x=3$, buka atas, range $\left[-3, \infty\right)$. Titik simetris $(1,5), (2,-1), (3,-3), (4,-1), (5,5)$. Potong vertikal $(0,15)$, akar $\left\{3 - \frac{\sqrt{6}}{2}, \frac{\sqrt{6}}{2} + 3\right\}$.
+
+3. Bentuk puncak $- 2 \left(x + 4\right)^{2} - 2$, puncak $(-4,-2)$, sumbu $x=-4$, buka bawah, range $\left(-\infty, -2\right]$. Titik simetris $(-6,-10), (-5,-4), (-4,-2), (-3,-4), (-2,-10)$. Potong vertikal $(0,-34)$, akar $\emptyset$.
+
+4. Bentuk puncak $\frac{x^{2}}{2} + 5$, puncak $(0,5)$, sumbu $x=0$, buka atas, range $\left[5, \infty\right)$. Titik simetris $(-2,7), (-1,\frac{11}{2}), (0,5), (1,\frac{11}{2}), (2,7)$. Potong vertikal $(0,5)$, akar $\emptyset$.
+
+5. Bentuk puncak $\frac{\left(x + 1\right)^{2}}{3}$, puncak $(-1,0)$, sumbu $x=-1$, buka atas, range $\left[0, \infty\right)$. Titik simetris $(-3,\frac{4}{3}), (-2,\frac{1}{3}), (-1,0), (0,\frac{1}{3}), (1,\frac{4}{3})$. Potong vertikal $(0,\frac{1}{3})$, akar $\left\{-1\right\}$.
+
+6. Bentuk puncak $- \frac{\left(x - 2\right)^{2}}{2} - \frac{1}{2}$, puncak $(2,- \frac{1}{2})$, sumbu $x=2$, buka bawah, range $\left(-\infty, - \frac{1}{2}\right]$. Titik simetris $(0,- \frac{5}{2}), (1,-1), (2,- \frac{1}{2}), (3,-1), (4,- \frac{5}{2})$. Potong vertikal $(0,- \frac{5}{2})$, akar $\emptyset$.
+
+7. Bentuk puncak $\left(x + 3\right)^{2} - 2$, puncak $(-3,-2)$, sumbu $x=-3$, buka atas, range $\left[-2, \infty\right)$. Titik simetris $(-5,2), (-4,-1), (-3,-2), (-2,-1), (-1,2)$. Potong vertikal $(0,7)$, akar $\left\{-3 - \sqrt{2}, -3 + \sqrt{2}\right\}$.
+
+8. Bentuk puncak $3 - x^{2}$, puncak $(0,3)$, sumbu $x=0$, buka bawah, range $\left(-\infty, 3\right]$. Titik simetris $(-2,-1), (-1,2), (0,3), (1,2), (2,-1)$. Potong vertikal $(0,3)$, akar $\left\{- \sqrt{3}, \sqrt{3}\right\}$.
+
+9. Bentuk puncak $2 \left(x + 5\right)^{2} + 2$, puncak $(-5,2)$, sumbu $x=-5$, buka atas, range $\left[2, \infty\right)$. Titik simetris $(-7,10), (-6,4), (-5,2), (-4,4), (-3,10)$. Potong vertikal $(0,52)$, akar $\emptyset$.
+
+10. Bentuk puncak $- 2 \left(x - 1\right)^{2}$, puncak $(1,0)$, sumbu $x=1$, buka bawah, range $\left(-\infty, 0\right]$. Titik simetris $(-1,-8), (0,-2), (1,0), (2,-2), (3,-8)$. Potong vertikal $(0,-2)$, akar $\left\{1\right\}$.
+
+11. Bentuk puncak $\frac{\left(x + 2\right)^{2}}{2} - 6$, puncak $(-2,-6)$, sumbu $x=-2$, buka atas, range $\left[-6, \infty\right)$. Titik simetris $(-4,-4), (-3,- \frac{11}{2}), (-2,-6), (-1,- \frac{11}{2}), (0,-4)$. Potong vertikal $(0,-4)$, akar $\left\{-2 + 2 \sqrt{3}, - 2 \sqrt{3} - 2\right\}$.
+
+12. Bentuk puncak $\frac{x^{2}}{3} + \frac{1}{2}$, puncak $(0,\frac{1}{2})$, sumbu $x=0$, buka atas, range $\left[\frac{1}{2}, \infty\right)$. Titik simetris $(-2,\frac{11}{6}), (-1,\frac{5}{6}), (0,\frac{1}{2}), (1,\frac{5}{6}), (2,\frac{11}{6})$. Potong vertikal $(0,\frac{1}{2})$, akar $\emptyset$.
+
+13. Bentuk puncak $2 - \frac{\left(x + 4\right)^{2}}{2}$, puncak $(-4,2)$, sumbu $x=-4$, buka bawah, range $\left(-\infty, 2\right]$. Titik simetris $(-6,0), (-5,\frac{3}{2}), (-4,2), (-3,\frac{3}{2}), (-2,0)$. Potong vertikal $(0,-6)$, akar $\left\{-6, -2\right\}$.
+
+14. Bentuk puncak $\left(x - 5\right)^{2} - 3$, puncak $(5,-3)$, sumbu $x=5$, buka atas, range $\left[-3, \infty\right)$. Titik simetris $(3,1), (4,-2), (5,-3), (6,-2), (7,1)$. Potong vertikal $(0,22)$, akar $\left\{5 - \sqrt{3}, \sqrt{3} + 5\right\}$.
+
+15. Bentuk puncak $- \left(x + 1\right)^{2}$, puncak $(-1,0)$, sumbu $x=-1$, buka bawah, range $\left(-\infty, 0\right]$. Titik simetris $(-3,-4), (-2,-1), (-1,0), (0,-1), (1,-4)$. Potong vertikal $(0,-1)$, akar $\left\{-1\right\}$.
+
+16. Bentuk puncak $2 x^{2} + 5$, puncak $(0,5)$, sumbu $x=0$, buka atas, range $\left[5, \infty\right)$. Titik simetris $(-2,13), (-1,7), (0,5), (1,7), (2,13)$. Potong vertikal $(0,5)$, akar $\emptyset$.
+
+17. Bentuk puncak $6 - 2 \left(x + 3\right)^{2}$, puncak $(-3,6)$, sumbu $x=-3$, buka bawah, range $\left(-\infty, 6\right]$. Titik simetris $(-5,-2), (-4,4), (-3,6), (-2,4), (-1,-2)$. Potong vertikal $(0,-12)$, akar $\left\{-3 - \sqrt{3}, -3 + \sqrt{3}\right\}$.
+
+18. Bentuk puncak $\frac{\left(x - 4\right)^{2}}{2} - \frac{1}{2}$, puncak $(4,- \frac{1}{2})$, sumbu $x=4$, buka atas, range $\left[- \frac{1}{2}, \infty\right)$. Titik simetris $(2,\frac{3}{2}), (3,0), (4,- \frac{1}{2}), (5,0), (6,\frac{3}{2})$. Potong vertikal $(0,\frac{15}{2})$, akar $\left\{3, 5\right\}$.
+
+19. Bentuk puncak $\frac{\left(x + 5\right)^{2}}{3} - 2$, puncak $(-5,-2)$, sumbu $x=-5$, buka atas, range $\left[-2, \infty\right)$. Titik simetris $(-7,- \frac{2}{3}), (-6,- \frac{5}{3}), (-5,-2), (-4,- \frac{5}{3}), (-3,- \frac{2}{3})$. Potong vertikal $(0,\frac{19}{3})$, akar $\left\{-5 - \sqrt{6}, -5 + \sqrt{6}\right\}$.
+
+20. Bentuk puncak $- \frac{x^{2}}{2}$, puncak $(0,0)$, sumbu $x=0$, buka bawah, range $\left(-\infty, 0\right]$. Titik simetris $(-2,-2), (-1,- \frac{1}{2}), (0,0), (1,- \frac{1}{2}), (2,-2)$. Potong vertikal $(0,0)$, akar $\left\{0\right\}$.
+
+21. Bentuk puncak $\left(x + 2\right)^{2} + 2$, puncak $(-2,2)$, sumbu $x=-2$, buka atas, range $\left[2, \infty\right)$. Titik simetris $(-4,6), (-3,3), (-2,2), (-1,3), (0,6)$. Potong vertikal $(0,6)$, akar $\emptyset$.
+
+22. Bentuk puncak $- \left(x - 3\right)^{2} - 5$, puncak $(3,-5)$, sumbu $x=3$, buka bawah, range $\left(-\infty, -5\right]$. Titik simetris $(1,-9), (2,-6), (3,-5), (4,-6), (5,-9)$. Potong vertikal $(0,-14)$, akar $\emptyset$.
+
+23. Bentuk puncak $2 \left(x + 4\right)^{2} - 6$, puncak $(-4,-6)$, sumbu $x=-4$, buka atas, range $\left[-6, \infty\right)$. Titik simetris $(-6,2), (-5,-4), (-4,-6), (-3,-4), (-2,2)$. Potong vertikal $(0,26)$, akar $\left\{-4 - \sqrt{3}, -4 + \sqrt{3}\right\}$.
+
+24. Bentuk puncak $\frac{1}{2} - 2 x^{2}$, puncak $(0,\frac{1}{2})$, sumbu $x=0$, buka bawah, range $\left(-\infty, \frac{1}{2}\right]$. Titik simetris $(-2,- \frac{15}{2}), (-1,- \frac{3}{2}), (0,\frac{1}{2}), (1,- \frac{3}{2}), (2,- \frac{15}{2})$. Potong vertikal $(0,\frac{1}{2})$, akar $\left\{- \frac{1}{2}, \frac{1}{2}\right\}$.
+
+25. Bentuk puncak $\frac{\left(x + 1\right)^{2}}{2}$, puncak $(-1,0)$, sumbu $x=-1$, buka atas, range $\left[0, \infty\right)$. Titik simetris $(-3,2), (-2,\frac{1}{2}), (-1,0), (0,\frac{1}{2}), (1,2)$. Potong vertikal $(0,\frac{1}{2})$, akar $\left\{-1\right\}$.
+
+26. Bentuk puncak $\frac{\left(x - 2\right)^{2}}{3} - 3$, puncak $(2,-3)$, sumbu $x=2$, buka atas, range $\left[-3, \infty\right)$. Titik simetris $(0,- \frac{5}{3}), (1,- \frac{8}{3}), (2,-3), (3,- \frac{8}{3}), (4,- \frac{5}{3})$. Potong vertikal $(0,- \frac{5}{3})$, akar $\left\{-1, 5\right\}$.
+
+27. Bentuk puncak $- \frac{\left(x + 3\right)^{2}}{2} - 2$, puncak $(-3,-2)$, sumbu $x=-3$, buka bawah, range $\left(-\infty, -2\right]$. Titik simetris $(-5,-4), (-4,- \frac{5}{2}), (-3,-2), (-2,- \frac{5}{2}), (-1,-4)$. Potong vertikal $(0,- \frac{13}{2})$, akar $\emptyset$.
+
+28. Bentuk puncak $x^{2} + 5$, puncak $(0,5)$, sumbu $x=0$, buka atas, range $\left[5, \infty\right)$. Titik simetris $(-2,9), (-1,6), (0,5), (1,6), (2,9)$. Potong vertikal $(0,5)$, akar $\emptyset$.
+
+29. Bentuk puncak $6 - \left(x + 5\right)^{2}$, puncak $(-5,6)$, sumbu $x=-5$, buka bawah, range $\left(-\infty, 6\right]$. Titik simetris $(-7,2), (-6,5), (-5,6), (-4,5), (-3,2)$. Potong vertikal $(0,-19)$, akar $\left\{-5 - \sqrt{6}, -5 + \sqrt{6}\right\}$.
+
+30. Bentuk puncak $2 \left(x - 1\right)^{2}$, puncak $(1,0)$, sumbu $x=1$, buka atas, range $\left[0, \infty\right)$. Titik simetris $(-1,8), (0,2), (1,0), (2,2), (3,8)$. Potong vertikal $(0,2)$, akar $\left\{1\right\}$.
+
+31. Bentuk puncak $- 2 \left(x + 2\right)^{2} - 2$, puncak $(-2,-2)$, sumbu $x=-2$, buka bawah, range $\left(-\infty, -2\right]$. Titik simetris $(-4,-10), (-3,-4), (-2,-2), (-1,-4), (0,-10)$. Potong vertikal $(0,-10)$, akar $\emptyset$.
+
+32. Bentuk puncak $\frac{x^{2}}{2} + 3$, puncak $(0,3)$, sumbu $x=0$, buka atas, range $\left[3, \infty\right)$. Titik simetris $(-2,5), (-1,\frac{7}{2}), (0,3), (1,\frac{7}{2}), (2,5)$. Potong vertikal $(0,3)$, akar $\emptyset$.
+
+33. $a=(-13-(-1))/(0-(-2))^2=-3$, jadi $y=- 3 \left(x + 2\right)^{2} - 1$.
+
+34. $a=(\frac{9}{2}-(0))/(2-(-1))^2=\frac{1}{2}$, jadi $y=\frac{\left(x + 1\right)^{2}}{2}$.
+
+35. $a=(\frac{2}{3}-(1))/(1-(0))^2=- \frac{1}{3}$, jadi $y=1 - \frac{x^{2}}{3}$.
+
+36. $a=(6-(2))/(3-(1))^2=1$, jadi $y=\left(x - 1\right)^{2} + 2$.
+
+37. $a=(-11-(-2))/(5-(2))^2=-1$, jadi $y=- \left(x - 2\right)^{2} - 2$.
+
+38. $a=(1-(-1))/(4-(3))^2=2$, jadi $y=2 \left(x - 3\right)^{2} - 1$.
+
+39. $a=(-12-(0))/(-1-(-3))^2=-3$, jadi $y=- 3 \left(x + 3\right)^{2}$.
+
+40. $a=(\frac{11}{2}-(1))/(1-(-2))^2=\frac{1}{2}$, jadi $y=\frac{\left(x + 2\right)^{2}}{2} + 1$.
+
+41. $a=(\frac{5}{3}-(2))/(0-(-1))^2=- \frac{1}{3}$, jadi $y=2 - \frac{\left(x + 1\right)^{2}}{3}$.
+
+42. $a=(2-(-2))/(2-(0))^2=1$, jadi $y=x^{2} - 2$.
+
+43. $a=(-10-(-1))/(4-(1))^2=-1$, jadi $y=- \left(x - 1\right)^{2} - 1$.
+
+44. $a=(2-(0))/(3-(2))^2=2$, jadi $y=2 \left(x - 2\right)^{2}$.
+
+45. $a=(-11-(1))/(5-(3))^2=-3$, jadi $y=1 - 3 \left(x - 3\right)^{2}$.
+
+46. $a=(\frac{13}{2}-(2))/(0-(-3))^2=\frac{1}{2}$, jadi $y=\frac{\left(x + 3\right)^{2}}{2} + 2$.
+
+47. $a=(- \frac{7}{3}-(-2))/(-1-(-2))^2=- \frac{1}{3}$, jadi $y=- \frac{\left(x + 2\right)^{2}}{3} - 2$.
+
+48. $a=(3-(-1))/(1-(-1))^2=1$, jadi $y=\left(x + 1\right)^{2} - 1$.
+
+49. $y=x^2-2$ karena $h=0,k=-2,a=1$.
+
+50. $y=(x+2)^2+1$, puncak $(-2,1)$ dan $a=1$.
+
+51. $y=-(x-1)^2$, puncak $(1,0)$ dan $a=-1$.
+
+52. $y=-(x-2)^2+3$, puncak $(2,3)$, $a=-1$.
+
+53. $y=x^2/4$ lebih lebar; saat $x=2$, nilai 1 dibanding 16. Untuk tinggi yang sama, jarak horizontal lebih besar.
+
+54. Tidak, $y=a(x-h)^2+k$ masih punya parameter $a\ne0$. Butuh titik lain atau skala yang ditetapkan.
+
+55. $xy^5$, $x,y\ne0$ karena pangkat negatif dan invers pada bentuk asal.
+
+56. $(u-8)(u+5)$.
+
+57. $(6x+12)/(x^2-25)$, $x\ne\pm5$.
+
+58. $5(6-\sqrt3)/33$.
+
+59. $2n(n+6)=-16$ memberi $(n+2)(n+4)=0$, $n=-2,-4$.
+
+#### 9. Evaluasi penguasaan (25 soal)
+
+1. Gambarkan $y=- 2 x^{2} - 4 x - \frac{7}{2}$. Tentukan puncak, arah, sumbu, range dan titik potong.
+
+2. Gambarkan $y=\frac{x^{2}}{3} - 1$. Tentukan puncak, arah, sumbu, range dan titik potong.
+
+3. Gambarkan $y=- x^{2} + 2 x - \frac{3}{2}$. Tentukan puncak, arah, sumbu, range dan titik potong.
+
+4. Gambarkan $y=x^{2} - 4 x + 4$. Tentukan puncak, arah, sumbu, range dan titik potong.
+
+5. Gambarkan $y=- 2 x^{2} + 12 x - \frac{35}{2}$. Tentukan puncak, arah, sumbu, range dan titik potong.
+
+6. Gambarkan $y=\frac{x^{2}}{3} + \frac{4 x}{3} + \frac{7}{3}$. Tentukan puncak, arah, sumbu, range dan titik potong.
+
+7. Gambarkan $y=- x^{2} - 2 x + \frac{1}{2}$. Tentukan puncak, arah, sumbu, range dan titik potong.
+
+8. Gambarkan $y=x^{2} + 2$. Tentukan puncak, arah, sumbu, range dan titik potong.
+
+9. Gambarkan $y=- 2 x^{2} + 4 x - 4$. Tentukan puncak, arah, sumbu, range dan titik potong.
+
+10. Gambarkan $y=\frac{x^{2}}{3} - \frac{4 x}{3} - \frac{1}{6}$. Tentukan puncak, arah, sumbu, range dan titik potong.
+
+11. Gambarkan $y=- x^{2} + 6 x - 10$. Tentukan puncak, arah, sumbu, range dan titik potong.
+
+12. Gambarkan $y=x^{2} + 4 x + \frac{7}{2}$. Tentukan puncak, arah, sumbu, range dan titik potong.
+
+13. Gambarkan $y=- 2 x^{2} - 4 x - 2$. Tentukan puncak, arah, sumbu, range dan titik potong.
+
+14. Gambarkan $y=\frac{x^{2}}{3} + \frac{1}{2}$. Tentukan puncak, arah, sumbu, range dan titik potong.
+
+15. Gambarkan $y=- x^{2} + 2 x$. Tentukan puncak, arah, sumbu, range dan titik potong.
+
+16. Gambarkan $y=x^{2} - 4 x + \frac{11}{2}$. Tentukan puncak, arah, sumbu, range dan titik potong.
+
+17. Gambarkan $y=- 2 x^{2} + 12 x - 16$. Tentukan puncak, arah, sumbu, range dan titik potong.
+
+18. Gambarkan $y=\frac{x^{2}}{3} + \frac{4 x}{3} - \frac{2}{3}$. Tentukan puncak, arah, sumbu, range dan titik potong.
+
+19. Buktikan rumus puncak $h=-b/(2a)$.
+
+20. Dari Grafik II pada gambar, ubah agar puncak berada 3 satuan lebih atas. Persamaan baru?
+
+21. Dari Grafik III pada gambar, pindah dua satuan ke kiri. Persamaan baru?
+
+22. Diketahui vertex $(2,-3)$ dan titik $(4,5)$. Persamaan?
+
+23. Apakah $y=(x-3)^2+2$ memotong sumbu $x$?
+
+24. Apakah $y=-2(x+1)^2$ memiliki dua akar real berbeda?
+
+25. Mengapa kurva model tinggi bola dibatasi, walaupun fungsi kuadrat terdefinisi untuk semua real?
+
+#### 10. Pembahasan evaluasi (buka sesudah selesai)
+
+1. Bentuk puncak $- 2 \left(x + 1\right)^{2} - \frac{3}{2}$, puncak $(-1,- \frac{3}{2})$, sumbu $x=-1$, buka bawah, range $\left(-\infty, - \frac{3}{2}\right]$. Titik simetris $(-3,- \frac{19}{2}), (-2,- \frac{7}{2}), (-1,- \frac{3}{2}), (0,- \frac{7}{2}), (1,- \frac{19}{2})$. Potong vertikal $(0,- \frac{7}{2})$, akar $\emptyset$.
+
+2. Bentuk puncak $\frac{x^{2}}{3} - 1$, puncak $(0,-1)$, sumbu $x=0$, buka atas, range $\left[-1, \infty\right)$. Titik simetris $(-2,\frac{1}{3}), (-1,- \frac{2}{3}), (0,-1), (1,- \frac{2}{3}), (2,\frac{1}{3})$. Potong vertikal $(0,-1)$, akar $\left\{- \sqrt{3}, \sqrt{3}\right\}$.
+
+3. Bentuk puncak $- \left(x - 1\right)^{2} - \frac{1}{2}$, puncak $(1,- \frac{1}{2})$, sumbu $x=1$, buka bawah, range $\left(-\infty, - \frac{1}{2}\right]$. Titik simetris $(-1,- \frac{9}{2}), (0,- \frac{3}{2}), (1,- \frac{1}{2}), (2,- \frac{3}{2}), (3,- \frac{9}{2})$. Potong vertikal $(0,- \frac{3}{2})$, akar $\emptyset$.
+
+4. Bentuk puncak $\left(x - 2\right)^{2}$, puncak $(2,0)$, sumbu $x=2$, buka atas, range $\left[0, \infty\right)$. Titik simetris $(0,4), (1,1), (2,0), (3,1), (4,4)$. Potong vertikal $(0,4)$, akar $\left\{2\right\}$.
+
+5. Bentuk puncak $\frac{1}{2} - 2 \left(x - 3\right)^{2}$, puncak $(3,\frac{1}{2})$, sumbu $x=3$, buka bawah, range $\left(-\infty, \frac{1}{2}\right]$. Titik simetris $(1,- \frac{15}{2}), (2,- \frac{3}{2}), (3,\frac{1}{2}), (4,- \frac{3}{2}), (5,- \frac{15}{2})$. Potong vertikal $(0,- \frac{35}{2})$, akar $\left\{\frac{5}{2}, \frac{7}{2}\right\}$.
+
+6. Bentuk puncak $\frac{\left(x + 2\right)^{2}}{3} + 1$, puncak $(-2,1)$, sumbu $x=-2$, buka atas, range $\left[1, \infty\right)$. Titik simetris $(-4,\frac{7}{3}), (-3,\frac{4}{3}), (-2,1), (-1,\frac{4}{3}), (0,\frac{7}{3})$. Potong vertikal $(0,\frac{7}{3})$, akar $\emptyset$.
+
+7. Bentuk puncak $\frac{3}{2} - \left(x + 1\right)^{2}$, puncak $(-1,\frac{3}{2})$, sumbu $x=-1$, buka bawah, range $\left(-\infty, \frac{3}{2}\right]$. Titik simetris $(-3,- \frac{5}{2}), (-2,\frac{1}{2}), (-1,\frac{3}{2}), (0,\frac{1}{2}), (1,- \frac{5}{2})$. Potong vertikal $(0,\frac{1}{2})$, akar $\left\{-1 + \frac{\sqrt{6}}{2}, - \frac{\sqrt{6}}{2} - 1\right\}$.
+
+8. Bentuk puncak $x^{2} + 2$, puncak $(0,2)$, sumbu $x=0$, buka atas, range $\left[2, \infty\right)$. Titik simetris $(-2,6), (-1,3), (0,2), (1,3), (2,6)$. Potong vertikal $(0,2)$, akar $\emptyset$.
+
+9. Bentuk puncak $- 2 \left(x - 1\right)^{2} - 2$, puncak $(1,-2)$, sumbu $x=1$, buka bawah, range $\left(-\infty, -2\right]$. Titik simetris $(-1,-10), (0,-4), (1,-2), (2,-4), (3,-10)$. Potong vertikal $(0,-4)$, akar $\emptyset$.
+
+10. Bentuk puncak $\frac{\left(x - 2\right)^{2}}{3} - \frac{3}{2}$, puncak $(2,- \frac{3}{2})$, sumbu $x=2$, buka atas, range $\left[- \frac{3}{2}, \infty\right)$. Titik simetris $(0,- \frac{1}{6}), (1,- \frac{7}{6}), (2,- \frac{3}{2}), (3,- \frac{7}{6}), (4,- \frac{1}{6})$. Potong vertikal $(0,- \frac{1}{6})$, akar $\left\{2 - \frac{3 \sqrt{2}}{2}, 2 + \frac{3 \sqrt{2}}{2}\right\}$.
+
+11. Bentuk puncak $- \left(x - 3\right)^{2} - 1$, puncak $(3,-1)$, sumbu $x=3$, buka bawah, range $\left(-\infty, -1\right]$. Titik simetris $(1,-5), (2,-2), (3,-1), (4,-2), (5,-5)$. Potong vertikal $(0,-10)$, akar $\emptyset$.
+
+12. Bentuk puncak $\left(x + 2\right)^{2} - \frac{1}{2}$, puncak $(-2,- \frac{1}{2})$, sumbu $x=-2$, buka atas, range $\left[- \frac{1}{2}, \infty\right)$. Titik simetris $(-4,\frac{7}{2}), (-3,\frac{1}{2}), (-2,- \frac{1}{2}), (-1,\frac{1}{2}), (0,\frac{7}{2})$. Potong vertikal $(0,\frac{7}{2})$, akar $\left\{-2 - \frac{\sqrt{2}}{2}, -2 + \frac{\sqrt{2}}{2}\right\}$.
+
+13. Bentuk puncak $- 2 \left(x + 1\right)^{2}$, puncak $(-1,0)$, sumbu $x=-1$, buka bawah, range $\left(-\infty, 0\right]$. Titik simetris $(-3,-8), (-2,-2), (-1,0), (0,-2), (1,-8)$. Potong vertikal $(0,-2)$, akar $\left\{-1\right\}$.
+
+14. Bentuk puncak $\frac{x^{2}}{3} + \frac{1}{2}$, puncak $(0,\frac{1}{2})$, sumbu $x=0$, buka atas, range $\left[\frac{1}{2}, \infty\right)$. Titik simetris $(-2,\frac{11}{6}), (-1,\frac{5}{6}), (0,\frac{1}{2}), (1,\frac{5}{6}), (2,\frac{11}{6})$. Potong vertikal $(0,\frac{1}{2})$, akar $\emptyset$.
+
+15. Bentuk puncak $1 - \left(x - 1\right)^{2}$, puncak $(1,1)$, sumbu $x=1$, buka bawah, range $\left(-\infty, 1\right]$. Titik simetris $(-1,-3), (0,0), (1,1), (2,0), (3,-3)$. Potong vertikal $(0,0)$, akar $\left\{0, 2\right\}$.
+
+16. Bentuk puncak $\left(x - 2\right)^{2} + \frac{3}{2}$, puncak $(2,\frac{3}{2})$, sumbu $x=2$, buka atas, range $\left[\frac{3}{2}, \infty\right)$. Titik simetris $(0,\frac{11}{2}), (1,\frac{5}{2}), (2,\frac{3}{2}), (3,\frac{5}{2}), (4,\frac{11}{2})$. Potong vertikal $(0,\frac{11}{2})$, akar $\emptyset$.
+
+17. Bentuk puncak $2 - 2 \left(x - 3\right)^{2}$, puncak $(3,2)$, sumbu $x=3$, buka bawah, range $\left(-\infty, 2\right]$. Titik simetris $(1,-6), (2,0), (3,2), (4,0), (5,-6)$. Potong vertikal $(0,-16)$, akar $\left\{2, 4\right\}$.
+
+18. Bentuk puncak $\frac{\left(x + 2\right)^{2}}{3} - 2$, puncak $(-2,-2)$, sumbu $x=-2$, buka atas, range $\left[-2, \infty\right)$. Titik simetris $(-4,- \frac{2}{3}), (-3,- \frac{5}{3}), (-2,-2), (-1,- \frac{5}{3}), (0,- \frac{2}{3})$. Potong vertikal $(0,- \frac{2}{3})$, akar $\left\{-2 + \sqrt{6}, - \sqrt{6} - 2\right\}$.
+
+19. Ekspansi $a(x-h)^2+k$ mempunyai koefisien linear $-2ah=b$. Karena $a\ne0$, $h=-b/(2a)$.
+
+20. $y=(x+2)^2+4$.
+
+21. $y=-(x+1)^2$.
+
+22. $a=(5+3)/(4-2)^2=2$, $y=2(x-2)^2-3$.
+
+23. Tidak, $y\ge2$.
+
+24. Tidak, hanya $x=-1$, titik puncak menyinggung sumbu horizontal.
+
+25. Asumsi fisik hanya berlaku sejak awal hingga tumbukan; domain matematika lebih luas daripada konteks.
+
+#### 11. Remediasi dan arah berikutnya
+
+Target 22 dari 25 termasuk tujuh pertanyaan konsep terakhir. Jika tanda pergeseran mendatar terbalik, ulangi §3 dengan substitusi argumen nol. Jika salah arah bukaan, periksa tanda $a$. Jika salah titik puncak, ulangi melengkapkan kuadrat. Berikutnya paket E10 untuk menguji keseluruhan Bab 10; grafik fungsi/geometri parabola analitik tetap mempunyai bagian lebih lanjut.
+
 ### High School Geometry
 
 [Peta geometri sekolah](books/basic-math/geometry/README.md)
