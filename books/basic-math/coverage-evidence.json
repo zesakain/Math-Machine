@@ -1818,5 +1818,97 @@
       }
     ],
     "audit": "Struktur kunci R2 diperiksa dari semua jawaban hlm. 259–275; sumber menyediakan jawaban latihan terpilih, label dan alasan konseptual, bentuk hasil eksak atau pembulatan serta derivasi identitas, dan semua 25 jawaban ujian. Math-Machine menyediakan pembahasan terpisah latihan masing-masing Bab 3.1 A–D (127+151+122+122 soal), dan 125 tambahan plus semua 25 soal ujian di 3.1 E, total 672 pembahasan orisinal lintas A–E. Materi, latihan, kunci dan remediasi E4 lengkap; jawaban tidak direproduksi dari sumber dan verifikasi independen lebih diutamakan daripada meniru kekeliruan cetak. 121 cek simbolik/domain independen (AST koefisien Fraction vs SymPy, termasuk klasifikasi dan pengecualian domain), 243 substitusi eksak, 12 evaluasi numerik independen, 12 cek narasi dan 16 soal konsep ditinjau manual pada paket E4 terbaru; verifikasi per bab sebelumnya tercatat pada lokator masing-masing."
+  },
+  "R2 6.2": {
+    "source_pages": "R2 Ellis–Burzynski 2009/PDF 2010, §6.2 hlm. 354–357 (PDF 362–365 sebelum §6.3; visual hlm. 356–357), jawaban terkait hlm. 400",
+    "manuscript": [
+      {
+        "path": "books/basic-math/ch03-02a-missing-factors.md",
+        "heading": "1. Dari dua faktor menuju hasil; dari hasil mencari faktor"
+      },
+      {
+        "path": "books/basic-math/ch03-02a-missing-factors.md",
+        "heading": "2. Mengapa mencari faktor lain dengan pembagian?"
+      },
+      {
+        "path": "books/basic-math/ch03-02a-missing-factors.md",
+        "heading": "3. Monomial: cari pengali angka dan sisa pangkat secara terpisah"
+      },
+      {
+        "path": "books/basic-math/ch03-02a-missing-factors.md",
+        "heading": "4. Pangkat kelompok dan indeks simbolik"
+      },
+      {
+        "path": "books/basic-math/ch03-02a-missing-factors.md",
+        "heading": "5. Identitas formal tidak sama dengan kelonggaran domain"
+      },
+      {
+        "path": "books/basic-math/ch03-02a-missing-factors.md",
+        "heading": "7. Prosedur yang dapat dipakai tanpa menebak"
+      },
+      {
+        "path": "books/basic-math/ch03-02a-missing-factors.md",
+        "heading": "8. Latihan bertingkat"
+      },
+      {
+        "path": "books/basic-math/ch03-02a-missing-factors.md",
+        "heading": "9. Pembahasan latihan"
+      },
+      {
+        "path": "books/basic-math/ch03-02a-missing-factors.md",
+        "heading": "10. Evaluasi penguasaan"
+      },
+      {
+        "path": "books/basic-math/ch03-02a-missing-factors.md",
+        "heading": "11. Pembahasan evaluasi (buka sesudah selesai)"
+      },
+      {
+        "path": "books/basic-math/ch03-02a-missing-factors.md",
+        "heading": "12. Ringkasan dan arah berikutnya"
+      }
+    ],
+    "audit": "Seluruh contoh dan keluarga latihan: arah balik produk, satu faktor diketahui, pembagi numerik, tanda plus/minus, monomial 1–4 peubah termasuk eksponen tinggi, koefisien rasional/pecahan/desimal tepat, peubah tersisa/tanpa peubah, faktor sama atau semua pangkat sama, kelompok binomial berulang, lebih dari satu kelompok/pangkat tinggi, penyeragaman tanda, indeks simbolik termasuk batas integer untuk pangkat nonnegatif; tiga review pangkat nol dalam kelompok, beberapa tanda lawan terhadap nilai mutlak, kuadrat selisih. Perluasan: domain numerik vs identitas formal, faktor tidak sah, koefisien integer/real, kasus pembagi nol dan keunikan faktor. 110 latihan dan 20 evaluasi dengan pembahasan terpisah, 149 pemeriksaan eksak simbolik/keluarga indeks (perhitungan koefisien Fraction dan selisih pangkat vs perkalian SymPy), 396 substitusi eksak, 30 instansiasi indeks simbolik dan 25 cek narasi; 15 jawaban konseptual ditinjau manual bersama §6.3."
+  },
+  "R2 6.3": {
+    "source_pages": "R2 Ellis–Burzynski 2009/PDF 2010, §6.3 hlm. 357–362 (PDF 365–370 sebelum §6.4; visual hlm. 357–358, 360–361), jawaban terkait hlm. 400–402 (hlm. 401 visual)",
+    "manuscript": [
+      {
+        "path": "books/basic-math/ch03-02a-missing-factors.md",
+        "heading": "3. Monomial: cari pengali angka dan sisa pangkat secara terpisah"
+      },
+      {
+        "path": "books/basic-math/ch03-02a-missing-factors.md",
+        "heading": "5. Identitas formal tidak sama dengan kelonggaran domain"
+      },
+      {
+        "path": "books/basic-math/ch03-02a-missing-factors.md",
+        "heading": "6. Membagi setiap suku polinomial dengan monomial yang diketahui"
+      },
+      {
+        "path": "books/basic-math/ch03-02a-missing-factors.md",
+        "heading": "7. Prosedur yang dapat dipakai tanpa menebak"
+      },
+      {
+        "path": "books/basic-math/ch03-02a-missing-factors.md",
+        "heading": "8. Latihan bertingkat"
+      },
+      {
+        "path": "books/basic-math/ch03-02a-missing-factors.md",
+        "heading": "9. Pembahasan latihan"
+      },
+      {
+        "path": "books/basic-math/ch03-02a-missing-factors.md",
+        "heading": "10. Evaluasi penguasaan"
+      },
+      {
+        "path": "books/basic-math/ch03-02a-missing-factors.md",
+        "heading": "11. Pembahasan evaluasi (buka sesudah selesai)"
+      },
+      {
+        "path": "books/basic-math/ch03-02a-missing-factors.md",
+        "heading": "12. Ringkasan dan arah berikutnya"
+      }
+    ],
+    "audit": "Definisi distribusi balik ketika monomial diketahui. Bagi seluruh suku, termasuk faktor numerik dengan koefisien hasil bagi pecahan, pengali positif/negatif/-1, polinomial 2–4 suku, bentuk dengan eksponen tinggi dan pangkat hilang, peubah majemuk, suku tidak terurut, gabungkan suku sejenis, konstanta, polinomial nol; periksa melalui ekspansi. Empat review: koefisien relatif, kuadrat selisih, solusi linear dan faktor monomial hilang. Bukti perlu dan cukup faktor monomial, keunikan, jumlah suku bentuk baku, domain dan kelas koefisien diperluas orisinal. 110 latihan dan 20 evaluasi dengan pembahasan terpisah, 149 pemeriksaan eksak simbolik/keluarga indeks (perhitungan koefisien Fraction dan selisih pangkat vs perkalian SymPy), 396 substitusi eksak, 30 instansiasi indeks simbolik dan 25 cek narasi; 15 jawaban konseptual ditinjau manual bersama §6.2."
   }
 }
