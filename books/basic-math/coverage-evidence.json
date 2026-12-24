@@ -1332,5 +1332,87 @@
       }
     ],
     "audit": "Seluruh §3.8.1–3.8.12: definisi baku, pergeseran dua arah dan pangkat ekstrem, nol di tengah/akhir dan pangkat 10 murni, konversi balik, derivasi perkalian dari komutativitas/asosiativitas dan hukum pangkat integer, normalisasi hasil dengan semua kombinasi tanda eksponen, kuadrat, konteks panjang/luas/volume/massa/waktu/laju, skala faktor besar/kecil serta total hitungan unit, review pertidaksamaan integer, produk monomial, nilai mutlak bertanda berlapis, indeks negatif pada hasil bagi dan kelompok berpangkat. Tambahan sendiri: tanda/nol, keunikan, pembagian, jumlah/selisih, skala satuan dan pembulatan. 105 latihan, pembahasan dan 20 evaluasi; jawaban numerik diperiksa independen."
+  },
+  "R1 3.3": {
+    "source_pages": "R1 Serge Lang ed. 1971, Bab 3 §3 hlm. 70–74 (mulai §3 hingga sebelum §4; hlm. 71–74 diperiksa visual)",
+    "manuscript": [
+      {
+        "path": "books/basic-math/ch02-03-exponents.md",
+        "heading": "2. Kartu istilah dan definisi pangkat positif"
+      },
+      {
+        "path": "books/basic-math/ch02-03-exponents.md",
+        "heading": "5. Hukum produk: alasan untuk menjumlahkan eksponen"
+      },
+      {
+        "path": "books/basic-math/ch02-03-exponents.md",
+        "heading": "6. Hukum hasil bagi: pengulangan yang dapat dibatalkan"
+      },
+      {
+        "path": "books/basic-math/ch02-03-exponents.md",
+        "heading": "7. Eksponen nol: definisi yang dipaksa oleh hukum"
+      },
+      {
+        "path": "books/basic-math/ch02-03b-integer-powers.md",
+        "heading": "2. Tiga hukum pangkat majemuk"
+      },
+      {
+        "path": "books/basic-math/ch02-03b-integer-powers.md",
+        "heading": "4. Eksponen negatif: kebalikan yang unik"
+      },
+      {
+        "path": "books/basic-math/ch02-03b-integer-powers.md",
+        "heading": "5. Mengapa semua hukum integer tetap benar?"
+      },
+      {
+        "path": "books/basic-math/ch02-03d-rational-powers.md",
+        "heading": "1. Membalik proses perkalian berulang"
+      },
+      {
+        "path": "books/basic-math/ch02-03d-rational-powers.md",
+        "heading": "2. Akar orde n: definisi, keberadaan dan tanda"
+      },
+      {
+        "path": "books/basic-math/ch02-03d-rational-powers.md",
+        "heading": "3. Teorema akar: identifikasi melalui pangkat"
+      },
+      {
+        "path": "books/basic-math/ch02-03d-rational-powers.md",
+        "heading": "4. Pangkat rasional: makna yang dipaksa oleh konsistensi"
+      },
+      {
+        "path": "books/basic-math/ch02-03d-rational-powers.md",
+        "heading": "5. Membuktikan hukum POW tanpa penalaran melingkar"
+      },
+      {
+        "path": "books/basic-math/ch02-03d-rational-powers.md",
+        "heading": "6. Memilih prosedur menghitung"
+      },
+      {
+        "path": "books/basic-math/ch02-03d-rational-powers.md",
+        "heading": "7. Apakah hasil pangkat termasuk rasional?"
+      },
+      {
+        "path": "books/basic-math/ch02-03d-rational-powers.md",
+        "heading": "8. Persamaan berpangkat: jangan kehilangan solusi negatif"
+      },
+      {
+        "path": "books/basic-math/ch02-03d-rational-powers.md",
+        "heading": "9. Jembatan menuju real yang lengkap"
+      },
+      {
+        "path": "books/basic-math/ch02-03d-rational-powers.md",
+        "heading": "10. Latihan bertingkat"
+      },
+      {
+        "path": "books/basic-math/ch02-03d-rational-powers.md",
+        "heading": "11. Pembahasan latihan"
+      },
+      {
+        "path": "books/basic-math/ch02-03d-rational-powers.md",
+        "heading": "12. Evaluasi penguasaan tanpa kunci"
+      }
+    ],
+    "audit": "R1 §3 lengkap: definisi/hukum pangkat integer positif dari 2.3 A–B, indeks 0 dan negatif/invers; keberadaan akar positif diasumsikan, keunikan dibuktikan melalui urutan dan teorema produk dengan keunikan; POW1–3 dinyatakan seperti R1 dan dibuktikan dari konstruksi pangkat rasional serta independensi representasi m/n, hasil bagi dan domain; seluruh contoh/tipe latihan hlm. 74 (2^k3^ma^rb^s, akar integer/perfect powers termasuk 1, akar berpangkat genap/ganjil serta rasionalitas positif/negatif, basis desimal dan rasio eksak, pangkat bertingkat, enam keluarga persamaan berpangkat ganjil/genap dan negatif termasuk orde empat, ruas kanan tidak sempurna dan tanda). Nol/negatif, semua kasus persamaan, kriteria prima diperluas orisinal. Eksponen irasional dan perbedaan real/rasional dibahas dengan batas bukti eksistensi dan kelengkapan. 117 latihan, pembahasan dan 20 evaluasi; 168 pemeriksaan eksak independen serta review manual. §2 radikal tetap terbuka."
   }
 }
