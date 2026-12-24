@@ -1,6 +1,6 @@
 # High School Geometry
 
-Bagian wajib **Basic Math**, memakai R8 Serge Lang dan Gene Murrow, *Geometry: A High School Course*, edisi kedua, Springer, 1988. Seluruh 12 bab dan 55 bagian bernomor pada daftar isi sumber masuk cakupan, bukan pilihan topik. Cakupan berikut adalah peta penulisan orisinal, bukan salinan buku. Daftar isi dan nomor halaman awal diperiksa; Bab 1–6 dan pendahuluan sudah dibaca untuk penulisan materi saat ini.
+Bagian wajib **Basic Math**, memakai R8 Serge Lang dan Gene Murrow, *Geometry: A High School Course*, edisi kedua, Springer, 1988. Seluruh 12 bab dan 55 bagian bernomor pada daftar isi sumber masuk cakupan, bukan pilihan topik. Cakupan berikut adalah peta penulisan orisinal, bukan salinan buku. Daftar isi dan nomor halaman awal diperiksa; Bab 1–7 dan pendahuluan sudah dibaca untuk penulisan materi saat ini.
 
 **Prasyarat:** [aritmetika dan elementary algebra](../README.md), khususnya garis bilangan, persamaan, operasi bilangan real, akar, dan rasio. Tidak diperlukan kalkulus, matriks, atau pemrograman. Notasi dan pembuktian diperkenalkan sebelum dipakai. Setiap kode 5.2, 6.1, dan seterusnya boleh dipecah menjadi beberapa naskah kecil menurut beban konsep; urutan dan nomor tidak berarti satu topik hanya boleh mendapat satu halaman.
 
@@ -54,16 +54,16 @@ Nomor R8 di bawah merujuk bab dan seksi sumber, dengan halaman awal cetak; halam
 | 6 §1 | 162 | [8.1](ch07-01c-circle-polygons.md) | Sisi, vertex, diagonal, batas poligon; bedakan poligon sederhana dan konfigurasi lain. |
 | 6 §2 | 165 | [8.1](ch07-01c-circle-polygons.md) | Konveks/tidak konveks, pembagian menjadi segitiga, jumlah sudut dalam dengan syarat. |
 | 6 §3 | 169 | [8.1](ch07-01c-circle-polygons.md) | Poligon beraturan, pusat, sudut pusat, apotema dan luas dari segitiga. |
-| 7 §1 | 177 | 8.2a | Kriteria SSS, SAS, ASA dalam kongruensi; korespondensi vertex dan kasus data tak cukup. |
-| 7 §2 | 192 | 8.2b | Gunakan kriteria kongruensi sebagai alat pembuktian jarak dan sudut. |
-| 7 §3 | 200 | 8.2c | Segitiga dengan sifat khusus; hubungkan sifat sisi, sudut, dan simetri. |
+| 7 §1 | 177 | [8.2](ch08-02-congruence-special-triangles.md) | Kriteria SSS, SAS, ASA dalam kongruensi; korespondensi vertex dan kasus data tak cukup. |
+| 7 §2 | 192 | [8.2](ch08-02-congruence-special-triangles.md) | Gunakan kriteria kongruensi sebagai alat pembuktian jarak dan sudut. |
+| 7 §3 | 200 | [8.2](ch08-02-congruence-special-triangles.md) | Segitiga dengan sifat khusus; hubungkan sifat sisi, sudut, dan simetri. |
 | 8 §1 | 210 | 8.3a | Pemetaan dilatasi, pusat dan faktor skala; pelestarian bentuk dengan perubahan ukuran. |
 | 8 §2 | 218 | 8.3b | Faktor skala luas kuadrat; deduksi dari bangun sederhana menuju dekomposisi. |
 | 8 §3 | 232 | 8.3c | Faktor skala panjang absolut; hubungan skala panjang dan luas. |
 | 8 §4 | 235 | 8.3d | Keliling lingkaran, konstanta perbandingan, pendekatan poligon dan status argumen limit. |
 | 8 §5 | 245 | 8.3e | Segitiga sebangun, perbandingan sisi, sudut bersesuaian; pembuktian dan penggunaan. |
 
-**Status:** R8 Bab 6 lengkap; Bab 7–8 berikutnya. Gerbang: pilih kriteria kongruensi/kesebangunan yang tepat, jelaskan mengapa luas berubah bukan seperti panjang.
+**Status:** R8 Bab 6–7 lengkap; Bab 8 berikutnya. Gerbang: pilih kriteria kongruensi/kesebangunan yang tepat, jelaskan mengapa luas berubah bukan seperti panjang.
 
 ### 9. Geometri ruang dan vektor
 

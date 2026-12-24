@@ -8236,5 +8236,143 @@
       }
     ],
     "audit": "R8 §5.3 hlm. 148–161 dan Bab 6 §§1–3 hlm. 162–176 (PDF 160–188 hingga Bab 7) dibaca utuh; visual 156–161 dan crop 159 konfigurasi excircle, 162–163,165,167,170,172,174–176 bentuk polygon, exterior mayor dan sheet metal. Sudut pusat/keliling dan arc minor/major, tiga kasus diameter (satu ray, di dalam, di luar) dengan orientasi dan penjumlahan/pengurangan, eksperimen, Apollonius dan diameter/siku, segiempat siklik, dua chord interior jumlah busur dan dua sekan luar selisih busur (proof exterior), chord/radius/jarak termasuk concentric, tangen iff satu perpotongan khusus circle vs contoh kurva lain, dua tangent sama panjang, quadrilateral circumscribed jumlah sisi opposite, excircle triangle perimeter, kuasa titik sekan pusat via Pythagoras, seluruh keluarga sudut/chord/panjang/argumen latihan §5.3. Poligon sederhana, noncontoh dan klasifikasi, n-gon/vertex/diagonal, cembung definisi titik batas dan ekuivalensi region, cekung saksi, strict/weak convex, eksperimen jumlah sudut fan proof (n−2)180, total diagonal perluasan, regular vs equilateral/equiangular, seluruh inverse angle/sum/perimeter/triangle inequality dan parametric isosceles/sama sisi, exterior mayor (n+2)180 vs turning 360, constructible hexagon/square/octagon dan protractor semua n, desain polygon orisinal, central angles same proof dan kasus n=3, hexagon apotema/luas, cut-corners area/perimeter, seluruh keluarga Bab 6. 144 latihan,25 evaluasi,169 pembahasan,178 perhitungan eksak, konsep/bukti diperiksa, tiga SVG valid XML."
+  },
+  "R8 7.1": {
+    "source_pages": "177–192 hingga heading §7.2",
+    "manuscript": [
+      {
+        "path": "books/basic-math/geometry/ch08-02-congruence-special-triangles.md",
+        "heading": "1. Kesamaan objek vs kongruensi"
+      },
+      {
+        "path": "books/basic-math/geometry/ch08-02-congruence-special-triangles.md",
+        "heading": "2. Tiga postulat dan batasnya"
+      },
+      {
+        "path": "books/basic-math/geometry/ch08-02-congruence-special-triangles.md",
+        "heading": "3. Menulis bukti"
+      },
+      {
+        "path": "books/basic-math/geometry/ch08-02-congruence-special-triangles.md",
+        "heading": "4. Aplikasi parallelogram, rhombus dan incircle"
+      },
+      {
+        "path": "books/basic-math/geometry/ch08-02-congruence-special-triangles.md",
+        "heading": "5. Segitiga khusus"
+      },
+      {
+        "path": "books/basic-math/geometry/ch08-02-congruence-special-triangles.md",
+        "heading": "6. Latihan"
+      },
+      {
+        "path": "books/basic-math/geometry/ch08-02-congruence-special-triangles.md",
+        "heading": "7. Evaluasi mandiri"
+      },
+      {
+        "path": "books/basic-math/geometry/ch08-02-congruence-special-triangles.md",
+        "heading": "8. Pembahasan latihan"
+      },
+      {
+        "path": "books/basic-math/geometry/ch08-02-congruence-special-triangles.md",
+        "heading": "9. Pembahasan evaluasi"
+      },
+      {
+        "path": "books/basic-math/geometry/ch08-02-congruence-special-triangles.md",
+        "heading": "10. Gerbang penguasaan dan sumber"
+      }
+    ],
+    "audit": "R8 Bab 7 §§1–3 hlm. 177–209 (PDF 189–221 hingga Bab 8) dibaca utuh; visual 188,190–191,193,198,206–209 serta crop 198/206–209. Kongruensi vs identik/sebangun, urutan correspondence dan enam relasi, eksperimen SSS/ASA/SAS dan counterexample SSA/AAA/sisi tidak correspond, AAS, kasus right leg/angle/hypotenuse dan data dua sisi ambiguous, bukti triangle congruence melalui common side, vertical angles, midpoint, bisector, converse isosceles/equiangular, seluruh keluarga §7.1 termasuk survey pantulan titik, dua cara Thales, engsel papan/alat rahang parallel, model diskret area sentral Newton–Feynman dengan batas kontinu. Sisi berhadapan parallelogram ASA, area dua proof, diagonal bisect langsung/converse, converse kedua pasangan sisi atau satu parallel+equal, rhombus angle/perp dan converse, bisektor sudut-distance iff termasuk kasus proyeksi untuk angle tumpul, tiga bisektor/incenter posisi interior dan kaki pada segment, keberadaan/keunikan incircle vs excircle, medial triangle, dua tahap kongruensi/mediatriks dan parallelogram dengan extensions (urutan corresponding diperjelas), copy angle SSS. Seluruh keluarga §7.2. Segitiga 45–45–90 dari converse dan Pythagoras, 30–60–90 via refleksi SAS dan equilateral, rasio dengan urutan, inverse/perimeter/area, model layang/atap/dinding/trapesium, radius 120, triangle gabungan, equilateral pada hypotenuse, parallelogram miring dan extension. Seluruh keluarga §7.3, bukti postulat formal menunggu isometri R8 Bab 12. 108 latihan,25 evaluasi,133 pembahasan,139 pemeriksaan eksak aritmetika/rumus, konsep, bukti dan model ditinjau; tiga SVG valid XML."
+  },
+  "R8 7.2": {
+    "source_pages": "192–200 hingga heading §7.3",
+    "manuscript": [
+      {
+        "path": "books/basic-math/geometry/ch08-02-congruence-special-triangles.md",
+        "heading": "1. Kesamaan objek vs kongruensi"
+      },
+      {
+        "path": "books/basic-math/geometry/ch08-02-congruence-special-triangles.md",
+        "heading": "2. Tiga postulat dan batasnya"
+      },
+      {
+        "path": "books/basic-math/geometry/ch08-02-congruence-special-triangles.md",
+        "heading": "3. Menulis bukti"
+      },
+      {
+        "path": "books/basic-math/geometry/ch08-02-congruence-special-triangles.md",
+        "heading": "4. Aplikasi parallelogram, rhombus dan incircle"
+      },
+      {
+        "path": "books/basic-math/geometry/ch08-02-congruence-special-triangles.md",
+        "heading": "5. Segitiga khusus"
+      },
+      {
+        "path": "books/basic-math/geometry/ch08-02-congruence-special-triangles.md",
+        "heading": "6. Latihan"
+      },
+      {
+        "path": "books/basic-math/geometry/ch08-02-congruence-special-triangles.md",
+        "heading": "7. Evaluasi mandiri"
+      },
+      {
+        "path": "books/basic-math/geometry/ch08-02-congruence-special-triangles.md",
+        "heading": "8. Pembahasan latihan"
+      },
+      {
+        "path": "books/basic-math/geometry/ch08-02-congruence-special-triangles.md",
+        "heading": "9. Pembahasan evaluasi"
+      },
+      {
+        "path": "books/basic-math/geometry/ch08-02-congruence-special-triangles.md",
+        "heading": "10. Gerbang penguasaan dan sumber"
+      }
+    ],
+    "audit": "R8 Bab 7 §§1–3 hlm. 177–209 (PDF 189–221 hingga Bab 8) dibaca utuh; visual 188,190–191,193,198,206–209 serta crop 198/206–209. Kongruensi vs identik/sebangun, urutan correspondence dan enam relasi, eksperimen SSS/ASA/SAS dan counterexample SSA/AAA/sisi tidak correspond, AAS, kasus right leg/angle/hypotenuse dan data dua sisi ambiguous, bukti triangle congruence melalui common side, vertical angles, midpoint, bisector, converse isosceles/equiangular, seluruh keluarga §7.1 termasuk survey pantulan titik, dua cara Thales, engsel papan/alat rahang parallel, model diskret area sentral Newton–Feynman dengan batas kontinu. Sisi berhadapan parallelogram ASA, area dua proof, diagonal bisect langsung/converse, converse kedua pasangan sisi atau satu parallel+equal, rhombus angle/perp dan converse, bisektor sudut-distance iff termasuk kasus proyeksi untuk angle tumpul, tiga bisektor/incenter posisi interior dan kaki pada segment, keberadaan/keunikan incircle vs excircle, medial triangle, dua tahap kongruensi/mediatriks dan parallelogram dengan extensions (urutan corresponding diperjelas), copy angle SSS. Seluruh keluarga §7.2. Segitiga 45–45–90 dari converse dan Pythagoras, 30–60–90 via refleksi SAS dan equilateral, rasio dengan urutan, inverse/perimeter/area, model layang/atap/dinding/trapesium, radius 120, triangle gabungan, equilateral pada hypotenuse, parallelogram miring dan extension. Seluruh keluarga §7.3, bukti postulat formal menunggu isometri R8 Bab 12. 108 latihan,25 evaluasi,133 pembahasan,139 pemeriksaan eksak aritmetika/rumus, konsep, bukti dan model ditinjau; tiga SVG valid XML."
+  },
+  "R8 7.3": {
+    "source_pages": "200–209",
+    "manuscript": [
+      {
+        "path": "books/basic-math/geometry/ch08-02-congruence-special-triangles.md",
+        "heading": "1. Kesamaan objek vs kongruensi"
+      },
+      {
+        "path": "books/basic-math/geometry/ch08-02-congruence-special-triangles.md",
+        "heading": "2. Tiga postulat dan batasnya"
+      },
+      {
+        "path": "books/basic-math/geometry/ch08-02-congruence-special-triangles.md",
+        "heading": "3. Menulis bukti"
+      },
+      {
+        "path": "books/basic-math/geometry/ch08-02-congruence-special-triangles.md",
+        "heading": "4. Aplikasi parallelogram, rhombus dan incircle"
+      },
+      {
+        "path": "books/basic-math/geometry/ch08-02-congruence-special-triangles.md",
+        "heading": "5. Segitiga khusus"
+      },
+      {
+        "path": "books/basic-math/geometry/ch08-02-congruence-special-triangles.md",
+        "heading": "6. Latihan"
+      },
+      {
+        "path": "books/basic-math/geometry/ch08-02-congruence-special-triangles.md",
+        "heading": "7. Evaluasi mandiri"
+      },
+      {
+        "path": "books/basic-math/geometry/ch08-02-congruence-special-triangles.md",
+        "heading": "8. Pembahasan latihan"
+      },
+      {
+        "path": "books/basic-math/geometry/ch08-02-congruence-special-triangles.md",
+        "heading": "9. Pembahasan evaluasi"
+      },
+      {
+        "path": "books/basic-math/geometry/ch08-02-congruence-special-triangles.md",
+        "heading": "10. Gerbang penguasaan dan sumber"
+      }
+    ],
+    "audit": "R8 Bab 7 §§1–3 hlm. 177–209 (PDF 189–221 hingga Bab 8) dibaca utuh; visual 188,190–191,193,198,206–209 serta crop 198/206–209. Kongruensi vs identik/sebangun, urutan correspondence dan enam relasi, eksperimen SSS/ASA/SAS dan counterexample SSA/AAA/sisi tidak correspond, AAS, kasus right leg/angle/hypotenuse dan data dua sisi ambiguous, bukti triangle congruence melalui common side, vertical angles, midpoint, bisector, converse isosceles/equiangular, seluruh keluarga §7.1 termasuk survey pantulan titik, dua cara Thales, engsel papan/alat rahang parallel, model diskret area sentral Newton–Feynman dengan batas kontinu. Sisi berhadapan parallelogram ASA, area dua proof, diagonal bisect langsung/converse, converse kedua pasangan sisi atau satu parallel+equal, rhombus angle/perp dan converse, bisektor sudut-distance iff termasuk kasus proyeksi untuk angle tumpul, tiga bisektor/incenter posisi interior dan kaki pada segment, keberadaan/keunikan incircle vs excircle, medial triangle, dua tahap kongruensi/mediatriks dan parallelogram dengan extensions (urutan corresponding diperjelas), copy angle SSS. Seluruh keluarga §7.2. Segitiga 45–45–90 dari converse dan Pythagoras, 30–60–90 via refleksi SAS dan equilateral, rasio dengan urutan, inverse/perimeter/area, model layang/atap/dinding/trapesium, radius 120, triangle gabungan, equilateral pada hypotenuse, parallelogram miring dan extension. Seluruh keluarga §7.3, bukti postulat formal menunggu isometri R8 Bab 12. 108 latihan,25 evaluasi,133 pembahasan,139 pemeriksaan eksak aritmetika/rumus, konsep, bukti dan model ditinjau; tiga SVG valid XML."
   }
 }
