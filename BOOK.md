@@ -89863,7 +89863,7 @@ Untuk setiap klasifikasi, tunjukkan perubahan koordinat dan bentuk akhir. Jangan
 4(x-1)^2+9(y+2)^2=36.
 ```
 
-Hasil elips $ (x-1)^2/9+(y+2)^2/4=1$. Pusat $(1,-2)$ dan setengah sumbu 3, 2.
+Hasil elips $(x-1)^2/9+(y+2)^2/4=1$. Pusat $(1,-2)$ dan setengah sumbu 3, 2.
 
 **2.** Lengkapi kedua kuadrat:
 
