@@ -5154,5 +5154,59 @@
       }
     ],
     "audit": "R2 §5.1 hlm. 277, §5.9 hlm. 328–329, §5.10 hlm. 330–335, §5.11 hlm. 335–337, S5 hlm. 338–351 (PDF 285,336–359; hlm. 352 kosong dan Bab 6 mulai 353) dibaca utuh; visual 332,336,349,351 (formula, tanda negatif luar pecahan, simbol geometris). 110 suplementasi sumber (55 persamaan/formula,15 translasi,10 model,20 pertidaksamaan,10 pasangan),25 ujian,332 label jawaban unik S5 termasuk 55 suplementasi dan seluruh 25 ujian. Tujuh tujuan, ringkasan kondisi, seluruh keluarga tambah/kurang/kali/bagi/pecahan dan kelompok, dua ruas/identitas/kontradiksi, seluruh sepuluh formula literal (bunga, luas, momentum, laba, gas ideal, target x/y/m/b) dengan cabang nol, simbol grafis 5.544, semua keluarga translasi termasuk nonlinear/pecahan/doman/urutan/kuadrat/pangkat/ambigu 5.479, model harga/persen/keliling/consecutive integer ganjil/target/lampu dan ketidaklayakan 5.555, pertidaksamaan tanda negatif/kelompok/dua ruas/verbal serta substitusi pasangan termasuk hubungan nonlinear dengan masukan tetap 5.532. Label §5.1 untuk §5.8 salah sebut pertidaksamaan, isi persamaan dua peubah; 5.477 OCR mengaburkan minus di luar pecahan namun kunci visual benar. 134 latihan tambahan,25 evaluasi,159 pembahasan; 65 himpunan solusi eksak,32 pertidaksamaan eksak dengan uji sisi/titik batas,13 pasangan eksak,70 substitusi,13 cek tambahan formula Fraction/SymPy, translasi/parameter/model/konsep diperiksa terpisah. Seluruh R2 Bab 5 kini ditutup, bukan bukti pembaca lulus."
+  },
+  "R2 7.3": {
+    "source_pages": "R2 Ellis–Burzynski 2009/PDF 2010 §7.3 hlm. 419–427 (PDF 427–435), jawaban 515–516; visual 420–424,515–516",
+    "manuscript": [
+      {
+        "path": "books/basic-math/ch04-04c-coordinate-plane.md",
+        "heading": "1. Mengapa diperlukan dua sumbu?"
+      },
+      {
+        "path": "books/basic-math/ch04-04c-coordinate-plane.md",
+        "heading": "2. Pasangan terurut dan bijeksi posisi"
+      },
+      {
+        "path": "books/basic-math/ch04-04c-coordinate-plane.md",
+        "heading": "3. Kuadran, garis batas, skala pecahan"
+      },
+      {
+        "path": "books/basic-math/ch04-04c-coordinate-plane.md",
+        "heading": "4. Prosedur menggambar dan membaca kembali"
+      },
+      {
+        "path": "books/basic-math/ch04-04c-coordinate-plane.md",
+        "heading": "5. Sepuluh solusi pada suatu hubungan linear"
+      },
+      {
+        "path": "books/basic-math/ch04-04c-coordinate-plane.md",
+        "heading": "6. Diagram pencar: pola tidak sama dengan bukti kausal"
+      },
+      {
+        "path": "books/basic-math/ch04-04c-coordinate-plane.md",
+        "heading": "7. Lima review sumber"
+      },
+      {
+        "path": "books/basic-math/ch04-04c-coordinate-plane.md",
+        "heading": "8. Latihan bertingkat (79 soal)"
+      },
+      {
+        "path": "books/basic-math/ch04-04c-coordinate-plane.md",
+        "heading": "9. Pembahasan latihan"
+      },
+      {
+        "path": "books/basic-math/ch04-04c-coordinate-plane.md",
+        "heading": "10. Evaluasi penguasaan (25 soal)"
+      },
+      {
+        "path": "books/basic-math/ch04-04c-coordinate-plane.md",
+        "heading": "11. Pembahasan evaluasi (buka sesudah selesai)"
+      },
+      {
+        "path": "books/basic-math/ch04-04c-coordinate-plane.md",
+        "heading": "12. Remediasi dan arah berikutnya"
+      }
+    ],
+    "audit": "R2 §7.3 hlm. 419–427 (PDF 427–435 hingga heading §7.4 hlm. 428), jawaban 515–516; visual 420–424 dan 515–516, crop 423 membaca kisi titik termasuk tanda/sumbu. Bidang dua sumbu tegak lurus, asal, kuadran ketat Romawi dan tanda/arah, bijeksi pasangan-titik, satuan dan pecahan, plot banyak dan baca balik titik/sumbu/asal, tabel sepuluh solusi linear dan pengamatan potong vertikal/perubahan tiap unit, diagram pencar dengan semua empat keluarga data dan relasi meningkat/menurun/tidak jelas, nilai berulang dan batas interpretasi kausal, seluruh lima review. Bukti parameterisasi posisi, skala, pola melengkung serta keterbatasan metode statistik merupakan perluasan. Dua SVG orisinal (kisi dua panel, pencar empat panel) divalidasi XML. 79 latihan,25 evaluasi,104 pembahasan; 249 cek koordinat/pasangan/titik tabel, konsep/plot/arah dan aljabar review diperiksa. R1 8.1 dan geometri R8 tetap terbuka."
   }
 }
