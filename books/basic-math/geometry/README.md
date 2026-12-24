@@ -1,6 +1,6 @@
 # High School Geometry
 
-Bagian wajib **Basic Math**, memakai R8 Serge Lang dan Gene Murrow, *Geometry: A High School Course*, edisi kedua, Springer, 1988. Seluruh 12 bab dan 55 bagian bernomor pada daftar isi sumber masuk cakupan, bukan pilihan topik. Cakupan berikut adalah peta penulisan orisinal, bukan salinan buku. Daftar isi dan nomor halaman awal diperiksa; Bab 1–3 dan pendahuluan sudah dibaca untuk penulisan materi saat ini.
+Bagian wajib **Basic Math**, memakai R8 Serge Lang dan Gene Murrow, *Geometry: A High School Course*, edisi kedua, Springer, 1988. Seluruh 12 bab dan 55 bagian bernomor pada daftar isi sumber masuk cakupan, bukan pilihan topik. Cakupan berikut adalah peta penulisan orisinal, bukan salinan buku. Daftar isi dan nomor halaman awal diperiksa; Bab 1–4 dan pendahuluan sudah dibaca untuk penulisan materi saat ini.
 
 **Prasyarat:** [aritmetika dan elementary algebra](../README.md), khususnya garis bilangan, persamaan, operasi bilangan real, akar, dan rasio. Tidak diperlukan kalkulus, matriks, atau pemrograman. Notasi dan pembuktian diperkenalkan sebelum dipakai. Setiap kode 5.2, 6.1, dan seterusnya boleh dipecah menjadi beberapa naskah kecil menurut beban konsep; urutan dan nomor tidak berarti satu topik hanya boleh mendapat satu halaman.
 
@@ -31,11 +31,11 @@ Nomor R8 di bawah merujuk bab dan seksi sumber, dengan halaman awal cetak; halam
 | 2 §3 | 73 | [6.1](ch06-01-coordinate-geometry.md) | Persamaan garis sebagai himpunan titik; kemiringan, intersep dan kasus vertikal. |
 | 3 §1 | 81 | [6.2](ch06-02-area-pythagoras.md) | Definisi dan satuan luas, dekomposisi bangun, alas dan tinggi, rumus luas segitiga. |
 | 3 §2 | 95 | [6.2](ch06-02-area-pythagoras.md) | Pythagoras beserta bukti, hipotesis siku-siku dan kebalikan teorema. |
-| 4 §1 | 110 | 6.3a | Menurunkan jarak Euclidean dua titik dari Pythagoras; kasus koordinat sama. |
-| 4 §2 | 114 | 6.3b | Koordinat di ruang tiga dan lebih banyak dimensi; generalisasi jarak dengan alasan. |
-| 4 §3 | 119 | 6.3c | Lingkaran sebagai lokus titik berjarak tetap; pusat, jari-jari, bentuk persamaan dan cakram. |
+| 4 §1 | 110 | [6.3](ch06-03-distance-circles.md) | Menurunkan jarak Euclidean dua titik dari Pythagoras; kasus koordinat sama. |
+| 4 §2 | 114 | [6.3](ch06-03-distance-circles.md) | Koordinat di ruang tiga dan lebih banyak dimensi; generalisasi jarak dengan alasan. |
+| 4 §3 | 119 | [6.3](ch06-03-distance-circles.md) | Lingkaran sebagai lokus titik berjarak tetap; pusat, jari-jari, bentuk persamaan dan cakram. |
 
-**Status:** Bab 2–3 lengkap (R8 2.1–2.3 dan 3.1–3.2); Bab 4 masih direncanakan. Gerbang: menurunkan rumus jarak, memeriksa persamaan garis/lingkaran, dan membuktikan hubungan dengan luas.
+**Status:** Bab 2–4 lengkap (seluruh seksi R8); tambahan R1 Bab 8 selesai. Gerbang: menurunkan rumus jarak, memeriksa persamaan garis/lingkaran, dan membuktikan hubungan dengan luas.
 
 ### 7. Aplikasi segitiga siku-siku
 
@@ -107,11 +107,11 @@ Nomor R8 di bawah merujuk bab dan seksi sumber, dengan halaman awal cetak; halam
 
 ## Pelengkap wajib dari R1
 
-- 6.3d: titik rasional pada lingkaran (R1 8 §4, hlm. 206); konstruksi dan hubungan persamaan dengan parameter rasional.
+- [6.3](ch06-03-distance-circles.md): titik rasional pada lingkaran (R1 8 §4, hlm. 206); konstruksi dan hubungan persamaan dengan parameter rasional.
 - 8.3f: luas cakram dan hubungan dengan keliling (R1 7 §1–2, hlm. 173 dan 180); jelaskan pendekatan dan landasan pengukuran.
 - 10.2g: invers dan karakterisasi isometri bidang (R1 6 §4–5, hlm. 155 dan 163); pelihara jarak, bukti sifat invers, dan karakterisasi pemetaan.
 
-Pelengkap tersebut terhitung dalam cakupan R1, bukan tambahan jumlah 55 seksi R8. Seluruhnya belum ditulis.
+Pelengkap tersebut terhitung dalam cakupan R1, bukan tambahan jumlah 55 seksi R8. Bagian 6.3 tersedia; pelengkap 8.3f dan 10.2g belum ditulis.
 
 ## Standar penyelesaian
 
