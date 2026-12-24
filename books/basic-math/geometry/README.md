@@ -1,6 +1,6 @@
 # High School Geometry
 
-Bagian wajib **Basic Math**, memakai R8 Serge Lang dan Gene Murrow, *Geometry: A High School Course*, edisi kedua, Springer, 1988. Seluruh 12 bab dan 55 bagian bernomor pada daftar isi sumber masuk cakupan, bukan pilihan topik. Cakupan berikut adalah peta penulisan orisinal, bukan salinan buku. Daftar isi dan nomor halaman awal diperiksa; Bab 1 §§1–3 dan pendahuluan sudah dibaca untuk penulisan materi saat ini.
+Bagian wajib **Basic Math**, memakai R8 Serge Lang dan Gene Murrow, *Geometry: A High School Course*, edisi kedua, Springer, 1988. Seluruh 12 bab dan 55 bagian bernomor pada daftar isi sumber masuk cakupan, bukan pilihan topik. Cakupan berikut adalah peta penulisan orisinal, bukan salinan buku. Daftar isi dan nomor halaman awal diperiksa; Bab 1 §§1–5 dan pendahuluan sudah dibaca untuk penulisan materi saat ini.
 
 **Prasyarat:** [aritmetika dan elementary algebra](../README.md), khususnya garis bilangan, persamaan, operasi bilangan real, akar, dan rasio. Tidak diperlukan kalkulus, matriks, atau pemrograman. Notasi dan pembuktian diperkenalkan sebelum dipakai. Setiap kode 5.2, 6.1, dan seterusnya boleh dipecah menjadi beberapa naskah kecil menurut beban konsep; urutan dan nomor tidak berarti satu topik hanya boleh mendapat satu halaman.
 
@@ -15,12 +15,12 @@ Nomor R8 di bawah merujuk bab dan seksi sumber, dengan halaman awal cetak; halam
 | 1 §1 | 1 | [5.1](ch05-01-points-lines-distance.md), [5.1 B](ch05-01b-distance-constructions.md) | Membedakan titik, garis, ruas, sinar dan bidang; hubungan insidensi dan kesejajaran. |
 | 1 §2 | 8 | [5.1](ch05-01-points-lines-distance.md), [5.1 B](ch05-01b-distance-constructions.md) | Jarak, panjang, posisi antara; pertidaksamaan segitiga dan kapan kesamaan tercapai. |
 | 1 §3 | 13 | [5.2 A](ch05-02a-angles.md) | Sudut sebagai bangun dan ukuran; vertex, derajat, sudut bersebelahan, pembagian dan penjumlahan sudut. |
-| 1 §4 | 29 | 5.2b | Hipotesis, kesimpulan, implikasi, ekuivalensi, contoh penyangkal, dan cara menyusun bukti. |
-| 1 §5 | 36 | 5.2c | Membedakan sudut siku-siku dan relasi tegak lurus; gunakan sifat sudut untuk membuktikan relasi. |
+| 1 §4 | 29 | [5.2 B–C](ch05-02b-proofs-perpendicular.md) | Hipotesis, kesimpulan, implikasi, ekuivalensi, contoh penyangkal, dan cara menyusun bukti. |
+| 1 §5 | 36 | [5.2 B–C](ch05-02b-proofs-perpendicular.md) | Membedakan sudut siku-siku dan relasi tegak lurus; gunakan sifat sudut untuk membuktikan relasi. |
 | 1 §6 | 46 | 5.3a | Jumlah sudut dalam segitiga, sudut luar; peran sifat garis sejajar dalam argumen Euclidean. |
 | 1 §7 | 62 | 5.3b | Model berkas cahaya, garis normal, sudut datang/pantul; pisahkan hukum fisika yang diasumsikan dari deduksi geometri. |
 
-**Status:** 5.1 dan 5.1 B tersedia; §§1.1–1.3 telah diaudit semantik. 5.2 B–5.3 direncanakan. Gerbang: bukti sudut tanpa menebak dari gambar.
+**Status:** 5.1 dan 5.1 B tersedia; §§1.1–1.5 telah diaudit semantik. 5.3 direncanakan. Gerbang: bukti sudut tanpa menebak dari gambar.
 
 ### 6. Koordinat, pengukuran dan Pythagoras
 

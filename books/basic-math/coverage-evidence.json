@@ -7014,5 +7014,129 @@
       }
     ],
     "audit": "R8 §1.3 hlm. 13–29 (PDF 25–41 hingga heading §1.4), R1 Bab 5 §§1–2 hlm. 107–120 (PDF 123–136 hingga heading §3) dibaca penuh; visual R8 22–28, R1 113–115,117,119–120. Dua daerah sudut, busur, nama vertex/konvensi R8 dan CCW R1, nol/penuh/lurus/siku/lancip/tumpul/refleks, ukuran/komparasi/derajat, juring via rasio luas, syarat skala, luas cakram sebagai asumsi, busur proporsional, juring di antara dua sudut, cincin dan juring cincin, lintang/bujur/meridian dan proyeksi bola, protractor pengukuran/drawing sudut kecil/besar, penamaan multi-sinar/estimasi jenis, penjumlahan dengan interior disjoint, suplementer/komplementer/bisektor, konstruksi jangka salin/bagi sudut termasuk orientasi dan SSS ditunda, eksperimen vertikal/sudut keliling/bisektor pasangan linear dan argumen sederhana, konvers sudut nol. Audit silang R1 5.1 dengan 5.1 A–B mencakup DIST/SEG 1–2, LIN dan sifat paralel, satuan length/area dan ketiga aksioma perp sebagai preview. Semua keluarga latihan R8 dan R1 termuat, bukti SSS/lingkaran/skala menunggu bab yang sesuai sumber; tidak ditandai lebih awal. 91 latihan,25 evaluasi,116 pembahasan;60 cek eksak panjang/luas/latitud/sudut, konsep dan konstruksi ditinjau. Empat SVG orisinal divalidasi XML."
+  },
+  "R8 1.4": {
+    "source_pages": "29–36 (hingga heading §1.5)",
+    "manuscript": [
+      {
+        "path": "books/basic-math/geometry/ch05-02b-proofs-perpendicular.md",
+        "heading": "1. Apa, mengapa, dan bagaimana suatu bukti?"
+      },
+      {
+        "path": "books/basic-math/geometry/ch05-02b-proofs-perpendicular.md",
+        "heading": "2. Menulis alasan dalam kalimat lengkap"
+      },
+      {
+        "path": "books/basic-math/geometry/ch05-02b-proofs-perpendicular.md",
+        "heading": "3. Penjumlahan bagian sama dan pengurangan bagian sama"
+      },
+      {
+        "path": "books/basic-math/geometry/ch05-02b-proofs-perpendicular.md",
+        "heading": "4. Pasangan sudut dari tiga garis, bisektor, dan garis potong"
+      },
+      {
+        "path": "books/basic-math/geometry/ch05-02b-proofs-perpendicular.md",
+        "heading": "5. Bukti jarak, cakram, dan dua sudut luar"
+      },
+      {
+        "path": "books/basic-math/geometry/ch05-02b-proofs-perpendicular.md",
+        "heading": "6. Tegak lurus dan aksioma yang membuatnya dapat digunakan"
+      },
+      {
+        "path": "books/basic-math/geometry/ch05-02b-proofs-perpendicular.md",
+        "heading": "7. Jarak titik ke garis, jarak antar garis, segiempat dan persegi panjang"
+      },
+      {
+        "path": "books/basic-math/geometry/ch05-02b-proofs-perpendicular.md",
+        "heading": "8. Sudut dalam konfigurasi tegak lurus"
+      },
+      {
+        "path": "books/basic-math/geometry/ch05-02b-proofs-perpendicular.md",
+        "heading": "9. Konstruksi tegak lurus dan segitiga siku-siku"
+      },
+      {
+        "path": "books/basic-math/geometry/ch05-02b-proofs-perpendicular.md",
+        "heading": "10. Latihan bertingkat: bukti, bukan hanya angka"
+      },
+      {
+        "path": "books/basic-math/geometry/ch05-02b-proofs-perpendicular.md",
+        "heading": "11. Pembahasan latihan"
+      },
+      {
+        "path": "books/basic-math/geometry/ch05-02b-proofs-perpendicular.md",
+        "heading": "12. Evaluasi penguasaan (25 soal)"
+      },
+      {
+        "path": "books/basic-math/geometry/ch05-02b-proofs-perpendicular.md",
+        "heading": "13. Pembahasan evaluasi (buka sesudah selesai)"
+      },
+      {
+        "path": "books/basic-math/geometry/ch05-02b-proofs-perpendicular.md",
+        "heading": "14. Remediasi"
+      }
+    ],
+    "audit": "R8 §§1.4–1.5 hlm. 29–46 (PDF 41–58 hingga heading §1.6), dibaca utuh; visual 33–36,41–42 untuk konfigurasi seluruh latihan. Bukti sebagai rangkaian aksioma/definisi/konsekuensi, pilihan postulat dan teorema, keterbatasan alat & sampel, penulisan alasan, vertikal sama, tambah/kurang bagian sudut sama, bisektor tumpang tindih dan lawannya, tiga garis/sektor, potong garis dengan suplementer, segitiga beralas bersama, jarak titik berurutan/cakram, sudut luar dan bisektor, seluruh keluarga §1.4. Definisi perpendicular garis/ruas/sinar, PERP1/2, Teorema 1-2 dan bukti kontradiksi, PAR3 dari PAR1/2, jarak titik-garis dan PD, quadrilateral/parallelogram/rectangle/square, sisi berhadapan paralel/sama panjang dan definisi alternatif persegi panjang, konfigurasi empat sudut dan dua siku-siku dengan bagian sama/perpanjangan, konstruksi tegak lurus dari titik pada garis dan segitiga kanan, eksperimen dua kaki tetap/salinan/rectangular join, jumlah sudut lewat potongan kertas dan keterkaitan bisektor lurus, seluruh keluarga §1.5. RT, teorema jumlah sudut dan SSS ditunda menurut urutan sumber. 71 latihan,25 evaluasi,96 pembahasan;86 cek eksak/aritmetika sudut, konsep dan pembuktian diperiksa, dua SVG orisinal divalidasi XML."
+  },
+  "R8 1.5": {
+    "source_pages": "36–46 (hingga heading §1.6)",
+    "manuscript": [
+      {
+        "path": "books/basic-math/geometry/ch05-02b-proofs-perpendicular.md",
+        "heading": "1. Apa, mengapa, dan bagaimana suatu bukti?"
+      },
+      {
+        "path": "books/basic-math/geometry/ch05-02b-proofs-perpendicular.md",
+        "heading": "2. Menulis alasan dalam kalimat lengkap"
+      },
+      {
+        "path": "books/basic-math/geometry/ch05-02b-proofs-perpendicular.md",
+        "heading": "3. Penjumlahan bagian sama dan pengurangan bagian sama"
+      },
+      {
+        "path": "books/basic-math/geometry/ch05-02b-proofs-perpendicular.md",
+        "heading": "4. Pasangan sudut dari tiga garis, bisektor, dan garis potong"
+      },
+      {
+        "path": "books/basic-math/geometry/ch05-02b-proofs-perpendicular.md",
+        "heading": "5. Bukti jarak, cakram, dan dua sudut luar"
+      },
+      {
+        "path": "books/basic-math/geometry/ch05-02b-proofs-perpendicular.md",
+        "heading": "6. Tegak lurus dan aksioma yang membuatnya dapat digunakan"
+      },
+      {
+        "path": "books/basic-math/geometry/ch05-02b-proofs-perpendicular.md",
+        "heading": "7. Jarak titik ke garis, jarak antar garis, segiempat dan persegi panjang"
+      },
+      {
+        "path": "books/basic-math/geometry/ch05-02b-proofs-perpendicular.md",
+        "heading": "8. Sudut dalam konfigurasi tegak lurus"
+      },
+      {
+        "path": "books/basic-math/geometry/ch05-02b-proofs-perpendicular.md",
+        "heading": "9. Konstruksi tegak lurus dan segitiga siku-siku"
+      },
+      {
+        "path": "books/basic-math/geometry/ch05-02b-proofs-perpendicular.md",
+        "heading": "10. Latihan bertingkat: bukti, bukan hanya angka"
+      },
+      {
+        "path": "books/basic-math/geometry/ch05-02b-proofs-perpendicular.md",
+        "heading": "11. Pembahasan latihan"
+      },
+      {
+        "path": "books/basic-math/geometry/ch05-02b-proofs-perpendicular.md",
+        "heading": "12. Evaluasi penguasaan (25 soal)"
+      },
+      {
+        "path": "books/basic-math/geometry/ch05-02b-proofs-perpendicular.md",
+        "heading": "13. Pembahasan evaluasi (buka sesudah selesai)"
+      },
+      {
+        "path": "books/basic-math/geometry/ch05-02b-proofs-perpendicular.md",
+        "heading": "14. Remediasi"
+      }
+    ],
+    "audit": "R8 §§1.4–1.5 hlm. 29–46 (PDF 41–58 hingga heading §1.6), dibaca utuh; visual 33–36,41–42 untuk konfigurasi seluruh latihan. Bukti sebagai rangkaian aksioma/definisi/konsekuensi, pilihan postulat dan teorema, keterbatasan alat & sampel, penulisan alasan, vertikal sama, tambah/kurang bagian sudut sama, bisektor tumpang tindih dan lawannya, tiga garis/sektor, potong garis dengan suplementer, segitiga beralas bersama, jarak titik berurutan/cakram, sudut luar dan bisektor, seluruh keluarga §1.4. Definisi perpendicular garis/ruas/sinar, PERP1/2, Teorema 1-2 dan bukti kontradiksi, PAR3 dari PAR1/2, jarak titik-garis dan PD, quadrilateral/parallelogram/rectangle/square, sisi berhadapan paralel/sama panjang dan definisi alternatif persegi panjang, konfigurasi empat sudut dan dua siku-siku dengan bagian sama/perpanjangan, konstruksi tegak lurus dari titik pada garis dan segitiga kanan, eksperimen dua kaki tetap/salinan/rectangular join, jumlah sudut lewat potongan kertas dan keterkaitan bisektor lurus, seluruh keluarga §1.5. RT, teorema jumlah sudut dan SSS ditunda menurut urutan sumber. 71 latihan,25 evaluasi,96 pembahasan;86 cek eksak/aritmetika sudut, konsep dan pembuktian diperiksa, dua SVG orisinal divalidasi XML."
   }
 }
