@@ -121555,6 +121555,56 @@ Karena $y$ kontinu, FTC memberi $y'=3y$, nilai awal 2. Dari CI06/08, solusi unik
 
 Kedua arah jelas.
 
+##### Ketika nilai integran dan fungsi solusi berbeda di titik tertentu
+
+Persamaan integral kadang lebih halus daripada persamaan diferensial yang dipakai untuk menyelesaikannya. Misalkan kita mencari fungsi kontinu f pada seluruh real dengan
+
+```math
+\int_0^x f(t)\,dt = 2[f(x)]^2+C.
+```
+
+Dari x=0, $C=-2f(0)^2\le0$. Pada setiap lingkungan yang tidak memuat nol f, persamaan menunjukkan $f^2$ terdiferensiabel. Karena f kontinu dan tandanya tetap di lingkungan itu, f merupakan akar kuadrat lokal dengan tanda tetap, maka ia terdiferensialkan. Diferensiasikan:
+
+```math
+f=4ff',\qquad f\ne0\quad\Longrightarrow\quad f'=1/4.
+```
+
+Bila diasumsikan f paling banyak memiliki satu titik nol, setiap bagian tanpa nol adalah garis dengan kemiringan $1/4$. Kontinuitas di satu-satunya nol memaksa kedua garis bertemu dan menjadi garis yang sama. Jika tidak ada nol, seluruh real juga akan dipetakan oleh garis dengan kemiringan nonnol, sehingga pada kenyataannya ada satu nol. Jadi semua solusi dengan syarat ini ialah $f(x)=x/4+d$, $C=-2d^2$.
+
+Tetapi tanpa syarat sedikit nol, pembagian f telah melewatkan kemungkinan bagian bernilai nol. Untuk $a,b\gt 0$, ambil
+
+```math
+f(x)=\begin{cases}
+(x+a)/4,&x\lt -a,\\
+0,&-a\le x\le b,\\
+(x-b)/4,&x\gt b.
+\end{cases}
+```
+
+Ia kontinu tetapi tidak diferensiabel pada sambungan. Dengan $C=0$, setiap bagian memenuhi persamaan integral: di bagian kanan integral adalah $(x-b)^2/8$; bagian kiri $(x+a)^2/8$ dengan orientasi integral terbalik, dan keduanya sama dengan $2f(x)^2$; di tengah keduanya nol. Jadi memaksa seluruh solusi f diferensiabel akan menghilangkan solusi sah. Yang selalu terdiferensialkan di sini adalah $f^2$, bukan f sendiri.
+
+Contoh lain memeriksa integrabilitas, bukan sekadar mengambil turunan formal. Persamaan
+
+```math
+\int_0^x t\,g(t)dt=2x+x^2
+```
+
+mempunyai solusi $g(t)=2/t+2$ ketika $t\ne0$; di nol g dapat diberi nilai hingga sebarang. Integran $t g(t)$ berbatas dan berimpit dengan fungsi $2+2t$ selain satu titik; mengubah satu nilai tidak mengubah integral Riemann.
+
+Namun g sendiri tak terbatas dekat nol. Jangan menyimpulkan integral dari g saja adalah integral Riemann biasa.
+
+Sekarang ubah batas atas menjadi kuadrat:
+
+```math
+\int_0^{x^2}t\,g(t)dt=2x+x^2.
+```
+
+Pada domain dua sisi di sekitar nol, ruas kiri genap sebagai fungsi x tetapi ruas kanan bukan genap. Maka tidak ada solusi di domain tersebut. Bahkan bila domain dibatasi $x\ge0$, tidak ada solusi dengan integran $t g(t)$ terbatas dekat nol: jika nilai mutlaknya paling banyak M, ruas kiri dibatasi $Mx^2$, sedangkan untuk x positif kecil ruas kanan sedikitnya $2x$. Ketaksamaan $2x\le Mx^2$ tidak mungkin untuk semua x cukup kecil. Jadi diferensiasi formal yang menghasilkan fungsi tak terbatas tidak memecahkan persoalan Riemann biasa; versi integral tak wajar memerlukan definisi berbeda.
+
+##### Jalur tambahan teorema nilai antara
+
+Misalkan f kontinu pada [a,b]. Fungsi akumulasi $F(x)=\int_a^x f$ mempunyai turunan f pada interval (dan turunan satu sisi yang cocok di ujung). Darboux menyatakan semua turunan mempunyai sifat nilai antara. Jadi kita juga dapat memperoleh IVT bagi fungsi kontinu dari FTC dan teorema Darboux, dengan memastikan argumen pada ujung memakai definisi turunan relatif atau memperpanjang f terus secara kontinu ke luar interval. Ini pemeriksaan hubungan dua teorema yang telah kita buktikan, bukan dasar awal pembuktian IVT.
+
 ##### Contoh dengan batas berubah
 
 Definisikan $H(x)=\int_{x}^{2x}(1+t^2)\,dt$ pada seluruh real. Aturan batas berubah (FTC dan rantai) memberi
@@ -121682,6 +121732,8 @@ F(x)=\int_0^x(x-u)u\,du
 ```
 
 Turunan keduanya $x$, cocok dengan $g(x)$.
+
+Untuk akumulasi tiga tingkat, definisikan $K(x)=\tfrac12\int_0^x(x-u)^2g(u)\,du$. Uraikan kuadrat menjadi tiga suku dan diferensiasikan menggunakan aturan produk dan FTC. Suku batas saling membatalkan, sehingga $K'(x)=\int_0^x(x-u)g(u)\,du=F(x)$. Karena $K(0)=F(0)=F'(0)=0$, fungsi K memiliki tiga turunan dengan $K'''=g$ serta tiga kondisi awal nol. Ini menunjukkan bagaimana integral berulang menghasilkan antiturunan tingkat lebih tinggi tanpa teorema Fubini.
 
 ##### Pengayaan: karakterisasi Schwarzian nol
 
@@ -121894,6 +121946,2669 @@ Ada 28 soal, masing-masing 4 poin, sehingga total 112. Ambang 90/112, ditambah m
 #### Sumber
 
 R4 Michael Spivak, *Calculus*, Ch14 pp285–302, terutama P23–24 pp300–301 mengenai separable equations dan converse Schwarzian, serta P14–22 pp299–300 mengenai antiturunan invers, periode, integral dan batas berubah; Ch13 problem21–22 pp276–277; Ch15 pp303–315; Ch18 pp339–351, P35–36 p359. R3 Thompson–Gardner XVII–XIX pp191–226; R7 Courant–Robbins VIII §§5–7 pp436–461 actual OCR, khususnya §7 pp453–461 untuk persamaan diferensial dan model. Seluruh contoh serta evaluasi disusun baru, dengan batas integral tak wajar dan teori ODE lanjut dinyatakan eksplisit.
+
+[Kembali ke peta Calculus I](books/calculus-1/README.md).
+
+### Bab 11.1 A — Dari laju menuju perubahan: gerak, akumulasi, dan kerja
+
+Pada bab sebelumnya, kita membuktikan hubungan turunan dengan integral. Sekarang hubungan tersebut menjadi alat untuk memodelkan perubahan. Angka hasil integral tetap membutuhkan interpretasi: satuan, arah, kondisi awal, dan batas validitas model.
+
+Kita menggunakan gerak satu dimensi. Semua contoh mekanika mengandaikan bahwa lintasan berada pada suatu garis, kecuali disebutkan lain. Perubahan posisi dalam ruang dengan dua atau tiga koordinat akan diperkenalkan pada bagian berikutnya; panjang lintasan umum belum menjadi pokok bahasan.
+
+Prasyarat: Teorema Fundamental Kalkulus, integral berorientasi, integral nilai mutlak, fungsi bagian, teorema nilai rata-rata integral, dan aturan rantai turunan.
+
+#### 1. Posisi dari kecepatan dan kondisi awal; perpindahan dan jarak
+
+##### Menentukan arah sebelum menghitung
+
+Pilih satu sumbu posisi $x$, misalnya arah kanan dinyatakan positif. Titik asal $x=0$ dapat dipilih sesuka kita. Posisi suatu benda pada waktu $t$ dinyatakan dengan $x(t)$.
+
+Kecepatan (*velocity*, dari Latin *velocitas*, kelajuan) adalah turunan posisi terhadap waktu:
+
+```math
+v(t)=x'(t)=\frac{dx}{dt}.
+```
+
+Dalam satu dimensi, tanda kecepatan menunjukkan arah. Kelajuan (*speed*) adalah besar kecepatan, yaitu $|v(t)|$. Satuan SI keduanya meter per detik.
+
+Posisi negatif tidak mengharuskan kecepatan negatif. Benda di $x=-7$ meter dapat bergerak ke kanan dengan kecepatan positif.
+
+Notasi titik Newton kadang digunakan untuk turunan terhadap waktu: $\dot x=v$ dan $\ddot x=a$. Huruf titik hanya memiliki makna jika variabel waktu telah ditentukan.
+
+##### Menggunakan Teorema Fundamental Kalkulus
+
+Andaikan kecepatan kontinu pada $[t_0,t_1]$ dan posisi awal diketahui: $x(t_0)=x_0$. Definisikan
+
+```math
+X(t)=x_0+\int_{t_0}^{t} v(u)\,du.
+```
+
+Teorema Fundamental bagian pertama mengatakan $X'(t)=v(t)$ untuk titik interior; pada ujung terdapat turunan satu sisi yang sesuai. Juga $X(t_0)=x_0$.
+
+Jika ada fungsi posisi lain $x$ dengan turunan $v$ dan posisi awal yang sama, maka $(x-X)'=0$. Teorema nilai rata-rata menunjukkan $x-X$ konstan di seluruh interval. Nilainya nol pada $t_0$, sehingga $x=X$.
+
+Kita memperoleh rumus yang unik:
+
+```math
+x(t)=x_0+\int_{t_0}^{t}v(u)\,du.
+```
+
+Mengapa kondisi awal diperlukan? Turunan tidak menyimpan letak vertikal grafik. Semua posisi yang berbeda dengan konstanta mempunyai kecepatan yang sama.
+
+##### Perpindahan
+
+Perpindahan bertanda (*displacement*) dari waktu $a$ ke $b$ adalah
+
+```math
+\Delta x=x(b)-x(a)=\int_a^b v(t)\,dt.
+```
+
+Ini bukan selalu posisi akhir itu sendiri. Posisi akhir sama dengan posisi awal ditambah perpindahan.
+
+Jika sumbu dibalik, posisi dan kecepatan bertanda berubah. Perpindahan juga berubah tanda. Jarak yang ditempuh tidak berubah.
+
+##### Jarak
+
+Untuk $a\lt b$, jarak total merupakan akumulasi kelajuan:
+
+```math
+D=\int_a^b |v(t)|\,dt.
+```
+
+Jika tanda kecepatan berubah pada finit banyak waktu, integral ini dapat dihitung dengan memisah interval ketika tanda berubah, lalu menjumlahkan magnitudo perpindahan bagian.
+
+Kita mempunyai ketaksamaan
+
+```math
+|x(b)-x(a)|\le D.
+```
+
+Ini berasal dari ketaksamaan nilai mutlak integral.
+
+Kesamaan berlaku bila $v$ kontinu dan tidak pernah mengambil kedua tanda positif dan negatif pada interval. Untuk melihatnya, tulis kontribusi positif $P=\int_a^b\max(v,0)$ dan kontribusi negatif bermagnitudo $N=\int_a^b\max(-v,0)$. Perpindahan adalah $P-N$, jarak $P+N$. Jika kedua tanda benar-benar muncul, kekontinuan memastikan $P,N\gt 0$, sehingga $|P-N|\lt P+N$.
+
+##### Mengapa rumus jarak benar untuk gerak kontinu?
+
+Kita dapat mendefinisikan jarak sepanjang garis sebagai supremum semua jumlah perubahan posisi di antara waktu yang berturutan:
+
+```math
+D_*=\sup_P\sum_{i=1}^n
+|x(t_i)-x(t_{i-1})|.
+```
+
+Setiap suku paling banyak integral $|v|$ pada subintervalnya. Jadi $D_*\le D$.
+
+Untuk arah sebaliknya, gunakan kontinuitas seragam $v$. Untuk sembarang $\varepsilon\gt 0$, pilih mesh partisi cukup kecil sehingga osilasi $v$ pada setiap subinterval kurang dari $\varepsilon/[2(b-a)]$. Jika $\xi_i$ suatu titik dalam subinterval, maka
+
+```math
+\left|\int_{t_{i-1}}^{t_i}v(t)\,dt
+-v(\xi_i)\Delta_i\right|
+\le \frac{\varepsilon\Delta_i}{2(b-a)}.
+```
+
+Demikian pula,
+
+```math
+\left|\int_{t_{i-1}}^{t_i}|v(t)|\,dt
+-|v(\xi_i)|\Delta_i\right|
+\le \frac{\varepsilon\Delta_i}{2(b-a)}.
+```
+
+Gunakan ketaksamaan $||p|-|q||\le|p-q|$ pada integral bertanda. Penjumlahan memberikan
+
+```math
+0\le D-\sum_i |x(t_i)-x(t_{i-1})|
+\le\varepsilon.
+```
+
+Karena epsilon dapat dipilih sekecil apa pun, supremum itu sama dengan integral kelajuan. Bukti ini tidak membutuhkan asumsi finit banyak titik balik. Ia berlaku untuk kecepatan kontinu, termasuk gerak yang berulang kali berganti arah.
+
+##### Contoh: robot penyortir yang bergerak bolak-balik
+
+Robot pada rel mulai di $x(0)=2$ meter. Selama enam detik, kecepatannya $v(t)=4-2t$ meter per detik.
+
+Posisi:
+
+```math
+x(t)=2+\int_0^t(4-2u)\,du
+=2+4t-t^2.
+```
+
+Titik balik diperoleh dari $v(t)=0$, yaitu $t=2$. Kecepatan positif sebelum 2 dan negatif setelahnya.
+
+```math
+x(0)=2,\qquad x(2)=6,\qquad x(6)=-10.
+```
+
+Perpindahannya $-10-2=-12$ meter. Jaraknya
+
+```math
+D=|6-2|+|-10-6|=4+16=20\ \mathrm m.
+```
+
+Saat ia berada di sisi kiri titik asal, jarak yang sudah dilalui tetap nonnegatif.
+
+##### Gerak sudut
+
+Untuk roda berputar, $\theta(t)$ menyatakan sudut yang telah diukur terhadap arah acuan, tidak harus direduksi modulo $2\pi$.
+
+Kecepatan sudut $\omega=\theta'$ diukur dalam radian per detik. Perubahan sudut bersih adalah $\int_a^b\omega(t)\,dt$. Total sudut yang dilalui adalah $\int_a^b|\omega(t)|\,dt$ jika arah putaran bisa berbalik.
+
+Satu putaran lengkap bersesuaian dengan $2\pi$ radian. Jika jari-jari roda tetap $r$ dan kita mengikuti suatu titik pada keliling, jarak sepanjang lintasan lingkaran adalah $r\int_a^b|\omega(t)|\,dt$.
+
+Contoh, $\theta(0)=\pi/3$ dan $\omega(t)=2-t$ pada $[0,4]$. Integral bertanda nol, sehingga sudut akhir sama dengan sudut awal. Akan tetapi total putaran bersudut $4$ radian. Untuk roda berjari-jari $0.5$ meter, total panjang lintasan titik keliling adalah 2 meter.
+
+Jangan membagi langsung sudut akhir dengan $2\pi$ untuk mendapatkan jumlah putaran yang telah dilakukan jika sudut awal bukan nol ataupun putaran berbalik arah.
+
+#### 2. Percepatan, kecepatan dan integral kedua
+
+##### Percepatan bertanda
+
+Percepatan (*acceleration*, Latin *accelerare*, mempercepat) adalah turunan kecepatan:
+
+```math
+a(t)=v'(t)=x''(t).
+```
+
+Satuan SI meter per detik kuadrat. Percepatan positif berarti kecepatan bertanda meningkat, bukan otomatis kelajuan meningkat.
+
+Jika $v\gt 0$ dan $a\lt 0$, benda melambat. Jika $v\lt 0$ dan $a\lt 0$, kelajuannya justru bertambah, sebab benda bergerak semakin cepat ke arah negatif. Lebih umum, ketika $v\ne0$,
+
+```math
+\frac{d}{dt}|v(t)|=\operatorname{sgn}(v(t))a(t).
+```
+
+Pada titik $v=0$, turunan kelajuan mungkin tidak ada.
+
+##### Rekonstruksi dari dua kondisi awal
+
+Jika $a$ kontinu, $v(t_0)=v_0$ dan $x(t_0)=x_0$ diketahui, integrasi pertama memberi
+
+```math
+v(t)=v_0+\int_{t_0}^t a(u)\,du.
+```
+
+Integrasi kedua memberi
+
+```math
+x(t)=x_0+\int_{t_0}^t v(s)\,ds
+=x_0+v_0(t-t_0)+
+\int_{t_0}^{t}\left(\int_{t_0}^{s}a(u)\,du\right)ds.
+```
+
+Dua kondisi awal adalah keharusan. Tanpa $v_0$, gerak dapat berbeda melalui suku linear waktu. Tanpa $x_0$, posisi dapat berbeda melalui konstanta.
+
+##### Bentuk dengan satu integral berbobot
+
+Terkadang lebih praktis menulis
+
+```math
+x(t)=x_0+v_0(t-t_0)+
+\int_{t_0}^t(t-u)a(u)\,du.
+```
+
+Buktikan bentuk ini tanpa mengandaikan teorema pertukaran integral ganda. Tulis
+
+```math
+A(t)=\int_{t_0}^t a(u)\,du,\qquad
+B(t)=\int_{t_0}^t u\,a(u)\,du.
+```
+
+Integral berbobot di atas sama dengan $tA(t)-B(t)$. Aturan hasil kali dan Teorema Fundamental memberi turunan
+
+```math
+\frac{d}{dt}[tA(t)-B(t)]
+=A(t)+t\,a(t)-t\,a(t)=A(t).
+```
+
+Nilainya nol pada $t=t_0$. Maka fungsi tersebut sama dengan integral $\int_{t_0}^t A(s)\,ds$ melalui keunikan antiturunan dengan kondisi awal. Rumus terbukti.
+
+Bobot $t-u$ menunjukkan bahwa perubahan kecepatan yang terjadi lebih awal dapat memengaruhi posisi selama lebih lama.
+
+##### Percepatan konstan sebagai kasus khusus
+
+Untuk $a(t)=a_0$,
+
+```math
+v(t)=v_0+a_0(t-t_0),
+```
+
+```math
+x(t)=x_0+v_0(t-t_0)+\frac{a_0}{2}(t-t_0)^2.
+```
+
+Rumus ini sering digunakan pada fisika dasar. Ia bukan hukum gerak universal; ia hanya konsekuensi asumsi percepatan konstan.
+
+Pada interval $[t_0,t_1]$, kecepatan rata-rata untuk percepatan konstan sama dengan kecepatan di waktu tengah dan juga rata-rata kedua kecepatan ujung:
+
+```math
+\frac{1}{t_1-t_0}\int_{t_0}^{t_1}v(t)\,dt
+=\frac{v(t_0)+v(t_1)}2
+=v\left(\frac{t_0+t_1}{2}\right).
+```
+
+Jika percepatan tidak konstan, ketiga nilai tersebut tidak harus sama. Misalnya $v(t)=t^2$ pada $[0,2]$. Rata-rata integral adalah $4/3$, nilai tengah 1, rata-rata nilai ujung 2.
+
+##### Percepatan yang berubah terhadap waktu
+
+Sebuah kereta model memiliki $a(t)=2t-3$ meter per detik kuadrat, $v(0)=2$ meter per detik, dan $x(0)=5$ meter. Koefisien 2 dan 3 di formula numerik ini mengandung satuan yang membuat setiap suku merupakan percepatan.
+
+```math
+v(t)=2+\int_0^t(2u-3)\,du
+=t^2-3t+2=(t-1)(t-2).
+```
+
+```math
+x(t)=5+\int_0^t(u^2-3u+2)\,du
+=5+\frac{t^3}{3}-\frac{3t^2}{2}+2t.
+```
+
+Pada $[0,3]$, tanda kecepatan positif pada $(0,1)$, negatif pada $(1,2)$, positif pada $(2,3)$. Posisi di waktu penting:
+
+```math
+x(0)=5,\quad x(1)=\frac{35}{6},\quad
+x(2)=\frac{17}{3},\quad x(3)=\frac{13}{2}.
+```
+
+Perpindahan $3/2$ meter. Jarak total
+
+```math
+\frac56+\frac16+\frac56=\frac{11}{6}\ \mathrm m.
+```
+
+##### Laju bagian dan sambungan yang konsisten
+
+Banyak model sederhana mempunyai beberapa fase. Misalkan benda mulai dari $x(0)=0$ dan $v(0)=1$, dengan percepatan
+
+```math
+a(t)=
+\begin{cases}
+2,&0\le t\lt 2,\\
+-1,&2\le t\le5.
+\end{cases}
+```
+
+Percepatan memiliki loncatan berhingga; integralnya masih terdefinisi. Pada fase pertama,
+
+```math
+v(t)=1+2t,\qquad x(t)=t+t^2.
+```
+
+Maka $v(2)=5$ dan $x(2)=6$. Gunakan hasil tersebut sebagai keadaan awal fase kedua:
+
+```math
+v(t)=5-(t-2),\qquad
+x(t)=6+5(t-2)-\frac{(t-2)^2}{2}.
+```
+
+Pada $t=5$, $v=2$ dan $x=33/2$. Karena kecepatan kontinu dan tetap positif, jarak total juga $33/2$ meter.
+
+Nilai percepatan tepat di waktu 2 tidak mengubah integral, tetapi turunan $v'(2)$ tidak ada karena turunan kiri dan kanan berbeda. Persamaan $a=v'$ harus dibaca pada interior setiap fase, tidak secara sembarangan di titik sambung.
+
+Bila kecepatan sendiri dilompati secara instan, posisi yang didefinisikan dengan integral tetap kontinu tetapi mungkin tidak diferensiabel di titik tersebut. Model percepatan kontinu atau percepatan terintegral terbatas tidak dapat mereproduksi loncatan kecepatan secara tepat. Model impuls ideal merupakan topik lain, bukan alasan untuk menuliskan fungsi tak terbatas yang belum didefinisikan.
+
+##### Kecepatan nol dan waktu awal
+
+Titik waktu ketika $v=0$ tidak otomatis berarti benda mulai bergerak pada waktu itu. Bisa jadi ia sedang berhenti sementara, membalik arah, atau sudah diam lama. Sebuah model yang berlaku untuk $t\ge0$ tidak membenarkan ekstrapolasi arbitrer ke waktu negatif.
+
+Sebagai contoh, $v(t)=t+3$ untuk $0\le t\le2$. Akar $t=-3$ dari formula aljabar berada di luar domain yang diberikan. Tidak ada dasar dari data tersebut untuk menyatakan kapan benda sebenarnya mulai bergerak.
+
+#### 3. Akumulasi laju beragam, perubahan bersih, dan satuan
+
+##### Rumus umum
+
+Jika $Q(t)$ adalah suatu kuantitas dan $r(t)=Q'(t)$ merupakan laju perubahan, maka
+
+```math
+Q(b)=Q(a)+\int_a^b r(t)\,dt.
+```
+
+Bukti langsung dari Teorema Fundamental bagian kedua jika $r$ kontinu. Untuk laju bagian yang memiliki finit banyak loncatan, rumus tetap dapat menjadi definisi model akumulasi kontinu. Pada titik kontinuitas laju, turunan fungsi akumulasi sama dengan laju tersebut.
+
+Akumulasi berasal dari Latin *accumulare*, menumpuk. Dalam kalkulus, yang ditumpuk adalah kontribusi bertanda; kontribusi negatif bisa mengurangi total.
+
+##### Masukan, keluaran, dan perubahan bersih
+
+Jika $r_{\rm in}(t)$ adalah laju masuk dan $r_{\rm out}(t)$ laju keluar, keduanya nonnegatif dengan satuan yang sama, maka
+
+```math
+Q(b)-Q(a)=\int_a^b
+[r_{\rm in}(t)-r_{\rm out}(t)]\,dt.
+```
+
+Jumlah yang melintasi batas dalam kedua arah adalah
+
+```math
+\int_a^b [r_{\rm in}(t)+r_{\rm out}(t)]\,dt.
+```
+
+Ini umumnya berbeda dari $\int |r_{\rm in}-r_{\rm out}|$, karena dua arus dapat terjadi secara bersamaan. Sebagai contoh, masuk dan keluar masing-masing 2 liter per menit selama 3 menit menghasilkan perubahan bersih nol tetapi total lintasan volume 12 liter.
+
+##### Contoh tangki
+
+Tangki memiliki 20 liter air pada awal pengamatan. Selama waktu $t\in[0,4]$ menit, laju masuk $8-t$ liter per menit dan laju keluar $2+t$ liter per menit.
+
+Laju bersih $6-2t$, sehingga
+
+```math
+Q(t)=20+6t-t^2.
+```
+
+Pada $t=3$, laju bersih nol dan volume maksimum dalam model adalah 29 liter. Pada $t=4$, volume 28 liter, perubahan bersih 8 liter.
+
+Volume masuk dan keluar masing-masing adalah
+
+```math
+\int_0^4(8-t)\,dt=24,\qquad
+\int_0^4(2+t)\,dt=16.
+```
+
+Pemeriksaan: $20+24-16=28$. Jumlah volume melintasi dua jalur adalah 40 liter.
+
+Bila kapasitas tangki hanya 25 liter, model tidak dapat berlaku untuk seluruh interval. Air mungkin meluap, laju keluar berubah, atau sistem dihentikan. Rumus matematika tidak mengesahkan asumsi fisika yang keliru.
+
+##### Dimensi dan perubahan unit
+
+Dimensi adalah jenis besaran yang diukur, dari Latin *dimensio*, pengukuran. Misalnya panjang, waktu dan massa; satuan adalah standar pengukurannya seperti meter dan sekon.
+
+Jika laju dinyatakan dalam liter per menit dan variabel integrasi dalam menit, hasil integral dalam liter. Jangan mengintegrasikan terhadap detik tanpa mengonversi laju.
+
+Misalkan $r$ diukur liter per menit dan pengamatan berlangsung 120 detik. Tulis $s$ waktu detik, $t=s/60$ waktu menit. Laju dalam liter per detik adalah $r(s/60)/60$. Maka
+
+```math
+\int_0^{120}\frac{r(s/60)}{60}\,ds
+=\int_0^2r(t)\,dt.
+```
+
+Suku-suku yang dijumlahkan harus memiliki dimensi sama. Penulisan $r(t)=6-2t$ dengan koefisien numerik biasa hanya sah setelah satuan $t$ dan $r$ dinyatakan. Koefisien 6 adalah liter per menit, koefisien 2 liter per menit kuadrat.
+
+##### Akumulasi dari sampel data
+
+Tabel laju bukan fungsi lengkap. Misalkan sensor mencatat:
+
+| Waktu (menit) | Laju (liter/menit) |
+| ---: | ---: |
+| 0 | 2 |
+| 1 | 4 |
+| 3 | 3 |
+
+Jika kita **memilih** model interpolasi linear antara sampel, jumlah akumulasi adalah jumlah luas trapesium:
+
+```math
+\frac{2+4}{2}\cdot1+
+\frac{4+3}{2}\cdot2=10\ \mathrm{liter}.
+```
+
+Jika laju aktual bukan linear antara pengamatan, 10 hanyalah estimasi.
+
+Tanpa syarat tambahan seperti keterbatasan atau Lipschitz yang diketahui, finit banyak titik sampel tidak memberikan batas atas integral. Kita dapat menyisipkan sebuah fungsi segitiga kontinu yang bernilai nol di semua titik sampel dan sangat tinggi di antara dua titiknya. Integral meningkat sebesar luas segitiga tambahan.
+
+Jika kita tahu $|r-\widetilde r|\le E$ di seluruh interval $[a,b]$, dengan $\widetilde r$ model perkiraan, maka
+
+```math
+\left|\int_a^b r-\int_a^b \widetilde r\right|
+\le E(b-a).
+```
+
+Ini adalah batas yang dibuktikan, berbeda dari sekadar menduga bahwa data cukup rapat.
+
+Untuk uang, inventori, atau peristiwa diskret, perubahan mungkin berbentuk loncatan, bukan laju kontinu. Saldo akhir yang sebenarnya harus menjumlahkan transaksi diskret; model laju dapat berguna untuk perkiraan jika asumsi itu dinyatakan.
+
+#### 4. Rata-rata integral, RMS, dan makna model
+
+##### Rata-rata kontinu
+
+Untuk fungsi terintegral $f$ pada $[a,b]$ dengan $a\lt b$, rata-rata integral adalah
+
+```math
+\bar f=\frac1{b-a}\int_a^b f(t)\,dt.
+```
+
+Kata *mean* berarti rata-rata; gagasan tentang nilai tengah berhubungan dengan Latin *medius*, tengah. Ini bukan median dan bukan nilai yang diambil tepat pada tengah domain.
+
+Rata-rata kontinu berasal dari konsep tinggi konstan yang akan memberikan akumulasi bertanda sama:
+
+```math
+\bar f(b-a)=\int_a^b f.
+```
+
+Jika $m\le f(x)\le M$ pada interval, maka $m\le\bar f\le M$. Bila $f$ kontinu, teorema nilai antara memastikan ada $c\in[a,b]$ sehingga $f(c)=\bar f$. Tanpa kekontinuan, rata-rata masih ada tetapi tidak mesti dicapai.
+
+Contoh fungsi bernilai 0 pada separuh interval dan 10 pada separuh lain. Rata-rata 5, padahal tak ada titik bernilai 5 jika semua titik pemisah dipilih salah satu dari 0 atau 10.
+
+Rata-rata kecepatan adalah perpindahan dibagi durasi. Rata-rata kelajuan adalah jarak dibagi durasi. Dalam contoh robot di bagian 1, perbedaannya
+
+```math
+\bar v=-12/6=-2\ \mathrm{m/s},\qquad
+\overline{|v|}=20/6=10/3\ \mathrm{m/s}.
+```
+
+##### Rata-rata berbobot
+
+Jika $w(t)\ge0$ terintegral dan $\int_a^b w\gt 0$, definisikan
+
+```math
+\bar f_w=\frac{\int_a^b f(t)w(t)\,dt}
+{\int_a^b w(t)\,dt}.
+```
+
+Jika $f,w$ terintegral dan terbatas, hasil kali juga terintegral dari hasil CI09. Bila $m\le f\le M$, kalikan dengan bobot nonnegatif dan integrasikan:
+
+```math
+m\int_a^b w\le\int_a^b fw\le M\int_a^b w.
+```
+
+Pembagian dengan penyebut positif membuktikan batas rata-rata berbobot. Bila $f$ kontinu, rata-rata ini juga dicapai pada suatu titik.
+
+Misalnya suatu cairan mengalir dengan konsentrasi $c(t)$ gram per liter dan debit $q(t)$ liter per menit. Konsentrasi campuran total, dengan asumsi pencampuran sempurna tanpa reaksi dan debit nonnegatif, adalah $\int cq/\int q$. Rata-rata waktu biasa tidak tepat jika debit berubah.
+
+Untuk $c(t)=2+t$, $q(t)=1+t$ selama $0\le t\le2$, volume total 4 liter dan zat terangkut
+
+```math
+\int_0^2(2+3t+t^2)\,dt=\frac{38}{3}\ \mathrm g.
+```
+
+Konsentrasi campuran $19/6$ gram per liter, sedangkan rata-rata waktu $c$ adalah 3 gram per liter.
+
+##### RMS: akar dari rata-rata kuadrat
+
+RMS adalah singkatan dari *root mean square*, akar rata-rata kuadrat. Untuk fungsi real terintegral $f$ pada interval positif panjang, definisikan
+
+```math
+f_{\rm RMS}=
+\sqrt{\frac1{b-a}\int_a^b f(t)^2\,dt}.
+```
+
+Kuadrat membuat kontribusi tidak negatif. Akar mengembalikan satuan ke satuan $f$. RMS bukan rata-rata fungsi, bukan rata-rata nilai mutlak, dan bukan akar dari rata-rata fungsi.
+
+Definisinya sah karena $f^2$ terintegral dan bernilai nonnegatif.
+
+Dengan ketaksamaan Cauchy–Schwarz integral pada $|f|$ dan fungsi konstan 1,
+
+```math
+\left(\int_a^b |f|\right)^2
+\le (b-a)\int_a^b f^2.
+```
+
+Gabungkan dengan ketaksamaan nilai mutlak integral:
+
+```math
+|\bar f|\le\overline{|f|}\le f_{\rm RMS}.
+```
+
+Untuk fungsi kontinu, kesamaan pada ketaksamaan terakhir berlaku tepat bila $|f|$ konstan. Sebab
+
+```math
+\int_a^b (|f|-\overline{|f|})^2
+=\int_a^b f^2-(b-a)(\overline{|f|})^2.
+```
+
+Jika hasilnya nol, fungsi kontinu nonnegatif yang diintegralkan harus nol di mana-mana. Tanpa kekontinuan, perubahan nilai finit banyak titik tidak memengaruhi kesamaan integral.
+
+Identitas lainnya adalah
+
+```math
+\frac1{b-a}\int_a^b(f-\bar f)^2
+=f_{\rm RMS}^2-\bar f^2.
+```
+
+Ruas kiri mengukur rata-rata kuadrat penyimpangan dari rata-rata. Ini memberikan lagi bukti $|\bar f|\le f_{\rm RMS}$.
+
+##### Contoh sinyal periodik dan energi
+
+Ambil $i(t)=I_0\sin(\omega t)$ ampere dengan $I_0\ge0$, $\omega\gt 0$, satu periode $T=2\pi/\omega$. Rata-rata arus pada satu periode adalah nol, tetapi
+
+```math
+\frac1T\int_0^T i(t)^2\,dt
+=\frac{I_0^2}{2T}\int_0^T
+[1-\cos(2\omega t)]\,dt
+=\frac{I_0^2}{2}.
+```
+
+Jadi RMS arus $I_0/\sqrt2$. Rata-rata nilai mutlaknya $2I_0/\pi$, diperoleh dengan memisah periode menjadi dua setengah periode lalu memberi tanda yang tepat.
+
+Bagi resistor ideal dengan hambatan tetap $R$, daya sesaat $p(t)=Ri(t)^2$. Daya rata-rata menjadi $RI_{\rm RMS}^2$, meskipun rata-rata arus nol. Ini adalah contoh makna fisik RMS, bukan jaminan bahwa RMS sesuai untuk setiap jenis rangkaian atau model energi.
+
+Jika sinyal memiliki offset $m$, yaitu $f(t)=m+A\sin(\omega t)$, rata-rata adalah $m$ dan RMS adalah $\sqrt{m^2+A^2/2}$ selama satu periode. Suku silang lenyap karena integral sinus satu periode nol.
+
+#### 5. Kerja gaya sebagai akumulasi dan batas model ideal
+
+##### Dari gaya konstan ke gaya berubah
+
+Dalam mekanika, kerja (*work*) oleh suatu gaya searah sumbu adalah hasil akumulasi gaya terhadap perpindahan.
+
+Untuk gaya konstan $F$ dan perpindahan bertanda $\Delta x$, kerja adalah $W=F\Delta x$. Gaya dalam newton dan perpindahan dalam meter; kerja dalam joule, $1\,\mathrm J=1\,\mathrm{N\,m}=1\,\mathrm{kg\,m^2/s^2}$.
+
+Jika gaya merupakan fungsi posisi $F(x)$, kita mendekati kerja dengan membagi lintasan posisi menjadi bagian kecil. Pada setiap bagian, gunakan gaya sampel $F(\xi_i)$ dikali perubahan posisi.
+
+Untuk gerak dari $x=a$ ke $x=b$ dengan $a\lt b$, fungsi gaya kontinu, dan lintasan searah sumbu yang bergerak monoton maju, jumlah Riemann mendefinisikan
+
+```math
+W=\int_a^b F(x)\,dx.
+```
+
+Orientasi mundur memberi integral dari $b$ ke $a$. Gaya bertanda negatif dapat memberikan kerja negatif.
+
+##### Contoh gaya pegas
+
+Pegas ideal mempunyai gaya pemulih $F_{\rm pegas}(x)=-kx$ dengan konstanta $k\gt 0$. Simpangan positif berarti pegas ditarik ke kanan.
+
+Gaya eksternal yang mengimbangi pegas secara kuasistatik (gerak sangat lambat, kontribusi perubahan energi kinetik diabaikan) adalah $F_{\rm ext}(x)=kx$. Misalkan $k=60$ newton per meter dan pegas diregangkan dari $0.1$ ke $0.3$ meter.
+
+```math
+W_{\rm ext}=\int_{0.1}^{0.3}60x\,dx
+=30(0.09-0.01)=2.4\ \mathrm J.
+```
+
+Kerja oleh gaya pegas pada perpindahan yang sama adalah $-2.4$ joule. Kedua kerja berbeda karena dilakukan oleh gaya yang berbeda.
+
+Dalam model pegas ideal, energi potensial elastis dapat didefinisikan $U(x)=kx^2/2$ relatif terhadap posisi netral. Gaya pemulih adalah $-U'(x)$. Kerja pegas dari $a$ ke $b$ sama dengan $U(a)-U(b)$.
+
+##### Bila gerak berbalik
+
+Untuk posisi diferensiabel $x(t)$, gaya sesaat sepanjang sumbu $F(t)$, dan kecepatan $v(t)$, daya (*power*) adalah laju kerja terhadap waktu:
+
+```math
+p(t)=F(t)v(t).
+```
+
+Daya dalam watt, $1\,\mathrm W=1\,\mathrm{J/s}$. Kerja dalam durasi pengamatan adalah $\int_a^b p(t)\,dt$.
+
+Jika gaya hanya bergantung pada posisi dan kontinu, tulis $H'(x)=F(x)$. Aturan rantai memberi
+
+```math
+\frac{d}{dt}H(x(t))=F(x(t))x'(t).
+```
+
+Maka
+
+```math
+\int_a^b F(x(t))v(t)\,dt=H(x(b))-H(x(a)).
+```
+
+Kerja gaya posisi satu dimensi ini hanya bergantung pada kedua posisi ujung, bahkan jika gerak berbalik. Ini bukan sifat semua gaya.
+
+Jika gesekan model mempunyai magnitudo tetap $c$ dan selalu berlawanan arah gerak, maka $F(t)=-c\,\operatorname{sgn}(v(t))$ ketika benda bergerak. Ambil daya nol ketika $v=0$. Daya gesekan menjadi $-c|v(t)|$, sehingga kerja total
+
+```math
+W_{\rm gesek}=-c\int_a^b|v(t)|\,dt.
+```
+
+Meskipun benda kembali ke posisi awal, kerja gesekan negatif jika jarak positif. Tidak boleh mengganti jarak dengan perpindahan pada model ini.
+
+##### Gaya bersih, momentum dan energi kinetik
+
+Hukum fisika tambahan diperlukan untuk menghubungkan gaya dan percepatan. Dalam mekanika Newton satu dimensi, untuk benda bermassa konstan $m\gt 0$ pada kerangka inersial,
+
+```math
+F_{\rm net}=ma=m v'.
+```
+
+Momentum berasal dari Latin *momentum*, terkait gerak; dalam model ini $p_{\rm mom}=mv$. Perubahan momentum memenuhi
+
+```math
+p_{\rm mom}(b)-p_{\rm mom}(a)
+=\int_a^b F_{\rm net}(t)\,dt.
+```
+
+Integral gaya terhadap waktu memiliki satuan newton-sekon, bukan joule. Ini berbeda dari integral gaya terhadap perpindahan.
+
+Andaikan $v$ diferensiabel dengan percepatan kontinu. Kerja bersih memenuhi
+
+```math
+W_{\rm net}=\int_a^b m v'(t)v(t)\,dt.
+```
+
+Aturan rantai dan massa konstan memberi
+
+```math
+\frac{d}{dt}\left(\frac12 m v(t)^2\right)
+=m v(t)v'(t).
+```
+
+Teorema Fundamental menghasilkan teorema kerja-energi:
+
+```math
+W_{\rm net}=\frac12 m v(b)^2-\frac12m v(a)^2.
+```
+
+Energi kinetik, dari Yunani *kinetikos* (mengenai gerak), adalah $\frac12mv^2$. Ia nonnegatif, tetapi perubahan energi kinetik dapat negatif.
+
+Untuk massa 4 kilogram yang bergerak pada rel dengan kecepatan awal 3 meter per detik dan akhir -1 meter per detik, kerja bersih adalah $2(1-9)=-16$ joule. Perubahan momentum adalah $4(-1-3)=-16$ kilogram-meter per detik. Angka kebetulan sama, tetapi satuannya berbeda dan keduanya besaran fisika berbeda.
+
+Jika massa berubah, rumus $F_{\rm net}=mv'$ tidak dapat diterapkan tanpa memeriksa pertukaran momentum massa yang masuk atau keluar. Model Newtonian sederhana juga tidak mencakup semua situasi fisika. Kalkulus membuat konsekuensi asumsi dapat diperiksa; ia tidak membuktikan hukum fisika dari definisi integral saja.
+
+#### Ringkasan
+
+- Kecepatan adalah turunan posisi; perpindahan adalah integral kecepatan; jarak adalah integral kelajuan.
+- Untuk percepatan kontinu, integrasi dua kali dengan dua kondisi awal menghasilkan posisi secara unik.
+- Percepatan bertanda berbeda dari laju perubahan kelajuan.
+- Integral laju memerlukan satuan waktu atau variabel independen yang konsisten, serta interpretasi masuk/keluar.
+- Rata-rata waktu, rata-rata berbobot, dan RMS mengukur hal yang berbeda.
+- Kerja adalah integral gaya terhadap perpindahan; daya adalah laju kerja; integral gaya terhadap waktu mengukur perubahan momentum dalam model Newton yang sesuai.
+- Hasil perhitungan yang tepat secara matematis belum tentu menggambarkan sistem nyata apabila asumsi, domain, atau data awal salah.
+
+#### Latihan bertahap
+
+##### A. Gerak dan perpindahan
+
+1. Sebuah benda berada di $x=-6$ meter dan bergerak dengan kecepatan $+2$ meter per detik selama 4 detik. Hitung posisi akhir, perpindahan, dan jarak.
+2. Jika $x(t)=t^3-3t+1$, tentukan kecepatan dan percepatan pada $t=2$.
+3. Untuk $v(t)=6-2t$ pada $[0,5]$ dan $x(0)=-1$, tentukan fungsi posisi.
+4. Untuk gerak pada soal 3, tentukan titik balik, perpindahan, dan jarak total.
+5. Benda mempunyai kecepatan $v(t)=3\cos t$ pada $[0,2\pi]$ dan posisi awal nol. Hitung posisi akhir dan jarak.
+6. Dua benda memiliki kecepatan sama pada interval, tetapi posisi awal berbeda 4 meter. Buktikan selisih posisi tetap.
+7. Untuk $v(t)=t^2-4$ pada $[0,3]$, hitung perpindahan dan jarak.
+8. Berikan contoh posisi negatif, kecepatan negatif, tetapi percepatan positif ketika benda melambat.
+9. Sebuah roda mempunyai $\theta(0)=1$ radian dan $\omega(t)=4-2t$ pada $[0,4]$. Hitung perubahan sudut bersih dan sudut total.
+10. Jika roda pada soal 9 berjari-jari 0.25 meter, hitung jarak yang dilalui titik di keliling dan jumlah putaran total (termasuk pecahan).
+
+##### B. Percepatan dan kondisi awal
+
+11. Benda memiliki percepatan tetap 3 meter per detik kuadrat, $v(0)=-6$ dan $x(0)=4$. Tentukan $v$ dan $x$.
+12. Untuk soal 11, tentukan perpindahan, jarak, dan kelajuan pada akhir interval $[0,4]$.
+13. Jika $a(t)=6t$, $v(1)=2$, $x(1)=5$, tentukan kecepatan dan posisi untuk $t\ge1$.
+14. Hitung $\int_0^3(3-u)2u\,du$. Interpretasikan sebagai perubahan posisi karena percepatan apabila kecepatan awal nol.
+15. Untuk $a(t)=2$ dan $v(0)=7$ selama 4 detik, hitung kecepatan rata-rata dan verifikasi nilai tengah.
+16. Untuk $v(t)=1+t^3$ pada $[0,2]$, tentukan rata-rata kecepatan, nilai tengah, dan rata-rata kedua ujung.
+17. Sebuah percepatan 4 berlangsung sampai $t=1$, lalu -2 sampai $t=4$. Jika kecepatan awal nol dan posisi awal 2, tentukan fungsi kecepatan setiap fase.
+18. Untuk soal 17, tentukan posisi akhir dan jarak total.
+19. Apakah kecepatan pada soal 17 diferensiabel di $t=1$? Bagaimana dengan fungsi posisi?
+20. Jelaskan mengapa satu kondisi awal posisi saja tidak menentukan gerak unik dari percepatan.
+
+##### C. Akumulasi dan satuan
+
+21. Suatu tangki berisi 30 liter; laju masuk $5+t$ dan laju keluar 4 liter per menit selama 3 menit. Hitung volume akhir.
+22. Tangki berkapasitas 35 liter memiliki model yang sama seperti soal 21. Kapan pertama kali model volume mencapai kapasitas? Berikan akar yang sesuai domain.
+23. Laju masuk dan keluar masing-masing 3 dan 5 liter per menit selama dua menit. Hitung perubahan volume bersih, total lintasan volume kedua arus, dan total magnitudo laju bersih.
+24. Kecepatan 72 kilometer per jam berlangsung 15 menit. Hitung perpindahan dalam kilometer dan meter.
+25. Laju $r(t)=2t$ liter per menit dengan $t$ dalam menit. Tulis laju ekuivalen dalam liter per detik sebagai fungsi waktu detik $s$. Hitung akumulasi selama 180 detik.
+26. Sebuah sensor mencatat laju pada waktu 0,2,5 menit sebesar 1,5,2 liter per menit. Hitung integral model interpolasi linear.
+27. Jika selisih laju aktual dan model soal 26 dibatasi 0.4 liter per menit, beri batas kesalahan integral.
+28. Jelaskan mengapa tabel dalam soal 26 saja tidak menentukan integral secara unik. Berikan fungsi tambahan segitiga di interval $[0,2]$ yang bernilai nol di semua titik sampel tetapi mengubah integral sebesar 6 liter.
+29. Jika laju dinyatakan $Q'(t)=c_0+c_1t^2$ dalam kilogram per sekon, tentukan dimensi koefisien $c_0,c_1$.
+30. Saldo awal 500 ribu rupiah, kemudian ada transaksi masuk 120 ribu dan keluar 70 ribu. Apakah diperlukan integral kontinu untuk menentukan saldo akhir? Hitung hasil dan jelaskan bentuk model yang tepat.
+
+##### D. Rata-rata dan RMS
+
+31. Hitung rata-rata integral dari $f(t)=3t^2$ pada $[0,2]$ dan tentukan satu titik yang mencapai rata-rata.
+32. Fungsi langkah bernilai 2 selama satu menit dan 8 selama tiga menit. Hitung rata-rata berbobot durasi.
+33. Fungsi bernilai -5 selama satu detik dan 5 selama satu detik. Hitung rata-rata bertanda, rata-rata mutlak, RMS.
+34. Untuk $f(t)=t$ pada $[-2,2]$, hitung ketiga rata-rata pada soal 33.
+35. Untuk $f(t)=4\cos(3t)$ selama satu periode, hitung rata-rata dan RMS.
+36. Untuk $f(t)=3+2\sin t$ selama satu periode, hitung RMS.
+37. Suatu zat memiliki konsentrasi $c(t)=1+2t$ gram per liter dan debit $q(t)=2$ liter per menit pada $[0,3]$. Tentukan konsentrasi campuran total.
+38. Debit $q(t)=t$ dan konsentrasi $c(t)=2+t$ pada $[0,2]$. Tentukan konsentrasi campuran total.
+39. Buktikan identitas rata-rata kuadrat penyimpangan dari rata-rata.
+40. Berikan contoh fungsi tak kontinu yang memenuhi $|\bar f|=f_{\rm RMS}$ walaupun tidak konstan titik demi titik.
+
+##### E. Kerja, daya, momentum
+
+41. Gaya konstan 8 newton bekerja searah gerak dari 1 hingga 4 meter. Hitung kerja. Jika benda kemudian bergerak kembali di bawah gaya yang sama, hitung kerja pada perjalanan balik dan totalnya.
+42. Gaya $F(x)=2x+3$ newton bekerja pada perpindahan dari 0 hingga 4 meter. Hitung kerja.
+43. Pegas ideal dengan $k=80$ newton per meter diregangkan dari 0.05 hingga 0.2 meter. Hitung kerja gaya eksternal kuasistatik dan kerja gaya pegas.
+44. Gesekan bermagnitudo 4 newton melawan benda yang bergerak maju 3 meter lalu kembali 2 meter. Hitung kerja gesekan.
+45. Gaya konstan 6 newton pada benda dengan $v(t)=2-t$, $0\le t\le4$. Hitung daya sesaat dan kerja total.
+46. Gaya bersih $F(t)=3t$ newton bekerja selama 2 detik pada massa konstan 2 kilogram. Jika kecepatan awal 1 meter per detik, hitung perubahan momentum dan kecepatan akhir.
+47. Untuk soal 46, hitung kerja bersih memakai teorema kerja-energi. Verifikasi dengan integral daya.
+48. Massa 3 kilogram bergerak pada rel, kecepatan berubah dari -2 menjadi 4 meter per detik. Hitung perubahan momentum dan energi kinetik, termasuk satuan.
+49. Gaya posisi $F(x)=-5x$ bekerja ketika benda mulai di $x=1$, mencapai $x=3$, lalu kembali ke $x=1$. Hitung kerja tiap bagian dan total. Bandingkan dengan gesekan.
+50. Jelaskan mengapa $\int F(t)\,dt$ dan $\int F(t)v(t)\,dt$ tidak dapat dipertukarkan meskipun keduanya memakai gaya yang sama.
+
+#### Pembahasan latihan
+
+##### A. Gerak dan perpindahan
+
+1. Perpindahan $2\cdot4=8$ meter. Posisi akhir $-6+8=2$ meter. Karena kecepatan positif, jarak 8 meter.
+
+2. $v(t)=3t^2-3$ dan $a(t)=6t$. Pada $t=2$, kecepatan 9 dan percepatan 12 dalam satuan SI.
+
+3. Integrasi memberikan $x(t)=-1+6t-t^2$. Pemeriksaan: turunan $6-2t$, nilai awal -1.
+
+4. Titik balik $t=3$. $x(3)=8$, $x(5)=4$. Perpindahan $4-(-1)=5$ meter. Jarak $9+4=13$ meter.
+
+5. $x(t)=3\sin t$. Posisi akhir nol. Pecah interval pada $\pi/2$ dan $3\pi/2$; posisi berturutan $0,3,-3,0$. Jarak $3+6+3=12$ meter.
+
+6. Jika $x_1'=x_2'$, turunan $x_1-x_2$ nol. Teorema nilai rata-rata menyatakan selisih konstan, sehingga tetap 4 meter (dengan urutan awal yang sesuai).
+
+7. Antiturunan kecepatan $H(t)=t^3/3-4t$. Nilai $H(0)=0$, $H(2)=-16/3$, $H(3)=-3$. Perpindahan -3 meter dan jarak $16/3+7/3=23/3$ meter.
+
+8. Ambil $x(t)=-6-3t+t^2/2$ pada $[0,1]$. Posisi negatif, $v=-3+t\lt 0$, $a=1\gt 0$. Kelajuan turun dari 3 ke 2.
+
+9. Perubahan sudut $\int_0^4(4-2t)\,dt=0$. Integral mutlak dipecah pada $t=2$: luas positif 4 dan magnitudo negatif 4, total 8 radian.
+
+10. Panjang lintasan $0.25\cdot8=2$ meter. Jumlah putaran tanpa tanda $8/(2\pi)=4/\pi$ putaran.
+
+##### B. Percepatan dan kondisi awal
+
+11. $v(t)=-6+3t$. Maka $x(t)=4-6t+3t^2/2$.
+
+12. Titik balik di 2. Posisi $x(0)=4$, $x(2)=-2$, $x(4)=4$. Perpindahan nol, jarak 12 meter, kelajuan akhir $|-6+12|=6$ meter per detik.
+
+13. $v(t)=2+3(t^2-1)=3t^2-1$. Posisi $x(t)=5+(t^3-t)-(1-1)=5+t^3-t$.
+
+14. $\int_0^3(6u-2u^2)\,du=[3u^2-2u^3/3]_0^3=27-18=9$. Perubahan posisi 9 meter dalam model satuan SI.
+
+15. $v(t)=7+2t$. Rata-rata $\frac14[7t+t^2]_0^4=11$. Nilai tengah $v(2)=11$, sama karena fungsi affine.
+
+16. Rata-rata $\frac12[t+t^4/4]_0^2=3$. Nilai tengah $v(1)=2$. Rata-rata kedua ujung $(1+9)/2=5$. Ketiganya berbeda.
+
+17. Fase pertama $v(t)=4t$ untuk $0\le t\le1$. Kecepatan di 1 adalah 4. Fase kedua $v(t)=4-2(t-1)=6-2t$ untuk $1\le t\le4$.
+
+18. Fase pertama $x(t)=2+2t^2$, sehingga $x(1)=4$. Fase kedua $x(t)=4+4(t-1)-(t-1)^2$. Maka $x(4)=7$. Titik balik fase kedua pada $t=3$, posisi 8. Jarak $|4-2|+|8-4|+|7-8|=2+4+1=7$ meter.
+
+19. Turunan kiri kecepatan di 1 adalah 4 dan kanan -2. Maka $v$ tidak diferensiabel di sana. Posisi diferensiabel karena kecepatan kontinu di 1 dan berasal dari integral; turunan kedua posisi di 1 tidak ada.
+
+20. Tambahkan suku $ct$ pada posisi dengan titik awal $t=0$. Posisi awal tidak berubah dan percepatan tetap sama, tetapi kecepatan berubah sebesar $c$. Untuk awal $t_0$, gunakan $c(t-t_0)$.
+
+##### C. Akumulasi dan satuan
+
+21. Laju bersih $1+t$. Kenaikan volume $\int_0^3(1+t)\,dt=3+4.5=7.5$ liter. Akhir 37.5 liter.
+
+22. $30+t+t^2/2=35$. Maka $t^2+2t-10=0$, dengan akar $-1\pm\sqrt{11}$. Akar positif $-1+\sqrt{11}$ berada dalam $[0,3]$. Model tidak dapat diteruskan begitu saja setelah waktu ini karena kapasitas terbatas.
+
+23. Perubahan bersih $(3-5)\cdot2=-4$ liter. Total lintasan dua arus $(3+5)\cdot2=16$ liter. Integral magnitudo laju bersih $|3-5|\cdot2=4$ liter.
+
+24. Lima belas menit seperempat jam. Perpindahan $72/4=18$ kilometer, yaitu 18.000 meter.
+
+25. Dengan $t=s/60$, laju dalam liter per detik adalah $2(s/60)/60=s/1800$. Akumulasi $\int_0^{180}s/1800\,ds=9$ liter. Sama dengan $\int_0^3 2t\,dt=9$.
+
+26. Luas trapesium pertama $(1+5)2/2=6$, kedua $(5+2)3/2=10.5$. Total 16.5 liter.
+
+27. Kesalahan integral paling banyak $0.4\cdot5=2$ liter.
+
+28. Tambahkan fungsi $h(t)=6t$ pada $[0,1]$, $h(t)=6(2-t)$ pada $[1,2]$, dan nol pada $[2,5]$. Fungsi kontinu, nol pada titik sampel, luas segitiganya $2\cdot6/2=6$ liter. Model data sama pada sampel tetapi integral berubah.
+
+29. $c_0$ memiliki satuan kilogram per sekon. Karena $c_1t^2$ juga harus kilogram per sekon, $c_1$ kilogram per sekon kubik.
+
+30. Saldo akhir $500+120-70=550$ ribu rupiah. Perubahan diskret dihitung melalui penjumlahan transaksi; model laju kontinu tidak diperlukan.
+
+##### D. Rata-rata dan RMS
+
+31. Rata-rata $\frac12[t^3]_0^2=4$. Selesaikan $3c^2=4$: $c=2/\sqrt3$ berada di interval.
+
+32. $(2\cdot1+8\cdot3)/4=26/4=6.5$.
+
+33. Rata-rata bertanda nol, rata-rata mutlak 5, RMS $\sqrt{25}=5$.
+
+34. Integral $t$ pada interval simetris nol. Rata-rata mutlak $\frac14\cdot2\int_0^2t\,dt=1$. RMS $\sqrt{\frac14\cdot2\int_0^2t^2\,dt}=\sqrt{4/3}=2/\sqrt3$.
+
+35. Satu periode panjang $2\pi/3$. Integral kosinus pada satu periode nol. Rata-rata kuadrat $16/2=8$, RMS $2\sqrt2$.
+
+36. Kuadrat mempunyai rata-rata $9+4/2=11$, karena suku silang integral sinus lenyap. RMS $\sqrt{11}$.
+
+37. Debit tetap, sehingga rata-rata berbobot sama dengan rata-rata waktu. $\frac13\int_0^3(1+2t)\,dt=4$ gram per liter. Volume total 6 liter dan massa zat 24 gram.
+
+38. Volume $\int_0^2t\,dt=2$ liter. Massa zat $\int_0^2(2t+t^2)\,dt=4+8/3=20/3$ gram. Konsentrasi $10/3$ gram per liter.
+
+39. Ekspansi dan linearitas memberi
+
+```math
+\frac1{b-a}\int_a^b(f-\bar f)^2
+=\frac1{b-a}\int_a^b f^2
+-2\bar f\frac1{b-a}\int_a^b f+\bar f^2
+=f_{\rm RMS}^2-\bar f^2.
+```
+
+40. Ambil $f=3$ pada $[0,1]$ kecuali $f(1/2)=-10$. Perubahan finit banyak titik tidak mengubah integral $f$ maupun $f^2$. Maka $\bar f=3$ dan RMS 3, walau fungsi tidak konstan.
+
+##### E. Kerja, daya, momentum
+
+41. Kerja maju $8(4-1)=24$ joule. Kerja balik -24 joule. Total nol, karena gaya konstan memiliki arah tetap.
+
+42. $W=\int_0^4(2x+3)\,dx=[x^2+3x]_0^4=28$ joule.
+
+43. Kerja eksternal $\int_{0.05}^{0.2}80x\,dx=40(0.04-0.0025)=1.5$ joule. Kerja pegas -1.5 joule.
+
+44. Gesekan selalu melawan gerak. Total jarak 5 meter, sehingga kerja -20 joule.
+
+45. $p(t)=6(2-t)=12-6t$ watt. Kerja $\int_0^4(12-6t)\,dt=48-48=0$ joule.
+
+46. Perubahan momentum $\int_0^2 3t\,dt=6$ newton-sekon. Perubahan kecepatan $6/2=3$ meter per detik, sehingga kecepatan akhir 4 meter per detik.
+
+47. Kerja bersih $\frac12(2)(4^2-1^2)=15$ joule. Percepatan $3t/2$ sehingga $v=1+3t^2/4$. Integral daya
+
+```math
+\int_0^2 3t(1+3t^2/4)\,dt
+=\left[\frac32t^2+\frac9{16}t^4\right]_0^2
+=6+9=15.
+```
+
+48. Perubahan momentum $3(4-(-2))=18\,\mathrm{kg\,m/s}$. Perubahan energi kinetik $\frac32(16-4)=18\,\mathrm J$. Nilai numeriknya kebetulan sama tetapi tidak dapat disamakan secara fisika.
+
+49. Antiturunan $-5x^2/2$. Kerja maju $-5(9-1)/2=-20$ joule, kerja balik +20 joule, total nol. Gesekan yang selalu melawan gerak akan melakukan kerja negatif pada kedua bagian.
+
+50. Integral pertama adalah gaya dikali waktu, berdimensi $\mathrm{N\,s}$, dan dalam model Newton massa konstan merupakan perubahan momentum. Integral kedua adalah daya dikali waktu, berdimensi joule, dan merupakan kerja. Mereka menjawab pertanyaan berbeda.
+
+#### Evaluasi mandiri
+
+Masing-masing soal bernilai 4 poin, maksimum 40. Target penguasaan 32/40. Cantumkan satuan, tanda, asumsi model, dan domain.
+
+1. Benda bergerak dengan $v(t)=8-4t$ pada $[0,5]$, $x(0)=3$. Tentukan posisi akhir, perpindahan, total jarak, serta waktu balik arah.
+2. Diberikan $a(t)=4t-2$, $v(0)=-1$, dan $x(0)=2$. Hitung fungsi kecepatan dan posisi. Verifikasi dua kondisi awal dan turunan kedua.
+3. Benda mengalami percepatan 2 selama 3 detik pertama lalu -3 selama 2 detik berikutnya. Kecepatan awal -1 meter per detik dan posisi awal 0. Temukan posisi akhir dan jarak total.
+4. Buktikan bentuk integral berbobot $\int_{t_0}^t(t-u)a(u)\,du$ untuk kontribusi percepatan terhadap posisi tanpa teorema pertukaran integral ganda.
+5. Sebuah wadah menyimpan 12 liter. Laju masuk $6+t$ dan keluar $2t$ liter per menit selama 5 menit. Hitung volume akhir dan total volume masuk/keluar. Jika kapasitas wadah 25 liter, apakah model masuk akal sepanjang interval?
+6. Laju dicatat pada waktu 0,1,4 menit sebesar 4,2,6 liter per menit. Dengan interpolasi linear, hitung estimasi integral dan batas kesalahan jika selisih model dengan laju aktual tidak lebih dari 0.3 liter per menit.
+7. Pada $[0,2]$, kecepatan $v(t)=2t-2$. Hitung kecepatan rata-rata, kelajuan rata-rata, dan RMS kecepatan.
+8. Untuk suatu sinyal $f(t)=5+3\sin(2t)$ selama satu periode, hitung rata-rata, RMS, dan rata-rata kuadrat simpangan.
+9. Gaya pegas $F(x)=-40x$ bekerja saat benda bergerak dari 0.1 ke 0.4 lalu ke 0.2 meter. Hitung kerja tiap fase dan total. Jelaskan mengapa total dapat diperoleh hanya dari posisi ujung.
+10. Massa 5 kilogram mula-mula bergerak dengan kecepatan 2 meter per detik. Gaya bersih konstan -10 newton bekerja selama dua detik. Hitung kecepatan akhir, perubahan momentum, kerja bersih, serta jarak yang dilalui. Jelaskan mengapa kerja berbeda dari perubahan momentum.
+
+#### Pembahasan evaluasi
+
+1. $x(t)=3+8t-2t^2$. Akar kecepatan di $t=2$. Posisi awal 3, titik balik 11, akhir $x(5)=-7$ meter. Perpindahan -10 meter; jarak $8+18=26$ meter.
+
+2. $v(t)=-1+2t^2-2t$. Posisi $x(t)=2-t+2t^3/3-t^2$. Kedua kondisi awal tepat, $x'=v$ dan $x''=4t-2=a$.
+
+3. Fase pertama $v=-1+2t$, $x=-t+t^2$. Akar kecepatan pada $t=1/2$, posisi $-1/4$. Di $t=3$, $v=5$, $x=6$. Fase kedua dengan $u=t-3$ memberi $v=5-3u$ dan $x=6+5u-3u^2/2$. Akar $u=5/3$ memberi posisi $6+25/6=61/6$. Posisi akhir $6+10-6=10$ meter.
+
+   Jarak:
+
+```math
+\frac14+\left(\frac{61}{6}+\frac14\right)
++\left(\frac{61}{6}-10\right)=\frac{65}{6}\ \mathrm m.
+```
+
+4. Tuliskan $A(t)=\int_{t_0}^ta(u)\,du$ dan $B(t)=\int_{t_0}^tu a(u)\,du$. Untuk $a$ kontinu, turunan $tA(t)-B(t)$ sama dengan $A(t)$, karena $tA'(t)-B'(t)=0$. Nilai awalnya nol, sehingga sama dengan $\int_{t_0}^t A(s)\,ds$. Itulah integral ganda berturut-turut dari percepatan, yang telah dibuktikan memberi kontribusi posisi.
+
+5. Volume masuk $30+25/2=42.5$ liter, keluar $25$ liter. Akhir $12+17.5=29.5$ liter. Laju bersih $6-t\gt 0$ di seluruh interval. Volume melampaui kapasitas 25; model penuh lima menit tidak valid tanpa tambahan mekanisme.
+
+6. Model linear memberi $(4+2)/2\cdot1+(2+6)/2\cdot3=3+12=15$ liter. Batas kesalahan $0.3\cdot4=1.2$ liter.
+
+7. Kecepatan rata-rata nol karena kontribusi negatif dan positif sama. Integral nilai mutlak 2, sehingga kelajuan rata-rata 1 meter per detik. Integral kuadrat $\int_0^2(4t^2-8t+4)\,dt=8/3$. RMS $\sqrt{(8/3)/2}=2/\sqrt3$ meter per detik.
+
+8. Selama satu periode panjang $\pi$, rata-rata sinus 0 dan kuadrat sinus $1/2$. Rata-rata 5; rata-rata kuadrat fungsi $25+9/2=59/2$; RMS $\sqrt{59/2}$. Rata-rata kuadrat simpangan $9/2$.
+
+9. Antiturunan $-20x^2$. Fase pertama $-20(0.16-0.01)=-3$ joule. Fase kedua $-20(0.04-0.16)=2.4$ joule. Total -0.6 joule, sama dengan $-20(0.04-0.01)$. Karena gaya hanya fungsi posisi satu dimensi dan kontinu, aturan rantai memastikan kerja bergantung pada posisi ujung.
+
+10. Percepatan $-10/5=-2$ meter per detik kuadrat. Kecepatan akhir $2-2(2)=-2$ meter per detik; perubahan momentum $5(-2-2)=-20$ newton-sekon. Energi kinetik awal dan akhir sama, jadi kerja bersih nol. Kecepatan nol pada $t=1$; benda bergerak satu meter maju dan satu meter mundur, total jarak 2 meter. Kerja mengintegralkan daya terhadap waktu, sedangkan perubahan momentum mengintegralkan gaya terhadap waktu.
+
+##### Remediasi
+
+- Soal 1–4: ulangi tanda kecepatan, integrasi berurutan, kondisi awal dan penyambungan fase.
+- Soal 5–6: periksa volume awal, domain fisik, dan batas kesalahan berdasarkan data.
+- Soal 7–8: bedakan rata-rata bertanda, rata-rata mutlak, dan akar rata-rata kuadrat.
+- Soal 9–10: periksa perbedaan integral terhadap waktu dan terhadap perpindahan, serta gaya tetap versus gesekan.
+
+#### Kredit sumber dan batas cakupan
+
+- R3 Silvanus P. Thompson, diperluas Martin Gardner, *Calculus Made Easy* (1998), Bab VIII, hlm. cetak 83–93: laju, kecepatan, percepatan, gaya, momentum, kerja, notasi titik Newton, gerak sudut dan perbedaan rata-rata ketika percepatan berubah. Bab XVII–XIX, hlm. 191–226: pemulihan fungsi dari turunan dan kondisi awal, integral tentu, akumulasi dan rata-rata. Pembahasan di sini memperbaiki kemungkinan kebingungan antara posisi dan jarak, kecepatan bertanda dan kelajuan, serta sudut awal dan jumlah putaran pada contoh historis.
+- R4 Michael Spivak, *Calculus*, edisi keempat (2008), Bab 13 hlm. cetak 253–281 dan Bab 14 hlm. 285–302: definisi integral, ketaksamaan integral, rata-rata berbobot, Cauchy–Schwarz, Teorema Fundamental Kalkulus dan konsekuensi antiturunan. Bab 17 hlm. 330–333 ditelaah untuk konteks pemodelan gerak melalui turunan dan integral, bukan sebagai klaim penyelesaian teori orbit atau mekanika vektor.
+- R7 Richard Courant dan Herbert Robbins, *What Is Mathematics?*, edisi kedua (1996), Bab VIII Supplement §3, hlm. cetak 465–466: kerja gaya sebagai jumlah kontribusi pada perpindahan pendek dan limit integral. Panjang lengkung umum dari kelanjutan suplemen tidak diklaim selesai di sini.
+
+Seluruh ilustrasi, angka, soal, dan penjelasan disusun secara orisinal. CI11.01–CI11.05 dibahas di bagian ini. CI11.06–CI11.11 masih memuat luas irisan, model pertumbuhan dan peluruhan lanjutan, estimasi integral, pengantar jalur parametrik, audit teorema, serta evaluasi akhir Calculus I.
+
+### Bab 11.1 B — Luas, model pertumbuhan, estimasi, dan jalur parametrik
+
+Kita menggabungkan integral dengan beberapa konsep yang telah dibangun sejak Basic Math. Tujuannya bukan menambah daftar rumus, melainkan mengenali model yang tepat, membuktikan persamaan, dan memahami batas penerapannya.
+
+#### 6. Luas geometri melalui irisan dan annulus
+
+##### Mengganti daerah dengan strip
+
+Misalkan daerah $D$ pada bidang dibatasi oleh dua grafik kontinu $y=f(x)$ dan $y=g(x)$ pada $a\le x\le b$, dengan $f(x)\ge g(x)$.
+
+Pada posisi horizontal $x$, tinggi irisan vertikal adalah $h(x)=f(x)-g(x)\ge0$. Lebar subinterval pada partisi adalah $\Delta_i$. Jika $\xi_i$ berada di subinterval tersebut, pendekatan luas strip adalah
+
+```math
+h(\xi_i)\Delta_i.
+```
+
+Batas yang benar berasal dari infimum serta supremum tinggi irisan. Namun strip sebenarnya bisa bergeser secara vertikal ketika kedua batas berubah. Kita dapat membuat argumen geometris yang lebih teliti: pada subinterval, persegi panjang luar memiliki tinggi $\sup f-\inf g$. Persegi panjang dalam memiliki tinggi $\max(0,\inf f-\sup g)$. Selisih kedua tinggi paling banyak jumlah osilasi $f$ dan $g$ pada subinterval itu.
+
+Karena $f,g$ kontinu seragam pada interval tertutup, selisih total perkiraan luas luar dan dalam menuju nol ketika mesh menuju nol. Tinggi $f(\xi_i)-g(\xi_i)$ berada di antara tinggi-tinggi tersebut. Oleh karena itu luas unik hasil apitan adalah
+
+```math
+A=\int_a^b[f(x)-g(x)]\,dx.
+```
+
+Luas memiliki satuan panjang kuadrat.
+
+Jika urutan grafik berubah, tinggi potongan selalu nonnegatif:
+
+```math
+A=\int_a^b |f(x)-g(x)|\,dx.
+```
+
+Untuk menghitung secara elementer, cari perpotongan yang berada pada domain, pisahkan interval di sana, lalu tentukan grafik atas pada masing-masing bagian.
+
+##### Contoh dua daerah terpisah oleh perpotongan
+
+Tentukan luas antara $y=x^2-1$ dan $y=2x-1$ pada $[0,3]$.
+
+Samakan kedua grafik:
+
+```math
+x^2-1=2x-1
+\iff x(x-2)=0.
+```
+
+Grafik garis berada di atas parabola pada $[0,2]$, karena $2x-x^2\ge0$. Parabola di atas garis pada $[2,3]$.
+
+```math
+A=\int_0^2(2x-x^2)\,dx+\int_2^3(x^2-2x)\,dx.
+```
+
+Integral pertama:
+
+```math
+\left[x^2-\frac{x^3}{3}\right]_0^2
+=\frac43.
+```
+
+Integral kedua:
+
+```math
+\left[\frac{x^3}{3}-x^2\right]_2^3
+=\frac43.
+```
+
+Luas total $8/3$ satuan luas. Integral bertanda dari selisih grafik pertama dan kedua justru nol. Inilah perbedaan ukuran daerah dan orientasi aljabar.
+
+##### Irisan horizontal
+
+Kita tidak harus memotong secara vertikal. Jika batas adalah $x=p(y)$ dan $x=q(y)$ dengan $q(y)\ge p(y)$ pada $c\le y\le d$, lebar irisan adalah $q(y)-p(y)$, sehingga
+
+```math
+A=\int_c^d[q(y)-p(y)]\,dy.
+```
+
+Ambil daerah yang dibatasi oleh $x=y^2$ dan $x=4$. Titik potong memenuhi $y=\pm2$. Irisan horizontal langsung memberi
+
+```math
+A=\int_{-2}^{2}(4-y^2)\,dy=\frac{32}{3}.
+```
+
+Irisan vertikal memerlukan dua cabang $y=\pm\sqrt{x}$. Periksa:
+
+```math
+A=\int_0^4 2\sqrt{x}\,dx
+=\left[\frac43 x^{3/2}\right]_0^4
+=\frac{32}{3}.
+```
+
+Kedua cara memberi hasil sama karena keduanya mengukur daerah yang sama. Sebuah akar harus dipilih menurut posisi geometris; pembatasan domain diperlukan.
+
+##### Annulus: cincin pada bidang
+
+*Annulus* berasal dari Latin *anulus*, cincin kecil. Ia merupakan daerah di antara dua lingkaran konsentris, yaitu memiliki pusat sama.
+
+Untuk jari-jari dalam $r$ dan luar $R$ dengan $0\le r\lt R$, dari luas lingkaran yang telah dibuktikan dalam geometri,
+
+```math
+A=\pi(R^2-r^2)=2\pi\frac{R+r}{2}(R-r).
+```
+
+Jadi luas cincin sama dengan keliling lingkaran berjari-jari rata-rata dikali tebal cincin. Perhatikan ini kesamaan tepat, bukan sekadar aproksimasi.
+
+Bagi interval radius $[r,R]$ dengan partisi $\rho_0,\ldots,\rho_n$. Luas cincin ke-$i$ tepat:
+
+```math
+A_i=\pi(\rho_i^2-\rho_{i-1}^2)
+=2\pi\frac{\rho_i+\rho_{i-1}}2\Delta\rho_i.
+```
+
+Jumlahnya adalah jumlah Riemann titik tengah untuk fungsi $2\pi\rho$. Maka
+
+```math
+A=\int_r^R 2\pi\rho\,d\rho.
+```
+
+Metode ini memperlihatkan mengapa keliling dikali tebal merupakan kontribusi yang tepat dalam limit. Kita tidak memperlakukan $d\rho$ sebagai bilangan ajaib berukuran tak berhingga kecil.
+
+Jika luas lingkaran belum diasumsikan, bentuk lain dapat dimulai dari keliling $2\pi\rho$ dan luas cincin yang diapit melalui poligon reguler konsentris. Namun di sini rumus luas lingkaran sudah tersedia dari geometri; kita tidak mengklaim pembuktian independen baru atas fakta yang digunakan sebagai premis.
+
+Contoh, cincin dengan jari-jari dalam 3 sentimeter dan luar 5 sentimeter mempunyai luas $\pi(25-9)=16\pi$ sentimeter kuadrat.
+
+##### Akumulasi pada cincin dengan kerapatan radial
+
+Jika kerapatan areal material merupakan fungsi kontinu $d(\rho)$ dalam gram per sentimeter kuadrat yang hanya bergantung pada radius, massa pada cincin diperoleh dengan mengalikan luas masing-masing annulus dengan kerapatan sampel.
+
+Ambil limit Riemann:
+
+```math
+M=\int_r^R d(\rho)2\pi\rho\,d\rho.
+```
+
+Pembuktiannya menggunakan apitan kerapatan: pada setiap cincin, massa terletak antara infimum kerapatan dikali luas cincin dan supremum kerapatan dikali luas cincin. Karena kerapatan kontinu seragam, selisih dua jumlah massa menuju nol. Luas setiap cincin adalah $2\pi$ kali radius tengah kali lebar, sehingga limitnya formula di atas.
+
+Untuk pelat bundar dengan radius 2 sentimeter dan $d(\rho)=3+\rho$ gram per sentimeter kuadrat (koefisien memiliki satuan yang sesuai),
+
+```math
+M=\int_0^2 (3+\rho)2\pi\rho\,d\rho
+=2\pi\left[\frac32\rho^2+\frac13\rho^3\right]_0^2
+=\frac{52\pi}{3}\ \mathrm g.
+```
+
+Ini integral luas bidang dengan kerapatan, bukan integral volume benda putar.
+
+##### Batas penggunaan irisan
+
+Jika satu garis irisan memotong daerah menjadi beberapa interval yang terpisah, jumlahkan panjang setiap bagian terisi; jangan mengambil titik terluar lalu menganggap celah ikut terisi.
+
+Untuk batas berupa fungsi dengan singularitas di ujung, integral biasa mungkin tidak ada. Misalnya $-\ln x$ pada $(0,1]$ tidak terbatas. Keberadaan luas limit ketika batas kiri mendekati nol adalah pertanyaan integral tak wajar, yang dibahas dalam Calculus II.
+
+#### 7. Pertumbuhan dan peluruhan dari persamaan integral
+
+##### Dari perubahan proporsional ke model
+
+Jika suatu kuantitas $Q(t)$ berubah dengan laju sebanding dengan nilainya sekarang, tulis
+
+```math
+Q'(t)=kQ(t).
+```
+
+Kata proporsional berarti rasio kuantitas terkait konstan pada titik yang memungkinkan rasio tersebut. Untuk model ini, $k$ adalah konstanta dengan dimensi kebalikan waktu, sehingga $k(t-t_0)$ tidak berdimensi.
+
+Persamaan ini adalah persamaan diferensial: persamaan yang melibatkan sebuah fungsi belum diketahui dan turunannya. Bentuk integral dengan kondisi awal adalah
+
+```math
+Q(t)=Q_0+\int_{t_0}^t kQ(s)\,ds.
+```
+
+Kedua bentuk ekuivalen jika $Q$ kontinu dan persamaan integral berlaku pada interval. Persamaan diferensial dengan kondisi awal memberi persamaan integral melalui Teorema Fundamental; sebaliknya integran kontinu memastikan turunan fungsi akumulasi adalah $kQ(t)$.
+
+##### Solusi dan keunikan tanpa membagi dengan fungsi nol
+
+Kita telah membuktikan turunan eksponensial. Definisikan
+
+```math
+G(t)=e^{-k(t-t_0)}Q(t).
+```
+
+Dengan aturan hasil kali,
+
+```math
+G'(t)=e^{-k(t-t_0)}[Q'(t)-kQ(t)]=0.
+```
+
+Teorema nilai rata-rata menjamin $G$ konstan pada interval. Kondisi awal memberi $G(t_0)=Q_0$. Maka
+
+```math
+\boxed{Q(t)=Q_0e^{k(t-t_0)}}.
+```
+
+Verifikasi langsung: nilai awal $Q_0$, turunan $kQ_0e^{k(t-t_0)}=kQ(t)$.
+
+Pendekatan ini bekerja untuk $Q_0\gt 0$, $Q_0\lt 0$, dan $Q_0=0$. Membagi persamaan dengan $Q$ tanpa memeriksa nol dapat menghilangkan solusi nol. Untuk besaran fisik nonnegatif seperti jumlah bahan, biasanya hanya solusi dengan $Q_0\ge0$ bermakna.
+
+Jika $k\gt 0$ dan $Q_0\gt 0$, kuantitas tumbuh. Jika $k\lt 0$ ia meluruh. Jika $k=0$, kuantitas tetap.
+
+##### Bunga sederhana, majemuk diskret dan limit kontinu
+
+Ambil modal hipotetis $P_0$, laju nominal tahunan $r$, serta $t$ dalam tahun. Tanpa kapitalisasi, bunga sederhana adalah $P_0(1+rt)$.
+
+Jika kapitalisasi dilakukan $n$ kali setahun dengan bunga tiap periode $r/n$, setelah $N$ periode (dengan $t=N/n$) modal adalah
+
+```math
+P_n(t)=P_0\left(1+\frac rn\right)^{nt}.
+```
+
+Faktor harus positif jika kita menggunakan logaritma. Untuk $n$ cukup besar, syarat ini dipenuhi oleh $r$ real tetap.
+
+Untuk $t$ tetap dengan $nt$ bilangan bulat, atau melalui model interpolasi eksponensial, limit ketika $n\to\infty$ berasal dari
+
+```math
+nt\ln(1+r/n)\longrightarrow rt,
+```
+
+karena $\lim_{z\to0}\ln(1+z)/z=1$, konsekuensi turunan $\ln$ di 1. Kekontinuan eksponensial kemudian memberi $P_0e^{rt}$.
+
+Untuk waktu sembarang pada jadwal diskret, gunakan jumlah periode lengkap $\lfloor nt\rfloor$; selisih eksponen dari $nt$ kurang dari 1, sehingga limit sama.
+
+Rumus kontinu menjelaskan model ideal, bukan ketentuan produk keuangan tertentu. Biaya, perubahan suku bunga, atau penarikan dana memerlukan model tambahan.
+
+##### Waktu penggandaan, waktu paruh dan konstanta waktu
+
+Untuk pertumbuhan $k\gt 0$, waktu penggandaan $\tau_d$ memenuhi
+
+```math
+e^{k\tau_d}=2,\qquad \tau_d=\frac{\ln2}{k}.
+```
+
+Untuk peluruhan $Q(t)=Q_0e^{-ct}$ dengan $c\gt 0$, waktu paruh
+
+```math
+\tau_{1/2}=\frac{\ln2}{c}.
+```
+
+Konstanta waktu $\tau=1/c$ adalah lamanya hingga kuantitas tinggal $1/e$ dari nilai awal. Jadi $\tau_{1/2}=\tau\ln2$, bukan sama dengan $\tau$.
+
+Misalkan bahan pewarna di suatu wadah berkurang menurut model peluruhan dengan $c=0.2$ per jam, dan jumlah awal 80 gram.
+
+```math
+Q(t)=80e^{-0.2t},
+\qquad Q(5)=80/e\approx29.43\ \mathrm g.
+```
+
+Waktu paruh $5\ln2$ jam dan konstanta waktu 5 jam. Jumlah yang hilang dalam lima jam adalah $80(1-e^{-1})$, sama dengan integral laju kehilangan $cQ(t)$.
+
+##### Dua sampel dan pemeriksaan model
+
+Jika $Q(t_0),Q(t_1)\gt 0$, model pertumbuhan proporsional dengan $k$ konstan memperkirakan
+
+```math
+k=\frac{\ln[Q(t_1)/Q(t_0)]}{t_1-t_0}.
+```
+
+Rasio dalam logaritma tidak berdimensi. Logaritma dari besaran yang masih memiliki satuan bukan penulisan fisika yang konsisten.
+
+Contoh, sebuah kuantitas 50 unit pada waktu 0 dan 75 unit pada waktu 2 jam memberi $k=\ln(3/2)/2$ per jam. Model memprediksi 112.5 unit pada waktu 4 jam. Jika pengukuran aktual pada waktu 4 adalah 100, model konstan tidak cocok tepat pada ketiga sampel.
+
+Laju pertumbuhan relatif $Q'/Q$ perlu tetap konstan jika $Q\gt 0$ dan model eksponensial konstan benar.
+
+##### Peluruhan menuju nilai latar
+
+Untuk benda dengan suhu $T(t)$ dan lingkungan bersuhu tetap $M$, model pendinginan Newton adalah
+
+```math
+T'(t)=-c(T(t)-M),\quad c\gt 0.
+```
+
+Kuantitas yang meluruh adalah selisih suhu $Y=T-M$, bukan suhu mutlak.
+
+```math
+T(t)=M+(T_0-M)e^{-ct}.
+```
+
+Jika $T_0\gt M$, benda mendingin menuju $M$; jika $T_0\lt M$, benda menghangat menuju $M$. Jika $T_0=M$, suhu tetap sejak awal.
+
+Contoh, minuman pada suhu 80 derajat Celsius diletakkan di ruangan bersuhu 20 derajat Celsius. Setelah 10 menit, suhunya 50 derajat Celsius. Selisih turun dari 60 ke 30 derajat, sehingga $c=\ln2/10$. Prediksi waktu 20 menit adalah
+
+```math
+T(20)=20+60\cdot2^{-2}=35.
+```
+
+Waktu paruh selisih suhu adalah 10 menit, bukan waktu hingga suhu mutlak menjadi 40 derajat. Model mengandaikan lingkungan tetap dan parameter laju efektif konstan.
+
+Model yang mendekati target $M$ dari bawah memiliki bentuk sama, misalnya $Q'=c(M-Q)$. Jika $Q_0=0$, hasilnya $M(1-e^{-ct})$. Kurva lain dapat tampak mirip, tetapi kemiripan grafik tidak membuktikan persamaan laju yang sama.
+
+##### Laju proporsional yang berubah
+
+Jika koefisien laju $k(t)$ kontinu, dengan $Q'=k(t)Q$, gunakan
+
+```math
+K(t)=\int_{t_0}^t k(u)\,du.
+```
+
+Teorema Fundamental memberi $K'=k$. Maka
+
+```math
+(e^{-K}Q)'=e^{-K}(Q'-kQ)=0.
+```
+
+Solusi unik:
+
+```math
+Q(t)=Q_0e^{\int_{t_0}^tk(u)\,du}.
+```
+
+Bentuk Gaussian merupakan contoh: jika $Q'=-2ctQ$ dan $Q(0)=Q_0$, maka $Q(t)=Q_0e^{-ct^2}$. Koefisien $c\gt 0$ memiliki satuan kebalikan waktu kuadrat. Model ini berbeda dari peluruhan dengan konstanta laju relatif tetap.
+
+Jika ada sumber tetap atau berubah, persamaan sederhana $Q'=k(t)Q+s(t)$ masih dapat diselesaikan memakai faktor integrasi (*integrating factor*) $e^{-K(t)}$:
+
+```math
+(e^{-K}Q)'=e^{-K}s.
+```
+
+Integrasikan dan gunakan $K(t_0)=0$:
+
+```math
+Q(t)=e^{K(t)}
+\left[Q_0+\int_{t_0}^te^{-K(u)}s(u)\,du\right].
+```
+
+Ini penguatan terarah dari model proporsional, bukan kurikulum penuh persamaan diferensial.
+
+##### Apitan pertumbuhan dan ketaksamaan Grönwall
+
+Misalkan $f,g$ kontinu pada $[a,b]$, $g\ge0$ dan
+
+```math
+f(x)\le C+\int_a^x f(t)g(t)\,dt.
+```
+
+Definisikan $H(x)=C+\int_a^x fg$ dan $G(x)=\int_a^x g$. Maka $H'=fg\le Hg$ karena $g\ge0$. Jadi
+
+```math
+(e^{-G}H)'=e^{-G}(H'-gH)\le0.
+```
+
+Dengan teorema monotoni turunan, $e^{-G(x)}H(x)\le H(a)=C$. Karenanya
+
+```math
+f(x)\le H(x)\le Ce^{G(x)}.
+```
+
+Hasil ini disebut ketaksamaan Grönwall, nama matematikawan Thomas Hakon Grönwall. Ia membatasi pertumbuhan dari sebuah ketaksamaan integral, bukan menyatakan $f$ sendiri tepat eksponensial.
+
+Jika $C=0$ dan $f\ge0$, langsung diperoleh $f=0$. Ini membantu membuktikan keunikan, misalnya untuk selisih absolut dua solusi yang memenuhi kondisi awal sama.
+
+##### Pembacaan model yang disiplin
+
+Peluruhan eksponensial tidak mencapai nol persis pada waktu berhingga jika nilai awal positif. Pertumbuhan eksponensial tanpa batas juga tidak realistis untuk banyak sistem dengan sumber daya terbatas.
+
+Jangan menganggap setiap bentuk peluruhan adalah eksponensial atau setiap grafik yang tampak mendatar membuktikan nilai target yang sama. Model menghubungkan asumsi tertentu dengan konsekuensi yang dapat diuji.
+
+#### 8. Perbandingan integral, estimasi jumlah, dan batas kesalahan
+
+##### Perkiraan yang dijepit
+
+Untuk $f$ terintegral pada $[a,b]$ dan partisi $P$, integral berada dalam interval $[L(f,P),U(f,P)]$. Jumlah bertanda tempat Riemann $S(P,\xi)$ berada di interval yang sama. Maka
+
+```math
+\left|S(P,\xi)-\int_a^bf\right|
+\le U(f,P)-L(f,P).
+```
+
+Jika model memakai titik tengah antara jumlah bawah dan jumlah atas, yaitu $A_P=(L+U)/2$, galatnya paling banyak $(U-L)/2$. Tetapi ini memerlukan pengetahuan kedua sum tersebut; jangan menyamakan $A_P$ dengan aturan titik tengah Riemann pada setiap subinterval.
+
+Kata galat berarti selisih antara nilai pendekatan dan nilai target. Galat absolut adalah magnitudo selisih. Galat relatif terhadap target $I\ne0$ adalah $|A-I|/|I|$, yang dapat dinyatakan persen. Jika $I=0$, galat relatif ini tidak terdefinisi.
+
+##### Batas Lipschitz dan ukuran mesh
+
+Jika $|f(x)-f(y)|\le K|x-y|$, kita telah membuktikan
+
+```math
+U-L\le K(b-a)\|P\|.
+```
+
+Batas lebih tajam untuk jumlah titik tengah dapat diperoleh langsung. Untuk $I_i=[u,v]$ dan titik tengah $m=(u+v)/2$,
+
+```math
+\left|\int_u^v f-f(m)(v-u)\right|
+\le K\int_u^v |x-m|\,dx
+=\frac K4(v-u)^2.
+```
+
+Jumlahkan semua bagian:
+
+```math
+|I-S_{\rm mid}|
+\le\frac K4\sum_i\Delta_i^2
+\le\frac K4(b-a)\|P\|.
+```
+
+Ini batas umum untuk fungsi Lipschitz; tidak membutuhkan turunan kedua. Galat aktual dapat lebih kecil.
+
+Contoh, untuk $f(x)=x^2$ pada $[0,2]$, $K=4$. Partisi seragam $n$ bagian memberi $\|P\|=2/n$ dan batas galat titik tengah $4/n$. Untuk menjamin galat kurang dari 0.01, $n=401$ cukup. Batas ini konservatif.
+
+##### Aturan trapesium sebagai model interpolasi
+
+Untuk fungsi kontinu $f$, buat fungsi linear bagian $\ell$ yang melewati semua titik sampel ujung partisi. Integral $\ell$ adalah
+
+```math
+T(P)=\sum_{i=1}^{n}\frac{f(t_{i-1})+f(t_i)}2\Delta_i.
+```
+
+Jika $f$ konveks, grafik berada di bawah ruas garis yang menghubungkan ujung-ujungnya, sehingga $T(P)\ge I$. Jika cekung, arah sebaliknya. Bila fungsi tidak konveks maupun cekung di seluruh interval, tidak ada arah galat universal.
+
+Sebagai contoh, $f(x)=x^2$ pada $[0,2]$ dengan dua subinterval. Jumlah trapesium $T=1/2+5/2=3$. Nilai integral $8/3$. Galat $1/3$ dan tanda positif, sesuai konveksitas.
+
+Untuk model dengan galat interpolasi seragam $|f-\ell|\le E$, batas integral $|I-T|\le E(b-a)$. Batas ini membahas kesalahan model, berbeda dengan kesalahan pembulatan angka.
+
+##### Dari dua sampel yang berbeda menjadi perkalian
+
+Ambil dua fungsi kontinu $f,g$ pada $[a,b]$. Kita kadang mengalikan nilai kedua fungsi dari waktu sampel yang sedikit berbeda:
+
+```math
+S=\sum_i f(\xi_i)g(\eta_i)\Delta_i,
+\qquad \xi_i,\eta_i\in I_i.
+```
+
+Ini bukan langsung jumlah Riemann hasil kali. Misalkan $|f|\le M$. Kontinuitas seragam $g$ menunjukkan bahwa untuk mesh cukup kecil,
+
+```math
+|g(\eta_i)-g(\xi_i)|\lt 
+\frac{\varepsilon}{2(M+1)(b-a)}.
+```
+
+Selisih $S$ dari jumlah Riemann hasil kali dengan sampel $\xi_i$ kurang dari $\varepsilon/2$, karena perkalian dengan $f(\xi_i)$ dibatasi oleh $M$ dan total lebar $b-a$. Jumlah Riemann hasil kali sendiri dapat dibuat dalam $\varepsilon/2$ dari integral $fg$. Ketaksamaan segitiga menyelesaikan bukti.
+
+Argumen serupa berlaku untuk $\sum_i\sqrt{f(\xi_i)+g(\eta_i)}\Delta_i$ bila $f,g\ge0$ kontinu. Gunakan kekontinuan seragam fungsi akar pada rentang terbatas, atau ketaksamaan $|\sqrt A-\sqrt B|\le\sqrt{|A-B|}$.
+
+Ini bukan izin mengalikan dua tabel sampel sembarang; kesimpulan menggunakan kedekatan titik sampel dalam setiap subinterval dan kontinuitas seragam.
+
+##### Perbandingan integral berujung bergerak
+
+Jika $m\le f\le M$ pada $[a,b]$, maka
+
+```math
+m(b-a)\le\int_a^b f\le M(b-a).
+```
+
+Untuk fungsi terintegral pada setiap interval $[0,x]$ dan $f(x)\to L$ saat $x\to\infty$, rata-rata akumulasi juga menuju $L$:
+
+```math
+\lim_{x\to\infty}\frac1x\int_0^x f(t)\,dt=L.
+```
+
+Buktinya, pilih $N$ sehingga $|f(t)-L|\lt \varepsilon/2$ untuk $t\ge N$. Untuk $x\gt N$, pisahkan integral pada $N$:
+
+```math
+\left|\frac1x\int_0^x(f(t)-L)\,dt\right|
+\le\frac{\left|\int_0^N(f-L)\right|}{x}
++\frac{\varepsilon}{2}\frac{x-N}{x}.
+```
+
+Suku pertama menjadi kurang dari $\varepsilon/2$ untuk $x$ cukup besar; suku kedua kurang dari batas tersebut. Hasil terbukti.
+
+Kebalikannya tidak selalu benar. Fungsi $\sin t$ tidak mempunyai limit saat $t\to\infty$, tetapi rata-rata integralnya $(1-\cos x)/x$ menuju nol.
+
+##### Perhatikan arti angka
+
+Misalkan sebuah model menghasilkan estimasi 1.201 meter dengan batas galat 0.03 meter. Tidak tepat melaporkan angka tersebut seolah tiga desimal semuanya diketahui. Interval yang dapat dibenarkan adalah $[1.171,1.231]$ meter.
+
+Perhitungan dengan lebih banyak partisi memperbaiki galat integrasi untuk model yang memenuhi syarat. Ia tidak memperbaiki sendiri kesalahan alat ukur atau model yang menggunakan hukum fisika salah.
+
+#### 9. Jalur parametrik waktu dan laju komponen
+
+##### Mengapa satu grafik tidak cukup
+
+Sebuah lintasan pada bidang tidak selalu dapat ditulis $y=f(x)$. Lingkaran memiliki dua titik dengan koordinat $x$ sama untuk banyak nilai $x$ tertentu. Sebuah benda juga dapat melalui tempat sama beberapa kali pada waktu berbeda.
+
+Representasi parametrik, dari Yunani *para* (di samping) dan *metron* (ukuran), menggunakan variabel tambahan $t$:
+
+```math
+\mathbf c(t)=(u(t),v(t)).
+```
+
+Simbol tebal menyatakan vektor posisi. Di sini $u$ dan $v$ adalah komponen posisi, bukan simbol untuk kecepatan.
+
+Jika $t$ waktu, maka kecepatan dan percepatan vektor didefinisikan komponen demi komponen:
+
+```math
+\mathbf c'(t)=(u'(t),v'(t)),\qquad
+\mathbf c''(t)=(u''(t),v''(t)).
+```
+
+Batas vektor diukur melalui norma Euclidean $\|(x,y)\|=\sqrt{x^2+y^2}$.
+
+Jika vektor selisih menuju nol dalam norma, setiap komponen menuju nol karena setiap magnitudo komponen tidak lebih besar dari norma. Sebaliknya jika kedua komponen menuju nol, maka norma tidak melebihi jumlah magnitudo komponen, yang juga menuju nol. Karena itu turunan komponen demi komponen ekuivalen dengan definisi limit langsung
+
+```math
+\mathbf c'(t)=\lim_{h\to0}
+\frac{\mathbf c(t+h)-\mathbf c(t)}h.
+```
+
+##### Kecepatan, kelajuan sesaat dan perpindahan
+
+Besar kecepatan sesaat adalah norma
+
+```math
+\|\mathbf c'(t)\|=\sqrt{u'(t)^2+v'(t)^2}.
+```
+
+Jika komponen kecepatan kontinu, posisinya dapat direkonstruksi melalui integral masing-masing komponen:
+
+```math
+\mathbf c(t)=\mathbf c(t_0)+
+\left(\int_{t_0}^tu'(s)\,ds,\int_{t_0}^tv'(s)\,ds\right).
+```
+
+Ini integral dua fungsi biasa secara terpisah, bukan integral garis umum.
+
+Besar perpindahan total adalah norma selisih posisi ujung, bukan jumlah magnitudo perubahan koordinat. Mengintegralkan norma kecepatan untuk memperoleh panjang lintasan umum membutuhkan pembuktian tambahan yang akan dipelajari pada bagian panjang lengkung Calculus II.
+
+##### Garis singgung dari vektor turunan
+
+Jika $\mathbf c'(t_0)\ne(0,0)$, garis singgung yang ditentukan oleh parameterisasi adalah
+
+```math
+\mathbf c(t_0)+s\mathbf c'(t_0),
+\qquad s\in\mathbb R.
+```
+
+Bukti arah: vektor sekan dibagi selisih parameter mendekati $\mathbf c'(t_0)$; karena limit ini tidak nol, arah garis sekannya mempunyai limit arah yang ditentukan oleh vektor turunan.
+
+Jika $u'(t_0)\ne0$ dan $u,v$ diferensiabel kontinu lokal, maka $u$ monoton ketat pada lingkungan kecil $t_0$ dan dapat dibalik secara lokal. Dengan menulis $y=f(x)=v(u^{-1}(x))$,
+
+```math
+\frac{dy}{dx}=\frac{v'(t)}{u'(t)}.
+```
+
+Jika $u'=0$ tetapi $v'\ne0$, garis singgung vertikal. Jika $v'=0$ tetapi $u'\ne0$, horizontal. Jika kedua turunan nol, formula pembagian tidak dapat digunakan; garis singgung geometris mungkin ada ataupun tidak.
+
+Untuk fungsi dua kali diferensiabel pada lingkungan dengan $u'\ne0$, aturan rantai memberi
+
+```math
+\frac{d^2y}{dx^2}
+=\frac{u'v''-v'u''}{(u')^3}.
+```
+
+Ini berbeda dari $v''/u''$.
+
+Pada ujung interval, gunakan turunan satu sisi dan limit sekan relatif domain. Tidak ada jaminan bahwa lintasan melanjut di luar ujung tersebut.
+
+##### Contoh lingkaran dan orientasi
+
+Ambil $\mathbf c(t)=(3\cos t,3\sin t)$ pada $[0,2\pi]$.
+
+```math
+\mathbf c'(t)=(-3\sin t,3\cos t),\qquad
+\|\mathbf c'(t)\|=3.
+```
+
+Pada $t=0$, titik $(3,0)$ dengan turunan $(0,3)$; garis singgung vertikal. Pada $t=\pi/2$, titik $(0,3)$ dengan turunan $(-3,0)$; garis singgung horizontal.
+
+Jika $t$ waktu dalam detik, kelajuan 3 meter per detik ketika koordinat dinyatakan meter. Jika $t$ hanya parameter sudut, norma turunan tersebut merupakan panjang perubahan per radian, bukan otomatis kelajuan fisik.
+
+##### Reparameterisasi
+
+Reparameterisasi (*reparameterization*) berarti mengganti cara jalur ditelusuri: $\mathbf d(s)=\mathbf c(p(s))$.
+
+Aturan rantai komponen:
+
+```math
+\mathbf d'(s)=p'(s)\mathbf c'(p(s)).
+```
+
+Jika $p$ meliputi seluruh domain $\mathbf c$, kedua lintasan memiliki himpunan titik yang sama. Jika tidak, $\mathbf d$ mungkin hanya menelusuri sebagian.
+
+Bila $p'(s)\gt 0$, arah gerak dipertahankan secara lokal. Bila $p'(s)\lt 0$, arah dibalik. Bila $p'=0$, vektor turunan baru nol walaupun jalur asli memiliki vektor singgung tidak nol.
+
+Contoh, $\mathbf c(t)=(t,2t)$ dan $p(s)=s^3$. Maka $\mathbf d(s)=(s^3,2s^3)$. Pada 0, $\mathbf d'(0)=(0,0)$, tetapi jalurnya tetap garis $y=2x$.
+
+Sebaliknya $\mathbf c(t)=(t|t|,t^2)$ pada sekitar nol menelusuri $y=|x|$. Turunan vektor pada nol adalah nol; garis singgung geometris tunggal tidak ada karena dua sisi memiliki arah berbeda. Vektor nol tidak membuktikan kelicinan geometri jalur.
+
+##### Koordinat polar sebagai parameterisasi
+
+Untuk $r=r(\theta)$ yang diferensiabel, tetapkan
+
+```math
+\mathbf c(\theta)=(r(\theta)\cos\theta,r(\theta)\sin\theta).
+```
+
+Tuliskan $\mathbf e=(\cos\theta,\sin\theta)$ dan $\mathbf e'=(-\sin\theta,\cos\theta)$. Maka
+
+```math
+\mathbf c'=r'\mathbf e+r\mathbf e'.
+```
+
+Kedua vektor unit tersebut saling tegak lurus, sehingga $\|\mathbf c'\|^2=(r')^2+r^2$.
+
+Jika penyebut tidak nol, kemiringan garis singgung ialah
+
+```math
+\frac{dy}{dx}=
+\frac{r'\sin\theta+r\cos\theta}
+{r'\cos\theta-r\sin\theta}.
+```
+
+Jika $r(\theta_0)=0$ dan $r'(\theta_0)\ne0$, vektor turunan searah $\mathbf e(\theta_0)$. Garis singgung melalui asal dengan arah sudut $\theta_0$.
+
+Syarat $r'\ne0$ penting. Bila kedua $r,r'$ nol, formula vektor memberikan nol dan kita harus menyelidiki limit sekan.
+
+##### Sikloid dan titik istimewa
+
+Sikloid (*cycloid*, Yunani *kyklos*, lingkaran) ialah jalur suatu titik pada tepi roda yang menggelinding tanpa slip di atas garis datar. Jika radius $R\gt 0$ dan sudut putar $\theta$, pusat bergerak horizontal sejauh $R\theta$.
+
+Jika titik semula berada tepat di bawah pusat, posisinya
+
+```math
+x=R(\theta-\sin\theta),\qquad
+y=R(1-\cos\theta).
+```
+
+Turunannya
+
+```math
+(x',y')=(R(1-\cos\theta),R\sin\theta).
+```
+
+Komponen horizontal positif di interior satu lengkungan $0\lt \theta\lt 2\pi$, sehingga grafik memiliki kemiringan $\sin\theta/(1-\cos\theta)$. Di puncak $\theta=\pi$, kemiringan nol. Di ujung $\theta=0$, kedua turunan nol, tetapi limit kemiringan dari kanan divergen karena
+
+```math
+\frac{\sin\theta}{1-\cos\theta}
+=\frac{\cos(\theta/2)}{\sin(\theta/2)}.
+```
+
+Arah garis singgung geometris pada ujung tersebut vertikal. Untuk memeriksa langsung garis sekan, gunakan $x/y=(\theta-\sin\theta)/(1-\cos\theta)\to0$ saat $\theta\to0$ dari kanan, misalnya dengan aturan l'Hôpital: rasio turunan pertama $(1-\cos\theta)/\sin\theta=\tan(\theta/2)\to0$. Di ujung $2\pi$, simetri memberikan arah vertikal juga.
+
+Kita tidak menghitung panjang sikloid di sini. Bentuk turunan mempersiapkan pembahasan panjang lengkung pada tingkat lanjut.
+
+##### Dot product, ekstrem jarak dan hubungan dengan teorema Rolle
+
+Jika $\mathbf c,\mathbf d$ diferensiabel, hasil kali titik memiliki aturan turunan
+
+```math
+(\mathbf c\cdot\mathbf d)'=
+\mathbf c'\cdot\mathbf d+\mathbf c\cdot\mathbf d'.
+```
+
+Buktinya dengan mengekspansi komponen dan memakai aturan hasil kali skalar.
+
+Misalkan titik tetap $P$ dan jarak dari $P$ ke $\mathbf c(t)$ mencapai ekstrem di parameter interior $t_0$. Kuadrat jarak $D(t)=\|\mathbf c(t)-P\|^2$ juga mencapai ekstrem. Teorema Fermat dan aturan hasil kali memberi
+
+```math
+0=D'(t_0)=2(\mathbf c(t_0)-P)\cdot\mathbf c'(t_0).
+```
+
+Jika kedua vektor tidak nol, ruas dari $P$ ke titik ekstrem tegak lurus garis singgung. Klaim ini tidak otomatis berlaku pada ujung parameter atau bila $P$ tepat berada pada jalur.
+
+Untuk dua posisi ujung yang berbeda, tulis $\mathbf d=\mathbf c(b)-\mathbf c(a)\ne0$. Definisikan $h(t)=\det(\mathbf d,\mathbf c(t)-\mathbf c(a))$. Pada kedua ujung $h$ nol. Jika $\mathbf c$ kontinu pada interval tertutup dan diferensiabel pada interior, Rolle memberikan $h'(t_*)=0$ pada suatu titik interior. Jadi $\det(\mathbf d,\mathbf c'(t_*))=0$. Jika kecepatan tidak nol pada setiap titik interior, garis singgung di $t_*$ sejajar garis yang menghubungkan dua posisi ujung.
+
+Kita tidak menganggap hasil ini berlaku untuk lintasan tertutup dengan posisi ujung sama; vektor penghubungnya nol dan arah garis tersebut tidak terdefinisi.
+
+#### Latihan bertahap
+
+##### A. Luas dan cincin
+
+1. Hitung luas antara $y=3x+1$ dan $y=x+1$ pada $[0,3]$.
+2. Hitung luas antara $y=4-x^2$ dan sumbu horizontal dari $x=-3$ hingga $x=3$.
+3. Tentukan luas daerah yang dibatasi oleh $y=x^2$ dan $y=2x+3$.
+4. Hitung luas daerah yang dibatasi oleh $x=y^2+1$ dan $x=10$, menggunakan irisan horizontal.
+5. Ulangi soal 4 dengan irisan vertikal.
+6. Hitung luas antara $y=\sqrt{x}$ dan $y=x$ pada $[0,1]$.
+7. Lingkaran luar radius 8 sentimeter, lubang konsentris radius 3 sentimeter. Hitung luas cincin melalui integral radius.
+8. Tunjukkan dari rumus luas annulus bahwa luas cincin beradius dalam 5 dan luar 5.2 sama dengan keliling radius rata-rata dikali ketebalan.
+9. Pelat bundar radius 3 sentimeter mempunyai kerapatan areal $d(\rho)=2\rho$ gram per sentimeter kuadrat. Hitung massa.
+10. Sebuah daerah merupakan cincin dengan jari-jari dalam 1 dan luar 2. Jelaskan mengapa irisan vertikal pada $x=0$ tidak merupakan satu interval utuh. Berapa panjang total bagian terisinya?
+
+##### B. Model pertumbuhan dan peluruhan
+
+11. Selesaikan $Q'=0.4Q$, $Q(0)=20$. Tentukan waktu penggandaan.
+12. Selesaikan $Q'=-0.3Q$, $Q(0)=90$. Tentukan waktu paruh dan konstanta waktu.
+13. Selesaikan $Q'=-2Q$, $Q(1)=0$, dan jelaskan mengapa pembuktian tidak boleh membagi dengan $Q$.
+14. Selesaikan $Q'=3Q$, $Q(2)=-4$. Verifikasi tanda solusi.
+15. Modal hipotetis 100 unit dengan laju nominal 8 persen per tahun. Hitung hasil setelah 2 tahun dengan bunga sederhana, majemuk tahunan, dan model kontinu; tuliskan bentuk tepat.
+16. Kuantitas positif 40 unit pada waktu 0 dan 120 unit pada waktu 6 jam. Temukan laju eksponensial konstan dan prediksi pada waktu 12 jam.
+17. Jika kuantitas pada soal 16 terukur 300 unit pada jam ke-12, hitung galat absolut prediksi dan jelaskan konsekuensinya.
+18. Suhu awal benda 70 derajat Celsius, lingkungan 22 derajat, dan selisih suhu memiliki waktu paruh 8 menit. Prediksi suhu pada menit ke-24.
+19. Model pendekatan target memenuhi $Q'=0.5(10-Q)$ dengan $Q(0)=2$. Tentukan fungsi dan waktu saat $Q=8$.
+20. Selesaikan $Q'=-4tQ$, $Q(0)=3$. Apakah laju relatif tetap?
+21. Selesaikan $Q'=(2+t)Q$, $Q(0)=5$.
+22. Selesaikan $Q'=2Q+6$, $Q(0)=1$ dengan faktor integrasi atau pergeseran konstanta; verifikasi.
+23. Buktikan bahwa satu-satunya fungsi kontinu yang memenuhi $f(x)=\int_0^xf(t)\,dt$ pada $[0,2]$ adalah nol.
+24. Misalkan $f$ kontinu nonnegatif dan $f(x)\le3+\int_0^x2f(t)\,dt$ pada $[0,1]$. Beri batas dari Grönwall.
+25. Sebuah model intensitas cahaya memiliki $I(d)=I_0e^{-kd}$, $d$ dalam sentimeter. Setelah 4 sentimeter, intensitas tinggal $1/4$. Cari $k$ dan jarak untuk intensitas tinggal setengah.
+
+##### C. Perkiraan dan batas kesalahan
+
+26. Jumlah bawah dan atas suatu fungsi pada partisi adalah 12.1 dan 12.7. Berapa galat maksimum jika memakai titik tengah kedua jumlah sebagai estimasi?
+27. Fungsi memenuhi $|f(x)-f(y)|\le6|x-y|$ pada $[0,3]$. Beri batas galat aturan titik tengah untuk partisi seragam $n$.
+28. Tentukan $n$ bulat minimal yang memenuhi jaminan batas pada soal 27 agar galat kurang dari 0.01.
+29. Untuk $f(x)=x^2+1$ pada $[0,2]$, hitung estimasi titik tengah dengan 2 subinterval dan bandingkan dengan integral tepat.
+30. Hitung estimasi trapesium dengan partisi sama pada soal 29, lalu bandingkan dengan hasil tepat. Jelaskan tanda galat.
+31. Tabel tinggi pada $x=0,2,3$ adalah 1,3,5. Hitung integral interpolasi linear.
+32. Model pada soal 31 menyimpang dari fungsi aktual paling banyak 0.2 di seluruh domain. Berikan rentang integral aktual yang dijamin.
+33. Fungsi dibatasi oleh $1+x\le f(x)\le3+x$ pada $[0,2]$. Berikan batas integral.
+34. Integral tepat 0, estimasi 0.01. Hitung galat absolut dan jelaskan mengapa galat relatif terhadap target tidak terdefinisi.
+35. Buktikan jika $f(t)\to2$ ketika $t\to\infty$ dengan $f$ terintegral pada setiap $[0,x]$, maka rata-rata integralnya menuju 2.
+36. Berikan contoh fungsi tidak memiliki limit di tak hingga namun rata-rata integralnya memiliki limit. Buktikan.
+37. Jika $f,g$ kontinu pada $[0,1]$ dan $|f|\le5$, bagaimanakah cara membatasi selisih dua jumlah sampel $f(\xi_i)g(\eta_i)$ dan $f(\xi_i)g(\xi_i)$ ketika $\xi_i,\eta_i$ berada dalam subinterval sama?
+38. Jelaskan perbedaan galat integrasi numerik dan galat pemodelan menggunakan satu contoh konkret.
+
+##### D. Jalur parametrik
+
+39. Untuk $\mathbf c(t)=(t^2,3t)$, tentukan vektor kecepatan, percepatan, dan norma kecepatan pada $t=2$.
+40. Tentukan garis singgung jalur soal 39 pada $t=2$.
+41. Untuk $\mathbf c(t)=(t^2,t)$, tentukan arah garis singgung pada $t=0$.
+42. Untuk $\mathbf c(t)=(t,t^3)$, hitung $dy/dx$ dan $d^2y/dx^2$ pada $t=2$.
+43. Untuk $\mathbf c(t)=(2\cos t,2\sin t)$, cari kecepatan pada $t=\pi$ dan garis singgung saat itu.
+44. Jalur $\mathbf c(t)=(t,1-t)$ direparametrisasi dengan $p(s)=2-s$. Hitung turunan baru dan jelaskan arah gerak.
+45. Jalur garis $\mathbf c(t)=(t,3t)$ direparametrisasi dengan $p(s)=s^5$. Apa yang terjadi pada turunan saat $s=0$? Apakah garis geometris berubah?
+46. Jika $\mathbf c(0)=(1,3)$ dan $\mathbf c'(t)=(2t,1-t)$, tentukan $\mathbf c(t)$ dan besar perpindahan dari 0 hingga 2.
+47. Untuk kurva polar $r(\theta)=2+\theta$ di sekitar $\theta=0$, tentukan titik, vektor singgung, serta kemiringan pada 0.
+48. Sikloid beradius 2 mempunyai parameterisasi yang dipelajari pada teks. Tentukan titik dan vektor singgung pada $\theta=\pi$.
+49. Untuk jalur $\mathbf c(t)=(t,t^2)$ dan titik $P=(0,1)$, temukan titik-titik interior yang memenuhi kondisi perlu ekstrem jarak (anggap parameter seluruh real).
+50. Untuk $\mathbf c(t)=(t,t^2)$ pada $[0,2]$, cari titik interior tempat garis singgung sejajar sekan antara ujung-ujungnya.
+
+#### Pembahasan latihan
+
+##### A. Luas dan cincin
+
+1. Grafik pertama berada di atas. Integral $\int_0^3 2x\,dx=9$ satuan luas.
+
+2. Akar di -2 dan 2. Karena fungsi genap, luas
+
+```math
+2\left[\int_0^2(4-x^2)\,dx+
+\int_2^3(x^2-4)\,dx\right]
+=2(16/3+7/3)=46/3.
+```
+
+3. Perpotongan $x^2=2x+3$ memberi -1 dan 3. Garis lebih tinggi di antara keduanya. Integrasikan:
+
+```math
+\int_{-1}^3(2x+3-x^2)\,dx
+=\left[x^2+3x-\frac{x^3}3\right]_{-1}^3
+=32/3.
+```
+
+4. Perpotongan $y=\pm3$. Luas $\int_{-3}^3(9-y^2)\,dy=36$.
+
+5. Batas vertikal $y=\pm\sqrt{x-1}$ untuk $1\le x\le10$. Luas $\int_1^{10}2\sqrt{x-1}\,dx=\frac43(9)^{3/2}=36$.
+
+6. Pada $[0,1]$, $\sqrt{x}\ge x$. Luas $2/3-1/2=1/6$.
+
+7. $\int_3^8 2\pi\rho\,d\rho=\pi(64-9)=55\pi$ sentimeter kuadrat.
+
+8. Luas $\pi(5.2^2-5^2)=2.04\pi$. Keliling rata-rata $2\pi(5.1)=10.2\pi$, dikali tebal 0.2 menghasilkan $2.04\pi$.
+
+9. $M=\int_0^3 2\rho\cdot2\pi\rho\,d\rho=4\pi(27/3)=36\pi$ gram.
+
+10. Pada $x=0$, bagian terisi adalah $[-2,-1]$ dan $[1,2]$ pada sumbu $y$. Panjang total 1+1=2. Interval dari -2 ke 2 akan memasukkan lubang secara keliru.
+
+##### B. Model pertumbuhan dan peluruhan
+
+11. $Q=20e^{0.4t}$. Waktu penggandaan $\ln2/0.4=2.5\ln2$.
+
+12. $Q=90e^{-0.3t}$. Waktu paruh $\ln2/0.3$, konstanta waktu $1/0.3=10/3$.
+
+13. Faktor integrasi $e^{2(t-1)}$ memberi fungsi konstan yang nilai awalnya nol. Jadi $Q=0$ di seluruh interval. Pembagian dengan $Q$ akan tidak sah pada solusi ini.
+
+14. $Q(t)=-4e^{3(t-2)}$. Eksponensial positif, sehingga solusi selalu negatif dan memenuhi nilai awal.
+
+15. Bunga sederhana $100(1+0.08\cdot2)=116$. Majemuk tahunan $100(1.08)^2=116.64$. Kontinu $100e^{0.16}$ unit.
+
+16. $k=\ln(120/40)/6=\ln3/6$ per jam. Prediksi $Q(12)=40e^{2\ln3}=360$ unit.
+
+17. Galat absolut $|360-300|=60$ unit. Dengan pengukuran dianggap tepat, satu laju relatif konstan tidak dapat mencocokkan ketiga sampel secara eksak; perlu memeriksa model atau data.
+
+18. Selisih awal 48. Setelah tiga waktu paruh tersisa 6. Suhu $22+6=28$ derajat Celsius.
+
+19. $Q=10-8e^{-0.5t}$. Untuk $Q=8$, $e^{-0.5t}=1/4$, sehingga $t=2\ln4$.
+
+20. $\int_0^t-4u\,du=-2t^2$. Maka $Q=3e^{-2t^2}$. Laju relatif $-4t$ berubah terhadap waktu.
+
+21. $K(t)=2t+t^2/2$, jadi $Q=5e^{2t+t^2/2}$.
+
+22. Definisikan $Y=Q+3$, maka $Y'=2Y$ dan $Y(0)=4$. Solusi $Q=4e^{2t}-3$. Turunannya $8e^{2t}=2Q+6$ dan $Q(0)=1$.
+
+23. FTC menjamin $f'=f$ dan nilai awal nol. Faktor integrasi $e^{-x}$ menghasilkan turunan nol dan kondisi awal nol, sehingga $f$ identik nol.
+
+24. Gunakan $g(t)=2$, $C=3$. Grönwall memberi $f(x)\le3e^{2x}$.
+
+25. $e^{-4k}=1/4$, sehingga $k=\ln4/4$ per sentimeter. Jarak paruh $\ln2/k=2$ sentimeter.
+
+##### C. Perkiraan dan batas kesalahan
+
+26. Titik tengah interval adalah 12.4. Galat maksimum $(12.7-12.1)/2=0.3$.
+
+27. Batas $K(b-a)\|P\|/4=6\cdot3\cdot(3/n)/4=13.5/n$.
+
+28. Syarat $13.5/n\lt 0.01$ berarti $n\gt 1350$. Pilihan bulat minimal menurut batas adalah 1351.
+
+29. Titik tengah 0.5 dan 1.5. Estimasi $(1.25+3.25)\cdot1=4.5$. Integral tepat $\left[x^3/3+x\right]_0^2=14/3$. Galat bertanda $9/2-14/3=-1/6$.
+
+30. Trapesium memberi $(1+2)/2+(2+5)/2=5$. Galat $5-14/3=1/3$. Grafik konveks berada di bawah tali busur linear.
+
+31. Trapesium pertama $(1+3)2/2=4$, kedua $(3+5)1/2=4$. Total 8.
+
+32. Galat paling banyak $0.2\cdot3=0.6$. Integral aktual berada dalam $[7.4,8.6]$.
+
+33. Integral batas bawah $2+2=4$, atas $6+2=8$. Jadi $4\le\int_0^2 f\le8$, jika $f$ terintegral.
+
+34. Galat absolut 0.01. Galat relatif terhadap nol memerlukan pembagian dengan nol dan tidak terdefinisi.
+
+35. Untuk epsilon positif pilih $N$ sehingga $|f(t)-2|\lt \varepsilon/2$ untuk $t\ge N$. Pisahkan pada $N$. Bagian awal setelah dibagi $x$ menuju nol; bagian akhir tidak melampaui $\varepsilon/2$. Maka rata-rata menuju 2.
+
+36. Ambil $f(t)=\cos t$. Fungsi tidak memiliki limit di tak hingga, karena nilai berbeda pada kelipatan genap dan ganjil $\pi$. Rata-rata $\sin x/x\to0$ karena pembilang terbatas.
+
+37. Gunakan kontinuitas seragam $g$ untuk memastikan $|g(\eta_i)-g(\xi_i)|\lt \varepsilon/5$ jika mesh cukup kecil. Selisih jumlah tidak melebihi $\sum_i5(\varepsilon/5)\Delta_i=\varepsilon$ karena panjang domain 1. Batas yang lebih kecil dapat diperoleh dengan memilih toleransi lebih kecil.
+
+38. Misalnya sensor memberi perkiraan laju linear dari dua titik. Galat integrasi adalah selisih antara integrasi numerik model linear dengan integral tepat model itu. Trapesium memberi integral tepat untuk model linear, jadi galat integrasinya nol. Namun laju sesungguhnya mungkin melengkung antara sampel; selisih integral aktual dari integral model merupakan galat pemodelan dan tidak otomatis nol.
+
+##### D. Jalur parametrik
+
+39. $\mathbf c'=(2t,3)$ dan $\mathbf c''=(2,0)$. Pada $t=2$ kecepatan $(4,3)$, normanya 5.
+
+40. Titik $(4,6)$. Garis singgung $\mathbf l(s)=(4,6)+s(4,3)$; setara $y-6=\frac34(x-4)$.
+
+41. Vektor turunan $(2t,1)$ menjadi $(0,1)$ pada 0, sehingga garis singgung vertikal $x=0$.
+
+42. Karena $x=t$, $dy/dx=3t^2=12$ pada 2. Turunan kedua $6t=12$ pada 2.
+
+43. Turunan $(-2\sin t,2\cos t)$. Pada $\pi$ titik $(-2,0)$, turunan $(0,-2)$, garis singgung $x=-2$.
+
+44. $\mathbf d(s)=(2-s,s-1)$, turunan $(-1,1)=-\mathbf c'$. Arah gerak dibalik; jika domain reparameterisasi mencakup seluruh domain semula, jejaknya sama.
+
+45. $\mathbf d'=(5s^4,15s^4)$, nol pada 0. Grafik geometris tetap garis $y=3x$. Garis singgung tidak ditentukan oleh vektor nol, tetapi jelas dari jejak garis.
+
+46. Komponen diperoleh dengan FTC:
+
+```math
+\mathbf c(t)=(1+t^2,3+t-t^2/2).
+```
+
+Posisi akhir $(5,3)$, selisih $(4,0)$, besar perpindahan 4.
+
+47. Pada 0, $r=2,r'=1$. Titik $(2,0)$, vektor singgung $(1,2)$ dan kemiringan 2.
+
+48. Pada $\pi$, titik $(2\pi,4)$, turunan $(4,0)$. Singgung horizontal.
+
+49. Kuadrat jarak $D=t^2+(t^2-1)^2$. Turunan
+
+```math
+D'=2t+4t(t^2-1)=2t(2t^2-1).
+```
+
+Titik kandidat $t=0,\ \pm1/\sqrt2$, dengan posisi $(0,0)$ dan $(\pm1/\sqrt2,1/2)$. Kondisi perlu tidak otomatis menjamin minimum; sebenarnya titik 0 maksimum lokal dan dua titik lain minimum global dari bentuk kuadrat $D=(t^2-1/2)^2+3/4$.
+
+50. Sekan ujung mempunyai vektor $(2,4)$, kemiringan 2. Vektor singgung $(1,2t)$ mempunyai kemiringan 2 ketika $t=1$, posisi $(1,1)$.
+
+#### Evaluasi mandiri
+
+Masing-masing 4 poin; maksimum 40, target penguasaan 32. Pada soal pembuktian sertakan hipotesis, langkah, dan kesimpulan.
+
+1. Hitung luas antara $y=x^2$ dan $y=x+2$ pada $[-2,3]$. Tentukan semua titik perpotongan dalam domain.
+2. Jelaskan melalui apitan partisi radius mengapa massa cincin dengan kerapatan kontinu radial $d(\rho)$ adalah integral $\int_r^R 2\pi\rho d(\rho)\,d\rho$. Hitung jika $r=1,R=3,d(\rho)=1+\rho$.
+3. Kuantitas pada waktu 0 sebesar 64 dan pada waktu 6 menit sebesar 16. Temukan model eksponensial, waktu paruh, dan konstanta waktu.
+4. Selesaikan $Q'=-(1+t)Q$, $Q(0)=2$, dengan faktor integrasi. Buktikan tidak ada solusi lain dengan kondisi awal yang sama.
+5. Sebuah suhu awal 65 derajat Celsius, lingkungan 25, setelah 5 menit suhu 45. Model pendinginan Newton berlaku. Prediksi suhu pada menit ke-15 dan nyatakan asumsi.
+6. Untuk $f(x)=x^2$ pada $[-1,2]$, tentukan sebuah konstanta Lipschitz dan jumlah partisi seragam yang menjamin galat titik tengah kurang dari 0.01 menurut batas yang dibuktikan.
+7. Sensor laju mengukur 2,5,4 pada waktu berturut-turut 0,1,3 menit. Hitung integral interpolasi linear dan interval galat jika fungsi aktual menyimpang paling banyak 0.5.
+8. Untuk $\mathbf c(t)=(t^2-1,t^3)$, tentukan vektor turunan, garis singgung pada $t=1$, serta jelaskan apa yang gagal pada $t=0$.
+9. Reparameterisasi $\mathbf c(t)=(2t,t^2)$ dengan $p(s)=s^3$. Hitung turunan pada $s=1$ dan $s=0$. Apakah jejak berubah jika domain kedua parameter seluruh real?
+10. Buktikan melalui Teorema Rolle bahwa sebuah jalur reguler dengan posisi ujung berbeda mempunyai singgung interior sejajar sekan ujung, lalu nyatakan dua hipotesis yang tidak boleh dihilangkan.
+
+#### Pembahasan evaluasi
+
+1. Perpotongan $x^2=x+2$ mempunyai akar -1 dan 2. Parabola lebih tinggi pada bagian luar, garis lebih tinggi di antara keduanya. Dengan $H=x^3/3-x^2/2-2x$,
+
+```math
+A=[H]_{-2}^{-1}-[H]_{-1}^{2}+[H]_{2}^{3}
+=\frac{11}{6}+\frac92+\frac{11}{6}
+=\frac{49}{6}.
+```
+
+2. Pada setiap annulus kecil, massa diapit oleh minimum dan maksimum kerapatan dikali luas annulus tepat, yaitu $2\pi$ kali radius tengah kali ketebalan. Kontinuitas seragam membuat selisih apitan total menuju nol. Jumlah sampel radius tengah menuju integral yang diberikan.
+
+```math
+M=2\pi\int_1^3(\rho+\rho^2)\,d\rho
+=2\pi\left[\frac{\rho^2}{2}+\frac{\rho^3}{3}\right]_1^3
+=\frac{76\pi}{3}.
+```
+
+3. $16/64=1/4=e^{-6c}$, sehingga $c=\ln4/6=\ln2/3$ per menit. Model $64e^{-(\ln2)t/3}$. Waktu paruh 3 menit; konstanta waktu $3/\ln2$ menit.
+
+4. $K(t)=-t-t^2/2$. Definisikan $G=e^{-K}Q$; turunan $G'=e^{-K}(Q'-K'Q)$ nol. Maka $G(t)=G(0)=2$, sehingga $Q=2e^{-t-t^2/2}$. Setiap solusi dengan kondisi awal yang diberikan harus memenuhi kesamaan tersebut, jadi unik.
+
+5. Selisih awal 40, setelah 5 menit 20, sehingga waktu paruh selisih 5 menit. Setelah 15 menit, selisih $40/8=5$. Suhu prediksi 30 derajat Celsius. Asumsinya suhu lingkungan konstan, pendinginan proporsional pada selisih suhu, koefisien tetap, tanpa sumber kalor tambahan.
+
+6. $|x^2-y^2|=|x-y||x+y|\le4|x-y|$, sehingga $K=4$. Panjang domain 3, mesh $3/n$. Batas titik tengah $K(b-a)\|P\|/4=9/n$. Untuk kurang dari 0.01, pilih $n\gt 900$, misalnya 901.
+
+7. Trapesium pertama $(2+5)1/2=3.5$, kedua $(5+4)2/2=9$. Total 12.5. Batas galat $0.5\cdot3=1.5$, jadi interval terjamin $[11,14]$ dalam satuan akumulasi yang sesuai.
+
+8. Turunan $(2t,3t^2)$. Pada 1 titik $(0,1)$, turunan $(2,3)$, garis singgung $y-1=(3/2)x$. Pada 0 turunan keduanya nol sehingga prosedur vektor tidak menentukan arah. Jejak sekan di dekat 0 memiliki arah mendatar karena $y/(x+1)=t$ ketika $t\ne0$; garis singgung geometrisnya $y=0$ meskipun parameterisasi tidak reguler di nol.
+
+9. $\mathbf d(s)=(2s^3,s^6)$, turunan $(6s^2,6s^5)$. Pada 1 vektor $(6,6)$; pada 0 vektor nol. Karena $s^3$ meliputi seluruh bilangan real, kedua jejak sama. Kecepatan berubah dan nol pada 0.
+
+10. Ambil $\mathbf d=\mathbf c(b)-\mathbf c(a)\ne0$ dan $h(t)=\det(\mathbf d,\mathbf c(t)-\mathbf c(a))$. Kontinuitas pada interval tertutup dan diferensiabilitas di interior menjamin Rolle berlaku, karena $h(a)=h(b)=0$. Maka $\det(\mathbf d,\mathbf c'(t_*))=0$ pada interior. Regularitas $\mathbf c'(t)\ne0$ menjamin arah singgung benar-benar ada. Hipotesis penting: posisi ujung berbeda, turunan vektor interior tidak nol, serta syarat kontinuitas dan diferensiabilitas Rolle.
+
+##### Remediasi
+
+- Soal 1–2: ulangi batas daerah, titik perpotongan, dan kontribusi radial.
+- Soal 3–5: bedakan konstanta waktu, paruh, nilai latar, dan kondisi awal.
+- Soal 6–7: tuliskan syarat batas galat secara eksplisit sebelum memilih partisi.
+- Soal 8–10: pisahkan parameter, koordinat, vektor turunan, dan sifat geometris jejak.
+
+#### Kredit sumber dan batas cakupan
+
+- R3 Silvanus P. Thompson dan Martin Gardner, *Calculus Made Easy*, edisi diperluas 1998, Bab XIV hlm. cetak 150–174: kapitalisasi sederhana/majemuk, laju relatif, pendinginan, konstanta waktu, peluruhan, pendekatan target, parameter dari data. Bab XIX hlm. 210–226: luas melalui irisan, annulus, perhitungan integral dan pembatasan domain. Bagian volume dan integral tak wajar dari latihan tidak diklaim selesai di sini.
+- R4 Michael Spivak, *Calculus*, edisi keempat (2008), Bab 13 hlm. 253–281, lampiran 282–284 dan Bab 14 hlm. 285–302: jumlah Riemann, perbandingan galat, integral berujung bergerak, FTC dan produk dari sampel berbeda. Bab 18 hlm. 351–362, khususnya soal 17–28 pada hlm. 355–356: limit kapitalisasi, persamaan proporsional, nilai awal, pendinginan, persamaan integral dan ketaksamaan Grönwall. Bab 12 lampiran hlm. 244–252: representasi parametrik, limit vektor, turunan, aturan rantai, singgung, koordinat polar, sikloid, ekstrem jarak dan Rolle geometris. Bagian ini tidak mengklaim penyelesaian panjang lengkung umum.
+- R7 Richard Courant dan Herbert Robbins, *What Is Mathematics?*, edisi kedua (1996), Bab VIII §7 hlm. 453–458, 460–461 (ditelaah dalam pemetaan sumber domain): persamaan perubahan proporsional, pertumbuhan, peluruhan dan konteks mekanika diferensial; suplemen hlm. 464–466: pendekatan integral dan batas penafsiran. Teori orbit planet serta persamaan osilasi dengan redaman secara lengkap tidak diklaim dibahas.
+
+Naskah ditulis dengan contoh dan latihan baru. Bagian ini mencakup CI11.06–CI11.09. Audit batas validitas dan penilaian lintas bab (CI11.10–CI11.11) mengikuti pada bagian selanjutnya. Teknik volume, luas permukaan dan panjang lengkung umum berada pada Calculus II.
+
+### Bab 11.1 C — Audit validitas: kapan sebuah teorema boleh digunakan?
+
+#### 11.1 C.1 Cara belajar dari syarat, bukan menghafal rumus
+
+Kita telah menempuh sebelas bab Calculus I, dari perubahan berhingga hingga akumulasi. Sebelum evaluasi akhir, mari kita melakukan audit terhadap gagasan yang sering tertukar.
+
+Dalam matematika, teorema berbentuk “jika P, maka Q”. P adalah hipotesis, sedangkan Q adalah kesimpulan. Kata *hipotesis* berasal dari Yunani *hypothesis*, sesuatu yang ditempatkan sebagai dasar. Kata *contraexample* (contoh lawan) menggabungkan gagasan melawan suatu pernyataan dengan contoh konkret yang menolaknya.
+
+Untuk membuktikan bahwa sebuah implikasi salah, pilih contoh yang memenuhi seluruh hipotesis tetapi melanggar kesimpulannya. Untuk membuktikan bahwa suatu hipotesis tidak boleh dibuang, pertahankan hipotesis-hipotesis lain dan bangun contoh yang gagal tepat ketika hipotesis itu hilang.
+
+Ada tiga kesalahan yang akan terus kita bedakan:
+
+- Menerapkan teorema di luar syaratnya. Misalnya memakai aturan hasil bagi pada penyebut nol.
+- Membalik implikasi yang tidak dapat dibalik. Misalnya menyimpulkan suatu fungsi terdiferensialkan hanya karena kontinu.
+- Mengubah kuantitas yang sedang dihitung. Misalnya menganggap perpindahan sama dengan jarak tempuh.
+
+Bab ini bukan ujian akhir dan bukan klaim bahwa seluruh analisis real telah selesai. Ia adalah panduan perbaikan. Jika menemukan kesalahan, kembali ke bab yang dirujuk, tulis ulang hipotesis teoremanya, dan kerjakan contoh yang sesuai dengan definisi.
+
+#### 11.1 C.2 CI01 — Perubahan, satuan, dan parameter
+
+**Prinsip yang sah:** laju rata-rata pada dua masukan berbeda a,b adalah $(f(b)-f(a))/(b-a)$. Satuannya satuan keluaran dibagi masukan. Untuk posisi terhadap waktu, perpindahan bertanda ialah selisih posisi, sedangkan jarak tempuh menghitung panjang lintasan.
+
+**Batas penggunaan:** laju rata-rata bukan otomatis laju sesaat; dua pengukuran tidak menentukan seluruh gerak di antaranya. Satuan pada model harus cocok, tetapi kecocokan satuan tidak membuktikan model benar.
+
+Misalkan posisi $s_1(t)=2t$ dan $s_2(t)=t^2$ pada [0,2], dalam satuan yang sesuai. Keduanya mempunyai posisi 0 dan 4 pada kedua ujung serta rata-rata 2. Akan tetapi kecepatan sesaat di $t=1/2$ masing-masing 2 dan 1. Data ujung tidak menentukan perilaku lokal.
+
+Jika suatu persegi sisi a berubah sebesar h, perubahan luas tepat $2ah+h^2$. Bagian linear $2ah$ bukan selalu nilai perubahan sebenarnya. Pada a=0, h≠0, bagian linear nol dan seluruh perubahan berasal dari kuadrat; galat relatif terhadap perubahan tepat 100%, walaupun galat absolut $h^2$ kecil. Jadi “orde lebih tinggi” bukan izin menghapus suku berhingga tanpa kontrol galat.
+
+**Perbaikan:** ulangi CI01 (perubahan, sekan, unit) dan CI04 (limit kuosien). Latihan: pisahkan perubahan tepat, pendekatan, dan sisa; kemudian identifikasi variabel bebas dan parameter tetap.
+
+#### 11.1 C.3 CI02 — Limit dan domain pendekatan
+
+##### Definisi dan kuantor
+
+Untuk limit real $L$ dari f ketika x mendekati a, pada domain D tempat a adalah titik akumulasi, syaratnya: setiap $\varepsilon\gt 0$ memiliki $\delta\gt 0$ sehingga semua x∈D dengan $0\lt |x-a|\lt \delta$ memenuhi $|f(x)-L|\lt \varepsilon$.
+
+Kata “semua” tidak dapat diganti “ada satu x yang dekat”. Pemilihan delta harus berlaku untuk seluruh masukan yang cukup dekat, bukan dipilih setelah melihat masing-masing x. Jika a bukan titik akumulasi, lingkungan berlubang bisa kosong; jangan menyatakan limit unik dari ketaksamaan yang benar secara kosong itu.
+
+Nilai f(a) tidak masuk kuosien limit biasa; tetapi dibutuhkan untuk kontinuitas maupun turunan.
+
+**Contoh lawan:** $f(x)=(x^2-9)/(x-3)$ pada x≠3. Limit di 3 adalah 6 karena sama dengan x+3 pada lingkungan berlubang, tetapi f(3) tidak terdefinisi. Tidak ada kontinuitas atau turunan di titik itu sampai fungsi diperluas.
+
+##### Aturan limit dan pembagian
+
+Untuk limit berhingga f→L dan g→M, hukum jumlah dan produk berlaku pada domain bersama. Hukum kuosien standar memerlukan M≠0. Bila keduanya menuju nol, nilai limit dari f/g belum ditentukan; $x/x=1$, $x^2/x=x\to0$, dan $x/x^2=1/x$ gagal berlimit dua sisi di 0.
+
+Limit tak hingga bukan bilangan real. Ekspresi $\infty-\infty$ atau $0/0$ bukan hasil hitung; keduanya menandakan bentuk yang membutuhkan analisis lebih lanjut. Periksa bentuk asli dan domain.
+
+Untuk limit dua sisi pada titik akumulasi kedua sisi, limit kiri dan kanan harus ada berhingga dan sama. Pada fungsi tanda di nol, masing-masing −1 dan 1, sehingga dua sisi gagal. Jika domain hanya positif, limit relatif domain di nol dapat tetap ada.
+
+**Trigonometri:** $\sin h/h\to1$ ketika sudut h dalam radian. Jika h mewakili derajat, fungsi yang dimaksud adalah $\sin(\pi h/180)$, dan kuosiennya menuju $\pi/180$. Ini bukan dua teorema yang bertentangan, melainkan dua skala argumen.
+
+**Perbaikan:** kembali ke CI02 tentang definisi epsilon–delta, hukum limit, apit, sisi, tak hingga, dan fungsi diskontinu. Buktikan keberadaan limit dengan ketaksamaan; buktikan kegagalan dengan pilihan masukan yang menghasilkan keluaran tidak konsisten.
+
+#### 11.1 C.4 CI03 — Kontinuitas dan kelengkapan
+
+Pada titik akumulasi domain a, kontinuitas memerlukan nilai f(a), limit relatif domain, dan kesamaan keduanya. Pada titik domain yang terisolasi, definisi epsilon–delta terpenuhi secara otomatis (radius kecil tidak memuat titik domain lain); kita tidak menuntut limit berlubang yang tidak terdefinisi dalam kerangka ini. Bila fungsi tidak kontinu di satu titik, hukum global yang memerlukan kontinuitas seluruh interval tidak dapat digunakan tanpa argumen lain.
+
+**IVT (teorema nilai antara):** jika f kontinu pada [a,b], setiap nilai di antara f(a),f(b) dicapai. Contoh gagal tanpa kontinuitas: fungsi 0 untuk $x\lt 0$, 2 untuk $x\ge0$ pada [-1,1]. Nilai ujung mengapit 1, tetapi f tidak pernah bernilai 1.
+
+**EVT (teorema nilai ekstrem):** jika f kontinu pada interval tertutup terbatas [a,b], maksimum dan minimum global tercapai. Fungsi x pada (0,1) memiliki supremum 1 dan infimum 0 tetapi tidak mencapai keduanya. Interval yang terbuka tidak otomatis gagal, tetapi teorema tidak menjaminnya.
+
+**Kontinuitas seragam:** kontinuitas pada setiap titik memungkinkan radius yang berbeda-beda. Kontinuitas seragam meminta satu radius untuk semua titik domain bagi setiap toleransi. Pada interval tertutup terbatas, kontinuitas biasa menjamin kontinuitas seragam. Fungsi x² kontinu pada seluruh real tetapi tidak seragam: pilih x=n, y=n+1/n; jarak menuju nol, selisih kuadrat $2+1/n^2$ tidak menuju nol.
+
+**Kelengkapan:** dalam R, setiap himpunan tak kosong yang dibatasi atas memiliki supremum. Supremum tidak harus anggota himpunan; maksimum justru harus ada di himpunan. Real yang lengkap memungkinkan pembuktian IVT, EVT, interval bersarang, dan limit monoton terbatas. Jangan membuktikan kelengkapan hanya melalui gambar garis bilangan.
+
+**Perbaikan:** ulangi CI03 (kontinuitas dan tiga teorema) serta Precalculus fondasi real. Untuk tiap penggunaan, tanyakan apakah domainnya tertutup, terbatas, interval, dan apakah fungsi kontinu di setiap titik yang diperlukan.
+
+#### 11.1 C.5 CI04 — Definisi turunan dan keteraturan
+
+Turunan di a adalah limit **berhingga** dari $(f(a+h)-f(a))/h$ saat h menuju nol. Jika turunan ada, f kontinu di a; konversnya salah.
+
+Misal $f(x)=|x-2|$. Kontinu di 2, tetapi kuosien kiri −1 dan kanan 1. Garis singgung dengan kemiringan berhingga tunggal tidak ada. Pada $f(x)=\sqrt[3]{x}$ di 0, kemiringan kuosien menuju tak hingga positif; garis singgung vertikal tidak sama dengan turunan real berhingga.
+
+Kuosien simetris
+
+```math
+\frac{f(a+h)-f(a-h)}{2h}
+```
+
+memiliki limit f'(a) jika turunan biasa ada. Konversnya salah. Untuk |x| di nol kuosien simetris selalu nol, tetapi turunan gagal. Kuosien dua langkah $(f(a+h)-f(a-k))/(h+k)$ pun tidak memakai nilai f(a), sehingga dapat menyembunyikan satu diskontinuitas; ketahui syarat tambahan berupa kontinuitas pada titik tersebut sebelum menjadikannya uji cukup (lihat CI04.1 B).
+
+Regularitas berulang juga tidak otomatis. Fungsi $x|x|$ dapat diturunkan satu kali pada seluruh real dan turunannya $2|x|$ kontinu, tetapi turunan keduanya tidak ada di nol. Lebih umum keluarga $x_+^n$ adalah $C^{n-1}$ tetapi gagal memiliki turunan ke-n di nol.
+
+**Perbaikan:** kembali ke kuosien per titik, gunakan batas apit untuk fungsi kecil berosilasi, dan periksa domain setiap turunan berikutnya. Jangan hanya membandingkan gambar yang tampak halus.
+
+#### 11.1 C.6 CI05 — Aturan turunan dan rantai
+
+Jika f,g terdiferensialkan di a, aturan jumlah/selisih/skalar tetap dan produk berlaku. Bila juga g(a)≠0, hasil bagi berlaku. Keterdiferensialan g memberi kontinuitas, yang memastikan pembagi tetap bukan nol pada lingkungan cukup kecil; ini bagian pembuktian, bukan formalitas.
+
+Contoh karakterisasi yang tidak dapat dibalik: f=|x| dan g=−|x|, masing-masing gagal diturunkan di nol tetapi f+g=0 dapat diturunkan. Begitu juga produk $x|x|$ dapat diturunkan di nol walaupun salah satu faktor gagal. Aturan memberikan syarat cukup, bukan syarat perlu.
+
+Rumus rantai memerlukan g terdiferensialkan di a dan f terdiferensialkan pada g(a), serta domain komposisi yang sah. Pembuktian menggunakan kuosien luar yang diperluas di perubahan dalam nol; jangan membagi oleh $g(a+h)-g(a)$ sebelum memastikan tidak nol.
+
+Untuk $g(x)=x^2\sin(1/x)$ saat x≠0 dan g(0)=0, terdapat tak hingga h→0 dengan g(h)=g(0). Pembagi perubahan dalam memang nol pada banyak masukan, meski g dapat diturunkan di nol. Fungsi pembantu yang didefinisikan dengan nilai f'(g(a)) saat perubahan dalam nol menyelesaikan persoalan.
+
+Hipotesis rantai gagal tidak membuktikan komposisi tidak dapat diturunkan: $\sqrt{x^4}=x^2$ dapat diturunkan di nol walau akar sebagai fungsi luar gagal diturunkan pada nol.
+
+Pembatalan juga dapat mengubah ekspresi tanpa mengubah domain asal. Turunan $(x^2-1)/(x-1)$ sama 1 untuk x≠1, tetapi x=1 tetap terlarang. Fungsi perluasan berbeda.
+
+**Perbaikan:** baca operasi dari luar ke dalam, tulis fungsi dengan domain dan kodomain yang sesuai (domain/codomain yang cocok), uji faktor penyebut, lalu bedakan $f'(g(x))$ dari $(f\circ g)'(x)$.
+
+#### 11.1 C.7 CI06 — Invers, logaritma, trigonometri, dan fungsi halus
+
+**Invers:** fungsi harus injektif pada domain yang dipilih dan citra menjadi domain invers. Fungsi kontinu injektif pada interval monoton ketat, dan inversnya kontinu. Teorema turunan invers memerlukan turunan f bukan nol di titik pasangan; baru kemudian
+
+```math
+(f^{-1})'(f(a))=\frac1{f'(a)}.
+```
+
+Fungsi x³ monoton dan mempunyai invers akar kubik, tetapi f'(0)=0 dan invers gagal memiliki turunan berhingga di nol. Injektivitas tidak menggantikan syarat turunan bukan nol.
+
+Arcsin dan arccos hanya invers sesudah restriksi cabang utama; $\arcsin(\sin x)$ tidak selalu x. Di x=3π/4 nilainya π/4. Turunan arcsin berhingga hanya pada (−1,1), meskipun fungsi punya nilai di ujung ±1.
+
+Pada relasi implisit, persamaan saja belum menjamin setiap titik membentuk fungsi y terhadap x. Contoh $y^2=x^2$ di (0,0): terdapat dua cabang y=x dan y=−x, serta kemungkinan pilihan cabang yang lebih rumit. Diferensiasi formal memberi $2yy'=2x$, tetapi pembagian y di nol tidak sah. Pilih cabang dan periksa keterdiferensialan secara terpisah.
+
+**Log dan eksponensial:** $\ln x$ memerlukan x&gt;0; $\ln|x|$ memerlukan x≠0. Rumus $(u^v)'=u^v(v'\ln u+vu'/u)$ pada konstruksi real memerlukan u&gt;0. Pada $x^x$ untuk $x\lt 0$, beberapa nilai rasional mungkin dapat didefinisikan secara terpisah, tetapi rumus positif di atas tidak menjadi solusi umum pada domain negatif. Log basis 1 tidak ada.
+
+Rumus turunan eksponensial harus berasal dari konstruksi limit majemuk/invers atau konstruksi integral yang sah, bukan dari asumsi $\exp'=\exp$ yang digunakan untuk membuktikan dirinya sendiri. Kedua jalur yang sah telah dihubungkan dalam CI06 dan CI10.
+
+**Regularitas:** fungsi datar $F(x)=e^{-1/x^2}$ untuk x≠0, F(0)=0, adalah $C^\infty$ dan seluruh turunannya di nol bernilai nol, tetapi F positif di setiap titik nonnol. Ini menunjukkan bahwa semua nilai turunan di satu titik belum cukup untuk merekonstruksi fungsi tanpa syarat analitik. Teori deret pangkat/koefisien akan diperdalam pada Calculus II.
+
+**Perbaikan:** ulangi CI06 mengenai cabang invers, domain pangkat, implisit yang reguler, bukti exp/log dan keteraturan halus; cocokkan setiap fungsi luar dengan argumen yang sah.
+
+#### 11.1 C.8 CI07 — Teorema nilai rata-rata, ekstrem, dan L'Hôpital
+
+**Rolle:** fungsi kontinu pada [a,b], terdiferensialkan pada (a,b), dan f(a)=f(b) memiliki titik interior c dengan f'(c)=0. Fungsi |x| pada [-1,1] mempunyai ujung sama dan kontinu, tetapi di nol tidak dapat diturunkan, dan di tempat lain turunan ±1. Syarat diferensial interior tidak dapat dibuang begitu saja.
+
+**MVT:** dengan kontinuitas pada interval tertutup dan diferensial pada interior, terdapat c antara a,b yang memenuhi
+
+```math
+f'(c)=\frac{f(b)-f(a)}{b-a}.
+```
+
+Ini pernyataan keberadaan, bukan rumus yang menunjuk c ke titik tengah selalu. Untuk f=x³ di [0,2], kemiringan sekan 4, sehingga c=2/√3 (positif); titik tengah 1 memiliki turunan 3.
+
+Tanda turunan di seluruh interval mengendalikan monotonitas. Satu titik dengan f'(a)&gt;0 hanya menjamin perbandingan lokal nilai terhadap f(a), tidak menjamin fungsi meningkat di seluruh lingkungan atau domain. Jika f'≥0 pada interval, fungsi tidak menurun; f'&gt;0 cukup untuk meningkat ketat. Konvers dari monoton ketat ke f'&gt;0 salah: x³ meningkat ketat, f'(0)=0.
+
+**Fermat:** maksimum/minimum lokal di titik interior yang terdiferensialkan memaksa f'=0. Titik ujung atau sudut tidak harus demikian. Sebaliknya f'=0 dapat merupakan titik belok atau titik datar tanpa ekstremum (x³ di nol). Uji f''(c)&gt;0 pada titik stasioner memberi minimum lokal dalam kondisi uji yang sah, tetapi f''=0 tidak memutuskan: x⁴ punya minimum, −x⁴ maksimum, x³ tidak keduanya.
+
+**L'Hôpital:** aturan rasio turunan memerlukan bentuk tak tentu yang sah (misalnya 0/0 atau kasus ∞/∞ yang ditangani dalam CI07), diferensial di lingkungan berlubang atau satu sisi relevan, penyebut turunan tidak nol di lingkungan yang diperlukan, dan limit rasio turunan sesuai hipotesis. Pada aturan untuk tak hingga, syarat tambahan dari versi yang digunakan harus tetap diperiksa.
+
+Tidak boleh menerapkan aturan pada setiap pecahan. Misal di x=0, $(2+x)/(1+x)\to2$, tetapi turunan pembilang dan penyebut menghasilkan rasio 1. Bentuk asal bukan 0/0 atau ∞/∞. Sebaliknya keberadaan limit fungsi tidak menjamin limit rasio turunannya ada: $(x+x^2\sin(1/x))/x\to1$ saat x→0, tetapi rasio turunan pembilang terhadap penyebut $1+2x\sin(1/x)-\cos(1/x)$ tidak berlimit. Tidak berhasil menggunakan aturan bukan berarti limit asal tidak ada.
+
+**Darboux:** turunan tidak harus kontinu, tetapi ia tidak dapat melompati suatu nilai di antara dua nilai turunannya. Contoh $f(x)=x^2\sin(1/x)$ di luar nol dan $f(0)=0$ memiliki turunan di nol; turunannya osilatif dekat nol, tetapi tidak mempunyai lompatan yang mengosongkan suatu rentang nilai.
+
+**Cauchy MVT:** bentuk hasil kali
+
+```math
+[f(b)-f(a)]g'(c)=[g(b)-g(a)]f'(c)
+```
+
+berlaku di bawah hipotesis kontinuitas/diferensiabilitas. Mengubahnya menjadi kesamaan rasio memerlukan penyebut nonnol. Bila $g$ konstan, bentuk hasil kali masih benar, tetapi pembagian oleh $g(b)-g(a)$ atau $g'(c)$ mustahil.
+
+**Konveksitas:** fungsi konveks ketat tidak wajib memiliki $f''(x)\gt 0$ pada setiap titik. Contoh $x^4$ konveks ketat karena $4x^3$ naik ketat, meskipun $f''(0)=0$. Nolnya turunan kedua tidak sendiri menyatakan infleksi; periksa perubahan bentuk sekan atau tanda konveksitas.
+
+**Perbaikan:** tulis pernyataan Rolle/MVT/L'Hôpital lengkap sebelum menggunakannya, terutama interval dan titik interior; periksa bentuk asal sebelum menurunkan pecahan.
+
+#### 11.1 C.9 CI08 — Optimisasi, laju terkait, dan pendekatan
+
+Optimisasi membutuhkan fungsi tujuan dan himpunan pilihan. Bila domain tertutup kompak dan tujuan kontinu, EVT memberi pencapaian global; selain itu, periksa perilaku batas terbuka, tak terbatas, dan titik nondiferensial. Sebuah titik stasioner dapat maksimum lokal, minimum lokal, atau bukan ekstremum.
+
+Contoh f=x pada [0,1], maksimum terjadi di endpoint 1 meskipun turunan tidak nol. Pada (0,1), supremum sama tetapi maksimum tidak ada. Dalam bentuk geometri, memasukkan ukuran nol dapat mengizinkan bentuk degenerasi yang sebelumnya tidak diterima.
+
+Pada laju terkait, kondisi yang benar-benar berlaku sepanjang selang waktu dapat didiferensialkan. Jika h(t_0)=2r(t_0) hanya pada satu waktu, kita **tidak** dapat menyimpulkan h'(t_0)=2r'(t_0). Contoh h(t)=2+t, r(t)=1 pada t_0=0: nilai bersesuaian tetapi h'=1, r'=0.
+
+Linearisasi $f(a+h)\approx f(a)+f'(a)h$ memiliki dasar diferensialitas. Untuk kontrol galat kuantitatif, gunakan hipotesis tambahan yang sah (misal batas variasi turunan melalui MVT). Jika hanya f terdiferensialkan di a, sisa dibagi h menuju nol tetapi belum otomatis mempunyai batas $Ch^2$.
+
+Contoh $f(x)=|x|^{3/2}$ di nol memiliki f'(0)=0. Galat linear $|h|^{3/2}$, dan galat dibagi h² membesar tanpa batas. Jadi diferensialitas saja bukan galat orde kuadrat.
+
+Metode Newton mencari akar dengan iterasi $x_{n+1}=x_n-f(x_n)/f'(x_n)$. Ia memerlukan turunan tak nol pada langkah yang dilakukan. Keberhasilan lokal bergantung hipotesis dan titik awal; tidak setiap akar dapat dicapai dari sembarang tebakan. Contoh f=x²+1 tidak mempunyai akar real, dan tebakan awal 0 membuat pembagi turunan nol. Bahkan bila akar ada, pilihan titik awal yang buruk dapat menghentikan iterasi.
+
+Fit eksponensial dengan mengubah data ke log memerlukan data positif. Garis terbaik di ruang log meminimalkan galat log, bukan otomatis galat kuadrat pada skala asli. Laju konstan proporsional adalah asumsi model yang harus diuji terhadap data, bukan teorema tentang semua populasi atau sistem fisik.
+
+**Perbaikan:** kembali CI08, susun tabel tujuan/kendala/domain/kandidat/nilai dan batas; untuk pendekatan atau fit, laporkan galat dan asumsi sebelum memberi interpretasi.
+
+#### 11.1 C.10 CI09 — Integral: Riemann, Darboux, dan tanda
+
+Integral Riemann biasa pada interval tertutup terbatas memerlukan fungsi terbatas dan kesamaan supremum jumlah bawah dengan infimum jumlah atas. Terbatas saja tidak cukup. Fungsi indikator bilangan rasional (nilai 1 pada rasional, 0 pada irasional) pada [0,1] memiliki infimum 0 dan supremum 1 pada setiap selang panjang positif, sehingga seluruh jumlah bawah 0 dan atas 1. Ia tidak terintegralkan Riemann.
+
+Kontinuitas pada interval kompak cukup menjamin integrabilitas, tetapi tidak perlu. Fungsi tangga dan fungsi Thomae merupakan contoh terintegralkan dengan diskontinuitas. Fungsi Thomae pada interval kompak bahkan diskontinu di setiap titik rasional, namun integralnya nol; hanya berhingga titik penyebut rendah yang berpotensi menaikkan jumlah atas secara besar.
+
+**Jumlah Riemann:** untuk integran terintegralkan, setiap partisi bertanda dengan mesh (panjang subinterval terbesar) menuju nol memberi integral yang sama. Banyak titik partisi meningkat tidak selalu berarti mesh menyusut. Menambah banyak titik hanya pada setengah interval sambil membiarkan setengah lain tidak terpecah belum menjamin aproksimasi konvergen.
+
+**Orientasi:** $\int_b^a f=-\int_a^b f$. Jika $a\lt b$ dan $f\ge0$, integral tidak negatif. Luas geometri di antara grafik f dan sumbu x adalah $\int_a^b|f|$ bila syarat integrabilitas terpenuhi. Luas antara dua kurva menggunakan selisih atas−bawah, dengan pemisahan titik potong jika urutannya berubah.
+
+Integral nol tidak memaksa integran identik nol. Fungsi x pada [−1,1] berintegral nol karena tanda berlawanan saling hapus. Bahkan integran nonnegatif dengan nilai positif hanya pada satu titik memiliki integral nol. Namun bila integran nonnegatif dan kontinu, serta positif di suatu titik dari interval panjang positif, terdapat lingkungan berpanjang positif dengan nilai dibatasi bawah oleh konstanta positif; integral harus positif.
+
+**Riemann biasa vs tak wajar:** $1/x^2$ dekat nol tak terbatas, sehingga tidak punya integral Riemann biasa pada interval yang memuat nol. Integral tak wajar dan pengujian konvergensinya akan menjadi bahasan Calculus II. Nilai limit simetris dari ruas yang dikecilkan atau diperlebar tidak otomatis merupakan integral tak wajar, terlebih bila dua sisi masing-masing divergen.
+
+**Operasi dan komposisi:** hasil kali dua fungsi Riemann-integrabel terbatas pada interval sama integrabel. Komposisi dengan fungsi luar yang kontinu pada interval memuat citra juga integrabel. Tetapi dua fungsi integrabel tidak menjamin komposisinya integrabel. Ambil $f$ fungsi Thomae pada [0,1] dan $g(u)=1$ bila $u\gt 0$, $g(0)=0$ pada [0,1]. Keduanya integrabel, tetapi $g(f(x))$ adalah indikator rasional, tidak integrabel.
+
+**Rata-rata berbobot:** syarat bobot nonnegatif dan integral bobot positif menjaga rata-rata tetap berada di antara minimum dan maksimum integran. Untuk $f(x)=x,w(x)=x+1/4$ di [-1,1], integral bobot adalah $1/2$ dan integral $fw$ ialah $2/3$. Rasio $4/3$ berada di luar rentang f; bobot berubah tanda.
+
+**Cauchy–Schwarz integral:** ketaksamaan berlaku untuk fungsi integrabel pada interval yang sama dengan produk/kuadrat integrabel. Kesamaan berarti fungsi berbanding dalam arti integral kuadrat, tidak selalu persamaan titik demi titik bila integran tidak kontinu. Contohnya $f=1$ dan $g=1$ kecuali nilai 2 pada satu titik; ketiga integral yang menentukan ketaksamaan sama dengan integral pada pasangan fungsi konstan 1, tetapi f dan g tidak selalu sama di setiap titik.
+
+**Perbaikan:** kembali CI09 tentang partisi, supremum/infimum, definisi integrabilitas, dan mesh. Untuk rata-rata berbobot atau kesamaan Cauchy–Schwarz periksa syarat tanda dan regularitas.  Untuk fungsi bagian, periksa domain dan sign sebelum memasukkan teorema integral.
+
+#### 11.1 C.11 CI10 — FTC, antiturunan, substitusi
+
+**FTC I:** f harus terintegralkan Riemann pada interval akumulasi, dan kontinu di titik c agar $F'(c)=f(c)$ dijamin. Kontinuitas di c cukup dan tidak perlu. Mengubah nilai integran pada satu titik tidak mengubah integral. Jika f nol di semua t kecuali f(c)=1, akumulasi konstan nol; $F'(c)=0\ne f(c)$. Ini bukan kegagalan FTC I, karena f diskontinu di c.
+
+**FTC II:** jika f Riemann terintegralkan pada [a,b], G kontinu pada [a,b] dan G'=f pada interior, maka $\int_a^b f=G(b)-G(a)$. Teorema kuat tidak memerlukan f kontinu, sebab MVT diterapkan pada G. Akan tetapi, adanya formula G'=f pada bagian-bagian domain tidak otomatis memenuhi hipotesis pada interval yang melintasi singularitas.
+
+Misal $\int_{-1}^1 1/x^2\,dx$ tidak Riemann terintegralkan biasa. Menyisipkan G(x)=−1/x pada dua sisi nol menghasilkan nilai negatif bila dihitung dengan sekadar ujung, padahal integran positif. G tidak kontinu pada interval dan f tidak terbatas, jadi penggunaan FTC tidak sah.
+
+**Antiturunan:** pada interval bersambung, jika dua antiturunan mempunyai turunan sama, beda keduanya konstan. Pada domain terpisah, konstanta masing-masing komponen dapat berbeda. Rumus ln|x|+C untuk 1/x perlu dipahami per komponen.
+
+**Substitusi:** untuk f kontinu pada interval J yang memuat citra g, dan g cukup terdiferensialkan sehingga integrannya terintegralkan, formula
+
+```math
+\int_a^b f(g(x))g'(x)\,dx=\int_{g(a)}^{g(b)}f(u)\,du
+```
+
+berasal dari aturan rantai dan FTC II. Tidak membutuhkan g monoton bila integral berorientasi. Batas yang sama memberi nol hanya jika hipotesis terpenuhi. Pada $2/x$ melintasi nol dengan substitusi u=x², batas baru bisa sama, tetapi integran asal singular; teorema tidak berlaku. Mengganti g' dengan |g'| mengubah masalah menjadi akumulasi tanpa tanda, bukan operasi yang selalu boleh.
+
+**Batas bergerak:** bila f kontinu di dua batas yang berubah dan integral terdefinisi, aturan rangkap memberi
+
+```math
+\frac d{dx}\int_{u(x)}^{v(x)}f(t)dt=f(v(x))v'(x)-f(u(x))u'(x).
+```
+
+Jika integran sendiri juga melibatkan x (misal $xf(t)$), parameter itu bisa berubah walau t variabel integrasi. Untuk $\int_0^x xt\,dt=x^3/2$, turunan $3x^2/2$, bukan hanya $x^2$ dari nilai di batas. Pemisahan faktor atau teorema khusus dibutuhkan; aturan batas bergerak saja bukan aturan umum menurunkan semua integran bergantung parameter.
+
+**Perbaikan:** ulang CI10 mengenai kedua FTC, domain antiturunan, substitusi, dan komposisi akumulasi. Tulis dulu apakah meminta integral tentu (nilai) atau keluarga antiturunan (fungsi).
+
+#### 11.1 C.12 CI11 — Akumulasi model, rata-rata, kerja, dan parameter waktu
+
+Jika posisi s mempunyai kecepatan v yang Riemann terintegralkan dan syarat FTC II terpenuhi, perpindahan dari a ke b ialah $\int_a^b v(t)dt$. Jarak tempuh dalam model satu dimensi dengan lintasan reguler yang sesuai dihitung dari integral kelajuan $|v|$. Jika arah berbalik, kedua hasil berbeda.
+
+Contoh v=t−2 pada [0,4]. Perubahan neto integral v adalah 0; integral |v| adalah 4. Benda tidak diam; perpindahan positif dan negatif saling hapus.
+
+Rata-rata integral dari fungsi f pada $[a,b]$, $a\lt b$, adalah $\bar f=(b-a)^{-1}\int_a^b f$. RMS (root mean square, akar rata-rata kuadrat) adalah $\sqrt{(b-a)^{-1}\int_a^b f^2}$. Keduanya memiliki satuan sama dengan f, tetapi RMS tidak negatif dan berbeda dari rata-rata. Sinus pada satu periode penuh memiliki rata-rata nol dan RMS $1/\sqrt2$.
+
+Kerja dalam gerak satu dimensi dengan gaya searah sumbu terpilih merupakan akumulasi $\int F(s)ds$, dengan asumsi gaya sebagai fungsi posisi yang terintegralkan dan lintasan/hubungan kerja yang sesuai. Jika gaya konstan, baru dapat disederhanakan menjadi $F\Delta s$. Untuk gaya $F(s)=2s$ N dari s=0 ke 3 m, kerja 9 J, bukan 18 J dari mengalikan gaya akhir dengan seluruh perpindahan. Untuk vektor ruang, kerja memakai komponen gaya sepanjang lintasan; jangan mengganti besar magnitudo gaya tanpa memeriksa arah.
+
+Pada metode cincin untuk luas, cincin beradius dalam r dan lebar h memiliki luas tepat $\pi[(r+h)^2-r^2]=2\pi rh+\pi h^2$. Menjumlahkan ruas $2\pi rh$ adalah aproksimasi jumlah yang menuju integral sesuai syarat mesh; bagian tambahan tidak sama dengan nol pada lebar berhingga. Untuk volume, luas penampang dan ketebalan memiliki satuan kubik setelah dikalikan. Teori volume, polar, parameter, dan panjang busur lebih jauh dibahas dalam Calculus II.
+
+Kurva parametrik $c(t)=(u(t),v(t))$ mempunyai kecepatan komponen $c'(t)=(u',v')$ pada titik yang terdiferensialkan. Gradien lokal $dy/dx=v'/u'$ memerlukan u'≠0 dan cabang yang sesuai. Contoh $c(t)=(t^3,t^2)$ di t=0 memiliki kedua turunan nol, sehingga rasio tidak dapat dipakai; kurva mungkin mempunyai arah singgung geometris yang memerlukan analisis tersendiri. Menyadari parameter waktu tidak membuktikan rumus panjang busur atau perubahan parameter dalam kasus tidak reguler.
+
+Dalam model $P'=kP$ dengan k konstan dan kondisi awal, solusi unik pada interval bersambung; jika konstanta berubah terhadap waktu, atau domain terpisah, syarat teorema perlu disesuaikan. Tidak setiap persamaan diferensial mempunyai keunikan hanya dari satu kondisi awal. Contoh $y'=\sqrt{|y|}$ dan y(0)=0 pada [0,∞) memiliki solusi nol, dan solusi y(t)=0 untuk t≤c, $y(t)=(t-c)^2/4$ untuk t&gt;c dengan c≥0. Di waktu sambung kedua turunan nol; setiap fungsi tersebut memenuhi persamaan. Ini menunjukkan bahwa keunikan model proporsional tidak dapat digeneralisasi sembarang.
+
+**Perbaikan:** kembali CI11 dan CI08 untuk pemisahan tanda, satuan, kondisi awal, asumsi model dan domain. Tulis batas t yang sesuai fenomena, bedakan koordinat/geometri dengan panjang lintasan, dan tanyakan apakah teori lanjutan telah dibuktikan.
+
+#### 11.1 C.13 Bank contoh lawan dan diagnosis
+
+Setiap butir berikut adalah sebuah klaim atau keputusan yang harus diuji. Tugasnya bukan memberikan jawaban “salah” saja: sebutkan hipotesis yang hilang, dan beri contoh lawan yang sah atau perbaiki klaim agar menjadi benar. Soal ini adalah pemulihan per konsep, bukan gerbang evaluasi akhir seluruh domain.
+
+##### CI01
+
+1. Dua mobil memiliki posisi sama pada t=0 dan t=2. Apakah kecepatan sesaat sama di setiap t?
+2. Benda maju 5 m dalam 2 s, lalu mundur 5 m dalam 3 s. Apakah kelajuan rata-rata nol?
+3. Untuk f(x)=x² di x=0, apakah perubahan h² dapat dianggap nol untuk semua h kecil yang tetap?
+
+##### CI02
+
+4. Jika $f(x)=4$ hanya untuk x=1 (domain {1}), apakah definisi kuosien limit berlubang memberi limit unik 4 di 1?
+5. Buat fungsi yang memiliki limit 7 di nol tetapi diskontinu di sana.
+6. Apakah dari f→0 dan g→0 di nol selalu f/g→1?
+7. Apakah limit kanan dan kiri masing-masing ada berhingga menjamin limit dua sisi?
+
+##### CI03
+
+8. Apakah perubahan tanda nilai ujung fungsi pada [-2,2] selalu menjamin akar?
+9. Pada interval tertutup [0,2], fungsi $f=x$ untuk $x\lt 2$ dan $f(2)=-1$. Apakah maksimum ada?
+10. Buktikan bahwa f(x)=1/x kontinu tetapi tidak seragam pada (0,1).
+
+##### CI04
+
+11. Kontinuitas dan kuosien simetris berlimit nol di a=3. Apakah turunan biasa nol?
+12. Apakah fungsi f(x)=x untuk x≠0, f(0)=9 mempunyai turunan nol jika kuosien dua langkah tidak bergantung nilai di 0?
+13. Berikan fungsi yang terdiferensialkan dua kali dengan turunan kedua kontinu tetapi turunan ketiga gagal di satu titik.
+
+##### CI05
+
+14. Jika $f(x)=x^2$ dan g(x)=3, apakah (fg)'=f'g'?
+15. Bila g konstan pada lingkungan a, mengapa pembuktian rantai tidak boleh membagi perubahan g?
+16. Apakah f'(g(x)) dan (f∘g)' sama untuk f=u³, g=x²+1?
+
+##### CI06
+
+17. Untuk f=x² di semua real, bolehkah mendefinisikan $f^{-1}(x)=\sqrt{x}$ tanpa restriksi?
+18. Apakah invers fungsi x³ dapat diturunkan berhingga di nol?
+19. Untuk x=−2, apakah ln x bernilai ln 2 dengan tanda minus?
+20. Apakah fungsi datar C∞ di titik a harus identik nol dekat a?
+
+##### CI07
+
+21. Apakah fungsi $f(x)=|x|$ di [−2,2] memenuhi kesimpulan Rolle?
+22. Jika $f'(2)=0$, apakah 2 maksimum lokal?
+23. Apakah MVT menentukan titik c persis titik tengah interval?
+24. Gunakan aturan L'Hôpital pada $(3+x)/(2+x)$ ketika x→0. Apakah 1 hasil benar?
+
+##### CI08
+
+25. Jika satu panjang dan tinggi memenuhi h=3r pada satu waktu, apakah h'=3r'?
+26. Pada domain $0\lt x\lt 4$, fungsi tujuan $A=x(4-x)$ mencapai maksimum di $x=2$. Apakah minimum 0 ada?
+27. Apakah diferensialitas f di a menjamin sisa linearisasi dibatasi konstanta kali h²?
+28. Untuk f(x)=x²−4, apakah Newton dengan tebakan awal 0 pasti menuju akar?
+
+##### CI09
+
+29. Apakah fungsi terbatas yang bernilai 5 pada rasional dan 2 pada irasional di [0,1] Riemann terintegralkan?
+30. Apakah jika sebuah fungsi kontinu dan nonnegatif pada [0,2] serta integralnya nol, fungsi bernilai nol di seluruh interval?
+31. Beri fungsi nonnegatif yang Riemann terintegralkan bernilai integral nol tetapi tidak identik nol.
+
+##### CI10
+
+32. Apakah FTC I menjamin turunan fungsi akumulasi sama integran setiap kali integran terintegralkan?
+33. Dari antiturunan −1/x, dapatkah kita evaluasi integral biasa 1/x² pada [−2,2] melalui ujung?
+34. Substitusi u=x² pada ∫₋₂² 2x sin(x²) dx memberi batas sama. Apakah ini sah?
+35. Hitung turunan $J(x)=\int_{x}^{2x}xt\,dt$. Mengapa formula batas saja tidak cukup?
+
+##### CI11
+
+36. Jika kecepatan v(t)=2−t pada [0,4], apakah jarak dan perpindahan keduanya nol?
+37. Apakah sinyal $f(t)=3\sin t$ selama satu periode memiliki RMS nol karena rata-rata nol?
+38. Apakah kerja gaya F(s)=4s dari s=0 ke 2 m adalah gaya akhir dikali perpindahan 16 J?
+39. Apakah gradien dy/dx pada t=0 untuk $c(t)=(t^3,t^2)$ dapat dihitung sebagai 0/0=0?
+40. Buktikan bahwa kondisi awal y(0)=0 pada y'=√|y| tidak menentukan solusi tunggal di t≥0.
+
+#### 11.1 C.14 Solusi dan peta pemulihan
+
+
+##### CI01
+
+1. Tidak. $s_1=3t$, $s_2=3t^2/2$ mempunyai ujung 0 dan 6, tetapi $v_1=3$, $v_2=3t$ (pada t=1/2 nilainya 3 dan 1,5). Data dua titik hanya menentukan laju rata-rata.
+2. Tidak. Perpindahan 0 dan kecepatan rata-rata 0; jarak 10 m dan kelajuan rata-rata 2 m/s.
+3. Tidak. Untuk h=0,01, perubahan tepat $10^{-4}$, bagian linear 0. Galat relatif 100%. Limit bukan menyetel perubahan berhingga menjadi nol.
+
+##### CI02
+
+4. Tidak. Tidak ada titik akumulasi selain titik itu sendiri; syarat pada lingkungan berlubang kosong, sehingga limit tidak didefinisikan unik dalam kerangka kita.
+5. $f(x)=7+x$ untuk x≠0, f(0)=2. Limit 7 tetapi nilai pusat 2.
+6. Tidak. Ambil f=x² dan g=3x; f/g=x/3→0 pada domain x≠0. Syarat penyebut limit bukan nol gagal.
+7. Tidak. Fungsi $f(x)=-2$ pada $x\lt 0$, 3 pada $x\gt 0$ memiliki dua limit berbeda. Perlu kesamaan keduanya.
+
+##### CI03
+
+8. Tidak. Misalkan $f=-4$ bila $x\lt 0$ dan $f=5$ bila $x\ge0$. Nilai ujung berbeda tanda, tetapi tidak pernah nol. Kontinuitas seluruh interval hilang.
+9. Tidak. Supremum 2 tanpa dicapai; fungsi tidak kontinu di endpoint 2. EVT gagal hipotesis.
+10. Pilih x_n=1/n, y_n=1/(2n), n≥2. Jarak $1/(2n)\to0$, selisih keluaran n→∞. Radius yang seragam mustahil.
+
+##### CI04
+
+11. Belum tentu. f=|x−3| kontinu, kuosien simetris nol, tetapi turunan kiri −1, kanan 1.
+12. Tidak. Kuosien dua langkah $(f(h)-f(-k))/(h+k)=1$ untuk h,k&gt;0, tetapi fungsi diskontinu di nol dan turunan biasa tidak ada.
+13. $f(x)=|x|^3$: f'=3x|x|, f''=6|x| termasuk nol, f''' gagal di nol karena kuosien kiri −6, kanan 6.
+
+##### CI05
+
+14. Tidak. f'g'=0 sedangkan (fg)'=6x. Aturan yang benar $f'g+fg'$.
+15. $g(a+h)-g(a)=0$ untuk semua h kecil, sehingga pembagian tidak sah. Gunakan kuosien pembantu bernilai f'(g(a)) saat perubahan dalam nol; komposit konstan punya turunan nol.
+16. Tidak; pertama $3(x^2+1)^2$, kedua $6x(x^2+1)^2$. Faktor g' wajib dalam turunan komposit.
+
+##### CI06
+
+17. Tidak, f tidak injektif karena f(1)=f(−1). Restriksi [0,∞) memberi invers √x pada [0,∞); restriksi (−∞,0] memberi invers −√x.
+18. Tidak. f'(0)=0; kuosien inverse $\sqrt[3]h/h=1/|h|^{2/3}$ divergen.
+19. Tidak pada bilangan real. ln x tidak terdefinisi jika x negatif. ln|x|=ln2 adalah fungsi berbeda.
+20. Tidak. $F(x)=e^{-1/(x-a)^2}$ untuk x≠a, F(a)=0. Dominasi eksponensial terhadap setiap pangkat memberi seluruh turunan di a nol, tetapi F positif di titik lain.
+
+##### CI07
+
+21. Ujung sama dan kontinu, tetapi interior x=0 tidak terdiferensialkan. Di titik lain f'=±1, tak ada c dengan f'=0; bukan kontra terhadap teorema karena syarat interior gagal.
+22. Tidak. Ambil f=(x−2)³, turunan nol di 2 tetapi naik melewati titik itu.
+23. Tidak. f=x² pada [0,2] memang c=1, tetapi f=x³ memberi c=2/√3, berbeda dari 1.
+24. Tidak; aturan tidak berlaku pada bentuk 3/2 yang biasa. Dengan kontinuitas limit 3/2, sedangkan rasio turunan 1.
+
+##### CI08
+
+25. Tidak kecuali hubungan berlaku pada selang terkait. Misal h(t)=3+t dan r(t)=1 pada t=0, nilai cocok, laju 1 dan 0.
+26. Tidak; A&gt;0 pada domain, hanya mendekati nol di batas. Maksimum 4 tercapai pada 2, infimum 0 tidak.
+27. Tidak, f(x)=|x-a|^(4/3) terdiferensialkan di a dengan turunan nol, namun $|h|^{4/3}/h^2\to+\infty$.
+28. Langkah pertama tidak terdefinisi, karena f'(0)=0. Keberadaan akar ±2 tidak menjamin algoritme berlaku untuk setiap tebakan.
+
+##### CI09
+
+29. Tidak. Semua jumlah bawah 2 dan semua jumlah atas 5 karena kedua jenis masukan padat; tidak ada kesamaan.
+30. Ya. Andaikan positif di suatu titik; kontinuitas memberi lingkungan relatif dengan panjang positif dan batas bawah positif, sehingga ada jumlah bawah positif, kontradiksi.
+31. f(x)=9 jika x=1 dan 0 selainnya pada [0,2]. Singkirkan titik tunggal dengan subinterval arbitrer pendek; integral nol.
+
+##### CI10
+
+32. Tidak. Ambil f(t)=0 kecuali f(1)=3, akumulasi F=0. F'(1)=0≠f(1); kontinuitas lokal hilang.
+33. Tidak. Integran tak terbatas di nol dan antiturunan tidak terdefinisi pada seluruh selang; FTC II hipotesis gagal.
+34. Ya. Integran kontinu dan g=x² terdiferensialkan kontinu, formula berorientasi sah meski g tidak monoton. Integral nol.
+35. Pisah parameter: J=x( [(t²/2)]ₓ²ˣ )=3x³/2, turunan 9x²/2. Suku perubahan x dalam integran memberi tambahan integral t, sehingga evaluasi batas saja 3x² salah.
+
+##### CI11
+
+36. Perpindahan ∫(2−t)=0, jarak ∫|2−t|=4 (dua segitiga, masing-masing luas 2).
+37. Tidak. Rata-rata f=0, rata-rata f²=9/2, sehingga RMS=$3/\sqrt2$.
+38. Tidak. Kerja model gaya posisi $\int_0^2 4s\,ds=8$ J. Rumus hasil kali gaya dan perpindahan berlaku langsung hanya untuk gaya konstan pada interval.
+39. Tidak. u'(0)=v'(0)=0, rasio tidak terdefinisi. Arah singgung geometris harus diperiksa melalui limit lain; untuk t≠0 gradien $2/(3t)$ membesar dengan tanda berlawanan.
+40. Solusi y=0 dan $y=t^2/4$ keduanya memenuhi karena y'=t/2=√y pada t≥0, termasuk t=0. Keduanya berbeda. Keunikan persamaan proporsional tidak otomatis meluas ke persamaan ini.
+
+#### 11.1 C.15 Prosedur pemulihan sebelum evaluasi akhir
+
+Ambil kertas dan catat untuk setiap soal yang salah: (1) pernyataan teorema yang dipakai; (2) hipotesis yang hilang; (3) sebuah contoh yang memenuhi hipotesis; (4) sebuah contoh lawan ketika satu kondisi dilepas; (5) hitungan atau bukti yang memperbaiki jawaban.
+
+Gunakan tabel ini sebagai penunjuk bahan, bukan skor otomatis.
+
+| Bila kesalahanmu tentang | Kembali ke | Bukti kemampuan yang perlu ditunjukkan |
+| --- | --- | --- |
+| Menyamakan satuan, rata-rata, dan perubahan lokal | CI01, CI04 | Tulis perubahan tepat bertanda dan kuosiennya dengan unit |
+| Limit diperoleh dari beberapa sampel saja | CI02 | Gunakan $\varepsilon$–$\delta$ atau dua pendekatan yang bertentangan |
+| Memakai teorema kompak pada domain terbuka | CI03 | Periksa kontinuitas, interval dan pencapaian nilai |
+| Sudut atau vertikal dianggap memiliki turunan biasa | CI04 | Hitung dua kuosien satu sisi atau jelaskan domain relatif |
+| Pencoretan bagian dalam atau pembagi nol | CI05 | Tulis fungsi dalam–luar, penerapan aturan, cek dengan definisi |
+| Kesalahan cabang invers atau basis log | CI06 | Nyatakan domain/citra, uji titik turunan nol |
+| Menggunakan Rolle, MVT atau L'Hôpital tanpa syarat | CI07 | Tulis seluruh hipotesis dan satu contoh lawan |
+| Optimisasi hanya menyelesaikan turunan nol | CI08 | Periksa endpoint, nondiferensial, pencapaian dan kendala |
+| Jumlah yang banyak dianggap integral pasti | CI09 | Gunakan partisi, mesh, integrabilitas dan tanda |
+| Integral biasa diperlakukan sebagai antiturunan lintas singularitas | CI10 | Periksa Riemann dan hipotesis FTC, orientasi substitusi |
+| Interpretasi kerja, kelajuan atau kelengkapan model | CI11 | Jelaskan unit, pemisahan tanda, data awal, dan asumsi model |
+
+Target sebelum lanjut: pada setiap kelompok CI01–CI11, selesaikan setidaknya satu contoh pembuktian positif dan satu contoh lawan dengan syarat yang dinyatakan. Jika satu syarat tidak dapat dijelaskan, ulangi unit sumber terlebih dahulu. Jangan menilai penguasaan hanya dari jumlah latihan yang dibaca.
+
+#### 11.1 C.16 Kredit sumber dan batas lintas domain
+
+Peta di bawah menunjuk materi sumber aktual yang menjadi dasar audit hipotesis oleh tim penulis. Sebagian besar bab telah diperiksa langsung ketika manuskrip masing-masing disusun; R7 dibaca melalui audit OCR tim. Contoh lawan, angka, petunjuk, dan solusi di bank pemulihan disusun baru, bukan salinan daftar latihan sumber.
+
+- **CI01–02:** R3 Silvanus P. Thompson, revisi Martin Gardner, *Calculus Made Easy* (1998), Preliminary Ch3 pp.30–34, Bab I–III pp.39–50; R4 Michael Spivak, *Calculus* edisi keempat (2008), Ch5 pp.90–114; R7 Courant–Robbins, revisi Stewart, *What Is Mathematics?* edisi kedua (1996), VI §3 pp.303–310 (audit OCR tim). Ketelitian perubahan kecil, kuantor, domain, limit sisi dan tak hingga.
+- **CI03:** R4 Ch6 pp.115–121, Ch7 pp.122–132, Ch8 pp.133–146 termasuk Appendix uniform continuity, berdasarkan pembacaan halaman aktual. R7 VI §§4–6 pp.310–321 audit tim. Hipotesis IVT, EVT, supremum dan kontinuitas seragam.
+- **CI04–05:** R4 Ch9–10 pp.149–187, R3 Bab III–IX pp.45–102, R7 VIII §§2–4 pp.414–436 audit tim. Turunan dan domain, regularitas, chain rule, syarat resiprokal, pemisahan notasi dan bukti.
+- **CI06:** R4 Ch12 pp.230–243 untuk invers/implisit, Ch15 pp.303–323 untuk trig (radian, cabang invers, lokasi endpoint), Ch18 pp.339–362 untuk exp/log, fungsi halus dan persamaan proporsional; R3 Bab XIII–XV pp.147–183; R7 VIII §§3 dan 6 pp.427–433,443–452 audit tim. Definisi dan bukti dibatasi domain alaminya.
+- **CI07–08:** R4 Ch11 pp.188–229 termasuk Appendix pp.219–229 (Fermat, Rolle, MVT/Cauchy, L'Hôpital, optimisasi, kontrol galat), Ch10 pp.181–187 untuk laju terkait, Ch18 pp.351–362 untuk model; R3 Bab VII–VIII pp.79–93, IX–XI pp.94–131, XIV pp.150–174. Model refleksi/refraksi R7 VIII §3 pp.427–433 audit tim.
+- **CI09:** R4 Ch13 pp.253–284, termasuk Appendix Riemann sums pp.282–284; Ch14 pp.285–302 pada perbedaan integral biasa dan tak wajar. Batas integrabilitas, pemurnian partisi, orientasi, Cauchy–Schwarz integral sesuai domain, dan mesh.
+- **CI10:** R4 Ch14 pp.285–302, Ch15 pp.303–315, Ch18 pp.339–351; R3 Bab XVII–XIX pp.191–226; R7 VIII §§5–7 pp.436–461 audit tim. Kedua teorema fundamental, hubungan antiturunan/integral, domain dan orientasi substitusi, jalur konstruksi alternatif. Latihan tak wajar dari R4 Ch14 pp.301–302 bukan bagian pembuktian Riemann biasa.
+- **CI11:** R4 Ch12 Appendix pp.244–252 (batas preview parameter), Ch13–14 pp.253–302, Ch18 problem pp.351–362; R3 Bab VIII pp.83–93, XIV pp.150–174, XVII–XIX pp.191–226; R7 VIII §§5,7 pp.436–442,453–461 dan Supplement §3 pp.465–466 sesuai audit tim. Posisi, kerja, RMS, akumulasi, dan model proporsional.
+
+Bab audit ini tidak menutup materi lanjutan di dalam buku-buku sumber hanya karena judulnya telah disebut. Teori integral tak wajar, konvergensi deret/Taylor, panjang busur dan volume umum, teknik integrasi lanjut, teori integral parameter yang lebih luas, serta teori ODE umum akan dipelajari berdasarkan unit yang relevan, terutama Calculus II. Evaluasi akhir CI11.11 terpisah; audit hipotesis tidak menyatakan bahwa pembaca telah menguasai seluruhnya.
+
+### Bab 11.1 D — Gerbang akhir Calculus I
+
+Buku ini telah membawa kita dari pertanyaan tentang perubahan rata-rata sampai pembuktian teorema yang menghubungkan turunan dan integral.
+
+Gerbang terakhir bertujuan mengetahui apakah kita benar-benar mengerti alasan, hipotesis, domain, dan cara memindahkan konsep ke persoalan baru. Menjawab dengan rumus yang benar namun tanpa alasan yang diperlukan bukan penguasaan lengkap.
+
+#### 1. Cara mengerjakan
+
+Terdapat 44 soal wajib, dibagi menjadi 11 kelompok dengan empat soal per kelompok. Setiap soal bernilai empat poin, jadi total 176.
+
+- 1 poin untuk mengenali konsep, domain, atau hipotesis.
+- 2 poin untuk prosedur/bukti yang sah dan perhitungan.
+- 1 poin untuk hasil, interpretasi, satuan atau kesimpulan.
+
+Dalam soal pembuktian, hasil numerik saja tidak cukup. Dalam soal model, tuliskan asumsi dan domain yang digunakan. Kerjakan dahulu tanpa kunci; kemudian periksa langkah dan catat jenis kesalahan.
+
+Ambang keseluruhan 141 dari 176, dan sedikitnya 12 dari 16 untuk setiap kelompok. Empat tantangan tambahan tidak dihitung dalam nilai wajib.
+
+#### 2. Soal utama
+
+##### Kelompok 1 — Perubahan, laju rata-rata dan sekan
+
+1. Model posisi satu dimensi $s(t)=t^3-2t$ meter. Hitung laju rata-rata pada $[2,2+h]$ untuk $h\ne0$; ambil limit saat $h\to0$ dan tafsirkan satuannya.
+2. Tabel perjalanan benda memberikan posisi pada detik 0, 2, 4 sebesar 3, 11, 7 meter. Hitung dua laju rata-rata, perpindahan seluruh interval dan rata-rata kecepatan bertanda. Apakah jarak tempuh pasti 12 meter?
+3. Untuk fungsi $f(x)=x^2+2x$, titik acuan $a=3$, bentuk persamaan sekan melalui x=3 dan x=3,2. Bandingkan kemiringan sekan dengan laju sesaat dari hasil bagi beda.
+4. Jelaskan dengan contoh polinomial mengapa perubahan keluaran $\Delta f$ tidak selalu sama dengan $f'(a)h$. Beri alasan mengapa perbedaan relatif terhadap $h$ menuju nol bila turunan ada.
+
+##### Kelompok 2 — Limit formal
+
+5. Buktikan $\lim_{x\to2}(3x^2-x)=10$ dengan $\varepsilon$–$\delta$ eksplisit.
+6. Evaluasi limit kiri dan kanan $(x-1)/|x-1|$ ketika x menuju 1. Dapatkah kita memperbaiki limit dua sisi dengan menetapkan nilai fungsi di 1?
+7. Hitung $\lim_{x\to0}\sin(5x)/(2x)$ dengan limit trig dasar. Jelaskan penggunaan radian.
+8. Fungsi $g(x)=\sin(1/x)$ untuk $x\ne0$. Buktikan limit di nol tidak ada melalui dua barisan. Buktikan $x^3g(x)$ justru mempunyai limit nol.
+
+##### Kelompok 3 — Kontinuitas dan kelengkapan
+
+9. Buktikan $x^3+2x-7=0$ memiliki tepat satu akar pada $(1,2)$ tanpa menggunakan turunan.
+10. Berikan bukti teorema nilai antara menggunakan supremum untuk fungsi kontinu $f$ pada $[a,b]$ dengan $f(a)\lt c\lt f(b)$.
+11. Buktikan $f(x)=1/x$ kontinu seragam pada $[3,\infty)$ dengan radius eksplisit. Berikan penyangkal pada $(0,3]$.
+12. Fungsi kontinu pada interval kompak selalu mencapai supremum. Jelaskan peran setiap hipotesis dengan penyangkal ketika interval tidak tertutup atau fungsi tidak kontinu. Mengapa supremum bukan otomatis maksimum?
+
+##### Kelompok 4 — Turunan dari definisi
+
+13. Dari definisi, hitung turunan $f(x)=2x^3-5x$ di $a=1$.
+14. Dari definisi, hitung turunan $f(x)=1/\sqrt x$ di $a=4$ (gunakan perbedaan resiprokal dan rasionalisasi, bukan aturan rantai). Tentukan tangen di titik tersebut.
+15. Misalkan $f(x)=x^2+1$ untuk $x\le2$ dan $f(x)=mx+b$ untuk $x\gt 2$. Tentukan semua pasangan $(m,b)$ agar fungsi diferensiabel pada 2.
+16. Fungsi $p(x)=x^3\sin(1/x)$ jika $x\ne0$ dan $p(0)=0$. Buktikan diferensiabel di nol. Lalu berikan contoh fungsi kontinu yang tidak diferensiabel di nol, dengan penjelasan.
+
+##### Kelompok 5 — Aturan diferensiasi dan rantai
+
+17. Buktikan aturan hasil kali dari definisi turunan dengan menambah dan mengurangi satu suku. Jelaskan mengapa kontinuitas salah satu faktor diperlukan dalam langkah limit.
+18. Buktikan aturan rantai ketika $g(a+h)=g(a)$ dapat terjadi untuk $h\ne0$. Beri identitas yang tetap sah pada semua $h\ne0$ cukup kecil.
+19. Hitung turunan $F(x)=(1+x^2)^3/(2-x)$ pada domainnya. Jangan menghapus pengecualian penyebut.
+20. Untuk polinomial $P(x)=(x-1)^4(x+2)$, tentukan $P^{(k)}(1)$ untuk $k=0,1,2,3,4$. Kemudian jelaskan bagaimana hasil bagi faktor menunjukkan akar berulang.
+
+##### Kelompok 6 — Trig, invers, eksponensial dan log
+
+21. Jika $f(t)=5\sin(2t+\pi/4)$, hitung turunan pertama dan kedua. Tentukan persamaan diferensial harmonik yang dipenuhi.
+22. Fungsi $f(t)=t^3+2t$ dari real ke real. Buktikan punya invers, lalu hitung $g'(3)$ dan $g''(3)$ bagi $g=f^{-1}$.
+23. Untuk relasi $x^2+2y^2=6$, cari kedua kemungkinan nilai y saat x=2, lalu hitung turunan implisit dan turunan kedua masing-masing.
+24. Hitung turunan $x^{\cos x}$ pada $x\gt 0$. Jelaskan mengapa tidak boleh memperlakukan eksponen sebagai konstanta. Kemudian buktikan solusi $y'=ky,y(0)=y_0$ unik tanpa membagi oleh $y$.
+
+##### Kelompok 7 — Teorema turunan dan grafik
+
+25. Buktikan MVT dari Rolle. Nyatakan secara lengkap hipotesis teorema Rolle dan mengapa titik interior diperoleh.
+26. Tentukan ekstrem global dari $f(x)=x^3-3x$ pada $[-2,3]$, dengan tabel kandidat. Apakah titik turunan nol selalu ekstrem?
+27. Buktikan teorema Darboux untuk turunan pada interval ketika $f'(a)\lt m\lt f'(b)$ dan $f$ diferensiabel pada lingkungan $[a,b]$. Apakah turunan harus kontinu?
+28. Evaluasi $\lim_{x\to0}(e^{2x}-1-2x)/x^2$ menggunakan L'Hôpital dengan syarat tiap penerapan. Lalu buktikan fungsi $e^x$ konveks ketat dari turunan dan beri contoh mengapa $f''(a)=0$ saja tidak memastikan infleksi.
+
+##### Kelompok 8 — Optimisasi, laju terkait, error dan model
+
+29. Sebuah pagar panjang 32 meter digunakan untuk tiga sisi persegi panjang, sisi keempat adalah dinding. Temukan luas maksimum, dengan kendala. Buktikan global.
+30. Sebuah bola memiliki volume meningkat $24\pi$ cm kubik/detik. Pada radius 2 cm, hitung laju radius. Tafsirkan secara fisik.
+31. Derivasikan Newton untuk menghitung akar $x^2-6$. Dari tebakan $x_0=2{,}5$, hitung satu langkah; jelaskan kondisi yang membuat konvergensi lokal terjamin.
+32. Taksir $\sqrt{37}$ dari linearisasi di 36 dan beri batas galat dengan turunan kedua. Jelaskan mengapa galat model berbeda dari galat linear.
+
+##### Kelompok 9 — Integral tentu dari partisi
+
+33. Untuk $f(x)=x^2$ pada $[0,2]$, tulis jumlah bawah dan atas untuk empat subinterval sama panjang. Hitung gap keduanya.
+34. Buktikan jika $f$ kontinu pada interval tertutup terbatas, maka Darboux-integrabel. Gunakan kontinuitas seragam dan kontrol gap.
+35. Fungsi bernilai 1 pada rasional, 0 pada irasional, di $[0,1]$. Hitung integral bawah dan atas Darboux; apakah integral tentu biasa ada? Bandingkan dengan fungsi yang hanya bernilai 1 di satu titik.
+36. Hitung $\int_0^1x^2dx$ menggunakan limit jumlah Riemann ujung kanan dan rumus $\sum_{k=1}^nk^2=n(n+1)(2n+1)/6$. Jangan memakai antiturunan.
+
+##### Kelompok 10 — FTC, antiturunan, konstruksi fungsi
+
+37. Buktikan FTC I di suatu titik kontinuitas integran, menggunakan estimasi rata-rata integral. Beri contoh bahwa bila integran tidak kontinu di titik tersebut, fungsi akumulasi kadang tetap diferensiabel.
+38. Evaluasi $\int_0^1 2x(2+x^2)^3\,dx$ melalui substitusi batas. Hitung pula turunan $F(x)=\int_{x^2}^{2x}(1+t^2)\,dt$.
+39. Definisikan $L(x)=\int_1^x dt/t$ bagi x positif. Buktikan $L(xy)=L(x)+L(y)$. Jelaskan bagaimana membuktikan $L$ identik dengan $\ln$ dari CI06.
+40. Definisikan $A(u)=\tfrac12u\sqrt{1-u^2}+\int_u^1\sqrt{1-t^2}\,dt$ dan $B=2A$. Hitung $B'$ di interior domain, dan buktikan turunan fungsi kosinus yang didefinisikan sebagai invers $B$. Jelaskan mengapa jalan pembuktian ini tidak sirkular.
+
+##### Kelompok 11 — Akumulasi, kerja, model dan audit syarat
+
+41. Benda bergerak dengan kecepatan $v(t)=2t-4$ m/detik selama $0\le t\le5$, dengan $s(0)=3$ m. Temukan posisi, perpindahan dan jarak total.
+42. Sebuah pegas ideal memiliki gaya pemulih $F(x)=-8x$ newton ketika simpangan x meter. Hitung kerja gaya pegas saat simpangan berubah dari 0,1 ke 0,3 m. Berapa kerja gaya eksternal ideal kuasi-statik melawan pegas? Jelaskan tanda.
+43. Untuk sinyal $g(t)=3\sin t$ pada $[0,2\pi]$, hitung rata-rata biasa dan akar rata-rata kuadrat (RMS). Jelaskan perbedaannya dan satuan bila sinyal dalam volt.
+44. Suatu kurva parametrik $x(t)=t^2$, $y(t)=t^3-t$ untuk t real. Hitung laju kedua komponen dan gradien $dy/dx$ ketika dapat ditentukan dengan parameter. Jelaskan apa yang terjadi di t=0; apakah rumus gradien memberi pengetahuan tentang panjang lintasan lengkap?
+
+#### 3. Tantangan opsional
+
+**T1.** Misalkan f kontinu di seluruh $[a,b]$ dan diferensiabel di interior, dengan $f(a)=f(b)=0$. Jika $f$ tidak identik nol, buktikan ada titik interior dengan $f'(x)=0$ dan $f(x)\ne0$. Jelaskan mengapa ini lebih spesifik daripada Rolle biasa.
+
+**T2.** Buktikan identitas Young untuk fungsi kontinu, naik ketat, $f(0)=0$ dan invers $g$: $ab\le\int_0^af+\int_0^bg$, dengan kesamaan iff $b=f(a)$. Gunakan identitas integral invers yang dapat dibuktikan melalui partisi.
+
+**T3.** Misalkan $h$ kontinu pada $[0,1]$ dan $\int_0^1 h^2=0$. Buktikan $h(x)=0$ untuk setiap x. Apakah kesimpulan sama bila $h$ hanya Riemann-integrabel, bukan kontinu? Beri contoh.
+
+**T4.** Fungsi $f(x)=e^{-1/x^2}$ untuk $x\ne0$, $f(0)=0$. Buktikan semua turunannya di nol sama dengan nol dan jelaskan mengapa ini tidak menentukan seluruh fungsi dekat nol. Kaitkan dengan materi Taylor yang akan dipelajari nanti.
+
+#### 4. Pembahasan kelompok 1
+
+**1.** Kenaikan posisi:
+
+```math
+s(2+h)-s(2)=10h+6h^2+h^3.
+```
+
+Bagi $h\ne0$: laju rata-rata $10+6h+h^2$ m/detik. Limit $10$ m/detik adalah kecepatan sesaat pada detik 2.
+
+**2.** Laju rata-rata [0,2] adalah $(11-3)/2=4$ m/detik; pada [2,4], $(7-11)/2=-2$ m/detik. Perpindahan $7-3=4$ meter dan rata-rata kecepatan 1 m/detik. Jarak minimal yang dapat disimpulkan dari catatan antarwaktu ialah $8+4=12$ m, tetapi benda mungkin berbalik tambahan di dalam masing-masing interval. Jadi jarak tepat tidak diketahui dari tiga pengamatan.
+
+**3.** $f(3)=15$, $f(3{,}2)=10{,}24+6{,}4=16{,}64$. Kemiringan sekan $(16{,}64-15)/0{,}2=8{,}2$. Persamaan $y-15=8{,}2(x-3)$. Hasil bagi beda pada 3 adalah $8+h$, menuju 8. Sekan dengan interval finite adalah pendekatan, bukan persis laju sesaat.
+
+**4.** Ambil $f(x)=x^2$, $a=2$. Kenaikan $4h+h^2$, bagian linear $4h$. Sisa $h^2$. Secara umum, definisi turunan memberi $(f(a+h)-f(a))/h\to f'(a)$, sehingga selisih antara kenaikan dan $f'(a)h$, dibagi $h$, menuju nol. Ketepatan relatif ini bukan klaim bahwa sisa identik nol.
+
+#### 5. Pembahasan kelompok 2
+
+**5.** Faktorkan galat:
+
+```math
+|3x^2-x-10|=|x-2||3x+5|.
+```
+
+Jika $|x-2|\lt 1$, maka $|x|\le3$ dan $|3x+5|\le14$. Pilih $\delta=\min(1,\varepsilon/14)$. Untuk $0\lt |x-2|\lt \delta$, galat kurang dari $\varepsilon$. Maka limit 10.
+
+**6.** Untuk $x\lt 1$, rasio $-1$; untuk $x\gt 1$, rasio $1$. Kedua limit sisi berbeda. Mengubah nilai pada titik 1 sendiri tidak mengubah hasil bagi fungsi pada sekitar yang mengecualikan titik, sehingga tidak dapat memperbaiki limit.
+
+**7.** Tulis $\sin(5x)/(2x)=(5/2)(\sin(5x)/(5x))$ untuk $x\ne0$. Limit faktor kedua 1 pada ukuran radian, jadi $5/2$. Ukuran derajat akan menghasilkan faktor konversi $\pi/180$ pada limit trig dasar.
+
+**8.** Ambil $x_n=1/(\pi/2+2\pi n)$, $y_n=1/(3\pi/2+2\pi n)$. Keduanya menuju nol, tetapi $g(x_n)=1$ dan $g(y_n)=-1$. Limit gagal. Untuk fungsi lain $|x^3\sin(1/x)|\le|x|^3\to0$. Apitan membuktikan limit nol.
+
+#### 6. Pembahasan kelompok 3
+
+**9.** Pada 1, polinomial bernilai $-4$, pada 2 bernilai 5. IVT memberi akar. Jika $u\lt v$, selisih nilai
+
+```math
+(v-u)(v^2+uv+u^2+2)\gt 0
+```
+
+karena $v^2+uv+u^2$ nonnegatif. Fungsi naik ketat, sehingga hanya mempunyai satu akar. Pernyataan keberadaan berasal dari IVT, keunikan dari argumen monoton.
+
+**10.** Himpunan $S=\{x\in[a,b]: f(x)\lt c\}$ tidak kosong (a anggota), dibatasi atas b. Kelengkapan memberi $s=\sup S$. Tanda ketat di kedua ujung dan kontinuitas memastikan $a\lt s\lt b$.
+
+Jika $f(s)\lt c$, kontinuitas menghasilkan anggota S di sebelah kanan s, kontradiksi. Jika $f(s)\gt c$, kontinuitas menghasilkan lingkungan s tanpa anggota S. Ini bertentangan dengan sifat supremum bahwa ada anggota S sebarang dekat s dari bawah. Maka $f(s)=c$.
+
+**11.** Untuk $x,y\ge3$,
+
+```math
+|1/x-1/y|=\frac{|x-y|}{xy}\le\frac{|x-y|}{9}.
+```
+
+Pilih $\delta=9\varepsilon$ untuk semua pasangan. Pada $(0,3]$, gunakan $x_n=1/n, y_n=1/(n+1)$; jarak masukan menuju nol, tetapi nilai fungsi berbeda tepat 1. Untuk toleransi tetap 1, setiap radius gagal.
+
+**12.** Fungsi $f(x)=x$ pada $(0,1)$ kontinu, supremum 1 tidak dicapai karena titik ujung di luar domain. Pada $[0,1]$, fungsi $g(x)=x$ bila $x\lt 1$ dan $g(1)=0$ tidak kontinu di 1, supremum 1 juga tidak dicapai. Teorema nilai ekstrem menjamin batas atas terketat merupakan salah satu nilai fungsi bila kedua hipotesis berlaku. Kelengkapan memberi supremum ketika himpunan nilai terbatas; kontinuitas dan interval tertutup menjamin pencapaian.
+
+#### 7. Pembahasan kelompok 4
+
+**13.** Kenaikan pada 1:
+
+```math
+f(1+h)-f(1)=2(3h+3h^2+h^3)-5h
+=h+6h^2+2h^3.
+```
+
+Bagi h dan ambil limit: $f'(1)=1$.
+
+**14.** Untuk kenaikan h dekat nol dengan $h\ne0$,
+
+```math
+\begin{aligned}
+\frac{1/\sqrt{4+h}-1/2}{h}
+&=\frac{2-\sqrt{4+h}}{2h\sqrt{4+h}}\\
+&=-\frac1{2\sqrt{4+h}(2+\sqrt{4+h})}.
+\end{aligned}
+```
+
+Limit $-1/16$. Titik $(4,1/2)$, tangen $y-1/2=-(x-4)/16$.
+
+**15.** Kontinuitas menuntut $2m+b=5$. Hasil bagi beda kiri di 2 adalah $4+h$, menuju 4. Di kanan, setelah kontinuitas terpenuhi, hasil bagi beda sama dengan m. Jadi $m=4$, $b=-3$. Ini perlu dan cukup.
+
+**16.** $p(0)=0$, dan $|p(h)/h|=|h^2\sin(1/h)|\le h^2\to0$. Jadi diferensiabel dengan turunan nol. Fungsi $|x|$ kontinu melalui ketaksamaan segitiga, tetapi di nol hasil bagi beda kanan 1, kiri -1, sehingga tidak mempunyai turunan dua sisi.
+
+#### 8. Pembahasan kelompok 5
+
+**17.** Untuk $h\ne0$, tambahkan dan kurangi $f(a+h)g(a)$:
+
+```math
+\begin{aligned}
+\frac{f(a+h)g(a+h)-f(a)g(a)}h
+={}& f(a+h)\frac{g(a+h)-g(a)}h\\
+&+g(a)\frac{f(a+h)-f(a)}h.
+\end{aligned}
+```
+
+Karena kedua faktor diferensiabel di a, f kontinu di a, jadi $f(a+h)\to f(a)$. Hukum limit memberi $f(a)g'(a)+g(a)f'(a)$. Kontinuitas digunakan untuk mengganti nilai faktor pertama dengan nilai di titik.
+
+**18.** Letakkan $b=g(a)$, dan definisikan
+
+```math
+\Phi(u)=
+\begin{cases}
+[f(b+u)-f(b)]/u,&u\ne0,\\
+f'(b),&u=0.
+\end{cases}
+```
+
+Diferensiabilitas f di b membuat $\Phi$ kontinu di nol. Identitas $f(b+u)-f(b)=u\Phi(u)$ berlaku juga saat u=0. Untuk $u(h)=g(a+h)-g(a)$, kontinuitas g memberi $u(h)\to0$. Maka
+
+```math
+\frac{f(g(a+h))-f(g(a))}{h}
+=\Phi(u(h))\frac{g(a+h)-g(a)}h
+\longrightarrow f'(b)g'(a).
+```
+
+Tidak ada pembagian oleh perubahan dalam nol.
+
+**19.** Domain $x\ne2$. Turunan pembilang $6x(1+x^2)^2$. Aturan hasil bagi:
+
+```math
+F'(x)=
+\frac{6x(1+x^2)^2(2-x)+(1+x^2)^3}{(2-x)^2}.
+```
+
+Bisa difaktorkan, tetapi titik 2 tetap dikecualikan.
+
+**20.** $P=(x-1)^4Q(x)$, $Q=x+2$, $Q(1)=3\ne0$. Akar 1 multiplisitas empat. Leibniz atau pengembangan di $x=1$ memberi $P(1+h)=h^4(3+h)=3h^4+h^5$. Turunan tingkat $0,1,2,3$ di 1 nol, turunan keempat $3\cdot4!=72$. Faktor empat kali, bukan sekadar P dan P' nol, memberi multiplisitas tepat empat.
+
+#### 9. Pembahasan kelompok 6
+
+**21.** $f'=10\cos(2t+\pi/4)$, $f''=-20\sin(2t+\pi/4)=-4f$. Jadi $f''+4f=0$.
+
+**22.** $f$ kontinu, naik ketat karena $t^3$ dan $2t$ naik ketat, dan limit kedua ujung tak hingga berlawanan. IVT memberi citra seluruh real. $f'=3t^2+2$ selalu positif, sehingga invers diferensiabel dan dua kali diferensiabel. Karena $f(1)=3$, $g(3)=1$, maka
+
+```math
+g'(3)=1/5,\qquad
+g''(3)=-\frac{f''(1)}{[f'(1)]^3}=-6/125.
+```
+
+**23.** Pada x=2, $4+2y^2=6$, sehingga $y=\pm1$. Diferensiasi $2x+4yy'=0$, jadi $y'=-x/(2y)$. Pada $(2,1)$, $y'=-1$; pada $(2,-1)$, $y'=1$. Turunkan lagi $2+4(y')^2+4yy''=0$, maka $y''=-(2+4)/(4y)=-3/(2y)$. Nilai $-3/2$ dan $3/2$ berturut-turut. Cabang eksplisit $\pm\sqrt{(6-x^2)/2}$ memang dua kali diferensiabel di sekitar x=2 karena interior tidak nol.
+
+**24.** Tuliskan $x^{\cos x}=e^{\cos x\ln x}$. Turunan
+
+```math
+x^{\cos x}\left(-\sin x\ln x+\frac{\cos x}{x}\right).
+```
+
+Eksponen berubah; aturan pangkat tetap tidak mempunyai suku $-\sin x\ln x$. Untuk ODE, fungsi $e^{-kx}y(x)$ memiliki turunan $e^{-kx}(y'-ky)=0$; MVT memberi konstanta $y_0$, sehingga $y=y_0e^{kx}$ unik termasuk nilai awal nol.
+
+#### 10. Pembahasan kelompok 7
+
+**25.** Rolle: fungsi kontinu pada interval tertutup $[a,b]$, diferensiabel pada interior, dan $f(a)=f(b)$. Bila konstan, semua titik interior mempunyai turunan nol. Bila tidak, dari EVT ada maksimum atau minimum berbeda dari nilai sama di ujung; ekstrem tersebut harus tercapai interior. Fermat memberi turunan nol.
+
+Untuk MVT, hipotesis kontinuitas dan diferensiabilitas sama, tanpa syarat nilai ujung sama. Kurangi fungsi dengan sekan:
+
+```math
+F(x)=f(x)-f(a)-\frac{f(b)-f(a)}{b-a}(x-a).
+```
+
+$F(a)=F(b)=0$. Rolle menghasilkan c interior dengan $F'(c)=0$, yakni $f'(c)=[f(b)-f(a)]/(b-a)$.
+
+**26.** $f'=3x^2-3$ nol di -1 dan 1. Kandidat keduanya serta -2 dan 3.
+
+| x | f(x) |
+|---:|---:|
+| -2 | -2 |
+| -1 | 2 |
+| 1 | -2 |
+| 3 | 18 |
+
+Minimum global -2 dicapai di x=-2 dan 1; maksimum 18 dicapai di 3. Titik turunan nol tidak selalu ekstrem, misalnya $x^3$ di nol adalah titik tangen mendatar yang menyeberangi grafik.
+
+**27.** Definisikan $G(x)=f(x)-mx$. Maka $G'(a)\lt 0$ dan $G'(b)\gt 0$. Akibat turunan satu sisi, ada nilai G sedikit lebih ke kanan a yang lebih kecil daripada G(a), dan nilai sedikit lebih ke kiri b yang lebih kecil daripada G(b). Dari EVT, G memiliki minimum pada [a,b], dan kedua ujung bukan tempat minimum. Di suatu titik interior c, Fermat memberi $G'(c)=0$, sehingga $f'(c)=m$. Tidak ada asumsi bahwa $f'$ kontinu; Darboux menyatakan turunan memiliki sifat nilai antara walaupun dapat diskontinu.
+
+**28.** Bentuk awal 0/0. Di lingkungan berlubang nol, turunan penyebut $2x\ne0$. Setelah satu penerapan L'Hôpital, rasio menjadi $(2e^{2x}-2)/(2x)$, masih 0/0. Turunan penyebut sekarang 2 tidak nol; penerapan berikutnya memberi limit $4e^{2x}/2=2$. Semua fungsi diferensiabel hingga tingkat yang diperlukan, limit kandidat ada. Untuk konveksitas, $(e^x)''=e^x\gt 0$ sehingga turunan pertama naik ketat (MVT), dan fungsi konveks ketat. Contoh $x^4$: $f''(0)=0$ tetapi $f''(x)=12x^2\ge0$ pada kedua sisi, tidak ada perubahan dari konkav ke konveks.
+
+#### 11. Pembahasan kelompok 8
+
+**29.** Ambil x panjang setiap sisi tegak lurus dinding dan y sisi sejajar dinding yang berpagar. Kendala $2x+y=32$ dengan $0\lt x\lt 16$. Luas $A=x(32-2x)=32x-2x^2$. Turunan $32-4x$ nol di 8, positif sebelum dan negatif sesudah. Luas menuju nol dekat batas, sehingga maksimum global pada x=8, y=16, luas 128 m persegi.
+
+**30.** $V=4\pi r^3/3$, maka $V'=4\pi r^2r'$. Pada r=2, $24\pi=16\pi r'$, sehingga $r'=3/2$ cm/detik. Radius bertambah karena laju volume positif dalam model bola yang tetap berbentuk bola.
+
+**31.** Tangen fungsi $f(x)=x^2-6$ di $x_n$ memotong sumbu horizontal ketika $0=x_n^2-6+2x_n(x_{n+1}-x_n)$. Jadi $x_{n+1}=(x_n+6/x_n)/2$. Dari $5/2$, tebakan berikutnya $(5/2+12/5)/2=49/20=2{,}45$. Akar positif $\sqrt6$ sederhana dengan $f'(r)\ne0$ dan $f'$ kontinu dekatnya. MVT memberi kontraksi untuk radius cukup kecil; pembuktian global khusus fungsi akar kuadrat dapat diperoleh dari $N(x)-r=(x-r)^2/(2x)$ pada x positif. Ini tidak menjamin semua fungsi berkonvergensi dari semua tebakan.
+
+**32.** $L=6+1/12$. Pada [36,37], $|f''(x)|=1/(4x^{3/2})\le1/(4\cdot216)=1/864$. Batas galat $1/1728$. Galat linearisasi mengukur selisih pendekatan fungsi dari fungsi yang diasumsikan; galat model mengukur sejauh mana fungsi itu sendiri mewakili fenomena. Walaupun galat linear sangat kecil, asumsi model mungkin salah.
+
+#### 12. Pembahasan kelompok 9
+
+**33.** Partisi $0,1/2,1,3/2,2$, panjang subinterval $1/2$. Karena fungsi naik, 
+
+```math
+\begin{aligned}
+L&=\frac12(0+\tfrac14+1+\tfrac94)=\frac74,\\
+U&=\frac12(\tfrac14+1+\tfrac94+4)=\frac{15}4.
+\end{aligned}
+```
+
+Gap $U-L=2$. Integral sebenarnya berada di antara keduanya.
+
+**34.** Karena f kontinu pada interval tertutup terbatas, ia terbatas dan kontinu seragam. Untuk toleransi $\varepsilon\gt 0$ dan panjang interval $b-a\gt 0$, pilih $\delta$ sehingga $|f(x)-f(y)|\lt \varepsilon/(b-a)$ saat jarak kurang dari $\delta$. Pilih partisi dengan mesh lebih kecil dari $\delta$. Pada tiap subinterval, osilasi batas atas dikurangi batas bawah paling banyak $\varepsilon/(b-a)$. Dengan memilih toleransi awal setengah bila perlu untuk ketaksamaan ketat, gap total $U-L\lt \varepsilon$. Kriteria Darboux membuktikan integrabilitas.
+
+**35.** Setiap interval nontrivial memuat rasional dan irasional, sehingga infimum 0 dan supremum 1. Untuk semua partisi, jumlah bawah 0 dan atas 1. Integral bawah 0, atas 1, tidak sama. Jadi tak integrabel. Untuk fungsi bernilai 1 hanya di satu titik, buat partisi sehingga subinterval yang menyentuh titik sangat pendek. Jumlah bawah nol, dan jumlah atas dapat dibuat mendekati nol; integral ada dan nol. Banyaknya atau letak diskontinuitas penting, bukan sekadar keberadaan.
+
+**36.** Partisi seragam $x_k=k/n$. Jumlah ujung kanan
+
+```math
+\frac1n\sum_{k=1}^n(k/n)^2
+=\frac{n(n+1)(2n+1)}{6n^3}
+\longrightarrow \frac13.
+```
+
+Karena fungsi kontinu (integrabel) dan mesh menuju nol, limit ini adalah integral. Tidak perlu antiturunan.
+
+#### 13. Pembahasan kelompok 10
+
+**37.** Jika $F(x)=\int_a^xf$, maka untuk h kecil,
+
+```math
+\frac{F(c+h)-F(c)}h-f(c)
+=\frac1h\int_c^{c+h}[f(t)-f(c)]\,dt.
+```
+
+Kontinuitas di c memberi $|f(t)-f(c)|\lt \varepsilon$ pada segmen kecil tersebut; nilai mutlak ruas kanan dibatasi $\varepsilon$ oleh order integral, juga untuk h negatif melalui orientasi. Maka limit 0 dan $F'(c)=f(c)$. Contoh kegagalan hipotesis tanpa gagal kesimpulan: f nol kecuali bernilai satu pada c; integral akumulasi identik nol, tetap diferensiabel di c meskipun f diskontinu.
+
+**38.** Substitusi $u=2+x^2$, $du=2x\,dx$. Batas 2 dan 3; integral $\int_2^3u^3du=(81-16)/4=65/4$. Untuk fungsi F, aturan batas berubah memberi
+
+```math
+F'(x)=2(1+4x^2)-2x(1+x^4).
+```
+
+Batas bawah harus dikurangi, dengan turunannya.
+
+**39.** Untuk y positif tetap, $H(x)=L(xy)-L(x)-L(y)$ memiliki turunan $y/(xy)-1/x=0$, dan $H(1)=0$. MVT memberi hukum produk. Selanjutnya $L'=(\ln)'=1/x$ pada real positif, keduanya bernilai nol di 1. MVT menunjukkan selisihnya identik nol. Tidak menggunakan hukum log sebagai premis, dan sebelumnya ln telah dibangun melalui eksponensial/limit majemuk.
+
+**40.** Dari FTC dan hasil kali/rantai,
+
+```math
+A'(u)=-\frac1{2\sqrt{1-u^2}},
+\qquad B'(u)=-\frac1{\sqrt{1-u^2}}.
+```
+
+$B$ kontinu dan turun ketat di [-1,1], dengan citra [0,$\pi$]. Kosinus yang didefinisikan sebagai invers C pada interval itu kontinu dan diferensiabel di interior, dengan
+
+```math
+C'(x)=1/B'(C(x))=-\sqrt{1-C(x)^2}=-\sin x.
+```
+
+Kita menggunakan FTC pada integran akar kuadrat, lalu teorema invers, bukan turunan trig untuk memperoleh turunan trig. Luas sektor mendefinisikan parameter dan cocok dengan ukuran sudut geometris.
+
+#### 14. Pembahasan kelompok 11
+
+**41.** Posisi dari FTC:
+
+```math
+s(t)=3+\int_0^t(2u-4)du=3+t^2-4t.
+```
+
+$s(0)=3$, $s(2)=-1$, $s(5)=8$. Perpindahan $8-3=5$ m. Kecepatan negatif sebelum 2, positif sesudah. Jarak total $|s(2)-s(0)|+|s(5)-s(2)|=4+9=13$ m.
+
+**42.** Kerja gaya pegas
+
+```math
+W=\int_{0{,}1}^{0{,}3}-8x\,dx
+=[-4x^2]_{0{,}1}^{0{,}3}
+=-4(0{,}09-0{,}01)=-0{,}32\text{ J}.
+```
+
+Tanda negatif karena gaya pegas berlawanan dengan arah simpangan meningkat. Pada model kuasi-statik ideal tanpa perubahan energi kinetik atau gesekan, gaya eksternal melawan pegas $+8x$ menghasilkan $+0{,}32$ J.
+
+**43.** Rata-rata biasa $(1/(2\pi))\int_0^{2\pi}3\sin t\,dt=0$. Namun kuadrat sinyal tidak negatif. Karena $\sin^2t=(1-\cos2t)/2$, integral kuadrat sinyal memberi rata-rata $9/2$. RMS $3/\sqrt2$ volt; rata-rata aljabar mengizinkan pembatalan tanda, RMS mencerminkan besaran efektif kuadrat dengan satuan asli.
+
+**44.** $x'(t)=2t$, $y'(t)=3t^2-1$. Untuk $t\ne0$, karena laju komponen horizontal taknol, $\frac{dy}{dx}=(3t^2-1)/(2t)$ secara lokal pada cabang. Pada t=0, $x'=0,y'=-1$ tidak nol; vektor laju vertikal, rasio gradien tidak terdefinisi. Ini menunjukkan arah tangen vertikal, bukan bahwa seluruh lintasan berhenti. Gradien tunggal tidak menyediakan panjang lintasan lengkap; teori panjang busur dari integral kecepatan vektor akan dipelajari dalam Calculus II.
+
+#### 15. Pembahasan tantangan
+
+**T1.** Jika f tidak identik nol, ada titik dengan nilai positif atau negatif. Bila positif, maksimum global positif dan tidak dapat berada di kedua ujung yang bernilai nol. EVT memberi titik interior c dengan nilai maksimum positif; Fermat memberi turunan nol. Bila negatif, gunakan minimum. Rolle biasa hanya menjamin suatu titik turunan nol; di sini kita juga membuktikan nilai fungsi di titik tersebut tidak nol.
+
+**T2.** Letakkan c=g(b), sehingga f(c)=b. Identitas integral invers pada [0,c] memberi $\int_0^c f+\int_0^b g=cb$. Selisih ruas kanan Young dan $ab$ adalah $\int_c^a(f(x)-b)\,dx$. Jika a&gt;c, integran positif pada bagian interior; jika a&lt;c, integran negatif tetapi orientasi terbalik. Integral tidak negatif, dan hanya nol bila a=c. Karena f injektif, kesamaan tepat saat b=f(a).
+
+**T3.** Andaikan ada x₀ dengan $h(x_0)^2\gt 0$. Kontinuitas memberi lingkungan relatif dengan $h(x)^2$ dibatasi bawah konstanta positif. Lingkungan memiliki panjang positif (termasuk bila titik di ujung). Maka integral positif, kontradiksi. Jadi h identik nol. Jika hanya Riemann-integrabel, fungsi yang bernilai satu di satu titik dan nol di titik lain memperoleh integral kuadrat nol tetapi bukan fungsi identik nol.
+
+**T4.** Untuk $u=1/x$, pada x nonnol, setiap turunan berbentuk $e^{-u^2}P_k(u)$ dengan polinomial $P_k$. Basis $P_0=1$. Turunkan menggunakan $u'=-u^2$:
+
+```math
+\frac d{dx}\{e^{-u^2}P_k(u)\}
+=e^{-u^2}(2u^3P_k(u)-u^2P_k'(u)).
+```
+
+Bentuk dipertahankan. Jika turunan tingkat k di nol bernilai nol, hasil bagi beda untuk turunan berikutnya sama dengan $u e^{-u^2}P_k(u)$. Dominasi eksponensial terhadap setiap pangkat menjadikan limit nol saat $|u|\to\infty$. Induksi memberi semua turunan di nol nol, dan limit nilai turunan dari luar nol juga nol. Namun $f(x)\gt 0$ semua x nonnol. Ia tidak dapat diperoleh dengan menyamakan seluruh data Taylor di nol dengan fungsi nol. Pada Calc II, kita akan belajar syarat tambahan agar ekspansi deret Taylor merepresentasikan fungsi.
+
+#### 16. Peta remediasi
+
+| Kelompok | Jika nilai di bawah 12/16, pelajari kembali |
+|---|---|
+| 1 | CI01 perubahan, sekan, laju rata-rata, satuan |
+| 2 | CI02 definisi limit, sisi, apit, penyangkal |
+| 3 | CI03 interval, kelengkapan, teorema global, seragam |
+| 4 | CI04 hasil bagi beda, domain, regularitas dan tangen |
+| 5 | CI05 bukti aturan, perubahan dalam nol, faktor dan domain |
+| 6 | CI06 trig, fungsi invers, implisit, log dan model |
+| 7 | CI07 hipotesis Rolle/MVT/Darboux, L'Hôpital dan konveksitas |
+| 8 | CI08 optimisasi global, model, error dan Newton |
+| 9 | CI09 partisi Darboux, Riemann dan integrabilitas |
+| 10 | CI10 FTC, substitusi, integral log dan invers |
+| 11 | CI11 akumulasi, gerak, satuan, kerja, batas teori |
+
+Bila kelompok sudah 12 tetapi skor total belum mencapai 141, pilih dua kelompok dengan skor terbawah dan kerjakan latihan tambahan baru. Tidak cukup dengan membaca kunci sampai merasa akrab. Kerjakan ulang dengan menulis sendiri alasan setiap langkah, lalu gunakan soal lain yang sejenis agar pemahaman dapat dibedakan dari ingatan terhadap solusi.
+
+#### 17. Kredit dan batas domain
+
+Gerbang mengikuti seluruh kurikulum CI-v1 dengan sumber utama R4 Michael Spivak, *Calculus*, Ch5–15,18 dan appendix terkait; R3 Silvanus P. Thompson dengan Martin Gardner, *Calculus Made Easy*, Pendahuluan3, I–XI, XIII–XV, XVII–XIX; R7 Richard Courant dan Herbert Robbins, *What Is Mathematics?*, VI §§3–6/supplement dan VIII §§1–7/supplement yang relevan, berdasarkan pembacaan aktual tim dan ledger tiap unit. Masalah dan solusi di gerbang ini ditulis baru, tidak menyalin paket soal buku.
+
+Teori lengkap integral tak wajar, teknik integrasi lebih lanjut, volume/panjang lengkung, deret tak hingga/Taylor, persamaan diferensial umum, dan kalkulus multivariabel tidak diselesaikan oleh gerbang Calculus I. Materi yang memerlukan prasyarat lebih tinggi ditempatkan pada domain atau pengayaan berikut. Linear Algebra adalah domain berikut dalam urutan kurikulum yang telah ditetapkan.
+
+Selesainya naskah dan audit cakupan berarti kurikulum dan evaluasinya tersedia. Penguasaan pembaca adalah hasil menyelesaikan latihan, membuktikan teorema, dan menghadapi persoalan baru.
 
 [Kembali ke peta Calculus I](books/calculus-1/README.md).
 

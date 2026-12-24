@@ -4,7 +4,7 @@
 
 ## Status naskah
 
-**CI-v1 — 147 unit pedagogis pada 11 bab. 136 unit telah memiliki bukti.** [Peta cakupan lengkap dan ledger](COVERAGE.md), meliputi sumber, metode, pembuktian, latihan serta status aktual. Penyebut dirancang dari lingkup Calculus I dan tidak menghitung ulang Basic Math/Precalculus.
+**CI-v1 — 147/147 unit pedagogis pada 11 bab memiliki bukti lengkap.** [Peta cakupan lengkap dan ledger](COVERAGE.md), meliputi sumber, metode, pembuktian, latihan serta status aktual. Penyebut dirancang dari lingkup Calculus I dan tidak menghitung ulang Basic Math/Precalculus.
 
 - [CI 1.1 A — Perubahan, laju rata-rata dan garis sekan](ch01-01a-change-secant.md)
 - [CI 2.1 A — Limit formal dan hukum limit](ch02-01a-limit-definition-laws.md)
@@ -39,7 +39,11 @@
 - [CI 10.1 B — Antiturunan, substitusi dan batas berubah](ch10-01b-primitives-substitution.md)
 - [CI 10.1 C — Luas, log integral, trig sektor dan invers](ch10-01c-area-log-trig-inverse.md)
 - [CI 10.1 D — Persamaan integral dan evaluasi](ch10-01d-integral-equations-mastery.md)
-- **Berikutnya:** CI 11.1 A — Akumulasi, gerak dan gerbang akhir.
+- [CI 11.1 A — Akumulasi, gerak, rata-rata dan kerja](ch11-01a-accumulation-mechanics.md)
+- [CI 11.1 B — Aplikasi integral, estimasi dan parameter](ch11-01b-applications-estimation.md)
+- [CI 11.1 C — Audit validitas lintas bab](ch11-01c-validity-audit.md)
+- [CI 11.1 D — Gerbang akhir Calculus I](ch11-01d-final-mastery.md)
+- **Domain berikutnya:** [Linear Algebra](../linear-algebra/README.md), setelah gerbang lengkap disahkan.
 
 ## Urutan bab
 

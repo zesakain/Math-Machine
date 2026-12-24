@@ -1,6 +1,6 @@
 # Audit cakupan Calculus I
 
-**Kurikulum versi CI-v1: 147 unit pedagogis dalam 11 bab, termasuk 11 evaluasi integratif. 136/147 unit memiliki naskah dan bukti yang tercatat.**
+**Kurikulum versi CI-v1: 147 unit pedagogis dalam 11 bab, termasuk 11 evaluasi integratif. 147/147 unit memiliki naskah dan bukti yang tercatat.**
 
 Penyebut CI-v1 dibekukan dari pemetaan aktual materi Calculus I di R4 Spivak (Bab 5–15,18 dan lampiran terkait), R3 Thompson–Gardner (Pendahuluan 3, Bab I–XI, XIII–XV, XVII–XIX) serta R7 Courant–Robbins (Bab VI aktual; Bab VIII intro/§1–7/Supplement aktual, §6 hlm.443–453 dan §7 hlm.453–461 aktual). Peta ini menghitung kelompok konsep, metode, pembuktian dan keluarga latihan yang diperlukan untuk domain ini, bukan nomor seksi semua buku, jumlah halaman atau bukti penguasaan pembaca. Basic Math dan Precalculus tidak dihitung ulang. Setiap unit terbit membutuhkan halaman sumber aktual, judul tepat dalam naskah, ringkasan bukti konsep/metode/pembuktian dan penilaian. Map sumber tidak mengklaim naskah selesai.
 
@@ -20,8 +20,8 @@ R4 Bab 16 (irasionalitas pi melalui kalkulus), 17 (gerak planet), teori penuh ku
 | CI08 — Model, optimisasi, laju terkait dan aproksimasi | 12 | 12 | 0 |
 | CI09 — Integral tentu: partisi, jumlah Darboux dan Riemann | 16 | 16 | 0 |
 | CI10 — Teorema fundamental kalkulus dan antiturunan dasar | 13 | 13 | 0 |
-| CI11 — Akumulasi, kinematika dan gerbang akhir Calculus I | 11 | 0 | 11 |
-| **Total** | **147** | **136** | **11** |
+| CI11 — Akumulasi, kinematika dan gerbang akhir Calculus I | 11 | 11 | 0 |
+| **Total** | **147** | **147** | **0** |
 
 Kolom tingkat: **fondasi** membangun alasan penggunaan kalkulus tanpa mengulangi bab prasyarat, **pendalaman** menambah definisi formal, pembuktian, metode serta aplikasi, **asesmen** menyatukan seluruh keterampilan bab dengan latihan baru.
 
@@ -217,20 +217,24 @@ Kolom tingkat: **fondasi** membangun alasan penggunaan kalkulus tanpa mengulangi
 
 | ID | Sasaran | Tingkat | Sumber cetak | Status |
 |---|---|---|---|---|
-| CI11.01 | Posisi dari kecepatan dan kondisi awal; perpindahan vs jarak | pendalaman | R3 Bab VIII hlm. 83–93; Bab XVII–XIX hlm. 191–226; R4 Ch14 hlm. 285–302 | Terbuka |
-| CI11.02 | Kecepatan dari percepatan dan relasi kedua integral, fungsi bagian/ganti tanda | pendalaman | R3 Bab VIII hlm. 83–93; Bab XVIII–XIX hlm. 198–226 | Terbuka |
-| CI11.03 | Akumulasi laju beragam, perubahan bersih dan satuan integral | pendalaman | R3 Bab XVII–XIX hlm. 191–226; R4 Ch14 hlm. 285–302 | Terbuka |
-| CI11.04 | Rata-rata integral dan RMS, asumsi model dan dimensi | pendalaman | R3 Bab XIX hlm. 210–226; R4 Ch13 problems hlm. 273–281 | Terbuka |
-| CI11.05 | Kerja gaya sebagai akumulasi, force–displacement dan kondisi model ideal | pendalaman | R3 Bab VIII hlm. 83–93; Bab XIX hlm. 210–226; R7 VIII Supplement §1 hlm. 466 | Terbuka |
-| CI11.06 | Luas geometri melalui irisan dan model annulus dasar tanpa teknik volume lanjut | pendalaman | R3 Bab XIX hlm. 210–226; R4 Ch13–14 hlm. 253–302 | Terbuka |
-| CI11.07 | Model pertumbuhan/decay integral, persamaan proporsional dan nilai awal | pendalaman | R3 Bab XIV hlm. 150–174; R4 Ch18 problems hlm. 351–362 | Terbuka |
-| CI11.08 | Perbandingan integral, estimasi jumlah, batas kesalahan dan interpretasi data | pendalaman | R4 Ch13 Appendix hlm. 282–284; Ch14 problems hlm. 295–302 | Terbuka |
-| CI11.09 | Membaca jalur parametrik waktu untuk laju komponen: persiapan bukan teori arc length | pendalaman | R4 Ch12 Appendix hlm. 244–252 (preview); R3 Bab VIII hlm. 83–93 | Terbuka |
-| CI11.10 | Audit batas validitas teorema, kontracontoh dan pemulihan lintas bab | pendalaman | R4 Ch5–15,18; R3 pendahuluan3/Bab I–XI, XIII–XV, XVII–XIX | Terbuka |
-| CI11.11 | Gerbang akhir lintas 11 bab Calculus I: soal baru, pembuktian dan remediasi | asesmen | R3/R4/R7 sesuai per unit yang dipelajari | Terbuka |
+| CI11.01 | Posisi dari kecepatan dan kondisi awal; perpindahan vs jarak | pendalaman | R3 Bab VIII hlm. 83–93; Bab XVII–XIX hlm. 191–226; R4 Ch14 hlm. 285–302 | Terbit: [CI11 A](ch11-01a-accumulation-mechanics.md) |
+| CI11.02 | Kecepatan dari percepatan dan relasi kedua integral, fungsi bagian/ganti tanda | pendalaman | R3 Bab VIII hlm. 83–93; Bab XVIII–XIX hlm. 198–226 | Terbit: [CI11 A](ch11-01a-accumulation-mechanics.md) |
+| CI11.03 | Akumulasi laju beragam, perubahan bersih dan satuan integral | pendalaman | R3 Bab XVII–XIX hlm. 191–226; R4 Ch14 hlm. 285–302 | Terbit: [CI11 A](ch11-01a-accumulation-mechanics.md) |
+| CI11.04 | Rata-rata integral dan RMS, asumsi model dan dimensi | pendalaman | R3 Bab XIX hlm. 210–226; R4 Ch13 problems hlm. 273–281 | Terbit: [CI11 A](ch11-01a-accumulation-mechanics.md) |
+| CI11.05 | Kerja gaya sebagai akumulasi, force–displacement dan kondisi model ideal | pendalaman | R3 Bab VIII hlm. 83–93; Bab XIX hlm. 210–226; R7 VIII Supplement §3 hlm. 465–466 | Terbit: [CI11 A](ch11-01a-accumulation-mechanics.md) |
+| CI11.06 | Luas geometri melalui irisan dan model annulus dasar tanpa teknik volume lanjut | pendalaman | R3 Bab XIX hlm. 210–226; R4 Ch13–14 hlm. 253–302 | Terbit: [CI11 B](ch11-01b-applications-estimation.md) |
+| CI11.07 | Model pertumbuhan/decay integral, persamaan proporsional dan nilai awal | pendalaman | R3 Bab XIV hlm. 150–174; R4 Ch18 problems hlm. 351–362; R7 VIII §7 hlm. 453–458 | Terbit: [CI11 B](ch11-01b-applications-estimation.md) |
+| CI11.08 | Perbandingan integral, estimasi jumlah, batas kesalahan dan interpretasi data | pendalaman | R4 Ch13 Appendix hlm. 282–284; Ch14 problems hlm. 295–302; R7 VIII Supplement §2 hlm. 464–465 | Terbit: [CI11 B](ch11-01b-applications-estimation.md) |
+| CI11.09 | Membaca jalur parametrik waktu untuk laju komponen: persiapan bukan teori arc length | pendalaman | R4 Ch12 Appendix hlm. 244–252 (preview); R3 Bab VIII hlm. 83–93; R7 VIII §7 hlm. 460–461 | Terbit: [CI11 B](ch11-01b-applications-estimation.md) |
+| CI11.10 | Audit batas validitas teorema, kontracontoh dan pemulihan lintas bab | pendalaman | R4 Ch5–15,18; R3 pendahuluan3/Bab I–XI, XIII–XV, XVII–XIX; R7 VI §§3–6 hlm. 303–328; VIII §§1–7 hlm. 398–461 dan Supplement hlm. 462–468 | Terbit: [CI11 C](ch11-01c-validity-audit.md) |
+| CI11.11 | Gerbang akhir lintas 11 bab Calculus I: soal baru, pembuktian dan remediasi | asesmen | R4 Ch5–15,18 hlm. 90–146,149–329,339–362 dan Appendix 219–229,244–252,282–284; R3 Pendahuluan3 hlm. 30–34, Bab I–XI hlm. 39–131, XIII–XV hlm. 139–183, XVII–XIX hlm. 191–226; R7 VI §§3–6 hlm. 303–328, VIII §§1–7 hlm. 398–461, Supplement hlm. 462–468 | Terbit: [CI11 D](ch11-01d-final-mastery.md) |
 
 ## Gerbang penyelesaian
 
 Seluruh unit harus memiliki entri dalam [ledger bukti](coverage-evidence.json). Pemeriksaan struktur, kecocokan sumber dan naskah, pengujian MathJax serta deployment perlu lulus; audit matematis dan pedagogis tetap dilakukan untuk tiap bab. Jika sumber aktual mengungkap lingkup pedagogis baru, catat revisi versi dan alasan terlebih dahulu; jangan mengubah penyebut untuk mengejar persentase.
 
 [Kembali ke peta Calculus I](README.md).
+
+## Gerbang akhir CI-v1
+
+Semua 147 unit dalam 11 bab memiliki naskah dan bukti. [Audit syarat dan pemulihan](ch11-01c-validity-audit.md) serta [evaluasi akhir lintas 11 bab](ch11-01d-final-mastery.md) menyediakan latihan orisinal dengan solusi. Pemeriksaan `python tools/check_calculus_1.py --require-complete` menjadi gerbang persisten, di samping gerbang Basic Math, Precalculus, monolit dan MathJax. Nilai minimum evaluasi tertulis tidak sama dengan status naskah. Bidang yang dialokasikan ke Calc II atau pengayaan tidak dinyatakan telah ditutup di sini.

@@ -1857,7 +1857,7 @@
         "heading": "10.1 D.3 — Akumulasi berulang tanpa mengasumsikan pertukaran integral"
       }
     ],
-    "audit": "R4 Ch14 P23–24 pp300–301 and other problems, R3 XVIII–XIX, R7 VIII §7 actual pp453–461; integral↔ODE equivalence proper assumptions, branch/domain and initial values, no zero division, weighted double accumulation without Fubini, converse Schwarzian zero and verification.",
+    "audit": "R4 Ch14 P23–24 pp300–301 and other problems, R3 XVIII–XIX, R7 VIII §7 actual pp453–461; integral↔ODE equivalence proper assumptions, branch/domain and initial values, no zero division, weighted double accumulation without Fubini, converse Schwarzian zero and verification. Tambahan source QA P5–6 p298: integran spike tunggal dan bounded t*g dengan g takbounded, batas kuadrat/domain, solusi plateau non-diferensiabel f tetapi f² diferensiabel, partial division f≠0, IVT alternatif via FTC+Darboux, akumulasi tiga tingkat; proof original.",
     "assessment": "20 latihan +28 integrative, all 48 solutions; proof and algebraic checks, 90/112 & 29/40 A/B 23/32 C."
   },
   "CI10.13": {
@@ -1878,5 +1878,190 @@
     ],
     "audit": "R4 Ch14/15/18, R3 XVII–XIX actual; FTC definitions and proof, integrability/primitive/substitution/bounds, area log/trig constructions, inverse and ODE, improper integral boundaries, new solutions.",
     "assessment": "20 latihan +28 integrative, all 48 solutions; proof and algebraic checks, 90/112 & 29/40 A/B 23/32 C."
+  },
+  "CI11.01": {
+    "source_pages": "R3 Bab VIII hlm. 83–93; Bab XVII–XIX hlm. 191–226; R4 Ch14 hlm. 285–302",
+    "manuscript": [
+      {
+        "path": "books/calculus-1/ch11-01a-accumulation-mechanics.md",
+        "heading": "1. Posisi dari kecepatan dan kondisi awal; perpindahan dan jarak"
+      }
+    ],
+    "audit": "R3 VIII and XVII–XIX, R4 Ch14 actual; FTC position from velocity with initial, sign/displacement vs distance, rigorous total variation integral speed for continuous velocity.",
+    "assessment": "50 latihan +10 evaluasi dengan solusi, 518 expressions, 64 displays; domain and units checked."
+  },
+  "CI11.02": {
+    "source_pages": "R3 Bab VIII hlm. 83–93; Bab XVIII–XIX hlm. 198–226",
+    "manuscript": [
+      {
+        "path": "books/calculus-1/ch11-01a-accumulation-mechanics.md",
+        "heading": "2. Percepatan, kecepatan dan integral kedua"
+      }
+    ],
+    "audit": "R3 VIII, XVIII–XIX actual; acceleration-to-velocity-to-position, initial conditions uniqueness, weighted second integral proof FTC/product not Fubini, piecewise and turning points.",
+    "assessment": "50 latihan +10 evaluasi dengan solusi, 518 expressions, 64 displays; domain and units checked."
+  },
+  "CI11.03": {
+    "source_pages": "R3 Bab XVII–XIX hlm. 191–226; R4 Ch14 hlm. 285–302",
+    "manuscript": [
+      {
+        "path": "books/calculus-1/ch11-01a-accumulation-mechanics.md",
+        "heading": "3. Akumulasi laju beragam, perubahan bersih, dan satuan"
+      }
+    ],
+    "audit": "R3 XVII–XIX and R4 Ch14 actual; rate accumulation, dimension, table/data interpolation and model error, angular displacement vs total revolution.",
+    "assessment": "50 latihan +10 evaluasi dengan solusi, 518 expressions, 64 displays; domain and units checked."
+  },
+  "CI11.04": {
+    "source_pages": "R3 Bab XIX hlm. 210–226; R4 Ch13 problems hlm. 273–281",
+    "manuscript": [
+      {
+        "path": "books/calculus-1/ch11-01a-accumulation-mechanics.md",
+        "heading": "4. Rata-rata integral, RMS, dan makna model"
+      }
+    ],
+    "audit": "R3 XIX and R4 Ch13 problem actual; mean, weighted mean, RMS, inequality/variance identity, sign, physical units and model.",
+    "assessment": "50 latihan +10 evaluasi dengan solusi, 518 expressions, 64 displays; domain and units checked."
+  },
+  "CI11.05": {
+    "source_pages": "R3 Bab VIII hlm. 83–93; Bab XIX hlm. 210–226; R7 VIII Supplement §3 hlm. 465–466",
+    "manuscript": [
+      {
+        "path": "books/calculus-1/ch11-01a-accumulation-mechanics.md",
+        "heading": "5. Kerja gaya sebagai akumulasi dan batas model ideal"
+      }
+    ],
+    "audit": "R3 VIII and XIX, R7 VIII Supplement §3 pp465–466 actual OCR; force–displacement work, power/time, impulse vs work, spring/friction idealizations and work-energy proof under assumptions.",
+    "assessment": "50 latihan +10 evaluasi dengan solusi, 518 expressions, 64 displays; domain and units checked."
+  },
+  "CI11.06": {
+    "source_pages": "R3 Bab XIX hlm. 210–226; R4 Ch13–14 hlm. 253–302",
+    "manuscript": [
+      {
+        "path": "books/calculus-1/ch11-01b-applications-estimation.md",
+        "heading": "6. Luas geometri melalui irisan dan annulus"
+      }
+    ],
+    "audit": "R3 XIX and R4 Ch13–14 actual; vertical/horizontal, strip sandwich area, annulus exact and radial density, volume/arc length not claimed.",
+    "assessment": "50 latihan +10 evaluasi beserta pembahasan, 620 expressions, 71 displays, source/depth proof and model checks."
+  },
+  "CI11.07": {
+    "source_pages": "R3 Bab XIV hlm. 150–174; R4 Ch18 problems hlm. 351–362; R7 VIII §7 hlm. 453–458",
+    "manuscript": [
+      {
+        "path": "books/calculus-1/ch11-01b-applications-estimation.md",
+        "heading": "7. Pertumbuhan dan peluruhan dari persamaan integral"
+      }
+    ],
+    "audit": "R3 XIV, R4 Ch18 and R7 VIII §7 actual pp453–458; proportional integral equivalence/uniqueness, zero/negative cases, discrete vs continuous, half-life vs tau, variable rate Gaussian, forcing factor, Grönwall proof and limitations.",
+    "assessment": "50 latihan +10 evaluasi beserta pembahasan, 620 expressions, 71 displays, source/depth proof and model checks."
+  },
+  "CI11.08": {
+    "source_pages": "R4 Ch13 Appendix hlm. 282–284; Ch14 problems hlm. 295–302; R7 VIII Supplement §2 hlm. 464–465",
+    "manuscript": [
+      {
+        "path": "books/calculus-1/ch11-01b-applications-estimation.md",
+        "heading": "8. Perbandingan integral, estimasi jumlah, dan batas kesalahan"
+      }
+    ],
+    "audit": "R4 Ch13 Appendix/Ch14 problems and R7 VIII Supplement §2 actual; Riemann bounds, mesh/error, midpoint Lipschitz bound K/4, trapezoid sign, comparison, convergence, Cesaro and failure converse.",
+    "assessment": "50 latihan +10 evaluasi beserta pembahasan, 620 expressions, 71 displays, source/depth proof and model checks."
+  },
+  "CI11.09": {
+    "source_pages": "R4 Ch12 Appendix hlm. 244–252 (preview); R3 Bab VIII hlm. 83–93; R7 VIII §7 hlm. 460–461",
+    "manuscript": [
+      {
+        "path": "books/calculus-1/ch11-01b-applications-estimation.md",
+        "heading": "9. Jalur parametrik waktu dan laju komponen"
+      }
+    ],
+    "audit": "R4 Ch12 Appendix244–252 actual full read, R3 VIII and R7 VIII §7 460–461 actual; vector limit/component derivative, slope/second derivative, vertical tangent/zero regularity, reparam, polar/cycloid preview and constraints; not area/arc length full theory.",
+    "assessment": "50 latihan +10 evaluasi beserta pembahasan, 620 expressions, 71 displays, source/depth proof and model checks."
+  },
+  "CI11.10": {
+    "source_pages": "R4 Ch5–15,18; R3 pendahuluan3/Bab I–XI, XIII–XV, XVII–XIX; R7 VI §§3–6 hlm. 303–328; VIII §§1–7 hlm. 398–461 dan Supplement hlm. 462–468",
+    "manuscript": [
+      {
+        "path": "books/calculus-1/ch11-01c-validity-audit.md",
+        "heading": "11.1 C.2 CI01 — Perubahan, satuan, dan parameter"
+      },
+      {
+        "path": "books/calculus-1/ch11-01c-validity-audit.md",
+        "heading": "11.1 C.3 CI02 — Limit dan domain pendekatan"
+      },
+      {
+        "path": "books/calculus-1/ch11-01c-validity-audit.md",
+        "heading": "11.1 C.4 CI03 — Kontinuitas dan kelengkapan"
+      },
+      {
+        "path": "books/calculus-1/ch11-01c-validity-audit.md",
+        "heading": "11.1 C.5 CI04 — Definisi turunan dan keteraturan"
+      },
+      {
+        "path": "books/calculus-1/ch11-01c-validity-audit.md",
+        "heading": "11.1 C.6 CI05 — Aturan turunan dan rantai"
+      },
+      {
+        "path": "books/calculus-1/ch11-01c-validity-audit.md",
+        "heading": "11.1 C.7 CI06 — Invers, logaritma, trigonometri, dan fungsi halus"
+      },
+      {
+        "path": "books/calculus-1/ch11-01c-validity-audit.md",
+        "heading": "11.1 C.8 CI07 — Teorema nilai rata-rata, ekstrem, dan L'Hôpital"
+      },
+      {
+        "path": "books/calculus-1/ch11-01c-validity-audit.md",
+        "heading": "11.1 C.9 CI08 — Optimisasi, laju terkait, dan pendekatan"
+      },
+      {
+        "path": "books/calculus-1/ch11-01c-validity-audit.md",
+        "heading": "11.1 C.10 CI09 — Integral: Riemann, Darboux, dan tanda"
+      },
+      {
+        "path": "books/calculus-1/ch11-01c-validity-audit.md",
+        "heading": "11.1 C.11 CI10 — FTC, antiturunan, substitusi"
+      },
+      {
+        "path": "books/calculus-1/ch11-01c-validity-audit.md",
+        "heading": "11.1 C.12 CI11 — Akumulasi model, rata-rata, kerja, dan parameter waktu"
+      },
+      {
+        "path": "books/calculus-1/ch11-01c-validity-audit.md",
+        "heading": "11.1 C.13 Bank contoh lawan dan diagnosis"
+      },
+      {
+        "path": "books/calculus-1/ch11-01c-validity-audit.md",
+        "heading": "11.1 C.14 Solusi dan peta pemulihan"
+      },
+      {
+        "path": "books/calculus-1/ch11-01c-validity-audit.md",
+        "heading": "11.1 C.15 Prosedur pemulihan sebelum evaluasi akhir"
+      }
+    ],
+    "audit": "R4 Ch5–15/18 and appendix, R3 relevant, R7 VI/VIII actual. Per-teorema boundary across 11 chapters; independent source QA refined isolated points, Darboux/CMVT/convexity, composition/weighted mean/Cauchy equality, domain and unit, applicability and recovery.",
+    "assessment": "40 original counterexamples/diagnosis and separate solutions; cross-chapter source review and remediation; independent proof review plus corrections."
+  },
+  "CI11.11": {
+    "source_pages": "R4 Ch5–15,18 hlm. 90–146,149–329,339–362 dan Appendix 219–229,244–252,282–284; R3 Pendahuluan3 hlm. 30–34, Bab I–XI hlm. 39–131, XIII–XV hlm. 139–183, XVII–XIX hlm. 191–226; R7 VI §§3–6 hlm. 303–328, VIII §§1–7 hlm. 398–461, Supplement hlm. 462–468",
+    "manuscript": [
+      {
+        "path": "books/calculus-1/ch11-01d-final-mastery.md",
+        "heading": "2. Soal utama"
+      },
+      {
+        "path": "books/calculus-1/ch11-01d-final-mastery.md",
+        "heading": "3. Tantangan opsional"
+      },
+      {
+        "path": "books/calculus-1/ch11-01d-final-mastery.md",
+        "heading": "16. Peta remediasi"
+      },
+      {
+        "path": "books/calculus-1/ch11-01d-final-mastery.md",
+        "heading": "17. Kredit dan batas domain"
+      }
+    ],
+    "audit": "Final CI-v1 all 11 chapters with 44 new core questions and 4 proof challenges, full solutions; conceptual and proof, multistep, all 11 clusters; scope actual source per unit and frontier explicitly deferred.",
+    "assessment": "48 original questions and separate solutions, 141/176 and minimum 12/16 each chapter, optional separate, remediation map. Completion of manuscript not learner mastery."
   }
 }

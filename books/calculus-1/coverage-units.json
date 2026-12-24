@@ -1031,7 +1031,7 @@
     "CI11.05": {
       "chapter": "CI11",
       "title": "Kerja gaya sebagai akumulasi, force–displacement dan kondisi model ideal",
-      "source_pages": "R3 Bab VIII hlm. 83–93; Bab XIX hlm. 210–226; R7 VIII Supplement §1 hlm. 466",
+      "source_pages": "R3 Bab VIII hlm. 83–93; Bab XIX hlm. 210–226; R7 VIII Supplement §3 hlm. 465–466",
       "depth": "pendalaman",
       "source_status": "rujukan dipetakan dari sumber yang dibaca atau prasyarat; audit subkonsep sebelum penutupan"
     },
@@ -1045,35 +1045,35 @@
     "CI11.07": {
       "chapter": "CI11",
       "title": "Model pertumbuhan/decay integral, persamaan proporsional dan nilai awal",
-      "source_pages": "R3 Bab XIV hlm. 150–174; R4 Ch18 problems hlm. 351–362",
+      "source_pages": "R3 Bab XIV hlm. 150–174; R4 Ch18 problems hlm. 351–362; R7 VIII §7 hlm. 453–458",
       "depth": "pendalaman",
       "source_status": "rujukan dipetakan dari sumber yang dibaca atau prasyarat; audit subkonsep sebelum penutupan"
     },
     "CI11.08": {
       "chapter": "CI11",
       "title": "Perbandingan integral, estimasi jumlah, batas kesalahan dan interpretasi data",
-      "source_pages": "R4 Ch13 Appendix hlm. 282–284; Ch14 problems hlm. 295–302",
+      "source_pages": "R4 Ch13 Appendix hlm. 282–284; Ch14 problems hlm. 295–302; R7 VIII Supplement §2 hlm. 464–465",
       "depth": "pendalaman",
       "source_status": "rujukan dipetakan dari sumber yang dibaca atau prasyarat; audit subkonsep sebelum penutupan"
     },
     "CI11.09": {
       "chapter": "CI11",
       "title": "Membaca jalur parametrik waktu untuk laju komponen: persiapan bukan teori arc length",
-      "source_pages": "R4 Ch12 Appendix hlm. 244–252 (preview); R3 Bab VIII hlm. 83–93",
+      "source_pages": "R4 Ch12 Appendix hlm. 244–252 (preview); R3 Bab VIII hlm. 83–93; R7 VIII §7 hlm. 460–461",
       "depth": "pendalaman",
       "source_status": "rujukan dipetakan dari sumber yang dibaca atau prasyarat; audit subkonsep sebelum penutupan"
     },
     "CI11.10": {
       "chapter": "CI11",
       "title": "Audit batas validitas teorema, kontracontoh dan pemulihan lintas bab",
-      "source_pages": "R4 Ch5–15,18; R3 pendahuluan3/Bab I–XI, XIII–XV, XVII–XIX",
+      "source_pages": "R4 Ch5–15,18; R3 pendahuluan3/Bab I–XI, XIII–XV, XVII–XIX; R7 VI §§3–6 hlm. 303–328; VIII §§1–7 hlm. 398–461 dan Supplement hlm. 462–468",
       "depth": "pendalaman",
       "source_status": "rujukan dipetakan dari sumber yang dibaca atau prasyarat; audit subkonsep sebelum penutupan"
     },
     "CI11.11": {
       "chapter": "CI11",
       "title": "Gerbang akhir lintas 11 bab Calculus I: soal baru, pembuktian dan remediasi",
-      "source_pages": "R3/R4/R7 sesuai per unit yang dipelajari",
+      "source_pages": "R4 Ch5–15,18 hlm. 90–146,149–329,339–362 dan Appendix 219–229,244–252,282–284; R3 Pendahuluan3 hlm. 30–34, Bab I–XI hlm. 39–131, XIII–XV hlm. 139–183, XVII–XIX hlm. 191–226; R7 VI §§3–6 hlm. 303–328, VIII §§1–7 hlm. 398–461, Supplement hlm. 462–468",
       "depth": "asesmen",
       "source_status": "rujukan dipetakan dari sumber yang dibaca atau prasyarat; audit subkonsep sebelum penutupan"
     }

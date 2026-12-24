@@ -61,6 +61,56 @@ Karena $y$ kontinu, FTC memberi $y'=3y$, nilai awal 2. Dari CI06/08, solusi unik
 
 Kedua arah jelas.
 
+### Ketika nilai integran dan fungsi solusi berbeda di titik tertentu
+
+Persamaan integral kadang lebih halus daripada persamaan diferensial yang dipakai untuk menyelesaikannya. Misalkan kita mencari fungsi kontinu f pada seluruh real dengan
+
+```math
+\int_0^x f(t)\,dt = 2[f(x)]^2+C.
+```
+
+Dari x=0, $C=-2f(0)^2\le0$. Pada setiap lingkungan yang tidak memuat nol f, persamaan menunjukkan $f^2$ terdiferensiabel. Karena f kontinu dan tandanya tetap di lingkungan itu, f merupakan akar kuadrat lokal dengan tanda tetap, maka ia terdiferensialkan. Diferensiasikan:
+
+```math
+f=4ff',\qquad f\ne0\quad\Longrightarrow\quad f'=1/4.
+```
+
+Bila diasumsikan f paling banyak memiliki satu titik nol, setiap bagian tanpa nol adalah garis dengan kemiringan $1/4$. Kontinuitas di satu-satunya nol memaksa kedua garis bertemu dan menjadi garis yang sama. Jika tidak ada nol, seluruh real juga akan dipetakan oleh garis dengan kemiringan nonnol, sehingga pada kenyataannya ada satu nol. Jadi semua solusi dengan syarat ini ialah $f(x)=x/4+d$, $C=-2d^2$.
+
+Tetapi tanpa syarat sedikit nol, pembagian f telah melewatkan kemungkinan bagian bernilai nol. Untuk $a,b\gt 0$, ambil
+
+```math
+f(x)=\begin{cases}
+(x+a)/4,&x\lt -a,\\
+0,&-a\le x\le b,\\
+(x-b)/4,&x\gt b.
+\end{cases}
+```
+
+Ia kontinu tetapi tidak diferensiabel pada sambungan. Dengan $C=0$, setiap bagian memenuhi persamaan integral: di bagian kanan integral adalah $(x-b)^2/8$; bagian kiri $(x+a)^2/8$ dengan orientasi integral terbalik, dan keduanya sama dengan $2f(x)^2$; di tengah keduanya nol. Jadi memaksa seluruh solusi f diferensiabel akan menghilangkan solusi sah. Yang selalu terdiferensialkan di sini adalah $f^2$, bukan f sendiri.
+
+Contoh lain memeriksa integrabilitas, bukan sekadar mengambil turunan formal. Persamaan
+
+```math
+\int_0^x t\,g(t)dt=2x+x^2
+```
+
+mempunyai solusi $g(t)=2/t+2$ ketika $t\ne0$; di nol g dapat diberi nilai hingga sebarang. Integran $t g(t)$ berbatas dan berimpit dengan fungsi $2+2t$ selain satu titik; mengubah satu nilai tidak mengubah integral Riemann.
+
+Namun g sendiri tak terbatas dekat nol. Jangan menyimpulkan integral dari g saja adalah integral Riemann biasa.
+
+Sekarang ubah batas atas menjadi kuadrat:
+
+```math
+\int_0^{x^2}t\,g(t)dt=2x+x^2.
+```
+
+Pada domain dua sisi di sekitar nol, ruas kiri genap sebagai fungsi x tetapi ruas kanan bukan genap. Maka tidak ada solusi di domain tersebut. Bahkan bila domain dibatasi $x\ge0$, tidak ada solusi dengan integran $t g(t)$ terbatas dekat nol: jika nilai mutlaknya paling banyak M, ruas kiri dibatasi $Mx^2$, sedangkan untuk x positif kecil ruas kanan sedikitnya $2x$. Ketaksamaan $2x\le Mx^2$ tidak mungkin untuk semua x cukup kecil. Jadi diferensiasi formal yang menghasilkan fungsi tak terbatas tidak memecahkan persoalan Riemann biasa; versi integral tak wajar memerlukan definisi berbeda.
+
+### Jalur tambahan teorema nilai antara
+
+Misalkan f kontinu pada [a,b]. Fungsi akumulasi $F(x)=\int_a^x f$ mempunyai turunan f pada interval (dan turunan satu sisi yang cocok di ujung). Darboux menyatakan semua turunan mempunyai sifat nilai antara. Jadi kita juga dapat memperoleh IVT bagi fungsi kontinu dari FTC dan teorema Darboux, dengan memastikan argumen pada ujung memakai definisi turunan relatif atau memperpanjang f terus secara kontinu ke luar interval. Ini pemeriksaan hubungan dua teorema yang telah kita buktikan, bukan dasar awal pembuktian IVT.
+
 ### Contoh dengan batas berubah
 
 Definisikan $H(x)=\int_{x}^{2x}(1+t^2)\,dt$ pada seluruh real. Aturan batas berubah (FTC dan rantai) memberi
@@ -188,6 +238,8 @@ F(x)=\int_0^x(x-u)u\,du
 ```
 
 Turunan keduanya $x$, cocok dengan $g(x)$.
+
+Untuk akumulasi tiga tingkat, definisikan $K(x)=\tfrac12\int_0^x(x-u)^2g(u)\,du$. Uraikan kuadrat menjadi tiga suku dan diferensiasikan menggunakan aturan produk dan FTC. Suku batas saling membatalkan, sehingga $K'(x)=\int_0^x(x-u)g(u)\,du=F(x)$. Karena $K(0)=F(0)=F'(0)=0$, fungsi K memiliki tiga turunan dengan $K'''=g$ serta tiga kondisi awal nol. Ini menunjukkan bagaimana integral berulang menghasilkan antiturunan tingkat lebih tinggi tanpa teorema Fubini.
 
 ### Pengayaan: karakterisasi Schwarzian nol
 
