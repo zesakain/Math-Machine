@@ -497,7 +497,7 @@ Tulis kuosien perubahan untuk memeriksa titik sambung atau titik yang tidak regu
 48. Jika $v(t)=B(s(t))$ dan kendaraan kedua terlambat 2 s, buktikan ia juga memenuhi batas kelajuan yang sama pada posisi saat ini.
 49. $\theta(t)=4+t^2-2t$ rad. Hitung kecepatan sudut dan percepatan di t=3.
 50. Massa tetap 4 kg, posisi $s(t)=2t^2+t$ meter. Gaya resultan berapa pada model Newton?
-51. Model $s(t)=t^n$, t>0 dan n bilangan asli. Jika kelajuan dua kali lipat saat t dari 3 ke 6, berapa n?
+51. Model $s(t)=t^n$, t&gt;0 dan n bilangan asli. Jika kelajuan dua kali lipat saat t dari 3 ke 6, berapa n?
 
 ## 4.1 B.11 Solusi latihan
 
@@ -574,10 +574,10 @@ Tulis kuosien perubahan untuk memeriksa titik sambung atau titik yang tidak regu
 4. Tidak; $|x|$ di nol memberi pembilang 0 meski kuosien biasa berbeda di kedua sisi.
 5. Pisah pembilang di F(a); hasil rata-rata berbobot $h/(h+k)$ dan $k/(h+k)$ dari dua kuosien biasa, bobot berjumlah 1. Masing-masing galat dari F'(a) kurang dari epsilon untuk h,k kecil, sehingga galat gabungan juga kurang dari epsilon.
 6. Kuosien di -a $[f(-a+h)-f(-a)]/h=[f(a)-f(a-h)]/h=Q_a(-h)$; limitnya f'(a).
-7. $F'''=24x$ untuk x>0 dan 0 jika x≤0. Kuosien di nol 24 dari kanan dan 0 dari kiri.
+7. $F'''=24x$ untuk x&gt;0 dan 0 jika x≤0. Kuosien di nol 24 dari kanan dan 0 dari kiri.
 8. Kemiringan 12, Y=12X−16. Galat $X^3-12X+16=(X-2)^2(X+4)$; titik lain (-4,-64).
 9. s(0)=s(4)=9, s(2)=5, perpindahan nol dan jarak 8 m: rata-rata 0 dan 2 m/s. v(1)=−2 m/s, a=2 m/s².
-10. Untuk h rasional, a+h irasional sehingga kuosien 0. Untuk $r_n=\lfloor10^na\rfloor/10^n$, $|r_n-a|\lt 10^{-n}$ dan $T(r_n)\ge10^{-n}$; magnitudo kuosien >1 sepanjang pendekatan. Dua pola bertentangan.
+10. Untuk h rasional, a+h irasional sehingga kuosien 0. Untuk $r_n=\lfloor10^na\rfloor/10^n$, $|r_n-a|\lt 10^{-n}$ dan $T(r_n)\ge10^{-n}$; magnitudo kuosien &gt;1 sepanjang pendekatan. Dua pola bertentangan.
 
 Targetkan minimal 8/10, termasuk bukti satu sisi, limit kuosien osilatif atau apit, dan kegagalan turunan berulang. Jika kesulitan, tulis kembali definisi kuosien sebelum mencoba rumus. Naskah selesai tidak sama dengan penguasaan pembaca.
 

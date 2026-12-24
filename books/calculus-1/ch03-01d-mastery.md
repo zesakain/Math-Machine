@@ -21,7 +21,7 @@ Ada 24 soal utama, masing-masing empat poin, total 96. Empat tantangan opsional 
 1. Buktikan $f(x)=4x^2-3x$ kontinu pada setiap real a dengan memilih delta eksplisit yang bergantung pada a dan epsilon.
 2. Fungsi $g(x)=\sqrt{5-x}$ dengan domain $(-\infty,5]$. Buktikan kontinuitas relatif di x=5. Apakah dibutuhkan nilai fungsi di sisi kanan 5?
 3. Definisikan $h(x)=1/(x-2)$ pada domain real tanpa 2, dan $f(x)=x^2$. Tentukan domain $h\circ f$ dan buktikan komposisi kontinu pada domain tersebut.
-4. Jika fungsi kontinu f memenuhi f(a)<0, buktikan ada lingkungan a yang nilai f-nya tetap negatif. Jelaskan mengapa syarat f(a)<0 tidak bisa diganti f(a)≤0.
+4. Jika fungsi kontinu f memenuhi f(a)&lt;0, buktikan ada lingkungan a yang nilai f-nya tetap negatif. Jelaskan mengapa syarat f(a)&lt;0 tidak bisa diganti f(a)≤0.
 5. Definisikan
 
 ```math
@@ -36,7 +36,7 @@ Cari semua pasangan (a,b) agar p kontinu pada seluruh real.
 
 ### Bagian B — teorema global dan pembuktian
 
-7. Buktikan teorema nilai antara untuk f kontinu pada [a,b] dan f(a)<c<f(b) dengan supremum sebuah himpunan. Jelaskan mengapa titik yang ditemukan berada di dalam interval.
+7. Buktikan teorema nilai antara untuk f kontinu pada [a,b] dan f(a)&lt;c&lt;f(b) dengan supremum sebuah himpunan. Jelaskan mengapa titik yang ditemukan berada di dalam interval.
 8. Buktikan persamaan $x^3+x-5=0$ memiliki akar pada (1,2). Buktikan keunikannya tanpa turunan menggunakan faktorisasi selisih kubik.
 9. Dengan teorema nilai antara, jelaskan keberadaan akar real untuk polinomial berderajat ganjil yang koefisien utama taknol. Apakah hasil itu menjamin semua akarnya real?
 10. Fungsi f kontinu pada [a,b]. Buktikan keterbatasan dengan argumen supremum dari ujung interval yang telah diketahui terbatas. Jangan menggunakan teorema nilai ekstrem sebagai premis.
@@ -46,9 +46,9 @@ Cari semua pasangan (a,b) agar p kontinu pada seluruh real.
 ### Bagian C — aplikasi, kekompakan dan akar
 
 13. Diberi f kontinu dari [0,1] ke [0,1]. Buktikan ada x dengan f(x)=x. Apakah selalu unik? Beri penyangkal.
-14. Fungsi f dan g kontinu pada [1,4], f(1)>g(1) dan f(4)<g(4). Buktikan grafik berpotongan, lalu berikan contoh dengan lebih dari satu titik potong.
+14. Fungsi f dan g kontinu pada [1,4], f(1)&gt;g(1) dan f(4)&lt;g(4). Buktikan grafik berpotongan, lalu berikan contoh dengan lebih dari satu titik potong.
 15. Buktikan setiap fungsi kontinu $f:[0,1]\to\mathbb Q$ konstan (menggunakan fakta di antara dua rasional berbeda terdapat bilangan irasional).
-16. Dengan biseksi, mulailah mencari akar $x^2-3$ pada [1,2]. Tulis empat interval berturutan dengan perubahan tanda/akar tepat. Berapa lebar interval setelah n langkah dan berapa langkah cukup untuk menjamin lebar <0,001?
+16. Dengan biseksi, mulailah mencari akar $x^2-3$ pada [1,2]. Tulis empat interval berturutan dengan perubahan tanda/akar tepat. Berapa lebar interval setelah n langkah dan berapa langkah cukup untuk menjamin lebar &lt;0,001?
 17. Misalkan f kontinu dan $f(x)^2=x^2$ pada seluruh real. Tentukan semua fungsi f yang mungkin. Jelaskan peran tanda kontinu pada interval tanpa nol.
 18. Diberikan f kontinu pada interval terbuka (0,1) dengan $f(x)\to+\infty$ saat x→0⁺ dan x→1⁻. Buktikan f mencapai minimum di (0,1).
 
@@ -65,11 +65,11 @@ Cari semua pasangan (a,b) agar p kontinu pada seluruh real.
 
 **T1.** Jika f kontinu pada seluruh real dan memenuhi f(x+y)=f(x)+f(y), buktikan f(x)=cx untuk suatu c real. Jelaskan bagian bukti yang membutuhkan kontinuitas, setelah memperoleh kesamaan pada bilangan rasional.
 
-**T2.** Jika f kontinu pada [0,1], dan setiap x di interval mempunyai f(x)>0, buktikan ada c>0 sehingga f(x)≥c untuk semua x. Berikan penyangkal pada (0,1).
+**T2.** Jika f kontinu pada [0,1], dan setiap x di interval mempunyai f(x)&gt;0, buktikan ada c&gt;0 sehingga f(x)≥c untuk semua x. Berikan penyangkal pada (0,1).
 
-**T3.** Buktikan bentuk Rising Sun Lemma berikut. Sebut x titik bayangan ketika ada y>x dengan f(y)>f(x). Misalkan f kontinu pada real, a<b bukan titik bayangan, tetapi semua titik di (a,b) adalah titik bayangan. Buktikan f(a)=f(b). Gunakan IVT dan pencapaian maksimum/minimum pada interval untuk menemukan kontradiksi jika f(a)>f(b).
+**T3.** Buktikan bentuk Rising Sun Lemma berikut. Sebut x titik bayangan ketika ada y&gt;x dengan f(y)&gt;f(x). Misalkan f kontinu pada real, a&lt;b bukan titik bayangan, tetapi semua titik di (a,b) adalah titik bayangan. Buktikan f(a)=f(b). Gunakan IVT dan pencapaian maksimum/minimum pada interval untuk menemukan kontradiksi jika f(a)&gt;f(b).
 
-**T4.** Misalkan f_n kontinu pada [a,b], dan terdapat f sehingga untuk setiap ε>0 ada N dengan $|f_n(x)-f(x)|\lt \varepsilon$ bagi semua x di interval dan n≥N. Buktikan f kontinu pada [a,b] tanpa menukar limit secara langsung; pilih n tetap lalu gunakan ketaksamaan segitiga.
+**T4.** Misalkan f_n kontinu pada [a,b], dan terdapat f sehingga untuk setiap ε&gt;0 ada N dengan $|f_n(x)-f(x)|\lt \varepsilon$ bagi semua x di interval dan n≥N. Buktikan f kontinu pada [a,b] tanpa menukar limit secara langsung; pilih n tetap lalu gunakan ketaksamaan segitiga.
 
 ## 4. Pembahasan Bagian A
 
@@ -85,13 +85,13 @@ Jika $|x-a|\lt 1$, maka $|x|\le|a|+1$ sehingga $|4(x+a)-3|\le8|a|+7$. Pilih
 \delta=\min\left(1,\frac{\varepsilon}{8|a|+7}\right).
 ```
 
-Untuk semua x dengan jarak <δ, galat <ε. Karena a sembarang, f kontinu pada seluruh real.
+Untuk semua x dengan jarak &lt;δ, galat &lt;ε. Karena a sembarang, f kontinu pada seluruh real.
 
-**2.** Nilai g(5)=0. Untuk x≤5, $|g(x)-g(5)|=\sqrt{5-x}=\sqrt{|x-5|}$. Pilih δ=ε². Jika x berada dalam domain dan |x−5|<δ, galat <ε. Kontinuitas relatif tidak memerlukan nilai g di x>5 karena titik-titik tersebut di luar domain.
+**2.** Nilai g(5)=0. Untuk x≤5, $|g(x)-g(5)|=\sqrt{5-x}=\sqrt{|x-5|}$. Pilih δ=ε². Jika x berada dalam domain dan |x−5|&lt;δ, galat &lt;ε. Kontinuitas relatif tidak memerlukan nilai g di x&gt;5 karena titik-titik tersebut di luar domain.
 
 **3.** Komposisi $(h\circ f)(x)=1/(x^2-2)$, domain $\mathbb R\setminus\{-\sqrt2,\sqrt2\}$. f polinomial kontinu pada seluruh real. Pada setiap titik domain komposisi, f(x)≠2, dan h kontinu tepat pada domain real tanpa 2. Maka hukum komposisi menjamin kontinuitas. Titik yang dilarang tidak menjadi kontinu hanya karena di luar domain.
 
-**4.** Ambil ε=−f(a)/2>0. Terdapat δ sehingga $|f(x)-f(a)|\lt \varepsilon$ pada x dekat a dalam domain. Maka $f(x)\lt f(a)+(-f(a)/2)=f(a)/2\lt 0$. Jika f(a)=0, tidak ada jarak positif dari nol yang dapat digunakan. Contoh f(x)=x, a=0, kontinu dengan f(0)=0 tetapi berubah tanda pada setiap lingkungan dua sisi.
+**4.** Ambil ε=−f(a)/2&gt;0. Terdapat δ sehingga $|f(x)-f(a)|\lt \varepsilon$ pada x dekat a dalam domain. Maka $f(x)\lt f(a)+(-f(a)/2)=f(a)/2\lt 0$. Jika f(a)=0, tidak ada jarak positif dari nol yang dapat digunakan. Contoh f(x)=x, a=0, kontinu dengan f(0)=0 tetapi berubah tanda pada setiap lingkungan dua sisi.
 
 **5.** Fungsi polinomial kontinu pada masing-masing bagian. Di x=2, nilai dan limit kiri $2^2-1=3$. Limit kanan 2a+b. Jadi syarat dan juga cukup adalah 2a+b=3, yaitu b=3−2a dengan a real sembarang.
 
@@ -99,15 +99,15 @@ Untuk semua x dengan jarak <δ, galat <ε. Karena a sembarang, f kontinu pada se
 
 ## 5. Pembahasan Bagian B
 
-**7.** Tetapkan $A=\{x\in[a,b]:f(x)\lt c\}$. Himpunan tidak kosong karena a∈A, dibatasi atas b. Oleh kelengkapan real, s=sup A ada. Dari kontinuitas di a dan b, tanda f(a)−c negatif bertahan sedikit ke kanan, dan tanda f(b)−c positif bertahan sedikit ke kiri, sehingga a<s<b.
+**7.** Tetapkan $A=\{x\in[a,b]:f(x)\lt c\}$. Himpunan tidak kosong karena a∈A, dibatasi atas b. Oleh kelengkapan real, s=sup A ada. Dari kontinuitas di a dan b, tanda f(a)−c negatif bertahan sedikit ke kanan, dan tanda f(b)−c positif bertahan sedikit ke kiri, sehingga a&lt;s&lt;b.
 
-Andaikan f(s)<c. Kontinuitas memberi interval sedikit di kanan s dengan f<c. Titik di kanan s itu termasuk A, bertentangan s batas atas.
+Andaikan f(s)&lt;c. Kontinuitas memberi interval sedikit di kanan s dengan f&lt;c. Titik di kanan s itu termasuk A, bertentangan s batas atas.
 
-Andaikan f(s)>c. Kontinuitas memberi interval di sekitar s dengan f>c, sehingga tidak ada anggota A yang cukup dekat s dari kiri. Tetapi definisi supremum menjamin ada anggota A dalam setiap interval $(s-\eta,s]$. Kontradiksi.
+Andaikan f(s)&gt;c. Kontinuitas memberi interval di sekitar s dengan f&gt;c, sehingga tidak ada anggota A yang cukup dekat s dari kiri. Tetapi definisi supremum menjamin ada anggota A dalam setiap interval $(s-\eta,s]$. Kontradiksi.
 
 Jadi f(s)=c. Kita memakai kelengkapan untuk memperoleh s, dan kontinuitas untuk menolak kedua alternatif.
 
-**8.** Polinomial p(x)=x³+x−5 kontinu. p(1)=−3 dan p(2)=5, sehingga IVT memberi akar di (1,2). Untuk u<v,
+**8.** Polinomial p(x)=x³+x−5 kontinu. p(1)=−3 dan p(2)=5, sehingga IVT memberi akar di (1,2). Untuk u&lt;v,
 
 ```math
 p(v)-p(u)=(v-u)(v^2+uv+u^2+1)\gt 0,
@@ -123,22 +123,22 @@ karena $v^2+uv+u^2=(u+v/2)^2+3v^2/4\ge0$. Maka p naik ketat dan tidak dapat memp
 B=\{t\in[a,b]:f\text{ terbatas pada }[a,t]\}.
 ```
 
-Himpunan tidak kosong (a termasuk). B dibatasi atas b, sehingga s=sup B. Andaikan s<b. Kontinuitas pada s memberi δ sehingga f terbatas pada sekitar s, misalnya $|f(x)-f(s)|\lt 1$ untuk x cukup dekat. Dari supremum, pilih t∈B dekat s dari kiri. Dengan menggabungkan [a,t] yang terbatas dan lingkungan s yang terbatas, kita mendapat interval [a,s+η] terbatas untuk η>0 kecil dengan s+η≤b. Bertentangan dengan s supremum. Jadi s=b.
+Himpunan tidak kosong (a termasuk). B dibatasi atas b, sehingga s=sup B. Andaikan s&lt;b. Kontinuitas pada s memberi δ sehingga f terbatas pada sekitar s, misalnya $|f(x)-f(s)|\lt 1$ untuk x cukup dekat. Dari supremum, pilih t∈B dekat s dari kiri. Dengan menggabungkan [a,t] yang terbatas dan lingkungan s yang terbatas, kita mendapat interval [a,s+η] terbatas untuk η&gt;0 kecil dengan s+η≤b. Bertentangan dengan s supremum. Jadi s=b.
 
 Masih perlu menunjukkan b∈B, bukan hanya s=b. Kontinuitas relatif di b memberi lingkungan kiri b tempat f terbatas. Pilih t∈B dekat b dan gabung dua interval; maka f terbatas di seluruh [a,b].
 
-**11.** Karena f terbatas, himpunan nilai mempunyai supremum M. Andaikan tidak ada titik y dengan f(y)=M, sehingga M−f(x)>0 untuk semua x. Fungsi
+**11.** Karena f terbatas, himpunan nilai mempunyai supremum M. Andaikan tidak ada titik y dengan f(y)=M, sehingga M−f(x)&gt;0 untuk semua x. Fungsi
 
 ```math
 g(x)=\frac1{M-f(x)}
 ```
 
-kontinu pada [a,b]. Dari teorema keterbatasan, g dibatasi atas K>0. Maka $M-f(x)\ge1/K$ untuk semua x, sehingga $M-1/K$ adalah batas atas nilai f yang lebih kecil dari M, kontradiksi. Jadi M tercapai. Untuk minimum, gunakan hasil maksimum pada fungsi kontinu -f.
+kontinu pada [a,b]. Dari teorema keterbatasan, g dibatasi atas K&gt;0. Maka $M-f(x)\ge1/K$ untuk semua x, sehingga $M-1/K$ adalah batas atas nilai f yang lebih kecil dari M, kontradiksi. Jadi M tercapai. Untuk minimum, gunakan hasil maksimum pada fungsi kontinu -f.
 
 **12.**
 - $f(x)=1/x$ pada (0,1) kontinu dan tak terbatas.
 - $g(x)=x$ pada (0,1) kontinu, supremum 1 tetapi tidak pernah mencapainya.
-- $h(x)=x$ untuk 0≤x<1 dan h(1)=0 pada [0,1]. Diskontinu di 1; supremum tetap 1 tetapi tidak tercapai.
+- $h(x)=x$ untuk 0≤x&lt;1 dan h(1)=0 pada [0,1]. Diskontinu di 1; supremum tetap 1 tetapi tidak tercapai.
 
 Hipotesis interval tertutup terbatas dan kontinuitas seluruh interval masing-masing memiliki peran.
 
@@ -154,13 +154,13 @@ Hipotesis interval tertutup terbatas dan kontinuitas seluruh interval masing-mas
 
 **17.** Pada x≠0, definisikan $g(x)=f(x)/x$, kontinu pada masing-masing interval (-∞,0) dan (0,∞), dan $g(x)^2=1$. Karena g hanya dapat bernilai ±1, g konstan pada setiap interval (jika berubah tanda, IVT memaksa nilai 0 yang mustahil). Dua pilihan tanda bebas, menghasilkan f=x, f=-x, f=|x|, f=-|x|. Di x=0, f(0)²=0 sehingga f(0)=0; semuanya kontinu.
 
-**18.** Pilih t₀=1/2 dan M=f(t₀). Karena f→+∞ pada kedua ujung, ada δ∈(0,1/2) sehingga f(x)>M di luar [δ,1−δ] dalam domain. Pada interval tertutup [δ,1−δ], f mencapai minimum di y menurut EVT. Nilainya ≤M karena t₀ termasuk interval. Semua titik di luar interval memiliki nilai >M≥f(y). Maka y merupakan minimum global di (0,1).
+**18.** Pilih t₀=1/2 dan M=f(t₀). Karena f→+∞ pada kedua ujung, ada δ∈(0,1/2) sehingga f(x)&gt;M di luar [δ,1−δ] dalam domain. Pada interval tertutup [δ,1−δ], f mencapai minimum di y menurut EVT. Nilainya ≤M karena t₀ termasuk interval. Semua titik di luar interval memiliki nilai &gt;M≥f(y). Maka y merupakan minimum global di (0,1).
 
 ## 7. Pembahasan Bagian D
 
-**19.** $|f(x)-f(y)|=2|x-y|$. Untuk setiap ε>0, pilih δ=ε/2, yang tidak bergantung pada x atau y. Maka semua pasangan x,y real dengan |x-y|<δ memiliki galat <ε. Jadi kontinu seragam.
+**19.** $|f(x)-f(y)|=2|x-y|$. Untuk setiap ε&gt;0, pilih δ=ε/2, yang tidak bergantung pada x atau y. Maka semua pasangan x,y real dengan |x-y|&lt;δ memiliki galat &lt;ε. Jadi kontinu seragam.
 
-**20.** Kontinuitas biasa mengikuti status polinomial. Untuk ε=1, ambil sembarang δ>0. Pilih x>1/δ dan y=x+δ/2. Jarak input δ/2<δ. Galat
+**20.** Kontinuitas biasa mengikuti status polinomial. Untuk ε=1, ambil sembarang δ&gt;0. Pilih x&gt;1/δ dan y=x+δ/2. Jarak input δ/2&lt;δ. Galat
 
 ```math
 y^2-x^2=x\delta+\frac{\delta^2}{4}\gt 1.
@@ -170,7 +170,7 @@ Karena setiap δ gagal untuk ε tetap ini, kontinuitas seragam tidak berlaku.
 
 **21.** Pada x,y≥2, $|1/x-1/y|=|x-y|/(xy)\le|x-y|/4$. Pilih δ=4ε, seragam.
 
-Pada (0,2], untuk ε=1, pilih n besar dengan $1/n\lt 2,\ 1/(n+1)\lt 2$ serta jarak $1/n-1/(n+1)\lt \delta$. Nilai fungsi berbeda tepat 1, sehingga radius δ tidak memenuhi ketaksamaan ketat <1. Maka tidak kontinu seragam.
+Pada (0,2], untuk ε=1, pilih n besar dengan $1/n\lt 2,\ 1/(n+1)\lt 2$ serta jarak $1/n-1/(n+1)\lt \delta$. Nilai fungsi berbeda tepat 1, sehingga radius δ tidak memenuhi ketaksamaan ketat &lt;1. Maka tidak kontinu seragam.
 
 **22.** Ada batas M≥1 dengan |f|,|g|≤M pada A. Untuk setiap ε, kontinuitas seragam memberi δ_f,δ_g agar $|f(x)-f(y)|,|g(x)-g(y)|\lt \varepsilon/(2M)$ jika input berjarak kurang dari radius masing-masing. Pilih δ minimum, lalu
 
@@ -182,7 +182,7 @@ Pada (0,2], untuk ε=1, pilih n besar dengan $1/n\lt 2,\ 1/(n+1)\lt 2$ serta jar
 
 Tanpa keterbatasan, ambil f(x)=x dan g(x)=x pada seluruh real; keduanya kontinu seragam tetapi produk x² tidak demikian, seperti dibuktikan pada soal 20.
 
-**23.** Andaikan tidak seragam: ada ε₀>0 sehingga untuk sembarang δ terdapat pasangan titik dengan jarak <δ namun galat keluaran ≥ε₀. Untuk menghindari persoalan pasangan yang menyeberangi titik tengah, kita akan memilih subsekuens salah satu titik dan mempertahankan pasangannya.
+**23.** Andaikan tidak seragam: ada ε₀&gt;0 sehingga untuk sembarang δ terdapat pasangan titik dengan jarak &lt;δ namun galat keluaran ≥ε₀. Untuk menghindari persoalan pasangan yang menyeberangi titik tengah, kita akan memilih subsekuens salah satu titik dan mempertahankan pasangannya.
 
 Pilih untuk tiap n pasangan x_n,y_n dalam [a,b] dengan $|x_n-y_n|\lt 1/n$ tetapi $|f(x_n)-f(y_n)|\ge\varepsilon_0$. Susun interval bersarang dengan membelah [a,b] dan memilih separuh yang berisi takhingga banyak anggota (dengan indeks) barisan x_n. Setiap langkah mungkin karena gabungan dua separuh mencakup interval sebelumnya. Lebar menuju nol; kelengkapan memberi titik s yang unik di semua interval.
 
@@ -192,17 +192,17 @@ Dari tiap interval ke-k, pilih indeks n_k lebih besar dari indeks sebelumnya dan
 
 ## 8. Pembahasan tantangan
 
-**T1.** Dari aditivitas, f(0)=0 dan f(-x)=-f(x). Ambil c=f(1). Induksi menunjukkan f(n)=nc untuk setiap bulat n. Untuk rasional m/n dengan n>0, aditivitas memberi $nf(m/n)=f(m)=mc$, sehingga f(m/n)=c(m/n).
+**T1.** Dari aditivitas, f(0)=0 dan f(-x)=-f(x). Ambil c=f(1). Induksi menunjukkan f(n)=nc untuk setiap bulat n. Untuk rasional m/n dengan n&gt;0, aditivitas memberi $nf(m/n)=f(m)=mc$, sehingga f(m/n)=c(m/n).
 
 Untuk x real sembarang, pilih barisan rasional r_n→x (kerapatan). Kontinuitas di x memberi f(r_n)→f(x), sedangkan c r_n→cx. Dengan ketunggalan limit, f(x)=cx. Langkah terakhir memakai kontinuitas; nilai pada rasional saja tidak menentukan seluruh fungsi tanpa kondisi tambahan.
 
-**T2.** Teorema nilai ekstrem memberi y di [0,1] dengan nilai minimum f(y). Karena setiap nilai f positif, c=f(y)>0. Maka f(x)≥c. Penyangkal pada interval terbuka: f(x)=x pada (0,1), positif untuk setiap x tetapi tidak mempunyai batas bawah positif.
+**T2.** Teorema nilai ekstrem memberi y di [0,1] dengan nilai minimum f(y). Karena setiap nilai f positif, c=f(y)&gt;0. Maka f(x)≥c. Penyangkal pada interval terbuka: f(x)=x pada (0,1), positif untuk setiap x tetapi tidak mempunyai batas bawah positif.
 
-**T3.** Karena a bukan titik bayangan, semua y>a memenuhi f(y)≤f(a), sehingga f(b)≤f(a). Andaikan ketaksamaan ketat. Pilih nilai c di antara f(b) dan f(a). IVT memberi setidaknya satu x∈(a,b) dengan f(x)=c.
+**T3.** Karena a bukan titik bayangan, semua y&gt;a memenuhi f(y)≤f(a), sehingga f(b)≤f(a). Andaikan ketaksamaan ketat. Pilih nilai c di antara f(b) dan f(a). IVT memberi setidaknya satu x∈(a,b) dengan f(x)=c.
 
-Himpunan level c pada [a,b] tertutup dan terbatas, tidak kosong; supremumnya s merupakan anggota, karena ada titik-titik level yang mendekati s dan f kontinu. Karena f(a) dan f(b) bukan c, s∈(a,b). Untuk y∈(s,b], f(y) tidak dapat melebihi c: jika ada f(y)>c dan f(b)<c, IVT akan memberi titik level c di kanan s, kontradiksi pemilihan s. Untuk y>b, karena b bukan titik bayangan, f(y)≤f(b)<c. Maka tidak ada y>s dengan f(y)>f(s)=c. Artinya s bukan titik bayangan, bertentangan dengan semua titik di (a,b) adalah titik bayangan. Jadi f(a)=f(b).
+Himpunan level c pada [a,b] tertutup dan terbatas, tidak kosong; supremumnya s merupakan anggota, karena ada titik-titik level yang mendekati s dan f kontinu. Karena f(a) dan f(b) bukan c, s∈(a,b). Untuk y∈(s,b], f(y) tidak dapat melebihi c: jika ada f(y)&gt;c dan f(b)&lt;c, IVT akan memberi titik level c di kanan s, kontradiksi pemilihan s. Untuk y&gt;b, karena b bukan titik bayangan, f(y)≤f(b)&lt;c. Maka tidak ada y&gt;s dengan f(y)&gt;f(s)=c. Artinya s bukan titik bayangan, bertentangan dengan semua titik di (a,b) adalah titik bayangan. Jadi f(a)=f(b).
 
-**T4.** Ambil titik a₀ dalam interval dan ε>0. Dari hipotesis konvergensi seragam, pilih satu n tetap sehingga $|f_n(x)-f(x)|\lt \varepsilon/3$ untuk semua x. Karena f_n kontinu di a₀, ada δ>0 sehingga pada domain dengan $|x-a_0|\lt \delta$ berlaku $|f_n(x)-f_n(a_0)|\lt \varepsilon/3$. Gunakan ketaksamaan segitiga:
+**T4.** Ambil titik a₀ dalam interval dan ε&gt;0. Dari hipotesis konvergensi seragam, pilih satu n tetap sehingga $|f_n(x)-f(x)|\lt \varepsilon/3$ untuk semua x. Karena f_n kontinu di a₀, ada δ&gt;0 sehingga pada domain dengan $|x-a_0|\lt \delta$ berlaku $|f_n(x)-f_n(a_0)|\lt \varepsilon/3$. Gunakan ketaksamaan segitiga:
 
 ```math
 |f(x)-f(a_0)|
