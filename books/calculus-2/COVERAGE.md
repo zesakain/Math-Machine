@@ -1,6 +1,6 @@
 # Peta cakupan Calculus II
 
-**CII-v1 — 245 unit pedagogis dalam 24 bab; 183/245 unit telah memiliki bukti naskah.**
+**CII-v1 — 245 unit pedagogis dalam 24 bab; 214/245 unit telah memiliki bukti naskah.**
 
 Penyebut dibekukan dari lingkup yang dipetakan melalui pembacaan halaman sumber aktual, bukan dari jumlah halaman, jumlah soal, atau target persentase. Satu unit adalah kelompok konsep, metode, pembuktian, keluarga latihan dan kasus batas yang berbeda. Setiap unit terbit membutuhkan pembacaan lengkap halaman yang relevan, uraian orisinal, contoh/noncontoh, latihan dan solusi, lalu pemeriksaan bukti. Peta ini tidak menyatakan bahwa seluruh teks yang dipetakan telah selesai ditulis atau diaudit semantik. Beberapa bab R4 yang dicross-check melalui bagian aktual (20,22–24) memerlukan pembacaan penuh latihan saat unit ditutup.
 
@@ -49,13 +49,13 @@ Ini merupakan satu domain akhir matematika dari lima domain yang diminta. Lingku
 | CII16 — Kalkulus multivariabel: turunan, Hessian dan fungsi invers | 12 | 12 | 0 |
 | CII17 — Integral berganda dan perubahan koordinat | 10 | 10 | 0 |
 | CII18 — Permukaan, metric, integral permukaan dan kelengkungan | 12 | 12 | 0 |
-| CII19 — Bilangan kompleks lanjutan dan fungsi kompleks | 9 | 0 | 9 |
-| CII20 — Deret kompleks, fungsi elementer dan asimtotik | 11 | 0 | 11 |
-| CII21 — Persamaan diferensial skalar dan pengantar PDE | 11 | 0 | 11 |
+| CII19 — Bilangan kompleks lanjutan dan fungsi kompleks | 9 | 9 | 0 |
+| CII20 — Deret kompleks, fungsi elementer dan asimtotik | 11 | 11 | 0 |
+| CII21 — Persamaan diferensial skalar dan pengantar PDE | 11 | 11 | 0 |
 | CII22 — Sistem diferensial linear homogen dan matrix exponential | 11 | 0 | 11 |
 | CII23 — Sistem berubah koefisien, periodik dan Hamiltonian | 12 | 0 | 12 |
 | CII24 — Sintesis Calculus II dan gerbang akhir | 8 | 0 | 8 |
-| **Total** | **245** | **183** | **62** |
+| **Total** | **245** | **214** | **31** |
 
 ## Rincian unit
 
@@ -338,47 +338,47 @@ Tingkat **pendalaman** berarti konsep/metode/pembuktian baru atau aplikasi subst
 
 | ID | Sasaran | Tingkat | Sumber cetak | Status |
 |---|---|---|---|---|
-| CII19.01 | Complex field construction, Cardano depressed cubic branch pairing and zero/repeated cases | pendalaman | R4 Ch25 hlm.526–540; PC10 prasyarat | Terbuka |
-| CII19.02 | Nth roots and primitive roots unity, conjugation/real factors, complex plane loci and half-plane | pendalaman | R4 Ch25 hlm.526–540; PC10 prasyarat | Terbuka |
-| CII19.03 | Complex limit and continuity componentwise/all paths, topology compact rectangle and extreme modulus | pendalaman | R4 Ch26 hlm.541–554 | Terbuka |
-| CII19.04 | Argument/root branches and no global continuous root even on circle, algebraic vs continuous choice | pendalaman | R4 Ch26 hlm.541–554 | Terbuka |
-| CII19.05 | Fundamental theorem algebra minimum modulus proof via coercivity and leading local term direction | pendalaman | R4 Ch26 hlm.541–554 | Terbuka |
-| CII19.06 | Real factorization and nonnegative polynomial sum of squares, Gauss–Lucas convex hull proof | pendalaman | R4 Ch26 hlm.541–554 | Terbuka |
-| CII19.07 | Complex derivative, conjugate non-differentiable, Cauchy–Riemann necessary and sufficient under real differentiability | pendalaman | R4 Ch26 hlm.541–554 | Terbuka |
-| CII19.08 | Derivative zero on connected domain constant, power/rational derivative and modulus counterexamples | pendalaman | R4 Ch26 hlm.541–554 | Terbuka |
-| CII19.09 | Asesmen complex algebra, branches, FTA and derivative | asesmen | R4 Ch25–26 hlm.526–554 | Terbuka |
+| CII19.01 | Complex field construction, Cardano depressed cubic branch pairing and zero/repeated cases | pendalaman | R4 Ch25 hlm.526–540; PC10 prasyarat | Terbit: [CII19 A](ch19-01a-complex-roots-branches.md) |
+| CII19.02 | Nth roots and primitive roots unity, conjugation/real factors, complex plane loci and half-plane | pendalaman | R4 Ch25 hlm.526–540; PC10 prasyarat | Terbit: [CII19 A](ch19-01a-complex-roots-branches.md) |
+| CII19.03 | Complex limit and continuity componentwise/all paths, topology compact rectangle and extreme modulus | pendalaman | R4 Ch26 hlm.541–554 | Terbit: [CII19 A](ch19-01a-complex-roots-branches.md) |
+| CII19.04 | Argument/root branches and no global continuous root even on circle, algebraic vs continuous choice | pendalaman | R4 Ch26 hlm.541–554 | Terbit: [CII19 A](ch19-01a-complex-roots-branches.md) |
+| CII19.05 | Fundamental theorem algebra minimum modulus proof via coercivity and leading local term direction | pendalaman | R4 Ch26 hlm.541–554 | Terbit: [CII19 B](ch19-01b-fta-complex-derivative.md) |
+| CII19.06 | Real factorization and nonnegative polynomial sum of squares, Gauss–Lucas convex hull proof | pendalaman | R4 Ch26 hlm.541–554 | Terbit: [CII19 B](ch19-01b-fta-complex-derivative.md) |
+| CII19.07 | Complex derivative, conjugate non-differentiable, Cauchy–Riemann necessary and sufficient under real differentiability | pendalaman | R4 Ch26 hlm.541–554 | Terbit: [CII19 B](ch19-01b-fta-complex-derivative.md) |
+| CII19.08 | Derivative zero on connected domain constant, power/rational derivative and modulus counterexamples | pendalaman | R4 Ch26 hlm.541–554 | Terbit: [CII19 B](ch19-01b-fta-complex-derivative.md) |
+| CII19.09 | Asesmen complex algebra, branches, FTA and derivative | asesmen | R4 Ch25–26 hlm.526–554 | Terbit: [CII19 C](ch19-01c-mastery.md) |
 
 ### CII20 — Deret kompleks, fungsi elementer dan asimtotik
 
 | ID | Sasaran | Tingkat | Sumber cetak | Status |
 |---|---|---|---|---|
-| CII20.01 | Complex sequences/series Cauchy, absolute comparison and componentwise convergence/rearrangement | pendalaman | R4 Ch27 hlm.555–560,567–571 | Terbuka |
-| CII20.02 | Power disks radius limsup proof/0/∞ and boundary cases, sparse coefficient ratio cautions | pendalaman | R4 Ch27 hlm.557–560,568–569 | Terbuka |
-| CII20.03 | Complex series derivative direct tail estimate, same radius, all derivatives and coefficient uniqueness, recenter radius bound | pendalaman | R4 Ch27 hlm.560–567 | Terbuka |
-| CII20.04 | Complex product/reciprocal/composition, analytic identity and singularity, holomorphic→analytic flagged theorem beyond proof scope | pendalaman | R4 Ch27 hlm.560–567 | Terbuka |
-| CII20.05 | Entire exp/sin/cos by series, addition formulas, imaginary-axis growth, Euler and range | pendalaman | R4 Ch27 hlm.563–571; R7 VIII Supplement §3 hlm.472–482 | Terbuka |
-| CII20.06 | Complex log and branch multivalued powers, rational/irrational exponents and exponent law failures | pendalaman | R4 Ch27 hlm.563–571 | Terbuka |
-| CII20.07 | Generating functions Fibonacci, trig finite sums/resonance, series composition/division examples | pendalaman | R4 Ch27 problems hlm.570–572 | Terbuka |
-| CII20.08 | Bernoulli numbers z/(e^z−1), parity/recurrence, cot/tan series and polynomial finite differences/Faulhaber | pendalaman | R4 Ch27 hlm.572–575 | Terbuka |
-| CII20.09 | Bernoulli polynomials, Euler–Maclaurin remainder via integral, periodic extension, not universal series convergence | pendalaman | R4 Ch27 hlm.575–578 | Terbuka |
-| CII20.10 | Stirling strong formula and Wallis normalization/remainder, relative asymptotic vs convergent expansion | pendalaman | R4 Ch27 hlm.575–578; R7 VIII Supplement §2–3 hlm.469–482 | Terbuka |
-| CII20.11 | Asesmen complex series, branches, generating functions and asymptotic | asesmen | R4 Ch27 hlm.555–578; R7 VIII Supplement §2–3 hlm.469–482 | Terbuka |
+| CII20.01 | Complex sequences/series Cauchy, absolute comparison and componentwise convergence/rearrangement | pendalaman | R4 Ch27 hlm.555–560,567–571 | Terbit: [CII20 A](ch20-01a-complex-power-series.md) |
+| CII20.02 | Power disks radius limsup proof/0/∞ and boundary cases, sparse coefficient ratio cautions | pendalaman | R4 Ch27 hlm.557–560,568–569 | Terbit: [CII20 A](ch20-01a-complex-power-series.md) |
+| CII20.03 | Complex series derivative direct tail estimate, same radius, all derivatives and coefficient uniqueness, recenter radius bound | pendalaman | R4 Ch27 hlm.560–567 | Terbit: [CII20 A](ch20-01a-complex-power-series.md) |
+| CII20.04 | Complex product/reciprocal/composition, analytic identity and singularity, holomorphic→analytic flagged theorem beyond proof scope | pendalaman | R4 Ch27 hlm.560–567 | Terbit: [CII20 A](ch20-01a-complex-power-series.md) |
+| CII20.05 | Entire exp/sin/cos by series, addition formulas, imaginary-axis growth, Euler and range | pendalaman | R4 Ch27 hlm.563–571; R7 VIII Supplement §3 hlm.472–482 | Terbit: [CII20 A](ch20-01a-complex-power-series.md) |
+| CII20.06 | Complex log and branch multivalued powers, rational/irrational exponents and exponent law failures | pendalaman | R4 Ch27 hlm.563–571 | Terbit: [CII20 B](ch20-01b-complex-log-bernoulli.md) |
+| CII20.07 | Generating functions Fibonacci, trig finite sums/resonance, series composition/division examples | pendalaman | R4 Ch27 problems hlm.570–572 | Terbit: [CII20 B](ch20-01b-complex-log-bernoulli.md) |
+| CII20.08 | Bernoulli numbers z/(e^z−1), parity/recurrence, cot/tan series and polynomial finite differences/Faulhaber | pendalaman | R4 Ch27 hlm.572–575 | Terbit: [CII20 B](ch20-01b-complex-log-bernoulli.md) |
+| CII20.09 | Bernoulli polynomials, Euler–Maclaurin remainder via integral, periodic extension, not universal series convergence | pendalaman | R4 Ch27 hlm.575–578 | Terbit: [CII20 B](ch20-01b-complex-log-bernoulli.md) |
+| CII20.10 | Stirling strong formula and Wallis normalization/remainder, relative asymptotic vs convergent expansion | pendalaman | R4 Ch27 hlm.575–578; R7 VIII Supplement §2–3 hlm.469–482 | Terbit: [CII20 B](ch20-01b-complex-log-bernoulli.md) |
+| CII20.11 | Asesmen complex series, branches, generating functions and asymptotic | asesmen | R4 Ch27 hlm.555–578; R7 VIII Supplement §2–3 hlm.469–482 | Terbit: [CII20 C](ch20-01c-mastery.md) |
 
 ### CII21 — Persamaan diferensial skalar dan pengantar PDE
 
 | ID | Sasaran | Tingkat | Sumber cetak | Status |
 |---|---|---|---|---|
-| CII21.01 | ODE/PDE classification, order vs degree, linear/nonlinear and solution family/domain/IVP verification | pendalaman | R6 Ch15 hlm.327–340; R3 XXI hlm.235–248 | Terbuka |
-| CII21.02 | Separable vs autonomous, equilibria lost by division, implicit integrals/log abs and branch intervals | pendalaman | R6 Ch15 hlm.333–336; R3 XXI hlm.235–248 | Terbuka |
-| CII21.03 | First-order linear integrating factor derive, variable coefficients and isolated singularities, uniqueness interval | pendalaman | R6 Ch15 hlm.336–339; R3 XXI hlm.235–248 | Terbuka |
-| CII21.04 | Constant forcing equilibrium/transient and asymptotic only with sign condition, initial conditions | pendalaman | R3 XXI hlm.235–248; R6 Ch15 hlm.333–339 | Terbuka |
-| CII21.05 | Sinusoidal forcing via cyclic parts, phase and transient, resonance/zero parameter distinctions | pendalaman | R3 XXI hlm.239–242 | Terbuka |
-| CII21.06 | Exact differential Mdx+Ndy=0, mixed partial condition and rectangle/simply connected, potential | pendalaman | R3 XXI hlm.242–243; R3 XVI hlm.184–190 | Terbuka |
-| CII21.07 | Integrating factor μ(x) or μ(y) condition and singular domains | pendalaman | R3 XXI hlm.242–243 | Terbuka |
-| CII21.08 | Second order constant linear homogeneous, characteristic distinct/repeated/complex roots and IVP | pendalaman | R3 XXI hlm.244–246; R6 Ch15 hlm.327–340 | Terbuka |
-| CII21.09 | Harmonic/exp/hyperbolic solutions, conserved energy sign/turning points and damped discriminant | pendalaman | R3 XXI hlm.244–246 | Terbuka |
-| CII21.10 | Wave PDE d'Alembert characteristics ξ,η, chain proof, domain and initial data; classify not all PDE theory | pendalaman | R3 XVI,XXI hlm.184–190,246–248 | Terbuka |
-| CII21.11 | Asesmen scalar ODE, exactness, forcing, second order and wave | asesmen | R6 Ch15 hlm.327–340; R3 XVI,XXI hlm.184–190,235–248 | Terbuka |
+| CII21.01 | ODE/PDE classification, order vs degree, linear/nonlinear and solution family/domain/IVP verification | pendalaman | R6 Ch15 hlm.327–340; R3 XXI hlm.235–248 | Terbit: [CII21 A](ch21-01a-scalar-first-order.md) |
+| CII21.02 | Separable vs autonomous, equilibria lost by division, implicit integrals/log abs and branch intervals | pendalaman | R6 Ch15 hlm.333–336; R3 XXI hlm.235–248 | Terbit: [CII21 A](ch21-01a-scalar-first-order.md) |
+| CII21.03 | First-order linear integrating factor derive, variable coefficients and isolated singularities, uniqueness interval | pendalaman | R6 Ch15 hlm.336–339; R3 XXI hlm.235–248 | Terbit: [CII21 A](ch21-01a-scalar-first-order.md) |
+| CII21.04 | Constant forcing equilibrium/transient and asymptotic only with sign condition, initial conditions | pendalaman | R3 XXI hlm.235–248; R6 Ch15 hlm.333–339 | Terbit: [CII21 A](ch21-01a-scalar-first-order.md) |
+| CII21.05 | Sinusoidal forcing via cyclic parts, phase and transient, resonance/zero parameter distinctions | pendalaman | R3 XXI hlm.239–242 | Terbit: [CII21 A](ch21-01a-scalar-first-order.md) |
+| CII21.06 | Exact differential Mdx+Ndy=0, mixed partial condition and rectangle/simply connected, potential | pendalaman | R3 XXI hlm.242–243; R3 XVI hlm.184–190 | Terbit: [CII21 B](ch21-01b-exact-second-order-wave.md) |
+| CII21.07 | Integrating factor μ(x) or μ(y) condition and singular domains | pendalaman | R3 XXI hlm.242–243 | Terbit: [CII21 B](ch21-01b-exact-second-order-wave.md) |
+| CII21.08 | Second order constant linear homogeneous, characteristic distinct/repeated/complex roots and IVP | pendalaman | R3 XXI hlm.244–246; R6 Ch15 hlm.327–340 | Terbit: [CII21 B](ch21-01b-exact-second-order-wave.md) |
+| CII21.09 | Harmonic/exp/hyperbolic solutions, conserved energy sign/turning points and damped discriminant | pendalaman | R3 XXI hlm.244–246 | Terbit: [CII21 B](ch21-01b-exact-second-order-wave.md) |
+| CII21.10 | Wave PDE d'Alembert characteristics ξ,η, chain proof, domain and initial data; classify not all PDE theory | pendalaman | R3 XVI,XXI hlm.184–190,246–248 | Terbit: [CII21 B](ch21-01b-exact-second-order-wave.md) |
+| CII21.11 | Asesmen scalar ODE, exactness, forcing, second order and wave | asesmen | R6 Ch15 hlm.327–340; R3 XVI,XXI hlm.184–190,235–248 | Terbit: [CII21 C](ch21-01c-mastery.md) |
 
 ### CII22 — Sistem diferensial linear homogen dan matrix exponential
 

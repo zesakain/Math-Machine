@@ -2223,5 +2223,378 @@
     ],
     "audit": "24+4 original solved evaluations including metric, sphere/cylinder/torus, curvature Euler and chart rank. Actual source-page and exercise-family reread, original derivations and answer checks.",
     "assessment": "28 original solved exercises and evaluation, separate answers."
+  },
+  "CII19.01": {
+    "source_pages": "R4 Ch25 hlm.526–540; PC10 prasyarat",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch19-01a-complex-roots-branches.md",
+        "heading": "Konstruksi medan kompleks, konjugasi dan modulus (CII19.01)"
+      },
+      {
+        "path": "books/calculus-2/ch19-01a-complex-roots-branches.md",
+        "heading": "Persamaan kuadrat dan kubik Cardano (CII19.03)"
+      }
+    ],
+    "audit": "Complex pair field and inverse, polarized cubic Cardano factor identity and paired branches, repeated/zero cases. Actual source-page and exercise-family reread, original derivations and answer checks.",
+    "assessment": "65 original solved exercises and evaluation, separate answers."
+  },
+  "CII19.02": {
+    "source_pages": "R4 Ch25 hlm.526–540; PC10 prasyarat",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch19-01a-complex-roots-branches.md",
+        "heading": "Bentuk polar, akar kesatuan, dan geometri kompleks (CII19.02)"
+      }
+    ],
+    "audit": "Polar nth and primitive roots, conjugation/half-plane loci and branch geometry. Actual source-page and exercise-family reread, original derivations and answer checks.",
+    "assessment": "65 original solved exercises and evaluation, separate answers."
+  },
+  "CII19.03": {
+    "source_pages": "R4 Ch26 hlm.541–554",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch19-01a-complex-roots-branches.md",
+        "heading": "Fungsi kompleks, limit, kontinuitas, dan cabang akar (CII19.04)"
+      }
+    ],
+    "audit": "Complex limit all paths and component proof, compact rectangle BW and extreme modulus. Actual source-page and exercise-family reread, original derivations and answer checks.",
+    "assessment": "65 original solved exercises and evaluation, separate answers."
+  },
+  "CII19.04": {
+    "source_pages": "R4 Ch26 hlm.541–554",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch19-01a-complex-roots-branches.md",
+        "heading": "Fungsi kompleks, limit, kontinuitas, dan cabang akar (CII19.04)"
+      }
+    ],
+    "audit": "Argument slit branch, no continuous global root on circle via finite root choice, algebraic vs continuous. Actual source-page and exercise-family reread, original derivations and answer checks.",
+    "assessment": "65 original solved exercises and evaluation, separate answers."
+  },
+  "CII19.05": {
+    "source_pages": "R4 Ch26 hlm.541–554",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch19-01b-fta-complex-derivative.md",
+        "heading": "5. Teorema fundamental aljabar"
+      }
+    ],
+    "audit": "Full FTA coercivity/global modulus min and local expansion direction contradiction, nth root justification. Actual source-page and exercise-family reread, original derivations and answer checks.",
+    "assessment": "66 original solved exercises and evaluation, separate answers."
+  },
+  "CII19.06": {
+    "source_pages": "R4 Ch26 hlm.541–554",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch19-01b-fta-complex-derivative.md",
+        "heading": "6. Faktorisasi kompleks, polinomial real dan jumlah kuadrat"
+      },
+      {
+        "path": "books/calculus-2/ch19-01b-fta-complex-derivative.md",
+        "heading": "7. Teorema Gauss–Lucas: lokasi akar turunan"
+      }
+    ],
+    "audit": "Real conjugate factors and polynomial nonnegativity sum squares, Gauss–Lucas convex hull with separating direction. Actual source-page and exercise-family reread, original derivations and answer checks.",
+    "assessment": "66 original solved exercises and evaluation, separate answers."
+  },
+  "CII19.07": {
+    "source_pages": "R4 Ch26 hlm.541–554",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch19-01b-fta-complex-derivative.md",
+        "heading": "8. Turunan kompleks dan persamaan Cauchy–Riemann"
+      }
+    ],
+    "audit": "Complex derivative, CR necessity and sufficiency with real Frechet, conjugation and paths. Actual source-page and exercise-family reread, original derivations and answer checks.",
+    "assessment": "66 original solved exercises and evaluation, separate answers."
+  },
+  "CII19.08": {
+    "source_pages": "R4 Ch26 hlm.541–554",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch19-01b-fta-complex-derivative.md",
+        "heading": "8. Turunan kompleks dan persamaan Cauchy–Riemann"
+      }
+    ],
+    "audit": "Derivative zero connected polygon path, power and rational derivatives and modulus nonexamples. Actual source-page and exercise-family reread, original derivations and answer checks.",
+    "assessment": "66 original solved exercises and evaluation, separate answers."
+  },
+  "CII19.09": {
+    "source_pages": "R4 Ch25–26 hlm.526–554",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch19-01c-mastery.md",
+        "heading": "2. Soal utama"
+      },
+      {
+        "path": "books/calculus-2/ch19-01c-mastery.md",
+        "heading": "3. Tantangan opsional"
+      },
+      {
+        "path": "books/calculus-2/ch19-01c-mastery.md",
+        "heading": "9. Gerbang penguasaan dan sumber"
+      }
+    ],
+    "audit": "24+4 solved roots, branch, FTA, Gauss–Lucas and CR. Actual source-page and exercise-family reread, original derivations and answer checks.",
+    "assessment": "28 original solved exercises and evaluation, separate answers."
+  },
+  "CII20.01": {
+    "source_pages": "R4 Ch27 hlm.555–560,567–571",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch20-01a-complex-power-series.md",
+        "heading": "CII20.01 — Barisan dan deret kompleks"
+      }
+    ],
+    "audit": "Complex series Cauchy and real-imag component equivalence, absolute convergence, Cauchy criterion. Actual source-page and exercise-family reread, original derivations and answer checks.",
+    "assessment": "60 original solved exercises and evaluation, separate answers."
+  },
+  "CII20.02": {
+    "source_pages": "R4 Ch27 hlm.557–560,568–569",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch20-01a-complex-power-series.md",
+        "heading": "CII20.02 — Radius, cakram, dan lingkaran konvergensi"
+      }
+    ],
+    "audit": "Radius Cauchy–Hadamard, disk interior/outside and individual boundary, compact uniform. Actual source-page and exercise-family reread, original derivations and answer checks.",
+    "assessment": "60 original solved exercises and evaluation, separate answers."
+  },
+  "CII20.03": {
+    "source_pages": "R4 Ch27 hlm.560–567",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch20-01a-complex-power-series.md",
+        "heading": "CII20.03 — Diferensiasi kompleks langsung dan keunikan koefisien"
+      }
+    ],
+    "audit": "Direct derivative quotient/tail bounds and unique coefficients. Actual source-page and exercise-family reread, original derivations and answer checks.",
+    "assessment": "60 original solved exercises and evaluation, separate answers."
+  },
+  "CII20.04": {
+    "source_pages": "R4 Ch27 hlm.560–567",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch20-01a-complex-power-series.md",
+        "heading": "CII20.04 — Produk, kebalikan, komposisi, dan perubahan pusat"
+      }
+    ],
+    "audit": "Absolute product, reciprocal, recenter and composition local radius restrictions. Actual source-page and exercise-family reread, original derivations and answer checks.",
+    "assessment": "60 original solved exercises and evaluation, separate answers."
+  },
+  "CII20.05": {
+    "source_pages": "R4 Ch27 hlm.563–571; R7 VIII Supplement §3 hlm.472–482",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch20-01a-complex-power-series.md",
+        "heading": "CII20.05 — Eksponensial, sinus, dan kosinus kompleks"
+      }
+    ],
+    "audit": "Entire exp and sin/cos Euler, range and zeros via real-imag parts, derivatives. Actual source-page and exercise-family reread, original derivations and answer checks.",
+    "assessment": "60 original solved exercises and evaluation, separate answers."
+  },
+  "CII20.06": {
+    "source_pages": "R4 Ch27 hlm.563–571",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch20-01b-complex-log-bernoulli.md",
+        "heading": "Logaritma kompleks, cabang dan pangkat (CII20.06)"
+      }
+    ],
+    "audit": "Complex log and branch derivative, powers multivalued, exponent law failures and correct sets. Actual source-page and exercise-family reread, original derivations and answer checks.",
+    "assessment": "65 original solved exercises and evaluation, separate answers."
+  },
+  "CII20.07": {
+    "source_pages": "R4 Ch27 problems hlm.570–572",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch20-01b-complex-log-bernoulli.md",
+        "heading": "Deret trigonometri hingga dan fungsi pembangkit Fibonacci (CII20.07)"
+      }
+    ],
+    "audit": "Finite trig sums with resonant ratio and Fibonacci generating/Binet and radius. Actual source-page and exercise-family reread, original derivations and answer checks.",
+    "assessment": "65 original solved exercises and evaluation, separate answers."
+  },
+  "CII20.08": {
+    "source_pages": "R4 Ch27 hlm.572–575",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch20-01b-complex-log-bernoulli.md",
+        "heading": "Bilangan Bernoulli dan identitas deret (CII20.08)"
+      }
+    ],
+    "audit": "Bernoulli rational recurrence, parity, cot/tan and polynomials/Faulhaber finite differences. Actual source-page and exercise-family reread, original derivations and answer checks.",
+    "assessment": "65 original solved exercises and evaluation, separate answers."
+  },
+  "CII20.09": {
+    "source_pages": "R4 Ch27 hlm.575–578",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch20-01b-complex-log-bernoulli.md",
+        "heading": "Euler–Maclaurin: menghubungkan jumlah diskret dan integral (CII20.09)"
+      }
+    ],
+    "audit": "Euler–Maclaurin integral periodic remainder proof with endpoint and shifted cases, fixed truncation. Actual source-page and exercise-family reread, original derivations and answer checks.",
+    "assessment": "65 original solved exercises and evaluation, separate answers."
+  },
+  "CII20.10": {
+    "source_pages": "R4 Ch27 hlm.575–578; R7 VIII Supplement §2–3 hlm.469–482",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch20-01b-complex-log-bernoulli.md",
+        "heading": "Rumus Stirling kuat dan normalisasi Wallis (CII20.10)"
+      }
+    ],
+    "audit": "Strong Stirling exact log bound and normalization Wallis, fixed-order asymptotic not universal series. Actual source-page and exercise-family reread, original derivations and answer checks.",
+    "assessment": "65 original solved exercises and evaluation, separate answers."
+  },
+  "CII20.11": {
+    "source_pages": "R4 Ch27 hlm.555–578; R7 VIII Supplement §2–3 hlm.469–482",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch20-01c-mastery.md",
+        "heading": "2. Soal utama"
+      },
+      {
+        "path": "books/calculus-2/ch20-01c-mastery.md",
+        "heading": "3. Tantangan opsional"
+      },
+      {
+        "path": "books/calculus-2/ch20-01c-mastery.md",
+        "heading": "9. Gerbang penguasaan dan sumber"
+      }
+    ],
+    "audit": "24+4 solved complex series, branches, generating functions, Bernoulli and asymptotic. Actual source-page and exercise-family reread, original derivations and answer checks.",
+    "assessment": "28 original solved exercises and evaluation, separate answers."
+  },
+  "CII21.01": {
+    "source_pages": "R6 Ch15 hlm.327–340; R3 XXI hlm.235–248",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch21-01a-scalar-first-order.md",
+        "heading": "1. Definisi, klasifikasi dan verifikasi solusi"
+      }
+    ],
+    "audit": "ODE/PDE classification order/degree/linear, domain and initial data, verify actual solution. Actual source-page and exercise-family reread, original derivations and answer checks.",
+    "assessment": "66 original solved exercises and evaluation, separate answers."
+  },
+  "CII21.02": {
+    "source_pages": "R6 Ch15 hlm.333–336; R3 XXI hlm.235–248",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch21-01a-scalar-first-order.md",
+        "heading": "2. Persamaan terpisahkan, otonom dan solusi kesetimbangan"
+      }
+    ],
+    "audit": "Separable vs autonomous, equilibria lost by division, abs log branches and blowup/local uniqueness. Actual source-page and exercise-family reread, original derivations and answer checks.",
+    "assessment": "66 original solved exercises and evaluation, separate answers."
+  },
+  "CII21.03": {
+    "source_pages": "R6 Ch15 hlm.336–339; R3 XXI hlm.235–248",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch21-01a-scalar-first-order.md",
+        "heading": "3. Persamaan linear orde pertama dan faktor integral"
+      }
+    ],
+    "audit": "Variable first-order integrating factor proof, continuous coefficients global interval and singularities. Actual source-page and exercise-family reread, original derivations and answer checks.",
+    "assessment": "66 original solved exercises and evaluation, separate answers."
+  },
+  "CII21.04": {
+    "source_pages": "R3 XXI hlm.235–248; R6 Ch15 hlm.333–339",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch21-01a-scalar-first-order.md",
+        "heading": "4. Koefisien konstan, respons tetap dan transien"
+      }
+    ],
+    "audit": "Constant forcing and exponential transient sign, equilibrium and zero parameters. Actual source-page and exercise-family reread, original derivations and answer checks.",
+    "assessment": "66 original solved exercises and evaluation, separate answers."
+  },
+  "CII21.05": {
+    "source_pages": "R3 XXI hlm.239–242",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch21-01a-scalar-first-order.md",
+        "heading": "5. Paksaan sinusoidal, metode siklik dan fase"
+      }
+    ],
+    "audit": "Sinusoidal forcing via cyclic parts, phase quadrants and degenerate parameter cases. Actual source-page and exercise-family reread, original derivations and answer checks.",
+    "assessment": "66 original solved exercises and evaluation, separate answers."
+  },
+  "CII21.06": {
+    "source_pages": "R3 XXI hlm.242–243; R3 XVI hlm.184–190",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch21-01b-exact-second-order-wave.md",
+        "heading": "CII21.06 — Persamaan diferensial eksak dan potensial"
+      }
+    ],
+    "audit": "Exact differential potentials rectangle proof, simply-connected homotopy and hole counterexample. Actual source-page and exercise-family reread, original derivations and answer checks.",
+    "assessment": "60 original solved exercises and evaluation, separate answers."
+  },
+  "CII21.07": {
+    "source_pages": "R3 XXI hlm.242–243",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch21-01b-exact-second-order-wave.md",
+        "heading": "CII21.07 — Faktor integrasi dan interval yang sah"
+      }
+    ],
+    "audit": "Integrating factors depending x/y, domains and lost branches. Actual source-page and exercise-family reread, original derivations and answer checks.",
+    "assessment": "60 original solved exercises and evaluation, separate answers."
+  },
+  "CII21.08": {
+    "source_pages": "R3 XXI hlm.244–246; R6 Ch15 hlm.327–340",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch21-01b-exact-second-order-wave.md",
+        "heading": "CII21.08 — Persamaan linear homogen orde dua dengan koefisien konstan"
+      }
+    ],
+    "audit": "Second order constant homogeneous distinct/repeated/complex roots, solve data and uniqueness. Actual source-page and exercise-family reread, original derivations and answer checks.",
+    "assessment": "60 original solved exercises and evaluation, separate answers."
+  },
+  "CII21.09": {
+    "source_pages": "R3 XXI hlm.244–246",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch21-01b-exact-second-order-wave.md",
+        "heading": "CII21.09 — Osilator, redaman, dan energi"
+      }
+    ],
+    "audit": "Harmonic/hyperbolic, energy conservation sign and damped oscillator classification. Actual source-page and exercise-family reread, original derivations and answer checks.",
+    "assessment": "60 original solved exercises and evaluation, separate answers."
+  },
+  "CII21.10": {
+    "source_pages": "R3 XVI,XXI hlm.184–190,246–248",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch21-01b-exact-second-order-wave.md",
+        "heading": "CII21.10 — Persamaan gelombang dan karakteristik d'Alembert"
+      }
+    ],
+    "audit": "d'Alembert characteristics chain proof, IVP formula and regularity, finite influence and boundary caveat. Actual source-page and exercise-family reread, original derivations and answer checks.",
+    "assessment": "60 original solved exercises and evaluation, separate answers."
+  },
+  "CII21.11": {
+    "source_pages": "R6 Ch15 hlm.327–340; R3 XVI,XXI hlm.184–190,235–248",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch21-01c-mastery.md",
+        "heading": "2. Soal utama"
+      },
+      {
+        "path": "books/calculus-2/ch21-01c-mastery.md",
+        "heading": "3. Tantangan opsional"
+      },
+      {
+        "path": "books/calculus-2/ch21-01c-mastery.md",
+        "heading": "9. Gerbang penguasaan dan sumber"
+      }
+    ],
+    "audit": "24+4 solved scalar ODE/exactness/forcing/second order/wave. Actual source-page and exercise-family reread, original derivations and answer checks.",
+    "assessment": "28 original solved exercises and evaluation, separate answers."
   }
 }

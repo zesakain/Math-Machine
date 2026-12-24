@@ -2,7 +2,7 @@
 
 **Prasyarat:** [Basic Math](../basic-math/README.md), [Precalculus](../precalculus/README.md), [Calculus I](../calculus-1/README.md) dan [Linear Algebra](../linear-algebra/README.md). Semua telah mencapai bukti naskah lengkap dan strict gate. Calculus II menuntaskan matematika lanjutan sesuai sumber pengguna, termasuk jembatan wajib Korman, tanpa memasukkan komputasi perangkat lunak.
 
-**CII-v1: 245 unit pedagogis dalam 24 bab, 183/245 unit telah memiliki bukti.** [Peta detail sumber, koreksi dan ledger](COVERAGE.md).
+**CII-v1: 245 unit pedagogis dalam 24 bab, 214/245 unit telah memiliki bukti.** [Peta detail sumber, koreksi dan ledger](COVERAGE.md).
 
 ## Naskah terbit
 
@@ -62,7 +62,16 @@
 - [CII 18.1 A — Permukaan reguler, metrik dan luas](ch18-01a-surface-metric.md)
 - [CII 18.1 B — Kelengkungan normal, utama dan Gaussian](ch18-01b-normal-curvature.md)
 - [CII 18.1 C — Evaluasi integratif geometri permukaan](ch18-01c-mastery.md)
-- **Berikutnya:** CII 19.1 — Bilangan kompleks lanjutan dan fungsi kompleks.
+- [CII 19.1 A — Akar kompleks, Cardano dan cabang](ch19-01a-complex-roots-branches.md)
+- [CII 19.1 B — Teorema dasar aljabar dan turunan kompleks](ch19-01b-fta-complex-derivative.md)
+- [CII 19.1 C — Evaluasi integratif fungsi kompleks](ch19-01c-mastery.md)
+- [CII 20.1 A — Deret kompleks, radius dan fungsi elementer](ch20-01a-complex-power-series.md)
+- [CII 20.1 B — Log kompleks, Bernoulli, Euler–Maclaurin dan Stirling](ch20-01b-complex-log-bernoulli.md)
+- [CII 20.1 C — Evaluasi integratif deret kompleks](ch20-01c-mastery.md)
+- [CII 21.1 A — ODE skalar orde pertama](ch21-01a-scalar-first-order.md)
+- [CII 21.1 B — Eksak, orde kedua dan gelombang](ch21-01b-exact-second-order-wave.md)
+- [CII 21.1 C — Evaluasi integratif ODE skalar](ch21-01c-mastery.md)
+- **Berikutnya:** CII 22.1 — Sistem diferensial linear homogen dan eksponensial matriks.
 
 ## Urutan bab
 

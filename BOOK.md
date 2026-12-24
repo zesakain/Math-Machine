@@ -182015,6 +182015,5359 @@ Target 77/96 poin dan minimal 17/24 tiap kelompok. Jika principal curvature sala
 
 Kredit R5b Philip Korman, *Lectures on Linear Algebra and its Applications*, manuskrip lengkap resmi 20 Agustus 2023 §§7.3–7.6 hlm.268–296, dengan LA13 sebagai prasyarat geometrics dan CII16–17 derivative/integration. Seluruh soal dan pembahasan orisinal. Kesalahan source terkait sign normal, metric coordinates dan $B^{-1}A$ bukan simetris standar ditangani. Tidak mengklaim teori differential geometry seluruhnya, hanya regular surfaces, fundamental forms dan principal/Gaussian curvature yang dipetakan sumber.
 
+### Bab 19.1 A — Bilangan kompleks, akar, dan cabang fungsi
+
+**Unit:** CII19.01–04. **Prasyarat:** medan real lengkap, polinomial, trigonometri, akar positif real, limit dan kontinuitas, teorema Bolzano–Weierstrass.
+
+Sebelum bergerak ke deret dan turunan kompleks, kita harus memastikan bahwa bilangan yang dipakai benar-benar membentuk sistem aljabar yang sah. Setelah itu muncul pertanyaan baru: jika satu persamaan memiliki beberapa solusi, dapatkah kita memilih salah satunya dengan cara kontinu ketika masukannya berubah?
+
+Bab ini memperlihatkan bagaimana aljabar, geometri, dan kontinuitas bertemu. Teorema Fundamental Aljabar dan diferensiasi kompleks akan dibuktikan pada bagian berikut, bukan diasumsikan di sini.
+
+#### Konstruksi medan kompleks, konjugasi dan modulus (CII19.01)
+
+##### Mengapa perlu memperluas bilangan real?
+
+Persamaan $x^2+1=0$ tidak memiliki solusi real, karena setiap kuadrat real tak negatif. Salah satu jalan memperluas sistem tersebut ialah membuat objek baru yang kuadratnya $-1$.
+
+Tetapi mengatakan "definisikan $i$ sebagai akar $-1$" belum cukup. Kita belum membuktikan bahwa objek ini ada. Seperti konstruksi bilangan real, kita akan membangun sistem melalui benda yang sudah ada.
+
+Kata *kompleks* berasal dari Latin *complexus*, sesuatu yang dirangkai. Kata *imajiner* merupakan istilah historis; tidak berarti komponen itu bukan objek matematika yang sah.
+
+##### Definisi pasangan terurut
+
+Definisikan $\mathbb C=\mathbb R^2$ sebagai himpunan pasangan terurut $(a,b)$ dari bilangan real. Kesamaan pasangan berarti kedua komponen sama. Definisikan operasi baru:
+
+```math
+(a,b)+(c,d)=(a+c,b+d),
+\qquad
+(a,b)(c,d)=(ac-bd,ad+bc).
+```
+
+Penjumlahan dan perkalian komponen di ruas kanan dilakukan di medan real yang telah tersedia.
+
+Nol kompleks adalah $(0,0)$ dan satu kompleks $(1,0)$. Penyisipan $a\mapsto(a,0)$ mempertahankan penjumlahan dan perkalian serta injektif. Dengan mengidentifikasi citra penyisipan ini dengan bilangan real, tetapkan
+
+```math
+i=(0,1),\qquad i^2=(-1,0)=-1.
+```
+
+Setiap pasangan memiliki bentuk unik $(a,b)=a+bi$. Koordinat $a$ adalah bagian real $\operatorname{Re}z$, dan $b$ adalah bagian imajiner $\operatorname{Im}z$. Ingat $\operatorname{Im}(3-2i)=-2$, bukan $-2i$.
+
+##### Verifikasi sifat medan
+
+Penjumlahan komutatif dan asosiatif dari operasi komponen real. Invers aditif pasangan $(a,b)$ adalah $(-a,-b)$; identitas nol diperoleh langsung.
+
+Perkalian komutatif karena $ac-bd=ca-db$ dan $ad+bc=cb+da$. Untuk asosiativitas, salah satu cara ialah representasikan pasangan dengan matriks real
+
+```math
+T(a,b)=\begin{pmatrix}a&-b\\b&a\end{pmatrix}.
+```
+
+Peta $T$ injektif. Perkalian matriks memberi $T(a,b)T(c,d)=T(ac-bd,ad+bc)$, dan penjumlahan matriks memberi $T(z+w)=T(z)+T(w)$.
+
+Karena perkalian matriks asosiatif dan distributif terhadap penjumlahan, melalui injektivitas $T$ sifat tersebut juga berlaku untuk pasangan. Matriks identitas bersesuaian dengan $(1,0)$.
+
+Untuk pasangan nonnol, $a^2+b^2\gt 0$. Definisikan
+
+```math
+(a,b)^{-1}=\left(\frac{a}{a^2+b^2},\frac{-b}{a^2+b^2}\right).
+```
+
+Perkalian menurut definisi memberi $(1,0)$. Jadi setiap elemen nonnol mempunyai kebalikan; nol tidak memiliki kebalikan karena produknya selalu nol.
+
+Kini semua aksioma medan berlaku. Manipulasi pecahan dan faktorisasi polinomial sah seperti pada medan lain. Tidak ada pembagi nol: jika $zw=0$ dan $z\ne0$, kalikan kebalikan $z$ untuk menyimpulkan $w=0$.
+
+##### Tidak ada urutan medan yang kompatibel
+
+Walaupun unsur kompleks dapat diurutkan secara leksikografis sebagai pasangan, tidak ada urutan total yang membuat $\mathbb C$ menjadi medan terurut.
+
+Andaikan ada. Kuadrat unsur tak nol harus positif, sehingga $i^2=-1\gt 0$. Juga $1=1^2\gt 0$. Jumlah dua bilangan positif harus positif, tetapi $1+(-1)=0$. Kontradiksi.
+
+Jadi simbol $z\lt w$ tidak bermakna sebagai ketaksamaan medan kompleks tanpa mendefinisikan konteks lain. Ketaksamaan yang melibatkan modulus atau bagian real tetap rasional karena besaran itu berupa bilangan real.
+
+##### Konjugasi, norma dan kebalikan
+
+Untuk $z=a+bi$, definisikan konjugat kompleks
+
+```math
+\overline z=a-bi,\qquad |z|=\sqrt{a^2+b^2}.
+```
+
+Konjugasi merupakan refleksi terhadap sumbu real. Modulus adalah jarak Euclidean dari nol; akar yang muncul di sini adalah **akar real nonnegatif** yang telah sah.
+
+Dengan aturan perkalian,
+
+```math
+z\overline z=|z|^2,\qquad
+\overline{z+w}=\overline z+\overline w,\qquad
+\overline{zw}=\overline z\,\overline w.
+```
+
+Dua kali konjugasi mengembalikan unsur asal. $z=\overline z$ tepat bila $z$ real. Dari identitas perkalian, untuk $z\ne0$,
+
+```math
+z^{-1}=\frac{\overline z}{|z|^2},\qquad
+\overline{z^{-1}}=(\overline z)^{-1}.
+```
+
+Rumus pembagian ini sekarang memiliki dasar konstruktif; kita tidak sekadar mengalikan simbol formal. Karena
+
+```math
+|zw|^2=zw\overline{zw}
+=(z\overline z)(w\overline w),
+```
+
+dan kedua modulus tak negatif, $|zw|=|z||w|$. Juga $|\overline z|=|z|$.
+
+Bagian real dan imajiner dapat diambil dari konjugat:
+
+```math
+\operatorname{Re}z=\frac{z+\overline z}{2},\qquad
+\operatorname{Im}z=\frac{z-\overline z}{2i}.
+```
+
+**Contoh.** Hitung $(2-3i)/(1+2i)$. Kalikan pembilang dan penyebut dengan $1-2i$. Pembilang $(2-3i)(1-2i)=-4-7i$, penyebut lima. Hasil $-4/5-7i/5$.
+
+##### Ketaksamaan segitiga dan identitas jajargenjang
+
+Untuk $z=a+bi$, $w=c+di$, produk dalam Euclidean pasangan adalah $ac+bd=\operatorname{Re}(z\overline w)$. Cauchy–Schwarz memberi $\operatorname{Re}(z\overline w)\leq |z||w|$. Maka
+
+```math
+|z+w|^2=|z|^2+2\operatorname{Re}(z\overline w)+|w|^2
+\leq (|z|+|w|)^2.
+```
+
+Ambil akar nonnegatif, $|z+w|\leq |z|+|w|$. Kesamaan terjadi bila salah satu nol atau keduanya searah (kelipatan real tak negatif satu sama lain).
+
+Dari $z=(z-w)+w$, didapat $|z|-|w|\leq|z-w|$; pertukarkan peran untuk memperoleh ketaksamaan segitiga terbalik:
+
+```math
+\big||z|-|w|\big|\leq |z-w|.
+```
+
+Untuk identitas jajargenjang, jumlahkan ekspansi $|z+w|^2$ dan $|z-w|^2$. Suku silang saling meniadakan.
+
+```math
+|z+w|^2+|z-w|^2=2(|z|^2+|w|^2).
+```
+
+Artinya, dalam jajargenjang dengan sisi berupa vektor $z,w$, jumlah kuadrat panjang diagonal sama dengan dua kali jumlah kuadrat panjang dua sisi berbeda.
+
+##### Konjugasi pada perluasan kuadrat real
+
+Ada analog konjugasi yang bukan konjugasi kompleks biasa. Ambil bilangan bulat $c$ bukan kuadrat sempurna dan unsur $s$ dengan $s^2=c$ (pilih akar positif bila $c\gt 0$, atau $i\sqrt{-c}$ bila $c\lt 0$). Pada himpunan
+
+```math
+K=\{a+bs:a,b\in\mathbb Q\}
+```
+
+setiap representasi unik karena $s$ bukan rasional. Untuk $c\gt 0$ ini memakai ketakrasionalan akar bilangan bulat bukan kuadrat: bila $\sqrt c=p/q$ dalam bentuk sederhana, $p^2=cq^2$ memaksa $q=1$ dari faktorisasi prima, lalu $c$ kuadrat. Bila $c\lt 0$, tidak ada akar rasional real.
+
+Peta $J(a+bs)=a-bs$ merupakan automorfisme medan: ia mempertahankan penjumlahan dan perkalian, involutif, serta mempertahankan invers nonnol. Penyebut saat mencari invers adalah $a^2-cb^2\ne0$ untuk unsur nonnol, oleh ketakrasionalan $s$ (atau karena $c\lt 0$).
+
+Bila $c\gt 0$, unsur $K$ semuanya real sehingga konjugasi kompleks biasa identitas, tetapi $J$ dapat mengubah unsur. Jangan menyamakan dua operasi yang berbeda.
+
+Sumber R4 hlm. 539–540 mulai dari koefisien bilangan bulat; penjumlahan dan perkalian memang tertutup pada $\mathbb Z[s]$, tetapi kebalikan tidak selalu demikian (misalnya kebalikan dua adalah $1/2$). Pernyataan tentang invers harus dilakukan dalam medan $K=\mathbb Q(s)$.
+
+Bila polinomial berkoefisien rasional mempunyai akar $a+bs$, penerapan $J$ menunjukkan $a-bs$ juga akar. Kita sudah mengenal argumen analog untuk konjugasi kompleks pada polinomial real.
+
+#### Bentuk polar, akar kesatuan, dan geometri kompleks (CII19.02)
+
+##### Representasi radius dan sudut
+
+Untuk $z\ne0$, $r=|z|\gt 0$; pasangan $z/r$ berada di lingkaran satuan. Maka ada sudut real $\theta$ dengan
+
+```math
+z=r(\cos\theta+i\sin\theta).
+```
+
+Singkatan $\operatorname{cis}\theta=\cos\theta+i\sin\theta$ berguna di bab ini. Kita belum mendefinisikan eksponensial kompleks; notasi $e^{i\theta}$ akan mendapat definisi melalui deret sesudah fondasi kompleks selesai.
+
+Radius $r$ unik. Sudut tidak unik: semua argumen adalah $\theta+2k\pi$, $k\in\mathbb Z$. Argumen $0$ tidak terdefinisi untuk $z=0$.
+
+Untuk mendapatkan kuadran yang benar, periksa tanda $a,b$. Ketika $a\gt 0$, $\arctan(b/a)$ sudah sesuai pada interval $(-\pi/2,\pi/2)$. Ketika $a\lt 0$, dapatkan sudut yang benar dengan menambahkan atau mengurangkan $\pi$ sesuai kuadran; ketika $a=0$ gunakan $\pi/2$ atau $-\pi/2$ sesuai tanda $b$.
+
+Argumen berarti penanda sudut posisi, bukan argumentasi logis.
+
+##### Perkalian sebagai skala dan rotasi
+
+Identitas penjumlahan sinus dan kosinus memberi
+
+```math
+\operatorname{cis}\theta\operatorname{cis}\phi
+=\operatorname{cis}(\theta+\phi).
+```
+
+Maka perkalian $z\mapsto wz$ dengan $w=s\operatorname{cis}\phi\ne0$ merotasi sudut sebesar $\phi$ dan mengalikan jarak dari nol dengan $s$. Pembagian mengurangi argumen dan membagi modulus.
+
+Dengan induksi,
+
+```math
+(r\operatorname{cis}\theta)^n=r^n\operatorname{cis}(n\theta)
+```
+
+untuk bilangan bulat $n\geq1$; perluasan untuk bilangan bulat negatif berlaku bila $r\gt 0$, dengan menggunakan invers. Ini teorema De Moivre.
+
+##### Akar pangkat $n$
+
+Misalkan $w=s\operatorname{cis}\phi$ dengan $s\gt 0$. Persamaan $z^n=w$ setara dengan
+
+```math
+r^n=s,\qquad n\theta=\phi+2k\pi,\quad k\in\mathbb Z.
+```
+
+Karena akar positif real $s^{1/n}$ ada dan unik, seluruh solusi adalah
+
+```math
+z_k=s^{1/n}\operatorname{cis}\left(\frac{\phi+2k\pi}{n}\right),
+\qquad k=0,1,\ldots,n-1.
+```
+
+Setiap solusi berbeda: selisih sudut dua indeks dalam rentang ini tidak kelipatan $2\pi$ kecuali indeks sama. Semua indeks lain mengulang salah satu dari daftar. Jadi ada tepat $n$ akar berbeda bila $w\ne0$.
+
+Untuk $w=0$, hanya solusi $z=0$ (dengan multiplicity $n$ sebagai akar polinomial $z^n$). Ini teorema akar pangkat khusus, belum Teorema Fundamental Aljabar untuk polinomial umum.
+
+**Contoh:** akar pangkat tiga dari $-8$ memiliki radius dua dan argumen $(\pi+2k\pi)/3$, sehingga akar-akarnya $1+\sqrt3i,-2,1-\sqrt3i$.
+
+##### Akar kuadrat tanpa trigonometri
+
+Untuk $w=a+bi\ne0$, tulis $z=x+iy$ dengan $z^2=w$. Maka $x^2-y^2=a$ dan $2xy=b$. Selain itu $x^2+y^2=|w|=r$. Jadi
+
+```math
+x^2=\frac{r+a}{2},\qquad y^2=\frac{r-a}{2}.
+```
+
+Jika $b\ne0$, pilih $x\gt 0$ dari rumus pertama, kemudian $y=b/(2x)$; akar lain negatif keduanya. Jika $b=0,a\gt 0$, akar $\pm\sqrt a$; bila $b=0,a\lt 0$, akar $\pm i\sqrt{-a}$; untuk $w=0$ hanya nol.
+
+Jangan memakai simbol $\sqrt w$ tanpa menyatakan apakah ia kumpulan akar atau satu cabang fungsi. Misalnya $\sqrt{w^2}$ tidak otomatis $w$ untuk pilihan cabang tunggal.
+
+##### Akar kesatuan primitif
+
+Akar-akar $z^n=1$ membentuk himpunan
+
+```math
+\mu_n=\{\zeta^k:k=0,\ldots,n-1\},\qquad
+\zeta=\operatorname{cis}(2\pi/n).
+```
+
+Mereka terletak di sudut-sudut segi-$n$ beraturan pada lingkaran satuan. Perkalian dan invers tertutup dalam himpunan ini.
+
+Orde $\omega\in\mu_n$ adalah bilangan bulat positif minimum $m$ dengan $\omega^m=1$. Kata *primitif* berarti dapat membangkitkan seluruh akar kesatuan melalui pangkat-pangkatnya; ini setara dengan orde $n$.
+
+Jika $\omega=\zeta^k$, maka $\omega^m=1$ tepat bila $n$ membagi $km$. Dengan $d=\gcd(n,k)$, ini setara dengan $n/d$ membagi $m$. Jadi orde $n/d$, dan $\omega$ primitif tepat bila $\gcd(n,k)=1$. Banyak akar primitif adalah fungsi totient Euler $\varphi(n)$.
+
+Jika $n\gt 1$ dan $\omega^n=1$ dengan $\omega\ne1$,
+
+```math
+(1-\omega)\sum_{k=0}^{n-1}\omega^k=1-\omega^n=0,
+```
+
+sehingga jumlah tersebut nol. Untuk $\omega=1$, jumlahnya $n$, bukan nol.
+
+##### Konjugasi akar polinomial real
+
+Jika $P$ mempunyai koefisien real, maka $\overline{P(z)}=P(\overline z)$. Jadi akar nonreal muncul bersama pasangannya, dan faktor
+
+```math
+(z-a-bi)(z-a+bi)=z^2-2az+(a^2+b^2)
+```
+
+memiliki koefisien real. Jika akar nonreal $a+bi$ memiliki multiplicity $m$, pasangannya juga demikian oleh penerapan konjugasi pada faktorisasi dan sisa. Kita belum memakai keberadaan semua akar; hanya menyatakan pasangan jika akar sudah ditemukan. Untuk $b\ne0$, kedua akar berbeda dan polinomial real habis dibagi faktor kuadratik ini.
+
+##### Lokus kompleks
+
+Kata *lokus* dari Latin *locus*, tempat, adalah himpunan semua titik yang memenuhi syarat tertentu.
+
+- $|z-a|=R$ melukiskan lingkaran berpusat $a$ dengan radius $R\gt 0$.
+- $|z-a|=|z-b|$ untuk $a\ne b$ melukiskan garis sumbu tegak lurus ruas $ab$. Jika pusat sama, syarat berlaku untuk seluruh bidang.
+- $|z-a|+|z-b|=c$ dengan $a\ne b$ adalah elips jika $c\gt |a-b|$, ruas $ab$ jika $c=|a-b|$, kosong jika $c\lt |a-b|$. Untuk pusat sama, bentuknya lingkaran jika $c\gt 0$, satu titik jika $c=0$, kosong jika negatif.
+- $z=-\overline z$ melukiskan sumbu imajiner.
+- $z=\overline z^{-1}$ dengan $z\ne0$ melukiskan lingkaran satuan, karena $z\overline z=1$.
+
+**Contoh:** $|z|\leq2-\operatorname{Re}z$. Tulis $z=x+iy$. Syarat mengharuskan $x\leq2$. Kuadratkan kedua sisi nonnegatif: $x^2+y^2\leq4-4x+x^2$, atau $x\leq1-y^2/4$. Syarat terakhir otomatis memberi $x\leq2$. Daerahnya di sebelah kiri parabola termasuk batas. Jika kuadrat dilakukan tanpa memeriksa tanda, dalam soal lain dapat muncul solusi palsu.
+
+##### Refleksi terhadap garis miring
+
+Konjugasi merefleksikan terhadap sumbu real. Untuk merefleksikan $z$ terhadap garis melalui nol yang membentuk sudut $\theta$ terhadap sumbu real, rotasikan dahulu dengan faktor $\operatorname{cis}(-\theta)$, konjugasikan, lalu rotasikan kembali dengan $\operatorname{cis}\theta$. Hasilnya
+
+```math
+\mathcal R_\theta(z)=\operatorname{cis}\theta\,
+\overline{\operatorname{cis}(-\theta)z}
+=\operatorname{cis}(2\theta)\overline z.
+```
+
+Sebagai contoh untuk $\theta=\pi/6$, faktor akhir adalah $\operatorname{cis}(\pi/3)$. Jika rotasi maju/balik ditentukan melalui akar kuadrat unit yang mempunyai dua nilai, kedua pilihan konsisten (mengganti keduanya dengan negatif) menghasilkan refleksi yang sama. Bila hanya satu pilihan diganti, hasilnya negatif dari refleksi sebelumnya, yakni refleksi terhadap garis tegak lurusnya. Ini alasan mengapa ekspresi dengan akar kuadrat kompleks ambigu tanpa hubungan antar cabang yang dijelaskan.
+
+##### Setengah bidang dan jumlah
+
+Misalkan $z_1,\ldots,z_m$ semuanya terletak pada satu **setengah bidang terbuka** yang dibatasi garis melalui nol. Dengan rotasi kompleks satuan, keadaan itu dapat diubah menjadi $\operatorname{Re}(cz_j)\gt 0$ untuk semua $j$. Maka $\operatorname{Re}(c\sum_jz_j)\gt 0$, jadi jumlah tak nol.
+
+Kebalikan dari semua $z_j$ juga berada di suatu setengah bidang terbuka: jika $w_j=cz_j$ mempunyai bagian real positif, maka $\operatorname{Re}(1/w_j)=\operatorname{Re}(w_j)/|w_j|^2\gt 0$. Rotasi balik yang sesuai memberi garis pembatas baru bagi $1/z_j$.
+
+Syarat "terbuka" penting: $1$ dan $-1$ sama-sama berada dalam setengah bidang tertutup yang dibatasi sumbu real, tetapi jumlahnya nol.
+
+Argumen ini nanti membantu memahami lokasi akar turunan polinomial. Di sini cukup membuktikan sifat geometrinya.
+
+#### Persamaan kuadrat dan kubik Cardano (CII19.03)
+
+##### Kuadrat di dalam medan kompleks
+
+Persamaan $az^2+bz+c=0$, $a\ne0$, ekivalen dengan
+
+```math
+(2az+b)^2=b^2-4ac.
+```
+
+Setiap bilangan kompleks memiliki akar kuadrat; maka ambil seluruh solusi $r$ dari $r^2=b^2-4ac$, dan tetapkan $z=(-b+r)/(2a)$. Jika diskriminan nol, satu akar berlipat dua. Jika bukan nol, dua akar berbeda.
+
+**Contoh:** $z^2+(2-i)z+(1-2i)=0$. Diskriminan $(2-i)^2-4(1-2i)=-1+4i$. Dengan rumus akar kuadrat nontrigonometri, satu akarnya $r=x+iy$ dengan $x=\sqrt{(\sqrt{17}-1)/2}$ dan $y=2/x$. Maka kedua solusi $z=[-2+i\pm(x+iy)]/2$. Tidak ada alasan kedua solusi harus saling konjugat, karena koefisiennya tidak semuanya real.
+
+Persamaan bikubik atau bentuk khusus lain bisa direduksi ke kuadrat; misalnya $z^4+3z^2+2=0$ memberi $z^2=-1$ atau $-2$, sehingga $z=\pm i,\ \pm\sqrt2 i$.
+
+##### Menghilangkan suku kuadrat pada kubik
+
+Kata *kubik* (Latin *cubus*) merujuk derajat tiga. Untuk polinomial kubik, bagi dulu dengan koefisien utama tak nol:
+
+```math
+z^3+Az^2+Bz+C=0.
+```
+
+Substitusikan $z=y-A/3$. Ekspansi dan pengumpulan koefisien menghasilkan
+
+```math
+y^3+py+q=0,\qquad
+p=B-\frac{A^2}{3},\qquad q=C-\frac{AB}{3}+\frac{2A^3}{27}.
+```
+
+Bentuk ini disebut kubik terdepresi (*depressed cubic*): suku derajat dua telah dihilangkan, bukan persoalan suasana hati.
+
+##### Ide Cardano: memisahkan akar menjadi dua suku
+
+Metode yang dikenal sebagai rumus Cardano memakai $y=u+v$. Ekspansi:
+
+```math
+(u+v)^3+p(u+v)+q=u^3+v^3+(3uv+p)(u+v)+q.
+```
+
+Pilih $uv=-p/3$ untuk menghapus suku campuran. Kita kemudian membutuhkan
+
+```math
+u^3+v^3=-q,\qquad u^3v^3=-\frac{p^3}{27}.
+```
+
+Jadi $U=u^3,V=v^3$ adalah dua akar (dengan multiplicity) persamaan kuadrat $T^2+qT-p^3/27=0$:
+
+```math
+U=-\frac q2+d,\qquad V=-\frac q2-d,\qquad d^2=\Delta=\frac{q^2}{4}+\frac{p^3}{27}.
+```
+
+Sekarang perhatian utama: jangan memilih dua akar kubik dari $U$ dan $V$ secara independen. Persamaan $uv=-p/3$ harus dipenuhi.
+
+##### Pemilihan cabang yang kompatibel dan kasus nol
+
+Jika $p\ne0$, produk $UV=-p^3/27$ bukan nol, sehingga $U,V$ keduanya bukan nol. Pilih sebarang akar kubik $u$ dari $U$ dan tetapkan $v=-p/(3u)$. Maka $v^3=V$ otomatis.
+
+Dengan $\omega=\operatorname{cis}(2\pi/3)$, seluruh pasangan yang kompatibel untuk pilihan $U$ adalah $(\omega^ku,\omega^{-k}v)$, $k=0,1,2$. Jadi kandidat akar adalah
+
+```math
+y_k=\omega^ku+\omega^{-k}v,\qquad k=0,1,2.
+```
+
+Mengganti $d$ menjadi $-d$ hanya menukar $U,V$, sehingga pasangan $u,v$ dapat ditukar; himpunan akar tidak berubah.
+
+Jika $p=0$ kita tidak perlu membagi dengan $u$. Persamaan langsung $y^3=-q$; jika $q\ne0$ ada tiga berbeda dari teorema akar pangkat, jika $q=0$ ada akar nol dengan multiplicity tiga.
+
+Untuk $p\ne0$ dan $\Delta=0$, $U=V=-q/2\ne0$. Pilihan $u=v$ tersedia dengan $u^3=-q/2$ dan $u^2=-p/3$: secara eksplisit $u=3q/(2p)$ memenuhi keduanya melalui $\Delta=0$. Maka akar $2u,-u,-u$. Akar kedua berlipat dua. Ini sebabnya kata "tiga solusi" harus dipahami dengan multiplicity; tidak selalu ada tiga nilai berbeda.
+
+##### Mengapa daftar Cardano lengkap?
+
+Kita telah memeriksa setiap kandidat adalah akar. Lebih kuat, faktorisasi berikut identitas aljabar:
+
+```math
+\prod_{k=0}^2\left(Y-\omega^ku-\omega^{-k}v\right)
+=Y^3-3uvY-(u^3+v^3).
+```
+
+Untuk memeriksanya, jumlah tiga kandidat nol karena $1+\omega+\omega^2=0$. Jumlah kuadrat mereka $6uv$ karena suku $u^2$ dan $v^2$ hilang dengan jumlah akar kesatuan. Maka jumlah hasil kali pasangan $-3uv$. Produk tiga kandidat $u^3+v^3$ melalui $(u+v)(\omega u+\omega^2v)(\omega^2u+\omega v)$. Jadi identitas berlaku, juga saat beberapa kandidat sama.
+
+Dengan $uv=-p/3$ dan jumlah kubik $-q$, ruas kanan tepat polinomial terdepresi. Karena medan tidak punya pembagi nol, faktor menghasilkan seluruh akar tanpa perlu Teorema Fundamental Aljabar yang belum dibuktikan.
+
+Untuk $p\ne0$, jika dua kandidat sama, misalkan $y_j=y_k$ untuk $j\ne k$, maka pengurangan menghasilkan kaitan antara $u$ dan $v$ dengan faktor akar kesatuan; atau lebih sederhana, faktor berulang memaksa polinomial dan turunannya berbagi akar. Untuk $y^3+py+q$, akar berulang $r$ memenuhi $3r^2+p=0$ dan $r^3+pr+q=0$. Dari $p=-3r^2,q=2r^3$ didapat $\Delta=0$. Jadi $\Delta\ne0$ menjamin tiga akar berbeda.
+
+##### Contoh dengan akar berulang
+
+Ambil $y^3-12y+16=0$. $p=-12,q=16$ dan $\Delta=64-64=0$. Di sini $U=V=-8$, pilih $u=v=-2$. Kandidat $-4$ serta $2$ dua kali. Faktorisasi $(y+4)(y-2)^2$.
+
+##### Contoh tiga akar real melalui bilangan kompleks
+
+Ambil $y^3-21y+20=0$. $\Delta=100-343=-243$, sehingga $d=9\sqrt3i$. Pilih
+
+```math
+u=2+\sqrt3 i,\qquad v=2-\sqrt3 i.
+```
+
+Hitung $uv=4+3=7=-p/3$, dan $u^3=-10+9\sqrt3 i,\ v^3=-10-9\sqrt3 i$. Pasangan ini memenuhi $U,V$ untuk $q=20$ dan menghasilkan $y=4$.
+
+Pasangan dengan rotasi $\omega=\frac{-1+\sqrt3 i}{2}$ menghasilkan $y_1=-5,\ y_2=1$. Verifikasi:
+
+```math
+(y-4)(y+5)(y-1)=y^3-21y+20.
+```
+
+Untuk polinomial dengan konstanta negatif, semua akar merupakan negatif dari tiga akar ini. Contoh ini menunjukkan bahwa perantara kompleks dapat menghasilkan akar real. Fenomena kasus tiga akar real berbeda dengan $\Delta\lt 0$ dikenal sebagai *casus irreducibilis* dalam pembahasan historis Cardano.
+
+##### Klasifikasi diskriminan untuk koefisien real
+
+Untuk $p,q$ real, jika $\Delta\gt 0$, $U,V$ real dan ada pasangan akar kubik real dengan produk $-p/3$. Jika $\Delta\ne0$, tiga akar berbeda. Dua lainnya merupakan pasangan kompleks nonreal: untuk $u,v$ real, $\operatorname{Im}(\omega u+\omega^{-1}v)=(\sqrt3/2)(u-v)$, tidak nol karena $U\ne V$.
+
+Jika $\Delta=0$, semua akar real dan ada akar berulang (atau triple bila $p=q=0$).
+
+Jika $\Delta\lt 0$, maka $p\lt 0$ dan $U,V$ merupakan konjugat kompleks. Pilih akar kubik $u$ dari $U$; karena $|U|^2=UV=(-p/3)^3$, $|u|^2=-p/3$. Jadi $v=\overline u$ memenuhi produk yang diperlukan. Setiap kandidat $\omega^ku+\overline{\omega^ku}$ real. Karena $\Delta\ne0$, ketiganya berbeda.
+
+Klasifikasi tanda $\Delta$ ini hanya berlaku bila koefisien real. Untuk $\Delta$ kompleks tidak ada ketaksamaan medan yang sesuai. Pemilihan cabang kompatibel tetap berlaku untuk koefisien kompleks.
+
+#### Fungsi kompleks, limit, kontinuitas, dan cabang akar (CII19.04)
+
+##### Fungsi sebagai pemetaan dua koordinat
+
+Fungsi $f:D\subseteq\mathbb C\to\mathbb C$ dapat selalu ditulis
+
+```math
+f(x+iy)=u(x,y)+iv(x,y)
+```
+
+dengan fungsi komponen real $u,v$. Domain mungkin seluruh bidang, cakram, garis, atau himpunan lain.
+
+Grafik lengkap terdiri dari empat koordinat $(x,y,u,v)$. Karena tidak mudah digambar dalam ruang tiga dimensi, kita dapat memakai dua bidang, satu bidang masukan dan satu keluaran. Misalnya $f(z)=z^2$ memetakan lingkaran radius $r$ ke lingkaran radius $r^2$ dengan sudut keluaran dua kali sudut masukan; satu putaran masukan menjadi dua putaran keluaran.
+
+Fungsi $\operatorname{Re}z$ konstan pada garis vertikal, $\operatorname{Im}z$ pada garis horizontal, dan modulus pada lingkaran-lingkaran konsentris. Semua merupakan fungsi real-valued dari variabel kompleks.
+
+##### Definisi limit
+
+Untuk titik akumulasi $a$ dari $D$ (agar limit tidak menjadi pernyataan hampa), kita tulis $\lim_{z\to a} f(z)=L$ bila
+
+```math
+\forall\varepsilon\gt 0\ \exists\delta\gt 0\ \forall z\in D,\quad
+0\lt |z-a|\lt \delta\Longrightarrow |f(z)-L|\lt \varepsilon.
+```
+
+$\varepsilon,\delta$ adalah bilangan real positif. Secara geometri, setiap cakram keluaran berpusat $L$ dapat dicapai dengan memilih cakram masukan cukup kecil berpusat $a$, tanpa memasukkan titik pusatnya. Tidak hanya dua arah kiri dan kanan: pendekatan boleh datang melalui semua arah dan lintasan yang tersedia di domain.
+
+Limit unik dengan argumen ketaksamaan segitiga. Jika $L_1,L_2$ berbeda, pilih $\varepsilon=|L_1-L_2|/3$ dan satu titik domain cukup dekat $a$ untuk kedua syarat. Maka $|L_1-L_2|\lt 2|L_1-L_2|/3$, kontradiksi.
+
+Kriteria urutan juga berlaku: limit $L$ tepat bila untuk setiap urutan $z_n\in D\setminus\{a\}$ dengan $z_n\to a$, $f(z_n)\to L$. Arah maju langsung dari definisi; arah balik melalui kontraposisi, memilih titik $0\lt |z_n-a|\lt 1/n$ yang melanggar $\varepsilon$ tetap.
+
+##### Buktikan lewat komponen
+
+Jika $f=u+iv$ dan $L=A+iB$, maka
+
+```math
+|u-A|\leq |f-L|,\quad |v-B|\leq |f-L|,\quad
+|f-L|\leq |u-A|+|v-B|.
+```
+
+Maka limit kompleks sama dengan $A+iB$ tepat bila kedua limit komponen masing-masing menuju $A,B$ saat $(x,y)$ menuju koordinat $a$ secara bersama-sama.
+
+Limit komponen ini adalah limit multivariabel, bukan mengambil $x$ dahulu lalu $y$, atau sebaliknya.
+
+**Contoh yang menunjukkan perlunya semua lintasan.** Fungsi $f(x+iy)=x^2y/(x^4+y^2)$ untuk $z\ne0$ bernilai nol di kedua sumbu. Bahkan pada semua garis $y=mx$, limitnya nol: bila $m\ne0$, ekspresi menjadi $mx/(x^2+m^2)\to0$. Namun sepanjang $y=x^2$, nilai $1/2$ untuk $x\ne0$. Jadi limit gagal. Mengecek semua garis saja belum cukup.
+
+**Contoh positif.** Untuk $z\ne0$, ambil $f(z)=z^3/\overline z$. Modulusnya $|z|^2$, sehingga $f(z)\to0$ di nol. Pilih $\delta=\sqrt\varepsilon$; tidak diperlukan analisis arah.
+
+##### Hukum limit dan kontinuitas
+
+Penjumlahan, perkalian, dan kebalikan nonnol mengikuti ketaksamaan modulus sama seperti untuk bilangan real.
+
+Sebagai contoh, jika $f\to A$ dan $g\to B$, maka $f$ terbatas dekat titik ($|f|\leq|A|+1$ untuk lingkungan cukup kecil). Gunakan
+
+```math
+|fg-AB|\leq |f|\,|g-B|+|B|\,|f-A|.
+```
+
+Jika $B\ne0$, dekat titik kita punya $|g-B|\lt |B|/2$, sehingga $|g|\geq |B|/2$ dan
+
+```math
+\left|\frac1g-\frac1B\right|
+=\frac{|g-B|}{|g||B|}\leq\frac{2|g-B|}{|B|^2}.
+```
+
+Jadi kebalikan dan pembagian sah selama limit penyebut tidak nol.
+
+Kontinuitas di $a\in D$ berarti setiap $\varepsilon\gt 0$ mempunyai $\delta\gt 0$ sehingga untuk semua $z\in D$ dengan $|z-a|\lt \delta$, $|f(z)-f(a)|\lt \varepsilon$. Jika titik itu terisolasi, kontinuitas otomatis; jika merupakan titik akumulasi, ini ekivalen dengan limit sama dengan nilai fungsi. 
+
+Polinomial kompleks kontinu di seluruh bidang, fungsi rasional kontinu pada titik penyebut tak nol. Konjugat dan modulus kontinu karena
+
+```math
+|\overline z-\overline w|=|z-w|,\qquad
+\big||z|-|w|\big|\leq|z-w|.
+```
+
+Jika $f$ kontinu pada bidang atau sebagian bidang, restriksi pada kurva kontinu juga kontinu. Tetapi kontinuitas di setiap garis koordinat secara terpisah tidak cukup untuk menjamin kontinuitas bersama; contoh lintasan parabola tadi menjelaskannya.
+
+##### Argumen dan cabang
+
+Argumen adalah banyak nilai $\theta+2k\pi$. Kita dapat **memilih** salah satu sebagai fungsi tunggal, misalnya nilai di $(-\pi,\pi]$. Ini dikenal sebagai argumen utama dalam salah satu konvensi. Ia kontinu di bidang terpotong $\mathbb C\setminus(-\infty,0]$, tetapi mengalami lompatan pada sumbu real negatif ketika dilihat sebagai fungsi di semua $z\ne0$.
+
+Coba dekati $-1$ melalui bagian atas dan bawah lingkaran satuan. Argumen utama masing-masing mendekati $\pi$ dan $-\pi$. Selisih $2\pi$ besar, walaupun titik dalam bidang mendekati titik sama.
+
+Memilih interval $[0,2\pi)$ memindahkan jahitan (branch cut) ke sumbu real nonnegatif. Ini tidak menghilangkan masalah global.
+
+Istilah *cabang* (*branch*) berarti salah satu pilihan fungsi tunggal dari hubungan yang memiliki banyak keluaran potensial.
+
+##### Akar kontinu pada bidang terpotong
+
+Di $D=\mathbb C\setminus(-\infty,0]$, argumen $\Theta(z)\in(-\pi,\pi)$ kontinu. Salah satu pembuktian eksplisit: tulis $z=x+iy$, $r=|z|$. Karena $x+r\gt 0$ pada $D$,
+
+```math
+\Theta(z)=2\arctan\left(\frac{y}{r+x}\right).
+```
+
+Identitas sudut setengah menunjukkan $\cos\Theta=x/r,\ \sin\Theta=y/r$. Ruas kanan komposisi fungsi kontinu di domain itu.
+
+Untuk $n\geq2$,
+
+```math
+g(z)=|z|^{1/n}\operatorname{cis}(\Theta(z)/n)
+```
+
+merupakan cabang akar pangkat $n$ kontinu pada $D$. Semua cabang kontinu lain pada domain terhubung ini berbeda dari $g$ dengan satu faktor akar kesatuan konstan: hasil bagi dua cabang kontinu mengambil nilai dalam himpunan terpisah hingga $\mu_n$, sehingga konstan pada setiap komponen terhubung. Ini tidak menyatakan ada cabang kontinu bila potongan dihapus.
+
+Untuk akar kuadrat, pilihan cabang juga dapat diberikan oleh rumus aljabar dengan bagian real positif di domain ini. Pada sumbu real negatif, dua pendekatan sisi memberi batas berbeda: dari atas menuju $+i\sqrt{|x|}$, dari bawah menuju $-i\sqrt{|x|}$. Cabang tidak dapat diteruskan secara kontinu sekaligus dari kedua sisi.
+
+##### Bukti mustahil memilih akar kontinu di seluruh lingkaran satuan
+
+Kita sudah tahu setiap bilangan nonnol memiliki tepat $n$ akar. Apakah bisa memilih salah satunya secara kontinu untuk seluruh lingkaran satuan? Tidak untuk $n\geq2$.
+
+Andaikan $g:S^1\to\mathbb C$ kontinu dan $g(z)^n=z$. Karena $|g(z)|^n=1$, semua keluarannya juga bermodulus satu.
+
+Definisikan $\gamma(t)=\operatorname{cis}t$ pada $[0,2\pi]$. Fungsi
+
+```math
+h(t)=\frac{g(\gamma(t))}{\operatorname{cis}(t/n)}
+```
+
+kontinu dan $h(t)^n=1$. Maka nilainya hanya berada dalam himpunan akar kesatuan $\mu_n$ yang terdiri dari berhingga banyak titik terpisah.
+
+Fungsi kontinu pada interval dengan citra hingga harus konstan: jika dua nilai berbeda muncul, salah satu komponen real atau imajiner memiliki dua nilai berbeda; teorema nilai antara akan memaksanya mengambil tak hingga banyak nilai, kontradiksi.
+
+Jadi $h(t)=h(0)$ untuk semua $t$. Tetapi $\gamma(0)=\gamma(2\pi)=1$, sehingga $g(\gamma(0))=g(\gamma(2\pi))$. Persamaan $h$ konstan justru memberi
+
+```math
+g(\gamma(2\pi))=g(\gamma(0))\operatorname{cis}(2\pi/n).
+```
+
+Karena $g(1)\ne0$ dan $\operatorname{cis}(2\pi/n)\ne1$, kontradiksi.
+
+Jadi tidak ada pilihan akar kontinu global pada lingkaran satuan, apalagi seluruh bidang tak nol. Namun pilihan fungsi tunggal yang tidak kontinu global tetap **ada**, misalnya pilih suatu argumen utama. Bedakan keberadaan solusi per titik, pilihan fungsi, dan kontinuitas pilihan tersebut.
+
+Bukti bahwa argumen kontinu global tidak ada sejenis: andaikan $\Theta(\operatorname{cis}t)$ kontinu, selisihnya dengan $t$ mengambil nilai di $2\pi\mathbb Z$, sehingga konstan oleh nilai antara. Di ujung $0,2\pi$ fungsi harus bernilai sama karena titik sama, sedangkan selisih konstan menuntut beda $2\pi$.
+
+##### Kekompakan di bidang kompleks
+
+Bilangan kompleks adalah pasangan real dengan norma Euclidean. Persegi panjang tertutup
+
+```math
+K=\{x+iy:a\leq x\leq b,\ c\leq y\leq d\}
+```
+
+memiliki sifat setiap urutan di dalamnya mempunyai subsekuens konvergen dengan limit tetap di dalam. Salah satu bukti: dari urutan bagian real yang terbatas pilih subsekuens konvergen, lalu dari bagian imajiner subsekuens itu pilih lagi subsekuens konvergen. Kedua bagian konvergen bersama dan interval tertutup menahan limitnya.
+
+Pembuktian geometris langsung memakai pembelahan bergantian secara vertikal dan horizontal. Bila suatu himpunan titik dalam persegi panjang tak hingga, sedikitnya salah satu bagian tertutup hasil pembelahan masih memuat tak hingga titik. Ulangi; diperoleh persegi panjang bersarang dengan lebar dan tinggi menuju nol. Kelengkapan real memberi tepat satu titik pada perpotongan. Pilih titik-titik berbeda dari himpunan secara bertahap dalam persegi panjang tersebut; jaraknya ke titik perpotongan menuju nol. Jadi titik perpotongan adalah titik akumulasi, bahkan bila bukan anggota himpunan asal.
+
+Lebih umum, himpunan tertutup dan berbatas di $\mathbb C$ mempunyai sifat yang sama: tempatkan dalam persegi panjang tertutup, pilih subsekuens konvergen, lalu gunakan ketertutupan untuk mempertahankan limit di himpunan.
+
+##### Teorema ekstrem modulus
+
+Jika $f:K\to\mathbb C$ kontinu pada himpunan kompak tak kosong, maka $f$ terbatas. Andaikan tidak, pilih $z_n$ dengan $|f(z_n)|\gt n$. Kekompakan memberi subsekuens $z_{n_k}\to z_*\in K$, kontinuitas memberi $f(z_{n_k})\to f(z_*)$, sehingga modulusnya terbatas. Kontradiksi.
+
+Fungsi real $\lvert f\rvert$ kontinu. Misalkan $M=\sup_{z\in K}|f(z)|$, yang ada dari kelengkapan real. Pilih $z_n$ sehingga $|f(z_n)|\gt M-1/n$. Ambil subsekuens konvergen ke $z_*\in K$. Kontinuitas menunjukkan $|f(z_*)|=M$. Bukti untuk minimum analog dengan infimum.
+
+Karena kompleks tidak mempunyai urutan medan, tidak tepat mengatakan $f$ kompleks "mempunyai nilai maksimum" tanpa menentukan besaran yang diukur. Yang dipastikan adalah maksimum dan minimum modulus (atau ekstrem fungsi bernilai real lain).
+
+Ini tidak menyatakan bahwa maksimum modulus selalu di batas domain; teorema maksimum modulus untuk fungsi holomorf adalah hasil lain dengan hipotesis tambahan. Di sini hanya teorema nilai ekstrem berbasis kekompakan dan kontinuitas.
+
+##### Nilai antara dan jebakannya
+
+Jika $f$ bernilai real kontinu pada daerah konveks (misalnya persegi panjang), setiap dua titik $z,w$ di domain dihubungkan ruas $z+t(w-z)$. Fungsi satu variabel $t\mapsto f(z+t(w-z))$ kontinu, sehingga setiap nilai real di antara $f(z)$ dan $f(w)$ dicapai.
+
+Untuk fungsi kompleks tidak ada urutan yang sama. Bahkan klaim "setiap titik pada ruas antara dua nilai keluaran dicapai" tidak benar. Contohnya $f(z)=\operatorname{cis}(\operatorname{Re}z)$ pada persegi panjang $\{x+iy:0\leq x\leq\pi,\ 0\leq y\leq1\}$. Ia mengambil nilai $1$ dan $-1$, tetapi tidak pernah nol karena seluruh citra bermodulus satu.
+
+Kekompakan dan akar pangkat yang telah dibuktikan memberikan fondasi berikutnya: pembuktian keberadaan akar setiap polinomial kompleks nonkonstan. Kita belum melakukan pembuktian umum tersebut di bagian ini.
+
+#### Latihan bertingkat
+
+##### Medan, konjugasi, dan modulus
+
+1. Hitung $(4-2i)+(1+5i)$ dan $(4-2i)(1+5i)$.
+2. Hitung $(3+i)/(2-i)$.
+3. Cari invers $-2+3i$.
+4. Buktikan $i^4=1$ dan hitung $i^{47}$.
+5. Untuk $z=-4+3i$, tulis $\overline z$, $|z|$, $\operatorname{Re}z$, dan $\operatorname{Im}z$.
+6. Jika $z,w$ nonnol dan $zw=0$, peroleh kontradiksi dari aksioma medan.
+7. Buktikan $|z/w|=|z|/|w|$ untuk $w\ne0$.
+8. Buktikan identitas jajargenjang, dan evaluasi kedua ruas untuk $z=2-i,w=1+3i$.
+9. Kapan $|z+w|=|z|+|w|$? Jelaskan dengan Cauchy–Schwarz dan tanda produk dalam.
+10. Buktikan tidak ada urutan medan kompleks.
+11. Dalam $\mathbb Q(\sqrt3)$, cari citra $2+\sqrt3$ oleh konjugasi kuadrat dan kebalikannya.
+12. Jelaskan mengapa $\mathbb Z[\sqrt5]$ bukan medan sekalipun tertutup terhadap penjumlahan dan perkalian.
+
+##### Polar, akar, dan lokus
+
+13. Tentukan modulus serta semua argumen $-1-\sqrt3i$.
+14. Hitung $(1-\sqrt3i)^4$ melalui bentuk polar.
+15. Hitung semua akar pangkat tiga dari $27i$.
+16. Hitung semua akar pangkat empat dari $-16$.
+17. Temukan akar kuadrat $5-12i$ tanpa trigonometri.
+18. Temukan akar pangkat enam dari satu dan banyak akar primitifnya.
+19. Tentukan orde $\operatorname{cis}(2\pi\cdot6/15)$.
+20. Hitung banyak akar kesatuan primitif untuk $n=12$.
+21. Jika $\omega=\operatorname{cis}(2\pi/5)$, hitung $1+\omega+\omega^2+\omega^3+\omega^4$ dan $1+\omega^2+\omega^4+\omega^6+\omega^8$.
+22. Deskripsikan lokus $|z-2i|=3$.
+23. Deskripsikan lokus $|z-1|=|z+3|$.
+24. Deskripsikan $|z-1|+|z+1|=2$ dan $=1$.
+25. Deskripsikan daerah $|z|\lt 3-\operatorname{Re}z$.
+26. Deskripsikan lokus $z\overline z=4$ dan $z+\overline z=0$.
+27. Buktikan bila bilangan kompleks terletak dalam setengah bidang terbuka yang dibatasi garis melalui nol, jumlahnya tidak nol.
+28. Jika $z_1,z_2,z_3$ nonnol, modulusnya sama, dan jumlahnya nol, buktikan ketiganya adalah titik sudut segitiga sama sisi.
+
+##### Kuadrat dan kubik
+
+29. Selesaikan $z^2-2iz-5=0$.
+30. Selesaikan $z^2+(1+i)z+i=0$.
+31. Selesaikan $z^4+5z^2+4=0$.
+32. Selesaikan sistem $(1+i)x+y=2$, $x+(1-i)y=i$.
+33. Jika $3-2i$ akar polinomial real, beri faktor kuadratik real yang terkait.
+34. Depresikan kubik $z^3+6z^2+9z+1=0$ dan berikan hubungan $z,y$.
+35. Selesaikan $y^3-27=0$.
+36. Selesaikan $y^3-3y+2=0$ dan jelaskan multiplicity.
+37. Selesaikan $y^3-7y+6=0$ dengan metode Cardano (boleh gunakan tebakan pasangan dari akar kubik kompleks, lalu verifikasi).
+38. Untuk $y^3+3y-4=0$, pilih pasangan Cardano real kompatibel dan tulis seluruh akar.
+39. Mengapa tidak sah memilih akar kubik $U,V$ secara terpisah? Berikan contoh pada $y^3-3y+2=0$.
+40. Buktikan jika kubik terdepresi memiliki akar berulang maka $\Delta=0$.
+
+##### Limit, kontinuitas, dan cabang
+
+41. Hitung $\lim_{z\to2-i}(z^2+\overline z)$.
+42. Hitung $\lim_{z\to0}z^2/\overline z$.
+43. Tunjukkan $\lim_{z\to0} z/\overline z$ tidak ada.
+44. Untuk $f(x+iy)=xy/(x^2+y^2)$ di $z\ne0$, cek dua lintasan yang membuktikan limit tidak ada di nol.
+45. Periksa kontinuitas $f(z)=\overline z^2/(1+|z|^2)$ hingga seluruh bidang.
+46. Tuliskan cabang akar pangkat tiga kontinu pada bidang tanpa sumbu real negatif, nyatakan interval argumennya.
+47. Hitung nilai cabang akar kuadrat utama di $z=1+i$.
+48. Jelaskan lompatan argumen utama pada sumbu real negatif melalui lingkaran satuan.
+49. Buktikan tidak ada akar kontinu pangkat dua pada lingkaran satuan.
+50. Buktikan komposisi $t\mapsto f(z_0+tv)$ kontinu untuk $f$ kontinu dan ruas yang termuat dalam domain.
+51. Buktikan setiap urutan kompleks terbatas mempunyai subsekuens konvergen.
+52. Tentukan maksimum dan minimum modulus $f(z)=z-2$ pada cakram tertutup $|z|\leq1$.
+53. Berikan contoh fungsi kompleks kontinu yang mengambil nilai $i,-i$ tetapi tidak mengambil titik tengah ruas keduanya.
+54. Berikan contoh fungsi kontinu yang tak mencapai supremum modulus pada himpunan berbatas tetapi tidak tertutup.
+55. Jika dua cabang kontinu akar pangkat empat pada domain terhubung memiliki akar pangkat empat sama di setiap titik dan fungsi yang diakarkan tak nol, buktikan hasil bagi keduanya konstan.
+
+#### Penyelesaian latihan
+
+##### Medan, konjugasi, dan modulus
+
+1. Jumlah $5+3i$. Produk $4+20i-2i-10i^2=14+18i$.
+2. Kalikan konjugat $2+i$: pembilang $6+3i+2i+i^2=5+5i$, penyebut lima; hasil $1+i$.
+3. Konjugat $-2-3i$, modulus kuadrat 13, hasil $(-2-3i)/13$.
+4. $i^4=(i^2)^2=1$. Karena $47=4\cdot11+3$, hasil $i^3=-i$.
+5. Konjugat $-4-3i$, modulus lima, bagian real $-4$, bagian imajiner tiga.
+6. Jika $z\ne0$, kalikan $z^{-1}$ pada $zw=0$ memberi $w=0$, kontradiksi.
+7. $|w^{-1}|=1/|w|$ karena $|ww^{-1}|=1$; gunakan multiplicativitas pada $zw^{-1}$.
+8. Buka dua kuadrat modulus; suku silang $+2\operatorname{Re}(z\overline w)$ dan negatifnya saling meniadakan. Di contoh, $z+w=3+2i$ bermodulus kuadrat 13, $z-w=1-4i$ bermodulus kuadrat 17. Jumlah 30; dua kali jumlah kuadrat sisi $2(5+10)=30$.
+9. Jika salah satu nol, kesamaan otomatis. Jika keduanya nonnol, kesamaan memerlukan $\operatorname{Re}(z\overline w)=|z||w|$. Cauchy–Schwarz pada vektor real memberi ketergantungan linear, dan tanda positif memastikan kelipatan positif, bukan negatif.
+10. Andaikan terurut. Kuadrat nonnol positif, maka $1\gt 0$ dan $-1=i^2\gt 0$, jumlahnya nol. Bertentangan dengan penjumlahan positif.
+11. Konjugasi kuadrat mengirim $2+\sqrt3$ ke $2-\sqrt3$. Karena produknya satu, kebalikan unsur awal juga $2-\sqrt3$.
+12. Dua anggota tetapi invers $1/2$ bukan bentuk $a+b\sqrt5$ dengan $a,b$ bulat: keunikan bentuk rasional memaksa $b=0,a=1/2$. Jadi operasi invers tidak tertutup.
+
+##### Polar, akar, dan lokus
+
+13. Modulus dua; sudut $4\pi/3+2k\pi$, $k\in\mathbb Z$ (atau $-2\pi/3+2k\pi$).
+14. Bentuk $2\operatorname{cis}(-\pi/3)$. Pangkat empat $16\operatorname{cis}(-4\pi/3)=-8+8\sqrt3i$.
+15. Radius tiga, sudut $\pi/6,5\pi/6,3\pi/2$. Akar $3\sqrt3/2+3i/2,-3\sqrt3/2+3i/2,-3i$.
+16. Radius dua, sudut $\pi/4,3\pi/4,5\pi/4,7\pi/4$. Akar $\sqrt2(1+i),\sqrt2(-1+i),\sqrt2(-1-i),\sqrt2(1-i)$.
+17. $r=13$. $x^2=9,y^2=4$, dan $2xy=-12$. Pilih $x=3,y=-2$; akar $\pm(3-2i)$.
+18. $\operatorname{cis}(k\pi/3)$, $k=0,\ldots,5$. Primitif hanya $k=1,5$, sebanyak dua.
+19. $\gcd(6,15)=3$, orde $15/3=5$.
+20. Indeks relatif prima dengan 12 di rentang nol hingga sebelas adalah $1,5,7,11$. Banyak empat.
+21. Keduanya nol karena $\omega^5=1$, $\omega\ne1$, dan $\omega^2\ne1$ juga akar kesatuan kelima.
+22. Lingkaran pusat $(0,2)$ radius tiga.
+23. Sumbu tegak lurus ruas pusat satu dan negatif tiga, yakni garis $x=-1$.
+24. Kasus jumlah jarak dua adalah ruas $[-1,1]$ pada sumbu real karena kesamaan ketaksamaan segitiga. Kasus satu kosong, karena jarak antar pusat dua.
+25. Tulis $x^2+y^2\lt (3-x)^2$ dengan syarat $x\lt 3$. Ini menghasilkan $x\lt (9-y^2)/6=3/2-y^2/6$ yang otomatis memenuhi $x\lt 3$. Daerah sebelah kiri parabola, tanpa batas.
+26. Syarat pertama lingkaran radius dua. Syarat kedua $2\operatorname{Re}z=0$, yakni sumbu imajiner. Jika kedua syarat sekaligus, titik $\pm2i$.
+27. Rotasi satuan $c$ membawa setengah bidang terbuka ke $\operatorname{Re}(cz)\gt 0$. Jumlah bagian real positif, jadi $c\sum z_j\ne0$ dan $\sum z_j\ne0$.
+28. Bagi semua $z_j$ dengan $z_1$ (rotasi dan penskalaan), sehingga satu titik menjadi satu, dua lainnya $\alpha,\beta$ dengan modulus satu dan $1+\alpha+\beta=0$. Maka $|\beta|^2=|1+\alpha|^2=2+2\operatorname{Re}\alpha=1$. Jadi $\operatorname{Re}\alpha=-1/2$, bagian imajiner $\pm\sqrt3/2$; $\beta$ pasangan lain. Semuanya akar kesatuan ketiga dan berjarak sama. Kembalikan skala/rotasi.
+
+##### Kuadrat dan kubik
+
+29. $(z-i)^2=4$, sehingga $z=i\pm2$.
+30. Faktor $(z+1)(z+i)$, akar $-1,-i$.
+31. Suku $z^2$ memenuhi $(z^2+1)(z^2+4)=0$, akar $\pm i,\pm2i$.
+32. Dari $y=2-(1+i)x$, substitusi kedua memberi $x+(1-i)(2-(1+i)x)=i$, yaitu $-x+2-2i=i$. Jadi $x=2-3i$, $y=2-(1+i)(2-3i)=-3+i$.
+33. Pasangannya $3+2i$. Faktor $z^2-6z+13$.
+34. $z=y-2$, $p=9-36/3=-3$, $q=1-6\cdot9/3+2\cdot216/27=-1$. Bentuk $y^3-3y-1=0$.
+35. $y=3\operatorname{cis}(2k\pi/3)$ untuk $k=0,1,2$: $3,-3/2\pm3\sqrt3i/2$.
+36. $\Delta=1-1=0$, pilih $u=v=-1$, hasil $-2,1,1$. Faktor $(y+2)(y-1)^2$, akar satu berlipat dua.
+37. $p=-7,q=6$, $\Delta=9-343/27=-100/27$. Akar $U,V=-3\pm(10\sqrt3/9)i$. Pilih $u=1+2\sqrt3 i/3$ dan $v=\overline u$. Maka $uv=7/3$, $u^3=1-4+(2\sqrt3-8\sqrt3/9)i=-3+10\sqrt3 i/9$. Jadi $y_0=2$. Rotasi kompatibel memberi $y_1=-3,y_2=1$. Verifikasi $(y-2)(y+3)(y-1)=y^3-7y+6$.
+38. $p=3,q=-4,\Delta=5$. Ambil $u=\sqrt[3]{2+\sqrt5}$ real positif dan $v=-1/u$, akar kubik real $2-\sqrt5$. Maka $y_0=u+v=1$ karena $(u+v)^3+3(u+v)-4=0$ dan $y^3+3y-4$ naik ketat, mempunyai akar satu. Dua lainnya dari faktor $(y-1)(y^2+y+4)$ adalah $(-1\pm i\sqrt{15})/2$.
+39. Di soal 36, $U=V=-1$. Pilih $u=-1$, $v=-\omega$ secara independen; keduanya berpangkat tiga $-1$, tetapi $uv=\omega\ne1=-p/3$. Penjumlahan $-1-\omega$ bukan akar karena identitas $(u+v)^3-3(u+v)+2=3(uv-1)(u+v)$ dan kedua faktor tak nol.
+40. Akar berulang $r$ membuat turunan polinomial nol, jadi $p=-3r^2$. Persamaan polinomial memberi $q=2r^3$. Maka $\Delta=q^2/4+p^3/27=r^6-r^6=0$.
+
+##### Limit, kontinuitas, dan cabang
+
+41. Kontinuitas memberi $(2-i)^2+(2+i)=3-4i+2+i=5-3i$.
+42. Modulus hasil bagi $|z|^2/|z|=|z|$, menuju nol. Jadi limit nol.
+43. Sepanjang real nonnol, rasio satu; sepanjang imajiner murni nonnol, rasio negatif satu. Tidak ada limit tunggal.
+44. Sepanjang $y=0$, nilai nol. Sepanjang $y=x$, rasio $1/2$. Tidak ada limit.
+45. Konjugasi, modulus, dan operasi polinomial kontinu; penyebut $1+|z|^2\geq1$ tidak pernah nol. Jadi kontinu seluruhnya.
+46. Pilih $\Theta(z)\in(-\pi,\pi)$ pada bidang tanpa $(-\infty,0]$, definisikan $g(z)=|z|^{1/3}\operatorname{cis}(\Theta(z)/3)$. Fungsi kontinu karena komponennya kontinu, dan $g^3=z$ oleh De Moivre.
+47. Modulus $r=\sqrt2$ dan argumen $\pi/4$, maka cabang utama $2^{1/4}\operatorname{cis}(\pi/8)$. Secara aljabar bagian real $\sqrt{(\sqrt2+1)/2}\gt 0$, bagian imajiner $\sqrt{(\sqrt2-1)/2}\gt 0$.
+48. Mendekati sudut $\pi$ dari bawah memberi argumen hampir $\pi$; mendekati dari sisi sudut sedikit lebih besar dari $\pi$ harus ditulis sudut hampir $-\pi$ dalam interval utama. Kedua lintasan mendekati titik $-1$, tetapi limit argumen berbeda.
+49. Andaikan $g(\operatorname{cis}t)^2=\operatorname{cis}t$. Hasil bagi $h(t)=g(\operatorname{cis}t)/\operatorname{cis}(t/2)$ kontinu dan hanya mengambil nilai $\pm1$, sehingga konstan. Di $t=2\pi$ dan nol, persamaan untuk $g$ menuntut nilai sama, tetapi faktor $\operatorname{cis}\pi=-1$ membuatnya negatif. Kontradiksi.
+50. Peta affine $t\mapsto z_0+tv$ kontinu; komposisi dengan $f$ kontinu pada setiap $t$ yang berada di interval domain tersebut.
+51. Bagian real dan imajiner masing-masing terbatas. Pilih subsekuens bagian real konvergen menggunakan BW real, kemudian subsekuens lanjut dengan bagian imajiner konvergen. Kedua komponen konvergen, sehingga norma selisih kompleks menuju nol.
+52. $|z-2|\leq|z|+2\leq3$, tercapai di $z=-1$. Ketaksamaan terbalik $|z-2|\geq2-|z|\geq1$, tercapai di $z=1$. Maka maksimum modulus tiga, minimum satu.
+53. $f(x+iy)=\operatorname{cis}x$ pada persegi panjang $-\pi/2\leq x\leq\pi/2,\ 0\leq y\leq1$. Ia mengambil $i,-i$, tetapi nol tidak tercapai karena semua modulus satu.
+54. $f(z)=z$ pada cakram terbuka $|z|\lt 1$. Supremum modulus satu, tidak dicapai.
+55. Hasil bagi $h=g_1/g_2$ kontinu karena penyebut tak nol, dan $h^4=1$, sehingga mengambil nilai dalam himpunan hingga $\{1,-1,i,-i\}$. Pada domain terhubung, citra kontinu terhubung; himpunan hingga dengan lebih dari satu titik tidak terhubung. Secara elementer, tiap preimage nilai tersebut terbuka relatif (isolasi nilai) dan komplemennya juga terbuka, sehingga jika dua preimage tak kosong domain terpisah. Maka konstan.
+
+#### Evaluasi mandiri
+
+1. Bangun perkalian kompleks dari matriks real $T(a,b)$, buktikan asosiativitas, distributivitas, dan kebalikan, serta jelaskan mengapa ini bukan argumen sirkular.
+2. Temukan semua akar pangkat lima dari $32\operatorname{cis}(\pi/2)$, lalu jelaskan jarak sudut antar akar.
+3. Tentukan semua akar kesatuan kedelapan yang primitif, serta jumlah keempatnya.
+4. Selesaikan $z^2+(2+2i)z+2i=0$ dan klasifikasikan kedua akar.
+5. Gunakan Cardano untuk $y^3-9y+10=0$. Tulis pasangan $u,v$ kompatibel dan faktorisasi lengkap.
+6. Untuk kubik terdepresi dengan $p\ne0$, buktikan rumus faktorisasi tiga kandidat Cardano, termasuk kasus $\Delta=0$.
+7. Teliti limit $f(x+iy)=x^2y/(x^4+y^2)$ pada nol melalui semua garis dan satu lintasan nonlinier; simpulkan.
+8. Buktikan tidak ada pemilihan argumen kontinu pada seluruh lingkaran satuan. Jelaskan cara membentuk cabang argumen kontinu pada bidang terpotong.
+9. Buktikan teorema ekstrem modulus untuk fungsi kompleks kontinu pada himpunan tertutup berbatas tak kosong di $\mathbb C$.
+10. Tentukan lokus $|z-2|+|z+2|=6$ dan berikan contoh yang membedakan konjugasi kompleks dengan konjugasi kuadrat real.
+
+#### Penyelesaian evaluasi
+
+1. Bentuk matriks $T(a,b)=\begin{pmatrix}a&-b\\b&a\end{pmatrix}$ dan amati hasil kali dua matriks itu $T(ac-bd,ad+bc)$; jumlah pun mempunyai bentuk $T(a+c,b+d)$. Jadi himpunan matriks ini tertutup terhadap operasi. Matriks menentukan $a,b$ dengan unik, sehingga asosiativitas dan distributivitas matriks real diturunkan ke pasangan. Untuk $(a,b)\ne(0,0)$, determinan $a^2+b^2\gt 0$; invers matriks memberi $T(a/(a^2+b^2),-b/(a^2+b^2))$, masih di himpunan. Identitas matriks adalah $T(1,0)$. Argumen hanya memakai aljabar matriks real, bukan mengasumsikan medan kompleks sebelum dibangun.
+2. Modulus akar $32^{1/5}=2$ dan semua akar $2\operatorname{cis}(\pi/10+2k\pi/5)$, $k=0,1,2,3,4$. Selisih sudut berurutan $2\pi/5$, termasuk sela dari akar terakhir kembali ke pertama modulo satu putaran.
+3. Indeks yang relatif prima terhadap delapan adalah $1,3,5,7$. Jadi akar $\operatorname{cis}(\pi/4),\operatorname{cis}(3\pi/4),\operatorname{cis}(5\pi/4),\operatorname{cis}(7\pi/4)$. Akar-akar berpasangan antipodal (indeks beda empat), jumlah nol.
+4. Diskriminan $(2+2i)^2-8i=8i-8i=0$, sehingga satu akar berulang $z=-1-i$ dengan multiplicity dua. Frasa kedua akar merujuk dua salinan, bukan dua nilai berbeda.
+5. $p=-9,q=10,\Delta=25-27=-2$, sehingga $U=-5+\sqrt2 i,V=\overline U$. Pilih $u=1+\sqrt2 i$, $v=1-\sqrt2 i$; produk tiga, dan $u^3=1-6+i(3\sqrt2-2\sqrt2)=-5+\sqrt2 i$. Maka $y_0=2$. Rotasi kompatibel memberi $-1-\sqrt6$ dan $-1+\sqrt6$, sehingga faktorisasi $(y-2)(y^2+2y-5)$. Semuanya real dan berbeda.
+6. Dengan $\omega^3=1$ dan $1+\omega+\omega^2=0$, kandidat $r_k=\omega^ku+\omega^{-k}v$ mempunyai jumlah nol, jumlah kuadrat $6uv$, sehingga jumlah produk pasangan $-3uv$. Produknya $(u+v)(\omega u+\omega^2v)(\omega^2u+\omega v)=(u+v)(u^2-uv+v^2)=u^3+v^3$. Maka $\prod(Y-r_k)=Y^3-3uvY-(u^3+v^3)=Y^3+pY+q$. Identitas berlaku bahkan jika beberapa kandidat sama. Jika $\Delta=0,p\ne0$, pilih $u=v=3q/(2p)$, yang kuadrat dan kubiknya memenuhi syarat; menghasilkan $2u,-u,-u$.
+7. Pada garis $y=mx$ dengan $m\ne0$, ekspresi menjadi $mx/(x^2+m^2)$ untuk $x\ne0$, menuju nol. Pada $m=0$ atau garis vertikal $x=0$, nilai nol. Tetapi sepanjang $y=x^2$, $x\ne0$, nilai $1/2$. Jadi tidak ada limit walaupun semua garis memberikan limit sama.
+8. Jika argumen kontinu $\Theta$ ada pada lingkaran, fungsi $h(t)=\Theta(\operatorname{cis}t)-t$ kontinu dan mengambil nilai di $2\pi\mathbb Z$. Oleh teorema nilai antara ia konstan. Maka $\Theta(\operatorname{cis}2\pi)-\Theta(\operatorname{cis}0)=2\pi$, bertentangan dengan titik masukan sama. Pada bidang tanpa sumbu real negatif, rumus $\Theta=2\arctan(y/(|z|+x))$ kontinu karena penyebut positif, dan identitas sudut setengah menunjukkan bahwa ia memang argumen. Interval nilainya $(-\pi,\pi)$.
+9. Himpunan tertutup berbatas adalah kompak dalam arti urutan: masukkan ke persegi panjang berbatas, pilih subsekuens konvergen dari masing-masing komponen dengan BW real, lalu limit tetap dalam himpunan oleh ketertutupan. Jika modulus tidak terbatas, pilih titik dengan modulus keluaran lebih besar dari $n$; subsekuens konvergen dan kontinuitas bertentangan dengan pertumbuhan itu. Karena modulus real kontinu dan terbatas, supremum dan infimum ada. Pilih urutan mendekati tiap ekstrem, ambil subsekuens konvergen dalam domain; kontinuitas memberi titik pencapaian.
+10. Pusat $\pm2$ pada sumbu real terpisah sejauh empat, jumlah jarak enam. Maka elips semi-sumbu utama tiga dan jarak fokus dua; semi-sumbu minor $\sqrt{9-4}=\sqrt5$, persamaan $x^2/9+y^2/5=1$. Untuk contoh perbedaan konjugasi, unsur $1+\sqrt2$ real sehingga konjugasi kompleks mempertahankannya, sedangkan konjugasi pada medan kuadrat $\mathbb Q(\sqrt2)$ mengirimnya ke $1-\sqrt2$.
+
+#### Rujukan dan batas pembuktian
+
+- [R4] Michael Spivak, *Calculus*, edisi keempat, Ch25 hlm. 526–540: motivasi kuadrat/kubik, reduksi Cardano, konstruksi pasangan, medan dan ketiadaan urutan, konjugasi/modulus, bentuk polar, akar pangkat, latihan lokus, akar kesatuan, setengah bidang serta analog konjugasi kuadrat. Di sini contoh dikembangkan baru; pemilihan akar Cardano diperjelas agar pasangan kompatibel, titik nol dan akar berulang dinyatakan secara eksplisit, dan faktorisasi tiga kandidat dibuktikan tanpa memakai Teorema Fundamental Aljabar. Untuk konjugasi perluasan kuadrat, invers diperlakukan pada medan koefisien rasional, bukan mengasumsikan cincin koefisien bulat tertutup terhadap invers. Argumen segitiga sama sisi mensyaratkan radius tak nol.
+- [R4] Ch26 hlm. 541–547, 551–553 latihan 1, 2, 5: fungsi kompleks, limit komponen, kontinuitas, argumen dan cabang akar, kekompakan serta ekstrem modulus. Bukti BW bidang dan ekstrem yang didelegasikan ke latihan pada sumber diberikan di sini secara lengkap. Argumen global dan akar kontinu seluruh lingkaran diperjelas melalui hasil bagi diskret.
+- Ch26 hlm. 548–551 dan latihan 3, 4, 6–10 dibaca sebagai batas materi: Teorema Fundamental Aljabar, faktorisasi umum, jumlah kuadrat, bukti alternatif akar tanpa trigonometri, akar turunan, dan diferensiasi kompleks akan dibahas di bagian berikut. Kita hanya memakai teorema akar pangkat khusus dari trigonometri yang telah terbukti. Eksponensial, sinus, logaritma dan pangkat kompleks via deret akan mendapat definisi yang tepat pada bab seri kompleks.
+
+### Teorema fundamental aljabar dan turunan kompleks
+
+Bilangan kompleks memberi cara menyelesaikan persamaan yang tidak selalu mempunyai solusi real. Tetapi mengapa semua polinomial kompleks berderajat positif memiliki akar?
+
+Kita akan membuktikannya melalui kekompakan, modulus, dan pendekatan lokal polinomial. Setelah itu kita melihat bahwa turunan fungsi kompleks lebih ketat daripada turunan fungsi dua variabel real.
+
+#### 5. Teorema fundamental aljabar
+
+##### Modulus dan kekompakan
+
+Bidang kompleks dapat diidentifikasi dengan $\mathbb R^2$ melalui $z=x+iy$. Modulus $|z|=\sqrt{x^2+y^2}$ adalah panjang Euclidean, sehingga $|z-w|$ mengukur jarak.
+
+Bilangan kompleks tidak memiliki urutan lapangan seperti real, tetapi modulusnya real nonnegatif dan dapat dibandingkan.
+
+Pada cakram tertutup terbatas atau persegi panjang tertutup terbatas, fungsi kontinu kompleks memiliki modulus yang mencapai nilai minimum dan maksimum.
+
+Alasannya ialah kekompakan dalam $\mathbb R^2$. Setiap barisan titik dalam persegi panjang tertutup terbatas memiliki subbarisan yang konvergen di dalam persegi panjang: pilih subbarisan koordinat pertama yang konvergen, kemudian subbarisan lebih lanjut dengan koordinat kedua konvergen. Jika fungsi tidak terbatas, barisan titik dengan modulus keluaran membesar tanpa batas akan bertentangan dengan kontinuitas pada titik limit subbarisan.
+
+Untuk fungsi real kontinu pada himpunan kompak, ambil barisan nilai yang mendekati supremumnya. Subbarisan titik konvergen, dan kontinuitas menunjukkan nilai supremum tercapai. Terapkan pada $|f|$ dan $-|f|$ untuk memperoleh kedua ekstrem modulus.
+
+Pada persegi panjang, fungsi real kontinu juga memiliki sifat nilai antara sepanjang garis lurus yang menghubungkan dua titik. Tetapi fungsi kompleks kontinu tidak harus memuat segmen lurus antara dua nilai kompleks yang dicapainya. Sebagai contoh, $f(x+iy)=e^{i\pi x}$ pada $[0,1]\times[0,1]$ mengambil nilai 1 dan -1, tetapi tidak mengambil nilai nol.
+
+##### Pernyataan teorema
+
+Teorema fundamental aljabar menyatakan bahwa setiap polinomial kompleks bukan konstan mempunyai sekurang-kurangnya satu akar kompleks.
+
+Misalkan
+
+```math
+p(z)=a_n z^n+a_{n-1}z^{n-1}+\cdots+a_0,\qquad
+a_n\ne0,\quad n\ge1.
+```
+
+Kita akan membuktikan ada $z_0$ dengan $p(z_0)=0$ tanpa mengandaikan bahwa polinomial sudah terfaktorisasi menjadi faktor linear.
+
+Kata *fundamental* berarti mendasar. Teorema ini menyediakan landasan untuk memfaktorkan polinomial pada lapangan kompleks.
+
+##### Langkah pertama: modulus polinomial menuju tak hingga
+
+Untuk $|z|\ge1$, ketaksamaan segitiga terbalik memberi
+
+```math
+\begin{aligned}
+|p(z)|&\ge |a_n||z|^n-\sum_{j=0}^{n-1}|a_j||z|^j\\
+&\ge |a_n||z|^n-C|z|^{n-1},
+\end{aligned}
+```
+
+dengan $C=\sum_{j=0}^{n-1}|a_j|$ tetap.
+
+Pilih $R\ge1$ cukup besar sehingga $C/R\le |a_n|/2$. Maka untuk $|z|\ge R$,
+
+```math
+|p(z)|\ge\frac{|a_n|}{2}|z|^n.
+```
+
+Batas ini menuju tak hingga bersama $|z|$. Sifat fungsi modulus yang menuju tak hingga saat masukan menjauh disebut koersivitas.
+
+##### Langkah kedua: minimum global tercapai
+
+Pilih $R$ lebih besar lagi sehingga $|p(z)|\gt |p(0)|$ untuk setiap $|z|\ge R$.
+
+Karena $p$ kontinu, fungsi real $|p|$ kontinu pada cakram tertutup $|z|\le R$. Kekompakan menjamin minimum tercapai di suatu $z_0$.
+
+Nilai minimum ini tidak lebih dari $|p(0)|$, sebab nol berada di dalam cakram. Di luar cakram, modulus lebih besar dari $|p(0)|$. Jadi $z_0$ merupakan minimum global modulus di seluruh bidang kompleks.
+
+Jika $p(z_0)=0$, kita selesai. Kita harus membuktikan kemungkinan lain mustahil.
+
+##### Langkah ketiga: jika nilai minimum bukan nol, modifikasi arah kecil
+
+Andaikan $p(z_0)=a\ne0$. Tulis polinomial yang dipusatkan di $z_0$:
+
+```math
+p(z_0+w)=a+b_m w^m+b_{m+1}w^{m+1}+\cdots+b_nw^n.
+```
+
+Ambil $m\ge1$ terkecil dengan $b_m\ne0$. Indeks seperti itu ada karena translasi tidak mengubah derajat polinomial bukan konstan.
+
+Kita ingin suku pertama setelah konstanta menunjuk tepat ke arah berlawanan dengan $a$ di bidang kompleks. Dari bentuk polar dan akar kompleks, ada $\gamma\ne0$ yang memenuhi
+
+```math
+b_m\gamma^m=-a.
+```
+
+Ambil $w=t\gamma$ dengan $t\gt 0$ kecil. Maka
+
+```math
+\frac{p(z_0+t\gamma)}a
+=1-t^m+\sum_{j=m+1}^n d_j t^j,
+\qquad d_j=\frac{b_j\gamma^j}{a}.
+```
+
+Suku sisa paling tinggi dalam besar $D t^{m+1}$ untuk $0\lt t\le1$, dengan $D=\sum_{j=m+1}^n|d_j|$. Jika $m=n$, jumlah kosong dianggap nol.
+
+Pilih $0\lt t\lt 1$ cukup kecil sehingga $Dt\lt 1/2$. Maka
+
+```math
+\left|\frac{p(z_0+t\gamma)}a\right|
+\le1-t^m+Dt^{m+1}
+\lt 1-\frac{t^m}{2}\lt 1.
+```
+
+Dengan demikian $|p(z_0+t\gamma)|\lt |a|=|p(z_0)|$, bertentangan dengan minimalitas $z_0$.
+
+Andaian bahwa nilai minimum bukan nol salah. Jadi terdapat akar.
+
+##### Alternatif untuk keberadaan akar kompleks tanpa trigonometri
+
+Bukti tadi memakai fakta bahwa setiap bilangan kompleks bukan nol memiliki akar pangkat $m$, yang sebelumnya diperoleh dari bentuk polar. Agar tidak mengandalkan trigonometri, fakta khusus tersebut juga dapat dibuktikan dengan strategi minimum modulus.
+
+Pertama, untuk akar kuadrat $c=x+iy$, letakkan $r=|c|$. Jika $y\ne0$, pilih
+
+```math
+a=\sqrt{\frac{r+x}{2}},\qquad
+b=\operatorname{sgn}(y)\sqrt{\frac{r-x}{2}}.
+```
+
+Karena $a^2-b^2=x$ dan $2ab=y$, diperoleh $(a+ib)^2=c$. Jika $y=0$ dan $x\ge0$, gunakan $\sqrt x$; jika $x\lt 0$, gunakan $i\sqrt{-x}$.
+
+Untuk pangkat ganjil $m$, pertimbangkan $q(z)=z^m-c$. Minimum modulus $q$ tercapai dengan argumen koersivitas yang sama. Bila $c=0$, akar nol jelas.
+
+Jika titik minimum $z_0$ tidak nol, suku pertama tak konstan pada ekspansi lokal adalah $m z_0^{m-1}w$, yang linear dan koefisiennya bukan nol. Langkah arah kecil di atas berlaku dengan $m$ pada ekspansi lokal sama dengan 1; kita tidak perlu menemukan akar pangkat baru.
+
+Jika titik minimum adalah nol sementara $c\ne0$, pertimbangkan $z=\pm\delta,\pm i\delta$ untuk $\delta\gt 0$ kecil. Karena pangkat $m$ ganjil, nilai $z^m$ dari keempat pilihan tersebut adalah $\pm\delta^m,\pm i\delta^m$. Dari keempat arah, pilih $v\in\{1,-1,i,-i\}$ dengan $\operatorname{Re}(\overline c v)\gt 0$: sekurang-kurangnya satu dari komponen real atau imajiner $c$ tidak nol.
+
+Untuk pilihan $z$ dengan $z^m=\delta^m v$,
+
+```math
+|q(z)|^2=|-c+\delta^m v|^2
+=|c|^2-2\delta^m\operatorname{Re}(\overline c v)+\delta^{2m}\lt |c|^2
+```
+
+jika $\delta$ cukup kecil. Ini bertentangan dengan minimum di nol.
+
+Jadi akar pangkat ganjil selalu ada. Untuk pangkat umum $m=2^kq$ dengan $q$ ganjil, ambil akar pangkat $q$ lalu ulangi akar kuadrat sebanyak $k$ kali. Dengan demikian fakta akar yang diperlukan pada bukti fundamental juga dapat dibangun tanpa menggunakan fungsi trigonometri.
+
+#### 6. Faktorisasi kompleks, polinomial real dan jumlah kuadrat
+
+##### Tepat n akar jika multiplikitas dihitung
+
+Dari teorema pembagian polinomial, bila $p(z_0)=0$, maka $p(z)=(z-z_0)q(z)$ dengan $q$ polinomial berderajat $n-1$.
+
+Ulangi teorema fundamental pada $q$ sampai derajat nol. Diperoleh
+
+```math
+p(z)=a_n\prod_{k=1}^n(z-z_k).
+```
+
+Akar $z_k$ boleh berulang. Banyaknya pengulangan suatu akar disebut multiplikitas.
+
+Faktorisasi ini sekaligus menunjukkan bahwa tidak ada lebih dari $n$ akar berbeda, karena jika produk berhingga bernilai nol, sekurang-kurangnya satu faktornya nol.
+
+##### Polinomial dengan koefisien real
+
+Jika seluruh koefisien $p$ real, maka $p(\bar z)=\overline{p(z)}$. Jadi jika $p(z)=0$, konjugatnya $\bar z$ juga akar.
+
+Multiplikitasnya sama. Jika $(z-\alpha)^m$ membagi $p$, konjugasi koefisien identitas pembagian menunjukkan $(z-\bar\alpha)^m$ juga membagi $p$. Terapkan konjugasi kembali untuk melihat bahwa multiplikitas salah satu tidak mungkin lebih besar dari yang lain.
+
+Untuk akar nonreal $\alpha=a+ib$ dengan $b\ne0$, pasangan konjugat menghasilkan faktor kuadrat real
+
+```math
+(x-\alpha)(x-\bar\alpha)=(x-a)^2+b^2.
+```
+
+Faktor ini positif untuk seluruh $x$ real. Maka polinomial real dapat difaktorkan sebagai produk faktor linear real dan faktor kuadrat real yang tidak mempunyai akar real.
+
+Contoh $p(x)=x^4+4$. Identitas selisih kuadrat memberi
+
+```math
+x^4+4=(x^2+2)^2-(2x)^2
+=(x^2-2x+2)(x^2+2x+2).
+```
+
+Akar kompleksnya $1\pm i$ dan $-1\pm i$.
+
+##### Polinomial nonnegatif sebagai jumlah kuadrat
+
+Polinomial real $p$ disebut nonnegatif pada garis real jika $p(x)\ge0$ untuk setiap $x\in\mathbb R$.
+
+Jika $p=\sum_{j=1}^m q_j^2$ untuk polinomial real $q_j$, maka jelas nonnegatif.
+
+Sebaliknya, setiap polinomial real satu variabel yang nonnegatif dapat ditulis sebagai jumlah kuadrat polinomial real; bahkan dua kuadrat sudah cukup.
+
+Buktinya: jika $p$ identik nol, ambil $p=0^2+0^2$. Jika $p$ bukan nol, koefisien utama positif dan derajat genap (kecuali konstanta positif).
+
+Setiap akar real harus memiliki multiplikitas genap. Jika akar $r$ memiliki multiplikitas ganjil, tulis $p(x)=(x-r)^m q(x)$ dengan $q(r)\ne0$. Pada lingkungan kecil, $q$ mempertahankan tanda, sedangkan $(x-r)^m$ berganti tanda. Maka $p$ mengambil nilai negatif di salah satu sisi, kontradiksi.
+
+Dari faktorisasi real,
+
+```math
+p(x)=C\prod_j(x-r_j)^{2m_j}
+\prod_k[(x-a_k)^2+b_k^2]^{n_k},\qquad C\gt 0,\ b_k\ne0.
+```
+
+Konstanta dan faktor linear berpangkat genap adalah kuadrat. Setiap faktor kuadrat nonreal berbentuk jumlah dua kuadrat.
+
+Identitas
+
+```math
+(A^2+B^2)(C^2+D^2)=(AC-BD)^2+(AD+BC)^2
+```
+
+menunjukkan produk dua bentuk jumlah dua kuadrat kembali berupa jumlah dua kuadrat. Terapkan berulang pada seluruh faktor. Selesai.
+
+Contoh:
+
+```math
+(x^2+1)(x^2+4)=(x^2-2)^2+(3x)^2.
+```
+
+Pernyataan ini khusus untuk polinomial real satu variabel dalam bukti kita. Tidak boleh langsung digeneralisasikan ke polinomial beberapa variabel.
+
+#### 7. Teorema Gauss–Lucas: lokasi akar turunan
+
+##### Lambung konveks
+
+Himpunan bidang disebut konveks jika bersama setiap dua titik, ia juga memuat seluruh segmen lurus yang menghubungkan keduanya.
+
+Lambung konveks (*convex hull*) dari himpunan titik adalah himpunan konveks terkecil yang memuat semua titik. Untuk himpunan hingga $\{z_1,\ldots,z_k\}$, lambung konveks adalah
+
+```math
+H=\left\{\sum_{j=1}^k t_jz_j:t_j\ge0,\ \sum_{j=1}^k t_j=1\right\}.
+```
+
+Ia kompak karena merupakan citra kontinu dari himpunan koefisien tertutup terbatas. Ia konveks karena kombinasi konveks dari dua kombinasi konveks tetap kombinasi konveks.
+
+##### Pemisahan dari titik luar
+
+Misalkan $w\notin H$. Karena $H$ kompak, ada $q\in H$ yang paling dekat dengan $w$. Jarak $|q-w|\gt 0$.
+
+Untuk sebarang $z\in H$, segmen $q+t(z-q)$, $0\le t\le1$, berada dalam $H$. Fungsi kuadrat jarak ke $w$ memiliki minimum terhadap $t$ di $t=0$, sehingga turunan kanan tidak negatif:
+
+```math
+2\operatorname{Re}(\overline{q-w}(z-q))\ge0.
+```
+
+Maka
+
+```math
+\operatorname{Re}(\overline{q-w}(z-w))
+\ge |q-w|^2\gt 0.
+```
+
+Ini berarti seluruh $H$ berada secara ketat pada satu sisi garis yang melalui $w$, dengan arah normal $q-w$. Kita telah membuktikan pemisahan yang diperlukan tanpa mengandaikannya dari gambar.
+
+##### Turunan logaritmik polinomial
+
+Misalkan akar berbeda $z_1,\ldots,z_k$ dari polinomial $p$ memiliki multiplikitas $m_1,\ldots,m_k$.
+
+Untuk $w$ yang bukan akar,
+
+```math
+\frac{p'(w)}{p(w)}=\sum_{j=1}^k\frac{m_j}{w-z_j}.
+```
+
+Ini hasil aturan perkalian pada faktorisasi polinomial; tidak perlu mendefinisikan logaritma kompleks.
+
+Andaikan $w$ berada di luar lambung konveks akar. Ambil titik terdekat $q$ seperti di atas dan $v=q-w\ne0$. Maka
+
+```math
+\operatorname{Re}(\bar v(z_j-w))\gt 0
+\qquad\text{untuk semua }j.
+```
+
+Untuk setiap $j$,
+
+```math
+\operatorname{Re}\left(\frac{v}{w-z_j}\right)
+=\frac{\operatorname{Re}(v\,\overline{w-z_j})}{|w-z_j|^2}
+=-\frac{\operatorname{Re}(\bar v(z_j-w))}{|w-z_j|^2}\lt 0.
+```
+
+Karena setiap $m_j\gt 0$, bagian real dari $v\sum_jm_j/(w-z_j)$ juga negatif. Jumlah tersebut tidak nol, sehingga $p'(w)/p(w)\ne0$ dan $p'(w)\ne0$.
+
+Akar turunan yang berimpit dengan akar polinomial sendiri tentu berada dalam lambung konveks. Maka kita menyimpulkan:
+
+**Teorema Gauss–Lucas:** setiap akar $p'$ dari polinomial kompleks bukan konstan berada dalam lambung konveks akar $p$.
+
+Nama teorema merujuk pada Carl Friedrich Gauss dan Félix Lucas.
+
+Contoh $p(z)=(z-2)^2(z+1)$. Akar berbeda adalah $2,-1$, lambung konveksnya segmen real $[-1,2]$.
+
+Turunan $p'(z)=3z(z-2)$ memiliki akar 0 dan 2, keduanya berada dalam segmen itu.
+
+Teorema tidak mengatakan bahwa setiap titik di dalam lambung konveks adalah akar turunan, juga tidak menyatakan posisi tepat akar turunan tanpa perhitungan tambahan.
+
+#### 8. Turunan kompleks dan persamaan Cauchy–Riemann
+
+##### Definisi turunan kompleks
+
+Misalkan $f$ terdefinisi pada himpunan terbuka dalam $\mathbb C$ dan $z_0$ berada di dalam domain. Fungsi terdiferensialkan kompleks di $z_0$ jika limit
+
+```math
+f'(z_0)=\lim_{h\to0}\frac{f(z_0+h)-f(z_0)}h
+```
+
+ada sebagai bilangan kompleks.
+
+Berbeda dari fungsi satu variabel real, $h$ dapat mendekat ke nol dari semua arah pada bidang kompleks. Pembagian dengan $h$ adalah pembagian kompleks, bukan pembagian dengan modulusnya.
+
+Jika limit tersebut ada, maka
+
+```math
+f(z_0+h)-f(z_0)=f'(z_0)h+o(|h|).
+```
+
+Karena $|f'(z_0)h|\le |f'(z_0)||h|$, diferensiabilitas kompleks mengakibatkan kontinuitas di titik tersebut.
+
+##### Aturan diferensiasi polinomial dan fungsi rasional
+
+Aturan jumlah, hasil kali, pembagian dan rantai mengikuti aljabar limit kompleks sama seperti kalkulus real.
+
+Sebagai contoh,
+
+```math
+\frac{(z+h)^2-z^2}{h}=2z+h\to2z.
+```
+
+Dengan induksi, $(z^n)'=nz^{n-1}$. Polinomial terdiferensialkan kompleks di semua titik. Fungsi rasional terdiferensialkan pada domain tempat penyebut bukan nol, menggunakan aturan hasil bagi.
+
+Bila penyebut nol, suatu faktor yang dapat dibatalkan mungkin memberikan perluasan kontinu atau terdiferensialkan; tetapi ekspresi awal tetap tidak terdefinisi di titik tersebut sebelum perluasan dinyatakan.
+
+Untuk konstanta kompleks $a$, $z\ne a$, berlaku juga
+
+```math
+\frac{d^k}{dz^k}\frac1{z-a}
+=\frac{(-1)^k k!}{(z-a)^{k+1}}.
+```
+
+Contoh aplikasi pada fungsi real: pecahan parsial kompleks
+
+```math
+\frac1{1+x^2}=\frac1{2i}\left(\frac1{x-i}-\frac1{x+i}\right)
+```
+
+dapat digunakan untuk menghitung turunan berulang di $x=0$. Karena $(\arctan x)'=1/(1+x^2)$, diperoleh
+
+```math
+(\arctan)^{(2m+1)}(0)=(-1)^m(2m)!,\qquad
+(\arctan)^{(2m)}(0)=0\quad(m\ge1).
+```
+
+Untuk turunan ganjil, $m\ge0$. Nilai fungsi di nol juga nol. Ini sesuai dengan polinomial Taylor arctangent yang telah kita bangun dari integrasi geometri berhingga.
+
+##### Fungsi kontinu yang tidak terdiferensialkan kompleks
+
+Konjugasi $f(z)=\bar z$ kontinu. Namun hasil bagi beda di setiap titik adalah $\bar h/h$.
+
+Jika $h$ real bukan nol, hasilnya $1$. Jika $h$ imajiner murni bukan nol, hasilnya $-1$. Dua arah menghasilkan limit berbeda, sehingga konjugasi tidak terdiferensialkan kompleks di titik mana pun.
+
+Fungsi $g(z)=|z|$ juga tidak terdiferensialkan kompleks di titik mana pun. Pada nol, sepanjang $h=t$ dengan $t\gt 0$ hasil bagi $|t|/t=1$, sedangkan $t\lt 0$ menghasilkan $-1$.
+
+Pada $z_0\ne0$, sebagai fungsi real dua variabel, gradien modulus memiliki panjang satu. Jika suatu fungsi bernilai real memiliki turunan kompleks, hasil kali oleh turunannya sebagai bilangan kompleks harus menghasilkan keluaran linear real untuk semua arah. Untuk arah real $1$, turunan harus real; untuk arah $i$, perkalian dengan $i$ harus tetap real, yang hanya mungkin jika turunannya nol. Namun modulus memiliki perubahan radial bukan nol di $z_0$. Jadi tidak terdiferensialkan kompleks di sana.
+
+Sebaliknya, $g(z)=|z|^2$ terdiferensialkan kompleks di nol dengan turunan nol, karena $|h|^2/h=\bar h\to0$. Di luar nol, gradien real $(2x,2y)$ bukan nol, sehingga tidak terdiferensialkan kompleks.
+
+##### Menurunkan persamaan Cauchy–Riemann
+
+Tulis $f(x+iy)=u(x,y)+iv(x,y)$.
+
+Andaikan turunan kompleks ada di $z_0=x_0+iy_0$, dengan nilai $a+ib$. Ambil perubahan real $h=t$. Limit definisi menjadi
+
+```math
+u_x+i v_x=a+ib.
+```
+
+Ambil perubahan imajiner $h=it$. Maka
+
+```math
+\frac{u(x_0,y_0+t)-u(x_0,y_0)+i[v(x_0,y_0+t)-v(x_0,y_0)]}{it}
+\longrightarrow v_y-i u_y=a+ib.
+```
+
+Samakan bagian real dan imajiner:
+
+```math
+\boxed{u_x=v_y,\qquad u_y=-v_x.}
+```
+
+Ini persamaan Cauchy–Riemann, dinamai dari Augustin-Louis Cauchy dan Bernhard Riemann.
+
+Kita memperoleh $f'=u_x+iv_x=v_y-iu_y$. Persamaan ini adalah kondisi **perlu** ketika turunan kompleks ada.
+
+##### Kapan persamaan itu cukup?
+
+Identifikasi $f$ sebagai pemetaan real $F:\mathbb R^2\to\mathbb R^2$, $(x,y)\mapsto(u,v)$.
+
+Jika $F$ terdiferensialkan total secara real di titik dan memenuhi Cauchy–Riemann di titik tersebut, maka Jacobian real berbentuk
+
+```math
+J_F=\begin{pmatrix}a&-b\\b&a\end{pmatrix}.
+```
+
+Matriks ini tepat representasi perkalian oleh bilangan kompleks $a+ib$ pada vektor $(h_x,h_y)$. Dari diferensiabilitas real,
+
+```math
+f(z_0+h)-f(z_0)=(a+ib)h+o(|h|).
+```
+
+Setelah dibagi $h\ne0$, besar galat menuju nol, sehingga turunan kompleks ada dan sama dengan $a+ib$.
+
+Sebaliknya, bila turunan kompleks ada, ekspansi linear yang sama langsung menunjukkan diferensiabilitas total real. Jadi ekuivalensi yang tepat ialah:
+
+**Diferensiabilitas kompleks sama dengan diferensiabilitas total real dan pemenuhan Cauchy–Riemann pada titik.**
+
+Kondisi yang sering dipakai: jika semua turunan parsial pertama $u,v$ tersedia pada lingkungan dan kontinu di titik, maka diferensiabilitas real terjamin. Dalam keadaan ini, Cauchy–Riemann cukup.
+
+##### Parsial dan persamaan Cauchy–Riemann saja tidak cukup
+
+Definisikan
+
+```math
+f(x+iy)=
+\begin{cases}
+\displaystyle\frac{x^3y}{x^4+y^2},&(x,y)\ne(0,0),\\
+0,&(x,y)=(0,0).
+\end{cases}
+```
+
+Ini fungsi bernilai real, jadi $v=0$. Pada kedua sumbu, nilainya nol, sehingga $u_x(0,0)=u_y(0,0)=0$, dan semua turunan parsial pertama memenuhi Cauchy–Riemann di asal.
+
+Fungsi juga kontinu di asal karena $|f|\le|x|/2$. Namun sepanjang $y=x^2$ dengan $x\gt 0$,
+
+```math
+\frac{f(x+ix^2)}{x+ix^2}=\frac{x/2}{x(1+ix)}\longrightarrow\frac12.
+```
+
+Sepanjang sumbu real hasil baginya nol. Jadi turunan kompleks di asal tidak ada meskipun persamaan Cauchy–Riemann terpenuhi di sana.
+
+Ini menunjukkan secara langsung mengapa asumsi diferensiabilitas total real atau kontinuitas parsial tidak boleh dihilangkan.
+
+##### Turunan nol pada domain terhubung
+
+Jika $f$ terdiferensialkan kompleks pada himpunan terbuka terhubung $D$ dan $f'(z)=0$ di setiap titik, maka $f$ konstan pada $D$.
+
+Pertama, pada setiap ruas garis yang seluruhnya berada dalam $D$, parameterisasikan $z(t)=a+t(b-a)$. Dari aturan rantai real dan turunan kompleks, turunan $f(z(t))$ terhadap $t$ adalah $f'(z(t))(b-a)=0$. Bagian real dan imajiner dari fungsi satu variabel ini masing-masing memiliki turunan nol, sehingga konstan.
+
+Selanjutnya, setiap himpunan terbuka terhubung di bidang terhubung secara lintasan poligonal. Buktinya: dari satu titik tetap $a$, pertimbangkan himpunan titik yang dapat dijangkau melalui sejumlah ruas garis di dalam $D$. Himpunan ini relatif terbuka karena setiap titiknya mempunyai cakram kecil di dalam $D$. Komplemennya juga relatif terbuka: jika cakram di sekitar titik yang tidak dapat dijangkau memuat titik yang bisa dijangkau, satu ruas tambahan akan mencapainya, kontradiksi.
+
+Karena $D$ terhubung, himpunan yang dapat dijangkau harus seluruh $D$. Maka $f$ konstan.
+
+Jika domain tidak terhubung, $f'$ dapat nol di tiap komponen tetapi nilai konstanta berbeda antar komponen.
+
+##### Catatan holomorfisitas
+
+Fungsi disebut holomorfik pada domain terbuka jika terdiferensialkan kompleks pada setiap titik domain. Istilah *holomorfik* berasal dari Yunani *holos* (seluruh) dan *morphē* (bentuk).
+
+Kita telah membuktikan polinomial dan fungsi rasional pada domain regulernya holomorfik. Teori yang lebih luas tentang deret pangkat kompleks, fungsi eksponensial kompleks, logaritma cabang dan integral kompleks memerlukan pembuktian tambahan yang tidak boleh digantikan dengan analogi real.
+
+Dari sudut epistemologi, yakni kajian dasar pengetahuan dan cara pembuktian, bentuk notasi yang sama tidak menjamin definisi mempunyai daya yang sama. Turunan kompleks mengontrol hasil bagi dari semua arah dan mengharuskan pemetaan linear real khusus, bukan sekadar keberadaan empat turunan parsial.
+
+#### Latihan bertahap
+
+Gunakan modulus untuk ketaksamaan kompleks dan bedakan titik pada domain dengan titik singular. Untuk polinomial, sebutkan multiplikitas jika relevan.
+
+
+1. Hitung modulus $3-4i$ dan jarak antara $1+i$ dan $4+5i$.
+2. Jelaskan mengapa fungsi $|p(z)|$ bernilai real meskipun koefisien polinomial kompleks.
+3. Buktikan fungsi $f(x+iy)=e^{i\pi x}$ kontinu pada persegi satuan dan mengambil nilai 1 serta -1 tetapi tidak nol.
+4. Buktikan bahwa fungsi real kontinu pada segmen antara titik kompleks $z,w$ memiliki sifat nilai antara.
+5. Jika barisan titik kompleks berada pada persegi panjang tertutup terbatas, jelaskan bagaimana memperoleh subbarisan konvergen.
+6. Untuk $p(z)=z^3+(1+i)z+2$, berikan konstanta $C$ dalam batas koersivitas.
+7. Tentukan nilai $R$ yang cukup menjamin $|p(z)|\ge |z|^3/2$ pada soal 6.
+8. Buktikan $|z^2-3z+i|\ge |z|^2/2$ jika $|z|\ge8$.
+9. Jelaskan mengapa minimum modulus polinomial dapat dicapai pada cakram berhingga.
+10. Untuk ekspansi lokal $p(z_0+w)=2i+w^2+w^3$, pilih $\gamma$ sehingga suku kuadrat $b_2\gamma^2$ berlawanan tepat dengan konstanta.
+11. Tentukan batas $t$ yang cukup kecil pada ekspansi $1-t^2+4it^3$ agar modulus kurang dari satu.
+12. Jelaskan mengapa bukti FTA menggunakan akar dari bilangan kompleks, bukan mengandaikan faktorisasi polinomial umum.
+13. Cari akar kuadrat $3+4i$ menggunakan rumus real–imajiner.
+14. Cari akar kuadrat $-5$ dan $-i$.
+15. Mengapa keberadaan akar pangkat 12 dapat direduksi menjadi akar pangkat tiga dan akar kuadrat berulang?
+16. Untuk $z^m-c$ dengan $m$ ganjil dan titik minimum $z_0\ne0$, tunjukkan suku linear lokal mempunyai koefisien bukan nol.
+17. Jika $c=2+3i$ dan $m$ ganjil, pilih arah $v$ dari $\{1,-1,i,-i\}$ dengan $\operatorname{Re}(\overline c v)\gt 0$ untuk membuktikan minimum modulus bukan nol di asal.
+18. Faktorkan $z^3-1$ menjadi faktor linear kompleks.
+19. Tentukan akar dan multiplikitas $p(z)=(z^2+1)^2(z-2)$.
+20. Jelaskan mengapa akar $\alpha$ polinomial real memaksa $\bar\alpha$ juga akar.
+21. Bentuk faktor kuadrat real yang memiliki akar $2\pm3i$.
+22. Faktorkan $x^4+5x^2+4$ di atas real menjadi kuadrat tak berakar real.
+23. Buktikan jika polinomial real nonnegatif memiliki akar real, multiplikitas akar itu genap.
+24. Tunjukkan $(x^2+4)(x^2+9)$ dapat ditulis sebagai jumlah dua kuadrat.
+25. Tulis $x^4+1$ sebagai jumlah dua kuadrat polinomial.
+26. Tunjukkan $x^2-1$ bukan jumlah kuadrat polinomial real, tanpa mencari koefisien faktorisasi.
+27. Buktikan identitas perkalian dua jumlah dua kuadrat.
+28. Tentukan lambung konveks dari titik $-1,2,4$ pada garis real.
+29. Tentukan lambung konveks dari $0,1,i$.
+30. Jelaskan mengapa lambung konveks dari himpunan titik hingga kompak.
+31. Untuk $p(z)=(z-1)^3(z+2)$, hitung $p'(z)/p(z)$ pada semua titik bukan akar.
+32. Faktorkan turunan polinomial soal 31 dan periksa lokasi akarnya.
+33. Untuk $p(z)=z^2-(2+2i)z+4i$, temukan dua akar dan akar turunannya.
+34. Buktikan bahwa akar turunan polinomial dengan semua akar real juga real dan terletak di antara akar terkecil dan terbesar.
+35. Dalam bukti pemisahan konveks, mengapa fungsi jarak kuadrat memiliki turunan kanan tak negatif di titik terdekat?
+36. Buktikan tanda bagian real $v/(w-z_j)$ negatif ketika $w$ di luar lambung konveks dan $v=q-w$.
+37. Hitung turunan kompleks $f(z)=z^4+2iz$.
+38. Hitung turunan kompleks $f(z)=(z^2+1)/(z-2)$ dan domain.
+39. Buktikan langsung turunan dari $f(z)=z^2$ adalah $2z$.
+40. Buktikan konjugasi tidak terdiferensialkan kompleks di setiap titik.
+41. Tunjukkan $|z|^2$ terdiferensialkan kompleks di asal dan tentukan turunannya.
+42. Tunjukkan $|z|$ tidak terdiferensialkan kompleks di asal.
+43. Untuk $f(z)=z^2$, tentukan $u,v$ dalam koordinat real dan verifikasi Cauchy–Riemann.
+44. Untuk $f(z)=\bar z$, tentukan $u,v$ dan periksa kedua persamaan Cauchy–Riemann.
+45. Untuk $f(x+iy)=x^2-y^2+i(2xy+x)$, temukan titik yang memenuhi persamaan Cauchy–Riemann.
+46. Untuk $f(x+iy)=3x+2y+i(3y-2x)$, buktikan terdiferensialkan kompleks dan hitung turunannya.
+47. Jika Jacobian real fungsi kompleks adalah $\begin{pmatrix}4&-3\\3&4\end{pmatrix}$ di suatu titik, tentukan turunan kompleks.
+48. Jika Jacobian real fungsi kompleks adalah $\begin{pmatrix}1&2\\2&1\end{pmatrix}$, jelaskan apakah turunan kompleks ada.
+49. Untuk fungsi bagian 8 yang memenuhi Cauchy–Riemann di asal tetapi bukan terdiferensialkan kompleks, hitung limit hasil bagi beda pada parabola $y=x^2$.
+50. Buktikan diferensiabilitas kompleks mengakibatkan kontinuitas.
+51. Buktikan bahwa jika turunan kompleks suatu fungsi real-valued ada di titik, turunannya harus nol.
+52. Jika $f$ terdiferensialkan kompleks pada cakram terbuka dan $f'=0$ di setiap titik, apa kesimpulannya?
+53. Berikan contoh fungsi dengan turunan nol di domain terbuka tak terhubung, tetapi fungsi tidak konstan secara global.
+54. Cari turunan keempat dari $f(z)=1/(z-1)$ pada domain yang sesuai.
+55. Hitung turunan kelima $\arctan x$ di nol melalui rumus yang berasal dari pecahan parsial kompleks.
+56. Jelaskan mengapa membatalkan faktor $(z-1)$ pada $(z^2-1)/(z-1)$ belum dengan sendirinya mendefinisikan fungsi di $z=1$.
+
+#### Pembahasan latihan
+
+1. $|3-4i|=5$. Selisih titik $3+4i$ bermodulus 5, jadi jaraknya 5.
+2. Modulus setiap bilangan kompleks adalah panjang Euclidean nonnegatif, sehingga hasil $|p|$ real.
+3. Eksponensial kompleks pada garis imajiner bersifat kontinu. Untuk $x=0$, nilai 1; untuk $x=1$, nilai -1. Modulus selalu satu, jadi tidak pernah nol.
+4. Parameterisasikan segmen sebagai $\gamma(t)=(1-t)z+tw$ untuk $0\le t\le1$. Komposisi fungsi real kontinu dengan $\gamma$ merupakan fungsi real kontinu pada interval, sehingga teorema nilai antara berlaku.
+5. Pilih subbarisan koordinat real yang konvergen melalui Bolzano–Weierstrass, lalu subbarisan lebih lanjut dengan koordinat imajiner konvergen. Kedua limit berada pada batas interval tertutup.
+6. Derajat tiga, koefisien utama 1 dan $C=|1+i|+|2|=\sqrt2+2$.
+7. Pilih $R=8$, karena $(\sqrt2+2)/8\lt 1/2$. Untuk $|z|\ge8$, batas bawah $|z|^3[1-C/|z|]$ minimal $|z|^3/2$.
+8. Untuk $|z|\ge1$, batas bawah $|z|^2-3|z|-1\ge|z|^2-4|z|$. Jika $|z|\ge8$, maka $4/|z|\le1/2$, sehingga paling sedikit $|z|^2/2$.
+9. Koersivitas memastikan di luar cakram besar nilainya lebih besar dari $|p(0)|$. Modulus kontinu mencapai minimum di cakram tertutup, dan itu menjadi minimum global karena nilai di luar lebih besar.
+10. Kita ingin $\gamma^2=-2i$. Pilih $\gamma=1-i$, karena $(1-i)^2=-2i$.
+11. Jika $0\lt t\lt 1/8$, maka $4t^3\lt t^2/2$. Ketaksamaan segitiga memberi $|1-t^2+4it^3|\le1-t^2+4t^3\lt 1$.
+12. Kita hanya memakai keberadaan akar dari persamaan khusus $z^m=c$ untuk memilih arah lokal. Ini telah dibuktikan secara independen melalui representasi polar; tidak mengandaikan FTA.
+13. $r=5$, sehingga akar $a=2,b=1$. Kedua akar $\pm(2+i)$.
+14. Akar $-5$ adalah $\pm i\sqrt5$. Untuk $-i$, $r=1$, akar $\pm(1-i)/\sqrt2$.
+15. Karena $12=3\cdot2^2$, ambil akar pangkat tiga, lalu akar kuadrat dua kali; pangkat ke-12 hasil terakhir sama dengan bilangan awal.
+16. Ekspansi $(z_0+w)^m-c=z_0^m-c+m z_0^{m-1}w+\cdots$. Karena $m\gt 0$ dan $z_0\ne0$, koefisien linear bukan nol.
+17. Pilih $v=1$ karena $\operatorname{Re}(\overline c)=2\gt 0$ (pilihan $v=i$ juga sah karena bagian realnya 3). Maka arah dengan $z^m=\delta^m$ memberi $|-c+\delta^m|^2=|c|^2-4\delta^m+\delta^{2m}\lt |c|^2$ ketika $\delta$ kecil.
+18. Akar pangkat tiga dari 1 adalah $1,e^{2\pi i/3},e^{4\pi i/3}$. Faktorisasi $\prod_{k=0}^2(z-e^{2k\pi i/3})$.
+19. Akar $i,-i$ masing-masing multiplikitas dua, dan 2 multiplikitas satu.
+20. $p(\bar\alpha)=\overline{p(\alpha)}=0$ karena koefisien real.
+21. $(x-2)^2+9=x^2-4x+13$.
+22. $(x^2+1)(x^2+4)$.
+23. Andaikan multiplikitas ganjil $m$. Faktor sisa tidak nol pada akar, sehingga tanda tetap dekat akar. Faktor $(x-r)^m$ berganti tanda, memaksa fungsi menjadi negatif di satu sisi. Kontradiksi.
+24. Identitas produk kuadrat dengan $(A,B)=(x,2)$ dan $(C,D)=(x,3)$ memberi $(x^2-6)^2+(5x)^2$.
+25. $x^4+1=(x^2)^2+1^2$.
+26. Nilai di nol $-1$, negatif; jumlah kuadrat bilangan real tidak pernah negatif.
+27. Ekspansi ruas kanan memberi $A^2C^2-2ABCD+B^2D^2+A^2D^2+2ABCD+B^2C^2$, yang sama dengan $(A^2+B^2)(C^2+D^2)$.
+28. Segmen $[-1,4]$ pada garis real.
+29. Segitiga tertutup dengan ketiga titik sudut tersebut; dalam koordinat real, $x\ge0,y\ge0,x+y\le1$.
+30. Himpunan koefisien $t_j\ge0,\sum t_j=1$ tertutup terbatas dalam ruang real berdimensi hingga, sehingga kompak. Pemetaan $\sum t_j z_j$ kontinu, maka citranya kompak.
+31. Dari diferensiasi faktor, $p'/p=3/(z-1)+1/(z+2)$ untuk $z\ne1,-2$.
+32. $p'=(z-1)^2[3(z+2)+(z-1)]=(z-1)^2(4z+5)$. Akar 1 multiplikitas dua dan $-5/4$ multiplikitas satu, keduanya berada dalam $[-2,1]$.
+33. Faktorisasi $(z-2)(z-2i)$ memberi akar 2 dan $2i$. Turunan $2z-(2+2i)$ mempunyai akar $1+i$, titik tengah segmen kedua akar.
+34. Lambung konveks semua akar real adalah segmen real dari akar minimum ke maksimum. Teorema Gauss–Lucas menempatkan setiap akar turunan dalam segmen tersebut, sehingga real.
+35. Segmen dari titik terdekat $q$ ke titik $z$ di dalam himpunan konveks tetap berada dalam himpunan. Fungsi jarak kuadrat sepanjang segmen mencapai minimum pada ujung parameter $t=0$. Turunan kanan di sana tidak dapat negatif.
+36. $\operatorname{Re}[v/(w-z_j)]=-\operatorname{Re}[\bar v(z_j-w)]/|w-z_j|^2$. Pembilang setelah tanda minus negatif karena pemisahan ketat; penyebut positif.
+37. $4z^3+2i$.
+38. Turunan $[2z(z-2)-(z^2+1)]/(z-2)^2=(z^2-4z-1)/(z-2)^2$ pada $z\ne2$.
+39. Hasil bagi beda $(2zh+h^2)/h=2z+h\to2z$.
+40. Hasil bagi beda $\bar h/h$ tidak bergantung pada titik dasar. Sepanjang arah real nilainya 1, sepanjang imajiner murni nilainya -1. Limit tidak ada.
+41. Pada nol, hasil bagi beda $|h|^2/h=\bar h\to0$. Turunan nol.
+42. Sepanjang arah real positif hasil bagi $|h|/h=1$, dan sepanjang real negatif hasilnya -1. Limit tidak ada.
+43. $u=x^2-y^2$, $v=2xy$. $u_x=2x=v_y$ dan $u_y=-2y=-v_x$. Parsial kontinu, sehingga turunan kompleks ada dan nilai $2x+i2y=2z$.
+44. $u=x,v=-y$. $u_x=1$ sedangkan $v_y=-1$; persamaan pertama gagal. Persamaan kedua $u_y=0=-v_x$ berlaku, tetapi tidak cukup.
+45. $u_x=2x=v_y$, tetapi $u_y=-2y$ dan $-v_x=-2y-1$ tidak sama pada titik mana pun. Persamaan tidak terpenuhi.
+46. $u_x=v_y=3$, $u_y=2=-v_x$. Pemetaan real linear, jadi terdiferensialkan total; turunan kompleks $3-2i$.
+47. Matriks berbentuk perkalian kompleks oleh $4+3i$, sehingga turunan itu ada dan bernilai $4+3i$ (asalkan Jacobian dimaksud adalah turunan total real, bukan sekadar matriks parsial yang belum terbukti menjadi turunan).
+48. $u_x=v_y=1$, tetapi $u_y=2\ne-v_x=-2$. Turunan kompleks tidak ada.
+49. Pada $z=x+ix^2$, nilai fungsi $x/2$. Rasio $(x/2)/(x+ix^2)=1/[2(1+ix)]\to1/2$, berbeda dari hasil nol pada sumbu real.
+50. Ekspansi $f(z+h)-f(z)=f'(z)h+o(|h|)$. Kedua suku menuju nol, sehingga fungsi kontinu.
+51. Karena keluaran real, hasil bagi beda sepanjang arah real menuju bilangan real $a$. Tetapi sepanjang arah imajiner, hasil bagi beda selalu imajiner murni. Jika limit bersama ada, ia harus real sekaligus imajiner murni, sehingga nol.
+52. Cakram terbuka konveks dan terhubung. Hubungkan sebarang dua titik oleh ruas garis; turunan komposisi dengan parameter garis nol, maka nilai sama. Fungsi konstan.
+53. Ambil domain gabungan dua cakram terbuka terpisah. Definisikan fungsi nol pada satu cakram dan satu pada cakram lain. Di tiap titik, fungsi lokal konstan dan turunan nol, namun fungsi global tidak konstan.
+54. Rumus memberi $4!/(z-1)^5=24/(z-1)^5$ untuk $z\ne1$.
+55. Orde lima berarti $2m+1=5$, sehingga $m=2$. Nilai $(-1)^2(4)!=24$.
+56. Di $z=1$, penyebut ekspresi awal nol. Setelah membatalkan, fungsi sama dengan $z+1$ hanya di domain $z\ne1$. Untuk memperluas ke titik tersebut, kita perlu secara eksplisit menetapkan nilai 2.
+
+#### Evaluasi mandiri
+
+Setiap soal bernilai empat poin. Pembuktian FTA, Gauss–Lucas, atau diferensiabilitas harus menyebutkan syarat yang diperlukan.
+
+1. Buktikan polinomial kompleks bukan konstan memiliki modulus yang menuju tak hingga ketika $|z|\to\infty$, lalu tunjukkan minimum globalnya tercapai.
+2. Lanjutkan bukti FTA: andaikan minimum tercapai dengan nilai bukan nol. Gunakan suku bukan konstanta pertama dalam ekspansi lokal untuk memperoleh kontradiksi.
+3. Faktorkan $x^4+2x^2+9$ sebagai faktor kuadrat real tak berakar real, lalu sajikan sebagai jumlah dua kuadrat.
+4. Buktikan setiap polinomial real satu variabel nonnegatif merupakan jumlah dua kuadrat polinomial real.
+5. Untuk $p(z)=(z-i)^2(z+2i)$, hitung akar turunan dan verifikasi teorema Gauss–Lucas.
+6. Beri bukti Gauss–Lucas menggunakan titik terdekat dalam lambung konveks dan tanda bagian real turunan logaritmik.
+7. Turunkan persamaan Cauchy–Riemann dari definisi turunan kompleks dengan pendekatan real dan imajiner.
+8. Buktikan bahwa diferensiabilitas total real ditambah Cauchy–Riemann pada titik mengakibatkan diferensiabilitas kompleks.
+9. Berikan fungsi kontinu yang memenuhi Cauchy–Riemann di asal tetapi tidak terdiferensialkan kompleks di sana. Verifikasi semua klaim.
+10. Buktikan fungsi dengan turunan kompleks nol pada domain terbuka terhubung pasti konstan. Sebutkan mengapa hipotesis terhubung penting.
+
+#### Pembahasan evaluasi
+
+**1.** Jika $p(z)=a_nz^n+\cdots+a_0$, dengan $a_n\ne0,n\ge1$, tetapkan $C=\sum_{j\lt n}|a_j|$.
+
+```math
+|p(z)|\ge |a_n||z|^n-C|z|^{n-1}
+\ge \frac{|a_n|}2|z|^n
+```
+
+jika $|z|\ge\max(1,2C/|a_n|)$. Batas menuju tak hingga. Pilih cakram tertutup besar agar nilai di luar lebih besar dari $|p(0)|$. Modulus kontinu mencapai minimum pada cakram kompak; karena nol di dalam cakram, nilai minimum tidak melebihi $|p(0)|$. Maka ia juga minimum global.
+
+**2.** Misalkan minimum pada $z_0$ dan $p(z_0)=a\ne0$. Ekspansi hingga $p(z_0+w)=a+b_mw^m+\cdots+b_nw^n$ dengan $m\ge1$ terkecil dan $b_m\ne0$. Pilih $\gamma$ dengan $\gamma^m=-a/b_m$ menggunakan keberadaan akar kompleks yang dibuktikan independen. Untuk $w=t\gamma$, $t\gt 0$ kecil,
+
+```math
+p(z_0+t\gamma)/a=1-t^m+\sum_{j\gt m}d_jt^j.
+```
+
+Ambil $D=\sum_{j\gt m}|d_j|$, pilih $0\lt t\lt 1$ dan $Dt\lt 1/2$. Modulus ruas kanan paling banyak $1-t^m+Dt^{m+1}\lt 1$. Ini bertentangan dengan minimum. Jadi $p(z_0)=0$.
+
+**3.** Identitas $(x^2+3)^2-(2x)^2=x^4+2x^2+9$ memberi faktor $(x^2-2x+3)(x^2+2x+3)$, yang sama dengan $[(x-1)^2+2][(x+1)^2+2]$. Kedua faktor positif. Bentuk jumlah kuadrat yang juga langsung terlihat adalah
+
+```math
+x^4+2x^2+9=(x^2+1)^2+8=(x^2+1)^2+(2\sqrt2)^2.
+```
+
+**4.** Jika polinomial nol, representasi jelas. Jika bukan nol dan nonnegatif, koefisien utama positif dan setiap akar real bermultiplikitas genap karena faktor ganjil akan mengubah tanda. Dari FTA dan pasangan konjugat, polinomial merupakan produk konstanta positif, kuadrat faktor linear, serta faktor kuadrat $(x-a)^2+b^2$. Masing-masing dapat ditulis sebagai jumlah dua kuadrat. Identitas $(A^2+B^2)(C^2+D^2)=(AC-BD)^2+(AD+BC)^2$ mempertahankan bentuk tersebut dalam perkalian berhingga. Selesai.
+
+**5.** Diferensiasi:
+
+```math
+p'(z)=(z-i)[2(z+2i)+(z-i)]=(z-i)(3z+3i).
+```
+
+Akar turunan $i,-i$. Lambung konveks akar asal adalah segmen garis imajiner dari $-2i$ hingga $i$. Kedua akar turunan berada dalam segmen itu.
+
+**6.** Jika $w$ di luar lambung konveks $H$ akar, pilih $q\in H$ terdekat dengan $w$ dan $v=q-w$. Minimum kuadrat jarak pada segmen dari $q$ ke masing-masing akar $z_j$ memberi $\operatorname{Re}(\bar v(z_j-w))\ge|v|^2\gt 0$.
+
+Karena $w$ bukan akar, turunan logaritmik adalah $\sum_jm_j/(w-z_j)$. Bagian real dari setiap $v/(w-z_j)$ bernilai $-\operatorname{Re}(\bar v(z_j-w))/|w-z_j|^2\lt 0$. Dengan semua $m_j\gt 0$, jumlah berbobot tidak nol. Maka $p'(w)\ne0$, sehingga tidak ada akar turunan di luar lambung konveks.
+
+**7.** Misalkan $f'=a+ib$. Dengan perubahan real, definisi memberi $u_x+iv_x=a+ib$. Dengan perubahan imajiner $it$, pembagian dengan $it$ memberi $v_y-iu_y=a+ib$. Samakan bagian real dan imajiner: $u_x=v_y$ serta $u_y=-v_x$.
+
+**8.** Jika $f=u+iv$ terdiferensialkan total sebagai pemetaan real dan persamaan Cauchy–Riemann berlaku, Jacobian real berbentuk
+
+```math
+\begin{pmatrix}a&-b\\b&a\end{pmatrix}.
+```
+
+Pemetaan linear ini sama dengan perkalian bilangan kompleks oleh $a+ib$. Maka $f(z_0+h)-f(z_0)=(a+ib)h+o(|h|)$. Bagi dengan $h\ne0$; galat menuju nol, sehingga $f'(z_0)=a+ib$.
+
+**9.** Ambil $f(x+iy)=x^3y/(x^4+y^2)$ di luar asal dan nilai nol di asal. Karena $2|x^2y|\le x^4+y^2$, modulus fungsi tidak melebihi $|x|/2$, sehingga kontinu di asal. Fungsi nol pada kedua sumbu; maka $u_x=u_y=0$ di asal, dan karena bagian imajiner nol, kedua persamaan Cauchy–Riemann berlaku. Namun hasil bagi beda pada sumbu real nol, dan sepanjang $y=x^2$ untuk $x\gt 0$ menjadi $1/[2(1+ix)]\to1/2$. Turunan kompleks gagal.
+
+**10.** Pada setiap ruas garis dalam domain, komposisi $f(a+t(b-a))$ memiliki turunan terhadap $t$ sebesar $f'(a+t(b-a))(b-a)=0$, sehingga konstan. Domain terbuka terhubung dapat dihubungkan melalui lintasan poligonal: himpunan titik yang dapat dijangkau dari satu titik dengan sejumlah ruas di dalam domain relatif terbuka, dan komplemennya juga relatif terbuka karena setiap titik punya cakram kecil di domain. Terhubungnya domain memaksa semua titik dapat dijangkau. Karena fungsi konstan pada tiap ruas, fungsi konstan pada seluruh domain. Jika domain tidak terhubung, masing-masing komponen dapat memiliki nilai konstanta berbeda.
+
+##### Kriteria penguasaan
+
+Target minimal $32/40$. Ulangi soal 1–4 bila pembuktian FTA masih bergantung pada faktorisasi yang belum dibuktikan. Ulangi soal 5–6 bila pemisahan konveks atau tanda bagian real belum jelas. Soal 7–10 menuntut pembedaan antara parsial, turunan total real, dan turunan kompleks.
+
+#### Referensi dan audit cakupan
+
+R4 Michael Spivak, *Calculus*, edisi keempat (2008), Bab 26 hlm. 541–554, khususnya hlm. 547–550 mengenai kekompakan dan teorema fundamental aljabar melalui minimum modulus, hlm. 551–554 mengenai turunan kompleks, faktorisasi real, jumlah kuadrat, akar khusus tanpa trigonometrik, teorema Gauss–Lucas serta syarat turunan pada arah real dan imajiner. Persamaan Cauchy–Riemann yang diturunkan dari masalah sumber diperluas dengan ekuivalensi terhadap diferensiabilitas total real dan contoh penyangkal bahwa parsial saja cukup.
+
+Semua contoh dan latihan disusun baru. Fungsi kompleks dasar, cabang akar dan argumen telah dibahas sebelumnya; deret pangkat kompleks serta fungsi eksponensial kompleks dan pembuktian lanjut akan dibahas pada bagian masing-masing.
+
+### CII 19.1 C — Evaluasi bilangan kompleks dan fungsi yang terdiferensialkan
+
+Dalam bab ini, kita beralih dari operasi bilangan kompleks menuju analisis fungsi pada bidang kompleks. Ada dua perbedaan yang perlu dijaga: keberadaan akar tidak menjamin adanya pilihan akar yang kontinu, dan keberadaan turunan parsial tidak menjamin adanya turunan kompleks.
+
+#### 1. Petunjuk
+
+Kerjakan setiap kelompok tanpa melihat pembahasan terlebih dahulu. Untuk limit dan turunan kompleks, periksa apakah kesimpulan berlaku untuk semua arah pendekatan. Untuk pemilihan cabang akar, nyatakan domainnya.
+
+#### 2. Soal utama
+
+##### A — Medan kompleks dan akar polinomial
+
+**A1.** Hitung $(2+3i)(4-i)$ dan $(2+3i)^{-1}$.
+
+**A2.** Tentukan ketiga akar kubik dari $8i$ dalam bentuk polar.
+
+**A3.** Tentukan semua akar kesatuan pangkat enam dan pilih yang primitif, yaitu memiliki orde tepat enam.
+
+**A4.** Tentukan lokasi geometris titik $z$ yang memenuhi $|z-2|=|z+2i|$.
+
+**A5.** Gunakan substitusi Cardano untuk menyelesaikan $x^3-6x-4=0$. Pastikan hasil kali kedua bilangan yang dipilih memenuhi syarat pembatalan suku linear.
+
+**A6.** Susun polinomial monik berkoefisien real berderajat empat dengan akar $2+i$ dan $-1+2i$.
+
+##### B — Limit, kekontinuan dan cabang
+
+**B1.** Buktikan bahwa $z^2$ kontinu pada setiap $z_0\in\mathbb C$.
+
+**B2.** Tunjukkan bahwa $\bar z/z$ tidak memiliki limit saat $z\to0$.
+
+**B3.** Buktikan bahwa fungsi $z\mapsto |z|$ kontinu menggunakan ketaksamaan segitiga.
+
+**B4.** Pada bidang tanpa sumbu real nonpositif, pilih akar kuadrat yang mempunyai bagian real positif. Berapa nilainya pada $z=4i$?
+
+**B5.** Jelaskan mengapa pilihan akar kubik yang kontinu tidak dapat didefinisikan pada seluruh lingkaran satuan.
+
+**B6.** Tentukan maksimum dan minimum $|z+1|$ pada disk tertutup $|z|\le2$.
+
+##### C — Teorema dasar aljabar
+
+**C1.** Buktikan fungsi modulus polinomial $p(z)=3z^4+z+7$ semakin besar tanpa batas ketika $|z|\to\infty$.
+
+**C2.** Tentukan sebuah disk tertutup yang di dalamnya terdapat titik minimum global $|p(z)|$ dari C1.
+
+**C3.** Pada titik $a$, misalkan $p(a+h)=p(a)+ch^k+O(h^{k+1})$ dengan $p(a)c\ne0$. Pilih sudut $h$ sehingga $ch^k/p(a)$ real negatif.
+
+**C4.** Tuliskan $x^4+6x^2+13$ sebagai jumlah dua kuadrat polinomial real.
+
+**C5.** Buktikan bahwa polinomial real yang selalu nonnegatif dan bukan nol mempunyai setiap akar real dengan multiplicity genap.
+
+**C6.** Akar $p$ berada pada disk $|z|\le1$. Dengan teorema Gauss–Lucas, di mana semua akar $p'$ berada? Jelaskan kondisi saat $p'$ merupakan polinomial konstan.
+
+##### D — Turunan kompleks
+
+**D1.** Hitung turunan $f(z)=z^3$ langsung dari definisi limit.
+
+**D2.** Buktikan $f(z)=\bar z$ tidak terdiferensialkan kompleks pada titik mana pun.
+
+**D3.** Periksa persamaan Cauchy–Riemann untuk $f(x+iy)=(x^2-y^2)+i(2xy)$.
+
+**D4.** Tentukan titik-titik tempat $f(z)=|z|^2$ memiliki turunan kompleks, beserta nilainya.
+
+**D5.** Hitung turunan $g(z)=1/(z^2+1)$ dan nyatakan domainnya.
+
+**D6.** Berikan fungsi yang turunannya nol di seluruh domain terbuka tetapi tidak konstan pada domain tersebut. Mengapa hal ini tidak berlawanan dengan teorema turunan nol?
+
+#### 3. Tantangan opsional
+
+**T1.** Akar kubik $z^3=q$ dapat dipilih secara kontinu pada bidang yang dibuang suatu ray dari titik nol. Rancang pilihan pada bidang tanpa ray real nonpositif, lalu buktikan pilihan ini memang kontinu. Bandingkan dengan soal B5.
+
+**T2.** Lengkapi bukti teorema dasar aljabar: gunakan keberadaan minimum global $|p|$, lalu C3 untuk menunjukkan minimum tidak mungkin positif. Berikan alasan bahwa suku galat tidak membatalkan penurunan modulus.
+
+**T3.** Buktikan Gauss–Lucas dengan logaritmik turunan, menggunakan fakta bahwa untuk titik di luar convex hull terdapat garis yang memisahkannya dari semua akar.
+
+**T4.** Definisikan $f(0)=0$ dan untuk $z=x+iy\ne0$,
+
+```math
+f(z)=\frac{x^3+i y^3}{x^2+y^2}.
+```
+
+Buktikan bahwa persamaan Cauchy–Riemann berlaku di origin, tetapi turunan kompleks di origin tidak ada.
+
+#### 4. Pembahasan A
+
+**A1.** Kalikan dengan aturan $i^2=-1$.
+
+```math
+(2+3i)(4-i)=8-2i+12i-3i^2=11+10i.
+```
+
+Untuk invers, gunakan konjugat.
+
+```math
+\frac1{2+3i}=\frac{2-3i}{4+9}=\frac{2-3i}{13}.
+```
+
+**A2.** Bilangan $8i$ memiliki modulus $8$ dan argumen $\pi/2$. Modulus setiap akar adalah $2$.
+
+```math
+z_k=2\left(\cos\left(\frac{\pi}{6}+\frac{2k\pi}{3}\right)+i\sin\left(\frac{\pi}{6}+\frac{2k\pi}{3}\right)\right),\quad k=0,1,2.
+```
+
+Ketiganya berbeda. Pangkat tiga masing-masing mengembalikan modulus $8$ dan argumen yang sama modulo $2\pi$.
+
+**A3.** Akar kesatuan ialah $e^{ik\pi/3}$ untuk $k=0,1,2,3,4,5$. Orde akar tersebut adalah $6/\gcd(k,6)$. Jadi akar primitif tepat yang memiliki $k=1,5$.
+
+**A4.** Tulis $z=x+iy$. Kuadratkan kedua modulus yang memang nonnegatif.
+
+```math
+(x-2)^2+y^2=x^2+(y+2)^2.
+```
+
+Sederhanakan menjadi $-4x=4y$. Lokasinya garis $y=-x$, yaitu pembagi tegak lurus ruas dari $(2,0)$ ke $(0,-2)$.
+
+**A5.** Substitusi $x=u+v$ menghasilkan
+
+```math
+x^3-6x-4=u^3+v^3-4+(3uv-6)(u+v).
+```
+
+Ambil $uv=2$ dan $u^3+v^3=4$. Bilangan $U=u^3,V=v^3$ memenuhi $U+V=4$ dan $UV=8$. Jadi $U,V=2\pm2i$.
+
+Salah satu cara memilih akar adalah menggunakan $u=\sqrt2 e^{i\pi/12}$ dan $v=\sqrt2 e^{-i\pi/12}$. Keduanya memenuhi pasangan syarat. Akar lainnya muncul dengan mengganti $u$ menjadi $\omega u$ dan $v$ menjadi $\omega^{-1}v$, dengan $\omega=e^{2\pi i/3}$.
+
+```math
+x_k=2\sqrt2\cos\left(\frac{\pi}{12}+\frac{2k\pi}{3}\right),\quad k=0,1,2.
+```
+
+Bentuk alternatif melalui faktorisasi adalah $-2,1+\sqrt3,1-\sqrt3$. Ketiganya sama dengan hasil trigonometrik tersebut. Jangan memilih cabang akar $u,v$ secara bebas karena hasil kali dapat berubah.
+
+**A6.** Dua akar lain harus merupakan konjugat dari kedua akar yang diketahui.
+
+```math
+p(x)=((x-2)^2+1)((x+1)^2+4)
+=(x^2-4x+5)(x^2+2x+5).
+```
+
+Perkalian memberi $p(x)=x^4-2x^3+2x^2-10x+25$.
+
+#### 5. Pembahasan B
+
+**B1.** Gunakan selisih kuadrat.
+
+```math
+|z^2-z_0^2|=|z-z_0|\,|z+z_0|.
+```
+
+Ketika $|z-z_0|\lt1$, faktor kedua paling besar $1+2|z_0|$. Maka hasil kali menuju nol. Ini membuktikan kekontinuan untuk setiap arah pendekatan.
+
+**B2.** Pada garis real, $z=t$ dengan $t\ne0$, sehingga $\bar z/z=1$. Pada garis imajiner, $z=it$, sehingga $\bar z/z=-1$. Kedua hasil berbeda. Syarat semua arah pendekatan gagal.
+
+**B3.** Ketaksamaan segitiga memberikan $|z|\le |z-w|+|w|$ dan $|w|\le |z-w|+|z|$. Gabungkan:
+
+```math
+\big||z|-|w|\big|\le |z-w|.
+```
+
+Jika $z\to w$, ruas kanan menuju nol.
+
+**B4.** Argumen pada domain tersebut dipilih dalam $(-\pi,\pi)$. Untuk $z=4i$, argumennya $\pi/2$. Akar dengan bagian real positif adalah
+
+```math
+2e^{i\pi/4}=\sqrt2+i\sqrt2.
+```
+
+**B5.** Misalkan $g(e^{it})^3=e^{it}$. Fungsi $g(e^{it})e^{-it/3}$ kontinu pada $[0,2\pi]$ dan nilainya hanya tiga akar kesatuan pangkat tiga. Karena interval terhubung dan himpunan tiga titik terpisah, fungsi itu harus konstan. Akibatnya
+
+```math
+g(e^{2\pi i})=e^{2\pi i/3}g(1)\ne g(1).
+```
+
+Padahal $e^{2\pi i}=1$. Kontradiksi ini membuktikan ketidakmungkinan cabang kontinu global, bukan ketidakadaan akar.
+
+**B6.** Titik $-1$ termasuk dalam disk, sehingga minimum $0$ tercapai di sana. Dengan ketaksamaan segitiga, $|z+1|\le3$; nilai $3$ tercapai di $z=2$.
+
+#### 6. Pembahasan C
+
+**C1.** Ketaksamaan segitiga terbalik memberi
+
+```math
+|3z^4+z+7|\ge3|z|^4-|z|-7.
+```
+
+Ruas kanan menuju tak hingga ketika $|z|\to\infty$.
+
+**C2.** Nilai di origin ialah $7$. Untuk $r=|z|\ge2$, diperoleh $3r^4-r-7\ge39\gt7$ karena $3r^4-r$ meningkat untuk $r\ge2$. Jadi minimum global dicapai dalam disk $|z|\le2$. Disk tertutup dan terbatas ini kompak; kekontinuan modulus menjamin minimum.
+
+**C3.** Tulis $c/p(a)=\rho e^{i\theta}$ dengan $\rho\gt0$. Pilih $h=re^{i(\pi-\theta)/k}$. Maka
+
+```math
+\frac{ch^k}{p(a)}=-\rho r^k.
+```
+
+Sudut ini dipilih agar suku pertama sesudah konstanta mengurangi modulus.
+
+**C4.** Lengkapi kuadrat.
+
+```math
+x^4+6x^2+13=(x^2+3)^2+2^2.
+```
+
+Tidak perlu mencari akar kompleks satu per satu pada contoh ini.
+
+**C5.** Misalkan $p(x)=(x-a)^m q(x)$ dengan $q(a)\ne0$. Kontinuitas $q$ membuat tandanya tetap dekat $a$. Jika $m$ ganjil, faktor $(x-a)^m$ berganti tanda ketika melintasi $a$. Polinomial akan negatif pada salah satu sisi. Karena itu $m$ harus genap.
+
+**C6.** Convex hull dari akar-akar $p$ berada dalam disk satuan, sebab disk tersebut konveks. Gauss–Lucas menempatkan semua akar $p'$ di hull tersebut. Jika $p$ berderajat satu, $p'$ adalah konstanta bukan nol dan tidak mempunyai akar. Jika $p$ konstanta, $p'=0$ identik; pernyataan Gauss–Lucas mensyaratkan $p$ tidak konstan.
+
+#### 7. Pembahasan D
+
+**D1.** Untuk $h\ne0$,
+
+```math
+\frac{(z+h)^3-z^3}{h}=3z^2+3zh+h^2.
+```
+
+Saat $h\to0$ dalam bidang kompleks, dua suku terakhir menuju nol. Maka $f'(z)=3z^2$.
+
+**D2.** Selisih fungsi memenuhi $f(z+h)-f(z)=\bar h$. Hasil bagi $\bar h/h$ adalah $1$ pada arah real dan $-1$ pada arah imajiner. Limit tidak ada untuk titik dasar mana pun.
+
+**D3.** Dengan $u=x^2-y^2,v=2xy$, hitung
+
+```math
+u_x=2x=v_y,\qquad u_y=-2y=-v_x.
+```
+
+Karena kedua komponen polinomial, turunan total real ada dan persamaan Cauchy–Riemann cukup. Turunan kompleks ialah $u_x+i v_x=2x+2iy=2z$.
+
+**D4.** Untuk $f(x+iy)=x^2+y^2$, komponen imajiner nol. Kondisi Cauchy–Riemann meminta $2x=0$ dan $2y=0$. Pada origin periksa langsung:
+
+```math
+\left|\frac{|h|^2}{h}\right|=|h|\to0.
+```
+
+Turunan hanya ada di origin dan nilainya nol.
+
+**D5.** Domain $\mathbb C\setminus\{i,-i\}$. Aturan rantai dan invers menghasilkan
+
+```math
+g'(z)=-\frac{2z}{(z^2+1)^2}.
+```
+
+Turunan tidak diperluas melalui pole hanya dengan menyederhanakan ekspresi.
+
+**D6.** Ambil domain gabungan dua disk terpisah $U=\{|z|\lt1\}\cup\{|z-4|\lt1\}$. Tetapkan $f=0$ pada disk pertama dan $f=1$ pada disk kedua. Fungsi konstan secara lokal sehingga turunannya nol di semua titik domain. Teorema turunan nol menjadi fungsi konstan global membutuhkan domain terhubung.
+
+#### 8. Pembahasan tantangan
+
+**T1.** Pada bidang tanpa ray real nonpositif, argumen utama $\operatorname{Arg}z$ dapat dipilih kontinu dalam $(-\pi,\pi)$. Modulus juga kontinu dan positif. Definisikan
+
+```math
+g(z)=|z|^{1/3}\left(\cos\frac{\operatorname{Arg}z}{3}+i\sin\frac{\operatorname{Arg}z}{3}\right).
+```
+
+Fungsi komposisi tersebut kontinu, dan rumus De Moivre memberi $g(z)^3=z$. Tidak ada kontradiksi dengan B5: domain ini tidak mengandung seluruh lingkaran satuan yang melintasi ray terbuang.
+
+**T2.** Untuk polinomial tak konstan, koefisien utama memberi pertumbuhan $|p(z)|\to\infty$. Maka minimum global dicapai di titik $a$. Jika $p(a)\ne0$, ambil $k\ge1$ terkecil dengan koefisien $c$ tidak nol dalam ekspansi polinomial di sekitar $a$.
+
+Pilih $h$ seperti C3 sehingga
+
+```math
+\frac{p(a+h)}{p(a)}=1-\rho r^k+R(r),\qquad |R(r)|\le C r^{k+1}.
+```
+
+Untuk $r$ cukup kecil, $0\lt\rho r^k\lt1$ dan $Cr\lt\rho/2$. Dengan demikian
+
+```math
+\left|\frac{p(a+h)}{p(a)}\right|
+\le 1-\rho r^k+Cr^{k+1}
+\le1-\frac{\rho r^k}{2}\lt1.
+```
+
+Ini bertentangan dengan sifat minimum. Jadi $p(a)=0$, yang membuktikan keberadaan akar. Pembagian polinomial berulang memberi faktorisasi penuh.
+
+**T3.** Tulis polinomial sebagai $p(z)=c\prod_{j=1}^n(z-a_j)$, dengan akar berulang dicatat sesuai multiplicity. Untuk $z$ bukan akar,
+
+```math
+\frac{p'(z)}{p(z)}=\sum_{j=1}^n\frac1{z-a_j}.
+```
+
+Jika $z$ di luar convex hull akar, ada arah unit $w$ dengan $\operatorname{Re}(\bar w(z-a_j))\gt0$ bagi semua $j$. Tetapkan $b_j=\bar w(z-a_j)$. Karena $\operatorname{Re}b_j\gt0$, maka
+
+```math
+\operatorname{Re}(1/b_j)=\frac{\operatorname{Re}b_j}{|b_j|^2}\gt0.
+```
+
+Tetapi $w/(z-a_j)=1/b_j$. Maka bagian real dari $w p'(z)/p(z)$ positif, sehingga $p'(z)\ne0$. Sebaliknya, titik yang merupakan akar polinomial sendiri sudah ada di dalam hull. Seluruh akar $p'$ harus berada di hull.
+
+**T4.** Pada sumbu real, $f(t)=t$ sehingga $u_x(0)=1$ dan $v_x(0)=0$. Pada sumbu imajiner, $f(it)=it$ sehingga $u_y(0)=0$ dan $v_y(0)=1$. Persamaan Cauchy–Riemann terpenuhi.
+
+Namun untuk $h=t+it$,
+
+```math
+f(h)=\frac{t^3+it^3}{2t^2}=\frac{h}{2}.
+```
+
+Hasil bagi $f(h)/h$ bernilai $1/2$ pada diagonal, tetapi $1$ pada sumbu real. Jadi turunan kompleks tidak ada. Syarat terdiferensialkan total secara real yang diperlukan bagi kecukupan Cauchy–Riemann juga tidak terpenuhi.
+
+#### 9. Gerbang penguasaan dan sumber
+
+Lulus bila pembaca dapat membedakan pilihan akar aljabar dari cabang kontinu, membuktikan limit dengan semua arah pendekatan, menjelaskan bukti minimum modulus, serta melakukan uji Cauchy–Riemann tanpa melupakan hipotesis turunan total.
+
+Rujukan akademik: Michael Spivak, *Calculus*, edisi keempat, Ch25–26 hlm.526–554. Bab PC10 telah memberi dasar bilangan kompleks dan bentuk polar. Materi ini melanjutkannya dengan pembuktian teorema dasar aljabar, cabang akar dan turunan kompleks. Seluruh soal dan pembahasan di sini disusun orisinal.
+
+### Bab 20.1 A — Deret pangkat kompleks dan fungsi elementer
+
+**Cakupan:** CII20.01–05. Prasyarat: bilangan kompleks (Precalculus), konvergensi dan deret real (Bab 9–10), deret pangkat real (Bab 13), aljabar polinom.
+
+**Sumber:** R4, Michael Spivak, *Calculus*, edisi 4 (2008), Bab 27, hlm. 555–572, khususnya Teorema 1–6, soal 1–9, 13–16. R7, Richard Courant dan Herbert Robbins, revisi Ian Stewart, *What Is Mathematics?*, edisi 2 (1996), Bab VIII Supplement §3, hlm. 472–482 (audit sumber tim). Uraian, ilustrasi, dan soal latihan berikut disusun baru. Teori logaritma kompleks dan teorema tingkat analisis kompleks tidak dianggap terbukti hanya dengan uraian ini.
+
+#### CII20.01 — Barisan dan deret kompleks
+
+##### Mengapa kita memperluas domain?
+
+Pada bab deret real, kita melihat bahwa suatu fungsi dapat direpresentasikan oleh deret pangkat pada sebuah interval.
+
+Sekarang bayangkan setiap masukan sebagai titik di bidang, bukan hanya titik pada garis bilangan. Sebuah deret yang kehilangan konvergensi pada bilangan imajiner dapat menjelaskan mengapa deret Taylor real berhenti bekerja meskipun fungsi realnya masih terdefinisi.
+
+Misalnya, fungsi $1/(4+x^2)$ terdefinisi bagi setiap $x$ real. Namun sebagai fungsi kompleks, penyebutnya nol pada $z=\pm2i$.
+
+**Istilah.** Kata *kompleks* berasal dari bahasa Latin *complexus*, sesuatu yang terjalin. Kata *konvergensi* berakar pada *convergere*, bergerak menuju bersama. Dalam matematika, konvergensi bukan sekadar gerak mendekat: kita membutuhkan ukuran jarak, pusat sasaran, dan aturan untuk setiap toleransi.
+
+##### Definisi konvergensi
+
+Untuk $z=x+iy$, modulus atau jarak dari nol adalah $|z|=\sqrt{x^2+y^2}$. Jarak antara $z$ dan $w$ ialah $|z-w|$.
+
+Kita mengatakan $z_n\to z$ jika untuk setiap bilangan real $\varepsilon\gt 0$ terdapat bilangan asli $N$ sehingga
+
+```math
+n\ge N\implies |z_n-z|\lt \varepsilon.
+```
+
+Bayangkan lingkaran terbuka berpusat di $z$ dengan jari-jari $\varepsilon$. Setelah indeks $N$, semua titik barisan harus berada di dalamnya. Indeks $N$ boleh bergantung pada toleransi.
+
+**Teorema koordinat.** Jika $z_n=x_n+iy_n$ dan $z=x+iy$, maka
+
+```math
+z_n\to z\quad\Longleftrightarrow\quad x_n\to x,\ y_n\to y.
+```
+
+Bukti: gunakan dua arah ketaksamaan.
+
+```math
+\max(|x_n-x|,|y_n-y|)\le |z_n-z|
+\le |x_n-x|+|y_n-y|.
+```
+
+Arah pertama mengikuti dari ketaksamaan kiri. Pada arah kedua, pilih indeks yang membuat masing-masing selisih koordinat kurang dari $\varepsilon/2$.
+
+**Contoh.** $z_n=(-1)^n/n+i(2+1/n^2)\to2i$. Tanda bagian real terus berubah, tetapi ukurannya menuju nol. Bagian imajiner menuju dua.
+
+Barisan Cauchy didefinisikan dengan kondisi
+
+```math
+\forall\varepsilon\gt 0\ \exists N:\ m,n\ge N\implies |z_m-z_n|\lt \varepsilon.
+```
+
+Nama ini menghormati Augustin-Louis Cauchy (1789–1857). Syarat Cauchy membandingkan sesama anggota ekor, bukan dengan limit yang telah diketahui.
+
+Ketaksamaan koordinat menunjukkan bahwa barisan kompleks Cauchy tepat ketika kedua barisan koordinat Cauchy. Kelengkapan $\mathbb R$ kemudian memberi limit masing-masing koordinat, dan teorema koordinat memberi limit kompleks. Dengan demikian $\mathbb C$ lengkap untuk modulus ini.
+
+##### Jumlah parsial dan konvergensi mutlak
+
+Untuk deret $\sum_{n=0}^\infty a_n$, tulis
+
+```math
+S_N=\sum_{n=0}^N a_n.
+```
+
+Deret konvergen apabila $S_N$ konvergen. Jika $a_n=u_n+iv_n$, deret konvergen tepat ketika kedua deret koordinat konvergen. Jumlahnya diperoleh dengan menjumlahkan koordinat.
+
+Kita menyebut deret konvergen mutlak jika deret real nonnegatif $\sum|a_n|$ konvergen. Karena
+
+```math
+|u_n|,|v_n|\le |a_n|\le|u_n|+|v_n|,
+```
+
+konvergensi mutlak setara dengan konvergensi mutlak kedua deret koordinat.
+
+Ada juga bukti tanpa memisahkan koordinat. Untuk $m\gt n$,
+
+```math
+|S_m-S_n|\le\sum_{k=n+1}^m|a_k|.
+```
+
+Ekor kanan dapat dibuat sekecil apa pun. Maka $S_N$ Cauchy, dan kelengkapan memberi jumlah.
+
+**Penataan ulang.** Jika deret mutlak konvergen, ambil $N$ sehingga jumlah modulus di luar $0,\ldots,N$ kurang dari $\varepsilon$. Setiap permutasi indeks akhirnya telah memasukkan semua $0,\ldots,N$. Perbedaan jumlah parsial permutasi dengan jumlah asli adalah ekor yang belum dimasukkan; modulusnya paling besar jumlah modulus ekor asli. Limit sama.
+
+Tanpa konvergensi mutlak, kesimpulan penataan ulang tidak otomatis berlaku.
+
+**Contoh.**
+
+- $\sum (2+i)^n/n!$ mutlak konvergen: rasio modulus berturut-turut $\sqrt5/(n+1)\to0$.
+- $\sum i^n/n$ konvergen tetapi tidak mutlak. Jumlah parsial $i^n$ dibatasi karena rumus geometri; penjumlahan parsial (Bab 10) dengan $1/n$ memberi konvergensi. Modulusnya $1/n$, yang menghasilkan deret harmonik.
+- $\sum (1+i)/n$ divergen karena bagian real dan imajinernya masing-masing deret harmonik.
+- $\sum(i/n+1/n^2)$ divergen meskipun bagian real konvergen.
+
+Syarat $a_n\to0$ diperlukan karena $a_N=S_N-S_{N-1}$, tetapi syarat itu saja tidak cukup.
+
+#### CII20.02 — Radius, cakram, dan lingkaran konvergensi
+
+##### Bentuk dan geometri
+
+Deret pangkat berpusat di $a\in\mathbb C$ berbentuk
+
+```math
+f(z)=\sum_{n=0}^\infty c_n(z-a)^n.
+```
+
+Untuk suatu $R\gt 0$, himpunan $D(a,R)=\{z:|z-a|\lt R\}$ disebut cakram terbuka. Lingkaran batas adalah $\{z:|z-a|=R\}$. Cakram memuat semua titik interior; lingkaran tidak.
+
+**Istilah.** *Radius* berasal dari Latin dan berarti tongkat atau jari-jari. Radius konvergensi mengukur jarak dari pusat, bukan panjang lintasan menuju sebuah titik.
+
+Misalkan deret konvergen pada $w\ne a$. Karena suku-sukunya menuju nol, terdapat $M$ dengan $|c_n(w-a)^n|\le M$ bagi semua $n$.
+
+Jika $|z-a|\lt |w-a|$, tetapkan $q=|z-a|/|w-a|\lt 1$. Maka
+
+```math
+|c_n(z-a)^n|\le Mq^n.
+```
+
+Deret geometri konvergen. Pembandingan membuktikan konvergensi mutlak di setiap titik yang lebih dekat ke pusat.
+
+Hal yang sama berlaku seragam pada setiap cakram tertutup $|z-a|\le r\lt |w-a|$, sebab batas $M(r/|w-a|)^n$ tidak bergantung pada $z$.
+
+Ambil supremum semua jarak titik tempat deret konvergen. Namai supremum ini $R$, dengan nilai $\infty$ jika jarak tidak terbatas. Di setiap titik dengan jarak kurang dari $R$, kita dapat memilih titik konvergen yang lebih jauh. Bukti sebelumnya berlaku.
+
+Di luar jarak $R$, deret divergen. Bahkan sukunya tidak terbatas: bila suku terbatas di suatu titik di luar $R$, bukti pembandingan akan memberi konvergensi di titik lain yang jaraknya masih melebihi $R$.
+
+Jadi ada tiga kemungkinan:
+
+- $R=0$: hanya pusat yang konvergen.
+- $0\lt R\lt \infty$: interior konvergen mutlak, eksterior divergen; batas perlu diperiksa.
+- $R=\infty$: seluruh bidang konvergen mutlak.
+
+##### Rumus Cauchy–Hadamard
+
+Tetapkan $L=\limsup_{n\to\infty}|c_n|^{1/n}$. Maka
+
+```math
+R=\frac1L,\qquad 1/0=\infty,\quad 1/\infty=0.
+```
+
+Bukti: bagi $r\gt 0$, limsup akar ke-$n$ modulus suku adalah $rL$. Jika $rL\lt 1$, pilih batas $q\lt 1$ untuk semua akar pada ekor dan gunakan geometri. Jika $rL\gt 1$, tak berhingga banyak akar melebihi suatu $q\gt 1$, sehingga suku tidak terbatas. Kasus $L=0,\infty$ mengikuti dengan $r$ positif sembarang.
+
+Uji rasio menjadi jalan pintas jika koefisien akhirnya tidak nol dan $\lim |c_{n+1}/c_n|=L$ ada. Tapi rumus limsup tetap berguna ketika banyak koefisien nol.
+
+**Contoh.** $\sum_{k=0}^\infty(3z)^{2^k}$ memiliki radius $1/3$. Tulis koefisien menurut pangkat biasa: pada indeks $n=2^k$, akar modulus koefisien sama dengan tiga; pada semua indeks lain nol. Uji rasio koefisien biasa tidak dapat dipakai.
+
+##### Apa yang terjadi di batas?
+
+Tiga contoh berikut sama-sama beradius satu.
+
+- $\sum z^n/n^2$ konvergen mutlak di semua titik $|z|=1$.
+- $\sum z^n$ divergen di semua titik batas karena modulus suku satu.
+- $\sum z^n/n$ divergen pada $z=1$ dan konvergen bersyarat pada setiap titik batas lain.
+
+Untuk contoh terakhir, jika $|z|=1$ dan $z\ne1$, semua jumlah parsial dari $z^n$ dibatasi oleh $2/|1-z|$. Gunakan penjumlahan parsial dengan barisan $1/n$. Konvergensi tidak mutlak karena deret harmonik.
+
+**Makna pengetahuan.** Radius tidak menjawab seluruh pertanyaan domain. Bahkan dua titik dengan modulus identik dapat berperilaku berbeda, karena fase koefisien turut menentukan pembatalan pada batas.
+
+##### Contoh lanjutan: deret Fibonacci
+
+Tuliskan $F_0=0,F_1=1,F_{n+2}=F_{n+1}+F_n$. Dengan $\varphi=(1+\sqrt5)/2$ dan $\psi=(1-\sqrt5)/2$, kedua bilangan memenuhi $r^2=r+1$. Ekspresi
+
+```math
+F_n=\frac{\varphi^n-\psi^n}{\sqrt5}
+```
+
+memenuhi rekursi dan dua nilai awal. Induksi memberi identitas untuk semua $n$.
+
+Karena $|\psi/\varphi|\lt 1$, akar ke-$n$ dari $F_n$ menuju $\varphi$. Oleh sebab itu radius $\sum F_nz^n$ adalah $1/\varphi$.
+
+Di dalam cakram, manipulasi deret mutlak memberi
+
+```math
+(1-z-z^2)\sum_{n=0}^\infty F_nz^n=z.
+```
+
+Jadi jumlahnya $z/(1-z-z^2)$. Konvergensi batas juga dapat diperiksa: untuk setiap $|z|=1/\varphi$, modulus $F_nz^n$ menuju $1/\sqrt5$, sehingga deret divergen.
+
+#### CII20.03 — Diferensiasi kompleks langsung dan keunikan koefisien
+
+##### Turunan dengan pendekatan dari segala arah
+
+Untuk suatu titik interior domain, turunan kompleks didefinisikan sebagai
+
+```math
+f'(z)=\lim_{\substack{h\to0\\h\ne0}}\frac{f(z+h)-f(z)}h.
+```
+
+Di sini $h$ kompleks. Mendapat limit sepanjang garis real saja belum cukup.
+
+Contoh: untuk $f(z)=\overline z$, hasil bagi adalah $\overline h/h$. Jika $h=t$ real, nilainya $1$. Jika $h=it$ dengan $t$ real, nilainya $-1$. Turunan kompleks tidak ada di titik mana pun.
+
+Sebuah fungsi yang terdiferensialkan kompleks di setiap titik himpunan terbuka disebut holomorfik, dari Yunani *holos* (utuh) dan *morphē* (bentuk). Sebuah fungsi holomorfik pada seluruh $\mathbb C$ disebut *entire* (seluruh). Kita hanya memakai pengertian ini; pembuktian holomorfik selalu analitik memakai teori lebih lanjut yang tidak boleh disimpulkan dari definisi semata.
+
+##### Teorema diferensiasi deret pangkat
+
+Andaikan $f(z)=\sum c_n(z-a)^n$ memiliki radius $R\gt 0$. Maka untuk $|z-a|\lt R$,
+
+```math
+f'(z)=\sum_{n=1}^\infty nc_n(z-a)^{n-1}.
+```
+
+Mari buktikan dengan hasil bagi selisih, tidak menggunakan teorema nilai rata-rata real yang tidak dapat dipindahkan begitu saja ke bilangan kompleks.
+
+Geser pusat menjadi nol. Ambil $|z|\lt r\lt s\lt R$. Untuk $|h|$ cukup kecil, $|z+h|\le r$.
+
+Identitas beda pangkat memberi
+
+```math
+\frac{(z+h)^n-z^n}{h}
+=\sum_{k=0}^{n-1}(z+h)^{n-1-k}z^k.
+```
+
+Modulus ruas kanan paling besar $nr^{n-1}$. Di sisi lain, konvergensi di radius $s$ memberi batas $|c_n|s^n\le M$.
+
+Maka
+
+```math
+|c_n|nr^{n-1}\le\frac{M}{s}n(r/s)^{n-1}.
+```
+
+Jumlah batas kanan konvergen karena $r/s\lt 1$. Dengan demikian, ekor dari deret hasil bagi selisih dapat dibuat kurang dari $\varepsilon/3$, seragam terhadap $h$ kecil. Ekor deret calon turunan juga dapat dibuat kurang dari $\varepsilon/3$.
+
+Setelah memilih indeks pemotong $N$, tersisa polinom berhingga. Hasil bagi selisih polinom itu menuju turunannya, sehingga untuk $h$ cukup kecil kesalahannya kurang dari $\varepsilon/3$.
+
+Ketaksamaan segitiga menggabungkan tiga galat menjadi kurang dari $\varepsilon$. Ini membuktikan limit kompleks yang diperlukan.
+
+**Radius turunan sama dengan radius asli.** Untuk deret turunan, koefisien pangkat $m$ adalah $(m+1)c_{m+1}$. Konvergensi interior sudah terbukti. Di luar radius asli, $c_n z^n$ tidak terbatas (setelah geser pusat); karenanya $nc_nz^{n-1}$ juga tidak terbatas untuk $z\ne0$. Radius tidak bisa membesar. Kasus $R=0$ mengikuti argumen eksterior, sedangkan $R=\infty$ mengikuti argumen interior.
+
+Kita dapat mengulangi diferensiasi sebanyak apa pun di dalam cakram.
+
+##### Keunikan koefisien
+
+Evaluasi turunan berulang pada pusat menghilangkan semua pangkat yang masih positif. Hanya suku dengan indeks yang tepat tersisa.
+
+```math
+f^{(k)}(a)=k!c_k,\qquad
+c_k=\frac{f^{(k)}(a)}{k!}.
+```
+
+Maka dua representasi deret pangkat yang sama pada lingkungan pusat memiliki koefisien identik.
+
+Contoh: jika $f(z)=4-iz+2z^3+\cdots$, kita langsung memperoleh $f'(0)=-i$, $f''(0)=0$ dan $f^{(3)}(0)=12$.
+
+**Batas kesimpulan.** Fungsi real $e^{-1/x^2}$ yang diperluas menjadi nol pada $x=0$ memiliki semua turunan nol di sana. Tetapi perluasan formula ke garis imajiner memberi $e^{-1/(iy)^2}=e^{1/y^2}$, yang tidak memiliki limit hingga saat $y\to0$. Jadi fenomena deret Taylor real yang gagal merepresentasikan fungsi tidak hilang hanya karena kita mengganti $x$ dengan $z$.
+
+#### CII20.04 — Produk, kebalikan, komposisi, dan perubahan pusat
+
+##### Operasi yang dijamin konvergen
+
+Misalkan dua deret berpusat sama memiliki radius $R_f,R_g$. Pada setiap titik dengan jarak kurang dari $\min(R_f,R_g)$, keduanya mutlak konvergen.
+
+Penjumlahan koefisien diperbolehkan. Untuk produk, gunakan
+
+```math
+\left(\sum_{n=0}^\infty a_nw^n\right)
+\left(\sum_{n=0}^\infty b_nw^n\right)
+=\sum_{n=0}^\infty
+\left(\sum_{k=0}^n a_kb_{n-k}\right)w^n.
+```
+
+Bukti: jumlah ganda modulus dibatasi oleh produk kedua jumlah modulus. Dengan demikian kita boleh mengelompokkan berdasarkan total pangkat $n$. Ini adalah produk Cauchy, bukan perkalian koefisien dengan indeks sama.
+
+Radius hasil bisa lebih besar daripada radius minimum. Misalnya $1/(1-z)$ dan $-1/(1-z)$ beradius satu di nol, tetapi jumlahnya fungsi nol, yang mempunyai radius tak hingga.
+
+##### Kebalikan lokal
+
+Jika $f(w)=a_0+a_1w+\cdots$ dan $a_0\ne0$, tulis $f(w)=a_0(1+u(w))$ dengan $u(0)=0$.
+
+Pilih $r\gt 0$ cukup kecil sehingga jumlah modulus deret $u$ di radius $r$ kurang dari satu. Ini mungkin karena pada suatu radius tetap yang lebih besar deret mutlak konvergen, dan semua suku $u$ memiliki pangkat positif; mengecilkan radius mengecilkan jumlah modulus menuju nol.
+
+Lalu
+
+```math
+\frac1{f(w)}=\frac1{a_0}\sum_{j=0}^\infty(-u(w))^j.
+```
+
+Ekspansi ulang sebagai deret pangkat dibenarkan oleh batas geometri terhadap jumlah modulus. Secara koefisien, jika $1/f=\sum b_nw^n$,
+
+```math
+b_0=\frac1{a_0},\qquad
+b_n=-\frac1{a_0}\sum_{k=1}^na_kb_{n-k}\quad(n\ge1).
+```
+
+Ini algoritma aljabar untuk setiap koefisien, tetapi bukan jaminan bahwa radius tetap sama.
+
+**Contoh.** Untuk $f(w)=2+w+w^2$, $b_0=1/2$, $b_1=-1/4$, $b_2=-1/8$ dan $b_3=3/16$. Periksa produk sampai pangkat tiga: koefisien nol kecuali konstanta satu.
+
+##### Perubahan pusat dengan pembuktian
+
+Misalkan deret $f(z)=\sum a_n(z-a)^n$ memiliki radius $R$ dan $|b-a|\lt R$.
+
+Tuliskan $v=z-b$ dan $d=b-a$. Maka $z-a=d+v$. Perluasan binomial berhingga tiap suku memberi
+
+```math
+f(b+v)=\sum_{n=0}^\infty a_n\sum_{k=0}^n
+\binom nk d^{n-k}v^k.
+```
+
+Bila $|v|+|d|\lt R$, jumlah ganda modulus dibatasi oleh $\sum|a_n|(|d|+|v|)^n$, yang hingga. Oleh sebab itu pertukaran urutan sah:
+
+```math
+f(b+v)=\sum_{k=0}^\infty B_kv^k,\qquad
+B_k=\sum_{n=k}^\infty \binom nk a_nd^{n-k}.
+```
+
+Dari diferensiasi berulang, $B_k=f^{(k)}(b)/k!$. Radius baru paling sedikit $R-|b-a|$, tetapi mungkin lebih besar.
+
+**Contoh.** $1/(1-z)$ beradius satu di pusat nol. Pada pusat $b=i$, perluasan langsung
+
+```math
+\frac1{1-z}
+=\frac1{1-i}\sum_{n=0}^\infty
+\left(\frac{z-i}{1-i}\right)^n
+```
+
+memiliki radius $\sqrt2$. Teorema perubahan pusat tadi tidak dapat diterapkan dari pusat nol ke $i$, sebab $|i|=1$. Namun formula rasional memungkinkan konstruksi langsung.
+
+Untuk $b=i/2$, teorema menjamin paling sedikit $1/2$, sedangkan ekspansi langsung memiliki radius $\sqrt5/2$.
+
+Bila sebuah perluasan yang diklaim memiliki cakram lebih besar memuat titik singular rasional, kontinuitasnya gagal. Sebagai contoh, $1/(4+z^2)$ berpusat nol mempunyai radius dua persis: ekspansi geometri benar untuk $|z|\lt 2$, sedangkan pendekatan $z=it$ dengan $t\uparrow2$ membuat nilainya menuju tak hingga. Tidak mungkin deret dengan radius lebih dari dua memberi fungsi kontinu yang sama dekat $2i$.
+
+##### Komposisi lokal
+
+Jika $f(w)=\sum a_n(w-a)^n$, $g(z)=a+u(z)$ dan $u(b)=0$, ambil radius kecil $\delta$ sehingga jumlah modulus deret $u$ pada radius $\delta$ kurang dari radius $f$.
+
+Kemudian
+
+```math
+f(g(z))=\sum_{n=0}^\infty a_nu(z)^n.
+```
+
+Jumlah modulus ganda hingga, sehingga pengelompokan koefisien sah. Karena $u$ dimulai setidaknya dari pangkat satu, koefisien pangkat $k$ hanya melibatkan $n\le k$. Jika $u$ identik nol, komposisi konstanta ini tetap benar.
+
+Contoh: $\exp(z^2-iz^3)$ memiliki tiga suku awal tidak nol $1+z^2-iz^3$. Pangkat kedua dari $z^2-iz^3$ baru mulai pada pangkat empat.
+
+Pada manipulasi yang tampak membagi dengan $z$, pusat nol harus diperlakukan hati-hati. Misalnya $\sin(z^2)/z=z-z^5/6+\cdots$ pada $z\ne0$, dan deret ini menentukan perluasan kontinu dan holomorfik bernilai nol pada pusat. Rumus awal dan perluasannya bukan domain yang identik.
+
+#### CII20.05 — Eksponensial, sinus, dan kosinus kompleks
+
+##### Definisi, diferensiasi, dan identitas Euler
+
+Ketiga deret berikut memiliki radius tak hingga berdasarkan uji rasio atau perbandingan dengan $\sum|z|^n/n!$.
+
+```math
+\exp z=\sum_{n=0}^\infty\frac{z^n}{n!},
+```
+
+```math
+\sin z=\sum_{n=0}^\infty\frac{(-1)^nz^{2n+1}}{(2n+1)!},
+\qquad
+\cos z=\sum_{n=0}^\infty\frac{(-1)^nz^{2n}}{(2n)!}.
+```
+
+Pada garis real definisi berimpit dengan fungsi real yang telah dibuktikan pada Bab 11 dan 13. Inilah perluasan domain, bukan definisi yang bertentangan.
+
+Diferensiasi per suku memberi $(\exp z)'=\exp z$, $(\sin z)'=\cos z$ dan $(\cos z)'=-\sin z$.
+
+Karena $i^{2n}=(-1)^n$ dan $i^{2n+1}=i(-1)^n$, pemisahan suku genap dan ganjil (sah karena konvergensi mutlak) memberi identitas Euler, dinamai dari Leonhard Euler (1707–1783).
+
+```math
+e^{iz}=\cos z+i\sin z.
+```
+
+Mengganti $z$ dengan $-z$ dan menjumlah atau mengurangkan memberi
+
+```math
+\cos z=\frac{e^{iz}+e^{-iz}}2,\qquad
+\sin z=\frac{e^{iz}-e^{-iz}}{2i}.
+```
+
+Pada $z=\pi$, $e^{i\pi}=-1$. Identitas ini menghubungkan eksponensial, putaran geometri, dan deret.
+
+##### Hukum penjumlahan dan modulus
+
+Produk Cauchy untuk $e^ze^w$ memiliki jumlah derajat total $n$ sebesar
+
+```math
+\sum_{k=0}^n\frac{z^kw^{n-k}}{k!(n-k)!}=\frac{(z+w)^n}{n!}.
+```
+
+Dengan konvergensi mutlak, maka $e^{z+w}=e^ze^w$. Khususnya $e^ze^{-z}=1$, sehingga eksponensial tidak pernah nol.
+
+Menggunakan dua formula eksponensial untuk sinus dan kosinus, diperoleh
+
+```math
+\sin(z+w)=\sin z\cos w+\cos z\sin w,
+```
+
+```math
+\cos(z+w)=\cos z\cos w-\sin z\sin w.
+```
+
+Jangan mencoba memisahkan 'bagian real' dan 'bagian imajiner' dari $\cos z+i\sin z$ bila $z$ kompleks, karena kedua besaran itu sendiri kompleks. Formula dengan $e^{\pm iz}$ membuktikan identitas tanpa kekeliruan tersebut.
+
+Untuk $z=x+iy$ dengan $x,y$ real,
+
+```math
+e^z=e^x(\cos y+i\sin y),\qquad |e^z|=e^x.
+```
+
+Maka setiap $w\ne0$ dapat ditulis $e^z$ dengan $z=\ln|w|+i\theta$, jika $\theta$ argumen $w$. Semua pra-citranya diperoleh dengan mengganti $\theta$ oleh $\theta+2\pi k$ untuk $k\in\mathbb Z$. Eksponensial kompleks surjektif ke $\mathbb C\setminus\{0\}$ tetapi tidak injektif.
+
+##### Sine dan cosine: himpunan nilai serta nol
+
+Untuk membuktikan sinus mencapai semua $w\in\mathbb C$, tulis $t=e^{iz}$. Persamaan $\sin z=w$ setara dengan
+
+```math
+t^2-2iwt-1=0.
+```
+
+Persamaan kuadrat memiliki akar di $\mathbb C$, dan akar mana pun tidak nol karena hasil kali akar $-1$. Eksponensial mencapai setiap $t\ne0$, sehingga ada $z$ dengan $e^{iz}=t$. Argumen analog untuk kosinus menggunakan $t^2-2wt+1=0$.
+
+Nol sinus: $\sin z=0$ tepat ketika $e^{2iz}=1$. Berdasarkan modulus, bagian imajiner $z$ harus nol, lalu argumen memberi $z=k\pi$.
+
+Nol kosinus: $e^{2iz}=-1$ memberi $z=\pi/2+k\pi$. Tidak ada nol nonreal untuk kedua fungsi.
+
+Pada garis imajiner,
+
+```math
+\sin(iy)=i\frac{e^y-e^{-y}}2,\qquad
+\cos(iy)=\frac{e^y+e^{-y}}2.
+```
+
+Kedua modulus tak terbatas saat $y\to+\infty$. Batas $|\sin x|\le1$ untuk real tidak boleh digunakan pada bidang kompleks.
+
+##### Deret lokal dan aplikasi
+
+Fungsi $\tan z=\sin z/\cos z$ memiliki deret lokal di nol karena $\cos0=1$. Dengan pembagian koefisien, mulai dari $\sin z=z-z^3/6+\cdots$ dan $\cos z=1-z^2/2+\cdots$, kita mendapat $z+z^3/3+\cdots$.
+
+Untuk fungsi Bernoulli $B(z)=z/(e^z-1)$, rumus awal tidak terdefinisi pada nol. Tetapi $g(z)=(e^z-1)/z=1+z/2!+z^2/3!+\cdots$ memiliki perluasan dengan $g(0)=1$; kebalikannya memberikan
+
+```math
+B(z)=1-\frac z2+\frac{z^2}{12}+0z^3+\cdots.
+```
+
+Identitas $B(-z)=B(z)+z$ pada domain bersama, kemudian di lingkungan nol berdasarkan deret, menunjukkan $B(z)+z/2$ genap. Semua koefisien pangkat ganjil selain pangkat satu hilang.
+
+Nol nonzero terdekat dari $e^z-1$ ialah $\pm2\pi i$. Kontinuitas melarang radius Taylor $B$ melampaui $2\pi$. Kesamaan radius tepat dengan jarak singularitas memerlukan prinsip analitik lebih luas (dinyatakan sebagai teorema lanjutan; tidak dianggap dibuktikan di sini).
+
+**Jumlah trigonometri berhingga.** Untuk $x$ real dengan $e^{ix}\ne1$, rumus geometri memberi
+
+```math
+\sum_{k=1}^N e^{ikx}
+=e^{ix}\frac{1-e^{iNx}}{1-e^{ix}}
+=e^{i(N+1)x/2}\frac{\sin(Nx/2)}{\sin(x/2)}.
+```
+
+Bagian real menghasilkan jumlah kosinus, bagian imajiner jumlah sinus. Bila $x=2\pi m$, semua suku bernilai satu sehingga jumlah $N$; jangan bagi dengan nol.
+
+**Koneksi PDB.** Jika operator diferensial memiliki koefisien real dan $P(\lambda)=0$, maka $e^{\lambda x}$ memenuhi $P(D)y=0$ sebab diferensiasi berulang menghasilkan $\lambda^ke^{\lambda x}$. Bagian real dan imajinernya juga solusi karena operator real. Dengan $\lambda=b+ic$, ini menghasilkan $e^{bx}\cos(cx)$ serta $e^{bx}\sin(cx)$. Konstruksi basis lengkap dan kasus akar berulang dibahas pada domain PDB.
+
+**Catatan sumber.** R4 hlm. 555–563 memberikan fondasi Cauchy, radius dan turunan langsung; hlm. 564–567 mengembangkan Euler, perubahan pusat, dan pengantar analisis kompleks. Soal hlm. 568–572 mencakup batas lingkaran, rumus radius, nilai eksponensial/trigonometri, manipulasi deret lokal, PDB, jumlah geometri dan deret Bernoulli. Soal logaritma kompleks dan pangkat bernilai banyak (hlm. 570–571) disediakan bagian selanjutnya. Teorema Liouville dan Teorema Fundamental Aljabar dari hlm. 567 adalah konteks, bukan bukti yang telah diperoleh di unit ini.
+
+#### Latihan bertahap
+
+Kerjakan bagian A sebelum B. Di bagian C dan D, tulis alasan sahnya pertukaran deret atau penggunaan limit. Di bagian E, bedakan fungsi real dan kompleks.
+
+##### A — Barisan dan deret kompleks (1–10)
+
+1. Tentukan limit $z_n=3/n+i(4-2/n)$.
+2. Tentukan limit $(-1)^n(1+i)/n$.
+3. Apakah $z_n=i^n$ konvergen? Berikan dua subbarisan.
+4. Apakah $z_n=1+i/n$ Cauchy? Buktikan dari definisi.
+5. Jumlahkan $\sum_{n=0}^\infty (i/3)^n$.
+6. Tentukan apakah $\sum_{n=1}^\infty(3-2i)/n^3$ mutlak konvergen.
+7. Tentukan konvergensi $\sum_{n=1}^\infty (-i)^n/n$ dan konvergensi mutlaknya.
+8. Apakah $\sum_{n=1}^\infty (1/n^2-i/n)$ konvergen?
+9. Jumlahkan deret teleskopik $\sum_{n=1}^\infty(2+i)/(n(n+1))$.
+10. Buktikan bahwa $\sum(1-3i)^n/(n!)^2$ mutlak konvergen.
+
+##### B — Cakram dan batas (11–20)
+
+11. Tentukan pusat dan radius $\sum_{n=0}^\infty (2i)^n(z-1+i)^n$.
+12. Tentukan radius $\sum_{n=1}^\infty n^4(z+2)^n/5^n$ dan perilaku di seluruh batas.
+13. Tentukan radius $\sum_{n=0}^\infty z^n/(3n)!$.
+14. Tentukan radius $\sum_{n=0}^\infty (n!)^2z^n$.
+15. Tentukan radius $\sum_{n=1}^\infty (z-2i)^{3n}/8^n$.
+16. Tentukan radius $\sum_{k=0}^\infty 4^{2^k}z^{2^k}$ dengan Cauchy–Hadamard.
+17. Tentukan titik batas yang divergen untuk $\sum_{n=1}^\infty (2z)^n/n$.
+18. Tentukan seluruh himpunan konvergensi $\sum_{n=1}^\infty (iz)^n/n^2$.
+19. Deret pangkat di nol konvergen pada $3i$. Apa yang dijamin pada $z=-2$? Bagaimana dengan $z=3$?
+20. Tentukan radius $\sum_{n=1}^\infty F_{n+1}(2z)^n$, dengan $F_n$ Fibonacci seperti definisi bab ini.
+
+##### C — Turunan dan koefisien (21–30)
+
+21. Dari definisi, buktikan turunan kompleks $z^2$ adalah $2z$.
+22. Dari dua arah, tunjukkan fungsi $\operatorname{Re}z$ tidak memiliki turunan kompleks.
+23. Turunkan $\sum_{n=1}^\infty z^n/(n2^n)$ dan tentukan radius turunannya.
+24. Jika $f(z)=\sum_{n=0}^\infty(1+i)^nz^n$, tentukan $f^{(4)}(0)$.
+25. Jika $f(z)=\sum_{n=0}^\infty z^{3n}/n!$, tentukan $f^{(6)}(0)$.
+26. Tentukan $f'''(i)$ jika $f(z)=2+3(z-i)^2-iz(z-i)^3$.
+27. Buktikan $f(z)=|z|^2$ memiliki turunan kompleks di nol.
+28. Tunjukkan fungsi soal 27 tidak memiliki turunan kompleks pada $z\ne0$.
+29. Tetapkan $a_n=1/n^2$ bagi $n\ge1$. Apakah $\sum a_nz^n$ dan deret turunannya memiliki radius sama? Bandingkan perilakunya pada $z=1$.
+30. Buktikan bahwa jika $f(z)=\sum a_n(z-i)^n$ identik nol di suatu cakram kecil berpusat $i$, semua $a_n=0$.
+
+##### D — Aljabar dan representasi lokal (31–40)
+
+31. Hitung tiga koefisien pertama produk $(1+iz+z^2)(2-z+3z^2)$.
+32. Hitung suku pangkat nol hingga tiga dari $1/(1-2z+z^2)$.
+33. Hitung suku pangkat nol hingga dua dari $1/(3+iz)$.
+34. Ekspansikan $1/(3-z)$ di sekitar $z=i$ dan tentukan radius.
+35. Ekspansikan $(z+1)^3$ di sekitar $z=-i$.
+36. Deret berpusat $2$ beradius lima. Berapa radius minimal yang dijamin jika pusat dipindah ke $2+3i$?
+37. Hitung suku hingga pangkat empat dari $e^{z+z^2}$.
+38. Hitung tiga suku pertama tidak nol dari $\sin(z^2)/z^2$ dengan perluasan pada nol.
+39. Hitung suku hingga pangkat lima dari $\tan z$.
+40. Tentukan koefisien $z^4$ pada $B(z)=z/(e^z-1)$ yang diperluas pada nol.
+
+##### E — Eksponensial dan trigonometri (41–50)
+
+41. Tentukan $e^{2+i\pi/2}$.
+42. Tentukan semua solusi $e^z=-4$.
+43. Tentukan semua solusi $e^{2z}=i$.
+44. Selesaikan $\sin(iz)$ untuk $z=2$ real, dan nyatakan modulus.
+45. Tentukan semua nol $\cos(2z-i)$.
+46. Buktikan $\sin^2z+\cos^2z=1$ untuk kompleks.
+47. Hitung $\sum_{k=1}^4e^{ik\pi/3}$.
+48. Tentukan dua akar kompleks dari $e^{2iz}-4e^{iz}+1=0$ dalam variabel $t=e^{iz}$, kemudian semua $z$.
+49. Buktikan $e^{\overline z}=\overline{e^z}$ dan $\sin\overline z=\overline{\sin z}$.
+50. Jika $y''-2y'+5y=0$, tunjukkan bahwa $e^x\cos(2x)$ dan $e^x\sin(2x)$ adalah solusi.
+
+#### Pembahasan latihan
+
+##### A
+
+1. Kedua koordinat menuju $0$ dan $4$; hasil $4i$.
+2. Modulus $\sqrt2/n\to0$; limit nol.
+3. Tidak. Subbarisan $n=4k$ bernilai satu, $n=4k+2$ bernilai $-1$.
+4. Ya. Untuk $m,n\ge N$, $|1/m-1/n|\le1/m+1/n\le2/N$. Pilih $N\gt 2/\varepsilon$.
+5. Rasio $i/3$ bermodulus kurang dari satu. Jumlah $1/(1-i/3)=(9+3i)/10$.
+6. Modulus suku $\sqrt{13}/n^3$. Deret $p$ dengan $p=3\gt 1$, sehingga mutlak konvergen.
+7. Jumlah parsial $(-i)^n$ terbatas; penjumlahan parsial dengan $1/n$ memberi konvergensi. Modulus harmonik divergen.
+8. Tidak. Bagian imajiner adalah negatif deret harmonik; konvergensi bagian real saja tidak cukup.
+9. $1/(n(n+1))=1/n-1/(n+1)$. Jumlah parsial $(2+i)(1-1/(N+1))$ menuju $2+i$.
+10. Rasio modulus $\sqrt{10}/(n+1)^2\to0$.
+
+##### B
+
+11. $z-1+i=z-(1-i)$, jadi pusat $1-i$. Rasio suku bermodulus $2|z-(1-i)|$ dan radius $1/2$.
+12. Akar ke-$n$ koefisien menuju $1/5$, jadi radius lima. Pada $|z+2|=5$, modulus suku $n^4$, tidak menuju nol.
+13. Rasio modulus suku $|z|/((3n+1)(3n+2)(3n+3))\to0$, untuk setiap $z$; radius tak hingga.
+14. Bila $z\ne0$, rasio modulus $(n+1)^2|z|\to\infty$; radius nol.
+15. Deret geometri dengan rasio $(z-2i)^3/8$; radius dua. Batas divergen karena modulus suku satu.
+16. Koefisien pada indeks $n=2^k$ adalah $4^n$; lainnya nol. Limsup akar empat; radius $1/4$.
+17. Batas $|z|=1/2$. Bila $2z=1$, harmonik divergen. Jika $2z\ne1$, penjumlahan parsial dengan $1/n$ memberi konvergensi bersyarat.
+18. Radius satu; konvergen mutlak juga pada batas karena $|(iz)^n|=1$. Himpunan konvergensi $\{z:|z|\le1\}$.
+19. Pada $-2$ dijamin mutlak konvergen karena jarak dua lebih kecil dari tiga. Pada $3$ tidak ada jaminan; misalnya $\sum(z/3)^n/n$ konvergen pada $3i$ tetapi divergen pada $3$.
+20. $\lim F_{n+1}^{1/n}=\varphi$, sehingga limsup akar koefisien $2\varphi$. Radius $1/(2\varphi)$.
+
+##### C
+
+21. Hasil bagi $((z+h)^2-z^2)/h=2z+h\to2z$, untuk semua arah $h$.
+22. Hasil bagi $\operatorname{Re}h/h$. Sepanjang $h=t$ real nilainya satu; sepanjang $h=it$ nilainya nol. Limit berbeda.
+23. Turunan $\sum_{n=1}^\infty z^{n-1}/2^n=(1/2)/(1-z/2)=1/(2-z)$, dengan radius dua.
+24. Koefisien pangkat empat $(1+i)^4=-4$; $f^{(4)}(0)=4!(-4)=-96$.
+25. Pangkat enam berasal dari $n=2$, koefisien $1/2!$. Turunan keenam $6!/2=360$.
+26. Tulis $w=z-i$. Maka $-izw^3=-i(i+w)w^3=w^3-iw^4$. Turunan ketiga $3!=6$.
+27. Hasil bagi pada nol $|h|^2/h=\overline h\to0$. Jadi $f'(0)=0$.
+28. Pada $z=a+ib$, hasil bagi adalah $\overline z+z\overline h/h+\overline h$. Sepanjang garis real limit $\overline z+z$; sepanjang garis imajiner $\overline z-z$. Keduanya berbeda bila $z\ne0$.
+29. Radius keduanya satu. Deret asli konvergen mutlak pada satu; turunan $\sum z^{n-1}/n$ divergen di titik itu.
+30. Fungsi nol memiliki semua turunan nol di pusat. Rumus $a_n=f^{(n)}(i)/n!$ memberi hasil.
+
+##### D
+
+31. Konstanta $2$; pangkat satu $-1+2i$; pangkat dua $3-i+2=5-i$.
+32. Karena penyebut $(1-z)^2$, koefisien berasal dari produk dua deret geometri; $1+2z+3z^2+4z^3+\cdots$.
+33. $1/(3+iz)=(1/3)(1+iz/3)^{-1}$, sehingga $1/3-iz/9-z^2/27+\cdots$.
+34. $3-z=(3-i)-(z-i)$. Deret $\sum_{n=0}^\infty (z-i)^n/(3-i)^{n+1}$ mempunyai radius $|3-i|=\sqrt{10}$.
+35. Tulis $w=z+i$. Maka $(z+1)^3=(w+1-i)^3=w^3+3(1-i)w^2-6iw-2-2i$.
+36. Radius minimal lima dikurangi tiga, yaitu dua. Bisa lebih besar.
+37. Dengan $u=z+z^2$, gunakan $1+u+u^2/2+u^3/6+u^4/24$. Hasil $1+z+(3/2)z^2+(7/6)z^3+(25/24)z^4+\cdots$.
+38. $\sin(z^2)=z^2-z^6/6+z^{10}/120-\cdots$, sehingga $1-z^4/6+z^8/120+\cdots$.
+39. Misalkan $\tan z=z+az^3+bz^5+\cdots$. Kalikan dengan $1-z^2/2+z^4/24+\cdots$. Pangkat tiga memberi $a-1/2=-1/6$, jadi $a=1/3$. Pangkat lima memberi $b-a/2+1/24=1/120$, jadi $b=2/15$.
+40. $B(z)(1+z/2+z^2/6+z^3/24+z^4/120+\cdots)=1$. Dengan koefisien sebelumnya, $b_4+(1/12)(1/6)-(1/2)(1/24)+1/120=0$, sehingga $b_4=-1/720$.
+
+##### E
+
+41. $e^2(\cos(\pi/2)+i\sin(\pi/2))=ie^2$.
+42. $z=\ln4+i(\pi+2\pi k)$ untuk $k\in\mathbb Z$.
+43. $2z=i(\pi/2+2\pi k)$, sehingga $z=i(\pi/4+\pi k)$.
+44. $\sin(2i)=i(e^2-e^{-2})/2$; modulus $(e^2-e^{-2})/2$.
+45. $2z-i=\pi/2+k\pi$, maka $z=\pi/4+k\pi/2+i/2$.
+46. Masukkan rumus eksponensial. Jumlah kuadrat menjadi $((e^{iz}+e^{-iz})^2-(e^{iz}-e^{-iz})^2)/4=e^{iz}e^{-iz}=1$.
+47. Dengan $q=e^{i\pi/3}$, $q+q^2+q^3+q^4=(-3+i\sqrt3)/2$. Bisa diperiksa dari empat sudut $\pi/3,2\pi/3,\pi,4\pi/3$.
+48. $t=2\pm\sqrt3$; keduanya positif. Karena $iz=\ln t+2\pi ik$, semua $z=2\pi k-i\ln(2+\sqrt3)$ atau $2\pi k-i\ln(2-\sqrt3)$.
+49. Konjugasi kontinu dan koefisien deret real. Konjugasi jumlah parsial sama dengan mengganti $z$ oleh $\overline z$; ambil limit.
+50. Polinom karakteristik $\lambda^2-2\lambda+5$ memiliki akar $1\pm2i$. $e^{(1+2i)x}$ memenuhi PDB melalui diferensiasi. Operator real, sehingga bagian real dan imajiner memenuhi PDB.
+
+#### Evaluasi penguasaan
+
+Kerjakan tanpa melihat kunci. Total 40 poin, masing-masing 4 poin. Target 32 poin; jangan hanya menghafal rumus radius dan Euler.
+
+1. Buktikan kompleks Cauchy jika dan hanya jika kedua barisan koordinat Cauchy. Dari sini jelaskan kelengkapannya.
+2. Klasifikasikan konvergensi mutlak atau bersyarat dari $\sum_{n=1}^\infty e^{in\pi/4}/n$.
+3. Tentukan radius dan semua titik batas konvergensi $\sum_{n=1}^\infty (1-i)^n(z+3)^n/n$.
+4. Tentukan radius $\sum_{k=0}^\infty z^{k^2+1}/2^{k^2}$ tanpa uji rasio koefisien berurutan.
+5. Buktikan batas seragam ekor hasil bagi selisih untuk deret pangkat interior. Jelaskan peran dua radius $r\lt s$.
+6. Tentukan $f^{(5)}(0)$ bila $f(z)=e^{z^2}\sin z$.
+7. Ekspansikan $1/(z^2+1)$ berpusat di $z=2$, dengan radius tepat dan rumus koefisien. Jelaskan mengapa ia lebih besar dari radius satu di pusat nol.
+8. Buktikan, untuk $w$ kompleks sembarang, ada $z$ kompleks dengan $\cos z=w$. Tunjukkan bahwa metode tidak pernah membutuhkan logaritma dari nol.
+9. Hitung $\sum_{k=1}^N\sin(kx)$ untuk $x$ real, termasuk kasus $x=2\pi m$.
+10. Buktikan ruang seluruh fungsi kompleks dengan deret pangkat radius tak hingga tertutup terhadap penjumlahan, perkalian, diferensiasi dan komposisi. Berikan contoh mengapa tidak tertutup terhadap kebalikan.
+
+##### Kunci evaluasi
+
+1. Jika barisan kompleks Cauchy, modulus menguasai selisih setiap koordinat, sehingga keduanya Cauchy. Sebaliknya, pilih indeks dengan kedua selisih koordinat kurang dari $\varepsilon/2$ dan gunakan ketaksamaan segitiga. Karena $\mathbb R$ lengkap, koordinat mempunyai limit. Teorema koordinat memberi limit kompleks.
+2. $q=e^{i\pi/4}$ mempunyai modulus satu dan bukan satu. Rumus geometri membatasi jumlah parsial $q^n$ dengan $2/|1-q|$. Penjumlahan parsial dengan $1/n$ memberi konvergensi. Modulus suku $1/n$, sehingga tidak mutlak.
+3. Radius $1/\sqrt2$. Di batas, $q=(1-i)(z+3)$ bermodulus satu. Divergensi hanya pada $q=1$, yaitu $z=-3+(1+i)/2$. Titik lainnya konvergen bersyarat.
+4. Pangkat yang muncul $n=k^2+1$, dengan koefisien $2^{-(n-1)}$. Akar ke-$n$ pada indeks ini menuju $1/2$, sedangkan koefisien lain nol. Radius dua. (Indeks $k=0$ memberi pangkat satu.)
+5. Geser pusat nol. Untuk $|z|\le r$ dan $|z+h|\le r$, identitas beda pangkat memberi modulus hasil bagi paling besar $nr^{n-1}$. Jika $r\lt s\lt R$, konvergensi di radius $s$ memberi $|a_n|s^n\le M$. Maka ekor hasil bagi dan ekor calon turunan dikuasai $\sum_{n\gt N}(M/s)n(r/s)^{n-1}\to0$. Radius kecil membatasi kedua titik; radius besar membuat rasio kurang dari satu. Sisa berhingga adalah polinom.
+6. $e^{z^2}=1+z^2+z^4/2+\cdots$. Koefisien pangkat lima pada produk adalah $1/120-1/6+1/2=41/120$. Turunan kelima bernilai $41$.
+7. Pecah $1/(z^2+1)=(1/(2i))(1/(z-i)-1/(z+i))$. Tulis $v=z-2$; masing-masing penyebut $(2\mp i)+v$. Deret hasil
+```math
+\sum_{n=0}^\infty\frac{(-1)^n}{2i}
+\left(\frac1{(2-i)^{n+1}}-\frac1{(2+i)^{n+1}}\right)v^n.
+```
+   Kedua komponen konvergen bila $|v|\lt \sqrt5$. Titik singular $i$ berada pada batas ini; mendekatinya dari interior membuat fungsi tak terbatas, sehingga radius tidak lebih besar. Radius tepat $\sqrt5$, melebihi satu karena pusat dua lebih jauh dari kedua titik singular daripada pusat nol.
+8. Jika $t=e^{iz}$ maka $\cos z=w$ setara dengan $t^2-2wt+1=0$. Akar kuadrat kompleks tersedia dan hasil kali akar satu, sehingga setiap akar tidak nol. Eksponensial mencapai setiap bilangan nonzero, maka terdapat $iz$ dengan eksponensial $t$. Membagi dengan $i$ memberi $z$ yang dicari.
+9. Jika $x\notin2\pi\mathbb Z$, ambil bagian imajiner dari jumlah geometri pada pelajaran E.
+```math
+\sum_{k=1}^N\sin(kx)=
+\frac{\sin(Nx/2)\sin((N+1)x/2)}{\sin(x/2)}.
+```
+   Pada $x=2\pi m$, setiap suku sinus nol, jadi jumlah nol.
+10. Untuk penjumlahan, perkalian dan diferensiasi, teorema radius membuktikan radius tak hingga. Untuk komposisi $f(g(z))$, mula-mula geser pusat deret $f$ ke $g(0)$. Bukti perubahan pusat memberi radius tetap tak hingga. Untuk setiap $r$ berhingga, jumlah modulus deret $g(z)-g(0)$ pada $|z|\le r$ berhingga. Deret $f$ konvergen mutlak pada besaran itu karena seluruh radius tak hingga. Argumen komposisi dengan batas jumlah modulus berlaku pada setiap $r$, dengan koefisien yang sama. Maka radius komposisi tak hingga. Kebalikan tidak selalu demikian: $f(z)=z-1$ entire, tetapi $1/f$ tidak terdefinisi pada satu dan deret Taylor di nol beradius satu.
+
+#### Daftar periksa sebelum melanjutkan
+
+- Saya dapat membuktikan konvergensi kompleks melalui koordinat dan Cauchy.
+- Saya dapat memisahkan radius dari perilaku titik batas.
+- Saya memahami mengapa pembatasan ekor dengan dua radius membuktikan turunan kompleks dari semua arah.
+- Saya tidak menukar jumlah ganda tanpa konvergensi mutlak atau argumen lain yang sah.
+- Saya dapat mengubah pusat, menghitung koefisien kebalikan, dan menerangkan perluasan di titik yang awalnya tidak terdefinisi.
+- Saya dapat membuktikan hukum eksponensial dan Euler dari deret, serta menentukan seluruh pra-citra dan nol.
+- Saya tidak menganggap fungsi kompleks terbatas hanya karena pembatas realnya terbatas.
+
+### Bab 20.1 B — Logaritma kompleks, Bernoulli dan rumus penjumlahan
+
+**Unit:** CII20.06–10. **Prasyarat:** deret pangkat kompleks, eksponensial, Euler, perkalian Cauchy, limit seragam lokal, integral, rumus Wallis.
+
+Satu deret yang telah didefinisikan secara sah dapat menghasilkan berbagai identitas. Tetapi operasi simbolik baru boleh dipakai setelah kita mengetahui domain, cabang, dan alasan konvergensinya.
+
+Di sini kita akan bergerak dari logaritma kompleks yang memiliki banyak nilai menuju bilangan Bernoulli, lalu memahami bagaimana Bernoulli memungkinkan kita menghubungkan jumlah diskret dan integral kontinu. Akhirnya kita akan membuktikan aproksimasi faktorial dengan konstanta yang benar dan galat yang dapat dikendalikan.
+
+#### Logaritma kompleks, cabang dan pangkat (CII20.06)
+
+##### Eksponensial dan persamaan inversnya
+
+Bab sebelumnya mendefinisikan eksponensial kompleks melalui deret absolut:
+
+```math
+\exp z=\sum_{n=0}^{\infty}\frac{z^n}{n!}.
+```
+
+Perkalian Cauchy membuktikan $\exp(z+w)=\exp z\exp w$, dan pemisahan suku genap serta ganjil membuktikan identitas Euler. Untuk $z=x+iy$ dengan $x,y$ real,
+
+```math
+e^{x+iy}=e^x(\cos y+i\sin y),\qquad |e^{x+iy}|=e^x\gt 0.
+```
+
+Jadi eksponensial kompleks tidak pernah nol. Tetapi eksponensial tidak injektif: $e^{z+2\pi i}=e^z$.
+
+Untuk $a\ne0$, tuliskan $a=r(\cos\theta+i\sin\theta)$, $r\gt 0$. Semua solusi $e^w=a$ adalah
+
+```math
+w=\ln r+i(\theta+2k\pi),\quad k\in\mathbb Z.
+```
+
+Sebab modulus menentukan bagian real $w=\ln r$, sementara sudut menentukan bagian imajiner modulo $2\pi$. Jadi eksponensial kompleks surjektif ke $\mathbb C\setminus\{0\}$, bukan ke seluruh bidang.
+
+Kumpulan semua nilai tersebut disebut logaritma kompleks multivalued dari $a$. Dalam bab ini kita gunakan
+
+```math
+\log a=\{\ln|a|+i(\theta+2k\pi):k\in\mathbb Z\},
+```
+
+sedangkan $\ln r$ untuk $r\gt 0$ adalah logaritma real tunggal. Notasi *Log* akan digunakan untuk cabang utama pada domain yang cocok.
+
+**Contoh.** Logaritma $-2$ adalah $\ln2+(2k+1)\pi i$. Logaritma $2i$ adalah $\ln2+i(\pi/2+2k\pi)$. Nol tidak mempunyai logaritma kompleks, karena tidak dicapai eksponensial.
+
+##### Cabang kontinu dan turunan
+
+Pada bidang terpotong $D=\mathbb C\setminus(-\infty,0]$, argumen utama $\Theta(z)\in(-\pi,\pi)$ kontinu, sebagaimana dibuktikan pada bab sebelumnya. Definisikan
+
+```math
+\operatorname{Log}z=\ln|z|+i\Theta(z).
+```
+
+Maka $\exp(\operatorname{Log}z)=z$. Fungsi ini kontinu pada $D$. Tidak berarti cabang itu kontinu di seluruh bidang tak nol; ketika menyeberang sumbu real negatif, argumennya melompat sebesar $2\pi$.
+
+Andaikan ada logaritma kontinu $L$ pada seluruh lingkaran satuan yang memenuhi $e^{L(z)}=z$. Karena $|e^{L(z)}|=1$, $\operatorname{Re}L(z)=0$. Maka $\operatorname{Im}L(z)$ merupakan argumen kontinu pada seluruh lingkaran, yang telah kita buktikan mustahil. Jadi tidak ada logaritma kontinu global pada $\mathbb C\setminus\{0\}$.
+
+Turunan cabang log lokal dapat dibuktikan tanpa mengandaikan teorema fungsi invers kompleks. Karena $L$ kontinu, saat $h\to0$ kita punya $u=L(z+h)-L(z)\to0$. Persamaan eksponensial memberi
+
+```math
+e^u=\frac{z+h}{z},\qquad e^u-1=\frac{h}{z}.
+```
+
+Dari deret eksponensial, $(e^u-1)/u\to1$. Bila $h\ne0$ maka $u\ne0$, sehingga
+
+```math
+\frac{L(z+h)-L(z)}h
+=\frac1z\,\frac{u}{e^u-1}\longrightarrow\frac1z.
+```
+
+Jadi setiap cabang kontinu logaritma pada domain terbuka memiliki turunan $1/z$. Cabang diferensiabel tidak hanya pilihan simbol; kontinuitas yang dipilih membuat hasil bagi limit sah.
+
+Di dekat satu, kita juga dapat mengembangkan cabang ini. Untuk $|w|\lt 1$, deret $P(w)=\sum_{n\geq1}(-1)^{n-1}w^n/n$ mempunyai turunan $1/(1+w)$ dari geometri dan nilai $P(0)=0$. Fungsi $\operatorname{Log}(1+w)$ memiliki turunan sama pada cakram tersebut dan nilai yang sama di nol. Selisih keduanya mempunyai turunan kompleks nol; restriksi sepanjang segmen dari nol menunjukkan ia konstan (gunakan aturan rantai real). Maka
+
+```math
+\operatorname{Log}(1+w)=\sum_{n=1}^{\infty}\frac{(-1)^{n-1}w^n}{n},\qquad |w|\lt 1.
+```
+
+Kita tidak menganggap kesamaan fungsi hanya dari kesamaan bentuk koefisien. Turunan dan nilai awal membuktikan identitas di cakram.
+
+##### Pangkat sebagai himpunan nilai
+
+Untuk $a\ne0$ dan $b\in\mathbb C$, definisikan **himpunan nilai** pangkat kompleks
+
+```math
+a^b=\{\exp(bL):L\in\log a\}.
+```
+
+Dengan satu logaritma tetap $L_0$, semua nilai berbentuk
+
+```math
+\exp(bL_0)\exp(2\pi i k b),\quad k\in\mathbb Z.
+```
+
+Ini bukan selalu satu bilangan. Aturan untuk eksponen nol memberi himpunan $\{1\}$ saat basis tak nol. Basis nol memerlukan definisi khusus dalam konteks tertentu dan tidak dicakup oleh rumus logaritma ini.
+
+Jika $b=m$ bilangan bulat, $\exp(2\pi ikm)=1$, sehingga semua nilai sama dan cocok dengan pangkat biasa.
+
+Jika $b=m/n$ rasional dalam bentuk sederhana, $n\gt 0$, faktor tambahan merupakan $n$ akar kesatuan berbeda. Nilai-nilai persis pangkat ke-$m$ dari akar pangkat ke-$n$ basis. Untuk $m$ negatif, invers sah karena semua akar basis nonnol.
+
+Jika $b$ real irasional, setiap faktor tambahan berbeda: kesamaan untuk dua indeks berarti $(k-j)b$ bilangan bulat, yang mustahil. Jadi ada tak hingga banyak nilai berbeda dengan modulus sama.
+
+Jika $b=s+it$ dengan $t\ne0$, modulus faktor tambahan adalah $e^{-2\pi kt}$, berbeda untuk indeks berbeda. Lagi-lagi ada tak hingga banyak nilai, kini bahkan dengan modulus yang bervariasi.
+
+**Contoh 1.** Semua nilai $(-1)^{1/2}$ adalah $\{i,-i\}$ sebagaimana akar kuadrat biasa.
+
+**Contoh 2.** Semua nilai $i^i$:
+
+```math
+i^i=\{\exp(i\cdot i(\pi/2+2k\pi)):k\in\mathbb Z\}
+=\{e^{-\pi/2-2k\pi}:k\in\mathbb Z\}.
+```
+
+Menariknya, semua hasil berupa bilangan real positif, tetapi bukan satu nilai.
+
+##### Aturan pangkat: mana yang masih aman?
+
+Untuk suatu logaritma tetap $L$ dari basis $a$, berlaku $\exp(bL)\exp(cL)=\exp((b+c)L)$ karena eksponensial merupakan homomorfisme aditif ke perkalian.
+
+Tetapi bila setiap pangkat bebas memilih cabang, kesamaan himpunan yang kita kenal dari real tidak otomatis berlaku.
+
+Contoh pertama: $a=1$ dan $b=c=1/2$. Di sini $1^{b+c}=\{1\}$, tetapi perkalian bebas dua nilai dari $1^{1/2}=\{1,-1\}$ menghasilkan $\{1,-1\}$. Selalu ada pasangan pilihan konsisten yang memberi hukum pangkat; tidak semua pasangan bebas konsisten.
+
+Contoh kedua: $a=1,b=c=i$. Pangkat langsung $1^{i\cdot i}=1^{-1}=\{1\}$. Sementara $1^i=\{e^{-2\pi k}:k\in\mathbb Z\}$. Untuk satu unsur positif $r=e^{-2\pi k}$, semua nilai $r^i$ adalah
+
+```math
+\exp(i(-2\pi k+2\pi i j))=e^{-2\pi j}.
+```
+
+Maka $(1^i)^i$ adalah himpunan tak hingga, bukan $\{1\}$.
+
+Secara umum semua nilai $a^{bc}$ memang merupakan nilai $(a^b)^c$: untuk logaritma $L$ dari $a$, pilih $w=e^{bL}$ dalam $a^b$, dan $bL$ sebagai salah satu logaritma $w$. Maka $(w)^c$ memuat $e^{cbL}$. Namun mungkin ada nilai tambahan dari logaritma $w$ lainnya. Bahkan mengambil irisan dengan $(a^c)^b$ tidak selalu memulihkan kesamaan; contoh $a=1,b=c=i$ menunjukkan kedua himpunan tersarang sama-sama lebih besar.
+
+##### Logaritma dan arctangen
+
+Untuk $x$ real, titik $x+i$ selalu berada di setengah bidang atas, dan $x-i$ di bawah. Argumen kontinu yang sesuai adalah $\pi/2-\arctan x$ dan negatifnya. Jadi
+
+```math
+\begin{aligned}
+L_+(x)&=\tfrac12\ln(1+x^2)+i(\pi/2-\arctan x),\\
+L_-(x)&=\tfrac12\ln(1+x^2)-i(\pi/2-\arctan x).
+\end{aligned}
+```
+
+Keduanya benar-benar logaritma dari $x+i$ dan $x-i$ pada seluruh garis real, karena sudutnya berada pada kuadran yang benar.
+
+Dari pecahan parsial,
+
+```math
+\frac1{1+x^2}=\frac1{2i}\left(\frac1{x-i}-\frac1{x+i}\right).
+```
+
+Maka primitif menggunakan logaritma kontinu adalah $(L_-(x)-L_+(x))/(2i)=\arctan x-\pi/2$, yang berbeda dari $\arctan x$ hanya konstanta.
+
+Pada domain kompleks, rumus arctangen melalui log juga harus memilih cabang dan mengecualikan titik yang membuat log tak terdefinisi. Secara lokal dekat nol, dari $\tan w=z$ diperoleh $e^{2iw}=(1+iz)/(1-iz)$, sehingga
+
+```math
+\arctan z=\frac1{2i}\left[\operatorname{Log}(1+iz)-\operatorname{Log}(1-iz)\right]
+```
+
+dengan pilihan cabang lokal yang memberi nol di pusat. Kita tidak mengklaim fungsi global pada seluruh bidang.
+
+#### Deret trigonometri hingga dan fungsi pembangkit Fibonacci (CII20.07)
+
+##### Jumlah eksponensial hingga
+
+Untuk $x$ real dengan $e^{ix}\ne1$ (yakni $x$ bukan kelipatan $2\pi$), hasil geometri hingga:
+
+```math
+\sum_{k=1}^n e^{ikx}
+=e^{ix}\frac{1-e^{inx}}{1-e^{ix}}.
+```
+
+Ubahlah pembilang dan penyebut menggunakan
+
+```math
+1-e^{it}=-2i e^{it/2}\sin(t/2).
+```
+
+Maka
+
+```math
+\sum_{k=1}^n e^{ikx}
+=e^{i(n+1)x/2}\frac{\sin(nx/2)}{\sin(x/2)}.
+```
+
+Ambil bagian real dan imajiner. Karena rasio sinus real untuk $x$ real,
+
+```math
+\begin{aligned}
+\sum_{k=1}^n\cos(kx)&=\frac{\sin(nx/2)\cos((n+1)x/2)}{\sin(x/2)},\\
+\sum_{k=1}^n\sin(kx)&=\frac{\sin(nx/2)\sin((n+1)x/2)}{\sin(x/2)}.
+\end{aligned}
+```
+
+Jika $x=2m\pi$, hitung langsung: jumlah kosinus $n$, jumlah sinus nol. Jangan membagi nol pada rumus.
+
+Contoh: jumlah $k=1$ sampai $5$ dari $\cos(k\pi/3)$ sama dengan $-1$, karena enam akar kesatuan memiliki jumlah nol dan akar keenam adalah satu.
+
+Rumus yang sama dapat diperluas sebagai identitas aljabar trigonometri kompleks ketika penyebut tidak nol, tetapi pemisahan bagian real/imajiner di atas secara khusus menggunakan $x$ real. Untuk $x$ kompleks, deduksi identitas sinus/kosinus dengan menjumlahkan atau mengurangkan formula untuk $x$ dan $-x$, bukan menyatakan bagian real $\cos(kx)$.
+
+##### Fungsi pembangkit dan radius Fibonacci
+
+Deret pembangkit (*generating function*) mengemas urutan bilangan menjadi koefisien deret pangkat. Ambil $F_0=0,F_1=1,F_{n+2}=F_{n+1}+F_n$.
+
+Dengan $F_n\leq2^{n-1}$ untuk $n\geq1$ (induksi), deret $\sum F_nz^n$ konvergen absolut untuk $|z|\lt 1/2$. Maka manipulasi berikut sah:
+
+```math
+G(z)=\sum_{n=0}^{\infty}F_nz^n,\qquad
+(1-z-z^2)G(z)=z.
+```
+
+Jadi $G(z)=z/(1-z-z^2)$ dekat nol.
+
+Tetapkan $\phi=(1+\sqrt5)/2$ dan $\psi=(1-\sqrt5)/2$. Faktorisasi $1-z-z^2=(1-\phi z)(1-\psi z)$ memberi
+
+```math
+G(z)=\frac1{\sqrt5}\left(\frac1{1-\phi z}-\frac1{1-\psi z}\right).
+```
+
+Ekspansi geometri dan keunikan koefisien memberikan Binet:
+
+```math
+F_n=\frac{\phi^n-\psi^n}{\sqrt5}.
+```
+
+Karena $|\psi/\phi|\lt 1$, diperoleh $\lim F_{n+1}/F_n=\phi$ dan uji rasio memberi radius tepat $1/\phi=(\sqrt5-1)/2$. Bahkan di seluruh lingkaran batas, $|F_n z^n|\to1/\sqrt5\ne0$, sehingga deret divergen.
+
+Perhatikan pergeseran indeks: bila memulai $\sum_{n\geq1}F_nz^{n-1}$, pembilang fungsi pembangkit adalah satu; bila memakai pangkat $z^n$ seperti di sini, pembilangnya $z$.
+
+##### Bukti konvergensi rasio tanpa Binet
+
+Sebagai latihan epistemologi, bagaimana bila fungsi pembangkit belum ditemukan? Rasio positif $r_n=F_{n+1}/F_n$, $n\geq1$, memenuhi $r_{n+1}=1+1/r_n$. Ia tidak monoton secara keseluruhan: $r_1=1,r_2=2,r_3=3/2$.
+
+Pemetaan $T(r)=1+1/r$ menurun pada $r\gt 0$ dan mempunyai titik tetap $\phi$. Karena $T^2(r)=(2r+1)/(r+1)$ meningkat,
+
+```math
+T^2(r)-r=\frac{1+r-r^2}{r+1}.
+```
+
+Untuk $0\lt r\lt \phi$, ekspresi positif dan $T^2(r)\lt \phi$; untuk $r\gt \phi$, ekspresi negatif dan $T^2(r)\gt \phi$. Maka dua subsekuens ganjil/genap masing-masing monoton dan dibatasi. Limit keduanya memenuhi persamaan titik tetap $T^2(r)=r$, yang memiliki hanya satu solusi positif $\phi$. Karena kedua subsekuens menuju angka sama, rasio penuh konvergen.
+
+Dua metode independen memberikan hasil sama. Pendekatan rasio menekankan urutan dan kekonvergenan; pendekatan fungsi pembangkit memberi formula koefisien serta radius eksak.
+
+#### Bilangan Bernoulli dan identitas deret (CII20.08)
+
+##### Fungsi pembangkit eksponensial
+
+Bilangan Bernoulli dinamai dari Jacob Bernoulli, yang mempelajari pola jumlah pangkat bilangan bulat. Kita mendefinisikan $B_n$ melalui deret
+
+```math
+\frac{z}{e^z-1}=\sum_{n=0}^\infty B_n\frac{z^n}{n!}.
+```
+
+Di $z=0$, ruas kiri mula-mula berbentuk $0/0$; karena $(e^z-1)/z=1+z/2!+\cdots$ mendekati satu, singularitas dapat diisi dengan nilai satu.
+
+Dengan teorema kebalikan deret pangkat lokal, deret fungsi pembangkit ini ada pada radius positif. Nol-nol $e^z-1$ adalah $2k\pi i$; di luar nol pusat, titik terdekat berjarak $2\pi$.
+
+Teorema yang dinyatakan sebelumnya dalam pembahasan analisis kompleks (fungsi holomorf pada cakram sama dengan deret Taylor berpusat di pusat cakram) memberi radius sekurang-kurangnya $2\pi$, karena fungsi rasional eksponensial holomorf pada $|z|\lt 2\pi$ setelah nol diisi. Ia tidak dapat mempunyai radius lebih besar karena fungsi mempunyai kutub nyata di $2\pi i$ (pembilang tak nol di sana, penyebut nol sederhana). Jadi radius tepat $2\pi$.
+
+Di sini kita memakai teorema analitik kompleks tersebut secara terbuka; keberadaan radius kecil sendiri dapat dibuktikan murni dengan perkalian deret lokal, tetapi klaim radius tepat memerlukan alasan tambahan seperti teorema itu.
+
+##### Rekurensi rasional
+
+Kalikan deret Bernoulli dengan $e^z-1$. Koefisien pangkat satu memberi $B_0=1$. Untuk $m\geq2$, koefisien $z^m/m!$ harus nol:
+
+```math
+\sum_{k=0}^{m-1}\binom mkB_k=0.
+```
+
+Dengan $n=m-1$, diperoleh
+
+```math
+B_n=-\frac1{n+1}\sum_{k=0}^{n-1}\binom{n+1}{k}B_k,\qquad n\geq1.
+```
+
+Induksi menunjukkan setiap $B_n$ rasional. Beberapa nilai dapat dihitung bertahap:
+
+- $1+2B_1=0$, jadi $B_1=-1/2$.
+- $1+3B_1+3B_2=0$, jadi $B_2=1/6$.
+- $1+4B_1+6B_2+4B_3=0$, jadi $B_3=0$.
+
+Berikutnya $B_4=-1/30$, $B_5=0$, $B_6=1/42$, $B_7=0$, $B_8=-1/30$.
+
+Ada konvensi berbeda yang menetapkan $B_1=+1/2$; seluruh perhitungan di sini menggunakan $-1/2$ dan fungsi pembangkit $z/(e^z-1)$.
+
+##### Paritas
+
+Tuliskan $B(z)=z/(e^z-1)$ dengan nilai di nol satu. Perhitungan memberi
+
+```math
+B(-z)=\frac{-z}{e^{-z}-1}=\frac{ze^z}{e^z-1}=B(z)+z.
+```
+
+Maka $B(z)+z/2$ genap. Keunikan deret Taylor menunjukkan semua koefisien pangkat ganjil dari bentuk genap itu nol. Jadi $B_1=-1/2$ dan $B_n=0$ untuk $n$ ganjil lebih besar dari satu.
+
+##### Ekspansi cotangen dan tangen
+
+Bentuk genap bisa ditulis
+
+```math
+B(z)+\frac z2=\frac z2\frac{e^{z/2}+e^{-z/2}}{e^{z/2}-e^{-z/2}}.
+```
+
+Ganti $z$ dengan $2iw$ dan gunakan identitas Euler:
+
+```math
+w\cot w=\sum_{n=0}^\infty (-1)^n\frac{2^{2n}B_{2n}}{(2n)!}w^{2n},\qquad |w|\lt \pi.
+```
+
+Di nol, ruas kiri diperluas dengan nilai satu. Radius tepat $\pi$ karena substitusi membagi radius Bernoulli dengan dua; juga ada kutub pada $\pm\pi$.
+
+Identitas trigonometri
+
+```math
+\tan w=\cot w-2\cot(2w)
+```
+
+berlaku di tempat kedua ruas terdefinisi, dan memiliki isian di titik pusat melalui pembatalan singularitas. Substitusi deret cotangen memberi
+
+```math
+\tan w=\sum_{n=1}^\infty (-1)^{n-1}
+\frac{2^{2n}(2^{2n}-1)B_{2n}}{(2n)!}w^{2n-1},\qquad |w|\lt \pi/2.
+```
+
+Radius tepat $\pi/2$: rumus menghasilkan konvergensi di dalam cakram itu; tangen mempunyai kutub terdekat di $\pi/2$ dan $-\pi/2$, sehingga deret tidak bisa meluas dengan radius lebih besar.
+
+Untuk tiga suku pertama:
+
+```math
+w\cot w=1-\frac{w^2}{3}-\frac{w^4}{45}+\cdots,\qquad
+\tan w=w+\frac{w^3}{3}+\frac{2w^5}{15}+\cdots.
+```
+
+##### Polinomial Bernoulli
+
+Definisikan polinomial
+
+```math
+B_n(x)=\sum_{k=0}^n\binom nk B_k x^{n-k}.
+```
+
+Gunakan huruf $B_n$ tanpa argumen untuk bilangan Bernoulli, dan $B_n(x)$ untuk polinomial. Fungsi pembangkit
+
+```math
+\sum_{n=0}^\infty B_n(x)\frac{z^n}{n!}=\frac{z e^{xz}}{e^z-1}.
+```
+
+Koefisien dengan variabel $x$ berasal dari perkalian dua deret absolut di cakram $|z|\lt 2\pi$.
+
+Identitas penting:
+ 
+
+```math
+\begin{aligned}
+B_n(0)&=B_n,\\
+B_n'(x)&=nB_{n-1}(x),\\
+B_n(x+1)-B_n(x)&=n x^{n-1}\quad(n\geq1),\\
+B_n(1-x)&=(-1)^nB_n(x).
+\end{aligned}
+```
+
+Identitas turunan diperoleh dari bentuk polinomial. Identitas perbedaan berasal dari selisih dua fungsi pembangkit, yang sama dengan $ze^{xz}$. Refleksi berasal dari mengganti $z$ dengan $-z$ pada fungsi pembangkit. Khususnya $B_n(1)=B_n(0)$ untuk $n\gt 1$, sedangkan $B_1(1)-B_1(0)=1$. Rata-rata $\int_0^1B_n(x)\,dx=0$ untuk $n\geq1$, dari turunan polinomial tingkat berikut dan kesamaan nilai ujungnya.
+
+Beberapa polinomial:
+ 
+
+```math
+B_1(x)=x-\frac12,\qquad
+B_2(x)=x^2-x+\frac16,\qquad
+B_3(x)=x^3-\frac32x^2+\frac12x.
+```
+
+```math
+B_4(x)=x^4-2x^3+x^2-\frac1{30}.
+```
+
+##### Jumlah pangkat dan operator perbedaan hingga
+
+Identitas perbedaan polinomial langsung memberi rumus Faulhaber:
+
+```math
+\sum_{k=0}^{N-1}k^p
+=\frac{B_{p+1}(N)-B_{p+1}(0)}{p+1},\qquad p\geq1.
+```
+
+Buktinya jumlahkan selisih teleskopik $B_{p+1}(k+1)-B_{p+1}(k)=(p+1)k^p$.
+
+Contoh untuk $p=3$ memakai $B_4$:
+
+```math
+\sum_{k=0}^{N-1}k^3=\frac{N^4-2N^3+N^2}{4}
+=\left(\frac{N(N-1)}2\right)^2.
+```
+
+Ada cara menjelaskan rumus penjumlahan secara aljabar lebih umum. Pada ruang polinomial, definisikan operator turunan $D$ dan operator perbedaan $\Delta f(x)=f(x+1)-f(x)$. Taylor polinomial berakhir, sehingga $e^D$ berarti jumlah operator $\sum_{k\geq0}D^k/k!$ yang secara efektif berhingga pada tiap polinomial. Maka $\Delta=e^D-I$.
+
+Dari identitas deret $B(z)(e^z-1)=z$, kita boleh mengganti $z$ dengan operator $D$ pada polinomial karena hanya berhingga banyak turunan nonnol:
+
+```math
+Df=\sum_{k\geq0}\frac{B_k}{k!}D^k(\Delta f).
+```
+
+Tidak berarti operator $D$ invertibel: konstanta berada dalam kernelnya. Yang telah dibuktikan adalah identitas operator melalui produk deret formal yang berhingga pada setiap polinomial, bukan pembagian operator singular.
+
+Ambil polinomial antiturunan $f$ dari $g$ dan jumlahkan identitas itu untuk $x=a,a+1,\ldots,b-1$ dengan $a,b$ bulat. Selisih teleskopik memberi
+
+```math
+\sum_{j=a}^{b-1}g(j)=
+\int_a^b g(t)\,dt+
+\sum_{k\geq1}\frac{B_k}{k!}\big[g^{(k-1)}(b)-g^{(k-1)}(a)\big].
+```
+
+Hanya berhingga banyak suku tak nol. Ini adalah formula penjumlahan eksak untuk polinomial; bagian berikut mengembangkan sisa bagi fungsi yang bukan polinomial.
+
+#### Euler–Maclaurin: menghubungkan jumlah diskret dan integral (CII20.09)
+
+##### Mengapa perlu rumus baru?
+
+Untuk fungsi halus, jumlah $g(a)+g(a+1)+\cdots+g(b-1)$ sering dekat dengan integral $\int_a^b g(t)\,dt$. Namun integral saja tidak mengetahui bagaimana nilai di ujung interval ditimbang. Koreksi Bernoulli mencatat perbedaan itu.
+
+Rumus Euler–Maclaurin (dinamai menurut Leonhard Euler dan Colin Maclaurin) adalah identitas jumlah dan integral dengan suku koreksi turunan serta sisa yang terukur. Ia bukan pernyataan umum bahwa setiap jumlah mempunyai deret koreksi tak hingga yang konvergen.
+
+##### Polinomial periodik Bernoulli
+
+Definisikan bagian pecahan $\{t\}=t-\lfloor t\rfloor\in[0,1)$ dan
+
+```math
+\widetilde B_n(t)=B_n(\{t\}).
+```
+
+Fungsi ini berperiode satu. Untuk $n\geq2$, ia kontinu pada bilangan bulat karena $B_n(1)=B_n(0)$; untuk $n=1$ terjadi lompatan. Pada setiap interval di antara bilangan bulat,
+
+```math
+\frac d{dt}\widetilde B_n(t)=n\widetilde B_{n-1}(t).
+```
+
+Rata-rata satu periode adalah nol jika $n\geq1$. Refleksi polinomial memberikan $\widetilde B_n(-t)=(-1)^n\widetilde B_n(t)$ pada titik nonbulat. Untuk $n\geq2$ identitas juga berlaku di titik bulat (khusus ganjil lebih besar dari satu nilainya nol). Untuk $n=1$, definisi di titik bulat memilih nilai $-1/2$; jika ingin fungsi ganjil tepat di titik tersebut, kita dapat mendefinisikan nilainya nol di semua bilangan bulat. Perubahan finit banyak titik dalam interval tidak mengubah integral.
+
+##### Bukti mendasar melalui integrasi parsial
+
+Ambil $a\lt b$ bilangan bulat dan fungsi real atau kompleks $g$ kelas $C^m$ pada $[a,b]$. Untuk fungsi kompleks, integral dan turunan diterapkan komponen demi komponen.
+
+Pada setiap $[j,j+1]$, integrasikan $(t-j-1/2)g'(t)$ dengan bagian:
+
+```math
+\int_j^{j+1}\left(t-j-\frac12\right)g'(t)\,dt
+=\frac{g(j)+g(j+1)}2-\int_j^{j+1}g(t)\,dt.
+```
+
+Menjumlahkan memberikan rumus trapezoid dengan sisa orde pertama
+
+```math
+\frac{g(a)+g(b)}2+\sum_{j=a+1}^{b-1}g(j)
+=\int_a^b g(t)\,dt+\int_a^b\widetilde B_1(t)g'(t)\,dt.
+```
+
+Untuk mengubahnya menjadi jumlah setengah terbuka, tambahkan $(g(a)-g(b))/2=B_1[g(b)-g(a)]$ ke kedua sisi.
+
+Sekarang integrasikan dengan bagian suku sisa, memakai $\widetilde B_2'(t)=2\widetilde B_1(t)$ di setiap interval satuan. Karena $\widetilde B_2$ kontinu di ujung-ujung dan bernilai $B_2$ pada bilangan bulat, kontribusi batas interior saling hapus:
+
+```math
+\int_a^b\widetilde B_1(t)g'(t)\,dt
+=\frac{B_2}{2!}\big[g'(b)-g'(a)\big]
+-\frac1{2!}\int_a^b\widetilde B_2(t)g''(t)\,dt.
+```
+
+Ulangi $m-1$ kali. Tanda batas yang muncul bergantian, tetapi semua $B_k$ ganjil dengan $k\geq3$ bernilai nol. Karena itu untuk jumlah setengah terbuka berlaku:
+
+```math
+\boxed{\displaystyle
+\sum_{j=a}^{b-1}g(j)=
+\int_a^b g(t)\,dt+
+\sum_{k=1}^{m}\frac{B_k}{k!}[g^{(k-1)}(b)-g^{(k-1)}(a)]
++R_m}
+```
+
+dengan
+
+```math
+R_m=\frac{(-1)^{m+1}}{m!}
+\int_a^b \widetilde B_m(t)g^{(m)}(t)\,dt.
+```
+
+Bukti induksi ini berlaku untuk setiap bilangan bulat $m\geq1$. Untuk jumlah inklusif $a$ sampai $b$, tambahkan $g(b)$; koreksi ujung orde pertama menjadi $(g(a)+g(b))/2$.
+
+Bila titik awal bukan bilangan bulat dan kita menjumlahkan $x,x+1,\ldots,x+N$, lakukan translasi $t=x+s$ pada rumus untuk $a=0,b=N+1$. Turunan di batas menjadi $x,x+N+1$, dan sisa memakai $\widetilde B_m(t-x)$. Inilah bentuk translasi umum, dengan tanda refleksi yang konsisten dengan sumber R4.
+
+##### Batas sisa
+
+Polinomial $B_m$ kontinu pada interval kompak $[0,1]$, jadi $C_m=\max_{0\leq s\leq1}|B_m(s)|$ hingga. Maka
+
+```math
+|R_m|\leq \frac{C_m}{m!}\int_a^b |g^{(m)}(t)|\,dt.
+```
+
+Jika $g$ polinomial derajat $p$, pilih $m\gt p$ sehingga $g^{(m)}=0$; formula menjadi eksak dan cocok dengan identitas operator sebelumnya.
+
+Untuk fungsi umum, tidak otomatis benar bahwa $R_m\to0$ bila $m\to\infty$ pada interval tetap. Besar turunan dan polinomial Bernoulli dapat meningkat dengan $m$. Rumus selalu sah secara berhingga untuk kelancaran yang diperlukan; kegunaan asimtotik biasanya menganalisis parameter besar dengan orde koreksi ditetapkan, bukan membiarkan orde tak hingga tanpa kontrol.
+
+##### Contoh polinomial
+
+Untuk $g(t)=t^2$ pada $[0,N]$ dan jumlah dari nol sampai $N-1$, ambil $m=3$. Turunan tingkat tiga nol.
+
+```math
+\sum_{j=0}^{N-1}j^2
+=\frac{N^3}{3}-\frac{N^2}{2}+\frac{N}{6}
+=\frac{N(N-1)(2N-1)}6.
+```
+
+Tanda suku tengah negatif muncul karena konvensi jumlah setengah terbuka, bukan salah hitung.
+
+##### Contoh harmonik
+
+Untuk $g(t)=1/t$, interval $[1,N]$, dan jumlah inklusif, ambil $m=2$:
+
+```math
+H_N=\ln N+\frac12\left(1+\frac1N\right)
++\frac1{12}\left(1-\frac1{N^2}\right)
+-\int_1^N\frac{\widetilde B_2(t)}{t^3}\,dt.
+```
+
+Karena $|\widetilde B_2|\leq1/6$, integral tak wajar ke tak hingga konvergen absolut. Jadi terdapat konstanta $\gamma$ dengan
+
+```math
+H_N=\ln N+\gamma+\frac1{2N}-\frac1{12N^2}
++\int_N^\infty\frac{\widetilde B_2(t)}{t^3}\,dt.
+```
+
+Rumus ini mempunyai pendekatan yang terkait konstanta Euler–Mascheroni $\gamma=\lim(H_N-\ln N)$. Batas sederhana ekor adalah $1/(12N^2)$; perbaikan orde tinggi dapat diperoleh dari orde Euler–Maclaurin lebih besar dan sifat rata-rata nol.
+
+Perhatikan bagaimana jumlah diskret menghasilkan integral, dua koreksi batas, dan sisa terintegrasi yang dapat dipelajari.
+
+#### Rumus Stirling kuat dan normalisasi Wallis (CII20.10)
+
+##### Tujuan aproksimasi faktorial
+
+Faktorial $n!=1\cdot2\cdots n$ tumbuh sangat cepat. Logaritmanya merupakan jumlah
+
+```math
+\ln(n!)=\sum_{k=1}^n\ln k.
+```
+
+Bandingkan integral $\int_1^n\ln t\,dt=n\ln n-n+1$. Ketaksamaan integral untuk fungsi monoton memberi pendekatan tingkat pertama $\ln(n!)\sim n\ln n$. Tetapi ini terlalu kasar untuk menduga **rasio** dari $n!$ dan suatu formula eksplisit. Selisih relatif pada logaritma kecil masih dapat menjadi faktor multiplikatif yang besar.
+
+Kata *asimtotik* berasal dari Yunani *asymptotos*, tidak bertemu. Dalam konteks ini $a_n\sim b_n$ berarti $a_n/b_n\to1$, bukan sekadar dua urutan sama-sama membesar.
+
+##### Euler–Maclaurin untuk logaritma
+
+Ambil jumlah inklusif dari satu sampai $n$, $g(t)=\ln t$, dan $m=2$. Maka $g'=1/t,\ g''=-1/t^2$. Formula sebelumnya memberi
+
+```math
+\begin{aligned}
+\ln(n!)
+&=n\ln n-n+1+\frac12\ln n
++\frac1{12}\left(\frac1n-1\right)
++\int_1^n\frac{\widetilde B_2(t)}{2t^2}\,dt\\
+&=\left(n+\frac12\right)\ln n-n
++\frac{11}{12}+\frac1{12n}
++\int_1^n\frac{\widetilde B_2(t)}{2t^2}\,dt.
+\end{aligned}
+```
+
+Karena $B_2(s)=s^2-s+1/6$ mempunyai nilai antara $-1/12$ dan $1/6$ pada $[0,1]$, integral tak wajar
+
+```math
+I=\int_1^\infty\frac{\widetilde B_2(t)}{2t^2}\,dt
+```
+
+konvergen absolut. Tetapkan $C=e^{11/12+I}\gt 0$, sebuah konstanta independen dari $n$. Maka
+
+```math
+\ln\frac{n!}{C\,n^{n+1/2}e^{-n}}
+=\frac1{12n}-I_n,\qquad
+I_n=\int_n^\infty\frac{\widetilde B_2(t)}{2t^2}\,dt.
+```
+
+Batas absolut $|I_n|\leq1/(12n)$ sudah cukup menunjukkan $I_n\to0$. Jadi
+
+```math
+n!\sim C\,n^{n+1/2}e^{-n}.
+```
+
+Namun kita belum mengetahui $C$ numeriknya. Memperoleh konstanta itu adalah bagian penting pembuktian; tidak boleh hanya mencocokkan beberapa nilai faktorial.
+
+##### Normalisasi melalui produk Wallis
+
+Produk Wallis telah dibuktikan sebelumnya melalui integral pangkat sinus. Kita dapat memperoleh konsekuensi yang diperlukan secara ringkas.
+
+Tuliskan $J_m=\int_0^{\pi/2}\sin^m t\,dt$. Integrasi parsial memberi $J_m=(m-1)J_{m-2}/m$ untuk $m\geq2$, dengan $J_0=\pi/2,J_1=1$. Definisikan
+
+```math
+c_n=\frac{(2n)!}{4^n(n!)^2}
+=\frac{1\cdot3\cdots(2n-1)}{2\cdot4\cdots(2n)}.
+```
+
+Dari rekurensi,
+
+```math
+J_{2n}=\frac\pi2 c_n,\qquad
+J_{2n+1}=\frac1{(2n+1)c_n},\qquad
+J_{2n-1}=\frac1{2n c_n}.
+```
+
+Karena $0\leq\sin t\leq1$, berlaku $J_{2n+1}\leq J_{2n}\leq J_{2n-1}$. Substitusikan bentuk di atas:
+
+```math
+\frac{2}{\pi(2n+1)}\leq c_n^2\leq\frac1{\pi n}.
+```
+
+Dengan teorema apit, $c_n\sqrt n\to1/\sqrt\pi$.
+
+Di sisi lain, dari rumus asimtotik faktorial dengan konstanta $C$ yang belum diketahui,
+
+```math
+c_n\sqrt n=
+\frac{(2n)!\sqrt n}{4^n(n!)^2}
+\longrightarrow \frac{\sqrt2}{C}.
+```
+
+Samakan kedua limit positif: $C=\sqrt{2\pi}$. Dengan demikian
+
+```math
+n!\sim \sqrt{2\pi n}\left(\frac ne\right)^n.
+```
+
+Inilah rumus Stirling. Kita memperoleh konstanta dari Wallis, bukan memperkirakannya secara empiris. Tidak ada penalaran melingkar: pembuktian Wallis menggunakan integral pangkat sinus, tidak mengasumsikan Stirling.
+
+##### Batas galat kuat
+
+Bentuk sebelumnya memberi galat logaritmik eksak
+
+```math
+E_n=\ln\frac{n!}{\sqrt{2\pi n}(n/e)^n}
+=\frac1{12n}-I_n.
+```
+
+Kita ingin membuktikan $0\lt E_n\lt 1/(12n)$, bukan hanya $E_n\to0$.
+
+Bentuk $\widetilde B_2$ mempunyai rata-rata nol dalam setiap sel satuan dan simetri $B_2(1-s)=B_2(s)$. Definisikan untuk $s\in[0,1]$:
+
+```math
+A(s)=\int_0^s B_2(t)\,dt=\frac{s^3}{3}-\frac{s^2}{2}+\frac s6
+=\frac{s(s-1)(2s-1)}6.
+```
+
+Maka $A(0)=A(1/2)=A(1)=0$. Ia positif pada $(0,1/2)$ dan negatif pada $(1/2,1)$. Perpanjang $A$ periodik; ini kontinu karena nilai ujung sama.
+
+Antiturunan berikutnya adalah
+
+```math
+P(s)=\int_0^s A(t)\,dt=\frac{s^2(1-s)^2}{12}.
+```
+
+Ini positif di interior dan nol pada ujung, sehingga perpanjangan periodiknya juga kontinu.
+
+Integrasikan $I_n$ dengan bagian pada interval $[n,M]$ dengan $M$ bulat, lalu ambil $M\to\infty$. Karena $A'(t)=\widetilde B_2(t)$ di sel dan $A$ nol pada bilangan bulat, serta $P'=A$, $P$ nol pada bilangan bulat:
+
+```math
+\begin{aligned}
+I_n&=\int_n^\infty\frac{A(t)}{t^3}\,dt\\
+&=3\int_n^\infty\frac{P(t)}{t^4}\,dt\gt 0.
+\end{aligned}
+```
+
+Semua fungsi periodik ini terbatas, sehingga langkah integral tak wajar sah. Ketaksamaan ketat karena $P\gt 0$ di bagian dalam tiap sel. Di sisi lain, $B_2(s)\leq1/6$ di seluruh sel dan ketat di interior, maka
+
+```math
+I_n\lt \int_n^\infty\frac{1}{12t^2}\,dt=\frac1{12n}.
+```
+
+Jadi
+
+```math
+0\lt E_n\lt \frac1{12n}.
+```
+
+Eksponensial mempertahankan ketaksamaan real, sehingga untuk bilangan bulat positif $n$,
+
+```math
+\boxed{\displaystyle
+\sqrt{2\pi n}(n/e)^n\lt n!
+\lt \sqrt{2\pi n}(n/e)^n e^{1/(12n)}.}
+```
+
+Batas ini menjamin arah galat: formula Stirling dasar selalu kurang dari faktorial sebenarnya untuk $n\geq1$, dan memberi faktor koreksi maksimum.
+
+Kita juga mendapat estimasi lebih tajam dari $P(s)\leq1/192$ (karena $s(1-s)\leq1/4$):
+
+```math
+0\lt I_n\leq\frac1{192n^3}.
+```
+
+Akibatnya $E_n=1/(12n)+O(n^{-3})$, dengan koreksi negatif yang dibatasi. Batas ini bukan konstanta terbaik, tetapi terbukti langsung.
+
+##### Deret asimtotik dengan lebih banyak suku
+
+Untuk orde tetap $m\geq2$, terapkan Euler–Maclaurin pada $\ln t$. Derivatif orde $j\geq1$ adalah
+
+```math
+g^{(j)}(t)=(-1)^{j-1}\frac{(j-1)!}{t^j}.
+```
+
+Koreksi pada batas $n$ dari $B_k\,g^{(k-1)}(n)/k!$ untuk $k\geq2$ menjadi $B_k/[k(k-1)n^{k-1}]$ karena $B_k$ ganjil tinggi nol. Setelah memisahkan konstanta dan integral ekor (konvergen absolut bila $m\geq2$), serta menentukan konstanta limit yang sama dari Wallis, diperoleh
+
+```math
+E_n=\sum_{k=2}^{m}\frac{B_k}{k(k-1)n^{k-1}}
+-\frac1m\int_n^\infty\frac{\widetilde B_m(t)}{t^m}\,dt.
+```
+
+Tanda minus di ekor berasal dari mengurangkan integral dari $n$ sampai tak hingga setelah menentukan konstanta total; tanda $(-1)^{m+1}$ pada rumus Euler–Maclaurin dibatalkan oleh tanda turunan logaritma.
+
+Untuk $m$ tetap, $|\widetilde B_m|\leq C_m$ memberi sisa absolut paling besar $C_m/[m(m-1)n^{m-1}]$. Memilih orde sedikit lebih tinggi memberi taksiran yang lebih tajam untuk truncation pada suku sebelumnya. Misalnya gunakan $m=6$ dan serap suku orde $n^{-5}$ serta sisa ke dalam $O(n^{-5})$:
+
+```math
+E_n=\frac1{12n}-\frac1{360n^3}+O(n^{-5}).
+```
+
+Secara umum, suku-suku Bernoulli genap membentuk ekspansi asimtotik. Ini tidak mengklaim bahwa menjumlahkan semua suku pada $n$ tetap akan menghasilkan deret konvergen. Konstanta batas bertambah dengan orde; manfaat diperoleh dengan memilih jumlah suku yang tepat untuk ukuran $n$.
+
+##### Contoh besaran galat tanpa menghitung faktorial besar
+
+Misalkan $n=100$. Formula utama $S_n=\sqrt{2\pi n}(n/e)^n$ memiliki $1\lt n!/S_n\lt e^{1/1200}$. Dari geometri deret eksponensial, untuk $0\lt u\lt 1$, $e^u=\sum u^k/k!\lt \sum u^k=1/(1-u)$. Maka $n!/S_n\lt 1200/1199$ dan galat relatif terhadap aproksimasi kurang dari $1/1199$. Kita bisa menilai kualitas aproksimasi tanpa menghitung seluruh faktorial.
+
+Untuk perkiraan lebih tajam, kalikan $S_n$ dengan $e^{1/(12n)}$; rasio terhadap faktorial $e^{I_n}$ yang sangat dekat dengan satu karena $I_n=O(n^{-3})$ (dan aproksimasi baru sedikit lebih besar dari nilai sebenarnya).
+
+##### Epistemologi: limit rasio, bukan sekadar skala logaritmik
+
+Rumus $\ln(n!)\sim n\ln n$ adalah informasi skala utama. Rumus Stirling $n!\sim \sqrt{2\pi n}(n/e)^n$ adalah klaim jauh lebih kuat, yang menuntut selisih logaritma menuju nol setelah semua faktor utama termasuk konstanta diperhitungkan. Euler–Maclaurin menyediakan koreksi, dan Wallis menyediakan normalisasi konstanta. Itulah alasan kedua alat diperlukan.
+
+#### Latihan bertingkat
+
+##### Logaritma dan pangkat kompleks
+
+1. Temukan semua logaritma $-3$.
+2. Temukan semua logaritma $1+i$.
+3. Tentukan semua logaritma $-2i$.
+4. Jelaskan mengapa $\exp$ tidak injektif dan tidak surjektif ke seluruh $\mathbb C$.
+5. Selesaikan $e^z=-4$.
+6. Hitung semua nilai $(-1)^{1/3}$.
+7. Hitung semua nilai $(-8)^{2/3}$.
+8. Hitung $1^{1/5}$ sebagai himpunan nilai.
+9. Hitung semua nilai $(-i)^i$.
+10. Hitung semua nilai $2^i$.
+11. Berapa banyak nilai $3^{\sqrt2}$? Apakah modulusnya semua sama?
+12. Buktikan cabang logaritma kontinu pada domain terbuka memiliki turunan $1/z$.
+13. Beri contoh pilihan pangkat multivalued yang membuat $(a^b)^c\ne a^{bc}$.
+14. Pada garis real, hitung $(L_-(1)-L_+(1))/(2i)$ menggunakan cabang di unit .06.
+15. Tunjukkan deret lokal $\arctan z$ yang berasal dari dua logaritma di sekitar nol mempunyai suku pertama $z-z^3/3$.
+
+##### Jumlah trigonometri dan Fibonacci
+
+16. Hitung $\sum_{k=1}^5\cos(2k\pi/5)$.
+17. Hitung $\sum_{k=1}^3\sin(k\pi/2)$.
+18. Hitung $\sum_{k=1}^{7}e^{ik\pi/4}$.
+19. Deduksi formula $\sum_{k=0}^{n-1}e^{ikx}$ untuk $x\notin2\pi\mathbb Z$.
+20. Jelaskan nilai jumlah $\sum_{k=1}^ne^{ikx}$ pada $x=2\pi$.
+21. Dari rekurensi Fibonacci, buktikan batas $F_n\leq2^{n-1}$ untuk $n\geq1$.
+22. Turunkan $\sum_{n\geq0}F_nz^n=z/(1-z-z^2)$ dekat nol.
+23. Tentukan radius $\sum_{n\geq1}F_n z^{n-1}$ dan jelaskan titik batasnya.
+24. Buktikan rasio Fibonacci ganjil meningkat dan genap menurun.
+25. Urutan $u_0=1,u_1=4,u_{n+2}=4u_{n+1}-3u_n$. Temukan fungsi pembangkit, formula $u_n$, dan radius.
+
+##### Bernoulli
+
+26. Tentukan $B_1,B_2,B_3$ dengan rekurensi.
+27. Hitung $B_4$ dari nilai sebelumnya.
+28. Hitung $B_6$ menggunakan rekurensi dan paritas.
+29. Buktikan $B_n=0$ untuk semua $n$ ganjil lebih besar dari satu.
+30. Mengapa radius fungsi pembangkit Bernoulli bukan tak hingga?
+31. Hitung suku orde $z^6$ dari $z\cot z$.
+32. Hitung koefisien $z^7$ dari $\tan z$.
+33. Tulis $B_3(x)$ dan periksa $B_3(1-x)=-B_3(x)$.
+34. Hitung $B_4(0),B_4(1),B_4(1/2)$.
+35. Evaluasi $\int_0^1 B_3(x)\,dx$ menggunakan turunan polinomial Bernoulli.
+36. Buktikan identitas $B_n(x+1)-B_n(x)=nx^{n-1}$.
+37. Gunakan Faulhaber untuk $\sum_{k=1}^{N}k^2$.
+38. Gunakan Faulhaber untuk $\sum_{k=0}^{N-1}k^4$.
+
+##### Euler–Maclaurin
+
+39. Untuk $g(t)=t$, hitung $\sum_{j=2}^{6}g(j)$ menggunakan formula setengah terbuka yang tepat.
+40. Untuk $g(t)=t^3$, turunkan jumlah dari $0$ sampai $N-1$ melalui Euler–Maclaurin berhingga.
+41. Buktikan identitas satu sel untuk $\int_j^{j+1}(t-j-1/2)g'(t)\,dt$.
+42. Buktikan rata-rata $\widetilde B_2$ dalam tiap periode nol dan batas absolutnya $1/6$.
+43. Tentukan formula jumlah inklusif dari $a$ sampai $b$ melalui orde dua, beserta sisa.
+44. Untuk $g(t)=e^{-t}$, estimasikan batas sisa Euler–Maclaurin orde dua pada $[1,N]$.
+45. Hitung $\sum_{j=0}^{N-1}1$ menggunakan formula, dan jelaskan mengapa semua koreksi nol.
+46. Untuk $g(t)=t^2$ dan $N=3$, bandingkan integral utama dengan koreksi orde satu dan dua.
+47. Tuliskan formula orde dua untuk jumlah $g(x)+g(x+1)+g(x+2)$ dengan $x$ real sebarang.
+48. Mengapa kelancaran $C^m$ tidak otomatis menjamin konvergensi deret koreksi tak hingga?
+
+##### Stirling
+
+49. Gunakan hasil Euler–Maclaurin untuk menuliskan $\ln(n!)$ dengan integral $\widetilde B_2$ dan konstanta $11/12$.
+50. Buktikan integral $\int_1^\infty\widetilde B_2(t)/(2t^2)\,dt$ konvergen absolut.
+51. Turunkan ekspresi $J_{2n},J_{2n+1},J_{2n-1}$ dalam koefisien pusat $c_n$.
+52. Buktikan $c_n\sqrt n\to1/\sqrt\pi$ dan tentukan konstanta Stirling.
+53. Hitung primitif periodik $A(s)$ dan $P(s)$ dari $B_2$ pada satu periode, periksa tanda $P$.
+54. Gunakan batas $0\lt E_n\lt 1/(12n)$ untuk memberi batas faktor galat Stirling dasar pada $n=10$ tanpa faktorial.
+55. Jelaskan mengapa $\ln(n!)\sim n\ln n$ tidak cukup menyimpulkan rasio Stirling mendekati satu.
+
+#### Penyelesaian latihan
+
+##### Logaritma dan pangkat
+
+1. $\ln3+i(\pi+2k\pi)$ untuk seluruh $k$ bulat.
+2. Modulus $\sqrt2$, argumen $\pi/4$; log $\tfrac12\ln2+i(\pi/4+2k\pi)$.
+3. $\ln2+i(-\pi/2+2k\pi)$.
+4. Periodik $2\pi i$ sehingga berbeda masukan $z,z+2\pi i$ mempunyai keluaran sama. Modulus $e^{\operatorname{Re}z}\gt 0$, sehingga tidak mencapai nol. Semua nonnol dicapai oleh logaritma yang telah dikonstruksi.
+5. $z=\ln4+i(\pi+2k\pi)$.
+6. $\operatorname{cis}((\pi+2k\pi)/3)$ untuk $k=0,1,2$, yaitu $1/2\pm i\sqrt3/2$ dan $-1$.
+7. Akar kubik $-8$ ialah $1\pm i\sqrt3,-2$, kuadratkan: $-2\pm2i\sqrt3,4$.
+8. $\{\operatorname{cis}(2k\pi/5):k=0,\ldots,4\}$.
+9. Log $-i$ adalah $i(-\pi/2+2k\pi)$. Pangkat $i$ menghasilkan $e^{\pi/2-2k\pi}$.
+10. $\{e^{-2k\pi}\operatorname{cis}(\ln2):k\in\mathbb Z\}$ karena $i(\ln2+2k\pi i)=i\ln2-2k\pi$.
+11. Nilai $3^{\sqrt2}\operatorname{cis}(2k\pi\sqrt2)$, tak hingga banyak karena $\sqrt2$ irasional; semua modulus $3^{\sqrt2}$ yang real positif.
+12. Untuk cabang $L$, tetapkan $u=L(z+h)-L(z)\to0$. Karena $e^u=(z+h)/z$, $h=z(e^u-1)$. Maka hasil bagi turunan $u/h=(1/z)u/(e^u-1)\to1/z$ melalui deret eksponensial.
+13. $a=1,b=c=i$: $(1^i)^i=\{e^{-2k\pi}:k\in\mathbb Z\}$, sementara $1^{i\cdot i}=1^{-1}=\{1\}$.
+14. $\arctan(1)-\pi/2=\pi/4-\pi/2=-\pi/4$.
+15. $\operatorname{Log}(1+iz)=iz-(iz)^2/2+(iz)^3/3+\cdots$ dan $\operatorname{Log}(1-iz)$ analog. Selisih dua deret menghapus pangkat genap, menyisakan $2iz-2iz^3/3+\cdots$. Bagi $2i$, hasil $z-z^3/3+\cdots$.
+
+##### Jumlah dan Fibonacci
+
+16. Ini jumlah bagian real dari lima akar kesatuan, termasuk satu ($k=5$), sehingga nol.
+17. $\sin(\pi/2)+\sin\pi+\sin(3\pi/2)=1+0-1=0$.
+18. Delapan akar kesatuan berjumlah nol. Mengambil tujuh yang bukan satu menghasilkan $-1$.
+19. Perkalian dengan $1-e^{ix}$ meneleskop menjadi $1-e^{inx}$; bagi penyebut nonnol untuk hasil $(1-e^{inx})/(1-e^{ix})$.
+20. Setiap suku $e^{ik2\pi}=1$, jumlah $n$; rumus rasio tak dapat disubstitusi langsung.
+21. $F_1=1=2^0$, $F_2=1\leq2$. Jika batas untuk dua indeks berurutan berlaku, $F_{n+2}\leq2^n+2^{n-1}\lt 2^{n+1}$, induksi selesai.
+22. Deret absolut untuk $|z|\lt 1/2$ dari batas tadi. Dari rekurensi, koefisien pangkat $\geq2$ dalam $(1-z-z^2)G$ nol, konstanta nol, koefisien $z$ satu. Jadi produk sama dengan $z$.
+23. $\sum_{n\geq1}F_nz^{n-1}=1/(1-z-z^2)$; uji rasio dari $F_{n+1}/F_n\to\phi$ memberi radius $1/\phi$. Di batas, besar suku $F_n|z|^{n-1}\to\phi/\sqrt5\ne0$, divergen di setiap titik.
+24. Rasio $r_n$ mengikuti $T(r)=1+1/r$. $r_1=1\lt \phi$, $r_2=2\gt \phi$. $T^2(r)=(2r+1)/(r+1)$ monoton naik dan memperbesar nilai $r\lt \phi$ tetapi tetap di bawah $\phi$; memperkecil $r\gt \phi$ tetapi tetap di atas $\phi$. Maka dua subsekuens sesuai klaim.
+25. Fungsi pembangkit $U(z)=1/(1-4z+3z^2)$, sah lokal karena misalnya $|u_n|\leq7^n$ dengan induksi. Pecahan parsial $U(z)=\frac{3/2}{1-3z}-\frac{1/2}{1-z}$. Maka $u_n=(3^{n+1}-1)/2$. Radius $1/3$; uji rasio atau bentuk pecahan, dengan batas divergen karena suku tidak nol.
+
+##### Bernoulli
+
+26. Rekurensi berturut-turut $1+2B_1=0$, $1+3B_1+3B_2=0$, $1+4B_1+6B_2+4B_3=0$. Hasil $-1/2,1/6,0$.
+27. $1+5(-1/2)+10(1/6)+5B_4=0$, sehingga $B_4=-1/30$.
+28. $1+7B_1+21B_2+35B_3+35B_4+21B_5+7B_6=0$. Substitusi menghasilkan $1-7/2+21/6-35/30=-1/6$, jadi $7B_6=1/6$ dan $B_6=1/42$.
+29. $B(-z)=B(z)+z$ sehingga $B(z)+z/2$ genap. Dengan keunikan koefisien, semua pangkat ganjil dari deret genap nol; hanya pangkat satu dari $B$ bisa bersisa $-1/2$.
+30. Penyebut $e^z-1$ memiliki nol $z=2\pi i\ne0$ sedangkan pembilang tak nol. Fungsi tidak terbatas saat mendekati titik tersebut; deret dengan radius melampauinya akan memberi fungsi kontinu di titik itu, kontradiksi.
+31. Dari $n=3$ pada formula cotangen, $(-1)^3 2^6 B_6/6!=-64/(42\cdot720)=-2/945$.
+32. Dari $n=4$, $(-1)^3 2^8(2^8-1)B_8/8!=256\cdot255/(30\cdot40320)=17/315$.
+33. $B_3(x)=x^3-3x^2/2+x/2$. Substitusi $1-x$ dan pengumpulan koefisien menghasilkan $-x^3+3x^2/2-x/2=-B_3(x)$.
+34. $B_4(0)=B_4(1)=-1/30$. Di setengah, $1/16-1/4+1/4-1/30=7/240$.
+35. $B_4'=4B_3$, sehingga integral $(B_4(1)-B_4(0))/4=0$.
+36. Fungsi pembangkit selisih adalah $ze^{xz}$. Koefisien $z^n/n!$ di kanan ialah $nx^{n-1}$ untuk $n\geq1$, membuktikan identitas.
+37. Jumlah dari satu sampai $N$ sama dengan nol sampai $N$ untuk pangkat dua. Faulhaber memberi $[B_3(N+1)-B_3(0)]/3=N(N+1)(2N+1)/6$.
+38. $B_5(x)=x^5-5x^4/2+5x^3/3-x/6$. Maka jumlah $[B_5(N)-B_5(0)]/5=N^5/5-N^4/2+N^3/3-N/30$.
+
+##### Euler–Maclaurin
+
+39. Jumlah yang dimaksud $j=2,\ldots,6$ memakai $a=2,b=7$. Integral $(49-4)/2=45/2$, koreksi $B_1(7-2)=-5/2$. Semua beda turunan lebih tinggi nol dan sisa orde dua nol, hasil 20.
+40. Ambil $m=4$; integral $N^4/4$, koreksi $-N^3/2$, suku kedua $(3N^2)/12=N^2/4$. Suku ganjil tinggi nol, suku keempat beda turunan ketiga konstan nol, sisa nol. Hasil $N^2(N-1)^2/4$.
+41. Integrasi parsial pada $[j,j+1]$: batas $(t-j-1/2)g(t)$ bernilai $g(j+1)/2-(-g(j)/2)$, dikurangi integral $g$.
+42. $\int_0^1(s^2-s+1/6)\,ds=1/3-1/2+1/6=0$. Minimum di setengah bernilai $-1/12$, maksimum di kedua ujung $1/6$, sehingga batas absolut $1/6$.
+43. Untuk $\sum_{j=a}^b g(j)$, hasil $\int_a^b g+(g(a)+g(b))/2+(g'(b)-g'(a))/12-\frac12\int_a^b\widetilde B_2g''$. Suku terakhir adalah sisa lengkap orde dua.
+44. $g''=e^{-t}$, sehingga $|R_2|\leq(1/12)\int_1^N e^{-t}\,dt=(e^{-1}-e^{-N})/12$.
+45. Integral dari nol sampai $N$ adalah $N$. Beda nilai fungsi konstanta nol, semua turunan nol; sisa nol. Tepat $N$ suku.
+46. Integral $\int_0^3t^2dt=9$. Koreksi pertama $-9/2$, kedua $(6-0)/12=1/2$, jumlah lima, sama dengan $0+1+4$. Dengan $m=3$ sisa nol.
+47. Dari translasi interval $[x,x+3]$, hasil $\int_x^{x+3}g-\frac12[g(x+3)-g(x)]+\frac1{12}[g'(x+3)-g'(x)]-\frac12\int_x^{x+3}\widetilde B_2(t-x)g''(t)\,dt$.
+48. $C^m$ hanya memastikan turunan tersedia hingga orde terbatas $m$. Bahkan bila semua orde tersedia, $\max|B_m|$ dan norma turunan orde tinggi dapat membesar dengan $m$; tidak ada batas seragam yang memastikan sisa menuju nol. Formula berhingga dan ekspansi asimtotik tidak sama dengan deret koreksi konvergen.
+
+##### Stirling
+
+49. $\ln(n!)=(n+1/2)\ln n-n+11/12+1/(12n)+\int_1^n\widetilde B_2(t)/(2t^2)\,dt$.
+50. $|\widetilde B_2|\leq1/6$, sehingga modulus integran $\leq1/(12t^2)$; integral pembanding konvergen pada $[1,\infty)$.
+51. Dari $J_m=(m-1)J_{m-2}/m$, $J_0=\pi/2,J_1=1$, ekspansi produk memberi $J_{2n}=(\pi/2)c_n$ dan $J_{2n+1}=1/[(2n+1)c_n]$. Menggunakan $J_{2n+1}=2n J_{2n-1}/(2n+1)$, diperoleh $J_{2n-1}=1/(2nc_n)$.
+52. Ketaksamaan $J_{2n+1}\leq J_{2n}\leq J_{2n-1}$ menghasilkan $2/[\pi(2n+1)]\leq c_n^2\leq1/(\pi n)$. Apit memberi $c_n\sqrt n\to1/\sqrt\pi$. Jika $n!\sim Cn^{n+1/2}e^{-n}$, masukkan ke $(2n)!\sqrt n/[4^n(n!)^2]$, hanya konstanta $\sqrt2/C$ tersisa. Maka $C=\sqrt{2\pi}$.
+53. $A(s)=s^3/3-s^2/2+s/6$; ia nol pada nol dan satu, sehingga perpanjangan periodiknya kontinu. $P(s)=s^4/12-s^3/6+s^2/12=s^2(1-s)^2/12\geq0$, dengan nilai positif di interior dan nol di ujung. Perpanjangan periodik juga kontinu.
+54. Dengan $S_{10}=\sqrt{20\pi}(10/e)^{10}$, rasio $10!/S_{10}$ antara satu dan $e^{1/120}$, yang lebih kecil dari $120/119$. Jadi galat relatif terhadap aproksimasi kurang dari $1/119$ atau sekitar $0,84\%$.
+55. Rasio logaritma menuju satu hanya menyatakan $\ln(n!)-n\ln n=o(n\ln n)$, yang masih dapat divergen besar. Agar rasio faktorial dan aproksimasi menuju satu, diperlukan selisih logaritma keduanya menuju nol. Suku $-n$, $\tfrac12\ln n$, konstanta $\tfrac12\ln(2\pi)$ dan kontrol ekor diperlukan.
+
+#### Evaluasi mandiri
+
+1. Tuliskan semua nilai logaritma $-1+i$ dan semua nilai $(-1+i)^{1/2}$.
+2. Buktikan bahwa tidak ada logaritma kontinu pada seluruh lingkaran satuan; beri satu domain yang memiliki cabang kontinu dan buktikan turunannya.
+3. Tentukan semua nilai $(-1)^{1+i}$ dan jelaskan perilaku modulusnya.
+4. Turunkan rumus jumlah $\sum_{k=1}^n\sin(kx)$ dari geometri eksponensial dan perlakukan penyebut nol.
+5. Buktikan rasio Fibonacci konvergen memakai dua subsekuens monoton, dan deduksi radius deret Fibonacci tanpa menduga dari kutub saja.
+6. Gunakan fungsi pembangkit Bernoulli untuk membuktikan rekurensi dan paritas; hitung $B_4$ dan $B_6$.
+7. Turunkan koefisien hingga pangkat lima dari $\tan z$ menggunakan identitas antara tangen dan cotangen, sertai radius.
+8. Dengan integrasi parsial periodik Bernoulli, buktikan Euler–Maclaurin orde dua dan batas sisanya; lanjutkan argumen induksi untuk orde umum.
+9. Dapatkan formula eksak $\ln(n!)$, buktikan adanya konstanta Stirling, dan tunjukkan bagaimana Wallis menentukan konstanta itu.
+10. Buktikan ketaksamaan kuat $0\lt E_n\lt 1/(12n)$, kemudian gunakan untuk memberikan faktor galat relatif Stirling pada $n=50$.
+
+#### Penyelesaian evaluasi
+
+1. Modulus $\sqrt2$ dan argumen $3\pi/4$. Logaritma $\tfrac12\ln2+i(3\pi/4+2k\pi)$. Akar kuadrat $2^{1/4}\operatorname{cis}(3\pi/8)$ dan negatifnya.
+2. Jika $L$ kontinu dan $e^{L(z)}=z$ pada lingkaran, $\operatorname{Re}L=0$ dan $\operatorname{Im}L$ argumen kontinu. Komposisi dengan $\operatorname{cis}t$ dikurangi $t$ mengambil nilai di $2\pi\mathbb Z$ dan kontinu pada interval, maka konstan. Titik awal dan akhir sama tetapi nilai argumen dituntut beda $2\pi$, kontradiksi. Bidang tanpa sumbu real negatif mempunyai argumen utama kontinu $\Theta=2\arctan(y/(|z|+x))$, maka $L=\ln|z|+i\Theta$ kontinu. Untuk $u=L(z+h)-L(z)\to0$, $h=z(e^u-1)$, sehingga turunan $(1/z)u/(e^u-1)\to1/z$.
+3. Log $-1=i(\pi+2k\pi)$. Kalikan dengan $1+i$ memberi $-(\pi+2k\pi)+i(\pi+2k\pi)$. Eksponen menghasilkan $-e^{-\pi-2k\pi}$, semua real negatif, modulus berbeda dan menuju nol untuk $k\to+\infty$ serta tak terbatas untuk $k\to-\infty$.
+4. Untuk $x\notin2\pi\mathbb Z$, jumlah eksponensial $e^{ix}(1-e^{inx})/(1-e^{ix})$. Gunakan $1-e^{it}=-2ie^{it/2}\sin(t/2)$ sehingga hasil $e^{i(n+1)x/2}\sin(nx/2)/\sin(x/2)$. Karena rasio real, bagian imajiner adalah $\sin((n+1)x/2)\sin(nx/2)/\sin(x/2)$. Untuk $x\in2\pi\mathbb Z$, setiap sinus nol.
+5. $r_{n+1}=1+1/r_n$ dan $r_1=1\lt \phi\lt 2=r_2$. Peta kuadrat iterasi $T^2(r)=(2r+1)/(r+1)$ monoton naik, selisih terhadap $r$ bertanda $1+r-r^2$, sehingga di bawah $\phi$ subsekuens meningkat dan tetap di bawah; di atas menurun dan tetap di atas. Limit subsekuens positif dan memenuhi $T^2(r)=r$; satu-satunya akar positif $\phi$. Maka rasio penuh konvergen ke $\phi$. Uji rasio deret $\sum F_n z^n$ memberi konvergensi absolut jika $\phi|z|\lt 1$, divergensi jika $\gt 1$, sehingga radius $1/\phi$.
+6. Kalikan $\sum B_kz^k/k!$ dengan $e^z-1$; koefisien orde $n+1$ untuk $n\geq1$ nol, memberi $(n+1)B_n=-\sum_{k=0}^{n-1}\binom{n+1}kB_k$. Dari $B(-z)=B(z)+z$ bentuk $B(z)+z/2$ genap, sehingga $B_1=-1/2$, ganjil lebih tinggi nol. Rekurensi memberi $B_2=1/6$, $B_4=-1/30$, $B_6=1/42$ seperti perhitungan bertahap latihan.
+7. $z\cot z=1-z^2/3-z^4/45-2z^6/945+\cdots$ dari Bernoulli. Bagi $z$ lalu gunakan $\tan z=\cot z-2\cot(2z)$. Istilah $1/z$ saling hapus. Koefisien $z$ adalah $(-1/3)(1-4)=1$, $z^3$ adalah $(-1/45)(1-16)=1/3$, $z^5$ adalah $(-2/945)(1-64)=2/15$. Berlaku pada $|z|\lt \pi/2$ karena argumen $2z$ harus berada dalam radius $\pi$. Kutub di $\pm\pi/2$ memastikan radius tidak dapat lebih besar.
+8. Pada tiap sel integrasi $\widetilde B_1g'$ memberi $(g(j)+g(j+1))/2-\int g$. Jumlahkan, lalu integrasikan dengan bagian memakai $(\widetilde B_2)'=2\widetilde B_1$; nilai batas interior saling hapus karena kontinuitas $\widetilde B_2$, nilai ujung $B_2$. Diperoleh rumus jumlah inklusif $\int g+(g(a)+g(b))/2+(g'(b)-g'(a))/12-\frac12\int\widetilde B_2g''$. Sisa absolut $\leq(1/12)\int|g''|$. Untuk orde umum, ulangi integrasi parsial menggunakan $\widetilde B_{k+1}'=(k+1)\widetilde B_k$. Nilai batas $\widetilde B_{k+1}$ sama pada semua bilangan bulat. Karena Bernoulli ganjil dengan indeks lebih dari satu nol, faktor tanda pada koreksi batas tidak mengubah rumus, dan tanda sisa menjadi $(-1)^{m+1}/m!$ untuk $\int\widetilde B_m g^{(m)}$.
+9. Untuk $g=\ln t$, substitusi ke Euler–Maclaurin orde dua memberi $\ln(n!)=(n+1/2)\ln n-n+11/12+1/(12n)+\int_1^n\widetilde B_2(t)/(2t^2)\,dt$. Konvergensi absolut integral hingga tak hingga menghasilkan konstanta $C=e^{11/12+\int_1^\infty\widetilde B_2/(2t^2)}$ sehingga $n!\sim Cn^{n+1/2}e^{-n}$. Dari Wallis atau apit $J_{2n+1}\leq J_{2n}\leq J_{2n-1}$, $\sqrt n(2n)!/[4^n(n!)^2]\to1/\sqrt\pi$. Menggunakan aproksimasi faktorial dalam limit ini memberi $\sqrt2/C$, sehingga $C=\sqrt{2\pi}$.
+10. $E_n=1/(12n)-I_n$. Integrasi parsial dua kali pada sel integer, dengan primitif periodik $A(s)=s(s-1)(2s-1)/6$ dan $P(s)=s^2(1-s)^2/12$, keduanya nol di ujung bilangan bulat, memberi $I_n=3\int_n^\infty P(t)/t^4\,dt\gt 0$. Karena $\widetilde B_2(t)\leq1/6$ dengan ketaksamaan ketat di interior sel, $I_n\lt 1/(12n)$. Maka $0\lt E_n\lt 1/(12n)$. Untuk $n=50$, rasio faktorial terhadap Stirling dasar berada antara satu dan $e^{1/600}\lt 600/599$, sehingga galat relatif terhadap aproksimasi lebih kecil dari $1/599$ (sekitar $0,167\%$).
+
+#### Referensi dan batas materi
+
+- [R4] Michael Spivak, *Calculus*, edisi keempat, Ch27 hlm. 563–567 (fungsi kompleks dan hambatan analitik), 569–572 latihan 7–15 (eksponensial, log multivalued, pangkat, pecahan parsial arctangen, jumlah trigonometri, Fibonacci), 572–575 latihan 16–17 (Bernoulli, cotangen/tangen, operator perbedaan dan jumlah pangkat), 575–578 latihan 18–19 (polinomial Bernoulli periodik, Euler–Maclaurin, Stirling, sisa dan batas). Bukti Euler–Maclaurin di sini memakai integrasi parsial per sel alih-alih rangkaian sisa Taylor; keduanya memberikan identitas yang sama. Radius pembangkit Bernoulli memakai hasil analitik kompleks yang dinyatakan sebelumnya, tidak diklaim terbukti hanya dari rekurensi. Normalisasi Stirling diberikan dari apit integral Wallis dan batas galat dari dua primitif periodik.
+- [R7] Richard Courant dan Herbert Robbins, direvisi Ian Stewart, *What Is Mathematics?*, edisi 2, Supplement VIII §2–3 hlm. 472–482. Hlm. 472 memberi gambaran skala pertama $\ln n!$; hlm. 477–479 menekankan Euler melalui manipulasi formal belum menjadi pembuktian sampai eksponensial kompleks ditetapkan, serta hubungan radius Taylor dengan singularitas kompleks. Di sini operasi deret kompleks didasarkan pada konvergensi absolut yang telah dibuktikan di unit sebelumnya, dan Wallis digunakan dengan pembuktian integral independen. Pembahasan produk Euler dan zeta sudah ditangani di unit CII13, bukan diduplikasi sebagai unit baru.
+- Nama Bernoulli, konvensi $B_1=-1/2$, dan notasi jumlah setengah terbuka dipertahankan konsisten. Hukum pangkat dan klaim konvergensi untuk orde Euler–Maclaurin tak hingga dibatasi dengan hipotesis yang diperlukan. Semua contoh, latihan, serta penyelesaian disusun mandiri.
+
+### CII 20.1 C — Evaluasi deret kompleks, cabang fungsi, dan asimtotik
+
+Di bidang kompleks, disk konvergensi menggantikan interval terbuka deret pangkat real. Fungsi logaritma membutuhkan pemilihan cabang, sedangkan deret pangkat yang konvergen dapat dijumlahkan dan diturunkan dengan kontrol seragam pada setiap disk kompak di interior. Bagian terakhir mempertemukan deret dengan aproksimasi jumlah berhingga melalui bilangan Bernoulli dan rumus Stirling.
+
+#### 1. Petunjuk
+
+Pada setiap pertanyaan, tentukan terlebih dahulu domain dan jenis representasi yang digunakan. Bedakan kesetaraan fungsi, deret formal, deret konvergen, dan ekspansi asimtotik. Untuk pernyataan limit, nyatakan variabel yang menuju tak hingga.
+
+#### 2. Soal utama
+
+##### A — Deret pangkat kompleks
+
+**A1.** Tentukan radius konvergensi $\sum_{n=0}^\infty z^n/3^n$ dan jumlahnya di interior disk.
+
+**A2.** Tentukan radius konvergensi $\sum_{n=1}^\infty n!z^n$.
+
+**A3.** Hitung deret turunan dari $\sum_{n=0}^\infty z^{2n}$ di $|z|\lt1$.
+
+**A4.** Tentukan koefisien $z^4$ pada $e^z\cos z$.
+
+**A5.** Kembangkan $1/(3-z)$ di sekitar $z=1$, dan tentukan radius.
+
+**A6.** Buktikan bahwa $\sum_{n=1}^\infty z^n/n^2$ konvergen seragam pada disk tertutup satuan. Apakah hasil tersebut otomatis menjamin konvergensi seragam deret turunan pada seluruh disk tertutup?
+
+##### B — Fungsi kompleks elementer
+
+**B1.** Hitung $e^{2+i\pi/3}$.
+
+**B2.** Selesaikan $e^z=-3$ untuk seluruh $z\in\mathbb C$.
+
+**B3.** Tentukan nol kompleks fungsi $\sin z$ dengan memakai representasi eksponensial.
+
+**B4.** Tentukan semua nilai logaritma kompleks dari $-2i$.
+
+**B5.** Tentukan semua nilai $i^i$ melalui logaritma multivalued.
+
+**B6.** Tunjukkan dengan sebuah contoh bahwa identitas $\operatorname{Log}(zw)=\operatorname{Log}z+\operatorname{Log}w$ tidak berlaku secara global untuk cabang argumen utama.
+
+##### C — Fungsi pembangkit dan bilangan Bernoulli
+
+**C1.** Definisikan $a_0=1,a_1=2$ dan $a_{n+2}=a_{n+1}+a_n$. Temukan fungsi pembangkit $A(z)=\sum_{n=0}^\infty a_nz^n$.
+
+**C2.** Hitung $\sum_{k=0}^5 e^{ik\pi/3}$. Jelaskan apakah rumus geometri tersebut juga dapat langsung dipakai dalam kasus rasio satu.
+
+**C3.** Turunkan $B_0,B_1,B_2$ dari definisi fungsi pembangkit Bernoulli
+
+```math
+\frac{z}{e^z-1}=\sum_{n=0}^{\infty}B_n\frac{z^n}{n!}.
+```
+
+**C4.** Buktikan bahwa $B_{2m+1}=0$ untuk $m\ge1$ menggunakan simetri fungsi pembangkit.
+
+**C5.** Dengan definisi polinomial Bernoulli melalui $ze^{xz}/(e^z-1)$, tentukan $B_2(x)$ dan buktikan $B_2'(x)=2 B_1(x)$.
+
+**C6.** Gunakan selisih hingga polinomial $B_3(x)$ untuk menghitung $\sum_{k=1}^{n}k^2$.
+
+##### D — Euler–Maclaurin dan Stirling
+
+**D1.** Terapkan Euler–Maclaurin dengan koreksi turunan pertama pada $f(x)=x^2$ di $[0,3]$ dan bandingkan dengan jumlah langsung.
+
+**D2.** Untuk $f(x)=x^4$, gunakan koreksi turunan pertama dan ketiga pada $[1,3]$. Tunjukkan jumlah tepat.
+
+**D3.** Jelaskan mengapa batas galat Euler–Maclaurin yang memuat integral turunan orde tinggi membutuhkan keberadaan dan integrabilitas turunan tersebut.
+
+**D4.** Dari rumus Stirling $n!\sim\sqrt{2\pi n}(n/e)^n$, tentukan limit $n!e^n/(n^n\sqrt n)$.
+
+**D5.** Gunakan Stirling untuk menentukan ekuivalensi asimtotik $\binom{2n}{n}$.
+
+**D6.** Berikan dua barisan positif $a_n,b_n$ dengan $a_n\sim b_n$ tetapi $a_n-b_n\to\infty$. Apa yang sebenarnya dijamin oleh notasi $\sim$?
+
+#### 3. Tantangan opsional
+
+**T1.** Deret $\sum z^n/n^2$ dari A6 mendefinisikan fungsi kontinu pada disk tertutup. Buktikan turunan dalam disk adalah $-\log(1-z)/z$ dengan nilai terisi di origin, dan tunjukkan turunan tidak memiliki limit berhingga ketika $z\to1$ sepanjang sumbu real dari kiri.
+
+**T2.** Jika $F_n$ ialah deret Fibonacci dengan $F_0=0,F_1=1$, gunakan faktorisasi fungsi pembangkit untuk memperoleh rumus eksplisit $F_n$. Nyatakan radius konvergensi.
+
+**T3.** Buktikan identitas $B_n(x+1)-B_n(x)=n x^{n-1}$ untuk $n\ge1$ dari fungsi pembangkit. Kemudian turunkan Faulhaber umum untuk $\sum_{k=0}^{m-1}k^r$, $r\ge1$.
+
+**T4.** Dengan Stirling, turunkan limit
+
+```math
+\lim_{n\to\infty}\frac{4^n(n!)^2}{(2n)!\sqrt n}.
+```
+
+Jelaskan mengapa kontradiksi dengan nilai Wallis akan berarti salah satu bukti atau normalisasi konstanta perlu diperiksa, bukan bahwa dua hasil asimtotik yang valid dapat memberi dua limit berbeda.
+
+#### 4. Pembahasan A
+
+**A1.** Deret geometri mempunyai rasio $z/3$. Konvergensi mutlak terjadi saat $|z|\lt3$. Jumlahnya
+
+```math
+\frac{1}{1-z/3}=\frac3{3-z}.
+```
+
+Di lingkaran batas $|z|=3$, suku tidak menuju nol. Radiusnya $R=3$.
+
+**A2.** Untuk $z\ne0$, perbandingan modulus suku bertetangga ialah $(n+1)|z|\to\infty$. Suku tidak menuju nol. Konvergensi hanya di origin, sehingga radius nol.
+
+**A3.** Pada setiap disk kompak interior, operasi turunan per suku dijamin. Maka
+
+```math
+\sum_{n=1}^\infty2nz^{2n-1}=\frac{2z}{(1-z^2)^2}.
+```
+
+Persamaan kanan diperoleh dengan mendiferensialkan jumlah geometri $1/(1-z^2)$.
+
+**A4.** Gunakan koefisien Cauchy product. Kontribusi ke $z^4$ dari $(n,m)=(4,0),(2,2),(0,4)$, dengan koefisien kosinus berturut-turut $1,-1/2!,1/4!$.
+
+```math
+[z^4]e^z\cos z=\frac1{24}-\frac1{4}+\frac1{24}=-\frac16.
+```
+
+**A5.** Tulis $w=z-1$. Lalu $3-z=2-w$. Dengan demikian
+
+```math
+\frac1{3-z}=\sum_{n=0}^\infty\frac{(z-1)^n}{2^{n+1}},\qquad |z-1|\lt2.
+```
+
+Radius $2$; titik singular $z=3$ berada tepat pada lingkaran batas ini.
+
+**A6.** Modulus setiap suku pada disk tertutup satuan tidak melebihi $1/n^2$. Deret mayoran konvergen, sehingga M-test menjamin konvergensi seragam. Deret turunan $\sum z^{n-1}/n$ gagal konvergen di $z=1$ karena menjadi deret harmonik. Jadi hasil mengenai deret semula tidak otomatis berlaku pada batas untuk turunannya.
+
+#### 5. Pembahasan B
+
+**B1.** Eksponensial kompleks memisahkan modulus real dan sudut imajiner.
+
+```math
+e^{2+i\pi/3}=e^2\left(\frac12+i\frac{\sqrt3}{2}\right).
+```
+
+**B2.** Tulis $z=x+iy$. Syarat modulus meminta $e^x=3$, sehingga $x=\log3$. Bagian sudut meminta $y=\pi+2k\pi$. Jadi
+
+```math
+z=\log3+i(2k+1)\pi,\qquad k\in\mathbb Z.
+```
+
+**B3.** Karena $\sin z=(e^{iz}-e^{-iz})/(2i)$, persamaan $\sin z=0$ setara dengan $e^{2iz}=1$. Tulis $z=x+iy$. Modul $e^{-2y}$ harus satu, sehingga $y=0$. Sudut $2x$ harus kelipatan $2\pi$. Akar tepat $z=k\pi$.
+
+**B4.** Argumen $-2i$ ialah $-\pi/2$ modulo $2\pi$. Semua nilai logaritma adalah
+
+```math
+\log2+i(-\pi/2+2k\pi),\qquad k\in\mathbb Z.
+```
+
+**B5.** Semua logaritma $i$ adalah $i(\pi/2+2k\pi)$. Dengan definisi pangkat melalui eksponensial logaritma,
+
+```math
+i^i=\exp\big(i\cdot i(\pi/2+2k\pi)\big)=e^{-\pi/2-2k\pi},\quad k\in\mathbb Z.
+```
+
+Semua nilai ini real positif, tetapi bukan satu nilai tunggal tanpa pilihan cabang.
+
+**B6.** Ambil $z=w=e^{3\pi i/4}$ pada domain argumen utama $(-\pi,\pi)$. Jumlah log adalah $3\pi i/2$. Produk $zw=e^{3\pi i/2}=-i$, sehingga log utama produk ialah $-\pi i/2$. Kedua hasil berbeda $2\pi i$. Semua titik contoh berada pada domain utama, jadi masalahnya bukan sekadar nilai yang tak terdefinisi.
+
+#### 6. Pembahasan C
+
+**C1.** Kalikan fungsi pembangkit sehingga relasi rekurens membatalkan koefisien mulai orde dua.
+
+```math
+(1-z-z^2)A(z)=1+z.
+```
+
+Dengan demikian $A(z)=(1+z)/(1-z-z^2)$. Sebagai deret konvergen, identitas berlaku cukup dekat origin; juga dapat dibaca sebagai identitas deret formal tanpa syarat numerik.
+
+**C2.** Rasio $q=e^{i\pi/3}\ne1$, tetapi $q^6=1$. Rumus geometri memberi
+
+```math
+\sum_{k=0}^{5}q^k=\frac{1-q^6}{1-q}=0.
+```
+
+Bila $q=1$, pembagian tidak sah dan jumlah harus dihitung langsung, yaitu enam.
+
+**C3.** Kalikan deret Bernoulli dengan $(e^z-1)/z=1+z/2+z^2/6+\cdots$. Hasil kali identik satu. Koefisien konstanta $B_0=1$. Koefisien $z$ memberi $B_1+1/2=0$. Koefisien $z^2$ memberi
+
+```math
+\frac{B_2}{2}+ \frac{B_1}{2}+\frac16=0.
+```
+
+Jadi $B_1=-1/2$ dan $B_2=1/6$.
+
+**C4.** Fungsi $H(z)=z/(e^z-1)+z/2$ genap, sebab
+
+```math
+H(-z)=\frac{-z}{e^{-z}-1}-\frac z2
+=\frac{ze^z}{e^z-1}-\frac z2=H(z).
+```
+
+Keunikan koefisien menunjukkan semua koefisien orde ganjil pada $H$ nol. Suku $z/2$ membatalkan $B_1=-1/2$, sedangkan orde ganjil lebih tinggi sama dengan deret asal, sehingga semuanya nol.
+
+**C5.** Ambil koefisien dengan mengalikan fungsi pembangkit Bernoulli dan $e^{xz}$. Diperoleh
+
+```math
+B_1(x)=x-\frac12,\qquad B_2(x)=x^2-x+\frac16.
+```
+
+Turunan $B_2$ ialah $2x-1=2B_1(x)$.
+
+**C6.** Dari perkalian deret, $B_3(x)=x^3-\tfrac32 x^2+\tfrac12 x$. Hitung
+
+```math
+B_3(x+1)-B_3(x)=3x^2.
+```
+
+Jumlahkan untuk $x=1,\ldots,n$. Semua suku tengah hilang.
+
+```math
+\sum_{k=1}^{n}k^2=\frac{B_3(n+1)-B_3(1)}3
+=\frac{n(n+1)(2n+1)}6.
+```
+
+#### 7. Pembahasan D
+
+**D1.** Euler–Maclaurin untuk jumlah tertutup dengan koreksi pertama adalah
+
+```math
+\sum_{k=a}^b f(k)
+=\int_a^b f(x)\,dx+\frac{f(a)+f(b)}2+\frac{1}{12}(f'(b)-f'(a))+R.
+```
+
+Untuk polinomial kuadrat, koreksi tersebut tepat karena turunan yang lebih tinggi hilang dan galat integral periodik bernilai nol. Di $[0,3]$ hasilnya $9+9/2+6/12=14$, sama dengan $0+1+4+9$.
+
+**D2.** Suku koreksi ketiga memakai $B_4/4!=-1/720$. Integral $\int_1^3 x^4dx=242/5$, suku ujung $(1+81)/2=41$, koreksi pertama $(108-4)/12=26/3$ dan ketiga $-(72-24)/720=-1/15$.
+
+```math
+\frac{242}{5}+41+\frac{26}{3}-\frac1{15}=98.
+```
+
+Jumlah langsung $1+16+81=98$. Suku lebih tinggi hilang bagi polinomial ini.
+
+**D3.** Galat berasal dari integral fungsi Bernoulli periodik dikalikan turunan tertentu, diperoleh melalui integrasi parsial. Jika turunan tersebut belum ada atau tidak dapat diintegralkan pada interval, formula galat tidak otomatis sah. Polinomial tidak menghadapi kesulitan ini, tetapi fungsi bersudut tajam dapat melanggar hipotesis.
+
+**D4.** Substitusi bentuk asimtotik memberikan
+
+```math
+\frac{n!e^n}{n^n\sqrt n}\to\sqrt{2\pi}.
+```
+
+**D5.** Substitusi Stirling pada pembilang dan penyebut.
+
+```math
+\binom{2n}{n}
+\sim\frac{\sqrt{4\pi n}(2n/e)^{2n}}{2\pi n(n/e)^{2n}}
+=\frac{4^n}{\sqrt{\pi n}}.
+```
+
+Ini kesetaraan asimtotik relatif, bukan persamaan tepat setiap $n$.
+
+**D6.** Ambil $a_n=n^2+n$ dan $b_n=n^2$. Rasio $a_n/b_n=1+1/n\to1$, tetapi selisihnya $n\to\infty$. Notasi $\sim$ memang menyatakan rasio menuju satu, bukan galat absolut menuju nol.
+
+#### 8. Pembahasan tantangan
+
+**T1.** Di disk interior, diferensiasi per suku sah.
+
+```math
+F'(z)=\sum_{n=1}^\infty\frac{z^{n-1}}n
+=-\frac{\log(1-z)}z.
+```
+
+Log di sini adalah cabang analitik yang diperoleh dengan mengintegrasikan deret geometri dan bernilai nol di $z=0$ untuk $\log(1-z)$. Karena $-\log(1-z)=z+O(z^2)$, nilai terisi di origin ialah $1$.
+
+Untuk $z=x$ real dan $x\uparrow1$, pembilang $-\log(1-x)\to\infty$, sedangkan penyebut menuju satu. Jadi turunan tidak meluas secara kontinu hingga titik batas itu, walaupun $F$ sendiri kontinu di sana.
+
+**T2.** Fungsi pembangkit memenuhi $F(z)=z/(1-z-z^2)$. Definisikan $\alpha=(1+\sqrt5)/2$ dan $\beta=(1-\sqrt5)/2$. Karena $\alpha+\beta=1$ dan $\alpha\beta=-1$,
+
+```math
+F(z)=\frac{1}{\alpha-\beta}\left(\frac{1}{1-\alpha z}-\frac{1}{1-\beta z}\right).
+```
+
+Koefisien deret geometri memberi
+
+```math
+F_n=\frac{\alpha^n-\beta^n}{\sqrt5}.
+```
+
+Radius $1/\alpha=(\sqrt5-1)/2$, karena $|\alpha|\gt|\beta|$ dan suku dominan tidak dibatalkan.
+
+**T3.** Selisih fungsi pembangkit polinomial Bernoulli adalah
+
+```math
+\frac{ze^{(x+1)z}}{e^z-1}-\frac{ze^{xz}}{e^z-1}=ze^{xz}.
+```
+
+Koefisien $z^n/n!$ ruas kanan adalah $n x^{n-1}$. Untuk $n=r+1$, jumlahkan selisih pada $x=0,1,\ldots,m-1$.
+
+```math
+\sum_{k=0}^{m-1}k^r=\frac{B_{r+1}(m)-B_{r+1}(0)}{r+1}.
+```
+
+Dengan cara ini formula jumlah pangkat diperoleh dari identitas polinomial, bukan asumsi konvergensi ekspansi tak hingga pada titik batas.
+
+**T4.** Dari D5,
+
+```math
+\frac{4^n(n!)^2}{(2n)!\sqrt n}
+=\frac{4^n}{\binom{2n}{n}\sqrt n}\to\sqrt\pi.
+```
+
+Hasil tersebut sesuai dengan normalisasi Wallis yang dipakai dalam pembuktian konstanta Stirling. Limit suatu barisan, bila ada, unik; ketidaksesuaian menandakan kesalahan di salah satu langkah, bukan adanya dua limit benar.
+
+#### 9. Gerbang penguasaan dan sumber
+
+Lulus bila pembaca mampu menjelaskan domain konvergensi, operasi interior, cabang logaritma, koefisien fungsi pembangkit, pembuktian identitas Bernoulli dan perbedaan galat absolut dari asimtotik relatif.
+
+Rujukan: Spivak, *Calculus*, edisi keempat, Ch27 hlm.555–578; Courant–Robbins, *What Is Mathematics?*, edisi kedua, VIII Supplement §§2–3 hlm.469–482. Keluarga soal mencakup deret kompleks, cabang, fungsi pembangkit, bilangan Bernoulli, Euler–Maclaurin dan normalisasi Stirling. Seluruh soal dan solusi disusun orisinal.
+
+### Persamaan diferensial orde pertama
+
+Dalam kalkulus sebelumnya, kita sering diberi fungsi lalu mencari turunannya. Persamaan diferensial membalik persoalan itu: hubungan antara fungsi dan turunannya diketahui, tetapi fungsi yang memenuhinya perlu ditentukan.
+
+Banyak besaran yang berubah terhadap waktu dapat dijelaskan dengan cara ini. Kita mulai dari persamaan skalar orde pertama, bukan sistem banyak variabel.
+
+#### 1. Definisi, klasifikasi dan verifikasi solusi
+
+##### Apa yang disebut persamaan diferensial?
+
+Persamaan diferensial adalah persamaan yang melibatkan fungsi tak diketahui beserta satu atau lebih turunannya.
+
+Contoh:
+
+```math
+y'(t)=3y(t).
+```
+
+Kita mencari fungsi real $y$ pada suatu interval, bukan sekadar satu nilai bilangan. Misalnya $y(t)=e^{3t}$ memenuhi persamaan karena turunannya $3e^{3t}=3y(t)$.
+
+Istilah *diferensial* merujuk pada perbedaan atau perubahan. Persamaan diferensial menyatakan hukum perubahan dari besaran tak diketahui.
+
+##### Persamaan biasa dan parsial
+
+Dalam persamaan diferensial biasa (*ordinary differential equation*, ODE), fungsi tak diketahui bergantung pada satu variabel bebas dan turunannya adalah turunan biasa.
+
+Contoh $y''(t)+2y'(t)-y(t)=0$.
+
+Dalam persamaan diferensial parsial (*partial differential equation*, PDE), fungsi tak diketahui bergantung pada beberapa variabel bebas; persamaan melibatkan turunan parsial. Contoh $u_t=u_{xx}$ untuk $u(x,t)$.
+
+Persamaan skalar berarti hanya satu fungsi keluaran yang sedang dicari. Sistem persamaan diferensial melibatkan beberapa fungsi keluaran sekaligus dan dibahas kemudian.
+
+##### Orde dan derajat
+
+Orde adalah tingkat turunan tertinggi yang benar-benar muncul dalam persamaan.
+
+- $y'+y^2=0$ berorde satu.
+- $y''+y'=t$ berorde dua.
+- $(y^{(3)})^2+y=0$ berorde tiga.
+
+Derajat, bila persamaan berbentuk polinomial dalam turunan-turunannya, adalah pangkat tertinggi dari turunan orde tertinggi dalam bentuk polinomial tersebut.
+
+Persamaan $(y'')^3+y'=0$ berorde dua dan berderajat tiga.
+
+Untuk $\sin(y')=y$, orde satu, tetapi derajat polinomial dalam turunan tidak terdefinisi secara langsung. Menghilangkan fungsi nonlinear melalui transformasi yang mengubah himpunan solusi tidak boleh dianggap sekadar perubahan bentuk yang selalu ekuivalen. Misalnya menguadratkan persamaan akar dapat menambah solusi yang tidak memenuhi tanda awal.
+
+##### Persamaan linear
+
+ODE skalar linear orde $n$ berbentuk
+
+```math
+a_n(t)y^{(n)}+\cdots+a_1(t)y'+a_0(t)y=b(t).
+```
+
+Koefisien dan ruas kanan hanya bergantung pada variabel bebas. Fungsi tak diketahui dan turunannya muncul berpangkat satu tanpa dikalikan satu sama lain.
+
+Pada interval kerja, koefisien turunan tertinggi $a_n(t)$ harus tidak nol jika kita ingin memakai bentuk standar yang telah dibagi olehnya.
+
+Contoh $t^2y''+(1+t)y'+y=\cos t$ linear orde dua pada interval tidak memuat nol.
+
+Persamaan $(y')^2+y=0$, $y'+\sin y=t$ dan $yy'=1$ nonlinear, walaupun masing-masing berorde satu.
+
+Kata *linear* berasal dari Latin *linea*, garis. Dalam konteks persamaan, ia merujuk pada linearitas operator terhadap fungsi $y$, bukan bahwa grafik solusi pasti garis lurus.
+
+Persamaan linear disebut homogen bila ruas kanan nol. Persamaan linear tak homogen memiliki ruas kanan bukan identik nol.
+
+##### Verifikasi, keluarga solusi dan masalah nilai awal
+
+Solusi pada interval $I$ adalah fungsi dengan regularitas yang dibutuhkan dan memenuhi persamaan pada setiap titik interval.
+
+Untuk $y'+2y=0$, keluarga $y=Ce^{-2t}$ memenuhi persamaan untuk setiap konstanta real $C$. Diferensiasi memberi $y'=-2Ce^{-2t}$.
+
+Jika ditambahkan syarat $y(0)=5$, kita mempunyai masalah nilai awal (*initial value problem*, IVP). Substitusi $t=0$ menunjukkan $C=5$.
+
+Ingat bahwa penyelesaian persamaan diferensial dan pembuktian bahwa **semua** solusi telah ditemukan adalah dua hal berbeda.
+
+Sebagai contoh, $y(t)=\sin t$ memenuhi $(y')^2+y^2=1$ karena $\cos^2 t+\sin^2t=1$. Tetapi $y(t)=1$ dan $y(t)=\cos t$ juga memenuhi. Persamaan ini nonlinear; satu solusi terverifikasi tidak memberi dasar untuk mengklaim solusi unik.
+
+##### Domain dan pembagian
+
+Pertimbangkan $t y'+y=2$.
+
+Untuk $t\ne0$, kita dapat membaginya dengan $t$. Tetapi di $t=0$, persamaan asli masih mempunyai makna: ia mengharuskan $y(0)=2$ jika solusi melintasi nol dan terdiferensialkan di sana.
+
+Setelah pembagian, titik nol hilang dari domain. Karena itu solusi pada interval $(0,\infty)$ dan $(-\infty,0)$ perlu dipertimbangkan terpisah, dan kelanjutan ke nol memerlukan pemeriksaan persamaan asal.
+
+#### 2. Persamaan terpisahkan, otonom dan solusi kesetimbangan
+
+##### Definisi dan pembuktian metode
+
+Persamaan orde pertama terpisahkan memiliki bentuk
+
+```math
+y'=p(t)q(y).
+```
+
+Jika $q(y(t))\ne0$ pada interval kerja, definisikan primitif $Q(y)$ dengan $Q'(y)=1/q(y)$ pada cabang terkait, dan primitif $P(t)$ dengan $P'=p$.
+
+Aturan rantai memberi
+
+```math
+\frac{d}{dt}Q(y(t))=\frac{y'(t)}{q(y(t))}=p(t).
+```
+
+Integrasi menghasilkan
+
+```math
+Q(y(t))=P(t)+C.
+```
+
+Notasi $dy/q(y)=p(t)\,dt$ adalah cara ringkas untuk menunjukkan identitas yang dibenarkan oleh aturan rantai ini. Kita tidak memperlakukan simbol diferensial sebagai pecahan bebas tanpa alasan.
+
+Bila relasi implisit dapat dibalik pada cabang yang dipilih, kita memperoleh solusi eksplisit. Jika tidak, relasi implisit masih dapat mendefinisikan solusi pada bagian yang sesuai.
+
+##### Contoh: pertumbuhan atau peluruhan
+
+Misalkan $y'=\alpha y$ dengan $\alpha$ real konstan.
+
+Untuk solusi bukan nol pada interval kerja, bagi dengan $y$ dan gunakan primitif $1/y$:
+
+```math
+\ln|y(t)|=\alpha t+K.
+```
+
+Eksponensiasi memberi $|y(t)|=e^K e^{\alpha t}$. Karena solusi kontinu dan tidak melalui nol pada interval ini, tandanya tetap. Serap tanda ke konstanta $C\ne0$:
+
+```math
+y(t)=Ce^{\alpha t}.
+```
+
+Solusi $y=0$ hilang saat kita membagi oleh $y$, sehingga harus diperiksa terpisah. Ia memang memenuhi persamaan. Akibatnya keluarga lengkap adalah $Ce^{\alpha t}$ untuk seluruh $C\in\mathbb R$.
+
+Bukti kelengkapan bisa diberikan tanpa membagi: $(e^{-\alpha t}y)'=0$, sehingga hasil kali ini konstan pada interval. Ini juga menunjukkan solusi nilai awal unik, termasuk ketika nilai awal nol.
+
+Jika $\alpha\lt 0$, solusi bukan nol mengecil besar mutlaknya menuju nol untuk $t\to+\infty$. Jika $\alpha\gt 0$, besar mutlaknya meningkat. Jika $\alpha=0$, solusi konstan.
+
+Untuk syarat $y(t_0)=y_0$, gunakan bentuk
+
+```math
+y(t)=y_0 e^{\alpha(t-t_0)}.
+```
+
+##### Persamaan otonom dan kesetimbangan
+
+Persamaan otonom orde pertama berbentuk $y'=q(y)$: ruas kanan tidak bergantung secara eksplisit pada waktu.
+
+Kata *otonom* berasal dari Yunani *autos* (sendiri) dan *nomos* (aturan). Hukum laju perubahan bergantung pada keadaan, bukan langsung pada jam.
+
+Jika $q(y_*)=0$, fungsi konstan $y(t)=y_*$ adalah solusi kesetimbangan. Ia harus dicatat sebelum membagi dengan $q(y)$.
+
+Contoh
+
+```math
+y'=y(1-y).
+```
+
+Ada dua fungsi kesetimbangan, $y=0$ dan $y=1$.
+
+Pada cabang selain keduanya, pecahan parsial memberi
+
+```math
+\frac1{y(1-y)}=\frac1y+\frac1{1-y}.
+```
+
+Maka
+
+```math
+\ln\left|\frac{y}{1-y}\right|=t+C.
+```
+
+Serap tanda ke konstanta rasio, lalu selesaikan untuk $y$. Untuk cabang nonkesetimbangan,
+
+```math
+y(t)=\frac1{1+K e^{-t}},
+```
+
+dengan konstanta real $K\ne0$ dan interval tidak memuat nol penyebut. Nilai $K=0$ memberikan kesetimbangan $y=1$, sedangkan kesetimbangan nol perlu ditambahkan secara terpisah.
+
+Jika $y(t_0)=y_0$ dan $y_0\ne0$, kita dapat menulis
+
+```math
+y(t)=\frac1{1+(1/y_0-1)e^{-(t-t_0)}}.
+```
+
+Bila $0\lt y_0\lt 1$, solusi meningkat menuju 1. Bila $y_0\gt 1$, ia menurun menuju 1 saat $t$ meningkat. Penyebut harus diperiksa jika kita memperpanjang solusi ke waktu lampau. Untuk $y_0\lt 0$, penyebut dapat mencapai nol pada waktu hingga.
+
+##### Kelestarian cabang dan ketunggalan
+
+Bila $q$ kontinu terdiferensialkan dekat $y_*$, dan $q(y_*)=0$, solusi yang melalui $y_*$ tidak dapat meninggalkan kesetimbangan pada lingkungan waktu kecil.
+
+Buktinya: untuk solusi $y(t_0)=y_*$, teorema nilai rata-rata memberi $|q(y)-q(y_*)|\le L|y-y_*|$ dalam lingkungan nilai dengan turunan $q'$ terbatas oleh $L$.
+
+Pada interval kecil $|t-t_0|\le\delta$ yang solusinya tetap di lingkungan nilai tersebut, definisikan $M=\max |y(t)-y_*|$. Integrasi ODE memberi $|y(t)-y_*|\le L\delta M$, sehingga $M\le L\delta M$. Pilih $\delta$ dengan $L\delta\lt 1$, maka $M=0$.
+
+Jika dua solusi otonom $y_1,y_2$ memiliki nilai awal yang sama dan $q'$ terbatas di sekitar nilai bersama, argumen identik untuk $|y_1-y_2|$ membuktikan ketunggalan lokal. Dengan pengulangan pada interval pertemuan, solusi tidak dapat berpindah bebas dari satu cabang ke cabang lain selama kondisi tersebut berlaku.
+
+Tetapi untuk $y'=2\sqrt{|y|}$, ruas kanan tidak mempunyai turunan terbatas dekat nol. Dua solusi IVP $y(0)=0$ pada $t\ge0$ adalah
+
+```math
+y(t)=0,\qquad y(t)=t^2.
+```
+
+Lebih umum, untuk setiap $T\ge0$, solusi dapat tetap nol sampai $T$, kemudian menjadi $(t-T)^2$. Kedua bagian menyambung dengan turunan nol pada $T$.
+
+Maka pemisahan harus memperhatikan akar $q$, kontinuitas, dan kemungkinan penggabungan cabang. Ketunggalan tidak boleh diasumsikan dari bentuk simbol saja.
+
+##### Contoh interval maksimal
+
+Selesaikan $y'=y^2$, $y(0)=1$.
+
+Di cabang bukan nol,
+
+```math
+-\frac1y=t+C.
+```
+
+Syarat awal memberi $C=-1$, sehingga $y=1/(1-t)$. Interval maksimal yang memuat nol adalah $(-\infty,1)$. Di $t=1$, fungsi divergen dan tidak dapat dilanjutkan sebagai solusi real berhingga.
+
+Walaupun ekspresi juga terdefinisi pada $(1,\infty)$, potongan itu bukan kelanjutan melalui singularitas.
+
+#### 3. Persamaan linear orde pertama dan faktor integral
+
+##### Bentuk standar
+
+Pada interval $I$ dengan $a(t)\ne0$, persamaan $a(t)y'+b(t)y=c(t)$ dapat dibagi oleh $a(t)$ menjadi
+
+```math
+y'+p(t)y=q(t).
+```
+
+Andaikan $p$ dan $q$ kontinu pada interval $I$.
+
+Bentuk linear ini belum tentu terpisahkan. Kita akan mengubah ruas kiri menjadi turunan satu hasil kali.
+
+##### Menurunkan faktor integral
+
+Carilah fungsi $\mu(t)\ne0$ sehingga
+
+```math
+(\mu y)'=\mu(y'+py).
+```
+
+Dari aturan hasil kali, ruas kiri $\mu y'+\mu' y$. Jadi kita membutuhkan $\mu'=p\mu$.
+
+Definisikan, untuk titik tetap $t_0\in I$,
+
+```math
+\mu(t)=\exp\left(\int_{t_0}^t p(s)\,ds\right).
+```
+
+Fungsi ini positif dan $\mu'=p\mu$. Ia disebut faktor integral (*integrating factor*) karena perkaliannya membuat persamaan dapat diintegralkan langsung.
+
+Kalikan bentuk standar dengan $\mu$:
+
+```math
+(\mu y)'=\mu q.
+```
+
+Integralkan dari $t_0$ ke $t$. Karena $\mu(t_0)=1$, untuk nilai awal $y(t_0)=y_0$ kita memperoleh
+
+```math
+\boxed{
+y(t)=\frac{y_0+\int_{t_0}^t\mu(s)q(s)\,ds}{\mu(t)}.
+}
+```
+
+Ini berlaku pada seluruh interval $I$ yang terhubung dan memenuhi kontinuitas koefisien. Penyebut $\mu(t)$ tidak pernah nol.
+
+Untuk memverifikasi, tulis $\mu(t)y(t)=y_0+\int_{t_0}^t \mu(s)q(s)ds$, lalu diferensiasi dan bagi dengan $\mu$.
+
+##### Eksistensi dan ketunggalan
+
+Rumus tersebut benar-benar mendefinisikan solusi untuk setiap nilai awal dan semua titik dalam interval, karena integral fungsi kontinu ada. Ini membuktikan eksistensi.
+
+Untuk ketunggalan, misalkan $y_1,y_2$ keduanya memenuhi ODE dengan nilai awal sama. Selisih $w=y_1-y_2$ memenuhi $w'+pw=0$ dan $w(t_0)=0$. Maka $(\mu w)'=0$, sehingga $\mu w$ konstan nol. Karena $\mu\gt 0$, diperoleh $w=0$ pada seluruh interval.
+
+Jadi solusi linear unik pada interval kontinuitas koefisien. Kita tidak memerlukan argumen pembagian dengan fungsi tak diketahui atau mengabaikan solusi kesetimbangan.
+
+##### Contoh faktor integral berubah
+
+Selesaikan
+
+```math
+y'+\frac3t y=t,\qquad t\gt 0.
+```
+
+Ambil faktor $\mu=t^3$, karena $\mu'=3t^2=(3/t)\mu$.
+
+```math
+(t^3y)'=t^4.
+```
+
+Integrasi memberi
+
+```math
+t^3y=\frac{t^5}{5}+C,\qquad
+y(t)=\frac{t^2}{5}+\frac C{t^3}.
+```
+
+Jika $y(1)=2$, maka $C=2-1/5=9/5$.
+
+Pada interval negatif, faktor positif dari definisi dapat berupa $|t|^3$, tetapi kelipatan bukan nol $t^3$ juga memenuhi aturan faktor integral di sana. Konstanta solusi pada dua interval tidak perlu sama.
+
+##### Contoh dengan integral tak elementer
+
+Untuk
+
+```math
+y'+2ty=1,\qquad y(0)=0,
+```
+
+faktor integral $e^{t^2}$ memberi
+
+```math
+y(t)=e^{-t^2}\int_0^t e^{s^2}\,ds.
+```
+
+Ini sudah merupakan solusi lengkap yang terdefinisi. Tidak diperlukan primitif elementer dari $e^{s^2}$.
+
+Diferensiasi langsung memberi $y'=-2ty+1$, dan nilai awal nol. Bentuk integral bukan tanda bahwa penyelesaian gagal.
+
+##### Koefisien yang lenyap
+
+Kembali ke $ty'+y=2$. Pada interval tidak memuat nol, solusi adalah $y=2+C/t$.
+
+Agar solusi dapat kontinu di $t=0$, konstanta pada kedua sisi harus nol, sehingga satu-satunya solusi yang kontinu melintasi nol adalah $y=2$. Persamaan asal terverifikasi di nol maupun titik lain.
+
+Teorema umum untuk bentuk standar hanya berlaku pada interval dengan koefisien kontinu; perilaku di titik singular perlu pemeriksaan tambahan.
+
+#### 4. Koefisien konstan, respons tetap dan transien
+
+##### Persamaan konstanta yang dipaksa secara tetap
+
+Pertimbangkan
+
+```math
+y'+\alpha y=\beta
+```
+
+dengan $\alpha,\beta$ konstanta real.
+
+Jika $\alpha\ne0$, terdapat solusi konstan $y_*=\beta/\alpha$. Ini kesetimbangan sistem. Letakkan $w=y-y_*$, maka $w'=-\alpha w$.
+
+Untuk nilai awal $y(t_0)=y_0$,
+
+```math
+\boxed{
+y(t)=\frac{\beta}{\alpha}
++\left(y_0-\frac{\beta}{\alpha}\right)e^{-\alpha(t-t_0)}.
+}
+```
+
+Bagian pertama adalah respons tetap, bagian kedua disebut transien karena menangkap pengaruh keadaan awal yang dapat berubah terhadap waktu.
+
+Kata *transien* berasal dari Latin *transire*, berlalu. Tetapi apakah bagian itu benar-benar berlalu bergantung pada parameter.
+
+- Jika $\alpha\gt 0$, transien menuju nol ketika $t\to+\infty$.
+- Jika $\alpha\lt 0$, transien bertumbuh kecuali koefisiennya nol.
+- Jika $\alpha=0$, rumus $\beta/\alpha$ tidak sah. Persamaan menjadi $y'=\beta$, sehingga $y=y_0+\beta(t-t_0)$.
+
+Kesetimbangan stabil asimtotik untuk $\alpha\gt 0$ dalam model ini: setiap perturbasi awal menyusut ke nol. Untuk $\alpha\lt 0$, kesetimbangan tidak stabil karena perturbasi bertambah.
+
+##### Contoh suhu ruang
+
+Misalkan suhu benda kecil $T(t)$ mengikuti model pendinginan/pemanasan
+
+```math
+T'=-k(T-T_a),\qquad k\gt 0,
+```
+
+dengan suhu lingkungan $T_a$ konstan.
+
+Jika $T_a=20$°C, $T(0)=80$°C, maka
+
+```math
+T(t)=20+60e^{-kt}.
+```
+
+Jika suhu pada $t=5$ menit adalah $50$°C, maka $50-20=60e^{-5k}$, sehingga $k=(\ln2)/5$ per menit.
+
+Konstanta waktu $\tau=1/k$ adalah waktu agar besar selisih suhu turun menjadi $1/e$ kali nilai awal. Waktu paruh untuk selisih suhu adalah $\ln2/k$, bukan $\tau$.
+
+Model ini mengasumsikan suhu lingkungan tetap dan koefisien perpindahan efektif konstan.
+
+##### Persamaan dengan koefisien depan selain satu
+
+Untuk persamaan
+
+```math
+b y'+a y=g,
+```
+
+dengan konstanta $a,b,g$, jika $b\ne0$ kita bagi untuk mendapat $\alpha=a/b,\ \beta=g/b$.
+
+Jika $a\ne0$, kesetimbangan $g/a$ dan solusi memuat $e^{-(a/b)(t-t_0)}$. Apabila $a/b\gt 0$, transien meluruh. Tanpa syarat tanda ini, kita tidak dapat menyatakan solusi mendekati kesetimbangan.
+
+Jika $a=0,b\ne0$, solusi linear $y=y_0+(g/b)(t-t_0)$.
+
+Jika $b=0$, persamaan tidak lagi memuat turunan: $ay=g$. Jika $a\ne0$, ia menentukan fungsi konstan $g/a$; jika $a=0,g\ne0$, tidak ada solusi; jika $a=g=0$, semua fungsi memenuhi identitas nol. Kasus ini bukan ODE orde pertama yang reguler.
+
+#### 5. Paksaan sinusoidal, metode siklik dan fase
+
+##### Dua integral berpasangan
+
+Pertimbangkan konstanta real $p,\omega$. Pada integral berhingga dengan batas awal tetap $t_0$, definisikan
+
+```math
+S(t)=\int_{t_0}^t e^{ps}\sin(\omega s)\,ds,\qquad
+C(t)=\int_{t_0}^t e^{ps}\cos(\omega s)\,ds.
+```
+
+Untuk $\omega\ne0$, integrasi parsial memberi
+
+```math
+S(t)=\left[-\frac{e^{ps}\cos(\omega s)}{\omega}\right]_{t_0}^t
++\frac p\omega C(t),
+```
+
+```math
+C(t)=\left[\frac{e^{ps}\sin(\omega s)}{\omega}\right]_{t_0}^t
+-\frac p\omega S(t).
+```
+
+Kedua persamaan linear dalam $S,C$. Menyelesaikannya memberi rumus primitif, dengan konstanta integrasi yang sesuai:
+
+```math
+\int e^{pt}\sin(\omega t)\,dt=
+\frac{e^{pt}}{p^2+\omega^2}[p\sin(\omega t)-\omega\cos(\omega t)]+K,
+```
+
+```math
+\int e^{pt}\cos(\omega t)\,dt=
+\frac{e^{pt}}{p^2+\omega^2}[p\cos(\omega t)+\omega\sin(\omega t)]+K.
+```
+
+Verifikasi kedua rumus melalui diferensiasi: suku silang saling menghapus, menyisakan $e^{pt}\sin(\omega t)$ atau $e^{pt}\cos(\omega t)$.
+
+Jika $\omega=0$ dan $p\ne0$, integral sinus nol dan integral kosinus $e^{pt}/p+K$. Bila $p=\omega=0$, integral sinus konstanta dan integral kosinus $t+K$. Jadi penyebut $p^2+\omega^2$ nol hanya pada kasus degenerat yang ditangani langsung.
+
+Menggunakan integral berhingga pada proses siklik membantu menghindari pencampuran konstanta integrasi dari kedua persamaan. Konstanta ditambahkan pada rumus primitif akhir, bukan diabaikan saat menyatakan kesamaan umum.
+
+##### Persamaan sinusoidal dengan koefisien konstan
+
+Ambil
+
+```math
+y'+\alpha y=F\sin(\omega t),\qquad \omega\gt 0.
+```
+
+Faktor integral $e^{\alpha t}$ memberi
+
+```math
+(e^{\alpha t}y)'=F e^{\alpha t}\sin(\omega t).
+```
+
+Dari rumus integral siklik,
+
+```math
+\boxed{
+y(t)=\frac{F}{\alpha^2+\omega^2}
+\bigl(\alpha\sin(\omega t)-\omega\cos(\omega t)\bigr)+Ce^{-\alpha t}.
+}
+```
+
+Suku sinusoidal adalah satu solusi khusus; suku eksponensial adalah seluruh keluarga solusi homogen.
+
+Nilai awal menentukan $C$. Misalnya jika $t_0=0$, berarti $y(0)=-F\omega/(\alpha^2+\omega^2)+C$, sehingga $C=y_0+F\omega/(\alpha^2+\omega^2)$.
+
+Konstanta transien tidak boleh dibuang ketika syarat awal belum diperhitungkan. Ia hanya dapat diabaikan sebagai pendekatan waktu panjang jika $\alpha\gt 0$ dan toleransi galat membolehkannya.
+
+##### Amplitudo dan fase dalam model
+
+Untuk $F\gt 0$, definisikan $R=F/\sqrt{\alpha^2+\omega^2}$, dan sudut $\phi\in(0,\pi)$ yang memenuhi
+
+```math
+\cos\phi=\frac{\alpha}{\sqrt{\alpha^2+\omega^2}},\qquad
+\sin\phi=\frac{\omega}{\sqrt{\alpha^2+\omega^2}}.
+```
+
+Maka solusi khusus
+
+```math
+y_{\rm tetap}(t)=R\sin(\omega t-\phi).
+```
+
+Kata *amplitudo* berasal dari Latin *amplitudo*, keluasan atau besar; di sini menunjukkan simpangan maksimum dari nilai tengah. *Fase* dari Yunani *phasis*, penampakan, menunjukkan posisi dalam siklus.
+
+Untuk $\alpha\gt 0$, fase $\phi$ berada antara nol dan $\pi/2$, sehingga respons tetap tertunda secara fase terhadap paksaan. Rumus dengan $\tan\phi=\omega/\alpha$ saja tidak menentukan kuadran bila $\alpha\le0$; kedua koordinat sinus dan kosinus di atas menentukan sudut dengan benar.
+
+Jika $F\lt 0$, konstanta depan dapat tetap bertanda, atau amplitudo positif $|F|/\sqrt{\alpha^2+\omega^2}$ dengan tambahan fase $\pi$. Jika $F=0$, solusi khusus nol dan fase tidak bermakna.
+
+##### Contoh respons model
+
+Selesaikan
+
+```math
+y'+2y=5\sin t,\qquad y(0)=0.
+```
+
+Karena $\alpha=2,\omega=1$, solusi khusus $2\sin t-\cos t$. Solusi lengkap
+
+```math
+y(t)=2\sin t-\cos t+e^{-2t}.
+```
+
+Nilai awal benar: $0-1+1=0$. Diferensiasi dan penjumlahan $y'+2y$ memberikan $5\sin t$.
+
+Bagian khusus mempunyai amplitudo $\sqrt5$ dan fase dengan $\tan\phi=1/2$ pada kuadran pertama. Bagian transien memiliki besar $e^{-2t}$.
+
+Jika kita ingin galat dari pengabaian transien kurang dari $0.01$ untuk $t\ge0$, pilih $t\gt (\ln100)/2$.
+
+##### Degenerasi frekuensi dan koefisien
+
+Jika $\omega=0$, paksaan $F\sin(\omega t)$ identik nol; persamaan menjadi homogen. Jika $\alpha=0$ tetapi $\omega\ne0$, solusi adalah $y=-F\cos(\omega t)/\omega+C$. Transien konstan, tidak meluruh.
+
+Untuk paksaan kosinus $F\cos(\omega t)$ dan $\alpha^2+\omega^2\gt 0$, analog:
+
+```math
+y(t)=\frac{F}{\alpha^2+\omega^2}
+(\alpha\cos(\omega t)+\omega\sin(\omega t))+Ce^{-\alpha t}.
+```
+
+Jika $\omega=0$, paksaan kosinus menjadi konstanta $F$; gunakan bagian sebelumnya, termasuk kasus $\alpha=0$ ketika rumus penyebut nol.
+
+Pada bentuk $b y'+a y=g\sin(\omega t)$ dengan $b\ne0$, parameter yang benar adalah $\alpha=a/b$, $F=g/b$. Maka solusi lengkap, untuk $a^2+b^2\omega^2\gt 0$, dapat ditulis
+
+```math
+y(t)=\frac{g(a\sin(\omega t)-b\omega\cos(\omega t))}
+{a^2+b^2\omega^2}+Ce^{-at/b}.
+```
+
+Untuk contoh arus pada model rangkaian listrik ideal resistif-induktif, $a$ dapat mewakili hambatan, $b$ induktansi, dan paksaan sinusoidal tegangan. Bila $a,b\gt 0$, bagian transien meluruh. Ini hanya model linear ideal dengan parameter konstan.
+
+Secara epistemologis, kajian dasar pengetahuan matematis, memecahkan persamaan diferensial bukan sekadar memperoleh sebuah ekspresi. Kita harus mengetahui interval tempat ekspresi sah, solusi yang mungkin terhapus oleh pembagian, nilai awal, ketunggalan bila dijamin, dan apakah aproksimasi waktu panjang sesuai tanda parameter.
+
+#### Latihan bertahap
+
+Nyatakan interval solusi yang relevan, terutama ketika koefisien atau penyebut menjadi nol. Sertakan solusi kesetimbangan jika ada.
+
+
+1. Klasifikasikan $y'+t^2y=1$ menurut orde, derajat dan linearitas.
+2. Klasifikasikan $(y'')^2+y=t$.
+3. Klasifikasikan $y'+e^y=t$.
+4. Klasifikasikan $\cos(y')=t$ dan jelaskan derajatnya.
+5. Apakah $u_t=3u_{xx}$ adalah ODE atau PDE? Tentukan orde tertinggi.
+6. Tentukan interval tempat bentuk standar dari $t^2y'+y=3$ dapat diperoleh melalui pembagian.
+7. Verifikasi $y(t)=4e^{-3t}$ sebagai solusi $y'+3y=0$.
+8. Apakah $y(t)=t^2$ memenuhi $y'=2y$ pada seluruh real?
+9. Verifikasi $y=\sin t$ dan $y=1$ sebagai solusi $(y')^2+y^2=1$.
+10. Selesaikan IVP $y'=4y,\ y(0)=-2$.
+11. Selesaikan $y'=-5y$ dengan semua nilai konstanta yang sah.
+12. Selesaikan $y'=2y,\ y(1)=0$ tanpa membagi oleh $y$.
+13. Selesaikan $y'=ty$ dengan $y(0)=3$.
+14. Selesaikan $y'=-2ty$, $y(1)=4$.
+15. Selesaikan $y'=y^2,\ y(0)=-2$ dan tentukan interval maksimal yang memuat nol.
+16. Selesaikan $y'=y^2,\ y(0)=0$.
+17. Selesaikan $y'=2ty^2,\ y(0)=1$ dan tentukan interval maksimal.
+18. Tentukan kesetimbangan $y'=y(4-y)$.
+19. Tentukan solusi $y'=y(1-y)$ dengan $y(0)=1/3$ dan limit waktu panjang.
+20. Tentukan solusi $y'=y(1-y)$ dengan $y(0)=2$ dan interval maksimal.
+21. Untuk $y'=2\sqrt{|y|}$, verifikasi solusi yang nol sampai waktu 3 lalu $(t-3)^2$.
+22. Mengapa pemisahan dengan membagi oleh $q(y)$ dapat menghilangkan solusi pada $q(y)=0$?
+23. Selesaikan $y'=(1+t^2)y$ untuk $y(0)=2$ dan nyatakan domain.
+24. Selesaikan $y'=y/(1-t)$ dengan $y(0)=1$ dan interval maksimal.
+25. Selesaikan $y'=2(1-y)$ melalui pemisahan pada cabang $y\ne1$.
+26. Turunkan faktor integral untuk $y'+(2/t)y=t^2$ pada $t\gt 0$.
+27. Selesaikan persamaan soal 26 dengan $y(1)=0$.
+28. Selesaikan $y'+4y=e^t$.
+29. Selesaikan $y'+4y=e^t$ dengan $y(0)=2$.
+30. Selesaikan $y'+(1/t)y=1$ pada $t\gt 0$.
+31. Selesaikan $y'+2ty=t$ dengan $y(0)=0$.
+32. Selesaikan $y'+ty=1$ dengan $y(0)=0$ dalam bentuk integral.
+33. Untuk $y'+p(t)y=q(t)$ dengan koefisien kontinu pada interval $I$, jelaskan mengapa faktor integral positif.
+34. Buktikan ketunggalan solusi IVP linear melalui selisih dua solusi.
+35. Selesaikan $ty'+y=3$ pada interval positif dan jelaskan kapan dapat dilanjutkan melalui nol.
+36. Selesaikan $y'+3y=12$ dengan $y(0)=1$.
+37. Tentukan kesetimbangan dan kestabilan asimtotik untuk $y'-2y=4$.
+38. Selesaikan $y'=7$ dengan $y(2)=-1$.
+39. Selesaikan $2y'+6y=9$ dengan $y(0)=0$.
+40. Jelaskan kasus degenerat persamaan $0\cdot y'+3y=6$.
+41. Suhu mengikuti $T'=-0.2(T-25)$, dengan $T(0)=65$. Hitung $T(t)$ dan limit waktu panjang.
+42. Berapakah waktu paruh selisih suhu pada soal 41?
+43. Hitung $\int e^{2t}\sin(3t)\,dt$.
+44. Hitung $\int e^{-t}\cos(2t)\,dt$.
+45. Hitung $\int e^{3t}\sin(0t)\,dt$ dan $\int e^{3t}\cos(0t)\,dt$.
+46. Selesaikan $y'+y=2\sin t$.
+47. Tentukan solusi pada soal 46 dengan $y(0)=0$.
+48. Selesaikan $y'+3y=10\cos t$.
+49. Selesaikan $y'=4\sin(2t)$ dengan $y(0)=0$.
+50. Untuk $y'+2y=5\sin t$ dengan $y(0)=0$, hitung solusi khusus dan transien.
+51. Tentukan amplitudo dan fase solusi khusus pada soal 50.
+52. Untuk $y'-y=2\sin t$, hitung solusi lengkap dan jelaskan perilaku transien.
+53. Selesaikan $3y'+6y=15\sin(2t)$ dengan $y(0)=0$.
+54. Jika transien berbentuk $3e^{-4t}$, tentukan batas waktu agar besarnya kurang dari $0.01$.
+55. Selesaikan $y'+2y=4\cos(0t)$ dengan $y(0)=5$.
+56. Beri alasan mengapa konstanta transien tidak boleh dihapus sebelum menerapkan nilai awal.
+
+#### Pembahasan latihan
+
+1. Orde satu, derajat satu, linear tak homogen karena ruas kanan satu.
+2. Orde dua, derajat dua, nonlinear karena turunan kedua berpangkat dua.
+3. Orde satu, derajat satu terhadap turunan yang muncul, nonlinear karena $e^y$ bukan bagian linear dalam fungsi tak diketahui.
+4. Orde satu. Derajat polinomial dalam turunan tidak terdefinisi karena $\cos(y')$ bukan polinomial dalam turunan.
+5. PDE karena memakai turunan parsial fungsi dua variabel. Orde tertinggi dua dari $u_{xx}$.
+6. Koefisien $t^2$ bukan nol bila $t\ne0$. Interval maksimal bentuk standar adalah $(-\infty,0)$ atau $(0,\infty)$.
+7. Turunan $-12e^{-3t}$, dan $3y=12e^{-3t}$. Jumlah nol.
+8. $y'=2t$, sementara $2y=2t^2$. Keduanya tidak identik pada real, jadi bukan solusi pada interval real umum.
+9. Untuk sinus, $\cos^2t+\sin^2t=1$; untuk konstanta 1, turunannya nol dan kuadrat fungsi satu. Keduanya memenuhi.
+10. $y(t)=-2e^{4t}$ pada seluruh real.
+11. $y=Ce^{-5t}$ untuk seluruh $C\in\mathbb R$, termasuk nol.
+12. $(e^{-2t}y)'=0$. Nilai pada $t=1$ nol, maka konstanta nol dan seluruh solusi $y=0$.
+13. Faktor $e^{-t^2/2}$ membuat hasil kali konstan. Solusi $y=3e^{t^2/2}$ pada seluruh real.
+14. Solusi $y=Ce^{-t^2}$. Dari $y(1)=4$, $C=4e$, sehingga $y=4e^{1-t^2}$.
+15. Pisahkan $-1/y=t+C$. Pada nol dengan $y=-2$, $C=1/2$, sehingga $y=-1/(t+1/2)=-2/(1+2t)$. Interval maksimal $(-1/2,\infty)$.
+16. $y=0$ merupakan kesetimbangan. Karena $q(y)=y^2$ kontinu terdiferensialkan di sekitar nol, ketunggalan lokal lalu pengulangan memastikan solusi ini unik; intervalnya seluruh real.
+17. $-1/y=t^2+C$, dan nilai awal memberi $C=-1$. Hasil $1/(1-t^2)$. Interval maksimal $(-1,1)$.
+18. Kesetimbangan $y=0$ atau $y=4$.
+19. Rumus $y=1/(1+2e^{-t})$, terdefinisi di seluruh real dan menuju 1 saat $t\to+\infty$.
+20. $y=1/(1-\tfrac12e^{-t})$. Penyebut nol saat $e^{-t}=2$, yaitu $t=-\ln2$. Interval maksimal memuat nol adalah $(-\ln2,\infty)$.
+21. Sebelum waktu 3, $y=0$ dan turunannya nol. Sesudahnya $y=(t-3)^2$, turunannya $2(t-3)=2\sqrt{|y|}$. Kedua sisi menyambung kontinu dengan turunan nol tepat di 3.
+22. Bila $q(y_*)=0$, pembagian dengan $q(y_*)$ tidak terdefinisi. Padahal fungsi konstan $y_*$ memenuhi ODE. Solusi tersebut harus diperiksa terpisah.
+23. $y=2\exp(t+t^3/3)$ pada seluruh real, dari primitif $1+t^2$.
+24. $\ln|y|=-\ln|1-t|+C$. Pada interval yang memuat nol, solusi $y=1/(1-t)$, dengan singularitas pada 1. Interval maksimal $(-\infty,1)$.
+25. $dy/(1-y)=2\,dt$. Integrasi memberi $\ln|1-y|=-2t+C$. Maka $y=1+Ke^{-2t}$ untuk real $K\ne0$ pada cabang itu; $K=0$ adalah kesetimbangan yang perlu ditambahkan.
+26. $\mu=\exp(\int 2/t\,dt)=t^2$ pada $t\gt 0$.
+27. $(t^2y)'=t^4$, sehingga $y=t^3/5+C/t^2$. Nilai pada 1 nol memberi $C=-1/5$. Hasil $(t^3-t^{-2})/5$.
+28. $(e^{4t}y)'=e^{5t}$. Hasil $y=e^t/5+Ce^{-4t}$.
+29. $C=2-1/5=9/5$, sehingga $y=e^t/5+(9/5)e^{-4t}$.
+30. Faktor $t$, maka $(ty)'=t$. Integrasi memberi $ty=t^2/2+C$, solusi $y=t/2+C/t$.
+31. Faktor $e^{t^2}$. $(e^{t^2}y)'=te^{t^2}$, sehingga $y=1/2+Ce^{-t^2}$. Nilai awal nol memberi $C=-1/2$. Hasil $(1-e^{-t^2})/2$.
+32. $\mu=e^{t^2/2}$, solusi $y=e^{-t^2/2}\int_0^t e^{s^2/2}ds$.
+33. Eksponensial dari setiap bilangan real positif. Karena integral $p$ berhingga pada setiap segmen dalam $I$, faktor $\mu=\exp(\int_{t_0}^t p)$ tidak nol.
+34. Selisih $w=y_1-y_2$ memenuhi $w'+pw=0$ dengan $w(t_0)=0$. Kalikan faktor integral; $(\mu w)'=0$. Maka konstanta $\mu w$ nol, dan $w=0$.
+35. $(ty)'=3$ memberi $y=3+C/t$. Untuk kontinu melalui nol, konstanta harus nol; solusi $y=3$ memeriksa persamaan asal di nol.
+36. Kesetimbangan 4, solusi $y=4+(1-4)e^{-3t}=4-3e^{-3t}$.
+37. Bentuk standar $y'-2y=4$, kesetimbangan $-2$. Selisih dari kesetimbangan berkembang sebagai $Ce^{2t}$, sehingga tidak stabil.
+38. $y=-1+7(t-2)=7t-15$.
+39. Bagi dengan 2, $y'+3y=9/2$. Kesetimbangan $3/2$; solusi $y=(3/2)(1-e^{-3t})$.
+40. Persamaan tinggal $3y=6$, sehingga $y=2$. Tidak ada lagi turunan dan tidak tergolong ODE reguler orde pertama.
+41. Solusi $T(t)=25+40e^{-0.2t}$; limit $25$ °C.
+42. Waktu paruh selisih suhu adalah $\ln2/0.2=5\ln2$ satuan waktu.
+43. Rumus siklik dengan $p=2,\omega=3$ memberi $e^{2t}(2\sin3t-3\cos3t)/13+C$.
+44. $p=-1,\omega=2$. Hasil $e^{-t}(-\cos2t+2\sin2t)/5+C$.
+45. Sinus nol, integral konstanta. Kosinus satu, integral $e^{3t}/3+C$.
+46. Dengan $\alpha=\omega=1,F=2$, solusi $y=\sin t-\cos t+Ce^{-t}$.
+47. Dari nilai awal $0=-1+C$, dapat $y=\sin t-\cos t+e^{-t}$.
+48. Paksaan kosinus dengan $\alpha=3,\omega=1,F=10$, hasil $y=3\cos t+\sin t+Ce^{-3t}$.
+49. Integrasi langsung $y=-2\cos2t+C$. Nilai awal nol memberi $C=2$. Hasil $2-2\cos2t$.
+50. Solusi khusus $2\sin t-\cos t$, transien $e^{-2t}$.
+51. Amplitudo $\sqrt{2^2+(-1)^2}=\sqrt5$. Pilih $\cos\phi=2/\sqrt5,\sin\phi=1/\sqrt5$, sehingga $\phi=\arctan(1/2)$.
+52. $\alpha=-1,\omega=1,F=2$. Hasil $y=-\sin t-\cos t+Ce^t$. Jika $C\ne0$, transien membesar untuk waktu maju; tidak boleh dibuang sebagai pendekatan waktu panjang.
+53. Setelah pembagian, $y'+2y=5\sin2t$. Solusi khusus $(5/4)(\sin2t-\cos2t)$. Nilai awal nol memberi $C=5/4$, sehingga $y=(5/4)(\sin2t-\cos2t+e^{-2t})$.
+54. $3e^{-4t}\lt 0.01$ ekuivalen dengan $e^{4t}\gt 300$ dan $t\gt \ln300/4$.
+55. Paksaan $4\cos0=4$ konstan. Kesetimbangan 2 dan nilai awal 5 memberi $y=2+3e^{-2t}$.
+56. Solusi homogen memuat satu konstanta bebas yang menyimpan informasi nilai awal. Menghapusnya sebelum menerapkan syarat dapat menghasilkan suatu solusi khusus yang melanggar syarat awal.
+
+#### Evaluasi mandiri
+
+Setiap soal bernilai empat poin. Sebutkan orde dan linearitas bila diminta; selalu catat syarat domain, dan verifikasi solusi nilai awal.
+
+1. Klasifikasikan persamaan $(y'')^3+t y'+\sin y=t^2$ dan jelaskan perbedaan orde dengan derajat.
+2. Selesaikan $y'=-3ty$ dengan $y(2)=-5$, termasuk pembuktian bahwa semua solusi bentuk ini diperoleh.
+3. Selesaikan $y'=3y^2$ dengan $y(0)=2$, dan tentukan interval maksimal. Sebutkan solusi kesetimbangan yang hilang saat pemisahan.
+4. Tunjukkan persamaan $y'=2\sqrt{|y|}$ dengan $y(0)=0$ dapat memiliki setidaknya dua solusi berbeda. Mengapa ini tidak bertentangan dengan bukti ketunggalan lokal otonom?
+5. Turunkan faktor integral untuk $y'+p(t)y=q(t)$, dengan $p,q$ kontinu pada interval, dan buktikan rumus IVP serta ketunggalannya.
+6. Selesaikan $y'+(2/t)y=t^3$ untuk $t\gt 0$, dengan $y(1)=1$.
+7. Selesaikan $4y'+8y=12$ dengan $y(0)=-1$. Tentukan kesetimbangan dan apakah transien meluruh.
+8. Turunkan integral $\int e^{pt}\sin(\omega t)\,dt$ melalui integrasi parsial siklik untuk $\omega\ne0$, dan jelaskan kasus $\omega=0$.
+9. Selesaikan $y'+4y=5\sin(3t)$ dengan $y(0)=1$. Tentukan amplitudo dan sudut fase solusi khusus.
+10. Untuk solusi soal 9, tentukan kapan besar transien kurang dari $0.001$, dan jelaskan mengapa solusi khusus saja tidak memenuhi kondisi awal tersebut.
+
+#### Pembahasan evaluasi
+
+**1.** Turunan tertinggi adalah $y''$, sehingga orde dua. Persamaan polinomial dalam turunan dengan pangkat tertinggi turunan orde dua yaitu tiga, sehingga derajat tiga dalam pengertian tersebut. Nonlinear, baik karena $(y'')^3$ maupun $\sin y$. Orde mengukur tingkat diferensiasi, sedangkan derajat mengukur pangkat turunan tingkat tertinggi dalam bentuk polinomial turunan.
+
+**2.** Gunakan faktor $e^{3t^2/2}$, karena $(e^{3t^2/2}y)'=e^{3t^2/2}(y'+3ty)$. Maka hasil kali itu konstan untuk setiap solusi. Dari nilai pada $t=2$ diperoleh konstanta $-5e^6$, sehingga
+
+```math
+y(t)=-5e^{6-3t^2/2}.
+```
+
+Fungsi terdefinisi pada seluruh real. Turunannya $-3ty$ dan nilai awal tepat. Argumen konstanta hasil kali memastikan tidak ada solusi lain.
+
+**3.** Di luar $y=0$, pisahkan $dy/y^2=3\,dt$. Hasil $-1/y=3t+C$. Nilai awal 2 memberi $C=-1/2$. Maka
+
+```math
+y(t)=\frac2{1-6t}.
+```
+
+Turunannya $12/(1-6t)^2=3y^2$. Penyebut nol pada $t=1/6$, sehingga interval maksimal yang memuat nol ialah $(-\infty,1/6)$. Solusi kesetimbangan $y=0$ harus ditambahkan dalam keluarga umum, karena pembagian dengan $y^2$ menghilangkannya.
+
+**4.** Fungsi nol dan $y=t^2$ pada $t\ge0$ memenuhi persamaan dan nilai awal. Untuk solusi kedua, $y'=2t=2\sqrt{t^2}$ karena $t\ge0$. Kedua fungsi berbeda pada $t\gt 0$. Bukti ketunggalan sebelumnya membutuhkan batas turunan $q'(y)$ di lingkungan nilai awal; ruas kanan $2\sqrt{|y|}$ gagal memenuhi kondisi itu dekat nol. Maka tidak ada kontradiksi.
+
+**5.** Pilih $\mu(t)=\exp(\int_{t_0}^t p(s)\,ds)$, sehingga $\mu'=p\mu$ dan $\mu(t_0)=1$. Aturan hasil kali memberi
+
+```math
+(\mu y)'=\mu(y'+py)=\mu q.
+```
+
+Integrasi dari $t_0$ ke $t$ memberi
+
+```math
+y(t)=\frac{y_0+\int_{t_0}^t\mu(s)q(s)\,ds}{\mu(t)}.
+```
+
+Kontinuitas koefisien menjamin definisi integral, dan $\mu$ positif memastikan pembagian sah. Diferensiasi kembali memeriksa ODE serta nilai awal. Jika dua solusi mempunyai nilai awal sama, selisih $w$ memenuhi $(\mu w)'=0$ dan $\mu(t_0)w(t_0)=0$, sehingga $w=0$ pada interval.
+
+**6.** Faktor integral $t^2$ pada interval positif. Persamaan menjadi $(t^2y)'=t^5$. Integrasi menghasilkan $t^2y=t^6/6+C$, sehingga $y=t^4/6+C/t^2$. Syarat $y(1)=1$ memberi $C=5/6$.
+
+```math
+y(t)=\frac{t^4}{6}+\frac5{6t^2},\qquad t\gt 0.
+```
+
+Turunan $y'=(2/3)t^3-5/(3t^3)$, dan $2y/t=t^3/3+5/(3t^3)$; jumlah $t^3$. Nilai pada 1 adalah satu.
+
+**7.** Setelah dibagi empat, $y'+2y=3$. Kesetimbangan $3/2$. Nilai awal -1 memberi konstanta transien $-5/2$, sehingga
+
+```math
+y(t)=\frac32-\frac52e^{-2t}.
+```
+
+Karena $\alpha=2\gt 0$, transien meluruh menuju nol dan solusi mendekati $3/2$. Nilai pada nol $3/2-5/2=-1$.
+
+**8.** Tetapkan primitif berpasangan $S,C$ melalui integral dengan titik awal tetap, lalu integrasi parsial memberi $S=[-e^{pt}\cos(\omega t)/\omega]+(p/\omega)C$ dan $C=[e^{pt}\sin(\omega t)/\omega]-(p/\omega)S$, dengan tanda kurung mewakili evaluasi pada batas.
+
+Eliminasi $C$ menghasilkan rumus primitif
+
+```math
+\int e^{pt}\sin(\omega t)\,dt=
+\frac{e^{pt}(p\sin(\omega t)-\omega\cos(\omega t))}{p^2+\omega^2}+K.
+```
+
+Diferensiasi memverifikasi hasil. Jika $\omega=0$, integran sinus identik nol dan primitif adalah konstanta untuk semua $p$. Pada pasangan kosinus, bila $p\ne0$ primitif $e^{pt}/p+K$, dan bila $p=0$ primitif $t+K$.
+
+**9.** $\alpha=4,\omega=3,F=5$ memberi
+
+```math
+y(t)=\frac45\sin(3t)-\frac35\cos(3t)+Ce^{-4t}.
+```
+
+Syarat nilai awal $1=-3/5+C$ menghasilkan $C=8/5$.
+
+Amplitudo solusi khusus adalah $\sqrt{(4/5)^2+(3/5)^2}=1$. Sudut fase memenuhi $\cos\phi=4/5,\sin\phi=3/5$, kuadran pertama. Maka $\phi=\arctan(3/4)$.
+
+**10.** Besar transien $(8/5)e^{-4t}$. Syarat kurang dari $0.001=1/1000$ memberi $e^{4t}\gt 1600$ atau $t\gt (\ln1600)/4$. Solusi khusus pada nol bernilai $-3/5$, bukan nilai awal 1. Konstanta transien menyediakan selisih $8/5$ yang diperlukan.
+
+##### Kriteria penguasaan
+
+Target minimal $32/40$. Ulangi soal 2–4 jika pembagian oleh fungsi tak diketahui atau interval singular masih diabaikan. Ulangi faktor integral pada soal 5–6 bila ketunggalan belum dipahami. Pada soal 7–10, pisahkan respons tetap, transien, dan solusi lengkap beserta kondisi parameter.
+
+#### Referensi dan audit cakupan
+
+R6 Mark Zegarelli, *Calculus II For Dummies* (2008), Bab 15 hlm. 327–340 untuk klasifikasi ODE/PDE, orde, linearitas, verifikasi solusi, pemisahan variabel, IVP, dan faktor integral. R3 Silvanus P. Thompson dan Martin Gardner, *Calculus Made Easy* (1998), Bab XXI hlm. 235–242, untuk peluruhan, paksaan konstan, integral siklik eksponensial-sinus/kosinus, dan respons sinusoidal.
+
+Definisi orde dan derajat dipisahkan secara eksplisit. Pembagian oleh fungsi tak diketahui, logaritma nilai mutlak, solusi nol, interval koefisien, dan syarat tanda transien diperjelas; faktor integral diturunkan melalui aturan hasil kali dan ketunggalan dibuktikan. Semua contoh dan latihan baru. Persamaan diferensial eksak dan faktor integral untuk bentuk diferensial dua variabel dari R3 hlm. 242 dan berikutnya akan dipelajari pada bagian selanjutnya.
+
+### Bab 21.1 B — Persamaan eksak, osilator, dan persamaan gelombang
+
+**Cakupan:** CII21.06–10. Prasyarat: aturan rantai dan diferensial total, integral, persamaan diferensial biasa orde satu, aljabar bilangan kompleks, dan turunan parsial.
+
+**Sumber:** R3, Silvanus P. Thompson, edisi revisi Martin Gardner, *Calculus Made Easy* (1998), Bab XVI hlm. 184–190 (terutama contoh 4 hlm. 187), Bab XXI hlm. 242–248 (contoh 4–8); R6, Mark Zegarelli, *Calculus II For Dummies*, Bab 15 hlm. 328–338, terutama klasifikasi hlm. 328–330. Solusi umum orde dua dan pembuktian gelombang dengan data awal diperluas secara mandiri. R6 memberikan pengantar klasifikasi orde dua, bukan pembuktian lengkap metode akar karakteristik. Semua contoh dan soal berikut merupakan pengembangan baru.
+
+#### CII21.06 — Persamaan diferensial eksak dan potensial
+
+##### Mulai dari fungsi dua variabel
+
+Misalkan $U(x,y)=x^2+xy+2y^2$. Diferensial totalnya adalah
+
+```math
+dU=(2x+y)\,dx+(x+4y)\,dy.
+```
+
+Jika $U(x,y)$ dijaga tetap, perubahan sepanjang kurva harus memenuhi $dU=0$. Dengan kata lain, bila kurva diberikan oleh $y=y(x)$,
+
+```math
+(2x+y)+(x+4y)y'=0.
+```
+
+Di sini persamaan diferensial bukan sekadar resep menghitung turunan. Ia memberitahu bahwa titik pada kurva bergerak tanpa mengubah nilai $U$.
+
+**Istilah.** Kata *eksak* berakar pada Latin *exactus*, sesuatu yang ditentukan secara tepat. Dalam konteks ini, suatu bentuk diferensial disebut eksak ketika benar-benar merupakan diferensial dari satu fungsi.
+
+Fungsi tersebut disebut fungsi potensial. Kata *potensial* berasal dari Latin *potentia*, kemampuan atau daya. Nama ini tidak berarti setiap potensial adalah energi fisik; secara matematis ia hanyalah fungsi skalar yang turunannya menghasilkan komponen bentuk diferensial.
+
+##### Definisi
+
+Pada domain terbuka $D\subseteq\mathbb R^2$, misalkan $M,N$ fungsi kelas $C^1$ (turunan pertama kontinu). Persamaan berbentuk
+
+```math
+M(x,y)\,dx+N(x,y)\,dy=0.
+```
+
+Bentuk di ruas kiri eksak jika terdapat $U:D\to\mathbb R$ dengan $U_x=M$ dan $U_y=N$.
+
+Jika $U$ demikian ada, setiap kurva terdiferensialkan $\gamma(t)=(x(t),y(t))$ memenuhi
+
+```math
+\frac{d}{dt}U(x(t),y(t))=M(x(t),y(t))x'(t)+N(x(t),y(t))y'(t).
+```
+
+Maka kurva adalah solusi parametrik persamaan eksak tepat ketika $U$ konstan sepanjang kurva. Untuk solusi berbentuk grafik $y(x)$, gantikan $x'(t)=1$. Kurva level $U=C$ mungkin mempunyai cabang ganda atau titik yang tidak merupakan grafik lokal. Di titik dengan $U_y=N\ne0$, teorema fungsi implisit memberi grafik lokal $y(x)$; jika $N=0$ dan $M\ne0$, kita mungkin lebih baik memakai grafik $x(y)$.
+
+##### Syarat turunan silang
+
+Karena $M,N$ kelas $C^1$, fungsi potensial yang ada otomatis $C^2$. Kesamaan turunan campuran memberi syarat perlu
+
+```math
+M_y=N_x.
+```
+
+Apakah syarat ini juga cukup? Di persegi panjang terbuka, jawabannya ya. Pilih $(x_0,y_0)\in D$ dan definisikan
+
+```math
+U(x,y)=\int_{x_0}^x M(s,y_0)\,ds+\int_{y_0}^y N(x,t)\,dt.
+```
+
+Kedua lintasan lurus tetap dalam persegi panjang. Turunan terhadap $y$ langsung memberi $U_y=N(x,y)$.
+
+Turunan terhadap $x$ memberi
+
+```math
+U_x=M(x,y_0)+\int_{y_0}^y N_x(x,t)\,dt.
+```
+
+Gunakan syarat $N_x=M_y$ dan teorema dasar kalkulus:
+
+```math
+U_x=M(x,y_0)+M(x,y)-M(x,y_0)=M(x,y).
+```
+
+Jadi bentuk eksak. Pada domain terhubung, potensial unik hingga konstanta: jika $U$ dan $V$ memiliki gradien sama, maka turunan $U-V$ sepanjang setiap lintasan mulus sepotong-sepotong adalah nol. Hubungkan dua titik dalam domain, maka nilainya sama. Untuk domain tidak terhubung, konstanta dapat berbeda pada setiap komponen.
+
+##### Metode praktis mencari potensial
+
+Selesaikan
+
+```math
+(3x^2+2xy)\,dx+(x^2+4y)\,dy=0.
+```
+
+Langkah 1. Periksa turunan silang: $M_y=2x=N_x$. Domain seluruh bidang.
+
+Langkah 2. Integrasikan $M$ terhadap $x$ dengan $y$ diperlakukan tetap:
+
+```math
+U=x^3+x^2y+g(y).
+```
+
+Konstanta integrasi boleh merupakan fungsi $y$, sebab turunan parsial terhadap $x$ menganggap $y$ tetap.
+
+Langkah 3. Cocokkan $U_y=x^2+g'(y)=x^2+4y$, sehingga $g'(y)=4y$. Ambil $g(y)=2y^2$.
+
+Langkah 4. Solusi implisit:
+
+```math
+x^3+x^2y+2y^2=C.
+```
+
+Jika $y(1)=0$, maka $C=1$. Pada titik itu, $N=1\ne0$, sehingga terdapat grafik lokal yang sah.
+
+Jangan mengintegrasikan $M$ dan $N$ masing-masing lalu menjumlahkan secara buta. Suku yang sama dapat dihitung dua kali, seperti $xy$ pada $M=y$, $N=x$. Potensial yang benar adalah $xy+C$, bukan $2xy+C$.
+
+##### Domain berlubang: syarat lokal belum tentu global
+
+Pada $D=\mathbb R^2\setminus\{(0,0)\}$, pertimbangkan
+
+```math
+M=-\frac{y}{x^2+y^2},\qquad
+N=\frac{x}{x^2+y^2}.
+```
+
+Hitung turunan silang: keduanya $(y^2-x^2)/(x^2+y^2)^2$. Tetapi tidak ada potensial real global pada $D$.
+
+Ambil kurva lingkaran $\gamma(t)=(\cos t,\sin t)$ untuk $0\le t\le2\pi$. Integral bentuk sepanjang kurva adalah
+
+```math
+\int_0^{2\pi}
+\left[(-\sin t)(-\sin t)+(\cos t)(\cos t)\right]dt=2\pi.
+```
+
+Jika bentuk itu eksak, integral tertutup harus $U(\gamma(2\pi))-U(\gamma(0))=0$. Kontradiksi.
+
+Pada setengah bidang $x\gt 0$, potensialnya $\arctan(y/x)$. Periksa langsung kedua turunannya. Pada seluruh domain berlubang, sudut terus berubah satu putaran meskipun titik awal dan akhir sama. Ini menjelaskan hambatan global.
+
+**Domain terhubung sederhana.** Istilah *simply connected* berarti, secara intuitif, setiap loop dapat dikontraksikan ke titik tanpa keluar dari domain. Pada domain terbuka terhubung sederhana di bidang, bentuk $C^1$ dengan $M_y=N_x$ memiliki potensial global.
+
+Alasan: integral pada loop invarian terhadap deformasi kurva. Untuk deformasi halus $H(s,t)=(X(s,t),Y(s,t))$ dari loop, diferensiasi integral lintasan terhadap $s$ menghasilkan suku batas $[MX_s+NY_s]_{t=0}^{t=1}$ (nol karena loop tertutup) dan integral yang mengandung faktor $N_x-M_y$ (nol). Deformasi sepotong halus memenuhi hasil sama dengan membagi interval. Untuk kontraksi kontinu, aproksimasi kisi dapat dibuat dalam domain terbuka, karena citra kontraksi kompak mempunyai lingkungan kecil masih di dalam domain; gunakan segitiga kecil/persegi panjang yang potensial lokalnya sudah dibuktikan. Jadi integral loop sama dengan integral loop konstan, yakni nol. Definisikan $U(p)$ sebagai integral dari titik dasar ke $p$; setiap dua lintasan berbeda membentuk loop, sehingga nilainya tidak bergantung lintasan. Segmen kecil horizontal atau vertikal memberi $U_x=M$, $U_y=N$.
+
+Dalam penerapan pemula, persegi panjang atau domain konveks biasanya sudah cukup. Jangan hanya melihat kesamaan turunan silang lalu mengabaikan domain.
+
+#### CII21.07 — Faktor integrasi dan interval yang sah
+
+##### Mengubah bentuk non-eksak
+
+Faktor integrasi adalah fungsi $\mu(x,y)$ yang bila dikalikan ke seluruh bentuk membuatnya eksak:
+
+```math
+(\mu M)_y=(\mu N)_x.
+```
+
+Agar persamaan awal dan persamaan baru ekuivalen di domain yang dipakai, $\mu$ harus terdefinisi dan tidak nol di sana. Bila faktor nol, persamaan baru dapat kehilangan informasi. Bila faktor tak terdefinisi, persamaan baru hanya berlaku pada domain terbatas.
+
+Tidak ada jaminan bahwa semua persamaan mempunyai faktor sederhana yang hanya bergantung pada satu variabel. Tetapi ada dua tes praktis.
+
+##### Faktor yang hanya bergantung pada $x$
+
+Andaikan $\mu=\mu(x)$ dan $N\ne0$ pada domain. Aturan produk menghasilkan
+
+```math
+\mu M_y=\mu' N+\mu N_x.
+```
+
+Setelah membagi dengan $\mu N$,
+
+```math
+\frac{\mu'}\mu=\frac{M_y-N_x}{N}.
+```
+
+Jika ruas kanan memang hanya fungsi $x$, sebut $p(x)$, maka
+
+```math
+\mu(x)=\exp\left(\int p(x)\,dx\right).
+```
+
+Konstanta skalar tak nol tidak memengaruhi eksakitas.
+
+**Contoh.** Pada $x\gt 0$, selesaikan
+
+```math
+(2x+4xy)\,dx+x^2\,dy=0.
+```
+
+Kita punya $M_y=4x$, $N_x=2x$, sehingga $(M_y-N_x)/N=2/x$. Faktor $\mu=x^2$.
+
+Bentuk baru:
+
+```math
+(2x^3+4x^3y)\,dx+x^4\,dy=0.
+```
+
+Potensialnya $U=x^4/2+x^4y$, sehingga
+
+```math
+y=\frac{C}{x^4}-\frac12.
+```
+
+Rumus berlaku juga pada $x\lt 0$ sebagai interval terpisah. Pada $x=0$, persamaan awal mempunyai kedua koefisien nol. Kita tidak dapat mengklaim keluarga di atas mencakup setiap perpanjangan melalui titik itu. Jika grafik $y$ kontinu melintasi nol, $C$ pada kedua sisi harus nol karena $C/x^4$ tak berbatas bila $C\ne0$; solusi konstan $-1/2$ memang memenuhi persamaan awal.
+
+##### Faktor yang hanya bergantung pada $y$
+
+Andaikan $\mu=\mu(y)$ dan $M\ne0$. Aturan produk memberi
+
+```math
+\mu' M+\mu M_y=\mu N_x,
+\qquad
+\frac{\mu'}\mu=\frac{N_x-M_y}{M}.
+```
+
+Jika ruas kanan hanya fungsi $y$, ambil
+
+```math
+\mu(y)=\exp\left(\int\frac{N_x-M_y}{M}\,dy\right).
+```
+
+**Contoh.** Di daerah $y\gt 0$, selesaikan
+
+```math
+y^2\,dx+(5xy+y)\,dy=0.
+```
+
+Di sini $M_y=2y$, $N_x=5y$, sehingga $(N_x-M_y)/M=3/y$. Faktor $\mu=y^3$. Potensial bentuk baru:
+
+```math
+U=xy^5+\frac{y^5}{5}.
+```
+
+Solusi implisitnya $y^5(x+1/5)=C$. Periksa kedua turunan $U_x=y^5$ dan $U_y=5xy^4+y^4$. Di luar $y=0$, faktor tak nol.
+
+Mengapa tidak membagi persamaan awal langsung dengan $y$ dan lupa nol? Karena kurva $y(x)=0$ juga solusi persamaan awal: kedua koefisien nol sepanjang kurva. Faktor baru $\mu=y^3$ nol di sana dan tidak memberi ekuivalensi yang cukup untuk analisis perpanjangan. Catat cabang nol secara terpisah.
+
+##### Hubungan dengan faktor integrasi linear orde satu
+
+Persamaan $y'+p(x)y=q(x)$ dapat ditulis $(p(x)y-q(x))dx+dy=0$. Di sini $N=1$, sehingga rasio untuk faktor $x$ langsung $p(x)$. Rumus yang diperoleh sama dengan metode orde satu sebelumnya.
+
+Bila $N$ kadang nol, syarat rasio hanyalah metode pencarian pada daerah $N\ne0$. Faktor yang didapat mungkin tetap membuat bentuk eksak di domain lebih besar. Verifikasi ulang melalui aturan produk, bukan dengan membagi di titik nol.
+
+**Contoh degenerasi.** Bentuk $y\,dx+2x\,dy$ tidak eksak, sebab $M_y=1$ dan $N_x=2$. Faktor $\mu(y)=y$ membuat $y^2\,dx+2xy\,dy=d(xy^2)$. Pada $y\ne0$ ekuivalen. Pada $y=0$ bentuk baru nol sebagai kovektor, sedangkan bentuk awal $2x\,dy$ tidak nol jika $x\ne0$. Persamaan baru tidak boleh digunakan sendirian untuk memutuskan semua arah tangensi di titik itu.
+
+**Pemeriksaan sumber.** R3 hlm. 242–243 menunjukkan tes silang dan pengali yang dipilih lewat pengalaman. Penyajian di sini menambahkan rumus untuk dua kelas pengali, pembuktian kecukupan pada domain yang tepat, serta pembatasan akibat nol dari faktor.
+
+#### CII21.08 — Persamaan linear homogen orde dua dengan koefisien konstan
+
+##### Bentuk dan istilah
+
+Pertimbangkan
+
+```math
+ay''+by'+cy=0,\qquad a\ne0,
+```
+
+dengan $a,b,c$ konstanta real.
+
+*Homogen* berarti ruas kanan nol; *linear* berarti operator $L[y]=ay''+by'+cy$ memenuhi $L[\alpha u+\beta v]=\alpha L[u]+\beta L[v]$. Orde adalah tingkat turunan tertinggi, yaitu dua. Bukan berarti pangkat $y$ adalah dua.
+
+Setelah membagi dengan $a$, tulis
+
+```math
+y''+py'+qy=0,\qquad p=b/a,\ q=c/a.
+```
+
+Karena koefisien konstan, kita uji $y=e^{rt}$. Turunannya $re^{rt}$ dan $r^2e^{rt}$, sehingga
+
+```math
+L[e^{rt}]=(r^2+pr+q)e^{rt}.
+```
+
+Eksponensial tidak nol, jadi solusi eksponensial muncul dari akar polinom karakteristik $r^2+pr+q=0$. Istilah *karakteristik* menunjuk pada ciri yang menentukan perilaku bentuk solusi.
+
+##### Akar real berbeda
+
+Jika akar $r_1\ne r_2$ real, kedua eksponensial adalah solusi. Mengapa semua solusi memiliki bentuk gabungan keduanya?
+
+Faktorkan operator menggunakan $D=d/dt$:
+
+```math
+(D-r_1)(D-r_2)y=0.
+```
+
+Definisikan $v=(D-r_2)y$. Maka $v'=r_1v$, sehingga $v=Ke^{r_1t}$.
+
+Persamaan $y'-r_2y=Ke^{r_1t}$ dapat dikalikan $e^{-r_2t}$ dan diintegrasikan:
+
+```math
+(e^{-r_2t}y)'=Ke^{(r_1-r_2)t}.
+```
+
+Karena akar berbeda, integrasinya memberi
+
+```math
+y(t)=A e^{r_1t}+B e^{r_2t}.
+```
+
+Ini bukan sekadar tebakan: setiap solusi harus memenuhi faktorisasi dan langkah integral tadi, sehingga keluarga tersebut lengkap.
+
+**Contoh.** $y''-y'-6y=0$ memiliki akar $3,-2$. Untuk $y(0)=1$, $y'(0)=8$, tulis $A+B=1$ dan $3A-2B=8$. Diperoleh $A=2$, $B=-1$.
+
+Jadi $y=2e^{3t}-e^{-2t}$.
+
+##### Akar real berulang
+
+Jika $r_1=r_2=r$, maka $(D-r)^2y=0$. Dengan $v=y'-ry$, diperoleh $v=Ke^{rt}$. Faktor integrasi memberi
+
+```math
+(e^{-rt}y)'=K,\qquad y(t)=(A+Bt)e^{rt}.
+```
+
+Suku $te^{rt}$ dibutuhkan karena dua salinan $e^{rt}$ tidak independen.
+
+Contoh: $y''+6y'+9y=0$ memiliki akar $-3$ berulang. Data $y(0)=2$, $y'(0)=1$ memberi $A=2$, $B-3A=1$, maka $B=7$. Solusi $(2+7t)e^{-3t}$.
+
+##### Akar kompleks konjugat
+
+Jika diskriminan $p^2-4q\lt 0$, akar $\alpha\pm i\beta$ dengan $\beta\gt 0$. Faktorisasi operator atas $\mathbb C$ memberikan semua solusi kompleks sebagai gabungan dua eksponensial berbeda (pembuktian sama karena integral eksponensial kompleks sepanjang $t$ real sah dengan diferensiasi langsung).
+
+Untuk memperoleh solusi real, gunakan Euler:
+
+```math
+y(t)=e^{\alpha t}(A\cos\beta t+B\sin\beta t),
+\qquad A,B\in\mathbb R.
+```
+
+Bentuk ini lengkap: dua eksponensial konjugat membentang ruang solusi kompleks, dan realitas memaksa koefisien berpasangan konjugat; ekuivalen dengan $A,B$ real.
+
+**Contoh.** $y''+4y'+13y=0$ mempunyai akar $-2\pm3i$. Data $y(0)=1$ dan $y'(0)=4$ memberi $A=1$ serta $-2A+3B=4$, sehingga $B=2$.
+
+Solusi $e^{-2t}(\cos3t+2\sin3t)$.
+
+##### Bukti keunikan data awal dan kasus degenerasi
+
+Untuk data $y(t_0)=y_0$, $y'(t_0)=v_0$, kita dapat menggeser waktu sehingga $t_0=0$.
+
+- Akar real berbeda: matriks dua data awal adalah $\begin{pmatrix}1&1\\r_1&r_2\end{pmatrix}$, determinannya $r_2-r_1\ne0$.
+- Akar berulang: matriks $\begin{pmatrix}1&0\\r&1\end{pmatrix}$, determinan satu.
+- Akar kompleks: matriks $\begin{pmatrix}1&0\\\alpha&\beta\end{pmatrix}$, determinan $\beta\ne0$.
+
+Jadi tepat satu pilihan konstanta memenuhi setiap pasangan data awal real.
+
+Bila $a=0$ pada persamaan semula, persamaannya bukan orde dua. Bila $q=0$, salah satu akar nol, dan eksponensialnya adalah fungsi konstan satu. Bila $p=q=0$, akar nol berulang menghasilkan $A+Bt$, tepat seperti integrasi $y''=0$ dua kali.
+
+**Catatan sumber.** R3 hlm. 243 menyebut contoh orde dua dengan kata *degree*. Istilah tepat di sini adalah orde. Hlm. 245 memilih substitusi hiperbolik setelah integrasi energi $y''=n^2y$; bila konstanta energi tertentu negatif atau nol, substitusi tunggal itu tidak mencakup semua kasus. Faktorisasi operator di atas tetap berlaku untuk semua data awal. Hlm. 246, bentuk akar pada kondisi $a=0$ dalam contoh osilator masih bergantung tanda koefisien kekakuan; bila positif ia sinusoidal, bukan pertumbuhan eksponensial real. Diskriminan memilih bentuk yang benar.
+
+#### CII21.09 — Osilator, redaman, dan energi
+
+##### Model massa–pegas
+
+Bayangkan massa $m\gt 0$ bergerak pada satu garis dari posisi setimbang. Misalkan $y(t)$ adalah simpangan, $k\gt 0$ kekakuan pegas, dan $c\ge0$ koefisien redaman linear.
+
+Hukum Newton dengan gaya pegas $-ky$ dan gaya redaman $-cy'$ memberi
+
+```math
+my''+cy'+ky=0.
+```
+
+Di sini $m$ berkaitan dengan inersia, $k$ dengan gaya per panjang, dan $c$ dengan gaya per kecepatan. Jika satuan SI dipakai, $m$ kilogram, $k$ newton per meter dan $c$ newton detik per meter. Semua suku mempunyai satuan gaya.
+
+Model ini menganggap pegas linear, redaman proporsional dengan kecepatan, dan tidak ada gaya luar. Ia bukan deskripsi universal untuk benda besar, gesekan kering, atau deformasi nonlinear.
+
+**Istilah.** Osilasi berasal dari Latin *oscillare*, berayun atau bergetar. Redaman mengurangi amplitudo gerak karena energi mekanik dilepaskan. Frekuensi sudut adalah laju fase dalam radian per satuan waktu.
+
+##### Sistem tanpa redaman
+
+Untuk $c=0$, tetapkan $\omega_0=\sqrt{k/m}\gt 0$. Solusi:
+
+```math
+y(t)=A\cos(\omega_0t)+B\sin(\omega_0t).
+```
+
+Dengan $y(0)=y_0$ dan $y'(0)=v_0$,
+
+```math
+A=y_0,\qquad B=\frac{v_0}{\omega_0}.
+```
+
+Amplitudo $\sqrt{A^2+B^2}$ dan periode $2\pi/\omega_0$ untuk solusi nonkonstan. Solusi nol memiliki setiap periode positif, sehingga tidak mempunyai periode positif terkecil.
+
+**Contoh.** $m=2$, $k=18$, $y_0=2$, $v_0=-3$. Maka $\omega_0=3$ dan $y=2\cos3t-\sin3t$. Amplitudo $\sqrt5$ meter jika simpangan dalam meter.
+
+##### Energi
+
+Energi mekanik model adalah
+
+```math
+E(t)=\frac12m(y')^2+\frac12ky^2.
+```
+
+Diferensiasi dan gunakan persamaan gerak:
+
+```math
+E'=y'(my''+ky)=-c(y')^2\le0.
+```
+
+Untuk $c=0$, energi konstan. Untuk $c\gt 0$, energi tidak bertambah, tetapi $E'$ dapat nol pada titik balik tempat kecepatan nol.
+
+Pada interval waktu,
+
+```math
+E(t_2)-E(t_1)=-c\int_{t_1}^{t_2}(y')^2\,dt.
+```
+
+Jika solusi bukan nol dan $c\gt 0$, integral positif untuk setiap interval panjang positif: jika integral nol, kontinuitas membuat $y'=0$ sepanjang interval; persamaan lalu memaksa $y=0$ dan keunikan membuat seluruh solusi nol. Maka energi benar-benar menurun antara waktu berbeda untuk solusi nontrivial.
+
+##### Tiga klasifikasi redaman
+
+Definisikan $\gamma=c/(2m)$ dan $\omega_0=\sqrt{k/m}$. Akar karakteristik adalah
+
+```math
+r=-\gamma\pm\sqrt{\gamma^2-\omega_0^2}.
+```
+
+1. **Redaman kurang (underdamped)** jika $0\lt c\lt 2\sqrt{mk}$. Akar $-\gamma\pm i\omega_d$, dengan $\omega_d=\sqrt{\omega_0^2-\gamma^2}$. Solusi berosilasi dengan selubung amplitudo yang turun eksponensial.
+
+```math
+y=e^{-\gamma t}(A\cos\omega_dt+B\sin\omega_dt).
+```
+
+2. **Redaman kritis** jika $c=2\sqrt{mk}$. Akar berulang $-\gamma$, solusi $(A+Bt)e^{-\gamma t}$.
+3. **Redaman berlebih (overdamped)** jika $c\gt 2\sqrt{mk}$. Dua akar negatif berbeda, solusi gabungan dua eksponensial yang meluruh.
+
+Perhatikan bahwa pada redaman kurang, gerak tidak periodik sungguhan sebab amplitudonya berubah. Besaran $2\pi/\omega_d$ adalah selang antara dua fase osilasi yang setara, bukan periode fungsi $y(t)$.
+
+Pada redaman kritis dan berlebih, solusi nonnol memiliki paling banyak satu nol: untuk akar berulang, nol berasal dari faktor linear $A+Bt$; untuk akar berbeda, bagi dengan salah satu eksponensial positif dan selesaikan $Ae^{(r_1-r_2)t}+B=0$, dengan eksponensial monoton. Tidak ada osilasi berulang mengelilingi titik setimbang.
+
+Ketiga kasus dengan $c\gt 0$ menuju nol bersama kecepatannya ketika $t\to\infty$, terlihat langsung dari bentuk solusi. Klaim ini lebih kuat daripada sekadar $E'\le0$, yang sendiri tidak cukup untuk membuktikan $E\to0$.
+
+**Contoh numerik.** Ambil $m=1,k=25$.
+
+- $c=6$: $\gamma=3$, $\omega_d=4$, akar $-3\pm4i$.
+- $c=10$: $\gamma=5$, akar berulang $-5$.
+- $c=26$: $\gamma=13$, akar $-13\pm12$, yakni $-1,-25$.
+
+Ketiga sistem menggunakan pegas sama tetapi respons transien berbeda.
+
+##### Mengapa integrasi energi saja tidak cukup?
+
+Pada sistem tanpa redaman, $E$ konstan memberi $(y')^2=\omega_0^2(A^2-y^2)$. Jika mengambil akar kuadrat dengan tanda positif saja, kita kehilangan separuh lintasan saat kecepatan negatif serta kesulitan pada titik balik. Solusi trigonometrik lengkap dan data awal menyelesaikan masalah tanda tersebut.
+
+Jika $c\lt 0$, model justru memasukkan energi ($E'\ge0$). Itu bukan redaman pasif. Jika $k\lt 0$, energi potensial tidak lagi positif dan klasifikasi stabilitas di atas tidak berlaku. Jelaskan asumsi sebelum memberi interpretasi fisik.
+
+#### CII21.10 — Persamaan gelombang dan karakteristik d'Alembert
+
+##### Dari gerak satu koordinat ke medan
+
+Untuk tali ideal atau medan skalar satu dimensi, besaran $u(x,t)$ bergantung pada posisi $x$ dan waktu $t$. Persamaan gelombang homogen:
+
+```math
+u_{tt}=v^2u_{xx},\qquad v\gt 0.
+```
+
+Konstanta $v$ adalah kecepatan rambat (panjang per waktu). Satuan kedua ruas sama karena $v^2$ mengubah satuan turunan ruang kedua menjadi turunan waktu kedua.
+
+Persamaan ini adalah persamaan diferensial parsial (PDP), bukan persamaan diferensial biasa: terdapat dua variabel bebas. Kita membahas solusi klasik $C^2$ pada seluruh garis ruang dan waktu, tanpa kondisi batas dinding.
+
+**Istilah.** *Karakteristik* adalah kurva khas yang mengorganisasi propagasi suatu PDP. Nama rumus d'Alembert menghormati Jean le Rond d'Alembert (1717–1783).
+
+##### Gelombang berjalan
+
+Jika $F,G$ kelas $C^2$ pada $\mathbb R$, maka
+
+```math
+u(x,t)=F(x-vt)+G(x+vt)
+```
+
+adalah solusi.
+
+Bukti:
+
+```math
+u_{xx}=F''(x-vt)+G''(x+vt),
+```
+
+```math
+u_{tt}=v^2F''(x-vt)+v^2G''(x+vt).
+```
+
+Faktor $v^2$ persis yang dibutuhkan.
+
+Untuk $F(x-vt)$, jika $x-vt$ konstan, grafik bentuk bergerak ke kanan dengan laju $v$. Untuk $G(x+vt)$, posisi bergerak ke kiri dengan laju yang sama.
+
+Jika $F(s)=e^{-s^2}$, puncak $F(x-vt)$ berada pada $x=vt$. Jika $G(s)=\cos s$, setiap pola fase $x+vt$ bergerak ke kiri. Setelah dua gelombang dijumlah, pergeseran bentuk tunggal tidak otomatis berlaku karena ada dua arah.
+
+##### Pembuktian semua solusi klasik
+
+Tidak cukup memeriksa satu keluarga solusi. Kita perlu menunjukkan bahwa di seluruh bidang $(x,t)$ tidak ada solusi klasik selain keluarga tersebut.
+
+Ganti koordinat:
+
+```math
+\xi=x-vt,\qquad \eta=x+vt.
+```
+
+Pemetaan invertibel karena $v\gt 0$,
+
+```math
+x=\frac{\xi+\eta}{2},\qquad
+t=\frac{\eta-\xi}{2v}.
+```
+
+Tulis $u(x,t)=U(\xi,\eta)$. Aturan rantai memberi
+
+```math
+\partial_x=\partial_\xi+\partial_\eta,\qquad
+\partial_t=-v\partial_\xi+v\partial_\eta.
+```
+
+Maka, menggunakan kesamaan turunan campuran,
+
+```math
+u_{xx}=U_{\xi\xi}+2U_{\xi\eta}+U_{\eta\eta},
+```
+
+```math
+u_{tt}=v^2(U_{\xi\xi}-2U_{\xi\eta}+U_{\eta\eta}).
+```
+
+Substitusi ke PDP menyisakan $-4v^2U_{\xi\eta}=0$, sehingga $U_{\xi\eta}=0$.
+
+Pada seluruh bidang, $U_\xi$ tidak bergantung pada $\eta$. Integrasikan terhadap $\xi$:
+
+```math
+U(\xi,\eta)=F(\xi)+G(\eta).
+```
+
+Sebagai bukti eksplisit, pilih nilai dasar $\eta=0$. Dari $U_{\xi\eta}=0$, $U_\xi(\xi,\eta)=U_\xi(\xi,0)$. Jadi $U(\xi,\eta)-U(\xi,0)$ konstan terhadap $\xi$, sama dengan $U(0,\eta)-U(0,0)$. Ambil $F(\xi)=U(\xi,0)$, $G(\eta)=U(0,\eta)-U(0,0)$.
+
+Pada domain terbuka yang lebih rumit, kesimpulan ini berlaku lokal pada persegi panjang dalam koordinat baru. Kesimpulan global memerlukan geometri domain yang mendukung pengintegrasian tersebut.
+
+##### Data awal dan rumus d'Alembert
+
+Diberikan simpangan awal $f(x)$ dan kecepatan awal $g(x)$,
+
+```math
+u(x,0)=f(x),\qquad u_t(x,0)=g(x).
+```
+
+Andaikan $f\in C^2(\mathbb R)$ dan $g\in C^1(\mathbb R)$. Dari bentuk umum,
+
+```math
+F(x)+G(x)=f(x),\qquad
+-vF'(x)+vG'(x)=g(x).
+```
+
+Turunkan persamaan pertama:
+
+```math
+F'+G'=f'.
+```
+
+Selesaikan sistem dua persamaan untuk turunan:
+
+```math
+F'=\frac12f'-\frac{g}{2v},\qquad
+G'=\frac12f'+\frac{g}{2v}.
+```
+
+Dengan antiturunan $H'=g$, didapat $F=f/2-H/(2v)+C_1$, $G=f/2+H/(2v)+C_2$ dengan $C_1+C_2=0$ dari simpangan awal. Maka konstanta saling hilang, menghasilkan
+
+```math
+u(x,t)=\frac{f(x-vt)+f(x+vt)}2+
+\frac1{2v}\int_{x-vt}^{x+vt}g(s)\,ds.
+```
+
+Ini rumus d'Alembert. Karena setiap solusi klasik mempunyai bentuk dua gelombang berjalan dan data menentukan gabungannya, solusi klasik seluruh garis unik.
+
+**Verifikasi data.** Pada $t=0$, bagian rata-rata menjadi $f(x)$, integral nol. Turunan terhadap $t$ bagian rata-rata adalah $v(-f'(x-vt)+f'(x+vt))/2$; pada nol kedua turunan saling menghapus. Turunan integral menggunakan dua batas yang bergerak, memberi $(g(x+vt)+g(x-vt))/2$ dan pada nol sama dengan $g(x)$.
+
+**Contoh.** Jika $v=2$, $f(x)=x^2$, $g(x)=3$, maka
+
+```math
+u(x,t)=x^2+4t^2+3t.
+```
+
+Periksa $u_{tt}=8=4u_{xx}$; data $u(x,0)=x^2$, $u_t(x,0)=3$.
+
+Jika $g=0$, solusi adalah rata-rata dua profil awal yang bergerak ke kiri dan kanan. Jika $f=0$, solusi adalah integral kecepatan awal pada interval yang panjangnya bertambah $2vt$.
+
+##### Domain pengaruh dan pembatasan model
+
+Untuk $t\ge0$, nilai $u(x,t)$ hanya bergantung pada $f$ di kedua ujung $x\pm vt$ dan $g$ di interval antara keduanya. Jika perubahan data berada di luar interval itu, perubahan tersebut belum memengaruhi titik $(x,t)$.
+
+Ini adalah kecepatan rambat hingga. Tidak sama dengan kecepatan vertikal $u_t(x,t)$ dari simpangan tali.
+
+Pada tali terbatas $0\le x\le L$, kondisi batas misalnya $u(0,t)=u(L,t)=0$ diperlukan. Formula seluruh garis tidak otomatis memenuhi syarat ini. Refleksi ganjil dan periodisasi bisa digunakan untuk kondisi batas tertentu dengan syarat kompatibilitas data, tetapi pembahasan lengkap berada di kajian PDP lanjutan.
+
+Untuk data yang tidak terdiferensialkan (misalnya profil berbentuk sudut), formula masih dapat memberi fungsi kontinu, namun tidak otomatis menghasilkan solusi klasik $C^2$. Solusi lemah memerlukan definisi dan teori lain.
+
+**Kaitan sumber.** R3 Bab XVI hlm. 187 memberikan verifikasi dua profil berjalan melalui aturan rantai; Bab XXI hlm. 246–247 memberi perubahan koordinat dan interpretasi gerak. Pembuktian klasifikasi solusi, data awal, keunikan, dan domain pengaruh di sini mengisi rincian yang belum disediakan oleh teks sumber. R6 Bab 15 menyebut PDP sebagai kelas berbeda, bukan sumber metode d'Alembert lengkap.
+
+#### Latihan bertahap
+
+##### A — Potensial dan domain (1–10)
+
+1. Tentukan apakah $(4x+3y)\,dx+(3x+2y)\,dy=0$ eksak, dan cari potensial.
+2. Cari potensial $(e^x\cos y)\,dx-(e^x\sin y)\,dy$.
+3. Selesaikan $(2xy+y^2)\,dx+(x^2+2xy)\,dy=0$.
+4. Apakah $(x^2+2y)\,dx+(x+y^2)\,dy$ eksak?
+5. Temukan potensial $(1/x+y)\,dx+x\,dy$ pada komponen $x\gt 0$ dan $x\lt 0$.
+6. Untuk persamaan $(2x+2y)\,dx+(2x+6y)\,dy=0$, pilih konstanta yang sesuai dengan $y(1)=1$.
+7. Berikan syarat titik pada $U(x,y)=x^2+y^2$ agar kurva level dapat ditulis lokal sebagai $y(x)$.
+8. Hitung integral bentuk $(-y\,dx+x\,dy)/(x^2+y^2)$ pada lingkaran radius $3$ berorientasi berlawanan arah jarum jam.
+9. Buktikan bahwa potensial pada domain terhubung unik hingga konstanta.
+10. Cari potensial bentuk $y\,dx+x\,dy$ pada seluruh bidang melalui rumus integral persegi panjang berpusat dasar $(1,2)$, dengan normalisasi $U(1,2)=0$.
+
+##### B — Faktor integrasi (11–20)
+
+11. Cari faktor $\mu(x)$ dan solusi $(3xy+x)\,dx+x^2\,dy=0$ pada $x\gt 0$.
+12. Cari faktor $\mu(y)$ dan solusi $y\,dx+3x\,dy=0$ pada $y\gt 0$.
+13. Cari faktor $\mu(x)$ untuk $(y+xy)\,dx+x\,dy=0$ pada $x\gt 0$ dan selesaikan.
+14. Cari faktor $\mu(y)$ untuk $y^2\,dx+(4xy+2y)\,dy=0$ pada $y\gt 0$.
+15. Tulis $y'+3y/x=x$ dalam bentuk diferensial, dan selesaikan pada $x\gt 0$.
+16. Pada $x\gt 0$, selesaikan $(2y-x)\,dx+x\,dy=0$.
+17. Pada $y\gt 0$, selesaikan $y\,dx+(2x+y^2)\,dy=0$.
+18. Tunjukkan cabang solusi yang hilang bila $y\,dx+2x\,dy=0$ dibagi dengan $y$.
+19. Apakah pengali konstan tak nol dapat membuat bentuk tidak eksak menjadi eksak? Buktikan.
+20. Periksa apakah $(y^2+x)\,dx+(x^2+y)\,dy$ memenuhi tes faktor hanya $x$ atau hanya $y$ pada $x,y\gt 0$.
+
+##### C — Akar karakteristik dan data awal (21–30)
+
+21. Selesaikan $y''-5y'+6y=0$.
+22. Selesaikan $y''+7y'+12y=0$ dengan $y(0)=2$, $y'(0)=-7$.
+23. Selesaikan $y''-8y'+16y=0$ dengan $y(0)=0$, $y'(0)=1$.
+24. Selesaikan $y''+2y'+10y=0$.
+25. Selesaikan $4y''+4y'+5y=0$.
+26. Selesaikan $y''+3y'=0$ dengan $y(0)=2$, $y'(0)=6$.
+27. Selesaikan $y''=0$ dengan $y(2)=1$, $y'(2)=-4$.
+28. Verifikasi langsung $y=(1+3t)e^{-2t}$ memenuhi $y''+4y'+4y=0$.
+29. Jika $r$ akar berulang polinom $P(s)=s^2+ps+q$, buktikan $te^{rt}$ memenuhi PDB dengan substitusi derivatif.
+30. Mengapa $y=e^{t}$ sebagai satu-satunya tebakan tidak lengkap untuk $y''-2y'+y=0$?
+
+##### D — Osilator dan energi (31–40)
+
+31. Massa $m=3$, pegas $k=75$ tanpa redaman. Tentukan $\omega_0$ dan periode solusi nonnol.
+32. Dengan $m=1,k=16,c=0$, $y_0=3,v_0=8$, tentukan solusi dan amplitudo.
+33. Untuk $m=2,k=8,c=0$, $y_0=1,v_0=3$, hitung energi.
+34. Untuk $m=1,k=9,c=4$, klasifikasikan redaman dan frekuensi sudut osilasi.
+35. Tentukan redaman kritis $c$ jika $m=2,k=50$.
+36. Untuk $m=1,k=4,c=5$, tentukan akar dan klasifikasi.
+37. Untuk $m=2,k=18,c=12$, $y_0=1,v_0=0$, tentukan solusi.
+38. Untuk osilator teredam dengan $c=3$ dan $y'(t_*)=-2$, tentukan $E'(t_*)$.
+39. Apakah energi osilator tanpa redaman dapat nol bila posisi awal tidak nol? Jelaskan.
+40. Untuk $m=1,k=1,c=-2$, hitung akar dan jelaskan mengapa bukan redaman pasif.
+
+##### E — Gelombang (41–50)
+
+41. Verifikasi $u(x,t)=\sin(x-5t)$ memenuhi persamaan gelombang dengan laju lima.
+42. Tentukan arah rambat $u(x,t)=e^{-(x+3t)^2}$ dan posisi puncak saat $t=2$.
+43. Cari solusi $v=1$, $f(x)=\cos x$, $g=0$.
+44. Cari solusi $v=3$, $f=0$, $g(x)=2x$.
+45. Cari solusi $v=2$, $f(x)=x$, $g(x)=4$.
+46. Jika $u=F(x-vt)$ dan $f(x)=x^2$, kecepatan awal apa yang diperlukan?
+47. Tentukan interval data awal yang dapat memengaruhi $u(7,2)$ jika $v=3$.
+48. Apakah $u(x,t)=\cos x\cos(2t)$ memenuhi persamaan gelombang dengan $v=1$? Jika tidak, tentukan $v\gt 0$ yang sesuai.
+49. Cari solusi untuk $v=1$, $f(x)=0$, $g(x)=\cos x$.
+50. Jika $f(x)=1$, $g(x)=0$, apakah rumus d'Alembert seluruh garis otomatis memenuhi kondisi batas tali $u(0,t)=0$? Jelaskan.
+
+#### Pembahasan latihan
+
+##### A
+
+1. $M_y=3=N_x$. Integrasi $M$ memberi $2x^2+3xy+h(y)$, lalu $h'=2y$. Potensial $U=2x^2+3xy+y^2$.
+2. Turunan silang $-e^x\sin y$ sama. $U=e^x\cos y$ memberi kedua komponen.
+3. $M_y=2x+2y=N_x$. $U=x^2y+xy^2$; solusi $x^2y+xy^2=C$.
+4. Tidak. $M_y=2$, sedangkan $N_x=1$.
+5. $M_y=1=N_x$. $U=\ln|x|+xy$, dengan konstanta bebas terpisah pada kedua komponen.
+6. $U=x^2+2xy+3y^2$. Pada $(1,1)$ nilainya enam, jadi $C=6$.
+7. $U_y=2y$. Bila $y\ne0$, teorema fungsi implisit memberi grafik lokal. Pada $(\pm r,0)$ dengan $r\gt 0$, lingkaran memiliki singgung vertikal dan tidak merupakan satu grafik $y(x)$ lokal di sekitar titik itu. Level nol hanya satu titik, bukan kurva reguler.
+8. Parametrisasi $(x,y)=(3\cos t,3\sin t)$. Bentuk menjadi $dt$ sepanjang lintasan, sehingga integral $2\pi$.
+9. Selisih dua potensial memiliki gradien nol. Sepanjang lintasan antara dua titik, aturan rantai memberi perubahan nol; domain terbuka terhubung dapat dihubungkan dengan lintasan poligonal. Maka selisih konstan.
+10. $\int_1^x2\,ds+\int_2^y x\,dt=2(x-1)+x(y-2)=xy-2$. Nilainya nol pada $(1,2)$.
+
+##### B
+
+11. Rasio $(3x-2x)/x^2=1/x$, maka $\mu=x$. Potensial $x^3y+x^3/3$, jadi $y=C/x^3-1/3$.
+12. Rasio $(3-1)/y=2/y$, maka $\mu=y^2$. Potensial $xy^3$, sehingga $xy^3=C$.
+13. Rasio $(1+x-1)/x=1$, sehingga $\mu=e^x$. Potensial $xe^xy$, jadi $y=C/(xe^x)$.
+14. Rasio $(4y-2y)/y^2=2/y$, jadi $\mu=y^2$. Potensial $xy^4+y^4/2$.
+15. $(3y/x-x)\,dx+dy=0$. Faktor $x^3$. Integrasi $(x^3y)'=x^4$ memberi $x^3y=x^5/5+C$, atau $y=x^2/5+C/x^3$.
+16. Rasio $(2-1)/x=1/x$. Faktor $x$. Potensial $x^2y-x^3/3$, sehingga $y=x/3+C/x^2$.
+17. Rasio $(2-1)/y=1/y$. Faktor $y$. Potensial $xy^2+y^4/4$, jadi $xy^2+y^4/4=C$.
+18. $y=0$ adalah grafik solusi persamaan awal karena $dy/dx=0$ dan $y=0$. Pembagian dengan $y$ tidak terdefinisi sepanjang grafik ini.
+19. Tidak. Untuk konstanta $k\ne0$, $(kM)_y-(kN)_x=k(M_y-N_x)$. Jika selisih semula tidak identik nol, selisih baru juga tidak identik nol.
+20. Rasio faktor $x$ adalah $2(y-x)/(x^2+y)$. Turunannya terhadap $y$ adalah $2(x^2+x)/(x^2+y)^2\gt 0$, jadi bergantung pada $y$. Rasio faktor $y$ adalah $2(x-y)/(y^2+x)$ dan turunannya terhadap $x$ adalah $2(y^2+y)/(y^2+x)^2\gt 0$, jadi bergantung pada $x$. Kedua tes gagal.
+
+##### C
+
+21. Akar $2,3$; $y=Ae^{2t}+Be^{3t}$.
+22. Akar $-3,-4$. $A+B=2$, $-3A-4B=-7$, maka $A=B=1$. Solusi $e^{-3t}+e^{-4t}$.
+23. Akar empat berulang. $y=(A+Bt)e^{4t}$, $A=0$, $B=1$, jadi $te^{4t}$.
+24. Akar $-1\pm3i$. Solusi $e^{-t}(A\cos3t+B\sin3t)$.
+25. Bagi dengan empat: $r^2+r+5/4=0$. Akar $-1/2\pm i$. Solusi $e^{-t/2}(A\cos t+B\sin t)$.
+26. Akar nol dan $-3$. $y=A+Be^{-3t}$. Kecepatan awal $-3B=6$ memberi $B=-2$, maka $A=4$.
+27. $y=A+B(t-2)$; dari data $A=1$, $B=-4$.
+28. $y'=(1-6t)e^{-2t}$ dan $y''=(-8+12t)e^{-2t}$. Jumlah $y''+4y'+4y=e^{-2t}[(-8+12t)+(4-24t)+(4+12t)]=0$.
+29. Untuk $y=te^{rt}$, $y'=(1+rt)e^{rt}$, $y''=(2r+r^2t)e^{rt}$. Maka $L[y]=e^{rt}[(2r+p)+tP(r)]$. Akar berulang memenuhi $P(r)=P'(r)=0$, sehingga hasil nol.
+30. Akar satu berulang; $te^t$ juga solusi dan bukan kelipatan konstan $e^t$. Untuk data awal $y(0)=0,y'(0)=1$, tidak ada kelipatan $e^t$ yang sesuai, tetapi $te^t$ sesuai.
+
+##### D
+
+31. $\omega_0=\sqrt{75/3}=5$. Periode $2\pi/5$.
+32. $\omega_0=4$, $A=3$, $B=8/4=2$. Solusi $3\cos4t+2\sin4t$, amplitudo $\sqrt{13}$.
+33. $E(0)=(2/2)3^2+(8/2)1^2=13$. Karena tanpa redaman, nilai tetap 13.
+34. $\gamma=2$, $\omega_0=3$, sehingga $\gamma\lt \omega_0$; redaman kurang. $\omega_d=\sqrt{9-4}=\sqrt5$.
+35. $c=2\sqrt{2\cdot50}=20$.
+36. $r^2+5r+4=0$, akar $-1,-4$; redaman berlebih.
+37. Bagi persamaan dengan dua: $r^2+6r+9=0$, akar berulang $-3$. $A=1$ dan $B-3=0$, maka $y=(1+3t)e^{-3t}$.
+38. $E'=-3(-2)^2=-12$ dalam satuan energi per waktu.
+39. Tidak jika $m,k\gt 0$. Suku potensial awal $ky_0^2/2\gt 0$, sehingga energi konstan positif.
+40. $r^2-2r+1=(r-1)^2=0$. Solusi $(A+Bt)e^t$ bertumbuh untuk setiap solusi nonnol saat $t\to\infty$. $E'=2(y')^2\ge0$, bukan kehilangan energi pasif.
+
+##### E
+
+41. $u_{xx}=-\sin(x-5t)$ dan $u_{tt}=-25\sin(x-5t)=25u_{xx}$.
+42. Profil bergantung pada $x+3t$ dan berjalan ke kiri. Puncak terjadi saat $x+3t=0$, jadi $x=-6$ pada $t=2$.
+43. $u=(\cos(x-t)+\cos(x+t))/2=\cos x\cos t$.
+44. $u=(1/6)\int_{x-3t}^{x+3t}2s\,ds=((x+3t)^2-(x-3t)^2)/6=2xt$.
+45. Rata-rata $f$ adalah $x$. Integral $4$ sepanjang interval berpanjang $4t$, dibagi empat, memberi $4t$. Solusi $x+4t$.
+46. $F(x)=x^2$; $u_t(x,0)=-vF'(x)=-2vx$.
+47. $[7-3\cdot2,7+3\cdot2]=[1,13]$; simpangan awal pada kedua ujung dan kecepatan awal sepanjang interval.
+48. $u_{tt}=-4u$ dan $u_{xx}=-u$. Jadi diperlukan $v^2=4$, $v=2$, bukan satu.
+49. $u=(1/2)[\sin(x+t)-\sin(x-t)]=\cos x\sin t$.
+50. Solusi seluruh garis $u=1$, sehingga $u(0,t)=1\ne0$. Bahkan data awal tidak kompatibel dengan batas nol pada $x=0$.
+
+#### Evaluasi penguasaan
+
+Masing-masing soal bernilai 4 poin. Total 40; sasaran 32.
+
+1. Buktikan syarat cukup $M_y=N_x$ untuk bentuk $C^1$ pada persegi panjang dan tulis potensial eksplisit melalui integral.
+2. Berikan contoh bentuk dengan turunan silang sama tetapi tanpa potensial global, serta pembuktian.
+3. Turunkan dua tes faktor integrasi hanya $x$ dan hanya $y$. Nyatakan syarat nonnol.
+4. Selesaikan $(6xy+3x^2)\,dx+x^2\,dy=0$ pada $x\gt 0$ dengan $y(1)=0$.
+5. Buktikan bahwa faktor operator $(D-r_1)(D-r_2)$ menghasilkan keluarga solusi lengkap bila akar berbeda atau berulang.
+6. Selesaikan $y''+6y'+25y=0$ dengan $y(0)=2$, $y'(0)=-2$.
+7. Untuk massa–pegas $m=4,k=36,c=24$, klasifikasikan sistem, tentukan solusi jika $y_0=2,v_0=-1$, dan tunjukkan energi meluruh.
+8. Buktikan secara aljabar jumlah nol solusi nontrivial redaman berlebih tidak lebih dari satu.
+9. Turunkan persamaan $U_{\xi\eta}=0$ dari $u_{tt}=v^2u_{xx}$ menggunakan koordinat karakteristik. Buktikan semua solusi klasik pada seluruh bidang berwujud dua profil.
+10. Tentukan solusi gelombang untuk $v=2$, $u(x,0)=x^2$, $u_t(x,0)=\sin x$, dan verifikasi PDP serta kedua data.
+
+##### Kunci evaluasi
+
+1. Ambil titik dasar $(x_0,y_0)$ dan
+```math
+U=\int_{x_0}^xM(s,y_0)\,ds+\int_{y_0}^yN(x,t)\,dt.
+```
+   Turunan terhadap $y$ memberi $N$. Turunan terhadap $x$ memberi $M(x,y_0)+\int_{y_0}^yN_x(x,t)\,dt=M(x,y_0)+M(x,y)-M(x,y_0)=M(x,y)$. Kontinuitas turunan pertama dan domain persegi panjang memungkinkan langkah integral dan diferensiasi.
+2. Gunakan $M=-y/(x^2+y^2)$ dan $N=x/(x^2+y^2)$ pada bidang berlubang. Turunan silang sama. Integral pada lingkaran satu putaran positif $2\pi$, padahal setiap bentuk eksak memiliki integral tertutup nol. Maka potensial global tidak ada.
+3. Jika $\mu=\mu(x)$, syarat $(\mu M)_y=(\mu N)_x$ memberi $\mu'/\mu=(M_y-N_x)/N$ pada $N\ne0$. Jika $\mu=\mu(y)$, diperoleh $\mu'/\mu=(N_x-M_y)/M$ pada $M\ne0$. Bila masing-masing rasio bergantung pada variabel yang tepat, eksponensial antiturunannya merupakan pengali nonnol. Faktor harus terdefinisi dan nonnol agar ekuivalensi sah.
+4. $(M_y-N_x)/N=(6x-2x)/x^2=4/x$, maka $\mu=x^4$. Potensial $U=x^6y+3x^7/7$. Data $y(1)=0$ memberi $C=3/7$. Jadi $y=3/(7x^6)-3x/7$.
+5. Dengan $v=y'-r_2y$, persamaan memberi $v'=r_1v$ sehingga $v=Ke^{r_1t}$. Integrasi $(e^{-r_2t}y)'=Ke^{(r_1-r_2)t}$ memberi $Ae^{r_1t}+Be^{r_2t}$ bila berbeda, atau $(A+Bt)e^{rt}$ bila berulang. Setiap solusi mengikuti rangkaian langkah ekuivalen ini, dan semua fungsi hasil memenuhi persamaan. Ini membuktikan kelengkapan.
+6. Akar $-3\pm4i$. $y=e^{-3t}(A\cos4t+B\sin4t)$. $A=2$, $-3A+4B=-2$, jadi $B=1$. Solusi $e^{-3t}(2\cos4t+\sin4t)$.
+7. $c=2\sqrt{4\cdot36}=24$, redaman kritis. Akar $-c/(2m)=-3$. $A=2$, $B-3A=-1$ memberi $B=5$. Jadi $y=(2+5t)e^{-3t}$. $E'=-24(y')^2\le0$ dan $y,y'\to0$ sehingga energi menuju nol.
+8. Untuk akar $r_1\ne r_2$ real negatif, bagi $y=Ae^{r_1t}+Be^{r_2t}$ dengan $e^{r_2t}\gt 0$. Nol sama dengan nol $Ae^{(r_1-r_2)t}+B$. Bila $A=0$, solusi nontrivial tidak punya nol. Bila $A\ne0$, fungsi ini monoton ketat dan memiliki paling banyak satu nol.
+9. Definisikan $\xi=x-vt,\eta=x+vt$. Karena $v\gt 0$, transformasi invertibel. Dengan $\partial_x=\partial_\xi+\partial_\eta$ dan $\partial_t=v(-\partial_\xi+\partial_\eta)$, selisih $u_{tt}-v^2u_{xx}=-4v^2U_{\xi\eta}$. Maka $U_{\xi\eta}=0$, sehingga $U_\xi(\xi,\eta)=U_\xi(\xi,0)$. Integrasikan terhadap $\xi$ untuk memperoleh $U(\xi,\eta)=U(\xi,0)+U(0,\eta)-U(0,0)=F(\xi)+G(\eta)$. Transformasikan kembali.
+10. Gunakan d'Alembert. Bagian simpangan awal $x^2+4t^2$. Bagian kecepatan awal:
+```math
+\frac14[-\cos s]_{x-2t}^{x+2t}
+=\frac12\sin x\sin2t.
+```
+   Maka
+```math
+u=x^2+4t^2+\frac12\sin x\sin2t.
+```
+   $u_{tt}=8-2\sin x\sin2t$ dan $4u_{xx}=8-2\sin x\sin2t$. Pada nol, $u=x^2$ dan $u_t=8t+\sin x\cos2t$ memberi $\sin x$.
+
+#### Daftar periksa
+
+- Saya membuktikan potensial melalui turunan silang, bukan hanya mengingat rumus.
+- Saya memahami syarat domain dan mengapa loop di domain berlubang bisa menghambat potensial global.
+- Saya memeriksa nol atau singularitas faktor integrasi sebelum menyatakan ekuivalensi.
+- Saya dapat membuktikan keluarga solusi orde dua melalui faktorisasi, lalu memilih konstanta dari dua data awal.
+- Saya menafsirkan redaman dengan satuan, asumsi fisik, diskriminan, serta hukum energi.
+- Saya dapat memperoleh dua profil gelombang, menerapkan data awal, dan menjelaskan domain pengaruh.
+- Saya tidak menganggap solusi seluruh garis otomatis memenuhi kondisi batas suatu tali terbatas.
+
+### CII 21.1 C — Evaluasi persamaan diferensial skalar dan persamaan gelombang
+
+Setiap persamaan diferensial menghubungkan fungsi yang belum diketahui dengan satu atau lebih turunannya. Pada latihan berikut, tujuan pertama bukan mencari sebuah rumus, tetapi mengenali tipe persamaan, memilih interval, dan menentukan apakah suatu manipulasi menghilangkan solusi tertentu. Setelah memperoleh calon solusi, masukkan kembali ke persamaan dan data awal.
+
+#### 1. Petunjuk
+
+Kerjakan kelompok A–D dengan memperlihatkan pemisahan variabel, faktor integrasi, fungsi potensial, atau persamaan karakteristik yang digunakan. Pada persamaan gelombang, jelaskan sebelum menghitung bagaimana dua fungsi satu variabel merepresentasikan gerak dua arah.
+
+#### 2. Soal utama
+
+##### A — Klasifikasi dan pemisahan variabel
+
+**A1.** Klasifikasikan $y''+3xy'=x^2$ menurut orde, linearitas, dan apakah ODE atau PDE.
+
+**A2.** Klasifikasikan $u_t=u_{xx}+u^2$ menurut orde dan linearitas.
+
+**A3.** Selesaikan $y'=3y$ dengan $y(0)=-2$.
+
+**A4.** Selesaikan $y'=y(2-y)$ untuk $y(0)=1$. Sebutkan terlebih dahulu semua solusi ekuilibrium.
+
+**A5.** Selesaikan $y'=x/y$ untuk $y(0)=-2$ pada interval yang memuat nol.
+
+**A6.** Apakah semua solusi $y'=\sqrt{|y|}$ dengan $y(0)=0$ identik nol? Buat dua solusi berbeda dan jelaskan mengapa tidak melanggar teorema keunikan biasa.
+
+##### B — Persamaan linear orde satu
+
+**B1.** Selesaikan $y'+2y=6$ dengan $y(0)=1$.
+
+**B2.** Selesaikan $y'+xy=x$ pada seluruh garis real. Nyatakan keluarga solusi.
+
+**B3.** Selesaikan $y'+(1/x)y=x$ dengan $y(1)=0$ pada interval maksimal yang memuat titik awal.
+
+**B4.** Selesaikan $y'-y=2$ dengan $y(0)=0$. Apakah solusi menuju ekuilibrium?
+
+**B5.** Selesaikan $y'+2y=\cos t$ dengan $y(0)=0$. Identifikasi solusi periodik khusus dan bagian transien.
+
+**B6.** Buktikan bahwa dua solusi berbeda dari persamaan linear $y'+p(t)y=q(t)$ pada interval terhubung tidak dapat bersilangan.
+
+##### C — Persamaan eksak dan faktor integrasi
+
+**C1.** Periksa eksak atau tidak: $(2xy+3)\,dx+(x^2+2y)\,dy=0$.
+
+**C2.** Temukan fungsi potensial dan keluarga kurva solusi dari C1.
+
+**C3.** Apakah $y\,dx-x\,dy=0$ eksak pada seluruh bidang? Jika tidak, cari faktor integrasi yang hanya tergantung $x$ pada domain $x\ne0$.
+
+**C4.** Selesaikan $(y^2+x)\,dx+2xy\,dy=0$, dengan mencari potensial jika persamaan eksak.
+
+**C5.** Untuk bentuk diferensial $M\,dx+N\,dy$, turunkan kondisi agar faktor integrasi $\mu$ yang hanya bergantung $y$ dapat digunakan (pada daerah $M\ne0$).
+
+**C6.** Mengapa kondisi $M_y=N_x$ saja tidak menjamin adanya potensial global pada setiap domain terbuka? Berikan contoh pada bidang berlubang.
+
+##### D — Orde dua dan gelombang
+
+**D1.** Selesaikan $y''-5y'+6y=0$ dengan $y(0)=0,y'(0)=1$.
+
+**D2.** Selesaikan $y''+4y'+4y=0$ dengan $y(0)=1,y'(0)=0$.
+
+**D3.** Selesaikan $y''+9y=0$ dengan $y(0)=2,y'(0)=3$.
+
+**D4.** Untuk D3, buktikan bahwa kuantitas $(y')^2+9y^2$ konstan, lalu hitung nilainya.
+
+**D5.** Klasifikasikan redaman persamaan $y''+2b y'+4y=0$ untuk $b\gt 0$ berdasarkan akar karakteristik. Kapan solusi berosilasi? Kapan terjadi akar ganda?
+
+**D6.** Selesaikan $u_{tt}=4u_{xx}$ pada garis real dengan $u(x,0)=x^2$ dan $u_t(x,0)=0$.
+
+#### 3. Tantangan opsional
+
+**T1.** Untuk $y'=y^2$, telaah semua solusi dengan data awal $y(0)=a$ dan interval maksimal. Jelaskan mengapa koefisien yang halus tidak menjamin solusi bertahan untuk seluruh waktu.
+
+**T2.** Selesaikan $y''+4y=\cos 2t$ dengan data awal nol. Jelaskan mengapa ansatz kombinasi sinus-kosinus biasa gagal dan faktor $t$ muncul.
+
+**T3.** Buktikan rumus d'Alembert untuk data $u(x,0)=f(x)$ dan $u_t(x,0)=g(x)$ pada garis real, dengan kecepatan $c\gt 0$. Nyatakan regularitas data yang cukup bagi solusi klasik.
+
+**T4.** Pada domain $\mathbb R^2\setminus\{0\}$, periksa bahwa
+
+```math
+\omega=\frac{-y\,dx+x\,dy}{x^2+y^2}
+```
+
+memenuhi kondisi lokal eksak, tetapi tidak mempunyai potensial tunggal global. Gunakan integral pada lingkaran satuan.
+
+#### 4. Pembahasan A
+
+**A1.** Ini ODE karena fungsi $y$ hanya memiliki satu variabel bebas $x$. Orde dua karena turunan tertinggi ialah $y''$. Persamaan linear karena $y$ dan turunannya hanya muncul berpangkat satu dan tidak saling dikalikan; koefisien $3x$ bergantung pada variabel bebas, bukan pada fungsi yang belum diketahui.
+
+**A2.** Ini PDE orde dua karena ada dua variabel bebas dan turunan tertinggi $u_{xx}$. Suku $u^2$ membuatnya nonlinier.
+
+**A3.** Jika $y\ne0$, integrasi $y'/y=3$ memberi $\log|y|=3x+C$, sehingga $y=Ae^{3x}$. Solusi nol juga termasuk ketika $A=0$. Data awal $A=-2$, maka $y=-2e^{3x}$.
+
+**A4.** Solusi ekuilibrium $y=0,2$. Pada daerah $0\lt y\lt2$, pisahkan dan uraikan pecahan.
+
+```math
+\frac{1}{y(2-y)}=\frac12\left(\frac1y+\frac1{2-y}\right).
+```
+
+Integrasi memberi $\log(y/(2-y))=2x+C$. Data awal menghasilkan $C=0$, jadi
+
+```math
+y=\frac{2e^{2x}}{1+e^{2x}}.
+```
+
+Rumus ini berlaku untuk seluruh real, dan turunannya memenuhi persamaan. Solusi ekuilibrium tidak boleh hilang akibat pembagian.
+
+**A5.** Domain persamaan mengecualikan $y=0$. Kalikan dengan $y$ dan integrasikan:
+
+```math
+\frac{y^2}{2}=\frac{x^2}{2}+C,\qquad y^2=x^2+4.
+```
+
+Data awal negatif memilih $y=-\sqrt{x^2+4}$, yang tidak pernah nol. Interval maksimalnya seluruh garis real.
+
+**A6.** Solusi pertama $y(t)=0$ untuk semua $t$. Solusi kedua ialah $y(t)=0$ untuk $t\le0$ dan $y(t)=t^2/4$ untuk $t\gt 0$. Turunan di titik sambung nol, sehingga persamaan terpenuhi.
+
+Fungsi ruas kanan $f(y)=\sqrt{|y|}$ tidak Lipschitz lokal di sekitar $y=0$, karena $\sqrt{|y|}/|y|=1/\sqrt{|y|}$ tak terbatas ketika $y\to0$. Hipotesis teorema keunikan standar tidak terpenuhi.
+
+#### 5. Pembahasan B
+
+**B1.** Faktor integrasi $e^{2t}$ jika variabel bebas ditulis $t$. Setelah dikalikan,
+
+```math
+(e^{2t}y)'=6e^{2t}.
+```
+
+Integrasi memberi $y=3+Ce^{-2t}$. Data awal $C=-2$, jadi $y=3-2e^{-2t}$.
+
+**B2.** Faktor integrasi $e^{x^2/2}$. Persamaan menjadi
+
+```math
+(e^{x^2/2}y)'=xe^{x^2/2}.
+```
+
+Ruas kanan adalah turunan $e^{x^2/2}$. Maka $y=1+Ce^{-x^2/2}$ untuk setiap $x\in\mathbb R$.
+
+**B3.** Koefisien $1/x$ singular di nol. Interval maksimal yang memuat $1$ ialah $(0,\infty)$. Faktor integrasi dapat digunakan sebagai $x$.
+
+```math
+(xy)'=x^2,\qquad xy=\frac{x^3}{3}+C.
+```
+
+Data $y(1)=0$ memberi $C=-1/3$, sehingga $y=x^2/3-1/(3x)$.
+
+**B4.** Solusi ekuilibrium ialah $-2$. Persamaan memberi $y=-2+Ce^t$. Data awal $C=2$. Maka $y(t)=-2+2e^t\to+\infty$ saat $t\to+\infty$, bukan menuju ekuilibrium. Tanda koefisien transien menentukan stabilitas.
+
+**B5.** Coba fungsi khusus $y_p=A\cos t+B\sin t$. Koefisien memberi
+
+```math
+B+2A=1,\qquad -A+2B=0.
+```
+
+Jadi $A=2/5,B=1/5$. Solusi homogen $Ce^{-2t}$, dan data awal memberi $C=-2/5$.
+
+```math
+y=\frac25\cos t+\frac15\sin t-\frac25e^{-2t}.
+```
+
+Dua suku trigonometrik adalah solusi periodik khusus; suku eksponensial adalah transien yang menghilang.
+
+**B6.** Bila $y_1,y_2$ adalah solusi, selisih $w=y_1-y_2$ memenuhi $w'+pw=0$. Pada interval dengan $p$ kontinu,
+
+```math
+w(t)=w(t_0)\exp\left(-\int_{t_0}^t p(s)\,ds\right).
+```
+
+Faktor eksponensial selalu positif. Jika $w(t_0)\ne0$, selisih tidak dapat nol di titik lain. Bila keduanya bertemu pada satu titik, rumus menunjukkan keduanya identik pada interval tersebut.
+
+#### 6. Pembahasan C
+
+**C1.** Dengan $M=2xy+3$ dan $N=x^2+2y$, didapat $M_y=2x=N_x$. Kedua komponen halus pada seluruh bidang, sehingga persamaan eksak pada domain sederhana ini.
+
+**C2.** Integrasikan $M$ terhadap $x$:
+
+```math
+\Phi(x,y)=x^2y+3x+h(y).
+```
+
+Diferensiasi terhadap $y$ dan cocokkan dengan $N$. Maka $x^2+h'(y)=x^2+2y$, sehingga $h(y)=y^2$. Keluarga solusi berupa kurva level $x^2y+3x+y^2=C$. Di titik regular kurva, hubungan ini menghasilkan solusi lokal; jika kurva gagal menjadi grafik $y(x)$, deskripsi implisit tetap perlu diperhatikan.
+
+**C3.** $M_y=1$, sementara $N_x=-1$. Untuk faktor $\mu(x)$, syarat eksak adalah $\mu M_y=\mu' N+\mu N_x$. Dengan $N=-x$,
+
+```math
+\frac{\mu'}{\mu}=\frac{M_y-N_x}{N}=-\frac2x.
+```
+
+Pilih $\mu=1/x^2$. Bentuk baru $y\,dx/x^2-dy/x$ adalah diferensial $-y/x$. Maka solusi $y=Cx$ pada masing-masing interval yang mengecualikan nol.
+
+**C4.** $M_y=2y=N_x$. Potensial dari integrasi $M$ terhadap $x$ adalah $xy^2+x^2/2$ dan turunannya terhadap $y$ memang $2xy$. Maka solusi level
+
+```math
+xy^2+\frac{x^2}{2}=C.
+```
+
+**C5.** Agar eksak, turunan silang $\partial_y(\mu M)=\partial_x(\mu N)$. Karena $\mu=\mu(y)$, ini berarti
+
+```math
+\mu'M+\mu M_y=\mu N_x.
+```
+
+Maka $\mu'/\mu=(N_x-M_y)/M$. Agar dapat diintegralkan sebagai fungsi $y$ saja, ruas kanan harus hanya bergantung $y$ pada daerah yang sedang diperiksa. Pilih faktor tak nol $\mu(y)=\exp\int r(y)\,dy$.
+
+**C6.** Ketaksamaan topologis global bukan bagian dari perhitungan turunan lokal. Pada bidang tanpa origin, bentuk sudut $\omega=(-y\,dx+x\,dy)/(x^2+y^2)$ memenuhi kesamaan turunan silang, tetapi integralnya mengelilingi lingkaran satuan adalah $2\pi\ne0$. Jika potensial tunggal global ada, integral sepanjang setiap lintasan tertutup harus nol. Bukti lengkap pada T4.
+
+#### 7. Pembahasan D
+
+**D1.** Persamaan karakteristik $(r-2)(r-3)=0$. Solusi $y=Ae^{2t}+Be^{3t}$. Data awal memberi $A+B=0$ dan $2A+3B=1$, sehingga $A=-1,B=1$. Hasil $y=e^{3t}-e^{2t}$.
+
+**D2.** Akar ganda $r=-2$. Solusi $(A+Bt)e^{-2t}$. Data awal meminta $A=1$ dan $B-2A=0$. Maka $y=(1+2t)e^{-2t}$.
+
+**D3.** Akar karakteristik $\pm3i$. Solusi real $y=A\cos3t+B\sin3t$. Data awal memberi $A=2$ dan $3B=3$. Jadi $y=2\cos3t+\sin3t$.
+
+**D4.** Diferensiasi energi kuadrat menghasilkan
+
+```math
+\frac{d}{dt}\left((y')^2+9y^2\right)
+=2y'(y''+9y)=0.
+```
+
+Nilainya dari data awal adalah $3^2+9(2^2)=45$. Energi ini konstan karena tidak ada redaman atau gaya paksa.
+
+**D5.** Akar $r=-b\pm\sqrt{b^2-4}$. Untuk $0\lt b\lt2$, akar kompleks konjugat, sehingga solusi memiliki faktor osilasi yang teredam eksponensial. Pada $b=2$, akar ganda $-2$ dan solusi berbentuk $(A+Bt)e^{-2t}$. Untuk $b\gt 2$, kedua akar real negatif dan tidak ada frekuensi osilasi intrinsik. Solusi nol tidak berosilasi pada kasus mana pun.
+
+**D6.** Kecepatan gelombang $c=2$. Data kecepatan awal nol memberi
+
+```math
+u(x,t)=\frac{(x-2t)^2+(x+2t)^2}{2}=x^2+4t^2.
+```
+
+Verifikasi: $u_{tt}=8$ dan $4u_{xx}=8$, sedangkan $u(x,0)=x^2,u_t(x,0)=0$.
+
+#### 8. Pembahasan tantangan
+
+**T1.** Jika $a=0$, solusi unik nol. Bila $a\ne0$, integrasi $y'/y^2=1$ memberi $-1/y=t+C$, sehingga
+
+```math
+y(t)=\frac{a}{1-at}.
+```
+
+Untuk $a\gt 0$, interval maksimal memuat nol ialah $(-\infty,1/a)$. Untuk $a\lt 0$, interval maksimal $(1/a,\infty)$. Ketika penyebut menuju nol, modulus solusi menuju tak hingga. Fungsi ruas kanan $y^2$ halus di setiap titik, sehingga memberikan keberadaan dan keunikan lokal, tetapi bukan jaminan bahwa solusi tetap terbatas dalam interval waktu berhingga.
+
+**T2.** Solusi homogen $A\cos2t+B\sin2t$. Bentuk pemaksaan $\cos2t$ sudah menjadi anggota keluarga homogen, sehingga operator $D^2+4$ terhadap ansatz sinus-kosinus biasa menghasilkan nol. Coba $Ct\sin2t$. Hitung
+
+```math
+(D^2+4)(t\sin2t)=4\cos2t.
+```
+
+Pilih $C=1/4$. Data awal nol langsung dipenuhi oleh fungsi khusus tersebut, maka $y=t\sin2t/4$. Amplitudo tidak dibatasi karena resonansi dalam sistem tanpa redaman.
+
+**T3.** Tetapkan $\xi=x-ct,\eta=x+ct$. Untuk $u(x,t)=U(\xi,\eta)$, aturan rantai memberi
+
+```math
+u_{tt}-c^2u_{xx}=-4c^2U_{\xi\eta}.
+```
+
+Maka $U_{\xi\eta}=0$ dan pada seluruh bidang dapat ditulis $U=F(\xi)+G(\eta)$. Data awal meminta
+
+```math
+F(x)+G(x)=f(x),\qquad -cF'(x)+cG'(x)=g(x).
+```
+
+Diferensiasi persamaan pertama, gabungkan, lalu integrasikan. Hasil umum ialah
+
+```math
+u(x,t)=\frac{f(x-ct)+f(x+ct)}2+\frac1{2c}\int_{x-ct}^{x+ct}g(s)\,ds.
+```
+
+Jika $f$ dua kali terdiferensialkan kontinu dan $g$ sekali terdiferensialkan kontinu, semua turunan yang diperlukan ada dan formula merupakan solusi klasik. Pada domain berbatas, syarat batas tambahan dapat mengubah representasi.
+
+**T4.** Tulis $M=-y/(x^2+y^2)$ dan $N=x/(x^2+y^2)$. Perhitungan memberikan
+
+```math
+M_y=\frac{y^2-x^2}{(x^2+y^2)^2}=N_x.
+```
+
+Parametrisasi lingkaran satuan $x=\cos t,y=\sin t$ dengan $0\le t\le2\pi$. Substitusi menghasilkan $\omega=dt$. Jadi integral lingkaran ialah $2\pi$. Bila $\omega=d\Phi$ secara global, integral tersebut akan sama dengan perubahan $\Phi$ dari titik awal ke titik akhir, yaitu nol karena kedua titik sama. Kontradiksi.
+
+#### 9. Gerbang penguasaan dan sumber
+
+Lulus bila pembaca dapat memilih metode berdasarkan klasifikasi, memeriksa ekuilibrium sebelum membagi, menentukan interval maksimal, menurunkan faktor integrasi dan potensial, membedakan solusi homogen/khusus, serta membuktikan rumus gelombang melalui perubahan koordinat. Jangan menyamakan keunikan lokal dengan keberadaan global.
+
+Rujukan akademik: Mark Zegarelli, *Calculus II For Dummies*, Ch15 hlm.327–340; Silvanus P. Thompson dan Martin Gardner, *Calculus Made Easy*, XVI, XXI hlm.184–190 dan 235–248. Semua soal disusun orisinal, dengan pembahasan untuk keluarga yang benar-benar dibaca dari sumber. Pembahasan bentuk eksak pada domain berlubang memperjelas syarat topologis yang penting.
+
 ## Referensi
 
 Kredit per bagian terdapat dalam naskah. Lihat [register referensi lengkap](REFERENCES.md).
