@@ -95,7 +95,7 @@ Tujuan, ringkasan konsep, latihan tambahan, ujian penguasaan dan pembahasan ada 
 | [7.1 A–B](geometry/ch07-01a-bisectors-isosceles.md), [7.1 C](geometry/ch07-01c-circle-polygons.md) | Garis sumbu/tegak lurus, segitiga sama kaki atau sama sisi dan lingkaran. | R8 Bab 5 |
 | [8.1](geometry/ch07-01c-circle-polygons.md), [8.2](geometry/ch08-02-congruence-special-triangles.md), [8.3 A](geometry/ch08-03a-dilation-area-length.md), [8.3 B](geometry/ch08-03b-circumference-similarity.md) | Poligon, konveksitas, kongruensi, dilatasi, kesebangunan, skala dan keliling/luas lingkaran serta cakram. | R8 Bab 6–8; R1 Bab 7, 9 §1 |
 | [9.1](geometry/ch09-01-volume-solids.md), [9.2 A](geometry/ch09-02a-vectors-dot-projection.md), [9.2 B](geometry/ch09-02b-lines-planes.md) | Volume dan luas permukaan ruang, vektor, produk skalar, proyeksi, persamaan garis dan bidang di 3D. | R8 Bab 9–10; R1 9 §2 |
-| 10.1–10.2 | Transformasi, simetri, refleksi, rotasi, translasi, komposisi/invers, karakterisasi isometri, kongruensi dan bukti kriteria Euclid. | R8 Bab 11–12; R1 Bab 6, 9 §1 |
+| [10.1](geometry/ch10-01-transformations.md), 10.2 | Transformasi, simetri, refleksi, rotasi, translasi, komposisi/invers, karakterisasi isometri, kongruensi dan bukti kriteria Euclid. | R8 Bab 11–12; R1 Bab 6, 9 §1 |
 
 Geometri 5.1 tersedia. Semua unit lain belum ditulis. Vektor konkret dan isometri **wajib Basic Math**; domain Linear Algebra nanti menggeneralisasi dan bukan menggantikan bagian ini.
 

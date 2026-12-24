@@ -9516,5 +9516,491 @@
       }
     ],
     "audit": "R8 §§10.5–10.7 hlm. 312–320 (PDF 324–332 hingga Bab 11), R1 §§10.3–10.4 hlm. 236–247 (PDF 252–263, hlm. 248 kosong), dibaca utuh termasuk keluarga akhir. Garis parametrik, arah nonzero, determinant iff parallel dan proof unique intersection, reparametrization, intersep sumbu dan degenerasi, seluruh keluarga lintasan/perpotongan parameter terpisah dan 16 kombinasi empat garis dan empat lingkaran dengan pusat sembarang, diskriminan dan bukti cakram. Persamaan normal dua arah, titik dan segmen, slope dan kasus horizontal/vertikal, perpendicularity normal, 3D/nD dot SP1–4, proyeksi residual, norma/jarak, orthogonal independence, basis unit, persamaan bidang dan pasangan bidang. Perbaikan R1 p238 dan p242 berdasarkan substitusi; R8 p313 koefisien 7 diperiksa visual. 137 latihan,25 evaluasi,162 pembahasan,133 cek eksak formula dan identitas; tiga SVG orisinal."
+  },
+  "R1 6.1": {
+    "source_pages": "133–143",
+    "manuscript": [
+      {
+        "path": "books/basic-math/geometry/ch10-01-transformations.md",
+        "heading": "1. Hubungan antarfigur: bukan hanya daftar bentuk"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-01-transformations.md",
+        "heading": "2. Pemetaan, citra, kesetaraan dan simetri garis"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-01-transformations.md",
+        "heading": "3. Refleksi melalui garis: konstruksi dan aljabar"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-01-transformations.md",
+        "heading": "4. Jarak terpendek melalui batas: refleksi sebagai pembuktian"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-01-transformations.md",
+        "heading": "5. Refleksi melalui titik, dilatasi dan titik tetap"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-01-transformations.md",
+        "heading": "6. Rotasi dan sudut berorientasi"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-01-transformations.md",
+        "heading": "7. Translasi: dari vektor bebas ke aturan koordinat"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-01-transformations.md",
+        "heading": "8. Rangkuman titik tetap dan latihan gabungan"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-01-transformations.md",
+        "heading": "9. Latihan bertingkat"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-01-transformations.md",
+        "heading": "10. Pembahasan latihan"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-01-transformations.md",
+        "heading": "11. Evaluasi mandiri"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-01-transformations.md",
+        "heading": "12. Pembahasan evaluasi dan gerbang"
+      }
+    ],
+    "audit": "R8 Bab 11 §§1–8 hlm. 321–355 (PDF 333–367 sampai Bab 12; tambahan 353–355 seluruhnya), R1 Bab 6 §1 hlm. 133–143 (PDF 149–159 hingga §2) dibaca utuh; visual R8 335,346,355. Definisi transformasi, fungsi total unik dan image/set/equality/fixed points, eksperimen bentuk sebanding dan simetri huruf/palindrom (font), regular n-gon axes, bangun tanpa sumbu, pola tinta/ruang sebagai referensi nonklinis, konstruksi jangka/penggaris, arbitrary line normal reflection dan fixed/inverse/segment proof, 3D coordinate planes, straightedge-only known pair construction plus degeneracy remedy, shortest one/two boundary with necessary feasibility/order, semua keluarga §1–4. Reflection point/midpoint origin/rectangle/3D, dilation positive/degenerate dari R1, signed directed rotations modulo 360 termasuk arbitrary real/floor proof dan equality, identity vs motion, quarter/half/oblique coordinate, polygon around vertex/center dan correspondence set-vs-label. Translasi AB vs O(B−A) parallelogram (collinear boundary), norm/coordinate/geometric proof, equality iff displacement, fixed points, periodik infinite vs bounded, image triangle/line/circle, composition/inverse translation, physics symmetry as model dan source Feynman summarized, extra fixed/custom maps, chained transformations/distance/area/angle. Seluruh keluarga akhir R8 dan R1. 150 latihan,25 evaluasi,175 pembahasan,152 cek eksak; 3 SVG orisinal."
+  },
+  "R8 11.1": {
+    "source_pages": "321–323",
+    "manuscript": [
+      {
+        "path": "books/basic-math/geometry/ch10-01-transformations.md",
+        "heading": "1. Hubungan antarfigur: bukan hanya daftar bentuk"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-01-transformations.md",
+        "heading": "2. Pemetaan, citra, kesetaraan dan simetri garis"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-01-transformations.md",
+        "heading": "3. Refleksi melalui garis: konstruksi dan aljabar"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-01-transformations.md",
+        "heading": "4. Jarak terpendek melalui batas: refleksi sebagai pembuktian"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-01-transformations.md",
+        "heading": "5. Refleksi melalui titik, dilatasi dan titik tetap"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-01-transformations.md",
+        "heading": "6. Rotasi dan sudut berorientasi"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-01-transformations.md",
+        "heading": "7. Translasi: dari vektor bebas ke aturan koordinat"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-01-transformations.md",
+        "heading": "8. Rangkuman titik tetap dan latihan gabungan"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-01-transformations.md",
+        "heading": "9. Latihan bertingkat"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-01-transformations.md",
+        "heading": "10. Pembahasan latihan"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-01-transformations.md",
+        "heading": "11. Evaluasi mandiri"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-01-transformations.md",
+        "heading": "12. Pembahasan evaluasi dan gerbang"
+      }
+    ],
+    "audit": "R8 Bab 11 §§1–8 hlm. 321–355 (PDF 333–367 sampai Bab 12; tambahan 353–355 seluruhnya), R1 Bab 6 §1 hlm. 133–143 (PDF 149–159 hingga §2) dibaca utuh; visual R8 335,346,355. Definisi transformasi, fungsi total unik dan image/set/equality/fixed points, eksperimen bentuk sebanding dan simetri huruf/palindrom (font), regular n-gon axes, bangun tanpa sumbu, pola tinta/ruang sebagai referensi nonklinis, konstruksi jangka/penggaris, arbitrary line normal reflection dan fixed/inverse/segment proof, 3D coordinate planes, straightedge-only known pair construction plus degeneracy remedy, shortest one/two boundary with necessary feasibility/order, semua keluarga §1–4. Reflection point/midpoint origin/rectangle/3D, dilation positive/degenerate dari R1, signed directed rotations modulo 360 termasuk arbitrary real/floor proof dan equality, identity vs motion, quarter/half/oblique coordinate, polygon around vertex/center dan correspondence set-vs-label. Translasi AB vs O(B−A) parallelogram (collinear boundary), norm/coordinate/geometric proof, equality iff displacement, fixed points, periodik infinite vs bounded, image triangle/line/circle, composition/inverse translation, physics symmetry as model dan source Feynman summarized, extra fixed/custom maps, chained transformations/distance/area/angle. Seluruh keluarga akhir R8 dan R1. 150 latihan,25 evaluasi,175 pembahasan,152 cek eksak; 3 SVG orisinal."
+  },
+  "R8 11.2": {
+    "source_pages": "324–331",
+    "manuscript": [
+      {
+        "path": "books/basic-math/geometry/ch10-01-transformations.md",
+        "heading": "1. Hubungan antarfigur: bukan hanya daftar bentuk"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-01-transformations.md",
+        "heading": "2. Pemetaan, citra, kesetaraan dan simetri garis"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-01-transformations.md",
+        "heading": "3. Refleksi melalui garis: konstruksi dan aljabar"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-01-transformations.md",
+        "heading": "4. Jarak terpendek melalui batas: refleksi sebagai pembuktian"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-01-transformations.md",
+        "heading": "5. Refleksi melalui titik, dilatasi dan titik tetap"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-01-transformations.md",
+        "heading": "6. Rotasi dan sudut berorientasi"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-01-transformations.md",
+        "heading": "7. Translasi: dari vektor bebas ke aturan koordinat"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-01-transformations.md",
+        "heading": "8. Rangkuman titik tetap dan latihan gabungan"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-01-transformations.md",
+        "heading": "9. Latihan bertingkat"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-01-transformations.md",
+        "heading": "10. Pembahasan latihan"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-01-transformations.md",
+        "heading": "11. Evaluasi mandiri"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-01-transformations.md",
+        "heading": "12. Pembahasan evaluasi dan gerbang"
+      }
+    ],
+    "audit": "R8 Bab 11 §§1–8 hlm. 321–355 (PDF 333–367 sampai Bab 12; tambahan 353–355 seluruhnya), R1 Bab 6 §1 hlm. 133–143 (PDF 149–159 hingga §2) dibaca utuh; visual R8 335,346,355. Definisi transformasi, fungsi total unik dan image/set/equality/fixed points, eksperimen bentuk sebanding dan simetri huruf/palindrom (font), regular n-gon axes, bangun tanpa sumbu, pola tinta/ruang sebagai referensi nonklinis, konstruksi jangka/penggaris, arbitrary line normal reflection dan fixed/inverse/segment proof, 3D coordinate planes, straightedge-only known pair construction plus degeneracy remedy, shortest one/two boundary with necessary feasibility/order, semua keluarga §1–4. Reflection point/midpoint origin/rectangle/3D, dilation positive/degenerate dari R1, signed directed rotations modulo 360 termasuk arbitrary real/floor proof dan equality, identity vs motion, quarter/half/oblique coordinate, polygon around vertex/center dan correspondence set-vs-label. Translasi AB vs O(B−A) parallelogram (collinear boundary), norm/coordinate/geometric proof, equality iff displacement, fixed points, periodik infinite vs bounded, image triangle/line/circle, composition/inverse translation, physics symmetry as model dan source Feynman summarized, extra fixed/custom maps, chained transformations/distance/area/angle. Seluruh keluarga akhir R8 dan R1. 150 latihan,25 evaluasi,175 pembahasan,152 cek eksak; 3 SVG orisinal."
+  },
+  "R8 11.3": {
+    "source_pages": "331–332",
+    "manuscript": [
+      {
+        "path": "books/basic-math/geometry/ch10-01-transformations.md",
+        "heading": "1. Hubungan antarfigur: bukan hanya daftar bentuk"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-01-transformations.md",
+        "heading": "2. Pemetaan, citra, kesetaraan dan simetri garis"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-01-transformations.md",
+        "heading": "3. Refleksi melalui garis: konstruksi dan aljabar"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-01-transformations.md",
+        "heading": "4. Jarak terpendek melalui batas: refleksi sebagai pembuktian"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-01-transformations.md",
+        "heading": "5. Refleksi melalui titik, dilatasi dan titik tetap"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-01-transformations.md",
+        "heading": "6. Rotasi dan sudut berorientasi"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-01-transformations.md",
+        "heading": "7. Translasi: dari vektor bebas ke aturan koordinat"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-01-transformations.md",
+        "heading": "8. Rangkuman titik tetap dan latihan gabungan"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-01-transformations.md",
+        "heading": "9. Latihan bertingkat"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-01-transformations.md",
+        "heading": "10. Pembahasan latihan"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-01-transformations.md",
+        "heading": "11. Evaluasi mandiri"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-01-transformations.md",
+        "heading": "12. Pembahasan evaluasi dan gerbang"
+      }
+    ],
+    "audit": "R8 Bab 11 §§1–8 hlm. 321–355 (PDF 333–367 sampai Bab 12; tambahan 353–355 seluruhnya), R1 Bab 6 §1 hlm. 133–143 (PDF 149–159 hingga §2) dibaca utuh; visual R8 335,346,355. Definisi transformasi, fungsi total unik dan image/set/equality/fixed points, eksperimen bentuk sebanding dan simetri huruf/palindrom (font), regular n-gon axes, bangun tanpa sumbu, pola tinta/ruang sebagai referensi nonklinis, konstruksi jangka/penggaris, arbitrary line normal reflection dan fixed/inverse/segment proof, 3D coordinate planes, straightedge-only known pair construction plus degeneracy remedy, shortest one/two boundary with necessary feasibility/order, semua keluarga §1–4. Reflection point/midpoint origin/rectangle/3D, dilation positive/degenerate dari R1, signed directed rotations modulo 360 termasuk arbitrary real/floor proof dan equality, identity vs motion, quarter/half/oblique coordinate, polygon around vertex/center dan correspondence set-vs-label. Translasi AB vs O(B−A) parallelogram (collinear boundary), norm/coordinate/geometric proof, equality iff displacement, fixed points, periodik infinite vs bounded, image triangle/line/circle, composition/inverse translation, physics symmetry as model dan source Feynman summarized, extra fixed/custom maps, chained transformations/distance/area/angle. Seluruh keluarga akhir R8 dan R1. 150 latihan,25 evaluasi,175 pembahasan,152 cek eksak; 3 SVG orisinal."
+  },
+  "R8 11.4": {
+    "source_pages": "332–337",
+    "manuscript": [
+      {
+        "path": "books/basic-math/geometry/ch10-01-transformations.md",
+        "heading": "1. Hubungan antarfigur: bukan hanya daftar bentuk"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-01-transformations.md",
+        "heading": "2. Pemetaan, citra, kesetaraan dan simetri garis"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-01-transformations.md",
+        "heading": "3. Refleksi melalui garis: konstruksi dan aljabar"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-01-transformations.md",
+        "heading": "4. Jarak terpendek melalui batas: refleksi sebagai pembuktian"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-01-transformations.md",
+        "heading": "5. Refleksi melalui titik, dilatasi dan titik tetap"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-01-transformations.md",
+        "heading": "6. Rotasi dan sudut berorientasi"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-01-transformations.md",
+        "heading": "7. Translasi: dari vektor bebas ke aturan koordinat"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-01-transformations.md",
+        "heading": "8. Rangkuman titik tetap dan latihan gabungan"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-01-transformations.md",
+        "heading": "9. Latihan bertingkat"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-01-transformations.md",
+        "heading": "10. Pembahasan latihan"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-01-transformations.md",
+        "heading": "11. Evaluasi mandiri"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-01-transformations.md",
+        "heading": "12. Pembahasan evaluasi dan gerbang"
+      }
+    ],
+    "audit": "R8 Bab 11 §§1–8 hlm. 321–355 (PDF 333–367 sampai Bab 12; tambahan 353–355 seluruhnya), R1 Bab 6 §1 hlm. 133–143 (PDF 149–159 hingga §2) dibaca utuh; visual R8 335,346,355. Definisi transformasi, fungsi total unik dan image/set/equality/fixed points, eksperimen bentuk sebanding dan simetri huruf/palindrom (font), regular n-gon axes, bangun tanpa sumbu, pola tinta/ruang sebagai referensi nonklinis, konstruksi jangka/penggaris, arbitrary line normal reflection dan fixed/inverse/segment proof, 3D coordinate planes, straightedge-only known pair construction plus degeneracy remedy, shortest one/two boundary with necessary feasibility/order, semua keluarga §1–4. Reflection point/midpoint origin/rectangle/3D, dilation positive/degenerate dari R1, signed directed rotations modulo 360 termasuk arbitrary real/floor proof dan equality, identity vs motion, quarter/half/oblique coordinate, polygon around vertex/center dan correspondence set-vs-label. Translasi AB vs O(B−A) parallelogram (collinear boundary), norm/coordinate/geometric proof, equality iff displacement, fixed points, periodik infinite vs bounded, image triangle/line/circle, composition/inverse translation, physics symmetry as model dan source Feynman summarized, extra fixed/custom maps, chained transformations/distance/area/angle. Seluruh keluarga akhir R8 dan R1. 150 latihan,25 evaluasi,175 pembahasan,152 cek eksak; 3 SVG orisinal."
+  },
+  "R8 11.5": {
+    "source_pages": "337–340",
+    "manuscript": [
+      {
+        "path": "books/basic-math/geometry/ch10-01-transformations.md",
+        "heading": "1. Hubungan antarfigur: bukan hanya daftar bentuk"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-01-transformations.md",
+        "heading": "2. Pemetaan, citra, kesetaraan dan simetri garis"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-01-transformations.md",
+        "heading": "3. Refleksi melalui garis: konstruksi dan aljabar"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-01-transformations.md",
+        "heading": "4. Jarak terpendek melalui batas: refleksi sebagai pembuktian"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-01-transformations.md",
+        "heading": "5. Refleksi melalui titik, dilatasi dan titik tetap"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-01-transformations.md",
+        "heading": "6. Rotasi dan sudut berorientasi"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-01-transformations.md",
+        "heading": "7. Translasi: dari vektor bebas ke aturan koordinat"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-01-transformations.md",
+        "heading": "8. Rangkuman titik tetap dan latihan gabungan"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-01-transformations.md",
+        "heading": "9. Latihan bertingkat"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-01-transformations.md",
+        "heading": "10. Pembahasan latihan"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-01-transformations.md",
+        "heading": "11. Evaluasi mandiri"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-01-transformations.md",
+        "heading": "12. Pembahasan evaluasi dan gerbang"
+      }
+    ],
+    "audit": "R8 Bab 11 §§1–8 hlm. 321–355 (PDF 333–367 sampai Bab 12; tambahan 353–355 seluruhnya), R1 Bab 6 §1 hlm. 133–143 (PDF 149–159 hingga §2) dibaca utuh; visual R8 335,346,355. Definisi transformasi, fungsi total unik dan image/set/equality/fixed points, eksperimen bentuk sebanding dan simetri huruf/palindrom (font), regular n-gon axes, bangun tanpa sumbu, pola tinta/ruang sebagai referensi nonklinis, konstruksi jangka/penggaris, arbitrary line normal reflection dan fixed/inverse/segment proof, 3D coordinate planes, straightedge-only known pair construction plus degeneracy remedy, shortest one/two boundary with necessary feasibility/order, semua keluarga §1–4. Reflection point/midpoint origin/rectangle/3D, dilation positive/degenerate dari R1, signed directed rotations modulo 360 termasuk arbitrary real/floor proof dan equality, identity vs motion, quarter/half/oblique coordinate, polygon around vertex/center dan correspondence set-vs-label. Translasi AB vs O(B−A) parallelogram (collinear boundary), norm/coordinate/geometric proof, equality iff displacement, fixed points, periodik infinite vs bounded, image triangle/line/circle, composition/inverse translation, physics symmetry as model dan source Feynman summarized, extra fixed/custom maps, chained transformations/distance/area/angle. Seluruh keluarga akhir R8 dan R1. 150 latihan,25 evaluasi,175 pembahasan,152 cek eksak; 3 SVG orisinal."
+  },
+  "R8 11.6": {
+    "source_pages": "340–346",
+    "manuscript": [
+      {
+        "path": "books/basic-math/geometry/ch10-01-transformations.md",
+        "heading": "1. Hubungan antarfigur: bukan hanya daftar bentuk"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-01-transformations.md",
+        "heading": "2. Pemetaan, citra, kesetaraan dan simetri garis"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-01-transformations.md",
+        "heading": "3. Refleksi melalui garis: konstruksi dan aljabar"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-01-transformations.md",
+        "heading": "4. Jarak terpendek melalui batas: refleksi sebagai pembuktian"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-01-transformations.md",
+        "heading": "5. Refleksi melalui titik, dilatasi dan titik tetap"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-01-transformations.md",
+        "heading": "6. Rotasi dan sudut berorientasi"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-01-transformations.md",
+        "heading": "7. Translasi: dari vektor bebas ke aturan koordinat"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-01-transformations.md",
+        "heading": "8. Rangkuman titik tetap dan latihan gabungan"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-01-transformations.md",
+        "heading": "9. Latihan bertingkat"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-01-transformations.md",
+        "heading": "10. Pembahasan latihan"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-01-transformations.md",
+        "heading": "11. Evaluasi mandiri"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-01-transformations.md",
+        "heading": "12. Pembahasan evaluasi dan gerbang"
+      }
+    ],
+    "audit": "R8 Bab 11 §§1–8 hlm. 321–355 (PDF 333–367 sampai Bab 12; tambahan 353–355 seluruhnya), R1 Bab 6 §1 hlm. 133–143 (PDF 149–159 hingga §2) dibaca utuh; visual R8 335,346,355. Definisi transformasi, fungsi total unik dan image/set/equality/fixed points, eksperimen bentuk sebanding dan simetri huruf/palindrom (font), regular n-gon axes, bangun tanpa sumbu, pola tinta/ruang sebagai referensi nonklinis, konstruksi jangka/penggaris, arbitrary line normal reflection dan fixed/inverse/segment proof, 3D coordinate planes, straightedge-only known pair construction plus degeneracy remedy, shortest one/two boundary with necessary feasibility/order, semua keluarga §1–4. Reflection point/midpoint origin/rectangle/3D, dilation positive/degenerate dari R1, signed directed rotations modulo 360 termasuk arbitrary real/floor proof dan equality, identity vs motion, quarter/half/oblique coordinate, polygon around vertex/center dan correspondence set-vs-label. Translasi AB vs O(B−A) parallelogram (collinear boundary), norm/coordinate/geometric proof, equality iff displacement, fixed points, periodik infinite vs bounded, image triangle/line/circle, composition/inverse translation, physics symmetry as model dan source Feynman summarized, extra fixed/custom maps, chained transformations/distance/area/angle. Seluruh keluarga akhir R8 dan R1. 150 latihan,25 evaluasi,175 pembahasan,152 cek eksak; 3 SVG orisinal."
+  },
+  "R8 11.7": {
+    "source_pages": "346–348",
+    "manuscript": [
+      {
+        "path": "books/basic-math/geometry/ch10-01-transformations.md",
+        "heading": "1. Hubungan antarfigur: bukan hanya daftar bentuk"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-01-transformations.md",
+        "heading": "2. Pemetaan, citra, kesetaraan dan simetri garis"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-01-transformations.md",
+        "heading": "3. Refleksi melalui garis: konstruksi dan aljabar"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-01-transformations.md",
+        "heading": "4. Jarak terpendek melalui batas: refleksi sebagai pembuktian"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-01-transformations.md",
+        "heading": "5. Refleksi melalui titik, dilatasi dan titik tetap"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-01-transformations.md",
+        "heading": "6. Rotasi dan sudut berorientasi"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-01-transformations.md",
+        "heading": "7. Translasi: dari vektor bebas ke aturan koordinat"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-01-transformations.md",
+        "heading": "8. Rangkuman titik tetap dan latihan gabungan"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-01-transformations.md",
+        "heading": "9. Latihan bertingkat"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-01-transformations.md",
+        "heading": "10. Pembahasan latihan"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-01-transformations.md",
+        "heading": "11. Evaluasi mandiri"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-01-transformations.md",
+        "heading": "12. Pembahasan evaluasi dan gerbang"
+      }
+    ],
+    "audit": "R8 Bab 11 §§1–8 hlm. 321–355 (PDF 333–367 sampai Bab 12; tambahan 353–355 seluruhnya), R1 Bab 6 §1 hlm. 133–143 (PDF 149–159 hingga §2) dibaca utuh; visual R8 335,346,355. Definisi transformasi, fungsi total unik dan image/set/equality/fixed points, eksperimen bentuk sebanding dan simetri huruf/palindrom (font), regular n-gon axes, bangun tanpa sumbu, pola tinta/ruang sebagai referensi nonklinis, konstruksi jangka/penggaris, arbitrary line normal reflection dan fixed/inverse/segment proof, 3D coordinate planes, straightedge-only known pair construction plus degeneracy remedy, shortest one/two boundary with necessary feasibility/order, semua keluarga §1–4. Reflection point/midpoint origin/rectangle/3D, dilation positive/degenerate dari R1, signed directed rotations modulo 360 termasuk arbitrary real/floor proof dan equality, identity vs motion, quarter/half/oblique coordinate, polygon around vertex/center dan correspondence set-vs-label. Translasi AB vs O(B−A) parallelogram (collinear boundary), norm/coordinate/geometric proof, equality iff displacement, fixed points, periodik infinite vs bounded, image triangle/line/circle, composition/inverse translation, physics symmetry as model dan source Feynman summarized, extra fixed/custom maps, chained transformations/distance/area/angle. Seluruh keluarga akhir R8 dan R1. 150 latihan,25 evaluasi,175 pembahasan,152 cek eksak; 3 SVG orisinal."
+  },
+  "R8 11.8": {
+    "source_pages": "348–355",
+    "manuscript": [
+      {
+        "path": "books/basic-math/geometry/ch10-01-transformations.md",
+        "heading": "1. Hubungan antarfigur: bukan hanya daftar bentuk"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-01-transformations.md",
+        "heading": "2. Pemetaan, citra, kesetaraan dan simetri garis"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-01-transformations.md",
+        "heading": "3. Refleksi melalui garis: konstruksi dan aljabar"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-01-transformations.md",
+        "heading": "4. Jarak terpendek melalui batas: refleksi sebagai pembuktian"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-01-transformations.md",
+        "heading": "5. Refleksi melalui titik, dilatasi dan titik tetap"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-01-transformations.md",
+        "heading": "6. Rotasi dan sudut berorientasi"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-01-transformations.md",
+        "heading": "7. Translasi: dari vektor bebas ke aturan koordinat"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-01-transformations.md",
+        "heading": "8. Rangkuman titik tetap dan latihan gabungan"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-01-transformations.md",
+        "heading": "9. Latihan bertingkat"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-01-transformations.md",
+        "heading": "10. Pembahasan latihan"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-01-transformations.md",
+        "heading": "11. Evaluasi mandiri"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-01-transformations.md",
+        "heading": "12. Pembahasan evaluasi dan gerbang"
+      }
+    ],
+    "audit": "R8 Bab 11 §§1–8 hlm. 321–355 (PDF 333–367 sampai Bab 12; tambahan 353–355 seluruhnya), R1 Bab 6 §1 hlm. 133–143 (PDF 149–159 hingga §2) dibaca utuh; visual R8 335,346,355. Definisi transformasi, fungsi total unik dan image/set/equality/fixed points, eksperimen bentuk sebanding dan simetri huruf/palindrom (font), regular n-gon axes, bangun tanpa sumbu, pola tinta/ruang sebagai referensi nonklinis, konstruksi jangka/penggaris, arbitrary line normal reflection dan fixed/inverse/segment proof, 3D coordinate planes, straightedge-only known pair construction plus degeneracy remedy, shortest one/two boundary with necessary feasibility/order, semua keluarga §1–4. Reflection point/midpoint origin/rectangle/3D, dilation positive/degenerate dari R1, signed directed rotations modulo 360 termasuk arbitrary real/floor proof dan equality, identity vs motion, quarter/half/oblique coordinate, polygon around vertex/center dan correspondence set-vs-label. Translasi AB vs O(B−A) parallelogram (collinear boundary), norm/coordinate/geometric proof, equality iff displacement, fixed points, periodik infinite vs bounded, image triangle/line/circle, composition/inverse translation, physics symmetry as model dan source Feynman summarized, extra fixed/custom maps, chained transformations/distance/area/angle. Seluruh keluarga akhir R8 dan R1. 150 latihan,25 evaluasi,175 pembahasan,152 cek eksak; 3 SVG orisinal."
   }
 }
