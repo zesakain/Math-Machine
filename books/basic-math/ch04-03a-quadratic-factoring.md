@@ -436,7 +436,7 @@ Kredit: R2 Ellis–Burzynski §§10.2–10.3 hlm. 730–742, jawaban 797–800; 
 
 ## 9. Pembahasan latihan
 
-Jika faktor rasional pada suatu jawaban tetap berbentuk kuadrat, cari akar dengan melengkapkan kuadrat seperti §5; bukan berarti tidak punya faktor real. Tanda $pm$ mewakili dua nilai hanya jika besaran akarnya positif. Himpunan hanya memuat nilai berbeda.
+Jika faktor rasional pada suatu jawaban tetap berbentuk kuadrat, cari akar dengan melengkapkan kuadrat seperti §5; bukan berarti tidak punya faktor real. Tanda $\pm$ mewakili dua nilai hanya jika besaran akarnya positif. Himpunan hanya memuat nilai berbeda.
 
 1. Kuadrat; $a=2,b=-1,c=-3$.
 
