@@ -5676,5 +5676,221 @@
       }
     ],
     "audit": "R2 §7.1 hlm. 411–412, §7.9 hlm. 497–498, §7.10 hlm. 498–508, §7.11 hlm. 508–512, S7 hlm. 513–543 (PDF 419–420,505–551; 544 kosong) dibaca; jawaban unit sebelumnya sudah dibaca penuh 513–534 pada audit individual, 534–543 dibaca kembali, visual 499,504–505,509,512,535–537,539–540,542–543. 100 suplementasi sumber dan 25 ujian, 233 label jawaban unik S7 termasuk 50 suplementasi dan 25 ujian. Seluruh tujuh kelompok tujuan dan hubungan 1–n dimensi/satuan, titik/interval/sinar termasuk satu peubah nama berbeda, kelompok desimal/pecahan/tanda dan majemuk, plot dan baca balik pecahan/sumbu, grafik bentuk umum/tersamar/asal/kasus vertikal/horizontal, slope positif-negatif-nol/vertikal dan koordinat pecahan, persamaan dari m/intersep/satu titik/dua titik dan grafis semua orientasi, empat tanda pertidaksamaan dan batas/sisi, seluruh keluarga ujian termasuk langkah slope bernumerator/denominator, slope/intersep pecahan dan bentuk kelompok. R2 §7.1 label 7.8 untuk grafik persamaan seharusnya 7.4, §7.9 label 6.7 seharusnya 7.7, ujian 7.403 label 7.9 seharusnya 7.8. Klaim spekulatif fisika sumber tidak diulang. 136 latihan tambahan,25 evaluasi,161 pembahasan;199 pemeriksaan titik/koefisien garis,96 pemeriksaan persamaan/pertidaksamaan satu peubah (batas dan sisi),69 slope/substitusi,57 batas/sisi pertidaksamaan bidang,25 titik/pembacaan grafik, tinjauan konsep dan satu SVG orisinal divalidasi XML. Seluruh R2 Bab 7 tertutup, bukan klaim pembaca lulus."
+  },
+  "R2 11.2": {
+    "source_pages": "817–828; jawaban 857–860",
+    "manuscript": [
+      {
+        "path": "books/basic-math/ch04-05a-linear-systems.md",
+        "heading": "1. Apa yang dimaksud sistem dan solusi simultan?"
+      },
+      {
+        "path": "books/basic-math/ch04-05a-linear-systems.md",
+        "heading": "2. Menyelesaikan lewat grafik"
+      },
+      {
+        "path": "books/basic-math/ch04-05a-linear-systems.md",
+        "heading": "3. Eliminasi dengan substitusi"
+      },
+      {
+        "path": "books/basic-math/ch04-05a-linear-systems.md",
+        "heading": "4. Eliminasi dengan penjumlahan atau pengurangan"
+      },
+      {
+        "path": "books/basic-math/ch04-05a-linear-systems.md",
+        "heading": "5. Kriteria umum dua peubah: mengapa rumus bekerja"
+      },
+      {
+        "path": "books/basic-math/ch04-05a-linear-systems.md",
+        "heading": "6. Tiga peubah: kurangi dimensi secara bertahap"
+      },
+      {
+        "path": "books/basic-math/ch04-05a-linear-systems.md",
+        "heading": "7. Review kumulatif dan pemeriksaan pelajar"
+      },
+      {
+        "path": "books/basic-math/ch04-05a-linear-systems.md",
+        "heading": "8. Latihan bertingkat (145 soal)"
+      },
+      {
+        "path": "books/basic-math/ch04-05a-linear-systems.md",
+        "heading": "9. Pembahasan latihan"
+      },
+      {
+        "path": "books/basic-math/ch04-05a-linear-systems.md",
+        "heading": "10. Evaluasi penguasaan (25 soal)"
+      },
+      {
+        "path": "books/basic-math/ch04-05a-linear-systems.md",
+        "heading": "11. Pembahasan evaluasi (buka sesudah selesai)"
+      },
+      {
+        "path": "books/basic-math/ch04-05a-linear-systems.md",
+        "heading": "12. Remediasi dan lanjut"
+      }
+    ],
+    "audit": "R2 §§11.2–11.4 hlm. 817–845 (PDF 825–853 hingga heading §11.5), jawaban 857–862 dibaca utuh, visual 820–821,838,857–860; R1 Bab 2 §§1–2 hlm. 53–59 (PDF 69–75, hlm. 60 kosong) dibaca utuh, visual 53–54,56–57,59. Seluruh keluarga grafik dua garis satu/nihil/tak hingga, vertikal-horizontal, perpotongan pecahan dan keterbatasan akurasi; substitusi isolasi x/y koefisien ±1/normalisasi/pecahan/tersamar, eliminasi penjumlahan/pengurangan koefisien langsung/satu atau dua pengali/pecahan/tersamar/homogen, identitas/kontradiksi, semua 15 review (notasi ilmiah, kuadrat, slope, grafik parabola, rasional, radikal, kuadrat, eksponen, metode sistem). R1 §2.2 seluruh 12 keluarga sistem tiga peubah integer dan pecahan, eliminasi dua tahap, pivot tak nol, back-substitution, contoh tiga real pecahan, homogen dan bebas/inkonsisten sebagai perluasan. R1 §2.1 latihan determinan nonnol simbolik/homogen/dua konstanta dibuktikan, namun belum ditutup sebelum aplikasi perjalanan dan audit integrasi latihan 1.6. R2 contoh 11.4 salah tanda baris pertama dan 11.12 konstanta minus hilang, dibaca visual; sumber contoh data produk bukan linear dan syarat genap dapat menolak solusi real, diperjelas. 145 latihan,25 evaluasi,170 pembahasan;192 substitusi pasangan,78 substitusi tiga peubah,26 identitas/kontradiksi, dua titik grafik diuji kedua baris, konsep/simbolik/domain/review diperiksa. SVG orisinal divalidasi XML."
+  },
+  "R2 11.3": {
+    "source_pages": "828–836; jawaban 860–861",
+    "manuscript": [
+      {
+        "path": "books/basic-math/ch04-05a-linear-systems.md",
+        "heading": "1. Apa yang dimaksud sistem dan solusi simultan?"
+      },
+      {
+        "path": "books/basic-math/ch04-05a-linear-systems.md",
+        "heading": "2. Menyelesaikan lewat grafik"
+      },
+      {
+        "path": "books/basic-math/ch04-05a-linear-systems.md",
+        "heading": "3. Eliminasi dengan substitusi"
+      },
+      {
+        "path": "books/basic-math/ch04-05a-linear-systems.md",
+        "heading": "4. Eliminasi dengan penjumlahan atau pengurangan"
+      },
+      {
+        "path": "books/basic-math/ch04-05a-linear-systems.md",
+        "heading": "5. Kriteria umum dua peubah: mengapa rumus bekerja"
+      },
+      {
+        "path": "books/basic-math/ch04-05a-linear-systems.md",
+        "heading": "6. Tiga peubah: kurangi dimensi secara bertahap"
+      },
+      {
+        "path": "books/basic-math/ch04-05a-linear-systems.md",
+        "heading": "7. Review kumulatif dan pemeriksaan pelajar"
+      },
+      {
+        "path": "books/basic-math/ch04-05a-linear-systems.md",
+        "heading": "8. Latihan bertingkat (145 soal)"
+      },
+      {
+        "path": "books/basic-math/ch04-05a-linear-systems.md",
+        "heading": "9. Pembahasan latihan"
+      },
+      {
+        "path": "books/basic-math/ch04-05a-linear-systems.md",
+        "heading": "10. Evaluasi penguasaan (25 soal)"
+      },
+      {
+        "path": "books/basic-math/ch04-05a-linear-systems.md",
+        "heading": "11. Pembahasan evaluasi (buka sesudah selesai)"
+      },
+      {
+        "path": "books/basic-math/ch04-05a-linear-systems.md",
+        "heading": "12. Remediasi dan lanjut"
+      }
+    ],
+    "audit": "R2 §§11.2–11.4 hlm. 817–845 (PDF 825–853 hingga heading §11.5), jawaban 857–862 dibaca utuh, visual 820–821,838,857–860; R1 Bab 2 §§1–2 hlm. 53–59 (PDF 69–75, hlm. 60 kosong) dibaca utuh, visual 53–54,56–57,59. Seluruh keluarga grafik dua garis satu/nihil/tak hingga, vertikal-horizontal, perpotongan pecahan dan keterbatasan akurasi; substitusi isolasi x/y koefisien ±1/normalisasi/pecahan/tersamar, eliminasi penjumlahan/pengurangan koefisien langsung/satu atau dua pengali/pecahan/tersamar/homogen, identitas/kontradiksi, semua 15 review (notasi ilmiah, kuadrat, slope, grafik parabola, rasional, radikal, kuadrat, eksponen, metode sistem). R1 §2.2 seluruh 12 keluarga sistem tiga peubah integer dan pecahan, eliminasi dua tahap, pivot tak nol, back-substitution, contoh tiga real pecahan, homogen dan bebas/inkonsisten sebagai perluasan. R1 §2.1 latihan determinan nonnol simbolik/homogen/dua konstanta dibuktikan, namun belum ditutup sebelum aplikasi perjalanan dan audit integrasi latihan 1.6. R2 contoh 11.4 salah tanda baris pertama dan 11.12 konstanta minus hilang, dibaca visual; sumber contoh data produk bukan linear dan syarat genap dapat menolak solusi real, diperjelas. 145 latihan,25 evaluasi,170 pembahasan;192 substitusi pasangan,78 substitusi tiga peubah,26 identitas/kontradiksi, dua titik grafik diuji kedua baris, konsep/simbolik/domain/review diperiksa. SVG orisinal divalidasi XML."
+  },
+  "R2 11.4": {
+    "source_pages": "836–845; jawaban 861–862",
+    "manuscript": [
+      {
+        "path": "books/basic-math/ch04-05a-linear-systems.md",
+        "heading": "1. Apa yang dimaksud sistem dan solusi simultan?"
+      },
+      {
+        "path": "books/basic-math/ch04-05a-linear-systems.md",
+        "heading": "2. Menyelesaikan lewat grafik"
+      },
+      {
+        "path": "books/basic-math/ch04-05a-linear-systems.md",
+        "heading": "3. Eliminasi dengan substitusi"
+      },
+      {
+        "path": "books/basic-math/ch04-05a-linear-systems.md",
+        "heading": "4. Eliminasi dengan penjumlahan atau pengurangan"
+      },
+      {
+        "path": "books/basic-math/ch04-05a-linear-systems.md",
+        "heading": "5. Kriteria umum dua peubah: mengapa rumus bekerja"
+      },
+      {
+        "path": "books/basic-math/ch04-05a-linear-systems.md",
+        "heading": "6. Tiga peubah: kurangi dimensi secara bertahap"
+      },
+      {
+        "path": "books/basic-math/ch04-05a-linear-systems.md",
+        "heading": "7. Review kumulatif dan pemeriksaan pelajar"
+      },
+      {
+        "path": "books/basic-math/ch04-05a-linear-systems.md",
+        "heading": "8. Latihan bertingkat (145 soal)"
+      },
+      {
+        "path": "books/basic-math/ch04-05a-linear-systems.md",
+        "heading": "9. Pembahasan latihan"
+      },
+      {
+        "path": "books/basic-math/ch04-05a-linear-systems.md",
+        "heading": "10. Evaluasi penguasaan (25 soal)"
+      },
+      {
+        "path": "books/basic-math/ch04-05a-linear-systems.md",
+        "heading": "11. Pembahasan evaluasi (buka sesudah selesai)"
+      },
+      {
+        "path": "books/basic-math/ch04-05a-linear-systems.md",
+        "heading": "12. Remediasi dan lanjut"
+      }
+    ],
+    "audit": "R2 §§11.2–11.4 hlm. 817–845 (PDF 825–853 hingga heading §11.5), jawaban 857–862 dibaca utuh, visual 820–821,838,857–860; R1 Bab 2 §§1–2 hlm. 53–59 (PDF 69–75, hlm. 60 kosong) dibaca utuh, visual 53–54,56–57,59. Seluruh keluarga grafik dua garis satu/nihil/tak hingga, vertikal-horizontal, perpotongan pecahan dan keterbatasan akurasi; substitusi isolasi x/y koefisien ±1/normalisasi/pecahan/tersamar, eliminasi penjumlahan/pengurangan koefisien langsung/satu atau dua pengali/pecahan/tersamar/homogen, identitas/kontradiksi, semua 15 review (notasi ilmiah, kuadrat, slope, grafik parabola, rasional, radikal, kuadrat, eksponen, metode sistem). R1 §2.2 seluruh 12 keluarga sistem tiga peubah integer dan pecahan, eliminasi dua tahap, pivot tak nol, back-substitution, contoh tiga real pecahan, homogen dan bebas/inkonsisten sebagai perluasan. R1 §2.1 latihan determinan nonnol simbolik/homogen/dua konstanta dibuktikan, namun belum ditutup sebelum aplikasi perjalanan dan audit integrasi latihan 1.6. R2 contoh 11.4 salah tanda baris pertama dan 11.12 konstanta minus hilang, dibaca visual; sumber contoh data produk bukan linear dan syarat genap dapat menolak solusi real, diperjelas. 145 latihan,25 evaluasi,170 pembahasan;192 substitusi pasangan,78 substitusi tiga peubah,26 identitas/kontradiksi, dua titik grafik diuji kedua baris, konsep/simbolik/domain/review diperiksa. SVG orisinal divalidasi XML."
+  },
+  "R1 2.2": {
+    "source_pages": "57–59",
+    "manuscript": [
+      {
+        "path": "books/basic-math/ch04-05a-linear-systems.md",
+        "heading": "1. Apa yang dimaksud sistem dan solusi simultan?"
+      },
+      {
+        "path": "books/basic-math/ch04-05a-linear-systems.md",
+        "heading": "2. Menyelesaikan lewat grafik"
+      },
+      {
+        "path": "books/basic-math/ch04-05a-linear-systems.md",
+        "heading": "3. Eliminasi dengan substitusi"
+      },
+      {
+        "path": "books/basic-math/ch04-05a-linear-systems.md",
+        "heading": "4. Eliminasi dengan penjumlahan atau pengurangan"
+      },
+      {
+        "path": "books/basic-math/ch04-05a-linear-systems.md",
+        "heading": "5. Kriteria umum dua peubah: mengapa rumus bekerja"
+      },
+      {
+        "path": "books/basic-math/ch04-05a-linear-systems.md",
+        "heading": "6. Tiga peubah: kurangi dimensi secara bertahap"
+      },
+      {
+        "path": "books/basic-math/ch04-05a-linear-systems.md",
+        "heading": "7. Review kumulatif dan pemeriksaan pelajar"
+      },
+      {
+        "path": "books/basic-math/ch04-05a-linear-systems.md",
+        "heading": "8. Latihan bertingkat (145 soal)"
+      },
+      {
+        "path": "books/basic-math/ch04-05a-linear-systems.md",
+        "heading": "9. Pembahasan latihan"
+      },
+      {
+        "path": "books/basic-math/ch04-05a-linear-systems.md",
+        "heading": "10. Evaluasi penguasaan (25 soal)"
+      },
+      {
+        "path": "books/basic-math/ch04-05a-linear-systems.md",
+        "heading": "11. Pembahasan evaluasi (buka sesudah selesai)"
+      },
+      {
+        "path": "books/basic-math/ch04-05a-linear-systems.md",
+        "heading": "12. Remediasi dan lanjut"
+      }
+    ],
+    "audit": "R2 §§11.2–11.4 hlm. 817–845 (PDF 825–853 hingga heading §11.5), jawaban 857–862 dibaca utuh, visual 820–821,838,857–860; R1 Bab 2 §§1–2 hlm. 53–59 (PDF 69–75, hlm. 60 kosong) dibaca utuh, visual 53–54,56–57,59. Seluruh keluarga grafik dua garis satu/nihil/tak hingga, vertikal-horizontal, perpotongan pecahan dan keterbatasan akurasi; substitusi isolasi x/y koefisien ±1/normalisasi/pecahan/tersamar, eliminasi penjumlahan/pengurangan koefisien langsung/satu atau dua pengali/pecahan/tersamar/homogen, identitas/kontradiksi, semua 15 review (notasi ilmiah, kuadrat, slope, grafik parabola, rasional, radikal, kuadrat, eksponen, metode sistem). R1 §2.2 seluruh 12 keluarga sistem tiga peubah integer dan pecahan, eliminasi dua tahap, pivot tak nol, back-substitution, contoh tiga real pecahan, homogen dan bebas/inkonsisten sebagai perluasan. R1 §2.1 latihan determinan nonnol simbolik/homogen/dua konstanta dibuktikan, namun belum ditutup sebelum aplikasi perjalanan dan audit integrasi latihan 1.6. R2 contoh 11.4 salah tanda baris pertama dan 11.12 konstanta minus hilang, dibaca visual; sumber contoh data produk bukan linear dan syarat genap dapat menolak solusi real, diperjelas. 145 latihan,25 evaluasi,170 pembahasan;192 substitusi pasangan,78 substitusi tiga peubah,26 identitas/kontradiksi, dua titik grafik diuji kedua baris, konsep/simbolik/domain/review diperiksa. SVG orisinal divalidasi XML."
   }
 }
