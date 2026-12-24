@@ -38,3 +38,9 @@ Commit fcd0da4901c86b0fc04203071f40b0872647131c, workflow 51631685426, build dan
 - Integrasi cabang bridge12 f0a7b9a360d5c44b9f9c9c222e56b001a93aaf2e: 3 bab fungsi/polinomial, eksponensial/logaritma, pemetaan/permutasi; 1.290 baris latihan/pembahasan dipertahankan, gaya bahasa Indonesia, rumus dan hasil desimal yang pernah terpengaruh floating point dibenahi. 21 judul bilingual/Inggris dialihbahasakan dan referensi heading pada ledger diperbarui.
 - Integrasi cabang geometry2 bf9a66cdc4a52ffa3c79884354d9c0fa6fd8ea14: 4 bab (tali busur/poligon, kongruensi, vektor/proyeksi, garis/bidang), 149 paragraf teori ditulis ulang; 1.260 entri bernomor dan 499 rumus latihan dipertahankan, koreksi arah chord/proyeksi dan istilah sudut.
 - Tidak ada locator baru ditambahkan. Evaluasi menyeluruh atas pedagogi setiap soal masih berlanjut; automasi tidak menilai kualitas penjelasan.
+
+## Verifikasi tahap keempat dan penyuntingan akhir
+
+Commit abac950e02a1c5f839f9cc393dd2e81af7583ec6, workflow 51632437309, build/deploy PASS. Sumber, monolit dan HTML cocok pada 53.581 rumus, 36.484 input TeX unik dikompilasi tanpa galat. Audit ulang 89/89 halaman publik HTTP 200: 53.581 wrapper, nol perintah mentah, nol dolar literal berdampingan. Judul bahasa Indonesia baru pada 11.2 dan 12.2 dikonfirmasi pada HTML publik.
+
+Heuristik peninjauan naskah (bukan pengukuran kemampuan belajar): setelah tahap kedua, 346 baris prosa >500 karakter dan 150 baris dengan ≥5 token Inggris pada daftar heuristik; pasca revisi tahap keempat, masing-masing tinggal 22 dan 17, kebanyakan catatan audit/referensi atau pengulangan istilah domain/bilangan bulat. Tahap akhir mengurai fragmen pembahasan lama di 1.2, model radikal, definisi segiempat, aplikasi geometri, daftar istilah bab 14.1, serta target pembelajaran; semua ID sumber tetap.

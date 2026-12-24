@@ -199,7 +199,19 @@ Jika u=9 dan w=25, v=16 dan A=6. Jika u=v dan w=32, u=v=16, A=8. Jika diketahui 
 
 Untuk contoh kecukupan berbasis perpotongan persegi (keluarga latihan R8 3.2 nomor 31), buat persegi bawah berlebar $s$, sisi atasnya horizontal, titik tengahnya H. Titik U terletak sejauh $s/2$ secara vertikal di atas H; V sama jauh di bawah H.
 
-Kedua ujung sisi atas bersama U,V membentuk persegi miring dengan diagonal $s$. Di sisi kanan atas ada persegi kecil dengan sisi $s/2$. Luas segitiga dengan alas sisi atas dan puncak V adalah $s^2/4$. Lima data alternatif independen: panjang satu sisi bawah L memberi $s=L$; diagonal persegi miring D memberi $s=D$; jarak vertikal total dari dasar persegi bawah ke U J memberi $s=2J/3$; luas persegi kecil K memberi $s^2=4K$; luas bagian persegi bawah selain segitiga yang diminta E memberi $3s^2/4=E$ dan luas dicari $E/3$.
+Kedua ujung sisi atas bersama U dan V membentuk persegi miring dengan diagonal s. Di kanan atas ada persegi kecil dengan sisi $s/2$.
+
+Segitiga yang ingin kita ukur mempunyai alas sisi atas dan puncak V. Luasnya $s^2/4$.
+
+Masalah ini dapat memberi lima jenis data alternatif. Kita hanya perlu salah satu data berikut:
+
+1. Jika panjang sisi bawah adalah L, maka $s=L$.
+2. Jika diagonal persegi miring adalah D, maka $s=D$.
+3. Jika jarak vertikal total dari dasar persegi bawah ke U adalah J, maka $s=2J/3$.
+4. Jika luas persegi kecil adalah K, maka $s^2=4K$.
+5. Jika luas bagian persegi bawah di luar segitiga yang diminta adalah E, maka $3s^2/4=E$. Luas segitiga yang dicari adalah $E/3$.
+
+Setiap hubungan digunakan secara terpisah. Tidak perlu menganggap kelima data diketahui sekaligus.
 
 Jika yang diberikan jumlah luas dua daerah yang tidak berhubungan dan tidak memiliki relasi ukuran tetap, itu belum tentu cukup. Periksa syarat konstruksi, bukan hanya nama bangun.
 

@@ -98,7 +98,14 @@ Untuk P dan garis L, gunakan PERP 1 memilih garis tegak lurus unik K melalui P. 
 
 ![Tegak lurus, jarak tetap, serta persegi panjang dan konstruksi.](assets/perpendicular-geometry.svg)
 
-*Segiempat* (quadrilateral) dari Latin *quattuor*, empat, dan *latus*, sisi. Empat sisi menghubungkan empat vertex dalam urutan tertutup; di sini gunakan segiempat sederhana nondegenerat sehingga tidak ada sisi melintas silang, dan vertex sesuai urutan batas. *Paralelogram* (parallelogram), Yunani *parallēlos* dan *grammē* garis, adalah segiempat yang kedua pasang sisi berhadapannya mempunyai garis penyangga paralel. *Persegi panjang* (rectangle), Latin *rectus* lurus/tegak, *angulus* sudut, adalah segiempat empat sudut siku-siku. *Persegi* (square) ialah persegi panjang dengan empat panjang sisi sama.
+Empat bentuk berikut perlu dibedakan, sebab definisinya memiliki syarat yang berbeda.
+
+- **Segiempat** (*quadrilateral*): dari Latin *quattuor*, empat, dan *latus*, sisi. Empat sisi menghubungkan empat titik sudut dalam urutan tertutup. Kita menggunakan segiempat sederhana yang tidak merosot, sehingga tidak ada sisi saling melintas.
+- **Jajargenjang** (*parallelogram*): dari Yunani *parallēlos* dan *grammē*, garis. Kedua pasang sisi yang berhadapan berada pada garis-garis sejajar.
+- **Persegi panjang** (*rectangle*): dari Latin *rectus*, lurus atau tegak, dan *angulus*, sudut. Segiempat ini memiliki empat sudut siku-siku.
+- **Persegi** (*square*): persegi panjang dengan empat sisi sama panjang.
+
+Perhatikan hubungan definisi tersebut: setiap persegi adalah persegi panjang, tetapi tidak setiap persegi panjang adalah persegi.
 
 **Sifat 1:** Sisi berhadapan persegi panjang paralel. Bukti: pada ABCD empat sudut siku-siku. AB dan CD masing-masing tegak lurus BC, sehingga paralel berdasarkan Teorema 1-2. BC dan AD masing-masing tegak lurus AB, juga paralel. Jadi persegi panjang termasuk paralelogram.
 

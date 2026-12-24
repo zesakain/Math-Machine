@@ -8,7 +8,15 @@ Jika membaca $-3-(-8)$ masih terasa memusingkan, tidak masalah. Kita akan berhen
 
 **Prasyarat:** [Bab 0.1](ch00-01-numbers.md), [0.2](ch00-02-arithmetic.md), [0.3](ch00-03-rational.md), [1.1](ch01-01-language.md), [1.3 B](ch01-03b-models.md), [2.1 A](ch02-01-real.md) dan [2.1 B](ch02-01b-laws.md).
 
-**Target penguasaan:** dapat menjumlahkan dua/lebih real bertanda sejenis/berlawanan termasuk nol, menggunakan definisi pengurangan sebagai penjumlahan lawan, mengalikan/membagi bilangan bertanda termasuk pecahan dan desimal, membaca prioritas dan pengelompokan bersarang, melakukan substitusi dengan aman pada rumus dan domainnya, serta memodelkan perubahan suhu, saldo dan utang, kekurangan hasil penjualan, pembacaan alat, dan selisih dan laju rata-rata sederhana. Review pangkat dan relasi diterapkan tanpa menganggap teori eksponen sudah lengkap.
+**Target penguasaan:** setelah bab ini kamu dapat:
+
+- Menjumlahkan bilangan real bertanda sama atau berlawanan, termasuk nol.
+- Menjelaskan pengurangan sebagai penjumlahan lawan.
+- Mengalikan dan membagi bilangan bertanda, termasuk pecahan dan desimal.
+- Menggunakan urutan operasi, tanda kurung, dan aturan tanda dengan alasan yang benar.
+- Menguji hasil dengan operasi kebalikan, memperkirakan tanda dan besar hasil, serta melakukan substitusi yang menjaga domain rumus.
+- Memodelkan suhu, saldo dan utang, kekurangan hasil penjualan, pembacaan alat, selisih serta laju rata-rata sederhana.
+- Meninjau pangkat dan relasi tanpa menganggap teori eksponen sudah lengkap.
 
 ## 1. Empat operasi, empat pertanyaan yang berbeda
 

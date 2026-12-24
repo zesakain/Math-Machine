@@ -482,7 +482,15 @@ Tabel penuh memakai V diperoleh secara eksplisit dengan penggantian label di baw
 | VG4 | VG4 | VG5 | V | VG1 | VG2 | VG3 | G2 | G3 | G4 | G5 | I | G |
 | VG5 | VG5 | V | VG1 | VG2 | VG3 | VG4 | G | G2 | G3 | G4 | G5 | I |
 
-Tabel merupakan alat bukti: setiap baris dan kolom mengandung semua elemen sekali (hukum pembatalan dan invers), baris/kolom identitas menyalin nama; tidak semua tabel simetris terhadap diagonal, karena SG≠GS. Istilah grup simetri/dihedral (Yunani di- dua, hedra sisi/dudukan dalam nomenklatur geometri) hanya label jembatan untuk kumpulan 2n dengan struktur tersebut; konvensi D_n atau D_{2n} bervariasi, maka tulis jumlah elemen dengan eksplisit. Teori grup sistematis disimpan untuk pembahasan permutasi.
+Tabel komposisi merupakan alat pembuktian, bukan hanya cara menampilkan nama-nama transformasi.
+
+Setiap baris dan kolom mengandung setiap elemen tepat satu kali. Ini mengikuti hukum pembatalan dan keberadaan invers. Baris dan kolom identitas mempertahankan nama elemen.
+
+Tabel tidak harus simetris terhadap diagonal. Misalnya $SG\ne GS$.
+
+Istilah **grup simetri dihedral** memakai akar Yunani *di*, dua, dan *hedra*, sisi atau dudukan. Di sini nama tersebut menandai kelompok berisi 2n transformasi dengan struktur tadi. Konvensi penulisan $D_n$ dan $D_{2n}$ berbeda antar-sumber; karena itu selalu sebut jumlah elemen secara eksplisit.
+
+Teori grup secara sistematis akan dipelajari lebih lanjut pada pembahasan permutasi.
 
 ## 8. Latihan bertingkat
 

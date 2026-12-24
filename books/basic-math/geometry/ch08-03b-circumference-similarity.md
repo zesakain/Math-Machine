@@ -70,7 +70,18 @@ Ambil dua benda bundar, ukur diameter dan keliling dengan pita tidak melar. Rasi
 
 **Silinder dan half-silinder.** Buka permukaan lateral silinder radius r, tinggi h menjadi persegi panjang lebar2πr dan tinggi h; luas lateral $2\pi rh$. Jika kedua tutup ada, tambahkan $2\pi r^{2}$; satu tutup tambah satu.
 
-Half-silinder adalah setengah permukaan lateral, luas πrh; kalau bahan juga menutup bidang diameter dan endcaps, tambahkan 2rh dan πr², sesuai objek. Contoh silinder r=4,h=7 lateral56π, dua tutup88π. Roof pondok berbentuk half-silinder radius3, panjang10, di atas dinding tinggi4 dengan width6: curved roof30π; dua gable semicircle bersama9π; dua dinding panjang2(10)(4)=80 dan dua ujung2(6)(4)=48; total tanpa lantai128+39π. Jika "roof" termasuk kedua ujung bulat, definisikan pembagian luas sebelum menghitung.
+Permukaan lengkung setengah silinder mempunyai luas $\pi rh$, yaitu setengah luas selimut silinder penuh. Jika bahan juga menutup bidang persegi panjang pada diameter dan kedua tutup setengah lingkaran, tambahkan $2rh$ serta $\pi r^2$ sesuai objek yang dimaksud.
+
+Contoh silinder penuh r=4, h=7. Luas selimut $2\pi rh=56\pi$; dengan kedua tutup, luasnya $56\pi+2\pi r^2=88\pi$.
+
+Contoh pondok dengan atap setengah silinder radius 3 dan panjang 10, di atas dinding tinggi 4 serta lebar 6:
+
+- Permukaan atap melengkung: $30\pi$.
+- Kedua ujung setengah lingkaran bersama: $9\pi$.
+- Dua dinding panjang: $2(10)(4)=80$.
+- Dua dinding ujung: $2(6)(4)=48$.
+
+Total permukaan tanpa lantai adalah $128+39\pi$. Sebelum menghitung, nyatakan apakah istilah atap meliputi kedua ujung bulat. Definisi permukaan yang dihitung menentukan hasil.
      
 **Pita kaleng.** Empat cakram sama radius r disusun 2×2 rapat. Pusat membentuk persegi sisi2r. Pita ketat di sekelilingnya terdiri dari empat tangents lurus total8r dan empat arc quarter dengan total satu putaran2πr; panjang $8r+2\pi r$.
 

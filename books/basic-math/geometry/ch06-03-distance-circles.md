@@ -164,7 +164,13 @@ Semua tripel positif dapat diperoleh dari titik rasional dengan penyebut bersama
 
 Jangan berpikir menemukan formula secara kebetulan adalah syarat bakat. Di sini penemuan dituntun konstruksi: lingkaran punya titik rasional yang diketahui; garis melalui titik itu memaksa satu akar polinomial kuadrat diketahui; akar lain dapat diekspresikan rasional dengan faktorisasi. Prinsip yang sama memotivasi metode aljabar pada kurva lainnya, namun tidak otomatis berlaku untuk semua kurva.
 
-**Batas historis.** Pertanyaan R1 hlm. 210 tentang $x^k+y^k=1$ dengan x,y rasional positif untuk integer k>2 setara dengan mencari integer positif A,B,C melalui penyebut bersama. Pada masa sumber, masalah Fermat belum diselesaikan secara umum; kini Teorema Terakhir Fermat menyatakan tidak ada solusi positif demikian untuk k>2, dibuktikan oleh Andrew Wiles dengan hasil tambahan bersama Richard Taylor dan terbit pada 1995: [Wiles, Annals of Mathematics 141(3)](https://annals.math.princeton.edu/1995/141-3/p01) dan [Taylor–Wiles, edisi yang sama](https://annals.math.princeton.edu/1995/141-3).
+**Batas historis.** R1 hlm. 210 mengajukan pertanyaan tentang persamaan $x^k+y^k=1$ untuk x,y rasional positif dan k bilangan bulat lebih dari 2.
+
+Menggunakan penyebut bersama, pertanyaan ini setara dengan mencari bilangan bulat positif A,B,C yang memenuhi $A^k+B^k=C^k$.
+
+Pada saat sumber diterbitkan, masalah Fermat belum diselesaikan secara umum. Kini Teorema Terakhir Fermat menyatakan tidak ada solusi bilangan bulat positif demikian untuk k>2.
+
+Bukti Andrew Wiles, dengan hasil tambahan bersama Richard Taylor, diterbitkan pada 1995: [Wiles, Annals of Mathematics 141(3)](https://annals.math.princeton.edu/1995/141-3/p01) dan [Taylor–Wiles, edisi yang sama](https://annals.math.princeton.edu/1995/141-3).
 
 Bila nol diizinkan, (0,1),(1,0) adalah solusi nonnegatif trivial. Bila memilih rasional bertanda dan k ganjil, (0,1),(1,0) tetap, tetapi pembatasan positif harus dinyatakan; jangan mengubah teorema sesuka hati.
 

@@ -129,7 +129,27 @@ Di setiap model, peubah memiliki satuan, domain fisik, dan kadang batas integer.
 
 ### Produksi dengan jumlah pekerja
 
-Misal keluaran harian diperkirakan $Q=300+12\sqrt{A+64}$, dengan $A$ jumlah pekerja nonnegatif integer. Jika $A=36$, $Q=300+120=420$. Target 480 memerlukan $12\sqrt{A+64}=180$, $\sqrt{A+64}=15$, sehingga $A=225-64=161$. Cek model. Untuk target yang menghasilkan non-integer, tak ada solusi jumlah pekerja tepat pada model; pembulatan untuk mencapai paling sedikit target harus mempertimbangkan monotonitas dan kemampuan nyata.
+Misalkan keluaran harian diperkirakan dengan model
+
+```math
+Q=300+12\sqrt{A+64},
+```
+
+dengan A jumlah pekerja, yaitu bilangan bulat nonnegatif. Jika A=36, perhitungan memberikan $Q=300+120=420$.
+
+Untuk mencapai keluaran 480, susun persamaan. Kurangi 300 dari kedua ruas, lalu bagi dengan 12:
+
+```math
+12\sqrt{A+64}=180,\qquad \sqrt{A+64}=15.
+```
+
+Kuadratkan kedua ruas (keduanya nonnegatif):
+
+```math
+A+64=225,\qquad A=161.
+```
+
+Cek substitusi pada model asli. Jika target lain menghasilkan jumlah pekerja yang bukan bilangan bulat, tidak ada solusi jumlah pekerja tepat pada model. Membulatkan untuk mencapai target minimal perlu mempertimbangkan apakah fungsi meningkat serta kemampuan nyata.
 
 ### Penjualan toko
 

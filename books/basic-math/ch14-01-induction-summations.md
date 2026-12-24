@@ -717,6 +717,14 @@ Pemahaman batas volume mengasumsikan ukuran bentuk elementer; konvergensi barisa
 
 Kalkulus akan mengembangkan definisi limit dan integral secara sistematik.
 
-Istilah tambahan: *aproksimasi* (Latin *approximare*, mendekat) adalah nilai pembatas/penduga dengan galat yang dapat ditaksir; *galat* adalah beda nilai pendekatan dan tepat, bukan otomatis kesalahan logika. *Identitas* (Latin *identitas*, kesamaan) berlaku bagi seluruh nilai dalam domain, berbeda dengan persamaan yang meminta solusi. *Harmonik* (Yunani *harmonia*, keselarasan) dinamai dari relasi rasio; di sini tidak ada klaim tentang musik. *Hemisfer* (Yunani *hemi*, separuh, *sphaira*, bola) adalah setengah bola. *Dyadik* (Yunani *dyas*, dua) memakai kelompok berpangkat dua. *Rasio* (Latin *ratio*, perhitungan/perbandingan) adalah faktor pengali di model ini.
+### Istilah tambahan
+
+- **Aproksimasi:** dari Latin *approximare*, mendekat. Nilai pendekatan yang dapat disertai batas galat.
+- **Galat:** selisih nilai pendekatan dan nilai tepat, bukan otomatis kesalahan logika.
+- **Identitas:** dari Latin *identitas*, kesamaan. Berlaku untuk semua nilai dalam domain, tidak sama dengan persamaan yang meminta solusi.
+- **Harmonik:** dari Yunani *harmonia*, keselarasan. Nama ini berkaitan dengan relasi rasio; di sini kita mempelajari jumlah kebalikan bilangan asli.
+- **Hemisfer:** dari Yunani *hemi*, separuh, dan *sphaira*, bola. Artinya setengah bola.
+- **Dyadik:** dari Yunani *dyas*, dua. Pengelompokan yang memakai bilangan berpangkat dua.
+- **Rasio:** dari Latin *ratio*, perhitungan atau perbandingan. Dalam model pantulan, rasio merupakan faktor pengali ketinggian.
 
 **Tolok ukur:** mampu membuktikan rumus, menemukan langkah induksi yang gagal, menyatakan indeks dengan tepat, mengapit benda putar dengan dua jumlah, memisah deret berhingga dari konvergensi, dan menjelaskan kapan formula tidak berlaku.

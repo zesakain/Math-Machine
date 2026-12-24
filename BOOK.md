@@ -4202,9 +4202,32 @@ Berikan alasan tiap perubahan tanda atau pengelompokan.
 27. Kelompok nested: (u+v)−[w−(t−u)].
 28. Jika x−y=8 dan y−z=−3, hitung x−z (gunakan only addition).
 
-**Pembahasan.** (1–2) assoc memberi daftar empat suku u,v,w,t; comm swaps sesuai target lalu regroup. (3) daftar u,−v,w,−t, move u,w dulu. (4) N5 pada −v−t=−(v+t). (5) re-pair u,−t,w,−v. (6) ubah negative pair dengan N5, reorder. (7) −(−u−w)=u+w dari N4,N5, comm. (8) assoc menyingkirkan parens, comm swaps q,r, rebracket. (9–10) outer minus gives −r+s via N5, then comm/regroup. (11) repeatedly N5, induction in Bab 14.1. (12) apply N5 to signed sequence and N4 to −l,−m. (13) N5+N4+comm. (14)19; (15)8; (16)−6; (17)16; (18)12; (19)5; (20)0; (21)−14.
+**Pembahasan latihan 1–21**
 
-Dalam tiap equation, add opposite constant both sides, lalu bila coefficient unary minus apply lawan. (22) add −a both; (23) a=a+0, cancellation; (24) a+(−b)=0 ⇒ a=b by N3,N4; converse a+(−a)=0. (25) write a=−m,b=−n, m,n>0, then −(m+n)<0. (26) −u+v+w+t, distribute opposite via N5 only; (27) u+v−w+t−u=v−w+t; (28) (x−y)+(y−z)=x−z=8−3=5.
+- Nomor 1–2: gunakan sifat asosiatif untuk menulis daftar empat suku u,v,w,t. Tukarkan posisi suku dengan sifat komutatif sesuai bentuk tujuan; sesudah itu kelompokkan kembali.
+- Nomor 3: daftar suku bertanda adalah $u,-v,w,-t$. Susun u dan w terlebih dahulu.
+- Nomor 4: N5 memberi $-v-t=-(v+t)$.
+- Nomor 5: kelompokkan kembali suku $u,-t,w,-v$.
+- Nomor 6: gunakan N5 untuk mengubah pasangan suku negatif, kemudian susun ulang.
+- Nomor 7: $-(-u-w)=u+w$ menggunakan N4, N5 dan sifat komutatif.
+- Nomor 8: hilangkan pengelompokan sementara dengan sifat asosiatif, tukarkan q dan r menggunakan sifat komutatif, lalu kelompokkan lagi.
+- Nomor 9–10: N5 memberi lawan bentuk luar $-r+s$; setelah itu susun dan kelompokkan suku.
+- Nomor 11: terapkan N5 berulang kali. Bab 14.1 membahas bagaimana membuktikan pola ini dengan induksi.
+- Nomor 12: gunakan N5 pada urutan suku bertanda dan N4 pada $-l,-m$.
+- Nomor 13: gunakan N5, N4, lalu sifat komutatif.
+- Jawaban 14–21 berturut-turut: 19, 8, −6, 16, 12, 5, 0, −14.
+
+**Pembahasan latihan 22–28**
+
+Untuk setiap persamaan, tambahkan lawan konstanta pada kedua ruas. Jika koefisien variabel adalah −1, gunakan sifat lawan pada kedua ruas.
+
+- 22. Tambahkan $-a$ pada kedua ruas.
+- 23. Tulis $a=a+0$, lalu gunakan hukum pembatalan.
+- 24. Dari $a+(-b)=0$, N3 dan N4 memberi $a=b$. Sebaliknya, jika $a=b$, maka $a+(-a)=0$.
+- 25. Tulis $a=-m,b=-n$ dengan m,n positif. Maka $a+b=-(m+n)<0$.
+- 26. Distribusikan lawan dengan N5 untuk memperoleh $-u+v+w+t$.
+- 27. Susun $u+v-w+t-u=v-w+t$ setelah u dan lawannya saling meniadakan.
+- 28. $(x-y)+(y-z)=x-z=8-3=5$.
 
 ### Bab 1.3 — Persamaan linear: mempertahankan himpunan solusi
 
@@ -7060,7 +7083,15 @@ Jika membaca $-3-(-8)$ masih terasa memusingkan, tidak masalah. Kita akan berhen
 
 **Prasyarat:** [Bab 0.1](books/basic-math/ch00-01-numbers.md), [0.2](books/basic-math/ch00-02-arithmetic.md), [0.3](books/basic-math/ch00-03-rational.md), [1.1](books/basic-math/ch01-01-language.md), [1.3 B](books/basic-math/ch01-03b-models.md), [2.1 A](books/basic-math/ch02-01-real.md) dan [2.1 B](books/basic-math/ch02-01b-laws.md).
 
-**Target penguasaan:** dapat menjumlahkan dua/lebih real bertanda sejenis/berlawanan termasuk nol, menggunakan definisi pengurangan sebagai penjumlahan lawan, mengalikan/membagi bilangan bertanda termasuk pecahan dan desimal, membaca prioritas dan pengelompokan bersarang, melakukan substitusi dengan aman pada rumus dan domainnya, serta memodelkan perubahan suhu, saldo dan utang, kekurangan hasil penjualan, pembacaan alat, dan selisih dan laju rata-rata sederhana. Review pangkat dan relasi diterapkan tanpa menganggap teori eksponen sudah lengkap.
+**Target penguasaan:** setelah bab ini kamu dapat:
+
+- Menjumlahkan bilangan real bertanda sama atau berlawanan, termasuk nol.
+- Menjelaskan pengurangan sebagai penjumlahan lawan.
+- Mengalikan dan membagi bilangan bertanda, termasuk pecahan dan desimal.
+- Menggunakan urutan operasi, tanda kurung, dan aturan tanda dengan alasan yang benar.
+- Menguji hasil dengan operasi kebalikan, memperkirakan tanda dan besar hasil, serta melakukan substitusi yang menjaga domain rumus.
+- Memodelkan suhu, saldo dan utang, kekurangan hasil penjualan, pembacaan alat, selisih serta laju rata-rata sederhana.
+- Meninjau pangkat dan relasi tanpa menganggap teori eksponen sudah lengkap.
 
 #### 1. Empat operasi, empat pertanyaan yang berbeda
 
@@ -17180,21 +17211,21 @@ Jangan baca sebelum menyelesaikan latihan. Bentuk kurung yang setara tetap benar
 
 ##### C. Indeks simbolik dan batas keluarga polinomial
 
-44. Koefisien $-56/7=-8$. Selisih pangkat $a:(9)-(3)=6$, $b:(n+1)-(6)=n-5$. Faktor lain $-8a^{6}b^{n-5}$. Syarat pangkat: $n+1\geq0\Rightarrow n\geq-1$ (untuk integer), $n-5\geq0\Rightarrow n\geq5$ (untuk integer). Irisannya $n\geq5$. Perkalian kembali menjumlahkan pangkat sehingga memulihkan indeks awal.
+44. Koefisien $-56/7=-8$. Selisih pangkat $a:(9)-(3)=6$, $b:(n+1)-(6)=n-5$. Faktor lain $-8a^{6}b^{n-5}$. Syarat pangkat: $n+1\geq0\Rightarrow n\geq-1$ (untuk bilangan bulat), $n-5\geq0\Rightarrow n\geq5$ (untuk bilangan bulat). Irisannya $n\geq5$. Perkalian kembali menjumlahkan pangkat sehingga memulihkan indeks awal.
 
-45. Koefisien $90/(-15)=-6$. Selisih pangkat $x:(n+5)-(2)=n+3$, $y:(2n+1)-(n+7)=n-6$. Faktor lain $-6x^{n+3}y^{n-6}$. Syarat pangkat: $n+5\geq0\Rightarrow n\geq-5$ (untuk integer), $2n+1\geq0\Rightarrow n\geq0$ (untuk integer), $n+7\geq0\Rightarrow n\geq-7$ (untuk integer), $n-6\geq0\Rightarrow n\geq6$ (untuk integer), $n+3\geq0\Rightarrow n\geq-3$ (untuk integer). Irisannya $n\geq6$. Perkalian kembali menjumlahkan pangkat sehingga memulihkan indeks awal.
+45. Koefisien $90/(-15)=-6$. Selisih pangkat $x:(n+5)-(2)=n+3$, $y:(2n+1)-(n+7)=n-6$. Faktor lain $-6x^{n+3}y^{n-6}$. Syarat pangkat: $n+5\geq0\Rightarrow n\geq-5$ (untuk bilangan bulat), $2n+1\geq0\Rightarrow n\geq0$ (untuk bilangan bulat), $n+7\geq0\Rightarrow n\geq-7$ (untuk bilangan bulat), $n-6\geq0\Rightarrow n\geq6$ (untuk bilangan bulat), $n+3\geq0\Rightarrow n\geq-3$ (untuk bilangan bulat). Irisannya $n\geq6$. Perkalian kembali menjumlahkan pangkat sehingga memulihkan indeks awal.
 
-46. Koefisien $84/12=7$. Selisih pangkat $u:(3n+2)-(n+2)=2n$, $v:(4n-3)-(2n+5)=2n-8$. Faktor lain $7u^{2n}v^{2n-8}$. Syarat pangkat: $3n+2\geq0\Rightarrow n\geq0$ (untuk integer), $4n-3\geq0\Rightarrow n\geq1$ (untuk integer), $n+2\geq0\Rightarrow n\geq-2$ (untuk integer), $2n+5\geq0\Rightarrow n\geq-2$ (untuk integer), $2n-8\geq0\Rightarrow n\geq4$ (untuk integer), $2n\geq0\Rightarrow n\geq0$ (untuk integer). Irisannya $n\geq4$. Perkalian kembali menjumlahkan pangkat sehingga memulihkan indeks awal.
+46. Koefisien $84/12=7$. Selisih pangkat $u:(3n+2)-(n+2)=2n$, $v:(4n-3)-(2n+5)=2n-8$. Faktor lain $7u^{2n}v^{2n-8}$. Syarat pangkat: $3n+2\geq0\Rightarrow n\geq0$ (untuk bilangan bulat), $4n-3\geq0\Rightarrow n\geq1$ (untuk bilangan bulat), $n+2\geq0\Rightarrow n\geq-2$ (untuk bilangan bulat), $2n+5\geq0\Rightarrow n\geq-2$ (untuk bilangan bulat), $2n-8\geq0\Rightarrow n\geq4$ (untuk bilangan bulat), $2n\geq0\Rightarrow n\geq0$ (untuk bilangan bulat). Irisannya $n\geq4$. Perkalian kembali menjumlahkan pangkat sehingga memulihkan indeks awal.
 
-47. Koefisien $\frac{3}{625}/(\frac{3}{50})=\frac{2}{25}$. Selisih pangkat $x:(4n+1)-(2n+1)=2n$, $y:(3n+2)-(n+2)=2n$, $z:(7)-(0)=7$. Faktor lain $\frac{2}{25}x^{2n}y^{2n}z^{7}$. Syarat pangkat: $4n+1\geq0\Rightarrow n\geq0$ (untuk integer), $3n+2\geq0\Rightarrow n\geq0$ (untuk integer), $2n+1\geq0\Rightarrow n\geq0$ (untuk integer), $n+2\geq0\Rightarrow n\geq-2$ (untuk integer), $2n\geq0\Rightarrow n\geq0$ (untuk integer). Irisannya $n\geq0$. Perkalian kembali menjumlahkan pangkat sehingga memulihkan indeks awal.
+47. Koefisien $\frac{3}{625}/(\frac{3}{50})=\frac{2}{25}$. Selisih pangkat $x:(4n+1)-(2n+1)=2n$, $y:(3n+2)-(n+2)=2n$, $z:(7)-(0)=7$. Faktor lain $\frac{2}{25}x^{2n}y^{2n}z^{7}$. Syarat pangkat: $4n+1\geq0\Rightarrow n\geq0$ (untuk bilangan bulat), $3n+2\geq0\Rightarrow n\geq0$ (untuk bilangan bulat), $2n+1\geq0\Rightarrow n\geq0$ (untuk bilangan bulat), $n+2\geq0\Rightarrow n\geq-2$ (untuk bilangan bulat), $2n\geq0\Rightarrow n\geq0$ (untuk bilangan bulat). Irisannya $n\geq0$. Perkalian kembali menjumlahkan pangkat sehingga memulihkan indeks awal.
 
-48. Koefisien $-144/(-12)=12$. Selisih pangkat $a:(4n+3)-(2n)=2n+3$, $b:(2n+5)-(n+6)=n-1$, $c:(n+4)-(4)=n$. Faktor lain $12a^{2n+3}b^{n-1}c^{n}$. Syarat pangkat: $4n+3\geq0\Rightarrow n\geq0$ (untuk integer), $2n+5\geq0\Rightarrow n\geq-2$ (untuk integer), $n+4\geq0\Rightarrow n\geq-4$ (untuk integer), $2n\geq0\Rightarrow n\geq0$ (untuk integer), $n+6\geq0\Rightarrow n\geq-6$ (untuk integer), $n\geq0\Rightarrow n\geq0$ (untuk integer), $n-1\geq0\Rightarrow n\geq1$ (untuk integer), $2n+3\geq0\Rightarrow n\geq-1$ (untuk integer). Irisannya $n\geq1$. Perkalian kembali menjumlahkan pangkat sehingga memulihkan indeks awal.
+48. Koefisien $-144/(-12)=12$. Selisih pangkat $a:(4n+3)-(2n)=2n+3$, $b:(2n+5)-(n+6)=n-1$, $c:(n+4)-(4)=n$. Faktor lain $12a^{2n+3}b^{n-1}c^{n}$. Syarat pangkat: $4n+3\geq0\Rightarrow n\geq0$ (untuk bilangan bulat), $2n+5\geq0\Rightarrow n\geq-2$ (untuk bilangan bulat), $n+4\geq0\Rightarrow n\geq-4$ (untuk bilangan bulat), $2n\geq0\Rightarrow n\geq0$ (untuk bilangan bulat), $n+6\geq0\Rightarrow n\geq-6$ (untuk bilangan bulat), $n\geq0\Rightarrow n\geq0$ (untuk bilangan bulat), $n-1\geq0\Rightarrow n\geq1$ (untuk bilangan bulat), $2n+3\geq0\Rightarrow n\geq-1$ (untuk bilangan bulat). Irisannya $n\geq1$. Perkalian kembali menjumlahkan pangkat sehingga memulihkan indeks awal.
 
-49. Koefisien $\frac{3}{8}/(\frac{9}{4})=\frac{1}{6}$. Selisih pangkat $m:(3n+4)-(n+2)=2n+2$, $n:(0)-(0)=0$, $y:(2n)-(6)=2n-6$. Faktor lain $\frac{1}{6}m^{2n+2}y^{2n-6}$. Syarat pangkat: $3n+4\geq0\Rightarrow n\geq-1$ (untuk integer), $2n\geq0\Rightarrow n\geq0$ (untuk integer), $n+2\geq0\Rightarrow n\geq-2$ (untuk integer), $2n-6\geq0\Rightarrow n\geq3$ (untuk integer), $2n+2\geq0\Rightarrow n\geq-1$ (untuk integer). Irisannya $n\geq3$. Perkalian kembali menjumlahkan pangkat sehingga memulihkan indeks awal.
+49. Koefisien $\frac{3}{8}/(\frac{9}{4})=\frac{1}{6}$. Selisih pangkat $m:(3n+4)-(n+2)=2n+2$, $n:(0)-(0)=0$, $y:(2n)-(6)=2n-6$. Faktor lain $\frac{1}{6}m^{2n+2}y^{2n-6}$. Syarat pangkat: $3n+4\geq0\Rightarrow n\geq-1$ (untuk bilangan bulat), $2n\geq0\Rightarrow n\geq0$ (untuk bilangan bulat), $n+2\geq0\Rightarrow n\geq-2$ (untuk bilangan bulat), $2n-6\geq0\Rightarrow n\geq3$ (untuk bilangan bulat), $2n+2\geq0\Rightarrow n\geq-1$ (untuk bilangan bulat). Irisannya $n\geq3$. Perkalian kembali menjumlahkan pangkat sehingga memulihkan indeks awal.
 
-50. Koefisien $96/24=4$. Selisih pangkat $p:(2n+7)-(n+5)=n+2$, $q:(3n+1)-(2n+5)=n-4$, $r:(4)-(0)=4$. Faktor lain $4p^{n+2}q^{n-4}r^{4}$. Syarat pangkat: $2n+7\geq0\Rightarrow n\geq-3$ (untuk integer), $3n+1\geq0\Rightarrow n\geq0$ (untuk integer), $n+5\geq0\Rightarrow n\geq-5$ (untuk integer), $2n+5\geq0\Rightarrow n\geq-2$ (untuk integer), $n-4\geq0\Rightarrow n\geq4$ (untuk integer), $n+2\geq0\Rightarrow n\geq-2$ (untuk integer). Irisannya $n\geq4$. Perkalian kembali menjumlahkan pangkat sehingga memulihkan indeks awal.
+50. Koefisien $96/24=4$. Selisih pangkat $p:(2n+7)-(n+5)=n+2$, $q:(3n+1)-(2n+5)=n-4$, $r:(4)-(0)=4$. Faktor lain $4p^{n+2}q^{n-4}r^{4}$. Syarat pangkat: $2n+7\geq0\Rightarrow n\geq-3$ (untuk bilangan bulat), $3n+1\geq0\Rightarrow n\geq0$ (untuk bilangan bulat), $n+5\geq0\Rightarrow n\geq-5$ (untuk bilangan bulat), $2n+5\geq0\Rightarrow n\geq-2$ (untuk bilangan bulat), $n-4\geq0\Rightarrow n\geq4$ (untuk bilangan bulat), $n+2\geq0\Rightarrow n\geq-2$ (untuk bilangan bulat). Irisannya $n\geq4$. Perkalian kembali menjumlahkan pangkat sehingga memulihkan indeks awal.
 
-51. Koefisien $\frac{7}{400}/(\frac{7}{100})=\frac{1}{4}$. Selisih pangkat $u:(2n+3)-(n+3)=n$, $v:(3n+5)-(n+1)=2n+4$. Faktor lain $\frac{1}{4}u^{n}v^{2n+4}$. Syarat pangkat: $2n+3\geq0\Rightarrow n\geq-1$ (untuk integer), $3n+5\geq0\Rightarrow n\geq-1$ (untuk integer), $n+3\geq0\Rightarrow n\geq-3$ (untuk integer), $n+1\geq0\Rightarrow n\geq-1$ (untuk integer), $2n+4\geq0\Rightarrow n\geq-2$ (untuk integer), $n\geq0\Rightarrow n\geq0$ (untuk integer). Irisannya $n\geq0$. Perkalian kembali menjumlahkan pangkat sehingga memulihkan indeks awal.
+51. Koefisien $\frac{7}{400}/(\frac{7}{100})=\frac{1}{4}$. Selisih pangkat $u:(2n+3)-(n+3)=n$, $v:(3n+5)-(n+1)=2n+4$. Faktor lain $\frac{1}{4}u^{n}v^{2n+4}$. Syarat pangkat: $2n+3\geq0\Rightarrow n\geq-1$ (untuk bilangan bulat), $3n+5\geq0\Rightarrow n\geq-1$ (untuk bilangan bulat), $n+3\geq0\Rightarrow n\geq-3$ (untuk bilangan bulat), $n+1\geq0\Rightarrow n\geq-1$ (untuk bilangan bulat), $2n+4\geq0\Rightarrow n\geq-2$ (untuk bilangan bulat), $n\geq0\Rightarrow n\geq0$ (untuk bilangan bulat). Irisannya $n\geq0$. Perkalian kembali menjumlahkan pangkat sehingga memulihkan indeks awal.
 
 ##### D. Polinomial dengan faktor numerik yang diketahui
 
@@ -17382,9 +17413,9 @@ Gunakan bukti perkalian kembali untuk memperbaiki kesalahan. Untuk persoalan for
 
 6. Gunakan $(-U)^j=(-1)^j U^j$ sebelum menghitung. Koefisien setelah penyeragaman tanda: $64/8=8$. Pangkat sisa: $\left(w+2\right):5-2=3$, $\left(w-11\right):9-3=6$. Faktor lain $Q=8\left(w+2\right)^{3}\left(w-11\right)^{6}$. Cek: perkalian faktor diketahui dengan $Q$ mengembalikan koefisien dan pangkat setelah penyeragaman tanda.
 
-7. Koefisien $70/(-14)=-5$. Selisih pangkat $p:(3n+2)-(2n+1)=n+1$, $q:(2n+3)-(n+8)=n-5$. Faktor lain $-5p^{n+1}q^{n-5}$. Syarat pangkat: $3n+2\geq0\Rightarrow n\geq0$ (untuk integer), $2n+3\geq0\Rightarrow n\geq-1$ (untuk integer), $2n+1\geq0\Rightarrow n\geq0$ (untuk integer), $n+8\geq0\Rightarrow n\geq-8$ (untuk integer), $n-5\geq0\Rightarrow n\geq5$ (untuk integer), $n+1\geq0\Rightarrow n\geq-1$ (untuk integer). Irisannya $n\geq5$. Perkalian kembali menjumlahkan pangkat sehingga memulihkan indeks awal.
+7. Koefisien $70/(-14)=-5$. Selisih pangkat $p:(3n+2)-(2n+1)=n+1$, $q:(2n+3)-(n+8)=n-5$. Faktor lain $-5p^{n+1}q^{n-5}$. Syarat pangkat: $3n+2\geq0\Rightarrow n\geq0$ (untuk bilangan bulat), $2n+3\geq0\Rightarrow n\geq-1$ (untuk bilangan bulat), $2n+1\geq0\Rightarrow n\geq0$ (untuk bilangan bulat), $n+8\geq0\Rightarrow n\geq-8$ (untuk bilangan bulat), $n-5\geq0\Rightarrow n\geq5$ (untuk bilangan bulat), $n+1\geq0\Rightarrow n\geq-1$ (untuk bilangan bulat). Irisannya $n\geq5$. Perkalian kembali menjumlahkan pangkat sehingga memulihkan indeks awal.
 
-8. Koefisien $\frac{63}{20000}/(\frac{9}{200})=\frac{7}{100}$. Selisih pangkat $a:(4n+3)-(3n+2)=n+1$, $b:(2n+5)-(n+1)=n+4$, $c:(6)-(0)=6$. Faktor lain $\frac{7}{100}a^{n+1}b^{n+4}c^{6}$. Syarat pangkat: $4n+3\geq0\Rightarrow n\geq0$ (untuk integer), $2n+5\geq0\Rightarrow n\geq-2$ (untuk integer), $3n+2\geq0\Rightarrow n\geq0$ (untuk integer), $n+1\geq0\Rightarrow n\geq-1$ (untuk integer), $n+4\geq0\Rightarrow n\geq-4$ (untuk integer). Irisannya $n\geq0$. Perkalian kembali menjumlahkan pangkat sehingga memulihkan indeks awal.
+8. Koefisien $\frac{63}{20000}/(\frac{9}{200})=\frac{7}{100}$. Selisih pangkat $a:(4n+3)-(3n+2)=n+1$, $b:(2n+5)-(n+1)=n+4$, $c:(6)-(0)=6$. Faktor lain $\frac{7}{100}a^{n+1}b^{n+4}c^{6}$. Syarat pangkat: $4n+3\geq0\Rightarrow n\geq0$ (untuk bilangan bulat), $2n+5\geq0\Rightarrow n\geq-2$ (untuk bilangan bulat), $3n+2\geq0\Rightarrow n\geq0$ (untuk bilangan bulat), $n+1\geq0\Rightarrow n\geq-1$ (untuk bilangan bulat), $n+4\geq0\Rightarrow n\geq-4$ (untuk bilangan bulat). Irisannya $n\geq0$. Perkalian kembali menjumlahkan pangkat sehingga memulihkan indeks awal.
 
 9. Bagi setiap suku secara formal: $\frac{16w^{3}}{4}=4w^{3}$, $\frac{-12w}{4}=-3w$, $\frac{20}{4}=5$. Faktor lain $Q=4w^{3}-3w+5$. Cek produk $4\left(4w^{3}-3w+5\right)=16w^{3}-12w+20$.
 
@@ -22282,7 +22313,27 @@ Di setiap model, peubah memiliki satuan, domain fisik, dan kadang batas integer.
 
 ##### Produksi dengan jumlah pekerja
 
-Misal keluaran harian diperkirakan $Q=300+12\sqrt{A+64}$, dengan $A$ jumlah pekerja nonnegatif integer. Jika $A=36$, $Q=300+120=420$. Target 480 memerlukan $12\sqrt{A+64}=180$, $\sqrt{A+64}=15$, sehingga $A=225-64=161$. Cek model. Untuk target yang menghasilkan non-integer, tak ada solusi jumlah pekerja tepat pada model; pembulatan untuk mencapai paling sedikit target harus mempertimbangkan monotonitas dan kemampuan nyata.
+Misalkan keluaran harian diperkirakan dengan model
+
+```math
+Q=300+12\sqrt{A+64},
+```
+
+dengan A jumlah pekerja, yaitu bilangan bulat nonnegatif. Jika A=36, perhitungan memberikan $Q=300+120=420$.
+
+Untuk mencapai keluaran 480, susun persamaan. Kurangi 300 dari kedua ruas, lalu bagi dengan 12:
+
+```math
+12\sqrt{A+64}=180,\qquad \sqrt{A+64}=15.
+```
+
+Kuadratkan kedua ruas (keduanya nonnegatif):
+
+```math
+A+64=225,\qquad A=161.
+```
+
+Cek substitusi pada model asli. Jika target lain menghasilkan jumlah pekerja yang bukan bilangan bulat, tidak ada solusi jumlah pekerja tepat pada model. Membulatkan untuk mencapai target minimal perlu mempertimbangkan apakah fungsi meningkat serta kemampuan nyata.
 
 ##### Penjualan toko
 
@@ -40105,7 +40156,14 @@ Untuk P dan garis L, gunakan PERP 1 memilih garis tegak lurus unik K melalui P. 
 
 ![Tegak lurus, jarak tetap, serta persegi panjang dan konstruksi.](books/basic-math/geometry/assets/perpendicular-geometry.svg)
 
-*Segiempat* (quadrilateral) dari Latin *quattuor*, empat, dan *latus*, sisi. Empat sisi menghubungkan empat vertex dalam urutan tertutup; di sini gunakan segiempat sederhana nondegenerat sehingga tidak ada sisi melintas silang, dan vertex sesuai urutan batas. *Paralelogram* (parallelogram), Yunani *parallēlos* dan *grammē* garis, adalah segiempat yang kedua pasang sisi berhadapannya mempunyai garis penyangga paralel. *Persegi panjang* (rectangle), Latin *rectus* lurus/tegak, *angulus* sudut, adalah segiempat empat sudut siku-siku. *Persegi* (square) ialah persegi panjang dengan empat panjang sisi sama.
+Empat bentuk berikut perlu dibedakan, sebab definisinya memiliki syarat yang berbeda.
+
+- **Segiempat** (*quadrilateral*): dari Latin *quattuor*, empat, dan *latus*, sisi. Empat sisi menghubungkan empat titik sudut dalam urutan tertutup. Kita menggunakan segiempat sederhana yang tidak merosot, sehingga tidak ada sisi saling melintas.
+- **Jajargenjang** (*parallelogram*): dari Yunani *parallēlos* dan *grammē*, garis. Kedua pasang sisi yang berhadapan berada pada garis-garis sejajar.
+- **Persegi panjang** (*rectangle*): dari Latin *rectus*, lurus atau tegak, dan *angulus*, sudut. Segiempat ini memiliki empat sudut siku-siku.
+- **Persegi** (*square*): persegi panjang dengan empat sisi sama panjang.
+
+Perhatikan hubungan definisi tersebut: setiap persegi adalah persegi panjang, tetapi tidak setiap persegi panjang adalah persegi.
 
 **Sifat 1:** Sisi berhadapan persegi panjang paralel. Bukti: pada ABCD empat sudut siku-siku. AB dan CD masing-masing tegak lurus BC, sehingga paralel berdasarkan Teorema 1-2. BC dan AD masing-masing tegak lurus AB, juga paralel. Jadi persegi panjang termasuk paralelogram.
 
@@ -41912,7 +41970,19 @@ Jika u=9 dan w=25, v=16 dan A=6. Jika u=v dan w=32, u=v=16, A=8. Jika diketahui 
 
 Untuk contoh kecukupan berbasis perpotongan persegi (keluarga latihan R8 3.2 nomor 31), buat persegi bawah berlebar $s$, sisi atasnya horizontal, titik tengahnya H. Titik U terletak sejauh $s/2$ secara vertikal di atas H; V sama jauh di bawah H.
 
-Kedua ujung sisi atas bersama U,V membentuk persegi miring dengan diagonal $s$. Di sisi kanan atas ada persegi kecil dengan sisi $s/2$. Luas segitiga dengan alas sisi atas dan puncak V adalah $s^2/4$. Lima data alternatif independen: panjang satu sisi bawah L memberi $s=L$; diagonal persegi miring D memberi $s=D$; jarak vertikal total dari dasar persegi bawah ke U J memberi $s=2J/3$; luas persegi kecil K memberi $s^2=4K$; luas bagian persegi bawah selain segitiga yang diminta E memberi $3s^2/4=E$ dan luas dicari $E/3$.
+Kedua ujung sisi atas bersama U dan V membentuk persegi miring dengan diagonal s. Di kanan atas ada persegi kecil dengan sisi $s/2$.
+
+Segitiga yang ingin kita ukur mempunyai alas sisi atas dan puncak V. Luasnya $s^2/4$.
+
+Masalah ini dapat memberi lima jenis data alternatif. Kita hanya perlu salah satu data berikut:
+
+1. Jika panjang sisi bawah adalah L, maka $s=L$.
+2. Jika diagonal persegi miring adalah D, maka $s=D$.
+3. Jika jarak vertikal total dari dasar persegi bawah ke U adalah J, maka $s=2J/3$.
+4. Jika luas persegi kecil adalah K, maka $s^2=4K$.
+5. Jika luas bagian persegi bawah di luar segitiga yang diminta adalah E, maka $3s^2/4=E$. Luas segitiga yang dicari adalah $E/3$.
+
+Setiap hubungan digunakan secara terpisah. Tidak perlu menganggap kelima data diketahui sekaligus.
 
 Jika yang diberikan jumlah luas dua daerah yang tidak berhubungan dan tidak memiliki relasi ukuran tetap, itu belum tentu cukup. Periksa syarat konstruksi, bukan hanya nama bangun.
 
@@ -42746,7 +42816,13 @@ Semua tripel positif dapat diperoleh dari titik rasional dengan penyebut bersama
 
 Jangan berpikir menemukan formula secara kebetulan adalah syarat bakat. Di sini penemuan dituntun konstruksi: lingkaran punya titik rasional yang diketahui; garis melalui titik itu memaksa satu akar polinomial kuadrat diketahui; akar lain dapat diekspresikan rasional dengan faktorisasi. Prinsip yang sama memotivasi metode aljabar pada kurva lainnya, namun tidak otomatis berlaku untuk semua kurva.
 
-**Batas historis.** Pertanyaan R1 hlm. 210 tentang $x^k+y^k=1$ dengan x,y rasional positif untuk integer k>2 setara dengan mencari integer positif A,B,C melalui penyebut bersama. Pada masa sumber, masalah Fermat belum diselesaikan secara umum; kini Teorema Terakhir Fermat menyatakan tidak ada solusi positif demikian untuk k>2, dibuktikan oleh Andrew Wiles dengan hasil tambahan bersama Richard Taylor dan terbit pada 1995: [Wiles, Annals of Mathematics 141(3)](https://annals.math.princeton.edu/1995/141-3/p01) dan [Taylor–Wiles, edisi yang sama](https://annals.math.princeton.edu/1995/141-3).
+**Batas historis.** R1 hlm. 210 mengajukan pertanyaan tentang persamaan $x^k+y^k=1$ untuk x,y rasional positif dan k bilangan bulat lebih dari 2.
+
+Menggunakan penyebut bersama, pertanyaan ini setara dengan mencari bilangan bulat positif A,B,C yang memenuhi $A^k+B^k=C^k$.
+
+Pada saat sumber diterbitkan, masalah Fermat belum diselesaikan secara umum. Kini Teorema Terakhir Fermat menyatakan tidak ada solusi bilangan bulat positif demikian untuk k>2.
+
+Bukti Andrew Wiles, dengan hasil tambahan bersama Richard Taylor, diterbitkan pada 1995: [Wiles, Annals of Mathematics 141(3)](https://annals.math.princeton.edu/1995/141-3/p01) dan [Taylor–Wiles, edisi yang sama](https://annals.math.princeton.edu/1995/141-3).
 
 Bila nol diizinkan, (0,1),(1,0) adalah solusi nonnegatif trivial. Bila memilih rasional bertanda dan k ganjil, (0,1),(1,0) tetap, tetapi pembatasan positif harus dinyatakan; jangan mengubah teorema sesuka hati.
 
@@ -46870,7 +46946,18 @@ Ambil dua benda bundar, ukur diameter dan keliling dengan pita tidak melar. Rasi
 
 **Silinder dan half-silinder.** Buka permukaan lateral silinder radius r, tinggi h menjadi persegi panjang lebar2πr dan tinggi h; luas lateral $2\pi rh$. Jika kedua tutup ada, tambahkan $2\pi r^{2}$; satu tutup tambah satu.
 
-Half-silinder adalah setengah permukaan lateral, luas πrh; kalau bahan juga menutup bidang diameter dan endcaps, tambahkan 2rh dan πr², sesuai objek. Contoh silinder r=4,h=7 lateral56π, dua tutup88π. Roof pondok berbentuk half-silinder radius3, panjang10, di atas dinding tinggi4 dengan width6: curved roof30π; dua gable semicircle bersama9π; dua dinding panjang2(10)(4)=80 dan dua ujung2(6)(4)=48; total tanpa lantai128+39π. Jika "roof" termasuk kedua ujung bulat, definisikan pembagian luas sebelum menghitung.
+Permukaan lengkung setengah silinder mempunyai luas $\pi rh$, yaitu setengah luas selimut silinder penuh. Jika bahan juga menutup bidang persegi panjang pada diameter dan kedua tutup setengah lingkaran, tambahkan $2rh$ serta $\pi r^2$ sesuai objek yang dimaksud.
+
+Contoh silinder penuh r=4, h=7. Luas selimut $2\pi rh=56\pi$; dengan kedua tutup, luasnya $56\pi+2\pi r^2=88\pi$.
+
+Contoh pondok dengan atap setengah silinder radius 3 dan panjang 10, di atas dinding tinggi 4 serta lebar 6:
+
+- Permukaan atap melengkung: $30\pi$.
+- Kedua ujung setengah lingkaran bersama: $9\pi$.
+- Dua dinding panjang: $2(10)(4)=80$.
+- Dua dinding ujung: $2(6)(4)=48$.
+
+Total permukaan tanpa lantai adalah $128+39\pi$. Sebelum menghitung, nyatakan apakah istilah atap meliputi kedua ujung bulat. Definisi permukaan yang dihitung menentukan hasil.
      
 **Pita kaleng.** Empat cakram sama radius r disusun 2×2 rapat. Pusat membentuk persegi sisi2r. Pita ketat di sekelilingnya terdiri dari empat tangents lurus total8r dan empat arc quarter dengan total satu putaran2πr; panjang $8r+2\pi r$.
 
@@ -51756,7 +51843,15 @@ Tabel penuh memakai V diperoleh secara eksplisit dengan penggantian label di baw
 | VG4 | VG4 | VG5 | V | VG1 | VG2 | VG3 | G2 | G3 | G4 | G5 | I | G |
 | VG5 | VG5 | V | VG1 | VG2 | VG3 | VG4 | G | G2 | G3 | G4 | G5 | I |
 
-Tabel merupakan alat bukti: setiap baris dan kolom mengandung semua elemen sekali (hukum pembatalan dan invers), baris/kolom identitas menyalin nama; tidak semua tabel simetris terhadap diagonal, karena SG≠GS. Istilah grup simetri/dihedral (Yunani di- dua, hedra sisi/dudukan dalam nomenklatur geometri) hanya label jembatan untuk kumpulan 2n dengan struktur tersebut; konvensi D_n atau D_{2n} bervariasi, maka tulis jumlah elemen dengan eksplisit. Teori grup sistematis disimpan untuk pembahasan permutasi.
+Tabel komposisi merupakan alat pembuktian, bukan hanya cara menampilkan nama-nama transformasi.
+
+Setiap baris dan kolom mengandung setiap elemen tepat satu kali. Ini mengikuti hukum pembatalan dan keberadaan invers. Baris dan kolom identitas mempertahankan nama elemen.
+
+Tabel tidak harus simetris terhadap diagonal. Misalnya $SG\ne GS$.
+
+Istilah **grup simetri dihedral** memakai akar Yunani *di*, dua, dan *hedra*, sisi atau dudukan. Di sini nama tersebut menandai kelompok berisi 2n transformasi dengan struktur tadi. Konvensi penulisan $D_n$ dan $D_{2n}$ berbeda antar-sumber; karena itu selalu sebut jumlah elemen secara eksplisit.
+
+Teori grup secara sistematis akan dipelajari lebih lanjut pada pembahasan permutasi.
 
 ##### 8. Latihan bertingkat
 
@@ -61671,7 +61766,15 @@ Pemahaman batas volume mengasumsikan ukuran bentuk elementer; konvergensi barisa
 
 Kalkulus akan mengembangkan definisi limit dan integral secara sistematik.
 
-Istilah tambahan: *aproksimasi* (Latin *approximare*, mendekat) adalah nilai pembatas/penduga dengan galat yang dapat ditaksir; *galat* adalah beda nilai pendekatan dan tepat, bukan otomatis kesalahan logika. *Identitas* (Latin *identitas*, kesamaan) berlaku bagi seluruh nilai dalam domain, berbeda dengan persamaan yang meminta solusi. *Harmonik* (Yunani *harmonia*, keselarasan) dinamai dari relasi rasio; di sini tidak ada klaim tentang musik. *Hemisfer* (Yunani *hemi*, separuh, *sphaira*, bola) adalah setengah bola. *Dyadik* (Yunani *dyas*, dua) memakai kelompok berpangkat dua. *Rasio* (Latin *ratio*, perhitungan/perbandingan) adalah faktor pengali di model ini.
+###### Istilah tambahan
+
+- **Aproksimasi:** dari Latin *approximare*, mendekat. Nilai pendekatan yang dapat disertai batas galat.
+- **Galat:** selisih nilai pendekatan dan nilai tepat, bukan otomatis kesalahan logika.
+- **Identitas:** dari Latin *identitas*, kesamaan. Berlaku untuk semua nilai dalam domain, tidak sama dengan persamaan yang meminta solusi.
+- **Harmonik:** dari Yunani *harmonia*, keselarasan. Nama ini berkaitan dengan relasi rasio; di sini kita mempelajari jumlah kebalikan bilangan asli.
+- **Hemisfer:** dari Yunani *hemi*, separuh, dan *sphaira*, bola. Artinya setengah bola.
+- **Dyadik:** dari Yunani *dyas*, dua. Pengelompokan yang memakai bilangan berpangkat dua.
+- **Rasio:** dari Latin *ratio*, perhitungan atau perbandingan. Dalam model pantulan, rasio merupakan faktor pengali ketinggian.
 
 **Tolok ukur:** mampu membuktikan rumus, menemukan langkah induksi yang gagal, menyatakan indeks dengan tepat, mengapit benda putar dengan dua jumlah, memisah deret berhingga dari konvergensi, dan menjelaskan kapan formula tidak berlaku.
 

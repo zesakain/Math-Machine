@@ -1237,7 +1237,30 @@ Berikan alasan tiap perubahan tanda atau pengelompokan.
 27. Kelompok nested: (u+v)−[w−(t−u)].
 28. Jika x−y=8 dan y−z=−3, hitung x−z (gunakan only addition).
 
-**Pembahasan.** (1–2) assoc memberi daftar empat suku u,v,w,t; comm swaps sesuai target lalu regroup. (3) daftar u,−v,w,−t, move u,w dulu. (4) N5 pada −v−t=−(v+t). (5) re-pair u,−t,w,−v. (6) ubah negative pair dengan N5, reorder. (7) −(−u−w)=u+w dari N4,N5, comm. (8) assoc menyingkirkan parens, comm swaps q,r, rebracket. (9–10) outer minus gives −r+s via N5, then comm/regroup. (11) repeatedly N5, induction in Bab 14.1. (12) apply N5 to signed sequence and N4 to −l,−m. (13) N5+N4+comm. (14)19; (15)8; (16)−6; (17)16; (18)12; (19)5; (20)0; (21)−14.
+**Pembahasan latihan 1–21**
 
-Dalam tiap equation, add opposite constant both sides, lalu bila coefficient unary minus apply lawan. (22) add −a both; (23) a=a+0, cancellation; (24) a+(−b)=0 ⇒ a=b by N3,N4; converse a+(−a)=0. (25) write a=−m,b=−n, m,n>0, then −(m+n)<0. (26) −u+v+w+t, distribute opposite via N5 only; (27) u+v−w+t−u=v−w+t; (28) (x−y)+(y−z)=x−z=8−3=5.
+- Nomor 1–2: gunakan sifat asosiatif untuk menulis daftar empat suku u,v,w,t. Tukarkan posisi suku dengan sifat komutatif sesuai bentuk tujuan; sesudah itu kelompokkan kembali.
+- Nomor 3: daftar suku bertanda adalah $u,-v,w,-t$. Susun u dan w terlebih dahulu.
+- Nomor 4: N5 memberi $-v-t=-(v+t)$.
+- Nomor 5: kelompokkan kembali suku $u,-t,w,-v$.
+- Nomor 6: gunakan N5 untuk mengubah pasangan suku negatif, kemudian susun ulang.
+- Nomor 7: $-(-u-w)=u+w$ menggunakan N4, N5 dan sifat komutatif.
+- Nomor 8: hilangkan pengelompokan sementara dengan sifat asosiatif, tukarkan q dan r menggunakan sifat komutatif, lalu kelompokkan lagi.
+- Nomor 9–10: N5 memberi lawan bentuk luar $-r+s$; setelah itu susun dan kelompokkan suku.
+- Nomor 11: terapkan N5 berulang kali. Bab 14.1 membahas bagaimana membuktikan pola ini dengan induksi.
+- Nomor 12: gunakan N5 pada urutan suku bertanda dan N4 pada $-l,-m$.
+- Nomor 13: gunakan N5, N4, lalu sifat komutatif.
+- Jawaban 14–21 berturut-turut: 19, 8, −6, 16, 12, 5, 0, −14.
+
+**Pembahasan latihan 22–28**
+
+Untuk setiap persamaan, tambahkan lawan konstanta pada kedua ruas. Jika koefisien variabel adalah −1, gunakan sifat lawan pada kedua ruas.
+
+- 22. Tambahkan $-a$ pada kedua ruas.
+- 23. Tulis $a=a+0$, lalu gunakan hukum pembatalan.
+- 24. Dari $a+(-b)=0$, N3 dan N4 memberi $a=b$. Sebaliknya, jika $a=b$, maka $a+(-a)=0$.
+- 25. Tulis $a=-m,b=-n$ dengan m,n positif. Maka $a+b=-(m+n)<0$.
+- 26. Distribusikan lawan dengan N5 untuk memperoleh $-u+v+w+t$.
+- 27. Susun $u+v-w+t-u=v-w+t$ setelah u dan lawannya saling meniadakan.
+- 28. $(x-y)+(y-z)=x-z=8-3=5$.
 
