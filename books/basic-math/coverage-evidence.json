@@ -2998,5 +2998,89 @@
       }
     ],
     "audit": "R2 §9.1 hlm. 659, §9.8 hlm. 704–706, §9.9 hlm. 706–710, §9.10 hlm. 710–712, dan S9 hlm. 713–727 (PDF 667, 712–735; hlm. 728 kosong, Bab 10 mulai 729) dibaca utuh. Visual hlm. 706–712, 726; 83 latihan tambahan sumber (65 operasi/18 persamaan dan model), 25 ujian, 349 label jawaban unik S9 (41 suplementasi dan seluruh 25 ujian). Enam tujuan, ringkasan konsep dengan syarat, latihan orisinal seluruh keluarga (akar angka/pecahan/kuadrat kelompok, produk dan quotient domain, polinomial kuadrat, empat peubah/pangkat tinggi/kelompok besar dan cabang nol, distribusi, konjugat termasuk cabang nol, pengumpulan radikal dan koefisien, rasionalisasi dua binomial radikan berbeda/berpeubah, persamaan akar tunggal/kanan negatif/dua solusi/dua akar/kuadrat di dalam akar, domain ekspresi, tiga model dua arah dan satuan) serta remediasi. Kunci sumber yang mengabaikan mutlak dan cabang konjugat nol dikoreksi; 9.563 tidak memiliki ruas kesamaan, diberi latihan ekspresi domain dan persamaan orisinal lengkap; 9.566(b) mencetak 12,31 cm, hasil model sekitar 2,31 cm, 9.477 unit panjang harus ft sesuai pertanyaan. 130 latihan tambahan,25 evaluasi,155 pembahasan terpisah;108 cek simbolik eksak,312 substitusi,52 cek cabang/domain,34 cek himpunan solusi, soal konsep/narasi/unit ditinjau. E9 lengkap, bukan klaim penguasaan pembaca."
+  },
+  "R2 1.1": {
+    "source_pages": "R2 Ellis–Burzynski 2009/PDF 2010 §1.1 hlm. 7 (PDF 15)",
+    "manuscript": [
+      {
+        "path": "books/basic-math/ch00-04-e1-mastery.md",
+        "heading": "1. Mengapa mengetes aritmetika sebelum aljabar?"
+      },
+      {
+        "path": "books/basic-math/ch00-04-e1-mastery.md",
+        "heading": "2. Ringkasan konsep dengan alasan"
+      },
+      {
+        "path": "books/basic-math/ch00-04-e1-mastery.md",
+        "heading": "3. Tiga audit kesalahan umum"
+      },
+      {
+        "path": "books/basic-math/ch00-04-e1-mastery.md",
+        "heading": "4. Petunjuk latihan"
+      },
+      {
+        "path": "books/basic-math/ch00-04-e1-mastery.md",
+        "heading": "5. Latihan bertingkat (102 soal)"
+      },
+      {
+        "path": "books/basic-math/ch00-04-e1-mastery.md",
+        "heading": "6. Pembahasan latihan"
+      },
+      {
+        "path": "books/basic-math/ch00-04-e1-mastery.md",
+        "heading": "7. Evaluasi penguasaan (20 soal)"
+      },
+      {
+        "path": "books/basic-math/ch00-04-e1-mastery.md",
+        "heading": "8. Pembahasan evaluasi (buka sesudah selesai)"
+      },
+      {
+        "path": "books/basic-math/ch00-04-e1-mastery.md",
+        "heading": "9. Remediasi dan audit"
+      }
+    ],
+    "audit": "R2 §1.1 hlm. 7 (PDF 15) dan S1 hlm. 41–45 (PDF 49–53) dibaca utuh; visual hlm. 41,45, hlm. 46 kosong, Bab 2 mulai hlm. 47. Bab 1 sumber tinjauan tanpa seksi ringkasan/suplementasi/ujian tersendiri; 108 label jawaban unik S1 ditinjau. Seluruh keluarga dari bagian isi 1.2–1.8 yang telah diaudit pada 0.1–0.3: pengulangan/pangkat dan simbol, daftar faktor, prima/komposit, faktor prima, KPK, reduksi/perluasan pecahan ke target, empat operasi dan lebih dari dua suku, bilangan campuran, desimal empat operasi/konversi/pembulatan, persen dua arah dan nilai ekstrem. E1 memberi tujuan terukur, ringkasan dengan alasan, 102 latihan tambahan orisinal, 20 evaluasi tambahan dan 122 pembahasan terpisah, remediasi; 128 cek aritmetika eksak dan faktor/primalitas/KPK, soal bahasa dan domain ditinjau manual. E1 semua unit selesai, tidak berarti pembaca lulus."
+  },
+  "R2 S1": {
+    "source_pages": "R2 Ellis–Burzynski 2009/PDF 2010 S1 hlm. 41–45 (PDF 49–53); hlm. 46 kosong; heading Bab 2 hlm. 47",
+    "manuscript": [
+      {
+        "path": "books/basic-math/ch00-04-e1-mastery.md",
+        "heading": "1. Mengapa mengetes aritmetika sebelum aljabar?"
+      },
+      {
+        "path": "books/basic-math/ch00-04-e1-mastery.md",
+        "heading": "2. Ringkasan konsep dengan alasan"
+      },
+      {
+        "path": "books/basic-math/ch00-04-e1-mastery.md",
+        "heading": "3. Tiga audit kesalahan umum"
+      },
+      {
+        "path": "books/basic-math/ch00-04-e1-mastery.md",
+        "heading": "4. Petunjuk latihan"
+      },
+      {
+        "path": "books/basic-math/ch00-04-e1-mastery.md",
+        "heading": "5. Latihan bertingkat (102 soal)"
+      },
+      {
+        "path": "books/basic-math/ch00-04-e1-mastery.md",
+        "heading": "6. Pembahasan latihan"
+      },
+      {
+        "path": "books/basic-math/ch00-04-e1-mastery.md",
+        "heading": "7. Evaluasi penguasaan (20 soal)"
+      },
+      {
+        "path": "books/basic-math/ch00-04-e1-mastery.md",
+        "heading": "8. Pembahasan evaluasi (buka sesudah selesai)"
+      },
+      {
+        "path": "books/basic-math/ch00-04-e1-mastery.md",
+        "heading": "9. Remediasi dan audit"
+      }
+    ],
+    "audit": "R2 §1.1 hlm. 7 (PDF 15) dan S1 hlm. 41–45 (PDF 49–53) dibaca utuh; visual hlm. 41,45, hlm. 46 kosong, Bab 2 mulai hlm. 47. Bab 1 sumber tinjauan tanpa seksi ringkasan/suplementasi/ujian tersendiri; 108 label jawaban unik S1 ditinjau. Seluruh keluarga dari bagian isi 1.2–1.8 yang telah diaudit pada 0.1–0.3: pengulangan/pangkat dan simbol, daftar faktor, prima/komposit, faktor prima, KPK, reduksi/perluasan pecahan ke target, empat operasi dan lebih dari dua suku, bilangan campuran, desimal empat operasi/konversi/pembulatan, persen dua arah dan nilai ekstrem. E1 memberi tujuan terukur, ringkasan dengan alasan, 102 latihan tambahan orisinal, 20 evaluasi tambahan dan 122 pembahasan terpisah, remediasi; 128 cek aritmetika eksak dan faktor/primalitas/KPK, soal bahasa dan domain ditinjau manual. E1 semua unit selesai, tidak berarti pembaca lulus."
   }
 }
