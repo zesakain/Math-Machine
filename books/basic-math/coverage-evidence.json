@@ -1712,5 +1712,111 @@
       }
     ],
     "audit": "Baca utuh seluruh definisi/relasi/latihan/review: ungkapkan hubungan kedua ruas, koefisien positif/negatif/pecahan/desimal, multipeubah, pangkat target, substitusi dan kalkulator/parentesis/pembulatan; formula invers gas, skor baku, suhu, polinomial, keliling/luas lingkaran/persegi panjang/jajar genjang/segitiga/pecahan campuran, arus, bunga sederhana, gaya tetap/umum, momentum, energi kinetik, Kepler kuadrat periode, laba, notasi ilmiah massa-energi, posisi waktu kuadrat, skala rasional (tipe historis medis diajarkan ulang sebagai analog nonmedis tanpa dosis), volume semibola, model linear dibatasi data, penyimpangan polinomial dan panjang kurva rasional. Satuan, domain dan status asumsi model eksplisit, semua lima review (perkalian monomial, nilai mutlak, eksponen, suku, koefisien relatif). 122 latihan bersama §4.2, 20 evaluasi, 63 cek identitas/188 substitusi dan 44 evaluasi numerik independen."
+  },
+  "R2 4.1": {
+    "source_pages": "R2 Ellis–Burzynski 2009/PDF 2010, §4.1 hlm. 197–198 (PDF 205–206 sampai heading §4.2; visual hlm. 197)",
+    "manuscript": [
+      {
+        "path": "books/basic-math/ch03-01e-e4-mastery.md",
+        "heading": "1. Tujuan penguasaan terukur"
+      },
+      {
+        "path": "books/basic-math/ch03-01e-e4-mastery.md",
+        "heading": "8. Diagnosis dan rute remediasi"
+      }
+    ],
+    "audit": "Seluruh tujuh sasaran dari §§4.2–4.8 (ekspresi, suku/faktor/faktor bersama/koefisien; persamaan dan substitusi; klasifikasi polinomial dan persamaan; suku sejenis/kurung; distribusi monomial dan polinomial serta tanda unary; tiga identitas khusus; peubah bebas/bergantung dan domain) diterjemahkan menjadi keterampilan terukur dan jalur penguasaan. Pengulangan pasangan pada tujuan hlm. 197 diperiksa visual dan diperjelas oleh isi §4.7.3 dan ringkasan §4.9 hlm. 250. Tidak menyalin tujuan sumber."
+  },
+  "R2 4.9": {
+    "source_pages": "R2 Ellis–Burzynski 2009/PDF 2010, §4.9 hlm. 249–250 (PDF 257–258 sampai heading §4.10; kedua halaman visual)",
+    "manuscript": [
+      {
+        "path": "books/basic-math/ch03-01e-e4-mastery.md",
+        "heading": "2. Ringkasan yang menghubungkan konsep"
+      },
+      {
+        "path": "books/basic-math/ch03-01e-e4-mastery.md",
+        "heading": "3. Studi kasus terpadu sebelum latihan"
+      },
+      {
+        "path": "books/basic-math/ch03-01e-e4-mastery.md",
+        "heading": "8. Diagnosis dan rute remediasi"
+      }
+    ],
+    "audit": "Ringkasan semua konsep: ekspresi/equation, suku/faktor, koefisien relatif vs eksponen, evaluasi, klasifikasi dan derajat total, suku sejenis, urutan turun, distribusi dengan monomial/polinomial dan tanda, tiga identitas dan batas, peran peubah dan domain. Pengembangan orisinal: langkah memilih metode, dua konvensi derajat, input multipeubah, pangkat nol/larangan asal, perbandingan cek angka dengan bukti dan empat studi kasus terpadu."
+  },
+  "R2 4.10": {
+    "source_pages": "R2 Ellis–Burzynski 2009/PDF 2010, §4.10 hlm. 250–257 (PDF 258–265; 4.536–4.660 sebelum §4.11; visual hlm. 250, 252–257)",
+    "manuscript": [
+      {
+        "path": "books/basic-math/ch03-01e-e4-mastery.md",
+        "heading": "3. Studi kasus terpadu sebelum latihan"
+      },
+      {
+        "path": "books/basic-math/ch03-01e-e4-mastery.md",
+        "heading": "4. Latihan tambahan E4 (125 soal)"
+      },
+      {
+        "path": "books/basic-math/ch03-01e-e4-mastery.md",
+        "heading": "5. Pembahasan latihan tambahan"
+      },
+      {
+        "path": "books/basic-math/ch03-01e-e4-mastery.md",
+        "heading": "8. Diagnosis dan rute remediasi"
+      }
+    ],
+    "audit": "125 latihan baru yang mencakup seluruh tipe sumber: daftar suku/konstanta, kelompok dan faktor bersama, koefisien relatif termasuk kelompok pangkat dan numerik; hubungan verbal, keliling, rangkaian, bunga sederhana, energi/notasi ilmiah, skor dan evaluasi rumus rasional majemuk kC/[P(n+1)]; klasifikasi banyak suku/derajat/koefisien, nonpolinomial/pangkat nol dan persamaan; suku sejenis, distribusi plus/minus bertingkat, ekspansi panjang bertingkat dan pangkat tinggi dengan pembatalan, monomial kali polinomial, multi-peubah, perkalian dua binomial/lebih banyak faktor/trinomial, tiga identitas dengan tanda terbalik/konstanta pertama, kuadrat monomial berpangkat dan pangkat empat, instruksi verbal, domain polinomial, penyebut peubah linear dan domain 2 masukan. Semua 125 jawaban dipisahkan; tipe latihan sumber dipertahankan tanpa menyalin soal. 121 cek simbolik/domain independen (AST koefisien Fraction vs SymPy, termasuk klasifikasi dan pengecualian domain), 243 substitusi eksak, 12 evaluasi numerik independen, 12 cek narasi dan 16 soal konsep ditinjau manual bersama ujian dan narasi."
+  },
+  "R2 4.11": {
+    "source_pages": "R2 Ellis–Burzynski 2009/PDF 2010, §4.11 hlm. 257–258 (PDF 265–266 hingga akhir seksi, 4.661–4.685; kedua halaman visual)",
+    "manuscript": [
+      {
+        "path": "books/basic-math/ch03-01e-e4-mastery.md",
+        "heading": "6. Ujian penguasaan E4 (25 soal)"
+      },
+      {
+        "path": "books/basic-math/ch03-01e-e4-mastery.md",
+        "heading": "7. Pembahasan ujian penguasaan"
+      },
+      {
+        "path": "books/basic-math/ch03-01e-e4-mastery.md",
+        "heading": "8. Diagnosis dan rute remediasi"
+      }
+    ],
+    "audit": "25 soal ujian orisinal mencakup semua keluarga ujian: struktur/faktor bersama/koefisien relatif; evaluasi keluaran berpangkat, klasifikasi polinomial multipeubah termasuk pangkat nol domain, suku sejenis, distribusi bertingkat, produk binomial positif/campuran, kuadrat jumlah dan selisih, produk tiga faktor, monomial negatif kali polinomial/kuadrat, selisih kuadrat, operasi verbal, substitusi negatif, domain pecahan. Jawaban lengkap terpisah, skor dan diagnosis keterampilan kritis dengan rute remediasi. 121 cek simbolik/domain independen (AST koefisien Fraction vs SymPy, termasuk klasifikasi dan pengecualian domain), 243 substitusi eksak, 12 evaluasi numerik independen, 12 cek narasi dan 16 soal konsep ditinjau manual bersama latihan dan narasi. Penguasaan pembaca tidak dinyatakan lulus tanpa ujian aktual."
+  },
+  "R2 S4": {
+    "source_pages": "R2 Ellis–Burzynski 2009/PDF 2010, bagian Solutions to Exercises in Chapter 4 hlm. 259–275 (PDF 267–283; seluruh 400 entri jawaban unik termasuk 25/25 ujian dibaca, hlm. 272–275 visual; hlm. 276 kosong, heading Bab 5 hlm. 277)",
+    "manuscript": [
+      {
+        "path": "books/basic-math/ch03-01-polynomials.md",
+        "heading": "10. Pembahasan latihan"
+      },
+      {
+        "path": "books/basic-math/ch03-01b-polynomial-products.md",
+        "heading": "10. Pembahasan latihan"
+      },
+      {
+        "path": "books/basic-math/ch03-01c-special-products.md",
+        "heading": "10. Pembahasan latihan"
+      },
+      {
+        "path": "books/basic-math/ch03-01d-structure-evaluation.md",
+        "heading": "9. Pembahasan latihan"
+      },
+      {
+        "path": "books/basic-math/ch03-01e-e4-mastery.md",
+        "heading": "5. Pembahasan latihan tambahan"
+      },
+      {
+        "path": "books/basic-math/ch03-01e-e4-mastery.md",
+        "heading": "7. Pembahasan ujian penguasaan"
+      },
+      {
+        "path": "books/basic-math/ch03-01e-e4-mastery.md",
+        "heading": "8. Diagnosis dan rute remediasi"
+      }
+    ],
+    "audit": "Struktur kunci R2 diperiksa dari semua jawaban hlm. 259–275; sumber menyediakan jawaban latihan terpilih, label dan alasan konseptual, bentuk hasil eksak atau pembulatan serta derivasi identitas, dan semua 25 jawaban ujian. Math-Machine menyediakan pembahasan terpisah latihan masing-masing Bab 3.1 A–D (127+151+122+122 soal), dan 125 tambahan plus semua 25 soal ujian di 3.1 E, total 672 pembahasan orisinal lintas A–E. Materi, latihan, kunci dan remediasi E4 lengkap; jawaban tidak direproduksi dari sumber dan verifikasi independen lebih diutamakan daripada meniru kekeliruan cetak. 121 cek simbolik/domain independen (AST koefisien Fraction vs SymPy, termasuk klasifikasi dan pengecualian domain), 243 substitusi eksak, 12 evaluasi numerik independen, 12 cek narasi dan 16 soal konsep ditinjau manual pada paket E4 terbaru; verifikasi per bab sebelumnya tercatat pada lokator masing-masing."
   }
 }
