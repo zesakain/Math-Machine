@@ -557,6 +557,37 @@ Target penguasaan: sedikitnya enam jawaban sah, termasuk soal 3, 6 dan 7. Bila k
 
 Bagian 0.2 membahas perkalian, faktor dan hasil kali, pangkat sebagai perkalian berulang, pembagian bilangan bulat, kelipatan, faktor prima, FPB dan KPK. Bagian 0.3 akan membangun pecahan, desimal, persen, bilangan rasional, dan pengantar bilangan real. Setelah itu kita masuk ke Bab 1, bahasa dan struktur aljabar, dengan semua bahan yang diperlukan telah diperkenalkan secara eksplisit.
 
+#### Audit perluasan R1 §1.1 — Unit pengukuran, waktu, dan tanda
+
+Lang, *Basic Mathematics*, Bab 1 §1 hlm.5–8 sampai heading §2 (PDF 21–24), dibaca utuh. Bab ini sudah membangun count, natural numbers dengan nol, integer, garis bilangan unit, origin, signed movement, invers aditif, serta pengurangan. Tambahan berikut memastikan seluruh model dan konvensi sumber ditangani.
+
+##### Unit dan referensi berbeda
+
+Garis bilangan memakai unit konsisten; dari 0 ke 1 jarak satu unit, dari 1 ke 2 juga satu. Hubungan \(5+(-3)=2\) abstrak, tetapi saat mengukur panjang, unit meter dan cm tidak boleh dijumlahkan tanpa konversi. Nol di meja referensi tidak selalu berarti tidak adanya benda. Pada termometer Celsius, 0°C bukan tidak ada energi panas; itu referensi skala. Jika pembacaan mula −8°C dan naik 12°C, pembacaan akhir 4°C. Perubahan 12, bukan temperature 12. Jika turun 15°C dari 6°C, pembacaan −9°C. Penurunan bergerak ke kiri pada garis horizontal atau turun pada termometer vertikal. Pada skala Fahrenheit model operasi kenaikan/penurunan sama setelah memilih unit; jangan menambahkan perubahan dalam unit berbeda sebelum menyamakan.
+
+Waktu juga dapat memakai origin kejadian yang disepakati. Misalnya t=0 saat eksperimen dimulai; t=−5 hari berarti lima hari sebelum, bukan durasi negatif. R1 memberi model penomoran tahun relatif ke suatu kejadian historis. Ini **konvensi koordinat abstrak**, bukan klaim bahwa penanggalan SM/M tradisional mempunyai tahun 0. Dalam penomoran tahun astronomis, tahun 0 sesuai 1 SM, −1 sesuai 2 SM; dalam sistem tradisional setelah 1 SM langsung 1 M. Dengan mendefinisikan origin sendiri, penomoran signed dapat dibuat konsisten. Misal kejadian pada t=−7 dan t=5 selisih waktunya 12 unit. Pastikan pembacaan referensi jelas.
+
+##### N1, N2 dan unary minus
+
+R1 menyatakan N1: a+0=a, berlaku setiap integer. Dari komutatif, 0+a=a. N2: a+(−a)=0=(−a)+a. Jika a=0, opposite nol juga nol. Unary minus adalah operator **lawan**, bukan label hasil negatif. Bila a=−4, −a=4; bila a=7, −a=−7; bila a=0, −a=0. Dalam garis bilangan, a dan −a berada pada sisi opposite pada jarak sama dari origin, kecuali a=0 (satu titik yang sama). Pengulangan unary minus membalik arah setiap kali; −(−a)=a. Bukti formal dari aturan penjumlahan dicatat di Bab 1.2, not just intuition geometric. Sum dan product integers merupakan integers; closure merupakan pernyataan tentang kumpulan, bukan nilai tertentu. Pengurangan sebagai a+(−b) juga integer. Division tidak selalu integer (1/2). 
+
+##### Latihan sumber tambahan (orisinal)
+
+1. Suhu −13°C naik 9°C kemudian naik 7°C. Pembacaan akhir?
+2. Suhu 4°F turun 18°F. Pembacaan akhir dan perubahan signed?
+3. t=−6 hari, kejadian kedua t=9 hari. Selisih waktu positif?
+4. Dalam koordinat relatif t=0 saat peluncuran, t=−1 dan t=1 berarti apa?
+5. Jika a=−12, hitung −a dan −(−a).
+6. Jika a=15, lawan −a dan a+(−a) apa? 
+7. Bila a=0, apakah "minus a" bilangan negatif?
+8. Jelaskan mengapa pembacaan nol pada termometer bukan ketiadaan energi.
+9. Pilih origin sendiri, tunjukkan −5 dan 5 pada garis berunit 2 cm. Jarak fisik kedua marks?
+10. Buktikan dengan movement bahwa (−9)+9=0; catat bahwa bukti aksioma formal N2 terpisah.
+11. Himpunan integer tertutup terhadap a+b,a−b,ab, tetapi berikan satu counterexample untuk a/b.
+12. Di sistem astronomis, tahun 0 dan −1 merujuk ke apa? Mengapa beda dari model arbitrary event-origin?
+
+**Kunci:** (1)3°C; (2)−14°F, perubahan −18°F; (3)15 hari; (4)1 unit sebelum/sesudah; (5)12,−12; (6)−15,0; (7)tidak, sama 0; (8)referensi skala; (9)20 cm; (10)mulai 9 unit kiri, +9 bergerak 9 kanan sampai origin; (11)1/2 bukan integer; (12)1 SM,2 SM, sistem tradisional tanpa tahun 0, model signed bebas menentukan origin.
+
 ### Bab 0.2 — Perkalian, pembagian, faktor dan bilangan prima
 
 *Basic Math: dari penjumlahan berulang menuju struktur bilangan bulat.*
@@ -3989,6 +4020,64 @@ Di bagian berikutnya kita memakai semua perangkat ini untuk menyelesaikan persam
 - Etimologi leksikal lain dituliskan sebagai akar kata dan makna asal; penyebutan orang atau tahun pemakaian istilah diberikan hanya ketika dapat didukung sumber sejarah. Definisi teknis dan derivasi tidak bergantung pada asal kata.
 
 Naskah Math-Machine merupakan buku ajar orisinal; contoh, pembuktian yang dipaparkan dengan urutan pedagogis ini, latihan dan penerapan engineering ditulis untuk pembelajaran, bukan salinan dari buku referensi.
+
+
+
+#### Audit perluasan R1 §1.2 — Pembuktian memakai hanya penjumlahan
+
+R1 Bab 1 §2 hlm.8–14 sampai heading §3 (PDF 24–30), termasuk 23 latihan, dibaca utuh. Bab ini sudah mengembangkan aturan umum dan pembuktian melalui multiplikasi (−1); pendekatan sumber juga dapat dibuktikan **tanpa perkalian**, sehingga kita sengaja menulis deduksi minimal ini. Ini menjaga urutan logis jika perkalian belum tersedia.
+
+Mulai aksioma addition: closure, associativity (a+b)+c=a+(b+c), commutativity a+b=b+a, N1 identitas 0 dan N2 lawan. Asumsikan juga dua integer positif dijumlahkan menghasilkan positif, fakta sesuai model bilangan positif. Tidak menurunkan positivity dari commutativity/asociativity saja.
+
+N3. Jika a+b=0, maka tambahkan (−a) di kedua ruas: (−a)+(a+b)=(−a)+0 ⇒ ((−a)+a)+b=−a ⇒ b=−a. Dengan menukar a,b, diperoleh a=−b. Jadi additive inverse tunggal. N4: dari a+(−a)=0, N3 memberi a=−(−a) untuk setiap a, tidak mengharuskan a positive. Jika unary minus diterapkan k kali, N4 pasangan berurutan saling membatalkan; k genap hasil a, k ganjil −a (k nonnegative integer).
+
+Subtraction didefinisikan a−b=a+(−b). Maka
+$$(a+b)+((-a)+(-b))=(a+(-a))+(b+(-b))=0+0=0.$$
+N3 applied to a+b dan (−a)+(−b) memberi N5:
+$$-(a+b)=(-a)+(-b)=-a-b.$$
+Perluasan ke tiga: −(a+b+c)=−((a+b)+c)=−(a+b)−c=−a−b−c. Untuk minus:
+$$-(a-b)=-(a+(-b))=-a+(-(-b))=-a+b=b-a.$$
+Demikian −(a−b−c)=−a+b+c. Penurunan ini hanya menggunakan N1–N5 dan aturan addition, tidak memakai distributif atau multiplication by −1.
+
+Jika a,b negatif, ada m,n positif dengan a=−m,b=−n; maka a+b=−(m+n) via N5; karena m+n positif, lawannya negatif. Bukti bahwa a+b positif ketika a,b positive diambil sebagai aksioma positivity integer/urutan, bukan dari contoh semata. Untuk campur tanda belum ada klaim selalu positive/negative; bandingkan magnitude: 8+(−10)=−2, 10+(−8)=2, 8+(−8)=0.
+
+Rearrange signed terms: (a−b)+(c−d)=a+(−b)+c+(−d). Setelah diubah menjadi penjumlahan empat suku, boleh rebracket / swap dengan assoc/comm; misalnya (a+c)−(b+d); (a−d)+(c−b); −(b+d)+(a+c); −(b+d)−(−a−c). Untuk nested differences, (x−y)−(z−w) = x−y−z+w = (x+w)−y−z = (x−z)+(w−y). Source p13 exercise9 sebenarnya x+w (verified visual; OCR may misread z). Ini bukan komutatif pengurangan; tanda negative melekat pada setiap operand converted into addition. R1 menuliskan aturan solve a+b=c ⇒ a=c−b dan b=c−a; subtract the same term both sides via adding opposite. Dari a−b=c ⇒ a=c+b,b=a−c. 
+
+Cancellation: a+b=a+c ⇒ (−a)+(a+b)=(−a)+(a+c) ⇒ b=c. Jika a+b=a, rewrite a=a+0, cancellation ⇒ b=0. Ini tidak membutuhkan a≠0, berbeda dari multiplicative cancellation. 
+
+##### Latihan derivasi tambahan (orisinal)
+
+Berikan alasan tiap perubahan tanda atau pengelompokan.
+1. (u+v)+(w+t)=(u+t)+(v+w).
+2. (u+v)+(w+t)=(u+w)+(v+t).
+3. (u−v)+(w−t)=(u+w)+(−v−t).
+4. (u−v)+(w−t)=(u+w)−(v+t).
+5. (u−v)+(w−t)=(u−t)+(w−v).
+6. (u−v)+(w−t)=−(v+t)+(u+w).
+7. (u−v)+(w−t)=−(v+t)−(−u−w).
+8. ((p+q)+r)+s=(p+r)+(q+s).
+9. (p−q)−(r−s)=(p+s)−q−r.
+10. (p−q)−(r−s)=(p−r)+(s−q).
+11. −(k+l+m+n)=−k−l−m−n.
+12. −(k−l−m+n)=−k+l+m−n.
+13. −(u−v)=v−u.
+14. −8+x=11.
+15. 3−x=−5.
+16. x−9=−15.
+17. −x+12=−4.
+18. −7−x=−19.
+19. −9+x=−4.
+20. 13−x=13.
+21. −11−x=3.
+22. Jika a+b=a+c, buktikan b=c tanpa syarat a nonzero.
+23. Jika a+b=a, b=0.
+24. Buktikan a−b=0 iff a=b.
+25. Buktikan jika a,b negatif maka a+b negatif tanpa contoh numerik.
+26. Kelompok nested: −[(u−v)−(w+t)].
+27. Kelompok nested: (u+v)−[w−(t−u)].
+28. Jika x−y=8 dan y−z=−3, hitung x−z (gunakan only addition).
+
+**Pembahasan.** (1–2) assoc memberi daftar empat suku u,v,w,t; comm swaps sesuai target lalu regroup. (3) daftar u,−v,w,−t, move u,w dulu. (4) N5 pada −v−t=−(v+t). (5) re-pair u,−t,w,−v. (6) ubah negative pair dengan N5, reorder. (7) −(−u−w)=u+w dari N4,N5, comm. (8) assoc menyingkirkan parens, comm swaps q,r, rebracket. (9–10) outer minus gives −r+s via N5, then comm/regroup. (11) repeatedly N5, induction in Bab 14.1. (12) apply N5 to signed sequence and N4 to −l,−m. (13) N5+N4+comm. (14)19; (15)8; (16)−6; (17)16; (18)12; (19)5; (20)0; (21)−14. Dalam tiap equation, add opposite constant both sides, lalu bila coefficient unary minus apply lawan. (22) add −a both; (23) a=a+0, cancellation; (24) a+(−b)=0 ⇒ a=b by N3,N4; converse a+(−a)=0. (25) write a=−m,b=−n, m,n>0, then −(m+n)<0. (26) −u+v+w+t, distribute opposite via N5 only; (27) u+v−w+t−u=v−w+t; (28) (x−y)+(y−z)=x−z=8−3=5.
 
 ### Bab 1.3 — Persamaan linear: mempertahankan himpunan solusi
 

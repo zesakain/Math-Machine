@@ -10828,5 +10828,77 @@
       }
     ],
     "audit": "R1 §§11.4–11.6 hlm.266–280 (PDF 282–296 hingga Bab12) dibaca utuh; visual 270,271 billiard Fig.11-28,276 Ex5 interval omitted,280 Ex22 φ,ψ,φ+ψ. Tan slope/direction/domain/period and sign, all ±π/6,π/4 reciprocal tables, tan-known coupled sin/cos signs, monotonic branches, cot reciprocal literal vs standard domain, sec/csc graphs and identities, height/observer/balloon models and conditions incl eye height. Billiard ideal specified wall sequence seven distances and formulas tan/sin, admissibility/corners, original parameter. Sum proof independent two axes, sine via quarter-turn, diff/double/half and quadrant sign ambiguity Ex5, exact π/12 multiples, sin3/4/5 formulas, product-to-sum proofs, constrained optimization of supplied mathematical functions. Rotation matrix derivation polar, row dot multiplication, all 10 source angle styles ×10 new points, dilation/mixed, determinant norm and composition/transpose. 218 latihan,25 evaluasi,243 pembahasan,218 table/coordinate/reference checks; 4 SVG. R1 Bab 11 selesai."
+  },
+  "R1 1.1": {
+    "source_pages": "5–8",
+    "manuscript": [
+      {
+        "path": "books/basic-math/ch00-01-numbers.md",
+        "heading": "1. Bilangan bukan benda yang sedang dihitung"
+      },
+      {
+        "path": "books/basic-math/ch00-01-numbers.md",
+        "heading": "2. Nol dan penamaan kumpulan bilangan"
+      },
+      {
+        "path": "books/basic-math/ch00-01-numbers.md",
+        "heading": "3. Garis bilangan: ruang untuk angka"
+      },
+      {
+        "path": "books/basic-math/ch00-01-numbers.md",
+        "heading": "4. Penjumlahan: bergerak pada garis bilangan"
+      },
+      {
+        "path": "books/basic-math/ch00-01-numbers.md",
+        "heading": "5. Pengurangan: perubahan dan lawan"
+      },
+      {
+        "path": "books/basic-math/ch00-01-numbers.md",
+        "heading": "8. Latihan"
+      },
+      {
+        "path": "books/basic-math/ch00-01-numbers.md",
+        "heading": "9. Pembahasan latihan"
+      },
+      {
+        "path": "books/basic-math/ch00-01-numbers.md",
+        "heading": "Audit perluasan R1 §1.1 — Unit pengukuran, waktu, dan tanda"
+      }
+    ],
+    "audit": "R1 §§1.1–1.2 hlm.5–14 (PDF 21–30 hingga §3) dibaca utuh termasuk seluruh 23 soal §2. Visual hlm.13 memastikan OCR exercise9 adalah x+w, bukan z+w, dan nilai −7 benar. Audit silang 0.1,1.2 (existing full original chapters) plus supplement: integer/nature/zero/origin/unit, temperature and signed year/time convention (astronomical vs historical chronology), addition signed and movement, N1–N2, unary minus not necessarily negative and alternating signs, integer closure, N3 inverse uniqueness, N4 double opposite, N5 negated sum **addition-only** not multiplying by −1, positivity assumptions and negative sum proof, subtraction convention and all rearrangement styles, nested signs, all equation forms and cancellation/zero. 12+28 tambahan original reinforcement with answers; existing chapters provide broader practice. Kedua locator ditutup tanpa menduplikasi locator yang sebelumnya sudah selesai."
+  },
+  "R1 1.2": {
+    "source_pages": "8–14",
+    "manuscript": [
+      {
+        "path": "books/basic-math/ch01-02-operation-laws.md",
+        "heading": "3. Komutativitas: urutan operand"
+      },
+      {
+        "path": "books/basic-math/ch01-02-operation-laws.md",
+        "heading": "4. Asosiativitas: pengelompokan tanpa menukar urutan"
+      },
+      {
+        "path": "books/basic-math/ch01-02-operation-laws.md",
+        "heading": "5. Identitas dan invers: operasi yang tidak mengubah, atau membatalkan"
+      },
+      {
+        "path": "books/basic-math/ch01-02-operation-laws.md",
+        "heading": "6. Distributivitas: jembatan penjumlahan dan perkalian"
+      },
+      {
+        "path": "books/basic-math/ch01-02-operation-laws.md",
+        "heading": "11. Latihan bertingkat"
+      },
+      {
+        "path": "books/basic-math/ch01-02-operation-laws.md",
+        "heading": "12. Pembahasan latihan"
+      },
+      {
+        "path": "books/basic-math/ch01-02-operation-laws.md",
+        "heading": "Audit perluasan R1 §1.2 — Pembuktian memakai hanya penjumlahan"
+      }
+    ],
+    "audit": "R1 §§1.1–1.2 hlm.5–14 (PDF 21–30 hingga §3) dibaca utuh termasuk seluruh 23 soal §2. Visual hlm.13 memastikan OCR exercise9 adalah x+w, bukan z+w, dan nilai −7 benar. Audit silang 0.1,1.2 (existing full original chapters) plus supplement: integer/nature/zero/origin/unit, temperature and signed year/time convention (astronomical vs historical chronology), addition signed and movement, N1–N2, unary minus not necessarily negative and alternating signs, integer closure, N3 inverse uniqueness, N4 double opposite, N5 negated sum **addition-only** not multiplying by −1, positivity assumptions and negative sum proof, subtraction convention and all rearrangement styles, nested signs, all equation forms and cancellation/zero. 12+28 tambahan original reinforcement with answers; existing chapters provide broader practice. Kedua locator ditutup tanpa menduplikasi locator yang sebelumnya sudah selesai."
   }
 }

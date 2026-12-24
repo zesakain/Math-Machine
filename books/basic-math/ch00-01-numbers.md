@@ -544,3 +544,36 @@ Target penguasaan: sedikitnya enam jawaban sah, termasuk soal 3, 6 dan 7. Bila k
 ## 12. Ke mana kita melangkah?
 
 Bagian 0.2 membahas perkalian, faktor dan hasil kali, pangkat sebagai perkalian berulang, pembagian bilangan bulat, kelipatan, faktor prima, FPB dan KPK. Bagian 0.3 akan membangun pecahan, desimal, persen, bilangan rasional, dan pengantar bilangan real. Setelah itu kita masuk ke Bab 1, bahasa dan struktur aljabar, dengan semua bahan yang diperlukan telah diperkenalkan secara eksplisit.
+
+## Audit perluasan R1 §1.1 — Unit pengukuran, waktu, dan tanda
+
+Lang, *Basic Mathematics*, Bab 1 §1 hlm.5–8 sampai heading §2 (PDF 21–24), dibaca utuh. Bab ini sudah membangun count, natural numbers dengan nol, integer, garis bilangan unit, origin, signed movement, invers aditif, serta pengurangan. Tambahan berikut memastikan seluruh model dan konvensi sumber ditangani.
+
+### Unit dan referensi berbeda
+
+Garis bilangan memakai unit konsisten; dari 0 ke 1 jarak satu unit, dari 1 ke 2 juga satu. Hubungan \(5+(-3)=2\) abstrak, tetapi saat mengukur panjang, unit meter dan cm tidak boleh dijumlahkan tanpa konversi. Nol di meja referensi tidak selalu berarti tidak adanya benda. Pada termometer Celsius, 0°C bukan tidak ada energi panas; itu referensi skala. Jika pembacaan mula −8°C dan naik 12°C, pembacaan akhir 4°C. Perubahan 12, bukan temperature 12. Jika turun 15°C dari 6°C, pembacaan −9°C. Penurunan bergerak ke kiri pada garis horizontal atau turun pada termometer vertikal. Pada skala Fahrenheit model operasi kenaikan/penurunan sama setelah memilih unit; jangan menambahkan perubahan dalam unit berbeda sebelum menyamakan.
+
+Waktu juga dapat memakai origin kejadian yang disepakati. Misalnya t=0 saat eksperimen dimulai; t=−5 hari berarti lima hari sebelum, bukan durasi negatif. R1 memberi model penomoran tahun relatif ke suatu kejadian historis. Ini **konvensi koordinat abstrak**, bukan klaim bahwa penanggalan SM/M tradisional mempunyai tahun 0. Dalam penomoran tahun astronomis, tahun 0 sesuai 1 SM, −1 sesuai 2 SM; dalam sistem tradisional setelah 1 SM langsung 1 M. Dengan mendefinisikan origin sendiri, penomoran signed dapat dibuat konsisten. Misal kejadian pada t=−7 dan t=5 selisih waktunya 12 unit. Pastikan pembacaan referensi jelas.
+
+### N1, N2 dan unary minus
+
+R1 menyatakan N1: a+0=a, berlaku setiap integer. Dari komutatif, 0+a=a. N2: a+(−a)=0=(−a)+a. Jika a=0, opposite nol juga nol. Unary minus adalah operator **lawan**, bukan label hasil negatif. Bila a=−4, −a=4; bila a=7, −a=−7; bila a=0, −a=0. Dalam garis bilangan, a dan −a berada pada sisi opposite pada jarak sama dari origin, kecuali a=0 (satu titik yang sama). Pengulangan unary minus membalik arah setiap kali; −(−a)=a. Bukti formal dari aturan penjumlahan dicatat di Bab 1.2, not just intuition geometric. Sum dan product integers merupakan integers; closure merupakan pernyataan tentang kumpulan, bukan nilai tertentu. Pengurangan sebagai a+(−b) juga integer. Division tidak selalu integer (1/2). 
+
+### Latihan sumber tambahan (orisinal)
+
+1. Suhu −13°C naik 9°C kemudian naik 7°C. Pembacaan akhir?
+2. Suhu 4°F turun 18°F. Pembacaan akhir dan perubahan signed?
+3. t=−6 hari, kejadian kedua t=9 hari. Selisih waktu positif?
+4. Dalam koordinat relatif t=0 saat peluncuran, t=−1 dan t=1 berarti apa?
+5. Jika a=−12, hitung −a dan −(−a).
+6. Jika a=15, lawan −a dan a+(−a) apa? 
+7. Bila a=0, apakah "minus a" bilangan negatif?
+8. Jelaskan mengapa pembacaan nol pada termometer bukan ketiadaan energi.
+9. Pilih origin sendiri, tunjukkan −5 dan 5 pada garis berunit 2 cm. Jarak fisik kedua marks?
+10. Buktikan dengan movement bahwa (−9)+9=0; catat bahwa bukti aksioma formal N2 terpisah.
+11. Himpunan integer tertutup terhadap a+b,a−b,ab, tetapi berikan satu counterexample untuk a/b.
+12. Di sistem astronomis, tahun 0 dan −1 merujuk ke apa? Mengapa beda dari model arbitrary event-origin?
+
+**Kunci:** (1)3°C; (2)−14°F, perubahan −18°F; (3)15 hari; (4)1 unit sebelum/sesudah; (5)12,−12; (6)−15,0; (7)tidak, sama 0; (8)referensi skala; (9)20 cm; (10)mulai 9 unit kiri, +9 bergerak 9 kanan sampai origin; (11)1/2 bukan integer; (12)1 SM,2 SM, sistem tradisional tanpa tahun 0, model signed bebas menentukan origin.
+
+

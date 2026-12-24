@@ -1128,3 +1128,61 @@ Di bagian berikutnya kita memakai semua perangkat ini untuk menyelesaikan persam
 
 Naskah Math-Machine merupakan buku ajar orisinal; contoh, pembuktian yang dipaparkan dengan urutan pedagogis ini, latihan dan penerapan engineering ditulis untuk pembelajaran, bukan salinan dari buku referensi.
 
+
+
+## Audit perluasan R1 §1.2 — Pembuktian memakai hanya penjumlahan
+
+R1 Bab 1 §2 hlm.8–14 sampai heading §3 (PDF 24–30), termasuk 23 latihan, dibaca utuh. Bab ini sudah mengembangkan aturan umum dan pembuktian melalui multiplikasi (−1); pendekatan sumber juga dapat dibuktikan **tanpa perkalian**, sehingga kita sengaja menulis deduksi minimal ini. Ini menjaga urutan logis jika perkalian belum tersedia.
+
+Mulai aksioma addition: closure, associativity (a+b)+c=a+(b+c), commutativity a+b=b+a, N1 identitas 0 dan N2 lawan. Asumsikan juga dua integer positif dijumlahkan menghasilkan positif, fakta sesuai model bilangan positif. Tidak menurunkan positivity dari commutativity/asociativity saja.
+
+N3. Jika a+b=0, maka tambahkan (−a) di kedua ruas: (−a)+(a+b)=(−a)+0 ⇒ ((−a)+a)+b=−a ⇒ b=−a. Dengan menukar a,b, diperoleh a=−b. Jadi additive inverse tunggal. N4: dari a+(−a)=0, N3 memberi a=−(−a) untuk setiap a, tidak mengharuskan a positive. Jika unary minus diterapkan k kali, N4 pasangan berurutan saling membatalkan; k genap hasil a, k ganjil −a (k nonnegative integer).
+
+Subtraction didefinisikan a−b=a+(−b). Maka
+$$(a+b)+((-a)+(-b))=(a+(-a))+(b+(-b))=0+0=0.$$
+N3 applied to a+b dan (−a)+(−b) memberi N5:
+$$-(a+b)=(-a)+(-b)=-a-b.$$
+Perluasan ke tiga: −(a+b+c)=−((a+b)+c)=−(a+b)−c=−a−b−c. Untuk minus:
+$$-(a-b)=-(a+(-b))=-a+(-(-b))=-a+b=b-a.$$
+Demikian −(a−b−c)=−a+b+c. Penurunan ini hanya menggunakan N1–N5 dan aturan addition, tidak memakai distributif atau multiplication by −1.
+
+Jika a,b negatif, ada m,n positif dengan a=−m,b=−n; maka a+b=−(m+n) via N5; karena m+n positif, lawannya negatif. Bukti bahwa a+b positif ketika a,b positive diambil sebagai aksioma positivity integer/urutan, bukan dari contoh semata. Untuk campur tanda belum ada klaim selalu positive/negative; bandingkan magnitude: 8+(−10)=−2, 10+(−8)=2, 8+(−8)=0.
+
+Rearrange signed terms: (a−b)+(c−d)=a+(−b)+c+(−d). Setelah diubah menjadi penjumlahan empat suku, boleh rebracket / swap dengan assoc/comm; misalnya (a+c)−(b+d); (a−d)+(c−b); −(b+d)+(a+c); −(b+d)−(−a−c). Untuk nested differences, (x−y)−(z−w) = x−y−z+w = (x+w)−y−z = (x−z)+(w−y). Source p13 exercise9 sebenarnya x+w (verified visual; OCR may misread z). Ini bukan komutatif pengurangan; tanda negative melekat pada setiap operand converted into addition. R1 menuliskan aturan solve a+b=c ⇒ a=c−b dan b=c−a; subtract the same term both sides via adding opposite. Dari a−b=c ⇒ a=c+b,b=a−c. 
+
+Cancellation: a+b=a+c ⇒ (−a)+(a+b)=(−a)+(a+c) ⇒ b=c. Jika a+b=a, rewrite a=a+0, cancellation ⇒ b=0. Ini tidak membutuhkan a≠0, berbeda dari multiplicative cancellation. 
+
+### Latihan derivasi tambahan (orisinal)
+
+Berikan alasan tiap perubahan tanda atau pengelompokan.
+1. (u+v)+(w+t)=(u+t)+(v+w).
+2. (u+v)+(w+t)=(u+w)+(v+t).
+3. (u−v)+(w−t)=(u+w)+(−v−t).
+4. (u−v)+(w−t)=(u+w)−(v+t).
+5. (u−v)+(w−t)=(u−t)+(w−v).
+6. (u−v)+(w−t)=−(v+t)+(u+w).
+7. (u−v)+(w−t)=−(v+t)−(−u−w).
+8. ((p+q)+r)+s=(p+r)+(q+s).
+9. (p−q)−(r−s)=(p+s)−q−r.
+10. (p−q)−(r−s)=(p−r)+(s−q).
+11. −(k+l+m+n)=−k−l−m−n.
+12. −(k−l−m+n)=−k+l+m−n.
+13. −(u−v)=v−u.
+14. −8+x=11.
+15. 3−x=−5.
+16. x−9=−15.
+17. −x+12=−4.
+18. −7−x=−19.
+19. −9+x=−4.
+20. 13−x=13.
+21. −11−x=3.
+22. Jika a+b=a+c, buktikan b=c tanpa syarat a nonzero.
+23. Jika a+b=a, b=0.
+24. Buktikan a−b=0 iff a=b.
+25. Buktikan jika a,b negatif maka a+b negatif tanpa contoh numerik.
+26. Kelompok nested: −[(u−v)−(w+t)].
+27. Kelompok nested: (u+v)−[w−(t−u)].
+28. Jika x−y=8 dan y−z=−3, hitung x−z (gunakan only addition).
+
+**Pembahasan.** (1–2) assoc memberi daftar empat suku u,v,w,t; comm swaps sesuai target lalu regroup. (3) daftar u,−v,w,−t, move u,w dulu. (4) N5 pada −v−t=−(v+t). (5) re-pair u,−t,w,−v. (6) ubah negative pair dengan N5, reorder. (7) −(−u−w)=u+w dari N4,N5, comm. (8) assoc menyingkirkan parens, comm swaps q,r, rebracket. (9–10) outer minus gives −r+s via N5, then comm/regroup. (11) repeatedly N5, induction in Bab 14.1. (12) apply N5 to signed sequence and N4 to −l,−m. (13) N5+N4+comm. (14)19; (15)8; (16)−6; (17)16; (18)12; (19)5; (20)0; (21)−14. Dalam tiap equation, add opposite constant both sides, lalu bila coefficient unary minus apply lawan. (22) add −a both; (23) a=a+0, cancellation; (24) a+(−b)=0 ⇒ a=b by N3,N4; converse a+(−a)=0. (25) write a=−m,b=−n, m,n>0, then −(m+n)<0. (26) −u+v+w+t, distribute opposite via N5 only; (27) u+v−w+t−u=v−w+t; (28) (x−y)+(y−z)=x−z=8−3=5.
+
