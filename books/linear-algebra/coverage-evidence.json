@@ -1505,5 +1505,259 @@
     ],
     "audit": "Actual R5a §5.7 pp184–191, weighted inner product and Legendre theorem; 20 main +4 challenges and separate solutions, proof and numeric exact independent checks, threshold 64/80 and 14/20 each group.",
     "assessment": "20+4 original practice/evaluation questions with separate full solutions; exact checks."
+  },
+  "LA12.01": {
+    "source_pages": "R5b §6.4 hlm. 214–228",
+    "manuscript": [
+      {
+        "path": "books/linear-algebra/ch12-01a-jordan.md",
+        "heading": "LA12.01 — Vektor eigen tergeneralisasi dan rantai Jordan"
+      },
+      {
+        "path": "books/linear-algebra/ch12-01a-jordan.md",
+        "heading": "LA12.02 — Ruang eigen tergeneralisasi dan dekomposisi primer"
+      }
+    ],
+    "audit": "Actual R5b §§6.4 pp214–228,6.6 pp244–253 source read including chain and limit problem families; generalized eigen space, primary decomposition Bezout+CH, rank filtration compatible quotient descending basis, arbitrary-greedy counterexample p220, preimage p218, block counts/uniqueness, finite powers including nilpotent and zero exponent, conjugate real block with whole complex modes p223. No general ODE completion.",
+    "assessment": "54+10 original practice/evaluation questions with separate full solutions; exact checks."
+  },
+  "LA12.02": {
+    "source_pages": "R5b §6.4 hlm. 214–228",
+    "manuscript": [
+      {
+        "path": "books/linear-algebra/ch12-01a-jordan.md",
+        "heading": "LA12.01 — Vektor eigen tergeneralisasi dan rantai Jordan"
+      },
+      {
+        "path": "books/linear-algebra/ch12-01a-jordan.md",
+        "heading": "LA12.02 — Ruang eigen tergeneralisasi dan dekomposisi primer"
+      },
+      {
+        "path": "books/linear-algebra/ch12-01a-jordan.md",
+        "heading": "LA12.03 — Pembuktian lengkap bentuk normal Jordan"
+      }
+    ],
+    "audit": "Actual R5b §§6.4 pp214–228,6.6 pp244–253 source read including chain and limit problem families; generalized eigen space, primary decomposition Bezout+CH, rank filtration compatible quotient descending basis, arbitrary-greedy counterexample p220, preimage p218, block counts/uniqueness, finite powers including nilpotent and zero exponent, conjugate real block with whole complex modes p223. No general ODE completion.",
+    "assessment": "54+10 original practice/evaluation questions with separate full solutions; exact checks."
+  },
+  "LA12.03": {
+    "source_pages": "R5b §6.4 hlm. 214–228",
+    "manuscript": [
+      {
+        "path": "books/linear-algebra/ch12-01a-jordan.md",
+        "heading": "LA12.03 — Pembuktian lengkap bentuk normal Jordan"
+      }
+    ],
+    "audit": "Actual R5b §§6.4 pp214–228,6.6 pp244–253 source read including chain and limit problem families; generalized eigen space, primary decomposition Bezout+CH, rank filtration compatible quotient descending basis, arbitrary-greedy counterexample p220, preimage p218, block counts/uniqueness, finite powers including nilpotent and zero exponent, conjugate real block with whole complex modes p223. No general ODE completion.",
+    "assessment": "54+10 original practice/evaluation questions with separate full solutions; exact checks."
+  },
+  "LA12.04": {
+    "source_pages": "R5b §§6.4,6.6 hlm. 214–228,244–253",
+    "manuscript": [
+      {
+        "path": "books/linear-algebra/ch12-01a-jordan.md",
+        "heading": "LA12.04 — Pangkat blok Jordan, pasangan kompleks, dan limit"
+      }
+    ],
+    "audit": "Actual R5b §§6.4 pp214–228,6.6 pp244–253 source read including chain and limit problem families; generalized eigen space, primary decomposition Bezout+CH, rank filtration compatible quotient descending basis, arbitrary-greedy counterexample p220, preimage p218, block counts/uniqueness, finite powers including nilpotent and zero exponent, conjugate real block with whole complex modes p223. No general ODE completion.",
+    "assessment": "54+10 original practice/evaluation questions with separate full solutions; exact checks."
+  },
+  "LA12.05": {
+    "source_pages": "R5b §6.6 hlm. 244–253",
+    "manuscript": [
+      {
+        "path": "books/linear-algebra/ch12-01b-discrete-dynamics.md",
+        "heading": "1. Rekurensi linear dan pangkat matriks (LA12.05)"
+      },
+      {
+        "path": "books/linear-algebra/ch12-01b-discrete-dynamics.md",
+        "heading": "2. Stabilitas spektral dan batas unit modulus (LA12.05, lanjutan)"
+      }
+    ],
+    "audit": "Actual R5b §6.6 pp244–253 full reread; recurrence state and eigen/Jordan asymptotic, boundedness semisimple unit modulus, scalar recurrence/companion/Fibonacci/Binet/ratio; column-stochastic mass and complex norm, positive PF contraction and general positive theorem proof via max t simplex + strict slack and similarity scaling, periodic/reducible counterexamples, affine fixed point and shared limit equivalence. Correct mapping frozen IDs (stability belongs .05, companion .06, Markov .07 and PF .08).",
+    "assessment": "52+10 original practice/evaluation questions with separate full solutions; exact checks."
+  },
+  "LA12.06": {
+    "source_pages": "R5b §6.6 hlm. 244–253",
+    "manuscript": [
+      {
+        "path": "books/linear-algebra/ch12-01b-discrete-dynamics.md",
+        "heading": "3. Rekurensi skalar, matriks pendamping, dan Fibonacci (LA12.06)"
+      }
+    ],
+    "audit": "Actual R5b §6.6 pp244–253 full reread; recurrence state and eigen/Jordan asymptotic, boundedness semisimple unit modulus, scalar recurrence/companion/Fibonacci/Binet/ratio; column-stochastic mass and complex norm, positive PF contraction and general positive theorem proof via max t simplex + strict slack and similarity scaling, periodic/reducible counterexamples, affine fixed point and shared limit equivalence. Correct mapping frozen IDs (stability belongs .05, companion .06, Markov .07 and PF .08).",
+    "assessment": "52+10 original practice/evaluation questions with separate full solutions; exact checks."
+  },
+  "LA12.07": {
+    "source_pages": "R5b §6.6 hlm. 244–253",
+    "manuscript": [
+      {
+        "path": "books/linear-algebra/ch12-01b-discrete-dynamics.md",
+        "heading": "4. Matriks Markov, pelestarian massa, dan Perron–Frobenius (LA12.07–08)"
+      }
+    ],
+    "audit": "Actual R5b §6.6 pp244–253 full reread; recurrence state and eigen/Jordan asymptotic, boundedness semisimple unit modulus, scalar recurrence/companion/Fibonacci/Binet/ratio; column-stochastic mass and complex norm, positive PF contraction and general positive theorem proof via max t simplex + strict slack and similarity scaling, periodic/reducible counterexamples, affine fixed point and shared limit equivalence. Correct mapping frozen IDs (stability belongs .05, companion .06, Markov .07 and PF .08).",
+    "assessment": "52+10 original practice/evaluation questions with separate full solutions; exact checks."
+  },
+  "LA12.08": {
+    "source_pages": "R5b §6.6 hlm. 244–253 (bukti kasus positif dengan hipotesis eksplisit sebagai pengayaan orisinal)",
+    "manuscript": [
+      {
+        "path": "books/linear-algebra/ch12-01b-discrete-dynamics.md",
+        "heading": "4. Matriks Markov, pelestarian massa, dan Perron–Frobenius (LA12.07–08)"
+      }
+    ],
+    "audit": "Actual R5b §6.6 pp244–253 full reread; recurrence state and eigen/Jordan asymptotic, boundedness semisimple unit modulus, scalar recurrence/companion/Fibonacci/Binet/ratio; column-stochastic mass and complex norm, positive PF contraction and general positive theorem proof via max t simplex + strict slack and similarity scaling, periodic/reducible counterexamples, affine fixed point and shared limit equivalence. Correct mapping frozen IDs (stability belongs .05, companion .06, Markov .07 and PF .08).",
+    "assessment": "52+10 original practice/evaluation questions with separate full solutions; exact checks."
+  },
+  "LA12.09": {
+    "source_pages": "R5b §6.6 hlm. 244–253",
+    "manuscript": [
+      {
+        "path": "books/linear-algebra/ch12-01b-discrete-dynamics.md",
+        "heading": "5. Rekurensi afin, titik tetap, dan konvergensi (LA12.09)"
+      }
+    ],
+    "audit": "Actual R5b §6.6 pp244–253 full reread; recurrence state and eigen/Jordan asymptotic, boundedness semisimple unit modulus, scalar recurrence/companion/Fibonacci/Binet/ratio; column-stochastic mass and complex norm, positive PF contraction and general positive theorem proof via max t simplex + strict slack and similarity scaling, periodic/reducible counterexamples, affine fixed point and shared limit equivalence. Correct mapping frozen IDs (stability belongs .05, companion .06, Markov .07 and PF .08).",
+    "assessment": "52+10 original practice/evaluation questions with separate full solutions; exact checks."
+  },
+  "LA12.10": {
+    "source_pages": "R5b §6.6 hlm. 244–253",
+    "manuscript": [
+      {
+        "path": "books/linear-algebra/ch12-01c-matrix-norm-jacobi-exp.md",
+        "heading": "10. Cakram Gershgorin dan dominasi diagonal"
+      }
+    ],
+    "audit": "Actual R5b §§6.3 pp207–213,6.6 pp248–253,6.4 pp215–217,220. Closed Gershgorin disks, diagonal dominance row/column and SPD proof; Jacobi all initial iff rho<1 and SPD counterexample, residual/error bounds, Frobenius induced norm and p213 I-bound correction, finite Jordan exponential group/differential verification and real/complex modes, determinant/trace/symmetric/skew finite algebra; general series and ODE deferred.",
+    "assessment": "55+10 original practice/evaluation questions with separate full solutions; exact checks."
+  },
+  "LA12.11": {
+    "source_pages": "R5b §6.6 hlm. 244–253",
+    "manuscript": [
+      {
+        "path": "books/linear-algebra/ch12-01c-matrix-norm-jacobi-exp.md",
+        "heading": "11. Iterasi Jacobi: titik tetap, konvergensi dan kesalahan"
+      }
+    ],
+    "audit": "Actual R5b §§6.3 pp207–213,6.6 pp248–253,6.4 pp215–217,220. Closed Gershgorin disks, diagonal dominance row/column and SPD proof; Jacobi all initial iff rho<1 and SPD counterexample, residual/error bounds, Frobenius induced norm and p213 I-bound correction, finite Jordan exponential group/differential verification and real/complex modes, determinant/trace/symmetric/skew finite algebra; general series and ODE deferred.",
+    "assessment": "55+10 original practice/evaluation questions with separate full solutions; exact checks."
+  },
+  "LA12.12": {
+    "source_pages": "R5b §6.3 hlm. 207–213",
+    "manuscript": [
+      {
+        "path": "books/linear-algebra/ch12-01c-matrix-norm-jacobi-exp.md",
+        "heading": "12. Norma Frobenius dan norma terinduksi"
+      }
+    ],
+    "audit": "Actual R5b §§6.3 pp207–213,6.6 pp248–253,6.4 pp215–217,220. Closed Gershgorin disks, diagonal dominance row/column and SPD proof; Jacobi all initial iff rho<1 and SPD counterexample, residual/error bounds, Frobenius induced norm and p213 I-bound correction, finite Jordan exponential group/differential verification and real/complex modes, determinant/trace/symmetric/skew finite algebra; general series and ODE deferred.",
+    "assessment": "55+10 original practice/evaluation questions with separate full solutions; exact checks."
+  },
+  "LA12.13": {
+    "source_pages": "R5b §§6.1–6.4 hlm. 192–228; CI06 scalar ODE prasyarat",
+    "manuscript": [
+      {
+        "path": "books/linear-algebra/ch12-01c-matrix-norm-jacobi-exp.md",
+        "heading": "13. Aksi eksponensial diagonal dan Jordan"
+      }
+    ],
+    "audit": "Actual R5b §§6.3 pp207–213,6.6 pp248–253,6.4 pp215–217,220. Closed Gershgorin disks, diagonal dominance row/column and SPD proof; Jacobi all initial iff rho<1 and SPD counterexample, residual/error bounds, Frobenius induced norm and p213 I-bound correction, finite Jordan exponential group/differential verification and real/complex modes, determinant/trace/symmetric/skew finite algebra; general series and ODE deferred.",
+    "assessment": "55+10 original practice/evaluation questions with separate full solutions; exact checks."
+  },
+  "LA12.14": {
+    "source_pages": "R5b Ch6 hlm. 192–253 (algebra scope)",
+    "manuscript": [
+      {
+        "path": "books/linear-algebra/ch12-01d-mastery.md",
+        "heading": "2. Soal utama"
+      },
+      {
+        "path": "books/linear-algebra/ch12-01d-mastery.md",
+        "heading": "3. Tantangan opsional"
+      },
+      {
+        "path": "books/linear-algebra/ch12-01d-mastery.md",
+        "heading": "9. Gerbang penguasaan dan sumber"
+      }
+    ],
+    "audit": "Actual R5b Ch6 pp192–253 algebra scope; cumulative Jordan chains/filtration, recurrence and boundedness, Markov, Gershgorin/Jacobi, norm caveat and finite continuous model, independent arithmetic/proof checks. 24 main +4 challenges, 77/96 and 17/24 each group.",
+    "assessment": "24+4 original practice/evaluation questions with separate full solutions; exact checks."
+  },
+  "LA13.01": {
+    "source_pages": "R5a Ch1–5 hlm. 1–191; R8 Ch10–12 prasyarat terverifikasi Basic Math; original applied synthesis",
+    "manuscript": [
+      {
+        "path": "books/linear-algebra/ch13-01a-algebraic-geometry-synthesis.md",
+        "heading": "LA13.01 — Kerangka koordinat, rank, orientasi, dan transformasi"
+      }
+    ],
+    "audit": "Actual R5a Ch1–5 pp1–191 and R8 Ch10–12 already audited; R5b §§7.1 pp254–263,7.5–7.6 pp284–296 actual relevant algebra/geometry families. Coordinates frame active/passive, affine/homogeneous, rank, orientation, inverse normals; Gram metric, quadratic conics, generalized eigen direction, Euler algebra and tangent metric with data; corrections p288 and p295, differential geometry preview only, bridge retained.",
+    "assessment": "36+8 original practice/evaluation questions with separate full solutions; exact checks."
+  },
+  "LA13.02": {
+    "source_pages": "R5a §5.6 hlm. 173–184; R5b §§7.1,7.5–7.6 hlm. 254–263,284–296",
+    "manuscript": [
+      {
+        "path": "books/linear-algebra/ch13-01a-algebraic-geometry-synthesis.md",
+        "heading": "LA13.02 — Bentuk kuadrat, metrik tangen, dan arah utama"
+      }
+    ],
+    "audit": "Actual R5a Ch1–5 pp1–191 and R8 Ch10–12 already audited; R5b §§7.1 pp254–263,7.5–7.6 pp284–296 actual relevant algebra/geometry families. Coordinates frame active/passive, affine/homogeneous, rank, orientation, inverse normals; Gram metric, quadratic conics, generalized eigen direction, Euler algebra and tangent metric with data; corrections p288 and p295, differential geometry preview only, bridge retained.",
+    "assessment": "36+8 original practice/evaluation questions with separate full solutions; exact checks."
+  },
+  "LA13.03": {
+    "source_pages": "R5a Ch1–5 hlm. 1–191; R5b Ch6–7 hlm. 192–296 (algebra scope)",
+    "manuscript": [
+      {
+        "path": "books/linear-algebra/ch13-01b-validity-audit.md",
+        "heading": "1. Dari persamaan ke struktur: LA01–LA03"
+      },
+      {
+        "path": "books/linear-algebra/ch13-01b-validity-audit.md",
+        "heading": "2. Basis dan determinan: LA04–LA05"
+      },
+      {
+        "path": "books/linear-algebra/ch13-01b-validity-audit.md",
+        "heading": "3. Transformasi, eigen dan ortogonalitas: LA06–LA09"
+      },
+      {
+        "path": "books/linear-algebra/ch13-01b-validity-audit.md",
+        "heading": "4. Spektrum, bentuk kuadratik dan fungsi: LA10–LA11"
+      },
+      {
+        "path": "books/linear-algebra/ch13-01b-validity-audit.md",
+        "heading": "5. Jordan dan dinamika: LA12"
+      },
+      {
+        "path": "books/linear-algebra/ch13-01b-validity-audit.md",
+        "heading": "6. Catatan audit sumber dan penempatan materi"
+      },
+      {
+        "path": "books/linear-algebra/ch13-01b-validity-audit.md",
+        "heading": "7. Audit mandiri"
+      }
+    ],
+    "audit": "Actual R5a Ch1–5 and R5b Ch6–7 algebra scope; theorem-by-theorem validity, hypotheses, counterexamples, 18 diagnostic claims/topics plus 12 independent audit prompts and remediation. Traceable source corrections including determinant blocks, basis representation, Gram self-adjoint, Legendre, Jordan filtration, Frobenius and generalized B pair. No computation or future calculus claim.",
+    "assessment": "12 audit prompts original practice/evaluation questions with separate full solutions; exact checks."
+  },
+  "LA13.04": {
+    "source_pages": "R5a Ch1–5 hlm. 1–191; R5b §§6.4,6.6,7.1,7.5 hlm. 214–228,244–263,288–291",
+    "manuscript": [
+      {
+        "path": "books/linear-algebra/ch13-01c-final-mastery.md",
+        "heading": "2. Soal utama"
+      },
+      {
+        "path": "books/linear-algebra/ch13-01c-final-mastery.md",
+        "heading": "3. Tantangan opsional"
+      },
+      {
+        "path": "books/linear-algebra/ch13-01c-final-mastery.md",
+        "heading": "9. Gerbang penguasaan dan sumber"
+      }
+    ],
+    "audit": "Actual R5a Ch1–5 pp1–191 and R5b §§6.4,6.6,7.1,7.5 pp214–228,244–263,288–291; final 52+4 across thirteen groups, exact arithmetic verified and proof/counterexamples incl generalized quotient, rectangular ranks, Jordan, dynamics, geometry. 167/208 and 11/16 each group; not personal mastery claim.",
+    "assessment": "52+4 original practice/evaluation questions with separate full solutions; exact checks."
   }
 }

@@ -4,7 +4,7 @@
 
 ## Status naskah
 
-**LA-v1 — 147 unit pedagogis dalam 13 bab; 129 unit telah memiliki bukti.** [Peta lengkap dan ledger](COVERAGE.md). Penyebut dibekukan dari sumber yang telah dibaca aktual. Struktur berangkat dari sistem linear dan kombinasi vektor, menuju matriks, representasi ruang, determinan, spectral theory, ortogonalitas, SVD, quadratic forms, Jordan dan recurrence, dengan bukti dan aplikasi matematis tanpa perangkat lunak.
+**LA-v1 — 147 unit pedagogis dalam 13 bab; 147/147 unit telah memiliki bukti lengkap.** [Peta lengkap dan ledger](COVERAGE.md). Penyebut dibekukan dari sumber yang telah dibaca aktual. Struktur berangkat dari sistem linear dan kombinasi vektor, menuju matriks, representasi ruang, determinan, spectral theory, ortogonalitas, SVD, quadratic forms, Jordan dan recurrence, dengan bukti dan aplikasi matematis tanpa perangkat lunak.
 
 - [LA 1.1 A — Sistem linear dan eliminasi Gaussian](ch01-01a-gaussian-elimination.md)
 - [LA 1.1 B — Vektor dan struktur sistem linear](ch01-01b-vector-system-structure.md)
@@ -40,7 +40,14 @@
 - [LA 11.1 A — Ruang abstrak, basis matriks/polinomial dan transformasi](ch11-01a-abstract-spaces.md)
 - [LA 11.1 B — Integral produk dalam, Legendre, Rodrigues dan proyeksi](ch11-01b-legendre-projection.md)
 - [LA 11.1 C — Evaluasi integratif ruang abstrak](ch11-01c-mastery.md)
-- **Berikutnya:** LA 12.1 — Jordan dan recurrence diskret.
+- [LA 12.1 A — Jordan, ruang eigen tergeneralisasi dan bentuk normal](ch12-01a-jordan.md)
+- [LA 12.1 B — Dinamika diskret, recurrence dan Markov](ch12-01b-discrete-dynamics.md)
+- [LA 12.1 C — Gershgorin, Jacobi, norma dan eksponensial hingga](ch12-01c-matrix-norm-jacobi-exp.md)
+- [LA 12.1 D — Evaluasi integratif Jordan dan dinamika](ch12-01d-mastery.md)
+- [LA 13.1 A — Sintesis geometri, frame dan arah utama](ch13-01a-algebraic-geometry-synthesis.md)
+- [LA 13.1 B — Audit validitas teorema dan koreksi sumber](ch13-01b-validity-audit.md)
+- [LA 13.1 C — Gerbang akhir 13 bab: 52 soal dan 4 tantangan](ch13-01c-final-mastery.md)
+- **Domain berikutnya:** [Calculus II](../calculus-2/README.md), termasuk jembatan wajib R5b yang belum dituntaskan di LA.
 
 ## Urutan bab
 
@@ -64,4 +71,4 @@ R5a Philip Korman, *Lectures on Linear Algebra and its Applications*, 15 Agustus
 
 R5a adalah jangkar utama Linear Algebra. R5b menyediakan unit aljabar lanjutan dan jembatan yang memerlukan Calculus II; bagian continuous ODE/series, Hessian/Jacobian/IFT, vector curves/surfaces, multiple integrals dan fundamental forms lengkap dipetakan dengan halaman dan batasnya pada [cakupan 1:1](COVERAGE.md). Tidak ada unit sumber yang sengaja dihilangkan; penempatan prasyarat dipisahkan. R8 geometri, Basic Math, PC dan CI mendukung konsep tanpa dihitung ulang.
 
-[Register referensi dan kredit](../../REFERENCES.md). Setiap naskah baru memakai halaman aktual yang relevan, bukti/hypotesis/counterexample, latihan orisinal dengan solusi, dan tidak menandai bukti untuk judul semata. Gerbang akhir akan menguji eliminasi, basis, rank, transformasi, eigen, ortogonality, quadratic forms, generalized eigenvalue, Jordan dan aplikasi diskret.
+[Register referensi dan kredit](../../REFERENCES.md). Setiap naskah baru memakai halaman aktual yang relevan, bukti/hypotesis/counterexample, latihan orisinal dengan solusi, dan tidak menandai bukti untuk judul semata. Gerbang akhir menguji eliminasi, basis, rank, transformasi, eigen, ortogonality, quadratic forms, generalized eigenvalue, Jordan dan aplikasi diskret.

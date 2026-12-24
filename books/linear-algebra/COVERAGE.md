@@ -1,6 +1,6 @@
 # Audit cakupan Linear Algebra
 
-**LA-v1 — 147 unit pedagogis dalam 13 bab, 129/147 unit telah memiliki bukti naskah.**
+**LA-v1 — 147 unit pedagogis dalam 13 bab, 147/147 unit telah memiliki bukti naskah.**
 
 Peta ini dibekukan dari pembacaan aktual sumber Korman, bukan sekadar daftar isi. Unit merupakan kelompok konsep, pembuktian, metode, kasus batas, serta keluarga latihan. Basic Math/Precalculus/Calculus I tidak dihitung ulang. Bagian yang menggunakan teori dasar adalah jembatan dan menambah struktur aljabar yang baru. Status terbit hanya berubah setelah naskah, sumber halaman, bukti dan latihan diperiksa.
 
@@ -61,9 +61,9 @@ Sumber R5 mengandung beberapa pernyataan yang perlu hipotesis atau koreksi. Cata
 | LA09 — Gram–Schmidt, QR, ortogonal matrices dan least squares | 11 | 11 | 0 |
 | LA10 — Simetri, spectral theorem, SVD dan bentuk kuadratik | 15 | 15 | 0 |
 | LA11 — Ruang vektor abstrak dan ruang fungsi | 8 | 8 | 0 |
-| LA12 — Jordan, matriks diskret dan jembatan dinamika | 14 | 0 | 14 |
-| LA13 — Sintesis geometris, batas sumber dan gerbang akhir | 4 | 0 | 4 |
-| **Total** | **147** | **129** | **18** |
+| LA12 — Jordan, matriks diskret dan jembatan dinamika | 14 | 14 | 0 |
+| LA13 — Sintesis geometris, batas sumber dan gerbang akhir | 4 | 4 | 0 |
+| **Total** | **147** | **147** | **0** |
 
 ## Rincian unit
 
@@ -255,30 +255,34 @@ Sumber R5 mengandung beberapa pernyataan yang perlu hipotesis atau koreksi. Cata
 
 | ID | Unit pedagogis | Tingkat | Sumber aktual | Status |
 |---|---|---|---|---|
-| LA12.01 | Generalized eigenspace ker(A−λI)^k; filtration dimensi dan stabilization (field split) | pendalaman | R5b §6.4 hlm. 214–228 | Terbuka |
-| LA12.02 | Jordan chain, construction compatible with kernel filtration; koreksi greedy arbitrary eigenvectors P6.4.1 | pendalaman | R5b §6.4 hlm. 214–228 | Terbuka |
-| LA12.03 | Jordan block/basis, sizes from nullity increments, proof existence over C and field restrictions | pendalaman | R5b §6.4 hlm. 214–228 | Terbuka |
-| LA12.04 | Jordan block powers finite binomial incl λ=0, real/complex pairing, generalized vectors vs generalized symmetric eigen | pendalaman | R5b §§6.4,6.6 hlm. 214–228,244–253 | Terbuka |
-| LA12.05 | Linear difference recurrence x_{n+1}=Ax_n, spectral/Jordan stability, unit-modulus semisimple | pendalaman | R5b §6.6 hlm. 244–253 | Terbuka |
-| LA12.06 | Companion matrix, scalar recurrence/Fibonacci and Binet, characteristic polynomial | pendalaman | R5b §6.6 hlm. 244–253 | Terbuka |
-| LA12.07 | Markov column-stochastic, conserved mass, eigenvalue1/modulus≤1, positive case vs reducibility/periodicity | pendalaman | R5b §6.6 hlm. 244–253 | Terbuka |
-| LA12.08 | Perron–Frobenius positive special case with explicit hypotheses/proof, matrix recurrence convergence | pendalaman | R5b §6.6 hlm. 244–253 (bukti kasus positif dengan hipotesis eksplisit sebagai pengayaan orisinal) | Terbuka |
-| LA12.09 | Affine linear recurrence, fixed point (I−A)⁻¹b, convergence conditions, failure under λ=1 | pendalaman | R5b §6.6 hlm. 244–253 | Terbuka |
-| LA12.10 | Gershgorin closed disks, strict diagonal dominance invertible, symmetric positive diagonal ⇒ SPD | pendalaman | R5b §6.6 hlm. 244–253 | Terbuka |
-| LA12.11 | Jacobi splitting and convergence condition spectral radius/diagonal dominance, SPD counterexample, no coding | pendalaman | R5b §6.6 hlm. 244–253 | Terbuka |
-| LA12.12 | Frobenius matrix norm/submultiplicative, induced norm distinction; corrected exponential norm bound p213 | pendalaman | R5b §6.3 hlm. 207–213 | Terbuka |
-| LA12.13 | Finite exp action on diagonal/Jordan (scalar exp+nilpotent finite polynomial), verify constant-coefficient IVP, full series/ODE Calc II bridge | pendalaman | R5b §§6.1–6.4 hlm. 192–228; CI06 scalar ODE prasyarat | Terbuka |
-| LA12.14 | Evaluasi Jordan, recurrence, Markov, Gershgorin/Jacobi and limited continuous model | asesmen | R5b Ch6 hlm. 192–253 (algebra scope) | Terbuka |
+| LA12.01 | Generalized eigenspace ker(A−λI)^k; filtration dimensi dan stabilization (field split) | pendalaman | R5b §6.4 hlm. 214–228 | Terbit: [LA12 A](ch12-01a-jordan.md) |
+| LA12.02 | Jordan chain, construction compatible with kernel filtration; koreksi greedy arbitrary eigenvectors P6.4.1 | pendalaman | R5b §6.4 hlm. 214–228 | Terbit: [LA12 A](ch12-01a-jordan.md) |
+| LA12.03 | Jordan block/basis, sizes from nullity increments, proof existence over C and field restrictions | pendalaman | R5b §6.4 hlm. 214–228 | Terbit: [LA12 A](ch12-01a-jordan.md) |
+| LA12.04 | Jordan block powers finite binomial incl λ=0, real/complex pairing, generalized vectors vs generalized symmetric eigen | pendalaman | R5b §§6.4,6.6 hlm. 214–228,244–253 | Terbit: [LA12 A](ch12-01a-jordan.md) |
+| LA12.05 | Linear difference recurrence x_{n+1}=Ax_n, spectral/Jordan stability, unit-modulus semisimple | pendalaman | R5b §6.6 hlm. 244–253 | Terbit: [LA12 B](ch12-01b-discrete-dynamics.md) |
+| LA12.06 | Companion matrix, scalar recurrence/Fibonacci and Binet, characteristic polynomial | pendalaman | R5b §6.6 hlm. 244–253 | Terbit: [LA12 B](ch12-01b-discrete-dynamics.md) |
+| LA12.07 | Markov column-stochastic, conserved mass, eigenvalue1/modulus≤1, positive case vs reducibility/periodicity | pendalaman | R5b §6.6 hlm. 244–253 | Terbit: [LA12 B](ch12-01b-discrete-dynamics.md) |
+| LA12.08 | Perron–Frobenius positive special case with explicit hypotheses/proof, matrix recurrence convergence | pendalaman | R5b §6.6 hlm. 244–253 (bukti kasus positif dengan hipotesis eksplisit sebagai pengayaan orisinal) | Terbit: [LA12 B](ch12-01b-discrete-dynamics.md) |
+| LA12.09 | Affine linear recurrence, fixed point (I−A)⁻¹b, convergence conditions, failure under λ=1 | pendalaman | R5b §6.6 hlm. 244–253 | Terbit: [LA12 B](ch12-01b-discrete-dynamics.md) |
+| LA12.10 | Gershgorin closed disks, strict diagonal dominance invertible, symmetric positive diagonal ⇒ SPD | pendalaman | R5b §6.6 hlm. 244–253 | Terbit: [LA12 C](ch12-01c-matrix-norm-jacobi-exp.md) |
+| LA12.11 | Jacobi splitting and convergence condition spectral radius/diagonal dominance, SPD counterexample, no coding | pendalaman | R5b §6.6 hlm. 244–253 | Terbit: [LA12 C](ch12-01c-matrix-norm-jacobi-exp.md) |
+| LA12.12 | Frobenius matrix norm/submultiplicative, induced norm distinction; corrected exponential norm bound p213 | pendalaman | R5b §6.3 hlm. 207–213 | Terbit: [LA12 C](ch12-01c-matrix-norm-jacobi-exp.md) |
+| LA12.13 | Finite exp action on diagonal/Jordan (scalar exp+nilpotent finite polynomial), verify constant-coefficient IVP, full series/ODE Calc II bridge | pendalaman | R5b §§6.1–6.4 hlm. 192–228; CI06 scalar ODE prasyarat | Terbit: [LA12 C](ch12-01c-matrix-norm-jacobi-exp.md) |
+| LA12.14 | Evaluasi Jordan, recurrence, Markov, Gershgorin/Jacobi and limited continuous model | asesmen | R5b Ch6 hlm. 192–253 (algebra scope) | Terbit: [LA12 D](ch12-01d-mastery.md) |
 
 ### LA13 — Sintesis geometris, batas sumber dan gerbang akhir
 
 | ID | Unit pedagogis | Tingkat | Sumber aktual | Status |
 |---|---|---|---|---|
-| LA13.01 | Sintesis koordinat frame, rank, transform composition, orientasi dan inverse; masalah geometri aljabar tanpa komputasi | pendalaman | R5a Ch1–5 hlm. 1–191; R8 Ch10–12 prasyarat terverifikasi Basic Math; original applied synthesis | Terbuka |
-| LA13.02 | Geometri bentuk kuadratik dan generalized eigen sebagai arah utama; jembatan Hessian/fundamental forms tanpa mengklaim teori multivariabel | pendalaman | R5a §5.6 hlm. 173–184; R5b §§7.1,7.5–7.6 hlm. 254–263,284–296 | Terbuka |
-| LA13.03 | Audit teorema seluruh bab, koreksi sumber aktual, nonexamples dan peta remediasi | pendalaman | R5a Ch1–5 hlm. 1–191; R5b Ch6–7 hlm. 192–296 (algebra scope) | Terbuka |
-| LA13.04 | Evaluasi akhir lintas 13 bab: pembuktian, sistem, matrix, dimensi, spectral/orthogonal, invariants dan Jordan | asesmen | R5a Ch1–5 hlm. 1–191; R5b §§6.4,6.6,7.1,7.5 hlm. 214–228,244–263,288–291 | Terbuka |
+| LA13.01 | Sintesis koordinat frame, rank, transform composition, orientasi dan inverse; masalah geometri aljabar tanpa komputasi | pendalaman | R5a Ch1–5 hlm. 1–191; R8 Ch10–12 prasyarat terverifikasi Basic Math; original applied synthesis | Terbit: [LA13 A](ch13-01a-algebraic-geometry-synthesis.md) |
+| LA13.02 | Geometri bentuk kuadratik dan generalized eigen sebagai arah utama; jembatan Hessian/fundamental forms tanpa mengklaim teori multivariabel | pendalaman | R5a §5.6 hlm. 173–184; R5b §§7.1,7.5–7.6 hlm. 254–263,284–296 | Terbit: [LA13 A](ch13-01a-algebraic-geometry-synthesis.md) |
+| LA13.03 | Audit teorema seluruh bab, koreksi sumber aktual, nonexamples dan peta remediasi | pendalaman | R5a Ch1–5 hlm. 1–191; R5b Ch6–7 hlm. 192–296 (algebra scope) | Terbit: [LA13 B](ch13-01b-validity-audit.md) |
+| LA13.04 | Evaluasi akhir lintas 13 bab: pembuktian, sistem, matrix, dimensi, spectral/orthogonal, invariants dan Jordan | asesmen | R5a Ch1–5 hlm. 1–191; R5b §§6.4,6.6,7.1,7.5 hlm. 214–228,244–263,288–291 | Terbit: [LA13 C](ch13-01c-final-mastery.md) |
 
 ## Gerbang akhir
 
 Sebelum selesai, semua 147 unit harus memiliki bukti semantik yang ditautkan ke judul aktual naskah dan `python tools/check_linear_algebra.py --require-complete` lulus. Gerbang Basic Math, Precalculus, Calculus I serta validasi monolit, HTML dan MathJax tetap aktif. Cakupan naskah bukan hasil belajar atau bukti penguasaan pembaca. Jembatan Calc II tetap dihitung dalam domain itu saat peta domain tersebut dibekukan dari sumber aktual.
+
+## Gerbang akhir LA-v1
+
+Seluruh 147 unit telah memiliki bukti naskah dengan sumber aktual dan locator heading yang diperiksa. [Audit validitas lintas bab](ch13-01b-validity-audit.md) dan [evaluasi akhir, 52 soal utama + 4 tantangan dengan solusi](ch13-01c-final-mastery.md) tersedia. Gerbang build memakai `python tools/check_linear_algebra.py --require-complete` secara persisten. Status naskah tidak sama dengan penguasaan pribadi. Jembatan wajib Calc II di atas tetap terbuka sampai naskah domain berikutnya lengkap.

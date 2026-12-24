@@ -147796,6 +147796,4205 @@ Target: minimum 64 dari 80 poin keseluruhan dan 14 dari 20 pada tiap kelompok. J
 
 Kredit: R5a Philip Korman, *Lectures on Linear Algebra and its Applications*, versi pengguna 15 Agustus 2023, §5.7 hlm. 184–191, dengan §5.6 hlm. 173–184 untuk Hilbert Gram. R5c koreksi resmi penulis memisahkan normalisasi di titik $1$ dari salah ketik sumber. Evaluasi menggunakan latihan dan pembahasan orisinal; pembuktian integral khusus diturunkan dari Calculus I. Tidak mengklaim teknik integral umum Calculus II selesai.
 
+### Bab 12.1 A — Bentuk normal Jordan dan vektor eigen tergeneralisasi
+
+Diagonalisasi memerlukan basis yang seluruh anggotanya merupakan vektor eigen. Namun ada matriks yang tidak memenuhi syarat tersebut. Apakah kita masih bisa menemukan basis yang membuat matriksnya sederhana?
+
+Jawabannya adalah ya, jika polinomial karakteristik terurai menjadi faktor linear pada medan yang digunakan. Kita mengganti basis eigen dengan basis yang tersusun dari rantai-rantai vektor eigen tergeneralisasi.
+
+**Rujukan utama:** R5b, Philip Korman, *Lectures on Linear Algebra and its Applications*, revisi lengkap 20 Agustus 2023, [naskah penulis](https://homepages.uc.edu/~kormanp/Text1.pdf), §6.4 halaman cetak 214–228 (PDF fisik 220–234), serta §6.6 halaman 244–253 untuk konteks pangkat dan iterasi. Bagian rantai, blok Jordan, pangkat, dan stabilitas telah diperiksa melalui teks PDF. Persamaan diferensial, matriks fundamental, proses Markov, dan iterasi Jacobi memiliki bagian aplikasi tersendiri. Contoh, bukti lengkap keberadaan Jordan, dan latihan berikut disusun mandiri.
+
+#### LA12.01 — Vektor eigen tergeneralisasi dan rantai Jordan
+
+##### Mengapa vektor eigen tidak cukup?
+
+Ambil
+
+```math
+A=\begin{bmatrix}2&1\\0&2\end{bmatrix}.
+```
+
+Polinomial karakteristiknya $(t-2)^2$. Nilai eigen dua memiliki multiplicity aljabar dua.
+
+Tetapi penyelesaian $(A-2I)x=0$ memberi $x_2=0$. Ruang eigen hanya berdimensi satu, dengan basis $e_1=(1,0)^T$. Kita membutuhkan dua vektor independen untuk membuat basis $\mathbb R^2$, sehingga diagonalisasi gagal.
+
+Perhatikan bahwa
+
+```math
+(A-2I)e_2=e_1,\qquad (A-2I)e_1=0.
+```
+
+Vektor $e_2$ bukan vektor eigen, tetapi setelah dikenai $A-2I$ sekali, ia berubah menjadi vektor eigen. Setelah dua kali, ia menjadi nol.
+
+Inilah ide dasar **vektor eigen tergeneralisasi** (*generalized eigenvector*).
+
+##### Definisi tingkat
+
+Untuk nilai eigen $\lambda$ dari $A$, tetapkan $N_\lambda=A-\lambda I$.
+
+Vektor tak nol $w$ disebut vektor eigen tergeneralisasi tingkat $s$ jika
+
+```math
+N_\lambda^s w=0,\qquad N_\lambda^{s-1}w\ne0,
+\quad s\ge1.
+```
+
+R5b menyebut $s$ sebagai rank vektor tergeneralisasi. Kita memakai istilah tingkat atau orde agar tidak tercampur dengan rank matriks.
+
+Jika $s=1$, definisi memberi $N_\lambda w=0$ dan $w\ne0$, yaitu vektor eigen biasa.
+
+Jika $s=2$, $w$ tidak berada dalam kernel $N_\lambda$, tetapi berada dalam kernel $N_\lambda^2$.
+
+Istilah "tergeneralisasi" berarti memperluas definisi lama: vektor eigen biasa adalah kasus tingkat satu. Ini berbeda dari **masalah nilai eigen tergeneralisasi** $Ax=\lambda Bx$ yang muncul pada dua bentuk kuadrat. Yang pertama berkaitan dengan pangkat $A-\lambda I$; yang kedua berkaitan dengan sepasang operator atau matriks.
+
+##### Rantai dari satu vektor tingkat tinggi
+
+Jika $w_s$ adalah vektor tingkat $s$, definisikan
+
+```math
+w_j=N_\lambda^{s-j}w_s,\qquad j=1,\ldots,s.
+```
+
+Maka
+
+```math
+N_\lambda w_1=0,\qquad N_\lambda w_j=w_{j-1}\quad(j\ge2).
+```
+
+Daftar $(w_1,\ldots,w_s)$ disebut rantai Jordan. Kita selalu menulis vektor eigen biasa terlebih dahulu dan vektor tertinggi terakhir. Kata **Jordan** merujuk pada Camille Jordan, yang namanya digunakan untuk bentuk normal matriks ini.
+
+Setiap $w_j$ memiliki tingkat tepat $j$, karena $N_\lambda^j w_j=N_\lambda^s w_s=0$ dan $N_\lambda^{j-1}w_j=N_\lambda^{s-1}w_s=w_1\ne0$.
+
+##### Bukti independensi rantai
+
+Ambil hubungan linear
+
+```math
+c_1w_1+\cdots+c_sw_s=0.
+```
+
+Terapkan $N_\lambda^{s-1}$ pada kedua ruas. Suku $w_1,\ldots,w_{s-1}$ hilang, sedangkan suku terakhir menjadi $c_sw_1$.
+
+Karena $w_1\ne0$, maka $c_s=0$. Terapkan $N_\lambda^{s-2}$ pada hubungan yang tersisa untuk mendapatkan $c_{s-1}=0$.
+
+Ulangi menurun sampai $c_1=0$. Jadi setiap rantai Jordan independen.
+
+Lebih lanjut, beberapa rantai untuk nilai eigen sama independen secara bersama jika vektor pertama dari masing-masing rantai independen. Untuk membuktikan, andaikan ada hubungan nontrivial antara semua anggota rantai. Ambil indeks tingkat terbesar $j$ yang memiliki koefisien tak nol. Terapkan $N_\lambda^{j-1}$; semua tingkat lebih rendah hilang, dan sisa merupakan kombinasi nontrivial vektor pertama dari rantai-rantai yang bersangkutan. Ini bertentangan dengan independensi vektor pertama.
+
+Hasil ini menjamin independensi, tetapi belum menjamin bahwa semua rantai yang dipilih mencakup seluruh ruang.
+
+##### Contoh rantai dalam basis yang bukan standar
+
+Ambil
+
+```math
+A=\begin{bmatrix}4&2&0\\0&4&3\\0&0&4\end{bmatrix},\qquad
+N=A-4I=\begin{bmatrix}0&2&0\\0&0&3\\0&0&0\end{bmatrix}.
+```
+
+Hitung $N^2=\begin{bmatrix}0&0&6\\0&0&0\\0&0&0\end{bmatrix}$ dan $N^3=O$.
+
+Pilih $w_3=e_3$. Maka $w_2=Ne_3=3e_2$ dan $w_1=Nw_2=6e_1$. Semua tak nol, memenuhi relasi rantai, dan independen.
+
+Bentuk matriks perubahan basis $P=[\,6e_1\ \ 3e_2\ \ e_3\,]$.
+
+```math
+Aw_1=4w_1,\qquad
+Aw_2=4w_2+w_1,\qquad
+Aw_3=4w_3+w_2.
+```
+
+Karena itu
+
+```math
+P^{-1}AP=\begin{bmatrix}4&1&0\\0&4&1\\0&0&4\end{bmatrix}.
+```
+
+Koefisien dua dan tiga yang semula muncul pada matriks telah berubah menjadi satu melalui pilihan basis yang cocok. Ini bukan sekadar diagonalisasi yang gagal, melainkan penyederhanaan yang lain.
+
+##### Mengapa pemilihan rantai sembarang dapat gagal?
+
+Kita dapat mencoba memulai dari vektor eigen $w_1$ lalu menyelesaikan $N_\lambda w_2=w_1$. Namun persamaan mungkin tidak konsisten; jika konsisten, solusi tidak unik. Bahkan pilihan solusi yang sah dapat mencegah perpanjangan rantai.
+
+Misalkan $N=J_2(0)\oplus J_1(0)$, yakni $Ne_2=e_1$ dan $Ne_1=Ne_3=0$. Ruang eigen nol adalah span $\{e_1,e_3\}$.
+
+Pilih basis ruang eigen yang juga sah: $u_1=e_1+e_3$, $u_2=e_3$. Keduanya independen, tetapi tidak satu pun berada di $\operatorname{im}N=\operatorname{Span}\{e_1\}$. Maka tidak satu pun dapat mempunyai pendahulu $w_2$ dengan $Nw_2=u_i$.
+
+Rantai-rantai tersebut masing-masing panjang satu, total dua, padahal ruang berdimensi tiga. Pemilihan basis eigen sembarang gagal.
+
+Pilihan preimage sembarang juga dapat gagal. Misalkan $N=J_3(0)\oplus J_1(0)$ dengan $Ne_3=e_2$, $Ne_2=e_1$, $Ne_1=Ne_4=0$.
+
+Mulai dari $w_1=e_1$. Vektor $w_2=e_2+e_4$ memenuhi $Nw_2=e_1$, tetapi $w_2\notin\operatorname{im}N=\operatorname{Span}\{e_1,e_2\}$. Maka rantai tidak dapat diteruskan. Jika memilih $w_2=e_2$, ia dapat dilanjutkan dengan $w_3=e_3$.
+
+R5b proposisi p220 perlu hipotesis kompatibilitas tambahan dalam pemilihan basis dan rantai. Bukti berikut memperbaikinya menggunakan filtrasi kernel sehingga kita tidak perlu menebak preimage.
+
+#### LA12.02 — Ruang eigen tergeneralisasi dan dekomposisi primer
+
+##### Filtrasi kernel
+
+Untuk satu nilai eigen $\lambda$, definisikan
+
+```math
+K_j=\ker(A-\lambda I)^j,\qquad K_0=\{0\}.
+```
+
+Karena $N_\lambda^jx=0$ mengakibatkan $N_\lambda^{j+1}x=0$, kita memiliki rantai inklusi
+
+```math
+K_0\subseteq K_1\subseteq K_2\subseteq\cdots.
+```
+
+Urutan ruang bagian yang meningkat ini disebut **filtrasi**, dari gagasan penyaringan bertingkat. Tingkat-kernel menunjukkan berapa kali operasi $N_\lambda$ diperlukan untuk membunuh suatu vektor.
+
+Ruang $K_1$ adalah ruang eigen biasa. Vektor yang termasuk $K_j$ tetapi tidak termasuk $K_{j-1}$ memiliki tingkat tepat $j$.
+
+Karena dimensi tidak melebihi $n$, urutan ini harus stabil. Jika $K_j=K_{j+1}$, maka $K_{j+2}=K_{j+1}$. Buktinya: untuk $x\in K_{j+2}$, kita memiliki $N_\lambda x\in K_{j+1}=K_j$, sehingga $N_\lambda^{j+1}x=0$, jadi $x\in K_{j+1}$.
+
+Ulangi untuk semua tingkat berikutnya. Maka $K_n=K_{n+1}=\cdots$. Ruang stabil $G_\lambda=K_n$ disebut ruang eigen tergeneralisasi.
+
+Ia invarian terhadap $A$, karena $A$ komutatif dengan $A-\lambda I$ dan semua pangkatnya. Jika $N_\lambda^j x=0$, maka $N_\lambda^j Ax=AN_\lambda^j x=0$.
+
+##### Perlu syarat polinomial terurai
+
+Misalkan $F$ merupakan medan yang memungkinkan semua faktor linear dari polinomial karakteristik, misalnya $\mathbb C$. Tulis
+
+```math
+p_A(t)=\prod_{i=1}^k(t-\lambda_i)^{m_i},
+```
+
+dengan nilai $\lambda_i$ berbeda dan multiplicity aljabar $m_i$.
+
+Definisikan $f_i(t)=(t-\lambda_i)^{m_i}$ dan $g_i(t)=p_A(t)/f_i(t)$.
+
+Polinomial $f_i,g_i$ koprima: mereka tidak mempunyai faktor nonkonstan bersama, karena kumpulan akar keduanya berbeda.
+
+Untuk polinomial koprima, identitas Bézout (dari algoritma Euclid polinomial) memberikan polinomial $h_i,k_i$ sehingga
+
+```math
+h_i(t)g_i(t)+k_i(t)f_i(t)=1.
+```
+
+Nama Bézout merujuk pada Étienne Bézout. Identitas ini adalah analog dari identitas gcd untuk bilangan bulat: dua objek koprima mempunyai kombinasi linear yang menghasilkan satu.
+
+Definisikan $e_i(t)=h_i(t)g_i(t)$. Maka $e_i(t)\equiv1$ modulo $f_i(t)$ dan $e_i(t)$ merupakan kelipatan dari $f_j(t)$ untuk setiap $j\ne i$.
+
+Karena semua $f_i$ saling koprima, polinomial $\sum_i e_i(t)-1$ habis dibagi oleh produk seluruh $f_i$, yaitu $p_A(t)$. Hal ini merupakan akibat identitas Bézout: jika polinomial dibagi oleh dua faktor koprima, ia dibagi oleh produknya; lakukan secara berulang.
+
+Teorema Cayley–Hamilton memberi $p_A(A)=O$. Evaluasi identitas polinomial pada $A$ untuk memperoleh
+
+```math
+\sum_i e_i(A)=I.
+```
+
+##### Dekomposisi ruang total
+
+Definisikan $W_i=\ker f_i(A)=\ker(A-\lambda_iI)^{m_i}$.
+
+Untuk sembarang $x$, $f_i(A)e_i(A)x=0$ karena $f_i(t)e_i(t)=h_i(t)p_A(t)$. Jadi $e_i(A)x\in W_i$. Dari identitas jumlah,
+
+```math
+x=\sum_i e_i(A)x.
+```
+
+Ini menunjukkan seluruh ruang merupakan jumlah $W_1+\cdots+W_k$.
+
+Jika $w\in W_i$, identitas $e_i=1-k_if_i$ memberi $e_i(A)w=w$. Jika $w\in W_j$ dengan $j\ne i$, $e_i$ kelipatan $f_j$, sehingga $e_i(A)w=0$.
+
+Sekarang jika $\sum_i w_i=0$ dengan $w_i\in W_i$, terapkan $e_j(A)$; hasilnya $w_j=0$. Ini berlaku untuk semua $j$, sehingga jumlah tersebut langsung:
+
+```math
+F^n=W_1\oplus W_2\oplus\cdots\oplus W_k.
+```
+
+Inilah **dekomposisi primer** (*primary decomposition*), yakni menguraikan ruang berdasarkan faktor-faktor pangkat linear yang koprima. Operator $e_i(A)$ merupakan proyektor algebraik pada komponen $W_i$. Mereka tidak harus ortogonal terhadap hasil kali dalam.
+
+Pada ruang $W_i$, restriksi $N_i=A-\lambda_iI$ nilpoten karena $N_i^{m_i}=0$ di ruang tersebut.
+
+##### Ukuran setiap ruang primer
+
+Pada $W_i$, operator $A$ mempunyai bentuk $\lambda_i I+N_i$, dengan $N_i$ nilpoten.
+
+Jika $\mu\ne\lambda_i$, operator $A-\mu I$ pada $W_i$ invertibel, karena ia sama dengan $(\lambda_i-\mu)I+N_i$ dan dapat dibalik melalui jumlah geometric berhingga dari pangkat nilpoten (LA02.12). Maka tidak ada nilai eigen lain pada restriksi tersebut.
+
+Restriksi $N_i$ nilpoten dapat dibuat segitiga melalui basis rantai yang akan dibuktikan segera pada LA12.03. Alternatifnya, polinomial karakteristik restriksi, jika diperiksa di medan pemisah, hanya memiliki akar $\lambda_i$ dan berderajat $\dim W_i$, jadi sama dengan $(t-\lambda_i)^{\dim W_i}$.
+
+Dengan basis yang menggabungkan basis setiap $W_i$, operator $A$ blok diagonal karena semua $W_i$ invarian. Polinomial karakteristik $A$ merupakan produk polinomial karakteristik restriksi.
+
+Bandingkan multiplicity akar $\lambda_i$; kita mendapatkan
+
+```math
+\dim W_i=m_i.
+```
+
+Selain itu $N_\lambda$ pada setiap $W_j$ dengan $j\ne i$ invertibel menurut argumen jumlah geometri tadi. Maka tidak ada vektor tak nol dari komponen lain yang dapat dibunuh oleh pangkat $A-\lambda_iI$. Akibatnya $W_i=G_{\lambda_i}=K_n$.
+
+Jadi, setelah dekomposisi primer, masalah keberadaan Jordan cukup diselesaikan untuk operator nilpoten pada masing-masing ruang primer.
+
+##### Contoh dekomposisi dengan dua akar
+
+Ambil
+
+```math
+A=\begin{bmatrix}1&2&0\\0&1&0\\0&0&3\end{bmatrix}.
+```
+
+Polinomial $(t-1)^2(t-3)$.
+
+Untuk nilai satu, $(A-I)^2=\operatorname{diag}(0,0,4)$, sehingga $W_1=\operatorname{Span}\{e_1,e_2\}$. Untuk nilai tiga, $\ker(A-3I)=\operatorname{Span}\{e_3\}$.
+
+Ruang total adalah jumlah langsung kedua ruang. Operator $A$ pada $W_1$ berbentuk $\lambda I$ ditambah bagian nilpoten, sedangkan pada $W_3$ hanya perkalian skalar tiga.
+
+Proyektor ke $W_1$ dapat diperoleh dari polinomial $e_1(t)=1-(t-1)^2/4$, karena modulo $(t-1)^2$ nilainya satu dan pada $t=3$ nilainya nol.
+
+Proyektor ke $W_3$ adalah $e_3(t)=(t-1)^2/4$, sehingga $e_1(A)+e_3(A)=I$.
+
+#### LA12.03 — Pembuktian lengkap bentuk normal Jordan
+
+##### Masalah nilpoten
+
+Misalkan $N$ operator nilpoten pada ruang $W$ berdimensi hingga. Ada bilangan bulat positif $\ell$ sehingga $N^\ell=0$ dan $N^{\ell-1}\ne0$, jika $W\ne\{0\}$.
+
+Kita akan membangun basis yang terdiri dari rantai-rantai
+
+```math
+Nw_1=0,\quad Nw_2=w_1,\quad\ldots,\quad Nw_s=w_{s-1}.
+```
+
+Gunakan filtrasi $K_j=\ker N^j$, dari $K_0=0$ hingga $K_\ell=W$.
+
+##### Ruang lapisan atau hasil bagi
+
+Untuk $j\ge1$, ruang hasil bagi $K_j/K_{j-1}$ membedakan vektor dalam $K_j$ hingga selisih yang berada pada $K_{j-1}$. Dua vektor dianggap mewakili kelas sama jika selisihnya mempunyai tingkat kurang dari $j$.
+
+Jika $[v]_j$ adalah kelas vektor $v\in K_j$, maka $[v]_j=0$ tepat ketika $v\in K_{j-1}$.
+
+Dimensi ruang lapisan adalah
+
+```math
+d_j=\dim K_j-\dim K_{j-1}.
+```
+
+Untuk melihatnya, perluas basis $K_{j-1}$ menjadi basis $K_j$. Kelas dari vektor tambahan membentuk basis hasil bagi, sebab vektor lama menghilang pada kelas dan hubungan di antara kelas tambahan akan melanggar independensi basis lengkap.
+
+Definisikan pemetaan dari lapisan lebih tinggi ke lapisan yang lebih rendah,
+
+```math
+\phi_j:K_{j+1}/K_j\longrightarrow K_j/K_{j-1},
+\qquad [v]_{j+1}\mapsto[Nv]_j.
+```
+
+Pemetaan ini terdefinisi dengan baik. Jika dua representasi berbeda sebesar $z\in K_j$, maka $Nz\in K_{j-1}$ karena $N^{j-1}Nz=N^jz=0$. Jadi kelas hasil sama.
+
+Pemetaan ini injektif: jika $Nv\in K_{j-1}$, maka $N^jv=0$, sehingga $v\in K_j$ dan kelas masukan nol.
+
+Maka setiap lapisan berikutnya dapat disisipkan ke lapisan sebelumnya. Akibat khususnya adalah
+
+```math
+d_{j+1}\le d_j.
+```
+
+##### Memilih basis kompatibel dari atas ke bawah
+
+Pada lapisan tertinggi $K_\ell/K_{\ell-1}$, pilih basis kelas dan pilih wakil nyata $w$ dari setiap kelas. Setiap wakil memiliki tingkat tepat $\ell$. Buat rantai dengan menerapkan $N$ berulang.
+
+Sekarang lihat lapisan $K_{\ell-1}/K_{\ell-2}$. Citra kelas-kelas yang dipilih pada lapisan atas melalui $\phi_{\ell-1}$ independen, karena $\phi_{\ell-1}$ injektif. Wakil nyata dari kelas citra adalah $Nw$ yang sudah tersedia dari rantai-rantai pertama.
+
+Perluas keluarga kelas independen itu menjadi basis lapisan. Untuk setiap kelas tambahan, pilih wakil $v$ baru pada $K_{\ell-1}$. Wakil tersebut memiliki tingkat tepat $\ell-1$; buat rantainya sendiri dengan menerapkan $N$ berulang.
+
+Lanjutkan menurun. Pada setiap lapisan $j$, kelas dari gambar semua wakil lapisan $j+1$ independen melalui $\phi_j$. Pertahankan vektor nyata yang dihasilkan oleh rantai-rantai lama. Perluas kelas-kelas tersebut menjadi basis lapisan $j$, dan pilih wakil nyata untuk kelas tambahan. Setiap tambahan memulai satu rantai baru panjang $j$.
+
+Sampai pada $j=1$, semua lapisan mempunyai basis kelas yang dipilih kompatibel dengan rantai sebelumnya.
+
+##### Mengapa gabungan rantai merupakan basis?
+
+Untuk tiap $j$, kumpulan vektor dengan tingkat tepat $j$ yang kita pilih mempunyai kelas-kelas yang merupakan basis $K_j/K_{j-1}$.
+
+Secara induktif, anggap semua vektor tingkat kurang dari $j$ membentuk basis $K_{j-1}$. Tambahkan vektor tingkat $j$. Mereka menjangkau $K_j$: setiap unsur $K_j$ dapat dipilih kombinasi kelas basis pada lapisan, lalu selisihnya berada dalam $K_{j-1}$.
+
+Mereka independen: setiap hubungan nol dapat diproyeksikan ke hasil bagi, yang memaksa koefisien vektor baru nol; hubungan tersisa hanya pada basis lama dan juga trivial.
+
+Mulai dari $K_0=\{0\}$, induksi menunjukkan seluruh vektor sampai tingkat $\ell$ membentuk basis $W$.
+
+Karena sejak awal vektor-vetor tersebut dibangun dalam rantai dengan relasi $Nw_j=w_{j-1}$, kita telah memiliki basis rantai lengkap.
+
+Bukti ini tidak memerlukan asumsi bahwa sembarang basis ruang eigen dapat diperluas, atau sembarang solusi persamaan $Nw_{j+1}=w_j$ dapat dipilih. Kompatibilitas hasil bagi memastikan tidak ada arah yang hilang.
+
+##### Banyak dan panjang blok dari nullity
+
+Karena pada lapisan $j$ terdapat $d_j$ kelas basis, dan setiap rantai panjang setidaknya $j$ menyumbang satu anggota pada lapisan tersebut, maka
+
+```math
+\begin{aligned}
+d_j&=\text{banyak blok dengan panjang paling sedikit }j,\\
+d_j-d_{j+1}&=\text{banyak blok dengan panjang tepat }j.
+\end{aligned}
+```
+
+Dengan $d_{\ell+1}=0$, kita dapat mengetahui semua panjang rantai hanya dari dimensi kernel pangkat.
+
+Jika $b_j=\dim K_j$, maka $d_j=b_j-b_{j-1}$, sehingga banyak blok dengan panjang tepat $j$ adalah
+
+```math
+2b_j-b_{j-1}-b_{j+1}.
+```
+
+Banyak blok total $d_1=b_1$, sama dengan dimensi ruang eigen biasa. Jumlah ukuran blok sama dengan $\dim W$.
+
+Ini membuktikan keunikan multiset ukuran blok untuk satu nilai eigen: dimensi kernel pangkat tidak berubah oleh keserupaan.
+
+##### Contoh ukuran blok
+
+Andaikan akar $\lambda$ memiliki multiplicity aljabar enam dan
+
+```math
+b_0=0,\quad b_1=3,\quad b_2=5,\quad b_3=6,\quad b_4=6.
+```
+
+Kenaikan dimensi $d_1=3,d_2=2,d_3=1,d_4=0$.
+
+Maka:
+
+- satu blok panjang satu ($3-2=1$);
+- satu blok panjang dua ($2-1=1$);
+- satu blok panjang tiga ($1-0=1$).
+
+Ukuran blok adalah $(3,2,1)$. Perhatikan bahwa kita tidak hanya menebak partisi enam dengan tiga bagian. Nullity pangkat menentukan partisi yang tepat.
+
+Jika seseorang mengklaim profil kernel $b_1=1,b_2=4$ untuk operator nilpoten, itu mustahil karena kenaikan $1,3$ justru membesar, sementara $d_2\le d_1$.
+
+##### Dari rantai ke matriks Jordan
+
+Untuk rantai $w_1,\ldots,w_s$ milik $N=A-\lambda I$, kita memiliki
+
+```math
+Aw_1=\lambda w_1,\qquad Aw_j=\lambda w_j+w_{j-1}.
+```
+
+Maka matriks representasi restriksi $A$ dalam urutan basis rantai tersebut adalah **blok Jordan**
+
+```math
+J_s(\lambda)=
+\begin{bmatrix}
+\lambda&1&0&\cdots&0\\
+0&\lambda&1&\ddots&\vdots\\
+\vdots&\ddots&\ddots&\ddots&0\\
+0&\cdots&0&\lambda&1\\
+0&\cdots&\cdots&0&\lambda
+\end{bmatrix}.
+```
+
+Satu pada diagonal atas muncul karena $Aw_j$ memuat $w_{j-1}$. Jika urutan basis dibalik, satu akan berada pada diagonal bawah, tetapi konvensi standar di sini adalah diagonal atas.
+
+Gunakan hasil dekomposisi primer LA12.02, dan basis rantai lengkap pada setiap $W_i$ dari konstruksi nilpoten di atas. Gabungkan semua basis menjadi matriks kolom invertibel $P$.
+
+Matriks blok diagonal $J$ yang memuat semua blok tersebut memenuhi
+
+```math
+AP=PJ,\qquad P^{-1}AP=J.
+```
+
+Inilah teorema bentuk normal Jordan di medan tempat polinomial karakteristik terurai.
+
+Jika ukuran seluruh blok suatu matriks adalah satu, $J$ diagonal dan kita memperoleh diagonalisasi biasa. Blok dengan ukuran lebih dari satu mencatat kekurangan basis eigen.
+
+Keunikan bentuk normal: nilai eigen dan multiplicity aljabarnya invariant oleh keserupaan. Untuk setiap nilai eigen, dimensi kernel pangkat menentukan banyak blok dengan setiap ukuran. Maka $J$ unik hingga pengurutan ulang blok; basis perubahan $P$ tidak unik.
+
+##### Contoh beberapa blok yang tidak standar
+
+Ambil matriks nilpoten
+
+```math
+N=\begin{bmatrix}
+0&0&2&0\\
+0&0&0&0\\
+0&0&0&3\\
+0&0&0&0
+\end{bmatrix}.
+```
+
+Kita mempunyai $Ne_4=3e_3$, $N(3e_3)=6e_1$, $N(6e_1)=0$, serta $Ne_2=0$.
+
+Dua rantai independen $(6e_1,3e_3,e_4)$ dan $(e_2)$ mencakup seluruh dimensi empat. Untuk $A=5I+N$, ambil $P=[6e_1\ \ 3e_3\ \ e_4\ \ e_2]$.
+
+Maka $P^{-1}AP=J_3(5)\oplus J_1(5)$.
+
+Cek dengan nullity: $N$ mempunyai rank dua, sehingga $b_1=2$. $N^2$ mempunyai rank satu, sehingga $b_2=3$. $N^3=0$, maka $b_3=4$. Kenaikan $(2,1,1,0)$ memberi satu blok panjang satu, tidak ada panjang dua, satu panjang tiga; sesuai rantai yang ditemukan.
+
+#### LA12.04 — Pangkat blok Jordan, pasangan kompleks, dan limit
+
+##### Rumus pangkat berhingga
+
+Tuliskan satu blok Jordan sebagai
+
+```math
+J_s(\lambda)=\lambda I_s+N,
+```
+
+dengan $N=J_s(0)$ nilpoten: $N^s=O$ dan $N^{s-1}\ne O$.
+
+Karena $\lambda I$ komutatif dengan $N$, teorema binomial berlaku. Untuk bilangan bulat $k\ge0$,
+
+```math
+J_s(\lambda)^k
+=\sum_{j=0}^{\min(k,s-1)}
+\binom{k}{j}\lambda^{k-j}N^j.
+```
+
+Batas $\min(k,s-1)$ penting. Kita tidak menulis suku dengan pangkat negatif dari $\lambda$ ketika $k\lt s-1$. Untuk $k=0$, hasilnya $I$. Bila $\lambda=0,k=0$, definisi pangkat matriks nol tetap $I$, bukan bergantung pada evaluasi ambigu $0^0$.
+
+Jika $\lambda=0$ dan $k\ge1$, kita dapat menghindari semua ambiguitas dengan memakai $J_s(0)^k=N^k$ langsung. Untuk $k\ge s$, hasilnya nol.
+
+Untuk $\lambda\ne0$, rumus dapat ditulis sebagai $\lambda^k\sum_j\binom{k}{j}\lambda^{-j}N^j$ bila diinginkan.
+
+##### Bentuk eksplisit ukuran tiga
+
+Untuk $k\ge2$ dan $\lambda$ real atau kompleks nonnol,
+
+```math
+J_3(\lambda)^k=
+\begin{bmatrix}
+\lambda^k&k\lambda^{k-1}&\binom{k}{2}\lambda^{k-2}\\
+0&\lambda^k&k\lambda^{k-1}\\
+0&0&\lambda^k
+\end{bmatrix}.
+```
+
+Pada $k=1$, gunakan matriks asal; pada $k=0$, identitas. Jika $\lambda=0$, gunakan pangkat nilpoten.
+
+Contoh $J_3(2)^4$:
+
+```math
+J_3(2)^4=\begin{bmatrix}16&32&24\\0&16&32\\0&0&16\end{bmatrix}.
+```
+
+Periksa: $4\cdot2^3=32$, dan $\binom42 2^2=6\cdot4=24$.
+
+Untuk vektor rantai $w_i$, pangkat operator bekerja sebagai
+
+```math
+A^kw_i=\sum_{j=0}^{\min(k,i-1)}
+\binom{k}{j}\lambda^{k-j}w_{i-j}.
+```
+
+Jadi kontribusi nilai eigen berulang dapat memuat faktor polinomial dalam $k$, bukan sekadar kelipatan $\lambda^k$ seperti pada diagonalisasi.
+
+##### Perpangkatan matriks umum
+
+Jika $A=PJP^{-1}$, maka $A^k=PJ^kP^{-1}$. Pangkat blok diagonal dihitung per blok dengan rumus di atas.
+
+Untuk polinomial $f(t)$, sifat evaluasi polinomial memberi $f(J_s(\lambda))=\sum_{j=0}^{s-1}f^{(j)}(\lambda)N^j/j!$ di medan real atau kompleks. Hal ini mengikuti ekspansi Taylor polinomial, yang eksak dan berhingga.
+
+Khususnya, apabila $f$ memiliki akar $\lambda$ multiplicity $h$, suku pertama yang mungkin tak nol pada blok adalah suku pangkat $N^h$. Jika $h\ge s$, maka $f(J_s(\lambda))=O$. Ini menjelaskan mengapa pangkat faktor pada polinomial annihilating harus cukup besar untuk membunuh blok terpanjang, bukan sekadar memuat setiap nilai eigen sekali.
+
+##### Pasangan kompleks untuk matriks real
+
+Jika $A$ real dan $\lambda=a+ib$ dengan $b\gt 0$, konjugasi mengubah setiap rantai Jordan untuk $\lambda$ menjadi rantai untuk $\overline\lambda$ dengan ukuran sama.
+
+Jika rantai kompleks $(w_1,\ldots,w_s)$ memenuhi $(A-\lambda I)w_j=w_{j-1}$, konjugasi memberi
+
+```math
+(A-\overline\lambda I)\overline w_j=\overline w_{j-1}.
+```
+
+Jadi pasangan blok kompleks memiliki panjang yang sama.
+
+Kita dapat menyusun basis real dari bagian real dan imajiner rantai. Tulis $w_j=u_j+iv_j$. Karena
+
+```math
+Aw_j=\lambda w_j+w_{j-1},
+```
+
+dengan $w_0=0$, perbandingan bagian real dan imajiner memberi
+
+```math
+Au_j=au_j-bv_j+u_{j-1},\qquad
+Av_j=bu_j+av_j+v_{j-1}.
+```
+
+Pilih urutan pasangan basis real $(u_j,-v_j)$. Dalam basis ini, aksi pada setiap pasangan direpresentasikan blok
+
+```math
+C=\begin{bmatrix}a&-b\\b&a\end{bmatrix},
+```
+
+serta hubungan dengan pasangan sebelumnya berupa blok identitas $I_2$.
+
+Maka satu pasangan blok kompleks dapat diwakili secara real oleh blok ukuran $2s$ dengan $C$ pada diagonal blok dan $I_2$ pada superdiagonal blok.
+
+Mengapa real dan imajiner ini independen? Karena $w_j,\overline w_j$ berasal dari dua ruang primer berbeda, gabungan rantainya independen di $\mathbb C$. Transformasi dari $(w_j,\overline w_j)$ ke $(u_j,v_j)$ menggunakan $u_j=(w_j+\overline w_j)/2$ dan $v_j=(w_j-\overline w_j)/(2i)$, yang invertibel secara pasangan. Maka keluarga real tersebut independen atas $\mathbb C$, dan khususnya atas $\mathbb R$.
+
+Jika beberapa rantai untuk $\lambda$ diperlukan, pilih basis rantai untuk $\lambda$ dan konjugasi seluruhnya untuk $\overline\lambda$. Gabungan memberi basis real untuk bagian pasangan primer ini.
+
+##### Contoh blok kompleks real
+
+Misalkan
+
+```math
+A=\begin{bmatrix}
+0&-2&1&0\\
+2&0&0&1\\
+0&0&0&-2\\
+0&0&2&0
+\end{bmatrix}
+=\begin{bmatrix}C&I_2\\0&C\end{bmatrix},
+\quad C=\begin{bmatrix}0&-2\\2&0\end{bmatrix}.
+```
+
+Nilai eigen kompleks $2i,-2i$, masing-masing multiplicity dua. Untuk $z=(1,-i)^T$, $Cz=2iz$.
+
+Ambil vektor empat komponen $w_1=(z,0)^T$ dan $w_2=(0,z)^T$ (masing-masing terdiri dari dua blok). Maka $(A-2iI)w_1=0$, $(A-2iI)w_2=w_1$.
+
+Konjugasi memberi rantai untuk $-2i$. Jadi terdapat dua blok kompleks panjang dua, dan matriks real di atas adalah representasi pasangan tersebut.
+
+Jika sistem kontinu memerlukan $e^{(a+ib)t}(u+iv)$, bagian real dan imajinernya melibatkan campuran kedua vektor:
+
+```math
+\begin{aligned}
+\operatorname{Re}(e^{(a+ib)t}(u+iv))
+&=e^{at}(u\cos bt-v\sin bt),\\
+\operatorname{Im}(e^{(a+ib)t}(u+iv))
+&=e^{at}(u\sin bt+v\cos bt).
+\end{aligned}
+```
+
+Jangan memisahkan keduanya menjadi hanya $u\cos bt$ dan $v\sin bt$, karena suku silang diperlukan. R5b p223–224 menggunakan ungkapan singkat yang dapat menghilangkan campuran tersebut; formula tepat di atas akan digunakan saat membahas persamaan diferensial.
+
+##### Limit pangkat untuk matriks umum
+
+Di LA07.11 kita membuktikan kecukupan $|\lambda|\lt 1$ untuk matriks diagonalizable. Dengan bentuk Jordan, kita dapat membuktikannya untuk setiap matriks real atau kompleks persegi.
+
+Pada blok dengan $\lambda=0$, pangkat menjadi nol setelah $s$ langkah.
+
+Jika $0\lt |\lambda|\lt 1$, tiap suku rumus pangkat berbentuk $\binom{k}{j}\lambda^{k-j}N^j$. Untuk $j$ tetap,
+
+```math
+\binom{k}{j}|\lambda|^{k-j}\le
+\frac{k^j}{j!}|\lambda|^{k-j}.
+```
+
+Barisan $k^j|\lambda|^k$ menuju nol. Salah satu bukti adalah rasio suku berurutan: $(1+1/k)^j|\lambda|$ menuju $|\lambda|\lt 1$, sehingga mulai suatu indeks rasio dibatasi suatu bilangan $\rho\lt 1$. Maka barisan akhirnya dibatasi deret geometri yang menuju nol.
+
+Setiap blok memiliki jumlah suku berhingga, jadi $J^k\to O$. Karena $P,P^{-1}$ tetap, $A^k=PJ^kP^{-1}\to O$ secara komponen.
+
+Sebaliknya, jika $A^k\to O$, untuk vektor eigen tak nol $v$ kita punya $A^kv=\lambda^kv\to0$. Ini memaksa $|\lambda|\lt 1$. Untuk $A$ real, limit komponen juga berlaku saat matriks bertindak pada vektor kompleks.
+
+Jadi
+
+```math
+A^k\to O \quad\Longleftrightarrow\quad
+\text{semua nilai eigen }A\text{ memiliki modulus kurang dari satu}.
+```
+
+##### Kasus batas: modus satu
+
+Jika ada nilai eigen $|\lambda|\gt 1$, beberapa lintasan $A^kx_0$ tak terbatas. Untuk nilai kompleks dan matriks real, bila setiap lintasan real terbatas, lintasan kompleks sebagai jumlah bagian real dan imajiner juga terbatas, kontradiksi dengan vektor eigen kompleks yang tumbuh.
+
+Jika semua $|\lambda|\le1$, pangkat matriks belum tentu terbatas. Untuk blok panjang $s\ge2$ dengan $|\lambda|=1$, entri superdiagonal $k\lambda^{k-1}$ bermodulus $k$, sehingga blok tumbuh tak terbatas. Maka $A^k$ juga tidak dapat terbatas, sebab $J^k=P^{-1}A^kP$.
+
+Sebaliknya, jika semua blok dengan modulus satu panjang satu, pangkat blok itu mempunyai modulus satu dan terbatas, sedangkan blok lainnya menuju nol. Dengan keserupaan tetap, seluruh pangkat terbatas.
+
+Jadi batas stabilitas daya adalah:
+
+```math
+\{A^k:k\ge0\}\text{ terbatas}
+\quad\Longleftrightarrow\quad
+|\lambda|\le1\text{ dan setiap blok pada }|\lambda|=1\text{ berukuran satu}.
+```
+
+Terbatas tidak selalu berarti konvergen. Misal $A=[-1]$ menghasilkan pergantian tanda. Pangkat $A^k$ mempunyai limit jika dan hanya jika semua blok dengan modulus satu berukuran satu dan nilai eigennya $1$, sementara nilai lainnya bermodulus kurang dari satu. Limitnya adalah proyektor primer ke ruang eigen satu, atau nol jika tidak ada.
+
+Kondisi ini memperjelas pembahasan stabilitas netral dalam R5b p245: ungkapan modulus satu saja hanya cukup ketika diasumsikan basis eigen lengkap atau blok unit tidak defektif.
+
+##### Jumlah geometri matriks
+
+Jika semua nilai eigen bermodulus kurang dari satu, maka tidak ada nilai eigen satu, sehingga $I-A$ invertibel.
+
+Jumlah parsial memenuhi identitas teleskop
+
+```math
+(I-A)\sum_{k=0}^{M}A^k=I-A^{M+1}.
+```
+
+Kalikan kiri dengan $(I-A)^{-1}$ dan ambil limit $M\to\infty$. Karena $A^{M+1}\to O$, diperoleh
+
+```math
+\sum_{k=0}^{\infty}A^k=(I-A)^{-1}.
+```
+
+Jika deret konvergen secara komponen, suku $A^k$ harus menuju nol, sehingga syarat modulus kurang dari satu juga diperlukan.
+
+Khusus untuk iterasi afin $x_{k+1}=Ax_k+b$, jika semua modulus kurang dari satu, induksi memberi $x_k=A^kx_0+\sum_{j=0}^{k-1}A^jb$ dan konvergensi ke $(I-A)^{-1}b$. Topik perbedaan persamaan akan mengembangkan aplikasi tersebut berikutnya.
+
+**Catatan sumber:** R5b p220 tidak menjamin kelengkapan bila rantai dibuat dari basis eigen sembarang; kedua contoh tandingan dan konstruksi filtrasi di atas memberi syarat yang tepat serta bukti keberadaan penuh. Pada p218, semua solusi preimage berbentuk $w_2+\ker(A-\lambda I)$, bukan hanya $w_2+cw_1$ kecuali kernel satu dimensi. Pada p223, tanda nilai eigen harus cocok dengan blok (contoh blok minus dua), dan bagian real/imajiner solusi kompleks perlu suku silang. Pada p228, rumus pangkat blok harus membatasi indeks penjumlahan agar kasus $\lambda=0$ dan pangkat kecil tidak menimbulkan pangkat negatif. Perbedaan persamaan p244–253 memiliki cakupan tambahan yang tidak kita klaim selesai hanya melalui pangkat Jordan.
+
+#### Latihan bertingkat
+
+##### A — Tingkat dan rantai
+
+1. Untuk $A=\begin{bmatrix}3&1\\0&3\end{bmatrix}$, tentukan tingkat $e_1,e_2$ sebagai vektor tergeneralisasi.
+2. Apakah vektor nol dapat menjadi vektor tergeneralisasi tingkat dua?
+3. Untuk $N=J_3(0)$, hitung $Ne_3,N^2e_3,N^3e_3$.
+4. Untuk $A=2I+J_3(0)$, tentukan tingkat $e_2+e_3$.
+5. Jika $w_s$ tingkat $s$, buktikan setiap $w_j=N^{s-j}w_s$ tingkat $j$.
+6. Buktikan vektor dalam satu rantai Jordan independen.
+7. Untuk $N=J_2(0)\oplus J_1(0)$, tentukan $\operatorname{im}N$ dan $\ker N$.
+8. Pada soal 7, jelaskan mengapa $e_3$ tidak bisa menjadi akar rantai panjang dua.
+9. Pada soal 7, pilih basis ruang eigen yang kedua anggotanya tidak dapat diperpanjang.
+10. Untuk $N=J_3(0)\oplus J_1(0)$, tunjukkan $e_2+e_4$ adalah preimage $e_1$ yang tidak dapat diperpanjang lebih jauh.
+11. Untuk $N=\begin{bmatrix}0&4&0\\0&0&2\\0&0&0\end{bmatrix}$, bentuk rantai panjang tiga dari $e_3$.
+12. Bedakan vektor eigen tergeneralisasi dengan masalah eigen tergeneralisasi $Ax=\lambda Bx$.
+
+##### B — Filtrasi dan primer
+
+13. Buktikan $K_j\subseteq K_{j+1}$ untuk $K_j=\ker N^j$.
+14. Buktikan jika $K_j=K_{j+1}$, semua tingkat lebih tinggi sama.
+15. Untuk $A=\operatorname{diag}(J_2(1),[4])$, tentukan $W_1,W_4$.
+16. Untuk matriks pada soal 15, hitung proyektor ke $W_4$ sebagai polinomial $A$.
+17. Jika $p(t)=(t-2)^3(t+1)^2$, tuliskan faktor primer $f_1,f_2$ dan $g_1,g_2$.
+18. Jelaskan mengapa $f_i$ dan $g_i$ koprima.
+19. Jika $f_i,g_i$ koprima dan $h_ig_i+k_if_i=1$, tunjukkan $e_i=h_ig_i$ kongruen satu modulo $f_i$ dan nol modulo faktor lainnya.
+20. Buktikan setiap $W_i=\ker f_i(A)$ invarian terhadap $A$.
+21. Jika $\sum_i e_i(A)=I$ dan $e_i(A)$ bertindak identitas pada $W_i$ serta nol pada $W_j$ lain, buktikan jumlah ruang primer langsung.
+22. Jika matriks real memiliki polinomial $t^2+1$, apakah dekomposisi primer linear real seperti di atas langsung berlaku?
+
+##### C — Jordan dan nullity
+
+23. Jika nullity pangkat $N$ adalah $0,2,4,5,5$, tentukan semua ukuran blok.
+24. Jika nullity pangkat adalah $0,4,6,7,7$, tentukan semua ukuran blok.
+25. Jika nullity pangkat adalah $0,1,3,4,4$, apakah profil mungkin?
+26. Jika suatu nilai eigen multiplicity aljabar enam dan dimensi ruang eigen dua, tuliskan semua partisi panjang blok yang mungkin sebelum mengetahui nullity pangkat.
+27. Jika ukuran blok adalah $4,2,2,1$, hitung $b_j$ sampai stabil.
+28. Untuk $N=J_3(0)\oplus J_2(0)$, hitung rank $N$, $N^2$, dan $N^3$.
+29. Buktikan $\phi_j:K_{j+1}/K_j\to K_j/K_{j-1}$ melalui $[v]\mapsto[Nv]$ terdefinisi dengan baik.
+30. Buktikan pemetaan soal 29 injektif.
+31. Mengapa pada algoritma filtrasi kita harus mempertahankan citra kelas dari tingkat lebih tinggi saat memilih basis kelas baru?
+32. Jika semua blok ukuran satu, apa hubungan bentuk Jordan dengan diagonalisasi?
+33. Jika matriks memiliki nilai eigen dua multiplicity tiga dengan satu blok panjang tiga dan nilai minus satu multiplicity dua dengan dua blok ukuran satu, tuliskan bentuk Jordan.
+34. Untuk $N$ yang memetakan $e_4\mapsto2e_2$, $e_2\mapsto3e_1$, $e_1,e_3\mapsto0$, buat basis rantai lengkap dan bentuk Jordan $A=I+N$.
+35. Dua matriks memiliki polinomial karakteristik $(t-3)^4$. Matriks pertama memiliki nullity $A-3I$ dua dan nullity kuadratnya empat; matriks kedua memiliki nullity pertama dua dan kuadratnya tiga. Apakah keduanya serupa?
+
+##### D — Pangkat dan limit
+
+36. Hitung $J_2(3)^4$.
+37. Hitung $J_3(-1)^4$.
+38. Hitung $J_4(0)^2$ dan $J_4(0)^4$.
+39. Tentukan $J_3(0)^0$ tanpa memakai bentuk $0^0$.
+40. Hitung $J_3(2)^3$.
+41. Jika rantai $w_1,w_2,w_3$ memiliki nilai eigen dua, hitung $A^4w_3$.
+42. Untuk $J_2(5)$, hitung $f(J)$ dengan $f(t)=(t-5)^2$.
+43. Untuk $J_3(5)$, apakah $f(J)=O$ bagi $f(t)=(t-5)^2$?
+44. Apakah $J_3(1/2)^k$ menuju nol? Jelaskan.
+45. Apakah $J_2(1)^k$ terbatas? Hitung pangkatnya.
+46. Apakah $J_1(-1)^k$ terbatas? Apakah memiliki limit?
+47. Jika $A$ memiliki blok Jordan ukuran dua dengan $\lambda=i$, apakah pangkatnya terbatas?
+48. Jika $A=J_2(0)\oplus[1]\oplus[1/2]$, tentukan limit $A^k$.
+49. Buktikan jika $A^k\to O$, semua nilai eigen bermodulus kurang dari satu.
+50. Untuk $A=\begin{bmatrix}1/2&1\\0&1/2\end{bmatrix}$, hitung $\sum_{k=0}^\infty A^k$ dengan invers.
+51. Untuk $A=[1/3]$, $b=2$, dan $x_0=0$, tentukan limit iterasi $x_{k+1}=Ax_k+b$.
+52. Jika $A$ real memiliki rantai kompleks panjang dua untuk $2+i$, apa yang dapat disimpulkan untuk nilai $2-i$?
+53. Tuliskan blok real ukuran empat untuk pasangan Jordan panjang dua dengan nilai $3\pm2i$ memakai blok $C=\begin{bmatrix}3&-2\\2&3\end{bmatrix}$.
+54. Hitung bagian real dan imajiner $e^{(1+2i)t}(u+iv)$ untuk vektor real $u,v$.
+
+#### Evaluasi mandiri
+
+E1. Untuk $A=\begin{bmatrix}4&2&0\\0&4&5\\0&0&4\end{bmatrix}$, bentuk rantai Jordan lengkap dan matriks $P$ yang memenuhi $AP=PJ$.
+
+E2. Berikan contoh eksplisit yang membantah bahwa sembarang basis ruang eigen biasa dapat diperpanjang dengan rantai menjadi basis lengkap.
+
+E3. Buktikan dekomposisi primer dengan identitas Bézout, termasuk proyektor $e_i(A)$, jumlah langsung, dan invariansi.
+
+E4. Buktikan konstruksi basis rantai nilpoten melalui hasil bagi $K_j/K_{j-1}$, termasuk injektivitas pemetaan antar-lapisan.
+
+E5. Untuk nilai eigen $\lambda$ dengan nullity pangkat $0,3,6,8,9,9$, tentukan ukuran semua blok dan multiplicity aljabarnya.
+
+E6. Buktikan bahwa dua matriks dengan polinomial karakteristik terurai adalah serupa jika dan hanya jika data ukuran blok Jordan untuk tiap nilai sama.
+
+E7. Hitung $J_3(3)^5$ dan jelaskan kasus $\lambda=0$ untuk pangkat nol, satu, dan tiga.
+
+E8. Buktikan $A^k\to O$ jika dan hanya jika semua nilai eigen $|\lambda|\lt 1$, termasuk matriks defektif.
+
+E9. Buktikan pangkat $A$ terbatas jika dan hanya jika seluruh nilai eigen bermodulus paling besar satu dan setiap blok pada modulus satu berukuran satu.
+
+E10. Jika $A=\begin{bmatrix}1/4&1/2\\0&1/4\end{bmatrix}$, hitung $\sum_{k=0}^\infty A^k$ dan limit $x_{k+1}=Ax_k+(1,1)^T$.
+
+#### Pembahasan latihan
+
+##### A
+
+1. $N=A-3I=J_2(0)$. $Ne_1=0$, maka tingkat satu. $Ne_2=e_1\ne0$ dan $N^2e_2=0$, maka tingkat dua.
+2. Tidak, definisi mengharuskan $N^{s-1}w\ne0$, yang gagal bagi nol.
+3. Berturut-turut $e_2,e_1,0$.
+4. $N(e_2+e_3)=e_1+e_2$, $N^2(e_2+e_3)=e_1$, $N^3=0$, tingkat tiga.
+5. $N^jw_j=N^sw_s=0$, sedangkan $N^{j-1}w_j=N^{s-1}w_s=w_1\ne0$.
+6. Untuk hubungan $\sum_i c_iw_i=0$, kalikan dengan $N^{s-1}$ sehingga $c_sw_1=0$. Lanjutkan menurun untuk memaksa setiap koefisien nol.
+7. $\operatorname{im}N=\operatorname{Span}\{e_1\}$ dan $\ker N=\operatorname{Span}\{e_1,e_3\}$.
+8. Karena $e_3$ tidak berada dalam citra $N$, persamaan $Nw=e_3$ tidak konsisten.
+9. $\{e_1+e_3,e_3\}$ merupakan basis ruang eigen, tetapi keduanya memiliki komponen $e_3$ tak nol, sehingga berada di luar citra $N$.
+10. $N(e_2+e_4)=e_1$; namun citra $N$ span $\{e_1,e_2\}$, sehingga $e_2+e_4$ tidak memiliki preimage.
+11. $w_3=e_3$, $w_2=2e_2$, $w_1=8e_1$. Relasi rantai dipenuhi.
+12. Vektor eigen tergeneralisasi memenuhi $(A-\lambda I)^s w=0$ untuk suatu tingkat, sedangkan masalah eigen tergeneralisasi adalah hubungan dua matriks $Ax=\lambda Bx$.
+
+##### B
+
+13. $N^jx=0$ memberi $N^{j+1}x=N0=0$.
+14. Jika $x\in K_{j+2}$, maka $Nx\in K_{j+1}=K_j$, sehingga $N^{j+1}x=0$ dan $x\in K_{j+1}$. Ulangi argumen pada tingkat berikutnya.
+15. $W_1=\operatorname{Span}\{e_1,e_2\}$, $W_4=\operatorname{Span}\{e_3\}$.
+16. $(A-I)^2/9$ adalah proyektor tersebut. Pada blok satu, kuadrat nilpoten nol; pada blok empat, $(4-1)^2/9=1$.
+17. $f_1=(t-2)^3$, $f_2=(t+1)^2$, $g_1=f_2$, $g_2=f_1$.
+18. Tidak memiliki faktor linear yang sama karena nilai eigen berbeda. Karena $g_i$ merupakan produk faktor lain, tidak ada faktor bersama nonkonstan dengan $f_i$.
+19. $e_i-1=-k_if_i$ kelipatan $f_i$, sedangkan $e_i=h_ig_i$ kelipatan setiap $f_j$ untuk $j\ne i$.
+20. Jika $f_i(A)x=0$, maka $f_i(A)Ax=Af_i(A)x=0$ karena polinomial dalam $A$ komutatif dengan $A$.
+21. Jika $\sum_iw_i=0$ dengan $w_i\in W_i$, terapkan $e_j(A)$. Semua suku hilang kecuali $w_j$, sehingga $w_j=0$.
+22. Tidak atas medan real untuk faktor linear, karena akar $\pm i$ tidak real. Kita dapat beralih ke kompleks atau menggunakan representasi real dari pasangan blok kompleks.
+
+##### C
+
+23. Kenaikan $(2,2,1,0)$, dua blok panjang setidaknya dua, satu panjang setidaknya tiga. Ukuran $(3,2)$.
+24. Kenaikan $(4,2,1,0)$, dua blok tepat panjang satu, satu panjang dua, satu panjang tiga. Ukuran $(3,2,1,1)$.
+25. Tidak. Kenaikan dari satu ke dua adalah $2$, lebih besar daripada kenaikan pertama $1$. Injektivitas lapisan mengharuskan kenaikan tidak meningkat.
+26. Dengan dua blok dan total enam, kemungkinan $(5,1),(4,2),(3,3)$.
+27. Setiap blok ukuran $s$ menyumbang $\min(s,j)$ pada $b_j$. Jadi $b_0=0,b_1=4,b_2=7,b_3=8,b_4=9,b_5=9$.
+28. $N$ mempunyai rank $(3-1)+(2-1)=3$. $N^2$ rank satu dari blok panjang tiga, $N^3$ rank nol.
+29. Jika $v,v'$ berbeda sebesar $z\in K_j$, maka $Nv-Nv'=Nz\in K_{j-1}$, sehingga kelas hasil sama. Selain itu $v\in K_{j+1}$ memastikan $Nv\in K_j$.
+30. Jika $Nv\in K_{j-1}$, maka $N^jv=0$, sehingga $v\in K_j$. Kelas awal nol.
+31. Citra kelas atas independen dari injektivitas. Mempertahankannya memastikan wakil bawah merupakan anggota rantai yang sama. Kelas tambahan baru memulai rantai, bukan mengganti wakil lama sembarang.
+32. $J$ menjadi diagonal; semua anggota basis adalah vektor eigen biasa, sehingga matriks diagonalizable.
+33. $J_3(2)\oplus[-1]\oplus[-1]$.
+34. Rantai $(6e_1,2e_2,e_4)$ karena $Ne_4=2e_2$, $N(2e_2)=6e_1$. Rantai panjang satu $(e_3)$. Gabungan basis memberi $J_3(1)\oplus J_1(1)$.
+35. Tidak. Matriks pertama memiliki kenaikan $(2,2,0)$, ukuran $(2,2)$. Matriks kedua memiliki kenaikan $(2,1,1,0)$ (dimensi stabil empat), ukuran $(3,1)$. Data kernel pangkat berbeda dan invariant terhadap keserupaan.
+
+##### D
+
+36. $\begin{bmatrix}3^4&4\cdot3^3\\0&3^4\end{bmatrix}=\begin{bmatrix}81&108\\0&81\end{bmatrix}$.
+37. Diagonal satu, superdiagonal $4(-1)^3=-4$, superdiagonal kedua $\binom42(-1)^2=6$. Hasil $\begin{bmatrix}1&-4&6\\0&1&-4\\0&0&1\end{bmatrix}$.
+38. $J_4(0)^2$ memiliki satu pada posisi $(1,3),(2,4)$ dan nol lainnya. Pangkat empat matriks nol.
+39. $I_3$ berdasarkan definisi pangkat nol.
+40. Diagonal delapan, superdiagonal $3\cdot2^2=12$, superdiagonal kedua $\binom32 2=6$. Hasil $\begin{bmatrix}8&12&6\\0&8&12\\0&0&8\end{bmatrix}$.
+41. $A^4w_3=2^4w_3+4\cdot2^3w_2+\binom42 2^2w_1=16w_3+32w_2+24w_1$.
+42. $f(J)=(J-5I)^2=N^2=O$ pada blok ukuran dua.
+43. Tidak. $N^2$ pada blok ukuran tiga mempunyai satu pada posisi $(1,3)$.
+44. Ya, setiap suku polinomial dalam $k$ dikalikan $(1/2)^k$ (dengan faktor tetap) menuju nol.
+45. Tidak, $J_2(1)^k=\begin{bmatrix}1&k\\0&1\end{bmatrix}$.
+46. Terbatas karena semua suku $\pm1$, tetapi tidak konvergen.
+47. Tidak. Entri superdiagonal $ki^{k-1}$ mempunyai modulus $k$.
+48. $J_2(0)^k$ nol untuk $k\ge2$; blok satu tetap satu, blok setengah menuju nol. Limit $\operatorname{diag}(0,0,1,0)$.
+49. Pilih vektor eigen tak nol $x$, sehingga $A^kx=\lambda^kx\to0$. Komponen $x_j\ne0$ memberi $|\lambda|^k|x_j|\to0$, memaksa $|\lambda|\lt 1$.
+50. Semua nilai setengah, sehingga deret konvergen. $I-A=\begin{bmatrix}1/2&-1\\0&1/2\end{bmatrix}$, invers $\begin{bmatrix}2&4\\0&2\end{bmatrix}$.
+51. $|\lambda|=1/3\lt 1$, limit $(1-1/3)^{-1}2=3$.
+52. Konjugasi setiap anggota rantai memberi rantai panjang dua untuk $2-i$.
+53. Matriks $\begin{bmatrix}C&I_2\\0&C\end{bmatrix}$, atau secara entri $\begin{bmatrix}3&-2&1&0\\2&3&0&1\\0&0&3&-2\\0&0&2&3\end{bmatrix}$.
+54. Bagian real $e^t(u\cos2t-v\sin2t)$ dan bagian imajiner $e^t(u\sin2t+v\cos2t)$.
+
+#### Pembahasan evaluasi
+
+E1. $N=A-4I$ memiliki $Ne_3=5e_2$, $N(5e_2)=10e_1$, dan $N(10e_1)=0$. Maka rantai $(10e_1,5e_2,e_3)$ merupakan basis. $P=\operatorname{diag}(10,5,1)$ dan $J=J_3(4)$. Relasi $Aw_1=4w_1$, $Aw_2=4w_2+w_1$, $Aw_3=4w_3+w_2$ membuktikan $AP=PJ$.
+
+E2. Ambil $N=J_2(0)\oplus J_1(0)$ dengan basis kernel $u_1=e_1+e_3$ dan $u_2=e_3$. Citra $N$ hanya span $e_1$, sehingga tidak ada preimage untuk salah satu basis eigen yang dipilih. Kedua rantai berhenti pada panjang satu, totalnya dua, kurang dari dimensi tiga.
+
+E3. Tulis $p_A=\prod_if_i$, dengan $f_i=(t-\lambda_i)^{m_i}$, dan $g_i=p_A/f_i$. Bézout memberi $e_i=h_ig_i\equiv1$ modulo $f_i$, serta $e_i\equiv0$ modulo setiap $f_j,j\ne i$. Maka $\sum_i e_i-1$ habis dibagi $p_A$. Cayley–Hamilton memberi $\sum_i e_i(A)=I$. Karena $f_ie_i$ kelipatan $p_A$, citra $e_i(A)$ berada dalam $W_i=\ker f_i(A)$. Maka setiap $x$ adalah jumlah anggota $W_i$. Pada $W_i$, $e_i(A)$ identitas, dan pada $W_j$ lain ia nol. Terapkan $e_i(A)$ pada hubungan jumlah nol untuk membuktikan setiap komponen nol. Invariansi $W_i$ mengikuti komutativitas $A$ dengan polinomialnya.
+
+E4. Untuk $v\in K_{j+1}$, $Nv\in K_j$. Jika representasi $v$ berubah dengan anggota $K_j$, hasilnya berubah sebesar anggota $K_{j-1}$, sehingga $\phi_j$ sah. Jika $Nv\in K_{j-1}$, maka $N^jv=0$, jadi kelas awal nol; $\phi_j$ injektif. Pilih basis kelas tertinggi, buat rantai dari wakilnya. Turun lapisan demi lapisan, pertahankan citra independen dari basis lapisan atas dan perluas ke basis lapisan bawah. Wakil tambahan memulai rantai baru. Gabungan wakil hingga lapisan $j$ adalah basis $K_j$, karena kelas baru membentuk basis hasil bagi dan vektor lama basis $K_{j-1}$. Pada tingkat tertinggi, gabungan seluruh rantai menjadi basis ruang.
+
+E5. Kenaikan dimensi adalah $(3,3,2,1,0)$. Maka tidak ada blok panjang satu, ada satu panjang dua, satu panjang tiga, dan satu panjang empat. Ukuran $(4,3,2)$, total sembilan, yaitu multiplicity aljabar.
+
+E6. Jika matriks serupa, polinomial karakteristik sama dan dimensi kernel pangkat $A-\lambda I$ sama untuk semua $\lambda,j$, karena keserupaan menghubungkan pangkat dan kernel melalui pemetaan invertibel. Dari selisih nullity, jumlah blok tiap panjang sama. Sebaliknya, jika data blok sama, bentuk Jordan keduanya identik setelah pengurutan blok. Karena masing-masing serupa bentuk Jordannya, mereka serupa satu sama lain.
+
+E7. $J_3(3)^5$ memiliki diagonal $3^5=243$, superdiagonal $5\cdot3^4=405$, dan superdiagonal kedua $10\cdot3^3=270$:
+
+```math
+\begin{bmatrix}243&405&270\\0&243&405\\0&0&243\end{bmatrix}.
+```
+
+Untuk $\lambda=0$, gunakan $N=J_3(0)$: pangkat nol $I_3$, pangkat satu $N$, pangkat tiga $O$.
+
+E8. Jika semua $|\lambda|\lt 1$, setiap blok nilpoten nol setelah cukup banyak pangkat, sedangkan pada blok $\lambda\ne0$ suku $\binom{k}{j}\lambda^{k-j}$ menuju nol karena faktor geometrik mengalahkan polinomial berderajat tetap. Maka $J^k\to O$ dan $A^k=PJ^kP^{-1}\to O$. Arah balik: pada setiap vektor eigen kompleks tak nol, $\lambda^kx=A^kx\to0$, sehingga $|\lambda|\lt 1$.
+
+E9. Jika ada $|\lambda|\gt 1$, pangkat pada vektor eigen tumbuh tak terbatas. Jika $|\lambda|=1$ dengan blok ukuran setidaknya dua, entri superdiagonal pangkat blok bermodulus $k$ dan tumbuh. Keserupaan invertibel tidak bisa mengubah urutan matriks tak terbatas menjadi terbatas. Sebaliknya jika semua modulus paling besar satu dan blok pada modulus satu hanya berukuran satu, pangkat blok lainnya menuju nol, sementara pangkat blok unit tetap bermodulus satu. Gabungan blok terbatas, dan keserupaan tetap mempertahankan keterbatasan.
+
+E10. Karena kedua nilai eigen $1/4$, deret konvergen. $I-A=\begin{bmatrix}3/4&-1/2\\0&3/4\end{bmatrix}$, sehingga inversnya
+
+```math
+\sum_{k=0}^\infty A^k=\begin{bmatrix}4/3&8/9\\0&4/3\end{bmatrix}.
+```
+
+Limit iterasi adalah perkalian invers tersebut dengan $(1,1)^T$, yaitu $(20/9,4/3)^T$.
+
+#### Cek penguasaan
+
+Pastikan Anda dapat menentukan ukuran blok hanya dari dimensi kernel pangkat, menjelaskan mengapa pilihan preimage sembarang dapat menghalangi rantai, dan membuktikan keberadaan basis kompatibel melalui hasil bagi.
+
+Jika perbedaan antara basis eigen biasa dan basis Jordan masih samar, ulangi soal 34 dan E1. Jika terbiasa menyimpulkan stabilitas hanya dari modulus satu tanpa memeriksa ukuran blok, ulangi E8–E9. Aplikasi eksponensial matriks dan sistem dinamis menggunakan hasil Jordan ini sebagai fondasi.
+
+### Bab 12.1 B — Dinamika diskret, rekurensi, dan matriks Markov
+
+#### Dari satu langkah menuju banyak langkah
+
+Pemetaan linear $x\mapsto Ax$ mengubah suatu vektor menjadi vektor lain. Sekarang kita akan mengulangi pemetaan yang sama: hasil langkah pertama menjadi masukan langkah kedua, hasilnya menjadi masukan langkah ketiga, dan seterusnya.
+
+Matriks yang sama dapat menghasilkan perilaku jangka panjang yang sangat berbeda. Ada keadaan awal yang menuju nol, ada yang berosilasi, ada yang menuju suatu distribusi tetap, dan ada pula yang menjadi tak terbatas. Kita akan memahami kondisi-kondisi tersebut menggunakan pangkat matriks, nilai eigen, dan bentuk Jordan.
+
+Seluruh pembahasan memakai waktu diskret dengan indeks bilangan bulat, bukan persamaan diferensial dalam waktu kontinu.
+
+#### 1. Rekurensi linear dan pangkat matriks (LA12.05)
+
+**Rekurensi** (*recurrence*, dari Latin *recurrere*, kembali berulang) adalah aturan yang menentukan suatu suku dari suku sebelumnya. **Diskret** (*discrete*, dari Latin *discretus*, terpisah) berarti indeks langkah mengambil nilai terpisah, dalam bab ini bilangan bulat tak negatif.
+
+Misalkan $A$ matriks real persegi berukuran $m\times m$, dan $x_0\in\mathbb R^m$ telah ditentukan. Kita mempelajari rekurensi
+
+```math
+x_{k+1}=Ax_k,\qquad k=0,1,2,\ldots.
+```
+
+Simbol $x_k$ adalah vektor pada langkah ke-$k$. Simbol $x_0$ disebut keadaan awal (*initial state*). Matriks $A$ disebut matriks transisi karena mengatur perpindahan dari satu keadaan ke keadaan berikutnya.
+
+Hitung tiga langkah pertama:
+
+```math
+x_1=Ax_0,\qquad x_2=A^2x_0,\qquad x_3=A^3x_0.
+```
+
+Pola umumnya
+
+```math
+\boxed{x_k=A^kx_0}.
+```
+
+Buktikan dengan induksi, bukan hanya mengamati tiga langkah. Pada $k=0$, $A^0=I$, sehingga $A^0x_0=x_0$. Andaikan formula benar pada $k$. Maka
+
+```math
+x_{k+1}=Ax_k=A(A^kx_0)=A^{k+1}x_0.
+```
+
+Dengan demikian formula benar untuk semua $k\ge0$. Rekurensi juga menentukan solusi unik karena setiap langkah dihitung langsung dari langkah sebelumnya. Tidak perlu matriks $A$ invertibel agar urutan maju terdefinisi.
+
+##### Contoh: dua komponen berkembang berbeda
+
+Ambil
+
+```math
+A=\begin{pmatrix}2&0\\0&-1/2\end{pmatrix},
+\quad x_0=\begin{pmatrix}3\\4\end{pmatrix}.
+```
+
+Maka
+
+```math
+x_k=\begin{pmatrix}3\cdot2^k\\4(-1/2)^k\end{pmatrix}.
+```
+
+Komponen pertama tumbuh, sedangkan komponen kedua berganti tanda dan menuju nol. Jadi mengatakan bahwa matriks tersebut mempunyai arah yang menyusut tidak berarti semua keadaan awal menuju nol.
+
+Jika keadaan awal diganti menjadi $(0,4)^T$, komponen tumbuh tidak pernah muncul. Ini menunjukkan bahwa perilaku satu keadaan awal berbeda dari sifat stabilitas sistem untuk **semua** keadaan awal.
+
+##### Diagonalisasi dan pemisahan modus
+
+Misalkan $A$ diagonalizable atas $\mathbb C$:
+
+```math
+A=PDP^{-1},\qquad D=\operatorname{diag}(\lambda_1,\ldots,\lambda_m).
+```
+
+Karena faktor $P^{-1}P$ bertetangga saling membatalkan, kita peroleh
+
+```math
+A^k=PD^kP^{-1}.
+```
+
+Jika kolom $P$ adalah vektor eigen $v_i$ dan $x_0=\sum_i c_i v_i$, maka
+
+```math
+x_k=\sum_{i=1}^{m}c_i\lambda_i^kv_i.
+```
+
+Masing-masing suku disebut **modus** (*mode*, dari Latin *modus*, cara atau ukuran). Satu modus berkembang dengan faktor $\lambda_i$ setiap langkah. Kata ini hanya membantu menyatakan komponen dari dekomposisi spektral, bukan asumsi baru.
+
+Jika $|\lambda_i|\lt 1$, faktor $\lambda_i^k$ menuju nol. Bila $\lambda_i=-1$, faktor berganti tanda tanpa menyusut. Bila $\lambda_i=e^{i\theta}$, faktor berputar pada lingkaran kompleks dengan modulus satu. Bila $|\lambda_i|\gt 1$, modulus faktornya tumbuh tanpa batas.
+
+Untuk matriks real dengan nilai eigen kompleks, dekomposisi dapat memakai vektor kompleks. Karena keadaan awal real, hasil keseluruhan tetap real. Pasangan modus konjugat memberikan komponen real ketika digabungkan.
+
+##### Contoh matriks tidak diagonal
+
+Ambil
+
+```math
+A=\begin{pmatrix}3&-2\\2&-2\end{pmatrix}.
+```
+
+Nilai eigen diperoleh dari $\det(A-\lambda I)=\lambda^2-\lambda-2$, sehingga $\lambda=2,-1$. Vektor eigen untuk 2 adalah $(2,1)^T$ dan untuk $-1$ adalah $(1,2)^T$.
+
+Jika $x_0=(5,4)^T$, selesaikan
+
+```math
+(5,4)^T=2(2,1)^T+1(1,2)^T.
+```
+
+Maka
+
+```math
+x_k=2\cdot2^k(2,1)^T+(-1)^k(1,2)^T.
+```
+
+Suku pertama tumbuh, suku kedua berosilasi. Rumus ini berlaku untuk semua langkah tanpa perlu melakukan perkalian matriks satu per satu.
+
+##### Pangkat matriks dan urutan komposisi
+
+Jika dua langkah memakai matriks berbeda, misalnya $x_1=A_1x_0$, $x_2=A_2x_1$, maka $x_2=A_2A_1x_0$, bukan $A_1A_2x_0$. Formula $A^kx_0$ mensyaratkan matriks transisi yang sama pada setiap langkah. Kita tidak boleh memperluasnya ke sistem berubah waktu tanpa memperhatikan urutan produk.
+
+**Dasar pengetahuan.** Formula pangkat matriks diperoleh lewat induksi. Dekomposisi modal berasal dari basis eigen jika basis lengkap tersedia. Apabila tidak lengkap, kita harus memakai bentuk Jordan, yang akan dibahas berikut.
+
+#### 2. Stabilitas spektral dan batas unit modulus (LA12.05, lanjutan)
+
+Dalam bahasa sehari-hari, kata stabil dapat berarti banyak hal. Di sini kita membedakan definisi matematika secara eksplisit untuk sistem homogen $x_{k+1}=Ax_k$.
+
+- **Stabil asimtotik menuju nol:** $A^kx_0\to0$ untuk setiap $x_0$.
+- **Stabil dalam arti terbatas:** untuk setiap $x_0$, urutan $\{A^kx_0\}_{k\ge0}$ terbatas.
+- **Tidak stabil:** ada keadaan awal yang lintasannya tidak terbatas.
+
+Dalam sistem linear berdimensi hingga, keterbatasan untuk semua $x_0$ juga setara dengan adanya konstanta $M$ sehingga $\|A^kx\|\le M\|x\|$ bagi semua $k,x$. Untuk melihat arah yang mungkin tidak langsung, cukup pakai basis standar: jika setiap kolom $A^ke_i$ terbatas secara seragam terhadap $k$, maka setiap kombinasi kolom dibatasi oleh jumlah koefisien dikali batas kolom terbesar.
+
+Kata asimtotik (*asymptotic*, dari Yunani *asymptōtos*, tidak bertemu) menekankan perilaku jangka panjang. Stabil asimtotik merupakan kondisi lebih kuat daripada sekadar lintasan terbatas.
+
+##### Radius spektral
+
+**Spektrum** matriks adalah himpunan nilai eigennya. **Radius spektral** (*spectral radius*) adalah modulus terbesar di antara nilai eigen:
+
+```math
+\rho(A)=\max_{\lambda\in\sigma(A)}|\lambda|.
+```
+
+Kita menghitung nilai eigen atas $\mathbb C$ bahkan jika matriks real, supaya semua akar karakteristik dipertimbangkan.
+
+Untuk matriks diagonalizable, kita sudah melihat bahwa $\rho(A)\lt 1$ menjamin semua modus menyusut. Tetapi bagaimana untuk matriks yang memiliki blok Jordan lebih besar dari satu?
+
+##### Pangkat blok Jordan
+
+Misalkan satu blok Jordan berukuran $s$ ditulis $J=\lambda I+N$, dengan $N^s=0$. Karena $\lambda I$ dan $N$ berkomutasi, aturan binomial sah:
+
+```math
+J^k=\sum_{j=0}^{\min(k,s-1)}
+\binom{k}{j}\lambda^{k-j}N^j.
+```
+
+Jika $\lambda=0$, maka $J=N$ nilpoten. Pangkat $J^k$ menjadi nol untuk $k\ge s$. Tidak perlu membaca formula dengan pembagian oleh $\lambda$.
+
+Jika $\lambda\ne0$, untuk setiap $j$ tetap, $\binom{k}{j}$ berorde polinomial paling tinggi $k^j$. Ketika $0\lt |\lambda|\lt 1$, suku $k^j|\lambda|^{k-j}$ menuju nol. Kita dapat membuktikan ini tanpa kalkulus kontinu: untuk $r=|\lambda|\lt 1$, rasio berurutan dari $k^jr^k$ adalah $r(1+1/k)^j$ yang menuju $r$. Pilih bilangan $q$ dengan $r\lt q\lt 1$. Untuk semua $k$ cukup besar, rasio paling besar $q$; akibatnya suku-suku dibatasi oleh deret geometri yang menuju nol.
+
+Jadi semua suku dalam pangkat blok menuju nol jika $|\lambda|\lt 1$, termasuk jika bloknya tidak diagonalizable.
+
+Jika $|\lambda|=1$, blok berukuran satu memiliki pangkat terbatas. Namun untuk blok berukuran setidaknya dua, ambil vektor kedua dalam rantai Jordan, sehingga $N e_2=e_1$, $N^2e_2=0$. Maka
+
+```math
+J^ke_2=\lambda^ke_2+k\lambda^{k-1}e_1.
+```
+
+Komponen pertama memiliki modulus $k$. Jadi urutan tidak terbatas. Ini menunjukkan secara tegas bahwa modulus satu saja belum menjamin stabilitas.
+
+##### Teorema klasifikasi stabilitas
+
+Dengan bentuk Jordan $A=PJP^{-1}$, perubahan basis invertibel tidak mengubah apakah suatu lintasan menuju nol atau terbatas. Alasannya: perkalian oleh matriks tetap merupakan pemetaan linear kontinu dengan batas norma; menggunakan $P^{-1}$ memberikan arah kebalikannya.
+
+Dari analisis setiap blok diperoleh:
+
+```math
+A^k\longrightarrow0
+\quad\Longleftrightarrow\quad\rho(A)\lt 1.
+```
+
+Bukti arah cukup: semua blok dengan modulus kurang dari satu menuju nol, maka $P J^kP^{-1}\to0$. Bukti arah perlu: jika ada nilai eigen $\lambda$ dengan $|\lambda|\ge1$, vektor eigen $v\ne0$ mempunyai $A^kv=\lambda^kv$, yang tidak menuju nol.
+
+Lebih umum:
+
+```math
+\{A^k\}_{k\ge0}\text{ terbatas}
+\Longleftrightarrow
+\begin{cases}
+\rho(A)\le1,\\
+\text{setiap blok Jordan pada }|\lambda|=1\text{ berukuran }1.
+\end{cases}
+```
+
+Nilai eigen yang seluruh blok Jordannya berukuran satu disebut **semisederhana** (*semisimple*). Nilai eigen boleh berulang; yang tidak boleh pada batas unit ialah rantai Jordan dengan panjang lebih dari satu.
+
+Arah cukup mengikuti karena blok dengan modulus kurang dari satu menyusut, dan blok satuan berukuran satu memiliki modulus pangkat tetap satu. Arah perlu mengikuti karena nilai eigen di luar lingkaran satuan menimbulkan modus tak terbatas, dan rantai panjang pada lingkaran satuan menimbulkan faktor polinomial tak terbatas.
+
+Jika contoh vektor yang dipakai kompleks sementara $A$ real, tulis vektor itu sebagai $u+iv$ dengan $u,v$ real. Apabila kedua lintasan real $A^ku,A^kv$ terbatas (atau keduanya menuju nol), lintasan kompleksnya juga demikian. Kontradiksi terhadap perilaku yang telah ditunjukkan. Jadi kesimpulan berlaku untuk keadaan awal real.
+
+##### Tiga contoh pembanding
+
+**Contoh A: blok Jordan interior.**
+
+```math
+J=\begin{pmatrix}1/2&1\\0&1/2\end{pmatrix},
+\qquad
+J^k=\begin{pmatrix}2^{-k}&k2^{-(k-1)}\\0&2^{-k}\end{pmatrix}
+\quad(k\ge1).
+```
+
+Walau memuat faktor $k$, semua entri menuju nol. Sistem stabil asimtotik.
+
+**Contoh B: modulus satu semisederhana.**
+
+```math
+A=\operatorname{diag}(1,-1).
+```
+
+Lintasan $(u,(-1)^kv)^T$ terbatas untuk semua keadaan awal, tetapi umumnya tidak menuju nol.
+
+**Contoh C: blok cacat pada batas unit.**
+
+```math
+A=\begin{pmatrix}1&1\\0&1\end{pmatrix}.
+```
+
+Pangkatnya $\begin{pmatrix}1&k\\0&1\end{pmatrix}$. Untuk $x_0=e_2$, lintasan $(k,1)^T$ tidak terbatas. Kedua nilai eigen adalah 1, tetapi tidak semisederhana.
+
+##### Keterbatasan tidak sama dengan konvergensi
+
+Mungkin kita ingin mengetahui apakah $A^k$ sendiri mempunyai limit, bukan hanya terbatas. Analisis blok Jordan juga memberi kondisi:
+
+- Semua nilai eigen mempunyai modulus paling besar satu.
+- Jika modulus tepat satu, nilai eigennya harus $1$ dan seluruh bloknya berukuran satu.
+
+Jika kondisi ini terpenuhi, blok interior menuju nol dan blok $\lambda=1$ berukuran satu tetap identitas. Maka $A^k$ konvergen.
+
+Sebaliknya, apabila $A^k$ konvergen, ia pasti terbatas, sehingga tidak ada blok yang tumbuh. Nilai eigen batas $\lambda\ne1$ tidak dapat ada: untuk vektor eigen, $\lambda^k$ mempunyai modulus satu; jika limitnya $L$, maka $L=\lambda L$, dan $|L|=1$ sehingga $\lambda=1$.
+
+Jika limitnya $L$, hasil tersebut memetakan ke ruang tetap $N(A-I)$, dan $L^2=L$ karena dalam basis Jordan limit terdiri dari diagonal nol dan satu. Ia proyektor aljabar (tidak selalu ortogonal terhadap produk dalam Euclidean). Ini memberikan gambaran bagaimana keadaan awal terurai menjadi bagian yang menetap dan yang hilang.
+
+**Dasar pengetahuan.** Stabilitas jangka panjang adalah teorema spektral yang dibuktikan melalui struktur blok Jordan. Ia bukan teorema tentang satu lintasan terpilih atau sekadar besar entri matriks. Batas unit memerlukan pemeriksaan ukuran blok atau semisederhana, bukan hanya modulus nilai eigen.
+
+#### 3. Rekurensi skalar, matriks pendamping, dan Fibonacci (LA12.06)
+
+Banyak rekurensi skalar tidak hanya bergantung pada suku terakhir, tetapi juga suku-suku sebelumnya. Kita dapat menuliskannya sebagai persamaan matriks orde pertama dengan menambahkan komponen keadaan.
+
+##### Matriks pendamping untuk orde dua
+
+Misalkan suatu barisan $u_k$ memenuhi
+
+```math
+u_{k+1}=a u_k+b u_{k-1},\qquad k\ge1,
+```
+
+dengan $u_0,u_1$ diketahui. Jika $b\ne0$, rekurensi ini mempunyai orde dua; jika $b=0$, suku sebelumnya tidak berpengaruh sehingga perilaku efektif orde satu.
+
+Bentuk vektor keadaan
+
+```math
+X_k=(u_k,u_{k-1})^T,\qquad k\ge1.
+```
+
+Maka
+
+```math
+X_{k+1}=
+\begin{pmatrix}a&b\\1&0\end{pmatrix}X_k.
+```
+
+Matriks ini disebut **matriks pendamping** (*companion matrix*), karena ia menyimpan koefisien rekurensi bersama pergeseran komponen agar persamaan berorde lebih tinggi menjadi sistem matriks berorde satu.
+
+Polinomial karakteristiknya
+
+```math
+\det\begin{pmatrix}\lambda-a&-b\\-1&\lambda\end{pmatrix}
+=\lambda^2-a\lambda-b.
+```
+
+Maka bentuk pangkat rekurensi skalar berasal dari nilai eigen matriks pendamping. Jika akar karakteristik berbeda $\lambda_1,\lambda_2$, matriks dapat didiagonalkan di $\mathbb C$ dan solusi skalar berbentuk $u_k=c_1\lambda_1^k+c_2\lambda_2^k$.
+
+Jika akar berulang $\lambda\ne0$, bentuk Jordan atau substitusi langsung memberi solusi $u_k=(c_1+c_2k)\lambda^k$. Koefisien ditentukan oleh dua kondisi awal. Jika akar berulang nol, maka $a=b=0$ dan $u_{k+1}=0$ bagi $k\ge1$: suku awal $u_0,u_1$ dapat dipilih bebas, sementara semua suku mulai $u_2$ nol. Jangan memaksa ekspresi dengan $\lambda^{-1}$ atau pembagian oleh nol pada kasus tersebut.
+
+Untuk akar nol sederhana, formula diagonal dapat digunakan dengan konvensi pangkat nol pada langkah 0: $0^0$ di dalam ekspresi $\lambda^0$ berarti faktor matriks pangkat nol adalah satu. Untuk mencegah ambiguitas dalam latihan, kita juga dapat menangani suku awal secara langsung.
+
+##### Contoh rekurensi dengan dua akar berbeda
+
+Ambil
+
+```math
+u_{k+1}=4u_k-3u_{k-1},\quad u_0=2,\quad u_1=4.
+```
+
+Polinomial karakteristik $\lambda^2-4\lambda+3=(\lambda-1)(\lambda-3)$. Maka
+
+```math
+u_k=c_1+c_2 3^k.
+```
+
+Kondisi awal memberi $c_1+c_2=2$ serta $c_1+3c_2=4$, sehingga $c_1=c_2=1$. Hasilnya $u_k=1+3^k$.
+
+Periksa $u_2=1+9=10$, juga $4(4)-3(2)=10$. Formula umum memenuhi rekurensi karena $1,3$ merupakan akar polinomial karakteristik.
+
+##### Contoh akar berulang
+
+Ambil $u_{k+1}=2u_k-u_{k-1}$, dengan $u_0=3,u_1=5$. Polinomial karakteristik $(\lambda-1)^2$ memiliki akar berulang 1. Maka $u_k=c_1+c_2k$. Kondisi awal memberi $c_1=3,c_2=2$ sehingga $u_k=3+2k$.
+
+Ini merupakan contoh pertumbuhan polinomial meskipun nilai eigen bermodulus satu. Matriks pendamping $\begin{pmatrix}2&-1\\1&0\end{pmatrix}$ mempunyai nilai eigen 1 berulang dan tidak diagonalizable, sesuai teori stabilitas sebelumnya.
+
+##### Barisan Fibonacci dan rumus Binet
+
+Gunakan konvensi
+
+```math
+F_0=0,\qquad F_1=1,\qquad
+F_{k+1}=F_k+F_{k-1}\quad(k\ge1).
+```
+
+Barisan Fibonacci dinamai menurut Leonardo dari Pisa (Fibonacci). Matriks pendampingnya
+
+```math
+C=\begin{pmatrix}1&1\\1&0\end{pmatrix},
+\qquad (F_{k+1},F_k)^T=C^k(1,0)^T.
+```
+
+Identitas ini benar pada $k=0$, lalu induksi menggunakan rekurensi.
+
+Polinomial karakteristiknya $r^2-r-1=0$, dengan akar
+
+```math
+\varphi=\frac{1+\sqrt5}{2},\qquad
+\psi=\frac{1-\sqrt5}{2}.
+```
+
+Bilangan $\varphi$ dikenal sebagai rasio emas (*golden ratio*). Kedua akar berbeda, bukan nol, dan $\varphi-\psi=\sqrt5$. Vektor $(r,1)^T$ merupakan vektor eigen dari $C$ apabila $r^2=r+1$, karena
+
+```math
+C(r,1)^T=(r+1,r)^T=(r^2,r)^T=r(r,1)^T.
+```
+
+Vektor eigen untuk $\varphi$ dan $\psi$ bebas linear. Jadi $F_k=c_1\varphi^k+c_2\psi^k$. Kondisi $F_0=0$ memberi $c_1+c_2=0$, sedangkan $F_1=1$ memberi $c_1\varphi+c_2\psi=1$. Maka
+
+```math
+c_1=\frac1{\sqrt5},\qquad c_2=-\frac1{\sqrt5}.
+```
+
+Hasilnya adalah rumus Binet, dinamai menurut Jacques Philippe Marie Binet:
+
+```math
+\boxed{F_k=\frac{\varphi^k-\psi^k}{\sqrt5}}.
+```
+
+Bukti tidak bergantung pada dugaan bahwa suku-suku awal cocok saja; kedua modus memenuhi rekurensi dan kondisi awal menentukan barisan unik.
+
+##### Rasio dua suku berurutan dan pola paritas
+
+Karena $|\psi|\lt 1\lt \varphi$, maka $\psi/\varphi$ memiliki modulus kurang dari satu. Untuk $k\ge1$, $F_k\gt 0$. Dari rumus Binet,
+
+```math
+\frac{F_{k+1}}{F_k}
+=\varphi\frac{1-(\psi/\varphi)^{k+1}}{1-(\psi/\varphi)^k}
+\longrightarrow\varphi.
+```
+
+Ini adalah limit eksak; tidak perlu membulatkan sejumlah suku untuk menebak rasio emas.
+
+Sifat paritas: ambil seluruh rekurensi modulo 2. Mulai dari $(F_0,F_1)\equiv(0,1)$, pasangan berikutnya adalah $(1,1)$, $(1,0)$, lalu kembali $(0,1)$. Karena rekurensi menentukan pasangan langkah berikutnya secara unik, siklus tiga langkah berulang. Jadi $F_k$ genap tepat ketika $k$ kelipatan tiga (termasuk $F_0$).
+
+##### Rekurensi dari determinan tridiagonal
+
+Rekurensi tidak hanya muncul dari barisan yang didefinisikan dengan penjumlahan suku sebelumnya. Ekspansi determinan kadang juga memberikan rekurensi.
+
+Sebagai contoh, ambil matriks tridiagonal ukuran $n$ dengan diagonal utama 2, diagonal tepat di atasnya $-1$, dan diagonal tepat di bawahnya 1, semua entri lain nol. Tulis determinannya sebagai $D_n$ dan gunakan $D_0=1$.
+
+Ekspansi kofaktor baris pertama memberi
+
+```math
+D_n=2D_{n-1}+D_{n-2},\qquad n\ge2.
+```
+
+Alasannya: suku dari entri 2 menghasilkan $2D_{n-1}$. Untuk suku entri $-1$, tanda kofaktor kedua $-1$, sehingga koefisien totalnya 1. Minor yang tersisa memiliki kolom pertama dengan entri pertama 1 dan entri lain nol. Ekspansi lagi pada kolom ini menghasilkan $D_{n-2}$.
+
+Kondisi awal $D_0=1$, $D_1=2$, sehingga $D_2=5$, $D_3=12$, $D_4=29$. Matriks pendampingnya $\begin{pmatrix}2&1\\1&0\end{pmatrix}$ dengan akar $1\pm\sqrt2$. Bentuk tertutup dapat diturunkan dengan metode yang sama seperti Fibonacci.
+
+**Dasar pengetahuan.** Matriks pendamping adalah representasi eksak rekurensi skalar. Rumus tertutup diperoleh dari spektrum dan kondisi awal; limit rasio serta pola paritas mempunyai bukti analitis yang berbeda. Kasus akar nol dan berulang tidak boleh ditukar tanpa memeriksa kondisi awal.
+
+#### 4. Matriks Markov, pelestarian massa, dan Perron–Frobenius (LA12.07–08)
+
+Suatu vektor dapat menyatakan distribusi proporsi pada beberapa kategori. Misalnya, $(0.2,0.5,0.3)^T$ menyatakan proporsi yang jumlahnya satu. Kita ingin sebuah matriks transisi yang mempertahankan nonnegativitas serta jumlah total.
+
+**Markov** merujuk pada Andrey Markov. Di sini kita memakai konvensi **stokastik kolom** (*column-stochastic*): matriks persegi $P=(p_{ij})_{i,j=1}^{m}$ memenuhi
+
+```math
+p_{ij}\ge0,\qquad \sum_{i=1}^{m}p_{ij}=1
+\quad\text{untuk setiap kolom }j.
+```
+
+Istilah *stokastik* berasal dari Yunani *stokhastikos*, mampu menduga atau memperkirakan. Dalam model ini, $p_{ij}$ adalah bagian dari kategori asal $j$ yang dipindahkan ke kategori tujuan $i$ dalam satu langkah.
+
+Kita memakai vektor kolom dan $x_{k+1}=Px_k$. Konvensi vektor baris dalam buku lain menggunakan jumlah baris satu; jangan mencampurkan keduanya.
+
+##### Pelestarian massa
+
+Misalkan $\mathbf 1=(1,\ldots,1)^T$. Aturan jumlah kolom dapat diringkas menjadi
+
+```math
+\mathbf 1^TP=\mathbf 1^T.
+```
+
+Maka untuk setiap vektor $x$,
+
+```math
+\mathbf 1^T(Px)=\mathbf 1^Tx.
+```
+
+Jumlah semua komponen dipertahankan oleh setiap langkah, dan dengan induksi dipertahankan oleh seluruh lintasan $P^kx_0$.
+
+Jika $x\ge0$ (semua komponennya nonnegatif), maka $Px\ge0$ karena semua entri matriks nonnegatif. Jadi simpleks distribusi
+
+```math
+\Delta_m=\{x\in\mathbb R^m:x_i\ge0,\ \mathbf 1^Tx=1\}
+```
+
+dipetakan kembali ke dirinya sendiri. Simpleks di sini adalah himpunan proporsi nonnegatif dengan jumlah satu (geometri: versi berdimensi umum dari ruas garis, segitiga, atau tetrahedron).
+
+Matriks stokastik kolom tidak wajib mempunyai jumlah baris satu. Jika ia juga mempunyai jumlah baris satu, ia disebut **stokastik ganda** (*doubly stochastic*). Dalam kasus itu distribusi seragam $\mathbf 1/m$ adalah stasioner.
+
+##### Nilai eigen matriks stokastik
+
+Karena $\mathbf 1^TP=\mathbf 1^T$, maka $P^T\mathbf 1=\mathbf 1$. Jadi 1 adalah nilai eigen dari $P^T$. Matriks $P$ dan $P^T$ mempunyai polinomial karakteristik sama, sehingga 1 juga nilai eigen $P$.
+
+Ini tidak berarti vektor $\mathbf 1$ otomatis merupakan vektor eigen kanan $P$. Untuk itu kita perlu jumlah baris satu. Vektor kiri dan kanan harus dibedakan.
+
+Definisikan norma-1 bagi vektor real atau kompleks:
+
+```math
+\|z\|_1=\sum_i|z_i|.
+```
+
+Dengan ketaksamaan segitiga dan nonnegativitas $p_{ij}$,
+
+```math
+\begin{aligned}
+\|Pz\|_1
+&=\sum_i\left|\sum_jp_{ij}z_j\right|\\
+&\le\sum_i\sum_jp_{ij}|z_j|\\
+&=\sum_j\left(\sum_i p_{ij}\right)|z_j|\\
+&=\|z\|_1.
+\end{aligned}
+```
+
+Maka $\|P^kz\|_1\le\|z\|_1$ untuk setiap $k$. Jika $Pz=\lambda z$ dengan $z\ne0$, maka $|\lambda|\|z\|_1=\|Pz\|_1\le\|z\|_1$. Jadi
+
+```math
+|\lambda|\le1.
+```
+
+Karena 1 sudah diketahui sebagai nilai eigen, $\rho(P)=1$. Selain itu semua pangkat $P^k$ terbatas dalam norma-1. Dari klasifikasi stabilitas pada bagian 2, setiap nilai eigen dengan modulus satu harus semisederhana. Ini berlaku untuk semua matriks stokastik kolom, bahkan yang memiliki nol pada beberapa posisi.
+
+##### Distribusi stasioner dan contoh dua kategori
+
+**Stasioner** (*stationary*, dari Latin *stationarius*, tetap pada posisi) berarti suatu keadaan tidak berubah oleh langkah transisi. Distribusi stasioner adalah $\pi\in\Delta_m$ yang memenuhi $P\pi=\pi$.
+
+Ambil
+
+```math
+P=\begin{pmatrix}3/4&1/2\\1/4&1/2\end{pmatrix}.
+```
+
+Setiap kolom berjumlah satu dan semua entri positif. Jika kategori pertama memiliki proporsi $s_k$ dan kedua $1-s_k$, maka
+
+```math
+s_{k+1}=\frac34 s_k+\frac12(1-s_k)
+=\frac14 s_k+\frac12.
+```
+
+Titik tetap memenuhi $s_*=\frac14s_*+\frac12$ sehingga $s_*=2/3$. Maka $\pi=(2/3,1/3)^T$.
+
+Kurangkan persamaan titik tetap:
+
+```math
+s_{k+1}-\frac23=\frac14\left(s_k-\frac23\right).
+```
+
+Jadi
+
+```math
+s_k=\frac23+4^{-k}\left(s_0-\frac23\right).
+```
+
+Untuk setiap distribusi awal, proporsi pertama menuju $2/3$ dan kedua menuju $1/3$. Hasil limit tidak bergantung pada distribusi awal, tetapi laju pendekatannya dipengaruhi keadaan awal.
+
+##### Teorema untuk matriks stokastik yang strikt positif
+
+Apa yang menjamin konvergensi ke satu distribusi tetap tanpa memeriksa semua nilai eigen satu per satu? Jika semua entri $P$ **strikt positif**, berarti $p_{ij}\gt 0$ untuk setiap pasangan $i,j$, kita dapat membuktikannya lewat kontraksi.
+
+**Kontraksi** (*contraction*, dari Latin *contrahere*, menarik bersama) berarti suatu pemetaan memperkecil jarak dengan faktor tetap yang kurang dari satu.
+
+Ambil $\varepsilon=\min_{i,j}p_{ij}\gt 0$ dan $\alpha=m\varepsilon$. Karena jumlah setiap kolom satu, $0\lt \alpha\le1$. Definisikan matriks seragam $J=\mathbf 1\mathbf 1^T/m$.
+
+Jika $\alpha=1$, semua entri di setiap kolom paling sedikit $1/m$, dan jumlahnya satu, sehingga semuanya tepat $1/m$. Maka $P=J$; dalam satu langkah setiap distribusi menjadi seragam.
+
+Jika $\alpha\lt 1$, tulis
+
+```math
+P=\alpha J+(1-\alpha)M,\qquad
+M=\frac{P-\alpha J}{1-\alpha}.
+```
+
+Semua entri $M$ nonnegatif karena $\alpha J$ memiliki entri $\varepsilon$. Jumlah kolom $M$ sama dengan satu, karena jumlah kolom $P-\alpha J$ adalah $1-\alpha$. Jadi $M$ juga stokastik kolom.
+
+Jika $z$ mempunyai jumlah komponen nol, yakni $\mathbf 1^Tz=0$, maka $Jz=0$. Oleh sebab itu,
+
+```math
+\|Pz\|_1=(1-\alpha)\|Mz\|_1
+\le(1-\alpha)\|z\|_1.
+```
+
+Untuk dua distribusi $x,y\in\Delta_m$, selisihnya berjumlah nol. Akibatnya
+
+```math
+\|Px-Py\|_1\le q\|x-y\|_1,\qquad q=1-\alpha\lt 1.
+```
+
+Kita telah memperoleh kontraksi dengan faktor $q$. Argumen ini juga berlaku untuk vektor kompleks berjumlah nol, karena ketaksamaan norma-1 sebelumnya sah pada vektor kompleks.
+
+##### Keberadaan, ketunggalan, dan konvergensi
+
+Pilih distribusi awal $x_0$. Karena $P$ menjaga $\Delta_m$, seluruh $x_k=P^kx_0$ tetap merupakan distribusi. Kontraksi memberi
+
+```math
+\|x_{k+1}-x_k\|_1\le q^k\|x_1-x_0\|_1.
+```
+
+Untuk $r\gt s$, jumlahkan selisih berurutan dan pakai deret geometri berhingga:
+
+```math
+\|x_r-x_s\|_1
+\le\sum_{k=s}^{r-1}q^k\|x_1-x_0\|_1
+\le\frac{q^s}{1-q}\|x_1-x_0\|_1.
+```
+
+Batas ini menuju nol ketika $s\to\infty$. Maka urutan Cauchy. Karena $\mathbb R^m$ lengkap, limit $\pi$ ada. Nonnegativitas dan jumlah satu bertahan pada limit, jadi $\pi\in\Delta_m$. Kontinuitas pemetaan linear memberi $P\pi=\pi$.
+
+Jika $\pi,\widetilde\pi$ dua distribusi stasioner, kontraksi memberi
+
+```math
+\|\pi-\widetilde\pi\|_1
+=\|P\pi-P\widetilde\pi\|_1
+\le q\|\pi-\widetilde\pi\|_1.
+```
+
+Karena $q\lt 1$, ini memaksa $\pi=\widetilde\pi$. Ketunggalan terbukti.
+
+Selain itu,
+
+```math
+\|P^kx_0-\pi\|_1\le q^k\|x_0-\pi\|_1.
+```
+
+Terakhir, setiap komponen $\pi_i=(P\pi)_i=\sum_jp_{ij}\pi_j$ positif; bahkan $\pi_i\ge\varepsilon\sum_j\pi_j=\varepsilon\gt 0$. Jadi distribusi stasioner memiliki semua komponen positif.
+
+Untuk vektor awal real sembarang $x_0$, tidak harus nonnegatif, definisikan $\beta=\mathbf 1^Tx_0$. Tulis $x_0=\beta\pi+z$, dengan $\mathbf 1^Tz=0$. Maka
+
+```math
+P^kx_0=\beta\pi+P^kz\longrightarrow\beta\pi.
+```
+
+Ini juga membuktikan limit matriks
+
+```math
+P^k\longrightarrow\pi\mathbf 1^T.
+```
+
+Karena limit tersebut berlaku pada setiap vektor basis standar, setiap kolom matriks pangkat menuju $\pi$.
+
+##### Nilai eigen selain satu dan kesederhanaannya
+
+Jika $Pv=\lambda v$ dan $\lambda\ne1$, kalikan dengan $\mathbf 1^T$:
+
+```math
+\mathbf 1^Tv=\mathbf 1^TPv=\lambda\mathbf 1^Tv.
+```
+
+Maka $\mathbf 1^Tv=0$. Kontraksi pada subruang tersebut memberi $|\lambda|\le q\lt 1$.
+
+Jika $Pv=v$, tulis $v=\beta\pi+z$ dengan $\mathbf 1^Tz=0$ (argumen berlaku juga untuk vektor kompleks). Maka $Pz=z$ dan kontraksi memaksa $z=0$. Ruang eigen 1 hanya berdimensi satu.
+
+Karena pangkat $P$ terbatas, tidak ada blok Jordan dengan ukuran lebih besar dari satu pada nilai eigen 1. Dengan demikian nilai eigen 1 sederhana secara aljabar, bukan sekadar memiliki satu ruang arah eigen. Ini penting: dimensi ruang eigen satu saja tidak selalu membuktikan bahwa nilai eigen sederhana.
+
+Kesimpulan ini merupakan kasus matriks stokastik positif dari teorema Perron–Frobenius.
+
+##### Perron–Frobenius untuk matriks strikt positif umum
+
+Korman juga mengangkat matriks positif yang belum tentu stokastik. Kita dapat menurunkannya secara elementer dari kasus stokastik di atas tanpa mengasumsikan bahwa semua matriks positif sudah mempunyai jumlah kolom satu.
+
+Misalkan $M$ matriks real persegi dengan semua entri positif. Kita ingin membuktikan adanya nilai eigen $\lambda_*\gt 0$ yang mempunyai vektor eigen positif.
+
+Pertimbangkan himpunan semua bilangan $t\ge0$ yang memenuhi kondisi $Mx\ge tx$ untuk suatu $x\in\Delta_m$. Ketaksamaan dibaca per komponen.
+
+Himpunan ini tidak kosong karena $t=0$ sah. Ia memiliki batas atas: jika $Mx\ge tx$, jumlahkan komponen untuk memperoleh
+
+```math
+t\le\mathbf 1^TMx
+\le\max_j\sum_i M_{ij}.
+```
+
+Ambil pasangan $(t,x)$ yang memaksimalkan $t$ pada himpunan layak tersebut. Keberadaan maksimum mengikuti kekompakan: interval $t$ dapat dibatasi oleh maksimum jumlah kolom, simpleks $\Delta_m$ tertutup dan terbatas, dan syarat $Mx-tx\ge0$ tertutup karena kontinu. Jadi himpunan layak gabungan kompak dan fungsi koordinat $t$ mencapai maksimum.
+
+Namai nilai maksimum $\lambda_*$, dan pilih vektor $x_*$ yang mencapainya. Jika residual $r=Mx_*-\lambda_*x_*\ge0$ bukan nol, maka $Mr\gt 0$ secara komponen karena semua entri $M$ positif dan setidaknya satu komponen $r$ positif.
+
+Definisikan $y=Mx_*$. Semua komponen $y$ positif. Hitung
+
+```math
+My-\lambda_*y=M(Mx_*-\lambda_*x_*)=Mr\gt 0.
+```
+
+Maka ada $\delta\gt 0$ sehingga $My\ge(\lambda_*+\delta)y$: cukup pilih
+
+```math
+0\lt \delta\le\min_i\frac{(Mr)_i}{y_i}.
+```
+
+Normalisasikan $y$ dengan jumlah komponennya agar berada dalam $\Delta_m$. Ketaksamaan masih berlaku setelah pembagian oleh skalar positif. Ini menghasilkan nilai layak lebih besar dari $\lambda_*$, bertentangan dengan definisi maksimum.
+
+Jadi $r=0$ dan $Mx_*=\lambda_*x_*$. Karena $Mx_*\gt 0$, maka $\lambda_*\gt 0$ serta semua komponen $x_*$ positif.
+
+Terapkan argumen yang sama pada $M^T$ untuk menemukan $\ell\gt 0$ dengan $M^T\ell=\mu\ell$. Dari
+
+```math
+\ell^TMx_*=\lambda_*\ell^Tx_*=\mu\ell^Tx_*
+```
+
+dan $\ell^Tx_*\gt 0$, diperoleh $\mu=\lambda_*$. Kita punya vektor eigen kiri serta kanan yang positif.
+
+Definisikan matriks diagonal $D=\operatorname{diag}(\ell_1,\ldots,\ell_m)$, lalu
+
+```math
+P=\frac1{\lambda_*}DMD^{-1}.
+```
+
+Entri-entrinya positif. Jumlah kolom $j$ adalah
+
+```math
+\sum_i P_{ij}
+=\frac{\sum_i\ell_i M_{ij}}{\lambda_*\ell_j}
+=\frac{(M^T\ell)_j}{\lambda_*\ell_j}
+=1.
+```
+
+Jadi $P$ stokastik kolom positif, dan $M$ serupa dengan $\lambda_*P$. Dari hasil kontraksi sebelumnya, $P$ mempunyai nilai eigen 1 yang sederhana dan semua nilai eigen lainnya bermodulus kurang dari satu. Maka $M$ mempunyai nilai eigen positif sederhana $\lambda_*=\rho(M)$ dan semua nilai eigen lainnya bermodulus kurang dari $\lambda_*$. Vektor eigen kanan yang bersesuaian dapat dipilih strikt positif.
+
+Ini adalah bentuk teorema Perron–Frobenius untuk matriks strikt positif, dengan bukti yang menggunakan kekompakan dan transformasi menuju stokastik kolom. Kita tidak mengklaim kondisi sama untuk setiap matriks nonnegatif yang mengandung nol.
+
+##### Mengapa nol pada matriks transisi dapat mengubah limit?
+
+Ada dua masalah yang berbeda.
+
+**Redusibilitas.** Suatu matriks transisi nonnegatif dapat memisahkan kategori sehingga sebagian keadaan tidak dapat mencapai sebagian lain. Secara graf, beri panah $j\to i$ jika $p_{ij}\gt 0$. Matriks disebut irreducible apabila setiap kategori dapat mencapai setiap kategori lain melalui lintasan panah; jika tidak, ia reducible.
+
+Contoh $P=I_2$: setiap kategori tertutup sendiri, tidak ada perpindahan. Semua distribusi adalah stasioner; ketunggalan gagal.
+
+**Periodisitas.** Suatu keadaan dapat kembali hanya pada langkah-langkah berkelipatan tertentu. Contoh
+
+```math
+P=\begin{pmatrix}0&1\\1&0\end{pmatrix}.
+```
+
+Dua kategori dapat saling mencapai (irreducible), tetapi dari kategori pertama kembali ke pertama hanya pada langkah genap. Distribusi stasioner tunggal $(1/2,1/2)^T$, tetapi lintasan dari $(1,0)^T$ berganti antara $(1,0)^T$ dan $(0,1)^T$. Nilai eigen lain adalah $-1$.
+
+Jadi keberadaan satu distribusi stasioner tidak cukup untuk menjamin semua distribusi awal menuju distribusi tersebut.
+
+Sebaliknya, nol pada beberapa entri juga tidak otomatis berarti konvergensi gagal. Misalnya
+
+```math
+P=\begin{pmatrix}1&1/2\\0&1/2\end{pmatrix}
+```
+
+memiliki nilai eigen 1 dan $1/2$. Dari setiap distribusi awal, proporsi kedua menyusut ke nol dan distribusi menuju $(1,0)^T$. Matriks ini tidak strikt positif dan reducible, tetapi limit tunggal masih tercapai dari semua distribusi. Matriks positif adalah kondisi cukup yang kuat, bukan kondisi perlu dalam semua model.
+
+##### Menentukan spektrum dari struktur dan jejak
+
+Pertimbangkan matriks
+
+```math
+P=\begin{pmatrix}
+1/2&1/4&3/8\\
+1/4&1/2&3/8\\
+1/4&1/4&1/4
+\end{pmatrix}.
+```
+
+Kolom pertama ditambah kolom kedua sama dengan dua kali kolom ketiga. Maka $P(1,1,-2)^T=0$, sehingga nol nilai eigen. Kolom-kolom berjumlah satu, sehingga 1 juga nilai eigen.
+
+Jejak matriks (jumlah entri diagonal) adalah $1/2+1/2+1/4=5/4$. Karena jumlah nilai eigen dengan multiplisitas sama dengan jejak, nilai eigen ketiga harus $1/4$. Tidak perlu menghitung seluruh polinomial karakteristik.
+
+Ketiga nilai eigen berbeda, sehingga basis eigen lengkap ada. Tersisa hanya modus nilai eigen 1 dalam limit pangkat. Untuk mencari distribusi tetap kita dapat menyelesaikan $(P-I)\pi=0$ dengan $\mathbf 1^T\pi=1$. Teorema kontraksi menjamin distribusi itu unik serta positif.
+
+**Dasar pengetahuan.** Pelestarian massa dan batas radius spektral berasal dari definisi stokastik kolom. Konvergensi ketat memakai kontraksi pada subruang jumlah nol. Positivitas umum direduksi ke kasus stokastik melalui vektor eigen kiri positif, bukan dengan membagi setiap kolom secara sembarang dan menganggap spektrum tidak berubah.
+
+#### 5. Rekurensi afin, titik tetap, dan konvergensi (LA12.09)
+
+Sekarang kita tambahkan vektor tetap $b$ pada setiap langkah:
+
+```math
+x_{k+1}=Ax_k+b,\qquad k\ge0.
+```
+
+Pemetaan ini disebut **afin** karena merupakan gabungan pemetaan linear dan translasi. Jika $b\ne0$, ia bukan pemetaan linear terhadap $x$ saja. Akan tetapi, perilaku selisih dua lintasan masih diatur oleh bagian linear $A$.
+
+##### Formula solusi dan jumlah matriks geometri berhingga
+
+Hitung beberapa langkah pertama:
+
+```math
+\begin{aligned}
+x_1&=Ax_0+b,\\
+x_2&=A^2x_0+Ab+b,\\
+x_3&=A^3x_0+A^2b+Ab+b.
+\end{aligned}
+```
+
+Dengan induksi,
+
+```math
+\boxed{x_k=A^kx_0+\left(\sum_{j=0}^{k-1}A^j\right)b}.
+```
+
+Untuk $k=0$, jumlah kosong didefinisikan nol. Bukti induksi: kalikan formula langkah $k$ oleh $A$, tambahkan $b$, dan satukan pangkat dari 0 sampai $k$.
+
+Definisikan $S_k=I+A+\cdots+A^{k-1}$. Karena semua faktor merupakan polinomial dalam matriks yang sama, mereka berkomutasi. Perkalian telescoping memberi
+
+```math
+(I-A)S_k=S_k(I-A)=I-A^k.
+```
+
+Jika $I-A$ invertibel,
+
+```math
+S_k=(I-A)^{-1}(I-A^k).
+```
+
+Identitas ini berhingga dan tidak memerlukan teorema deret tak hingga. Ia tidak boleh digunakan dengan $(I-A)^{-1}$ ketika $I-A$ singular.
+
+##### Titik tetap dan error
+
+**Titik tetap** (*fixed point*) $x_*$ memenuhi
+
+```math
+x_*=Ax_*+b.
+```
+
+Jadi $(I-A)x_*=b$. Jika $I-A$ invertibel, ada tepat satu titik tetap:
+
+```math
+x_*=(I-A)^{-1}b.
+```
+
+Kurangi rekurensi asli dengan persamaan titik tetap. Dengan $e_k=x_k-x_*$,
+
+```math
+e_{k+1}=Ae_k,\qquad
+e_k=A^k(x_0-x_*).
+```
+
+Maka
+
+```math
+\boxed{x_k=x_*+A^k(x_0-x_*)}.
+```
+
+Formula ini juga benar jika titik tetap ada tetapi bukan unik: kita dapat memilih salah satu sebagai acuan dan menggunakan selisih terhadapnya.
+
+##### Konvergensi saat radius spektral kurang dari satu
+
+Jika $\rho(A)\lt 1$, angka 1 bukan nilai eigen. Jadi $I-A$ invertibel dan titik tetap tunggal ada. Menurut teorema stabilitas, $A^k\to0$. Maka
+
+```math
+x_k\longrightarrow (I-A)^{-1}b
+\quad\text{untuk setiap }x_0.
+```
+
+Sebaliknya, jika semua lintasan dari semua keadaan awal menuju titik tetap yang sama, selisih lintasan dari $x_0$ dengan lintasan dari titik tetap adalah $A^k(x_0-x_*)$. Karena selisih itu dapat mempunyai nilai awal apa pun, konvergensi dari semua keadaan awal ke titik tetap yang sama menuntut $A^k\to0$. Jadi $\rho(A)\lt 1$.
+
+Kita dapat menyatakan ini sebagai ekuivalensi: **setiap** keadaan awal menuju **satu** titik tetap yang sama tepat ketika bagian linear memenuhi $\rho(A)\lt 1$. Syarat tersebut lebih kuat daripada hanya keberadaan titik tetap.
+
+##### Contoh titik tetap dan konvergensi
+
+Ambil
+
+```math
+A=\begin{pmatrix}1/2&1/4\\0&1/4\end{pmatrix},
+\qquad b=\begin{pmatrix}1\\3/2\end{pmatrix}.
+```
+
+Nilai eigen adalah $1/2,1/4$, sehingga $\rho(A)\lt 1$. Selesaikan persamaan titik tetap:
+
+```math
+(I-A)x_*=
+\begin{pmatrix}1/2&-1/4\\0&3/4\end{pmatrix}x_*
+=\begin{pmatrix}1\\3/2\end{pmatrix}.
+```
+
+Baris kedua memberi $(x_*)_2=2$. Baris pertama memberi $(1/2)(x_*)_1-1/2=1$, sehingga $(x_*)_1=3$. Titik tetap $(3,2)^T$.
+
+Dari setiap $x_0$, rekurensi menuju $(3,2)^T$. Jika $x_0=(0,0)^T$, langkah pertama adalah $(1,3/2)^T$, langkah kedua $(15/8,15/8)^T$. Kita tidak perlu menyelesaikan semua langkah untuk membuktikan limit; teorema spektral memberikan bukti.
+
+##### Ketika titik tetap tunggal tetapi lintasan tidak konvergen
+
+Untuk $A=2$ dan $b=3$ pada ruang satu dimensi, $I-A=-1$ invertibel sehingga $x_*=-3$ adalah titik tetap tunggal. Namun
+
+```math
+x_k=-3+2^k(x_0+3).
+```
+
+Jika $x_0\ne-3$, lintasan tidak terbatas. Jadi invertibilitas $I-A$ menjamin titik tetap tunggal, bukan stabilitas.
+
+Contoh lain $A=-1$, $b=2$. Titik tetap $x_*=1$, tetapi $x_k=1+(-1)^k(x_0-1)$ umumnya berosilasi.
+
+##### Ketika titik tetap tidak tunggal atau tidak ada
+
+Ambil $A=I$ dan $b\ne0$. Persamaan titik tetap menjadi $0=b$, tidak konsisten. Formula eksplisit memberi $x_k=x_0+kb$, yang tidak terbatas.
+
+Jika $A=I$ dan $b=0$, setiap vektor adalah titik tetap; semua lintasan konstan tetapi limit bergantung pada keadaan awal.
+
+Contoh yang lebih berstruktur:
+
+```math
+A=\operatorname{diag}(1,1/2),\qquad b=(0,1)^T.
+```
+
+Persamaan $(I-A)x_*=b$ menetapkan komponen kedua 2, tetapi komponen pertama bebas. Titik-titik tetap $(u,2)^T$ membentuk garis. Untuk $x_0=(a,c)^T$, seluruh lintasan adalah
+
+```math
+x_k=(a,\ 2+2^{-k}(c-2))^T.
+```
+
+Ia menuju $(a,2)^T$; setiap lintasan konvergen, tetapi tidak ke titik yang sama untuk semua keadaan awal. Ini konsisten dengan nilai eigen satu yang semisederhana.
+
+##### Jembatan menuju iterasi penyelesaian sistem linear
+
+Sistem $Mx=d$ dapat diubah menjadi suatu persamaan titik tetap bila kita menemukan matriks $A$ dan vektor $b$ sehingga $(I-A)x=b$ ekuivalen dengan sistem tersebut. Kita kemudian mencoba rekurensi $x_{k+1}=Ax_k+b$.
+
+Namun pemilihan iterasi perlu memeriksa $\rho(A)\lt 1$. Jika syarat itu gagal, iterasi yang secara aljabar ekuivalen dengan sistem asli belum tentu menemukan solusinya dari sembarang awal.
+
+Metode Jacobi dan batas spektral Gershgorin akan memberi cara khusus membangun dan menilai iterasi tersebut pada bagian berikutnya. Di sini kita sudah memiliki teorema konvergensinya; algoritma spesifik dan perkiraan galat memerlukan pembahasan tambahan.
+
+**Dasar pengetahuan.** Keberadaan titik tetap merupakan persoalan konsistensi sistem linear $(I-A)x=b$. Konvergensi semua keadaan awal ke titik tetap tunggal memerlukan kondisi radius spektral. Keduanya tidak ekuivalen tanpa syarat tambahan.
+
+#### 6. Latihan bertingkat
+
+##### Pangkat dan stabilitas
+
+1. Untuk $A=\operatorname{diag}(2,3)$ dan $x_0=(1,-1)^T$, berikan formula $x_k$.
+2. Untuk $A=\operatorname{diag}(-1,1/2)$ dan $x_0=(2,4)^T$, hitung $x_1,x_2,x_3$.
+3. Jika $A^2=0$ dan rekurensi homogen dimulai dari $x_0$, apa yang terjadi mulai langkah 2?
+4. Jika $Av=3v$, $v\ne0$, buktikan $A^kv=3^kv$ untuk $k\ge0$.
+5. Jika $A=PDP^{-1}$, buktikan $A^k=PD^kP^{-1}$.
+6. Untuk $A=\operatorname{diag}(3/4,-1/3)$, tentukan radius spektral dan stabilitas.
+7. Untuk $A=\operatorname{diag}(1,-1,1/2)$, apakah semua lintasan terbatas? Apakah $A^k$ konvergen?
+8. Untuk $A=\begin{pmatrix}1&2\\0&1\end{pmatrix}$, hitung $A^k$ dan berikan lintasan tidak terbatas.
+9. Untuk $A=\begin{pmatrix}1/3&1\\0&1/3\end{pmatrix}$, hitung pangkatnya bagi $k\ge1$ dan tunjukkan limit.
+10. Jika nilai eigen $A$ adalah $0.5,0.5,0.2$ dan ada satu blok Jordan ukuran dua untuk 0.5, apakah sistem stabil asimtotik?
+11. Jika matriks real mempunyai nilai eigen $i,-i$, keduanya sederhana, dan tidak memiliki nilai eigen lain, apakah sistem terbatas? Apakah pangkatnya konvergen?
+12. Untuk $A=\operatorname{diag}(1,1/2,1/3)$, tentukan limit $A^k$.
+13. Berikan contoh matriks dengan $\rho(A)\gt 1$ tetapi satu keadaan awal bukan nol menuju nol.
+14. Mengapa nilai eigen modulus satu yang mempunyai blok Jordan panjang dua menyebabkan lintasan tak terbatas?
+15. Buktikan jika $\rho(A)\lt 1$, maka $I-A$ invertibel.
+
+##### Rekurensi skalar
+
+16. Tuliskan matriks pendamping untuk $u_{k+1}=2u_k+3u_{k-1}$.
+17. Cari polinomial karakteristik matriks pendamping nomor 16.
+18. Selesaikan $u_{k+1}=3u_k-2u_{k-1}$ dengan $u_0=1,u_1=3$.
+19. Selesaikan $u_{k+1}=2u_k-u_{k-1}$ dengan $u_0=4,u_1=7$.
+20. Selesaikan $u_{k+1}=u_{k-1}$ dengan $u_0=5,u_1=2$.
+21. Apa urutan $u_{k+1}=0$ untuk $k\ge1$ jika $u_0=4,u_1=-2$?
+22. Dengan konvensi $F_0=0,F_1=1$, hitung $F_2$ sampai $F_7$.
+23. Verifikasi bahwa $C=(\begin{smallmatrix}1&1\\1&0\end{smallmatrix})$ mempunyai vektor eigen $(\varphi,1)^T$.
+24. Gunakan rumus Binet untuk membuktikan limit rasio $F_{k+1}/F_k$.
+25. Buktikan $F_k$ genap tepat ketika $k$ kelipatan tiga melalui pasangan modulo 2.
+26. Untuk determinan tridiagonal pada bagian 3, hitung $D_5$ dan $D_6$ dari rekurensi.
+27. Tentukan bentuk tertutup $D_n$ dengan akar $1\pm\sqrt2$, kondisi $D_0=1,D_1=2$.
+
+##### Matriks stokastik dan konvergensi
+
+28. Periksa apakah $P=\begin{pmatrix}1/3&1/4\\2/3&3/4\end{pmatrix}$ stokastik kolom.
+29. Apakah $P=\begin{pmatrix}1/2&1/2\\1/4&3/4\end{pmatrix}$ stokastik kolom? Apakah stokastik baris?
+30. Untuk matriks nomor 28 dan $x=(3/5,2/5)^T$, hitung $Px$ dan periksa jumlah komponen.
+31. Buktikan $\mathbf 1^TP^k=\mathbf 1^T$ untuk setiap $k\ge0$ jika $P$ stokastik kolom.
+32. Buktikan bahwa 1 adalah nilai eigen setiap matriks stokastik kolom.
+33. Buktikan $\|Pz\|_1\le\|z\|_1$ untuk setiap vektor kompleks $z$.
+34. Jika $P$ stokastik kolom, apakah mungkin ada nilai eigen 1.2? Jelaskan.
+35. Cari distribusi stasioner $P=\begin{pmatrix}2/3&1/4\\1/3&3/4\end{pmatrix}$.
+36. Untuk matriks nomor 35, tentukan nilai eigen selain 1 dengan memakai jejak. Apakah distribusi awal konvergen ke distribusi stasioner?
+37. Untuk $P=\begin{pmatrix}0&1\\1&0\end{pmatrix}$, hitung dua iterasi awal dari $e_1$, cari distribusi stasioner, dan jelaskan periodisitas.
+38. Berikan contoh matriks stokastik reducible yang memiliki banyak distribusi stasioner.
+39. Berikan contoh matriks stokastik dengan entri nol tetapi semua distribusi awal menuju distribusi tunggal.
+40. Jika $P=\begin{pmatrix}4/5&1/5\\1/5&4/5\end{pmatrix}$, hitung $\varepsilon,\alpha,q$ pada bukti kontraksi dan cari distribusi stasioner.
+41. Buktikan jika $P$ stokastik ganda, maka $\mathbf 1/m$ stasioner.
+42. Jika $P$ positif stokastik dan $Pv=\lambda v$ dengan $\lambda\ne1$, buktikan $\mathbf 1^Tv=0$.
+43. Mengapa dimensi ruang eigen 1 yang tepat satu belum cukup untuk menyimpulkan nilai eigen 1 sederhana secara aljabar? Apa sifat tambahan yang digunakan pada matriks stokastik?
+44. Untuk matriks $P$ tiga kategori di akhir bagian 4, uji apakah $(1,1,2)^T$ merupakan vektor eigen bernilai 1. Kemudian cari distribusi stasioner dengan persamaan yang tepat.
+45. Buktikan jika $M$ memiliki semua entri positif dan $Mx_*=r x_*$ dengan $x_*\gt 0$, maka $r\gt 0$.
+
+##### Rekurensi afin dan titik tetap
+
+46. Tuliskan formula eksplisit rekurensi $x_{k+1}=Ax_k+b$ pada langkah $k$.
+47. Selesaikan $x_{k+1}=\frac12x_k+3$, $x_0=0$, dan tentukan limitnya.
+48. Untuk $A=\operatorname{diag}(1/3,1/2)$, $b=(2,3)^T$, cari titik tetap.
+49. Untuk pasangan nomor 48, berikan rumus $x_k$ jika $x_0=(0,0)^T$, dan periksa limit.
+50. Berikan rekurensi afin yang tidak memiliki titik tetap dan lintasannya tidak terbatas.
+51. Berikan rekurensi afin yang mempunyai titik tetap tunggal tetapi lintasan selain titik itu tidak terbatas.
+52. Untuk $A=\operatorname{diag}(1,0)$, $b=(0,4)^T$, cari himpunan titik tetap dan limit dari $x_0=(3,8)^T$.
+
+#### 7. Pembahasan latihan
+
+1. $x_k=(2^k,-3^k)^T$.
+2. $x_1=(-2,2)^T$, $x_2=(2,1)^T$, $x_3=(-2,1/2)^T$.
+3. $x_2=A^2x_0=0$. Semua langkah selanjutnya juga nol karena matriks memetakan nol ke nol.
+4. Dasar $k=0$ benar. Jika $A^kv=3^kv$, maka $A^{k+1}v=3^kAv=3^{k+1}v$.
+5. Pada perkalian berulang, setiap pasangan $P^{-1}P$ berurutan menjadi identitas. Induksi memberi formula untuk semua $k\ge0$.
+6. Radius spektral $3/4\lt 1$, jadi stabil asimtotik menuju nol.
+7. Ya, karena semua nilai eigen bermodulus paling besar satu dan matriks diagonal. Pangkat tidak konvergen karena komponen $(-1)^k$ berganti tanda.
+8. $A=I+N$ dengan $N^2=0$ dan $N_{12}=2$. Maka $A^k=I+kN=\begin{pmatrix}1&2k\\0&1\end{pmatrix}$. Untuk $x_0=e_2$, lintasan $(2k,1)^T$ tak terbatas.
+9. Pangkat $A^k=\begin{pmatrix}3^{-k}&k3^{-(k-1)}\\0&3^{-k}\end{pmatrix}$. Faktor eksponensial mengalahkan faktor $k$, sehingga semua entri menuju nol.
+10. Ya. Semua nilai eigen di dalam lingkaran satuan; blok Jordan yang lebih panjang tetap menyusut karena faktor polinomial dikali faktor eksponensial.
+11. Semua nilai eigen bermodulus satu dan sederhana, jadi pangkat terbatas. Pangkat tidak konvergen karena faktor $i^k$ dan $(-i)^k$ tidak memiliki limit.
+12. $\lim A^k=\operatorname{diag}(1,0,0)$.
+13. Misalnya $A=\operatorname{diag}(2,1/2)$ memiliki radius 2. Jika $x_0=e_2$, lintasan $2^{-k}e_2$ menuju nol.
+14. Pada blok Jordan ukuran dua, $J^ke_2=\lambda^ke_2+k\lambda^{k-1}e_1$. Jika $|\lambda|=1$, modulus komponen pertama adalah $k$, sehingga tak terbatas.
+15. Jika $I-A$ singular, maka ada $x\ne0$ dengan $Ax=x$; 1 nilai eigen, bertentangan dengan $\rho(A)\lt 1$.
+
+16. $C=\begin{pmatrix}2&3\\1&0\end{pmatrix}$ untuk keadaan $(u_k,u_{k-1})^T$.
+17. $\det(\lambda I-C)=\lambda^2-2\lambda-3=(\lambda-3)(\lambda+1)$.
+18. Akar karakteristik 1 dan 2. Tulis $u_k=c_1+c_2 2^k$. Kondisi $c_1+c_2=1$, $c_1+2c_2=3$ memberi $c_2=2,c_1=-1$. Jadi $u_k=2^{k+1}-1$.
+19. Akar berulang 1. Solusi berbentuk $c_1+c_2k$. Dengan kondisi awal, $u_k=4+3k$.
+20. Akar $\pm1$. Barisan berganti $5,2,5,2,\ldots$. Rumus $u_k=7/2+(3/2)(-1)^k$.
+21. $4, -2, 0, 0,\ldots$. Rekurensi mulai menentukan suku kedua dari langkah $k=1$.
+22. $F_2=1,F_3=2,F_4=3,F_5=5,F_6=8,F_7=13$.
+23. Karena $\varphi^2=\varphi+1$, $C(\varphi,1)^T=(\varphi+1,\varphi)^T=\varphi(\varphi,1)^T$.
+24. Dari Binet, $F_{k+1}/F_k=\varphi[1-(\psi/\varphi)^{k+1}]/[1-(\psi/\varphi)^k]$. Karena modulus $\psi/\varphi\lt 1$, kedua pangkat menuju nol; hasil bagi menuju $\varphi$.
+25. Pasangan modulo 2: $(0,1)\to(1,1)\to(1,0)\to(0,1)$. Karena aturan deterministik, siklus berulang. Komponen pertama nol tepat pada indeks kelipatan tiga.
+26. $D_5=2(29)+12=70$, $D_6=2(70)+29=169$.
+27. Tulis $D_n=c_+(1+\sqrt2)^n+c_-(1-\sqrt2)^n$. Kondisi awal memberi $c_++c_-=1$ dan $\sqrt2(c_+-c_-)=1$. Maka $c_\pm=(1\pm1/\sqrt2)/2$.
+
+28. Ya. Jumlah kolom pertama $1/3+2/3=1$, kolom kedua $1/4+3/4=1$, dan semua entri nonnegatif.
+29. Jumlah kolom $3/4$ dan $5/4$ tidak keduanya satu, jadi bukan stokastik kolom. Kedua baris jumlahnya satu, sehingga stokastik baris.
+30. Komponen pertama $(1/3)(3/5)+(1/4)(2/5)=1/5+1/10=3/10$, komponen kedua $7/10$. Jumlahnya satu.
+31. Dasar $k=0$ jelas. Jika $\mathbf 1^TP^k=\mathbf 1^T$, kalikan dengan $P$ di kanan: $\mathbf 1^TP^{k+1}=\mathbf 1^TP=\mathbf 1^T$.
+32. Jumlah kolom memberi $P^T\mathbf 1=\mathbf 1$ dengan vektor $\mathbf 1\ne0$. Maka 1 nilai eigen $P^T$ dan, karena polinomial karakteristik sama, nilai eigen $P$.
+33. Gunakan $\sum_i|\sum_j p_{ij}z_j|\le\sum_{i,j}p_{ij}|z_j|=\sum_j|z_j|$ dari jumlah kolom satu.
+34. Tidak. Untuk vektor eigen bukan nol, $|\lambda|\|z\|_1=\|Pz\|_1\le\|z\|_1$, sehingga $|\lambda|\le1$.
+35. Syarat distribusi $\pi=(s,1-s)^T$. Persamaan $s=\frac23s+\frac14(1-s)$ memberi $(7/12)s=1/4$. Maka $s=3/7$, distribusi $(3/7,4/7)^T$.
+36. Jejak $2/3+3/4=17/12$. Karena nilai eigen pertama satu, yang lain $5/12$. Nilai kedua bermodulus kurang satu dan berbeda dari 1, sehingga distribusi awal menuju distribusi tetap; juga terjamin oleh positivitas matriks.
+37. $Pe_1=e_2$, $P^2e_1=e_1$. Distribusi tetap $(1/2,1/2)^T$. Perulangan dua langkah membuat lintasan berperiode dua dan tidak konvergen dari $e_1$.
+38. $P=I_2$ merupakan reducible; seluruh distribusi stasioner.
+39. $P=\begin{pmatrix}1&1/2\\0&1/2\end{pmatrix}$ memberi distribusi limit $(1,0)^T$ karena komponen kedua menyusut secara geometri.
+40. $\varepsilon=1/5$, $\alpha=2/5$, $q=3/5$. Matriks stokastik ganda, sehingga distribusi tetap seragam $(1/2,1/2)^T$, dan positivitas menjamin ketunggalan.
+41. Jumlah baris satu berarti $P\mathbf 1=\mathbf 1$. Bagi dengan $m$ untuk mendapatkan $P(\mathbf 1/m)=\mathbf 1/m$.
+42. $\mathbf 1^TPv=\mathbf 1^Tv=\lambda\mathbf 1^Tv$, sehingga $(\lambda-1)\mathbf 1^Tv=0$. Karena $\lambda\ne1$, jumlah komponen nol.
+43. Sebuah blok Jordan ukuran dua dapat mempunyai ruang eigen satu dimensi namun multiplisitas aljabar dua. Matriks stokastik memiliki $\|P^kz\|_1\le\|z\|_1$, sehingga rantai Jordan pada nilai eigen 1 tidak boleh berukuran lebih dari satu; bersama dimensi ruang eigen satu, ini memberi kesederhanaan aljabar.
+44. Vektor $(1,1,2)^T$ bukan vektor tetap, karena produk mempunyai komponen pertama $1/2+1/4+2(3/8)=3/2$, bukan 1. Persamaan tetap dari baris pertama dan kedua memberi $x=y$ (kurangkan kedua persamaan untuk memperoleh $x-y=(x-y)/4$). Baris ketiga memberi $z=(x+y+z)/4=1/4$. Karena $x+y=3/4$, diperoleh $\pi=(3/8,3/8,1/4)^T$.
+45. Setiap komponen $Mx_*$ positif karena semua entri $M$ dan komponen $x_*$ positif. Dari $Mx_*=r x_*$, pembagian komponen positif menunjukkan $r\gt 0$.
+
+46. $x_k=A^kx_0+\sum_{j=0}^{k-1}A^jb$. Jumlah kosong nol pada langkah nol.
+47. Titik tetap $x_*=6$. Selisih mematuhi $e_{k+1}=e_k/2$ dan $e_0=-6$. Maka $x_k=6-6\cdot2^{-k}\to6$.
+48. Persamaan diagonal $(2/3)x_1=2$, $(1/2)x_2=3$ memberi titik tetap $(3,6)^T$.
+49. Dengan $e_0=(-3,-6)^T$, formula $x_k=x_*+A^ke_0$ memberi $(3-3\cdot3^{-k},6-6\cdot2^{-k})^T$, menuju $(3,6)^T$.
+50. $x_{k+1}=x_k+1$; persamaan tetap $x=x+1$ mustahil. Lintasan $x_0+k$ tidak terbatas.
+51. $x_{k+1}=2x_k$ mempunyai satu titik tetap nol. Untuk setiap $x_0\ne0$, $x_k=2^kx_0$ tak terbatas.
+52. Persamaan titik tetap menetapkan komponen kedua 4, komponen pertama bebas. Jadi titik tetap $(s,4)^T$. Dari $x_0=(3,8)^T$, langkah pertama sudah $(3,4)^T$, dan menjadi limit.
+
+#### 8. Evaluasi mandiri
+
+E1. Untuk matriks $A=\begin{pmatrix}1/2&2\\0&1/2\end{pmatrix}$, hitung $A^k$ bagi $k\ge1$. Jelaskan apakah sistem stabil asimtotik dan mengapa adanya blok Jordan tidak menghalangi konvergensi pada contoh ini.
+
+E2. Buktikan bahwa jika matriks mempunyai blok Jordan ukuran minimal dua dengan nilai eigen bermodulus satu, maka pangkat-pangkatnya tidak terbatas. Jelaskan juga kasus matriks real tetapi vektor rantainya kompleks.
+
+E3. Untuk $A=\operatorname{diag}(1,1,-1,0)$, apakah semua lintasan terbatas? Apakah pangkat $A$ memiliki limit? Apakah sistem stabil asimtotik? Bedakan ketiga jawaban.
+
+E4. Selesaikan rekurensi $u_{k+1}=5u_k-6u_{k-1}$ dengan $u_0=1,u_1=4$. Sebutkan matriks pendamping.
+
+E5. Dengan matriks pendamping Fibonacci, diagonalikan $C$ menggunakan vektor eigen $(\varphi,1)^T$ dan $(\psi,1)^T$. Turunkan rumus $F_k$ dari keadaan awal $(1,0)^T$.
+
+E6. Untuk $P=\begin{pmatrix}3/5&1/5\\2/5&4/5\end{pmatrix}$, periksa stokastik kolom, cari distribusi stasioner, tentukan nilai eigen lainnya dan faktor kontraksi dari bukti menggunakan entri minimum.
+
+E7. Buktikan dengan dekomposisi $P=\alpha J+(1-\alpha)M$ bahwa untuk matriks stokastik positif dan dua distribusi $x,y$, berlaku $\|Px-Py\|_1\le(1-\alpha)\|x-y\|_1$. Apa yang terjadi jika $\alpha=1$?
+
+E8. Berikan matriks stokastik dengan distribusi stasioner unik namun terdapat distribusi awal yang tidak menuju distribusi tersebut. Jelaskan melalui nilai eigen pada lingkaran satuan.
+
+E9. Untuk matriks $A=\operatorname{diag}(1/2,-1/3)$ dan $b=(4,2)^T$, cari titik tetap dan formula lintasan untuk $x_0=(0,1)^T$.
+
+E10. Buktikan bahwa semua keadaan awal dari rekurensi afin $x_{k+1}=Ax_k+b$ menuju titik tetap yang sama tepat ketika $\rho(A)\lt 1$. Jelaskan mengapa sekadar invertibilitas $I-A$ tidak cukup.
+
+#### 9. Pembahasan evaluasi
+
+E1. Tulis $A=\lambda I+N$, $\lambda=1/2$ dan $N_{12}=2$, $N^2=0$. Maka
+
+```math
+A^k=\lambda^kI+k\lambda^{k-1}N
+=\begin{pmatrix}2^{-k}&2k\,2^{-(k-1)}\\0&2^{-k}\end{pmatrix}.
+```
+
+Semua entri menuju nol karena $k2^{-k}\to0$. Nilai eigen berada di interior lingkaran satuan, sehingga faktor polinomial dari blok Jordan tidak mencegah penyusutan eksponensial.
+
+E2. Dalam koordinat rantai Jordan, gunakan vektor kedua $e_2$. Untuk $J=\lambda I+N$, $Ne_2=e_1$ dan $N^2e_2=0$, sehingga $J^ke_2=\lambda^ke_2+k\lambda^{k-1}e_1$. Komponen pertama bermodulus $k$ jika $|\lambda|=1$, sehingga lintasan tak terbatas. Perubahan basis invertibel tidak mengubah keterbatasan. Bila vektor keadaan itu kompleks, tulis bagian real dan imajinernya; jika kedua lintasan real terbatas, lintasan kompleks ikut terbatas, bertentangan dengan hasil di atas.
+
+E3. Karena $A^k=\operatorname{diag}(1,1,(-1)^k,0)$ untuk $k\ge1$, semua lintasan terbatas. Pangkat matriks tidak konvergen sebab komponen ketiga berganti tanda. Sistem tidak stabil asimtotik karena lintasan dari $e_1$ tetap $e_1$, bukan menuju nol.
+
+E4. Matriks pendamping $C=\begin{pmatrix}5&-6\\1&0\end{pmatrix}$, polinomial karakteristik $(r-2)(r-3)$. Solusi $u_k=c_1 2^k+c_2 3^k$. Persamaan awal $c_1+c_2=1$, $2c_1+3c_2=4$ memberi $c_2=2$, $c_1=-1$. Maka $u_k=2\cdot3^k-2^k$.
+
+E5. Karena $C(\varphi,1)^T=\varphi(\varphi,1)^T$ dan $C(\psi,1)^T=\psi(\psi,1)^T$, ambil
+
+```math
+V=\begin{pmatrix}\varphi&\psi\\1&1\end{pmatrix},
+\qquad C=V\operatorname{diag}(\varphi,\psi)V^{-1}.
+```
+
+Dekomposisi keadaan awal $(1,0)^T$ adalah
+
+```math
+(1,0)^T=\frac1{\sqrt5}(\varphi,1)^T
+-\frac1{\sqrt5}(\psi,1)^T.
+```
+
+Maka
+
+```math
+(F_{k+1},F_k)^T
+=C^k(1,0)^T
+=\frac{\varphi^k}{\sqrt5}(\varphi,1)^T
+-\frac{\psi^k}{\sqrt5}(\psi,1)^T.
+```
+
+Komponen kedua memberikan rumus Binet $F_k=(\varphi^k-\psi^k)/\sqrt5$.
+
+E6. Kedua kolom berjumlah satu, semua entri positif. Jika $\pi=(s,1-s)^T$, persamaan tetap adalah $s=\frac35s+\frac15(1-s)=\frac25s+\frac15$, sehingga $s=1/3$ dan $\pi=(1/3,2/3)^T$. Jejak $7/5$ dan nilai eigen pertama satu, maka nilai lainnya $2/5$. Entri minimum $\varepsilon=1/5$, sehingga $\alpha=2/5$ dan faktor kontraksi $q=3/5$ (batas yang sah, tidak harus sama dengan modulus nilai eigen kedua).
+
+E7. Jika $z=x-y$, jumlah komponennya nol dan $Jz=0$. Dari dekomposisi, $Pz=(1-\alpha)Mz$. Karena $M$ stokastik kolom, $\|Mz\|_1\le\|z\|_1$. Jadi $\|Px-Py\|_1\le(1-\alpha)\|x-y\|_1$. Jika $\alpha=1$, semua entri $P$ sama dengan $1/m$ dan $P=J$, sehingga semua distribusi menjadi seragam dalam satu langkah.
+
+E8. Gunakan matriks
+
+```math
+P=\begin{pmatrix}0&1\\1&0\end{pmatrix}.
+```
+
+Distribusi stasioner unik adalah $(1/2,1/2)^T$. Namun $e_1$ dan $e_2$ saling dipertukarkan pada setiap langkah. Nilai eigen $-1$ berada di lingkaran satuan, semisederhana, sehingga tidak membuat pertumbuhan tak terbatas tetapi mencegah konvergensi pada modus tersebut.
+
+E9. Titik tetap memenuhi $(1/2)x_*=4$ pada komponen pertama dan $(4/3)y_*=2$ pada komponen kedua. Maka titik tetap $(8,3/2)^T$. Selisih awal $(-8,-1/2)^T$, jadi
+
+```math
+x_k=\begin{pmatrix}
+8-8\cdot2^{-k}\\
+3/2-(1/2)(-1/3)^k
+\end{pmatrix}.
+```
+
+Limit $(8,3/2)^T$.
+
+E10. Jika $\rho(A)\lt 1$, maka $1\notin\sigma(A)$ dan $I-A$ invertibel. Ada titik tetap unik $x_*=(I-A)^{-1}b$. Selisih memenuhi $x_k-x_*=A^k(x_0-x_*)$, yang menuju nol untuk setiap awal.
+
+Sebaliknya, jika semua lintasan menuju satu titik tetap $x_*$, selisih terhadap lintasan konstan dari $x_*$ menuju nol untuk setiap keadaan awal. Karena $x_0-x_*$ dapat berupa vektor apa pun, $A^kv\to0$ bagi setiap $v$. Teorema klasifikasi stabilitas memberi $\rho(A)\lt 1$. Invertibilitas $I-A$ saja hanya memberi keberadaan dan ketunggalan titik tetap; misalnya $A=2,b=0$ memiliki titik tetap tunggal nol, tetapi lintasan selain nol tumbuh tanpa batas.
+
+#### 10. Gerbang penguasaan dan sumber
+
+Sebelum melanjutkan, pastikan Anda mampu menjelaskan rumus pangkat matriks, stabilitas interior dan batas satuan, serta perbedaan antara keterbatasan dan konvergensi. Untuk rekurensi skalar, Anda perlu dapat menyusun matriks pendamping, menentukan akar karakteristik serta memakai kondisi awal.
+
+Untuk matriks Markov, periksa konvensi kolom, pelestarian massa, distribusi stasioner, kontraksi pada subruang jumlah nol, dan perbedaan antara positivitas, reducibilitas, serta periodisitas. Akhirnya, pahami bahwa titik tetap rekurensi afin berasal dari persamaan linear, sementara konvergensi menuju titik tetap merupakan pernyataan spektral tersendiri.
+
+**Kredit sumber.** Philip Korman, *Lectures on Linear Algebra and Its Applications*, manuskrip lengkap 20 Agustus 2023 (R5b), §6.6 hlm. cetak 244–253, [naskah resmi penulis](https://homepages.uc.edu/~kormanp/Text1.pdf), diperiksa lengkap. Naskah yang diunggah pengguna (R5a, 15 Agustus 2023) berakhir pada hlm. cetak 191; bab ini tidak diklaim telah dibaca dari berkas yang tidak memuatnya. Hlm. 244–245 mendasari rekurensi Fibonacci, pangkat matriks, dan klasifikasi spektral; hlm. 246–248 memberi matriks Markov stokastik kolom dan rekurensi afin; hlm. 251–253 memuat keluarga latihan Fibonacci, determinan tridiagonal, karakteristik Markov, Perron–Frobenius, konvergensi dan pelestarian massa. Hlm. 248–250 dan latihan terkait Gershgorin/Jacobi telah diperiksa tetapi pembuktian khusus keduanya diatur untuk bagian lanjutan. Latihan pemrograman di hlm. 252 tidak dikerjakan sebagai kode, karena domain ini terbatas pada matematika; bentuk rekurensi dan pembuktian matematis dipertahankan.
+
+Klasifikasi netral di hlm. 245 dijelaskan kembali dengan syarat semisederhana pada modulus satu, termasuk noncontoh blok Jordan. Pembuktian hlm. 247 tentang modulus nilai eigen ditulis dengan perlakuan eksplisit terhadap vektor kompleks, dan diperluas menjadi kontraksi pada subruang jumlah nol. Teorema Perron–Frobenius untuk matriks positif, diminta pada latihan hlm. 252, dibuktikan secara matematis, bukan hanya dinyatakan. Materi tidak bergantung pada komputasi atau pengukuran numerik. Seluruh contoh dan latihan disusun ulang secara orisinal.
+
+### Bab 12.1 C — Gershgorin, iterasi Jacobi, norma dan eksponensial matriks
+
+**Prasyarat:** nilai eigen, Jordan, rekursi afin, matriks positif definit, norma vektor dan turunan eksponensial skalar.
+
+#### 10. Cakram Gershgorin dan dominasi diagonal
+
+Kita sudah mengetahui bahwa nilai eigen menentukan banyak sifat transformasi linear. Tetapi menentukan semua akar polinomial karakteristik dapat menjadi pekerjaan panjang. Adakah informasi yang dapat diperoleh hanya dengan membaca entri matriks?
+
+##### Definisi cakram
+
+Untuk matriks persegi $A=(a_{ij})\in\mathbb C^{n\times n}$, definisikan jari-jari baris ke-$i$:
+
+```math
+r_i=\sum_{j\ne i}|a_{ij}|.
+```
+
+Cakram Gershgorin ke-$i$ adalah
+
+```math
+G_i=\{z\in\mathbb C:|z-a_{ii}|\le r_i\}.
+```
+
+*Cakram* di sini berarti seluruh daerah berbentuk lingkaran **beserta bagian dalam dan batasnya**. Pusatnya adalah $a_{ii}$, bukan selalu titik pada sumbu real jika matriks kompleks.
+
+Nama Gershgorin menghormati matematikawan Semyon Gershgorin. *Dominasi* berakar pada Latin *dominari*, menguasai. Di sini entri diagonal disebut mendominasi jika besarnya mengalahkan jumlah besar entri lain pada baris.
+
+##### Teorema dan bukti
+
+Setiap nilai eigen $\lambda$ dari $A$ terletak dalam setidaknya satu $G_i$.
+
+Pilih vektor eigen $x\ne0$ dengan $Ax=\lambda x$. Di antara semua komponen $x$, pilih indeks $k$ yang mempunyai nilai mutlak terbesar.
+
+```math
+|x_k|=\max_{1\le j\le n}|x_j|\gt 0.
+```
+
+Baris ke-$k$ dari persamaan eigen adalah
+
+```math
+a_{kk}x_k+\sum_{j\ne k}a_{kj}x_j=\lambda x_k.
+```
+
+Pindahkan suku diagonal ke kanan dan ambil modulus.
+
+```math
+|\lambda-a_{kk}|\ |x_k|
+=\left|\sum_{j\ne k}a_{kj}x_j\right|
+\le\sum_{j\ne k}|a_{kj}|\ |x_j|.
+```
+
+Karena $|x_j|\le|x_k|$, kita boleh membagi dengan $|x_k|$ yang positif.
+
+```math
+|\lambda-a_{kk}|\le\sum_{j\ne k}|a_{kj}|=r_k.
+```
+
+Maka $\lambda\in G_k$. Selesai.
+
+Pemilihan komponen terbesar merupakan langkah kunci. Jika kita memilih komponen sembarang, pembagian mungkin tidak terdefinisi, atau rasio komponen lainnya justru lebih besar dari satu.
+
+Teorema hanya memberi **lokasi yang mungkin**, bukan nilai eigen secara eksak. Satu cakram bisa kosong dari nilai eigen, dan beberapa cakram dapat bertumpang tindih. Teorema dasar ini tidak memberikan satu nilai eigen per cakram.
+
+Teorema dapat diterapkan pula pada $A^T$, yang mempunyai polinomial karakteristik sama. Hasilnya ialah cakram kolom dengan jari-jari $\sum_{j\ne i}|a_{ji}|$. Spektrum berada pada irisan antara gabungan cakram baris dan gabungan cakram kolom. Tidak berarti setiap nilai eigen harus berada dalam semua cakram.
+
+##### Contoh lokasi
+
+```math
+A=\begin{bmatrix}4&-1&1\\0&-3&2\\0&0&1\end{bmatrix}.
+```
+
+Cakramnya berpusat di $4,-3,1$ dengan jari-jari $2,2,0$. Nilai eigen yang sebenarnya $4,-3,1$, karena matriks segitiga.
+
+Cakram pertama tidak memuat nol sebab pusatnya berjarak empat dari nol dan jari-jarinya dua. Cakram kedua juga tidak memuat nol. Cakram ketiga hanya titik $1$. Kita dapat menyimpulkan invertibilitas tanpa menghitung determinan.
+
+##### Dominasi diagonal ketat
+
+Definisikan dominasi diagonal baris ketat dengan syarat
+
+```math
+|a_{ii}|\gt \sum_{j\ne i}|a_{ij}|
+\quad\text{untuk setiap }i.
+```
+
+Nol tidak berada dalam cakram mana pun. Maka nol bukan nilai eigen, sehingga $A$ invertibel.
+
+Mengganti tanda ketat menjadi tidak ketat tidak cukup. Matriks
+
+```math
+B=\begin{bmatrix}1&-1\\-1&1\end{bmatrix}
+```
+
+memenuhi kesamaan pada kedua baris, tetapi $B(1,1)^T=0$. Dominasi ketat adalah syarat cukup, bukan perlu. Matriks invertibel $\begin{bmatrix}0&1\\1&0\end{bmatrix}$ bahkan memiliki diagonal nol.
+
+##### Matriks simetris dengan diagonal positif
+
+Jika $A$ real simetris, semua nilai eigennya real. Jika tambahan $a_{ii}\gt r_i$ untuk semua $i$, setiap cakram berada di sebelah kanan garis real bagian nol.
+
+Lebih tepat, dari $\lambda\in G_i$ dan $\lambda$ real diperoleh
+
+```math
+\lambda\ge a_{ii}-r_i\gt 0.
+```
+
+Dengan teorema spektral, $A$ positif definit. Kita bahkan memiliki estimasi
+
+```math
+\min_i(a_{ii}-r_i)\le\lambda_{\min}(A)
+\le\lambda_{\max}(A)\le\max_i(a_{ii}+r_i).
+```
+
+Contoh:
+
+```math
+S=\begin{bmatrix}5&-2&0\\-2&6&1\\0&1&3\end{bmatrix}.
+```
+
+Jari-jari barisnya $2,3,1$. Setiap nilai eigen berada di interval gabungan $[3,7]\cup[3,9]\cup[2,4]$; akibatnya $2\le\lambda\le9$ dan $S$ positif definit.
+
+Syarat simetri penting untuk kesimpulan spektral tersebut. Matriks nonsimetris bisa memiliki nilai eigen kompleks. Jangan menyamakan cakram yang jauh dari nol dengan bukti positif definit melalui teorema spektral.
+
+#### 11. Iterasi Jacobi: titik tetap, konvergensi dan kesalahan
+
+*Iterasi* berasal dari Latin *iterare*, mengulangi. Metode Jacobi, dinamai menurut Carl Gustav Jacob Jacobi, mencoba memperoleh solusi sistem dengan rangkaian pendekatan berulang.
+
+Misalkan $Ax=b$ dengan diagonal $A$ tidak nol. Pisahkan matriks sebagai
+
+```math
+A=D+L+U,
+```
+
+dengan $D$ diagonal, $L$ bagian segitiga bawah ketat dan $U$ bagian segitiga atas ketat. Tanda entri $L,U$ tetap tanda asli dari $A$.
+
+Persamaan sistem dapat ditulis
+
+```math
+Dx=b-(L+U)x.
+```
+
+Kalikan dengan $D^{-1}$.
+
+```math
+x=-D^{-1}(L+U)x+D^{-1}b.
+```
+
+Ini persamaan titik tetap. Definisikan matriks iterasi $C=-D^{-1}(L+U)$ dan vektor $d=D^{-1}b$. Dari tebakan awal $x^{(0)}$, lakukan
+
+```math
+x^{(k+1)}=Cx^{(k)}+d.
+```
+
+Dalam komponen:
+
+```math
+x_i^{(k+1)}
+=\frac{b_i-\sum_{j\ne i}a_{ij}x_j^{(k)}}{a_{ii}}.
+```
+
+Semua komponen baru menggunakan vektor lama yang sama. Bila kita langsung menggunakan komponen yang baru diperbarui, metode tersebut menjadi metode lain, yaitu Gauss–Seidel.
+
+##### Contoh dengan dua variabel
+
+```math
+A=\begin{bmatrix}5&-2\\1&4\end{bmatrix},
+\qquad b=\begin{bmatrix}8\\6\end{bmatrix}.
+```
+
+Maka
+
+```math
+C=\begin{bmatrix}0&2/5\\-1/4&0\end{bmatrix},
+\qquad d=\begin{bmatrix}8/5\\3/2\end{bmatrix}.
+```
+
+Mulai dari nol, lakukan pengulangan.
+
+```math
+x^{(1)}=(8/5,3/2)^T,
+\quad x^{(2)}=(11/5,11/10)^T,
+\quad x^{(3)}=(51/25,19/20)^T.
+```
+
+Solusi eksaknya $(2,1)^T$, karena $5(2)-2(1)=8$ dan $2+4(1)=6$. Pendekatan tidak perlu bergerak monoton menuju solusi pada setiap koordinat.
+
+##### Mengapa konvergensi bergantung pada spektrum?
+
+Jika $x_*$ memenuhi sistem, ia juga titik tetap iterasi. Kurangkan persamaan titik tetap dari persamaan iterasi untuk memperoleh kesalahan $e^{(k)}=x^{(k)}-x_*$.
+
+```math
+e^{(k+1)}=Ce^{(k)},\qquad e^{(k)}=C^ke^{(0)}.
+```
+
+Definisikan radius spektral (*spectral radius*):
+
+```math
+\rho(C)=\max\{|\lambda|:\lambda\text{ nilai eigen }C\}.
+```
+
+Jika $\rho(C)\lt 1$, hasil Jordan dari bab sebelumnya menjamin $C^k\to0$. Maka semua tebakan awal konvergen ke solusi. Bahkan $I-C=D^{-1}A$ invertibel, sebab $1$ bukan nilai eigen $C$.
+
+Sebaliknya, jika semua tebakan konvergen ke solusi yang sama, selisih dua iterasi adalah $C^k$ kali selisih awal. Dengan memilih basis standar sebagai selisih, setiap kolom $C^k$ harus menuju nol. Dalam ruang kompleks hal ini juga berarti $C^kz\to0$ untuk setiap $z$. Jika ada vektor eigen dengan nilai eigen modulus minimal satu, $C^kz=\lambda^kz$ tidak menuju nol. Kontradiksi.
+
+Jadi konvergensi global ke satu titik tetap ekuivalen dengan $\rho(C)\lt 1$. Pernyataan ini tidak mengatakan semua tebakan divergen ketika syarat gagal; tebakan yang sudah tepat selalu tetap, dan sebagian arah bisa tetap menyusut.
+
+##### Syarat cukup dari dominasi diagonal
+
+Matriks $C$ berpusat di nol pada seluruh cakram Gershgorin, karena diagonalnya nol. Jari-jarinya
+
+```math
+r_i(C)=\frac{\sum_{j\ne i}|a_{ij}|}{|a_{ii}|}.
+```
+
+Jika $A$ dominan diagonal ketat, setiap jari-jari kurang dari satu. Maka $\rho(C)\lt 1$.
+
+Dominasi tidak perlu. Contoh $A=\begin{bmatrix}1&2\\1/8&1\end{bmatrix}$ tidak dominan pada baris pertama, tetapi matriks iterasinya memiliki kuadrat $(1/4)I$, sehingga $\rho(C)=1/2$.
+
+Positif definit saja juga tidak cukup. Ambil
+
+```math
+A=\begin{bmatrix}
+1&3/4&3/4\\3/4&1&3/4\\3/4&3/4&1
+\end{bmatrix}.
+```
+
+Matriks ini sama dengan $(1/4)I+(3/4)\mathbf1\mathbf1^T$. Nilai eigen di arah $\mathbf1$ adalah $5/2$, dan pada komplemen ortogonal adalah $1/4$. Maka positif definit.
+
+Tetapi $D=I$ dan $C=I-A$. Pada arah $\mathbf1$ nilai eigennya $-3/2$. Dengan $b=0$ dan tebakan awal $\mathbf1$, iterasi menjadi $(-3/2)^k\mathbf1$, divergen.
+
+##### Estimasi kesalahan dan residual
+
+Untuk vektor $x$, definisikan norma maksimum $\|x\|_\infty=\max_i|x_i|$. Ketaksamaan segitiga memberikan
+
+```math
+\|Cx\|_\infty\le q\|x\|_\infty,\qquad
+q=\max_i\sum_j|c_{ij}|.
+```
+
+Jika $q\lt 1$, pengulangan memberi batas *a priori* (sebelum melihat hasil iterasi):
+
+```math
+\|e^{(k)}\|_\infty\le q^k\|e^{(0)}\|_\infty.
+```
+
+Biasanya solusi belum diketahui. Kita dapat menggunakan perubahan antarlangkah. Tuliskan $\delta_k=x^{(k+1)}-x^{(k)}$. Karena $\delta_{k+1}=C\delta_k$, sisa menuju limit merupakan jumlah perubahan setelah langkah $k$.
+
+```math
+\|x_*-x^{(k)}\|_\infty
+\le\frac{\|\delta_k\|_\infty}{1-q}.
+```
+
+Ini mengikuti dengan menjumlahkan batas deret geometri, yang sudah kita pelajari di Precalculus. Ini estimasi *a posteriori*, setelah melihat langkah.
+
+Residual sistem berbeda dari kesalahan solusi:
+
+```math
+r^{(k)}=b-Ax^{(k)}=-Ae^{(k)},
+\qquad \delta_k=D^{-1}r^{(k)}.
+```
+
+Residual nol berarti solusi eksak. Residual kecil tidak otomatis berarti kesalahan kecil, karena sensitivitas $A^{-1}$ ikut berpengaruh. Pada dominasi ketat, batas perubahan di atas merupakan sertifikat kesalahan yang lebih eksplisit.
+
+Dalam aritmetika yang mengalami pembulatan, jika setiap langkah ditambah gangguan $w_k$ dengan $\|w_k\|_\infty\le\eta$, maka $\|e_{k+1}\|_\infty\le q\|e_k\|_\infty+\eta$. Iterasi batas memberi
+
+```math
+\|e_k\|_\infty\le q^k\|e_0\|_\infty
++\eta\frac{1-q^k}{1-q}.
+```
+
+Gangguan terbatas memberi batas akhir, bukan jaminan bahwa kesalahan hilang sama sekali. Tidak perlu menulis program untuk memahami bukti ini.
+
+#### 12. Norma Frobenius dan norma terinduksi
+
+*Norma* berasal dari Latin *norma*, alat atau patokan pengukur. Dalam ruang matriks, terdapat berbagai patokan yang sah.
+
+Norma Frobenius, dinamai menurut Ferdinand Georg Frobenius, didefinisikan untuk $A\in\mathbb C^{m\times n}$ sebagai
+
+```math
+\|A\|_F=\sqrt{\sum_{i=1}^m\sum_{j=1}^n|a_{ij}|^2}.
+```
+
+Ini sama dengan norma Euclid dari daftar seluruh entri. Karena itu positif kecuali matriks nol, homogen terhadap skalar, dan memenuhi ketaksamaan segitiga. Bukti segitiga: anggap entri sebagai koordinat vektor dan gunakan Cauchy–Schwarz.
+
+```math
+\|A+B\|_F^2\le\|A\|_F^2+
+2\|A\|_F\|B\|_F+\|B\|_F^2.
+```
+
+##### Aksi matriks dan submultiplikativitas
+
+Untuk setiap baris $a_i$, Cauchy–Schwarz memberi
+
+```math
+|(Ax)_i|^2\le
+\left(\sum_j|a_{ij}|^2\right)\|x\|_2^2.
+```
+
+Jumlahkan semua baris:
+
+```math
+\|Ax\|_2\le\|A\|_F\|x\|_2.
+```
+
+Jika $B$ mempunyai kolom $b_j$, maka $AB$ mempunyai kolom $Ab_j$. Terapkan estimasi pada setiap kolom.
+
+```math
+\|AB\|_F^2=\sum_j\|Ab_j\|_2^2
+\le\|A\|_F^2\sum_j\|b_j\|_2^2
+=\|A\|_F^2\|B\|_F^2.
+```
+
+Jadi $\|AB\|_F\le\|A\|_F\|B\|_F$, disebut submultiplikativitas. Ini batas, bukan kesamaan umum.
+
+##### Norma terinduksi
+
+Untuk norma Euclid, definisikan
+
+```math
+\|A\|_2=\sup_{x\ne0}\frac{\|Ax\|_2}{\|x\|_2}.
+```
+
+Ini disebut norma operator terinduksi: kita mengukur perubahan terbesar pada panjang vektor. Melalui SVD, nilai ini sama dengan nilai singular terbesar, sedangkan Frobenius sama dengan akar jumlah kuadrat semua nilai singular.
+
+Dari definisi dan Cauchy–Schwarz:
+
+```math
+\|A\|_2\le\|A\|_F.
+```
+
+Pada matriks persegi $n\times n$,
+
+```math
+\|I\|_2=1,\qquad \|I\|_F=\sqrt n.
+```
+
+Ini perbedaan yang penting. Untuk $n\gt 1$, norma Frobenius tidak dapat menjadi norma operator yang terinduksi oleh satu norma vektor pada ruang domain/kodomain yang sama, karena setiap norma operator semacam itu harus menilai identitas sebesar satu.
+
+Norma maksimum terinduksi adalah
+
+```math
+\|A\|_\infty=\max_i\sum_j|a_{ij}|.
+```
+
+Batas atas mengikuti segitiga. Kesamaan dicapai dengan memilih $x_j$ yang fasenya mengimbangi entri baris maksimum (untuk entri nol pilih fase sembarang), sehingga semua hasil kali pada baris itu menjadi bilangan real tak negatif. Norma satu terinduksi serupa, dengan jumlah modulus kolom maksimum; batas atas dari penjumlahan kolom dan kesamaan dari vektor basis kolom maksimum.
+
+Untuk setiap norma terinduksi, submultiplikativitas mengikuti langsung dari menerapkan dua operator berturut-turut. Nilai eigen $\lambda$ memenuhi $|\lambda|\le\|A\|$ karena $Ax=\lambda x$ untuk $x\ne0$.
+
+##### Batas pangkat untuk matriks diagonalizable
+
+Jika $A=PDP^{-1}$, maka $A^k=PD^kP^{-1}$. Dengan norma Frobenius,
+
+```math
+\|D^k\|_F
+=\sqrt{\sum_i|\lambda_i|^{2k}}
+\le\sqrt n\,\rho(A)^k \quad(k\ge1).
+```
+
+Jadi $\|A^k\|_F\le\|P\|_F\|P^{-1}\|_F\sqrt n\,\rho(A)^k$. Untuk $k=0$ gunakan $\|I\|_F=\sqrt n$ secara langsung. Batas khusus diagonalizable ini tidak boleh disalin tanpa syarat ke matriks Jordan nontrivial. Misalnya blok $\begin{bmatrix}1&1\\0&1\end{bmatrix}$ memiliki radius satu tetapi pangkatnya mengandung $k$ yang tak terbatas.
+
+##### Koreksi estimasi eksponensial
+
+Bab berikut mendefinisikan aksi eksponensial matriks dari Jordan tanpa deret tak hingga. Kita kelak akan membuktikan di Kalkulus II bahwa aksi itu juga dapat dinyatakan dengan deret pangkat.
+
+Jika kita memakai representasi deret tersebut, norma terinduksi memenuhi estimasi $\|e^A\|_2\le e^{\|A\|_2}$, karena suku konstanta $I$ mempunyai norma satu.
+
+Namun jika memakai norma Frobenius, pernyataan $\|e^A\|_F\le e^{\|A\|_F}$ salah untuk $n\gt 1$. Ambil $A=0$, maka sisi kiri $\sqrt n$ dan sisi kanan $1$.
+
+Batas benar yang diperoleh melalui deret kelak adalah
+
+```math
+\|e^A\|_F\le\sqrt n+e^{\|A\|_F}-1.
+```
+
+Ini memperhitungkan suku $k=0$ secara terpisah dan memakai submultiplikativitas untuk $k\ge1$. Kita mencatat estimasi tersebut sebagai konsekuensi representasi deret yang akan dibuktikan, bukan mengasumsikan hasil analisis konvergensi yang belum diajarkan.
+
+Untuk matriks nilpoten, jumlah berhenti sehingga bukti langsung hingga sudah berlaku sekarang:
+
+```math
+N^r=0\quad\Longrightarrow\quad
+\left\|\sum_{k=0}^{r-1}\frac{N^k}{k!}\right\|_F
+\le\sqrt n+\sum_{k=1}^{r-1}\frac{\|N\|_F^k}{k!}.
+```
+
+#### 13. Aksi eksponensial diagonal dan Jordan
+
+Tujuan bagian ini terbatas: menggunakan hasil aljabar Jordan untuk membangun solusi sistem koefisien konstan melalui eksponensial skalar dan polinomial hingga. Teori umum deret matriks dan metode ODE yang lebih luas disimpan untuk Kalkulus II.
+
+Persamaan skalar $y'=\lambda y$ dengan $y(0)=y_0$ diselesaikan oleh $y(t)=e^{\lambda t}y_0$. Jika persamaan menjadi vektor,
+
+```math
+x'(t)=Ax(t),\qquad x(0)=x_0,
+```
+
+kita menginginkan aksi matriks $E_A(t)$ yang menghasilkan solusi lewat perkalian $E_A(t)x_0$. Huruf *eksponensial* berakar pada istilah *exponent*, dari Latin *exponere*, menyatakan atau meletakkan di luar.
+
+##### Matriks diagonal
+
+Untuk $D=\operatorname{diag}(\lambda_1,\dots,\lambda_n)$, definisikan
+
+```math
+E_D(t)=\operatorname{diag}(e^{\lambda_1t},\dots,e^{\lambda_nt}).
+```
+
+Setiap koordinat berkembang menurut persamaan skalarnya. Jika $A=PDP^{-1}$, gunakan
+
+```math
+E_A(t)=PE_D(t)P^{-1}.
+```
+
+Turunan terhadap $t$ langsung memberi $E_A'(t)=AE_A(t)$ dan $E_A(0)=I$.
+
+##### Nilpoten: polinomial hingga
+
+Jika $N^r=0$, definisikan
+
+```math
+F_N(t)=I+tN+\frac{t^2N^2}{2!}
++\cdots+\frac{t^{r-1}N^{r-1}}{(r-1)!}.
+```
+
+Diferensiasikan **jumlah hingga**:
+
+```math
+F_N'(t)=N+tN^2+\cdots+
+\frac{t^{r-2}N^{r-1}}{(r-2)!}=NF_N(t).
+```
+
+Untuk $r=1$, $N=0$ dan kedua sisi nol. Suku terakhir pada $NF_N$ mengandung $N^r=0$, sehingga hilang. Demikian pula $F_N(0)=I$.
+
+Contoh orisinal:
+
+```math
+N=\begin{bmatrix}0&2&1\\0&0&3\\0&0&0\end{bmatrix},
+\quad
+N^2=\begin{bmatrix}0&0&6\\0&0&0\\0&0&0\end{bmatrix}.
+```
+
+Karena $N^3=0$,
+
+```math
+F_N(t)=\begin{bmatrix}1&2t&t+3t^2\\0&1&3t\\0&0&1\end{bmatrix}.
+```
+
+Tidak ada deret tak hingga yang perlu diringkas. Semua suku pangkat mulai tiga identik nol.
+
+##### Blok Jordan
+
+Untuk $J=\lambda I+N$ dengan $N^r=0$, letakkan
+
+```math
+E_J(t)=e^{\lambda t}F_N(t).
+```
+
+Aturan turunan produk memberi
+
+```math
+E_J'(t)=\lambda e^{\lambda t}F_N(t)+
+e^{\lambda t}NF_N(t)=JE_J(t).
+```
+
+Untuk blok Jordan berukuran dua dengan diagonal $-3$ dan superdiagonal $1$:
+
+```math
+E_J(t)=e^{-3t}\begin{bmatrix}1&t\\0&1\end{bmatrix}.
+```
+
+Jika masukan awal $(2,4)^T$, keluaran menjadi $e^{-3t}(2+4t,4)^T$. Faktor polinomial muncul karena vektor kedua adalah vektor eigen tergeneralisasi, bukan vektor eigen biasa.
+
+Secara umum jika $v_1,\dots,v_r$ adalah rantai Jordan dengan $Nv_1=0$, $Nv_j=v_{j-1}$, aksi pada $v_j$ adalah
+
+```math
+E_A(t)v_j=e^{\lambda t}
+\sum_{k=0}^{j-1}\frac{t^k}{k!}v_{j-k}.
+```
+
+Di sini $N$ dipahami sebagai $A-\lambda I$ pada subruang rantai. Rumus mengikuti karena setiap perkalian dengan $N$ bergerak satu tingkat ke bawah rantai.
+
+##### Komposisi waktu dan invers
+
+Untuk polinomial nilpoten, kalikan $F_N(t)F_N(s)$. Suku yang menyumbang pangkat $N^\ell$ untuk $\ell\lt r$ memiliki koefisien
+
+```math
+\sum_{j=0}^{\ell}\frac{t^js^{\ell-j}}{j!(\ell-j)!}
+=\frac{(t+s)^\ell}{\ell!}.
+```
+
+Semua pangkat lebih tinggi hilang. Jadi $F_N(t)F_N(s)=F_N(t+s)$ oleh teorema binomial hingga. Eksponensial skalar memberi hal yang sama untuk $E_J$.
+
+Jika $A=PJP^{-1}$ dengan $J$ diagonal blok Jordan atas $\mathbb C$, definisikan $E_A(t)=PE_J(t)P^{-1}$, dengan setiap blok dihitung sendiri. Dengan demikian
+
+```math
+E_A(0)=I,\qquad
+E_A(t+s)=E_A(t)E_A(s),\qquad E_A(-t)=E_A(t)^{-1}.
+```
+
+Setiap blok juga komutatif dengan blok $J$ sendiri, sehingga $AE_A(t)=E_A(t)A$.
+
+##### Verifikasi dan ketunggalan masalah nilai awal
+
+Kita sudah membangun $E_A$ secara hingga untuk setiap matriks kompleks persegi melalui Jordan. Jika $x(t)=E_A(t)x_0$, persamaan dan nilai awal dipenuhi.
+
+Jika $y(t)$ solusi terdiferensialkan lain dengan nilai awal yang sama, turunkan hasil kali berikut:
+
+```math
+\frac{d}{dt}\bigl(E_A(-t)y(t)\bigr)
+=-AE_A(-t)y(t)+E_A(-t)Ay(t)=0.
+```
+
+Karena komutasi, kedua suku saling menghapus. Fungsi itu konstan dan nilainya pada nol adalah $x_0$. Maka $y(t)=E_A(t)x_0$.
+
+Bukti ini juga menunjukkan konstruksi tidak bergantung pada pilihan basis Jordan: dua aksi yang memenuhi kondisi harus sama pada setiap vektor awal.
+
+Sekarang notasi $e^{tA}$ dapat digunakan untuk $E_A(t)$. Bentuk deret tak hingga akan dibuktikan di Kalkulus II.
+
+##### Matriks real dengan nilai eigen kompleks
+
+Jika $A$ real dan $z(t)$ solusi kompleks, tulis $z=u+iv$. Dari $z'=Az$ mengikuti $u'=Au$ dan $v'=Av$. **Seluruh** fungsi $z(t)$ harus diambil bagian real atau imajinernya, bukan hanya bagian vektor eigen.
+
+Untuk $\lambda=a+ib$, fungsi skalar kompleks pada waktu real didefinisikan
+
+```math
+e^{\lambda t}=e^{at}(\cos bt+i\sin bt).
+```
+
+Aturan turunan membuktikan bahwa turunannya $\lambda e^{\lambda t}$, tanpa deret.
+
+Contoh:
+
+```math
+A=\begin{bmatrix}-1&-2\\2&-1\end{bmatrix},
+\qquad E_A(t)=e^{-t}\begin{bmatrix}
+\cos2t&-\sin2t\\
+\sin2t&\cos2t
+\end{bmatrix}.
+```
+
+Periksa nilai awal dan turunan langsung. Jika $\lambda=-1+2i$ dengan vektor eigen $(1,-i)^T$, bagian real dari $e^{\lambda t}(1,-i)^T$ adalah $e^{-t}(\cos2t,\sin2t)^T$. Ini solusi real dengan keadaan awal $(1,0)^T$.
+
+Untuk matriks real dan masukan real, konstruksi Jordan kompleks tetap menghasilkan nilai real: konjugat solusi juga memenuhi sistem dan keadaan awal sama, sehingga ketunggalan memaksa solusi sama dengan konjugatnya.
+
+##### Identitas hingga tambahan
+
+Dari Jordan, eigenvalues $E_A(t)$ ialah $e^{\lambda_i t}$ dengan multiplicitas diagonal. Maka
+
+```math
+\det E_A(t)=e^{t\operatorname{tr}A}.
+```
+
+Jika $A$ simetris real, diagonalitas ortogonal memberi $E_A(t)$ simetris positif definit untuk semua $t$ real, karena eksponensial setiap nilai eigen real positif.
+
+Jika $A^T=-A$, turunkan $E_A(t)^TE_A(t)$:
+
+```math
+(E_A^TE_A)'=E_A^T(A^T+A)E_A=0.
+```
+
+Nilai awal identitas, maka $E_A^TE_A=I$. Oleh karena itu aksi mempertahankan norma Euclid.
+
+Jika $AB=BA$, $B$ komutatif dengan $E_A(t)$: turunkan $E_A(-t)BE_A(t)$ dan gunakan $AB=BA$, sehingga ekspresi konstan sama dengan $B$. Aturan produk membuktikan bahwa $E_A(t)E_B(t)$ memiliki turunan $(A+B)E_A(t)E_B(t)$ dan nilai awal identitas. Oleh ketunggalan,
+
+```math
+E_{A+B}(t)=E_A(t)E_B(t).
+```
+
+Tanpa komutasi, identitas itu tidak berlaku umum. Misalkan $A=\begin{bmatrix}0&1\\0&0\end{bmatrix}$ dan $B=A^T$. Kedua nilpoten berkuadrat nol, sehingga $E_A(t)E_B(t)$ memiliki diagonal $(1+t^2,1)$. Tetapi $A+B$ simetris dan vektor $(1,1)^T,(1,-1)^T$ adalah eigenvektor dengan nilai eigen $1,-1$. Eksponensialnya mempunyai kedua entri diagonal sama dengan $(e^t+e^{-t})/2$. Untuk $t=1$ diagonal berbeda, sehingga tidak sama.
+
+##### Jembatan ke Kalkulus II
+
+Kita telah membuktikan konstruksi Jordan hingga, komposisi waktu, invers dan ketunggalan masalah koefisien konstan homogen. Belum dibuktikan representasi deret pangkat umum, izin mendiferensiasikan deret, konvergensi mutlak produk deret atau sistem dengan koefisien bergantung waktu dan gaya luar. Pembahasan tersebut tetap menjadi bagian kalkulus lanjut.
+
+#### Latihan bertahap
+
+##### A. Cakram dan dominasi diagonal
+
+1. Cari pusat dan jari-jari cakram baris untuk $\begin{bmatrix}3&2\\-1&-4\end{bmatrix}$.
+2. Apakah cakram nomor 1 memuat nol? Apa kesimpulan invertibilitas?
+3. Cari cakram kolom untuk matriks nomor 1.
+4. Cari cakram baris untuk $\begin{bmatrix}2+i&1\\2i&3-i\end{bmatrix}$.
+5. Cari cakram baris untuk $\operatorname{diag}(2,-5,0)$.
+6. Buktikan teorema Gershgorin untuk satu matriks ukuran satu.
+7. Jika setiap baris memenuhi $|a_{ii}|\ge r_i+2$, berikan batas bawah modulus setiap nilai eigen.
+8. Berikan contoh matriks dominan diagonal tidak ketat tetapi singular.
+9. Berikan contoh matriks invertibel yang tidak dominan diagonal ketat.
+10. Apakah $\begin{bmatrix}4&2\\2&3\end{bmatrix}$ positif definit melalui Gershgorin?
+11. Berikan interval yang memuat seluruh nilai eigen $\begin{bmatrix}6&-1&0\\-1&4&2\\0&2&5\end{bmatrix}$.
+12. Berikan contoh matriks simetris positif definit yang tidak dominan diagonal ketat.
+13. Buktikan dominasi diagonal ketat kolom cukup untuk invertibilitas.
+14. Apakah masing-masing cakram harus memuat satu nilai eigen? Uji $\begin{bmatrix}0&4\\1&0\end{bmatrix}$.
+
+##### B. Jacobi
+
+15. Turunkan matriks Jacobi dan vektor konstanta untuk $A=\begin{bmatrix}4&1\\-2&5\end{bmatrix}$ dan $b=(6,8)^T$.
+16. Hitung dua iterasi pertama nomor 15 dari tebakan nol.
+17. Hitung solusi eksak nomor 15.
+18. Tentukan $q=\|C\|_\infty$ dan buktikan konvergensi.
+19. Untuk nomor 15, dengan tebakan awal nol, berikan batas kesalahan maksimum setelah tiga iterasi.
+20. Hitung residual setelah satu iterasi nomor 15.
+21. Gunakan perubahan antara iterasi pertama dan kedua nomor 16 untuk estimasi kesalahan a posteriori iterasi pertama.
+22. Untuk $A=\begin{bmatrix}1&8\\1/32&1\end{bmatrix}$, tentukan apakah Jacobi konvergen untuk semua tebakan. Gunakan $C^2$.
+23. Untuk $A=\begin{bmatrix}1&2\\2&1\end{bmatrix}$ dan $b=0$, berikan tebakan awal yang divergen dan yang tetap.
+24. Jika suatu $A$ memiliki entri diagonal nol, apakah formula Jacobi yang diberikan terdefinisi?
+25. Buktikan SPD tidak menjamin konvergensi Jacobi dengan matriks tiga kali tiga berentri diagonal $1$ dan seluruh entri luar diagonal $2/3$.
+26. Untuk matriks nomor 25 dengan $b=0$, tentukan iterasi dari tebakan awal $\mathbf1$.
+27. Tuliskan formula Jacobi dari varian matriks Hilbert ukuran tiga dengan entri $h_{ij}=1/(i+j)$ untuk sembarang $b=(u,v,w)^T$. Tidak perlu menyimpulkan konvergensi.
+28. Jika $q=1/4$, $\|e_0\|_\infty=8$ dan gangguan setiap langkah paling besar $1/100$, berikan batas saat $k=3$.
+29. Apakah residual nol pada suatu langkah berarti solusi eksak? Jelaskan perbedaan jika sistem singular.
+
+##### C. Norma
+
+30. Cari Frobenius dari $\begin{bmatrix}2&-3\\0&6\end{bmatrix}$.
+31. Cari norma maksimum terinduksi matriks nomor 30.
+32. Cari norma satu terinduksi matriks nomor 30.
+33. Cari norma Euclid terinduksi dan Frobenius dari $\operatorname{diag}(-2,5,1)$.
+34. Cari kedua norma tersebut untuk identitas ukuran empat.
+35. Tunjukkan submultiplikativitas Frobenius dapat ketat dengan dua identitas ukuran dua.
+36. Buktikan $|a_{ij}|\le\|A\|_F$.
+37. Jika $Ax=\lambda x$ dengan $x\ne0$, buktikan $|\lambda|\le\|A\|_F$.
+38. Jika $A=PDP^{-1}$ dan $\rho(A)=1/2$, beri batas $\|A^k\|_F$ untuk $k\ge1$ dalam $\|P\|_F,\|P^{-1}\|_F$ dan $n$.
+39. Mengapa batas nomor 38 tidak langsung berlaku untuk blok Jordan $\begin{bmatrix}1/2&1\\0&1/2\end{bmatrix}$?
+40. Berikan kontra contoh $\|e^A\|_F\le e^{\|A\|_F}$ pada ukuran tiga.
+
+##### D. Eksponensial melalui aljabar hingga
+
+41. Cari $E_D(t)$ untuk $D=\operatorname{diag}(2,-1,0)$.
+42. Cari $F_N(t)$ untuk $N=\begin{bmatrix}0&4\\0&0\end{bmatrix}$.
+43. Cari $E_J(t)$ untuk $J=\begin{bmatrix}3&1\\0&3\end{bmatrix}$.
+44. Cari $E_A(t)$ untuk $A=\begin{bmatrix}1&2&0\\0&1&3\\0&0&1\end{bmatrix}$.
+45. Gunakan nomor 44 untuk menyelesaikan keadaan awal $(0,0,1)^T$.
+46. Buktikan $F_N(t)^{-1}=F_N(-t)$ apabila $N^2=0$ dengan perkalian langsung.
+47. Jika $J$ blok Jordan ukuran tiga dengan nilai eigen $-2$, tuliskan aksi $E_J(t)e_3$.
+48. Cari determinan $E_A(t)$ untuk $A$ di nomor 44.
+49. Cari $E_A(t)$ untuk $A=\begin{bmatrix}0&-3\\3&0\end{bmatrix}$.
+50. Verifikasi bahwa solusi nomor 49 dengan masukan $(2,0)^T$ mempertahankan norma Euclid.
+51. Jika $A$ simetris real dengan nilai eigen $-1,0,2$, berikan nilai eigen $E_A(t)$ dan jelaskan definiteness.
+52. Untuk $A=\begin{bmatrix}0&1\\0&0\end{bmatrix}$ dan $B=2A$, buktikan langsung $E_{A+B}(t)=E_A(t)E_B(t)$.
+53. Untuk $N^4=0$, jika perluas polinomial sinus sampai derajat tiga, tuliskan bentuk evaluasinya pada $tN$ dan alasan tidak ada pangkat lebih tinggi. Ini evaluasi polinomial hingga, bukan pembuktian representasi deret sinus umum.
+54. Buktikan bila $A$ real, kompleks $z(t)$ solusi $z'=Az$, maka bagian realnya memenuhi persamaan real.
+55. Jika $x'=Ax$ dan $x(0)=0$, buktikan hanya ada solusi nol dengan menggunakan aksi yang dibangun pada bab ini.
+
+#### Pembahasan latihan
+
+1. Pusat $3,-4$ dan jari-jari $2,1$.
+2. Tidak; $3\gt 2$ dan $4\gt 1$. Nol bukan nilai eigen; matriks invertibel.
+3. Pusat sama, jari-jari kolom $1,2$.
+4. Pusat $2+i,3-i$; modulus luar diagonal $1,2$, masing-masing jari-jari tersebut.
+5. Ketiga cakram beradius nol, yaitu titik $2,-5,0$.
+6. Nilai eigen matriks satu kali satu $(a)$ adalah $a$; jari-jari jumlah kosong bernilai nol sehingga cakram tepat $\{a\}$.
+7. Jika $\lambda\in G_i$, ketaksamaan segitiga terbalik memberi $|\lambda|\ge|a_{ii}|-|\lambda-a_{ii}|\ge|a_{ii}|-r_i\ge2$.
+8. $\begin{bmatrix}2&-2\\-3&3\end{bmatrix}$ memuat vektor $(1,1)^T$ dalam inti, dan setiap baris memenuhi kesamaan.
+9. $\begin{bmatrix}0&2\\3&0\end{bmatrix}$ berdeterminan $-6$ tetapi diagonal nol.
+10. Ya, simetris, diagonal positif dan jari-jari $2,2$ lebih kecil daripada diagonal $4,3$.
+11. Jari-jari $1,3,2$. Interval baris $[5,7],[1,7],[3,7]$. Seluruh spektrum real berada dalam $[1,7]$.
+12. $\begin{bmatrix}1&2\\2&5\end{bmatrix}$ SPD karena minor utama berturut-turut $1,1$ positif; baris pertama tidak dominan.
+13. $A^T$ dominan diagonal ketat baris, maka invertibel. Transpos memiliki determinan sama.
+14. Cakram sama-sama berpusat di nol dengan jari-jari $4$ dan $1$. Eigenvalue sebenarnya $\pm2$; cakram kecil tidak memuat satu pun. Jadi tidak ada jaminan satu per cakram.
+
+15. $C=\begin{bmatrix}0&-1/4\\2/5&0\end{bmatrix}$ dan $d=(3/2,8/5)^T$.
+16. $x^{(1)}=(3/2,8/5)^T$ dan $x^{(2)}=(11/10,11/5)^T$.
+17. Dari $4x+y=6$ dan $-2x+5y=8$, diperoleh $x=1,y=2$.
+18. $q=\max(1/4,2/5)=2/5$, kurang dari satu, maka kontraksi.
+19. $e_0=(-1,-2)^T$, norma maksimum dua. Batas $2(2/5)^3=16/125$.
+20. $Ax^{(1)}=(38/5,5)^T$ sehingga residual $(-8/5,3)^T$.
+21. $\delta_1=(-2/5,3/5)^T$ mempunyai norma $3/5$. Batas kesalahan pada iterasi satu $(3/5)/(1-2/5)=1$.
+22. $C=\begin{bmatrix}0&-8\\-1/32&0\end{bmatrix}$ dengan $C^2=(1/4)I$. Radius spektral $1/2$ dan konvergen, walaupun norma maksimum delapan.
+23. Untuk masukan $(1,1)^T$, nilai eigen $C$ adalah $-2$, sehingga divergen. Masukan nol tetap nol (solusi eksak).
+24. Tidak, karena $D$ singular dan pembagian dengan diagonal nol tidak terdefinisi. Mungkin pengurutan ulang persamaan membuat diagonal tak nol, tetapi konvergensi tetap perlu diperiksa.
+25. $A=(1/3)I+(2/3)\mathbf1\mathbf1^T$, eigenvalue $7/3$ pada $\mathbf1$ dan $1/3$ pada komplemennya. SPD, tetapi $\rho(I-A)\ge4/3$.
+26. $x^{(k)}=(-4/3)^k\mathbf1$, sehingga tak terbatas.
+27. Karena $h_{ij}=1/(i+j)$:
+```math
+x_1^{(k+1)}=2u-\tfrac23x_2^{(k)}-\tfrac12x_3^{(k)},
+```
+```math
+x_2^{(k+1)}=4v-\tfrac43x_1^{(k)}-\tfrac45x_3^{(k)},
+```
+```math
+x_3^{(k+1)}=6w-\tfrac32x_1^{(k)}-\tfrac65x_2^{(k)}.
+```
+28. Batas $8/64+(1/100)(1-1/64)/(3/4)=1/8+21/1600=221/1600$.
+29. Ya, residual nol berarti vektor memenuhi sistem. Jika sistem singular, solusi mungkin bukan satu-satunya. Kesalahan terhadap salah satu solusi pilihan dapat tetap tak nol.
+
+30. $\sqrt{4+9+36}=7$.
+31. $\max(5,6)=6$.
+32. $\max(2,9)=9$.
+33. Norma Euclid terinduksi $5$; Frobenius $\sqrt{4+25+1}=\sqrt{30}$.
+34. Norma Euclid terinduksi $1$, Frobenius $2$.
+35. $\|I_2I_2\|_F=\sqrt2$ sedangkan $\|I_2\|_F^2=2$.
+36. Jumlah kuadrat semua entri paling sedikit kuadrat entri yang dipilih. Ambil akar.
+37. $|\lambda|\|x\|_2=\|Ax\|_2\le\|A\|_F\|x\|_2$; bagi dengan panjang positif.
+38. $\|A^k\|_F\le\sqrt n\|P\|_F\|P^{-1}\|_F2^{-k}$.
+39. Pangkat blok memiliki entri luar diagonal $k(1/2)^{k-1}$. Rasio terhadap $2^{-k}$ tumbuh seperti $2k$. Tidak ada konstanta tetap untuk batas jenis itu.
+40. $A=0_{3\times3}$ memberi sisi kiri $\sqrt3$ dan kanan $1$.
+
+41. $E_D(t)=\operatorname{diag}(e^{2t},e^{-t},1)$.
+42. $N^2=0$, maka $F_N(t)=\begin{bmatrix}1&4t\\0&1\end{bmatrix}$.
+43. $E_J(t)=e^{3t}\begin{bmatrix}1&t\\0&1\end{bmatrix}$.
+44. $N=A-I$ mempunyai $N^2=6E_{13}$ dan $N^3=0$. Maka
+```math
+E_A(t)=e^t\begin{bmatrix}1&2t&3t^2\\0&1&3t\\0&0&1\end{bmatrix}.
+```
+45. Ambil kolom ketiga, yaitu $e^t(3t^2,3t,1)^T$. Nilai awal benar dan turunan memenuhi sistem karena konstruksi.
+46. $(I+tN)(I-tN)=I-t^2N^2=I$, begitu juga urutan terbalik.
+47. $e^{-2t}(e_3+te_2+(t^2/2)e_1)$.
+48. Semua diagonal $e^t$ sehingga determinan $e^{3t}$, sama dengan eksponensial jejak.
+49. $E_A(t)=\begin{bmatrix}\cos3t&-\sin3t\\\sin3t&\cos3t\end{bmatrix}$. Turunan langsung memenuhi $E'=AE$ dan nilai awal $I$.
+50. Keluaran $(2\cos3t,2\sin3t)^T$ mempunyai kuadrat panjang $4(\cos^23t+\sin^23t)=4$.
+51. $e^{-t},1,e^{2t}$ semuanya positif untuk $t$ real. Diagonalisasi ortogonal membuktikan SPD.
+52. $E_{A+B}(t)=I+3tA$, dan $(I+tA)(I+2tA)=I+3tA+2t^2A^2=I+3tA$.
+53. $tN-t^3N^3/6$. Karena semua pangkat minimal empat nol, suku Taylor sinus berpangkat lebih tinggi akan lenyap secara aljabar; pembuktian konvergensi deret tidak diperlukan untuk polinomial ini.
+54. Tulis $z=u+iv$. Maka $u'+iv'=Au+iAv$. Kesamaan bagian real memberi $u'=Au$, menggunakan bahwa $A$ real.
+55. Turunkan $E_A(-t)x(t)$; hasilnya nol akibat komutasi $A$ dengan aksi. Nilai awal nol, jadi hasil kali selalu nol. Kalikan dengan $E_A(t)$ untuk menyimpulkan $x=0$.
+
+#### Evaluasi mandiri
+
+Masing-masing soal empat poin; satu untuk formulasi, dua untuk langkah, satu kesimpulan. Target 32/40. Jika gagal soal 1–2, ulangi cakram; 3–5, iterasi; 6–7, norma; 8–10, eksponensial hingga.
+
+1. Untuk $A=\begin{bmatrix}5&-1&2\\-1&4&0\\2&0&6\end{bmatrix}$, cari cakram dan simpulkan interval spektrum dan definiteness.
+2. Buktikan bahwa bila $A$ dominan diagonal ketat, sistem $Ax=b$ mempunyai satu solusi untuk semua $b$. Jangan memakai determinan eksplisit.
+3. Untuk $A=\begin{bmatrix}6&-3\\2&4\end{bmatrix}$ dan $b=(3,6)^T$, hitung dua langkah Jacobi dari nol dan estimasi a posteriori untuk langkah pertama.
+4. Tentukan solusi eksak nomor 3 dan bandingkan kesalahan iterasi pertama dengan batasnya.
+5. Untuk $A$ ukuran empat berentri diagonal $1$ dan entri lainnya $1/2$, buktikan SPD dan tunjukkan Jacobi divergen untuk satu kondisi awal dengan $b=0$.
+6. Cari norma Frobenius, maksimum terinduksi dan satu terinduksi dari $\begin{bmatrix}1&-2&0\\3&4&-1\end{bmatrix}$. Mana yang mengukur faktor perluasan maksimum Euclid?
+7. Untuk $N=\begin{bmatrix}0&3\\0&0\end{bmatrix}$, cari norma Frobenius dari $E_N(t)$ dan batas hingga dari segitiga. Periksa pada $t=0$.
+8. Cari $E_J(t)$ jika $J=\begin{bmatrix}-1&2&0\\0&-1&2\\0&0&-1\end{bmatrix}$, lalu hitung keadaan awal $(1,0,2)^T$.
+9. Buktikan $E_A(t)^T=E_{A^T}(t)$ tanpa deret tak hingga.
+10. Untuk $A=\begin{bmatrix}2&-1\\1&2\end{bmatrix}$, cari solusi dari keadaan awal $(0,1)^T$. Verifikasi turunan kedua komponen melalui persamaan sistem.
+
+#### Pembahasan evaluasi
+
+1. Jari-jari $3,1,2$. Interval real $[2,8]$, $[3,5]$, $[4,8]$. Spektrum terletak di $[2,8]$ karena simetri, semua eigenvalue positif. Maka SPD.
+2. Setiap pusat cakram berjarak $|a_{ii}|$ dari nol, lebih besar dari jari-jari. Nol tidak termasuk gabungan cakram, sehingga bukan eigenvalue. Dengan demikian $A$ invertibel dan solusi unik $A^{-1}b$.
+3. $C=\begin{bmatrix}0&1/2\\-1/2&0\end{bmatrix}$, $d=(1/2,3/2)^T$. Dua langkah:
+```math
+x^{(1)}=(1/2,3/2)^T,\qquad
+x^{(2)}=(5/4,5/4)^T.
+```
+$\|\delta_1\|_\infty=3/4$ dan $q=1/2$, sehingga batas kesalahan langkah pertama $3/2$.
+4. Dua persamaan setara $2x-y=1$ dan $x+2y=3$. Substitusi $y=2x-1$ menghasilkan $5x=5$, jadi $(1,1)^T$. Kesalahan iterasi pertama $(-1/2,1/2)^T$ bernorma maksimum $1/2$, dalam batas $3/2$.
+5. $A=(1/2)I+(1/2)\mathbf1\mathbf1^T$ mempunyai eigenvalue $5/2$ pada $\mathbf1$ dan $1/2$ pada komplemen ortogonal. SPD. $D=I$ dan $C=I-A$ memberi eigenvalue $-3/2$ di arah $\mathbf1$. Dengan $x^{(0)}=\mathbf1$, $x^{(k)}=(-3/2)^k\mathbf1$ divergen.
+6. Frobenius $\sqrt{1+4+9+16+1}=\sqrt{31}$, maksimum terinduksi $\max(3,8)=8$, satu terinduksi $\max(4,6,1)=6$. Tidak satu pun secara definisi merupakan faktor perluasan maksimum Euclid; faktor tersebut adalah $\|A\|_2$, nilai singular terbesar, yang dibatasi oleh Frobenius.
+7. $E_N(t)=I+tN$ sehingga $\|E_N(t)\|_F=\sqrt{2+9t^2}\le\sqrt2+3|t|$. Saat $t=0$ kedua sisi $\sqrt2$.
+8. $N=J+I$ memiliki kuadrat $4E_{13}$ dan kubik nol. Maka
+```math
+E_J(t)=e^{-t}\begin{bmatrix}1&2t&2t^2\\0&1&2t\\0&0&1\end{bmatrix}.
+```
+Keadaan $e^{-t}(1+4t^2,4t,2)^T$. Pada nol diperoleh keadaan awal. Turunan operator memenuhi sistem.
+9. Turunkan $E_A(t)^T$. Karena $E_A(t)$ komutatif dengan $A$,
+```math
+(E_A(t)^T)'=(E_A(t)A)^T
+=A^TE_A(t)^T.
+```
+Nilai awal identitas. Ketunggalan membuktikan kesamaan dengan $E_{A^T}(t)$.
+10. Solusi $x(t)=e^{2t}(-\sin t,\cos t)^T$. Turunan komponen pertama $e^{2t}(-2\sin t-\cos t)$ sama dengan $2x_1-x_2$. Turunan komponen kedua $e^{2t}(2\cos t-\sin t)$ sama dengan $x_1+2x_2$. Keadaan awal $(0,1)^T$.
+
+#### Sumber dan batas cakupan
+
+R5b: Philip Korman, [manuskrip lengkap resmi penulis, Lectures on Linear Algebra and its Applications](https://homepages.uc.edu/~kormanp/Text1.pdf), 20 Agustus 2023. §6.6 hlm. 248–253 (PDF 254–259) untuk cakram, dominasi, Jacobi dan keluarga latihan matriks Hilbert; §6.3 hlm. 207–213 (PDF 213–219) untuk norma, eksponensial diagonal/nilpoten, koreksi estimasi, sifat transpose dan determinan; §6.4 khusus hlm. 215–217 untuk aksi pada rantai Jordan. Konsep mode pada §6.1–6.2 dan teori Jordan pada §6.4 merupakan prasyarat/alur yang dipakai dari unit sebelumnya, bukan klaim bahwa seluruh teori sistem diferensial telah selesai.
+
+Pembuktian, contoh matriks, eksperimen angka, kontra contoh SPD dan latihan ditulis orisinal. Cakram kompleks ditulis dengan pusat $a_{ii}$ yang dapat kompleks, dan dominasi dibedakan ketat/tidak ketat. Estimasi Frobenius yang diminta pada latihan hlm. 213 tidak benar tanpa koreksi suku identitas. Bukti konvergensi Jacobi dibangun dari radius spektral dan kontraksi; estimasi pembulatan menyatakan batas gangguan, tidak menjanjikan hilangnya semua galat.
+
+Kita menggunakan konstruksi Jordan hingga untuk membuktikan masalah nilai awal homogen koefisien konstan, bukan mengambil bukti konvergensi deret eksponensial secara diam-diam. Deret matriks umum, analisis konvergensinya, metode sinus/eksponensial melalui deret, sistem nonhomogen dan koefisien variabel tetap menjadi materi Kalkulus II. Latihan pemrograman sumber secara eksplisit ditunda, sementara matematika algoritme dan keluarga latihan terkait sudah dipelajari.
+
+### LA 12.1 D — Evaluasi Jordan, sistem diskret dan batas model kontinu
+
+Di bab ini kita bergerak dari matriks yang mempunyai basis eigen menuju matriks yang tidak memilikinya. Fokusnya adalah struktur aljabar; pangkat matriks, recurrence dan solusi eksplisit terbatas dapat dipahami tanpa implementasi komputer.
+
+#### 1. Petunjuk
+
+Empat kelompok utama, enam soal masing-masing. Tentukan field, syarat matriks, dan apakah indeks waktu diskret atau kontinu. Nilai empat poin per soal: identifikasi struktur, hipotesis, langkah dan verifikasi. Untuk persoalan yang meminta bukti, jawaban numerik saja tidak cukup.
+
+#### 2. Soal utama
+
+##### A — Generalized eigenspace dan Jordan
+
+**A1.** Untuk $N=\begin{pmatrix}0&2&0\\0&0&1\\0&0&0\end{pmatrix}$, hitung dimensi $\ker N^k$ untuk $k=1,2,3$. Temukan satu rantai Jordan panjang tiga.
+
+**A2.** Sebuah matriks kompleks $5\times5$ mempunyai satu nilai eigen $\lambda$. Nullity $(A-\lambda I)^k$ untuk $k=1,2,3,4$ berturut-turut $2,4,5,5$. Tentukan ukuran semua blok Jordan.
+
+**A3.** Misalkan $J=\begin{pmatrix}3&1\\0&3\end{pmatrix}$. Hitung $J^n$ untuk $n\ge0$, termasuk $n=0$ dan $n=1$.
+
+**A4.** Buktikan rantai $v_1,\ldots,v_k$ dengan $Nv_1=0$, $Nv_i=v_{i-1}$ dan $v_1\ne0$ bebas linear.
+
+**A5.** Pada $N=J_2(0)\oplus[0]$, periksa bahwa tidak setiap eigenvector nol dapat menjadi bagian bawah rantai panjang dua. Berikan contoh khusus.
+
+**A6.** Untuk $A=\begin{pmatrix}1&-2\\2&1\end{pmatrix}$, tentukan eigenvalue kompleks dan jelaskan bentuk Jordan real versus kompleks.
+
+##### B — Recurrence dan stabilitas
+
+**B1.** Sistem $x_{k+1}=Ax_k$ dengan $A=\begin{pmatrix}1/2&1\\0&1/2\end{pmatrix}$ dan $x_0=(0,1)^T$. Hitung $x_k$ untuk $k\ge1$ dan limitnya.
+
+**B2.** Apakah $A=\begin{pmatrix}-1&1\\0&-1\end{pmatrix}$ menghasilkan orbit bounded untuk setiap $x_0$? Buktikan.
+
+**B3.** Recurrence $a_{k+2}=3a_{k+1}-2a_k$, $a_0=2$, $a_1=5$. Tulis companion matrix dan rumus eksplisit $a_k$.
+
+**B4.** Turunkan rumus Binet bagi $F_{k+2}=F_{k+1}+F_k$, $F_0=0,F_1=1$ menggunakan eigenvalue akar persamaan karakteristik.
+
+**B5.** Untuk $x_{k+1}=\frac12x_k+3$, dengan $x_0\in\mathbb R$, tentukan titik tetap dan solusi umum. Apakah kondisi $x_0$ memengaruhi limit?
+
+**B6.** Apakah $x_{k+1}=x_k+b$ dapat mempunyai titik tetap jika $b\ne0$? Jelaskan kaitannya dengan $I-A$.
+
+##### C — Markov, Gershgorin dan Jacobi
+
+**C1.** Untuk matriks kolom-stokastik $P=\begin{pmatrix}3/4&1/2\\1/4&1/2\end{pmatrix}$, temukan distribusi stasioner dengan sum satu dan nilai eigen.
+
+**C2.** Buktikan bahwa matriks kolom-stokastik nonnegatif mempunyai $\|Px\|_1\le\|x\|_1$ dan oleh sebab itu setiap nilai eigen kompleks bermodulus paling tinggi satu.
+
+**C3.** Matriks $P=\begin{pmatrix}0&1\\1&0\end{pmatrix}$ stochastik dan irreducible. Apakah setiap distribusi konvergen ke distribusi stasioner unik? Jelaskan.
+
+**C4.** Gunakan teorema Gershgorin untuk $A=\begin{pmatrix}5&1&-1\\2&6&1\\0&1&4\end{pmatrix}$. Tulis tiga disk dan simpulkan invertibilitas.
+
+**C5.** Untuk $A=\begin{pmatrix}4&1\\2&5\end{pmatrix}$ dan $b=(3,4)^T$, tulis iterasi Jacobi dan hitung dua iterasi dari nol. Gunakan strict row diagonal dominance untuk menyatakan konvergensi.
+
+**C6.** Matriks real simetris $A=\begin{pmatrix}1&3/4&3/4\\3/4&1&3/4\\3/4&3/4&1\end{pmatrix}$. Tunjukkan definit positif tetapi Jacobi homogen tidak selalu konvergen. Periksa eigenvalue iteration matrix.
+
+##### D — Norma dan jembatan kontinu
+
+**D1.** Untuk $A=\begin{pmatrix}1&2\\0&-2\end{pmatrix}$, hitung norma Frobenius dan kuadratnya. Mengapa norma Frobenius identitas ukuran $n$ tidak selalu satu?
+
+**D2.** Buktikan $\|AB\|_F\le\|A\|_F\|B\|_F$ bagi matriks yang dapat dikalikan.
+
+**D3.** Untuk $J=\begin{pmatrix}2&1\\0&2\end{pmatrix}$, bentuk $E(t)=e^{2t}(I+tN)$, dengan $N=J-2I$. Verifikasi $E(0)=I$ dan $E'(t)=JE(t)$.
+
+**D4.** Untuk $J_3(0)$ standar dengan satu pada superdiagonal, tentukan $E(t)$ melalui polinomial nilpoten hingga. Tunjukkan $E(s)E(t)=E(s+t)$.
+
+**D5.** Uji klaim $\|e^{At}\|_F\le e^{\|A\|_Ft}$ untuk $t\ge0$ menggunakan $A=0_{3\times3}$. Berikan versi batas melalui norma induksi atau koreksi Frobenius, dan jelaskan syarat pemakaian.
+
+**D6.** Jelaskan perbedaan antara stabilitas diskret $x_{k+1}=Ax_k$ dan stabilitas kontinu $x'=Ax$ untuk matriks diagonal real. Gunakan skalar $-2$ sebagai contoh.
+
+#### 3. Tantangan opsional
+
+**T1.** Buktikan bahwa jika $A$ mempunyai spektrum seluruhnya di dalam disk satuan terbuka, $A^k\to0$ termasuk jika terdapat Jordan block nontrivial. Buktikan pula bahwa jika $A^k\to0$, maka seluruh nilai eigen bermodulus kurang dari satu.
+
+**T2.** Jika $P\in\mathbb R^{n\times n}$ kolom-stokastik dan semua entri paling sedikit $\epsilon\gt 0$, buktikan kontraksi pada selisih distribusi dalam norma $1$ dan eksistensi serta keunikan distribusi stasioner. Jangan menggunakan Perron–Frobenius sebagai kotak hitam.
+
+**T3.** Buktikan strict row diagonal dominance memberi invertibilitas melalui argumen komponen maksimum, lalu terapkan pada Jacobi untuk memperoleh konvergensi.
+
+**T4.** Misalkan $N^m=0$ dan $J=\lambda I+N$. Buktikan solusi eksplisit $E(t)=e^{\lambda t}\sum_{j=0}^{m-1}t^jN^j/j!$ mempunyai sifat grup dan menyelesaikan IVP matriks. Jelaskan batasnya terhadap teori eksponensial matriks umum.
+
+#### 4. Pembahasan A
+
+**A1.** Untuk vektor $(x,y,z)^T$, $Nv=(2y,z,0)^T$, sehingga kernel adalah $\operatorname{span}\{e_1\}$ berdimensi satu. $N^2v=(2z,0,0)^T$, kernel berdimensi dua, dan $N^3=0$ berdimensi kernel tiga. Pilih $v_3=e_3$, $v_2=Ne_3=e_2$, $v_1=N^2e_3=2e_1$. Ketiganya bebas dan memenuhi definisi rantai.
+
+**A2.** Selisih nullity berturut-turut ialah $2,2,1,0$. Jumlah blok panjang paling sedikit satu = dua; paling sedikit dua = dua; paling sedikit tiga = satu; paling sedikit empat = nol. Jadi ukuran blok adalah tiga dan dua, total lima.
+
+**A3.** $J=3I+N$ dengan $N^2=0$. Untuk $n\ge1$, binomial matriks memberi
+
+```math
+J^n=\begin{pmatrix}3^n&n3^{n-1}\\0&3^n\end{pmatrix}.
+```
+
+Pada $n=0$ definisi $J^0=I$; rumus juga memberi entri luar diagonal nol karena faktor $n$. Pada $n=1$, kembali $J$.
+
+**A4.** Andaikan terdapat kombinasi nol $\sum_{i=1}^k c_i v_i=0$ dengan setidaknya satu koefisien nonnol. Ambil indeks terbesar $j$ dengan $c_j\ne0$. Terapkan $N^{j-1}$. Semua suku berindeks kurang dari $j$ lenyap; tersisa $c_jv_1=0$, kontradiksi. Maka rantai bebas.
+
+**A5.** Dalam basis standar, $Ne_2=e_1$, $Ne_1=Ne_3=0$. Maka $\operatorname{im}N=\operatorname{span}\{e_1\}$. Vektor $e_3$ adalah eigenvector untuk eigenvalue nol, tetapi tidak berada dalam citra. Tidak ada $v$ dengan $Nv=e_3$, sehingga ia tidak dapat menjadi bagian bawah rantai panjang dua. Ini alasan pemilihan rantai harus kompatibel dengan filtration kernel/citra.
+
+**A6.** Polinomial karakteristik $(1-\lambda)^2+4$, maka nilai eigen $1\pm2i$. Keduanya berlainan, sehingga $A$ diagonalizable di $\mathbb C$. Di $\mathbb R$, tidak ada eigenvector real nonnol; matriks tersebut merupakan blok real yang mewakili pasangan kompleks, bukan matriks diagonal eigen real.
+
+#### 5. Pembahasan B
+
+**B1.** Binomial pada Jordan memberi
+
+```math
+A^k=\begin{pmatrix}
+2^{-k}&k2^{1-k}\\0&2^{-k}
+\end{pmatrix},
+\qquad x_k=(k2^{1-k},2^{-k})^T.
+```
+
+Kedua komponen menuju nol karena eksponensial menyusut lebih cepat daripada faktor polinomial $k$ tumbuh.
+
+**B2.** Untuk $k\ge1$,
+
+```math
+A^k=(-1)^kI+k(-1)^{k-1}N,\qquad N=\begin{pmatrix}0&1\\0&0\end{pmatrix}.
+```
+
+Ambil $x_0=e_2$. Komponen pertama bermodulus $k$, sehingga orbit tidak bounded. Nilai eigen berada pada lingkaran satuan tetapi blok nontrivial menyebabkan pertumbuhan.
+
+**B3.** Ambil state $x_k=(a_k,a_{k+1})^T$. Matriksnya
+
+```math
+C=\begin{pmatrix}0&1\\-2&3\end{pmatrix}.
+```
+
+Akar karakteristik adalah satu dan dua. Bentuk $a_k=c+d2^k$. Dari $c+d=2$ dan $c+2d=5$, diperoleh $d=3,c=-1$. Jadi $a_k=3\cdot2^k-1$. Memenuhi recurrence dan kedua nilai awal.
+
+**B4.** Akar $r^2-r-1=0$ adalah $\phi=(1+\sqrt5)/2$ serta $\psi=(1-\sqrt5)/2$. Karena keduanya berbeda, solusi berbentuk $F_k=c\phi^k+d\psi^k$. Nilai awal $c+d=0$ dan $c(\phi-\psi)=1$. Maka
+
+```math
+F_k=\frac{\phi^k-\psi^k}{\sqrt5}.
+```
+
+Setiap suku eksponensial memenuhi recurrence, sehingga solusi ini tepat melalui keunikan recurrence dua langkah.
+
+**B5.** Titik tetap $x_*=\frac12x_*+3$, sehingga $x_*=6$. Selisih $y_k=x_k-6$ memenuhi $y_{k+1}=\frac12y_k$. Jadi
+
+```math
+x_k=6+2^{-k}(x_0-6).
+```
+
+Limitnya enam bagi setiap $x_0$.
+
+**B6.** Titik tetap menuntut $x=x+b$, yakni $b=0$; tidak ada jika $b\ne0$. Di sini $A=I$, $I-A=0$, sehingga persamaan $(I-A)x=b$ tidak konsisten untuk $b\ne0$. Jika $b=0$, semua titik tetap.
+
+#### 6. Pembahasan C
+
+**C1.** Persamaan $Pp=p$ memberi $p_1/4=p_2/2$, sehingga $p_1=2p_2$. Dengan jumlah satu, $p=(2/3,1/3)^T$. Salah satu nilai eigen adalah satu dari sifat stokastik; trace $5/4$, maka nilai eigen kedua $1/4$. Keduanya berbeda dan matriks positif, sehingga iterasi untuk distribusi menuju $p$.
+
+**C2.** Untuk $x$ real atau kompleks,
+
+```math
+\|Px\|_1=\sum_i\left|\sum_jp_{ij}x_j\right|
+\le\sum_j|x_j|\sum_i p_{ij}
+=\|x\|_1.
+```
+
+Jika $Px=\lambda x$, $x\ne0$, ini memberi $|\lambda|\|x\|_1\le\|x\|_1$. Karena norma positif, $|\lambda|\le1$.
+
+**C3.** Distribusi stasioner unik adalah $(1/2,1/2)^T$. Namun dari $(1,0)^T$ distribusi bergantian dengan $(0,1)^T$, sehingga tidak konvergen. Eigenvalue $-1$ mencerminkan periodisitas. Positivitas ketat tidak berlaku bagi matriks ini; irreducibility saja tidak cukup.
+
+**C4.** Disk baris berpusat $5$ dengan radius $2$, $6$ dengan radius $3$, dan $4$ dengan radius $1$. Tidak ada disk yang memuat nol. Semua nilai eigen berada dalam gabungannya; oleh sebab itu tidak ada eigenvalue nol dan $A$ invertibel. Tidak berarti eigenvalue harus real, karena $A$ tidak simetris.
+
+**C5.** Iterasi Jacobi adalah
+
+```math
+x_1^{(k+1)}=\frac{3-x_2^{(k)}}4,\qquad
+x_2^{(k+1)}=\frac{4-2x_1^{(k)}}5.
+```
+
+Dari nol, $x^{(1)}=(3/4,4/5)^T$, lalu $x^{(2)}=(11/20,1/2)^T$. Karena rasio jumlah absolut off-diagonal terhadap diagonal masing-masing $1/4,2/5$, norma infinity iteration matrix paling tinggi $2/5\lt 1$. Iterasi konvergen dari setiap nilai awal.
+
+**C6.** Tulis $A=\frac14I+\frac34\mathbf1\mathbf1^T$. Vektor $\mathbf1=(1,1,1)^T$ bernilai eigen $1/4+9/4=5/2$; setiap vektor ortogonal terhadap $\mathbf1$ bernilai $1/4$. Jadi SPD. Iteration matrix Jacobi homogen adalah $B=I-A$, karena diagonal $A=I$. Nilai eigen $B$ adalah $-3/2$ pada $\mathbf1$ dan $3/4$ pada komplemen. Maka dari $\mathbf1$ iterasi tumbuh, dan SPD saja tidak menjamin konvergensi Jacobi.
+
+#### 7. Pembahasan D
+
+**D1.** Norma Frobenius ialah akar jumlah kuadrat entri.
+
+```math
+\|A\|_F^2=1+4+0+4=9,\qquad \|A\|_F=3.
+```
+
+Identitas $I_n$ memiliki $n$ entri satu, sehingga norma Frobenius $\sqrt n$, tidak sama satu untuk $n\gt 1$. Norma operator Euclidean dari identitas berbeda dan selalu satu.
+
+**D2.** Gunakan Cauchy–Schwarz pada tiap entri hasil kali:
+
+```math
+|(AB)_{ij}|^2
+\le\left(\sum_k|a_{ik}|^2\right)
+\left(\sum_k|b_{kj}|^2\right).
+```
+
+Jumlahkan atas $i,j$. Kedua faktor dapat dipisah, sehingga $\|AB\|_F^2\le\|A\|_F^2\|B\|_F^2$. Ambil akar nonnegatif.
+
+**D3.** $N^2=0$. Jelas $E(0)=I$. Turunan
+
+```math
+E'(t)=e^{2t}\big(2I+2tN+N\big).
+```
+
+Di sisi lain $JE(t)=e^{2t}(2I+N)(I+tN)$, yang memberi ekspresi sama karena $N^2=0$.
+
+**D4.** Untuk $N=J_3(0)$, $N^3=0$, maka
+
+```math
+E(t)=I+tN+\frac{t^2}{2}N^2
+=\begin{pmatrix}1&t&t^2/2\\0&1&t\\0&0&1\end{pmatrix}.
+```
+
+Kalikan $E(s)E(t)$. Koefisien $N$ adalah $s+t$. Koefisien $N^2$ adalah $s^2/2+st+t^2/2=(s+t)^2/2$. Pangkat lebih tinggi nol. Maka hasil $E(s+t)$.
+
+**D5.** Untuk $A=0$, $e^{At}=I_3$. Norma kiri $\sqrt3$ dan kanan $e^0=1$. Klaim salah. Untuk norma induksi, $\|I\|=1$ dan submultiplikatif; ekspansi seri matriks yang telah dibuktikan konvergen akan memberi $\|e^{At}\|\le e^{|t|\|A\|}$. Untuk norma Frobenius, suku konstan berukuran $\sqrt n$, sehingga versi yang benar dari pembatasan seri ialah
+
+```math
+\|e^{At}\|_F\le\sqrt n+e^{|t|\|A\|_F}-1.
+```
+
+Kita menggunakan teori seri umum kelak dalam Calc II; pada blok nilpoten bentuk hingga dapat diverifikasi langsung. Jangan menganggap ketaksamaan salah sebagai dasar bukti.
+
+**D6.** Untuk diagonal real, diskret mempunyai komponen $x_k=\lambda^kx_0$, menyusut jika $|\lambda|\lt 1$. Kontinu mempunyai komponen $x(t)=e^{\lambda t}x_0$ untuk $t\to+\infty$, menyusut jika $\lambda\lt 0$. Pada $\lambda=-2$, diskret berganti tanda dan tumbuh bermodulus $2^k$; kontinu menyusut seperti $e^{-2t}$. Kriteria stabilitas bergantung pada model waktu.
+
+#### 8. Pembahasan tantangan
+
+**T1.** Gunakan Jordan di $\mathbb C$. Pada blok $J=\lambda I+N$ dengan $N^m=0$ dan $\lambda\ne0$, setiap entri $J^k$ adalah kombinasi hingga suku $\binom{k}{j}\lambda^{k-j}$ dengan $0\le j\lt m$. Untuk $|\lambda|\lt 1$, suku tersebut menuju nol: faktor polinomial dalam $k$ dikalahkan oleh penyusutan eksponensial. Jika $\lambda=0$, pangkat blok nol setelah $k\ge m$. Jadi semua blok menuju nol, dan konjugasi tetap oleh matriks basis juga menuju nol. Sebaliknya, jika $A^k\to0$ dan $Av=\lambda v$ dengan $v\ne0$, $A^kv=\lambda^kv\to0$. Ini hanya terjadi jika $|\lambda|\lt 1$.
+
+**T2.** Tulis $P=\epsilon\mathbf1\mathbf1^T+R$, di mana $R$ nonnegatif dan jumlah setiap kolom $1-n\epsilon$. Untuk selisih distribusi $z$ berlaku $\mathbf1^Tz=0$, sehingga $Pz=Rz$. Akibatnya
+
+```math
+\|Pz\|_1\le(1-n\epsilon)\|z\|_1.
+```
+
+Besaran $\gamma=1-n\epsilon$ berada dalam $[0,1)$. Jika $p_{k+1}=Pp_k$ dan $p_0$ distribusi, semua $p_k$ tetap distribusi. Selisih berurutan mengecil paling tinggi $\gamma^k\|p_1-p_0\|_1$. Jumlah geometri menjamin urutan Cauchy, sehingga konvergen pada $\mathbb R^n$ ke distribusi $p_*$. Kontinuitas perkalian matriks memberi $Pp_*=p_*$. Jika ada dua titik tetap, selisihnya harus memenuhi $\|z\|_1\le\gamma\|z\|_1$, yang memaksa nol. Ini bukti konvergensi khusus positif ketat, bukan seluruh teorema Perron–Frobenius umum.
+
+**T3.** Andaikan $Ax=0$, $x\ne0$. Pilih $i$ dengan $|x_i|=\max_j|x_j|\gt 0$. Dari baris $i$,
+
+```math
+|a_{ii}||x_i|
+=\left|\sum_{j\ne i}a_{ij}x_j\right|
+\le \left(\sum_{j\ne i}|a_{ij}|\right)|x_i|.
+```
+
+Ini bertentangan dengan strict row diagonal dominance. Jadi kernel nol dan matriks persegi invertibel. Untuk Jacobi, tulis $A=D+(L+U)$, dengan $D$ diagonal dan $L+U$ bagian luar diagonal tanpa konvensi tanda tambahan. Iterasi matrix $B=-D^{-1}(L+U)$. Jumlah absolut tiap baris $B$ kurang dari satu, maka $\|B\|_\infty\lt 1$. Jika $x_*$ solusi unik, error $e^{(k)}=B^ke^{(0)}$ menuju nol. Ini memberi konvergensi tiap tebakan awal.
+
+**T4.** Karena $N^m=0$, definisikan polinomial $F(t)=\sum_{j=0}^{m-1}t^jN^j/j!$. Perkalian $F(s)F(t)$ menghasilkan koefisien $N^r$ untuk $0\le r\lt m$ sebesar
+
+```math
+\sum_{j=0}^r\frac{s^jt^{r-j}}{j!(r-j)!}=\frac{(s+t)^r}{r!}.
+```
+
+Pangkat lebih tinggi lenyap. Maka $F(s)F(t)=F(s+t)$ dan, dengan eksponensial skalar, $E(s)E(t)=E(s+t)$. Turunan $F'(t)=NF(t)$; suku terakhir pada kanan mengandung $N^m=0$. Jadi $E'(t)=(\lambda I+N)E(t)$, $E(0)=I$. Untuk IVP $x'=Jx$ dan $x(0)=x_0$, $x(t)=E(t)x_0$ memenuhi persamaan. Keunikannya juga dapat dibuktikan tanpa teori umum: jika $y$ solusi lain, turunan $E(-t)y(t)$ nol karena $J$ commute dengan $E$, sehingga konstan $x_0$. Teori eksponensial sebagai seri takhingga umum, solusi nonhomogen, dan sistem koefisien berubah perlu persiapan lebih lanjut pada Calc II.
+
+#### 9. Gerbang penguasaan dan sumber
+
+Target minimal 77 dari 96 poin dan 17 dari 24 per kelompok. Sebelum melanjutkan, Anda harus memahami perbedaan generalized eigenspace dan generalized symmetric eigenproblem, batas semisimple pada lingkaran satuan, dan perbedaan waktu diskret/kontinu.
+
+Kredit sumber: R5b Philip Korman, manuskrip lengkap resmi 20 Agustus 2023, Ch6 hlm.192–253, khususnya §6.3 hlm.207–213, §6.4 hlm.214–228, §6.6 hlm.244–253; CI06 untuk eksponensial skalar dan aturan turunan. Semua latihan dan pembahasan orisinal. Koreksi bukti pemilihan rantai, hipotesis Jacobi/Perron–Frobenius dan batas norma Frobenius dicatat eksplisit. Cakupan kontinu umum tetap dipetakan ke Calculus II.
+
+### Bab 13.1 A — Sintesis aljabar linear dan geometri
+
+Pada akhir domain aljabar linear, kita kembali ke persoalan awal: bagaimana mengekspresikan titik, arah, jarak, dan perubahan bentuk dengan aljabar?
+
+Bab ini menghubungkan basis, rank, determinan, transformasi, hasil kali dalam, dan nilai eigen. Tujuan kita adalah melihat bagaimana konsep-konsep yang sebelumnya dipelajari secara terpisah menjadi satu sistem pengetahuan.
+
+**Rujukan:** R5a, Philip Korman, *Lectures on Linear Algebra and its Applications*, revisi 15 Agustus 2023, khususnya §§2.4–2.5, 3.2–3.3.1, 4.3, 5.3.2, 5.4–5.6, yang telah diaudit pada bab terkait. R5b, revisi lengkap 20 Agustus 2023 [naskah penulis](https://homepages.uc.edu/~kormanp/Text1.pdf), §7.1 halaman cetak 254–263 dan §§7.5–7.6 halaman 284–296 (PDF fisik 260–269 dan 290–302), dibaca untuk hubungan aljabar dengan Hessian, metrik tangen dan kelengkungan utama. R8, Serge Lang dan Gene Murrow, *Geometry: A High School Course*, edisi kedua (1988), Bab 10–12, menghubungkan kembali vektor, proyeksi, transformasi, dan isometri yang telah dipelajari di Basic Math. Pembahasan kalkulus multivariabel tentang Hessian dan permukaan merupakan jembatan konseptual menuju Calculus II, bukan klaim bahwa teori tersebut sudah dibuktikan lengkap di sini.
+
+#### LA13.01 — Kerangka koordinat, rank, orientasi, dan transformasi
+
+##### Vektor bukan daftar angka yang mutlak
+
+Di $\mathbb R^n$, suatu basis berurutan $\mathcal B=(b_1,\ldots,b_n)$ memberikan koordinat bagi setiap vektor. Jika $B=[b_1\ \cdots\ b_n]$, koordinat $c=[v]_{\mathcal B}$ memenuhi
+
+```math
+v=Bc,\qquad c=B^{-1}v.
+```
+
+Di sini $v$ dituliskan dalam koordinat standar. Basis harus independen dan menjangkau ruang agar $B^{-1}$ ada.
+
+Kita dapat memahami **kerangka** atau *frame* afin dengan menambahkan titik asal $o$ yang mungkin tidak sama dengan titik nol standar. Jika suatu titik $p$ memiliki koordinat lokal $c$ pada kerangka $(o,\mathcal B)$, artinya
+
+```math
+p=o+Bc.
+```
+
+Sebaliknya $c=B^{-1}(p-o)$.
+
+Jika dua titik $p,q$ ditulis dalam kerangka yang sama, selisihnya adalah $p-q=B(c_p-c_q)$. Titik asal hilang ketika kita mengambil perpindahan. Karena itu transformasi titik dan transformasi vektor arah harus dibedakan.
+
+Contoh kerangka bidang dengan asal $o=(2,-1)^T$, basis $b_1=(1,1)^T$, $b_2=(0,2)^T$.
+
+Titik berkoordinat lokal $(3,2)^T$ memiliki posisi standar
+
+```math
+p=(2,-1)^T+3(1,1)^T+2(0,2)^T=(5,6)^T.
+```
+
+Namun vektor dengan koordinat lokal yang sama berpindah sebanyak $(3,7)^T$; ia tidak ditambah titik asal.
+
+##### Berpindah antara dua kerangka
+
+Misalkan kerangka pertama $(o,B)$ dan kerangka kedua $(\widetilde o,\widetilde B)$, dengan kedua matriks basis invertibel.
+
+Jika koordinat titik yang sama pada kerangka pertama adalah $c$ dan pada kerangka kedua $\widetilde c$, maka
+
+```math
+o+Bc=\widetilde o+\widetilde B\widetilde c.
+```
+
+Selesaikan:
+
+```math
+\widetilde c=\widetilde B^{-1}Bc+\widetilde B^{-1}(o-\widetilde o).
+```
+
+Untuk vektor arah, yang berubah hanya komponen linear $\widetilde B^{-1}B$.
+
+Ini adalah **perubahan koordinat pasif**: titik geometris tidak dipindahkan, yang berubah adalah deskripsi angkanya. Transformasi aktif, sebaliknya, benar-benar memetakan titik atau vektor ke objek lain.
+
+Sebagai contoh, roda koordinat diputar sementara sebuah titik tetap diam adalah perubahan pasif. Memutar titik relatif terhadap kerangka tetap adalah transformasi aktif. Rumus keduanya dapat melibatkan matriks invers satu sama lain, sehingga perlu menyatakan arah hubungan dengan jelas.
+
+##### Representasi transformasi dalam kerangka
+
+Jika $T:\mathbb R^n\to\mathbb R^m$ linear dengan matriks standar $A$, dan basis masukan serta keluaran memiliki matriks $B$ dan $C$, maka
+
+```math
+[T(v)]_{\mathcal C}=C^{-1}AB[v]_{\mathcal B}.
+```
+
+Matriks representasi adalah $C^{-1}AB$. Jika masukan dan keluaran merupakan ruang sama dengan basis sama, maka $B^{-1}AB$ adalah keserupaan, sebagaimana LA07.
+
+Jika $C$ hanya terdiri dari $r$ vektor independen di $\mathbb R^m$ dengan $r\lt m$, ia bukan matriks basis seluruh ruang, sehingga $C^{-1}$ biasa tidak ada. Namun setiap vektor dalam span kolom $C$ masih memiliki koordinat unik; koordinat dapat dicari melalui sistem $Cc=y$.
+
+##### Komposisi transformasi
+
+Untuk transformasi linear $T(x)=Ax$ dan $S(y)=By$ dengan ukuran yang sesuai,
+
+```math
+(S\circ T)(x)=B(Ax)=(BA)x.
+```
+
+Matriks transformasi yang dilakukan pertama berada paling dekat dengan vektor.
+
+Jika transformasi mengandung translasi, ia berbentuk afin
+
+```math
+F(x)=Ax+a,\qquad G(y)=By+b.
+```
+
+Kata **afin** berasal dari Latin *affinis*, berkaitan atau bertetangga. Transformasi afin mempertahankan kombinasi yang koefisiennya berjumlah satu, tetapi umumnya tidak mempertahankan titik asal.
+
+Komposisi memberi
+
+```math
+(G\circ F)(x)=BAx+(Ba+b).
+```
+
+Contoh di bidang, pertama putar 90 derajat berlawanan jarum jam dengan $R=\begin{bmatrix}0&-1\\1&0\end{bmatrix}$, lalu translasi $a=(2,1)^T$. Transformasi total $F(x)=Rx+a$.
+
+Untuk $p=(3,0)^T$, hasilnya $(2,4)^T$. Jika urutan dibalik, $R(p+a)=R(5,1)^T=(-1,5)^T$. Kedua hasil berbeda.
+
+Sebagai representasi aljabar, kita dapat menggabungkan translasi dan bagian linear dengan menambah satu koordinat tetap satu:
+
+```math
+\begin{bmatrix}A&a\\0&1\end{bmatrix}
+\begin{bmatrix}x\\1\end{bmatrix}
+=\begin{bmatrix}Ax+a\\1\end{bmatrix}.
+```
+
+Ini koordinat homogen afin, berbeda dari representasi titik projektif umum yang sudah diperkenalkan dalam geometri. Untuk vektor perpindahan, koordinat tambahan nol menghasilkan $(Ax,0)^T$ sehingga translasi tidak ikut memengaruhi arah.
+
+##### Invers dan rank: apakah transformasi dapat dipulihkan?
+
+Jika transformasi afin $F(x)=Ax+a$ dengan $A$ persegi invertibel, inversnya
+
+```math
+F^{-1}(y)=A^{-1}(y-a).
+```
+
+Periksa kedua arah: $F^{-1}(F(x))=x$ dan $F(F^{-1}(y))=y$.
+
+Jika $A$ singular, tidak ada invers dua sisi. Ambil $v\ne0$ dalam kernel $A$. Maka $F(x+v)=F(x)$, sehingga dua titik berbeda dipetakan ke titik sama.
+
+Rank menyatakan dimensi ruang jangkauan bagian linear. Citra transformasi afin adalah $a+C(A)$, translasi ruang kolom. Jika rank $A=r$, citra tersebut berdimensi afin $r$.
+
+Untuk $A$ persegi panjang $m\times n$, transformasi linear injektif tepat jika rank $n$, dan surjektif tepat jika rank $m$. Jika $n\gt m$, injektivitas tidak mungkin. Jika $m\gt n$, surjektivitas tidak mungkin.
+
+Contoh proyeksi $\mathbb R^3\to\mathbb R^2$ yang menghapus koordinat ketiga mempunyai rank dua, kernel span $(0,0,1)^T$. Semua titik yang hanya berbeda koordinat ketiga mempunyai gambar sama. Tidak ada cara membangun invers yang menentukan koordinat hilang tanpa informasi tambahan.
+
+##### Orientasi dan determinan
+
+Untuk basis berurutan di $\mathbb R^n$, tanda $\det B$ menentukan orientasi relatif terhadap basis standar. **Orientasi** berasal dari Latin *oriens*, arah terbit; dalam aljabar, ia membedakan dua kelas susunan basis menurut tanda determinan.
+
+- $\det B\gt 0$: orientasi sama dengan standar.
+- $\det B\lt 0$: orientasi terbalik.
+- $\det B=0$: daftar kolom bukan basis, sehingga tidak menentukan orientasi ruang penuh.
+
+Untuk transformasi linear invertibel $A$, determinan dari basis yang ditransformasi adalah
+
+```math
+\det(AB)=\det A\,\det B.
+```
+
+Maka tanda $\det A$ menunjukkan apakah orientasi dipertahankan atau dibalik. Nilai mutlak $|\det A|$ adalah faktor perubahan volume berdimensi sama, sebagaimana geometri determinan dan produk rangkap pada bab sebelumnya.
+
+Di bidang, determinan dua vektor sisi $u,v$ adalah luas berarah jajaran genjang; tanda menunjukkan urutan orientasi. Di ruang tiga dimensi, $\det[u\ v\ w]=u\cdot(v\times w)$ merupakan volume berarah. Jika tanda nol, ketiga vektor dependen dan volume ruang hilang.
+
+Untuk komposisi $BA$, tanda determinan adalah produk tanda. Dua transformasi pembalik orientasi menghasilkan transformasi yang mempertahankannya, jika keduanya invertibel.
+
+Contoh refleksi terhadap sumbu horizontal $F=\operatorname{diag}(1,-1)$ dan rotasi $R$ sama-sama ortogonal. Refleksi $\det F=-1$, rotasi $\det R=1$; komposisi $RF$ memiliki determinan minus satu.
+
+##### Metrik di basis nonortonormal
+
+Jika $v=Bc$ dan $w=Bd$, maka
+
+```math
+v\cdot w=c^TB^TBd.
+```
+
+Matriks $G=B^TB$ adalah matriks Gram basis. Ia menentukan cara menghitung panjang dan sudut dari koordinat yang mungkin bukan ortonormal.
+
+Untuk basis $b_1=(2,0)^T$, $b_2=(1,1)^T$,
+
+```math
+B=\begin{bmatrix}2&1\\0&1\end{bmatrix},\qquad
+G=\begin{bmatrix}4&2\\2&2\end{bmatrix}.
+```
+
+Koordinat $c=(1,1)^T$ mewakili vektor fisik $(3,1)^T$. Norma kuadratnya adalah $c^TGc=10$, bukan $c^Tc=2$.
+
+Jika $M$ matriks transformasi dalam basis yang sama, syarat mempertahankan hasil kali dalam adalah
+
+```math
+M^TGM=G.
+```
+
+Buktinya: sesudah transformasi, hasil kali dalam koordinat menjadi $(Mc)^TG(Md)=c^TM^TGMd$. Kesamaan untuk setiap $c,d$ ekuivalen dengan kondisi tersebut.
+
+Jika basis ortonormal, $G=I$ dan kita mendapat syarat biasa $M^TM=I$.
+
+Analog untuk self-adjoint adalah $M^TG=GM$, sebagaimana LA10.01. Perbedaan antara isometri dan self-adjoint penting: persamaan pertama memuat perkalian dengan $M$ di kedua sisi metrik, persamaan kedua hanya menyatakan operator dan adjointnya sama.
+
+##### Arah normal berubah dengan aturan berbeda
+
+Misalkan bidang atau garis melalui suatu titik memiliki vektor normal $n\ne0$. Setiap arah tangen $v$ memenuhi $n^Tv=0$.
+
+Jika kita menerapkan transformasi linear invertibel $A$, arah tangen baru adalah $Av$. Agar tetap tegak lurus, normal baru dapat dipilih
+
+```math
+\widetilde n=A^{-T}n.
+```
+
+Periksa:
+
+```math
+\widetilde n^T(Av)=n^TA^{-1}Av=n^Tv=0.
+```
+
+Normal dapat dinormalisasi jika diperlukan. Transformasi normal secara umum bukan $An$, kecuali dalam keadaan khusus seperti transformasi ortogonal (ketika $A^{-T}=A$), atau ketika keduanya sejajar.
+
+Untuk persamaan bidang $n^Tx=d$ dan transformasi afin $y=Ax+a$, gunakan $x=A^{-1}(y-a)$:
+
+```math
+(A^{-T}n)^Ty=d+(A^{-T}n)^Ta.
+```
+
+Jika $A$ singular, aturan invers transpose tidak berlaku. Kita harus menganalisis citra bidang sebagai subruang atau ruang afin baru; dimensinya bisa menurun.
+
+Contoh $A=\operatorname{diag}(2,1)$ dan garis $x+y=1$. Normal asal $(1,1)^T$. Normal baru $(1/2,1)^T$, sehingga persamaan gambar garis adalah $y_1/2+y_2=1$. Arah awal $(1,-1)^T$ berubah menjadi $(2,-1)^T$, benar-benar tegak lurus normal baru.
+
+Pengetahuan ini menyatukan rank, sistem persamaan, transformasi, hasil kali dalam, dan determinan. Semua dibuktikan secara aljabar tanpa mengandalkan perangkat lunak atau prosedur grafis tertentu.
+
+#### LA13.02 — Bentuk kuadrat, metrik tangen, dan arah utama
+
+##### Bentuk kuadrat sebagai deskripsi lokal
+
+Bentuk kuadrat $x^TAx$ dengan $A$ simetris menggambarkan bagaimana suatu besaran berubah secara kuadratik terhadap arah $x$.
+
+Dalam geometri elips, bentuk $x^TAx=1$ untuk $A$ PD mendefinisikan kurva atau permukaan elipsoid. Diagonalisasi ortogonal memilih sumbu yang menghilangkan suku silang. Arah eigen menunjukkan arah utama dan nilai eigen menentukan skala.
+
+Contoh $A=\begin{bmatrix}5&2\\2&5\end{bmatrix}$ mempunyai nilai eigen $7$ pada $(1,1)^T$, dan $3$ pada $(1,-1)^T$. Elips $x^TAx=1$ mempunyai semisumbu $1/\sqrt7$ dan $1/\sqrt3$ sepanjang arah satuan tersebut.
+
+Namun jika kita memakai sebuah basis nonortonormal, panjang fisik direpresentasikan oleh bentuk kuadrat $x^TBx$ dengan $B$ PD, bukan selalu $x^Tx$.
+
+Pertanyaan arah dengan nilai terbesar dari $x^TAx$ per panjang kuadrat fisik menjadi
+
+```math
+\mathcal R_{A,B}(x)=\frac{x^TAx}{x^TBx},
+\qquad x\ne0,\quad A=A^T,\ B=B^T\gt 0.
+```
+
+Ini adalah hasil bagi Rayleigh tergeneralisasi yang telah dibahas sebelumnya. Kita akan menerapkannya pada kerangka geometri.
+
+##### Nilai eigen tergeneralisasi dan koreksi metrik
+
+Arah yang menjadi ekstrem hasil bagi tersebut dapat ditentukan melalui
+
+```math
+Ax=\lambda Bx,\qquad x\ne0.
+```
+
+Karena $B$ invertibel, ini ekuivalen dengan $B^{-1}Ax=\lambda x$.
+
+Namun $B^{-1}A$ tidak harus simetris dalam koordinat standar, meskipun $A,B$ simetris. Contoh $B=\operatorname{diag}(2,1)$ dan $A=\begin{bmatrix}0&1\\1&0\end{bmatrix}$:
+
+```math
+B^{-1}A=\begin{bmatrix}0&1/2\\1&0\end{bmatrix}.
+```
+
+Matriks ini tidak simetris. R5b p288 menggunakan simetri $B^{-1}A$ dalam alasan nilai eigen real; rumusan yang benar ialah $B^{-1}A$ self-adjoint terhadap metrik $B$ karena $(B^{-1}A)^TB=B(B^{-1}A)=A$.
+
+Untuk memperoleh matriks simetris dalam koordinat Euclidean, ambil akar kuadrat PD dari $B$. Gunakan $y=B^{1/2}x$. Maka
+
+```math
+B^{-1/2}AB^{-1/2}y=\lambda y.
+```
+
+Matriks $C=B^{-1/2}AB^{-1/2}$ real simetris. Teorema spektral menjamin nilai eigen real dan basis ortonormal $y_i$. Vektor $x_i=B^{-1/2}y_i$ menjadi basis $B$-ortonormal karena
+
+```math
+x_i^TBx_j=y_i^Ty_j=\delta_{ij}.
+```
+
+Dalam basis ini, kedua bentuk kuadrat sederhana sekaligus:
+
+```math
+x=\sum_i c_ix_i
+\quad\Longrightarrow\quad
+x^TBx=\sum_i c_i^2,\qquad
+x^TAx=\sum_i\lambda_i c_i^2.
+```
+
+Hasil bagi merupakan rata-rata berbobot nilai eigen. Minimumnya nilai eigen terkecil, maksimumnya nilai terbesar, dan semua arah dalam ruang eigen ekstrem yang bersesuaian mencapai hasil tersebut. Jika nilai ekstrem berulang, arah ekstrem tidak tunggal.
+
+##### Contoh aljabar dengan metrik nonstandar
+
+Ambil
+
+```math
+A=\begin{bmatrix}4&2\\2&2\end{bmatrix},\qquad
+B=\begin{bmatrix}4&0\\0&1\end{bmatrix}.
+```
+
+Akar positif $B^{1/2}=\operatorname{diag}(2,1)$. Matriks simetris tereduksi
+
+```math
+C=B^{-1/2}AB^{-1/2}
+=\begin{bmatrix}1&1\\1&2\end{bmatrix}.
+```
+
+Polinomial karakteristik $t^2-3t+1$ memberi $\lambda_\pm=(3\pm\sqrt5)/2$.
+
+Untuk tiap nilai eigen $\lambda$, persamaan $(1-\lambda)y_1+y_2=0$ memberi arah $y=(1,\lambda-1)^T$, sehingga arah koordinat awal $x=(1/2,\lambda-1)^T$.
+
+Dalam metrik $B$, panjang kuadrat arah ini adalah $4(1/2)^2+(\lambda-1)^2=1+(\lambda-1)^2$. Ia dapat dinormalisasi dengan membagi akar bilangan tersebut.
+
+Nilai ekstrem hasil bagi adalah $\lambda_-,\lambda_+$. Menghitung nilai eigen biasa dari $A$ saja akan memberi angka berbeda karena penyebut bukan metrik identitas.
+
+##### Tangent plane sebagai ruang koordinat lokal
+
+Untuk geometri permukaan, bayangkan sebuah permukaan halus dengan parameter lokal $u,v$. Pada satu titik, tersedia dua vektor tangen independen $p,q$ di $\mathbb R^3$. Kalkulus multivariabel biasanya menuliskan $p=\sigma_u$, $q=\sigma_v$ dari parameterisasi $\sigma(u,v)$. Di sini kita anggap kedua vektor tersebut sudah diberikan.
+
+Setiap vektor dalam bidang tangen dapat ditulis $t=p\xi+q\eta$. Namakan $T=[p\ q]$ (ukuran $3\times2$) dan $x=(\xi,\eta)^T$, sehingga $t=Tx$.
+
+Hasil kali titik fisik antara dua vektor tangen $Tx,Ty$ adalah
+
+```math
+(Tx)\cdot(Ty)=x^T(T^TT)y.
+```
+
+Maka matriks Gram lokal
+
+```math
+B=T^TT=\begin{bmatrix}p\cdot p&p\cdot q\\p\cdot q&q\cdot q\end{bmatrix}
+=\begin{bmatrix}E&F\\F&G\end{bmatrix}
+```
+
+disebut matriks **bentuk fundamental pertama** (*first fundamental form*).
+
+Istilah fundamental menunjuk struktur dasar; bentuk pertama mengukur jarak, sudut, dan luas infinitesimal dalam koordinat permukaan. Pada tingkat aljabar, ia adalah metrik Gram untuk basis tangen.
+
+Karena $p,q$ independen, rank $T=2$ dan $Tx\ne0$ untuk $x\ne0$. Maka $x^TBx=\|Tx\|^2\gt 0$. Jadi $B$ PD dan $EG-F^2\gt 0$.
+
+Lebih jauh, identitas Lagrange untuk hasil kali silang memberi
+
+```math
+EG-F^2=\|p\times q\|^2.
+```
+
+Jika $p,q$ dependen, $B$ singular dan tidak dapat berfungsi sebagai metrik PD pada pasangan koordinat itu. Inilah alasan aljabar bahwa sebuah parameterisasi permukaan memerlukan rank dua pada titik reguler.
+
+Contoh $p=(1,0,0)^T$, $q=(1,2,0)^T$.
+
+```math
+T=\begin{bmatrix}1&1\\0&2\\0&0\end{bmatrix},\qquad
+B=\begin{bmatrix}1&1\\1&5\end{bmatrix}.
+```
+
+Untuk $x=(1,1)^T$, vektor fisik $p+q=(2,2,0)^T$. Panjang kuadratnya delapan, sama dengan $x^TBx=8$. Koordinat $(1,1)$ sendiri memiliki panjang Euclidean kuadrat dua, tetapi panjang fisiknya berbeda karena basis tangen miring.
+
+##### Bentuk fundamental kedua sebagai data simetris
+
+Kalkulus II akan menjelaskan bagaimana permukaan melengkung keluar dari bidang tangennya. Jika vektor normal satuan $n$ telah dipilih, bentuk fundamental kedua dibentuk dari komponen normal turunan kedua parameterisasi.
+
+Nama koefisien yang umum adalah
+
+```math
+L=n\cdot\sigma_{uu},\qquad
+M=n\cdot\sigma_{uv},\qquad
+N=n\cdot\sigma_{vv}.
+```
+
+Untuk saat ini, anggap $L,M,N$ merupakan data real yang telah diberikan. Matriksnya
+
+```math
+A=\begin{bmatrix}L&M\\M&N\end{bmatrix}.
+```
+
+Matriks ini simetris. Jika normal dipilih berlawanan, $n$ menjadi $-n$, maka seluruh koefisien $A$ berubah tanda, sedangkan metrik $B$ tetap.
+
+Dalam kalkulus permukaan, kelengkungan normal sepanjang arah tangen $Tx$ diberikan oleh
+
+```math
+\kappa_n(x)=\frac{x^TAx}{x^TBx},
+\qquad x\ne0.
+```
+
+Persamaan ini di sini adalah jembatan dari data permukaan, bukan derivasi kalkulus lengkap. Penyebut positif berasal dari panjang kuadrat arah, sehingga hasil bagi tidak bergantung skala parameter arah.
+
+##### Operator kelengkungan dan arah utama
+
+Matriks representasi operator yang bersangkutan di basis tangen adalah
+
+```math
+W=B^{-1}A.
+```
+
+Walaupun $W$ dapat nonsimetris dalam koordinat biasa, ia self-adjoint terhadap metrik $B$, sehingga memiliki basis eigen $B$-ortonormal.
+
+Nilai eigen pasangan $(A,B)$ disebut kelengkungan utama (*principal curvatures*) $k_1,k_2$ (untuk normal dan konvensi tanda yang telah dipilih).
+
+Jika $Ax_i=k_iBx_i$, arah utama fisik adalah $t_i=Tx_i$. Karena $x_1,x_2$ dapat dipilih $B$-ortonormal,
+
+```math
+t_i\cdot t_j=x_i^TBx_j=\delta_{ij}.
+```
+
+Maka kedua arah tangen fisik benar-benar satuan dan saling tegak lurus, meskipun koordinat $x_1,x_2$ sendiri tidak tampak ortogonal dengan hasil kali titik standar.
+
+Jika $k_1=k_2=k$, karena operator dapat didiagonalisasi, $W=kI$, jadi $A=kB$. Hasil bagi kelengkungan bernilai $k$ pada semua arah tak nol; tidak ada sepasang arah utama unik. Titik permukaan seperti itu sering disebut *umbilic*; pembahasan geometri lebih luas menyusul.
+
+##### Contoh dengan metrik miring
+
+Gunakan $T$ dan $B$ dari contoh basis tangen sebelumnya:
+
+```math
+T=\begin{bmatrix}1&1\\0&2\\0&0\end{bmatrix},\quad
+B=\begin{bmatrix}1&1\\1&5\end{bmatrix}.
+```
+
+Misalkan data bentuk kedua adalah $A=\begin{bmatrix}2&2\\2&14\end{bmatrix}$. Maka
+
+```math
+\det(A-kB)=
+(2-k)(14-5k)-(2-k)^2
+=4(2-k)(3-k).
+```
+
+Kelengkungan utama adalah dua dan tiga.
+
+Untuk $k_1=2$, matriks $A-2B=\begin{bmatrix}0&0\\0&4\end{bmatrix}$, sehingga pilih $x_1=(1,0)^T$, yang sudah $B$-unit.
+
+Untuk $k_2=3$, $A-3B=\begin{bmatrix}-1&-1\\-1&-1\end{bmatrix}$, sehingga pilih $x_2=(-1/2,1/2)^T$. Norma $B$-nya satu dan $x_1^TBx_2=0$.
+
+Arah fisik $Tx_1=(1,0,0)^T$ dan $Tx_2=(0,1,0)^T$. Kedua arah ortonormal fisik, padahal koordinat $x_1,x_2$ memiliki hasil kali titik biasa $-1/2$.
+
+##### Kelengkungan Euler dan invarian
+
+Jika $t_1,t_2$ adalah arah utama satuan, sebuah arah tangen satuan dapat ditulis
+
+```math
+t=t_1\cos\theta+t_2\sin\theta
+```
+
+untuk sudut berarah $\theta$. Karena koordinatnya $x=x_1\cos\theta+x_2\sin\theta$, kita memperoleh
+
+```math
+\kappa_n(\theta)=k_1\cos^2\theta+k_2\sin^2\theta.
+```
+
+Pembuktiannya murni aljabar setelah data $A,B$ diberikan: penyebut satu oleh $B$-ortonormalitas, suku silang pembilang nol karena $Ax_i=k_iBx_i$.
+
+Hasil ini adalah bagian aljabar dari rumus kelengkungan normal Euler. Ia menyatakan bahwa kelengkungan arah lain berada di antara kedua kelengkungan utama.
+
+Kelengkungan Gaussian didefinisikan $K=k_1k_2$, dan kelengkungan rata-rata dengan konvensi biasa $H=(k_1+k_2)/2$. Dari trace dan determinan operator $W=B^{-1}A$,
+
+```math
+K=\det W=\frac{\det A}{\det B}
+=\frac{LN-M^2}{EG-F^2},\qquad
+H=\frac12\operatorname{tr}W.
+```
+
+Jika normal dibalik, $W$ berubah ke $-W$, sehingga kedua kelengkungan individu berbalik tanda (dan urutannya bertukar), $K$ tetap, sedangkan $H$ berganti tanda.
+
+Jika basis tangen diganti $T'=TS$ dengan $S$ invertibel, bentuk pertama dan kedua berubah melalui kongruensi
+
+```math
+B'=S^TBS,\qquad A'=S^TAS.
+```
+
+Operator baru memenuhi
+
+```math
+(B')^{-1}A'=S^{-1}B^{-1}AS=S^{-1}WS.
+```
+
+Jadi nilai eigen, trace, dan determinan operator tetap. Koordinat arah berubah menjadi $x'=S^{-1}x$, sedangkan arah fisik tetap $T'x'=Tx$.
+
+##### Contoh data geometris yang akan diturunkan kelak
+
+Berikut beberapa bentuk yang sudah mempunyai data fundamental, sehingga kita dapat memeriksa konsekuensi aljabarnya tanpa menghitung turunan permukaan sekarang.
+
+**Bidang datar:** jika $A=0$ dan $B$ sembarang PD, $W=0$. Kedua kelengkungan utama nol.
+
+**Bola jejari $R\gt 0$:** untuk pilihan normal dengan bentuk kedua $A=B/R$, maka $W=I/R$. Kedua kelengkungan utama $1/R$, sehingga semua arah mempunyai kelengkungan sama. Jika normal dibalik, keduanya menjadi $-1/R$. Kelengkungan Gaussian selalu $1/R^2$.
+
+**Silinder berjari-jari $R$:** pada koordinat panjang sepanjang sumbu dan sudut keliling, data $B=\operatorname{diag}(1,R^2)$ dan $A=\operatorname{diag}(0,R)$ untuk salah satu pilihan normal menghasilkan $k_1=0,k_2=1/R$. Arah sumbu datar, arah keliling melengkung; produk Gaussian nol. Konvensi normal berlawanan membalik tanda $1/R$.
+
+**Torus:** sebagai jembatan ke latihan R5b p296, dengan radius besar $a\gt b\gt 0$, diberikan
+
+```math
+B=\operatorname{diag}\left(b^2,(a+b\cos\theta)^2\right),\qquad
+A=\operatorname{diag}\left(b,(a+b\cos\theta)\cos\theta\right).
+```
+
+Karena $a\gt b$, setiap entri diagonal $B$ positif. Operator $W$ diagonal dengan nilai
+
+```math
+k_u=\frac1b,\qquad
+k_v=\frac{\cos\theta}{a+b\cos\theta}.
+```
+
+Keduanya bukan selalu terurut sebagai minimum dan maksimum; urutkan bila diperlukan. Produk Gaussian adalah $\cos\theta/[b(a+b\cos\theta)]$. Jika $\cos\theta\gt 0$, kedua nilai bertanda sama; jika $\cos\theta\lt 0$, bertanda berlawanan; jika $\cos\theta=0$, satu nilai nol.
+
+Perhitungan ini tidak membuktikan bahwa parameterisasi torus menghasilkan data $A,B$ tersebut. Penurunan melalui turunan, normal, dan parameterisasi adalah materi kalkulus yang akan dipelajari kemudian.
+
+##### Hessian sebagai jembatan ke Calculus II
+
+Untuk fungsi halus banyak variabel $f$, kalkulus multivariabel mendefinisikan Hessian sebagai matriks turunan parsial kedua. Nama **Hessian** merujuk pada Ludwig Otto Hesse.
+
+Jika fungsi memiliki turunan kedua kontinu, Hessian simetris. Pada titik kritis, bagian kuadratik dari pendekatan Taylor berbentuk
+
+```math
+f(p+h)\approx f(p)+\frac12h^TH(p)h.
+```
+
+Tanda $\approx$ disengaja: kedekatan orde dua tidak berarti kedua fungsi sama pada seluruh lingkungan.
+
+Aljabar linear mengklasifikasikan matriks $H$.
+
+- Jika PD, bagian kuadratik positif ketat pada setiap arah tak nol.
+- Jika negatif definit, bagian kuadratik negatif ketat.
+- Jika indefinit, terdapat dua arah dengan tanda berlawanan.
+- Jika semidefinit singular, arah tertentu bisa mempunyai suku kuadratik nol, sehingga suku orde tinggi menjadi penting.
+
+Ketika teori Taylor multivariabel menyediakan galat $o(\|h\|^2)$ yang sesuai, klasifikasi ketat pertama mendasari uji minimum lokal, maksimum lokal, dan titik pelana. Bagian semidefinit saja tidak memberikan kesimpulan pasti; contoh fungsi dengan orde lebih tinggi diperlukan.
+
+Jangan menyatakan minimum lokal otomatis global hanya karena satu titik kritis ditemukan. Kesimpulan global memerlukan syarat tambahan seperti bentuk kuadrat PD secara global atau konveksitas yang cocok beserta domain.
+
+Jika permukaan merupakan grafik $z=f(x,y)$ dan pada titik yang diperiksa gradiennya nol, basis tangen standar pada bidang horizontal memiliki $B=I$. Dengan normal ke atas, bentuk kedua pada titik tersebut adalah Hessian $H$. Maka nilai eigen Hessian memberi kelengkungan utama pada keadaan khusus ini.
+
+Untuk permukaan reguler umum dengan $B\ne I$, nilai eigen biasa dari Hessian atau matriks bentuk kedua tidak langsung memberikan kelengkungan utama. Persamaan yang sesuai tetap $Ax=\lambda Bx$.
+
+Secara konseptual, pemilihan arah utama menyederhanakan bagian kuadratik dalam koordinat tangen ortonormal menjadi
+
+```math
+z\approx\frac12(k_1x^2+k_2y^2).
+```
+
+Jika kedua nilai bertanda sama dan tak nol, bentuk orde dua terlihat eliptik; jika bertanda berlawanan, berbentuk pelana. Jika salah satu nol, klasifikasi orde dua tidak lengkap. R5b p295 menggunakan ungkapan bahwa permukaan berimpit dengan kuadrik setelah meniadakan suku orde tinggi; yang tepat adalah **aproksimasi orde dua**, bukan kesamaan eksak suatu lingkungan.
+
+Dengan demikian aljabar linear telah memberikan bahasa untuk membandingkan arah, mengukur panjang, memilih basis terbaik, dan mengklasifikasikan bentuk. Calculus II akan menjelaskan dari mana operator lokal itu berasal dan bagaimana ia berubah dari titik ke titik.
+
+#### Latihan sintesis
+
+##### A — Kerangka, komposisi, rank, orientasi
+
+1. Kerangka bidang memiliki asal $o=(1,2)^T$, basis $b_1=(2,0)^T$, $b_2=(1,1)^T$. Tentukan titik standar dengan koordinat lokal $(3,-1)^T$.
+2. Untuk kerangka soal 1, tentukan koordinat lokal titik standar $(4,5)^T$.
+3. Di kerangka soal 1, beri posisi standar titik $p$ berkoordinat lokal $(1,2)^T$ dan vektor perpindahan yang memiliki koordinat sama. Jelaskan selisihnya.
+4. Ambil kerangka pertama asal nol dan basis standar; kerangka kedua asal $(3,-1)^T$ dengan basis $(1,1)^T,(1,-1)^T$. Tentukan koordinat lokal titik $(5,2)^T$ pada kerangka kedua.
+5. Untuk kerangka kedua pada soal 4, tentukan koordinat arah standar $(5,2)^T$ tanpa translasi.
+6. Jika $A=\begin{bmatrix}2&1\\0&1\end{bmatrix}$ dan basis masukan serta keluaran sama dengan $B=\begin{bmatrix}1&1\\0&1\end{bmatrix}$, hitung representasi transformasi dalam basis baru.
+7. Untuk $F(x)=Ax+a$ dengan $A=\operatorname{diag}(2,3)$, $a=(1,2)^T$, dan $G(y)=Ry+b$ dengan $R=\begin{bmatrix}0&-1\\1&0\end{bmatrix}$, $b=(0,1)^T$, tentukan $G\circ F$.
+8. Untuk transformasi $F$ soal 7, hitung inversnya dan pulihkan titik awal dari $F(3,4)^T$.
+9. Beri representasi homogen afin $F$ soal 7.
+10. Apakah transformasi $F(x,y,z)=(x+y,z)$ injektif? Apakah surjektif? Cari rank dan kernel.
+11. Berikan dua masukan berbeda yang memiliki keluaran sama untuk soal 10.
+12. Jika suatu matriks $4\times3$ ber-rank tiga, apakah transformasi injektif dan/atau surjektif?
+13. Tentukan orientasi basis $b_1=(1,2)^T,b_2=(3,1)^T$.
+14. Jika transformasi $A$ memiliki determinan $-3$ dan $B$ determinan $2$, tentukan faktor luas absolut dan orientasi komposisi.
+15. Berikan contoh dua refleksi bidang yang komposisinya mempertahankan orientasi.
+16. Jika tiga vektor sisi memiliki hasil kali rangkap skalar nol, apa yang dapat disimpulkan tentang rank matriks sisinya?
+17. Misalkan basis miring $u=(2,1)^T,v=(1,2)^T$. Cari matriks Gram dan panjang kuadrat vektor berkoordinat $(1,-1)^T$.
+18. Untuk $G=\operatorname{diag}(4,1)$ dan $M=\operatorname{diag}(-1,1)$, uji apakah $M$ isometri relatif terhadap metrik $G$.
+19. Buktikan aturan transformasi normal $A^{-T}n$.
+20. Garis $2x+y=3$ dikenai $A=\operatorname{diag}(2,3)$ lalu translasi $(1,0)^T$. Tentukan persamaan hasil.
+
+##### B — Bentuk kuadrat dan metrik tangen
+
+21. Untuk elips $4x^2+2xy+4y^2=1$, tentukan arah sumbu serta panjang semisumbu.
+22. Untuk $A=\operatorname{diag}(3,8)$ dan $B=\operatorname{diag}(1,4)$, tentukan nilai eigen tergeneralisasi dan arah ekstrem.
+23. Dengan $A=\begin{bmatrix}0&2\\2&0\end{bmatrix}$ dan $B=\operatorname{diag}(4,1)$, selesaikan masalah $Ax=\lambda Bx$. Berikan vektor $B$-unit.
+24. Berikan contoh $A$ simetris dan $B$ PD sehingga $B^{-1}A$ tidak simetris, serta jelaskan alasan nilai eigennya tetap real.
+25. Jika $A,B$ memenuhi syarat simetris dan PD sebagaimana materi, buktikan vektor eigen tergeneralisasi dengan nilai berbeda $B$-ortogonal.
+26. Untuk $p=(1,1,0)^T,q=(0,1,1)^T$, hitung matriks Gram tangen $B$ dan $\det B$.
+27. Pada soal 26, hitung panjang kuadrat vektor tangen $t=2p-q$.
+28. Jika dua vektor tangen $p,q$ dependen, mengapa $B=T^TT$ tidak PD?
+29. Diberikan $B=\begin{bmatrix}1&1\\1&5\end{bmatrix}$ dan $A=\begin{bmatrix}2&2\\2&14\end{bmatrix}$, hitung kelengkungan utama sebagai nilai eigen tergeneralisasi, serta Gaussian dan rata-rata.
+30. Pada soal 29 dengan $T=\begin{bmatrix}1&1\\0&2\\0&0\end{bmatrix}$, verifikasi bahwa $x_1=(1,0)^T$ dan $x_2=(-1/2,1/2)^T$ memberikan arah tangen ortonormal.
+31. Jika bentuk kedua $A=0$ dan $B$ PD, tentukan kelengkungan utama dan Gaussian.
+32. Jika $A=-2B$, tentukan semua kelengkungan normal dan apakah arah utama unik.
+33. Jika kelengkungan utama $k_1=-1,k_2=3$, hitung kelengkungan normal pada sudut $\pi/4$ relatif terhadap arah pertama.
+34. Diberikan data silinder $B=\operatorname{diag}(1,9)$, $A=\operatorname{diag}(0,3)$, tentukan nilai eigen tergeneralisasi dan Gaussian.
+35. Diberikan data torus $a=4,b=1,\theta=\pi$, tentukan $k_u,k_v$ serta tanda Gaussian.
+36. Jika data permukaan dalam basis baru memenuhi $A'=S^TAS,B'=S^TBS$, buktikan operator kelengkungan baru serupa dengan yang lama. Jelaskan perubahan jika normal dibalik.
+
+#### Evaluasi mandiri
+
+E1. Suatu kerangka bidang memiliki asal $o=(2,1)^T$, basis $b_1=(1,2)^T,b_2=(2,1)^T$. Temukan koordinat lokal dari titik standar $(6,6)^T$, dan tentukan orientasi kerangka.
+
+E2. Ambil $F(x)=Ax+a$ dengan $A=\begin{bmatrix}1&2\\0&1\end{bmatrix}$, $a=(3,1)^T$. Ambil $G(y)=\operatorname{diag}(-1,1)y$. Hitung komposisi $G\circ F$, inversnya, dan tanda orientasi.
+
+E3. Garis $x+2y=4$ dipetakan oleh $y'=Ax$ (di sini $x$ adalah vektor titik) dengan $A=\operatorname{diag}(2,1/2)$. Tentukan persamaan garis baru melalui transformasi normal, dan verifikasi satu titik.
+
+E4. Buktikan bahwa jika $T$ mempunyai kolom basis tangen independen, maka $B=T^TT$ PD dan koordinat $B$-ortonormal menghasilkan arah tangen fisik ortonormal.
+
+E5. Buktikan nilai eigen dari $Ax=\lambda Bx$ real dan terdapat basis $B$-ortonormal untuk $A$ simetris, $B$ PD, tanpa mengasumsikan $B^{-1}A$ simetris.
+
+E6. Untuk $A=\begin{bmatrix}4&0\\0&-3\end{bmatrix}$ dan $B=\begin{bmatrix}2&0\\0&3\end{bmatrix}$, tentukan nilai ekstrem Rayleigh tergeneralisasi, arah $B$-unit, dan nilai hasil bagi pada kombinasi arah bersudut $\pi/3$ dari arah nilai terkecil.
+
+E7. Diberikan $T=\begin{bmatrix}2&1\\0&1\\0&0\end{bmatrix}$ dan $A=\begin{bmatrix}8&4\\4&5\end{bmatrix}$. Hitung $B=T^TT$, nilai utama, Gaussian, arah utama fisik satuan, serta jelaskan apa yang berubah jika normal dibalik.
+
+E8. Jelaskan mengapa Hessian semidefinit tidak cukup untuk memutuskan ekstrem dan mengapa nilai eigen biasa matriks bentuk fundamental kedua tidak selalu merupakan kelengkungan utama.
+
+#### Pembahasan latihan
+
+##### A
+
+1. $p=o+3b_1-b_2=(1,2)+(6,0)-(1,1)=(6,1)^T$.
+2. $p-o=(3,3)^T$. Persamaan $2c_1+c_2=3,c_2=3$ memberi $(0,3)^T$.
+3. Perpindahan adalah $b_1+2b_2=(4,2)^T$. Posisi titik $o+(4,2)^T=(5,4)^T$. Selisihnya titik asal.
+4. Kurangi asal kedua: $(5,2)-(3,-1)=(2,3)$. Dari $a+b=2,a-b=3$, diperoleh $a=5/2,b=-1/2$.
+5. Untuk arah, langsung selesaikan $a+b=5,a-b=2$, memberi $(7/2,3/2)^T$.
+6. $B^{-1}=\begin{bmatrix}1&-1\\0&1\end{bmatrix}$. Perkalian $AB=\begin{bmatrix}2&3\\0&1\end{bmatrix}$ dan $B^{-1}AB=\begin{bmatrix}2&2\\0&1\end{bmatrix}$.
+7. $RA=\begin{bmatrix}0&-3\\2&0\end{bmatrix}$ dan $Ra+b=(-2,2)^T$. Komposisi $(G\circ F)(x)=RAx+(-2,2)^T$.
+8. $F^{-1}(y)=\operatorname{diag}(1/2,1/3)(y-(1,2)^T)$. $F(3,4)^T=(7,14)^T$, inversnya mengembalikan $(3,4)^T$.
+9. $\begin{bmatrix}2&0&1\\0&3&2\\0&0&1\end{bmatrix}$.
+10. Matriks $\begin{bmatrix}1&1&0\\0&0&1\end{bmatrix}$ memiliki rank dua. Kernel span $(1,-1,0)^T$. Tidak injektif, tetapi surjektif ke $\mathbb R^2$.
+11. $(0,0,0)^T$ dan $(1,-1,0)^T$ sama-sama dikirim ke nol.
+12. Injektif karena rank sama dengan dimensi domain tiga. Tidak surjektif karena keluaran berdimensi empat sedangkan rank tiga.
+13. Determinan $1\cdot1-3\cdot2=-5$, orientasi terbalik.
+14. $\det(BA)=2(-3)=-6$. Faktor luas atau volume absolut enam, orientasi terbalik.
+15. Refleksi kedua sumbu: $\operatorname{diag}(1,-1)$ dan $\operatorname{diag}(-1,1)$. Komposisi $-I_2$ memiliki determinan positif satu.
+16. Determinan tiga kolom nol, sehingga rank kurang dari tiga; volume ruang penuh menghilang.
+17. $G=\begin{bmatrix}5&4\\4&5\end{bmatrix}$. Untuk $c=(1,-1)^T$, $c^TGc=5-4-4+5=2$. Vektor fisik $(1,-1)^T$ juga bernorma kuadrat dua.
+18. $M^TGM=\operatorname{diag}((-1)^2 4,1)=G$. Ya.
+19. Jika $n^Tv=0$, maka $(A^{-T}n)^T(Av)=n^TA^{-1}Av=n^Tv=0$. Ini memerlukan $A$ invertibel.
+20. Normal baru $A^{-T}(2,1)^T=(1,1/3)^T$. Karena translasi $a=(1,0)^T$, ruas kanan menjadi $3+1=4$. Persamaan hasil $y_1+y_2/3=4$.
+
+##### B
+
+21. Matriks $\begin{bmatrix}4&1\\1&4\end{bmatrix}$ memiliki nilai lima dan tiga dengan arah $(1,1)^T/\sqrt2$ dan $(1,-1)^T/\sqrt2$. Semisumbu $1/\sqrt5$ dan $1/\sqrt3$.
+22. $B^{-1}A=\operatorname{diag}(3,2)$. Nilai minimum dua pada arah $e_2$, maksimum tiga pada $e_1$.
+23. $C=B^{-1/2}AB^{-1/2}=\begin{bmatrix}0&1\\1&0\end{bmatrix}$. Nilai $-1,1$, dengan $y_\pm=(1,\pm1)^T/\sqrt2$. Vektor $x_\pm=(1/(2\sqrt2),\pm1/\sqrt2)^T$ merupakan $B$-unit dan memenuhi persamaan.
+24. $A=\begin{bmatrix}0&1\\1&0\end{bmatrix}$, $B=\operatorname{diag}(3,1)$. $B^{-1}A=\begin{bmatrix}0&1/3\\1&0\end{bmatrix}$ tidak simetris. Ia serupa dengan $B^{-1/2}AB^{-1/2}$ yang simetris, sehingga semua nilai eigen real.
+25. $x^TAy=\mu x^TBy$ dan $(Ax)^Ty=\lambda x^TBy$. Karena $A$ simetris, kedua ruas kiri sama. Maka $(\lambda-\mu)x^TBy=0$, sehingga $x^TBy=0$ jika nilai berbeda.
+26. $p\cdot p=2,q\cdot q=2,p\cdot q=1$. Jadi $B=\begin{bmatrix}2&1\\1&2\end{bmatrix}$ dan determinan tiga.
+27. Dengan koordinat $(2,-1)$, bentuk $2(4)+2(2)(-1)+2(1)=6$. Vektor tangen fisik $(2,1,-1)$ juga mempunyai norma kuadrat enam.
+28. Jika kolom $T$ dependen, terdapat $x\ne0$ dengan $Tx=0$. Maka $x^TBx=\|Tx\|^2=0$, sehingga tidak PD.
+29. Determinan pensil $(2-k)(14-5k)-(2-k)^2=4(2-k)(3-k)$, jadi nilai dua dan tiga. Gaussian enam, rata-rata $5/2$.
+30. $Tx_1=(1,0,0)^T$, $Tx_2=(0,1,0)^T$. Keduanya satuan dan hasil kali titik nol; koordinat normalisasi harus memakai metrik $B$.
+31. $B^{-1}A=0$, kedua nilai nol, Gaussian nol.
+32. $B^{-1}A=-2I$. Hasil bagi setiap arah sama dengan minus dua; setiap arah menjadi arah eigen, tidak ada sumbu utama yang unik.
+33. $-1\cos^2(\pi/4)+3\sin^2(\pi/4)=(-1+3)/2=1$.
+34. $B^{-1}A=\operatorname{diag}(0,1/3)$. Kelengkungan nol dan $1/3$, Gaussian nol.
+35. $\cos\pi=-1$. $k_u=1$, $k_v=-1/(4-1)=-1/3$. Gaussian negatif $-1/3$ (tipe hiperbolik).
+36. $(S^TBS)^{-1}(S^TAS)=S^{-1}B^{-1}AS$, keserupaan. Jika normal dibalik, $A$ dan $W$ menjadi negatifnya, sehingga kedua nilai eigen berganti tanda, Gaussian tetap, rata-rata berganti tanda.
+
+#### Pembahasan evaluasi
+
+E1. $p-o=(4,5)^T$. Persamaan $c_1+2c_2=4,\ 2c_1+c_2=5$ memberi $c_2=1,c_1=2$. Determinan basis $1\cdot1-2\cdot2=-3$, orientasi terbalik.
+
+E2. Matriks komposisi $M=\operatorname{diag}(-1,1)A=\begin{bmatrix}-1&-2\\0&1\end{bmatrix}$ dan translasi $d=(-3,1)^T$, sehingga hasil $Mx+d$. Karena $M^2=I$, $M^{-1}=M$. Invers memetakan $z\mapsto M(z-d)$, yakni $M(z+(3,-1)^T)$. Determinan $M=-1$, orientasi dibalik.
+
+E3. Normal awal $n=(1,2)^T$, normal baru $A^{-T}n=(1/2,4)^T$. Garis baru $y_1/2+4y_2=4$. Titik asal $(0,2)^T$ terletak pada garis lama; gambarnya $(0,1)^T$ memenuhi $0+4=4$.
+
+E4. Untuk setiap $x\ne0$, independensi kolom membuat $Tx\ne0$, sehingga $x^T(T^TT)x=\|Tx\|^2\gt 0$. Matriks $B$ simetris PD. Jika $x_i^TBx_j=\delta_{ij}$, maka $(Tx_i)\cdot(Tx_j)=x_i^TBx_j=\delta_{ij}$. Arah fisik ortonormal.
+
+E5. Karena $B$ PD, akar $B^{1/2}$ simetris invertibel tersedia. Substitusi $y=B^{1/2}x$ memberi $Cy=\lambda y$ dengan $C=B^{-1/2}AB^{-1/2}$ simetris real. Teorema spektral memberi nilai real dan basis ortonormal $y_i$. Tetapkan $x_i=B^{-1/2}y_i$; ini basis karena pemetaan invertibel, dan $x_i^TBx_j=y_i^Ty_j=\delta_{ij}$.
+
+E6. Nilai eigen $2,-1$. Arah $B$-unit untuk minimum minus satu adalah $v_1=(0,1/\sqrt3)^T$; untuk maksimum dua adalah $v_2=(1/\sqrt2,0)^T$. Pada kombinasi $v_1\cos(\pi/3)+v_2\sin(\pi/3)$, hasil bagi $-1(1/4)+2(3/4)=5/4$.
+
+E7. $B=\begin{bmatrix}4&2\\2&2\end{bmatrix}$. Determinan pensil
+
+```math
+\det(A-kB)=(8-4k)(5-2k)-(4-2k)^2
+=4(2-k)(3-k).
+```
+
+Nilai utama dua dan tiga, Gaussian enam. Untuk dua, kernel memaksa $x_2=0$; pilih $x_1=(1/2,0)^T$. Untuk tiga, persamaan $-4x-2y=0$; pilih $x_2=(-1/2,1)^T$. Keduanya $B$-unit, dan $Tx_1=(1,0,0)^T$, $Tx_2=(0,1,0)^T$. Jika normal dibalik, kedua nilai menjadi minus dua dan minus tiga, arah utama sebagai garis tetap, dan Gaussian enam tetap.
+
+E8. Hessian semidefinit dapat bernilai nol pada arah nonnol. Pada arah tersebut suku kuadratik tidak menentukan tanda perubahan fungsi; suku orde lebih tinggi dapat menentukan hasil yang berbeda. Selain itu matriks bentuk fundamental kedua $A$ mengukur bentuk normal dalam koordinat tangen, sedangkan panjang arah diukur oleh $B$. Karena itu kelengkungan normal adalah $x^TAx/(x^TBx)$, dan arah ekstrem adalah solusi $Ax=\lambda Bx$. Nilai eigen biasa $A$ saja tepat jika $B=I$ (atau jika kasus khusus memberikan kesamaan secara kebetulan). Kalkulus II akan memberikan semua syarat regularitas dan pembuktian diferensial yang mendasari interpretasi ini.
+
+#### Cek penguasaan akhir
+
+Jika Anda dapat menjelaskan perbedaan representasi koordinat dengan transformasi fisik, menentukan kapan informasi arah hilang melalui rank, dan menghubungkan metrik Gram dengan masalah nilai eigen tergeneralisasi, maka fondasi aljabar linear untuk tahap kalkulus berikutnya telah terbentuk.
+
+Jangan melompati batas antara bukti aljabar yang kita selesaikan di sini dan teorema kalkulus yang masih harus dibuktikan. Kekuatannya justru terletak pada pemisahan yang jelas: kita sudah mengetahui bagaimana mengolah data matriks lokal, sebelum mempelajari bagaimana turunan menghasilkan data tersebut dari suatu fungsi atau permukaan.
+
+### LA 13.1 B — Audit teorema dan batas penggunaan
+
+Selesainya satu rangkaian materi tidak berarti seluruh teorema dapat dipakai tanpa syarat. Bab penutup ini membuat daftar pertanyaan yang harus Anda ajukan sebelum menggunakan hasil linear algebra.
+
+Apakah matriks persegi? Apakah field real atau kompleks? Apakah basis ortonormal? Apakah vektor tidak nol? Apakah matriks simetris atau definit positif? Apakah dinamika yang ditanyakan diskret atau kontinu?
+
+Anda tidak perlu hafal semua jawaban saat pertama membaca. Gunakan audit ini sebagai jalan kembali ke bukti asli. Semua rujukan internal mengarah pada materi yang telah dipelajari, bukan definisi baru tanpa penjelasan.
+
+#### 1. Dari persamaan ke struktur: LA01–LA03
+
+##### Uji 1 — Operasi baris tidak selalu menjaga ruang kolom
+
+Operasi baris elementer mempertahankan himpunan solusi dari sistem yang seluruh augmented matrix-nya ditransformasikan bersama. Untuk $A\in\mathbb R^{m\times n}$ dan $E$ invertibel,
+
+```math
+Ax=b\quad\Longleftrightarrow\quad EAx=Eb.
+```
+
+Tetapi ruang kolom $EA$ adalah $E(C(A))$, tidak harus sama dengan $C(A)$. Pilih kolom $A=(1,0)^T$ dan $E$ yang menukar dua baris; garis asal berubah dari sumbu pertama ke sumbu kedua.
+
+**Remediasi:** LA01 bagian A–B, LA04 bagian B. Jangan mencari basis ruang kolom dengan mengambil pivot columns dari RREF sebagai vektor asli; gunakan indeks pivot RREF untuk memilih kolom matriks asli.
+
+##### Uji 2 — Matriks persegi dan rectangular
+
+Jika $A$ berukuran $m\times n$, persamaan $Ax=b$ memetakan $\mathbb R^n$ ke $\mathbb R^m$. Kernel berada di domain, citra di codomain. Untuk matriks persegi, beberapa kondisi ekuivalen: invertibel, kernel nol, rank $n$, determinan tidak nol, semua ruas kanan mempunyai solusi unik.
+
+Untuk matriks rectangular, injectivity dan surjectivity tidak ekuivalen. Matriks
+
+```math
+A=\begin{pmatrix}1&0\\0&1\\0&0\end{pmatrix}
+```
+
+injective tetapi tidak onto $\mathbb R^3$. $A^TA=I_2$ meski $AA^T\ne I_3$. Matriks ini tidak mempunyai invers dua sisi. Ia memiliki invers kiri, salah satunya $A^T$.
+
+**Remediasi:** LA02 bagian A–B; LA04 bagian A–B. Tulis ukuran sebelum mengalikan.
+
+##### Uji 3 — LU tanpa pivot dan LDU/LDL
+
+Eliminasi tanpa pertukaran baris menghasilkan $A=LU$ bila pivot yang diperlukan taknol. Matriks $\begin{pmatrix}0&1\\1&0\end{pmatrix}$ invertibel tetapi tidak mempunyai faktorisasi $A=LU$ dengan $L$ segitiga bawah diagonal satu dan $U$ segitiga atas. Pada baris pertama $u_{11}=0,u_{12}=1$, maka entri kiri bawah hasil $LU$ selalu nol, bertentangan dengan satu.
+
+Pertukaran baris memungkinkan $PA=LU$. Ketika menukar di tahap berikutnya, multiplier lama perlu ikut ditukar pada bagian kolom $L$ yang sudah dibangun. Untuk matriks simetris definit positif, faktorisasi $LDL^T$ dengan diagonal $D$ positif tersedia tanpa pivot nol; simetri saja tidak menjamin ini.
+
+**Remediasi:** LA03 dan LA10 bagian B. Jangan membawa syarat SPD ke sembarang matriks simetris.
+
+#### 2. Basis dan determinan: LA04–LA05
+
+##### Uji 4 — Rank, dimensi dan pemilihan basis
+
+Ruang vektor dapat memiliki banyak basis. Dimensinya invariant, bukan isi basisnya. Jika $v_1,v_2,v_3$ dependent, setidaknya satu dapat ditulis dari yang lain; tidak berarti setiap anggota redundant. Misalnya $(e_1,e_1,e_2)$ dependent, tapi menghapus $e_2$ menghilangkan arah kedua.
+
+Teorema rank-nullity untuk $T:V\to W$, dengan $V$ berdimensi berhingga, ialah
+
+```math
+\dim V=\dim\ker T+\dim\operatorname{im}T.
+```
+
+Tidak perlu mengasumsikan $T$ invertibel. Pada subruang $U\subseteq V$, restriction dapat mempunyai kernel lebih kecil; gunakan rumus untuk domain $U$, bukan seluruh $V$.
+
+##### Uji 5 — Determinan blok
+
+Rumus determinan untuk matriks blok segitiga berlaku tanpa syarat bahwa blok diagonal invertibel. Untuk matriks empat blok umum, tidak sah mengganti determinan dengan $\det(AD-BC)$ tanpa kondisi tambahan yang benar. Contoh $2\times2$ blok aktual yang sudah dibahas pada LA05 menunjukkan kegagalan bahkan ketika beberapa blok commute.
+
+Jika $A$ blok persegi invertibel dan ukuran sesuai, identitas Schur yang aman adalah
+
+```math
+\det\begin{pmatrix}A&B\\C&D\end{pmatrix}
+=\det A\cdot\det(D-CA^{-1}B).
+```
+
+Pembuktiannya melalui eliminasi blok, sehingga jelas hipotesis yang digunakan. Jika $A$ singular jangan memasukkan $A^{-1}$; cari pivot blok lain, atau metode determinan yang tidak membutuhkan inverse tersebut.
+
+##### Uji 6 — Adjugat dan orientasi
+
+Identitas $A\operatorname{adj}A=\det(A)I$ berlaku pada matriks persegi, termasuk singular. Namun rumus invers $\operatorname{adj}A/\det A$ hanya untuk determinan nonnol. Untuk matriks ukuran satu, adjugat matriks $[a]$ adalah $[1]$ dengan konvensi determinan kosong satu.
+
+Dalam geometri real, volume paralelotope adalah nilai absolut determinan; tanda determinan membawa orientasi. Volume nol berarti vektor tepi dependent. Mengambil akar atau nilai absolut tidak boleh menghapus informasi orientasi tanpa menyadari tujuan.
+
+**Remediasi:** LA04–LA05, LA08 Gram volume.
+
+#### 3. Transformasi, eigen dan ortogonalitas: LA06–LA09
+
+##### Uji 7 — Keserupaan tidak sama dengan kongruensi
+
+Matriks representasi pemetaan antara basis domain $P$ dan basis codomain $Q$ ialah $Q^{-1}AP$. Jika basis keduanya sama dan ukuran persegi, hasil $P^{-1}AP$ adalah keserupaan. Jika codomain tetap standar, hasil hanya $AP$. Jangan mengganti $AP$ dengan similarity dalam setiap perubahan basis.
+
+Bentuk kuadratik $x^TAx$ berubah menjadi $y^TP^TAPy$ ketika $x=Py$. Ini kongruensi, bukan keserupaan. Determinan pada kongruensi berubah dengan faktor $\det(P)^2$. Pada keserupaan determinan tetap.
+
+##### Uji 8 — Nilai eigen berulang dan basis
+
+Matriks dengan $n$ nilai eigen berbeda pada field yang digunakan memiliki basis eigen. Jika nilai berulang, diagonalizability perlu diperiksa. Matriks $I_2$ dan $J_2(1)$ sama-sama hanya memiliki nilai eigen satu dengan multiplicity aljabar dua. Yang pertama mempunyai eigenspace dua dimensi, yang kedua satu dimensi.
+
+Dua matriks diagonalizable di field yang sama dan commute mempunyai sebuah basis eigen bersama. Pernyataan itu bukan bahwa **seluruh** eigenvector keduanya sama. Misalnya $I$ commute dengan setiap matriks; semua vektor nonnol eigenvector $I$, tetapi belum tentu eigenvector matriks lain.
+
+Ketika polinomial karakteristik tidak split di $\mathbb R$, sebuah basis eigen kompleks mungkin ada tanpa basis eigen real. Rotasi real dengan sudut tidak kelipatan $\pi$ adalah contoh.
+
+##### Uji 9 — Proyeksi dan hasil bagi nol
+
+Koefisien proyeksi $\langle v,u\rangle/\langle u,u\rangle$ mensyaratkan $u\ne0$. Komponen bertanda $\langle v,u/\|u\|\rangle$ bisa negatif. Panjang proyeksi adalah nilai absolutnya. Sudut antara dua vektor melalui arccos membutuhkan kedua vektor nonnol.
+
+Cauchy–Schwarz mencakup kasus nol. Untuk dua vektor nonnol, kesamaan berarti dependent. Gram matrix dari keluarga bebas linear definit positif; jika keluarga dependent, ia semidefinit positif singular.
+
+##### Uji 10 — Orthogonal matrices dan least squares
+
+Jika $Q$ kolom ortonormal dan berukuran $m\times r$, maka $Q^TQ=I_r$. $QQ^T$ adalah proyektor ke ruang kolom, tidak otomatis $I_m$.
+
+QR tereduksi dari kolom bebas linear dapat dipilih unik dengan diagonal $R$ positif. Pada rank-deficient, bentuk dan syarat keunikan itu tidak boleh dipaksakan. Gram–Schmidt perlu memastikan residu nonnol sebelum normalisasi.
+
+Untuk least squares, solusi $(A^TA)^{-1}A^Tb$ hanya sah bila $A$ memiliki rank kolom penuh. Normal equation $A^TAx=A^Tb$ tetap mencirikan peminimum walaupun rank kurang. Dalam kasus itu prediksi $Ax$ unik, tetapi parameter bisa tidak unik. Pseudoinvers memilih peminimum norma paling kecil.
+
+**Remediasi:** LA06–LA09. Buktikan ortogonalitas residual sebelum memilih rumus tertentu.
+
+#### 4. Spektrum, bentuk kuadratik dan fungsi: LA10–LA11
+
+##### Uji 11 — Simetri bergantung pada produk dalam
+
+Pada basis ortonormal standar, matriks real self-adjoint berarti $A^T=A$. Pada basis tidak ortonormal dengan Gram $G$ SPD, uji yang tepat $A^TG=GA$. Karena itu tampilan entri matriks bukan seluruh informasi tentang geometri.
+
+Teorema spektral untuk matriks real simetris memberi basis eigen ortonormal. Matriks diagonalizable sembarang dapat mempunyai basis eigen miring. Bukti teorema spektral memerlukan real eigenvalue dan invariant orthogonal complement, bukan hanya jumlah akar polinomial karakteristik.
+
+##### Uji 12 — SVD dan singular value nol
+
+SVD berlaku bagi matriks real rectangular dan rank-deficient. Nilai singular adalah akar nonnegatif dari eigenvalue $A^TA$. Untuk $\sigma\gt 0$, membentuk $u=Av/\sigma$ sah. Untuk $\sigma=0$, $Av=0$ sehingga pembagian tidak sah. Ruang komplemen di sisi kiri perlu dilengkapi terpisah.
+
+Jika matriks tidak persegi, tidak mempunyai definisi eigenvalue biasa dari persamaan $Ax=\lambda x$ tanpa identifikasi domain/codomain. Nilai singular tetap terdefinisi.
+
+##### Uji 13 — Definiteness dan generalized eigen
+
+Matriks simetris definit positif berarti $x^TAx\gt 0$ untuk semua vektor nonnol. Syarat semua leading principal minors positif ekuivalen untuk simetris. Syarat semua leading principal minors taknegatif **bukan** kriteria PSD; matriks $\operatorname{diag}(0,-1)$ counterexample. Untuk PSD, seluruh principal minors diperlukan.
+
+Pada masalah $Ax=\lambda Bx$ dengan $A$ simetris dan $B$ SPD, nilai eigen real dan terdapat basis $B$-ortonormal. $B^{-1}A$ tidak harus simetris; ia serupa dengan $B^{-1/2}AB^{-1/2}$. Jika $B$ hanya invertibel tetapi indefinite, spektrum kompleks dapat muncul.
+
+Hasil bagi Rayleigh mensyaratkan $x\ne0$; untuk generalized quotient, denominator positif di bawah SPD. Ekstremum pada unit sphere, bukan segala vektor dalam unit ball termasuk nol.
+
+##### Uji 14 — Ruang fungsi dan normalisasi
+
+Ruang polinomial $\mathcal P_n$ memuat derajat paling tinggi $n$ dan polinomial nol. Turunan linear tetapi penambahan konstanta tetap yang nonnol tidak linear. Antiturunan menjadi pemetaan linear tunggal setelah konstanta ditentukan melalui titik dasar, misalnya $\int_a^x p(t)dt$.
+
+Integral $\int f g$ merupakan produk dalam pada fungsi kontinu real pada interval nondegenerate. Tanpa regularitas atau identifikasi fungsi hampir di mana-mana, integral kuadrat bisa nol pada fungsi yang tidak identik nol.
+
+Polinomial Legendre dinormalisasi melalui $P_n(1)=1$, bukan $P_n(0)=1$, dan bukan norma satu. Rumus Rodrigues memanfaatkan akar kelipatan pada kedua batas. Jangan membuang suku batas hanya karena menginginkan hasil ortogonal.
+
+**Remediasi:** LA10 bagian A–D dan LA11 bagian A–C.
+
+#### 5. Jordan dan dinamika: LA12
+
+##### Uji 15 — Pemilihan generalized Jordan chain
+
+Generalized eigenspace dari $\lambda$ ialah $\ker(A-\lambda I)^k$ untuk $k$ cukup besar. Generalized eigenvector bukan eigenvector generalized symmetric problem $Ax=\lambda Bx$.
+
+Pemilihan sembarang basis pada eigenspace tidak selalu dapat diperpanjang menjadi rantai dengan panjang yang diperlukan. Pada $J_2(0)\oplus[0]$, vektor eigen $e_3$ tidak berada dalam citra nilpotent, sehingga tidak memiliki preimage untuk menjadi bagian bawah rantai panjang dua. Pembuktian Jordan yang sah memakai kernel filtration dan compatibility antar lapisan.
+
+Ukuran blok dapat dipulihkan dari selisih nullity $\dim\ker N^k-\dim\ker N^{k-1}$; selisih itu menghitung jumlah rantai dengan panjang paling sedikit $k$.
+
+##### Uji 16 — Kestabilan diskret dan kontinu
+
+Untuk sistem diskret linear $x_{k+1}=Ax_k$, semua orbit menuju nol jika dan hanya jika seluruh nilai eigen berada di dalam disk satuan terbuka. Untuk semua orbit bounded, perlu $\rho(A)\le1$ dan setiap blok pada lingkaran satuan berukuran satu. Sekadar $|\lambda|\le1$ tidak cukup.
+
+Untuk sistem kontinu konstant $x'=Ax$ yang telah dibangun lewat Jordan finite, eigenvalue dengan bagian real negatif menghasilkan faktor eksponensial yang menyusut. Bagian real nol perlu memperhatikan rantai; faktor polinomial dapat tumbuh. Jangan memakai uji disk satuan dari model diskret untuk waktu kontinu.
+
+##### Uji 17 — Positivitas Markov dan konvergensi Jacobi
+
+Matriks Markov kolom-stokastik nonnegatif mempertahankan massa distribusi. Positivitas ketat memungkinkan kontraksi pada selisih distribusi dan konvergensi. Nonnegativitas atau irreducibility tanpa aperiodisitas tidak cukup; matriks pertukaran dua keadaan memberi orbit periodik.
+
+Jacobi konvergen untuk setiap tebakan awal jika iteration matrix mempunyai spectral radius kurang dari satu. Diagonal dominance ketat merupakan syarat cukup. SPD saja tidak menjamin konvergensi; contoh matriks diagonal satu dengan semua off-diagonal $3/4$ memiliki iteration eigenvalue $-3/2$.
+
+##### Uji 18 — Norma Frobenius versus norma operator
+
+Keduanya submultiplikatif, tetapi norma Frobenius pada identitas ukuran $n$ adalah $\sqrt n$; norma induced pada identitas adalah satu. Karena itu batas $\|e^{At}\|_F\le e^{|t|\|A\|_F}$ salah untuk $n\gt 1$, bahkan $A=0$. Batas yang berasal dari penjumlahan seri perlu mempertahankan suku konstan yang benar. Pembuktian umum konvergensi eksponensial matriks adalah jembatan Calc II, sedangkan verifikasi polinomial nilpoten hingga sudah sah di LA12.
+
+**Remediasi:** LA12 bagian A–D. Sebelum menguji stabilitas, tulis recurrence atau ODE yang benar.
+
+#### 6. Catatan audit sumber dan penempatan materi
+
+Sumber R5a ialah PDF pengguna Korman bertanggal 15 Agustus 2023, cetak hlm.1–191. Berkas tersebut berhenti setelah Ch5, meskipun daftar isi memuat Ch6–7. Untuk mencegah klaim berdasarkan halaman hilang, R5b adalah manuskrip lengkap resmi penulis bertanggal 20 Agustus 2023, cetak hlm.192–296 untuk kelanjutan. Dua versi dicatat terpisah, tidak dianggap identik byte-for-byte. R5c ialah koreksi resmi penulis.
+
+Audit sepanjang pembelajaran telah memperbaiki beberapa hal berikut. Tabel ini menempatkan koreksi di bagian yang dapat dibaca ulang; tidak mengutip soal sumber secara verbatim.
+
+| Lokator | Risiko atau koreksi | Rujukan belajar |
+|---|---|---|
+| R5a hlm.2,15,18 | Skala taknol; RREF tidak selalu identitas; variabel bebas | LA01 |
+| R5a hlm.32,47,49,57,61,63–73 | Dependensi bukan sembarang redundant; pivot; invers; urutan multiplier; basis dan rank | LA02–04 |
+| R5a hlm.79,90,97,101 | Biaya cofactor, geometri degenerat, determinan blok dengan syarat | LA05 |
+| R5a hlm.125,128,157–158 | Common eigenbasis; CH umum; basis domain dan codomain | LA06–07 |
+| R5a hlm.129,144,148–154 | Komponen proyeksi bertanda; residu Gram–Schmidt; Hadamard dan nol | LA08–09 |
+| R5a hlm.164,168–170,177,179,181 | Gram untuk self-adjoint; singular value nol; geometri; Rayleigh | LA10 |
+| R5a hlm.188–191 | Representasi basis dan turunan; antiturunan; Legendre normalisasi | LA11 |
+| R5b hlm.213,218,220,223 | Norma Frobenius, preimage, pemilihan rantai, bagian real-imajiner | LA12 |
+| R5b hlm.244–253 | Recurrence, PF dan Jacobi dengan hipotesis | LA12 |
+| R5b hlm.254–263,288–291 | Minor terdepan vs principal; generalized eigenproblem dan reciprocal | LA10, LA13 |
+
+Kenapa tidak seluruh Ch6–7 dimasukkan sebagai teori selesai dalam LA? Karena beberapa bagian memerlukan teknik integral, deret dan diferensiasi multivariabel yang belum pernah dibangun pada domain ini. Peta jembatan terperinci pada [cakupan LA-v1](books/linear-algebra/COVERAGE.md) tetap mengalokasikan bagian sumber tersebut ke Calculus II. Termasuk eksponensial matriks melalui deret konvergen, ODE nonhomogen/Wronskian/periodisitas, Hessian/Jacobian/IFT, kurva dan permukaan, integral berganda, fundamental forms dan kurvatur. Akan dipelajari sesuai prasyarat, bukan sekadar diperkenalkan sebagai kata.
+
+#### 7. Audit mandiri
+
+Untuk setiap klaim di bawah, tentukan benar atau salah dan jelaskan mengapa. Pakai counterexample atau teorema dengan hipotesis.
+
+1. Semua matriks rectangular dengan kolom bebas linear mempunyai invers dua sisi.
+2. Similarity mempertahankan trace dan determinan.
+3. Semua eigenvalue matriks real simetris adalah real.
+4. Semua matriks real diagonalizable mempunyai basis eigen ortonormal standar.
+5. Proyeksi ortogonal ke subruang berhingga meminimumkan jarak secara unik.
+6. Matriks Gram dari dua vektor dependent selalu invertibel.
+7. SPD menjamin konvergensi Jacobi.
+8. Semua fungsi kontinu real pada interval tertutup mempunyai integral kuadrat nonnegatif.
+9. Polinomial Legendre ganjil selalu bernilai satu di titik nol.
+10. Jika setiap Jordan block dalam disk satuan terbuka, pangkat matriks menuju nol.
+11. Jika setiap nilai eigen bermodulus satu, setiap orbit pasti bounded.
+12. Dalam generalized symmetric eigenproblem dengan $B$ SPD, $B^{-1}A$ selalu simetris biasa.
+
+**Pembahasan singkat.** 1 salah (Uji 2); 2 benar, karena trace siklik dan determinan produk; 3 benar (Uji 11); 4 salah, hanya simetris standar bila real orthogonally diagonalizable; 5 benar melalui Pythagoras; 6 salah karena Gram singular; 7 salah (Uji 17); 8 benar, dengan equality hanya fungsi nol untuk interval positif panjang; 9 salah (Uji 14); 10 benar (Uji 16); 11 salah, Jordan block nontrivial; 12 salah (Uji 13).
+
+Gerbang sebelum evaluasi akhir: pilih setidaknya satu counterexample buatan sendiri untuk setiap klaim salah dan satu bukti untuk setiap klaim benar. Jangan menyalin pembahasan sebelumnya; hasilkan alasan yang dapat Anda jelaskan ulang.
+
+Kredit: audit aktual R5a Ch1–5 dan R5b Ch6–7 dalam cakupan aljabar, serta R5c koreksi penulis. R8 geometri merupakan prasyarat yang telah dituntaskan pada Basic Math. Seluruh rumusan audit dan counterexample di sini merupakan sintesis orisinal. Ledger mencatat cakupan naskah, bukan jaminan bahwa pembaca sudah menguasai semua materi atau bahwa seluruh bagian kalkulus dalam R5b selesai.
+
+### LA 13.1 C — Gerbang akhir Linear Algebra
+
+Ini adalah ujian integratif terhadap tiga belas bab LA-v1. Tujuannya menguji kemampuan memilih teorema yang tepat, menghitung dengan verifikasi, dan menjelaskan mengapa suatu hipotesis diperlukan.
+
+Evaluasi berisi 52 soal utama dan empat tantangan. Setiap kelompok berkaitan dengan satu bab. Jangan lompati seluruh kelompok yang sulit: beri tanda bagian yang memerlukan pengulangan.
+
+#### 1. Petunjuk dan penilaian
+
+Setiap soal utama bernilai empat poin: satu poin untuk menyatakan objek dan hipotesis, satu untuk metode, satu untuk perhitungan/bukti, dan satu untuk verifikasi. Skor utama maksimum 208. Target minimal 167/208 dan minimal 11/16 pada setiap kelompok; bila gagal satu kelompok, ulangi materi yang sesuai meskipun total cukup.
+
+Tantangan opsional bukan pengganti soal dasar. Coba setelah selesai soal utama. Gunakan notasi yang telah disepakati, dan jangan gunakan kalkulasi komputer sebagai pengganti argumentasi.
+
+#### 2. Soal utama
+
+##### Kelompok 1 — Sistem linear
+
+**1.1.** Selesaikan $x+2y-z=3$, $2x+3y+z=7$, $3x+5y=10$. Tulis seluruh keluarga solusi.
+
+**1.2.** Uji konsistensi $x+y+z=2$, $2x+2y+2z=5$. Gunakan operasi baris.
+
+**1.3.** Tentukan kernel dari $A=\begin{pmatrix}1&0&2\\0&1&-1\end{pmatrix}$. Apakah $Ax=b$ selalu konsisten untuk $b\in\mathbb R^2$?
+
+**1.4.** Mengapa menukar dua baris pada $A$ tetapi tidak menukar entri $b$ dapat mengubah solusi? Buat counterexample.
+
+##### Kelompok 2 — Aljabar matriks
+
+**2.1.** Untuk $A=\begin{pmatrix}2&1\\1&1\end{pmatrix}$, hitung invers dan periksa kedua produk.
+
+**2.2.** Ambil $B=\begin{pmatrix}1&2&0\\0&1&1\end{pmatrix}$, $C=\begin{pmatrix}1&0\\2&1\\0&3\end{pmatrix}$. Hitung $BC$ dan $CB$; apakah dapat disamakan?
+
+**2.3.** Jika $N^3=0$, buktikan $(I-N)^{-1}=I+N+N^2$.
+
+**2.4.** Untuk $A,B$ invertibel berukuran sama, buktikan formula invers $AB$ dan berikan contoh mengapa urutan penting.
+
+##### Kelompok 3 — Faktorisasi
+
+**3.1.** Temukan LU tanpa pivot dari $A=\begin{pmatrix}2&1\\6&5\end{pmatrix}$ dengan $L$ diagonal satu.
+
+**3.2.** Matriks $A=\begin{pmatrix}0&2\\3&4\end{pmatrix}$. Tentukan $P,L,U$ dengan $PA=LU$.
+
+**3.3.** Hitung $LDL^T$ dari $A=\begin{pmatrix}9&3\\3&2\end{pmatrix}$.
+
+**3.4.** Mengapa faktorisasi berulang tidak diperlukan untuk banyak ruas kanan dengan matriks koefisien sama? Tulis urutan penyelesaian dengan $PA=LU$.
+
+##### Kelompok 4 — Subruang, basis dan rank
+
+**4.1.** Periksa apakah $W=\{(x,y,z):x+2y-z=0\}$ subruang. Berikan basis dan dimensi.
+
+**4.2.** Dalam $\mathbb R^3$, tentukan rank dari keluarga $(1,1,0),(2,2,0),(0,1,1)$ dan basis span.
+
+**4.3.** Untuk $A=\begin{pmatrix}1&2&3\\2&4&6\\0&1&1\end{pmatrix}$, tentukan rank, basis kernel dan basis ruang kolom dari kolom asli.
+
+**4.4.** Buktikan $\dim(U+W)=\dim U+\dim W-\dim(U\cap W)$ untuk dua subruang berdimensi berhingga dengan memilih basis.
+
+##### Kelompok 5 — Determinan dan orientasi
+
+**5.1.** Hitung determinan $A=\begin{pmatrix}2&1&0\\1&2&1\\0&1&2\end{pmatrix}$.
+
+**5.2.** Tentukan orientasi dan luas paralelogram dari $u=(2,1)^T$, $v=(-1,3)^T$.
+
+**5.3.** Hitung $u\times v$ untuk $u=(1,2,0)^T$, $v=(0,1,3)^T$. Verifikasi ortogonal terhadap keduanya.
+
+**5.4.** Bentuk blok $\begin{pmatrix}A&B\\C&D\end{pmatrix}$ dengan $A=\operatorname{diag}(2,1)$, $B=C=I_2$, $D=3I_2$. Gunakan Schur complement untuk determinan.
+
+##### Kelompok 6 — Transformasi dan basis
+
+**6.1.** Pemetaan $T(x,y)=(x+2y,3x-y)$; tentukan matriks standar, kernel, dan apakah bijective.
+
+**6.2.** Untuk $A=\operatorname{diag}(2,5)$, basis $B=((1,1)^T,(1,-1)^T)$. Temukan representasi $A$ dalam basis $B$.
+
+**6.3.** Tentukan matriks proyeksi miring $P$ ke sumbu $x$ sepanjang garis $\operatorname{span}\{(1,1)^T\}$. Periksa idempotent dan apakah ortogonal.
+
+**6.4.** Tulis matriks homogen untuk transformasi bidang $x\mapsto Rx+t$, dengan $R$ rotasi $90^\circ$ positif dan $t=(2,-1)^T$. Bedakan transformasi titik $(1,0)$ dan arah $(1,0)$.
+
+##### Kelompok 7 — Eigen dan diagonalization
+
+**7.1.** Tentukan polinomial karakteristik dan basis eigenspace $A=\begin{pmatrix}4&2\\1&3\end{pmatrix}$.
+
+**7.2.** Untuk $A=\begin{pmatrix}2&0&0\\0&2&1\\0&0&2\end{pmatrix}$, tentukan multiplicity aljabar/geometris dan apakah diagonalizable.
+
+**7.3.** Hitung $A^5$ untuk $A=\begin{pmatrix}1&2\\0&3\end{pmatrix}$ melalui diagonalization atau rekonstruksi polinomial.
+
+**7.4.** Buktikan similarity mempertahankan polinomial karakteristik, trace dan determinan.
+
+##### Kelompok 8 — Produk dalam dan proyeksi
+
+**8.1.** Hitung sudut antara $u=(1,1,0)^T$, $v=(1,0,1)^T$.
+
+**8.2.** Proyeksikan $b=(2,0,3)^T$ pada $u=(1,2,1)^T$ dan periksa residual.
+
+**8.3.** Tentukan komplemen ortogonal dari $W=\operatorname{span}\{(1,1,0),(0,1,1)\}$.
+
+**8.4.** Gunakan Fredholm untuk menentukan apakah $Ax=(1,1,0)^T$ konsisten bagi $A=\begin{pmatrix}1&0\\1&0\\0&1\end{pmatrix}$. Berikan solusi.
+
+##### Kelompok 9 — QR dan least squares
+
+**9.1.** Ortonormalisasi $(1,0,1)^T,(1,2,1)^T$ dengan Gram–Schmidt.
+
+**9.2.** Hitung QR tereduksi dari $A$ dengan kolom pada 9.1, pilih diagonal $R$ positif.
+
+**9.3.** Cari least squares untuk $A=\begin{pmatrix}1&0\\1&1\\1&2\end{pmatrix}$, $b=(1,3,4)^T$. Hitung residual.
+
+**9.4.** Buktikan ketaksamaan Hadamard bagi matriks persegi dengan kolom bebas linear dari QR, dan jelaskan kasus equality serta kolom dependent.
+
+##### Kelompok 10 — Spektral, SVD dan bentuk kuadratik
+
+**10.1.** Diagonalisasikan secara ortogonal $A=\begin{pmatrix}2&1\\1&2\end{pmatrix}$.
+
+**10.2.** Hitung nilai singular dari $C=\begin{pmatrix}2&1\\0&0\\0&0\end{pmatrix}$ dan berikan rank-satu SVD.
+
+**10.3.** Klasifikasikan $q(x,y)=3x^2+4xy+2y^2$ dengan Sylvester, lalu tentukan inersia.
+
+**10.4.** Tentukan nilai eigen tergeneralisasi dan basis $B$-ortonormal bagi $A=\operatorname{diag}(9,4)$ dan $B=\operatorname{diag}(3,2)$.
+
+##### Kelompok 11 — Ruang abstrak dan Legendre
+
+**11.1.** Tuliskan basis ruang matriks anti-simetris $3\times3$ real dan dimensinya.
+
+**11.2.** Untuk $D:\mathcal P_2\to\mathcal P_1$, $D(p)=p'$, tulis matriks terhadap basis domain $(1,1+x,1+x+x^2)$ dan codomain $(1,x)$.
+
+**11.3.** Proyeksikan $f=x^3$ pada $\mathcal P_1$ menggunakan produk dalam integral di $[-1,1]$.
+
+**11.4.** Derivasikan $P_2$ dengan Rodrigues dan hitung normanya pada $[-1,1]$.
+
+##### Kelompok 12 — Jordan dan dinamika
+
+**12.1.** Untuk $A=J_3(2)$, hitung nullity $(A-2I)^k$ untuk $k=1,2,3$ serta $A^3$.
+
+**12.2.** Matriks $A$ diagonalizable dengan eigenvalue $-1$, $1/2$, $1$. Apakah semua orbit $x_{k+1}=Ax_k$ bounded? Apakah semuanya converge?
+
+**12.3.** Matriks Markov $P=\begin{pmatrix}2/3&1/3\\1/3&2/3\end{pmatrix}$. Tentukan distribusi stasioner dan limit dari $p_0=(1,0)^T$.
+
+**12.4.** Untuk $J=\begin{pmatrix}-2&1\\0&-2\end{pmatrix}$, tulis fundamental matrix hingga $E(t)$ dengan $E(0)=I$, dan limit $t\to+\infty$.
+
+##### Kelompok 13 — Sintesis geometris dan audit
+
+**13.1.** Dalam $\mathbb R^3$, koordinat sebuah vektor terhadap frame ortonormal $(e_2,-e_1,e_3)$ ialah $(2,3,1)^T$. Tentukan koordinat standar dan orientasi frame.
+
+**13.2.** Elips $x^TAx=1$ dengan $A=\begin{pmatrix}5&3\\3&5\end{pmatrix}$. Tentukan arah sumbu utama dan panjang semisumbu.
+
+**13.3.** Pilih mana yang benar, lalu koreksi lainnya: (a) similarity menjaga inersia matriks simetris lewat eigenvalue; (b) kongruensi invertibel menjaga seluruh eigenvalue tiap matriks; (c) $B^{-1}A$ harus simetris bila $A,B$ simetris dan $B$ SPD.
+
+**13.4.** Jelaskan, dengan hipotesis yang tepat, perbedaan antara proyeksi ortogonal, least squares, dan generalized Rayleigh. Apa informasi yang mereka optimalkan?
+
+#### 3. Tantangan opsional
+
+**T1.** Buktikan teorema empat subruang fundamental: $C(A)^\perp=N(A^T)$, $C(A^T)^\perp=N(A)$, dan kedua dekomposisi ortogonal pada domain dan codomain. Tunjukkan bagaimana keduanya menjelaskan rank baris sama dengan rank kolom.
+
+**T2.** Buktikan bahwa untuk matriks real simetris SPD, teorema spektral memberikan akar definit positif unik, lalu turunkan whitening untuk generalized eigenproblem. Bedakan similarity dari congruence.
+
+**T3.** Buktikan klasifikasi boundedness semua orbit diskret memakai Jordan: $\rho(A)\le1$ dan semua blok pada unit modulus berukuran satu.
+
+**T4.** Misalkan $u,v$ dua vektor real bebas linear. Buktikan kuadrat luas paralelogram $\det G$, dengan $G$ matriks Gram. Kemudian jelaskan hubungan antara Gram dan metric dalam koordinat basis, serta syarat yang membuat arah utama generalized eigen real.
+
+#### 4. Pembahasan kelompok 1–3
+
+**1.1.** Persamaan ketiga adalah jumlah dua pertama, sehingga redundant. Kurangkan dua kali pertama dari kedua: $-y+3z=1$, atau $y=3z-1$. Substitusi memberi $x=5-5z$. Seluruh solusi $(x,y,z)=(5-5t,3t-1,t)$ untuk $t$ real. Ketiga persamaan dapat diperiksa melalui substitusi.
+
+**1.2.** Kurangkan dua kali baris pertama dari baris kedua pada augmented matrix: $0=1$. Tidak konsisten.
+
+**1.3.** Persamaan homogen memberi $x_1=-2x_3,x_2=x_3$. Kernel $\operatorname{span}\{(-2,1,1)^T\}$. Karena dua kolom pertama identitas ukuran dua, untuk setiap $(b_1,b_2)^T$ ambil $x=(b_1,b_2,0)^T$; selalu konsisten.
+
+**1.4.** Ambil $A=I_2$, $b=(1,0)^T$. Solusi awal $(1,0)^T$. Jika hanya tukar baris $A$, persamaan baru memberi $(0,1)^T$. Operasi ekuivalen harus mengubah kedua sisi bersama.
+
+**2.1.** Determinan $2-1=1$, maka
+
+```math
+A^{-1}=\begin{pmatrix}1&-1\\-1&2\end{pmatrix}.
+```
+
+Kedua produk menghasilkan identitas, melalui perkalian langsung.
+
+**2.2.** Hasil kali dalam urutan berbeda:
+
+```math
+BC=\begin{pmatrix}5&2\\2&4\end{pmatrix},
+\qquad
+CB=\begin{pmatrix}1&2&0\\2&5&1\\0&3&3\end{pmatrix}.
+```
+
+Ukuran berbeda, jadi tidak bisa disamakan.
+
+**2.3.** $(I-N)(I+N+N^2)=I-N^3=I$. Karena semua suku polinomial dalam satu matriks, urutan dapat dibalik dan hasil sama. Jadi invers dua sisi.
+
+**2.4.** $(AB)(B^{-1}A^{-1})=I$ dan $(B^{-1}A^{-1})(AB)=I$. Sebagai contoh, ambil $A=\begin{pmatrix}1&1\\0&1\end{pmatrix}$, $B=\operatorname{diag}(2,1)$. Keduanya tidak commute; $A^{-1}B^{-1}$ dan $B^{-1}A^{-1}$ berbeda entri kanan atas. Invers benar membalik urutan.
+
+**3.1.** Multiplier $6/2=3$.
+
+```math
+L=\begin{pmatrix}1&0\\3&1\end{pmatrix},\qquad
+U=\begin{pmatrix}2&1\\0&2\end{pmatrix}.
+```
+
+Perkalian memberi matriks asli.
+
+**3.2.** Tukar kedua baris memakai $P=\begin{pmatrix}0&1\\1&0\end{pmatrix}$. Kemudian $PA=\begin{pmatrix}3&4\\0&2\end{pmatrix}$ sudah segitiga atas. Pilih $L=I_2$, $U=PA$.
+
+**3.3.** Pivot pertama sembilan, multiplier $1/3$, pivot kedua $2-3(1/3)=1$. Maka
+
+```math
+L=\begin{pmatrix}1&0\\1/3&1\end{pmatrix},\qquad
+D=\operatorname{diag}(9,1).
+```
+
+Perkalian $LDL^T=A$.
+
+**3.4.** Faktorisasi tergantung $A$, bukan $b$. Dari $PA=LU$ dan $Ax=b$, diperoleh $LUx=Pb$. Pertama selesaikan $Ly=Pb$ dengan substitusi maju, kemudian $Ux=y$ dengan substitusi mundur. Untuk $b$ lain, gunakan $P,L,U$ yang sama. Jika pivot taknol, kedua substitusi unik.
+
+#### 5. Pembahasan kelompok 4–6
+
+**4.1.** Persamaan homogen linear, sehingga kernel suatu pemetaan; subruang. Tulis $z=x+2y$. Basis $(1,0,1),(0,1,2)$, dimensi dua.
+
+**4.2.** Vektor kedua dua kali pertama. Vektor pertama dan ketiga independen karena komponen pertama berbeda pola dan ketiga tidak kelipatan pertama. Rank dua, basis dari dua vektor tersebut.
+
+**4.3.** Baris kedua dua kali pertama; baris ketiga independen dari pertama. Rank dua. Kolom asli pertama $(1,2,0)$ dan kedua $(2,4,1)$ independen. Ketiga adalah jumlah pertama dan kedua. Dari $x_2+x_3=0$ dan $x_1+2x_2+3x_3=0$, diperoleh $x_1=-x_3$. Kernel $\operatorname{span}\{(-1,-1,1)^T\}$.
+
+**4.4.** Ambil basis $(a_1,\ldots,a_r)$ untuk $U\cap W$. Lengkapi menjadi basis $U$ dengan tambahan $u_1,\ldots,u_p$ dan basis $W$ dengan tambahan $w_1,\ldots,w_q$. Daftar gabungan membentang jumlah. Jika ada kombinasi nol, kombinasi $u$ dapat dipindah sebagai unsur di $U\cap W$ (bersama suku $a$, $w$), sehingga independensi basis $U$ memaksa koefisien tambahan $u$ nol. Hal sama untuk $w$, lalu $a$. Maka daftar gabungan basis, dengan dimensi $r+p+q=(r+p)+(r+q)-r$.
+
+**5.1.** Ekspansi baris pertama memberi $2(4-1)-1(2)=4$.
+
+**5.2.** Determinan kolom $[u\ v]$ adalah $2\cdot3-1(-1)=7$. Orientasi positif dan luas tujuh.
+
+**5.3.** Cross product
+
+```math
+u\times v=(6,-3,1)^T.
+```
+
+Produk titik dengan $u$: $6-6=0$. Dengan $v$: $-3+3=0$.
+
+**5.4.** $A$ invertibel dan $\det A=2$. Komplemen Schur $D-CA^{-1}B=\operatorname{diag}(5/2,2)$. Determinannya lima, sehingga determinan matriks blok sepuluh.
+
+**6.1.** Matriks $A=\begin{pmatrix}1&2\\3&-1\end{pmatrix}$, determinan $-7\ne0$. Kernel nol dan karena persegi, bijective.
+
+**6.2.** $P=[(1,1)^T\ (1,-1)^T]$, $P^{-1}=P/2$. Maka
+
+```math
+P^{-1}AP=\frac12\begin{pmatrix}7&-3\\-3&7\end{pmatrix}.
+```
+
+Periksa melalui $A P=P(P^{-1}AP)$.
+
+**6.3.** Pecah $(a,b)=(a-b,0)+(b,b)$. Jadi $P(a,b)=(a-b,0)$ dan
+
+```math
+P=\begin{pmatrix}1&-1\\0&0\end{pmatrix}.
+```
+
+Perkalian memberi $P^2=P$. Namun $P^T\ne P$, sehingga bukan proyeksi ortogonal pada produk titik standar.
+
+**6.4.** Rotasi $R=\begin{pmatrix}0&-1\\1&0\end{pmatrix}$. Matriks homogen
+
+```math
+H=\begin{pmatrix}0&-1&2\\1&0&-1\\0&0&1\end{pmatrix}.
+```
+
+Titik $(1,0,1)^T$ dipetakan ke $(2,0,1)^T$. Arah $(1,0,0)^T$ dipetakan ke $(0,1,0)^T$. Translasi hanya memengaruhi titik dengan koordinat homogen satu.
+
+#### 6. Pembahasan kelompok 7–9
+
+**7.1.** Polinomial $(4-\lambda)(3-\lambda)-2=\lambda^2-7\lambda+10=(\lambda-5)(\lambda-2)$. Untuk $\lambda=5$, $-x+2y=0$, basis $(2,1)^T$. Untuk $\lambda=2$, $2x+2y=0$, basis $(-1,1)^T$. Verifikasi dengan perkalian.
+
+**7.2.** Polinomial karakteristik sampai tanda konvensi adalah $(\lambda-2)^3$. Kernel $A-2I$ berisi $x_3=0$, berdimensi dua. Multiplicity aljabar tiga, geometris dua; tidak diagonalizable.
+
+**7.3.** Vektor eigen $(1,0)^T$ untuk satu, dan $(1,1)^T$ untuk tiga. Dengan $P=\begin{pmatrix}1&1\\0&1\end{pmatrix}$,
+
+```math
+A^5=P\operatorname{diag}(1,243)P^{-1}
+=\begin{pmatrix}1&242\\0&243\end{pmatrix}.
+```
+
+**7.4.** Jika $B=P^{-1}AP$, maka $B-\lambda I=P^{-1}(A-\lambda I)P$. Determinan produk membatalkan $\det P$ dan inversnya, sehingga polinomial karakteristik sama. Trace siklik memberi $\operatorname{tr}(P^{-1}AP)=\operatorname{tr}(A)$. Determinan juga sama dengan memilih $\lambda=0$.
+
+**8.1.** Produk titik satu dan masing-masing norma $\sqrt2$, sehingga $\cos\theta=1/2$. Sudut $\pi/3$.
+
+**8.2.** $b^Tu=5$, $u^Tu=6$. Proyeksi $(5/6)u=(5/6,10/6,5/6)^T$. Residual $(7/6,-10/6,13/6)^T$; produk titik dengan $u$ adalah $(7-20+13)/6=0$.
+
+**8.3.** Persamaan $x+y=0$, $y+z=0$. Maka $W^\perp=\operatorname{span}\{(1,-1,1)\}$.
+
+**8.4.** $N(A^T)=\operatorname{span}\{(1,-1,0)^T\}$. Vektor ruas kanan ortogonal terhadap kernel transpose, jadi konsisten menurut Fredholm. Dari baris, $x_1=1,x_2=0$; unik karena kolom bebas.
+
+**9.1.** $q_1=(1,0,1)^T/\sqrt2$. Proyeksi kolom kedua pada $q_1$ menghasilkan $(1,0,1)^T$. Residu $(0,2,0)^T$ sehingga $q_2=e_2$. Kedua vektor ortonormal.
+
+**9.2.** Kolom $Q$ adalah $q_1,q_2$ di atas. Koefisien
+
+```math
+R=\begin{pmatrix}\sqrt2&\sqrt2\\0&2\end{pmatrix}.
+```
+
+Diagonal positif dan perkalian $QR$ merekonstruksi kedua kolom.
+
+**9.3.** Persamaan normal:
+
+```math
+\begin{pmatrix}3&3\\3&5\end{pmatrix}
+\begin{pmatrix}a\\b_1\end{pmatrix}
+=\begin{pmatrix}8\\11\end{pmatrix}.
+```
+
+Selisih dua persamaan memberi $2b_1=3$, sehingga $b_1=3/2$, $a=8/3-3/2=7/6$. Prediksi $(7/6,8/3,25/6)^T$; residual asli dikurangi prediksi adalah $(-1/6,1/3,-1/6)^T$. Kedua produk titik dengan kolom nol.
+
+**9.4.** QR penuh pada kolom bebas memberi $|\det A|=|\det Q|\prod_i |r_{ii}|=\prod_i\|w_i\|$, dengan $w_i$ residu Gram–Schmidt. Pythagoras memberi $\|w_i\|\le\|a_i\|$, sehingga $|\det A|\le\prod_i\|a_i\|$. Equality untuk kolom bebas berarti setiap proyeksi sebelumnya nol, yakni kolom pairwise orthogonal. Jika dependent, determinan nol; inequality tetap. Equality pada kasus dependent terjadi jika setidaknya satu kolom nol (sehingga produk norma nol), walaupun kolom lain tidak saling ortogonal.
+
+#### 7. Pembahasan kelompok 10–13
+
+**10.1.** Eigenvalue tiga pada $(1,1)^T$, satu pada $(1,-1)^T$. Dengan $Q=\frac1{\sqrt2}\begin{pmatrix}1&1\\1&-1\end{pmatrix}$, $Q^TAQ=\operatorname{diag}(3,1)$.
+
+**10.2.** $C=e_1(2,1)$, sehingga $u=e_1$, $v=(2,1)^T/\sqrt5$, nilai singular positif $\sqrt5$, dan satu nilai singular lain nol. Rekonstruksi $C=\sqrt5uv^T$.
+
+**10.3.** Matriks bentuk $A=\begin{pmatrix}3&2\\2&2\end{pmatrix}$. Leading minors $3,2$ positif, sehingga SPD. Inersia $(2,0,0)$.
+
+**10.4.** Nilai eigen $9/3=3$ dan $4/2=2$. Basis $B$-ortonormal $(1/\sqrt3,0)^T$ dan $(0,1/\sqrt2)^T$. Syarat $Ap_i=\lambda_iBp_i$ serta $p_i^TBp_j=\delta_{ij}$ terpenuhi.
+
+**11.1.** Matriks anti-simetris $A^T=-A$ memiliki diagonal nol dan tiga entri bebas di atas diagonal. Basis $E_{12}-E_{21}$, $E_{13}-E_{31}$, $E_{23}-E_{32}$. Dimensi tiga.
+
+**11.2.** Turunan basis: nol, satu, $1+2x$. Kolom koordinat dalam basis $(1,x)$ memberi
+
+```math
+[D]=\begin{pmatrix}0&1&1\\0&0&2\end{pmatrix}.
+```
+
+**11.3.** Karena $x^3$ ganjil, komponen pada $1$ nol. Koefisien pada $x$ ialah $(2/5)/(2/3)=3/5$. Proyeksi $(3/5)x$.
+
+**11.4.** Rodrigues $\frac18\frac{d^2}{dx^2}(x^2-1)^2=(3x^2-1)/2$. Norma kuadrat $\int_{-1}^1(9x^4-6x^2+1)/4\,dx=2/5$. Norma $\sqrt{2/5}$.
+
+**12.1.** $N=A-2I=J_3(0)$, nullity $1,2,3$. Binomial hingga memberi
+
+```math
+A^3=8I+12N+6N^2
+=\begin{pmatrix}8&12&6\\0&8&12\\0&0&8\end{pmatrix}.
+```
+
+**12.2.** Semua orbit bounded karena eigenvalue bermodulus tidak lebih dari satu dan basis eigen penuh. Namun tidak semua converge: orbit dari eigenvector $\lambda=-1$ bergantian tanda tanpa limit. Komponen $\lambda=1$ tetap, komponen $1/2$ lenyap.
+
+**12.3.** $p_*=(1/2,1/2)^T$. Eigenvector $(1,-1)^T$ memiliki eigenvalue $1/3$. Dari $(1,0)^T=p_*+\frac12(1,-1)^T$, maka $p_k=p_*+\frac12(1/3)^k(1,-1)^T$. Limit $p_*$.
+
+**12.4.** $J=-2I+N$, $N^2=0$. Jadi
+
+```math
+E(t)=e^{-2t}\begin{pmatrix}1&t\\0&1\end{pmatrix}.
+```
+
+$E(0)=I$ dan $E'=JE$ dengan aturan produk. Saat $t\to+\infty$, $e^{-2t}$ dan $te^{-2t}$ menuju nol.
+
+**13.1.** Vektor standar $2e_2+3(-e_1)+e_3=(-3,2,1)^T$. Matriks frame
+
+```math
+P=\begin{pmatrix}0&-1&0\\1&0&0\\0&0&1\end{pmatrix}
+```
+
+memiliki determinan positif satu, sehingga orientasi frame sama dengan standar.
+
+**13.2.** Eigenvalue $8$ pada arah $(1,1)^T/\sqrt2$ dan $2$ pada arah $(1,-1)^T/\sqrt2$. Dalam basis ortonormal tersebut, $8s^2+2t^2=1$. Semisumbu masing-masing $1/\sqrt8$ dan $1/\sqrt2$. Arah dengan eigenvalue lebih besar mempunyai semisumbu lebih pendek.
+
+**13.3.** (a) benar untuk kedua matriks yang simetris: keserupaan mempertahankan eigenvalue beserta multiplicity, sehingga jumlah masing-masing tanda tetap. (b) salah: $A=I_2$, $P=2I_2$ menghasilkan $P^TAP=4I_2$, nilai eigen berubah. (c) salah: ambil $B=\operatorname{diag}(1,2)$, $A=\begin{pmatrix}1&1\\1&1\end{pmatrix}$. $B^{-1}A=\begin{pmatrix}1&1\\1/2&1/2\end{pmatrix}$ tidak simetris. Koreksi: ia serupa dengan matriks simetris $B^{-1/2}AB^{-1/2}$.
+
+**13.4.** Proyeksi ortogonal pada subruang berhingga memilih vektor dalam subruang yang meminimumkan jarak norma terhadap target. Least squares memilih parameter $x$ yang meminimumkan $\|Ax-b\|^2$; prediksi $Ax$ adalah proyeksi $b$ ke ruang kolom. Parameter unik jika rank kolom penuh, tetapi prediksi selalu unik. Generalized Rayleigh untuk $A$ simetris dan $B$ SPD mencari ekstremum $x^TAx/(x^TBx)$ pada arah nonnol, setara dengan bentuk $A$ pada $B$-unit sphere. Ini bukan masalah mencari titik terdekat pada suatu target.
+
+#### 8. Pembahasan tantangan
+
+**T1.** Jika $y\in C(A)^\perp$, ia ortogonal terhadap setiap kolom $A$, ekuivalen dengan $A^Ty=0$. Sebaliknya, $A^Ty=0$ berarti $y^TAx=0$ untuk setiap $x$, jadi ortogonal pada seluruh citra. Maka $C(A)^\perp=N(A^T)$. Terapkan argumen yang sama terhadap $A^T$ untuk $C(A^T)^\perp=N(A)$. Pada ruang Euclidean berdimensi berhingga, komplemen ortogonal memberi
+
+```math
+\mathbb R^m=C(A)\oplus N(A^T),\qquad
+\mathbb R^n=C(A^T)\oplus N(A).
+```
+
+Dari kedua dekomposisi, $\dim C(A^T)=n-\dim N(A)$. Rank-nullity untuk $A$ memberi $\dim C(A)=n-\dim N(A)$. Jadi rank baris dan kolom sama.
+
+**T2.** Jika $B$ SPD, teorema spektral memberi $B=QDQ^T$ dengan $D$ diagonal positif. $S=QD^{1/2}Q^T$ SPD dan $S^2=B$. Jika $T$ akar SPD lain, ia commute dengan $B=T^2$. Pada setiap eigenspace $E_\mu(B)$, restriksi $T$ simetris SPD dan $T^2=\mu I$, sehingga seluruh eigenvalue restriksi harus $\sqrt\mu$. Teorema spektral pada restriksi memaksa $T|_{E_\mu}=\sqrt\mu I$. Maka $T=S$.
+
+Sekarang $C=S^{-1}AS^{-1}$ simetris; pilih $U$ ortogonal dengan $U^TCU=\Lambda$. Dengan $P=S^{-1}U$,
+
+```math
+P^TBP=I,\qquad P^TAP=\Lambda.
+```
+
+Ini kongruensi untuk bentuk kuadratik, sedangkan $B^{-1}A$ serupa dengan $C$ melalui $S(B^{-1}A)S^{-1}=C$. Keduanya berperan; tidak dapat dipertukarkan sepintas.
+
+**T3.** Pada setiap Jordan block $J=\lambda I+N$ dengan $N^m=0$, pangkat $J^k$ untuk $\lambda\ne0$ mengandung koefisien $\binom{k}{j}\lambda^{k-j}$. Jika $|\lambda|\lt 1$, semua suku menuju nol. Jika $|\lambda|=1$ dan $m=1$, pangkat bounded. Jika $|\lambda|\gt 1$, eigenvector menghasilkan orbit takbounded. Jika $|\lambda|=1$ dan $m\gt 1$, ambil vektor kedua dari rantai, sehingga
+
+```math
+J^kv_2=\lambda^kv_2+k\lambda^{k-1}v_1.
+```
+
+Norma menuju takhingga melalui reverse triangle inequality. Untuk pasangan kompleks pada matriks real, boundedness semua orbit real ekuivalen boundedness orbit kompleks, karena setiap vektor kompleks merupakan jumlah bagian real dan $i$ kali bagian imajiner; jadi counterexample kompleks juga menolak klaim seluruh orbit real bounded. Dengan keserupaan tetap, klasifikasi blok berpindah ke matriks asli.
+
+**T4.** Gram
+
+```math
+G=\begin{pmatrix}u^Tu&u^Tv\\v^Tu&v^Tv\end{pmatrix}.
+```
+
+Tuliskan tinggi ortogonal $v_\perp=v-\frac{u^Tv}{u^Tu}u$. Kuadrat luas adalah alas kuadrat kali tinggi kuadrat:
+
+```math
+\|u\|^2\|v_\perp\|^2
+=\|u\|^2\|v\|^2-(u^Tv)^2=\det G.
+```
+
+Dalam koordinat relatif basis $(u,v)$, produk dalam dua vektor koefisien $a,b$ adalah $a^TGb$. Karena basis independen, $G$ SPD dan memberi metric valid. Bentuk kuadratik simetris $A$ pada ruang koordinat itu dapat dibandingkan dengan norma $G$ melalui quotient $a^TAa/(a^TGa)$. Whitening dengan $G^{1/2}$ menjamin arah eigen tergeneralisasi real dan basis $G$-ortonormal. Ini aljabar dari arah utama, tidak menggunakan teori turunan multivariabel atau kurvatur.
+
+#### 9. Gerbang penguasaan dan sumber
+
+Jika gagal pada kelompok tertentu, kembali ke bab yang namanya sama. Setelah ulang, buat satu contoh baru yang berbeda angka dan satu counterexample yang menolak penggunaan teorema tanpa hipotesis. Jawaban yang sudah pernah dibaca tidak membuktikan bahwa Anda mampu menghasilkan metode secara mandiri.
+
+Cakupan LA-v1 memiliki 147 unit berdasarkan peta yang ditetapkan. Evaluasi ini menilai pengetahuan melalui rentang masalah; hasil evaluasi pribadi baru diketahui setelah Anda mengerjakannya. Naskah terbit dan ledger lengkap bukan klaim bahwa pembaca sudah lulus.
+
+Kredit: R5a Korman, *Lectures on Linear Algebra and its Applications*, versi pengguna 15 Agustus 2023 Ch1–5 hlm.1–191; R5b manuskrip lengkap resmi 20 Agustus 2023 Ch6 §§6.4,6.6 hlm.214–228,244–253, Ch7 §§7.1,7.5 hlm.254–263,288–291; R8 Lang–Murrow geometri sebagai prasyarat dan R5c koreksi sumber. Semua soal, angka dan pembahasan adalah orisinal. Bab pertama Calculus II akan memulai tahap berikutnya dari sumber pengguna dan jembatan yang telah dipetakan; tidak ada materi komputasi yang ditambahkan di domain ini.
+
 ## Calculus II
 
 [Peta domain](books/calculus-2/README.md)

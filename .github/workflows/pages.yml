@@ -32,7 +32,7 @@ jobs:
       - name: Check Calculus I pedagogical unit ledger
         run: python tools/check_calculus_1.py --require-complete
       - name: Check Linear Algebra unit map
-        run: python tools/check_linear_algebra.py
+        run: python tools/check_linear_algebra.py --require-complete
       - name: Assemble and check manuscript
         run: python tools/prepare_site.py --check-book
       - name: Build documentation
