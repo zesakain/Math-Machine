@@ -60,8 +60,8 @@ Kredit peta: daftar isi R1 hlm. xiii–xv, daftar isi R2 (bab dan nomor seksi te
 | [4.1 C](ch04-01c-rational-lcd.md) | Perluasan quotient, target numerator/denominator, faktor pengali, LCD dan penyamaan denominator, domain. **Tersedia.** | R2 8.5 |
 | [4.1 D](ch04-01d-rational-sums.md) | Tambah/kurang quotient dengan LCD, tanda dan domain asal, tiga pecahan dan polinomial. **Tersedia.** | R2 8.6 |
 | [4.1 E](ch04-01e-complex-fractions.md) | Pecahan kompleks dua metode, domain berlapis/nested, dua model, review. **Tersedia.** | R2 8.9 |
-| 4.1 F | **Berikutnya:** pembagian polinomial dan sisa. | R2 8.10 |
-| 4.2 | Persamaan rasional dan pemodelan; hilangkan penyebut dengan batas domain, periksa solusi. | R2 8.7–8.8 |
+| [4.1 F](ch04-01f-polynomial-division.md) | Pembagian polinomial, algoritme dan bukti, sisa/faktor, identitas jumlah dan parameter lingkaran. **Tersedia.** | R2 8.10, R1 1.6 |
+| 4.2 | **Berikutnya:** Persamaan rasional dan pemodelan; hilangkan penyebut dengan batas domain, periksa solusi. | R2 8.7–8.8 |
 | 4.3 | Persamaan kuadrat: faktorisasi, mengambil akar, melengkapkan kuadrat, menurunkan rumus umum, diskriminan, grafik dan aplikasi. | R1 Bab 4; R2 10.2–10.8 |
 | 4.4 | Persamaan dua variabel, pasangan solusi, koordinat dan grafik; kemiringan/intersep, bentuk vertikal dan horizontal, temukan persamaan dari titik, daerah pertidaksamaan dua variabel. | R1 2 §1, 8 §1, 10 §4; R2 5.8, 7.3–7.8 |
 | 4.5 | Sistem linear dua/tiga variabel: grafik, substitusi, eliminasi penjumlahan, konsistensi, nol/satu/tak hingga solusi, model dan cek hasil. | R1 2 §1–2; R2 11.2–11.5 |
