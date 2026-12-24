@@ -20,8 +20,8 @@ Kredit peta: daftar isi R1 hlm. xiii–xv, daftar isi R2 (bab dan nomor seksi te
 | [1.1](ch01-01-language.md) | Simbol, variabel, konstanta, suku, faktor, koefisien, ekspresi, persamaan, arti notasi. **Tersedia.** | R1 Interlude; R2 2.2, 4.2–4.4, 4.8 |
 | [1.2](ch01-02-operation-laws.md) | Hukum operasi dan kesetaraan, identitas, logika bukti aljabar, kontra-contoh. **Tersedia.** | R1 1 §2–3, 3 §1; R2 2.4, 4.5 |
 | [1.3 A](ch01-03-equations.md) | Persamaan satu variabel: solusi relatif domain, transformasi ekuivalen, kasus koefisien nol, identitas/kontradiksi, distribusi, pecahan, literal dan parameter, kuadrat sederhana; **tersedia**. | R1 1 §5–6 (lanjutan latihan); R2 5.2–5.4 |
-| 1.3 B | Terjemahan verbal, model satu variabel, konversi satuan, perjalanan, tiket, campuran, ambang pertumbuhan; pemeriksaan jawaban dan interpretasi. **Berikutnya.** | R1 1 §5–6 (model); R2 5.5–5.6 |
-| 1.4 | Membaca teks matematika, pernyataan dan kuantor, himpunan/anggota, hipotesis/kesimpulan, implikasi dan ekuivalensi, bukti dan penyangkal; konsolidasi logika awal. | R1 Interlude §1–4; R2 2.2 |
+| [1.3 B](ch01-03b-models.md) | Terjemahan verbal, model satu variabel, konversi satuan, perjalanan, tiket, campuran, ambang pertumbuhan; pemeriksaan jawaban dan interpretasi. **Tersedia.** | R1 1 §5–6 (model); R2 5.5–5.6 |
+| 1.4 | Membaca teks matematika, pernyataan dan kuantor, himpunan/anggota, hipotesis/kesimpulan, implikasi dan ekuivalensi, bukti dan penyangkal; konsolidasi logika awal. **Berikutnya.** | R1 Interlude §1–4; R2 2.2 |
 
 ## B. Elementary Algebra
 
@@ -80,6 +80,6 @@ Setelah geometri, selesaikan materi R1 yang belum tercakup. Bagian ini memberi p
 - **R2:** bab 1 → A; bab 2–3 → A/B; bab 4 → A/B; bab 5 → A/B; bab 6–11 → B; lampiran bab 12 → B. Setiap bab memiliki tujuan, ringkasan, latihan orisinal, pembahasan dan pengujian penguasaan.
 - **R8:** Bab 1–12 → C, semua 55 seksi, termasuk ruang berdimensi lebih tinggi, bola, proyeksi, bidang, dan dekomposisi isometri. Lihat [peta rinci](geometry/README.md).
 
-Satu unit dapat dipecah menjadi banyak installment yang substantif. Jangan menandai unit selesai hanya karena pernah disebut atau dibuatkan kerangka. Urutan next umum: 1.3 B → 1.4 → B → C (lanjut dari 5.2) → D; kemajuan 1.1–1.2 dan 5.1 yang sudah tersedia dipertahankan. Tidak beralih ke domain Precalculus sampai gerbang ini dipenuhi.
+Satu unit dapat dipecah menjadi banyak installment yang substantif. Jangan menandai unit selesai hanya karena pernah disebut atau dibuatkan kerangka. Urutan next umum: 1.4 → B → C (lanjut dari 5.2) → D; kemajuan 1.1–1.2 dan 5.1 yang sudah tersedia dipertahankan. Tidak beralih ke domain Precalculus sampai gerbang ini dipenuhi.
 
 **Gerbang penguasaan akhir Basic Math:** dapat menjelaskan definisi dan asal istilah, mengerjakan soal baru, membuktikan identitas, membedakan pembuktian dari pengukuran, menggunakan garis/lingkaran dan koordinat, menguasai aljabar kuadrat serta sistem sederhana, menyusun bukti geometri/transformasi, menjelaskan induksi dan pemetaan dasar. Lakukan evaluasi orisinal terpadu dan remediasi apabila ada konsep kritis yang belum dikuasai.

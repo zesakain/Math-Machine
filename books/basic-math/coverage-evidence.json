@@ -354,5 +354,183 @@
       }
     ],
     "audit": "Kombinasi invers dengan urutan balik, distribusi/nested brackets, penyederhanaan suku termasuk kuadrat yang saling menghapus, peubah kedua ruas, persamaan dengan koefisien pecahan, tiga hasil akhir, literal dan substitusi termasuk kuadrat/prod target, review produk pangkat/bentuk khusus, latihan C–E dan asesmen."
+  },
+  "R2 5.5": {
+    "source_pages": "298–304 (hingga sebelum §5.6), R2 koleksi revisi 2009/PDF 2010",
+    "manuscript": [
+      {
+        "path": "books/basic-math/ch01-03b-models.md",
+        "heading": "2. Kamus operasi yang memperhatikan arah"
+      },
+      {
+        "path": "books/basic-math/ch01-03b-models.md",
+        "heading": "2.1 Mengerti arti keseluruhan ekspresi"
+      },
+      {
+        "path": "books/basic-math/ch01-03b-models.md",
+        "heading": "2.2 Bahasa dapat menghasilkan persamaan non-linear"
+      },
+      {
+        "path": "books/basic-math/ch01-03b-models.md",
+        "heading": "10. Review pengetahuan sebagai jembatan"
+      },
+      {
+        "path": "books/basic-math/ch01-03b-models.md",
+        "heading": "11. Latihan bertingkat"
+      },
+      {
+        "path": "books/basic-math/ch01-03b-models.md",
+        "heading": "12. Pembahasan latihan"
+      }
+    ],
+    "audit": "Terjemahan penjumlahan/pengurangan arah from/less than, perkalian/rasio, frasa dan tanda baca, grouping, desimal dan koefisien pecahan, ekspresi bertahap/berpenyebut peubah/nonlinear, batas domain serta kemungkinan kontradiksi, latihan review koordinat, eksponen, nilai mutlak dan persamaan. Latihan A1–A12, E50–E52 dan evaluasi."
+  },
+  "R2 5.6": {
+    "source_pages": "304–313 (hingga sebelum §5.7), R2 koleksi revisi 2009/PDF 2010",
+    "manuscript": [
+      {
+        "path": "books/basic-math/ch01-03b-models.md",
+        "heading": "3. Lima tahap pemodelan"
+      },
+      {
+        "path": "books/basic-math/ch01-03b-models.md",
+        "heading": "4. Keliling, pembagian benda dan syarat bangun"
+      },
+      {
+        "path": "books/basic-math/ch01-03b-models.md",
+        "heading": "5. Hitungan diskret: berturut-turut dan tiket"
+      },
+      {
+        "path": "books/basic-math/ch01-03b-models.md",
+        "heading": "6. Persentase, kuantitas dasar dan perubahan bertahap"
+      },
+      {
+        "path": "books/basic-math/ch01-03b-models.md",
+        "heading": "7. Kelajuan, waktu, jarak dan satuan fisika"
+      },
+      {
+        "path": "books/basic-math/ch01-03b-models.md",
+        "heading": "8. Campuran dan prinsip konservasi"
+      },
+      {
+        "path": "books/basic-math/ch01-03b-models.md",
+        "heading": "10. Review pengetahuan sebagai jembatan"
+      },
+      {
+        "path": "books/basic-math/ch01-03b-models.md",
+        "heading": "11. Latihan bertingkat"
+      },
+      {
+        "path": "books/basic-math/ch01-03b-models.md",
+        "heading": "12. Pembahasan latihan"
+      },
+      {
+        "path": "books/basic-math/ch01-03b-models.md",
+        "heading": "13. Evaluasi penguasaan tanpa kunci"
+      }
+    ],
+    "audit": "Lima langkah model dan cek, nilai awal/selisih tetap, sisi persegi/persegi panjang/segitiga termasuk ketidaklayakan segitiga, persen dan interpretasi kenaikan kali, rasio massa/energi/skala perjalanan, panjang/isi, besaran dasar berantai termasuk umur, hitungan data/kemajuan, bilangan berturut-turut genap/ganjil/tak layak, kuadrat sederhana, perubahan dua tahap dari basis sisa, relasi laju waktu maju/balik dan tahun akhir sebagai asumsi model, review domain/klasifikasi/persamaan/translasi; latihan B–E dan evaluasi."
+  },
+  "R1 1.5": {
+    "source_pages": "26–41, R1 1971 (mulai heading §5 sesudah latihan §4 di hlm. 26; latihan §5 berakhir hlm. 41 sebelum §6 hlm. 42)",
+    "manuscript": [
+      {
+        "path": "books/basic-math/ch00-03-rational.md",
+        "heading": "1. Mengapa bilangan bulat belum cukup?"
+      },
+      {
+        "path": "books/basic-math/ch00-03-rational.md",
+        "heading": "2. Dua bentuk tulisan, satu bilangan"
+      },
+      {
+        "path": "books/basic-math/ch00-03-rational.md",
+        "heading": "2.3 Tanda dan bentuk kanonik"
+      },
+      {
+        "path": "books/basic-math/ch00-03-rational.md",
+        "heading": "3. Menjumlahkan berarti menyamakan ukuran unit"
+      },
+      {
+        "path": "books/basic-math/ch00-03-rational.md",
+        "heading": "4. Perkalian: bagian dari suatu bagian"
+      },
+      {
+        "path": "books/basic-math/ch00-03-rational.md",
+        "heading": "4.2 Pangkat positif dari pecahan"
+      },
+      {
+        "path": "books/basic-math/ch00-03-rational.md",
+        "heading": "5. Invers perkalian dan hasil bagi"
+      },
+      {
+        "path": "books/basic-math/ch00-03-rational.md",
+        "heading": "8. Batas rasional: mengapa kita memerlukan real?"
+      },
+      {
+        "path": "books/basic-math/ch00-03-rational.md",
+        "heading": "9. Lokakarya mini: produk berurutan dan pilihan"
+      },
+      {
+        "path": "books/basic-math/ch00-03-rational.md",
+        "heading": "10. Latihan bertingkat"
+      },
+      {
+        "path": "books/basic-math/ch00-03-rational.md",
+        "heading": "11. Pembahasan latihan"
+      },
+      {
+        "path": "books/basic-math/ch01-03-equations.md",
+        "heading": "3. Operasi yang aman: penjumlahan dan pengurangan"
+      },
+      {
+        "path": "books/basic-math/ch01-03-equations.md",
+        "heading": "4. Operasi yang aman: perkalian dan pembagian"
+      },
+      {
+        "path": "books/basic-math/ch01-03-equations.md",
+        "heading": "5. Persamaan linear satu peubah: pola umumnya"
+      },
+      {
+        "path": "books/basic-math/ch01-03-equations.md",
+        "heading": "6. Menangani bentuk yang panjang tanpa kehilangan struktur"
+      },
+      {
+        "path": "books/basic-math/ch01-03-equations.md",
+        "heading": "8.3 Bentuk kuadrat sederhana: latihan membedakan struktur"
+      },
+      {
+        "path": "books/basic-math/ch01-03-equations.md",
+        "heading": "10. Latihan bertingkat"
+      },
+      {
+        "path": "books/basic-math/ch01-03-equations.md",
+        "heading": "11. Pembahasan latihan"
+      },
+      {
+        "path": "books/basic-math/ch01-03b-models.md",
+        "heading": "9. Model berulang: kapan suatu ambang tercapai?"
+      },
+      {
+        "path": "books/basic-math/ch01-03b-models.md",
+        "heading": "9.1 Penyusutan, jumlah sisa, dan ambang"
+      },
+      {
+        "path": "books/basic-math/ch01-03b-models.md",
+        "heading": "9.2 Pertumbuhan, lipat dua dan lipat tiga"
+      },
+      {
+        "path": "books/basic-math/ch01-03b-models.md",
+        "heading": "9.3 Menghitung nilai awal dan perkiraan"
+      },
+      {
+        "path": "books/basic-math/ch01-03b-models.md",
+        "heading": "11. Latihan bertingkat"
+      },
+      {
+        "path": "books/basic-math/ch01-03b-models.md",
+        "heading": "12. Pembahasan latihan"
+      }
+    ],
+    "audit": "Audit lintas 0.3, 1.3 A–B. Definisi rasional, garis bilangan/tanda, aturan silang, reduksi dan pembuktian bentuk baku serta tidak sama-sama genap, penjumlahan/perkalian dan turunannya, identitas/invers serta pangkat rasional, irasionalitas kuadrat/kubik/pangkat empat dan prima 3, pendekatan digit/galat kuadrat dan kubik, faktorial 0!–8!, koefisien binomial dan simetri/Pascal, persamaan satu/multioperasi termasuk koefisien pecahan dan kuadrat ekspresi linear, model jumlah sisa dengan fraksi/rasio tetap, perbandingan pertama separuh/70%/80% hilang, pembulatan populasi dan ambang lipat dua/lipat tiga. Seluruh keluarga konseptual dan latihan dibaca termasuk hlm. 41, dikembangkan dengan latihan orisinal."
   }
 }

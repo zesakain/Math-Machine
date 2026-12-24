@@ -32,6 +32,6 @@ Kelulusan per domain: mampu menjelaskan definisi sendiri, melakukan derivasi, me
 
 ## Penulisan
 
-Baca [rencana Basic Math](books/basic-math/README.md), lalu halaman domain berikutnya dari tabel. Naskah 0.1, 0.2, 0.3, 1.1, 1.2, bagian A 1.3 serta [geometri 5.1](books/basic-math/geometry/ch05-01-points-lines-distance.md) sudah tersedia; urutan penulisan selanjutnya 1.3 bagian B (pemodelan) kemudian 1.4, aljabar lengkap, seluruh geometri (mulai lanjutan 5.2), dan fondasi jembatan, sebelum Precalculus. Buku berkembang secara bertahap.
+Baca [rencana Basic Math](books/basic-math/README.md), lalu halaman domain berikutnya dari tabel. Naskah 0.1, 0.2, 0.3, 1.1, 1.2, 1.3 A–B serta [geometri 5.1](books/basic-math/geometry/ch05-01-points-lines-distance.md) sudah tersedia; urutan penulisan selanjutnya 1.4, aljabar lengkap, seluruh geometri (mulai lanjutan 5.2), dan fondasi jembatan, sebelum Precalculus. Buku berkembang secara bertahap.
 
 [Rencana komputasi sebelumnya disimpan untuk fase berikutnya](roadmap/COMPUTING-DEFERRED.md). Arsip itu bukan urutan aktif.
