@@ -2,7 +2,7 @@
 
 **Prasyarat:** [Basic Math](../basic-math/README.md), [Precalculus](../precalculus/README.md), [Calculus I](../calculus-1/README.md) dan [Linear Algebra](../linear-algebra/README.md). Semua telah mencapai bukti naskah lengkap dan strict gate. Calculus II menuntaskan matematika lanjutan sesuai sumber pengguna, termasuk jembatan wajib Korman, tanpa memasukkan komputasi perangkat lunak.
 
-**CII-v1: 245 unit pedagogis dalam 24 bab, 120/245 unit telah memiliki bukti.** [Peta detail sumber, koreksi dan ledger](COVERAGE.md).
+**CII-v1: 245 unit pedagogis dalam 24 bab, 140/245 unit telah memiliki bukti.** [Peta detail sumber, koreksi dan ledger](COVERAGE.md).
 
 ## Naskah terbit
 
@@ -43,7 +43,13 @@
 - [CII 12.1 A — Konvergensi seragam dan pertukaran operasi](ch12-01a-uniform-convergence.md)
 - [CII 12.1 B — Dini, fungsi regulated dan Takagi](ch12-01b-dini-regulated-fractal.md)
 - [CII 12.1 C — Evaluasi integratif konvergensi seragam](ch12-01c-mastery.md)
-- **Berikutnya:** CII 13.1 — Power series real dan fungsi analitik.
+- [CII 13.1 A — Radius, operasi dan analitik](ch13-01a-power-series.md)
+- [CII 13.1 B — Binomial, Abel dan produk tak hingga](ch13-01b-binomial-abel-products.md)
+- [CII 13.1 C — Evaluasi integratif deret pangkat](ch13-01c-mastery.md)
+- [CII 14.1 A — Irasionalitas dan transendensi](ch14-01a-irrational-transcendental.md)
+- [CII 14.1 B — Keterhitungan dan batas heuristik](ch14-01b-countability-heuristic.md)
+- [CII 14.1 C — Evaluasi integratif irasionalitas](ch14-01c-mastery.md)
+- **Berikutnya:** CII 15.1 — Lapangan dan konstruksi bilangan real.
 
 ## Urutan bab
 

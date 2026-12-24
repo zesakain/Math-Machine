@@ -1,6 +1,6 @@
 # Peta cakupan Calculus II
 
-**CII-v1 — 245 unit pedagogis dalam 24 bab; 120/245 unit telah memiliki bukti naskah.**
+**CII-v1 — 245 unit pedagogis dalam 24 bab; 140/245 unit telah memiliki bukti naskah.**
 
 Penyebut dibekukan dari lingkup yang dipetakan melalui pembacaan halaman sumber aktual, bukan dari jumlah halaman, jumlah soal, atau target persentase. Satu unit adalah kelompok konsep, metode, pembuktian, keluarga latihan dan kasus batas yang berbeda. Setiap unit terbit membutuhkan pembacaan lengkap halaman yang relevan, uraian orisinal, contoh/noncontoh, latihan dan solusi, lalu pemeriksaan bukti. Peta ini tidak menyatakan bahwa seluruh teks yang dipetakan telah selesai ditulis atau diaudit semantik. Beberapa bab R4 yang dicross-check melalui bagian aktual (20,22–24) memerlukan pembacaan penuh latihan saat unit ditutup.
 
@@ -43,8 +43,8 @@ Ini merupakan satu domain akhir matematika dari lima domain yang diminta. Lingku
 | CII10 — Deret numerik dan uji konvergensi | 15 | 15 | 0 |
 | CII11 — Taylor polinomial, aproksimasi dan galat | 10 | 10 | 0 |
 | CII12 — Konvergensi seragam dan pertukaran limit | 9 | 9 | 0 |
-| CII13 — Power series real dan fungsi analitik | 11 | 0 | 11 |
-| CII14 — Irasionalitas, transendensi dan batas heuristik | 9 | 0 | 9 |
+| CII13 — Power series real dan fungsi analitik | 11 | 11 | 0 |
+| CII14 — Irasionalitas, transendensi dan batas heuristik | 9 | 9 | 0 |
 | CII15 — Lapangan dan konstruksi bilangan real | 9 | 0 | 9 |
 | CII16 — Kalkulus multivariabel: turunan, Hessian dan fungsi invers | 12 | 0 | 12 |
 | CII17 — Integral berganda dan perubahan koordinat | 10 | 0 | 10 |
@@ -55,7 +55,7 @@ Ini merupakan satu domain akhir matematika dari lima domain yang diminta. Lingku
 | CII22 — Sistem diferensial linear homogen dan matrix exponential | 11 | 0 | 11 |
 | CII23 — Sistem berubah koefisien, periodik dan Hamiltonian | 12 | 0 | 12 |
 | CII24 — Sintesis Calculus II dan gerbang akhir | 8 | 0 | 8 |
-| **Total** | **245** | **120** | **125** |
+| **Total** | **245** | **140** | **105** |
 
 ## Rincian unit
 
@@ -245,31 +245,31 @@ Tingkat **pendalaman** berarti konsep/metode/pembuktian baru atau aplikasi subst
 
 | ID | Sasaran | Tingkat | Sumber cetak | Status |
 |---|---|---|---|---|
-| CII13.01 | Power series center, radius 0/R/∞, inside/outside proof using comparison, both endpoints individually | pendalaman | R6 Ch13 hlm.286–290; R4 Ch24 hlm.499–525 | Terbuka |
-| CII13.02 | Radius Cauchy–Hadamard real limsup and ratio special case, zero coefficients | pendalaman | R4 Ch24 hlm.499–525; Ch27 hlm.555–578; R6 Ch13 hlm.286–290 | Terbuka |
-| CII13.03 | Termwise integral & derivative interior via compact-uniform bounds, same radius and constants | pendalaman | R6 Ch13 hlm.286–304; R4 Ch24 hlm.499–525 | Terbuka |
-| CII13.04 | Taylor/Maclaurin coefficient uniqueness, analytic vs smooth, identity principle real local | pendalaman | R4 Ch24 hlm.499–525; R6 Ch13 hlm.291–304 | Terbuka |
-| CII13.05 | exp/sin/cos rigorous representations from remainder and ODE, integration successive bounds | pendalaman | R4 Ch20 hlm.420–430; Ch24 hlm.499–525; R7 VIII Supplement §3 hlm.472–482 | Terbuka |
-| CII13.06 | Geometric/log/arctan series, endpoints, alternating errors, symmetric log acceleration | pendalaman | R7 VIII Supplement §3 hlm.472–482; R4 Ch20,24 hlm.420–441,499–525 | Terbuka |
-| CII13.07 | Generalized binomial proof via ODE/coefficient recurrence, radius and endpoint classification | pendalaman | R4 Ch23–24 hlm.471–525; R7 VIII Supplement §3 hlm.472–482 | Terbuka |
-| CII13.08 | Absolute product, reciprocal, composition/recenter local, power series identity boundary | pendalaman | R4 Ch24 hlm.499–525 | Terbuka |
-| CII13.09 | Abel endpoint theorem and Abel summation, Cauchy product limit boundary | pendalaman | R4 Ch24 hlm.499–525 | Terbuka |
-| CII13.10 | Sine infinite product convergence and Wallis deduction, exact identity vs heuristic/theorem | pendalaman | R7 VIII Supplement §3 hlm.472–482; R4 Ch19 hlm.388–398 | Terbuka |
-| CII13.11 | Asesmen power series radius, endpoints, operations, error and representation | asesmen | R6 Ch13 hlm.283–304; R4 Ch24 hlm.499–525; R7 VIII Supplement §3 hlm.472–482 | Terbuka |
+| CII13.01 | Power series center, radius 0/R/∞, inside/outside proof using comparison, both endpoints individually | pendalaman | R6 Ch13 hlm.286–290; R4 Ch24 hlm.499–525 | Terbit: [CII13 A](ch13-01a-power-series.md) |
+| CII13.02 | Radius Cauchy–Hadamard real limsup and ratio special case, zero coefficients | pendalaman | R4 Ch24 hlm.499–525; Ch27 hlm.555–578; R6 Ch13 hlm.286–290 | Terbit: [CII13 A](ch13-01a-power-series.md) |
+| CII13.03 | Termwise integral & derivative interior via compact-uniform bounds, same radius and constants | pendalaman | R6 Ch13 hlm.286–304; R4 Ch24 hlm.499–525 | Terbit: [CII13 A](ch13-01a-power-series.md) |
+| CII13.04 | Taylor/Maclaurin coefficient uniqueness, analytic vs smooth, identity principle real local | pendalaman | R4 Ch24 hlm.499–525; R6 Ch13 hlm.291–304 | Terbit: [CII13 A](ch13-01a-power-series.md) |
+| CII13.05 | exp/sin/cos rigorous representations from remainder and ODE, integration successive bounds | pendalaman | R4 Ch20 hlm.420–430; Ch24 hlm.499–525; R7 VIII Supplement §3 hlm.472–482 | Terbit: [CII13 A](ch13-01a-power-series.md) |
+| CII13.06 | Geometric/log/arctan series, endpoints, alternating errors, symmetric log acceleration | pendalaman | R7 VIII Supplement §3 hlm.472–482; R4 Ch20,24 hlm.420–441,499–525 | Terbit: [CII13 B](ch13-01b-binomial-abel-products.md) |
+| CII13.07 | Generalized binomial proof via ODE/coefficient recurrence, radius and endpoint classification | pendalaman | R4 Ch23–24 hlm.471–525; R7 VIII Supplement §3 hlm.472–482 | Terbit: [CII13 B](ch13-01b-binomial-abel-products.md) |
+| CII13.08 | Absolute product, reciprocal, composition/recenter local, power series identity boundary | pendalaman | R4 Ch24 hlm.499–525 | Terbit: [CII13 B](ch13-01b-binomial-abel-products.md) |
+| CII13.09 | Abel endpoint theorem and Abel summation, Cauchy product limit boundary | pendalaman | R4 Ch24 hlm.499–525 | Terbit: [CII13 B](ch13-01b-binomial-abel-products.md) |
+| CII13.10 | Sine infinite product convergence and Wallis deduction, exact identity vs heuristic/theorem | pendalaman | R7 VIII Supplement §3 hlm.472–482; R4 Ch19 hlm.388–398 | Terbit: [CII13 B](ch13-01b-binomial-abel-products.md) |
+| CII13.11 | Asesmen power series radius, endpoints, operations, error and representation | asesmen | R6 Ch13 hlm.283–304; R4 Ch24 hlm.499–525; R7 VIII Supplement §3 hlm.472–482 | Terbit: [CII13 C](ch13-01c-mastery.md) |
 
 ### CII14 — Irasionalitas, transendensi dan batas heuristik
 
 | ID | Sasaran | Tingkat | Sumber cetak | Status |
 |---|---|---|---|---|
-| CII14.01 | Polynomial integral device, derivative integers at endpoints and factorial domination | pendalaman | R4 Ch16 hlm.324–329 | Terbuka |
-| CII14.02 | Proof π² irrational via integral identity; polygon area recursion and Viète product | pendalaman | R4 Ch16 hlm.324–329 | Terbuka |
-| CII14.03 | Algebraic vs transcendental, elementary e irrational, Hermite integral scheme and factorial | pendalaman | R4 Ch21 hlm.442–451 | Terbuka |
-| CII14.04 | Detailed e transcendence proof prime choice, divisibility and shifted integral control | pendalaman | R4 Ch21 hlm.442–451 | Terbuka |
-| CII14.05 | Countability integers/rationals/algebraic, Cantor diagonal decimal, uncountable reals | pendalaman | R4 Ch21 hlm.442–451 | Terbuka |
-| CII14.06 | Liouville lower bound and explicit transcendental factorial decimal, proof | pendalaman | R4 Ch21 hlm.442–451 | Terbuka |
-| CII14.07 | Monotone discontinuities countable and convex derivative except countably, local extrema exercise families | pendalaman | R4 Ch21 hlm.442–451 | Terbuka |
-| CII14.08 | Legendre valuation log(n!), PNT heuristic, asymptotic derivative invalid and proof-vs-heuristic | pendalaman | R7 VIII Supplement §4 hlm.482–486 | Terbuka |
-| CII14.09 | Asesmen irrationality, transcendence, countability and heuristic boundaries | asesmen | R4 Ch16,21 hlm.324–329,442–451; R7 VIII Supplement §4 hlm.482–486 | Terbuka |
+| CII14.01 | Polynomial integral device, derivative integers at endpoints and factorial domination | pendalaman | R4 Ch16 hlm.324–329 | Terbit: [CII14 A](ch14-01a-irrational-transcendental.md) |
+| CII14.02 | Proof π² irrational via integral identity; polygon area recursion and Viète product | pendalaman | R4 Ch16 hlm.324–329 | Terbit: [CII14 A](ch14-01a-irrational-transcendental.md) |
+| CII14.03 | Algebraic vs transcendental, elementary e irrational, Hermite integral scheme and factorial | pendalaman | R4 Ch21 hlm.442–451 | Terbit: [CII14 A](ch14-01a-irrational-transcendental.md) |
+| CII14.04 | Detailed e transcendence proof prime choice, divisibility and shifted integral control | pendalaman | R4 Ch21 hlm.442–451 | Terbit: [CII14 A](ch14-01a-irrational-transcendental.md) |
+| CII14.05 | Countability integers/rationals/algebraic, Cantor diagonal decimal, uncountable reals | pendalaman | R4 Ch21 hlm.442–451 | Terbit: [CII14 B](ch14-01b-countability-heuristic.md) |
+| CII14.06 | Liouville lower bound and explicit transcendental factorial decimal, proof | pendalaman | R4 Ch21 hlm.442–451 | Terbit: [CII14 B](ch14-01b-countability-heuristic.md) |
+| CII14.07 | Monotone discontinuities countable and convex derivative except countably, local extrema exercise families | pendalaman | R4 Ch21 hlm.442–451 | Terbit: [CII14 B](ch14-01b-countability-heuristic.md) |
+| CII14.08 | Legendre valuation log(n!), PNT heuristic, asymptotic derivative invalid and proof-vs-heuristic | pendalaman | R7 VIII Supplement §4 hlm.482–486 | Terbit: [CII14 B](ch14-01b-countability-heuristic.md) |
+| CII14.09 | Asesmen irrationality, transcendence, countability and heuristic boundaries | asesmen | R4 Ch16,21 hlm.324–329,442–451; R7 VIII Supplement §4 hlm.482–486 | Terbit: [CII14 C](ch14-01c-mastery.md) |
 
 ### CII15 — Lapangan dan konstruksi bilangan real
 

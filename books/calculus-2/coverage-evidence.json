@@ -1426,5 +1426,245 @@
     ],
     "audit": "Actual R4 Ch24 pp499–525. 20+4 original solved pointwise/uniform, continuity/integral/derivative exchange and counterexamples, Cauchy-M-test/Dini, regulated/length and approximation, thresholds and exact reasoning.",
     "assessment": "20+4 original practice/evaluation questions with separate full solutions; exact checks."
+  },
+  "CII13.01": {
+    "source_pages": "R6 Ch13 hlm.286–290; R4 Ch24 hlm.499–525",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch13-01a-power-series.md",
+        "heading": "CII13.01 — Apa itu deret pangkat dan radius konvergensi?"
+      }
+    ],
+    "audit": "Radius and center, geometric comparison inside; outside terms cannot vanish; radius zero/infinite and endpoints separately. Actual source-page and exercise-family reread, original exposition and solution checks.",
+    "assessment": "50+10 original practice/evaluation questions with separate solutions"
+  },
+  "CII13.02": {
+    "source_pages": "R4 Ch24 hlm.499–525; Ch27 hlm.555–578; R6 Ch13 hlm.286–290",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch13-01a-power-series.md",
+        "heading": "CII13.02 — Menentukan radius: rumus Cauchy–Hadamard"
+      }
+    ],
+    "audit": "Limsup Cauchy–Hadamard proof, ratio corollary with hypotheses, sparse/zero coefficients. Actual source-page and exercise-family reread, original exposition and solution checks.",
+    "assessment": "50+10 original practice/evaluation questions with separate solutions"
+  },
+  "CII13.03": {
+    "source_pages": "R6 Ch13 hlm.286–304; R4 Ch24 hlm.499–525",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch13-01a-power-series.md",
+        "heading": "CII13.03 — Konvergensi seragam interior, integral dan turunan"
+      }
+    ],
+    "audit": "Uniform compact M-test, integrated and differentiated series, identical radius via nth roots, constants. Actual source-page and exercise-family reread, original exposition and solution checks.",
+    "assessment": "50+10 original practice/evaluation questions with separate solutions"
+  },
+  "CII13.04": {
+    "source_pages": "R4 Ch24 hlm.499–525; R6 Ch13 hlm.291–304",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch13-01a-power-series.md",
+        "heading": "CII13.04 — Keunikan Taylor, analitik, dan identitas lokal"
+      }
+    ],
+    "audit": "Coefficient uniqueness, real analytic vs smooth flat counterexample, identity and local recentering. Actual source-page and exercise-family reread, original exposition and solution checks.",
+    "assessment": "50+10 original practice/evaluation questions with separate solutions"
+  },
+  "CII13.05": {
+    "source_pages": "R4 Ch20 hlm.420–430; Ch24 hlm.499–525; R7 VIII Supplement §3 hlm.472–482",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch13-01a-power-series.md",
+        "heading": "CII13.05 — Deret eksponensial, sinus dan kosinus secara rigor"
+      }
+    ],
+    "audit": "exp/sin/cos from Taylor remainder and differential equations, explicit uniform interval bounds. Actual source-page and exercise-family reread, original exposition and solution checks.",
+    "assessment": "50+10 original practice/evaluation questions with separate solutions"
+  },
+  "CII13.06": {
+    "source_pages": "R7 VIII Supplement §3 hlm.472–482; R4 Ch20,24 hlm.420–441,499–525",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch13-01b-binomial-abel-products.md",
+        "heading": "Deret geometri, logaritma dan arctangen (CII13.06)"
+      }
+    ],
+    "audit": "Geometric log arctan derivations, symmetric acceleration, conditional endpoints and error. Actual source-page and exercise-family reread, original exposition and solution checks.",
+    "assessment": "50+10 original practice/evaluation questions with separate solutions"
+  },
+  "CII13.07": {
+    "source_pages": "R4 Ch23–24 hlm.471–525; R7 VIII Supplement §3 hlm.472–482",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch13-01b-binomial-abel-products.md",
+        "heading": "Teorema binomial dengan eksponen real (CII13.07)"
+      }
+    ],
+    "audit": "Binomial recurrence and ODE, classification both endpoints via product/asymptotic, integer termination. Actual source-page and exercise-family reread, original exposition and solution checks.",
+    "assessment": "50+10 original practice/evaluation questions with separate solutions"
+  },
+  "CII13.08": {
+    "source_pages": "R4 Ch24 hlm.499–525",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch13-01b-binomial-abel-products.md",
+        "heading": "Aljabar lokal deret pangkat (CII13.08)"
+      }
+    ],
+    "audit": "Absolute Cauchy product, reciprocal and composition rigorous local bound; center shift and radius caveat. Actual source-page and exercise-family reread, original exposition and solution checks.",
+    "assessment": "50+10 original practice/evaluation questions with separate solutions"
+  },
+  "CII13.09": {
+    "source_pages": "R4 Ch24 hlm.499–525",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch13-01b-binomial-abel-products.md",
+        "heading": "Teorema Abel untuk titik ujung (CII13.09)"
+      }
+    ],
+    "audit": "Abel endpoint via summation by parts, endpoint product limit only under actual conditions. Actual source-page and exercise-family reread, original exposition and solution checks.",
+    "assessment": "50+10 original practice/evaluation questions with separate solutions"
+  },
+  "CII13.10": {
+    "source_pages": "R7 VIII Supplement §3 hlm.472–482; R4 Ch19 hlm.388–398",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch13-01b-binomial-abel-products.md",
+        "heading": "Hasil kali tak hingga, sinus Euler dan Wallis (CII13.10)"
+      }
+    ],
+    "audit": "Sine infinite product convergence and Wallis proven earlier; exact sine identity explicitly stated theorem, not an unsupported proof. Actual source-page and exercise-family reread, original exposition and solution checks.",
+    "assessment": "50+10 original practice/evaluation questions with separate solutions"
+  },
+  "CII13.11": {
+    "source_pages": "R6 Ch13 hlm.283–304; R4 Ch24 hlm.499–525; R7 VIII Supplement §3 hlm.472–482",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch13-01c-mastery.md",
+        "heading": "2. Soal utama"
+      },
+      {
+        "path": "books/calculus-2/ch13-01c-mastery.md",
+        "heading": "3. Tantangan opsional"
+      },
+      {
+        "path": "books/calculus-2/ch13-01c-mastery.md",
+        "heading": "9. Gerbang penguasaan dan sumber"
+      }
+    ],
+    "audit": "24+4 original solved synthesis radius, endpoint classification, operations, proof and error. Actual source-page and exercise-family reread, original exposition and solution checks.",
+    "assessment": "24+4 original solved mastery questions"
+  },
+  "CII14.01": {
+    "source_pages": "R4 Ch16 hlm.324–329",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch14-01a-irrational-transcendental.md",
+        "heading": "1. Polinomial dengan turunan bernilai bulat dan dominasi faktorial"
+      }
+    ],
+    "audit": "Rational coefficient polynomial scaled to integer derivatives at endpoints, integral dominated by factorial. Actual source-page and exercise-family reread, original exposition and solution checks.",
+    "assessment": "58+10 original worked and solved questions"
+  },
+  "CII14.02": {
+    "source_pages": "R4 Ch16 hlm.324–329",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch14-01a-irrational-transcendental.md",
+        "heading": "2. Pembuktian bahwa π² irasional"
+      },
+      {
+        "path": "books/calculus-2/ch14-01a-irrational-transcendental.md",
+        "heading": "3. Aproksimasi luas lingkaran dan produk Viète"
+      }
+    ],
+    "audit": "Full π² irrational contradiction via sine integral identity and rational-polynomial derivatives; independent polygon area recursion and Viète convergence. Actual source-page and exercise-family reread, original exposition and solution checks.",
+    "assessment": "58+10 original worked and solved questions"
+  },
+  "CII14.03": {
+    "source_pages": "R4 Ch21 hlm.442–451",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch14-01a-irrational-transcendental.md",
+        "heading": "4. Bilangan aljabar, irasionalitas e dan pembuktian transendensi"
+      }
+    ],
+    "audit": "Definition algebraic/transcendental, e irrational via factorial remainder, Hermite polynomial integral scheme. Actual source-page and exercise-family reread, original exposition and solution checks.",
+    "assessment": "58+10 original worked and solved questions"
+  },
+  "CII14.04": {
+    "source_pages": "R4 Ch21 hlm.442–451",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch14-01a-irrational-transcendental.md",
+        "heading": "4. Bilangan aljabar, irasionalitas e dan pembuktian transendensi"
+      }
+    ],
+    "audit": "Full e transcendence proof with large prime, integer derivative congruences, shifted integral and factorial error. Actual source-page and exercise-family reread, original exposition and solution checks.",
+    "assessment": "58+10 original worked and solved questions"
+  },
+  "CII14.05": {
+    "source_pages": "R4 Ch21 hlm.442–451",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch14-01b-countability-heuristic.md",
+        "heading": "CII14.05 — Keterhitungan, bilangan aljabar dan diagonal Cantor"
+      }
+    ],
+    "audit": "Enumeration integers/rationals/algebraic polynomial roots, Cantor canonical decimal diagonal and uncountability. Actual source-page and exercise-family reread, original exposition and solution checks.",
+    "assessment": "50+10 original practice/evaluation questions with separate solutions"
+  },
+  "CII14.06": {
+    "source_pages": "R4 Ch21 hlm.442–451",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch14-01b-countability-heuristic.md",
+        "heading": "CII14.06 — Ketaksamaan Liouville dan bilangan transendental eksplisit"
+      }
+    ],
+    "audit": "Liouville bound using minimal polynomial MVT, factorial decimal approximants and explicit transcendence. Actual source-page and exercise-family reread, original exposition and solution checks.",
+    "assessment": "50+10 original practice/evaluation questions with separate solutions"
+  },
+  "CII14.07": {
+    "source_pages": "R4 Ch21 hlm.442–451",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch14-01b-countability-heuristic.md",
+        "heading": "CII14.07 — Keterhitungan titik diskontinu, konveks dan ekstrem lokal"
+      }
+    ],
+    "audit": "Jump rational injection, convex one-sided derivative and countably many failures, local extremum values vs points. Actual source-page and exercise-family reread, original exposition and solution checks.",
+    "assessment": "50+10 original practice/evaluation questions with separate solutions"
+  },
+  "CII14.08": {
+    "source_pages": "R7 VIII Supplement §4 hlm.482–486",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch14-01b-countability-heuristic.md",
+        "heading": "CII14.08 — Faktorial, distribusi prima, dan heuristik yang belum merupakan bukti"
+      }
+    ],
+    "audit": "Legendre valuation and log factorial, prime density heuristic with stated PNT, invalid differentiation of asymptotic. Actual source-page and exercise-family reread, original exposition and solution checks.",
+    "assessment": "50+10 original practice/evaluation questions with separate solutions"
+  },
+  "CII14.09": {
+    "source_pages": "R4 Ch16,21 hlm.324–329,442–451; R7 VIII Supplement §4 hlm.482–486",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch14-01c-mastery.md",
+        "heading": "2. Soal utama"
+      },
+      {
+        "path": "books/calculus-2/ch14-01c-mastery.md",
+        "heading": "3. Tantangan opsional"
+      },
+      {
+        "path": "books/calculus-2/ch14-01c-mastery.md",
+        "heading": "9. Gerbang penguasaan dan sumber"
+      }
+    ],
+    "audit": "20+4 original solved proof practice irrationality, Hermite, countability, Liouville and heuristic boundaries. Actual source-page and exercise-family reread, original exposition and solution checks.",
+    "assessment": "20+4 original solved mastery questions"
   }
 }

@@ -171920,6 +171920,3137 @@ Target 64/80 dan 14/20 tiap kelompok. Jika gagal membedakan pointwise dan unifor
 
 Kredit utama R4 Michael Spivak Ch24 pp499–525 actual source, dengan fondasi CI uniform continuity dan R4 Ch22 sequential completeness yang telah dipelajari. Semua latihan dan solusi orisinal, termasuk counterexamples atas batas theorem. Deret pangkat akan memakai uniform convergence pada compact subinterval, bukan otomatis boundary.
 
+### 13.1 A. Deret pangkat real — radius, operasi, dan analitik
+
+Deret pangkat menghubungkan dua objek yang telah kita pelajari: polinom dan deret bilangan. Sebuah deret pangkat dapat menghasilkan fungsi yang memiliki turunan dari semua orde pada suatu interval. Tetapi sebelum melakukan operasi terhadap deret itu, kita harus mengetahui di mana deret konvergen dan mengapa operasi tersebut sah.
+
+**Prasyarat:** limit barisan, limsup, deret numerik (uji akar dan rasio), konvergensi seragam, uji M Weierstrass, Taylor dengan sisa, FTC, dan ODE linear skalar sederhana.
+
+**Rujukan:** R6, Mark Zegarelli, *Calculus II For Dummies*, Bab 13 hlm. 283–304. R4, Michael Spivak, *Calculus*, Bab 20 hlm. 420–441 (kontak Taylor dan sisa), Bab 24 hlm. 499–525, khususnya 510–516 (deret pangkat), Bab 27 hlm. 555–563 (radius dan perbandingan dengan situasi kompleks). R7, Courant–Robbins, VIII Supplement §3 hlm. 472–482 (audit visual tim, deret geometri dan ekspansi melalui integrasi berulang). Contoh dan latihan baru. Produk umum, invers deret, binomial, serta konvergensi batas Abel diteruskan setelah fondasi ini.
+
+#### CII13.01 — Apa itu deret pangkat dan radius konvergensi?
+
+##### Pangkat, pusat dan koefisien
+
+Deret pangkat berpusat di $a\in\mathbb R$ adalah
+
+```math
+\sum_{n=0}^\infty c_n(x-a)^n,
+```
+
+dengan koefisien real $c_n$. Variabel $x$ mengambil nilai real. Untuk setiap $x$ tetap, ekspresi itu adalah deret numerik biasa. Jika deret konvergen, kita dapat menyebut nilainya $F(x)$.
+
+Pusat deret adalah titik $a$ tempat pangkat-pangkat dihitung. Pada titik pusat, hanya suku konstan $c_0$ yang tersisa. Suku pangkat nol di sini didefinisikan sebagai fungsi konstan satu, termasuk ketika $x=a$. Kita tidak perlu memperlakukan $0^0$ sebagai operasi numerik tak tentu.
+
+Deret pangkat berbeda dari polinom biasa: polinom hanya memiliki berhingga banyak koefisien tak nol, sedangkan deret pangkat mungkin memiliki tak berhingga banyak. Semua polinom merupakan kasus khusus deret pangkat dengan koefisien ekor nol.
+
+##### Bentuk himpunan konvergensi
+
+Lihat $t=x-a$. Andaikan deret konvergen pada $t_0\ne0$. Kondisi suku menuju nol menyiratkan barisan $(c_nt_0^n)$ terbatas, sehingga ada $M$ dengan $|c_nt_0^n|\le M$.
+
+Untuk setiap $|t|\lt |t_0|$,
+
+```math
+|c_nt^n|\le M\left(\frac{|t|}{|t_0|}\right)^n.
+```
+
+Deret pembanding adalah geometrik konvergen. Dengan demikian deret asal konvergen absolut pada setiap titik yang lebih dekat ke pusat daripada $t_0$.
+
+Sebaliknya, jika deret divergen pada $t_1$, ia tidak dapat konvergen pada titik yang lebih jauh dari pusat daripada $t_1$; jika konvergen pada titik lebih jauh, hasil pertama memaksa konvergensi di $t_1$, kontradiksi.
+
+Tetapkan $R$ sebagai supremum jarak dari pusat yang memberikan konvergensi, dengan $R=+\infty$ jika jarak/jangkauannya tak terbatas. Maka
+
+- Jika $|x-a|\lt R$, deret konvergen absolut: ada titik konvergen berjarak lebih besar dari jarak itu, dari definisi supremum.
+- Jika $|x-a|\gt R$, deret divergen.
+- Jika $|x-a|=R$ dengan $0\lt R\lt \infty$, belum ada keputusan. Periksa kedua ujung secara terpisah.
+
+$R$ disebut **radius konvergensi**, yaitu jarak dari pusat yang membatasi konvergensi interior. Kata radius berasal dari istilah Latin untuk sinar atau jari-jari. Walaupun dalam bab ini kita bekerja pada garis, gagasan jarak dari pusat akan menjadi lingkaran jika variabelnya kompleks.
+
+Interval konvergensi adalah seluruh himpunan $x$ yang memberikan konvergensi. Radius saja tidak menentukan apakah ujung interval disertakan.
+
+##### Contoh berbagai radius
+
+Deret $\sum_{n=0}^\infty n!(x-2)^n$: untuk $x\ne2$, rasio besar suku berikut terhadap sebelumnya adalah $(n+1)|x-2|\to\infty$, sehingga suku gagal menuju nol dan deret divergen. Pusat $x=2$ konvergen. Radius nol.
+
+Deret $\sum_{n=0}^\infty (x+1)^n/n!$: untuk $x\ne-1$, rasio besar suku adalah $|x+1|/(n+1)\to0$. Semua real konvergen absolut; radius tak hingga. Untuk pusat, konvergensi otomatis.
+
+Deret $\sum_{n=1}^\infty (x-3)^n/n$: pada $|x-3|\lt 1$ konvergen absolut, di luar radius satu divergen. Pada $x=4$, deret menjadi harmonik, divergen. Pada $x=2$, menjadi $\sum(-1)^n/n$, konvergen kondisional. Maka interval konvergensi $[2,4)$ dan radius satu.
+
+##### Keempat kemungkinan ujung
+
+Semua deret berikut berpusat nol dengan radius satu, namun perilaku ujung berbeda.
+
+- $\sum_{n=0}^\infty x^n$: kedua ujung divergen.
+- $\sum_{n=1}^\infty x^n/n^2$: kedua ujung konvergen absolut.
+- $\sum_{n=1}^\infty x^n/n$: ujung $-1$ konvergen kondisional, ujung $1$ divergen.
+- $\sum_{n=1}^\infty (-1)^n x^n/n$: ujung $-1$ divergen, ujung $1$ konvergen kondisional.
+
+Pada $R=0$, himpunan konvergen adalah satu titik $a$. Pada $R=\infty$, intervalnya seluruh garis real. Jadi interval konvergensi tidak pernah kosong.
+
+Jangan menguji ujung dengan uji rasio atau akar yang menghasilkan nilai satu lalu menyimpulkan divergen. Nilai satu berarti uji tersebut tidak memberi keputusan.
+
+#### CII13.02 — Menentukan radius: rumus Cauchy–Hadamard
+
+##### Dari uji akar ke radius
+
+Nama Cauchy–Hadamard merujuk pada Augustin-Louis Cauchy dan Jacques Hadamard. Rumus ini mengubah laju pertumbuhan koefisien menjadi jarak maksimal konvergensi interior.
+
+Definisikan
+
+```math
+L=\limsup_{n\to\infty}|c_n|^{1/n},
+```
+
+dengan $n\ge1$, dan gunakan nilai extended nonnegatif $L\in[0,\infty]$. Limsup menangkap batas atas ekor yang mungkin dicapai beberapa subbarisan, bahkan bila limit biasa tidak ada.
+
+Untuk $t\ne0$, limsup akar besar suku deret adalah
+
+```math
+\limsup_{n\to\infty}|c_nt^n|^{1/n}
+=|t|L.
+```
+
+Jika $0\lt L\lt \infty$, uji akar menyatakan konvergen absolut bila $|t|L\lt 1$ dan divergen bila $|t|L\gt 1$. Karena itu
+
+```math
+\boxed{R=\frac1L}.
+```
+
+Jika $L=0$, untuk setiap $|t|$ berhingga produk limsup nol, maka $R=\infty$. Jika $L=\infty$, untuk setiap $t\ne0$ limsup akar tak hingga, sehingga deret divergen; $R=0$. Konvensi extended $1/0=\infty$ dan $1/\infty=0$ adalah singkatan dua kasus ini. Titik $t=0$ selalu konvergen, sehingga tidak perlu menghitung produk $0\cdot\infty$.
+
+Uji akar sendiri menyediakan pembuktian: ketika limsup akar kurang dari satu, pilih $q\lt 1$ yang lebih besar dari limsup; suku ekor dibatasi $q^n$. Jika limsup lebih besar dari satu, ada subsekuens akar yang lebih besar dari $1+\varepsilon$ sehingga suku tidak menuju nol.
+
+##### Contoh koefisien yang memiliki limit akar
+
+Untuk $c_n=3^n/n^2$, $|c_n|^{1/n}=3/n^{2/n}\to3$. Maka radius $1/3$.
+
+Pada $t=1/3$, suku $1/n^2$; pada $t=-1/3$, suku $(-1)^n/n^2$. Keduanya konvergen absolut. Perhatikan bahwa rumus radius belum menyelesaikan kasus ujung; kita memerlukan pemeriksaan deret numerik tersebut.
+
+##### Mengapa memakai limsup?
+
+Misalkan $c_{2k}=4^{2k}$ dan $c_{2k+1}=2^{2k+1}$. Akar ke-$n$ koefisien berganti antara 4 dan 2. Limit biasa tidak ada, tetapi limsup adalah 4, sehingga $R=1/4$.
+
+Pada $t=1/4$, suku genap bernilai satu; pada $t=-1/4$, suku genap juga satu. Keduanya gagal uji suku ke-$n$.
+
+Contoh koefisien nol: $c_{2k}=9^k$, $c_{2k+1}=0$. Akar koefisien genap bernilai tiga dan akar koefisien ganjil nol; $R=1/3$. Membagi koefisien berturut tidak sah karena banyak penyebut nol, tetapi metode akar menangani semuanya.
+
+Deret polinom (hanya berhingga banyak koefisien tak nol) mempunyai $L=0$, sehingga $R=\infty$.
+
+##### Uji rasio khusus
+
+Jika koefisien tak nol pada seluruh ekor dan limit ada,
+
+```math
+q=\lim_{n\to\infty}\left|\frac{c_{n+1}}{c_n}\right|,
+```
+
+maka rasio besar suku deret pada $t\ne0$ menuju $q|t|$. Uji rasio memberi $R=1/q$ dengan kasus $q=0,\infty$ sebagaimana tadi.
+
+Cara yang juga lazim ialah menghitung $\lim|c_n/c_{n+1}|$ jika limit tersebut ada (termasuk extended), yang langsung menghasilkan radius. Tetapi jangan gunakan rumus rasio ketika penyebut berulang kali nol atau limit rasio tidak ada.
+
+Misal $c_n=2^n/(n+1)$, maka $q=2$ dan $R=1/2$. Pusat $a=5$ menghasilkan ujung $x=5\pm1/2$, bukan $x=\pm1/2$.
+
+Jika rasio tidak memiliki limit, deret masih bisa memiliki radius yang jelas dari limsup akar. Rasio adalah metode khusus, bukan definisi radius.
+
+##### Pengaruh perkalian indeks
+
+Faktor polinom dalam $n$ tidak mengubah laju akar eksponensial karena $n^{p/n}\to1$ untuk setiap real tetap $p$. Jadi radius dari $\sum n^p c_n t^n$ sama dengan radius dari $\sum c_n t^n$ jika indeks dimulai dari satu. Ini berlaku juga jika sebagian koefisien nol; perkalian faktor tersebut tidak menghilangkan atau menciptakan suku tak nol.
+
+Fakta ini akan dipakai untuk membuktikan bahwa derivasi dan integrasi mempertahankan radius, tetapi belum menyatakan perilaku ujung keduanya sama.
+
+#### CII13.03 — Konvergensi seragam interior, integral dan turunan
+
+##### Mengapa konvergensi titik saja belum cukup?
+
+Untuk setiap $x$ dalam radius, jumlah parsial konvergen ke $F(x)$. Itu adalah konvergensi titik demi titik. Namun untuk menukar limit dengan integral atau turunan, kita memerlukan kontrol tambahan.
+
+Pada setiap selang tertutup yang seluruhnya berada di dalam radius, kita akan memperoleh konvergensi seragam dari uji M Weierstrass. Artinya ambang jumlah suku untuk toleransi tertentu dapat dipilih sekaligus untuk seluruh titik dalam selang, bukan bergantung pada $x$.
+
+Ambil $0\lt b\lt r\lt R$ (jika $R=\infty$, pilih dua bilangan positif berhingga). Deret konvergen pada $t=r$, sehingga $|c_n|r^n\le M$ untuk semua $n$. Untuk $|t|\le b$,
+
+```math
+|c_nt^n|\le M(b/r)^n.
+```
+
+Deret geometrik kanan konvergen. Maka deret pangkat konvergen seragam dan absolut pada selang $[-b,b]$. Bahkan ekor setelah $N$ dibatasi secara seragam oleh
+
+```math
+\frac{M(b/r)^{N+1}}{1-b/r}.
+```
+
+Pusat $a$ diperoleh kembali dengan mengganti $t=x-a$. Ini berlaku di setiap selang kompak interior, bukan hanya selang simetris yang dipakai dalam bukti.
+
+Karena jumlah parsial adalah polinom kontinu dan limit seragamnya kontinu, $F$ kontinu di seluruh interior interval konvergensi.
+
+##### Integrasi suku demi suku
+
+Untuk $x$ dalam $|x-a|\lt R$, pilih selang kompak yang memuat $a$ dan $x$ serta tetap dalam radius. Karena konvergensi seragam, integral jumlah parsial menuju integral fungsi jumlah. Hukum ini dapat diperiksa langsung:
+
+```math
+\left|\int_a^x(F(t)-S_N(t))dt\right|
+\le |x-a|\sup_t|F(t)-S_N(t)|\to0.
+```
+
+Setiap $S_N$ polinom, sehingga
+
+```math
+\int_a^xF(t)dt
+=\sum_{n=0}^\infty \frac{c_n}{n+1}(x-a)^{n+1}.
+```
+
+Untuk antiturunan tak tentu pada interior, tambahkan konstanta $C$. Untuk integral dari $u$ ke $x$, kurangi nilai antiturunan pada $u$ (keduanya harus berada dalam interior). Tidak boleh membuang konstanta tanpa menyatakan batas awal.
+
+##### Diferensiasi: memerlukan bukti lebih kuat
+
+Konvergensi seragam fungsi **saja** tidak menjamin kita dapat mendiferensialkan limit. Sebagai ilustrasi, fungsi $\sqrt{x^2+1/n}$ konvergen seragam menuju $|x|$ pada $[-1,1]$, sebab selisih nonnegatifnya paling banyak $1/\sqrt n$. Setiap fungsi pendekatan terdiferensialkan, tetapi limit tidak terdiferensialkan di nol.
+
+Kita perlu kontrol deret turunan:
+
+```math
+G(t)=\sum_{n=1}^\infty n c_n t^{n-1}.
+```
+
+Ambil $0\lt b\lt r\lt R$ dan konstanta $M$ seperti sebelumnya. Pada $|t|\le b$, termasuk $t=0$ dengan interpretasi pangkat nol satu,
+
+```math
+|n c_n t^{n-1}|
+\le\frac{M}{r} n(b/r)^{n-1}.
+```
+
+Deret $\sum n q^{n-1}$ konvergen untuk $0\lt q\lt 1$ (uji rasio: $q(n+1)/n\to q$). Maka $G$ konvergen seragam pada selang interior dan limitnya kontinu.
+
+Untuk jumlah parsial $S_N$, FTC memberi $S_N(t)=c_0+\int_0^t S_N'(u)du$. Ambil limit dan gunakan konvergensi seragam turunan:
+
+```math
+F(t)=c_0+\int_0^t G(u)du.
+```
+
+Dari FTC, $F'=G$. Dengan mengembalikan pusat,
+
+```math
+\frac{d}{dx}\sum_{n=0}^\infty c_n(x-a)^n
+=\sum_{n=1}^\infty n c_n(x-a)^{n-1},
+\qquad |x-a|\lt R.
+```
+
+Ini adalah pembuktian, bukan manipulasi persamaan tak hingga tanpa hipotesis.
+
+##### Radius tetap sama
+
+Turunan dengan variabel $t$ mempunyai koefisien $(k+1)c_{k+1}$ di depan $t^k$. Dari $n^{1/n}\to1$, limsup akar koefisien yang dikalikan $n$ tetap $L$. Pergeseran dari eksponen $n$ ke $n-1$ tidak mengubah batas akar: jika $L$ berhingga positif, subbarisan yang mendekati supremum dan batas atas ekor memberikan hasil limit yang sama; jika $L=0$, untuk setiap $\varepsilon$ kecil semua akar ekor $\lt \varepsilon$ dan menaikkan pangkat $n/(n-1)\ge1$ mempertahankan batas kecil; jika $L=\infty$, akar-akar yang membesar tetap membesar setelah dinaikkan ke pangkat itu.
+
+Dengan demikian rumus Cauchy–Hadamard memberi radius sama bagi deret turunan. Untuk deret integral, koefisien $c_n/(n+1)$ dipasangkan dengan pangkat $n+1$. Faktor $(n+1)^{-1/n}\to1$ dan perubahan eksponen dari $1/n$ ke $1/(n+1)$ tidak mengubah limsup akar, termasuk kasus nol/tak hingga (subbarisan akar yang besar tetap tak terbatas karena pangkat akhirnya $\ge1/2$). Konstanta tambahan memengaruhi hanya koefisien pangkat nol. Jadi radius integral juga sama.
+
+Ada cara lain melihat kesamaan radius tanpa membahas pangkat limsup nol/tak hingga. Pada $0\lt |t|\lt R$, kedua deret operasi telah terbukti konvergen. Jika deret turunan konvergen di suatu titik $t_1$ di luar radius asal, sukunya terbatas. Bagi setiap $0\lt |t|\lt |t_1|$,
+
+```math
+|c_nt^n|=\frac{|t_1|}{n}|n c_nt_1^{n-1}|
+\left|\frac{t}{t_1}\right|^n,
+```
+
+sehingga deret asal konvergen absolut pada titik yang lebih jauh dari $R$, kontradiksi. Untuk deret integral, gunakan boundedness $|c_n t_1^{n+1}/(n+1)|$ dan faktor tambahan $n+1$; deret pembanding $\sum(n+1)q^n$ konvergen. Jadi radius kedua operasi tidak bisa lebih besar. Argumen juga berlaku jika $R=0$ melalui kontradiksi langsung, dan jika $R=\infty$ tidak mungkin lebih luas lagi.
+
+##### Ujung tidak ikut terjamin
+
+Deret $\sum_{n=1}^\infty t^n/n^2$ konvergen absolut pada $t=\pm1$. Deret turunannya $\sum_{n=1}^\infty t^{n-1}/n$ beradius sama, namun divergen di $t=1$ dan konvergen kondisional di $t=-1$.
+
+Deret geometri $\sum t^n$ beradius satu, divergen pada kedua ujung. Antiturunan dengan konstanta nol adalah $\sum t^{n+1}/(n+1)$, beradius satu, konvergen di $t=-1$ dan divergen di $t=1$.
+
+Jadi "radius sama" tidak berarti "interval konvergensi sama". Ketepatan nilai fungsi/deret operasi tepat di ujung juga memerlukan pembuktian tambahan, bukan hanya konvergensi deret numerik di sana.
+
+##### Contoh kerja
+
+Untuk $|x|\lt 1$, deret geometri $\sum_{n=0}^\infty x^n=1/(1-x)$ dapat didiferensialkan:
+
+```math
+\sum_{n=1}^\infty n x^{n-1}=\frac1{(1-x)^2}.
+```
+
+Kalikan kedua ruas dengan $x$:
+
+```math
+\sum_{n=1}^\infty n x^n=\frac{x}{(1-x)^2}.
+```
+
+Pada $x=1/2$, jumlah $\sum n/2^n$ adalah dua.
+
+Integrasikan deret geometri dari nol ke $x$:
+
+```math
+-\ln(1-x)=\sum_{n=1}^\infty\frac{x^n}{n},
+\qquad |x|\lt 1.
+```
+
+Batas $|x|=1$ memerlukan pemeriksaan terpisah. Di bab Taylor kita sudah membuktikan dengan identitas geometri berhingga bahwa pada $x=-1$ representasi tetap berlaku, tetapi di $x=1$ kedua sisi tidak memberikan nilai real berhingga.
+
+#### CII13.04 — Keunikan Taylor, analitik, dan identitas lokal
+
+##### Taylor sebagai konsekuensi derivasi suku demi suku
+
+Jika fungsi $F$ diberikan oleh deret pangkat radius $R\gt 0$ di sekitar $a$, kita dapat mendiferensialkan berulang kali pada interior karena radius setiap deret turunan sama dengan $R$.
+
+Untuk setiap $k\ge0$,
+
+```math
+F^{(k)}(a)=k!\,c_k.
+```
+
+Alasannya: ketika mendiferensialkan $k$ kali, setiap suku dengan $n\lt k$ lenyap, suku $n=k$ menjadi konstanta $k!c_k$, dan suku dengan $n\gt k$ masih memuat pangkat positif $x-a$ sehingga nol pada pusat. Maka
+
+```math
+c_k=\frac{F^{(k)}(a)}{k!}.
+```
+
+Jadi deret pangkat yang merepresentasikan fungsi pada lingkungan pusat mesti merupakan deret Taylornya. Dua deret pangkat berpusat sama yang merepresentasikan fungsi sama pada suatu lingkungan pusat mempunyai semua koefisien sama.
+
+Istilah Taylor berasal dari nama Brook Taylor; deret Taylor berpusat nol sering disebut deret Maclaurin, dari Colin Maclaurin. Perbedaan hanya pada pilihan pusat.
+
+Kebalikannya tidak otomatis sah: fungsi bisa memiliki semua turunan, lalu deret Taylor konvergen, tetapi tidak sama dengan fungsi. Contoh datar $e^{-1/x^2}$ dengan nilai nol di nol sudah dibuktikan di bab Taylor. R6 hlm. 301 perlu dibaca dengan koreksi ini.
+
+##### Real analitik
+
+Fungsi disebut real analitik di titik $b$ apabila terdapat radius positif dan deret pangkat berpusat $b$ yang merepresentasikan fungsi pada lingkungan titik tersebut. Kata analitik berkaitan dengan analisis (penguraian). Ini lebih kuat daripada sifat $C^\infty$.
+
+Jika suatu fungsi direpresentasikan oleh deret pangkat pada $|x-a|\lt R$, ia sebenarnya analitik di setiap titik interior. Untuk membuktikan, pilih $b$ dengan $|b-a|\lt R$. Ambil $\delta\gt 0$ sehingga $|b-a|+\delta\lt R$. Untuk $|h|\lt \delta$, gunakan binomial pada setiap suku:
+
+```math
+F(b+h)=\sum_{n=0}^\infty c_n
+\sum_{k=0}^{n}\binom nk(b-a)^{n-k}h^k.
+```
+
+Jumlah nilai absolut dari seluruh suku dua indeks dibatasi oleh
+
+```math
+\sum_{n=0}^\infty |c_n|(|b-a|+|h|)^n,
+```
+
+yang konvergen absolut karena argumennya di bawah radius. Karena itu pengelompokan ulang suku sah (dengan teorema deret absolut dari bab deret numerik). Kita dapat mengumpulkan koefisien $h^k$:
+
+```math
+F(b+h)=\sum_{k=0}^\infty d_kh^k,
+\qquad
+d_k=\sum_{n=k}^\infty c_n\binom nk(b-a)^{n-k}.
+```
+
+Untuk memastikan tiap $d_k$ terdefinisi, pilih satu $h_0\ne0$ dengan $|h_0|\lt \delta$; jumlah absolut dua indeks pada $h_0$ membatasi setiap baris tetap $k$, setelah pembagian oleh $|h_0|^k$ yang tak nol. Maka setiap deret koefisien konvergen absolut.
+
+Representasi baru adalah Taylor pada $b$ oleh hasil keunikan. Ia tidak dibuat dengan sekadar mengganti simbol pusat lama. Kita telah membuktikan pengelompokan melalui konvergensi absolut.
+
+##### Prinsip identitas lokal
+
+Misalkan $F$ real analitik pada lingkungan $a$. Jika $F(a)=0$ namun $F$ tidak identik nol pada lingkungan tersebut, ada indeks terkecil $m$ dengan koefisien Taylor $c_m\ne0$. Faktor pangkat $h^m$:
+
+```math
+F(a+h)=h^m(c_m+c_{m+1}h+c_{m+2}h^2+\cdots).
+```
+
+Fungsi pada kurung kontinu dekat nol dan bernilai $c_m\ne0$ di nol. Maka ia tidak nol pada lingkungan yang cukup kecil. Jadi satu-satunya akar $F$ dekat $a$ ialah $a$ sendiri. Akar demikian disebut terisolasi.
+
+Akibatnya, jika akar-akar berbeda dari $F$ mempunyai titik akumulasi pada suatu titik interior $a$, kontinuitas memberi $F(a)=0$. Bila ada koefisien Taylor tak nol, akar di $a$ akan terisolasi, kontradiksi. Jadi seluruh koefisien nol dan $F$ identik nol pada suatu lingkungan $a$.
+
+Pada interval terbuka terhubung $I$, jika $F,G$ analitik dan sama pada suatu lingkungan, maka mereka sama pada seluruh $I$. Buktikan untuk $H=F-G$. Himpunan titik di $I$ tempat $H$ identik nol pada suatu lingkungan tidak kosong dan terbuka. Himpunan itu juga tertutup relatif dalam $I$: titik limit darinya memiliki akar yang berakumulasi (atau sudah merupakan anggota) dan pembuktian sebelumnya memberi lingkungan nol. Karena interval terhubung, himpunan tersebut sama dengan seluruh $I$.
+
+Bila domain terputus, kesimpulan tidak melintasi celah. Tanpa analitik, identitas lokal gagal: fungsi mulus yang datar dapat sama dengan nol pada satu interval terbuka, tetapi berbeda dari nol di bagian lain. Sebagai contoh $F(x)=0$ untuk $x\le0$ dan $e^{-1/x^2}$ untuk $x\gt 0$ mulus pada real, namun tidak analitik di nol; fungsi nol dan $F$ berimpit pada $(-\infty,0)$ tetapi berbeda di sisi kanan.
+
+#### CII13.05 — Deret eksponensial, sinus dan kosinus secara rigor
+
+##### Radius tak hingga
+
+Definisikan melalui deret pangkat
+
+```math
+E(x)=\sum_{n=0}^\infty \frac{x^n}{n!},
+\qquad
+S(x)=\sum_{n=0}^\infty(-1)^n\frac{x^{2n+1}}{(2n+1)!},
+\qquad
+C(x)=\sum_{n=0}^\infty(-1)^n\frac{x^{2n}}{(2n)!}.
+```
+
+Deret eksponensial beradius tak hingga dari uji rasio. Kedua deret trigonometrik mempunyai koefisien nol bergantian, sehingga rasio **koefisien berturut** tidak cocok. Akan tetapi pada setiap $x$ tetap, besar suku tak nol sinus memiliki rasio $x^2/[(2n+2)(2n+3)]\to0$, dan cosinus rasio $x^2/[(2n+1)(2n+2)]\to0$. Maka keduanya konvergen absolut pada seluruh real. Sebagai deret pangkat, radius masing-masing tak hingga.
+
+Apakah ketiga fungsi yang baru didefinisikan benar-benar sama dengan fungsi dasar yang dikenal? Mari buktikan dengan dua pendekatan.
+
+##### Pendekatan Taylor dengan sisa
+
+Eksponensial $e^x$ mempunyai turunan semua orde sama dengan dirinya. Koefisien Taylor pada nol ialah $1/n!$. Untuk $x$ tetap,
+
+```math
+|R_n(x)|\le e^{\max(0,x)}\frac{|x|^{n+1}}{(n+1)!}\to0.
+```
+
+Jadi $e^x=E(x)$. Untuk $\sin x,\cos x$, siklus turunan menghasilkan koefisien yang ditulis di atas. Semua turunan dibatasi satu dan sisa Lagrange $\le|x|^{n+1}/(n+1)!\to0$, sehingga fungsi dasar sama dengan deretnya.
+
+Batas-batas ini juga seragam pada $[-B,B]$ jika mengganti $|x|$ dengan $B$ dan faktor eksponensial dengan $e^B$. Rasio batas berturut akhirnya $\le1/2$, memberi konvergensi.
+
+##### Pendekatan melalui ODE
+
+Kini diferensiasi suku demi suku telah dibuktikan. Dari deret,
+
+```math
+E'=E,\qquad E(0)=1.
+```
+
+Karena fungsi dasar $e^x$ memenuhi persamaan yang sama, ambil $u=e^{-x}E(x)$. Turunannya $e^{-x}(E'-E)=0$, maka $u$ konstan satu. Jadi $E(x)=e^x$ tanpa harus memakai formula sisa Taylor sekali lagi.
+
+Demikian pula,
+
+```math
+S'=C,\qquad C'=-S,\qquad
+S(0)=0,\quad C(0)=1.
+```
+
+Bandingkan dengan sinus dan cosinus. Definisikan $p=S-\sin x$, $q=C-\cos x$. Maka $p'=q$, $q'=-p$, $p(0)=q(0)=0$.
+
+```math
+\frac{d}{dx}(p^2+q^2)=2pq-2qp=0.
+```
+
+Maka $p^2+q^2$ konstan nol. Kedua fungsi selisih nol untuk semua real. Ini pembuktian keunikan solusi sistem tersebut, bukan asumsi bahwa solusi yang tampak mirip pasti identik.
+
+##### Integrasi berulang dan kendali sisa
+
+R7 memperlihatkan gagasan mendekati fungsi dengan integrasi berulang. Misalnya, jika $y'=y$ dan $y(0)=1$, FTC memberi
+
+```math
+y(x)=1+\int_0^x y(t)\,dt.
+```
+
+Substitusi kembali identitas yang sama ke integran:
+
+```math
+y(x)=1+x+\int_0^x\int_0^t y(s)\,ds\,dt.
+```
+
+Ulangi. Setelah mendapatkan polinom sampai orde $N$, sisa adalah integral berulang $N+1$ kali dari $y$.
+
+Untuk $x$ di selang $[-B,B]$, andaikan $|y(t)|\le M$ pada selang tersebut (kontinuitas menjamin batas). Setelah satu integrasi dari nol ke $x$, besar integral dibatasi $M|x|$. Jika setelah $k$ integrasi batasnya $M|x|^k/k!$, integrasi berikutnya memberi $M|x|^{k+1}/(k+1)!$ dengan memperhitungkan orientasi $x\lt 0$ melalui nilai absolut.
+
+Maka sisa setelah $N$ adalah $\le M|x|^{N+1}/(N+1)!$, menuju nol seragam di selang terbatas. Karena integral dari monom $x^k/k!$ adalah $x^{k+1}/(k+1)!$, polinom yang dihasilkan tepat $1+x+x^2/2!+\cdots+x^N/N!$.
+
+Kita dapat memakai cara serupa untuk sistem sinus dan cosinus: integralkan $s'=c$, $c'=-s$, dan substitusi silih berganti. Setiap langkah menambah satu suku/pangkat sesuai kondisi awal, sementara sisa berupa integrasi berulang salah satu fungsi $s,c$ dengan tanda tertentu. Jika fungsi-fungsi ini terbatas oleh $M$ pada $[-B,B]$, batas sisa tetap $M|x|^{N+1}/(N+1)!$. Untuk fungsi dasar, $M=1$ cukup. Bukti ini memperlihatkan bahwa koefisien faktorial bukan hasil tebakan pola, melainkan akibat integrasi berulang.
+
+##### Menghitung dengan jaminan
+
+Sebagai contoh, berapa jumlah suku deret eksponensial pada $x=1/2$ yang menjamin galat paling banyak $1/1000$?
+
+Batas dari Taylor adalah $e^{1/2}(1/2)^{N+1}/(N+1)!$. Kita dapat mengambil $e^{1/2}\lt 2$ (misalnya $E(1/2)$ dibatasi geometri $\sum(1/2)^n=2$ dengan ketaksamaan ketat pada beberapa suku). Jika $N=3$ batas $2(1/2)^4/4!=1/192\gt 0.001$. Jika $N=4$ batas $2(1/2)^5/5!=1/1920\lt 0.001$, jadi lima suku cukup. Ini jaminan, bukan klaim orde minimum berdasarkan galat aktual.
+
+Kita telah membuktikan representasi fungsi dasar dengan sisa yang menuju nol dan secara terpisah melalui diferensiasi deret pangkat. Kedua jalur konsisten dan memberi cara memeriksa hipotesis ketika memperkenalkan fungsi baru.
+
+#### Latihan bertahap
+
+Bedakan radius dengan interval; untuk setiap radius hingga positif, periksa kedua ujung. Jika mengintegralkan atau mendiferensialkan deret, tulis domain interior yang dijamin, dan periksa ujung baru bila diminta.
+
+##### A. Radius dan interval (1–12)
+
+1. Tentukan radius dan interval bagi $\sum_{n=0}^\infty (x-2)^n$.
+2. Tentukan radius dan interval bagi $\sum_{n=1}^\infty(x+3)^n/n$.
+3. Tentukan radius dan interval bagi $\sum_{n=1}^\infty(x-1)^n/n^2$.
+4. Tentukan radius dan interval bagi $\sum_{n=1}^\infty(-1)^n(x-4)^n/n$.
+5. Tentukan radius dan interval bagi $\sum_{n=0}^\infty n!x^n$.
+6. Tentukan radius dan interval bagi $\sum_{n=0}^\infty (2x-1)^n/n!$.
+7. Tentukan radius dan interval bagi polinom $1+3(x+2)-5(x+2)^2$ yang dipandang sebagai deret pangkat.
+8. Buktikan bahwa setiap deret pangkat konvergen di pusatnya.
+9. Jika deret berpusat 1 konvergen di $x=4$, apakah pasti konvergen di $x=-1$? Buktikan.
+10. Jika deret berpusat 1 divergen di $x=3$, apakah pasti divergen di $x=-2$? Buktikan.
+11. Jika deret berpusat nol konvergen di $x=2$, apakah pasti konvergen di $x=-2$? Berikan alasan.
+12. Buat empat deret dengan pusat nol dan radius dua yang menunjukkan semua kemungkinan penyertaan ujung.
+
+##### B. Cauchy–Hadamard dan rasio (13–24)
+
+13. Cari radius dan interval $\sum_{n=1}^\infty 5^n x^n/n^3$.
+14. Cari radius dan interval $\sum_{n=1}^\infty n^2(x-2)^n/3^n$.
+15. Untuk $c_n=2^{n^2}$, temukan radius $\sum c_n x^n$.
+16. Untuk $c_n=2^{-n^2}$, temukan radius $\sum c_n x^n$.
+17. Untuk $c_{2k}=4^k$, $c_{2k+1}=0$, cari radius dan interval $\sum c_n x^n$.
+18. Untuk $c_n=3^n$ jika $n$ genap, $5^n$ jika ganjil, cari radius.
+19. Jelaskan mengapa uji rasio koefisien gagal pada soal 17 tetapi uji akar berhasil.
+20. Temukan radius dan interval $\sum_{n=0}^\infty (n+2)!(x+1)^n$.
+21. Temukan radius dan interval $\sum_{n=0}^\infty (x-4)^n/(2^n n!)$.
+22. Jika $|c_n|^{1/n}$ mempunyai limsup nol, buktikan radius tak hingga.
+23. Jika $\limsup |c_n|^{1/n}=+\infty$, buktikan radius nol.
+24. Jika radius $\sum_{n=1}^\infty c_nx^n$ adalah dua, apa radius $\sum n^4c_nx^n$? Jelaskan.
+
+##### C. Konvergensi seragam dan operasi (25–36)
+
+25. Jika $|c_n|2^n\le3$, beri pembanding suku seragam bagi $|x|\le1$ dan batas galat ekor setelah indeks $N$.
+26. Di mana $\sum_{n=0}^\infty x^n$ konvergen seragam: pada $[-1/2,1/2]$ atau $[0,1)$? Buktikan kegagalan pada salah satunya.
+27. Buktikan konvergensi seragam $\sum_{n=1}^\infty x^n/n$ pada $[-b,b]$ untuk $0\lt b\lt 1$.
+28. Integralkan $\sum_{n=0}^\infty(x-2)^n$ dari 2 ke $x$ untuk $|x-2|\lt 1$.
+29. Diferensialkan $\sum_{n=1}^\infty x^n/n$ pada interior dan sederhanakan.
+30. Jika $F(x)=\sum_{n=1}^\infty x^n/n^2$, tulis deret $F'$ dan tentukan interval konvergensi deret turunannya.
+31. Untuk $F=\sum_{n=1}^\infty x^n/n$, tulis deret $\int_0^xF(t)dt$ dan tentukan interval konvergensi deret integralnya.
+32. Hitung $\sum_{n=1}^\infty n/3^n$ melalui derivasi geometri.
+33. Hitung $\sum_{n=1}^\infty n(n-1)/2^n$ melalui dua turunan geometri.
+34. Hitung $\sum_{n=1}^\infty (n+1)/4^n$ melalui formula deret geometri dan turunannya.
+35. Mengapa $\sqrt{x^2+1/n}$ menjadi contoh yang menolak diferensiasi limit seragam secara otomatis?
+36. Jika $F=\sum c_nx^n$ beradius $R\gt 0$, jelaskan cara membuktikan deret turunan tidak dapat beradius lebih besar dari $R$.
+
+##### D. Taylor, analitik dan fungsi dasar (37–50)
+
+37. Jika $F(x)=\sum_{n=0}^\infty c_n(x-3)^n$ beradius positif dengan $c_1=2,c_2=-4,c_5=3$, tentukan $F'(3),F''(3),F^{(5)}(3)$.
+38. Buktikan keunikan koefisien deret pangkat yang mewakili fungsi pada lingkungan pusat.
+39. Apakah dua fungsi mulus dengan seluruh turunan sama di nol pasti sama pada lingkungan nol? Berikan kontra contoh.
+40. Uraikan $1/(1-x)$ menjadi deret berpusat $a=1/2$. Tentukan radiusnya.
+41. Jika $F(a)=0$ dan Taylor lokal memiliki koefisien pertama tak nol pada orde tiga, buktikan akar $a$ terisolasi.
+42. Jika fungsi analitik $F$ pada $(-1,1)$ bernilai nol di setiap titik $1/(n+2)$, apakah ia identik nol? Buktikan melalui prinsip identitas.
+43. Beri contoh dua fungsi analitik pada domain tak terhubung yang berimpit di satu komponen tetapi berbeda pada komponen lain.
+44. Buktikan radius tak hingga dari $\sum x^n/n!$ dengan rasio.
+45. Buktikan radius tak hingga deret $\sum(-1)^n x^{2n+1}/(2n+1)!$ tanpa mengambil rasio koefisien yang banyak nol.
+46. Jika $E=\sum x^n/n!$, buktikan $E'=E$ dan $E=e^x$ melalui ODE.
+47. Jika $S,C$ ditentukan dari deret sinus dan cosinus, buktikan sistem $S'=C,C'=-S$ dan identitas $S^2+C^2=1$.
+48. Untuk fungsi $y'=y$ dan $y(0)=1$, lakukan dua substitusi integral berulang sehingga tampak polinom $1+x+x^2/2$ dan sisa integral tiga kali.
+49. Untuk fungsi yang dibatasi $M$ di $[-B,B]$, buktikan bahwa integral berulang $k$ kali dari nol mempunyai besar paling banyak $M|x|^k/k!$.
+50. Pilih satu orde Taylor cosinus pada $x=1$ yang menjamin galat absolut $\lt 10^{-4}$ menggunakan batas sisa faktorial. Nyatakan polinomnya.
+
+#### Solusi latihan
+
+1. Geometrik rasio $x-2$, konvergen bila $|x-2|\lt 1$. Ujung 1 dan 3 menghasilkan rasio $-1,1$, keduanya divergen. $R=1$, interval $(1,3)$.
+2. Radius satu dari uji akar/rasio. Ujung $x=-4$ memberi $(-1)^n/n$ konvergen kondisional, $x=-2$ memberi harmonik divergen. Interval $[-4,-2)$.
+3. Radius satu, ujung nol dan dua memberi $\sum(-1)^n/n^2$ dan $\sum1/n^2$, keduanya konvergen absolut. Interval $[0,2]$.
+4. Radius satu. Ujung $x=3$ memberi harmonik (dua faktor tanda saling hapus); ujung $x=5$ memberi alternating harmonic. Interval $(3,5]$.
+5. Untuk $x\ne0$, rasio suku absolut $(n+1)|x|\to\infty$. Pusat nol konvergen dengan nilai satu. $R=0$, interval $\{0\}$.
+6. Pusat $a=1/2$, suku $(2(x-1/2))^n/n!$. Rasio absolut $2|x-1/2|/(n+1)\to0$ bagi setiap $x$. Radius tak hingga, seluruh real.
+7. Koefisien setelah derajat dua semua nol. Radius tak hingga, seluruh real.
+8. Suku $n\ge1$ lenyap pada $x=a$; suku $n=0$ adalah konstanta $c_0$. Deret konvergen ke $c_0$.
+9. Ya. Jarak titik pertama ke pusat tiga, titik kedua dua. Konvergensi pada jarak tiga memaksa konvergensi absolut pada seluruh jarak lebih kecil.
+10. Ya. Jarak titik divergen ke pusat dua, jarak titik $-2$ tiga. Jika titik $-2$ konvergen, titik berjarak dua harus konvergen absolut, kontradiksi.
+11. Tidak pasti: keduanya sama-sama berjarak dua dari pusat. Ambil $\sum_{n=1}^\infty(-1)^n(x/2)^n/n$; di $2$ alternating harmonic konvergen, di $-2$ harmonik divergen.
+12. Gunakan $(x/2)^n$ (keduanya divergen), $(x/2)^n/n^2$ (keduanya absolut), $(x/2)^n/n$ (hanya ujung $-2$), $(-1)^n(x/2)^n/n$ (hanya ujung $2$). Masing-masing mempunyai radius dua.
+13. Akar koefisien $5/n^{3/n}\to5$, $R=1/5$. Pada kedua ujung suku absolut $1/n^3$, konvergen. Interval $[-1/5,1/5]$.
+14. Akar koefisien $n^{2/n}/3\to1/3$, $R=3$. Ujung $x=-1,5$ menghasilkan suku dengan besar $n^2$, divergen. Interval $(-1,5)$.
+15. Akar ke-$n$ koefisien $2^n\to\infty$, sehingga radius nol.
+16. Akar $2^{-n}\to0$, sehingga radius tak hingga.
+17. Akar ke-$2k$ koefisien $4^{k/(2k)}=2$, akar indeks ganjil nol. Limsup dua, radius $1/2$. Pada ujung $\pm1/2$ suku genap satu, divergen. Interval $(-1/2,1/2)$.
+18. Akar koefisien genap tiga, ganjil lima. Limsup lima, radius $1/5$.
+19. Setiap koefisien ganjil nol, sehingga pembagi dalam rasio berturut menjadi nol pada tak berhingga indeks. Akar ke-$n$ tetap didefinisikan pada koefisien nol dengan nilai nol; limsup tetap dapat ditemukan.
+20. Rasio besar suku ekor untuk $x\ne-1$ ialah $(n+3)|x+1|\to\infty$, sehingga radius nol, interval $\{-1\}$.
+21. Rasio absolut $|x-4|/[2(n+1)]\to0$ bagi setiap $x$. Radius tak hingga, interval seluruh real.
+22. Pada $x\ne a$, limsup akar suku $|x-a|\cdot0=0\lt 1$, maka uji akar konvergen absolut. Pusat otomatis konvergen. Jadi radius tak hingga.
+23. Pada $x\ne a$, limsup akar suku $+\infty$, ada subbarisan akar lebih besar dari dua, sehingga suku tidak menuju nol. Hanya pusat konvergen, radius nol.
+24. $|n^4c_n|^{1/n}=n^{4/n}|c_n|^{1/n}$. Faktor pertama menuju satu, sehingga limsup akar sama, radius tetap dua.
+25. $|c_nx^n|\le3(|x|/2)^n\le3(1/2)^n$. Ekor setelah $N$ paling banyak $3(1/2)^{N+1}/(1-1/2)=3/2^N$ secara seragam.
+26. Pada selang tertutup, suku mutlak $\le2^{-n}$, uji M memberi seragam. Pada $[0,1)$, calon jumlah $1/(1-x)$ tidak terbatas, sedangkan setiap jumlah parsial polinom terbatas oleh $N+1$ pada interval itu. Limit seragam dari fungsi-fungsi terbatas pada interval akan terbatas (pilih satu aproksimasi dengan galat &lt;1), kontradiksi.
+27. $|x^n/n|\le b^n/n\le b^n$ untuk $|x|\le b$. Pembanding geometrik konvergen.
+28. $\sum_{n=0}^\infty (x-2)^{n+1}/(n+1)=-\ln(1-(x-2))=-\ln(3-x)$ pada $|x-2|\lt 1$.
+29. $F'(x)=\sum_{n=1}^\infty x^{n-1}=1/(1-x)$ pada $|x|\lt 1$.
+30. $F'=\sum_{n=1}^\infty x^{n-1}/n$ untuk $|x|\lt 1$. Radius satu. Di $x=1$ harmonik divergen; di $x=-1$ alternating harmonic konvergen kondisional. Interval deret turunan $[-1,1)$.
+31. Antiturunan dengan nilai nol di pusat ialah $\sum_{n=1}^\infty x^{n+1}/[n(n+1)]$ pada $|x|\lt 1$. Radius sama. Kedua ujung konvergen absolut, pembanding $1/n^2$. Interval deret integral $[-1,1]$; identitas antiturunan tepat di ujung memerlukan argumen tambahan, bukan diberikan otomatis oleh operasi interior.
+32. $x/(1-x)^2$ pada $x=1/3$ memberi $(1/3)/(4/9)=3/4$.
+33. Turunan kedua geometri $\sum_{n=2}^\infty n(n-1)x^{n-2}=2/(1-x)^3$. Kalikan $x^2$, lalu $x=1/2$. Hasil $(1/4)\cdot2/(1/8)=4$.
+34. $\sum_{n=1}^\infty n x^n=x/(1-x)^2$ dan $\sum_{n=1}^\infty x^n=x/(1-x)$. Pada $x=1/4$, jumlah $4/9+1/3=7/9$.
+35. Semua fungsi pendekatan terdiferensialkan dan selisih terhadap $|x|$ dibatasi $1/\sqrt n$ pada seluruh selang, sehingga konvergen seragam. Tetapi limit $|x|$ tidak memiliki turunan di nol (kemiringan kiri dan kanan berbeda). Konvergensi seragam fungsi tidak cukup untuk diferensiasi suku demi suku.
+36. Andaikan deret turunan konvergen di $t_1$ dengan $|t_1|\gt R$. Maka $|nc_nt_1^{n-1}|\le M$. Bagi $|t|\lt |t_1|$, $|c_nt^n|\le M|t_1|(|t|/|t_1|)^n/n$. Pembanding konvergen. Pilih $R\lt |t|\lt |t_1|$, kontradiksi.
+37. $F'(3)=1!c_1=2$, $F''(3)=2!c_2=-8$, $F^{(5)}(3)=5!c_5=360$.
+38. Diferensiasi suku demi suku sah dalam radius positif. Turunan orde $k$ pada pusat tepat $k!c_k$, sehingga semua koefisien dipaksa oleh turunan fungsi. Deret lain yang mewakili fungsi sama mempunyai turunan sama, maka koefisien sama.
+39. Tidak. Fungsi nol dan fungsi $f(x)=e^{-1/x^2}$ bagi $x\ne0$, $f(0)=0$, mempunyai seluruh turunan nol di nol, tetapi berbeda pada setiap $x\ne0$.
+40. Tulis $x=1/2+h$. $1/(1-x)=2/(1-2h)=\sum_{n=0}^\infty 2^{n+1}(x-1/2)^n$ untuk $|x-1/2|\lt 1/2$. Radius $1/2$.
+41. Taylor lokal $F(a+h)=h^3[c_3+c_4 h+\cdots]$, dengan $c_3\ne0$. Bagian kurung kontinu di nol dan bernilai nonnol, sehingga tidak lenyap di sekitar nol. Untuk $h\ne0$ cukup kecil, seluruh produk nonnol; akar $a$ terisolasi.
+42. Titik berbeda $1/(n+2)$ menuju nol yang berada di dalam domain. Prinsip identitas menunjukkan seluruh koefisien Taylor di nol lenyap (jika ada koefisien nonnol, akar nol terisolasi). Jadi $F=0$ pada suatu lingkungan nol, lalu pada seluruh interval terhubung $(-1,1)$.
+43. Pada $I=(-2,-1)\cup(1,2)$, tetapkan $F=0$ pada seluruh domain dan $G=0$ pada $(-2,-1)$ serta $G=1$ pada $(1,2)$. Keduanya lokal polinom konstan dan analitik. Berimpit pada satu komponen tetapi berbeda pada komponen kedua.
+44. Rasio besar suku $|x|/(n+1)\to0$ untuk semua $x$ tetap. Uji rasio memberi konvergensi absolut, jadi radius tak hingga.
+45. Rasio besar suku tak nol berurutan (hitung indeks $n$ pada jumlah sinus) ialah $x^2/[(2n+2)(2n+3)]\to0$ bagi $x\ne0$. Pusat nol konvergen. Maka radius tak hingga tanpa membagi koefisien nol.
+46. Deret beradius tak hingga, sehingga $E'(x)=\sum_{n=1}^\infty nx^{n-1}/n!=\sum_{k=0}^\infty x^k/k!=E(x)$. $E(0)=1$. Turunkan $e^{-x}E(x)$, hasil nol. Nilai pada nol satu, jadi $E=e^x$.
+47. Turunkan deret sinus dan cosinus suku demi suku: $S'=C$, $C'=-S$. Maka $(S^2+C^2)'=2SC-2CS=0$. Nilai di nol $0^2+1^2=1$, jadi identitas berlaku.
+48. Tulis $y(x)=1+\int_0^x y(t)dt$. Ganti $y(t)=1+\int_0^t y(s)ds$, menghasilkan $1+x+\int_0^x\int_0^t y(s)dsdt$. Ganti lagi $y(s)$ dengan $1+\int_0^s y(u)du$. Suku konstanta yang terintegrasi dua kali menjadi $x^2/2$; sisa tiga integral berulang dari $y$.
+49. Untuk satu integral, $|\int_0^x f(t)dt|\le M|x|$. Andaikan batas pada langkah $k$ adalah $M|x|^k/k!$. Integrasikan fungsi hasil langkah tersebut dari 0 ke $x$ dan perhitungkan orientasi jika $x\lt 0$. Batas $M\int_0^{|x|}s^k/k!\,ds=M|x|^{k+1}/(k+1)!$. Induksi selesai.
+50. Taylor cosinus orde tujuh sama dengan orde enam, karena koefisien ganjil nol. Sisa dibatasi $1/8!\lt 10^{-4}$. Polinom $1-x^2/2!+x^4/4!-x^6/6!$; pada $x=1$ nilai $1-1/2+1/24-1/720$. 
+
+#### Evaluasi mandiri
+
+1. Buktikan teorema bentuk radius: jika deret konvergen pada jarak $t_0\gt 0$ dari pusat, maka konvergen absolut pada seluruh jarak lebih kecil. Jelaskan konsekuensi radius nol, hingga, dan tak hingga.
+2. Untuk koefisien $c_n=2^n/n$ jika $n$ genap dan $4^n/n$ jika $n$ ganjil ($n\ge1$), cari radius dan interval konvergensi.
+3. Buktikan rumus Cauchy–Hadamard melalui uji akar, termasuk $L=0,\infty$ dan alasan ujung tidak ditentukan.
+4. Misalkan $F(x)=\sum c_nx^n$ memiliki radius $R\gt 0$. Buktikan konvergensi seragam pada $[-b,b]$ untuk setiap $0\lt b\lt R$, lengkap dengan batas ekor.
+5. Buktikan termwise differentiation pada interior: jangan hanya mengambil limit turunan, tetapi gunakan keuniforman deret turunan dan FTC. 
+6. Buktikan deret integral dan deret asal memiliki radius sama dengan metode kontradiksi boundedness suku. Berikan contoh interval ujung berubah.
+7. Buktikan bahwa fungsi yang direpresentasikan oleh deret pangkat berjari-jari positif adalah Taylor pada pusat, dan analitik pada setiap titik interior (recenter dengan konvergensi absolut).
+8. Buktikan prinsip identitas lokal untuk fungsi real analitik: jika akar berbeda berakumulasi pada titik interior, fungsi identik nol dekat titik itu. Jelaskan mengapa argumen gagal pada fungsi mulus datar.
+9. Buktikan deret eksponensial dan deret sinus/kosinus merepresentasikan fungsi dasar melalui ODE dan keunikan yang dibuktikan langsung.
+10. Untuk $x=1$, ambil Taylor eksponensial hingga orde $N=6$. Tentukan batas sisa yang dijamin menggunakan $e\lt 3$ dan putuskan apakah galat $\lt 10^{-3}$ terjamin. Buktikan bound $e\lt 3$ dari deret, tanpa memakai nilai desimal $e$.
+
+#### Solusi evaluasi
+
+1. Misalkan koefisien deret $c_n$, pusat $a$, dan konvergen ketika $x-a=t_*$ dengan $|t_*|=t_0$. Besar suku $|c_nt_*^n|$ terbatas oleh $M$. Untuk $|t|\lt t_0$, $|c_nt^n|\le M(|t|/t_0)^n$, pembanding geometrik konvergen. Jika suatu titik divergen, titik yang lebih jauh tidak mungkin konvergen. Supremum jarak konvergensi $R$ menentukan interior absolut dan eksterior divergen. $R=0$ berarti hanya pusat; $R=\infty$ berarti seluruh real; $0\lt R\lt \infty$ berarti kedua ujung $a\pm R$ masih harus diuji.
+2. Akar koefisien genap $2/n^{1/n}\to2$, ganjil $4/n^{1/n}\to4$. Limsup empat, radius $1/4$. Di $x=1/4$, suku genap $(1/2)^n/n$ dan suku ganjil $1/n$; subjumlah ganjil divergen. Di $x=-1/4$, suku genap sama positif dan membentuk deret konvergen absolut, suku ganjil $-1/n$ yang divergen ke negatif tak hingga. Maka kedua ujung divergen, interval $(-1/4,1/4)$.
+3. Untuk $t=x-a\ne0$, limsup akar suku $|t|L$. Jika $0\lt L\lt \infty$, uji akar memberi konvergensi absolut ketika $|t|L\lt 1$ dan divergensi ketika $|t|L\gt 1$, sehingga $R=1/L$. Jika $L=0$, hasil kali nol untuk semua jarak berhingga; radius tak hingga. Jika $L=\infty$, setiap jarak positif memberi limsup akar tak hingga dan suku gagal menuju nol; radius nol. Jika $|t|=R$ pada radius hingga positif, limsup akar tepat satu, sehingga uji tidak menentukan. Deret $x^n$ dan $x^n/n^2$ menunjukkan hasil ujung berbeda.
+4. Pilih $r$ dengan $b\lt r\lt R$. Karena konvergensi pada $r$, $|c_n|r^n$ terbatas $M$. Maka $\sup_{|x|\le b}|c_nx^n|\le M(b/r)^n$. Uji M dengan pembanding geometri memberi konvergensi seragam. Batas ekor setelah $N$ adalah $M(b/r)^{N+1}/(1-b/r)$ yang tidak bergantung pada $x$. Semua selang kompak interior termuat dalam suatu selang simetris demikian.
+5. Di $[-b,b]$, pilih $r$ lebih besar dan batas $|c_n|r^n\le M$. Suku turunan dibatasi $(M/r)n(b/r)^{n-1}$; deret pembanding konvergen (rasio menuju $b/r\lt 1$). Maka turunan jumlah parsial $S_N'$ konvergen seragam ke suatu fungsi kontinu $G$. Karena $S_N(x)=c_0+\int_0^xS_N'(t)dt$, limit seragam membolehkan limit melewati integral. Jadi $F(x)=c_0+\int_0^x G(t)dt$ dan FTC memberi $F'=G$.
+6. Integral termwise telah konvergen pada interior radius asal. Andaikan ia konvergen pada $x_1$ di luar radius, sehingga $|c_nx_1^{n+1}/(n+1)|\le M$. Bagi $|x|\lt |x_1|$,
+
+```math
+|c_nx^n|\le \frac{M}{|x_1|}(n+1)(|x|/|x_1|)^n.
+```
+
+   Deret pembanding konvergen karena faktor polinomial tidak mengalahkan geometri. Pilih titik dengan $R\lt |x|\lt |x_1|$, kontradiksi. Maka radius sama. Contoh $\sum_{n=0}^\infty x^n$ divergen di kedua ujung $\pm1$; deret integral $\sum_{n=1}^\infty x^n/n$ konvergen di $-1$ dan divergen di 1.
+
+7. Diferensiasi berulang sah dan radius tetap positif. Di pusat $a$, turunan orde $k$ tepat $k!c_k$, sehingga koefisien Taylor unik. Untuk titik interior $b$, pilih $\delta\gt 0$ dengan $|b-a|+\delta\lt R$ dan gunakan ekspansi binomial $(b-a+h)^n$. Jumlah nilai absolut semua suku dua indeks dibatasi $\sum |c_n|(|b-a|+|h|)^n$ konvergen pada $|h|\lt \delta$. Maka pengelompokan menurut pangkat $h$ sah, membentuk deret pangkat berpusat $b$ yang mewakili fungsi. Jadi analitik pada interior.
+8. Jika akar berdatangan menuju $a$, kontinuitas memberi $F(a)=0$. Andaikan ada koefisien pertama nonnol pada orde $m$. Deret lokal dapat ditulis $F(a+h)=h^m H(h)$, dengan $H$ kontinu dan $H(0)=c_m\ne0$. Maka $H(h)\ne0$ dekat nol, sehingga akar $a$ terisolasi, kontradiksi. Jadi seluruh koefisien nol dan fungsi identik nol dekat $a$. Fungsi mulus datar memiliki semua koefisien Taylor nol tetapi tidak direpresentasikan oleh deretnya, sehingga langkah terakhir gagal jika analitik tidak diasumsikan.
+9. Deret yang diberikan beradius tak hingga, dan turunan suku demi suku memberi $E'=E$, $E(0)=1$, serta $S'=C,C'=-S,S(0)=0,C(0)=1$. Untuk eksponensial, $(e^{-x}E(x))'=0$, konstanta awal satu, sehingga $E=e^x$. Untuk sinus/cosinus, definisikan $p=S-\sin x$, $q=C-\cos x$. Maka $p'=q,q'=-p,p(0)=q(0)=0$. Turunan $p^2+q^2$ nol dan nilai awal nol, sehingga $p=q=0$ pada seluruh real. Deret mewakili fungsi-fungsi dasar.
+10. Dari deret yang sudah dibuktikan mewakili $e$, $e=1+1+\sum_{n=2}^\infty1/n!$. Untuk $n\ge2$, $n!\ge2^{n-1}$, dengan ketaksamaan ketat pada $n\ge3$, sehingga $\sum_{n=2}^\infty1/n!\lt \sum_{n=2}^\infty1/2^{n-1}=1$. Jadi $e\lt 3$. Lagrange orde enam pada $x=1$ memberi $|R_6|\le e/7!\lt 3/5040=1/1680\lt 10^{-3}$. Galat terjamin kurang dari target.
+
+#### Ringkasan dan audit belajar
+
+Deret pangkat adalah deret numerik pada setiap titik variabel. Radiusnya memisahkan wilayah absolut interior dan divergensi eksterior. Cauchy–Hadamard menggunakan limsup akar koefisien; rumus rasio hanya berlaku dengan hipotesis tertentu, terutama koefisien nonnol pada ekor. Kedua ujung harus diuji secara independen.
+
+Pada setiap selang kompak interior, uji M geometri memberi konvergensi seragam. Integrasi suku demi suku mengikuti limit seragam, sedangkan diferensiasi memerlukan kontrol deret turunan dan FTC. Radius operasi tetap sama tetapi interval ujung dapat berubah.
+
+Fungsi yang direpresentasikan oleh deret pangkat memiliki koefisien Taylor unik dan real analitik di setiap titik interior. Prinsip identitas membutuhkan representasi lokal deret pangkat, bukan hanya keberadaan turunan. Eksponensial, sinus dan cosinus dibuktikan melalui sisa Taylor, ODE unik, serta kendali integral berulang.
+
+**Batas cakupan sumber:** R4 Bab 24 hlm. 513–525 dan Bab 27 hlm. 560–563 juga membahas operasi produk, invers, batas konvergensi, fungsi kompleks, serta teorema analitik lanjut. Bagian ini menyelesaikan fondasi deret pangkat real, bukan semua teori kompleks atau seluruh operasi aljabar deret. R6 hlm. 287–301 menekankan kemiripan deret pangkat dengan polinom; perbedaan pentingnya ialah operasi tak hingga baru sah dengan hipotesis konvergensi yang tepat, dan konvergensi Taylor sendiri belum menjamin representasi fungsi.
+
+### Bab 13.1 B — Deret binomial, hukum aljabar, batas Abel, dan hasil kali tak hingga
+
+**Unit:** CII13.06–10. **Prasyarat:** Bab 13.1 A (radius konvergensi, diferensiasi dan integrasi lokal), Bab 10 (deret numerik), Bab 12 (konvergensi seragam).
+
+Kita telah memperoleh izin untuk menurunkan dan mengintegralkan deret pangkat di bagian dalam interval konvergensinya. Kini kita memanfaatkan izin itu untuk menemukan identitas baru, bukan hanya menghitung turunan.
+
+Setiap identitas akan memiliki tiga bagian: bentuk deret, wilayah tempat kesamaan sah, dan alasan yang menjembatani keduanya. Pada titik ujung, alasan tambahan sering diperlukan.
+
+#### Deret geometri, logaritma dan arctangen (CII13.06)
+
+##### Satu identitas, banyak keluarga
+
+Untuk bilangan real dengan $\lvert u\rvert\lt 1$, rumus jumlah geometri berasal dari perkalian terbatas:
+
+```math
+(1-u)(1+u+\cdots+u^N)=1-u^{N+1}.
+```
+
+Sisa $u^{N+1}/(1-u)$ menuju nol. Maka
+
+```math
+\frac1{1-u}=\sum_{n=0}^{\infty}u^n.
+```
+
+Tidak ada kesamaan ini pada $u=\pm1$. Bahkan di $u=-1$ ruas kiri memiliki nilai, tetapi ruas kanan berosilasi.
+
+Substitusi $u=-x$ menghasilkan deret untuk $1/(1+x)$. Integralkan dari nol ke $x$ di suatu interval tertutup yang seluruhnya berada di $(-1,1)$.
+
+```math
+\ln(1+x)=\sum_{n=1}^{\infty}\frac{(-1)^{n-1}x^n}{n},\qquad -1\lt x\lt 1.
+```
+
+Integral dari nol menetapkan konstanta dengan tepat. Integrasi suku demi suku sah oleh konvergensi seragam lokal.
+
+Untuk $1/(1+x^2)$ gunakan $u=-x^2$. Integrasinya memberikan
+
+```math
+\arctan x=\sum_{n=0}^{\infty}\frac{(-1)^nx^{2n+1}}{2n+1},\qquad -1\lt x\lt 1.
+```
+
+**Contoh 1.** Bayangkan ingin menghasilkan deret yang memuat penyebut kuadrat. Mulailah dari logaritma. Karena $-\ln(1-x)/x=\sum_{n=0}^{\infty}x^n/(n+1)$, integrasi satu kali memberi
+
+```math
+\sum_{n=1}^{\infty}\frac{x^n}{n^2}=\int_0^x\frac{-\ln(1-t)}t\,dt.
+```
+
+Ini juga memperlihatkan bahwa manipulasi deret dapat mendefinisikan fungsi baru. Jangan mengandaikan semua fungsi yang dikonstruksi dengan integral memiliki bentuk elementer.
+
+Untuk keluarga koefisien $1/[n(n+1)]$, pecahan parsial memberikan metode lain:
+
+```math
+\begin{aligned}
+\sum_{n=1}^{\infty}\frac{x^n}{n(n+1)}
+&=\sum_{n=1}^{\infty}\left(\frac1n-\frac1{n+1}\right)x^n\\
+&=1+\left(\frac1x-1\right)\ln(1-x)
+\end{aligned}
+```
+
+untuk $0\lt \lvert x\rvert\lt 1$. Di nol, limit ruas kanan adalah nol; bentuk yang mengandung pembagian oleh $x$ memerlukan pengisian nilai kontinu.
+
+##### Titik ujung dan galat
+
+Pada $x=1$, deret logaritma menjadi harmonik berselang tanda, konvergen bersyarat. Pada $x=-1$ semua suku sesudah konstanta negatif dengan besar $1/n$, sehingga divergen. Deret arctangen konvergen bersyarat di kedua titik ujungnya.
+
+Namun mengetahui konvergensi di ujung tidak otomatis menetapkan jumlahnya. Kita akan membuktikan teorema Abel pada unit .09, yang memberikan identitas $\ln 2$ dan $\arctan(\pm1)=\pm\pi/4$. Untuk sekarang, baca evaluasi berikut sebagai akibat teorema tersebut.
+
+Jika suku berselang tanda memiliki besar menurun menuju nol, galat sesudah suku terakhir tidak melebihi besar suku berikutnya.
+
+```math
+\left\lvert \arctan x-\sum_{n=0}^{N}\frac{(-1)^nx^{2n+1}}{2n+1}\right\rvert
+\leq\frac{\lvert x\rvert^{2N+3}}{2N+3},\quad |x|\leq1.
+```
+
+Untuk $\ln 2$ galat sesudah $N$ suku paling besar $1/(N+1)$. Ini lambat. Kita dapat mengubah argumen sebelum menghitung.
+
+##### Percepatan logaritma simetris
+
+Kurangkan deret $\ln(1-t)$ dari $\ln(1+t)$; suku berderajat genap lenyap.
+
+```math
+\ln\frac{1+t}{1-t}
+=2\sum_{k=0}^\infty\frac{t^{2k+1}}{2k+1},\quad \lvert t\rvert\lt 1.
+```
+
+Jika $y\gt 0$, pilih $t=(y-1)/(y+1)$, sehingga $\lvert t\rvert\lt 1$ berapa pun $y$. Identitas tersebut menghasilkan $\ln y$ dengan deret yang selalu berada di bagian dalam radiusnya.
+
+```math
+\left\lvert \ln y-2\sum_{k=0}^{N}\frac{t^{2k+1}}{2k+1}\right\rvert
+\leq\frac{2\lvert t\rvert^{2N+3}}{(2N+3)(1-t^2)}.
+```
+
+Batas ini diperoleh dengan mengganti setiap penyebut ekor dengan penyebut terkecilnya, lalu menjumlahkan geometri.
+
+**Contoh 2.** Untuk $y=2$, $t=1/3$. Dua suku memberikan $2(1/3+1/81)=56/81$, dengan galat tidak lebih dari $1/540$. Bandingkan dua suku harmonik berselang tanda, yang galatnya masih dibatasi oleh $1/3$.
+
+Kata *logaritma* berasal dari bahasa Yunani *logos* (rasio) dan *arithmos* (bilangan). Secara epistemologis, percepatan bukan perubahan nilai fungsi, melainkan perubahan representasi yang telah dibuktikan.
+
+##### Keluarga trigonometri balik lainnya
+
+Untuk $|x|\lt 1$ kita kelak memperoleh
+
+```math
+\frac1{\sqrt{1-x^2}}
+=\sum_{n=0}^{\infty}\frac{\binom{2n}{n}}{4^n}x^{2n}
+```
+
+dari binomial dengan eksponen $-1/2$. Integrasikan dari nol:
+
+```math
+\arcsin x=\sum_{n=0}^{\infty}\frac{\binom{2n}{n}}{4^n(2n+1)}x^{2n+1}.
+```
+
+Deret ini konvergen absolut bahkan di $x=\pm1$. Buktinya akan tersedia dari taksiran koefisien binomial berikut.
+
+#### Teorema binomial dengan eksponen real (CII13.07)
+
+Istilah *binomial* tersusun dari *bi-* (dua) dan *nomen* (nama): bentuk dengan dua suku. Rumus binomial untuk bilangan bulat tak negatif sudah kita buktikan dalam Precalculus. Sekarang eksponen $\alpha$ boleh pecahan ataupun negatif.
+
+Definisikan koefisien secara aljabar:
+
+```math
+\binom{\alpha}{0}=1,\qquad
+\binom{\alpha}{n}=\frac{\alpha(\alpha-1)\cdots(\alpha-n+1)}{n!}.
+```
+
+Jika $\alpha=m$ bilangan bulat tak negatif, koefisien berakhir sesudah $n=m$, sehingga deret adalah polinomial dan berlaku untuk semua real.
+
+Jika tidak, seluruh koefisien tak nol. Dengan $c_n=\binom\alpha n$,
+
+```math
+c_{n+1}=\frac{\alpha-n}{n+1}c_n.
+```
+
+Uji rasio menunjukkan radius tepat satu. Tetapi itu baru menjamin bahwa $S(x)=\sum c_nx^n$ ada untuk $|x|\lt 1$.
+
+##### Membuktikan fungsi yang diwakili
+
+Diferensiasikan lokal, lalu gunakan rekurensi.
+
+```math
+\begin{aligned}
+(1+x)S'(x)
+&=\sum_{n=0}^{\infty}\big[(n+1)c_{n+1}+nc_n\big]x^n\\
+&=\alpha S(x).
+\end{aligned}
+```
+
+Untuk $-1\lt x\lt 1$, faktor $(1+x)^\alpha$ bermakna real dan positif. Hasil bagi $S(x)/(1+x)^\alpha$ memiliki turunan nol. Nilai di nol adalah satu. Jadi,
+
+```math
+(1+x)^\alpha=\sum_{n=0}^{\infty}\binom{\alpha}{n}x^n,\qquad \lvert x\rvert\lt 1.
+```
+
+Pembuktian ini menghindari anggapan bahwa setiap deret Taylor yang konvergen harus sama dengan fungsi asal. Kita telah membuktikan persamaan diferensial dan nilai awal, yang secara unik menentukan fungsi pada interval itu. R4 Ch23 juga menawarkan pendekatan melalui sisa Taylor (bentuk Lagrange untuk $x\geq0$, Cauchy untuk $x\lt 0$); pendekatan persamaan diferensial di R4 Ch24 lebih ringkas setelah teorema diferensiasi lokal tersedia.
+
+##### Klasifikasi konvergensi ujung yang lengkap
+
+Supaya tidak sekadar menghafal tabel, lihat besar koefisien. Untuk $\alpha$ bukan bilangan bulat tak negatif dan $n$ cukup besar,
+
+```math
+\frac{|c_{n+1}|}{|c_n|}=1-\frac{\alpha+1}{n+1}.
+```
+
+Tuliskan $\beta=\alpha+1$. Ambil logaritma dari perkalian rasio. Untuk $n$ besar, $\log(1-\beta/(n+1))=-\beta/(n+1)+O(n^{-2})$; galat ini dapat dibatasi memakai deret logaritma atau integral dari turunannya. Karena jumlah $n^{-2}$ konvergen dan jumlah harmonik dikurangi $\log n$ memiliki limit hingga (bandingkan integral dan selisihnya yang berorde $n^{-2}$), diperoleh suatu konstanta $K\gt 0$:
+
+```math
+\lim_{n\to\infty} n^{\alpha+1}|c_n|=K.
+```
+
+Jadi besar koefisien sebanding dengan $n^{-\alpha-1}$. Bila $\alpha\gt -1$, besarnya menuju nol dan akhirnya menurun; bila $\alpha=-1$ besarnya satu, dan bila $\alpha\lt -1$ tidak menuju nol.
+
+Di $x=1$, tanda $c_n$ akhirnya berselang karena rasio bertanda negatif. Di $x=-1$, tanda $c_n(-1)^n$ akhirnya tetap.
+
+**Hasil:**
+
+- $\alpha$ bilangan bulat tak negatif: deret berhenti, konvergen di seluruh real.
+- $\alpha\gt 0$ bukan bilangan bulat: kedua ujung konvergen absolut. Nilainya $2^\alpha$ di $1$ dan nol di $-1$.
+- $-1\lt \alpha\lt 0$: di $1$ konvergen bersyarat ke $2^\alpha$; di $-1$ divergen.
+- $\alpha\leq-1$: kedua ujung divergen karena suku tidak menuju nol.
+
+Nilai ujung dalam dua kasus konvergen ditentukan dengan teorema Abel, bukan dengan substitusi tanpa pembuktian. Untuk $\alpha=0$, polinomial konstan satu; nilai di titik $-1$ mengikuti polinomial, bukan konvensi tak tentu $0^0$.
+
+##### Contoh dan estimasi
+
+Untuk $\alpha=1/2$,
+
+```math
+\sqrt{1+x}
+=1+\frac{x}{2}-\frac{x^2}{8}+\frac{x^3}{16}
+-\frac{5x^4}{128}+\cdots.
+```
+
+Pada $0\leq x\leq1$, setelah suku linear, tanda berselang dan besar menurun. Galat sesudah suku kubik paling besar $5x^4/128$.
+
+Untuk $\alpha=-1/2$ kita mendapat
+
+```math
+(1-x)^{-1/2}=\sum_{n=0}^{\infty}
+\frac{\binom{2n}{n}}{4^n}x^n.
+```
+
+Koefisien positif berorde $n^{-1/2}$. Dengan substitusi $x\mapsto x^2$, integrasi pada bagian dalam radius memberikan deret arcsin pada unit sebelumnya. Karena koefisien setelah pembagian oleh $2n+1$ berorde $n^{-3/2}$, deret arcsin berlaku di kedua ujung dengan konvergensi absolut dan nilai kontinu.
+
+**Penting:** pangkat real negatif menggunakan basis positif dalam pembuktian. Kita tidak memperluas $(1+x)^\alpha$ ke $x\lt -1$ hanya karena simbol pangkat terlihat serupa; untuk beberapa eksponen rasional mungkin ada definisi lain, tetapi deret nonterminasi tetap divergen di sana.
+
+#### Aljabar lokal deret pangkat (CII13.08)
+
+##### Penjumlahan, perkalian dan keunikan
+
+Misalkan $A(x)=\sum a_nx^n$ dan $B(x)=\sum b_nx^n$ dengan radius positif $R_A,R_B$. Di $|x|\lt \min(R_A,R_B)$ kedua deret konvergen absolut.
+
+Jumlah dan selisih mengambil koefisien sejajar. Perkalian mengelompokkan semua pasangan indeks dengan jumlah yang sama:
+
+```math
+A(x)B(x)=\sum_{n=0}^\infty c_nx^n,\qquad
+c_n=\sum_{k=0}^na_kb_{n-k}.
+```
+
+Alasan pengelompokan sah adalah konvergensi absolut deret ganda: jumlah seluruh besar pasangan persis produk dua jumlah absolut yang hingga. Inilah hasil kali Cauchy.
+
+Keunikan koefisien mengikuti diferensiasi lokal, $a_n=A^{(n)}(0)/n!$. Bahkan jika dua deret sama hanya pada urutan titik tak nol yang mendekati pusat, koefisien harus sama.
+
+Untuk membuktikan klaim yang lebih kuat, ambil indeks terkecil $m$ yang membuat koefisien selisih $d_m$ tak nol. Maka $A(x)-B(x)=x^m(d_m+xH(x))$ dekat nol, dengan $H$ kontinu lokal. Faktor di dalam kurung tak nol pada lingkungan cukup kecil. Ini bertentangan dengan adanya titik nol tak nol yang mendekati pusat.
+
+Syarat titik tak nol (atau titik-titik berbeda) penting: urutan yang selalu sama dengan nol tidak mengandung informasi tentang koefisien lain.
+
+Jika $A$ genap, deret $A(-x)$ sama dengan $A(x)$ sehingga koefisien berderajat ganjil nol. Jika ganjil, koefisien genap nol.
+
+##### Kebalikan yang benar-benar konvergen
+
+Jika $a_0\ne0$, kita ingin deret untuk $1/A$. Secara formal perbandingan koefisien menghasilkan
+
+```math
+b_0=\frac1{a_0},\qquad
+b_n=-\frac1{a_0}\sum_{k=1}^n a_kb_{n-k}.
+```
+
+Apakah rekurensi menjamin konvergensi? Tidak dengan sendirinya. Buktikan sebagai berikut.
+
+Tuliskan $A(x)=a_0(1+U(x))$, dengan $U$ tidak mempunyai suku konstan. Pilih $r\gt 0$ begitu kecil sehingga $\sum_{n\geq1}|a_n/a_0|r^n=q\lt 1$. Pilihan ini mungkin karena deret absolut pada suatu radius kecil dan jumlah tanpa konstanta menuju nol ketika $r\downarrow0$.
+
+Ekspansi $1/(1+U)=\sum_{k\geq0}(-U)^k$ sekarang sah pada $|x|\leq r$. Jumlah absolut seluruh koefisien perkalian terukur oleh $\sum q^k\lt \infty$. Karena itu kita boleh mengumpulkan pangkat $x$; hasilnya adalah deret konvergen dengan rekurensi di atas.
+
+**Contoh 3.** Cari kebalikan $1/(1+2x-x^2)$ sampai orde tiga. Diperoleh berturut-turut $b_0=1$, $b_1=-2$, $b_2=5$, $b_3=-12$.
+
+```math
+\frac1{1+2x-x^2}=1-2x+5x^2-12x^3+\cdots.
+```
+
+Pembuktian lokal tidak mengklaim radius tepat keseluruhan; faktor penyebut dapat dianalisis terpisah.
+
+##### Komposisi
+
+Untuk mengganti variabel dengan deret, misalkan $B(0)=0$. Pilih $r$ sehingga jumlah absolut $\sum_{n\geq1}|b_n|r^n$ lebih kecil dari $R_A$. Maka $\sum |a_k|(\sum|b_n|r^n)^k$ hingga.
+
+Ini mengizinkan ekspansi $A(B(x))$, termasuk pengelompokan koefisien. Untuk koefisien orde $m$, hanya pangkat $B^k$ dengan $k\leq m$ dapat menyumbang.
+
+Jika $B(0)\ne0$, gunakan deret luar yang berpusat di $B(0)$ atau buktikan tersendiri bahwa susunan penjumlahan mutlak; tidak tepat menganggap jumlah kontribusi koefisien selalu terbatas.
+
+##### Menggeser pusat
+
+Misalkan $A$ berpusat di $a$, dan $b$ memenuhi $|b-a|\lt R$. Untuk $|h|\lt R-|b-a|$,
+
+```math
+A(b+h)=\sum_{n=0}^{\infty}a_n(b-a+h)^n.
+```
+
+Ekspansi setiap pangkat dengan binomial bulat. Jumlah absolut seluruh suku dibatasi oleh
+
+```math
+\sum_{n=0}^{\infty}|a_n|(|b-a|+|h|)^n.
+```
+
+Ini hingga. Sesudah pengelompokan, koefisien $h^k$ adalah
+
+```math
+\widetilde a_k=\sum_{n=k}^{\infty}a_n\binom nk(b-a)^{n-k}.
+```
+
+Radius baru minimal $R-|b-a|$, tetapi dapat lebih besar. Contohnya $1/(1-x)$ berpusat semula di nol. Pindahkan pusat ke $-1/2$: radius baru tepat $3/2$, sementara batas minimal dari teorema hanya $1/2$.
+
+##### Deret pembangkit (*generating function*)
+
+Rekurensi diskret bisa ditransformasikan menjadi persamaan aljabar lokal. Misalkan $v_0=1$, $v_1=3$, dan $v_n=3v_{n-1}-2v_{n-2}$ untuk $n\geq2$. Perkiraan $|v_n|\leq 5^n$ melalui induksi memastikan radius positif. Dengan $V(x)=\sum v_nx^n$,
+
+```math
+(1-3x+2x^2)V(x)=1.
+```
+
+Pecahan parsial memberikan $V(x)=2/(1-2x)-1/(1-x)$. Keunikan koefisien menghasilkan $v_n=2^{n+1}-1$.
+
+Dengan cara sama, untuk Fibonacci dengan $F_0=0,F_1=1$, deret pembangkit adalah $x/(1-x-x^2)$. Faktorisasi menggunakan akar karakteristik menghasilkan rumus Binet. Rumus tersebut telah kita kenal di Aljabar Linear; kini kita tahu mengapa metode koefisien konvergen ini juga sah.
+
+##### Batas metode
+
+Deret $1/(1+x^2)=\sum(-1)^nx^{2n}$ tidak konvergen untuk $|x|\geq1$ meskipun fungsi asal halus di seluruh garis real. Kelak penghalang kompleks menjelaskan radiusnya. Jangan memaksakan interpretasi kompleks sekarang.
+
+Kata *analitik* berasal dari bahasa Yunani *analytikos* (mengurai). Dalam konteks ini fungsi analitik real adalah fungsi yang pada setiap titik memiliki representasi deret pangkat di suatu lingkungan. Fungsi halus tak otomatis analitik; contoh datar $e^{-1/x^2}$ yang diperluas nol di pusat telah dibahas sebelumnya.
+#### Teorema Abel untuk titik ujung (CII13.09)
+
+Abel adalah nama matematikawan Niels Henrik Abel. Teorema yang dibahas di sini bukan uji Abel untuk deret numerik; keduanya berkaitan melalui penjumlahan parsial, tetapi pertanyaannya berbeda.
+
+Misalkan $\sum_{n=0}^\infty a_n$ konvergen ke $S$. Maka deret $\sum a_nt^n$ konvergen seragam pada $[0,1]$, dan
+
+```math
+\lim_{t\uparrow1}\sum_{n=0}^\infty a_nt^n=S.
+```
+
+Kata "seragam" penting. Ia menjamin kontinuitas sampai ujung tempat uji rasio biasanya gagal.
+
+##### Bukti dengan penjumlahan parsial
+
+Ambil $\varepsilon\gt 0$. Dari kriteria Cauchy, pilih $N$ sehingga setiap jumlah blok $A_k=\sum_{j=m}^ka_j$ memiliki besar kurang dari $\varepsilon$ untuk $k\geq m\geq N$.
+
+Untuk $0\leq t\leq1$, penjumlahan dengan perbedaan berturut-turut memberi
+
+```math
+\sum_{k=m}^n a_kt^k=A_nt^n+\sum_{k=m}^{n-1}A_k(t^k-t^{k+1}).
+```
+
+Identitas terbatas ini bisa diperiksa dengan membuka kurung: koefisien $a_j$ menjadi $t^n+\sum_{k=j}^{n-1}(t^k-t^{k+1})=t^j$.
+
+Semua bobot $t^k-t^{k+1}$ tak negatif. Maka besar ruas kanan paling besar
+
+```math
+\varepsilon\left(t^n+\sum_{k=m}^{n-1}(t^k-t^{k+1})\right)
+=\varepsilon t^m\leq\varepsilon.
+```
+
+Batas ini tidak bergantung pada $t$. Jadi berlaku kriteria Cauchy seragam. Karena jumlah parsial kontinu dan limit seragam kontinu, evaluasi di $t=1$ sama dengan limit dari kiri. QED.
+
+Untuk deret berpusat $a$ dengan radius $R\gt 0$, di ujung kanan gunakan $x=a+Rt$, dan koefisien $a_nR^n$. Di ujung kiri gunakan $x=a-Rt$ dan koefisien $a_n(-R)^n$. Jika kedua deret numerik di ujung konvergen, kedua setengah interval mempunyai konvergensi seragam dan dapat digabungkan.
+
+##### Penerapan dan peringatan
+
+Kini substitusi $x=1$ pada deret log dan arctangen sah, karena keduanya konvergen di sana dan fungsi interior memiliki limit kontinu.
+
+```math
+\ln 2=1-\frac12+\frac13-\cdots,\qquad
+\frac{\pi}{4}=1-\frac13+\frac15-\cdots.
+```
+
+Demikian juga nilai binomial yang diklasifikasikan pada .07: jika deret ujung konvergen, limit fungsi yang diwakilinya memberi jumlah.
+
+Kebalikan teorema Abel **tidak berlaku** pada umumnya. Misalnya,
+
+```math
+\sum_{n=0}^{\infty}(-1)^nt^n=\frac1{1+t},\quad 0\leq t\lt 1.
+```
+
+Ruas kanan menuju $1/2$, tetapi deret numerik $1-1+1-\cdots$ tidak konvergen. Nilai $1/2$ adalah *jumlah Abel*, metode penjumlahan yang diperluas, bukan jumlah biasa.
+
+##### Hasil kali Cauchy di ujung
+
+Misalkan $\sum a_n=A,\ \sum b_n=B$ masing-masing konvergen biasa, belum tentu absolut. Definisikan $c_n=\sum_{k=0}^na_kb_{n-k}$.
+
+Bila $\sum c_n$ juga konvergen, jumlahnya harus $AB$. Sebab untuk $0\lt t\lt 1$ tiga deret pangkat terkait konvergen absolut dan persamaan Cauchy berlaku. Ambil $t\uparrow1$, lalu gunakan teorema Abel pada ketiganya.
+
+Ini bukan jaminan bahwa deret $\sum c_n$ pasti konvergen. Contoh $a_n=b_n=(-1)^n/\sqrt{n+1}$: deret masing-masing konvergen bersyarat. Tetapi
+
+```math
+|c_n|=\sum_{k=0}^n\frac1{\sqrt{(k+1)(n-k+1)}}\geq\frac{n+1}{n+2}.
+```
+
+Maka suku hasil kali tidak mendekati nol dan tidak ada jumlah biasa.
+
+##### Mengapa tidak semua deret yang kontinu di dalam dapat diteruskan
+
+Ambil $F(t)=-\ln(1-t)$ untuk $0\leq t\lt 1$. Ekspansinya $\sum_{n\geq1}t^n/n$ memiliki limit tak hingga saat $t\uparrow1$. Deret numerik di satu memang divergen.
+
+Contoh yang lebih halus ialah jumlah parsial dengan frekuensi yang mengelompok. Pertimbangkan deret fungsi $\sum_{n\geq1}(x^{2n-1}-x^{2n})/n$. Untuk $|x|\lt 1$, jumlahnya adalah $-(1-x)\ln(1-x^2)/x$ (isi nol secara kontinu). Di $x=1$ setiap suku nol, dan fungsi interior menuju nol. Tetapi bila kita mengubah pengelompokan atau menilai deret fungsi yang tidak berupa satu deret pangkat, tidak cukup hanya memakai nama Abel: koefisien dan hipotesis harus diidentifikasi secara benar.
+
+Sebagai pembanding yang lebih tajam terhadap perpindahan limit, ambil $\sum_{n=1}^\infty(1-t)t^{n-1}$ di $[0,1]$. Jumlahnya satu bila $t\lt 1$ dan nol di $t=1$. Tidak bertentangan dengan Abel, sebab setiap suku bukan koefisien tetap kali pangkat tunggal dan ekspansi sebagai satu deret pangkat melibatkan pembatalan berbeda di titik ujung. Jangan menganggap pengelompokan yang sah di interior tetap sah di batas.
+
+#### Hasil kali tak hingga, sinus Euler dan Wallis (CII13.10)
+
+Istilah *hasil kali tak hingga* berarti limit hasil kali parsial, bukan tindakan mengalikan semua faktor sekaligus. Untuk faktor $b_n\gt 0$, kita sebut hasil kali konvergen dalam arti nonnol bila
+
+```math
+P_N=\prod_{n=1}^{N}b_n\longrightarrow P,\qquad 0\lt P\lt \infty.
+```
+
+Limit nol dicatat terpisah. Jika $P_N\to P\gt 0$, maka $b_N=P_N/P_{N-1}\to1$. Syarat ini perlu tetapi belum cukup; $b_n=1+1/n$ mempunyai hasil kali parsial $N+1$.
+
+##### Logaritma mengubah perkalian menjadi deret
+
+Karena faktor positif,
+
+```math
+\ln P_N=\sum_{n=1}^{N}\ln b_n.
+```
+
+Kontinuitas log dan eksponensial membuktikan bahwa hasil kali menuju bilangan positif hingga jika dan hanya jika deret logaritma konvergen. Untuk $b_n=1+a_n$ dengan $a_n\geq0$, ini setara dengan konvergensi $\sum a_n$: jika $a_n\to0$, maka untuk $0\leq a_n\leq1$,
+
+```math
+\frac{a_n}{2}\leq\ln(1+a_n)\leq a_n.
+```
+
+Ketaksamaan berasal dari integral $1/(1+t)$ pada $[0,a_n]$. Jika $a_n$ tidak menuju nol, kedua syarat gagal.
+
+Untuk $a_n\gt -1$ dengan tanda campuran, $\ln(1+a_n)$ tidak sekadar dapat diganti oleh $a_n$. Bila $\lvert a\rvert\leq1/2$, gunakan integral
+
+```math
+a-\ln(1+a)=\int_0^a\frac{t}{1+t}\,dt.
+```
+
+Untuk tanda positif ataupun negatif, hasil integral tak negatif dan berada di antara $a^2/3$ dan $a^2$. (Ganti $t=au$, lalu integralkan $a^2u/(1+au)$ untuk $0\leq u\leq1$.)
+
+Konsekuensinya:
+
+- Jika $\sum a_n$ konvergen, produk $\prod(1+a_n)$ konvergen nonnol tepat bila $\sum a_n^2$ konvergen.
+- Jika $\sum a_n^2$ konvergen, produk nonnol setara dengan konvergensi $\sum a_n$.
+- Jika hanya $\sum a_n$ konvergen bersyarat, produk bisa menuju nol. Ambil $a_n=(-1)^n/\sqrt n$ untuk $n\geq2$: jumlah biasa konvergen, tetapi jumlah kuadrat tak hingga, sehingga log produk menuju $-\infty$.
+
+Tidak ada kontradiksi jika hasil kali tertentu konvergen nonnol walaupun $\sum a_n$ tidak konvergen; pilih misalnya $a_{2k-1}=1/\sqrt{k}$, $a_{2k}=-a_{2k-1}/(1+a_{2k-1})$. Pasangan faktor berproduk satu, hasil kali parsial menuju satu, tetapi jumlah pasangan $a_{2k-1}^2/(1+a_{2k-1})$ divergen.
+
+##### Hasil kali yang runtuh
+
+Perhitungan pertama harus dilakukan secara terbatas.
+
+```math
+\prod_{n=2}^{N}\left(1-\frac1{n^2}\right)
+=\prod_{n=2}^{N}\frac{n-1}{n}\frac{n+1}{n}
+=\frac{N+1}{2N}.
+```
+
+Limitnya $1/2$. Contoh lain berasal dari identitas $(1-u)(1+u)=1-u^2$ yang diulangi:
+
+```math
+\prod_{j=0}^{N}(1+u^{2^j})=\frac{1-u^{2^{N+1}}}{1-u},\qquad |u|\lt 1.
+```
+
+Maka hasil kali tak hingga adalah $1/(1-u)$.
+
+##### Produk Euler lain: deret zeta dan bilangan prima
+
+R7 hlm. 480–481 juga menghubungkan deret berpangkat dengan faktor prima. Untuk $s\gt 1$, deret positif $\zeta(s)=\sum_{n\geq1}n^{-s}$ konvergen melalui uji integral. Untuk himpunan terbatas bilangan prima, kalikan deret geometri $\sum_{k\geq0}p^{-ks}$. Produk terbatas itu, setelah dikembangkan, sama dengan jumlah $n^{-s}$ untuk semua bilangan bulat positif yang faktor primanya berada dalam himpunan tersebut, oleh faktorisasi prima unik dan konvergensi absolut.
+
+Ketika himpunan prima bertambah mencakup prima hingga batas $M$, setiap bilangan bulat $1\leq n\leq M$ sudah ikut, dan jumlah produk tidak melebihi $\zeta(s)$. Teorema apit memberi identitas yang sah:
+
+```math
+\zeta(s)=\prod_{p\ \text{prima}}(1-p^{-s})^{-1},\qquad s\gt 1.
+```
+
+Jika hanya ada berhingga banyak prima, ekspansi geometri terbatas yang sama akan mencakup semua bilangan bulat bahkan untuk $s=1$. Setiap faktor masih memiliki jumlah hingga, bertentangan dengan divergensi harmonik. Ini merupakan pembuktian alternatif bahwa bilangan prima tak hingga banyaknya, bukan pernyataan tentang kelanjutan kompleks dari fungsi zeta.
+
+##### Produk sinus Euler
+
+R7 Supplement VIII §3 menampilkan identitas klasik Euler
+
+```math
+\frac{\sin(\pi x)}{\pi x}
+=\prod_{n=1}^{\infty}\left(1-\frac{x^2}{n^2}\right).
+```
+
+Di $x=0$, ruas kiri dipahami bernilai satu melalui limit. Kita bedakan dua pertanyaan.
+
+Pertanyaan pertama: apakah produk kanan benar-benar ada? Untuk $|x|\leq M$ dan $n\gt \sqrt2M$, semua faktor positif dan $x^2/n^2\lt 1/2$. Karena
+
+```math
+\left\lvert\ln\left(1-\frac{x^2}{n^2}\right)\right\rvert
+\leq\frac{2M^2}{n^2},
+```
+
+uji-M menjamin konvergensi seragam deret log ekor pada setiap interval terbatas. Eksponensialnya mendefinisikan produk ekor positif, kontinu, dengan konvergensi seragam; faktor awal hanyalah polinomial terbatas. Maka produk utuh kontinu dan konvergen seragam lokal, dengan nol persis pada bilangan bulat tak nol.
+
+Pertanyaan kedua: apakah produk itu sama persis dengan fungsi sinus? Kesamaan himpunan nol saja tidak membuktikan kesamaan fungsi. Sebagai contoh, mengalikan fungsi sinus dengan $e^x$ tidak mengubah nolnya. Bahkan normalisasi di nol tidak cukup.
+
+Identitas Euler digunakan di sini sebagai **teorema tambahan** dari rujukan, bukan disimpulkan hanya dari uji-M atau dari kesamaan nol. Pembuktian lengkap identitas dapat dilakukan melalui faktorisasi trigonometri terbatas beserta kontrol limit atau analisis kompleks yang lebih lanjut; pembuktian lengkap tersebut tidak diklaim di unit ini.
+
+##### Wallis sebagai konsekuensi
+
+Substitusikan $x=1/2$ ke identitas Euler yang telah dinyatakan; $\sin(\pi/2)=1$. Maka
+
+```math
+\frac2\pi
+=\prod_{n=1}^{\infty}\left(1-\frac1{4n^2}\right).
+```
+
+Ambil kebalikan karena limit positif:
+
+```math
+\frac{\pi}{2}
+=\prod_{n=1}^{\infty}\frac{4n^2}{4n^2-1}
+=\prod_{n=1}^{\infty}\frac{2n}{2n-1}\frac{2n}{2n+1}.
+```
+
+Bab 6 memperoleh produk Wallis secara independen dari integral pangkat sinus. Di sini kita melihat hubungan strukturalnya dengan identitas Euler; kita tidak menggunakan kesimpulan Wallis untuk mengklaim telah membuktikan seluruh identitas produk sinus.
+
+##### Epistemologi hasil kali
+
+Sebuah identitas formal memberi petunjuk yang berguna, tetapi belum menjadi teorema. Keberadaan limit, nilai limit, serta domain tempat hasil itu berlaku adalah tiga pertanyaan berbeda. Khususnya, turunan logaritmik produk, penyamaan koefisien, dan penukaran limit masing-masing memerlukan legitimasi tambahan.
+
+#### Latihan bertingkat
+
+Kerjakan tanpa melihat penyelesaian. Pada setiap deret pangkat, tuliskan interval validitas; pada soal hasil kali, sebutkan apakah limitnya nonnol.
+
+##### Geometri, logaritma, arctangen
+
+1. Ekspansi $1/(3-2x)$ di nol.
+2. Ekspansi $1/(2+x^2)$ di nol.
+3. Ekspansi $\ln(4+x)$ di nol dan klasifikasikan ujung.
+4. Ekspansi $\arctan(2x)$ dan klasifikasikan ujung.
+5. Hitung $\sum_{n=1}^\infty (1/4)^n/n$.
+6. Hitung $\sum_{n=0}^\infty (-1)^n/[3^{2n+1}(2n+1)]$.
+7. Dua suku percepatan untuk $\ln(3/2)$ beserta batas galatnya.
+8. Nyatakan jumlah $\sum_{n=1}^\infty x^n/[n(n+1)]$ pada $x=-1$.
+9. Ekspansi $\arcsin(x/2)$ hingga orde lima.
+10. Hitung $\int_0^{1/2}(1+t^3)^{-1}\,dt$ sampai dua suku beserta batas galat.
+
+##### Binomial
+
+11. Hitung empat koefisien pertama $(1+x)^{3/2}$.
+12. Hitung empat koefisien pertama $(1+x)^{-3}$.
+13. Ekspansi $\sqrt{4+x}$ sampai orde tiga, radius dan ujung.
+14. Ekspansi $(1-2x)^{-1/2}$ sampai orde tiga, radius dan ujung.
+15. Klasifikasikan ujung untuk $\alpha=-3/4$.
+16. Klasifikasikan ujung untuk $\alpha=1/4$.
+17. Klasifikasikan ujung untuk $\alpha=-2$.
+18. Jelaskan radius untuk $\alpha=4$ dan nilai di $x=-1$.
+19. Perkirakan $\sqrt{1.2}$ sampai suku kubik dan beri batas galat berselang.
+20. Buktikan bahwa $(1+x)^\alpha$ adalah solusi unik dari $(1+x)y'=\alpha y$, $y(0)=1$, pada $(-1,1)$.
+
+##### Aljabar lokal
+
+21. Tulis sampai koefisien orde tiga $(1-x)^{-2}$ dengan hasil kali Cauchy.
+22. Tulis sampai orde tiga kebalikan $2-x-x^2$.
+23. Tulis sampai orde empat $\ln(1+x^2)$.
+24. Tulis sampai orde tiga $e^{x+x^2}$.
+25. Tulis deret $1/(2-x)$ berpusat di $1$ dan radius tepat.
+26. Tulis deret $1/(1+x)$ berpusat di $1/2$ dan radius tepat.
+27. Temukan koefisien $x^6$ dalam $\sin(x^2)$.
+28. Apakah $1/(x+x^2)$ mempunyai deret pangkat biasa berpusat nol yang mewakilinya di sekitar nol?
+29. Dengan deret pembangkit, pecahkan $w_0=0,w_1=1,w_n=5w_{n-1}-6w_{n-2}$.
+30. Dua deret konvergen mempunyai nilai sama di $x=1/k$ untuk semua $k$ cukup besar. Buktikan koefisiennya sama.
+
+##### Abel
+
+31. Hitung $\sum_{n=1}^{\infty}(-1)^{n-1}/n$ dengan teorema Abel.
+32. Hitung $\sum_{n=0}^\infty(-1)^n/(2n+1)$.
+33. Hitung $\sum_{n=1}^\infty 1/[n(n+1)]$ dengan limit deret pangkat.
+34. Apakah $\sum_{n=0}^\infty(-2)^n$ mempunyai jumlah Abel dalam pengertian $t\uparrow1$?
+35. Tentukan jumlah Abel dari $1-1+1-\cdots$; apakah konvergen biasa?
+36. Tunjukkan deret $\sum x^n/n$ seragam pada $[-1,0]$, tetapi tidak pada $[0,1]$.
+37. Jelaskan mengapa deret $\arctan x$ dapat seragam pada $[-1,1]$ tetapi deret turunannya gagal di ujung.
+38. Misalkan $\sum a_n$ dan $\sum b_n$ konvergen bersyarat, hasil kali Cauchy juga konvergen. Tentukan jumlah Cauchy.
+39. Buktikan identitas penjumlahan parsial untuk $\sum_{k=m}^na_kt^k$.
+40. Mengapa Abel tidak dapat digunakan untuk menyatakan jumlah $\sum_{n=1}^\infty(-1)^n n$?
+
+##### Hasil kali
+
+41. Hitung $\prod_{n=3}^\infty(1-1/n^2)$.
+42. Hitung $\prod_{n=1}^\infty(1+1/[n(n+2)])$.
+43. Hitung $\prod_{n=0}^\infty(1+(1/3)^{2^n})$.
+44. Klasifikasikan $\prod_{n=2}^\infty(1-1/n)$.
+45. Klasifikasikan $\prod_{n=1}^\infty(1+1/n^2)$ tanpa menghitung nilai.
+46. Klasifikasikan $\prod_{n=2}^\infty(1+(-1)^n/n)$.
+47. Klasifikasikan $\prod_{n=2}^\infty(1+(-1)^n/n^{1/3})$.
+48. Buktikan bahwa faktor $1+a_n$ dengan $\sum |a_n|\lt \infty$ dan $a_n\gt -1$ memiliki produk nonnol.
+49. Dengan identitas Euler yang dinyatakan, tentukan $\prod_{n=1}^\infty(1-1/[9n^2])$.
+50. Jelaskan mengapa himpunan nol dan nilai di pusat tidak menentukan produk sinus.
+
+#### Penyelesaian latihan
+
+1. Faktorkan $3$: $\frac13\sum_{n=0}^\infty(2x/3)^n$, $|x|\lt 3/2$; kedua ujung divergen.
+2. Faktorkan $2$: $\frac12\sum_{n=0}^\infty(-x^2/2)^n$, $|x|\lt \sqrt2$; ujung berosilasi.
+3. $\ln4+\sum_{n\geq1}(-1)^{n-1}(x/4)^n/n$, $-4\lt x\leq4$. Ujung kanan bersyarat, kiri divergen.
+4. $\sum_{n\geq0}(-1)^n(2x)^{2n+1}/(2n+1)$, $|x|\leq1/2$. Kedua ujung bersyarat.
+5. $-\ln(1-1/4)=\ln(4/3)$.
+6. $\arctan(1/3)$.
+7. $t=1/5$. Dua suku $2/5+2/(3\cdot125)=152/375$. Batas galat $2/(5^6(1-1/25))=1/7500$.
+8. Dari bentuk tertutup dan Abel, $1-2\ln2$.
+9. $\arcsin(x/2)=x/2+x^3/48+3x^5/1280+\cdots$; berlaku termasuk $|x|=2$ absolut.
+10. Integrasikan geometri: $1/2-(1/2)^4/4=31/64$, galat paling besar $(1/2)^7/7=1/896$.
+11. $1+3x/2+3x^2/8-x^3/16+\cdots$.
+12. $1-3x+6x^2-10x^3+\cdots$.
+13. $2+x/4-x^2/64+x^3/512+\cdots$, radius $4$, kedua ujung absolut.
+14. $1+x+3x^2/2+5x^3/2+\cdots$, radius $1/2$; ujung $-1/2$ bersyarat, $1/2$ divergen.
+15. Di $+1$ bersyarat, di $-1$ divergen.
+16. Di kedua ujung absolut, dengan nilai $2^{1/4}$ dan nol.
+17. Kedua ujung divergen; besar koefisien $n+1$.
+18. Polinomial derajat empat, radius tak hingga dan nilainya nol di $-1$.
+19. $1+1/10-1/200+1/2000=2191/2000$. Galat $\leq5(1/5)^4/128=1/16000$.
+20. Turunkan $y(x)/(1+x)^\alpha$; turunan nol oleh persamaan diferensial. Nilai awal menetapkan konstanta satu.
+21. Koefisien $n+1$ (jumlah $n+1$ pasangan yang masing-masing satu): $1+2x+3x^2+4x^3+\cdots$. Radius satu.
+22. Rekurensi $2b_0=1$ dan $2b_n=b_{n-1}+b_{n-2}$, dengan indeks negatif nol. Maka $1/2+x/4+3x^2/8+5x^3/16+\cdots$.
+23. Substitusi log: $x^2-x^4/2+\cdots$, $|x|\leq1$ (kedua ujung log 2 bersyarat).
+24. Kalikan $e^x e^{x^2}$: $1+x+3x^2/2+7x^3/6+\cdots$; radius tak hingga.
+25. Ambil $h=x-1$. Deret $\sum h^n$, $|h|\lt 1$.
+26. Ambil $h=x-1/2$. Deret $(2/3)\sum(-2h/3)^n$, $|h|\lt 3/2$.
+27. $\sin(x^2)=x^2-x^6/6+\cdots$, koefisien $-1/6$.
+28. Tidak. Deret pangkat beradius positif mendefinisikan fungsi kontinu dan terbatas dekat pusat, sedangkan fungsi ini tak terbatas saat $x\to0$.
+29. $W(x)=x/(1-5x+6x^2)=1/(1-3x)-1/(1-2x)$. Jadi $w_n=3^n-2^n$. Pengumpulan koefisien sah lokal, atau hasil diverifikasi dengan rekurensi.
+30. Selisih deret, jika tak nol, memiliki koefisien pertama tak nol $d_m$. Bagi dengan $x^m$ untuk $x\ne0$, lalu limit mendekati nol memberi $d_m\ne0$. Karena selisih bernilai nol pada $1/k$, kontradiksi.
+31. Deret log konvergen di satu oleh uji berselang. Abel dan kontinuitas log memberi $\ln2$.
+32. Abel pada arctangen memberikan $\pi/4$.
+33. Bentuk $1+(1/x-1)\ln(1-x)$ menuju satu dari kiri; deret ujung konvergen absolut. Jadi jumlah satu.
+34. Tidak dalam pengertian ini. $\sum(-2t)^n$ hanya konvergen untuk $0\leq t\lt 1/2$; fungsi rasional dapat dilanjutkan ke satu, tetapi tidak mendefinisikan jumlah Abel.
+35. $1/2$, bukan jumlah biasa karena jumlah parsial berganti antara satu dan nol.
+36. Di kiri, pakai Abel pada koefisien $(-1)^n/n$ dengan $t=-x$. Di kanan fungsi deret tidak terdefinisi di satu sebagai jumlah hingga; bahkan di $[0,1)$ tidak seragam karena jumlah limit tak terbatas dan semua jumlah parsial terbatas.
+37. Gunakan Abel pada dua ujung dan gabungkan kedua separuh. Deret turunannya $\sum(-1)^nx^{2n}$ di $\pm1$ memiliki suku besar satu, gagal syarat perlu. Teorema turunan lokal hanya berlaku di bagian dalam.
+38. Jika jumlah masing-masing $A,B$, maka jumlah Cauchy $AB$; gunakan perkalian absolut untuk $t\lt 1$ dan tiga teorema Abel.
+39. Definisikan $A_j$ sebagai jumlah dari $m$ sampai $j$. Ganti $a_j=A_j-A_{j-1}$ (dengan $A_{m-1}=0$), lalu geser indeks dan kelompokkan; hasilnya $A_nt^n+\sum_{j=m}^{n-1}A_j(t^j-t^{j+1})$.
+40. Deret biasa divergen karena suku tidak menuju nol, sehingga hipotesis Abel gagal. Bahkan bila jumlah Abel melalui fungsi rasional ada, itu tidak menjadikannya jumlah biasa.
+41. Produk mulai $n=2$ adalah $1/2$; bagi dengan $3/4$, hasil $2/3$.
+42. Faktor $(n+1)^2/[n(n+2)]$. Produk parsial $2(N+1)/(N+2)$ menuju dua.
+43. Gunakan faktorisasi berulang: hasil $1/(1-1/3)=3/2$.
+44. Produk parsial $\prod_{n=2}^{N}(n-1)/n=1/N$ menuju nol, bukan konvergensi nonnol.
+45. $\sum 1/n^2$ konvergen, sehingga produk nonnol hingga.
+46. $\sum (-1)^n/n$ konvergen dan jumlah kuadrat konvergen, maka produk nonnol.
+47. Jumlah berselang konvergen tetapi jumlah $n^{-2/3}$ divergen. Log produk menuju $-\infty$, sehingga produk menuju nol.
+48. Akhirnya $|a_n|\leq1/2$ dan $|\ln(1+a_n)|\leq2|a_n|$, maka deret log absolut konvergen. Faktor awal positif sehingga limit produk nonnol.
+49. Substitusi $x=1/3$ ke identitas Euler: $\sin(\pi/3)/(\pi/3)=3\sqrt3/(2\pi)$.
+50. Contoh $F(x)$ dan $e^xF(x)$ memiliki nol dan nilai di nol sama, tetapi bukan fungsi sama. Konvergensi produk dan kecocokan nol belum cukup untuk identitas.
+
+#### Evaluasi mandiri
+
+1. Dapatkan deret $\ln[(2+x)/(2-x)]$, wilayah dan perilaku ujung.
+2. Perkirakan $\arctan(1/2)$ dengan tiga suku serta batas galat eksak.
+3. Deret binomial $(1+x)^{-2/3}$: buktikan radius dan klasifikasi kedua ujung.
+4. Turunkan sampai orde tiga $(1-x^2)^{1/2}/(1+x)$.
+5. Hitung koefisien $h^3$ dari deret $1/(2-x)$ dengan $h=x+1$ dan radius tepat.
+6. Buktikan eksistensi lokal deret pangkat $1/(1-x-x^2)$ tanpa sekadar menulis rekurensi formal.
+7. Buktikan teorema Abel dengan mengendalikan ekor, termasuk $t=1$.
+8. Evaluasi $\sum_{n\geq1}(-1)^{n-1}/[n(n+1)]$.
+9. Putuskan konvergensi nonnol $\prod_{n\geq2}(1+(-1)^n/n^{3/4})$ dan bandingkan eksponen $1/4$.
+10. Dengan menggunakan teorema Euler, deduksi Wallis, sambil menjelaskan bagian manakah yang hanya membuktikan keberadaan produk dan bukan identitas dengan sinus.
+
+#### Penyelesaian evaluasi
+
+1. Ambil $t=x/2$. Deret adalah $2\sum_{k\geq0}(x/2)^{2k+1}/(2k+1)$ untuk $|x|\lt 2$. Di kanan deret harmonik ganjil divergen positif, di kiri divergen negatif. Fungsi real log yang dituliskan juga hanya terdefinisi pada interval tersebut.
+2. $1/2-1/24+1/160=223/480$. Suku berikutnya negatif; galat $\leq1/896$.
+3. Rekurensi memberi limit rasio besar satu untuk koefisien, sehingga radius satu. Besar koefisien sebanding $n^{-1/3}$, tanda akhirnya berselang. Di $+1$ bersyarat dan jumlah $2^{-2/3}$ oleh Abel; di $-1$ tanda tetap dan jumlah divergen.
+4. Binomial memberi $1-x^2/2+\cdots$, geometri memberi $1-x+x^2-x^3+\cdots$. Kalikan untuk mendapatkan $1-x+x^2/2-x^3/2+\cdots$ pada $|x|\lt 1$.
+5. $2-x=3-h$. Deret $(1/3)\sum(h/3)^n$ memiliki koefisien $1/81$ pada $h^3$ dan radius tiga.
+6. Tulis $U=x+x^2$. Pada $|x|\leq1/3$, jumlah absolut koefisien $U$ berbobot $\leq4/9\lt 1$. Maka $\sum_{k\geq0}U^k$ konvergen absolut sebagai kumpulan koefisien dan dapat disusun kembali. Ini memberi deret pangkat lokal yang mewakili kebalikan; rekurensi sesudahnya menentukan Fibonacci sesuai koefisien.
+7. Untuk ekor $m$ sampai $n$, definisikan $A_k=\sum_{j=m}^ka_j$. Cauchy mengendalikan seluruh $|A_k|\lt \varepsilon$ bila $m$ cukup besar. Identitas penjumlahan parsial menghasilkan batas $\varepsilon[t^n+\sum(t^k-t^{k+1})]=\varepsilon t^m\leq\varepsilon$ secara seragam pada $[0,1]$. Limit seragam dari polinomial kontinu adalah kontinu, maka jumlah di satu sama dengan limit kiri.
+8. Gunakan latihan 8 dengan tanda terbalik; hasil $2\ln2-1$.
+9. Kedua jumlah $a_n$ konvergen bersyarat dengan uji berselang. Eksponen $3/4$ memberi jumlah kuadrat berpangkat $3/2$ konvergen sehingga produk nonnol. Eksponen $1/4$ memberi jumlah kuadrat berpangkat $1/2$ divergen, sehingga produk menuju nol.
+10. Ekor log produk sinus pada $|x|\leq M$ dibatasi oleh $2M^2/n^2$ dan konvergen seragam. Itu hanya membuktikan keberadaan produk dan kontinuitas. Dengan identitas Euler sebagai teorema tambahan, substitusi $x=1/2$ memberi $2/\pi=\prod(1-1/(4n^2))$. Karena limit nonnol, ambil kebalikan untuk memperoleh $\pi/2=\prod (2n)^2/((2n-1)(2n+1))$.
+
+#### Referensi dan batas pembuktian
+
+- [R4] Michael Spivak, *Calculus*, edisi 4, hlm. 488–489 (deret fungsi dasar), 493–498 (hasil kali Cauchy, binomial, penjumlahan parsial, produk), 510–516 (pembuktian lokal dan aljabar deret), 517–523 (keluarga latihan log, arctangen, arcsin, binomial, koefisien, Fibonacci, kebalikan dan Abel). Bagian ini menggunakan bukti persamaan diferensial pada hlm. 518–519 sebagai alternatif pembuktian sisa Taylor pada hlm. 495. Syarat titik tak nol dalam keunikan dari urutan nol dinyatakan secara eksplisit; tanpa syarat itu klaim umum tidak benar.
+- [R6] Mark Zegarelli, *Calculus II For Dummies*, hlm. 283–304, khususnya 286–290 dan 299–304. Sumber memberi intuisi deret, geometri, interval, representasi dan aproksimasi. Pernyataan hlm. 298–301 bahwa konvergensi Taylor saja menjamin representasi fungsi diperbaiki: diperlukan pembuktian sisa menuju nol atau identitas fungsi lain yang sah.
+- [R7] Richard Courant dan Herbert Robbins, direvisi Ian Stewart, *What Is Mathematics?*, edisi 2, Supplement VIII §3, hlm. 472–482. Produk sinus Euler pada hlm. 482 digunakan sebagai teorema tambahan; di sini konvergensi produk dibuktikan tersendiri. Bukti lengkap kesamaan produk dengan sinus bukan bagian yang diklaim selesai pada naskah ini; kaitan dengan Wallis diberikan tanpa berpura-pura bahwa kecocokan nol cukup.
+
+Semua contoh dan latihan di atas dikembangkan secara mandiri. Penerapan pada deret bilangan kompleks dipisahkan ke bab berikut yang secara khusus memperkenalkan analisis kompleks elementer.
+
+### CII 13.1 C — Evaluasi deret pangkat dan representasi analitik
+
+Deret pangkat dapat dipandang sebagai polinomial takhingga hanya setelah memahami konvergensi. Untuk menggunakan derivative, integral, perkalian atau perluasan titik pusat, kita harus tahu di mana operasi sah.
+
+#### 1. Petunjuk
+
+Empat kelompok, enam soal tiap kelompok. Jika soal meminta interval konvergensi, periksa kedua ujung terpisah. Simpan kondisi radius pada hasil operasi. Saat menyatakan fungsi sama dengan deret, sebutkan pembuktian atau identitas yang membuat kesamaan sah.
+
+#### 2. Soal utama
+
+##### A — Radius dan endpoint
+
+**A1.** Tentukan radius dan interval convergence dari $\sum_{n=1}^\infty x^n/n$.
+
+**A2.** Tentukan radius dan interval convergence dari $\sum_{n=1}^\infty (x-2)^n/(n^2 3^n)$.
+
+**A3.** Tentukan radius dari $\sum_{n=0}^\infty n!x^n$; gunakan konvensi $0!=1$.
+
+**A4.** Tentukan radius dari $\sum_{n=0}^\infty x^{n^2}$ (perlakukan sebagai deret pangkat dengan koefisien nol pada indeks lain).
+
+**A5.** Tentukan radius dari $\sum_{n=1}^\infty x^n/n!$.
+
+**A6.** Berikan tiga deret pangkat dengan radius satu, masing-masing converge di kedua endpoint, hanya satu endpoint, dan tidak di kedua endpoint.
+
+##### B — Operasi dan konvergensi seragam
+
+**B1.** Untuk $\sum_{n=0}^\infty x^n=1/(1-x)$ pada $|x|\lt 1$, derive deret $\sum_{n=1}^\infty n x^{n-1}$ dengan derivative.
+
+**B2.** Integralkan geometric series dari nol ke $x$ untuk $|x|\lt 1$ dan tulis fungsi hasilnya.
+
+**B3.** Tentukan koefisien $x^n$ pada $(\sum_{n=0}^\infty x^n)^2$ untuk $|x|\lt 1$.
+
+**B4.** Jika $\sum a_n(x-a)^n$ converge pada radius $R\gt 0$, buktikan uniform convergence pada $|x-a|\le r\lt R$.
+
+**B5.** Mengapa derivative dan original power series memiliki radius sama (untuk series nontrivial), meskipun perilaku endpoint dapat berbeda?
+
+**B6.** Beri contoh original power series yang converge di $x=1$, tetapi derivative series diverge di sana.
+
+##### C — Fungsi elementer dan binomial
+
+**C1.** Buktikan $\sin x=\sum_{n=0}^\infty(-1)^n x^{2n+1}/(2n+1)!$ menggunakan Taylor remainder.
+
+**C2.** Gunakan geometric series untuk menurunkan expansion $\arctan x$ pada $|x|\lt 1$.
+
+**C3.** Gunakan deret untuk memperkirakan $\ln(1+1/2)$ melalui tiga suku pertama dan bound alternating remainder.
+
+**C4.** Turunkan recurrence koefisien generalized binomial $c_{n+1}=(\alpha-n)c_n/(n+1)$ dari persamaan $(1+x)y'=\alpha y$.
+
+**C5.** Tuliskan empat koefisien pertama untuk $(1+x)^{-1/2}$, yaitu orde nol sampai tiga.
+
+**C6.** Tentukan radius generalized binomial series ketika $\alpha=4$, dan ketika $\alpha=1/2$. Jelaskan mengapa kasus polynomial berbeda.
+
+##### D — Abel, identity dan produk
+
+**D1.** Jika $f(x)=\sum_{n=0}^\infty a_nx^n$ analytically represented dekat nol, bagaimana mendapatkan $a_n$ dari derivative?
+
+**D2.** Untuk $f(x)=1/(1+x^2)$, cari power series real sekitar nol. Tentukan radius, walaupun fungsi terdefinisi seluruh real.
+
+**D3.** Tentukan radius yang pasti dijamin setelah menggeser pusat series beradius $R$ dari $a$ ke $b$ dengan $|b-a|\lt R$. Jelaskan mengapa radius actual bisa lebih besar.
+
+**D4.** Gunakan Abel endpoint theorem untuk menjelaskan $\sum_{n=1}^\infty(-1)^{n-1}/n=\ln2$ setelah identitas interior terbukti.
+
+**D5.** Dari Euler sine product yang dinyatakan di sumber, deduksikan Wallis product pada $x=1/2$. Apa yang tidak boleh diasumsikan tentang sembarang fungsi entire dengan zeros sama?
+
+**D6.** Jelaskan perbedaan formal power series dan convergent power series. Berikan contoh operasi koefisien yang sah secara formal tetapi tidak langsung menafsirkan nilai fungsi di $x\ne0$.
+
+#### 3. Tantangan opsional
+
+**T1.** Buktikan radius Cauchy–Hadamard, $R=1/\limsup |a_n|^{1/n}$, dengan konvensi $1/0=\infty$ dan $1/\infty=0$, menggunakan root test.
+
+**T2.** Buktikan derivative series memiliki radius sama dengan original menggunakan limsup koefisien atau perbandingan interior, dan jelaskan syarat termwise differentiation.
+
+**T3.** Buktikan generalized binomial series mewakili $(1+x)^\alpha$ untuk $-1\lt x\lt 1$ menggunakan recurrence dan ODE, tanpa mengasumsikan formula binomial real sebelumnya.
+
+**T4.** Buktikan Abel endpoint theorem untuk power series berpusat nol dengan $\sum a_n$ converge: $\lim_{r\to1^-}\sum a_nr^n=\sum a_n$. Gunakan partial sums atau Abel summation serta pemisahan prefiks/ekor.
+
+#### 4. Pembahasan A
+
+**A1.** Untuk $|x|\lt 1$, absolute convergence lewat geometric comparison. Untuk $|x|\gt 1$, terms $x^n/n$ tidak menuju nol. Pada satu, harmonic diverge; pada minus satu, alternating harmonic converge kondisional. Radius satu, interval $[-1,1)$.
+
+**A2.** Root magnitude memberi rasio eksponensial $|x-2|/3$ (karena $n^{2/n}\to1$). Radius tiga. Pada $x=5$, suku $1/n^2$, converge. Pada $x=-1$, $(-1)^n/n^2$, converge absolut. Interval $[-1,5]$.
+
+**A3.** Ratio absolute $|(n+1)!x^{n+1}/(n!x^n)|=(n+1)|x|$ menuju infinity jika $x\ne0$. Maka radius nol; hanya titik pusat yang converge. Pada $x=0$, suku orde nol satu dan sisanya nol.
+
+**A4.** Koefisien $a_m=1$ jika $m$ kuadrat sempurna, nol jika tidak. Limsup $|a_m|^{1/m}=1$, sehingga radius satu. Alternatif: untuk $|x|\lt 1$, $|x|^{n^2}\le|x|^n$ bagi $n\ge1$; untuk $|x|\gt 1$, terms tumbuh. Pada $|x|=1$, terms tidak menuju nol. Tidak perlu menghitung ratio consecutive koefisien yang sering nol.
+
+**A5.** Ratio $|x|/(n+1)\to0$ bagi setiap $x$ tetap. Radius infinity.
+
+**A6.** Radius satu dan kedua endpoint converge: $\sum x^n/n^2$ dari $n=1$. Hanya satu: A1. Tidak keduanya: geometric $\sum_{n=0}^\infty x^n$, karena pada $x=\pm1$ terms tidak menuju nol. Radius saja tidak menentukan boundary.
+
+#### 5. Pembahasan B
+
+**B1.** Pada setiap compact interior $[-r,r]$ dengan $r\lt 1$, theorem termwise derivative berlaku. Diferensiasi geometric identity:
+
+```math
+\sum_{n=1}^\infty n x^{n-1}=\frac1{(1-x)^2},
+\qquad |x|\lt 1.
+```
+
+**B2.** Integrasi termwise dari nol ke $x$ dalam radius:
+
+```math
+\sum_{n=0}^\infty\frac{x^{n+1}}{n+1}
+=\int_0^x\frac{dt}{1-t}=-\ln(1-x),
+\qquad |x|\lt 1.
+```
+
+Konstanta ditetapkan oleh nilai nol di pusat.
+
+**B3.** Cauchy product dari kedua series absolute convergent pada $|x|\lt 1$. Koefisien $c_n=\sum_{k=0}^n 1\cdot1=n+1$. Hasil $\sum(n+1)x^n=1/(1-x)^2$.
+
+**B4.** Pilih $\rho$ dengan $r\lt \rho\lt R$. Karena deret converge pada $x=a+\rho$, suku $a_n\rho^n$ bounded, misalnya oleh $M$. Untuk $|x-a|\le r$,
+
+```math
+|a_n(x-a)^n|\le M(r/\rho)^n.
+```
+
+Geometric pembanding summable. M-test memberi uniform convergence pada compact interior.
+
+**B5.** Gunakan formula radius dari limsup akar. Koefisien derivative ialah $(n+1)a_{n+1}$. Faktor $(n+1)^{1/n}\to1$, dan shifting indeks tidak mengubah limsup akar (secara rigor T2). Alternatif perbandingan interior: original convergence pada radius $R$ memberi derivative converge setiap $r\lt R$ karena $\sum n q^{n-1}$ converge untuk $q\lt 1$; derivative convergence pada radius $S$ memberi original converge pada setiap $r\lt S$ melalui pembagian koefisien $n+1$. Maka $R=S$. Boundary harus diuji sendiri.
+
+**B6.** $\sum_{n=1}^\infty x^n/n^2$ converge pada satu. Derivative series $\sum_{n=1}^\infty x^{n-1}/n$, pada satu menjadi harmonic diverge. Radius sama satu; endpoint berbeda.
+
+#### 6. Pembahasan C
+
+**C1.** Semua derivative sin/cos magnitude paling tinggi satu. Remainder Lagrange dari Taylor degree $N$ dibatasi $|x|^{N+1}/(N+1)!\to0$ untuk tiap fixed real $x$. Koefisien genap nol, koefisien odd bergantian. Jadi representation yang diminta sah di semua real.
+
+**C2.** Untuk $|t|\lt 1$, $1/(1+t^2)=\sum_{n=0}^\infty(-1)^nt^{2n}$. Uniform convergence pada compact interior memungkinkan integral dari nol ke $x$:
+
+```math
+\arctan x=\sum_{n=0}^\infty\frac{(-1)^n x^{2n+1}}{2n+1},\qquad |x|\lt 1.
+```
+
+Endpoint tidak terbukti oleh operasi interior saja; gunakan Abel atau finite remainder.
+
+**C3.** Dari $\ln(1+x)=x-x^2/2+x^3/3-\cdots$ untuk $|x|\lt 1$, tiga suku pertama pada $x=1/2$ ialah $1/2-1/8+1/24=5/12$. Galat absolut paling tinggi $(1/2)^4/4=1/64$ dari alternating bound.
+
+**C4.** Andaikan $y=\sum c_nx^n$ dan $c_0=1$. Pada interior radius, termwise derivative:
+
+```math
+(1+x)\sum_{n=0}^\infty(n+1)c_{n+1}x^n
+=\alpha\sum_{n=0}^\infty c_nx^n.
+```
+
+Koefisien $x^n$ di kiri $(n+1)c_{n+1}+nc_n$ (untuk $n=0$, suku kedua nol). Maka $(n+1)c_{n+1}=(\alpha-n)c_n$. Bukti bahwa deret ini sama fungsi target membutuhkan convergence dan solusi ODE, seperti T3.
+
+**C5.** Mulai $c_0=1$, dengan $\alpha=-1/2$.
+
+```math
+c_1=-\frac12,\qquad c_2=\frac38,\qquad c_3=-\frac5{16}.
+```
+
+Jadi $1-x/2+3x^2/8-5x^3/16+\cdots$.
+
+**C6.** Jika $\alpha=4$, $c_5=0$ dan semua berikutnya nol, jadi polynomial finite beradius infinity. Jika $\alpha=1/2$, tidak ada koefisien nol dari recurrence dan ratio absolute mencapai satu per $|x|$. Radius satu. Endpoint perlu pemeriksaan terpisah; tidak boleh menganggap radius infinity hanya karena fungsi halus dekat nol.
+
+#### 7. Pembahasan D
+
+**D1.** Semua derivative termwise sah di interior radius. Evaluasi derivative orde $n$ pada nol hanya mempertahankan suku $a_n x^n$, nilainya $n!a_n$. Maka $a_n=f^{(n)}(0)/n!$. Ini coefficient uniqueness dengan hipotesis analitik. Fungsi smooth yang tidak analitik tidak otomatis sama dengan series koefisien derivative-nya.
+
+**D2.** Geometric dengan rasio $-x^2$:
+
+```math
+\frac1{1+x^2}=\sum_{n=0}^\infty(-1)^n x^{2n},\qquad |x|\lt 1.
+```
+
+Radius satu karena limsup akar koefisien satu. Pada real tidak ada pole, tetapi di kompleks pole pada $\pm i$ berada berjarak satu dari pusat. Bahkan tanpa teori kompleks, radius sudah terbukti melalui koefisien.
+
+**D3.** Jika $|b-a|\lt R$, daerah $|x-b|\lt R-|b-a|$ berada di dalam disk/interval asal karena triangle inequality. Absolute series permits expansion of $(x-a)^n=((x-b)+(b-a))^n$ dan rearrangement pada compact smaller radius, sehingga radius minimal yang dijamin $R-|b-a|$. Radius aktual bisa lebih besar. Misalnya $1/(1-x)$ dengan pusat nol radius satu, pindah ke $b=-1/2$: radius aktual jarak ke pole $1$ ialah $3/2$, sedangkan bound minimal $1/2$.
+
+**D4.** Pada $0\le r\lt 1$, $\ln(1+r)=\sum_{n=1}^\infty(-1)^{n-1}r^n/n$. Series endpoint $\sum(-1)^{n-1}/n$ converge melalui Leibniz. Abel theorem menyatakan limit $r\to1^-$ dari power series itu sama dengan jumlah endpoint. Karena log kontinu, limit kiri $\ln2$. Maka jumlah endpoint $\ln2$.
+
+**D5.** Source menyatakan Euler sine product
+
+```math
+\frac{\sin(\pi x)}{\pi x}=\prod_{n=1}^\infty\left(1-\frac{x^2}{n^2}\right)
+```
+
+dengan konteks convergence. Pada $x=1/2$, sisi kiri $2/\pi$. Maka invers dari produk memberi
+
+```math
+\frac{\pi}{2}=\prod_{n=1}^\infty\frac{4n^2}{4n^2-1},
+```
+
+yaitu Wallis product. Identitas sine product adalah theorem yang sumber nyatakan; proof Wallis independen telah dibangun pada CII06. Tidak boleh menganggap setiap entire function sepenuhnya ditentukan oleh zeros tanpa kondisi tambahan; perkalian oleh faktor $e^x$ tidak menambah zeros tetapi mengubah fungsi.
+
+**D6.** Formal series adalah daftar koefisien dengan operasi algebra formal, tidak membutuhkan convergence. Misalnya $\sum_{n=0}^\infty n!x^n$ dapat dikalikan secara formal dengan series lain, karena setiap koefisien produk memakai jumlah berhingga. Namun radius convergence nol, jadi simbol itu tidak menyediakan fungsi bernilai finite pada $x\ne0$. Untuk operasi analitik, convergence dan absolute/uniform control harus diperiksa.
+
+#### 8. Pembahasan tantangan
+
+**T1.** Letakkan $L=\limsup |a_n|^{1/n}$ dalam extended range $[0,\infty]$. Untuk $x\ne a$,
+
+```math
+\limsup |a_n(x-a)^n|^{1/n}=|x-a|L.
+```
+
+Jika $0\lt L\lt \infty$, root test memberi absolute convergence jika $|x-a|\lt 1/L$ dan divergence jika $|x-a|\gt 1/L$. Boundary tidak ditentukan. Jika $L=0$, hasil root limsup nol untuk setiap finite $|x-a|$, radius infinity. Jika $L=\infty$, untuk setiap $x\ne a$ root limsup takhingga, suku tidak menuju nol; radius nol. Di pusat, hanya koefisien $n=0$ bertahan. Ini formula Cauchy–Hadamard.
+
+**T2.** Misalkan original radius $R$. Untuk $r\lt R$, pilih $r\lt \rho\lt R$ dengan $|a_n|\rho^n\le M$. Derivative terms memenuhi
+
+```math
+|na_n(x-a)^{n-1}|
+\le \frac M\rho n(r/\rho)^{n-1}.
+```
+
+Deret kanan converge (rasio limit $r/\rho\lt 1$), sehingga M-test memberi derivative series uniform pada compact interior. Original series converge di pusat, sehingga theorem derivative uniform dari CII12 memperbolehkan termwise differentiation. Jadi radius derivative paling sedikit $R$.
+
+Sebaliknya, jika derivative series converge absolut untuk radius $S$, pada setiap $r\gt 0$ dengan $r\lt S$ berlaku $\sum_{n\ge1}n|a_n|r^{n-1}\lt \infty$. Maka $\sum_{n\ge1}|a_n|r^n\le r\sum_{n\ge1}n|a_n|r^{n-1}\lt \infty$. Original radius paling sedikit $S$. Jadi sama, termasuk radius nol atau infinity dengan interpretasi sesuai. Boundary tidak dijamin.
+
+**T3.** Definisikan $c_0=1$, $c_{n+1}=(\alpha-n)c_n/(n+1)$. Bila $\alpha$ integer nonnegatif, deret terminate dan bukti langsung; jika tidak, ratio absolute pada $x$ menuju $|x|$, sehingga radius satu. Untuk $|x|\lt 1$, termwise derivative dibenarkan. Recurrence memberi $(1+x)y'=\alpha y$ dengan $y(0)=1$. Karena $1+x\gt 0$ di interval itu, definisikan
+
+```math
+z(x)=y(x)(1+x)^{-\alpha}.
+```
+
+Aturan produk memberi $z'=(1+x)^{-\alpha-1}[(1+x)y'-\alpha y]=0$. Jadi $z$ konstan dan $z(0)=1$, maka $y(x)=(1+x)^\alpha$. Ini membuktikan representation tanpa mengasumsikan generalized binomial theorem sebelumnya.
+
+**T4.** Definisikan partial sums $s_n=\sum_{k=0}^n a_k$, dengan $s_n\to S$. Untuk $0\le r\lt 1$, summation by parts dan boundedness $s_n$ memberi
+
+```math
+\sum_{n=0}^\infty a_n r^n=(1-r)\sum_{n=0}^\infty s_n r^n.
+```
+
+Bukti partial sum: $a_n=s_n-s_{n-1}$ dengan $s_{-1}=0$, geser indeks; boundary $s_Nr^{N+1}$ menuju nol. Maka
+
+```math
+\sum_{n=0}^\infty a_nr^n-S
+=(1-r)\sum_{n=0}^\infty(s_n-S)r^n.
+```
+
+Untuk $\epsilon\gt 0$ pilih $N$ sedemikian sehingga $|s_n-S|\lt \epsilon/2$ bagi $n\ge N$. Bagian ekor absolute dibatasi $\epsilon/2(1-r)\sum_{n=N}^\infty r^n\le\epsilon/2$. Prefiks hingga, dikali $(1-r)$, menuju nol saat $r\to1^-$. Maka limit $S$. Teorema tidak menyatakan converse bahwa setiap limit radial finite mengimplikasikan endpoint series ordinary converge.
+
+#### 9. Gerbang penguasaan dan sumber
+
+Target 77/96 poin serta 17/24 setiap kelompok. Jika gagal, kembali ke convergence radius dan teorema uniform sebelum mengalikan atau mendiferensiasi deret.
+
+Kredit R6 Zegarelli Bab 13 hlm.283–304; R4 Spivak Ch20 hlm.411–441, Ch23–24 hlm.471–525 dan Ch27 pengantar radius/series hlm.555–578; R7 Courant–Robbins Supplement VIII §3 hlm.472–482. Soal dan solusi orisinal, dengan pemisahan convergence, representation, interval, Abel theorem, formal identities dan product yang dinyatakan. Fungsi kompleks penuh dan asymptotic Bernoulli/Stirling dibangun pada bab mendatang.
+
+### Bukti irasionalitas dan transendensi
+
+Kalkulus tidak hanya membantu menghitung luas atau laju perubahan. Dengan menggabungkan integral, polinomial, dan aritmetika bilangan bulat, kita dapat membuktikan sifat mendasar beberapa konstanta matematika.
+
+Kita akan membuktikan bahwa $\pi^2$ irasional dan bahwa $e$ transendental. Kedua pembuktian menggunakan strategi serupa: andaikan suatu hubungan aritmetis yang tidak mungkin, kemudian bangun suatu bilangan bulat yang harus berada terlalu dekat dengan nol.
+
+#### 1. Polinomial dengan turunan bernilai bulat dan dominasi faktorial
+
+##### Mengapa nilai bulat penting?
+
+Jika suatu bilangan $I$ adalah bilangan bulat dan memenuhi $0\lt I\lt 1$, ada kontradiksi. Tidak ada bilangan bulat di antara nol dan satu.
+
+Demikian pula, bila $I$ adalah bilangan bulat bukan nol, maka $|I|\ge1$. Jika kita membuktikan $|I|\lt 1$, asumsi yang telah digunakan harus salah.
+
+Kata *kontradiksi* berasal dari Latin *contradicere*, mengatakan sesuatu yang bertentangan. Dalam pembuktian kontradiksi, kita mengandaikan negasi dari tujuan dan menunjukkan akibat yang mustahil.
+
+##### Polinomial pembantu
+
+Untuk bilangan bulat positif $n$, definisikan
+
+```math
+f_n(x)=\frac{x^n(1-x)^n}{n!}.
+```
+
+Pada $0\lt x\lt 1$, kedua faktor positif dan lebih kecil dari satu, sehingga $0\lt f_n(x)\lt 1/n!$.
+
+Sekilas pembagi $n!$ tampak membuat turunan fungsi menjadi pecahan. Tetapi pada titik ujung tertentu justru terjadi pembatalan.
+
+Gunakan teorema binomial:
+
+```math
+f_n(x)=\frac1{n!}\sum_{j=0}^n(-1)^j\binom nj x^{n+j}.
+```
+
+Semua koefisien sebelum pembagian $n!$ adalah bilangan bulat.
+
+Jika $0\le k\lt n$, setiap suku turunan orde $k$ masih memiliki faktor $x$; jadi $f_n^{(k)}(0)=0$.
+
+Jika $n\le k\le2n$, hanya suku dengan pangkat awal tepat $k$ yang tidak hilang atau bernilai nol pada $x=0$. Oleh karena itu,
+
+```math
+f_n^{(k)}(0)=\frac{k!}{n!}(-1)^{k-n}\binom n{k-n}.
+```
+
+Karena $k\ge n$, rasio $k!/n!=(n+1)(n+2)\cdots k$ adalah bilangan bulat. Untuk $k\gt 2n$, turunan nol karena derajat polinomial $2n$.
+
+Maka $f_n^{(k)}(0)$ bilangan bulat untuk semua $k\ge0$.
+
+Selain itu, $f_n(1-x)=f_n(x)$. Diferensiasi orde $k$ memberi $(-1)^k f_n^{(k)}(1-x)=f_n^{(k)}(x)$. Substitusi $x=0$ menghasilkan
+
+```math
+f_n^{(k)}(1)=(-1)^k f_n^{(k)}(0).
+```
+
+Jadi semua turunan di ujung kanan juga bilangan bulat.
+
+Contoh: untuk $n=2$, $f_2(x)=(x^2-2x^3+x^4)/2$. Nilai turunan kedua, ketiga, dan keempat di nol adalah $1,-6,12$. Di satu, tanda turunan ketiga berbalik; yang lain tetap.
+
+##### Faktorial mengalahkan pangkat dengan basis tetap
+
+Untuk setiap konstanta $A\gt 0$,
+
+```math
+\lim_{n\to\infty}\frac{A^n}{n!}=0.
+```
+
+Buktinya: rasio suku berikut terhadap suku sekarang adalah $A/(n+1)$. Pilih indeks $N$ cukup besar sehingga $A/(n+1)\le1/2$ untuk seluruh $n\ge N$. Maka dengan pengulangan,
+
+```math
+0\le\frac{A^{N+j}}{(N+j)!}
+\le\frac{A^N}{N!}\left(\frac12\right)^j.
+```
+
+Ruas kanan menuju nol. Bilangan tetap di depan, misalnya $B\gt 0$, tidak mengubah kesimpulan.
+
+Kita juga sering membutuhkan $A^n/(n-1)!$. Rasio suku berurutan adalah $A/n$ dan bukti yang sama berlaku.
+
+Peringatan: basis $A$ harus tetap saat $n$ meningkat. Pernyataan tidak boleh diterapkan langsung pada $n^n/n!$ karena basis berubah bersama indeks.
+
+Kata *faktorial*, terkait kata *faktor*, menunjuk pada perkalian bilangan bulat berurutan $n!=1\cdot2\cdots n$. Pertumbuhan inilah yang akan memungkinkan integral positif menjadi kurang dari satu.
+
+#### 2. Pembuktian bahwa π² irasional
+
+##### Persiapan
+
+Bilangan rasional adalah hasil bagi dua bilangan bulat dengan penyebut bukan nol. Untuk membuktikan $\pi^2$ bukan bilangan rasional, andaikan sebaliknya:
+
+```math
+\pi^2=\frac ab,\qquad a,b\in\mathbb N,\quad a,b\gt 0.
+```
+
+Perhatikan bahwa membuktikan $\pi^2$ irasional juga membuktikan $\pi$ irasional. Jika $\pi$ rasional, kuadratnya pasti rasional.
+
+Gunakan polinomial $f_n(x)$ dari bagian sebelumnya. Tujuan kita adalah membangun integral positif yang nilainya harus bulat karena asumsi rasionalitas.
+
+##### Bentuk polinomial G
+
+Definisikan
+
+```math
+G(x)=b^n\sum_{k=0}^n(-1)^k\pi^{2n-2k}f_n^{(2k)}(x).
+```
+
+Ini jumlah berhingga. Dari asumsi $\pi^2=a/b$,
+
+```math
+b^n\pi^{2n-2k}=b^n(a/b)^{n-k}=a^{n-k}b^k.
+```
+
+Semua faktor ini bulat. Semua turunan $f_n^{(2k)}$ di titik 0 dan 1 juga bulat. Dengan demikian $G(0)$ dan $G(1)$ adalah bilangan bulat.
+
+Mengapa memilih jumlah turunan berselang-seling? Karena turunan kedua menggeser indeks dan memungkinkan pembatalan.
+
+Diferensiasi dua kali, lalu kalikan bentuk awal dengan $\pi^2$:
+
+```math
+G''(x)=b^n\sum_{k=0}^n(-1)^k\pi^{2n-2k}f_n^{(2k+2)}(x),
+```
+
+```math
+\pi^2G(x)=b^n\sum_{k=0}^n(-1)^k\pi^{2n-2k+2}f_n^{(2k)}(x).
+```
+
+Geser indeks pada $G''$. Setiap suku dengan turunan orde $2,4,\ldots,2n$ muncul dengan tanda berlawanan pada kedua jumlah dan saling menghapus. Turunan terakhir orde $2n+2$ adalah nol. Maka hanya suku awal orde nol yang tersisa:
+
+```math
+G''+\pi^2G=b^n\pi^{2n+2}f_n=\pi^2a^nf_n.
+```
+
+##### Membentuk turunan yang dapat diintegralkan
+
+Fungsi sinus memenuhi $(\sin \pi x)'=\pi\cos\pi x$ dan $(\cos\pi x)'=-\pi\sin\pi x$.
+
+Definisikan
+
+```math
+H(x)=G'(x)\sin(\pi x)-\pi G(x)\cos(\pi x).
+```
+
+Diferensiasi dengan aturan hasil kali:
+
+```math
+\begin{aligned}
+H'(x)&=G''(x)\sin(\pi x)+\pi G'(x)\cos(\pi x)\\
+&\quad-\pi G'(x)\cos(\pi x)+\pi^2G(x)\sin(\pi x)\\
+&=\pi^2a^nf_n(x)\sin(\pi x).
+\end{aligned}
+```
+
+Sekali lagi suku yang tidak dibutuhkan saling menghapus.
+
+Teorema dasar kalkulus memberi
+
+```math
+\pi^2a^n\int_0^1f_n(x)\sin(\pi x)\,dx=H(1)-H(0).
+```
+
+Karena $\sin0=\sin\pi=0$, $\cos0=1$, dan $\cos\pi=-1$,
+
+```math
+H(1)-H(0)=\pi G(1)+\pi G(0).
+```
+
+Bagi dengan $\pi\gt 0$. Kita telah menghasilkan bilangan bulat
+
+```math
+I_n=\pi a^n\int_0^1f_n(x)\sin(\pi x)\,dx=G(1)+G(0)\in\mathbb Z.
+```
+
+##### Integral itu positif tetapi kurang dari satu
+
+Pada $0\lt x\lt 1$, berlaku $f_n(x)\gt 0$ dan $\sin(\pi x)\gt 0$. Keduanya kontinu. Maka $I_n\gt 0$.
+
+Dari batas $f_n(x)\lt 1/n!$ dan $\sin(\pi x)\le1$,
+
+```math
+0\lt I_n\lt \frac{\pi a^n}{n!}.
+```
+
+Di sini $a$ adalah bilangan bulat tetap dari andaian rasionalitas. Dominasi faktorial menjamin terdapat $n$ cukup besar sehingga $\pi a^n/n!\lt 1$.
+
+Kita memperoleh $0\lt I_n\lt 1$ untuk bilangan bulat $I_n$. Kontradiksi.
+
+```math
+\boxed{\pi^2\notin\mathbb Q\quad\Longrightarrow\quad \pi\notin\mathbb Q.}
+```
+
+Pembuktian ini tidak memberi aproksimasi desimal $\pi$. Ia membuktikan bahwa tidak ada pecahan bilangan bulat yang tepat sama dengan $\pi^2$.
+
+Yang digunakan dari $\pi$ adalah hubungannya dengan fungsi trigonometri, terutama tanda sinus dan nilai pada nol serta $\pi$. Identitas diferensial $\sin''x=-\sin x$ memainkan peran utama dalam pembatalan.
+
+#### 3. Aproksimasi luas lingkaran dan produk Viète
+
+##### Poligon beraturan pada lingkaran satuan
+
+Ambil poligon beraturan dengan $m\ge4$ sisi yang titik-titik sudutnya berada pada lingkaran satuan. Luasnya $A_m$.
+
+Bagi poligon menjadi $m$ segitiga dari pusat lingkaran. Setiap segitiga memiliki dua sisi panjang satu dan sudut pusat $2\pi/m$.
+
+```math
+A_m=\frac m2\sin\frac{2\pi}{m}.
+```
+
+Ketika jumlah sisi digandakan, luas baru adalah
+
+```math
+A_{2m}=m\sin\frac\pi m.
+```
+
+Kita dapat menghitungnya dari $A_m$ tanpa mengevaluasi fungsi trigonometri langsung.
+
+Untuk $m\ge4$, sudut $2\pi/m$ berada dalam $(0,\pi/2]$, sehingga kosinusnya tidak negatif. Gunakan
+
+```math
+\cos\frac{2\pi}{m}=
+\sqrt{1-\left(\frac{2A_m}{m}\right)^2}.
+```
+
+Identitas setengah sudut memberi
+
+```math
+\boxed{
+A_{2m}=m\sqrt{
+\frac{1-\sqrt{1-(2A_m/m)^2}}2
+}.
+}
+```
+
+Tanda akar positif dipilih karena sudut $\pi/m$ berada dalam kuadran pertama.
+
+Mulai dari persegi yang memiliki $A_4=2$. Rumus menghasilkan $A_8=2\sqrt2$, dan kemudian
+
+```math
+A_{16}=4\sqrt{2-\sqrt2}.
+```
+
+Hasil ini mendekati $\pi$ dari bawah ketika jumlah sisi bertambah.
+
+##### Luas sebagai limit dan batas eksplisit
+
+Poligon luar beraturan yang masing-masing sisinya menyinggung lingkaran memiliki luas $B_m=m\tan(\pi/m)$. Poligon dalam berada di dalam lingkaran, poligon luar memuat lingkaran.
+
+```math
+A_m\le\pi\le B_m.
+```
+
+Selisih luar-dalam adalah
+
+```math
+B_m-A_m=m\left(\tan\frac\pi m-\sin\frac\pi m\cos\frac\pi m\right)
+=\frac{m\sin^3(\pi/m)}{\cos(\pi/m)}.
+```
+
+Karena $\sin u\le u$ untuk $u\ge0$ dan $\cos(\pi/m)\ge\sqrt2/2$ untuk $m\ge4$,
+
+```math
+0\le B_m-A_m\le\frac{\sqrt2\pi^3}{m^2}\to0.
+```
+
+Dengan demikian $A_m\to\pi$, $B_m\to\pi$.
+
+Kita juga dapat membuat batas galat dari besaran poligon yang dihitung. Dari rumus luas,
+
+```math
+B_m=\frac{A_m}{\cos^2(\pi/m)},\qquad
+\cos^2\frac\pi m=\frac{1+\sqrt{1-(2A_m/m)^2}}2.
+```
+
+Maka $A_m$ dan $B_m$ keduanya dapat dihitung dengan akar bertingkat. Pemilihan jumlah sisi yang lebih banyak memperkecil selisih batas bawah dan atas. Rumus galat tersebut tidak memerlukan penggunaan desimal $\pi$ terlebih dahulu.
+
+##### Produk Viète
+
+Misalkan $c_m=\cos(\pi/m)$, yaitu apotema poligon dalam (jarak pusat ke sisi) pada lingkaran satuan.
+
+Identitas sudut ganda memberi
+
+```math
+A_m=A_{2m}c_m.
+```
+
+Untuk $m=4,8,\ldots,2^{N+1}$, pengulangan menghasilkan
+
+```math
+\prod_{j=0}^{N-1}\cos\frac{\pi}{4\cdot2^j}
+=\frac{A_4}{A_{4\cdot2^N}}.
+```
+
+Dengan $N\to\infty$, pembilang tetap 2 dan penyebut menuju $\pi$. Jadi
+
+```math
+\boxed{\frac2\pi=\prod_{j=0}^\infty \cos\frac{\pi}{4\cdot2^j}.}
+```
+
+Produk ini dinamai menurut François Viète. Ia menjadi ekspresi $\pi$ melalui produk faktor yang dapat dihitung sebagai akar bertingkat:
+
+```math
+c_4=\frac{\sqrt2}{2},\qquad
+c_8=\sqrt{\frac{1+c_4}{2}},\qquad
+c_{16}=\sqrt{\frac{1+c_8}{2}},\quad\ldots
+```
+
+Dengan demikian produk awal, misalnya $c_4c_8$, sama dengan $2/A_{16}$, dan bukan langsung sebuah aproksimasi $\pi$ tanpa mengambil kebalikannya.
+
+Konvergensi produk telah dibuktikan melalui limit produk berhingga yang tepat. Kita tidak sekadar mengalikan rangkaian akar tanpa mendefinisikan makna produk tak hingga.
+
+#### 4. Bilangan aljabar, irasionalitas e dan pembuktian transendensi
+
+##### Arti bilangan aljabar dan transendental
+
+Bilangan real $\alpha$ disebut aljabar jika ia adalah akar sebuah polinomial tidak nol dengan koefisien bilangan bulat. Artinya terdapat $m\ge1$ serta bilangan bulat $a_0,\ldots,a_m$, $a_m\ne0$, dengan
+
+```math
+a_0+a_1\alpha+\cdots+a_m\alpha^m=0.
+```
+
+Setiap rasional $p/q$ adalah aljabar, karena memenuhi $qx-p=0$. Bilangan $\sqrt3$ aljabar karena memenuhi $x^2-3=0$, walaupun bukan rasional.
+
+Bilangan yang bukan aljabar disebut transendental. Kata *transendental* berasal dari Latin *transcendere*, melampaui; maksud matematisnya di sini adalah melampaui semua solusi persamaan polinomial bilangan bulat, bukan melampaui matematika itu sendiri.
+
+Setiap transendental irasional. Tetapi tidak setiap irasional transendental.
+
+##### Bukti sederhana bahwa e irasional
+
+Dari deret eksponensial yang pembuktiannya berasal dari sisa Taylor,
+
+```math
+e=\sum_{k=0}^\infty\frac1{k!}.
+```
+
+Andaikan $e=a/b$ dengan bilangan bulat positif $a,b$. Pilih $n\ge\max(b,2)$. Maka $n!e$ bilangan bulat karena $b$ membagi $n!$. Demikian pula $n!\sum_{k=0}^n 1/k!$ bilangan bulat.
+
+Selisih keduanya adalah
+
+```math
+T_n=n!\sum_{k=n+1}^\infty\frac1{k!}.
+```
+
+Ini positif dan, dengan menulis $k=n+j$,
+
+```math
+T_n=\sum_{j=1}^\infty
+\frac1{(n+1)(n+2)\cdots(n+j)}
+\le\sum_{j=1}^\infty\frac1{(n+1)^j}
+=\frac1n\lt 1.
+```
+
+Bilangan bulat positif kurang dari satu mustahil. Jadi $e$ irasional.
+
+Untuk membuktikan bahwa $e$ transendental, kita harus menyingkirkan persamaan setiap derajat, bukan hanya derajat satu. Kita menggunakan integral khusus dan kongruensi modulo prima.
+
+##### Strategi Hermite–Hilbert
+
+Pembuktian transendensi $e$ pertama diketahui melalui Charles Hermite (1873). Bentuk yang kita bahas adalah penyederhanaan David Hilbert sebagaimana digunakan dalam sumber R4.
+
+Andaikan $e$ aljabar, sehingga
+
+```math
+a_0+a_1e+\cdots+a_de^d=0
+```
+
+untuk bilangan bulat $a_k$ yang tidak semuanya nol, dengan $a_d\ne0$.
+
+Kita boleh mengasumsikan $a_0\ne0$. Jika suku awal nol, bagi persamaan dengan pangkat $e$ terkecil yang muncul; karena $e\gt 0$, pembagian sah dan menghasilkan hubungan baru dengan konstanta bukan nol. Derajat $d$ positif karena persamaan konstanta bukan nol tidak mungkin memiliki akar.
+
+Kita akan membangun bilangan bulat $M,M_1,\ldots,M_d$ dan galat $E_1,\ldots,E_d$ sehingga
+
+```math
+e^k M=M_k+E_k,\qquad k=1,\ldots,d.
+```
+
+Tujuan kita:
+
+- $M$ tidak habis dibagi suatu prima $p$.
+- Semua $M_k$ habis dibagi $p$.
+- $a_0$ tidak habis dibagi $p$.
+- Jumlah galat berbobot $\sum_{k=1}^d a_k E_k$ memiliki besar kurang dari satu.
+
+Maka perkalian hubungan awal dengan $M$ akan menghasilkan bilangan bulat bukan nol ditambah galat yang terlalu kecil untuk membatalkannya.
+
+##### Langkah 1: pilih polinomial pembantu
+
+Ambil prima $p\gt \max(d,|a_0|)$. Kita akan memilihnya cukup besar pada langkah akhir. Karena ada tak hingga banyak bilangan prima, pilihan dapat dilakukan setinggi yang diperlukan.
+
+Definisikan
+
+```math
+Q_p(x)=x^{p-1}\prod_{j=1}^d(x-j)^p,\qquad
+P_p(x)=\frac{Q_p(x)}{(p-1)!}.
+```
+
+Polinomial $Q_p$ memiliki koefisien bilangan bulat. Ia memiliki akar bermultiplikitas $p-1$ di nol dan akar bermultiplikitas $p$ di setiap bilangan bulat $1,\ldots,d$.
+
+Multiplikitas berarti banyaknya faktor akar yang berulang dalam polinomial. Perbedaan satu antara multiplikitas di nol dan di titik lain adalah kunci aritmetis pembuktian.
+
+##### Langkah 2: definisikan integral
+
+Gunakan identitas Gamma pada bilangan bulat nonnegatif, yang telah dibuktikan melalui integrasi parsial:
+
+```math
+\int_0^\infty x^m e^{-x}\,dx=m!,\qquad m=0,1,2,\ldots.
+```
+
+Integral konvergen absolut karena eksponensial mengalahkan setiap pangkat tetap.
+
+Definisikan
+
+```math
+\begin{aligned}
+M&=\int_0^\infty P_p(x)e^{-x}\,dx,\\
+M_k&=e^k\int_k^\infty P_p(x)e^{-x}\,dx,\\
+E_k&=e^k\int_0^k P_p(x)e^{-x}\,dx
+\quad(1\le k\le d).
+\end{aligned}
+```
+
+Semua integral terdefinisi: untuk setiap prima tetap, $P_p$ merupakan polinomial berderajat hingga.
+
+Dengan aditivitas integral pada batas potong hingga dan kemudian limit ke tak hingga,
+
+```math
+e^k M=M_k+E_k.
+```
+
+Tidak perlu membagi oleh $M$ untuk langkah selanjutnya.
+
+##### Langkah 3: M bulat dan tidak habis dibagi p
+
+Perluas bagian dalam produk:
+
+```math
+\prod_{j=1}^d(x-j)^p=\sum_{\ell=0}^{dp}C_\ell x^\ell,
+\qquad C_\ell\in\mathbb Z.
+```
+
+Suku konstantanya
+
+```math
+C_0=\prod_{j=1}^d(-j)^p=(-1)^{dp}(d!)^p.
+```
+
+Maka, menggunakan identitas Gamma pada jumlah berhingga,
+
+```math
+M=\sum_{\ell=0}^{dp}C_\ell\frac{(p-1+\ell)!}{(p-1)!}.
+```
+
+Suku $\ell=0$ tepat $C_0$. Karena $p\gt d$, tidak ada faktor $d!$ yang habis dibagi prima $p$. Maka $C_0$ tidak habis dibagi $p$.
+
+Untuk setiap $\ell\ge1$, rasio faktorial
+
+```math
+\frac{(p-1+\ell)!}{(p-1)!}=p(p+1)\cdots(p-1+\ell)
+```
+
+merupakan bilangan bulat kelipatan $p$.
+
+Jadi $M$ bulat dan $M\equiv C_0\pmod p$, dengan $C_0\not\equiv0\pmod p$. Ini membuktikan $M$ bukan nol.
+
+##### Langkah 4: M_k bulat dan habis dibagi p
+
+Substitusi $u=x-k$ pada integral untuk $M_k$:
+
+```math
+M_k=\int_0^\infty
+\frac{(u+k)^{p-1}\prod_{j=1}^d(u+k-j)^p}{(p-1)!}
+e^{-u}\,du.
+```
+
+Salah satu faktor pada produk adalah $(u+k-k)^p=u^p$. Karena seluruh faktor merupakan polinomial berkoefisien bulat, pembilang dapat diperluas sebagai jumlah berhingga $\sum_{m=p}^{(d+1)p-1}D_m u^m$ dengan $D_m\in\mathbb Z$.
+
+Tidak ada suku dengan pangkat kurang dari $p$.
+
+Oleh identitas Gamma,
+
+```math
+M_k=\sum_{m=p}^{(d+1)p-1}D_m\frac{m!}{(p-1)!}.
+```
+
+Untuk $m\ge p$, setiap rasio faktorial mengandung faktor $p$ dan merupakan bilangan bulat. Maka setiap $M_k$ bulat dan habis dibagi $p$.
+
+Langkah ini menjelaskan mengapa multiplikitas akar $p$ pada titik $k$ penting. Seandainya pangkat terkecil setelah translasi hanya $p-1$, suku pertama bisa tidak habis dibagi $p$.
+
+##### Langkah 5: bilangan bulat gabungan bukan nol
+
+Karena $p\gt |a_0|$ dan $a_0\ne0$, $p$ tidak membagi $a_0$. Prima memiliki sifat jika membagi hasil kali dua bilangan bulat, ia harus membagi sekurang-kurangnya salah satunya.
+
+Definisikan
+
+```math
+J=a_0M+\sum_{k=1}^d a_kM_k.
+```
+
+Semua suku adalah bilangan bulat. Semua suku yang melibatkan $M_k$ habis dibagi $p$, tetapi $a_0M$ tidak. Oleh karena itu $J\not\equiv0\pmod p$, sehingga $J$ adalah bilangan bulat bukan nol dan $|J|\ge1$.
+
+##### Langkah 6: galat mendekati nol secara seragam atas indeks k
+
+Tetapkan
+
+```math
+A=\max_{x\in[0,d]}\left|\prod_{j=1}^d(x-j)\right|.
+```
+
+Konstanta $A$ ada karena fungsi kontinu pada interval kompak. Ia tetap ketika $p$ berubah, karena derajat $d$ dari persamaan asumsi tetap.
+
+Pada $0\le x\le d$, berlaku $x^{p-1}\le d^{p-1}$ dan $\left|\prod_{j=1}^d(x-j)^p\right|\le A^p$. Untuk $1\le k\le d$, juga $e^k\le e^d$ dan $e^{-x}\le1$. Maka
+
+```math
+\begin{aligned}
+|E_k|&\le e^d\int_0^k
+\frac{d^{p-1}A^p}{(p-1)!}\,dx\\
+&\le \frac{e^d(dA)^p}{(p-1)!}.
+\end{aligned}
+```
+
+Batas ini berlaku **untuk setiap** $k=1,\ldots,d$, dengan konstanta yang sama. Karena $dA$ tetap, dominasi faktorial menjamin batas menuju nol saat $p\to\infty$.
+
+Ambil $C=\sum_{k=1}^d |a_k|\gt 0$. Pilih prima $p$ cukup besar sehingga selain syarat $p\gt \max(d,|a_0|)$, kita juga mempunyai
+
+```math
+C\frac{e^d(dA)^p}{(p-1)!}\lt 1.
+```
+
+Keberadaan prima tersebut dijamin oleh ketakterbatasan prima dan limit faktorial.
+
+Akibatnya
+
+```math
+\left|\sum_{k=1}^d a_kE_k\right|\lt 1.
+```
+
+##### Langkah 7: kontradiksi
+
+Kalikan persamaan polinomial yang diasumsikan dengan $M$:
+
+```math
+\begin{aligned}
+0&=a_0M+\sum_{k=1}^d a_ke^kM\\
+&=a_0M+\sum_{k=1}^d a_k(M_k+E_k)\\
+&=J+\sum_{k=1}^d a_kE_k.
+\end{aligned}
+```
+
+Maka $|J|=\left|\sum a_kE_k\right|\lt 1$. Namun $J$ bilangan bulat bukan nol, sehingga $|J|\ge1$.
+
+Kontradiksi. Oleh karena itu tidak ada polinomial bilangan bulat bukan nol yang memiliki akar $e$.
+
+```math
+\boxed{e\text{ adalah bilangan transendental}.}
+```
+
+Bukti ini lebih kuat dari bukti irasionalitas: ia menyingkirkan semua kemungkinan hubungan polinomial berhingga, tidak hanya hubungan linear.
+
+##### Mengapa integral membantu?
+
+Integral terhadap bobot $e^{-x}$ mengubah setiap monomial $x^m$ menjadi bilangan bulat $m!$. Pembagian dengan $(p-1)!$ membedakan suku pangkat $p-1$ dari suku pangkat minimal $p$ melalui kongruensi modulo $p$.
+
+Pada saat yang sama, integral galat dibatasi pada interval tetap $[0,d]$, sehingga faktorial pada penyebut mengontrol pertumbuhan pangkat pembilang. Bila ukuran interval atau derajat hubungan asumsi berubah bersama $p$, estimasi perlu diperiksa ulang.
+
+Kita dapat mengganti integral momen monomial dengan faktorial langsung, tetapi integral memberi struktur yang lebih mudah dipahami. Dari sudut epistemologi, yaitu kajian dasar pengetahuan dan pembuktiannya, istilah *elementer* dalam pembuktian tidak selalu berarti mudah. Alat kalkulus dapat memperjelas hubungan aritmetika yang rumit.
+
+Catatan batas: $\pi$ memang juga transendental (teorema Lindemann); pembuktian irasionalitas $\pi^2$ pada bab ini tidak membuktikan teorema yang lebih kuat tersebut. Bukti transendensi khusus $e$ di atas tidak dapat dipakai begitu saja pada $\pi$.
+
+#### Latihan bertahap
+
+Gunakan bilangan bulat dan kongruensi secara eksak, dan jelaskan syarat ketetapan konstanta dalam perbandingan faktorial.
+
+
+1. Hitung $f_1(x)=x(1-x)$ dan semua turunan tak nol di $x=0$.
+2. Hitung $f_2^{(2)}(0)$ dan $f_2^{(3)}(0)$.
+3. Gunakan simetri untuk menentukan $f_2^{(3)}(1)$.
+4. Untuk $n=3$, tentukan $f_3^{(3)}(0), f_3^{(4)}(0), f_3^{(5)}(0),f_3^{(6)}(0)$.
+5. Tentukan semua nilai pada soal 4 di titik $1$.
+6. Buktikan $f_n^{(k)}(0)=0$ untuk $k\lt n$ dan $k\gt 2n$.
+7. Mengapa $k!/n!$ bilangan bulat bila $k\ge n$?
+8. Buktikan $0\lt f_n(x)\lt 1/n!$ untuk $0\lt x\lt 1$.
+9. Buktikan simetri $f_n(1-x)=f_n(x)$ dan hubungan turunannya.
+10. Tentukan rasio suku berurutan $5^n/n!$ dan indeks setelah rasio pasti tidak melebihi $1/2$.
+11. Buktikan $7^n/(n-1)!\to0$.
+12. Jelaskan mengapa $n^n/n!$ tidak dapat dianalisis sebagai basis tetap; berikan batas bawah.
+13. Jika $\pi^2=a/b$, tunjukkan $b^n\pi^{2n-2k}$ bulat untuk $0\le k\le n$.
+14. Untuk $n=1$, tulis $G(x)$ secara eksplisit dengan $a,b$.
+15. Dalam soal 14, hitung $G''+\pi^2G$ dan periksa identitas.
+16. Untuk $n=2$, tulis ketiga suku $G(x)$ sebelum mengganti faktor $\pi$ dengan $a,b$.
+17. Jelaskan mengapa $G(0),G(1)$ bulat dalam andaian $\pi^2$ rasional.
+18. Diferensiasikan $H=G'\sin(\pi x)-\pi G\cos(\pi x)$.
+19. Hitung $H(1)-H(0)$.
+20. Buktikan mengapa integral $I_n$ dari bagian 2 positif, tidak hanya nonnegatif.
+21. Jelaskan bagaimana $I_n\lt \pi a^n/n!$ mengakhiri pembuktian.
+22. Apakah irasionalitas $\pi$ sendiri membuktikan irasionalitas $\pi^2$? Berikan contoh penyangkal atas implikasi umum.
+23. Hitung luas persegi beraturan dalam lingkaran satuan.
+24. Hitung luas segi delapan beraturan dari rekursi.
+25. Hitung luas poligon 16 sisi menggunakan rekursi.
+26. Hitung $B_4$ dan $B_8$ sebagai luas poligon yang menyinggung lingkaran.
+27. Buktikan $A_m/A_{2m}=\cos(\pi/m)$.
+28. Buktikan $A_m\le\pi\le B_m$ melalui inklusi geometri.
+29. Turunkan rumus $B_m/A_m=1/\cos^2(\pi/m)$.
+30. Hitung $c_8$ dalam simbol akar bertingkat dari $c_4=\sqrt2/2$.
+31. Tulis produk hingga $c_4c_8c_{16}$ sebagai rasio dua luas poligon.
+32. Mengapa produk Viète memiliki limit positif yang bukan nol?
+33. Tentukan polinomial berkoefisien bulat yang memiliki akar $7/11$.
+34. Tentukan polinomial berkoefisien bulat yang memiliki akar $\sqrt5$.
+35. Tentukan polinomial berkoefisien bulat yang memiliki akar $\sqrt[3]{2}$.
+36. Jelaskan mengapa suatu bilangan transendental pasti irasional.
+37. Berikan bilangan irasional yang tidak transendental beserta persamaannya.
+38. Hitung $3!\sum_{k=0}^3 1/k!$.
+39. Buktikan $n! \sum_{k=0}^n 1/k!$ bulat.
+40. Hitung batas atas ekor $n!\sum_{k=n+1}^\infty1/k!$ untuk $n=4$.
+41. Jika $e=a/b$, bagaimana memilih $n$ untuk menjamin $n!e$ bulat?
+42. Jika persamaan polinomial $a_2 e^2+a_3e^3=0$ diasumsikan dengan $a_2\ne0$, bagaimana menghasilkan persamaan baru dengan konstanta tak nol?
+43. Untuk $d=2$, $p=3$, tulis polinomial $Q_p(x)$ dalam bentuk faktor.
+44. Untuk soal 43, hitung koefisien konstan dari $\prod_{j=1}^d(x-j)^p$ dan periksa kongruensinya modulo $3$.
+45. Untuk $d=2$, $p=5$, hitung koefisien konstan tersebut dan kongruensinya modulo $5$.
+46. Jelaskan mengapa $\prod_{j=1}^d(u+k-j)^p$ mengandung faktor $u^p$ jika $1\le k\le d$.
+47. Mengapa $m!/(p-1)!$ habis dibagi $p$ jika $m\ge p$?
+48. Hitung $\int_0^\infty x^4e^{-x}\,dx$.
+49. Untuk $d=1,p=3$, hitung $M$ secara eksak melalui ekspansi $Q_p=x^2(x-1)^3$.
+50. Pada soal 49, hitung $M_1$ melalui translasi $u=x-1$ dan periksa divisibilitas.
+51. Buktikan bahwa jika $p\gt |a_0|$ dan $a_0\ne0$, maka $p$ tidak membagi $a_0$.
+52. Jelaskan mengapa $a_0M+\sum_{k=1}^d a_kM_k$ bukan nol dalam bukti Hermite–Hilbert.
+53. Untuk $d=2$, berikan batas kasar tetap bagi $|(x-1)(x-2)|$ pada $[0,2]$ untuk estimasi galat.
+54. Tunjukkan bahwa $e^d(dA)^p/(p-1)!$ menuju nol ketika $d,A$ tetap.
+55. Mengapa kita dapat memilih prima $p$ yang memenuhi syarat kongruensi dan syarat galat secara bersamaan?
+56. Mengapa persamaan $e^kM=M_k+E_k$ tidak membutuhkan pembagian oleh $M$?
+57. Jika kita menunjukkan $e$ irasional, apakah otomatis seluruh persamaan kuadrat berkoefisien bulat untuk $e$ mustahil? Jelaskan.
+58. Jelaskan singkat perbedaan tujuan pembuktian $\pi^2$ irasional dengan $e$ transendental.
+
+#### Pembahasan latihan
+
+1. $f_1(x)=x-x^2$. Di nol, $f'_1(0)=1$, $f''_1(0)=-2$; nilai fungsi dan turunan berikutnya nol.
+2. $f_2=(x^2-2x^3+x^4)/2$. Nilai turunan kedua $1$, ketiga $-6$.
+3. Untuk orde tiga, tanda berbalik, sehingga $f_2^{(3)}(1)=6$.
+4. $f_3(x)=(x^3-3x^4+3x^5-x^6)/6$. Turunan di nol yang diminta $1,-12,60,-120$.
+5. Kalikan masing-masing dengan $(-1)^k$. Hasil $-1,-12,-60,-120$.
+6. Jika $k\lt n$, setiap turunan masih mengandung faktor $x$ karena pangkat terendah $n$. Jika $k\gt 2n$, orde turunan melebihi derajat.
+7. Rasio itu sama dengan perkalian bilangan bulat $n+1$ hingga $k$ (perkalian kosong satu ketika $k=n$).
+8. Pada interval terbuka tersebut, $0\lt x\lt 1$ dan $0\lt 1-x\lt 1$. Kedua pangkat positif kurang dari satu, sehingga hasil kali kurang dari satu.
+9. Pergantian $x\mapsto1-x$ menukar dua faktor. Diferensiasi $k$ kali memunculkan faktor $(-1)^k$ pada ruas $f_n(1-x)$.
+10. Rasio $5/(n+1)$. Untuk $n\ge9$ rasio tidak melebihi $1/2$.
+11. Rasio suku berikut terhadap suku sekarang $7/n$. Mulai $n\ge14$ maksimal $1/2$, sehingga ekor dibatasi deret geometri menuju nol.
+12. Basis $n$ berubah bersama indeks. Karena $n!=1\cdot2\cdots n\le n^n$, rasio paling sedikit satu, sehingga tidak menuju nol.
+13. $b^n\pi^{2(n-k)}=b^n(a/b)^{n-k}=a^{n-k}b^k$.
+14. Untuk $n=1$, $G=b(\pi^2f_1-f_1'')=a(x-x^2)+2b$.
+15. $G''=-2a$ dan $\pi^2(2b)=2a$. Jumlahnya $\pi^2a(x-x^2)$, yaitu $\pi^2a f_1(x)$.
+16. $G=b^2(\pi^4f_2-\pi^2f_2''+f_2^{(4)})$.
+17. Koefisien setelah asumsi rasional adalah bilangan bulat dan semua turunan polinomial di kedua ujung juga bulat. Jumlah berhingga produk bilangan bulat tetap bulat.
+18. Aturan hasil kali memberi $H'=(G''+\pi^2G)\sin(\pi x)$ setelah dua suku $\pi G'\cos(\pi x)$ saling menghapus.
+19. Nilai sinus pada kedua ujung nol, nilai kosinus masing-masing $-1$ dan $1$. Hasil $\pi[G(1)+G(0)]$.
+20. Integran kontinu dan positif pada setiap titik interior, dan faktor $\pi a^n\gt 0$. Maka integral mempunyai kontribusi positif dari setiap interval tertutup kecil di interior.
+21. Faktorial mengalahkan pangkat $a^n$ yang basisnya tetap. Untuk $n$ besar, batas atas kurang dari satu, sehingga bilangan bulat $I_n$ harus positif tetapi kurang dari satu, mustahil.
+22. Tidak. Misalnya $\sqrt2$ irasional tetapi kuadratnya $2$ rasional.
+23. Empat segitiga dengan luas $1/2$ masing-masing, sehingga $A_4=2$.
+24. $A_8=4\sqrt{(1-\sqrt{1-(2\cdot2/4)^2})/2}=2\sqrt2$.
+25. $A_{16}=8\sqrt{(1-\sqrt{1-(2\cdot2\sqrt2/8)^2})/2}=4\sqrt{2-\sqrt2}$.
+26. $B_4=4\tan(\pi/4)=4$. Untuk segi delapan, $\tan(\pi/8)=\sqrt2-1$, sehingga $B_8=8(\sqrt2-1)$.
+27. $A_m=(m/2)\sin(2\pi/m)=m\sin(\pi/m)\cos(\pi/m)=A_{2m}\cos(\pi/m)$.
+28. Daerah poligon dalam merupakan bagian cakram satuan, sementara cakram merupakan bagian dari poligon luar. Luas menghormati inklusi, sehingga batas berlaku.
+29. $B_m=m\sin(\pi/m)/\cos(\pi/m)$ dan $A_m=m\sin(\pi/m)\cos(\pi/m)$. Ambil rasio kedua rumus.
+30. $c_8=\sqrt{(1+\sqrt2/2)/2}=\sqrt{2+\sqrt2}/2$.
+31. $c_4c_8c_{16}=(A_4/A_8)(A_8/A_{16})(A_{16}/A_{32})=2/A_{32}$.
+32. Produk hingga $2/A_{4\cdot2^N}$; luas penyebut menuju $\pi\gt 0$, sehingga limit $2/\pi\gt 0$.
+33. $11x-7$.
+34. $x^2-5$.
+35. $x^3-2$.
+36. Semua rasional $a/b$ memenuhi polinomial linear bukan nol $bx-a$. Maka transendental (tidak memenuhi polinomial demikian) tidak rasional.
+37. Misalnya $\sqrt2$, yang memenuhi $x^2-2=0$ dan terbukti irasional dengan pertimbangan paritas.
+38. $6(1+1+1/2+1/6)=16$.
+39. Setiap suku $n!/k!$ untuk $0\le k\le n$ adalah perkalian bilangan bulat (atau satu jika $k=n$). Jumlahnya bulat.
+40. Batas paling banyak $1/n=1/4$.
+41. Pilih $n\ge\max(b,2)$ agar $b$ membagi $n!$ dan batas ekor kurang dari satu.
+42. Bagi dengan $e^2\ne0$; persamaan menjadi $a_2+a_3e=0$, dengan konstanta bukan nol.
+43. $Q_p(x)=x^2(x-1)^3(x-2)^3$.
+44. $C_0=(-1)^3(-2)^3=8$, kongruen $2$ modulo $3$.
+45. $C_0=(-1)^5(-2)^5=32$, kongruen $2$ modulo $5$.
+46. Pada faktor $j=k$, suku $u+k-j=u$; pangkat $p$ memberi faktor $u^p$. Faktor lain polinomial sehingga tidak menghapus pembagi tersebut.
+47. Rasio sama dengan $p(p+1)\cdots m$, jelas mengandung faktor $p$.
+48. Identitas Gamma memberi $4!=24$.
+49. Dengan $(p-1)!=2$, $Q_p=x^5-3x^4+3x^3-x^2$. Maka $M=(5!-3\cdot4!+3\cdot3!-2!)/2=(120-72+18-2)/2=32$, tidak habis dibagi 3.
+50. Translasi memberi $(u+1)^2u^3=u^5+2u^4+u^3$. Maka $M_1=(5!+2\cdot4!+3!)/2=(120+48+6)/2=87$, habis dibagi 3.
+51. Jika prima $p$ membagi bilangan bulat bukan nol $a_0$, maka $|a_0|\ge p$. Hal itu bertentangan dengan pilihan $p\gt |a_0|$.
+52. Semua $M_k$ habis dibagi $p$, tetapi $a_0M$ tidak karena prima $p$ tidak membagi kedua faktornya. Jumlah kongruen dengan $a_0M$ yang bukan nol modulo $p$.
+53. Untuk $x\in[0,2]$, $|x-1|\le1$ dan $|x-2|\le2$, sehingga batas atas $2$. Konstanta ini tidak bergantung pada prima.
+54. Jika $dA\gt 0$, rasio suku berikut terhadap suku saat ini (ketika indeks bulat bertambah satu) ialah $dA/p$, yang akhirnya paling banyak $1/2$. Jika $dA=0$, suku nol. Faktor $e^d$ tetap.
+55. Limit galat memberi ambang ukuran indeks yang berlaku bagi semua bilangan bulat cukup besar. Bilangan prima tak terbatas, sehingga ada prima melebihi ambang itu dan melebihi $d,|a_0|$ sekaligus.
+56. Persamaan berasal dari aditivitas integral dan perkalian $e^k$, tanpa membentuk hasil bagi sama sekali.
+57. Tidak. Bilangan irasional seperti $\sqrt2$ memenuhi persamaan kuadrat berkoefisien bulat. Untuk menyingkirkan semua derajat diperlukan pembuktian transendensi.
+58. Bukti $\pi^2$ menyingkirkan satu hubungan rasional (linear terhadap $\pi^2$); bukti $e$ menyingkirkan seluruh hubungan polinomial bukan nol dengan koefisien bulat, semua derajat.
+
+#### Evaluasi mandiri
+
+Setiap soal bernilai empat poin. Untuk bukti integral yang mengarah ke kontradiksi, bedakan secara jelas langkah aritmetis dari langkah analitis.
+
+1. Untuk polinomial $f_n(x)=x^n(1-x)^n/n!$, buktikan semua turunannya di nol dan satu adalah bilangan bulat.
+2. Buktikan $C^n/n!\to0$ untuk setiap $C\gt 0$ dengan suatu batas geometri eksplisit.
+3. Dengan andaian $\pi^2=a/b$, turunkan identitas $G''+\pi^2G=\pi^2a^nf_n$ menggunakan pembatalan suku berindeks.
+4. Lanjutkan soal 3 hingga memperoleh bilangan bulat positif kurang dari satu melalui integral. Jelaskan mengapa hal ini membuktikan irasionalitas $\pi^2$.
+5. Turunkan rumus rekursi $A_{2m}$ dari $A_m$, lalu buktikan produk Viète melalui rasio luas.
+6. Buktikan e irasional dengan menggunakan jumlah deret eksponensial yang dipotong setelah orde $n$.
+7. Dalam bukti transendensi $e$, jelaskan mengapa diasumsikan $a_0\ne0$ dan mengapa prima $p$ harus dipilih lebih besar dari $d$ dan $|a_0|$.
+8. Buktikan bahwa integral $M$ bulat serta tidak habis dibagi $p$, sedangkan integral translasi $M_k$ bulat dan habis dibagi $p$.
+9. Turunkan batas seragam atas $|E_k|$ yang menuju nol ketika prima $p$ meningkat.
+10. Gabungkan hubungan polinomial yang diasumsikan dengan $M,M_k,E_k$ untuk mencapai kontradiksi, dan nyatakan secara tepat apa yang dibuktikan.
+
+#### Pembahasan evaluasi
+
+**1.** Ekspansi binomial memberi $f_n(x)=\sum_{j=0}^n (-1)^j\binom nj x^{n+j}/n!$. Untuk $n\le k\le2n$, nilai turunan ke-$k$ di nol adalah $(-1)^{k-n}\binom n{k-n}k!/n!$, suatu bilangan bulat. Di luar rentang itu, nilai turunannya di nol nol. Simetri $f_n(1-x)=f_n(x)$ memberi $f_n^{(k)}(1)=(-1)^k f_n^{(k)}(0)$, sehingga seluruh nilai di satu juga bulat.
+
+**2.** Pilih bilangan bulat $N$ sehingga $C/(n+1)\le1/2$ untuk $n\ge N$. Karena rasio suku $C^{n+1}/(n+1)!$ terhadap $C^n/n!$ adalah $C/(n+1)$, iterasi memberi
+
+```math
+0\le C^{N+j}/(N+j)!\le (C^N/N!)2^{-j}\to0.
+```
+
+**3.** Definisikan $G=b^n\sum_{k=0}^n(-1)^k\pi^{2n-2k} f_n^{(2k)}$. Pada $G''$, indeks turunan meningkat dua. Setelah penyesuaian indeks, semua suku turunan orde 2 sampai $2n$ saling membatalkan dengan suku dari $\pi^2G$. Turunan orde $2n+2$ nol. Suku awal yang tersisa adalah $b^n\pi^{2n+2}f_n$, dan dengan $\pi^2=a/b$ nilainya $\pi^2a^nf_n$.
+
+**4.** Definisikan $H=G'\sin(\pi x)-\pi G\cos(\pi x)$. Diferensiasi memberikan $H'=(G''+\pi^2G)\sin(\pi x)=\pi^2a^nf_n\sin(\pi x)$. Integrasi pada $[0,1]$ dan nilai trig di ujung memberi
+
+```math
+\pi a^n\int_0^1 f_n(x)\sin(\pi x)\,dx=G(1)+G(0).
+```
+
+Ruas kanan bulat karena semua koefisien $G$ setelah asumsi rasional adalah $a^{n-k}b^k$ dan nilai turunannya bulat. Ruas kiri positif karena integran positif di interior, dan kurang dari $\pi a^n/n!$, yang akhirnya kurang dari satu. Kontradiksi membuktikan $\pi^2$ tidak rasional.
+
+**5.** $A_m=m\sin(2\pi/m)/2$. Untuk $m\ge4$, kosinus sudut pusat tidak negatif, sehingga $\cos(2\pi/m)=\sqrt{1-(2A_m/m)^2}$. Identitas setengah sudut memberi
+
+```math
+A_{2m}=m\sqrt{\frac{1-\sqrt{1-(2A_m/m)^2}}2}.
+```
+
+Selain itu $A_m=A_{2m}\cos(\pi/m)$. Produk berturut-turut dari $m=4$ sampai $m=4\cdot2^{N-1}$ memberikan $A_4/A_{4\cdot2^N}$. Limit luas poligon dalam adalah luas lingkaran $\pi$, dibuktikan dengan batas poligon luar. Jadi produk menuju $2/\pi$.
+
+**6.** Andaikan $e=a/b$. Pilih $n\ge\max(b,2)$. Maka $n!e$ bulat dan $n!\sum_{k=0}^n1/k!$ bulat. Selisihnya $T_n=n!\sum_{k=n+1}^\infty1/k!$ positif, dan
+
+```math
+T_n\le\sum_{j=1}^\infty(n+1)^{-j}=1/n\lt 1.
+```
+
+Bilangan bulat positif kurang dari satu mustahil.
+
+**7.** Jika konstanta nol, keluarkan faktor pangkat terendah $e^k$ yang bukan nol; $e\gt 0$ sehingga pembagian sah. Kini konstanta $a_0\ne0$. Prima $p\gt d$ menjamin $p$ tidak membagi $d!$. Prima $p\gt |a_0|$ menjamin $p$ tidak membagi $a_0$. Ketakterbatasan prima menjamin pilihan cukup besar untuk keduanya dan untuk galat.
+
+**8.** Definisikan $P_p(x)=x^{p-1}\prod_{j=1}^d(x-j)^p/(p-1)!$. Ekspansi produk memberi koefisien konstan $C_0=(-1)^{dp}(d!)^p$, yang tidak habis dibagi $p$ karena $p\gt d$. Integrasi monomial dengan bobot eksponensial memberi $M=\sum_\ell C_\ell(p-1+\ell)!/(p-1)!$. Semua suku bulat, dan untuk $\ell\ge1$ rasio mengandung faktor $p$. Maka $M\equiv C_0\not\equiv0\pmod p$.
+
+Untuk $M_k$, substitusi $u=x-k$ memberikan pembilang $(u+k)^{p-1}\prod_{j=1}^d(u+k-j)^p$, dengan faktor $u^p$. Semua monomial memiliki pangkat $m\ge p$. Integrasinya memberi rasio $m!/(p-1)!$ yang bulat dan habis dibagi $p$. Maka $M_k$ kelipatan $p$.
+
+**9.** Tetapkan $A=\max_{[0,d]}|\prod_{j=1}^d(x-j)|$, yang tetap saat $p$ bervariasi. Pada interval itu, $x^{p-1}\le d^{p-1}$, besar produk pangkat tidak melebihi $A^p$, dan $e^{-x}\le1$. Karena $e^k\le e^d$ dan panjang interval integral $[0,k]$ tidak melebihi $d$, diperoleh
+
+```math
+|E_k|\le e^d(dA)^p/(p-1)!.
+```
+
+Batas seragam dalam $k$ ini menuju nol oleh dominasi faktorial.
+
+**10.** Hubungan asumsi $a_0+\sum_{k=1}^d a_ke^k=0$, dikalikan $M$, menggunakan $e^kM=M_k+E_k$, memberi
+
+```math
+J+\sum_{k=1}^d a_kE_k=0,\qquad
+J=a_0M+\sum_{k=1}^d a_kM_k.
+```
+
+Bilangan $J$ bulat dan bukan nol modulo $p$, sehingga $|J|\ge1$. Pilih prima cukup besar agar $\sum|a_k|e^d(dA)^p/(p-1)!\lt 1$. Maka $|J|=|\sum a_kE_k|\lt 1$, kontradiksi. Karena hubungan asumsi adalah polinomial bukan nol dengan derajat sebarang, kesimpulan bahwa $e$ transendental terbukti.
+
+##### Kriteria penguasaan
+
+Target minimal $32/40$. Soal 1–4 menguji cara turunan polinomial menjadi bilangan bulat melalui batas integral. Soal 6–10 memeriksa pemilihan prima, translasi, serta kontrol galat yang diperlukan untuk transendensi. Ulangi bukti secara terpisah sebelum mencoba menghafal formulanya.
+
+#### Referensi dan audit cakupan
+
+R4 Michael Spivak, *Calculus*, edisi keempat (2008), Bab 16 hlm. 324–329, untuk polinomial pembantu dan irasionalitas $\pi^2$, rekursi luas poligon dan produk Viète; Bab 21 hlm. 442–447 untuk pembuktian transendensi $e$ tipe Hermite–Hilbert dan konteks bilangan aljabar, irasional dan transendental.
+
+Identitas Gamma telah dibangun pada bagian integral tak wajar sebelumnya (R4 Bab 19). Semua contoh dan latihan disusun baru. Estimasi galat diperjelas dengan batas interval tetap, pemakaian prima dan pembatalan turunan. Ketaksamaan Liouville, contoh bilangan transendental melalui pendekatan rasional ekstrem, serta ketakterhitungan himpunan bilangan akan dibahas pada bagian berikutnya.
+
+### 14.1 B. Tak terhitung, transendensi dan batas penalaran asimtotik
+
+Kalkulus membantu kita bukan hanya menghitung fungsi, tetapi juga membuktikan pernyataan tentang banyaknya bilangan dan titik khusus suatu fungsi. Dalam bagian ini kita menggunakan pengurutan, limit, Teorema Nilai Rata-Rata, dan integral untuk mempelajari beberapa hasil yang menghubungkan analisis dan teori bilangan.
+
+Bagian terakhir sengaja memisahkan **pembuktian** dari **heuristik**. Suatu argumen asimtotik dapat memberi tebakan yang tepat, tetapi tidak otomatis menjadi bukti.
+
+**Prasyarat:** himpunan dan fungsi, bilangan bulat dan faktorisasi prima, polinom, desimal, supremum/infimum, limit, kontinuitas, konveksitas, turunan satu sisi, integral dan deret.
+
+**Rujukan:** R4, Michael Spivak, *Calculus*, Bab 21 hlm. 442–451, khususnya latihan 1–8 hlm. 448–451. R7, Richard Courant dan Herbert Robbins, VIII Supplement §4 hlm. 482–486 (audit visual tim terhadap sumber lengkap), mengenai heuristik distribusi bilangan prima. Contoh, pembuktian tambahan dan latihan disusun sendiri. Pembuktian transendensi $e$ pada bagian sebelumnya berbeda dari pembuktian eksistensi umum bilangan transendental di sini. Teorema bilangan prima dinyatakan tanpa berpura-pura memberikan pembuktian lengkapnya.
+
+#### CII14.05 — Keterhitungan, bilangan aljabar dan diagonal Cantor
+
+##### Memahami arti "terhitung"
+
+*Countable* berarti dapat dihitung atau didaftar. Dalam matematika, dua himpunan memiliki kardinalitas sama jika ada bijeksi di antaranya, yakni pasangan satu-satu yang mencakup seluruh kedua himpunan.
+
+Himpunan $A$ disebut **terhitung** dalam arti luas jika berhingga atau dapat didaftar dengan bilangan asli. Dalam kasus tak berhingga terhitung, ada bijeksi dari $\mathbb N=\{1,2,\ldots\}$ ke $A$.
+
+Beberapa buku menggunakan "countable" hanya untuk himpunan tak berhingga terhitung. Di sini konvensinya mencakup himpunan berhingga. Jika daftar memiliki pengulangan, kita dapat menghapus kemunculan setelah kemunculan pertama; selama himpunan yang didaftar tak berhingga, proses menghasilkan daftar tanpa pengulangan.
+
+Himpunan bilangan genap positif $\{2,4,6,\ldots\}$ sama kardinalitasnya dengan $\mathbb N$, sebab $n\mapsto2n$ bijektif. Ini contoh bahwa pada himpunan tak berhingga, subset sejati dapat mempunyai kardinalitas sama dengan himpunan awal.
+
+##### Daftar dua dimensi dan gabungan
+
+Bilangan bulat dapat didaftar $0,1,-1,2,-2,\ldots$. Pasangan bilangan asli dapat didaftar melalui diagonal $i+j$:
+
+- diagonal 2: $(1,1)$;
+- diagonal 3: $(1,2),(2,1)$;
+- diagonal 4: $(1,3),(2,2),(3,1)$;
+- dan seterusnya.
+
+Setiap diagonal berhingga dan setiap pasangan muncul di diagonal tertentu. Maka $\mathbb N^2$ terhitung.
+
+Karena bilangan bulat dapat dipasangkan dengan indeks alami, $\mathbb Z^2$ juga terhitung. Dengan induksi, semua tupel berhingga dari himpunan terhitung adalah terhitung: anggap tupel panjang $k$ telah dapat didaftar, lalu pasangkan indeks tupel itu dengan satu indeks tambahan.
+
+Teorema lain: gabungan terhitung dari himpunan terhitung juga terhitung. Jika $A_1,A_2,\ldots$ masing-masing memiliki daftar (himpunan kosong dapat dilewati, himpunan berhingga dapat diulang atau dihentikan), tuliskan elemen ke-$j$ dari $A_i$ pada posisi $(i,j)$. Baca tabel melalui diagonal dan hapus pengulangan. Setiap elemen gabungan muncul di suatu posisi berhingga.
+
+Bilangan rasional dapat didaftar dengan pasangan $(p,q)\in\mathbb Z\times\mathbb N$ melalui $p/q$. Pengulangan seperti $1/2=2/4$ tidak menjadi masalah. Karena $\mathbb Q$ tak berhingga, ini menunjukkan $\mathbb Q$ terhitung.
+
+Himpunan rasional rapat di real: setiap interval terbuka memuat bilangan rasional. Namun kerapatan bukan ukuran kardinalitas. Himpunan yang rapat dapat tetap terhitung.
+
+##### Bilangan aljabar
+
+Bilangan real $\alpha$ disebut aljabar jika terdapat polinom tidak nol dengan koefisien bilangan bulat sehingga $P(\alpha)=0$. Kita dapat memakai koefisien rasional secara ekuivalen: kalikan dengan kelipatan bersama penyebut untuk membuat koefisien bulat.
+
+Bilangan rasional semuanya aljabar, sebab $p/q$ adalah akar $qx-p$. Bilangan irasional $\sqrt2$ juga aljabar karena memenuhi $x^2-2=0$. Tidak semua irasional transendental.
+
+Jika $\alpha$ aljabar dan $\beta^2=\alpha$, maka $P(\beta^2)=0$; polinom $P(x^2)$ tidak nol. Jadi akar kuadrat real dari bilangan aljabar nonnegatif adalah aljabar.
+
+Jika $r$ rasional, maka $\alpha+r$ adalah akar $P(x-r)$. Bersihkan penyebut koefisien. Jika $r\ne0$, $r\alpha$ akar $P(x/r)$. Jika $r=0$, hasil nol aljabar. Ini menyelesaikan kasus operasi khusus dalam R4 latihan 1.
+
+Contoh gabungan akar: $u=\sqrt5+\sqrt2$. Kuadratnya $u^2=7+2\sqrt{10}$, sehingga $(u^2-7)^2=40$. Maka
+
+```math
+u^4-14u^2+9=0.
+```
+
+Jadi $u$ aljabar. Polinom tersebut juga mempunyai akar lain; untuk menunjukkan suatu bilangan aljabar kita hanya membutuhkan satu polinom tak nol yang mengandungnya sebagai akar, bukan polinom yang mengisolasinya secara unik.
+
+##### Bilangan aljabar terhitung
+
+Untuk derajat tetap $d\ge1$, polinom bulat
+
+```math
+P(x)=a_dx^d+a_{d-1}x^{d-1}+\cdots+a_0,\quad a_d\ne0
+```
+
+ditentukan oleh satu tupel $(a_0,\ldots,a_d)\in\mathbb Z^{d+1}$. Semua tupel itu terhitung. Setiap polinom tidak nol derajat $d$ mempunyai paling banyak $d$ akar real berbeda, dari teorema faktor.
+
+Jadi gabungan akar-akar semua polinom derajat $d$ terhitung (gabungan terhitung dari himpunan berhingga). Gabungkan atas seluruh $d=1,2,\ldots$. Himpunan bilangan aljabar real terhitung.
+
+##### Diagonal Cantor dan ambiguitas desimal
+
+Georg Cantor menunjukkan bahwa semua bilangan real di $(0,1)$ tidak dapat didaftar sebagai satu barisan. Kita gunakan representasi desimal kanonis: pilih ekspansi yang tidak berakhir dengan deretan angka 9 tak berhingga. Sebagai contoh, $0.5000\ldots$ dipakai, bukan $0.4999\ldots$.
+
+Mengapa peringatan ini penting? Karena dua string desimal berbeda dapat mewakili bilangan sama jika terjadi tepat kasus 0 berulang versus 9 berulang. Secara singkat, jika dua ekspansi pertama berbeda pada posisi $k$, selisih kontribusi digit awal minimal $10^{-k}$, sedangkan seluruh ekor setelahnya maksimal
+
+```math
+\sum_{j=k+1}^\infty9\cdot10^{-j}=10^{-k}.
+```
+
+Kesamaan hanya mungkin bila selisih digit awal tepat satu dan ekor berlawanan adalah seluruh nol versus seluruh sembilan. Dengan konvensi kanonis ini, ekspansi desimal unik.
+
+Andaikan seluruh real di $(0,1)$ dapat didaftar:
+
+```math
+r_1=0.d_{11}d_{12}d_{13}\ldots,\qquad
+r_2=0.d_{21}d_{22}d_{23}\ldots,\qquad\ldots
+```
+
+Buat bilangan baru $b=0.b_1b_2b_3\ldots$ dengan
+
+```math
+b_n=
+\begin{cases}
+2,&d_{nn}\ne2,\\
+7,&d_{nn}=2.
+\end{cases}
+```
+
+Semua digit baru 2 atau 7, sehingga desimalnya kanonis, nilainya di dalam $(0,1)$, dan pada digit ke-$n$ ia berbeda dari $r_n$. Dengan keunikan desimal kanonis, $b\ne r_n$ untuk setiap $n$. Daftar yang diasumsikan lengkap ternyata kehilangan satu anggota. Kontradiksi.
+
+Maka $(0,1)$, dan akibatnya $\mathbb R$, tidak terhitung.
+
+##### Kesimpulan transendensi umum
+
+Bilangan real yang bukan aljabar disebut transendental, dari Latin *transcendere*, melampaui. Jika himpunan transendental terhitung, gabungannya dengan himpunan aljabar juga terhitung; gabungan itu adalah seluruh real, kontradiksi.
+
+Maka himpunan transendental tidak terhitung. Pernyataan ini lebih kuat daripada menunjukkan sekadar ada satu bilangan transendental.
+
+Ini belum memberi contoh desimal tertentu yang pasti transendental. Di bagian berikut, kita konstruksikan salah satunya melalui aproksimasi rasional yang terlalu baik untuk bilangan aljabar.
+
+#### CII14.06 — Ketaksamaan Liouville dan bilangan transendental eksplisit
+
+Joseph Liouville menemukan cara membuktikan bahwa bilangan tertentu bukan aljabar dengan membandingkan seberapa dekat bilangan itu terhadap rasional.
+
+##### Memilih polinom berderajat minimal
+
+Andaikan $\alpha$ aljabar irasional. Di antara semua polinom bulat tidak nol yang memiliki akar $\alpha$, pilih satu dengan derajat terkecil $d$. Karena akar polinom linear bulat pasti rasional, $d\ge2$.
+
+Polinom $P$ minimal tersebut tidak bisa memiliki akar rasional $p/q$ dengan $q\gt 0$.
+
+Bukti: jika $P(p/q)=0$, teorema faktor dalam $\mathbb Q[x]$ memberi $P(x)=(x-p/q)Q(x)$ dengan $Q$ polinom rasional derajat $d-1$. Karena $\alpha\ne p/q$, maka $Q(\alpha)=0$. Kalikan $Q$ dengan penyebut bersama koefisiennya; muncul polinom bulat tak nol derajat lebih kecil yang mengandung $\alpha$ sebagai akar. Ini bertentangan dengan pemilihan minimal.
+
+Dengan demikian, $P(p/q)\ne0$ untuk setiap rasional.
+
+##### Batas penyebut dan Teorema Nilai Rata-Rata
+
+Tulis
+
+```math
+P(x)=\sum_{j=0}^d a_jx^j,\qquad a_j\in\mathbb Z.
+```
+
+Untuk $p/q$ rasional, $q\gt 0$,
+
+```math
+q^dP(p/q)=\sum_{j=0}^d a_jp^j q^{d-j}.
+```
+
+Ruas kanan adalah bilangan bulat **tak nol**, sehingga nilai absolutnya paling sedikit satu. Jadi
+
+```math
+|P(p/q)|\ge\frac1{q^d}.
+```
+
+Pada interval tertutup $[\alpha-1,\alpha+1]$, turunan polinom kontinu dan terbatas. Pilih
+
+```math
+M=\max\left(1,\sup_{|x-\alpha|\le1}|P'(x)|\right).
+```
+
+Jika $|\alpha-p/q|\lt 1$, Teorema Nilai Rata-Rata memberi
+
+```math
+|P(p/q)-P(\alpha)|\le M|\alpha-p/q|.
+```
+
+Karena $P(\alpha)=0$, gabungkan kedua ketaksamaan:
+
+```math
+|\alpha-p/q|\ge\frac{1}{M q^d}.
+```
+
+Jika $|\alpha-p/q|\ge1$, ketaksamaan yang sama pun benar karena $M,q\ge1$. Maka untuk konstanta $C=1/M\gt 0$ yang hanya bergantung pada $\alpha$ dan pilihan polinom minimal,
+
+```math
+\boxed{|\alpha-p/q|\ge\frac C{q^d}
+\quad\text{bagi semua }p\in\mathbb Z,\ q\in\mathbb N.}
+```
+
+Ini versi ketaksamaan Liouville. Tanda tak ketat cukup bagi semua argumentasi. Jika ingin bentuk ketat seperti pada beberapa sumber, kecilkan konstanta menjadi $C/2$.
+
+Sifat "minimal" dipakai untuk memastikan pembilang bulat tadi tidak nol. Tanpanya, suatu polinom berakar $\alpha$ juga dapat memiliki akar rasional dan batas tersebut gagal pada akar rasional itu.
+
+##### Bilangan desimal dengan jeda faktorial
+
+Definisikan
+
+```math
+\lambda=\sum_{k=1}^\infty10^{-k!}.
+```
+
+Digit 1 muncul pada posisi $1!,2!,3!,4!,\ldots$ sesudah koma, yang berbeda satu sama lain karena kita mulai $k=1$. Digit lain nol. Deret positif ini konvergen, dibatasi oleh $\sum_{j=1}^\infty10^{-j}$.
+
+Ambil pemotongan
+
+```math
+\lambda_N=\sum_{k=1}^N10^{-k!}
+=\frac{p_N}{q_N},\qquad q_N=10^{N!}.
+```
+
+Pembilang bulat, karena setiap $k!\le N!$. Tidak perlu menyederhanakan pecahan agar batas Liouville berlaku; bukti tadi berlaku untuk penyebut positif apa pun, termasuk jika pecahan belum tereduksi.
+
+Ekor positif dan jarak eksponen meningkat. Karena $\{k!:k\gt N\}$ adalah subset bilangan bulat $\ge(N+1)!$,
+
+```math
+0\lt \lambda-\lambda_N
+\le\sum_{j=(N+1)!}^\infty10^{-j}
+=\frac{10}{9}10^{-(N+1)!}
+\lt 2q_N^{-(N+1)}.
+```
+
+Jarak menuju pemotongan mengecil jauh lebih cepat daripada satu pangkat tetap dari penyebut.
+
+##### Buktikan irasional terlebih dahulu
+
+Jika $\lambda=p/q$ rasional dengan $q\gt 0$, maka $\lambda\ne p_N/q_N$ karena ekor positif. Selisih kedua pecahan adalah bilangan bulat tidak nol dibagi $qq_N$, sehingga
+
+```math
+|\lambda-\lambda_N|\ge\frac1{qq_N}.
+```
+
+Di sisi lain batas ekor memberi $|\lambda-\lambda_N|\lt 2/q_N^{N+1}$. Gabungkan:
+
+```math
+q_N^N\lt 2q.
+```
+
+Ini mustahil bagi $N$ cukup besar karena $q_N=10^{N!}$ tumbuh tanpa batas. Maka $\lambda$ irasional.
+
+##### Buktikan transendensi
+
+Andaikan $\lambda$ aljabar. Karena irasional, terdapat $d$ dan $C\gt 0$ dari ketaksamaan Liouville. Untuk semua $N$,
+
+```math
+\frac C{q_N^d}\le|\lambda-\lambda_N|
+\lt \frac2{q_N^{N+1}}.
+```
+
+Maka $C\lt 2/q_N^{N+1-d}$. Jika $N\ge d$, pangkat di penyebut positif. Ruas kanan menuju nol ketika $N\to\infty$, bertentangan dengan $C\gt 0$. Jadi $\lambda$ transendental.
+
+Konstruksi ini dapat diulang menggunakan basis bilangan bulat $b\ge2$ dan eksponen yang tumbuh lebih cepat dari perkalian dengan konstanta tetap. Namun setiap konstruksi memerlukan pemeriksaan ekor dan irasionalitas.
+
+##### Batas cakupan
+
+Ketaksamaan Liouville membuktikan transendensi bilangan dengan aproksimasi rasional luar biasa kuat. Ia tidak membuktikan transendensi setiap bilangan irasional, tidak otomatis membuktikan transendensi $\pi$ atau $e$, dan bukan metode universal. Pembuktian transendensi $\pi$ atau hasil lain memerlukan teori tambahan.
+
+#### CII14.07 — Keterhitungan titik diskontinu, konveks dan ekstrem lokal
+
+##### Fungsi monoton dan lompatan
+
+Misalkan $f$ tak menurun pada interval tertutup $[a,b]$. Bagi titik interior $x$, definisikan
+
+```math
+f(x^-)=\sup_{a\le t\lt x}f(t),\qquad
+f(x^+)=\inf_{x\lt t\le b}f(t).
+```
+
+Dari monotonicitas, kedua besaran berhingga dan merupakan limit kiri serta kanan yang sesungguhnya. Ketaksamaan
+
+```math
+f(x^-)\le f(x)\le f(x^+)
+```
+
+menyatakan bahwa jika kedua limit sisi sama, nilai fungsi juga sama dan fungsi kontinu di $x$.
+
+Definisikan ukuran lompatan $J(x)=f(x^+)-f(x^-)\ge0$. Fungsi tidak kontinu pada titik interior tepat bila $J(x)\gt 0$.
+
+Untuk $\varepsilon\gt 0$, pertimbangkan titik dengan $J(x)\gt \varepsilon$. Jika ada $m$ titik berbeda $x_1\lt \cdots\lt x_m$, monotonicitas memberi $f(x_i^+)\le f(x_{i+1}^-)$ bagi setiap pasangan berturutan. Jumlah lompatan tidak melampaui perubahan seluruh fungsi:
+
+```math
+\sum_{i=1}^m J(x_i)\le f(b)-f(a).
+```
+
+Namun ruas kiri $\gt m\varepsilon$, sehingga $m\lt (f(b)-f(a))/\varepsilon$. Jadi hanya berhingga banyak titik yang melompat lebih dari toleransi tersebut.
+
+Setiap lompatan positif melebihi $1/n$ untuk suatu bilangan asli $n$. Himpunan titik diskontinu interior adalah gabungan terhitung dari himpunan berhingga
+
+```math
+\bigcup_{n=1}^\infty\{x:J(x)\gt 1/n\}.
+```
+
+Maka terhitung. Dua titik ujung dapat dimasukkan terpisah tanpa mengubah keterhitungan. Pada interval terbuka atau tak berbatas, selimuti dengan gabungan terhitung selang tertutup terbatas di interior dan terapkan hasil yang sama. Untuk fungsi tak meningkat, terapkan pada $-f$.
+
+Hasil ini tidak menyatakan bahwa fungsi monoton harus terdiferensialkan kecuali pada himpunan terhitung. Teorema umum diferensiabilitas hampir di mana-mana bagi fungsi monoton memakai konsep ukuran, yang berbeda dari keterhitungan. Himpunan tak terhitung dapat memiliki ukuran nol. Jangan mencampur kedua gagasan.
+
+##### Fungsi konveks: kapan turunan sisi sama?
+
+Fungsi konveks pada interval $I$ memenuhi
+
+```math
+f((1-t)x+ty)\le(1-t)f(x)+tf(y),
+\qquad x,y\in I,\quad 0\le t\le1.
+```
+
+Kata konveks berkaitan dengan bentuk yang melengkung ke luar. Dalam analisis fungsi, definisi di atas adalah ketaksamaan tali busur yang tepat.
+
+Bagi $u\lt v\lt w$, dari konveksitas diperoleh ketaksamaan kemiringan sekant
+
+```math
+\frac{f(v)-f(u)}{v-u}
+\le\frac{f(w)-f(u)}{w-u}
+\le\frac{f(w)-f(v)}{w-v}.
+```
+
+Pada titik interior $x$, kemiringan satu sisi mempunyai limit berhingga karena monoton terhadap posisi ujung dan terjepit oleh kemiringan yang menuju titik-titik tetap di kedua sisi. Tulis
+
+```math
+D_- f(x)=\lim_{h\downarrow0}\frac{f(x)-f(x-h)}h,
+\qquad
+D_+ f(x)=\lim_{h\downarrow0}\frac{f(x+h)-f(x)}h.
+```
+
+Ketaksamaan kemiringan memberi $D_-f(x)\le D_+f(x)$. Untuk $x\lt y$,
+
+```math
+D_+f(x)\le\frac{f(y)-f(x)}{y-x}\le D_-f(y).
+```
+
+Jadi $D_+f$ tak menurun di interior. Fungsi biasa dapat diturunkan pada titik $x$ tepat bila kedua turunan sisi sama.
+
+Jika tidak sama, interval terbuka $(D_-f(x),D_+f(x))$ mempunyai panjang positif. Untuk dua titik berbeda, kedua interval kemiringan saling terpisah dari ketaksamaan di atas. Pilih bilangan rasional di setiap interval tersebut (misalnya rasional pertama dari suatu daftar tetap). Karena interval terpisah, rasional yang dipilih berbeda. Ini memberi injeksi dari himpunan titik nondiferensiabel ke $\mathbb Q$. Maka himpunan tersebut terhitung.
+
+Kita tidak bergantung pada ukuran Lebesgue untuk bukti ini. Justru sifat konveks memberi kontrol urutan kemiringan yang tidak tersedia bagi semua fungsi monoton.
+
+Sebagai contoh, $f(x)=|x|$ konveks tetapi tidak terdiferensialkan di nol. Turunan kiri $-1$, kanan $1$; satu celah kemiringan. Jika $f(x)=|x|+|x-2|$, nondiferensiabilitas terjadi di 0 dan 2; celah kemiringan masing-masing terpisah.
+
+Contoh dengan tak berhingga banyak titik nondiferensiabel: pilih daftar rasional $(r_n)$ dalam $[0,1]$ tanpa pengulangan. Definisikan $f(x)=\sum_{n=1}^\infty2^{-n}|x-r_n|$ pada $[0,1]$. Deret konvergen seragam karena setiap suku paling banyak $2^{-n}$, dan penjumlahan ketaksamaan konveks pada limit memberi fungsi konveks. Pada setiap $r_n$ interior, suku ke-$n$ menghasilkan celah turunan dua kali koefisien $2^{-n}$. Suku-suku lain membentuk fungsi konveks, sehingga celah tidak dapat dibatalkan menjadi nol. Titik rasional banyak, rapat, tetapi tetap terhitung.
+
+##### Nilai ekstrem lokal dapat didaftar
+
+Misalkan $f:I\to\mathbb R$ fungsi apa pun pada suatu interval (belum diasumsikan kontinu). Titik $x$ disebut maksimum lokal jika ada lingkungan relatif di $I$ sekitar $x$ dengan $f(y)\le f(x)$ bagi semua $y$ dalam lingkungan itu. Maksimum lokal ketat memakai tanda $\lt$ bagi semua $y\ne x$ di lingkungan tersebut.
+
+Untuk setiap titik maksimum lokal interior, pilih bilangan rasional $p\lt x\lt q$ sehingga interval $(p,q)$ berada di dalam lingkungan yang membuat $x$ maksimum. Karena pasangan rasional terhitung, terdapat hanya terhitung banyak interval rasional demikian. Pada masing-masing interval, **nilai maksimum**, jika tercapai, hanya satu bilangan. Setiap nilai yang diambil fungsi pada titik maksimum lokal interior adalah salah satu nilai tersebut. Maka himpunan nilai maksimum lokal terhitung. Jika ada ujung domain yang termasuk maksimum lokal relatif, tambahkan paling banyak dua nilai.
+
+Pernyataan ini mengenai **nilai** $f(x)$, bukan banyaknya titik maksimum lokal. Fungsi konstan mempunyai tak terhitung banyak titik maksimum lokal, tetapi hanya satu nilai.
+
+Untuk maksimum lokal **ketat**, bahkan himpunan titiknya terhitung. Setiap titik tersebut dapat dikaitkan dengan pasangan rasional yang membuatnya satu-satunya maksimum pada interval yang dipilih. Ambil pasangan pertama dari daftar tetap. Dua titik maksimum ketat berbeda tidak dapat memakai pasangan sama, karena keduanya akan menuntut nilai lebih besar daripada yang lain. Maka terdapat injeksi ke himpunan pasangan rasional yang terhitung.
+
+Bukti identik berlaku bagi minimum lokal dengan mengganti $f$ oleh $-f$.
+
+##### Jika setiap titik merupakan ekstrem lokal
+
+Andaikan $f$ kontinu pada interval terhubung dan setiap titik merupakan maksimum lokal. Dari hasil sebelumnya, himpunan seluruh nilai fungsi terhitung.
+
+Tetapi jika $f$ tidak konstan, terdapat $u,v$ dengan $f(u)\ne f(v)$. Teorema Nilai Antara memaksa semua bilangan di antara kedua nilai tersebut berada dalam range $f$. Sebuah interval real yang panjangnya positif tidak terhitung (dari bijeksi afin dengan $(0,1)$), kontradiksi.
+
+Jadi $f$ konstan. Jika setiap titik minimum lokal, terapkan pada $-f$.
+
+Bahkan jika pada setiap titik $f$ merupakan maksimum lokal **atau** minimum lokal (boleh berbeda untuk tiap titik), range adalah gabungan dua himpunan nilai terhitung. Kontinuitas pada interval terhubung kembali memaksa fungsi konstan.
+
+Jika kontinuitas dihilangkan, hasil konstan tidak terjamin. Contoh $f(x)=0$ pada $x\lt 0$, dan $f(x)=1$ pada $x\ge0$, setiap titik maksimum lokal relatif terhadap suatu lingkungan yang cukup kecil (termasuk nol), tetapi fungsi tidak konstan. Range-nya hanya $\{0,1\}$, sejalan dengan teorema keterhitungan nilai maksimum.
+
+#### CII14.08 — Faktorial, distribusi prima, dan heuristik yang belum merupakan bukti
+
+##### Valuasi prima
+
+Istilah *valuasi* di sini menyatakan pangkat suatu prima dalam faktorisasi bilangan bulat. Untuk prima $p$ dan bilangan bulat positif $m$, tulis $v_p(m)$ sebagai bilangan bulat terbesar $k\ge0$ sehingga $p^k\mid m$.
+
+Contoh $v_2(12)=2$ karena $12=2^2\cdot3$, dan $v_5(12)=0$.
+
+Dari keunikan faktorisasi prima, berlaku $v_p(ab)=v_p(a)+v_p(b)$. Maka
+
+```math
+v_p(n!)=\sum_{m=1}^n v_p(m).
+```
+
+Anggap setiap bilangan $m$ menyumbang satu untuk tiap pangkat $p^j$ yang membaginya. Ada $\lfloor n/p^j\rfloor$ kelipatan $p^j$ di antara 1 dan $n$. Menjumlahkan sumbangan dengan mengubah urutan jumlah berhingga memberi rumus Legendre
+
+```math
+\boxed{v_p(n!)=\sum_{j=1}^\infty\left\lfloor\frac{n}{p^j}\right\rfloor.}
+```
+
+Meskipun notasi jumlah tak hingga dipakai, semua suku menjadi nol ketika $p^j\gt n$.
+
+Misalnya,
+
+```math
+v_3(20!)=\lfloor20/3\rfloor+\lfloor20/9\rfloor=6+2=8.
+```
+
+Jumlahkan atas seluruh prima $p\le n$ dan ambil logaritma dari faktorisasi $n!$:
+
+```math
+\ln(n!)=\sum_{p\le n}v_p(n!)\ln p
+=\sum_{p\le n}\sum_{j\ge1}
+\left\lfloor\frac{n}{p^j}\right\rfloor\ln p.
+```
+
+Ini identitas eksak, bukan pendekatan.
+
+##### Asimtotik log faktorial
+
+Dari monotonicitas logaritma, perbandingan dengan integral memberi
+
+```math
+\int_1^n\ln t\,dt
+\le\ln(n!)\le\int_1^n\ln t\,dt+\ln n.
+```
+
+Batas kiri berasal dari $\ln k$ sebagai batas atas pada setiap potongan $[k-1,k]$ untuk $k\ge2$. Batas kanan berasal dari $\ln k$ sebagai batas bawah pada setiap potongan $[k,k+1]$, lalu tambahkan suku terakhir $\ln n$.
+
+Karena antiturunan $t\ln t-t$,
+
+```math
+\ln(n!)=n\ln n-n+O(\ln n),
+\qquad
+\frac{\ln(n!)}{n\ln n}\to1.
+```
+
+Ini lebih lemah daripada rumus Stirling lengkap $n!\sim\sqrt{2\pi n}(n/e)^n$, tetapi cukup untuk memulai pembahasan heuristik prima. Rumus Stirling lengkap memerlukan bukti tambahan yang diberikan tersendiri; dari batas log di atas kita tidak otomatis memperoleh konstanta $\sqrt{2\pi}$ dan faktor $\sqrt n$.
+
+Notasi $A(x)\sim B(x)$ berarti $A(x)/B(x)\to1$, dengan penyebut tidak nol pada ekor. Ia menyatakan ketepatan relatif, bukan persamaan eksak.
+
+##### Dari rumus eksak ke dugaan kerapatan prima
+
+Definisikan $\pi(x)$ sebagai banyaknya bilangan prima $\le x$. Simbol ini berbeda dari konstanta lingkaran $\pi$ (konteks menentukan).
+
+Teorema Bilangan Prima (*Prime Number Theorem*, PNT) menyatakan:
+
+```math
+\boxed{\pi(x)\sim\frac{x}{\ln x}
+\qquad (x\to+\infty).}
+```
+
+Teorema ini benar dan telah dibuktikan dalam teori bilangan analitik. Kita tidak akan berpura-pura membuktikannya hanya melalui aritmetika faktorial berikut. R7 VIII Supplement §4 hlm. 482–486 menyajikan **heuristik** yang menjelaskan mengapa bentuk $1/\ln x$ masuk akal sebagai kerapatan rata-rata prima.
+
+Mulai dari rumus Legendre. Jika fungsi lantai diabaikan, kita mendapat
+
+```math
+v_p(n!)\approx\sum_{j\ge1}\frac n{p^j}
+=\frac n{p-1}.
+```
+
+Untuk setiap prima tetap $p$, tentu $v_p(n!)/n\to1/(p-1)$. Buktinya: jika $J$ adalah bilangan terbesar dengan $p^J\le n$, total galat lantai pada $j\le J$ kurang dari $J$, dan ekor geometrik setelah $J$ adalah $n p^{-J-1}/(1-1/p)\lt p/(p-1)$ (batas yang cukup). Jadi
+
+```math
+0\le \frac n{p-1}-v_p(n!)\lt J+\frac p{p-1}.
+```
+
+Bagi dengan $n$ untuk $p$ tetap; $J=O(\ln n)$, sehingga galat relatif terhadap $n$ menuju nol.
+
+**Namun:** pada identitas $\ln(n!)$, jumlah prima yang digunakan juga bertambah ketika $n$ membesar. Aproksimasi yang benar untuk tiap prima tetap belum memberikan kendali seragam atas jumlah kesalahan seluruh prima. Jika kita menjumlahkan batas di atas setelah mengalikan $\ln p$, batas kasar bisa sebanding dengan $\pi(n)\ln n$ dan belum tentu cukup untuk deduksi yang diperlukan tanpa estimasi tambahan.
+
+R7 menggunakan pendekatan tersebut sebagai langkah motivasi:
+
+```math
+\ln n\ \approx\ \frac{\ln(n!)}{n}
+\ \approx\ \sum_{p\le n}\frac{\ln p}{p-1}.
+```
+
+Langkah selanjutnya mengasumsikan adanya fungsi kepadatan halus $W(t)$ yang menggambarkan banyaknya prima dalam jendela mesoskala (panjang jendela cukup besar untuk menangkap banyak bilangan, tetapi kecil dibanding skala keseluruhan). Secara heuristik,
+
+```math
+\sum_{p\le x}\frac{\ln p}{p-1}
+\ \approx\ \int_2^x W(t)\frac{\ln t}{t-1}\,dt.
+```
+
+Fungsi $W$ ini bukan $\pi'(x)$ dalam arti kalkulus biasa; $\pi(x)$ adalah fungsi tangga yang konstan di antara prima dan melompat di prima.
+
+Dengan mengambil persamaan *seolah-olah* eksak,
+
+```math
+\ln x = \int_2^x W(t)\frac{\ln t}{t-1}\,dt,
+```
+
+lalu mendiferensialkan, kita **menduga**
+
+```math
+\frac1x=W(x)\frac{\ln x}{x-1},
+\qquad
+W(x)\approx\frac{x-1}{x\ln x}\sim\frac1{\ln x}.
+```
+
+Dugaan ini selaras dengan teorema bilangan prima. Tetapi langkah mengganti pendekatan asimtotik dengan kesamaan dan mendiferensialkan belum sah secara matematis.
+
+##### Mengapa diferensiasi asimtotik tidak sah?
+
+Contoh dua fungsi positif terdiferensialkan pada $x\gt 2$:
+
+```math
+G(x)=\ln x,\qquad F(x)=\ln x+\frac{\sin x}{2x}.
+```
+
+Keduanya memenuhi $F(x)/G(x)\to1$ karena selisih kecil. Namun
+
+```math
+\frac{F'(x)}{G'(x)}
+=1+\frac12\cos x-\frac{\sin x}{2x}.
+```
+
+Rasio turunan tidak menuju satu; pada $x=2k\pi$ bernilai $3/2$, pada $x=(2k+1)\pi$ bernilai $1/2$. Bahkan keduanya meningkat untuk $x\gt 2$: $F'(x)/G'(x)\ge1/2-1/(2x)\gt 0$.
+
+Jadi implikasi $F\sim G\Longrightarrow F'\sim G'$ salah, bahkan untuk fungsi halus positif yang meningkat. Ini adalah celah logis utama saat mencoba mengubah heuristik prima di atas menjadi bukti.
+
+##### Integrasi asimtotik: kapan sah?
+
+Ada prinsip yang berbeda untuk integral. Misalkan $f,g$ positif dan integrabel pada setiap selang terbatas di ekor, $f(x)/g(x)\to1$, dan $\int_A^x g(t)dt\to+\infty$.
+
+Untuk setiap $0\lt \varepsilon\lt 1$ pilih ambang $T$ sehingga $(1-\varepsilon)g\le f\le(1+\varepsilon)g$ bagi $t\ge T$. Integralkan dari $T$ ke $x$. Bagilah dengan $\int_A^x g$, tambahkan kembali bagian awal masing-masing yang berhingga. Kontribusi bagian awal setelah pembagian menuju nol, sehingga
+
+```math
+\liminf_{x\to\infty}\frac{\int_A^x f}{\int_A^x g}\ge1-\varepsilon,
+\qquad
+\limsup_{x\to\infty}\frac{\int_A^x f}{\int_A^x g}\le1+\varepsilon.
+```
+
+Karena $\varepsilon$ sembarang, rasio menuju satu.
+
+Kondisi integral pembanding divergen ke positif tak hingga diperlukan untuk menghilangkan kontribusi awal; jika total integral berhingga, mengubah fungsi pada bagian awal saja dapat mengubah rasio limit.
+
+Sekarang
+
+```math
+\left(\frac{x}{\ln x}\right)'
+=\frac{\ln x-1}{(\ln x)^2}\sim\frac1{\ln x},
+\qquad x\to\infty,
+```
+
+dan $x/\ln x\to+\infty$. Prinsip perbandingan integral di atas memberi
+
+```math
+\int_A^x\frac{dt}{\ln t}\sim\frac{x}{\ln x}
+\qquad(A\gt 1\ \text{tetap}).
+```
+
+Jika kita sudah mempunyai pembuktian sah bahwa jumlah prima mengikuti integral kepadatan $W(t)$ dan $W(t)\sim1/\ln t$, maka prinsip integrasi ini akan membawa kita ke bentuk PNT. Tetapi dua premis itu tidak diperoleh secara sah dari langkah heuristik yang sebelumnya. R7 sendiri menyajikan penalaran ini sebagai petunjuk/saran, bukan bukti PNT lengkap.
+
+##### Audit logika
+
+Tiga tingkat pengetahuan harus dibedakan:
+
+1. **Eksak:** rumus Legendre dan faktorisasi log faktorial.
+2. **Terbukti asimtotik:** $\ln(n!)\sim n\ln n$ dan perbandingan integral positif yang baru saja dibuktikan.
+3. **Heuristik:** mengubah jumlah prima menjadi integral dengan asumsi kepadatan halus, mengabaikan galat total, serta mendiferensialkan pendekatan.
+
+Teorema Bilangan Prima benar, tetapi kita tidak mengklaim telah membuktikannya melalui ketiga langkah terakhir. Kemampuan membedakan dugaan yang menggugah intuisi dari pembuktian yang menutup semua celah merupakan bagian inti belajar matematika.
+
+#### Latihan bertahap
+
+Jika diminta membuktikan keterhitungan, berikan cara mendata atau injeksi ke himpunan terhitung. Jika diminta menunjukkan suatu bilangan aljabar, temukan polinom tak nol dengan koefisien bulat yang mengandung bilangan tersebut sebagai akar.
+
+##### A. Keterhitungan dan diagonal (1–13)
+
+1. Berikan bijeksi $\mathbb N\to$ himpunan bilangan kelipatan lima positif.
+2. Berikan daftar bilangan bulat yang mencakup setiap anggota.
+3. Tulis tiga diagonal pertama daftar pasangan bilangan asli.
+4. Buktikan bahwa $\mathbb Z\times\mathbb Z$ terhitung.
+5. Buktikan bahwa himpunan pecahan positif $p/q$, $p,q\in\mathbb N$, terhitung meski representasi berulang.
+6. Buktikan gabungan terhitung dari himpunan terhitung adalah terhitung.
+7. Mengapa himpunan semua polinom bulat derajat tiga terhitung?
+8. Mengapa himpunan seluruh akar real dari polinom bulat tak nol terhitung?
+9. Tunjukkan $\sqrt7$ dan $\sqrt[3]{2}$ aljabar, meski tidak rasional.
+10. Jika $\alpha$ aljabar, buktikan $\alpha+2/3$ aljabar.
+11. Temukan satu polinom bulat yang dipenuhi oleh $\sqrt3+\sqrt2$.
+12. Mengapa $0.24999\ldots=0.25000\ldots$? Jelaskan aturan desimal kanonis untuk menghindari ambiguitas.
+13. Jika seluruh bilangan pada $(0,1)$ diklaim dapat didaftar, konstruksikan bilangan di luar daftar melalui diagonal berbeda dengan memakai digit 3 dan 8.
+
+##### B. Liouville dan bilangan eksplisit (14–25)
+
+14. Buktikan jika $\alpha$ irasional aljabar dan $P$ minimal berderajat $d$, maka $d\ge2$.
+15. Buktikan $P$ tidak mungkin mempunyai akar rasional.
+16. Jika $P(x)=2x^3+x-5$, hitung $q^3P(p/q)$ dan jelaskan kapan nilai absolutnya minimal satu.
+17. Untuk $\alpha=\sqrt2$ dan $P(x)=x^2-2$, berikan satu konstanta $M$ yang membatasi $|P'|$ pada $[\alpha-1,\alpha+1]$.
+18. Gunakan soal 17 untuk memperoleh ketaksamaan Liouville eksplisit bagi $\sqrt2$.
+19. Tulis tiga pemotongan pertama bilangan $\lambda=\sum_{k\ge1}10^{-k!}$ sebagai pecahan berpenyebut $10^{N!}$.
+20. Buktikan $\lambda-\lambda_N\gt 0$ dan beri batas dari deret geometri.
+21. Buktikan irasionalitas $\lambda$ tanpa menggunakan ketaksamaan Liouville.
+22. Buktikan transendensi $\lambda$ dengan kontradiksi Liouville.
+23. Definisikan $\mu=\sum_{k=1}^\infty2^{-k!}$. Tunjukkan analog batas ekor dan penyebut pemotongan.
+24. Gunakan soal 23 untuk membuktikan $\mu$ irasional dan transendental.
+25. Apakah semua bilangan irasional harus transendental? Berikan contoh penolaknya dan jelaskan mengapa Liouville tidak memberikan kesimpulan tersebut.
+
+##### C. Monoton, konveks, ekstrem (26–38)
+
+26. Jika $f$ tak menurun di $[0,1]$, buktikan $f(x^-)\le f(x)\le f(x^+)$ pada interior.
+27. Andaikan $f$ tak menurun dengan $f(0)=0$, $f(1)=5$. Berapa batas jumlah titik interior dengan lompatan $\gt 1/2$?
+28. Buktikan himpunan titik diskontinu fungsi monoton pada selang terbatas tertutup terhitung.
+29. Perluas soal 28 pada seluruh real dengan menggunakan selang tertutup.
+30. Berikan fungsi monoton yang tidak terdiferensialkan di suatu titik, tetapi kontinu di sana.
+31. Buktikan ketaksamaan kemiringan sekant dari definisi konveksitas untuk $u\lt v\lt w$.
+32. Jelaskan mengapa interval kemiringan $(D_-f(x),D_+f(x))$ pada dua titik nondiferensiabel konveks tidak saling beririsan.
+33. Buktikan himpunan titik nondiferensiabel fungsi konveks terhitung melalui pemilihan rasional.
+34. Tentukan celah kemiringan turunan sisi untuk $f(x)=2|x-1|+|x+2|$ di titik-titik yang tidak terdiferensialkan.
+35. Mengapa fungsi konstan mempunyai tak terhitung banyak titik maksimum lokal, tetapi himpunan nilai maksimum lokalnya terhitung?
+36. Buktikan bahwa titik maksimum lokal **ketat** dari fungsi sembarang pada interval terhitung.
+37. Buktikan bahwa jika fungsi kontinu pada interval dan setiap titik merupakan maksimum lokal atau minimum lokal, fungsi konstan.
+38. Berikan contoh fungsi tidak kontinu yang mempunyai setiap titik maksimum lokal, tetapi tidak konstan.
+
+##### D. Faktorial dan penalaran asimtotik (39–50)
+
+39. Hitung $v_2(10!)$.
+40. Hitung $v_5(100!)$.
+41. Hitung $v_3(50!)$ dan $v_7(50!)$.
+42. Buktikan rumus Legendre dengan menghitung banyak kelipatan tiap pangkat prima.
+43. Berapa banyak digit nol di belakang representasi desimal $30!$? Gunakan valuasi.
+44. Tulis identitas $\ln(10!)$ sebagai jumlah $v_p(10!)\ln p$ untuk semua prima yang relevan.
+45. Buktikan $\int_1^n\ln t\,dt\le\ln(n!)\le\int_1^n\ln t\,dt+\ln n$.
+46. Dari soal 45, buktikan $\ln(n!)/(n\ln n)\to1$.
+47. Untuk prima tetap $p=2$, jelaskan mengapa $v_2(n!)/n\to1$.
+48. Berikan dua fungsi positif meningkat yang asimtotik sama tetapi rasio turunannya tidak menuju satu.
+49. Jika $f/g\to1$, $g\gt 0$ pada ekor dan $\int_A^\infty g=+\infty$, buktikan $\int_A^x f/\int_A^x g\to1$, dengan pembilang dan penyebut berupa integral (bukan integral dari rasio).
+50. Nyatakan Teorema Bilangan Prima. Jelaskan dua celah paling penting dalam heuristik dari log faktorial ke kerapatan prima.
+
+#### Solusi latihan
+
+1. $n\mapsto5n$ satu-satu dan mencakup semua kelipatan lima positif.
+2. $0,1,-1,2,-2,\ldots$ mencakup semua bilangan bulat dengan masing-masing sekali.
+3. Diagonal $i+j=2$: $(1,1)$. Diagonal tiga: $(1,2),(2,1)$. Diagonal empat: $(1,3),(2,2),(3,1)$.
+4. Daftarkan $\mathbb Z$ dengan indeks alami seperti soal 2. Pasangan dua bilangan bulat menjadi pasangan dua indeks alami; daftar diagonal mencakupnya.
+5. Daftarkan $(p,q)$ melalui diagonal. Gantikan masing-masing oleh $p/q$, lalu lewati kemunculan berikutnya dari pecahan yang sudah ada. Semua pecahan positif akhirnya muncul, dan himpunan ini tak berhingga.
+6. Tuliskan elemen ke-$j$ dari himpunan ke-$i$ pada posisi $(i,j)$. Daftar diagonal mengunjungi setiap posisi. Lewati entri kosong dan pengulangan. Gabungan dicakup oleh daftar tersebut.
+7. Ditentukan oleh tupel empat bilangan bulat $(a_0,a_1,a_2,a_3)$ dengan $a_3\ne0$. Semua tupel empat terhitung melalui iterasi daftar pasangan; subset-nya juga terhitung.
+8. Pada tiap derajat $d$ ada terhitung banyak polinom bulat tak nol, masing-masing punya paling banyak $d$ akar real. Gabungan akar pada derajat tetap terhitung. Gabungkan atas semua derajat asli.
+9. $\sqrt7$ memenuhi $x^2-7=0$, $\sqrt[3]2$ memenuhi $x^3-2=0$. Keduanya irasional dari keunikan faktorisasi prima: jika masing-masing ditulis pecahan tereduksi, pangkat prima pada kedua sisi persamaan kuadrat atau kubik tidak cocok modulo dua/tiga.
+10. Jika $P(\alpha)=0$ dengan polinom bulat derajat $d$, tetapkan $Q(x)=3^d P(x-2/3)$. Koefisien $Q$ bulat, $Q$ tak nol, dan $Q(\alpha+2/3)=0$.
+11. $u=\sqrt3+\sqrt2$, $u^2=5+2\sqrt6$, sehingga $(u^2-5)^2=24$. Polinom $u^4-10u^2+1=0$.
+12. $0.24999\ldots=0.24+\sum_{j=3}^\infty9\cdot10^{-j}=0.24+0.01=0.25$. Gunakan ekspansi yang tidak berakhir dengan sembilan berulang; desimal yang berakhir dipilih dengan ekor nol.
+13. Jika digit diagonal daftar adalah $d_{nn}$, pilih $b_n=3$ bila $d_{nn}\ne3$ dan $b_n=8$ bila sama. Bilangan baru kanonis, berada antara nol dan satu, berbeda dari entri ke-$n$ pada digit ke-$n$ untuk semua $n$. Kontradiksi terhadap daftar lengkap.
+14. Polinom minimal berderajat paling sedikit satu karena tidak nol. Jika berderajat satu $ax+b$ dengan $a\ne0$, akar $-b/a$ rasional; bertentangan dengan irasionalitas.
+15. Jika $P(r)=0$ dengan $r$ rasional, faktorkan $P(x)=(x-r)Q(x)$ di $\mathbb Q[x]$. Karena $\alpha\ne r$, $Q(\alpha)=0$. Bersihkan penyebut $Q$ menjadi polinom bulat derajat lebih rendah; kontradiksi minimalitas.
+16. $q^3P(p/q)=2p^3+pq^2-5q^3$ bilangan bulat. Jika $p/q$ bukan akar $P$, bilangan ini tak nol, sehingga nilai absolut minimal satu.
+17. $P'(x)=2x$. Untuk $|x-\sqrt2|\le1$, $|x|\le\sqrt2+1\lt 5/2$. Maka $|P'(x)|\lt 5$. Ambil $M=5$.
+18. $\sqrt2$ irasional, polinom kuadrat minimal. Jika $|\sqrt2-p/q|\lt 1$, $1/q^2\le|P(p/q)|\le5|\sqrt2-p/q|$, jadi $|\sqrt2-p/q|\ge1/(5q^2)$. Jika jarak minimal satu, batas sama tetap benar.
+19. $N=1$ adalah $1/10$, $N=2$ adalah $11/100$, $N=3$ adalah $110001/1000000$.
+20. Semua suku ekor positif. Setiap posisi $k!$ setelah $N$ adalah bilangan bulat $\ge(N+1)!$. Maka ekor $\le\sum_{j=(N+1)!}^\infty 10^{-j}=(10/9)10^{-(N+1)!}\lt 2q_N^{-(N+1)}$.
+21. Andaikan $\lambda=p/q$, berbeda dari setiap pemotongan $\lambda_N$. Maka $|\lambda-\lambda_N|\ge1/(qq_N)$. Batas ekor memberi $q_N^N\lt 2q$, yang gagal untuk $N$ besar, kontradiksi.
+22. Jika aljabar irasional, ketaksamaan Liouville memberi $C/q_N^d\le|\lambda-\lambda_N|\lt 2/q_N^{N+1}$. Sehingga $C\lt 2/q_N^{N+1-d}\to0$ bagi $N\ge d$, mustahil.
+23. Pemotongan $\mu_N=p_N/2^{N!}$, sehingga $q_N=2^{N!}$. Ekor positif dan $\le\sum_{j=(N+1)!}^\infty2^{-j}=2\cdot2^{-(N+1)!}=2q_N^{-(N+1)}$. Batas tak ketat cukup.
+24. Jika $\mu=p/q$ rasional, selisih dari pemotongan positif dan $\ge1/(qq_N)$, maka $q_N^N\le2q$, mustahil. Setelah irasionalitas terbukti, andaikan aljabar, gunakan $C/q_N^d\le2/q_N^{N+1}$; ruas kanan setelah dikalikan $q_N^d$ menuju nol, kontradiksi.
+25. Tidak. $\sqrt2$ irasional dan aljabar karena akar polinom $x^2-2$. Ketaksamaan Liouville justru terpenuhi oleh bilangan aljabar irasional; konstruksi transendental menggunakan pelanggaran terhadap semua batas derajat/konstanta tetap.
+26. Untuk $t\lt x$, $f(t)\le f(x)$ sehingga supremum di kiri $\le f(x)$. Untuk $t\gt x$, $f(t)\ge f(x)$ sehingga infimum di kanan $\ge f(x)$.
+27. Jika ada $m$ titik lompatan $\gt 1/2$, jumlah lompatannya $\gt m/2$ tetapi $\le5$. Jadi $m\lt 10$, paling banyak sembilan.
+28. Pada tiap ukuran ambang $1/n$, hanya berhingga banyak lompatan melebihinya karena jumlah lompatan terbatas oleh perubahan seluruh fungsi. Setiap diskontinuitas interior adalah lompatan positif dan masuk salah satu himpunan tersebut. Gabungan terhitung dari himpunan berhingga terhitung; paling banyak dua ujung dapat ditambahkan.
+29. Tutupi real oleh $[-m,m]$ untuk semua $m\in\mathbb N$. Pada tiap selang, diskontinuitas interior terhitung. Setiap titik real termasuk interior salah satu selang, jadi himpunan diskontinuitas merupakan subset gabungan terhitung tersebut.
+30. $f(x)=\max(0,x)$ tak menurun dan kontinu, tetapi turunan sisi nol dan satu di nol. Jadi tidak terdiferensialkan di nol.
+31. Tulis $v=(1-t)u+tw$ dengan $t=(v-u)/(w-u)$. Konveksitas memberi $f(v)\le(1-t)f(u)+tf(w)$. Kurangi $f(u)$ dan bagi $v-u$ untuk ketaksamaan kiri. Kurangi dari $f(w)$ dan bagi $w-v$ untuk ketaksamaan kanan.
+32. Untuk $x\lt y$, kemiringan sekant berada antara $D_+f(x)$ dan $D_-f(y)$. Jadi ujung atas interval pertama tidak lebih besar dari ujung bawah interval kedua.
+33. Di setiap titik nondiferensiabel, interval terbuka kemiringan punya panjang positif dan memuat rasional. Pilih rasional pertama menurut daftar tetap. Interval dari titik berbeda saling terpisah, sehingga pilihan rasional berbeda. Injeksi ke $\mathbb Q$ membuktikan keterhitungan.
+34. Jika $x\lt -2$, turunan $-2-1=-3$. Pada $-2\lt x\lt 1$, turunan $-2+1=-1$. Jika $x\gt 1$, turunan $2+1=3$. Di $x=-2$, celah dari $-3$ ke $-1$ berukuran dua; di $x=1$, celah dari $-1$ ke tiga berukuran empat.
+35. Jika fungsi konstan di suatu interval berpanjang positif, seluruh titik memenuhi maksimum lokal tak ketat. Himpunan titik tak terhitung, namun himpunan nilai hanya satu anggota.
+36. Untuk tiap maksimum lokal ketat interior, pilih pasangan rasional $(p,q)$ dengan titik di dalamnya, dan seluruh interval berada pada lingkungan bahwa titik itu maksimum unik. Pilih pasangan pertama dari daftar tetap. Dua titik berbeda tidak dapat menjadi maksimum unik pada interval sama. Maka injeksi ke pasangan rasional; tambah paling banyak dua titik ujung.
+37. Himpunan nilai maksimum lokal terhitung, demikian pula minimum lokal. Karena setiap titik memenuhi salah satunya, seluruh range terhitung. Jika fungsi kontinu tidak konstan, IVT memaksa range memuat interval berpanjang positif yang tak terhitung, kontradiksi.
+38. Fungsi langkah $f(x)=0$ bagi $x\lt 0$, $f(x)=1$ bagi $x\ge0$. Pada titik selain nol ia konstan di lingkungan kecil; di nol nilai satu adalah maksimum relatif. Maka semua titik maksimum lokal, tapi fungsi tidak konstan.
+39. $\lfloor10/2\rfloor+\lfloor10/4\rfloor+\lfloor10/8\rfloor=5+2+1=8$.
+40. $\lfloor100/5\rfloor+\lfloor100/25\rfloor=20+4=24$.
+41. $v_3=\lfloor50/3\rfloor+\lfloor50/9\rfloor+\lfloor50/27\rfloor=16+5+1=22$. $v_7=7+1=8$.
+42. Setiap bilangan $m$ menyumbang satu pada valuasi untuk tiap $j$ dengan $p^j\mid m$. Untuk setiap $j$, ada $\lfloor n/p^j\rfloor$ bilangan demikian. Jumlahkan seluruh $j$, hanya berhingga yang nonnol.
+43. Banyak faktor sepuluh adalah $\min(v_2,v_5)$. $v_5(30!)=6+1=7$, $v_2(30!)=15+7+3+1=26$. Jadi tujuh nol di belakang.
+44. $v_2=8$, $v_3=3+1=4$, $v_5=2$, $v_7=1$. Maka $\ln(10!)=8\ln2+4\ln3+2\ln5+\ln7$.
+45. Karena $\ln$ naik, pada $[k-1,k]$ untuk $k\ge2$, $\ln t\le\ln k$, dan pada $[k,k+1]$ untuk $k\ge1$, $\ln t\ge\ln k$. Jumlah per potongan menghasilkan kedua ketaksamaan.
+46. Integral $n\ln n-n+1$. Jadi $n\ln n-n+1\le\ln(n!)\le n\ln n-n+1+\ln n$. Setelah membagi $n\ln n$, kedua batas menuju satu, maka rasio tengah menuju satu.
+47. Rumus Legendre dan geometri memberi $0\le n-v_2(n!)\lt J+2$, dengan $J=\lfloor\log_2n\rfloor$. Bagi $n$; karena $(J+2)/n\to0$, rasio $v_2/n\to1$.
+48. $G(x)=\ln x$ dan $F(x)=\ln x+\sin x/(2x)$ untuk $x\gt 2$. Rasio fungsi menuju satu dan kedua turunannya positif pada ekor. Rasio turunan $1+\cos x/2-\sin x/(2x)$ berosilasi, bukan menuju satu.
+49. Untuk $\varepsilon\gt 0$ cukup kecil, pilih $T$ agar $(1-\varepsilon)g\le f\le(1+\varepsilon)g$ setelah $T$. Integrasikan sampai $x$, tambahkan bagian awal yang berhingga dan bagi oleh $\int_A^x g$. Karena penyebut menuju tak hingga, bagian awal tidak berpengaruh. Liminf minimal $1-\varepsilon$ dan limsup maksimal $1+\varepsilon$. Karena $\varepsilon$ sembarang, limit satu.
+50. PNT: $\pi(x)\sim x/\ln x$. Mengganti valuasi prima dengan $n/(p-1)$ pada jumlah dengan jumlah prima bertambah memerlukan kendali galat total; limit tiap prima tetap tidak cukup. Mengubah jumlah prima menjadi integral kepadatan halus dan mendiferensialkan relasi asimtotik membutuhkan hipotesis yang belum diperoleh; diferensiasi asimtotik bahkan salah secara umum. Argumen R7 memotivasi bentuk teorema, bukan membuktikannya.
+
+#### Evaluasi mandiri
+
+1. Buktikan bahwa himpunan semua bilangan aljabar real terhitung, lengkap dari tupel koefisien sampai gabungan derajat.
+2. Buktikan bahwa bilangan real di interval terbuka $(2,5)$ tidak terhitung dengan menggunakan diagonal Cantor pada $(0,1)$ dan suatu bijeksi afin. Apa konsekuensinya bagi himpunan transendental di real?
+3. Temukan polinom bulat yang dipenuhi oleh $u=\sqrt2(2+\sqrt3)$; pastikan polinomnya tak nol.
+4. Buktikan ketaksamaan Liouville untuk aljabar irasional, termasuk alasan polinom minimal tidak bisa berakar rasional dan penanganan rasional di luar lingkungan radius satu.
+5. Definisikan $\theta=\sum_{k=1}^\infty3^{-k!}$. Buktikan irasionalitas dan transendensi dengan batas ekor yang eksplisit.
+6. Buktikan keterhitungan diskontinuitas fungsi tak menurun pada interval terbuka $(a,b)$, yang mungkin tidak terbatas dekat ujung.
+7. Buktikan bahwa fungsi konveks tak terdiferensialkan hanya pada himpunan terhitung; jangan hanya menyebut teorema, gunakan kemiringan sekant dan injeksi rasional.
+8. Jika fungsi sembarang pada interval mempunyai maksimum lokal di setiap titik, buktikan range terhitung. Jika ia juga kontinu, buktikan konstan. Jelaskan mengapa yang pertama tidak menyatakan jumlah titik maksimum terhitung.
+9. Buktikan rumus Legendre dan gunakan untuk menghitung $v_2(100!)$, $v_5(100!)$, lalu banyak nol di belakang $100!$.
+10. Jelaskan heuristik PNT dari log faktorial dengan menandai langkah yang eksak, terbukti asimtotik, dan belum dibuktikan. Buktikan $\int_A^x dt/\ln t\sim x/\ln x$ untuk $A\gt 1$, dan tunjukkan melalui contoh bahwa mendiferensialkan $F\sim G$ tidak dibenarkan secara umum.
+
+#### Solusi evaluasi
+
+1. Polinom bulat tak nol derajat $d\ge1$ ditentukan oleh tupel panjang $d+1$ dari $\mathbb Z$ dengan koefisien tertinggi bukan nol. $\mathbb Z$ terhitung, produk berhingga himpunan terhitung juga terhitung melalui daftar diagonal, sehingga polinom derajat itu terhitung. Setiap polinom berakar real paling banyak $d$ (teorema faktor), jadi himpunan akar semua polinom pada derajat itu gabungan terhitung dari himpunan berhingga. Gabungan atas seluruh derajat positif masih terhitung. Ini tepat himpunan aljabar real.
+2. Cantor: andaikan $(0,1)$ didaftar dalam ekspansi desimal yang tidak berakhir sembilan berulang. Pilih digit ke-$n$ baru 2 jika digit ke-$n$ pada entri ke-$n$ bukan 2, dan 7 jika sama. Bilangan baru kanonis dan berbeda dari setiap entri. Jadi $(0,1)$ tidak terhitung. Fungsi $x\mapsto2+3x$ merupakan bijeksi ke $(2,5)$, sehingga interval ini tidak terhitung pula. Karena aljabar terhitung, transendental tidak terhitung: jika terhitung, seluruh real terhitung dari gabungan dua himpunan.
+3. $u^2=2(4+4\sqrt3+3)=14+8\sqrt3$. Maka $(u^2-14)^2=64\cdot3=192$. Polinom $x^4-28x^2+4$ tak nol dan dipenuhi oleh $u$.
+4. Pilih polinom bulat minimal $P$ berderajat $d$ yang memiliki akar $\alpha$. Jika juga punya akar rasional $p/q$, faktor linear rasional dapat dikeluarkan; karena $\alpha\ne p/q$, polinom hasil bagi juga berakar $\alpha$, dan setelah membersihkan penyebut derajatnya lebih rendah. Kontradiksi. Maka $q^dP(p/q)$ bilangan bulat tak nol, memberi $|P(p/q)|\ge q^{-d}$. Pilih $M\ge1$ membatasi $|P'|$ pada $[\alpha-1,\alpha+1]$. Untuk jarak kurang dari satu, MVT memberi $q^{-d}\le M|\alpha-p/q|$. Untuk jarak minimal satu, batas $1/(Mq^d)\le1$ membuat ketaksamaan sama benar. Ambil $C=1/M$.
+5. Pemotongan $\theta_N=p_N/q_N$, $q_N=3^{N!}$. Ekor positif dan
+  
+```math
+\theta-\theta_N\le\sum_{j=(N+1)!}^\infty3^{-j}
+=\frac32\,q_N^{-(N+1)}.
+```
+
+   Jika $\theta=p/q$ rasional, selisih pecahan $\ge1/(qq_N)$ karena tidak nol; gabungkan sehingga $q_N^N\le3q/2$, mustahil untuk $N$ besar. Jadi irasional. Jika aljabar irasional, Liouville memberi $C/q_N^d\le(3/2)q_N^{-(N+1)}$, sehingga $C\le(3/2)q_N^{-(N+1-d)}\to0$ pada ekor, kontradiksi. Maka transendental.
+
+6. Tutupi $(a,b)$ dengan selang tertutup yang berada di interior, misalnya $[a+(b-a)/(m+2),b-(b-a)/(m+2)]$ untuk $m\ge1$ bila ujung berhingga. Pada tiap selang, monoton membuat fungsi terbatas di antara nilai kedua ujung, sehingga teorema jumlah lompatan berlaku. Titik diskontinu interior selang terhitung. Setiap titik interval asal terletak dalam interior suatu selang; gabungan terhitung tetap terhitung. Bila salah satu ujung tak hingga, gunakan irisan interval $[-m,m]$ dan batas berhingga yang bergeser masuk dari ujung yang masih berhingga; prinsip cakupan sama.
+7. Konveksitas memberi ketaksamaan kemiringan sekant dari tiga titik. Pada titik interior, kemiringan satu sisi monoton terhadap titik sampel dan terbatas oleh dua sekant tetap di kedua sisi, sehingga limit kiri/kanan berhingga ada. Untuk $x\lt y$, $D_+f(x)\le[f(y)-f(x)]/(y-x)\le D_-f(y)$. Pada titik yang tidak terdiferensialkan, $D_-f\lt D_+f$, sehingga interval terbuka antara kedua turunan berpanjang positif. Interval-interval untuk titik berbeda saling terpisah. Pilih satu rasional berbeda di setiap interval; injeksi ke $\mathbb Q$ membuktikan keterhitungan.
+8. Pada tiap titik maksimum lokal interior, pilih interval rasional $(p,q)$ yang berada dalam lingkungan maksimum lokal. Nilai fungsi pada titik tersebut adalah nilai maksimum pada interval itu. Setiap interval rasional memberikan paling banyak satu **nilai** maksimum, sehingga semua nilai itu terhitung (pasangan ujung rasional terhitung); tambahkan paling banyak dua nilai ujung. Jika setiap titik maksimum lokal, seluruh range terhitung. Bila fungsi kontinu tetapi tidak konstan, IVT menyatakan range memuat interval tak terhitung, kontradiksi. Jumlah titik maksimum lokal dapat lebih besar karena banyak titik berbeda dapat memiliki nilai maksimum sama, sebagaimana fungsi konstan.
+9. Setiap faktor $m$ dalam $n!$ menyumbang satu valuasi untuk tiap $p^j$ yang membaginya. Karena terdapat $\lfloor n/p^j\rfloor$ kelipatan, jumlahnya adalah rumus Legendre. Untuk $100!$, $v_2=50+25+12+6+3+1=97$, $v_5=20+4=24$. Setiap faktor 10 memerlukan satu 2 dan satu 5, sehingga banyak nol adalah $\min(97,24)=24$.
+10. Eksak: $\ln(n!)=\sum_{p\le n}\sum_{j\ge1}\lfloor n/p^j\rfloor\ln p$. Terbukti melalui integral monoton, $\ln(n!)\sim n\ln n$. Heuristik: ganti valuasi oleh $n/(p-1)$ tanpa kendali galat seragam, lalu jumlah berbobot prima oleh $\int W(t)\ln t/(t-1)dt$ memakai kepadatan halus yang belum terbukti, dan diferensiasikan pendekatan dengan menganggapnya persamaan, menghasilkan dugaan $W(x)\sim1/\ln x$. Langkah ini bukan bukti PNT. Secara terpisah, turunan $x/\ln x$ ialah $(\ln x-1)/(\ln x)^2\sim1/\ln x$ dan $x/\ln x$ membesar tanpa batas. Keduanya positif pada ekor; perbandingan integral dari fungsi-fungsi berasio satu memberi $\int_A^x dt/\ln t\sim x/\ln x$. Itu **integrasi** asimtotik yang sah karena ada kontrol dan bagian awal tak berpengaruh. Diferensiasi asimtotik gagal: ambil $F=\ln x+\sin x/(2x)$ dan $G=\ln x$ pada $x\gt 2$. $F/G\to1$, tetapi $F'/G'=1+\cos x/2-\sin x/(2x)$ memiliki dua limit subbarisan berbeda. PNT menyatakan $\pi(x)\sim x/\ln x$, tanpa diklaim terbukti oleh heuristik ini.
+
+#### Ringkasan dan audit belajar
+
+Keterhitungan berkaitan dengan daftar, bukan kerapatan. Semua polinom bulat dapat didaftar menurut tupel koefisien, maka seluruh bilangan aljabar real terhitung. Diagonal Cantor menghasilkan real yang tidak ada di daftar mana pun dengan memperhatikan representasi desimal kanonis. Akibatnya bilangan transendental tidak terhitung.
+
+Ketaksamaan Liouville membatasi kedekatan bilangan aljabar irasional dengan rasional melalui polinom minimal dan teorema nilai rata-rata. Konstruksi digit faktorial memberi pendekatan rasional yang melanggar batas dari setiap derajat tetap, sehingga menghasilkan bilangan transendental eksplisit.
+
+Fungsi monoton memiliki titik diskontinu yang terhitung karena jumlah lompatan terbatas pada selang tertutup. Fungsi konveks memiliki titik nondiferensiabel yang terhitung dari celah kemiringan yang terpisah. Keterhitungan nilai ekstrem lokal berbeda dari titik ekstrem lokal; kontinuitas dan IVT memungkinkan kesimpulan konstan dalam kondisi tertentu.
+
+Rumus Legendre, identitas log faktorial, serta estimasi integral monoton adalah bagian yang telah dibuktikan. PNT adalah teorema yang dinyatakan; motivasi R7 hlm. 482–486 tidak menghapus kebutuhan kendali galat dan pembuktian kepadatan prima. Diferensiasi kesetaraan asimtotik bukan operasi yang selalu sah.
+
+### CII 14.1 C — Evaluasi irasionalitas, transendensi dan validitas heuristik
+
+Kalkulus tidak hanya menghasilkan nilai integral atau pendekatan numerik. Dengan integrasi, estimasi, dan struktur bilangan, kita dapat membuktikan beberapa sifat aritmetika. Evaluasi ini juga membedakan sebuah argumentasi yang sah dari heuristik yang sangat meyakinkan tetapi belum menjadi bukti.
+
+#### 1. Petunjuk
+
+Empat kelompok utama dengan lima soal masing-masing. Banyak soal meminta Anda menjelaskan bagian dari suatu proof, bukan mengulang seluruh proof panjang dari ingatan. Nyatakan alasan bahwa bilangan tertentu integer, nonnol, atau dibatasi ketat. Jangan menyimpulkan sebuah bilangan transendental hanya karena ia memiliki expansion desimal tak berulang.
+
+#### 2. Soal utama
+
+##### A — Irasionalitas dan polinomial bantu
+
+**A1.** Bedakan bilangan rasional, algebraic irrational, dan transcendental. Berikan satu contoh yang diketahui untuk tiap kelas.
+
+**A2.** Buktikan $\lim_{n\to\infty}c^n/n!=0$ untuk setiap $c\gt 0$ melalui rasio dan geometric comparison.
+
+**A3.** Untuk integer $n\ge1$, definisikan $f_n(x)=x^n(1-x)^n/n!$. Buktikan semua derivative $f_n^{(k)}(0)$ adalah integer.
+
+**A4.** Buktikan $f_n^{(k)}(1)$ integer dengan memakai simetri $f_n(x)=f_n(1-x)$.
+
+**A5.** Dalam proof irasionalitas $\pi^2$ yang telah dipelajari, mengapa asumsi $\pi^2=a/b$ dan definisi polinomial $G$ menghasilkan nilai integer pada kedua batas? Mengapa memperoleh integer yang terletak strict antara nol dan satu merupakan kontradiksi?
+
+##### B — Bilangan e dan transendensi
+
+**B1.** Gunakan expansion $e=\sum_{k=0}^\infty1/k!$ untuk membuktikan irasionalitas $e$.
+
+**B2.** Jika $e$ algebraic, jelaskan mengapa boleh memilih persamaan $\sum_{k=0}^n a_ke^k=0$ dengan koefisien integer dan $a_0\ne0$.
+
+**B3.** Dalam proof Hermite–Hilbert, definisikan $P_p(x)=x^{p-1}\prod_{j=1}^n(x-j)^p/(p-1)!$ untuk prime $p\gt n$. Gunakan Gamma factorial untuk menunjukkan $M=\int_0^\infty P_p(x)e^{-x}dx$ integer dan tidak divisible oleh $p$.
+
+**B4.** Untuk $1\le k\le n$, definisikan $M_k=e^k\int_k^\infty P_p(x)e^{-x}dx$. Tunjukkan $M_k$ integer divisible oleh $p$.
+
+**B5.** Jelaskan mengapa memilih prime $p$ juga lebih besar dari $|a_0|$ dan cukup besar membuat $a_0M+\sum a_kM_k$ integer nonnol, sementara error term menuju nol.
+
+##### C — Countability, Liouville, discontinuity
+
+**C1.** Buktikan himpunan polinomial nonnol berkoefisien integer countable, dan deduksi bahwa bilangan algebraic real countable.
+
+**C2.** Berikan proof diagonal bahwa bilangan real dalam $(0,1)$ tidak countable, dengan pilihan digit yang menghindari ambiguity desimal.
+
+**C3.** Jelaskan mengapa dari C1 dan C2 terdapat uncountably many transcendental numbers, tanpa memerlukan contoh eksplisit.
+
+**C4.** Jika $\alpha$ akar irrational dari polinomial integer $P$ berdegree $d$ dan $P(p/q)\ne0$, buktikan lower bound local $|\alpha-p/q|\ge c/q^d$ untuk $\alpha$ real dan $p/q$ dekat $\alpha$.
+
+**C5.** Gunakan lower bound C4 untuk membuktikan bahwa $L=\sum_{n=1}^\infty10^{-n!}$ transcendental. Jelaskan mengapa truncated rationals berbeda dari $L$.
+
+##### D — Asymptotic dan epistemologi
+
+**D1.** Buktikan fungsi monoton real pada interval mempunyai paling banyak countably many discontinuities (dengan memperlakukan endpoints terpisah).
+
+**D2.** Nyatakan perbedaan $\lim f(x)/g(x)=1$ dan $\lim(f(x)-g(x))=0$. Beri contoh yang memenuhi pertama tetapi tidak kedua.
+
+**D3.** Buktikan dengan counterexample bahwa $f(x)\sim g(x)$ saat $x\to\infty$ tidak menjamin $f'(x)\sim g'(x)$.
+
+**D4.** Buktikan formula Legendre $v_p(n!)=\sum_{j\ge1}\lfloor n/p^j\rfloor$. Mengapa jumlahnya sebenarnya finite?
+
+**D5.** R7 menyajikan motivasi heuristik prime number theorem $\pi(x)\sim x/\ln x$. Sebutkan dua langkah yang memerlukan pembuktian tambahan sebelum dapat dianggap theorem: asumsi density halus dan operasi diferensiasi asymptotic. Apa peran heuristic dalam matematika?
+
+#### 3. Tantangan opsional
+
+**T1.** Lengkapi proof irasionalitas $\pi^2$ dengan $f_n$ dari A3. Jika $\pi^2=a/b$, definisikan $G=b^n\sum_{k=0}^n(-1)^k\pi^{2n-2k}f_n^{(2k)}$. Tunjukkan identitas diferensial dan integral yang memberi kontradiksi.
+
+**T2.** Buktikan error estimate untuk proof transcendence $e$ dengan $E_k=e^k\int_0^k P_p(x)e^{-x}dx$; tunjukkan $E_k\to0$ saat prime $p\to\infty$ untuk fixed $n,k$. Satukan dengan B3–B5.
+
+**T3.** Buktikan jika suatu bilangan irrational real $\alpha$ memenuhi polynomial integer nonnol, maka ia memiliki batas Liouville yang berlaku bagi semua rasional $p/q$ yang cukup dekat, termasuk penjelasan bagaimana memilih polynomial minimal agar $P(p/q)\ne0$.
+
+**T4.** Misalkan $f,g$ nonnegatif eventual dan $f(x)\sim g(x)$, serta $\int_a^\infty g(x)\,dx$ diverge ke $+\infty$. Buktikan bahwa $\int_a^x f/\int_a^x g\to1$. Nyatakan hipotesis local integrability dan bedakan dari klaim tentang derivatives.
+
+#### 4. Pembahasan A
+
+**A1.** Rasional adalah $p/q$ dengan $p,q$ integer, $q\ne0$; contoh $3/7$. Algebraic berarti akar dari polynomial integer nonnol; $\sqrt2$ irrational tetapi memenuhi $x^2-2=0$. Transcendental berarti tidak algebraic; $e$ merupakan contoh yang dibuktikan pada bab ini. Semua rasional algebraic degree satu, tetapi tidak semua algebraic rasional.
+
+**A2.** Rasio suku berurutan $c/(n+1)\to0$. Pilih $N$ sehingga rasio $\le1/2$ untuk $n\ge N$. Maka $0\le c^n/n!\le C(1/2)^{n-N}\to0$.
+
+**A3.** Ekspansi binomial memberi $f_n(x)=\sum_{j=0}^n(-1)^j\binom nj x^{n+j}/n!$. Derivative orde $k$ pada nol nilainya nol kecuali jika $k=n+j$. Dalam kasus itu nilainya $(-1)^j\binom nj (n+j)!/n!$, integer karena ratio factorial integer.
+
+**A4.** Dari simetri, diferensiasi $k$ kali memberi $f_n^{(k)}(x)=(-1)^k f_n^{(k)}(1-x)$. Pada $x=1$, nilai adalah tanda kali nilai pada nol, sehingga integer.
+
+**A5.** Karena $b^n\pi^{2(n-k)}=a^{n-k}b^k$ integer, dan derivatives $f_n^{(2k)}$ pada kedua endpoint integer, penjumlahan $G$ di kedua batas integer. Identitas integral memberikan integer yang strict positif tetapi kurang dari satu untuk $n$ besar oleh A2. Tidak ada integer dalam interval $(0,1)$; jadi asumsi semula salah.
+
+#### 5. Pembahasan B
+
+**B1.** Andaikan $e=p/q$ dengan $p,q$ integer dan $q\gt 0$. Pilih $n\ge q$ sehingga $n!e$ integer. Sum $\sum_{k=0}^n n!/k!$ juga integer. Jadi tail $n!\sum_{k=n+1}^\infty1/k!$ harus integer. Tetapi tail positif dan
+
+```math
+n!\sum_{k=n+1}^\infty \frac1{k!}
+\le\sum_{j=1}^\infty\frac1{(n+1)^j}
+=\frac1n.
+```
+
+Pilih $n\ge2$; nilai kurang dari satu. Kontradiksi.
+
+**B2.** Karena algebraic, ada polynomial integer nonnol $P$ dengan $P(e)=0$. Jika constant coefficient nol, bagi polynomial dengan $x^r$ sebanyak faktor $x$ yang muncul. Karena $e\ne0$, polynomial hasil masih memiliki $e$ sebagai akar dan constant coefficient nonnol.
+
+**B3.** Tulis $\prod_{j=1}^n(x-j)^p=\sum_{\ell=0}^{np}c_\ell x^\ell$, $c_\ell$ integer, $c_0=(-1)^{np}(n!)^p$. Dari Gamma factorial,
+
+```math
+M=\sum_{\ell=0}^{np}c_\ell\frac{(p-1+\ell)!}{(p-1)!}.
+```
+
+Semua suku integer. Untuk $\ell\ge1$, ratio factorial mengandung faktor $p$, sehingga divisible oleh $p$. Suku $\ell=0$ sama dengan $c_0$, yang bukan divisible oleh $p$ karena prime $p\gt n$. Maka $M$ integer dan $M\not\equiv0\pmod p$.
+
+**B4.** Substitusi $u=x-k$:
+
+```math
+M_k=\int_0^\infty P_p(u+k)e^{-u}du.
+```
+
+Polynomial pembilang $P_p(u+k)$ mengandung faktor $u^p$ dari $j=k$; semua koefisien pembilang integer. Oleh sebab itu semua kontribusi setelah integrasi memiliki factor $\ell!/(p-1)!$ dengan $\ell\ge p$, yang integer divisible oleh $p$. Jadi $M_k\equiv0\pmod p$.
+
+**B5.** Jika $p\gt |a_0|$ dan $a_0\ne0$, maka $a_0$ tidak divisible oleh $p$. Dari B3 dan B4, $a_0M+\sum_{k=1}^n a_kM_k\equiv a_0M\not\equiv0\pmod p$. Jadi integer nonnol. Di sisi lain, $e^kM=M_k+E_k$ dengan $E_k=e^k\int_0^kP_pe^{-x}dx$. Pada fixed compact interval, polynomial numerator dibatasi oleh suatu konstanta pangkat $p$ dan dibagi $(p-1)!$. A2 memberi $E_k\to0$. Maka total error $\sum a_kE_k$ menuju nol. Persamaan asumsi mengatakan integer nonnol ditambah error kecil sama nol, mustahil.
+
+#### 6. Pembahasan C
+
+**C1.** Untuk setiap degree $d$, daftar koefisien adalah subset dari $\mathbb Z^{d+1}$ yang countable melalui pengurutan jumlah absolute values atau produk penghitung. Union atas $d\ge0$ countable. Setiap polynomial nonnol degree $d$ mempunyai paling banyak $d$ akar real, sehingga himpunan semua akar adalah countable union of finite sets, countable.
+
+**C2.** Andaikan semua real pada $(0,1)$ dapat didaftar $r_1,r_2,\ldots$ dengan expansion desimal yang dipilih bukan tail sembilan. Bangun angka baru $r$ dengan digit ke-$n$ lima jika digit ke-$n$ dari $r_n$ bukan lima, dan enam jika digit itu lima. Angka baru tidak memiliki ambiguity tail nol/sembilan dan berbeda dari setiap $r_n$ pada digit diagonal. Bertentangan dengan daftar lengkap. Maka interval uncountable.
+
+**C3.** Jika bilangan transcendental real countable, union dengan bilangan algebraic yang countable akan memberi real countable, bertentangan C2. Jadi transcendental set uncountable. Argumen existence ini tidak memberi nilai spesifik salah satu bilangannya.
+
+**C4.** Karena $P(p/q)\ne0$ dan koefisien integer, $q^d P(p/q)$ merupakan integer nonnol. Maka $|P(p/q)|\ge1/q^d$. Pada interval kompak di sekitar $\alpha$, magnitude derivative $P'$ dibatasi $M\gt 0$. MVT dan $P(\alpha)=0$ memberi
+
+```math
+|P(p/q)|=|P(p/q)-P(\alpha)|\le M|\alpha-p/q|.
+```
+
+Gabungkan mendapatkan $|\alpha-p/q|\ge1/(Mq^d)$. Konstanta $c=1/M$ bergantung polynomial dan interval, bukan rasional yang cukup dekat.
+
+**C5.** Truncated sum $L_N=\sum_{n=1}^N10^{-n!}$ rasional dengan denominator $q_N=10^{N!}$ (tidak harus reduced). Sisa positif dan untuk $N\ge2$,
+
+```math
+0\lt L-L_N\le2\cdot10^{-(N+1)!}
+=\frac2{q_N^{N+1}}.
+```
+
+Jika $L$ rasional $p/q$, selisih dengan $L_N$ yang berbeda sekurang-kurangnya $1/(q q_N)$, bertentangan dengan bound untuk $N$ besar. Maka irrational. Jika lebih lanjut algebraic degree $d$, C4 memberi bound $c/q_N^d$ dari minimal polynomial. Pilih $N+1\gt d$ dan cukup besar sehingga $2/q_N^{N+1}\lt c/q_N^d$, kontradiksi. Jadi transcendental.
+
+#### 7. Pembahasan D
+
+**D1.** Fungsi monoton meningkat memiliki left/right limits di setiap titik interior, melalui supremum/infimum. Ketidak-kontinuan jump terjadi bila left dan right limits berbeda. Untuk setiap titik discontinuity pilih satu bilangan rasional di antara kedua limits. Interval jump berbeda tidak tumpang tindih karena monotonicity, sehingga pilihan rasional berbeda; injeksi ke countable set Q. Maka discontinuities interior countable. Endpoints menambah paling banyak dua titik. Untuk fungsi menurun, gunakan negatifnya. Bila interval tak terbatas, lokal melalui union countable interval kompak, dengan endpoint issues terpisah.
+
+**D2.** $f\sim g$ berarti ratio menuju satu, bukan selisih absolut menuju nol. Contoh $f(x)=x+\sqrt x$, $g(x)=x$ untuk $x\to\infty$: $f/g=1+1/\sqrt x\to1$, tetapi $f-g=\sqrt x\to\infty$.
+
+**D3.** Ambil $g(x)=x$, $f(x)=x+\sin(x^2)$ untuk $x\ge1$. Rasionya menuju satu karena sinus bounded. Namun $g'=1$ dan $f'=1+2x\cos(x^2)$, yang berosilasi dengan magnitude takbounded pada subsequence. Jadi derivatif tidak asymptotically equivalent. Diferensiasi sebuah hubungan asymptotic memerlukan syarat tambahan.
+
+**D4.** Setiap faktor integer $m$ dari satu sampai $n$ menyumbangkan satu faktor $p$ untuk setiap pangkat $p^j$ yang membaginya. Banyak kelipatan $p^j$ tidak melebihi $n$ adalah $\lfloor n/p^j\rfloor$. Jumlahkan kontribusinya atas $j$ untuk memperoleh valuation total. Untuk $p^j\gt n$, floor nol; karena itu hanya finitely many nonzero terms.
+
+**D5.** Prime density halus bukan data eksak: prima adalah himpunan diskret dan asumsi distribusi lokal memerlukan proof. Mengganti jumlah berbobot dengan integral memerlukan estimasi galat yang benar. Bahkan jika hubungan asymptotic sudah diperoleh, mendiferensiasikannya tidak sah secara umum, seperti D3. Heuristic memberi arah, tebakan formula dan cara menyusun proof; ia tidak membuktikan PNT. Teorema bilangan prima dinyatakan sebagai theorem yang memang diketahui, tetapi argumen heuristik sumber tidak diperlakukan sebagai pembuktian.
+
+#### 8. Pembahasan tantangan
+
+**T1.** Karena $f_n$ berdegree $2n$, $f_n^{(2n+2)}=0$. Saat menghitung $G''+\pi^2G$, semua suku turunan genap tingkat positif saling membatalkan, menyisakan
+
+```math
+G''+\pi^2G=b^n\pi^{2n+2}f_n=\pi^2a^nf_n.
+```
+
+Definisikan $H=G'\sin(\pi x)-\pi G\cos(\pi x)$. Aturan product memberi
+
+```math
+H'=(G''+\pi^2G)\sin(\pi x)=\pi^2a^nf_n(x)\sin(\pi x).
+```
+
+Integralkan nol ke satu dan gunakan $\sin0=\sin\pi=0$, $\cos0=1,\cos\pi=-1$. Maka
+
+```math
+\pi\int_0^1a^nf_n(x)\sin(\pi x)dx=G(0)+G(1).
+```
+
+Ruas kanan integer dari A5. Pada interior, $f_n$ dan $\sin(\pi x)$ positif. Karena $0\lt f_n(x)\lt 1/n!$, ruas kiri strict antara nol dan $\pi a^n/n!$. Untuk $n$ cukup besar, upper bound kurang dari satu oleh A2. Kontradiksi. Ini membuktikan $\pi^2$ irrational dan oleh sebab itu $\pi$ irrational.
+
+**T2.** Untuk fixed $n,k$, pada interval $[0,k]$ terdapat $C\gt 0$ yang membatasi $|x|$ dan semua $|x-j|$ ($1\le j\le n$), dengan $C\ge1$. Maka
+
+```math
+|P_p(x)|\le \frac{C^{(n+1)p}}{(p-1)!}.
+```
+
+Jadi $|E_k|\le e^k k C^{(n+1)p}/(p-1)!\to0$ melalui ratio factorial, bahkan hanya sepanjang prime. Asumsi polynomial equation setelah dikalikan $M$ memberi
+
+```math
+0=a_0M+\sum_{k=1}^na_kM_k+\sum_{k=1}^na_kE_k.
+```
+
+Pilih prime $p$ lebih besar dari $n,|a_0|$ dan cukup besar untuk menjamin absolute total error kurang dari satu. Ada arbitrarily large primes. Dari B3–B5, bagian integer nonnol, sehingga tidak bisa dibatalkan oleh bilangan dengan absolute value kurang dari satu. Maka $e$ tidak algebraic.
+
+**T3.** Pilih polynomial integer nonnol degree paling kecil yang memiliki akar $\alpha$; karena $\alpha$ irrational, degree $d\ge2$. Jika sebuah rasional $r$ merupakan akar polynomial ini, faktor $x-r$ membaginya di $\mathbb Q[x]$. Quotient memiliki $\alpha$ sebagai akar karena $\alpha\ne r$; setelah melipatgandakan denominator koefisien, diperoleh polynomial integer dengan degree lebih kecil, kontradiksi. Maka $P(p/q)\ne0$ bagi setiap rasional. Terapkan MVT seperti C4 pada interval radius satu sekitar $\alpha$; maksimum derivative finite dan dapat dipilih positif. Dengan demikian satu konstanta $c\gt 0$ berlaku untuk setiap rasional dalam interval tersebut.
+
+**T4.** Untuk $\epsilon\gt 0$, karena $f/g\to1$ dan $g$ nonnegatif serta positif eventual pada tempat ratio didefinisikan, pilih $X$ sehingga
+
+```math
+(1-\epsilon)g(t)\le f(t)\le(1+\epsilon)g(t)
+\quad(t\ge X).
+```
+
+Integrasikan dari $X$ ke $x$. Integral dari $a$ ke $X$ bagi $f,g$ adalah bilangan tetap karena local integrability. Bagi seluruh ketaksamaan oleh $\int_a^xg$ yang menuju infinity; kontribusi fixed prefix menuju nol. Limit inferior ratio paling sedikit $1-\epsilon$ dan limit superior paling tinggi $1+\epsilon$. Biarkan $\epsilon\to0$, hasil satu. Ini teorema untuk **integrasi** asymptotic dengan positivity/divergence, bukan lisensi untuk mendiferensiasikan equivalence.
+
+#### 9. Gerbang penguasaan dan sumber
+
+Target 64/80 poin dan minimal 14/20 pada tiap kelompok. Tantangan T1–T2 merupakan proof substansial; Anda dapat meluangkan beberapa sesi untuk menulis ulang setiap langkah. Tidak perlu menghafal polynomial bantu tanpa mengerti alasan integer, nonzero dan bound factorial.
+
+Kredit R4 Spivak Ch16 hlm.324–329 dan Ch21 hlm.442–451, R7 Courant–Robbins VIII Supplement §4 hlm.482–486. Semua latihan, angka dan rumusan pembahasan orisinal berdasarkan struktur pembuktian yang telah dipelajari. Status aritmetika yang tidak dibuktikan atau masalah histori tidak diklaim selesai dari heuristik. Tujuan latihan adalah kemampuan memisahkan bukti, conjecture, dan perkiraan numerik.
+
 ## Referensi
 
 Kredit per bagian terdapat dalam naskah. Lihat [register referensi lengkap](REFERENCES.md).
