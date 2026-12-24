@@ -1,6 +1,6 @@
 # High School Geometry
 
-Bagian wajib **Basic Math**, memakai R8 Serge Lang dan Gene Murrow, *Geometry: A High School Course*, edisi kedua, Springer, 1988. Seluruh 12 bab dan 55 bagian bernomor pada daftar isi sumber masuk cakupan, bukan pilihan topik. Cakupan berikut adalah peta penulisan orisinal, bukan salinan buku. Daftar isi dan nomor halaman awal diperiksa; Bab 1–11 dan pendahuluan sudah dibaca untuk penulisan materi saat ini.
+Bagian wajib **Basic Math**, memakai R8 Serge Lang dan Gene Murrow, *Geometry: A High School Course*, edisi kedua, Springer, 1988. Seluruh 12 bab dan 55 bagian bernomor pada daftar isi sumber masuk cakupan, bukan pilihan topik. Cakupan berikut adalah peta penulisan orisinal, bukan salinan buku. Daftar isi dan nomor halaman awal diperiksa; Bab 1–11, Bab 12 §§1–3 dan pendahuluan sudah dibaca untuk penulisan materi saat ini.
 
 **Prasyarat:** [aritmetika dan elementary algebra](../README.md), khususnya garis bilangan, persamaan, operasi bilangan real, akar, dan rasio. Tidak diperlukan kalkulus, matriks, atau pemrograman. Notasi dan pembuktian diperkenalkan sebelum dipakai. Setiap kode 5.2, 6.1, dan seterusnya boleh dipecah menjadi beberapa naskah kecil menurut beban konsep; urutan dan nomor tidak berarti satu topik hanya boleh mendapat satu halaman.
 
@@ -96,22 +96,22 @@ Nomor R8 di bawah merujuk bab dan seksi sumber, dengan halaman awal cetak; halam
 | 11 §6 | 340 | [10.1](ch10-01-transformations.md) | Rotasi dengan pusat serta sudut berarah, konvensi orientasi dan titik tetap. |
 | 11 §7 | 346 | [10.1](ch10-01-transformations.md) | Translasi oleh vektor; perpindahan seragam, hubungan bangun dan citra. |
 | 11 §8 | 348 | [10.1](ch10-01-transformations.md) | Representasi translasi dengan koordinat; invers dan komposisi translasi. |
-| 12 §1 | 356 | 10.2a | Definisi isometri dari pelestarian jarak; sifat injektif dan bukti contoh/noncontoh. |
-| 12 §2 | 363 | 10.2b | Hubungan isometri dengan koordinat dan jarak; uji transformasi konkret. |
-| 12 §3 | 367 | 10.2c | Komposisi isometri, identitas dan invers; urutan komposisi tidak selalu komutatif. |
+| 12 §1 | 356 | [10.2 A](ch10-02a-isometries-inverses.md) | Definisi isometri dari pelestarian jarak; sifat injektif dan bukti contoh/noncontoh. |
+| 12 §2 | 363 | [10.2 A](ch10-02a-isometries-inverses.md) | Hubungan isometri dengan koordinat dan jarak; uji transformasi konkret. |
+| 12 §3 | 367 | [10.2 A](ch10-02a-isometries-inverses.md) | Komposisi isometri, identitas dan invers; urutan komposisi tidak selalu komutatif. |
 | 12 §4 | 377 | 10.2d | Kongruensi melalui isometri; kesetaraan definisi yang digunakan sebelumnya. |
 | 12 §5 | 381 | 10.2e | Kembali ke kriteria Euclid dan buktikan dari pemetaan serta jarak, tanpa penalaran melingkar. |
 | 12 §6 | 384 | 10.2f | Dekomposisi isometri bidang menjadi komposisi refleksi; buktikan dengan syarat yang tepat. |
 
-**Status:** R8 Bab 11 lengkap; Bab 12 berikutnya. Gerbang: membuktikan bahwa sebuah pemetaan mempertahankan jarak dan menjelaskan kongruensi secara struktural.
+**Status:** R8 Bab 11 lengkap; Bab 12 §§1–3 lengkap; §§4–6 berikutnya. Gerbang: membuktikan bahwa sebuah pemetaan mempertahankan jarak dan menjelaskan kongruensi secara struktural.
 
 ## Pelengkap wajib dari R1
 
 - [6.3](ch06-03-distance-circles.md): titik rasional pada lingkaran (R1 8 §4, hlm. 206); konstruksi dan hubungan persamaan dengan parameter rasional.
 - [8.3 A](ch08-03a-dilation-area-length.md) dan [8.3 B](ch08-03b-circumference-similarity.md): luas cakram dan hubungan dengan keliling (R1 7 §1–2, hlm. 173 dan 180); jelaskan pendekatan dan landasan pengukuran.
-- 10.2g: invers dan karakterisasi isometri bidang (R1 6 §4–5, hlm. 155 dan 163); pelihara jarak, bukti sifat invers, dan karakterisasi pemetaan.
+- [10.2 A](ch10-02a-isometries-inverses.md), 10.2 B: invers dan karakterisasi isometri bidang (R1 6 §4–5, hlm. 155 dan 163); pelihara jarak, bukti sifat invers, dan karakterisasi pemetaan.
 
-Pelengkap tersebut terhitung dalam cakupan R1, bukan tambahan jumlah 55 seksi R8. Bagian 6.3 dan luas/keliling 8.3 A–B tersedia; pelengkap 10.2g belum ditulis.
+Pelengkap tersebut terhitung dalam cakupan R1, bukan tambahan jumlah 55 seksi R8. Bagian 6.3 dan luas/keliling 8.3 A–B tersedia; invers 10.2 A tersedia, karakterisasi 10.2 B belum ditulis.
 
 ## Standar penyelesaian
 

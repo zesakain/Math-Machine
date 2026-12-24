@@ -10002,5 +10002,305 @@
       }
     ],
     "audit": "R8 Bab 11 §§1–8 hlm. 321–355 (PDF 333–367 sampai Bab 12; tambahan 353–355 seluruhnya), R1 Bab 6 §1 hlm. 133–143 (PDF 149–159 hingga §2) dibaca utuh; visual R8 335,346,355. Definisi transformasi, fungsi total unik dan image/set/equality/fixed points, eksperimen bentuk sebanding dan simetri huruf/palindrom (font), regular n-gon axes, bangun tanpa sumbu, pola tinta/ruang sebagai referensi nonklinis, konstruksi jangka/penggaris, arbitrary line normal reflection dan fixed/inverse/segment proof, 3D coordinate planes, straightedge-only known pair construction plus degeneracy remedy, shortest one/two boundary with necessary feasibility/order, semua keluarga §1–4. Reflection point/midpoint origin/rectangle/3D, dilation positive/degenerate dari R1, signed directed rotations modulo 360 termasuk arbitrary real/floor proof dan equality, identity vs motion, quarter/half/oblique coordinate, polygon around vertex/center dan correspondence set-vs-label. Translasi AB vs O(B−A) parallelogram (collinear boundary), norm/coordinate/geometric proof, equality iff displacement, fixed points, periodik infinite vs bounded, image triangle/line/circle, composition/inverse translation, physics symmetry as model dan source Feynman summarized, extra fixed/custom maps, chained transformations/distance/area/angle. Seluruh keluarga akhir R8 dan R1. 150 latihan,25 evaluasi,175 pembahasan,152 cek eksak; 3 SVG orisinal."
+  },
+  "R8 12.1": {
+    "source_pages": "356–363",
+    "manuscript": [
+      {
+        "path": "books/basic-math/geometry/ch10-02a-isometries-inverses.md",
+        "heading": "1. Isometri: definisi, observasi dan pembuktian"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-02a-isometries-inverses.md",
+        "heading": "2. Norma dan jarak; contoh isometri dibuktikan"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-02a-isometries-inverses.md",
+        "heading": "3. Citra ruas, sinar, garis, sudut, area dan lingkaran"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-02a-isometries-inverses.md",
+        "heading": "4. Titik tetap: dari satu hingga tiga, lalu ruang"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-02a-isometries-inverses.md",
+        "heading": "5. Komposisi, urutan, identitas, asosiatif"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-02a-isometries-inverses.md",
+        "heading": "6. Iterasi, orde, invers dan hukum eksponen"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-02a-isometries-inverses.md",
+        "heading": "7. Tabel komposisi dan permutasi poligon beraturan"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-02a-isometries-inverses.md",
+        "heading": "8. Latihan bertingkat"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-02a-isometries-inverses.md",
+        "heading": "9. Pembahasan latihan"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-02a-isometries-inverses.md",
+        "heading": "10. Evaluasi mandiri"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-02a-isometries-inverses.md",
+        "heading": "11. Pembahasan evaluasi dan audit"
+      }
+    ],
+    "audit": "R8 §§12.1–12.3 hlm. 356–376 (PDF 368–388 hingga §4), R1 §§6.2–6.4 hlm. 143–163 (PDF 159–179 hingga §5, latihan §3 hlm.155 termasuk) dibaca utuh; visual R8 362/375 untuk konfigurasi radial dan persamaan commute. Definisi isometri dan status postulat vs bukti koordinat, norm/negation, projection y-axis dan citra triangle, dilation, 3D/nD, injektivitas vs surjektivitas belum asumsi. Dua inklusi ruas/sinar/garis via SEG, pelestarian sudut melalui dot dan jarak, parallel/perpendicular/rectangle area, lingkaran/disc dua inklusi jika inverse, fixed satu titik circle exact possibilities, dua titik menetapkan seluruh garis dengan tiga kasus, tiga noncollinear identity dan nD generalization. Model mediatriks, midpoint crossing dan radial equal-angle mapping. Komposisi urutan, identity/associativity/closure, semua keluarga reflection/rotation/translation dan G_PQ/T_PQ, commute iff parallel vector, conjugation, perpendicular reflections, iteration/exponent/finite order; inverse existence conditional, uniqueness/cancellation/reverse, two fixed map equivalence, GCD orders dan self-inverse. Permutasi lengkap n=3,4,5,6, tabel komposisi untuk setiap termasuk alternatif H/V pada square dan hexagon; semua keluarga latihan, flower/lattice dan L-shape composition. 192 latihan,25 evaluasi,217 pembahasan,736 cek eksak (598 permutasi/tabel dan 138 koordinat/orde); 2 SVG orisinal."
+  },
+  "R8 12.2": {
+    "source_pages": "363–366",
+    "manuscript": [
+      {
+        "path": "books/basic-math/geometry/ch10-02a-isometries-inverses.md",
+        "heading": "1. Isometri: definisi, observasi dan pembuktian"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-02a-isometries-inverses.md",
+        "heading": "2. Norma dan jarak; contoh isometri dibuktikan"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-02a-isometries-inverses.md",
+        "heading": "3. Citra ruas, sinar, garis, sudut, area dan lingkaran"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-02a-isometries-inverses.md",
+        "heading": "4. Titik tetap: dari satu hingga tiga, lalu ruang"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-02a-isometries-inverses.md",
+        "heading": "5. Komposisi, urutan, identitas, asosiatif"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-02a-isometries-inverses.md",
+        "heading": "6. Iterasi, orde, invers dan hukum eksponen"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-02a-isometries-inverses.md",
+        "heading": "7. Tabel komposisi dan permutasi poligon beraturan"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-02a-isometries-inverses.md",
+        "heading": "8. Latihan bertingkat"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-02a-isometries-inverses.md",
+        "heading": "9. Pembahasan latihan"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-02a-isometries-inverses.md",
+        "heading": "10. Evaluasi mandiri"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-02a-isometries-inverses.md",
+        "heading": "11. Pembahasan evaluasi dan audit"
+      }
+    ],
+    "audit": "R8 §§12.1–12.3 hlm. 356–376 (PDF 368–388 hingga §4), R1 §§6.2–6.4 hlm. 143–163 (PDF 159–179 hingga §5, latihan §3 hlm.155 termasuk) dibaca utuh; visual R8 362/375 untuk konfigurasi radial dan persamaan commute. Definisi isometri dan status postulat vs bukti koordinat, norm/negation, projection y-axis dan citra triangle, dilation, 3D/nD, injektivitas vs surjektivitas belum asumsi. Dua inklusi ruas/sinar/garis via SEG, pelestarian sudut melalui dot dan jarak, parallel/perpendicular/rectangle area, lingkaran/disc dua inklusi jika inverse, fixed satu titik circle exact possibilities, dua titik menetapkan seluruh garis dengan tiga kasus, tiga noncollinear identity dan nD generalization. Model mediatriks, midpoint crossing dan radial equal-angle mapping. Komposisi urutan, identity/associativity/closure, semua keluarga reflection/rotation/translation dan G_PQ/T_PQ, commute iff parallel vector, conjugation, perpendicular reflections, iteration/exponent/finite order; inverse existence conditional, uniqueness/cancellation/reverse, two fixed map equivalence, GCD orders dan self-inverse. Permutasi lengkap n=3,4,5,6, tabel komposisi untuk setiap termasuk alternatif H/V pada square dan hexagon; semua keluarga latihan, flower/lattice dan L-shape composition. 192 latihan,25 evaluasi,217 pembahasan,736 cek eksak (598 permutasi/tabel dan 138 koordinat/orde); 2 SVG orisinal."
+  },
+  "R8 12.3": {
+    "source_pages": "367–376",
+    "manuscript": [
+      {
+        "path": "books/basic-math/geometry/ch10-02a-isometries-inverses.md",
+        "heading": "1. Isometri: definisi, observasi dan pembuktian"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-02a-isometries-inverses.md",
+        "heading": "2. Norma dan jarak; contoh isometri dibuktikan"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-02a-isometries-inverses.md",
+        "heading": "3. Citra ruas, sinar, garis, sudut, area dan lingkaran"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-02a-isometries-inverses.md",
+        "heading": "4. Titik tetap: dari satu hingga tiga, lalu ruang"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-02a-isometries-inverses.md",
+        "heading": "5. Komposisi, urutan, identitas, asosiatif"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-02a-isometries-inverses.md",
+        "heading": "6. Iterasi, orde, invers dan hukum eksponen"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-02a-isometries-inverses.md",
+        "heading": "7. Tabel komposisi dan permutasi poligon beraturan"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-02a-isometries-inverses.md",
+        "heading": "8. Latihan bertingkat"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-02a-isometries-inverses.md",
+        "heading": "9. Pembahasan latihan"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-02a-isometries-inverses.md",
+        "heading": "10. Evaluasi mandiri"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-02a-isometries-inverses.md",
+        "heading": "11. Pembahasan evaluasi dan audit"
+      }
+    ],
+    "audit": "R8 §§12.1–12.3 hlm. 356–376 (PDF 368–388 hingga §4), R1 §§6.2–6.4 hlm. 143–163 (PDF 159–179 hingga §5, latihan §3 hlm.155 termasuk) dibaca utuh; visual R8 362/375 untuk konfigurasi radial dan persamaan commute. Definisi isometri dan status postulat vs bukti koordinat, norm/negation, projection y-axis dan citra triangle, dilation, 3D/nD, injektivitas vs surjektivitas belum asumsi. Dua inklusi ruas/sinar/garis via SEG, pelestarian sudut melalui dot dan jarak, parallel/perpendicular/rectangle area, lingkaran/disc dua inklusi jika inverse, fixed satu titik circle exact possibilities, dua titik menetapkan seluruh garis dengan tiga kasus, tiga noncollinear identity dan nD generalization. Model mediatriks, midpoint crossing dan radial equal-angle mapping. Komposisi urutan, identity/associativity/closure, semua keluarga reflection/rotation/translation dan G_PQ/T_PQ, commute iff parallel vector, conjugation, perpendicular reflections, iteration/exponent/finite order; inverse existence conditional, uniqueness/cancellation/reverse, two fixed map equivalence, GCD orders dan self-inverse. Permutasi lengkap n=3,4,5,6, tabel komposisi untuk setiap termasuk alternatif H/V pada square dan hexagon; semua keluarga latihan, flower/lattice dan L-shape composition. 192 latihan,25 evaluasi,217 pembahasan,736 cek eksak (598 permutasi/tabel dan 138 koordinat/orde); 2 SVG orisinal."
+  },
+  "R1 6.2": {
+    "source_pages": "143–150",
+    "manuscript": [
+      {
+        "path": "books/basic-math/geometry/ch10-02a-isometries-inverses.md",
+        "heading": "1. Isometri: definisi, observasi dan pembuktian"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-02a-isometries-inverses.md",
+        "heading": "2. Norma dan jarak; contoh isometri dibuktikan"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-02a-isometries-inverses.md",
+        "heading": "3. Citra ruas, sinar, garis, sudut, area dan lingkaran"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-02a-isometries-inverses.md",
+        "heading": "4. Titik tetap: dari satu hingga tiga, lalu ruang"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-02a-isometries-inverses.md",
+        "heading": "5. Komposisi, urutan, identitas, asosiatif"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-02a-isometries-inverses.md",
+        "heading": "6. Iterasi, orde, invers dan hukum eksponen"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-02a-isometries-inverses.md",
+        "heading": "7. Tabel komposisi dan permutasi poligon beraturan"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-02a-isometries-inverses.md",
+        "heading": "8. Latihan bertingkat"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-02a-isometries-inverses.md",
+        "heading": "9. Pembahasan latihan"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-02a-isometries-inverses.md",
+        "heading": "10. Evaluasi mandiri"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-02a-isometries-inverses.md",
+        "heading": "11. Pembahasan evaluasi dan audit"
+      }
+    ],
+    "audit": "R8 §§12.1–12.3 hlm. 356–376 (PDF 368–388 hingga §4), R1 §§6.2–6.4 hlm. 143–163 (PDF 159–179 hingga §5, latihan §3 hlm.155 termasuk) dibaca utuh; visual R8 362/375 untuk konfigurasi radial dan persamaan commute. Definisi isometri dan status postulat vs bukti koordinat, norm/negation, projection y-axis dan citra triangle, dilation, 3D/nD, injektivitas vs surjektivitas belum asumsi. Dua inklusi ruas/sinar/garis via SEG, pelestarian sudut melalui dot dan jarak, parallel/perpendicular/rectangle area, lingkaran/disc dua inklusi jika inverse, fixed satu titik circle exact possibilities, dua titik menetapkan seluruh garis dengan tiga kasus, tiga noncollinear identity dan nD generalization. Model mediatriks, midpoint crossing dan radial equal-angle mapping. Komposisi urutan, identity/associativity/closure, semua keluarga reflection/rotation/translation dan G_PQ/T_PQ, commute iff parallel vector, conjugation, perpendicular reflections, iteration/exponent/finite order; inverse existence conditional, uniqueness/cancellation/reverse, two fixed map equivalence, GCD orders dan self-inverse. Permutasi lengkap n=3,4,5,6, tabel komposisi untuk setiap termasuk alternatif H/V pada square dan hexagon; semua keluarga latihan, flower/lattice dan L-shape composition. 192 latihan,25 evaluasi,217 pembahasan,736 cek eksak (598 permutasi/tabel dan 138 koordinat/orde); 2 SVG orisinal."
+  },
+  "R1 6.3": {
+    "source_pages": "150–155",
+    "manuscript": [
+      {
+        "path": "books/basic-math/geometry/ch10-02a-isometries-inverses.md",
+        "heading": "1. Isometri: definisi, observasi dan pembuktian"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-02a-isometries-inverses.md",
+        "heading": "2. Norma dan jarak; contoh isometri dibuktikan"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-02a-isometries-inverses.md",
+        "heading": "3. Citra ruas, sinar, garis, sudut, area dan lingkaran"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-02a-isometries-inverses.md",
+        "heading": "4. Titik tetap: dari satu hingga tiga, lalu ruang"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-02a-isometries-inverses.md",
+        "heading": "5. Komposisi, urutan, identitas, asosiatif"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-02a-isometries-inverses.md",
+        "heading": "6. Iterasi, orde, invers dan hukum eksponen"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-02a-isometries-inverses.md",
+        "heading": "7. Tabel komposisi dan permutasi poligon beraturan"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-02a-isometries-inverses.md",
+        "heading": "8. Latihan bertingkat"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-02a-isometries-inverses.md",
+        "heading": "9. Pembahasan latihan"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-02a-isometries-inverses.md",
+        "heading": "10. Evaluasi mandiri"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-02a-isometries-inverses.md",
+        "heading": "11. Pembahasan evaluasi dan audit"
+      }
+    ],
+    "audit": "R8 §§12.1–12.3 hlm. 356–376 (PDF 368–388 hingga §4), R1 §§6.2–6.4 hlm. 143–163 (PDF 159–179 hingga §5, latihan §3 hlm.155 termasuk) dibaca utuh; visual R8 362/375 untuk konfigurasi radial dan persamaan commute. Definisi isometri dan status postulat vs bukti koordinat, norm/negation, projection y-axis dan citra triangle, dilation, 3D/nD, injektivitas vs surjektivitas belum asumsi. Dua inklusi ruas/sinar/garis via SEG, pelestarian sudut melalui dot dan jarak, parallel/perpendicular/rectangle area, lingkaran/disc dua inklusi jika inverse, fixed satu titik circle exact possibilities, dua titik menetapkan seluruh garis dengan tiga kasus, tiga noncollinear identity dan nD generalization. Model mediatriks, midpoint crossing dan radial equal-angle mapping. Komposisi urutan, identity/associativity/closure, semua keluarga reflection/rotation/translation dan G_PQ/T_PQ, commute iff parallel vector, conjugation, perpendicular reflections, iteration/exponent/finite order; inverse existence conditional, uniqueness/cancellation/reverse, two fixed map equivalence, GCD orders dan self-inverse. Permutasi lengkap n=3,4,5,6, tabel komposisi untuk setiap termasuk alternatif H/V pada square dan hexagon; semua keluarga latihan, flower/lattice dan L-shape composition. 192 latihan,25 evaluasi,217 pembahasan,736 cek eksak (598 permutasi/tabel dan 138 koordinat/orde); 2 SVG orisinal."
+  },
+  "R1 6.4": {
+    "source_pages": "155–162",
+    "manuscript": [
+      {
+        "path": "books/basic-math/geometry/ch10-02a-isometries-inverses.md",
+        "heading": "1. Isometri: definisi, observasi dan pembuktian"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-02a-isometries-inverses.md",
+        "heading": "2. Norma dan jarak; contoh isometri dibuktikan"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-02a-isometries-inverses.md",
+        "heading": "3. Citra ruas, sinar, garis, sudut, area dan lingkaran"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-02a-isometries-inverses.md",
+        "heading": "4. Titik tetap: dari satu hingga tiga, lalu ruang"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-02a-isometries-inverses.md",
+        "heading": "5. Komposisi, urutan, identitas, asosiatif"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-02a-isometries-inverses.md",
+        "heading": "6. Iterasi, orde, invers dan hukum eksponen"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-02a-isometries-inverses.md",
+        "heading": "7. Tabel komposisi dan permutasi poligon beraturan"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-02a-isometries-inverses.md",
+        "heading": "8. Latihan bertingkat"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-02a-isometries-inverses.md",
+        "heading": "9. Pembahasan latihan"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-02a-isometries-inverses.md",
+        "heading": "10. Evaluasi mandiri"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-02a-isometries-inverses.md",
+        "heading": "11. Pembahasan evaluasi dan audit"
+      }
+    ],
+    "audit": "R8 §§12.1–12.3 hlm. 356–376 (PDF 368–388 hingga §4), R1 §§6.2–6.4 hlm. 143–163 (PDF 159–179 hingga §5, latihan §3 hlm.155 termasuk) dibaca utuh; visual R8 362/375 untuk konfigurasi radial dan persamaan commute. Definisi isometri dan status postulat vs bukti koordinat, norm/negation, projection y-axis dan citra triangle, dilation, 3D/nD, injektivitas vs surjektivitas belum asumsi. Dua inklusi ruas/sinar/garis via SEG, pelestarian sudut melalui dot dan jarak, parallel/perpendicular/rectangle area, lingkaran/disc dua inklusi jika inverse, fixed satu titik circle exact possibilities, dua titik menetapkan seluruh garis dengan tiga kasus, tiga noncollinear identity dan nD generalization. Model mediatriks, midpoint crossing dan radial equal-angle mapping. Komposisi urutan, identity/associativity/closure, semua keluarga reflection/rotation/translation dan G_PQ/T_PQ, commute iff parallel vector, conjugation, perpendicular reflections, iteration/exponent/finite order; inverse existence conditional, uniqueness/cancellation/reverse, two fixed map equivalence, GCD orders dan self-inverse. Permutasi lengkap n=3,4,5,6, tabel komposisi untuk setiap termasuk alternatif H/V pada square dan hexagon; semua keluarga latihan, flower/lattice dan L-shape composition. 192 latihan,25 evaluasi,217 pembahasan,736 cek eksak (598 permutasi/tabel dan 138 koordinat/orde); 2 SVG orisinal."
   }
 }
