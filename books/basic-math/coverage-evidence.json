@@ -972,5 +972,89 @@
       }
     ],
     "audit": "Perkalian pola dan aturan tanda dari bukti, magnitudo dan semua tanda/nol, pembagian inverse dan cek hasil, operasi bersarang termasuk lawan, kurung/garis pecahan/pembilang-penyebut, formula P=R−C, (x−u)/s, linear per skala dengan input negatif, selisih dua input berindeks dikali pangkat empat, produk beberapa faktor berurutan dan hasil bagi dengan parameter nonnol, review domain asli positif, pembatalan pangkat basis berkelompok, pangkat dari pangkat dan tanda. Latihan 35–62, 69–77; pendalaman eksponen lanjutan tidak diklaim selesai."
+  },
+  "R2 5.7": {
+    "source_pages": "R2 revisi 2009/PDF 2010, hlm. 313–321 (hingga §5.8 mulai hlm. 322)",
+    "manuscript": [
+      {
+        "path": "books/basic-math/ch02-02-inequalities.md",
+        "heading": "2. Bahasa urutan dan kartu istilah"
+      },
+      {
+        "path": "books/basic-math/ch02-02-inequalities.md",
+        "heading": "3. Mengapa hukum pertidaksamaan bekerja"
+      },
+      {
+        "path": "books/basic-math/ch02-02-inequalities.md",
+        "heading": "4. Menyelesaikan pertidaksamaan secara sistematis"
+      },
+      {
+        "path": "books/basic-math/ch02-02-inequalities.md",
+        "heading": "5. Garis bilangan sebagai grafik yang eksak"
+      },
+      {
+        "path": "books/basic-math/ch02-02-inequalities.md",
+        "heading": "6. Pertidaksamaan majemuk: dua syarat pada saat yang sama"
+      },
+      {
+        "path": "books/basic-math/ch02-02-inequalities.md",
+        "heading": "7. Pemodelan pembatasan dan kasus diskret"
+      },
+      {
+        "path": "books/basic-math/ch02-02-inequalities.md",
+        "heading": "8. Audit cara berpikir dan review kumulatif"
+      },
+      {
+        "path": "books/basic-math/ch02-02-inequalities.md",
+        "heading": "9. Latihan bertingkat"
+      },
+      {
+        "path": "books/basic-math/ch02-02-inequalities.md",
+        "heading": "10. Pembahasan latihan"
+      },
+      {
+        "path": "books/basic-math/ch02-02-inequalities.md",
+        "heading": "11. Evaluasi penguasaan tanpa kunci"
+      }
+    ],
+    "audit": "Klasifikasi empat relasi dan noncontoh linear, jumlah solusi pada domain real, bukti tambah/kurang/kali/bagi berdasarkan urutan dan tanda, transformasi ekuivalen/koefisien nol, pecahan positif/negatif, desimal dan kurung bersarang, variabel kedua ruas, grafik dengan titik batas, majemuk pada tiga ruas termasuk pembalikan, irisan kosong/singleton/gabungan, terjemahan, rasio dan selisih, batas lebar/luas dengan integer dan real (maksimum/minimum), serta review pangkat, nilai mutlak, produk binomial, persen dan keliling. Latihan 1–49, 50–53 dan evaluasi."
+  },
+  "R2 7.2": {
+    "source_pages": "R2 revisi 2009/PDF 2010, hlm. 412–419 (hingga sebelum §7.3)",
+    "manuscript": [
+      {
+        "path": "books/basic-math/ch02-02-inequalities.md",
+        "heading": "2. Bahasa urutan dan kartu istilah"
+      },
+      {
+        "path": "books/basic-math/ch02-02-inequalities.md",
+        "heading": "4. Menyelesaikan pertidaksamaan secara sistematis"
+      },
+      {
+        "path": "books/basic-math/ch02-02-inequalities.md",
+        "heading": "5. Garis bilangan sebagai grafik yang eksak"
+      },
+      {
+        "path": "books/basic-math/ch02-02-inequalities.md",
+        "heading": "6. Pertidaksamaan majemuk: dua syarat pada saat yang sama"
+      },
+      {
+        "path": "books/basic-math/ch02-02-inequalities.md",
+        "heading": "8. Audit cara berpikir dan review kumulatif"
+      },
+      {
+        "path": "books/basic-math/ch02-02-inequalities.md",
+        "heading": "9. Latihan bertingkat"
+      },
+      {
+        "path": "books/basic-math/ch02-02-inequalities.md",
+        "heading": "10. Pembahasan latihan"
+      },
+      {
+        "path": "books/basic-math/ch02-02-inequalities.md",
+        "heading": "11. Evaluasi penguasaan tanpa kunci"
+      }
+    ],
+    "audit": "Definisi grafik sebagai himpunan solusi geometris, sumbu garis bilangan dengan label, posisi asal, ruang acuan 1,2,3,n koordinat dan konvensi sumbu tegak lurus, membedakan dimensi intrinsik dari dimensi ruang acuan, titik solusi persamaan tunggal termasuk pecahan/nol dan skala bukan satu, sinar/interval dan ujung inklusif/eksklusif pada pertidaksamaan linear/majemuk termasuk negatif, review pangkat hasil kali, faktor sekutu, penyelesaian pertidaksamaan dan substitusi dua peubah. Latihan 31–40, 49, 54–56, evaluasi 12–13 dan 17."
   }
 }
