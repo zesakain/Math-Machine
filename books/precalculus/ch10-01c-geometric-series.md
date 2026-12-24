@@ -941,7 +941,7 @@ Untuk soal toleransi, pertahankan perbedaan antara  $N$ sebagai indeks terakhir 
     =\frac{16}9-\frac23=\frac{10}9.
 ```
 
-    Kedua deret pembentuk konvergen, sehingga linearitas jumlah parsial dan limit membenarkan operasi. Deret nilai mutlaknya $\sum(4k+3)(1/2)^k$ juga konvergen sebagai kombinasi deret berbobot dan geometri dengan rasio setengah. Jadi konvergensinya absolut.
+Kedua deret pembentuk konvergen, sehingga linearitas jumlah parsial dan limit membenarkan operasi. Deret nilai mutlaknya $\sum(4k+3)(1/2)^k$ juga konvergen sebagai kombinasi deret berbobot dan geometri dengan rasio setengah. Jadi konvergensinya absolut.
 
 Gerbang penguasaan:
 
