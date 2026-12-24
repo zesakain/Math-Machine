@@ -15,3 +15,9 @@ Pemilik meminta perbaikan keterbacaan dan rumus, bukan penambahan cakupan. Basel
 - Revisi bahasa aljabar pada 11 berkas dari audit cabang `qa/readability-algebra` commit e5766a446f82a3c79321641ded7e9c4971c8ca70; revisi menyeluruh Bab 13.1, dengan semua 141 latihan dan 25 evaluasi dipertahankan. Dua judul terkait ledger diterjemahkan dan referensi diperbarui.
 - Tambah validasi source-to-HTML untuk tiap rumus, dan kompilasi TeX oleh MathJax 3.2.2 tanpa menyembunyikan perintah tak dikenal. Ini gerbang build, bukan klaim kualitas semantik otomatis.
 - Audit bahasa bab lain dan pengujian publik setelah deploy masih berlangsung; jangan mulai Precalculus sebelum gerbang Basic Math dan peninjauan kualitas selesai.
+
+## Perbaikan tahap kedua
+
+- CI tahap pertama menghentikan deploy: pengubah fenced math keliru menghasilkan dolar tunggal. Diperbaiki dan pengujian selanjutnya dilakukan tanpa mem-bypass gerbang.
+- Integrasi cabang geometry 63287029d4699075cd28187396b747f4bb14222b: 11 bab, koreksi tiga kekeliruan matematika/notasi dan pembuktian, perbaikan bahasa dan langkah terstruktur. Revisi utama Bab 10.1, 10.2 A/B, 9.1, serta 8.3 A. Peninjauan tiap jawaban numerik secara menyeluruh masih diperlukan.
+- Bab 14.1: penjelasan induksi, sigma, perhitungan jumlah, fungsi dan model pantulan diurai langkah demi langkah, tidak menambah locator baru.

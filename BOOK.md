@@ -40983,7 +40983,7 @@ Kerjakan dengan kertas kisi berunit sama, dan gunakan bentuk eksak kecuali dimin
 
 8. $x=2$; vertikal.
 
-9. $y-(-2)=\frac{1}{4}(x-(-1))$; slope $\frac{1}{4}$.
+9. $y-(-2)=\frac{1}{4}(x-(-1))$; gradien $\frac{1}{4}$.
 
 10. x=-7 atau -1
 
@@ -42662,7 +42662,17 @@ Rumah: fasad persegi panjang lebar 12 m, tinggi tembok 8 m; atap segitiga sama k
      
 Kabin alas rectangle W×L, tinggi dinding H, atap dua persegi panjang miring dengan panjang miring s, dua gable segitiga sama kaki di muka dan belakang. Tinggi gable $h=\sqrt{s^2-(W/2)^2}$. Luas tanpa lantai: dua dinding panjang $2LH$, dua dinding ujung $2WH$, dua gable $Wh$, dua bidang atap $2Ls$. Contoh W=6,L=9,H=4,s=5: h=4, total 72+48+24+90=234 m². 
      
-Dua segitiga kanan berturut: O=(0,0), M=(0,1), P=(1,0), $Q=(1+\sqrt{2},0)$, sehingga MO=OP=1 dan MP=PQ=√2. Untuk MQ, gunakan kanan OMQ dengan kaki 1 dan $1+\sqrt2$: $MQ=\sqrt{4+2\sqrt2}$. Pada segitiga MPQ sama kaki dengan MP=PQ, sudut di P adalah suplementer sudut 45° dari MOP, yaitu 135°. Sudut M dan Q masing-masing 22.5°. Sudut QMO pada M adalah 45+22.5=67.5°. Ini menguji kombinasi akar dan sudut, bukan sekadar menghafal 45.
+Ambil $O=(0,0)$, $M=(0,1)$, $P=(1,0)$ dan $Q=(1+\sqrt2,0)$. Segitiga MOP siku-siku dengan $MO=OP=1$, sehingga $MP=\sqrt2=PQ$.
+
+Untuk panjang MQ, gunakan segitiga siku-siku OMQ. Panjang kaki-kakinya 1 dan $1+\sqrt2$.
+
+```math
+MQ=\sqrt{1+(1+\sqrt2)^2}=\sqrt{4+2\sqrt2}.
+```
+
+Pada segitiga MPQ yang sama kaki, sudut di P adalah suplemen dari 45°, yaitu 135°. Dua sudut alas sama besar, masing-masing 22,5°.
+
+Sudut QMO pada M adalah $45^\circ+22{,}5^\circ=67{,}5^\circ$. Contoh ini menghubungkan perhitungan akar dengan penalaran sudut.
 
 ##### 8. Latihan
 
@@ -44030,7 +44040,7 @@ Nyatakan busur yang dicegat, tipe sudut luar, dan kondisi bangun.
 
 13. 30.
 
-14. Bukan integer; $n=\frac{90}{7}$.
+14. Bukan bilangan bulat; $n=\frac{90}{7}$.
 
 15. Pisahkan dengan diameter, masing-masing setengah busur; tambahkan yang tidak memuat vertex.
 
@@ -44715,21 +44725,21 @@ Target 20/25, semua soal tentang syarat SSS/ASA/SAS/SSA, incenter dan pembuktian
 
 ##### 1. Skala sebagai pemetaan
 
-Gambarlah titik O, titik P selain O. Letakkan P' pada sinar OP dua kali sejauh P dari O. Ini dilatasi dengan pusat O dan faktor 2. Pada satu kertas, perbesar titik-titik vertex sebuah segitiga, sambungkan hasilnya. Perhatikan bahwa pusat tetap dan garis sinar dari pusat melalui setiap titik tidak berubah arah. Untuk r=1/3, titik bergerak lebih dekat ke pusat, bukan otomatis ke origin koordinat yang lain. 
+Gambarlah titik O, titik P selain O. Letakkan P' pada sinar OP dua kali sejauh P dari O. Ini dilatasi dengan pusat O dan faktor 2. Pada satu kertas, perbesar titik-titik titik sudut sebuah segitiga, sambungkan hasilnya. Perhatikan bahwa pusat tetap dan garis sinar dari pusat melalui setiap titik tidak berubah arah. Untuk r=1/3, titik bergerak lebih dekat ke pusat, bukan otomatis ke titik asal koordinat yang lain. 
 
 | Istilah | Asal | Definisi/status |
 |---|---|---|
 | Dilatasi | Latin *dilatare*, meluaskan. | Pemetaan pusat O dan faktor r>0, P' pada sinar OP dengan OP'=r OP; O tetap. |
-| Pusat | Latin *centrum* untuk istilah center. | Titik tetap yang dipakai sebagai referensi skala. |
+| Pusat | Latin *centrum* untuk istilah pusat. | Titik tetap yang dipakai sebagai referensi skala. |
 | Homoteti | Yunani *homos* (sama), *tithenai* (meletakkan). | Nama lain pemetaan skala seragam dari pusat. |
 | Anisotropik | Yunani *anisos*, tidak sama dan *tropos*, arah. | Skala berlainan per arah, tidak selalu mempertahankan bentuk dan sudut. |
-| Approximation | Latin *approximare*, mendekati. | Menggunakan hasil yang dapat dihitung untuk membatasi/menaksir besaran; bukan equality eksak. |
+| Pendekatan | Latin *approximare*, mendekati. | Menggunakan hasil yang dapat dihitung untuk membatasi/menaksir besaran; bukan equality eksak. |
 | Limit | Latin *limes*, batas. | Nilai yang didekati oleh proses yang diperinci; definisi rigor ada di kalkulus. |
-| Rectifiable | Latin *rectus*, lurus dan *facere*, membuat. | Kurva yang panjangnya dapat didefinisikan berhingga melalui panjang polygonal. |
-| Ellipse | Yunani *elleipsis*, kekurangan. | Pada bab ini citra unit circle oleh skala berbeda per sumbu. |
+| Rektifiabel (*rectifiable*) | Latin *rectus*, lurus dan *facere*, membuat. | Kurva yang panjangnya dapat didefinisikan dan berhingga melalui pendekatan garis-garis poligonal. |
+| Ellipse | Yunani *elleipsis*, kekurangan. | Pada bab ini citra lingkaran satuan oleh skala berbeda per sumbu. |
 | Ellipsoid | Ellipse + Yunani *eidos*, bentuk. | Citra bola oleh skala positif berbeda di tiga sumbu. |
 
-Pemetaan berarti setiap titik domain diberi tepat satu citra. Notasi $D_{r,O}:P\mapsto P'$. Bila pusat origin dalam koordinat $(0,0)$, $P'=rP=(rx,ry)$. Karena r>0, P' pada sinar OP dan rumus jarak memberi
+Pemetaan berarti setiap titik domain diberi tepat satu citra. Notasi $D_{r,O}:P\mapsto P'$. Bila pusat titik asal dalam koordinat $(0,0)$, $P'=rP=(rx,ry)$. Karena r>0, P' pada sinar OP dan rumus jarak memberi
 
 ```math
 d(O,rP)=\sqrt{r^2x^2+r^2y^2}=r\,d(O,P).
@@ -44741,11 +44751,25 @@ Untuk pusat umum $O=(h,k)$, dari perpindahan P−O,
 D_{r,O}(P)=O+r(P-O)=(h+r(x-h), k+r(y-k)).
 ```
 
-Jika O=(2,1),P=(5,3),r=2, maka P'=(8,5), bukan (10,6). Jika r=1, identitas semua titik; untuk r≠1, hanya pusat tetap. Jika O berada di tengah bangun, pembesaran menyebar keluar dari O; jika O di luar, bangun bergeser sekaligus membesar. Dua hasil dengan pusat berbeda tetapi faktor sama kongruen karena $D_{r,O_2}(P)-D_{r,O_1}(P)=(1-r)(O_2-O_1)$, sebuah perpindahan konstan. Jika P=O, definisikan langsung citra O (sinar OP tidak terdefinisi saat P=O). 
+**Contoh.** Pusat $O=(2,1)$, titik $P=(5,3)$, dan faktor $r=2$. Maka
+
+```math
+P'=O+2(P-O)=(2,1)+2(3,2)=(8,5).
+```
+
+Bukan $(10,6)$, karena kita harus mengalikan perpindahan relatif terhadap pusat, bukan koordinat asli.
+
+Jika $r=1$, semua titik tetap. Jika $r\ne1$, hanya pusat tetap. Bila pusat berada di luar bangun, hasil dilatasi dapat bergeser sekaligus membesar. Dua dilatasi dengan faktor sama dan pusat berbeda menghasilkan bangun kongruen karena
+
+```math
+D_{r,O_2}(P)-D_{r,O_1}(P)=(1-r)(O_2-O_1),
+```
+
+yang merupakan perpindahan tetap. Jika $P=O$, definisikan citranya langsung sebagai $O$ karena sinar $OP$ tidak terdefinisi.
 
 ![Dilatasi pada pusat berbeda, dan skala bertanda](books/basic-math/geometry/assets/dilation-centers.svg)
 
-R1 Bab 9 §1 memperluas perkalian koordinat untuk semua c real. Untuk c=0, semua titik menjadi origin (atau pusat O bila formula pusat umum); bangun kolaps dan bukan dilatasi positif/invertibel. Jika c<0, tulis c=−r dengan r>0; $cP=-(rP)$ adalah dilatasi r kemudian refleksi titik melalui origin, yaitu $P\mapsto-P$. Refleksi ini rotasi 180° pada bidang, bukan refleksi terhadap sumbu x. Jika P=(−2,5), c=−3, citra (6,−15), berada pada sinar lawan dan jarak origin tiga kali. Dalam ruang 3D, $-P=(-x,-y,-z)$ adalah simetri pusat, bukan rotasi bidang tertentu. 
+R1 Bab 9 §1 memperluas perkalian koordinat untuk semua c real. Untuk c=0, semua titik menjadi titik asal (atau pusat O bila rumus pusat umum); bangun kolaps dan bukan dilatasi positif/invertibel. Jika c<0, tulis c=−r dengan r>0; $cP=-(rP)$ adalah dilatasi r kemudian refleksi titik melalui titik asal, yaitu $P\mapsto-P$. Refleksi ini rotasi 180° pada bidang, bukan refleksi terhadap sumbu x. Jika P=(−2,5), c=−3, citra (6,−15), berada pada sinar lawan dan jarak titik asal tiga kali. Dalam ruang 3D, $-P=(-x,-y,-z)$ adalah simetri pusat, bukan rotasi bidang tertentu. 
 
 Penting: jika $bP=cP$ dan $P\ne O$, salah satu komponen P bukan nol; dari $bp_i=cp_i$ bagi pada komponen itu mendapatkan b=c. Bila P=O semua hasil 0, tidak bisa menyimpulkan b=c. Ini versi pembatalan skalar pada titik. Dalam 3D, aturan perkalian tiap komponen sama; untuk $(2,-3,4)$, faktor −1/2 menghasilkan $(-1,3/2,-2)$.
 
@@ -44759,60 +44783,122 @@ D_{c,O}(Q)-D_{c,O}(P)=c(Q-P).
 
 Kuadrat jarak $c^2[(q_x-p_x)^2+(q_y-p_y)^2]$; akar utama memberi $d(P',Q')=|c|\,d(P,Q)$. Untuk c>0 hilangkan nilai mutlak; c<0 faktor tetap positif; c=0 semua jarak nol. Lakukan di 3D, tambahkan komponen ketiga, hasil identik; untuk nD jumlah kuadrat semua n komponen. Refleksi pusat c=−1 mempertahankan jarak. 
      
-Karena formula berlaku pada parameter ruas, $D_{r,O}(P+t(Q-P))=D_{r,O}(P)+tr(Q-P)$, citra ruas adalah ruas, sinar dan garis masing-masing tetap tipe sama bila r≠0. Garis melalui pusat berimpit citra; garis yang tidak melalui pusat parallel dengan citra karena perpindahan kelipatan nonnol. Arah ray untuk r>0 tidak berubah; untuk c<0 dua ray pembentuk sudut sama-sama dibalik. Jadi ukuran sudut biasa terpelihara. Dari sudut 0,180,360, kasus lurus/refleks tetap sesuai sektor. Salah satu bukti alternatif nondegenerat: pilih dua titik pada ray dengan jarak tertentu dari puncak, pertimbangkan triangle, ketiga sisi citra dikali r; dari konstruksi SSS setelah menormalisasi skala (atau arah ray yang tetap) sudut sama. 
+Dilatasi memetakan ruas ke ruas. Untuk titik $P+t(Q-P)$ pada garis antara $P$ dan $Q$, rumus menunjukkan
 
-Pada rectangle sisi a,b, citra positif sisi ra,rb karena perpendicular tetap; area $r^2ab$. Pada triangle base b, height h berubah menjadi rb,rh (distance dan perpendicular), area $r^2 bh/2$. Karena poligon sederhana dapat diuraikan menjadi finitely many triangles, setiap polygonal region mempunyai faktor area r², sepanjang dekomposisi sah. Jika c<0, c²=|c|²; jika c=0, citra titik area0. Untuk poligon perimeter adalah jumlah sisi, jadi $P'=|c|P$. Untuk kurva rectifiable, definisikan panjang sebagai supremum jumlah jarak antara titik berurut sepanjang parameter. Setiap jumlah polygonal untuk citra adalah |c| kali jumlah semula, partisi parameter sama. Untuk |c|>0, supremum ikut dikalikan |c|, maka panjang kurva juga demikian. Ini memberikan dasar analitik ide pendekatan ruas dari R8 8.3; kalkulus memperdalam panjang kurva. Tidak menyatakan semua kurva memiliki panjang berhingga. Untuk c=0, kurva konstan panjang0.
+```math
+D_{r,O}(P+t(Q-P))=D_{r,O}(P)+tr(Q-P).
+```
 
-Contoh rectangle 4×7, faktor 2.5 menghasilkan 10×17.5, area175 (6.25 kali 28), perimeter55 (2.5 kali22). Segitiga kanan kaki6,8, hypotenuse10, faktor3/2: kaki9,12,hypotenuse15, area54 dari24 ×2.25, angle tetap. Pilih pusat di luar triangle dan ukur sisi/angle dengan alat; ketidakakuratan gambar tidak mengganti teorema. Untuk dua squares perimeternya p,q, sisi p/4,q/4, area ratio p²:q². Untuk square area 49 dan faktor3, sisi21, area441, perimeter84.
+Jika $r\ne0$, rentang parameter menentukan tipe bangun: interval $0\le t\le1$ menentukan ruas, $t\ge0$ menentukan sinar, dan semua real menentukan garis.
+
+Garis yang melalui pusat berimpit dengan citranya. Garis yang tidak melalui pusat sejajar dengan citranya. Jika $r>0$, arah kedua sinar sudut tidak berubah. Jika $r<0$, kedua arah dibalik bersamaan, sehingga ukuran sudut biasa tetap. Sudut lurus dan sudut refleks juga dipertahankan sesuai arah sektornya.
+
+Untuk sudut tidak degenerat, kita dapat memeriksa hasil dengan mengambil dua titik pada sinar dan membentuk segitiga. Ketiga panjang sisi dikalikan faktor yang sama. Normalisasikan skala terlebih dahulu sebelum memakai SSS.
+
+Jika persegi panjang bersisi $a,b$ didilatasi dengan faktor positif $r$, sisi-sisi citra tetap tegak lurus dan panjangnya menjadi $ra,rb$. Akibatnya
+
+```math
+A'=r^2ab.
+```
+
+Pada segitiga, alas $b$ dan tinggi $h$ menjadi $rb$ dan $rh$, sehingga luas menjadi $r^2bh/2$. Poligon sederhana dapat diuraikan menjadi sejumlah berhingga segitiga dengan interior tidak tumpang tindih. Dengan menjumlahkan luasnya, faktor yang sama berlaku pada poligon tersebut.
+
+Jika faktor $c<0$, luas dikalikan $c^2=|c|^2$. Jika $c=0$, bangun menyusut menjadi satu titik dengan luas nol. Karena keliling poligon adalah jumlah panjang sisi, $P'=|c|P$.
+
+Untuk kurva rektifiabel, panjang didefinisikan sebagai supremum (batas atas terkecil) jumlah jarak antara titik-titik berurutan pada kurva sepanjang partisi parameter. Dilatasi mengalikan setiap jumlah jarak dengan $|c|$. Untuk $|c|>0$, supremum juga dikalikan faktor itu. Ini dasar analitik pendekatan ruas dari R8 §8.3. Kita tidak menganggap semua kurva memiliki panjang berhingga. Kurva yang menjadi konstan saat $c=0$ memiliki panjang nol.
+
+**Contoh 1.** Persegi panjang $4\times7$ diperbesar dengan faktor 2,5. Sisi barunya $10$ dan $17,5$, luas $175$, dan keliling $55$. Perhatikan luas dikali $2,5^2=6,25$, tetapi keliling dikali 2,5 saja.
+
+**Contoh 2.** Segitiga siku-siku berkaki 6 dan 8 mempunyai hipotenusa 10 dan luas 24. Jika faktor dilatasi $3/2$, kaki-kakinya menjadi 9 dan 12, hipotenusa 15, dan luas $24(3/2)^2=54$. Sudut-sudutnya tetap.
+
+**Contoh 3.** Dua persegi dengan keliling $p,q$ mempunyai sisi $p/4,q/4$. Rasio luasnya $p^2:q^2$. Jika sebuah persegi berluas 49 didilatasi dengan faktor 3, sisi menjadi 21, luas 441, dan keliling 84.
+
+Ulangi eksperimen pada pusat di luar bangun. Galat pengukuran gambar tidak mengganti pembuktian aljabar di atas.
 
 ##### 3. Luas daerah umum dengan grid
 
 ![Penaksiran daerah cakram dengan kotak interior dan batas](books/basic-math/geometry/assets/area-grid.svg)
 
-Area region yang terbatas tidak otomatis dapat ditaksir dengan prosedur sembarang. Pada ruang Jordan-measurable (daerah yang volume/area-nya dapat didekati oleh gabungan kotak dalam dan luar dengan selisih area sewenang-wenang kecil), ambil I grid squares yang sepenuhnya di dalam dan U semua grid squares yang menyentuh daerah, sehingga $\operatorname{area}(I)\le A\le \operatorname{area}(U)$. Jika selisih kecil, keduanya membatasi A. Di bawah dilatasi r>0, setiap square menjadi square dengan faktor r², sehingga batas baru sama-sama dikali r²; selisih baru juga r² kali dan tetap dapat dibuat kecil. Jadi area baru r²A. Ini alasan yang lebih presisi daripada “banyak kotak pasti cukup”. Untuk cakram, polygon sederhana dan daerah halus biasa, grid approximation dapat dijustifikasi. Daerah fractal dengan boundary positif area memerlukan teori lebih lanjut; jangan klaim semua himpunan bounded mempunyai ukuran Jordan.
+Tidak semua himpunan terbatas otomatis mempunyai luas yang dapat dihitung dengan prosedur kotak-kotak.
 
-Cakram unit D₁ punya area sebut π; dengan r>0, D_r=rD₁, jadi $A(D_r)=\pi r^2$. Definisi ini memberi hubungan skala tanpa mengasumsikan dulu bahwa π adalah rasio keliling/diameter; kesetaraannya dibuktikan dengan poligon pada §8.3 B. Nilai π≈3.14159, 22/7 pendekatan bukan eksak. 
+Untuk daerah yang **terukur Jordan**, pilih kisi persegi yang semakin halus. Misalkan $I$ adalah gabungan semua persegi yang sepenuhnya berada di dalam daerah, dan $U$ gabungan semua persegi yang menyentuh daerah. Maka
+
+```math
+\operatorname{area}(I)\le A\le\operatorname{area}(U).
+```
+
+Pada daerah terukur Jordan, selisih kedua batas dapat dibuat sekecil apa pun. Di bawah dilatasi $r>0$, setiap persegi berubah luas dengan faktor $r^2$. Kedua batas dan selisihnya berubah dengan faktor tersebut, sehingga luas citra adalah $r^2A$.
+
+Pendekatan ini dapat digunakan pada cakram, poligon sederhana, dan daerah halus yang biasa kita temui. Daerah dengan batas yang tidak teratur mungkin memerlukan teori ukuran lebih lanjut. Jangan menyimpulkan bahwa semua himpunan terbatas dapat diukur Jordan.
+
+Cakram unit D₁ punya luas sebut π; dengan r>0, D_r=rD₁, jadi $A(D_r)=\pi r^2$. Definisi ini memberi hubungan skala tanpa mengasumsikan dulu bahwa π adalah rasio keliling/diameter; kesetaraannya dibuktikan dengan poligon pada §8.3 B. Nilai π≈3.14159, 22/7 pendekatan bukan eksak. 
      
-Untuk grid sisi c, diagonal sel δ=c√2. Jika sel menyentuh batas circle radius r, setiap titik di sel berjarak paling banyak δ dari suatu titik batas, sehingga jaraknya ke pusat berada dalam $[\max(0,r-\delta),r+\delta]$ oleh ketaksamaan segitiga. Jadi sel-sel batas termuat dalam annulus. Bila δ<r, area band $=\pi[(r+\delta)^2-(r-\delta)^2]=4\pi r\delta$. Dari formula area skala cakram, batas galat grid ≤4πrδ, menuju nol bila c→0. Ini menunjukkan estimasi “sekitar 2δ kali keliling” tanpa mengasumsikan dahulu identitas keliling=2πr. Untuk c≥r/√2, gunakan max(0,r−δ). Dalam contoh r=1,c=0.05, δ=√2/20, batas galat 4πδ≈0.889 (konservatif). Grid lebih halus memberi batas lebih kecil. 
+Untuk grid sisi c, diagonal sel δ=c√2. Jika sel menyentuh batas lingkaran radius r, setiap titik di sel berjarak paling banyak δ dari suatu titik batas, sehingga jaraknya ke pusat berada dalam $[\max(0,r-\delta),r+\delta]$ oleh ketaksamaan segitiga. Jadi sel-sel batas termuat dalam annulus. Bila δ<r, luas band $=\pi[(r+\delta)^2-(r-\delta)^2]=4\pi r\delta$. Dari rumus luas skala cakram, batas galat grid ≤4πrδ, menuju nol bila c→0. Ini menunjukkan estimasi “sekitar 2δ kali keliling” tanpa mengasumsikan dahulu identitas keliling=2πr. Untuk c≥r/√2, gunakan max(0,r−δ). Dalam contoh r=1,c=0.05, δ=√2/20, batas galat 4πδ≈0.889 (konservatif). Grid lebih halus memberi batas lebih kecil. 
      
-Eksperimen estimasi π: gambar lingkar radius 10 sel grid, hitung seluruh sel yang sepenuhnya di cakram, lalu hitung yang menyentuh/interior untuk upper bound. Jika lower count L, upper U, maka $L/100\le\pi\le U/100$. Tak perlu mengklaim setiap kotak dengan pusat di dalam sepenuhnya berada di dalam. Untuk peta danau skala 1 cm = 3 km, jika daerah pada kertas 5.2 cm² dari penghitungan grid, area nyata model 46.8 km² (faktor area 3²). Jika sisi kertas mewakili 3 km, jangan mengalikan 3 saja. Ketidakpastian approximasi juga dikali9. 
+Eksperimen estimasi π: gambar lingkar radius 10 sel grid, hitung seluruh sel yang sepenuhnya di cakram, lalu hitung yang menyentuh/interior untuk batas atas. Jika bawah count L, atas U, maka $L/100\le\pi\le U/100$. Tak perlu mengklaim setiap kotak dengan pusat di dalam sepenuhnya berada di dalam. Untuk peta danau skala 1 cm = 3 km, jika daerah pada kertas 5.2 cm² dari penghitungan grid, luas nyata model 46.8 km² (faktor luas 3²). Jika sisi kertas mewakili 3 km, jangan mengalikan 3 saja. Ketidakpastian approximasi juga dikali9. 
      
-Penawaran tanah hipotetis: bidang 40×80 m harga 20 juta; versi disebut “setengah ukuran” 20×40 m harga 9 juta. Luas kecil seperempat (800 vs3200 m²), bukan separuh. Harga per meter persegi 11.250 vs6250 rupiah; klaim “kurang dari separuh harga” tidak cukup untuk menyimpulkan murah per unit area. Ini soal aljabar model, bukan nasihat investasi.
+Penawaran tanah hipotetis: bidang 40×80 m harga 20 juta; versi disebut “setengah ukuran” 20×40 m harga 9 juta. Luas kecil seperempat (800 vs3200 m²), bukan separuh. Harga per meter persegi 11.250 vs6250 rupiah; klaim “kurang dari separuh harga” tidak cukup untuk menyimpulkan murah per unit luas. Ini soal aljabar model, bukan nasihat investasi.
 
 ##### 4. Aplikasi cakram dan sektor
 
-- Annulus pusat sama radius R>r≥0: area $\pi(R^2-r^2)$. Washer diameter luar 18 dan dalam 10 cm memberi r luar9, dalam5, area56π cm². Diameter bukan radius.
-- Lingkaran inscribed square luas64: sisi8, radius4, cakram area16π. Square inscribed circle radius6: diagonal12, sisi6√2, area72.
-- Sektor radius r, sudut 0≤θ≤360, area $\frac{\theta}{360}\pi r^2$. Karena measure angle dari rasio area sektor terhadap disk, formula ini kompatibel, bukan mengasumsikan panjang arc dulu. Jika sektor area S dan disk A>0, $\theta=360 S/A$; jika S>0 dan θ>0 diberikan, $r=\sqrt{360S/(\pi\theta)}$. S=0, θ=0 tidak menentukan radius. S>A tidak konsisten untuk satu sektor penuh atau sebagian. 
-- Sudut antara dua arah θ₁,θ₂ dengan orientasi ditentukan, θ=θ₂−θ₁ dalam [0,360] setelah normalisasi. Jika melintasi 0°, misal dari 340 ke40 CCW, gunakan θ=60, bukan |40−340|=300. Annular sector area $\theta\pi(R^{2}-r^{2})/360$. 
-- Segmen lingkaran di dalam sektor siku radius6 di luar triangle dua radius: area $90/360\cdot36\pi-36/2=9\pi-18$; untuk angle 60, segitiga sama sisi area $r^{2}\sqrt3/4$; untuk 120, tinggi r/2 dan chord r√3 memberi area $r^{2}\sqrt3/4$. Sektor minus triangle berlaku untuk sektor minor dan posisi triangle dalam; untuk mayor area = seluruh disk minus segmen minor.
-- Dua circle sama radius r dengan chord intersection mencegat sudut pusat 90° pada kedua pusat. Lens overlap terdiri dari dua segmen masing-masing $\pi r^{2}/4-r^{2}/2$. Total $\pi r^{2}/2-r^{2}$. Untuk r=8, area32π−64. Jarak pusat $\sqrt2 r$ karena dua triangle right ke endpoint chord. Jangan menjumlah dua sektor utuh karena triangle yang bukan overlap harus dikurangi.
-- Susunan semicircle: dalam rectangle 12×8, satu semicircle radius4 di salah satu sisi 8 dan satu semicircle radius2 pada sisi lain yang tidak overlap; jika cutout keduanya berada di dalam rectangle, area tersisa $96-\frac12\pi(16+4)=96-10\pi$. Jika cutout berpotongan, gunakan inclusion–exclusion dan luas overlap, tidak mengurangi ganda.
-- Regular octagon inscribed radius r: delapan central triangles angle45. Tinggi dari satu endpoint ke ray radius lainnya adalah r/√2; gunakan satu ray sebagai base panjang r dan tinggi r/√2, area tiap triangle $r^{2}/(2\sqrt2)$; total $2\sqrt2 r^{2}$. Ini bukan quarter disk ×8.
+- Annulus pusat sama radius R>r≥0: luas $\pi(R^2-r^2)$. Washer diameter luar 18 dan dalam 10 cm memberi r luar9, dalam5, area56π cm². Diameter bukan radius.
+- Lingkaran inscribed persegi luas64: sisi8, radius4, cakram area16π. Persegi inscribed lingkaran radius6: diagonal12, sisi6√2, area72.
+- Sektor radius r, sudut 0≤θ≤360, luas $\frac{\theta}{360}\pi r^2$. Karena measure sudut dari rasio luas sektor terhadap cakram, rumus ini kompatibel, bukan mengasumsikan panjang arc dulu. Jika sektor luas S dan cakram A>0, $\theta=360 S/A$; jika S>0 dan θ>0 diberikan, $r=\sqrt{360S/(\pi\theta)}$. S=0, θ=0 tidak menentukan radius. S>A tidak konsisten untuk satu sektor penuh atau sebagian. 
+- Sudut antara dua arah θ₁,θ₂ dengan orientasi ditentukan, θ=θ₂−θ₁ dalam [0,360] setelah normalisasi. Jika melintasi 0°, misal dari 340 ke40 CCW, gunakan θ=60, bukan |40−340|=300. Annular sector luas $\theta\pi(R^{2}-r^{2})/360$. 
+- Segmen lingkaran di dalam sektor siku radius6 di luar segitiga dua radius: luas $90/360\cdot36\pi-36/2=9\pi-18$; untuk sudut 60, segitiga sama sisi luas $r^{2}\sqrt3/4$; untuk 120, tinggi r/2 dan tali busur r√3 memberi luas $r^{2}\sqrt3/4$. Sektor minus segitiga berlaku untuk sektor minor dan posisi segitiga dalam; untuk mayor luas = seluruh cakram minus segmen minor.
+- Dua lingkaran sama radius r dengan tali busur perpotongan mencegat sudut pusat 90° pada kedua pusat. Lens overlap terdiri dari dua segmen masing-masing $\pi r^{2}/4-r^{2}/2$. Total $\pi r^{2}/2-r^{2}$. Untuk r=8, area32π−64. Jarak pusat $\sqrt2 r$ karena dua segitiga right ke titik ujung tali busur. Jangan menjumlah dua sektor utuh karena segitiga yang bukan overlap harus dikurangi.
+- Susunan semicircle: dalam persegi panjang 12×8, satu semicircle radius4 di salah satu sisi 8 dan satu semicircle radius2 pada sisi lain yang tidak overlap; jika cutout keduanya berada di dalam persegi panjang, luas tersisa $96-\frac12\pi(16+4)=96-10\pi$. Jika cutout berpotongan, gunakan inklusi–exclusion dan luas overlap, tidak mengurangi ganda.
+- Segi delapan beraturan inscribed radius r: delapan central segitiga angle45. Tinggi dari satu titik ujung ke sinar radius lainnya adalah r/√2; gunakan satu sinar sebagai alas panjang r dan tinggi r/√2, luas tiap segitiga $r^{2}/(2\sqrt2)$; total $2\sqrt2 r^{2}$. Ini bukan quarter cakram ×8.
      
-Angle measure tetap di bawah skala karena sektor dan disk di pusat angle sama-sama dikali r² (r>0), rasio tak berubah. Ini bukti R8 8-2; untuk r=0 rasio menjadi 0/0 dan angle citra tidak terdefinisi.
+Sudut measure tetap di bawah skala karena sektor dan cakram di pusat sudut sama-sama dikali r² (r>0), rasio tak berubah. Ini bukti R8 8-2; untuk r=0 rasio menjadi 0/0 dan sudut citra tidak terdefinisi.
 
 ##### 5. Mixed scaling dan volume (pelengkap R1 §7.1)
 
-Skala seragam mengalikan kedua komponen sama. Untuk $F_{a,b}(x,y)=(ax,by)$ dengan a,b>0, skala anisotropik: rectangle sumbu-paralel lebar w, tinggi h menjadi aw,bh, area abwh, sedangkan angle/perpendicular umum tidak selalu terpelihara (contoh arah (1,1) dan (−1,1) perpendicular, setelah a=2,b=1 menjadi (2,1),(−2,1), bukan perpendicular, jarak kuadrat antara ujung 16 vs jumlah norma 10). Untuk arbitrary daerah yang dapat diaproksimasi oleh axis-parallel rectangles, scaling grid memberi batas area ab kali. Sumber R1 hlm.178 menyebut *volume* pada daerah bidang; di sini tepat disebut area 2D, bukan volume. Untuk rectangle miring, citra bukan niscaya rectangle; property area tetap ab jika area Jordan measurable.
+Dilatasi seragam memakai faktor yang sama pada semua sumbu. Berbeda dengan itu, penskalaan anisotropik (faktor berbeda menurut arah) dapat ditulis
+
+```math
+F_{a,b}(x,y)=(ax,by),\qquad a,b>0.
+```
+
+Persegi panjang sejajar sumbu dengan lebar $w$ dan tinggi $h$ berubah menjadi persegi panjang selebar $aw$ dan setinggi $bh$. Luasnya menjadi $abwh$.
+
+Sudut pada umumnya tidak dipertahankan. Contoh: arah $(1,1)$ dan $(-1,1)$ saling tegak lurus. Jika $a=2,b=1$, citranya $(2,1)$ dan $(-2,1)$. Kuadrat jarak kedua ujungnya adalah 16, sedangkan jumlah kuadrat normanya 10. Dengan kebalikan Pythagoras, kedua arah citra tidak tegak lurus.
+
+Untuk daerah yang dapat didekati oleh persegi panjang sejajar sumbu, pendekatan kisi yang sama memberi faktor luas $ab$. Citra persegi panjang miring tidak harus menjadi persegi panjang, tetapi faktor luasnya tetap $ab$ jika daerah terukur Jordan.
+
+R1 hlm. 178 menyebut *volume* untuk daerah bidang; istilah tepat di sini adalah luas dua dimensi.
      
-Unit circle $(x,y)$ dengan $x^{2}+y^{2}=1$ dipetakan ke $(u,v)=(ax,by)$; secara dua arah
+Lingkaran satuan $(x,y)$ dengan $x^{2}+y^{2}=1$ dipetakan ke $(u,v)=(ax,by)$; secara dua arah
 
 ```math
 (u/a)^2+(v/b)^2=1.
 ```
 
-Bila syarat a,b>0, inverse $(x,y)=(u/a,v/b)$ ada dan pernyataan iff. Kurva ini ellipse dengan titik potong $(\pm a,0),(0,\pm b)$; area interior $ab\pi$. Contoh $u^{2}/9+v^{2}/4=1$ memberi a=3,b=2, area6π. Jika persamaan $Au^{2}+Bv^{2}=1$, A,B>0, a=1/√A,b=1/√B, area $\pi/\sqrt{AB}$. Jika $u^{2}/p+v^{2}/q=1$, p,q>0, a=√p,b=√q, area $\pi\sqrt{pq}$. Jangan menganggap p,q langsung semi-axis.
+Bila syarat a,b>0, invers $(x,y)=(u/a,v/b)$ ada dan pernyataan jika dan hanya jika. Kurva ini ellipse dengan titik potong $(\pm a,0),(0,\pm b)$; luas interior $ab\pi$. Contoh $u^{2}/9+v^{2}/4=1$ memberi a=3,b=2, area6π. Jika persamaan $Au^{2}+Bv^{2}=1$, A,B>0, a=1/√A,b=1/√B, luas $\pi/\sqrt{AB}$. Jika $u^{2}/p+v^{2}/q=1$, p,q>0, a=√p,b=√q, luas $\pi\sqrt{pq}$. Jangan menganggap p,q langsung semi-axis.
      
-Dalam $\mathbb R^3$, dilatasi r>0 mengalikan x,y,z. Untuk cube sisi s, volume $s^3$ (unit cube sebagai satuan volume), citra volume $r^3s^3$. Rectangular box w,h,l menjadi rw,rh,rl, volume $r^3whl$. Untuk solid yang bisa diaproksimasi kotak, argumen lower/upper grid yang sama memberi v' = r³v. Ini asumsi definisi volume plus additivitas; pembuktian volume bola dan kerucut diselesaikan pada R8 Bab 9. Jika volume unit solid ball **diasumsikan** $4\pi/3$ sebagaimana soal R1, ball radius r mempunyai $4\pi r^3/3$. Surface sphere saja bukan solid ball. Sphere boundary radius r: $x^{2}+y^{2}+z^{2}=r^{2}$; filled ball: ≤.
+Dalam ruang tiga dimensi, dilatasi dengan faktor $r>0$ mengalikan ketiga koordinat. Kubus bersisi $s$ mempunyai volume $s^3$, dan citranya bervolume $r^3s^3$. Balok bersisi $w,h,l$ berubah menjadi balok bersisi $rw,rh,rl$, sehingga volumenya $r^3whl$.
+
+Untuk benda yang dapat didekati oleh kotak-kotak kecil, prinsip apit yang sama memberikan faktor volume $r^3$. Definisi volume dan sifat penjumlahan diperlukan dalam argumen ini. Pembuktian rumus volume bola dan kerucut akan selesai pada R8 Bab 9.
+
+Jika volume bola satuan **diasumsikan** $4\pi/3$ sebagaimana latihan R1, bola berjari-jari $r$ mempunyai volume $4\pi r^3/3$. Permukaan bola sendiri memenuhi persamaan $x^2+y^2+z^2=r^2$, sedangkan bola padat terdiri atas semua titik yang memenuhi $x^2+y^2+z^2\le r^2$.
      
-Mixed 3D $G_{a,b,c}(x,y,z)=(ax,by,cz)$, a,b,c>0. Unit cube image rectangle box side a,b,c; box w,h,l image aw,bh,cl, volume factor abc; untuk volume $V$ yang dapat diaproksimasi oleh boxes, $V'=abcV$. Interior ellipsoid
+Mixed 3D $G_{a,b,c}(x,y,z)=(ax,by,cz)$, a,b,c>0. Kubus satuan citra persegi panjang box sisi a,b,c; box w,h,l citra aw,bh,cl, volume faktor abc; untuk volume $V$ yang dapat diaproksimasi oleh boxes, $V'=abcV$. Interior ellipsoid
 
 ```math
 (x/a)^2+(y/b)^2+(z/c)^2\le1
 ```
 
-is image unit ball, volume $\frac43\pi abc$ memakai unit ball volume dari asumsi R1. Misal $x^{2}/4+y^{2}/9+z^{2}/16\le1$, semi-axis2,3,4, volume32π. Jika bentuk $5x^{2}+3y^{2}+2z^{2}\le1$, axes $1/\sqrt5,1/\sqrt3,1/\sqrt2$, volume $4\pi/(3\sqrt{30})$. Dalam $\mathbb R^n$, pada hiperrectangular grid, faktor skala seragam $r^n$, mixed $\prod_i a_i$; tidak perlu menebak rumus volume unit n-ball, jika nilai unit diketahui V_n maka radius r memberi r^n V_n. Contoh n=4, unit box image dengan faktor2,3,1/2,4 memberi volume12; dilatasi seragam 2 memberi 16 kali. 
+Ini adalah citra bola satuan. Dengan volume bola satuan yang diasumsikan sebelumnya, volume elipsoid adalah
+
+```math
+V=\frac43\pi abc.
+```
+
+Contoh $x^2/4+y^2/9+z^2/16\le1$ mempunyai semisumbu 2, 3, dan 4, sehingga volume $32\pi$. Jika $5x^2+3y^2+2z^2\le1$, semisumbunya adalah $1/\sqrt5$, $1/\sqrt3$, dan $1/\sqrt2$, sehingga volume $4\pi/(3\sqrt{30})$.
+
+Dalam $\mathbb R^n$, pendekatan melalui balok berdimensi $n$ memberikan faktor ukuran $r^n$ untuk dilatasi seragam, dan $\prod_i a_i$ untuk penskalaan campuran. Kita belum perlu menebak rumus volume bola satuan dimensi $n$. Jika volume satuan itu diketahui, jari-jari $r$ menghasilkan volume $r^n$ kali volume satuan.
+
+Contoh di dimensi 4: penskalaan masing-masing sumbu dengan faktor 2, 3, $1/2$, dan 4 mengubah ukuran balok satuan menjadi 12. Dilatasi seragam faktor 2 mengalikannya dengan 16.
 
 ##### 6. Koreksi audit R1 §8.4: latihan penutup hlm.211
 
@@ -44830,34 +44916,34 @@ Jadi x menurun ketat saat t naik nonnegatif; pada t negatif berlaku $f(-t)=f(t)$
 f(t)=-1+\frac{2}{1+t^{2}}\to -1,\quad g(t)=\frac{2/t}{1+1/t^{2}}\to0.
 ```
 
-Jika t→+∞, g mendekati nol dari positif; jika t→−∞, dari negatif. T memakai angka hipotetis ±1000, x=−999999/1000001 pada keduanya, y=±2000/1000001. Titik tidak pernah persis (−1,0) untuk t berhingga; ini pengecualian dari parametrisasi, bukan kekurangan teorema. Keluarga latihan p211 juga meminta lima triple baru yang bukan kelipatan contoh sebelumnya, dan empat evaluasi parameter rasional. Latihan di bawah memberikan beberapa triple dengan gcd kaki, hypotenuse=1 (primitif) yang berbeda dari contoh terdahulu: (9,40,41), (11,60,61), (13,84,85), (16,63,65), (33,56,65). Bukti verifikasi, FPB1, dan contoh parameter diberikan. 
+Jika t→+∞, g mendekati nol dari positif; jika t→−∞, dari negatif. T memakai angka hipotetis ±1000, x=−999999/1000001 pada keduanya, y=±2000/1000001. Titik tidak pernah persis (−1,0) untuk t berhingga; ini pengecualian dari parametrisasi, bukan kekurangan teorema. Keluarga latihan p211 juga meminta lima triple baru yang bukan kelipatan contoh sebelumnya, dan empat evaluasi parameter rasional. Latihan di bawah memberikan beberapa triple dengan gcd kaki, hipotenusa=1 (primitif) yang berbeda dari contoh terdahulu: (9,40,41), (11,60,61), (13,84,85), (16,63,65), (33,56,65). Bukti verifikasi, FPB1, dan contoh parameter diberikan. 
 
 ##### 7. Latihan
 
 Nyatakan syarat faktor, satuan, dan status hasil (eksak/approx/model).
-1. Plot A=(3,-2), c=4. Cari cA dan jarak relatif origin.
+1. Plot A=(3,-2), c=4. Cari cA dan jarak relatif titik asal.
 
-2. Plot A=(-4,7), c=3. Cari cA dan jarak relatif origin.
+2. Plot A=(-4,7), c=3. Cari cA dan jarak relatif titik asal.
 
-3. Plot A=(-5,-8), c=2. Cari cA dan jarak relatif origin.
+3. Plot A=(-5,-8), c=2. Cari cA dan jarak relatif titik asal.
 
-4. Plot A=(2,9), $c=\frac{1}{2}$. Cari cA dan jarak relatif origin.
+4. Plot A=(2,9), $c=\frac{1}{2}$. Cari cA dan jarak relatif titik asal.
 
-5. Plot A=(4,6), $c=\frac{3}{2}$. Cari cA dan jarak relatif origin.
+5. Plot A=(4,6), $c=\frac{3}{2}$. Cari cA dan jarak relatif titik asal.
 
-6. Plot A=(5,-3), $c=\frac{2}{3}$. Cari cA dan jarak relatif origin.
+6. Plot A=(5,-3), $c=\frac{2}{3}$. Cari cA dan jarak relatif titik asal.
 
-7. Plot A=(1,7), c=-4. Cari cA dan jarak relatif origin.
+7. Plot A=(1,7), c=-4. Cari cA dan jarak relatif titik asal.
 
-8. Plot A=(-3,4), c=-2. Cari cA dan jarak relatif origin.
+8. Plot A=(-3,4), c=-2. Cari cA dan jarak relatif titik asal.
 
-9. Plot A=(-3,-5), c=-1. Cari cA dan jarak relatif origin.
+9. Plot A=(-3,-5), c=-1. Cari cA dan jarak relatif titik asal.
 
-10. Plot A=(4,-2), $c=\frac{-1}{2}$. Cari cA dan jarak relatif origin.
+10. Plot A=(4,-2), $c=\frac{-1}{2}$. Cari cA dan jarak relatif titik asal.
 
-11. Plot A=(3,7), $c=\frac{-5}{3}$. Cari cA dan jarak relatif origin.
+11. Plot A=(3,7), $c=\frac{-5}{3}$. Cari cA dan jarak relatif titik asal.
 
-12. Plot A=(0,4), c=0. Cari cA dan jarak relatif origin.
+12. Plot A=(0,4), c=0. Cari cA dan jarak relatif titik asal.
 
 13. Skala pusat O=(1,3), P=(4,-2), c=2. Cari P'.
 
@@ -44869,91 +44955,91 @@ Nyatakan syarat faktor, satuan, dan status hasil (eksak/approx/model).
 
 17. Skala pusat O=(0,1), P=(0,8), c=1. Cari P'.
 
-18. Rectangle 4×7 dilatasi 3. Sisi baru, area, perimeter?
+18. Persegi panjang 4×7 dilatasi 3. Sisi baru, luas, keliling?
 
-19. Rectangle 2×5 dilatasi 2. Sisi baru, area, perimeter?
+19. Persegi panjang 2×5 dilatasi 2. Sisi baru, luas, keliling?
 
-20. Rectangle 3×4 dilatasi $\frac{1}{2}$. Sisi baru, area, perimeter?
+20. Persegi panjang 3×4 dilatasi $\frac{1}{2}$. Sisi baru, luas, keliling?
 
-21. Rectangle 4×8 dilatasi $\frac{1}{5}$. Sisi baru, area, perimeter?
+21. Persegi panjang 4×8 dilatasi $\frac{1}{5}$. Sisi baru, luas, keliling?
 
-22. Rectangle 6×9 dilatasi $\frac{3}{2}$. Sisi baru, area, perimeter?
+22. Persegi panjang 6×9 dilatasi $\frac{3}{2}$. Sisi baru, luas, keliling?
 
-23. Rectangle 1.5×4 dilatasi 2. Sisi baru, area, perimeter?
+23. Persegi panjang 1.5×4 dilatasi 2. Sisi baru, luas, keliling?
 
-24. Rectangle 5×12 dilatasi $\frac{5}{2}$. Sisi baru, area, perimeter?
+24. Persegi panjang 5×12 dilatasi $\frac{5}{2}$. Sisi baru, luas, keliling?
 
-25. Square luas 25, dilatasi r=3. Luas dan perimeter baru?
+25. Persegi luas 25, dilatasi r=3. Luas dan keliling baru?
 
-26. Square luas 49, dilatasi r=2. Luas dan perimeter baru?
+26. Persegi luas 49, dilatasi r=2. Luas dan keliling baru?
 
-27. Square luas 36, dilatasi r=4. Luas dan perimeter baru?
+27. Persegi luas 36, dilatasi r=4. Luas dan keliling baru?
 
-28. Square luas 81, dilatasi r=0.5. Luas dan perimeter baru?
+28. Persegi luas 81, dilatasi r=0.5. Luas dan keliling baru?
 
-29. Square luas 144, dilatasi r=1.5. Luas dan perimeter baru?
+29. Persegi luas 144, dilatasi r=1.5. Luas dan keliling baru?
 
-30. Square luas 100, dilatasi r=0.2. Luas dan perimeter baru?
+30. Persegi luas 100, dilatasi r=0.2. Luas dan keliling baru?
 
-31. Dua persegi perimeter 10 dan 12. Rasio luas?
+31. Dua persegi keliling 10 dan 12. Rasio luas?
 
-32. Dua persegi perimeter 6 dan 15. Rasio luas?
+32. Dua persegi keliling 6 dan 15. Rasio luas?
 
-33. Dua persegi perimeter 12 dan 18. Rasio luas?
+33. Dua persegi keliling 12 dan 18. Rasio luas?
 
-34. Dua persegi perimeter 5 dan 20. Rasio luas?
+34. Dua persegi keliling 5 dan 20. Rasio luas?
 
-35. Dua persegi perimeter 7 dan 11. Rasio luas?
+35. Dua persegi keliling 7 dan 11. Rasio luas?
 
-36. Right triangle kaki 6,8, faktor 2. Kaki baru, hypotenuse, area?
+36. Segitiga siku-siku kaki 6,8, faktor 2. Kaki baru, hipotenusa, luas?
 
-37. Right triangle kaki 3,4, faktor 0.5. Kaki baru, hypotenuse, area?
+37. Segitiga siku-siku kaki 3,4, faktor 0.5. Kaki baru, hipotenusa, luas?
 
-38. Right triangle kaki 5,12, faktor 3. Kaki baru, hypotenuse, area?
+38. Segitiga siku-siku kaki 5,12, faktor 3. Kaki baru, hipotenusa, luas?
 
-39. Right triangle kaki 8,15, faktor 1.5. Kaki baru, hypotenuse, area?
+39. Segitiga siku-siku kaki 8,15, faktor 1.5. Kaki baru, hipotenusa, luas?
 
-40. Right triangle kaki 7,24, faktor 2. Kaki baru, hypotenuse, area?
+40. Segitiga siku-siku kaki 7,24, faktor 2. Kaki baru, hipotenusa, luas?
 
-41. Annulus radius luar 8, dalam 3. Area?
+41. Annulus radius luar 8, dalam 3. Luas?
 
-42. Annulus radius luar 10, dalam 4. Area?
+42. Annulus radius luar 10, dalam 4. Luas?
 
-43. Annulus radius luar 12, dalam 6. Area?
+43. Annulus radius luar 12, dalam 6. Luas?
 
-44. Annulus radius luar 7, dalam 5. Area?
+44. Annulus radius luar 7, dalam 5. Luas?
 
-45. Annulus radius luar 15, dalam 2. Area?
+45. Annulus radius luar 15, dalam 2. Luas?
 
-46. Annulus radius luar 6, dalam 0. Area?
+46. Annulus radius luar 6, dalam 0. Luas?
 
-47. Sektor radius 4, sudut 45°. Area?
+47. Sektor radius 4, sudut 45°. Luas?
 
-48. Sektor radius 6, sudut 60°. Area?
+48. Sektor radius 6, sudut 60°. Luas?
 
-49. Sektor radius 3, sudut 90°. Area?
+49. Sektor radius 3, sudut 90°. Luas?
 
-50. Sektor radius 5, sudut 120°. Area?
+50. Sektor radius 5, sudut 120°. Luas?
 
-51. Sektor radius 8, sudut 150°. Area?
+51. Sektor radius 8, sudut 150°. Luas?
 
-52. Sektor radius 7, sudut 210°. Area?
+52. Sektor radius 7, sudut 210°. Luas?
 
-53. Sektor radius 9, sudut 330°. Area?
+53. Sektor radius 9, sudut 330°. Luas?
 
-54. Sektor radius 1, sudut 0°. Area?
+54. Sektor radius 1, sudut 0°. Luas?
 
-55. Sektor radius 1, sudut 360°. Area?
+55. Sektor radius 1, sudut 360°. Luas?
 
-56. Sektor radius 2, sudut 31°. Area?
+56. Sektor radius 2, sudut 31°. Luas?
 
-57. Segmen circle radius 4, central angle minor 90°. Area sektor dikurangi triangle?
+57. Segmen lingkaran radius 4, central sudut minor 90°. Luas sektor dikurangi segitiga?
 
-58. Segmen circle radius 5, central angle minor 60°. Area sektor dikurangi triangle?
+58. Segmen lingkaran radius 5, central sudut minor 60°. Luas sektor dikurangi segitiga?
 
-59. Segmen circle radius 6, central angle minor 120°. Area sektor dikurangi triangle?
+59. Segmen lingkaran radius 6, central sudut minor 120°. Luas sektor dikurangi segitiga?
 
-60. Segmen circle radius 8, central angle minor 90°. Area sektor dikurangi triangle?
+60. Segmen lingkaran radius 8, central sudut minor 90°. Luas sektor dikurangi segitiga?
 
 61. Annular sector radius 8,3, sudut 60°. Luas?
 
@@ -44965,49 +45051,49 @@ Nyatakan syarat faktor, satuan, dan status hasil (eksak/approx/model).
 
 65. Annular sector radius 7,1, sudut 180°. Luas?
 
-66. Disk radius 3. Sektor area $\frac{9}{4}\pi$. Tentukan angle.
+66. Cakram radius 3. Sektor luas $\frac{9}{4}\pi$. Tentukan sudut.
 
-67. Disk radius 4. Sektor area $2\pi$. Tentukan angle.
+67. Cakram radius 4. Sektor luas $2\pi$. Tentukan sudut.
 
-68. Disk radius 5. Sektor area $\frac{25}{6}\pi$. Tentukan angle.
+68. Cakram radius 5. Sektor luas $\frac{25}{6}\pi$. Tentukan sudut.
 
-69. Disk radius 2. Sektor area $\frac{4}{3}\pi$. Tentukan angle.
+69. Cakram radius 2. Sektor luas $\frac{4}{3}\pi$. Tentukan sudut.
 
-70. Ellipse semi-axis 3,2. Persamaan dan area?
+70. Ellipse semi-axis 3,2. Persamaan dan luas?
 
-71. Ellipse semi-axis 4,5. Persamaan dan area?
+71. Ellipse semi-axis 4,5. Persamaan dan luas?
 
-72. Ellipse semi-axis 1,7. Persamaan dan area?
+72. Ellipse semi-axis 1,7. Persamaan dan luas?
 
-73. Ellipse semi-axis 2,3. Persamaan dan area?
+73. Ellipse semi-axis 2,3. Persamaan dan luas?
 
-74. Ellipse semi-axis 6,5. Persamaan dan area?
+74. Ellipse semi-axis 6,5. Persamaan dan luas?
 
-75. Ellipse persamaan $x^{2}/4+y^{2}/9=1$. Cari area.
+75. Ellipse persamaan $x^{2}/4+y^{2}/9=1$. Cari luas.
 
-76. Ellipse persamaan $x^{2}/3+y^{2}/7=1$. Cari area.
+76. Ellipse persamaan $x^{2}/3+y^{2}/7=1$. Cari luas.
 
-77. Ellipse persamaan $x^{2}/2+y^{2}/5=1$. Cari area.
+77. Ellipse persamaan $x^{2}/2+y^{2}/5=1$. Cari luas.
 
-78. Ellipse persamaan $x^{2}/1+y^{2}/16=1$. Cari area.
+78. Ellipse persamaan $x^{2}/1+y^{2}/16=1$. Cari luas.
 
-79. Ellipse persamaan $x^{2}/6+y^{2}/11=1$. Cari area.
+79. Ellipse persamaan $x^{2}/6+y^{2}/11=1$. Cari luas.
 
-80. Ellipse persamaan $3x^{2}+4y^{2}=1$. Area?
+80. Ellipse persamaan $3x^{2}+4y^{2}=1$. Luas?
 
-81. Ellipse persamaan $2x^{2}+5y^{2}=1$. Area?
+81. Ellipse persamaan $2x^{2}+5y^{2}=1$. Luas?
 
-82. Ellipse persamaan $6x^{2}+9y^{2}=1$. Area?
+82. Ellipse persamaan $6x^{2}+9y^{2}=1$. Luas?
 
-83. Ellipse persamaan $4x^{2}+25y^{2}=1$. Area?
+83. Ellipse persamaan $4x^{2}+25y^{2}=1$. Luas?
 
-84. Filled ellipsoid $(x/2)^{2}+(y/3)^{2}+(z/4)^{2}\le1$. Volume dengan asumsi unit ball?
+84. Filled ellipsoid $(x/2)^{2}+(y/3)^{2}+(z/4)^{2}\le1$. Volume dengan asumsi bola satuan?
 
-85. Filled ellipsoid $(x/1)^{2}+(y/5)^{2}+(z/6)^{2}\le1$. Volume dengan asumsi unit ball?
+85. Filled ellipsoid $(x/1)^{2}+(y/5)^{2}+(z/6)^{2}\le1$. Volume dengan asumsi bola satuan?
 
-86. Filled ellipsoid $(x/3)^{2}+(y/3)^{2}+(z/2)^{2}\le1$. Volume dengan asumsi unit ball?
+86. Filled ellipsoid $(x/3)^{2}+(y/3)^{2}+(z/2)^{2}\le1$. Volume dengan asumsi bola satuan?
 
-87. Filled ellipsoid $(x/2)^{2}+(y/4)^{2}+(z/5)^{2}\le1$. Volume dengan asumsi unit ball?
+87. Filled ellipsoid $(x/2)^{2}+(y/4)^{2}+(z/5)^{2}\le1$. Volume dengan asumsi bola satuan?
 
 88. Filled ellipsoid $x^{2}/4+y^{2}/9+z^{2}/25\le1$. Volume?
 
@@ -45027,83 +45113,83 @@ Nyatakan syarat faktor, satuan, dan status hasil (eksak/approx/model).
 
 96. Box 4×5×10 dilate 3. Volume?
 
-97. Mixed scale 3D faktor (2,3,4), volume asal 5. Volume baru?
+97. Mixed skala 3D faktor (2,3,4), volume asal 5. Volume baru?
 
-98. Mixed scale 3D faktor (1,2,5), volume asal 8. Volume baru?
+98. Mixed skala 3D faktor (1,2,5), volume asal 8. Volume baru?
 
-99. Mixed scale 3D faktor (3,4,0.5), volume asal 12. Volume baru?
+99. Mixed skala 3D faktor (3,4,0.5), volume asal 12. Volume baru?
 
-100. Verifikasi (9,40,41) adalah triple primitif baru. Cari t yang memberi titik unit circle (a/c,b/c).
+100. Verifikasi (9,40,41) adalah triple primitif baru. Cari t yang memberi titik lingkaran satuan (a/c,b/c).
 
-101. Verifikasi (11,60,61) adalah triple primitif baru. Cari t yang memberi titik unit circle (a/c,b/c).
+101. Verifikasi (11,60,61) adalah triple primitif baru. Cari t yang memberi titik lingkaran satuan (a/c,b/c).
 
-102. Verifikasi (13,84,85) adalah triple primitif baru. Cari t yang memberi titik unit circle (a/c,b/c).
+102. Verifikasi (13,84,85) adalah triple primitif baru. Cari t yang memberi titik lingkaran satuan (a/c,b/c).
 
-103. Verifikasi (16,63,65) adalah triple primitif baru. Cari t yang memberi titik unit circle (a/c,b/c).
+103. Verifikasi (16,63,65) adalah triple primitif baru. Cari t yang memberi titik lingkaran satuan (a/c,b/c).
 
-104. Verifikasi (33,56,65) adalah triple primitif baru. Cari t yang memberi titik unit circle (a/c,b/c).
+104. Verifikasi (33,56,65) adalah triple primitif baru. Cari t yang memberi titik lingkaran satuan (a/c,b/c).
 
-105. Untuk $t=\frac{1}{4}$, cari x,y rational circle.
+105. Untuk $t=\frac{1}{4}$, cari x,y rational lingkaran.
 
-106. Untuk $t=\frac{-2}{5}$, cari x,y rational circle.
+106. Untuk $t=\frac{-2}{5}$, cari x,y rational lingkaran.
 
-107. Untuk $t=\frac{3}{8}$, cari x,y rational circle.
+107. Untuk $t=\frac{3}{8}$, cari x,y rational lingkaran.
 
-108. Untuk $t=\frac{-4}{7}$, cari x,y rational circle.
+108. Untuk $t=\frac{-4}{7}$, cari x,y rational lingkaran.
 
 109. Pusat O sembarang, kapan dilatasi positif memetakan setiap titik ke dirinya sendiri?
 
-110. Dilatasi triangle yang sama oleh faktor 3 dengan pusat di dalam dan di luar. Apakah hasil kongruen?
+110. Dilatasi segitiga yang sama oleh faktor 3 dengan pusat di dalam dan di luar. Apakah hasil kongruen?
 
 111. Buktikan cA=bA untuk A≠O memberi c=b.
 
 112. Buktikan d(cA,cB)=|c|d(A,B) di 2D dan3D.
 
-113. Buktikan refleksi origin preserve distance.
+113. Buktikan refleksi titik asal preserve jarak.
 
-114. Buktikan length polygon r kali dan area triangle r².
+114. Buktikan panjang poligon r kali dan luas segitiga r².
 
-115. Buktikan skala panjang arbitrary rectifiable curve.
+115. Buktikan skala panjang sembarang yang dapat diukur panjang atau luasnya curve.
 
-116. Buktikan area Jordan-measurable r² tanpa mengasumsikan area sembarang.
+116. Buktikan luas Terukur Jordan r² tanpa mengasumsikan luas sembarang.
 
-117. Sebuah table square luas awal 2.25 m². Sisi baru agar luas dua kali?
+117. Sebuah table persegi luas awal 2.25 m². Sisi baru agar luas dua kali?
 
-118. Harga lot 60×100 vs 30×50, harga 20 ribu vs 8 ribu. Area ratio, harga ratio?
+118. Harga lot 60×100 vs 30×50, harga 20 ribu vs 8 ribu. Luas rasio, harga rasio?
 
 119. Jelaskan cara memperoleh batas π dengan grid radius20 sel.
 
-120. Grid sisi c menyentuh circle r. Buktikan semua points pada sel ada dalam annulus δ=c√2.
+120. Grid sisi c menyentuh lingkaran r. Buktikan semua titik-titik pada sel ada dalam annulus δ=c√2.
 
-121. Cakram r=1, grid c=0.1. Berikan batas galat area.
+121. Cakram r=1, grid c=0.1. Berikan batas galat luas.
 
 122. Peta lake luas kertas 7.5 cm², skala1cm=2km. Luas model nyata?
 
-123. Disk inscribed square area100. Disk area?
+123. Cakram inscribed persegi area100. Cakram luas?
 
-124. Washer diameter luar14 dalam6. Area?
+124. Washer diameter luar14 dalam6. Luas?
 
-125. Sektor radius4, area 6π. Sudut?
+125. Sektor radius4, luas 6π. Sudut?
 
-126. Dua radius arah350 dan50 berlawanan jam, radius3. Area sector kecil?
+126. Dua radius arah350 dan50 berlawanan jam, radius3. Luas sector kecil?
 
-127. Lens dua circles radius6 dengan central angle90 masing-masing. Area overlap?
+127. Lens dua lingkaran radius6 dengan central angle90 masing-masing. Luas overlap?
 
-128. Rectangle 10×8 diisi cutout dua semicircle radius3 dan2 tanpa overlap, area tersisa?
+128. Persegi panjang 10×8 diisi cutout dua semicircle radius3 dan2 tanpa overlap, luas tersisa?
 
-129. Regular octagon radius5. Area via delapan triangles?
+129. Segi delapan beraturan radius5. Luas via delapan segitiga?
 
-130. Buktikan sudut tidak berubah dari rasio area sektor.
+130. Buktikan sudut tidak berubah dari rasio luas sektor.
 
-131. F(a,b)(x,y)=(ax,by), apa inverse? Mengapa area ab kali?
+131. F(a,b)(x,y)=(ax,by), apa invers? Mengapa luas ab kali?
 
-132. Beri contoh anisotropic scale yang mengubah sudut.
+132. Beri contoh anisotropic skala yang mengubah sudut.
 
-133. Buktikan ellipse image circle 1 under F.
+133. Buktikan ellipse citra lingkaran 1 under F.
 
-134. Jika unit ball volume4π/3, berapa volume radius7?
+134. Jika bola satuan volume4π/3, berapa volume radius7?
 
-135. Dalam R4, mixed factors 2,3,4,1/2 mengubah volume unit cube berapa?
+135. Dalam R4, mixed factors 2,3,4,1/2 mengubah volume kubus satuan berapa?
 
 136. Buktikan monotonic x(t) pada t≥0.
 
@@ -45111,9 +45197,9 @@ Nyatakan syarat faktor, satuan, dan status hasil (eksak/approx/model).
 
 138. t→+∞ dan −∞: apa yang terjadi pada f,g?
 
-139. Sektor area20, disk area10, adakah sudut dalam satu full angle?
+139. Sektor area20, cakram area10, adakah sudut dalam satu full sudut?
 
-140. Apakah volume plane region tepat istilah untuk F_a,b?
+140. Apakah volume bidang daerah tepat istilah untuk F_a,b?
 
 ##### 8. Evaluasi mandiri
 
@@ -45123,49 +45209,49 @@ Nyatakan syarat faktor, satuan, dan status hasil (eksak/approx/model).
 
 3. A=(1,2), c=0: cA?
 
-4. Rectangle 4×6, faktor2. Area and perimeter?
+4. Persegi panjang 4×6, faktor2. Luas and keliling?
 
-5. Rectangle 8×10, faktor0.5. Area and perimeter?
+5. Persegi panjang 8×10, faktor0.5. Luas and keliling?
 
-6. Rectangle 6×10, faktor1.5. Area and perimeter?
+6. Persegi panjang 6×10, faktor1.5. Luas and keliling?
 
-7. Annulus radii 9,4. Area?
+7. Annulus radii 9,4. Luas?
 
-8. Annulus radii 6,3. Area?
+8. Annulus radii 6,3. Luas?
 
-9. Sector radius 5, angle60°. Area?
+9. Sector radius 5, angle60°. Luas?
 
-10. Sector radius 4, angle120°. Area?
+10. Sector radius 4, angle120°. Luas?
 
-11. Sector radius 3, angle40°. Area?
+11. Sector radius 3, angle40°. Luas?
 
-12. Ellipse semi-axis 3,5. Area?
+12. Ellipse semi-axis 3,5. Luas?
 
-13. Ellipse semi-axis 4,6. Area?
+13. Ellipse semi-axis 4,6. Luas?
 
-14. Buktikan scaling distance dari c real, termasuk c<0.
+14. Buktikan penskalaan jarak dari c real, termasuk c<0.
 
-15. Buktikan area scale for Jordan measurable region.
+15. Buktikan luas skala for Terukur Jordan daerah.
 
-16. Volume unit box scale uniformly r. Faktor dalam R³ dan R^n?
+16. Volume unit box skala uniformly r. Faktor dalam R³ dan R^n?
 
-17. Gambar dua dilation positive dari centers berbeda. Apa relasi iff same factor?
+17. Gambar dua dilatasi positive dari centers berbeda. Apa relasi jika dan hanya jika sama faktor?
 
 18. Beri alasan π belum didefinisikan sebagai circumf/diameter pada bab ini.
 
-19. Peta 1 cm=4km, estimated area 2.5cm². Real?
+19. Peta 1 cm=4km, estimated luas 2.5cm². Real?
 
-20. Mixed-scale ellipse $4x^{2}+9y^{2}=1$. Area?
+20. Mixed-skala ellipse $4x^{2}+9y^{2}=1$. Luas?
 
-21. Ellipsoid $(x/2)^2+(y/3)^2+(z/5)^2\le1$. Volume unit ball assumed?
+21. Ellipsoid $(x/2)^2+(y/3)^2+(z/5)^2\le1$. Volume bola satuan assumed?
 
 22. Buktikan f(s)>f(t) untuk 0≤s<t.
 
 23. Jika t→−∞, titik rational parametric menuju apa dan dari mana?
 
-24. Buktikan faktor perimeter linear dan area square; mengapa radius ×2 bukan area ×2?
+24. Buktikan faktor keliling linear dan luas persegi; mengapa radius ×2 bukan luas ×2?
 
-25. Apa syarat rectifiable curve yang bukan semua kurva?
+25. Apa syarat yang dapat diukur panjang atau luasnya curve yang bukan semua kurva?
 
 ##### 9. Pembahasan latihan
 
@@ -45191,7 +45277,7 @@ Nyatakan syarat faktor, satuan, dan status hasil (eksak/approx/model).
 
 11. $(-5,\frac{-35}{3})$; faktor panjang $\frac{5}{3}$. Sinar lawan.
 
-12. $(0,0)$; faktor panjang $0$. Kolaps origin.
+12. $(0,0)$; faktor panjang $0$. Kolaps titik asal.
 
 13. $(7,-7)$.
 
@@ -45203,31 +45289,31 @@ Nyatakan syarat faktor, satuan, dan status hasil (eksak/approx/model).
 
 17. $(0,8)$.
 
-18. Sisi 12,21; area 252, perimeter 66.
+18. Sisi 12,21; luas 252, keliling 66.
 
-19. Sisi 4,10; area 40, perimeter 28.
+19. Sisi 4,10; luas 40, keliling 28.
 
-20. Sisi 1.5,2; area 3, perimeter 7.
+20. Sisi 1.5,2; luas 3, keliling 7.
 
-21. Sisi 0.8,1.6; area 1.2800000000000002, perimeter 4.800000000000001.
+21. Sisi 0.8,1.6; luas 1.2800000000000002, keliling 4.800000000000001.
 
-22. Sisi 9,13.5; area 121.5, perimeter 45.
+22. Sisi 9,13.5; luas 121.5, keliling 45.
 
-23. Sisi 3,8; area 24, perimeter 22.
+23. Sisi 3,8; luas 24, keliling 22.
 
-24. Sisi 12.5,30; area 375, perimeter 85.
+24. Sisi 12.5,30; luas 375, keliling 85.
 
-25. Luas $25(3)^2=225$; sisi 15, perimeter 60.
+25. Luas $25(3)^2=225$; sisi 15, keliling 60.
 
-26. Luas $49(2)^2=196$; sisi 14, perimeter 56.
+26. Luas $49(2)^2=196$; sisi 14, keliling 56.
 
-27. Luas $36(4)^2=576$; sisi 24, perimeter 96.
+27. Luas $36(4)^2=576$; sisi 24, keliling 96.
 
-28. Luas $81(0.5)^2=20.25$; sisi 4.5, perimeter 18.
+28. Luas $81(0.5)^2=20.25$; sisi 4.5, keliling 18.
 
-29. Luas $144(1.5)^2=324$; sisi 18, perimeter 72.
+29. Luas $144(1.5)^2=324$; sisi 18, keliling 72.
 
-30. Luas $100(0.2)^2=4$; sisi 2, perimeter 8.
+30. Luas $100(0.2)^2=4$; sisi 2, keliling 8.
 
 31. $\frac{25}{36}$ atau 100:144.
 
@@ -45239,15 +45325,15 @@ Nyatakan syarat faktor, satuan, dan status hasil (eksak/approx/model).
 
 35. $\frac{49}{121}$ atau 49:121.
 
-36. Kaki 12,16, hypotenuse 20; area 96.
+36. Kaki 12,16, hipotenusa 20; luas 96.
 
-37. Kaki 1.5,2, hypotenuse 2.5; area 1.5.
+37. Kaki 1.5,2, hipotenusa 2.5; luas 1.5.
 
-38. Kaki 15,36, hypotenuse 39; area 270.
+38. Kaki 15,36, hipotenusa 39; luas 270.
 
-39. Kaki 12,22.5, hypotenuse 25.5; area 135.
+39. Kaki 12,22.5, hipotenusa 25.5; luas 135.
 
-40. Kaki 14,48, hypotenuse 50; area 336.
+40. Kaki 14,48, hipotenusa 50; luas 336.
 
 41. $(8^2-3^2)\pi=55\pi$.
 
@@ -45389,27 +45475,27 @@ Nyatakan syarat faktor, satuan, dan status hasil (eksak/approx/model).
 
 110. Ya, posisi berbeda karena selisih citra (1−3)(O₂−O₁) konstan.
 
-111. Salah satu koordinat A nonzero, sederhanakan dari kesamaan komponen.
+111. Salah satu koordinat A tak nol, sederhanakan dari kesamaan komponen.
 
 112. Keluarkan c² dari jumlah kuadrat selisih koordinat. Akar utama √c²=|c|; 3D tambah satu komponen.
 
 113. c=−1, |c|=1.
 
-114. Jarak semua sisi r kali; jumlah keliling ikut r. Base/height sama-sama r kali.
+114. Jarak semua sisi r kali; jumlah keliling ikut r. Alas/tinggi sama-sama r kali.
 
-115. Setiap polygonal sum dikalikan r; supremum terhadap partisi sama dikalikan r.
+115. Setiap polygonal jumlah dikalikan r; supremum terhadap partisi sama dikalikan r.
 
-116. Inner/outer union of boxes memberi batas yang masing-masing dikali r², gap dapat sewenang-wenang kecil.
+116. Dalam/luar gabungan of boxes memberi batas yang masing-masing dikali r², selisih dapat sewenang-wenang kecil.
 
 117. Sisi awal1.5, faktor√2, sisi1.5√2 m.
 
-118. Area 1500/6000=1/4; harga 8/20=2/5. Harga per area naik relatif.
+118. Luas 1500/6000=1/4; harga 8/20=2/5. Harga per luas naik relatif.
 
-119. Hitung inner L dan outer U; L/400≤π≤U/400. Jangan campur sel yang hanya berpotongan batas.
+119. Hitung dalam L dan luar U; L/400≤π≤U/400. Jangan campur sel yang hanya berpotongan batas.
 
-120. Jarak antar dua titik sel≤diagonal δ, triangle inequality dengan titik boundary memberi jarak radial r±δ.
+120. Jarak antar dua titik sel≤diagonal δ, segitiga inequality dengan titik batas memberi jarak radial r±δ.
 
-121. δ=√2/10, area band4πδ=2π√2/5; ini batas konservatif.
+121. δ=√2/10, luas band4πδ=2π√2/5; ini batas konservatif.
 
 122. 30 km².
 
@@ -45427,17 +45513,17 @@ Nyatakan syarat faktor, satuan, dan status hasil (eksak/approx/model).
 
 129. 2√2r²=50√2.
 
-130. Cakram dan sektor masing-masing area dikali r², sehingga rasio sama jika r>0.
+130. Cakram dan sektor masing-masing luas dikali r², sehingga rasio sama jika r>0.
 
-131. (u/a,v/b), a,b>0. Axis-aligned rectangles factor ab; inner/outer approximation membawa hasil sama.
+131. (u/a,v/b), a,b>0. Axis-terselaraskan persegi panjang faktor ab; dalam/luar pendekatan membawa hasil sama.
 
-132. Perpendicular u=(1,1),v=(−1,1); skala x2 memberi (2,1),(−2,1), bukan perpendicular karena own squared norms5+5≠distance squared16.
+132. Tegak lurus u=(1,1),v=(−1,1); skala x2 memberi (2,1),(−2,1), bukan tegak lurus karena own kuadrat norms5+5≠jarak squared16.
 
-133. u=ax,v=by invertible; x²+y²=1 iff u²/a²+v²/b²=1.
+133. u=ax,v=by invertible; x²+y²=1 jika dan hanya jika u²/a²+v²/b²=1.
 
-134. 4π·343/3; teorema unit ball diasumsikan di sini.
+134. 4π·343/3; teorema bola satuan diasumsikan di sini.
 
-135. 12, hasil produk faktor. Uniform faktor3 memberi 3⁴=81.
+135. 12, hasil produk faktor. Seragam faktor3 memberi 3⁴=81.
 
 136. f(s)−f(t)=2(t²−s²)/[(1+s²)(1+t²)] positif bila 0≤s<t.
 
@@ -45445,9 +45531,9 @@ Nyatakan syarat faktor, satuan, dan status hasil (eksak/approx/model).
 
 138. f→−1, selalu >−1. g→0 dari tanda t; gunakan f=−1+2/(1+t²), g=(2/t)/(1+1/t²).
 
-139. Tidak. Rasio area S/A=2 melebihi1.
+139. Tidak. Rasio luas S/A=2 melebihi1.
 
-140. Tidak untuk konteks ini; area 2D. Volume3D menuntut koordinat ketiga.
+140. Tidak untuk konteks ini; luas 2D. Volume3D menuntut koordinat ketiga.
 
 ##### 10. Pembahasan evaluasi
 
@@ -45477,15 +45563,15 @@ Nyatakan syarat faktor, satuan, dan status hasil (eksak/approx/model).
 
 13. $24\pi$.
 
-14. Setiap difference dikali c, jumlah squares dikali c², root |c|.
+14. Setiap selisih dikali c, jumlah squares dikali c², root |c|.
 
-15. Lower/upper boxes factor r², gap shrinks proportionally and can be arbitrarily small.
+15. Bawah/atas boxes faktor r², selisih shrinks proportionally and can be arbitrarily small.
 
 16. r³ dan r^n.
 
 17. Citra berbeda translasi konstan (1−r)(O2−O1), kongruen.
 
-18. Mulai dari area unit disk, equality with circumf ratio akan dibuktikan melalui limit polygon.
+18. Mulai dari luas cakram satuan, equality with circumf rasio akan dibuktikan melalui limit poligon.
 
 19. 40 km².
 
@@ -45495,15 +45581,15 @@ Nyatakan syarat faktor, satuan, dan status hasil (eksak/approx/model).
 
 22. Selisih f=2(t²−s²)/[(1+s²)(1+t²)]>0.
 
-23. (−1,0); x>−1, y<0. Tidak pernah mencapai pada t finite.
+23. (−1,0); x>−1, y<0. Tidak pernah mencapai pada t berhingga.
 
-24. Sum lengths factor2, area base/height both factor2 so 4.
+24. Jumlah lengths factor2, luas alas/tinggi both factor2 so 4.
 
-25. Panjang polygonal supremum finite, sehingga perubahan panjang oleh skala berlaku pada panjang finite.
+25. Panjang polygonal supremum berhingga, sehingga perubahan panjang oleh skala berlaku pada panjang berhingga.
 
 ##### 11. Gerbang penguasaan
 
-Target 20/25 evaluasi dan semua faktor dimensional, tanda r, serta parameter limit benar. R8 §§8.1–8.3 dan R1 §§7.1,9.1 seluruh halaman termasuk latihan terakhir dibaca; volume ball dipakai sebagai hipotesis soal dan nanti diturunkan. R1 §8.4 halaman211 selesai melalui §6 dan latihan ini; ledger mengoreksi checkpoint tanpa tambahan hitungan locator. Selanjutnya keliling lingkaran dan kesebangunan.
+Sasaran 20/25 evaluasi dan semua faktor dimensional, tanda r, serta parameter limit benar. R8 §§8.1–8.3 dan R1 §§7.1,9.1 seluruh halaman termasuk latihan terakhir dibaca; volume bola dipakai sebagai hipotesis soal dan nanti diturunkan. R1 §8.4 halaman211 selesai melalui §6 dan latihan ini; ledger mengoreksi checkpoint tanpa tambahan hitungan locator. Selanjutnya keliling lingkaran dan kesebangunan.
 
 #### Bab 8.3 B — Keliling lingkaran dan kesebangunan
 
@@ -45511,31 +45597,31 @@ Target 20/25 evaluasi dan semua faktor dimensional, tanda r, serta parameter lim
 
 ##### 1. Keliling dari poligon
 
-Kita sudah mendefinisikan π sebagai area cakram unit dan mendapatkan $A_r=\pi r^2$ melalui dilatasi. Lingkaran adalah batas cakram; keliling $C$ adalah panjang kurva batas. Apakah π yang sama memberi $C=2\pi r$? Hubungan ini bukan definisi area, melainkan hasil yang perlu dibuktikan. 
+Kita sudah mendefinisikan π sebagai luas cakram unit dan mendapatkan $A_r=\pi r^2$ melalui dilatasi. Lingkaran adalah batas cakram; keliling $C$ adalah panjang kurva batas. Apakah π yang sama memberi $C=2\pi r$? Hubungan ini bukan definisi luas, melainkan hasil yang perlu dibuktikan. 
 
 | Istilah | Asal | Makna/status |
 |---|---|---|
 | Circumference | Latin *circum* (sekitar) dan *ferre* (membawa). | Panjang batas lingkaran, satuan panjang. |
-| Perimeter | Yunani *peri*, sekitar dan *metron*, ukuran. | Panjang jalur batas, poligon berupa jumlah sisi. |
-| Inscribed | Latin *inscribere*, menuliskan di dalam. | Semua vertex poligon berada pada lingkaran. |
-| Apotema | Yunani *apotithenai*, meletakkan. | Tinggi dari pusat ke chord sisi regular polygon. |
-| Torus | Latin *torus*, bantalan. | Benda berbentuk cincin dengan penampang lingkaran; volume dan surface area melalui prinsip lanjut. |
-| Kesebangunan | Latin *similis*, mirip, untuk istilah *similarity*. | Bangun satu kongruen dengan dilatasi positif bangun lain. |
+| Keliling | Yunani *peri*, sekitar dan *metron*, ukuran. | Panjang jalur batas, poligon berupa jumlah sisi. |
+| Inscribed | Latin *inscribere*, menuliskan di dalam. | Semua titik sudut poligon berada pada lingkaran. |
+| Apotema | Yunani *apotithenai*, meletakkan. | Tinggi dari pusat ke tali busur sisi poligon beraturan. |
+| Torus | Latin *torus*, bantalan. | Benda berbentuk cincin dengan penampang lingkaran; volume dan luas permukaan melalui prinsip lanjut. |
+| Kesebangunan | Latin *similis*, mirip, untuk istilah *kesebangunan*. | Bangun satu kongruen dengan dilatasi positif bangun lain. |
 | Faktor skala | Latin *scala*, tangga. | Rasio panjang pasangan bersesuaian yang positif dan konstan. |
 | Transitivitas | Latin *transire*, melintasi. | Jika A berkaitan dengan B dan B dengan C, maka A berkaitan dengan C. |
-| Midsegment | Latin *medius*, tengah. | Ruas penghubung dua midpoint sisi segitiga atau trapezoid. |
+| Midsegment | Latin *medius*, tengah. | Ruas penghubung dua titik tengah sisi segitiga atau trapezoid. |
 
 ![Poligon inscribed dan circumscribed yang semakin rapat](books/basic-math/geometry/assets/circle-limit.svg)
 
-Bagi circle radius r>0 menjadi n sektor sama, sudut pusat 360/n, sambungkan endpoint menjadi regular n-gon. Dari tiap segitiga pusat, sisi alas b_n dan tinggi h_n. Rectangle? Tidak: triangle, jadi area setengah base×height. Perimeter polygon $P_n=nb_n$, area $A_n=n b_nh_n/2$, tepat sehingga
+Bagi lingkaran radius r>0 menjadi n sektor sama, sudut pusat 360/n, sambungkan titik ujung menjadi poligon beraturan bersisi n. Dari tiap segitiga pusat, sisi alas b_n dan tinggi h_n. Persegi panjang? Tidak: segitiga, jadi luas setengah alas×tinggi. Keliling poligon $P_n=nb_n$, luas $A_n=n b_nh_n/2$, tepat sehingga
 
 ```math
 A_n=\frac12P_nh_n.
 ```
 
-Jika n=4, $b_4=r\sqrt2, h_4=r/\sqrt2, P_4=4r\sqrt2, A_4=2r^{2}$. Jika n=6, b₆=r, h₆=r√3/2, area $3r^{2}\sqrt3/2$, perimeter6r. Jika n=8, area $2\sqrt2r^{2}$, b₈=$r\sqrt{2-\sqrt2}$ (derivasi nanti). 
+Jika n=4, $b_4=r\sqrt2, h_4=r/\sqrt2, P_4=4r\sqrt2, A_4=2r^{2}$. Jika n=6, b₆=r, h₆=r√3/2, luas $3r^{2}\sqrt3/2$, perimeter6r. Jika n=8, luas $2\sqrt2r^{2}$, b₈=$r\sqrt{2-\sqrt2}$ (derivasi nanti). 
      
-Saat n mengganda, b_n mengecil, dan $h_n=\sqrt{r^{2}-b_n^{2}/4}$ mendekati r. Untuk area, disc mengandung inscribed polygon dan termuat dalam circumscribed regular polygon tangent pada titik tengah busur tiap sisi. Bentuk tangent polygon dapat dipandang sebagai dilatasi inscribed polygon dengan faktor r/h_n (dengan orientasi yang sama, sisi garis digeser radial). Area bounds $A_n\le \pi r^{2}\le (r/h_n)^2A_n$. Ketika h_n→r, faktor→1 sehingga A_n→πr². Untuk panjang, definisi panjang kurva rectifiable sebagai supremum polygonal sums: polygon inscribed yang diperhalus menghasilkan panjang P_n meningkat oleh ketaksamaan segitiga. Circumference ditaksir dari atas oleh polygon tangent, dengan perimeter $(r/h_n)P_n$. Kesimpulan batas atas length bergantung pada fakta convexity bahwa perimeter convex inscribed polygon tidak melebihi perimeter convex polygon circumscribed; pembuktian melalui proyeksi atau definisi panjang kurva akan diperdalam kelak. Di tahap ini gunakan asumsi limit geometris yang dijelaskan R8/R1: P_n→C. Kita dapat menghindari klaim semua urutan polygonal arbitrary pasti konvergen; regular subdivisions pada circle terkontrol. 
+Saat n mengganda, b_n mengecil, dan $h_n=\sqrt{r^{2}-b_n^{2}/4}$ mendekati r. Untuk luas, cakram mengandung inscribed poligon dan termuat dalam circumscribed poligon beraturan garis singgung pada titik tengah busur tiap sisi. Bentuk garis singgung poligon dapat dipandang sebagai dilatasi inscribed poligon dengan faktor r/h_n (dengan orientasi yang sama, sisi garis digeser radial). Luas batas $A_n\le \pi r^{2}\le (r/h_n)^2A_n$. Ketika h_n→r, faktor→1 sehingga A_n→πr². Untuk panjang, definisi panjang kurva yang dapat diukur panjang atau luasnya sebagai supremum polygonal sums: poligon inscribed yang diperhalus menghasilkan panjang P_n meningkat oleh ketaksamaan segitiga. Circumference ditaksir dari atas oleh poligon garis singgung, dengan keliling $(r/h_n)P_n$. Kesimpulan batas atas panjang bergantung pada fakta convexity bahwa keliling cembung inscribed poligon tidak melebihi keliling cembung poligon circumscribed; pembuktian melalui proyeksi atau definisi panjang kurva akan diperdalam kelak. Di tahap ini gunakan asumsi limit geometris yang dijelaskan R8/R1: P_n→C. Kita dapat menghindari klaim semua urutan polygonal sembarang pasti konvergen; beraturan subdivisions pada lingkaran terkontrol. 
      
 Karena A_n=1/2 P_n h_n dan dua faktor mempunyai limit berhingga, aturan produk limit memberi $\pi r^{2}=\frac12 C r$. Bagi r>0:
 
@@ -45543,109 +45629,109 @@ Karena A_n=1/2 P_n h_n dan dua faktor mempunyai limit berhingga, aturan produk l
 C=2\pi r.
 ```
 
-Maka rasio C/d dengan diameter d=2r adalah π yang sama dengan area unit disk. Untuk r=0, batas titik dan C=0 secara degenerat; tidak boleh membagi r=0. Ini bukti geometris bersandar pada convergence assumptions, bukan definisi epsilon-delta; kalkulus memberi landasan lebih formal. Bukti lain pada luas sphere akan menggunakan pendekatan cincin. R1 §7.2 juga mengarahkan ke induksi dan penjumlahan (Bab 16) untuk fondasi perhitungan lebih lanjut; jangan mengklaim materi sum/induction sudah selesai.
+Maka rasio C/d dengan diameter d=2r adalah π yang sama dengan luas cakram satuan. Untuk r=0, batas titik dan C=0 secara degenerat; tidak boleh membagi r=0. Ini bukti geometris bersandar pada convergence assumptions, bukan definisi epsilon-delta; kalkulus memberi landasan lebih formal. Bukti lain pada luas permukaan bola akan menggunakan pendekatan cincin. R1 §7.2 juga mengarahkan ke induksi dan penjumlahan (Bab 16) untuk fondasi perhitungan lebih lanjut; jangan mengklaim materi jumlah/induction sudah selesai.
 
 **Ukuran arc** θ derajat pada radius r: $\ell=\theta C/360=\theta\pi r/180$. Sudut derajat berbeda dari panjang arc; dengan radius berbeda, sudut sama berarti panjang diskalakan. Jika $\ell$ diberikan, $\theta=180\ell/(\pi r)$; jika θ>0 dan $\ell$ diberikan, $r=180\ell/(\pi\theta)$. Jika θ=0 dan $\ell=0$, r tidak ditentukan. 
      
-Invers area/keliling:
+Invers luas/keliling:
 
 ```math
 r=\frac{C}{2\pi},\quad A=\frac{C^2}{4\pi},\quad C=2\sqrt{\pi A}.
 ```
 
-Contoh area $50\pi$ cm² memberi r=√50 dan keliling10√2π cm. Keliling 18π m memberi r=9 dan area81π m². Satuan harus konsisten.
+Contoh luas $50\pi$ cm² memberi r=√50 dan keliling10√2π cm. Keliling 18π m memberi r=9 dan area81π m². Satuan harus konsisten.
 
 ###### 1.1 Eksperimen poligon dan pita
 
-Untuk r=3 cm, hitung θ=360/n untuk n=4,5,6,8,9 yaitu 90,72,60,45,40. Buat poligon memakai protractor dan ruler, ukur b,h (radius harus sama), hitung A_n dan P_n. Bandingkan model area 9π≈28.274, keliling6π≈18.850. Untuk n=4, A=18,P=12√2≈16.971; n=6, A=13.5√3≈23.383,P=18. Untuk n=8, A=18√2≈25.456,P=24√(2−√2)≈18.369. Nilai n=5,9 dapat diukur atau dihitung trig kelak; secara opsional kalkulator trig degree memberi formulasi $b_n=2r\sin(180/n), h_n=r\cos(180/n)$ (preview sin/cos; tidak perlu menganggap teori trig sudah selesai). 
+Untuk r=3 cm, hitung θ=360/n untuk n=4,5,6,8,9 yaitu 90,72,60,45,40. Buat poligon memakai protractor dan ruler, ukur b,h (radius harus sama), hitung A_n dan P_n. Bandingkan model luas 9π≈28.274, keliling6π≈18.850. Untuk n=4, A=18,P=12√2≈16.971; n=6, A=13.5√3≈23.383,P=18. Untuk n=8, A=18√2≈25.456,P=24√(2−√2)≈18.369. Nilai n=5,9 dapat diukur atau dihitung trig kelak; secara opsional kalkulator trig degree memberi formulasi $b_n=2r\sin(180/n), h_n=r\cos(180/n)$ (preview sin/cos; tidak perlu menganggap teori trig sudah selesai). 
      
 Ambil dua benda bundar, ukur diameter dan keliling dengan pita tidak melar. Rasio mendekati 3.14, mungkin error karena ujung benda, ketebalan pita atau skala alat. Contoh pengukuran hipotetis C=31.5 cm dan diameter10 cm memberi 3.15, cukup baik satu desimal. Ini bukan bukti nilai π universal; bukti skala dan limit di atas memberikan dasar.
 
 ##### 2. Aplikasi keliling dan diameter
 
-**Silinder dan half-cylinder.** Buka permukaan lateral silinder radius r, tinggi h menjadi rectangle lebar2πr dan tinggi h; luas lateral $2\pi rh$. Jika kedua tutup ada, tambahkan $2\pi r^{2}$; satu tutup tambah satu. Half-cylinder adalah setengah permukaan lateral, area πrh; kalau bahan juga menutup bidang diameter dan endcaps, tambahkan 2rh dan πr², sesuai objek. Contoh silinder r=4,h=7 lateral56π, dua tutup88π. Roof pondok berbentuk half-cylinder radius3, panjang10, di atas dinding tinggi4 dengan width6: curved roof30π; dua gable semicircle bersama9π; dua dinding panjang2(10)(4)=80 dan dua ujung2(6)(4)=48; total tanpa lantai128+39π. Jika "roof" termasuk kedua ujung bulat, definisikan pembagian area sebelum menghitung.
+**Silinder dan half-silinder.** Buka permukaan lateral silinder radius r, tinggi h menjadi persegi panjang lebar2πr dan tinggi h; luas lateral $2\pi rh$. Jika kedua tutup ada, tambahkan $2\pi r^{2}$; satu tutup tambah satu. Half-silinder adalah setengah permukaan lateral, luas πrh; kalau bahan juga menutup bidang diameter dan endcaps, tambahkan 2rh dan πr², sesuai objek. Contoh silinder r=4,h=7 lateral56π, dua tutup88π. Roof pondok berbentuk half-silinder radius3, panjang10, di atas dinding tinggi4 dengan width6: curved roof30π; dua gable semicircle bersama9π; dua dinding panjang2(10)(4)=80 dan dua ujung2(6)(4)=48; total tanpa lantai128+39π. Jika "roof" termasuk kedua ujung bulat, definisikan pembagian luas sebelum menghitung.
      
-**Pita kaleng.** Empat disk sama radius r disusun 2×2 rapat. Pusat membentuk square sisi2r. Pita ketat di sekelilingnya terdiri dari empat tangents lurus total8r dan empat arc quarter dengan total satu putaran2πr; panjang $8r+2\pi r$. Untuk enam disk 3×2 rapat, centers rectangle sisi4r dan2r, segmen lurus total12r, curve 2πr, total12r+2πr. Jika r=4 cm, 48+8π cm. Box square yang memuat empat disk r rapat memiliki sisi4r, area16r²; wasted area $16r^{2}-4\pi r^{2}$. Untuk jari-jari3, waste144−36π. Pita tidak melar dan ketebalan disk diabaikan. 
+**Pita kaleng.** Empat cakram sama radius r disusun 2×2 rapat. Pusat membentuk persegi sisi2r. Pita ketat di sekelilingnya terdiri dari empat tangents lurus total8r dan empat arc quarter dengan total satu putaran2πr; panjang $8r+2\pi r$. Untuk enam cakram 3×2 rapat, centers persegi panjang sisi4r dan2r, segmen lurus total12r, curve 2πr, total12r+2πr. Jika r=4 cm, 48+8π cm. Box persegi yang memuat empat cakram r rapat memiliki sisi4r, area16r²; wasted luas $16r^{2}-4\pi r^{2}$. Untuk jari-jari3, waste144−36π. Pita tidak melar dan ketebalan cakram diabaikan. 
      
 **Roda tanpa slip.** Dalam satu putaran roda radius r, jarak melalui ground adalah C. Jika kecepatan v panjang/jam, jumlah putaran per jam N=v/C, asalkan unit sama dan tidak slip. Contoh sepeda 18 km/jam radius0.3 m: N=$18000/(0.6\pi)=30000/\pi$ putaran/jam. Jika wheel diameter0.5 m dan 240 rpm, speed120π m/menit. Kecepatan angular dalam rad/s dan energi roll dipelajari terpisah. 
      
-**Belt mengelilingi sphere ideal.** Great circle radius r. Tambah pita panjang Δ m, atur kembali konsentris dengan radius r+h, maka $2\pi(r+h)-2\pi r=\Delta$, sehingga $h=\Delta/(2\pi)$. Tambah1 m memberi gap≈0.159 m (15.9 cm), tak tergantung radius awal. Jika belt tidak konsentris atau tidak ditahan, bentuknya tidak mesti circular; ketinggian gap tidak seragam.
+**Belt mengelilingi permukaan bola ideal.** Great lingkaran radius r. Tambah pita panjang Δ m, atur kembali konsentris dengan radius r+h, maka $2\pi(r+h)-2\pi r=\Delta$, sehingga $h=\Delta/(2\pi)$. Tambah1 m memberi selisih≈0.159 m (15.9 cm), tak tergantung radius awal. Jika belt tidak konsentris atau tidak ditahan, bentuknya tidak mesti circular; ketinggian selisih tidak seragam.
      
-**Torus (preview).** Penampang disk radius b bergerak satu putaran dengan pusat lintasan radius a>b>0. Secara heuristik menggunakan pusat penampang, volume $2\pi a\cdot \pi b^{2}=2\pi^{2}ab^{2}$ dan surface area $2\pi a\cdot2\pi b=4\pi^{2}ab$. Ini teorema Pappus jika kondisi sesuai; derivasi integral belum diberikan, bukan sekadar mengalikan dua panjang sebagai bukti. R8 meminta dugaan volume dan area, jadi statusnya preview. b≥a membuat self-intersection atau horn torus, formula perlu konteks lain.
+**Torus (preview).** Penampang cakram radius b bergerak satu putaran dengan pusat lintasan radius a>b>0. Secara heuristik menggunakan pusat penampang, volume $2\pi a\cdot \pi b^{2}=2\pi^{2}ab^{2}$ dan luas permukaan $2\pi a\cdot2\pi b=4\pi^{2}ab$. Ini teorema Pappus jika kondisi sesuai; derivasi integral belum diberikan, bukan sekadar mengalikan dua panjang sebagai bukti. R8 meminta dugaan volume dan luas, jadi statusnya preview. b≥a membuat self-perpotongan atau horn torus, rumus perlu konteks lain.
 
 ##### 3. Lingkaran dan bangun kompleks
 
-Regular octagon inscribed radius x. Central angle45. Ambil dua vertex berdekatan O=(0,0), A=(x,0), B=(x/√2,x/√2) karena triangle 45–45. Jarak chord
+Segi delapan beraturan inscribed radius x. Central angle45. Ambil dua titik sudut berdekatan O=(0,0), A=(x,0), B=(x/√2,x/√2) karena segitiga 45–45. Jarak tali busur
 
 ```math
 AB^2=(x-x/\sqrt2)^2+(x/\sqrt2)^2=x^2(2-\sqrt2),
 ```
 
-maka AB=$x\sqrt{2-\sqrt2}$. R8 memberi panjang sisi regular decagon radius1 sebagai $(\sqrt5-1)/2$. Untuk **mengonstruksi panjang** ini, buat triangle kanan kaki1 dan2 sehingga hypotenuse√5, kurangi ruas1 pada garis, bagi dua dengan mediatriks. Ini tidak membuktikan identity panjang decagon tanpa bukti tambahan; sumber menyajikannya sebagai data untuk konstruksi panjang.
+maka AB=$x\sqrt{2-\sqrt2}$. R8 memberi panjang sisi segi sepuluh beraturan radius1 sebagai $(\sqrt5-1)/2$. Untuk **mengonstruksi panjang** ini, buat segitiga siku-siku kaki1 dan2 sehingga hipotenusa√5, kurangi ruas1 pada garis, bagi dua dengan mediatriks. Ini tidak membuktikan identitas panjang decagon tanpa bukti tambahan; sumber menyajikannya sebagai data untuk konstruksi panjang.
      
-Dua circle externally tangent dengan radius R,r, common external tangent menyentuh B,C. Pusat terpisah R+r; kedua radius perpendicular tangent parallel. Perpindahan relatif tegak lurus tangent |R−r|, segmen BC adalah komponen searah tangent. Pythagoras:
+Dua lingkaran externally garis singgung dengan radius R,r, common external garis singgung menyentuh B,C. Pusat terpisah R+r; kedua radius tegak lurus garis singgung sejajar. Perpindahan relatif tegak lurus garis singgung |R−r|, segmen BC adalah komponen searah garis singgung. Pythagoras:
 
 ```math
 BC^2=(R+r)^2-(R-r)^2=4Rr,
 ```
 
-jadi $BC=2\sqrt{Rr}$. Jika R=16,r=9, BC=24. Untuk internally tangent, jarak pusat |R−r| dan panjang common external tangent terdegenarasi 0 pada titik sentuh bersama; jangan pakai formula kasus external ke internal.
+jadi $BC=2\sqrt{Rr}$. Jika R=16,r=9, BC=24. Untuk internally garis singgung, jarak pusat |R−r| dan panjang common external garis singgung terdegenarasi 0 pada titik sentuh bersama; jangan pakai rumus kasus external ke internal.
      
-Dua segitiga sama sisi circumscribed dengan orientasi berlawanan terhadap lingkaran radius r sedemikian rupa intersection regular hexagon, outline union membentuk bintang enam ujung. Hexagon memiliki apotema r, maka s=2r/√3. Luas hex $3sr=2\sqrt3r^{2}$; perimeter6s=$4\sqrt3r$. Daerah union terdiri dari hexagon (enam equilateral triangles sisi s) plus enam triangle luar sisi s dengan syarat konfigurasi simetris, jadi area dua kali hex $4\sqrt3r^{2}$, perimeter 12s=$8\sqrt3r$. Untuk r=6, hex area72√3, union144√3. 
+Dua segitiga sama sisi circumscribed dengan orientasi berlawanan terhadap lingkaran radius r sedemikian rupa perpotongan segi enam beraturan, outline gabungan membentuk bintang enam ujung. Segi enam memiliki apotema r, maka s=2r/√3. Luas hex $3sr=2\sqrt3r^{2}$; perimeter6s=$4\sqrt3r$. Daerah gabungan terdiri dari segi enam (enam equilateral segitiga sisi s) plus enam segitiga luar sisi s dengan syarat konfigurasi simetris, jadi luas dua kali hex $4\sqrt3r^{2}$, keliling 12s=$8\sqrt3r$. Untuk r=6, hex area72√3, union144√3. 
      
-Circle C=14π, radius7; inscribed hexagon perimeter42, inscribed square sisi7√2; circumscribed square sisi14, perimeter56. Rectangle 6×8 inscribed, diagonal10 diameter, radius5, area25π. Circle A radius R, circle B internally tangent A dan lewat pusat A: jarak pusat =r_B (karena O_A pada B), juga R−r_B, jadi r_B=R/2 dan area B seperempat A. 
+Lingkaran C=14π, radius7; inscribed segi enam perimeter42, inscribed persegi sisi7√2; circumscribed persegi sisi14, perimeter56. Persegi panjang 6×8 inscribed, diagonal10 diameter, radius5, area25π. Lingkaran A radius R, lingkaran B internally garis singgung A dan lewat pusat A: jarak pusat =r_B (karena O_A pada B), juga R−r_B, jadi r_B=R/2 dan luas B seperempat A. 
      
-Quadrilateral PQRS cyclic radius 10 dengan angle PQR=140° mencegat arc PR yang tidak memuat Q berukuran280°. Maka arc PQR yang memuat Q hanya80°, panjang $80/360(20\pi)=40\pi/9$. Pemilihan arc penting; bukan 280° yang ditanya.
+Quadrilateral PQRS cyclic radius 10 dengan sudut PQR=140° mencegat arc PR yang tidak memuat Q berukuran280°. Maka arc PQR yang memuat Q hanya80°, panjang $80/360(20\pi)=40\pi/9$. Pemilihan arc penting; bukan 280° yang ditanya.
 
 ##### 4. Definisi dan tes kesebangunan
 
 ![Perbandingan sesuai dan midsegment](books/basic-math/geometry/assets/similar-triangles.svg)
 
-Bangun S dan T disebut sebangun jika ada dilation r>0 pada S sehingga citranya kongruen dengan T. Ini membolehkan posisi/rotasi/refleksi berbeda, asalkan bentuk sama. Semua circle proper sebangun melalui skala radius dan translasi pusat; circle radius sama kongruen. Rectangle dengan panjang dan lebar berasio sama (setelah memilih orientation yang sesuai) sebangun; contoh 2×3 dan4×6. Rectangle 2×4 dan3×5 tidak sebangun karena rasio berbeda, meski sama-sama empat right angles. 
+Bangun S dan T disebut sebangun jika ada dilatasi r>0 pada S sehingga citranya kongruen dengan T. Ini membolehkan posisi/rotasi/refleksi berbeda, asalkan bentuk sama. Semua lingkaran proper sebangun melalui skala radius dan translasi pusat; lingkaran radius sama kongruen. Persegi panjang dengan panjang dan lebar berasio sama (setelah memilih orientation yang sesuai) sebangun; contoh 2×3 dan4×6. Persegi panjang 2×4 dan3×5 tidak sebangun karena rasio berbeda, meski sama-sama empat right sudut-sudut. 
 
-Jika dua triangles similar, corresponding sides $a',b',c'$ memenuhi
+Jika dua segitiga sebangun, corresponding sisi-sisi $a',b',c'$ memenuhi
 
 ```math
 \frac{a'}a=\frac{b'}b=\frac{c'}c=r>0,
 ```
 
-angles corresponding equal karena dilation dan congruence preserve angles. Perimeter ratio r, area ratio r²; height yang bersesuaian ratio r karena distance dan perpendicular preserved. 
+sudut-sudut corresponding equal karena dilatasi dan kongruensi preserve sudut-sudut. Keliling rasio r, luas rasio r²; tinggi yang bersesuaian rasio r karena jarak dan tegak lurus preserved. 
      
-**SSS similarity converse:** jika ketiga pasangan sides proporsional dengan faktor sama r>0, dilate T dengan r; sisi hasil sama dengan sides T', SSS memberi congruent. Maka similar. 
+**SSS kesebangunan kebalikan:** jika ketiga pasangan sisi-sisi proporsional dengan faktor sama r>0, dilate T dengan r; sisi hasil sama dengan sisi-sisi T', SSS memberi kongruen. Maka sebangun. 
      
-**AAA/AA similarity:** jika dua angles corresponding sama, ketiga angle sama dari jumlah180. Pilih satu side a↔a'; $r=a'/a>0$. Dilate T oleh r menghasilkan side ra=a', angles tetap sama termasuk dua angles mengapit side itu. ASA memberi congruent dengan T', sehingga similar. 
+**AAA/AA kesebangunan:** jika dua sudut-sudut corresponding sama, ketiga sudut sama dari jumlah180. Pilih satu sisi a↔a'; $r=a'/a>0$. Dilate T oleh r menghasilkan sisi ra=a', sudut-sudut tetap sama termasuk dua sudut-sudut mengapit sisi itu. ASA memberi kongruen dengan T', sehingga sebangun. 
      
-**SAS similarity (pengembangan):** jika dua side pairs proporsional dengan r dan sudut apit equal, dilate T dengan r dan gunakan SAS. Tidak berlaku dua sisi dan nonincluded angle tanpa syarat tambahan. Tiga angle saja tidak cukup untuk congruence, tetapi cukup similarity. Similarity is reflexive (r=1), symmetric (r⁻¹) dan transitive karena rasio sides composition r_1r_2 tetap dan SSS similarity. Untuk bangun umum, komposisi dilatasi dan isometri mengubah semua jarak dengan faktor produk dan dapat dinormalisasi menjadi isometri (bukti manipulasi pemetaan pada Bab 10); untuk segment/triangle sudah terbukti lewat rasio. Bila similar triangles punya satu corresponding side sama, r=1 sehingga congruent.
+**SAS kesebangunan (pengembangan):** jika dua sisi pairs proporsional dengan r dan sudut apit equal, dilate T dengan r dan gunakan SAS. Tidak berlaku dua sisi dan nonincluded sudut tanpa syarat tambahan. Tiga sudut saja tidak cukup untuk kongruensi, tetapi cukup kesebangunan. Kesebangunan is reflexive (r=1), symmetric (r⁻¹) dan transitive karena rasio sisi-sisi komposisi r_1r_2 tetap dan SSS kesebangunan. Untuk bangun umum, komposisi dilatasi dan isometri mengubah semua jarak dengan faktor produk dan dapat dinormalisasi menjadi isometri (bukti manipulasi pemetaan pada Bab 10); untuk segment/segitiga sudah terbukti lewat rasio. Bila sebangun segitiga punya satu corresponding sisi sama, r=1 sehingga kongruen.
 
-Contoh T sisi 4,6,9, T' sisi corresponding 10 pada a=4. r=2.5; lainnya 15,22.5. Jika current side terbesar 12, triangle original sides 5,8,10, r=12/10=6/5; sides 6,9.6,12. Jangan membagi side yang bukan sesuai. Contoh AA dengan susunan terbalik: ΔABC dan ΔADE dengan D pada AB, E pada AC, ∠ADE=∠ACB. Shared angle A, correspondence A↔A,D↔C,E↔B. Meski DE tidak sejajar BC pada umumnya, similarity tetap sah karena angle match yang tepat. Maka $AD/AC=AE/AB=DE/CB$. Jika AD=6,AC=9,AE=8, maka AB=12. Membuat asumsi DE∥BC tanpa label adalah kesalahan.
+Contoh T sisi 4,6,9, T' sisi corresponding 10 pada a=4. r=2.5; lainnya 15,22.5. Jika current sisi terbesar 12, segitiga original sisi-sisi 5,8,10, r=12/10=6/5; sisi-sisi 6,9.6,12. Jangan membagi sisi yang bukan sesuai. Contoh AA dengan susunan terbalik: ΔABC dan ΔADE dengan D pada AB, E pada AC, ∠ADE=∠ACB. Shared sudut A, korespondensi A↔A,D↔C,E↔B. Meski DE tidak sejajar BC pada umumnya, kesebangunan tetap sah karena sudut match yang tepat. Maka $AD/AC=AE/AB=DE/CB$. Jika AD=6,AC=9,AE=8, maka AB=12. Membuat asumsi DE∥BC tanpa label adalah kesalahan.
 
 ##### 5. Paralel dan perbandingan ruas
 
-Pada triangle ABC, P∈AB dan Q∈AC interior, PQ∥BC. Alternate/corresponding ∠APQ=∠ABC dan ∠AQP=∠ACB; AA membuat ΔAPQ~ΔABC. Maka
+Pada segitiga ABC, P∈AB dan Q∈AC interior, PQ∥BC. Alternate/corresponding ∠APQ=∠ABC dan ∠AQP=∠ACB; AA membuat ΔAPQ~ΔABC. Maka
 
 ```math
 \frac{AP}{AB}=\frac{AQ}{AC}=\frac{PQ}{BC}.
 ```
 
-Jika AP=x,PB=y,AQ=u,QC=v semuanya positif, $x/(x+y)=u/(u+v)$; kali silang memberi $xu+xv=xu+yu$; sehingga $x/y=u/v$. Ini **hasil tambahan** dari proporsi whole, bukan mengganti denominator sesuka hati. PQ/BC sama AP/AB, bukan AP/PB. 
+Jika AP=x,PB=y,AQ=u,QC=v semuanya positif, $x/(x+y)=u/(u+v)$; kali silang memberi $xu+xv=xu+yu$; sehingga $x/y=u/v$. Ini **hasil tambahan** dari proporsi whole, bukan mengganti penyebut sesuka hati. PQ/BC sama AP/AB, bukan AP/PB. 
      
-Contoh AP=4, PB=6, QC=9. $AQ=u$: $4/10=u/(u+9)$ ⇒ 4u+36=10u ⇒ u=6. Jika PQ=7, BC=7·10/4=17.5. Jika P,Q midpoint, r=1/2 dari ABC ke APQ; PQ=BC/2 dan parallel karena dilation dari A dengan faktor1/2 maps B→P,C→Q. Jika P,Q pada 1/3 posisi dari A, PQ=BC/3. Sebaliknya jika AP/AB=AQ/AC=t>0, gambar dilation pusat A, faktor t; PQ citra BC paralel. Di luar ruas (pada ray yang sama), t>1 masih bekerja, tetapi formula AP/PB partition memakai signed lengths atau konfigurasi interior; jangan memakai y=PB seolah dapat dikurangi pada urutan terbalik. Jika t=1, PQ=BC dan coincide; jika t=0 dilatasi kolaps bukan triangle similar proper.
+Contoh AP=4, PB=6, QC=9. $AQ=u$: $4/10=u/(u+9)$ ⇒ 4u+36=10u ⇒ u=6. Jika PQ=7, BC=7·10/4=17.5. Jika P,Q titik tengah, r=1/2 dari ABC ke APQ; PQ=BC/2 dan sejajar karena dilatasi dari A dengan faktor1/2 memetakan B→P,C→Q. Jika P,Q pada 1/3 posisi dari A, PQ=BC/3. Sebaliknya jika AP/AB=AQ/AC=t>0, gambar dilatasi pusat A, faktor t; PQ citra BC paralel. Di luar ruas (pada sinar yang sama), t>1 masih bekerja, tetapi rumus AP/PB partition memakai bertanda lengths atau konfigurasi interior; jangan memakai y=PB seolah dapat dikurangi pada urutan terbalik. Jika t=1, PQ=BC dan coincide; jika t=0 dilatasi kolaps bukan segitiga sebangun proper.
 
-Tiga garis parallel L₁,L₂,L₃ dipotong dua transversal K,K'. Pada masing-masing transversal, jarak antara L₁,L₂ adalah x,u, antara L₂,L₃ adalah y,v. Buat garis K₁ melalui titik potong K' dengan L₁ dan parallel K; jarak antar Lᵢ pada K₁ sama dengan K (rectangle/parallelogram opposite sides) sehingga x,y dipindah menjadi dua potongan di K₁. Sekarang K₁ dan K' membentuk dua ray dari titik pada L₁, L₂,L₃ memberi corresponding segments sejajar. Teorema AP/PB=AQ/QC memberi x/y=u/v. Jika transversal K'∥K, kedua potongan equal pairwise dan formula langsung; jika interseksi dan arah dipilih opposite, gunakan absolute lengths dari garis sejajar berurutan. 
+Tiga garis sejajar L₁,L₂,L₃ dipotong dua transversal K,K'. Pada masing-masing transversal, jarak antara L₁,L₂ adalah x,u, antara L₂,L₃ adalah y,v. Buat garis K₁ melalui titik potong K' dengan L₁ dan sejajar K; jarak antar Lᵢ pada K₁ sama dengan K (persegi panjang/jajargenjang sisi-sisi berhadapan) sehingga x,y dipindah menjadi dua potongan di K₁. Sekarang K₁ dan K' membentuk dua sinar dari titik pada L₁, L₂,L₃ memberi corresponding segments sejajar. Teorema AP/PB=AQ/QC memberi x/y=u/v. Jika transversal K'∥K, kedua potongan equal pairwise dan rumus langsung; jika interseksi dan arah dipilih berhadapan, gunakan absolute lengths dari garis sejajar berurutan. 
      
-Contoh K memotong jarak4,6; K' jarak9,u. $4/6=9/u$, u=13.5. Jika tiga garis berimpit atau titik perpotongan tidak berbeda, denominator dapat nol dan theorem tidak berlaku.
+Contoh K memotong jarak4,6; K' jarak9,u. $4/6=9/u$, u=13.5. Jika tiga garis berimpit atau titik perpotongan tidak berbeda, penyebut dapat nol dan teorema tidak berlaku.
 
 ###### 5.1 Aplikasi pengukuran dengan similar triangles
 
-Bayangan: pada tanah datar dengan cahaya sinar parallel, tiang 1.5 m bayangan3 m, menara bayangan14 m. Kedua triangles right dan angle incidence sama, AA similarity, tinggi menara 1.5·14/3=7 m. Jika tanah miring, sumber cahaya titik dekat atau waktu pengukuran berbeda banyak, model gagal.
+Bayangan: pada tanah datar dengan cahaya sinar sejajar, tiang 1.5 m bayangan3 m, menara bayangan14 m. Kedua segitiga right dan sudut incidence sama, AA kesebangunan, tinggi menara 1.5·14/3=7 m. Jika tanah miring, sumber cahaya titik dekat atau waktu pengukuran berbeda banyak, model gagal.
      
-Mirror: letakkan mirror horizontal pada tanah, jarak ke kaki pohon12 m. Mata observer 1.6 m di atas tanah dan jarak mendatar2.4 m ke mirror saat melihat puncak. Hukum pantulan sudut datang=keluar, dua right triangles similar karena angle terhadap ground equal. $H/12=1.6/2.4$, H=8 m. Perlakukan jarak tanah, eye height dan posisi mirror dengan hati-hati. 
+Mirror: letakkan mirror horizontal pada tanah, jarak ke kaki pohon12 m. Mata observer 1.6 m di atas tanah dan jarak mendatar2.4 m ke mirror saat melihat puncak. Hukum pantulan sudut datang=keluar, dua segitiga siku-siku sebangun karena sudut terhadap ground equal. $H/12=1.6/2.4$, H=8 m. Perlakukan jarak tanah, eye tinggi dan posisi mirror dengan hati-hati. 
      
-Survey dengan skala: baseline AB melintasi celah. Pilih C di tanah yang memungkinkan dua sightlines, buat P, Q pada perpanjangan CA, CB dengan CP=CA/3, CQ=CB/3 di sisi seberang C. Angle vertical C equal, SAS similarity dengan scale1/3, PQ=AB/3. Jika CP,CQ pada jalur aman dan PQ dapat diukur, AB=3 PQ. Ini model geometri yang mengasumsikan bidang datar dan garis pandang yang sesuai.
+Survey dengan skala: baseline AB melintasi celah. Pilih C di tanah yang memungkinkan dua sightlines, buat P, Q pada perpanjangan CA, CB dengan CP=CA/3, CQ=CB/3 di sisi seberang C. Sudut vertical C equal, SAS kesebangunan dengan scale1/3, PQ=AB/3. Jika CP,CQ pada jalur aman dan PQ dapat diukur, AB=3 PQ. Ini model geometri yang mengasumsikan bidang datar dan garis pandang yang sesuai.
 
 ##### 6. Tinggi right triangle, midsegment dan trapezoid
 
-Right triangle ABC, siku di A, D proyeksi A ke hypotenuse BC. ∠BAC=∠ADC=90, sudut C sama, third angle follows. Dengan korespondensi $\triangle ABC\sim\triangle DAC$ (A→D,B→A,C→C); juga $\triangle ABC\sim\triangle DBA$ (A→D,B→B,C→A). Kedua small triangles similar secara transitive. Misal BD=p,DC=q, BC=c=p+q, AD=h, AB=u,AC=v. Dari pasangan sesuai:
+Segitiga siku-siku ABC, siku di A, D proyeksi A ke hipotenusa BC. ∠BAC=∠ADC=90, sudut C sama, third sudut follows. Dengan korespondensi $\triangle ABC\sim\triangle DAC$ (A→D,B→A,C→C); juga $\triangle ABC\sim\triangle DBA$ (A→D,B→B,C→A). Kedua small segitiga sebangun secara transitive. Misal BD=p,DC=q, BC=c=p+q, AD=h, AB=u,AC=v. Dari pasangan sesuai:
 
 ```math
 \frac{u}{c}=\frac{p}{u}\Rightarrow u^{2}=cp,\quad
@@ -45653,66 +45739,66 @@ Right triangle ABC, siku di A, D proyeksi A ke hypotenuse BC. ∠BAC=∠ADC=90, 
 \frac{p}{h}=\frac{h}{q}\Rightarrow h^{2}=pq.
 ```
 
-Untuk rumus terakhir, correspondence D siku, B↔A di small triangle lain, maka side BD berhadapan angle A kecil di ADC? Rasio dapat diturunkan eksplisit dari $\triangle DBA\sim\triangle DAC$: D↔D, B↔A, A↔C, sehingga DB/DA=DA/DC. Jadi tepat. Ini memberi bukti alternatif Pythagoras: u²+v²=c(p+q)=c².
+Untuk rumus terakhir, korespondensi D siku, B↔A di small segitiga lain, maka sisi BD berhadapan sudut A kecil di ADC? Rasio dapat diturunkan eksplisit dari $\triangle DBA\sim\triangle DAC$: D↔D, B↔A, A↔C, sehingga DB/DA=DA/DC. Jadi tepat. Ini memberi bukti alternatif Pythagoras: u²+v²=c(p+q)=c².
      
-Contoh q=9,h=6, p=h²/q=4, c=13,u=2√13,v=3√13. Perimeter $13+5\sqrt{13}$. Jika h=10,p=5, q=20, c=25, u=5√5,v=10√5. Dome semicircle diameter8 m, wall vertikal di titik pembagi diameter pada jarak2 dari tepi, proyeksi membagi p=2,q=6; triangle dalam semicircle kanan di puncak, tinggi wall $h=\sqrt{12}=2\sqrt3$ m. Model penampang ideal. 
+Contoh q=9,h=6, p=h²/q=4, c=13,u=2√13,v=3√13. Keliling $13+5\sqrt{13}$. Jika h=10,p=5, q=20, c=25, u=5√5,v=10√5. Dome semicircle diameter8 m, wall vertikal di titik pembagi diameter pada jarak2 dari tepi, proyeksi membagi p=2,q=6; segitiga dalam semicircle kanan di puncak, tinggi wall $h=\sqrt{12}=2\sqrt3$ m. Model penampang ideal. 
 
 ###### 6.1 Midsegments
 
-Triangle ABC, D,E midpoint AB,AC, dilation pusat A r=1/2 maps B→D,C→E, jadi DE∥BC dan DE=BC/2. Tiga midpoint F pada BC: DE=BC/2, EF=AB/2, FD=AC/2; SSS similarity memberi central triangle DEF similar ABC dengan korespondensi tepat dan faktor1/2, area1/4. Untuk quadrilateral WXYZ simple (cembung dalam R8), hubungkan midpoint sides P,Q,R,S. Dari diagonal WY, midsegments PQ dan RS parallel WY dan equal WY/2; dari diagonal XZ pasangan lain parallel. Maka midpoint parallelogram. Ini Teorema Varignon (nama matematikawan) sebagai label, bukan syarat pemahaman. 
+Segitiga ABC, D,E titik tengah AB,AC, dilatasi pusat A r=1/2 memetakan B→D,C→E, jadi DE∥BC dan DE=BC/2. Tiga titik tengah F pada BC: DE=BC/2, EF=AB/2, FD=AC/2; SSS kesebangunan memberi central segitiga DEF sebangun ABC dengan korespondensi tepat dan faktor1/2, area1/4. Untuk quadrilateral WXYZ simple (cembung dalam R8), hubungkan titik tengah sisi-sisi P,Q,R,S. Dari diagonal WY, midsegments PQ dan RS sejajar WY dan equal WY/2; dari diagonal XZ pasangan lain sejajar. Maka titik tengah jajargenjang. Ini Teorema Varignon (nama matematikawan) sebagai label, bukan syarat pemahaman. 
      
-Trapezoid ABCD dengan AB dan DC parallel, bases b1=AB,b2=DC. Hubungkan midpoint legs AD,BC, sebut M,N. Tarik diagonal AC, midpoint K. Dalam ADC, MK∥DC dan MK=DC/2; dalam ABC, KN∥AB dan KN=AB/2. Karena kedua garis melalui K parallel garis yang sama, MK dan KN lie on same line; K di antara M,N pada setup convex, sehingga $MN=(b1+b2)/2$. Area trapezoid dari theorem area sebelumnya equals $hb$ dengan b=MN. Midsegment membagi tinggi dua, bukan selalu area dua sama. 
+Trapezoid ABCD dengan AB dan DC sejajar, bases b1=AB,b2=DC. Hubungkan titik tengah kaki AD,BC, sebut M,N. Tarik diagonal AC, titik tengah K. Dalam ADC, MK∥DC dan MK=DC/2; dalam ABC, KN∥AB dan KN=AB/2. Karena kedua garis melalui K sejajar garis yang sama, MK dan KN lie on sama garis; K di antara M,N pada setup cembung, sehingga $MN=(b1+b2)/2$. Luas trapezoid dari teorema luas sebelumnya equals $hb$ dengan b=MN. Midsegment membagi tinggi dua, bukan selalu luas dua sama. 
      
-Trapezoid bases a≥b, tinggi h, diagonals bertemu O. Triangle OAB dan OCD similar dari vertical angles di O, alternate angles di bases, sehingga $d(O,AB)/d(O,CD)=a/b$ (altitudes corresponding scale, dapat dibuktikan dari right triangles dengan same angle). Dua tinggi jumlah h. Maka jarak dari base panjang $ha/(a+b)$ dan dari base pendek $hb/(a+b)$. Contoh a=18,b=6,h=8, jarak dari long base6, short base2. 
+Trapezoid bases a≥b, tinggi h, diagonals bertemu O. Segitiga OAB dan OCD sebangun dari vertical sudut-sudut di O, alternate sudut-sudut di bases, sehingga $d(O,AB)/d(O,CD)=a/b$ (altitudes corresponding skala, dapat dibuktikan dari segitiga siku-siku dengan sama sudut). Dua tinggi jumlah h. Maka jarak dari alas panjang $ha/(a+b)$ dan dari alas pendek $hb/(a+b)$. Contoh a=18,b=6,h=8, jarak dari long base6, short base2. 
 
 ##### 7. Latihan
 
 Pisahkan perhitungan yang eksak dari pengukuran dan nyatakan pasangan sisi yang corresponding.
-1. Cakram radius 2. Area dan keliling?
+1. Cakram radius 2. Luas dan keliling?
 
-2. Cakram radius 3. Area dan keliling?
+2. Cakram radius 3. Luas dan keliling?
 
-3. Cakram radius 4. Area dan keliling?
+3. Cakram radius 4. Luas dan keliling?
 
-4. Cakram radius 5. Area dan keliling?
+4. Cakram radius 5. Luas dan keliling?
 
-5. Cakram radius 6. Area dan keliling?
+5. Cakram radius 6. Luas dan keliling?
 
-6. Cakram radius 7. Area dan keliling?
+6. Cakram radius 7. Luas dan keliling?
 
-7. Cakram radius 8. Area dan keliling?
+7. Cakram radius 8. Luas dan keliling?
 
-8. Cakram radius 11. Area dan keliling?
+8. Cakram radius 11. Luas dan keliling?
 
-9. Cakram radius 13. Area dan keliling?
+9. Cakram radius 13. Luas dan keliling?
 
-10. Disk area 8π. Radius dan keliling?
+10. Cakram luas 8π. Radius dan keliling?
 
-11. Disk area 12π. Radius dan keliling?
+11. Cakram luas 12π. Radius dan keliling?
 
-12. Disk area 18π. Radius dan keliling?
+12. Cakram luas 18π. Radius dan keliling?
 
-13. Disk area 25π. Radius dan keliling?
+13. Cakram luas 25π. Radius dan keliling?
 
-14. Disk area 50π. Radius dan keliling?
+14. Cakram luas 50π. Radius dan keliling?
 
-15. Disk area 64π. Radius dan keliling?
+15. Cakram luas 64π. Radius dan keliling?
 
-16. Disk area 81π. Radius dan keliling?
+16. Cakram luas 81π. Radius dan keliling?
 
-17. Disk area 121π. Radius dan keliling?
+17. Cakram luas 121π. Radius dan keliling?
 
-18. Circumference 3π. Radius, area?
+18. Circumference 3π. Radius, luas?
 
-19. Circumference 7π. Radius, area?
+19. Circumference 7π. Radius, luas?
 
-20. Circumference 12π. Radius, area?
+20. Circumference 12π. Radius, luas?
 
-21. Circumference 16π. Radius, area?
+21. Circumference 16π. Radius, luas?
 
-22. Circumference 20π. Radius, area?
+22. Circumference 20π. Radius, luas?
 
-23. Circumference 35π. Radius, area?
+23. Circumference 35π. Radius, luas?
 
 24. Arc θ=45°, radius 4. Panjang arc?
 
@@ -45732,41 +45818,41 @@ Pisahkan perhitungan yang eksak dari pengukuran dan nyatakan pasangan sisi yang 
 
 32. Arc θ=360°, radius 2. Panjang arc?
 
-33. Circle radius 6, arc panjang 4π. Tentukan central angle.
+33. Lingkaran radius 6, arc panjang 4π. Tentukan central sudut.
 
-34. Circle radius 8, arc panjang 5π. Tentukan central angle.
+34. Lingkaran radius 8, arc panjang 5π. Tentukan central sudut.
 
-35. Circle radius 10, arc panjang 8π. Tentukan central angle.
+35. Lingkaran radius 10, arc panjang 8π. Tentukan central sudut.
 
-36. Circle radius 12, arc panjang 6π. Tentukan central angle.
+36. Lingkaran radius 12, arc panjang 6π. Tentukan central sudut.
 
-37. Circle radius 4, arc panjang 3π. Tentukan central angle.
+37. Lingkaran radius 4, arc panjang 3π. Tentukan central sudut.
 
-38. Arc length 2π, central angle 45°. Radius?
+38. Arc panjang 2π, central sudut 45°. Radius?
 
-39. Arc length 3π, central angle 60°. Radius?
+39. Arc panjang 3π, central sudut 60°. Radius?
 
-40. Arc length 4π, central angle 90°. Radius?
+40. Arc panjang 4π, central sudut 90°. Radius?
 
-41. Arc length 5π, central angle 120°. Radius?
+41. Arc panjang 5π, central sudut 120°. Radius?
 
-42. Arc length 6π, central angle 180°. Radius?
+42. Arc panjang 6π, central sudut 180°. Radius?
 
-43. Silinder r=3, h=7. Luas lateral, tertutup dan half-cylinder roof?
+43. Silinder r=3, h=7. Luas lateral, tertutup dan half-silinder roof?
 
-44. Silinder r=4, h=10. Luas lateral, tertutup dan half-cylinder roof?
+44. Silinder r=4, h=10. Luas lateral, tertutup dan half-silinder roof?
 
-45. Silinder r=5, h=8. Luas lateral, tertutup dan half-cylinder roof?
+45. Silinder r=5, h=8. Luas lateral, tertutup dan half-silinder roof?
 
-46. Silinder r=6, h=9. Luas lateral, tertutup dan half-cylinder roof?
+46. Silinder r=6, h=9. Luas lateral, tertutup dan half-silinder roof?
 
-47. Empat disk radius 2 tersusun 2×2 rapat. Panjang pita, enam disk 3×2, waste dalam square box4?
+47. Empat cakram radius 2 tersusun 2×2 rapat. Panjang pita, enam cakram 3×2, waste dalam persegi box4?
 
-48. Empat disk radius 4 tersusun 2×2 rapat. Panjang pita, enam disk 3×2, waste dalam square box4?
+48. Empat cakram radius 4 tersusun 2×2 rapat. Panjang pita, enam cakram 3×2, waste dalam persegi box4?
 
-49. Empat disk radius 6 tersusun 2×2 rapat. Panjang pita, enam disk 3×2, waste dalam square box4?
+49. Empat cakram radius 6 tersusun 2×2 rapat. Panjang pita, enam cakram 3×2, waste dalam persegi box4?
 
-50. Empat disk radius 7 tersusun 2×2 rapat. Panjang pita, enam disk 3×2, waste dalam square box4?
+50. Empat cakram radius 7 tersusun 2×2 rapat. Panjang pita, enam cakram 3×2, waste dalam persegi box4?
 
 51. Roda radius 0.2 m, speed 12 km/jam no-slip. Putaran/jam?
 
@@ -45776,51 +45862,51 @@ Pisahkan perhitungan yang eksak dari pengukuran dan nyatakan pasangan sisi yang 
 
 54. Roda radius 0.25 m, speed 30 km/jam no-slip. Putaran/jam?
 
-55. Torus model a=4,b=1. Beri dugaan volume/surface area beserta status.
+55. Torus model a=4,b=1. Beri dugaan volume/luas permukaan beserta status.
 
-56. Torus model a=6,b=2. Beri dugaan volume/surface area beserta status.
+56. Torus model a=6,b=2. Beri dugaan volume/luas permukaan beserta status.
 
-57. Torus model a=10,b=3. Beri dugaan volume/surface area beserta status.
+57. Torus model a=10,b=3. Beri dugaan volume/luas permukaan beserta status.
 
-58. Two external tangent circles radius 25,16. Jarak titik tangent pada common external tangent?
+58. Two external garis singgung lingkaran radius 25,16. Jarak titik garis singgung pada common external garis singgung?
 
-59. Two external tangent circles radius 20,5. Jarak titik tangent pada common external tangent?
+59. Two external garis singgung lingkaran radius 20,5. Jarak titik garis singgung pada common external garis singgung?
 
-60. Two external tangent circles radius 9,4. Jarak titik tangent pada common external tangent?
+60. Two external garis singgung lingkaran radius 9,4. Jarak titik garis singgung pada common external garis singgung?
 
-61. Two external tangent circles radius 36,1. Jarak titik tangent pada common external tangent?
+61. Two external garis singgung lingkaran radius 36,1. Jarak titik garis singgung pada common external garis singgung?
 
-62. Bintang dua triangle sama sisi circumscribed radius 2, intersection regular hexagon. Luas/perimeter hex, area/perimeter union?
+62. Bintang dua segitiga sama sisi circumscribed radius 2, perpotongan segi enam beraturan. Luas/keliling hex, luas/keliling gabungan?
 
-63. Bintang dua triangle sama sisi circumscribed radius 5, intersection regular hexagon. Luas/perimeter hex, area/perimeter union?
+63. Bintang dua segitiga sama sisi circumscribed radius 5, perpotongan segi enam beraturan. Luas/keliling hex, luas/keliling gabungan?
 
-64. Bintang dua triangle sama sisi circumscribed radius 8, intersection regular hexagon. Luas/perimeter hex, area/perimeter union?
+64. Bintang dua segitiga sama sisi circumscribed radius 8, perpotongan segi enam beraturan. Luas/keliling hex, luas/keliling gabungan?
 
-65. Bintang dua triangle sama sisi circumscribed radius 10, intersection regular hexagon. Luas/perimeter hex, area/perimeter union?
+65. Bintang dua segitiga sama sisi circumscribed radius 10, perpotongan segi enam beraturan. Luas/keliling hex, luas/keliling gabungan?
 
-66. Bintang dua triangle sama sisi circumscribed radius 12, intersection regular hexagon. Luas/perimeter hex, area/perimeter union?
+66. Bintang dua segitiga sama sisi circumscribed radius 12, perpotongan segi enam beraturan. Luas/keliling hex, luas/keliling gabungan?
 
-67. Similar triangles: pair corresponding 3→9. Side lain 7→berapa?
+67. Sebangun segitiga: pair corresponding 3→9. Sisi lain 7→berapa?
 
-68. Similar triangles: pair corresponding 4→6. Side lain 9→berapa?
+68. Sebangun segitiga: pair corresponding 4→6. Sisi lain 9→berapa?
 
-69. Similar triangles: pair corresponding 5→8. Side lain 12→berapa?
+69. Sebangun segitiga: pair corresponding 5→8. Sisi lain 12→berapa?
 
-70. Similar triangles: pair corresponding 9→4. Side lain 15→berapa?
+70. Sebangun segitiga: pair corresponding 9→4. Sisi lain 15→berapa?
 
-71. Similar triangles: pair corresponding 12→8. Side lain 18→berapa?
+71. Sebangun segitiga: pair corresponding 12→8. Sisi lain 18→berapa?
 
-72. Similar triangles: pair corresponding 7→5. Side lain 4→berapa?
+72. Sebangun segitiga: pair corresponding 7→5. Sisi lain 4→berapa?
 
-73. Triangles sides 3,5,7. Similar dengan sisi terpanjang 14. Sides baru?
+73. Segitiga sisi-sisi 3,5,7. Sebangun dengan sisi terpanjang 14. Sisi-sisi baru?
 
-74. Triangles sides 5,7,8. Similar dengan sisi terpanjang 12. Sides baru?
+74. Segitiga sisi-sisi 5,7,8. Sebangun dengan sisi terpanjang 12. Sisi-sisi baru?
 
-75. Triangles sides 4,6,9. Similar dengan sisi terpanjang 18. Sides baru?
+75. Segitiga sisi-sisi 4,6,9. Sebangun dengan sisi terpanjang 18. Sisi-sisi baru?
 
-76. Triangles sides 6,8,10. Similar dengan sisi terpanjang 15. Sides baru?
+76. Segitiga sisi-sisi 6,8,10. Sebangun dengan sisi terpanjang 15. Sisi-sisi baru?
 
-77. Triangles sides 2,3,4. Similar dengan sisi terpanjang 11. Sides baru?
+77. Segitiga sisi-sisi 2,3,4. Sebangun dengan sisi terpanjang 11. Sisi-sisi baru?
 
 78. PQ∥BC, P pada AB, Q pada AC. AP=4,PB=6,QC=9. Cari AQ.
 
@@ -45840,35 +45926,35 @@ Pisahkan perhitungan yang eksak dari pengukuran dan nyatakan pasangan sisi yang 
 
 86. PQ∥BC, AP=5,PB=4,PQ=8. BC?
 
-87. Tiga garis parallel; jarak antar lines pada K adalah 4,6, pada K' adalah 9,x. Temukan x.
+87. Tiga garis sejajar; jarak antar garis-garis pada K adalah 4,6, pada K' adalah 9,x. Temukan x.
 
-88. Tiga garis parallel; jarak antar lines pada K adalah 2,5, pada K' adalah 8,x. Temukan x.
+88. Tiga garis sejajar; jarak antar garis-garis pada K adalah 2,5, pada K' adalah 8,x. Temukan x.
 
-89. Tiga garis parallel; jarak antar lines pada K adalah 7,3, pada K' adalah 14,x. Temukan x.
+89. Tiga garis sejajar; jarak antar garis-garis pada K adalah 7,3, pada K' adalah 14,x. Temukan x.
 
-90. Tiga garis parallel; jarak antar lines pada K adalah 8,5, pada K' adalah 12,x. Temukan x.
+90. Tiga garis sejajar; jarak antar garis-garis pada K adalah 8,5, pada K' adalah 12,x. Temukan x.
 
-91. Trapezoid bases 12,8, height 10; diagonal meet O. Jarak dari dua bases?
+91. Trapezoid bases 12,8, tinggi 10; diagonal meet O. Jarak dari dua bases?
 
-92. Trapezoid bases 18,6, height 8; diagonal meet O. Jarak dari dua bases?
+92. Trapezoid bases 18,6, tinggi 8; diagonal meet O. Jarak dari dua bases?
 
-93. Trapezoid bases 15,9, height 12; diagonal meet O. Jarak dari dua bases?
+93. Trapezoid bases 15,9, tinggi 12; diagonal meet O. Jarak dari dua bases?
 
-94. Trapezoid bases 20,10, height 15; diagonal meet O. Jarak dari dua bases?
+94. Trapezoid bases 20,10, tinggi 15; diagonal meet O. Jarak dari dua bases?
 
-95. Right triangle dengan hypotenuse segments p=4,q=9 setelah altitude. Hypotenuse, height, dua legs?
+95. Segitiga siku-siku dengan hipotenusa segments p=4,q=9 setelah tinggi. Hipotenusa, tinggi, dua kaki?
 
-96. Right triangle dengan hypotenuse segments p=5,q=20 setelah altitude. Hypotenuse, height, dua legs?
+96. Segitiga siku-siku dengan hipotenusa segments p=5,q=20 setelah tinggi. Hipotenusa, tinggi, dua kaki?
 
-97. Right triangle dengan hypotenuse segments p=3,q=12 setelah altitude. Hypotenuse, height, dua legs?
+97. Segitiga siku-siku dengan hipotenusa segments p=3,q=12 setelah tinggi. Hipotenusa, tinggi, dua kaki?
 
-98. Right triangle dengan hypotenuse segments p=9,q=16 setelah altitude. Hypotenuse, height, dua legs?
+98. Segitiga siku-siku dengan hipotenusa segments p=9,q=16 setelah tinggi. Hipotenusa, tinggi, dua kaki?
 
-99. Right triangle dengan hypotenuse segments p=2,q=8 setelah altitude. Hypotenuse, height, dua legs?
+99. Segitiga siku-siku dengan hipotenusa segments p=2,q=8 setelah tinggi. Hipotenusa, tinggi, dua kaki?
 
-100. Rumus perimeter circle dari inscribed polygon? Tunjukkan A_n=1/2 P_n h_n dan langkah limit.
+100. Rumus keliling lingkaran dari inscribed poligon? Tunjukkan A_n=1/2 P_n h_n dan langkah limit.
 
-101. Apa status convergence regular polygon perimeter menuju circumference?
+101. Apa status convergence poligon beraturan keliling menuju circumference?
 
 102. Untuk r=2, n=4,6,8. Hitung A/P masing-masing dan bandingkan.
 
@@ -45876,127 +45962,127 @@ Pisahkan perhitungan yang eksak dari pengukuran dan nyatakan pasangan sisi yang 
 
 104. Ukur diameter pan 20.2cm, circumference 63.4cm. Estimasi π?
 
-105. Derive area disk dari perimeter saja.
+105. Derive luas cakram dari keliling saja.
 
-106. Roof half-cylinder radius2, length8, dinding tinggi3, width4. Area curved roof dan total tanpa floor?
+106. Roof half-silinder radius2, length8, dinding tinggi3, width4. Luas curved roof dan total tanpa floor?
 
-107. Tambahkan pita 2m pada band di great circle ideal. Jarak baru ke bumi berapa?
+107. Tambahkan pita 2m pada band di great lingkaran ideal. Jarak baru ke bumi berapa?
 
-108. Regular octagon radius r, buktikan chord r√(2−√2).
+108. Segi delapan beraturan radius r, buktikan tali busur r√(2−√2).
 
 109. Konstruksi ruas $(\sqrt5-1)/2$ eksak.
 
-110. Externally tangent two circles: buktikan tangent length 2√(Rr).
+110. Externally garis singgung two lingkaran: buktikan garis singgung panjang 2√(Rr).
 
-111. Circle radius9: perimeter inscribed hexagon, side inscribed square, perimeter circumscribed square.
+111. Lingkaran radius9: keliling inscribed segi enam, sisi inscribed persegi, keliling circumscribed persegi.
 
-112. Rectangle8×15 inscribed circle. Area disk?
+112. Rectangle8×15 inscribed lingkaran. Luas cakram?
 
-113. Circle A internally tangent B, B lies inside A and passes through center A. Area A=64. Area B?
+113. Lingkaran A internally garis singgung B, B lies inside A and passes through pusat A. Luas A=64. Luas B?
 
-114. Siklik PQRS radius12, angle PQR=135°. Panjang arc PQR?
+114. Siklik PQRS radius12, sudut PQR=135°. Panjang arc PQR?
 
-115. Buktikan SSS similarity converse.
+115. Buktikan SSS kesebangunan kebalikan.
 
-116. Buktikan AA similarity.
+116. Buktikan AA kesebangunan.
 
-117. Buktikan similar triangles dengan satu side corresponding equal ⇒ congruent.
+117. Buktikan sebangun segitiga dengan satu sisi corresponding equal ⇒ kongruen.
 
-118. Jika ΔABC similar ΔDEF dengan faktor2 dari ABC ke DEF. Rasio areas dan perimeters?
+118. Jika ΔABC sebangun ΔDEF dengan faktor2 dari ABC ke DEF. Rasio areas dan perimeters?
 
-119. Similar rectangles ratio area9:16. Ratio perimeter?
+119. Sebangun persegi panjang rasio area9:16. Rasio keliling?
 
-120. Similar rectangles panjang 18 dan12. Width and perimeter ratio?
+120. Sebangun persegi panjang panjang 18 dan12. Lebar and keliling rasio?
 
-121. Cukup kondisi rectangle similar?
+121. Cukup kondisi persegi panjang sebangun?
 
-122. P,Q midpoints AB,AC. Prove PQ parallel dan half BC.
+122. P,Q titik-titik tengah AB,AC. Prove PQ sejajar dan half BC.
 
 123. P,Q one-third dari A ke B,C. PQ=8. BC?
 
 124. Bila AP=6,PB=4,PQ=5, BC apakah 5·4/6?
 
-125. ΔABC dan ΔADE, D on AB, E on AC, angle ADE=angle ACB. Which mapping?
+125. ΔABC dan ΔADE, D on AB, E on AC, sudut ADE=sudut ACB. Which pemetaan?
 
-126. Buktikan intercept theorem untuk 3 parallel dan 2 transversal.
+126. Buktikan intercept teorema untuk 3 sejajar dan 2 transversal.
 
-127. Stick1.2m shadow2.4m, tower shadow15m. Height?
+127. Stick1.2m shadow2.4m, tower shadow15m. Tinggi?
 
-128. Mirror jarak ke pohon15m, observer eye1.8m dan distance3m. Height?
+128. Mirror jarak ke pohon15m, observer eye1.8m dan distance3m. Tinggi?
 
-129. Survey dengan dua sisi CA,CB disalin pada 1/4 panjang dan vertical angle. Jika distance salinan 7m, original distance?
+129. Survey dengan dua sisi CA,CB disalin pada 1/4 panjang dan vertical sudut. Jika jarak salinan 7m, original jarak?
 
-130. Buktikan corresponding heights scale r.
+130. Buktikan corresponding heights skala r.
 
-131. Buktikan three right triangles altitude ke hypotenuse semuanya similar.
+131. Buktikan three segitiga siku-siku tinggi ke hipotenusa semuanya sebangun.
 
-132. Buktikan h²=pq dan u²=cp dari similar.
+132. Buktikan h²=pq dan u²=cp dari sebangun.
 
 133. Buktikan Pythagoras dari dua projection formulas.
 
-134. Dome diameter10, wall 3 dari tepi. Height?
+134. Dome diameter10, wall 3 dari tepi. Tinggi?
 
-135. Buktikan midpoint triangle similar ke original.
+135. Buktikan titik tengah segitiga sebangun ke original.
 
-136. Buktikan midpoint quadrilateral membentuk parallelogram.
+136. Buktikan titik tengah quadrilateral membentuk jajargenjang.
 
-137. Buktikan trapezoid midsegment b=(b1+b2)/2 dan area bh.
+137. Buktikan trapezoid midsegment b=(b1+b2)/2 dan luas bh.
 
-138. Trapezoid diagonal intersection, altitude ratios ke bases?
+138. Trapezoid diagonal perpotongan, tinggi ratios ke bases?
 
-139. Apakah area two parts trapezoid yang dipisahkan midsegment selalu sama?
+139. Apakah luas two parts trapezoid yang dipisahkan midsegment selalu sama?
 
 ##### 8. Evaluasi mandiri
 
-1. Disk radius3. Area dan circumference?
+1. Cakram radius3. Luas dan circumference?
 
-2. Disk radius7. Area dan circumference?
+2. Cakram radius7. Luas dan circumference?
 
-3. Disk radius12. Area dan circumference?
+3. Cakram radius12. Luas dan circumference?
 
-4. Arc radius6, angle90°. Length?
+4. Arc radius6, angle90°. Panjang?
 
-5. Arc radius8, angle135°. Length?
+5. Arc radius8, angle135°. Panjang?
 
-6. Arc radius10, angle180°. Length?
+6. Arc radius10, angle180°. Panjang?
 
-7. Corresponding side 4→6, side8→berapa?
+7. Corresponding sisi 4→6, side8→berapa?
 
-8. Corresponding side 6→12, side9→berapa?
+8. Corresponding sisi 6→12, side9→berapa?
 
-9. Corresponding side 2→5, side7→berapa?
+9. Corresponding sisi 2→5, side7→berapa?
 
-10. Right triangle projection p=4,q=16. Height and legs?
+10. Segitiga siku-siku projection p=4,q=16. Tinggi and kaki?
 
-11. Right triangle projection p=3,q=27. Height and legs?
+11. Segitiga siku-siku projection p=3,q=27. Tinggi and kaki?
 
-12. Jelaskan mengapa π area konstanta juga circumf ratio.
+12. Jelaskan mengapa π luas konstanta juga circumf rasio.
 
 13. Wheel radius0.5m, speed 18km/h, no-slip. Revolutions/hour?
 
 14. Empat cans radius5, strip panjang?
 
-15. Circle tangent external R=25,r=4, external common tangent bridge?
+15. Lingkaran garis singgung external R=25,r=4, external common garis singgung bridge?
 
-16. Trapesium bases18,6 tinggi12; diagonal cross distance long base?
+16. Trapesium bases18,6 tinggi12; diagonal cross jarak long alas?
 
-17. Buktikan AA similarity via dilation and ASA.
+17. Buktikan AA kesebangunan via dilatasi and ASA.
 
-18. Jika sides proportional r=3, area ratio?
+18. Jika sisi-sisi proportional r=3, luas rasio?
 
 19. AP=3,PB=5,QC=10, PQ∥BC. AQ?
 
-20. Buktikan formula AP/PB=AQ/QC tidak sama dengan AP/PB=PQ/BC.
+20. Buktikan rumus AP/PB=AQ/QC tidak sama dengan AP/PB=PQ/BC.
 
-21. Buktikan midpoint connection triangle half side dan parallel.
+21. Buktikan titik tengah connection segitiga half sisi dan sejajar.
 
 22. Buktikan Pythagoras via projections.
 
 23. Apa status rumus torus pada bab ini?
 
-24. Tulis relation circumference to area and radius.
+24. Tulis relation circumference to luas and radius.
 
-25. Apakah satu same side dari triangles similar cukup untuk congruent?
+25. Apakah satu sama sisi dari segitiga sebangun cukup untuk kongruen?
 
 ##### 9. Pembahasan latihan
 
@@ -46122,27 +46208,27 @@ Pisahkan perhitungan yang eksak dari pengukuran dan nyatakan pasangan sisi yang 
 
 61. $2\sqrt{36}=2(6)$.
 
-62. Hex $A=8\sqrt3,P=8\sqrt3$; union $A=16\sqrt3,P=16\sqrt3$.
+62. Hex $A=8\sqrt3,P=8\sqrt3$; gabungan $A=16\sqrt3,P=16\sqrt3$.
 
-63. Hex $A=50\sqrt3,P=20\sqrt3$; union $A=100\sqrt3,P=40\sqrt3$.
+63. Hex $A=50\sqrt3,P=20\sqrt3$; gabungan $A=100\sqrt3,P=40\sqrt3$.
 
-64. Hex $A=128\sqrt3,P=32\sqrt3$; union $A=256\sqrt3,P=64\sqrt3$.
+64. Hex $A=128\sqrt3,P=32\sqrt3$; gabungan $A=256\sqrt3,P=64\sqrt3$.
 
-65. Hex $A=200\sqrt3,P=40\sqrt3$; union $A=400\sqrt3,P=80\sqrt3$.
+65. Hex $A=200\sqrt3,P=40\sqrt3$; gabungan $A=400\sqrt3,P=80\sqrt3$.
 
-66. Hex $A=288\sqrt3,P=48\sqrt3$; union $A=576\sqrt3,P=96\sqrt3$.
+66. Hex $A=288\sqrt3,P=48\sqrt3$; gabungan $A=576\sqrt3,P=96\sqrt3$.
 
-67. $r=3$, side $21$.
+67. $r=3$, sisi $21$.
 
-68. $r=\frac{3}{2}$, side $\frac{27}{2}$.
+68. $r=\frac{3}{2}$, sisi $\frac{27}{2}$.
 
-69. $r=\frac{8}{5}$, side $\frac{96}{5}$.
+69. $r=\frac{8}{5}$, sisi $\frac{96}{5}$.
 
-70. $r=\frac{4}{9}$, side $\frac{20}{3}$.
+70. $r=\frac{4}{9}$, sisi $\frac{20}{3}$.
 
-71. $r=\frac{2}{3}$, side $12$.
+71. $r=\frac{2}{3}$, sisi $12$.
 
-72. $r=\frac{5}{7}$, side $\frac{20}{7}$.
+72. $r=\frac{5}{7}$, sisi $\frac{20}{7}$.
 
 73. $r=2$, $( 6,10,14)$.
 
@@ -46198,13 +46284,13 @@ Pisahkan perhitungan yang eksak dari pengukuran dan nyatakan pasangan sisi yang 
 
 99. $c=10, h=4, u=2\sqrt{5}, v=4\sqrt{5}$.
 
-100. n triangle centres area b_n h_n/2, P_n=n b_n. Dengan A_n→πr²,h_n→r,P_n→C, ambil limit lalu bagi r>0 →C=2πr.
+100. n segitiga centres luas b_n h_n/2, P_n=n b_n. Dengan A_n→πr²,h_n→r,P_n→C, ambil limit lalu bagi r>0 →C=2πr.
 
-101. Asumsi/argumen geometris limit yang perlu fondasi formal; inner/outer polygon mengapit, length supremum dibahas sebelumnya. Jangan menyamakan polygon finite dengan circumference.
+101. Asumsi/argumen geometris limit yang perlu fondasi formal; dalam/luar poligon mengapit, panjang supremum dibahas sebelumnya. Jangan menyamakan poligon berhingga dengan circumference.
 
 102. 4-gon A8,P8√2; 6-gon A6√3,P12; 8-gon A8√2,P16√(2−√2); target4π dan4π.
 
-103. 90°,72°,60°,45°,40°. Ukur b,h dan pakai A=n b h/2,P=n b; semakin halus mendekati circle.
+103. 90°,72°,60°,45°,40°. Ukur b,h dan pakai A=n b h/2,P=n b; semakin halus mendekati lingkaran.
 
 104. 63.4/20.2≈3.1386. Angka model hipotetis; alat ukur tidak membuktikan eksak.
 
@@ -46214,69 +46300,69 @@ Pisahkan perhitungan yang eksak dari pengukuran dan nyatakan pasangan sisi yang 
 
 107. Δ/(2π)=1/π m≈31.8cm, independent radius.
 
-108. Coordinate adjacent vertices (r,0),(r/√2,r/√2). Squared distance=r²(2−√2).
+108. Coordinate bersebelahan titik-titik sudut (r,0),(r/√2,r/√2). Kuadrat jarak=r²(2−√2).
 
-109. Triangle right legs1,2 gives hypotenuse√5, subtract unit1, bisect remainder. Nilai sisi decagon disediakan sumber, belum proof.
+109. Segitiga right legs1,2 gives hipotenusa√5, subtract unit1, bisect remainder. Nilai sisi decagon disediakan sumber, belum bukti.
 
-110. Center distance R+r, component perp tangent |R−r|; Pythagoras tangent squared=(R+r)²−(R−r)²=4Rr.
+110. Pusat jarak R+r, komponen perp garis singgung |R−r|; Pythagoras garis singgung kuadrat=(R+r)²−(R−r)²=4Rr.
 
 111. 54, 9√2,72.
 
 112. Diagonal17 diameter, radius17/2, area289π/4.
 
-113. r_B=R/2, area B16.
+113. r_B=R/2, luas B16.
 
 114. Arc yang intercepted tanpa Q=270°, arc PQR=90°, length6π.
 
-115. Scale original by constant side-ratio r, sides become equal with target, SSS.
+115. Skala original by constant sisi-rasio r, sisi-sisi become equal with sasaran, SSS.
 
-116. Ketiga corresponding angles equal, choose r for corresponding side, scale, ASA.
+116. Ketiga corresponding sudut-sudut equal, choose r for corresponding sisi, skala, ASA.
 
-117. Faktor r=1, scale identity, congruent.
+117. Faktor r=1, skala identitas, kongruen.
 
-118. Area DEF:ABC=4, perimeter=2.
+118. Luas DEF:ABC=4, keliling=2.
 
 119. 3:4.
 
 120. 3:2 untuk keduanya.
 
-121. Rasio sisi adjacent sama, setelah urutan aligned; scaling membuat masing-masing lengths sama.
+121. Rasio sisi bersebelahan sama, setelah urutan terselaraskan; penskalaan membuat masing-masing lengths sama.
 
-122. Dilation center A r=1/2 memetakan BC ke PQ; segment image parallel and half-length.
+122. Dilatasi pusat A r=1/2 memetakan BC ke PQ; segment citra sejajar and half-panjang.
 
-123. 24 oleh dilation faktor3.
+123. 24 oleh dilatasi faktor3.
 
 124. Tidak. AP/AB=6/10=PQ/BC, BC=25/3, AP/PB hanya sesuai dengan AQ/QC.
 
 125. A↔A,D↔C,E↔B (AA). Bukan otomatis DE∥BC.
 
-126. Garis parallel K melalui titik K'∩L1; interval equal oleh parallelogram, lalu AP/PB=AQ/QC.
+126. Garis sejajar K melalui titik K'∩L1; interval equal oleh jajargenjang, lalu AP/PB=AQ/QC.
 
 127. 1.2·15/2.4=7.5m.
 
-128. 9m, right triangles similar dengan equal incidence/reflection.
+128. 9m, segitiga siku-siku sebangun dengan equal incidence/refleksi.
 
-129. 28m oleh SAS similarity.
+129. 28m oleh SAS kesebangunan.
 
-130. Dilation sends perpendicular line ke perpendicular dan distance factor r; atau dua small right triangles AAA pada corresponding sides.
+130. Dilatasi sends tegak lurus garis ke tegak lurus dan jarak faktor r; atau dua small segitiga siku-siku AAA pada corresponding sisi-sisi.
 
-131. Shared acute angle di B/C dan all right, AA; transitivity.
+131. Shared acute sudut di B/C dan semua right, AA; transitivity.
 
-132. Corresponding ratio p/h=h/q dan u/c=p/u (urutan sesuai).
+132. Corresponding rasio p/h=h/q dan u/c=p/u (urutan sesuai).
 
 133. u²=cp, v²=cq, jumlah c(p+q)=c².
 
 134. √(3·7)=√21.
 
-135. Three midsegments masing-masing half corresponding sides; SSS similarity.
+135. Three midsegments masing-masing half corresponding sisi-sisi; SSS kesebangunan.
 
-136. Opposite midsegments sejajar diagonal sama dan equal separuh; ulang diagonal lain.
+136. Berhadapan midsegments sejajar diagonal sama dan equal separuh; ulang diagonal lain.
 
-137. Diagonal midpoint membagi midsegment menjadi dua triangle midsegments; parallel yang melalui satu titik berimpit. Jumlah setengah masing-masing base. Area=average bases×height.
+137. Diagonal titik tengah membagi midsegment menjadi dua segitiga midsegments; sejajar yang melalui satu titik berimpit. Jumlah setengah masing-masing alas. Luas=average bases×tinggi.
 
-138. Triangle kedua sisi similar (vertical and alternate angles); altitude ratios same as bases.
+138. Segitiga kedua sisi sebangun (vertical and alternate sudut-sudut); tinggi ratios sama as bases.
 
-139. Tidak: tinggi sama, tetapi rata-rata base tiap bagian umumnya berbeda jika bases original unequal.
+139. Tidak: tinggi sama, tetapi rata-rata alas tiap bagian umumnya berbeda jika bases original unequal.
 
 ##### 10. Pembahasan evaluasi
 
@@ -46302,7 +46388,7 @@ Pisahkan perhitungan yang eksak dari pengukuran dan nyatakan pasangan sisi yang 
 
 11. $h=9,u=3\sqrt{10},v=9\sqrt{10}$.
 
-12. Limit inscribed polygons A_n=1/2P_n h_n →πr²=Cr/2, sehingga C/d=π.
+12. Limit inscribed poligon A_n=1/2P_n h_n →πr²=Cr/2, sehingga C/d=π.
 
 13. 18000/π.
 
@@ -46312,27 +46398,27 @@ Pisahkan perhitungan yang eksak dari pengukuran dan nyatakan pasangan sisi yang 
 
 16. 12*18/24=9.
 
-17. Scale one triangle so corresponding side equal, two angle equal because scale preserves, ASA congruent.
+17. Skala one segitiga so corresponding sisi equal, two sudut equal because skala preserves, ASA kongruen.
 
-18. 9:1 jika triangle scaled dari original.
+18. 9:1 jika segitiga scaled dari original.
 
 19. AQ/QC=AP/PB=3/5 ⇒ AQ6.
 
 20. Dari x/(x+y)=u/(u+v), cross multiply xv=yu; PQ/BC tetap x/(x+y), bukan x/y.
 
-21. Dilation center vertex r=1/2 maps opposite side.
+21. Dilatasi pusat titik sudut r=1/2 memetakan sisi di hadapan.
 
-22. u²=cp,v²=cq, sum c(p+q)=c².
+22. u²=cp,v²=cq, jumlah c(p+q)=c².
 
-23. Preview Pappus yang membutuhkan derivasi lanjut; bukan proof dari sekadar keliling dikali area tanpa syarat.
+23. Preview Pappus yang membutuhkan derivasi lanjut; bukan bukti dari sekadar keliling dikali luas tanpa syarat.
 
 24. A=C²/(4π), r=C/(2π).
 
-25. Ya jika corresponding, scale r=1.
+25. Ya jika corresponding, skala r=1.
 
 ##### 11. Gerbang penguasaan
 
-Target 20/25 evaluasi, benar semua soal prasyarat/ratio whole vs part/parameter limit dan pilihan model. Kredit R8 §§8.4–8.5, seluruh latihan tambahan lingkaran, R1 §7.2. R8 Bab 8 dan R1 Bab 7 lengkap. Selanjutnya volume dan luas permukaan ruang, termasuk bukti volume ball yang sebelumnya hanya dipakai sebagai hipotesis.
+Sasaran 20/25 evaluasi, benar semua soal prasyarat/rasio whole vs part/parameter limit dan pilihan model. Kredit R8 §§8.4–8.5, seluruh latihan tambahan lingkaran, R1 §7.2. R8 Bab 8 dan R1 Bab 7 lengkap. Selanjutnya volume dan luas permukaan ruang, termasuk bukti volume bola yang sebelumnya hanya dipakai sebagai hipotesis.
 
 #### Bab 9.1 — Volume, prisma, kerucut, bola, dan luas permukaan
 
@@ -46340,95 +46426,227 @@ Target 20/25 evaluasi, benar semua soal prasyarat/ratio whole vs part/parameter 
 
 ##### 1. Apa yang diukur?
 
-Jika square sisi satu meter adalah satu m², cube sisi satu meter adalah satu m³. Tiga faktor panjang, bukan sekadar luas yang diberi satuan berbeda. Bayangkan menumpuk unit cube: 3 cube arah x, 4 arah y, 5 arah z, total 60 cube, volume60 m³ jika unit satu meter. Luas seluruh enam face rectangle solid bukan volume: area permukaan $2(ab+bc+ca)$, satuan m², sementara volume $abc$, satuan m³. 
+Jika persegi sisi satu meter adalah satu m², kubus sisi satu meter adalah satu m³. Tiga faktor panjang, bukan sekadar luas yang diberi satuan berbeda. Bayangkan menumpuk kubus satuan: 3 kubus arah x, 4 arah y, 5 arah z, total 60 kubus, volume60 m³ jika unit satu meter. Luas seluruh enam bidang sisi persegi panjang solid bukan volume: luas permukaan $2(ab+bc+ca)$, satuan m², sementara volume $abc$, satuan m³. 
      
 | Istilah | Asal | Makna/status |
 |---|---|---|
-| Volume | Latin *volumen*, gulungan; makna matematis ukuran ruang. | Ukuran region 3D dalam unit cube, bersifat additif dan invariant isometri. |
+| Volume | Latin *volumen*, gulungan; makna matematis ukuran ruang. | Ukuran daerah 3D dalam kubus satuan, bersifat additif dan invarian isometri. |
 | Kubus | Yunani *kybos*, dadu. | Box dengan tiga dimensi sisi sama. |
-| Prisma | Yunani *prisma*, sesuatu yang digergaji. | Cylinder umum beralas polygon, irisan sejajar alas adalah translasi alas. |
-| Silinder | Yunani *kylindros*, benda penggulung. | Solid hasil extrusi base dalam suatu arah dengan tinggi perpendicular tetap; circular cylinder adalah kasus alas disk. |
-| Sejajar ruang | Dua bidang yang tidak berpotongan (atau coincident pada konvensi inklusif). | Tinggi antar bidang diukur perpendicular. |
-| Shear | Bahasa Inggris *shear*, bergeser/menggeser. | Pemetaan lapisan yang menggeser sejajar arah tertentu secara linear, bukan arbitrary stretch. |
-| Parallelepiped | Yunani *parallēlos*, sejajar, dan *epipedon*, bidang. | Prism beralas parallelogram; R8 memulai rectangle-base skew prism. |
-| Kerucut | Yunani *kōnos*, untuk cone, bentuk runcing. | Gabungan semua ruas dari apex ke titik base plane. |
-| Piramida | Yunani *pyramis*, piramida. | Cone umum dengan alas polygon. |
-| Frustum | Latin *frustum*, potongan. | Bagian cone/pyramid di antara dua bidang parallel base, setelah ujung diambil. |
-| Sphere | Yunani *sphaira*, benda bulat. | Permukaan semua titik pada jarak r dari center; *ball* ialah isi dan boundary. |
-| Shell | Inggris kulit/cangkang. | Lapisan antara dua balls concentric. |
-| Cavalieri | Nama Bonaventura Cavalieri, matematikawan. | Ideal pengukuran: solids dengan cross-sections equal area di tiap level dan equal height punya volume sama; dijelaskan melalui approximations. |
-| Upper/lower sum | Penjumlahan batas atas/bawah. | Jumlah volume potongan yang mengapit solid, menuju nilai yang sama bila gap→0. |
+| Prisma | Yunani *prisma*, sesuatu yang digergaji. | Silinder umum beralas poligon, irisan sejajar alas adalah translasi alas. |
+| Silinder | Yunani *kylindros*, benda penggulung. | Solid hasil extrusi alas dalam suatu arah dengan tinggi tegak lurus tetap; circular silinder adalah kasus alas cakram. |
+| Sejajar ruang | Dua bidang yang tidak berpotongan (atau coincident pada konvensi inklusif). | Tinggi antar bidang diukur tegak lurus. |
+| Geseran | Bahasa Inggris *geseran*, bergeser/menggeser. | Pemetaan lapisan yang menggeser sejajar arah tertentu secara linear, bukan sembarang stretch. |
+| Parallelepiped | Yunani *parallēlos*, sejajar, dan *epipedon*, bidang. | Prism beralas jajargenjang; R8 memulai persegi panjang-alas prisma miring. |
+| Kerucut | Yunani *kōnos*, untuk kerucut, bentuk runcing. | Gabungan semua ruas dari puncak ke titik alas bidang. |
+| Piramida | Yunani *pyramis*, piramida. | Kerucut umum dengan alas poligon. |
+| Bangun terpancung | Latin *bangun terpancung*, potongan. | Bagian kerucut/piramida di antara dua bidang sejajar alas, setelah ujung diambil. |
+| Permukaan bola | Yunani *sphaira*, benda bulat. | Permukaan semua titik pada jarak r dari pusat; *bola* ialah isi dan batas. |
+| Lapisan | Inggris kulit/cangkang. | Lapisan antara dua balls concentric. |
+| Cavalieri | Nama Bonaventura Cavalieri, matematikawan. | Ideal pengukuran: solids dengan penampang-penampang equal luas di tiap level dan equal tinggi punya volume sama; dijelaskan melalui pendekatan. |
+| Atas/jumlah bawah | Penjumlahan batas atas/bawah. | Jumlah volume potongan yang mengapit solid, menuju nilai yang sama bila selisih→0. |
 
-Definisi volume menggunakan unit cube, additivity region yang interiornya disjoint, invariance under rigid motion, serta approximations oleh kotak untuk daerah yang cukup teratur. Formula rectangular box $V=abc$ diterima sebagai dasar (intuisi unit cubes bagi integer/rational, perluas dengan pengukuran/continuity untuk real). Satuan liter: 1 L=1 dm³=1000 cm³, 1 mL=1 cm³. Jadi mengubah meter ke centimeter untuk volume mengalikan faktor100³=1.000.000, bukan100. 
+Definisi volume dimulai dengan kubus satuan. Kita memakai sifat penjumlahan volume untuk daerah yang interiornya tidak tumpang tindih, dan ketidakberubahan volume oleh gerak kaku. Untuk daerah yang cukup teratur, volume dapat didekati dengan kotak-kotak kecil.
+
+Rumus dasar sebuah balok adalah $V=abc$. Bayangkan kubus-kubus satuan pada balok dengan panjang sisi bilangan bulat. Pengukuran memperluas gagasan ini ke panjang rasional dan real.
+
+Satuan volume juga mengikuti ketiga dimensi. Satu liter adalah $1\,\mathrm{dm}^3=1000\,\mathrm{cm}^3$. Satu mililiter adalah $1\,\mathrm{cm}^3$. Mengubah meter kubik ke sentimeter kubik mengalikan nilai numeriknya dengan $100^3=1.000.000$, bukan 100.
 
 ##### 2. Prisma tegak dan miring
 
 ![Prisma tegak, miring, dan potongan tinggi](books/basic-math/geometry/assets/prism-shear.svg)
 
-Ambil daerah S di plane z=0, height H>0. Right cylinder adalah $\{(x,y,z):(x,y)\in S,0\le z\le H\}$. Alas area B, volume $BH$. Untuk rectangle base a,b: area ab, volume abh. Untuk disk radius r: B=πr², volumeπr²h. Untuk polygon, disebut prisma right. Jika triangle base sisi s sama sisi, area $s^{2}\sqrt3/4$; prisma length h volume $hs^{2}\sqrt3/4$. 
-     
-Alasan BH: bagi base menjadi kotak-kotak di grid. Extrude inner/outer union masing-masing, setiap kotak kecil area a mempunyai volume ah (box). Jadi lower dan upper volumes berbeda sebesar h kali gap area, yang dapat dibuat sewenang-wenang kecil bila S Jordan measurable. Maka volume base apa saja yang dapat diaproksimasi demikian adalah Bh. Ini adalah dasar yang lebih jelas daripada menganggap semua bentuk extruded sama rumus karena tampak serupa.
+Ambil daerah $S$ pada bidang $z=0$, dengan luas alas $B$. Silinder tegak setinggi $H>0$ terdiri atas titik-titik
 
-Cylinder skew: pilih arah D=(u,v,w), w>0 (jika menuju sisi bawah, kita reorientasi direction z). Dari setiap titik S, gerakkan sepanjang ray arah D hingga **jarak perpendicular ke plane** mencapai H. Set point dapat ditulis $(x+uz/w,y+vz/w,z)$, z dari0 sampaiH. Setiap horizontal cross-section adalah translasi S sebesar $(uz/w,vz/w)$, sehingga area sama B. Maka volume juga BH. Jika arah sejajar base (w=0), solid 3D height positif tidak dihasilkan; di luar definisi. Slant edge length L, sudut θ antara edge dan bidang base memberi perpendicular height $H=L\sin\theta$ (trig preview) atau dari right triangles khusus. Untuk edge slant10 dengan angle30°, height5. Jangan memakai slant=10 dalam formula BH.
+```math
+\{(x,y,z):(x,y)\in S,\ 0\le z\le H\}.
+```
+
+Jika alasnya persegi panjang dengan sisi $a,b$, volumenya $abH$. Jika alasnya cakram berjari-jari $r$, luas alasnya $\pi r^2$ dan volumenya $\pi r^2H$. Jika alasnya berupa poligon, bangunnya disebut prisma tegak.
+
+Untuk prisma beralas segitiga sama sisi dengan panjang sisi $s$, luas alasnya $s^2\sqrt3/4$. Jadi volumenya $Hs^2\sqrt3/4$.
+     
+Mengapa seluruh contoh ini mempunyai bentuk $V=BH$? Bagi bidang alas menjadi kotak-kotak kecil. Bentuk gabungan kotak dalam dan gabungan kotak luar yang mengapit $S$.
+
+Bentangkan masing-masing kotak secara tegak setinggi $H$. Kotak alas berluas $a$ menghasilkan balok bervolume $aH$. Karena itu, volume gabungan dalam dan luar berbeda sebesar $H$ kali selisih luas alasnya.
+
+Jika $S$ terukur Jordan, selisih luas tersebut dapat dibuat sekecil apa pun. Prinsip apit memberi
+
+```math
+V=BH.
+```
+
+Argumen ini memakai definisi volume dan pendekatan, bukan penampilan bangun.
+
+**Silinder miring.** Pilih arah $D=(u,v,w)$ dengan $w>0$, dan gerakkan setiap titik $(x,y,0)$ pada alas sepanjang arah itu hingga mencapai tinggi tegak lurus $H$.
+
+Pada ketinggian $z$, posisinya menjadi
+
+```math
+\left(x+\frac{uz}{w},\ y+\frac{vz}{w},\ z\right),\qquad 0\le z\le H.
+```
+
+Setiap penampang horizontal merupakan translasi alas sebesar $(uz/w,vz/w)$. Jadi luas semua penampang sama, yaitu $B$. Dengan prinsip penampang sama yang dijelaskan di bawah, volumenya juga $BH$.
+
+Jika $w=0$, arah sejajar dengan alas dan tidak menghasilkan bangun ruang dengan tinggi positif.
+
+Panjang rusuk miring $L$ tidak sama dengan tinggi tegak lurus. Jika rusuk membentuk sudut $\theta$ terhadap bidang alas, berlaku $H=L\sin\theta$. Misalnya rusuk panjang 10 dengan sudut $30^\circ$ memberikan tinggi 5. Jangan mengganti $H$ dengan 10 pada rumus volume.
 
 ###### 2.1 Shearing sebagai transformasi
 
-Dalam 2D $\mathcal S_k(x,y)=(x+ky,y)$; tiap garis horizontal digeser relatif y, x dan y tidak uniform scale. Rectangle a×b menjadi parallelogram dengan base a, height b, area tetap ab. Triangle dengan base b horizontal dan vertex mengubah x melalui shear dengan y tetap, height tetap sehingga area sama. Untuk region Jordan measurable, approximate by rectangles; shear images berupa parallelograms dengan area masing-masing sama, dan shear invertible serta preserving disjoint interiors. Lower & upper gap sama, sehingga area total tetap. Jika rotate koordinat, shear dalam arah lain sejenis. Tidak setiap stretching mempertahankan area: skala x dua kali menggandakan area, bukan shear. 
+Dalam bidang, definisikan transformasi geseran
 
-Dalam 3D $\mathcal T(x,y,z)=(x+az,y+bz,z)$, image unit depth boxes menjadi skew boxes; horizontal slices bergeser tetapi area sama. Deck kartu menggambarkan: jika tiap kartu digeser sejajar, jumlah kartu dan thickness tidak berubah. Untuk kontinum, bagi solid menjadi thin box layers dan gunakan lower/upper slice approximations; tiap layer memiliki volume sama setelah shear, dalam limit volume tetap, dengan asumsi region cukup regular. Alternatif menganggap prinsip Cavalieri bahwa equal cross-section at each height berarti equal volume; di kalkulus dibuktikan melalui integrasi cross-section. Theorems R8 9-2,9-3 menggunakan argumen ini secara informal; ketelitian prinsip di sini diberi status. Formula cylinder miring mengikuti transforming right cylinder via shear di atas. 
+```math
+\mathcal S_k(x,y)=(x+ky,y).
+```
+
+Setiap garis horizontal digeser menurut koordinat tingginya. Persegi panjang dengan alas $a$ dan tinggi $b$ berubah menjadi jajargenjang dengan alas serta tinggi yang sama. Luasnya tetap $ab$. Untuk segitiga beralas horizontal, tinggi juga tetap, sehingga luasnya tidak berubah.
+
+Jika daerah terukur Jordan, kita dapat mengapitnya dengan gabungan persegi panjang. Hasil transformasi kotak-kotak itu berupa jajargenjang dengan luas masing-masing tetap. Geseran mempunyai invers dan mempertahankan ketidaktumpangtindihan interior, sehingga selisih luas batas dalam dan luar sama.
+
+Geseran dalam arah lain mempunyai sifat serupa setelah kita merotasi sistem koordinat. Jangan anggap semua peregangan adalah geseran: menggandakan koordinat $x$ saja akan menggandakan luas.
+
+Dalam ruang, transformasi geseran dapat ditulis
+
+```math
+\mathcal T(x,y,z)=(x+az,y+bz,z).
+```
+
+Penampang horizontal bergeser, tetapi luasnya tetap. Bayangkan susunan kartu yang setiap kartunya digeser mendatar. Jumlah kartu dan ketebalan susunan tidak berubah.
+
+Untuk benda kontinu, kita dapat mendekatinya dengan lapisan-lapisan tipis. Pada setiap ketinggian, geseran mempertahankan luas penampang. Jika ukuran volume sesuai dengan pendekatan lapisan tersebut, volume juga tetap. Secara alternatif kita dapat memakai **prinsip Cavalieri**: jika dua benda mempunyai luas penampang yang sama pada setiap ketinggian, volumenya sama.
+
+R8 Teorema 9-2 dan 9-3 menggunakan gagasan ini secara intuitif. Bukti melalui integral penampang akan kita pelajari dalam kalkulus. Silinder miring diperoleh dari silinder tegak dengan transformasi geseran ini, sehingga mempunyai volume yang sama.
      
-Contoh parallelepiped base rectangle a=4,b=7, tinggi H=6, shift mendatar along arah panjang a sehingga slant edge membentuk 60° terhadap base. Edge length $L=6/( \sqrt3/2)=4\sqrt3$. Volume $4\cdot7\cdot6=168$. Permukaan: dua base $2ab=56$, dua lateral faces yang sejajar arah shear mempunyai base4 dan perpendicular height6 (area48 total); dua lateral faces dengan base7 tegak lurus arah shear, height di bidang face L, area $14(4\sqrt3)=56\sqrt3$. Total $104+56\sqrt3$. Jangan pakai formula rectangular SA untuk skew box; perlu angle/shift atau slant untuk cukup menentukan area. Volume bisa diketahui hanya dengan B,H, surface area umumnya tidak.
+**Contoh.** Sebuah paralelepiped mempunyai alas persegi panjang $a=4,b=7$, tinggi $H=6$, dan geseran mendatar searah sisi $a$. Rusuk miring membentuk sudut $60^\circ$ terhadap bidang alas.
 
-Cylinder right base r=2.5 cm, length12 cm memberi V=75π cm³. Jika r doubled dan h halved, V baru π(2r)²(h/2)=2V; bukan sama. Jika semua length ×2, volume ×8 dan lateral/total surface area ×4. Silinder umum miring dengan circular base dan H diketahui volumenya πr²H, tetapi curved lateral area tidak otomatis 2πrH bila miring. 
+Panjang rusuk miring:
+
+```math
+L=\frac{6}{\sin 60^\circ}=\frac{6}{\sqrt3/2}=4\sqrt3.
+```
+
+Volumenya:
+
+```math
+V=4\cdot7\cdot6=168.
+```
+
+Luas permukaan harus dihitung per pasangan sisi:
+
+- Dua alas memiliki jumlah luas $2ab=56$.
+- Dua sisi lateral yang memuat arah geseran memiliki alas 4 dan tinggi tegak lurus 6. Jumlah luasnya $2\cdot4\cdot6=48$.
+- Dua sisi lateral dengan alas 7 yang tegak lurus terhadap arah geseran memiliki tinggi dalam bidang sisi sebesar $L$. Jumlah luasnya $2\cdot7\cdot4\sqrt3=56\sqrt3$.
+
+Luas permukaan total adalah $104+56\sqrt3$. Volume cukup ditentukan oleh luas alas dan tinggi tegak lurus, tetapi luas permukaan benda miring pada umumnya memerlukan informasi tambahan.
+
+Silinder tegak alas r=2.5 cm, length12 cm memberi V=75π cm³. Jika r dikalikan dua dan h dibagi dua, V baru π(2r)²(h/2)=2V; bukan sama. Jika semua panjang ×2, volume ×8 dan lateral/total luas permukaan ×4. Silinder umum miring dengan circular alas dan H diketahui volumenya πr²H, tetapi curved luas lateral tidak otomatis 2πrH bila miring. 
 
 ###### 2.2 Model
 
-- Prisma tent base triangle alt=4,base=7, length9. Volume $7\cdot4/2\cdot9=126$ unit³. Bangunan length30 m, width10 m, eaves tinggi4 m dan peak tinggi7 m. Penampang rectangle 10×4 dan triangle roof tinggi3, base10; volume $(40+15)30=1650$ m³. Ini volume geometris dari ruang ideal, bukan perhitungan tagihan pemanas nyata yang juga dipengaruhi insulasi dan sirkulasi.
-- Right prism regular hexagon sisi5, tinggi12. Base $3(25)\sqrt3/2=75\sqrt3/2$, volume $450\sqrt3$. Lateral area perimeter base ×H =30×12=360; total =360+75√3. Jika skew prism, lateral formula itu perlu face heights yang tepat.
-- Graduated cylinder radius2 cm, tiap mark menunjukkan 10 mL. $\Delta V=10$ cm³ dan base4π cm², jarak antar marking $10/(4\pi)=5/(2\pi)$ cm. Jika cylinder diameter4, radius2 bukan4. Jika vessel berubah radius terhadap tinggi, intervals tidak seragam.
-- Untuk triangles dengan alas AB pada satu garis dan puncak X di garis parallel lain, altitude tetap h, area BH/2 sama; ini prototipe shear. Jangan mengira bentuk dan perimeternya ikut sama.
+- Prisma tent alas segitiga alt=4,alas=7, length9. Volume $7\cdot4/2\cdot9=126$ unit³. Bangunan length30 m, width10 m, eaves tinggi4 m dan peak tinggi7 m. Penampang persegi panjang 10×4 dan segitiga roof tinggi3, base10; volume $(40+15)30=1650$ m³. Ini volume geometris dari ruang ideal, bukan perhitungan tagihan pemanas nyata yang juga dipengaruhi insulasi dan sirkulasi.
+- Prisma tegak segi enam beraturan sisi5, tinggi12. Alas $3(25)\sqrt3/2=75\sqrt3/2$, volume $450\sqrt3$. Luas lateral keliling alas ×H =30×12=360; total =360+75√3. Jika prisma miring, lateral rumus itu perlu bidang sisi heights yang tepat.
+- Graduated silinder radius2 cm, tiap mark menunjukkan 10 mL. $\Delta V=10$ cm³ dan base4π cm², jarak antar marking $10/(4\pi)=5/(2\pi)$ cm. Jika silinder diameter4, radius2 bukan4. Jika vessel berubah radius terhadap tinggi, intervals tidak seragam.
+- Untuk segitiga dengan alas AB pada satu garis dan puncak X di garis sejajar lain, tinggi tetap h, luas BH/2 sama; ini prototipe geseran. Jangan mengira bentuk dan perimeternya ikut sama.
 
 ##### 3. Dilatasi volume seragam dan parsial
 
-Uniform dilation r>0 maps box a,b,c →ra,rb,rc, V'=r³V. Untuk Jordan-measurable solid, inner/outer box approximations masing-masing berubah faktor r³, maka volume baru sama. Surface area dan panjang edge masing-masing scale r² dan r (untuk surfaces rectifiable yang pengukuran areanya kompatibel). Ini membedakan tiga dimensi. Untuk cube sisi4, factor3, volume64×27=1728 dan surface96×9=864. Faktor <1 memperkecil; r=0 kolaps, r negatif sejauh dibahas coordinate multiplication faktor volume |r|³, bukan negatif volume. 
+Pada dilatasi seragam berfaktor $r>0$, balok dengan panjang sisi $a,b,c$ berubah menjadi balok dengan panjang sisi $ra,rb,rc$. Jadi
+
+```math
+V'=(ra)(rb)(rc)=r^3V.
+```
+
+Untuk benda terukur Jordan, pendekatan kotak-kotak dalam dan luar masing-masing berubah dengan faktor $r^3$, sehingga volume total juga berubah dengan faktor tersebut.
+
+Panjang rusuk berubah dengan faktor $r$, sedangkan luas permukaan biasa berubah dengan faktor $r^2$.
+
+Contoh kubus sisi 4 yang dilatasi dengan faktor 3:
+
+- Volume semula 64, volume baru $64\cdot27=1728$.
+- Luas permukaan semula 96, luas baru $96\cdot9=864$.
+
+Faktor di antara 0 dan 1 memperkecil benda. Faktor 0 membuat benda menyusut menjadi titik. Apabila faktor negatif diperbolehkan, faktor volume adalah $|r|^3$, bukan volume negatif.
      
-Partial dilation in one axis: $(x,y,z)\mapsto(x,y,rz)$, r>0, box a×b×c menjadi a×b×rc sehingga V'=rV. Untuk plane $F(x,y)=(x,ry)$, area A'=rA. Mixed scaling $(ax,by,cz)$ maps volume factor abc; coordinate proof pada boxes dan approximations sama. Dalam R^4, uniform scale r→r⁴ V, umum nD hypervolume rⁿV (n integer positif). Mixed volume factor product seluruh scalar factors; n=1 length, n=2 area, n=3 volume. 
+Dilatasi parsial pada satu sumbu dapat ditulis $(x,y,z)\mapsto(x,y,rz)$, dengan $r>0$. Balok $a\times b\times c$ berubah menjadi $a\times b\times rc$, sehingga volumenya hanya dikalikan $r$.
+
+Dalam bidang, pemetaan $(x,y)\mapsto(x,ry)$ juga mengalikan luas dengan $r$. Secara umum, penskalaan campuran $(x,y,z)\mapsto(ax,by,cz)$ mengalikan volume dengan $abc$ untuk faktor positif $a,b,c$. Buktinya sama melalui balok dan pendekatan.
+
+Pada ruang berdimensi empat, dilatasi seragam mengalikan ukuran empat dimensi dengan $r^4$. Dalam dimensi $n$, faktor yang bersesuaian adalah $r^n$. Panjang, luas, dan volume merupakan kasus dimensi 1, 2, dan 3.
      
-Catatan: teorema volume ball akan memakai scaling seragam r³, **bukan** theorem volume cone yang kadang salah dirujuk di R8 hlm.281 (seharusnya Theorem 9-4, bukan9-7). Partial one-axis dilation berguna untuk mengubah height pyramid tanpa mengubah base.
+Catatan: teorema volume bola akan memakai penskalaan seragam r³, **bukan** teorema volume kerucut yang kadang salah dirujuk di R8 hlm.281 (seharusnya Teorema 9-4, bukan9-7). Partial one-axis dilatasi berguna untuk mengubah tinggi piramida tanpa mengubah alas.
 
 ##### 4. Kerucut, piramida dan faktor sepertiga
 
 ![Dua dekomposisi kubus menjadi piramida](books/basic-math/geometry/assets/pyramid-decomposition.svg)
 
-Untuk S pada plane z=0 dan P=(p_x,p_y,H) dengan H>0, generalized cone ialah gabungan ruas dari P ke tiap X∈S. Semua points dapat ditulis $P+t(X-P)$, 0≤t≤1. Plane yang parallel base pada jarak h dari apex memotong cone pada t=h/H, sehingga cross-section adalah dilatasi base dengan faktor h/H relative P (ditambah posisi plane). Area cross-section $B(h/H)^2$. Jika base polygon, pyramid; jika base circle dan P di atas pusat, right circular cone. Jika apex horizontally offset dari pusat, skew cone. Height H selalu jarak perpendicular apex ke base plane. 
+Untuk S pada bidang z=0 dan P=(p_x,p_y,H) dengan H>0, generalized kerucut ialah gabungan ruas dari P ke tiap X∈S. Semua titik-titik dapat ditulis $P+t(X-P)$, 0≤t≤1. Bidang yang sejajar alas pada jarak h dari puncak memotong kerucut pada t=h/H, sehingga penampang adalah dilatasi alas dengan faktor h/H relatif P (ditambah posisi bidang). Luas penampang $B(h/H)^2$. Jika alas poligon, piramida; jika alas lingkaran dan P di atas pusat, kerucut lingkaran tegak. Jika puncak horizontally bergeser dari pusat, kerucut miring. Tinggi H selalu jarak tegak lurus puncak ke alas bidang. 
      
-**Theorem 9-8** $V=\frac13BH$.
+**Teorema 9-8** $V=\frac13BH$.
      
-Bukti pertama (cube berpusat): cube side a. Hubungkan center P dengan semua points pada enam faces, membagi cube menjadi enam pyramids yang congruent via cubic symmetry. Interior mereka tidak overlap (setiap ray dari center sampai boundary memilih satu face kecuali edge/corner batas). Volume tiap pyramid $a^{3}/6$. Base a², height a/2, sehingga $a^{3}/6=(a^{2})(a/2)/3=BH/3$. Dengan partial dilation only perpendicular direction, ubah height a/2 ke H sambil base tetap; volume berubah faktor yang sama 2H/a, formula $a^{2}H/3$. Dengan shear, geser apex horizontal sebesar shift sambil base tetap; volume unchanged, formula berlaku untuk square-base pyramid arbitrary apex projection. 
+**Bukti pertama: kubus dengan puncak di pusat.** Ambil kubus dengan panjang sisi $a$ dan pusat $P$. Hubungkan $P$ ke seluruh titik pada enam sisi kubus. Terbentuk enam piramida kongruen.
+
+Interior piramida tidak tumpang tindih. Setiap sinar dari pusat hingga permukaan kubus bertemu salah satu sisi, kecuali sinar yang tepat melalui rusuk atau pojok batas bersama. Keenam piramida mempunyai volume yang sama karena simetri kubus.
+
+Volume tiap piramida adalah $a^3/6$. Luas alasnya $a^2$ dan tingginya $a/2$. Maka
+
+```math
+\frac{a^3}{6}=\frac{a^2(a/2)}3=\frac{BH}3.
+```
+
+Dengan dilatasi parsial pada arah tegak lurus alas, tinggi $a/2$ dapat diubah menjadi $H$ tanpa mengubah alas. Volume berubah dengan faktor $2H/a$, sehingga hasilnya $a^2H/3$. Melalui geseran, puncak dapat digeser secara horizontal tanpa mengubah volume. Jadi rumus berlaku juga untuk piramida miring beralas persegi.
      
-Bukti kedua (cube dari corner): cube [0,a]³, vertex P=(0,0,0). Tiga pyramid beralas faces x=a, y=a, z=a. Setiap point nonzero berada di salah satu pyramid berdasarkan koordinat maksimum (jika tie, di boundary bersama). Permutasi x,y,z rigid symmetry membuat volume ketiganya sama. Jadi masing-masing volume a³/3, base a², height a. Partial dilation dan shear seperti sebelumnya, memperoleh semua square-base pyramids.
+**Bukti kedua: kubus dengan puncak di pojok.** Ambil kubus $[0,a]^3$ dan titik puncak $P=(0,0,0)$. Hubungkan $P$ dengan tiga sisi pada bidang $x=a$, $y=a$, dan $z=a$.
+
+Setiap titik selain $P$ berada pada salah satu piramida berdasarkan koordinat terbesarnya. Bila dua koordinat sama pada nilai maksimum, titik tersebut berada pada batas bersama. Pertukaran sumbu koordinat menunjukkan ketiga piramida kongruen.
+
+Volume tiap piramida adalah $a^3/3$, dengan luas alas $a^2$ dan tinggi $a$. Melalui dilatasi parsial dan geseran seperti pada bukti pertama, rumus diperluas ke semua piramida beralas persegi.
      
-Kedua metode punya keuntungan pedagogis: pertama menghasilkan right pyramid langsung lalu shear; kedua memperlihatkan angka 1/3 langsung. Dari square base arbitrary regions, grid inner/outer decomposition base; bergabung semua pyramids kecil dengan shared apex P, interiors disjoint karena ray dari P memotong base sekali. Volume bounds hasil dari formula square pyramids, $\frac13 H B_{\rm in}\le V\le\frac13 H B_{\rm out}$. Gap→0 bila base Jordan measurable. Jadi $V=BH/3$ untuk cone umum. Atau jika memakai cross-section integral, $V=\int_0^H B(h/H)^2dh=BH/3$, namun integral belum digunakan sebagai dasar pembuktian di tahap ini.
+Bukti pertama membentuk piramida tegak lalu memperluasnya melalui geseran. Bukti kedua membuat faktor $1/3$ terlihat langsung.
+
+Untuk daerah alas yang bukan persegi, gunakan gabungan persegi kecil dari dalam dan luar yang mengapit alas. Hubungkan masing-masing persegi kecil ke puncak $P$ yang sama. Interior piramida-piramida itu tidak tumpang tindih karena setiap sinar dari $P$ memotong bidang alas tepat sekali.
+
+Jika luas gabungan persegi dalam dan luar berturut-turut $B_{\rm in}$ dan $B_{\rm out}$, batas volume menjadi
+
+```math
+\frac13HB_{\rm in}\le V\le\frac13HB_{\rm out}.
+```
+
+Karena selisih luas dapat dibuat sekecil apa pun untuk alas terukur Jordan, prinsip apit memberi $V=BH/3$.
+
+Cara lain menggunakan integral penampang, $V=\int_0^HB(h/H)^2\,dh=BH/3$. Cara tersebut akan dibuktikan dalam kalkulus; kita tidak menjadikannya premis di sini.
      
-Contoh circular cone radius5, height9: V=75π. Square pyramid sisi6, height8: V=96. Jika r base double dengan H fixed, volume ×4; jika seluruh lengths ×2, volume×8. Jika cone slant height s diketahui untuk right circular cone, H=$\sqrt{s^{2}-r^{2}}$ (syarat s>r); slant s bukan height. Volume skew cone dengan height H dan area base B tetap BH/3. 
+Contoh circular kerucut radius5, height9: V=75π. Piramida beralas persegi sisi6, height8: V=96. Jika r alas double dengan H fixed, volume ×4; jika seluruh lengths ×2, volume×8. Jika kerucut tinggi miring s diketahui untuk kerucut lingkaran tegak, H=$\sqrt{s^{2}-r^{2}}$ (syarat s>r); miring s bukan tinggi. Volume kerucut miring dengan tinggi H dan luas alas B tetap BH/3. 
 
 ###### 4.1 Surface area pyramid dan model slicing
 
-Right regular hexagonal pyramid sisi alas s, height H, apex projection center. Base apothem $a=s\sqrt3/2$, slant height of lateral triangular face $\ell=\sqrt{H^{2}+a^{2}}$, not lateral edge from apex to corner. Base area $3sa$, lateral total $6(s\ell/2)=3s\ell$, total surface $3s(a+\ell)$, volume $saH$. Contoh s=6,H=8, a=3√3, $\ell=\sqrt{91}$, total $18(3\sqrt3+\sqrt{91})$, volume $144\sqrt3$. Jika apex tidak di atas center, side faces slant heights bisa berbeda; H dan base saja tidak cukup untuk SA. 
+Piramida tegak beralas segi enam beraturan sisi alas s, tinggi H, puncak projection pusat. Alas apothem $a=s\sqrt3/2$, tinggi miring of lateral triangular bidang sisi $\ell=\sqrt{H^{2}+a^{2}}$, not rusuk lateral from puncak to pojok. Alas luas $3sa$, lateral total $6(s\ell/2)=3s\ell$, total surface $3s(a+\ell)$, volume $saH$. Contoh s=6,H=8, a=3√3, $\ell=\sqrt{91}$, total $18(3\sqrt3+\sqrt{91})$, volume $144\sqrt3$. Jika puncak tidak di atas pusat, sisi-sisi lateral miring heights bisa berbeda; H dan alas saja tidak cukup untuk SA. 
      
-Square pyramid dengan base side s dan empat lateral triangles sama sisi side s. Semua lateral edges s membuat apex projection center O (sama jarak ke empat vertices; proyeksi equidistant). Jarak center ke corner $s/\sqrt2$, maka height $s/\sqrt2$ dari $H^{2}+(s/\sqrt2)^2=s^{2}$. Volume $s^{3}/(3\sqrt2)$. Surface area base s² ditambah 4 equilateral face masing-masing $s^{2}\sqrt3/4$, total $s^{2}(1+\sqrt3)$.
+Piramida beralas persegi dengan alas sisi s dan empat lateral segitiga sama sisi sisi s. Semua lateral rusuk s membuat puncak projection pusat O (sama jarak ke empat titik-titik sudut; proyeksi berjarak sama). Jarak pusat ke pojok $s/\sqrt2$, maka tinggi $s/\sqrt2$ dari $H^{2}+(s/\sqrt2)^2=s^{2}$. Volume $s^{3}/(3\sqrt2)$. Luas permukaan alas s² ditambah 4 equilateral bidang sisi masing-masing $s^{2}\sqrt3/4$, total $s^{2}(1+\sqrt3)$.
      
-Data ukuran pyramid sejarah R8 hlm.280 menyebut “220 m² at base” dan height146.59m; wording area vs side ambigu. Sebagai **soal model**: jika base area benar 220 m², volume $\frac13(220)(146.59)$≈10,750 m³; jika base square dengan side220m, volume $\frac13(220^{2})(146.59)$≈2,365,000 m³. Dua interpretasi sangat berbeda, jadi jangan diam-diam mengubah satuan atau mengklaim ukuran sejarah. Jumlah blocks unit cube ≈ volume dalam m³ bila fully filled dan block unit, tetapi susunan, mortar, ruang kosong dan pemotongan menentukan jumlah sebenarnya.
+R8 hlm. 280 menyebut ukuran piramida sejarah dengan frasa “220 m² at base” dan tinggi 146,59 m. Tidak jelas apakah yang dimaksud luas alas atau panjang sisi alas persegi.
+
+Sebagai **soal model**, mari hitung kedua kemungkinan:
+
+- Jika luas alas benar-benar $220\,\mathrm m^2$, volume $\frac13(220)(146.59)\approx10.750\,\mathrm m^3$.
+- Jika alas persegi mempunyai sisi $220\,\mathrm m$, volume $\frac13(220^2)(146.59)\approx2.365.000\,\mathrm m^3$.
+
+Kedua interpretasi sangat berbeda. Jangan diam-diam mengubah satuan atau mengklaim hasil sebagai ukuran sejarah yang pasti. Jika bangunan terisi penuh oleh kubus satuan, jumlah kubus secara ideal sama dengan volume dalam meter kubik. Pada kenyataannya susunan, mortar, ruang kosong, dan pemotongan turut menentukan jumlah bahan.
      
-Slice parallel base: setiap ray apex memotong pada parameter sama h/H; in base triangular pyramid, each cross-section triangle similar base dengan scale h/H (SSS ratios, atau dilation). Area ratio $(h/H)^{2}$, volume small top to whole $(h/H)^3$. Frustum cut dengan top height h from apex: volume total minus top. Jika H=12,h=3,B=48, total192, top ratio1/64 gives3, frustum189. Jangan mengurangi $(H-h)^3$ secara langsung, frustum bukan pyramid dari apex yang sama. 
+Irisan sejajar alas: setiap sinar puncak memotong pada parameter sama h/H; in alas triangular piramida, setiap penampang segitiga sebangun alas dengan skala h/H (SSS ratios, atau dilatasi). Luas rasio $(h/H)^{2}$, volume small top to whole $(h/H)^3$. Bangun terpancung cut dengan top tinggi h from puncak: volume total minus top. Jika H=12,h=3,B=48, total192, top ratio1/64 gives3, frustum189. Jangan mengurangi $(H-h)^3$ secara langsung, bangun terpancung bukan piramida dari puncak yang sama. 
      
-Contoh right circular cone base r=6, height10, potong top dengan plane 4 dari apex. Radius top=2.4, V_whole=120π, V_top=(4/10)^3 120π=7.68π, remaining112.32π. Jika diketahui radius kedua ends dan height frustum, formula general $V=\pi H_f(R^{2}+Rr+r^{2})/3$ dapat diturunkan dengan subtraction similar cones; bukan asumsi bahwa volume average radii times height.
+Contoh kerucut lingkaran tegak alas r=6, height10, potong top dengan bidang 4 dari puncak. Radius top=2.4, V_whole=120π, V_top=(4/10)^3 120π=7.68π, remaining112.32π. Jika diketahui radius kedua ends dan tinggi bangun terpancung, rumus general $V=\pi H_f(R^{2}+Rr+r^{2})/3$ dapat diturunkan dengan subtraction sebangun cones; bukan asumsi bahwa volume average radii times tinggi.
 
 ##### 5. Volume bola: bukti melalui tumpukan silinder
 
 ![Silinder dalam dan luar mendekati setengah bola](books/basic-math/geometry/assets/ball-slices.svg)
 
-Ball unit radius1 center origin: $x^{2}+y^{2}+z^{2}\le1$. Symmetry upper half z≥0 and lower half sama volume, cukup hitung hemisphere. Potong plane pada level $z=k/n$ untuk k=0,...,n; height tiap layer 1/n. Cross-section pada z adalah disk radius $\sqrt{1-z^{2}}$, area $\pi(1-z^{2})$. Karena z≥0, fungsi area menurun. Cylinder dengan radius upper endpoint $\sqrt{1-(k/n)^2}$ berada di dalam layer; radius lower endpoint $\sqrt{1-((k-1)/n)^2}$ meliputi layer dari luar. Maka volume hemisphere H memenuhi lower/upper sums
+Untuk bola satuan yang berpusat di titik asal, berlaku $x^2+y^2+z^2\le1$. Karena bagian atas dan bawah mempunyai volume yang sama, cukup hitung volume setengah bola di bagian $z\ge0$.
+
+Potong secara horizontal pada ketinggian $z=k/n$ untuk $k=0,1,\ldots,n$. Ketebalan setiap irisan adalah $1/n$. Penampang pada ketinggian $z$ berupa cakram berjari-jari $\sqrt{1-z^2}$ dan luas $\pi(1-z^2)$.
+
+Pada bagian $z\ge0$, luas penampang menurun saat ketinggian naik. Silinder yang memakai jari-jari ujung atas $\sqrt{1-(k/n)^2}$ terletak di dalam irisan bola. Silinder dengan jari-jari ujung bawah $\sqrt{1-((k-1)/n)^2}$ meliputi irisan dari luar.
+
+Jadi volume setengah bola $H$ diapit oleh dua jumlah berikut:
 
 ```math
 L_n=\frac{\pi}{n}\sum_{k=1}^{n}\left(1-\frac{k^{2}}{n^{2}}\right)
@@ -46436,22 +46654,32 @@ L_n=\frac{\pi}{n}\sum_{k=1}^{n}\left(1-\frac{k^{2}}{n^{2}}\right)
 U_n=\frac{\pi}{n}\sum_{k=0}^{n-1}\left(1-\frac{k^{2}}{n^{2}}\right).
 ```
 
-Gap telescopes: $U_n-L_n=\pi/n$. Misal n=4, squared radii lower values 15/16,12/16,7/16,0; L₄=34π/64=17π/32, U₄=L₄+π/4=25π/32. Kedua bounds mengapit volume aktual. n=6 seperti sumber: squared radii 35/36,32/36,27/36,20/36,11/36,0; sum125/36; L₆=125π/216, U₆=161π/216. Jangan menyebutnya exact volume hemisphere.
+Selisih menyusut melalui pembatalan suku: $U_n-L_n=\pi/n$. Misal n=4, kuadrat radii bawah values 15/16,12/16,7/16,0; L₄=34π/64=17π/32, U₄=L₄+π/4=25π/32. Kedua batas mengapit volume aktual. n=6 seperti sumber: kuadrat radii 35/36,32/36,27/36,20/36,11/36,0; sum125/36; L₆=125π/216, U₆=161π/216. Jangan menyebutnya eksak volume hemisphere.
 
 ###### 5.1 Mengapa sum kuadrat menuju sepertiga?
 
-Mulai dari lebih sederhana: $\sum_{k=1}^n (k/n)(1/n)$ adalah area tangga pada unit square di atas garis diagonal. Luas triangle half square =1/2. Upper-lower rows difference 1/n, jadi tangga mendekati 1/2. Aljabar pairing $\sum k=n(n+1)/2$ memberi nilai $(n+1)/(2n)\to1/2$.
+Mulai dari lebih sederhana: $\sum_{k=1}^n (k/n)(1/n)$ adalah luas tangga pada persegi satuan di atas garis diagonal. Luas segitiga half persegi =1/2. Atas-bawah rows selisih 1/n, jadi tangga mendekati 1/2. Aljabar pairing $\sum k=n(n+1)/2$ memberi nilai $(n+1)/(2n)\to1/2$.
      
-Untuk squared sum $\frac1n\sum_{k=1}^n(k/n)^2$, tangga 3D terdiri dari box height1/n dan square base side k/n. Bayangkan pyramid square base unit dan vertex pada corner cube lainnya: horizontal cross-section pada fraction t dari apex merupakan square side t. Pada slice k−1 hingga k, inner/outer cross-sections side (k−1)/n,k/n. Upper sum dan lower sum berbeda1/n, telescopes. Karena pyramid volume tepat1/3 dari §4, kedua bounds converge ke1/3. Ini bukti yang sesuai dengan intuisi sumber staircase, tidak mengasumsikan volume ball. 
+Untuk jumlah kuadrat
+
+```math
+\frac1n\sum_{k=1}^n(k/n)^2,
+```
+
+bayangkan tumpukan balok dengan ketebalan $1/n$ dan alas persegi bersisi $k/n$. Piramida beralas persegi satuan mempunyai penampang persegi bersisi $t$ pada jarak relatif $t$ dari puncaknya.
+
+Pada setiap irisan dari $(k-1)/n$ sampai $k/n$, gunakan dua persegi dengan panjang sisi $(k-1)/n$ dan $k/n$ sebagai batas dalam dan luar. Selisih jumlah volume atas dan bawah adalah $1/n$, setelah suku-sukunya saling menghapus.
+
+Karena volume piramida tepat $1/3$ berdasarkan §4, kedua batas konvergen ke $1/3$. Ini membuktikan limit yang diperlukan tanpa menggunakan volume bola sebagai premis.
      
-Bukti aljabar tambahan: $\sum_{k=1}^n k^{2}=n(n+1)(2n+1)/6$, dapat diturunkan dari telescoping $(k+1)^3-k^3=3k^{2}+3k+1$ dan sum k. Maka 
+Bukti aljabar tambahan: $\sum_{k=1}^n k^{2}=n(n+1)(2n+1)/6$, dapat diturunkan dari telescoping $(k+1)^3-k^3=3k^{2}+3k+1$ dan jumlah k. Maka 
 
 ```math
 \frac1{n^{3}}\sum k^{2}=\frac{(n+1)(2n+1)}{6n^{2}}
 =\frac13+\frac{1}{2n}+\frac1{6n^{2}}\to\frac13.
 ```
 
-Kesetaraan sum finite eksak; limit menuju1/3. Induksi dan sum dibahas lebih formal di R1 Bab16 nanti.
+Kesetaraan jumlah berhingga eksak; limit menuju1/3. Induksi dan jumlah dibahas lebih formal di R1 Bab16 nanti.
      
 Substitusi:
 
@@ -46459,58 +46687,82 @@ Substitusi:
 L_n=\pi\left(1-\frac1{n^{3}}\sum k^{2}\right)\to\pi(1-1/3)=\frac{2\pi}3.
 ```
 
-Karena U_n−L_n→0, squeeze memaksa hemisphere volume $2\pi/3$, ball unit $4\pi/3$. Dilation 3D oleh r memberi
+Karena U_n−L_n→0, prinsip apit memaksa hemisphere volume $2\pi/3$, bola unit $4\pi/3$. Dilatasi 3D oleh r memberi
 
 ```math
 V_{\rm ball}=\frac43\pi r^{3}.
 ```
 
-Sekarang hipotesis yang sebelumnya dipakai untuk ellipsoid terbukti melalui prinsip approximation pada solid biasa. Sphere adalah permukaan; jika ditanya volume bola, yang diukur adalah interior plus boundary, bukan surface saja. Contoh r=3, V=36π; jika diameter8, radius4, V=256π/3. 
+Sekarang hipotesis yang sebelumnya dipakai untuk ellipsoid terbukti melalui prinsip pendekatan pada solid biasa. Permukaan bola adalah permukaan; jika ditanya volume bola, yang diukur adalah interior plus batas, bukan surface saja. Contoh r=3, V=36π; jika diameter8, radius4, V=256π/3. 
      
 ##### 6. Luas sphere: argumen lapisan tipis
 
 ![Annulus dan shell: selisih, dibagi tebal](books/basic-math/geometry/assets/thin-shell.svg)
 
-Sumber R8 9.5 memberi argument kedua untuk circle circumference: jika outer radius r+h, h>0, annulus area
+Sumber R8 9.5 memberi argumen kedua untuk lingkaran circumference: jika luar radius r+h, h>0, annulus luas
 
 ```math
 B_h=\pi[(r+h)^{2}-r^{2}]=2\pi rh+\pi h^{2}.
 ```
 
-Pikirkan rectangle length C(r),width h dibungkus di sisi dalam; area underestimate, sisi luar C(r+h) memberi overestimate. Secara geometris pada annulus halus, bounds
+Pikirkan persegi panjang panjang C(r),lebar h dibungkus di sisi dalam; luas underestimate, sisi luar C(r+h) memberi overestimate. Secara geometris pada annulus halus, batas
 
 ```math
 C(r)h < B_h < C(r+h)h.
 ```
 
-Perlu prinsip tidak memotong dan tidak menyusut area ketika membentangkan shell secara radial, yang pada sumber intuitif; bisa didukung melalui sectors kecil dan estimasi polygon di Bab 8.3 B. Bagi h>0, C(r)<2πr+πh<C(r+h). Karena C(r+h)=(r+h)/r C(r) dari uniform dilation length (r>0), limit h→0 memberi C(r)=2πr. Jadi ini alternative proof memakai area saja dan scaling panjang, bukan mengambil rumus C sejak awal. Untuk circle, ketaksamaan akhirnya juga dapat diverifikasi dengan formula yang sudah kita buktikan sebelumnya.
+Prinsip bahwa luas tidak berkurang saat membentangkan lapisan secara radial digunakan secara intuitif oleh sumber. Untuk lingkaran halus, prinsip ini dapat didukung dengan estimasi sektor kecil dan poligon dari Bab 8.3 B.
+
+Bagi ketaksamaan di atas dengan $h>0$:
+
+```math
+C(r)<2\pi r+\pi h<C(r+h).
+```
+
+Dari dilatasi seragam, $C(r+h)=\frac{r+h}{r}C(r)$ untuk $r>0$. Saat $h$ mendekati nol, kedua batas mendekati $C(r)$. Maka prinsip apit memberi $C(r)=2\pi r$.
+
+Ini pembuktian alternatif berdasarkan luas dan penskalaan panjang, bukan mengambil rumus keliling sebagai premis.
      
-Sekarang sphere area s(r). Volume shell antara radii r,r+h:
+Sekarang permukaan bola luas s(r). Volume lapisan antara radii r,r+h:
 
 ```math
 V_h=\frac43\pi[(r+h)^3-r^3]
 =\frac43\pi(3r^{2}+3rh+h^{2})h.
 ```
 
-Untuk surface sphere smooth, radial thickness h sama. R8 memakai bounds $s(r)h<V_h<s(r+h)h$ dengan analogi inner/outer surface: saat melebarkan radial, patch surface area meningkat. Sebagai justifikasi yang lebih eksplisit, ambil polyhedral patches kecil pada sphere, buat truncated pyramids dengan apex center dan patch inner/outer corresponding; sepanjang radial thickness, patch area antara inner dan outer karena scaling. Refinement memberi bounds pada sphere; membutuhkan surface-area approximation yang benar (patches tidak ganda, angular diameters mengecil). Ini prinsip geometric limit, bukan bukti untuk arbitrary rough/fractal surfaces. Kita nyatakan asumsi smooth sphere dan ordinary surface area tepat. 
+Untuk permukaan bola yang mulus, ketebalan radial lapisan adalah $h$. R8 menggunakan batas berikut:
+
+```math
+s(r)h<V_h<s(r+h)h.
+```
+
+Sebuah cara memahami batas tersebut adalah membangun piramida terpancung yang kecil dengan puncak bersama di pusat bola. Luas penampang setiap piramida meningkat secara radial, sehingga volumenya diapit oleh luas penampang dalam dan luar dikalikan ketebalan.
+
+Dengan memperhalus pembagian permukaan, batas di atas diperoleh dengan asumsi pengukuran luas permukaan yang sesuai. Potongan-potongan harus tidak tumpang tindih dan ukuran sudutnya semakin kecil. Ini argumen limit untuk permukaan bola mulus, bukan bukti umum untuk permukaan kasar atau fraktal.
      
-Bagi h dan gunakan s(r+h)=((r+h)/r)^2s(r) (surface area under uniform dilation), sehingga upper/lower converge ke s(r). Tengah converge ke
+Bagi h dan gunakan s(r+h)=((r+h)/r)^2s(r) (luas permukaan under seragam dilatasi), sehingga atas/bawah konvergen ke s(r). Tengah konvergen ke
 
 ```math
 \frac43\pi\cdot3r^{2}=4\pi r^{2}.
 ```
 
-Maka formula area sphere:
+Maka rumus luas permukaan bola:
 
 ```math
 S=4\pi r^{2}.
 ```
 
-Ini juga hubungan geometris bahwa derivative vol terhadap radius adalah surface area, tetapi formal derivative definition menyusul Calculus I. Contoh sphere radius4 area64π, ball volume256π/3; berbeda satuan. Jika sphere area16π, radius2, volume32π/3. Gap shell radius3 to3.1 volume $\frac43\pi(3.1^{3}-27)$, pendekatan tipis s(3)·0.1=3.6π, tetapi exact slightly larger.
+Rumus luas permukaan bola menyatakan sebuah besaran berdimensi luas. Rumus volume bola menyatakan besaran berdimensi volume; jangan tertukar.
+
+Contoh: bola berjari-jari 4 mempunyai luas permukaan $64\pi$ dan volume $256\pi/3$. Jika luas permukaannya $16\pi$, jari-jari 2 dan volume $32\pi/3$.
+
+Untuk lapisan antara jari-jari 3 dan 3,1, volume eksaknya $\frac43\pi(3.1^3-27)$. Pendekatan tipis melalui luas permukaan dalam adalah $s(3)\cdot0.1=3.6\pi$, sedikit lebih kecil daripada volume eksak.
+
+Hubungan ini juga memberi gambaran bahwa turunan volume terhadap jari-jari adalah luas permukaan. Definisi dan pembuktian formal turunan akan dipelajari pada Calculus I.
      
 ###### 6.1 Binomial powers yang dipakai
 
-R8 9.5 mengakhiri Bab 9 dengan latihan algebra untuk powers. 
+R8 9.5 mengakhiri Bab 9 dengan latihan algebra untuk pangkat. 
 
 ```math
 (a+b)^2=a^{2}+2ab+b^{2},\qquad (a+b)^3=(a+b)(a^{2}+2ab+b^{2})=a^{3}+3a^{2}b+3ab^{2}+b^{3}.
@@ -46528,296 +46780,296 @@ Kembali kali (a+b):
 (a+b)^5=a^5+5a^4b+10a^{3}b^{2}+10a^{2}b^{3}+5ab^4+b^5.
 ```
 
-Periksa coefficient melalui penjumlahan dua term adjacent (Pascal). Contoh a=2,b=1: 16+32+24+8+1=81=3⁴; power5 32+80+80+40+10+1=243=3⁵. Untuk h→0 dengan r fixed, membagi selisih cubic oleh h menyisakan 3r² + suku yang menuju nol; inilah mekanisme shell. Tidak memerlukan pembuktian binomial theorem untuk semua n sekarang.
+Periksa coefficient melalui penjumlahan dua term bersebelahan (Pascal). Contoh a=2,b=1: 16+32+24+8+1=81=3⁴; power5 32+80+80+40+10+1=243=3⁵. Untuk h→0 dengan r fixed, membagi selisih cubic oleh h menyisakan 3r² + suku yang menuju nol; inilah mekanisme lapisan. Tidak memerlukan pembuktian binomial teorema untuk semua n sekarang.
      
 ##### 7. Latihan
 
-Berikan satuan, bedakan perpendicular height/slant, dan nyatakan kapan limit atau approximation digunakan.
-1. Box right 3×5×7 cm. Volume dan area surface tertutup?
+Berikan satuan, bedakan tegak lurus tinggi/miring, dan nyatakan kapan limit atau pendekatan digunakan.
+1. Box right 3×5×7 cm. Volume dan luas surface tertutup?
 
-2. Box right 4×6×8 cm. Volume dan area surface tertutup?
+2. Box right 4×6×8 cm. Volume dan luas surface tertutup?
 
-3. Box right 2×7×11 cm. Volume dan area surface tertutup?
+3. Box right 2×7×11 cm. Volume dan luas surface tertutup?
 
-4. Box right 5×5×5 cm. Volume dan area surface tertutup?
+4. Box right 5×5×5 cm. Volume dan luas surface tertutup?
 
-5. Box right 6×8×10 cm. Volume dan area surface tertutup?
+5. Box right 6×8×10 cm. Volume dan luas surface tertutup?
 
-6. Box right 2×3×4 cm. Volume dan area surface tertutup?
+6. Box right 2×3×4 cm. Volume dan luas surface tertutup?
 
-7. Box right 9×12×15 cm. Volume dan area surface tertutup?
+7. Box right 9×12×15 cm. Volume dan luas surface tertutup?
 
-8. Box right 4×5×13 cm. Volume dan area surface tertutup?
+8. Box right 4×5×13 cm. Volume dan luas surface tertutup?
 
-9. Right circular cylinder r=3,h=5, cari volume dan surface area tertutup.
+9. Right circular silinder r=3,h=5, cari volume dan luas permukaan tertutup.
 
-10. Right circular cylinder r=4,h=7, cari volume dan surface area tertutup.
+10. Right circular silinder r=4,h=7, cari volume dan luas permukaan tertutup.
 
-11. Right circular cylinder r=5,h=8, cari volume dan surface area tertutup.
+11. Right circular silinder r=5,h=8, cari volume dan luas permukaan tertutup.
 
-12. Right circular cylinder r=2,h=12, cari volume dan surface area tertutup.
+12. Right circular silinder r=2,h=12, cari volume dan luas permukaan tertutup.
 
-13. Right circular cylinder r=6,h=10, cari volume dan surface area tertutup.
+13. Right circular silinder r=6,h=10, cari volume dan luas permukaan tertutup.
 
-14. Right circular cylinder r=7,h=9, cari volume dan surface area tertutup.
+14. Right circular silinder r=7,h=9, cari volume dan luas permukaan tertutup.
 
-15. Right circular cylinder r=2.5,h=4, cari volume dan surface area tertutup.
+15. Right circular silinder r=2.5,h=4, cari volume dan luas permukaan tertutup.
 
-16. Prisma right dengan alas triangle base 4 dan altitude 7, panjang extrusi 10. Volume?
+16. Prisma right dengan alas segitiga alas 4 dan tinggi 7, panjang extrusi 10. Volume?
 
-17. Prisma right dengan alas triangle base 6 dan altitude 5, panjang extrusi 8. Volume?
+17. Prisma right dengan alas segitiga alas 6 dan tinggi 5, panjang extrusi 8. Volume?
 
-18. Prisma right dengan alas triangle base 3 dan altitude 12, panjang extrusi 6. Volume?
+18. Prisma right dengan alas segitiga alas 3 dan tinggi 12, panjang extrusi 6. Volume?
 
-19. Prisma right dengan alas triangle base 8 dan altitude 9, panjang extrusi 11. Volume?
+19. Prisma right dengan alas segitiga alas 8 dan tinggi 9, panjang extrusi 11. Volume?
 
-20. Right prism regular hexagon side 4,height 10. V dan total SA?
+20. Prisma tegak segi enam beraturan sisi 4,tinggi 10. V dan total SA?
 
-21. Right prism regular hexagon side 6,height 8. V dan total SA?
+21. Prisma tegak segi enam beraturan sisi 6,tinggi 8. V dan total SA?
 
-22. Right prism regular hexagon side 5,height 12. V dan total SA?
+22. Prisma tegak segi enam beraturan sisi 5,tinggi 12. V dan total SA?
 
-23. Right prism regular hexagon side 8,height 11. V dan total SA?
+23. Prisma tegak segi enam beraturan sisi 8,tinggi 11. V dan total SA?
 
-24. Prisma alas equilateral triangle sisi 2, tinggi 6. Volume?
+24. Prisma alas segitiga sama sisi sisi 2, tinggi 6. Volume?
 
-25. Prisma alas equilateral triangle sisi 4, tinggi 9. Volume?
+25. Prisma alas segitiga sama sisi sisi 4, tinggi 9. Volume?
 
-26. Prisma alas equilateral triangle sisi 6, tinggi 8. Volume?
+26. Prisma alas segitiga sama sisi sisi 6, tinggi 8. Volume?
 
-27. Prisma alas equilateral triangle sisi 8, tinggi 10. Volume?
+27. Prisma alas segitiga sama sisi sisi 8, tinggi 10. Volume?
 
-28. Prisma alas equilateral triangle sisi 9, tinggi 3. Volume?
+28. Prisma alas segitiga sama sisi sisi 9, tinggi 3. Volume?
 
-29. Graduated cylinder radius3 cm. Mark increment 10 mL. Jarak mark?
+29. Graduated silinder radius3 cm. Mark increment 10 mL. Jarak mark?
 
-30. Graduated cylinder radius2 cm. Mark increment 5 mL. Jarak mark?
+30. Graduated silinder radius2 cm. Mark increment 5 mL. Jarak mark?
 
-31. Graduated cylinder radius4 cm. Mark increment 12 mL. Jarak mark?
+31. Graduated silinder radius4 cm. Mark increment 12 mL. Jarak mark?
 
-32. Graduated cylinder radius1 cm. Mark increment 2 mL. Jarak mark?
+32. Graduated silinder radius1 cm. Mark increment 2 mL. Jarak mark?
 
-33. Graduated cylinder radius5 cm. Mark increment 100 mL. Jarak mark?
+33. Graduated silinder radius5 cm. Mark increment 100 mL. Jarak mark?
 
-34. Skew parallelepiped rectangle base 4×7, height6; shear searah a, slant edge angle60° ke base. V, slant L, total SA?
+34. Miring parallelepiped persegi panjang alas 4×7, height6; geseran searah a, rusuk miring angle60° ke alas. V, miring L, total SA?
 
-35. Skew parallelepiped rectangle base 5×6, height8; shear searah a, slant edge angle30° ke base. V, slant L, total SA?
+35. Miring parallelepiped persegi panjang alas 5×6, height8; geseran searah a, rusuk miring angle30° ke alas. V, miring L, total SA?
 
-36. Skew parallelepiped rectangle base 3×5, height5; shear searah a, slant edge angle45° ke base. V, slant L, total SA?
+36. Miring parallelepiped persegi panjang alas 3×5, height5; geseran searah a, rusuk miring angle45° ke alas. V, miring L, total SA?
 
-37. Skew parallelepiped rectangle base 6×4, height9; shear searah a, slant edge angle60° ke base. V, slant L, total SA?
+37. Miring parallelepiped persegi panjang alas 6×4, height9; geseran searah a, rusuk miring angle60° ke alas. V, miring L, total SA?
 
-38. Solid volume9, uniform dilation 2. Volume baru?
+38. Solid volume9, seragam dilatasi 2. Volume baru?
 
-39. Solid volume30, uniform dilation 3. Volume baru?
+39. Solid volume30, seragam dilatasi 3. Volume baru?
 
-40. Solid volume64, uniform dilation 0.5. Volume baru?
+40. Solid volume64, seragam dilatasi 0.5. Volume baru?
 
-41. Solid volume100, uniform dilation 1.5. Volume baru?
+41. Solid volume100, seragam dilatasi 1.5. Volume baru?
 
-42. Solid volume80, uniform dilation 0.25. Volume baru?
+42. Solid volume80, seragam dilatasi 0.25. Volume baru?
 
-43. Solid volume40, scale mixed (2,3,0.5). V baru?
+43. Solid volume40, skala mixed (2,3,0.5). V baru?
 
-44. Solid volume12, scale mixed (0.5,2,4). V baru?
+44. Solid volume12, skala mixed (0.5,2,4). V baru?
 
-45. Solid volume100, scale mixed (2,2,2). V baru?
+45. Solid volume100, skala mixed (2,2,2). V baru?
 
-46. Solid volume36, scale mixed (1,3,2). V baru?
+46. Solid volume36, skala mixed (1,3,2). V baru?
 
-47. Right cone radius3, perpendicular height7. V?
+47. Right kerucut radius3, tegak lurus height7. V?
 
-48. Right cone radius5, perpendicular height9. V?
+48. Right kerucut radius5, tegak lurus height9. V?
 
-49. Right cone radius8, perpendicular height12. V?
+49. Right kerucut radius8, tegak lurus height12. V?
 
-50. Right cone radius4, perpendicular height15. V?
+50. Right kerucut radius4, tegak lurus height15. V?
 
-51. Right cone radius6, perpendicular height10. V?
+51. Right kerucut radius6, tegak lurus height10. V?
 
-52. Right cone radius2, perpendicular height5. V?
+52. Right kerucut radius2, tegak lurus height5. V?
 
-53. Right cone radius3, slant height5. Vertical height dan V?
+53. Right kerucut radius3, miring height5. Vertical tinggi dan V?
 
-54. Right cone radius5, slant height13. Vertical height dan V?
+54. Right kerucut radius5, miring height13. Vertical tinggi dan V?
 
-55. Right cone radius8, slant height17. Vertical height dan V?
+55. Right kerucut radius8, miring height17. Vertical tinggi dan V?
 
-56. Right cone radius6, slant height10. Vertical height dan V?
+56. Right kerucut radius6, miring height10. Vertical tinggi dan V?
 
-57. Right cone radius7, slant height25. Vertical height dan V?
+57. Right kerucut radius7, miring height25. Vertical tinggi dan V?
 
-58. Square pyramid base side3, height7 (right atau skew). Volume?
+58. Piramida beralas persegi alas side3, height7 (right atau miring). Volume?
 
-59. Square pyramid base side4, height8 (right atau skew). Volume?
+59. Piramida beralas persegi alas side4, height8 (right atau miring). Volume?
 
-60. Square pyramid base side6, height10 (right atau skew). Volume?
+60. Piramida beralas persegi alas side6, height10 (right atau miring). Volume?
 
-61. Square pyramid base side5, height9 (right atau skew). Volume?
+61. Piramida beralas persegi alas side5, height9 (right atau miring). Volume?
 
-62. Square pyramid base side7, height12 (right atau skew). Volume?
+62. Piramida beralas persegi alas side7, height12 (right atau miring). Volume?
 
-63. Square pyramid base side8, height5 (right atau skew). Volume?
+63. Piramida beralas persegi alas side8, height5 (right atau miring). Volume?
 
-64. Right regular hexagonal pyramid base side4, height6. V dan total surface?
+64. Piramida tegak beralas segi enam beraturan alas side4, height6. V dan total surface?
 
-65. Right regular hexagonal pyramid base side6, height8. V dan total surface?
+65. Piramida tegak beralas segi enam beraturan alas side6, height8. V dan total surface?
 
-66. Right regular hexagonal pyramid base side8, height10. V dan total surface?
+66. Piramida tegak beralas segi enam beraturan alas side8, height10. V dan total surface?
 
-67. Right regular hexagonal pyramid base side10, height12. V dan total surface?
+67. Piramida tegak beralas segi enam beraturan alas side10, height12. V dan total surface?
 
-68. Square pyramid dengan lateral faces equilateral sisi2. Height dan volume?
+68. Piramida beralas persegi dengan lateral bidang-bidang sisi equilateral sisi2. Tinggi dan volume?
 
-69. Square pyramid dengan lateral faces equilateral sisi4. Height dan volume?
+69. Piramida beralas persegi dengan lateral bidang-bidang sisi equilateral sisi4. Tinggi dan volume?
 
-70. Square pyramid dengan lateral faces equilateral sisi6. Height dan volume?
+70. Piramida beralas persegi dengan lateral bidang-bidang sisi equilateral sisi6. Tinggi dan volume?
 
-71. Square pyramid dengan lateral faces equilateral sisi8. Height dan volume?
+71. Piramida beralas persegi dengan lateral bidang-bidang sisi equilateral sisi8. Tinggi dan volume?
 
-72. Pyramid height12, base area48. Cut top height3 dari apex. V_top dan V_frustum?
+72. Piramida height12, alas area48. Cut top height3 dari puncak. V_top dan V_frustum?
 
-73. Pyramid height15, base area27. Cut top height5 dari apex. V_top dan V_frustum?
+73. Piramida height15, alas area27. Cut top height5 dari puncak. V_top dan V_frustum?
 
-74. Pyramid height10, base area25. Cut top height2 dari apex. V_top dan V_frustum?
+74. Piramida height10, alas area25. Cut top height2 dari puncak. V_top dan V_frustum?
 
-75. Pyramid height12, base area36. Cut top height6 dari apex. V_top dan V_frustum?
+75. Piramida height12, alas area36. Cut top height6 dari puncak. V_top dan V_frustum?
 
-76. Pyramid height9, base area18. Cut top height3 dari apex. V_top dan V_frustum?
+76. Piramida height9, alas area18. Cut top height3 dari puncak. V_top dan V_frustum?
 
-77. Ball radius1. V dan sphere surface area?
+77. Bola radius1. V dan permukaan bola luas permukaan?
 
-78. Ball radius2. V dan sphere surface area?
+78. Bola radius2. V dan permukaan bola luas permukaan?
 
-79. Ball radius3. V dan sphere surface area?
+79. Bola radius3. V dan permukaan bola luas permukaan?
 
-80. Ball radius4. V dan sphere surface area?
+80. Bola radius4. V dan permukaan bola luas permukaan?
 
-81. Ball radius6. V dan sphere surface area?
+81. Bola radius6. V dan permukaan bola luas permukaan?
 
-82. Ball radius8. V dan sphere surface area?
+82. Bola radius8. V dan permukaan bola luas permukaan?
 
-83. Ball radius10. V dan sphere surface area?
+83. Bola radius10. V dan permukaan bola luas permukaan?
 
-84. Ball radius12. V dan sphere surface area?
+84. Bola radius12. V dan permukaan bola luas permukaan?
 
-85. Sphere diameter3. Volume ball dan surface?
+85. Permukaan bola diameter3. Volume bola dan surface?
 
-86. Sphere diameter4. Volume ball dan surface?
+86. Permukaan bola diameter4. Volume bola dan surface?
 
-87. Sphere diameter6. Volume ball dan surface?
+87. Permukaan bola diameter6. Volume bola dan surface?
 
-88. Sphere diameter10. Volume ball dan surface?
+88. Permukaan bola diameter10. Volume bola dan surface?
 
-89. Sphere diameter12. Volume ball dan surface?
+89. Permukaan bola diameter12. Volume bola dan surface?
 
-90. Sphere diameter18. Volume ball dan surface?
+90. Permukaan bola diameter18. Volume bola dan surface?
 
-91. Unit hemisphere, n=2 cylinders under/over. Hitung L_n, U_n dan gap.
+91. Unit hemisphere, n=2 cylinders under/over. Hitung L_n, U_n dan selisih.
 
-92. Unit hemisphere, n=3 cylinders under/over. Hitung L_n, U_n dan gap.
+92. Unit hemisphere, n=3 cylinders under/over. Hitung L_n, U_n dan selisih.
 
-93. Unit hemisphere, n=4 cylinders under/over. Hitung L_n, U_n dan gap.
+93. Unit hemisphere, n=4 cylinders under/over. Hitung L_n, U_n dan selisih.
 
-94. Unit hemisphere, n=5 cylinders under/over. Hitung L_n, U_n dan gap.
+94. Unit hemisphere, n=5 cylinders under/over. Hitung L_n, U_n dan selisih.
 
-95. Unit hemisphere, n=6 cylinders under/over. Hitung L_n, U_n dan gap.
+95. Unit hemisphere, n=6 cylinders under/over. Hitung L_n, U_n dan selisih.
 
-96. Unit hemisphere, n=8 cylinders under/over. Hitung L_n, U_n dan gap.
+96. Unit hemisphere, n=8 cylinders under/over. Hitung L_n, U_n dan selisih.
 
-97. Unit hemisphere, n=10 cylinders under/over. Hitung L_n, U_n dan gap.
+97. Unit hemisphere, n=10 cylinders under/over. Hitung L_n, U_n dan selisih.
 
-98. Spherical shell inner radius2, width1. Volume exact dan lower approximation area inner×h?
+98. Spherical lapisan dalam radius2, width1. Volume eksak dan bawah pendekatan luas dalam×h?
 
-99. Spherical shell inner radius3, width1. Volume exact dan lower approximation area inner×h?
+99. Spherical lapisan dalam radius3, width1. Volume eksak dan bawah pendekatan luas dalam×h?
 
-100. Spherical shell inner radius4, width2. Volume exact dan lower approximation area inner×h?
+100. Spherical lapisan dalam radius4, width2. Volume eksak dan bawah pendekatan luas dalam×h?
 
-101. Spherical shell inner radius6, width1. Volume exact dan lower approximation area inner×h?
+101. Spherical lapisan dalam radius6, width1. Volume eksak dan bawah pendekatan luas dalam×h?
 
-102. Spherical shell inner radius1, width1. Volume exact dan lower approximation area inner×h?
+102. Spherical lapisan dalam radius1, width1. Volume eksak dan bawah pendekatan luas dalam×h?
 
 103. 1 dm³ berapa cm³, mL,L?
 
-104. Jelaskan beda surface area dan volume suatu box.
+104. Jelaskan beda luas permukaan dan volume suatu box.
 
-105. Buktikan formula volume right cylinder arbitrary area B lewat grid.
+105. Buktikan rumus volume silinder tegak sembarang luas B lewat grid.
 
-106. Skew cylinder direction horizontal w=0, height>0. Apakah definisi valid?
+106. Silinder miring arah horizontal w=0, tinggi>0. Apakah definisi sah?
 
 107. Mengapa deck cards yang digeser tidak mengubah volume?
 
-108. Buktikan 2D shear preserves area rectangle dan general measurable bounded region.
+108. Buktikan 2D geseran preserves luas persegi panjang dan general measurable bounded daerah.
 
-109. Jika semua triangles berbagi base AB dan apex pada parallel line L, luas?
+109. Jika semua segitiga berbagi alas AB dan puncak pada sejajar garis L, luas?
 
-110. Dua skew prisms same B,H tetapi slant lain. V dan SA sama?
+110. Dua miring prisms sama B,H tetapi miring lain. V dan SA sama?
 
-111. Can radius doubled, height half. Faktor V?
+111. Can radius dikalikan dua, tinggi half. Faktor V?
 
 112. Bangunan width12,length30, eaves3, peak5. Volume?
 
-113. Tent triangle base8 height5, length6. Volume?
+113. Tent segitiga base8 height5, length6. Volume?
 
-114. Uniform dilation cube factor3: volume, surface area, edge factors?
+114. Seragam dilatasi kubus factor3: volume, luas permukaan, rusuk factors?
 
 115. R4 hypervolume unit box factor2. V?
 
-116. General nD region dilated factor r>0, prove formula.
+116. General nD daerah dilated faktor r>0, prove rumus.
 
-117. Partial dilation one x-direction factor 4 in R2 and R3. Area/volume factor?
+117. Partial dilatasi one x-arah faktor 4 in R2 and R3. Luas/volume faktor?
 
-118. Buktikan centered cube decomposition formula pyramid.
+118. Buktikan centered kubus decomposition rumus piramida.
 
-119. Buktikan corner cube decomposition formula pyramid.
+119. Buktikan pojok kubus decomposition rumus piramida.
 
-120. General base S bukan square bagaimana prove pyramid formula?
+120. General alas S bukan persegi bagaimana prove piramida rumus?
 
-121. Cone r=6, height8, slant10. Volume?
+121. Kerucut r=6, height8, slant10. Volume?
 
-122. Pyramid base regular hex side4, height9, skew apex uncertain. Volume? Surface area unique?
+122. Piramida alas beraturan hex side4, height9, miring puncak uncertain. Volume? Luas permukaan unique?
 
-123. Pyramid base square side6, all lateral faces equilateral. Surface area?
+123. Piramida alas persegi side6, semua lateral bidang-bidang sisi equilateral. Luas permukaan?
 
-124. Cone base area changes ×9, height unchanged. V factor?
+124. Kerucut alas luas changes ×9, tinggi unchanged. V faktor?
 
-125. Cross-section pyramid at h from apex and H full, ratio lengths and area?
+125. Penampang piramida at h from puncak and H full, rasio lengths and luas?
 
-126. Frustum of pyramid height12 with top cut from apex3, V_total128. V_top/remaining?
+126. Bangun terpancung of piramida height12 with top cut from apex3, V_total128. V_top/remaining?
 
-127. Jika sebuah soal memberi 'base 220m²' vs 'side220m' dengan height yang sama, mengapa tak boleh menukar?
+127. Jika sebuah soal memberi 'alas 220m²' vs 'side220m' dengan tinggi yang sama, mengapa tak boleh menukar?
 
-128. Buat cylinder approximations hemisphere radius1. Mengapa lower radius ujung atas, upper ujung bawah?
+128. Buat silinder pendekatan hemisphere radius1. Mengapa bawah radius ujung atas, atas ujung bawah?
 
-129. Untuk n=6, list squared radii lower cylinders.
+129. Untuk n=6, list kuadrat radii bawah cylinders.
 
-130. Buktikan upper minus lower hemisphere equals π/n.
+130. Buktikan atas minus bawah hemisphere equals π/n.
 
-131. Buktikan sum tanpa kuadrat menuju 1/2 via staircase.
+131. Buktikan jumlah tanpa kuadrat menuju 1/2 via staircase.
 
-132. Buktikan sum dengan kuadrat menuju1/3 via square pyramid.
+132. Buktikan jumlah dengan kuadrat menuju1/3 via piramida beralas persegi.
 
-133. Verifikasi exact formula ∑k²=n(n+1)(2n+1)/6 via telescoping.
+133. Verifikasi eksak rumus ∑k²=n(n+1)(2n+1)/6 via telescoping.
 
-134. Derive unit hemisphere volume then ball radius r.
+134. Derive unit hemisphere volume then bola radius r.
 
-135. Kenapa radius r sphere area formula hasil surface, bukan volume?
+135. Kenapa radius r permukaan bola luas rumus hasil surface, bukan volume?
 
 136. Buktikan thin annulus expression B/h=2πr+πh dan limit.
 
-137. Gunakan thin shell limit derive area.
+137. Gunakan lapisan tipis limit derive luas.
 
 138. Tuliskan dan buktikan power4 binomial by multiplying power3.
 
 139. Buktikan power5 expansion dari power4.
 
-140. Jika radius ball r doubled, V,SA factors?
+140. Jika radius bola r dikalikan dua, V,SA factors?
 
-141. Volume ball radius4 previously hypothesis. Sekarang exact?
+141. Volume bola radius4 previously hypothesis. Sekarang eksak?
 
-142. Berikan CSA formula right cone jika slant s.
+142. Berikan CSA rumus right kerucut jika miring s.
 
-143. Given surface area sphere 100π. Radius and volume?
+143. Given luas permukaan permukaan bola 100π. Radius and volume?
 
 ##### 8. Evaluasi mandiri
 
@@ -46827,49 +47079,49 @@ Berikan satuan, bedakan perpendicular height/slant, dan nyatakan kapan limit ata
 
 3. Box 2×4×8, V and SA?
 
-4. Cylinder and cone same r=5,h=6. V each?
+4. Silinder and kerucut sama r=5,h=6. V setiap?
 
-5. Cylinder and cone same r=8,h=9. V each?
+5. Silinder and kerucut sama r=8,h=9. V setiap?
 
-6. Cylinder and cone same r=3,h=7. V each?
+6. Silinder and kerucut sama r=3,h=7. V setiap?
 
-7. Ball radius3, V and sphere area?
+7. Bola radius3, V and permukaan bola luas?
 
-8. Ball radius5, V and sphere area?
+8. Bola radius5, V and permukaan bola luas?
 
-9. Ball radius8, V and sphere area?
+9. Bola radius8, V and permukaan bola luas?
 
-10. n=3 undercylinders hemisphere unit. Compute L_n and bounds gap.
+10. n=3 undercylinders hemisphere unit. Compute L_n and batas selisih.
 
-11. n=5 undercylinders hemisphere unit. Compute L_n and bounds gap.
+11. n=5 undercylinders hemisphere unit. Compute L_n and batas selisih.
 
-12. Apa difference perpendicular height and slant height?
+12. Apa selisih tegak lurus tinggi and tinggi miring?
 
-13. Buktikan cylinder volume BH untuk base arbitrary regular region.
+13. Buktikan silinder volume BH untuk alas sembarang beraturan daerah.
 
-14. Shear x+ky,y preserve area? Proof.
+14. Geseran x+ky,y preserve luas? Bukti.
 
-15. If prism skew changes but base,height same, V or SA?
+15. If prism miring changes but alas,tinggi sama, V or SA?
 
-16. Buktikan cube corner partition memberi pyramid volume1/3.
+16. Buktikan kubus pojok partition memberi piramida volume1/3.
 
-17. Buktikan general cone formula via square approximation.
+17. Buktikan general kerucut rumus via persegi pendekatan.
 
-18. Pyramid original V=216, cut top height 1/3 H. Top and frustum?
+18. Piramida original V=216, cut top tinggi 1/3 H. Top and bangun terpancung?
 
-19. Derive sphere volume from lower sums.
+19. Derive permukaan bola volume from bawah sums.
 
-20. Why sum k²/n³→1/3 geometrically?
+20. Why jumlah k²/n³→1/3 geometrically?
 
 21. Derive circumference from thin annulus.
 
-22. Derive sphere area from thin shell and state assumption.
+22. Derive permukaan bola luas from lapisan tipis and state assumption.
 
 23. Expand (a+b)^4, show coefficients.
 
 24. Expand (a+b)^5 from power4.
 
-25. Mixed scale 3D factors 2,1/2,5. Factor V?
+25. Mixed skala 3D factors 2,1/2,5. Faktor V?
 
 ##### 9. Pembahasan latihan
 
@@ -47053,19 +47305,19 @@ Berikan satuan, bedakan perpendicular height/slant, dan nyatakan kapan limit ata
 
 90. $r=9$, $V=972\pi$, $SA=324\pi$.
 
-91. $L_n=\pi(1-5/8)=\frac{3}{8}\pi$, $U_n=L_n+\pi/2=\frac{7}{8}\pi$, gap $\pi/2$.
+91. $L_n=\pi(1-5/8)=\frac{3}{8}\pi$, $U_n=L_n+\pi/2=\frac{7}{8}\pi$, selisih $\pi/2$.
 
-92. $L_n=\pi(1-14/27)=\frac{13}{27}\pi$, $U_n=L_n+\pi/3=\frac{22}{27}\pi$, gap $\pi/3$.
+92. $L_n=\pi(1-14/27)=\frac{13}{27}\pi$, $U_n=L_n+\pi/3=\frac{22}{27}\pi$, selisih $\pi/3$.
 
-93. $L_n=\pi(1-30/64)=\frac{17}{32}\pi$, $U_n=L_n+\pi/4=\frac{25}{32}\pi$, gap $\pi/4$.
+93. $L_n=\pi(1-30/64)=\frac{17}{32}\pi$, $U_n=L_n+\pi/4=\frac{25}{32}\pi$, selisih $\pi/4$.
 
-94. $L_n=\pi(1-55/125)=\frac{14}{25}\pi$, $U_n=L_n+\pi/5=\frac{19}{25}\pi$, gap $\pi/5$.
+94. $L_n=\pi(1-55/125)=\frac{14}{25}\pi$, $U_n=L_n+\pi/5=\frac{19}{25}\pi$, selisih $\pi/5$.
 
-95. $L_n=\pi(1-91/216)=\frac{125}{216}\pi$, $U_n=L_n+\pi/6=\frac{161}{216}\pi$, gap $\pi/6$.
+95. $L_n=\pi(1-91/216)=\frac{125}{216}\pi$, $U_n=L_n+\pi/6=\frac{161}{216}\pi$, selisih $\pi/6$.
 
-96. $L_n=\pi(1-204/512)=\frac{77}{128}\pi$, $U_n=L_n+\pi/8=\frac{93}{128}\pi$, gap $\pi/8$.
+96. $L_n=\pi(1-204/512)=\frac{77}{128}\pi$, $U_n=L_n+\pi/8=\frac{93}{128}\pi$, selisih $\pi/8$.
 
-97. $L_n=\pi(1-385/1000)=\frac{123}{200}\pi$, $U_n=L_n+\pi/10=\frac{143}{200}\pi$, gap $\pi/10$.
+97. $L_n=\pi(1-385/1000)=\frac{123}{200}\pi$, $U_n=L_n+\pi/10=\frac{143}{200}\pi$, selisih $\pi/10$.
 
 98. $V_h=\frac{76}{3}\pi$, $hS(r)=16\pi$.
 
@@ -47079,23 +47331,23 @@ Berikan satuan, bedakan perpendicular height/slant, dan nyatakan kapan limit ata
 
 103. 1000 cm³, 1000mL, 1L.
 
-104. Surface area jumlah six faces dengan unit²; volume isi dengan unit³.
+104. Luas permukaan jumlah six bidang-bidang sisi dengan unit²; volume isi dengan unit³.
 
-105. Extrude inner/outer rectangular sets; masing-masing V=B h dari boxes, approximation gap h(Aupper−Alower)→0.
+105. Bentangkan dalam/luar rectangular sets; masing-masing V=B h dari boxes, pendekatan selisih h(Aupper−Alower)→0.
 
-106. Tidak, ray sejajar base tidak mencapai jarak perpendicular positif.
+106. Tidak, sinar sejajar alas tidak mencapai jarak tegak lurus positif.
 
-107. Same cards and thickness; each horizontal cross-section translates with equal area. Continuum case relies on slice approximation/Cavalieri.
+107. Sama cards and thickness; setiap horizontal penampang translates with equal luas. Continuum case relies on irisan pendekatan/Cavalieri.
 
-108. Parallelogram citra base a height b. Approximate by finite disjoint rectangles; image parallelograms preserve area and gap.
+108. Jajargenjang citra alas a tinggi b. Approximate by berhingga disjoint persegi panjang; citra parallelograms preserve luas and selisih.
 
-109. Setiap perpendicular height dari L ke AB sama; area AB·h/2 tetap.
+109. Setiap tegak lurus tinggi dari L ke AB sama; luas AB·h/2 tetap.
 
-110. V sama; SA tidak harus sama. Face heights berubah.
+110. V sama; SA tidak harus sama. Bidang sisi heights berubah.
 
 111. 4×1/2=2.
 
-112. Base profile rectangle36 + roof triangle12=48; volume1440 m³.
+112. Alas profile rectangle36 + roof triangle12=48; volume1440 m³.
 
 113. 8·5/2·6=120.
 
@@ -47103,19 +47355,19 @@ Berikan satuan, bedakan perpendicular height/slant, dan nyatakan kapan limit ata
 
 115. 16.
 
-116. Each n-box product n sides multiplies by rⁿ; approximate region by boxes.
+116. Setiap n-box product n sisi-sisi multiplies by rⁿ; approximate daerah by boxes.
 
 117. 4 and4, not16 or64.
 
-118. 6 congruent pyramids base a² height a/2 share center; volume a³/6=(1/3)BH. Partial vertical scale and shear generalize.
+118. 6 kongruen piramida alas a² tinggi a/2 share pusat; volume a³/6=(1/3)BH. Partial vertical skala and geseran generalize.
 
-119. Three regions by largest coordinate share apex origin, face x=a,y=a,z=a, congruent symmetric; each a³/3.
+119. Three regions by largest coordinate share puncak titik asal, bidang sisi x=a,y=a,z=a, kongruen symmetric; setiap a³/3.
 
-120. Inner/outer base-grid square union approximation, each cone to same apex volume H B_i/3, sum bounds and gap→0.
+120. Dalam/luar alas-grid persegi gabungan pendekatan, setiap kerucut to sama puncak volume H B_i/3, jumlah batas and selisih→0.
 
-121. π36·8/3=96π. Slant tidak digunakan sebagai height.
+121. π36·8/3=96π. Miring tidak digunakan sebagai tinggi.
 
-122. Base24√3, V72√3; surface not unique without apex positioning/slant.
+122. Base24√3, V72√3; surface not unique without puncak positioning/miring.
 
 123. Base36 +4·9√3 =36+36√3.
 
@@ -47125,27 +47377,27 @@ Berikan satuan, bedakan perpendicular height/slant, dan nyatakan kapan limit ata
 
 126. vtop=128(1/4)^3=2, remaining126.
 
-127. Area 220 m² vs area 48,400 m², beda faktor220; satuan menentukan hubungan.
+127. Luas 220 m² vs luas 48,400 m², beda faktor220; satuan menentukan hubungan.
 
-128. Radius√(1−z²) decreases for z≥0; upper endpoint smallest cross-section in slice.
+128. Radius√(1−z²) decreases for z≥0; ujung atas smallest penampang in irisan.
 
 129. 35/36,32/36,27/36,20/36,11/36,0.
 
-130. Sum area differences telescope, only top and bottom cross-sections remain: π(1−0)/n.
+130. Jumlah luas differences telescope, only top and bottom penampang-penampang remain: π(1−0)/n.
 
-131. Upper-lower rectangle stairs on unit square enclose diagonal triangle area 1/2, gap1/n.
+131. Atas-bawah persegi panjang stairs on persegi satuan enclose diagonal segitiga luas 1/2, gap1/n.
 
-132. Upper/lower boxes height1/n, square side k/n or (k−1)/n. Enclose square-base pyramid height1, volume1/3, gap1/n.
+132. Atas/bawah boxes height1/n, persegi sisi k/n or (k−1)/n. Enclose piramida beralas persegi height1, volume1/3, gap1/n.
 
-133. Jumlahkan (k+1)^3−k³=3k²+3k+1, substitute ∑k=n(n+1)/2, solve ∑k².
+133. Jumlahkan (k+1)^3−k³=3k²+3k+1, substitusikan ∑k=n(n+1)/2, solve ∑k².
 
-134. L_n=π(1−sum k²/n³)→2π/3. Gap→0, double hemisphere to4π/3, scale by r³.
+134. L_n=π(1−jumlah k²/n³)→2π/3. Selisih→0, double hemisphere to4π/3, skala by r³.
 
-135. Area unit squared; shell difference volume divided by thickness unit length yields area; sphere boundary vs ball content.
+135. Luas unit kuadrat; lapisan selisih volume divided by thickness unit panjang yields luas; permukaan bola batas vs bola content.
 
 136. Expand π[(r+h)²−r²] =2πrh+πh²; divide h>0, h→0.
 
-137. Vdiff/h=4π/3(3r²+3rh+h²)→4πr²; bounds inner/outer surface via smooth shell; this is area formula.
+137. Vdiff/h=4π/3(3r²+3rh+h²)→4πr²; batas dalam/luar surface via mulus lapisan; this is luas rumus.
 
 138. Multiply (a+b)(a³+3a²b+3ab²+b³), collect =a⁴+4a³b+6a²b²+4ab³+b⁴.
 
@@ -47153,9 +47405,9 @@ Berikan satuan, bedakan perpendicular height/slant, dan nyatakan kapan limit ata
 
 140. 8 and4.
 
-141. 4π·64/3 =256π/3, proved via sums/cylinder and scaling.
+141. 4π·64/3 =256π/3, proved via sums/silinder and penskalaan.
 
-142. Surface lateral πrs (derived later via sector when unrolled; not used for volume here), base πr². Volume formula uses perpendicular height H.
+142. Surface lateral πrs (derived later via sector when unrolled; not used for volume here), alas πr². Volume rumus uses tegak lurus tinggi H.
 
 143. r=5, V=500π/3.
 
@@ -47179,31 +47431,31 @@ Berikan satuan, bedakan perpendicular height/slant, dan nyatakan kapan limit ata
 
 9. $\frac{2048}{3}\pi$, $256\pi$.
 
-10. $L_n=\frac{13}{27}\pi$, gap $\pi/3$.
+10. $L_n=\frac{13}{27}\pi$, selisih $\pi/3$.
 
-11. $L_n=\frac{14}{25}\pi$, gap $\pi/5$.
+11. $L_n=\frac{14}{25}\pi$, selisih $\pi/5$.
 
-12. Height jarak shortest perpendicular plane, slant along inclined side/edge. V formula uses perpendicular.
+12. Tinggi jarak shortest tegak lurus bidang, miring along inclined sisi/rusuk. V rumus uses tegak lurus.
 
-13. Extrude grid boxes, area bounds multiply H; gap→0.
+13. Bentangkan grid boxes, luas batas multiply H; selisih→0.
 
-14. Rectangle→parallelogram base and height same, approximations preserve area.
+14. Persegi panjang→jajargenjang alas and tinggi sama, pendekatan preserve luas.
 
-15. V unchanged by shear; SA may vary.
+15. V unchanged by geseran; SA may vary.
 
-16. Tiga regions maximal coordinate corresponding to face, congruent symmetry and fill cube; each a³/3.
+16. Tiga regions maximal coordinate corresponding to bidang sisi, kongruen symmetry and fill kubus; setiap a³/3.
 
-17. Sum pyramid from common apex over grid base partitions, volume H/3 times area; bounds converge.
+17. Jumlah piramida from common puncak over grid alas partitions, volume H/3 times luas; batas konvergen.
 
 18. 8 and208.
 
-19. L_n=π(1−sum k²/n³)→2π/3, U_n−L_n→0. Double half and scale r³.
+19. L_n=π(1−jumlah k²/n³)→2π/3, U_n−L_n→0. Double half and skala r³.
 
-20. Box staircase encloses unit square pyramid of volume1/3, lower/upper gap1/n.
+20. Box staircase encloses persegi satuan piramida of volume1/3, bawah/atas gap1/n.
 
-21. ch<B<Ch, divide h, expansion 2πr+πh; scaling implies C→c, squeeze.
+21. ch<B<Ch, divide h, expansion 2πr+πh; penskalaan implies C→c, prinsip apit.
 
-22. Smooth surface patch inner/outer volume bounds; expand and divide h, middle→4πr². Invariance area scale helps outer tends inner, requires surface approximation.
+22. Mulus surface patch dalam/luar volume batas; expand and divide h, middle→4πr². Invariance luas skala helps luar tends dalam, requires surface pendekatan.
 
 23. Multiplication power3 by a+b yields a⁴+4a³b+6a²b²+4ab³+b⁴.
 
@@ -47213,7 +47465,7 @@ Berikan satuan, bedakan perpendicular height/slant, dan nyatakan kapan limit ata
 
 ##### 11. Gerbang penguasaan dan kredit
 
-Target 20/25, benar seluruh faktor dimension, height/slant, proof pyramid and sphere. Kembali ke §3–5 jika tertukar faktor r²/r³. R8 Bab 9 seluruh §§1–5 hlm.261–294 dibaca termasuk latihan akhir power4 dan power5. Satuan historis ambigu pada soal pyramid dijelaskan sebagai dua model, bukan klaim real. Limit shell berdasarkan smooth surface dan approximation principle; teori integral formal menyusul. Selanjutnya vektor dan dot product pada R8 Bab10.
+Sasaran 20/25, benar seluruh faktor dimension, tinggi/miring, bukti piramida and permukaan bola. Kembali ke §3–5 jika tertukar faktor r²/r³. R8 Bab 9 seluruh §§1–5 hlm.261–294 dibaca termasuk latihan akhir power4 dan power5. Satuan historis ambigu pada soal piramida dijelaskan sebagai dua model, bukan klaim real. Limit lapisan berdasarkan mulus surface dan pendekatan principle; teori integral formal menyusul. Selanjutnya vektor dan hasil kali titik pada R8 Bab10.
 
 #### Bab 9.2 A — Vektor, operasi koordinat, produk skalar, dan proyeksi
 
@@ -47221,18 +47473,18 @@ Target 20/25, benar seluruh faktor dimension, height/slant, proof pyramid and sp
 
 ##### 1. Titik, arah, dan vektor
 
-Titik P adalah posisi pada suatu sistem koordinat. Vektor terletak $\overrightarrow{PQ}$ mempunyai pangkal P dan ujung Q, dengan perpindahan bebas Q−P. Jika P=(2,1),Q=(5,3), perpindahan (3,2); jika M=(−1,7),N=(2,9), perpindahan juga (3,2). Dua panah terletak berbeda tetapi vektor bebas sama. Panjang adalah jarak endpoint $\sqrt{3^{2}+2^{2}}=\sqrt{13}$. Dalam pembahasan R1/R8, titik yang direpresentasikan oleh koordinat sering disebut vektor dari origin; kita mengikuti notasi komponen tetapi tidak menganggap penjumlahan dua posisi sebagai operasi bebas dari pilihan origin. 
+Titik P adalah posisi pada suatu sistem koordinat. Vektor terletak $\overrightarrow{PQ}$ mempunyai pangkal P dan ujung Q, dengan perpindahan bebas Q−P. Jika P=(2,1),Q=(5,3), perpindahan (3,2); jika M=(−1,7),N=(2,9), perpindahan juga (3,2). Dua panah terletak berbeda tetapi vektor bebas sama. Panjang adalah jarak titik ujung $\sqrt{3^{2}+2^{2}}=\sqrt{13}$. Dalam pembahasan R1/R8, titik yang direpresentasikan oleh koordinat sering disebut vektor dari titik asal; kita mengikuti notasi komponen tetapi tidak menganggap penjumlahan dua posisi sebagai operasi bebas dari pilihan titik asal. 
      
 | Istilah | Asal | Makna/status |
 |---|---|---|
-| Vektor | Latin *vector*, pembawa. | Pada tahap ini tuple real yang menyatakan displacement, besaran berarah, atau representasi posisi relatif origin. |
-| Magnitudo | Latin *magnitudo*, kebesaran. | Panjang/norma nonnegative, bukan komponen bertanda. |
+| Vektor | Latin *vector*, pembawa. | Pada tahap ini tuple real yang menyatakan displacement, besaran berarah, atau representasi posisi relatif titik asal. |
+| Magnitudo | Latin *magnitudo*, kebesaran. | Panjang/norma tak negatif, bukan komponen bertanda. |
 | Resultan | Latin *resultare*, menghasilkan/mantul. | Jumlah vektor dalam model yang mengizinkan superposisi. |
-| Skalar | Latin *scala*, tangga/skala. | Satu bilangan real yang mengalikan komponen atau hasil dot product. |
+| Skalar | Latin *scala*, tangga/skala. | Satu bilangan real yang mengalikan komponen atau hasil hasil kali titik. |
 | Norm | Latin *norma*, aturan/siku. | Panjang vektor dalam model Euclidean. |
-| Dot product | Nama dari tanda titik di antara vektor. | Jumlah hasil kali komponen corresponding, menghasilkan scalar. |
-| Ortogonal | Yunani *orthos*, tegak/lurus dan *gōnia*, sudut. | Dalam aljabar dot product nol; untuk vektor nonzero, tegak lurus geometris. |
-| Proyeksi | Latin *proicere*, melempar ke depan. | Komponen vektor sepanjang suatu garis arah, diperoleh melalui kaki perpendicular. |
+| Hasil kali titik | Nama dari tanda titik di antara vektor. | Jumlah hasil kali komponen corresponding, menghasilkan scalar. |
+| Ortogonal | Yunani *orthos*, tegak/lurus dan *gōnia*, sudut. | Dalam aljabar hasil kali titik nol; untuk vektor tak nol, tegak lurus geometris. |
+| Proyeksi | Latin *proicere*, melempar ke depan. | Komponen vektor sepanjang suatu garis arah, diperoleh melalui kaki tegak lurus. |
 | Komponen | Latin *componere*, menyusun. | R1/R8 menyebut koefisien c terhadap vektor referensi B; komponen panjang bertanda berbeda jika B bukan unit. |
 | Unit vector | Latin *unitas*, kesatuan. | Vektor yang norm-nya1. |
 | Isometri | Yunani *isos*, sama, *metron*, ukuran. | Pemetaan yang mempertahankan jarak setiap pasangan. |
@@ -47248,11 +47500,11 @@ Untuk A=(a₁,a₂), B=(b₁,b₂):
 A+B=(a_1+b_1,a_2+b_2),\quad -A=(-a_1,-a_2),\quad A-B=(a_1-b_1,a_2-b_2),\quad cA=(ca_1,ca_2).
 ```
 
-Semua operasi menghasilkan vektor, kecuali dot product nanti. Misal A=(3,−1), B=(−2,5), A+B=(1,4), A−B=(5,−6). Untuk tuple n dimensi operasi sama per komponen. 3D: (1,4,−2)+(3,−1,5)=(4,3,3), selisih (−2,5,−7).
+Semua operasi menghasilkan vektor, kecuali hasil kali titik nanti. Misal A=(3,−1), B=(−2,5), A+B=(1,4), A−B=(5,−6). Untuk tuple n dimensi operasi sama per komponen. 3D: (1,4,−2)+(3,−1,5)=(4,3,3), selisih (−2,5,−7).
      
-Hukum: commutativity A+B=B+A, associativity A+(B+C)=(A+B)+C, identitas O=(0,0), additive inverse A+(−A)=O. Buktikan tiap komponen memakai hukum bilangan: komponen i dari A+(B+C) adalah $a_i+(b_i+c_i)=(a_i+b_i)+c_i$. Demikian lainnya. Perkalian scalar: $b(cA)=(bc)A$, $(b+c)A=bA+cA$, $c(A+B)=cA+cB$, $1A=A$, $0A=O$. Bukti misal komponen i dari kiri distributivity terakhir $c(a_i+b_i)=ca_i+cb_i$. Juga $cA-cB=c(A-B)$ dari distributivity dan invers. 
+Hukum: komutativitas A+B=B+A, associativity A+(B+C)=(A+B)+C, identitas O=(0,0), additive invers A+(−A)=O. Buktikan tiap komponen memakai hukum bilangan: komponen i dari A+(B+C) adalah $a_i+(b_i+c_i)=(a_i+b_i)+c_i$. Demikian lainnya. Perkalian scalar: $b(cA)=(bc)A$, $(b+c)A=bA+cA$, $c(A+B)=cA+cB$, $1A=A$, $0A=O$. Bukti misal komponen i dari kiri distributivity terakhir $c(a_i+b_i)=ca_i+cb_i$. Juga $cA-cB=c(A-B)$ dari distributivity dan invers. 
      
-Secara geometris, dari O ke A, lalu dari A berjalan displacement B, mencapai A+B. Dari O ke B kemudian A juga sama. Jika A,B nonkollinear, empat titik O,A,A+B,B membentuk parallelogram. Jika one zero atau collinear, konstruksi menjadi degenerate tetapi identitas aljabar masih sah. Untuk A−B, dari O ke −B, lalu A; parallelogram O,A,A−B,−B. Atau karena $(A-B)+B=A$, parallelogram O,B,A,A−B juga sah (jika not collinear). R1 hlm.220–221 dan R8 latihan p300 menyebut O,A,B,A−B tanpa konsisten urutan: empat titik itu memang dapat jadi parallelogram dalam urutan O,B,A,A−B; O,A,B,A−B bukan urutan keliling dalam umum. Vektor bebas A−B juga merupakan translasi panah dari B ke A. Misal A=(1,4),B=(3,2), A−B=(−2,2), bukan perubahan dari A ke B (itu B−A). 
+Secara geometris, dari O ke A, lalu dari A berjalan displacement B, mencapai A+B. Dari O ke B kemudian A juga sama. Jika A,B nonkollinear, empat titik O,A,A+B,B membentuk jajargenjang. Jika one zero atau segaris, konstruksi menjadi degenerat tetapi identitas aljabar masih sah. Untuk A−B, dari O ke −B, lalu A; jajargenjang O,A,A−B,−B. Atau karena $(A-B)+B=A$, jajargenjang O,B,A,A−B juga sah (jika not segaris). R1 hlm.220–221 dan R8 latihan p300 menyebut O,A,B,A−B tanpa konsisten urutan: empat titik itu memang dapat jadi jajargenjang dalam urutan O,B,A,A−B; O,A,B,A−B bukan urutan keliling dalam umum. Vektor bebas A−B juga merupakan translasi panah dari B ke A. Misal A=(1,4),B=(3,2), A−B=(−2,2), bukan perubahan dari A ke B (itu B−A). 
      
 Dengan B≠0, $A+tB$ untuk semua t real adalah garis melalui A dengan arah B. Pilihan t=1,2,3,...,−1,−2,±1/2 hanya sebagian titik di garis. Jika B=0, semua A+tB=A, bukan garis. 
      
@@ -47262,37 +47514,37 @@ Contoh orientasi heading30° timur utara dengan speed100 dan angin timur15: P=(5
 
 ##### 3. Translasi, refleksi dan hukum pemetaan (R1 §9.2)
 
-$T_A(P)=P+A$, dengan A displacement tetap. Selisih citra $T_A(P)-T_A(Q)=P-Q$, jadi distance tetap; isometry. Invers $T_A^{-1}=T_{-A}$, karena apply both orders menghasilkan P. Komposisi $T_A\circ T_B(P)=(P+B)+A=P+(A+B)$, jadi $T_{A+B}$. Dalam koordinat, translation by zero identity semua titik; jika A≠O, fixed point P tidak ada (P+A=P gives A=0).
+$T_A(P)=P+A$, dengan A displacement tetap. Selisih citra $T_A(P)-T_A(Q)=P-Q$, jadi jarak tetap; isometry. Invers $T_A^{-1}=T_{-A}$, karena apply both orders menghasilkan P. Komposisi $T_A\circ T_B(P)=(P+B)+A=P+(A+B)$, jadi $T_{A+B}$. Dalam koordinat, translasi by zero identitas semua titik; jika A≠O, titik tetap P tidak ada (P+A=P gives A=0).
      
-Norm $\|A\|=d(O,A)=\sqrt{\sum a_i^{2}}$, $\|cA\|=|c|\|A\|$, $\|-A\|=\|A\|$, $d(A,B)=\|A-B\|=\|B-A\|$. Unit vector dari A≠0 yaitu $\widehat A=A/\|A\|$; norm1 dari scaling theorem. Notasi dua garis vertikal A di sumber ditulis $\|A\|$ untuk membedakan nilai mutlak scalar. 
+Norm $\|A\|=d(O,A)=\sqrt{\sum a_i^{2}}$, $\|cA\|=|c|\|A\|$, $\|-A\|=\|A\|$, $d(A,B)=\|A-B\|=\|B-A\|$. Unit vector dari A≠0 yaitu $\widehat A=A/\|A\|$; norm1 dari penskalaan teorema. Notasi dua garis vertikal A di sumber ditulis $\|A\|$ untuk membedakan nilai mutlak scalar. 
 
-Circle radius r center A adalah citra circle center O under T_A: jika $\|X\|=r$, citra $Y=X+A$ memenuhi $\|Y-A\|=r$; sebaliknya letakkan X=Y−A. Untuk disc, ganti = dengan ≤; dalam R³, sphere dan ball analog. Tidak hanya inclusion, sudah terbukti equality of sets melalui kedua arah. 
+Lingkaran radius r pusat A adalah citra lingkaran pusat O under T_A: jika $\|X\|=r$, citra $Y=X+A$ memenuhi $\|Y-A\|=r$; sebaliknya letakkan X=Y−A. Untuk cakram, ganti = dengan ≤; dalam R³, permukaan bola dan bola analog. Tidak hanya inklusi, sudah terbukti equality of sets melalui kedua arah. 
 
-Refleksi pusat R_Q(P)=Q−(P−Q)=2Q−P. Jika melalui origin, R_O(P)=−P. Q midpoint antara P dan image, dan displacement from Q berbalik. Selisih citra negative original, norm tetap, sehingga isometry; $R_Q^2(P)=2Q-(2Q-P)=P$, invers sendiri. Fixed point exactly Q: 2Q−P=P gives P=Q. Komposisi translation after reflection: $T_A\circ R_O(P)=A-P=R_{A/2}(P)$. Demikian $R_Q=T_{2Q}\circ R_O$. 
+Refleksi pusat R_Q(P)=Q−(P−Q)=2Q−P. Jika melalui titik asal, R_O(P)=−P. Q titik tengah antara P dan citra, dan displacement from Q berbalik. Selisih citra negative original, norm tetap, sehingga isometry; $R_Q^2(P)=2Q-(2Q-P)=P$, invers sendiri. Titik tetap exactly Q: 2Q−P=P gives P=Q. Komposisi translasi after refleksi: $T_A\circ R_O(P)=A-P=R_{A/2}(P)$. Demikian $R_Q=T_{2Q}\circ R_O$. 
      
-Dilation positif pusat Q: $F_{r,Q}(P)=Q+r(P-Q)=rP+(1-r)Q$; yaitu $T_{(1-r)Q}\circ F_{r,O}$. Invers $F_{r,O}^{-1}=F_{1/r,O}$ (r>0). Konjugasi (menerapkan pemetaan, operasi, lalu inverse dengan urutan yang dinyatakan) 
+Dilatasi positif pusat Q: $F_{r,Q}(P)=Q+r(P-Q)=rP+(1-r)Q$; yaitu $T_{(1-r)Q}\circ F_{r,O}$. Invers $F_{r,O}^{-1}=F_{1/r,O}$ (r>0). Konjugasi (menerapkan pemetaan, operasi, lalu invers dengan urutan yang dinyatakan) 
 
 ```math
 F_{r,O}\circ T_A\circ F_{r,O}^{-1}(P)=r(P/r+A)=P+rA=T_{rA}(P).
 ```
 
-Juga $R_O\circ T_A\circ R_O^{-1}(P)=-(-P+A)=P-A=T_{-A}(P)$. Faktor r=0 excluded dari inverse. Reflection through x-axis $S_x(x,y)=(x,-y)$ preserves squared distance karena hanya beda sign y; fixed points y=0. Reflection through y-axis $S_y(x,y)=(-x,y)$, fixed points x=0; masing-masing involution. Untuk circle center P, image under R_Q has center $2Q-P$ same radius: norm of translated displacement preserved. Untuk disc same inequality; proof converse from inverse. 
+Juga $R_O\circ T_A\circ R_O^{-1}(P)=-(-P+A)=P-A=T_{-A}(P)$. Faktor r=0 dikecualikan dari invers. Refleksi melalui x-axis $S_x(x,y)=(x,-y)$ preserves kuadrat jarak karena hanya beda tanda y; titik-titik tetap y=0. Refleksi melalui y-axis $S_y(x,y)=(-x,y)$, titik-titik tetap x=0; masing-masing involution. Untuk lingkaran pusat P, citra under R_Q has pusat $2Q-P$ sama radius: norm of translated displacement preserved. Untuk cakram sama inequality; bukti kebalikan from invers. 
      
-3D: semua operasi di atas T_A,R_Q,F_r dan compositions sama componentwise. Definisikan $S_{xy}(x,y,z)=(x,y,-z)$ reflection through plane xy; fixed z=0; analogous planes xz,yz. Isometry of R³ iff all pair distances preserved; proof translation and reflection center unchanged, operations dot-free. Circle in 3D belongs to plane; sphere image by translation r,A as above. Aksioma abstrak transformasi/isometri lebih lengkap di Bab 10; di sini operasi coordinate yang diminta R1 §9.2 diselesaikan.
+3D: semua operasi di atas T_A,R_Q,F_r dan komposisi sama per komponen. Definisikan $S_{xy}(x,y,z)=(x,y,-z)$ refleksi melalui bidang xy; fixed z=0; analogous planes xz,yz. Isometry of R³ jika dan hanya jika semua pair distances preserved; bukti translasi and refleksi pusat unchanged, operations dot-free. Lingkaran in 3D belongs to bidang; permukaan bola citra by translasi r,A as above. Aksioma abstrak transformasi/isometri lebih lengkap di Bab 10; di sini operasi coordinate yang diminta R1 §9.2 diselesaikan.
 
-Basic unit vectors $E_1=(1,0),E_2=(0,1)$; setiap A $a_1E_1+a_2E_2$. Scalar multiples cE1=(c,0), cE2=(0,c). Square axis-aligned lower left A and side s>0 vertices A,A+sE1,A+sE1+sE2,A+sE2. Under factor r>0, new lower left rA and side rs; area r²s². Rectangle width w and height h similarly wE1,hE2, area scaled r²wh. If r negative, corner order changes, still size |r| and "lower-left" may no longer be image of A; no false ordering claim. For 3D unit triple E1,E2,E3 and box formula similar. 
+Basic vektor-vektor satuan $E_1=(1,0),E_2=(0,1)$; setiap A $a_1E_1+a_2E_2$. Scalar multiples cE1=(c,0), cE2=(0,c). Persegi axis-terselaraskan bawah left A and sisi s>0 titik-titik sudut A,A+sE1,A+sE1+sE2,A+sE2. Under faktor r>0, new bawah left rA and sisi rs; luas r²s². Persegi panjang lebar w and tinggi h similarly wE1,hE2, luas scaled r²wh. If r negative, pojok order changes, still size |r| and "bawah-left" may no longer be citra of A; no false ordering claim. For 3D unit triple E1,E2,E3 and box rumus sebangun. 
      
-**Project writing exercise R1:** write full sentences on operations, sphere/ball translations, point reflection, inverse/compositions and nD componentwise generalization. R1 exercise 34 refers to volume/mixed dilations in R1 §7.1, already audited in 8.3 A and sphere proof completed in 9.1; exercises below integrate them. 
+**Project writing exercise R1:** write full sentences on operations, permukaan bola/bola translations, titik refleksi, invers/komposisi and nD per komponen generalization. R1 exercise 34 refers to volume/mixed dilations in R1 §7.1, already audited in 8.3 A and permukaan bola bukti completed in 9.1; exercises below integrate them. 
 
 ##### 4. Dot product
 
-For A,B same dimension:
+For A,B berdimensi sama:
 
 ```math
 A\cdot B=\sum_i a_i b_i.
 ```
 
-In 2D A=(3,−2),B=(4,5), dot=12−10=2. Dot product yields one scalar, not (12,−10), not a point. Positive, zero, negative possible; when A nonzero, self-dot positive. SP1 commutative; SP2 bilinear distribution over addition in both arguments; SP3 scalar factoring; SP4 positive definite ($A\cdot A\ge0$ with equality iff A=0). Buktikan dari real:
+In 2D A=(3,−2),B=(4,5), dot=12−10=2. Hasil kali titik yields one scalar, not (12,−10), not a titik. Positive, zero, negative mungkin; when A tak nol, self-dot positive. SP1 commutative; SP2 bilinear distribution over addition in both arguments; SP3 scalar factoring; SP4 positive definite ($A\cdot A\ge0$ with equality jika dan hanya jika A=0). Buktikan dari real:
 
 ```math
 A\cdot(B+C)=\sum a_i(b_i+c_i)=\sum a_ib_i+\sum a_ic_i,
@@ -47302,9 +47554,9 @@ A\cdot(B+C)=\sum a_i(b_i+c_i)=\sum a_ib_i+\sum a_ic_i,
 (tA)\cdot B=\sum(ta_i)b_i=t\sum a_ib_i=A\cdot(tB).
 ```
 
-SP1 follows commutative component-wise, SP4 sum squares nonnegative and if all zero then vector zero. This works in 2D, 3D, nD. Not claiming a full abstract inner product theory covered now.
+SP1 follows commutative per komponen, SP4 jumlah squares tak negatif and if semua zero then vector zero. This works in 2D, 3D, nD. Not claiming a full abstract dalam product theory covered now.
      
-Rumus $\|A\|^{2}=A\cdot A$; write $A^{2}$ as shorthand only if defined, not $A^{3}$ or $A\cdot B\cdot C$, which are type errors because A·B scalar, dot expects two vectors. However $(A\cdot B)C$ is scalar multiplication of C and valid. 
+Rumus $\|A\|^{2}=A\cdot A$; write $A^{2}$ as shorthand only if defined, not $A^{3}$ or $A\cdot B\cdot C$, which are type errors because A·B scalar, dot expects two vectors. However $(A\cdot B)C$ is scalar multiplication of C and sah. 
      
 Using SP1–SP3:
 
@@ -47320,53 +47572,79 @@ Using SP1–SP3:
 (A+B)\cdot(A-B)=\|A\|^{2}-\|B\|^{2}.
 ```
 
-Derivation first: distribute A over two terms and B over two terms; cross terms equal by commutativity. Second cross terms negative; third cancel. Therefore
+Derivation first: distribute A over two terms and B over two terms; cross terms equal by komutativitas. Second cross terms negative; third cancel. Therefore
 
 ```math
 \|A+B\|^{2}+\|A-B\|^{2}=2\|A\|^{2}+2\|B\|^{2}.
 ```
 
-This is parallelogram law for squared lengths: two diagonals are A+B and A−B (taking O as a corner), side lengths each duplicated. Also difference $\|A+B\|^{2}-\|A-B\|^{2}=4A\cdot B$. 
+This is jajargenjang law for kuadrat lengths: two diagonals are A+B and A−B (taking O as a pojok), sisi lengths setiap duplicated. Also selisih $\|A+B\|^{2}-\|A-B\|^{2}=4A\cdot B$. 
      
-Caution cancellation: A·B=A·C need not imply B=C. A=(1,0), B=(3,2), C=(3,−5), dot both3. If X⊥A algebraically, A·(B+X)=A·B, so infinitely many examples for nonzero A in 2D.
+Caution hukum pembatalan: A·B=A·C need not imply B=C. A=(1,0), B=(3,2), C=(3,−5), dot both3. If X⊥A algebraically, A·(B+X)=A·B, so infinitely many contoh for tak nol A in 2D.
 
 ##### 5. Orthogonality and geometrical meaning
 
 ![Dot product zero, equal diagonals and perpendicular directions](books/basic-math/geometry/assets/vector-orthogonal.svg)
 
-For two nonzero vectors A,B, rays OA and OB perpendicular iff A is on perpendicular bisector of endpoints B and −B, which is line through O perpendicular B (B≠0). By midpoint/sphere theorem, $d(A,B)=d(A,-B)$, i.e. $\|A-B\|=\|A+B\|$. Square both (nonnegative), expansion difference shows iff 4A·B=0 iff A·B=0. Conversely follows same steps. This does not assert zero vector defines a geometric ray; in algebra, 0 is orthogonal to every vector (0·A=0), but no direction, hence not a proper geometric perpendicular. 
+For two tak nol vectors A,B, sinar-sinar OA and OB tegak lurus jika dan hanya jika A is on mediatriks of titik-titik ujung B and −B, which is garis through O tegak lurus B (B≠0). By titik tengah/permukaan bola teorema, $d(A,B)=d(A,-B)$, i.e. $\|A-B\|=\|A+B\|$. Persegi both (tak negatif), expansion selisih shows jika dan hanya jika 4A·B=0 jika dan hanya jika A·B=0. Conversely follows sama steps. This does not assert zero vector defines a geometris sinar; in algebra, 0 is ortogonal to every vector (0·A=0), but no arah, hence not a proper geometris tegak lurus. 
      
-Given A=(a,b)≠0, B₀=(-b,a) perpendicular because dot −ab+ba=0 and $\|B_0\|=\|A\|$. All perpendiculars $tB_0$ real; if t=0 zero algebraic, t≠0 geometrical. To show completeness: if a≠0, condition au+bv=0 gives u=−bv/a, t=v/a; if a=0,b≠0 then v=0 and t=−u/b. 
+Given A=(a,b)≠0, B₀=(-b,a) tegak lurus because dot −ab+ba=0 and $\|B_0\|=\|A\|$. Semua perpendiculars $tB_0$ real; if t=0 zero aljabar, t≠0 geometrical. To show completeness: if a≠0, condition au+bv=0 gives u=−bv/a, t=v/a; if a=0,b≠0 then v=0 and t=−u/b. 
      
-For located vectors PQ and MN, perpendicular direction iff nonzero displacements dot0. Reversing endpoint order changes signs, doesn't affect dot-zero. Example P=(1,2),Q=(4,6), M=(−2,0),N=(2,−3), Q−P=(3,4),N−M=(4,−3), dot12−12=0; both norm5. To find all N at fixed M same-length and perpendicular PQ, use M±(-d_y,d_x) (two solutions if D≠0). For D=(3,4), M=(2,3), endpoints (−2,6) and (6,0). For different lengths k>0, multiply perpendicular unit direction by k. 
+Dua vektor yang berpangkal pada titik berbeda, yaitu $Q-P$ dan $N-M$, mempunyai arah tegak lurus jika kedua vektor tak nol dan hasil kali titiknya nol. Membalik urutan kedua ujung suatu vektor mengubah tandanya, tetapi tidak mengubah kesimpulan bahwa hasil kali titik nol.
+
+Contoh: $P=(1,2)$, $Q=(4,6)$, $M=(-2,0)$, $N=(2,-3)$. Vektor perpindahannya:
+
+```math
+Q-P=(3,4),\qquad N-M=(4,-3).
+```
+
+Keduanya bernorma 5, dan hasil kali titiknya
+
+```math
+(3,4)\cdot(4,-3)=12-12=0.
+```
+
+Untuk mencari semua titik $N$ dengan pangkal tetap $M$, panjang perpindahan sama dengan $D=(d_x,d_y)\ne0$, dan arah tegak lurus $D$, gunakan $M\pm(-d_y,d_x)$. Ada dua kemungkinan. Jika $D=(3,4)$ dan $M=(2,3)$, titik ujungnya $(-2,6)$ dan $(6,0)$. Jika panjang yang diminta adalah $k>0$, kalikan arah satuan tegak lurus dengan $k$.
      
-Algebraic closure: if A·B=A·C=0, then A·(B+C)=0. If A·B=0, A·(tB)=0 for every t; geometric ray issue if t=0 or B+C=0. Analytic Pythagoras: if A·B=0 then $\|A+B\|^{2}=\|A\|^{2}+\|B\|^{2}$, and converse by expansion. Orthogonal nonzero A,B linearly independent: if xA+yB=0, dot with A gives x‖A‖²=0 ⇒ x=0, dot with B gives y=0. This extends to finite mutually orthogonal nonzero vectors in any dimension. Definition independent means no nontrivial linear combo zero; full theory later. 
+Sifat-sifat aljabar berikut mengikuti distributivitas hasil kali titik.
+
+Jika $A\cdot B=A\cdot C=0$, maka $A\cdot(B+C)=0$. Jika $A\cdot B=0$, maka $A\cdot(tB)=0$ untuk semua skalar $t$. Namun, secara geometris kita tidak mendefinisikan sudut antara sinar dengan vektor nol. Jadi kasus $t=0$ atau $B+C=0$ memerlukan pembedaan.
+
+Pythagoras secara analitik:
+
+```math
+\|A+B\|^2=\|A\|^2+\|B\|^2\quad\Longleftrightarrow\quad A\cdot B=0,
+```
+
+yang diperoleh melalui ekspansi kuadrat norma.
+
+Sepasang vektor tak nol yang ortogonal juga bebas linear. Artinya, jika $xA+yB=0$, hasil kali titik persamaan itu dengan $A$ memberi $x\|A\|^2=0$, sehingga $x=0$. Dengan $B$, diperoleh $y=0$. Argumen yang sama berlaku untuk sejumlah berhingga vektor tak nol yang saling ortogonal dalam dimensi berapa pun. Teori bebas linear akan diperluas di aljabar linear.
 
 ##### 6. Projection onto direction
 
 ![Projection along line and residual](books/basic-math/geometry/assets/vector-projection.svg)
 
-Given A, B≠0, seek P=cB on line through origin with direction B such that A−P perpendicular B. Condition $(A-cB)\cdot B=0$ yields $A\cdot B=c(B\cdot B)$. SP4 implies denominator positive, hence unique
+Given A, B≠0, seek P=cB on garis through titik asal with arah B such that A−P tegak lurus B. Condition $(A-cB)\cdot B=0$ yields $A\cdot B=c(B\cdot B)$. SP4 implies penyebut positive, hence unique
 
 ```math
 c=\frac{A\cdot B}{B\cdot B},\qquad \operatorname{proj}_B A=cB.
 ```
 
-Check converse: chosen c satisfies dot-zero by substitution. Residual $E=A-cB$ orthogonal; decomposition A=P+E. For B=(2,1) and A=(3,4), dot10, B·B=5, c=2, P=(4,2), E=(−1,2), dot E·B=−2+2=0. c may negative if A projects toward opposite ray; e.g A=(−3,1), B=(2,0), c=−3/2, P=(−3,0), residual (0,1). c is coordinate **multiplier** relative B, source calls component; signed projected length = c‖B‖ = A·B/‖B‖, not always c. Projection vector direction is along line, signed. Actual magnitude $|c|\|B\|$. If B unit, coefficient equals signed length and dot A·B. If B zero, denominator0, no reference direction; projection onto zero subspace could define zero separately but formula not valid. 
+Check kebalikan: chosen c satisfies dot-zero by substitusi. Residual $E=A-cB$ ortogonal; decomposition A=P+E. For B=(2,1) and A=(3,4), dot10, B·B=5, c=2, P=(4,2), E=(−1,2), dot E·B=−2+2=0. c may negative if A projects toward berhadapan sinar; e.g A=(−3,1), B=(2,0), c=−3/2, P=(−3,0), residual (0,1). c is coordinate **multiplier** relatif B, source calls komponen; bertanda projected panjang = c‖B‖ = A·B/‖B‖, not selalu c. Projection vector arah is along garis, bertanda. Actual magnitude $|c|\|B\|$. If B unit, coefficient equals bertanda panjang and dot A·B. If B zero, denominator0, no reference arah; projection onto zero subspace could define zero separately but rumus not sah. 
      
-Basic axes E1,E2 unit, A·E1=a₁,A·E2=a₂, projections a₁E1,a₂E2. For 3D unit basis E₁,E₂,E₃ similarly. For A=(−2,5,1),B=(1,2,−1), dot=7, B²=6, c=7/6, P=(7/6,7/3,−7/6), E=(−19/6,8/3,13/6), dot E·B=−19/6+16/3−13/6=0. Norm and nearest point: for any other tB,
+Basic axes E1,E2 unit, A·E1=a₁,A·E2=a₂, projections a₁E1,a₂E2. For 3D unit basis E₁,E₂,E₃ similarly. For A=(−2,5,1),B=(1,2,−1), dot=7, B²=6, c=7/6, P=(7/6,7/3,−7/6), E=(−19/6,8/3,13/6), dot E·B=−19/6+16/3−13/6=0. Norm and titik terdekat: for any other tB,
 
 ```math
 A-tB=E+(c-t)B,\quad \|A-tB\|^{2}=\|E\|^{2}+(c-t)^2\|B\|^{2}.
 ```
 
-Thus P unique closest point to A on entire line. If projecting onto ray t≥0 and c<0, nearest point ray origin, not negative P; onto segment t∈[0,1], clamp c to interval. (Extension; distinguish geometric projection line vs closest constrained.) 
+Thus P unique closest titik to A on entire garis. If projecting onto sinar t≥0 and c<0, titik terdekat sinar titik asal, not negative P; onto segment t∈[0,1], clamp c to interval. (Extension; distinguish geometris projection garis vs closest constrained.) 
      
-Scale B by any k≠0: projection vector unchanged because coefficient relative kB becomes c/k. Signed projected length relative orientation flips when k<0, magnitudes same. A navigator or physical model can decompose wind velocity W along chosen nonzero course direction B and crosswind residual orthogonal; longitudinal component might oppose travel, do not assume it always pushes forward as in source drawing. Example W=(−3,4), desired direction B=(1,0), W_parallel=(−3,0), W_perp=(0,4). Headwind magnitude3, perpendicular magnitude4. This is vector decomposition, not physical proof about thrust.
+Skala B by any k≠0: projection vector unchanged because coefficient relatif kB becomes c/k. Bertanda projected panjang relatif orientation flips when k<0, magnitudes sama. A navigator or physical model can decompose wind velocity W along chosen tak nol course arah B and crosswind residual ortogonal; longitudinal komponen might oppose travel, do not assume it selalu pushes forward as in source drawing. Contoh W=(−3,4), desired arah B=(1,0), W_parallel=(−3,0), W_perp=(0,4). Headwind magnitude3, tegak lurus magnitude4. This is vector decomposition, not physical bukti about thrust.
 
 ##### 7. Latihan
 
-Tuliskan tiap komponen dan periksa denominator; jika istilah "tegak lurus" digunakan untuk arah, pastikan vektor bukan nol.
+Tuliskan tiap komponen dan periksa penyebut; jika istilah "tegak lurus" digunakan untuk arah, pastikan vektor bukan nol.
 1. Plot jika 2D, hitung A+B dan A−B untuk A=(1,3),B=(4,2).
 
 2. Hitung dot A=(1,3),B=(4,2), apakah ortogonal secara aljabar?
@@ -47437,47 +47715,47 @@ Tuliskan tiap komponen dan periksa denominator; jika istilah "tegak lurus" digun
 
 35. T_A(P) untuk P=(1,3), A=(4,2). Invers?
 
-36. Refleksi P=(1,3) terhadap Q=(4,2). Fixed point?
+36. Refleksi P=(1,3) terhadap Q=(4,2). Titik tetap?
 
 37. T_A(P) untuk P=(-2,5), A=(3,1). Invers?
 
-38. Refleksi P=(-2,5) terhadap Q=(3,1). Fixed point?
+38. Refleksi P=(-2,5) terhadap Q=(3,1). Titik tetap?
 
 39. T_A(P) untuk P=(3,-2), A=(-4,-3). Invers?
 
-40. Refleksi P=(3,-2) terhadap Q=(-4,-3). Fixed point?
+40. Refleksi P=(3,-2) terhadap Q=(-4,-3). Titik tetap?
 
 41. T_A(P) untuk P=(-3,-4), A=(2,5). Invers?
 
-42. Refleksi P=(-3,-4) terhadap Q=(2,5). Fixed point?
+42. Refleksi P=(-3,-4) terhadap Q=(2,5). Titik tetap?
 
 43. T_A(P) untuk P=(2,7), A=(2,1). Invers?
 
-44. Refleksi P=(2,7) terhadap Q=(2,1). Fixed point?
+44. Refleksi P=(2,7) terhadap Q=(2,1). Titik tetap?
 
 45. T_A(P) untuk P=(1,2), A=(2,4). Invers?
 
-46. Refleksi P=(1,2) terhadap Q=(2,4). Fixed point?
+46. Refleksi P=(1,2) terhadap Q=(2,4). Titik tetap?
 
 47. T_A(P) untuk P=(0,0), A=(3,2). Invers?
 
-48. Refleksi P=(0,0) terhadap Q=(3,2). Fixed point?
+48. Refleksi P=(0,0) terhadap Q=(3,2). Titik tetap?
 
-49. Konjugasi translation A=(3,-5) dengan dilatasi r=2 (r≠0; perkalian bila negatif). Translation akhir?
+49. Konjugasi translasi A=(3,-5) dengan dilatasi r=2 (r≠0; perkalian bila negatif). Translasi akhir?
 
-50. Konjugasi translation A=(4,2) dengan dilatasi r=-1 (r≠0; perkalian bila negatif). Translation akhir?
+50. Konjugasi translasi A=(4,2) dengan dilatasi r=-1 (r≠0; perkalian bila negatif). Translasi akhir?
 
-51. Konjugasi translation A=(-3,1) dengan dilatasi r=0.5 (r≠0; perkalian bila negatif). Translation akhir?
+51. Konjugasi translasi A=(-3,1) dengan dilatasi r=0.5 (r≠0; perkalian bila negatif). Translasi akhir?
 
-52. Konjugasi translation A=(1,2,3) dengan dilatasi r=4 (r≠0; perkalian bila negatif). Translation akhir?
+52. Konjugasi translasi A=(1,2,3) dengan dilatasi r=4 (r≠0; perkalian bila negatif). Translasi akhir?
 
-53. Circle center P=(1,3), radius4; translasi oleh A=(4,2), juga refleksi origin. Centers?
+53. Lingkaran pusat P=(1,3), radius4; translasi oleh A=(4,2), juga refleksi titik asal. Centers?
 
-54. Circle center P=(-2,5), radius4; translasi oleh A=(3,1), juga refleksi origin. Centers?
+54. Lingkaran pusat P=(-2,5), radius4; translasi oleh A=(3,1), juga refleksi titik asal. Centers?
 
-55. Circle center P=(3,-2), radius4; translasi oleh A=(-4,-3), juga refleksi origin. Centers?
+55. Lingkaran pusat P=(3,-2), radius4; translasi oleh A=(-4,-3), juga refleksi titik asal. Centers?
 
-56. Circle center P=(-3,-4), radius4; translasi oleh A=(2,5), juga refleksi origin. Centers?
+56. Lingkaran pusat P=(-3,-4), radius4; translasi oleh A=(2,5), juga refleksi titik asal. Centers?
 
 57. Cari norm A=(3,5) dan norm −A.
 
@@ -47499,37 +47777,37 @@ Tuliskan tiap komponen dan periksa denominator; jika istilah "tegak lurus" digun
 
 66. Cari norm A=(-4,0,2) dan norm −A.
 
-67. Untuk A=(1,3),B=(4,2), cari norm(A+B)², norm(A−B)² dan verifikasi identity difference.
+67. Untuk A=(1,3),B=(4,2), cari norm(A+B)², norm(A−B)² dan verifikasi identitas selisih.
 
-68. Untuk A=(-2,5),B=(3,1), cari norm(A+B)², norm(A−B)² dan verifikasi identity difference.
+68. Untuk A=(-2,5),B=(3,1), cari norm(A+B)², norm(A−B)² dan verifikasi identitas selisih.
 
-69. Untuk A=(3,-2),B=(-4,-3), cari norm(A+B)², norm(A−B)² dan verifikasi identity difference.
+69. Untuk A=(3,-2),B=(-4,-3), cari norm(A+B)², norm(A−B)² dan verifikasi identitas selisih.
 
-70. Untuk A=(-3,-4),B=(2,5), cari norm(A+B)², norm(A−B)² dan verifikasi identity difference.
+70. Untuk A=(-3,-4),B=(2,5), cari norm(A+B)², norm(A−B)² dan verifikasi identitas selisih.
 
-71. Untuk A=(2,7),B=(2,1), cari norm(A+B)², norm(A−B)² dan verifikasi identity difference.
+71. Untuk A=(2,7),B=(2,1), cari norm(A+B)², norm(A−B)² dan verifikasi identitas selisih.
 
-72. A=(3,4); cari dua vektor perpendicular same length; apakah perpendicular pada 2A juga?
+72. A=(3,4); cari dua vektor tegak lurus sama panjang; apakah tegak lurus pada 2A juga?
 
-73. A=(-2,5); cari dua vektor perpendicular same length; apakah perpendicular pada 2A juga?
+73. A=(-2,5); cari dua vektor tegak lurus sama panjang; apakah tegak lurus pada 2A juga?
 
-74. A=(0,8); cari dua vektor perpendicular same length; apakah perpendicular pada 2A juga?
+74. A=(0,8); cari dua vektor tegak lurus sama panjang; apakah tegak lurus pada 2A juga?
 
-75. A=(6,0); cari dua vektor perpendicular same length; apakah perpendicular pada 2A juga?
+75. A=(6,0); cari dua vektor tegak lurus sama panjang; apakah tegak lurus pada 2A juga?
 
-76. A=(-4,-3); cari dua vektor perpendicular same length; apakah perpendicular pada 2A juga?
+76. A=(-4,-3); cari dua vektor tegak lurus sama panjang; apakah tegak lurus pada 2A juga?
 
-77. A=(1,2); cari dua vektor perpendicular same length; apakah perpendicular pada 2A juga?
+77. A=(1,2); cari dua vektor tegak lurus sama panjang; apakah tegak lurus pada 2A juga?
 
-78. P=(1,3),Q=(4,7),M=(5,1). Cari dua N sehingga MN⊥PQ dan length equal.
+78. P=(1,3),Q=(4,7),M=(5,1). Cari dua N sehingga MN⊥PQ dan panjang equal.
 
-79. P=(2,1),Q=(6,2),M=(-3,4). Cari dua N sehingga MN⊥PQ dan length equal.
+79. P=(2,1),Q=(6,2),M=(-3,4). Cari dua N sehingga MN⊥PQ dan panjang equal.
 
-80. P=(-2,7),Q=(1,2),M=(3,-1). Cari dua N sehingga MN⊥PQ dan length equal.
+80. P=(-2,7),Q=(1,2),M=(3,-1). Cari dua N sehingga MN⊥PQ dan panjang equal.
 
-81. P=(4,4),Q=(4,8),M=(2,5). Cari dua N sehingga MN⊥PQ dan length equal.
+81. P=(4,4),Q=(4,8),M=(2,5). Cari dua N sehingga MN⊥PQ dan panjang equal.
 
-82. P=(1,2),Q=(5,2),M=(0,0). Cari dua N sehingga MN⊥PQ dan length equal.
+82. P=(1,2),Q=(5,2),M=(0,0). Cari dua N sehingga MN⊥PQ dan panjang equal.
 
 83. Uji PQ⊥MN: P=(1,2),Q=(4,6),M=(0,0),N=(4,-3).
 
@@ -47567,17 +47845,17 @@ Tuliskan tiap komponen dan periksa denominator; jika istilah "tegak lurus" digun
 
 100. Mengapa semua A+tB segaris? Kapan tidak?
 
-101. Vektor A,B collinear. Apakah hukum parallelogram gagal?
+101. Vektor A,B segaris. Apakah hukum jajargenjang gagal?
 
 102. Apa beda A−B dan B−A?
 
-103. Vektor velocity relative medium (60,80) dan medium ground (20,0). Resultant speed?
+103. Vektor velocity relatif medium (60,80) dan medium ground (20,0). Resultant speed?
 
-104. Buktikan translation isometry dan inverse.
+104. Buktikan translasi isometry dan invers.
 
 105. Buktikan T_A∘T_B=T_{A+B}.
 
-106. Buktikan R_Q=2Q−P dan inverse.
+106. Buktikan R_Q=2Q−P dan invers.
 
 107. Buktikan T_A∘R_O=R_{A/2}.
 
@@ -47587,43 +47865,43 @@ Tuliskan tiap komponen dan periksa denominator; jika istilah "tegak lurus" digun
 
 110. Buktikan R_O∘T_A∘R_O^{-1}=T_{−A}.
 
-111. Plot reflections Sx and Sy of (−2,7),(5,−3).
+111. Plot refleksi Sx and Sy of (−2,7),(5,−3).
 
 112. Buktikan Sx dan Sy isometry serta fixed sets.
 
-113. Translation T_A fixed points? Reflection R_Q?
+113. Translasi T_A titik-titik tetap? Refleksi R_Q?
 
-114. Buktikan translation circle/disc dari origin ke A dua arah.
+114. Buktikan translasi lingkaran/cakram dari titik asal ke A dua arah.
 
-115. Buktikan reflection R_Q of circle center P has center 2Q−P and unchanged radius.
+115. Buktikan refleksi R_Q of lingkaran pusat P has pusat 2Q−P and unchanged radius.
 
-116. Dalam 3D tunjukkan T_A dan R_Q isometry, compositions sama.
+116. Dalam 3D tunjukkan T_A dan R_Q isometry, komposisi sama.
 
-117. Sphere center C=(1,−2,3) radius4 reflected through Q=(−1,1,2). New center?
+117. Permukaan bola pusat C=(1,−2,3) radius4 reflected through Q=(−1,1,2). New pusat?
 
 118. Tuliskan A=(−3,5) via basis E1,E2 and plot A+2E1,A+3E2,A+2E1+3E2.
 
-119. Axis-aligned square lower-left A=(2,−1), side3, dilate2. Corners?
+119. Axis-terselaraskan persegi bawah-left A=(2,−1), side3, dilate2. Corners?
 
-120. Rectangle lower-left (−2,5), width4 height3, dilate3. Corners?
+120. Persegi panjang bawah-left (−2,5), width4 height3, dilate3. Corners?
 
 121. Buktikan normalized A/||A|| norm1.
 
-122. Mixed scale 2D (ax,by), 3D (ax,by,cz), factors?
+122. Mixed skala 2D (ax,by), 3D (ax,by,cz), factors?
 
 123. Prove SP1–4 in 2D and nD.
 
 124. Prove (A+B)² and (A+B)·(A−B).
 
-125. Buktikan dot cancellation tak berlaku dengan A nonzero.
+125. Buktikan dot hukum pembatalan tak berlaku dengan A tak nol.
 
 126. Jika A·X=0, apa A·(B+X)?
 
-127. Buktikan A·B=0 iff ||A+B||=||A−B||.
+127. Buktikan A·B=0 jika dan hanya jika ||A+B||=||A−B||.
 
-128. Buktikan geometric perpendicular iff algebraic for nonzero A,B.
+128. Buktikan geometris tegak lurus jika dan hanya jika aljabar for tak nol A,B.
 
-129. Zero vector dot every vector=0. Geometric perpendicular ray?
+129. Zero vector dot every vector=0. Geometris tegak lurus sinar?
 
 130. A⊥B and A⊥C, then A⊥B+C?
 
@@ -47631,39 +47909,39 @@ Tuliskan tiap komponen dan periksa denominator; jika istilah "tegak lurus" digun
 
 132. Buktikan analytic Pythagoras.
 
-133. Buktikan parallelogram identity.
+133. Buktikan jajargenjang identitas.
 
-134. Orthogonal A,B nonzero, xA+yB=0 implies?
+134. Ortogonal A,B tak nol, xA+yB=0 implies?
 
-135. Derive all perpendiculars to (a,b)≠0.
+135. Derive semua perpendiculars to (a,b)≠0.
 
-136. Buktikan projection formula.
+136. Buktikan projection rumus.
 
-137. Why c not always signed projected length?
+137. Why c not selalu bertanda projected panjang?
 
 138. Show projection onto kB unchanged vector k≠0.
 
-139. Buktikan projection nearest point.
+139. Buktikan projection titik terdekat.
 
-140. A projects line to c<0, nearest on ray t≥0?
+140. A projects garis to c<0, nearest on sinar t≥0?
 
-141. Wind W=(5,−3), desired B=(0,1). Along/cross components?
+141. Wind W=(5,−3), desired B=(0,1). Along/cross komponen?
 
 ##### 8. Evaluasi mandiri
 
-1. A=(1,3),B=(4,2); sum and dot?
+1. A=(1,3),B=(4,2); jumlah and dot?
 
-2. A=(-2,5),B=(3,1); sum and dot?
+2. A=(-2,5),B=(3,1); jumlah and dot?
 
-3. A=(3,-2),B=(-4,-3); sum and dot?
+3. A=(3,-2),B=(-4,-3); jumlah and dot?
 
-4. A=(-3,-4),B=(2,5); sum and dot?
+4. A=(-3,-4),B=(2,5); jumlah and dot?
 
-5. Cari perpendicular A=(4,7) length sama.
+5. Cari tegak lurus A=(4,7) panjang sama.
 
-6. Cari perpendicular A=(-3,5) length sama.
+6. Cari tegak lurus A=(-3,5) panjang sama.
 
-7. Cari perpendicular A=(0,4) length sama.
+7. Cari tegak lurus A=(0,4) panjang sama.
 
 8. A=(2,5),B=(3,1), projection?
 
@@ -47671,83 +47949,83 @@ Tuliskan tiap komponen dan periksa denominator; jika istilah "tegak lurus" digun
 
 10. A=(1,2),B=(0,0), projection?
 
-11. Buktikan distributivity scalar terhadap sum.
+11. Buktikan distributivity scalar terhadap jumlah.
 
-12. Vektor A+B parallelogram degenerate kapan?
+12. Vektor A+B jajargenjang degenerat kapan?
 
-13. Buktikan translation preserves d.
+13. Buktikan translasi preserves d.
 
-14. Reflection Q=(1,2), P=(5,−1), image dan fixed point?
+14. Refleksi Q=(1,2), P=(5,−1), citra dan titik tetap?
 
-15. Conjugate translation A=(2,−3) by scale factor3.
+15. Conjugate translasi A=(2,−3) by skala factor3.
 
 16. R_O∘T_A∘R_O^-1 dengan A=(2,4).
 
-17. Circle center (4,−1), reflect origin.
+17. Lingkaran pusat (4,−1), reflect titik asal.
 
-18. A nonzero, normalize A/||A||; norm?
+18. A tak nol, normalize A/||A||; norm?
 
 19. Buktikan SP3.
 
-20. Buktikan iff dot zero dan norm(A+B)=norm(A−B).
+20. Buktikan jika dan hanya jika dot zero dan norm(A+B)=norm(A−B).
 
-21. Dot zero bila salah satu vector zero; perpendicular rays?
+21. Dot zero bila salah satu vector zero; tegak lurus sinar-sinar?
 
-22. Buktikan parallelogram squared identity.
+22. Buktikan jajargenjang kuadrat identitas.
 
-23. Jika A⊥B nonzero dan xA+yB=0, apa x,y?
+23. Jika A⊥B tak nol dan xA+yB=0, apa x,y?
 
-24. Bedakan coefficient projection c dan signed projected length.
+24. Bedakan coefficient projection c dan bertanda projected panjang.
 
-25. Buktikan projection residual orthogonal.
+25. Buktikan projection residual ortogonal.
 
 ##### 9. Pembahasan latihan
 
-1. $(5,5)$, $(-3,1)$. O,A,A+B,B urutan parallelogram jumlah bila tidak degenerat; O,B,A,A−B urutan selisih.
+1. $(5,5)$, $(-3,1)$. O,A,A+B,B urutan jajargenjang jumlah bila tidak degenerat; O,B,A,A−B urutan selisih.
 
 2. $A\cdot B=10$. Tidak secara aljabar.
 
-3. $(1,6)$, $(-5,4)$. O,A,A+B,B urutan parallelogram jumlah bila tidak degenerat; O,B,A,A−B urutan selisih.
+3. $(1,6)$, $(-5,4)$. O,A,A+B,B urutan jajargenjang jumlah bila tidak degenerat; O,B,A,A−B urutan selisih.
 
 4. $A\cdot B=-1$. Tidak secara aljabar.
 
-5. $(-1,-5)$, $(7,1)$. O,A,A+B,B urutan parallelogram jumlah bila tidak degenerat; O,B,A,A−B urutan selisih.
+5. $(-1,-5)$, $(7,1)$. O,A,A+B,B urutan jajargenjang jumlah bila tidak degenerat; O,B,A,A−B urutan selisih.
 
 6. $A\cdot B=-6$. Tidak secara aljabar.
 
-7. $(-1,1)$, $(-5,-9)$. O,A,A+B,B urutan parallelogram jumlah bila tidak degenerat; O,B,A,A−B urutan selisih.
+7. $(-1,1)$, $(-5,-9)$. O,A,A+B,B urutan jajargenjang jumlah bila tidak degenerat; O,B,A,A−B urutan selisih.
 
 8. $A\cdot B=-26$. Tidak secara aljabar.
 
-9. $(4,8)$, $(0,6)$. O,A,A+B,B urutan parallelogram jumlah bila tidak degenerat; O,B,A,A−B urutan selisih.
+9. $(4,8)$, $(0,6)$. O,A,A+B,B urutan jajargenjang jumlah bila tidak degenerat; O,B,A,A−B urutan selisih.
 
 10. $A\cdot B=11$. Tidak secara aljabar.
 
-11. $(3,6)$, $(-1,-2)$. O,A,A+B,B urutan parallelogram jumlah bila tidak degenerat; O,B,A,A−B urutan selisih.
+11. $(3,6)$, $(-1,-2)$. O,A,A+B,B urutan jajargenjang jumlah bila tidak degenerat; O,B,A,A−B urutan selisih.
 
 12. $A\cdot B=10$. Tidak secara aljabar.
 
-13. $(3,2)$, $(-3,-2)$. O,A,A+B,B urutan parallelogram jumlah bila tidak degenerat; O,B,A,A−B urutan selisih.
+13. $(3,2)$, $(-3,-2)$. O,A,A+B,B urutan jajargenjang jumlah bila tidak degenerat; O,B,A,A−B urutan selisih.
 
 14. $A\cdot B=0$. Ortogonal secara aljabar.
 
-15. $(2,5)$, $(8,-7)$. O,A,A+B,B urutan parallelogram jumlah bila tidak degenerat; O,B,A,A−B urutan selisih.
+15. $(2,5)$, $(8,-7)$. O,A,A+B,B urutan jajargenjang jumlah bila tidak degenerat; O,B,A,A−B urutan selisih.
 
 16. $A\cdot B=-21$. Tidak secara aljabar.
 
-17. $(0,-10)$, $(4,0)$. O,A,A+B,B urutan parallelogram jumlah bila tidak degenerat; O,B,A,A−B urutan selisih.
+17. $(0,-10)$, $(4,0)$. O,A,A+B,B urutan jajargenjang jumlah bila tidak degenerat; O,B,A,A−B urutan selisih.
 
 18. $A\cdot B=21$. Tidak secara aljabar.
 
-19. $(-7,1)$, $(-5,5)$. O,A,A+B,B urutan parallelogram jumlah bila tidak degenerat; O,B,A,A−B urutan selisih.
+19. $(-7,1)$, $(-5,5)$. O,A,A+B,B urutan jajargenjang jumlah bila tidak degenerat; O,B,A,A−B urutan selisih.
 
 20. $A\cdot B=0$. Ortogonal secara aljabar.
 
-21. $(5,0,9)$, $(1,2,-1)$. O,A,A+B,B urutan parallelogram jumlah bila tidak degenerat; O,B,A,A−B urutan selisih.
+21. $(5,0,9)$, $(1,2,-1)$. O,A,A+B,B urutan jajargenjang jumlah bila tidak degenerat; O,B,A,A−B urutan selisih.
 
 22. $A\cdot B=25$. Tidak secara aljabar.
 
-23. $(4,3,-2)$, $(-4,1,-4)$. O,A,A+B,B urutan parallelogram jumlah bila tidak degenerat; O,B,A,A−B urutan selisih.
+23. $(4,3,-2)$, $(-4,1,-4)$. O,A,A+B,B urutan jajargenjang jumlah bila tidak degenerat; O,B,A,A−B urutan selisih.
 
 24. $A\cdot B=-1$. Tidak secara aljabar.
 
@@ -47771,31 +48049,31 @@ Tuliskan tiap komponen dan periksa denominator; jika istilah "tegak lurus" digun
 
 34. $(-2,5)$; $(0,6)$; $(3,7.5)$; $(6,9)$. Segaris dengan arah B≠0.
 
-35. $(5,5)$; inverse $T_{(-4,-2)}$.
+35. $(5,5)$; invers $T_{(-4,-2)}$.
 
 36. $2Q-P=(7,1)$, fixed hanya Q.
 
-37. $(1,6)$; inverse $T_{(-3,-1)}$.
+37. $(1,6)$; invers $T_{(-3,-1)}$.
 
 38. $2Q-P=(8,-3)$, fixed hanya Q.
 
-39. $(-1,-5)$; inverse $T_{(4,3)}$.
+39. $(-1,-5)$; invers $T_{(4,3)}$.
 
 40. $2Q-P=(-11,-4)$, fixed hanya Q.
 
-41. $(-1,1)$; inverse $T_{(-2,-5)}$.
+41. $(-1,1)$; invers $T_{(-2,-5)}$.
 
 42. $2Q-P=(7,14)$, fixed hanya Q.
 
-43. $(4,8)$; inverse $T_{(-2,-1)}$.
+43. $(4,8)$; invers $T_{(-2,-1)}$.
 
 44. $2Q-P=(2,-5)$, fixed hanya Q.
 
-45. $(3,6)$; inverse $T_{(-2,-4)}$.
+45. $(3,6)$; invers $T_{(-2,-4)}$.
 
 46. $2Q-P=(3,6)$, fixed hanya Q.
 
-47. $(3,2)$; inverse $T_{(-3,-2)}$.
+47. $(3,2)$; invers $T_{(-3,-2)}$.
 
 48. $2Q-P=(6,4)$, fixed hanya Q.
 
@@ -47807,13 +48085,13 @@ Tuliskan tiap komponen dan periksa denominator; jika istilah "tegak lurus" digun
 
 52. $T_{rA}=T_{(4,8,12)}$.
 
-53. Translation center $(5,5)$, reflection center $(-1,-3)$, radius4 tetap.
+53. Translasi pusat $(5,5)$, refleksi pusat $(-1,-3)$, radius4 tetap.
 
-54. Translation center $(1,6)$, reflection center $(2,-5)$, radius4 tetap.
+54. Translasi pusat $(1,6)$, refleksi pusat $(2,-5)$, radius4 tetap.
 
-55. Translation center $(-1,-5)$, reflection center $(-3,2)$, radius4 tetap.
+55. Translasi pusat $(-1,-5)$, refleksi pusat $(-3,2)$, radius4 tetap.
 
-56. Translation center $(-1,1)$, reflection center $(3,4)$, radius4 tetap.
+56. Translasi pusat $(-1,1)$, refleksi pusat $(3,4)$, radius4 tetap.
 
 57. $\|A\|=\|-A\|=\sqrt{34}$.
 
@@ -47835,15 +48113,15 @@ Tuliskan tiap komponen dan periksa denominator; jika istilah "tegak lurus" digun
 
 66. $\|A\|=\|-A\|=2\sqrt{5}$.
 
-67. $50$, $10$; difference $40=4(10)$.
+67. $50$, $10$; selisih $40=4(10)$.
 
-68. $37$, $41$; difference $-4=4(-1)$.
+68. $37$, $41$; selisih $-4=4(-1)$.
 
-69. $26$, $50$; difference $-24=4(-6)$.
+69. $26$, $50$; selisih $-24=4(-6)$.
 
-70. $2$, $106$; difference $-104=4(-26)$.
+70. $2$, $106$; selisih $-104=4(-26)$.
 
-71. $80$, $36$; difference $44=4(11)$.
+71. $80$, $36$; selisih $44=4(11)$.
 
 72. $(-4,3)$ dan $(4,-3)$, norms equal, dot0. Yes, dot terhadap 2A=2dot(A,B)=0.
 
@@ -47891,11 +48169,11 @@ Tuliskan tiap komponen dan periksa denominator; jika istilah "tegak lurus" digun
 
 94. $c=0, P=(0,0), E=(0,0)$; $E\cdot B=0$.
 
-95. B=0, formula undefined.
+95. B=0, rumus undefined.
 
 96. $c=\frac{1}{6}, P=(\frac{1}{3},\frac{1}{6},\frac{-1}{6}), E=(\frac{2}{3},\frac{11}{6},\frac{19}{6})$; $E\cdot B=0$.
 
-97. Setiap komponen diwarisi dari associative/commutative addition, 0, dan inverse bilangan real; misal aᵢ+(bᵢ+cᵢ)=(aᵢ+bᵢ)+cᵢ.
+97. Setiap komponen diwarisi dari associative/commutative addition, 0, dan invers bilangan real; misal aᵢ+(bᵢ+cᵢ)=(aᵢ+bᵢ)+cᵢ.
 
 98. Per komponen gunakan (r+s)aᵢ=raᵢ+saᵢ; r(aᵢ+bᵢ)=raᵢ+rbᵢ; r(saᵢ)=(rs)aᵢ.
 
@@ -47903,17 +48181,17 @@ Tuliskan tiap komponen dan periksa denominator; jika istilah "tegak lurus" digun
 
 100. B≠0: parameter garis. Jika B=0 semua A, bukan garis.
 
-101. Identity A+B valid, hanya bangun degenerate.
+101. Identitas A+B sah, hanya bangun degenerat.
 
 102. Perpindahan B ke A vs A ke B, negatif satu sama lain.
 
 103. (80,80), norm80√2; satuan speed bukan force.
 
-104. Difference (P+A)−(Q+A)=P−Q. Inverse T_{−A} dua arah.
+104. Selisih (P+A)−(Q+A)=P−Q. Invers T_{−A} dua arah.
 
 105. P→P+B→P+B+A.
 
-106. P=Q+A; reflection Q−A=2Q−P; apply twice →P.
+106. P=Q+A; refleksi Q−A=2Q−P; apply twice →P.
 
 107. P→−P→A−P=2(A/2)−P.
 
@@ -47925,17 +48203,17 @@ Tuliskan tiap komponen dan periksa denominator; jika istilah "tegak lurus" digun
 
 111. Sx: (−2,−7),(5,3). Sy: (2,7),(−5,−3).
 
-112. Squared differences unchanged. Sx fixed iff y=0; Sy iff x=0.
+112. Kuadrat differences unchanged. Sx fixed jika dan hanya jika y=0; Sy jika dan hanya jika x=0.
 
-113. T_A all jika A=0, none jika A≠0. R_Q only Q.
+113. T_A semua jika A=0, none jika A≠0. R_Q only Q.
 
-114. Y=X+A, norm(Y−A)=normX. Converse X=Y−A. Equality r circle, inequality ≤r disc.
+114. Y=X+A, norm(Y−A)=normX. Kebalikan X=Y−A. Equality r lingkaran, inequality ≤r cakram.
 
-115. R_Q preserves distance; inverse itself gives both inclusion.
+115. R_Q preserves jarak; invers itself gives both inklusi.
 
-116. Same difference algebra with three coordinates; same inverse and composition.
+116. Sama selisih algebra with three coordinates; sama invers and komposisi.
 
-117. 2Q−C=(−3,4,1), radius4; ball same.
+117. 2Q−C=(−3,4,1), radius4; bola sama.
 
 118. A=−3E1+5E2; (−1,5),(−3,8),(−1,8).
 
@@ -47945,9 +48223,9 @@ Tuliskan tiap komponen dan periksa denominator; jika istilah "tegak lurus" digun
 
 121. Absolute factor1/||A||, product1, A≠0.
 
-122. ab,abc untuk positive factors, proof grid in 8.3 A and 9.1.
+122. ab,abc untuk positive factors, bukti grid in 8.3 A and 9.1.
 
-123. Componentwise commutativity/distributivity/scalar factoring. Sum squares nonnegative, zero iff each0.
+123. Per komponen komutativitas/distributivity/scalar factoring. Jumlah squares tak negatif, zero jika dan hanya jika each0.
 
 124. Distribute four terms and use SP1; cross terms add for first, cancel for second.
 
@@ -47955,35 +48233,35 @@ Tuliskan tiap komponen dan periksa denominator; jika istilah "tegak lurus" digun
 
 126. A·B+A·X=A·B.
 
-127. Squares difference4A·B; norm nonnegative.
+127. Squares difference4A·B; norm tak negatif.
 
-128. A lies on mediator of B,−B iff equidistant; equal norms sum/difference; expansion gives dot0.
+128. A lies on mediator of B,−B jika dan hanya jika berjarak sama; equal norms jumlah/selisih; expansion gives dot0.
 
-129. No ray defined; orthogonal algebraically only.
+129. No sinar defined; ortogonal algebraically only.
 
-130. Dot linear, equals0; resultant zero only algebraic relation.
+130. Dot linear, equals0; resultant zero only aljabar relation.
 
-131. A·cB=c A·B=0, geometric only if cB nonzero.
+131. A·cB=c A·B=0, geometris only if cB tak nol.
 
-132. Expand norm(A+B)²=S+2dot, dot0 gives sum squares.
+132. Expand norm(A+B)²=S+2dot, dot0 gives jumlah squares.
 
-133. Add squared expansions; cross terms cancel, diagonal squares twice sum side squared.
+133. Add kuadrat expansions; cross terms cancel, diagonal squares twice jumlah sisi kuadrat.
 
 134. Dot with A then B: x||A||²=0,y||B||²=0, so x=y=0.
 
 135. Condition au+bv=0, solve one coordinate; solutions t(−b,a).
 
-136. (A−cB)·B=0, solve c=A·B/(B·B), den positive iff B≠0, substitute.
+136. (A−cB)·B=0, solve c=A·B/(B·B), den positive jika dan hanya jika B≠0, substitusikan.
 
-137. If B not unit, c multiplies B; signed length c||B||. If unit, equal.
+137. If B not unit, c multiplies B; bertanda panjang c||B||. If unit, equal.
 
-138. Coefficient becomes c/k; output same cB.
+138. Coefficient becomes c/k; keluaran sama cB.
 
-139. Residual E orthogonal B, norm(A−tB)²=||E||²+(c−t)²||B||², minimum at c.
+139. Residual E ortogonal B, norm(A−tB)²=||E||²+(c−t)²||B||², minimum at c.
 
-140. Origin via minimizing square; constrained projection differs.
+140. Titik asal via minimizing persegi; constrained projection differs.
 
-141. (0,−3), (5,0), signed length−3, headwind.
+141. (0,−3), (5,0), bertanda panjang−3, headwind.
 
 ##### 10. Pembahasan evaluasi
 
@@ -48009,9 +48287,9 @@ Tuliskan tiap komponen dan periksa denominator; jika istilah "tegak lurus" digun
 
 11. Per coordinate r(aᵢ+bᵢ)=raᵢ+rbᵢ.
 
-12. A,B collinear atau salah satu nol.
+12. A,B segaris atau salah satu nol.
 
-13. Difference after adding same vector unchanged.
+13. Selisih after adding sama vector unchanged.
 
 14. (−3,5), fixed Q.
 
@@ -48019,27 +48297,27 @@ Tuliskan tiap komponen dan periksa denominator; jika istilah "tegak lurus" digun
 
 16. T_{(−2,−4)}.
 
-17. Center (−4,1), radius unchanged.
+17. Pusat (−4,1), radius unchanged.
 
 18. 1.
 
 19. (cA)·B=∑caᵢbᵢ=c∑aᵢbᵢ.
 
-20. Difference squared 4dot; nonnegative norms.
+20. Selisih kuadrat 4dot; tak negatif norms.
 
-21. Tidak proper, zero vector no ray.
+21. Tidak proper, zero vector no sinar.
 
-22. Expand norm sum and difference; cross terms cancel.
+22. Expand norm jumlah and selisih; cross terms cancel.
 
 23. Keduanya 0 dengan dot terhadap A dan B.
 
-24. c=(A·B)/||B||²; signed length c||B||.
+24. c=(A·B)/||B||²; bertanda panjang c||B||.
 
-25. Substitute c into (A−cB)·B, result A·B−A·B=0.
+25. Substitusikan c into (A−cB)·B, result A·B−A·B=0.
 
 ##### 11. Gerbang penguasaan
 
-Target 20/25, benar soal arah, zero vector, cancellation, inverse dan projection. R8 §§10.1–10.4 dan R1 §9.2 seluruh halaman dan latihan dibaca, termasuk tiga-dimensional exercise akhir. R8 §§10.5–10.7 dan R1 §§10.3–10.4 tetap terbuka sampai naskah garis/bidang dan latihan lengkap tersedia.
+Sasaran 20/25, benar soal arah, zero vector, hukum pembatalan, invers dan projection. R8 §§10.1–10.4 dan R1 §9.2 seluruh halaman dan latihan dibaca, termasuk tiga-dimensional exercise akhir. R8 §§10.5–10.7 dan R1 §§10.3–10.4 tetap terbuka sampai naskah garis/bidang dan latihan lengkap tersedia.
 
 #### Bab 9.2 B — Garis parametrik, persamaan normal dan bidang 3D
 
@@ -48049,18 +48327,18 @@ Target 20/25, benar soal arah, zero vector, cancellation, inverse dan projection
 
 | Istilah | Asal | Definisi dan status |
 |---|---|---|
-| Sejajar (*parallel*) | Yunani *para* (di samping), *allēlōn* (satu sama lain). | Untuk arah nonzero, salah satu kelipatan nonzero lainnya; untuk garis bidang dapat juga berimpit sesuai konvensi R1/R8. |
+| Sejajar (*sejajar*) | Yunani *para* (di samping), *semuaēlōn* (satu sama lain). | Untuk arah tak nol, salah satu kelipatan tak nol lainnya; untuk garis bidang dapat juga berimpit sesuai konvensi R1/R8. |
 | Parametrik | *Parameter*, Yunani *para*, *metron*. | Bentuk yang memberi setiap titik dengan nilai t dari domain. |
 | Intersep | Latin *intercipere*, memotong. | Perpotongan dengan sumbu/axis yang ditentukan. |
 | Determinan | Latin *determinare*, membatasi/menentukan. | Untuk dua vektor 2D, ad−bc mengukur apakah keduanya saling kelipatan. |
-| Normal | Latin *norma*, siku tukang. | Vektor nonzero perpendicular arah garis atau seluruh arah suatu bidang. |
+| Normal | Latin *norma*, siku tukang. | Vektor tak nol tegak lurus arah garis atau seluruh arah suatu bidang. |
 | Persamaan implisit | Latin *implicare*, melipat bersama. | Persamaan yang menggambarkan himpunan solusi tanpa parameter eksplisit. |
-| Bidang | Dalam bahasa Inggris *plane*, Latin *planus*, datar. | Di ruang R³, himpunan titik yang memenuhi satu linear equation nondegenerate. |
+| Bidang | Dalam bahasa Inggris *bidang*, Latin *planus*, datar. | Di ruang R³, himpunan titik yang memenuhi satu linear persamaan tidak degenerat. |
 | Hyperplane | Yunani *hyper*, di atas/melebihi. | Generalisasi bidang dari satu syarat linear dalam n-dimensi. |
 
-Dua displacement nonzero A,B sejajar iff A=cB untuk scalar c≠0; c>0 sama arah, c<0 berlawanan. Jika A=cB maka B=A/c, relasi symmetric. Jika B=dC, A=cdC, sehingga transitive. Untuk located vectors PQ,MN, bandingkan Q−P dan N−M. Definisi tidak berubah jika endpoint dibalik, sebab hanya mengganti tanda faktor. Jika salah satu displacement nol, tidak memiliki arah; relasi sejajar geometris bukan didefinisikan melalui “0 selalu kelipatan”. 
+Dua displacement tak nol A,B sejajar jika dan hanya jika A=cB untuk scalar c≠0; c>0 sama arah, c<0 berlawanan. Jika A=cB maka B=A/c, relasi symmetric. Jika B=dC, A=cdC, sehingga transitive. Untuk located vectors PQ,MN, bandingkan Q−P dan N−M. Definisi tidak berubah jika titik ujung dibalik, sebab hanya mengganti tanda faktor. Jika salah satu displacement nol, tidak memiliki arah; relasi sejajar geometris bukan didefinisikan melalui “0 selalu kelipatan”. 
 
-Untuk A=(a,b), B=(c,d) nonzero, $A\parallel B$ iff $ad-bc=0$. A=λB langsung memberi $\lambda cd-\lambda dc=0$. Converse: jika c≠0, λ=a/c, dari ad=bc diperoleh b=λd; jika c=0 dan d≠0, ad=0 memaksa a=0, λ=b/d. Karena A≠0, λ≠0. Jangan gunakan pembagian c ketika c=0. Determinant zero condition ini tepat untuk arah nonzero, bukan klaim sudut 0 dalam segala kasus. Di R³, perlu cek semua minor pairs atau scalar multiple komponen, tidak hanya satu ad−bc.
+Untuk A=(a,b), B=(c,d) tak nol, $A\parallel B$ jika dan hanya jika $ad-bc=0$. A=λB langsung memberi $\lambda cd-\lambda dc=0$. Kebalikan: jika c≠0, λ=a/c, dari ad=bc diperoleh b=λd; jika c=0 dan d≠0, ad=0 memaksa a=0, λ=b/d. Karena A≠0, λ≠0. Jangan gunakan pembagian c ketika c=0. Determinan zero condition ini tepat untuk arah tak nol, bukan klaim sudut 0 dalam segala kasus. Di R³, perlu cek semua minor pairs atau scalar multiple komponen, tidak hanya satu ad−bc.
 
 ![Parameter garis dan normal](books/basic-math/geometry/assets/parametric-normal.svg)
 
@@ -48070,53 +48348,53 @@ Garis analitik melalui P dengan arah A≠0:
 L(P,A)=\{P+tA:t\in\mathbb R\}.
 ```
 
-Jika P=(p,q),A=(a,b), koordinat $x(t)=p+ta,y(t)=q+tb$. Pada origin, P=O; garis melalui titik lain ialah translation dari garis origin. t boleh negatif, nol positif; untuk ray t≥0, untuk segment menuju P+A, t∈[0,1]. Jika diberikan P,Q berbeda, pilih A=Q−P. 
+Jika P=(p,q),A=(a,b), koordinat $x(t)=p+ta,y(t)=q+tb$. Pada titik asal, P=O; garis melalui titik lain ialah translasi dari garis titik asal. t boleh negatif, nol positif; untuk sinar t≥0, untuk segment menuju P+A, t∈[0,1]. Jika diberikan P,Q berbeda, pilih A=Q−P. 
      
-Ganti A dengan cA (c≠0) menghasilkan garis sama karena s=ct memetakan seluruh real bijektif, tetapi parameter berbeda. Jika pangkal P' berada pada garis, P'=P+t₀A, maka $P'+sA=P+(s+t₀)A$, garis sama. Jika arah berbeda yang bukan scalar multiple, dua garis tidak parallel. Di 2D, dua garis dengan arah parallel bisa berimpit jika titik salah satu berada di lainnya, atau tidak berpotongan. Di 3D, dua garis tak parallel belum tentu berpotongan (skew), jadi theorem bidang jangan diterapkan blindly.
+Ganti A dengan cA (c≠0) menghasilkan garis sama karena s=ct memetakan seluruh real bijektif, tetapi parameter berbeda. Jika pangkal P' berada pada garis, P'=P+t₀A, maka $P'+sA=P+(s+t₀)A$, garis sama. Jika arah berbeda yang bukan scalar multiple, dua garis tidak sejajar. Di 2D, dua garis dengan arah sejajar bisa berimpit jika titik salah satu berada di lainnya, atau tidak berpotongan. Di 3D, dua garis tak sejajar belum tentu berpotongan (miring), jadi teorema bidang jangan diterapkan blindly.
      
 Contoh A=(1,−5),P=(−3,4), parameter $x=-3+t,y=4-5t$; t=1 gives (−2,−1). R1 hlm.238 salah konsistensi arah (1,−5) dan (1,−1); jika dipilih (1,−1) modelnya garis lain. Tetapkan arah pertama dan hitung sesuai definisi. 
 
-Jika model partikel velocity A (unit panjang/waktu) mulai di P at time0, posisi $P+tA$. Speed $\|A\|$ unit panjang/waktu. cA>0 memperbesar speed faktor c, menelusuri global line yang sama; arah berlawanan bila c<0. Tetapi jika hanya waktu masa depan t≥0, jalur fisik hanya ray dan c<0 menghasilkan ray lain. c=0 benda diam, bukan garis. Untuk time-varying velocity, linear parameter model tidak berlaku.
+Jika model partikel velocity A (unit panjang/waktu) mulai di P at time0, posisi $P+tA$. Speed $\|A\|$ unit panjang/waktu. cA>0 memperbesar speed faktor c, menelusuri global garis yang sama; arah berlawanan bila c<0. Tetapi jika hanya waktu masa depan t≥0, jalur fisik hanya sinar dan c<0 menghasilkan sinar lain. c=0 benda diam, bukan garis. Untuk time-varying velocity, linear parameter model tidak berlaku.
 
 ##### 2. Intersep dan perpotongan
 
-Untuk garis P+tA, x-axis y=0. Jika b≠0, t=−q/b dan x=p−aq/b. Jika b=0,q=0, garis itu x-axis (seluruh garis intersect), bukan satu titik; jika b=0,q≠0, tidak berpotongan. Analog y-axis: a≠0 memberi t=−p/a dan y=q−bp/a. Kalau a=0,p=0, coincide y-axis; kalau a=0,p≠0, tidak memotong y-axis. 
+Untuk garis P+tA, x-axis y=0. Jika b≠0, t=−q/b dan x=p−aq/b. Jika b=0,q=0, garis itu x-axis (seluruh garis berpotongan), bukan satu titik; jika b=0,q≠0, tidak berpotongan. Analog y-axis: a≠0 memberi t=−p/a dan y=q−bp/a. Kalau a=0,p=0, coincide y-axis; kalau a=0,p≠0, tidak memotong y-axis. 
      
-Contoh P=(2,1),Q=(−1,5), A=(−3,4). At y=0: t=−1/4, x=11/4. At x=0: t=2/3, y=11/3. Dua intersep berbeda cukup untuk sketsa garis. Jika origin menjadi satu-satunya intersep kedua sumbu pada garis nonaxis, pilih t berbeda untuk titik kedua. 
+Contoh P=(2,1),Q=(−1,5), A=(−3,4). At y=0: t=−1/4, x=11/4. At x=0: t=2/3, y=11/3. Dua intersep berbeda cukup untuk sketsa garis. Jika titik asal menjadi satu-satunya intersep kedua sumbu pada garis nonaxis, pilih t berbeda untuk titik kedua. 
      
-Dua garis $P+tA$ dan $Q+sB$ berpotongan iff ada t,s real memenuhi
+Dua garis $P+tA$ dan $Q+sB$ berpotongan jika dan hanya jika ada t,s real memenuhi
 
 ```math
 ta-sc=q_x-p_x,\quad tb-sd=q_y-p_y
 ```
 
-where A=(a,b),B=(c,d); koefisien matriks determinant $bc-ad$. Jika A dan B tidak parallel, ad−bc≠0, sistem punya solusi unik (Bab 4.5 tentang eliminasi); jadi intersection exactly one in plane. Jika determinant nol: either none or same line; uji apakah Q−P kelipatan A. Bukti korespondensi: setiap solusi parameter menghasilkan titik bersama; setiap titik bersama punya parameter di masing-masing garis. 
+dengan A=(a,b),B=(c,d); koefisien matriks determinan $bc-ad$. Jika A dan B tidak sejajar, ad−bc≠0, sistem punya solusi unik (Bab 4.5 tentang eliminasi); jadi perpotongan exactly one in bidang. Jika determinan nol: either none or sama garis; uji apakah Q−P kelipatan A. Bukti korespondensi: setiap solusi parameter menghasilkan titik bersama; setiap titik bersama punya parameter di masing-masing garis. 
      
-Contoh L₁=(0,2)+t(2,1), L₂=(5,0)+s(−1,2). Persamaan 2t+s=5, t−2s=−2. Dari s=5−2t, substitusi t−10+4t=−2, 5t=8 sehingga t=8/5, s=9/5. Titik (16/5,18/5) pada kedua garis. Untuk model dua partikel yang mulai pada t=s=0 dan velocity A,B, intersection path belum menjamin encounter: perlu t=s≥0 (dan unit waktu sama), sementara contoh ini t≠s. Jika parameter salah satu negatif, intersection berada pada extension sebelum waktu awal. Gunakan istilah "potensial perpotongan lintasan", bukan collision pasti; soal sumber 7–10 diadaptasi menjadi particle geometry abstrak.
+Contoh L₁=(0,2)+t(2,1), L₂=(5,0)+s(−1,2). Persamaan 2t+s=5, t−2s=−2. Dari s=5−2t, substitusi t−10+4t=−2, 5t=8 sehingga t=8/5, s=9/5. Titik (16/5,18/5) pada kedua garis. Untuk model dua partikel yang mulai pada t=s=0 dan velocity A,B, perpotongan path belum menjamin encounter: perlu t=s≥0 (dan unit waktu sama), sementara contoh ini t≠s. Jika parameter salah satu negatif, perpotongan berada pada extension sebelum waktu awal. Gunakan istilah "potensial perpotongan lintasan", bukan collision pasti; soal sumber 7–10 diadaptasi menjadi particle geometry abstrak.
 
 ##### 3. Garis dan circle
 
 ![Sekan, tangent dan external line](books/basic-math/geometry/assets/line-circle-intersections.svg)
 
-Untuk circle center C, radius r>0, line P+tA, A≠0. Substitute into $d(P+tA,C)^2=r^{2}$. Definisikan $U=P-C$. Expand dot product:
+Untuk lingkaran pusat C, radius r>0, garis P+tA, A≠0. Substitusikan into $d(P+tA,C)^2=r^{2}$. Definisikan $U=P-C$. Expand hasil kali titik:
 
 ```math
 \|A\|^{2}t^{2}+2(U\cdot A)t+\|U\|^{2}-r^{2}=0.
 ```
 
-Leading coefficient positive. Discriminant 
+Koefisien utama positive. Diskriminan 
 
 ```math
 \Delta=4[(U\cdot A)^2-\|A\|^{2}(\|U\|^{2}-r^{2})].
 ```
 
-Jika positif ada dua real t distinct ⇒ dua titik; nol satu t ⇒ tangent; negatif tidak ada intersection. Parameter formula:
+Jika positif ada dua real t distinct ⇒ dua titik; nol satu t ⇒ garis singgung; negatif tidak ada perpotongan. Parameter rumus:
 
 ```math
 t=\frac{-U\cdot A\pm\sqrt{(U\cdot A)^2+\|A\|^{2}(r^{2}-\|U\|^{2})}}{\|A\|^{2}}.
 ```
 
-Setelah mendapatkan t, substitute back untuk titik. Jangan menukar akar t dengan koordinat x hanya jika a=1,p=0. Jika P di dalam disk, $\|U\|\le r$, radicand nonnegative, jadi setidaknya satu intersection. P interior strict ⇒ radicand>0 ⇒ dua. P on boundary gives one known t=0; jika U·A=0 juga t=0 double, tangent, jika not0 second point. Ini bukti R1 soal18, termasuk semua boundary branches dan center arbitrary. 
+Setelah mendapatkan t, substitusikan back untuk titik. Jangan menukar akar t dengan koordinat x hanya jika a=1,p=0. Jika P di dalam cakram, $\|U\|\le r$, radikan tak negatif, jadi setidaknya satu perpotongan. P interior strict ⇒ radikan>0 ⇒ dua. P on batas gives one known t=0; jika U·A=0 juga t=0 double, garis singgung, jika not0 second titik. Ini bukti R1 soal18, termasuk semua batas branches dan pusat sembarang. 
      
 Jarak minimum dari C ke garis (norm residual projection U onto A) juga mengklasifikasi: 
 
@@ -48124,81 +48402,95 @@ Jarak minimum dari C ke garis (norm residual projection U onto A) juga mengklasi
 d_\perp^2=\|U\|^{2}-(U\cdot A)^2/\|A\|^{2},
 ```
 
-karena dari P closest parameter −(U·A)/‖A‖². Radicand $=\|A\|^{2}(r^{2}-d_\perp^{2})$. Jika $d_\perp>r$, garis tidak memotong lingkaran. Jika $d_\perp=r$, garis menyinggung lingkaran. Jika $d_\perp<r$, ada dua titik potong. Dua cara: equation algebraic quadratic dan bukti geometric nearest point; konsisten. 
+karena dari P closest parameter −(U·A)/‖A‖². Radikan $=\|A\|^{2}(r^{2}-d_\perp^{2})$. Jika $d_\perp>r$, garis tidak berpotongan dengan lingkaran. Jika $d_\perp=r$, garis menyinggung lingkaran. Jika $d_\perp<r$, ada dua titik potong. Dua cara — persamaan kuadrat aljabar dan bukti geometri dengan titik terdekat — memberikan hasil yang sama. 
 
-**Contoh 1.** Circle origin r=5, line (−4,3)+t(2,0). Substitute (−4+2t)²+9=25 ⇒ (−4+2t)²=16 ⇒ t=0,4; points (−4,3),(4,3). 
+**Contoh 1.** Lingkaran titik asal r=5, garis (−4,3)+t(2,0). Substitusikan (−4+2t)²+9=25 ⇒ (−4+2t)²=16 ⇒ t=0,4; titik-titik (−4,3),(4,3). 
      
-**Contoh 2.** Circle center (2,−1), r=1, line (0,0)+t(1,0). Substitute (t−2)²+1=1⇒t=2, tangent (2,0).
+**Contoh 2.** Lingkaran pusat (2,−1), r=1, garis (0,0)+t(1,0). Substitusikan (t−2)²+1=1⇒t=2, garis singgung (2,0).
      
-**Contoh 3.** Circle origin r=2, line (−5,0)+t(1,1), expanded $2t^{2}-10t+21=0$, discriminant100−168=−68, no real t. 
+**Contoh 3.** Lingkaran titik asal r=2, garis (−5,0)+t(1,1), expanded $2t^{2}-10t+21=0$, discriminant100−168=−68, no real t. 
      
-**Koreksi R1 p242.** Untuk line (−1,2)+t(3,−4), circle r=2 center O, expansion $25t^{2}-22t+1=0$ memang benar; roots $\frac{22\pm\sqrt{384}}{50}=\frac{11\pm4\sqrt6}{25}$. Sumber lanjut salah mengganti 22 menjadi14 dan constant11 menjadi7. Cek dengan formula quadratic atau product roots=1/25 dan sum=22/25. Points $( -1+3t,2-4t)$ evaluated on correct roots; not reconstruct wrong example.
+**Koreksi R1 p242.** Untuk garis (−1,2)+t(3,−4), lingkaran r=2 pusat O, expansion $25t^{2}-22t+1=0$ memang benar; roots $\frac{22\pm\sqrt{384}}{50}=\frac{11\pm4\sqrt6}{25}$. Sumber lanjut salah mengganti 22 menjadi14 dan constant11 menjadi7. Cek dengan rumus quadratic atau product roots=1/25 dan jumlah=22/25. Titik-titik $( -1+3t,2-4t)$ evaluated on correct roots; not reconstruct wrong contoh.
      
 ##### 4. Ordinary equation untuk garis
 
-Normal vector N=(a,b)≠0, titik base P=(p,q). Himpunan X=(x,y) yang memenuhi $(X-P)\cdot N=0$
+Normal vector N=(a,b)≠0, titik alas P=(p,q). Himpunan X=(x,y) yang memenuhi $(X-P)\cdot N=0$
 
 ```math
 ax+by=ap+bq=c.
 ```
 
-Jika X=P, displacement zero (kesetaraan aljabar sah), titik base termasuk garis; jika X≠P, displacement geometric perpendicular. Direction untuk garis adalah D=(-b,a) (atau negative) karena dot=0. **Bukti dua arah**: semua P+tD memenuhi persamaan, sebab dot(D,N)=0. Sebaliknya jika (X-P)·N=0, general solution perpendicular dari 9.2 A memberi X-P=tD. Jadi equality of sets, bukan hanya satu implication. 
+Jika X=P, displacement zero (kesetaraan aljabar sah), titik alas termasuk garis; jika X≠P, displacement geometris tegak lurus. Arah untuk garis adalah D=(-b,a) (atau negative) karena dot=0. **Bukti dua arah**: semua P+tD memenuhi persamaan, sebab dot(D,N)=0. Sebaliknya jika (X-P)·N=0, general solution tegak lurus dari 9.2 A memberi X-P=tD. Jadi equality of sets, bukan hanya satu implication. 
      
-Dari parametric $P=(p,q),D=(u,v)\ne0$, pilih normal $N=(v,-u)$, ordinary equation:
+Dari parametric $P=(p,q),D=(u,v)\ne0$, pilih normal $N=(v,-u)$, ordinary persamaan:
 
 ```math
 v x-u y=vp-uq.
 ```
 
-Ini sama dengan menghilangkan parameter dari x=p+tu,y=q+tv melalui multiplikasi v dan −u. Jika salah satu komponen direction zero, metode tetap sah. Sebaliknya dari ax+by=c dengan (a,b)≠(0,0), jika b≠0 ambil P=(0,c/b), jika b=0 ambil P=(c/a,0), direction (-b,a). Jika a=b=0, persamaan 0=c memberi seluruh plane jika c=0 atau empty jika c≠0, bukan garis. R1 p247 menuliskan bentuk umum tanpa syarat ini; syarat perlu. 
+Ini sama dengan menghilangkan parameter dari x=p+tu,y=q+tv melalui multiplikasi v dan −u. Jika salah satu komponen arah zero, metode tetap sah. Sebaliknya dari ax+by=c dengan (a,b)≠(0,0), jika b≠0 ambil P=(0,c/b), jika b=0 ambil P=(c/a,0), arah (-b,a). Jika a=b=0, persamaan 0=c memberi seluruh bidang jika c=0 atau empty jika c≠0, bukan garis. R1 p247 menuliskan bentuk umum tanpa syarat ini; syarat perlu. 
      
-Contoh P=(1,−2),D=(3,4). N=(4,−3), c=4+6=10, line $4x-3y=10$. Dari equation to slope: y=(4/3)x−10/3, direction ratio 4/3. Beda direction dan normal: direction sejajar line, normal perpendicular line; tidak interchangeable. 
+Contoh P=(1,−2),D=(3,4). N=(4,−3), c=4+6=10, garis $4x-3y=10$. Dari persamaan to slope: y=(4/3)x−10/3, arah rasio 4/3. Beda arah dan normal: arah sejajar garis, normal tegak lurus garis; tidak interchangeable. 
      
-Contoh P=(2,5), N=(−3,7), equation −3x+7y=29. R8 p313 menulis koefisien 7; pemeriksaan visual dan substitusi P memberi −6+35=29. Contoh equation 5x−7y=9: jika x=2, −7y=−1 ⇒ y=1/7 (positive), verify 10−1=9. R8 p314 penulisan sign harus dihasilkan oleh aljabar ini.
+Contoh P=(2,5), N=(−3,7), persamaan −3x+7y=29. R8 p313 menulis koefisien 7; pemeriksaan visual dan substitusi P memberi −6+35=29. Contoh persamaan 5x−7y=9: jika x=2, −7y=−1 ⇒ y=1/7 (positive), verify 10−1=9. R8 p314 penulisan tanda harus dihasilkan oleh aljabar ini.
 
 ###### 4.1 Line–line perpendicular
 
-Garis N·X=c and M·X=d ordinary equations nondegenerate. Direction masing-masing (-n_y,n_x), (-m_y,m_x). Dot directions equal N·M (expand components), maka lines perpendicular iff N·M=0. Parallel iff normals parallel nonzero; if ratios all terms including c match then coincide. Example L1 normal(2,3), L2 normal(−3,2), dot0, perpendicular. Normal(2,3),(4,6), parallel.
+Garis N·X=c and M·X=d ordinary persamaan tidak degenerat. Arah masing-masing (-n_y,n_x), (-m_y,m_x). Dot directions equal N·M (expand komponen), maka garis-garis tegak lurus jika dan hanya jika N·M=0. Sejajar jika dan hanya jika normals sejajar tak nol; if ratios semua terms including c match then coincide. Contoh L1 normal(2,3), L2 normal(−3,2), dot0, tegak lurus. Normal(2,3),(4,6), sejajar.
      
-Untuk kedua garis bentuk y=m₁x+b₁, y=m₂x+b₂, normal $(m_1,-1),(m_2,-1)$, dot $m_1m_2+1$. Jadi perpendicular iff $m_1m_2=-1$. Vertical lines tidak punya slope finite, sehingga jangan mengalikan "∞" dengan zero. Garis x=a vertical dengan normal(1,0) perpendicular horizontal y=b dengan normal(0,1). Dua vertical parallel, dan dua horizontal parallel. 
+Untuk kedua garis bentuk y=m₁x+b₁, y=m₂x+b₂, normal $(m_1,-1),(m_2,-1)$, dot $m_1m_2+1$. Jadi tegak lurus jika dan hanya jika $m_1m_2=-1$. Vertical garis-garis tidak punya slope berhingga, sehingga jangan mengalikan "∞" dengan zero. Garis x=a vertical dengan normal(1,0) tegak lurus horizontal y=b dengan normal(0,1). Dua vertical sejajar, dan dua horizontal sejajar. 
      
-Menemukan garis melalui P perpendicular segment QR: ambil N=R−Q (if Q≠R), equation N·X=N·P. Untuk garis melalui P sejajar segment QR, direction D=R−Q, normal rotation D. Example Q=(−1,2), R=(4,0), P=(3,2); perpendicular line normal(5,−2) gives $5x-2y=11$, parallel line normal(−2,−5) gives $2x+5y=16$.
+Menemukan garis melalui P tegak lurus segment QR: ambil N=R−Q (if Q≠R), persamaan N·X=N·P. Untuk garis melalui P sejajar segment QR, arah D=R−Q, normal rotasi D. Contoh Q=(−1,2), R=(4,0), P=(3,2); tegak lurus garis normal(5,−2) gives $5x-2y=11$, sejajar garis normal(−2,−5) gives $2x+5y=16$.
      
 ##### 5. 3D dan nD: dot, norm, proyeksi
 
-R8 §10.6 meminta mengulangi semua SP1–SP4 dan identitas di dimensi lebih tinggi. Untuk A=(a₁,a₂,a₃), B=(b₁,b₂,b₃), dot $\sum_{i=1}^3a_ib_i$, addition, scalar multiply per component; norm √(A·A), d(A,B)=‖A−B‖. Perkalian skalar commute distributive: $(tA)\cdot B=t(A\cdot B)$, karena setiap term linear. Contoh A=(3,−1,4), B=(−2,5,3), dot=1. $\|A\|=\sqrt{26}$, d²=25+36+1=62, distance√62. Projection coefficient A·B/B·B=1/38, projection=(−2/38,5/38,3/38).
+R8 §10.6 meminta mengulangi semua SP1–SP4 dan identitas di dimensi lebih tinggi. Untuk A=(a₁,a₂,a₃), B=(b₁,b₂,b₃), dot $\sum_{i=1}^3a_ib_i$, addition, scalar multiply per komponen; norm √(A·A), d(A,B)=‖A−B‖. Perkalian skalar komutatif distributive: $(tA)\cdot B=t(A\cdot B)$, karena setiap term linear. Contoh A=(3,−1,4), B=(−2,5,3), dot=1. $\|A\|=\sqrt{26}$, d²=25+36+1=62, jarak√62. Projection coefficient A·B/B·B=1/38, projection=(−2/38,5/38,3/38).
      
-Orthogonality algebraic A·B=0; for nonzero vectors located with same origin, geometric right angle in their spanning plane, even though ambient space 3D. Equal norms sum/diff theorem, Pythagoras, parallelogram, bilinearity, noncancellation and closure on perpendiculars all follow from SP properties that do not depend on dimensions. Example noncancellation in 3D A=(1,0,0),B=(3,2,1),C=(3,7,4), dots same despite difference. Three nonzero mutually orthogonal A,B,C independent: if xA+yB+zC=0, dot each gives x‖A‖²=0, y‖B‖²=0, z‖C‖²=0. For basis units E1,E2,E3, A·Ei=aᵢ. In R⁴ example A=(1,−2,3,4), B=(2,1,−4,5), dot2−2−12+20=8. For n, formulas exactly sum n terms, proofs SP1–4 same. 
+Secara aljabar, dua vektor ortogonal jika $A\cdot B=0$. Untuk dua vektor tak nol yang berpangkal sama, ini berarti sudut siku-siku pada bidang yang direntang keduanya, termasuk ketika ruang sekitarnya berdimensi tiga.
+
+Teorema tentang norma jumlah dan selisih, Pythagoras, jajargenjang, bilinearitas, ketertutupan pada himpunan vektor tegak lurus, dan batas hukum pembatalan mengikuti sifat hasil kali titik yang tidak bergantung pada dimensi.
+
+Contoh kegagalan pembatalan di ruang tiga dimensi: $A=(1,0,0)$, $B=(3,2,1)$, dan $C=(3,7,4)$. Walaupun $B\ne C$, berlaku $A\cdot B=A\cdot C=3$.
+
+Tiga vektor tak nol yang saling ortogonal $A,B,C$ bebas linear. Jika $xA+yB+zC=0$, ambil hasil kali titik dengan masing-masing vektor:
+
+```math
+x\|A\|^2=0,\quad y\|B\|^2=0,\quad z\|C\|^2=0.
+```
+
+Norma kuadrat masing-masing positif, sehingga $x=y=z=0$.
+
+Untuk basis satuan $E_1,E_2,E_3$, hasil kali titik $A\cdot E_i$ adalah komponen $a_i$. Dalam $\mathbb R^4$, misalnya $A=(1,-2,3,4)$ dan $B=(2,1,-4,5)$ memberi hasil kali titik $2-2-12+20=8$. Dalam dimensi $n$, definisinya tetap jumlah $n$ hasil kali komponen, dan bukti sifat dasarnya sama.
      
-Projection onto nonzero B: $c=(A\cdot B)/(B\cdot B), cB$ and residual dot0. In R³, perpendicular subspace to B is a plane through origin, rather than a line as 2D. Example A=(4,−2,1), B=(2,1,−1), dot=5, B²=6, projection=(5/3,5/6,−5/6), residual=(7/3,−17/6,11/6); dot=14/3−17/6−11/6=0. Norm A=√21, distance A−B=(2,−3,2), norm√17. Normalized A/√21 length1. 
+Projection onto tak nol B: $c=(A\cdot B)/(B\cdot B), cB$ and residual dot0. In R³, tegak lurus subspace to B is a bidang through titik asal, rather than a garis as 2D. Contoh A=(4,−2,1), B=(2,1,−1), dot=5, B²=6, projection=(5/3,5/6,−5/6), residual=(7/3,−17/6,11/6); dot=14/3−17/6−11/6=0. Norm A=√21, jarak A−B=(2,−3,2), norm√17. Normalized A/√21 length1. 
 
 ##### 6. Plane as one normal equation in R³
 
 ![Line direction and 3D plane normal](books/basic-math/geometry/assets/plane-normal.svg)
 
-Plane through P=(p,q,r) with nonzero normal N=(a,b,c):
+Bidang through P=(p,q,r) with tak nol normal N=(a,b,c):
 
 ```math
 \Pi=\{X:(X-P)\cdot N=0\},\quad ax+by+cz=ap+bq+cr.
 ```
 
-By geometric interpretation, every displacement P→X in plane is perpendicular N. Algebraically this is one linear constraint and two free coordinates: if c≠0, $z=(K-ax-by)/c$ with K=N·P. Parameter form
+By geometris interpretation, every displacement P→X in bidang is tegak lurus N. Algebraically this is one linear kendala and two free coordinates: if c≠0, $z=(K-ax-by)/c$ with K=N·P. Parameter form
 
 ```math
 X=(0,0,K/c)+u(1,0,-a/c)+v(0,1,-b/c).
 ```
 
-Both direction vectors perpendicular N and independent (first coordinate identifies u, second v), so every solution belongs to this plane. If c=0, pick a or b nonzero instead; no division by zero. If N=0, $0=K$ gives entire space if K=0, else empty, not a plane. 
+Both arah vectors tegak lurus N and independent (first coordinate identifies u, second v), so every solution belongs to this bidang. If c=0, pick a or b tak nol instead; no pembagian by zero. If N=0, $0=K$ gives entire space if K=0, else empty, not a bidang. 
      
-Example P=(−2,1,4), N=(3,−1,2), K=−6−1+8=1, equation 3x−y+2z=1. Test P:1. Another solution (0,−1,0), and (1,2,0). 
+Contoh P=(−2,1,4), N=(3,−1,2), K=−6−1+8=1, persamaan 3x−y+2z=1. Test P:1. Another solution (0,−1,0), and (1,2,0). 
      
-Two planes (nonzero normals) perpendicular iff normals dot0 (angle dihedral as angle between normals up to supplement). Example N=(2,3,1), M=(1,−2,4), dot2−6+4=0, hence planes perpendicular regardless constants. To see geometry, pick direction intersection $D\ne0$ both perpendicular normals (when normals not parallel); in a plane normal to D, normals N,M lie in that plane and lines representing cross sections perpendicular those normals. Angle cross sections equals normal angle. In the perpendicular case both 90. Existence of D follows from solving two homogeneous equations in three components with independent rows (or cross product in later vector theory), no cross product formula required here. If normals parallel, planes parallel or coincide (test constants). 
+Two planes (tak nol normals) tegak lurus jika dan hanya jika normals dot0 (sudut dihedral as sudut between normals up to supplement). Contoh N=(2,3,1), M=(1,−2,4), dot2−6+4=0, hence planes tegak lurus regardless constants. To see geometry, pick arah perpotongan $D\ne0$ both tegak lurus normals (when normals not sejajar); in a bidang normal to D, normals N,M lie in that bidang and garis-garis representing cross sections tegak lurus those normals. Sudut cross sections equals normal sudut. In the tegak lurus case both 90. Keberadaan of D follows from solving two homogeneous persamaan in three komponen with independent rows (or hasil kali silang in later vector theory), no hasil kali silang rumus required here. If normals sejajar, planes sejajar or coincide (test constants). 
      
-Geometric line in R³ cannot be defined by one normal equation (unless additional constraints); one equation defines plane. Line defined parametrically P+tD with D≠0. A pair of nonparallel planes intersects along line, subject to linear-system consistency (nonparallel normals give rank2 and solution). For illustration consider x+y+z=3 and x−y=1. Set y=t, then x=t+1,z=2−2t. Line $X=(1,0,2)+t(1,1,-2)$. 
+Geometris garis in R³ cannot be defined by one normal persamaan (unless additional constraints); one persamaan defines bidang. Garis defined parametrically P+tD with D≠0. A pair of nonparallel planes intersects along garis, subject to linear-system consistency (nonparallel normals give rank2 and solution). For illustration consider x+y+z=3 and x−y=1. Set y=t, then x=t+1,z=2−2t. Garis $X=(1,0,2)+t(1,1,-2)$. 
      
-Line-plane intersection extension: plug P+tD into plane N·X=K, $t(N\cdot D)=K-N\cdot P$. If N·D≠0 unique t; if N·D=0 and K=N·P all t (line in plane); if N·D=0 but K≠N·P no intersection. Example P=(0,1,2),D=(1,2,-1), plane x+y+z=7, denominator2, initial sum3, t=2, point (2,5,0). 
+Garis-bidang perpotongan extension: plug P+tD into bidang N·X=K, $t(N\cdot D)=K-N\cdot P$. If N·D≠0 unique t; if N·D=0 and K=N·P semua t (garis in bidang); if N·D=0 but K≠N·P no perpotongan. Contoh P=(0,1,2),D=(1,2,-1), bidang x+y+z=7, denominator2, initial sum3, t=2, titik (2,5,0). 
      
-Distance from point X to plane (extension): project displacement X−P onto N (normal), magnitude $|(X-P)\cdot N|/\|N\|=|N\cdot X-K|/\|N\|$. Orthogonal residual lies in plane by dot0; minimum via Pythagoras as for line projection. Similarly distance from point to ordinary line in R² $|ax+by-c|/\sqrt{a^{2}+b^{2}}$. Do not use where N=0. 
+Jarak from titik X to bidang (extension): project displacement X−P onto N (normal), magnitude $|(X-P)\cdot N|/\|N\|=|N\cdot X-K|/\|N\|$. Ortogonal residual lies in bidang by dot0; minimum via Pythagoras as for garis projection. Similarly jarak from titik to ordinary garis in R² $|ax+by-c|/\sqrt{a^{2}+b^{2}}$. Do not use dengan N=0. 
 
 ##### 7. Latihan
 
@@ -48324,7 +48616,7 @@ Gunakan beragam tanda, kasus degenerat, dan parameter yang benar. Jangan mengang
 118. Potong garis (3, 2, 3)+t(1, 1, -1) dengan bidang 1x+1y+1z=7.
 119. Potong garis (4, 0, 3)+t(1, -1, -1) dengan bidang 1x+1y+1z=8.
 120. Potong garis (5, 1, 3)+t(1, 0, -1) dengan bidang 1x+1y+1z=9.
-121. Buktikan determinan nol iff kedua vektor nonzero sejajar.
+121. Buktikan determinan nol jika dan hanya jika kedua vektor tak nol sejajar.
 122. Buktikan dua garis nonsejajar mempunyai tepat satu titik bersama.
 123. Buktikan garis lewat titik dalam cakram berjari-jari r>0 memotong batasnya.
 124. Apakah intersep sumbu x dapat berupa satu garis?
@@ -48332,15 +48624,15 @@ Gunakan beragam tanda, kasus degenerat, dan parameter yang benar. Jangan mengang
 126. Tunjukkan |A+B|² dan |A−B|² memberi hukum jajargenjang.
 127. Untuk |A+B|=|A−B|, buktikan A·B=0.
 128. Buktikan |A·B|≤|A||B| dari proyeksi.
-129. Jika A,B,C nonzero dan saling orthogonal, xA+yB+zC=0, apa koefisiennya?
+129. Jika A,B,C tak nol dan saling ortogonal, xA+yB+zC=0, apa koefisiennya?
 130. Jika A=(a,b,c), apa A·e1,A·e2,A·e3?
-131. Definisikan dot product di R4 dan sifat SP1–4.
+131. Definisikan hasil kali titik di R4 dan sifat SP1–4.
 132. Buktikan sifat SP di R^n.
 133. Apakah 0x+0y+0z=0 bidang?
 134. Mengapa normal yang proporsional belum cukup untuk memastikan dua bidang sama?
 135. Apakah garis berbentuk P+tD termasuk titik P−D?
 136. Apakah perpindahan dua partikel yang bertemu pada satu koordinat selalu berarti pertemuan serentak?
-137. Tunjukkan proyeksi tidak bergantung pada skala normal nonzero.
+137. Tunjukkan proyeksi tidak bergantung pada skala normal tak nol.
 
 ##### 8. Kunci latihan dan pembahasan
 
@@ -48464,18 +48756,18 @@ Gunakan beragam tanda, kasus degenerat, dan parameter yang benar. Jangan mengang
 118. t=-1, X=(2, 1, 4).
 119. t=-1, X=(3, 1, 4).
 120. semua titik.
-121. Jika B=kA maka determinan nol. Sebaliknya pilih koordinat A yang nonzero, pakai determinan nol untuk menunjukkan B=kA; k≠0.
+121. Jika B=kA maka determinan nol. Sebaliknya pilih koordinat A yang tak nol, pakai determinan nol untuk menunjukkan B=kA; k≠0.
 122. Sistem tD-uE=Q-P memiliki determinan tak nol, sehingga solusi unik, dan satu titik tersebut ada.
 123. Untuk W=P-C, |W|²≤r², diskriminan/4=(W·D)²+|D|²(r²-|W|²)≥0. Semua akar memberi titik batas.
 124. Ya, garis y=0 berimpit dengan sumbu; jika paralel tak berimpit tidak ada.
 125. Distribusi dan simetri membatalkan suku campuran; hasil |A|²−|B|².
 126. Jumlah kedua norma kuadrat =2|A|²+2|B|², karena suku campuran berlawanan.
-127. Kuadratkan, ekspansi dan kurangi: 4A·B=0. Untuk arah geometris keduanya nonzero.
-128. B nonzero: |A−cB|²=|A|²−(A·B)²/|B|²≥0; B=0 langsung.
+127. Kuadratkan, ekspansi dan kurangi: 4A·B=0. Untuk arah geometris keduanya tak nol.
+128. B tak nol: |A−cB|²=|A|²−(A·B)²/|B|²≥0; B=0 langsung.
 129. Dot dengan A memberi x|A|²=0, sehingga x=0; analog y=z=0.
 130. a,b,c, karena basis unit hanya satu koordinat 1.
-131. Dot=sum a_i b_i; simetri, distributif, homogen, positif definit mengikuti masing-masing sifat bilangan real.
-132. Setiap identitas SP1–3 berlaku per komponen, lalu jumlahkan. SP4: sum a_i²≥0, nol iff setiap a_i=0.
+131. Dot=jumlah a_i b_i; simetri, distributif, homogen, positif definit mengikuti masing-masing sifat bilangan real.
+132. Setiap identitas SP1–3 berlaku per komponen, lalu jumlahkan. SP4: jumlah a_i²≥0, nol jika dan hanya jika setiap a_i=0.
 133. Bukan, seluruh R³. Jika konstanta tidak nol, himpunan kosong.
 134. Konstanta harus mengalami faktor proporsional yang sama; jika tidak bidang sejajar berbeda.
 135. Ya, t=−1. Pada sinar t≥0 titik tersebut tidak masuk.
@@ -48484,7 +48776,7 @@ Gunakan beragam tanda, kasus degenerat, dan parameter yang benar. Jangan mengang
 
 ##### 9. Evaluasi mandiri
 
-Kerjakan tanpa melihat kunci. Bedakan representasi, operasi, dan kondisi eksistensi. Target 20/25; soal bukti harus menuliskan alasan.
+Kerjakan tanpa melihat kunci. Bedakan representasi, operasi, dan kondisi eksistensi. Sasaran 20/25; soal bukti harus menuliskan alasan.
 
 1. Parametrik dari (3,−1) ke (−1,7); uji apakah (1,3) ada.
 2. Intersep dari (2,−4)+t(1,2).
@@ -48495,7 +48787,7 @@ Kerjakan tanpa melihat kunci. Bedakan representasi, operasi, dan kondisi eksiste
 7. Bandingkan dua lintasan melalui (0,0) arah (1,2), dan melalui (2,2) arah (−1,0).
 8. Ubah (−2,1)+t(3,5) ke persamaan biasa.
 9. Persamaan garis melalui (1,4) normal (−2,3).
-10. Apakah garis 2x+y=5 dan −x+2y=8 perpendicular?
+10. Apakah garis 2x+y=5 dan −x+2y=8 tegak lurus?
 11. Garis horizontal dan vertikal apakah tegak lurus walau slope vertikal tak terdefinisi?
 12. Potong garis (0,2)+t(1,0) dengan x²+y²=4.
 13. Potong garis (0,4)+t(1,0) dengan x²+y²=9.
@@ -48507,7 +48799,7 @@ Kerjakan tanpa melihat kunci. Bedakan representasi, operasi, dan kondisi eksiste
 19. Buktikan |A+B|²=|A|²+|B|² jika A·B=0 di R4.
 20. Apakah tiga vektor unit standar R³ bebas linear?
 21. Bidang melalui (1,2,3) normal (2,−1,4).
-22. Tentukan apakah bidang x+y−z=1 dan x−y=4 perpendicular.
+22. Tentukan apakah bidang x+y−z=1 dan x−y=4 tegak lurus.
 23. Apakah 2x−4y+6z=8 dan x−2y+3z=5 sama?
 24. Potong P=(1,2,0), D=(1,1,−1) dengan x+y+z=6.
 25. Jarak (2,3,−1) ke bidang x+2y+2z=0.
@@ -48540,7 +48832,7 @@ Kerjakan tanpa melihat kunci. Bedakan representasi, operasi, dan kondisi eksiste
 24. P dot N=3,D dot N=1,t=3, titik (4,5,−3).
 25. |2+6−2|/√9=2.
 
-**Audit:** R8 §§10.5–10.7 meliputi normal, konversi koordinat, perpendicularity, SP1–4 di R³/Rⁿ, proyeksi, norma/jarak, kebebasan tiga vektor orthogonal, basis koordinat, persamaan bidang dan normal pasangan bidang. R1 §§10.3–10.4 mencakup parallel iff determinan nol, garis parametrik, intersep kedua sumbu, perpotongan lintasan, lingkaran berpusat sembarang dan bukti cakram, serta ekuivalensi persamaan biasa. Sumber p238 dan p242 diuji secara aljabar; koreksi ditulis eksplisit. Semua soal latihan dan evaluasi merupakan contoh baru; tidak menyalin kumpulan soal sumber.
+**Audit:** R8 §§10.5–10.7 meliputi normal, konversi koordinat, perpendicularity, SP1–4 di R³/Rⁿ, proyeksi, norma/jarak, kebebasan tiga vektor ortogonal, basis koordinat, persamaan bidang dan normal pasangan bidang. R1 §§10.3–10.4 mencakup sejajar jika dan hanya jika determinan nol, garis parametrik, intersep kedua sumbu, perpotongan lintasan, lingkaran berpusat sembarang dan bukti cakram, serta ekuivalensi persamaan biasa. Sumber p238 dan p242 diuji secara aljabar; koreksi ditulis eksplisit. Semua soal latihan dan evaluasi merupakan contoh baru; tidak menyalin kumpulan soal sumber.
 
 #### Bab 10.1 — Transformasi, simetri, refleksi, rotasi dan translasi
 
@@ -48553,14 +48845,14 @@ Pada bab geometri awal kita mempertanyakan bentuk satu segitiga: berapa sudut, a
 | Istilah | Etimologi | Arti dan landasan |
 |---|---|---|
 | Transformasi | Latin *trans-* (melintasi), *formare* (membentuk). | Aturan yang memetakan objek/titik ke objek/titik lain. Definisi, tidak menjanjikan jarak tetap. |
-| Pemetaan (*mapping*) | Kiasan peta: setiap lokasi diberi representasi. | Fungsi yang memasangkan setiap input tepat satu output. |
-| Citra (*image*) | Latin *imago*, rupa/citra. | Nilai dari pemetaan pada titik atau himpunan titik. |
+| Pemetaan (*pemetaan*) | Kiasan peta: setiap lokasi diberi representasi. | Fungsi yang memasangkan setiap masukan tepat satu keluaran. |
+| Citra (*citra*) | Latin *imago*, rupa/citra. | Nilai dari pemetaan pada titik atau himpunan titik. |
 | Simetri | Yunani *symmetria*, ukuran bersama/sepadan. | Ketidakberubahan terhadap transformasi tertentu. |
 | Palindrom | Yunani *palin* (kembali), *dromos* (lintasan). | Susunan simbol yang tetap dibaca sama jika urutannya dibalik; bukan otomatis simetri optik huruf. |
 | Refleksi | Latin *reflectere*, membengkokkan kembali. | Pemetaan pencerminan dengan pusat titik atau sumbu garis. |
 | Rotasi | Latin *rotare*, menggelinding/berputar. | Memutar semua arah tentang pusat yang diberikan dengan sudut berorientasi sama. |
 | Translasi | Latin *translatus*, dibawa melintas. | Menggeser semua titik dengan satu perpindahan. |
-| Titik tetap | *Fixed point*. | P yang memenuhi F(P)=P. Ini persamaan, bukan klaim benda sedang diam fisik. |
+| Titik tetap | *Titik tetap*. | P yang memenuhi F(P)=P. Ini persamaan, bukan klaim benda sedang diam fisik. |
 | Identitas | Latin *identitas*, kesamaan. | Pemetaan I yang memberi I(P)=P untuk setiap P. |
 
 Contoh segitiga siku-siku S berkaki 5 dan 12, hipotenusa √(25+144)=13. Segitiga T berkaki 15 dan 36, hipotenusa 39. Korelasi sisi dengan faktor 3; keliling 30 →90; luas 30 →270 (faktor 9); sudut pasangan tetap. Ini **dilatasi**, bukan pemindahan dengan panjang tetap. Kedua segitiga sebangun, tidak kongruen. Sebaliknya jika titik S digeser dengan vektor (4,−2), setiap pasangan titik berubah lokasi tetapi beda koordinat tetap; bentuk dan ukuran tetap.
@@ -48573,10 +48865,10 @@ Untuk melihat simetri, gambar potongan kertas bentuk segitiga sama kaki; lipat d
 
 Pemetaan bidang ke bidang ditulis F:R²→R². Setiap P di bidang harus mempunyai tepat satu F(P) di bidang. Notasi P↦P' menjelaskan aksi, F(P)=P' menyatakan nilai.
 
-- F(x,y)=(x+2,y−1) berlaku untuk semua input real dan tepat satu output.
-- G(x,y)=(0,3) fungsi konstan. Semua input memiliki citra sama; bukan pelanggaran definisi.
+- F(x,y)=(x+2,y−1) berlaku untuk semua masukan real dan tepat satu keluaran.
+- G(x,y)=(0,3) fungsi konstan. Semua masukan memiliki citra sama; bukan pelanggaran definisi.
 - H(x,y)=(x,0) proyeksi tegak lurus ke sumbu x. Dua titik dengan x sama dapat bercitra sama.
-- Aturan “beri titik mana pun dengan jarak 1 dari P” bukan pemetaan tanpa aturan pemilihan yang unik. Banyak output mungkin.
+- Aturan “beri titik mana pun dengan jarak 1 dari P” bukan pemetaan tanpa aturan pemilihan yang unik. Banyak keluaran mungkin.
 - R(x,y)=(1/x,y) hanya fungsi pada x≠0; bukan pemetaan seluruh bidang ke bidang kecuali nilai untuk x=0 ditentukan.
 
 Untuk himpunan S, citra F(S)={F(P):P∈S}. Titik tetap F(P)=P berbeda dari himpunan invarian F(S)=S. Misalnya rotasi seperempat putaran bujur sangkar tentang pusatnya mengirim sudut-sudut ke sudut lain; himpunan bujur sangkar invarian, tetapi titik sudut tidak tetap. Definisi pemetaan tidak mewajibkan semua titik kodomain tercapai (surjektif) atau citra titik berbeda berbeda (injektif); kedua kata ini akan dipelajari sistematis dalam teori fungsi. Konstan bukan injektif, identitas memenuhi kedua properti.
@@ -48587,29 +48879,54 @@ Sumbu simetri L untuk S ialah garis sehingga R_L(S)=S. Artinya setiap titik dari
 
 Eksperimen dengan huruf harus menyebut model font: buat huruf balok tanpa serif, lebar goresan konsisten. H mempunyai sumbu vertikal dan horizontal; E horizontal bila ruas atas/bawah sama panjang, M vertikal, O ideal berbentuk elips mempunyai dua, jika lingkaran mempunyai tak terhingga. Tulisan dengan urutan simbol terbalik sama disebut palindrom; tetapi untuk pencerminan pada sumbu vertikal, urutan **dan setiap bentuk simbol** harus cocok. Contoh ideal “OTTO” simetri vertikal (O dan T sendiri simetri vertikal), “RADAR” palindrom tetapi R,D tidak simetri vertikal dalam font biasa; “TOO” huruf simetris tetapi urutan berbeda. Huruf ideal O berbentuk lingkaran memiliki sumbu melalui semua diameter, sedangkan logo font tidak harus demikian.
 
-Geometri reguler: segitiga sama sisi memiliki 3 sumbu, persegi 4, pentagon beraturan 5, hexagon beraturan 6, poligon beraturan n sisi memiliki n. Alasannya setiap refleksi yang mempertahankan poligon harus memetakan titik pusat ke dirinya (pusat unik lingkar luar). Sumbu harus melalui pusat; untuk n ganjil setiap sumbu melewati satu vertex dan midpoint sisi berhadapan, n genap separuh melewati dua vertex opposite, separuh dua midpoint sisi opposite. Masing-masing memenuhi kestabilan posisi sudut yang berjarak 360/n. Tidak ada sumbu lain karena vertex harus dipetakan tepat ke vertex; setelah indeks citra satu vertex ditentukan, garis sumbu unik. Bujur sangkar mempunyai dua sumbu diagonal dan dua garis melalui midpoint sisi. Persegi panjang nonpersegi dua saja. Jajargenjang miring yang bukan rhombus/rectangle umumnya nol; contoh (0,0),(4,0),(5,2),(1,2) tidak memiliki refleksi diri karena panjang sisinya 4 dan √5 berbeda; sumbu yang memetakan sisi panjang ke sisi panjang harus tegak lurus atau sejajar sisi panjang, dan keduanya gagal pada pergeseran x=1.
+**Simetri poligon beraturan.** Segitiga sama sisi mempunyai tiga sumbu simetri, persegi mempunyai empat, segi lima beraturan mempunyai lima, dan segi enam beraturan mempunyai enam. Secara umum, poligon beraturan dengan $n$ sisi mempunyai $n$ sumbu simetri.
+
+Setiap refleksi yang mempertahankan poligon harus mempertahankan titik pusatnya, karena titik itu adalah pusat unik lingkaran luar. Maka sumbu refleksi harus melalui pusat.
+
+- Jika $n$ ganjil, setiap sumbu melewati satu titik sudut dan titik tengah sisi di hadapannya.
+- Jika $n$ genap, setengah sumbu melalui dua titik sudut berhadapan. Setengah lainnya melalui titik-titik tengah dua sisi berhadapan.
+
+Setiap sumbu tersebut mempertahankan susunan titik sudut, yang berjarak sudut $360^\circ/n$. Tidak ada sumbu tambahan karena satu pilihan citra bagi sebuah titik sudut menentukan sumbu refleksi yang melalui pusat.
+
+Persegi mempunyai dua sumbu diagonal dan dua sumbu melalui titik-titik tengah sisi. Persegi panjang yang bukan persegi hanya mempunyai dua sumbu.
+
+Jajargenjang miring yang bukan belah ketupat atau persegi panjang umumnya tidak memiliki sumbu refleksi. Contoh: $(0,0),(4,0),(5,2),(1,2)$. Panjang kedua jenis sisi berbeda, yaitu $4$ dan $\sqrt5$. Sumbu refleksi yang mempertahankan bangun harus sejajar atau tegak lurus terhadap sisi panjang, tetapi kedua kemungkinan gagal karena pergeseran mendatar sisi atas sebesar 1.
 
 **Eksperimen simetri.** Ambil bentuk setengah segiempat yang dibatasi titik (0,0),(2,1),(3,3),(0,4); lengkapi terhadap x=0 dengan (−2,1),(−3,3). Buat pola tinta abstrak dari dua set titik yang dipasangkan demikian. Sumber R8 menghubungkan pola simetris dengan historis inkblot psikologi; simetri adalah ciri geometri, **bukan bukti validitas diagnosis**. R8 juga mengusulkan bacaan George Gamow *One, Two, Three... Infinity* untuk pertanyaan simetri ruang; dalam bab ini kita batasi pada model terdefinisi dan tidak mengklaim membaca buku tambahan tersebut.
 
 ##### 3. Refleksi melalui garis: konstruksi dan aljabar
 
-Diberikan garis L. Untuk titik P di luar L, tarik garis K melalui P tegak lurus L; karena proyeksi tegak lurus unik, L dan K bertemu di H. Definisikan P' pada K di sisi berlawanan dari H dengan d(H,P')=d(H,P). Ini tunggal; jika P∈L, P'=P. Tuliskan R_L(P)=P'. Secara ekuivalen L merupakan mediatriks PP' bila P≠P'. Jika P=P', kita tidak menyebut ruas nol memiliki mediatriks unik; syaratnya P∈L.
+Diberikan garis $L$. Jika titik $P$ berada di luar $L$, tarik garis $K$ melalui $P$ yang tegak lurus $L$. Keduanya bertemu di titik $H$.
 
-**Konstruksi jangka-penggaris.** Gunakan konstruksi Bab 7.1 untuk garis K tegak lurus; pusat jangka H dengan radius HP; ambil perpotongan lingkaran dengan K yang bukan P. Refleksi seluruh figur dilakukan dengan memetakan setiap titik, bukan hanya vertex tanpa alasan. Mengapa memetakan verteks cukup untuk sebuah poligon? Rumus koordinat di bawah bersifat affine: citra parameter ruas adalah parameter ruas antara citra ujung. Bukti ini menutup pertanyaan klasik “mungkinkah citra ruas menjadi lengkung?”
+Definisikan $P'$ sebagai titik pada $K$ di sisi berlawanan dari $H$, dengan $d(H,P')=d(H,P)$. Titik tersebut tunggal. Jika $P$ sudah terletak pada $L$, definisikan $P'=P$.
 
-Refleksi pada sumbu: R_x(x,y)=(x,−y), R_y(x,y)=(−x,y). Dari midpoints dan garis normal, refleksi x=c ialah (2c−x,y), refleksi y=c ialah (x,2c−y). Pada y=x menjadi (y,x); pada y=−x menjadi (−y,−x). Semua berlaku untuk tanda apa pun dan titik di sumbu tetap. Dalam R³, refleksi pada bidang xy ialah (x,y,−z), pada xz ialah (x,−y,z), pada yz ialah (−x,y,z), karena hanya komponen perpendicular bidang berubah tanda.
+Tuliskan $R_L(P)=P'$. Jika $P\ne P'$, garis $L$ merupakan mediatriks ruas $PP'$. Jika $P=P'$, jangan mengatakan bahwa ruas nol mempunyai mediatriks unik; yang benar adalah $P\in L$.
+
+**Konstruksi jangka-penggaris.** Gunakan konstruksi Bab 7.1 untuk garis K tegak lurus; pusat jangka H dengan radius HP; ambil perpotongan lingkaran dengan K yang bukan P. Refleksi seluruh figur dilakukan dengan memetakan setiap titik, bukan hanya titik sudut tanpa alasan. Mengapa memetakan titik sudut cukup untuk sebuah poligon? Rumus koordinat di bawah bersifat afin: citra parameter ruas adalah parameter ruas antara citra ujung. Bukti ini menutup pertanyaan klasik “mungkinkah citra ruas menjadi lengkung?”
+
+Untuk refleksi terhadap kedua sumbu koordinat, hanya satu tanda komponen yang berubah:
+
+```math
+R_x(x,y)=(x,-y),\qquad R_y(x,y)=(-x,y).
+```
+
+Untuk garis vertikal $x=c$, refleksinya adalah $(2c-x,y)$. Untuk garis horizontal $y=c$, refleksinya adalah $(x,2c-y)$. Rumus ini diperoleh dari titik tengah antara $P$ dan $P'$.
+
+Pada garis $y=x$, refleksi menghasilkan $(y,x)$. Pada garis $y=-x$, refleksi menghasilkan $(-y,-x)$. Rumus-rumus tersebut berlaku untuk semua tanda koordinat, dan titik yang berada pada sumbu refleksi tetap.
+
+Dalam ruang tiga dimensi, refleksi terhadap bidang $xy$ menghasilkan $(x,y,-z)$, terhadap bidang $xz$ menghasilkan $(x,-y,z)$, dan terhadap bidang $yz$ menghasilkan $(-x,y,z)$. Hanya komponen tegak lurus bidang yang berubah tanda.
 
 ![Refleksi tegak lurus dan konstruksi](books/basic-math/geometry/assets/reflection-transform.svg)
 
-**Rumus garis sembarang.** Misalkan L: N·X=k, N=(a,b)≠0. Kaki proyeksi H=P−sN dengan s=(N·P−k)/(N·N). Periksa N·H=k; P−H=sN perpendicular L. Maka
+**Rumus garis sembarang.** Misalkan L: N·X=k, N=(a,b)≠0. Kaki proyeksi H=P−sN dengan s=(N·P−k)/(N·N). Periksa N·H=k; P−H=sN tegak lurus L. Maka
 
 ```math
 R_L(P)=P-2\frac{N\cdot P-k}{N\cdot N}N.
 ```
 
-Contoh L:x+2y=5, P=(4,3). N·P=10, k=5, N·N=5. s=1, H=(3,1), P'=(2,−1). Midpoint P,P'=(3,1), benar memenuhi x+2y=5. Vektor P−P'=(2,4) sejajar N; jarak HP=HP'=√5. Coba titik P=(1,2) yang sudah pada L: s=0, P' tetap.
+Contoh L:x+2y=5, P=(4,3). N·P=10, k=5, N·N=5. s=1, H=(3,1), P'=(2,−1). Titik tengah P,P'=(3,1), benar memenuhi x+2y=5. Vektor P−P'=(2,4) sejajar N; jarak HP=HP'=√5. Coba titik P=(1,2) yang sudah pada L: s=0, P' tetap.
 
-Titik tetap persis L: dari R_L(P)=P berarti sN=0, N≠0 sehingga s=0, N·P=k; sebaliknya langsung. Refleksi dua kali memberi P kembali, karena s berubah tanda setelah refleksi. Untuk setiap Q∈L, PHQ dan P'HQ sama kaki dan siku-siku, sehingga d(P,Q)=d(P',Q); jika Q=H atau P∈L kesamaan langsung.
+Titik tetap persis L: dari R_L(P)=P berarti sN=0, N≠0 sehingga s=0, N·P=k; sebaliknya langsung. Refleksi dua kali memberi P kembali, karena s berubah tanda setelah refleksi. Untuk setiap Q∈L, segitiga $PHQ$ dan $P'HQ$ kongruen karena $HP=HP'$, sisi $HQ$ sama, dan sudut di $H$ siku-siku. Jadi $d(P,Q)=d(P',Q)$; jika Q=H atau P∈L kesamaan langsung.
 
 Bukti untuk dua titik bebas P,Q: tulis W=P−Q. Selisih citra =W−2cN, c=(W·N)/(N·N). Kuadrat normanya
 
@@ -48627,9 +48944,19 @@ R_L(P+t(Q-P))=R_L(P)+t(R_L(Q)-R_L(P)).
 
 Rentang t tetap; karena refleksi invers sendiri, citra seluruh ruas tepat ruas antara citra ujung. Demikian pula sinar dan garis, menggunakan domain t sesuai.
 
-Misal garis x=5, refleksi pada x-axis tetap (5,−y) semua y; pada y-axis menjadi x=−5. Perhatikan perbedaan transformasi himpunan/individual point. Pada R³ titik (2,−3,4) dipantulkan pada yz menjadi (−2,−3,4), tidak mengubah y,z.
+Misal garis x=5, refleksi pada x-axis tetap (5,−y) semua y; pada y-axis menjadi x=−5. Perhatikan perbedaan transformasi himpunan/individual titik. Pada R³ titik (2,−3,4) dipantulkan pada yz menjadi (−2,−3,4), tidak mengubah y,z.
 
-**Konstruksi penggaris lurus saja dengan pasangan diketahui.** Diberikan L dan X'=R_L(X) dengan X di luar L. Ingin R_L(Y), tanpa mengukur panjang. Dalam posisi umum M=XY∩L dan K=X'Y∩L ada dan berbeda. Karena M,K tetap, citra garis XY adalah X'M dan citra garis X'Y adalah XK. Tarik kedua garis; perpotongannya ialah Y'. Jika Y∈L atau Y=X/X', jawab langsung. Jika Y berada di garis XX' atau suatu garis paralel L sehingga konstruksi gagal, pilih titik bantu Z di luar semua garis degenerat yang terbatas; temukan Z' dengan langkah umum, lalu pakai pasangan Z,Z'. Bukti citra garis telah diberikan; tidak mengasumsikan jangka tersembunyi. Model sumber p335 memakai posisi umum itu.
+**Konstruksi hanya menggunakan penggaris lurus, dengan pasangan titik yang diketahui.** Diberikan garis $L$ dan pasangan titik $X$ serta $X'=R_L(X)$, dengan $X$ di luar $L$. Kita ingin menentukan $R_L(Y)$ tanpa mengukur panjang.
+
+Dalam posisi umum:
+
+1. Bentuk $M=XY\cap L$ dan $K=X'Y\cap L$.
+2. Karena $M,K$ tetap, citra garis $XY$ adalah garis $X'M$. Citra garis $X'Y$ adalah garis $XK$.
+3. Tarik kedua garis tersebut. Perpotongannya adalah citra $Y'$.
+
+Jika $Y$ berada pada $L$ atau sama dengan $X$ atau $X'$, jawab langsung. Jika garis-garis yang dibutuhkan sejajar atau berimpit, pilih titik bantu $Z$ di luar semua garis pengecualian yang berhingga jumlahnya. Temukan $Z'$ dengan konstruksi umum, lalu gunakan pasangan $Z,Z'$.
+
+Konstruksi ini sah karena kita telah membuktikan bahwa refleksi memetakan garis ke garis. Sumber R8 hlm. 335 menggunakan posisi umum tersebut.
 
 ##### 4. Jarak terpendek melalui batas: refleksi sebagai pembuktian
 
@@ -48641,7 +48968,29 @@ d(A,X)+d(X,B)=d(A',X)+d(X,B)\ge d(A',B).
 
 Ketaksamaan segitiga memberi batas bawah. Karena A',B berada di sisi berlawanan, ruas A'B memotong L tepat sekali, di X*. Di sana kesamaan berlaku. Untuk X lain ketaksamaan ketat karena titik X tidak di ruas A'B. Jika satu titik di L, optimum dapat di titik itu; jika keduanya di L, setiap titik di ruas AB optimum. Jika A dan B berlawanan sisi sejak awal, gunakan ruas AB, bukan pencerminan artifisial.
 
-Contoh L:y=0, A=(1,3), B=(9,5). A'=(1,−3). Ruas A'+t(B−A')=(1+8t,−3+8t). y=0 pada t=3/8, maka X*=(4,0). Panjang minimum √(8²+8²)=8√2. Ukur AX*=√18=3√2, X*B=√50=5√2. Untuk titik alternatif Y=(5,0), AY=5, BY=√41; jumlah >8√2 (tanpa perlu mengandalkan desimal). Pada model saluran/terminal atau dua rumah dengan sambungan bersama di satu garis, asumsi panjang lurus sama dengan biaya per satuan panjang dan tidak ada rintangan; bila biaya/tanah berbeda atau garis dibatasi interval, optimum dapat berbeda.
+**Contoh.** $L:y=0$, $A=(1,3)$, dan $B=(9,5)$. Refleksi $A$ pada $L$ menghasilkan $A'=(1,-3)$.
+
+Ruas dari $A'$ ke $B$ dapat diparameterkan:
+
+```math
+A'+t(B-A')=(1+8t,-3+8t).
+```
+
+Perpotongannya dengan $L$ diperoleh ketika $-3+8t=0$, sehingga $t=3/8$ dan titik optimum $X_*=(4,0)$. Panjang minimum adalah
+
+```math
+d(A',B)=\sqrt{8^2+8^2}=8\sqrt2.
+```
+
+Periksa secara langsung:
+
+```math
+d(A,X_*)=3\sqrt2,\qquad d(X_*,B)=5\sqrt2.
+```
+
+Titik alternatif $Y=(5,0)$ menghasilkan panjang $5+\sqrt{41}$, lebih besar dari batas minimum tersebut.
+
+Model jalur melalui saluran atau terminal mengandaikan panjang lurus yang sebanding dengan biaya, tanpa rintangan. Jika biaya per satuan panjang berbeda atau garis hanya boleh disentuh pada interval tertentu, titik optimum dapat berubah.
 
 Dua garis L1,L2 dan titik A,B dengan jalur A→X∈L1→Y∈L2→B. Pantulkan A terhadap L1 menjadi A' dan B terhadap L2 menjadi B'. Untuk setiap X,Y:
 
@@ -48649,21 +48998,31 @@ Dua garis L1,L2 dan titik A,B dengan jalur A→X∈L1→Y∈L2→B. Pantulkan A 
 d(A,X)+d(X,Y)+d(Y,B)=d(A',X)+d(X,Y)+d(Y,B')\ge d(A',B').
 ```
 
-Jika ruas A'B' memotong L1 lalu L2 dalam urutan yang tepat, titik potong X*,Y* mencapai batas bawah. Jika tidak, resep garis-potong tidak memberi lintasan feasible; perlu optimisasi dengan kendala sebenarnya. Contoh L1:y=−2, L2:y=4, A=(0,1), B=(12,2). A'=(0,−5), B'=(12,6). Ruas parameter t memotong L1 pada 3/11, L2 pada 9/11, X*=(36/11,−2), Y*=(108/11,4). Minimum √(12²+11²)=√265. Ini bukti model dua pantulan; bukan sekadar “ambil jalan yang terlihat lurus”.
+Batas bawah tercapai jika ruas $A'B'$ memotong $L_1$ lalu $L_2$ dalam urutan yang tepat. Jika tidak, resep ini belum menghasilkan jalur yang memenuhi kendala.
+
+**Contoh.** $L_1:y=-2$, $L_2:y=4$, $A=(0,1)$, $B=(12,2)$. Refleksikan $A$ terhadap $L_1$ menjadi $A'=(0,-5)$ dan $B$ terhadap $L_2$ menjadi $B'=(12,6)$.
+
+Ruas $A'B'$ memiliki parameter $(12t,-5+11t)$. Perpotongan dengan garis pertama terjadi pada $t=3/11$ dan dengan garis kedua pada $t=9/11$. Maka
+
+```math
+X_*=(36/11,-2),\qquad Y_*=(108/11,4).
+```
+
+Karena urutan perpotongan benar, panjang minimum adalah $\sqrt{12^2+11^2}=\sqrt{265}$. Ini hasil pembuktian dengan ketaksamaan segitiga, bukan dugaan dari gambar.
 
 ##### 5. Refleksi melalui titik, dilatasi dan titik tetap
 
-Untuk pusat C, refleksi titik S_C mengasosiasikan P' pada garis CP di arah berlawanan dengan CP dan jarak sama. Dengan vektor perpindahan, C menjadi midpoint:
+Untuk pusat C, refleksi titik S_C mengasosiasikan P' pada garis CP di arah berlawanan dengan CP dan jarak sama. Dengan vektor perpindahan, C menjadi titik tengah:
 
 ```math
 C=(P+P')/2,\quad S_C(P)=2C-P.
 ```
 
-P=C tetap. Koordinat origin: S_O(x,y)=(−x,−y), di R³ semua tiga tanda berbalik. Rangkaian contoh C=(2,−1), P=(5,3): P'=(−1,−5), midpoint (2,−1). Pemetaan ini invers sendiri; S_C(P)−S_C(Q)=−(P−Q) →jarak tetap. Satu titik tetap C; bukan setiap titik garis melalui C.
+P=C tetap. Koordinat titik asal: S_O(x,y)=(−x,−y), di R³ semua tiga tanda berbalik. Rangkaian contoh C=(2,−1), P=(5,3): P'=(−1,−5), titik tengah (2,−1). Pemetaan ini invers sendiri; S_C(P)−S_C(Q)=−(P−Q) →jarak tetap. Satu titik tetap C; bukan setiap titik garis melalui C.
 
-Untuk rectangle dengan verteks A=(0,0),B=(6,0),C=(6,2),D=(0,2), pusat M=(3,1): S_M(A)=C, S_M(B)=D, jadi himpunan rectangle tetap. Refleksi melalui A sendiri: (0,0),(−6,0),(−6,−2),(0,−2), hanya verteks A sama lokasi. Melalui pusat luar O=(−2,1): verteks berubah lagi dengan 2O−P. Sisi AB menjadi CD (urutan bisa terbalik) karena parameter ruas dipertahankan; tidak perlu mengasumsikan gambar. Citra garis x=4 melalui origin adalah x=−4, setiap y berubah tanda.
+Untuk persegi panjang dengan titik sudut A=(0,0),B=(6,0),C=(6,2),D=(0,2), pusat M=(3,1): S_M(A)=C, S_M(B)=D, jadi himpunan persegi panjang tetap. Refleksi melalui A sendiri: (0,0),(−6,0),(−6,−2),(0,−2), hanya titik sudut A sama lokasi. Melalui pusat luar O=(−2,1): titik sudut berubah lagi dengan 2O−P. Sisi AB menjadi CD (urutan bisa terbalik) karena parameter ruas dipertahankan; tidak perlu mengasumsikan gambar. Citra garis x=4 melalui titik asal adalah x=−4, setiap y berubah tanda.
 
-Dilatasi relatif C dengan faktor r>0, D_{C,r}(P)=C+r(P−C). P'=P iff (r−1)(P−C)=0; jika r=1 semua, selain itu hanya C. R1 §6.1 memakai faktor positif, Bab 8.3 telah memperluas r=0 (konstan C) dan r<0 (refleksi pusat dikombinasikan skala). Titik P=C didefinisikan langsung, karena sinar CP tidak unik. Contoh C=(1,2),P=(5,−1): r=2 memberi (9,−4), r=1/2 memberi (3,1/2), r=0 memberi C. Ukuran panjang faktor |r|; luas r². Tidak semua transformasi isometri. 
+Dilatasi relatif C dengan faktor r>0, D_{C,r}(P)=C+r(P−C). P'=P jika dan hanya jika (r−1)(P−C)=0; jika r=1 semua, selain itu hanya C. R1 §6.1 memakai faktor positif, Bab 8.3 telah memperluas r=0 (konstan C) dan r<0 (refleksi pusat dikombinasikan skala). Titik P=C didefinisikan langsung, karena sinar CP tidak unik. Contoh C=(1,2),P=(5,−1): r=2 memberi (9,−4), r=1/2 memberi (3,1/2), r=0 memberi C. Ukuran panjang faktor |r|; luas r². Tidak semua transformasi isometri. 
 
 ##### 6. Rotasi dan sudut berorientasi
 
@@ -48671,7 +49030,23 @@ Tetapkan pusat C dan sudut real θ dalam derajat. Putaran positif berlawanan ara
 
 Pembedaan penting: sudut geometris tak berorientasi antara dua sinar biasanya 0–180°, sedangkan **sudut rotasi** merupakan perpindahan berorientasi, boleh lebih 180°, negatif, hingga banyak siklus. Jadi ukuran sudut kecil ∠PCP' saja tidak membedakan G_90 dan G_270. Pilihan arah dan posisi modulo satu putaran melengkapi definisi.
 
-Untuk setiap real θ, pembagian oleh 360 memberi n∈Z dan w∈[0,360) dengan θ=360n+w. Cara mencari n ialah mengambil floor θ/360 (bilangan bulat terbesar ≤θ/360), lalu w=θ−360n. Bukti batas 0≤w<360: n≤θ/360<n+1, kalikan 360 dan kurangi 360n. Keunikan: jika θ=360m+v dengan 0≤v<360, maka w−v=360(m−n); karena |w−v|<360, satu-satunya kelipatan 360 mungkin 0, sehingga w=v, m=n.
+Untuk setiap sudut real $\theta$, terdapat bilangan bulat $n$ dan sisa $w$ yang memenuhi
+
+```math
+\theta=360n+w,\qquad 0\le w<360.
+```
+
+Cara mencari $n$ ialah memilih bilangan bulat terbesar yang tidak melebihi $\theta/360$, yaitu bagian bulat bawah (fungsi *floor*). Kemudian hitung $w=\theta-360n$.
+
+Mengapa batas sisa benar? Dari definisi diperoleh
+
+```math
+n\le\theta/360<n+1.
+```
+
+Kalikan dengan 360 dan kurangi $360n$, sehingga $0\le w<360$.
+
+Untuk keunikan, misalkan juga $\theta=360m+v$ dengan $0\le v<360$. Maka $w-v=360(m-n)$. Karena $|w-v|<360$, satu-satunya kelipatan 360 yang mungkin adalah 0. Jadi $w=v$ dan $m=n$.
 
 Contoh θ=−810: n=−3, w=270. Maka G_{−810}=G_{270}. θ=925: n=2,w=205; θ=−9.5: n=−1,w=350.5. G_{360}=G_0=I, G_{−180}=G_180=S_C. Perlu dipahami: pemetaan akhir rotasi 360° sama dengan identitas, **proses fisik selama putaran** mungkin berbeda. Fungsi akhir tidak menyimpan lintasan waktu. Untuk pusat yang sama:
 
@@ -48681,7 +49056,7 @@ G_{C,\theta}=G_{C,\phi}\iff\theta-\phi\in360\mathbb Z.
 
 Arah maju mengikuti modulo; arah balik, pilih P≠C, jika pencitraan radial sama maka selisih sudut berorientasi satu kelipatan putaran penuh.
 
-Titik tetap selain pusat hanya ada bila rotasi identitas: untuk P≠C dan sudut sisa nonzero, arah radial berubah. Rotasi pusat lain pada sudut sama belum tentu sama, pusat merupakan bagian dari definisi.
+Titik tetap selain pusat hanya ada bila rotasi identitas: untuk P≠C dan sudut sisa tak nol, arah radial berubah. Rotasi pusat lain pada sudut sama belum tentu sama, pusat merupakan bagian dari definisi.
 
 ![Rotasi arah positif dan negatif](books/basic-math/geometry/assets/rotation-modulo.svg)
 
@@ -48691,15 +49066,33 @@ Untuk sudut 90°, gunakan simetri koordinat: v=(x,y), v'=(−y,x), dot 0, norma 
 Q_\theta(x,y)=(x\cos\theta-y\sin\theta,\;x\sin\theta+y\cos\theta).
 ```
 
-Di sini cosθ,sinθ adalah koordinat titik pada lingkaran unit dari arah positif x dengan sudut θ; teori fungsi trigonometri akan dibangun kemudian. Kolom pertama adalah citra (1,0), kolom kedua adalah citra (0,1) setelah 90° tambahan. Linearitas rumus dapat dipahami melalui dekomposisi arah tegak lurus dan kesamaan proyeksi; bukti formal identitas trig dan representasi matriks disimpan di bab terkait. Untuk 45° dan 135°, gunakan √2/2 dari segitiga siku-siku sama kaki; untuk 30°,60°, gunakan rasio 30–60–90. Tidak perlu menghafal tabel sebelum memahami unit circle.
+Kosinus dan sinus adalah koordinat titik pada lingkaran satuan yang diperoleh dengan memutar arah positif sumbu $x$ sebesar sudut $\theta$.
+
+Kolom pertama matriks rotasi adalah citra $(1,0)$ dan kolom kedua adalah citra $(0,1)$ yang arahnya berbeda $90^\circ$. Linearitas rumus dapat dipahami melalui pemecahan perpindahan menurut dua arah tegak lurus.
+
+Identitas trigonometri dan representasi matriks akan dibuktikan secara lebih sistematis pada bab berikutnya. Untuk sudut $45^\circ$ dan $135^\circ$, gunakan rasio $\sqrt2/2$ dari segitiga siku-siku sama kaki. Untuk $30^\circ$ dan $60^\circ$, gunakan rasio sisi segitiga istimewa $30$–$60$–$90$.
+
+Tidak perlu menghafalkan tabel sebelum memahami lingkaran satuan.
 
 Contoh P=(3,−5) melalui O: G_90=(5,3), G_180=(−3,5), G_270=(−5,−3), G_0=P. Melalui C=(2,1), perpindahan P−C=(1,−6): G_{C,90}(P)=C+(6,1)=(8,2). Untuk P=(4,0), G_135(P)=(−2√2,2√2) dengan radius 4 dan kuadran II.
 
-Rotasi polygon: petakan setiap vertex, kemudian hubungkan citra sisi. Misal segitiga siku (0,0),(2,0),(0,3) diputar 270° terhadap (1,1), hasil (0,2),(0,0),(3,2). Bentuk L gabungan dua persegi panjang juga diputar melalui titik-titik sudut. Untuk equilateral triangle dengan pusat salah satu vertex, rotasi 120° memindahkan dua vertex lainnya menurut arah yang ditetapkan, bukan berarti selalu berimpit dengan triangle asal (pusat simetri rotasi biasanya circumcenter).
+Untuk merotasi poligon, petakan setiap titik sudut, lalu hubungkan kembali citra sisi-sisinya.
 
-Kongruensi himpunan tidak selalu mempertahankan correspondence berlabel. Triangle A=(4,3),B=(4,−3),C=(8,0) setelah refleksi y-axis menjadi A'=(−4,3),B'=(−4,−3),C'=(−8,0). Rotasi 180° origin mengirim A→B',B→A',C→C'; sebagai **himpunan** triangle cocok, tetapi label A tidak menuju A'. Jika diminta correspondence semua A→A',B→B' noncollinear, refleksi membalik orientasi sedangkan rotasi mempertahankan, jadi tidak ada rotasi yang menghasilkan correspondence itu. Penjelasan orientasi lengkap menggunakan determinan 2×2 nanti; dalam contoh cukup melihat urutan sudut.
+Contoh: segitiga siku-siku dengan titik $(0,0),(2,0),(0,3)$ diputar $270^\circ$ terhadap pusat $(1,1)$. Hasil tiga titiknya adalah $(0,2),(0,0),(3,2)$.
 
-Regular n-gon: pusat O, sudut putaran untuk vertex j→k berurutan berlawanan jarum jam ialah 360(k−j)/n modulo 360. Contoh octagon, vertex 1→4 memerlukan 135°; hexagon vertex 1→3 ialah 120°. Putaran sekitar vertex, bukan pusat, menggunakan sudut di vertex itu. Hexagon beraturan berjajar counterclockwise: ∠P1P2P3 interior=120°, dari arah P2→P1 ke P2→P3 adalah clockwise 120° (−120°≡240°). Sebaliknya label clockwise mengubah tanda. Radius P2P1=P2P3, sehingga rotasi ini memetakan vertex yang diminta. Tidak mengasumsikan pusat polygon sama dengan P2.
+Cara serupa berlaku untuk bangun berbentuk L yang terdiri dari dua persegi panjang.
+
+Jika sebuah segitiga sama sisi diputar $120^\circ$ dengan pusat pada salah satu titik sudut, dua titik sudut lainnya berpindah sesuai arah rotasi. Hasilnya tidak selalu berimpit dengan segitiga asal karena pusat simetri rotasi biasanya berada pada pusat lingkaran luar.
+
+Kongruensi sebagai himpunan tidak selalu mempertahankan pasangan label.
+
+Ambil segitiga $A=(4,3)$, $B=(4,-3)$, dan $C=(8,0)$. Refleksi terhadap sumbu $y$ menghasilkan $A'=(-4,3)$, $B'=(-4,-3)$, dan $C'=(-8,0)$.
+
+Rotasi $180^\circ$ berpusat di titik asal juga menghasilkan tiga titik yang sama, tetapi pertukaran labelnya berbeda: $A$ menuju $B'$, $B$ menuju $A'$, dan $C$ menuju $C'$.
+
+Jika diminta korespondensi $A\mapsto A'$, $B\mapsto B'$, dan $C\mapsto C'$, rotasi tidak mencukupi untuk ketiga titik tak segaris itu. Refleksi membalik orientasi sedangkan rotasi mempertahankannya. Penjelasan orientasi dengan determinan akan dikembangkan pada bab akhir jembatan.
+
+Poligon beraturan bersisi n: pusat O, sudut putaran untuk titik sudut j→k berurutan berlawanan jarum jam ialah 360(k−j)/n modulo 360. Contoh segi delapan, titik sudut 1→4 memerlukan 135°; segi enam titik sudut 1→3 ialah 120°. Putaran sekitar titik sudut, bukan pusat, menggunakan sudut di titik sudut itu. Segi enam beraturan berjajar berlawanan arah jarum jam: ∠P1P2P3 interior=120°, dari arah P2→P1 ke P2→P3 adalah searah jarum jam 120° (−120°≡240°). Sebaliknya label searah jarum jam mengubah tanda. Radius P2P1=P2P3, sehingga rotasi ini memetakan titik sudut yang diminta. Tidak mengasumsikan pusat poligon sama dengan P2.
 
 ##### 7. Translasi: dari vektor bebas ke aturan koordinat
 
@@ -48709,21 +49102,21 @@ Diberikan pasangan titik berurutan A,B, vektor terletak AB dengan komponen B−A
 T_{AB}(P)=P+(B-A).
 ```
 
-Pada gambar, AP P'B membentuk jajargenjang bila A,B,P noncollinear; jika collinear, bentuk degenerat tetapi persamaan tetap. Translasi T_BA memakai perpindahan kebalikan. T_AB(A)=B; T_BA(B)=A; T_AA=I. Untuk A=(1,−3),B=(4,2),P=(−2,5), v=(3,5), P'=(1,10). Jika T_v shorthand untuk translasi O→v, T_v(P)=P+v. Ini tidak menjumlahkan dua lokasi fisik tanpa arti; P dipandang sebagai koordinat relatif origin, v sebagai perpindahan.
+Pada gambar, AP P'B membentuk jajargenjang bila A,B,P tidak segaris; jika segaris, bentuk degenerat tetapi persamaan tetap. Translasi T_BA memakai perpindahan kebalikan. T_AB(A)=B; T_BA(B)=A; T_AA=I. Untuk A=(1,−3),B=(4,2),P=(−2,5), v=(3,5), P'=(1,10). Jika T_v shorthand untuk translasi O→v, T_v(P)=P+v. Ini tidak menjumlahkan dua lokasi fisik tanpa arti; P dipandang sebagai koordinat relatif titik asal, v sebagai perpindahan.
 
 ![Translasi empat titik dan pola periodik](books/basic-math/geometry/assets/translation-parallelogram.svg)
 
-Eksperimen untuk memahami B−A: gambar O=(0,0),A=(2,−1),B=(5,3),D=B−A=(3,4). Urutkan O,A,B,D. Selisih D−O=B−A dan B−D=A−O, jadi sisi berhadapan paralel dan sama. Jika A,B collinear dengan O, parallelogram degenerat. Di sini AB dapat digeser ke OD tanpa mengubah vektor bebas; karena itu T_AB=T_{OD}. Ini memberikan koordinat translasi dengan asal mana pun.
+Eksperimen untuk memahami B−A: gambar O=(0,0),A=(2,−1),B=(5,3),D=B−A=(3,4). Urutkan O,A,B,D. Selisih D−O=B−A dan B−D=A−O, jadi sisi berhadapan paralel dan sama. Jika A,B segaris dengan O, jajargenjang degenerat. Di sini AB dapat digeser ke OD tanpa mengubah vektor bebas; karena itu T_AB=T_{OD}. Ini memberikan koordinat translasi dengan asal mana pun.
 
-Dua translasi sama iff B−A=D−C. Bukti: jika sama pada semua P, khusus P=O berikan kedua perpindahan sama. Jika perpindahan sama, rumus memberi output sama untuk setiap P. Contoh A=(1,2),B=(4,1),C=(−2,5),D=(1,4), kedua perpindahan (3,−1) →sama. T_BA tidak sama kecuali A=B, karena v=−v iff v=0. T_AB dapat sama dengan T_BC bila B midpoint AC. Komposisi pemetaan G∘F berarti kerjakan F dulu, G kemudian. Untuk translasi, T_w∘T_v(P)=P+v+w=T_{v+w}(P), sehingga urutan dua translasi bebas dan inversnya T_{−v}. Secara umum urutan transformasi tidak boleh diasumsikan bisa dipertukarkan. Invers F^{-1}, bila ada, mengembalikan tiap output ke input unik; syarat dan teori isometri umum berikutnya.
+Dua translasi sama jika dan hanya jika B−A=D−C. Bukti: jika sama pada semua P, khusus P=O berikan kedua perpindahan sama. Jika perpindahan sama, rumus memberi keluaran sama untuk setiap P. Contoh A=(1,2),B=(4,1),C=(−2,5),D=(1,4), kedua perpindahan (3,−1) →sama. T_BA tidak sama kecuali A=B, karena v=−v jika dan hanya jika v=0. T_AB dapat sama dengan T_BC bila B titik tengah AC. Komposisi pemetaan G∘F berarti kerjakan F dulu, G kemudian. Untuk translasi, T_w∘T_v(P)=P+v+w=T_{v+w}(P), sehingga urutan dua translasi bebas dan inversnya T_{−v}. Secara umum urutan transformasi tidak boleh diasumsikan bisa dipertukarkan. Invers F^{-1}, bila ada, mengembalikan tiap keluaran ke masukan unik; syarat dan teori isometri umum berikutnya.
 
-Bukti pelestarian jarak: T(P)−T(Q)=P+v−(Q+v)=P−Q; semua komponen beda sama. Bukti geometris: PP' dan QQ' parallellogram, panjang sama arah, sehingga PQ P'Q' yang diurutkan benar P,Q,Q',P' ialah jajargenjang; sisi PQ dan P'Q' sama. Jika collinear, gunakan ukuran koordinat satu dimensi. 
+Bukti pelestarian jarak: T(P)−T(Q)=P+v−(Q+v)=P−Q; semua komponen beda sama. Bukti geometris: PP' dan QQ' parallellogram, panjang sama arah, sehingga PQ P'Q' yang diurutkan benar P,Q,Q',P' ialah jajargenjang; sisi PQ dan P'Q' sama. Jika segaris, gunakan ukuran koordinat satu dimensi. 
 
-Contoh gambar segitiga (1,2),(−3,5),(4,−1) ditranslasi v=(−2,3): citra (−1,5),(−5,8),(2,2). Garis x=7 menjadi x=5, garis y=−4 menjadi y=−1. Lingkaran pusat (3,1),r=4 menjadi pusat (1,4),r=4 karena jarak tetap dan transformasi invers T_{−v}. Cakram pun demikian. Titik tetap: P+v=P iff v=0; translasi nonidentity tidak memiliki titik tetap. Translasi nol semua titik tetap.
+Contoh gambar segitiga (1,2),(−3,5),(4,−1) ditranslasi v=(−2,3): citra (−1,5),(−5,8),(2,2). Garis x=7 menjadi x=5, garis y=−4 menjadi y=−1. Lingkaran pusat (3,1),r=4 menjadi pusat (1,4),r=4 karena jarak tetap dan transformasi invers T_{−v}. Cakram pun demikian. Titik tetap: P+v=P jika dan hanya jika v=0; translasi bukan identitas tidak memiliki titik tetap. Translasi nol semua titik tetap.
 
-Pola berulang tak terbatas, misalnya F={(x,y): y=sin(2πx/3)} memiliki simetri translasi (3,0). Tanpa trig: motif segitiga di interval [0,2] diulang untuk setiap kelipatan 4, himpunan semua salinan tetap jika ditranslasi v=(4,0). Batas pola yang berhingga **tidak** tetap di bawah translasi nonzero: titik dengan proyeksi maksimal di arah v akan berpindah keluar jika maksimum tersedia; jika bounded tapi maksimum tidak dicapai, supremum pun bergeser. Jadi gambar border finite hanya representasi motif tak berhingga, bukan invariant global. Dapat membuat dua pola: deretan berlian diselingi lingkaran berulang setiap 5 unit, dan gelombang zigzag berulang setiap 4 unit.
+Pola berulang tak terbatas, misalnya F={(x,y): y=sin(2πx/3)} memiliki simetri translasi (3,0). Tanpa trig: motif segitiga di interval [0,2] diulang untuk setiap kelipatan 4, himpunan semua salinan tetap jika ditranslasi v=(4,0). Batas pola yang berhingga **tidak** tetap di bawah translasi tak nol: titik dengan proyeksi maksimal di arah v akan berpindah keluar jika maksimum tersedia; jika bounded tapi maksimum tidak dicapai, supremum pun bergeser. Jadi gambar border berhingga hanya representasi motif tak berhingga, bukan invarian global. Dapat membuat dua pola: deretan berlian diselingi lingkaran berulang setiap 5 unit, dan gelombang zigzag berulang setiap 4 unit.
 
-Simetri hukum fisika versus objek: R8 hlm. 351–352 merujuk Feynman, *The Character of Physical Law*, Bab 4, dan mengilustrasikan simetri translasi ruang/waktu serta rotasi. Inti konsep: jika model gaya dua objek hanya bergantung pada beda posisi, menggeser **keduanya dan semua kondisi relevan** dengan vektor sama tidak mengubah jarak dan persamaan model. Mengubah satu objek saja bukan transformasi konfigurasi lengkap. Rotasi harus mencakup lingkungan relevan, seperti arah gravitasi dalam model ayunan. Simetri hukum merupakan klaim tentang model/dunia yang diuji secara empiris, bukan akibat otomatis setiap figur tampak simetris. Kutipan buku tidak direproduksi, pembahasan ini adalah derivasi dari persamaan geometri dan interpretasi yang dibatasi model.
+Simetri hukum fisika dibandingkan objek: R8 hlm. 351–352 merujuk Feynman, *The Character of Physical Law*, Bab 4, dan mengilustrasikan simetri translasi ruang/waktu serta rotasi. Inti konsep: jika model gaya dua objek hanya bergantung pada beda posisi, menggeser **keduanya dan semua kondisi relevan** dengan vektor sama tidak mengubah jarak dan persamaan model. Mengubah satu objek saja bukan transformasi konfigurasi lengkap. Rotasi harus mencakup lingkungan relevan, seperti arah gravitasi dalam model ayunan. Simetri hukum merupakan klaim tentang model/dunia yang diuji secara empiris, bukan akibat otomatis setiap figur tampak simetris. Kutipan buku tidak direproduksi, pembahasan ini adalah derivasi dari persamaan geometri dan interpretasi yang dibatasi model.
 
 ##### 8. Rangkuman titik tetap dan latihan gabungan
 
@@ -48741,9 +49134,9 @@ Simetri hukum fisika versus objek: R8 hlm. 351–352 merujuk Feynman, *The Chara
 | D_{C,1} | seluruh bidang |
 | Proyeksi ke L | persis L |
 
-Tiga pemetaan orisinal: F(x,y)=(x+1,y), tidak tetap; G(x,y)=(x²,y), titik tetap x²=x ⇒ x∈{0,1}, yaitu dua garis; H(x,y)=(x,2y+1), titik tetap y=−1. Ketiganya memetakan setiap titik secara tunggal. G bukan injektif, misal x=±2 bercitra x'=4. Uji bersama segitiga P=(0,0),Q=(2,1),R=(−1,2): citra F=(1,0),(3,1),(0,2); G=(0,0),(4,1),(1,2); H=(0,1),(2,3),(−1,5). Ingat bahwa untuk G, menghubungkan tiga citra sudut dengan garis tidak otomatis memberi citra seluruh sisi, karena G non-affine (x²); misalnya midpoint PR berubah menjadi titik yang bukan midpoint citra P,R. Itu bukan kesalahan fungsi, hanya tidak memelihara parameter ruas.
+Tiga pemetaan orisinal: F(x,y)=(x+1,y), tidak tetap; G(x,y)=(x²,y), titik tetap x²=x ⇒ x∈{0,1}, yaitu dua garis; H(x,y)=(x,2y+1), titik tetap y=−1. Ketiganya memetakan setiap titik secara tunggal. G bukan injektif, misal x=±2 bercitra x'=4. Uji bersama segitiga P=(0,0),Q=(2,1),R=(−1,2): citra F=(1,0),(3,1),(0,2); G=(0,0),(4,1),(1,2); H=(0,1),(2,3),(−1,5). Ingat bahwa untuk G, menghubungkan tiga citra sudut dengan garis tidak otomatis memberi citra seluruh sisi, karena G non-afin (x²); misalnya titik tengah PR berubah menjadi titik yang bukan titik tengah citra P,R. Itu bukan kesalahan fungsi, hanya tidak memelihara parameter ruas.
 
-Latihan campuran representatif: A=(2,3),B=(7,3); A'=R_x(A)=(2,−3); B'=T_AB(B)=(12,3); B''=G_{B,90}(B')=(7,8). d(A',B'')=√(5²+11²)=√146. Luas triangle AB''B' dari determinan (B''−A)=(5,5), (B'−A)=(10,0): |−50|/2=25. Sudut di B'' antara A−B''=(−5,−5) dan B'−B''=(5,−5): dot=−25+25=0, jadi 90°. Ini memperlihatkan bagaimana transformasi memberi titik, sementara jarak, area dan sudut diuji dengan alat bab sebelumnya.
+Latihan campuran representatif: A=(2,3),B=(7,3); A'=R_x(A)=(2,−3); B'=T_AB(B)=(12,3); B''=G_{B,90}(B')=(7,8). d(A',B'')=√(5²+11²)=√146. Luas segitiga AB''B' dari determinan (B''−A)=(5,5), (B'−A)=(10,0): |−50|/2=25. Sudut di B'' antara A−B''=(−5,−5) dan B'−B''=(5,−5): dot=−25+25=0, jadi 90°. Ini memperlihatkan bagaimana transformasi memberi titik, sementara jarak, luas dan sudut diuji dengan alat bab sebelumnya.
 
 ##### 9. Latihan bertingkat
 
@@ -48777,22 +49170,22 @@ Latihan campuran representatif: A=(2,3),B=(7,3); A'=R_x(A)=(2,−3); B'=T_AB(B)=
 28. Refleksi P=(3, -1) pada garis 1x+(-1)y=4; cari kaki H dan citra.
 29. Refleksi P=(4, 0) pada garis 2x+(0)y=5; cari kaki H dan citra.
 30. Refleksi P=(5, 1) pada garis 3x+(1)y=6; cari kaki H dan citra.
-31. P=(-4, -2, 3). Refleksikan melalui bidang xy,xz,yz dan origin secara terpisah.
-32. P=(-3, -1, 2). Refleksikan melalui bidang xy,xz,yz dan origin secara terpisah.
-33. P=(-2, 0, 1). Refleksikan melalui bidang xy,xz,yz dan origin secara terpisah.
-34. P=(-1, 1, 0). Refleksikan melalui bidang xy,xz,yz dan origin secara terpisah.
-35. P=(0, -2, -1). Refleksikan melalui bidang xy,xz,yz dan origin secara terpisah.
-36. P=(1, -1, -2). Refleksikan melalui bidang xy,xz,yz dan origin secara terpisah.
-37. P=(2, 0, 3). Refleksikan melalui bidang xy,xz,yz dan origin secara terpisah.
-38. P=(3, 1, 2). Refleksikan melalui bidang xy,xz,yz dan origin secara terpisah.
-39. Refleksi (-4, 2) melalui pusat (0, 2); buktikan pusat midpoint.
-40. Refleksi (-3, 1) melalui pusat (1, 1); buktikan pusat midpoint.
-41. Refleksi (-2, 0) melalui pusat (2, 0); buktikan pusat midpoint.
-42. Refleksi (-1, -1) melalui pusat (0, 2); buktikan pusat midpoint.
-43. Refleksi (0, -2) melalui pusat (1, 1); buktikan pusat midpoint.
-44. Refleksi (1, 2) melalui pusat (2, 0); buktikan pusat midpoint.
-45. Refleksi (2, 1) melalui pusat (0, 2); buktikan pusat midpoint.
-46. Refleksi (3, 0) melalui pusat (1, 1); buktikan pusat midpoint.
+31. P=(-4, -2, 3). Refleksikan melalui bidang xy,xz,yz dan titik asal secara terpisah.
+32. P=(-3, -1, 2). Refleksikan melalui bidang xy,xz,yz dan titik asal secara terpisah.
+33. P=(-2, 0, 1). Refleksikan melalui bidang xy,xz,yz dan titik asal secara terpisah.
+34. P=(-1, 1, 0). Refleksikan melalui bidang xy,xz,yz dan titik asal secara terpisah.
+35. P=(0, -2, -1). Refleksikan melalui bidang xy,xz,yz dan titik asal secara terpisah.
+36. P=(1, -1, -2). Refleksikan melalui bidang xy,xz,yz dan titik asal secara terpisah.
+37. P=(2, 0, 3). Refleksikan melalui bidang xy,xz,yz dan titik asal secara terpisah.
+38. P=(3, 1, 2). Refleksikan melalui bidang xy,xz,yz dan titik asal secara terpisah.
+39. Refleksi (-4, 2) melalui pusat (0, 2); buktikan pusat titik tengah.
+40. Refleksi (-3, 1) melalui pusat (1, 1); buktikan pusat titik tengah.
+41. Refleksi (-2, 0) melalui pusat (2, 0); buktikan pusat titik tengah.
+42. Refleksi (-1, -1) melalui pusat (0, 2); buktikan pusat titik tengah.
+43. Refleksi (0, -2) melalui pusat (1, 1); buktikan pusat titik tengah.
+44. Refleksi (1, 2) melalui pusat (2, 0); buktikan pusat titik tengah.
+45. Refleksi (2, 1) melalui pusat (0, 2); buktikan pusat titik tengah.
+46. Refleksi (3, 0) melalui pusat (1, 1); buktikan pusat titik tengah.
 47. Tuliskan -1035°=360k+w, 0≤w<360; beri arti dan sketsa arah akhir.
 48. Tuliskan -680°=360k+w, 0≤w<360; beri arti dan sketsa arah akhir.
 49. Tuliskan -365.5°=360k+w, 0≤w<360; beri arti dan sketsa arah akhir.
@@ -48815,14 +49208,14 @@ Latihan campuran representatif: A=(2,3),B=(7,3); A'=R_x(A)=(2,−3); B'=T_AB(B)=
 66. Putar P=(4, 2) sekitar C=(0, 0) sebesar 90°,180°,−90°,360° masing-masing.
 67. Putar P=(5, 1) sekitar C=(1, -1) sebesar 90°,180°,−90°,360° masing-masing.
 68. Putar P=(6, 0) sekitar C=(2, -2) sebesar 90°,180°,−90°,360° masing-masing.
-69. Poligon beraturan 5 sisi dengan label positif. Sudut rotasi pusat vertex 1→3; berapa sumbu refleksi?
-70. Poligon beraturan 6 sisi dengan label positif. Sudut rotasi pusat vertex 2→4; berapa sumbu refleksi?
-71. Poligon beraturan 7 sisi dengan label positif. Sudut rotasi pusat vertex 3→5; berapa sumbu refleksi?
-72. Poligon beraturan 8 sisi dengan label positif. Sudut rotasi pusat vertex 1→3; berapa sumbu refleksi?
-73. Poligon beraturan 9 sisi dengan label positif. Sudut rotasi pusat vertex 2→4; berapa sumbu refleksi?
-74. Poligon beraturan 10 sisi dengan label positif. Sudut rotasi pusat vertex 3→5; berapa sumbu refleksi?
-75. Poligon beraturan 11 sisi dengan label positif. Sudut rotasi pusat vertex 1→3; berapa sumbu refleksi?
-76. Poligon beraturan 12 sisi dengan label positif. Sudut rotasi pusat vertex 2→4; berapa sumbu refleksi?
+69. Poligon beraturan 5 sisi dengan label positif. Sudut rotasi pusat titik sudut 1→3; berapa sumbu refleksi?
+70. Poligon beraturan 6 sisi dengan label positif. Sudut rotasi pusat titik sudut 2→4; berapa sumbu refleksi?
+71. Poligon beraturan 7 sisi dengan label positif. Sudut rotasi pusat titik sudut 3→5; berapa sumbu refleksi?
+72. Poligon beraturan 8 sisi dengan label positif. Sudut rotasi pusat titik sudut 1→3; berapa sumbu refleksi?
+73. Poligon beraturan 9 sisi dengan label positif. Sudut rotasi pusat titik sudut 2→4; berapa sumbu refleksi?
+74. Poligon beraturan 10 sisi dengan label positif. Sudut rotasi pusat titik sudut 3→5; berapa sumbu refleksi?
+75. Poligon beraturan 11 sisi dengan label positif. Sudut rotasi pusat titik sudut 1→3; berapa sumbu refleksi?
+76. Poligon beraturan 12 sisi dengan label positif. Sudut rotasi pusat titik sudut 2→4; berapa sumbu refleksi?
 77. Cari T_AB(P), T_BA(P), T_AB(A) untuk A=(-6, 0), B=(2, 0), P=(-2, 4).
 78. Cari T_AB(P), T_BA(P), T_AB(A) untuk A=(-5, 1), B=(3, -1), P=(-1, 3).
 79. Cari T_AB(P), T_BA(P), T_AB(A) untuk A=(-4, 2), B=(4, -2), P=(0, 2).
@@ -48866,13 +49259,13 @@ Latihan campuran representatif: A=(2,3),B=(7,3); A'=R_x(A)=(2,−3); B'=T_AB(B)=
 117. Tentukan simetri huruf ideal H, T, E, O berbentuk lingkaran.
 118. Apakah palindrom selalu simetris terhadap garis vertikal?
 119. Buat dua palindrom sekaligus simetris optik dalam font blok ideal.
-120. Gambar setengah polygon [(0,0),(2,1),(3,2),(0,4)] dan lengkapi terhadap x=0.
+120. Gambar setengah poligon [(0,0),(2,1),(3,2),(0,4)] dan lengkapi terhadap x=0.
 121. Buat contoh quadrilateral tanpa simetri garis.
 122. Buktikan sumbu simetri n-gon reguler ada n.
 123. Apa beda pola inkblot simetri dengan inferensi klinis?
 124. Pilih satu objek nyata nyaris simetris, jelaskan cara menguji.
-125. Apakah aturan 'pilih titik pada lingkaran radius 2 dari P' merupakan mapping?
-126. Apakah F:R²→R² dengan F(x,y)=(x²,y) injektif dan apa fixed set?
+125. Apakah aturan 'pilih titik pada lingkaran radius 2 dari P' merupakan pemetaan?
+126. Apakah F:R²→R² dengan F(x,y)=(x²,y) injektif dan apa himpunan titik tetap?
 127. Bedakan F(P)=P dengan F(S)=S.
 128. Bukti R_L dua kali identitas.
 129. Rumus R_L dalam terminologi mediatriks.
@@ -48880,18 +49273,18 @@ Latihan campuran representatif: A=(2,3),B=(7,3); A'=R_x(A)=(2,−3); B'=T_AB(B)=
 131. Bagaimana menentukan R_L(Y) hanya straightedge jika pasangan X,X' sudah ada?
 132. Mengapa refleksi citra garis tidak bisa melengkung?
 133. Garis x=9 direfleksi dalam x-axis dan y-axis.
-134. Buktikan rumus S_C melalui midpoint dan titik tetap.
-135. Refleksi rectangle (1,0),(5,0),(5,2),(1,2) pada midpoint.
+134. Buktikan rumus S_C melalui titik tengah dan titik tetap.
+135. Refleksi persegi panjang (1,0),(5,0),(5,2),(1,2) pada titik tengah.
 136. Bukti G_180=S_C untuk semua titik.
-137. Rotasi sudut φ bukan kelipatan 360 memiliki fixed point apa?
-138. Perbedaan G_0 dan G_360 jika dilihat sebagai mapping dan sebagai gerak.
-139. Buktikan Gθ=Gφ iff θ−φ kelipatan 360 (pusat sama).
-140. Rotasi hexagon berlabel CCW dari P1 ke P3 sekitar P2, pilih sudut berorientasi.
-141. Dua triangle cermin mempunyai bentuk sama. Kapan rotasi dapat memetakan himpunan tetapi bukan label?
+137. Rotasi sudut φ bukan kelipatan 360 memiliki titik tetap apa?
+138. Perbedaan G_0 dan G_360 jika dilihat sebagai pemetaan dan sebagai gerak.
+139. Buktikan Gθ=Gφ jika dan hanya jika θ−φ kelipatan 360 (pusat sama).
+140. Rotasi segi enam berlabel CCW dari P1 ke P3 sekitar P2, pilih sudut berorientasi.
+141. Dua segitiga cermin mempunyai bentuk sama. Kapan rotasi dapat memetakan himpunan tetapi bukan label?
 142. Buktikan translasi melalui vektor AB sama dengan translasi O(B−A).
 143. Buktikan translasi mempertahankan jarak tanpa visual.
 144. Buat dua motif simetri translasi tak terbatas, dan jelaskan batas.
-145. Berikan fixed set bagi konstan, identitas, proyeksi x-axis, dilatasi r=1 dan r=2.
+145. Berikan himpunan titik tetap bagi konstan, identitas, proyeksi x-axis, dilatasi r=1 dan r=2.
 146. Bukti minimal jalur A→L→B bagi A,B sisi sama dengan refleksi.
 147. Jika kedua titik A,B berada di garis L, apakah minimizer unik?
 148. A=(0,1), B=(8,2), L1:y=−3,L2:y=5. Cari shortest A→L1→L2→B.
@@ -49021,41 +49414,41 @@ Latihan campuran representatif: A=(2,3),B=(7,3); A'=R_x(A)=(2,−3); B'=T_AB(B)=
 119. OTTO dan HOOH; setiap huruf vertikal simetris dan urutan terbalik sama.
 120. Pasangkan (2,1)→(−2,1), (3,2)→(−3,2), kedua titik x=0 tetap; sambung batas.
 121. (0,0),(4,0),(5,2),(1,2), panjang sisi 4 dan√5, sudut tak siku, bukan rhombus; cek sumbu kandidat tidak memenuhi.
-122. Pusat lingkar luar harus tetap; orbit vertex pertama dan urutan berbalik menentukan n kemungkinan sumbu; semua kandidat memang cocok karena gap sudut sama.
+122. Pusat lingkar luar harus tetap; orbit titik sudut pertama dan urutan berbalik menentukan n kemungkinan sumbu; semua kandidat memang cocok karena selisih sudut sama.
 123. Refleksi geometris menguji kesetaraan himpunan; tidak membuktikan validitas penilaian psikologi.
 124. Contoh daun: plot titik pada kedua sisi, gunakan jarak normal dan pasangan citra; ukur galat, jangan klaim tepat dari pandangan.
-125. Bukan tanpa pemilihan tunggal. Definisikan misalnya P+(2,0) untuk memberi tepat satu output.
+125. Bukan tanpa pemilihan tunggal. Definisikan misalnya P+(2,0) untuk memberi tepat satu keluaran.
 126. Tidak (±2,0) sama citra; fixed x=0,1, dua garis vertikal.
 127. Pertama satu titik tetap; kedua seluruh himpunan tetap tetapi boleh permutasi titik.
 128. Proyeksi kaki H tetap, perpindahan normal berubah tanda sekali, berubah balik kedua.
 129. P∉L ⇒ L mediatriks PP'; P∈L ⇒ P'=P.
 130. Q tetap dan refleksi melestarikan jarak; alternatif dua segitiga siku PHQ,P'HQ kongruen, kasus degenerat langsung.
 131. M=XY∩L,K=X'Y∩L; Y'=X'M∩XK. Alasan: dua garis dicitrakan menjadi garis; kasus degenerat pilih pasangan bantu.
-132. Formula affine memenuhi R(P+tD)=R(P)+t(R(P+D)−R(P)); t real dan arah citra nonzero.
+132. Rumus afin memenuhi R(P+tD)=R(P)+t(R(P+D)−R(P)); t real dan arah citra tak nol.
 133. x=9 tetap pada x-axis; x=−9 pada y-axis.
-134. 2C=P+P' ⇒ P'=2C−P. P'=P iff P=C.
-135. Pusat (3,1); pasangan vertex berlawanan saling bertukar; himpunan tetap.
+134. 2C=P+P' ⇒ P'=2C−P. P'=P jika dan hanya jika P=C.
+135. Pusat (3,1); pasangan titik sudut berlawanan saling bertukar; himpunan tetap.
 136. Arah radial berbalik dengan panjang tetap, pusat tetap; hasil 2C−P.
-137. Hanya pusat C, karena arah radial nonzero berubah.
-138. Mapping akhir sama. Riwayat gerak berbeda; fungsi akhir bukan lintasan waktu.
-139. Sisa sudut modulo 360 sama iff beda kelipatan. Jika sisa tidak sama, satu titik nonpusat memiliki arah radial citra berbeda.
+137. Hanya pusat C, karena arah radial tak nol berubah.
+138. Pemetaan akhir sama. Riwayat gerak berbeda; fungsi akhir bukan lintasan waktu.
+139. Sisa sudut modulo 360 sama jika dan hanya jika beda kelipatan. Jika sisa tidak sama, satu titik nonpusat memiliki arah radial citra berbeda.
 140. −120° atau 240°; interior 120°, arah P2→P1 ke P2→P3 searah jarum jam.
-141. Contoh triangle isosceles dengan simetri internal: rotasi dapat cocok setelah dua vertex tertukar; label yang terbalik bukan correspondence rotasi.
+141. Contoh segitiga isosceles dengan simetri internal: rotasi dapat cocok setelah dua titik sudut tertukar; label yang terbalik bukan korespondensi rotasi.
 142. Komponen perpindahan identik; T(P)=P+B−A untuk setiap P.
 143. T(P)−T(Q)=P−Q; norma kedua beda sama.
-144. Ulangi triangle berjarak 4 atau pola titik dua tinggi berulang periode 6. Gambar finite hanya potongan; bounded set tidak invarian nonzero.
+144. Ulangi segitiga berjarak 4 atau pola titik dua tinggi berulang periode 6. Gambar berhingga hanya potongan; bounded set tidak invarian tak nol.
 145. C; seluruh bidang; sumbu x; seluruh bidang; pusat C.
 146. AX=A'X; ketaksamaan segitiga memberi batas A'B; X* ruas A'B∩L mencapai, untuk X lain ketat.
 147. Tidak, semua X di ruas AB memberi panjang AB.
 148. A'=(0,−7), B'=(8,8); Δ=(8,15); t1=4/15,t2=12/15; X=(32/15,−3),Y=(96/15,5), minimum17.
 149. P,Q keduanya ditambah v, beda P−Q tidak berubah; hukum hanya bergantung jarak sama dalam model. Lingkungan relevan harus ikut dipindah.
-150. Tidak umum; contoh P=(−1,0),Q=(1,2), midpoint(0,1) bercitra (0,1); citra ujung (1,0),(1,2) pada x=1, jadi citra tidak pada ruas tersebut.
+150. Tidak umum; contoh P=(−1,0),Q=(1,2), titik tengah(0,1) bercitra (0,1); citra ujung (1,0),(1,2) pada x=1, jadi citra tidak pada ruas tersebut.
 
 ##### 11. Evaluasi mandiri
 
-Target 20/25. Untuk soal bukti, jawaban akhir tidak cukup: tulis definisi, alasan dan kesimpulan, untuk konstruksi tunjukkan tiap tahap.
+Sasaran 20/25. Untuk soal bukti, jawaban akhir tidak cukup: tulis definisi, alasan dan kesimpulan, untuk konstruksi tunjukkan tiap tahap.
 
-1. Segitiga kanan kaki 9,12 didilatasi 2/3. Tentukan hipotenusa, luas sebelum dan sesudah.
+1. Segitiga siku-siku kaki 9,12 didilatasi 2/3. Tentukan hipotenusa, luas sebelum dan sesudah.
 2. Apakah G(x,y)=(2x,2y) transformasi? Apakah isometri?
 3. F(x,y)=(0,y) dan G(x,y)=(x,0); apakah sama?
 4. Tentukan simetri garis bentuk persegi panjang tidak persegi, dan persegi.
@@ -49064,26 +49457,26 @@ Target 20/25. Untuk soal bukti, jawaban akhir tidak cukup: tulis definisi, alasa
 7. Refleksi P=(7,−2) pada x=3 dan y=1.
 8. Untuk L:2x+y=3, P=(4,0), cari H dan P'.
 9. Refleksi P=(1,2,−3) dalam bidang xz.
-10. Jelaskan bukti fixed set R_L=L.
+10. Jelaskan bukti himpunan titik tetap R_L=L.
 11. C=(−3,1), P=(2,−5). Cari refleksi melalui C.
-12. Apa citra garis y=−3 di refleksi origin?
+12. Apa citra garis y=−3 di refleksi titik asal?
 13. Selesaikan −1441°=360k+w.
 14. Rotasi P=(2,0) melalui O sebesar 135°.
 15. Rotasi P=(4,−2) melalui C=(1,1) sebesar 90°.
-16. Rotasi poligon beraturan 12-gon vertex 2→7 CCW; jumlah sumbu?
+16. Rotasi poligon beraturan 12-gon titik sudut 2→7 CCW; jumlah sumbu?
 17. Jika G_{C,θ}=I, θ apa?
 18. A=(−2,1), B=(3,−4), P=(6,6). Cari TAB(P).
 19. C=(1,2), D=(−2,7), dan A=(4,0),B=(1,5). Apakah TCD=TAB?
 20. Translasikan lingkaran pusat (1,−4),r=5, dengan v=(3,2).
-21. Translasi nonzero memiliki titik tetap?
+21. Translasi tak nol memiliki titik tetap?
 22. A=(1,4),B=(7,2), L:y=0. Titik optimum?
 23. Untuk A=(1,1),B=(7,2), L1:y=−2,L2:y=4 cari minimum jalur urut.
 24. Buktikan refleksi melestarikan jarak dengan dekomposisi normal.
-25. Buat mapping sendiri yang mempunyai dua garis titik tetap; beri contoh dan bukti.
+25. Buat pemetaan sendiri yang mempunyai dua garis titik tetap; beri contoh dan bukti.
 
 ##### 12. Pembahasan evaluasi dan gerbang
 
-1. Hyp 15→10; luas54→24.
+1. Hipotenusa 15→10; luas54→24.
 2. Pemetaan pada seluruh R²; bukan isometri (jarak faktor 2).
 3. Tidak, P=(1,2) memberi (0,2) vs (1,0).
 4. Masing-masing 2 dan 4.
@@ -49092,7 +49485,7 @@ Target 20/25. Untuk soal bukti, jawaban akhir tidak cukup: tulis definisi, alasa
 7. (−1,−2), (7,4).
 8. s=(8−3)/5=1; H=(2,−1), P'=(0,−2).
 9. (1,−2,−3).
-10. R_L(P)=P iff sN=0 iff s=0 iff N·P=k.
+10. R_L(P)=P jika dan hanya jika sN=0 jika dan hanya jika s=0 jika dan hanya jika N·P=k.
 11. 2C−P=(−8,7).
 12. y=3, x tetap menjangkau semua real.
 13. k=−5,w=359.
@@ -49107,9 +49500,9 @@ Target 20/25. Untuk soal bukti, jawaban akhir tidak cukup: tulis definisi, alasa
 22. A'=(1,−4),t=4/6, X=(5,0), minimum √72=6√2.
 23. A'=(1,−5),B'=(7,6), t1=3/11,t2=9/11; X=(29/11,−2),Y=(65/11,4); minimum√157.
 24. Beda P−Q = W_parallel+W_normal; refleksi membalik W_normal, norma kuadrat jumlah dua kuadrat sama.
-25. F(x,y)=(x,y²), fixed y²=y⇔y=0 atau 1. Output tepat satu tiap input, misalnya F(2,−3)=(2,9).
+25. F(x,y)=(x,y²), fixed y²=y⇔y=0 atau 1. Keluaran tepat satu tiap masukan, misalnya F(2,−3)=(2,9).
 
-**Audit:** R8 Bab 11 dan R1 Bab 6 §1 dibaca lengkap. Pemetaan dan kesamaan, semua transformasi, fixed set dan refleksi konstruksi, model jarak minimum satu/dua garis, eksperimen simetri dan translasi, sudut modulo, citra figur, hingga keluarga tambahan termasuk urutan transformasi, jarak, area dan sudut. Semua soal orisinal; kesalahan konvensi seperti sudut tak berorientasi vs putaran >180°, pola terbatas vs periodik, dan kondisi minimum dua batas dijelaskan. Bab berikutnya membuktikan karakterisasi umum isometri dan dasar formal kongruensi.
+**Audit:** R8 Bab 11 dan R1 Bab 6 §1 dibaca lengkap. Pemetaan dan kesamaan, semua transformasi, himpunan titik tetap dan refleksi konstruksi, model jarak minimum satu/dua garis, eksperimen simetri dan translasi, sudut modulo, citra figur, hingga keluarga tambahan termasuk urutan transformasi, jarak, luas dan sudut. Semua soal orisinal; kesalahan konvensi seperti sudut tak berorientasi vs putaran >180°, pola terbatas vs periodik, dan kondisi minimum dua batas dijelaskan. Bab berikutnya membuktikan karakterisasi umum isometri dan dasar formal kongruensi.
 
 #### Bab 10.2 A — Isometri, komposisi, invers dan aljabar simetri
 
@@ -49121,21 +49514,54 @@ Target 20/25. Untuk soal bukti, jawaban akhir tidak cukup: tulis definisi, alasa
 |---|---|---|
 | Isometri | Yunani *isos* (sama), *metron* (ukuran). | Pemetaan F:Rⁿ→Rⁿ yang mempertahankan jarak setiap pasangan titik. |
 | Rigid | Latin *rigidus*, kaku. | Sebutan intuitif bagi pemetaan yang tidak meregangkan jarak. Tidak berarti benda fisik selalu kaku. |
-| Injektif | Latin *in-jacere*, melempar ke dalam. | Input berbeda memberi output berbeda. |
-| Surjektif | Prancis *sur* (di atas) + akar *jacere*. | Setiap titik kodomain tercapai oleh sedikitnya satu input. |
+| Injektif | Latin *in-jacere*, melempar ke dalam. | Masukan berbeda memberi keluaran berbeda. |
+| Surjektif | Prancis *sur* (di atas) + akar *jacere*. | Setiap titik kodomain tercapai oleh sedikitnya satu masukan. |
 | Komposisi | Latin *componere*, menyusun bersama. | Menerapkan pemetaan satu demi satu dengan urutan tertentu. |
 | Asosiatif | Latin *associare*, menggabungkan. | Pengelompokan operasi tidak mengubah hasil; urutan operand tetap. |
-| Invers | Latin *invertere*, membalik. | Pemetaan yang mengembalikan hasil ke input, sisi kiri dan kanan identitas. |
+| Invers | Latin *invertere*, membalik. | Pemetaan yang mengembalikan hasil ke masukan, sisi kiri dan kanan identitas. |
 | Iterasi | Latin *iterare*, mengulang. | Komposisi berulang pemetaan dengan dirinya. |
 | Permutasi | Latin *permutare*, mengubah susunan. | Bijeksi dari himpunan terbatas ke dirinya; menukar label tanpa menghilangkan/menambah. |
 | Konjugasi | Latin *conjugare*, memasangkan. | Ekspresi H∘G∘H^{-1}, perubahan representasi oleh H. |
 | Grup | Prancis *groupe*, kumpulan. | Himpunan dengan operasi tertutup, asosiatif, identitas, invers setiap elemen; definisi ini diperkenalkan sebagai jembatan, bukan teori aljabar abstrak lengkap. |
 
-Definisi: d(F(P),F(Q))=d(P,Q) untuk seluruh P,Q. Artinya bukan hanya mempertahankan panjang satu sisi atau satu figur tertentu. Konstan F(P)=C gagal karena dua titik berbeda menjadi berjarak nol; dilatasi faktor r>0 ialah isometri iff r=1 (untuk P≠Q, d'=r d menuntut r=1). Jika r negatif yang diizinkan dari Bab 8.3, iff |r|=1; r=−1 adalah refleksi pusat. Proyeksi x-axis P_x(x,y)=(x,0) bukan isometri: P=(2,1),Q=(2,4) mempunyai jarak3, kedua citra (2,0). Proyeksi y-axis P_y(x,y)=(0,y): jarak citra |y−v| ≤√((x−u)²+(y−v)²); sama iff x=u. P_y(A)=P_y(B) hanya menunjukkan y_A=y_B, bukan A=B. Citra triangle (region atau batas) di y-axis adalah ruas dari ordinat minimum hingga maksimum, karena tiap titik segitiga mempunyai ordinat di interval itu, dan sisi yang menghubungkan dua titik ekstrem menerima setiap ordinat di antaranya; degenerat jika semua ordinat sama.
+Isometri adalah pemetaan $F$ yang mempertahankan jarak untuk **setiap** pasangan titik $P,Q$:
 
-Eksperimen: gambar P=(0,0),Q=(3,0),M=(3,4). Jarak PQ=3,QM=4,PM=5; sudut Q=90°. Gambar refleksi pada x=1, rotasi 90° pusat (1,1), translasi (−2,3), dilatasi r=3 pusat O. Hitung/ukur ulang semua pasangan: tiga pertama jarak {3,4,5}, terakhir {9,12,15}. Sudut kanan bertahan pada semuanya. Pilih dua garis paralel y=1 dan y=3; refleksi x=1 tetap horizontal, rotasi 90° origin menjadi x=−1 dan x=−3, translasi memberi dua horizontal lagi. Kesimpulan eksperimen bersifat ilustrasi: bukti universal di bawah.
+```math
+d(F(P),F(Q))=d(P,Q).
+```
 
-Sumber R8 menerima refleksi, rotasi, translasi, sudut dan pemetaan ruas/garis sebagai postulat pada urutan pedagogis itu; R1 memakai postulat pelestarian jarak transformasi dasar lalu membuktikan ruas. Kita sudah mempunyai rumus jarak koordinat, dot product dan definisi ruas, sehingga dapat memberi pembuktian langsung dengan jelas. Ini bukan menuduh sumber salah; pilihan aksioma dan urutan deduksi berbeda. Hindari membuktikan SAS dengan rotasi memakai SAS lagi. Bila mendasari kongruensi dari isometri, pelestarian jarak rotasi dibuktikan dari koordinat dan identitas trig atau geometri lingkaran yang sudah dipilih sebagai fondasi.
+Definisi ini lebih kuat daripada mempertahankan panjang satu sisi dari suatu bangun. Contoh pemetaan yang gagal:
+
+- Fungsi konstan $F(P)=C$ membawa dua titik berbeda ke titik yang sama, sehingga jarak citra nol.
+- Dilatasi dengan faktor $r>0$ mengalikan seluruh jarak dengan $r$. Karena itu, dilatasi tersebut adalah isometri tepat ketika $r=1$. Jika faktor negatif diizinkan, syaratnya menjadi $|r|=1$; faktor $r=-1$ menghasilkan refleksi pusat.
+- Proyeksi ke sumbu $x$ memetakan $(x,y)$ ke $(x,0)$. Titik $(2,1)$ dan $(2,4)$ semula berjarak 3, tetapi kedua citranya sama, yaitu $(2,0)$. Jadi proyeksi bukan isometri.
+
+Proyeksi ke sumbu $y$ memetakan $(x,y)$ ke $(0,y)$. Untuk dua titik $(x,y)$ dan $(u,v)$, bandingkan jarak citra dengan jarak asli:
+
+```math
+|y-v|\le\sqrt{(x-u)^2+(y-v)^2}.
+```
+
+Kesetaraan berlaku jika dan hanya jika $x=u$.
+
+Citra daerah segitiga, atau batas segitiga, melalui proyeksi ke sumbu $y$ adalah ruas dari ordinat terkecil hingga terbesar. Setiap ordinat antara kedua batas tercapai pada sisi yang menghubungkan dua titik sudut ekstrem. Ruas tersebut menyusut menjadi satu titik hanya jika semua ordinat sama.
+
+**Eksperimen.** Gambarkan titik $P=(0,0)$, $Q=(3,0)$, dan $M=(3,4)$.
+
+Jarak $PQ=3$, $QM=4$, $PM=5$, dan sudut di $Q$ siku-siku. Terapkan masing-masing transformasi secara terpisah:
+
+1. Refleksi pada garis $x=1$.
+2. Rotasi $90^\circ$ berpusat di $(1,1)$.
+3. Translasi dengan vektor $(-2,3)$.
+4. Dilatasi dengan faktor 3 berpusat di titik asal.
+
+Hitung ulang ketiga jarak pada setiap hasil. Tiga transformasi pertama mempertahankan himpunan jarak $\{3,4,5\}$. Dilatasi menghasilkan $\{9,12,15\}$. Sudut siku-siku dipertahankan oleh keempatnya.
+
+Ulangi dengan garis sejajar $y=1$ dan $y=3$. Refleksi pada $x=1$ mempertahankan arah horizontal. Rotasi $90^\circ$ mengubah keduanya menjadi garis vertikal $x=-1$ dan $x=-3$. Translasi menghasilkan dua garis horizontal lain.
+
+Eksperimen ini memberi ilustrasi. Bukti universal tetap diperlukan.
+
+Sumber R8 menerima refleksi, rotasi, translasi, sudut dan pemetaan ruas/garis sebagai postulat pada urutan pedagogis itu; R1 memakai postulat pelestarian jarak transformasi dasar lalu membuktikan ruas. Kita sudah mempunyai rumus jarak koordinat, hasil kali titik dan definisi ruas, sehingga dapat memberi pembuktian langsung dengan jelas. Ini bukan menuduh sumber salah; pilihan aksioma dan urutan deduksi berbeda. Hindari membuktikan SAS dengan rotasi memakai SAS lagi. Bila mendasari kongruensi dari isometri, pelestarian jarak rotasi dibuktikan dari koordinat dan identitas trig atau geometri lingkaran yang sudah dipilih sebagai fondasi.
 
 ##### 2. Norma dan jarak; contoh isometri dibuktikan
 
@@ -49149,15 +49575,15 @@ Contoh A=(−2,4), B=(1,−3); A−B=(−3,7), d=√58. Contoh titik irasional (
 
 Definisi isometri setara dengan |F(P)−F(Q)|=|P−Q|.
 1. Translasi T_v: beda citra P+v−Q−v=P−Q (jarak).
-2. Refleksi origin S_O: beda citra −(P−Q), norm sama. Refleksi pusat lain juga demikian (konstanta 2C membatalkan).
+2. Refleksi titik asal S_O: beda citra −(P−Q), norm sama. Refleksi pusat lain juga demikian (konstanta 2C membatalkan).
 3. Refleksi x-axis: P=(x,y),Q=(u,v), beda citra (x−u,−(y−v)); kuadrat norma sama. Refleksi terhadap L sembarang memakai dekomposisi normal dan komponen paralel yang telah dibuktikan pada Bab 10.1.
-4. Rotasi pusat O: dengan c=cosθ,s=sinθ dari unit circle, Qθ(x,y)=(cx−sy,sx+cy). Untuk perpindahan (u,v),
+4. Rotasi pusat O: dengan c=cosθ,s=sinθ dari lingkaran satuan, Qθ(x,y)=(cx−sy,sx+cy). Untuk perpindahan (u,v),
 
 ```math
 (cu-sv)^2+(su+cv)^2=(c^2+s^2)(u^2+v^2)=u^2+v^2.
 ```
 
-Karena (c,s) pada unit circle, c²+s²=1. Rumus rotasi koordinat memakai dasar representasi orthogonal dan arah positif Bab 10.1; teori trig lanjutan akan mengembangkannya. Ini bukti algebraic jarak setelah representasi tersebut diketahui, bukan memohon SAS. Pusat lain hanya menambah dan mengurangi C. Invers menggunakan θ berlawanan, valid untuk semua θ.
+Karena (c,s) pada lingkaran satuan, c²+s²=1. Rumus rotasi koordinat memakai dasar representasi ortogonal dan arah positif Bab 10.1; teori trig lanjutan akan mengembangkannya. Ini bukti aljabar jarak setelah representasi tersebut diketahui, bukan memohon SAS. Pusat lain hanya menambah dan mengurangi C. Invers menggunakan θ berlawanan, sah untuk semua θ.
     
 Untuk F isometri, bila P≠Q, d(P,Q)>0; d(F(P),F(Q))>0 sehingga F(P)≠F(Q). Jadi injektif. Tidak boleh menyimpulkan surjektif hanya dari injektif; pemetaan R→R contoh x↦e^x injektif tetapi tidak surjektif. Untuk isometri seluruh Euclidean space, surjektivitas benar namun membutuhkan pembuktian. Bab 10.2 B akan membuktikan melalui karakterisasi, bukan asumsi diam-diam.
 
@@ -49167,55 +49593,105 @@ Untuk titik berbeda P,Q, definisikan P'=F(P),Q'=F(Q). Jika M∈[P,Q], teorema SE
 
 Untuk inklusi sebaliknya, pilih Y∈[P',Q']; r=d(P',Y) antara 0 dan d(P',Q')=d(P,Q). Pada [P,Q] ada tepat satu M dengan d(P,M)=r, yakni M=P+(r/d(P,Q))(Q−P). Dari inklusi pertama, F(M) berada pada [P',Q'] dan jarak r dari P'; satu-satunya titik demikian ialah Y. Jadi **F([P,Q])=[P',Q']**. Jika P=Q, keduanya singleton. Perhatikan teknik umum: kesetaraan himpunan dibuktikan dengan dua inklusi; satu inklusi saja tidak cukup.
 
-Garis melalui P,Q terdiri atas [P,Q], sinar dari P menjauhi Q, dan sinar dari Q menjauhi P. Untuk M di luar ruas dan Q di antara P,M, SEG menyatakan d(P,M)=d(P,Q)+d(Q,M); citra memenuhi Q' di antara P',M'. Dengan demikian citra berada pada sinar bersesuaian. Untuk surjektivitas pada sinar, pilih Y di sinar citra dan pilih titik M di sinar asli dengan jarak sama dari P; keunikan posisi membuat F(M)=Y. Kasus sisi P simetris. Maka F(L)=garis melalui P',Q', dan citra setiap sinar adalah sinar dengan vertex citra dan arah melalui citra titik dalam sinar.
+Garis melalui P,Q terdiri atas [P,Q], sinar dari P menjauhi Q, dan sinar dari Q menjauhi P. Untuk M di luar ruas dan Q di antara P,M, SEG menyatakan d(P,M)=d(P,Q)+d(Q,M); citra memenuhi Q' di antara P',M'. Dengan demikian citra berada pada sinar bersesuaian. Untuk surjektivitas pada sinar, pilih Y di sinar citra dan pilih titik M di sinar asli dengan jarak sama dari P; keunikan posisi membuat F(M)=Y. Kasus sisi P simetris. Maka F(L)=garis melalui P',Q', dan citra setiap sinar adalah sinar dengan titik sudut citra dan arah melalui citra titik dalam sinar.
 
-Bila M=P+t(Q−P) dengan real t, rasio jarak dan arah sinar/ruas memastikan F(M)=P'+t(Q'−P') untuk t apa pun. Ini bukan pernyataan semua fungsi affine; ini akibat langsung isometri dan garis. Dengan mengatur P=origin, F dilanjutkan pada seluruh bidang di bab berikut.
+Bila M=P+t(Q−P) dengan real t, rasio jarak dan arah sinar/ruas memastikan F(M)=P'+t(Q'−P') untuk t apa pun. Ini bukan pernyataan semua fungsi afin; ini akibat langsung isometri dan garis. Dengan mengatur P=titik asal, F dilanjutkan pada seluruh bidang di bab berikut.
 
-Untuk dua sinar dari B melalui A,C, keduanya nonzero, dot product dapat dihitung dari tiga jarak:
+Untuk dua sinar dari B melalui A,C, keduanya tak nol, hasil kali titik dapat dihitung dari tiga jarak:
 
 ```math
 (A-B)\cdot(C-B)=\frac{d(A,B)^2+d(C,B)^2-d(A,C)^2}{2}.
 ```
 
-Jika isometri, pembilang dan norma kedua sisi tetap; rasio cosinus sudut tetap. Pada setengah lingkaran atas unit, tiap absis x menentukan ordinat unik y=√(1−x²), sehingga dua titik arah berbeda untuk θ∈[0,180°] tidak dapat mempunyai x yang sama; cosinus injektif di interval tersebut. Maka ukuran sudut sama. Untuk sudut siku, cukup dot0 atau converse Pythagoras dari tiga kuadrat jarak. Citra sinar telah pasti. Orientasi tanda sudut rotasi tidak selalu tetap karena refleksi dapat membalik.
+Jika $F$ adalah isometri, ketiga jarak dalam persamaan di atas tetap. Norma kedua vektor juga tetap, sehingga kosinus sudut antara keduanya tidak berubah.
 
-Garis paralel L,K yang berbeda tidak bersilangan. Andaikan F(L),F(K) berpotongan di X. Karena definisi image, X=F(P)=F(Q) untuk P∈L,Q∈K. Injektivitas memberi P=Q, kontradiksi. Citra keduanya garis, sehingga paralel; jika asli berimpit maka citra berimpit. Perpendicular: pilih titik potong B, A∈L,C∈K berbeda B. d(A,C)²=d(A,B)²+d(B,C)²; jarak citra sama, converse Pythagoras membuat sudut citra siku. Maka dua pasangan sisi rectangle tetap paralel dan empat sudut tetap siku; panjang sisi tetap, luas panjang×lebar sama. Untuk region rectangle, tunjukkan interior via ruas yang menghubungkan sisi berhadapan; hasil mencakup rectangle penuh. Triangle juga dipetakan ke triangle sebagai union ruas dari satu vertex ke sisi opposite, area sama melalui tinggi dan alas.
+Untuk sudut antara $0^\circ$ dan $180^\circ$, setiap absis pada setengah lingkaran satuan bagian atas menentukan satu ordinat, yaitu $\sqrt{1-x^2}$. Karena itu, fungsi kosinus injektif pada interval tersebut. Dua sudut yang memiliki kosinus sama pada interval itu harus sama.
+
+Untuk sudut siku-siku, kita juga dapat langsung memakai hasil kali titik nol atau kebalikan teorema Pythagoras. Ukuran sudut dipertahankan, tetapi arah putaran dapat dibalik oleh refleksi.
+
+Misalkan $L,K$ dua garis sejajar yang berbeda. Kita akan membuktikan bahwa kedua citranya juga sejajar. Andaikan ada titik $X$ yang terletak pada kedua citra.
+
+Berdasarkan definisi citra, terdapat $P\in L$ dan $Q\in K$ dengan $F(P)=X=F(Q)$. Karena isometri injektif, diperoleh $P=Q$. Ini bertentangan dengan asumsi bahwa $L$ dan $K$ adalah garis sejajar yang berbeda. Jadi kedua garis citra tidak berpotongan sehingga sejajar.
+
+Untuk garis tegak lurus, pilih titik potong $B$ serta titik $A,C$ yang masing-masing berada pada kedua garis. Teorema Pythagoras memberi
+
+```math
+d(A,C)^2=d(A,B)^2+d(B,C)^2.
+```
+
+Karena jarak dipertahankan, persamaan yang sama berlaku pada titik-titik citra. Kebalikan teorema Pythagoras memastikan sudut citra tetap siku-siku.
+
+Dengan demikian, dua pasangan sisi sejajar dan empat sudut siku-siku pada persegi panjang tetap dipertahankan, begitu pula panjang sisi dan luasnya. Daerah interior persegi panjang dapat dipandang sebagai gabungan ruas yang menghubungkan sisi berhadapan. Untuk segitiga, gunakan gabungan ruas dari satu titik sudut ke sisi di hadapannya. Luas segitiga tetap karena alas dan tinggi dipertahankan.
 
 ![Pelestarian ruas, garis dan sudut](books/basic-math/geometry/assets/isometry-segments.svg)
 
-Untuk lingkaran S pusat C radius r, jika F isometri maka F(S)⊆lingkaran pusat F(C) radius r. Jika F diketahui memiliki invers, pilih Y pada lingkaran target, X=F^{-1}(Y); d(X,C)=d(Y,F(C))=r, sehingga X∈S, Y∈F(S). Untuk cakram ganti =r menjadi ≤r. Tidak mengklaim hasil dua arah dengan injektif saja. Untuk transformasi dasar (telah terbukti invers), lingkaran/cakram selalu bercitra lingkaran/cakram dengan pusat citra C dan radius sama. Contoh S pusat (2,3), r=2:
+Untuk lingkaran S pusat C radius r, jika F isometri maka F(S)⊆lingkaran pusat F(C) radius r. Jika F diketahui memiliki invers, pilih Y pada lingkaran sasaran, X=F^{-1}(Y); d(X,C)=d(Y,F(C))=r, sehingga X∈S, Y∈F(S). Untuk cakram ganti =r menjadi ≤r. Tidak mengklaim hasil dua arah dengan injektif saja. Untuk transformasi dasar (telah terbukti invers), lingkaran/cakram selalu bercitra lingkaran/cakram dengan pusat citra C dan radius sama. Contoh S pusat (2,3), r=2:
 - refleksi melalui C: pusat tetap; semua titik dipasangkan antipodal;
 - refleksi x=−1: pusat (−4,3);
 - rotasi pusat O 90°,180°,270°: masing-masing pusat (−3,2),(−2,−3),(3,−2);
 - translasi (−2,5): pusat (0,8).
-Radius selalu 2. Sphere dan ball 3D analog jika F memiliki invers; tidak meringkas bola sebagai permukaan.
+Radius selalu 2. Permukaan bola dan bola 3D analog jika F memiliki invers; tidak meringkas bola sebagai permukaan.
 
 ##### 4. Titik tetap: dari satu hingga tiga, lalu ruang
 
-Jika F isometri dan Q tetap, untuk M dengan r=d(M,Q), maka F(M) harus di lingkaran pusat Q, radius r. **Semua** titik lingkaran mungkin sebagai citra karena rotasi tentang Q dengan sudut yang mengirim M ke titik target (r>0) ada, dan r=0 hanya Q. Jika P,Q dua titik tetap berbeda, setiap M pada garis PQ tetap. Buktikan kasus ruas, di luar lewat Q, dan di luar lewat P menggunakan SEG §3 dan sifat jarak menuju P/Q. Pada ruas, F(M) harus di ruas dan distance dari P sama; di luar melalui Q, Q'＝Q di antara P'=P dan M', dan jarak dari P sama; pada sisi satunya tukar P,Q. Ini menutup bukan cuma titik tengah, melainkan seluruh garis.
+Jika $F$ adalah isometri dan titik $Q$ tetap, setiap titik $M$ yang berjarak $r$ dari $Q$ harus mempunyai citra pada lingkaran berpusat $Q$ berjari-jari $r$. Semua titik pada lingkaran itu memang dapat dicapai oleh suatu rotasi yang sesuai.
+
+Jika $P,Q$ merupakan dua titik tetap berbeda, setiap titik pada garis $PQ$ juga tetap. Untuk membuktikannya, ada tiga kasus.
+
+- Titik $M$ pada ruas $[P,Q]$ mempunyai citra pada ruas yang sama, dengan jarak dari $P$ tetap. Posisi tersebut tunggal.
+- Untuk $M$ di luar ruas melalui $Q$, pelestarian jarak memastikan $Q$ berada di antara $P$ dan citra $M$, dan jarak citra $M$ dari $P$ tetap. Posisi pada sinar itu tunggal.
+- Untuk $M$ di luar ruas melalui $P$, tukar peran $P$ dan $Q$.
+
+Jadi yang dipertahankan bukan hanya titik tengah, melainkan seluruh garis.
 
 Untuk M di luar garis PQ, kemungkinan citranya adalah M atau refleksi M terhadap PQ. Ini mengikuti dua lingkaran pusat P,Q dan radius masing-masing d(P,M),d(Q,M); irisan maksimal dua titik. Cari koordinat dengan P=(0,0),Q=(d,0),d>0; jika M=(x,y) dan M'=(u,v), dari
 u²+v²=x²+y² dan (u−d)²+v²=(x−d)²+y²,
 pengurangan memberi u=x, lalu v²=y². Maka v=±y. Dua kemungkinan **untuk tiap titik** bukan berarti pilihan boleh bebas berbeda per titik: pelestarian jarak semua pasangan mengikatnya. Bab berikut membuktikan klasifikasi global.
 
-**Teorema tiga titik.** Jika F meninggalkan tiga titik P,Q,M yang noncollinear tetap, maka F identitas. Bukti geometris R1: semua titik pada garis PQ dan QM tetap. Untuk X di luar kedua garis, pilih Y∈PQ dan Z∈QM sehingga X,Y,Z collinear dan Y≠Z. Konstruksi: pilih Z∈QM bukan Q, dan hindari pilihan yang menghasilkan XZ sejajar PQ; hanya berhingga kandidat dilarang, garis QM mempunyai tak hingga titik. Maka garis XZ memotong PQ di Y≠Z. Karena Y,Z tetap, seluruh garis YZ tetap, khususnya X. Jika X di salah satu garis, sudah tetap. Jadi untuk tiap X, F(X)=X. Alternatif aljabar: F(X)=X atau refleksi terhadap PQ; jarak ke M off-line menghilangkan ambiguitas kecuali X pada PQ. 
+**Teorema tiga titik.** Jika isometri $F$ mempertahankan tiga titik $P,Q,M$ yang tidak segaris, maka $F$ merupakan identitas.
 
-Di R³, teorema ruas/garis dua titik tetap tetap valid dari SEG atau koordinat. Tiga titik noncollinear tetap memaksa **bidang** yang melaluinya tetap pointwise, dengan konstruksi garis yang sama di bidang, tetapi tidak seluruh ruang (refleksi melalui bidang memberi counterexample). Empat titik noncoplanar tetap memaksa identitas seluruh ruang. Bukti koordinat lebih umum: tetapkan titik P0, P1,…,Pn dengan v_i=P_i−P0 membentuk basis Rⁿ (linearly independent spanning, basis formal nanti). Untuk X dan Y=F(X), d(X,P_i)=d(Y,P_i) semua i. Kurangi persamaan kuadrat untuk i dari persamaan i=0; diperoleh 2(Y−X)·v_i=0. Karena v_i basis, Y−X orthogonal ke semua ruang, khususnya diri sendiri, sehingga |Y−X|²=0, X=Y. Di n=3 gunakan tiga vektor tidak coplanar. Asumsi yang dipakai: Euclidean squared distance, dot product positif, dan basis span. Generalisasi tidak menyatakan sembarang ruang metrik punya sifat demikian.
+Seluruh garis $PQ$ dan $QM$ tetap berdasarkan hasil sebelumnya. Untuk titik $X$ di luar kedua garis, pilih $Z$ pada garis $QM$ yang berbeda dari $Q$ dan sedemikian sehingga garis $XZ$ tidak sejajar dengan $PQ$. Hanya sejumlah berhingga pilihan yang dilarang, sedangkan garis $QM$ memiliki tak terhingga titik.
+
+Garis $XZ$ memotong $PQ$ di titik $Y$ yang berbeda dari $Z$. Karena $Y$ dan $Z$ tetap, seluruh garis $YZ$ tetap. Khususnya $X$ tetap.
+
+Jika $X$ sudah berada pada salah satu garis, ia langsung tetap. Dengan demikian $F(X)=X$ untuk setiap titik $X$.
+
+Bukti alternatif memakai koordinat: setelah $P,Q$ dipertahankan, setiap citra titik $X$ adalah $X$ sendiri atau refleksinya pada garis $PQ$. Jarak ke titik $M$ yang tidak berada pada garis tersebut menghilangkan pilihan kedua, kecuali saat $X$ sudah berada pada garis.
+
+Dalam ruang tiga dimensi, dua titik tetap yang berbeda juga membuat seluruh garisnya tetap. Tiga titik yang tidak segaris membuat seluruh bidang yang melalui ketiganya tetap, tetapi belum tentu seluruh ruang: refleksi terhadap bidang tersebut adalah contoh penyangkal. Empat titik yang tidak sebidang memaksa isometri menjadi identitas seluruh ruang.
+
+Berikut bukti koordinat yang lebih umum. Pilih titik $P_0,P_1,\ldots,P_n$ dengan vektor $v_i=P_i-P_0$ untuk $i=1,\ldots,n$ membentuk basis $\mathbb R^n$, yaitu sekumpulan vektor bebas linear yang merentang ruang. Definisi basis akan dipelajari lebih lanjut dalam aljabar linear.
+
+Misalkan $Y=F(X)$. Jika semua titik pilihan tetap, maka
+
+```math
+d(X,P_i)=d(Y,P_i)\qquad(i=0,\ldots,n).
+```
+
+Kuadratkan persamaan, kemudian kurangkan persamaan untuk $i$ dari persamaan untuk $i=0$. Setelah suku-suku yang sama dihilangkan, diperoleh
+
+```math
+2(Y-X)\cdot v_i=0.
+```
+
+Karena vektor-vektor $v_i$ membentuk basis, $Y-X$ tegak lurus semua vektor di ruang, termasuk dirinya sendiri. Maka $|Y-X|^2=0$, sehingga $X=Y$.
+
+Bukti ini memakai jarak Euclidean, perkalian titik positif, dan sifat basis merentang ruang. Tidak semua ruang metrik memiliki sifat serupa.
 
 Aplikasi:
-- Dua ruas berpotongan di midpoint O ⇒ S_O(P)=Q dan S_O(M)=N; d(P,M)=d(Q,N).
+- Dua ruas berpotongan di titik tengah O ⇒ S_O(P)=Q dan S_O(M)=N; d(P,M)=d(Q,N).
 - Sumbu L mediatriks PP' dan QQ' ⇒ R_L(P)=P',R_L(Q)=Q', d(P,Q)=d(P',Q').
-- Jika d(O,A)=d(O,A'),d(O,B)=d(O,B') dan sudut AOB sama dengan A'OB', rotasi tentang O membawa A ke A'. B mungkin ke B' atau refleksinya pada OA'; jika yang kedua, tambahkan refleksi OA'. Seluruh pasangan target tercapai, maka d(A,B)=d(A',B'). Kasus radial nol dikerjakan langsung. Ini memberi bukti SAS tanpa memakai SAS sebagai premis setelah isometri dasar dibuktikan.
+- Jika d(O,A)=d(O,A'),d(O,B)=d(O,B') dan sudut AOB sama dengan A'OB', rotasi tentang O membawa A ke A'. B mungkin ke B' atau refleksinya pada OA'; jika yang kedua, tambahkan refleksi OA'. Seluruh pasangan sasaran tercapai, maka d(A,B)=d(A',B'). Kasus radial nol dikerjakan langsung. Ini memberi bukti SAS tanpa memakai SAS sebagai premis setelah isometri dasar dibuktikan.
 
 ##### 5. Komposisi, urutan, identitas, asosiatif
 
-Dua pemetaan F,G dapat dikomposisikan jika output G berada dalam domain F. Di sini semua bidang→bidang. Definisi
+Dua pemetaan F,G dapat dikomposisikan jika keluaran G berada dalam domain F. Di sini semua bidang→bidang. Definisi
 
 ```math
 (F\circ G)(P)=F(G(P)).
 ```
 
-G dikerjakan lebih dulu. Ini posisi penulisan fungsi bersarang, bukan pilihan "kiri ke kanan". Eksperimen: R refleksi y-axis, G rotasi +90° sekitar origin. P=(3,1): R(P)=(−3,1), G(R(P))=(−1,−3). Tetapi G(P)=(−1,3), R(G(P))=(1,3). Jadi G∘R≠R∘G. Keduanya mewarisi isometri: untuk tiap P,Q,
+G dikerjakan lebih dulu. Ini posisi penulisan fungsi bersarang, bukan pilihan "kiri ke kanan". Eksperimen: R refleksi y-axis, G rotasi +90° sekitar titik asal. P=(3,1): R(P)=(−3,1), G(R(P))=(−1,−3). Tetapi G(P)=(−1,3), R(G(P))=(1,3). Jadi G∘R≠R∘G. Keduanya mewarisi isometri: untuk tiap P,Q,
 
 ```math
 d(F(G(P)),F(G(Q)))=d(G(P),G(Q))=d(P,Q).
@@ -49229,7 +49705,7 @@ I∘F=F∘I=F, karena I(P)=P. Asosiatif untuk semua fungsi dengan domain/kodomai
 ((F∘G)∘H)(P)=F(G(H(P)))=(F∘(G∘H))(P).
 Artinya boleh hilangkan tanda kurung, tetap urutan H dulu,G lalu,F terakhir. Komposisi 3–k isometri tetap isometri dengan induksi.
 
-Refleksi yang sama dua kali R_L²=I, tiga kali R_L³=R_L. Untuk dua garis perpendicular L,K berpotongan di O, pilih L x-axis, K y-axis; R_L∘R_K(x,y)=(−x,−y)=S_O, dan urutan terbalik sama. Bukti geometris: jika P memproyeksi pada L dan K menjadi kaki U,V, keempat proyeksi menghasilkan persegi panjang sejajar sumbu; tanda jarak dari sumbu berubah satu per satu, lekuk P→P'→P'' membuat O midpoint PP''; hasil refleksi pusat. Kasus P pada salah satu sumbu langsung. 
+Refleksi yang sama dua kali R_L²=I, tiga kali R_L³=R_L. Untuk dua garis tegak lurus L,K berpotongan di O, pilih L x-axis, K y-axis; R_L∘R_K(x,y)=(−x,−y)=S_O, dan urutan terbalik sama. Bukti geometris: jika P memproyeksi pada L dan K menjadi kaki U,V, keempat proyeksi menghasilkan persegi panjang sejajar sumbu; tanda jarak dari sumbu berubah satu per satu, lekuk P→P'→P'' membuat O titik tengah PP''; hasil refleksi pusat. Kasus P pada salah satu sumbu langsung. 
 
 Rotasi pusat sama: G_θ∘G_φ=G_{θ+φ}. Argumentasi arah: perpindahan radial φ diikuti θ menambah sudut berorientasi, modulo 360. Radius tidak berubah; pusat tetap. Untuk P,Q pada lingkaran pusat O radius r>0, terdapat rotasi unik G_PQ (sebagai pemetaan akhir, sudut modulo 360) dengan P→Q. Jika P,Q,M radius sama, G_QM∘G_PQ=G_PM, karena komposisi rotasi pusat sama dan mengirim P→M; G_PP=I. r=0 tidak menjamin unik (semua rotasi pusat sama menetapkan O).
     
@@ -49237,15 +49713,39 @@ Translasi T_u∘T_v=T_{u+v}=T_v∘T_u. Untuk sembarang P,Q ada tepat satu transl
 
 Refleksi R_L dengan normal N, translasi T_v:
 R_L(P+v)=R_L(P)+v−2(N·v)/(N·N)N.
-T_v(R_L(P))=R_L(P)+v. Keduanya sama untuk semua P iff N·v=0, yaitu v paralel L, termasuk v=0. Ini menjawab keluarga sumber R8 hlm.375 soal 7. Untuk S_O(P)=−P, S_O∘T_v∘S_O(P)=−(−P+v)=P−v=T_{−v}(P), bukan T_v kecuali v=0. Untuk S_C, komposisi S_C∘T_v∘S_C tetap T_{−v} karena konstanta pusat batal.
+T_v(R_L(P))=R_L(P)+v. Keduanya sama untuk semua P jika dan hanya jika N·v=0, yaitu v paralel L, termasuk v=0. Ini menjawab keluarga sumber R8 hlm.375 soal 7. Untuk S_O(P)=−P, S_O∘T_v∘S_O(P)=−(−P+v)=P−v=T_{−v}(P), bukan T_v kecuali v=0. Untuk S_C, komposisi S_C∘T_v∘S_C tetap T_{−v} karena konstanta pusat batal.
 
 Contoh komposisi rotasi dan refleksi: pada sumbu H(x,y)=(x,−y), V(x,y)=(−x,y), G(x,y)=(−y,x). H∘G(x,y)=(−y,−x), G∘H(x,y)=(y,x). V∘G(x,y)=(y,x), G∘V(x,y)=(−y,−x); H∘V=V∘H=G². H∘V∘G=G³, H∘V∘G²=I. Ini membantu praktik 12 urutan dan dua titik berbeda tanpa bergantung grafik.
 
 ##### 6. Iterasi, orde, invers dan hukum eksponen
 
-F^0=I, F^1=F, F^2=F∘F, F^n komposisi n kali untuk n natural. Hukum F^m∘F^n=F^{m+n} untuk m,n≥0 mengikuti penggabungan urutan n+m. Bukan perkalian nilai koordinat! Contoh T_v^3(P)=P+3v, bukan (P+v)^3. Jika G rotasi 90°, G^k=rotasi 90k°, urutan G,G²,G³,I berulang. Orde (order, Latin *ordo*, urutan) adalah bilangan bulat positif terkecil k dengan F^k=I jika ada. Refleksi garis/pusat nonidentity orde2. Rotasi 90° orde4, 60° orde6, 45° orde8, 30° orde12, 15° orde24. Untuk sudut θ/360 rasional a/b bentuk tereduksi, orde b; jika θ/360 irasional tidak ada orde hingga (kθ/360 integer bertentangan irasional). Translasi v≠0 tidak memiliki orde hingga sebab nv=0 tidak mungkin n positif. Identitas orde 1.
+Pangkat suatu pemetaan menyatakan komposisi berulang, bukan perpangkatan nilai koordinat.
 
-Invers F^{-1} dari F memenuhi F^{-1}∘F=F∘F^{-1}=I. Diperlukan dua sisi. Untuk pemetaan umum, proyeksi dan konstan tidak memiliki invers karena tidak injektif; jika inverse ada, F(P)=F(Q) ⇒ terapkan inverse memberi P=Q; setiap Y=F(F^{-1}(Y)) ⇒ surjektif. Sebaliknya jika F injektif dan surjektif, definisikan F^{-1}(Y) sebagai satu-satunya X dengan F(X)=Y; persamaan dua sisi langsung. Jika F isometri dan inverse ada, inverse juga isometri:
+```math
+F^0=I,\quad F^1=F,\quad F^2=F\circ F.
+```
+
+Untuk bilangan bulat tak negatif $m,n$, menggabungkan dua rangkaian komposisi menghasilkan $F^m\circ F^n=F^{m+n}$.
+
+Contoh: jika $T_v(P)=P+v$, maka $T_v^3(P)=P+3v$, bukan $(P+v)^3$.
+
+**Orde** (Latin *ordo*, urutan) adalah bilangan bulat positif terkecil $k$ sehingga $F^k=I$, jika bilangan demikian ada. Refleksi garis atau pusat yang bukan identitas berorde 2. Rotasi $90^\circ$ berorde 4, $60^\circ$ berorde 6, $45^\circ$ berorde 8, $30^\circ$ berorde 12, dan $15^\circ$ berorde 24.
+
+Secara umum, jika $\theta/360=a/b$ merupakan pecahan yang sudah disederhanakan, rotasi bersudut $\theta$ berorde $b$. Jika $\theta/360$ irasional, tidak ada orde berhingga. Translasi dengan vektor $v\ne0$ tidak memiliki orde berhingga karena $nv=0$ tidak mungkin untuk bilangan bulat positif $n$. Identitas berorde 1.
+
+Invers pemetaan $F$ adalah pemetaan $F^{-1}$ yang memenuhi kedua persamaan berikut:
+
+```math
+F^{-1}\circ F=I,\qquad F\circ F^{-1}=I.
+```
+
+Kedua sisi diperlukan. Fungsi proyeksi dan fungsi konstan pada bidang tidak memiliki invers karena tidak injektif.
+
+Jika invers ada dan $F(P)=F(Q)$, menerapkan invers memberi $P=Q$. Setiap titik $Y$ juga tercapai karena $Y=F(F^{-1}(Y))$. Jadi $F$ injektif sekaligus surjektif.
+
+Sebaliknya, jika $F$ injektif dan surjektif, definisikan $F^{-1}(Y)$ sebagai satu-satunya $X$ yang memenuhi $F(X)=Y$. Definisi ini langsung memenuhi kedua persamaan invers.
+
+Jika $F$ adalah isometri dan inversnya ada, inversnya juga merupakan isometri:
 
 ```math
 d(F^{-1}(Y),F^{-1}(Z))=d(F(F^{-1}(Y)),F(F^{-1}(Z)))=d(Y,Z).
@@ -49253,9 +49753,9 @@ d(F^{-1}(Y),F^{-1}(Z))=d(F(F^{-1}(Y)),F(F^{-1}(Z)))=d(Y,Z).
 
 Bab ini belum memakai klaim bahwa semua isometri bidang inversibel tanpa bukti; bab berikut menunjukkan itu.
 
-Uniqueness: jika U,V dua inverse F, U=U∘I=U∘(F∘V)=(U∘F)∘V=I∘V=V. Relasi Y=F(X) iff X=F^{-1}(Y). "Prapeta" bisa himpunan lebih dari satu input untuk fungsi umum; inverse image titik dari isometri invertibel tepat satu titik. 
+Keunikan: jika U,V dua invers F, U=U∘I=U∘(F∘V)=(U∘F)∘V=I∘V=V. Relasi Y=F(X) jika dan hanya jika X=F^{-1}(Y). "Prapeta" bisa himpunan lebih dari satu masukan untuk fungsi umum; invers citra titik dari isometri invertibel tepat satu titik. 
 
-Contoh inverse: R_L^{-1}=R_L, S_C^{-1}=S_C, G_{C,θ}^{-1}=G_{C,−θ}, T_v^{-1}=T_{−v}, T_AB^{-1}=T_BA. Untuk F,G invertibel,
+Contoh invers: R_L^{-1}=R_L, S_C^{-1}=S_C, G_{C,θ}^{-1}=G_{C,−θ}, T_v^{-1}=T_{−v}, T_AB^{-1}=T_BA. Untuk F,G invertibel,
 
 ```math
 (F\circ G)^{-1}=G^{-1}\circ F^{-1}.
@@ -49263,31 +49763,31 @@ Contoh inverse: R_L^{-1}=R_L, S_C^{-1}=S_C, G_{C,θ}^{-1}=G_{C,−θ}, T_v^{-1}=
 
 Cek kedua komposisi F∘G∘G^{-1}∘F^{-1}=I dan G^{-1}∘F^{-1}∘F∘G=I. Dengan 3 atau n fungsi, urutan semua dibalik. Khusus F=R1∘R2∘R3, F^{-1}=R3∘R2∘R1. 
 
-Definisikan F^{−k}=(F^{-1})^k untuk k>0. Hukum F^m∘F^n=F^{m+n} untuk integer semua tanda: jika tanda sama, gabungkan iterasi F atau inverse; jika berbeda, setiap pasangan F∘F^{-1}=I menghapus satu iterasi dari masing-masing. Sisa adalah jumlah bertanda; jika m+n=0, I. Tidak memakai komutatif global; F dan inverse memang saling membatalkan kedua arah. Contoh G_90^{-5}=G_{−450}=G_270, T_{(2,−1)}^{-3} adalah T_{(−6,3)}. 
+Definisikan F^{−k}=(F^{-1})^k untuk k>0. Hukum F^m∘F^n=F^{m+n} untuk bilangan bulat semua tanda: jika tanda sama, gabungkan iterasi F atau invers; jika berbeda, setiap pasangan F∘F^{-1}=I menghapus satu iterasi dari masing-masing. Sisa adalah jumlah bertanda; jika m+n=0, I. Tidak memakai komutatif global; F dan invers memang saling membatalkan kedua arah. Contoh G_90^{-5}=G_{−450}=G_270, T_{(2,−1)}^{-3} adalah T_{(−6,3)}. 
 
-Bila F^n=I, maka F^{n−1} inverse (kedua sisi F^n), bahkan tanpa mengasumsikan sebelumnya inverse ada. Jika n=1, F=I dan inverse juga F^0 atau F (pangkat positif 1). Bila F^4=F^7=I, F^7∘(F^4)^{-1}=F³=I; F^4∘(F³)^{-1}=F=I. Secara umum jika F^a=F^b=I dan gcd(a,b)=1, algoritma Euclid mengurangi dua eksponen hingga 1, jadi F=I. Jika gcd d>1, hanya dapat simpulkan F^d=I, misal rotasi180° memenuhi F^4=F^6=I tetapi bukan identitas. 
+Bila F^n=I, maka F^{n−1} invers (kedua sisi F^n), bahkan tanpa mengasumsikan sebelumnya invers ada. Jika n=1, F=I dan invers juga F^0 atau F (pangkat positif 1). Bila F^4=F^7=I, F^7∘(F^4)^{-1}=F³=I; F^4∘(F³)^{-1}=F=I. Secara umum jika F^a=F^b=I dan gcd(a,b)=1, algoritma Euclid mengurangi dua eksponen hingga 1, jadi F=I. Jika gcd d>1, hanya dapat simpulkan F^d=I, misal rotasi180° memenuhi F^4=F^6=I tetapi bukan identitas. 
 
-Cancellation: jika F invertibel dan F∘G=F∘H, komposisikan F^{-1} di kiri untuk G=H. Demikian cancellation kanan untuk G∘F=H∘F. Untuk fungsi injektif, cancellation kiri juga langsung; fungsi surjektif cancellation kanan langsung. Tidak boleh mencoret fungsi tanpa kondisi tersebut.
+Hukum pembatalan: jika F invertibel dan F∘G=F∘H, komposisikan F^{-1} di kiri untuk G=H. Demikian hukum pembatalan kanan untuk G∘F=H∘F. Untuk fungsi injektif, hukum pembatalan kiri juga langsung; fungsi surjektif hukum pembatalan kanan langsung. Tidak boleh mencoret fungsi tanpa kondisi tersebut.
 
-Jika F,G isometri dan sama pada tiga titik noncollinear P,Q,M, **dengan F^{-1} tersedia**, maka F^{-1}∘G isometri yang menetapkan P,Q,M sehingga identitas; komposisikan F di kiri: F=G. Teorema ini berguna ketika menguji kesetaraan aksi pada vertex tiga dari polygon: cukup tiga noncollinear, bukan hanya satu atau dua titik. Untuk sembarang fungsi nonisometri, 3 sampel belum cukup.
+Jika F,G isometri dan sama pada tiga titik tidak segaris P,Q,M, **dengan F^{-1} tersedia**, maka F^{-1}∘G isometri yang menetapkan P,Q,M sehingga identitas; komposisikan F di kiri: F=G. Teorema ini berguna ketika menguji kesetaraan aksi pada titik sudut tiga dari poligon: cukup tiga tidak segaris, bukan hanya satu atau dua titik. Untuk sembarang fungsi nonisometri, 3 sampel belum cukup.
 
 Jika dua pasangan titik P,Q dan P',Q' mempunyai jarak sama, ada isometri yang mengirim keduanya secara berlabel. Translasi v=P'−P membawa P→P', Q→X. Karena d(P',X)=d(P,Q)=d(P',Q'), rotasi sekitar P' yang memindahkan X→Q' ada. Jika P=Q, maka P'=Q' dan translasi saja cukup. Komposisi adalah isometri. Banyak pilihan mungkin jika mengizinkan refleksi, aspek klasifikasi dibahas kemudian.
 
-Uji T=T^{-1}: T_{v}=T_{−v} ⇒ v=−v ⇒ v=0, harus identitas. Untuk rotasi G_θ=G_{−θ} iff 2θ kelipatan 360 ⇒ θ kelipatan 180; contoh rotasi180 nonidentity.
+Uji T=T^{-1}: T_{v}=T_{−v} ⇒ v=−v ⇒ v=0, harus identitas. Untuk rotasi G_θ=G_{−θ} jika dan hanya jika 2θ kelipatan 360 ⇒ θ kelipatan 180; contoh rotasi180 bukan identitas.
 
 ##### 7. Tabel komposisi dan permutasi poligon beraturan
 
 Bagian ini menyiapkan aljabar simetri R1 hlm.158–162. Operasi dalam tabel bukan kali panjang. Entri baris A, kolom B berarti A∘B, yaitu B dikerjakan dahulu. Kita ingin menghitung semua isometri simetri suatu poligon beraturan, bukan mengira semua isometri bidang mempertahankan poligonnya.
 
-Label vertex regular n-gon dengan i=0,1,…,n−1 berurutan CCW. Itulah notasi indeks (sumber memakai 1 sampai n; penomoran tidak mengubah komposisi). G=rotasi 360/n derajat, sehingga G(i)=i+1 mod n. S=refleksi pada garis melalui pusat dan vertex 0, sehingga S(i)=−i mod n. Untuk n ganjil, vertex 0 terletak di sumbu vertikal agar S=V. Untuk n genap, vertex 0 dapat terletak pada sumbu horizontal agar S=H. Maka
+Label titik sudut poligon beraturan bersisi n dengan i=0,1,…,n−1 berurutan CCW. Itulah notasi indeks (sumber memakai 1 sampai n; penomoran tidak mengubah komposisi). G=rotasi 360/n derajat, sehingga G(i)=i+1 mod n. S=refleksi pada garis melalui pusat dan titik sudut 0, sehingga S(i)=−i mod n. Untuk n ganjil, titik sudut 0 terletak di sumbu vertikal agar S=V. Untuk n genap, titik sudut 0 dapat terletak pada sumbu horizontal agar S=H. Maka
 
 ```math
 G^n=I,\quad S^2=I,\quad SG^k(i)=-(i+k)\pmod n.
 ```
 
-Coba S G S(i)=−(−i+1)=i−1, sehingga SGS=G^{-1}; argumen kesetaraan: kedua isometri sama pada setiap vertex, lebih dari tiga noncollinear. Akibat SG^k=G^{-k}S; inilah cara mengganti posisi refleksi tanpa menganggap komutatif (k=1: G dan S biasanya tidak komutatif).
+Coba S G S(i)=−(−i+1)=i−1, sehingga SGS=G^{-1}; argumen kesetaraan: kedua isometri sama pada setiap titik sudut, sedikitnya tiga titik sudut yang tidak segaris. Akibat SG^k=G^{-k}S; inilah cara mengganti posisi refleksi tanpa menganggap komutatif (k=1: G dan S biasanya tidak komutatif).
     
-Semua komposisi di tabel dapat disederhanakan ke G^k atau SG^k (k=0,…,n−1), karena dua S membatalkan, G powers ditambahkan, dan SGS=G^{-1}. Rumus baris×kolom:
+Semua komposisi di tabel dapat disederhanakan ke G^k atau SG^k (k=0,…,n−1), karena dua S membatalkan, G pangkat ditambahkan, dan SGS=G^{-1}. Rumus baris×kolom:
 
 ```math
 \begin{aligned}
@@ -49298,9 +49798,29 @@ G^a(SG^b)&=SG^{b-a},\\
 \end{aligned}
 ```
 
-Semua eksponen direduksi modulo n. Contoh n=5: (SG^4)G^3=SG^7=SG²; G^4(SG²)=SG^{-2}=SG³. (SG³)(SG¹)=G^{−2}=G³. Invers setiap SG^k ialah dirinya, karena kuadrat I. Invers G^k=G^{n-k} untuk k bukan nol. Himpunan 2n aksi berbeda untuk n≥3 karena G^k menggeser urutan label dan SG^k membalik; jika keduanya sama untuk seluruh label, i+u=−i−v untuk semua i ⇒2≡0 mod n, mustahil n≥3. Setiap aksi simetri isometri poligon harus mengirim vertex ke vertex, tetangga vertex 0 ke salah satu dua tetangga vertex citra. Ini paling banyak 2n kemungkinan, dan yang terdaftar semuanya memenuhi, maka lengkap. Dalam argumen terakhir, isometri mempertahankan boundary dan jarak, dan vertex mesti dikenali sebagai titik dengan perubahan arah di boundary; dari tiga vertex yang berurutan/constraint tetangga, seluruh urutan ditentukan. Tidak mengklaim semua isometri bidang hanya 2n.
+Semua eksponen dalam tabel direduksi modulo $n$. Sebagai contoh, jika $n=5$:
 
-Untuk bujur sangkar pusat O, H refleksi horizontal, V vertikal. H,V commute dan HV=G² (rotasi180). Subgrup empat elemen:
+```math
+(SG^4)G^3=SG^7=SG^2.
+```
+
+```math
+G^4(SG^2)=SG^{-2}=SG^3.
+```
+
+```math
+(SG^3)(SG)=G^{-2}=G^3.
+```
+
+Invers setiap $SG^k$ adalah dirinya sendiri karena kuadratnya identitas. Invers $G^k$ untuk $k\ne0$ ialah $G^{n-k}$.
+
+Ada tepat $2n$ aksi simetri yang berbeda untuk $n\ge3$. Rotasi $G^k$ menggeser urutan label, sedangkan $SG^k$ membaliknya. Jika salah satu rotasi sama dengan salah satu refleksi pada semua label, kita akan memperoleh $2\equiv0\pmod n$, yang tidak mungkin untuk $n\ge3$.
+
+Mengapa tidak ada aksi lain? Setiap isometri yang mempertahankan poligon harus membawa titik sudut ke titik sudut. Citra titik sudut 0 mempunyai $n$ pilihan, dan citra tetangganya mempunyai dua pilihan. Ini memberikan paling banyak $2n$ kemungkinan. Semua aksi tersebut telah terdaftar.
+
+Argumen ini hanya mengklasifikasikan simetri poligon tertentu, bukan semua isometri bidang.
+
+Untuk bujur sangkar pusat O, H refleksi horizontal, V vertikal. H,V komutatif dan HV=G² (rotasi180). Subgrup empat elemen:
     
 | ∘ | I | H | V | HV |
 |---|---|---|---|---|
@@ -49309,8 +49829,8 @@ Untuk bujur sangkar pusat O, H refleksi horizontal, V vertikal. H,V commute dan 
 | V | V | HV | I | H |
 | HV | HV | V | H | I |
 
-Untuk square dengan vertex 0 di +x, H=S dan V=SG². Jika vertex awal di diagonal kanan atas (1,1) dan urutan CCW, H(i)=−i−1 mod4, V(i)=1−i mod4; lalu H=[3,2,1,0], V=[1,0,3,2], HV=VH=[2,3,0,1]. G=[1,2,3,0] tetap. Perubahan label hanya mengganti representasi, bukan isometri.
-Bagi n=4 ataupun n=6, V=G^{n/2}H=HG^{n/2}, sehingga tabel menggunakan V alih-alih H didapat dengan mengganti setiap SG^k menjadi VG^{k−n/2} dan sebaliknya. Khusus n=4, H G H=G³, HG=G³H. Untuk n=6, HG=G⁵H, G^6=I pertama. Untuk pentagon, G^5=I dan G^{-1}=G⁴. Tabel berikut lengkap dan verifikasi permutasi independen.
+Untuk persegi dengan titik sudut 0 di +x, H=S dan V=SG². Jika titik sudut awal di diagonal kanan atas (1,1) dan urutan CCW, H(i)=−i−1 mod4, V(i)=1−i mod4; lalu H=[3,2,1,0], V=[1,0,3,2], HV=VH=[2,3,0,1]. G=[1,2,3,0] tetap. Perubahan label hanya mengganti representasi, bukan isometri.
+Bagi n=4 ataupun n=6, V=G^{n/2}H=HG^{n/2}, sehingga tabel menggunakan V alih-alih H didapat dengan mengganti setiap SG^k menjadi VG^{k−n/2} dan sebaliknya. Khusus n=4, H G H=G³, HG=G³H. Untuk n=6, HG=G⁵H, G^6=I pertama. Untuk segi lima, G^5=I dan G^{-1}=G⁴. Tabel berikut lengkap dan verifikasi permutasi independen.
 
 Notasi singkat dalam tabel: G2 berarti G², SGk berarti S∘G^k. Daftar [a,b,c,…] menunjukkan citra indeks 0,1,2,… secara berurutan.
 
@@ -49464,22 +49984,22 @@ Tabel penuh memakai V diperoleh secara eksplisit dengan penggantian label di baw
 | VG4 | VG4 | VG5 | V | VG1 | VG2 | VG3 | G2 | G3 | G4 | G5 | I | G |
 | VG5 | VG5 | V | VG1 | VG2 | VG3 | VG4 | G | G2 | G3 | G4 | G5 | I |
 
-Tabel merupakan alat bukti: setiap baris dan kolom mengandung semua elemen sekali (cancellation dan inverse), baris/kolom identitas menyalin nama; tidak semua tabel simetris terhadap diagonal, karena SG≠GS. Istilah grup simetri/dihedral (Yunani di- dua, hedra sisi/dudukan dalam nomenklatur geometri) hanya label jembatan untuk kumpulan 2n dengan struktur tersebut; konvensi D_n atau D_{2n} bervariasi, maka tulis jumlah elemen dengan eksplisit. Teori grup sistematis disimpan untuk pembahasan permutasi.
+Tabel merupakan alat bukti: setiap baris dan kolom mengandung semua elemen sekali (hukum pembatalan dan invers), baris/kolom identitas menyalin nama; tidak semua tabel simetris terhadap diagonal, karena SG≠GS. Istilah grup simetri/dihedral (Yunani di- dua, hedra sisi/dudukan dalam nomenklatur geometri) hanya label jembatan untuk kumpulan 2n dengan struktur tersebut; konvensi D_n atau D_{2n} bervariasi, maka tulis jumlah elemen dengan eksplisit. Teori grup sistematis disimpan untuk pembahasan permutasi.
 
 ##### 8. Latihan bertingkat
 
-1. A=(-6, -3), B=(4, -2). Norma A, B, A−B; uji jarak setelah refleksi origin.
-2. A=(-5, -2), B=(3, -1). Norma A, B, A−B; uji jarak setelah refleksi origin.
-3. A=(-4, -1), B=(2, 0). Norma A, B, A−B; uji jarak setelah refleksi origin.
-4. A=(-3, 0), B=(1, 1). Norma A, B, A−B; uji jarak setelah refleksi origin.
-5. A=(-2, 1), B=(0, 2). Norma A, B, A−B; uji jarak setelah refleksi origin.
-6. A=(-1, 2), B=(-1, 3). Norma A, B, A−B; uji jarak setelah refleksi origin.
-7. A=(0, -3), B=(-2, 4). Norma A, B, A−B; uji jarak setelah refleksi origin.
-8. A=(1, -2), B=(-3, 5). Norma A, B, A−B; uji jarak setelah refleksi origin.
-9. A=(2, -1), B=(-4, 6). Norma A, B, A−B; uji jarak setelah refleksi origin.
-10. A=(3, 0), B=(4, 7). Norma A, B, A−B; uji jarak setelah refleksi origin.
-11. A=(4, 1), B=(3, 8). Norma A, B, A−B; uji jarak setelah refleksi origin.
-12. A=(5, 2), B=(2, 9). Norma A, B, A−B; uji jarak setelah refleksi origin.
+1. A=(-6, -3), B=(4, -2). Norma A, B, A−B; uji jarak setelah refleksi titik asal.
+2. A=(-5, -2), B=(3, -1). Norma A, B, A−B; uji jarak setelah refleksi titik asal.
+3. A=(-4, -1), B=(2, 0). Norma A, B, A−B; uji jarak setelah refleksi titik asal.
+4. A=(-3, 0), B=(1, 1). Norma A, B, A−B; uji jarak setelah refleksi titik asal.
+5. A=(-2, 1), B=(0, 2). Norma A, B, A−B; uji jarak setelah refleksi titik asal.
+6. A=(-1, 2), B=(-1, 3). Norma A, B, A−B; uji jarak setelah refleksi titik asal.
+7. A=(0, -3), B=(-2, 4). Norma A, B, A−B; uji jarak setelah refleksi titik asal.
+8. A=(1, -2), B=(-3, 5). Norma A, B, A−B; uji jarak setelah refleksi titik asal.
+9. A=(2, -1), B=(-4, 6). Norma A, B, A−B; uji jarak setelah refleksi titik asal.
+10. A=(3, 0), B=(4, 7). Norma A, B, A−B; uji jarak setelah refleksi titik asal.
+11. A=(4, 1), B=(3, 8). Norma A, B, A−B; uji jarak setelah refleksi titik asal.
+12. A=(5, 2), B=(2, 9). Norma A, B, A−B; uji jarak setelah refleksi titik asal.
 13. Translasikan ruas PQ dengan v=(2, 1), P=(-5, -3),Q=(1, 0); titik tengah dan panjang citra.
 14. Translasikan ruas PQ dengan v=(1, 2), P=(-4, -2),Q=(2, -1); titik tengah dan panjang citra.
 15. Translasikan ruas PQ dengan v=(0, 3), P=(-3, -1),Q=(3, -2); titik tengah dan panjang citra.
@@ -49540,28 +50060,28 @@ Tabel merupakan alat bukti: setiap baris dan kolom mengandung semua elemen sekal
 70. Urutan V∘J pada P=(1, -6), H refleksi x-axis, V y-axis, G rotasi90, J rotasi180.
 71. Urutan H∘V∘J pada P=(1, -6), H refleksi x-axis, V y-axis, G rotasi90, J rotasi180.
 72. Urutan V∘H∘J pada P=(1, -6), H refleksi x-axis, V y-axis, G rotasi90, J rotasi180.
-73. Sederhanakan G_-730∘G_250 dan inverse-nya (pusat sama).
-74. Sederhanakan G_-180∘G_180 dan inverse-nya (pusat sama).
-75. Sederhanakan G_45∘G_-100 dan inverse-nya (pusat sama).
-76. Sederhanakan G_92∘G_-92 dan inverse-nya (pusat sama).
-77. Sederhanakan G_360∘G_5 dan inverse-nya (pusat sama).
-78. Sederhanakan G_735∘G_-5 dan inverse-nya (pusat sama).
-79. Sederhanakan G_610∘G_170 dan inverse-nya (pusat sama).
-80. Sederhanakan G_-615∘G_375 dan inverse-nya (pusat sama).
-81. Sederhanakan G_270∘G_180 dan inverse-nya (pusat sama).
-82. Sederhanakan G_30∘G_-400 dan inverse-nya (pusat sama).
-83. Sederhanakan G_780∘G_260 dan inverse-nya (pusat sama).
-84. Sederhanakan G_1030∘G_210 dan inverse-nya (pusat sama).
-85. P=(-4, 0), Q=(-2, 5), M=(0, 2). Cari single translation T_QM∘T_PQ dan inverse.
-86. P=(-3, 1), Q=(-1, 4), M=(1, 1). Cari single translation T_QM∘T_PQ dan inverse.
-87. P=(-2, 2), Q=(0, 3), M=(2, 0). Cari single translation T_QM∘T_PQ dan inverse.
-88. P=(-1, 0), Q=(1, 2), M=(3, -1). Cari single translation T_QM∘T_PQ dan inverse.
-89. P=(0, 1), Q=(-2, 1), M=(4, -2). Cari single translation T_QM∘T_PQ dan inverse.
-90. P=(1, 2), Q=(-1, 0), M=(0, -3). Cari single translation T_QM∘T_PQ dan inverse.
-91. P=(2, 0), Q=(0, -1), M=(1, -4). Cari single translation T_QM∘T_PQ dan inverse.
-92. P=(3, 1), Q=(1, -2), M=(2, 2). Cari single translation T_QM∘T_PQ dan inverse.
-93. P=(4, 2), Q=(-2, -3), M=(3, 1). Cari single translation T_QM∘T_PQ dan inverse.
-94. P=(5, 0), Q=(-1, -4), M=(4, 0). Cari single translation T_QM∘T_PQ dan inverse.
+73. Sederhanakan G_-730∘G_250 dan invers-nya (pusat sama).
+74. Sederhanakan G_-180∘G_180 dan invers-nya (pusat sama).
+75. Sederhanakan G_45∘G_-100 dan invers-nya (pusat sama).
+76. Sederhanakan G_92∘G_-92 dan invers-nya (pusat sama).
+77. Sederhanakan G_360∘G_5 dan invers-nya (pusat sama).
+78. Sederhanakan G_735∘G_-5 dan invers-nya (pusat sama).
+79. Sederhanakan G_610∘G_170 dan invers-nya (pusat sama).
+80. Sederhanakan G_-615∘G_375 dan invers-nya (pusat sama).
+81. Sederhanakan G_270∘G_180 dan invers-nya (pusat sama).
+82. Sederhanakan G_30∘G_-400 dan invers-nya (pusat sama).
+83. Sederhanakan G_780∘G_260 dan invers-nya (pusat sama).
+84. Sederhanakan G_1030∘G_210 dan invers-nya (pusat sama).
+85. P=(-4, 0), Q=(-2, 5), M=(0, 2). Cari single translasi T_QM∘T_PQ dan invers.
+86. P=(-3, 1), Q=(-1, 4), M=(1, 1). Cari single translasi T_QM∘T_PQ dan invers.
+87. P=(-2, 2), Q=(0, 3), M=(2, 0). Cari single translasi T_QM∘T_PQ dan invers.
+88. P=(-1, 0), Q=(1, 2), M=(3, -1). Cari single translasi T_QM∘T_PQ dan invers.
+89. P=(0, 1), Q=(-2, 1), M=(4, -2). Cari single translasi T_QM∘T_PQ dan invers.
+90. P=(1, 2), Q=(-1, 0), M=(0, -3). Cari single translasi T_QM∘T_PQ dan invers.
+91. P=(2, 0), Q=(0, -1), M=(1, -4). Cari single translasi T_QM∘T_PQ dan invers.
+92. P=(3, 1), Q=(1, -2), M=(2, 2). Cari single translasi T_QM∘T_PQ dan invers.
+93. P=(4, 2), Q=(-2, -3), M=(3, 1). Cari single translasi T_QM∘T_PQ dan invers.
+94. P=(5, 0), Q=(-1, -4), M=(4, 0). Cari single translasi T_QM∘T_PQ dan invers.
 95. Hitung S_O∘T_(-1, 2)∘S_O(P) untuk P=(-4, -3).
 96. Hitung S_O∘T_(0, 1)∘S_O(P) untuk P=(-3, -2).
 97. Hitung S_O∘T_(1, 0)∘S_O(P) untuk P=(-2, -1).
@@ -49572,16 +50092,16 @@ Tabel merupakan alat bukti: setiap baris dan kolom mengandung semua elemen sekal
 102. Hitung S_O∘T_(0, 0)∘S_O(P) untuk P=(3, -1).
 103. Hitung S_O∘T_(1, -1)∘S_O(P) untuk P=(4, 0).
 104. Hitung S_O∘T_(-1, -2)∘S_O(P) untuk P=(5, 1).
-105. Orde rotasi 15°, dan inverse sebagai pangkat positif?
-106. Orde rotasi 20°, dan inverse sebagai pangkat positif?
-107. Orde rotasi 24°, dan inverse sebagai pangkat positif?
-108. Orde rotasi 72°, dan inverse sebagai pangkat positif?
-109. Orde rotasi 120°, dan inverse sebagai pangkat positif?
-110. Orde rotasi 150°, dan inverse sebagai pangkat positif?
-111. Orde rotasi 210°, dan inverse sebagai pangkat positif?
-112. Orde rotasi 270°, dan inverse sebagai pangkat positif?
-113. Orde rotasi 225°, dan inverse sebagai pangkat positif?
-114. Orde rotasi 300°, dan inverse sebagai pangkat positif?
+105. Orde rotasi 15°, dan invers sebagai pangkat positif?
+106. Orde rotasi 20°, dan invers sebagai pangkat positif?
+107. Orde rotasi 24°, dan invers sebagai pangkat positif?
+108. Orde rotasi 72°, dan invers sebagai pangkat positif?
+109. Orde rotasi 120°, dan invers sebagai pangkat positif?
+110. Orde rotasi 150°, dan invers sebagai pangkat positif?
+111. Orde rotasi 210°, dan invers sebagai pangkat positif?
+112. Orde rotasi 270°, dan invers sebagai pangkat positif?
+113. Orde rotasi 225°, dan invers sebagai pangkat positif?
+114. Orde rotasi 300°, dan invers sebagai pangkat positif?
 115. Pada n=3, sederhanakan (SG^0)(SG^2) dan beri permutasi indeks.
 116. Pada n=4, sederhanakan (SG^1)(SG^3) dan beri permutasi indeks.
 117. Pada n=5, sederhanakan (SG^2)(SG^4) dan beri permutasi indeks.
@@ -49592,14 +50112,14 @@ Tabel merupakan alat bukti: setiap baris dan kolom mengandung semua elemen sekal
 122. Pada n=6, sederhanakan (SG^1)(SG^3) dan beri permutasi indeks.
 123. Pada n=3, sederhanakan (SG^2)(SG^1) dan beri permutasi indeks.
 124. Pada n=4, sederhanakan (SG^1)(SG^3) dan beri permutasi indeks.
-125. Pada n=3, sederhanakan G^1(SG^0) dan sebut inverse.
-126. Pada n=4, sederhanakan G^2(SG^2) dan sebut inverse.
-127. Pada n=5, sederhanakan G^3(SG^4) dan sebut inverse.
-128. Pada n=6, sederhanakan G^4(SG^0) dan sebut inverse.
-129. Pada n=3, sederhanakan G^2(SG^2) dan sebut inverse.
-130. Pada n=4, sederhanakan G^2(SG^2) dan sebut inverse.
-131. Pada n=5, sederhanakan G^2(SG^2) dan sebut inverse.
-132. Pada n=6, sederhanakan G^2(SG^2) dan sebut inverse.
+125. Pada n=3, sederhanakan G^1(SG^0) dan sebut invers.
+126. Pada n=4, sederhanakan G^2(SG^2) dan sebut invers.
+127. Pada n=5, sederhanakan G^3(SG^4) dan sebut invers.
+128. Pada n=6, sederhanakan G^4(SG^0) dan sebut invers.
+129. Pada n=3, sederhanakan G^2(SG^2) dan sebut invers.
+130. Pada n=4, sederhanakan G^2(SG^2) dan sebut invers.
+131. Pada n=5, sederhanakan G^2(SG^2) dan sebut invers.
+132. Pada n=6, sederhanakan G^2(SG^2) dan sebut invers.
 133. T translasi perpindahan (1, 0), P=(2, -1). T^-3(P)?
 134. T translasi perpindahan (2, -1), P=(2, -1). T^-2(P)?
 135. T translasi perpindahan (3, -2), P=(2, -1). T^-1(P)?
@@ -49610,7 +50130,7 @@ Tabel merupakan alat bukti: setiap baris dan kolom mengandung semua elemen sekal
 140. Buktikan isometri injektif.
 141. Apakah definisi isometri menyatakan secara eksplisit surjektif?
 142. Untuk proyeksi y-axis, hitung citra A=(3,4), B=(−2,−1), jarak mula/citra.
-143. Citra triangle ordinat −3,5,2 oleh proyeksi y-axis?
+143. Citra segitiga ordinat −3,5,2 oleh proyeksi y-axis?
 144. Dilatasi r≥0 mana isometri?
 145. Buktikan |A|=|−A| dengan koordinat.
 146. Pembuktian rotasi sebagai isometri tanpa SAS?
@@ -49618,48 +50138,48 @@ Tabel merupakan alat bukti: setiap baris dan kolom mengandung semua elemen sekal
 148. Buktikan citra garis penuh dari ruas dan dua sinar.
 149. Buktikan sudut siku-siku terpelihara.
 150. Mengapa paralel berbeda tetap paralel?
-151. Apa yang dibutuhkan untuk membuktikan cakram image = cakram?
+151. Apa yang dibutuhkan untuk membuktikan cakram citra = cakram?
 152. P,Q dua titik tetap, M di luar ruas melalui Q. Bukti M tetap.
 153. Apa semua titik mungkin bagi F(M) bila hanya Q tetap?
-154. Buktikan tiga titik noncollinear tetap memaksa identitas.
-155. Dalam R³, apakah 3 titik noncollinear tetap membuat seluruh mapping identity?
+154. Buktikan tiga titik tidak segaris tetap memaksa identitas.
+155. Dalam R³, apakah 3 titik tidak segaris tetap membuat seluruh pemetaan identitas?
 156. Dua ruas PQ dan MN saling membagi di O, apa d(P,M) vs d(Q,N)?
 157. Jika L mediatriks PP' dan QQ', apa d(P,Q) vs d(P',Q')?
-158. Dua triangle radial dari O dengan panjang pasangan dan sudut sama: isometri apa membuktikan jarak ujung?
-159. Beri counterexample komutatif umum isometri.
+158. Dua segitiga radial dari O dengan panjang pasangan dan sudut sama: isometri apa membuktikan jarak ujung?
+159. Beri contoh penyangkal komutatif umum isometri.
 160. Bukti asosiatif komposisi fungsi.
-161. Kapan T_v commute dengan R_L?
-162. Bukti dua refleksi melalui perpendicular lines sama dengan S_O.
+161. Kapan T_v komutatif dengan R_L?
+162. Bukti dua refleksi melalui tegak lurus garis-garis sama dengan S_O.
 163. Komposisi G_QM∘G_PQ dengan P,Q,M pada lingkaran radius positif?
 164. G_QM unik jika Q=M=pusat?
 165. Jika T=T^{-1}, apakah T identitas?
 166. Jika G=G^{-1}, apakah G identitas?
 167. F^5=I, F^8=I. Buktikan F=I.
-168. F^9=I. Tulis inverse sebagai pangkat.
-169. Beri inverse dari F=R1∘R2∘R3.
-170. Bukti cancellation jika F invertibel.
-171. Buktikan F=G jika F inverse tersedia dan sama pada 3 titik noncollinear.
-172. Proyeksi P_x(x,y)=(x,0) memiliki inverse?
-173. Satu mapping yang menunjukkan F∘G=I tetapi G∘F≠I di domain nonfinite?
+168. F^9=I. Tulis invers sebagai pangkat.
+169. Beri invers dari F=R1∘R2∘R3.
+170. Bukti hukum pembatalan jika F invertibel.
+171. Buktikan F=G jika F invers tersedia dan sama pada 3 titik tidak segaris.
+172. Proyeksi P_x(x,y)=(x,0) memiliki invers?
+173. Satu pemetaan yang menunjukkan F∘G=I tetapi G∘F≠I di domain nonfinite?
 174. P=(1,2),Q=(4,2),P'=(−1,3),Q'=(−1,6). Bentuk isometri pasangan.
 175. Buat pola lattice: T kanan 2,U atas3; posisi T³U², T²U^{-1} dari (0,0).
-176. Pada square dengan vertex 0 diagonal kanan atas, daftar H,V,HV,VH.
-177. Mengapa tabel komposisi square H,V,HG² dst bukan tabel angka?
+176. Pada persegi dengan titik sudut 0 diagonal kanan atas, daftar H,V,HV,VH.
+177. Mengapa tabel komposisi persegi H,V,HG² dst bukan tabel angka?
 178. Pada n=4, H G H =? HG=G^kH untuk k positif minimum?
 179. Pada n=6, HG=G^kH, orde G?
-180. Pada n=5, orde G72 dan inverse?
+180. Pada n=5, orde G72 dan invers?
 181. Tuliskan sendiri seluruh tabel 2n elemen n=3 tanpa melihat §7.
 182. Tuliskan seluruh tabel n=4 memakai S, lalu pakai V.
-183. Tuliskan seluruh tabel n=5 dan n=6, beserta permutasi V untuk hexagon.
+183. Tuliskan seluruh tabel n=5 dan n=6, beserta permutasi V untuk segi enam.
 184. Buktikan semua SG^k punya orde2, untuk n≥3.
-185. Sebut inverse dari T_v∘G∘H.
-186. Apa beda involusi dan inverse?
+185. Sebut invers dari T_v∘G∘H.
+186. Apa beda involusi dan invers?
 187. Jika F^4=F^6=I, apakah F identitas?
 188. Injektif pada domain tak hingga apakah otomatis surjektif?
-189. Gambar L-shape berverteks (1,1),(4,1),(4,2),(2,2),(2,5),(1,5), lakukan V, S_O∘H, H∘S_O, V². Beri semua vertex citra.
+189. Gambar L-shape berverteks (1,1),(4,1),(4,2),(2,2),(2,5),(1,5), lakukan V, S_O∘H, H∘S_O, V². Beri semua titik sudut citra.
 190. Dari P=(1,1), T kanan2,U atas3; plot salinan motif pada T^k,U^k (k=1..4), T∘U,T²∘U,T³∘U,T∘U²,T∘U³,T²∘U².
 191. Untuk ruas [P,Q] dengan P=(1,−2),Q=(4,3) hitung citra setelah refleksi pusat C=(2,1), refleksi y, rotasi90, rotasi180, dan translasi (3,−1).
-192. Lingkaran pusat (−2,3),r=5: refleksi pusat, refleksi x=8, rotasi origin 90,180,270, translasi (4,−2).
+192. Lingkaran pusat (−2,3),r=5: refleksi pusat, refleksi x=8, rotasi titik asal 90,180,270, translasi (4,−2).
 
 ##### 9. Pembahasan latihan
 
@@ -49675,18 +50195,18 @@ Tabel merupakan alat bukti: setiap baris dan kolom mengandung semua elemen sekal
 10. |A|=√9, |B|=√65, jarak=√50; beda citra negatif dari A−B, norma sama.
 11. |A|=√17, |B|=√73, jarak=√50; beda citra negatif dari A−B, norma sama.
 12. |A|=√29, |B|=√85, jarak=√58; beda citra negatif dari A−B, norma sama.
-13. P'=(-3, -2), Q'=(3, 1), midpoint=(0,-0.5), panjang √45.
-14. P'=(-3, 0), Q'=(3, 1), midpoint=(0,0.5), panjang √37.
-15. P'=(-3, 2), Q'=(3, 1), midpoint=(0,1.5), panjang √37.
-16. P'=(-3, 1), Q'=(3, -2), midpoint=(0,-0.5), panjang √45.
-17. P'=(-3, 3), Q'=(3, 2), midpoint=(0,2.5), panjang √37.
-18. P'=(-3, 5), Q'=(-2, 2), midpoint=(-2.5,3.5), panjang √10.
-19. P'=(3, 4), Q'=(4, -1), midpoint=(3.5,1.5), panjang √26.
-20. P'=(3, -1), Q'=(4, -1), midpoint=(3.5,-1), panjang √1.
-21. P'=(3, 1), Q'=(4, 3), midpoint=(3.5,2), panjang √5.
-22. P'=(3, 0), Q'=(4, 0), midpoint=(3.5,0), panjang √1.
-23. P'=(3, 2), Q'=(-1, 0), midpoint=(1,1), panjang √20.
-24. P'=(3, 4), Q'=(-1, 0), midpoint=(1,2), panjang √32.
+13. P'=(-3, -2), Q'=(3, 1), titik tengah=(0,-0.5), panjang √45.
+14. P'=(-3, 0), Q'=(3, 1), titik tengah=(0,0.5), panjang √37.
+15. P'=(-3, 2), Q'=(3, 1), titik tengah=(0,1.5), panjang √37.
+16. P'=(-3, 1), Q'=(3, -2), titik tengah=(0,-0.5), panjang √45.
+17. P'=(-3, 3), Q'=(3, 2), titik tengah=(0,2.5), panjang √37.
+18. P'=(-3, 5), Q'=(-2, 2), titik tengah=(-2.5,3.5), panjang √10.
+19. P'=(3, 4), Q'=(4, -1), titik tengah=(3.5,1.5), panjang √26.
+20. P'=(3, -1), Q'=(4, -1), titik tengah=(3.5,-1), panjang √1.
+21. P'=(3, 1), Q'=(4, 3), titik tengah=(3.5,2), panjang √5.
+22. P'=(3, 0), Q'=(4, 0), titik tengah=(3.5,0), panjang √1.
+23. P'=(3, 2), Q'=(-1, 0), titik tengah=(1,1), panjang √20.
+24. P'=(3, 4), Q'=(-1, 0), titik tengah=(1,2), panjang √32.
 25. (-2, -5); norm tetap √29.
 26. (2, 5); norm tetap √29.
 27. (2, 5); norm tetap √29.
@@ -49735,28 +50255,28 @@ Tabel merupakan alat bukti: setiap baris dan kolom mengandung semua elemen sekal
 70. (1, 6); norm tetap √37.
 71. (1, -6); norm tetap √37.
 72. (1, -6); norm tetap √37.
-73. G_240; inverse G_120.
-74. G_0; inverse G_0.
-75. G_305; inverse G_55.
-76. G_0; inverse G_0.
-77. G_5; inverse G_355.
-78. G_10; inverse G_350.
-79. G_60; inverse G_300.
-80. G_120; inverse G_240.
-81. G_90; inverse G_270.
-82. G_350; inverse G_10.
-83. G_320; inverse G_40.
-84. G_160; inverse G_200.
-85. T_PM, v=(4, 2); inverse T_MP, v=(-4, -2).
-86. T_PM, v=(4, 0); inverse T_MP, v=(-4, 0).
-87. T_PM, v=(4, -2); inverse T_MP, v=(-4, 2).
-88. T_PM, v=(4, -1); inverse T_MP, v=(-4, 1).
-89. T_PM, v=(4, -3); inverse T_MP, v=(-4, 3).
-90. T_PM, v=(-1, -5); inverse T_MP, v=(1, 5).
-91. T_PM, v=(-1, -4); inverse T_MP, v=(1, 4).
-92. T_PM, v=(-1, 1); inverse T_MP, v=(1, -1).
-93. T_PM, v=(-1, -1); inverse T_MP, v=(1, 1).
-94. T_PM, v=(-1, 0); inverse T_MP, v=(1, 0).
+73. G_240; invers G_120.
+74. G_0; invers G_0.
+75. G_305; invers G_55.
+76. G_0; invers G_0.
+77. G_5; invers G_355.
+78. G_10; invers G_350.
+79. G_60; invers G_300.
+80. G_120; invers G_240.
+81. G_90; invers G_270.
+82. G_350; invers G_10.
+83. G_320; invers G_40.
+84. G_160; invers G_200.
+85. T_PM, v=(4, 2); invers T_MP, v=(-4, -2).
+86. T_PM, v=(4, 0); invers T_MP, v=(-4, 0).
+87. T_PM, v=(4, -2); invers T_MP, v=(-4, 2).
+88. T_PM, v=(4, -1); invers T_MP, v=(-4, 1).
+89. T_PM, v=(4, -3); invers T_MP, v=(-4, 3).
+90. T_PM, v=(-1, -5); invers T_MP, v=(1, 5).
+91. T_PM, v=(-1, -4); invers T_MP, v=(1, 4).
+92. T_PM, v=(-1, 1); invers T_MP, v=(1, -1).
+93. T_PM, v=(-1, -1); invers T_MP, v=(1, 1).
+94. T_PM, v=(-1, 0); invers T_MP, v=(1, 0).
 95. T_(1, -2)(P)=(-3, -5).
 96. T_(0, -1)(P)=(-3, -3).
 97. T_(-1, 0)(P)=(-3, -1).
@@ -49787,14 +50307,14 @@ Tabel merupakan alat bukti: setiap baris dan kolom mengandung semua elemen sekal
 122. G^2; [2, 3, 4, 5, 0, 1].
 123. G^2; [2, 0, 1].
 124. G^2; [2, 3, 0, 1].
-125. SG^2; [1, 0, 2]; inverse sendiri.
-126. SG^0; [0, 3, 2, 1]; inverse sendiri.
-127. SG^1; [4, 3, 2, 1, 0]; inverse sendiri.
-128. SG^2; [4, 3, 2, 1, 0, 5]; inverse sendiri.
-129. SG^0; [0, 2, 1]; inverse sendiri.
-130. SG^0; [0, 3, 2, 1]; inverse sendiri.
-131. SG^0; [0, 4, 3, 2, 1]; inverse sendiri.
-132. SG^0; [0, 5, 4, 3, 2, 1]; inverse sendiri.
+125. SG^2; [1, 0, 2]; invers sendiri.
+126. SG^0; [0, 3, 2, 1]; invers sendiri.
+127. SG^1; [4, 3, 2, 1, 0]; invers sendiri.
+128. SG^2; [4, 3, 2, 1, 0, 5]; invers sendiri.
+129. SG^0; [0, 2, 1]; invers sendiri.
+130. SG^0; [0, 3, 2, 1]; invers sendiri.
+131. SG^0; [0, 4, 3, 2, 1]; invers sendiri.
+132. SG^0; [0, 5, 4, 3, 2, 1]; invers sendiri.
 133. (-1, -1).
 134. (-2, 1).
 135. (-1, 1).
@@ -49807,34 +50327,34 @@ Tabel merupakan alat bukti: setiap baris dan kolom mengandung semua elemen sekal
 142. (0,4),(0,−1); asal √50, citra5; bukan isometri.
 143. Ruas vertikal x=0 dengan y∈[−3,5]; bukti titik di sisi ekstrem memenuhi interval.
 144. r=1; bila negative factors juga diizinkan, r=−1 juga.
-145. Kuadrat tiap tanda negatif sama, akar principal nonnegative.
-146. Gunakan representasi cos,sin unit circle; kuadrat norma citra ekspansi membatalkan suku campuran karena c²+s²=1.
+145. Kuadrat tiap tanda negatif sama, akar principal tak negatif.
+146. Gunakan representasi cos,sin lingkaran satuan; kuadrat norma citra ekspansi membatalkan suku campuran karena c²+s²=1.
 147. Gunakan SEG untuk inklusi; pilih Y pada ruas citra, ambil M pada ruas asal jarak sama dari ujung P; keunikan titik dengan jarak itu memberi F(M)=Y.
-148. Citra ruas serta dua sinar sesuai posisi lewat SEG, keunikan pada jarak dari vertex memberi cakupan penuh.
-149. Tiga jarak terpelihara, converse Pythagoras pada triangle citra.
+148. Citra ruas serta dua sinar sesuai posisi lewat SEG, keunikan pada jarak dari titik sudut memberi cakupan penuh.
+149. Tiga jarak terpelihara, kebalikan Pythagoras pada segitiga citra.
 150. Jika citra berpotongan, ada P,Q dengan citra sama; injektif memberi titik potong asli, kontradiksi.
-151. Jarak memberi inklusi; inverse atau surjektivitas untuk tiap titik target.
+151. Jarak memberi inklusi; invers atau surjektivitas untuk tiap titik sasaran.
 152. Q terletak antara P dan F(M) karena SEG; jaraknya dari P sama dan arah sama ⇒ M'=M.
 153. Lingkaran pusat Q radius d(Q,M); rotasi pusat Q mencapai setiap titik, kasus r=0 hanya Q.
-154. Garis dua pasangan tetap pointwise; untuk X pilih garis melalui X memotong kedua garis pada titik berbeda; kedua titik tetap ⇒ X tetap.
-155. Tidak, refleksi terhadap bidang tiga titik mempertahankan mereka; 4 noncoplanar cukup.
+154. Garis dua pasangan tetap pada setiap titik; untuk X pilih garis melalui X memotong kedua garis pada titik berbeda; kedua titik tetap ⇒ X tetap.
+155. Tidak, refleksi terhadap bidang tiga titik mempertahankan mereka; 4 tidak sebidang cukup.
 156. Sama, refleksi pusat O menukar masing-masing pasangan.
 157. Sama, refleksi L membawa pasangan ke citra.
-158. Rotasi menyelaraskan ray pertama, jika posisi ray kedua berlawanan orientasi tambahkan refleksi pada ray pertama; radius sama.
+158. Rotasi menyelaraskan sinar pertama, jika posisi sinar kedua berlawanan orientasi tambahkan refleksi pada sinar pertama; radius sama.
 159. H∘G(1,2)=(−2,−1), G∘H(1,2)=(2,1), sehingga beda.
-160. Kedua sides pada P sama-sama F(G(H(P))).
-161. iff v paralel L atau nol, karena N·v=0 iff komponen normal tidak berubah refleksi.
+160. Kedua sisi-sisi pada P sama-sama F(G(H(P))).
+161. jika dan hanya jika v paralel L atau nol, karena N·v=0 jika dan hanya jika komponen normal tidak berubah refleksi.
 162. Koordinat sumbu keduanya membalik tanda x dan y, hasil (−x,−y).
 163. G_PM; komposisi pusat sama, mengirim P→M dan rotasi demikian unik.
 164. Tidak semua rotasi pusat sama menetapkan pusat.
 165. Ya, v=−v ⇒ v=0.
 166. Tidak selalu; θ modulo 360 =0 atau180.
-167. F³=I, F²=I, F=I via selisih eksponen; inverse tersedia dari F^5.
+167. F³=I, F²=I, F=I via selisih eksponen; invers tersedia dari F^5.
 168. F^8.
-169. R3∘R2∘R1, setiap Ri inverse dirinya.
+169. R3∘R2∘R1, setiap Ri invers dirinya.
 170. F∘G=F∘H; kalikan komposisi F^{-1} kiri.
 171. F^{-1}∘G menetapkan tiga titik, maka I.
-172. Tidak, (2,1),(2,8) kedua (2,0), inverse tidak dapat memberi dua input.
+172. Tidak, (2,1),(2,8) kedua (2,0), invers tidak dapat memberi dua masukan.
 173. Pada N={0,1,...}, G(n)=n+1, F(n)=max(n−1,0). F∘G=I, G∘F(0)=1≠0.
 174. Translasi (−2,1) memberi P' dan X=(2,3); rotasi90° tentang P' mengirim X ke Q'.
 175. (6,6),(4,−3); komutatif translasi.
@@ -49842,49 +50362,49 @@ Tabel merupakan alat bukti: setiap baris dan kolom mengandung semua elemen sekal
 177. Entri adalah fungsi, aturan komposisi; kesamaan fungsi diuji dari tindakan, bukan perkalian nilai.
 178. G³; k=3.
 179. k=5, orde6.
-180. 5, inverse G⁴.
-181. Gunakan empat formula komposisi dan modulo3; hasil persis tabel §7.
-182. Empat formula modulo4; V=SG²; bandingkan tabel kedua §7.
-183. Empat formula modulo5 dan6; V=SG³ pada hexagon, lihat jawaban tabel lengkap §7.
-184. (SG^k)(SG^k)=G^{k−k}=I dan SG^k bukan identity karena membalik urutan label.
+180. 5, invers G⁴.
+181. Gunakan empat rumus komposisi dan modulo3; hasil persis tabel §7.
+182. Empat rumus modulo4; V=SG²; bandingkan tabel kedua §7.
+183. Empat rumus modulo5 dan6; V=SG³ pada segi enam, lihat jawaban tabel lengkap §7.
+184. (SG^k)(SG^k)=G^{k−k}=I dan SG^k bukan identitas karena membalik urutan label.
 185. H∘G^{-1}∘T_{−v}.
-186. Involusi adalah fungsi yang inverse-nya dirinya sendiri; inverse umum bisa berbeda.
-187. Tidak; gcd=2 hanya memberi F²=I. Refleksi nonidentity contoh.
+186. Involusi adalah fungsi yang invers-nya dirinya sendiri; invers umum bisa berbeda.
+187. Tidak; gcd=2 hanya memberi F²=I. Refleksi bukan identitas contoh.
 188. Tidak, G:N→N, n↦n+1 tidak mencapai 0.
 189. V: (−1,1),(−4,1),(−4,2),(−2,2),(−2,5),(−1,5). S_O∘H=V, H∘S_O=V memberi daftar yang sama; V² kembali original.
 190. T^k(P)=(1+2k,1), U^k(P)=(1,1+3k); campuran berturut (3,4),(5,4),(7,4),(3,7),(3,10),(5,7), geser seluruh motif sesuai v.
-191. Endpoint berturut: (3,4),(0,−1); (−1,−2),(−4,3); (2,1),(−3,4); (−1,2),(−4,−3); (4,−3),(7,2). Setiap citra ruas antara pasangan tersebut.
+191. Titik ujung berturut: (3,4),(0,−1); (−1,−2),(−4,3); (2,1),(−3,4); (−1,2),(−4,−3); (4,−3),(7,2). Setiap citra ruas antara pasangan tersebut.
 192. Pusat berturut (−2,3),(18,3),(−3,−2),(2,−3),(3,2),(2,1), radius5 semua.
 
 ##### 10. Evaluasi mandiri
 
-Target 20/25, khusus bukti harus memberi alasan serta domain dan kasus batas.
+Sasaran 20/25, khusus bukti harus memberi alasan serta domain dan kasus batas.
 
-1. Norma (−5,12), jarak dari (−5,12) ke origin?
+1. Norma (−5,12), jarak dari (−5,12) ke titik asal?
 2. Apakah F(x,y)=(x,2y) isometri?
-3. Proyeksi y-axis dari (4,−2),(−7,−2) sama? Apakah dua input sama?
+3. Proyeksi y-axis dari (4,−2),(−7,−2) sama? Apakah dua masukan sama?
 4. Bukti F isometri injektif.
 5. Bukti F([P,Q])=[FP,FQ] dengan dua inklusi.
 6. Jika F(P)=P,F(Q)=Q, apakah F(M)=M untuk M di perpanjangan garis PQ?
 7. Jika F menetapkan semua titik satu garis, apakah F=I?
-8. Di R³, berapa titik noncoplanar tetap cukup?
+8. Di R³, berapa titik tidak sebidang tetap cukup?
 9. G∘H dan H∘G di (2,−1) (G rotasi90,H refleksi x-axis).
 10. Apakah F∘G selalu G∘F? Apakah komposisi asosiatif?
-11. Sederhanakan G_−135∘G_765 dan inverse.
+11. Sederhanakan G_−135∘G_765 dan invers.
 12. T_v dengan v=(2,−3), T_v^−4(P) untuk P=(1,2).
 13. Jika G=rotasi 40°, berapa orde?
-14. Inverse F∘G∘H?
-15. Jika F^6=I, inverse F apa?
+14. Invers F∘G∘H?
+15. Jika F^6=I, invers F apa?
 16. Jika F^6=F^9=I, apakah F=I?
-17. Bukti inverse unik.
-18. R_L dan T_v commute jika L:y=2, v=(4,0)?
-19. R_L dan T_v commute jika L:y=2, v=(4,1)?
+17. Bukti invers unik.
+18. R_L dan T_v komutatif jika L:y=2, v=(4,0)?
+19. R_L dan T_v komutatif jika L:y=2, v=(4,1)?
 20. Untuk n=5, (SG³)(SG¹)=?
 21. Untuk n=6, G⁴(SG²)=?
 22. Permutasi SG² pada n=4.
 23. Apa invers SG⁴ di n=5, buktikan?
-24. Lingkaran pusat (0,2),r=4, citra rotasi180 origin kemudian translasi (1,3).
-25. Bukti F=G dari agreement pada tiga titik noncollinear jika F invertibel.
+24. Lingkaran pusat (0,2),r=4, citra rotasi180 titik asal kemudian translasi (1,3).
+25. Bukti F=G dari agreement pada tiga titik tidak segaris jika F invertibel.
 
 ##### 11. Pembahasan evaluasi dan audit
 
@@ -49892,13 +50412,13 @@ Target 20/25, khusus bukti harus memberi alasan serta domain dan kasus batas.
 2. Tidak; (0,0),(0,1) jarak1 menjadi2.
 3. Ya citra (0,−2), tidak inputnya.
 4. d(FP,FQ)=0 ⇒ d(P,Q)=0 ⇒P=Q.
-5. SEG memberi inklusi; pilih titik target dengan jarak dari FP r, pilih titik asal unik jarak r dari P, citranya unik target.
+5. SEG memberi inklusi; pilih titik sasaran dengan jarak dari FP r, pilih titik asal unik jarak r dari P, citranya unik sasaran.
 6. Ya, SEG dan jarak yang sama menentukan arah luar serta posisi unik.
-7. Belum tentu, refleksi garis tersebut counterexample.
-8. Empat; 4 titik tidak coplanar menentukan seluruh ruang dengan tiga beda vektor basis.
+7. Belum tentu, refleksi garis tersebut contoh penyangkal.
+8. Empat; 4 titik tidak sebidang menentukan seluruh ruang dengan tiga beda vektor basis.
 9. H lalu G: (−1,2). G lalu H: (1,−2).
 10. Tidak selalu komutatif, ya asosiatif bila domain cocok.
-11. G_270; inverse G_90.
+11. G_270; invers G_90.
 12. P−4v=(−7,14).
 13. 9 karena 9×40=360.
 14. H^{-1}∘G^{-1}∘F^{-1}.
@@ -49912,9 +50432,9 @@ Target 20/25, khusus bukti harus memberi alasan serta domain dan kasus batas.
 22. [2,1,0,3], karena i↦−(i+2) mod4.
 23. SG⁴, kuadrat G^{4−4}=I.
 24. Pusat (1,1), radius4.
-25. F^{-1}∘G menetapkan tiga titik ⇒ identity ⇒G=F.
+25. F^{-1}∘G menetapkan tiga titik ⇒ identitas ⇒G=F.
 
-**Audit:** R8 §§12.1–12.3 dan R1 §§6.2–6.4 seluruh keluarga definisi, inklusi, fixed points, 3D, norma, lingkaran/cakram, komposisi, urutan, iterasi, inverse, cancellation, orde, permutasi/tabel simetri n=3,4,5,6, dan hubungan refleksi–translasi telah dicakup. Sifat surjektif isometri bidang secara umum belum digunakan tanpa syarat; bab berikut membuktikannya lewat klasifikasi global. Semua soal latihan menggunakan ekspresi atau konfigurasi baru. Tabel lengkap diuji melalui komposisi permutasi independen.
+**Audit:** R8 §§12.1–12.3 dan R1 §§6.2–6.4 seluruh keluarga definisi, inklusi, titik-titik tetap, 3D, norma, lingkaran/cakram, komposisi, urutan, iterasi, invers, hukum pembatalan, orde, permutasi/tabel simetri n=3,4,5,6, dan hubungan refleksi–translasi telah dicakup. Sifat surjektif isometri bidang secara umum belum digunakan tanpa syarat; bab berikut membuktikannya lewat klasifikasi global. Semua soal latihan menggunakan ekspresi atau konfigurasi baru. Tabel lengkap diuji melalui komposisi permutasi independen.
 
 #### Bab 10.2 B — Karakterisasi isometri dan fondasi deduktif kongruensi
 
@@ -49929,66 +50449,156 @@ Target 20/25, khusus bukti harus memberi alasan serta domain dan kasus batas.
 | Dekomposisi | Latin *de-* dan *componere*, mengurai yang tersusun. | Menulis objek sebagai hasil operasi pada bagian sederhana. |
 | Kongruensi | Latin *congruere*, bersesuaian/bertemu. | Dua himpunan yang satu merupakan citra lainnya oleh suatu isometri. |
 | Ekuivalensi | Latin *aequus* (sama), *valere* (bernilai). | Relasi refleksif, simetris, transitif. |
-| Refleksi geser (*glide reflection*) | Inggris *glide*, meluncur. | Refleksi terhadap garis diikuti translasi sejajar garis tersebut. |
+| Refleksi geser (*refleksi geser*) | Inggris *glide*, meluncur. | Refleksi terhadap garis diikuti translasi sejajar garis tersebut. |
 | Orientasi | Latin *oriens*, arah timur/asal. | Pilihan urutan arah positif dalam bidang; refleksi membalikkannya, rotasi dan translasi mempertahankannya. |
 
-Kita sudah mendefinisikan F isometri iff setiap jarak d(F(P),F(Q))=d(P,Q). Kita tahu refleksi, rotasi, translasi adalah isometri dan memiliki inverse; komposisi juga isometri. Kita belum boleh menggunakan F^{-1} tanpa membuktikan tersedia bagi F sembarang. Tujuan pertama bab ini: membuktikan semua pemetaan bidang yang mempertahankan jarak **otomatis** dapat dibentuk dari refleksi/rotasi/translasi. Dari bentuk itu, inverse langsung tersedia; bukan dugaan dari injektivitas saja.
+Kita sudah mendefinisikan isometri sebagai pemetaan $F$ yang memenuhi persamaan berikut untuk setiap pasangan titik $P$ dan $Q$:
 
-Bahan yang sah: Bab 7.1 mediatriks iff equidistant, Bab 9.2 norma dan proyeksi, Bab 10.1 transformasi, Bab 10.2 A SEG dan fixed points. Tidak memakai teorema kongruensi SSS/SAS/ASA sebagai postulat untuk membuktikan kembali dirinya; jika sebelumnya digunakan dalam cabang pedagogis tertentu, bagi bukti alternatif kini gunakan jarak koordinat dan isometri dasar yang dibuktikan tanpa kriteria tersebut, dengan asumsi Euclidean yang telah disebutkan.
+```math
+d(F(P),F(Q))=d(P,Q).
+```
 
-**Kunci metode:** kita akan membuat komposisi yang makin banyak titiknya tetap. Untuk mencapai identity di bidang, perlu **tiga titik noncollinear**, bukan sembarang tiga titik. R8 hlm.386 mempunyai kalimat pengantar yang terlalu luas jika dibaca literal ("tiga atau lebih" tanpa mengulangi noncollinear); teoremanya sendiri menyebut syarat itu. Refleksi pada sebuah garis tetap memiliki tak hingga titik pada garis tersebut tetapi bukan identity. Kata "satu/two fixed points" pada konstruksi berarti sedikitnya satu/dua titik yang dibutuhkan, bukan tepat sejumlah itu. Ini penting karena fixed set bisa berupa seluruh garis.
+Refleksi, rotasi, dan translasi merupakan isometri. Ketiganya mempunyai invers. Komposisi dua isometri juga merupakan isometri.
+
+Namun, kita belum boleh menggunakan $F^{-1}$ untuk sembarang isometri $F$ sebelum membuktikan keberadaannya. Dalam bab ini kita akan membuktikan bahwa setiap pemetaan bidang yang mempertahankan jarak dapat dibentuk dari refleksi, rotasi, dan translasi. Dari bentuk ini, inversnya dapat dibangun secara langsung. Injektivitas saja belum cukup untuk menyimpulkan bahwa invers tersebut ada.
+
+Kita akan menggunakan teorema mediatriks dari Bab 7.1, norma dan proyeksi dari Bab 9.2, transformasi dari Bab 10.1, serta teorema ruas dan titik tetap dari Bab 10.2 A.
+
+Hindari pembuktian melingkar. Misalnya, jangan memakai kriteria SAS untuk membuktikan bahwa rotasi adalah isometri, kemudian memakai rotasi untuk membuktikan kriteria SAS itu sendiri. Dalam pembuktian di bawah, pelestarian jarak dari transformasi dasar diperoleh melalui koordinat dan geometri Euclidean yang sudah diterangkan.
+
+**Kunci metode:** Kita akan memilih beberapa titik dan membuat komposisi yang mempertahankan titik-titik tersebut.
+
+Untuk membuktikan bahwa suatu isometri adalah identitas di bidang, kita membutuhkan tiga titik yang tidak segaris. Tiga titik sembarang tidak cukup: sebuah refleksi terhadap garis mempertahankan tak terhingga titik pada garis tersebut, tetapi bukan identitas.
+
+Catatan sumber: R8 hlm. 386 mempunyai kalimat pengantar yang tidak mengulangi syarat ketidaksegarisan, sedangkan teoremanya menyebutkan syarat tersebut. Dalam konstruksi berikut, memperoleh satu atau dua titik tetap berarti memperoleh sedikitnya satu atau dua titik yang diperlukan, bukan menyatakan jumlah seluruh titik tetap.
 
 ##### 2. Lemma fixed-point dan prosedur paling banyak tiga refleksi
 
-**Lemma 1.** Dua titik berbeda P,Q tetap oleh isometri F ⇒ setiap titik garis L_PQ tetap. Bukti lengkap telah dikembangkan di 10.2 A §4. Pada ruas, jarak ke kedua ujung dan SEG menempatkan X' pada ruas, dengan jarak dari P yang menentukan tunggal. Di luar lewat Q, SEG memberi Q di antara P dan X', dan jarak P ke X' sama seperti P ke X; ray yang unik menghasilkan X'=X. Di luar lewat P, tukar nama. Kasus X=P/Q langsung.
+**Lemma 1.** Jika dua titik berbeda $P$ dan $Q$ dipertahankan oleh isometri $F$, seluruh garis yang melalui keduanya juga dipertahankan.
 
-**Lemma 2.** Tiga titik noncollinear tetap ⇒ F=I. Bukti geometris: garis PQ dan PM tetap seluruhnya oleh Lemma 1. Untuk X di luar kedua garis, pilih garis melalui X yang tidak sejajar keduanya dan tidak melalui P. Hanya berhingga arah dilarang; garis melalui X tak hingga arah, maka pilihan ada. Garis ini berpotongan masing-masing di Y,Z berbeda (jika sama tentu P). Kedua tetap ⇒ seluruh YZ tetap ⇒ X tetap. X pada salah satu garis sudah tetap. Karena X sembarang, F=I. Ini menggunakan pasangan garis yang konsisten; indeks garis dalam penjelasan R8 hlm.386–387 berubah antara QM dan PM, keduanya dapat dipakai asal titik perpotongan bersama dihindari.
+Bukti lengkap diberikan dalam Bab 10.2 A §4. Untuk titik $X$ di ruas $[P,Q]$, pelestarian jarak menjamin bahwa citra $X$ berada di ruas yang sama dan mempunyai jarak yang sama dari $P$. Posisi tersebut tunggal.
 
-**Lemma 3.** Jika F tidak identity dan belum diketahui titik tetap, pilih P dengan P'=F(P)≠P. L1 mediatriks PP'. Refleksi R1=R_L1 memetakan P'→P. Maka H1=R1∘F isometri dan H1(P)=P. Sudah diperoleh satu titik tetap. Jika F sudah memiliki fixed point lebih banyak, boleh memulai dari situ dan menghemat langkah.
+Untuk titik di luar ruas melalui $Q$, sifat jarak pada garis menunjukkan bahwa $Q$ terletak di antara $P$ dan citra $X$. Jarak citra $X$ dari $P$ juga sama seperti sebelum dipetakan. Karena posisi pada sinar tersebut tunggal, citra $X$ adalah $X$. Kasus di luar ruas melalui $P$ dibuktikan dengan menukar peran $P$ dan $Q$.
 
-**Lemma 4.** Isometri H dengan titik tetap P, pilih Q≠P. Jika H(Q)=Q, dua titik tetap tersedia. Jika Q'=H(Q)≠Q, karena H(P)=P, d(P,Q')=d(P,Q). Maka mediatriks L2 dari QQ' melalui P (teorema ekuadistan). Refleksi R2 terhadap L2 menetapkan P dan membawa Q'→Q. Jadi H2=R2∘H menetapkan P dan Q. Langkah kedua tidak merusak yang pertama.
+**Lemma 2.** Jika suatu isometri mempertahankan tiga titik yang tidak segaris, isometri itu adalah identitas.
 
-**Lemma 5.** Isometri H yang menetapkan dua titik berbeda P,Q adalah identity atau refleksi pada L_PQ. Bukti: semua titik L_PQ tetap oleh Lemma 1. Bila H≠I, ada X bukan titik tetap, pasti di luar L_PQ. X'=H(X) berbeda X. P dan Q masing-masing berjarak sama ke X dan X', jadi keduanya berada pada mediatriks XX'; karena dua titik berbeda menentukan garis, mediatriks itu tepat L_PQ. R3=R_LPQ memetakan X'→X serta menetapkan P,Q. Komposisi R3∘H menetapkan tiga titik noncollinear P,Q,X sehingga identity oleh Lemma 2. Kalikan komposisi R3 dari kiri: R3∘R3∘H=R3, maka H=R3. Inverse H tidak diperlukan dalam bukti.
+Bukti: misalkan tiga titik tersebut adalah $P,Q,M$. Berdasarkan Lemma 1, seluruh garis $PQ$ dan $PM$ dipertahankan.
 
-Alternatif R1 §6.5: pilih M di mediatriks PQ, di luar garis PQ. Bila H(M)=M, identity. Bila tidak, H(M)=M' di mediatriks karena P,Q tetap; midpoint O dari PQ tetap. d(O,M)=d(O,M') ⇒ M' titik di sisi lawan pada mediatriks dengan jarak sama; refleksi L_PQ. Lalu R∘H menetapkan tiga titik, sehingga H=R. Kedua bukti ekuivalen, yang pertama memakai titik bukan tetap sembarang, kedua memilih konstruksi khusus.
+- Jika titik $X$ terletak pada salah satunya, maka $X$ sudah merupakan titik tetap.
+- Jika tidak, pilih garis melalui $X$ yang tidak sejajar dengan kedua garis dan tidak melalui $P$.
+- Garis pilihan ini memotong garis $PQ$ di $Y$ dan garis $PM$ di $Z$. Karena tidak melalui $P$, kedua titik potongnya berbeda.
+- Karena $Y$ dan $Z$ tetap, Lemma 1 menyatakan seluruh garis $YZ$ tetap. Khususnya, $X$ tetap.
+
+Hanya sejumlah berhingga arah yang harus dihindari saat memilih garis melalui $X$, sehingga garis yang dibutuhkan memang ada. Karena $X$ sembarang, berlaku $F(X)=X$ untuk seluruh bidang.
+
+Catatan: R8 hlm. 386–387 berganti antara garis $QM$ dan $PM$ dalam penjelasannya. Salah satu pilihan dapat dipakai secara konsisten selama titik perpotongan bersama dihindari.
+
+**Lemma 3.** Suatu isometri dapat dikomposisikan dengan paling banyak satu refleksi untuk memperoleh sebuah titik tetap.
+
+Jika $F$ bukan identitas, pilih $P$ dengan $P'=F(P)$ yang berbeda dari $P$. Misalkan $L_1$ adalah mediatriks ruas $PP'$. Refleksi $R_1$ pada $L_1$ mengirim $P'$ tepat ke $P$.
+
+Maka $H_1=R_1\circ F$ merupakan isometri yang mempunyai titik tetap $P$. Jika sejak awal $F$ sudah memiliki titik tetap, kita dapat langsung menggunakan titik tersebut tanpa menambah refleksi.
+
+**Lemma 4.** Jika isometri $H$ mempunyai satu titik tetap $P$, paling banyak satu refleksi tambahan menghasilkan dua titik tetap.
+
+Pilih $Q\ne P$. Jika $H(Q)=Q$, kita sudah selesai. Jika tidak, tulis $Q'=H(Q)$.
+
+Karena $P$ tetap dan $H$ mempertahankan jarak, berlaku
+
+```math
+d(P,Q')=d(P,Q).
+```
+
+Maka $P$ berada pada mediatriks $L_2$ dari ruas $QQ'$. Refleksi $R_2$ pada garis ini mempertahankan $P$ serta mengirim $Q'$ ke $Q$. Dengan demikian $H_2=R_2\circ H$ mempertahankan $P$ dan $Q$. Langkah kedua tidak merusak hasil langkah pertama.
+
+**Lemma 5.** Isometri $H$ yang mempertahankan dua titik berbeda $P,Q$ adalah identitas atau refleksi pada garis $PQ$.
+
+Berdasarkan Lemma 1, seluruh garis $PQ$ dipertahankan. Andaikan $H$ bukan identitas. Berarti ada $X$ dengan $X'=H(X)\ne X$, dan $X$ harus berada di luar garis itu.
+
+Karena $H$ mempertahankan jarak, $P$ dan $Q$ masing-masing berjarak sama dari $X$ dan $X'$. Jadi keduanya terletak di mediatriks $XX'$. Mediatriks itu pasti merupakan garis $PQ$.
+
+Misalkan $R_3$ adalah refleksi terhadap garis $PQ$. Komposisi $R_3\circ H$ mempertahankan ketiga titik $P,Q,X$ yang tidak segaris. Menurut Lemma 2, komposisi tersebut adalah identitas. Karena $R_3\circ R_3=I$,
+
+```math
+R_3\circ R_3\circ H=R_3,\qquad H=R_3.
+```
+
+Perhatikan bahwa kita tidak menggunakan invers $H$, yang keberadaannya belum dibuktikan.
+
+**Pembuktian alternatif (R1 §6.5).** Pilih $M$ pada mediatriks $PQ$, di luar garis $PQ$. Jika $H(M)=M$, Lemma 2 memberi identitas. Jika tidak, tuliskan $M'=H(M)$.
+
+Karena $P$ dan $Q$ tetap, $M'$ juga berada pada mediatriks tersebut. Titik tengah $O$ dari $PQ$ tetap, sehingga $d(O,M)=d(O,M')$. Kedua titik yang berbeda itu terletak di sisi berlawanan pada mediatriks dengan jarak yang sama dari $O$. Refleksi pada garis $PQ$ membawa $M'$ kembali ke $M$.
+
+Sekarang komposisi refleksi dengan $H$ mempertahankan tiga titik tidak segaris, sehingga merupakan identitas. Maka $H$ adalah refleksi pada garis $PQ$.
 
 ![Penaikan titik tetap melalui refleksi](books/basic-math/geometry/assets/isometry-three-reflections.svg)
 
 **Teorema klasifikasi refleksi.** F isometri bidang ⇒ F=I atau F=R1∘…∘Rk dengan k≤3, setiap Ri refleksi melalui garis. Bukti:
 - Bila F=I, k=0 selesai.
-- Bila F≠I tanpa fixed point yang dipilih, bentuk H1=R1∘F seperti Lemma3; H1 punya P tetap. Jika H1=I, F=R1.
-- Jika H1 bukan identity, gunakan Lemma4. Jika sudah ada Q tetap, jangan menambahkan refleksi tak perlu; jika belum, bentuk H2=R2∘H1. Kini dua titik tetap. Jika H2=I, F=R1∘R2 (perhatikan urutan invers, R2 dikerjakan sebelum R1 dalam rekonstruksi).
-- Jika H2≠I, Lemma5 memberi H2=R3. Maka R2∘R1∘F=R3 dan komposisikan R1∘R2 dari kiri: F=R1∘R2∘R3. Jika langkah sebelumnya tidak memerlukan refleksi, hilangkan faktor itu. Semua faktor yang dipakai refleksi dengan inverse dirinya sendiri.
+- Bila F≠I tanpa titik tetap yang dipilih, bentuk H1=R1∘F seperti Lemma3; H1 punya P tetap. Jika H1=I, F=R1.
+- Jika H1 bukan identitas, gunakan Lemma4. Jika sudah ada Q tetap, jangan menambahkan refleksi tak perlu; jika belum, bentuk H2=R2∘H1. Kini dua titik tetap. Jika H2=I, F=R1∘R2 (perhatikan urutan invers, R2 dikerjakan sebelum R1 dalam rekonstruksi).
+- Jika H2≠I, Lemma5 memberi H2=R3. Maka R2∘R1∘F=R3 dan komposisikan R1∘R2 dari kiri: F=R1∘R2∘R3. Jika langkah sebelumnya tidak memerlukan refleksi, hilangkan faktor itu. Semua faktor yang dipakai refleksi dengan invers dirinya sendiri.
 
-Batas "at most three" bukan janji minimal untuk semua F. Identity dapat ditulis R∘R tetapi bentuk kosong lebih hemat. Translasi nonzero memerlukan minimal dua refleksi karena satu refleksi memiliki fixed line. Rotasi nonidentity dapat dibuat dua refleksi; refleksi geser nonzero tidak punya fixed point dan membalik orientasi sehingga memerlukan tiga. Klasifikasi orientasi akan dijelaskan §4.
+Batas "paling banyak tiga" tidak berarti tiga refleksi selalu diperlukan.
 
-**Akibat: setiap isometri bidang memiliki inverse** dengan urutan dibalik: jika F=R1∘R2∘R3 maka F^{-1}=R3∘R2∘R1, untuk k<3 analog. Jadi surjektif, karena setiap Y=F(F^{-1}(Y)). Ini menyelesaikan celah pada Bab 10.2 A. Kini tanpa syarat tambahan, seluruh isometri memenuhi citra circle/disc tepat circle/disc, dan jika dua isometri sama pada tiga titik noncollinear, mereka sama (inv F tersedia). Jika F(P)=P maka F^{-1}(P)=F^{-1}(F(P))=P. Kebalikannya terapkan F. Fixed sets F dan inverse sama.
+- Identitas dapat dianggap sebagai komposisi kosong, atau ditulis $R\circ R$.
+- Translasi bukan nol memerlukan sedikitnya dua refleksi karena refleksi tunggal mempunyai garis titik tetap.
+- Rotasi yang bukan identitas dapat dibentuk dari dua refleksi.
+- Refleksi geser bukan nol tidak mempunyai titik tetap dan membalik orientasi. Bagian 4 akan menjelaskan mengapa jenis ini membutuhkan tepat tiga refleksi.
+
+**Akibat: setiap isometri bidang memiliki invers.** Jika $F=R_1\circ R_2\circ R_3$, maka
+
+```math
+F^{-1}=R_3\circ R_2\circ R_1.
+```
+
+Urutannya dibalik karena tiap refleksi adalah invers dirinya sendiri. Jika jumlah faktor lebih sedikit, aturan yang sama berlaku.
+
+Jadi $F$ juga surjektif: setiap titik $Y$ merupakan citra $F^{-1}(Y)$. Dengan ini, kita telah membuktikan keberadaan invers yang sebelumnya belum boleh diasumsikan pada Bab 10.2 A.
+
+Sekarang kita dapat membuktikan bahwa citra lingkaran atau cakram adalah lingkaran atau cakram yang bersesuaian secara tepat. Dua isometri yang sama pada tiga titik tidak segaris juga pasti sama di seluruh bidang.
+
+Jika $F(P)=P$, maka $F^{-1}(P)=P$. Kebalikannya diperoleh dengan menerapkan $F$. Jadi himpunan titik tetap $F$ sama dengan himpunan titik tetap inversnya.
 
 ##### 3. Klasifikasi alternatif: translasi, rotasi, refleksi
 
 R1 membangun alternatif berikut, dan soal akhir R8 juga memintanya. 
 
-Jika F menetapkan O, pilih P≠O. Karena d(O,F(P))=d(O,P), ada rotasi G pusat O yang membawa P→F(P). Jika F(P)=P, gunakan G=I. Maka H=G^{-1}∘F menetapkan O,P, sehingga menurut Lemma5 H=I atau R_L_OP. Jadi F=G atau F=G∘R. Ini membuktikan kasus fixed point setidaknya satu, tanpa asumsi F inversibel.
+Jika $F$ mempertahankan titik $O$, pilih sembarang $P\ne O$. Karena jarak $O$ ke $F(P)$ sama dengan jarak $O$ ke $P$, terdapat rotasi $G$ berpusat di $O$ yang mengirim $P$ ke $F(P)$. Jika $F(P)=P$, pilih $G=I$.
 
-Jika F tidak diketahui mempunyai fixed point, pilih O sembarang, O'=F(O); translasi T_v dengan v=O'−O membawa O→O'. H=T_v^{-1}∘F menetapkan O, sebab T_v^{-1}(F(O))=O. H=G atau G∘R menurut kasus pertama. Maka
+Komposisi $H=G^{-1}\circ F$ mempertahankan $O$ dan $P$. Berdasarkan Lemma 5, $H$ adalah identitas atau refleksi terhadap garis $OP$. Dengan demikian $F=G$ atau $F=G\circ R$.
+
+Jika F tidak diketahui mempunyai titik tetap, pilih O sembarang, O'=F(O); translasi T_v dengan v=O'−O membawa O→O'. H=T_v^{-1}∘F menetapkan O, sebab T_v^{-1}(F(O))=O. H=G atau G∘R menurut kasus pertama. Maka
 
 ```math
 F=T_v\circ G \quad\text{atau}\quad F=T_v\circ G\circ R.
 ```
 
-Jika G atau T_v identity, bentuk lebih singkat; refleksi murni adalah kasus G=I,T=I, rotasi murni kasus T=I, translation murni G=I, identity keduanya I. Bentuk R1 §6.5 (T, G, T∘G, T∘G∘R) tidak mengklaim semua parameterisasi unik atau bahwa T∘G selalu tidak punya fixed point; parameter dapat redundan. Pilih O=origin untuk koordinat.
+Jika G atau T_v identitas, bentuk lebih singkat; refleksi murni adalah kasus G=I,T=I, rotasi murni kasus T=I, translasi murni G=I, identitas keduanya I. Bentuk R1 §6.5 (T, G, T∘G, T∘G∘R) tidak mengklaim semua parameterisasi unik atau bahwa T∘G selalu tidak punya titik tetap; parameter dapat redundan. Pilih O=titik asal untuk koordinat.
 
-Aplikasi numeric: F(x,y)=(−y+4,x−2) dari formula sudah jelas T_{(4,−2)}∘G_{90}. Jika ingin fixed point, selesaikan x=−y+4,y=x−2 ⇒ x=3,y=1. Jadi F adalah rotasi 90° tentang (3,1), karena substitusi pusat C memberi F(P)=C+G_{90}(P−C). Meskipun ditulis translasi sesudah rotasi, hasilnya bukan translasi murni. Contoh F(x,y)=(x+3,−y+4)=T_{(3,4)}∘R_x. Fixed equations x=x+3 tidak mungkin; komponen normal (+4) menggeser sumbu refleksi ke y=2, komponen sejajar (+3) memberi glide. Jadi F=T_{(3,0)}∘R_{y=2}. Ini bukan rotasi ataupun refleksi tunggal.
+**Contoh 1.** Tentukan jenis isometri $F(x,y)=(-y+4,x-2)$.
+
+Kita dapat menulis $F=T_{(4,-2)}\circ G_{90^\circ}$. Untuk mencari titik tetap, selesaikan:
+
+```math
+x=-y+4,\qquad y=x-2.
+```
+
+Hasilnya $C=(3,1)$. Karena $F(P)=C+G_{90^\circ}(P-C)$, maka $F$ adalah rotasi $90^\circ$ berpusat di $C$, bukan translasi murni.
+
+**Contoh 2.** Misalkan $F(x,y)=(x+3,-y+4)$. Titik tetap tidak mungkin ada karena persamaan $x=x+3$ tidak mempunyai solusi.
+
+Refleksi pada garis $y=2$ mengubah $(x,y)$ menjadi $(x,4-y)$. Translasi sebesar $(3,0)$ kemudian menghasilkan $F$. Jadi $F=T_{(3,0)}\circ R_{y=2}$ merupakan refleksi geser.
 
 ##### 4. Dua refleksi, rotasi, translasi dan glide reflection
 
-Ini pendalaman dari teorema klasifikasi. Dua garis L,K berpotongan di C. Definisikan sudut berarah α dari L ke K, modulo180° (garis tak berorientasi memiliki dua arah opposite). Dalam koordinat polar relatif C, arah θ dipantulkan ke 2ℓ−θ oleh refleksi pada garis bersudut ℓ, lalu pada K bersudut k menjadi 2k−(2ℓ−θ)=θ+2(k−ℓ). Radius tetap. Jadi
+Ini pendalaman dari teorema klasifikasi. Dua garis L,K berpotongan di C. Definisikan sudut berarah α dari L ke K, modulo180° (garis tak berorientasi memiliki dua arah berhadapan). Dalam koordinat polar relatif C, arah θ dipantulkan ke 2ℓ−θ oleh refleksi pada garis bersudut ℓ, lalu pada K bersudut k menjadi 2k−(2ℓ−θ)=θ+2(k−ℓ). Radius tetap. Jadi
 
 ```math
 R_K\circ R_L=G_{C,2\alpha}.
 ```
 
-Urutan terbalik menghasilkan −2α. Untuk L=K, α=0 ⇒identity. Untuk perpendicular, 2α=180 mod360, refleksi pusat. Ini bukti dari definisi sudut arah, tidak bergantung gambar. 
+Urutan terbalik menghasilkan −2α. Untuk L=K, α=0 ⇒identitas. Untuk tegak lurus, 2α=180 mod360, refleksi pusat. Ini bukti dari definisi sudut arah, tidak bergantung gambar. 
 
 Jika L,K paralel, gunakan koordinat dengan normal unit N dan L:N·X=a, K:N·X=b. Refleksi R_L(X)=X−2(N·X−a)N. Komposisi:
 N·R_L(X)=2a−N·X, 
@@ -49997,86 +50607,147 @@ N·R_L(X)=2a−N·X,
 R_K(R_L(X))=X+2(b-a)N.
 ```
 
-Translasi dua kali jarak signed antara garis, perpendicular. Contoh y=1 kemudian y=4 memberi T_{(0,6)}, urutan terbalik T_{(0,−6)}. Translasi setiap v bisa ditulis dua refleksi paralel dengan normal searah v dan selisih |v|/2 (v=0 ambil garis sama). Rotasi θ bisa ditulis dua refleksi garis berpotongan di pusat dengan sudut θ/2.
+Translasi dua kali jarak bertanda antara garis, tegak lurus. Contoh y=1 kemudian y=4 memberi T_{(0,6)}, urutan terbalik T_{(0,−6)}. Translasi setiap v bisa ditulis dua refleksi paralel dengan normal searah v dan selisih |v|/2 (v=0 ambil garis sama). Rotasi θ bisa ditulis dua refleksi garis berpotongan di pusat dengan sudut θ/2.
 
 ![Komposisi refleksi paralel dan berpotongan](books/basic-math/geometry/assets/reflection-products.svg)
 
-Setiap isometri bidang adalah affine: F(X)=QX+v dengan Q matriks orthogonal 2×2 (pengantar representasi, teori matriks nanti). Penjelasan tanpa asumsi besar: dari bentuk T_v∘G∘R, G merupakan operasi linear tentang origin, R melalui garis lewat origin dalam klasifikasi yang memakai O=origin; T_v menambahkan v. Setiap G,R linear dalam dua komponen dan menjaga dot product/norma, sehingga Q^T Q=I. Determinannya ±1 karena det(Q^TQ)=(det Q)²=1 (identitas determinan 2×2 dapat diuji ekspansi). Rotasi det+1, refleksi garis det−1; translasi tidak mengubah bagian linear, det+1. Komposisi mengalikan det, sehingga parity jumlah refleksi mendeteksi orientasi; identitas det+1. Ini jembatan ke aljabar linear, bukan klaim semua affine map isometri.
+Setiap isometri bidang mempunyai bentuk afin $F(X)=QX+v$, dengan $Q$ sebuah matriks ortogonal berukuran $2\times 2$.
+
+Alasannya: dari bentuk $T_v\circ G\circ R$, bagian rotasi $G$ dan refleksi $R$ yang melalui titik asal bersifat linear. Translasi hanya menambahkan vektor $v$. Karena bagian linear mempertahankan perkalian titik dan norma, berlaku $Q^TQ=I$.
+
+Untuk matriks $2\times2$, identitas perkalian determinan dapat diperiksa melalui ekspansi langsung. Maka
+
+```math
+(\det Q)^2=\det(Q^TQ)=1.
+```
+
+Rotasi mempunyai determinan $+1$, sedangkan refleksi garis mempunyai determinan $-1$. Bagian linear translasi adalah identitas. Komposisi mengalikan determinan, sehingga banyaknya refleksi modulo dua menentukan apakah orientasi dipertahankan atau dibalik. Ini pengantar aljabar linear, bukan klaim bahwa semua pemetaan afin adalah isometri.
 
 Klasifikasi lebih tajam:
-- det+1: Q rotasi. Jika Q=I, F=T_v (termasuk I). Jika Q≠I, satu fixed point C memenuhi (I−Q)C=v, karena det(I−Q)=2−2cosθ>0 untuk θ tidak kelipatan360. Jadi F rotasi about C.
-- det−1: Q refleksi garis melalui origin (rotasi G∘R melalui origin hasil refleksi melalui garis berarah setengah sudut sintetis; pada sudut polar θ↦2ℓ−θ+φ =2(ℓ+φ/2)−θ). Pecah v=v_parallel+v_perp terhadap garis L. Refleksi pada garis L yang dipindah v_perp/2 adalah R'=T_{v_perp}∘R_L; lalu F=T_{v_parallel}∘R'. Jika v_parallel=0, F refleksi murni pada garis baru. Jika nonzero, F glide reflection (komponen sejajar tidak bisa dibatalkan oleh refleksi). 
-- Glide mempunyai no fixed point; jika X=F(X), proyeksi sepanjang L harus bertambah v_parallel padahal tetap, kontradiksi. Ia membalik orientasi, sehingga tidak mungkin dua refleksi (dua membalik memberi mempertahankan) atau satu refleksi (punya fixed line). Oleh batas≤3, tepat tiga dibutuhkan. 
-- Fixed set lengkap: identity semua, translation nonzero kosong, rotation nonidentity satu center, reflection satu line, glide kosong. Tidak ada kasus “tepat dua” fixed point dalam bidang. Klaim ini adalah karakterisasi global, tidak sekadar daftar contoh.
+- det+1: Q rotasi. Jika Q=I, F=T_v (termasuk I). Jika Q≠I, satu titik tetap C memenuhi (I−Q)C=v, karena det(I−Q)=2−2cosθ>0 untuk θ tidak kelipatan360. Jadi F rotasi about C.
+- det−1: Q refleksi garis melalui titik asal (rotasi G∘R melalui titik asal hasil refleksi melalui garis berarah setengah sudut sintetis; pada sudut polar θ↦2ℓ−θ+φ =2(ℓ+φ/2)−θ). Pecah v=v_parallel+v_perp terhadap garis L. Refleksi pada garis L yang dipindah v_perp/2 adalah R'=T_{v_perp}∘R_L; lalu F=T_{v_parallel}∘R'. Jika v_parallel=0, F refleksi murni pada garis baru. Jika tak nol, F refleksi geser (komponen sejajar tidak bisa dibatalkan oleh refleksi). 
+- Glide mempunyai no titik tetap; jika X=F(X), proyeksi sepanjang L harus bertambah v_parallel padahal tetap, kontradiksi. Ia membalik orientasi, sehingga tidak mungkin dua refleksi (dua membalik memberi mempertahankan) atau satu refleksi (punya garis titik tetap). Oleh batas≤3, tepat tiga dibutuhkan. 
+- Himpunan titik tetap lengkap: identitas semua, translasi tak nol kosong, rotasi bukan identitas satu pusat, refleksi satu garis, glide kosong. Tidak ada kasus “tepat dua” titik tetap dalam bidang. Klaim ini adalah karakterisasi global, tidak sekadar daftar contoh.
 
-Contoh F(x,y)=(x−5,−y+8), glide sumbu y=4 dan translasi sejajar (−5,0). Bentuk tiga refleksi: R_{x=−2.5}∘R_{x=0}∘R_{y=4}, karena dua garis vertikal menghasilkan T_{(−5,0)}. Urutan kanan dulu. F^{-1}(x,y)=(x+5,−y+8). Cek komposisi kedua arah identity. F²=T_{(−10,0)}, sebab refleksi y-axis tidak digunakan, sumbu horizontal y=4 commute translasi horizontal. Periksa secara formula (x−5,−y+8) diterapkan dua kali ⇒(x−10,y).
+Contoh F(x,y)=(x−5,−y+8), glide sumbu y=4 dan translasi sejajar (−5,0). Bentuk tiga refleksi: R_{x=−2.5}∘R_{x=0}∘R_{y=4}, karena dua garis vertikal menghasilkan T_{(−5,0)}. Urutan kanan dulu. F^{-1}(x,y)=(x+5,−y+8). Cek komposisi kedua arah identitas. F²=T_{(−10,0)}, sebab refleksi y-axis tidak digunakan, sumbu horizontal y=4 komutatif translasi horizontal. Periksa secara rumus (x−5,−y+8) diterapkan dua kali ⇒(x−10,y).
 
 ##### 5. Kongruensi sebagai relasi ekuivalensi
 
-Definisi: U≅V iff ada isometri bidang F sehingga F(U)=V. U,V set titik, boleh boundary, region atau lainnya. Kesetaraan himpunan citra berarti setiap u∈U dipetakan ke v∈V dan semua v∈V tercapai dari U. Tidak harus identik lokasi; dua disk sama radius dengan pusat berbeda kongruen. Contoh dua rectangle 3×5 dan 3×6 tidak kongruen karena maksimum jaraknya (diagonal) √34 vs√45. Kesamaan area saja tidak cukup: rectangle 1×12 dan 3×4 luas12 tetapi diagonal √145 vs5; bukan kongruen. Untuk setiap isometri F, himpunan S≅F(S). Karena itu boleh "menggeser" satu figur lalu mengatakan cukup memeriksa pasangan baru; prinsip ini bukan asumsi bentuk yang sama tanpa alasan.
+**Definisi.** Himpunan titik $U$ dan $V$ kongruen, ditulis $U\cong V$, jika dan hanya jika ada isometri bidang $F$ dengan $F(U)=V$.
 
-Bukti refleksif: I(U)=U. Simetris: jika F(U)=V, inverse yang telah dibuktikan memberi F^{-1}(V)=U. Transitif: F(U)=V dan G(V)=W ⇒ (G∘F)(U)=W; komposisi isometri. Jadi kongruensi equivalence relation. Bukan kesamaan literal U=V; jika U=V memang kongruen lewat I.
+Kesetaraan himpunan citra berarti dua hal: setiap titik $U$ dipetakan ke titik $V$, dan setiap titik $V$ tercapai dari suatu titik $U$. Letak kedua himpunan tidak harus sama.
 
-Segmen: [P,Q] dan [M,N] sama panjang. Translasi T dengan M→P membawa N ke N' dengan d(P,N')=d(M,N)=d(P,Q). Jika panjang positif, rotasi G pusat P membawa N'→Q. Komposisi G∘T membawa seluruh segmen tepat [P,Q] melalui pelestarian ruas. Jika panjang0 masing-masing singleton, translasi cukup. Pilihan correspondence boleh endpoint terbalik, untuk kongruensi sebagai himpunan satu isometri cukup. Dua segmen kongruen ⇒ panjang sama (jarak diameter maksimum ujung), syarat lengkap.
+Contoh: dua cakram yang berjari-jari sama, tetapi berpusat berbeda, adalah kongruen. Sebaliknya, persegi panjang $3\times5$ dan $3\times6$ tidak kongruen karena diagonalnya berbeda.
 
-Lingkaran dan cakram radius r sama: translasi T_{C'−C} membawa pusat C→C'; jarak ke pusat tetap. Untuk setiap Y di target, X=T^{-1}(Y) pada awal, jadi dua inklusi. Untuk r=0 singleton, cocok. Dua lingkaran radius berbeda tidak kongruen karena diameter 2r berbeda. Untuk dua garis bebas berarah L,M, pilih P,Q pada L dengan jarak1; P',Q' pada M jarak1. Ada isometri pasangan dua titik (Bab 10.2 A), citra garis tepat M. Jadi setiap garis tak berhingga kongruen dengan garis lain, tetapi segmen tidak kongruen dengan garis tak terbatas.
+Kesamaan luas saja tidak cukup untuk menyimpulkan kongruensi. Persegi panjang $1\times12$ dan $3\times4$ mempunyai luas yang sama, yaitu 12. Namun, diagonalnya masing-masing $\sqrt{145}$ dan 5, sehingga keduanya tidak kongruen.
 
-Kongruensi dua rectangle dengan pasangan sisi sama: cocokkan dua vertex adjacent dengan translasi/rotasi. Vertex ketiga harus pada salah satu dari dua ray perpendicular yang berawal dari vertex tertentu dan panjang sama. Jika di sisi yang salah, refleksi pada garis sisi yang sudah cocok. Vertex keempat ditentukan oleh parallelogram opposite sides; semua vertex sesuai, citra boundary tepat (ruas). Untuk region, definisikan rectangle titik P+t(Q−P)+s(S−P) untuk 0≤t,s≤1; atau union ruas menghubungkan titik pada dua sisi opposite dalam rasio sama. Isometri membawa masing-masing ruas dan parameter, dua inklusi memastikan region juga tepat. Square kasus kedua sisi sama. 
+Bukti refleksif: I(U)=U. Simetris: jika F(U)=V, invers yang telah dibuktikan memberi F^{-1}(V)=U. Transitif: F(U)=V dan G(V)=W ⇒ (G∘F)(U)=W; komposisi isometri. Jadi kongruensi relasi ekuivalensi. Bukan kesamaan literal U=V; jika U=V memang kongruen lewat I.
+
+Segmen: [P,Q] dan [M,N] sama panjang. Translasi T dengan M→P membawa N ke N' dengan d(P,N')=d(M,N)=d(P,Q). Jika panjang positif, rotasi G pusat P membawa N'→Q. Komposisi G∘T membawa seluruh segmen tepat [P,Q] melalui pelestarian ruas. Jika panjang0 masing-masing singleton, translasi cukup. Pilihan korespondensi boleh titik ujung terbalik, untuk kongruensi sebagai himpunan satu isometri cukup. Dua segmen kongruen ⇒ panjang sama (jarak diameter maksimum ujung), syarat lengkap.
+
+Lingkaran dan cakram radius r sama: translasi T_{C'−C} membawa pusat C→C'; jarak ke pusat tetap. Untuk setiap Y di sasaran, X=T^{-1}(Y) pada awal, jadi dua inklusi. Untuk r=0 singleton, cocok. Dua lingkaran radius berbeda tidak kongruen karena diameter 2r berbeda. Untuk dua garis bebas berarah L,M, pilih P,Q pada L dengan jarak1; P',Q' pada M jarak1. Ada isometri pasangan dua titik (Bab 10.2 A), citra garis tepat M. Jadi setiap garis tak berhingga kongruen dengan garis lain, tetapi segmen tidak kongruen dengan garis tak terbatas.
+
+**Persegi panjang.** Jika dua persegi panjang mempunyai panjang dan lebar yang sesuai, kita dapat mencocokkan dua titik sudut bersebelahan melalui translasi dan rotasi. Titik sudut ketiga harus terletak pada salah satu dari dua sinar tegak lurus dari titik sudut yang sesuai, dengan jarak yang sama. Jika berada pada sisi yang salah, lakukan refleksi terhadap garis yang sudah cocok. Titik sudut keempat ditentukan oleh kesejajaran sisi-sisi berhadapan.
+
+Karena keempat titik sudut telah cocok dan ruas dipertahankan, batas kedua persegi panjang tepat saling bersesuaian. Untuk daerah interior, tuliskan himpunannya sebagai
+
+```math
+\{P+t(Q-P)+s(S-P):0\le t,s\le1\}.
+```
+
+Daerah ini adalah gabungan ruas yang menghubungkan titik-titik pada dua sisi berhadapan dengan rasio yang sama. Isometri membawa setiap ruas dan parameter tersebut ke pasangannya, sehingga seluruh daerah juga kongruen. Persegi adalah kasus khusus ketika panjang dan lebar sama.
 
 Kite ABCD dengan AB=BC dan AD=DC, A≠C dan B≠D. B,D ekuadistan dari A,C, maka garis BD mediatriks AC. R_BD(A)=C,R_BD(C)=A,B dan D tetap. Citra empat sisi kembali ke empat sisi; ∠A=∠C oleh pelestarian sudut. **Catatan sumber:** R8 hlm.381, exercise4 tercetak F(A)=F(C); untuk A≠C itu mustahil karena isometri injektif, sebagaimana diperiksa visual. Maksud yang konsisten dengan geometri adalah F(A)=C (dan F(C)=A). Kita membuktikan klaim yang dikoreksi, tidak menyalin kontradiksi. Kite degenerat A=C tidak masuk bentuk quadrilateral sederhana.
 
 ##### 6. SSS, SAS, ASA/AAS tanpa circular reasoning
 
-Misal dua triangle noncollinear ABC dan XYZ dengan correspondence A↔X,B↔Y,C↔Z. Langkah umum 1, translasi A→X; langkah 2, rotasi tentang X sehingga B→Y jika AB=XY. Sebut C' citra C. Pertanyaannya apakah C'=Z, mungkin perlu langkah3 refleksi pada garis XY yang mempertahankan X,Y. 
+Misalkan dua segitiga tidak degenerat $ABC$ dan $XYZ$, dengan pasangan titik sudut $A\leftrightarrow X$, $B\leftrightarrow Y$, dan $C\leftrightarrow Z$.
+
+Jika $AB=XY$, lakukan dua langkah:
+
+1. Translasi agar $A$ berimpit dengan $X$.
+2. Rotasi berpusat di $X$ agar citra $B$ berimpit dengan $Y$.
+
+Misalkan $C'$ adalah citra titik $C$ setelah kedua langkah tersebut. Kita perlu membuktikan bahwa $C'=Z$, atau bahwa refleksi terhadap garis $XY$ dapat memindahkan $C'$ ke $Z$ tanpa mengubah $X$ maupun $Y$.
 
 ###### SSS
 
-AB=XY, AC=XZ, BC=YZ. Setelah align base, d(X,C')=d(X,Z) dan d(Y,C')=d(Y,Z). Jika C'≠Z, X,Y berada pada mediatriks C'Z sehingga mediatriks =XY. Maka R_XY(C')=Z. Jika C'=Z, tak perlu refleksi. Dengan komposisi T,G dan mungkin R, tiga vertex sesuai. Pelestarian ruas menjamin boundary tepat. Untuk triangle region, 
+**SSS (sisi-sisi-sisi).** Anggap $AB=XY$, $AC=XZ$, dan $BC=YZ$. Setelah kedua sisi dasar diselaraskan, berlaku
+
+```math
+d(X,C')=d(X,Z),\qquad d(Y,C')=d(Y,Z).
+```
+
+Jika $C'=Z$, ketiga titik sudah cocok. Jika $C'\ne Z$, kedua persamaan menunjukkan bahwa $X$ dan $Y$ terletak pada mediatriks $C'Z$. Maka mediatriksnya tepat garis $XY$. Refleksi terhadap garis tersebut mengirim $C'$ ke $Z$ sekaligus mempertahankan $X$ dan $Y$.
+
+Karena isometri mempertahankan ruas, batas kedua segitiga berimpit. Untuk daerah segitiga, gunakan definisi
 
 ```math
 \operatorname{Tri}(A,B,C)=\bigcup_{W\in[B,C]}[A,W].
 ```
 
-Karena F(B,C) mencakup seluruh target side dan F([A,W])=[F(A),F(W)], kedua inklusi langsung, jadi region kongruen. Ini tidak menggunakan SSS untuk membuktikan underlying mediatriks; bukti mediatriks berasal dari squared distance/converse Pythagoras.  
+Karena $F([B,C])$ mencakup seluruh sisi sasaran dan F([A,W])=[F(A),F(W)], kedua inklusi langsung, jadi daerah kongruen. Ini tidak menggunakan SSS untuk membuktikan underlying mediatriks; bukti mediatriks berasal dari kuadrat jarak/kebalikan Pythagoras.  
 
 ###### SAS
 
-AB=XY, AC=XZ dan sudut ∠BAC=∠YXZ di antara sisi yang diketahui. Setelah align AB, ray XC' mempunyai sudut geometris dengan XY yang sama seperti XZ, dan panjang XC'=XZ. Jika ray pada sisi XY sama, arah unik →C'=Z. Jika sisi berbeda, refleksi pada XY mengubah ke ray yang tepat; jarak sama menjadikan titik tunggal. Jadi kedua triangle kongruen. Jika diberi dua sisi dan sudut **bukan included**, langkah ini tidak memaksa ray/length sekaligus; SSA dapat ambigu (lihat 8.2).
+AB=XY, AC=XZ dan sudut ∠BAC=∠YXZ di antara sisi yang diketahui. Setelah selaraskan AB, sinar XC' mempunyai sudut geometris dengan XY yang sama seperti XZ, dan panjang XC'=XZ. Jika sinar pada sisi XY sama, arah unik →C'=Z. Jika sisi berbeda, refleksi pada XY mengubah ke sinar yang tepat; jarak sama menjadikan titik tunggal. Jadi kedua segitiga kongruen. Jika diberi dua sisi dan sudut **bukan included**, langkah ini tidak memaksa sinar/panjang sekaligus; SSA dapat ambigu (lihat 8.2).
 
 ###### ASA dan AAS
 
-AB=XY, sudut ∠A=∠X, ∠B=∠Y. Setelah align base, C' dan Z berada pada sisi sama atau sisi lawan dari garis XY. Jika sisi lawan, refleksi XY terlebih dahulu. Karena sudut di X sama, sinar XC' dan XZ coincide; karena sudut di Y sama, sinar YC' dan YZ coincide. Dua garis pembentuknya berbeda dan tidak paralel (triangle nondegenerate memiliki perpotongan), sehingga titik perpotongan tunggal C'=Z. AAS dengan sisi bukan common side: dua sudut menentukan ketiga via angle sum180, jadi dapat pilih dua sudut adjacent sisi yang diketahui dan gunakan ASA. Deduksi mengasumsikan teorema jumlah sudut Euclidean, tidak berlaku literal di geometri ruang melengkung. AAA saja tidak menentukan scale: triangle dan hasil dilatasi r≠1 mempunyai sudut sama tetapi sides berbeda.
+**ASA (sudut-sisi-sudut).** Anggap $AB=XY$, $\angle A=\angle X$, dan $\angle B=\angle Y$. Setelah menyelaraskan sisi dasar, $C'$ dan $Z$ mungkin berada pada sisi berlawanan dari garis $XY$. Jika demikian, refleksikan terhadap garis tersebut.
+
+Karena sudut di $X$ sama, sinar $XC'$ dan $XZ$ berimpit. Karena sudut di $Y$ juga sama, sinar $YC'$ dan $YZ$ berimpit. Kedua garis tersebut mempunyai satu titik perpotongan karena segitiga tidak degenerat. Jadi $C'=Z$.
+
+**AAS (sudut-sudut-sisi).** Jika sisi yang diketahui bukan sisi di antara dua sudut, jumlah sudut dalam segitiga Euclidean adalah $180^\circ$. Ini menentukan sudut ketiga. Pilih pasangan sudut di kedua ujung sisi yang diketahui, lalu gunakan ASA.
+
+AAA (sudut-sudut-sudut) saja tidak menentukan ukuran: segitiga dan hasil dilatasinya dengan faktor berbeda dari 1 mempunyai sudut sama tetapi panjang sisi berbeda.
 
 ###### Triangle kanan dan RT
 
-Untuk triangle kanan P-Q-M dan P'-Q'-M', siku di Q,Q', dua kaki sesuai PQ=P'Q', QM=Q'M'. Tanpa SSS: translasi Q→Q', rotasi align ray QP dengan Q'P'; ray QM harus perpendicular, hanya dua arah, refleksi garis Q'P' jika orientasi salah, dan sama panjang memastikan M→M'. Maka kongruen. Alternatif menggunakan SSS **setelah** terbukti: Pythagoras memberi hypotenuse yang sama, sehingga ketiga sisi sesuai. Ini mengaitkan postulat RT dari awal pembelajaran dengan teorema kongruensi dalam fondasi koordinat; jangan menggunakannya sebagai pembuktian melingkar. 
+Untuk segitiga siku-siku P-Q-M dan P'-Q'-M', siku di Q,Q', dua kaki sesuai PQ=P'Q', QM=Q'M'. Tanpa SSS: translasi Q→Q', rotasi selaraskan sinar QP dengan Q'P'; sinar QM harus tegak lurus, hanya dua arah, refleksi garis Q'P' jika orientasi salah, dan sama panjang memastikan M→M'. Maka kongruen. Alternatif menggunakan SSS **setelah** terbukti: Pythagoras memberi hipotenusa yang sama, sehingga ketiga sisi sesuai. Ini mengaitkan postulat RT dari awal pembelajaran dengan teorema kongruensi dalam fondasi koordinat; jangan menggunakannya sebagai pembuktian melingkar. 
 
 ###### Triangle equiangular
 
-Jika ketiga sudut 60°, buktikan sides sama tanpa mengasumsikan converse yang belum dibuktikan: dari vertex A tarik perpendicular ke BC, kaki H berada di dalam BC karena dua sudut alas akut. Triangle ABH, ACH siku di H. ∠BAH=180−90−60=30 dan ∠HAC=30; refleksi garis AH menukar ray AB dan AC, serta meninggalkan line BC sebagai himpunan karena perpendicular AH. Oleh perpotongan unik, B→C; maka AB=AC. Ulangi dari B untuk AB=BC, semua sama. Ini pembuktian geometri dari isometri, bukan kesimpulan dari gambar.
+Jika ketiga sudut 60°, buktikan sisi-sisi sama tanpa mengasumsikan kebalikan yang belum dibuktikan: dari titik sudut A tarik tegak lurus ke BC, kaki H berada di dalam BC karena dua sudut alas akut. Segitiga ABH, ACH siku di H. ∠BAH=180−90−60=30 dan ∠HAC=30; refleksi garis AH menukar sinar AB dan AC, serta meninggalkan garis BC sebagai himpunan karena tegak lurus AH. Oleh perpotongan unik, B→C; maka AB=AC. Ulangi dari B untuk AB=BC, semua sama. Ini pembuktian geometri dari isometri, bukan kesimpulan dari gambar.
 
 ###### Bisektor tiga sudut bertemu
 
-Ambil triangle nondegenerate, dua bisektor interior pada A,B bertemu O di interior (bukti keberadaan/letak dan keunikan dibangun Bab 8.2; dapat dilihat melalui masing-masing garis dari vertex menuju sisi opposite, kedua cevian interior berpotongan). Jika garis bisektor A, O ekuadistan dari garis sisi AB dan AC, sebab refleksi pada bisektor menukar kedua garis, O tetap dan perpendicular foot bercermin. Demikian bisektor B memberi d(O,BA)=d(O,BC). Maka O ekuadistan AC dan BC. Lokus titik ekuadistan dari dua garis berpotongan adalah dua bisektor internal/external; karena O di interior sudut C, O pada bisektor internal C, bukan external. Tiga bisektor concurrent. Tiga kaki perpendicular pada sisi sebenarnya dalam ruas, karena sudut antara bisektor interior dan ray sisi kurang90°, sehingga proyeksi sepanjang ray positif pada dua endpoint relevan; periksa juga sudut di vertex lain melalui dua bisektor. Radius incircle jarak sama. Ini tidak menyimpulkan dari sekadar kesamaan jarak ke garis tanpa memastikan cabang interior.
+Pada segitiga yang tidak degenerat, dua garis bagi sudut dalam dari $A$ dan $B$ bertemu di satu titik $O$ di dalam segitiga. Keberadaan dan letaknya telah dibuktikan dalam Bab 8.2.
+
+Garis bagi sudut $A$ menjadi sumbu refleksi yang menukar kedua garis sisi $AB$ dan $AC$. Karena $O$ terletak pada sumbu refleksi, jaraknya ke kedua garis sisi sama. Demikian juga garis bagi sudut $B$ memberikan jarak yang sama ke $BA$ dan $BC$.
+
+Dengan demikian, $O$ berjarak sama dari garis $AC$ dan $BC$. Himpunan titik yang berjarak sama dari dua garis berpotongan terdiri atas dua garis bagi: sudut dalam dan sudut luar. Karena $O$ berada di dalam sudut $C$, ia terletak pada garis bagi sudut dalam.
+
+Jadi ketiga garis bagi sudut dalam bertemu di titik yang sama. Ketiga kaki proyeksi tegak lurus berada pada ruas sisi, karena sudut antara garis bagi dalam dan sinar sisi terkait kurang dari $90^\circ$ pada kedua ujungnya. Jarak bersama itu adalah jari-jari lingkaran dalam.
 
 ##### 7. Region sudut, area, orientasi dan batas fondasi
 
-Angle region konveks dengan vertex P dan dua ray R_PQ,R_PM yang sudut kecilnya <180°. Definisikan sebagai union semua ruas [X,Y] untuk X pada ray pertama,Y pada ray kedua. Ini memberi wedge termasuk kedua ray dan P: setiap kombinasi nonnegative dua arah dapat ditulis sebagai titik pada ruas (contoh aD+bE=(1/2)(2aD)+(1/2)(2bE)); sebaliknya convex combination memberi koefisien nonnegative. Karena citra setiap ray/ruas tepat, isometri mengirim angle region ke region angle dengan kedua ray citra. Definisi harus menyebut sudut konveks (≤180 kasus lurus tersendiri); wedge mayor/reflex angle bukan convex hull dari dua ray tersebut.
+Daerah sudut cembung dengan titik sudut $P$ dan dua sinar $R_{PQ}$ serta $R_{PM}$ yang membentuk sudut kurang dari $180^\circ$ dapat didefinisikan sebagai gabungan seluruh ruas $[X,Y]$, dengan $X$ pada sinar pertama dan $Y$ pada sinar kedua.
 
-Contoh ray arah 20° dan 75° relative origin, sudut kecil55°:
+Dalam bentuk vektor, jika $D,E$ adalah arah kedua sinar, tiap titik di daerah sudut adalah $P+aD+bE$ untuk $a,b\ge0$. Titik tersebut merupakan titik tengah dari $P+2aD$ dan $P+2bE$. Sebaliknya, kombinasi cembung dari dua titik pada sinar menghasilkan koefisien tak negatif.
+
+Karena isometri membawa setiap sinar dan ruas secara tepat, citra daerah sudut adalah daerah sudut yang dibatasi kedua sinar citra. Sudut lurus perlu ditangani tersendiri. Daerah sudut refleks bukan daerah cembung yang baru saja didefinisikan.
+
+Contoh sinar arah 20° dan 75° relatif titik asal, sudut kecil55°:
 - rotasi 60° → arah80°,135°;
 - rotasi90° →110°,165°;
 - rotasi120° →140°,195°;
 - refleksi pusat →200°,255°;
 - refleksi garis arah 40° →60°,5°; urutan terbalik.
 - refleksi terhadap sisi pertama arah20° →20°,−35°≡325°; kecil tetap55°.
-Derivasi arah refleksi 2ℓ−θ, dan sudut tak berarah tetap. Ini tidak mengatakan ukuran berorientasi tetap; selisih signed membalik setelah refleksi. Jika pusat/garis bukan origin, geser koordinat sesuai aturan Bab 10.1.
+Derivasi arah refleksi 2ℓ−θ, dan sudut tak berarah tetap. Ini tidak mengatakan ukuran berorientasi tetap; selisih bertanda membalik setelah refleksi. Jika pusat/garis bukan titik asal, geser koordinat sesuai aturan Bab 10.1.
 
-R1 hlm.170 menyatakan area region terukur invariant under isometry sebagai aksioma natural; status epistemik ini harus dipertahankan. Untuk rectangle/triangle kita sudah membuktikan dari panjang & altitude. Untuk finite polygon triangulable, dekomposisi ke triangle disjoint interior memberi area sama melalui additivity. Untuk region Jordan measurable yang didekati inner/outer polygon dengan gap area arbitrer kecil, citra polygon oleh isometri tetap polygon dan inclusion dipertahankan. Maka area bound yang sama, jika definisi pengukuran mengakui pendekatan polygon tersebut. Teori ukuran lengkap tidak dapat disimpulkan hanya dari "tak berubah bentuk" visual; region tak terukur tidak dibahas sebagai mempunyai luas finite biasa.
+R1 hlm. 170 mengambil pelestarian luas daerah terukur oleh isometri sebagai aksioma yang wajar. Kita perlu membedakan aksioma ini dari teorema yang telah dibuktikan.
 
-Definisi sudut dari sektor unit circle: isometri mengirim disk ke disk dan ray ke ray, sehingga mengirim sektor konveks ke sektor dengan luas sama, dan rasio bagian disk tetap menurut asumsi invariant area. Itu memberi pembuktian pelestarian ukuran sudut sebagai alternatif R1; kita juga telah membuktikan melalui dot product di 10.2 A. Jarak, area, angle mempunyai jalur epistemik berbeda; pilih satu sistem dasar dan sebutkan asumsi.
+Untuk persegi panjang dan segitiga, pelestarian luas telah kita buktikan melalui panjang alas dan tinggi. Untuk poligon yang dapat dibagi menjadi segitiga dengan interior tidak tumpang tindih, pelestarian luas mengikuti sifat penjumlahan luas.
 
-**Gerbang geometri:** dari titik, garis, SEG dan Pythagoras, kita membangun koordinat, circle, polygon, similarity, volume dan vectors, kemudian mengklasifikasi isometri dan mendasari kongruensi. Penguasaan pembaca diuji tidak dengan hafalan teorema saja, melainkan dengan mampu menghasilkan isometri yang diminta, menunjukkan dua inklusi region, mengenali syarat noncollinear, membedakan congruence dan similarity, serta memeriksa counterexamples.
+Untuk daerah yang terukur Jordan dan dapat didekati dari dalam dan luar oleh poligon dengan selisih luas sekecil apa pun, hasilnya mengikuti apitan yang sama setelah menerapkan isometri. Argumen ini memakai asumsi definisi luas yang sesuai dengan pendekatan poligon.
+
+Teori ukuran umum tidak dapat disimpulkan hanya dari pengamatan visual bahwa bentuk tidak berubah. Daerah yang tidak terukur tidak kita anggap memiliki luas berhingga biasa.
+
+Definisi sudut dari sektor lingkaran satuan: isometri mengirim cakram ke cakram dan sinar ke sinar, sehingga mengirim sektor konveks ke sektor dengan luas sama, dan rasio bagian cakram tetap menurut asumsi invarian luas. Itu memberi pembuktian pelestarian ukuran sudut sebagai alternatif R1; kita juga telah membuktikan melalui hasil kali titik di 10.2 A. Jarak, luas, sudut mempunyai jalur epistemik berbeda; pilih satu sistem dasar dan sebutkan asumsi.
+
+**Gerbang geometri:** dari titik, garis, SEG dan Pythagoras, kita membangun koordinat, lingkaran, poligon, kesebangunan, volume dan vectors, kemudian mengklasifikasi isometri dan mendasari kongruensi. Penguasaan pembaca diuji tidak dengan hafalan teorema saja, melainkan dengan mampu menghasilkan isometri yang diminta, menunjukkan dua inklusi daerah, mengenali syarat tidak segaris, membedakan kongruensi dan kesebangunan, serta memeriksa contoh penyangkal.
     
 ##### 8. Latihan bertingkat
 
@@ -50116,46 +50787,46 @@ Definisi sudut dari sektor unit circle: isometri mengirim disk ke disk dan ray k
 34. Refleksi melalui garis arah 60° kemudian 60° yang bertemu di C. Rotasi tunggal apa?
 35. Refleksi melalui garis arah 25° kemudian 115° yang bertemu di C. Rotasi tunggal apa?
 36. Refleksi melalui garis arah 110° kemudian 5° yang bertemu di C. Rotasi tunggal apa?
-37. Klasifikasikan F(x,y)=(x+(-4), −y+(-2)); fixed set dan inverse.
-38. Klasifikasikan F(x,y)=(x+(-3), −y+(-1)); fixed set dan inverse.
-39. Klasifikasikan F(x,y)=(x+(-2), −y+(0)); fixed set dan inverse.
-40. Klasifikasikan F(x,y)=(x+(-1), −y+(1)); fixed set dan inverse.
-41. Klasifikasikan F(x,y)=(x+(0), −y+(2)); fixed set dan inverse.
-42. Klasifikasikan F(x,y)=(x+(1), −y+(-2)); fixed set dan inverse.
-43. Klasifikasikan F(x,y)=(x+(2), −y+(-1)); fixed set dan inverse.
-44. Klasifikasikan F(x,y)=(x+(3), −y+(0)); fixed set dan inverse.
-45. Klasifikasikan F(x,y)=(x+(4), −y+(1)); fixed set dan inverse.
-46. Klasifikasikan F(x,y)=(x+(5), −y+(2)); fixed set dan inverse.
-47. F=T_(-7, 1)∘G_90 (origin). Cari fixed set dan F((2, 0)).
-48. F=T_(-6, -4)∘G_180 (origin). Cari fixed set dan F((1, 1)).
-49. F=T_(-1, -3)∘G_270 (origin). Cari fixed set dan F((0, 2)).
-50. F=T_(0, 0)∘G_0 (origin). Cari fixed set dan F((-1, 0)).
-51. F=T_(1, 1)∘G_90 (origin). Cari fixed set dan F((-2, 1)).
-52. F=T_(2, 4)∘G_180 (origin). Cari fixed set dan F((-3, 2)).
-53. F=T_(5, -1)∘G_270 (origin). Cari fixed set dan F((-4, 0)).
-54. F=T_(0, 0)∘G_0 (origin). Cari fixed set dan F((-5, 1)).
-55. F=T_(3, -5)∘G_90 (origin). Cari fixed set dan F((-6, 2)).
-56. F=T_(10, 0)∘G_180 (origin). Cari fixed set dan F((-7, 0)).
-57. Rectangle vertex (1, 0), (3, 0), (3, 1), (1, 1). Apakah target (-1, 5), (1, 5), (1, 4), (-1, 4) kongruen? Beri isometri.
-58. Rectangle vertex (0, 1), (3, 1), (3, 3), (0, 3). Apakah target (-2, 4), (-2, 7), (-4, 7), (-4, 4) kongruen? Beri isometri.
-59. Rectangle vertex (-1, 2), (3, 2), (3, 5), (-1, 5). Apakah target (1, 5), (-3, 5), (-3, 8), (1, 8) kongruen? Beri isometri.
-60. Rectangle vertex (-2, 3), (3, 3), (3, 7), (-2, 7). Apakah target (1, 0), (1, 5), (5, 5), (5, 0) kongruen? Beri isometri.
-61. Rectangle vertex (-3, 4), (3, 4), (3, 5), (-3, 5). Apakah target (2, 1), (-4, 1), (-4, 0), (2, 0) kongruen? Beri isometri.
-62. Rectangle vertex (-4, 0), (3, 0), (3, 2), (-4, 2). Apakah target (0, 8), (0, 1), (2, 1), (2, 8) kongruen? Beri isometri.
-63. Rectangle vertex (-5, 1), (3, 1), (3, 4), (-5, 4). Apakah target (-7, 2), (1, 2), (1, -1), (-7, -1) kongruen? Beri isometri.
-64. Rectangle vertex (-6, 2), (3, 2), (3, 6), (-6, 6). Apakah target (-3, -4), (-3, 5), (-7, 5), (-7, -4) kongruen? Beri isometri.
-65. Rectangle vertex (-7, 3), (3, 3), (3, 4), (-7, 4). Apakah target (7, 8), (-3, 8), (-3, 9), (7, 9) kongruen? Beri isometri.
-66. Rectangle vertex (-8, 4), (3, 4), (3, 6), (-8, 6). Apakah target (2, -4), (2, 7), (4, 7), (4, -4) kongruen? Beri isometri.
-67. Triangle A,B,C=(-1, -5), (1, -5), (0, -4) dan X,Y,Z=(-2, 5), (0, 5), (-1, 4). Tunjukkan SSS dan konstruksi isometri.
-68. Triangle A,B,C=(0, -4), (3, -4), (1, -2) dan X,Y,Z=(4, -1), (4, 2), (2, 0). Tunjukkan SSS dan konstruksi isometri.
-69. Triangle A,B,C=(1, -3), (5, -3), (2, 0) dan X,Y,Z=(0, -5), (-4, -5), (-1, -2). Tunjukkan SSS dan konstruksi isometri.
-70. Triangle A,B,C=(-1, -2), (4, -2), (0, 2) dan X,Y,Z=(0, -4), (0, 1), (4, -3). Tunjukkan SSS dan konstruksi isometri.
-71. Triangle A,B,C=(0, -1), (6, -1), (1, 4) dan X,Y,Z=(-1, -3), (-7, -3), (-2, -8). Tunjukkan SSS dan konstruksi isometri.
-72. Triangle A,B,C=(1, 0), (8, 0), (2, 1) dan X,Y,Z=(0, -6), (0, -13), (1, -7). Tunjukkan SSS dan konstruksi isometri.
-73. Triangle A,B,C=(-1, 1), (7, 1), (0, 3) dan X,Y,Z=(0, -7), (8, -7), (1, -9). Tunjukkan SSS dan konstruksi isometri.
-74. Triangle A,B,C=(0, 2), (9, 2), (1, 5) dan X,Y,Z=(0, 0), (0, 9), (-3, 1). Tunjukkan SSS dan konstruksi isometri.
-75. Triangle A,B,C=(1, 3), (11, 3), (2, 7) dan X,Y,Z=(-2, 2), (-12, 2), (-3, 6). Tunjukkan SSS dan konstruksi isometri.
-76. Triangle A,B,C=(-1, 4), (10, 4), (0, 9) dan X,Y,Z=(4, -3), (4, 8), (9, -2). Tunjukkan SSS dan konstruksi isometri.
+37. Klasifikasikan F(x,y)=(x+(-4), −y+(-2)); himpunan titik tetap dan invers.
+38. Klasifikasikan F(x,y)=(x+(-3), −y+(-1)); himpunan titik tetap dan invers.
+39. Klasifikasikan F(x,y)=(x+(-2), −y+(0)); himpunan titik tetap dan invers.
+40. Klasifikasikan F(x,y)=(x+(-1), −y+(1)); himpunan titik tetap dan invers.
+41. Klasifikasikan F(x,y)=(x+(0), −y+(2)); himpunan titik tetap dan invers.
+42. Klasifikasikan F(x,y)=(x+(1), −y+(-2)); himpunan titik tetap dan invers.
+43. Klasifikasikan F(x,y)=(x+(2), −y+(-1)); himpunan titik tetap dan invers.
+44. Klasifikasikan F(x,y)=(x+(3), −y+(0)); himpunan titik tetap dan invers.
+45. Klasifikasikan F(x,y)=(x+(4), −y+(1)); himpunan titik tetap dan invers.
+46. Klasifikasikan F(x,y)=(x+(5), −y+(2)); himpunan titik tetap dan invers.
+47. F=T_(-7, 1)∘G_90 (titik asal). Cari himpunan titik tetap dan F((2, 0)).
+48. F=T_(-6, -4)∘G_180 (titik asal). Cari himpunan titik tetap dan F((1, 1)).
+49. F=T_(-1, -3)∘G_270 (titik asal). Cari himpunan titik tetap dan F((0, 2)).
+50. F=T_(0, 0)∘G_0 (titik asal). Cari himpunan titik tetap dan F((-1, 0)).
+51. F=T_(1, 1)∘G_90 (titik asal). Cari himpunan titik tetap dan F((-2, 1)).
+52. F=T_(2, 4)∘G_180 (titik asal). Cari himpunan titik tetap dan F((-3, 2)).
+53. F=T_(5, -1)∘G_270 (titik asal). Cari himpunan titik tetap dan F((-4, 0)).
+54. F=T_(0, 0)∘G_0 (titik asal). Cari himpunan titik tetap dan F((-5, 1)).
+55. F=T_(3, -5)∘G_90 (titik asal). Cari himpunan titik tetap dan F((-6, 2)).
+56. F=T_(10, 0)∘G_180 (titik asal). Cari himpunan titik tetap dan F((-7, 0)).
+57. Persegi panjang titik sudut (1, 0), (3, 0), (3, 1), (1, 1). Apakah sasaran (-1, 5), (1, 5), (1, 4), (-1, 4) kongruen? Beri isometri.
+58. Persegi panjang titik sudut (0, 1), (3, 1), (3, 3), (0, 3). Apakah sasaran (-2, 4), (-2, 7), (-4, 7), (-4, 4) kongruen? Beri isometri.
+59. Persegi panjang titik sudut (-1, 2), (3, 2), (3, 5), (-1, 5). Apakah sasaran (1, 5), (-3, 5), (-3, 8), (1, 8) kongruen? Beri isometri.
+60. Persegi panjang titik sudut (-2, 3), (3, 3), (3, 7), (-2, 7). Apakah sasaran (1, 0), (1, 5), (5, 5), (5, 0) kongruen? Beri isometri.
+61. Persegi panjang titik sudut (-3, 4), (3, 4), (3, 5), (-3, 5). Apakah sasaran (2, 1), (-4, 1), (-4, 0), (2, 0) kongruen? Beri isometri.
+62. Persegi panjang titik sudut (-4, 0), (3, 0), (3, 2), (-4, 2). Apakah sasaran (0, 8), (0, 1), (2, 1), (2, 8) kongruen? Beri isometri.
+63. Persegi panjang titik sudut (-5, 1), (3, 1), (3, 4), (-5, 4). Apakah sasaran (-7, 2), (1, 2), (1, -1), (-7, -1) kongruen? Beri isometri.
+64. Persegi panjang titik sudut (-6, 2), (3, 2), (3, 6), (-6, 6). Apakah sasaran (-3, -4), (-3, 5), (-7, 5), (-7, -4) kongruen? Beri isometri.
+65. Persegi panjang titik sudut (-7, 3), (3, 3), (3, 4), (-7, 4). Apakah sasaran (7, 8), (-3, 8), (-3, 9), (7, 9) kongruen? Beri isometri.
+66. Persegi panjang titik sudut (-8, 4), (3, 4), (3, 6), (-8, 6). Apakah sasaran (2, -4), (2, 7), (4, 7), (4, -4) kongruen? Beri isometri.
+67. Segitiga A,B,C=(-1, -5), (1, -5), (0, -4) dan X,Y,Z=(-2, 5), (0, 5), (-1, 4). Tunjukkan SSS dan konstruksi isometri.
+68. Segitiga A,B,C=(0, -4), (3, -4), (1, -2) dan X,Y,Z=(4, -1), (4, 2), (2, 0). Tunjukkan SSS dan konstruksi isometri.
+69. Segitiga A,B,C=(1, -3), (5, -3), (2, 0) dan X,Y,Z=(0, -5), (-4, -5), (-1, -2). Tunjukkan SSS dan konstruksi isometri.
+70. Segitiga A,B,C=(-1, -2), (4, -2), (0, 2) dan X,Y,Z=(0, -4), (0, 1), (4, -3). Tunjukkan SSS dan konstruksi isometri.
+71. Segitiga A,B,C=(0, -1), (6, -1), (1, 4) dan X,Y,Z=(-1, -3), (-7, -3), (-2, -8). Tunjukkan SSS dan konstruksi isometri.
+72. Segitiga A,B,C=(1, 0), (8, 0), (2, 1) dan X,Y,Z=(0, -6), (0, -13), (1, -7). Tunjukkan SSS dan konstruksi isometri.
+73. Segitiga A,B,C=(-1, 1), (7, 1), (0, 3) dan X,Y,Z=(0, -7), (8, -7), (1, -9). Tunjukkan SSS dan konstruksi isometri.
+74. Segitiga A,B,C=(0, 2), (9, 2), (1, 5) dan X,Y,Z=(0, 0), (0, 9), (-3, 1). Tunjukkan SSS dan konstruksi isometri.
+75. Segitiga A,B,C=(1, 3), (11, 3), (2, 7) dan X,Y,Z=(-2, 2), (-12, 2), (-3, 6). Tunjukkan SSS dan konstruksi isometri.
+76. Segitiga A,B,C=(-1, 4), (10, 4), (0, 9) dan X,Y,Z=(4, -3), (4, 8), (9, -2). Tunjukkan SSS dan konstruksi isometri.
 77. Buktikan segmen (-3, 2)→(0, 6) kongruen (3, 3)→(-1, 6) dengan isometri eksplisit.
 78. Buktikan segmen (-2, 1)→(1, 5) kongruen (2, 2)→(-2, 5) dengan isometri eksplisit.
 79. Buktikan segmen (-1, 0)→(2, 4) kongruen (1, 1)→(-3, 4) dengan isometri eksplisit.
@@ -50164,71 +50835,71 @@ Definisi sudut dari sektor unit circle: isometri mengirim disk ke disk dan ray k
 82. Buktikan segmen (2, 1)→(5, 5) kongruen (-2, 2)→(-6, 5) dengan isometri eksplisit.
 83. Buktikan segmen (3, 0)→(6, 4) kongruen (-3, 1)→(-7, 4) dengan isometri eksplisit.
 84. Buktikan segmen (4, -1)→(7, 3) kongruen (-4, 0)→(-8, 3) dengan isometri eksplisit.
-85. Circle dan disk radius 2, pusat (-4, -3) serta pusat (0, 3). Beri isometri dan inverse.
-86. Circle dan disk radius 3, pusat (-3, -2) serta pusat (-1, 2). Beri isometri dan inverse.
-87. Circle dan disk radius 4, pusat (-2, -1) serta pusat (-2, 1). Beri isometri dan inverse.
-88. Circle dan disk radius 5, pusat (-1, 0) serta pusat (-3, 0). Beri isometri dan inverse.
-89. Circle dan disk radius 2, pusat (0, 1) serta pusat (-4, -1). Beri isometri dan inverse.
-90. Circle dan disk radius 3, pusat (1, 2) serta pusat (0, -2). Beri isometri dan inverse.
-91. Circle dan disk radius 4, pusat (2, 3) serta pusat (-1, -3). Beri isometri dan inverse.
-92. Circle dan disk radius 5, pusat (3, -3) serta pusat (-2, -4). Beri isometri dan inverse.
-93. Angle wedge dengan arah ray 5°,40°. Cari citra rotasi 0°, refleksi sumbu arah 0° melalui vertex.
-94. Angle wedge dengan arah ray 15°,55°. Cari citra rotasi 60°, refleksi sumbu arah 20° melalui vertex.
-95. Angle wedge dengan arah ray 25°,70°. Cari citra rotasi 90°, refleksi sumbu arah 50° melalui vertex.
-96. Angle wedge dengan arah ray 35°,70°. Cari citra rotasi 120°, refleksi sumbu arah 60° melalui vertex.
-97. Angle wedge dengan arah ray 45°,85°. Cari citra rotasi 180°, refleksi sumbu arah 80° melalui vertex.
-98. Angle wedge dengan arah ray 55°,100°. Cari citra rotasi 30°, refleksi sumbu arah -30° melalui vertex.
-99. Angle wedge dengan arah ray 65°,100°. Cari citra rotasi 150°, refleksi sumbu arah 90° melalui vertex.
-100. Angle wedge dengan arah ray 75°,115°. Cari citra rotasi -45°, refleksi sumbu arah 45° melalui vertex.
-101. Buktikan isometri F yang mempertahankan tiga titik collinear belum tentu identity.
-102. Bukti dua fixed point ⇒ semua garis termasuk di luar ruas fixed.
-103. Bukti tiga noncollinear fixed ⇒ identity melalui garis.
+85. Lingkaran dan cakram radius 2, pusat (-4, -3) serta pusat (0, 3). Beri isometri dan invers.
+86. Lingkaran dan cakram radius 3, pusat (-3, -2) serta pusat (-1, 2). Beri isometri dan invers.
+87. Lingkaran dan cakram radius 4, pusat (-2, -1) serta pusat (-2, 1). Beri isometri dan invers.
+88. Lingkaran dan cakram radius 5, pusat (-1, 0) serta pusat (-3, 0). Beri isometri dan invers.
+89. Lingkaran dan cakram radius 2, pusat (0, 1) serta pusat (-4, -1). Beri isometri dan invers.
+90. Lingkaran dan cakram radius 3, pusat (1, 2) serta pusat (0, -2). Beri isometri dan invers.
+91. Lingkaran dan cakram radius 4, pusat (2, 3) serta pusat (-1, -3). Beri isometri dan invers.
+92. Lingkaran dan cakram radius 5, pusat (3, -3) serta pusat (-2, -4). Beri isometri dan invers.
+93. Sudut wedge dengan arah sinar 5°,40°. Cari citra rotasi 0°, refleksi sumbu arah 0° melalui titik sudut.
+94. Sudut wedge dengan arah sinar 15°,55°. Cari citra rotasi 60°, refleksi sumbu arah 20° melalui titik sudut.
+95. Sudut wedge dengan arah sinar 25°,70°. Cari citra rotasi 90°, refleksi sumbu arah 50° melalui titik sudut.
+96. Sudut wedge dengan arah sinar 35°,70°. Cari citra rotasi 120°, refleksi sumbu arah 60° melalui titik sudut.
+97. Sudut wedge dengan arah sinar 45°,85°. Cari citra rotasi 180°, refleksi sumbu arah 80° melalui titik sudut.
+98. Sudut wedge dengan arah sinar 55°,100°. Cari citra rotasi 30°, refleksi sumbu arah -30° melalui titik sudut.
+99. Sudut wedge dengan arah sinar 65°,100°. Cari citra rotasi 150°, refleksi sumbu arah 90° melalui titik sudut.
+100. Sudut wedge dengan arah sinar 75°,115°. Cari citra rotasi -45°, refleksi sumbu arah 45° melalui titik sudut.
+101. Buktikan isometri F yang mempertahankan tiga titik segaris belum tentu identitas.
+102. Bukti dua titik tetap ⇒ semua garis termasuk di luar ruas fixed.
+103. Bukti tiga tidak segaris fixed ⇒ identitas melalui garis.
 104. Jika F(P)≠P, bagaimana membuat komposisi baru yang menetapkan P?
 105. Bila H menetapkan P, Q'≠Q, mengapa mediatriks QQ' melalui P?
 106. Bila H menetapkan P,Q dan X'≠X, mengapa R_LPQ∘H=I?
 107. Buktikan setiap F isometri memiliki bentuk paling banyak tiga refleksi.
-108. Mengapa inverse otomatis setelah klasifikasi?
-109. Apa hasil fixed set F^{-1} jika F memiliki fixed points?
+108. Mengapa invers otomatis setelah klasifikasi?
+109. Apa hasil himpunan titik tetap F^{-1} jika F memiliki titik-titik tetap?
 110. Bentuk isometri dengan fixed O sebagai G atau G∘R.
-111. Bentuk isometri F tanpa fixed points menjadi T∘G atau T∘G∘R.
-112. Buktikan dua refleksi garis parallel hasil translasi melalui koordinat normal unit.
-113. Buktikan dua refleksi intersect menjadi rotasi dua kali sudut.
-114. Glide nonzero mengapa memerlukan 3 refleksi?
-115. Apakah F=T_v∘Gθ dengan θ bukan 0 modulo360 dapat tidak punya fixed point?
-116. Klasifikasi fixed set isometri bidang tanpa membuktikan satu per satu lagi.
+111. Bentuk isometri F tanpa titik-titik tetap menjadi T∘G atau T∘G∘R.
+112. Buktikan dua refleksi garis sejajar hasil translasi melalui koordinat normal unit.
+113. Buktikan dua refleksi berpotongan menjadi rotasi dua kali sudut.
+114. Glide tak nol mengapa memerlukan 3 refleksi?
+115. Apakah F=T_v∘Gθ dengan θ bukan 0 modulo360 dapat tidak punya titik tetap?
+116. Klasifikasi himpunan titik tetap isometri bidang tanpa membuktikan satu per satu lagi.
 117. T menunjukkan S≅U, G menunjukkan U≅V. Beri bukti S≅V.
-118. Dua rectangle luas sama tetapi tidak kongruen: contoh.
-119. Buktikan symmetry relasi congruence.
+118. Dua persegi panjang luas sama tetapi tidak kongruen: contoh.
+119. Buktikan symmetry relasi kongruensi.
 120. Buktikan dua garis tak berhingga kongruen.
-121. Buktikan dua square side sama kongruen.
+121. Buktikan dua persegi sisi sama kongruen.
 122. Kite AB=BC,AD=DC. Apakah F(A)=F(C) mungkin untuk A≠C? Koreksi.
 123. SSS: mengapa C' harus Z atau refleksi Z terhadap XY?
-124. SAS: setelah align AB, apa dua kemungkinan ray AC'?
-125. ASA: mengapa intersection dua rays memberi C'?
+124. SAS: setelah selaraskan AB, apa dua kemungkinan sinar AC'?
+125. ASA: mengapa perpotongan dua sinar-sinar memberi C'?
 126. AAS dapat diturunkan menjadi ASA dengan apa?
-127. Jika AAA tanpa side, apakah kongruen?
+127. Jika AAA tanpa sisi, apakah kongruen?
 128. Buktikan RT (dua kaki) tanpa SSS.
 129. Buktikan RT hanya dengan SSS setelah Pythagoras.
-130. Triangle 60°,60°,60° berikan proof equilateral melalui altitude.
-131. Bukti region triangle image tepat triangle region.
-132. Berikan definisi region rectangle sebagai union ruas.
-133. Angle region convex dapat ditulis union ruas dua rays. Apakah sudut mayor juga?
-134. Kapan area invariant dapat dibuktikan lewat finite triangulation?
-135. Untuk region umum, apakah intuition area sama adalah bukti formal?
-136. Mengapa refleksi membalik signed angle tetapi bukan unsigned?
+130. Segitiga 60°,60°,60° berikan bukti equilateral melalui tinggi.
+131. Bukti daerah segitiga citra tepat segitiga daerah.
+132. Berikan definisi daerah persegi panjang sebagai gabungan ruas.
+133. Sudut daerah cembung dapat ditulis gabungan ruas dua sinar-sinar. Apakah sudut mayor juga?
+134. Kapan luas invarian dapat dibuktikan lewat berhingga triangulation?
+135. Untuk daerah umum, apakah intuition luas sama adalah bukti formal?
+136. Mengapa refleksi membalik bertanda sudut tetapi bukan unsigned?
 137. Buktikan ketiga bisektor interior concurrent dari dua bisektor.
-138. Bagaimana membedakan circle vs disk congruence?
-139. Tiga titik noncollinear F,T citra sama, bukti tanpa asumsi baru.
-140. Mengapa p381 R8 formula F(A)=F(C) tidak valid untuk kite umum?
+138. Bagaimana membedakan lingkaran vs cakram kongruensi?
+139. Tiga titik tidak segaris F,T citra sama, bukti tanpa asumsi baru.
+140. Mengapa p381 R8 rumus F(A)=F(C) tidak sah untuk kite umum?
 141. Apakah kalimat tiga titik atau lebih yang ditinggalkan tetap ⇒ I benar tanpa syarat?
 142. Berikan pola bentuk yang kongruen setelah translasi, rotasi, refleksi dan satu yang bukan.
-143. Gambar shape L dengan vertex (0,0),(3,0),(3,1),(1,1),(1,2),(0,2); target translate (2,4), rotate90, reflect y, scale2. Klasifikasikan.
+143. Gambar shape L dengan titik sudut (0,0),(3,0),(3,1),(1,1),(1,2),(0,2); sasaran translate (2,4), rotate90, reflect y, scale2. Klasifikasikan.
 144. T kanan2, U atas3. Plot P=(1,2) pada T^{-1},T^{-2},T^{-3}, U^{-1},U^{-2},U^{-3},T^{-1}∘U^{-1}.
-145. Pada rectangle 3×7 dan 7×3, apakah sisi correspondence cocok?
-146. Untuk dua circles radius sama, apakah hanya translasi yang bisa memetakan?
-147. Bagaimana menunjukkan dua triangle dengan corresponding angles semua sama dan satu side sama congruent?
+145. Pada persegi panjang 3×7 dan 7×3, apakah sisi korespondensi cocok?
+146. Untuk dua lingkaran radius sama, apakah hanya translasi yang bisa memetakan?
+147. Bagaimana menunjukkan dua segitiga dengan corresponding sudut-sudut semua sama dan satu sisi sama kongruen?
 148. Dalam step classifier H2=R2∘R1∘F=R3, rekonstruksi F apa?
-149. Apakah refleksi melalui titik orientasi reversing di plane?
+149. Apakah refleksi melalui titik orientasi reversing di bidang?
 150. F(x,y)=(x+6,−y−2). Tulis tepat tiga refleksi dan F².
 151. Bila F sama dua titik tetap, apa pernyataan paling tepat?
 
@@ -50264,52 +50935,52 @@ Definisi sudut dari sektor unit circle: isometri mengirim disk ke disk dan ray k
 28. G_{C,180}; radius ke C tetap.
 29. G_{C,120}; radius ke C tetap.
 30. G_{C,240}; radius ke C tetap.
-31. G_{C,0}; radius ke C tetap, dalam kasus ini identity.
+31. G_{C,0}; radius ke C tetap, dalam kasus ini identitas.
 32. G_{C,180}; radius ke C tetap.
 33. G_{C,120}; radius ke C tetap.
-34. G_{C,0}; radius ke C tetap, dalam kasus ini identity.
+34. G_{C,0}; radius ke C tetap, dalam kasus ini identitas.
 35. G_{C,180}; radius ke C tetap.
 36. G_{C,150}; radius ke C tetap.
-37. glide reflection sumbu y=-1, geser (-4,0), tidak ada fixed point; inverse (x−(-4),−y+(-2)).
-38. glide reflection sumbu y=-0.5, geser (-3,0), tidak ada fixed point; inverse (x−(-3),−y+(-1)).
-39. glide reflection sumbu y=0, geser (-2,0), tidak ada fixed point; inverse (x−(-2),−y+(0)).
-40. glide reflection sumbu y=0.5, geser (-1,0), tidak ada fixed point; inverse (x−(-1),−y+(1)).
-41. refleksi sumbu y=1, fixed set garis tersebut; inverse (x−(0),−y+(2)).
-42. glide reflection sumbu y=-1, geser (1,0), tidak ada fixed point; inverse (x−(1),−y+(-2)).
-43. glide reflection sumbu y=-0.5, geser (2,0), tidak ada fixed point; inverse (x−(2),−y+(-1)).
-44. glide reflection sumbu y=0, geser (3,0), tidak ada fixed point; inverse (x−(3),−y+(0)).
-45. glide reflection sumbu y=0.5, geser (4,0), tidak ada fixed point; inverse (x−(4),−y+(1)).
-46. glide reflection sumbu y=1, geser (5,0), tidak ada fixed point; inverse (x−(5),−y+(2)).
+37. refleksi geser sumbu y=-1, geser (-4,0), tidak ada titik tetap; invers (x−(-4),−y+(-2)).
+38. refleksi geser sumbu y=-0.5, geser (-3,0), tidak ada titik tetap; invers (x−(-3),−y+(-1)).
+39. refleksi geser sumbu y=0, geser (-2,0), tidak ada titik tetap; invers (x−(-2),−y+(0)).
+40. refleksi geser sumbu y=0.5, geser (-1,0), tidak ada titik tetap; invers (x−(-1),−y+(1)).
+41. refleksi sumbu y=1, himpunan titik tetap garis tersebut; invers (x−(0),−y+(2)).
+42. refleksi geser sumbu y=-1, geser (1,0), tidak ada titik tetap; invers (x−(1),−y+(-2)).
+43. refleksi geser sumbu y=-0.5, geser (2,0), tidak ada titik tetap; invers (x−(2),−y+(-1)).
+44. refleksi geser sumbu y=0, geser (3,0), tidak ada titik tetap; invers (x−(3),−y+(0)).
+45. refleksi geser sumbu y=0.5, geser (4,0), tidak ada titik tetap; invers (x−(4),−y+(1)).
+46. refleksi geser sumbu y=1, geser (5,0), tidak ada titik tetap; invers (x−(5),−y+(2)).
 47. pusat (-4, -3); rotasi 90°; F(P)=(-7, 3).
 48. pusat (-3, -2); rotasi 180°; F(P)=(-7, -5).
 49. pusat (-2, -1); rotasi 270°; F(P)=(1, -3).
-50. semua titik (identity); F(P)=(-1, 0).
+50. semua titik (identitas); F(P)=(-1, 0).
 51. pusat (0, 1); rotasi 90°; F(P)=(0, -1).
 52. pusat (1, 2); rotasi 180°; F(P)=(5, 2).
 53. pusat (2, -3); rotasi 270°; F(P)=(5, 3).
-54. semua titik (identity); F(P)=(-5, 1).
+54. semua titik (identitas); F(P)=(-5, 1).
 55. pusat (4, -1); rotasi 90°; F(P)=(1, -11).
 56. pusat (5, 0); rotasi 180°; F(P)=(17, 0).
-57. Ya, lakukan R_x kemudian T_(-2, 5); sisi 2,1; area 2.
-58. Ya, lakukan G90 kemudian T_(-1, 4); sisi 3,2; area 6.
-59. Ya, lakukan R_y kemudian T_(0, 3); sisi 4,3; area 12.
-60. Ya, lakukan R_{y=x} kemudian T_(-2, 2); sisi 5,4; area 20.
-61. Ya, lakukan S_O kemudian T_(-1, 5); sisi 6,1; area 6.
-62. Ya, lakukan G270 kemudian T_(0, 4); sisi 7,2; area 14.
-63. Ya, lakukan R_x kemudian T_(-2, 3); sisi 8,3; area 24.
-64. Ya, lakukan G90 kemudian T_(-1, 2); sisi 9,4; area 36.
-65. Ya, lakukan R_y kemudian T_(0, 5); sisi 10,1; area 10.
-66. Ya, lakukan R_{y=x} kemudian T_(-2, 4); sisi 11,2; area 22.
-67. Kuadrat sisi AB=4, BC=2, AC=2, sama dengan target; R_x lalu T_(-1, 0) juga memetakan tiga vertex.
-68. Kuadrat sisi AB=9, BC=8, AC=5, sama dengan target; G90 lalu T_(0, -1) juga memetakan tiga vertex.
-69. Kuadrat sisi AB=16, BC=18, AC=10, sama dengan target; R_y lalu T_(1, -2) juga memetakan tiga vertex.
-70. Kuadrat sisi AB=25, BC=32, AC=17, sama dengan target; R_{y=x} lalu T_(2, -3) juga memetakan tiga vertex.
-71. Kuadrat sisi AB=36, BC=50, AC=26, sama dengan target; S_O lalu T_(-1, -4) juga memetakan tiga vertex.
-72. Kuadrat sisi AB=49, BC=37, AC=2, sama dengan target; G270 lalu T_(0, -5) juga memetakan tiga vertex.
-73. Kuadrat sisi AB=64, BC=53, AC=5, sama dengan target; R_x lalu T_(1, -6) juga memetakan tiga vertex.
-74. Kuadrat sisi AB=81, BC=73, AC=10, sama dengan target; G90 lalu T_(2, 0) juga memetakan tiga vertex.
-75. Kuadrat sisi AB=100, BC=97, AC=17, sama dengan target; R_y lalu T_(-1, -1) juga memetakan tiga vertex.
-76. Kuadrat sisi AB=121, BC=125, AC=26, sama dengan target; R_{y=x} lalu T_(0, -2) juga memetakan tiga vertex.
+57. Ya, lakukan R_x kemudian T_(-2, 5); sisi 2,1; luas 2.
+58. Ya, lakukan G90 kemudian T_(-1, 4); sisi 3,2; luas 6.
+59. Ya, lakukan R_y kemudian T_(0, 3); sisi 4,3; luas 12.
+60. Ya, lakukan R_{y=x} kemudian T_(-2, 2); sisi 5,4; luas 20.
+61. Ya, lakukan S_O kemudian T_(-1, 5); sisi 6,1; luas 6.
+62. Ya, lakukan G270 kemudian T_(0, 4); sisi 7,2; luas 14.
+63. Ya, lakukan R_x kemudian T_(-2, 3); sisi 8,3; luas 24.
+64. Ya, lakukan G90 kemudian T_(-1, 2); sisi 9,4; luas 36.
+65. Ya, lakukan R_y kemudian T_(0, 5); sisi 10,1; luas 10.
+66. Ya, lakukan R_{y=x} kemudian T_(-2, 4); sisi 11,2; luas 22.
+67. Kuadrat sisi AB=4, BC=2, AC=2, sama dengan sasaran; R_x lalu T_(-1, 0) juga memetakan tiga titik sudut.
+68. Kuadrat sisi AB=9, BC=8, AC=5, sama dengan sasaran; G90 lalu T_(0, -1) juga memetakan tiga titik sudut.
+69. Kuadrat sisi AB=16, BC=18, AC=10, sama dengan sasaran; R_y lalu T_(1, -2) juga memetakan tiga titik sudut.
+70. Kuadrat sisi AB=25, BC=32, AC=17, sama dengan sasaran; R_{y=x} lalu T_(2, -3) juga memetakan tiga titik sudut.
+71. Kuadrat sisi AB=36, BC=50, AC=26, sama dengan sasaran; S_O lalu T_(-1, -4) juga memetakan tiga titik sudut.
+72. Kuadrat sisi AB=49, BC=37, AC=2, sama dengan sasaran; G270 lalu T_(0, -5) juga memetakan tiga titik sudut.
+73. Kuadrat sisi AB=64, BC=53, AC=5, sama dengan sasaran; R_x lalu T_(1, -6) juga memetakan tiga titik sudut.
+74. Kuadrat sisi AB=81, BC=73, AC=10, sama dengan sasaran; G90 lalu T_(2, 0) juga memetakan tiga titik sudut.
+75. Kuadrat sisi AB=100, BC=97, AC=17, sama dengan sasaran; R_y lalu T_(-1, -1) juga memetakan tiga titik sudut.
+76. Kuadrat sisi AB=121, BC=125, AC=26, sama dengan sasaran; R_{y=x} lalu T_(0, -2) juga memetakan tiga titik sudut.
 77. Translasi (6, 1) membawa pangkal; rotasi90° sekitar (3, 3) membawa arah (3,4)→(−4,3); panjang5.
 78. Translasi (4, 1) membawa pangkal; rotasi90° sekitar (2, 2) membawa arah (3,4)→(−4,3); panjang5.
 79. Translasi (2, 1) membawa pangkal; rotasi90° sekitar (1, 1) membawa arah (3,4)→(−4,3); panjang5.
@@ -50318,14 +50989,14 @@ Definisi sudut dari sektor unit circle: isometri mengirim disk ke disk dan ray k
 82. Translasi (-4, 1) membawa pangkal; rotasi90° sekitar (-2, 2) membawa arah (3,4)→(−4,3); panjang5.
 83. Translasi (-6, 1) membawa pangkal; rotasi90° sekitar (-3, 1) membawa arah (3,4)→(−4,3); panjang5.
 84. Translasi (-8, 1) membawa pangkal; rotasi90° sekitar (-4, 0) membawa arah (3,4)→(−4,3); panjang5.
-85. T_(4, 6) dan inverse T_(-4, -6). Jarak ke pusat tetap, inverse memberi cakupan dua arah.
-86. T_(2, 4) dan inverse T_(-2, -4). Jarak ke pusat tetap, inverse memberi cakupan dua arah.
-87. T_(0, 2) dan inverse T_(0, -2). Jarak ke pusat tetap, inverse memberi cakupan dua arah.
-88. T_(-2, 0) dan inverse T_(2, 0). Jarak ke pusat tetap, inverse memberi cakupan dua arah.
-89. T_(-4, -2) dan inverse T_(4, 2). Jarak ke pusat tetap, inverse memberi cakupan dua arah.
-90. T_(-1, -4) dan inverse T_(1, 4). Jarak ke pusat tetap, inverse memberi cakupan dua arah.
-91. T_(-3, -6) dan inverse T_(3, 6). Jarak ke pusat tetap, inverse memberi cakupan dua arah.
-92. T_(-5, -1) dan inverse T_(5, 1). Jarak ke pusat tetap, inverse memberi cakupan dua arah.
+85. T_(4, 6) dan invers T_(-4, -6). Jarak ke pusat tetap, invers memberi cakupan dua arah.
+86. T_(2, 4) dan invers T_(-2, -4). Jarak ke pusat tetap, invers memberi cakupan dua arah.
+87. T_(0, 2) dan invers T_(0, -2). Jarak ke pusat tetap, invers memberi cakupan dua arah.
+88. T_(-2, 0) dan invers T_(2, 0). Jarak ke pusat tetap, invers memberi cakupan dua arah.
+89. T_(-4, -2) dan invers T_(4, 2). Jarak ke pusat tetap, invers memberi cakupan dua arah.
+90. T_(-1, -4) dan invers T_(1, 4). Jarak ke pusat tetap, invers memberi cakupan dua arah.
+91. T_(-3, -6) dan invers T_(3, 6). Jarak ke pusat tetap, invers memberi cakupan dua arah.
+92. T_(-5, -1) dan invers T_(5, 1). Jarak ke pusat tetap, invers memberi cakupan dua arah.
 93. Rotasi arah 5°,40°; refleksi 355°,320°; sudut kecil tetap 35°, orientasi berbalik pada refleksi.
 94. Rotasi arah 75°,115°; refleksi 25°,345°; sudut kecil tetap 40°, orientasi berbalik pada refleksi.
 95. Rotasi arah 115°,160°; refleksi 75°,30°; sudut kecil tetap 45°, orientasi berbalik pada refleksi.
@@ -50334,117 +51005,117 @@ Definisi sudut dari sektor unit circle: isometri mengirim disk ke disk dan ray k
 98. Rotasi arah 85°,130°; refleksi 245°,200°; sudut kecil tetap 45°, orientasi berbalik pada refleksi.
 99. Rotasi arah 215°,250°; refleksi 115°,80°; sudut kecil tetap 35°, orientasi berbalik pada refleksi.
 100. Rotasi arah 30°,70°; refleksi 15°,335°; sudut kecil tetap 40°, orientasi berbalik pada refleksi.
-101. Counterexample R_L menetapkan seluruh titik garis L termasuk tiga titik, tetapi titik luar terpindah.
-102. SEG memberi posisi dan jarak unik pada ruas dan dua ray; isometri mempertahankan kedua jarak ke P,Q.
-103. Garis PQ dan PM fixed; X di luar, pilih garis bukan parallel keduanya dan bukan melalui P; dua titik potong berbeda fixed, maka X fixed.
+101. Contoh penyangkal R_L menetapkan seluruh titik garis L termasuk tiga titik, tetapi titik luar terpindah.
+102. SEG memberi posisi dan jarak unik pada ruas dan dua sinar; isometri mempertahankan kedua jarak ke P,Q.
+103. Garis PQ dan PM fixed; X di luar, pilih garis bukan sejajar keduanya dan bukan melalui P; dua titik potong berbeda fixed, maka X fixed.
 104. R mediatriks P,F(P); H=R∘F, H(P)=P.
 105. d(P,Q')=d(H(P),H(Q))=d(P,Q).
-106. P,Q equidistant X,X', mediator XX'=line PQ; R membawa X'→X, P,Q tetap; 3 noncollinear fixed.
-107. Prosedur fixed points 0→1→2→3; jika intermediate identity berhenti; kalau dua fixed bukan I, lemma memberi refleksi; balik urutan komposisi yang dipasang kiri.
-108. Refleksi inverse sendiri; untuk F=R1∘R2∘R3, inverse R3∘R2∘R1.
-109. Sama; F(P)=P iff F^{-1}(P)=P.
+106. P,Q berjarak sama X,X', mediator XX'=garis PQ; R membawa X'→X, P,Q tetap; 3 tidak segaris fixed.
+107. Prosedur titik-titik tetap 0→1→2→3; jika intermediate identitas berhenti; kalau dua fixed bukan I, lemma memberi refleksi; balik urutan komposisi yang dipasang kiri.
+108. Refleksi invers sendiri; untuk F=R1∘R2∘R3, invers R3∘R2∘R1.
+109. Sama; F(P)=P jika dan hanya jika F^{-1}(P)=P.
 110. Pilih P≠O, G pusat O membawa P ke F(P); G^{-1}F memiliki O,P fixed ⇒ I atau R.
 111. T membawa O→F(O); T^{-1}F fixes O, terapkan bentuk sebelumnya.
 112. N·R_a(X)=2a−N·X; substitusi R_b∘R_a=X+2(b−a)N.
 113. Arah θ→2ℓ−θ→2k−(2ℓ−θ)=θ+2(k−ℓ); radius tetap.
-114. Tidak punya fixed point sehingga bukan satu refleksi; det−1 tidak dapat dibuat dua refleksi, batas ≤3 memberi tepat3.
-115. Tidak; (I−Q)C=v invertible karena det=2−2cosθ>0, satu center.
-116. I: seluruh bidang; T nonzero kosong; rotation nonidentity satu; reflection line; glide kosong.
+114. Tidak punya titik tetap sehingga bukan satu refleksi; det−1 tidak dapat dibuat dua refleksi, batas ≤3 memberi tepat3.
+115. Tidak; (I−Q)C=v invertible karena det=2−2cosθ>0, satu pusat.
+116. I: seluruh bidang; T tak nol kosong; rotasi bukan identitas satu; refleksi garis; glide kosong.
 117. G∘T isometri, memetakan S→V.
 118. 1×18 dan3×6, area18, diagonal√325 vs√45.
-119. F(U)=V dan inverse tersedia, sehingga F^{-1}(V)=U.
-120. Pilih pasangan titik berjarak1 pada masing-masing; align dengan translasi/rotasi, image seluruh line.
-121. Align salah satu sisi, gunakan refleksi sumbu sisi jika orientation opposite, vertex sisa determined oleh right angles dan side.
+119. F(U)=V dan invers tersedia, sehingga F^{-1}(V)=U.
+120. Pilih pasangan titik berjarak1 pada masing-masing; selaraskan dengan translasi/rotasi, citra seluruh garis.
+121. Selaraskan salah satu sisi, gunakan refleksi sumbu sisi jika orientation berhadapan, titik sudut sisa determined oleh right sudut-sudut dan sisi.
 122. Mustahil injective. Refleksi pada BD menukar A,C karena BD mediatriks AC, fixed B,D.
 123. X,Y sama jarak dari C',Z; jika berbeda, XY mediatriksnya.
-124. Ray sama sudut di satu dari dua sisi garis XY; refleksi menyelaraskan sisi jika perlu, panjang sama menentukan vertex.
-125. Masing-masing arah dari X,Y diketahui pada sisi yang sama; triangle nondegenerate, kedua garis bukan sama/parallel, perpotongan tunggal.
+124. Sinar sama sudut di satu dari dua sisi garis XY; refleksi menyelaraskan sisi jika perlu, panjang sama menentukan titik sudut.
+125. Masing-masing arah dari X,Y diketahui pada sisi yang sama; segitiga tidak degenerat, kedua garis bukan sama/sejajar, perpotongan tunggal.
 126. Jumlah tiga sudut Euclidean180 menentukan yang ketiga; sisi diketahui menjadi di antara dua sudut yang telah diketahui.
-127. Tidak, dilatasi faktor2 mengubah semua side lengths.
-128. Align vertex siku dan satu ray; ray lain perpendicular punya dua arah, refleksi jika perlu, kaki sama panjang.
-129. Dua legs sama memberi hypotenuse sama dari sqrt(sum squares), semua sides sama.
-130. Altitude dari A memberi right triangles, sudut di A masing-masing30, refleksi altitude menukar rays, base line tetap ⇒ B↔C dan AB=AC; siklus.
-131. Definisikan union A→W seluruh W∈[B,C]; F maps side onto side dan tiap segment onto segment; semua target diperoleh.
+127. Tidak, dilatasi faktor2 mengubah semua sisi lengths.
+128. Selaraskan titik sudut siku dan satu sinar; sinar lain tegak lurus punya dua arah, refleksi jika perlu, kaki sama panjang.
+129. Dua kaki sama memberi hipotenusa sama dari sqrt(jumlah squares), semua sisi-sisi sama.
+130. Tinggi dari A memberi segitiga siku-siku, sudut di A masing-masing30, refleksi tinggi menukar sinar-sinar, alas garis tetap ⇒ B↔C dan AB=AC; siklus.
+131. Definisikan gabungan A→W seluruh W∈[B,C]; F memetakan sisi onto sisi dan tiap segment onto segment; semua sasaran diperoleh.
 132. Untuk titik P+t(Q−P) dan S+t(R−S) pada dua sisi sejajar, ambil seluruh connecting segment t∈[0,1].
-133. Tidak; union dua rays convex hull menghasilkan wedge kecil, bukan reflex angle mayor.
-134. Untuk polygon sederhana yang dapat ditriangulasi, disjoint interiors dan area additivity; setiap triangle area invariant.
-135. Tidak; R1 mengambil aksioma. Pendekatan Jordan polygon dapat memberi proof dengan asumsi measurability.
-136. θ↦2ℓ−θ, sehingga selisih angles negated, magnitude kecil tetap.
-137. O pada keduanya ⇒ d ke AB=AC=BC; equidistant AC,BC pada salah satu bisector C, interior memilih internal.
-138. Keduanya oleh translation equal radius; circle boundary, disk region closed; dua inklusi sesuai =r atau ≤r.
-139. Inverse semua isometri tersedia dari klasifikasi; F^{-1}T fixes three ⇒ I.
+133. Tidak; gabungan dua sinar-sinar selubung cembung menghasilkan wedge kecil, bukan reflex sudut mayor.
+134. Untuk poligon sederhana yang dapat ditriangulasi, interior tidak tumpang tindih dan luas sifat penjumlahan; setiap segitiga luas invarian.
+135. Tidak; R1 mengambil aksioma. Pendekatan Jordan poligon dapat memberi bukti dengan asumsi measurability.
+136. θ↦2ℓ−θ, sehingga selisih sudut-sudut negated, magnitude kecil tetap.
+137. O pada keduanya ⇒ d ke AB=AC=BC; berjarak sama AC,BC pada salah satu bisector C, interior memilih internal.
+138. Keduanya oleh translasi equal radius; lingkaran batas, cakram daerah closed; dua inklusi sesuai =r atau ≤r.
+139. Invers semua isometri tersedia dari klasifikasi; F^{-1}T fixes three ⇒ I.
 140. Isometri injective; A≠C; maksud yang benar F(A)=C.
-141. Tidak, harus ada tiga noncollinear; refleksi garis punya fixed line.
-142. Poligon P=(0,0),(2,0),(2,1),(0,1) digeser/putar/cermin kongruen; dilatasi2 tidak karena sides/diagonal doubled.
-143. 3 pertama congruent (isometri eksplisit); scale2 bukan, diameter berubah. Plot tiap vertex dan sambung citra ruas.
+141. Tidak, harus ada tiga tidak segaris; refleksi garis punya garis titik tetap.
+142. Poligon P=(0,0),(2,0),(2,1),(0,1) digeser/putar/cermin kongruen; dilatasi2 tidak karena sisi-sisi/diagonal dikalikan dua.
+143. 3 pertama kongruen (isometri eksplisit); scale2 bukan, diameter berubah. Plot tiap titik sudut dan sambung citra ruas.
 144. (−1,2),(−3,2),(−5,2),(1,−1),(1,−4),(1,−7),(−1,−1).
-145. Ya, align side panjang7 ke side panjang7 dengan rotasi; sides 3 juga cocok.
-146. Tidak, setelah center align bisa tambah rotasi atau refleksi melalui pusat; existence satu cukup.
+145. Ya, selaraskan sisi panjang7 ke sisi panjang7 dengan rotasi; sisi-sisi 3 juga cocok.
+146. Tidak, setelah pusat selaraskan bisa tambah rotasi atau refleksi melalui pusat; keberadaan satu cukup.
 147. Gunakan ASA/AAS dengan sisi itu dan pasangan sudutnya.
 148. F=R1∘R2∘R3, kalikan kiri R1∘R2 dan gunakan Ri²=I.
 149. Tidak, S_C=G180 det+1, berbeda dari refleksi garis det−1.
 150. R_{x=3}∘R_{x=0}∘R_{y=−1}; F²=T_{(12,0)}.
-151. Identity atau reflection pada garis melalui kedua fixed points (mungkin kedua titik saja dalam data, fixed set sebenarnya seluruh line).
+151. Identitas atau refleksi pada garis melalui kedua titik-titik tetap (mungkin kedua titik saja dalam data, himpunan titik tetap sebenarnya seluruh garis).
 
 ##### 10. Evaluasi mandiri
 
-Target 20/25; bukti harus menyebut syarat, langkah, kesimpulan. Jika sebuah statement salah, berikan counterexample jelas.
+Sasaran 20/25; bukti harus menyebut syarat, langkah, kesimpulan. Jika sebuah statement salah, berikan contoh penyangkal jelas.
 
 1. Isometri F meninggalkan dua titik berbeda; sebut dua kemungkinan keseluruhan.
-2. Apakah tiga fixed points collinear membuat F=I?
+2. Apakah tiga titik-titik tetap segaris membuat F=I?
 3. F(P)=P'≠P. Buat refleksi sehingga composite fixes P.
-4. H fixes P dan H(Q)=Q'≠Q. Mengapa reflection mediatriks QQ' tidak memindah P?
-5. Buktikan inverse dari F=R1∘R2∘R3.
+4. H fixes P dan H(Q)=Q'≠Q. Mengapa refleksi mediatriks QQ' tidak memindah P?
+5. Buktikan invers dari F=R1∘R2∘R3.
 6. Refleksi y=−1 lalu y=5 setara?
-7. Refleksi garis arah 15° lalu 70° (intersect C).
-8. Tulis F(x,y)=(x+3,−y−6) sebagai glide dan fixed set.
+7. Refleksi garis arah 15° lalu 70° (berpotongan C).
+8. Tulis F(x,y)=(x+3,−y−6) sebagai glide dan himpunan titik tetap.
 9. Tulis F(x,y)=(−y+6,x+2) sebagai rotasi pusat apa?
-10. Tulis inverse glide (x+3,−y−6).
+10. Tulis invers glide (x+3,−y−6).
 11. Kongruensi reflexive, symmetric, transitive: isometri pembuktian?
-12. Circle r=4 pusat (−2,3) dan pusat (5,−1), beri isometri.
+12. Lingkaran r=4 pusat (−2,3) dan pusat (5,−1), beri isometri.
 13. Segmen (1,1)→(5,4), (2,−2)→(−1,2). Isometri eksplisit?
-14. Dua rectangle 2×6,3×4 luas sama, kongruen?
+14. Dua persegi panjang 2×6,3×4 luas sama, kongruen?
 15. Kite A=(−2,0),C=(2,0),B=(0,3),D=(0,−4); isometri menukar A,C?
-16. SSS: setelah align dua vertex, alasan cukup refleksi untuk yang ketiga?
-17. SAS: apa peran included angle?
-18. ASA: mengapa dua sudut dan side di antara cukup?
+16. SSS: setelah selaraskan dua titik sudut, alasan cukup refleksi untuk yang ketiga?
+17. SAS: apa peran sudut apit?
+18. ASA: mengapa dua sudut dan sisi di antara cukup?
 19. RT dua kaki tanpa SSS?
-20. Triangle AAA dengan side belum diketahui kongruen?
-21. Bukti region triangle tetap region triangle.
-22. Bagaimana membuktikan equiangular triangle equilateral lewat reflection?
-23. Ray arah 10°,80° direfleksi garis 30°; arah dan besar angle?
-24. Kenapa C bisector internal pada concurrency tidak otomatis hanya dari equal distance ke lines?
+20. Segitiga AAA dengan sisi belum diketahui kongruen?
+21. Bukti daerah segitiga tetap daerah segitiga.
+22. Bagaimana membuktikan equiangular segitiga equilateral lewat refleksi?
+23. Sinar arah 10°,80° direfleksi garis 30°; arah dan besar sudut?
+24. Kenapa C bisector internal pada concurrency tidak otomatis hanya dari equal jarak ke garis-garis?
 25. Apakah F=T∘G∘R selalu membutuhkan 3 refleksi minimal?
 
 ##### 11. Pembahasan evaluasi dan gerbang akhir geometri
 
 1. I atau refleksi pada garis yang melalui keduanya.
-2. Tidak, refleksi garis itu counterexample. Harus tiga noncollinear.
+2. Tidak, refleksi garis itu contoh penyangkal. Harus tiga tidak segaris.
 3. Refleksi mediatriks PP'; R∘F(P)=P.
 4. d(P,Q)=d(P,Q') oleh isometri, jadi P di mediatriks.
 5. R3∘R2∘R1, komposisi kedua arah menghapus Ri².
 6. Translasi (0,12).
-7. Rotation C +110°.
-8. R_{y=−3} lalu T_(3,0); tidak ada fixed point.
-9. Fixed point (2,4) karena x=−y+6, y=x+2; rotation90 sekitar (2,4).
+7. Rotasi C +110°.
+8. R_{y=−3} lalu T_(3,0); tidak ada titik tetap.
+9. Titik tetap (2,4) karena x=−y+6, y=x+2; rotation90 sekitar (2,4).
 10. (x−3,−y−6).
-11. I; inverse F^{-1}; comp G∘F.
-12. T_(7,−4), inverse T_(−7,4).
+11. I; invers F^{-1}; comp G∘F.
+12. T_(7,−4), invers T_(−7,4).
 13. Translasi (1,−3), lalu rotasi90 sekitar (2,−2), arah(4,3)→(−3,4).
 14. Tidak, diagonal √40 vs5 berbeda.
 15. Refleksi pada x=0, B,D tetap.
-16. Mediatriks dari C'Z adalah line dua vertex yang di-align karena keduanya equidistant.
-17. Menentukan ray vertex ketiga terhadap base hingga refleksi, dan side menentukan posisi.
-18. Setelah matching side, pilih sisi yang sama dan rays di kedua ujung; perpotongan tunggal.
-19. Align right vertex dan satu leg, perpendicular direction untuk leg lain, refleksi jika diperlukan, length memberi endpoint.
-20. Tidak, bisa sebangun melalui dilation r≠1.
-21. Union ruas dari vertex ke setiap titik opposite side; isometri membawa seluruh side dan seluruh tiap ruas.
-22. Altitude dari vertex ke side, dua sudut di vertex terbagi30+30 dari right triangle; reflection menukar rays dan menetapkan base line, menukar endpoints, memberi side equal; ulangi.
+16. Mediatriks dari C'Z adalah garis dua titik sudut yang di-selaraskan karena keduanya berjarak sama.
+17. Menentukan sinar titik sudut ketiga terhadap alas hingga refleksi, dan sisi menentukan posisi.
+18. Setelah mencocokkan sisi, pilih sisi yang sama dan sinar-sinar di kedua ujung; perpotongan tunggal.
+19. Selaraskan titik sudut siku-siku dan satu kaki, tegak lurus arah untuk kaki lain, refleksi jika diperlukan, panjang memberi titik ujung.
+20. Tidak, bisa sebangun melalui dilatasi r≠1.
+21. Gabungan ruas dari titik sudut ke setiap titik sisi di hadapan; isometri membawa seluruh sisi dan seluruh tiap ruas.
+22. Tinggi dari titik sudut ke sisi, dua sudut di titik sudut terbagi30+30 dari segitiga siku-siku; refleksi menukar sinar-sinar dan menetapkan alas garis, menukar titik-titik ujung, memberi sisi equal; ulangi.
 23. 50°,−20°≡340°, sudut kecil70° tetap.
 24. Ada dua bisector internal/external; O interior memastikan cabang internal.
-25. Tidak, mungkin identity/rotasi/translation/reflection karena parameter bisa redup; glide nonzero det−1 dan no fixed point memerlukan 3.
+25. Tidak, mungkin identitas/rotasi/translasi/refleksi karena parameter bisa redup; glide tak nol det−1 dan no titik tetap memerlukan 3.
 
-**Audit:** R8 §§12.4–12.6 sampai p389 dan R1 §§6.5–6.6 sampai p172 meliputi relasi kongruensi, pasangan circle/disc/segment/line/square/rectangle, kite, semua kriteria Euclid (dan RT), region, equiangular dan incenter, angle/area epistemik, fixed point lemmas dan klasifikasi ≤3 refleksi plus alternatif T/G/R, invers, dan seluruh keluarga latihan. Koreksi p381 F(A)=F(C) dan p386 noncollinear dipastikan visual secara kontekstual; komposisi p389 urutan benar. Semua contoh, latihan, solusi, ilustrasi dihasilkan orisinal, bukan menyalin soal sumber. R8 lengkap secara cakupan semantik; materi R1 dan domain Basic Math lainnya masih dilanjutkan.
+**Audit:** R8 §§12.4–12.6 sampai p389 dan R1 §§6.5–6.6 sampai p172 meliputi relasi kongruensi, pasangan lingkaran/cakram/segment/garis/persegi/persegi panjang, kite, semua kriteria Euclid (dan RT), daerah, equiangular dan pusat lingkaran dalam, sudut/luas epistemik, titik tetap lemmas dan klasifikasi ≤3 refleksi plus alternatif T/G/R, invers, dan seluruh keluarga latihan. Koreksi p381 F(A)=F(C) dan p386 tidak segaris dipastikan visual secara kontekstual; komposisi p389 urutan benar. Semua contoh, latihan, solusi, ilustrasi dihasilkan orisinal, bukan menyalin soal sumber. R8 lengkap secara cakupan semantik; materi R1 dan domain Basic Math lainnya masih dilanjutkan.
 
 ### Fondasi jembatan
 
@@ -55485,7 +56156,16 @@ Induksi (*induction*, dari Latin *inducere*, membimbing ke dalam) matematika ada
 1. Buktikan $P(1)$.
 2. Untuk **sembarang** $n\ge1$, dengan asumsi $P(1),\ldots,P(n)$, buktikan $P(n+1)$.
 
-Dengan demikian setiap anggota rantai tercapai. Induksi biasa hanya memakai $P(n)$ pada langkah 2; induksi kuat mengizinkan semua anggota sebelumnya. Ini prinsip dasar tentang bilangan asli, bukan akibat dari beberapa contoh numerik. Bentuk ekuivalen: jika ada kegagalan, pilih indeks kegagalan terkecil; ia bukan 1, maka semua indeks sebelumnya benar dan langkah 2 membuatnya benar pula, kontradiksi. Ini menggunakan prinsip keterurutan baik bilangan asli.
+Dengan demikian, setiap anggota rantai tercapai.
+
+- **Induksi biasa:** pada langkah 2 kita hanya memakai pernyataan $P(n)$.
+- **Induksi kuat:** pada langkah 2 kita boleh memakai semua pernyataan dari $P(1)$ sampai $P(n)$.
+
+Mengapa aturan ini sah? Andaikan ada indeks saat pernyataan gagal. Karena bilangan asli memiliki prinsip keterurutan baik, ada indeks kegagalan terkecil.
+
+Indeks tersebut bukan 1, sebab basis sudah dibuktikan. Semua indeks sebelumnya benar. Namun langkah 2 menjamin pernyataan pada indeks berikutnya juga benar. Kita tiba pada kontradiksi.
+
+Jadi kegagalan pertama tidak mungkin ada. Ini alasan logis, bukan kesimpulan dari beberapa contoh numerik.
 
 Jika mulai $n=0$, sesuaikan basis. Jika langkah hanya $n\to n+2$, perlu dua kasus dasar untuk menjangkau genap maupun ganjil. Jangan memakai kesimpulan $P(n+1)$ sebagai asumsi.
 
@@ -55502,7 +56182,33 @@ Langkah ini benar untuk setiap $n\ge1$. Jadi formula berlaku untuk semua $n\ge1$
 
 ##### B. Sigma, identitas jumlah, produk dan fungsi
 
-Sigma $\Sigma$ adalah huruf Yunani yang dipakai untuk penjumlahan. Indeks $k$ adalah variabel lokal: $\sum_{k=1}^{4} k^2=1+4+9+16=30$. Indeks dummy berarti boleh diganti menjadi $j$ selama batas dan ekspresi ikut diganti. Secara umum $\sum_{k=a}^b f(k)=\sum_{j=0}^{b-a}f(j+a)$; jumlah kosong bernilai nol. Contoh $\sum_{k=1}^{3}\sin k=\sin1+\sin2+\sin3$ (satuan radian bila tidak disebutkan); $\sum_{k=0}^{3}2^k=1+2+4+8=15$.
+Sigma $\Sigma$ adalah huruf Yunani yang dipakai untuk penjumlahan. Kita menulis batas bawah di bagian bawah tanda sigma, batas atas di bagian atas, dan bentuk suku di sebelah kanan.
+
+Contoh:
+
+```math
+\sum_{k=1}^4k^2=1^2+2^2+3^2+4^2=30.
+```
+
+Indeks k adalah variabel lokal. Istilah *dummy index* berarti nama indeks tidak mempengaruhi nilai jumlah. Kita dapat mengubah nama dan titik awal jika bentuk sukunya juga disesuaikan:
+
+```math
+\sum_{k=a}^b f(k)=\sum_{j=0}^{b-a}f(j+a).
+```
+
+Jika batas bawah melampaui batas atas, tidak ada suku; jumlah kosong bernilai nol.
+
+Contoh lain:
+
+```math
+\sum_{k=1}^{3}\sin k=\sin1+\sin2+\sin3.
+```
+
+Sudut dinyatakan dalam radian jika tidak disebutkan satuan lain.
+
+```math
+\sum_{k=0}^{3}2^k=1+2+4+8=15.
+```
 
 Distributivitas memberi $\sum_k(cf(k)+dg(k))=c\sum_k f(k)+d\sum_k g(k)$ untuk batas yang sama. Tidak boleh menyimpulkan $\sum f(k)g(k)=(\sum f(k))(\sum g(k))$: untuk $f=g=1$ dan 2 suku sisi kiri 2, kanan 4.
 
@@ -55512,9 +56218,66 @@ Tuliskan $S_j(n)=\sum_{k=1}^n k^j$. Selain $S_1=n(n+1)/2$, kita perlu
 S_2(n)=\frac{n(n+1)(2n+1)}6,\quad S_3(n)=\left[\frac{n(n+1)}2\right]^2.
 ```
 
-Bukti induksi: basis 1 benar; selisih kandidat $S_2$ pada $n+1$ dan $n$ ialah $(n+1)[(n+2)(2n+3)-n(2n+1)]/6=(n+1)^2$. Selisih kandidat $S_3$ adalah $(n+1)^2[(n+2)^2-n^2]/4=(n+1)^3$. Jadi penambahan suku tepat.
+Mari buktikan kedua rumus, bukan menghafalkannya. Pada n=1 keduanya menghasilkan 1, sesuai jumlah satu suku.
 
-Jumlah ganjil: $\sum_{k=1}^n(2k-1)=2S_1-n=n^2$. Jumlah kuadrat ganjil: $4S_2-4S_1+n=(4n^3-n)/3$. Masing-masing juga dapat dibuktikan melalui selisih kandidat, misal $[(4(n+1)^3-(n+1))-(4n^3-n)]/3=(2n+1)^2$. Batas $2n,m-1,m$ tinggal substitusi ke rumus, bukan mengubah indeks diam-diam: $S_2(2n)=2n(2n+1)(4n+1)/6$, $S_3(m-1)=[(m-1)m/2]^2$, dan jumlah $m$ ganjil pertama $m^2$.
+Untuk kuadrat, hipotesis induksi menyatakan $S_2(n)=n(n+1)(2n+1)/6$. Tambahkan suku baru $(n+1)^2$. Cara mengecek kandidat rumus untuk n+1 adalah menghitung selisih:
+
+```math
+\begin{aligned}
+S_2(n+1)-S_2(n)
+&=\frac{(n+1)[(n+2)(2n+3)-n(2n+1)]}{6}\\
+&=\frac{(n+1)(6n+6)}6\\
+&=(n+1)^2.
+\end{aligned}
+```
+
+Dalam persamaan ini kita membandingkan bentuk rumus kandidat. Selisihnya persis suku yang harus ditambahkan. Jadi langkah induksi berhasil.
+
+Untuk kubik, lakukan hal serupa dengan kandidat $S_3$. Selisih kedua rumus adalah
+
+```math
+\begin{aligned}
+\frac{(n+1)^2(n+2)^2}{4}-\frac{n^2(n+1)^2}{4}
+&=\frac{(n+1)^2[(n+2)^2-n^2]}4\\
+&=(n+1)^3.
+\end{aligned}
+```
+
+Sekali lagi, selisih sama dengan suku berikutnya. Basis dan langkah induksi membuktikan kedua rumus.
+
+###### Jumlah bilangan ganjil
+
+Gunakan distributivitas sigma:
+
+```math
+\sum_{k=1}^n(2k-1)=2S_1(n)-n=n^2.
+```
+
+Untuk kuadrat bilangan ganjil, buka kuadrat $(2k-1)^2=4k^2-4k+1$. Jumlahkan setiap suku:
+
+```math
+\sum_{k=1}^n(2k-1)^2=4S_2(n)-4S_1(n)+n=\frac{4n^3-n}{3}.
+```
+
+Kedua rumus juga dapat dibuktikan dengan membandingkan kandidat rumus pada n dan n+1. Misalnya selisih kandidat jumlah kuadrat ganjil adalah
+
+```math
+\frac{4(n+1)^3-(n+1)-(4n^3-n)}{3}=(2n+1)^2.
+```
+
+Ini suku ganjil berikutnya yang dikuadratkan.
+
+Jika batas atasnya 2n atau m−1, cukup substitusikan batas tersebut ke formula yang sudah terbukti. Contohnya:
+
+```math
+S_2(2n)=\frac{2n(2n+1)(4n+1)}6.
+```
+
+```math
+S_3(m-1)=\left[\frac{(m-1)m}{2}\right]^2.
+```
+
+Jumlah m bilangan ganjil pertama adalah $m^2$. Kita tidak mengubah batas indeks diam-diam.
 
 Keterbagian: $P(n):6\mid n(n^2+5)$. Basis 1 memberikan 6. Selisih $f(n+1)-f(n)=3n(n+1)+6$, habis dibagi 6 karena satu dari $n,n+1$ genap. Cara kedua $n(n^2+5)=(n-1)n(n+1)+6n$, produk tiga bilangan berurutan memiliki faktor 2 dan 3.
 
@@ -55526,7 +56289,33 @@ Produk bertingkat:
 
 Kalikan dengan $1-x$: faktor pertama menghasilkan $1-x^2$, berikutnya $1-x^4$, terus $1-x^{2^{n+1}}$. Induksi atau teleskop (dari Yunani *tele*, jauh dan *skopein*, melihat; pembatalan berturut-turut) menjelaskan identitas. Pada $x=1$ produk bernilai $2^{n+1}$; hasil bagi tertulis tidak terdefinisi, meski identitas polinomial setelah dikali tetap benar.
 
-Fungsi $f(x+y)=f(x)f(y)$ memberi $f(n)=f(1)^n$ untuk $n\ge1$: ganti $x=n,y=1$. Jika $f\equiv0$ jangan memaksakan $f(0)=1$. Jika $f(xy)=f(x)+f(y)$, induksi untuk $n\ge1$ memberi $f(x^n)=nf(x)$; jika domain seluruh real termasuk nol, substitusi $x=0$ bahkan memaksa $f(y)=0$. Fungsi logaritma yang menarik membutuhkan domain positif. Jika $g(xy)=g(x)g(y)$, $g(x^{n+1})=g(x^n)g(x)=g(x)^{n+1}$, tanpa harus membagi dengan $g(x)$; nol tidak dikecualikan.
+###### Induksi pada fungsi
+
+Jika suatu fungsi memenuhi $f(x+y)=f(x)f(y)$ untuk semua x,y dalam domainnya, tetapkan $a=f(1)$. Untuk n positif, induksi memberi $f(n)=a^n$.
+
+Basis n=1 benar menurut definisi a. Langkah berikutnya:
+
+```math
+f(n+1)=f(n)f(1)=a^na=a^{n+1}.
+```
+
+Jika f selalu nol, jangan memaksakan $f(0)=1$; pernyataan yang kita buktikan hanya untuk n positif.
+
+Untuk fungsi lain dengan sifat $f(xy)=f(x)+f(y)$, induksi memberi $f(x^n)=nf(x)$ bagi n positif. Dalam langkah induksi, gunakan
+
+```math
+f(x^{n+1})=f(x^n x)=f(x^n)+f(x)=(n+1)f(x).
+```
+
+Jika persamaan tersebut berlaku untuk semua real termasuk nol, substitusi x=0 memberi $f(0)=f(0)+f(y)$. Jadi f(y)=0 untuk semua y. Fungsi logaritma nontrivial membutuhkan domain positif.
+
+Untuk fungsi dengan $g(xy)=g(x)g(y)$, basis n=1 juga langsung. Langkah induksi:
+
+```math
+g(x^{n+1})=g(x^n)g(x)=g(x)^ng(x)=g(x)^{n+1}.
+```
+
+Tidak ada pembagian dengan $g(x)$. Karena itu kasus nilai nol tidak dikecualikan.
 
 ##### C. Pilihan, koefisien binomial dan penghitung peta
 
@@ -55574,7 +56363,15 @@ Untuk tinggi $h>0$ dan radius $r>0$, radius pada x adalah $rx/h$. Dengan $\Delta
 
 Bukti lain melalui dilatasi campuran $F_{a,b,c}(x,y,z)=(ax,by,cz)$ dengan faktor positif. Kotak berukuran $t,u,v$ berubah menjadi $at,bu,cv$, volume dikali $abc$. Pengapitan oleh jumlah kotak dalam/luar meneruskan faktor ini ke benda yang dapat diaproksimasi dengan kotak (misalnya benda mulus yang kita pakai). Bukan klaim tentang himpunan sembarang tanpa definisi volume.
 
-Secara koordinat kerucut $C(r,h)$ memenuhi $0\le x\le h,\ y^2+z^2\le (rx/h)^2$. Transformasi balik $x'=x/h,y'=y/r,z'=z/r$ memberi $0\le x'\le1,\ y'^2+z'^2\le x'^2$. Syarat **x' nonnegatif** penting; hanya $x'^2\le1$ akan memasukkan kerucut kedua. Kebalikannya substitusi menghasilkan syarat semula, sehingga himpunan tepat sama setelah F. Faktor $hr^2$ memberi volume yang sama. R1 hlm. 394 mencetak $0\le x'^2\le1$; batas nonnegatif dipulihkan dari definisi hlm. 393.
+Secara koordinat kerucut $C(r,h)$ memenuhi $0\le x\le h,\ y^2+z^2\le (rx/h)^2$.
+
+Transformasi balik $x'=x/h,y'=y/r,z'=z/r$ memberi $0\le x'\le1,\ y'^2+z'^2\le x'^2$.
+
+Syarat **x' nonnegatif** penting; hanya $x'^2\le1$ akan memasukkan kerucut kedua.
+
+Kebalikannya substitusi menghasilkan syarat semula, sehingga himpunan tepat sama setelah F.
+
+Faktor $hr^2$ memberi volume yang sama. R1 hlm. 394 mencetak $0\le x'^2\le1$; batas nonnegatif dipulihkan dari definisi hlm. 393.
 
 ##### E. Luas dan benda putar lain dengan metode apit
 
@@ -55610,13 +56407,52 @@ Jika $c^m=1$ dan $c\ne1$, $\sum_{k=0}^{m-1}c^k=0$ dari rumus jumlah **terbatas**
 
 ##### G. Kelompok suku: harmonik, kuadrat terbalik dan perjalanan memantul
 
-Deret harmonik $\sum_{k=1}^\infty 1/k$ divergen meski suku menuju nol. Kelompokkan setelah suku pertama: $1/2;\ 1/3+1/4;\ 1/5+\cdots+1/8$; tiap kelompok dari $2^{d-1}+1$ sampai $2^d$ punya $2^{d-1}$ suku, masing-masing ≥$1/2^d$, jumlah ≥1/2. Setelah D kelompok jumlah ≥ $1+D/2$. Varian pengelompokan pertama dua suku, lalu empat, delapan, dst, berakhir pada $2^{d+1}-2$; tiap kelompok $2^d$ suku bernilai setidaknya $2^d/(2^{d+1}-2)>1/2$. Kedua cara menjamin pertumbuhan tak terbatas.
+Deret harmonik $\sum_{k=1}^\infty 1/k$ divergen meski suku menuju nol.
+
+Kelompokkan setelah suku pertama: $1/2;\ 1/3+1/4;\ 1/5+\cdots+1/8$; tiap kelompok dari $2^{d-1}+1$ sampai $2^d$ punya $2^{d-1}$ suku, masing-masing ≥$1/2^d$, jumlah ≥1/2.
+
+Setelah D kelompok jumlah ≥ $1+D/2$.
+
+Varian pengelompokan pertama dua suku, lalu empat, delapan, dst, berakhir pada $2^{d+1}-2$; tiap kelompok $2^d$ suku bernilai setidaknya $2^d/(2^{d+1}-2)>1/2$.
+
+Kedua cara menjamin pertumbuhan tak terbatas.
 
 Sebaliknya $\sum 1/k^2$ positif dan meningkat, tetapi kelompok $k=2^d,\ldots,2^{d+1}-1$ berisi $2^d$ suku, tiap suku ≤$1/2^{2d}$. Dengan suku pertama, jumlah ≤ $1+\sum_{d=1}^\infty(1/2)^d=2$. Barisan meningkat dan berbatas atas konvergen (sifat kelengkapan real); kita belum menghitung nilai tepatnya. Suku menuju nol perlu untuk konvergen, tetapi tidak cukup.
 
 ![Kelompok dyadik](books/basic-math/assets/ch14-01-dyadic.svg)
 
-Model pantulan: benda dilempar dari tanah ke tinggi h lalu jatuh; sentuhan pertama terjadi setelah jarak 2h. Tinggi setiap pantulan berikutnya dikalikan $q\in[0,1)$. Untuk sentuhan ke-m, jarak $2h(1+q+\cdots+q^{m-1})=2h(1-q^m)/(1-q)$. Jika mula-mula dijatuhkan dari ketinggian h, sentuhan pertama hanya h; jarak sampai sentuhan ke-m $h+2h\sum_{j=1}^{m-1}q^j$. Limit masing-masing $2h/(1-q)$ dan $h(1+q)/(1-q)$. Contoh h=8, q=1/2, sentuhan ke-3 setelah lemparan $16(1+1/2+1/4)=28$; jika dijatuhkan 20. Limit 32 dan 24. q=0 tidak ada pantulan fisik berikutnya, walau suku model nol; q=1 tanpa peluruhan memberi jarak tanpa batas. Waktu pantulan dan gesekan tidak dimodelkan oleh formula jarak ini.
+###### Model perjalanan memantul
+
+Perhatikan dua skenario yang berbeda.
+
+**Skenario pertama: dilempar dari tanah.** Benda naik ke ketinggian h lalu jatuh ke tanah. Sentuhan pertama terjadi setelah jarak 2h. Jika tinggi pantulan berikutnya dikalikan rasio $q\in[0,1)$, setiap pantulan menambah jarak dua kali tingginya.
+
+Jarak hingga sentuhan ke-m adalah
+
+```math
+D_m=2h(1+q+\cdots+q^{m-1})=\frac{2h(1-q^m)}{1-q}.
+```
+
+**Skenario kedua: dijatuhkan dari ketinggian h.** Sentuhan pertama hanya menempuh h. Pantulan berikutnya menambah jarak naik dan turun.
+
+```math
+D_m=h+2h\sum_{j=1}^{m-1}q^j.
+```
+
+Pada limit, gunakan deret geometri yang dimulai dengan q, bukan dengan 1:
+
+```math
+D_\infty=h+\frac{2hq}{1-q}=\frac{h(1+q)}{1-q}.
+```
+
+Contoh h=8 dan q=1/2. Pada sentuhan ketiga:
+
+- Skenario lemparan: $16(1+1/2+1/4)=28$.
+- Skenario jatuh: $8+16(1/2+1/4)=20$.
+
+Jarak total model masing-masing 32 dan 24.
+
+Jika q=0, tidak terjadi pantulan fisik berikutnya, walaupun suku tambahan dalam model nol. Jika q=1, tidak ada peluruhan dan jarak bertambah tanpa batas. Model ini menghitung jarak, bukan durasi pantulan, gesekan atau dinamika benda secara lengkap.
 
 ##### H. Latihan bertahap
 
@@ -56018,7 +56854,13 @@ Tutup bagian solusi dan jelaskan alasan setiap jawaban.
 
 ##### K. Audit sumber dan batas pengetahuan
 
-R1 §16.1 hlm. 383–388: induksi, sigma, fungsi, pilihan, Pascal/binomial, jumlah dan produk, keterbagian, contoh salah, peta. §16.2 hlm. 388–396: pendekatan silinder, koordinat/dilatasi campuran, kerucut unit dan umum, kurva akar, hemisfer/bola, persegi panjang di bawah kurva pangkat 2 dan 3, variasi faktor vertikal. §16.3 hlm. 396–399: deret berhingga dan limit, rasio real positif/negatif/kompleks, bentuk polar dan akar kesatuan, dua pengelompokan, aplikasi pantulan. Catatan koreksi indeks dan tanda batas didasarkan pada pemeriksaan visual halaman. Pemahaman batas volume mengasumsikan ukuran bentuk elementer; konvergensi barisan menggunakan kelengkapan bilangan real. Kalkulus akan mengembangkan definisi limit dan integral secara sistematik.
+R1 §16.1 hlm. 383–388: induksi, sigma, fungsi, pilihan, Pascal/binomial, jumlah dan produk, keterbagian, contoh salah, peta. §16.2 hlm. 388–396: pendekatan silinder, koordinat/dilatasi campuran, kerucut unit dan umum, kurva akar, hemisfer/bola, persegi panjang di bawah kurva pangkat 2 dan 3, variasi faktor vertikal. §16.3 hlm. 396–399: deret berhingga dan limit, rasio real positif/negatif/kompleks, bentuk polar dan akar kesatuan, dua pengelompokan, aplikasi pantulan.
+
+Catatan koreksi indeks dan tanda batas didasarkan pada pemeriksaan visual halaman.
+
+Pemahaman batas volume mengasumsikan ukuran bentuk elementer; konvergensi barisan menggunakan kelengkapan bilangan real.
+
+Kalkulus akan mengembangkan definisi limit dan integral secara sistematik.
 
 Istilah tambahan: *aproksimasi* (Latin *approximare*, mendekat) adalah nilai pembatas/penduga dengan galat yang dapat ditaksir; *galat* adalah beda nilai pendekatan dan tepat, bukan otomatis kesalahan logika. *Identitas* (Latin *identitas*, kesamaan) berlaku bagi seluruh nilai dalam domain, berbeda dengan persamaan yang meminta solusi. *Harmonik* (Yunani *harmonia*, keselarasan) dinamai dari relasi rasio; di sini tidak ada klaim tentang musik. *Hemisfer* (Yunani *hemi*, separuh, *sphaira*, bola) adalah setengah bola. *Dyadik* (Yunani *dyas*, dua) memakai kelompok berpangkat dua. *Rasio* (Latin *ratio*, perhitungan/perbandingan) adalah faktor pengali di model ini.
 

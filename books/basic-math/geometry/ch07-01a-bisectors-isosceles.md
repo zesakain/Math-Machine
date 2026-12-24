@@ -95,7 +95,17 @@ Rumah: fasad persegi panjang lebar 12 m, tinggi tembok 8 m; atap segitiga sama k
      
 Kabin alas rectangle W×L, tinggi dinding H, atap dua persegi panjang miring dengan panjang miring s, dua gable segitiga sama kaki di muka dan belakang. Tinggi gable $h=\sqrt{s^2-(W/2)^2}$. Luas tanpa lantai: dua dinding panjang $2LH$, dua dinding ujung $2WH$, dua gable $Wh$, dua bidang atap $2Ls$. Contoh W=6,L=9,H=4,s=5: h=4, total 72+48+24+90=234 m². 
      
-Dua segitiga kanan berturut: O=(0,0), M=(0,1), P=(1,0), $Q=(1+\sqrt{2},0)$, sehingga MO=OP=1 dan MP=PQ=√2. Untuk MQ, gunakan kanan OMQ dengan kaki 1 dan $1+\sqrt2$: $MQ=\sqrt{4+2\sqrt2}$. Pada segitiga MPQ sama kaki dengan MP=PQ, sudut di P adalah suplementer sudut 45° dari MOP, yaitu 135°. Sudut M dan Q masing-masing 22.5°. Sudut QMO pada M adalah 45+22.5=67.5°. Ini menguji kombinasi akar dan sudut, bukan sekadar menghafal 45.
+Ambil $O=(0,0)$, $M=(0,1)$, $P=(1,0)$ dan $Q=(1+\sqrt2,0)$. Segitiga MOP siku-siku dengan $MO=OP=1$, sehingga $MP=\sqrt2=PQ$.
+
+Untuk panjang MQ, gunakan segitiga siku-siku OMQ. Panjang kaki-kakinya 1 dan $1+\sqrt2$.
+
+```math
+MQ=\sqrt{1+(1+\sqrt2)^2}=\sqrt{4+2\sqrt2}.
+```
+
+Pada segitiga MPQ yang sama kaki, sudut di P adalah suplemen dari 45°, yaitu 135°. Dua sudut alas sama besar, masing-masing 22,5°.
+
+Sudut QMO pada M adalah $45^\circ+22{,}5^\circ=67{,}5^\circ$. Contoh ini menghubungkan perhitungan akar dengan penalaran sudut.
 
 ## 8. Latihan
 

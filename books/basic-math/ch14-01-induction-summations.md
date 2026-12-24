@@ -11,7 +11,16 @@ Induksi (*induction*, dari Latin *inducere*, membimbing ke dalam) matematika ada
 1. Buktikan $P(1)$.
 2. Untuk **sembarang** $n\ge1$, dengan asumsi $P(1),\ldots,P(n)$, buktikan $P(n+1)$.
 
-Dengan demikian setiap anggota rantai tercapai. Induksi biasa hanya memakai $P(n)$ pada langkah 2; induksi kuat mengizinkan semua anggota sebelumnya. Ini prinsip dasar tentang bilangan asli, bukan akibat dari beberapa contoh numerik. Bentuk ekuivalen: jika ada kegagalan, pilih indeks kegagalan terkecil; ia bukan 1, maka semua indeks sebelumnya benar dan langkah 2 membuatnya benar pula, kontradiksi. Ini menggunakan prinsip keterurutan baik bilangan asli.
+Dengan demikian, setiap anggota rantai tercapai.
+
+- **Induksi biasa:** pada langkah 2 kita hanya memakai pernyataan $P(n)$.
+- **Induksi kuat:** pada langkah 2 kita boleh memakai semua pernyataan dari $P(1)$ sampai $P(n)$.
+
+Mengapa aturan ini sah? Andaikan ada indeks saat pernyataan gagal. Karena bilangan asli memiliki prinsip keterurutan baik, ada indeks kegagalan terkecil.
+
+Indeks tersebut bukan 1, sebab basis sudah dibuktikan. Semua indeks sebelumnya benar. Namun langkah 2 menjamin pernyataan pada indeks berikutnya juga benar. Kita tiba pada kontradiksi.
+
+Jadi kegagalan pertama tidak mungkin ada. Ini alasan logis, bukan kesimpulan dari beberapa contoh numerik.
 
 Jika mulai $n=0$, sesuaikan basis. Jika langkah hanya $n\to n+2$, perlu dua kasus dasar untuk menjangkau genap maupun ganjil. Jangan memakai kesimpulan $P(n+1)$ sebagai asumsi.
 
@@ -28,7 +37,33 @@ Langkah ini benar untuk setiap $n\ge1$. Jadi formula berlaku untuk semua $n\ge1$
 
 ## B. Sigma, identitas jumlah, produk dan fungsi
 
-Sigma $\Sigma$ adalah huruf Yunani yang dipakai untuk penjumlahan. Indeks $k$ adalah variabel lokal: $\sum_{k=1}^{4} k^2=1+4+9+16=30$. Indeks dummy berarti boleh diganti menjadi $j$ selama batas dan ekspresi ikut diganti. Secara umum $\sum_{k=a}^b f(k)=\sum_{j=0}^{b-a}f(j+a)$; jumlah kosong bernilai nol. Contoh $\sum_{k=1}^{3}\sin k=\sin1+\sin2+\sin3$ (satuan radian bila tidak disebutkan); $\sum_{k=0}^{3}2^k=1+2+4+8=15$.
+Sigma $\Sigma$ adalah huruf Yunani yang dipakai untuk penjumlahan. Kita menulis batas bawah di bagian bawah tanda sigma, batas atas di bagian atas, dan bentuk suku di sebelah kanan.
+
+Contoh:
+
+```math
+\sum_{k=1}^4k^2=1^2+2^2+3^2+4^2=30.
+```
+
+Indeks k adalah variabel lokal. Istilah *dummy index* berarti nama indeks tidak mempengaruhi nilai jumlah. Kita dapat mengubah nama dan titik awal jika bentuk sukunya juga disesuaikan:
+
+```math
+\sum_{k=a}^b f(k)=\sum_{j=0}^{b-a}f(j+a).
+```
+
+Jika batas bawah melampaui batas atas, tidak ada suku; jumlah kosong bernilai nol.
+
+Contoh lain:
+
+```math
+\sum_{k=1}^{3}\sin k=\sin1+\sin2+\sin3.
+```
+
+Sudut dinyatakan dalam radian jika tidak disebutkan satuan lain.
+
+```math
+\sum_{k=0}^{3}2^k=1+2+4+8=15.
+```
 
 Distributivitas memberi $\sum_k(cf(k)+dg(k))=c\sum_k f(k)+d\sum_k g(k)$ untuk batas yang sama. Tidak boleh menyimpulkan $\sum f(k)g(k)=(\sum f(k))(\sum g(k))$: untuk $f=g=1$ dan 2 suku sisi kiri 2, kanan 4.
 
@@ -38,9 +73,66 @@ Tuliskan $S_j(n)=\sum_{k=1}^n k^j$. Selain $S_1=n(n+1)/2$, kita perlu
 S_2(n)=\frac{n(n+1)(2n+1)}6,\quad S_3(n)=\left[\frac{n(n+1)}2\right]^2.
 ```
 
-Bukti induksi: basis 1 benar; selisih kandidat $S_2$ pada $n+1$ dan $n$ ialah $(n+1)[(n+2)(2n+3)-n(2n+1)]/6=(n+1)^2$. Selisih kandidat $S_3$ adalah $(n+1)^2[(n+2)^2-n^2]/4=(n+1)^3$. Jadi penambahan suku tepat.
+Mari buktikan kedua rumus, bukan menghafalkannya. Pada n=1 keduanya menghasilkan 1, sesuai jumlah satu suku.
 
-Jumlah ganjil: $\sum_{k=1}^n(2k-1)=2S_1-n=n^2$. Jumlah kuadrat ganjil: $4S_2-4S_1+n=(4n^3-n)/3$. Masing-masing juga dapat dibuktikan melalui selisih kandidat, misal $[(4(n+1)^3-(n+1))-(4n^3-n)]/3=(2n+1)^2$. Batas $2n,m-1,m$ tinggal substitusi ke rumus, bukan mengubah indeks diam-diam: $S_2(2n)=2n(2n+1)(4n+1)/6$, $S_3(m-1)=[(m-1)m/2]^2$, dan jumlah $m$ ganjil pertama $m^2$.
+Untuk kuadrat, hipotesis induksi menyatakan $S_2(n)=n(n+1)(2n+1)/6$. Tambahkan suku baru $(n+1)^2$. Cara mengecek kandidat rumus untuk n+1 adalah menghitung selisih:
+
+```math
+\begin{aligned}
+S_2(n+1)-S_2(n)
+&=\frac{(n+1)[(n+2)(2n+3)-n(2n+1)]}{6}\\
+&=\frac{(n+1)(6n+6)}6\\
+&=(n+1)^2.
+\end{aligned}
+```
+
+Dalam persamaan ini kita membandingkan bentuk rumus kandidat. Selisihnya persis suku yang harus ditambahkan. Jadi langkah induksi berhasil.
+
+Untuk kubik, lakukan hal serupa dengan kandidat $S_3$. Selisih kedua rumus adalah
+
+```math
+\begin{aligned}
+\frac{(n+1)^2(n+2)^2}{4}-\frac{n^2(n+1)^2}{4}
+&=\frac{(n+1)^2[(n+2)^2-n^2]}4\\
+&=(n+1)^3.
+\end{aligned}
+```
+
+Sekali lagi, selisih sama dengan suku berikutnya. Basis dan langkah induksi membuktikan kedua rumus.
+
+### Jumlah bilangan ganjil
+
+Gunakan distributivitas sigma:
+
+```math
+\sum_{k=1}^n(2k-1)=2S_1(n)-n=n^2.
+```
+
+Untuk kuadrat bilangan ganjil, buka kuadrat $(2k-1)^2=4k^2-4k+1$. Jumlahkan setiap suku:
+
+```math
+\sum_{k=1}^n(2k-1)^2=4S_2(n)-4S_1(n)+n=\frac{4n^3-n}{3}.
+```
+
+Kedua rumus juga dapat dibuktikan dengan membandingkan kandidat rumus pada n dan n+1. Misalnya selisih kandidat jumlah kuadrat ganjil adalah
+
+```math
+\frac{4(n+1)^3-(n+1)-(4n^3-n)}{3}=(2n+1)^2.
+```
+
+Ini suku ganjil berikutnya yang dikuadratkan.
+
+Jika batas atasnya 2n atau m−1, cukup substitusikan batas tersebut ke formula yang sudah terbukti. Contohnya:
+
+```math
+S_2(2n)=\frac{2n(2n+1)(4n+1)}6.
+```
+
+```math
+S_3(m-1)=\left[\frac{(m-1)m}{2}\right]^2.
+```
+
+Jumlah m bilangan ganjil pertama adalah $m^2$. Kita tidak mengubah batas indeks diam-diam.
 
 Keterbagian: $P(n):6\mid n(n^2+5)$. Basis 1 memberikan 6. Selisih $f(n+1)-f(n)=3n(n+1)+6$, habis dibagi 6 karena satu dari $n,n+1$ genap. Cara kedua $n(n^2+5)=(n-1)n(n+1)+6n$, produk tiga bilangan berurutan memiliki faktor 2 dan 3.
 
@@ -52,7 +144,33 @@ Produk bertingkat:
 
 Kalikan dengan $1-x$: faktor pertama menghasilkan $1-x^2$, berikutnya $1-x^4$, terus $1-x^{2^{n+1}}$. Induksi atau teleskop (dari Yunani *tele*, jauh dan *skopein*, melihat; pembatalan berturut-turut) menjelaskan identitas. Pada $x=1$ produk bernilai $2^{n+1}$; hasil bagi tertulis tidak terdefinisi, meski identitas polinomial setelah dikali tetap benar.
 
-Fungsi $f(x+y)=f(x)f(y)$ memberi $f(n)=f(1)^n$ untuk $n\ge1$: ganti $x=n,y=1$. Jika $f\equiv0$ jangan memaksakan $f(0)=1$. Jika $f(xy)=f(x)+f(y)$, induksi untuk $n\ge1$ memberi $f(x^n)=nf(x)$; jika domain seluruh real termasuk nol, substitusi $x=0$ bahkan memaksa $f(y)=0$. Fungsi logaritma yang menarik membutuhkan domain positif. Jika $g(xy)=g(x)g(y)$, $g(x^{n+1})=g(x^n)g(x)=g(x)^{n+1}$, tanpa harus membagi dengan $g(x)$; nol tidak dikecualikan.
+### Induksi pada fungsi
+
+Jika suatu fungsi memenuhi $f(x+y)=f(x)f(y)$ untuk semua x,y dalam domainnya, tetapkan $a=f(1)$. Untuk n positif, induksi memberi $f(n)=a^n$.
+
+Basis n=1 benar menurut definisi a. Langkah berikutnya:
+
+```math
+f(n+1)=f(n)f(1)=a^na=a^{n+1}.
+```
+
+Jika f selalu nol, jangan memaksakan $f(0)=1$; pernyataan yang kita buktikan hanya untuk n positif.
+
+Untuk fungsi lain dengan sifat $f(xy)=f(x)+f(y)$, induksi memberi $f(x^n)=nf(x)$ bagi n positif. Dalam langkah induksi, gunakan
+
+```math
+f(x^{n+1})=f(x^n x)=f(x^n)+f(x)=(n+1)f(x).
+```
+
+Jika persamaan tersebut berlaku untuk semua real termasuk nol, substitusi x=0 memberi $f(0)=f(0)+f(y)$. Jadi f(y)=0 untuk semua y. Fungsi logaritma nontrivial membutuhkan domain positif.
+
+Untuk fungsi dengan $g(xy)=g(x)g(y)$, basis n=1 juga langsung. Langkah induksi:
+
+```math
+g(x^{n+1})=g(x^n)g(x)=g(x)^ng(x)=g(x)^{n+1}.
+```
+
+Tidak ada pembagian dengan $g(x)$. Karena itu kasus nilai nol tidak dikecualikan.
 
 ## C. Pilihan, koefisien binomial dan penghitung peta
 
@@ -100,7 +218,15 @@ Untuk tinggi $h>0$ dan radius $r>0$, radius pada x adalah $rx/h$. Dengan $\Delta
 
 Bukti lain melalui dilatasi campuran $F_{a,b,c}(x,y,z)=(ax,by,cz)$ dengan faktor positif. Kotak berukuran $t,u,v$ berubah menjadi $at,bu,cv$, volume dikali $abc$. Pengapitan oleh jumlah kotak dalam/luar meneruskan faktor ini ke benda yang dapat diaproksimasi dengan kotak (misalnya benda mulus yang kita pakai). Bukan klaim tentang himpunan sembarang tanpa definisi volume.
 
-Secara koordinat kerucut $C(r,h)$ memenuhi $0\le x\le h,\ y^2+z^2\le (rx/h)^2$. Transformasi balik $x'=x/h,y'=y/r,z'=z/r$ memberi $0\le x'\le1,\ y'^2+z'^2\le x'^2$. Syarat **x' nonnegatif** penting; hanya $x'^2\le1$ akan memasukkan kerucut kedua. Kebalikannya substitusi menghasilkan syarat semula, sehingga himpunan tepat sama setelah F. Faktor $hr^2$ memberi volume yang sama. R1 hlm. 394 mencetak $0\le x'^2\le1$; batas nonnegatif dipulihkan dari definisi hlm. 393.
+Secara koordinat kerucut $C(r,h)$ memenuhi $0\le x\le h,\ y^2+z^2\le (rx/h)^2$.
+
+Transformasi balik $x'=x/h,y'=y/r,z'=z/r$ memberi $0\le x'\le1,\ y'^2+z'^2\le x'^2$.
+
+Syarat **x' nonnegatif** penting; hanya $x'^2\le1$ akan memasukkan kerucut kedua.
+
+Kebalikannya substitusi menghasilkan syarat semula, sehingga himpunan tepat sama setelah F.
+
+Faktor $hr^2$ memberi volume yang sama. R1 hlm. 394 mencetak $0\le x'^2\le1$; batas nonnegatif dipulihkan dari definisi hlm. 393.
 
 ## E. Luas dan benda putar lain dengan metode apit
 
@@ -136,13 +262,52 @@ Jika $c^m=1$ dan $c\ne1$, $\sum_{k=0}^{m-1}c^k=0$ dari rumus jumlah **terbatas**
 
 ## G. Kelompok suku: harmonik, kuadrat terbalik dan perjalanan memantul
 
-Deret harmonik $\sum_{k=1}^\infty 1/k$ divergen meski suku menuju nol. Kelompokkan setelah suku pertama: $1/2;\ 1/3+1/4;\ 1/5+\cdots+1/8$; tiap kelompok dari $2^{d-1}+1$ sampai $2^d$ punya $2^{d-1}$ suku, masing-masing ≥$1/2^d$, jumlah ≥1/2. Setelah D kelompok jumlah ≥ $1+D/2$. Varian pengelompokan pertama dua suku, lalu empat, delapan, dst, berakhir pada $2^{d+1}-2$; tiap kelompok $2^d$ suku bernilai setidaknya $2^d/(2^{d+1}-2)>1/2$. Kedua cara menjamin pertumbuhan tak terbatas.
+Deret harmonik $\sum_{k=1}^\infty 1/k$ divergen meski suku menuju nol.
+
+Kelompokkan setelah suku pertama: $1/2;\ 1/3+1/4;\ 1/5+\cdots+1/8$; tiap kelompok dari $2^{d-1}+1$ sampai $2^d$ punya $2^{d-1}$ suku, masing-masing ≥$1/2^d$, jumlah ≥1/2.
+
+Setelah D kelompok jumlah ≥ $1+D/2$.
+
+Varian pengelompokan pertama dua suku, lalu empat, delapan, dst, berakhir pada $2^{d+1}-2$; tiap kelompok $2^d$ suku bernilai setidaknya $2^d/(2^{d+1}-2)>1/2$.
+
+Kedua cara menjamin pertumbuhan tak terbatas.
 
 Sebaliknya $\sum 1/k^2$ positif dan meningkat, tetapi kelompok $k=2^d,\ldots,2^{d+1}-1$ berisi $2^d$ suku, tiap suku ≤$1/2^{2d}$. Dengan suku pertama, jumlah ≤ $1+\sum_{d=1}^\infty(1/2)^d=2$. Barisan meningkat dan berbatas atas konvergen (sifat kelengkapan real); kita belum menghitung nilai tepatnya. Suku menuju nol perlu untuk konvergen, tetapi tidak cukup.
 
 ![Kelompok dyadik](assets/ch14-01-dyadic.svg)
 
-Model pantulan: benda dilempar dari tanah ke tinggi h lalu jatuh; sentuhan pertama terjadi setelah jarak 2h. Tinggi setiap pantulan berikutnya dikalikan $q\in[0,1)$. Untuk sentuhan ke-m, jarak $2h(1+q+\cdots+q^{m-1})=2h(1-q^m)/(1-q)$. Jika mula-mula dijatuhkan dari ketinggian h, sentuhan pertama hanya h; jarak sampai sentuhan ke-m $h+2h\sum_{j=1}^{m-1}q^j$. Limit masing-masing $2h/(1-q)$ dan $h(1+q)/(1-q)$. Contoh h=8, q=1/2, sentuhan ke-3 setelah lemparan $16(1+1/2+1/4)=28$; jika dijatuhkan 20. Limit 32 dan 24. q=0 tidak ada pantulan fisik berikutnya, walau suku model nol; q=1 tanpa peluruhan memberi jarak tanpa batas. Waktu pantulan dan gesekan tidak dimodelkan oleh formula jarak ini.
+### Model perjalanan memantul
+
+Perhatikan dua skenario yang berbeda.
+
+**Skenario pertama: dilempar dari tanah.** Benda naik ke ketinggian h lalu jatuh ke tanah. Sentuhan pertama terjadi setelah jarak 2h. Jika tinggi pantulan berikutnya dikalikan rasio $q\in[0,1)$, setiap pantulan menambah jarak dua kali tingginya.
+
+Jarak hingga sentuhan ke-m adalah
+
+```math
+D_m=2h(1+q+\cdots+q^{m-1})=\frac{2h(1-q^m)}{1-q}.
+```
+
+**Skenario kedua: dijatuhkan dari ketinggian h.** Sentuhan pertama hanya menempuh h. Pantulan berikutnya menambah jarak naik dan turun.
+
+```math
+D_m=h+2h\sum_{j=1}^{m-1}q^j.
+```
+
+Pada limit, gunakan deret geometri yang dimulai dengan q, bukan dengan 1:
+
+```math
+D_\infty=h+\frac{2hq}{1-q}=\frac{h(1+q)}{1-q}.
+```
+
+Contoh h=8 dan q=1/2. Pada sentuhan ketiga:
+
+- Skenario lemparan: $16(1+1/2+1/4)=28$.
+- Skenario jatuh: $8+16(1/2+1/4)=20$.
+
+Jarak total model masing-masing 32 dan 24.
+
+Jika q=0, tidak terjadi pantulan fisik berikutnya, walaupun suku tambahan dalam model nol. Jika q=1, tidak ada peluruhan dan jarak bertambah tanpa batas. Model ini menghitung jarak, bukan durasi pantulan, gesekan atau dinamika benda secara lengkap.
 
 ## H. Latihan bertahap
 
@@ -544,7 +709,13 @@ Tutup bagian solusi dan jelaskan alasan setiap jawaban.
 
 ## K. Audit sumber dan batas pengetahuan
 
-R1 §16.1 hlm. 383–388: induksi, sigma, fungsi, pilihan, Pascal/binomial, jumlah dan produk, keterbagian, contoh salah, peta. §16.2 hlm. 388–396: pendekatan silinder, koordinat/dilatasi campuran, kerucut unit dan umum, kurva akar, hemisfer/bola, persegi panjang di bawah kurva pangkat 2 dan 3, variasi faktor vertikal. §16.3 hlm. 396–399: deret berhingga dan limit, rasio real positif/negatif/kompleks, bentuk polar dan akar kesatuan, dua pengelompokan, aplikasi pantulan. Catatan koreksi indeks dan tanda batas didasarkan pada pemeriksaan visual halaman. Pemahaman batas volume mengasumsikan ukuran bentuk elementer; konvergensi barisan menggunakan kelengkapan bilangan real. Kalkulus akan mengembangkan definisi limit dan integral secara sistematik.
+R1 §16.1 hlm. 383–388: induksi, sigma, fungsi, pilihan, Pascal/binomial, jumlah dan produk, keterbagian, contoh salah, peta. §16.2 hlm. 388–396: pendekatan silinder, koordinat/dilatasi campuran, kerucut unit dan umum, kurva akar, hemisfer/bola, persegi panjang di bawah kurva pangkat 2 dan 3, variasi faktor vertikal. §16.3 hlm. 396–399: deret berhingga dan limit, rasio real positif/negatif/kompleks, bentuk polar dan akar kesatuan, dua pengelompokan, aplikasi pantulan.
+
+Catatan koreksi indeks dan tanda batas didasarkan pada pemeriksaan visual halaman.
+
+Pemahaman batas volume mengasumsikan ukuran bentuk elementer; konvergensi barisan menggunakan kelengkapan bilangan real.
+
+Kalkulus akan mengembangkan definisi limit dan integral secara sistematik.
 
 Istilah tambahan: *aproksimasi* (Latin *approximare*, mendekat) adalah nilai pembatas/penduga dengan galat yang dapat ditaksir; *galat* adalah beda nilai pendekatan dan tepat, bukan otomatis kesalahan logika. *Identitas* (Latin *identitas*, kesamaan) berlaku bagi seluruh nilai dalam domain, berbeda dengan persamaan yang meminta solusi. *Harmonik* (Yunani *harmonia*, keselarasan) dinamai dari relasi rasio; di sini tidak ada klaim tentang musik. *Hemisfer* (Yunani *hemi*, separuh, *sphaira*, bola) adalah setengah bola. *Dyadik* (Yunani *dyas*, dua) memakai kelompok berpangkat dua. *Rasio* (Latin *ratio*, perhitungan/perbandingan) adalah faktor pengali di model ini.
 
