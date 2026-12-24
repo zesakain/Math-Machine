@@ -6,23 +6,27 @@
 
 | Istilah | Asal | Definisi/status |
 |---|---|---|
-| Sudut pusat | Latin *centrum*, pusat. | Vertex terletak pada pusat lingkaran; dua ray menuju titik pada keliling. |
-| Sudut keliling (*inscribed*) | Latin *inscribere*, menulis di dalam. | Vertex dan dua ujung ruas sinarnya terletak pada lingkaran, berbeda satu sama lain. |
+| Sudut pusat | Latin *centrum*, pusat. | Titik sudut terletak pada pusat lingkaran; dua sinar menuju titik keliling. |
+| Sudut keliling (*inscribed angle*) | Latin *inscribere*, menulis di dalam. | Titik sudut serta dua titik yang menentukan sinarnya terletak pada lingkaran dan saling berbeda. |
 | Busur (*arc*) | Latin *arcus*, bentuk lengkung. | Bagian lingkaran dibatasi dua titik, ada dua pilihan. |
-| Diameter | Yunani *dia*, melintasi, *metron*, ukuran. | Chord melalui pusat, panjang 2r. |
-| Tangen | Latin *tangere*, menyentuh. | Untuk lingkaran pada P: garis melalui P perpendicular radius OP; sifat potong tunggal dibuktikan. |
+| Diameter | Yunani *dia*, melintasi, *metron*, ukuran. | Tali busur yang melalui pusat, panjangnya 2r. |
+| Tangen | Latin *tangere*, menyentuh. | Garis yang melalui titik P pada lingkaran dan tegak lurus jari-jari OP; sifat potong tunggal akan dibuktikan. |
 | Sekan | Latin *secare*, memotong. | Garis yang memotong lingkaran di dua titik berbeda. |
 | Konsentris | Latin *con*, bersama, *centrum*. | Lingkaran dengan pusat sama. |
-| Siklik | Yunani *kyklos*, lingkaran. | Poligon yang semua vertex-nya terletak pada lingkaran yang sama. |
+| Siklik | Yunani *kyklos*, lingkaran. | Poligon yang seluruh titik sudutnya berada pada lingkaran yang sama. |
 | Poligon | Yunani *polys*, banyak, *gōnia*, sudut. | Rantai tertutup ruas yang sederhana dan membatasi satu daerah. |
 | Cembung/konveks | Latin *convexus*, melengkung ke luar. | Setiap ruas antara dua titik daerah tertutup tetap berada dalam daerah; R8 menggunakan titik-titik batas. |
 | Cekung/konkaf | Latin *concavus*, berongga. | Poligon tidak cembung. |
 | Beraturan | Inggris *regular*, Latin *regula*, aturan. | Semua sisi sama panjang dan semua sudut interior sama besar. |
-| Apotema | *Apothem*, dari Yunani *apotithenai*, meletakkan. | Jarak perpendicular dari pusat poligon beraturan ke salah satu sisi. |
+| Apotema | *Apothem*, dari Yunani *apotithenai*, meletakkan. | Jarak tegak lurus dari pusat poligon beraturan ke salah satu sisi. |
 
-Ambil tiga titik P,Q,M berbeda pada lingkaran pusat O. Busur PQ memiliki dua kandidat; sudut keliling PMQ mencegat busur PQ yang **tidak memuat M**. Ukuran busur dalam derajat adalah ukuran sudut pusat yang menyapu busur tersebut, termasuk busur mayor yang >180. Ukuran derajat busur bukan panjang busur dalam meter. Satu putaran penuh 360°. Misal busur 250° dan 110° adalah dua busur pelengkap antara endpoints yang sama. Vertex M menentukan yang mana dicegat. 
+Ambil tiga titik $P,Q,M$ berbeda pada lingkaran berpusat $O$. Ada dua busur yang menghubungkan $P$ dan $Q$. Sudut keliling $\angle PMQ$ mencegat busur $PQ$ yang **tidak memuat $M$**.
+
+Ukuran busur dalam derajat adalah ukuran sudut pusat yang menyapu busur tersebut. Busur mayor dapat melebihi $180^\circ$. Misalnya dua busur antara titik ujung yang sama dapat berukuran $250^\circ$ dan $110^\circ$, yang jumlahnya satu putaran penuh $360^\circ$.
+
+Ukuran busur dalam derajat tidak sama dengan panjang busur dalam meter. Pilihan titik sudut $M$ menentukan busur mana yang dicegat.
      
-Eksperimen: gambar tiga lingkaran dan pilih M sehingga garis MO membagi, berada di sisi luar, atau tepat menjadi satu kaki sudut keliling. Ukur sudut keliling dan busur pusat penghubung. Hasil mendekati faktor setengah dalam ketiga kasus; ini dugaan yang akan dibuktikan, bukan syarat memakai busur derajat dalam semua soal.
+Eksperimen: gambar tiga lingkaran. Pilih titik M sehingga diameter melalui M berada tepat pada salah satu kaki sudut keliling, berada di antara kedua kaki, atau berada di luar sudut. Ukur sudut keliling dan sudut pusat yang menghadap busur sama. Hasilnya mendekati perbandingan 1:2. Eksperimen ini memotivasi teorema berikut, tetapi tidak menggantikan bukti.
 
 ## 2. Teorema sudut keliling (R8 5-4)
 
@@ -32,65 +36,167 @@ Eksperimen: gambar tiga lingkaran dan pilih M sehingga garis MO membagi, berada 
      
 Bukti: gambar diameter MR melalui pusat. Ada tiga konfigurasi.
      
-1. Salah satu ray melewati O, misal Q=R. Segitiga MOP sama kaki (OM=OP=r), sehingga sudut ∠MPO sama dengan ∠PMO=α. Jumlah sudut segitiga memberi ∠MOP=180−2α; ray OM dan OQ berlawanan, sehingga ∠POQ=180−∠MOP=2α. Busur PQ yang tidak memuat M tepat busur ini. Kasus ray P melewati O simetris.
-2. P dan Q berada pada sisi berbeda garis MR. Ray MR berada di dalam sudut PMQ, sehingga sudut keliling adalah jumlah dua sudut PMR dan RMQ. Busur yang tidak memuat M juga terdiri dari dua bagian PR dan RQ melalui R. Dari kasus pertama masing-masing sudut setengah busurnya; penjumlahan membuktikan hasil untuk busur gabungan, termasuk yang melebihi 180°. Tidak otomatis mengambil sudut pusat minor.
-3. P,Q di sisi sama garis MR. Salah satu sudut terhadap ray MR lebih besar, katakan ∠RMQ≥∠RMP; selisihnya ∠PMQ. Busur RQ yang tidak memuat M mencakup RP yang tidak memuat M (pilih orientasi mengikuti urutan endpoint). Maka ukuran busur PQ adalah selisih keduanya. Dari kasus pertama, selisih dua sudut setengah selisih dua busur, sehingga hasil.
+1. **Diameter menjadi salah satu kaki sudut:** misalkan $Q=R$. Segitiga $MOP$ sama kaki karena $OM=OP=r$. Jadi $\angle MPO=\angle PMO=\alpha$. Jumlah sudut segitiga memberi $\angle MOP=180^\circ-2\alpha$. Sinar $OM$ dan $OQ$ berlawanan, sehingga $\angle POQ=180^\circ-\angle MOP=2\alpha$. Busur $PQ$ yang tidak memuat $M$ tepat merupakan busur yang dihadapinya. Jika sinar menuju $P$ yang melalui pusat, buktinya simetris.
+2. **Diameter berada di dalam sudut:** apabila $P$ dan $Q$ pada sisi berbeda garis $MR$, sinar $MR$ berada di dalam $\angle PMQ$. Ukuran sudut tersebut adalah jumlah ukuran $\angle PMR$ dan $\angle RMQ$. Busur $PQ$ yang tidak memuat $M$ terdiri atas bagian $PR$ dan $RQ$ melalui $R$. Kasus pertama menunjukkan tiap sudut keliling bernilai setengah ukuran busur bagiannya. Jumlahkan kedua hasil itu. Bukti tetap berlaku ketika busur gabungan melebihi $180^\circ$.
+3. **Diameter berada di luar sudut:** apabila $P,Q$ berada di sisi sama garis $MR$, salah satu sudut terhadap sinar $MR$ lebih besar. Misalkan $\angle RMQ\ge\angle RMP$. Selisih kedua sudut adalah $\angle PMQ$. Pada busur yang tidak memuat $M$, bagian $RQ$ mencakup bagian $RP$ menurut urutan titiknya. Ukuran busur $PQ$ adalah selisih keduanya. Terapkan kasus pertama pada masing-masing sudut, lalu kurangkan. Hasilnya tetap setengah ukuran busur yang dicegat.
    
 P,Q,M berbeda; jika M=P atau M=Q, sudut tidak terdefinisi seperti di atas. Kasus P=Q dikeluarkan, tidak dianggap sudut pusat penuh/0 tanpa konvensi tambahan.
 
-Misal busur PQ yang tidak memuat M 96°, sudut PMQ 48°. Jika M berpindah ke busur lawannya, sudut baru mencegat busur 264° sehingga 132°, bukan 48°. Akibat (R8 menyebut contoh Apollonius): seluruh vertex M pada busur yang sama di antara P,Q memberikan sudut keliling yang sama, karena semuanya mencegat busur lawan yang sama. Jika PQ diameter, busur dicegat setengah lingkaran 180°, sudut keliling 90° (Teorema 5-5). Ini membuktikan segitiga dalam setengah lingkaran selalu kanan tanpa mengukur.
+Contoh: jika busur $PQ$ yang tidak memuat $M$ berukuran $96^\circ$, sudut keliling $\angle PMQ=48^\circ$. Jika $M$ berpindah ke busur lawan, busur yang dicegat menjadi $264^\circ$, sehingga sudut barunya $132^\circ$, bukan $48^\circ$.
 
-Segiempat siklik sederhana ABCD dalam urutan mengelilingi lingkaran: sudut A mencegat busur BCD, sudut C mencegat busur DAB, kedua busur bersama penuh 360. Maka A+C=180°. Demikian pula B+D=180°. Jumlah semua 360 seperti segiempat umum; sisi mungkin tidak sama dan sudut mungkin tidak siku. Jangan mengasumsikan segiempat sembarang siklik.
+Akibat pertama: semua titik sudut $M$ pada busur yang sama antara $P,Q$ memberikan sudut keliling sama, karena semuanya menghadap busur lawan yang sama. R8 mengaitkan contoh ini dengan Apollonius.
+
+Akibat kedua (R8 Teorema 5-5): jika $PQ$ merupakan diameter, busur yang dicegat adalah setengah lingkaran $180^\circ$. Maka sudut keliling $90^\circ$. Jadi setiap segitiga yang dibentuk oleh diameter dan satu titik lain pada keliling lingkaran adalah segitiga siku-siku.
+
+Segiempat siklik sederhana $ABCD$ memiliki titik-titik sudut berurutan pada keliling lingkaran. Sudut di $A$ mencegat busur $BCD$, sedangkan sudut di $C$ mencegat busur $DAB$. Kedua busur itu bersama-sama membentuk lingkaran penuh $360^\circ$.
+
+Maka $\angle A+\angle C=180^\circ$. Dengan cara yang sama, $\angle B+\angle D=180^\circ$.
+
+Jumlah seluruh sudut tetap $360^\circ$, sebagaimana segiempat pada umumnya. Tidak berarti semua sisi sama atau semua sudut siku-siku. Jangan mengasumsikan semua segiempat sembarang bersifat siklik.
 
 ### 2.1 Dua chord berpotongan di dalam
 
-P,Q,R,S empat titik berbeda mengelilingi lingkaran dengan chord PQ dan RS benar-benar berpotongan di X. Sudut $\angle RXP$ menjadi sudut luar segitiga PXS pada X, karena XR dan XS sinar berlawanan. Maka $\angle RXP=\angle XPS+\angle PSX$. Karena XP mengarah ke Q dan XS mengarah ke R dari S, $\angle XPS=\angle QPS$, $\angle PSX=\angle PSR$. Kedua sudut keliling masing-masing setengah busur QS dan PR yang sesuai. Jadi
+Misalkan $P,Q,R,S$ adalah empat titik berbeda pada lingkaran, dan tali busur $PQ$ serta $RS$ berpotongan di interior lingkaran pada titik $X$.
+
+Karena sinar $XR$ dan $XS$ berlawanan, $\angle RXP$ adalah sudut luar segitiga $PXS$ pada titik $X$. Teorema sudut luar memberi
+
+$$\angle RXP=\angle XPS+\angle PSX.$$
+
+Dari $P$, sinar $PX$ menuju $Q$, sehingga $\angle XPS=\angle QPS$. Dari $S$, sinar $SX$ menuju $R$, sehingga $\angle PSX=\angle PSR$. Kedua sudut keliling tersebut menghadap busur $QS$ dan $PR$ yang sesuai. Terapkan teorema sudut keliling:
 $$m(\angle RXP)=\frac12(m(\widehat{RP})+m(\widehat{QS})).$$ 
-Busur tersebut tidak memuat vertex masing-masing, dan pasangan sudut bertolak belakang memotong pasangan busur yang sama. Pasangan sudut tetangga memakai dua busur sisa sehingga jumlahnya 180. Jika X adalah pusat pun formula berlaku dan menyesuaikan busur yang diperlukan. Contoh arcnya 84° dan 46°, sudut 65°.
+Masing-masing busur tidak memuat titik sudut keliling terkait. Pasangan sudut bertolak belakang menghadap pasangan busur yang sama, sedangkan sudut tetangga menggunakan dua busur sisanya; jumlah ukuran kedua sudut tetangga $180^\circ$.
+
+Jika $X$ adalah pusat, rumus tetap berlaku. Contoh: busur yang bersesuaian berukuran $84^\circ$ dan $46^\circ$, sehingga sudut perpotongannya $(84^\circ+46^\circ)/2=65^\circ$.
 
 ### 2.2 Dua sekan dari satu titik luar
 
-A di luar lingkaran. Ray pertama memotong di B (dekat), D (jauh), ray kedua di C (dekat), E (jauh). Tarik DC. Sudut luar segitiga ACD pada C adalah ∠DCE (karena CA dan CE berlawanan), sehingga ∠DAE=∠DCE−∠ADC. Di D, ray DA menuju B, jadi ∠ADC=∠BDC. Kedua sudut keliling menghadap DE (busur jauh yang tidak memuat C) dan BC (busur dekat yang tidak memuat D). Maka 
+Titik $A$ berada di luar lingkaran. Sinar pertama memotong lingkaran di $B$ (titik dekat) dan $D$ (titik jauh); sinar kedua memotong di $C$ (dekat) serta $E$ (jauh). Tarik ruas $DC$.
+
+Sudut $\angle DCE$ adalah sudut luar segitiga $ACD$ pada titik $C$, sebab $CA$ dan $CE$ merupakan sinar berlawanan. Maka
+
+$$\angle DAE=\angle DCE-\angle ADC.$$
+
+Dari $D$, sinar $DA$ juga menuju $B$, sehingga $\angle ADC=\angle BDC$. Kedua sudut keliling itu menghadap busur jauh $DE$ (tidak memuat $C$) dan busur dekat $BC$ (tidak memuat $D$). Oleh teorema sudut keliling,
 $$m(\angle A)=\frac12(m(\widehat{DE})-m(\widehat{BC})).$$
-Gunakan busur jauh dan dekat yang tepat dalam susunan sekan, bukan sembarang busur minor. Contoh 130° dan 36° memberi 47°. Jika kedua ray sama, sudut nol (degenerat); jika tangen, perlu limit atau argumen terpisah, tidak langsung memakai dua titik potong berbeda.
+Pilih busur jauh dan busur dekat yang benar dalam susunan sekan; jangan sembarang memilih dua busur minor.
+
+Contoh: jika busur jauh $130^\circ$ dan busur dekat $36^\circ$, sudut pada titik luar adalah $(130^\circ-36^\circ)/2=47^\circ$.
+
+Jika kedua sinar sama, sudutnya degenerat (nol). Jika salah satunya tangen, dibutuhkan argumen tersendiri atau limit; tidak langsung memakai rumus yang mengandaikan dua titik potong berbeda pada setiap garis.
 
 ## 3. Chord dan tangen
 
-Chord AB panjang $2\sqrt{r^2-d^2}$ bila jarak pusat ke garis chord d, $0\le d<r$. Mediatriks dari §7.1 membagi chord menjadi dua, dan segitiga kanan dengan hipotenusa r dan kaki d memberi separuh chord. Jika d=0 diameter panjang 2r; jika d=r satu titik tangen, bukan chord nonnol. Jika d>r tidak ada perpotongan. Untuk dua lingkaran konsentris radius R>r, chord lingkaran luar yang tangen lingkaran dalam berjarak r dari pusat, panjang $2\sqrt{R^2-r^2}$. Misal R=13,r=5, panjang24.
+Misalkan tali busur $AB$ berada pada jarak $d$ dari pusat lingkaran dengan jari-jari $r$. Untuk tali busur tak nol, $0\le d<r$.
 
-Definisi tangen lingkaran di T: garis melalui T dan perpendicular OT. Untuk X≠T pada tangen, segitiga OTX kanan, $OX^2=OT^2+TX^2>r^2$, maka X di luar lingkaran. Jadi garis tangen memotong di T saja. Converse: jika garis melalui satu titik lingkaran saja, proyeksi pusat ke garis pada H; jika H≠T, OH<r, sehingga titik pada garis berjarak $\sqrt{r^2-OH^2}>0$ di kedua sisi H memberi dua potongan. Jadi H=T dan tangen. Tidak memperluas definisi ini ke kurva sembarang: garis x=0 memotong parabola y=x² sekali tetapi bukan tangen di origin; garis y=0 tangen lokal kurva $y=x^2(x-1)$ di 0, sekaligus memotong di x=1; garis y=0 tangen pada dua titik kurva $y=x^2(x-1)^2$; garis itu sendiri tangen terhadap dirinya di semua titik dalam makna kalkulus. Bukti turunan datang pada Kalkulus I; di sini contoh mengingatkan bahwa jumlah perpotongan bukan definisi umum tangen.
+Mediatriks membagi tali busur menjadi dua bagian sama. Segitiga siku-siku yang terbentuk mempunyai hipotenusa $r$, satu kaki $d$, dan kaki lainnya setengah panjang tali busur. Dari Pythagoras,
 
-Dari titik M di luar lingkaran, tangen MT memberi kanan OTM, sehingga $MT^2=OM^2-r^2$ dan $MT=\sqrt{OM^2-r^2}$. Jika dari M ada dua tangen MT dan MU, karena OM,r sama, MT=MU. Misal OM=17,r=8, panjang tangennya15. Jika M pada lingkaran, satu tangen di M; jika M di interior, tak ada tangen yang melalui M.
+$$AB=2\sqrt{r^2-d^2}.$$
 
-Untuk segiempat cembung yang seluruh sisi menyinggung lingkaran di interior sisi, setiap vertex mengirim dua ruas tangen yang panjangnya sama. Namai panjang tangen dari empat vertex a,b,c,d. Sisi-sisinya a+b, b+c, c+d, d+a. Jadi jumlah sisi berhadapan masing-masing a+b+c+d. Ini perlu, bukan klaim converse otomatis untuk semua segiempat.
+Jika $d=0$, tali busurnya diameter dengan panjang $2r$. Jika $d=r$, hanya ada satu titik singgung; jika $d>r$, garis tidak berpotongan dengan lingkaran.
 
-Segitiga dengan lingkar luar-tangen pada tiga garis sisi (*excircle*): R vertex luar, dua ray dari R menyangga lingkaran di P,T. Garis ketiga memotong dua ray di Q,S sebelum titik singgung P,T dan tangent di E antara Q,S. Karena QP=QE dan ST=SE, berlaku
+Untuk dua lingkaran konsentris berjari-jari $R>r$, tali busur lingkaran luar yang menyinggung lingkaran dalam berjarak $r$ dari pusat. Panjangnya $2\sqrt{R^2-r^2}$. Misalnya $R=13,r=5$ menghasilkan panjang 24.
+
+**Definisi tangen pada lingkaran.** Tangen di titik $T$ adalah garis melalui $T$ yang tegak lurus jari-jari $OT$.
+
+Untuk titik $X\ne T$ pada garis tangen, segitiga $OTX$ siku-siku. Pythagoras memberi
+
+$$OX^2=OT^2+TX^2>r^2.$$
+
+Maka $X$ berada di luar lingkaran. Jadi garis tangen bertemu lingkaran hanya pada $T$.
+
+**Kebalikan.** Misalkan sebuah garis melalui tepat satu titik lingkaran $T$. Proyeksi pusat ke garis adalah $H$. Jika $H\ne T$, maka $OH<r$. Terdapat dua titik pada garis yang berjarak $\sqrt{r^2-OH^2}>0$ dari $H$ di dua arah berlawanan; keduanya berada pada lingkaran. Ini bertentangan dengan hanya satu titik potong. Jadi $H=T$ dan garis tersebut merupakan tangen.
+
+Sifat perpotongan tunggal ini khusus bagi lingkaran. Kita tidak menjadikannya definisi tangen untuk semua kurva:
+
+- Garis $x=0$ memotong parabola $y=x^2$ hanya sekali, tetapi bukan tangen di titik asal.
+- Garis $y=0$ merupakan tangen lokal kurva $y=x^2(x-1)$ pada $x=0$, sekaligus memotongnya pada $x=1$.
+- Garis itu menyinggung kurva $y=x^2(x-1)^2$ pada dua titik.
+- Sebuah garis merupakan tangen bagi dirinya sendiri pada semua titik dalam pengertian kalkulus.
+
+Pembuktian formal melalui turunan diberikan pada Kalkulus I. Contoh ini hanya menunjukkan mengapa jumlah titik potong bukan definisi tangen yang umum.
+
+Dari titik luar $M$, tarik tangen $MT$ ke lingkaran berpusat $O$. Segitiga $OTM$ siku-siku di $T$, sehingga
+
+$$MT^2=OM^2-r^2,\qquad MT=\sqrt{OM^2-r^2}.$$
+
+Jika terdapat dua garis tangen $MT$ dan $MU$ dari titik yang sama, panjang keduanya sama karena $OM$ dan $r$ sama.
+
+Contoh: $OM=17$ dan $r=8$ menghasilkan panjang tangen 15. Jika $M$ pada lingkaran, ada satu garis tangen di $M$. Jika $M$ di interior lingkaran, tidak ada garis tangen yang melaluinya.
+
+Misalkan setiap sisi segiempat cembung menyinggung sebuah lingkaran di interior ruas sisi. Dari setiap titik sudut, kedua ruas tangen menuju lingkaran sama panjang.
+
+Sebut panjang-panjang tangen dari empat titik sudut berurutan sebagai $a,b,c,d$. Keempat sisi segiempat memiliki panjang $a+b$, $b+c$, $c+d$, dan $d+a$. Jumlah panjang setiap pasangan sisi berhadapan adalah $a+b+c+d$.
+
+Ini merupakan syarat yang diperlukan. Kita tidak langsung menyimpulkan kebalikannya untuk setiap segiempat.
+
+Pertimbangkan lingkaran singgung luar segitiga (*excircle*) yang menyinggung tiga garis penyangga sisinya. Dua sinar dari titik $R$ menyangga lingkaran di $P,T$. Garis ketiga memotong kedua sinar di $Q,S$ sebelum titik singgung $P,T$, dan menyinggung lingkaran di $E$ yang berada antara $Q,S$.
+
+Karena ruas tangen dari titik yang sama memiliki panjang yang sama, $QP=QE$ dan $ST=SE$. Maka keliling segitiga $RQS$ memenuhi
 $$RQ+RS+QS=(RP-QP)+(RT-ST)+(QE+ES)=RP+RT=2RP.$$
 Jadi bila RP=8 cm, keliling segitiga RQS=16 cm, walau tidak tahu panjang tiap sisi. Susunan titik wajib sebagaimana dinyatakan; jika garis ketiga bersinggungan di luar ruas QS, hubungan penjumlahan/selisih harus disesuaikan.
 
-**Tangen dan sekan pusat.** M di luar, OM=d>r, sekan sepanjang garis MO memotong lingkaran di Q dekat dan R jauh. MQ=d−r, MR=d+r. Tangen MP memenuhi $MP^2=d^2-r^2=(d-r)(d+r)=MQ\cdot MR$. Ini membuktikan kasus garis sekan melalui pusat. Teorema kuasa titik umum untuk sekan tak melalui pusat bukan sesuatu yang telah dibuktikan di sini. 
+**Tangen dan sekan yang melalui pusat.** Misalkan titik luar $M$ berjarak $d>r$ dari pusat $O$. Sekan sepanjang garis $MO$ memotong lingkaran di $Q$ (dekat) dan $R$ (jauh).
+
+$$MQ=d-r,\qquad MR=d+r.$$
+
+Jika $MP$ ruas tangen, Pythagoras memberi
+
+$$MP^2=d^2-r^2=(d-r)(d+r)=MQ\cdot MR.$$
+
+Ini membuktikan kasus ketika sekan melalui pusat. Teorema kuasa titik untuk sekan sembarang yang tidak melalui pusat belum kita buktikan.
      
 Bentuk luas cakram dan keliling radius sembarang akan diturunkan melalui skala dan pendekatan pada bahasan dilatasi; tidak dicampurkan dengan ukuran busur dalam derajat.
 
 ## 4. Apa itu poligon?
 
-Ambil titik-titik berbeda $P_1,\ldots,P_n$, n integer≥3, hubungkan berurutan sampai kembali ke P₁. Poligon sederhana adalah gabungan n ruas $P_1P_2,\ldots,P_nP_1$ yang hanya berpotongan pada endpoint bersebelahan dan menutup satu daerah. Bentuk terbuka, lingkaran melengkung, rantai dengan cabang, bentuk "dasi kupu-kupu" bersilang sendiri, dua loops terpisah tidak memenuhi definisi ini. Tiga titik segaris tidak menutup daerah segitiga. Dalam R8, kita fokus poligon tanpa simpul datar yang tidak perlu untuk rumus sudut ketat; sebuah simpul tambahan kollinear pada sisi boleh dianggap satu subdivisi, bukan vertex sudut proper. *Vertex* berasal Latin *vertex*, puncak. 3-gon segitiga; 4-gon quadrilateral (Latin *quattuor*, empat dan *latus*, sisi); 5-gon pentagon (Yunani *pente*); 6-gon hexagon (*hex*); 8-gon octagon (*oktō*); 12-gon dodecagon (*dōdeka*). Untuk n besar, cukup gunakan n-gon.
+Ambil titik-titik berbeda $P_1,\ldots,P_n$ dengan $n$ bilangan bulat dan $n\ge3$. Hubungkan berurutan hingga kembali ke $P_1$.
+
+Poligon sederhana adalah gabungan $n$ ruas $P_1P_2,\ldots,P_nP_1$ yang hanya berpotongan pada titik ujung bersebelahan dan membatasi satu daerah. Rantai terbuka, lingkaran melengkung, rantai bercabang, bentuk dasi kupu-kupu yang bersilang sendiri, dua lintasan tertutup terpisah, dan tiga titik segaris yang tidak membatasi daerah bukanlah contoh poligon sederhana dalam definisi ini.
+
+Untuk pembuktian sudut ketat, R8 berfokus pada poligon tanpa simpul datar tambahan yang tak diperlukan. Titik segaris pada suatu sisi dapat dipandang sebagai subdivisi sisi, bukan titik sudut baru.
+
+Istilah *vertex* berasal dari Latin *vertex*, puncak. Poligon tiga sisi disebut segitiga. Poligon empat sisi disebut segiempat (*quadrilateral*, Latin *quattuor*, empat dan *latus*, sisi). Segi lima (*pentagon*, Yunani *pente*), segi enam (*hexagon*, *hex*), segi delapan (*octagon*, *oktō*), dan segi dua belas (*dodecagon*, *dōdeka*) dinamai menurut jumlah sisinya. Untuk jumlah sisi lain, cukup sebut poligon bersisi $n$.
 
 ![Cembung, cekung dan bukan poligon sederhana](assets/polygon-types.svg)
 
-R8 mendefinisikan cembung dengan mengambil dua titik X,Y pada batas: seluruh ruas XY harus berada di daerah tertutup. Ini setara dengan definisi semua titik daerah untuk poligon sederhana: pada garis melalui sebarang dua titik interior/batas, titik terluar dari irisan pada garis ada di batas karena daerah tertutup dan terbatas; bila kondisi batas berlaku semua ruas di antara kedua titik terluar ada di daerah, termasuk dua titik awal. Sebaliknya jelas. Pada poligon cekung, temukan dua titik batas di kedua sisi lekukan sehingga ruasnya keluar daerah. Jangan uji hanya beberapa pasangan kebetulan dan mengklaim cembung sudah dibuktikan. Contoh poligon (0,0),(4,0),(4,4),(2,1),(0,4) mempunyai ruas antara (4,4),(0,4) melintasi luar lekukan, sehingga cekung. Rectangle cembung karena setiap komponen pada titik interpolasi tetap di dalam interval koordinat rectangle.
+R8 mendefinisikan daerah cembung dengan mengambil dua titik $X,Y$ pada batasnya: seluruh ruas $XY$ harus berada di daerah tertutup.
 
-Untuk poligon strictly convex, setiap sudut interior kurang dari 180° (dan >0); bentuk cekung memiliki setidaknya satu refleks >180°. Pada konvensi cembung lemah, titik kollinear dapat menghasilkan sudut lurus180, tetapi rumus umum tetap jika titik itu dihitung sebagai vertex tambahan dan dekomposisi ditangani dengan segitiga degenerat. Di sini hapus titik kollinear agar bukti triangulasi sederhana, sesuai R8 yang memusatkan pada bentuk cembung. 
+Untuk poligon sederhana, definisi tersebut setara dengan syarat bagi semua pasangan titik pada daerah. Ambil garis melalui dua titik daerah. Karena daerah tertutup dan terbatas, terdapat titik-titik terluar dari irisannya dengan garis yang berada pada batas. Jika syarat R8 terpenuhi, seluruh ruas di antara kedua titik terluar berada dalam daerah, termasuk ruas antara dua titik awal. Kebalikannya langsung karena pasangan titik batas juga termasuk pasangan titik daerah.
+
+Pada poligon cekung, kita dapat mencari dua titik pada kedua sisi lekukan sedemikian sehingga ruas yang menghubungkannya keluar dari daerah. Memeriksa beberapa pasangan acak yang kebetulan memenuhi syarat tidak cukup untuk membuktikan kecembungan.
+
+Contoh: poligon dengan titik $(0,0),(4,0),(4,4),(2,1),(0,4)$ adalah cekung karena ruas yang menghubungkan $(4,4)$ dan $(0,4)$ keluar melalui lekukan. Sebaliknya, persegi panjang adalah cembung karena setiap komponen pada interpolasi antara dua titiknya tetap dalam interval koordinat persegi panjang.
+
+Poligon cembung ketat memiliki setiap sudut interior di antara $0^\circ$ dan $180^\circ$. Poligon cekung memiliki sedikitnya satu sudut refleks lebih besar dari $180^\circ$.
+
+Jika definisi kecembungan lemah mengizinkan titik tambahan segaris, sudut lurus $180^\circ$ dapat muncul. Rumus jumlah sudut masih dapat diterapkan dengan menghitung titik tersebut sebagai titik sudut tambahan dan memperhitungkan dekomposisi degenerat. Dalam bab ini, kita menghapus titik segaris yang tidak diperlukan agar pembuktian melalui pembagian segitiga lebih sederhana.
      
-Eksperimen ukur sudut rectangle sembarang, pentagon, hexagon. Dengan busur derajat jumlahnya dekat 360,540,720; klaim untuk semua n hanya lewat bukti.
+Eksperimen: ukur semua sudut dalam persegi panjang, segi lima, dan segi enam. Jumlahnya mendekati 360°, 540°, dan 720°. Untuk membuktikan rumus yang berlaku bagi seluruh n, kita memerlukan argumen umum.
 
 ## 5. Jumlah sudut interior dan eksterior
 
 ![Triangulasi kipas dan poligon beraturan](assets/polygon-fan.svg)
 
-Dalam poligon cembung nondegenerat, semua diagonal dari P₁ ke P₃,...,Pₙ₋₁ berada di dalam daerah. Membagi poligon menjadi $n-2$ segitiga $P_1P_iP_{i+1}$ untuk i=2..n−1 dengan interior tak bertumpang tindih. Karena tiap diagonal berada dalam daerah (cembung), urutan vertex di batas memisahkan semua sektor di P₁, dan gabungan segitiga menutup poligon. Setiap sudut polygon terurai menjadi jumlah sudut segitiga pada vertex yang sama; maka
+Untuk poligon cembung yang tidak degenerat, tarik semua diagonal dari $P_1$ menuju $P_3,\ldots,P_{n-1}$. Semua diagonal berada dalam daerah karena kecembungan.
+
+Diagonal tersebut membagi poligon menjadi $n-2$ segitiga, yaitu $P_1P_iP_{i+1}$ untuk $i=2,\ldots,n-1$. Interior segitiga-segitiga itu tidak tumpang tindih: urutan titik pada batas memisahkan sektor-sektor di $P_1$. Gabungan semua segitiga menutup daerah poligon.
+
+Setiap sudut poligon terurai menjadi jumlah sudut segitiga pada titik sudut yang sama. Karena jumlah sudut satu segitiga adalah $180^\circ$, jumlah seluruh sudut interior poligon adalah
 $$S_n=(n-2)180^\circ.$$
-Khusus n=3:180; n=4:360; n=5:540; n=6:720; n=7:900; n=13:1980. Jumlah diagonal dari satu vertex n−3, jumlah *seluruh* diagonal n(n−3)/2 karena setiap vertex punya n−3 kandidat nonbertetangga, setiap diagonal dihitung dua kali. Jika $S$ diberikan, $n=S/180+2$ harus integer≥3. Tidak setiap angka S sah. Bentuk cekung tidak selalu bisa dipotong kipas dari satu vertex; rumus jumlah sudut juga berlaku untuk poligon sederhana melalui triangulasi yang sah, pembuktian konstruksi umum tidak diperlukan di sini. Bentuk silang tidak termasuk.
+Contoh jumlah sudut dalam:
+
+- $n=3$: $180^\circ$.
+- $n=4$: $360^\circ$.
+- $n=5$: $540^\circ$.
+- $n=6$: $720^\circ$.
+- $n=7$: $900^\circ$.
+- $n=13$: $1980^\circ$.
+
+Dari setiap titik sudut, terdapat $n-3$ diagonal karena dua titik tetangga dan titik itu sendiri tidak menghasilkan diagonal. Jika seluruh titik sudut dihitung, setiap diagonal tercatat dua kali. Jadi jumlah diagonal adalah $n(n-3)/2$.
+
+Jika jumlah sudut $S$ diketahui, selesaikan $n=S/180+2$. Hasilnya harus merupakan bilangan bulat minimal 3. Tidak semua angka $S$ sah.
+
+Poligon cekung sederhana juga memenuhi rumus jumlah sudut ini melalui pembagian segitiga yang sah, tetapi tidak selalu dapat dibagi dengan kipas dari satu titik sudut. Bukti konstruksi pembagian umum tidak diperlukan pada tahap ini. Poligon bersilang sendiri dikecualikan.
 
 Perhatikan dua jenis sudut luar:
 - Sudut putar luar (antara perpanjangan sisi masuk dan sisi keluar) pada poligon cembung bernilai $180-\alpha$ untuk sudut interior α. Jumlah $n180-S_n=360^\circ$.
@@ -100,88 +206,138 @@ Contoh quadrilateral interior 90,90,90,90: sudut putar masing-masing90, jumlah36
 
 ## 6. Poligon beraturan
 
-Beraturan iff semua sisi sama **dan** semua sudut sama. Rectangle 2×5 punya empat sudut sama tetapi sisi tidak semua sama; belah ketupat miring punya empat sisi sama tetapi sudut tidak semua sama; persegi memenuhi keduanya. Segitiga sama sisi memenuhi sifat sudut 60 dari Bab 7.1. Keliling poligon adalah jumlah panjang sisi; beraturan dengan panjang sisi s memiliki P=ns. 
+Poligon disebut beraturan jika dan hanya jika semua sisi sama panjang **dan** semua sudut interior sama besar.
+
+Persegi panjang $2\times5$ memenuhi kesamaan sudut tetapi tidak kesamaan sisi. Belah ketupat miring memenuhi kesamaan sisi tetapi tidak kesamaan sudut. Persegi memenuhi keduanya, sebagaimana segitiga sama sisi dengan tiga sudut $60^\circ$.
+
+Jika sebuah poligon beraturan memiliki $n$ sisi masing-masing panjang $s$, kelilingnya adalah $P=ns$.
      
-Setiap sudut regular n-gon
+Setiap sudut interior pada poligon beraturan bersisi $n$ mempunyai ukuran
 $$\alpha=(n-2)180/n=180-360/n,\qquad n=360/(180-\alpha).$$
 Jika α=156°, n=360/24=15 sah. Jika α=154°, n=360/26=180/13 bukan integer, mustahil untuk poligon beraturan cembung. Jika α≥180 atau <60, n tak sah. Jika S=1440°, n=10; S=1800° n=12.
      
-Perimeter dan area tidak sama: regular pentagon sisi4 keliling20, area tidak otomatis 80. Segitiga dan hexagon formula area tersedia dari dekomposisi.
+Keliling dan luas merupakan besaran berbeda. Segi lima beraturan dengan sisi 4 mempunyai keliling 20; luasnya tidak otomatis 80. Untuk bentuk tertentu, luas diperoleh melalui pembagian daerah menjadi segitiga.
 
 ### 6.1 Titik pada lingkaran dengan radius berjarak sudut sama
 
-Pilih lingkaran radius R>0, titik P₁, kemudian n vertex berurutan dengan selisih sudut pusat θ=360/n. Untuk n≥3, θ≤120<180. Setiap segitiga pusat O,P_i,P_{i+1} sama kaki karena dua radius sama. Sudut alasnya $(180-\theta)/2=90-180/n$, maka sudut interior poligon adalah dua sudut alas, $180-360/n$. Untuk menyamakan chord P_iP_{i+1} dan chord berikutnya, kita tidak mengasumsikan lingkaran beraturan: kedua segitiga radius sama r dan sudut puncak θ sama. Letakkan satu segitiga di puncak dan sejajarkan sinar pertama; sinar kedua pada sisi ditentukan unik oleh θ, endpoint pada masing-masing sinar ditentukan oleh jarak r. Jadi bangun bersesuaian sama melalui rotasi, chord sama. Secara sintetik, refleksikan terhadap garis yang membagi sudut pusat di antara kedua chord: dua radius sejajar simetri terhadap ray OP_{i+1}; titik pada radius yang sama panjang dipertukarkan oleh refleksi garis (yang dibuktikan preserving distance pada pembahasan refleksi/6.2). Maka jarak ke P_{i+1} sama. Untuk n=3, sudut pusat minor antara P_i dan P_{i+2} justru 120, dan bisektor interior minor tidak melewati P_{i+1}; gunakan sinar lawan dari bisektor atau garis sumbu secara utuh. Hindari asumsi palsu bahwa 2θ selalu ≤180. Konstruksi menghasilkan poligon regular. 
+Pilih lingkaran berjari-jari $R>0$ serta titik $P_1$ pada keliling. Tandai $n$ titik sudut berurutan dengan selisih sudut pusat
 
-Dengan jangka: untuk hexagon, ambil radius R sebagai bukaan jangka. Dari P₁ pada lingkaran, tanda P₂ pada perpotongan busur dari P₁ dengan lingkaran; segitiga O P₁ P₂ sama sisi, sudut pusat60. Ulang dalam arah yang sama dan selalu pilih intersection baru, kembali ke P₁ setelah enam langkah. Konstruksi square: dua diameter perpendicular, empat ujung memberi selisih90; octagon dengan membagi masing-masing sudut pusat90 menjadi dua45. Untuk pentagon, dapat menggunakan protractor 72° sebagai konstruksi aproksimasi; konstruksi jangka/penggaris eksak lebih sulit. Tidak setiap n-gon dapat dikonstruksi eksak hanya dengan jangka/penggaris; pembuktian syaratnya memerlukan aljabar lanjut, bukan dari ketidaktelitian alat. 
+$$\theta=\frac{360^\circ}{n}.$$
+
+Untuk $n\ge3$, selalu $\theta\le120^\circ<180^\circ$. Setiap segitiga $OP_iP_{i+1}$ sama kaki karena kedua sisi dari pusat merupakan jari-jari. Sudut alasnya
+
+$$\frac{180^\circ-\theta}{2}=90^\circ-\frac{180^\circ}{n}.$$
+
+Sudut interior poligon merupakan jumlah dua sudut alas dari segitiga pusat yang bertetangga. Nilainya $180^\circ-360^\circ/n$.
+
+Mengapa semua tali busur $P_iP_{i+1}$ sama panjang? Setiap pasangan segitiga pusat mempunyai dua jari-jari sama dan sudut pusat yang sama. Menyejajarkan salah satu sinar dan mengatur arah sinar kedua sebesar sudut yang ditentukan menghasilkan bangun yang bersesuaian melalui rotasi. Maka tali busurnya sama.
+
+Secara sintetik, refleksi melalui garis $OP_{i+1}$ menukar kedua titik tetangganya, sebab keduanya berada pada jari-jari dengan simpangan sudut dan jarak yang sama. Refleksi mempertahankan jarak, sebagaimana dibuktikan dalam pembahasan transformasi.
+
+Khusus $n=3$, sudut pusat minor antara $P_i$ dan $P_{i+2}$ adalah $120^\circ$; sinar pembaginya tidak melewati $P_{i+1}$. Gunakan garis refleksi secara utuh atau sinar lawannya. Jangan mengasumsikan $2\theta$ selalu kurang dari atau sama dengan $180^\circ$.
+
+Karena sisi-sisinya sama panjang dan sudut-sudutnya sama besar, konstruksi ini menghasilkan poligon beraturan.
+
+**Konstruksi jangka dan penggaris.**
+
+- Segi enam beraturan: gunakan jari-jari $R$ sebagai bukaan jangka. Dari $P_1$, tandai perpotongan busur jangka dengan lingkaran sebagai $P_2$. Segitiga $OP_1P_2$ sama sisi, sehingga sudut pusat $60^\circ$. Ulangi dalam arah yang sama pada keliling; setelah enam langkah kembali ke $P_1$.
+- Persegi: tarik dua diameter tegak lurus. Keempat ujungnya berselisih sudut pusat $90^\circ$.
+- Segi delapan: bagi dua setiap sudut pusat $90^\circ$ menjadi $45^\circ$.
+
+Segi lima dapat dibuat secara pendekatan dengan busur derajat $72^\circ$. Konstruksi eksaknya hanya dengan jangka dan penggaris lebih sulit. Tidak semua jumlah sisi memungkinkan konstruksi eksak tersebut; pembuktian syaratnya termasuk materi aljabar lanjut, bukan sekadar keterbatasan ketelitian alat.
      
-Bila protractor diizinkan, bagi 360 dengan n, radius sepanjang sudut yang berulang, sambungkan titik berurutan. Akurasi sudut berkurang bila pengukuran berantai; lebih baik baca sudut total iθ terhadap satu baseline setiap kali. Projek desain: regular 5-gon sebagai rangka, tarik satu pentagon kecil sepusat, hubungkan vertex luar dan tegaskan bidang segitiga antar radius. Bentuk bintang dekoratif boleh bersilangan, namun jangan menyebut seluruh outline bintang self-intersect sebagai poligon sederhana tanpa definisi baru. Coba alternatif n=6 atau n=8 dengan desain orisinal. 
+Jika busur derajat diizinkan, bagi $360^\circ$ dengan $n$. Gambar jari-jari pada sudut pusat yang berulang, lalu hubungkan titik-titik pada keliling secara berurutan.
+
+Untuk mengurangi akumulasi galat, ukur sudut dari satu garis acuan yang sama, yaitu $i\theta$, daripada mengukur sudut berikutnya dari jari-jari terakhir.
+
+**Proyek desain:** gunakan segi lima beraturan sebagai rangka. Buat segi lima kecil sepusat, hubungkan titik-titik sudut yang bersesuaian, dan tebalkan beberapa daerah segitiga yang dibatasi jari-jari. Coba pula bentuk enam atau delapan sisi dengan pola sendiri.
+
+Bentuk bintang dekoratif dapat memiliki sisi bersilangan. Namun, seluruh batas bintang yang bersilang sendiri bukan poligon sederhana dalam definisi yang digunakan di sini.
 
 ### 6.2 Hexagon, apotema, dan perimeter tetap
 
-Regular hexagon tersusun dari enam segitiga sama sisi masing-masing sisi s=R. Luas $6(s^2\sqrt3/4)=3s^2\sqrt3/2$. Apotema a adalah tinggi segitiga kecil, sehingga $A=6(sa/2)=3sa$. Pada regular n-gon yang mempunyai pusat dengan tinggi ke setiap sisi a, dekomposisi serupa memberi $A=nsa/2=Pa/2$. Misal hexagon keliling36, s=6, luas $54\sqrt3$; bila a diberikan 5 dan sisi 4 (data mungkin tidak konsisten untuk hexagon reguler), secara formal 3sa=60 tetapi nilai a harus sesuai $a=s\sqrt3/2$ supaya bangun itu benar ada. 
+Segi enam beraturan tersusun dari enam segitiga sama sisi dengan panjang sisi $s=R$. Jumlah luasnya
 
-Lembar rectangle W×L dengan empat persegi pojok dipotong sisi x, $0<x<\min(W,L)/2$. Di tiap pojok, dua sisi sepanjang x yang hilang digantikan dua sisi baru sepanjang x, sehingga keliling tetap $2(W+L)$. Area berkurang $4x^2$, jadi $WL-4x^2$. Hasilnya bukan poligon cembung lagi, tetapi tetap sederhana dalam interval tersebut. Bila x mencapai setengah sisi pendek, bagian penghubung bisa lenyap; formula perimeter perlu tinjau kasus degenerat.
+$$6\frac{s^2\sqrt3}{4}=\frac{3s^2\sqrt3}{2}.$$
+
+Apotema $a$ adalah tinggi tiap segitiga kecil. Karena itu, luas juga dapat ditulis $6(sa/2)=3sa$.
+
+Untuk poligon beraturan bersisi $n$ dengan panjang sisi $s$, pusat yang sama dan apotema $a$, pembagian serupa memberikan
+
+$$A=\frac{nsa}{2}=\frac{Pa}{2}.$$
+
+Contoh segi enam beraturan dengan keliling 36 mempunyai $s=6$ dan luas $54\sqrt3$.
+
+Jika diberikan $a=5$ dan $s=4$, memasukkannya ke $3sa$ menghasilkan 60. Namun, data tersebut tidak konsisten untuk segi enam beraturan, sebab apotema harus memenuhi $a=s\sqrt3/2$. Periksa keberadaan bangun sebelum memakai rumus.
+
+Ambil lembar persegi panjang berukuran $W\times L$. Potong persegi bersisi $x$ pada setiap pojok, dengan
+
+$$0<x<\frac{\min(W,L)}{2}.$$
+
+Pada tiap pojok, dua sisi dengan panjang $x$ hilang dan diganti dua sisi baru dengan panjang yang sama. Jadi keliling tetap $2(W+L)$.
+
+Luasnya berkurang sebesar $4x^2$, sehingga luas baru $WL-4x^2$. Hasil potongan bukan poligon cembung, tetapi tetap sederhana selama syarat tersebut terpenuhi. Jika $x$ mencapai setengah sisi pendek, bagian penghubung dapat lenyap. Kasus degenerat itu memerlukan pemeriksaan keliling tersendiri.
 
 ## 7. Latihan
 
 Nyatakan busur yang dicegat, tipe sudut luar, dan kondisi bangun.
-1. Busur dicegat sudut keliling 34°. Sudut keliling? Jika vertex berpindah ke busur lain?
+1. Busur yang dicegat sudut keliling berukuran 34°. Berapa ukuran sudut keliling? Bagaimana jika titik sudut berpindah ke busur lain?
 
-2. Busur dicegat sudut keliling 57°. Sudut keliling? Jika vertex berpindah ke busur lain?
+2. Busur yang dicegat sudut keliling berukuran 57°. Berapa ukuran sudut keliling? Bagaimana jika titik sudut berpindah ke busur lain?
 
-3. Busur dicegat sudut keliling 82°. Sudut keliling? Jika vertex berpindah ke busur lain?
+3. Busur yang dicegat sudut keliling berukuran 82°. Berapa ukuran sudut keliling? Bagaimana jika titik sudut berpindah ke busur lain?
 
-4. Busur dicegat sudut keliling 96°. Sudut keliling? Jika vertex berpindah ke busur lain?
+4. Busur yang dicegat sudut keliling berukuran 96°. Berapa ukuran sudut keliling? Bagaimana jika titik sudut berpindah ke busur lain?
 
-5. Busur dicegat sudut keliling 125°. Sudut keliling? Jika vertex berpindah ke busur lain?
+5. Busur yang dicegat sudut keliling berukuran 125°. Berapa ukuran sudut keliling? Bagaimana jika titik sudut berpindah ke busur lain?
 
-6. Busur dicegat sudut keliling 148°. Sudut keliling? Jika vertex berpindah ke busur lain?
+6. Busur yang dicegat sudut keliling berukuran 148°. Berapa ukuran sudut keliling? Bagaimana jika titik sudut berpindah ke busur lain?
 
-7. Busur dicegat sudut keliling 180°. Sudut keliling? Jika vertex berpindah ke busur lain?
+7. Busur yang dicegat sudut keliling berukuran 180°. Berapa ukuran sudut keliling? Bagaimana jika titik sudut berpindah ke busur lain?
 
-8. Busur dicegat sudut keliling 210°. Sudut keliling? Jika vertex berpindah ke busur lain?
+8. Busur yang dicegat sudut keliling berukuran 210°. Berapa ukuran sudut keliling? Bagaimana jika titik sudut berpindah ke busur lain?
 
-9. Busur dicegat sudut keliling 260°. Sudut keliling? Jika vertex berpindah ke busur lain?
+9. Busur yang dicegat sudut keliling berukuran 260°. Berapa ukuran sudut keliling? Bagaimana jika titik sudut berpindah ke busur lain?
 
-10. Busur dicegat sudut keliling 314°. Sudut keliling? Jika vertex berpindah ke busur lain?
+10. Busur yang dicegat sudut keliling berukuran 314°. Berapa ukuran sudut keliling? Bagaimana jika titik sudut berpindah ke busur lain?
 
-11. Sudut keliling 18°. Ukuran busur yang dicegat?
+11. Sudut keliling 18°. Hitung ukuran busur yang dicegat.
 
-12. Sudut keliling 37°. Ukuran busur yang dicegat?
+12. Sudut keliling 37°. Hitung ukuran busur yang dicegat.
 
-13. Sudut keliling 64°. Ukuran busur yang dicegat?
+13. Sudut keliling 64°. Hitung ukuran busur yang dicegat.
 
-14. Sudut keliling 75°. Ukuran busur yang dicegat?
+14. Sudut keliling 75°. Hitung ukuran busur yang dicegat.
 
-15. Sudut keliling 96°. Ukuran busur yang dicegat?
+15. Sudut keliling 96°. Hitung ukuran busur yang dicegat.
 
-16. Sudut keliling 118°. Ukuran busur yang dicegat?
+16. Sudut keliling 118°. Hitung ukuran busur yang dicegat.
 
-17. Sudut keliling 139°. Ukuran busur yang dicegat?
+17. Sudut keliling 139°. Hitung ukuran busur yang dicegat.
 
-18. Dua chord berpotongan di interior, busur yang dicegat sudut/baliknya 45°,75°. Cari sudut.
+18. Dua tali busur berpotongan di interior, busur yang dicegat sudut dan sudut bertolak belakangnya 45°,75°. Cari sudut.
 
-19. Dua chord berpotongan di interior, busur yang dicegat sudut/baliknya 82°,46°. Cari sudut.
+19. Dua tali busur berpotongan di interior, busur yang dicegat sudut dan sudut bertolak belakangnya 82°,46°. Cari sudut.
 
-20. Dua chord berpotongan di interior, busur yang dicegat sudut/baliknya 100°,150°. Cari sudut.
+20. Dua tali busur berpotongan di interior, busur yang dicegat sudut dan sudut bertolak belakangnya 100°,150°. Cari sudut.
 
-21. Dua chord berpotongan di interior, busur yang dicegat sudut/baliknya 32°,98°. Cari sudut.
+21. Dua tali busur berpotongan di interior, busur yang dicegat sudut dan sudut bertolak belakangnya 32°,98°. Cari sudut.
 
-22. Dua chord berpotongan di interior, busur yang dicegat sudut/baliknya 68°,120°. Cari sudut.
+22. Dua tali busur berpotongan di interior, busur yang dicegat sudut dan sudut bertolak belakangnya 68°,120°. Cari sudut.
 
-23. Dua chord berpotongan di interior, busur yang dicegat sudut/baliknya 14°,124°. Cari sudut.
+23. Dua tali busur berpotongan di interior, busur yang dicegat sudut dan sudut bertolak belakangnya 14°,124°. Cari sudut.
 
-24. Dua sekan dari satu vertex luar, busur jauh 130°, dekat 30°. Sudut luar?
+24. Dua sekan dari satu titik luar, busur jauh 130°, dekat 30°; hitung ukuran sudut pada titik luar.
 
-25. Dua sekan dari satu vertex luar, busur jauh 142°, dekat 78°. Sudut luar?
+25. Dua sekan dari satu titik luar, busur jauh 142°, dekat 78°; hitung ukuran sudut pada titik luar.
 
-26. Dua sekan dari satu vertex luar, busur jauh 180°, dekat 40°. Sudut luar?
+26. Dua sekan dari satu titik luar, busur jauh 180°, dekat 40°; hitung ukuran sudut pada titik luar.
 
-27. Dua sekan dari satu vertex luar, busur jauh 114°, dekat 62°. Sudut luar?
+27. Dua sekan dari satu titik luar, busur jauh 114°, dekat 62°; hitung ukuran sudut pada titik luar.
 
-28. Dua sekan dari satu vertex luar, busur jauh 94°, dekat 22°. Sudut luar?
+28. Dua sekan dari satu titik luar, busur jauh 94°, dekat 22°; hitung ukuran sudut pada titik luar.
 
-29. Dua sekan dari satu vertex luar, busur jauh 205°, dekat 45°. Sudut luar?
+29. Dua sekan dari satu titik luar, busur jauh 205°, dekat 45°; hitung ukuran sudut pada titik luar.
 
 30. Segiempat siklik sudut A=47°. Cari C.
 
@@ -193,101 +349,101 @@ Nyatakan busur yang dicegat, tipe sudut luar, dan kondisi bangun.
 
 34. Segiempat siklik sudut A=156°. Cari C.
 
-35. Lingkaran radius 13, garis berjarak 5 dari pusat. Panjang chord jika ada?
+35. Lingkaran jari-jari 13, garis berjarak 5 dari pusat. Panjang tali busur jika ada?
 
-36. Lingkaran radius 17, garis berjarak 8 dari pusat. Panjang chord jika ada?
+36. Lingkaran jari-jari 17, garis berjarak 8 dari pusat. Panjang tali busur jika ada?
 
-37. Lingkaran radius 10, garis berjarak 6 dari pusat. Panjang chord jika ada?
+37. Lingkaran jari-jari 10, garis berjarak 6 dari pusat. Panjang tali busur jika ada?
 
-38. Lingkaran radius 8, garis berjarak 3 dari pusat. Panjang chord jika ada?
+38. Lingkaran jari-jari 8, garis berjarak 3 dari pusat. Panjang tali busur jika ada?
 
-39. Lingkaran radius 25, garis berjarak 7 dari pusat. Panjang chord jika ada?
+39. Lingkaran jari-jari 25, garis berjarak 7 dari pusat. Panjang tali busur jika ada?
 
-40. Lingkaran radius 12, garis berjarak 4 dari pusat. Panjang chord jika ada?
+40. Lingkaran jari-jari 12, garis berjarak 4 dari pusat. Panjang tali busur jika ada?
 
-41. Lingkaran radius 14, garis berjarak 0 dari pusat. Panjang chord jika ada?
+41. Lingkaran jari-jari 14, garis berjarak 0 dari pusat. Panjang tali busur jika ada?
 
-42. Lingkaran radius 13, garis berjarak 12 dari pusat. Panjang chord jika ada?
+42. Lingkaran jari-jari 13, garis berjarak 12 dari pusat. Panjang tali busur jika ada?
 
-43. Lingkaran radius 6, garis berjarak 6 dari pusat. Panjang chord jika ada?
+43. Lingkaran jari-jari 6, garis berjarak 6 dari pusat. Panjang tali busur jika ada?
 
-44. Lingkaran radius 7, garis berjarak 8 dari pusat. Panjang chord jika ada?
+44. Lingkaran jari-jari 7, garis berjarak 8 dari pusat. Panjang tali busur jika ada?
 
-45. Titik M jarak 13 dari pusat radius 5. Panjang tangen dari M jika ada?
+45. Titik M jarak 13 dari pusat jari-jari 5. Panjang tangen dari M jika ada?
 
-46. Titik M jarak 17 dari pusat radius 8. Panjang tangen dari M jika ada?
+46. Titik M jarak 17 dari pusat jari-jari 8. Panjang tangen dari M jika ada?
 
-47. Titik M jarak 15 dari pusat radius 9. Panjang tangen dari M jika ada?
+47. Titik M jarak 15 dari pusat jari-jari 9. Panjang tangen dari M jika ada?
 
-48. Titik M jarak 26 dari pusat radius 10. Panjang tangen dari M jika ada?
+48. Titik M jarak 26 dari pusat jari-jari 10. Panjang tangen dari M jika ada?
 
-49. Titik M jarak 9 dari pusat radius 4. Panjang tangen dari M jika ada?
+49. Titik M jarak 9 dari pusat jari-jari 4. Panjang tangen dari M jika ada?
 
-50. Titik M jarak 12 dari pusat radius 7. Panjang tangen dari M jika ada?
+50. Titik M jarak 12 dari pusat jari-jari 7. Panjang tangen dari M jika ada?
 
-51. Titik M jarak 5 dari pusat radius 5. Panjang tangen dari M jika ada?
+51. Titik M jarak 5 dari pusat jari-jari 5. Panjang tangen dari M jika ada?
 
-52. Titik M jarak 4 dari pusat radius 7. Panjang tangen dari M jika ada?
+52. Titik M jarak 4 dari pusat jari-jari 7. Panjang tangen dari M jika ada?
 
-53. Lingkaran konsentris radius luar 10, dalam 6. Chord luar tangent lingkar dalam?
+53. Lingkaran konsentris jari-jari luar 10, dalam 6. Tali busur luar tangen lingkar dalam?
 
-54. Lingkaran konsentris radius luar 13, dalam 12. Chord luar tangent lingkar dalam?
+54. Lingkaran konsentris jari-jari luar 13, dalam 12. Tali busur luar tangen lingkar dalam?
 
-55. Lingkaran konsentris radius luar 17, dalam 15. Chord luar tangent lingkar dalam?
+55. Lingkaran konsentris jari-jari luar 17, dalam 15. Tali busur luar tangen lingkar dalam?
 
-56. Lingkaran konsentris radius luar 15, dalam 9. Chord luar tangent lingkar dalam?
+56. Lingkaran konsentris jari-jari luar 15, dalam 9. Tali busur luar tangen lingkar dalam?
 
-57. Lingkaran konsentris radius luar 5, dalam 3. Chord luar tangent lingkar dalam?
+57. Lingkaran konsentris jari-jari luar 5, dalam 3. Tali busur luar tangen lingkar dalam?
 
-58. Regular 3-gon: jumlah interior, masing-masing sudut, sudut putar luar?
+58. Beraturan 3-gon: jumlah interior, masing-masing sudut, sudut putar luar?
 
-59. Regular 4-gon: jumlah interior, masing-masing sudut, sudut putar luar?
+59. Beraturan 4-gon: jumlah interior, masing-masing sudut, sudut putar luar?
 
-60. Regular 5-gon: jumlah interior, masing-masing sudut, sudut putar luar?
+60. Beraturan 5-gon: jumlah interior, masing-masing sudut, sudut putar luar?
 
-61. Regular 6-gon: jumlah interior, masing-masing sudut, sudut putar luar?
+61. Beraturan 6-gon: jumlah interior, masing-masing sudut, sudut putar luar?
 
-62. Regular 7-gon: jumlah interior, masing-masing sudut, sudut putar luar?
+62. Beraturan 7-gon: jumlah interior, masing-masing sudut, sudut putar luar?
 
-63. Regular 8-gon: jumlah interior, masing-masing sudut, sudut putar luar?
+63. Beraturan 8-gon: jumlah interior, masing-masing sudut, sudut putar luar?
 
-64. Regular 10-gon: jumlah interior, masing-masing sudut, sudut putar luar?
+64. Beraturan 10-gon: jumlah interior, masing-masing sudut, sudut putar luar?
 
-65. Regular 11-gon: jumlah interior, masing-masing sudut, sudut putar luar?
+65. Beraturan 11-gon: jumlah interior, masing-masing sudut, sudut putar luar?
 
-66. Regular 12-gon: jumlah interior, masing-masing sudut, sudut putar luar?
+66. Beraturan 12-gon: jumlah interior, masing-masing sudut, sudut putar luar?
 
-67. Regular 13-gon: jumlah interior, masing-masing sudut, sudut putar luar?
+67. Beraturan 13-gon: jumlah interior, masing-masing sudut, sudut putar luar?
 
-68. Regular 14-gon: jumlah interior, masing-masing sudut, sudut putar luar?
+68. Beraturan 14-gon: jumlah interior, masing-masing sudut, sudut putar luar?
 
-69. Regular 20-gon: jumlah interior, masing-masing sudut, sudut putar luar?
+69. Beraturan 20-gon: jumlah interior, masing-masing sudut, sudut putar luar?
 
-70. Regular 25-gon: jumlah interior, masing-masing sudut, sudut putar luar?
+70. Beraturan 25-gon: jumlah interior, masing-masing sudut, sudut putar luar?
 
-71. Sudut interior regular polygon 120°. Tentukan n atau tunjukkan mustahil.
+71. Sudut interior poligon beraturan 120°. Tentukan n atau tunjukkan mustahil.
 
-72. Sudut interior regular polygon 144°. Tentukan n atau tunjukkan mustahil.
+72. Sudut interior poligon beraturan 144°. Tentukan n atau tunjukkan mustahil.
 
-73. Sudut interior regular polygon 150°. Tentukan n atau tunjukkan mustahil.
+73. Sudut interior poligon beraturan 150°. Tentukan n atau tunjukkan mustahil.
 
-74. Sudut interior regular polygon 156°. Tentukan n atau tunjukkan mustahil.
+74. Sudut interior poligon beraturan 156°. Tentukan n atau tunjukkan mustahil.
 
-75. Sudut interior regular polygon 162°. Tentukan n atau tunjukkan mustahil.
+75. Sudut interior poligon beraturan 162°. Tentukan n atau tunjukkan mustahil.
 
-76. Sudut interior regular polygon 168°. Tentukan n atau tunjukkan mustahil.
+76. Sudut interior poligon beraturan 168°. Tentukan n atau tunjukkan mustahil.
 
-77. Sudut interior regular polygon 154°. Tentukan n atau tunjukkan mustahil.
+77. Sudut interior poligon beraturan 154°. Tentukan n atau tunjukkan mustahil.
 
-78. Sudut interior regular polygon 151°. Tentukan n atau tunjukkan mustahil.
+78. Sudut interior poligon beraturan 151°. Tentukan n atau tunjukkan mustahil.
 
-79. Sudut interior regular polygon 130°. Tentukan n atau tunjukkan mustahil.
+79. Sudut interior poligon beraturan 130°. Tentukan n atau tunjukkan mustahil.
 
-80. Sudut interior regular polygon 180°. Tentukan n atau tunjukkan mustahil.
+80. Sudut interior poligon beraturan 180°. Tentukan n atau tunjukkan mustahil.
 
-81. Sudut interior regular polygon 54°. Tentukan n atau tunjukkan mustahil.
+81. Sudut interior poligon beraturan 54°. Tentukan n atau tunjukkan mustahil.
 
-82. Sudut interior regular polygon 165°. Tentukan n atau tunjukkan mustahil.
+82. Sudut interior poligon beraturan 165°. Tentukan n atau tunjukkan mustahil.
 
 83. Jumlah sudut interior cembung 540°. Berapa sisi?
 
@@ -315,51 +471,51 @@ Nyatakan busur yang dicegat, tipe sudut luar, dan kondisi bangun.
 
 95. 13-gon cembung: jumlah sudut putar luar dan sektor luar mayor?
 
-96. Regular hexagon sisi 2: keliling, area, apotema?
+96. Segi enam beraturan sisi 2: keliling, luas, apotema?
 
-97. Regular hexagon sisi 4: keliling, area, apotema?
+97. Segi enam beraturan sisi 4: keliling, luas, apotema?
 
-98. Regular hexagon sisi 5: keliling, area, apotema?
+98. Segi enam beraturan sisi 5: keliling, luas, apotema?
 
-99. Regular hexagon sisi 6: keliling, area, apotema?
+99. Segi enam beraturan sisi 6: keliling, luas, apotema?
 
-100. Regular hexagon sisi 8: keliling, area, apotema?
+100. Segi enam beraturan sisi 8: keliling, luas, apotema?
 
-101. Regular hexagon sisi 12: keliling, area, apotema?
+101. Segi enam beraturan sisi 12: keliling, luas, apotema?
 
-102. Rectangle 4×7, potong empat persegi sudut sisi 1. Luas dan keliling baru?
+102. Persegi panjang 4×7, potong empat persegi sudut sisi 1. Luas dan keliling baru?
 
-103. Rectangle 6×8, potong empat persegi sudut sisi 2. Luas dan keliling baru?
+103. Persegi panjang 6×8, potong empat persegi sudut sisi 2. Luas dan keliling baru?
 
-104. Rectangle 7×9, potong empat persegi sudut sisi 1.5. Luas dan keliling baru?
+104. Persegi panjang 7×9, potong empat persegi sudut sisi 1.5. Luas dan keliling baru?
 
-105. Rectangle 5×12, potong empat persegi sudut sisi 2. Luas dan keliling baru?
+105. Persegi panjang 5×12, potong empat persegi sudut sisi 2. Luas dan keliling baru?
 
-106. Regular 7-gon sisi 3. Keliling dan jumlah diagonal dari satu vertex?
+106. Beraturan 7-gon sisi 3. Keliling dan jumlah diagonal dari satu titik sudut?
 
-107. Regular 9-gon sisi 2. Keliling dan jumlah diagonal dari satu vertex?
+107. Beraturan 9-gon sisi 2. Keliling dan jumlah diagonal dari satu titik sudut?
 
-108. Regular 11-gon sisi 4. Keliling dan jumlah diagonal dari satu vertex?
+108. Beraturan 11-gon sisi 4. Keliling dan jumlah diagonal dari satu titik sudut?
 
-109. Regular 13-gon sisi 5. Keliling dan jumlah diagonal dari satu vertex?
+109. Beraturan 13-gon sisi 5. Keliling dan jumlah diagonal dari satu titik sudut?
 
-110. Regular 20-gon sisi 2. Keliling dan jumlah diagonal dari satu vertex?
+110. Beraturan 20-gon sisi 2. Keliling dan jumlah diagonal dari satu titik sudut?
 
 111. Jelaskan beda ukuran busur 120° dan panjangnya.
 
-112. Buktikan kasus satu ray sudut keliling melewati pusat.
+112. Buktikan kasus satu sinar sudut keliling melewati pusat.
 
-113. Buktikan kasus ray di antara dua ray lainnya dan kasus di luar.
+113. Buktikan kasus sinar di antara dua sinar lainnya dan kasus di luar.
 
 114. Dua titik M,N pada busur yang sama AB. Mengapa ∠AMB=∠ANB?
 
-115. Jika AB diameter dan vertex P di circle bukan ujung, buktikan siku.
+115. Jika AB diameter dan titik sudut P di lingkaran bukan ujung, buktikan siku.
 
 116. Lingkaran dibagi empat busur mengelilingi oleh X,Y,Z,W. Jumlah empat busur?
 
 117. Buktikan sudut berhadapan segiempat siklik saling suplementer.
 
-118. Buktikan rumus dua chord berpotongan di dalam.
+118. Buktikan rumus dua tali busur berpotongan di dalam.
 
 119. Buktikan rumus sudut antara dua sekan luar.
 
@@ -371,47 +527,47 @@ Nyatakan busur yang dicegat, tipe sudut luar, dan kondisi bangun.
 
 123. Segiempat circumscribed: buktikan jumlah sisi berhadapan sama.
 
-124. Segitiga excircle seperti §3: panjang tangent R ke lingkaran 11. Keliling?
+124. Segitiga lingkaran singgung luar seperti §3: panjang tangen R ke lingkaran 11. Keliling?
 
 125. Buktikan MP²=MQ·MR jika sekan melalui pusat.
 
-126. Lingkaran radius6: chord melalui pusat, panjang? Chord berjarak6?
+126. Lingkaran radius6: tali busur melalui pusat, panjang? Tali busur berjarak6?
 
-127. Sudut keliling 90° dan satu segitiga sama kaki di circle, diameter sebagai alas; cari sudut lain.
+127. Sudut keliling 90° dan satu segitiga sama kaki di lingkaran, diameter sebagai alas; cari sudut lain.
 
-128. Klasifikasi rectangle, C-shape simple, boomerang bersilangan, lingkaran, rantai terbuka.
+128. Klasifikasi persegi panjang, C-shape simple, boomerang bersilangan, lingkaran, rantai terbuka.
 
-129. Buktikan rectangle memenuhi definisi convex dengan komponen.
+129. Buktikan persegi panjang memenuhi definisi cembung dengan komponen.
 
-130. Berikan titik yang membantah convex pada contoh (0,0),(4,0),(4,4),(2,1),(0,4).
+130. Berikan titik yang membantah cembung pada contoh (0,0),(4,0),(4,4),(2,1),(0,4).
 
-131. Buktikan formula jumlah sudut dari fan triangulation.
+131. Buktikan rumus jumlah sudut dari fan triangulation.
 
-132. Buktikan perbedaan jumlah exterior mayor dan turning angle.
+132. Buktikan perbedaan jumlah luar mayor dan turning sudut.
 
-133. Contoh equilateral polygon tidak regular, dan equiangular polygon tidak regular.
+133. Contoh sama sisi poligon tidak beraturan, dan equiangular poligon tidak beraturan.
 
-134. Sama kaki satu sisi 12, satu sisi 5. Perimeter unik?
+134. Sama kaki satu sisi 12, satu sisi 5. Keliling unik?
 
-135. Sisi segitiga n+2,2n−1,3n−5. Cari semua n real sehingga isosceles proper dan kemungkinan equilateral.
+135. Sisi segitiga n+2,2n−1,3n−5. Cari semua n real sehingga sama kaki proper dan kemungkinan sama sisi.
 
-136. Regular triangle perimeter 30, square perimeter30. Luas kedua?
+136. Beraturan segitiga keliling 30, persegi perimeter30. Luas kedua?
 
-137. Buktikan regular polygon bisa dibentuk dengan central angles sama.
+137. Buktikan poligon beraturan bisa dibentuk dengan central sudut-sudut sama.
 
-138. Buat regular hexagon dengan jangka.
+138. Buat segi enam beraturan dengan jangka.
 
-139. Buat square dan octagon inscribed.
+139. Buat persegi dan segi delapan inscribed.
 
-140. Gambar regular pentagon dengan protractor, langkah sudut?
+140. Gambar segi lima beraturan dengan protractor, langkah sudut?
 
-141. Buktikan area hexagon 3sa dan 3s²√3/2.
+141. Buktikan luas segi enam 3sa dan 3s²√3/2.
 
-142. Hexagon regular perimeter30. Area?
+142. Segi enam beraturan perimeter30. Luas?
 
-143. Buktikan perimeter sheet metal tetap ketika cut corners x.
+143. Buktikan keliling sheet metal tetap ketika cut corners x.
 
-144. Gambar regular polygon n=8, buat bintang dekoratif dengan pentahapan vertex. Apa beda outline dan polygon sederhana?
+144. Gambar poligon beraturan n=8, buat bintang dekoratif dengan pentahapan titik sudut. Apa beda outline dan poligon sederhana?
 
 ## 8. Evaluasi mandiri
 
@@ -421,49 +577,49 @@ Nyatakan busur yang dicegat, tipe sudut luar, dan kondisi bangun.
 
 3. Busur 252°, sudut keliling?
 
-4. Chord berpotongan interior, busur 42,86. Sudut?
+4. Tali busur berpotongan interior, busur 42,86. Sudut?
 
-5. Chord berpotongan interior, busur 118,24. Sudut?
+5. Tali busur berpotongan interior, busur 118,24. Sudut?
 
 6. Sekan luar, busur jauh 136, dekat 64. Sudut?
 
 7. Sekan luar, busur jauh 172, dekat 26. Sudut?
 
-8. Chord radius 25, jarak 15 dari pusat. Panjang?
+8. Tali busur jari-jari 25, jarak 15 dari pusat. Panjang?
 
-9. Chord radius 10, jarak 6 dari pusat. Panjang?
+9. Tali busur jari-jari 10, jarak 6 dari pusat. Panjang?
 
-10. Regular 9-gon. Total sudut, satu interior?
+10. Beraturan 9-gon. Total sudut, satu interior?
 
-11. Regular 16-gon. Total sudut, satu interior?
+11. Beraturan 16-gon. Total sudut, satu interior?
 
-12. Regular 24-gon. Total sudut, satu interior?
+12. Beraturan 24-gon. Total sudut, satu interior?
 
-13. Regular polygon α=168°. n?
+13. Poligon beraturan α=168°. n?
 
-14. Regular polygon α=152°. n?
+14. Poligon beraturan α=152°. n?
 
 15. Buktikan sudut keliling ketika diameter berada di dalam sudut.
 
-16. Diameter endpoints P,Q, sudut keliling M?
+16. Diameter titik-titik ujung P,Q, sudut keliling M?
 
-17. Buktikan supplementary opposite siklik.
+17. Buktikan supplementary berhadapan siklik.
 
 18. Segiempat bersinggung, sisi 8,11,13,x. Cari x bila urutan benar.
 
 19. Tangen MP=8, sekan pusat MQ=4. MR?
 
-20. Sektor luar mayor pada hexagon: total? Turning angle?
+20. Sektor luar mayor pada segi enam: total? Turning sudut?
 
-21. Tunjukkan contoh polygon equiangular tetapi tidak equilateral.
+21. Tunjukkan contoh poligon equiangular tetapi tidak sama sisi.
 
-22. Buktikan formula n(n−3)/2.
+22. Buktikan rumus n(n−3)/2.
 
-23. Cut corners pada 6×8 dengan x=2. Area dan keliling?
+23. Cut corners pada 6×8 dengan x=2. Luas dan keliling?
 
-24. Regular hexagon sisi 10, area?
+24. Segi enam beraturan sisi 10, luas?
 
-25. Jelaskan mengapa garis sepintas yang berpotongan sekali tidak menjadi definisi tangent umum.
+25. Jelaskan mengapa garis sepintas yang berpotongan sekali tidak menjadi definisi tangen umum.
 
 ## 9. Pembahasan latihan
 
@@ -551,7 +707,7 @@ Nyatakan busur yang dicegat, tipe sudut luar, dan kondisi bangun.
 
 42. $2\sqrt{25}=2(5)$.
 
-43. Tangent, satu titik bukan chord nonnol.
+43. Tangen, satu titik bukan tali busur nonnol.
 
 44. Tidak berpotongan.
 
@@ -619,15 +775,15 @@ Nyatakan busur yang dicegat, tipe sudut luar, dan kondisi bangun.
 
 76. $n=360/12=30$.
 
-77. $n=360/26=\frac{180}{13}$ bukan integer ≥3. Tidak sah.
+77. $n=360/26=\frac{180}{13}$ bukan bilangan bulat ≥3. Tidak sah.
 
-78. $n=360/29=\frac{360}{29}$ bukan integer ≥3. Tidak sah.
+78. $n=360/29=\frac{360}{29}$ bukan bilangan bulat ≥3. Tidak sah.
 
-79. $n=360/50=\frac{36}{5}$ bukan integer ≥3. Tidak sah.
+79. $n=360/50=\frac{36}{5}$ bukan bilangan bulat ≥3. Tidak sah.
 
 80. Penyebut tidak positif, mustahil.
 
-81. $n=360/126=\frac{20}{7}$ bukan integer ≥3. Tidak sah.
+81. $n=360/126=\frac{20}{7}$ bukan bilangan bulat ≥3. Tidak sah.
 
 82. $n=360/15=24$.
 
@@ -645,7 +801,7 @@ Nyatakan busur yang dicegat, tipe sudut luar, dan kondisi bangun.
 
 89. $n=1800/180+2=12$.
 
-90. Tidak mungkin, n=S/180+2 bukan integer.
+90. Tidak mungkin, n=S/180+2 bukan bilangan bulat.
 
 91. $360^\circ$, $(n+2)180=1260^\circ$.
 
@@ -687,11 +843,11 @@ Nyatakan busur yang dicegat, tipe sudut luar, dan kondisi bangun.
 
 110. $P=40$, $n-3=17$. Seluruh diagonal 170.
 
-111. 120° ukuran sudut pusat yang menyapu busur. Panjang tergantung radius, satuannya panjang.
+111. 120° ukuran sudut pusat yang menyapu busur. Panjang tergantung jari-jari, satuannya panjang.
 
 112. MOP sama kaki dengan dua sudut α, pusat ∠MOP=180−2α; sudut pusat suplementer yang menghadap busur =2α.
 
-113. Tarik diameter dari vertex, gunakan kasus diameter untuk tiap bagian; pada interior tambah dua sudut/busur, pada exterior kurangi.
+113. Tarik diameter dari titik sudut, gunakan kasus diameter untuk tiap bagian; pada interior tambah dua sudut/busur, pada luar kurangi.
 
 114. Keduanya mencegat busur lain AB yang sama, jadi setengah ukuran sama.
 
@@ -701,59 +857,59 @@ Nyatakan busur yang dicegat, tipe sudut luar, dan kondisi bangun.
 
 117. Busur lawan yang dicegat dua sudut bersama seluruh lingkaran, setengah jumlah=180.
 
-118. Tentukan segitiga dari X dan dua endpoint yang sesuai, sudut RXP adalah sudut luar. Dua sudut jauh sudut keliling terhadap RP dan QS; tambah setengah.
+118. Tentukan segitiga dari X dan dua titik ujung yang sesuai, sudut RXP adalah sudut luar. Dua sudut jauh sudut keliling terhadap RP dan QS; tambah setengah.
 
-119. Pada segitiga ACD, exterior di C=angle A + angle ADC. Keduanya sudut keliling terhadap busur jauh/near; kurangkan.
+119. Pada segitiga ACD, luar di C=sudut A + sudut ADC. Keduanya sudut keliling terhadap busur jauh/near; kurangkan.
 
 120. OX²=OT²+TX²>r² untuk X lain di garis.
 
-121. Tidak: garis x=0 dan parabola y=x² hanya satu intersection tetapi bukan tangen di origin. Kalkulus membuktikan definisi lokal.
+121. Tidak: garis x=0 dan parabola y=x² hanya satu perpotongan tetapi bukan tangen di titik asal. Kalkulus membuktikan definisi lokal.
 
 122. Pythagoras memberi keduanya akar OM²−r².
 
-123. Parameter panjang tangen dari vertex a,b,c,d, sisi a+b,b+c,c+d,d+a, dua jumlah a+b+c+d.
+123. Parameter panjang tangen dari titik sudut a,b,c,d, sisi a+b,b+c,c+d,d+a, dua jumlah a+b+c+d.
 
-124. 22, karena QP=QE, ST=SE dan RP=RT; substitusi jumlah perimeter.
+124. 22, karena QP=QE, ST=SE dan RP=RT; substitusi jumlah keliling.
 
 125. OM=d, MQ=d−r, MR=d+r, Pythagoras MP²=d²−r².
 
-126. 12; pada jarak6 hanya tangent point, bukan chord panjang positif.
+126. 12; pada jarak6 hanya tangen titik, bukan tali busur panjang positif.
 
-127. 45°,45° karena sudut siku di vertex dan dua base angles sama.
+127. 45°,45° karena sudut siku di titik sudut dan dua alas sudut-sudut sama.
 
-128. Rectangle poligon cembung; C-shape simple cekung; tiga terakhir bukan poligon sederhana (persilangan, kurva, tidak tertutup).
+128. Persegi panjang poligon cembung; C-shape simple cekung; tiga terakhir bukan poligon sederhana (persilangan, kurva, tidak tertutup).
 
 129. Setiap titik interpolasi t∈[0,1] antara x,y yang dalam interval sumbu tetap dalam masing-masing interval.
 
 130. X=(4,4),Y=(0,4), bagian ruas (2,4) di luar notch.
 
-131. Diagonal P1 ke P3...P(n−1) membagi convex polygon menjadi n−2 triangle yang interiornya disjoint; semua sudut terbagi tanpa overlap.
+131. Diagonal P1 ke P3...P(n−1) membagi cembung poligon menjadi n−2 segitiga yang interiornya disjoint; semua sudut terbagi tanpa overlap.
 
 132. Mayor=360−α; turning=180−α. Jumlahkan α=(n−2)180; hasil (n+2)180 dan 360.
 
-133. Belah ketupat miring; rectangle non-square.
+133. Belah ketupat miring; persegi panjang non-persegi.
 
 134. Sisi kembar tidak boleh 5 karena 5+5<12; jadi 12,12,5 dan perimeter29.
 
 135. Samakan pasangan: n+2=2n−1→n=3 memberi 5,5,4 sah; n+2=3n−5→n=3.5 memberi 5.5,6,5.5 sah; 2n−1=3n−5→n=4 memberi 6,7,7 sah. Tidak ada satu n memenuhi semua pasangan.
 
-136. Triangle sisi10 →25√3; square sisi7.5→56.25.
+136. Segitiga sisi10 →25√3; persegi sisi7.5→56.25.
 
-137. Setiap segitiga pusat isosceles, base angles 90−180/n, jadi interior dua kali. Dua chord bersesuaian sama melalui simetri atau kesamaan radius dan sudut pusat; ulangi semua.
+137. Setiap segitiga pusat sama kaki, alas sudut-sudut 90−180/n, jadi interior dua kali. Dua tali busur bersesuaian sama melalui simetri atau kesamaan jari-jari dan sudut pusat; ulangi semua.
 
-138. Radius r sebagai bukaan; enam segitiga sama sisi pusat, 6×60° menutup satu putaran, pilih intersection baru arah konsisten.
+138. Jari-jari r sebagai bukaan; enam segitiga sama sisi pusat, 6×60° menutup satu putaran, pilih perpotongan baru arah konsisten.
 
-139. Dua diameter perpendicular untuk square; bisek masing-masing sudut pusat90 untuk octagon.
+139. Dua diameter tegak lurus untuk persegi; bagi dua masing-masing sudut pusat 90° untuk segi delapan.
 
-140. 360/5=72°, tandai spokes 0,72,144,216,288; sambung urutan. Ini pendekatan alat, bukan bukti constructibility eksak.
+140. 360/5=72°, tandai jari-jari pada sudut 0,72,144,216,288; sambung urutan. Ini pendekatan alat, bukan bukti keterbangunan eksak dengan jangka dan penggaris.
 
-141. Enam segitiga dengan alas s tinggi a memberi 3sa. Pada hexagon reguler a=s√3/2, substitusi.
+141. Enam segitiga dengan alas s tinggi a memberi 3sa. Pada segi enam beraturan a=s√3/2, substitusi.
 
 142. s=5, A=75√3/2.
 
-143. Masing-masing pojok dua sisi panjang x hilang, dua sisi baru x datang. Total perimeter tidak berubah; area turun 4x².
+143. Masing-masing pojok dua sisi panjang x hilang, dua sisi baru x datang. Total keliling tidak berubah; luas turun 4x².
 
-144. Hubungkan vertex terurut untuk octagon cembung; sambung vertex bergantian menghasilkan motif yang mungkin berpotongan; tidak otomatis batas polygon sederhana.
+144. Hubungkan titik sudut terurut untuk segi delapan cembung; sambung titik sudut bergantian menghasilkan motif yang mungkin berpotongan; tidak otomatis batas poligon sederhana.
 
 ## 10. Pembahasan evaluasi
 
@@ -785,7 +941,7 @@ Nyatakan busur yang dicegat, tipe sudut luar, dan kondisi bangun.
 
 14. Bukan bilangan bulat; $n=\frac{90}{7}$.
 
-15. Pisahkan dengan diameter, masing-masing setengah busur; tambahkan yang tidak memuat vertex.
+15. Pisahkan dengan diameter, masing-masing setengah busur; tambahkan yang tidak memuat titik sudut.
 
 16. 90°, karena busur dicegat 180.
 
@@ -795,18 +951,18 @@ Nyatakan busur yang dicegat, tipe sudut luar, dan kondisi bangun.
 
 19. MP²=MQ·MR ⇒ MR=16.
 
-20. (6+2)180=1440°, turning360°.
+20. (6+2)180=1440°, jumlah sudut putar 360°.
 
-21. Rectangle 2×5.
+21. Persegi panjang 2×5.
 
-22. Dari setiap vertex n−3 diagonal ke non-neighbor, hitung dua kali tiap diagonal.
+22. Dari setiap titik sudut n−3 diagonal ke titik sudut yang bukan tetangga, hitung dua kali tiap diagonal.
 
 23. 48−16=32, 28.
 
 24. 150√3.
 
-25. Tangent lokal, dapat memotong kurva di titik lain, dan sekant yang kebetulan satu intersection belum tentu tangent.
+25. Tangen lokal, dapat memotong kurva di titik lain, dan sekan yang kebetulan satu perpotongan belum tentu tangen.
 
 ## 11. Gerbang penguasaan
 
-Target 20/25 evaluasi, benar semua pemilihan busur, syarat chord/tangent, konveksitas dan tipe exterior. Gunakan konstruksi ulang bila diagram membingungkan. Kredit R8 §5.3 hlm. 148–161 dan seluruh Bab 6 hlm. 162–176; latihan dibuat orisinal. Selanjutnya kriteria kongruensi R8 Bab 7.
+Sasaran 20/25 evaluasi, benar semua pemilihan busur, syarat tali busur/tangen, konveksitas dan tipe luar. Gunakan konstruksi ulang bila diagram membingungkan. Kredit R8 §5.3 hlm. 148–161 dan seluruh Bab 6 hlm. 162–176; latihan dibuat orisinal. Selanjutnya kriteria kongruensi R8 Bab 7.
